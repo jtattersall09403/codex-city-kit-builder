@@ -6,12 +6,12 @@
   "lantern-inn-4.jpg"
  ],
  "renders_sha": [
-  "0131d32dc9aeca81cc324eb73791256480bacd71c48dbfc356ebf52e229b6acb",
-  "b5d5322edd196ff46b788e8201868aa536f37be9995c0807f5f8c615ae30b1bc"
+  "a34810d9307c3221c0cb5a550fea8d7a7f66af0070e71ad8169cd30ce356b2e5",
+  "40965f4127997ad64397e2e8e5a8dde0e609a0dfb5d47ec7589f34512143fef3"
  ],
  "whole": {
-  "says": "Strong same-quality silhouette and composition; short in hide variation, the door, the flat cap, clean unweathered timber and the saw-edged rope wraps",
-  "score": 74
+  "score": 89,
+  "says": "Same lantern, raft, landing and boats, near as full. Study richer in growth (moss, weed, wet timber, lilies), crisper hide seams and a planked door."
  },
  "squares": [
   {
@@ -19,8 +19,8 @@
    "shows": "sky and a far tree",
    "ours": null,
    "render": 1,
-   "there": "nothing built",
-   "says": "sky and a free tree, not counted",
+   "there": "nothing",
+   "says": "not counted: sky and far tree",
    "score": null
   },
   {
@@ -33,9 +33,9 @@
     3.4
    ],
    "render": 1,
-   "there": "ring, cap and rim over hide panels",
-   "says": "study richer: cap is a flat dark band, ring visibly faceted, no rim moulding or wear; small dark flecks float detached above the rim",
-   "score": 65
+   "there": "finial ring, dark cap and rim, ribbed hide wall",
+   "says": "study richer: worn metal, jointed cane ribs, sharp stitching; ours rim and ribs are smoother (verdigris left out)",
+   "score": 90
   },
   {
    "square": "A3",
@@ -47,17 +47,17 @@
     3.4
    ],
    "render": 1,
-   "there": "ring, cap and rim",
-   "says": "study richer: same flat faceted cap and ring, detached flecks above the rim",
-   "score": 65
+   "there": "finial ring, cap, rim, hide wall",
+   "says": "study richer: faceted worn rim and jointed ribs; ours smooth band and flat ribs",
+   "score": 89
   },
   {
    "square": "A4",
    "shows": "sky with thin cloud only",
    "ours": null,
    "render": 1,
-   "there": "nothing built",
-   "says": "sky, not counted",
+   "there": "nothing",
+   "says": "not counted: sky only",
    "score": null
   },
   {
@@ -65,8 +65,8 @@
    "shows": "far trees and mist",
    "ours": null,
    "render": 1,
-   "there": "nothing built",
-   "says": "far trees and mist, not counted",
+   "there": "nothing",
+   "says": "not counted: far trees and mist",
    "score": null
   },
   {
@@ -79,9 +79,9 @@
     7.0
    ],
    "render": 1,
-   "there": "ribbed hide wall, paintings, straw-shaded lamp on a bracket, arched door",
-   "says": "study richer: hides repeat one scalloped patch tile with thin stitching and flat glow; door is a murky patched panel with no planks or ironwork",
-   "score": 72
+   "there": "left hide wall with fish, straw cone, door arch and door",
+   "says": "study richer: sharp sewn seams, planked door, hung pelts; ours paint and seams soft, door a dim panel, straw cone cuts through the hoop",
+   "score": 85
   },
   {
    "square": "B3",
@@ -93,9 +93,9 @@
     7.3
    ],
    "render": 1,
-   "there": "ribs, serpent painting, lamp post and lantern, heron banner",
-   "says": "study richer: same repeating hide tile, no ship painting, banner has the wall skin and reads flat; lantern and post hold up",
-   "score": 72
+   "there": "lamp post, serpent painting, heron screen, jars",
+   "says": "near; study richer in crisp stitching, stained heron cloth and a second painting",
+   "score": 91
   },
   {
    "square": "B4",
@@ -103,13 +103,13 @@
    "ours": [
     7.3,
     6.2,
-    7.8,
+    9.2,
     7.1
    ],
    "render": 1,
-   "there": "woven fish trap on the raft (judged at 128 px)",
-   "says": "trap is there; its thin bars break into aliasing speckle and it has less weave",
-   "score": 75
+   "there": "woven trap and floating lamp on water",
+   "says": "built things near equal: trap and float are a little coarser; far trees not counted",
+   "score": 92
   },
   {
    "square": "C1",
@@ -121,9 +121,9 @@
     10
    ],
    "render": 1,
-   "there": "reed boat with bindings and woven mat, reeds",
-   "says": "very near; bindings flatter and straw a little coarser",
-   "score": 88
+   "there": "reed boat with lashings and woven mat",
+   "says": "near equal; study bundles are smoother and tighter and the lashings lie closer",
+   "score": 93
   },
   {
    "square": "C2",
@@ -135,9 +135,9 @@
     10
    ],
    "render": 1,
-   "there": "plank jetty, post, reed raft edge, sacks",
-   "says": "study richer: planks uniform with no moss, wet or warp; post wrap is a stack of saw-edged bands, not rope; little hanging weed on the raft",
-   "score": 66
+   "there": "landing, post with rope, raft rim, three sacks",
+   "says": "study richer: moss, wet boards, hanging weed, coils, bench; ours dry even planks and bare rim",
+   "score": 83
   },
   {
    "square": "C3",
@@ -149,9 +149,9 @@
     10
    ],
    "render": 1,
-   "there": "post, rowboat, raft edge, pots, crate",
-   "says": "study richer: saw-edged band for rope, post bare of moss, raft edge without hanging weed; boat is good",
-   "score": 70
+   "there": "post with rope, rowing boat, raft with crate and jars",
+   "says": "boat equal; study richer in weed on post and raft, rope coils, lilies",
+   "score": 86
   },
   {
    "square": "C4",
@@ -163,10 +163,10 @@
     10
    ],
    "render": 1,
-   "there": "rowboat, two posts, floating lamp",
-   "says": "study richer: rope wraps are saw-edged discs, posts have no weed or barnacles; boat and lamp are close",
-   "score": 68
+   "there": "boat stern, two roped posts, floating lamp",
+   "says": "study richer: barnacles and weed on posts, mooring lines, reeds; ours bare posts with stacked ring wraps",
+   "score": 85
   }
  ],
- "whole_sha": "662ce25ef14924ac000035e87ee9ccf4b21e239de89873f46447e57de058d2f9"
+ "whole_sha": "a20e0f4ef9c2532741fb8f5c061fc6e9e46349af09905e29b545117f95309a40"
 }

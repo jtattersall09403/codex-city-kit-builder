@@ -5,11 +5,11 @@
   "tower-and-shell-6.jpg"
  ],
  "renders_sha": [
-  "6ebdd011b84ba4d2264c0f3013fb7563843da75e5544f0d8f6433da48179762f"
+  "337d05ba96dafaf8ed31ed3a5d385a27c2d8fd99227c57ba0b4ebfd70b64dab2"
  ],
  "whole": {
-  "says": "Same room, as full and well made: weave, windows, posts, nets, lamps, beds, well. Thinner in the floor well water, fish, bed covers and wall shelf.",
-  "score": 92
+  "says": "Same room, as full and well made: weave, windows, posts, nets, lamps, beds, well. Thinner in the well water, fish and fire, bed covers, wall shelf and jars.",
+  "score": 91
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.0
    ],
    "render": 1,
-   "there": "net with floats, lamp, post, woven wall",
-   "says": "Equally rich in weave, post, net and floats",
-   "score": 97
+   "there": "post, net with floats, lamp, weave",
+   "says": "nearly as rich; study floats are cut shells with more relief, weave a touch crisper",
+   "score": 94
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.6
    ],
    "render": 1,
-   "there": "pegged hide, net, posts",
-   "says": "Hide is a flat sheet with cut outline and little fur or relief",
-   "score": 88
+   "there": "net over a hide, posts, rails",
+   "says": "study richer: hide has fur, relief and colour; ours flat cut sheet with a dark grid patch on the net",
+   "score": 86
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.0
    ],
    "render": 1,
-   "there": "window, herbs, floats, posts",
-   "says": "Ours as rich or richer: window, hung herbs, float string and posts",
-   "score": 98
+   "there": "window, posts, herbs, floats",
+   "says": "window and posts as rich; herbs add to it",
+   "score": 95
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "curved lashed post, weave, rail, lamp",
-   "says": "Equally rich: curved post with lashings, woven diamonds and rail all as deep as the study",
-   "score": 98
+   "there": "post, weave, rail, lamp",
+   "says": "as rich and as well formed",
+   "score": 97
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "oval window, weave, rail, bed end",
-   "says": "Equally rich: window frame, bars, lashings, weave and rail match in depth and detail",
-   "score": 98
+   "there": "window, weave, rail",
+   "says": "window, weave and rail as rich",
+   "score": 96
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "fish rack, pot, beds, post",
-   "says": "Fish read as stacks of brown leaf discs; no fire under the rack",
-   "score": 85
+   "there": "smoke rack with fish, pot, beds",
+   "says": "study richer: fish read as fish over a fire with smoke, spears; ours disc stacks and no fire",
+   "score": 82
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "bed, cover, baskets, gourd, coils, posts",
-   "says": "Nearly as full; no hanging shelf, clay jars are game stand-ins; corner reads dim and flatter",
-   "score": 92
+   "there": "bed, baskets, hung goods",
+   "says": "study slightly richer: hanging shelf and jars (game items) and net; ours corner dim",
+   "score": 91
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.8
    ],
    "render": 1,
-   "there": "curved post, weave, window, bed end",
-   "says": "Wall, post and window as rich; hanging shelf absent here, spears are game items",
-   "score": 93
+   "there": "post, weave, window, bed end",
+   "says": "as rich; hanging shelf absent here, spears are game items",
+   "score": 94
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.4
    ],
    "render": 1,
-   "there": "baskets, reed poles, roll, bed frame, table edge, mat",
-   "says": "As full and well made",
-   "score": 96
+   "there": "baskets, reeds, bed bench, table",
+   "says": "as rich and full",
+   "score": 95
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "slatted round table on mat and straw floor",
-   "says": "Slat ends stop ragged inside the rim with gaps; top plainer than the woven top; floor straw is loose scatter, not laid reed",
-   "score": 86
+   "there": "low table on round rug",
+   "says": "study top is a woven, well fitted surface and laid reed floor; ours ragged slat ends and loose straw (tools are game items)",
+   "score": 87
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "well ringed by lashed reed bundles, ladder, green wall",
-   "says": "Ring good though straw is scratchy; water is a flat green slatted face with no surface or depth",
-   "score": 83
+   "there": "well rim, ladder, green slatted wall",
+   "says": "study richer: water surface with depth; ours flat green face, scratchy rim",
+   "score": 84
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.6
    ],
    "render": 1,
-   "there": "bed with pale fur, legs, well ring",
-   "says": "Fur is a flat sheet with a torn card edge; nothing under the bed; floor straw noisy (patchwork left out)",
+   "there": "bed with fur cover, well rim",
+   "says": "study richer: thick patched fur with relief and basket under bed; ours flat torn-edged sheet (patchwork left out)",
    "score": 80
   }
  ],
- "whole_sha": "4aa2ac8e4503e035ea3bf7ebdeac00af6a0b5566d875ad17026536c5eb948be6"
+ "whole_sha": "521dc658a55f17120d0541be3fbacf5e5c0b85437340a3bc38359ad9c3e95d1b"
 }

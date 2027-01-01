@@ -272,7 +272,7 @@ def loose_end(m, p, way):
     m.__dict__.setdefault("ends", []).append((np.asarray(p, float), unit(np.asarray(way, float))))
 
 
-def tether(m, P, far=1.5):
+def tether(m, P, far=2.6):
     """Every loose end of a finished room run on, a little upward, until it meets a wall, a rib or a beam, and made fast there on a peg. What an end already touches is no matter: its knot is hidden in it."""
     E = m.__dict__.pop("ends", [])
     if not E:
@@ -291,7 +291,7 @@ def tether(m, P, far=1.5):
             for turn in (0., .35, -.35, .8, -.8, 1.57, -1.57) if d[2] < .9 else (0.,):
                 e = unit(V(d[0]*math.cos(turn)-d[1]*math.sin(turn), d[0]*math.sin(turn)+d[1]*math.cos(turn), d[2]+tilt))
                 t = float(S.run((p+e*.06)[None].astype("f4"), e[None].astype("f4"), query="DISTANCE")[0])+.06
-                if t < far and (best is None or t*(1+.25*tilt+.2*abs(turn)) < best[0]):
+                if t < (far if d[2] < .9 else 12.) and (best is None or t*(1+.25*tilt+.2*abs(turn)) < best[0]):
                     best = (t*(1+.25*tilt+.2*abs(turn)), t, e)
         if best is None:
             continue
@@ -358,7 +358,6 @@ def _leaf(m, P, p, yaw, seed):
     S_ = np.array([[(.78+4.2*(bow(u+.02, t)-bow(u-.02, t))) for u in U] for t in T]).clip(.5, 1.05)[..., None]*V(1, .97, .90)*g.uniform(.86, 1.)
     face = bool(np.cross(G[3, 4]-G[3, 3], G[4, 3]-G[3, 3]) @ y > 0)
     m.grid(P.vellum, G, UV, S_, True, flip=not face)
-    m.grid(P.vellum, G-y*.004, UV, S_*.72, True, flip=face)
     for u in (.16, .84):                                      # split pegs
         q = p+x*(u-.5)*w
         works.pole(m, q+Z*.035, q-Z*.045, .010, P.wood, sides=4)

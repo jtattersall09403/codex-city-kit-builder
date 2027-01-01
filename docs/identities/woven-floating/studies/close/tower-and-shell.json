@@ -6,12 +6,12 @@
   "tower-and-shell-3.jpg"
  ],
  "renders_sha": [
-  "873a9df1612c527ee872dfa8e5aa7df08e7413606714857759aec5536241a9ca",
-  "7df475ec305f355e2ca9b47ea51941bff0529d5998072fe16a63fba987f411a8"
+  "5c2ce96d168a1b52302a5bf5f9059c0458bd72bc3b86587aa6f9a4a7d21200db",
+  "8f1a7d7053715084dc015ce919bcf7f6e7d2c2e95e8e794e682afc9507497046"
  ],
  "whole": {
-  "says": "Same village, all main pieces built and well formed. Study is richer in foreground: nets, traps, baskets, jetty, weed and barnacles on floats and stilts; ours has flat weed strips and thinner dressing.",
-  "score": 80
+  "says": "Same village with every main piece built. Study is much richer in the foreground (nets, traps, baskets, jetty, draped weed, barnacles) and in deep layered thatch; ours has flat weed strips, angular lily pads and faceted shells.",
+  "score": 79
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4.4
    ],
    "render": 1,
-   "there": "dome top with ribs, round barred window, patch",
-   "says": "Ribs, lashings, window as rich; weave reads a little flatter and more tiled",
-   "score": 93
+   "there": "wicker dome top with ribs and barred window",
+   "says": "study slightly richer in deeper weave relief; ours reads flatter and more tiled",
+   "score": 92
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.8
    ],
    "render": 1,
-   "there": "dome crown with finial, tower top with rail",
-   "says": "As well formed; tower cap thatch lumpy with less layered edge",
-   "score": 92
+   "there": "dome crown, finial and tower cap",
+   "says": "study richer in crisp layered tower cap; ours lumpy flakes",
+   "score": 89
   },
   {
    "square": "A3",
@@ -48,7 +48,7 @@
    "ours": null,
    "render": 1,
    "there": "nothing",
-   "says": "Only sky and a scrap of rail: not counted",
+   "says": "sky with a scrap of rail: not counted",
    "score": null
   },
   {
@@ -61,9 +61,9 @@
     4.4
    ],
    "render": 1,
-   "there": "shell dome with finial and frame hoops",
-   "says": "As rich or richer",
-   "score": 96
+   "there": "shell dome finial and pole frame",
+   "says": "as rich; study frame is jointed over the crown, ours stands beside it",
+   "score": 93
   },
   {
    "square": "B1",
@@ -75,9 +75,9 @@
     7.2
    ],
    "render": 1,
-   "there": "wicker dome side, float ring, reeds, stilts, wattle below",
-   "says": "Dome weave and ribs good; patch is a flat cross-hatch disc laid on; no fish net or trap; ring dark and plain",
-   "score": 80
+   "there": "dome side, patch, float ring, grass",
+   "says": "study richer: woven-in patch, net and fish trap, deep weave; ours a flat cross-hatch disc and no gear",
+   "score": 74
   },
   {
    "square": "B2",
@@ -89,9 +89,9 @@
     7.0
    ],
    "render": 1,
-   "there": "dome side, window, ring, stilts, thatch tower",
-   "says": "Dome as good; stilts bare with no barnacles, no jetty or baskets; tower thatch smeared without layered courses",
-   "score": 86
+   "there": "dome side, window, float ring, stilts, tower",
+   "says": "study richer: barnacled stilts, baskets, jetty, layered tower thatch; ours dark smeared underside",
+   "score": 80
   },
   {
    "square": "B3",
@@ -103,8 +103,8 @@
     7.0
    ],
    "render": 1,
-   "there": "tower stair, drying rack, reed boat, float lamp, posts",
-   "says": "Nearly as rich; thatch behind is flat, hanging fish read as flat orange pads",
+   "there": "rack, reed boat, float lamp, posts, stair",
+   "says": "nearly as rich; ours hung fish are flat pads and thatch flat",
    "score": 90
   },
   {
@@ -117,9 +117,9 @@
     7.6
    ],
    "render": 1,
-   "there": "shell dome with front hoop frame, window, large shells",
-   "says": "Frame reads as a separate cage standing before a closed shell wall, two ribs dominate; dark weed cards hang in the gap; window pane blotched; shells faceted (wattle hole left out on purpose)",
-   "score": 80
+   "there": "shell dome, frame, window",
+   "says": "study richer: frame lies on the dome, laths and wattle; ours separate cage, flat weed cards, blotched window (wattle hole left out on purpose)",
+   "score": 78
   },
   {
    "square": "C1",
@@ -131,9 +131,9 @@
     9.8
    ],
    "render": 1,
-   "there": "wattle fence with reeds and flat weed strips",
-   "says": "Fence sound but weed is flat rectangular cards; no net or trap behind",
-   "score": 65
+   "there": "wattle fence with weed cards, reeds",
+   "says": "study richer: net and fish trap behind, rough rods; ours flat weed rectangles and no gear (grass not counted)",
+   "score": 70
   },
   {
    "square": "C2",
@@ -146,8 +146,8 @@
    ],
    "render": 1,
    "there": "wattle fence with weed cards, lily pads",
-   "says": "Draped weed and net become flat green rectangles stuck to the face; lily pads flat angular polygons",
-   "score": 60
+   "says": "study richer: draped trailing weed and net with depth, jetty and baskets; ours flat green strips and polygon pads",
+   "score": 63
   },
   {
    "square": "C3",
@@ -159,9 +159,9 @@
     8.6
    ],
    "render": 1,
-   "there": "fence end on water with weed cards",
-   "says": "Fence sound; weed flat rectangles, lilies sparse flat polygons; float lamp is built elsewhere",
-   "score": 74
+   "there": "fence end and lilies",
+   "says": "study richer: tangled weed on the fence, duckweed and dense pads; ours sparse flat polygons",
+   "score": 72
   },
   {
    "square": "C4",
@@ -173,10 +173,10 @@
     8.8
    ],
    "render": 1,
-   "there": "shell skirt on reed ring behind frame posts",
-   "says": "Big shells faceted and coarse, ring has no weed or barnacle growth",
-   "score": 74
+   "there": "shell heap on reed ring, poles",
+   "says": "study richer: crisp ribbed shells, weed and barnacles along the ring; ours faceted coarse lumps, bare ring",
+   "score": 68
   }
  ],
- "whole_sha": "6ad699a7ddb2298741612775442960da81dc80a3e2aa0493b9e2f6da5c5f792d"
+ "whole_sha": "70f488b4cba030fb5ad4a0a60ad44aa944ae32db6560c1ae681d3ff425e93898"
 }

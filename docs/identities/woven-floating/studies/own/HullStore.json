@@ -1,0 +1,126 @@
+{
+ "renders": [
+  "lantern-inn-7.jpg"
+ ],
+ "renders_sha": [
+  "04f52e71b3aef2fd4c96a00fd5df5416c7848e7cd7cfc0b7e90ab3f892252702"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 91,
+   "says": "A full, well framed hold, near the study. Short: moss is flat green cut-outs, sacking patches and hides read as thin cards, the net hangs as a stiff sheet, ceiling rope loops are angular."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "ceiling planks, a rib and rope loops",
+   "wrong": [
+    "the overhead rope loops are angular hexagons draped on nothing that holds them"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "ceiling, ribs, long poles slung in rope",
+   "wrong": [],
+   "small": [
+    "the rope slings round the poles are angular hoops"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "ceiling planks, ribs, top of the hide rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "ribs, sacking patches, a hung rope and block",
+   "wrong": [
+    "sacking patches are flat cut sheets that float off the planking with the rope passing through"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "wall with net, mat, moss, ribs",
+   "wrong": [
+    "the moss is flat bright green cut-outs pasted on the planks"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "lantern, rope coils, keg on a stand, painted end screen, table with jug and pot",
+   "wrong": [],
+   "small": [
+    "stand-in: jars, pot"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "row of hides on a rail, crate, sacks",
+   "wrong": [
+    "the hides are thin flat cards with no thickness, fold or lashing to the rail"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "wall lantern behind a hung net, rope coils, barrel",
+   "wrong": [
+    "the net is a stiff flat sheet standing out in mid-air across the lantern and coils"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "cooking pot and jars on the bench, net corner",
+   "wrong": [],
+   "small": [
+    "stand-in: pot (angular bent handle), jars"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "benches, jars, loose plank floor, straw",
+   "wrong": [],
+   "small": [
+    "stand-in: jars; a small pink disc on the table reads as plastic"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "rolls, post, barrels of grain, floor",
+   "wrong": [],
+   "small": [
+    "straw tufts are thin crossed lines"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "barrels, a taut rope, netted crate",
+   "wrong": [
+    "a taut rope runs slantwise across the barrels to a toggle, in the way of anyone reaching them"
+   ],
+   "small": [
+    "stand-in: lidded basket"
+   ]
+  }
+ ],
+ "enough": "one long room seen whole from its door"
+}

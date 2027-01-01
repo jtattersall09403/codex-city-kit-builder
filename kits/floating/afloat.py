@@ -400,7 +400,7 @@ def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True, age=(.2, 
         d = unit(-Z*g.uniform(.5, 1.)+o*g.uniform(.25, .9)+t*g.uniform(-1.4, 1.4))
         a = p+Z*(z+g.uniform(-.10, .10))+o*g.uniform(.10, .20)
         k_ = max(.16, min(g.uniform(.26, .52), a[2]+.07))          # down to the water and no farther: what is under it nobody sees
-        for _ in range(2): lock(m, P, a+t*g.uniform(-.8, .8), t, o, g.uniform(.20, .36), k_*g.uniform(.7, 1.1), V(.84, .88, .74)*(.50+.55*col*g.uniform(.3, 1.)), g)
+        for _ in range(3): lock(m, P, a+t*g.uniform(-1.3, 1.3), t, o, g.uniform(.10, .24), k_*g.uniform(.5, 1.15), V(.84, .88, .74)*(.50+.55*col*g.uniform(.3, 1.)), g)
         if weed and g.random() < .42:                        # sedge that has rooted in the rot
             for _ in range(2):
                 b = p+Z*(z+.02)-o*g.uniform(-.06, .16)+t*g.uniform(-1, 1)

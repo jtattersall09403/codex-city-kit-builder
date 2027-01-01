@@ -1,0 +1,243 @@
+{
+ "renders": [
+  "tower-and-shell-5.jpg",
+  "tower-and-shell-8.jpg"
+ ],
+ "renders_sha": [
+  "335f0440947ea10481c226081015f3dc7bd7302367c8b30a48f700490ab875bf",
+  "5b2d1e6d02f1bb0a4f2095bd9da4b4a91f9bc79c4db0830c703de8dd51180193"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 82,
+   "says": "same tall room with galleries, boat and stair; short in wall fullness (no bunk shelves, nets or braces), repeated pole wall, posts ending in air"
+  },
+  {
+   "render": 2,
+   "score": 84,
+   "says": "hearth, tripod, ladders and mats nearly as rich; short in bunks and hung goods, sawtooth lashings and smeared close posts"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "rope hand rails and poles against a dark reed wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "hung reed boat from below, dried bunches, hung fish",
+   "wrong": [],
+   "small": [
+    "stand-in: dried fish and leaves hang as flat card shapes",
+    "reed on the boat is a loose scratchy stroke texture"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "collar of the ring floor above, herb bunches and a reed sheaf",
+   "wrong": [
+    "short poles under the upper ring hang with their lower ends in the air, holding nothing"
+   ],
+   "small": [
+    "the wall behind is one pole repeated"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "reed pole wall with a thin rail",
+   "wrong": [
+    "wall rail is broken into pole pieces that overlap with offset ends instead of joining"
+   ],
+   "small": [
+    "a large stretch of wall is one repeated pole with nothing on it"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "lashed log shelf edge, pots above, hung lantern",
+   "wrong": [],
+   "small": [
+    "thin black spikes radiate where the lantern ring is fixed, like cracks",
+    "rope lashings are coarse sawtoothed bands"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "shelf with blankets and pots, ladder and rope rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "stair head landing over an oval window",
+   "wrong": [
+    "the stair landing cuts across the window, hiding its upper half",
+    "black and white seams run along the landing planks and post edges"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "rope hand rail on a post before the pole wall",
+   "wrong": [],
+   "small": [
+    "wall is one repeated fat pole with noisy straw"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "hung net, shells on strings, sacks on the floor, mud plaster band",
+   "wrong": [
+    "a wall post ends in a cut point hanging above the floor over the plaster, carrying nothing"
+   ],
+   "small": [
+    "stand-in: sacks sit well",
+    "the hung shells are flat white paper shapes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "ladder, shelves with pots and cups, coiled ropes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "pot tripod, shelves, rope coil and wall post",
+   "wrong": [
+    "a wall post stops in a point above the floor with nothing under it"
+   ],
+   "small": [
+    "tripod lashing is a stack of plain dark rings"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "underside of the stair over the plaster band",
+   "wrong": [
+    "a wall post ends in a sharp downward spike hanging above the floor"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "poles, lantern and lashing seen close",
+   "wrong": [
+    "ladder rung lashings are zigzag blades that stick out like saw teeth or spikes"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "ladder to the sleeping shelf, blankets, coiled ropes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "stair head and window",
+   "wrong": [
+    "the stair landing covers the top of the window",
+    "bright and black slivers show along the landing edges"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "a big close post before the wall and rail",
+   "wrong": [],
+   "small": [
+    "the close post is a smeared stretched bark texture"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "crossed poles with lashings, sacks and basket below",
+   "wrong": [
+    "the lashings on the poles are stacks of serrated dark fins sticking out into the air"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "ladder, bench with pots, reed bundles by the fire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "cauldron on its chain, rolled mats, plaster wall",
+   "wrong": [],
+   "small": [
+    "plaster wall above the mats is bare"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "a close post with stair treads behind",
+   "wrong": [],
+   "small": [
+    "the close post is a smeared stretched bark texture",
+    "stair tread ends are blunt patterned blocks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "posts and rung lashings over reed bundles",
+   "wrong": [
+    "rung lashings are zigzag fins with sharp points, not rope"
+   ],
+   "small": [
+    "a ragged pixel edge shows where the straw ends at the top"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "clay hearth rim and woven floor mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "hearth with burning logs and tripod leg",
+   "wrong": [
+    "logs in the fire are hollow open tubes, reading as cardboard pipes"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "post, straw strewn on the woven floor",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "upward from the door and down on the hearth, the whole tower"
+}

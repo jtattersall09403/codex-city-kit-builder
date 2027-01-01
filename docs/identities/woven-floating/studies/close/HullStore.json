@@ -5,11 +5,11 @@
   "lantern-inn-7.jpg"
  ],
  "renders_sha": [
-  "4472e8c4bca80ceb273592d5a100e72a0230d0ee892d677b9fae564d2e081596"
+  "04f52e71b3aef2fd4c96a00fd5df5416c7848e7cd7cfc0b7e90ab3f892252702"
  ],
  "whole": {
-  "says": "Close and full; short in weathering of timber, the pole rack, flat hides and rolls, and a black blot on a middle beam",
-  "score": 83
+  "score": 91,
+  "says": "Same curved hold, fully stocked, near as rich. Study richer in weathered grain, ragged matting, lashed goods; ours planks and poles are smoother, moss is flat green cut-outs."
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "ribs, plank deck, poles, rope",
-   "says": "forms as good; planks and ribs are smoother and paler with one repeating straight grain, little rot, stain or matting here",
-   "score": 80
+   "there": "ribs, deck planks, rope loops, a mat corner",
+   "says": "study richer: open-weave matting patches and worn planks; ours angular hexagon rope loops and plainer boards",
+   "score": 88
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "beams, deck planks, long poles",
-   "says": "study richer in wear and iron; ours planks are uniform and blurred-grained, rib segments show tile joints (ladder and hatch left out)",
-   "score": 80
+   "there": "beams, planks, slung poles, rope loops",
+   "says": "study richer in grain, iron banding and matting; ours planks smooth with blocky ends, angular slings",
+   "score": 88
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.3
    ],
    "render": 1,
-   "there": "beams, planks, hide rail and post",
-   "says": "a hard black blot sits on the beam and deck; timber cleaner and flatter than study",
-   "score": 72
+   "there": "beams, planking, hide rail on its post",
+   "says": "near equal; study boards carry more cracks and wear",
+   "score": 92
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.2
    ],
    "render": 1,
-   "there": "long bare poles under the deck",
-   "says": "study richer: shaped brackets, oar blade, gaff head and lashings; ours is plain smooth rods with no support",
-   "score": 65
+   "there": "pole rack slung in rope under ribs",
+   "says": "study richer: shaped brackets, oar blade, gaff with iron; ours three like bare poles in angular loops",
+   "score": 87
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.7
    ],
    "render": 1,
-   "there": "ribs, plank hull, hung net on pegs, mat and burlap patches",
-   "says": "as full; hull planks clean with no moss or damp stain; burlap patch is a flat pale decal-like sheet",
-   "score": 82
+   "there": "ribbed hull, net, woven mat, sacking, moss",
+   "says": "as full; study's matting is ragged open weave and wet grime; ours moss flat green cut-outs and sacking a smooth card",
+   "score": 86
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "painted hide panel, barrel stand, jars, lanterns, rope coils, net",
-   "says": "equally rich in form and fullness; study slightly older timber",
-   "score": 93
+   "there": "painted screen, keg on stand, jars, lanterns, coils, table",
+   "says": "nearly equal; study screen and timber slightly more worn",
+   "score": 94
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.0
    ],
    "render": 1,
-   "there": "hung hides on rail and post, cage, sacks",
-   "says": "study richer: ours hides are flat matte cut-outs with no stitched hems, folds or glow, and stacked crates and barrels behind are absent",
-   "score": 74
+   "there": "hides on a rail, cage, sacks, rolls",
+   "says": "study richer: stitched glossy hides with folds, stacked crates and barrels; ours flat like cards, less goods behind",
+   "score": 89
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.9
    ],
    "render": 1,
-   "there": "net over coiled ropes and ribs",
-   "says": "ours as rich or fuller in rope and net; study hull timber a touch more worn",
-   "score": 93
+   "there": "rope coils, net, lantern, mats, ribs",
+   "says": "as full; study's ropes lie in clean coils on pegs and the mat is open weave; ours net is a stiff flat grid and the coils crowd into a tangle",
+   "score": 91
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "cauldron, vessels, bench, hull",
-   "says": "study richer: no rope-tied crate, hull bare of moss, cauldron flat faceted and clean (kettle not counted)",
-   "score": 74
+   "there": "iron pot, jars, bench, net, ribs",
+   "says": "study richer: pitted rust, roped crate, mossy wet hull; ours pot and bench smoother (sacks, jars not judged)",
+   "score": 90
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "split floor planks, benches, straw",
-   "says": "study richer: planks straight and uniform with no cracks, moss or water glint; straw is thin loose needles",
-   "score": 78
+   "there": "plank floor, benches",
+   "says": "study richer: split, mossed boards with water below; ours even straight boards with straw",
+   "score": 91
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "rolled bundles, floor, barrel, post",
-   "says": "rolls read as smooth turned logs with faceted ends, not soft curled hides; no netted crate; floor less worn",
-   "score": 70
+   "there": "hide rolls, floor, post",
+   "says": "study richer: loose curled hide ends, netted crate, cracked boards; ours rolls are faceted smooth cylinders",
+   "score": 90
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "barrels of grain and goods, netted crate, ropes, basket",
-   "says": "as rich and full in another arrangement",
-   "score": 92
+   "there": "barrels of grain, netted crate, taut rope",
+   "says": "near as full with hoops and grain; study's netted crate and roped jars a little crisper",
+   "score": 93
   }
  ],
- "whole_sha": "9263b7fa469f574ba98c0f2259594d4de811802a5f227d849e96a083d7e55b55"
+ "whole_sha": "6f931d86bc66917dabaf96dd4a111d755ca431ee714c7946dbee6e692a7a81c5"
 }

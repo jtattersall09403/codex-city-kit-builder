@@ -6,182 +6,182 @@
   "leviathan-camp-4.jpg"
  ],
  "renders_sha": [
-  "1504428f5fb2f88f65c725c176d2ec81a6d5f21ca01cd9bf60d33287adb7b84b",
-  "47e297894f0c8938e39beb299a6c693b590a1a2e501d911a9521d901badfc006"
+  "cbc5863c5fef9b9574449218514b83cd79a2796d068903f86d6a3dd7f5bc5c97",
+  "c952e944ed54e04a65c34c0fd7fae2d29d61c4bac06fce337fa519df6544a63c"
  ],
  "whole": {
-  "says": "study's hide wall has layered ragged stitched skins, grime and a weathered skull; ours is flatter and cleaner: smooth orange hide, plasticine-white bone, flat dirt with stick straw; racks and goods are equal",
-  "score": 76
+  "score": 76,
+  "says": "ours is as full in racks and goods; study richer in the hide wall, skull and jaw, bone strings, straw hoop colour and worked ground; ours is flatter and cleaner"
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "rail drying rack: lashed posts, two poles, split fish on cords, rope coil",
+   "shows": "drying rack: lashed posts and poles, split fish on cords, rope coil, hams below",
    "ours": [
-    0.6,
-    1.6,
+    0.8,
+    1.7,
     3.2,
-    3.7
+    4.0
    ],
    "render": 1,
-   "there": "lashed rail rack with rope, netted hams and strips",
-   "says": "rack joinery as good; hams are identical netted ovals, plainer than study's split fish",
-   "score": 89
+   "there": "lashed drying rack hung with netted meat, a hide corner",
+   "says": "study a little richer: rope-wound joints, coil and separate split fish; ours has hard hexagonal collars and one netted oval repeated",
+   "score": 88
   },
   {
    "square": "A2",
-   "shows": "vertebrae chain, bone rib over stitched hide roof, thatch arch with rope ties, rack end",
+   "shows": "neck vertebrae, lashed rib, patched hide roof, fat straw hoop, rack end",
    "ours": [
     3.2,
-    1.8,
+    2.2,
     5.0,
-    4.4
+    5.0
    ],
    "render": 1,
-   "there": "ribbed hide roof with bone spikes and thatch arch",
-   "says": "hide is a smooth flat orange sheet, few stitches, no ragged layered patches; spikes are plain cones",
-   "score": 75
+   "there": "white rib edge with loose cones, orange hide roof, coarse hoop, spikes of the neck",
+   "says": "study richer: lashed jointed vertebrae and rib, sewn overlapping hides; ours has cones stuck on a smooth rib and flat orange sheets",
+   "score": 72
   },
   {
    "square": "A3",
-   "shows": "spiked spine crest, thick reed-bundle arch roped, bone charm strings on a rod",
+   "shows": "spine with long spikes lying on the straw hoop, rail with hung bone strings",
    "ours": [
-    4.2,
+    4.4,
     0.6,
     6.6,
-    3.6
+    4.0
    ],
    "render": 1,
-   "there": "spine crest, thatch arch, charm strings",
-   "says": "crest fuller; bone pokes through the top of the thatch arch as white diamonds; charms plainer",
+   "there": "heap of spiked bone on the lashed hoop, rail with bone strings",
+   "says": "study richer: one readable spine with sockets and fishbone strings; ours crest is a pile of like cones and the strings are sparse dowels",
    "score": 80
   },
   {
    "square": "A4",
-   "shows": "second fish rack with lashed A-frames",
+   "shows": "far drying rack with fish, edge of the straw hoop",
    "ours": [
-    7.2,
-    2.2,
-    8.6,
-    4.4
+    7.1,
+    2.3,
+    8.4,
+    4.1
    ],
    "render": 1,
-   "there": "full rack of netted hams",
-   "says": "richer than the study's distant rack",
-   "score": 96
+   "there": "far drying rack heavy with netted meat",
+   "says": "near level: ours is fuller; joints are identical hex collars and meat one shape",
+   "score": 93
   },
   {
    "square": "B1",
-   "shows": "meat rack with many hanging hams, reeds and water, skull",
+   "shows": "rack of creased hams, reeds behind, end of the skull",
    "ours": [
-    1.0,
-    2.6,
-    3.3,
+    1.5,
+    2.8,
+    3.2,
     5.2
    ],
    "render": 1,
-   "there": "two racks of netted hams and strips",
-   "says": "hams are repeated faceted ovals with no creases or varied shape",
+   "there": "rack of netted ovals behind the snout and neck spikes",
+   "says": "study richer: hams creased and each its own shape, reeds under; ours repeats one netted oval and flat strips",
    "score": 80
   },
   {
    "square": "B2",
-   "shows": "skull and vertebrae, layered patched stitched hide, reed-bundle post",
+   "shows": "skull with sockets and teeth, vertebrae, ribs, patched stitched hide, lashed straw post",
    "ours": [
     2.6,
-    3.2,
-    5.0,
-    6.6
+    3.3,
+    4.6,
+    6.9
    ],
    "render": 1,
-   "there": "skull, vertebrae, hide wall, thatch post",
-   "says": "skull and bone are smooth uniform cream with no stains or depth; hide wall flat, patches without ragged overlap",
-   "score": 70
+   "there": "skull, horns and neck spikes beside the straw post and hide",
+   "says": "study richer: modelled sockets, teeth, vertebrae, ribs, ragged stitched skins; ours is a streaked lumpy log shape and plain hide",
+   "score": 68
   },
   {
    "square": "B3",
-   "shows": "arched door of bundled reed, stitched patchwork hides, bone and fishbone charms, handle",
+   "shows": "hide door in a lashed double arch, sewn patches, fishbones and tooth necklace, handle",
    "ours": [
-    4.6,
-    3.0,
-    6.6,
-    6.2
+    4.3,
+    3.5,
+    6.4,
+    7.0
    ],
    "render": 1,
-   "there": "reed door arch, stitched hide, bone strings",
-   "says": "hides flat, stitches short dashes; no fishbones or tooth necklace; gap at head of door shows white; second hoop sits askew",
+   "there": "hide door in the double arch with bone strings",
+   "says": "study richer: layered stitched skins with grime, fish skeletons, tooth necklace, handle; ours flat patches, scattered dashes, smooth dowels",
    "score": 68
   },
   {
    "square": "B4",
-   "shows": "stretched hide on lashed frame, smoking fire, rack of hams, pots and basket",
+   "shows": "straw post, rack of hams with smoke, hide laced in a frame, pot and basket",
    "ours": [
-    7.3,
-    3.8,
-    9.9,
-    6.8
+    6.6,
+    3.3,
+    9.0,
+    7.0
    ],
    "render": 1,
-   "there": "rib tusk, fish trap, baskets, pots, net shelter with smoke",
-   "says": "as rich or richer; no stretched hide frame on this side (one stands at far left)",
-   "score": 93
+   "there": "straw post, wrapped tusk, meat racks, trap, baskets, pots, lean-to",
+   "says": "nearly as full; study has the laced hide frame and soot, ours tusk is clean smooth cream and no frame on this side",
+   "score": 90
   },
   {
    "square": "C1",
-   "shows": "wet mud with ruts, grass tufts, bones, skull teeth",
+   "shows": "skull's teeth and jaw on wet mud, grass, loose bones",
    "ours": [
-    0.5,
-    6.4,
-    3.8,
-    9.6
+    0.8,
+    6.2,
+    3.9,
+    8.9
    ],
    "render": 1,
-   "there": "crocodile jaw on dirt",
-   "says": "teeth are faceted cones and jawbones smooth blocks; bare of bones and debris around",
-   "score": 65
+   "there": "lower jaw with cone teeth lying on dry dirt by the frame foot",
+   "says": "study richer: curved fanged teeth, modelled jaw; ours is a thin flat angular ribbon with faceted cones",
+   "score": 66
   },
   {
    "square": "C2",
-   "shows": "rib bones leaning on reed bundles, thatch post foot, mud banked at base",
+   "shows": "jaw, leaning ribs, bound reed sill, foot of straw post banked in mud",
    "ours": [
-    3.4,
+    3.2,
     5.6,
-    5.0,
-    8.2
+    4.6,
+    7.6
    ],
    "render": 1,
-   "there": "post foot, jaw end, two small bones",
-   "says": "post goes straight into flat ground: no leaning ribs, reed bundles or banked mud",
-   "score": 65
+   "there": "jaw ends and straw post foot on flat dirt",
+   "says": "study richer: ribs leaning in, bound reed sill, mud banked at the foot; ours post goes into flat ground and jaw ends are capped",
+   "score": 66
   },
   {
    "square": "C3",
-   "shows": "door foot: posts, rails, stitched hide, churned mud with footprints",
+   "shows": "door foot and posts in worked mud with footprints, hide stained with splash",
    "ours": [
-    4.8,
-    5.2,
-    6.9,
-    8.0
+    4.2,
+    5.7,
+    6.6,
+    7.6
    ],
    "render": 1,
-   "there": "door foot, rails, straw strewn",
-   "says": "hide has no mud or wear at base; straw is flat crossed sticks like decals",
-   "score": 72
+   "there": "door foot: flat hide, posts and straw mats",
+   "says": "study richer: footprints, splashed and worn hide foot; ours hide is clean to the ground and straw lies as square stick mats",
+   "score": 70
   },
   {
    "square": "C4",
-   "shows": "post foot, basket, pots, bones, sticks, puddled mud",
+   "shows": "post foot, basket, sticks, pots, bones and mud litter",
    "ours": [
-    7.2,
-    5.4,
-    10,
-    8.8
+    6.6,
+    5.2,
+    9.8,
+    7.8
    ],
    "render": 1,
-   "there": "fish trap, baskets, jars, bones, straw",
-   "says": "goods richer; straw flat and bones plain rods; no banked litter at wall foot",
-   "score": 86
+   "there": "post foot, tusk, trap, baskets, pots, bones, straw",
+   "says": "goods richer in ours; ground litter plainer: smooth knob bones, flat straw, brown half-balls, no banked muck",
+   "score": 88
   }
  ],
- "whole_sha": "63aa189a9297fe4668234fdc36b71c17651e97b7819a76dabf30c47631124d1d"
+ "whole_sha": "c0d0e5c37d19d04ffe8a88db6f6dcaac3f23f94e0f6fac0b4cdcf21e4ac9ef7b"
 }

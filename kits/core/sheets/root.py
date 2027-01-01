@@ -249,7 +249,7 @@ def heart(N=2048, metres=2.4, seed=71):
     return C, h, shine, metres
 
 
-def withies(N=2048, metres=1.6, seed=7, pitch=.021, stakes=14, tones=((124, 96, 62), (92, 68, 44), (150, 124, 84), (104, 84, 62), (78, 54, 36)), wild=1., green=.25):
+def withies(N=2048, metres=1.6, seed=7, pitch=.032, stakes=12, tones=((124, 96, 62), (92, 68, 44), (150, 124, 84), (104, 84, 62), (78, 54, 36)), wild=1., green=.25):
     """A wall of wicker laid rod by rod: each withy has its own thickness, colour and wander, bellies over one stake and sinks behind the next, ends, and is overlapped by the next one,
     its butt standing proud; here and there two thin ones run as a pair, one has slipped and shows the stake, one has lost its bark. The withies run along u and both ways close on themselves.
     pitch: metres from one withy to the next. wild: 0 a fine basket's evenness, 1 a wall woven in a week, 1.6 an old one."""
@@ -265,18 +265,18 @@ def withies(N=2048, metres=1.6, seed=7, pitch=.021, stakes=14, tones=((124, 96, 
         if split is not None: k = (np.abs(q-split[0]) < split[1][None]*.16) & on; c[k] *= .34; z[k] -= r.mean()*.35
         Zr, Cr, Sr = Z_[R], C_[R], S_[R]; Zr[see], Cr[see], Sr[see] = z[see], c[see], shine; Z_[R], C_[R], S_[R] = Zr, Cr, Sr
     for k in range(stakes):                                    # the stakes stand upright, half hidden: drawn as columns
-        r = pit*g.uniform(.62, .84); cx = at[k]+pit*.22*np.sin(tau*x/N+g.uniform(0, tau))*wild; d = (x[None]-cx[:, None]+N/2) % N-N/2; q = d/r; on = np.abs(q) < 1; z = np.where(on, np.sqrt(np.clip(1-q*q, 0, 1))*r-.30*pit, -1e9); see = z > Z_; c = P[int(g.integers(len(P)))]*.72*(1+.2*grain.T)[..., None]; Z_[see], C_[see], S_[see] = z[see], np.broadcast_to(c, (N, N, 3))[see], .14
+        r = pit*g.uniform(.62, .84); cx = at[k]+pit*.22*np.sin(tau*x/N+g.uniform(0, tau))*wild; d = (x[None]-cx[:, None]+N/2) % N-N/2; q = d/r; on = np.abs(q) < 1; z = np.where(on, np.sqrt(np.clip(1-q*q, 0, 1))*r+.02*pit, -1e9); see = z > Z_; c = (.35*P[int(g.integers(len(P)))]+.65*np.mean(P, 0))*.62*g.uniform(.88, 1.12)*(1+.2*grain.T)[..., None]; Z_[see], C_[see], S_[see] = z[see], np.broadcast_to(c, (N, N, 3))[see], .14
     own = np.searchsorted(at, x)/1.; phase = np.interp(x, np.r_[at[-1]-N, at, at[0]+N], np.arange(-1, stakes+1))
     for j in range(n):
-        y0 = (j+.5+.20*wild*g.normal())*pit; twin = g.random() < .16*wild; slip = g.random() < .07*wild
-        for t in ((-.24, .30), (.24, .30)) if twin else ((0., g.uniform(.46, .66)),):
-            way = np.cos(math.pi*(phase+j)); way = np.sign(way)*np.abs(way)**.7; base = way*pit*.46+(.10*pit*wave(2, 9) if wild else 0)
-            cy = y0+t[0]*pit+pit*.15*wild*wave(1, 7)-(pit*.55*np.exp(-((x-g.uniform(0, N))/(gap*.8))**2) if slip else 0); r = pit*t[1]*(1+.10*wild*wave(1, 5)); rows = np.arange(int(cy.min()-r.max()-2), int(cy.max()+r.max()+3))
-            a, b = P[int(g.integers(len(P)))], P[int(g.integers(len(P)))]; run = np.clip(.5+.45*wave(1, 4), 0, 1)[:, None]; tone = (a*(1-run)+b*run)*g.uniform(.66, 1.22); bare = np.clip((wave(1, 6)-1.0)*2, 0, .6)[:, None]*(g.random() < .22); tone = tone*(1-bare)+lin(186, 160, 112)*bare
+        y0 = (j+.5+.11*wild*g.normal())*pit; twin = g.random() < .16*wild; slip = g.random() < .07*wild
+        for t in ((-.23, .25), (.23, .25)) if twin else ((0., g.uniform(.38, .53)),):
+            way = np.cos(math.pi*(phase+j)); way = np.sign(way)*np.abs(way)**.7; base = way*pit*.80+(.10*pit*wave(2, 9) if wild else 0)
+            cy = y0+t[0]*pit+pit*.10*wild*wave(1, 7)-(pit*.55*np.exp(-((x-g.uniform(0, N))/(gap*.8))**2) if slip else 0); r = pit*t[1]*(1+.10*wild*wave(1, 5)); rows = np.arange(int(cy.min()-r.max()-2), int(cy.max()+r.max()+3))
+            a, b = P[int(g.integers(len(P)))], P[int(g.integers(len(P)))]; run = np.clip(.5+.45*wave(1, 4), 0, 1)[:, None]; tone = (a*(1-run)+b*run)*g.uniform(.84, 1.18)*(.80+.34*np.clip(way, -1, 1))[:, None]; bare = np.clip((wave(1, 6)-1.0)*2, 0, .6)[:, None]*(g.random() < .22); tone = tone*(1-bare)+lin(186, 160, 112)*bare
             end = g.uniform(0, N); d = (x-end) % N; r = r*np.clip(d/(gap*.25)+.55, 0, 1); base = base+.55*pit*np.exp(-d/(gap*.30)); cy = cy-pit*.30*np.exp(-d/(gap*.35))          # its butt lies over the thin end of the last
             tone = np.where((d < pit*.30)[:, None], lin(168, 138, 92), tone); lay(rows, cy, np.maximum(r, .6), base, tone, .20+.10*float(g.random()), (g.uniform(-.4, .4), np.clip((wave(2, 9)-.8)*3, 0, 1)))
     h = Z_/px; low = blur(Z_, pit*.9); lower = blur(Z_, pit*2.6); deep = np.clip((low-Z_)/(pit*.75), 0, 1); hollow = np.clip((lower-low)/(pit*.5), -.4, 1)
-    C = C_*(1-.88*deep**.8)[..., None]*(1-.30*hollow)[..., None]; damp = ease(noise(seed+4, 1, 8, 1.5, shape=(N, N)), .3, 1.7)[..., None]; C = C*(1-.26*damp); C = mix(C, C*lin(120, 150, 88)*3.2, ease(noise(seed+5, 1, 14, 1.4, shape=(N, N)), .6, 2.)*green)
+    C = C_*1.22*(1-.90*deep**.8)[..., None]*(1-.30*hollow)[..., None]; damp = ease(noise(seed+4, 1, 8, 1.5, shape=(N, N)), .3, 1.7)[..., None]; C = C*(1-.26*damp); C = mix(C, C*lin(120, 150, 88)*3.2, ease(noise(seed+5, 1, 14, 1.4, shape=(N, N)), .6, 2.)*green)
     c, h, s = field.develop(np.clip(C, 0, 1).astype('f4'), (h*.85).astype('f4'), np.clip(S_, .05, 1).astype('f4'), metres, 'wood', .55); return c, h, s, metres
 
 

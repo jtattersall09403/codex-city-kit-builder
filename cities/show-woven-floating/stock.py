@@ -28,7 +28,7 @@ def _straw():                                  # the straw of the thatch laid st
     c, h, s, m, a = fibre.sheet(L, 2048)
     strand.shag(c, h, s, a, L.straw, hem=strand.FINE)
     strand.reeds(c, h, s, L.cane, seed=4, stain=.8)
-    strand.plaited(c, h, s, (204, 172, 118), (126, 94, 62), seed=4)
+    strand.plaited(c, h, s, (226, 194, 134), (96, 66, 40), seed=4)
     strand.trodden(c, h, seed=4, wear=.35)
     return c, h, s, m, a
 

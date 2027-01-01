@@ -3,67 +3,72 @@
   "book-bells-6.jpg"
  ],
  "renders_sha": [
-  "eade82dd8240ddc0541b33f23f8857913802cb5b74e6056477a9214131a340bb"
+  "8ea0301475c04ac6244b629b1c4975b495c88d73ff606b7e2545bb898042ba2c"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "as full and well painted as the study; poorer in flat blotch wear, block books, and few small things among the shelves"
+   "score": 93,
+   "says": "full and rich; torn mat backing and a loose stick at the mouth, mat with no fringe and a duller weave, flat speckle wear and stepped frieze edges"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "painted frieze between two mouldings above a shelf",
-   "wrong": [
-    "flaked patches on the frieze are hard flat brown blots like spatter"
-   ],
-   "small": []
+   "shows": "painted frieze of boats, birds and figures, shelf top with books, clay wall",
+   "wrong": [],
+   "small": [
+    "frieze top and bottom edges are hard stepped cut-outs",
+    "stand-in: books are plain blocks"
+   ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "frieze, clay wall and a faceted lantern",
-   "wrong": [
-    "dark flecks on the frieze read as punched holes or flies, not wear"
-   ],
-   "small": []
+   "shows": "frieze, hanging faceted lantern, dome rib, shelf top",
+   "wrong": [],
+   "small": [
+    "frieze top and bottom edges are hard stepped cut-outs",
+    "wear on the paint is flat speckle"
+   ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "frieze between two lanterns over shelf tops",
-   "wrong": [
-    "brown blots repeat along the frieze with sharp pixel edges"
-   ],
-   "small": []
+   "shows": "two lanterns before the frieze, dome with thin cracks",
+   "wrong": [],
+   "small": [
+    "frieze top and bottom edges are hard stepped cut-outs",
+    "dome cracks are thin flat lines"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "frieze, a hung lantern and tall stacked books",
+   "shows": "lantern on a rope, frieze, book shelf top",
    "wrong": [],
    "small": [
-    "stand-in: books are plain blocks leaning in the top shelf"
+    "frieze top and bottom edges are hard stepped cut-outs",
+    "stand-in: book stacks are plain blocks"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "left shelf unit and the roped round hatch",
+   "shows": "shelf unit with books beside the round lashed mouth",
    "wrong": [],
    "small": [
-    "hatch peg and ropes run into the left shelf post"
+    "stand-in: books are plain blocks"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "roped round hatch, bare clay wall and back shelf",
+   "shows": "right half of the lashed mouth, wall, back shelf, chair back",
    "wrong": [
-    "a thin curved dark stick is stuck on the clay wall above the hatch, holding nothing and hung from nothing"
+    "mat backing behind the lashed mouth has a ragged torn edge that shows wall through",
+    "a thin dark stick hangs on the bare wall, held by nothing"
    ],
    "small": []
   },
@@ -89,32 +94,37 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "foot of the left shelf and hatch over the mat edge",
-   "wrong": [
-    "row of red-brown spikes hangs under the hatch ring like paper teeth"
-   ],
-   "small": []
+   "shows": "foot of the shelf unit, foot of the mouth ring, mat edge",
+   "wrong": [],
+   "small": [
+    "short brown stubs under the ring read as teeth",
+    "mat edge is a plain cord with no fringe"
+   ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "woven mat and the chair leg",
+   "shows": "woven mat, chair legs, clay floor",
    "wrong": [],
-   "small": []
+   "small": [
+    "mat is flat with a plain edge"
+   ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "chair, woven mat and desk legs",
+   "shows": "chair, desk legs, woven mat",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "foot of the right shelf unit along the mat",
+   "shows": "foot of the right shelves, clay floor, mat edge",
    "wrong": [],
-   "small": []
+   "small": [
+    "mat edge is a plain cord with no fringe"
+   ]
   }
  ],
  "enough": "one round room seen whole from its door"

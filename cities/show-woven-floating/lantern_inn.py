@@ -403,7 +403,7 @@ def hull_store():
     for i, (x, y) in enumerate(((-.62, -1.52), (.05, -1.62), (-.30, -1.12))):
         m.add(wares.barrel(("rice", "roots", "rice")[i], P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .28, 5+i), (x-1.0, y, 0), i*1.3, tint=.5)
     for i, (s_, n_) in enumerate(((.07, 44), (.13, 30), (.93, 44), (.87, 30), (.20, 10), (.80, 10))):          # the bilge grows its own garden along the seams
-        TH.moss_on(m, P, [np.asarray(S_(u, s_), float)-np.asarray(out_(u, s_), float)*.06 for u in np.linspace(.03, .97, 24)], n_, 60+i, (.06, .20), (.12, .30), .8)
+        TH.moss_on(m, P, [np.asarray(S_(u, s_), float)-np.asarray(out_(u, s_), float)*.06 for u in np.linspace(.03, .97, 24)], n_, 60+i, (.06, .20), (.12, .30), .42)
     r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):
@@ -418,7 +418,7 @@ def hull_store():
         r.by_wall(f"store{i+1}", n, s*TAU/4, why, start=(x, 0), skip=.2)
     r.lamp(F.lamp(P, "rope", .40, 3, .6), (-.55, 1.05, 2.36), 0., "lamp1")
     r.lamp(F.lamp(P, "rope", .40, 5, .6), (3.0, -.35, 2.30), 0., "lamp2")
-    r.lamp(F.lamp(P, "rope", .30, 6, .5), (-2.5, -1.35, 2.02), 0., "lamp3", light=False, why="it burns low; the other two light the hull, and its cap would throw a blot on the beams")
+    r.lamp(F.lamp(P, "rope", .30, 6, .5), (-1.75, -1.55, 1.78), 0., "lamp3")
     r.left = [dict(id="way", at="zone:A", why="casks are rolled down the middle")]
     r.gives = [dict(kind="treasure", what="smugglers' silver and moon sugar behind the painted heron", new=True)]
     return r

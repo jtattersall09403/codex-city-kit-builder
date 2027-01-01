@@ -1,0 +1,246 @@
+{
+ "renders": [
+  "tower-and-shell-1.jpg",
+  "tower-and-shell-3.jpg"
+ ],
+ "renders_sha": [
+  "5c2ce96d168a1b52302a5bf5f9059c0458bd72bc3b86587aa6f9a4a7d21200db",
+  "8f1a7d7053715084dc015ce919bcf7f6e7d2c2e95e8e794e682afc9507497046"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 80,
+   "says": "short of the study in foreground dressing (nets, traps, jetty, weed, barnacles), in flat weed and lily cards, faceted big shells and a flat patch"
+  },
+  {
+   "render": 2,
+   "score": 83,
+   "says": "tower thatch, gallery, door frame and stair are close to the study; flat mat, door buried in thatch and card reed fence fall short"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "wicker dome top with ribs and a barred round window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "dome crown with reed finial and thatched tower cap",
+   "wrong": [],
+   "small": [
+    "loose twigs stick out of the dome ribs like stray nails",
+    "tower cap thatch is lumpy flat flakes with little layered edge"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "sky with a scrap of tower rail and tree tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "shell dome finial and the bare pole frame in front",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "basket dome side on a reed float ring, grass and trees",
+   "wrong": [
+    "the patch on the dome is a flat cross-hatched disc pasted on, a see-through grid with a sharp oval edge"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "basket dome with window, float ring, stilts, thatch tower behind",
+   "wrong": [
+    "a loose scrap of net lies flat on the upper dome, reading as a texture fault"
+   ],
+   "small": [
+    "the underside between the stilts is a plain dark wall"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "fish drying rack, reed boat, float lamp, posts, tower stair",
+   "wrong": [],
+   "small": [
+    "hung fish read as flat orange pads",
+    "tower thatch behind is smeared flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "shell covered dome with lit window behind a curved pole frame",
+   "wrong": [
+    "the lit window shows dark blots that read as a cartoon face behind the bars",
+    "dark weed hangs in mid air between the pole frame and the dome as flat ragged cards"
+   ],
+   "small": [
+    "the pole frame stands as a separate cage in front of the closed shell wall"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "woven wattle fence in the water with reeds",
+   "wrong": [
+    "weed on the fence is flat dark green rectangles stuck to its face"
+   ],
+   "small": [
+    "stand-in: reeds and grass standing in water are plain blades"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "wattle fence end with lily pads",
+   "wrong": [
+    "weed on the fence is flat dark green rectangles, hung like painted strips"
+   ],
+   "small": [
+    "lily pads are flat angular polygons",
+    "lily flowers are a few flat spikes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "open water with lily pads and the float lamp",
+   "wrong": [],
+   "small": [
+    "lily pads are flat sparse polygons of one shape"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "shell heap on a reed ring with two frame poles, grass",
+   "wrong": [
+    "the big shells are faceted six sided lumps with a stretched stripe texture, plainly polygonal close up"
+   ],
+   "small": [
+    "the reed ring has no weed or barnacle growth at the waterline"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "sky with reed fence tips and the lamp post cap",
+   "wrong": [
+    "reed fence tips break into floating speckles detached from their stems"
+   ],
+   "small": [
+    "the post cap is a flat faceted disc"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "tower gallery with rail and braces, left side",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "tower gallery with rail and braces, right side, and a window",
+   "wrong": [
+    "gallery braces run straight across the barred window, passing in front of its opening"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "sky only",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "lamp post with hung lantern before a reed fence",
+   "wrong": [
+    "reed fence is flat cut-out cards with ragged speckled edges, its bundles read as painted sheets"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "thatched tower wall with arched door frame and hoops on the wall",
+   "wrong": [],
+   "small": [
+    "two hoops on the wall hang on no peg and read as a stuck on ring shape"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "thatched tower side with the outside stair",
+   "wrong": [],
+   "small": [
+    "the stair winds out of sight behind the tower; its top landing is not seen"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "trees, reed stooks and the fish rack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "stump, posts and reed fence close by",
+   "wrong": [
+    "the post stump and post at the left are plain stretched bark blocks with a flat sawn top and no end grain"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "door foot, thatch skirt and a woven mat on the ground",
+   "wrong": [
+    "a thatch skirt covers the bottom third of the door, so it could not be opened or walked through",
+    "the doormat is a flat sheet with a hard square border and a torn paper edge"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "foot of the outside stair and fish traps",
+   "wrong": [],
+   "small": [
+    "the bottom tread has no footing and reads as resting on one stringer end"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "fish traps heaped by reed stooks and the fish rack",
+   "wrong": [
+    "the fish traps pass through one another in the heap"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "from the lagoon and under the tower: the basket hall, both domes, the tower and the fences"
+}

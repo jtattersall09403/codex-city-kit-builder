@@ -1,0 +1,249 @@
+{
+ "renders": [
+  "reed-island-6.jpg",
+  "reed-island-7.jpg"
+ ],
+ "renders_sha": [
+  "38ef46fd169d846b0e10715c3bfc09ff384edc1c13705e7d69637580819ae90e",
+  "6a98766d97c1119927deb52c8effbaa497f00cb585dedf45d119da7cbd64c60f"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 91,
+   "says": "as full as the study or fuller; short in see-through ragged straw patches on the bolsters, a mat floor in hard-edged overlapping sheets and rope bands that repeat alike"
+  },
+  {
+   "render": 2,
+   "score": 90,
+   "says": "as full; short in the same straw patches and floor sheets, hung shells that read as folded paper shades, and a plainer flat end wall"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "woven vault, two rails, arch rib with rope bands, a hung fish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "vault ribs and hanging amber lamp",
+   "wrong": [],
+   "small": [
+    "lamp shows a dark hard-edged triangle through the glass"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "ribs, lattice head, hung shells and a shell basket",
+   "wrong": [],
+   "small": [
+    "shells are small flat shapes on thin strings"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "woven wall, rails, rope and rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "hung woven basket, arch pillar, rolled mat on pegs, window",
+   "wrong": [],
+   "small": [
+    "stand-in: lidded basket hangs flat on the wall with no peg or cord seen"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "window, hung cloth, fish and herbs, shelves on cords, end lattice, tripod",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "end lattice, hung lamp, shelves, net on pegs, baskets",
+   "wrong": [],
+   "small": [
+    "end lattice is one even grid, flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "coils of rope on a rail before a window, pillar, herbs",
+   "wrong": [],
+   "small": [
+    "rope coils cover most of the window"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "bolster bench on the floor by the wall and pillar",
+   "wrong": [
+    "straw on the bolster is a see-through pixel-edged patch that reads as torn paint"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "bolsters, mats, hearth and tripod",
+   "wrong": [],
+   "small": [
+    "loose straw is thin stick lines",
+    "floor mats are flat sheets with hard straight edges and pixel straw fringes, stuck one over another"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "hearth, mats, bolster bench, a black cord on the floor",
+   "wrong": [
+    "straw on the bolster is a see-through pixel-edged patch that reads as torn paint",
+    "floor mats are flat sheets with hard straight edges and pixel straw fringes, stuck one over another"
+   ],
+   "small": [
+    "black wavy cord on the floor reads as a snake or a crack"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "bolster end, wide basket, small pot, woven wall",
+   "wrong": [
+    "straw on the bolster is a see-through pixel-edged patch that reads as torn paint"
+   ],
+   "small": [
+    "stand-in: pot and basket fair"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "arch pillar with rope bands and rails",
+   "wrong": [],
+   "small": [
+    "rope bands are flat wide straps of one repeated twist"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "vault ribs, hung shells, basket of shells, net string",
+   "wrong": [
+    "hung shells are flat folded cones that read as paper lampshades"
+   ],
+   "small": [
+    "a dark flat disc in the vault"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "vault ribs and hung shells",
+   "wrong": [
+    "hung shells are flat folded cones that read as paper lampshades"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "hanging basket of shells, herbs, fish",
+   "wrong": [],
+   "small": [
+    "shells in the basket are stacked faceted discs"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "pillars, peg rail with nets and cords",
+   "wrong": [],
+   "small": [
+    "net and cords very thin"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "rope coil, fish trap, arched door in the end wall, tripod pot",
+   "wrong": [
+    "straw on the bolster is a see-through pixel-edged patch that reads as torn paint"
+   ],
+   "small": [
+    "end wall is flat upright canes"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "low table, bolsters, hung trap and fish, wall mat, rolled mat",
+   "wrong": [
+    "straw on the bolster is a see-through pixel-edged patch that reads as torn paint"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "window, hung woven cloth, herbs, fish",
+   "wrong": [],
+   "small": [
+    "stand-in: fish size fair"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "bolster by wall and pillar",
+   "wrong": [
+    "straw on the bolster is a see-through pixel-edged patch that reads as torn paint"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "bolsters, mats and hearth",
+   "wrong": [
+    "straw on the bolster is a see-through pixel-edged patch that reads as torn paint",
+    "floor mats are flat sheets with hard straight edges and pixel straw fringes, stuck one over another"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "hearth, floor mats, loose straw, sticks, bolsters",
+   "wrong": [
+    "floor mats are flat sheets with hard straight edges and pixel straw fringes, stuck one over another",
+    "straw on the bolster is a see-through pixel-edged patch that reads as torn paint"
+   ],
+   "small": [
+    "sticks on the floor lie like cracks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "bolster end and pillar",
+   "wrong": [
+    "straw on the bolster is a see-through pixel-edged patch that reads as torn paint"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "the hall from both its ends"
+}

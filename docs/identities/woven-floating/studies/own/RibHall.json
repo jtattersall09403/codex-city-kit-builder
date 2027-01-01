@@ -1,0 +1,275 @@
+{
+ "renders": [
+  "leviathan-camp-7.jpg",
+  "leviathan-camp-6.jpg"
+ ],
+ "renders_sha": [
+  "a58a33c99c2e09f76dd107792e1dbb87ce9b78a752fdbaba15ed1fdcb3787688",
+  "c4d67502854d8cb30c2f9dd435e57cc4c575a7c14462e7200fb4921914f35852"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 84,
+   "says": "as full and warm; hide walls are smeared or shard-patched sheets, the pouches blank, the fur flat layers and the curtain satin; frame, hearth and floor mats are level"
+  },
+  {
+   "render": 2,
+   "score": 79,
+   "says": "as full; curtain with a black slot fills the middle, the lamp foot is a black blob, the bed cloth reads as a lizard and the wall patches as shards"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "hung herbs and fish over a rail, hide wall, shelf cords",
+   "wrong": [
+    "dark angular shards and loose stitch dashes on the hide wall read as rendering faults"
+   ],
+   "small": [
+    "rail ends are plain hexagons"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "rib arches, spine along the ridge, herbs, fish, lamp",
+   "wrong": [
+    "roof hides show hard straight polygon patches and triangle shadows"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "spine, ribs, lamp, herbs and fish on a cord",
+   "wrong": [
+    "roof patches are angular flat shards, not sewn hide"
+   ],
+   "small": [
+    "pale blue fish is a flat cut shape"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "hung grain bundle, rib, rail, hide wall",
+   "wrong": [
+    "lower right of the wall is a smeared blurred hide patch with a dark blot"
+   ],
+   "small": [
+    "leaves and ears are flat cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "coil on a rail, pouch, hung two-tier shelf with cups",
+   "wrong": [
+    "pouch is a faceted blank lump with a stick stuck on it"
+   ],
+   "small": [
+    "stand-in: cups and dishes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "pleated brown curtain on a pole, low table",
+   "wrong": [
+    "curtain is evenly pleated glossy satin, not hide or woven cloth"
+   ],
+   "small": [
+    "stand-in: white things on the table are plain lumps"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "peg rail with coils and rolled mat, round window, beds and jars",
+   "wrong": [],
+   "small": [
+    "string of fish is a row of like pale pills",
+    "stand-in: jars"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "post, hide on the wall, hung pouch, top of a hide frame",
+   "wrong": [
+    "wall texture at upper right is stretched into horizontal streaks",
+    "pouch is a blank faceted lump"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "bed with a fur, hide wall, post foot",
+   "wrong": [
+    "fur is stacked flat sheets with identical cut edges, like layers of card",
+    "wall has a black crack line with dashes that reads as a tear in the mesh"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "woven floor mats, straw, rope coil, hearth rim, table",
+   "wrong": [],
+   "small": [
+    "straw is thin flat strands in patches",
+    "stand-in: loose things on the table"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "hearth with pot on its tripod, jar, bed",
+   "wrong": [],
+   "small": [
+    "hearth rim crack is a painted decal",
+    "stand-in: jar"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "hide laced on a leaning frame, floor, wall",
+   "wrong": [],
+   "small": [
+    "hide is tied at the sides only and the bottom rail is bare"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "rib, purlin and hide roof",
+   "wrong": [
+    "roof hide is covered in hard angular dark shards with dashes scattered on them"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "hung herbs, netted ham, fish on a cord, two lamps",
+   "wrong": [
+    "lamp panes are flat blank orange with white hard edges"
+   ],
+   "small": [
+    "netted ham is a faceted egg"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "big lamp, ribs, fish and herbs",
+   "wrong": [
+    "the big lamp's foot is a black faceted bowl with no detail, looming over the room"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "hanging bundles and a large netted ham",
+   "wrong": [
+    "netted ham is a faceted lump with a painted net, glaring close to the eye",
+    "leaf bundles are flat dark cards"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "rail with rope coil, rolled mat on slings, hung trap, window",
+   "wrong": [],
+   "small": [
+    "coil turns are thick angular tubes",
+    "trap is flat on the wall"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "windows, hides on frames, sacks, bed",
+   "wrong": [
+    "wall patches are flat dark polygons that read as stains or holes"
+   ],
+   "small": [
+    "stand-in: tied sacks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "long curtain on a pole",
+   "wrong": [
+    "a black slot runs down the middle of the curtain like a hole in the mesh",
+    "curtain is glossy regular tubes, not hide or weave"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "two rope coils on a post, hide wall",
+   "wrong": [
+    "stitch dashes are strewn over the wall away from any seam"
+   ],
+   "small": [
+    "coils sit flat on the post like stickers"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "bed with a sacking cloth, hung trap with floats, basket",
+   "wrong": [
+    "the cloth on the bed is a stiff flat shape with pointed corners in the air, reads as a dead lizard"
+   ],
+   "small": [
+    "stand-in: basket"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "jar, beds, woven floor mats",
+   "wrong": [
+    "a pale washed-out strip lies across the floor mats like a ghost decal"
+   ],
+   "small": [
+    "stand-in: jars"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "curtain foot, slatted table with shelf and a great bone",
+   "wrong": [
+    "curtain hangs as a row of stiff pipes with round cut ends above the floor"
+   ],
+   "small": [
+    "stand-in: jar",
+    "bone on the shelf is smooth cream"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "slatted table top with jar, green blades and a bent stick",
+   "wrong": [
+    "a bent striped stick stands up from the table for no use, reads as a broken piece",
+    "green blades are flat folded cards"
+   ],
+   "small": [
+    "stand-in: jar"
+   ]
+  }
+ ],
+ "enough": "the hall from both its ends"
+}

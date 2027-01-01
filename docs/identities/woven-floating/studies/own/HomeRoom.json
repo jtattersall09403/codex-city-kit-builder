@@ -1,0 +1,137 @@
+{
+ "renders": [
+  "reed-island-8.jpg"
+ ],
+ "renders_sha": [
+  "1f1fcf44efedaf0faaac86551e8c9ea9d05d5eab3eb0693e93629a7d731a4d07"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 90,
+   "says": "as full or fuller; short in thin faint posts where the study has thick lashed timber, flat mat sheets with cut edges, one smooth blanket slab per bed and flat hung shells and leaves"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "line of hung fish and leaf bundles over a window",
+   "wrong": [
+    "the hung leaf-shaped pieces are flat cards, cut flat against the fish"
+   ],
+   "small": [
+    "stand-in: fish size fair"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "fish on a line, sheaf, amber lamp",
+   "wrong": [],
+   "small": [
+    "sheaf head is a pixelled card",
+    "lamp shows a hard dark diamond"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "candle and dish on a shelf, hung herbs",
+   "wrong": [],
+   "small": [
+    "stand-in: candle and dish fair"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "hung herbs before a window",
+   "wrong": [],
+   "small": [
+    "one dark leaf bundle reads as a flat black fan"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "cane wall, rails, window, red blanket",
+   "wrong": [],
+   "small": [
+    "rail pieces overlap end to end with a visible step"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "rolled mat, fish trap, gourd, lattice chest, small bed",
+   "wrong": [],
+   "small": [
+    "the red blanket runs into the chest side",
+    "corner post is a thin reed bundle"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "hung shells, pouch, jars, small bed",
+   "wrong": [
+    "hung shells are three flat folded paper shapes on barely seen strings"
+   ],
+   "small": [
+    "stand-in: jars fair",
+    "pouch is a smooth blank lump"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "window, rail, rolled mat with fringe",
+   "wrong": [],
+   "small": [
+    "fringe is a flat pixelled card"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "bed of woven mat with rolled end, straw clump",
+   "wrong": [],
+   "small": [
+    "straw clump is a ball of short sticks",
+    "rolled end is a faceted flat spiral"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "floor mat, straw clump, slatted table",
+   "wrong": [],
+   "small": [
+    "stand-in: flat bread on the table",
+    "straw clump is a ball of short sticks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "two mugs on the table, floor mats",
+   "wrong": [
+    "floor mats are hard-edged flat sheets laid over one another, with pixel straw fringes that read as cut paper"
+   ],
+   "small": [
+    "stand-in: mugs fair"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "green blanket on a bed",
+   "wrong": [],
+   "small": [
+    "blanket is one smooth stiff slab with no hem or fold"
+   ]
+  }
+ ],
+ "enough": "one small room seen whole from its door"
+}

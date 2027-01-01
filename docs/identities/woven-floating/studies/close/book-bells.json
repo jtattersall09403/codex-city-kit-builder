@@ -7,13 +7,13 @@
   "book-bells-4.jpg"
  ],
  "renders_sha": [
-  "9658f86ab10a93a0c47749c629dfb1b31148a4a281928643551517c1c5ef9f88",
-  "c609a4f9b224b5523215a1dac9b006c2656289b425d24e70159965f4d1ee47bb",
-  "3f812b2b0f4957d0d8b2a6abb86d62a57e83da23b7eb4cd768a5da764c3e0dd5"
+  "f5986af8c26ec1dad592470ea251e78d9a243945ae6d7ae691bdd4037510040f",
+  "74681638ee926ad9a5708a8a5d70fe1ffafad34abddb0102d330327b69cbb474",
+  "6f8401eb880bfeb1acfda4c694c6784398ad9f86b25f3e5f21c4c79631731ab3"
  ],
  "whole": {
-  "says": "Same three buildings, full and well made. Short: centre tower top open with stitches floating in the air; hides one flat mottled sheet with no torn patch or mud splash; rafts on bare square pegs with no hanging straw; bell line on the tipi ends in mid-air",
-  "score": 92
+  "says": "same three buildings, full and well made; short in stitch pieces floating at the tower rims, flat grey hide patch with no torn patch or mud, rafts on square tabs with no hanging straw",
+  "score": 93
  },
  "squares": [
   {
@@ -21,8 +21,8 @@
    "shows": "free-standing tree in mist",
    "ours": null,
    "render": 1,
-   "there": "no built thing",
-   "says": "free-standing tree: not counted",
+   "there": "no tree in this place of ours",
+   "says": "free-standing tree, the game's own, not counted",
    "score": null
   },
   {
@@ -35,8 +35,8 @@
     3.4
    ],
    "render": 1,
-   "there": "tipi tip, crossed poles, lashing collar, painted pointed panels",
-   "says": "ours as rich or richer in form and lashing",
+   "there": "pole crown with lashed collar and pointed painted plank tips",
+   "says": "level: ours as crisp, grain and wear as rich",
    "score": 100
   },
   {
@@ -49,9 +49,9 @@
     3.3
    ],
    "render": 1,
-   "there": "centre tower top: lashed cane ring, stitched hides, finial",
-   "says": "study closed and capped with brackets; ours is open, panel ends stick up over the ring, sky shows under it and stitch pieces float beyond the hide edge",
-   "score": 80
+   "there": "flared tower top with lashed rope ring, stitched hides, mast",
+   "says": "study richer: closed cap, angular brackets and embossed hide; ours has stitch pieces floating beyond the hide edge",
+   "score": 88
   },
   {
    "square": "A4",
@@ -63,9 +63,9 @@
     3.4
    ],
    "render": 1,
-   "there": "right tower cap, finial, cane ring, stitched patched hides",
-   "says": "equal; hides a little more uniform",
-   "score": 96
+   "there": "hide cap with ring, mast, stitched panels",
+   "says": "study richer in open cane frame struts; ours has stitch dashes standing off the cap edge",
+   "score": 92
   },
   {
    "square": "B1",
@@ -77,9 +77,9 @@
     7.0
    ],
    "render": 1,
-   "there": "tipi flank, screen, jars, crate, raft edge",
-   "says": "as rich in painted panels, depth and wear; nothing short",
-   "score": 97
+   "there": "plank cone flank, painted screen, jars, hide heap, bundle raft",
+   "says": "level: planks and raft as rich; study's covered crates and baskets are a little fuller",
+   "score": 96
   },
   {
    "square": "B2",
@@ -91,9 +91,9 @@
     7.0
    ],
    "render": 1,
-   "there": "tipi front, screen, arched reed door, second screen, lantern post, line",
-   "says": "painting and joinery equal; line cloths are stiff flat strips and no moored boat here (boat is at centre raft)",
-   "score": 96
+   "there": "painted cone, screen, thatch arch door, second screen, lantern post",
+   "says": "near level: ours as layered and worn; study adds the moored reed boat",
+   "score": 97
   },
   {
    "square": "B3",
@@ -105,9 +105,9 @@
     6.9
    ],
    "render": 1,
-   "there": "centre tower waist with window, reed hut, awning, crates",
-   "says": "study richer: cross stitch bands, torn pale hide, mud and grime at foot; ours flat lumpy colour, grey patch reads as clay",
-   "score": 83
+   "there": "tower waist of stitched hides, lattice window, thatch lean-to, crates with hides",
+   "says": "study richer: torn pale patch, mud splash and grime at the foot, cross stitch bands; ours grey patch reads as flat clay",
+   "score": 88
   },
   {
    "square": "B4",
@@ -119,8 +119,8 @@
     6.8
    ],
    "render": 1,
-   "there": "right tower foot, ladder, patched hides, raft",
-   "says": "as rich in form and detail; hides uniform in wear",
+   "there": "tower foot of patched stitched hides with ladder, bundle raft",
+   "says": "near level: patchwork and stitching rich; study's lashed ladder head and struts richer",
    "score": 95
   },
   {
@@ -133,9 +133,9 @@
     7.3
    ],
    "render": 1,
-   "there": "lantern on reed float, rope to post",
-   "says": "built thing equal; float fringe is flat cut strips",
-   "score": 94
+   "there": "lamp in a lashed tripod on a reed float, rope to a post",
+   "says": "built thing level; float fringe is flat cut strips",
+   "score": 96
   },
   {
    "square": "C2",
@@ -147,9 +147,9 @@
     7.8
    ],
    "render": 1,
-   "there": "reed boat with raised ends and lashed bundles",
-   "says": "boat as rich; study's raft edge has hanging straw, ours none",
-   "score": 95
+   "there": "front of the middle raft with fat reed bundles curving up, crates, rope coil",
+   "says": "study richer in hanging straw at the waterline and a shaped reed boat; ours green stub under the bundles",
+   "score": 93
   },
   {
    "square": "C3",
@@ -161,9 +161,9 @@
     7.8
    ],
    "render": 1,
-   "there": "centre raft edge, rope post, boat, crates with hides",
-   "says": "study's raft has thick straw tufts over the water; ours has none, square wooden pegs under the bundles, crate hides are flat ragged cut-outs",
-   "score": 88
+   "there": "reed bundle raft, curved end, crates with hide sheets, coil post",
+   "says": "study richer: thick straw tufts over the water; ours has square pegs under the bundles and stiff flat hides",
+   "score": 89
   },
   {
    "square": "C4",
@@ -175,10 +175,10 @@
     7.2
    ],
    "render": 1,
-   "there": "right raft edge, boards, lantern float",
-   "says": "bundles stand on bare square pegs with gaps over the water; no straw hanging",
+   "there": "far raft edge, boards, float lamps",
+   "says": "study richer: fringe of straw at the edge; ours stands on flat square tabs with gaps over the water",
    "score": 87
   }
  ],
- "whole_sha": "5502145923c196da7dbd3964d9057b1d9a225302046d3ccbbd2a8c086350ae26"
+ "whole_sha": "a547c68e7b1d5f112ec1036c0390b589a02a3deec3503082d642aad15b8d25ff"
 }

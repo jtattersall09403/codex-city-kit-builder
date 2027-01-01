@@ -2,13 +2,15 @@
  "leave": "the third shelf ring near the floor, which would leave no way round; bunks on the floor: the families sleep on the shelves above the flood; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
  "study_sha": "6633b984ecfaa7eeee070ed59a6354940ec1d6b31e0eb628051b0bbded71d64a",
  "renders": [
-  "tower-and-shell-5.jpg"
+  "tower-and-shell-5.jpg",
+  "tower-and-shell-8.jpg"
  ],
  "renders_sha": [
-  "5b9b592f7125b9edd8c8990c4f18c198c01a34114d9a439bca3c2b25dc1c262c"
+  "335f0440947ea10481c226081015f3dc7bd7302367c8b30a48f700490ab875bf",
+  "5b2d1e6d02f1bb0a4f2095bd9da4b4a91f9bc79c4db0830c703de8dd51180193"
  ],
  "whole": {
-  "says": "Same tall tower room with galleries, boat, herbs, window, stair and ladders, well made. Study is much fuller around the walls and floor (bunks, hung goods, baskets, fire); ours has large stretches of repeated pole wall and bare plaster.",
+  "says": "Same tall tower room, well made. Study is much fuller around walls and floor (bunks, hung goods, baskets, herbs, struts); ours shows repeated pole wall, bare plaster, sawtooth lashings.",
   "score": 80
  },
  "squares": [
@@ -22,8 +24,8 @@
     5.4
    ],
    "render": 1,
-   "there": "shelf edge with pots, post, lashings, rope",
-   "says": "Underside and edge reed smear into noisy streaks; lashings sawtoothed; no herbs or net behind",
+   "there": "shelf edge log, pots, lashing, underside",
+   "says": "study richer: crisp chevron reed underside, net and herbs; ours noisy straw smear and sawtoothed lashings",
    "score": 76
   },
   {
@@ -36,9 +38,9 @@
     2.8
    ],
    "render": 1,
-   "there": "hung reed boat, herbs, drying leaves",
-   "says": "Boat big and well formed; reed drawn as loose scratchy lines; curved ring and struts not behind it",
-   "score": 84
+   "there": "hung reed boat, herbs, fish",
+   "says": "study richer: curved ring with struts and boat on visible slings; ours boat scratchy, no ring struts behind",
+   "score": 82
   },
   {
    "square": "A3",
@@ -50,8 +52,8 @@
     3.2
    ],
    "render": 1,
-   "there": "herb bunches, brush, cone ceiling edge",
-   "says": "Bunches good; no gallery edge, braces or net; wall plain",
+   "there": "ring collar, bunches, reed sheaf",
+   "says": "study richer: gallery edge, braces and net; ours bunches good but wall plain and poles end in air",
    "score": 78
   },
   {
@@ -64,9 +66,9 @@
     3.2
    ],
    "render": 1,
-   "there": "two herb bunches on a repeated pole wall",
-   "says": "No beam joint or rope; wall is one repeated pole pattern",
-   "score": 74
+   "there": "bare pole wall, rail",
+   "says": "study much richer: lashed beam joint, rope, herbs; ours repeated pole wall only",
+   "score": 70
   },
   {
    "square": "B1",
@@ -78,8 +80,8 @@
     7.8
    ],
    "render": 1,
-   "there": "shelf underside, post, lamp, net, shells",
-   "says": "Lamp and structure rich; few hung goods, no sacks or baskets; wall texture smeared",
+   "there": "post, lantern, net, hung shells",
+   "says": "study richer: sacks, strings, herbs and baskets; ours few hung goods, smeared wall",
    "score": 76
   },
   {
@@ -92,8 +94,8 @@
     7.4
    ],
    "render": 1,
-   "there": "gallery with rope rail, ladder, bedding, coils",
-   "says": "Nearly as rich; hung goods fewer",
+   "there": "gallery, rail, ladder, blankets, ropes",
+   "says": "nearly as rich; fewer hung goods",
    "score": 88
   },
   {
@@ -106,8 +108,8 @@
     7.4
    ],
    "render": 1,
-   "there": "window, gallery beam, stair head",
-   "says": "Window cut across by the beam; thin white seams along posts and steps; wall plain",
+   "there": "window, stair head, shelves",
+   "says": "window half cut by the landing, seams on planks, wall plainer",
    "score": 80
   },
   {
@@ -120,8 +122,8 @@
     5.8
    ],
    "render": 1,
-   "there": "pole wall, rope rail, post",
-   "says": "Rail good; wall is repeated fat poles with noisy straw, no fine reed or battens",
+   "there": "rail and rope before pole wall",
+   "says": "study richer: fine reed with battens and wear; ours fat repeated poles with noisy straw",
    "score": 80
   },
   {
@@ -134,37 +136,37 @@
     10
    ],
    "render": 1,
-   "there": "net, hanging reed strap, plaster wall, two sacks, shelf end",
-   "says": "Mostly bare plaster where study is full; low bunk ring left out on purpose, but nothing else fills the wall",
+   "there": "net, shells, sacks, plaster",
+   "says": "study much richer: bunk shelves with woven mats, patterned baskets; ours bare plaster and a hanging post end (low bunk ring left out on purpose)",
    "score": 58
   },
   {
    "square": "C2",
    "shows": "bunks, ladders, bench, jars, lashed reed bundles, hearth",
    "ours": [
-    2.6,
-    6.6,
-    5.0,
-    10
+    1.8,
+    1.2,
+    5.4,
+    7.4
    ],
-   "render": 1,
-   "there": "ladder, shelves with cups and jars, rope coils",
-   "says": "Good ladder and shelves; no bedding, hung strings, reed bundles or hearth",
-   "score": 72
+   "render": 2,
+   "there": "ladder, shelves, bench, reed bundles, hearth edge",
+   "says": "study richer: bunks with bedding, second ladder, hung strings; ours shelves and ladder good but thinner",
+   "score": 76
   },
   {
    "square": "C3",
    "shows": "tripod and cauldron over fire, ladder, bunks, sacks, baskets",
    "ours": [
-    4.4,
+    3.4,
+    2.8,
     6.8,
-    6.6,
-    10
+    9.8
    ],
-   "render": 1,
-   "there": "tripod with rope lashing, shelves behind",
-   "says": "Tripod well made; no fire, hearth or pot in frame; lashing is a stack of dark rings",
-   "score": 68
+   "render": 2,
+   "there": "tripod, cauldron, fire, hearth, mats",
+   "says": "nearly as rich at the hearth; study fuller behind with bunks, sacks, baskets; ours logs hollow tubes",
+   "score": 83
   },
   {
    "square": "C4",
@@ -176,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stair underside over reed and plaster wall",
-   "says": "Wall pole ends in a sharp point hanging above the floor; reed to plaster edge is pixel-stepped; plaster flat; no bench",
-   "score": 60
+   "there": "stair underside, plaster, post end",
+   "says": "study richer: cracked plaster, bench with bowls, sack and jars; ours bare plaster and a spike post end",
+   "score": 66
   }
  ],
- "whole_sha": "3287fb10a8b4c24d12d595998ac312410abefd3ce38eb2952318597ed4b90bd8"
+ "whole_sha": "d8812f611200e024fc8a43df2d1d1ee7fffd6ca82ba0a7df1bf9445f4c90e087"
 }

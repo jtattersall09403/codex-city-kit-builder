@@ -454,7 +454,7 @@ def shell_room():
         m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
         r.hold(T.at(a, T.height(z), -.42))
     r.stores(P, 3.62, 2.62, 2, 3)
-    r.dress("Netting", *L_.wall(T, 1.72, 2.25, .16)), r.dress("Coils", *L_.wall(T, 3.05, 1.72, .16)), r.dress("Baskets", *L_.wall(T, 1.02, .02, .10))
+    r.dress("Netting", *L_.wall(T, 1.72, 2.25, .06)), r.dress("Coils", *L_.wall(T, 3.05, 1.72, .16)), r.dress("Baskets", *L_.wall(T, 1.02, .02, .10))
     m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
     for i, (a_, k_) in enumerate(((2.86, 'shell'), (.55, 'shell'))):          # waste and wet shell in baskets under the benches
         r.dress("WetShell", W.spin(a_)*(R-.46), i*2.)

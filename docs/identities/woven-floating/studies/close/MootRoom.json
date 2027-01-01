@@ -6,12 +6,12 @@
   "reed-island-7.jpg"
  ],
  "renders_sha": [
-  "d1957d9745cc2260aec02320c873cfa72aaa2b63270a06f91297a682471f88d9",
-  "2988e59e81957207671502f02477b846adf0ea3517007edf5990576c6e6858a1"
+  "38ef46fd169d846b0e10715c3bfc09ff384edc1c13705e7d69637580819ae90e",
+  "6a98766d97c1119927deb52c8effbaa497f00cb585dedf45d119da7cbd64c60f"
  ],
  "whole": {
-  "says": "Ours is as full as the study or fuller and as well composed. It falls short in the lashings (flat ridged bands, not twisted rope), in straw laid on the bolsters as ragged see-through patches, in a floor of flat repeated mat, and in a plainer end lattice.",
-  "score": 90
+  "says": "as full and as well composed as the study or fuller; short in straw laid on the bolsters as ragged see-through patches, a floor of flat overlapping mats, repeated flat rope bands on the far ribs and a plainer end lattice",
+  "score": 92
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.2
    ],
    "render": 1,
-   "there": "mat vault, reed rib with banded lashings, two poles, hung fish",
-   "says": "near: study rope stands proud with twist and shadow; ours lashings are flat ridged strips",
-   "score": 90
+   "there": "mat vault, reed rib with twisted rope bands, two poles",
+   "says": "near level: ours lashings stand proud; study rope bands wrap rounder with shadow and the mat weave is coarser in relief",
+   "score": 94
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.4
    ],
    "render": 1,
-   "there": "lashed ribs, mat vault, lamp, top of lattice",
-   "says": "study a little richer in rounded rib depth and wrapped rope; ours bands read as painted slabs",
-   "score": 89
+   "there": "receding ribs, mat vault, lamp, head of lattice",
+   "says": "study richer: slim twisted lashings in the round; ours distant bands are broad flat dark blocks and the inner ribs read flat",
+   "score": 90
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "vault ribs with lashings, hung shells and a cage",
-   "says": "study richer: ribs evenly lashed with rope and crossed by poles; ours bands are broad dark rectangles and the inner rib is flat",
-   "score": 88
+   "there": "ribs, vault, shells, shell basket, lattice head",
+   "says": "study richer: fine rope and crossing poles; ours dark band rectangles repeat, shells small flat shades",
+   "score": 90
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "big lashed rib, mat, poles, rope tie, cage",
-   "says": "as rich; mat moire slightly flat",
-   "score": 92
+   "there": "big lashed rib, mat vault, poles, shell basket, rope tie",
+   "says": "as rich in rib, rope, weave and fittings",
+   "score": 95
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.2
    ],
    "render": 2,
-   "there": "two reed columns, banded lashings, pole, peg rack with cords, herbs",
-   "says": "study richer: fat wound rope in the round; ours lashings are flat corrugated strips",
-   "score": 88
+   "there": "reed columns with thick rope, mat wall, peg rail with net, herbs",
+   "says": "as rich; wrapped rope and reed columns hold up",
+   "score": 95
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.1
    ],
    "render": 1,
-   "there": "diamond lattice end wall, two lamps, shelves with pots",
-   "says": "study richer: lattice in two depths with round panes, heavier frame; ours one even diamond grid, flat against a blank glow",
-   "score": 84
+   "there": "plain square lattice end wall, hung lamps, shelves, tripod",
+   "says": "study richer: lattice in two depths with round panes and braces; ours one even diamond grid, flat against a blank glow",
+   "score": 88
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     7
    ],
    "render": 1,
-   "there": "lashed columns, cage of shells, herbs, peg rack, shelves of pots",
-   "says": "as full, other arrangement",
+   "there": "lashed ribs, shell basket, herbs, peg rail, shelves, bolsters",
+   "says": "as full, other arrangement; the ribs' bands repeat more",
    "score": 94
   },
   {
@@ -122,8 +122,8 @@
     7
    ],
    "render": 1,
-   "there": "coils of rope on a peg rail before a round-headed window, lashed column, herbs",
-   "says": "as rich in another arrangement",
+   "there": "rope coils on a rail before a window, reed column, mat wall",
+   "says": "as rich in form and depth (spears are goods)",
    "score": 95
   },
   {
@@ -136,17 +136,17 @@
     10
    ],
    "render": 1,
-   "there": "reed bolsters with rope bands on mat floor, hung basket",
-   "says": "study richer: bolster has a tight spiral cut end; ours straw overlay is a ragged see-through patch that looks like torn paint",
-   "score": 80
+   "there": "bolsters with rope ties, rib foot, woven bag, mat floor",
+   "says": "study richer: crisp tight bundle with spiral end; ours straw overlay is a ragged see-through patch like torn paint",
+   "score": 82
   },
   {
    "square": "C2",
    "shows": "rush litter floor boards with a pool rim and ferns (floor boards, ferns, water are left out)",
    "ours": null,
    "render": 1,
-   "there": "not counted",
-   "says": "only sky, haze, far or water plants, or an item left out on purpose",
+   "there": "ours has no such floor of boards",
+   "says": "not counted: bare floor boards, ferns and water are left out",
    "score": null
   },
   {
@@ -159,9 +159,9 @@
     9
    ],
    "render": 1,
-   "there": "clay hearth ring with burning logs, pot on tripod",
-   "says": "as rich as the study ring",
-   "score": 95
+   "there": "fire pit of cracked clay with logs and ash, tripod pot",
+   "says": "study richer: bound reed kerb with fine rope ties; ours a faceted smooth clay ring, washed out by the fire, mat edges cut through round it",
+   "score": 88
   },
   {
    "square": "C4",
@@ -173,10 +173,10 @@
     10
    ],
    "render": 1,
-   "there": "row of reed bolsters, column, basket, mat floor",
-   "says": "study richer: crisp tight bundle with coiled end; ours straw patches are pixel-edged and blotchy over the bolsters",
-   "score": 80
+   "there": "long bolsters, rib foot, mat wall and floor, basket",
+   "says": "study richer: tight reed rolls with coiled ends and deep litter; ours pixel-edged straw blotches over the bolsters and flat overlapping mat sheets",
+   "score": 81
   }
  ],
- "whole_sha": "8337f77e352a6042cd577db19afea222dc09ab9f04294bf45826da0d1623c458"
+ "whole_sha": "03489ab5d62954e2588ca9ace2d40b71459b4e8efdcbff4d31bf45ed34d61577"
 }

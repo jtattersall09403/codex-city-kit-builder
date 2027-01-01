@@ -3,13 +3,13 @@
   "book-bells-5.jpg"
  ],
  "renders_sha": [
-  "b84c78b33eb441a2b912cd1dd69bca17b71e8afcb7af0a99dca8003b44c83825"
+  "152627c40f7f13997158db81f8d7a1e141eed28a8842b662dfb08cad472c3250"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 83,
-   "says": "study is much fuller: laden shelf, writing desk, scroll basket, pots and cloths; ours has bare wall, bare shelf and no lashings at the posts"
+   "score": 92,
+   "says": "reed wall, mat, windows and screen as rich; shelf nearly bare, posts and rails joined without lashing, no stitched wall patch or grime, paint spots hard ovals"
   }
  ],
  "squares": [
@@ -30,16 +30,19 @@
     "shelf is nearly bare: one candle and one scroll in a reading room"
    ],
    "small": [
-    "stand-in: candle and scroll sit far apart and small on a long shelf"
+    "stand-in: candle and scroll sit far apart and small on a long shelf",
+    "the pole the shelf hangs from stops short of the post, fixed to nothing seen"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "second oval window, post, rails and hung clay bells",
+   "shows": "oval lattice window, bells above, hung rope coil and tooth strings",
    "wrong": [],
    "small": [
-    "bells are large plain faceted cones hung low over the window"
+    "the window is a blank white glow",
+    "bells are plain faceted cones",
+    "post is a smooth faceted pole"
    ]
   },
   {
@@ -59,22 +62,21 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "bench bed with rolled mat and folded blanket by the screen",
-   "wrong": [
-    "blanket is a stiff lump sitting on the bench end, with no fold or fringe"
-   ],
+   "shows": "low bench with rolled mat and folded blanket by the painted screen",
+   "wrong": [],
    "small": [
-    "bed is very short for a person to lie on"
+    "rolled mat end is faceted"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "curved reed wall, post, rail and the round floor lid",
-   "wrong": [
-    "long stretch of wall holds nothing but a rail"
-   ],
-   "small": []
+   "shows": "hanging satchel, reed wall with rails, hatch lid below",
+   "wrong": [],
+   "small": [
+    "long run of wall with nothing on it and no stain at its foot",
+    "rails pass into the post with no lashing"
+   ]
   },
   {
    "render": 1,
@@ -88,39 +90,37 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "foot of the screen, a leaning pole and floor straw",
+   "shows": "painted screen laced to a pole frame, leaning over the mat",
    "wrong": [],
    "small": [
-    "screen pole stands very close to the viewer and fills the corner"
+    "screen cloth is dead flat",
+    "the screen takes much of a small room and hides the window"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "woven floor mat beside the screen and bench",
-   "wrong": [
-    "a large soft black smear crosses the mat with no clear thing casting it"
-   ],
+   "shows": "woven floor mat with loose straw by the screen",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "round reed floor lid, mat and coloured flecks",
-   "wrong": [
-    "coloured flecks on the mat are flat hard-edged chips like confetti"
-   ],
+   "shows": "woven mat, round reed hatch lid, paint spots",
+   "wrong": [],
    "small": [
-    "floor lid has no grip, hinge or way to lift it"
+    "paint spots are hard flat ovals like dropped chips, not soaked splashes"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "trestle table, lidded basket and straw on the floor",
+   "shows": "table end with cup and pot, lidded basket, basket of scroll tubes",
    "wrong": [],
    "small": [
-    "stand-in: cup overhangs toward the table front beside the box"
+    "scroll tubes are plain blunt faceted dowels",
+    "stand-in: cups, pot, lidded basket and tubes"
    ]
   }
  ],

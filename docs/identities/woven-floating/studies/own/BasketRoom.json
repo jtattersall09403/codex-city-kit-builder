@@ -1,0 +1,131 @@
+{
+ "renders": [
+  "tower-and-shell-6.jpg"
+ ],
+ "renders_sha": [
+  "337d05ba96dafaf8ed31ed3a5d385a27c2d8fd99227c57ba0b4ebfd70b64dab2"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 90,
+   "says": "nearly as full and well made; short in the flat torn-edge fur, disc fish with no fire, water with no surface and plainer table and floor goods"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "woven diamond wall, round window, a wall post and a net end",
+   "wrong": [
+    "the net end hangs from a dark ribbed knob floating off the wall, on no post or hook"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "hung fishing net with floats, glass lamp, hide and herb bundles",
+   "wrong": [
+    "a dark grid patch lies on the net as a second flat sheet with a hard edge, reading as a fault"
+   ],
+   "small": [
+    "the lamp hangs with no cord seen in this square"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "window, wall posts, string of herbs and net floats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "wall post, weave and lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "woven wall with barred window and rail",
+   "wrong": [],
+   "small": [
+    "rail pieces overlap with an offset end"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "hide, fish smoking rack over a pot, beds",
+   "wrong": [
+    "the hung fish are stacks of brown ribbed discs that read as loaves or leaves, not fish",
+    "no fire or embers under the smoking rack"
+   ],
+   "small": [
+    "hide is a flat sheet with a cut jagged outline and little fur"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "bed with red blanket, basket jar, coiled ropes, hung goods",
+   "wrong": [],
+   "small": [
+    "corner reads dim and flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "curved wall post, weave, bed end and window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "basket of reeds, baskets, bread and a low table",
+   "wrong": [],
+   "small": [
+    "stand-in: lying basket and baskets sit on one another closely"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "low slatted table with a round mat on a woven rug",
+   "wrong": [
+    "table slats end ragged and stick out unevenly past the round rim, with gaps"
+   ],
+   "small": [
+    "floor straw reads as loose scatter, not laid reed"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "reed rimmed well with ladder and green water wall",
+   "wrong": [
+    "the well shows no water surface, only a flat green slatted face"
+   ],
+   "small": [
+    "rim straw is scratchy"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "bed with a fur cover on a bench beside the well",
+   "wrong": [
+    "the bed fur is a flat sheet with a torn paper edge"
+   ],
+   "small": [
+    "floor straw is noisy crossing strokes"
+   ]
+  }
+ ],
+ "enough": "one round hall seen whole from its door"
+}

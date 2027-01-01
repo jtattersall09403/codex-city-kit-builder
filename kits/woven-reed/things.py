@@ -147,8 +147,8 @@ def lock(m, P, p, u, o, w, k, tone, g):
     u, o = unit(np.asarray(u, float)), unit(np.asarray(o, float))
     s, b = g.uniform(-.18, .18), g.uniform(.02, .10)
     R = [np.asarray(p, float)+u*(s*k*t)+o*(.006+b*k*t*(1-.6*t))-Z*k*t for t in (0., .38, 1.)]
-    G = np.array([[q-u*w*f, q+u*w*f] for q, f in zip(R, (.30, .48, .55))])
-    UV = np.array([[(x0+.005+.118*(1-f), y0-.482*t), (x0+.233-.118*(1-f), y0-.482*t)] for t, f in ((.46, .70), (.66, .96), (1., 1.))])          # the loose half of the card, where one strand is seen from the next
+    G = np.array([[q-u*w*f, q+u*w*f] for q, f in zip(R, (.42, .36, .05))])          # it ends in a point by its own shape: from afar the sheet's gaps fill, and a square card would show
+    UV = np.array([[(x0+.005+.118*(1-f), y0-.482*t), (x0+.233-.118*(1-f), y0-.482*t)] for t, f in ((.46, .84), (.66, .72), (1., .12))])          # the loose half of the card, where one strand is seen from the next
     C = np.array([.55, 1., .85])[:, None, None]*np.asarray(tone, float)*np.ones((3, 2, 1))
     f = bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ o < 0)
     m.grid(P.roots, G, UV, C, True, flip=f)

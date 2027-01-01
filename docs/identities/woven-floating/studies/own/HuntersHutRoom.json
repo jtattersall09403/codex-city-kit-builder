@@ -1,0 +1,145 @@
+{
+ "renders": [
+  "leviathan-camp-8.jpg"
+ ],
+ "renders_sha": [
+  "ed43de3e49dda300362d42a519944f648bf8b109442a0e51c0fb34d9aa8bf665"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 84,
+   "says": "as full and warm and the wall reed and hung things are near level; floor straw and matting are flat noise, bed covers uniform slabs, pelts unshaded, roof framing and post bindings simpler"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "herb bundles tied on a cord under rafters and reed wall",
+   "wrong": [
+    "big pale leaves at left are broad flat cards with printed veins, read as paper"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "rafter, cord, pelt, coil, two hung fish, lamp",
+   "wrong": [
+    "rafter foot ends in an angular ring against the wall, carried by nothing clear"
+   ],
+   "small": [
+    "dark speck on the lamp pane",
+    "brown leaf-like fish is flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "lamp, hung bundles on a cord, rafter, window top",
+   "wrong": [],
+   "small": [
+    "lamp panes are smooth with no iron detail"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "rafter crossing a post, window frame of bound reed",
+   "wrong": [
+    "lashing at the rafter is a stiff hexagonal hoop standing off the wood, not rope wound tight"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "heavy rope coils, rolled mat slung from a rail",
+   "wrong": [
+    "mat fringe is a pixel-stepped cut-out",
+    "rope coils run through one another and the bundles above"
+   ],
+   "small": [
+    "mat end is a black disc"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "pelt, coil, hung eel trap, baskets, bed end",
+   "wrong": [
+    "blanket edge is torn into jagged pixel steps"
+   ],
+   "small": [
+    "stand-in: lidded basket and baskets"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "hung pouch and gourd, hide laced on a small frame, rolled mat",
+   "wrong": [
+    "pouch is a blank smooth lump with a stick for a buckle"
+   ],
+   "small": [
+    "gourd is a smooth orange faceted shape",
+    "stand-in: tied sack"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "window frame, post with a binding, reed wall",
+   "wrong": [],
+   "small": [
+    "post binding is a flat band with little rope in it"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "bed end with rolled mat and fur",
+   "wrong": [
+    "fur edge is a ragged pixel cut-out"
+   ],
+   "small": [
+    "roll end is an angular spiral"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "floor straw, basket on its side, table",
+   "wrong": [
+    "straw is a heap of flat crossed strips with stippled pixel patches, reads as noise",
+    "floor under it is flat red-brown with no weave or earth grain"
+   ],
+   "small": [
+    "stand-in: knife"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "table, floor matting patch, straw, bed",
+   "wrong": [
+    "sacking on the floor is a flat cut patch with a jagged star-shaped hole in its edge",
+    "straw strips float over the mat and each other"
+   ],
+   "small": [
+    "stand-in: knife"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "long bed cover against the reed wall",
+   "wrong": [
+    "bed cover is one uniform brown slab, no folds, pelt or second cloth, with ragged pixel edges"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "one small hut seen whole from its door"
+}
