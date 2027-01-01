@@ -130,3 +130,8 @@ def test_a_flight_is_no_shelf():
     """`Flight` holds the word `light`: a stair kept its wedge only once it was no longer taken for a lamp that goods lie on."""
     from lite import shelved
     assert not shelved.carries(dict(path='a/ARGXanFlightB1DA.nif')) and shelved.carries(dict(path='a/ARGThoLight01.nif')) and shelved.carries(dict(path='a/ARGXanSkylight.nif'))
+
+
+def test_a_door_case_goes_straight_down_through_a_heap():
+    wall = np.array([[(0, -2, 0), (0, 2, 0), (0, 2, 3)], [(0, -2, 0), (0, 2, 3), (0, -2, 3)], [(.4, -2, 0), (.4, 2, 0), (0, 2, .5)], [(.4, -2, 0), (0, 2, .5), (0, -2, .5)]], float); leg = Mesh(); leg.box('wood', (.05, 0, 0.), (.1, .2, 2.)); end = lambda **k: seat.frame(Mesh(), leg, wall, (1, 0, 0), **k).bounds()[1][0]
+    assert end(foot=.7) < .1 and end() > .3

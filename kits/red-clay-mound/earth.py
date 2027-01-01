@@ -25,15 +25,15 @@ class Site:
 
     def fire(self, kind, at, width=None, **k): r = dict(kind=kind, at=[round(float(v), 3) for v in at], light=True, fixture='built in', **k); r |= dict(width=width) if width else {}; r['id'] = f'{self.name.lower()}-{len(self.fires)}'; self.fires.append(r); return r
 
-    def framed(self, out):
-        """A mesh of its own for a frame that will lie on the wall, which looks along `out`: it is pressed on when the wall is as it will be."""
-        F = Mesh(); self.frames.append((F, np.asarray(out, float))); return F
+    def framed(self, out, foot=None):
+        """A mesh of its own for a frame that will lie on the wall, which looks along `out`: it is pressed on when the wall is as it will be. foot: see seat.frame."""
+        F = Mesh(); self.frames.append((F, np.asarray(out, float), foot)); return F
 
     def press(self, m):
         """Bends each kept frame to the finished skin m, its back in the clay."""
         T = np.concatenate([r[0] for rows in m.parts.values() for r in rows])
-        for F, o in self.frames:
-            try: seat.frame(self.m, F, T, o, sink=.03, behind=.8)
+        for F, o, foot in self.frames:
+            try: seat.frame(self.m, F, T, o, sink=.03, behind=.8, foot=foot)
             except ValueError: self.m.add(F)          # its wall is another body's: it stays where it was put, and the check looks at it there
         self.frames = []
 
