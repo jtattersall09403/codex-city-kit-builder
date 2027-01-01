@@ -95,7 +95,7 @@
   },
   {
    "id": "chair",
-   "piece": "saxhleel chair",
+   "piece": "stool",
    "role": "seat",
    "put": {
     "at": "desk",
@@ -106,11 +106,11 @@
    "user": "salt factor",
    "pose": [
     -0.387,
-    -0.823,
+    -0.862,
     2.6,
     3.142
    ],
-   "form": "King of the Murkmire.esp:0259E4"
+   "form": "King of the Murkmire.esp:08EAD4"
   },
   {
    "id": "lamp-b",
