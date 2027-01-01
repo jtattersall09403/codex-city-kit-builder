@@ -67,7 +67,9 @@ The owner, 1 January 2027: "Should also do grid zooming on their own stills to c
 
 **Stand-ins.** Our renderer draws the game's own furniture, loose things, trees and plants as plain bodies of the right size, and the owner sees the real ones. Give the reader the list of them ("these are plain stand-ins for the game's own things: judge where they stand, lie and lean, their size and their reach, never how they look"). What it still says of their looks goes under `small`, beginning `stand-in:`. A wrong pose, a thing that floats or cannot be reached is `wrong` like any other. What the kit itself makes is never a stand-in.
 
-It holds for whatever is made, a kit, a place, a room, a shared piece or a surface. `tools/studied.py check`, and with it every hand-over, refuses a scene or room that was not gone over so, or in which something is still wrong.
+**What has passed is not done again.** A scene or room that had reached its study by the end of 1 January 2027 owes no look of this kind and no score for each view: write `"passed": "<date>"` in its row of `studies.json`. Any that passes is looked at again only where something in it has changed.
+
+For the rest it holds for whatever is made, a kit, a place, a room, a shared piece or a surface. `tools/studied.py check`, and with it every hand-over, refuses a scene or room that was not gone over so, or in which something is still wrong.
 
 ## What is kept
 
