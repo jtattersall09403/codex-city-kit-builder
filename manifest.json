@@ -1,5 +1,5 @@
 {
- "made_at": "019de74a71f209e98cba3be7f861bc4f7ae900fb",
+ "made_at": "cf2e1dad6757d6c6eeabbea28bbb92ef12a14e0c",
  "files": {
   "LOD/meshes/Argonia/Velothi/ARGVsApproach_lod_0.nif": {
    "bytes": 6342,
@@ -7,11 +7,11 @@
   },
   "LOD/meshes/Argonia/Velothi/ARGVsBankClimber0_lod_0.nif": {
    "bytes": 35720,
-   "sha256": "ee1c1864490534243f38c0ce62ed56a3cba23a14fde819876e70edf32c36781a"
+   "sha256": "c2380f0e82d9ffcdfab553aba4676c89ff5dc9ae3614c158f07007b57bf4f7af"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsBankClimber1_lod_0.nif": {
-   "bytes": 34338,
-   "sha256": "d068012b805f94affc0ab78ebbebb66d7b15ea688613b6407c42ffd5c6a5d8fe"
+   "bytes": 34776,
+   "sha256": "7b3fe93f94f53c5a1f47ccfb1385ab018a3897b3a71d02ee7670d0c2628cc2af"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsBannerRed_lod_0.nif": {
    "bytes": 181598,
@@ -26,52 +26,52 @@
    "sha256": "780fe1e702f9fe486f7a380c58cd3db0177942f1d602657a849757b80260cfc6"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCalfShedCover_lod_0.nif": {
-   "bytes": 122665,
-   "sha256": "c55079da60d3a1aec731ea879d688699ecc98ca3c12232e97b99964134baefc7"
+   "bytes": 122637,
+   "sha256": "5f0afb6bd20f825e08aac0c044f3b724ba136b5a54e27c0ced68fabf290b5932"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCalfShedMends_lod_0.nif": {
-   "bytes": 39337,
-   "sha256": "b606f6cbea978c523601948c9d0d51851e6590e5a3920b96646db73b6da3da22"
+   "bytes": 39427,
+   "sha256": "1cf60a622f5740c3cc9c5fac61de1bdb10059a18a10689dd00ab1b19671f9827"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCalfShedOuterSeam0_lod_0.nif": {
-   "bytes": 21432,
-   "sha256": "7119bf3f1002f8de85af99630668511a92f097be67eba335ae29a3a3b38b719c"
+   "bytes": 21342,
+   "sha256": "a7a9f3bb1f4cecf88c3f005873c1e9cff0ed59ef637cd1c97da2a1a4ed5ac216"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCalfShedOuterSeam1_lod_0.nif": {
    "bytes": 42312,
-   "sha256": "ea428cdbc23409783017d9371befdbf1e8e1f84ce2de5ac17306bbac65a9411f"
+   "sha256": "2ae82cb60ca2f3cf36d6b11c7845c4e755b4b450d911b167c8f10e08ebf8f7f4"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCalfShedOuterSeam2_lod_0.nif": {
    "bytes": 66882,
-   "sha256": "2ff592cfc79aacd1027bd27af0174b15eed3efb8b6673cbfd889d253403269c1"
+   "sha256": "b682ac3783536e75f4357cc4d460193f8fb6bc7645ad5c72f00074de0a50e1dd"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCalfShedWelt0_lod_0.nif": {
-   "bytes": 57031,
-   "sha256": "992e4129ad97b6e28c9562af201e1dbf04bb8ed82970295626951ef407ec8718"
+   "bytes": 57121,
+   "sha256": "57d33970e8e5897969bd70d88455b0922e89d63505d5c4974bbe525aa1b8c111"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCalfShedWelt1_lod_0.nif": {
-   "bytes": 61171,
-   "sha256": "ad1c1fb30e337fbaa482c1e90ad5270e23a7c846b2912eb3284875fd1f616dde"
+   "bytes": 61351,
+   "sha256": "7229146a224dc2f7bdd9eab2665ece572daddd832649d4f549ea39653f61cb84"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsClaw64n4h2613_lod_0.nif": {
-   "bytes": 7120,
-   "sha256": "49a6c5cb3b1c3a2d572cb4158d4425bd0888e17a2da1921ff98c5e961bf0214e"
+   "bytes": 7030,
+   "sha256": "80ec7fb722c0b4b12555642961055c93c51b18ff699553cdc01dc3fe92116b90"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsClaw64n6h468_lod_0.nif": {
-   "bytes": 8559,
-   "sha256": "bce57eb67ebe92e9ac1f5ad7956730089b8b99a8532c12053499009daec7d476"
+   "bytes": 8379,
+   "sha256": "51952ea98fac5af4ec0c9168c82f76d539da8ae1d88c931ae1cea19fd90c45ed"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsClaw80n2h223_lod_0.nif": {
-   "bytes": 5949,
-   "sha256": "5cc4cb21b57942f2d9dfa9ba6fd296532dd8078a79ffaa42c035dc093aeb888a"
+   "bytes": 5769,
+   "sha256": "2b15df4143c1d60939714a785dba1bb4ff68c19d8921ecae994b19d5387d77ba"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsClaw80n5h417_lod_0.nif": {
-   "bytes": 7783,
-   "sha256": "2bb7b966477fe912bb7664c4104f5e0144c01a8968ff6165be973389b4ec6640"
+   "bytes": 7873,
+   "sha256": "0e34515c6241b12cd06d14af98b85ec0f702d3de0641075cafab9ac80b7a7cf8"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsClaw96n6h3216_lod_0.nif": {
    "bytes": 8650,
-   "sha256": "1162d9ffcab6eea28fefa86aca099771e5389079f4037a179c60fa1d01ec4065"
+   "sha256": "0611273774c1f83d55e11ff1e629ff9aac536387dae1de418bbc62a4fe0bc69d"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCopingSeat_lod_0.nif": {
    "bytes": 4605,
@@ -82,16 +82,16 @@
    "sha256": "314e1f225dd0a36c2ce718f0a1a555b5fbe07f6b06781de03c671d86bcd7f957"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCourtRibs_lod_0.nif": {
-   "bytes": 34436,
-   "sha256": "18cce32a0ec5d11d8de4ce1c2a158212155e276e55fc1d5fb96a927a4ba4c144"
+   "bytes": 34256,
+   "sha256": "2c298ad4749db5cceed872b76442f7bcb66e8988a797751d85c68d949d93f07d"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCrook_lod_0.nif": {
    "bytes": 53209,
    "sha256": "d5524da6c72fec82b6c8e59b9a6f7fd1c89aa40c23e08b38f79079529d5c6c07"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCuringHouseCover_lod_0.nif": {
-   "bytes": 101538,
-   "sha256": "c2c938f3c1fa84b47c619daf0c31feb100d630ef1935cc98197b9a1cf7208dfa"
+   "bytes": 101448,
+   "sha256": "f6fa853c4afee0cd27345b382a7836632811bf24fd0dde17c956503e3a5702d3"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCuringHouseMends_lod_0.nif": {
    "bytes": 39340,
@@ -115,11 +115,11 @@
   },
   "LOD/meshes/Argonia/Velothi/ARGVsCuringHouseWelt1_lod_0.nif": {
    "bytes": 59678,
-   "sha256": "136ad6b410132ceb50b39eec309a4efe8b38e9371ca2454785a6ab70653bdda4"
+   "sha256": "9ae4c41ae7bd858d883c21a809ceb2829863000792e5017c2762a0a7ab84d94d"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsFarmHouseCover_lod_0.nif": {
-   "bytes": 101564,
-   "sha256": "31c1ca246364088353856fd1291f6489c7a4a5205413d2740f8c2296dbda67b8"
+   "bytes": 101474,
+   "sha256": "5ec43df5bf3e6f570f4cce4d260c316fa023ca7dc490e502d69d50030d8b8a5c"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsFarmHouseMends_lod_0.nif": {
    "bytes": 39428,
@@ -134,44 +134,44 @@
    "sha256": "8b3b8a936f6d37f416b7d24399d6ae31745761c2627d66384f4358106a8bb815"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsFarmHouseOuterSeam2_lod_0.nif": {
-   "bytes": 65263,
-   "sha256": "ba5c3a14f8d9d10fc65b47818e447c435b67099dd2825063833d5bb7ba4e6e00"
+   "bytes": 65353,
+   "sha256": "d3942b651499f897919d61429cf02635e09ce3115ba6acbdbe735c8f5ed70cc1"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsFarmHouseWelt0_lod_0.nif": {
-   "bytes": 55210,
-   "sha256": "de1053dd4b5e908083c1287ba40d4a8ae787ff8c376f66718b1cb44837b633cf"
+   "bytes": 55480,
+   "sha256": "cd18b980f2bf9f4ce3cfaeb3f029a5fb51160cfe1e627c571fabe5013939f761"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsFarmHouseWelt1_lod_0.nif": {
    "bytes": 59552,
-   "sha256": "5d4d0f1e9a9caa4c055e216a6ea672683d2748d238c7821c47f73e6d87d17c13"
+   "sha256": "34ff62056f771c65618cde623e2a6ca0cd8e67fb0dec6bb0fde3dc91fb129069"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsFooting_lod_0.nif": {
-   "bytes": 80114,
-   "sha256": "646cd5aad637a0dfdfe86ee6bee3e6d70bd476aac75a5bcacd246da3e51a57a7"
+   "bytes": 80176,
+   "sha256": "378ab7c3d6a64fb04b076d387ea9ffd8d42fd22809405b0bfc6c210ba8502f51"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsGreatBlock_lod_0.nif": {
-   "bytes": 188862,
-   "sha256": "e2ee0a9775b51593ac51def6d0fc9f29aa0d4a093f474ace211fdf154a47a639"
+   "bytes": 189285,
+   "sha256": "a1c2e8900ae360b32530270f5fe946a2313c37545ac8e98c2a34a96548ba25c9"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsGreatStair_lod_0.nif": {
    "bytes": 211219,
-   "sha256": "17102632943a6b7731ec780737f95ea52a16476aaa8540d457507728f80e8f85"
+   "sha256": "d46fdd275952167a30622d8182ade0f8b049b5c98136ba36a9d3eeab1317814b"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsHead72Dome_lod_0.nif": {
    "bytes": 19008,
    "sha256": "b7617b8062994598d5fb89bf3f850777d955418c05350c3ecbc7064251a9a901"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsHead72Fallenw2_lod_0.nif": {
-   "bytes": 8937,
-   "sha256": "5512de64072cfae8f098588756aadc3923637468d7b792a35294221ddfd9e504"
+   "bytes": 8847,
+   "sha256": "7c301756ba1c813870a4d760206a7cf64c26def5d0f536d08e8b4d97c3a9f588"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsHornBeltA_lod_0.nif": {
-   "bytes": 10005,
-   "sha256": "c9dc24ab1667212768f10a6cc80e90236ea42fea5c480a1c9bd32cc7712db483"
+   "bytes": 10179,
+   "sha256": "5ad0e19ba7cbb96c367d3a5e48ef38093fcd9d13f9aff6656ca7071dab689e18"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsHornBeltC_lod_0.nif": {
-   "bytes": 6955,
-   "sha256": "e8e217b8de7cb9654c9069ea435ccca6b433a4d0a2026ce703c4888928a78914"
+   "bytes": 6815,
+   "sha256": "259afe3622796940cffb176993d07c16363cd4a747a3ffd70302f264bd539c70"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsMoundBed_lod_0.nif": {
    "bytes": 1355,
@@ -194,12 +194,12 @@
    "sha256": "c19775a18cde95d7b215698d474277e3bde38d9640f4b71739cb040cbd80fc2a"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsPlankA_lod_0.nif": {
-   "bytes": 59910,
-   "sha256": "126412517687e1602328dd98c9633f4ffb2a69a3c76325a5b1d40bea50be6068"
+   "bytes": 50761,
+   "sha256": "5b85f560b8c9662a24ad51b5c4a33f205eef7c16028edb727f2d0196a616b061"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsPlankC_lod_0.nif": {
-   "bytes": 60168,
-   "sha256": "17e5c75afa447356fccd12c72715a9fc3c6548bd44ad5bfd045a4262777ccd3a"
+   "bytes": 50119,
+   "sha256": "bbdaf2729677c35a157be6f1dd6fedf8edcc6d2b59ad4811ac9a8908169cedf4"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsRevetment0_lod_0.nif": {
    "bytes": 61655,
@@ -231,7 +231,7 @@
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSalt0Claw88n4h327_lod_0.nif": {
    "bytes": 10905,
-   "sha256": "ff7e33c89ae3708aec5e5b12a545a317cc77a9ce7e1d0e563bdece57611c0278"
+   "sha256": "0b8ac903cc67dc97d1152231428668e723c25d96889cd8bb6689db48a5ba34df"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSalt0Head72Shellsn10_lod_0.nif": {
    "bytes": 19097,
@@ -254,8 +254,8 @@
    "sha256": "0e0549b7d57ef38b32becd5d2290c95b685da6956ef75234920c100d5e09d9b7"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSalt1Claw96n6h387_lod_0.nif": {
-   "bytes": 13341,
-   "sha256": "6f301baf411f1168f68402154fbf02ef8356472bd993fc49168bf719ae6700da"
+   "bytes": 13577,
+   "sha256": "c021559615ff7dcbf68970ee8c6c6a4320aec06c8eee5a0e59033c0e169f17da"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSalt1Head72Shellsn11_lod_0.nif": {
    "bytes": 14216,
@@ -286,8 +286,8 @@
    "sha256": "2abfb48310bc0e8d451dc83ed441dac9e41acfeee9e8d6e2db4e54a7b0af542c"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSalt2Claw104n7h447_lod_0.nif": {
-   "bytes": 14698,
-   "sha256": "3b9ea653c41a02fd270cc787f1838c458d33b8698a470039dee85d5af5776b7f"
+   "bytes": 14608,
+   "sha256": "83e7b56281842d8d82148ecb4276e19c7f82783583355c88c98d345cffa2c9e8"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSalt2Head76Openn12_lod_0.nif": {
    "bytes": 18632,
@@ -322,8 +322,8 @@
    "sha256": "5d15352e6f0f8a8e924bc2febc0a416fa96b82e3a6cd55e56735e2abfa3ad5e5"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSaltSkirt0_lod_0.nif": {
-   "bytes": 30581,
-   "sha256": "9151c3a2e9a0cd59a8415f4ac8c0b4e7fc34a35658626917bec4af20db8c6978"
+   "bytes": 30637,
+   "sha256": "81ba0fb76b289667512c1d4f55b9eecc3e6f64037768319e87994660002e67ed"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSaltSkirt1_lod_0.nif": {
    "bytes": 36205,
@@ -334,12 +334,12 @@
    "sha256": "ed4afb4f4357c4fa2a2d7a484cdbbeee4d0e1f696f649136c38f1b5d44c99394"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSeaKerb0_lod_0.nif": {
-   "bytes": 103887,
-   "sha256": "3d61123407b180ad97f45859845ecd98966e6d5166cbdf3132027a00c8c59643"
+   "bytes": 103797,
+   "sha256": "3765015d0021dcadb768466640ccac47967e6bd463b7a9bb702b1baf88b62105"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSeaKerb2_lod_0.nif": {
-   "bytes": 92131,
-   "sha256": "637336f9d0482016cb3d14b70d34e969e4bafa4043ce046a58e235f85398690a"
+   "bytes": 92221,
+   "sha256": "88b514e1f619a1f463a3a20dd5baf2da8efcdb2c14128958e1ac9133f04e5ddc"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSeaRoad_lod_0.nif": {
    "bytes": 6757,
@@ -446,16 +446,16 @@
    "sha256": "96252dd131901b443d2ef298e118f47254ef5fcf249c4abca762077f950109c9"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSplitDome_lod_0.nif": {
-   "bytes": 46650,
-   "sha256": "c16203d4ef21c13fdffbfbc3f7eb59602a6ed6a0c547563d219b346733c2170e"
+   "bytes": 46622,
+   "sha256": "4b8d5d389b9576da19160da8ffdac8ffc9b8f3d6dea9fc1d676668277b16f9f5"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSplitMantle_lod_0.nif": {
-   "bytes": 58106,
-   "sha256": "adf390c22ea06b3de3e2e92b32e88566d327ebe0b71c247e2cceed09175a649c"
+   "bytes": 58252,
+   "sha256": "ca85d5fbee1dcd26ce7df2b39876c1e7ba12da6d730a14b266ad7721b308ab56"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsSquareBarn_lod_0.nif": {
-   "bytes": 62392,
-   "sha256": "3eb81dd7d7f9555a3093b971319bba06768d202205f2b77f0658b70671a4aa03"
+   "bytes": 62398,
+   "sha256": "4724b447fdd7fa17f1e4cbee19d9f77b90d1bb137409315857826e4568ed64ea"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey68AWAWs1_lod_0.nif": {
    "bytes": 13744,
@@ -470,40 +470,40 @@
    "sha256": "4012a20851b52e8918424f2a7ed901ccf9afbe70577bdb8e1195800ec95d5abf"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey76SSAAw2_lod_0.nif": {
-   "bytes": 35702,
-   "sha256": "9c6166d2611a9c7af7306869108998500614fa2fb9cb180fd71cc302b9d998e2"
+   "bytes": 36038,
+   "sha256": "a088ffaecd0f35f5e3c05815a605ab99f04ae547bceec9faedfb54ad286a0dd9"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey76WWWWw_lod_0.nif": {
    "bytes": 17557,
-   "sha256": "bba0b11d58f9d2193c3f605f3acbca021f6cd856facf735ce3749c76f9ffd97e"
+   "sha256": "9db5b497361d34d2c7a4f7c8599cc2670de2f7a9eb4b36076e5fd66870e6821b"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey80AAAAFr1_lod_0.nif": {
    "bytes": 22354,
    "sha256": "9d885557f639f091a8ceb8479d20e0e3762a2f916d34d9b3bbbf23c56df622a8"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey80AAAAFr2_lod_0.nif": {
-   "bytes": 28266,
-   "sha256": "b27a7ccd7e04369bf34aa5d432c7ec5b55dc31b0321900084121e30b727a4f82"
+   "bytes": 28316,
+   "sha256": "928be812e75ed2df9b3069ec0fc3955ccbd399ae66b8f9a32b18a99dd25696cf"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey80AAAAr_lod_0.nif": {
-   "bytes": 28156,
-   "sha256": "1dea66435e4fe49d8f54e3b6c98e38d3ed80ea498f21cdd1db5948b6311f616d"
+   "bytes": 28010,
+   "sha256": "e8f3dc350ccf0ea9042127ffca360501dabcf82e8c80dace9d53cb10bde79e34"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey84SWSWs_lod_0.nif": {
-   "bytes": 31149,
-   "sha256": "7dfd217295c9c308205173a9796b764bbf00b7f92feb2397d56df38335032a2d"
+   "bytes": 30723,
+   "sha256": "f6051bf7679f458bc1048fed144ccb4344b8c1e77af35c3006f141ac318ee9e8"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey88WAADr_lod_0.nif": {
-   "bytes": 23493,
-   "sha256": "296ffa59d73c7569e7c15ace170c63de0c55e8a2a946b0559e58613f38c18783"
+   "bytes": 23431,
+   "sha256": "ad078d4df9af8cb7e9873bb1b61be6e904c069945ae878865692f5ab849b6b60"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey92AAAAs_lod_0.nif": {
-   "bytes": 29128,
-   "sha256": "b00a50f689ff6a067c9c39b4fd4822eec0d33cc099e838cfeb46978c3f05f6a9"
+   "bytes": 29246,
+   "sha256": "2ae39f86a573b399f58d3c28c348508f79e14f4063f524c44695525519528b86"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStorey96AAAAFr_lod_0.nif": {
-   "bytes": 28099,
-   "sha256": "3631cb585daed4dbccc549f774e445c85061c699aabe506635076175da1e535c"
+   "bytes": 28121,
+   "sha256": "dec692b887b9583d0a6384483b370f0b0bf16ffe6b4d2400f0aefde3031cdd3a"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsStreetPavingNorth_lod_0.nif": {
    "bytes": 5271,
@@ -542,20 +542,20 @@
    "sha256": "12c7c4c56a7bc6090da040c33150ff04910d8858235c00aed710661176263bc5"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsVeil228_lod_0.nif": {
-   "bytes": 25483,
-   "sha256": "bd848e1a33477d7f36e62b6e0f8f5e5cf374a9a73b3d3d8b63045f45fef96a03"
+   "bytes": 25573,
+   "sha256": "9c9a5b8ba22cb2588c258a589a193e2e1635ad9024f5ad24e27a877ebf9a326e"
   },
   "LOD/meshes/Argonia/Velothi/ARGVsVeil229_lod_0.nif": {
    "bytes": 27985,
-   "sha256": "8afbe366416c8f65ae8740ab8df70532a5af6c02a8764a205399574f876eac5c"
+   "sha256": "11a6f7864f46bff17e1ccc97e065769c0511ad24dd7d3264045efe0dd7035934"
   },
   "meshes/Argonia/Velothi/ARGVsAncestorCapital.nif": {
-   "bytes": 109118,
-   "sha256": "3fa0668abcd28dbe7aeb09495a9d935871745e920d08988b1d9e695051aac022"
+   "bytes": 109526,
+   "sha256": "5fcbc1b220dc614d330e6b6e2cbe159c5aa939e8a1ee65be976ddb7965aa7017"
   },
   "meshes/Argonia/Velothi/ARGVsAncestorFrieze.nif": {
-   "bytes": 120000,
-   "sha256": "b48f9c0fd4584fb460bd5afbb2cfe1c3cce2bdcfbf238f01b6b194befbd2d4b5"
+   "bytes": 120408,
+   "sha256": "665cd96aff00cc04ee92a20f6e0e0be2f4af171bf0bc259b7eb6fa1cbc800791"
   },
   "meshes/Argonia/Velothi/ARGVsApproach.nif": {
    "bytes": 43657,
@@ -570,20 +570,20 @@
    "sha256": "8ea20550b3fc679eb76587217e39b2a78a4f5370d31f8837d3aef9b86aebb5f8"
   },
   "meshes/Argonia/Velothi/ARGVsAshDuckboard.nif": {
-   "bytes": 58305,
-   "sha256": "37b137d2fbfae9608818dd0744a136f59eec80410b297f150759a54ac60bb2ae"
+   "bytes": 56487,
+   "sha256": "204a5b0de45c2598b264dae9c8c121e78652ba2affad5d7a029b2dafa6ca2634"
   },
   "meshes/Argonia/Velothi/ARGVsAshEnd.nif": {
    "bytes": 14369,
    "sha256": "2bbeb52063062375ff396f03a1d0cb35ca50c00516e72f0328e6804a6d84ab12"
   },
   "meshes/Argonia/Velothi/ARGVsAshPost0.nif": {
-   "bytes": 94138,
-   "sha256": "447848965ca1a9b10f594f59d03a984a99f2665788df403833e1b81664bea7c0"
+   "bytes": 93934,
+   "sha256": "f76fe694466108cdd2a79558e54d490d8e472242985c899593fcbc160afea1a6"
   },
   "meshes/Argonia/Velothi/ARGVsAshPost1.nif": {
    "bytes": 94586,
-   "sha256": "51d0bd4408e5a14ebd63d38a46edf04c863147cb708730fa12f59455796bf0ed"
+   "sha256": "750e99e6e22c3429d67727aac8baf305ab57d2ba86b53f2ae7d3926326418e3d"
   },
   "meshes/Argonia/Velothi/ARGVsAshStreet.nif": {
    "bytes": 349474,
@@ -594,8 +594,8 @@
    "sha256": "0ac0bcf78a7035274446d7534894967cf3fd78e02f27833ee9b2e2a370f6a9f4"
   },
   "meshes/Argonia/Velothi/ARGVsAshThroat.nif": {
-   "bytes": 258598,
-   "sha256": "73ab2a6a96c35f15a59689a44c2afcd5d38560fc6e9447728ea9a84d9d34b633"
+   "bytes": 258700,
+   "sha256": "778a9e16d1b1692b57a09e123e7135b27e9a77479e61704b94bbe44c123115a3"
   },
   "meshes/Argonia/Velothi/ARGVsAshTrail0.nif": {
    "bytes": 53945,
@@ -606,20 +606,20 @@
    "sha256": "712010c60110a2728875e8a8691f586b08bb9c79f28be25cafafc0092cad6e96"
   },
   "meshes/Argonia/Velothi/ARGVsBankClimber0.nif": {
-   "bytes": 118922,
-   "sha256": "d526841a35db51f4daf4ff39eafac392e0161dadb1a0f1d1e7a7518cfa12f3b4"
+   "bytes": 118534,
+   "sha256": "7905f0664bd222c9b4cc972b87ab7be6f55e7f878c82a271e816f5710965cf0d"
   },
   "meshes/Argonia/Velothi/ARGVsBankClimber1.nif": {
-   "bytes": 116154,
-   "sha256": "4eb9d5c77b2a675721fc462a5a805f642cc04b586deb5d3186820e61bbed39a7"
+   "bytes": 116430,
+   "sha256": "b03be46e58ea27666a42c6fab90fcb08c04e25bc006fbc44c4f0cb811490b900"
   },
   "meshes/Argonia/Velothi/ARGVsBankFall0.nif": {
-   "bytes": 25951,
-   "sha256": "478d6d66946ee637449a9ed65556775daa4cea8f9bae4e879aa0a303b6195a2c"
+   "bytes": 26053,
+   "sha256": "cbf8b31aa775835448cd02ff3d723837bcc8a36b60cf3193942544bfc70ed57e"
   },
   "meshes/Argonia/Velothi/ARGVsBankFall1.nif": {
-   "bytes": 26631,
-   "sha256": "ccf2a5d1f55d091febbe37c5cc11d0f04f38b837f80823c47812b06678209fe3"
+   "bytes": 26771,
+   "sha256": "2a41800afa3fdbe886f4b5736db9bf226b6402d8d571d89ffef0f5fa1400e16c"
   },
   "meshes/Argonia/Velothi/ARGVsBankFeeders.nif": {
    "bytes": 117059,
@@ -682,12 +682,12 @@
    "sha256": "b0d5fb697e61ccafaab44be73fff64c654d56d68c0f04e87349b35256bb0169a"
   },
   "meshes/Argonia/Velothi/ARGVsBankScarp0.nif": {
-   "bytes": 221760,
-   "sha256": "0c9275e2f8170c16b88444c6e26aa460b3890eaaf44279f68cf0cdeaffcda491"
+   "bytes": 221862,
+   "sha256": "7fcf43bfcc0c0ae223375d12c211939875eaa0763526321e84603ad2daaa07ff"
   },
   "meshes/Argonia/Velothi/ARGVsBankScarp1.nif": {
    "bytes": 222308,
-   "sha256": "61bca97241ee2b933defb30b0fbf1bee421945ab8c1c5e7bccf4ab70b8cc9faf"
+   "sha256": "8f44d04c041004c8b1b4c1e607709126711233186d12fc647616a8a830586c08"
   },
   "meshes/Argonia/Velothi/ARGVsBankScreen.nif": {
    "bytes": 51898,
@@ -698,16 +698,16 @@
    "sha256": "c36c42df5c38c2593da198b0a89d58bb8b31c01803360c19db466e3df1c94ead"
   },
   "meshes/Argonia/Velothi/ARGVsBankTangle0.nif": {
-   "bytes": 245548,
-   "sha256": "cfa7af3e591a58c87bf0be9bfc7130f8f7c2ae7c8ec46002b6282d3c624e742e"
+   "bytes": 245478,
+   "sha256": "776051203bd7cfd8c23187b5687c872efe9e2329a67f728459efb591099bb5fc"
   },
   "meshes/Argonia/Velothi/ARGVsBankTangle1.nif": {
-   "bytes": 255652,
-   "sha256": "6b91a1ce39a48af1385968c41a6bcae4bcf58e02d6e33e7f33c00355a0536d00"
+   "bytes": 255626,
+   "sha256": "22740d8302c365bf452d615c2d9454b3abfeed9c3ba1050b05dcf421f70c842c"
   },
   "meshes/Argonia/Velothi/ARGVsBankTeeth0.nif": {
-   "bytes": 46990,
-   "sha256": "ecd007de51af356598f2757d4a4ee9cb3ee956dd5732931dd859d2878e5a8b1d"
+   "bytes": 47092,
+   "sha256": "60e2799832fd94fce20f5835bbbb3910b0ace79a8e54fa1b1cd039fcdc3b4265"
   },
   "meshes/Argonia/Velothi/ARGVsBankTeeth1.nif": {
    "bytes": 47048,
@@ -718,12 +718,12 @@
    "sha256": "899953c4feb4fd654d884b6925991f92c44a9bc785ee23698ea5ae29e314b9eb"
   },
   "meshes/Argonia/Velothi/ARGVsBankTeeth3.nif": {
-   "bytes": 46954,
-   "sha256": "e012b54ff6dfe8879244eb91ea13bd0832c8abf48713fb6fd3f3dd2f429dd89d"
+   "bytes": 47158,
+   "sha256": "603def7d4605563ae1ad200c881009b44c2870b5ba0962ef54756d87e36551aa"
   },
   "meshes/Argonia/Velothi/ARGVsBankTeeth4.nif": {
-   "bytes": 47562,
-   "sha256": "ab8c7a2486090f07495b603e15666f78e8fee8231e23e276b75457c4b42b0beb"
+   "bytes": 47460,
+   "sha256": "71eaf9f52e153e0b3ce4f388ae503f949755aa81e7aa32ca4ac28d43c93ad74b"
   },
   "meshes/Argonia/Velothi/ARGVsBankToes21.nif": {
    "bytes": 110662,
@@ -758,20 +758,20 @@
    "sha256": "23dbaf09d1c21744f58e645687d22b13c2f21cd895b59b18e1781f21c4940bef"
   },
   "meshes/Argonia/Velothi/ARGVsBarnDado0.nif": {
-   "bytes": 86007,
-   "sha256": "b035662337a3d75d181837c99304d1d1311784cc1b4d39d8e191bedd71450c10"
+   "bytes": 86167,
+   "sha256": "f8981d31bce5c44548597a606a1f76093197f23aa21a722ab3c40341823ca8ac"
   },
   "meshes/Argonia/Velothi/ARGVsBarnDado1.nif": {
-   "bytes": 100671,
-   "sha256": "e9f62bbe839a88c557dad68eb1e0ed7fde84a3de5776ab254607fd0c73eec1ec"
+   "bytes": 100607,
+   "sha256": "7ab9892d7adab366efa20b48f8de42eefd06f5fc0722a42c5b5e2f364807dacf"
   },
   "meshes/Argonia/Velothi/ARGVsBarnDado2.nif": {
-   "bytes": 100493,
-   "sha256": "33e7a7aa0de02003d003adb3f0341e953949b8569aa186b38a09263c4af65628"
+   "bytes": 100703,
+   "sha256": "8af2efa08fa02057c43ed5dc2278cab46be8a0354ded2f4e0dac87c394e9636c"
   },
   "meshes/Argonia/Velothi/ARGVsBarnDado3.nif": {
-   "bytes": 100537,
-   "sha256": "d08130681a6a7f0922e5f0316f9617d88aaa25d0849a81c14a59755118152281"
+   "bytes": 100467,
+   "sha256": "ebd1f5c20bb6e738f00eecd430368c742a6d5f81d457bfd450ef5d0bd7f7ebe4"
   },
   "meshes/Argonia/Velothi/ARGVsBarnDrip0.nif": {
    "bytes": 186197,
@@ -798,8 +798,8 @@
    "sha256": "bc60f808aae4b2980993193c303929819b6a8515632e99808dc6ea52fbd5b7fa"
   },
   "meshes/Argonia/Velothi/ARGVsBarnRoom.nif": {
-   "bytes": 252314,
-   "sha256": "65192f1c9590660baec95f57e0eb4dedf834814dc555497be56df0e8b6ee280f"
+   "bytes": 203648,
+   "sha256": "f47918866776156202830e27e004baaa3bfc6ada2600144fe23830a2be181966"
   },
   "meshes/Argonia/Velothi/ARGVsBarnShoe0.nif": {
    "bytes": 150615,
@@ -838,16 +838,16 @@
    "sha256": "c884e3c929b3cfa7ecd528228706e2445d30c16959ca19803eb3e9084584b5f8"
   },
   "meshes/Argonia/Velothi/ARGVsBay74uw0.nif": {
-   "bytes": 60157,
-   "sha256": "6ccdbfa7a33192d42e8305b308472ce1da8a598028d09f7d0f905a689863be29"
+   "bytes": 58237,
+   "sha256": "37ab332c14264afddfeb755c074b5135f524b75a639f9350f1565b7ccaeca97b"
   },
   "meshes/Argonia/Velothi/ARGVsBay74wp1.nif": {
-   "bytes": 56901,
-   "sha256": "252a58da2353626d7422a6ff9ad21a5b4492034995814c9961193fadd9055178"
+   "bytes": 54981,
+   "sha256": "1373d4726f95c72bf564f49a0ebabdf33cecc5fcf42177e3ab7e0e7a38634a20"
   },
   "meshes/Argonia/Velothi/ARGVsBay74ww0.nif": {
-   "bytes": 69281,
-   "sha256": "ff19397982327deb579380c1b2cf4af55ce4ac82a16ea903aa996279375aead9"
+   "bytes": 65441,
+   "sha256": "9f37cbabdc55f8c31d4de786492a8ff20513c9d10ddf42f3827364ca7dbf4996"
   },
   "meshes/Argonia/Velothi/ARGVsBay90bg0.nif": {
    "bytes": 54440,
@@ -878,8 +878,8 @@
    "sha256": "b128207033bdd6710a64d8a5cf19abbadd699b5c988a5ea057dc1c0d7eadf1d4"
   },
   "meshes/Argonia/Velothi/ARGVsBay90ww2.nif": {
-   "bytes": 69081,
-   "sha256": "f2c47a516316d99c8545c0ccb4858c1a860a99f017615ddff07a6a7bed9a678a"
+   "bytes": 65241,
+   "sha256": "41cc504eb734818e31ee2a98c8b04698ab5f5e0221a873f608cda963d07f1de3"
   },
   "meshes/Argonia/Velothi/ARGVsBedClothFarmer.nif": {
    "bytes": 127378,
@@ -894,24 +894,24 @@
    "sha256": "64209df43df2e7b6600d424c96c2d60a7ee6e4999b8f6ac6dd65240712b04ea3"
   },
   "meshes/Argonia/Velothi/ARGVsBedHoodFarmer.nif": {
-   "bytes": 153078,
-   "sha256": "7e499e438e9fcf62cb077488a67099377ddbf6ece53a4319371bd078bf52b8c7"
+   "bytes": 151494,
+   "sha256": "b9dcecb22e20452116470195a8609a16ff3a8eae36997b9161f06266ed7e15dd"
   },
   "meshes/Argonia/Velothi/ARGVsBedHoodMother.nif": {
-   "bytes": 153078,
-   "sha256": "2f32cf66757a0841934b7d5bf744d1b699b090cec571229f5f1f652451404d6e"
+   "bytes": 151494,
+   "sha256": "e0d4b461b62e30982356fe88defc49270167dd9275f6ae2bdef72aa0ebdf21c3"
   },
   "meshes/Argonia/Velothi/ARGVsBedHoodWife.nif": {
-   "bytes": 153076,
-   "sha256": "a0e655a444e991eb634a95a79c7415c932648a54d748f5e301e2a3bdc5c247e5"
+   "bytes": 151492,
+   "sha256": "e1698c7cb267de76ebc937a4c7055cecd35f2d664c216fb4689c641bb78e5afb"
   },
   "meshes/Argonia/Velothi/ARGVsBedStake0.nif": {
-   "bytes": 6446,
-   "sha256": "3288804755ef72b3f9ca1729ee23f7f9166f065ea2d0884cc08caf100f197f6d"
+   "bytes": 6408,
+   "sha256": "c1020d646189b033ae29955727f503ed45af9a127862bf2511e41d2a2b5cc06b"
   },
   "meshes/Argonia/Velothi/ARGVsBedStake1.nif": {
-   "bytes": 6408,
-   "sha256": "a3598bd54370475115c028f23e23dd35f360a16becbb039e983a9d3313f383e5"
+   "bytes": 6306,
+   "sha256": "549b92e7ff4b295fa220c848dd4bc3db45fcf176ebc009bb94d8d2ff1a1ba395"
   },
   "meshes/Argonia/Velothi/ARGVsBlackClinker.nif": {
    "bytes": 212310,
@@ -922,8 +922,8 @@
    "sha256": "25635f32d7aca0aa1c96f9af6dba8bef4599bb7f125815ebcace06f277f7104a"
   },
   "meshes/Argonia/Velothi/ARGVsBraceSeats.nif": {
-   "bytes": 48322,
-   "sha256": "462c10f2e733eea181b38ab8a7db59606fd3468e692e16af4a5edeed80d9b9fa"
+   "bytes": 42842,
+   "sha256": "4ecce29cfc50011170eec33bfcdaa73c36cff674c24673c75bd7360bf8058436"
   },
   "meshes/Argonia/Velothi/ARGVsBreachWallClimber0.nif": {
    "bytes": 133650,
@@ -946,16 +946,16 @@
    "sha256": "bd884115f6f7b87dfd2d96a1316fafde6e8997fc0f940e7ccea3421067f6d2de"
   },
   "meshes/Argonia/Velothi/ARGVsBrineFrame0.nif": {
-   "bytes": 206688,
-   "sha256": "fbd1ec252f02cf99e1ed84274a24cd123b747eca4017a84e3a2dd6e4a0eb660e"
+   "bytes": 200826,
+   "sha256": "5a81d7758543427cde8021177fed32f9c832fb4d6caba132d1e640a14c7fdadc"
   },
   "meshes/Argonia/Velothi/ARGVsBrineFrame1.nif": {
-   "bytes": 55537,
-   "sha256": "00b8b616ec9c6042f4b4b8638d52ef9a1d972a442b64c5d07ebf18c6cd0b13af"
+   "bytes": 49777,
+   "sha256": "9721fe720aa7913bfc1a857aef7b7964ca86b913aefc0b34e9e77fb832974a50"
   },
   "meshes/Argonia/Velothi/ARGVsBrineFrame2.nif": {
-   "bytes": 250746,
-   "sha256": "2deb259a400c7f8a21ae33b2b04d4fb40b578470c39fc263cf7e11fb94a82e4d"
+   "bytes": 245018,
+   "sha256": "ba769410fccf6d233ef12634a3d92f0250a25dcb55318210489c5622c75461a9"
   },
   "meshes/Argonia/Velothi/ARGVsBrineFull.nif": {
    "bytes": 88202,
@@ -1014,28 +1014,28 @@
    "sha256": "d7085581e19e43d33bb3684e493259863e810cd69fd03e661d22d1d64ab58bb6"
   },
   "meshes/Argonia/Velothi/ARGVsCageCollars0.nif": {
-   "bytes": 142700,
-   "sha256": "f50bc8e2ced4d7598bd33eb34ad6c362d2054a893cf43739b051fd21f362a2cc"
+   "bytes": 161740,
+   "sha256": "e21c695884d39fd9c9e57eb66ec402d82f86afa7e7ec2db34c0186a0b76b717f"
   },
   "meshes/Argonia/Velothi/ARGVsCageCollars1.nif": {
-   "bytes": 142700,
-   "sha256": "dfb646ef6558213a0e651035070f2d8016f04a149e261b19db92886742839c82"
+   "bytes": 161740,
+   "sha256": "3f5ee43e396885b838853c50bb155696a282b737cbd52e9282fd2c084f27408a"
   },
   "meshes/Argonia/Velothi/ARGVsCageDoor0.nif": {
-   "bytes": 51511,
-   "sha256": "7e5e09d61e09f98ac8b09d669fbcba1ce45b1ee4ed0145a77664efca3c982a01"
+   "bytes": 54129,
+   "sha256": "99c18d2072805229d43315f81438276b0f90dff2be361a8b27c53cbc563bf05c"
   },
   "meshes/Argonia/Velothi/ARGVsCageDoor1.nif": {
-   "bytes": 51409,
-   "sha256": "af438237cd4b313e9ad223e16c38af10a217f00cf72114b6f4dbaa33afde97c0"
+   "bytes": 54129,
+   "sha256": "27b066fd04acae2bb18363709e8fd28cd53503d3dc25cc4b43512e9dac337e6a"
   },
   "meshes/Argonia/Velothi/ARGVsCalfCrown.nif": {
    "bytes": 125897,
    "sha256": "7a102f0b57982485b1dec9ebb87542e6068f7cf99e825f88bd86a52e61c4bed2"
   },
   "meshes/Argonia/Velothi/ARGVsCalfFold.nif": {
-   "bytes": 119660,
-   "sha256": "46c5f23cd6087721851db3706128bee637ff0d32d7fea66a7936bfd6a4fdc29b"
+   "bytes": 104474,
+   "sha256": "fdde587668b9a44320564f8361605ae16abaebb98c30b3f8e40189abce288f8e"
   },
   "meshes/Argonia/Velothi/ARGVsCalfHem1Fold0.nif": {
    "bytes": 105682,
@@ -1074,32 +1074,32 @@
    "sha256": "861be313ef9cdaa49c8d02e6ed1efa923be7c1433f0001b993c32b2f01f4b06e"
   },
   "meshes/Argonia/Velothi/ARGVsCalfInsideSeam0.nif": {
-   "bytes": 54621,
-   "sha256": "57b80c1af91df4ee767a811cdae2a35d3c5305baa61ca604446943f8010927f7"
+   "bytes": 54423,
+   "sha256": "1fb125edffd2af4dcc39dc92ad61e8a7cf140efc21976bf59caf14257f029bf5"
   },
   "meshes/Argonia/Velothi/ARGVsCalfInsideSeam1.nif": {
-   "bytes": 102963,
-   "sha256": "57321e65c765bbfa727211d008d382a06a3ebc794e1697cebe9e2fe9943781ed"
+   "bytes": 102557,
+   "sha256": "4af05bdca11fe6f37a6654a0516c06934e60d83e858a3edf27fdf0c0860eb6c5"
   },
   "meshes/Argonia/Velothi/ARGVsCalfInsideSeam2.nif": {
-   "bytes": 159235,
-   "sha256": "2716c48fda859d5cc7c89a635bfb8e4713b307ba6153728aad9de3217b514ca7"
+   "bytes": 159241,
+   "sha256": "7ad99af40dd9d22f56f0463fa6f0a2acbab655f369b0bb18970520267444976e"
   },
   "meshes/Argonia/Velothi/ARGVsCalfLight.nif": {
-   "bytes": 56180,
-   "sha256": "463174cbc8a68c94f973deeb789c2ce067741a3f5e7a7741672e9ef531e7bb82"
+   "bytes": 55792,
+   "sha256": "07f9de8ba9b61500bdb439e2b2043e3e761825fd678b7a812431ccff9fe27388"
   },
   "meshes/Argonia/Velothi/ARGVsCalfLoft.nif": {
-   "bytes": 327756,
-   "sha256": "3a83f5362b720c297874b8514c1868f423cd8f44641520b07021fc2fe16526f9"
+   "bytes": 274072,
+   "sha256": "c9cfc1edce852372b74491b441356e7338798b846698c407ef15c393d98f4d7e"
   },
   "meshes/Argonia/Velothi/ARGVsCalfPen.nif": {
-   "bytes": 173755,
-   "sha256": "86f2945e557ab2c748565179291ee156efbf54144036021791c285dc7bea5607"
+   "bytes": 152117,
+   "sha256": "83190f1906bdb2267361e398ed450c18e51b772f4638db8d2a3b27c0c91f36bf"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedCover.nif": {
-   "bytes": 299821,
-   "sha256": "0726fdbad218a3c56af62c343411c44a4062e7f6c335990fdd7a9f10825b7d0d"
+   "bytes": 299957,
+   "sha256": "d43117fe408e8208794a495b3201a5db9d727a68654128ae152583d0a3f69d72"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedFoot0.nif": {
    "bytes": 77236,
@@ -1114,48 +1114,48 @@
    "sha256": "aaf56a45799bd6ae377d42ee2e9205afdf0d9a3d2663786bd41393b22ded3a01"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedHood.nif": {
-   "bytes": 156805,
-   "sha256": "8a492a838eca1cbd4a1c076a4fc25f2ca9b80f97ffa8c508b0c161a131b0034f"
+   "bytes": 147163,
+   "sha256": "5e0dccc61b1a382f8bb547451c6cd8cdfb71fce7b65f2543979de40eaaf04a50"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedLacing.nif": {
    "bytes": 65701,
    "sha256": "1bea29fc7915b37709f83e733293e37df56ef377dc8d3f544ceaae8bc29310fb"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedMends.nif": {
-   "bytes": 102885,
-   "sha256": "aeb0a17547bc4100d846205c5e5d51f0aef40ab7f107eda33dfc407ee219a336"
+   "bytes": 102891,
+   "sha256": "2c05634d2954ba8f50f7614cb6663810397e1d0c18543dd0eaae1acb36639cc7"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedOuterSeam0.nif": {
-   "bytes": 55412,
-   "sha256": "ceb7967e3e25a7a64ac0bc6cb6cb900e961e7fb48cf2fe71487ca0a6f43f4763"
+   "bytes": 55642,
+   "sha256": "916461b3dd961b58b7bdd1c44a9c8b19ae174c7f65d49e938c5b3abb8653e79c"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedOuterSeam1.nif": {
-   "bytes": 109074,
-   "sha256": "a014acca1fe9f8608ef94bf9859de62cc0f100584833dc2c14d42fe2cac8ac07"
+   "bytes": 109380,
+   "sha256": "b52ecf2191f3094f3f12b0053449bfc654d1ebfa8e41f7a1e72eea7810b8b395"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedOuterSeam2.nif": {
-   "bytes": 168858,
-   "sha256": "799c0f949ce11e410540a6bef2561b7add97511da44ae46e453ab584bff82c77"
+   "bytes": 168704,
+   "sha256": "0e3e15bb42384ff449e0744637d39055d82a11eeabeb9f760119ca24a985b5c3"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedWelt0.nif": {
-   "bytes": 147901,
-   "sha256": "5e4c89eea0275bab4d365ca6f76a757e98d785033b010a2b53177bad798af27a"
+   "bytes": 147869,
+   "sha256": "d2e009e919d00ae22a079e5bd14e57f3e8deeab91aabe07fd3a0aafd2a3ca895"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedWelt1.nif": {
-   "bytes": 159849,
-   "sha256": "e52b8a88326358e805228622ef925fca51c058a9eadb6c94c74a1d510fe618aa"
+   "bytes": 159613,
+   "sha256": "c13214bedb64f4ea95a48f7f3838caa44a9d626e96473439a304d2485329d605"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShedWelt2.nif": {
-   "bytes": 160011,
-   "sha256": "8af5bd300238aacef37fa3e4114dc7ff08fcb9273ffed21293c3add37b2492b9"
+   "bytes": 160005,
+   "sha256": "d23d7fdc117a6780487583dc8e29ace2d20bc2fdc5e1bb6c142f76c3d6db3a91"
   },
   "meshes/Argonia/Velothi/ARGVsCalfShell.nif": {
-   "bytes": 479952,
-   "sha256": "fbabe62268b7e4db59f0d9ad9c36da3014d1c467935a1f5d59f7b23efc545a05"
+   "bytes": 479602,
+   "sha256": "4223baa044b49f30112b84a570a6d55b15ffce91b12e8ba3b15222b0e86b94b5"
   },
   "meshes/Argonia/Velothi/ARGVsCalfSill.nif": {
-   "bytes": 103955,
-   "sha256": "92e9a494b5e49b1c8f3a8a265026c326102cdd23721a30ef9f421ad20aa0cded"
+   "bytes": 103757,
+   "sha256": "a3e6233cad1bfaf993485e37171178ced9ce33ee06b50aed8704985d440de66e"
   },
   "meshes/Argonia/Velothi/ARGVsCalfSinew.nif": {
    "bytes": 92432,
@@ -1174,16 +1174,16 @@
    "sha256": "2e60eac5f4aea902cad084c8b8c9d237abbcec8aa638ea35a99835960a8d5e69"
   },
   "meshes/Argonia/Velothi/ARGVsCalfTrough.nif": {
-   "bytes": 45958,
-   "sha256": "ba50ca139744b21f99541cc264491e370324dc5eef74d1e19b7e5c3cf26b849b"
+   "bytes": 41830,
+   "sha256": "351e41d0c5b38597d4b68007f1570d291d45579c93b1b68587a47d65483a63fb"
   },
   "meshes/Argonia/Velothi/ARGVsCaptain0.nif": {
-   "bytes": 1479412,
-   "sha256": "222fc02ea8f9c3cf50d953565ec1d17776b5bb48089fd180efb172ae198fce97"
+   "bytes": 1451746,
+   "sha256": "c7d0863a359f0c8306ba176cf3f0ea6e2f0c6ef15e5788beff1b64d6392614e4"
   },
   "meshes/Argonia/Velothi/ARGVsCaptain1.nif": {
-   "bytes": 1407042,
-   "sha256": "e22a79d8e4f21ae1b0cb80ba0a78caccb86c777a0c57ece5bc037aae8b3576d8"
+   "bytes": 1387490,
+   "sha256": "0bc378b609eac585cc4d42034c508bf3b54ca3e3171a6a2655aa1186a258fcfc"
   },
   "meshes/Argonia/Velothi/ARGVsCaptainCrescent.nif": {
    "bytes": 243315,
@@ -1210,32 +1210,32 @@
    "sha256": "8eef70c960f687a4103e75e6a637fa8e43099f401609c781e88291e0ffebadab"
   },
   "meshes/Argonia/Velothi/ARGVsClaw64n4h2613.nif": {
-   "bytes": 37671,
-   "sha256": "926ad386572a959f6ab5da76ae4f93999fe7613d8b21ca8f324ff5d4f49ab290"
+   "bytes": 37523,
+   "sha256": "70ae5f87255cec212b52e341545aea7b711a504d28e0986c7dd3091063a356e2"
   },
   "meshes/Argonia/Velothi/ARGVsClaw64n6h468.nif": {
-   "bytes": 41654,
-   "sha256": "02fa026047c2cf42ed2d36d3bd35fff9e4b2f7c425608400be79028b3753a541"
+   "bytes": 41736,
+   "sha256": "41ebfaa781983d1e37260bb3cc4c9da8aad01e09d2e6b18ca0717ce2012b85f2"
   },
   "meshes/Argonia/Velothi/ARGVsClaw80n2h223.nif": {
-   "bytes": 33082,
-   "sha256": "691f804251b3605d4fe16bff2c64161a68191d4413be07385b06c77dcb335859"
+   "bytes": 32808,
+   "sha256": "3b31564b33280c71b38036e565f8594de0251e52e7965c0f51ebe5dd3e8ca210"
   },
   "meshes/Argonia/Velothi/ARGVsClaw80n5h417.nif": {
-   "bytes": 40976,
-   "sha256": "c9ebc211f051445be80346d76dd8220d6ce91040ae5678497984bf998a21b0cc"
+   "bytes": 41384,
+   "sha256": "f94283883b7aa909de8e1705b9c8a52c802e79c8ac3c267f6025821b0e36d632"
   },
   "meshes/Argonia/Velothi/ARGVsClaw96n6h3216.nif": {
-   "bytes": 44315,
-   "sha256": "0149e7f514830a16a63298440f4ae3cad00b4a795c2a977a93a3000fba66b3c5"
+   "bytes": 44347,
+   "sha256": "fefc0a1f0e00cd0b3cd36d06f9bea2b0bd2616a3712695d825f5522cb5128313"
   },
   "meshes/Argonia/Velothi/ARGVsCookFrame.nif": {
    "bytes": 46745,
    "sha256": "182b2252a9fb6d33024ae4a7c6f2298c7fb0e77e5a9a9606d5e223873640054c"
   },
   "meshes/Argonia/Velothi/ARGVsCooperBand0.nif": {
-   "bytes": 32281,
-   "sha256": "7158bc92eb2d1b2ee156c184a27dbc3b1327c0b6e1f1f35e83f8423067461fa7"
+   "bytes": 32179,
+   "sha256": "8402ea531e15b909b69b0415c386560f09bbbe28203a56bdccbcde731b36fff6"
   },
   "meshes/Argonia/Velothi/ARGVsCooperBand1.nif": {
    "bytes": 32179,
@@ -1250,8 +1250,8 @@
    "sha256": "16fd06f559f03904dd3e3be14b0ccf7a3a52e588305ed618f84349e941c76aec"
   },
   "meshes/Argonia/Velothi/ARGVsCourtRibs.nif": {
-   "bytes": 191533,
-   "sha256": "05c25b6e5d2b5621f8dde3a6a91d382902f5e0046509c777077a72afce256503"
+   "bytes": 190863,
+   "sha256": "f51353b2b918e7e19a1111fa0df12b3959cf64cbadbafac58293128ec4ac06a0"
   },
   "meshes/Argonia/Velothi/ARGVsCrook.nif": {
    "bytes": 414232,
@@ -1274,8 +1274,8 @@
    "sha256": "da17de13d2d53cda6532b68ceca8721448796731f8acf4d25f8eb295d975af41"
   },
   "meshes/Argonia/Velothi/ARGVsCuringHouseCover.nif": {
-   "bytes": 246986,
-   "sha256": "7619f6df466b8fdf802f81c2e652b061e9c21f8a5837025e629b91ee3afa0e3e"
+   "bytes": 246954,
+   "sha256": "bf0d4e112ef0fb0a5e1a69415e15fca8fc0c14f81a689b37066f41459884504f"
   },
   "meshes/Argonia/Velothi/ARGVsCuringHouseFoot0.nif": {
    "bytes": 77303,
@@ -1290,8 +1290,8 @@
    "sha256": "f76fbbfb0cc39259027e29f89592f4c53091971df1fa91873db4bbbff00caf05"
   },
   "meshes/Argonia/Velothi/ARGVsCuringHouseHood.nif": {
-   "bytes": 156808,
-   "sha256": "cff177fdb888610eaa09deeaad11c12c1aa326394fa9aad19842f4104c00ed01"
+   "bytes": 147064,
+   "sha256": "2e5c62b52dea2c92ef9ee856d859b9e5410b6a57211bf97974e16494e8b23c94"
   },
   "meshes/Argonia/Velothi/ARGVsCuringHouseInsideSeam0.nif": {
    "bytes": 49520,
@@ -1326,16 +1326,16 @@
    "sha256": "4b1f35ad8062d9a7ab532bc3d391c524877dfcf25f580ccf2328f4320c888e87"
   },
   "meshes/Argonia/Velothi/ARGVsCuringHouseSkin.nif": {
-   "bytes": 493782,
-   "sha256": "673adf9c2af80830441ade8c8396c9423cf9803243dd4d8bf3afefa869c9e797"
+   "bytes": 493872,
+   "sha256": "bfb8363cbbacc41203f31e69b9320f025404e21b3cffbcd1db38b912a823dcbb"
   },
   "meshes/Argonia/Velothi/ARGVsCuringHouseWelt0.nif": {
    "bytes": 138584,
    "sha256": "16588b598e7e5f0c58f78bed7777240c9284215be80f473fc222f5ec031f3ddf"
   },
   "meshes/Argonia/Velothi/ARGVsCuringHouseWelt1.nif": {
-   "bytes": 149238,
-   "sha256": "63b8eb33eed6aaaebe980c4e67e8497a1b10facbf5a2e3d7adb40f02e877aa4d"
+   "bytes": 149136,
+   "sha256": "9018107c97b091e6c2b91552cceb8b091c4e9c8d4c54a71f0f3db913b956cd41"
   },
   "meshes/Argonia/Velothi/ARGVsCuringHouseWelt2.nif": {
    "bytes": 149136,
@@ -1386,12 +1386,12 @@
    "sha256": "c797597342091b5c84362b6c68d22b93cdca5bf431768ee40131e9130318f1e6"
   },
   "meshes/Argonia/Velothi/ARGVsDralasSeatChild.nif": {
-   "bytes": 253098,
-   "sha256": "a0ab4fb607f6e5f233985e4571796a1559f5c24210df70211044362e93247a91"
+   "bytes": 253002,
+   "sha256": "9f920cef08df8fc73ebeb3035e12292282b153e2c26f26b6e434ba80efb4af9c"
   },
   "meshes/Argonia/Velothi/ARGVsDralasSeatGuard.nif": {
-   "bytes": 187052,
-   "sha256": "61407cd8067b953f926119b17adfb05106aaa2038e2c28afaf9cf5ddaaf06804"
+   "bytes": 187090,
+   "sha256": "36ae0bfa9365103c7b361c4eb905b1cdb4e959fbd8602a7019953235abfa4e78"
   },
   "meshes/Argonia/Velothi/ARGVsDralasSeatHealer.nif": {
    "bytes": 207579,
@@ -1442,8 +1442,8 @@
    "sha256": "7f7bafac831a5b022dfaab54522cb321cc553a6a06135e48ca5010c28307c360"
   },
   "meshes/Argonia/Velothi/ARGVsDralasTablet3.nif": {
-   "bytes": 129762,
-   "sha256": "a606e0df9fb2b29fc44854666dc4d4c1addc94cb040f237190b17c7dbe7ff4ac"
+   "bytes": 129724,
+   "sha256": "7616dc6791ff43ba3b9b6515a0c22460a355a828291aa434b66bca8a8caef5ac"
   },
   "meshes/Argonia/Velothi/ARGVsDralasTablet4.nif": {
    "bytes": 129072,
@@ -1462,12 +1462,12 @@
    "sha256": "04785d4be0505207e32b81044a11db6614f10864b3b1c61014486e838bd14eb3"
   },
   "meshes/Argonia/Velothi/ARGVsDripCoping.nif": {
-   "bytes": 137376,
-   "sha256": "56f4365e98996c61cb484ad1b99e0de77a049f732ea1e227bc644c69c7869dbb"
+   "bytes": 137682,
+   "sha256": "a3d1cdeace5b15940a7825eedf5e1342b1062c0831d732a9adc9732ce5757a48"
   },
   "meshes/Argonia/Velothi/ARGVsDriverCheek.nif": {
-   "bytes": 192423,
-   "sha256": "865f1862987e43f35e2a1ced9be3d1ebf9414ba24845abe0c71272808a5034ad"
+   "bytes": 192525,
+   "sha256": "db8e6a1297da3288acd03e3839fd28f53a8e3b7a3c2a2db22c8c4892923eb3cf"
   },
   "meshes/Argonia/Velothi/ARGVsDriverCrown.nif": {
    "bytes": 148201,
@@ -1502,8 +1502,8 @@
    "sha256": "0234853b7f54e0f3a07118c440e784d6fed05a232beeac95f41f21a7ac323fdf"
   },
   "meshes/Argonia/Velothi/ARGVsDrumRain011.nif": {
-   "bytes": 118936,
-   "sha256": "0508c2234868e833edb65e755531139d9601f357c8a14a421757dc682763b42a"
+   "bytes": 119038,
+   "sha256": "deb6a9da2fe03713867a72717ade414b78acdbc735a0e15917b10121db0dd7f5"
   },
   "meshes/Argonia/Velothi/ARGVsDrumRain13.nif": {
    "bytes": 118935,
@@ -1542,8 +1542,8 @@
    "sha256": "8a21e4c5cd582f671ea3e30809ba3b1dcd80a3746bcf14673a65a3b40b7392db"
   },
   "meshes/Argonia/Velothi/ARGVsDryHide.nif": {
-   "bytes": 304846,
-   "sha256": "0be2adff33c021b38d5548db04c815295c662f0cf2f41b882f7b2ba833514919"
+   "bytes": 296404,
+   "sha256": "eeefa7d98618e91fae962f6783724226186bb6f724c9cf054f165b0190aa09ca"
   },
   "meshes/Argonia/Velothi/ARGVsEnd74Open.nif": {
    "bytes": 28658,
@@ -1558,28 +1558,28 @@
    "sha256": "8609a79b01c7bcb5067c0df434f075e4a1e51e3aafaae787f84cf0ec04d5ee23"
   },
   "meshes/Argonia/Velothi/ARGVsFall2.nif": {
-   "bytes": 37663,
-   "sha256": "72c3271d5b2fe18bd3b827f2063d0eae8b7eb9cdb9e9396e7163cc5af74f8cfe"
+   "bytes": 37459,
+   "sha256": "15aac925a322df7192df4ea449c37ff8efe87c4552892c53e1d6e636e2231190"
   },
   "meshes/Argonia/Velothi/ARGVsFall3.nif": {
-   "bytes": 50047,
-   "sha256": "b947b87d300d39fe9197739369c0e26c6c5760ceceba1634743652faeb5d3c0c"
+   "bytes": 50149,
+   "sha256": "32ada98a5e400afaf1490e193ac7cb577ac1b48f57622b85201aac8a8617130e"
   },
   "meshes/Argonia/Velothi/ARGVsFallenApron.nif": {
-   "bytes": 1915607,
-   "sha256": "edf3e139c983764f4ff9b37d6e4aa9bc9b50108af5527f622afd373eb2915bf1"
+   "bytes": 1915365,
+   "sha256": "51659e22eb984d1c2be7c1fac3afd6b0ea17fb35a21023635584792d16ef092f"
   },
   "meshes/Argonia/Velothi/ARGVsFallenChips.nif": {
-   "bytes": 1152359,
-   "sha256": "5df5c7871fb9e40b7f7c5e22c047b3bc9e767ba64acb5d76d8fd0e73306f1475"
+   "bytes": 1152461,
+   "sha256": "7725224daf69884bb39159d08415008e402f090fa992754bc4f3f08c1d6b62b2"
   },
   "meshes/Argonia/Velothi/ARGVsFamilyCage.nif": {
    "bytes": 46018,
    "sha256": "15302d8d26d5f7993d3240f45531c1b89aa02c052e8322eb3dacc881166fb657"
   },
   "meshes/Argonia/Velothi/ARGVsFarmHouseCover.nif": {
-   "bytes": 247054,
-   "sha256": "28d68d32a7269581291ad858b35d0e7c90db87e89d6ab7b9286631dbb77a754e"
+   "bytes": 246742,
+   "sha256": "18d63cb4c06a2aae24d7201e52de40a53f57d63f803a18755ed5a2f392eb475a"
   },
   "meshes/Argonia/Velothi/ARGVsFarmHouseFoot0.nif": {
    "bytes": 77237,
@@ -1594,8 +1594,8 @@
    "sha256": "5b7e7d8ad98336e719592ec17a69c4865c2982e52ce57925827f6b9f65bbf1da"
   },
   "meshes/Argonia/Velothi/ARGVsFarmHouseHood.nif": {
-   "bytes": 156806,
-   "sha256": "5ae176f51089ef05f5baa69e4f99672c6ae15e775e6412a314d4c56edd9fc6d1"
+   "bytes": 147164,
+   "sha256": "eed423b885c83d5937ecc28f9714530b192be7a30c7ccb53a9449958d13588e2"
   },
   "meshes/Argonia/Velothi/ARGVsFarmHouseInsideSeam0.nif": {
    "bytes": 49518,
@@ -1626,36 +1626,36 @@
    "sha256": "7ba982faf77660fe3a17e8925535b1c8d46363ac95f97d220328fdccc942ccf5"
   },
   "meshes/Argonia/Velothi/ARGVsFarmHouseOuterSeam2.nif": {
-   "bytes": 158761,
-   "sha256": "5d64fb823e07df4d5474385ebfd4d5e7da3e5d661484a960d18cde60efb4171f"
+   "bytes": 158557,
+   "sha256": "acaab1dde6d6406f1cc95fb4fcf7f67f13295908ae569a24371151488e1fc47a"
   },
   "meshes/Argonia/Velothi/ARGVsFarmHouseSkin.nif": {
-   "bytes": 493256,
-   "sha256": "bd6a79ea263f83a102141ad54ae0178c522980cd0fb9f92d7e5a38f9dd55021e"
+   "bytes": 492676,
+   "sha256": "5ae655359b6d5e9229a2a9782c3fe7c2d63b292e4bc87269b7e18185d423c797"
   },
   "meshes/Argonia/Velothi/ARGVsFarmHouseWelt0.nif": {
-   "bytes": 138582,
-   "sha256": "42cfb9214def38f1ad2d7f5acd75535e337b5d92f27c1cdc8b940e21c044907b"
+   "bytes": 138786,
+   "sha256": "b750b406ff65cd3f620c631ccb3907d0b6c4c748f163444ac38a6b5abe8442d4"
   },
   "meshes/Argonia/Velothi/ARGVsFarmHouseWelt1.nif": {
-   "bytes": 149338,
-   "sha256": "39370796e018abbcb74a51c769686288c5670816d11f1a68dc287512fd54c46f"
+   "bytes": 149236,
+   "sha256": "eaf7f34934ffe68ccdc4de187eda2890831e9ba8521158bbd63b941846cece0c"
   },
   "meshes/Argonia/Velothi/ARGVsFarmHouseWelt2.nif": {
    "bytes": 149236,
-   "sha256": "ef0e7fab7c711daba600efd6a141afa9bf72681b641d051b80777231692d0247"
+   "sha256": "56497059e440c0dbd3aa8780234e823573fa6012f26f0c4f6149f40482731f03"
   },
   "meshes/Argonia/Velothi/ARGVsFeeder.nif": {
-   "bytes": 72199,
-   "sha256": "85719c2f1888e080ed0d2b1bd8872eee217c95d3318d1af2b9155e1a1b29950e"
+   "bytes": 66919,
+   "sha256": "a86a7b0a974366e7c88258fdb98c9a8dc0452e5badc88fcf6b05ffeab1ef9f80"
   },
   "meshes/Argonia/Velothi/ARGVsFeedingAltar.nif": {
    "bytes": 11700,
    "sha256": "040217e1ba85b0ecb573514cffef58e803c038962d5de5e1c2d8c5fc9ec574e4"
   },
   "meshes/Argonia/Velothi/ARGVsFeedingBeam.nif": {
-   "bytes": 105852,
-   "sha256": "ea6793eddf3124ddfdda14e37c56f0dc6b6dd20a4f80d2e57d16bfe57a447184"
+   "bytes": 104892,
+   "sha256": "0e91a76a0edb2c1074bc7339e51402f921268c45a7cd82a02e65bddfe8579cf0"
   },
   "meshes/Argonia/Velothi/ARGVsFeedingBrazier.nif": {
    "bytes": 77686,
@@ -1674,8 +1674,8 @@
    "sha256": "642d93ea2bbae620be6f289c2c7eb4e3fbac36a3bfda74205101b5821cedb298"
   },
   "meshes/Argonia/Velothi/ARGVsFirstAsh.nif": {
-   "bytes": 974680,
-   "sha256": "9e9e0e15dbe33f7ed9ec8f70c405c74d9fc0ac91dea308497486ba1b99ff8110"
+   "bytes": 974616,
+   "sha256": "e1710618d4f97003cf34a584c5f3ff691a05eb0f03e523217b22593389f6ca86"
   },
   "meshes/Argonia/Velothi/ARGVsFirstNamesGuard.nif": {
    "bytes": 21759,
@@ -1719,15 +1719,15 @@
   },
   "meshes/Argonia/Velothi/ARGVsFooting.nif": {
    "bytes": 260587,
-   "sha256": "1a585992d1a3d5ea8dd8a54114d6561d3e6b1b256290315e310e75b2272de62c"
+   "sha256": "0e003f4b04ff303cee89a6b4ce940d441032575423f8221c55e7507c02e15a9a"
   },
   "meshes/Argonia/Velothi/ARGVsFowlingCreel.nif": {
    "bytes": 405466,
    "sha256": "1aa1afb3334cee14a0122b848a9800be8aff8c8c916b1f037a04b8f71cee56fd"
   },
   "meshes/Argonia/Velothi/ARGVsFresh.nif": {
-   "bytes": 300812,
-   "sha256": "bb892330149f951a71163280567c6de3e3233c7b472f29cfe35c21ab387137aa"
+   "bytes": 300914,
+   "sha256": "a3df8da797184c27c46fe69b7a2d1c7ec41f9a099032439807bbe8c8aa25d520"
   },
   "meshes/Argonia/Velothi/ARGVsFreshSilk.nif": {
    "bytes": 159716,
@@ -1738,12 +1738,12 @@
    "sha256": "3e201b4e57ca92b99694b430966b00f9126ab0b12dca728b694c9d13e81aac9e"
   },
   "meshes/Argonia/Velothi/ARGVsGreatBlock.nif": {
-   "bytes": 1187012,
-   "sha256": "da0403ba7ae173bf6c59905b85d27526f63209b480ae6927de414dcede8e1555"
+   "bytes": 1187312,
+   "sha256": "c4a8f7f7a50f7930906de89c0391f8d7deda006d7b3ca3bd133f97f2482b2d62"
   },
   "meshes/Argonia/Velothi/ARGVsGreatStair.nif": {
-   "bytes": 1241713,
-   "sha256": "5ff0a88eb7d31ef16e8219aefdaf6e3f4ee5a5a63df00336dabb0efae452f70a"
+   "bytes": 1241611,
+   "sha256": "3fe288205b599f95556a5011f5a6b9a19ba6b1dc84a40086282a6378421b2769"
   },
   "meshes/Argonia/Velothi/ARGVsHallCrust.nif": {
    "bytes": 1475683,
@@ -1758,8 +1758,8 @@
    "sha256": "704b26b61cfa2000fda209bde5471680bf3a135806d9594e35a6faae13eb496e"
   },
   "meshes/Argonia/Velothi/ARGVsHead48Open3.nif": {
-   "bytes": 55914,
-   "sha256": "83bfa98ff27aced2404e6921390cbec03f00c33cd1b719a1195c32a3d62e7c67"
+   "bytes": 56392,
+   "sha256": "eba88d27adc296eaeb81f5196b80c27ce8ca3de8e99abdddbfa5cb75241c0766"
   },
   "meshes/Argonia/Velothi/ARGVsHead60Shells1.nif": {
    "bytes": 32512,
@@ -1770,8 +1770,8 @@
    "sha256": "961fb96637d7271e4d59908fc205421635a07ecb00a8484c25d849bfb852586d"
   },
   "meshes/Argonia/Velothi/ARGVsHead72Fallenw2.nif": {
-   "bytes": 47917,
-   "sha256": "37f7f5a905af064044270951ef7df856a3e3dc9f5add5b983fb3a28b26be5eb7"
+   "bytes": 48083,
+   "sha256": "cc2159f7c70c85cfd6eefaad847edb494b489cac3e9bf8bb2ad647a443ffb74e"
   },
   "meshes/Argonia/Velothi/ARGVsHearthBlocks.nif": {
    "bytes": 487916,
@@ -1798,36 +1798,36 @@
    "sha256": "c396891acd1ce3c5ceb0e1bbbf436007b549d8ce6920751491356a4670e19d84"
   },
   "meshes/Argonia/Velothi/ARGVsHome0.nif": {
-   "bytes": 2048104,
-   "sha256": "fc9285ca20eb916a442aae646f8e90665eb36f80836e9e1a0bceefebec981de1"
+   "bytes": 2025304,
+   "sha256": "26dc6332e72f4939a002d9ec8bff3dd301c2f13a21d36ebb5786c9a10e2d406a"
   },
   "meshes/Argonia/Velothi/ARGVsHome1.nif": {
-   "bytes": 991135,
-   "sha256": "6e624c73f9c34015c3171ae2e0c98f496f76c41fdf207a0845ba41bd4789b26e"
+   "bytes": 964501,
+   "sha256": "99a875368dae39dca9cdcea3659905baaf31c079e118291b500da3330c3028ba"
   },
   "meshes/Argonia/Velothi/ARGVsHomeSinew.nif": {
    "bytes": 92432,
    "sha256": "96a0f4094ada9cf7b84c239a8168d1b70452e951229ad2ddd789bfd4279fd4bf"
   },
   "meshes/Argonia/Velothi/ARGVsHornBeltA.nif": {
-   "bytes": 52636,
-   "sha256": "6ce8a29c49edc5547e608dfd8ef010b63f3940a4beec28be8f0f7aed8e2c2e23"
+   "bytes": 53152,
+   "sha256": "654caaa5cdc7c0ded1193ae860384e04c5b93054d1d377fc7eb20de56e4b7bc2"
   },
   "meshes/Argonia/Velothi/ARGVsHornBeltB.nif": {
-   "bytes": 54804,
-   "sha256": "6f76c3313c95081cf9641946655e01fa8949c7dd1991c5db0d927ea309ad867b"
+   "bytes": 54946,
+   "sha256": "89c70c44f10ec40666a747ab90c10b34613edbc9c090fce50a4bae221afd49ab"
   },
   "meshes/Argonia/Velothi/ARGVsHornBeltC.nif": {
-   "bytes": 38050,
-   "sha256": "eba233d6fb2f8b5d9242d0a143a8280b3cfa371bf0ef939afafdf455cd60f998"
+   "bytes": 37700,
+   "sha256": "a9ff085cb4bc98531f64e90fde07ca5a59def921b3ad9c96247259072f6bcb1a"
   },
   "meshes/Argonia/Velothi/ARGVsHornBeltD.nif": {
-   "bytes": 37500,
-   "sha256": "a2d2b15bf5e504cc814bef5691004d56db60481e113b800d933c1a9bf7f69353"
+   "bytes": 37864,
+   "sha256": "c285a9b3f81cc00cfca72616a479dc03e23f0160a5508bc263d628a4f1de8786"
   },
   "meshes/Argonia/Velothi/ARGVsHornBeltE.nif": {
-   "bytes": 52368,
-   "sha256": "916d2443d4128610ec988f96f8d480817aa91717b23d46ca9fde6823cd277352"
+   "bytes": 52834,
+   "sha256": "adbcc7fbe17563bc3b9ee711f8544f076dea3c29fa044456a9281cade642bf6f"
   },
   "meshes/Argonia/Velothi/ARGVsHouseFlags.nif": {
    "bytes": 151950,
@@ -1858,36 +1858,36 @@
    "sha256": "190a6814b112e8e074838167c3bf4ae74cd2d7c5720d543733af68829ab96560"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperHood.nif": {
-   "bytes": 317079,
-   "sha256": "2407471075820d906f54f5f5ef26385d3fdce65c75e1cfd9c3f78b4cd532fe0c"
+   "bytes": 317099,
+   "sha256": "e504d48b128a87202b1524b2eeef633fc2c0dffa9f40d72fff3fed5685c72008"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperLedge11.nif": {
-   "bytes": 187433,
-   "sha256": "46d13f9ff150dc70df458826d130bce04a90e7372f4eacc437d8f44771777849"
+   "bytes": 192841,
+   "sha256": "f1d41fc73c0392eae1986a50c49099f53b18754f45aa1d3c8cd724393b5142b3"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperLedge13.nif": {
-   "bytes": 185561,
-   "sha256": "132a7fb3f98066e10aa6078b17ed179e6bc406b261c85972ec2e3013c7751885"
+   "bytes": 191001,
+   "sha256": "652c18b663b5bb9f3af089bd47f2c75a4512103151b3d65e7501e1ce892e958b"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperLedge15.nif": {
-   "bytes": 189113,
-   "sha256": "ea5482d2f356980b7470a08a09320b66ce123aef1b37bdc34aeaef58e9fa9136"
+   "bytes": 194553,
+   "sha256": "3df4da62bb7df161ce4b80e72f7bffcad60e81116dcd42bb7d254603f57d8357"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperLedge2.nif": {
-   "bytes": 189560,
-   "sha256": "d1b8903d047c80149fa84f0f4668ececa7310d66d21d675b0d7efbbc0780c872"
+   "bytes": 195000,
+   "sha256": "90311e314f7ade169dd0dc6a89ca23c32d5e7d53a5cb1783e7e6577a2ca6ce76"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperLedge5.nif": {
-   "bytes": 188536,
-   "sha256": "005155f202e6d42bee1a978fca56afc0d0e6eea72feacbffcf0d399c10b0b8e9"
+   "bytes": 193976,
+   "sha256": "307659f46f55b86e6ff67da4a34e564878dad754f80fc6e8975216f2ffb17154"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperLedge7.nif": {
-   "bytes": 190168,
-   "sha256": "44f51413093a42c6b911523917afb4b5d9719c081ccb7c722f759ec938194c6d"
+   "bytes": 195608,
+   "sha256": "30930c7cf1a20e9a0c4053f526b19feaf4764edd7bd082b109b4b8c5bdd14d9a"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperLedge9.nif": {
-   "bytes": 187336,
-   "sha256": "fd4ed217cfa99450d5bd65aee5695a7e7101362430ee53c6a0f5508486233b49"
+   "bytes": 192808,
+   "sha256": "b1b273f8febc361ee39e119d8195fcf1e964a032136133faa9f83e0ed052ffa8"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperName0.nif": {
    "bytes": 5715,
@@ -1934,20 +1934,20 @@
    "sha256": "accf8bf7727b6bc9d2bfb008bd93ba5a0a2ce83acfa6168caf2aefd0bda1f2c3"
   },
   "meshes/Argonia/Velothi/ARGVsKeeperSpray.nif": {
-   "bytes": 12549,
-   "sha256": "ec0d11b16304c87a352d20f0a9839aea7d39e9daa3f9bdd2e5ccb23ec522ff25"
+   "bytes": 12447,
+   "sha256": "d6e668e975c52af2fe069c2c1958a45b5c0ce50541edca246d6359b4ef6cb484"
   },
   "meshes/Argonia/Velothi/ARGVsKingPost13.nif": {
-   "bytes": 56402,
-   "sha256": "af6fd34acaf1c4098b9da7aa6767a76d2f223b2c86b3c846c4f962211009e79e"
+   "bytes": 50782,
+   "sha256": "e946b21ec0e05cc2ed3d8f74685d08f8f83122e88689d7235725303b98a2d9d5"
   },
   "meshes/Argonia/Velothi/ARGVsKingPost34.nif": {
-   "bytes": 54352,
-   "sha256": "7eaa63b30e9de53a752995017165cb5673697f2ee8cdf4f256419d2dd7dcdeb1"
+   "bytes": 50512,
+   "sha256": "c512e91f2f68ccd1b256ee7ba0c8cdb48e92d07546aeef596c70eec60b36d9da"
   },
   "meshes/Argonia/Velothi/ARGVsLampBracket.nif": {
-   "bytes": 37682,
-   "sha256": "168e3941cd6c64b7e73aae1397a2cd98b9cb9602881c6f62df839c9e9c3c58c5"
+   "bytes": 37784,
+   "sha256": "b9752d669b37fb9ecf07d6114408f7713e09543c638bdb269bac4c6de36963d6"
   },
   "meshes/Argonia/Velothi/ARGVsLampCage11.nif": {
    "bytes": 67363,
@@ -2022,8 +2022,8 @@
    "sha256": "f707382cf14ba15fb70a0eeea8eb6551ad5d293cb71db80694da31bc58bf6a17"
   },
   "meshes/Argonia/Velothi/ARGVsLampStar21.nif": {
-   "bytes": 61021,
-   "sha256": "9c277d4151f032d86b3ce1aa37a66468e0db47023e65beaab6a815c5a048ddf4"
+   "bytes": 61059,
+   "sha256": "0c496051e812aa89e6f0b0e40bb23c9f3ef17b514d9a6ac58ce7440ce75d28ec"
   },
   "meshes/Argonia/Velothi/ARGVsLampStar21Upright.nif": {
    "bytes": 107090,
@@ -2070,8 +2070,8 @@
    "sha256": "66d27fa6177bc62c31178242c1e7879266422f4746f117e770dbf9438ca01e99"
   },
   "meshes/Argonia/Velothi/ARGVsLeaf.nif": {
-   "bytes": 242581,
-   "sha256": "2c3e258807e2ad8b0fa2391aab17c2e9a034896d5368bbb61f4251c6b7b302f2"
+   "bytes": 242479,
+   "sha256": "1a1ef927ec284bf51a1ae4c509119ec54c32c12bdebd00891b057e26a5562395"
   },
   "meshes/Argonia/Velothi/ARGVsLeeAsh0.nif": {
    "bytes": 252497,
@@ -2138,8 +2138,8 @@
    "sha256": "0c90a9cf03be426c4c23d4932ced0a7665bc24b85c882f4b148b9c7d085927f9"
   },
   "meshes/Argonia/Velothi/ARGVsLowShore.nif": {
-   "bytes": 11395,
-   "sha256": "e06f21af8be4feffde362d37b1c3862686dab7553924bbf7b32e212add9c6d7e"
+   "bytes": 11089,
+   "sha256": "141d695cd34d490694a91f20dc5e988bd99056504e1f4cb084abe2aea6106728"
   },
   "meshes/Argonia/Velothi/ARGVsLowTomb.nif": {
    "bytes": 9442,
@@ -2182,28 +2182,28 @@
    "sha256": "8985d2b35f7f7413d5fdd94aac661dea38bd8a5a760134f5a6836692d1209533"
   },
   "meshes/Argonia/Velothi/ARGVsMoundMoss0.nif": {
-   "bytes": 12670,
-   "sha256": "10735ce52791f0f9640cf6c15c0dc2815697aa6ef34b184508867a87394d0fe0"
+   "bytes": 12574,
+   "sha256": "186c7496c4fc5a96d12d1d81260ef38690928d5b3af786422e949e6d4e88a610"
   },
   "meshes/Argonia/Velothi/ARGVsMoundMoss1.nif": {
-   "bytes": 14700,
-   "sha256": "262b0207ecada47792d747dd92ee08f44c298673f5a64c572cacf691232b5a38"
+   "bytes": 14648,
+   "sha256": "cd23a6beed2c723d852260bb1cf074655c2d954d7217edce33c8eac648409ce0"
   },
   "meshes/Argonia/Velothi/ARGVsMoundMoss2.nif": {
-   "bytes": 17064,
-   "sha256": "3a397e7ca7e616a82bbea11c1c8cbc66a29529ee4a86b58ac8c1775af23e9098"
+   "bytes": 17274,
+   "sha256": "7388ab2fb999674b224bfe8cade53408c74953b573128717982a55f7737708ce"
   },
   "meshes/Argonia/Velothi/ARGVsMoundMoss3.nif": {
-   "bytes": 20792,
-   "sha256": "e271ab3d0954bedede4845b049d656e7229207eee21144928ace671c39390311"
+   "bytes": 20690,
+   "sha256": "b8937199a77d576eea2381716fde84207ee5fed9018b0de79427c63291c63087"
   },
   "meshes/Argonia/Velothi/ARGVsMoundMoss4.nif": {
-   "bytes": 16958,
-   "sha256": "f1e54184ab9b3bc1036295b2b86ec64a2dada7c1c3ed08d846d4378686183491"
+   "bytes": 16952,
+   "sha256": "d573efafddef0847dbfe0bdda4f900c168b43a98df708b88492567cf4241ed09"
   },
   "meshes/Argonia/Velothi/ARGVsMoundMoss5.nif": {
-   "bytes": 19702,
-   "sha256": "55da466d4617ce836da743708caf181f6bfa2a98647a5980b4975111fbc55103"
+   "bytes": 20084,
+   "sha256": "b230693365ab9c00ae72007205df893fcdfe01c8f724f3b307f0d409610fcb17"
   },
   "meshes/Argonia/Velothi/ARGVsNorthWay.nif": {
    "bytes": 21391,
@@ -2230,12 +2230,12 @@
    "sha256": "5bc4c5adb734881c3d392943ed7992a38f31115316754dd35f7c1258e6e872a7"
   },
   "meshes/Argonia/Velothi/ARGVsPackShell.nif": {
-   "bytes": 223071,
-   "sha256": "b17a2433baf19216773c411e2bedf2d48823466b3cebd3c92b5e4de09d60bb3e"
+   "bytes": 222275,
+   "sha256": "b8778f208eaa7322356affc62b8fb649be114bc8c99e50dd53306979cdf10883"
   },
   "meshes/Argonia/Velothi/ARGVsPackTrestle.nif": {
-   "bytes": 281675,
-   "sha256": "059c4ca633d2e8a417403fe97576337efb21c3be8913b69d77646976c22ff5e4"
+   "bytes": 273515,
+   "sha256": "14a94cdab96d1a55d8ecc8e9936c1980fc2a2544e0ff94dc5b7cf64fdb6afa61"
   },
   "meshes/Argonia/Velothi/ARGVsPackingSilk.nif": {
    "bytes": 130226,
@@ -2254,16 +2254,16 @@
    "sha256": "3e6ebd8b32e9ef617bbf2bdad80f989a167cd049ae7333836fd4d5b710a9bcf1"
   },
   "meshes/Argonia/Velothi/ARGVsPilotAltar.nif": {
-   "bytes": 397329,
-   "sha256": "7067c29ec62d4bd9e7199674aee6d5d420326dfee6e4de80ae62ecef1c6f756a"
+   "bytes": 397169,
+   "sha256": "e9bc98cb5f01d165fc8310d10cf620842a23b535e316b308b411a76e648be9e6"
   },
   "meshes/Argonia/Velothi/ARGVsPilotLoft.nif": {
-   "bytes": 1427655,
-   "sha256": "a44307bc77e7b087897e6b1a1fd1718f6b15aac05a130d5b3169856dca69916d"
+   "bytes": 1417477,
+   "sha256": "c807e6c256f851e469925b209f0c6818f9a9b455640c2dd6de3456462494ddc8"
   },
   "meshes/Argonia/Velothi/ARGVsPilotVault.nif": {
-   "bytes": 1828399,
-   "sha256": "f41f0f89bfa19c3255758d0497e1aba309a5c711ec10dbfcaf77b2fe956f5d34"
+   "bytes": 1810321,
+   "sha256": "faef9b04149175ad40416313a70012c433c92959c32493c5fe4c91abbfd2edcc"
   },
   "meshes/Argonia/Velothi/ARGVsPitTread0.nif": {
    "bytes": 94409,
@@ -2274,28 +2274,28 @@
    "sha256": "d79a17d63637018aab4ab6ba82c61552fbc1b9b7d7ed2df2506cdb9aa61f11f0"
   },
   "meshes/Argonia/Velothi/ARGVsPitTread2.nif": {
-   "bytes": 97131,
-   "sha256": "5dab5513c6e270816cd5f563f1711f6d8b737cce25698d363122898f8463d4c5"
+   "bytes": 97335,
+   "sha256": "862ce3b0c05dda69b971670f86479020252960447c98aaa2f815a110df012b90"
   },
   "meshes/Argonia/Velothi/ARGVsPitTread3.nif": {
-   "bytes": 96623,
-   "sha256": "90f203090bb0689f1ff5a6ffb37daecf712360b638a3e75da43d2f4032a38b91"
+   "bytes": 96751,
+   "sha256": "02173ad5cc33fc4e34623ccc8dd3964d07fa8f8b46dd499eb46df11af5e62a94"
   },
   "meshes/Argonia/Velothi/ARGVsPlankA.nif": {
-   "bytes": 222964,
-   "sha256": "ec4dfddc1c11f8fa66ca5469f5d76e4c7572f2fb08074445b20ade1a1e0673ca"
+   "bytes": 176632,
+   "sha256": "3ea3248a0f5cbf6554ead275e0517a24cd0ab9d0cf139485278a199b500a8d86"
   },
   "meshes/Argonia/Velothi/ARGVsPlankB.nif": {
-   "bytes": 153484,
-   "sha256": "7618c3f3ad3e718daed3830675890fdf6a44db25fcf1e13a28fbe75da6590281"
+   "bytes": 124546,
+   "sha256": "a33068bb280de7ddc6e3cac7eae0d0ef25c6b709a39d97e815fd362111393a40"
   },
   "meshes/Argonia/Velothi/ARGVsPlankC.nif": {
-   "bytes": 220434,
-   "sha256": "24cdef19aa942315d4461b9a2f0ed3a42f9232369893805213aa0dcb61d22d91"
+   "bytes": 177898,
+   "sha256": "bdf4c836fc516e19c95c37eccb1387ff95b68370431f98e1c84d91c588e12850"
   },
   "meshes/Argonia/Velothi/ARGVsPotHook.nif": {
-   "bytes": 133215,
-   "sha256": "a613997058d27136d4db18acd01216090a6642ed9e7e31188fccf56140d9bb03"
+   "bytes": 133317,
+   "sha256": "6fa214aaf41c211d101879eb8d56564e98b76189f5e51a550409e7c827c64e1b"
   },
   "meshes/Argonia/Velothi/ARGVsPowder.nif": {
    "bytes": 102020,
@@ -2306,24 +2306,24 @@
    "sha256": "839948ce91b5c1f795f82d1dc79a237671c6ef86c89007cc18a99a64977b038e"
   },
   "meshes/Argonia/Velothi/ARGVsPrayerBench.nif": {
-   "bytes": 127380,
-   "sha256": "39217ecd98eae4e287be3c706880135906eb2ff6f34aa79afbd9ecdca69a87a9"
+   "bytes": 127342,
+   "sha256": "629dc311c4499fcd3a495e0c74bdd3a05316d7bc01eb9e26dd06cbe9f0b4097a"
   },
   "meshes/Argonia/Velothi/ARGVsPrayerCompass.nif": {
    "bytes": 175840,
    "sha256": "229d98621d4d6c346b6bc39de33c24a651c134232b2628c45c61eda7cd1c89f3"
   },
   "meshes/Argonia/Velothi/ARGVsProcessionWay.nif": {
-   "bytes": 318472,
-   "sha256": "fe844c5600d509dcec44a881e74a4c026cad49aebcecd72451a29eeda395e82d"
+   "bytes": 318676,
+   "sha256": "4d5a1d248ab1186fe61c28a646ab9a59d34824afb4c4ae9bd5fbcf482d676d66"
   },
   "meshes/Argonia/Velothi/ARGVsRackReins0.nif": {
-   "bytes": 252703,
-   "sha256": "f188d83869e9d7ba608309c655aada17e551947a31627a705295c62dfa9a5c85"
+   "bytes": 250255,
+   "sha256": "deebe21159d7d6349d16e4cfa877b0705d1508a02d32199a43223fd8ab0ddb2f"
   },
   "meshes/Argonia/Velothi/ARGVsRackReins1.nif": {
-   "bytes": 197551,
-   "sha256": "c057c4e863a09e95115dc1c70cb564e575c42b339ee6a9a18cbdf4b9fa06b2fe"
+   "bytes": 195039,
+   "sha256": "4a4835915b135ef0f2f93ea8389142d7cf2ca5a9b5746405946b4bce0eaecd6a"
   },
   "meshes/Argonia/Velothi/ARGVsRainJoint0.nif": {
    "bytes": 93623,
@@ -2406,12 +2406,12 @@
    "sha256": "76ef79c9b3bac8c0bbf91a0ab4839c238fb2af97a312ee74b9e1d1886f632079"
   },
   "meshes/Argonia/Velothi/ARGVsRibWallClimber0.nif": {
-   "bytes": 12277,
-   "sha256": "aadbce655bd21c5298b8ad47a9120bfb5c33b64619611c3fee08b1ef3dc19b36"
+   "bytes": 12411,
+   "sha256": "5965e23be9ef7ffa25e4bc7e1ab952332b7823e82acc28de6540a91e0d115f5e"
   },
   "meshes/Argonia/Velothi/ARGVsRibWallClimber1.nif": {
-   "bytes": 14971,
-   "sha256": "ec3994796de4e2b946e5a028fcf8bdb7b4ae65aa62213ec9b35fcdddd16b496c"
+   "bytes": 14895,
+   "sha256": "de2c448979129f23270c0ad89e618a3576af9490778923ff1307cca443b6d55c"
   },
   "meshes/Argonia/Velothi/ARGVsRiceBand.nif": {
    "bytes": 123128,
@@ -2470,8 +2470,8 @@
    "sha256": "278c668033ff1f488f469230d41431aa09ed37fb0a2dcb379800f7903a5e1036"
   },
   "meshes/Argonia/Velothi/ARGVsRockLoft.nif": {
-   "bytes": 1423784,
-   "sha256": "14c78507d8186fc7557e1abb44426b6fb99f1896c921657fd549f6d91fc284da"
+   "bytes": 1410496,
+   "sha256": "ff73a07112ec630f8de2f5bc4561548a123aca4bedd73e75a0e41831a09c644d"
   },
   "meshes/Argonia/Velothi/ARGVsRockSalt0.nif": {
    "bytes": 342045,
@@ -2490,12 +2490,12 @@
    "sha256": "61f7b9ac0de820b23616e8f8e2a8927782a761a404cb71b0f702d69b339a0be1"
   },
   "meshes/Argonia/Velothi/ARGVsRockVault.nif": {
-   "bytes": 1954547,
-   "sha256": "31b970282e3294eecf7986b7d7ff936b5ff859913e9a075ff0fe4936b3b65735"
+   "bytes": 1938811,
+   "sha256": "90d3a272c23c6a815adb2c1642b3c318e408ff91a67f2ae0f5cbade9085dd8d1"
   },
   "meshes/Argonia/Velothi/ARGVsRootBreak.nif": {
-   "bytes": 222061,
-   "sha256": "2deb03656624dfd45bf8228bb2ebd0e92827b586885c895a7d5931f7faea7073"
+   "bytes": 222003,
+   "sha256": "ddb11d05780deb5f007163aa2e20dfff2446f9ea9e951e478b5da0cb52d6d813"
   },
   "meshes/Argonia/Velothi/ARGVsRootCurtain.nif": {
    "bytes": 51339,
@@ -2522,8 +2522,8 @@
    "sha256": "b9a181b723e2dad6deb695e14cdddd4db3e737885544e70bfbeb7d6189d32f8a"
   },
   "meshes/Argonia/Velothi/ARGVsRowersSteps.nif": {
-   "bytes": 74413,
-   "sha256": "fddd71ce7b488bc21d46b091e6324aa6773655cb041f2f94d6e1f0bdf93d2313"
+   "bytes": 74311,
+   "sha256": "4500c39e9b0a909181bb29198f5cad83b0b9672295cab1a6604b918f05ebbdee"
   },
   "meshes/Argonia/Velothi/ARGVsRun6worn.nif": {
    "bytes": 6592,
@@ -2558,8 +2558,8 @@
    "sha256": "99875ddb38683bd6b464cbdf0f0abc44ada643ce6265e3a5260298dabda5dfc4"
   },
   "meshes/Argonia/Velothi/ARGVsSalt0Claw88n4h327.nif": {
-   "bytes": 61830,
-   "sha256": "77bb5c3f9e3d1d69284390c5e9c405a1c29cc6e41cf16bb579e7ed8e6765e84e"
+   "bytes": 61740,
+   "sha256": "fc555ff17ae35ca6b2d0ec70b00b63a588f479a518111e70bdc495d94bdd2e4c"
   },
   "meshes/Argonia/Velothi/ARGVsSalt0Head72Shellsn10.nif": {
    "bytes": 123226,
@@ -2582,8 +2582,8 @@
    "sha256": "9c808c1fa487743236739dafe38e4c98391a6a3e3495d319ea163095b8188096"
   },
   "meshes/Argonia/Velothi/ARGVsSalt1Claw96n6h387.nif": {
-   "bytes": 78542,
-   "sha256": "7cda50db806cc303bef92ecfef4bee5c5e41338cb3e0d51fce882bb0d712c724"
+   "bytes": 78886,
+   "sha256": "d5d09dd864d4d926a1b2202762ab7dfca150f0220a258792d57f39f7a9c8996e"
   },
   "meshes/Argonia/Velothi/ARGVsSalt1Head72Shellsn11.nif": {
    "bytes": 84944,
@@ -2614,8 +2614,8 @@
    "sha256": "52712b8e971cf9c1fff17354e0eda8a12d3cd286bffde9629fdae4cf766332d1"
   },
   "meshes/Argonia/Velothi/ARGVsSalt2Claw104n7h447.nif": {
-   "bytes": 85919,
-   "sha256": "064976d250c85122ea8916f5d942ab3c646216d6c40a4bb527bce3a254811095"
+   "bytes": 85601,
+   "sha256": "eb354edb261935396452781eab8e88d1afc12007ca772795d306d21480f0df92"
   },
   "meshes/Argonia/Velothi/ARGVsSalt2Head76Openn12.nif": {
    "bytes": 121886,
@@ -2678,16 +2678,16 @@
    "sha256": "b3341a832528a5c1f35636c51e787fb2d2810f51354d807cc3410efb106527a1"
   },
   "meshes/Argonia/Velothi/ARGVsSaltSkirt0.nif": {
-   "bytes": 205182,
-   "sha256": "3e437119462b8e3df7f8407abd190017694ae0b9c56e533194d10cf7c17773e2"
+   "bytes": 205386,
+   "sha256": "7d755f8b25d271145bc298167ede285de529137dacbc1db3464491f63f182dd5"
   },
   "meshes/Argonia/Velothi/ARGVsSaltSkirt1.nif": {
    "bytes": 249078,
-   "sha256": "6eb2b567ae297e701100569960ff8be8cb09d039498153a10ac533719736bb64"
+   "sha256": "29defbcdbac827a9a7f53107967fc9acb8948f0f062e0ba2d2d9c33ae4aa80d3"
   },
   "meshes/Argonia/Velothi/ARGVsSaltSkirt2.nif": {
-   "bytes": 256120,
-   "sha256": "494f212ea2c04d12a3a986f178ee57a1310f34f1d18f6e05561a221121109d92"
+   "bytes": 256018,
+   "sha256": "bc8d8160213325f245eb5df3b2d71fafedd02dc2935cf4a8de76d7626d94b586"
   },
   "meshes/Argonia/Velothi/ARGVsSaltTeeth0.nif": {
    "bytes": 176683,
@@ -2706,24 +2706,24 @@
    "sha256": "49138012412096396d64086838138a7192a822d0c3fc1853e024180b2f1242ff"
   },
   "meshes/Argonia/Velothi/ARGVsScouredToe0.nif": {
-   "bytes": 167607,
-   "sha256": "4b4060359cd5e3176cdd04ea7e2663dff8fd99956fb7a384bc870d863f36af91"
+   "bytes": 167665,
+   "sha256": "891dae19badea96cb5a2bdfd8215c6ca3ac7dc81476a107fcd8047f671fbd767"
   },
   "meshes/Argonia/Velothi/ARGVsScouredToe1.nif": {
-   "bytes": 200768,
-   "sha256": "30c3b00e8da7dd53f22bf2c8596d55a09c5c7f589d5b0e68357eb36c598a468a"
+   "bytes": 200730,
+   "sha256": "0576e9bdf426156e4ab4916847e696a6e6b15dec9c870ec2ddd2d7e030e715ef"
   },
   "meshes/Argonia/Velothi/ARGVsScouredToe2.nif": {
-   "bytes": 236646,
-   "sha256": "fb87bf02c4f4706e61c3bb782d8292c53ee8cdf70c64d05ffd493bffeb341fb3"
+   "bytes": 236748,
+   "sha256": "66703c6b1ed6342e6d9bdde1ce9a08182fa8a654324b4cde06cf1b0dd8e49240"
   },
   "meshes/Argonia/Velothi/ARGVsScrapingFeet.nif": {
-   "bytes": 76881,
-   "sha256": "9ca582c45bdc35452e65df2bc62deda6c556b6d27459e3b3dd55cad3b82223fb"
+   "bytes": 72753,
+   "sha256": "357a96232570075e4859bc2037fda4ab8e42ef6e2291cbf88e208797b40fc03a"
   },
   "meshes/Argonia/Velothi/ARGVsScrapingJaw.nif": {
-   "bytes": 78085,
-   "sha256": "0e64351ed393ebfcbaa9c10677bd8b7e3897b50e041111aa376af336353d4114"
+   "bytes": 76997,
+   "sha256": "4fc91b49a788ee37a3d822ce98e4acb518d29d9fcf69119b20e8932699660fc0"
   },
   "meshes/Argonia/Velothi/ARGVsSeaBack.nif": {
    "bytes": 6047,
@@ -2742,8 +2742,8 @@
    "sha256": "9b9fc6fe42ff5b38a6719edc0c0fd1fcf66cff7691cae41ebe82ac6d98e28b36"
   },
   "meshes/Argonia/Velothi/ARGVsSeaFall.nif": {
-   "bytes": 29597,
-   "sha256": "6f54461149a79c4a50c897ed70a9278aaaef7b5705ae2750d5b557df7c731a1e"
+   "bytes": 29699,
+   "sha256": "38c9449b420dc17267b9ea1eab8540bc81b1410c1f9f96255400835468e48df6"
   },
   "meshes/Argonia/Velothi/ARGVsSeaHood.nif": {
    "bytes": 60856,
@@ -2751,11 +2751,11 @@
   },
   "meshes/Argonia/Velothi/ARGVsSeaKerb0.nif": {
    "bytes": 424918,
-   "sha256": "73b5058fcd0b6d1eed38e15accf1c8095bce1bd7fbe1e0053f56c51682def878"
+   "sha256": "4dbd239b548761565e3e6522265243bdb780bde6e257e3b91e8fd48da813ecea"
   },
   "meshes/Argonia/Velothi/ARGVsSeaKerb2.nif": {
-   "bytes": 381340,
-   "sha256": "292f028421bf9b5122fa5251d7ab38082c7f421f6671b352c9640d873646ca45"
+   "bytes": 381442,
+   "sha256": "54ed1f9f482dc56701f25a0357ce240f8dd12f4b16d071f2cce16b47f2354163"
   },
   "meshes/Argonia/Velothi/ARGVsSeaLip.nif": {
    "bytes": 19497,
@@ -2766,20 +2766,20 @@
    "sha256": "e866ed900209c709c83d9fa7ed152cb85668b2705e5b9ba60eb9d82e36da2ebe"
   },
   "meshes/Argonia/Velothi/ARGVsSeaRig.nif": {
-   "bytes": 70623,
-   "sha256": "735c82e11f4f3990ccdae8636c1f46a185cdb24da25cd50325cd0ac3ab7e8754"
+   "bytes": 64389,
+   "sha256": "303c8c15537fddb29ed112f3ecf6c94ee967b1500ea10a79fa6eb4b1c3603c47"
   },
   "meshes/Argonia/Velothi/ARGVsSeaRoad.nif": {
-   "bytes": 49734,
-   "sha256": "2937b56b7a24ebe82f31f96382be32a07ecb8e8fdf44692480809ee47103cd6a"
+   "bytes": 49766,
+   "sha256": "6f93b6baaf173d4cb5e9a2a37fa58f03a9e8d5c3125e27bbf8fd97c65627cafc"
   },
   "meshes/Argonia/Velothi/ARGVsSeaRock.nif": {
    "bytes": 51278,
    "sha256": "a220db8631c17e6b00aaa0453e3a99b767b7d021dc0708d10cc2c079538c58fb"
   },
   "meshes/Argonia/Velothi/ARGVsSeaSpan0.nif": {
-   "bytes": 75163,
-   "sha256": "9e53f392ad84505f432bdfa2e6952ae7e4b77574d8700a3fa3ee4355346529b3"
+   "bytes": 75201,
+   "sha256": "fb187486da27d9ef847b257871262a10aae9f943876aa5e314998668e6adbb01"
   },
   "meshes/Argonia/Velothi/ARGVsSeaSpan1.nif": {
    "bytes": 75227,
@@ -2794,8 +2794,8 @@
    "sha256": "463d9f974c951f6437caae39c79c2800d98c6df23c4dff23517e6e38c03c5336"
   },
   "meshes/Argonia/Velothi/ARGVsShipGate.nif": {
-   "bytes": 54170,
-   "sha256": "9a181a7a58a47c930f03ec56774e04e620c2c63a88d7254b2917d5c9a998d326"
+   "bytes": 53986,
+   "sha256": "557dd327cd1f4c8ef9a00a27444cc4606e5f63064251f3bc0f3855697d11de4c"
   },
   "meshes/Argonia/Velothi/ARGVsShipScree.nif": {
    "bytes": 168121,
@@ -2971,7 +2971,7 @@
   },
   "meshes/Argonia/Velothi/ARGVsSpiderDoor.nif": {
    "bytes": 45702,
-   "sha256": "1e0758da4f8417eaae3892b9f942670e1b38395a45f8206b57a2c4523ce82509"
+   "sha256": "56aa8c6a18d02b13ddc8c09a2b1c8851f116b0ce34ecbc573993f65dbc9bcd18"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderName0.nif": {
    "bytes": 5715,
@@ -3034,44 +3034,44 @@
    "sha256": "f3c77fa4454a9f7a5924d79714cc146e9332ddc8c256dea3a12734cecd13e740"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib00.nif": {
-   "bytes": 56427,
-   "sha256": "02794e3ebb2fbfff99d5545fc7a655467519f654c16889ca8f10167d9a7c758a"
+   "bytes": 73629,
+   "sha256": "128e64b37bd8c4e75564c595c9e561f854dee5b61923550fd55165eddffbc8e0"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib02.nif": {
-   "bytes": 99779,
-   "sha256": "2806af0cd5cdf8e60e17703a8d43a077f287c59c1bca7ee1c2a04c793373f491"
+   "bytes": 115333,
+   "sha256": "8aef9887440d447d3716793864c398441af16a50135772daabaa6706d109f259"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib10.nif": {
-   "bytes": 100061,
-   "sha256": "8401f0b9953a78f6aaf015dba724656323b18589b9cea0c2fb622c78001c02be"
+   "bytes": 116411,
+   "sha256": "a9eb77ca280454a7e46a09874bc122a5ae3776af2f6ecbb0241d76689c2c1bff"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib12.nif": {
-   "bytes": 98263,
-   "sha256": "d91dc0a976eb57ce585b6fc0f498fb53f94eb92d328c4901ab6d23ca5d1dd586"
+   "bytes": 81662,
+   "sha256": "38badad9d4e857a901a6a99e2a99203247c1d3afb094ed4d9427b5a84af52edf"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib20.nif": {
-   "bytes": 94543,
-   "sha256": "7a33bc75f3e711e8df1b37dfb259e907af3f789d12f8169dae9289180b91f060"
+   "bytes": 125941,
+   "sha256": "149774c17d1c2b291272f7b53fe3b1271c3f93415045f0641e615369559c8b29"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib22.nif": {
-   "bytes": 45716,
-   "sha256": "33454bd0f2738e58aca6918ae79d032572eef0f6cce9983d03dbd9e875796545"
+   "bytes": 74185,
+   "sha256": "90fb58f81622c9679e6d24ddecb446d757420fb25d4d546fe8442a1b2af4c190"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib30.nif": {
-   "bytes": 50737,
-   "sha256": "07d4bb7f527d0904c551570d07e1950cfdafc72438ae3dd5fa33d99c1f058c9f"
+   "bytes": 73303,
+   "sha256": "d93100b94a28617f03d83108cd8f02e723712a19810c2beb89d569795441ae77"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib32.nif": {
-   "bytes": 99241,
-   "sha256": "8399bc2c0957fff85cff4b644876e1af8fb23aa4becc7ab86dea16a51ac585d9"
+   "bytes": 77348,
+   "sha256": "636a32c6e79bf38450dff474fa5075bd8f0b736b5c0fa8e0f8fc1ec092163fe2"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib40.nif": {
-   "bytes": 99869,
-   "sha256": "e4f5f592285282ee5e372a35205fc097b4897a915ae2a762d149fbc25912b6d7"
+   "bytes": 130539,
+   "sha256": "901b145717c83383b68c9b00a35beff984960e58acdc196000583e934823066b"
   },
   "meshes/Argonia/Velothi/ARGVsSpiderRib42.nif": {
-   "bytes": 89173,
-   "sha256": "850286445e5db9f34d0ca59188ea683e4f45cd6ba2a402dce286e2e7cb4a7c46"
+   "bytes": 77848,
+   "sha256": "afed55a5e42e277b5cf6cbd416ea8f009fe356d481dc89e2903b528c5697e8b6"
   },
   "meshes/Argonia/Velothi/ARGVsSpinnerApproach.nif": {
    "bytes": 23698,
@@ -3082,8 +3082,8 @@
    "sha256": "57da737dbcfb1fa74a0c346dc18d691e4b443a42bbd9b57a76e0312a63015ee8"
   },
   "meshes/Argonia/Velothi/ARGVsSpinnerHead.nif": {
-   "bytes": 17989,
-   "sha256": "742aaf07e94f301609bca7d12f31c223c29bce439505acd196739b1d6208632a"
+   "bytes": 17931,
+   "sha256": "26b484f05f705838a50d9c93411f5729254e03620a5f74283a386646eb0318c9"
   },
   "meshes/Argonia/Velothi/ARGVsSpinnerJoint0.nif": {
    "bytes": 124722,
@@ -3130,12 +3130,12 @@
    "sha256": "f01eaedd8b4fcbf3a21bc2518ef1a74d5d6a8f5ddd89715af9e2858aab393783"
   },
   "meshes/Argonia/Velothi/ARGVsSpinnerShutter0.nif": {
-   "bytes": 111785,
-   "sha256": "2bb9b6f1640944b2c278c0d6746e37677f774557d057096e38a35e561e77664c"
+   "bytes": 97449,
+   "sha256": "0fbc1a5699005aa6ca5b654f601888ff39567313534112e6de295beab0f877a1"
   },
   "meshes/Argonia/Velothi/ARGVsSpinnerShutter2.nif": {
-   "bytes": 111607,
-   "sha256": "ec5b2d6609ffe82e81288bc8e8bd7b84612f6b14361d3540da4a24a921dee1a8"
+   "bytes": 97315,
+   "sha256": "7cc22ae3c1a611234f6be0d111166cb1dc4ed6ffdd1ffeedfefb0110e7f3fe97"
   },
   "meshes/Argonia/Velothi/ARGVsSpinnerTread0.nif": {
    "bytes": 229350,
@@ -3150,28 +3150,28 @@
    "sha256": "1a6b95c7b6d4711d3acde708e4380ee50e5397637738734f5c32e56b1927975e"
   },
   "meshes/Argonia/Velothi/ARGVsSpinnerWallLight.nif": {
-   "bytes": 21085,
-   "sha256": "88b9b09e474634f8eee629bd7b17ea040cb934a7cc31a388097d46d371c6c30e"
+   "bytes": 21053,
+   "sha256": "a1dc9fcbd7a7670be151762585b1d71b313f2d7d13a9f907f43936125e22ed86"
   },
   "meshes/Argonia/Velothi/ARGVsSplitDome.nif": {
-   "bytes": 236403,
-   "sha256": "2743a41cb1b5fde9a9e9ac340ff27847b17495d9132145882ba33421db3f9aae"
+   "bytes": 237367,
+   "sha256": "d74d39f03c033b16572071b25f7fac1be211bf6ae359c2db47e64ebd055bd381"
   },
   "meshes/Argonia/Velothi/ARGVsSplitMantle.nif": {
-   "bytes": 471346,
-   "sha256": "1752570b0850295a58b9452df314efcb346ed8f996a4820aa71d50feea3ecbb6"
+   "bytes": 472596,
+   "sha256": "a5ae58f8d28af54112441de0d3b1a5063135c17bccf8d90a44a63c65b8653a17"
   },
   "meshes/Argonia/Velothi/ARGVsSplitRoot.nif": {
    "bytes": 79340,
    "sha256": "9325b58f357029819b2f753c732f092c76013815067ecbb7b930c6e6069f5c96"
   },
   "meshes/Argonia/Velothi/ARGVsSpoilFrame.nif": {
-   "bytes": 122698,
-   "sha256": "ce7c6e0aee333189e302d232c2e1ed09aec2d8c4327ed42d4d722917a9642f15"
+   "bytes": 119554,
+   "sha256": "2239bae57d8124a95c8b53491d3a5fcd21533cd4e53df144d3b8803cef802c05"
   },
   "meshes/Argonia/Velothi/ARGVsSquareBarn.nif": {
-   "bytes": 409828,
-   "sha256": "2d544472390f1f5151e47f9c4be0be19db0320c7a431ca50371a8bf744cd3b54"
+   "bytes": 409866,
+   "sha256": "9fe27f37f559fbb537b3f391cbba331866893729dd4745550a653aa8bba33436"
   },
   "meshes/Argonia/Velothi/ARGVsStairLitter.nif": {
    "bytes": 22375,
@@ -3230,44 +3230,44 @@
    "sha256": "c4a68b8224c35025371363e00e53e7c6b9cf11f4694f6a51c1f769ccadfba871"
   },
   "meshes/Argonia/Velothi/ARGVsStorey44WWWWw4.nif": {
-   "bytes": 80718,
-   "sha256": "3109c7d8e12ca1b04f2f176195532bb8aef3b2e11d0edaf60af0b9c83982ea63"
+   "bytes": 80768,
+   "sha256": "3e4d71148eb8ba6a32149234b6e3a2b4ae0f53973e1903bf60f7d17ac54c698b"
   },
   "meshes/Argonia/Velothi/ARGVsStorey48SASAr4.nif": {
-   "bytes": 81856,
-   "sha256": "5ae5dd8c0995787a9cb1745c55254549e5baf17dfb50f3ba6107170cadbf8958"
+   "bytes": 81742,
+   "sha256": "b2d1692b4de5622d5c3381023c1c99db9c14e32d3eb0c7b09f210171b07984c2"
   },
   "meshes/Argonia/Velothi/ARGVsStorey52AWAWs4.nif": {
-   "bytes": 75404,
-   "sha256": "50c63c5808c3df21962c4e61bebb04a6b050e1b42175fba3f8ab828169f30f6e"
+   "bytes": 75296,
+   "sha256": "afb498131ad82e9775dc4b44d9fe32014745c523feb6cb1a1a4caf58cc6481fe"
   },
   "meshes/Argonia/Velothi/ARGVsStorey52SSSSw3.nif": {
-   "bytes": 97222,
-   "sha256": "84f54159a80b391f07ac7e716926ebda815dc7ed6e8b7e2331d67c1348ef8c90"
+   "bytes": 97172,
+   "sha256": "8b3fc0a97ea0c1c9b88638d02b5fd54ff3827b62c47def01f1032a841428e729"
   },
   "meshes/Argonia/Velothi/ARGVsStorey56AWAWr3.nif": {
-   "bytes": 76466,
-   "sha256": "4117333406dc839bb4ce753e9088bf35d0a1c8c0d870a0c1756bafa55b2f0d2b"
+   "bytes": 76288,
+   "sha256": "9c54c8b1eb9dbace59cb097063e4b0d0e26abd98b30b843e98582e370769914e"
   },
   "meshes/Argonia/Velothi/ARGVsStorey56SASAr4.nif": {
-   "bytes": 84406,
-   "sha256": "23c9228928ff4dbc99559f50bb46b69e7b3e4347bac7e74485688562f02bff58"
+   "bytes": 84368,
+   "sha256": "01a8523559c5678e1edf33e8c98b3e6f8f696e18e87701d60b2b9d2498bb3fb5"
   },
   "meshes/Argonia/Velothi/ARGVsStorey60ASASs4.nif": {
-   "bytes": 84034,
-   "sha256": "60af85f0c2a9a26ddfa85a16aa0f217de742c478ef5f52a0675b3e49f3cbf6df"
+   "bytes": 84326,
+   "sha256": "32b776e6d5f9ddf67db3253a94e25019457d75f4fbc2bb21e1cd1f5352ac1e4a"
   },
   "meshes/Argonia/Velothi/ARGVsStorey60SSSSs3.nif": {
-   "bytes": 99186,
-   "sha256": "089e9ae8fbe0b9b5c265907f29fba1d6b506b191b890809208f27034b865eb34"
+   "bytes": 99022,
+   "sha256": "85b0d221a7759c5edf2d78fabb4107e7aeba860652d010b2c3eec6b52090a7d7"
   },
   "meshes/Argonia/Velothi/ARGVsStorey64AAAAFr3.nif": {
-   "bytes": 72393,
-   "sha256": "fd1b620e4702bcb154215cebf3973372de0ac47f42e7892e04bc4dce4a0bf8b2"
+   "bytes": 72431,
+   "sha256": "35d71b1805b15ae3b9a19bc40b0d4cd0e5d14b8443a0ce5a2411d02eecd06189"
   },
   "meshes/Argonia/Velothi/ARGVsStorey64AAAAFr4.nif": {
-   "bytes": 72567,
-   "sha256": "bb138d4e5fdbc695662a3890aefaa2d5970f6cb8ab0415266fe0e970f2478ff3"
+   "bytes": 72565,
+   "sha256": "dc0ccc90481942a4a59dc6aedbd42bd0ebb86ae66a2298b732a6a1f1ad95ebb0"
   },
   "meshes/Argonia/Velothi/ARGVsStorey64SASAw1.nif": {
    "bytes": 71188,
@@ -3286,40 +3286,40 @@
    "sha256": "64d928040aa7bbdc8944439e7eebf601dfc8d0b71dde8218675b6b022709e008"
   },
   "meshes/Argonia/Velothi/ARGVsStorey76SSAAw2.nif": {
-   "bytes": 161708,
-   "sha256": "89d89890b2e45fdc09789a5bdbcc0d0df290881cf21e26b7799afaca1631e342"
+   "bytes": 161798,
+   "sha256": "3344365c8bebeafbfa56a95229934f899aaa1f9aca3e3af27936293e54b1f825"
   },
   "meshes/Argonia/Velothi/ARGVsStorey76WWWWw.nif": {
-   "bytes": 82865,
-   "sha256": "3b379235fc04e7438fa0a331d657819d80268c9ebaf738438600c34669eabd7b"
+   "bytes": 82795,
+   "sha256": "b56ecea65976b47ffe9e08d01a7065210f5dc1fe8d2d374d19dd457784c40568"
   },
   "meshes/Argonia/Velothi/ARGVsStorey80AAAAFr1.nif": {
    "bytes": 117479,
    "sha256": "af3c3252e14ecbeab9835a9d4582315be1abf9bf87ca1a0fb198644e99ba24fc"
   },
   "meshes/Argonia/Velothi/ARGVsStorey80AAAAFr2.nif": {
-   "bytes": 135625,
-   "sha256": "45e1edb16063dceda661a381764844511fae836636c95f38fe8eafbc748bc7a6"
+   "bytes": 135345,
+   "sha256": "8dcc9e60e06cb1c84bd9eeedfdfe560c21ae5eca3b6bacec8043500af8600d40"
   },
   "meshes/Argonia/Velothi/ARGVsStorey80AAAAr.nif": {
-   "bytes": 131311,
-   "sha256": "f0d0dcba12281ceb7be5cbde6fcc9668554e1b33df3f600c1ab2e25732066c77"
+   "bytes": 131369,
+   "sha256": "0ee94989735b8e072a9fba795f4f3070c54b23e23f5dfde9f847084c5cee217d"
   },
   "meshes/Argonia/Velothi/ARGVsStorey84SWSWs.nif": {
-   "bytes": 139267,
-   "sha256": "b2607d817ee1af67492151c065f6713744155d70eb6a7b77e6864489aefceca2"
+   "bytes": 139083,
+   "sha256": "75e32dac91d01dcee899beb630e2723fbcbc76b6d72d4d8e272c53bd3fed287d"
   },
   "meshes/Argonia/Velothi/ARGVsStorey88WAADr.nif": {
-   "bytes": 107233,
-   "sha256": "145fd35f30b4b9af5e5af21e15b508d5a9ee18bb46cbaafadcb6a888334f6a53"
+   "bytes": 107093,
+   "sha256": "6e3861fda923557ddc69962eb84542654b8a33e5e635b2323c25b3e7a58e1e19"
   },
   "meshes/Argonia/Velothi/ARGVsStorey92AAAAs.nif": {
-   "bytes": 132683,
-   "sha256": "42f5cf79eab5e65f8f79573eedcc0e27d6226de766a1d6fd1914acad4e2bc60b"
+   "bytes": 132911,
+   "sha256": "ce789e2161579173f067d4deb32aa16cfabbcfa9e9fbed4d3d5536943cd6de30"
   },
   "meshes/Argonia/Velothi/ARGVsStorey96AAAAFr.nif": {
-   "bytes": 136020,
-   "sha256": "e0971883918dd988d9e51e313874a861489baf43718771804ad786d4e744e4bf"
+   "bytes": 135996,
+   "sha256": "ebcfa51643a99e8a4f4abdfc6467a0e19ddbf3505ac199e8b003ee16a0803c1f"
   },
   "meshes/Argonia/Velothi/ARGVsStreetPaving.nif": {
    "bytes": 63099,
@@ -3351,7 +3351,7 @@
   },
   "meshes/Argonia/Velothi/ARGVsStreetTomb0.nif": {
    "bytes": 181834,
-   "sha256": "d4c74325f1f5efc79943dce6e13b17985af398158383a72e6171f44279597feb"
+   "sha256": "de8bbd5b7e830c3f8cb166d0c5f1fa7c0f9b5dfc3885c58fb412ee3c4813bcda"
   },
   "meshes/Argonia/Velothi/ARGVsStreetTomb1.nif": {
    "bytes": 204743,
@@ -3386,32 +3386,32 @@
    "sha256": "12c6e080be563374be24df81a0bc6f4e5ad4bfc10e31353e9adc1649ffb3aa88"
   },
   "meshes/Argonia/Velothi/ARGVsStrider0.nif": {
-   "bytes": 124043,
-   "sha256": "b0066afd560ad5c4a3795ae804689f3c4040845fa3a0d759f011ebf0a6b209d5"
+   "bytes": 122255,
+   "sha256": "e23dabb5ac3ec25af3a544b4d44a7c284ad18a4e7238daba6c4f7e8d64a8ad68"
   },
   "meshes/Argonia/Velothi/ARGVsStrider1.nif": {
-   "bytes": 122815,
-   "sha256": "bcddb36bd2d9015e1adbd4bbd90c171d0fd46856a034fdf65c0da273b7ef1303"
+   "bytes": 121301,
+   "sha256": "18136a7cfe8a7ac647449a8bf8d79062d945d125978567dfe2066d491dd7125e"
   },
   "meshes/Argonia/Velothi/ARGVsStrider2.nif": {
-   "bytes": 123745,
-   "sha256": "5d357b486f3f52407655b51a18782b6f4e456cefde667dab84ab4559e4ba9b0b"
+   "bytes": 122053,
+   "sha256": "785b7cbe32b8e3f1e3f55c937c36d8d29bae1b7c0dbe122b33be39d03b182f28"
   },
   "meshes/Argonia/Velothi/ARGVsTablet.nif": {
    "bytes": 5570,
    "sha256": "b81a2f81a19cad2d72492f5e7bbbf62f60dc7372e8fffffa63f8178e36c33805"
   },
   "meshes/Argonia/Velothi/ARGVsTabletBench.nif": {
-   "bytes": 7827,
-   "sha256": "2a310be15735b8e5640bc1bf3f7003d3543aedf1dcb89aca58758efab485cc35"
+   "bytes": 7891,
+   "sha256": "75b130dbb4cef4ac2f5005a9a40677c4ae272b7ad34f740c08abde8df4abfc67"
   },
   "meshes/Argonia/Velothi/ARGVsTensionComb.nif": {
-   "bytes": 85713,
-   "sha256": "a1331a66881e430a332499c11f44ebaf04c8a2d79bf75f69aeb0ddafa47c469f"
+   "bytes": 84921,
+   "sha256": "2b7a6ebc194f315ecf7e801869f279cefd9244b8e8892d3baa3739754e83dc64"
   },
   "meshes/Argonia/Velothi/ARGVsTideArc.nif": {
-   "bytes": 37930,
-   "sha256": "43a396b553d27d3f1b53d60a95b4921791d2f873f31d68987a13658650085ac1"
+   "bytes": 37936,
+   "sha256": "dd9b025118c8493ba0e6c7adeda62e5e49a2506acc679f2190d32a5b1f3906e6"
   },
   "meshes/Argonia/Velothi/ARGVsTideArcade0.nif": {
    "bytes": 1419746,
@@ -3423,11 +3423,11 @@
   },
   "meshes/Argonia/Velothi/ARGVsTideArcade2.nif": {
    "bytes": 1475541,
-   "sha256": "aa95f845b578fd73b42d0ac7dfb449519a8c7f12c01dec67733fa9ff71322517"
+   "sha256": "6f91fa4f0346df451c2c10a7ce1c61fcf275372f61822169a867543b81c0ff74"
   },
   "meshes/Argonia/Velothi/ARGVsTideArcade3.nif": {
-   "bytes": 1425910,
-   "sha256": "ca0690c5f34980fa8848f5917ae35d401d203ab952472449b43a8d3641216f36"
+   "bytes": 1425808,
+   "sha256": "d767502effe85c41a542679b8e52f308c1639b78698d545c9175db3b40a4cf0f"
   },
   "meshes/Argonia/Velothi/ARGVsTideArrival.nif": {
    "bytes": 14374,
@@ -3474,8 +3474,8 @@
    "sha256": "5a1b529d80952448a2fcca79888a00f6d3b2b423a92dc7c42d5e62a204801c3f"
   },
   "meshes/Argonia/Velothi/ARGVsTideWicket.nif": {
-   "bytes": 201349,
-   "sha256": "b7f17655bb05ae680c0beb7086e1628af99995dfe59ea0dd2d2b99d96aec845e"
+   "bytes": 201081,
+   "sha256": "009820eef4ed2a98ed8c05f63b13957affbc8217bf18729cd325476a33187d10"
   },
   "meshes/Argonia/Velothi/ARGVsTieChecks27.nif": {
    "bytes": 113866,
@@ -3494,8 +3494,8 @@
    "sha256": "306d474bc72dd50a76649cdbe2035b7c6c7a1b53aa2e9a0cbc1b6e9df3cf0837"
   },
   "meshes/Argonia/Velothi/ARGVsTieShoes.nif": {
-   "bytes": 44903,
-   "sha256": "a089959ca6712c9c3062690fac6a6891c391f6a21aedd2f84b92b10139577fbe"
+   "bytes": 45005,
+   "sha256": "20bdf122516e7842379e45f7a0d68488c8d3c6c40f12aef5ce89bd89bd3b5fc9"
   },
   "meshes/Argonia/Velothi/ARGVsTowerDrip0.nif": {
    "bytes": 14402,
@@ -3602,8 +3602,8 @@
    "sha256": "95ec1b43891d4e1a6972769b38c1163e74a250dbc6be94c8565d3d2b9175d289"
   },
   "meshes/Argonia/Velothi/ARGVsTrackSlabs2.nif": {
-   "bytes": 225466,
-   "sha256": "ac224fcdabb4048292c56d4c7b2cc023e79d62addfcc400e251b60390e7a9715"
+   "bytes": 225364,
+   "sha256": "03ce5b7a8e9028d0053fa856f555d7fb0ad7d533ff2e789a96f748bb00546c82"
   },
   "meshes/Argonia/Velothi/ARGVsTrapRoof.nif": {
    "bytes": 6631,
@@ -3650,12 +3650,12 @@
    "sha256": "0ad1d1d84bb0276b38c23d97e088b903d5b0eee0f6bf22b1b778c56867d7c13f"
   },
   "meshes/Argonia/Velothi/ARGVsVatBandsFull.nif": {
-   "bytes": 160120,
-   "sha256": "183c069eb5997353310a23cbd9145b91ae8367b8af83762363634c0585c8591b"
+   "bytes": 160324,
+   "sha256": "eeb0b6654ccd2aa2f7cb4c57faa0d309515605fbd4c8c34eebb0d5a754d8ddcc"
   },
   "meshes/Argonia/Velothi/ARGVsVatBandsHalf.nif": {
    "bytes": 160324,
-   "sha256": "55673166c868b672a5893fa1e970003f2df6b3ef49412b0311a2517e97452cf7"
+   "sha256": "952b9f691cbe0cbd0e0496d415e1327e47713fee53b32a9b83ae08377848c975"
   },
   "meshes/Argonia/Velothi/ARGVsVatCrustFull.nif": {
    "bytes": 1519290,
@@ -3707,7 +3707,7 @@
   },
   "meshes/Argonia/Velothi/ARGVsVeil199.nif": {
    "bytes": 121613,
-   "sha256": "c49910e717a86a40dfc797cd36dc17a49d800c4613f679f73d134aa8a286c785"
+   "sha256": "29e09e2e9e009e7ee775e7f9fea58163213ae70190dc077ae0ed8cbf18cfeff5"
   },
   "meshes/Argonia/Velothi/ARGVsVeil200.nif": {
    "bytes": 110313,
@@ -3727,107 +3727,107 @@
   },
   "meshes/Argonia/Velothi/ARGVsVeil204.nif": {
    "bytes": 61371,
-   "sha256": "0e593020555c6f45284068ababc7efd313a145d9ebaa8945bca1740dc2d43364"
+   "sha256": "0919312326f66c432e074024e80bafd8d5af3ddd58089cc8d5a649046e1c2910"
   },
   "meshes/Argonia/Velothi/ARGVsVeil205.nif": {
    "bytes": 61371,
-   "sha256": "a6c3cec10070e92a5fb0ffe74f97ac861a7b27ef2d658524e345a0a2f5a351a2"
+   "sha256": "f3e1fe5dc9b8e6b953cc970fd332ae05a9f314fdf65f32df7cfff15290aa076e"
   },
   "meshes/Argonia/Velothi/ARGVsVeil206.nif": {
-   "bytes": 62231,
-   "sha256": "50ad759d25ffd0b55bdd1e28705bab83f1cadd6000b40bde48bed7fa26e02032"
+   "bytes": 61983,
+   "sha256": "04d7997dd379ecc2e83593a5d73d8d4d7013c6bfd3c188d41218cae69b90e3fd"
   },
   "meshes/Argonia/Velothi/ARGVsVeil207.nif": {
-   "bytes": 61473,
-   "sha256": "d545e7a9fb17719de1d6acedde769a222987373deb369c0b949ed096c0469797"
+   "bytes": 61269,
+   "sha256": "611099ca44652a44bd99c2b0e6698438d40fd2b412b6d34211fec047cc765003"
   },
   "meshes/Argonia/Velothi/ARGVsVeil208.nif": {
    "bytes": 61371,
-   "sha256": "076a97adfd827a9d1a6f0bf2145c1f6a16ce657137d00ec1587a96f433a1a6d9"
+   "sha256": "a3f4ed16d2888cc0e85a0a3d4fa9365a3eb55d9b7e7c98afac21e24cd236470f"
   },
   "meshes/Argonia/Velothi/ARGVsVeil209.nif": {
-   "bytes": 62085,
-   "sha256": "1cf7a3f9803e66070bd8f95b5731735edf4cfcf9bf2ba03c2e8164591cde8936"
+   "bytes": 62155,
+   "sha256": "d6f0aafda745e35be92c26f380f77d1d94cd7a2d1c34b2124c5d4e8272f3012f"
   },
   "meshes/Argonia/Velothi/ARGVsVeil210.nif": {
    "bytes": 61473,
-   "sha256": "fd6cb454a5110533d804b4a9198e940822c6d856f4e5af06cc7a32e8b0c1858c"
+   "sha256": "8728b590ae6ec5021400cd823abc864449b2eeb6a0a3d9cd9d5422db1ab207dc"
   },
   "meshes/Argonia/Velothi/ARGVsVeil211.nif": {
-   "bytes": 61371,
-   "sha256": "b3025b3d8ddc394f50683d2e7518361f0359a003e78f8e9e433c56c61509f70d"
+   "bytes": 61473,
+   "sha256": "dcdc9a06f42140196e7a189c7afa55596d2e8581beaa001235509b6d8867c938"
   },
   "meshes/Argonia/Velothi/ARGVsVeil212.nif": {
    "bytes": 61677,
-   "sha256": "2f7e899faa29973d49861946928b2c92253ffee3e98e579fb97b15bdb36cf837"
+   "sha256": "f2607292eeb05c709eb9e58ae2819a890a22d2af454ff7fef458ebdd416d94bb"
   },
   "meshes/Argonia/Velothi/ARGVsVeil213.nif": {
-   "bytes": 61473,
-   "sha256": "b9ff475d7eb1874bbd92a180ae02042238dd6365c706ebdfaf9ac7d45a56671d"
+   "bytes": 61371,
+   "sha256": "b3142adf7963c4f573a4a3260eef11658087055111f20b840749be4fb77f42a7"
   },
   "meshes/Argonia/Velothi/ARGVsVeil214.nif": {
-   "bytes": 61473,
-   "sha256": "56d9fd5fd4442bed4e9140195cdbc7a29051b4618486884c077fdcefc622e558"
+   "bytes": 61677,
+   "sha256": "e483f56030c7e234154fcb78860c6d0c567deed4ced6454b807e66bf4023b4d8"
   },
   "meshes/Argonia/Velothi/ARGVsVeil215.nif": {
-   "bytes": 61849,
-   "sha256": "21a44ae50c889b38098985620ed16aaf63d3ecef9c8bb3f54265f605fc6ba092"
+   "bytes": 61983,
+   "sha256": "aba40116f6eb681fed72c52c282cec3e20e00b98137910be90f1abd3fe1fe674"
   },
   "meshes/Argonia/Velothi/ARGVsVeil216.nif": {
-   "bytes": 61543,
-   "sha256": "814ebba5d2a29580dbebe252b016d3010a6c4ce717c75e00888d256ce444b2f3"
+   "bytes": 61881,
+   "sha256": "da901c887f133fb12cb619aab1194d51b42892d31c90ce95300d17b1478765da"
   },
   "meshes/Argonia/Velothi/ARGVsVeil217.nif": {
-   "bytes": 61919,
-   "sha256": "cb0d1551785fa2201517d19a06271cb2d611a0b5409fd4ff5eec9309cf4e421c"
+   "bytes": 61575,
+   "sha256": "b6abb5a8b3d9744618f31b6153fbfcf941623040c49dc694b010b19d9b3d5775"
   },
   "meshes/Argonia/Velothi/ARGVsVeil218.nif": {
-   "bytes": 61575,
-   "sha256": "d714c9cd457ff1c41c18611e5a837c659dea73b816cc446aa428ce720d2ad73c"
+   "bytes": 62263,
+   "sha256": "11e986fd6b053bb98bc033668032295dd2149911dd3bf9040093f72ccbd67981"
   },
   "meshes/Argonia/Velothi/ARGVsVeil219.nif": {
-   "bytes": 61747,
-   "sha256": "365a1e0959fddbf9a6a49400b05030ec02d29e1a983d9be340b1477dd407d012"
+   "bytes": 61919,
+   "sha256": "9eaf08915dc61ed4f2883376141983a8210b10b137384a4f95eb3c4deaacda34"
   },
   "meshes/Argonia/Velothi/ARGVsVeil220.nif": {
-   "bytes": 61779,
-   "sha256": "f91e52c569040fff448c24235b0f62345bfb01f485aae12917bfbc6b0f8d4898"
+   "bytes": 62065,
+   "sha256": "42fb6903c049ddbc62adac22de0b92909a0464d6c737c54233717de90ac1009e"
   },
   "meshes/Argonia/Velothi/ARGVsVeil221.nif": {
-   "bytes": 62187,
-   "sha256": "d335d3914293839578e1fca6d93716c58de22dd67282f02c29eea8f7bc3edffa"
+   "bytes": 61677,
+   "sha256": "17dde963113ba0483738e362a8a215355e01ba13c943f177c25d516ef58a7755"
   },
   "meshes/Argonia/Velothi/ARGVsVeil222.nif": {
-   "bytes": 62409,
-   "sha256": "901766b9d7e1934d9cf6fe665ed9081d2d89c4fe8dffba9d57b02a51018a040c"
+   "bytes": 62365,
+   "sha256": "471784db22c0a8b5d6efef587677a8104b50c84b3a05340d60222a760eca88ee"
   },
   "meshes/Argonia/Velothi/ARGVsVeil223.nif": {
-   "bytes": 62161,
-   "sha256": "5ce7e9cbc098a7400f53491894c624d307a546aff71fc3de1fcb8605035db3a4"
+   "bytes": 62397,
+   "sha256": "e0dfe552743b95baeab623766b33d688da0f11e8c896e98a46eaa3e7a51f407a"
   },
   "meshes/Argonia/Velothi/ARGVsVeil224.nif": {
-   "bytes": 62187,
-   "sha256": "96bf1003b735177570d826d36ac4f80c3548c4234862bde1b91ad03e0a9c64a5"
+   "bytes": 62053,
+   "sha256": "ebb4ed25fb94994570adc1026bebaef2a262b6ac9e9c5cf1a5567e59e97df053"
   },
   "meshes/Argonia/Velothi/ARGVsVeil225.nif": {
-   "bytes": 61677,
-   "sha256": "917ed73956b49b1a4b9cdef4b57f28a33670243cc1513f040d64ff6dc52ee74a"
+   "bytes": 62129,
+   "sha256": "b3b343ddb4926092c65c584d29edf9271b1d4da48e6395f48c3e752ee0db88cd"
   },
   "meshes/Argonia/Velothi/ARGVsVeil226.nif": {
-   "bytes": 61677,
-   "sha256": "99bc01ecce3f1f48d31632710bbb5945ecca6932d81c7e8a178a5a3ba8193d47"
+   "bytes": 61919,
+   "sha256": "fbe36ba5f5253f66370ed62a02d378cd689059f2940912bbb9b70529c8019f70"
   },
   "meshes/Argonia/Velothi/ARGVsVeil227.nif": {
-   "bytes": 61677,
-   "sha256": "8322d218980fe227b3a29caa3fd6cd99e00ebf6061ef849cf3b6d1f8bd797966"
+   "bytes": 62155,
+   "sha256": "832a21507c6be1c5337b530da5215b52dfd7ffa302da29e05644bf5096c75086"
   },
   "meshes/Argonia/Velothi/ARGVsVeil228.nif": {
-   "bytes": 61965,
-   "sha256": "2a2f9385cbc64f3d5146587ac7f42dbf167a5dc0e332c3f1e805243a8ac13609"
+   "bytes": 62265,
+   "sha256": "e80ffc7c8d0e35978bf0760f3f8023cb7986101d9d206c7d9b3a899a907af051"
   },
   "meshes/Argonia/Velothi/ARGVsVeil229.nif": {
-   "bytes": 60271,
-   "sha256": "ff644685b04324711997298c491cca30b2862fe6e206e8a5c88901bcb5d5a670"
+   "bytes": 60437,
+   "sha256": "fe5b1e3171bac63634eccf6bc0b64ac0a20da8530d02cd120305369e6e53d86e"
   },
   "meshes/Argonia/Velothi/ARGVsWarpTails.nif": {
    "bytes": 171169,
@@ -3871,15 +3871,15 @@
   },
   "meshes/Argonia/Velothi/ARGVsWatchDado0.nif": {
    "bytes": 29680,
-   "sha256": "93367431234dd7a1f5d03644ac3f5d038d51cc274b869058feb77930753d2208"
+   "sha256": "1fbe2e53542b3bed8c52a99f3893a0b98060bd40fee2541ec057dd175de8df20"
   },
   "meshes/Argonia/Velothi/ARGVsWatchDado1.nif": {
-   "bytes": 30482,
-   "sha256": "3d554bbf55725f539d358731efad48cb828d2cd3d1c80aefa654a281b38453ef"
+   "bytes": 30278,
+   "sha256": "7b15423b3024b69c9111844f510da4ae7c159d7c8fbf80af4449ce42cbcf87ef"
   },
   "meshes/Argonia/Velothi/ARGVsWatchDado2.nif": {
-   "bytes": 29814,
-   "sha256": "5612c63e50cdaae6237db59bb42dc4d4164f4c2ea30cd4b816c77965b4f2124d"
+   "bytes": 29604,
+   "sha256": "46195c45992a7076b1a75ace810e3306d3dd6ed9ef3638466dff34cb8ac70f3d"
   },
   "meshes/Argonia/Velothi/ARGVsWatchName.nif": {
    "bytes": 5713,
@@ -3887,27 +3887,27 @@
   },
   "meshes/Argonia/Velothi/ARGVsWatchNiche.nif": {
    "bytes": 20891,
-   "sha256": "1049a89fe3b87667eed6c92a17e497417a40f457cf8a69f0f15397625c77bcfd"
+   "sha256": "2ae73d045eaeb9583a94e19c8f41eb07e8113a6817f888773c25381035f9d3b4"
   },
   "meshes/Argonia/Velothi/ARGVsWatchPier0.nif": {
-   "bytes": 164794,
-   "sha256": "c45c9ff702359ed808710bbe9113ef49c14b9408a6aa5512a322bd2f5c919a35"
+   "bytes": 164730,
+   "sha256": "3c6abb94c798a0c2e3ce3da1f831ac1d436961663946f9f68611f9e6afe73e1e"
   },
   "meshes/Argonia/Velothi/ARGVsWatchPier1.nif": {
-   "bytes": 164914,
-   "sha256": "1305a55becabd98337947226d1e80a36f7f7536405d353794f8a5c2b61295650"
+   "bytes": 164818,
+   "sha256": "960b20ac6cf4c71f0e900f8e55444b2561267c319ece05a28e53c9b44eb01056"
   },
   "meshes/Argonia/Velothi/ARGVsWatchPier2.nif": {
-   "bytes": 164780,
-   "sha256": "3dfa043484ef5b63ee1fa07e331e5aa01ef8a9ea52b46b774a00f2ff590b8cd1"
+   "bytes": 164736,
+   "sha256": "0b870454f3a30d92875f4d6ed243b328098a7099964497a4a313f66626ba19e1"
   },
   "meshes/Argonia/Velothi/ARGVsWatchRail.nif": {
-   "bytes": 197263,
-   "sha256": "4bfc3b1dfa05049afade699977b57b2d79a9497a0c152085311414809c99b5f0"
+   "bytes": 194071,
+   "sha256": "b2b2699a179df1a7d0e65e704aca2f3aa71ecd1b546b85c4cbf2e5617bda11b4"
   },
   "meshes/Argonia/Velothi/ARGVsWatchStay.nif": {
-   "bytes": 16007,
-   "sha256": "84fe58ce44807d0211c26441d435057b7e0a60e27e0ed41636c4893a091ea848"
+   "bytes": 15047,
+   "sha256": "c4b65ace9418c1a60aad8ef914dfa7f51127f74e861ae6f566dab8c31e9f97e2"
   },
   "meshes/Argonia/Velothi/ARGVsWatchThrow.nif": {
    "bytes": 114486,
@@ -3930,44 +3930,44 @@
    "sha256": "408007e60a6b125f4c032fa8d95d476aa38f83ed0901b4f1cc88e70ec29a3025"
   },
   "meshes/Argonia/Velothi/ARGVsWebWell.nif": {
-   "bytes": 1146799,
-   "sha256": "2a6d9fa76b6266ff9a6b858bcade18fe33eab3c6c3d6073d25ffb88e555a210e"
+   "bytes": 1310503,
+   "sha256": "b4ee5042fa3238e223abac6ae7cff1553274d2306a30205f01db1f5f213890c5"
   },
   "meshes/Argonia/Velothi/ARGVsWellCorbels0.nif": {
-   "bytes": 513990,
-   "sha256": "6b746daa43a2a2916b47486d97c77ef941e68b5714a4dcefcc9b1e64232ccc54"
+   "bytes": 658406,
+   "sha256": "acf3f46d3255179fa7fffd6ed38105cbba8eff23cfa5386eccd278521dc7c58b"
   },
   "meshes/Argonia/Velothi/ARGVsWellCorbels1.nif": {
-   "bytes": 516598,
-   "sha256": "ab42d72178477c7beb62402f5ec7c5f40221bdc4b6f1bb2293d936109959ca10"
+   "bytes": 664758,
+   "sha256": "b86026535c6d065ef22ce8ab0c930c252b95aee4d985c9323277da7add368a7c"
   },
   "meshes/Argonia/Velothi/ARGVsWellCorbels2.nif": {
-   "bytes": 130938,
-   "sha256": "aa1348732f95de55925c36c28e22db3593120e46e795bbbf45c2da12ea33fcc5"
+   "bytes": 167618,
+   "sha256": "7bdd23e4431a418ed2e37c0c4f48a64e2c20e25093473738cf5761814fc7aaa1"
   },
   "meshes/Argonia/Velothi/ARGVsWellWeb0.nif": {
-   "bytes": 346706,
-   "sha256": "42a0f695ba7f121557ed7811d8568baac61769d730c2e63e36040e1254d2bd5e"
+   "bytes": 77932,
+   "sha256": "dc0cae233f78d1ed1b5d460ba24326abe58db9818126a6a36f55a5002ba4b8b2"
   },
   "meshes/Argonia/Velothi/ARGVsWellWeb1.nif": {
-   "bytes": 303586,
-   "sha256": "2b9ac6876c4b86cf0f7341f84346a1156d3bdd5392c7ed5eaee5544edd10edd8"
+   "bytes": 77772,
+   "sha256": "7f5b998bce953bf39e8a47d7315215709f2b52d353368f340220ec07db5c888e"
   },
   "meshes/Argonia/Velothi/ARGVsWellWeb2.nif": {
-   "bytes": 337298,
-   "sha256": "e53cc2110a3502d9a8438bd32038d88ccbabe21a08fd7572a222882fc3600d66"
+   "bytes": 77836,
+   "sha256": "763a4783aef6dd2808a0e486e53ecf0119fc183cad8b15bc8a5ced7632a451f2"
   },
   "meshes/Argonia/Velothi/ARGVsWestReturn.nif": {
    "bytes": 7502,
    "sha256": "c66abe4a75ac85d9f1aa6dc8539351f287a7bd057d81d3ffe61f7c134fa9628f"
   },
   "meshes/Argonia/Velothi/ARGVsWetFlags0.nif": {
-   "bytes": 179588,
-   "sha256": "e4ef2351ac021c8197a884753ebd3eacbbfa7c716101a2a17a41cce765bec6f8"
+   "bytes": 179212,
+   "sha256": "e4395265939ea5d4ff1be98c060ea30db2b0a9371828a03556df98b938f90576"
   },
   "meshes/Argonia/Velothi/ARGVsWetFlags1.nif": {
-   "bytes": 170638,
-   "sha256": "54e1466edf96887cef2665d6102e4020d01fe22c2df4dfe4e1a03170a4a0060c"
+   "bytes": 170592,
+   "sha256": "6ee555ac0b87c96d2a9ec43942c31a36ed1a34c1f53c5bd9ca4154e8bc98a623"
   },
   "meshes/Argonia/Velothi/ARGVsWetFlags2.nif": {
    "bytes": 181196,
@@ -3991,39 +3991,39 @@
   },
   "meshes/Argonia/Velothi/ARGVsWetKerb2.nif": {
    "bytes": 110936,
-   "sha256": "0394ea7cc93210145852e5ba8a68905fcc09e433b4c7407c220cb65d4279762c"
+   "sha256": "e495a7c80fe006a43d26099b456b3ecd29abbe608605611f01ec23292734ed1b"
   },
   "meshes/Argonia/Velothi/ARGVsWetKerb3.nif": {
-   "bytes": 115701,
-   "sha256": "b78db022134494e6aab898829be87206b1ded225b6e242b204489422f9fb7c32"
+   "bytes": 115669,
+   "sha256": "9a8c859b35df62cb4bee4aa2659506ddbfeca8b5393e5dcc314a1e2c56bf5607"
   },
   "meshes/Argonia/Velothi/ARGVsWetKerb4.nif": {
-   "bytes": 111206,
-   "sha256": "b3860ee96d2c7d93ab16fe91088df9f25b7d1d328e2058d430a3777c9a74a000"
+   "bytes": 111238,
+   "sha256": "84823dece34d52fb9cd24220f5b33a1d3aabbb1de7609156dc5099bf1b8f3c89"
   },
   "meshes/Argonia/Velothi/ARGVsWetKerb5.nif": {
-   "bytes": 97307,
-   "sha256": "263d70b389db82dab1b723ec2304481a45d05f2549b498cf7c36ae1720b7eaf7"
+   "bytes": 97313,
+   "sha256": "9570b561894e717529d6635c301fa27e469157fcda032d5b1b1d209dabc414eb"
   },
   "meshes/Argonia/Velothi/ARGVsWhitecaps.nif": {
-   "bytes": 96633,
-   "sha256": "6e8b4ab6aec5ee089d4ce96b141ac92acd5def84df2ad9bd64e67dd8ede25861"
+   "bytes": 96671,
+   "sha256": "01daf22b3d3eb850ead8cd67991cf25c72e4cc6ebcb8dd3e05af25a21a4a5437"
   },
   "meshes/Argonia/Velothi/ARGVsWinchBearing.nif": {
    "bytes": 69852,
    "sha256": "ac5492623639ec1a02bdbb67df97dc09f03e3301cbc9888755bca82872b9b655"
   },
   "meshes/Argonia/Velothi/ARGVsWinchReturn.nif": {
-   "bytes": 85934,
-   "sha256": "aec018b7044eb9e1c45098911981ab5a6ce443ddd8e0a74bea4bc36a4aeb8c27"
+   "bytes": 87336,
+   "sha256": "508142d1c514c090366b9e6eb61f22d8c1b9d66077615a87f76ccfd3fa10e615"
   },
   "meshes/Argonia/Velothi/ARGVsWindowLoad.nif": {
    "bytes": 187030,
    "sha256": "1865d1c57c82647947c7e0155ed5b1d56b4f3a448ea3a684ec5b8e2d72a42fa5"
   },
   "meshes/Argonia/Velothi/ARGVsWrapFrame.nif": {
-   "bytes": 123945,
-   "sha256": "0b53f4ae0c13ace2735ce1ddcc6caa8bbe0d45be6ed31f18204901f8d3c5f2cf"
+   "bytes": 118881,
+   "sha256": "d1eaed254219b18ddf91ba2d81af5f479dcd56064c914d849351722860dd231a"
   },
   "textures/Argonia/Velothi/VsAsh.dds": {
    "bytes": 699192,
@@ -4147,7 +4147,7 @@
   },
   "textures/Argonia/Velothi/VsSilk.dds": {
    "bytes": 1398256,
-   "sha256": "daae4e9a080bff12eaadfa38836b33db821ef505b635b10a2a199f3d8ddc4924"
+   "sha256": "cf48f1cdddefbb31c8bed9af85fd7aac7197ec6f29813e4a59173372f05bb029"
   },
   "textures/Argonia/Velothi/VsSilk_n.dds": {
    "bytes": 1398256,
