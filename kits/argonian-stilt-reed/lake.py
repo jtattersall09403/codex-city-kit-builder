@@ -156,3 +156,26 @@ def fan(width=2.6,seed=0):
             P = [V(s*x,-.055,.14+t-.071*math.cos((x-.32)*8)) for x in np.linspace(.32,width/2-.04,21)]
             grown.root(m,P,.045,.016,WOOD,row="board0",col=(.26,.91,1.11),seed=seed)
     return m
+
+
+def jib(reach=3.2, high=3.8, drop=3., seed=0):
+    """Braced lifting arm, out along X. Return line is belayed at the foot."""
+    from stock import REED
+    import riverside
+    m = Mesh()
+    for a,b,r in [((0,0,0),(0,0,high-.9),.18),((-.24,0,high-1.2),(reach+.15,0,high),.14),
+                  ((0,0,.55),(reach*.68,0,high-.42),.114)]:
+        works.pole(m,a,b,r,WOOD,sides=11,seed=seed)
+    m.solid((0,0,(high-.9)/2),(.33,.33,high-.9))
+    for z in (.57,high-1.19):
+        weave.lash(m,(0,0,z),Z,.174,n=6,rope=.017)
+    m.add(riverside.pulley(.19,seed),(reach,0,high-.09))
+    weave.lash(m,(reach,0,high-.05),(1,0,.35),.135,n=4,rope=.015)
+    p = V(reach,0,high-.48)
+    line = [V(0,-.16,.6),V(.15,-.12,high-1.52),p+V(-.16,0,0)]
+    line += [p+V(.16*math.cos(a),0,.16*math.sin(a)) for a in np.linspace(math.pi,0,12)]
+    tip = p+V(.16,0,-drop)
+    line += [tip+V(.12*math.sin(a),0,.17*(math.cos(a)-1)) for a in np.linspace(0,math.tau,18)]
+    craft.rope(m,line,.025,REED)
+    weave.lash(m,tip,Z,.037,n=4,rope=.012)
+    return m
