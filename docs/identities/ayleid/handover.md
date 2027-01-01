@@ -12,7 +12,7 @@ The latest joint build produced 1235 models, 114 distant versions and 65 texture
 
 Earlier routes, furnishings, water and pickup checks passed. The updated shared material check now requires hewn wood, a bare fibre declaration, shared roots and a shared hearth. The combined source now passes this material check. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
-The clean build and full test suite passed at 612cf7b2f after the ledge name correction. All 14 browser door directions passed across serial walks. Both library directions passed in Chromium on 127a6880d. The final refresh of 7cef6a1c5 verified both Gemin directions in Chromium with zero faults and produced 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. See the tables below for outstanding inspections. Resume at the theatre roots and Gemin bank.
+The clean build and full test suite passed at 612cf7b2f after the ledge name correction. All 14 browser door directions passed across serial walks. Both library directions passed in Chromium on 127a6880d. The final refresh of 7cef6a1c5 verified both Gemin directions in Chromium with zero faults and produced 24 pack files, six scenes, six rooms and 60 cameras. On the 13:51 pair the packer accepted the visitor’s lamp in VaultsOfGemin and exited successfully. Both Gemin door directions passed in Chromium. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. See the tables below for outstanding inspections. Resume at the theatre roots and Gemin bank.
 
 **1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The verified build is posted above.
 
@@ -24,7 +24,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. The next reading found hard drips on the broken shaft and isolated root arches over the seats. |
+| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Shorter roots cleared the seats. Check the sheen of the shafts and the loose tuft beside the foot in three views. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 96 | 96.00 | All 13 views passed. The weakest square is C4 at 89. Check the moss attachment on the fallen pier. |
 | [sculptor](studies/close/sculptor.json) | 97 | 96.80 | All 19 individual views clear. Fine pitting and angular chips in A2 and A3 reached 95. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
@@ -98,7 +98,7 @@ Each new reading replaces the previous result in the table above. Each space mus
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
 | [gemin](studies/own/gemin.json) | 11 / 16 | 86 | the way out, under the slabs, root hairs, the crust, tilted courses |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
-| [theatre](studies/own/theatre.json) | 8 / 13 | 91 | from the stage, from behind, along the seats, behind the quill, under the roots |
+| [theatre](studies/own/theatre.json) | 10 / 13 | 93 | from the stage, from behind, along the seats |
 
 ## Refreshing the owner's page
 

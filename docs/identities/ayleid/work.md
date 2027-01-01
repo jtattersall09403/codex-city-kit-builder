@@ -913,3 +913,7 @@ The new checker at 7ab9fb5b6 joins the warm hall to the robing room through the 
 ### 14:17 UTC · Root grips and stone edges
 
 Chromium passed both Gemin door directions. The latest exterior reading cleared 11 of 16 views. Checked two camera rays against the ground and found the green wedge beyond the west edge of the new shingle. Extend it across the same dirt with the same number of faces. Review the grain of the jambs and sharp lips in parallel. Inside the theatre arc, the added rain runs read as black paint. Remove them from the broken course and carry flutes through to the fracture. Try shorter seat roots gripping four or five rows from above. The four-row curve turned down late and missed the sunken seam by 10.7 mm. Turning earlier passed all nine grip checks at the original 9 mm tolerance.
+
+### 14:34 UTC · Rear colonnade
+
+The shorter seat roots and fluted fracture cleared two more views. A ray through the floating brown tuft in the rear view hits AyColumn2.6Rim2 at 9.55 m, above the foot and below the knot collar. The slope of the foot leaves the weed exposed. Keep upright weeds on the collar only. Test a duller shaft with broken wet patches following the facets. The 10 of 13 reading describes the trial before these last changes. Keep the joint export isolated while checking this version.
