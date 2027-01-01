@@ -154,7 +154,7 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
 
 def joinery_cap(m, x, y, z, w):
     """A moulded hood of stone over a window, on two scrolls."""
-    block(m, (x, y-.02, z), (w, .34, .07), arris=.02, seed=7, skip=''); block(m, (x, y-.06, z+.07), (w+.10, .42, .08), arris=.03, seed=8, skip='')
+    block(m, (x, y+.01, z), (w, .26, .07), arris=.02, seed=7, skip=''); block(m, (x, y-.01, z+.07), (w+.10, .32, .08), arris=.03, seed=8, skip='')
 
 
 def quoin(m, x, y, z0, z1, ax, ay, seed=0, big=1., out=.035):
@@ -216,7 +216,9 @@ def tower(w=6.3, d=6.3, high=12.6, holes=None, state='whole', low='se', finish='
     for i, z in enumerate(floors[1:] if state != 'stump' else ()):            # floors, with a torn edge where the wall has gone
         if z > high-1: continue
         reach = lambda x, y: state != 'torn' or min((tops[k](np.clip(v, 0, S[k][2])) for k, v in (('s', x+w/2), ('e', y+d/2), ('n', w/2-x), ('w', d/2-y)) if {'s': y+d/2, 'e': w/2-x, 'n': d/2-y, 'w': x+w/2}[k] < 2.4), default=99) > z-.3
-        for k, x in enumerate(np.arange(-iw/2+.3, iw/2, .85)): craft.member(m, (x, -id_/2-.25, z-.18), (x, id_/2+.25 if state != 'torn' or g.random() < .6 else g.uniform(-.3, 1.)*id_/2, z-.18), .20, .24, W, f'beam{k % 2}', seed=k+i, col=.62)
+        for k, x in enumerate(np.arange(-iw/2+.3, iw/2, .85)):
+            if state == 'torn' and min(tops['n'](w/2-x), high) < z+.2: continue          # a joist needs a wall to lie in
+            craft.member(m, (x, -id_/2-.25, z-.18), (x, id_/2+.25 if state != 'torn' or g.random() < .6 else g.uniform(-.3, 1.)*id_/2, z-.18), .20, .24, W, f'beam{k % 2}', seed=k+i, col=.62)
         for k, y in enumerate(np.arange(-id_/2+.14, id_/2, .27)):
             xs = [x for x in np.arange(-iw/2+.05, iw/2, .3) if reach(x, y)]
             if xs and g.random() < (.97 if state == 'whole' else .82): craft.member(m, (xs[0]-.1, y, z-.03), (xs[-1]+.25+g.uniform(-.2, .15)*(state == 'torn'), y, z-.03), .255, .05, W, f'board{k % 4}', seed=k*3+i, col=g.uniform(.66, .9))
@@ -236,7 +238,7 @@ def tower(w=6.3, d=6.3, high=12.6, holes=None, state='whole', low='se', finish='
 def curtain(long=8.4, high=5.2, state='whole', seed=0, holes=(), thick=1.7, tear=None, walk=True, band=3.0, buttress=True, gone=.18, rail=False):
     """A run of fort wall from x = 0 to `long`, its face at y = 0 to the south, its walk on top behind the merlons. state: whole, broken (falls toward its right-hand end), stump. tear(x): a crown of your own."""
     g = rnd(seed, 91); q = g.uniform(0, 6.3, 2); f = tear
-    if f is None and state == 'broken': f = lambda x: min(high+.01, high+.5-(high-1.0)*np.clip((x-long*.22)/(long*.62), 0, 1)**1.3+.34*math.sin(1.9*x+q[0])+.2*math.sin(5.1*x+q[1]))
+    if f is None and state == 'broken': f = lambda x: min(high+.01, high+.5-(high-2.1)*np.clip((x-long*.22)/(long*.62), 0, 1)**1.3+.34*math.sin(1.9*x+q[0])+.2*math.sin(5.1*x+q[1]))
     if f is None and state == 'stump': f = lambda x: 1.1+.45*math.sin(1.3*x+q[0])+.25*math.sin(4.3*x+q[1])
     m = wall(long, high, thick, holes, top=f, seed=seed, band=band if state != 'stump' else None, clip=False, ends=(True, True), inside='stone')
     if state == 'whole' and f is None: crown(m, (0, 0), (long, 0), high, (0, -1), seed, walk=thick-.18 if walk else 0, gone=gone); block(m, (long/2, thick-.06, high-.16), (long, .30, .17), arris=.03, skip='', seed=2)

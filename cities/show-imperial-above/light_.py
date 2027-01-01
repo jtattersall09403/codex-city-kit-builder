@@ -35,8 +35,8 @@ def outside():
     # the brick shed that was the Company's store: four walls, half a roof, its doorway open
     sx, sy = 10.6, 5.6; d.put(stone.range_, (sx, sy, .10), w=6.2, d=4.6, high=2.7, doors=(), windows=(1.4, 4.8), fallen=.5, finish='brick', seed=21, rise=1.6, side=(hole(2.3, 'doorway', 0., 1.3, 2.25, glass=False),)); d.own('ShedFloor', (lambda m: (m.quad('iwflag', (-3, -2.2, 0), (3, -2.2, 0), (3, 2.2, 0), (-3, 2.2, 0), None, .7), m.solid((0, 0, -.1), (6, 4.4, .2)), m)[2])(Mesh()), (sx, sy, .13))
     # the landing, the boat, lines and nets
-    d.own('ReefMole', light.mole([(-4.6, -7.6), (-4.6, -15.2)], wide=3.0, z=.55, foot=-3.2, seed=3), section='ground'); d.own('ReefFlags', stone.paving([(-4.6, -7.8), (-3.4, -6.2), (-.2, -5.6)], wide=1.8, seed=4, height=lambda x, y: max(.12, h(x, y)), lost=.1), section='ground'); d.own('ReefBoat', works.boat(5.2, 1.5, .58, W, 'lapped', F), (-7.3, -12.2, WATER-.10), 1.45, section='landing')
-    m = Mesh(); craft.rope(m, craft.sag((-6.15, -11.2, 1.2), (-6.9, -10.1, .2), .25, 6), .014, F); d.own('BoatLine', m, section='landing')
+    d.own('ReefMole', light.mole([(-4.6, -7.6), (-4.6, -15.2)], wide=3.0, z=.55, foot=-3.2, seed=3, posts=-1), section='ground'); d.own('ReefFlags', stone.paving([(-4.6, -7.8), (-3.4, -6.2), (-.2, -5.6)], wide=1.8, seed=4, height=lambda x, y: max(.12, h(x, y)), lost=.1), section='ground'); d.own('ReefBoat', works.boat(5.2, 1.5, .58, W, 'lapped', F), (-7.3, -12.2, WATER-.10), 1.45, section='landing')
+    m = Mesh(); craft.rope(m, craft.sag((-6.15, -12.0, 1.08), (-6.9, -10.1, .2), .25, 6), .014, F); d.own('BoatLine', m, section='landing')
     d.own('ReefWash', (lambda m: (dress.line(m, P(.1, RT+.1, 2.6), (7.6, 3.6, 2.5), 6, 8, sag=.35), m)[1])(Mesh()), section='mending'); d.lamp('mole', (-3.2, -13.8, .5), -.4, hang='post', high=2.6); d.lamp('door', P(-Q-.34, RT+.02, 2.5), -Q-.34+Q)
     for i, (a, r) in enumerate(((-2.5, 5.6), (2.6, 5.4), (.9, 7.6), (-.2, 7.9))): d.put(dress.reeds, P(a, r, h(*P(a, r, 0)[:2])-.05), a, seed=i % 3, wide=1.3, n=16, high=.7, section='green')
     S = d.shell(); d.own('ShedClimber', growth.creeper(S, (sx-1.6, sy-2.3, .1), (0, -1, 0), 2.6, 2.8, seed=4), section='green'); d.own('RuinClimber', growth.creeper(S, (rx-1.2, ry-2.7, .1), (-.4, -.9, 0), 2.6, 3.8, seed=6), section='green')
@@ -74,7 +74,7 @@ def tower_room():
     return d
 
 
-SCENE = dict(id='reef-light', land=lambda X, Y: shape(X, Y)-.45, title='The light on the reef', outside=outside, rooms=[tower_room], hour='dusk', review=True, start=(-4.6, -14.2, 10), radius=36,
+SCENE = dict(id='reef-light', land=lambda X, Y: shape(X, Y)-.45, title='The light on the reef', outside=outside, rooms=[tower_room], hour='dusk', review=True, start=(-4.6, -13.2, 10), stand=.56, radius=36,
              line='The Company left this lighthouse two floors high, so its keeper roofed the top with a tarred sail; on the next rock somebody has put a second lamp where no light ought to be.',
              views=[('from the landing', None, (-6.6, -19.5, 1.6), (-.6, 0, 5.2), 22), ('up the stair', None, (12.8, -6.6, 1.3), (-.2, .4, 4.4), 23, 'morning'), ('from the water', None, (-25, -11.5, 1.2), (-5, 4, 4.4), 26), ('under the sail', None, (-2.9, -2.5, HT+1.65), (1.2, 1.2, HT+1.35), 16), ('the shed and the sea side', None, (17.5, -3.5, 1.5), (3, 3.5, 4.2), 24, 'morning'), ('the kitchen', 'LampTower', (1.35, 1.75, 1.68), (-2.7, -2.0, 1.2), 15), ('by the stair', 'LampTower', (-2.3, -1.3, 1.65), (3.4, 1.6, 1.5), 16), ('where they sleep', 'LampTower', (-2.2, 1.9, H2U := 3.6+1.65), (1.9, -2.2, 3.6+.9), 16)],
              stands_for=['seafalls-lighthouse', 'imperial-ruin-m34-m96', 'lighthouse-9-m114', 'imperial-ruin-m17-m113', 'imperial-ruin-18-m112', 'imperial-ruin-m19-m74', 'aphon-belvedere', 'agia-nero', 'rainbreaker-keep'])

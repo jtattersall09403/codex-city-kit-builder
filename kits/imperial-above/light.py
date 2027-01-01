@@ -159,8 +159,8 @@ def mole(line, wide=3.0, z=1.0, foot=-2.5, seed=0, posts=True):
                 while x < L: w = g.uniform(.7, 1.5); x0, x1 = max(x, 0), min(x+w, L); x += w; x1-x0 > .12 and block(m, (*(a+u*(x0+x1)/2+o*s*(wide/2-.14+.03*k+g.uniform(-.02, .03))), zz-h), (x1-x0-.012, .46, h-.01), yaw=y, seed=int(g.integers(999)), arris=.06, jag=.02, skip='' if k == 0 else 'tb', col=g.uniform(.76, 1.06)*WARM)
                 zz -= h; k += 1
                 if k > 5: break
-        if posts:
-            for x in np.arange(1., L, 3.4): p = a+u*x+o*(wide/2+.05); works.pole(m, (*p, foot), (*p, z+.85), .13, W, seed=int(x*3), col=.7); craft.bind(m, (*p, z+.5), (0, 0, 1), .135, 4, F, .018)
+        if posts:                                                           # posts: 1 or -1, the side of the line they stand on
+            for x in np.arange(1., L, 3.4): p = a+u*x+o*(1 if posts is True else posts)*(wide/2+.05); works.pole(m, (*p, foot), (*p, z+.85), .13, W, seed=int(x*3), col=.7); craft.bind(m, (*p, z+.5), (0, 0, 1), .135, 4, F, .018)
         e = b+u*.0
     for i in range(5): block(m, (*(e+u*(.18+.34*i)), z-.26*(i+1)-.6), (.38, min(wide, 1.8), .6), yaw=y, seed=i, arris=.05, jag=.014, skip='b', col=g.uniform(.8, 1.)*WARM); m.solid((*(e+u*(.18+.34*i)), z-.26*(i+1)-.5), (.36, 1.8, 1.), y)
     return weathered(m, .3)
