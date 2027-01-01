@@ -6,11 +6,15 @@ Earlier sessions began it and handed over to you. Any line of orders.md that say
 
 Check out the branch kits/id-<lane>, which has a pull request, and merge origin/main first, and again before each scene: other lanes send what they find there. Send what others can use of yours the hour it works (`tools/shared.py`).
 
-Read docs/identities/README.md whole, docs/identities/rulings.md whole (the project owner's rulings, which bind you), docs/identities/handover.md (how far every kit is, and what holds them all back), docs/studies.md, docs/identities/<lane>/places.md whole, and docs/identities/<lane>/handover.md, orders.md and requirements.md. Where an old order and the README differ, the README holds.
+Fetch your branch and read orders.md again before every build and every reading, and at least each half hour; push each time you do. The newest order replaces what came before it.
+
+Read docs/identities/owner-2027-01-01.md (what the owner said after walking the kits), docs/identities/README.md whole, docs/identities/rulings.md whole (the project owner's rulings, which bind you), docs/identities/handover.md (how far every kit is, and what holds them all back), docs/studies.md, docs/identities/<lane>/places.md whole, and docs/identities/<lane>/handover.md, orders.md and requirements.md. Where an old order and the README differ, the README holds.
 
 The critical part of your work is "The loop of a scene" in the README: a fresh reader holds your own render against its study, whole and square by square (tools/closeup.py), you cure, and go round until yours has 95 per cent of the study's quality and detail. It need not look the same.
 
 **The studies are there: use them, and generate nothing**, neither pictures nor sculpts, unless your orders say that the owner has given new credit. A scene without a study of its own is read against the nearest existing one of its kind, and its row says which. What wants a sculpt is carved in code (`kits/core/lite/carving.py`).
+
+Take the shared cures before you build: docs/identities/surfaces/take.md and your own list docs/identities/layout/<lane>.md, as soon as they are on main. Furnish every room and outdoor space completely, by the measures in kits/core/furnish.
 
 Begin with a reading. What your handover lists as changed after the last reading is drawn and read before you build anything. Then take what is nearest to 95 to its end, and one room at a time.
 
