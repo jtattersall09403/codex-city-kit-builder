@@ -368,17 +368,20 @@ ALL = dict(LakeQuay=LakeQuay, LakeMarket=LakeMarket, WeirDeck=WeirDeck, MendRoof
 
 
 def main(argv):
+    bad = 0
     out = []
     for k in argv or ALL:
         r = ALL[k]()
         faults, (n, lo, hi) = r.close(HERE/"draft"/"outdoors")
         out.append(r.space)
+        bad += len(faults)
         print(f"{k}: {n} pieces ({lo:.0f} to {hi:.0f}), {len(faults)} faults")
         for f in faults:
             print("   ", *f)
     if not argv:
         (HERE/"draft"/"spaces.json").write_text(json.dumps(dict(spaces=out), indent=1)+"\n")
+    return bad
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(bool(main(sys.argv[1:])))

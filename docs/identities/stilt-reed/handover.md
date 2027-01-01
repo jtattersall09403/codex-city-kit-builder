@@ -2,9 +2,13 @@
 
 16 inherited passes stand. HullHouse is reopened for a collision in the close views. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, lakerooms.py and the furnished records are ready for a full export build. HullHouse has its coil at the clear end. Next check the full build and repack lake-table and two-harbours.
+In hand, round.sh has the lake study and runs ownlook for all cameras. The room and yard commands now return failure for placement faults. Next regenerate the combined yard index, check the full build and draw the fixed views.
 
 ## For the lead
+
+The new item toy-sailboat uses the existing DRoofHouseBoat model with collision. Make its item record alongside the rubber sheet and four harvests. The pilot’s model is not the held turtle doll.
+
+In kits/core/lite/cover.py, sarking picks a fresh board row for every UV corner. That drags grain across several rows on one plank. Keep one row per plank in the shared producer. The lake roofs supply one consistent stock row per face until then.
 
 Share clone_lane.sh, README.md and .gitignore after review. For the export improvement, take only tools/export.py and tests/test_export.py from c41f17d050698ad6fcd0214e152470088093eccf. It requests only the old trees and commit on push. Six successive exports passed. I restored the shared files to main’s version on the lane because handover requires shared changes on main and the owner reserved that step.
 Export branches alone took 4.33 GB packed. Ordinary fetches can skip them because
@@ -50,14 +54,14 @@ python cities/show-stilt-reed/paint.py                # every sheet, 2 to 4 minu
 bash cities/show-stilt-reed/round.sh Vault harbour    # one round: rooms and yards checked, changed models, pack, pictures in work/wide, work/close/NAME cut for a reader
 python cities/show-stilt-reed/rooms.py [Room ...]     # must say 0 faults; so must yards.py
 python cities/show-stilt-reed/place.py                # the whole build with its far models, before an export (about 5 minutes alone)
-python cities/show-stilt-reed/draw.py weir-house bone-post drowned-steps two-harbours burnt-gallery --pack --only 99
+python cities/show-stilt-reed/draw.py weir-house bone-post drowned-steps two-harbours burnt-gallery lake-table --pack --only 99
 python kits/core/lite/layout.py show-stilt-reed [space]
 python tools/export.py push show-stilt-reed           # needs a clean tree
 ```
 
-The names a round takes: `weir`, `skull`, `steps`, `harbour`, `gallery` for the scenes, and the rooms by name. A reader keeps a scene under its own id: weir-house, bone-post, drowned-steps, two-harbours, burnt-gallery. Always read what `place.py` prints: when it finds a model over its limit it writes nothing, and the pictures then show the old models.
+The scene names are `weir`, `skull`, `steps`, `harbour`, `gallery` and `lake`, and the rooms by name. For the lake use lake, SaltHouse, InkHouse, SailHouse, ReedHouse, PearlHouse, AleHouse or CraneHouse. A reader keeps a scene under its own id: weir-house, bone-post, drowned-steps, two-harbours, burnt-gallery, lake-table. Always read what `place.py` prints: when it finds a model over its limit it writes nothing, and the pictures then show the old models.
 
-## Earlier suggestions before the first redraw
+## Earlier suggestions before the first redraw (historical)
 
 | Where | Short of the study in | Cure to try | Owner |
 |---|---|---|---|
@@ -98,7 +102,7 @@ Built whole on 1 January, about 18:50Z: 1,153 models, far cuts with them, rooms 
 
 ## Checks owed
 
-- **After the nine pass:** the door walk and outdoor walk (`python tools/explore.py show-stilt-reed --walk`), the cold reading (`tools/handover.py reader`), `takeable.json` read again by a fresh reader and answered by hand, `tools/studied.py check` and `tools/handover.py check show-stilt-reed`.
+- **After the lake block passes:** the door walk and outdoor walk (`python tools/explore.py show-stilt-reed --walk`), the cold reading (`tools/handover.py reader`), `takeable.json` read again by a fresh reader and answered by hand, `tools/studied.py check` and `tools/handover.py check show-stilt-reed`.
 - A picture that passes after 1 January owes a look over its own pictures (`tools/ownlook.py`, `docs/studies.md`); the eight that have passed do not.
 - Targeted tests for skull openings, house imports, hearth, trunk, hull backing and stair nosings pass. Recheck with the complete suite.
 
