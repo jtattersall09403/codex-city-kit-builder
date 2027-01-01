@@ -347,7 +347,28 @@
     "kits/lilmothiit-den",
     "cities/show-lilmothiit"
    ],
-   "cost": "in work, not yet at its studies (45 to 82 of 95): five scenes and six rooms in 279 models, 2.2 million triangles; the heaviest view 263,359 triangles in 34 draws"
+   "cost": "in work, not yet at its studies (45 to 82 of 95): five scenes and six rooms in 279 models, 2.2 million triangles; the heaviest view 263,359 triangles in 34 draws",
+   "score": {
+    "is": 58.7,
+    "passed": 0,
+    "of": 11,
+    "unread": [],
+    "short": {
+     "MouldHalls": 38.3,
+     "mould-halls": 44.4,
+     "shell-pits": 50,
+     "HalfShop": 53.3,
+     "Warren": 56.7,
+     "ShellPits": 61.8,
+     "den-village": 62.2,
+     "LakeTavern": 64.2,
+     "KiteHall": 65.2,
+     "kite-hall": 71.5,
+     "lake-tavern": 77.6
+    },
+    "from": "cities/show-lilmothiit",
+    "at": "2026-12-30"
+   }
   },
   {
    "id": "root-and-sap",
