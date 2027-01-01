@@ -2,7 +2,7 @@
 
 All 25 study comparisons passed. Follow-up review gave the guard bedding 93 after changes. The cloth needs another draw. The 55 handover views are in review.
 
-In hand, The pool stair passed at 95 and moulds at 96. The guard headrests reached 98 but rail clipping left the bedding at 93. The corrected drape in dress.py postdates the running ceiling build. Next rebuild HutHigh with the new drape and review again.
+In hand, Seven updated views cover the fine thatch, roof verge, log ends and patched stall. The new HutHigh plan has no faults. Its bedding still needs a fresh model build. Next review the changed squares and retry the guarded beds.
 
 ## For the lead
 
