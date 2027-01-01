@@ -32,7 +32,7 @@ def offering_shelf(w=2.2, steps=2, seed=1):
 def star_table(w=3.0, h=.34, basins=8, seed=1):
     """A low square table cut with the sky: a ring of basins, one for each month's star, round a middle that holds a glowing stone. Things can be laid in the basins."""
     m = Mesh(); R = random.Random(f'star{w}{seed}'); block(m, (0, 0, 0), (w, w, h-.02), None, .04, 'du', R=R); top = h; f_ = w/2+.17
-    for i in range(4): block(m, rot(i*math.pi/2) @ np.array((-.17, -w/2-.05, -.03)), (w+.24, .24, .13), rot(i*math.pi/2), .035, 'd', R=R, rough=.12)      # the step it stands on
+    for i in range(4): block(m, rot(i*math.pi/2) @ np.array((-.12, -w/2-.05, -.03)), (w+.09, .24, .13), rot(i*math.pi/2), .035, 'd', R=R, rough=.12)      # the step it stands on
     for i in range(4): _band(m, 'fret', -w/2+.06, w/2-.06, .05, h-.12, -w/2-.012, A=rot(i*math.pi/2))
     a = np.linspace(0, math.tau, basins, endpoint=False)+math.pi/basins; r = w*.36; q = w*.075; H = [[(r*math.cos(b)+q*math.cos(c), r*math.sin(b)+q*math.sin(c), top) for c in np.linspace(0, math.tau, 8, endpoint=False)] for b in a]; e = w*.10; H.append([(x*e, y*e, top) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
     m.poly(SLAB, [(x*w/2, y*w/2, top) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, .80, H)
@@ -53,6 +53,9 @@ def vakka(s=.30, seed=1):
     m.lathe(SLAB, (0, 0, -hh), [(1.42*s, 0), (1.42*s, .10*s), (1.32*s, .13*s), (1.28*s, .16*s), (1.28*s, .48*s), (1.34*s, .50*s), (1.34*s, .60*s), (1.24*s, .625*s), (.9*s, .63*s)], n_, [.5, .85, .8, .6, .6, .7, 1., 1., .8], wraps=3)
     for i in range(n_): t0, t1 = math.tau*i/n_, math.tau*(i+1)/n_; k_ = tall/(.30*s)/4*math.tau*rr/n_; m.quad('XanTrim', *[(rr*math.cos(t), rr*math.sin(t), -hh+z_*s) for t, z_ in ((t0, .17), (t1, .17), (t1, .47), (t0, .47))], [(k_*i, v0), (k_*(i+1), v0), (k_*(i+1), v1), (k_*i, v1)], .95)
     V = np.linspace(-.9, math.pi/2, 13); T = np.linspace(0, math.tau, 25); D = lambda v: .52+.30*math.sin(v)+.10*math.cos(2*v); m.grid('XanGlow', [[c+q*np.array((math.cos(v)*math.cos(t), math.cos(v)*math.sin(t), math.sin(v))) for t in T] for v in V], [[(.30+.09*math.cos(v)*math.cos(t), .70+.09*math.cos(v)*math.sin(t)) for t in T] for v in V], np.array([[D(v)*np.array((1., .74, .40))*(1+.05*math.sin(3*t+4*v)) for t in T] for v in V]))
+    for i in range(4):                                         # held by four bronze claws that grow from a ring
+        t = math.tau*i/4+.4; u = np.array((math.cos(t), math.sin(t), 0)); craft.rope(m, [c+1.05*q*(u*math.cos(v)+(0, 0, math.sin(v))) for v in (-.75, -.35, .05, .42, .70)]+[c+1.16*q*(u*math.cos(.82)+(0, 0, math.sin(.82)))], .050*s, look.BRONZE, 'bar', sides=5, tail=False)
+    craft.rope(m, [c+1.06*q*np.array((math.cos(a_)*math.cos(-.12), math.sin(a_)*math.cos(-.12), math.sin(-.12))) for a_ in np.linspace(0, math.tau, 17)], .032*s, look.BRONZE, 'bar', sides=5, tail=False)
     m.solid((0, 0, c[2]), (1.2*q, 1.2*q, 1.9*q)); m.solid((0, 0, .18*s), (1.8*s, 1.8*s, .38*s)); return m
 
 

@@ -28,7 +28,7 @@ ROOMS['WaterHall'] = dict(kind='temple', things=[
     t('rope', 'small wide basket', 'store', {'against': 's', 'in': 'zone:S', 'along': .30}, "the divers' line, long enough for the pool"),
     t('basket', 'net basket', 'store', {'against': 's', 'in': 'zone:S', 'along': .72}, 'lowered into the water and drawn up full'),
     t('crate', 'small crate', 'store', {'against': 's', 'in': 'zone:S', 'along': .84}, 'packed with moss for the pottery'),
-    t('mat', 'sleeping pallet', 'bed', {'against': 'w', 'in': 'zone:S', 'along': .62}, 'whoever is on watch sleeps here, away from the damp'), t('stool', 'stool', 'seat', {'against': 'e', 'in': 'zone:S', 'along': .31}, 'where the line is held'),
+    t('mat', 'sleeping pallet', 'bed', {'against': 'w', 'in': 'zone:S', 'along': .62}, 'whoever is on watch sleeps here, away from the damp'), t('stool', 'stool', 'seat', {'against': 's', 'in': 'zone:S', 'along': .62}, 'where the line is held'),
     t('net', 'rope and net on a post', 'store', {'against': 'e', 'in': 'zone:S', 'along': .8}, 'the net that sieves the mud'), t('cask', 'stack of small casks', 'store', {'against': 'e', 'in': 'zone:S', 'along': .15}, 'drinking water: nobody drinks from the hall'),
     t('ledge-urn-6', 'woven urn', 'store', {'fills': 'bay-3'}, 'one more of the procession'), t('basket-2', 'deep basket', 'store', {'against': 'w', 'in': 'zone:S', 'along': .12}, 'broken pottery, sorted'), t('fish', 'fish basket', 'store', {'against': 's', 'in': 'zone:S', 'along': .06}, 'what the pool gives to eat'), goods('north-jar', {'against': 'e', 'in': 'zone:N', 'along': .45}, 'stores', 'the household', 'full', 'small jars for the lamps, never lit again', 'crock', 'crock:2', 'crock:3', 'crock', wide=1.0), t('north-jar-2', 'murk jar', 'store', {'against': 'e', 'in': 'zone:N', 'along': .75}, 'black oil'), goods('star-jar', {'against': 'e', 'in': 'zone:T', 'along': .12}, 'stores', 'the household', 'full', 'salt and resin for the dead', 'crock', 'crock:2', 'crock:3', 'crock', wide=1.3),
     t('urn-1', 'great urn', 'store', {'corner': 'ne', 'in': 'zone:N', 'back': 'n'}, 'temple water was kept in it'), t('urn-2', 'great urn', 'store', {'corner': 'nw', 'in': 'zone:N', 'back': 'n'}, 'its fellow, on the other side of the sun'),
@@ -346,3 +346,10 @@ add('QuarryCave', t('stool-2', 'stool', 'seat', {'at': 'table', 'side': 'right'}
 
 gone('QuarryCave', 'basket-3')
 gone('QuarryCave', 'jar-n2', 'stool-3')
+gone('WaterHall', 'stool')
+gone('QuarryCave', 'jar-n')
+full('QuarryCave', 'shelf-1-low1', 'the quarry family', 'bowls one in another, plates, and the children\'s animals', 'bowl:3', 'glazed bowl', 'doll turtle', 'bowl:2', 'mortar', 'saxhleel metal pot', 'doll', 'bowl:3', TITLES['The City of Stone'])
+full('QuarryCave', 'shelf-1-low1f', 'the quarry family', 'the small things of the house', 'beaker:3', 'shell', 'candle', 'dye', 'lizard tooth', 'food bread a', 'beaker', 'garlic', 'salt', 'beaker:4', 'soap')
+next(r for r in ROOMS['QuarryCave']['things'] if r['id'] == 'ropes-n2')['put']['along'] = .33
+full('QuarryCave', 'shelf-1-low1', 'the quarry family', 'bowls one in another, folded cloth, and the children\'s animals', 'bowl:3', 'ruins linen pile', 'glazed bowl', 'doll turtle', 'clothes', 'bowl:2', 'mortar', TITLES['The City of Stone'])
+full('QuarryCave', 'table', 'the quarry family', 'supper for three, half eaten', 'bowl:2', 'food bread a', 'candle', 'bowl:3', 'beaker', 'bread', 'cheese', 'glazed bowl', 'beaker:3', 'apple', 'ladle', 'potato', 'beaker:2')

@@ -93,8 +93,8 @@ def tread(m, R, q, w, y, z, r, going, dish):
     sink = lambda x: -dish*math.exp(-((x/w)/.27)**2)
     for s, e in zip(q, q[1:]):
         n = max(2, round((e-s)/.24)); X = np.linspace(s-w/2+.004, e-w/2-.004, n+1); t = R.uniform(.84, 1.06); dz = R.uniform(-1, .2)*.022; o = R.random(); chip = R.choice((0, n)) if R.random() < .45 else -1; rows = []
-        for i, x in enumerate(X): a = dz+sink(x)+R.uniform(-.006, .004); c = .034+.5*abs(sink(x))+R.uniform(0, .018)+(.07 if i == chip else 0); rows.append([(x, y+.03, z+a*.4), (x, y-going*.45, z+a*.9), (x, y-going+c, z+a), (x, y-going+c*.25, z+a-c*.38), (x, y-going+.004, z+a-c), (x, y-going, z-r-.05)])
-        P = np.array(rows).transpose(1, 0, 2); v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, 0], axis=0), axis=1))]; m.grid(SLAB, P, np.stack([np.broadcast_to(X/4+o, P.shape[:2]), np.broadcast_to(-v[:, None]/4+o*3, P.shape[:2])], -1), t*np.array([.72, 1., 1.06, 1., .86, .42])[:, None, None]*np.ones((1, n+1, 3)), flip=False)
+        for i, x in enumerate(X): a = dz+sink(x)+R.uniform(-.006, .004); c = .034+.5*abs(sink(x))+R.uniform(0, .018)+(.016 if i == chip else 0); rows.append([(x, y+.03, z+a*.4), (x, y-going*.45, z+a*.9), (x, y-going+c, z+a), (x, y-going+c*.25, z+a-c*.38), (x, y-going+.004, z+a-c), (x, y-going, z-r-.05)])
+        P = np.array(rows).transpose(1, 0, 2); v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, 0], axis=0), axis=1))]; m.grid(SLAB, P, np.stack([np.broadcast_to(X/4+o, P.shape[:2]), np.broadcast_to(-v[:, None]/4+o*3, P.shape[:2])], -1), t*np.array([.72, 1., 1.06, 1., .86, .42])[:, None, None]*np.ones((1, n+1, 3)), back=True)
         for g, i in ((0, 0), (1, n)): p = P[:, i]; m.poly(SLAB, [tuple(b) for b in (p if g else p[::-1])], None, .4)      # its two ends, where it meets its neighbour
 
 
@@ -147,15 +147,15 @@ def parapet(L=2*U, h=.62, w=.34, who='sleeper', seed=1, gone=0.):
         if k > gone: block(m, ((s+e)/2-.04, w/2, z1), (e-s-.005, w+.12+R.uniform(-.008, .008), h-z1+R.uniform(-.004, .004)), None, .035, 'd', R=R, rough=.07 if not gone else .22)
         elif k > gone*.55: c = s+(e-s)*G.uniform(.35, .65); [block(m, ((a+b)/2-.04, w/2+G.uniform(-.05, .05), z1-G.uniform(.0, .02)), (b-a-.02, w+.12, h-z1), rot(G.uniform(-.04, .04), G.uniform(-.02, .02), G.uniform(-.03, .03)), .05, 'd', R=G, rough=.5) for a, b in ((s, c), (c, e))]      # split across
         else:                                                    # fallen: the rough bed it lay on, and a piece that stayed
-            n = max(2, round((e-s)/.34)); [block(m, (s+(e-s)*(i+.5)/n-.04, w/2+G.uniform(-.03, .03), z1-.06), ((e-s)/n, w*G.uniform(.84, .98), .06+G.uniform(.0, .07)), rot(G.uniform(-.06, .06)), .04, 'd', R=G, rough=.6, tone=.9) for i in range(n)]
+            n = max(2, round((e-s)/.34)); [block(m, (s+(e-s)*(i+.5)/n-.04, w/2+G.uniform(-.03, .03), z1-.06), ((e-s)/n, w*G.uniform(.84, .98), .06+G.uniform(.0, .05)), rot(G.uniform(-.02, .02)), .03, 'd', R=G, rough=.6, tone=.9) for i in range(n)]
     m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m)
 
 
-def sill(L=2*U, w=.46, h=.12, seed=1):
-    """The threshold of a great stair: long stones a foot steps over, with a run of signs cut in their tops and a worn front."""
+def sill(L=2*U, w=.46, h=.12, seed=1, signs=True, rough=.05):
+    """The threshold of a great stair: long stones a foot steps over, with a run of signs cut in their tops and a worn front. signs=False, rough: an edge that lost both."""
     m = Mesh(); R = random.Random(f'sill{L}{seed}'); q = cuts(R, L, 1.3); v0, v1, tall = look.BAND['glyph']; b = w*.52; k = tall/b/4; o = R.random()
-    for s, e in zip(q, q[1:]): block(m, ((s+e)/2, w/2, 0), (e-s-.005, w, h), None, .028, 'd', R=R, rough=.05, tone=R.uniform(.85, 1.))
-    for z, y0, y1 in ((h+.003, w*.24, w*.76),): m.quad('XanTrim', (.05, y0, z), (L-.05, y0, z), (L-.05, y1, z), (.05, y1, z), [(o, v0), (o+(L-.1)*k, v0), (o+(L-.1)*k, v1), (o, v1)], .90)
+    for s, e in zip(q, q[1:]): block(m, ((s+e)/2, w/2, 0), (e-s-.005-.02*(rough > .1), w+R.uniform(-.04, .02)*(rough > .1), h*(1-.14*R.random()*(rough > .1))), rot(R.uniform(-.02, .02)*(rough > .1)), .028+.02*(rough > .1), 'd', R=R, rough=rough, tone=R.uniform(.85, 1.))
+    for z, y0, y1 in ((h+.003, w*.24, w*.76),)*bool(signs): m.quad('XanTrim', (.05, y0, z), (L-.05, y0, z), (L-.05, y1, z), (.05, y1, z), [(o, v0), (o+(L-.1)*k, v0), (o+(L-.1)*k, v1), (o, v1)], .90)
     m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m, damp=.2, green=.15)
 
 

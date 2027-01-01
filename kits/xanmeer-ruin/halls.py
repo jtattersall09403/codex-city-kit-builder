@@ -10,8 +10,8 @@ from lite.mesh import Mesh
 from stones import SLAB, U, block, course, cuts, rot
 
 
-def vault(L=4*U, span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', seed=1, open_=False):
-    """A roof of courses that step inwards till one slab closes them, over a room `span` deep: it runs along x, its walls at y 0 (this side) and y span. gap: the slot left at the top, closed with capstones unless `open_`: then it is a light well."""
+def vault(L=4*U, span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', seed=1, open_=False, worn=0., lined=False):
+    """A roof of courses that step inwards till one slab closes them, over a room `span` deep: it runs along x, its walls at y 0 (this side) and y span. gap: the slot left at the top, closed with capstones unless `open_`: then it is a light well, its edge broken, or `lined`: walled up with dressed courses to the day. worn: 0 to 1, how far its stones have crept, chipped and dropped: each then lies in its own way, as in a roof that was never pointed."""
     m = Mesh(); R = random.Random(f'vault{L}{span}{seed}'); run = (span-gap)/2/steps; up = rise/steps; mat = WALL[kind]
     for side in (0, 1):
         for i in range(steps):
@@ -19,10 +19,16 @@ def vault(L=4*U, span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', 
             n = max(1, round(L/1.9))
             for j in range(n):
                 x0, x1 = L*j/n, L*(j+1)/n; o = R.random(); q = [(x0, Y(a), z), (x1, Y(a), z), (x1, Y(b), z), (x0, Y(b), z)]; q = q if side else q[::-1]; q = q if np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[2] < 0 else q[::-1]; m.quad(mat, *q, None, t*.72)
-            course(m, *(((L, b), (0, b)) if side == 0 else ((0, Y(b)), (L, Y(b)))), z-.02, min(.46, up*.68), .05, .42, R, 1.05, .055, 'k', .020, gone=.0, rough=.20, tone=t*np.array((1., .97, .88)))
+            if worn: crept(m, R, L, Y, b, side, z-.02, min(.46, up*.74), t, worn)
+            else: course(m, *(((L, b), (0, b)) if side == 0 else ((0, Y(b)), (L, Y(b)))), z-.02, min(.46, up*.68), .05, .42, R, 1.05, .055, 'k', .020, gone=.0, rough=.20, tone=t*np.array((1., .97, .88)))
             f0 = z-.02; e = .03; q = [(0, Y(b-e), f0), (L, Y(b-e), f0), (L, Y(b-e), z+up+.02), (0, Y(b-e), z+up+.02)]; g = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[1]; m.quad(mat, *(q if g*(1 if side == 0 else -1) > 0 else q[::-1]), None, t*.84)
     z = spring+rise; c = cuts(R, L, 1.4)
-    if open_:                                  # the edge of the hole, broken: stones that still hang on, and what is left of the slab that shut it
+    if open_ and lined:                        # the well, walled up to the day
+        for k in range(5):
+            zz = z-.34+k*.42
+            for p, q, o_ in (((L, span/2-gap/2), (0, span/2-gap/2), 0), ((0, span/2+gap/2), (L, span/2+gap/2), 0), ((0, span/2-gap/2), (0, span/2+gap/2), 1), ((L, span/2+gap/2), (L, span/2-gap/2), 1)):
+                if not (o_ and k < 2): course(m, p, q, zz, .415, .03+(.05 if k == 0 else 0), .34, R, .72, .035, 'd' if k else '', .012, rough=.16, tone=.95-.04*k)
+    elif open_:                                  # the edge of the hole, broken: stones that still hang on, and what is left of the slab that shut it
         for y, g in ((span/2-gap/2, 1), (span/2+gap/2, -1)):
             x = .1
             while x < L-.25:
@@ -31,6 +37,15 @@ def vault(L=4*U, span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', 
     if open_: [m.quad(mat, *(q if g else q[::-1]), None, .7) for g, y in ((0, span/2-gap/2), (1, span/2+gap/2)) for q in ([(0, y, z), (L, y, z), (L, y, z+1.6), (0, y, z+1.6)],)]; [m.quad(mat, *(q if g else q[::-1]), None, .7) for g, x in ((1, 0), (0, L)) for q in ([(x, span/2-gap/2, z), (x, span/2+gap/2, z), (x, span/2+gap/2, z+1.6), (x, span/2-gap/2, z+1.6)],)]; return m
     for a, b in zip(c, c[1:]): block(m, ((a+b)/2, span/2, z-R.uniform(0, .03)), (b-a-.012, gap+.5, .3), None, .03, 'uk', R=R, tone=.7)
     return m
+
+
+def crept(m, R, L, Y, b, side, z, high, tone, worn):
+    """One course of a stepped roof after three thousand years: stones of every length, each a little forward or back, some sunk, some with their noses gone, one here and there come away."""
+    q = cuts(R, L, 1.0, .30); g = 1 if side == 0 else -1; A0 = rot(math.pi if side == 0 else 0.)
+    for s, e in zip(q, q[1:]):
+        k = R.random(); d = .44; out = .05+worn*R.uniform(-.09, .06); hh = high*R.uniform(1-.16*worn, 1.04); dz = -worn*R.uniform(0, .045)
+        if k < .10*worn: d, out, hh = .26, -.06-.06*R.random(), high*R.uniform(.45, .7)          # its face came away
+        y = Y(b)+g*(out-d/2); block(m, ((s+e)/2, y, z+dz), (e-s-R.uniform(.012, .045), d, hh), A0 @ rot(R.uniform(-.03, .03)*worn, R.uniform(-.018, .018)*worn, R.uniform(-.03, .03)*worn), .055, 'k', R=R, rough=.20+.30*worn*R.random(), tone=tone*np.array((1., .97, .88))*R.uniform(.80, 1.10))
 
 
 def gable(span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', seed=1):
@@ -89,7 +104,7 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
         from lite import craft
         for s in (-1, 1): craft.chain(m, craft.sag((w/2-hole/2-.255, d/2+s*hole*.42, -thick-.20), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014)
         for s in (-1, 1):                                       # what bears it: a chain at each strap, from a ring under the floor to a ring in the slab's face
-            for g in (-1, 1): X = w/2+hole/2-.12+g*.19; craft.chain(m, [(X, d/2+s*hole*.30, -thick+.02), (X, d/2+s*hole*.30+.01, -thick-.55)], look.BRONZE, 'bar', .17, .026); craft.rope(m, [(X, d/2+s*hole*.30-.05, -thick-.66), (X, d/2+s*hole*.30-.055, -thick-.56), (X, d/2+s*hole*.30, -thick-.52), (X, d/2+s*hole*.30+.055, -thick-.56), (X, d/2+s*hole*.30+.05, -thick-.66)], .018, look.BRONZE, 'bar', sides=6, tail=False); block(m, (X, d/2+s*hole*.30, -thick-.66), (.05, .20, .05), None, .010, '', 'XanMetal', .5, R); block(m, (X, d/2+s*hole*.30, -thick-.05), (.16, .16, .05), None, .010, '', 'XanMetal', .5, R)
+            for g in (-1, 1): X = w/2+hole/2+.02+g*.19; craft.chain(m, [(X, d/2+s*hole*.30, -thick+.02), (X, d/2+s*hole*.30+.01, -thick-.55)], look.BRONZE, 'bar', .17, .026); craft.rope(m, [(X, d/2+s*hole*.30-.05, -thick-.66), (X, d/2+s*hole*.30-.055, -thick-.56), (X, d/2+s*hole*.30, -thick-.52), (X, d/2+s*hole*.30+.055, -thick-.56), (X, d/2+s*hole*.30+.05, -thick-.66)], .018, look.BRONZE, 'bar', sides=6, tail=False); block(m, (X, d/2+s*hole*.30, -thick-.66), (.05, .20, .05), None, .010, '', 'XanMetal', .5, R); block(m, (X, d/2+s*hole*.30, -thick-.05), (.16, .16, .05), None, .010, '', 'XanMetal', .5, R)
     if state == 'hung':
         for s in (-1, 1): block(m, (w/2-hole/2-.245, d/2+s*hole*.42, -thick-.27), (.03, .16, .15), None, .008, '', 'XanMetal', .42, R)      # the plate on the beam that the chain is made fast to
         for s in (-1, 1):

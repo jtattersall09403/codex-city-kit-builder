@@ -6,12 +6,12 @@
   "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "b2b594034addf176c9499fdf844164fa0a39a0794112aa9c08fd91cd440bdaf1",
-  "c6bef2e30ef78371483c2bdc0797c7d4ba7be356906cfee2b49db2c9dd3344bd"
+  "d8ac03eeeff2c271eabc7f9c5be93dd729a8434c5e2bdcd4608b5878eb1f1be9",
+  "3d5b9cde5ce9ec080af55cf142263e8d73800a93de983455cdebfc464f21b55c"
  ],
  "whole": {
-  "score": 94,
-  "says": "Ours matches or beats the study in ceiling beams, hoist, frieze, shaft and goods. Short at the back wall: the niche reads as a shallow pale panel, the dark stone left of it is a blotchy surface with weak joints, and that end is thinner in fixed fittings than the study."
+  "says": "Ours is the study's equal or better in ceiling, frieze, masonry and hoist; slightly less crowded along the back wall and table, where the study layers more goods.",
+  "score": 97
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.6
    ],
    "render": 1,
-   "there": "Lantern on its hook, carved frieze with mouldings, beams, hung gourds on a line, second frieze on the niche lintel.",
-   "says": "Ours is as rich or richer in depth and pieces; frieze colour is comparable.",
-   "score": 98
+   "there": "lantern on a hook, glyph frieze in relief, beams, slab ceiling, a lintel with a second frieze",
+   "says": "Ours has more depth: beams, relief frieze, hung goods; the frieze has less paint. Lantern not counted.",
+   "score": 100
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4.0
    ],
    "render": 1,
-   "there": "Deep carved frieze, ceiling beams, ashlar, hooks with rope coils, hung goods.",
-   "says": "Ours has more relief in the frieze and more fittings; the ceiling has real beams.",
-   "score": 98
+   "there": "glyph frieze, beam ends, slab ceiling, ashlar, hung goods",
+   "says": "Ours as rich or richer in frieze relief, beam depth and block wear.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     2.8
    ],
    "render": 1,
-   "there": "Hoist beam with rope lashings, pulley block, beams and ceiling slabs, frieze.",
-   "says": "Ours is clearly richer in the hoist and ceiling.",
+   "there": "hoist beam with rope lashings, pulley block, rope, joists, slab ceiling, frieze",
+   "says": "Ours richer: timber grain, lashings, built pulley and joists against a flat ceiling.",
    "score": 100
   },
   {
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Large coloured frieze, ceiling slabs, big ashlar blocks.",
-   "says": "Equal in material and wear; ours shows a fine tile grid across the frieze that slightly flattens it.",
-   "score": 96
+   "there": "large painted glyph frieze with mouldings, slab ceiling, big ashlar blocks",
+   "says": "Near equal; ours shows a fine grid of seams across the frieze panels, a little less clean than the study.",
+   "score": 98
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "Barrels, stool, table with wares, dark stone wall with a ledge, net of goods in front.",
-   "says": "Goods and furniture are stand-ins. The wall to the left is a blotchy speckled surface with weak block joints, plainer than the study's separate worn blocks.",
-   "score": 91
+   "there": "table with a few wares, stool, three barrels of grain, lit niche ledge, ashlar, hung rope coils",
+   "says": "Wall and timber as good; the study is fuller: a crowded table, a draped net, a straw crate and pinned papers against a sparse table top.",
+   "score": 90
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.4
    ],
    "render": 1,
-   "there": "Niche frame with carved lintel and sill, rack board on the wall, hung goods, net of sacks in front.",
-   "says": "The study niche is a deep dressed recess with a dark interior; ours is a shallow pale panel of bare slabs that reads as a blank window. Lintel and hung goods are good.",
-   "score": 86
+   "there": "framed niche with pot and figure, table, barrels, bales, hung herbs and gourds, peg board",
+   "says": "Niche frame plainer in depth and fill; the study packs the wall and floor beside it (casks, crate, hung blades and cloak, mats) where ours leaves bare wall and floor.",
+   "score": 88
   },
   {
    "square": "B3",
@@ -104,13 +104,13 @@
    "ours": [
     3.9,
     4.0,
-    7.8,
+    8.2,
     8.1
    ],
    "render": 1,
-   "there": "Full cargo net on rope, stone ledge, woven bales, sacks, shaft wall.",
-   "says": "Ours is as full and as detailed, the net richer.",
-   "score": 98
+   "there": "goods net on its rope, stone bench, sacks and bales, barrels, ashlar",
+   "says": "Ours as full or fuller, and the net and weave are as fine.",
+   "score": 100
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     9.6
    ],
    "render": 1,
-   "there": "Fire bowl on a carved stepped pedestal against ashlar.",
-   "says": "Pedestal is richer than the study's; the bowl top is a featureless white disc with no coals, and the cap slabs under it look stacked askew.",
-   "score": 95
+   "there": "fire bowl on a carved pedestal, stone bench end, ashlar wall",
+   "says": "Pedestal richer in ours; the bowl shows no coals and its rim is lost in plain white.",
+   "score": 98
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "Woven bales, rope coils, crate of grain on flagstones.",
-   "says": "Goods are stand-ins; flagstones and joints are about equal.",
-   "score": 97
+   "there": "bales, crate of grain, coils of rope, flagstones, ashlar",
+   "says": "Ours fuller and as worn.",
+   "score": 100
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "Stone curb round the shaft, lined masonry shaft with a floor below, flagstones, rug edge.",
-   "says": "Ours has more to see in the shaft; curb edges are a little plainer.",
-   "score": 97
+   "there": "shaft curb, shaft lining, net of sacks, mat, flagstones",
+   "says": "Curb stones a little smoother with straighter edges than the study; shaft below is richer.",
+   "score": 96
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "Curb with joints, flagstones with cracks, sacks, pedestal foot.",
-   "says": "Nearly equal; ours has less moss in the joints and shallower cracks.",
-   "score": 95
+   "there": "shaft curb, mossed flagstones with joints, stacked sacks",
+   "says": "Near equal; flag faces a little flatter than the worn, pooled stone of the study.",
+   "score": 96
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 2,
-   "there": "Large flagstones with wavy dark joints, stair foot.",
-   "says": "The study flags have chipped raised edges and broken relief; ours are flat smooth slabs with joints that look drawn on. The bed is a stand-in, not counted.",
-   "score": 91
+   "there": "plain flagstones with dark joints and the foot of the stair",
+   "says": "The study floor has more relief, chipped edges and varied wear; ours is flat slabs with even joints. Bed, cask and chair not counted.",
+   "score": 92
   }
  ],
- "whole_sha": "88a41269993e2732c8cb298dec573d052a56f1b3f9898ea29e0f997a8eebb6bf"
+ "whole_sha": "297c642410b3afae864cf2264972d02e42e7e4eaa7f3d0841e2c909605fdbe03"
 }

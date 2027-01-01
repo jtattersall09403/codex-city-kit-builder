@@ -59,15 +59,15 @@ def wall(L=4*U, h=3.66, kind='old', doors=(), niches=(), windows=(), bays=(), ba
 
 
 def _hollow(m, f, x, z, w, high, deep, R):
-    """A niche picked out of the living rock: an arched mouth with a worn lip that stands a little proud, a back that rounds into its sides and its head with the picks' dents in it, and a thick dressed slab for a sill. Its sheet is laid out from the middle of the back, so it runs on without a pinch. Gives its outline for the wall."""
+    """A niche picked out of the living rock: an arched mouth with a worn lip that stands a little proud, a back that rounds into its sides and its head with the picks' dents in it, and a thick dressed slab for a sill. Its sheet is laid out from the foot of the back, so it runs on without a pinch. Gives its outline for the wall."""
     g = np.random.default_rng(R.randrange(9999)); r = min(w/2, high*.62); n = 17; side = [(-w/2, v) for v in np.linspace(0, high-r, 5)[:-1]]; top = [(-w/2*math.cos(a), high-r+r*math.sin(a)) for a in np.linspace(0, math.pi, n)]; out = np.array(side+top+[(-q[0], q[1]) for q in side[::-1]]); k = len(out); wob = 1+g.normal(0, .012, k); wob[[0, -1]] = 1; out = out*wob[:, None]
-    mid = np.array((0., high*.46)); o = g.random(2)*3; ts = np.linspace(0, 1, 12); ring = [(1.17, .002, 1.0), (1.09, .030, 1.06), (1.02, .026, 1.10)]; way = [(math.cos(t*math.pi/2)**.55 if t < 1 else .02, -deep*math.sin(t*math.pi/2)**.9, 1.0-.50*t) for t in ts]; rows = ring+way; P, C, UV = [], [], []; far = np.linalg.norm(out-mid, axis=1).mean(); run = [0.]
+    mid = np.array((0., 0.)); o = g.random(2)*3; ts = np.linspace(0, 1, 12); ring = [(1.17, .002, 1.0), (1.09, .030, 1.06), (1.02, .026, 1.10)]; way = [(math.cos(t*math.pi/2)**.55 if t < 1 else .02, -deep*math.sin(t*math.pi/2)**.9, 1.0-.50*t) for t in ts]; rows = ring+way; P, C, UV = [], [], []; far = np.linalg.norm(out-mid, axis=1).mean(); run = [0.]
     for (a, d, _), (b, e, _) in zip(rows[::-1], rows[::-1][1:]): run.append(run[-1]+math.hypot((b-a)*far, e-d))
-    run = run[::-1]; dirs = (out-mid)/np.linalg.norm(out-mid, axis=1)[:, None]
+    run = run[::-1]; dirs = (out-mid)/far
     for (s, d, c), l in zip(rows, run):
         q = mid+(out-mid)*s; q[:, 1] = np.where((out[:, 1] < .02) & (s < 1), 0., q[:, 1]); dent = (.030*noise(np.c_[q*5, np.full(k, d*5+o[0])], 1.)+.014*noise(np.c_[q*13, np.full(k, d*13)], 1.))*np.clip(-d/.10, 0, 1)
         P.append([f.at(x+u, z+v, d+e) for (u, v), e in zip(q, dent)]); UV.append((mid+dirs*l+o)/1.9); C.append([c*(1-.30*min(1., max(0., v/high-.45)*2)*(s < .99))*(1+2.2*e) for (_, v), e in zip(q, dent)])
-    P, C = np.array(P), np.array(C); m.grid('XanRock', P, np.array(UV), C[..., None]*np.array((1., .97, .93)), flip=np.dot(np.cross(P[3, k//2+1]-P[3, k//2], P[6, k//2]-P[3, k//2]), f.at(x, z, 0)-f.at(x, z+1., 0)) < 0)
+    P, C = np.array(P), np.array(C); m.grid('XanDry', P, np.array(UV)*.475, C[..., None]*np.array((1.02, .93, .80)), flip=np.dot(np.cross(P[3, k//2+1]-P[3, k//2], P[6, k//2]-P[3, k//2]), f.at(x, z, 0)-f.at(x, z+1., 0)) < 0)
     block(m, f.at(x, z-.095, -deep/2+.055), (w*1.06+.10, deep+.11, .10), rot(f.yaw()), .022, 'd', 'XanDry', .92, R, .16)
     return [(x+u, z+v) for u, v in out]
 
