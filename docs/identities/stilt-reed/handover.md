@@ -1,6 +1,6 @@
 # Stilt-reed in progress
 
-Eight prior passes stand. Reading places.md and requirements.md, then paint.py
+Eight prior passes stand. Read all lane requirements. In hand are paint.py
 and round.sh in cities/show-stilt-reed for the nine unread changes below.
 First review is two-harbours. No new verdicts yet.
 

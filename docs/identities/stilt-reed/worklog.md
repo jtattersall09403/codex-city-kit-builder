@@ -37,3 +37,4 @@ Decisions, each with its reason.
 - Took over stilt-reed solo. Checking branch write access before reading the final orders.
 - A full clone fetched 4.33 GB of packed export history alone. Keep ancestry for comparisons but fetch only lane and main with tools/clone_lane.sh. Ignore generated draft maps across lanes because old floating draft history alone accounted for 423 MB. Preserve published commits and export intake.
 - Put clone_lane.sh beside README.md so it can be downloaded before tools exist. Tested a filtered clone against a local Git server with an export branch, read the checked-out file and resolved the main merge base.
+- Read all 76 records including the two marked built. Retain eight passes, draw the other nine from the inherited geometry before changing anything. Truowa needs a quay tavern halfway up the stair and the council trapdoor above the harbour.
