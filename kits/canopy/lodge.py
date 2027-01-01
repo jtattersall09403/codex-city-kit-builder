@@ -64,7 +64,7 @@ class Lodge:
         dw, dh = s.door
         for side in (-1, 1):
             way = lambda u, t, k=side: np.array([0., k*math.cos(t*1.4), .25+math.sin(t*1.5)])
-            cover.thatch(M, lambda u, t, k=side: s.roof(u, t, k), FIBRE, course=.44, sheaf=.40, thick=.22, out=way, seed=s.seed*7+side, col=SEDGE)
+            cover.thatch(M, lambda u, t, k=side: s.roof(u, t, k), FIBRE, course=.60, sheaf=.34, thick=.30, out=way, seed=s.seed*7+side, col=SEDGE)
             y = side*s.w/2
             for x0, x1 in ([(-s.l/2, -dw/2-.12), (dw/2+.12, s.l/2)] if side < 0 else [(-s.l/2, s.l/2)]):
                 s.canes(M, (x0, y), (x1, y), .02, s.o+.25)
@@ -119,7 +119,7 @@ class Lodge:
         M.hull(np.array([s.roof(u, t, k) for u in (0, 1) for t in (.45, 1.) for k in (-1, 1)]))
         return M
 
-    def fringe(s, n=2300, course=.44):
+    def fringe(s, n=2300, course=.72*.60):
         """The loose ends of the sedge at the lip of every course, blade by blade: a model of its own over `outside`."""
         M, g = mesh.Mesh(), rk.rng(s.seed*17+3)
         for side in (-1, 1):

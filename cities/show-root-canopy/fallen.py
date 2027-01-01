@@ -86,7 +86,7 @@ def outside():
     # decks up through the roots
     P.put("LowDeck", 12.2, -1.2, 0, 0, "a deck among the roots", recentre(decks.span((10.6, -3.6, 2.6), (10.6, 4.6, 2.6), 2.1, foot=lambda x, y: G(x, y), rails=(1, 0), seed=3), (12.2, -1.2)))
     hd = decks.span((7.6, 1.0, 5.75), (-3.4, 1.0, 5.45), 2.4, rails=(1, 1), seed=4, gaps=([(.06, .28)], [(.31, .42)]))
-    hd.solid((2.1, 1.0, 5.0), (10.8, 2.2, 1.0))          # the trunk's back under it is no floor
+    hd.solid((2.7, 1.0, 5.0), (12.0, 2.2, 1.0))          # the trunk's back under it is no floor
     P.put("HighDeck", 0, 0, 0, 0, "a deck on the trunk's back", hd)
     P.put("LadderHead", 0, 0, 0, 0, "where the ladder comes up", decks.span((3.6, -.15, 5.64), (3.6, -2.38, 5.64), 1.15, rails=(1, 1), seed=14))
     P.put("DeckStair", 0, 0, 0, 0, "plank steps from the ground to the deck", decks.span((13.6, -9.0, G(13.6, -9.0)+.05), (10.9, -4.4, 2.6), 1.3, foot=None, rails=(1, 1), seed=5))

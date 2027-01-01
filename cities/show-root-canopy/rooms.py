@@ -791,7 +791,7 @@ def minder_lodge():
              dict(id="over-0", piece="long-stemmed herb bunch", role="dressing", put={"over": A, "where": [.74, .72], "foot": 1.98}, why="tied to dry"), dict(id="over-1", piece="resin strings", role="dressing", put={"over": A, "where": [.70, .30], "foot": 1.98}, why="for sealing a cracked shell")])
     r.lamp("lamp-0", (0, 0, 3.0))
     W = lambda q, z, o=.09: on_wall(b, q, z, o)[0]
-    hang.mobile(M, W(2.52, 2.55, .30), 6, .8, .14, 4)
+    hang.mobile(M, W(2.52, 2.55, .30), 6, .8, .14, 4, .4)
     hang.mobile(M, W(1.18, 2.6, .35), 4, .6, .10, 5)
     hang.pegs(M, W(.92, 1.85), W(.42, 1.85), 4, 26, .42)
     hang.charms(M, W(2.95, 2.2, -.12), W(2.25, 2.25, -.12), 8, .6, 27)
@@ -986,8 +986,8 @@ def stem_lodging():
             fungus.shelf(X, p, math.atan2(o_[1], o_[0]), .10+.05*((j*3+k) % 3), .24+.08*((j+k) % 3), 200+k*10+l*50+j, thick=.05, lit=(j+k) % 4 == 0, back=.03)
     hang.chimes(X, (1.05, 1.62, 2.90), 6, .42, .13, 5)          # green copper tubes, tuned by nobody
     hang.charms(X, on(2, 1, .1, 2.2)*(1.0, 1.0, 1)+(0, 0, .16), on(2, 1, .9, 2.25)*(1.0, 1.0, 1)+(0, 0, .16), 6, .4, 14)
-    hang.netbag(X, (1.2, 1.2, 6.2), .15, 3, 15, .5)
-    hang.netbag(X, (-.3, 2.0, 6.2), .12, 3, 16, .4)
+    hang.netbag(X, (1.2, 1.2, 6.2), .15, 3, 15, .5, .6)
+    hang.netbag(X, (-.3, 2.0, 6.2), .12, 3, 16, .4, .6)
     for i_, (k, u, z) in enumerate(((4, .35, 1.75), (4, .68, 1.6), (6, .5, 1.8))):
         p, o_ = c.face(k, 1)(u, z/3.1)
         hang.hat(X, p, o_, (.24, .20, .22)[i_], ("straw", "brown", "green")[i_])

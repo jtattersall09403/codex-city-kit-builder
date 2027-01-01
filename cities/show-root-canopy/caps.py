@@ -120,7 +120,7 @@ def outside():
     P.put("Fallen", 2.6, -10.9, None, 0, "a stem that was knocked down, half sunk", M)
     F, G = mesh.Mesh(), lambda x, y: float(g(x, y))
     A_, r_ = roots.great(F, [(4.8, -9.4, .42), (7.2, -8.8, .62), (9.8, -7.6, .30), (12.0, -6.4, -.5)], [.80, .76, .60, .40], rk.DEAD, sides=56, n=46, plies=3, strands=3, ends=(True, False), seed=61)          # a mossy trunk that fell across the shore
-    hang.green(F, A_[::3], r_[::3], 60, 62, .9, ("mat", "mat", "mat", "fern", "trails"), 1.0, (.66, .76, .40))
+    hang.green(F, A_[::3], r_[::3], 26, 62, .7, ("mat", "trails", "mat"), 1.0, (.66, .76, .40))
     gl = rk.rng(64)
     for k_, (i_, a_, l_, w_) in enumerate(((.18, .5, 2.6, .20), (.34, -.9, 2.0, .15), (.50, 1.4, 3.0, .22), (.62, -.3, 2.4, .16), (.80, .7, 3.4, .20))):          # limbs it broke off as it fell, grey and forked
         p_, d_ = A_[int(len(A_)*i_)], np.array([math.cos(a_), math.sin(a_), .75])

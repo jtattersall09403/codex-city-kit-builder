@@ -256,7 +256,7 @@ def bed(M, spots, seed=1, size=1., every=9):
                 b, d = i*2.4+g.uniform(-.3, .3), R*.74*math.sqrt(i)
                 r = R*(1. if i == 0 else g.uniform(.50, .80) if i < 4 else g.uniform(.26, .52))
                 h = r*g.uniform(1.3, 2.3)*(1.35 if i == 0 else 1.)
-                toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, True, (.22*d*math.cos(b), .22*d*math.sin(b)), 10 if i == 0 else 8 if i < 5 else 5, i+j*7, small=i >= 5)
+                toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, i % 3 != 1, (.22*d*math.cos(b), .22*d*math.sin(b)), 10 if i == 0 else 8 if i < 5 else 5, i+j*7, small=i >= 5)
 
 
 def twigs(M, spots, seed=1, n=9, long=.7, col=(1.0, .98, .92)):

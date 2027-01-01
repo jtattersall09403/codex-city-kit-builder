@@ -144,6 +144,7 @@
 "sheets": [
 "RooFibre",
 "RooStrand",
+"SpoCap",
 "SpoFlesh",
 "SpoGlow"
 ],
@@ -158,6 +159,7 @@
 "ARGRcnCapGlowbedsTwo": {
 "triangles": 4317,
 "sheets": [
+"SpoCap",
 "SpoFlesh",
 "SpoGlow"
 ],
@@ -284,7 +286,7 @@
 "big": true
 },
 "ARGRcnCapShoreWood": {
-"triangles": 23867,
+"triangles": 23659,
 "sheets": [
 "RooBark",
 "RooFibre",
@@ -364,6 +366,7 @@
 "RooFibre",
 "RooMud",
 "RooStrand",
+"SpoCap",
 "SpoFlesh",
 "SpoGill",
 "SpoGlow"
@@ -914,14 +917,14 @@
 ],
 "middle": [
 -0.1,
-0.2,
+0.3,
 175.0
 ],
-"radius": 424.7,
+"radius": 424.8,
 "big": true
 },
 "ARGRcnEggWardenLodge": {
-"triangles": 37795,
+"triangles": 33621,
 "sheets": [
 "RooFibre",
 "RooStrand",
@@ -929,10 +932,10 @@
 ],
 "middle": [
 -9.7,
--4.6,
+0.0,
 193.4
 ],
-"radius": 500.8,
+"radius": 503.4,
 "big": true
 },
 "ARGRcnEggWardenMats": {
@@ -1467,6 +1470,7 @@
 "ARGRcnHallCaps": {
 "triangles": 27817,
 "sheets": [
+"SpoCap",
 "SpoFlesh",
 "SpoGlow"
 ],
@@ -1481,6 +1485,7 @@
 "ARGRcnHallCapsFar": {
 "triangles": 24866,
 "sheets": [
+"SpoCap",
 "SpoFlesh",
 "SpoGlow"
 ],
@@ -2634,6 +2639,7 @@
 "RooHeart",
 "RooHide",
 "RooStrand",
+"SpoCap",
 "SpoFlesh",
 "SpoGlow"
 ],
