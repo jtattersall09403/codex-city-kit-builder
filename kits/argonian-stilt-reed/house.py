@@ -77,6 +77,7 @@ class House:
     ground: bool = False              # its lowest wall stands in the wet
     tread: object = None              # the wood of its floors within, where feet have kept it paler than the frame
     sky: str = "day"                  # what its windows show from within: a strip of SrDay, day or dusk
+    fine_eaves: bool = False
     coat: float = 1.                  # how thick its thatch is: each course stands so much prouder of the one under it
     drawn: bool = False               # its blinds hang to the sill
     lining: str = None                # what its walls are faced with inside, when that is not what stands outside: "twill"
@@ -487,6 +488,28 @@ def section(kind, reach, pitch):
     return lambda d: d*pitch
 
 
+def fine_eaves(m, start):
+    """Repeat each tuft across a wide lip instead of stretching its straw."""
+    parts = m.parts[REED.mat]
+    low, high = sorted(REED.v("fringe", t) for t in (0.,1.))
+    for j in range(start,len(parts)):
+        P,UV,C,N = parts[j]
+        if len(P)!=2 or UV[...,1].min()<low or UV[...,1].max()>high:
+            continue
+        if abs(UV[0,0,0]-UV[0,1,0])>1e-6:
+            continue
+        width = np.linalg.norm(P[0,0]-P[0,1])
+        if width<.31:
+            continue
+        # Both ends of a bent tuft share their cut. Keep the sheet cell
+        # and split along the two edges that run across the straw.
+        def half(a):
+            p,q,r,s=a[0,0],a[0,1],a[0,2],a[1,2]
+            b,c=(p+q)/2,(r+s)/2
+            return np.array([[p,b,c],[p,c,s],[b,q,r],[b,r,c]])
+        parts[j] = half(P),np.tile(UV,(2,1,1)),half(C),half(N)
+
+
 def roof(m, h, z, inside=False, seed=0):
     """The roof over a plan whose walls end at z. Returns the height of its ridge."""
     p, who, R = np.asarray(h.plan, float), h.who, chance((h.seed, "roof"))
@@ -538,8 +561,11 @@ def roof(m, h, z, inside=False, seed=0):
         cuts, s_ = [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13))
         big = np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 45          # a bigger roof is farther off: broader locks, fewer
         cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.03, across=1) if wide_ else dict(wide=.62, pitch=.45, long=.62, across=1, slack=.22) if big else dict(wide=.36, pitch=.27, slack=.6)), bays=True, **STRAW, root=.34, feet=(.90, .60), coat=.62, col=tint_*soot*(np.array([1.05, .96, .88]) if h.stuff == "wattle" else np.array([1.3, 1.16, 1.04])), seed=s_, tint=tone)
+    first = len(m.parts.get(REED.mat,()))
     peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15*h.coat, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
+    if h.fine_eaves and not inside:
+        fine_eaves(m,first)
     if G:
         gable(m, h, z, base, f0, inside)
     if not inside:

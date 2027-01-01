@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, All seven changed room plans passed. Clay moulds now alternate feet with hands. Skin roof collision follows the poles instead of projecting past them. Next rebuild the show and inspect the new views.
+In hand, The hall trial now has 33818 triangles. takeable.json covers every view and loose.py passes. The previous full build stopped at the guard bed, two cane mats and pearl net. Next check the revised model count and collision then draw the changed squares.
 
 ## For the lead
 

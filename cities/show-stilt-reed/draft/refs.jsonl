@@ -91,31 +91,31 @@
 {"id": "stilt-reed/5e27ddffe6004976", "key": "ARGSrdLakeToStreet", "section": "show-stilt-reed/lake", "pos": [167832.0, 154168.0, 231.0], "turn": -1.570796, "scale": 1.0, "what": "ToStreet"}
 {"id": "stilt-reed/22d931ff55914aac", "key": "ARGSrdLakeSaltHouse", "section": "show-stilt-reed/lake", "pos": [167328.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SaltHouse"}
 {"id": "stilt-reed/799d7a4f69460e02", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167272.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SaltHouse door", "slot": "lake/SaltHouse"}
-{"id": "stilt-reed/a2eadfb163d1449b", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [167328.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/26ab13e0babf8294", "key": "ARGSrdLakeShellSaltHouse", "section": "show-stilt-reed/lake", "pos": [167328.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "ShellSaltHouse"}
 {"id": "stilt-reed/060a346dfc6f945b", "key": "ARGSrdLakeShutterSaltHouse1", "section": "show-stilt-reed/lake", "pos": [167328.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterSaltHouse1"}
 {"id": "stilt-reed/182c0b4a77f445d4", "key": "ARGSrdLakeShutterSaltHouse3", "section": "show-stilt-reed/lake", "pos": [167328.0, 154525.0, 663.6], "turn": -0.0, "scale": 1.0, "what": "ShutterSaltHouse3"}
 {"id": "stilt-reed/9744f06c28b2f75b", "key": "ARGSrdLakeRack", "section": "show-stilt-reed/lake", "pos": [167409.9, 154910.7, 545.3], "turn": -3.141593, "scale": 1.0, "what": "Rack"}
 {"id": "stilt-reed/a189e09e61adfd0b", "key": "ARGSrdLakeInkHouse", "section": "show-stilt-reed/lake", "pos": [167664.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "InkHouse"}
 {"id": "stilt-reed/08a750c3f9c33357", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167720.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "InkHouse door", "slot": "lake/InkHouse"}
-{"id": "stilt-reed/1a8f13123365b651", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [167664.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/8adb8575a6a48471", "key": "ARGSrdLakeShellInkHouse", "section": "show-stilt-reed/lake", "pos": [167664.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "ShellInkHouse"}
 {"id": "stilt-reed/4e1f7ec5c11e53ef", "key": "ARGSrdLakeShutterInkHouse1", "section": "show-stilt-reed/lake", "pos": [167664.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterInkHouse1"}
 {"id": "stilt-reed/9d5f09dffca90de1", "key": "ARGSrdLakeShutterInkHouse3", "section": "show-stilt-reed/lake", "pos": [167599.6, 154525.0, 658.7], "turn": -0.0, "scale": 1.0, "what": "ShutterInkHouse3"}
 {"id": "stilt-reed/ba9f01d4cd9107e5", "key": "ARGSrdLakeShutterInkHouse4", "section": "show-stilt-reed/lake", "pos": [167728.4, 154525.0, 658.7], "turn": -0.0, "scale": 1.0, "what": "ShutterInkHouse4"}
 {"id": "stilt-reed/08f9552b5141c8bc", "key": "ARGSrdLakeAwning", "section": "show-stilt-reed/lake", "pos": [167664.0, 154467.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Awning"}
 {"id": "stilt-reed/d6b205d153a0fb28", "key": "ARGSrdLakeSailHouse", "section": "show-stilt-reed/lake", "pos": [168000.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SailHouse"}
 {"id": "stilt-reed/4014232587a46c4e", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167944.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SailHouse door", "slot": "lake/SailHouse"}
-{"id": "stilt-reed/bc5113a098d08a7a", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [168000.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/7b3b4693e0982400", "key": "ARGSrdLakeShellSailHouse", "section": "show-stilt-reed/lake", "pos": [168000.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "ShellSailHouse"}
 {"id": "stilt-reed/c79e35e99c555a81", "key": "ARGSrdLakeShutterSailHouse1", "section": "show-stilt-reed/lake", "pos": [168000.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterSailHouse1"}
 {"id": "stilt-reed/d8e09948fdcd77f8", "key": "ARGSrdLakeShutterSailHouse3", "section": "show-stilt-reed/lake", "pos": [167981.8, 154525.0, 663.6], "turn": -0.0, "scale": 1.0, "what": "ShutterSailHouse3"}
 {"id": "stilt-reed/422bcec9f0fa1295", "key": "ARGSrdLakeReedHouse", "section": "show-stilt-reed/lake", "pos": [168336.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "ReedHouse"}
 {"id": "stilt-reed/0d08ca0f56073aef", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [168392.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "ReedHouse door", "slot": "lake/ReedHouse"}
-{"id": "stilt-reed/276408ed7e595d02", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [168336.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/2e73ddc05d070197", "key": "ARGSrdLakeShellReedHouse", "section": "show-stilt-reed/lake", "pos": [168336.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "ShellReedHouse"}
 {"id": "stilt-reed/735d16357a6c9c11", "key": "ARGSrdLakeShutterReedHouse1", "section": "show-stilt-reed/lake", "pos": [168336.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterReedHouse1"}
 {"id": "stilt-reed/47e4853a3d42dac2", "key": "ARGSrdLakeShutterReedHouse3", "section": "show-stilt-reed/lake", "pos": [168355.6, 154525.0, 663.6], "turn": -0.0, "scale": 1.0, "what": "ShutterReedHouse3"}
 {"id": "stilt-reed/3bcfd3fdbc922894", "key": "ARGSrdLakeAwning", "section": "show-stilt-reed/lake", "pos": [168336.0, 154467.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Awning"}
 {"id": "stilt-reed/24c575de56e48842", "key": "ARGSrdLakePearlHouse", "section": "show-stilt-reed/lake", "pos": [168672.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "PearlHouse"}
 {"id": "stilt-reed/e3d10e516fdd7b81", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [168616.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "PearlHouse door", "slot": "lake/PearlHouse"}
-{"id": "stilt-reed/0d8e8de4e6c1cef8", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [168672.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/3ffed51130c74a7c", "key": "ARGSrdLakeShellPearlHouse", "section": "show-stilt-reed/lake", "pos": [168672.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "ShellPearlHouse"}
 {"id": "stilt-reed/0ecd320800bc455b", "key": "ARGSrdLakeShutterPearlHouse1", "section": "show-stilt-reed/lake", "pos": [168672.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterPearlHouse1"}
 {"id": "stilt-reed/e176a7958eae71a2", "key": "ARGSrdLakeShutterPearlHouse3", "section": "show-stilt-reed/lake", "pos": [168607.6, 154525.0, 658.7], "turn": -0.0, "scale": 1.0, "what": "ShutterPearlHouse3"}
 {"id": "stilt-reed/1790936c2ace5be6", "key": "ARGSrdLakeShutterPearlHouse4", "section": "show-stilt-reed/lake", "pos": [168736.4, 154525.0, 658.7], "turn": -0.0, "scale": 1.0, "what": "ShutterPearlHouse4"}
