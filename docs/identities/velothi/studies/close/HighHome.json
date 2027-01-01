@@ -2,20 +2,20 @@
  "leave": "Keep the driver's chests in the wall and the old urn openings, leave a clear line from the door. The meal includes porridge, a dagger and a spoon. The pen, ink and pay slip belong on the high kitchen shelf. The cup, spoon, food, chairs, chest, rug and table are measured held stand-ins. Judge placement and fullness, leave their proxy geometry, grain and cloth out.",
  "study_sha": "a1540a39a2f28653c22663e4b17600c25e0b7fb356cb28ff36260307b81c45f5",
  "renders": [
-  "flutehigh-doors-1.jpg",
-  "flutehigh-doors-2.jpg",
-  "flutehigh-doors-3.jpg",
-  "flutehigh-doors-4.jpg"
+  "yard227high-doors-1.jpg",
+  "yard227high-doors-2.jpg",
+  "yard227high-doors-3.jpg",
+  "yard227high-doors-4.jpg"
  ],
  "renders_sha": [
-  "181b58129ab525372543f2cfe26889c919f9e5c3c9a761874a0070a21eec12f3",
-  "bac6e93b081afa7ed86a77b954620013130b771cf8308173a0670976092e51cb",
-  "866dafd1807057335a893b59dff3eaef3739188dbedcd9ea5ced9ef6a8674e29",
-  "3dfd61319604bafa0286b9321cea16cf8f243b6d08b3957e5c06c558b80ea712"
+  "693375f7a4c2f0cd9c2073e79d179f085502d46acf605cf6f21f747ea5714736",
+  "1246517b3fec0a30f7ba8a53f4c6010e28acd2ff07bfe96cfdc56c0993160a76",
+  "dde09daa24dbd8d316c6e566952d88290ef66f38cf6bdd3280309c2a06587d1d",
+  "829d7be342b245ea4431d908bf610b01ce92fe49520889b0d9cf8e7520c745d5"
  ],
  "whole": {
-  "score": 96,
-  "says": "The stair has fully profiled nosings and a long studded trim. Carved arch heads and stocked shelves carry the detail across the room. The meal clusters more heavily around repeated drinking vessels and the bright stair posts have less surface wear."
+  "score": 97,
+  "says": "The room matches the study for depth and fullness. The projecting fans, inset shelves, plated stair and worked lantern carry detail across the room. Wear is less convincing along the lower stair and across the floor."
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     4
    ],
    "render": 4,
-   "there": "Rounded step ends with metal pins, moulded stringer and turned posts.",
-   "says": "More modelling at the tread ends compensates for smoother posts.",
-   "score": 98
+   "there": "Buttoned tread ends, turned uprights and ridges along the side string.",
+   "says": "The extra layers of metalwork and the stepped nosings carry more relief than the study.",
+   "score": 100
   },
   {
    "square": "A2",
@@ -42,8 +42,8 @@
     3.33
    ],
    "render": 2,
-   "there": "Grained beams, jointed cornice with recessed channels, rough courses and flared fan.",
-   "says": "Equally rich stepped profiles and grain, slightly less fine scoring at the crown.",
+   "there": "Grained beam over segmented moulding and irregular joints above the door fan.",
+   "says": "The stone edges and the cuts between sections of cornice read equally well.",
    "score": 99
   },
   {
@@ -56,9 +56,9 @@
     3.33
    ],
    "render": 2,
-   "there": "Hanging links, capped lantern, eye-shaped tracery and tapering pendant.",
-   "says": "Comparable pierced detail, with slightly less internal variation in the panes.",
-   "score": 96
+   "there": "Linked chain, stepped cap, openwork eye and tapered pendant in a cage.",
+   "says": "Our eye and layered finial balance the study’s more intricate pane texture.",
+   "score": 98
   },
   {
    "square": "A4",
@@ -70,9 +70,9 @@
     4.9
    ],
    "render": 3,
-   "there": "Porous irregular blocks and twin bands of incised curls on the window rim.",
-   "says": "The deep chipped joints and engraved rim nearly match the fine surface variation.",
-   "score": 98
+   "there": "Pitted blocks and parallel ranks of incised curls on a jointed window frame.",
+   "says": "Comparable variation across stone faces and fine cuts in the rim.",
+   "score": 99
   },
   {
    "square": "B1",
@@ -84,9 +84,9 @@
     8
    ],
    "render": 4,
-   "there": "Worn timber rail in patinated bands, turned supports and pinned step ends.",
-   "says": "Added joinery and patina offset much of the smoothness on the uprights.",
-   "score": 96
+   "there": "Strapped timber handrail, green deposits at the joint, capped steps and studded string.",
+   "says": "More developed connections and tread profiles offset the smooth posts.",
+   "score": 97
   },
   {
    "square": "B2",
@@ -98,9 +98,9 @@
     7.45
    ],
    "render": 2,
-   "there": "Laced relief with alternating emblems, a radial studded grille, boss and ring.",
-   "says": "The fine carved motifs and layered grille carry as much detail, with slightly less varied plank wear.",
-   "score": 98
+   "there": "Deep arched reveal with leaf braid, riveted straps, central boss and pull.",
+   "says": "Comparable carving and greater depth in the opening. The study has finer grain behind the spokes.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     7.25
    ],
    "render": 2,
-   "there": "Deep niche with braided relief and projecting fan over chair and crowded place setting.",
-   "says": "Comparable carving depth and detail. Writing implements belong on the shelf per the brief.",
-   "score": 97
+   "there": "Fluted pier, relief fan and interwoven ribs around a recess behind the meal.",
+   "says": "Ours has a more projecting crown and equally dense setting around the niche.",
+   "score": 99
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     8.9
    ],
    "render": 3,
-   "there": "Two projecting ring mounts with collars and oxide patches beside a carved reveal.",
-   "says": "The gap between the rings leaves the group thinner than the four fittings in the study. The left ring overlaps the niche trim.",
-   "score": 90
+   "there": "Two rings with raised collars and patches of verdigris beside a deeply cut scroll border.",
+   "says": "The detailed mounts and chased frame match the study in finish and relief.",
+   "score": 97
   },
   {
    "square": "C1",
@@ -140,9 +140,9 @@
     9.7
    ],
    "render": 2,
-   "there": "Lower rail, cross tie and large studs beside the relief fan.",
-   "says": "The long glossy rail has fewer scratches and worn edges. A small tab protrudes at the end of the tie.",
-   "score": 93
+   "there": "Smooth bronze lower moulding with a raised collar and bosses beside the niche fan.",
+   "says": "The long lower moulding lacks the fine scratches and uneven edge wear visible along the study’s rail.",
+   "score": 92
   },
   {
    "square": "C2",
@@ -154,9 +154,9 @@
     10
    ],
    "render": 2,
-   "there": "Small chest tucked beside the niche clear of the door, scratched paving and rug corner.",
-   "says": "Placement is equally full. Paving has broad wear but slightly softer chips around the joints.",
-   "score": 95
+   "there": "Staggered flags with scored faces and broad seams by the chest.",
+   "says": "The study has sharper chips along individual slab edges. The same soft pitting spreads over several of our flags.",
+   "score": 92
   },
   {
    "square": "C3",
@@ -168,9 +168,9 @@
     10
    ],
    "render": 1,
-   "there": "Five drinking vessels grouped to one side, bread, bowl and two similar implements across the near edge.",
-   "says": "Repeated tall vessels crowd one half while the near side lacks the smaller scattered items that vary the density in the study. Judged placement and fullness only.",
-   "score": 89
+   "there": "Meal and implements set between chairs on a round table over the rug.",
+   "says": "Only held stand-ins dominate this square. Their placement contributes to the whole.",
+   "score": null
   },
   {
    "square": "C4",
@@ -182,10 +182,10 @@
     10
    ],
    "render": 2,
-   "there": "Pulled-out slatted chair by the window at the edge of the rug.",
-   "says": "Equally full and naturally offset from the table. Judged placement only.",
-   "score": 100
+   "there": "Slatted dining chair beside the window sill.",
+   "says": "The chair is a held stand-in. Its grain and construction are excluded.",
+   "score": null
   }
  ],
- "whole_sha": "31a6917afa315e8130ac25a711269aea66ac75b2022b94fed233e514a7ba6dee"
+ "whole_sha": "f6abc9a2eb3b9367373557bf5182e30cb2d00e375abcb6b3c3c382fd1d91f2bc"
 }

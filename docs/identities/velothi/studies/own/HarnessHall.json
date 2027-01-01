@@ -1,452 +1,480 @@
 {
  "renders": [
-  "HarnessHall-flute65-1.jpg",
-  "HarnessHall-flute65-3.jpg",
-  "HarnessHall-flute65-4.jpg",
-  "HarnessHall-flute65-5.jpg",
-  "HarnessHall-flute65-6.jpg"
+  "yard228high-doors-1.jpg",
+  "yard228high-doors-2.jpg",
+  "yard228high-doors-3.jpg",
+  "yard228high-doors-4.jpg",
+  "yard228high-doors-5.jpg"
  ],
  "renders_sha": [
-  "d3b03cd85b0afdc1164b37a97bde095e52c28d49da09c18d89f76ecd4a5c5941",
-  "90d159dbe2580ca2ae66dc36c4f7a7f2ce8877dbd20ee5bcadb024d1d53e1469",
-  "b14cb49c0efafe7c33ec2802fde0554aee11d620f68bf5ce57a2ee43fcd9cbf2",
-  "1ada61ee73f01870258d0ffc34506cb880352b68b29c53f24a16966a7984aec6",
-  "f0693370ba27b17cc10194da5e89bf5c383593be58a7557cc0ca7694b2cd0370"
+  "1a31e0372dfd53585de501ba050637785b32724b5661c6e333bfb72ae375f2d3",
+  "24961ab4cab597c5b23ca030e2e64656ca6597e5708185b6de21d91159466e4c",
+  "44abe2f86d0a30b0036e662ea93b09c05f5c0618c20b47e585fd6bd760ee07e4",
+  "c6f0355522a0480897678a4b3d3b247f3aacdd986b4312c3591e38937459f11e",
+  "e2b56b5beb2dd87759a317ace9360d29f7f35ab5bd6b2367e359b0b8920192aa"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Deep folds roll around the shell beneath studded bands. Layered vault ribs, lamp cages and the carved entrance hold detail into the distance. The pier chips have less broken stone inside them than in the study."
+  },
+  {
+   "render": 2,
+   "score": 95,
+   "says": "Deep shelved recesses, moulded ribs, carved bands and stepped lid sustain the detail. The broad stone edges have less wear than in the study."
+  },
+  {
+   "render": 3,
+   "score": 99,
+   "says": "The pierced lantern, chain links, layered crescent and web relief give the doorway depth down to its small fittings."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "Buckled loops sit on capped hooks with separate mounts against grained planks. Wear on the pier and bronze is shallower than in the study."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "Riveted rims, stirrups, curved hooks and the broken margin of silt carry detail from overhead to the floor. The silt has fewer scuffs."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Suspension straps and rib shadow on vault",
+   "shows": "Vault stones, rib moulding and sloping suspension band",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Overhead rail, sling stays and red light",
+   "shows": "Long ceiling track with mounts, straps and lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Vault ribs, lantern and wall cornice",
+   "shows": "Lamp cage and cracked pier meeting the dressed arch",
    "wrong": [],
-   "small": []
+   "small": [
+    "Thin bright lip on a chip in the pier."
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Pier and lip of recessed arch",
+   "shows": "Near wall blocks beside a moulded doorway",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Bronze framed sling with rippled end panel",
+   "shows": "Studded metal end rim enclosing deeply rippled hide",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Two hanging slings, stirrups, overhead light and distant doorway",
-   "wrong": [
-    "A square-ended bar pokes out through the near sling fabric below the suspension strap. It has no visible attachment or edging around the hole."
-   ],
-   "small": [
-    "Lower right of the left red lantern burns out to a solid white triangle."
-   ]
+   "shows": "Two hanging slings with stirrups and lit crescent over far opening",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Rack, sacks and barrels lining passage",
+   "shows": "Plank rack with finials and looped tack, cracked column and distant stores",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Dark recess and grooved arch",
+   "shows": "Dark opening framed in stepped stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Sling belly and shadow on stone",
+   "shows": "Suspended belly and stirrup shadow on paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Stirrups over worn sandy path",
+   "shows": "Sandy track with chips, scuffs and flagstone margin",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Loaded rack shelf beside crate and sacks",
+   "shows": "Sacks and crate beside rack foot shelf, rolls and hooks",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Stone pier foot and arch surround",
+   "shows": "Shadowed pier and inner doorway jamb",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Sling stays silhouetted on vault",
+   "shows": "Grooved arch under punched wall band",
    "wrong": [],
-   "small": []
+   "small": [
+    "A few sharp turns along the arch crown."
+   ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Chain and lantern by crescent and carved leaf",
+   "shows": "Rib and small arch with a striped face beyond",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Right horn against vault trim",
+   "shows": "Frieze and brick courses above a broad arched niche",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Stone vault and side cornice",
+   "shows": "Wall joint, rib and right arch top",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Sling rail across wall niche",
+   "shows": "Candles and bowls on a shelf over a pot",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Stepped ledge, bracket and web ornament",
+   "shows": "Bowl and upright object on stepped stone lid",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Right corbel above webbed doorway",
+   "shows": "Stones and small tools on lid beside shelf",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Corner pier and wall blocks",
+   "shows": "Recess with dark block backing",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Folded sling under metal band and two knobs",
+   "shows": "Pallet on mat beside stone base",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Left webbed jamb and passage",
+   "shows": "Tall scrolls on central monument and foot slab",
    "wrong": [],
-   "small": []
+   "small": [
+    "Scrolls read noticeably taller and narrower here than on the wall band."
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Right webbed jamb with counter beyond",
+   "shows": "Carved panel over ledge by low box",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Side niche beside cabinet edge",
+   "shows": "Stool edge and recess sill",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Stone rib and top of blind arch",
+   "shows": "Suspension straps under vaulted brick",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Rack corner and chipped pillar",
+   "shows": "Chained lantern beside crescent and fan relief",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Nailed planks and cap rail under blockwork",
+   "shows": "Right horn rising toward vault rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Pointed metal finial beside cracked stone",
+   "shows": "Stone vault meets horizontal moulding",
    "wrong": [],
-   "small": [
-    "Thin doubled black outlines follow the chipped edge of the pier."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Recess behind chest lid",
+   "shows": "Suspension band crosses niche and moulded pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Hanging straps on upturned hooks",
+   "shows": "Stepped cornice and bracket over web motif",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Peg rail with three pale straps",
+   "shows": "Other bracket and doorway crown",
    "wrong": [],
-   "small": [
-    "A short black line cuts across several straps at different heights."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Metal end bracket against pier",
+   "shows": "Wall rib and top of side recess",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Chest, sack and crate on floor",
+   "shows": "Metal rim and rivet around folded sling",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Lower pegs and hat on shelf",
+   "shows": "Web bosses down left jamb by bed",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Buckled loops above empty hooks",
+   "shows": "Right jamb and rug leading to tomb",
    "wrong": [],
-   "small": []
+   "small": [
+    "Stone joints split a few of the small web motifs."
+   ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Rack upright beside pier base",
+   "shows": "Corner rib and edge of stored box",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Shadow across folded fabric below metal edge",
+   "shows": "Recess trim below long moulding",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Fabric gathered below greenish rim",
+   "shows": "Pier beside rack finial",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Light along ridge in dark cloth",
+   "shows": "Studded plank backing and top rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Close view of coarse brown fibres",
+   "shows": "Pointed cap by chipped stone column",
    "wrong": [],
    "small": [
-    "The camera is so close to the lining that the right half of the shot loses texture definition."
+    "A thin sharp lip projects from the crack in the pier."
    ]
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Diagonal folds near curved end",
+   "shows": "Dark arched bay above box",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Vertical folds in lining",
+   "shows": "Left hook carrying loop beside stone pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Deep shadow and narrow bright fold",
+   "shows": "Loaded and spare hooks with studded straps",
    "wrong": [],
-   "small": []
+   "small": [
+    "A dark cross seam interrupts the grain of the longer loop."
+   ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Grain in lit fabric ridge",
+   "shows": "Bronze brace by chipped pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Wooden seat against lining",
+   "shows": "Chest and sack beside crate",
    "wrong": [],
-   "small": [
-    "The seat edge meets the fabric without a visible seam or support from this angle."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "End of plank at fabric wall",
+   "shows": "Hat on ledge under empty hooks",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Brown folds below seat height",
+   "shows": "Buckle bars, curled straps and rolls",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Blurred weave and shadow",
+   "shows": "Rack side and stone joint",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "Row of vault ribs and wall mouldings",
+   "shows": "Green patina on rims and hanging bands",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Top board and bronze finial",
+   "shows": "Lamps and crescent beyond sling ends",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Broken ridge on pier beside arch",
+   "shows": "Two arch recesses and stone piers",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Shadowed inner curve of niche",
+   "shows": "Rail and pointed fitting by column",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "Two racks with chests between",
+   "shows": "Stirrup hanging beside folded shell",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "Side view of straps on hooks",
+   "shows": "Dusty aisle with box and casks beyond",
    "wrong": [],
-   "small": [
-    "The same transverse dark marks are visible on the pale loops from the side."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Pier, masonry and arch trim",
+   "shows": "Sacks in front of long chest",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "Dark brick backing of recess",
+   "shows": "Straps over raised hooks",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "Crate and sack facing chest beside rack foot",
+   "shows": "Stirrup and small fragments on sand",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Hat and pair of mitts on shelf below pegs",
+   "shows": "Sand feathering over paving stones",
    "wrong": [],
-   "small": []
+   "small": [
+    "A short section of the sand edge is very straight."
+   ]
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Low arch trim beside pier base",
+   "shows": "Light scrap beside packing crate and rack foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Pitted stone and horizontal joint",
+   "shows": "Hat under empty row of bronze hooks",
    "wrong": [],
    "small": []
   }
- ]
+ ],
+ "enough": "The length of the hall and crypt entrance, bronze harness, shell rims, racks and packing end cover the distinct work from floor to vault."
 }

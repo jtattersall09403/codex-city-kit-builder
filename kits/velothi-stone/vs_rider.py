@@ -267,7 +267,7 @@ def cradle():
     b = np.exp(-((abs(t)-.30)/.049)**2)
     radius = .202-.032*b+.003*np.cos(17*a+26*t)+.007*np.sin(5*a+13*t)+.009*np.sin(27*t)
     radius += .014*np.sin(9*a+4*t)*np.clip((abs(t)-.36)*6,0,1)
-    t += np.sign(t)*.019*np.cos(7*a+2*t)*np.clip((abs(t)-.41)*8,0,1)
+    # Roll ends seat in the same plane as the coiled selvedge.
     x,z = 1.36,.78
     p = np.stack((x+radius*np.cos(a),t,z+radius*np.sin(a)),2)
     uv = np.stack((.125+.084*t,DYES.v("hide",.28+.064*a)),2)
@@ -414,13 +414,14 @@ def pennon(w=.76,h=6.8,seed=1):
     warp = np.linspace(0,1,45)
     ends = np.interp(warp,[0,.07,.12,.2,.25,.29,.35,.39,.47,.56,.6,.68,.78,.86,.92,1],
                      [.46,.72,.61,.85,.74,.54,.71,.59,.96,.87,.98,.66,.49,.73,.55,.39])
-    ends += rng.uniform(-.044,.035,len(warp))
+    ends += rng.uniform(-.018,.019,len(warp))
+    ends = np.convolve(np.pad(ends,1,mode="edge"),[.23,.54,.23],"valid")
     # Two splits begin below the woven band. Keep matching vertices on
     # either side of a split until it reaches the wind.
     for j,(lo,hi) in enumerate([(0,13),(13,30),(30,44)]):
         u = warp[None,lo:hi+1]
         t = np.linspace(0,1,56)[:,None]**1.23
-        v = t+np.clip((t-.32)/.68,0,1)*(ends[None,lo:hi+1]-1)
+        v = t+np.clip((t-.21)/.79,0,1)*(ends[None,lo:hi+1]-1)
         fold = np.sin(32*u+2.7*v+phase)+.42*np.cos(53*u-6*v)
         billow = np.sin(v*7.1+phase)
         # The warp fans out from three ties. Small creases travel
@@ -449,12 +450,12 @@ def pennon(w=.76,h=6.8,seed=1):
         d = -xyz[:,:,2].mean(1)/h
         s = (st[:,:,0].mean(1)-.005)/.239
         mid = (lo+hi)/88
-        for i in range(13):
+        for i in range(6):
             side = (-1)**i
             cx = mid+side*rng.uniform(.087,.163)
             cy = rng.uniform(.10,.67)
             notch = s-cx+.027*np.sin(43*d+phase+i)
-            cut = (notch/rng.uniform(.038,.081))**2+((d-cy)/rng.uniform(.022,.072))**2
+            cut = (notch/rng.uniform(.024,.054))**2+((d-cy)/rng.uniform(.056,.128))**2
             keep &= (cut>rng.uniform(.69,1.33,len(d)))|(abs(s-mid)<.029)
         # Discard any isolated scrap cut free between two holes. Adjacent
         # triangles must share an edge, not just a corner, to carry tension.

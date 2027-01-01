@@ -1,14 +1,14 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 13:48 UTC
+## Current sitting, 01 January 2027 at 14:15 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1045 files of the earlier ff963e6c snapshot at export 83c3ba12. Main is merged through d9612358. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1045 files of the earlier 69056f9d snapshot at export 942185da. Main is merged through d9612358. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
 | high-doors | 95 | 95.25 | 12 | equal | Passed the study comparison. |
-| HighHome | 96 | 95.75 | 12 | equal | Passed the study comparison. |
-| HarnessHall | 95 | 95.42 | 12 | equal | Passed the study comparison. |
+| HighHome | 97 | 96.90 | 10 | equal | Passed the study comparison. |
+| HarnessHall | 96 | 95.67 | 12 | equal | Passed the study comparison. |
 | sea-tombs | 95 | 96.82 | 11 | equal | Passed the study comparison. |
 | FirstTomb | 95 | 95.25 | 12 | equal | Passed the study comparison. |
 | SecondTomb | 95 | 95.75 | 12 | equal | Passed the study comparison. |
@@ -26,27 +26,20 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 ### Player layout check
 
-- high-doors: shut off at (-7.2, -0.3, 1.4): 7.8 m2 of floor about (-6.2, 4.0, 1.5) cannot be reached: ARGVsStorey80AAAAFr1 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
-- high-doors: in the door at (-7.3, 4.0, 9.4): the way in by velothi/high-home is not clear: ARGVsStorey72WDAAr1 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
-- high-doors: in the door at (7.5, 11.0, 9.4): the way in by velothi/harness-hall is not clear: ARGVsStorey88WAADr leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
-- sea-tombs: door cut off at (260.0, -0.9, 9.6): who comes through velothi/roof-0 gets no farther than 29.0 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
-- sea-tombs: door cut off at (260.0, 16.6, 17.6): who comes through velothi/roof-1 gets no farther than 29.0 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
-- sea-tombs: in the door at (260.0, -7.1, 1.6): the way in by velothi/sea-0 is not clear: ARGVsSalt0Storey80DASPr10 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
+- sea-tombs: door cut off at (260.0, -0.9, 9.6): who comes through velothi/roof-0 gets no farther than 29.3 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
+- sea-tombs: door cut off at (260.0, 16.6, 17.6): who comes through velothi/roof-1 gets no farther than 29.3 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
 - AshWalk: shut off at (1.6, 22.2, -0.0): 4.9 m2 of floor about (3.1, 22.3, -0.0) cannot be reached: ARGVsStreetTomb8 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
 - AshWalk: floats at (-5.3, 11.1, 1.4): 2 parts of ARGVsBankShade touch nothing, the largest 1.01 m long and 0.08 m from anything. Cure: hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall
 - BarredHall: no way at (0.0, 4.5, -2.4): 3.3 m2 of floor at (0.0, 4.5, -2.4) are seen and no way leads to them. Cure: give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor
 - CuringHouse: shut off at (-3.5, 1.0, -0.0): 6.8 m2 of floor about (1.2, 0.8, 0.9) cannot be reached: tied sack (lime) leaves a way 0.5 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
 - FirstTomb: door cut off at (2.2, -1.5, 4.0): who comes through velothi/roof-0/in gets no farther than 21.4 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
 - FirstTomb: shut off at (2.2, 1.7, 4.0): 20.4 m2 of floor about (-0.2, -0.6, 4.0) cannot be reached: ARGVsRockLoft leaves a way 0.1 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
-- HarnessHall: no way at (-1.6, -9.3, 2.0): 4.6 m2 of floor at (-1.5, -9.3, 2.0) are seen and no way leads to them. Cure: give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor
-- HarnessHall: no way at (-0.5, -21.1, 1.9): 4.4 m2 of floor at (-0.5, -21.1, 1.9) are seen and no way leads to them. Cure: give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor
-- HarnessHall: no way at (-1.5, -15.1, 2.4): 3.1 m2 of floor at (-1.5, -15.1, 2.4) are seen and no way leads to them. Cure: give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor
 - SecondTomb: door cut off at (2.4, -1.6, 4.0): who comes through velothi/roof-1/in gets no farther than 25.8 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
 - SecondTomb: shut off at (3.1, 1.8, 4.0): 23.9 m2 of floor about (-0.2, -0.7, 4.0) cannot be reached: ARGVsPilotLoft leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
 
 ### Blind inspection findings by space
 
-AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0, FirstTomb 18, Founders 11, HarnessHall 1, HighHome 1, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 6, netch-farm 33, sea-tombs 17, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
+AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0, FirstTomb 18, Founders 11, HarnessHall 0, HighHome 0, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 8 (new pictures), netch-farm 33, sea-tombs 17, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
 
 ### Continue here
 
@@ -132,13 +125,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 13:48 UTC
+## Checkpoint on 01 January 2027 at 14:15 UTC
 
-Silk Courts now reaches 95 whole and 95.82 detail. The pit reaches 96 and 95.08. Both also clear all sixteen per-view scores and have no wrong squares. The large tear now carries its own thick rim. A leaf on a broken rib appeared to hang clear of its branch, so the twigs turn away from the stone and a stalk reaches into each leaf. In the pit the wheel and drum have separate rims and pin heads and the hoops carry two courses of rivets. The new body check found 17 lines in other spaces. The next High Doors trial cleared the outside by letting the wall solids follow the door reveals and reducing the spread of the landing foot. There the remaining three reports coincide with the inaccessible tops of the three suspended riding shells. Check those against the room brief. Finish the remaining four scenes in turn with the new view levels, player check and comparisons.
+High Doors. Recut the tower collision at both D jambs and shortened the landing heel and adjacent tower claw to leave a clear way. These changes also clear the sea entrance. The three reported high islands in Harness Hall are the actual suspended passenger hollows, not floors. Recorded only these in layout.json. Tucked the seat ends and brackets inside the shells, closed the hide roll ends against the spiral and adjusted the tears in the pennons. The owned chairs have high backs between local y -0.312 and -0.204 and face the table at their placed angles, so kept their poses. Moved the packers' camera into the aisle after finding the lens in a shell. Repeated both readings with all five images when a single replacement cleared its siblings. High Home passed at 97 whole and 96.9 detail, Harness Hall 96 and 95.7. High Doors outside is open. Its doorway and torn silk views show triangular tears, the saddle needs layered tooling and the wheel banks need variation. A separate trial of tighter weft, raised stitching and enlarged clods still falls short on cloth, mud and hanging growth. It is not the source or verdict in this checkpoint.
 
-17 of 17 last study readings reached 95 on both measures. All 126 tests passed. The point walks returned zero faults with the nonfinite subtraction warning in walked.py. The new player layout check reports 17 findings. The latest blind inspections cover 17 of 17 spaces. 16 of 16 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
+17 of 17 last study readings reached 95 on both measures. All 126 tests passed. The point walks returned zero faults with the nonfinite subtraction warning in walked.py. The new player layout check reports 10 findings. The latest blind inspections cover 17 of 17 spaces. 30 of 33 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
 
-There are 870 models, 137 far models and 38 textures. The heaviest block contains 400,982 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,982 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 870 models, 137 far models and 38 textures. The heaviest block contains 400,960 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,960 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

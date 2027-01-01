@@ -26,7 +26,7 @@ def towers():
 
     q = high("A", 9.6, ["AAAA", "AAAA", "WAAD", "SWSW", "AAAA", "WWWW"], "dome", 3.2, 1.57)
     s.many(*q, 12., 11., 0., Z0)
-    q = high("B", 8.0, ["AAAA", "SASA", "WDAA", "AWAW", "SASA"], "shells", seed=1, over=4.1, hook=.72)
+    q = high("B", 8.0, ["AAAA", "SASA", "WDAA", "AWAW", "SASA"], "shells", seed=1, flare=.75, over=4.1, hook=.72)
     s.many(*q, -11., 4., 0., Z0)
     q = high("C", 8.0, ["AAAA", "SSAA"], "fallen", gap="w", over=2.2, hook=.3, seed=2, claws=(0, 1, 3))
     s.many(*q, 11., -3.2, 0., Z0)
@@ -95,10 +95,10 @@ def street():
     s.put("TreadWash",lambda:R.tread_wash(377),0,0,0,Z0+.06)
     s.put("Ruts", R.ruts, 0., 0., 0., Z0+.06)
     # the block where riders got down, and the long stair up to it
-    s.put("GreatBlock", R.landing, 0, 3, 0, Z0)
+    s.put("GreatBlock", lambda:R.landing(.41), 0, 3, 0, Z0)
     s.put("GreatStair", R.stair, 0, 3-1.6-8.1, 0, Z0)
     for i, (tier,x) in enumerate([(0,-3.7),(1,4.6),(2,2.7),(3,-3.85),(5,2.35),(6,-2.33)]):
-        y = 3.-5.6+.5*tier
+        y = 3.-4.88+.41*tier
         s.put(f"StepGrowth{i}", lambda i=i: G.fringe(1.28, .52+.09*i, seed=73+i), x, y-.055, 0, Z0+.75*(tier+1))
     # planks the hired men laid
     top = Z0+6.75

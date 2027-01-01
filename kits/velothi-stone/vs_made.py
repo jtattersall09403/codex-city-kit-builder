@@ -479,11 +479,12 @@ def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
                 stirrup = [b+[u, 0, z] for u,z in [(0,0),(-.125,-.134),(-.125,-.24),(.125,-.24),(.125,-.134),(0,0)]]
                 craft.bent(m, stirrup, .034, .052, BRZ, "strap", up=(0,1,0), arris=.004)
                 craft.member(m, stirrup[2], stirrup[3], .105, .04, BRZ, "plate", arris=.005)
-            p = I[i,2]
-            craft.member(m, p, I[i,-3], .34, .055, DARK, "board0", arris=.008)
+            p = I[i,2].copy()
+            p[1]*=.86
+            craft.member(m,p,p*[1,-1,1],.31,.054,DARK,"board0",arris=.008)
             for side in (-1, 1):
                 a = (p[0],side*abs(p[1])*.89,p[2]-.053)
-                craft.member(m, a, (p[0], side*abs(p[1])*1.04, a[2]), .24, .06, BRZ, "strap", arris=0.)
+                craft.member(m, a, (p[0], side*abs(p[1])*1.14, a[2]), .22, .06, BRZ, "strap", arris=.008)
     if seats and L<2.2:
         # The short pack saddle has doubled girths; the heavier passenger
         # shells keep their single webbing and exposed rivets.

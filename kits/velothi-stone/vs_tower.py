@@ -127,7 +127,26 @@ def storey(w, sides="AAAA", band="rib", foot=False, seed=0):
         t, o = TALLS[band], .13
         parts.ringstrip(m, square(w-STEP), H-t, H, o, TRIM, strip(band), col=1.08, back=.06)
     a, b = w/2, (w-STEP)/2
-    m.hull([(x*q, y*q, z) for q, z in ((a, -.6 if foot else 0.), (b, H)) for x in (-1, 1) for y in (-1, 1)])
+    if "D" not in sides:
+        m.hull([(x*q, y*q, z) for q, z in ((a, -.6 if foot else 0.), (b, H)) for x in (-1, 1) for y in (-1, 1)])
+    else:
+        # Leave the reveal clear all the way to the bronze leaf. Each
+        # return closes against the inset core, including the corner mitres.
+        j=DOOR[0]/2
+        z0=-.6 if foot else 0.
+        for i,kind in enumerate(sides):
+            face=F[i]
+            t=unit(face.br-face.bl)
+            out=np.cross(t,Z_)
+            for a0,a1,deep in ((-1,1,0.),) if kind!="D" else ((-1,0,0.),(0,1,0.),(0,0,.42)):
+                points=[]
+                for z,q in ((z0,a),(H,b)):
+                    for y in (q-.56,q-deep):
+                        for x in (a0*y if a0 else (-j if not a1 else j),
+                                  a1*y if a1 else (j if not a0 else -j)):
+                            points.append(x*t+y*out+z*Z_)
+                m.hull(points)
+        m.hull([(x*(q-.56),y*(q-.56),z) for q,z in ((a,z0),(b,H)) for x in (-1,1) for y in (-1,1)])
     return m
 
 
