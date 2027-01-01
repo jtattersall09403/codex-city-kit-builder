@@ -69,3 +69,4 @@ The first landing probe joined the four treads to the deck but counted the trap 
 Stair probes now find both landings. Added a three-size top tread regression. The quick writer previously hashed only collision counts, so moving a wall could be missed. Hash the coordinates too. A moved solid now changes its key.
 Quay pinch and both stair probes clear on the new shapes. Regenerate the affected yards and full export. Recheck layout against the written files.
 WeirDeck, WeirLanding, HallSquare, ShellStall, RoseStall and SquatVilla give zero furnishing faults with the raised roofs and stair changes.
+Final four yard checks clear. main_check passed the isolated build, then failed four sheet subprocesses. Investigate the external dependency before rerunning.
