@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave round four inspection passed. New shelf model written. Verify matching layout and compare to the study next.
+**In hand** — QuarryCave passed 97 and 97.92. Push clean export, then drowned-temple in temple.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -32,23 +32,22 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | middle-street | 84 / 86.2 | **short**, fresh baseline |
 | drowned-temple | 89 / 89.6 | **short** |
 | IdolHall | 89 / 90.1 | **short** |
-| QuarryCave | 94 / 94.83 | **short**, readings 95, 94, 94 |
+| QuarryCave | 97 / 97.92 | passed 1 January, middle of three (96, 97, 97) |
 | WaterHall | 97 / 97.25 | passed 1 January, middle of three (96, 98, 97) |
 
-`tools/scores.py` counts 8 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 84 is missing from the register's `short`.
+`tools/scores.py` counts 9 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 84 is missing from the register's `short`.
 
 Two fresh readers of one unchanged picture differ by up to 5 points. So within three points of the bar take three readings and keep the middle one.
 
 ## Fresh readings
 
-- **QuarryCave** rock joints sealed and shelves restocked. Next tackle slab wear and recess edges, then add a close view.
+- **QuarryCave** passed both diagonals, lamp detail and study comparison. Tested both sizes of recess and both room edges.
 - **WaterHall** Roof sealed, roots carried over the coping, serpent tails seated and submerged passage faced. All seven views cleared ownlook and the ninth revision passed closeup.
 - **middle-street** Dress the mat, break up paving joints and mend the bare garden edge.
 - **Passed rows that the same shared parts touch**, looked at by the builder only in part: the lamp rooms (a hoist rope that reaches its load, a chain that meets its slab; looked at, no fault seen), the stair street (the flags, the oven and the moss lie in its views; its picture 1 was drawn and not studied), and any room with a `drying_line`, whose gourds, pods and feathers are fuller.
 
 ## What is left, worst first
 
-2. **QuarryCave.** Start with the fresh readings above.
 3. **IdolHall.** Not touched today. Build it another way: bake slabs with their relief in the stone (`sculpts.py`) for `stele` and the seat backs, give the idol a neck and a chest (there is a dark box between jaw and bowl, and a plank between its knees), edge the hole in the roof with rubble, bring the roof courses to the end wall, lay straw under the sledge.
 4. **drowned-temple.** Other bands on each tier in place of one fret, roots that lie matted and grip, a line of algae at the water, worn balustrades, slits in the gate pillars (view 6), a pallet and a log chest that clash in the camp.
 5. **middle-street.** In the new view a stone table stands close on the right and a lamp on the left: move them or the eye. Then fish and roots on the mats, gourds along a bed's rim as `goods`.
@@ -109,6 +108,6 @@ python tools/handover.py check show-xanmeer
 
 ## For the lead
 
-Merge is reserved for the lead. WaterHall is the eighth pass. Four original rows remain. The previous headline counted one extra pass.
+Merge is reserved for the lead. WaterHall and QuarryCave passed. Three original rows remain. The previous headline counted one extra pass.
 
 WaterHall review can warn of an invalid divide in `mesh.planar`. Running with `-Werror::RuntimeWarning` traces this to a degenerate side of a measurement block from `Inside.furnish` in kits/core/lite/inside.py. The preview drops zero-area triangles. The kit geometry checked finite. A shared fix could skip collapsed edges before computing UVs. Left the shared renderer unchanged because these preview blocks are outside the export.

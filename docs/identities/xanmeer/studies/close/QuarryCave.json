@@ -3,48 +3,50 @@
  "study_sha": "b6b7a8ef83cdd814114c07cef66d18489b8bd9abf928d5eb50f24131ccba8ce1",
  "renders": [
   "QuarryCave-in-the-cave.jpg",
-  "QuarryCave-to-the-cave-door.jpg"
+  "QuarryCave-to-the-cave-door.jpg",
+  "QuarryCave-the-bedside-niche.jpg"
  ],
  "renders_sha": [
-  "a9167905de97bd641550c9f961ee4d4eed8a858e1a729675bf61af9eeed7ccb3",
-  "0c62d84482c55f3ca83333fea37a59f09cd54946ea45c0bebfbb22e52a84b396"
+  "76cb84cfcf62db0781a46a24ab95d5258ae7388376d664ed4e023912a89cd04f",
+  "2e61678b78e16914204c01446df5cfac47d90b9c13fd5da97deee74575a0fb27",
+  "ffa9677f186e08bed2d946cd50478a10960597b367577cfbc98acc85ad719c13"
  ],
  "whole": {
-  "says": "Carved capitals, lashings and the crowded shelves give the room comparable richness. Straight paving seams, simpler recess edges and thinner clusters of hanging supplies and table goods leave it a little short.",
-  "score": 94
+  "says": "Carved capitals, worn flags, arched recesses and layered ropes give comparable richness throughout. The study packs more into the gap beside the pantry shelves and onto the dining table. A close view shows a hard wall seam beside the bed niche.",
+  "score": 97
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Pitted wall meeting a low streaky ceiling with a dark grained joist above tools.",
+   "shows": "Streaked and pocked wall under a timber end and stained roof.",
    "ours": [
-    6.2,
+    7,
     0,
-    8.4,
-    3.9
+    10,
+    3.7
    ],
    "render": 1,
-   "there": "Cracked wall and deeply grained beam, lashed at the junction with a rail.",
-   "says": "Comparable stone and timber definition, with extra joinery detail here.",
-   "score": 100
+   "there": "Beam crosses a lashed rail over a fissured wall with mottled ceiling above.",
+   "says": "Comparable wall grain and richer joinery. A straight-edged patch cuts across the roof grain on the right.",
+   "score": 96
   },
   {
    "square": "A2",
-   "shows": "Blotched ceiling, dark stain and receding wood beams over the back corner.",
+   "shows": "Broad blotches across rough ceiling divided by parallel timber ribs.",
    "ours": [
-    3,
+    4.3,
     0,
-    5.2,
-    3.5
+    8,
+    3.2
    ],
-   "render": 1,
-   "there": "Rough ceiling with strongly figured beams and smaller cross rail.",
-   "says": "Comparable mottling and better defined beam depth here.",
+   "render": 2,
+   "there": "Deep parallel beams with streaks and knots across cracked stone.",
+   "says": "Ours has more varied grain and relief overhead.",
    "score": 100
   },
   {
    "square": "A3",
-   "shows": "Pillar capital in three projecting stone courses, rubbed corners and rope beneath.",
+   "shows": "Three successively wider stone courses with worn round leading edges and a cord at the neck.",
    "ours": [
     1.5,
     0.8,
@@ -52,136 +54,136 @@
     3.5
    ],
    "render": 1,
-   "there": "Stepped capital with incised panels, chipped bevels and several rope turns.",
-   "says": "The carved band and rope add more surface detail than the study.",
+   "there": "Worn stepped cap, recessed glyph panels on two sides and several wraps of cord.",
+   "says": "Ours adds fine relief and weathered paint to the same depth of construction.",
    "score": 100
   },
   {
    "square": "A4",
-   "shows": "Wood rail at ceiling carrying four separately tied bundles at varied heights.",
+   "shows": "Long timber at roof seam carrying four bunches at staggered heights.",
    "ours": [
-    7.3,
-    0.8,
-    10,
-    3.4
+    3.55,
+    2.3,
+    4.75,
+    3.8
    ],
    "render": 1,
-   "there": "Lashed rail and three spaced bundles with staggered lengths.",
-   "says": "Rail has extra joint detail. Gaps between bundles leave this stretch slightly sparse.",
-   "score": 94
+   "there": "Six suspended bundles and vessels under a rope-bound rail.",
+   "says": "Full run with varied lengths and layered timber at the joint. Equal in placement and fullness.",
+   "score": 100
   },
   {
    "square": "B1",
-   "shows": "Thin stone shelves with stub brackets, stacked ceramics and folded goods.",
+   "shows": "Three thin slab shelves on stub brackets, stacked dishes, jars and folded goods right up to their ends.",
    "ours": [
-    5.3,
-    3.7,
-    7.7,
-    6.4
+    6.2,
+    3.3,
+    7.9,
+    6.5
    ],
    "render": 1,
-   "there": "Three projecting slabs on block corbels with wares and stacks across the tiers.",
-   "says": "Similar shelf depth and bracket detail. Slightly less dense at mid shelf.",
-   "score": 97
+   "there": "Three shelves with eased edges and squat supports. Stacks sit at the ends with low items between.",
+   "says": "Stonework matches well. Study fills more vertical space on the middle tier and packs groups closer together.",
+   "score": 95
   },
   {
    "square": "B2",
-   "shows": "Stone recess with thick projecting lintel, jamb and sill above grouped storage jars.",
+   "shows": "Other shelf ends with figures and dishes leading toward deep stone-framed pantry niche with sill and tall jars below.",
    "ours": [
-    3.6,
-    3.6,
-    4.9,
-    6.4
+    3.9,
+    3.4,
+    6.3,
+    6.3
    ],
    "render": 1,
-   "there": "Deep arched pocket, rough cut sides and a raised jar in front.",
-   "says": "Good depth but less edge construction than the study, with no distinct joints or layered surround.",
-   "score": 89
+   "there": "Arched niche with wedge stones, jars, shelf brackets and figures. A single high row of held items spans the gap.",
+   "says": "Ours has more depth at the arch. Study has two levels of tools and a fuller lower corner between niche and shelves.",
+   "score": 94
   },
   {
    "square": "B3",
-   "shows": "Pillar shaft of two worn stone drums with a narrow joint, hung tools and cord.",
+   "shows": "Paired tall blocks of pillar shaft with a narrow seam, rope and tools on the upper course.",
    "ours": [
-    1.95,
-    3,
+    1.8,
+    2.8,
     3.8,
     6.9
    ],
    "render": 1,
-   "there": "Paired blocks with eased corners, mottled faces, rope coil and tool.",
-   "says": "Equal depth and surface wear, finer cord detail here.",
+   "there": "Two slightly offset blocks, coarse pitting, ring of cord and projecting peg with a coil.",
+   "says": "Equally strong seam and wear, with more relief in the coil.",
    "score": 100
   },
   {
    "square": "B4",
-   "shows": "Deep rounded niche cut in the rough wall with uneven edges and broad sill for candles.",
+   "shows": "Candle recess with a worn lip and striated inner wall beside suit of armour.",
    "ours": [
-    6.28,
-    3.8,
-    7.55,
-    5.25
+    2.5,
+    1,
+    8.5,
+    8.4
    ],
-   "render": 2,
-   "there": "Arched pocket over bed with raised sill and small objects.",
-   "says": "Good depth and broken lip. Less visible fissuring inside. A nearer view would clarify the back surface.",
+   "render": 3,
+   "there": "Deep lined arch with separate wedges, worn edges, projecting sill and candle stand.",
+   "says": "Arch adds depth. Abrupt rectangular change in wall texture to its right and visible slivers under the sill weaken the junction.",
    "score": 93
   },
   {
    "square": "C1",
-   "shows": "Broad striated flags with irregular joint widths where the dining mat ends.",
+   "shows": "Mottled uneven flags under vessels and stool beside mat.",
    "ours": [
-    7.2,
-    7.1,
-    9.9,
-    10
+    7,
+    6,
+    9.8,
+    9.5
    ],
    "render": 1,
-   "there": "Streaked green stone flags with mostly ruler-straight joints.",
-   "says": "Study has more worn corners and more variation in the gap where three slabs meet.",
-   "score": 86
+   "there": "Chipped flag edges, small branching cracks, dark growth and offset levels by the sacks.",
+   "says": "Ours adds distinct broken edges and small changes of level.",
+   "score": 100
   },
   {
    "square": "C2",
-   "shows": "Chipped paving with dark meandering joints and patches of green between mats.",
+   "shows": "Deep jagged paving joints following edge of dining mat under stools beside stacked stone.",
    "ours": [
-    5.1,
-    7.7,
-    7.7,
-    10
+    4,
+    6.5,
+    7.8,
+    9.7
    ],
    "render": 1,
-   "there": "Mottled flag between rugs with two straight dark grooves.",
-   "says": "Study has much more edge relief, especially chips and irregular widening along the joints.",
-   "score": 83
+   "there": "Moss and fissures between irregular flags in a strip between mats, two stools above.",
+   "says": "Comparable depth and wear with a few finer splits in ours.",
+   "score": 100
   },
   {
    "square": "C3",
-   "shows": "Two broad steps of green-stained stone around the pillar with debris at the foot.",
+   "shows": "Greened stepped foot with pits, chipped floor and debris around it.",
    "ours": [
-    1.9,
+    1.8,
     6.2,
-    4.2,
-    8.7
+    4.1,
+    9.2
    ],
    "render": 1,
-   "there": "Two eased stone plinth courses with green discoloration and loose fragments.",
-   "says": "Comparable abrasion and greater variety of loose stone sizes here.",
+   "there": "Two green pitted steps, loose splinters and chunks on tilted broken paving.",
+   "says": "Ours has richer floor breakup and more varied debris.",
    "score": 100
   },
   {
    "square": "C4",
-   "shows": "Raised stone bed platform with thick softened edge, inset green patterned band and scattered grit.",
+   "shows": "Bed plinth with recessed green triangle border at floor and rubble on flags.",
    "ours": [
-    1,
-    5.7,
-    2.25,
-    7.7
+    1.15,
+    5.1,
+    2.45,
+    7.9
    ],
    "render": 1,
-   "there": "Thick stone bed ledge and patterned green strip above woven floor covering.",
-   "says": "Similar depth and inset detail. Less rubble visible along this edge.",
-   "score": 96
+   "there": "Stone bed ledge with recessed patterned band, mat and chips near curtain.",
+   "says": "Pattern and edge depth compare well. Less loose grit visible along the bed itself.",
+   "score": 97
   }
  ],
- "whole_sha": "30c301bb7f22b54f048dcbb16d542a074dd375db563ab31ee5bb8011fd9fd6f2"
+ "whole_sha": "fdaa6e6289d57ec94d3947668e0fe0f54672b59af369a9e3406e76ccb442ad66"
 }
