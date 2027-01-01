@@ -427,7 +427,7 @@
   "hi": [
    2.356,
    2.953,
-   7.375
+   7.663
   ]
  },
  "refs": [
@@ -567,19 +567,19 @@
    "what": "InkHouse: chart 4"
   },
   {
-   "id": "stilt-reed/58e25ff98fbefe7a",
-   "mesh": "ARGSrdDInkHouseTools",
+   "id": "stilt-reed/fed6fb9b5ff59ea0",
+   "mesh": "ARGSrdDInkHouseChartBack",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.98,
-    1.63,
-    1.74
+    -0.07,
+    2.56,
+    0.0
    ],
-   "yaw": 1.570796,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/InkHouse",
-   "what": "InkHouse: tools 5"
+   "what": "InkHouse: chartback 5"
   },
   {
    "id": "stilt-reed/e6c0f583f2fb6be0",

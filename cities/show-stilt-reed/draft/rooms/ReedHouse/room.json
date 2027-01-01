@@ -392,7 +392,7 @@
   "hi": [
    2.356,
    2.953,
-   7.528
+   7.952
   ]
  },
  "refs": [
@@ -547,37 +547,232 @@
    "what": "ReedHouse: mat 3"
   },
   {
-   "id": "stilt-reed/7b99d68eafa79d76",
-   "mesh": "ARGSrdDReedHouseChart",
+   "id": "stilt-reed/a08be2d0e73c0e50",
+   "mesh": "ARGSrdDReedHouseBundles",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.98,
+    -1.92,
     -0.51,
-    0.0
+    1.94
    ],
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/ReedHouse",
-   "what": "ReedHouse: chart 4"
+   "what": "ReedHouse: bundles 4"
   },
   {
-   "id": "stilt-reed/ffdaa67f06e53c9f",
-   "mesh": "ARGSrdDReedHouseTools",
+   "id": "stilt-reed/0970e00fae5633b0",
+   "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.98,
-    1.63,
-    1.74
+    -1.92,
+    -1.2792,
+    1.93
    ],
-   "yaw": 1.570796,
+   "yaw": 7.035329,
    "scale": 1.0,
    "section": "show-stilt-reed/ReedHouse",
-   "what": "ReedHouse: tools 5"
+   "what": "ReedHouse: bundles 4: herb 0"
   },
   {
-   "id": "stilt-reed/235e70f8cea55eb7",
+   "id": "stilt-reed/c9b21f31c1a8cff5",
+   "mesh": "ARGSrdHungOnion1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.92,
+    -0.988,
+    1.93
+   ],
+   "yaw": 4.142324,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: bundles 4: onion 1"
+  },
+  {
+   "id": "stilt-reed/a92581f5095a75cf",
+   "mesh": "ARGSrdHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.92,
+    -0.7296,
+    1.93
+   ],
+   "yaw": 7.661811,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: bundles 4: herb 2"
+  },
+  {
+   "id": "stilt-reed/f4e98990a82bcbfb",
+   "mesh": "ARGSrdHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.92,
+    -0.5135,
+    1.93
+   ],
+   "yaw": 3.558261,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: bundles 4: herb 3"
+  },
+  {
+   "id": "stilt-reed/77e291905d941e25",
+   "mesh": "ARGSrdHungOnion0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.92,
+    -0.2251,
+    1.93
+   ],
+   "yaw": 4.20732,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: bundles 4: onion 4"
+  },
+  {
+   "id": "stilt-reed/80f7f8935a93d771",
+   "mesh": "ARGSrdHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.92,
+    -0.0627,
+    1.93
+   ],
+   "yaw": 5.842857,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: bundles 4: herb 5"
+  },
+  {
+   "id": "stilt-reed/1e8a68e8c9a2a39d",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.92,
+    0.286,
+    1.93
+   ],
+   "yaw": 4.479935,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: bundles 4: herb 6"
+  },
+  {
+   "id": "stilt-reed/5857a26d58cfdebe",
+   "mesh": "ARGSrdDReedHouseHarvest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.14,
+    2.49,
+    2.16
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: harvest 5"
+  },
+  {
+   "id": "stilt-reed/ef89e04c5d37bfc5",
+   "mesh": "ARGSrdHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.7142,
+    2.49,
+    2.15
+   ],
+   "yaw": 0.795713,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: harvest 5: herb 0"
+  },
+  {
+   "id": "stilt-reed/d4b89d4d4ab8edd3",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.4328,
+    2.49,
+    2.15
+   ],
+   "yaw": 6.059759,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: harvest 5: herb 1"
+  },
+  {
+   "id": "stilt-reed/1a58473771dbc696",
+   "mesh": "ARGSrdHungOnion0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.2599,
+    2.49,
+    2.15
+   ],
+   "yaw": 4.900744,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: harvest 5: onion 2"
+  },
+  {
+   "id": "stilt-reed/454e0712e3123810",
+   "mesh": "ARGSrdHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.022,
+    2.49,
+    2.15
+   ],
+   "yaw": 5.520068,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: harvest 5: herb 3"
+  },
+  {
+   "id": "stilt-reed/6bcbb922230a7d2f",
+   "mesh": "ARGSrdHungHerb4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.1974,
+    2.49,
+    2.15
+   ],
+   "yaw": 5.512594,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: harvest 5: herb 4"
+  },
+  {
+   "id": "stilt-reed/9dbb551b9610a9c9",
+   "mesh": "ARGSrdHungOnion1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.4461,
+    2.49,
+    2.15
+   ],
+   "yaw": 5.189375,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: harvest 5: onion 5"
+  },
+  {
+   "id": "stilt-reed/b13410f3979fde10",
    "mesh": "ARGSrdDReedHouseCurtain",
    "type": "STAT",
    "slot": null,
@@ -592,7 +787,7 @@
    "what": "ReedHouse: curtain 6"
   },
   {
-   "id": "stilt-reed/f8c4700707f283a9",
+   "id": "stilt-reed/e6cfdf5f8cba1231",
    "mesh": "ARGSrdDReedHouseMatTop",
    "type": "STAT",
    "slot": null,
@@ -607,7 +802,7 @@
    "what": "ReedHouse: mattop 7"
   },
   {
-   "id": "stilt-reed/9ffa21dbe89ce1c2",
+   "id": "stilt-reed/3664a821549a4def",
    "mesh": "ARGSrdDReedHouseWallFan",
    "type": "STAT",
    "slot": null,
@@ -622,7 +817,7 @@
    "what": "ReedHouse: wallfan 8"
   },
   {
-   "id": "stilt-reed/c53506cdfd506cad",
+   "id": "stilt-reed/4984d6908e06646c",
    "mesh": "ARGSrdDReedHouseWeave",
    "type": "STAT",
    "slot": null,
@@ -637,7 +832,7 @@
    "what": "ReedHouse: weave 9"
   },
   {
-   "id": "stilt-reed/f8e9dbc879ecb7a9",
+   "id": "stilt-reed/be897695336176a2",
    "mesh": "ARGSrdDReedHouseDry",
    "type": "STAT",
    "slot": null,
@@ -652,7 +847,7 @@
    "what": "ReedHouse: dry 10"
   },
   {
-   "id": "stilt-reed/5757f4699b412562",
+   "id": "stilt-reed/573988300711d0a9",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -667,7 +862,7 @@
    "what": "ReedHouse: dry 10: herb 0"
   },
   {
-   "id": "stilt-reed/0d58a9943e80baab",
+   "id": "stilt-reed/e98d51a0ebc235fb",
    "mesh": "ARGSrdHungOnion1",
    "type": "STAT",
    "slot": null,
@@ -682,7 +877,7 @@
    "what": "ReedHouse: dry 10: onion 1"
   },
   {
-   "id": "stilt-reed/068c7a80578ad246",
+   "id": "stilt-reed/53754350d2fdf94e",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -697,7 +892,7 @@
    "what": "ReedHouse: dry 10: herb 2"
   },
   {
-   "id": "stilt-reed/f0517488aedc63fb",
+   "id": "stilt-reed/6656068f8c6226a5",
    "mesh": "ARGSrdHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -712,7 +907,7 @@
    "what": "ReedHouse: dry 10: herb 3"
   },
   {
-   "id": "stilt-reed/e0805084b47f8ce9",
+   "id": "stilt-reed/3103b736fee3b0d5",
    "mesh": "ARGSrdHungOnion0",
    "type": "STAT",
    "slot": null,
@@ -727,7 +922,7 @@
    "what": "ReedHouse: dry 10: onion 4"
   },
   {
-   "id": "stilt-reed/2135d2cea23e1e9a",
+   "id": "stilt-reed/f14ebe6d387797e4",
    "mesh": "ARGSrdDReedHouseShelf",
    "type": "STAT",
    "slot": null,
@@ -742,7 +937,7 @@
    "what": "ReedHouse: shelf 11"
   },
   {
-   "id": "stilt-reed/1317bc903b476e84",
+   "id": "stilt-reed/b49a6db763911a66",
    "mesh": "ARGSrdDReedHouseHanks",
    "type": "STAT",
    "slot": null,

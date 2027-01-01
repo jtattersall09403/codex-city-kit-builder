@@ -511,7 +511,8 @@ def roof(m, h, z, inside=False, seed=0):
             works.pole(m, q-Z*(.03 if not inside else .10), e-Z*(.02 if not inside else .16), .045, who.wood, seed=i, sides=6)
         craft.bind(m, (*c, top+.02), Z, .30, 4, REED, .03, sides=8)
         if not inside:
-            m.hull([V(*(c+(q-c)*k), z-.1) for q in p]+[V(*c, top)])
+            # Stay within the drooping skin along the overhang.
+            m.hull([V(*(c+(q-c)*1.025), z-.1) for q in p]+[V(*c, top)])
         return top
     over = h.over if not inside else .18
     G = tuple(h.gables)

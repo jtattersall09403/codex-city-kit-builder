@@ -84,6 +84,12 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None, fra
             lace(y0, y1, (s, 0, 0))
     if head:
         weave.bolster(m, V(l/2-.25, 0, .462-.030+.095), w*.66, .112, seed=seed+3, col=(.215, .185, .155) if woven else (.24, .165, .11))
+        if row == "sack":
+            for sign in (-1,1):
+                for j in range(2):
+                    at = V(l/2-.25, sign*(w*.248+.011*j), .527)
+                    seam = [at+V(.119*math.cos(a), .002*math.sin(4*a), .096*math.sin(a)) for a in np.linspace(0,math.tau,20)]
+                    craft.rope(m, seam, .006, REED, sides=4, tail=False, col=.61)
     m.solid((0, 0, .24), (l, w, .48))
     return m
 

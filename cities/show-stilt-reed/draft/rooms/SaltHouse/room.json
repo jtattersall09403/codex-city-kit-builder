@@ -392,7 +392,7 @@
   "hi": [
    2.356,
    2.953,
-   7.094
+   6.857
   ]
  },
  "refs": [
@@ -517,22 +517,7 @@
    "what": "SaltHouse: mat 3"
   },
   {
-   "id": "stilt-reed/df87dfcc09119e0b",
-   "mesh": "ARGSrdDSaltHouseChart",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.98,
-    -0.51,
-    0.0
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/SaltHouse",
-   "what": "SaltHouse: chart 4"
-  },
-  {
-   "id": "stilt-reed/8b2d15304566cd82",
+   "id": "stilt-reed/d6afc41de1df2b65",
    "mesh": "ARGSrdDSaltHouseTools",
    "type": "STAT",
    "slot": null,
@@ -544,7 +529,22 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SaltHouse",
-   "what": "SaltHouse: tools 5"
+   "what": "SaltHouse: tools 4"
+  },
+  {
+   "id": "stilt-reed/9aa2bbdc3b7e237d",
+   "mesh": "ARGSrdDSaltHouseTally",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.98,
+    -0.56,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SaltHouse",
+   "what": "SaltHouse: tally 5"
   },
   {
    "id": "stilt-reed/1e9984cbb8a45d73",

@@ -812,7 +812,7 @@ def HullHouse(r):
     d = D(r)
     d("LineC", lambda: hang.line(1.35, ["lean", "bulb", "biltong", "onionpale", "herb", "lean"], 6, 21), (.10, -.92, 2.55), .34, "supper for a month")
     d("LineCords", lambda: hang.cords(.76, 1.1), (.10, -.92, 2.55), .34, "its cords")
-    d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 5, .016, .20, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
+    d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.17-.017*k, 6-k, .016, .16+.11*k, k), (-.45+.45*k, -.05, -.012*k)) for k in range(3)], lambda m: [works.pole(m,(x,.04,.06),(x,-.15,.09),.025,WOOD,sides=7) for x in (-.45,0,.45)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
     d("CoilK", lambda: hang.coil(.26, 4, .026, 4), (-1.95, -.35, 0), 0, "hauling cable")
     d("BagA", lambda: galley.netload(.20, .58, 6), (.02, 1.02, 2.80), 0, "gourds and onions in a net")
     d("BagB", lambda: galley.netload(.17, .48, 7, neck=.22, n=12, rows=12, stuff=6, big=.075), (1.75, .42, 3.024), 0, "a net of what keeps")

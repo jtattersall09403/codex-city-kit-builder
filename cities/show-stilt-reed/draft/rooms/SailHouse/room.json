@@ -392,7 +392,7 @@
   "hi": [
    2.356,
    2.953,
-   7.169
+   7.135
   ]
  },
  "refs": [
@@ -517,22 +517,37 @@
    "what": "SailHouse: mat 3"
   },
   {
-   "id": "stilt-reed/aee26aca85a59bdd",
-   "mesh": "ARGSrdDSailHouseChart",
+   "id": "stilt-reed/e1ed3d1d4becfafb",
+   "mesh": "ARGSrdDSailHouseSail",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.98,
-    -0.51,
-    0.0
+    -1.97,
+    -0.48,
+    2.23
    ],
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: chart 4"
+   "what": "SailHouse: sail 4"
   },
   {
-   "id": "stilt-reed/f888eff38cdfda2a",
+   "id": "stilt-reed/4aff944d08f16fa8",
+   "mesh": "ARGSrdDSailHouseRig",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.08,
+    2.54,
+    1.92
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: rig 5"
+  },
+  {
+   "id": "stilt-reed/559d5466eff4bbe0",
    "mesh": "ARGSrdDSailHouseTools",
    "type": "STAT",
    "slot": null,
@@ -544,10 +559,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: tools 5"
+   "what": "SailHouse: tools 6"
   },
   {
-   "id": "stilt-reed/151b3d936362b031",
+   "id": "stilt-reed/b1231c364b424ea5",
    "mesh": "ARGSrdDSailHouseCurtain",
    "type": "STAT",
    "slot": null,
@@ -559,10 +574,10 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: curtain 6"
+   "what": "SailHouse: curtain 7"
   },
   {
-   "id": "stilt-reed/9a753300a9d4bfd8",
+   "id": "stilt-reed/3c9a89e5356e8d77",
    "mesh": "ARGSrdDSailHouseMatTop",
    "type": "STAT",
    "slot": null,
@@ -574,10 +589,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: mattop 7"
+   "what": "SailHouse: mattop 8"
   },
   {
-   "id": "stilt-reed/ec73b6b1c6440e81",
+   "id": "stilt-reed/85aff7e25ee7809e",
    "mesh": "ARGSrdDSailHouseShelf",
    "type": "STAT",
    "slot": null,
@@ -589,10 +604,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: shelf 8"
+   "what": "SailHouse: shelf 9"
   },
   {
-   "id": "stilt-reed/02df83d1e78cac75",
+   "id": "stilt-reed/a5abc94bb7a13804",
    "mesh": "ARGSrdDSailHouseHanks",
    "type": "STAT",
    "slot": null,
@@ -604,7 +619,7 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: hanks 9"
+   "what": "SailHouse: hanks 10"
   }
  ]
 }

@@ -427,7 +427,7 @@
   "hi": [
    2.356,
    2.953,
-   7.222
+   6.954
   ]
  },
  "refs": [
@@ -582,37 +582,52 @@
    "what": "PearlHouse: mat 3"
   },
   {
-   "id": "stilt-reed/023d2a2793ce2999",
-   "mesh": "ARGSrdDPearlHouseChart",
+   "id": "stilt-reed/efb9eef751b69259",
+   "mesh": "ARGSrdDPearlHouseShells",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.98,
-    -0.51,
-    0.0
+    -1.93,
+    -0.56,
+    1.9
    ],
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PearlHouse",
-   "what": "PearlHouse: chart 4"
+   "what": "PearlHouse: shells 4"
   },
   {
-   "id": "stilt-reed/6f8faac81c94a8f5",
-   "mesh": "ARGSrdDPearlHouseTools",
+   "id": "stilt-reed/fd5af501c6ffad80",
+   "mesh": "ARGSrdDPearlHousePearls",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.98,
-    1.63,
-    1.74
+    -0.15,
+    2.52,
+    1.9
    ],
-   "yaw": 1.570796,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PearlHouse",
-   "what": "PearlHouse: tools 5"
+   "what": "PearlHouse: pearls 5"
   },
   {
-   "id": "stilt-reed/6bd72fb16cbfd322",
+   "id": "stilt-reed/02b03834fe55744d",
+   "mesh": "ARGSrdDPearlHouseFan",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.15,
+    2.56,
+    1.94
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/PearlHouse",
+   "what": "PearlHouse: fan 6"
+  },
+  {
+   "id": "stilt-reed/79e5c1e59ac44870",
    "mesh": "ARGSrdDPearlHouseCurtain",
    "type": "STAT",
    "slot": null,
@@ -624,10 +639,10 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/PearlHouse",
-   "what": "PearlHouse: curtain 6"
+   "what": "PearlHouse: curtain 7"
   },
   {
-   "id": "stilt-reed/afefa2a3eedc427f",
+   "id": "stilt-reed/1bf0d18e2fa2c500",
    "mesh": "ARGSrdDPearlHouseMatTop",
    "type": "STAT",
    "slot": null,
@@ -639,10 +654,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PearlHouse",
-   "what": "PearlHouse: mattop 7"
+   "what": "PearlHouse: mattop 8"
   },
   {
-   "id": "stilt-reed/f91343ac3b378c79",
+   "id": "stilt-reed/d1fc4cbc8a7f98eb",
    "mesh": "ARGSrdDPearlHouseWallFan",
    "type": "STAT",
    "slot": null,
@@ -654,10 +669,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PearlHouse",
-   "what": "PearlHouse: wallfan 8"
+   "what": "PearlHouse: wallfan 9"
   },
   {
-   "id": "stilt-reed/364bb0b0cbeaa26f",
+   "id": "stilt-reed/413b6c0cd87c7f8b",
    "mesh": "ARGSrdDPearlHouseWeave",
    "type": "STAT",
    "slot": null,
@@ -669,10 +684,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PearlHouse",
-   "what": "PearlHouse: weave 9"
+   "what": "PearlHouse: weave 10"
   },
   {
-   "id": "stilt-reed/ad24c78b20854223",
+   "id": "stilt-reed/62faa40e82714fc6",
    "mesh": "ARGSrdDPearlHouseBeads",
    "type": "STAT",
    "slot": null,
@@ -684,10 +699,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PearlHouse",
-   "what": "PearlHouse: beads 10"
+   "what": "PearlHouse: beads 11"
   },
   {
-   "id": "stilt-reed/bf387cca4abc6b82",
+   "id": "stilt-reed/093ccf2ff8785640",
    "mesh": "ARGSrdDPearlHouseShelf",
    "type": "STAT",
    "slot": null,
@@ -699,10 +714,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PearlHouse",
-   "what": "PearlHouse: shelf 11"
+   "what": "PearlHouse: shelf 12"
   },
   {
-   "id": "stilt-reed/a5ef534db4a0cffc",
+   "id": "stilt-reed/652bf50b41ef794c",
    "mesh": "ARGSrdDPearlHouseHanks",
    "type": "STAT",
    "slot": null,
@@ -714,7 +729,7 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PearlHouse",
-   "what": "PearlHouse: hanks 12"
+   "what": "PearlHouse: hanks 13"
   }
  ]
 }

@@ -1394,7 +1394,7 @@ def dipped(w=1.3, n=3, high=1.55, rows=2, seed=0, who=SPIKE):
             craft.bind(m, F(s*w/2, z, -.02), (0, tilt, 1), .062, 4, REED, .010, sides=10, col=.7)
         for i in range(n):
             x = ((i+.5)/n-.5)*w*.86+R.uniform(-.02, .02)
-            tip = R.uniform(-.07, .07)
+            tip = R.uniform(-.16, .16)
             U, V_ = V(math.cos(tip), 0, math.sin(tip)), unit(V(-math.sin(tip), tilt, math.cos(tip)))
             N = unit(np.cross(U, V_))*1.
             if N[1] > 0:
@@ -1402,7 +1402,7 @@ def dipped(w=1.3, n=3, high=1.55, rows=2, seed=0, who=SPIKE):
             c = F(x, z-.02, -.085)
             b, h2 = .118, .185
             craft.member(m, c-V_*h2+N*.0, c+V_*h2, 2*b, .022, WOOD, works.BOARDS[(i+j) % 4], up=N, arris=.004, seed=seed+i+7*j, col=R.uniform(.36, .55)*np.array([1., .86, .72]))
-            beasts.dipped(m, c+N*.012, U*(1 if (i+j) % 2 else -1), V_, N, .345, BEAST, "foot" if (i+2*j+seed) % 5 == 4 else "hand", seed*7+i+j*n, "bone", (.88, .43, .16))
+            beasts.dipped(m, c+N*.012, U*(1 if (i+j) % 2 else -1), V_, N, .345, BEAST, "foot" if (i+j) % 3 == 2 else "hand", seed*7+i+j*n, "bone", (.88, .43, .16))
             craft.rope(m, [c+V_*h2*.86+N*.012-U*.02, c+V_*(h2+.03)+N*.02, c+V_*h2*.86+N*.012+U*.02], .005, REED, sides=4, tail=False)
     m.solid((0, -.14, high/2), (w, .22, high))
     return m

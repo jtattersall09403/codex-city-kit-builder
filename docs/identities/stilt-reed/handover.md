@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, Shop trade displays in lakerooms.py, roof pitches and branching root heights in lake.py, and end grain and bark in handworn.py are ready for a trial. Next check the changed rooms and model limits and answer the pickup inventory.
+In hand, All seven changed room plans passed. Clay moulds now alternate feet with hands. Skin roof collision follows the poles instead of projecting past them. Next rebuild the show and inspect the new views.
 
 ## For the lead
 

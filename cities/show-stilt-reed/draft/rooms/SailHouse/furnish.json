@@ -8,12 +8,13 @@
   "ARGSrdDSailHouseLower": "dressing, part of the building: a lamp 1, tied, sewn or pegged where it is",
   "ARGSrdDSailHouseUpper": "dressing, part of the building: a lamp 2, tied, sewn or pegged where it is",
   "ARGSrdDSailHouseMat": "dressing, part of the building: mat 3, tied, sewn or pegged where it is",
-  "ARGSrdDSailHouseChart": "dressing, part of the building: chart 4, tied, sewn or pegged where it is",
-  "ARGSrdDSailHouseTools": "dressing, part of the building: tools 5, tied, sewn or pegged where it is",
-  "ARGSrdDSailHouseCurtain": "dressing, part of the building: curtain 6, tied, sewn or pegged where it is",
-  "ARGSrdDSailHouseMatTop": "dressing, part of the building: mattop 7, tied, sewn or pegged where it is",
-  "ARGSrdDSailHouseShelf": "dressing, part of the building: shelf 8, tied, sewn or pegged where it is",
-  "ARGSrdDSailHouseHanks": "dressing, part of the building: hanks 9, tied, sewn or pegged where it is"
+  "ARGSrdDSailHouseSail": "dressing, part of the building: sail 4, tied, sewn or pegged where it is",
+  "ARGSrdDSailHouseRig": "dressing, part of the building: rig 5, tied, sewn or pegged where it is",
+  "ARGSrdDSailHouseTools": "dressing, part of the building: tools 6, tied, sewn or pegged where it is",
+  "ARGSrdDSailHouseCurtain": "dressing, part of the building: curtain 7, tied, sewn or pegged where it is",
+  "ARGSrdDSailHouseMatTop": "dressing, part of the building: mattop 8, tied, sewn or pegged where it is",
+  "ARGSrdDSailHouseShelf": "dressing, part of the building: shelf 9, tied, sewn or pegged where it is",
+  "ARGSrdDSailHouseHanks": "dressing, part of the building: hanks 10, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -198,7 +199,7 @@
    },
    "why": "the old bills",
    "pose": [
-    -1.175,
+    -1.228,
     2.463,
     0.0,
     0.0
