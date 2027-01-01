@@ -15,7 +15,7 @@ from lite import shade
 from site_ import CITY, DRAFT, PRE, U
 
 FOLDER = "Kothringi"
-SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp", "KoEmber", "KoWeave", "KoRoot"]
+SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp", "KoEmber", "KoWeave", "KoRoot", "KoCaptain", "KoFigures"]
 SMALL = {"KoLamp", "KoEmber", "KoDay", "KoLeaf", "KoMetal", "KoBead", "KoCloth", "KoGoods"}
 
 

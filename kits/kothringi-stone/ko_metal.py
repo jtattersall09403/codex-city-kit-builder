@@ -51,21 +51,34 @@ def old(P, c=1., seed=0, size=.5):
     return np.clip((np.array([.80, 1., .92])*(1-k)+np.array([1.12, .66, .40])*k)*c, 0, 1)
 
 
-def tube(m, at, L, r=.028, seed=0, sides=8, tip=0.):
-    """One chime hanging from `at`: a copper tube, its foot cut slant, its mouth dark."""
-    A = np.linspace(0, math.tau, sides+1)
-    at = np.asarray(at, float)
-    top, bot = at-[0, 0, .10], at-[0, 0, .10+L]+[tip*L, 0, 0]
-    P = np.stack([np.stack([c[0]+r*np.cos(A), c[1]+r*np.sin(A), c[2]+(np.cos(A)*r*.7 if c is bot else 0*A)], -1) for c in (bot, *(bot+(top-bot)*k for k in (.2, .42, .66, .86)), top)])
+def tube(m, at, L, r=.028, seed=0, sides=10, tip=0., chain=True):
+    """One chime hanging from `at` by three links: a copper tube cut slant at its foot, hollow, drilled through its head; green at both ends, where the wet stands, and worn to brown metal between."""
+    from ko_base import wave
+    A, at = np.linspace(0, math.tau, sides+1), np.asarray(at, float)
+    g = np.random.default_rng(int(abs(seed)*131)+7)
+    top, bot, turn_ = at-[0, 0, .10], at-[0, 0, .10+L]+[tip*L, 0, 0], g.uniform(0, 6.3)
+    slant = np.cos(A-turn_)*r*1.15
+    ring = lambda c, q, cut: np.stack([c[0]+q*np.cos(A), c[1]+q*np.sin(A), c[2]+cut], -1)
+    T = (0, .10, .24, .42, .60, .78, .93, 1.)
+    P = np.stack([ring(bot+(top-bot)*k, r*(1+.04*(k in (0, 1.))-.035*g.random()*(0 < k < 1)), slant*max(0., 1-k*4)) for k in T])
     v0, v1 = COPPER.v("plate", .05), COPPER.v("plate", .95)
-    U = np.stack([np.stack([np.full(sides+1, u*L/2+seed*.37), v0+(v1-v0)*((np.arange(sides+1)/sides*.6+seed*.21) % 1)], -1) for u in (0, .2, .42, .66, .86, 1)])
-    c = .82+.18*((seed*37) % 7)/6
-    m.grid(METAL, P, U, old(P, c, seed))
-    m.poly(METAL, P[-1, :-1], [(.1, v0)]*sides, .7)
-    m.poly(METAL, P[0, :-1][::-1]+[0, 0, .012], [(.1, v0)]*sides, .10)
-    for q, w, k_ in ((top-[0, 0, .012], .010, 1.16), (top-[0, 0, .055], .007, 1.10), (bot+[0, 0, .05], .009, 1.12)):      # a rolled rim at its head, a bead under it and a collar at its mouth
-        wire(m, [(q[0]+r*k_*math.cos(a), q[1]+r*k_*math.sin(a), q[2]) for a in np.linspace(0, math.tau, 9)], w, sides=3)
-    wire(m, [at, top+[0, 0, .015]], .006, sides=3)
+    U = np.stack([np.stack([np.full(sides+1, u*L/2+seed*.37), v0+(v1-v0)*((np.arange(sides+1)/sides*.6+seed*.21) % 1)], -1) for u in T])
+    t = np.array(T)[:, None]
+    k = np.clip(1.25*np.exp(-((t-.55-.10*math.sin(seed))/.27)**2)+.45*wave(P*[1, 1, .6]+[seed*.73, 0, seed*.31], .30, 5), 0, 1)[..., None]
+    C = np.clip((np.array([.58, .98, .80])*(1-k)+np.array([1.24, .68, .42])*k)*(.84+.16*((seed*37) % 7)/6), 0, 1)
+    m.grid(METAL, P, U, C)
+    I = np.stack([ring(bot+[0, 0, .07], r*.80, 0*A), ring(bot, r*.84, slant)])                 # its inside, as far as an eye can look up it, and the cut edge of the metal
+    one = np.ones((2, sides+1, 3))
+    m.grid(METAL, I, U[:2], one*np.array([.05, .42])[:, None, None]*np.array([.9, 1., .9]), back=True)
+    m.poly(METAL, I[0, :-1][::-1], [(.1, v0)]*sides, .04)
+    m.grid(METAL, np.stack([I[1], P[0]]), U[:2], one*np.array([1., .86, .60]))
+    m.grid(METAL, np.stack([P[-1], ring(top, r*.78, 0*A)]), U[:2], one*np.array([.95, .9, .7]))
+    m.poly(METAL, ring(top, r*.78, 0*A)[:-1]-[0, 0, .004], [(.1, v0)]*sides, .08)
+    wire(m, [top+[-r*1.05, 0, -.022], top+[-r*.5, 0, .012], top+[0, 0, .024], top+[r*.5, 0, .012], top+[r*1.05, 0, -.022]], .0055, sides=3)
+    if chain:
+        craft.chain(m, [at+[0, 0, .004], top+[0, 0, .018]], IRON, "bar", .036, .0042)
+    else:
+        wire(m, [at, top+[0, 0, .02]], .006, sides=3)
 
 
 def cluster(n=5, L=1.1, r=.17, seed=0):
@@ -85,14 +98,17 @@ def cluster(n=5, L=1.1, r=.17, seed=0):
     return m
 
 
-def rail(w, L=(.45, 1.3), n=None, seed=0, wood=True):
+def rail(w, L=(.45, 1.3), n=None, seed=0, wood=True, beads=False):
     """A row of chimes under a bar, long to short, like the pipes of an organ. The bar is z = 0 and runs along x."""
     m, g = Mesh(), np.random.default_rng(seed)
     n = n or max(4, round(w/.12))
     craft.member(m, (-w/2, 0, .03), (w/2, 0, .03), .09, .10, TIMBER if wood else IRON, "beam0" if wood else "bar", arris=.008)
     for i in range(n):
         x = -w/2+w*(i+.5)/n
-        tube(m, (x, 0, 0), L[1]+(L[0]-L[1])*i/max(n-1, 1), .030, seed*7+i, tip=g.uniform(-.012, .012))
+        l = L[1]+(L[0]-L[1])*i/max(n-1, 1)
+        tube(m, (x, 0, 0), l, .030+.006*min(1, l), seed*7+i, tip=g.uniform(-.012, .012))
+        if beads and i < n-1:                                # a string of stone and glass between each two, knotted, no two of one length
+            string(m, (x+w/n/2, 0, -.01), (x+w/n/2+g.uniform(-.01, .01), 0, -.01-l*g.uniform(.55, .95)), 0, .066, seed*5+i, (.010, .019), .003)
     return m
 
 

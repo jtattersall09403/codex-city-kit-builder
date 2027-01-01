@@ -126,24 +126,17 @@ def models():
     piece("TombDome", tombdome, big=True)
     piece("TombDoor", lambda: tombdoor())
     def captain():
-        """His coffin: a coped lid cut with his sword from end to end and the wind's spirals on both slopes, the kings' three-armed sign at its head."""
+        """His coffin: the lid is hollowed like a bed, and he lies on it in his mail with both hands on his sword, cut from the one stone (ko_sculpt.py)."""
+        import ko_sculpt
         m, g = G.bier(seed=2, lid="shut"), np.random.default_rng(12)
-        L_, w_, z_ = 2.16, .92, .868
-        prof = lambda x: 1-.10*(abs(x)/(L_/2))**3
-        for s in (-1, 1):                                    # the two slopes, a flat ridge between them
-            C = [np.array([(x0, s*w_/2*prof(x0), z_), (x1, s*w_/2*prof(x1), z_), (x1, s*.13, z_), (x0, s*.13, z_), (x0, s*w_/2*prof(x0), z_+.045), (x1, s*w_/2*prof(x1), z_+.045), (x1, s*.13, z_+.20), (x0, s*.13, z_+.20)]) for x0, x1 in zip(np.linspace(-L_/2, L_/2, 4), np.linspace(-L_/2, L_/2, 4)[1:])]
-            stones(m, C, STONE, tone(g, 3, .88, .98), .018, .004, g)
-            for i in range(6):
-                x = -L_/2+.24+i*(L_-.48)/5
-                K.disc_cut(m, (x, s*.292, z_+.135), (0, s*.155, .33), .25, ("spiral", "wind", "ring0")[i % 3], up=(0, -s, 0))
-            C = [cuboid((x, s*(w_/2*prof(x)-.02), z_+.03), (.115, .05, .035), 0) for x in np.linspace(-L_/2+.08, L_/2-.08, 17)]
-            stones(m, C, STONE, .96, .012, .002, g)          # a rope of small blocks along the edge
-        stones(m, [cuboid((0, 0, z_), (L_, .27, .205), 0)], STONE, .95, .014, .003, g)
-        z = z_+.205                                          # the sword, in high relief: a spine down its blade, a scroll at each end of its guard
-        S_ = [np.array([(-.36, s*.0, z), (.96, s*.0, z), (.86, s*.062, z), (-.36, s*.070, z), (-.36, 0, z+.050), (.94, 0, z+.030), (.86, s*.058, z+.012), (-.36, s*.066, z+.012)]) for s in (-1, 1)]
-        stones(m, S_, STONE, 1.05, .006, .001, g)
-        stones(m, [cuboid((-.41, 0, z), (.085, .46, .062), 0), cuboid((-.60, 0, z), (.30, .055, .055), 0), *[cuboid((-.60+q, 0, z), (.022, .074, .066), 0) for q in np.linspace(-.12, .12, 5)], *[cuboid((-.41, s*.23, z), (.13, .10, .075), 0) for s in (-1, 1)]], STONE, 1.04, .012, .002, g)
-        K.disc_cut(m, (-.83, 0, z+.045), (0, 0, 1), .235, "tri1", up=(-1, 0, 0))
+        L_, w_, z_ = 2.30, 1.05, .865
+        C = []
+        for s in (-1, 1):                                    # the rim he lies within: worn blocks, longer and shorter
+            E = np.linspace(-L_/2, L_/2, 8)+np.r_[0, g.uniform(-.05, .05, 6), 0]
+            C += [cuboid(((x0+x1)/2, s*(w_/2-.045), z_-.02), (x1-x0-.006, .09, .075*g.uniform(.85, 1.1)), 0) for x0, x1 in zip(E, E[1:])]
+            C += [cuboid((s*(L_/2-.045), y, z_-.02), (.09, .285, .075*g.uniform(.85, 1.1)), 0) for y in (-.29, 0, .29)]
+        stones(m, C, STONE, tone(g, len(C), .84, 1.), .016, .004, g)
+        ko_sculpt.put(m, "captain", (.02, 0, z_-.005), col=.95)
         return m
     piece("CaptainBier", captain, big=True)
     piece("TombDress", tombdress, big=True); piece("BarracksDress", barracksdress, big=True)

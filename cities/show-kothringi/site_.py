@@ -46,7 +46,7 @@ def piece(key, make, **meta):
     if key not in PIECES:
         m = make() if callable(make) else make
         n, built = m.count, sum(len(P[0]) for k in ("KoField", "KoStone", "KoRock", "KoReed", "KoFibre") for P in m.parts.get(k, ()))
-        if n > 6000 and built > .5*n:                        # a wall, a tower, a roof or a cave's side: stones and straw in relief are what it is made of
+        if n > 6000 and built > .25*n or key.startswith("Line"):                        # a wall, a tower, a roof or a cave's side: stones and straw in relief are what it is made of
             meta = {**meta, "big": True}
         if n > 40000:                                        # a whole house with its roof, or a hall
             meta["kind"] = "hall"

@@ -81,8 +81,8 @@ def models():
     piece("Joint", lambda: Q.joint(4.6, 3.6, 4)[0])
     piece("OldWall", oldwall)
     for i, (p, r) in enumerate((("reaching", 1.0), ("singer", .85), ("drummer", .8), ("listening", 1.05))):
-        piece(f"Figure{i}", lambda p=p, r=r: V.figure(p, r*.55, .02, 9000), big=True)
-    piece("Reader", lambda: V.figure("reader", 0, .02, 8000), big=True)
+        piece(f"Figure{i}", lambda p=p: carved(p), big=True)
+    piece("Reader", lambda: carved("reader"), big=True)
     piece("RingWall", lambda: ringwall())
     piece("Bier", lambda: G.bier(seed=1, lid="slid"))
     piece("BierShut", lambda: G.bier(seed=2, lid="shut"))
@@ -131,9 +131,20 @@ def behind():
     return m
 
 
+def carved(name, scale=1.25):
+    """A figure of ko_sculpt.py at the size of those who cut it, a quarter over life."""
+    import ko_sculpt
+    m = Mesh()
+    ko_sculpt.put(m, name, tall=None)
+    for k, L in m.parts.items():
+        m.parts[k] = [(P*scale, U, C, N) for P, U, C, N in L]
+    m.hull([(x*scale, y*scale, z*scale) for x in (-.32, .32) for y in (-.42, .3) for z in (0, 1.75)])
+    return m
+
+
 def rail():
     """Nine chimes on a bar hung across the vault, its foot over a walker's head."""
-    q = T.rail(1.35, (.28, .50), 9, 3, False)
+    q = T.rail(1.35, (.34, .58), 9, 3, False, beads=True)
     from ko_base import TIMBER, craft
     craft.member(q, (-1.0, 0, .035), (1.0, 0, .035), .075, .085, TIMBER, "beam1", arris=.008)      # the bar runs into the stone on both sides
     for s in (-.6, .6):

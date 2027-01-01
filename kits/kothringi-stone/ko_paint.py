@@ -198,10 +198,26 @@ MAKE["KoLamp"] = lamplight
 MAKE["KoDay"] = daylight
 MAKE["KoMoon"] = lambda: masonry.stone(masonry.of(PLAIN, base=(206, 212, 212), joint=(206, 212, 212), pale=(240, 244, 244), rough=.0014, pits=.2, stain=.16, moss=.03, grain="rock_05", depth=.2, seed=75))
 MAKE["KoLeaf"] = lambda: leaf.leaf(GREEN)
+CARVED = ("KoCaptain", "KoFigures")
+MAKE.update({k: None for k in CARVED})
 METRES = {"KoEmber": 1., "KoLamp": 1., "KoMoon": 4., "KoDay": 1., "KoLeaf": 2., "KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2., "KoWeave": 2., "KoRoot": 2.}
 
 
+def carved(out, k):
+    """A sheet that ko_sculpt.py has cut: its two pictures laid beside the painted ones."""
+    from PIL import Image
+    made, p = Path(__file__).resolve().parent/"made", Path(out)
+    im = Image.open(made/f"{k}_d.jpg").convert("RGB")
+    for n in (f"{k}.png", f"{k}_d.png"):
+        im.save(p/n)
+    n_ = np.asarray(Image.open(made/f"{k}_n.jpg").convert("RGB"))
+    Image.fromarray(np.dstack([n_, np.full(n_.shape[:2], 60, "u1")])).save(p/f"{k}_n.png")
+    return k
+
+
 def one(out, k):
+    if k in CARVED:
+        return carved(out, k)
     r = MAKE[k]()
     r = r[0] if isinstance(r, tuple) and isinstance(r[0], tuple) else r
     a = g = None

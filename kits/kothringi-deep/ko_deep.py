@@ -198,7 +198,17 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
             bars = [(s0-.13, s1+.13, z0-.12, z0+.005, .13), (s0-.11, s0+.005, z0, z1, .08), (s1-.005, s1+.11, z0, z1, .08)]
             if q.get("square"):
                 bars.append((s0-.13, s1+.13, z1-.005, z1+.12, .11))
-            stones(m, [[f(a, v(z), .10) for a, z in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))]+[f(a, v(z), -d*g.uniform(.85, 1.1)) for a, z in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))] for a0, a1, b0, b1, d in bars], STONE, tone(g, len(bars), .80, .98), .022, .008, g)
+            C = []
+            for a0, a1, b0, b1, d in bars:                       # no bar is one stone: short blocks, each of its own length and its own stand
+                long = a1-a0 > b1-b0
+                n = max(1, round((a1-a0 if long else b1-b0)/.27))
+                E_ = np.linspace(0, 1, n+1)
+                E_[1:-1] += g.uniform(-.22, .22, n-1)/n
+                for t0, t1 in zip(E_, E_[1:]):
+                    c0, c1, e0, e1 = (a0+(a1-a0)*t0+.003, a0+(a1-a0)*t1-.003, b0, b1) if long else (a0-g.uniform(0, .03), a1+g.uniform(0, .03), b0+(b1-b0)*t0+.003, b0+(b1-b0)*t1-.003)
+                    k_ = d*g.uniform(.72, 1.22)
+                    C.append([f(a, v(z), .10) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))]+[f(a, v(z), -k_) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))])
+            stones(m, C, STONE, tone(g, len(C), .70, .98), .026, .010, g)
         if q.get("frame", kind in ("door", "window")):
             surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.24, .07, .12, .27) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g)
         if q.get("day"):
