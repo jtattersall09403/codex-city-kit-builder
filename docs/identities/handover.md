@@ -116,7 +116,7 @@ All are of 30 December 2026. His own words are in [rulings.md](rulings.md), in [
 - **Whatever looks as if a player could take it, he can take.** No armour is made; a new weapon only on purpose, on a held one's workings ([what a player can take](README.md#what-a-player-can-take)).
 - **Hung herbs, fish and game are harvested where they hang**; hung tools and rope may be part of the room.
 - **Books are never a building material.** Most on a full shelf are one model; among them are real ones, each chosen by its title.
-- **Kits lend their parts to each other**, and no building is a copy.
+- **No kit is made for one place alone.** Every part is made for its general case and lent to whoever shares the identity or the material; no building is a copy.
 - **What others can use is shared the hour it works.**
 - **He is shown complete, furnished, lit scenes**, never single pieces.
 - **Velothi and Ayleid are built in Codex.**

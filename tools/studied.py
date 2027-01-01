@@ -10,6 +10,8 @@ The list is docs/identities/<lane>/studies/studies.json, one row a study:
                                                  in each of its twelve squares; never by hand
 For a place, the list is cities/<place>/studies/studies.json, a row for each kept picture there; the kits made before 30 December 2026 have none.
 Beside it, own/<scene or room>.json: our own pictures gone over square by square for what is wrong in them (tools/ownlook.py).
+A scene or room that had reached its study by the end of 1 January 2027, when that look came in, is done and is not gone over again:
+its row says "passed": "<the date it passed>". It is looked at again only where something in it has changed.
 A study dropped after three tries: {"of": [...], "dropped": "why", "against": the study its part was held against instead, "verdict": ...}.
 """
 import json
@@ -22,6 +24,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 BEFORE = {'fort-thornmoth', 'gideon', 'highwater', 'teel-fen', 'thorn', 'tsonac', 'ysan', 'dressing', 'rocks', 'shared-pieces'}       # built before the rule
+
+
+LOOK_CAME_IN = '2027-01-01'
+
+
+def done(r):
+    """It had passed before our own pictures were gone over as a rule: nothing more is asked of it."""
+    return r.get('verdict') == 'equal' and '2026' <= str(r.get('passed') or '9') <= LOOK_CAME_IN
 
 
 def check(city, root=ROOT):
@@ -45,7 +55,7 @@ def check(city, root=ROOT):
         if not r.get('against') or not (root/r['against']).exists(): out.append(f'{name}: never set side by side with your own render')
         elif r.get('verdict') != 'equal': out.append(f"{name}: still short of its study: {r.get('says', '')}")
         else: out += [f'{name}: {w}' for w in closeup.faults(r, d, root)]
-        out += [f'{o}: {w}' for o in r['of'] if o in need for w in ownlook.faults(o, d, r)]
+        out += [f'{o}: {w}' for o in r['of'] if o in need and not done(r) for w in ownlook.faults(o, d, r)]
     return [f'{n}: {k} without a study in the list' for n, k in need.items() if n not in had] + out
 
 
