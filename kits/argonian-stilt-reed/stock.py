@@ -73,7 +73,7 @@ PAINT = {
     "SrDay": (glass.sky, 2.),
     "SrYarn": (lambda: yarn.weave(yarn.Weave(stain=.45, seed=4)), 2.),
     "SrEmber": (embers.embers, 1.),
-    "SrHung": (lambda: hung.hung(hung.Hung(leaf=(96, 114, 58), seed=21)), 1.),
+    "SrHung": (lambda: hung.hung(hung.Hung(leaf=(88, 98, 58), brown=(132, 92, 62), fine=True, seed=21)), 1.),
 }
 SIZE = {"SrHung": 2048, "SrWood": 2048, "SrDark": 2048, "SrYarn": 2048, "SrReed": 2048, "SrWattle": 2048, "SrChar": 2048, "SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
 LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=30, spec=.3, solid="wood"), "SrReed": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True),

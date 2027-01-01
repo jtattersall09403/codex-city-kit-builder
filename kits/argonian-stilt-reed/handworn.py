@@ -48,7 +48,7 @@ stock.PAINT.update({
     "SrSear": (lambda: weathered.burned(seed=67, burnt=.40, deep=.30, ash=.06), 2.),
     "SrBlind": (lambda: weathered.blind(cane=.0115, tie=.078, deep=1.9), 1.),
     "SrHearth": (lambda: masonry.stone(OLD, 2048), 2.),
-    "SrRust": (lambda: metal.metal(metal.Metal(base=(58, 50, 47), bright=(112, 98, 90), skin=(40, 33, 31), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.58, gloss=.42, seed=33)), metal.METRES),
+    "SrRust": (lambda: metal.metal(metal.Metal(base=(58, 50, 47), bright=(112, 98, 90), skin=(40, 33, 31), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.36, grain=1., rusty=(98, 62, 42), gloss=.42, seed=33)), metal.METRES),
     "SrNet": (net.fine, 1.),
     "SrSeine": (lambda: net.fine(1024, 9, thick=.0092, mesh=.07), 1.),          # the same net for what hangs far off: thin twine is gone from a small picture of it
     "SrFlake": (lambda: weathered.flaked(rim=1.), 2.),
@@ -411,7 +411,7 @@ def onions(m, p, n=11, r=.036, seed=0, col=(.98, .78, .56)):
     g = np.random.default_rng([68, seed])
     p = V(*p)
     L = n*r*.62+.05
-    craft.rope(m, [p, p+V(.004, 0, -L*.5), p-Z*L], .008, REED, sides=5, tail=False, col=.9)
+    craft.rope(m, [p, p+V(.004, 0, -L*.5), p-Z*(L-.03)], .008, REED, sides=5, tail=False, col=.9)
     for k in range(n):
         a = k*2.4+g.uniform(-.3, .3)
         q = r*g.uniform(.84, 1.16)
@@ -419,8 +419,35 @@ def onions(m, p, n=11, r=.036, seed=0, col=(.98, .78, .56)):
         root = p-Z*(.035+k*r*.62)
         f = unit(e*.9-Z*g.uniform(.35, .8))
         c = np.asarray(col)*g.uniform(.72, 1.08)*np.array([1., g.uniform(.86, 1.1), g.uniform(.8, 1.1)])
-        craft.turned(m, root, f, [(0, q*.10), (q*.42, q*.16), (q*.66, q*.50), (q*.98, q*.90), (q*1.42, q*1.02), (q*1.84, q*.80), (q*2.12, q*.34), (q*2.18, .003)], SKINNED, "horn", 12, c)
+        craft.turned(m, root, f, [(0, q*.10), (q*.42, q*.16), (q*.66, q*.50), (q*.98, q*.90), (q*1.42, q*1.02), (q*1.84, q*.80), (q*2.12, q*.34), (q*2.18, .003)], GOODS, "sack", 12, c)
+        b = unit(np.cross(f, Z))
+        for j in range(3):          # its top, dried to strips, and a skin come half away from it
+            w = e*g.uniform(-.1, .5)+b*g.uniform(-.8, .8)
+            t = [root+f*q*.3, root+Z*.022+w*.018, root+Z*g.uniform(.03, .05)+w*.040, root-Z*g.uniform(-.01, .03)+w*g.uniform(.055, .080)]
+            craft.rope(m, t, .0030, REED, sides=3, col=np.array([1., .84, .58])*g.uniform(.6, 1.))
+        h = unit(np.cross(f, b))*g.choice([-1, 1])
+        s_ = [root+f*q*u+h*q*r_+b*q*v for u, r_, v in ((.9, .88, -.45), (.9, .88, .45), (1.75, 1.22, .30), (1.85, 1.16, -.28))]
+        for t in (s_, s_[::-1]):
+            m.poly(GOODS.mat, t, [(u, float(GOODS.v("sack", v))) for u, v in ((.1, .2), (.14, .2), (.14, .8), (.1, .8))], c*1.2)
     return L
+
+
+def runner(w=1.5, l=.8, seed=0, col=(.66, .57, .43), band=(.50, .30, .20)):
+    """A floor mat with a body: plaited close, doubled under, a plait as thick as a thumb sewn round its edge with a stitch at every hand's breadth, its warp ends knotted."""
+    import gear
+    m = Mesh()
+    up = .014
+    m.add(gear.matfloor(w, l, seed, gear.RIVER, "cane", 2.2, np.asarray(col)*1.15, .09), (0, 0, up))
+    R = np.random.default_rng([71, seed])
+    c = [V(s*w/2, t*l/2, .017) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]
+    ring = [a+(b-a)*t+V(R.uniform(-.006, .006), R.uniform(-.006, .006), R.uniform(0, .004)) for a, b in zip(c, c[1:]) for t in np.linspace(0, 1, 9)[:-1]]
+    ring.append(ring[0])
+    for k in (0, 1):          # two strands laid together
+        craft.rope(m, [p*V(1-k*.03/w*2, 1-k*.03/l*2, 1)+Z*.004*k for p in ring], .017-.003*k, REED, sides=6, tail=False, col=np.asarray(col)*(.95 if k else 1.25))
+    for a, b in zip(ring, ring[1:]):
+        for t in (.25, .75):
+            weave.lash(m, a+(b-a)*t, unit(b-a), .0178, 1, .0042, 0, per=7, sides=3, col=np.asarray(band)*1.1)
+    return m
 
 
 # ------------------------------------------------------------------------------------------------- cloth

@@ -596,7 +596,8 @@ def RoofHouse(r):
 
 def HullHouse(r):
     d = D(r)
-    d("LineC", lambda: hang.line(1.35, ["onion", "fish", "herb", "onion", "fish"], 7, 21), (.10, -.92, 2.55), .34, "supper for a month")
+    d("LineC", lambda: hang.line(1.35, ["onion", "fish", "herb", "fish", "onion"], 7, 21), (.10, -.92, 2.55), .34, "supper for a month")
+    d("LineCords", lambda: hang.cords(.34, 1.1), (.10, -.92, 2.55), .34, "its cords")
     d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 5, .016, .20, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
     d("CoilK", lambda: hang.coil(.26, 4, .026, 4), (-1.95, -.35, 0), 0, "hauling cable")
     d("BagA", lambda: handworn.netsack(.20, .58, 6, .8), (.02, 1.02, 2.80), 0, "a bag of floats")
@@ -624,10 +625,10 @@ def HullHouse(r):
     d.lay("ledge", (-1.48, 1.955, .815), 0., .32, .30, "kitchen", ["saxhleel metal pot"], "the stew pot, off the fire")
     d.lay("ledge-2", (-.62, 1.955, .815), 0., .34, .30, "kitchen", ["pot#2", "bowl"], "a pot and a bowl on the warm end")
     d("LowBed", lambda: handworn.bedding(1.9, .82, (.42, .28, .18), 15, pushed=.34, tick=(.56, .46, .34), sheet=(.58, .50, .38), boards=.16, fall=.20), (1.25, -1.28, 0), 0, "the grandmother's, on boards by the warm end")
-    d("MatA", lambda: bone.rushmat(1.5, .8, 11, .026, (.66, .57, .43)), (.75, .98, 0), 0, "a mat")
+    d("MatA", lambda: handworn.runner(1.5, .8, 11), (.75, .98, 0), 0, "a mat")
     d("MatCobbles", lambda: handworn.flags(1.50, .62, 3), (-.98, .99, .002), 0, "a floor of flat stones where sparks fall")
     d("MatCrumbs", lambda: base.many([lambda m: handworn.crumbs(m, 3.2, 1.3, 4, 90, straw=.12)]), (-1.1, .35, 0), .1, "what falls from a basket of kindling")
-    d("MatB", lambda: bone.rushmat(1.8, .75, 12, .026, (.62, .53, .40)), (-.6, -.95, 0), .04, "a mat")
+    d("MatB", lambda: handworn.runner(1.8, .75, 12, (.62, .53, .40), (.30, .30, .26)), (-.6, -.95, 0), .04, "a mat")
     d("CoilA", lambda: hang.coil(.33, 7, .027), (-1.66, -1.52, 0), 0, "hauling cable, by the chest")
     d("CoilT", lambda: hang.coil(.19, 5, .016, 7), (-.42, .02, .76), 0, "the line that is being spliced")
     d("CoilU", lambda: hang.coil(.24, 4, .022, 8), (-.62, -.02, 0), 0, "cable under the table")

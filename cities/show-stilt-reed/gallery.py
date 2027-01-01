@@ -42,6 +42,24 @@ def build():
         if i != 3:
             s.put(f"Burnt{i}", lambda a=a, b=b, i=i: burnt.pales([(x, y, g(x, y)) for x, y in ((b, -15.2+.5*math.sin(b*.5)), ((a+b)/2, -15.2+.5*math.sin((a+b)*.25)), (a, -15.2+.5*math.sin(a*.5)))], 1.8, seed=i, every=.34), (0, 0, 0), 0, f"burnt stakes {i}")
     s.put("JettyB", lambda: works.jetty([(0, 0), (0, -5.6)], 1.8, burnt.SEAR, REED, z=.75, start=False, foot=-2.2, post=burnt.pile), (3.2, -14.6, 0), 0, "the landing")
+    def ramp():          # from the landing's boards down to the yard: two bearers let into a sill on the ground, planks across them with a foot-batten nailed to every other
+        m, low = Mesh(), g(3.2, -12.5)
+        a, b = V(0, -.06, .70), V(0, 2.1, low+.06)
+        n = unit(np.cross(V(1, 0, 0), b-a))
+        craft.member(m, V(-1.15, 2.12, low-.02), V(1.15, 2.12, low-.02), .24, .20, burnt.SEAR, "beam0", arris=.02, col=.85)
+        craft.member(m, V(-1.0, .10, low+.02), V(1.0, .10, low+.02), .22, .18, burnt.SEAR, "beam1", arris=.02, col=.8)
+        for x in (-.70, .70):
+            craft.member(m, a+V(x, 0, -.10), b+V(x, 0, -.02), .13, .15, burnt.SEAR, "beam1", arris=.012, col=.85, seed=int(x*9))
+            craft.member(m, V(x, .10, low), V(x, .10, .62), .15, .15, burnt.SEAR, "beam0", arris=.012, col=.85)
+        k = 11
+        for i in range(k):
+            p = a+(b-a)*(i+.5)/k+n*.02
+            craft.member(m, p+V(-.90+.05*(i*3 % 4)*.5, 0, 0), p+V(.90-.05*(i*5 % 3)*.5, 0, 0), .185, .045, WOOD, works.BOARDS[i % 4], arris=.007, up=n, col=np.array([.60, .44, .31])*(.75+.13*(i*7 % 4)), seed=i)
+            if i % 2:
+                craft.member(m, p+V(-.6, .03, .03), p+V(.6, .03, .03), .05, .035, WOOD, "beam0", arris=.004, up=n, col=.5)
+        m.hull([a+V(x, 0, z) for x in (-.9, .9) for z in (-.2, .04)]+[b+V(x, 0, z) for x in (-.9, .9) for z in (-.2, .04)])
+        return m
+    s.put("RampB", ramp, (3.2, -14.6, 0), 0, "the landing's ramp down to the yard")
     s.put("CanoeB", lambda: handworn.dim(water.boat(4.8, 1.15, .50, WOOD, "lapped", seats=2, seed=8, deep=.12), (1.05, .70, .47), ("SrWood",)), (5.0, -18.6, -.02), 1.5, "a canoe")
     for i, (x, y) in enumerate(((-1.6, -7.4), (-.4, -8.0), (.8, -7.2))):
         s.put(f"GraveB{i}", lambda i=i: burnt.marker((2.3, 2.8, 2.0)[i], .15, i+2), (x, y, g(x, y)), i, f"a burnt grave-post {i}")

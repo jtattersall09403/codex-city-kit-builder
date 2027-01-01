@@ -280,8 +280,10 @@ def headframe(high=6.0, w=2.6, seed=0):
             f = unit(head-foot)
             for z in (.36, .70):
                 p = foot+(head-foot)*((high*z+.2)/(high+.2))
-                for e in (V(1, 0, 0), V(0, 1, 0)):
-                    craft.wrap(m, p, unit(f*(1 if e[0] else -1)+e*q), .30, .30, 2, REED, .024, up=np.cross(f, e), col=.85, seed=int(z*9)+q)
+                for k in (-1, 1):          # round the leg over and under the rails, and round each rail beside it: every turn lies on its wood
+                    craft.wrap(m, p+f*k*.145, f, .285, .285, 3, REED, .022, up=(0, 1, 0), col=.85, seed=int(z*9)+q+k)
+                for e in (V(-q, 0, 0), V(0, -s, 0)):
+                    craft.wrap(m, p+e*.21, e, .180, .180, 3, REED, .020, col=.85, seed=int(z*9)+q)
             for e in (V(0, s, 0),):
                 p = foot+(head-foot)*.955+e*.135
                 craft.member(m, p-f*.24, p+f*.24, .17, .014, IRON, "plate", up=e, arris=0, col=.85)

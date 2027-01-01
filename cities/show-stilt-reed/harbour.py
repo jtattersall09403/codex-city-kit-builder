@@ -14,11 +14,36 @@ HTURN = math.pi+.42
 HULL = dict(l=12.6, b=5.2, d=2.75, cut=.24, enddoor=0., post=.6, seed=2, lights=((1, .47, .66), (1, .73, .66), (-1, .62, .66)))
 
 
-def ground(x, y):
+PITS = ((12.6, -5.2, 1.3), (11.4, -12.9, 1.4), (8.6, -15.6, 1.5), (13.4, -.4, 1.1), (9.6, -19.0, 1.6))          # where the haulers' feet and keels have worn the bank down to the water
+
+
+def _plain(x, y):
     west = np.where(y > -.2, np.interp(y, [-.2, 0, 6.2, 9, 20, 46], [-3., -3., 1.0, 1.4, 1.9, 2.6]), -3.0)
     e = x-6.2+.9*np.sin(y*.21)
     east = np.interp(e, [-6, -1, 3, 5.6, 8.6, 28, 46], [-3.0, -2.6, -.9, .45, 1.0, 1.04, 2.0])+.02*np.sin(x*1.1)*np.cos(y*.9)
     return np.where(x < 0, np.maximum(west, np.where(x > -4, east, -9)), np.maximum(east, np.where(y > 8, np.interp(x, [0, 6], [1., -3]), -9)))
+
+
+def _bank(x, y):
+    """The plain bank pushed out in tongues and eaten into hollows, a wide spit of mud to the south; quiet under the slips and the ship's house."""
+    calm = np.clip((4.4-y)/2., 0, 1)*(1-.92*np.exp(-((y+9.)/1.9)**2))*(1-.5*np.exp(-((y+3.2)/1.8)**2))
+    push = calm*(.80*np.sin(y*.83+.6)+.55*np.sin(y*1.71+2.)+.30*np.sin(y*2.9+x*.4))
+    k = np.clip((-10.6-y)/4.2, 0, 1)
+    k = k*k*(3-2*k)
+    push = push+6.4*k
+    h = _plain(np.where(x > 0, np.maximum(x+push*np.clip((15-x)/4, 0, 1), .001), x), y)
+    h = np.where((h < .45) & (x > 0), h*(1-.58*k)+.10*k*np.sin(x*2.1+y*.7)*np.sin(y*2.3-x*.6), h)          # the spit shelves out a long way, and comes up in lumps
+    for a, b, r in PITS:
+        h = h-(h+.12)*np.exp(-((x-a)**2+(y-b)**2)/r**2*1.6)*(h > -.12)
+    return h
+
+
+def ground(x, y):
+    """The bank as the land has it: a height at every metre and straight between them, so what is laid on it lies on it."""
+    x, y = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float))
+    i, j = np.floor(x), np.floor(y)
+    u, v = x-i, y-j
+    return (_bank(i, j)*(1-u)+_bank(i+1, j)*u)*(1-v)+(_bank(i, j+1)*(1-u)+_bank(i+1, j+1)*u)*v
 
 
 def turned(p, a, at):
@@ -40,8 +65,11 @@ def build():
         s.put("Quay", lambda: handworn.rebrick(_pale(old.quay(4.8, 4.2, QZ))), (X0+BAYW*i, 0, 0), 0, f"quay {i}")
     s.put("WaterStair", lambda: _pale(old.waterstair(3.6, QZ, -3.)), (X0+2.4, -4.2, 0), 0, "the water stairs")
     vx = X0+BAYW*2.5
-    s.put("DeckVault", lambda: landing(), (vx+2.4-2.4+2.4, -1.25, QZ), 0, "the timber landing before the vaults")
-    s.put("LegsVault", lambda: frame.piles([(x, -2.2) for x in (vx-2.1, vx+.9, vx+3.9, vx+6.9)], -3., ARCHON, 0., top=QZ-.26), (0, 0, 0), 0, "legs of the timber landing")
+    for i in (2, 3, 4):
+        s.put(f"QuayFront{i % 2}", lambda i=i: quayfront(i % 2), (X0+BAYW*i, 0, 0), 0, f"the quay before the vaults {i}", kind="building")
+    s.put("QuayStair", quaystair, (X0+BAYW*NB, -1.72, 0), 0, "the broad stair from the quay into the water")
+    for i, x in enumerate((X0+10.3, X0+19.4)):
+        s.put("RopePosts", ropeposts, (x, -2.52, QZ), 0, f"posts and a rope at the quay's edge {i}")
     for i in range(NB):          # one door leads in; the others are stores that another place opens: here each has its leaf, and only these two are used
         x = X0+BAYW*i+2.4
         if i == 2:
@@ -53,8 +81,8 @@ def build():
     for i in range(2, NB):
         if i != 2:
             s.put("LeafUnder", under, (X0+BAYW*i+2.4, .86, -3.0), 0, f"a store's door under the water {i}")
-        s.put("LampStoneH", lambda: old.lampstone(1.4, 2), (X0+BAYW*i, -1.35, -3.0), i, f"lamp stone on the harbour floor {i}")
-        if i % 2 == 0: s.light(f"harbour/lampstone{i}", (X0+BAYW*i, -1.3, -2.1), (.50, .95, .85), 2.4, 1.1, "the lamp stone")
+        s.put("LampStoneH", lambda: old.lampstone(1.4, 2), (X0+BAYW*i+3.3, -3.9, -3.0), i, f"lamp stone on the harbour floor {i}")
+        if i % 2 == 0: s.light(f"harbour/lampstone{i}", (X0+BAYW*i+3.3, -3.95, -2.1), (.72, .95, .72), 1.1, 1.1, "the lamp stone")
     s.put("BenchFloor", lambda: old.bench(1.9, 1, shrine=True), (-8.5, -5.8, -3.0), .3, "bench and shrine on the harbour floor")
     s.put("BenchFloor2", lambda: old.bench(1.9, 2), (-13.5, -6.6, -3.0), -.2, "a bench on the harbour floor")
     s.put("StairRoof", lambda: frame.stair(4.0, 4.0, 1.2, ARCHON, "ns"), (X0-4.2, -1.2, QZ), 0, "stair to the roof road, as high as its parapet")
@@ -79,7 +107,7 @@ def build():
     s.put("RoofCounter", lambda: gear.counter(2.2, .7, ARCHON, 2, "mat"), (X0+BAYW*3.9, 1.9, RZ), 0, "the pearl-seller's counter")
     s.put("RoofLamp", lambda: gear.lamp(ARCHON, "post"), (X0+BAYW*.6, .55, RZ), 0, "lamp on the roof road")
     s.put("RoofLamp", None, (X0+BAYW*4.7, .55, RZ), 0, "lamp on the roof road, east")
-    s.put("Hoist", hoist, (X0+BAYW*1.18, .75, RZ), .50, "the jib crane over the quay")
+    s.put("Hoist", lambda: hoist(4.35), (X0+BAYW*1.18, .75, RZ), .80, "the jib crane over the quay")
     s.put("QuayLamp", lambda: gear.lamp(ARCHON, "post"), (X0+7.0, -3.4, QZ), math.pi/2, "lamp on the quay")
     for i, x in enumerate((X0+.8, X0+5.2, X0+9.2)):
         s.put("Bollard", bollard, (x, -3.75, QZ), i, f"a bollard {i}")
@@ -87,7 +115,7 @@ def build():
     east(s, g)
     import extra
     extra.harbour(s, g)
-    base.jungle(s, ground, [(7, -14, 32, 17), (-33, -12, 0, 7.5)], 15, near=9., trees=120, low=170)
+    base.jungle(s, _plain, [(7, -14, 32, 17), (-33, -12, 0, 7.5)], 15, near=9., trees=120, low=170)
     return s
 
 
@@ -99,20 +127,109 @@ def _pale(m):
     return m
 
 
-def landing(w=9.6, l=2.4, gap=(3.0, 4.6)):
-    """The timber landing, railed like a ship's side: square posts let through the deck, a broad top rail, a mid rail, braces, each joint bound."""
-    m = frame.deck(w, l, who=ARCHON, edges="", seed=2)
-    y, tone = -l/2+.07, np.array([1., .92, .80])
-    for k, (a, b) in enumerate(((-w/2+.08, -w/2+gap[0]), (-w/2+gap[1], w/2-.08))):
-        n = max(1, round((b-a)/1.55))
-        X = np.linspace(a, b, n+1)
-        for i, x in enumerate(X):
-            handworn.hewn(m, (x, y, -.34), (x, y, 1.10+.03*((i*7+k) % 3)), .078, WOOD, sides=6, seed=i+9*k, taper=.94, steps=3, col=tone*(.82+.10*((i*5+k) % 3)))
-            craft.bind(m, (x, y, .95), Z, .078, 4, REED, .012, col=.85)
-        for x0, x1 in zip(X, X[1:]):
-            craft.member(m, V(x0-.06, y-.02, 1.0), V(x1+.06, y-.02, 1.0+.012*math.sin(9*x0)), .135, .085, WOOD, "beam0", arris=.012, col=tone*.95)
-            craft.member(m, V(x0, y-.06, .50), V(x1, y-.06, .52), .045, .115, WOOD, "beam1", arris=.008, col=tone*.80)
-        m.solid(((a+b)/2, y, .5), (b-a, .14, 1.0))
+def quayfront(seed=0, w=4.8, deep=2.8, half=1.3, spring=-.34, rise=1.0, low=-3.):
+    """One bay of the quay before the vaults, x from 0 to w, its face at y = -deep: a solid mass of old stone down to the harbour floor with a low arch through it to the swimmers' door, its ring set in the
+    wall, a worn coping over it, slime and moss up from the tide. Set end to end, the courses and the coping run on."""
+    m = Mesh()
+    R = chance(("quayfront", seed))
+    at = lambda x: spring+rise*math.sqrt(max(0., 1-((x-w/2)/half)**2)) if abs(x-w/2) < half else low
+    X = np.unique(np.r_[np.linspace(0, w/2-half, 4), w/2-half*np.cos(np.linspace(0, math.pi, 19)), np.linspace(w/2+half, w, 4)])
+    top = QZ-.03
+    moss = lambda P: np.clip(old._weather(P, .22)*(.72+.20*np.clip(np.asarray(P).reshape(-1, 3)[:, 2:3], 0, 1))*np.array([.80, .84, .66]), 0, 1)
+    def panel(P, uv, look, n):
+        P = np.array(P)
+        q = mesh.normal(P) @ np.asarray(n, float) > 0
+        m.quad(WHITE, *(P if q else P[::-1]), uv if q else uv[::-1], look(P) if q else look(P)[::-1])
+    for x0, x1 in zip(X, X[1:]):
+        inside = abs((x0+x1)/2-w/2) < half
+        a, b = (at(x0), at(x1)) if inside else (low, low)
+        a, b = (spring if inside and abs(abs(x0-w/2)-half) < 1e-6 else a), (spring if inside and abs(abs(x1-w/2)-half) < 1e-6 else b)
+        K = np.linspace(0, 1, 4 if inside else 10)
+        for k, l in zip(K, K[1:]):
+            P = [(x0, -deep, a+(top-a)*k), (x1, -deep, b+(top-b)*k), (x1, -deep, b+(top-b)*l), (x0, -deep, a+(top-a)*l)]
+            panel(P, [(p[0]/4+.31*seed, p[2]/4) for p in P], moss, (0, -1, 0))
+        if inside:          # the vault's soffit
+            s = (x0-w/2)*.9
+            for y0, y1 in ((-deep, -deep*.55), (-deep*.55, 0)):
+                P = [(x0, y0, a), (x1, y0, b), (x1, y1, b), (x0, y1, a)]
+                panel(P, [(p[1]/4, (s+p[0]-x0)/4+.1) for p in P], lambda P: moss(P)*(.62+.34*(np.array(P)[:, 1:2]/-deep)), (w/2-x0/2-x1/2, 0, spring-.6-(a+b)/2))
+    for s in (-1, 1):          # its walls under the spring
+        x = w/2+s*half
+        for z0, z1 in ((low, -1.2), (-1.2, spring)):
+            P = [(x, -deep, z0), (x, 0, z0), (x, 0, z1), (x, -deep, z1)]
+            panel(P, [(p[1]/4, p[2]/4) for p in P], lambda P: moss(P)*(.5+.4*(np.array(P)[:, 1:2]/-deep)), (-s, 0, 0))
+        x = w/2+s*w/2          # and its ends
+        for z0, z1 in ((low, -1.), (-1., 0), (0, top)):
+            P = [(x, -deep, z0), (x, 0, z0), (x, 0, z1), (x, -deep, z1)]
+            panel(P, [(p[1]/4+.2, p[2]/4) for p in P], moss, (s, 0, 0))
+    mason.arch(m, (w/2, -deep, spring), half, rise, .30, .5, .085, 13, col=np.array([.78, .80, .64]), seed=seed)
+    for s in (-1, 1):          # the stones its ring springs from, and quoins of other courses standing proud
+        craft.member(m, V(w/2+s*(half+.17), -deep+.10, spring-.16), V(w/2+s*(half+.17), -deep+.10, spring+.02), .42, .40, old.STONE, "all", arris=.025, col=np.array([.60, .64, .50]), up=(0, 1, 0), seed=s+seed)
+    for k in range(9):
+        x = R.choice([R.uniform(.25, .75), R.uniform(w-.75, w-.25)]) if k % 3 else w/2+R.uniform(-.9, .9)
+        z = R.choice([.12, .38, .64]) if k % 3 else .88
+        l = R.uniform(.34, .56)
+        craft.member(m, V(x-l/2, -deep+.07, z), V(x+l/2, -deep+.07, z), .22, .21, old.STONE, "all", arris=.03, col=np.array([.74, .76, .60])*R.uniform(.75, 1.1), seed=k+9*seed)
+    x = 0.          # the coping, each stone its own length, its edge worn
+    while x < w-.01:
+        l = min(R.uniform(.78, 1.15), w-x)
+        l = w-x if w-x-l < .5 else l
+        craft.member(m, V(x+.008, -deep+.21, QZ-.05+R.uniform(-.008, .008)), V(x+l-.008, -deep+.21, QZ-.05+R.uniform(-.008, .008)), .62, .22, old.STONE, "all", arris=.035, col=np.array([1.02, .96, .84])*R.uniform(.84, 1.04), seed=int(x*31)+seed)
+        x += l
+    for i in range(6):          # the paving
+        for j in range(3):
+            P = [V(w*i/6, -deep+.5+(deep-.5)*j/3, QZ), V(w*(i+1)/6, -deep+.5+(deep-.5)*j/3, QZ), V(w*(i+1)/6, -deep+.5+(deep-.5)*(j+1)/3, QZ), V(w*i/6, -deep+.5+(deep-.5)*(j+1)/3, QZ)]
+            m.quad(WHITE, *P, None, np.array([.98, .90, .78])*R.uniform(.80, .95))
+    for x in (.42,):          # a mooring ring as broad as a shield, and the rust under it
+        c = V(x, -deep-.07, .50)
+        craft.rope(m, [c+V(.19*math.sin(a), -.03*math.cos(a), .19*math.cos(a)) for a in np.linspace(0, math.tau, 15)], .026, IRON, "bar", sides=6, tail=False, col=.7)
+        craft.pin(m, c+V(0, .12, .19), c+V(0, -.06, .19), .04, IRON, "bar")
+        craft.turned(m, c+V(0, .055, .19), (0, -1, 0), [(0, .10), (.03, .10), (.04, .07)], IRON, "plate", sides=10, col=.7)
+    m.solid((w/2, -deep/2, (QZ+spring+rise)/2+.02), (w, deep, QZ-spring-rise-.04))
+    for s in (-1, 1):
+        q = w/2-half
+        m.solid((w/2+s*(half+q/2), -deep/2, (QZ+low)/2), (q, deep, QZ-low))
+    return m
+
+
+def quaystair(w=1.9, low=-3.):
+    """The broad stair at the quay's end, along its wall and down into the water, towards +x: solid under its steps, its cheek dressed."""
+    m = Mesh()
+    R = chance("quaystair")
+    n, run = round((QZ-low)/.20), .36
+    for i in range(n):
+        h = QZ-(i+1)*(QZ-low)/n
+        pale = np.array([1.06, 1.0, .88])*R.uniform(.84, 1.) if h > .2 else np.array([.54, .60, .44]) if h > -.3 else np.array([.56, .62, .50])
+        for k in range(2):          # two stones to a step, their noses worn
+            a, b = ((-w/2, .1), (.115, w/2))[k] if i % 2 else ((-w/2, -.25), (-.235, w/2))[k]
+            craft.member(m, V(run*(i+.5), a, h-.10), V(run*(i+.5), b, h-.10), run+.05, .20, old.STONE, "all", arris=.03, ends=(True, True), col=pale*R.uniform(.9, 1.05), seed=i*2+k)
+        m.solid((run*(i+.5), 0, h-.3), (run, w, .6))
+        for s in (-1, 1):          # the wall they stand on
+            y = s*(w/2-.004)
+            for z0, z1 in ((low, low+(h-.01-low)*.5), (low+(h-.01-low)*.5, h-.01)):
+                if z1-z0 < .05:
+                    continue
+                P = np.array([(run*i, y, z0), (run*(i+1), y, z0), (run*(i+1), y, z1), (run*i, y, z1)])
+                c = np.clip(old._weather(P, .22)*.80*np.array([.80, .84, .66]), 0, 1)
+                uv = [(p[0]/4+.1, p[2]/4) for p in P]
+                m.quad(WHITE, *(P if s < 0 else P[::-1]), uv if s < 0 else uv[::-1], c if s < 0 else c[::-1])
+    return m
+
+
+def ropeposts(n=4, step=1.25, seed=0):
+    """Short posts at a quay's edge along x with a slack rope from one to the next."""
+    m = Mesh()
+    R = chance(("ropeposts", seed))
+    T = []
+    for i in range(n):
+        x = step*i+R.uniform(-.1, .1)
+        h = R.uniform(.82, .96)
+        handworn.hewn(m, (x, 0, -.02), (x+R.uniform(-.04, .04), R.uniform(-.03, .03), h), .060, WOOD, sides=7, seed=i+seed, steps=3, col=np.array([.62, .52, .42]))
+        craft.bind(m, (x, 0, h-.16), Z, .062, 3, REED, .013, col=.8)
+        T.append(V(x, -.05, h-.16))
+    for a, b in zip(T, T[1:]):
+        craft.rope(m, craft.sag(a, b, .16, 7), .016, REED, sides=5, tail=False, col=.8)
+    m.solid((step*(n-1)/2, 0, .45), (step*(n-1)+.1, .12, .9))
     return m
 
 
@@ -213,7 +330,7 @@ def bollard():
     return m
 
 
-def hoist():
+def hoist(drop=2.70):
     """A jib crane on the roof's edge: a post in a braced frame, a long jib that leans out along -y with a strut under it and two ties over it, an iron wheel at its nose, a windlass at its foot, and a pallet of goods in its sling."""
     m = Mesh()
     top, nose, foot = V(0, .35, 3.1), V(0, -4.6, 3.35), V(0, .1, .75)
@@ -238,7 +355,7 @@ def hoist():
         craft.rope(m, [V(s_*.56, .72, .95), V(s_*.60, .98, 1.22), V(s_*.84, .98, 1.22)], .022, IRON, "bar", sides=5, tail=False)
     for i in range(8):
         craft.rope(m, [V(-.2+.055*i, .72+.13*math.sin(a), .95+.13*math.cos(a)) for a in np.linspace(0, 6.28, 9)], .026, REED, sides=4, tail=False)
-    d = c+V(0, -.24, -2.70)
+    d = c+V(0, -.24, -drop)
     craft.rope(m, [V(.05, .62, 1.05), V(0, .30, 1.3), foot*.5+nose*.5+Z*.20, c+V(0, .10, .24), c+V(0, -.18, .16), c+V(0, -.24, 0), d], .026, REED, sides=5, tail=False)
     craft.rope(m, [d+V(0, .02+.09*math.sin(a), -.09+.09*math.cos(a)) for a in np.linspace(.4, 5.2, 9)], .022, IRON, "bar", sides=5, tail=False)
     z = d[2]-1.25          # the pallet: three bearers, seven boards, a crate, a bale and a jar on it, four ropes to the hook
@@ -282,7 +399,7 @@ def east(s, g):
     s.put("HaulRope", lambda: base.many([lambda m: craft.rope(m, craft.sag(V(x-.6, y, g(x, y)+.6), V(*turned((.4, 0), 0., (12.0, -9.0)), 1.05), .25, 8), .032, REED, sides=5)]), (0, 0, 0), 0, "the hauling rope")
     s.put("SlipBoat", lambda: water.boat(5.6, 1.7, .62, WOOD, "lapped", oars=True, seed=6), (*turned((-2.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
     for key, make, px, py, dz, a, what in (          # the shore itself: what a haulers' beach is covered with
-            ("RackEast", lambda: water.rack(3.2, 2.1, SOUL, seed=9), 17.6, -1.6, 0, .5, "a fish rack on the shore"),
+            ("RackEast", lambda: smoked(water.rack(3.2, 2.1, SOUL, seed=9)), 17.6, -1.6, 0, .5, "a fish rack on the shore"),
             ("RackEast", None, 14.0, -4.0, 0, 1.4, "a fish rack by the slip"),
             ("StallSail", lambda: handworn.awning(3.4, 2.6, 2.6, .35, 3, patches=9, bury=.3), 24.6, -2.6, 0, -.5, "the haulers' stall under a sail"),
             ("StallCounter", lambda: gear.counter(2.6, .75, SOUL, 8, "plank"), 24.5, -3.0, 0, -.5, "the haulers' counter"),
@@ -310,6 +427,34 @@ def east(s, g):
             ("FireEast", lambda: gear.hearth(1.3, 1.1, SOUL, seed=12), 18.4, 3.4, 0, "the haulers' fire"),
             ("LampEastH", lambda: gear.lamp(SOUL, "post"), 13.4, 4.8, 0, "lamp by the hull")):
         s.put(key, make, (px, py, g(px, py)), a, what)
+
+
+def smoked(m):
+    """A rack whose fish have hung in the smoke: brown ones of three makes, and one in six still silver."""
+    m.hung = [(a, p, y, (1, 2, 4, 1, 4, 2, 3)[i*5 % 7]) for i, (a, p, y, k) in enumerate(m.hung)]
+    return m
+
+
+def sledge(l=2.3, w=.95):
+    """What nets and wood are dragged up the mud on: two runners hewn out of crooked boughs, five bearers bound across them, a worn floor, a stake at each corner, its rope thrown forward. Along x, its nose to -x."""
+    m = Mesh()
+    for s in (-1, 1):
+        P = [V(x, s*w*.42, z) for x, z in ((-l*.62, .46), (-l*.52, .22), (-l*.36, .09), (0, .06), (l*.46, .07))]
+        craft.rope(m, P, .062, WOOD, "beam0", sides=7, tail=False, col=np.array([.56, .48, .40]))
+        for x in (-l*.30, l*.40):
+            works.pole(m, (x, s*w*.44, .08), (x+.02, s*w*.50, .78), .030, WOOD, sides=6, col=.6)
+    for k in range(5):
+        x = -l*.36+k*l*.20
+        handworn.hewn(m, (x, -w*.55, .17), (x+.02, w*.55, .17), .042, WOOD, sides=6, seed=k, steps=2, col=np.array([.62, .54, .44]))
+        for s in (-1, 1):
+            craft.bind(m, (x, s*w*.42, .125), V(1, 0, 0), .070, 3, REED, .011, col=.8)
+    for k in range(5):
+        y = -w*.40+k*w*.20
+        craft.member(m, V(-l*.42+.03*(k*3 % 4), y, .232), V(l*.47-.04*(k*2 % 3), y, .232), w*.185, .032, WOOD, works.BOARDS[k % 4], arris=.006, col=np.array([.70, .62, .52])*(.8+.1*(k % 3)), seed=k)
+    craft.rope(m, [V(-l*.60, -w*.42, .42), V(-l*.80, -.1, .16), V(-l*1.02, .22, .04), V(-l*1.15, -.10, .035), V(-l*1.34, .12, .04)], .020, REED, sides=5)
+    craft.rope(m, [V(-l*.60, w*.42, .42), V(-l*.78, .12, .16), V(-l*1.0, .25, .07)], .020, REED, sides=5)
+    m.solid((0, 0, .2), (l*.9, w, .4))
+    return m
 
 
 def overturned(l, b, d, seed=2):
