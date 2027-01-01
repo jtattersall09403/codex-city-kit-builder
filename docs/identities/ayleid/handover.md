@@ -20,11 +20,11 @@ The clean build and full test suite passed at 612cf7b2f after the ledge name cor
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. Eight spaces pass the latest comparisons. The theatre exterior has reopened after the detailed reading of its seat joints.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. Nine spaces pass the latest study comparisons. See the separate inspections for the remaining work on individual views.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Shorter roots cleared the seats. 12 of 13 clear. Remove rectangular hanging moss at the rear curb and collar. |
+| [theatre](studies/close/theatre.json) | 96 | 95.75 | All 13 views clear on the new verge. Stretched bark, sparse root tips and smooth seat bevels are minor findings. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 96 | 96.00 | All 13 views passed. The weakest square is C4 at 89. Check the moss attachment on the fallen pier. |
 | [sculptor](studies/close/sculptor.json) | 97 | 96.80 | All 19 individual views clear. Fine pitting and angular chips in A2 and A3 reached 95. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 97 | 96.92 | Recessed sockets clear. All 26 views pass. A3 at 92 for the angular underside of the well rim, A1 at 94 for a green tip at the collar. |
@@ -102,7 +102,7 @@ Each new reading replaces the previous result in the table above. Each space mus
 | [gemin](studies/own/gemin.json) | 13 / 16 | 89 | the way out, under the slabs, leaning bed |
 | [library](studies/own/library.json) | 10 / 25 | 83 | across the press, along the worn edge, at the arch, at the sill, crossing ribs, from the split, in the drift, over the buttress, over the key, the earthen path, the east return, the galleries, the rib, under the vault, upper press |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
-| [theatre](studies/own/theatre.json) | 12 / 13 | 92 | from behind |
+| [theatre](studies/own/theatre.json) | 13 / 13 | 95 | Clear |
 
 ## Refreshing the owner's page
 

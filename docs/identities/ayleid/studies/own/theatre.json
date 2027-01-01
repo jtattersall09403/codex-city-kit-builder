@@ -15,40 +15,40 @@
   "at-the-pier-foot.jpg"
  ],
  "renders_sha": [
-  "e1b691cdb9739242866681b50f6205780c5165a187fcf257d98188e893b734fe",
-  "be7f596469ad110c648d7172a91bbb36dd8562da648f74c28fc735acbba1ccc3",
-  "b66bead5b48cd770fc1a6b535b4187da7264550c8b932e4a35d830dcac571f60",
-  "8a31ceba0bce01f44ea09083544ee5040b00fd4b0d520fbeca67fd53c901c406",
-  "0f2efb72a7c3315e06174395b968a8d685b533da1286d0e4e1b4be07ecb7e1b0",
-  "b2516bb8cb3b8f24b525d2c460196363b5491b034beb8e6385d63fcd5e92a997",
-  "c65179b1e367c7d4cb1f6775295b290c73d957213982ea88c6c99c023b7f0b82",
-  "0dd0f0ae10e185c4c5f053ea2935f9d584c5740b3fb46db4269d34cf9a2ebd40",
-  "b565784d6ebbd25374326eed314cdf1727ed817d3d95bcc610e5cd5be5dfb966",
-  "08eb1bd466064176bb9b75c6f81e7874bc4507cb1be4bd032c47941ecb25496b",
-  "9fdb353f8381ec4db147419006e8a446d707a76dfdc48af8d9cb4e3267106706",
-  "93ff0048ef2bcaaf5cee228ac0272d899f00df21e70eb440bd2cabb89a869a61",
-  "60d6189e17025fa0834092bc1007337c7cfc709d7033417f24ea78621ed8f3b0"
+  "38665ddcb2edffec1fbfa58ac8dc06eccbd700dc99241e9d2826928a6a838d5f",
+  "8aec3c7b124fbb49bd96dc274ab7ac25ef6c831599f9589c5329a8f795394f9f",
+  "7201289a413e97c704f9bf8eb6f436e0a35690e30f5db0a37537b41caae03678",
+  "7c46a1187ac38037ac1768992abd39e657124e1b7908d88d4f5b7bcf9ee62d46",
+  "23bc069cf5095b9de70ddbd6b94f72bd56ea0dd716f7eef0dafe83e471fdb113",
+  "e9c55ec6a1d748ff51a02cdc7af57b1e23559ea17ed88c6bed29122b56488dbc",
+  "fc0cebfca3fd5a23f17285a4d13a0d49a137211e80324d7369076e1ebbb8f64d",
+  "20fa9bfbd1816f3669ac18679a7bc9aa19182465210c423109c0305a86c5263f",
+  "23e513f1d823a875c25670d2160914384f93505f7122836c6b4c4b55bf1fb253",
+  "f9487239b2c68a694be9e8245a8e590ff98af111c06abcf750fd0ce36c4dcd7a",
+  "3254589e43fe85d7d9b9dc54df8b63f215656d552823170e2185dd766ad42ecd",
+  "43a2a009ccbbd87e223f895fb1252991a034934559752f5dd53a26536a32d9d4",
+  "ee010df65d93b20d61eb8126c3b914690cef25b761750160c2aa15b264426045"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 95,
-   "says": "Layered rows, cracked masonry, root masses and fine floor bands hold up from above. The outer arch sides are plainer."
+   "score": 96,
+   "says": "The carved ring, irregular sweep of stone seats and spreading roots keep their depth even overhead. The rear of the screen has simpler surfaces."
   },
   {
    "render": 2,
-   "score": 96,
-   "says": "Gilt tracery, fine floor lines, broken arch and tiered stone carry detail across the bowl. Wall roots have fewer fine forks."
+   "score": 97,
+   "says": "Each opening has recessed ribs, leaf metalwork and weathering. The carved floor and broken grille carry the detail down to walking height."
   },
   {
    "render": 3,
    "score": 95,
-   "says": "Relief bands and eroded row edges retain depth behind the layered blade socket. Isolated roots over the benches are stiffer than the study."
+   "says": "Darkened joints and interlace vary the rows, and even the blade seen edge-on has relief. The two isolated roots crossing the upper seats are sparser than the study’s branching growth."
   },
   {
    "render": 4,
-   "score": 92,
-   "says": "The carved screen and fluted shafts hold detail but the repeated sharply folded growth along the foreground curb and cut tuft on the shaft break the effect."
+   "score": 95,
+   "says": "The fluting, woven collars, varied fractures and bulbous weathered feet give the rim depth. Curb growth repeats more evenly than in the study."
   },
   {
    "render": 5,
@@ -57,8 +57,8 @@
   },
   {
    "render": 6,
-   "score": 95,
-   "says": "Chipped lips, joint stains and interlace have depth and variation across the rows. One thin root is stiff."
+   "score": 96,
+   "says": "Offset chipped seat slabs, incised bands, litter and growth in the shaded joints give a convincing worn surface, with some repetition in the twig piles."
   },
   {
    "render": 7,
@@ -72,8 +72,8 @@
   },
   {
    "render": 9,
-   "score": 96,
-   "says": "Cracks across the carved stone, metal edging and radiating socket detail stand up close against worn seating."
+   "score": 97,
+   "says": "The bronze edges frame a true opening, with cut channels across both halves and a layered socket. Moss is sparser around the base than in the study."
   },
   {
    "render": 10,
@@ -83,7 +83,7 @@
   {
    "render": 11,
    "score": 95,
-   "says": "Stained masonry, carved ledges and crossing rootlets hold detail, though the thick roots run in more parallel lines than in the study."
+   "says": "Root bundles wind around the green stone ends and break into narrow trailing strands. The ends on the paving taper more uniformly than in the study."
   },
   {
    "render": 12,
@@ -93,65 +93,63 @@
   {
    "render": 13,
    "score": 96,
-   "says": "Patina on the branch ribs, cracked backing stone and stained carved feet hold detail at touching distance."
+   "says": "Bronze leaves have distinct folded faces, with patches of patina on their stems. The flared pier and layered arch relief are richly modelled down to the floor. Rules of spacing are more obvious in the hanging moss."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Gap between curved carved beams over flaring capitals",
+   "shows": "Gap between two carved lintels",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Fluted pillars on a paved outer walk beside reeds",
+   "shows": "Curved beam on three fluted shafts above marsh",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Pale pointed arch above a forked tree and a short colonnade",
+   "shows": "Tall pointed arch with blue pendant behind the tree",
    "wrong": [],
-   "small": [
-    "The tall arch sides are sparsely detailed next to the lintel below."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Sky over the reed margin",
+   "shows": "Open sky above sloping reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Broken pillar beyond a branch sweeping down across benches",
+   "shows": "Root curling over the seats near broken column",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Tiered stone benches around gold loops and a blue crystal cluster",
+   "shows": "Dark streaked seating curves around pale gold petals",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Tree against end wall, cup and pipe on slab near leafy parapet",
+   "shows": "Quill and cup table between wall crest and tree",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Squared paving spur into grass",
+   "shows": "Two low side walls leading to square paved approach",
    "wrong": [],
    "small": []
   },
@@ -179,14 +177,14 @@
   {
    "render": 1,
    "square": "C4",
-   "shows": "Clumps in grassy bank",
+   "shows": "Small groups of reeds on mottled ground",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Twinned twisting trunks with hanging greenery between fluted pillars",
+   "shows": "Tree fork with moss hanging from boughs across carved beam",
    "wrong": [],
    "small": []
   },
@@ -298,28 +296,28 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "A root winds through stepped seating beside a broken pillar",
+   "shows": "Looping fork of wood emerging through broken seating",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Uneven stone seats with alternating knot bands below high columns",
+   "shows": "Banded seat faces below tall shafts",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Split stone blade before rubble in seats beside stairs",
+   "shows": "Feather edge and broken seats beside stair to column stump",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Fern covered roots spread down the rightmost seats",
+   "shows": "Roots fanning into fern growth at ends of tiers",
    "wrong": [],
    "small": []
   },
@@ -393,55 +391,53 @@
   {
    "render": 4,
    "square": "B2",
-   "shows": "Carved collar and tuft on broken shaft before several gilt grilles",
-   "wrong": [
-    "A rectangular tuft projects from the column collar and stops at a flat horizontal cut."
-   ],
+   "shows": "Braided ring on green fluted shaft before bronze screens",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Forked tree and trailing roots over wall by curved seating",
+   "shows": "Tree sloping down steps near rear wall roots",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Flared pillar base beside tiled walk and broken stump",
+   "shows": "Tall banded column beside open curved walk",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Mossy blocks at grassy verge below tiled path",
-   "wrong": [
-    "Brown-green growth beside the curb folds into an upright sheet and a horizontal strip with knife straight edges."
-   ],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C2",
-   "shows": "Low curb against pillar foot with reeds in front",
-   "wrong": [
-    "The same folded sheet repeats on the next stretch of curb under the pillar."
-   ],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C3",
-   "shows": "Open ground between two clumps at a stained joint",
+   "shows": "Bevelled stone edging with moss over lip",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
+   "square": "C2",
+   "shows": "Weathered round foot behind curb and rushes",
+   "wrong": [],
+   "small": [
+    "A few vertical brown slivers show through the top of the curb in front of the column."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Dark growth straddling pale stone edges",
+   "wrong": [],
+   "small": [
+    "The moss runs over the lip at much the same spacing on consecutive blocks."
+   ]
+  },
+  {
+   "render": 4,
    "square": "C4",
-   "shows": "Grass and ferns in front of stained plinths",
+   "shows": "Reeds and low ferns at outer edge of promenade",
    "wrong": [],
    "small": []
   },
@@ -546,16 +542,14 @@
   {
    "render": 6,
    "square": "A3",
-   "shows": "Dark fork of root crosses loose stone and seating beside steps",
+   "shows": "Split root dipping into displaced seat blocks beside stairs",
    "wrong": [],
-   "small": [
-    "The long thin fork runs quite straight before its sharp bend down into the seats."
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Blue stained seats under arch legs beside tree",
+   "shows": "Blue stain across upper seats below arch and pillars",
    "wrong": [],
    "small": []
   },
@@ -799,7 +793,7 @@
   {
    "render": 9,
    "square": "A2",
-   "shows": "Broken shaft between canopy and gold edged blade",
+   "shows": "Hanging moss beside broken fluted shaft and gold feather edge",
    "wrong": [],
    "small": []
   },
@@ -813,7 +807,7 @@
   {
    "render": 9,
    "square": "A4",
-   "shows": "Inscribed beam on tall pillar with narrow decorated belt",
+   "shows": "Cup-shaped capital taking end of inscribed beam",
    "wrong": [],
    "small": []
   },
@@ -827,21 +821,21 @@
   {
    "render": 9,
    "square": "B2",
-   "shows": "Gold strips around slot in veined stone beside fern covered roots",
+   "shows": "Rooted seat ends and view of stair through split feather",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B3",
-   "shows": "Light stone blade and crooked root behind loose stone on benches",
+   "shows": "Twisted wood and loose block above dark carved seating",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B4",
-   "shows": "Moss in seat joints between rows of interlacing bands",
+   "shows": "Bands of interlaced ornament on weathered risers",
    "wrong": [],
    "small": []
   },
@@ -962,9 +956,11 @@
   {
    "render": 11,
    "square": "A1",
-   "shows": "Broken fluted shaft with plaited collar",
+   "shows": "Fluted column broken on a slant above its woven collar",
    "wrong": [],
-   "small": []
+   "small": [
+    "The tiny sprig on the collar has a blunt rectangular profile against the sky."
+   ]
   },
   {
    "render": 11,
@@ -1153,7 +1149,7 @@
   {
    "render": 13,
    "square": "A4",
-   "shows": "Pointed bronze leaves on curving ribs against cracked stone",
+   "shows": "Faceted bronze buds on curved stems in front of green growth and rock",
    "wrong": [],
    "small": []
   },
@@ -1216,5 +1212,5 @@
    ]
   }
  ],
- "enough": "The overhead, upper row, reverse and stage views cover the rim, walks, bowl and stage. Close views follow the seats and both sides of the roots, the blade and socket, the bronze screen, the broken doorway and passage, and the pier down to its base."
+ "enough": "The aerial view and rim show the approach and column backs. Opposing views cover the seating, stage and props. Near views cover seat joints, tree forks and root ends, both faces and foot of the quill, bronze leaves, pier mouldings, fallen screen and passage to the inner door."
 }

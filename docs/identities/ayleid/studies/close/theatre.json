@@ -2,7 +2,6 @@
  "leave": "Omit the raised dais to keep a walk to the broken grille. Broad plain leaves growing straight from the floor or seats are held plant stand-ins. The climbing growth, moss and roots are kit work.",
  "study_sha": "6d44a0513cbf28d7c5556bac1740464f5431ea234b98dbde390062eaac1593de",
  "renders": [
-  "from-the-top-row.jpg",
   "along-the-seats.jpg",
   "at-the-broken-door.jpg",
   "at-the-bronze.jpg",
@@ -13,197 +12,198 @@
   "from-behind.jpg",
   "from-the-fens.jpg",
   "from-the-stage.jpg",
+  "from-the-top-row.jpg",
   "inside-the-throat.jpg",
   "under-the-roots.jpg"
  ],
  "renders_sha": [
-  "0d48fcc0e0c44d7b8269e87d7b49a2809a4dbe857fae87dd943fa991a2c0eb61",
-  "50f33738cc6960729b116aa1900ef097099b0ce9736efc572660aa9f776f214f",
-  "14573c9f3832ea2662ef4f17b6041fd3d10f9d3f6941f0d89f318553d5e1e35b",
-  "5bcb580ebfa8dccb3bc3905f0be3ca84e9ab352a79ad2fbdfd726c982988b96c",
-  "6929c8a16d6c835f3ec99b19096d0f659865055e7830b908ae4cd4e969dedea5",
-  "e2c92499f05b986d4c444b744e2185ea0b3699832e1d74ed02b87814e327f21b",
-  "d74d1cc762052ad61e4456eb730ba99dee79c766ebfdb6d36f34373407ef6ca9",
-  "0217b54112df5dcea9f4ab5372fbf4e6f8399afe89caaab6f73d90098b882682",
-  "99ba67f373bad3368d1247ffb3b35fb24468ca31f5d5d5e1984f3faeec8677ae",
-  "04a0544f0958de37b0b4bc63337656c2c68670bf87ea540a843d461a19eea445",
-  "e265bfc70899c882a4091b3d20bfd585b58c2a3fba60897529491b0da03352d2",
-  "1926993378cc9e3513bd375608215b9abefef49631ec2b4510c9ea5f857c1aca",
-  "5e2ea0d3b4ecad8bb1854362948b4cd23c0dd4e0910327d80b011257d9543850"
+  "e9c55ec6a1d748ff51a02cdc7af57b1e23559ea17ed88c6bed29122b56488dbc",
+  "23bc069cf5095b9de70ddbd6b94f72bd56ea0dd716f7eef0dafe83e471fdb113",
+  "20fa9bfbd1816f3669ac18679a7bc9aa19182465210c423109c0305a86c5263f",
+  "fc0cebfca3fd5a23f17285a4d13a0d49a137211e80324d7369076e1ebbb8f64d",
+  "ee010df65d93b20d61eb8126c3b914690cef25b761750160c2aa15b264426045",
+  "43a2a009ccbbd87e223f895fb1252991a034934559752f5dd53a26536a32d9d4",
+  "23e513f1d823a875c25670d2160914384f93505f7122836c6b4c4b55bf1fb253",
+  "7c46a1187ac38037ac1768992abd39e657124e1b7908d88d4f5b7bcf9ee62d46",
+  "38665ddcb2edffec1fbfa58ac8dc06eccbd700dc99241e9d2826928a6a838d5f",
+  "7201289a413e97c704f9bf8eb6f436e0a35690e30f5db0a37537b41caae03678",
+  "8aec3c7b124fbb49bd96dc274ab7ac25ef6c831599f9589c5329a8f795394f9f",
+  "f9487239b2c68a694be9e8245a8e590ff98af111c06abcf750fd0ce36c4dcd7a",
+  "3254589e43fe85d7d9b9dc54df8b63f215656d552823170e2185dd766ad42ecd"
  ],
  "whole": {
-  "score": 94,
-  "says": "The interlocking floor bands, radial socket and deeply layered arcade carry the same richness across the room. The study better integrates the roots with the masonry. Two isolated coils over the seats look suspended from the stage, and the repeated patches of litter and moss stand out against the more varied stone."
+  "score": 96,
+  "says": "View 11 shows the full bowl. The carved perimeter, nested metalwork around the quill, broken bay and roots spilling through the rows sustain the study's density across the scene. Some close bark edges and repeated growth patches are less convincing."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Buttress roots spilling from a thick knotted trunk into the seats, finer trailing roots between them.",
-   "ours": [
-    1,
-    0,
-    8,
-    10
-   ],
-   "render": 5,
-   "there": "Heavy bark ridges with thin angular loops around the trunk above the steps.",
-   "says": "The study has finer branching, more gradual forks and more varied bark. Several thin strands here bend abruptly across the thick roots.",
-   "score": 87
-  },
-  {
-   "square": "A2",
-   "shows": "Arcade end with forked crown, nested scallops, faceted inset and foliage over the lip.",
-   "ours": [
-    0,
-    1,
-    4,
-    7
-   ],
-   "render": 4,
-   "there": "Forked ribs hold pronged metal settings above nested arches under trailing vines.",
-   "says": "The metal fingers and inset arch courses give comparable depth. The study has finer wear on the top rim.",
-   "score": 96
-  },
-  {
-   "square": "A3",
-   "shows": "Repeated spandrels with graduated relief, lipped arches and growth spilling down the stone.",
+   "shows": "Thick ridged trunk dividing into interwoven runners above the seating.",
    "ours": [
     2,
     0,
     8,
-    5
+    9
    ],
-   "render": 4,
-   "there": "Layered scallops fan out around bosses with tendrils hanging over several courses.",
-   "says": "The relief is deeper here and the vine tails break the rhythm effectively. The study has more varied streaks beneath the growth.",
+   "render": 13,
+   "there": "Thick divided bole with overlapping strands gripping the end of the terraces.",
+   "says": "Strong interlocking volumes and understory. The long runs of bark look stretched, with less variation in girth and surface than the study.",
+   "score": 94
+  },
+  {
+   "square": "A2",
+   "shows": "End bay with projecting tips, pointed stone setting, jewel and layered archivolt.",
+   "ours": [
+    4,
+    1,
+    6,
+    4
+   ],
+   "render": 11,
+   "there": "Terminal bays with gold cages around blue stones, fluted forks and vines.",
+   "says": "The deeply moulded openings and elaborate settings carry as much detail as the study's finely incised fans.",
    "score": 96
   },
   {
+   "square": "A3",
+   "shows": "Vegetated parapet with trailing mats breaking up the row of sculpted spandrels.",
+   "ours": [
+    1,
+    0,
+    5,
+    4
+   ],
+   "render": 3,
+   "there": "Overhanging canopy broken by jewel mounts and long curtains of vine.",
+   "says": "Convincing layers and individual hanging shoots, though the top mat repeats more evenly than the study.",
+   "score": 95
+  },
+  {
    "square": "A4",
-   "shows": "Deep arch reveals framing fine bronze branches, fluted ribs and pointed jewel settings.",
+   "shows": "Nested scallop relief above the bronze branches, profiled arch and inlaid fork.",
    "ours": [
     5,
     0,
     10,
-    8
+    5
    ],
-   "render": 4,
-   "there": "Jointed arch rings with fluted jambs and a tree of bronze arrowhead leaves in deep shadow.",
-   "says": "Comparable richness with additional depth at branch tips and a clearly built up jewel mount. A few branch bends are angular.",
-   "score": 98
+   "render": 3,
+   "there": "Multiple stepped ribs, stone bosses, double roll arch and leaf-tipped bronze screen.",
+   "says": "Richer projecting hardware and depth compensate for the study's finer edge distress.",
+   "score": 97
   },
   {
    "square": "B1",
-   "shows": "Curving seat courses with chipped block ends, uneven seams and growth between courses.",
+   "shows": "Curved stepped seats with moss in the joints, chipped blocks and streaks on the risers.",
    "ours": [
     0,
     0,
     9,
     7
    ],
-   "render": 2,
-   "there": "Rounded seat caps, ornamented risers and moss seams crossed by a lone long root.",
-   "says": "The carved band and block joints are strong. The isolated root bridges several rows with little visible support or branching, weakening its connection to the seats.",
-   "score": 92
+   "render": 1,
+   "there": "Staggered weathered rows with a guilloche course, cracked caps and sunken joints.",
+   "says": "Deep breaks, relief carving and varied stains give the tiers comparable richness.",
+   "score": 97
   },
   {
    "square": "B2",
-   "shows": "Split feather monument with incised barbs, tapering tips and weathered socket.",
+   "shows": "Split quill monument with fine veins and weathered socket.",
    "ours": [
     3,
     0,
     7,
     10
    ],
-   "render": 7,
-   "there": "Two incised vanes around a bronze spine, pointed stone braces and a ringed socket.",
-   "says": "The base and spine have particularly rich construction. The study has finer edge cuts and staining up the shaft.",
-   "score": 95
-  },
-  {
-   "square": "B3",
-   "shows": "Flared pier feet over a carved scallop frieze, bronze stems and dark staining in joints.",
-   "ours": [
-    0,
-    1,
-    8,
-    9
-   ],
    "render": 6,
-   "there": "Bronze ribs turn out over stepped feet above triple relief arcs and mossy seams.",
-   "says": "Strong material transitions and layered edges match the study. Moss hangs in more uniform clumps here.",
-   "score": 98
-  },
-  {
-   "square": "B4",
-   "shows": "Broken grille with torn branches at the foot, framed threshold and recessed passage.",
-   "ours": [
-    2,
-    0,
-    9,
-    10
-   ],
-   "render": 3,
-   "there": "Fallen bronze grille at a broken stone sill with successive vaulted reveals and a second patterned gate.",
-   "says": "The deep passage, incised trim, broken block edges and overlapping bronze give at least as much construction detail as the study.",
-   "score": 99
-  },
-  {
-   "square": "C1",
-   "shows": "Close seat edges worn smooth in places, stains, moss, small cracks and leaf litter.",
-   "ours": [
-    1,
-    4,
-    8,
-    10
-   ],
-   "render": 2,
-   "there": "Worn caps with patches of moss, flat scattered leaves and dark piles between rows.",
-   "says": "The stone has convincing chips. The study has more finely varied edge erosion and leaf scatter. Several piles here repeat as dark upright tangles.",
-   "score": 89
-  },
-  {
-   "square": "C2",
-   "shows": "Transition between lowest stone courses and inlaid pavement with closely fitted curved bands.",
-   "ours": [
-    0,
-    5,
-    5,
-    10
-   ],
-   "render": 1,
-   "there": "Stepped stone meets an engraved outer ring with seam growth and paired curved strips.",
-   "says": "Comparable detail with extra engraving and distinct radial joints. The dark tufts are more regular here.",
+   "there": "Tapered cleft feather with inset gold spine, oblique grooves and pointed socket leaves.",
+   "says": "Crisp layered base and fine shaft detailing balance the study's stronger moss and denser veins.",
    "score": 96
   },
   {
-   "square": "C3",
-   "shows": "Layered petal inlays and border, subtly worn metal and mottled paving.",
+   "square": "B3",
+   "shows": "Flared pier feet and branch screens over a low scalloped and moss-streaked facing.",
    "ours": [
+    0,
     2,
-    7,
-    7,
+    10,
+    10
+   ],
+   "render": 5,
+   "there": "Bronze ribs follow the swelling feet over a carved ledge hung with moss.",
+   "says": "More pronounced relief and fine metal feet, with slightly repetitive moss clumps. Judging the surviving sill only.",
+   "score": 97
+  },
+  {
+   "square": "B4",
+   "shows": "Interrupted bronze grille and deep opening with a smaller passage beyond.",
+   "ours": [
+    1,
+    0,
+    9,
+    9
+   ],
+   "render": 2,
+   "there": "Clear opening between intact leaf grilles, receding arches with inscriptions and an inner leaf door.",
+   "says": "Strong successive planes and fine nested ornament carry the passage in depth. Raised dais excluded.",
+   "score": 98
+  },
+  {
+   "square": "C1",
+   "shows": "Nearest bench cap and riser, softened lip, flecked staining and open seams.",
+   "ours": [
+    0,
+    4,
+    5,
     10
    ],
    "render": 1,
-   "there": "Paired bronze strips turn around petals over fractured slabs with small moss patches.",
-   "says": "Cracks, fine channels and tarnish give comparable relief. The study shows more variation in wear across the metal.",
-   "score": 95
+   "there": "Chipped bevel on stained seat slab, moss pressing through the cap joint.",
+   "says": "Credible seams and patches but a broad uniform bevel and long smooth areas lack the study's irregular pitting at the edge.",
+   "score": 94
   },
   {
-   "square": "C4",
-   "shows": "Overlapping root strands gripping the masonry at the floor perimeter with ferns between.",
+   "square": "C2",
+   "shows": "Inlaid loops meeting ring at edge of seating, aged paving between curves.",
    "ours": [
-    1,
-    2,
+    0,
+    5,
+    5,
+    10
+   ],
+   "render": 11,
+   "there": "Double strips turn back at the lettered perimeter, with cracks and green deposits.",
+   "says": "Fine border carving, layered edging and fractured paving give the junction equal depth.",
+   "score": 97
+  },
+  {
+   "square": "C3",
+   "shows": "Large overlapping metal-edged petals and worn stone fields.",
+   "ours": [
+    0,
+    6,
     9,
     10
    ],
-   "render": 13,
-   "there": "A thick braid crosses several damaged seat ends and narrow strands descend beside the wall.",
-   "says": "The study has more natural changes of thickness and finer rootlets. Several strands here end in similar bare points over the paving and the heavy roots run in parallel for long stretches.",
-   "score": 90
+   "render": 10,
+   "there": "Broad petals spring from a radially marked hub, with interrupted green seams.",
+   "says": "Rich concentric detailing and fine slab divisions, though seam growth repeats in small dots.",
+   "score": 96
+  },
+  {
+   "square": "C4",
+   "shows": "Root fingers and ferns encroaching on outer brass band and paving.",
+   "ours": [
+    6,
+    7,
+    10,
+    10
+   ],
+   "render": 11,
+   "there": "Broad bark strands and upright fronds beside the engraved ring.",
+   "says": "The bark grain stretches into parallel strips. The study has more slender intertwining tips and a stronger transition from root to paving.",
+   "score": 92
   }
  ],
- "whole_sha": "c4c42d4e8c4f9d076c83fc6cd7c440199c7514e901e6ddae827c2e87098de29a"
+ "whole_sha": "df93ac3ae541c9949f3faef706c85b9dec368319244dad9a184fd14373b76960"
 }
