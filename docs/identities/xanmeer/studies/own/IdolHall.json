@@ -7,37 +7,37 @@
   "IdolHall-back-over-the-heap.jpg"
  ],
  "renders_sha": [
-  "3b0f349a63bb8a38bbc696d9f4a681786908c1076874c7d828f7dfae00c5d9ec",
-  "b9b6e531e30866f440d9c94f70783eedb05e5a8e7504cc7e18c69dcbcc039567",
-  "46dec93889e112c552ac27adf63dc48e98b9f10d55a4f50179bd420c4686212d",
-  "d84a06f2f6d4d559477010c38da7edb2a424d36e078e1ff19e29963fe12fb298",
-  "501baf064f98de2062772bf200a7230fd8aecfc475db287aa994c36ca498664c"
+  "3d8717d44695248f886e173aa899726b011341ca7eec388842a792ca704d54e3",
+  "8541df695a45a0a671a5b774828942e8501d55be6d7f8eb3e9e0d1a0da63b1ab",
+  "f7bafed1f6ff2670174be1724d5a06e9f06264ce505bbf2eee986425f9355809",
+  "e3245e1cc454ed0e1e21745cfedf9065d1f18b37c202a4d8ed0033e7bba51bad",
+  "45700074d1751c2bb2dfe33aaf5483f92d041d131acbcdf902d59b26868a1984"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 94,
-   "says": "Rich overlapping jaws, ornaments and tied load. The central stair has a repeated scatter of bars where the study has irregular broken edges and accumulated grit."
+   "score": 96,
+   "says": "The fallen heads, tilted reliefs, baskets and sled fill both sides of the approach. The stair chips are coarser and less varied than the fine debris in the study."
   },
   {
    "render": 2,
-   "score": 95,
-   "says": "Scaled limbs, painted plinths and small offerings give depth across several distances. The rear wall is a little bare to either side of the idol."
+   "score": 96,
+   "says": "The large carving has layered scales, cuffs, crown and a deeply fluted vessel. Tiny offerings on ledges carry the detail down to floor level."
   },
   {
    "render": 3,
    "score": 95,
-   "says": "The pitted vessel, layered ornaments, scales and varied offerings carry the close view. Wear on the feet is softer and less distinct."
+   "says": "The changing scale of the carvings, worn bowl and framed glyphs sustain a close view. The roots above the crown are angular and the feet softer in detail."
   },
   {
    "render": 4,
-   "score": 96,
-   "says": "The hoist, bound stones, rope, carved panels and provisions fill the work area convincingly. The debris on the stair is more regular than the study."
+   "score": 97,
+   "says": "The hoist, bound cargo, coils, outlying fragments and stacked supplies give the work area convincing depth and fullness. The pad has a cleaner edge than the study’s straw."
   },
   {
    "render": 5,
-   "score": 94,
-   "says": "Strong relief and scale carving on both sides. Straight cut chips scattered over otherwise clean slabs dominate the foreground and fall short of the varied rubble and wear in the study."
+   "score": 95,
+   "says": "Carved teeth and eye, broken paving, displaced panels and a braced door give the reverse view depth. Thin roots and the sparse little chips on the near slabs are less varied than in the study."
   }
  ],
  "squares": [
@@ -83,14 +83,14 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Raised nostrils against fallen carved base",
+   "shows": "Scaled snout with curled nostrils against a sloping glyph panel",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Bent knee beside fire and stairs",
+   "shows": "Scattered chips on the approach to a brazier and a toppled leg",
    "wrong": [],
    "small": []
   },
@@ -111,23 +111,21 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "Basket of shafts under fangs",
+   "shows": "Basket of long rods in front of open jaws, hand tool beside steps",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Painted steps with loose fragments",
-   "wrong": [
-    "The same three block-shaped chips recur in a row across successive treads. The debris looks set out by hand."
-   ],
+   "shows": "Short worn steps over broad slabs with incised animal pictures",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Bound stones on a mat and sled",
+   "shows": "Braided binding over two blocks on a padded wooden sled",
    "wrong": [],
    "small": []
   },
@@ -201,18 +199,16 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "Turtle, small seated figure and painted slabs",
+   "shows": "Turtle and seated figure on green ledge beneath a carved paw",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Animal offerings and small figures below brazier",
+   "shows": "Small red and green offerings on the front ledge, another pair by the fire",
    "wrong": [],
-   "small": [
-    "Several offerings project over the front edge of their support."
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -293,20 +289,18 @@
   {
    "render": 3,
    "square": "C2",
-   "shows": "Mossy foot and small turtle on front ledge",
+   "shows": "Upturned foot at left and a three-toed foot on the altar over tiny offerings",
    "wrong": [],
    "small": [
-    "A dotted seam crosses the top of the foot."
+    "A dotted seam crosses the tops of the toes."
    ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Animal figures and seated offerings on stepped base",
+   "shows": "Glyph band, red reptile carving, seated votives and brazier on a side platform",
    "wrong": [],
-   "small": [
-    "The small red head and seated figure sit precariously far forward on the lip."
-   ]
+   "small": []
   },
   {
    "render": 3,
@@ -348,7 +342,7 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "Brazier behind overturned idol",
+   "shows": "Brazier beside a leaning carved base and scaly knee, chips down the steps",
    "wrong": [],
    "small": []
   },
@@ -376,19 +370,17 @@
   {
    "render": 4,
    "square": "C1",
-   "shows": "Broken stone on painted treads",
-   "wrong": [
-    "The fragments are almost all straight-sided cut bars in small rows, with no finer chips around them."
-   ],
+   "shows": "Edged relief panels partly covered by narrower stair stones",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Mat under bound stones on sled beside rope coil",
+   "shows": "Wooden runners and woven padding beneath a bound load beside coiled rope",
    "wrong": [],
    "small": [
-    "The coil has angular turns."
+    "The rope coil has a conspicuously polygonal outline."
    ]
   },
   {
@@ -438,16 +430,18 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "Carved reptile head with chain behind",
+   "shows": "Side of a carved head with slit pupil, pointed teeth and lobed crest",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "Wooden door behind tilted decorated slabs",
+   "shows": "Uneven decorated slabs leading to a braced plank door with glyph lintel",
    "wrong": [],
-   "small": []
+   "small": [
+    "Fine bright lines show through the plank gaps under the lintel."
+   ]
   },
   {
    "render": 5,
@@ -466,23 +460,23 @@
   {
    "render": 5,
    "square": "C1",
-   "shows": "Rubble under jaw beside paving",
+   "shows": "Fallen fragments between the jaw and the edge of the paved aisle",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Painted stair slabs with scattered chips",
-   "wrong": [
-    "Nearly every chip has the same squared sides and depth, especially conspicuous on the nearest tread."
-   ],
-   "small": []
+   "shows": "Worn edges and small stone flakes across overlapping reliefs",
+   "wrong": [],
+   "small": [
+    "The narrow upper fragment appears nearly flush with the panel at one end, making the break hard to read."
+   ]
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Narrow strip of floor between steps and carved base",
+   "shows": "Narrow strip of paving beside a mossy plinth with a row of painted signs",
    "wrong": [],
    "small": []
   },

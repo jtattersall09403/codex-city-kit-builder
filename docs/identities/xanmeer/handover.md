@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall third round in pit.py step_stone. All twenty stones checked. Solve, draw five and inspect current squares.
+**In hand** — IdolHall five views pass inspection. Compare with idol-hall.jpg next.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
