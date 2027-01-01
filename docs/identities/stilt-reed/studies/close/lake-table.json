@@ -1,0 +1,189 @@
+{
+ "leave": "The distant jungle, water surface and boat carrying the eye. Vary the matching shop fronts and connect the stair to the tavern. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only.",
+ "study_sha": "197e6859fd803894e30ad46b6ff6e31f15b41283bf5d7fb7c9df00b523b2ddfb",
+ "renders": [
+  "lake.jpg",
+  "lake-left.jpg",
+  "lake-right.jpg"
+ ],
+ "renders_sha": [
+  "e9caae90d228752a8c38580e4cb762c0fd59a08a027acb1628c8792c54b97be9",
+  "fe1138f72de7b00414a3f73d47f6cacd3e93fd2231bf8995aeef4d299faf3acc",
+  "f70066c08a5cabc69e99a32ff5cc5152ca5f81afbdc4fa09514acabf4423d066"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "The tiled hips, layered window screens, chipped plaster and lit timber frame sustain the detail across the frontage. The skiff lacks visible tackle and the roots show less growth."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Tavern tile courses, ridge ornament and projecting rafters",
+   "ours": [
+    2,
+    2.8,
+    6.3,
+    5
+   ],
+   "render": 2,
+   "there": "Flared tile roof with round caps, projecting ends and horns",
+   "says": "Separate courses and mottled tiles match the broken surface. The rafter tips are more even.",
+   "score": 99
+  },
+  {
+   "square": "A2",
+   "shows": "Horned hips over worn stucco, blinds and shell ornament",
+   "ours": [
+    5.3,
+    1,
+    8.8,
+    4.4
+   ],
+   "render": 2,
+   "there": "Paired hips and shaded louvres in worn pink and grey walls",
+   "says": "Exposed brick, patterned screens and modeled waves give equal depth. Less loose fibre at the mat edges.",
+   "score": 99
+  },
+  {
+   "square": "A3",
+   "shows": "Shuttered upper shops with shell bands and reed screens",
+   "ours": [
+    0.6,
+    0.8,
+    4.2,
+    4.4
+   ],
+   "render": 3,
+   "there": "Patched cloth beside two braced screens over a relief band",
+   "says": "The changing pitch of the cloth and patches, visible framing and shadowed shutters fully match the intricacy of the blinds.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Striped hip with bound crane and pierced wheel",
+   "ours": [
+    3.9,
+    0.3,
+    8.6,
+    4.2
+   ],
+   "render": 3,
+   "there": "Striped courses under horns beside braced boom and return line",
+   "says": "Rich tile damage and an extra run of line. The wheel has a simpler solid face.",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "Deep serving window, hanging lights, woven fringe and painted shell",
+   "ours": [
+    2.2,
+    4.4,
+    6.7,
+    7.6
+   ],
+   "render": 2,
+   "there": "Twin service openings with lit interiors, jars and raised wave boards",
+   "says": "Deep openings and sculpted trim match the worn sill and mural. Fewer shelf layers show through the openings.",
+   "score": 97
+  },
+  {
+   "square": "B2",
+   "shows": "Stair to tavern with tied newels and balusters",
+   "ours": [
+    6,
+    4.8,
+    9.5,
+    9
+   ],
+   "render": 2,
+   "there": "Open upper flight with chains and a level link to the tavern",
+   "says": "Chain hardware is fine but the rail has fewer uprights and lacks the substantial wrapped newels at the turn.",
+   "score": 93
+  },
+  {
+   "square": "B3",
+   "shows": "Working deck edge with lashed beam and knee braces",
+   "ours": [
+    0,
+    3.8,
+    4.4,
+    7
+   ],
+   "render": 3,
+   "there": "Pegged diagonals, rail and lanterns on bound trunks",
+   "says": "Ribbed lamps, rail and joist ends enrich the beam line. Ties are tidier and less knotted.",
+   "score": 97
+  },
+  {
+   "square": "B4",
+   "shows": "Shed foot, diagonal struts and lamp below tied joint",
+   "ours": [
+    4.4,
+    3.5,
+    7.6,
+    7
+   ],
+   "render": 3,
+   "there": "Paired braces under a lashed sill and hooked lamps",
+   "says": "Separate floor poles and curved brackets balance simpler beam ends. Rope tails are less visible.",
+   "score": 95
+  },
+  {
+   "square": "C1",
+   "shows": "Green crusted root feet below tavern",
+   "ours": [
+    0.3,
+    6.6,
+    3.2,
+    8.1
+   ],
+   "render": 1,
+   "there": "Splayed bark feet in layers beneath the serving room",
+   "says": "Strong branching silhouettes, though less crust and patchy moss mark the bases.",
+   "score": 91
+  },
+  {
+   "square": "C2",
+   "shows": "Landing with basket, wrapped bollards and close stair treads",
+   "ours": [
+    6.6,
+    7.5,
+    9.8,
+    10
+   ],
+   "render": 2,
+   "there": "Capped rope posts and open steps with goods kept clear to both sides",
+   "says": "The cap pattern and bindings add interest. Deck edge is lighter and has fewer layers.",
+   "score": 96
+  },
+  {
+   "square": "C3",
+   "shows": "Moored skiff under columns with peaked ends and painter",
+   "ours": [
+    4.7,
+    6.8,
+    6.4,
+    8.1
+   ],
+   "render": 1,
+   "there": "Low curved timber skiff beside the landing",
+   "says": "Sheer and raised rim read clearly. The side shows less separation of strakes and no painter is visible.",
+   "score": 88
+  },
+  {
+   "square": "C4",
+   "shows": "Mossy diverging roots at the crane end",
+   "ours": [
+    6.7,
+    6.5,
+    9.6,
+    8.1
+   ],
+   "render": 1,
+   "there": "Flared bases with narrow offshoots along the far end",
+   "says": "Bark follows the forks, but the bases have less twisting overlap, lichen and wet wear.",
+   "score": 90
+  }
+ ],
+ "whole_sha": "76c86f79e6aeda291b726d162b22c459ab1ec186bb5d062937e0f2791c702875"
+}

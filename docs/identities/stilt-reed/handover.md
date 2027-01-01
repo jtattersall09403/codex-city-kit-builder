@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-All 19 rooms and five inherited exteriors have passed. The new lake-table exterior remains at 83 to 95, with a new reading under way. CraneHouse passed again with the guard.
+All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, The updated handover records the actual walks. Two cold readers are examining the 55 pictures alongside the lake study review. Next refresh every explorer pack from the costed build and complete the item answers.
+In hand, All 25 study comparisons pass in studies.json. The last reader noted simpler skiff planks and root growth. Cold and pickup readings continue. Next export the lake and resolve handover findings.
 
 ## For the lead
 
@@ -38,6 +38,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Roof house | RoofHouse | **96 / 96.9, passed** | none |
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
 | Hull house | HullHouse | 96 / 96.25 | line moved off the meal, both zooms passed |
+| Lake table | lake-table | 96 / 95.1 | all eight views at 95 to 98 |
 | Lake taproom | AleHouse | 96 / 96.2 | both angles and zooms passed |
 | Pearl buyer | PearlHouse | 96 / 96.4 | loft and rail passed |
 | Herbalist | ReedHouse | 96 / 96.1 | loft and rail passed |
