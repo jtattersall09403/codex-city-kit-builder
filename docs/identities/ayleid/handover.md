@@ -2,7 +2,7 @@
 
 Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
-**Review handover, 1 January.** All six scenes and all six rooms are included. [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md) and [Vanua Nen](../../../cities/show-ayleid/progress/vanua.md). [Visit Gandranen](../../../cities/show-ayleid/progress/gandranen.md). [Visit Gemin](../../../cities/show-ayleid/progress/gemin.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where independent scores are short. The register stays in work.
+**Review handover, 1 January.** All six scenes and all six rooms are included. [Visit Loriasel](../../../cities/show-ayleid/progress/loriasel.md). [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md) and [Vanua Nen](../../../cities/show-ayleid/progress/vanua.md). [Visit Gandranen](../../../cities/show-ayleid/progress/gandranen.md). [Visit Gemin](../../../cities/show-ayleid/progress/gemin.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where independent scores are short. The register stays in work.
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `e1801a2d000a0a52c0f686f3eb19b9ed9fb02437` and export `80ae41fae3f5e4277d30e977fc83dbc02b48a5f0`. Pin the export with the script. The ordinary take command only follows the current export head.
 
@@ -90,7 +90,7 @@ The table above records nine successful study comparisons. Each space must also 
 
 | Space | Clear views | Lowest score | Revisit |
 | --- | ---: | ---: | --- |
-| [KeystoneHall](studies/own/KeystoneHall.json) | 7 / 13 | 68 | down the stair, in the guard hall, at the tomb, at the last stone, at the vise, the split yoke |
+| [KeystoneHall](studies/own/KeystoneHall.json) | 8 / 13 | 84 | down the stair, in the guard hall, at the tomb, at the last stone, the split yoke |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 20 / 22 | 90 | over the scales, the rising ribs |
 | [gemin](studies/own/gemin.json) | 14 / 16 | 90 | root hairs, the crust |

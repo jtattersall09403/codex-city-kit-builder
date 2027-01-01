@@ -861,3 +861,7 @@ Two western Gemin views still showed clipping. Traced the actual triangles with 
 All twelve furnished spaces passed record generation. The assembly has 1,205 pieces. On the current hall pictures the passage through the guard room has a flush return, the lower rings on the fluted pier now continue round it, and the rising stair has separate lengths of stone coping, with lower cords passing beneath higher ones in the course on the wall.
 
 Aransel outside now clears 18 of 19 individual views. The last fault is in the broken shaft profiles. Bring their tops back onto the flutes. At the theatre the new root contacts pass the wedge test for all 33 tips. This last change is in preview and will follow the export in progress. Confirm the new pictures first.
+
+### 12:47 UTC · Loriasel review pictures
+
+Added a walk through the broken tenth grille and down the singers' stair to the last lit hoop. The new inspection clears the vise. Another five pictures still need work. The exposed guard breach needs depth behind its roots, and the shaft finish repeats on the stair. The tomb's hands now read, but the lid and text do not. The press needs wear in the screw and end plates, and the pivots at the last ring remain angular. The full-size Gemin revision cleared the three earlier clipping faults. One exposed joint at the tassel and one angled strip of moss are still conspicuous. The next trial grows a secondary branch and ferns over the joint, reduces the reach of the trailing leaves and unfolds the sloping grain of the waterline stone.
