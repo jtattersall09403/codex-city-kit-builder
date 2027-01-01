@@ -108,9 +108,9 @@ def hall():
     y0 = CH[1]+.5*U; P.wall((-e, 2*U), (-e, 9*U), DEEP, low, band=None, bays=tuple(round(v*U, 3) for v in (.35, 2.1, 3.95, 5.25, 6.65)), niches=((round(1.2*U, 3), 1.45, 1.1, 1.45, .8), (round(3.05*U, 3), 1.45, 1.1, 1.45, .8)), doors=((round(y0-2*U, 3), 1.3, 1.95),), plinth=False); P.wall((e, 9*U), (e, 5.5*U), DEEP, low, band=None, plinth=False, bays=(.6, round(2.9*U, 3)), niches=((round(1.75*U, 3), 1.45, 1.2, 1.5, .8),)); P.wall((e, 5.5*U), (e, 2*U), DEEP, low, band=None, plinth=False, bays=(.5, round(1.9*U, 3), 5.9), niches=((round(1.1*U, 3), 1.45, 1.2, 1.5, .8), (round(2.6*U, 3), 1.45, 1.1, 1.5, .8)))
     P.wall((e, 2*U), (-e, 2*U), DEEP, low, band=None, plinth=False, seed=2); P.wall((-e, 9*U), (e, 9*U), DEEP, low, band=None, plinth=False, seed=3)
     w = round(2*U, 4); P.put(outside.flight, (0, 2*U, DEEP), math.pi, w=w, h=round(low, 4), cheeks=.50, state='worn', dish=.035); P.put(outside.flight, (0, 9*U, DEEP), 0., w=w, h=round(low, 4), cheeks=.50, state='worn', seed=2, dish=.035)
-    for y, yaw, seed in ((2*U, math.pi, 17), (9*U, 0., 24)):
+    for y, yaw, seed in ((2*U, math.pi, 1), (9*U, 0., 2)):
         P.put(ruins.stair_moss, (0, y, DEEP), yaw, w=w, h=round(low, 4),
-              run=round(low/.203)*.30, seed=seed)
+              dish=.035, state="worn", seed=seed)
     for g in (-1, 1):
         P.put(outside.parapet, (g*e, 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.46, w=.58, who='old', seed=2+g, gone=.12); P.put(halls.architrave, (g*(W2-.66), 1.95*U, FL+4.59), math.pi/2, L=round(7.1*U, 3), h=.66, seed=5+g)
         for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.parapet, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.44, w=.56, who='old', seed=3, gone=.12)

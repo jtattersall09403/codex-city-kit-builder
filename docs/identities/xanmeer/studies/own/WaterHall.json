@@ -9,29 +9,29 @@
   "WaterHall-the-way-under-the-ledge.jpg"
  ],
  "renders_sha": [
-  "c30ce151872612efbab8c2224862eb6e30e1107ddb206b85b7a620d8e81c6ea8",
-  "c6db1bcc822da172cc1dc685794a7643eb690537409157c8209b9db8cc882e7d",
-  "a9e5b09e7c63dfedbf8362732dc34d64ccbc056979dd8c6213b252962b11c3d3",
-  "b693f769674c20e288d217326ead7aabfb913eac28b1bbd55937813856e908a6",
-  "46c761a9b7db0e52480adf3bf366138cbff4e20604242680c262c4a7c85281ce",
-  "331468413d8eff233cf75b356bd011ea21d62cfc9ecad545a43a749c0ba7f985",
-  "b0d1b3656cdd87d2aab33c41abcdba493cd5b2e386111cf804124b038160a1ad"
+  "beb070b4029ebfa10be35e3604d4dec71ec58594ae7a36f3b6eb3e342a7c3b11",
+  "894caf9b2adfac5112e298a3e276b750324ed5a6d291579dc52437852149c3d6",
+  "7ee058c8875dac6b6786a07e50ba522e401ac4ced3f5fa48b26229fb4880c28f",
+  "7d8c37b1fb4152efe1f7c62d8491a741cecc2d213060e528e18d9e78d644981f",
+  "4dcf59a702188f1848782e9adc44336c9e99d5ab39c76fa2a5892d93dcff8c2d",
+  "d36879b2619f7a929c90caabab5b2a14503fdd5e147c96afd3ae7cc6e39ba2fb",
+  "177dbb5cb36d6fa1b2ad2ce5cb09c48f2d39812704df63d6ab07707a15a6b284"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "Root bundles repeat and bend sharply on both ledges. The long roof edges and stair cheeks have little local erosion compared with the study."
+   "score": 96,
+   "says": "Nested carved borders, scaled serpents, varied niche contents and worn basin masonry sustain detail through the full depth."
   },
   {
    "render": 2,
-   "score": 91,
-   "says": "The flat moss ribbon and straplike roots dominate the near edge. The lower walls have much less irregular growth between joints."
+   "score": 94,
+   "says": "The coiled columns, stocked shelves and relief bands match the study. The angular foreground roots lack the gradual branching curves of the study."
   },
   {
    "render": 3,
-   "score": 90,
-   "says": "Close roots have rigid bends and streaked bark, with rectangular moss mats. The trunk has no clear spread into the roots below."
+   "score": 94,
+   "says": "The altar, deep recesses and stained stairs are richly finished. The nearest root has conspicuously stretched grain and a sharp turn."
   },
   {
    "render": 4,
@@ -50,8 +50,8 @@
   },
   {
    "render": 7,
-   "score": 87,
-   "says": "White seams and blade-thin returns flank the stair. Little accumulated growth or edge damage breaks up the uniform flight."
+   "score": 95,
+   "says": "Pitted corbels, jointed paving, a recessed glyph band and worn concave treads give the narrow passage comparable depth and wear."
   }
  ],
  "squares": [
@@ -88,62 +88,58 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Two scaled coils, jar and dark root bundle",
-   "wrong": [
-    "Thick roots turn in square corners like straps over the coping"
-   ],
+   "shows": "Coiled stone snakes and vessels along the left walkway",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Niche statue and urns beside sun and stairs",
+   "shows": "Root over coping, stocked niche and left stair cheek",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Stair cheek below altar and jar cluster",
-   "wrong": [
-    "Hanging roots repeat in evenly spaced, similarly sized bunches"
-   ],
+   "shows": "Cluster of vessels beside a niche, roots over the rim and green steps",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Recess behind coiled pillar and pot",
+   "shows": "Serpent column in front of a niche and vessel",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Serpent post and uneven rim under roots",
+   "shows": "Carved post and broken coping with a root across the rim",
    "wrong": [],
    "small": [
-    "Coping has an unusually thin wedge beside post"
+    "The root takes a sharp turn over the stone."
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Post flank and first poolside slab",
+   "shows": "Post flank, sloped stone and rounded curb",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Pool and gaps between threshold stones",
+   "shows": "Offset curb stones above the basin",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Relief post below hanging roots",
+   "shows": "Snake panel on a capped post beside the lintel below the walk",
    "wrong": [],
    "small": []
   },
@@ -178,68 +174,64 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Coiled stone snake and large jar",
+   "shows": "Two scaled coils, a vessel and arching root",
    "wrong": [],
    "small": [
-    "Long straight seam along scales"
+    "Fine straight seam along the lower coil."
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Idol recess, lit bowl and timber door",
+   "shows": "Mossy ledge, small idol in a niche, brazier and door",
    "wrong": [],
-   "small": [
-    "Pale line under door"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Stairs and pottery niche under zigzag band",
+   "shows": "Pottery niche, brazier, stair cheek and row of goods",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Lamplit shelf, serpent base and roots over edge",
-   "wrong": [
-    "The root bundle bends over the coping in parallel right angles"
-   ],
+   "shows": "Rootlets over the coping below a lit recess and serpent",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Moss strip crossing the near ledge",
+   "shows": "Root fan crossing mossy stones next to the corner post",
    "wrong": [
-    "Moss forms a narrow straight ribbon with a flat, brushlike end"
+    "Several near roots kink into straight-sided elbows across the coping, especially the thin triangular loop in front."
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Capped square post and trimmed coping",
+   "shows": "Carved post and staggered coping blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Pool and low front rim",
+   "shows": "Basin edge and two weathered curb slabs",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Thick trunk and thin tendrils below rim",
-   "wrong": [
-    "Large root makes a sharp polygonal elbow, with straight stripes through the turn"
-   ],
-   "small": []
+   "shows": "Roots between piers over the basin and worn paving",
+   "wrong": [],
+   "small": [
+    "One thick root has a rather abrupt elbow."
+   ]
   },
   {
    "render": 3,
@@ -278,64 +270,60 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Idol shelf and floor jar",
+   "shows": "Idol with bowls in a recess and vessel behind a post",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Altar, carved post and stairhead",
+   "shows": "Sun disc above a furnished altar and stepped landing",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Corner shelves, high trunk and stair post",
-   "wrong": [
-    "Trunk stops at the ledge with no convincing spread into the dangling roots"
-   ],
+   "shows": "Stocked niches and a thick branching root beside a serpent",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Serpents framing an offering niche above pool entrance",
+   "shows": "Recess between snake pillars and offset ledge stones",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Near jar and root beside coping",
+   "shows": "Vessel, thick root and moss on the near edge",
    "wrong": [
-    "Bark stretches into parallel lines around a sharp bend."
+    "The thick root across the foreground has stretched parallel stripes and an abrupt angular bend, conspicuous beside the worn coping."
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Near moss and root loops beside stair",
-   "wrong": [
-    "Moss lies in rectangular patches and the thin roots arch above the rim in stiff loops"
-   ],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C3",
-   "shows": "Green stairs with sloped side stones",
+   "shows": "Rootlets and moss beside the sloped stair cheek",
    "wrong": [],
    "small": [
-    "Treads have almost identical wear across their widths"
+    "The moss fringe looks wiry on enlargement."
    ]
   },
   {
    "render": 3,
+   "square": "C3",
+   "shows": "Green stained steps with a mossy side slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
    "square": "C4",
-   "shows": "Pool under masonry and framed opening",
+   "shows": "Lintel and jamb at the base of the basin wall",
    "wrong": [],
    "small": []
   },
@@ -623,14 +611,14 @@
   {
    "render": 7,
    "square": "A2",
-   "shows": "Left stepped ledge and overhead slabs",
+   "shows": "Left ceiling corbel and recessed cap slabs",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "Right corbel and passage ceiling",
+   "shows": "Right ceiling course and dark opening above the stairs",
    "wrong": [],
    "small": []
   },
@@ -651,20 +639,18 @@
   {
    "render": 7,
    "square": "B2",
-   "shows": "Stairs by left carved band",
-   "wrong": [
-    "Thin vertical blade of stone stands loose from the stair edge"
-   ],
+   "shows": "Glyph band and left stair return beneath corbels",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Right cornice and stair return",
-   "wrong": [
-    "The right stair border also narrows to a detached-looking sliver"
-   ],
-   "small": []
+   "shows": "Right frieze and bowed stair edges",
+   "wrong": [],
+   "small": [
+    "The slim return almost disappears edge-on."
+   ]
   },
   {
    "render": 7,
@@ -683,19 +669,15 @@
   {
    "render": 7,
    "square": "C2",
-   "shows": "Floor to left of stair",
-   "wrong": [
-    "Bright speckled slit where the base meets the floor"
-   ],
+   "shows": "Threshold, lower stair and left paving joint",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "Floor to right of stair",
-   "wrong": [
-    "Matching white slit beside right stair foot"
-   ],
+   "shows": "Right masonry foot and mottled floor slabs",
+   "wrong": [],
    "small": []
   },
   {

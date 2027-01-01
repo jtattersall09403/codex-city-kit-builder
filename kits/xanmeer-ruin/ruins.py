@@ -260,20 +260,34 @@ def coping_roots(width=.58, height=.46, drop=1.4, spread=1.6, seed=0, colour=(.8
                        col=np.array(colour)*.78, moss=.25, seed=seed+i*9+j)
     return m
 
-def stair_moss(w, h, run, cheek=.5, seed=1):
-    """Low growth on sloping stair caps, from the same top line as flight."""
+def stair_moss(w, h, cheek=.5, seed=1, **flight_options):
+    """Growth following the individual dressed capstones of an outside.flight.
+    Pass the same flight options including its seed. Seed here also varies the growth."""
+    from outside import flight
+    stair = flight(w=w, h=h, cheeks=cheek, seed=seed, **flight_options)
     m = Mesh()
-    along = np.array([0., -run-.15, -h+.08])
-    length = np.linalg.norm(along)
-    along /= length
-    across = np.array([1., 0., 0.])
-    up = np.cross(along, across)
-    basis = np.stack([along, across, up], 1)
-    for side in (-1, 1):
-        start = np.array([side*(w+cheek)/2, .1, h+.02]) + up*.34
-        skin = moss_skin([(cheek/2, 0), (0, .005), (-cheek/2, 0)],
-                         L=length, much=.08, seed=seed+side, thick=.044, ragged=True)
+    # A cap is the only block with a sloping planar top and horizontal
+    # cross section beyond the ends of the treads. Measure the dressed face
+    # after wear, so neither raised nor sunken stones cut across a patch.
+    index = 0
+    for points, _, _, normals in stair.parts.get(SLAB, []):
+        if abs(points[..., 0].mean()) <= w/2:
+            continue
+        top = (normals[..., 2] > .1) & (normals[..., 1] < -.01)
+        surface = top.all(axis=1)
+        if not surface.any():
+            continue
+        up = normals[surface][0, 0]
+        across = np.array([1., 0., 0.])
+        basis = np.stack([np.cross(across, up), across, up], 1)
+        face = points[surface].reshape(-1, 3) @ basis
+        lo, hi = face.min(axis=0), face.max(axis=0)
+        width = hi[1]-lo[1]
+        skin = moss_skin([(width, -.014), (width/2, .004), (0, -.014)],
+                         L=hi[0]-lo[0], much=.19, seed=seed*17+index,
+                         thick=.039, ragged=True)
         for mat, rows in skin.parts.items():
-            for points, uv, colour, normals in rows:
-                m._put(mat, points @ basis.T + start, uv, colour, normals @ basis.T)
+            for xyz, uv, colour, normal in rows:
+                m._put(mat, (xyz+lo) @ basis.T, uv, colour, normal @ basis.T)
+        index += 1
     return m

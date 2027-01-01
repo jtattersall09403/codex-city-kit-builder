@@ -106,11 +106,11 @@ def passage(L=2*U, w=1.6, h=2.6, drop=0., kind='old', ends=(False, False), seed=
             for g in (-1, 1):
                 for i in range(3):
                     z = (h-.07)*i/3
-                    width = (w-clear)/2+.18
+                    width = (w-clear)/2+.23
                     # Same lean as the door stones on the other side.
                     lean = np.array([[1., 0., -g*.035], [0., 1., 0.], [0., 0., 1.]])
-                    block(m, (g*(clear/2+width/2-.035*z-.01), y, z),
-                          (width, .28, (h-.07)/3), lean, .032, '', R=R, rough=.045)
+                    block(m, (g*(clear/2+width/2-.035*z-.072), y+sign*(depth-.16)/2, z),
+                          (width, depth+.12, (h-.07)/3+.004), lean, .032, '', R=R, rough=.045)
             block(m, (0, y, h-.07), (w+.08, .34, .105), None, .026, 'u', R=R, rough=.04)
     return soot(m, -99)
 
