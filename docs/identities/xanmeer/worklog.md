@@ -111,3 +111,4 @@
 - The picked wall ended at floor level above the bedding and the roof could rise above the head. Returned walls 8 cm into the bed and brought the roof down at its edges. Cut a deeper double reveal into the niche with a separate planar-mapped back. All four wall samples finite below cost.
 - Nested pottery, folded linen and a tied cross rail fit the board depth and ceiling timbers. Each model under 1700 triangles. Hand-held goods stay in the room data.
 - Four rails cross the joists with six held hanging groups and two drying lines. Kept 1.44 m per lower shelf for loose goods between the stacks. Zero room faults.
+- No openings found along either joint in 160000 rays on a closed sample in cave_check.py. Reader found no wrong squares in the room. Full build wrote 15 near models.

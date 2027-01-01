@@ -4,91 +4,81 @@
   "QuarryCave-to-the-cave-door.jpg"
  ],
  "renders_sha": [
-  "23f2db8573a7ec8f662ba6bbf8a0840697f9861699bee2b7e6af60c08c1307e9",
-  "61ad8499244154b7ee38f325021d577d6a08eb3b5f3847cbe4f0496a86c85632"
+  "a9167905de97bd641550c9f961ee4d4eed8a858e1a729675bf61af9eeed7ccb3",
+  "0c62d84482c55f3ca83333fea37a59f09cd54946ea45c0bebfbb22e52a84b396"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 87,
-   "says": "The pier carving, woven mats, pots and shelf supports bear close inspection. The open lines around the room spoil the joins. Niche mouths break up into angular patches around much smoother backs, with less convincing thickness and wear than the study. The wrapping and curtain folds are mechanically regular and the eating place and tool wall are more sparsely stocked."
+   "score": 96,
+   "says": "The varied shelf stock, tools, recessed ledges, woven floor coverings and carved, cord-bound support match the study in depth and fullness. The meal is more sparsely set and the two patterned jars repeat."
   },
   {
    "render": 2,
-   "score": 89,
-   "says": "The work surface, supplies, scattered chips and dressed blocks carry the detail well into the foreground. Open roof and floor seams are especially obvious from this end. Abrupt changes across beam grain, ruler-straight courses of rope without visible ties, and the ragged halo of rock round the rear recess fall short of the study's material detail."
+   "score": 95,
+   "says": "Tool-strewn planks and close views of the stocked shelves, layered masonry and textiles carry the detail through to the back of the room. The table has fewer small items than the study and the bowl stack looks tight under its bracket."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Curtain rail, dark rafters and band of carved signs on the pier",
-   "wrong": [
-    "A thin straight slit runs along the ceiling joint above the red curtain."
-   ],
-   "small": [
-    "The wood grain changes abruptly at a diagonal on the near beam."
-   ]
+   "shows": "Ceiling timber over a carved stone capital, curtain on a rail",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Stepped stone capital, tightly wound cord, two small pendants",
+   "shows": "Stepped capital with a band of symbols, cord turns and drying goods beyond",
    "wrong": [],
-   "small": [
-    "The cord turns the corner in an exceptionally regular stack."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Large ceiling pendant over the eating place, rough stone behind",
+   "shows": "Central hanging lamp between ceiling timbers, smaller bundles against rock",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Two smaller hangings between the ends of the timbers",
+   "shows": "Bundles in a row under a rail tied to the beams",
    "wrong": [],
-   "small": [
-    "The right hanging looks partly embedded at the top."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Red divider, furnished recess, coil over a projecting peg",
+   "shows": "Curtained raised sleeping place with a recessed shelf and a coil on a pier peg",
    "wrong": [],
    "small": [
-    "The coil has a sharp bottom corner and the folds of the divider are unusually straight."
+    "The coil has a slightly angular lower bend."
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Stone shaft, raised painted pots against a niche, floor edge",
-   "wrong": [
-    "There is a visible slit between wall and paving behind the jars."
-   ],
-   "small": []
+   "shows": "Joint between pier blocks and a pair of patterned storage jars by a niche",
+   "wrong": [],
+   "small": [
+    "The two large jars repeat the same distinctive pattern."
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Stocked stone shelves, two cups and serving bowl on small table",
-   "wrong": [
-    "The same break at the foot of the wall runs under the shelves."
-   ],
+   "shows": "Shelves holding folded goods, dishes, carvings and bottles above a table with cups and a bowl",
+   "wrong": [],
    "small": [
-    "The lowest shelf directly behind the table looks awkward to reach."
+    "The table setting is sparse beside the variety packed onto the shelves."
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Wall tools, coil, stacked blocks, bags and partly visible niche",
+   "shows": "Cord and hand tools on a wall rack, niche and sacks over by the bench",
    "wrong": [],
    "small": []
   },
@@ -111,7 +101,7 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "Two seats facing a table on a dark mat, edge of a second mat",
+   "shows": "Two seats on woven matting, flagged passage and short fringe on a second mat",
    "wrong": [],
    "small": []
   },
@@ -127,32 +117,30 @@
   {
    "render": 2,
    "square": "A1",
-   "shows": "Carved pier head and wrapping under a beam against the rough wall",
+   "shows": "Pier head under a timber, relief panels around the rim",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Tiered capital and rope, timbered roof behind",
-   "wrong": [
-    "A wedge of background shows at the far ceiling between timbers above the cloth rack."
-   ],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A3",
-   "shows": "Large hanging, parallel beams and far pier",
+   "shows": "Layered stone ledges and rope wound around the neck of the pier",
    "wrong": [],
    "small": [
-    "Several sharp diagonal changes in grain across the closest timber."
+    "The turns lie unusually evenly with no visible tail from this side."
    ]
   },
   {
    "render": 2,
+   "square": "A3",
+   "shows": "Parallel wood beams, a lamp and the next pier capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
    "square": "A4",
-   "shows": "Small ceiling hangings by the right wall above the coil",
+   "shows": "Overhead drying row following the wall, coil on a rack at the edge",
    "wrong": [],
    "small": []
   },
@@ -166,35 +154,33 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Pier joint, hanging cloths above storage and an open stretch of floor",
-   "wrong": [
-    "The ceiling gap above the cloths is conspicuous from here too."
-   ],
-   "small": [
-    "A hairline break along the shaft joint and another at floor level near the chest."
-   ]
+   "shows": "Stone courses beside the aisle, cloths hanging above a storage chest",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Set table, second pier, red curtain and recess above rear furniture",
+   "shows": "Curtained bed behind the pier, bowl, fruit and cups on a small dining table",
    "wrong": [],
-   "small": []
+   "small": [
+    "There is room for individual place settings around the shared bowl."
+   ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Deep stocked shelves on corbels, coiled rope and decorated storage pots",
+   "shows": "Packed shelves in profile, nested dishes, large painted jars and a tool rack",
    "wrong": [],
-   "small": []
+   "small": [
+    "The top bowl sits very close under the stone bracket, leaving little clearance to lift it."
+   ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Paving, stone offcuts, rubble and pier base alongside mat",
-   "wrong": [
-    "The paving stops short of the wall on the left with a clear open line."
-   ],
+   "shows": "Loose stone chips, stacked cut blocks and mat by the stepped pier foot",
+   "wrong": [],
    "small": []
   },
   {
@@ -216,10 +202,10 @@
   {
    "render": 2,
    "square": "C4",
-   "shows": "Low shelf with food above stacked stone and sacking",
+   "shows": "Folded textiles on the low shelf, cut stone and coarse woven sack",
    "wrong": [],
    "small": []
   }
  ],
- "enough": "Opposing corners show the whole cave, both pillars, table and shelves, bedding and niches, and both ends of the beams."
+ "enough": "Opposing diagonals cover the entrance, both sleeping ledges, both piers, stores, shelves, table, tool bench and ceiling in the single room."
 }

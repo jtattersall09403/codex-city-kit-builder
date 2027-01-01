@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave first repairs in pit.py and furnishing.py. Record clean. Draw both views and inspect, then comparison if clear.
+**In hand** — QuarryCave first repair passed ownlook at 96 and 95. Compare both views with quarry-cave.jpg next.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
