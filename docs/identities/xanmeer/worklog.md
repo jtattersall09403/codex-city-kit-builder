@@ -87,3 +87,4 @@
 - Rebuilt the revised room with zero faults. Only the pool fan and wall root changed since the previous draw.
 - Only two near models changed in this build. Cost and bounds recorded. The four reviewed views include the sealed door because the pier beside it changed.
 - The four changed views scored 96, 95, 96 and 97. All seven remain at or above 95 and the detailed check found no wrong square.
+- Whole readings 94, 95, 94. Kept the first of two tied middle readings in review order. All three agree on visible scale seams and a trunk that disappears into paving. Two rounds show the need for a different construction. Layout zero findings.
