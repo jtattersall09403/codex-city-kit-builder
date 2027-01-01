@@ -869,11 +869,19 @@ def withy(m, a, b, z0, z1, stock, col=1., seed=0, close=False, both=True, foot=N
             m.grid(stock.mat, P+np.array([*o, 0])*.004*d, uv, c, True, flip=d < 0)
 
 
-def mire(m, at, w, d, stock, yaw=0., seed=0, high=.016, col=1., n=9, clods=0.):
+def mire(m, at, w, d, stock, yaw=0., seed=0, high=.016, col=1., n=9, clods=0., clear=()):
     """Mud trodden over a floor (sheets/mire.py): a low crust w by d that sinks into the boards at its edge and has none of its own. 160 triangles. Lay two or three over each other, turned, and never one
     alone in the middle of a floor: it comes from a door, a hatch or a bank.
-    clods: for a floor seen from standing height, how high the lumps stand that feet push up, .012 to .02; take n=20 with it, 800 triangles."""
+    clods: for a floor seen from standing height, how high the lumps stand that feet push up, .012 to .02; take n=20 with it, 800 triangles.
+    clear: boxes (x0, y0, x1, y1) in `at`'s own space that it stops short of: a hatch, a well, a threshold."""
     g = np.random.default_rng([abs(int(seed)), 109]); at = np.asarray(at, float); t = np.linspace(-1, 1, n+1); X, Y = np.meshgrid(t, t); far = np.clip(np.hypot(X, Y), 0, 1); p = g.uniform(0, 6.3, 3); H = .004+high*(1-far**2)*(.7+.3*np.sin(3*X+p[0])*np.cos(4*Y+p[1])); c, s = math.cos(yaw), math.sin(yaw); x, y = X*w/2, Y*d/2
     if clods:          # ridges squeezed up between one tread and the next, sunk again at the rim
         q = g.uniform(-.75, .75, (26, 2))*(w/2, d/2); near = np.sort(np.hypot(x[..., None]-q[:, 0], (y[..., None]-q[:, 1])*1.25), axis=-1); ridge = np.exp(-((near[..., 1]-near[..., 0])/.055)**2); lump = (ridge*g.uniform(.6, 1.2, X.shape)+.30*g.uniform(-1, 1, X.shape)).clip(-.25, 1.3); H = H+clods*np.clip(1-far**3, 0, 1)*lump
+    for x0, y0, x1, y1 in clear:          # it lies on the side of the hole that its middle is on, and what would reach over or past the edge is drawn back to it
+        wx, wy = at[0]+x*c-y*s, at[1]+x*s+y*c; past = (x0-at[0], at[0]-x1, y0-at[1], at[1]-y1); k_ = int(np.argmax(past)); e_ = 1.5*max(w, d)/n
+        if k_ < 2: on = (wy > y0-e_) & (wy < y1+e_); wx = np.where(on, np.minimum(wx, x0) if k_ == 0 else np.maximum(wx, x1), wx)
+        else: on = (wx > x0-e_) & (wx < x1+e_); wy = np.where(on, np.minimum(wy, y0) if k_ == 2 else np.maximum(wy, y1), wy)
+        x, y = (wx-at[0])*c+(wy-at[1])*s, -(wx-at[0])*s+(wy-at[1])*c
     P = np.stack([at[0]+x*c-y*s, at[1]+x*s+y*c, at[2]+H], -1); U, V = (X*g.choice([-1, 1])+1)/2, (Y*g.choice([-1, 1])+1)/2; row = next(iter(stock.rows)); m.grid(stock.mat, P, np.stack([.004+.992*U, np.asarray(stock.v(row, .004+.992*V))], -1), np.asarray(col, float)*((.78+.34*lump)[..., None] if clods else 1.)*np.ones((n+1, n+1, 3)), True)
+    if clear:          # at a corner of the hole a few slivers fold under: out
+        q = m.parts[stock.mat][-1]; up = np.cross(q[0][:, 1]-q[0][:, 0], q[0][:, 2]-q[0][:, 0])[:, 2] > 0; m.parts[stock.mat][-1] = tuple(a[up] for a in q)
