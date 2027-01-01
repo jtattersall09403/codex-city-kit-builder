@@ -30,7 +30,7 @@ def crystal(m, at, h=.34, r=.07, lean=(0, 0), sides=6, seed=0):
         m.tris(WELK, [R[-1][i], R[-1][j], tip], [(i*.17, .3), (i*.17+.15, .3), (i*.17+.07, .5)], 1.)
 
 
-def lamp_wall(depth=.024):
+def lamp_wall(depth=.024, *, curled=False):
     """A bronze hand set into a turned white socket on the wall."""
     m = Mesh()
     # Turn about the wall normal. The rim bites into the wall and the
@@ -43,8 +43,18 @@ def lamp_wall(depth=.024):
     turn = np.array([[1,0,0],[0,0,-1],[0,1,0]])
     for mat,(p,uv,c,n) in socket.merged().items():
         m.tris(mat,p@turn-[0,0,.073],uv,c,n@turn)
-    P = [np.array((0, .0, -.05)), np.array((0, .20, -.12)), np.array((0, .38, .02)), np.array((0, .42, .22))]
-    craft.bent(m, craft.smooth_path(P, .12), .07, .05, BRONZE, "bar", up=(1, 0, 0), arris=.006)
+    if curled:
+        # Flare the cast tendril into the white boss and cup the crystal.
+        yz = [(.042,-.073),(.104,-.09),(.173,-.112),(.246,-.111),
+              (.324,-.082),(.381,-.028),(.41,.05),(.42,.151),(.42,.216)]
+        a = np.arange(6)*math.tau/6
+        sweep(m, METAL, [(0,y,z) for y,z in yz], .033*np.stack([np.cos(a),np.sin(a)],1),
+              up=(1,0,0), smooth=True, row=BRONZE.v("strap",[.03,.97]),
+              scale=[1.86,1.43,.84,.72,.84,1.08,.82,.69,1.20],
+              col=[.73,1.68,1.23,1.68,1.31,1.94,1.53,.86,1.86])
+    else:
+        P = [np.array((0, .0, -.05)), np.array((0, .20, -.12)), np.array((0, .38, .02)), np.array((0, .42, .22))]
+        craft.bent(m, craft.smooth_path(P, .12), .07, .05, BRONZE, "bar", up=(1, 0, 0), arris=.006)
     for i in range(3):
         a = i*math.tau/3+.5
         c, s = math.cos(a), math.sin(a)
@@ -77,7 +87,7 @@ def cluster(seed=0, s=1.):
 
 # ---- columns and arches -----------------------------------------------------------------------------------------------------------------------------------
 
-def column(h=H, r=.27, broken=0, seed=0, lean=0., head=True):
+def column(h=H, r=.27, broken=0, seed=0, lean=0., head=True, patina=1.):
     """A free column, its foot at the origin. broken: how much of it still stands, metres (0: whole). lean: metres its top is out of true."""
     m, g = Mesh(), rng(f"col{h}{broken}{seed}")
     p = shaft(h, r, head)
@@ -99,8 +109,8 @@ def column(h=H, r=.27, broken=0, seed=0, lean=0., head=True):
         ring = lo+np.array([(0, 0, g.uniform(.0, .42)+.18*math.cos(a-seed)) for a in A])
         for i in range(n):
             j = (i+1) % n
-            m.quad(TRIM, lo[i], lo[j], ring[j], ring[i], [(i/n*.5, .60), ((i+1)/n*.5, .60), ((i+1)/n*.5, .64), (i/n*.5, .64)])
-        jag(m, WHITE, ring, (0, 0, 1), g, .22)
+            m.quad(TRIM, lo[i], lo[j], ring[j], ring[i], [(i/n*.5, .60), ((i+1)/n*.5, .60), ((i+1)/n*.5, .64), (i/n*.5, .64)], patina)
+        jag(m, WHITE, ring, (0, 0, 1), g, .22, .86*patina)
         m.solid((0, 0, broken/2), (r*2, r*2, broken))
     if lean:
         for rows in m.parts.values():
@@ -289,27 +299,69 @@ def tomb(open_=False, seed=0):
     m, g = Mesh(), rng(f"tomb{seed}")
     w, d, h = 2.5, 1.15, .95
     slab(m, TRIM, -w/2-.3, -d/2-.3, w/2+.3, d/2+.3, 0, .20, .03, row=band("mould"))
-    slab(m, TRIM, -w/2, -d/2, w/2, d/2, .20, h, .0, row=band("wells"))
+    from bloom_ay import bead, folio
+    slab(m, WHITE, -w/2, -d/2, w/2, d/2, .20, h-.03, .023, .65)
+    for z0,z1,lip in ((.20,.299,.086),(.284,.328,.048),(.852,.903,.052),(.893,h,.082)):
+        slab(m, WHITE, -w/2-lip, -d/2-lip, w/2+lip, d/2+lip, z0,z1,.019,
+             1.,under=z0>.8)
+    # A pointed arcade with a separate folded leaf under each arch.
+    # The feet die inside the sill, and the corner shafts bind both faces.
+    for q in (-1,1):
+        for out,length,offset,count in [((0,q,0),w,d/2,5),((q,0,0),d,w/2,2)]:
+            normal = np.array(out)
+            along = np.cross(normal,[0,0,1])
+            span = (length-.15)/count
+            for j in range(count):
+                centre = normal*offset+along*(j+.5-count/2)*span
+                arch = [centre+along*t*span+normal*.009+[0,0,z] for t,z in
+                        [(-.41,.303),(-.446,.52),(-.4,.652),(-.28,.737),
+                         (0,.83),(.28,.737),(.4,.652),(.446,.52),(.41,.303)]]
+                bead(m,arch,.041,normal=normal,n=5,taper=[.75,1,1,1,.8,1,1,1,.75])
+                foot = centre+[0,0,.293]
+                folio(m,foot,centre+[0,0,.753],normal,.093,.058,.011,n=5,shallow=True)
+                for side in (-1,1):
+                    folio(m,foot,centre+along*side*.147+[0,0,.595],normal,
+                          .047,.045,.011,n=4,shallow=True)
+        for side in (-1,1):
+            corner = np.array([side*w/2,q*d/2,0])
+            bead(m,[corner+[0,0,z] for z in (.285,.333,.399,.72,.828,.87)],
+                 .066,normal=(0,q,0),taper=[1.1,1.,.71,.79,1.1,1.],n=9)
     m.solid((0, 0, .1), (w+.6, d+.6, .2))
     m.solid((0, 0, h/2), (w, d, h))
 
     def lid(x0, x1, M):
-        n = 7
-        A = np.linspace(-1, 1, n)
-        k = 5
-        X = np.linspace(x0, x1, k)
-        G = np.array([[(x, a*(d/2+.08)*(1-.25*abs(x/(w/2))**4), .02+.36*(1-abs(a)**1.8)*(1-.55*abs(x/(w/2))**3)) for a in A] for x in X])
-        M.grid(TRIM, G, np.stack([G[..., 0]/4+.3, .255+.115*(A[None]*.5+.5)*np.ones((k, 1))], -1), 1., True)
-        if M.parts[TRIM][-1][3][..., 2].mean() < 0:
-            M.parts[TRIM].pop()
-            M.grid(TRIM, G, np.stack([G[..., 0]/4+.3, .255+.115*(A[None]*.5+.5)*np.ones((k, 1))], -1), 1., True, back=True)
-        for e, s in ((0, -1), (-1, 1)):
-            P = list(G[e])
-            M.poly(WHITE, P if (s < 0) == (np.cross(P[1]-P[0], P[3]-P[0])[0] < 0) else P[::-1], None, .85)
+        # Follow the camber in metres, measuring each meridian from
+        # the keel. The flanks taper into the end caps without pinching.
+        X = np.linspace(x0,x1,round((x1-x0)*5)+1)
+        A = np.linspace(-1,1,13)
+        def section(x):
+            t = abs(x/(w/2+.08))
+            return np.stack([np.full_like(A,x), A*(d/2+.071)*(1-.25*t**4),
+                             .015+.36*(1-A**2)*(1-.55*t**3)],axis=1)
+        G = np.array([section(x) for x in X])
+        v = np.zeros(G.shape[:2])
+        v[:,1:] = np.cumsum(np.linalg.norm(np.diff(G,axis=1),axis=2),axis=1)
+        v -= v[:,[len(A)//2]]
+        M.grid(WHITE,G,np.stack([G[...,0],v],axis=2)/TILE[WHITE],1.,True,back=True)
+        for e in (0,-1):
+            P = G[e]
+            M.poly(WHITE,P if e else P[::-1],None,.85)
+        # Return the lip down to the bed, including the underside of
+        # the displaced halves. Each rib is buried at both ends.
+        for j in range(len(X)-1):
+            a,b = G[j,0],G[j,-1]
+            c,d1 = G[j+1,-1],G[j+1,0]
+            M.quad(WHITE,a,b,c,d1,None,.68)
+        for x in np.linspace(-1.19,1.19,9):
+            if x0+.032 < x < x1-.032:
+                path = section(x)
+                path[[0,-1],1] *= .98
+                bead(M,path,.028,normal=(1,0,0),n=5,
+                     taper=(.61+.57*A**2)*(1-.92*A**12),tone=.93)
     if not open_:
         a = Mesh()
         lid(-w/2-.08, w/2+.08, a)
-        m.add(a, (0, 0, h))
+        m.add(a, (0, 0, h-.016))
         m.solid((0, 0, h+.15), (w, d*.7, .30))
     else:
         m.quad(DARK, (-w/2+.14, -d/2+.14, h+.004), (w/2-.14, -d/2+.14, h+.004), (w/2-.14, d/2-.14, h+.004), (-w/2+.14, d/2-.14, h+.004), None, .05)

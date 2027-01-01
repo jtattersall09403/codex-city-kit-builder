@@ -201,7 +201,26 @@ def pier_up(arc="half", h=UP):
     return m
 
 
-def wall(kind="plain", seed=0, *, segments=9):
+def _interlace(m):
+    """Twin marble cords crossing above a recessed bed at shaft collar height."""
+    run(m,[(0,0),(.027,.02),(.027,.235),(0,.255)],-B/2,B/2,1.32,band("plain"),col=.37)
+    for z in (1.32,1.53):
+        run(m,[(0,0),(.043,.009),(.058,.021),(.047,.036),(0,.05)],
+            -B/2,B/2,z,band("mould"))
+    x=np.linspace(-B/2,B/2,145)[:,None]
+    a=x*math.tau*3
+    v=np.array([-.023,-.013,.008,.021])
+    for hand in (-1,1):
+        # The lower course dips into the ground at each crossing.
+        depth=.035+hand*.018*np.cos(a)+np.array([-.024,.009,.012,-.024])
+        z=1.445+hand*.059*np.sin(a)+v
+        p=np.stack(np.broadcast_arrays(x,depth,z),2)
+        uv=np.stack(np.broadcast_arrays(x*1.27,z),2)/4
+        col=(1.14+hand*.21*np.cos(a)) * np.array([.47,.94,1.12,.72])
+        m.grid(WHITE,p,uv,col)
+
+
+def wall(kind="plain", seed=0, *, segments=9, carved=False):
     """One bay of wall: plain, arch (blind), niche, grate, broken, door, wide. door and wide are open and finished on both faces."""
     m, g = Mesh(), rng(f"{kind}{seed}")
     f = face()
@@ -316,7 +335,10 @@ def wall(kind="plain", seed=0, *, segments=9):
         dress(m)
     else:
         parts.panel(m, f, WHITE, [], tint=tone)
-        run(m, [(.0, 0), (.035, .02), (.035, .48), (.0, .5)], -B/2, B/2, 1.30, band(("knots", "script", "wells")[seed % 3]))
+        if carved:
+            _interlace(m)
+        else:
+            run(m, [(.0, 0), (.035, .02), (.035, .48), (.0, .5)], -B/2, B/2, 1.30, band(("knots", "script", "wells")[seed % 3]))
         dress(m, frieze="knots" if seed % 2 else "script")
     m.solid((0, -T/2, H/2), (B, T, H))
     return m
@@ -364,7 +386,11 @@ def root(m, P, r=.06, col=.8, sides=5):
     """A root along points, thinning, in the shared sheet's bark."""
     P = np.asarray(P, float)
     if len(P) > 1:
-        cliff.tube(m_cover(m), P, np.linspace(r, r*.35, len(P)), sides, col)
+        from lite import grown
+        from sheets.cliff import ROWS, COVER as width
+        bark=craft.Stock(COVER, {"bark":ROWS["bark"]},width,"bark")
+        grown.root(m,P,r,.15*r,bark,col=col,sides=sides,
+                   seed=round(abs(P[0].sum())*100),moss=.19)
 
 
 class m_cover:
@@ -536,7 +562,7 @@ def ceiling(kind="coffer", seed=0):
     return m
 
 
-def stair(rise=UP):
+def stair(rise=UP, *, worn=False):
     """A stair that fills a bay and rises 1.5 m towards +y in ten steps, a raised kerb down each side."""
     m = Mesh()
     n = 10
@@ -544,6 +570,22 @@ def stair(rise=UP):
     k = TILE[PAVE]
     for i in range(n):
         y, z = -B/2+i*d, i*h
+        if worn:
+            slab(m,WHITE,-1.5,y+.039,1.5,y+d,z-.02,z+h-.039,.003,.51)
+            for j,(left,right) in enumerate(((-1.5,-.24+.17*(i%4)),(-.24+.17*(i%4),1.5))):
+                g=rng(f"footfall-{i}-{j}")
+                x=np.linspace(left+.001,right-.001,10)[None,:]
+                chip=g.uniform(0,.012,x.shape)
+                chip[0,1+i%8]+=.026
+                y0=np.array([.012,-.009,-.014,.016,d+.023])[:,None]
+                z0=np.array([-.01,h-.051,h-.025,h,h])[:,None]
+                Y=y+y0+chip*np.array([0,.14,.55,.85,0])[:,None]
+                Z=z+z0-chip*np.array([0,.35,.67,.33,0])[:,None]-.006*np.exp(-(x/.57)**2)
+                points=np.stack(np.broadcast_arrays(x,Y,Z),2)
+                uv=np.stack(np.broadcast_arrays(x,y0+z0),2)/4+g.random(2)
+                tint=np.array([.41,.67,.9,1.28,.68])[:,None]-chip*6
+                m.grid(PAVE,points,uv+g.random(2),tint)
+            continue
         m.quad(TRIM, (-B/2, y, z), (B/2, y, z), (B/2, y, z+h), (-B/2, y, z+h), [(0, .02), (.75, .02), (.75, .055), (0, .055)], .74)
         m.quad(PAVE, (-B/2, y, z+h), (B/2, y, z+h), (B/2, y+d, z+h), (-B/2, y+d, z+h), [(i*.31, y/k), (i*.31+.75, y/k), (i*.31+.75, (y+d)/k), (i*.31, (y+d)/k)], [1., 1., .8, .8])
     for i in range(0, n, 2):
@@ -553,6 +595,20 @@ def stair(rise=UP):
         for a in (0,):
             P = [(-B/2-.02, 0), (B/2, rise), (B/2, rise+.34), (-B/2+.25, .46), (-B/2-.02, .46)]
             m.poly(WHITE, [(x0 if q > 0 else x1, y, z) for y, z in (P[::-1] if q > 0 else P)], None, .85)
+        if worn:
+            # Four separate, slightly dished coping stones over the ramp.
+            for i in range(4):
+                y=np.linspace(-1.25+i*.6875+.002,-1.25+(i+1)*.6875-.002,7)[:,None]
+                z=.46+(y+1.25)*(rise-.12)/2.75
+                X=x0+np.array([0,-.016,-.012,.015,.19,.235,.263,.26])
+                bite=.013*np.sin(y*11+q)**8
+                Z=z+np.array([-.037,.005,.034,.056,.056,.051,.012,-.038])-bite
+                points=np.stack(np.broadcast_arrays(X,y,Z),2)
+                uv=np.stack(np.broadcast_arrays(X,1.12*y),2)/4
+                m.grid(WHITE,points,uv,.96-bite*13+np.zeros_like(X))
+                for end in (0,-1):
+                    edge=points[end,::1 if end==0 else -1]
+                    m.poly(WHITE,edge[::-1],col=.62)
         m.quad(TRIM, (x0, -B/2+.25, .46), (x1, -B/2+.25, .46), (x1, B/2, rise+.34), (x0, B/2, rise+.34), [(0, .01), (0, .11), (.8, .11), (.8, .01)], 1.)
         m.quad(TRIM, (x0, -B/2-.02, .46), (x1, -B/2-.02, .46), (x1, -B/2+.25, .46), (x0, -B/2+.25, .46), [(0, .01), (.06, .01), (.06, .08), (0, .08)], 1.)
         m.quad(TRIM, (x0, -B/2-.02, 0), (x1, -B/2-.02, 0), (x1, -B/2-.02, .46), (x0, -B/2-.02, .46), [(0, .01), (.06, .01), (.06, .11), (0, .11)], .85)

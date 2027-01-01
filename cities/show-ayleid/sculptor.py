@@ -68,11 +68,11 @@ def outside():
         yaw = math.atan2(y, x)+math.pi/2+g.uniform(-.27,.27)
         P.put(f"AyWard{k}", lambda k=k: ward.ward((2.32,2.15,1.83,2.42,1.65)[k], k != 4, k),
               x, y, soil(x,y), yaw)
-    heads = ((20, -14, 1.3, .2), (24, -13.4, 2.3, -.3), (28.2, -14.2, .9, .5), (19.6, -19.4, 5.4, .15), (23.6, -20.6, 1.7, .6), (27.6, -19.6, 3.1, -.5), (31.4, -17.2, 1.1, .1))
+    heads = ((20, -14, 1.3, .2), (25.5, -13.4, 2.3, -.3), (28.2, -14.2, 1.35, .5), (19.6, -19.4, 5.4, .15), (25., -20.55, 1.7, .6), (27.6, -19.6, 3.1, -.5), (31.4, -17.2, 1.1, .1))
     for i, (x, y, h, lean) in enumerate(heads):               # the forecourt: the heads of its pillars, the rest under silt
-        P.put(f"AyPillarHead{i}", lambda i=i, lean=lean: W.column(6.4, .42, 0 if i in (0, 1, 3, 5) else 5.6, i, lean), x, y, float(ground.ground(220+x, y))-6.4+h, i*1.1)
+        P.put(f"AyPillarHead{i}", lambda i=i, lean=lean: W.column(6.4, .42, 0 if i in (0, 1, 3, 5) else 5.6, i, lean, patina=.44), x, y, soil(x,y)-6.4+h, i*1.1)
         if i in (0,1,3,5):
-            P.put(f"AyCapitalMoss{i}",lambda:well.salt(i),x+lean*math.cos(i*1.1),y+lean*math.sin(i*1.1),float(ground.ground(220+x,y))+h,i*1.1)
+            P.put(f"AyCapitalMoss{i}",lambda:well.salt(i),x+lean*math.cos(i*1.1),y+lean*math.sin(i*1.1),soil(x,y)+h,i*1.1)
     def bank(x, y):
         d = (x-24)**2+(y+17)**2
         breaks = .082*math.cos(2*x+y)+.064*math.sin(1.3*y-x)
@@ -144,7 +144,7 @@ def outside():
 def dress_foot(P):
     """The carriers divide the silver here before taking it up the spiral."""
     P.zones.append(dict(zone="foot", lo=[-3.25,-3.25,DEEP], hi=[3.25,3.25,DEEP+4.5]))
-    P.thing("sort", "AyBench", W.bench, -2.7,-.35,DEEP,-math.pi/2,role="seat",
+    P.thing("sort", "AyBench", W.bench, -2.7,-.35,DEEP-.006,-math.pi/2,role="seat",
             size=(1.6,.46,.44),top=(1.4,.4,.44),
             why="A porter can set a load down facing the last stair.",
             tried="The held timber benches warp under the open well.")

@@ -18,6 +18,24 @@ def _grid(m, P, u, v, tint, mat=ORT, back=False):
     m.grid(mat,P,np.stack(np.broadcast_arrays(u,v),-1)/3.2,tint,True,back=back)
 
 
+def _grip_grain(part):
+    """Lay distorted facets flat, keeping the local grain angle and centre."""
+    p,uv,_,_ = part
+    # The principal directions of the UV map in the facet plane give
+    # orthogonal axes even on a folded or nearly horizontal return.
+    edges = np.diff(p,axis=1)
+    axes,scale,_ = np.linalg.svd(edges,full_matrices=False)
+    flat = axes*scale[:,None,:]
+    chart = np.linalg.solve(flat,np.diff(uv,axis=1))
+    u,s,v = np.linalg.svd(chart)
+    bad = s[:,1]<.64
+    if not bad.any():
+        return
+    projected = flat[bad] @ u[bad] @ v[bad]
+    points = np.concatenate([np.zeros_like(projected[:,:1]),np.cumsum(projected,axis=1)],axis=1)
+    uv[bad] = points+(uv[bad]-points).mean(axis=1,keepdims=True)
+
+
 def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=True):
     """One wall, straight or a concave arc whose centre is at (0,radius).
     The thumb cut and the rubbed bead share a continuous profile. Above
@@ -61,6 +79,9 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
             wet = np.clip(.48+.36*np.cos(2*x-2*z)+.28*np.sin(9*x+z),0,1)
             grain -= .034*run*wet
             tone *= 1-.33*run*wet
+        if radius or mode in ("echo","hum","niche","fall"):
+            # The wall and vault have different relief but one spring line.
+            tone += (.68-tone)*np.clip(1-(high-z)/.18,0,1)
         return grain*ease,tone
 
     if rail:
@@ -91,9 +112,6 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
         y *= (1-hand)**2*(1-.64*shoulder)
         cut = np.interp(v,profile[:,0],profile[:,1],right=0)
         y += cut*np.where(cut>0, np.maximum(reach,hand), reach)
-        if radius:
-            # Roll each end into the stone before it meets a niche or door.
-            y *= np.sqrt(1-(1-reach)**2)
         z += reach*hand*(.013*np.sin(3.6*u)+.005*np.sin(11*u))
         z += reach*shoulder*(.018*np.sin(u*3+phase)+.009*np.sin(u*7))
         tint = (tint*(1-hand)+hand)*np.interp(v,profile[:,0],profile[:,2])
@@ -109,9 +127,18 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
             lip = np.exp(-((v-1.56)/.089)**2)*reach
             crust = np.maximum(0,.54*np.cos(13*u+phase)+.44*np.sin(23*u)+.42)
             loss = np.maximum(0,np.sin(27*u+3*v)-.57)
-            y += lip*(.065*crust-.082*loss)
-            z -= lip*(.041*crust+.025*loss)
+            # Wear rounds off the overhang. Keep a slope through the
+            # groove instead of folding the last course back on itself.
+            y += lip*(.029*crust-.039*loss)
+            z -= lip*(.015*crust+.012*loss)
             tint *= 1-lip*(.34*crust+.73*loss)
+        if radius or rise:
+            # Carry the return into the rock before a crossing ramp or a
+            # listening hollow. Ease the end at both shoulders of the bead.
+            end = np.clip((width/2-np.abs(u))/.46,0,1)
+            y *= end*end*(3-2*end)
+            z[8:14] += (1-end[8:14])*.92*(1.016-z[8:14])
+            tint += (1-end)*hand*(stone(u,v)[1]-tint)
         if turn:
             z[-1] = V[-1]
             y[-1],tint[-1] = stone(U,V[-1])
@@ -127,7 +154,7 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
         run = np.broadcast_to(arc[:,None],u.shape)
         _grid(m,P[:9],u[:9],run[:9],tint[:9],ORT,True)
         # The smoother crown carries a finer grain along its length.
-        uv = np.stack([u*1.44,run*2.8+.029*np.sin(10*u)],-1)/3.2
+        uv = np.stack([u*2.4,run*2.8+.029*np.sin(10*u)],-1)/3.2
         _pitted(m,WORN,P[13:7:-1],uv[13:7:-1],tint[13:7:-1],G,
                 min(43,round(11*width)),.011,True)
         if not (radius or rise):
@@ -140,7 +167,7 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
                 Y = r*np.cos(a)
                 Z = z[7:17,i,None]+0*a
                 Q = map_points(X,Y,Z)
-                _grid(m,Q,sign*(width/2+a*.17)*1.44,arc[7:17,None]*2.8+.029*np.sin(10*X),
+                _grid(m,Q,sign*(width/2+a*.17)*2.4,arc[7:17,None]*2.8+.029*np.sin(10*X),
                       np.broadcast_to(tint[7:17,i,None],Z.shape),WORN,sign>0)
                 m.poly(ORT,Q[:,-1] if sign>0 else Q[::-1,-1],col=.49)
         if turn:
@@ -152,12 +179,25 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
             # Blend with the mean run to limit shear between scallops.
             # A fine diagonal grain crosses both lips of the groove.
             path = .5*path+.5*path.mean(axis=1,keepdims=True)
-            uv = np.stack([u[13:],path],-1) @ [[.94,.53],[-.53,.94]]
-            weights = .03+np.exp(-((v[14:,1:]-1.57)/.105)**2)
-            _pitted(m,ORT,P[:12:-1],uv[::-1],tint[:12:-1],G,29,.016,True,weights[::-1])
+            uv = np.stack([u[13:],path],-1) @ [[1.38,-.37],[.37,1.38]]
+            if radius:
+                # Unroll onto the same circumferential chart as the dome.
+                uv[...,0] = 1.25*(u[13:]/width+.5)
+                uv[...,1] = 1+(path-path[-1])/3.2
+            # The lip is polished all the way through its return.
+            _grid(m,P[13:16],u[13:16]*2.4,run[13:16]*2.8+.029*np.sin(10*u[13:16]),
+                  tint[13:16],WORN,True)
+            weights = .03+np.exp(-((v[16:,1:]-1.57)/.105)**2)
+            _pitted(m,ORT,P[:14:-1],uv[:1:-1],tint[:14:-1],G,29,.016,True,weights[::-1])
+    elif mode=="fall":
+        _grid(m,P,3.2*(1.25+.75*(u/width+.5)),v,tint,ORT,True)
     else:
         _grid(m,P,u,v,tint,ORT,True)
 
+    if rail and not (turn or radius):
+        # Restrict the correction to the carved wall above the bead.
+        for part in m.parts[ORT][-2:]:
+            _grip_grain(part)
     if pocket:
         # Each rectangle turns into a ring of precisely the same perimeter
         # vertex count. Neighbouring cells therefore meet edge for edge.
@@ -218,11 +258,13 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
                 rings.append((x,d,h,c))
             X,D,H,C = np.array(rings).transpose(1,0,2)
             Q = map_points(X,D,H)
+            # Two repeats per quadrant, shared with the vault spring.
+            along = (X/width+.5)*1.25 if radius else 1.25+.75*(X/width+.5)
             if mode=="niche":
-                uv = np.stack([H,-X*1.52],-1)/3.2
+                uv = np.stack([along,H/3.2],-1)
                 _pitted(m,ORT,Q[6::-1],uv[6::-1],C[6::-1],G,103,.021,True)
             else:
-                _grid(m,Q[:7],X[:7],H[:7],C[:7],back=True)
+                _grid(m,Q[:7],3.2*along[:7],H[:7],C[:7],back=True)
             dist = np.vstack([D[6]*0,np.cumsum(np.linalg.norm(np.diff(Q[6:],axis=0),axis=2),axis=0)])
             _grid(m,Q[6:10],angle[None]*3.2/math.tau,dist[:4],C[6:10],WORN,back=True)
             _grid(m,Q[9:13],angle[None]*3.2/math.tau,dist[3:7],C[9:13],back=True)
@@ -271,9 +313,14 @@ def drum(radius=4., side=R, lift=1.64):
     shell = np.sin(A[:,None])
     Q[...,2] += .132*vein*shell**.6
     tone = (.81+.12*vein)*(.99-.49*shell)
-    # Project over the crown, expanding the outermost rows of the soffit.
-    scale = 1+.35*(1-shell)
-    _grid(m,Q,x*scale,y*scale,tone,back=True)
+    tone[0] = .68
+    # Unroll from the same boundary as the wall. Each quarter includes
+    # the arc and the flat that follows it. Wrap only at a full repeat.
+    quarter = (len(loop)-1)//4
+    along = np.interp(np.arange(quarter+1),[0,len(turn)-1,quarter],[0,1.25,2.])
+    u = np.r_[np.concatenate([along[:-1]+2*i for i in range(4)]),8.]
+    v = HEAD+np.r_[0.,np.cumsum(np.linalg.norm(np.diff(Q,axis=0),axis=2).mean(axis=1))]
+    _grid(m,Q,u*3.2,v[:,None],tone,back=True)
     slab(m,ORT,-radius,-radius,radius,radius,-.24,-.06,.01,.46)
     m.hull(np.concatenate([np.column_stack([edge,np.full(len(edge),z)]) for z in (-.24,0)]))
     m.solid((0,0,HEAD+lift+.08),(radius*2,radius*2,.16))
@@ -288,7 +335,8 @@ def brow(half=R, high=HEAD):
     shoulder = np.sin(t*PI)**.61*np.cos(a)**.52
     relief = .09+.034*np.sin(9*a+4*t)+.016*np.cos(18*a-7*t)
     Q = np.stack([half*np.sin(a),relief*shoulder,spring+(high-spring)*t],-1)
-    _grid(m,Q,Q[...,0],Q[...,2]+Q[...,1],.81+.12*shoulder,back=True)
+    _grid(m,Q,3.2*(1.25+.75*(Q[...,0]/(2*half)+.5)),Q[...,2]+Q[...,1],
+          .81+.12*shoulder-.13*t**6,back=True)
     x = half*np.sin(np.linspace(-PI/2,PI/2,25))
     for p,q in zip(x,x[1:]):
         h = SPRING+math.sqrt(max(0,half**2-((p+q)*.5)**2))

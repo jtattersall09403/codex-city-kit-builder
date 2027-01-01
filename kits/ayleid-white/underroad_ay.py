@@ -216,7 +216,7 @@ def rooms(h):
     loft(h)
 
 
-def hearth():
+def hearth(flames=None):
     """A pointed hood over a shallow brick firebox with hanging trammel."""
     m=Mesh()
     f=Face((-1.16,-.81,.32),(1.16,-.81,.32),(-1.16,-.81,3.65),(1.16,-.81,3.65))
@@ -245,6 +245,17 @@ def hearth():
     for i in range(7):
         craft.member(m,(-.42+i*.14,-.81,.33),(-.42+i*.14,-.81,.50),.028,.031,BRONZE,"bar",up=(0,1,0),arris=0.)
     craft.member(m,(-.46,-.81,.464),(.46,-.81,.464),.033,.034,BRONZE,"bar",arris=0.)
+    # A shallow bed fits inside the brick throat. Its rear log stops
+    # short of the back of the box and the front irons contain the coals.
+    from lite import hearth
+    from sheets import embers
+    from stock import EMBER
+    row=hearth.fire(m,(0,-.45,.32),.20,embers.stock(EMBER),W,seed=4,
+                    kind="hearth",fixture="AyHomeHearth",id="road-fire")
+    hearth.trivet(m,(.39,-.49,.312),BRONZE,r=.132,high=.21)
+    if flames is not None:
+        row.update(width=1.14,at=[0.,2.10,.38],light_at=[0.,1.51,.99],shadow=True)
+        flames.append(row)
     return m
 
 
@@ -314,8 +325,9 @@ def lights(h,glass):
     import reach_ay
     from lite import wares
     from stock import F
-    h.put("AyHomeHearth",hearth,0,2.55)
-    h.fires.append(dict(id="road-fire",kind="hearth",at=[0.,2.065,.33],width=1.14,light=True,light_at=[0.,1.51,.99],shadow=True,fixture="AyHomeHearth"))
+    # Place caches repeat models. Make the fire record on every assembly.
+    firebox=hearth(h.fires)
+    h.put("AyHomeHearth",lambda:firebox,0,2.55)
     for i,(x,y,z,drop) in enumerate(((-6.3,1.69,3.43,.81),(8.08,-.42,5.39,1.18),(-6.19,1.64,7.72,.38),
                                      (0.,1.64,7.72,.38))):
         lamp,f=wares.lantern("cage","rope",BRONZE,glass,F,W,drop=drop)

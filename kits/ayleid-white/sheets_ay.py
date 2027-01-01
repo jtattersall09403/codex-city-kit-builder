@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from stock import HERE, FOLIAGE
-from sheets import moss, stains, strewn, cliff, cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, root, wood
+from sheets import embers, moss, stains, strewn, cliff, cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, root, wood
 
 OUT = HERE/"draft"/"maps"
 WALL = masonry.Stone(base=(206, 210, 206), pale=(236, 238, 234), joint=(128, 134, 128), others=(((188, 198, 200), .3), ((214, 210, 196), .15)), grain="rock_05", high=(.46, .62), long=(.8, 1.6), gap=.006, deep=.009,
@@ -526,7 +526,8 @@ ALL = dict(
     AyBrick=lambda: plain(masonry.stone(masonry.Stone(base=(146, 82, 58), pale=(178, 112, 82), joint=(120, 108, 92), others=(((120, 62, 46), .3), ((160, 104, 72), .2)), grain="rock_01", high=(.070, .078), long=(.21, .25), gap=.011, deep=.006, proud=.004, corner=.006, chips=.6, moss=.22, runs=.4, vary=.8, seed=51))),
     AyPlaster=lambda: plain(plaster.plaster(plaster.Plaster(base=(206, 170, 112), under=(150, 124, 92), beneath="brick", beneathcolour=(140, 80, 58), flaked=.22, fallen=.06, runs=.5, damp=.6, moss=.35, seed=53))),
     AyTile=lambda: plain(roof.roof(roof.Roof(base=(152, 74, 48), moss=.45, broken=.12, seed=55))),
-    AyWood=lambda: plain(wood.timber(wood.Wood(base=(92, 68, 48), grey=.35, wear=.6, moss=.1, seed=57))),
+    AyEmber=embers.embers,
+    AyWood=lambda: plain(wood.timber(wood.Wood(base=(92, 68, 48), grey=.35, wear=.6, moss=.1, seed=57, tool="hewn"), n=2048)),
     AyPane=lambda: _pane(glass.window(glass.Window(pattern="lozenge", panes=(4, 6), seed=59))),
     AyFibre=lambda: _alpha(fibre.sheet(fibre.Fibre(straw=(142, 124, 82), age=.5, wet=.3))),
     AyCloth=lambda: _alpha(cloth.cloth(cloth.Cloth(seed=5))))

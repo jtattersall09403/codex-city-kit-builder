@@ -30,7 +30,7 @@ def _rosette(cover, g, at, scale):
                    col=g.uniform(1.19, 1.68), bow=spread*.24, N=unit(d*.51+(0, 0, 1.)))
 
 
-def _canopy(cover,g,at,scale):
+def _canopy(cover,g,at,scale,*,bed=None,droop=0.):
     """Drooping ferns rooted in bark, with last year's shorter green beneath."""
     look=climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF)
     for i in range(6):
@@ -39,29 +39,34 @@ def _canopy(cover,g,at,scale):
         side=direction(a+math.pi/2)
         run=direction(a)*(.41+.105*i)
         vertical=np.array([0.,0.,1.])
-        blade='palm' if i%3 else 'fern'
+        blade='palm' if (i+int(5*droop))%3 and droop<.52 else 'fern'
         u0,v0,u1,v1=climber._cell(look,blade)
         t=np.array([0.,.32,.67,1.])[:,None]
         span=(.18 if i%3 else .29)*np.array([.32,.92,1.,.71])[:,None]
-        mid=at+size*(run*t+vertical*((.82-.243*i)*t+.33*np.sin(math.pi*t)))
+        mid=at+size*(run*t+vertical*((.82-.243*i)*t+.33*np.sin(math.pi*t)-droop*t**2))
         right=size*span*side
         P=np.stack((mid-right,mid+right),1)
+        if bed is not None:
+            # Fronds resting on a ledge turn up before reaching its surface.
+            P[...,2]=np.maximum(P[...,2],bed(P[...,0],P[...,1])+.013*t)
         uv=np.stack(np.broadcast_arrays([u0,u1],v1+(v0-v1)*t),2)
         tint=g.uniform(1.22,1.75)*np.array([[.57,.54],[.91,.92],[1.,1.],[.82,.91]])
         if i not in (1,4):
             cover.m.grid(LEAF,P,uv,tint,True,back=True)
 
 
-def _ivy(m,g,at,out,span,drop):
+def _ivy(m,g,at,out,span,drop,*,wall=None,overhang=0.):
     """A loose strand turns down from a cupped mat that clings to the root."""
     look=climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF,fine=False)
     up=np.array([0.,0.,1.])
     side=np.cross(up,out)
     a,u,n=climber._lean(side,up,out,g.uniform(.16,.42),g.uniform(-.77,.77),.21)
     climber._patch(m,look,climber._cell(look,'mat'),at,a,u,n,span,span*1.32,
-                   .062,.92,flip=g.random()<.5,hang=.029)
+                   .062,.92,flip=g.random()<.5,hang=.029,wall=wall)
     t=np.linspace(0.,1.,4)[:,None]
     trail=at+out*(.096*np.sin(2.61*t))+side*g.uniform(-.17,.17)*t-up*drop*t
+    if overhang:
+        trail[1:]+=overhang*out
     climber._trail(m,look,trail,span*.48,side,.93,int(g.integers(2)))
 
 
@@ -140,6 +145,7 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
         m.grid(mat,patch+offset,uv,tint,back=True)
 
     drift = bays.rng(f"seat-drift-{seed}")
+    scatter = bays.rng(f"drifts-{seed}-{m.seat_aisle}")
     for step in m.treads:
         j = drift.choice([0,3])
         trace(WASH,step[:3,j:j+2],cells["moss"],.005*(up-direction(0)),1.56)
@@ -182,7 +188,16 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
                     sl=slice(1,4) if j==2 else slice(5,8)
                     bank=stone[6:,sl].copy()
                     bank[0]+=(bank[1]-bank[0])*drift.uniform(.03,.81,(3,1))
-                    trace(SHED,bank,(.507,.494,.993,.006),.007*up,drift.uniform(.69,1.03))
+                    # Scant leaves in exposed joints, broad brown patches
+                    # in sheltered hollows. Do not repeat one circular heap.
+                    choice=scatter.choice(4,p=[.29,.37,.18,.16])
+                    u,v=((.507,.494),(.757,.494),(.007,.994),(.507,.994))[choice]
+                    width=.236 if choice<2 else .486
+                    span=scatter.uniform(.37,1.)
+                    k=scatter.uniform(.08,.92)
+                    q=(1.-k)*bank[:,:1]+k*bank[:,-1:]
+                    bank=q+(bank-q)*span
+                    trace(SHED,bank,(u,v,u+width,v-.488),.007*up,drift.uniform(.69,1.03))
                 if drift.random()<.17:
                     start=drift.choice([.506,.756])
                     trace(SHED,stone[5:7,j:j+2],(start,.494,start+.236,.006),.007*up,.71)
@@ -674,6 +689,12 @@ def fall(seed=0,hand=1):
                            [.071,path[12,1]+.72*dy,2.19],
                            [.117,path[12,1]+.64*dy,1.79],
                            [.78,path[12,1]+.75*dy,1.43]],16)
+            # Curl round the outside of the pilaster and bury only the
+            # tapered tip behind the raised collar, clear of the flutes.
+            if i==2:
+                grip=np.interp(feeder[:,2],[1.45,1.71,2.14,2.64,3.,3.45],[0.,.86,1.,1.,.57,0.])
+                feeder[:,0]+=grip*(-.274-feeder[:,0])
+                feeder[:,1]+=.08*hand*grip*np.sin(feeder[:,2]*6.)
             _root(cover,feeder,np.linspace(.081,.005,16),5,phase+.12,.79)
         # Crooks collect leaf mould where they hook over the coping.
         _fronds(cover,ivy,path[4]+[0.,0.,.71*girth],ivy.uniform(.71,1.12))
@@ -837,12 +858,12 @@ def sprigs(seed=0,height=5.85):
             d = direction(g.uniform(-2.,2.))
             p = path[j]
             tip = p+d*g.uniform(.35,.77)+(0,0,.63)
-            limb = _curve([p,p+.27*d+(0,0,.13),tip],5)
+            limb = _ease(_curve([p,p+.19*d+(0,0,.105),tip],5))
             _root(cover,limb,np.linspace(.105*(1.-j/17.),.004,5),4,i,.76)
             span = d*g.uniform(.12,.41)
             cliff.card(cover,p-span,p+span,d*.18+(0.,0.,-g.uniform(.42,1.61)),
                        'beard',bow=.09,N=unit(d+(0,0,.37)))
-            _canopy(cover,g,tip,.73)
+            _canopy(cover,g,tip,.44+.36*abs(math.sin(j*1.72+i)),droop=.63*math.sin(i*1.4+j)**2)
     return m
 
 

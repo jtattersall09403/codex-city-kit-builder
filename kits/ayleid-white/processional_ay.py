@@ -297,14 +297,14 @@ def stump(radius=.306,high=1.94,veins=13,seed=21):
     return m
 
 
-def drums(radius=.32,veins=15,seed=48):
+def drums(radius=.32,veins=15,seed=48,*,layout=None):
     """A pair of fallen fluted drums. Local +X lies along the old colonnade."""
     m=Mesh()
     g=bays.rng(f'fallen-{seed}')
     wear=bays.rng(f'drum-rims-{seed}')
-    for j,(x,y,turn,L) in enumerate([(-.124,-.034,.138,.846),(.954,.013,-.098,.94)]):
+    for j,(x,y,turn,L) in enumerate(layout or [(-.124,-.034,.138,.846),(.954,.013,-.098,.94)]):
         part=Mesh()
-        a=np.linspace(0,math.tau,veins*5+1)[None,:]
+        a=np.linspace(0,math.tau,veins*(3 if layout else 5)+1)[None,:]
         f=np.array([0,.016,.048,.068,.088,.14,.83,.91,.979,1.])[:,None]
         flute=(.5+.5*np.cos(veins*a+j))**1.35
         scale=np.array([.94,1.,1.013,.985,.955,.933,.933,.964,.99,.93])[:,None]
@@ -335,7 +335,7 @@ def drums(radius=.32,veins=15,seed=48):
         uv=np.stack(np.broadcast_arrays(a*radius/4,axial/4),2)
         for begin,end in [(0,2),(2,4),(4,7),(7,8),(8,9)]:
             sl=slice(begin,end+1)
-            _pitted(part,WHITE,p[sl],uv[sl],colour[sl],wear,8,.029,begin==4)
+            _pitted(part,WHITE,p[sl],uv[sl],colour[sl],wear,2 if layout else 8,.029,begin==4)
         _fault(part,p[0],g,0,-1,.009)
         _fault(part,p[-1],g,0,1,.014)
         part.solid((0,0,0),(L,radius*1.76,radius*1.78))

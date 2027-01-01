@@ -568,10 +568,14 @@ def rim_mat(seed=0):
     for j in range(17):
         a=g.uniform(-.132,.131)
         u=roots.direction(a)
-        p=u*g.uniform(13.32,13.55)+[0.,0.,.996]
-        roots._canopy(bays.m_cover(m),g,p,g.uniform(.21,.46))
+        # Let the ferns emerge between the five flags, clear of the knotwork.
+        step=math.pi/60
+        seam=(round(a/step-.5)+.5)*step
+        p=roots.direction(seam)*g.uniform(13.32,13.55)+[0.,0.,1.003]
+        roots._canopy(bays.m_cover(m),g,p,g.uniform(.21,.46),bed=lambda x,y:1.003)
         if j%3==0:
-            roots._ivy(m,g,p,u,.32,g.uniform(.32,.73))
+            roots._ivy(m,g,u*13.68+[0,0,.978],u,.32,g.uniform(.32,.73),
+                       wall=(u*13.60,u),overhang=.04)
     return m
 
 
@@ -798,10 +802,14 @@ def stair_screen(side,width=3.,rise=1.):
     """A second order of folded leaves divides the inclined panels."""
     import bloom_ay as bloom
     import roots_ay as roots
-    from stock import FLOOD
+    from stock import FLOOD, LEAF
     m=Mesh()
     length=round(rise/.166)*.32
     x=side*(width/2+.181)
+
+    def cap(u,v):
+        return rise*(1+v/length)+.873
+
     g=bays.rng(f"trefoil {side}")
     for sign in (-1,1):
         d=np.array([sign,0.,0.])
@@ -821,10 +829,22 @@ def stair_screen(side,width=3.,rise=1.):
                             .038,.063,.012,FLOOD,.88,5)
                 bloom.folio(m,p[2],(x+sign*.19,y+.086*k,z+.106),d,.046,.041,.026,WHITE,.96)
                 bloom.folio(m,p[0],(x+sign*.201,y+k*.214,z-.091+.108*k),d,.058,.052,.027,WHITE,.83)
-            at=np.array([x+sign*.171,y+.31,z+.355])
             if (i+side*sign)%3:
-                roots._canopy(bays.m_cover(m),g,at,.227)
-                roots._ivy(m,g,at,d,.192,.49)
+                # Follow the stair cheek's raking cap. The mat hugs the roll
+                # and the hanging shoot clears the projecting ribs below.
+                v=y+.31
+                at=np.array([x,v,cap(x,v)])
+                roots._canopy(bays.m_cover(m),g,at+.11*d,.227,bed=cap)
+                lip=at+.22*d-[0,0,.072]
+                start=len(m.parts[LEAF])
+                roots._ivy(m,g,lip+.025*d,d,.192,.49,wall=(lip,d),overhang=.035)
+                # The lowest corners can splay sideways over a raised leaf.
+                # Keep the narrow throat clear, following the ribs beside it.
+                for xyz,*_ in m.parts[LEAF][start:]:
+                    u,t,h=xyz.transpose(2,0,1)
+                    across=abs(t-v)
+                    low=h<cap(u,t)-.22
+                    u+=sign*np.where(low & (across>.09),np.maximum(.282-abs(u-x),0.),0.)
     return m
 
 

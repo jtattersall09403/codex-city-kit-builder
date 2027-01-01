@@ -65,6 +65,10 @@ def distant(m):
     Thin applied ornament, foliage and emitting stones disappear first. The
     same tile size on the main masonry keeps blocks at their actual scale.
     """
+    if hasattr(m, "distant"):
+        if not 0 < m.distant.count <= m.count//7:
+            raise ValueError(f'Far cut has {m.distant.count} triangles, needs 1 to {m.count//7}')
+        return m.distant
     skin = {k: p for k, (p, *_) in m.merged().items()
             if k not in BOTH and not stock.LOOKS[k].get('glow')}
     if not skin:
@@ -173,7 +177,10 @@ def models(draft, parts, outside, doors, furniture, tops):
             row['goods'] = True
         rows.append(row)
         if name in outside and max(np.subtract(hi, lo)) > 7:
-            cut = distant(m)
+            try:
+                cut = distant(m)
+            except ValueError as exc:
+                raise ValueError(f'{name}: {exc}') from exc
             rows.append(dict(path=root/'LOD'/folder/f'{key}_lod_0.nif', far=True, parts=cut.merged()))
             lod[key] = dict(full=m.count, far=cut.count, shapes=len(cut.parts))
     used = sorted({k for q in rows for k in q['parts']})

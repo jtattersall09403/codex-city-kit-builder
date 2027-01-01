@@ -40,7 +40,9 @@ def lip(landing=False, outside=10.1):
                     np.array([.756,.994,.756,.994,.756])[:,None], p.shape[:2])], -1)
                 m.grid(COVER, p, uv, .79)
             elif i == 1:
-                m.quad(TRIM, *pts, [(0., .004), (0., .028), (.22, .028), (.22, .004)], .62)
+                # Damp flag edges disappear under the sod.
+                m.quad(PAVE, *pts, pts[:,:2]/TILE[PAVE],
+                       np.outer([.37,.11,.15,.30],[.82,.83,.54]))
             else:
                 # The four stones darken on both sides of the joint and
                 # under the turf, with one worn strip beside the open well.
@@ -266,7 +268,8 @@ def _watcher(m, neck, axis, s, seed):
     def cut(lo,hi,tone,metal=False):
         grid = np.stack([lo,hi])
         stock, row = (SILVER,"worn") if metal else (W,"beam1")
-        uv = np.stack([grid[...,2]/stock.metres,stock.v(row,.5+3*(grid[...,0]-neck[0]))],-1)
+        scale=1. if metal else 1.77
+        uv = np.stack([scale*grid[...,2]/stock.metres,stock.v(row,.5+3.9*(grid[...,0]-neck[0]))],-1)
         m.grid(stock.mat,grid,uv,tone*np.array([1.,.78,.38]) if metal else tone,back=True)
     h = (.209 if s>0 else .187)+.008*(seed%3)
     # V-cut inside the lip, then a low domed boss held by a scalloped bezel.
@@ -286,7 +289,7 @@ def _watcher(m, neck, axis, s, seed):
         for row,w in zip((7,6,5,4),(.04,.21,.11,.018)):
             here=rim[row][j]
             q=here+np.array([0,s*.002,0])
-            tooth.append([q+w*(rim[row][(j+d)%24]-here) for d in (-1,1)])
+            tooth.append([q+w*(1+.38*math.sin(j*4+seed))*(rim[row][(j+d)%24]-here) for d in (-1,1)])
         tooth=np.array(tooth)
         uv=np.stack([tooth[...,2]/W.metres,W.v("edge",.5+3*(tooth[...,0]-neck[0]))],-1)
         m.grid(W.mat,tooth,uv,.13 if j%4<2 else 1.62,back=True)
@@ -301,6 +304,21 @@ def _watcher(m, neck, axis, s, seed):
         uv = np.stack([groove[...,2]/W.metres,
                        W.v("beam1",.5+3*(groove[...,0]-neck[0]))],-1)
         m.grid(W.mat,groove,uv,.22,back=True)
+
+
+def _unlay(m, path, radius, colour, taper, sides=3):
+    """Carry each dangling ply from the core to its fine broken end."""
+    path=np.asarray(path)
+    strand=Mesh()
+    craft.rope(strand,path,radius,F,sides=sides,col=colour,tail=False)
+    # The rope maker sets U to distance along the ply. Taper each ring
+    # about its centre, leaving the twisted fibre coordinates intact.
+    length=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
+    for p,uv,c,n in strand.parts[F.mat]:
+        ring=np.abs(uv[...,0,None]*F.metres-length).argmin(axis=-1)
+        centre=path[ring]
+        p[:]=centre+(p-centre)*np.asarray(taper)[ring,None]
+    m.add(strand)
 
 
 def ward(h=2., carved=True, seed=0):
@@ -351,6 +369,7 @@ def ward(h=2., carved=True, seed=0):
             for z in np.linspace(.093,.496,10):
                 z += g.uniform(-.006,.006)
                 grid = []
+                chip=g.uniform(.47,1.1)
                 for dz,relief in [(-.009,-.008),(0.,.012),(.014,.015),(.053,-.007)]:
                     line = []
                     for u in (0.,.28,.68,1.):
@@ -361,12 +380,12 @@ def ward(h=2., carved=True, seed=0):
                         a = points[k]*(1-v)+points[k+1]*v
                         q = a[side]*(1-u)+a[side+1]*u
                         normal = unit(np.cross(a[side+1]-a[side],axis))
-                        line.append(q+normal*(relief-.077*(u-.5)**2))
+                        line.append(q+normal*(relief*chip-.077*(u-.5)**2))
                     grid.append(line)
                 grid = np.array(grid)
-                uv = np.stack(np.broadcast_arrays(grid[...,2]/W.metres,
-                             W.v("edge",np.linspace(.17,.84,4))),-1)
-                tone = np.outer([.24,.52,1.67,.68],[.47,1.,1.06,.57])
+                uv = np.stack(np.broadcast_arrays(grid[...,2]*1.28+g.random(),
+                             W.v("edge",np.linspace(.07,.93,4))),-1)
+                tone = np.outer([.24,.52,1.13*chip,.68],[.47,1.,1.06,.57])
                 m.grid(W.mat,grid,uv,tone[...,None]*(1.,.91,.72),False)
 
     # One continuous winding. The last turn crosses the ones below it.
@@ -394,14 +413,18 @@ def ward(h=2., carved=True, seed=0):
             return end+(s*.058*(1-math.exp(-9*f))+lead*f*f,
                         s*(.03*math.sin(4*f)+.048*f),-drop*f)
         tie.extend(fall(f) for f in (.055,.15,.32,.5,.63))
+        # Round the turns of the knot before the rope falls free.
+        loop=np.array(tie[:9])
+        bends=np.stack([.72*loop[:-1]+.28*loop[1:],.28*loop[:-1]+.72*loop[1:]],1)
+        tie=[loop[0],*bends.reshape(-1,3)[1:-1],*tie[9:]]
         craft.rope(m,tie,.016,F,col=straw*1.12)
         for strand in range(3):
             tail=[]
             for f in np.linspace(0.,1.,8):
                 a=math.tau*(strand/3+.86*f)
-                r=.008+.028*f**4
-                tail.append(fall(.61+.39*f)+(r*math.cos(a),r*math.sin(a),-.019*strand*f))
-            craft.rope(m,tail,.008,F,sides=3,col=straw*(1.31-.19*strand),tail=False)
+                r=.005+.005*f+.021*f**4
+                tail.append(fall(.57+.43*f)+(r*math.cos(a),r*math.sin(a),-.019*strand*f))
+            _unlay(m,tail,.012,straw*(1.31-.19*strand),[1.,1.,.91,.84,.78,.69,.46,.09])
             if strand==1:
                 tie.extend(tail)
         # A hitch and a shorter, unlaid end beside the long tail.
@@ -410,21 +433,24 @@ def ward(h=2., carved=True, seed=0):
                   (.017,.008,.023),(.039,.007,.002),(.043,.036,-.017),
                   (.018,.053,-.028),(-.009,.037,-.018),(-.022,.022,-.059),
                   (-.018,.043,-.107),(-.029,.038,-.152)]]
-        craft.rope(m,hitch,.011,F,sides=5,col=straw*1.22)
+        _unlay(m,hitch,.011,straw*1.22,[1.]*8+[.93,.74,.29],sides=5)
         for tail in (tie,hitch):
-            for i in range(5):
-                a = i*math.tau/5
+            for i in range(3):
+                a = i*math.tau/3
                 length = g.uniform(.038,.159)
-                spray = [tail[-1]+(r*math.cos(a+2*f),r*math.sin(a+2*f),-f*length)
-                         for r,f in [(.007,-.14),(.011,.21),(.024,.57),(g.uniform(.019,.05),1.)]]
-                craft.rope(m,spray,g.uniform(.002,.0048),F,sides=3,
-                           col=straw*g.uniform(.8,1.42),tail=False)
+                # Start inside a still-intact ply before the last taper.
+                root = .63*tail[-1]+.37*tail[-2]
+                spray = [root+(r*math.cos(a+2*f),r*math.sin(a+2*f),-f*length)
+                         for r,f in [(0.,0.),(.004,.24),(.014,.57),(g.uniform(.019,.05),1.)]]
+                _unlay(m,spray,g.uniform(.002,.0048),straw*g.uniform(.8,1.42),[1.,.84,.53,.08])
         for i in range(turns):
-            q = winding[i*8+(3 if s>0 else 7)]
+            k = i*8+(3 if s>0 else 7)
+            q = winding[k]+g.uniform(.0,.85)*(winding[k+1]-winding[k])
             out = unit(q-neck)
-            loose = [q,q+.029*out+(.019,0.,-.011),q+.032*out+(.031,0.,-.037),
-                     q+.022*out+(.023,0.,-g.uniform(.053,.095))]
-            craft.rope(m,loose,.0028,F,sides=3,col=straw*1.3,tail=False)
+            t=np.linspace(0.,1.,4)[:,None]
+            loose=q+out*g.uniform(.012,.046)*np.sin(2.36*t)
+            loose+=t*(g.uniform(-.021,.024),0.,-.014)+t*t*(0.,0.,-g.uniform(.027,.105))
+            _unlay(m,loose,.0028,straw*1.3,[1.,.78,.48,.08])
     m.hull(np.vstack([p+np.array([[-.11,-.1,0.],[.11,-.1,0.],[.11,.10,0.],[-.11,.10,0.]])
                       for p in (-axis*.25,path[-1])]))
     return m
@@ -436,9 +462,12 @@ def fan(x0, y0, x1, y1, high, seed=1, flood=False):
     for p, _, c, _ in m.parts[SILT]:
         x, y = p[..., 0], p[..., 1]
         r = np.hypot((x-(x0+x1)/2)/(x1-x0), (y-(y0+y1)/2)/(y1-y0))
-        wet = np.clip((r-.15)*5.+.19*np.sin(2*x+y), 0., 1.)[...,None]
-        c *= (1.-wet)*(.94,.83,.72)+wet*(.36,.41,.22)
-        if flood:
+        if not flood:
+            wet=np.clip((r-.10)*4.6+.075*np.sin(2*x+y),0.,1.)[...,None]
+            c *= (1.-wet)*(.94,.83,.72)+wet*(.14,.22,.084)
+        else:
+            wet = np.clip((r-.15)*5.+.19*np.sin(2*x+y), 0., 1.)[...,None]
+            c *= (1.-wet)*(.94,.83,.72)+wet*(.36,.41,.22)
             # Flood deposits sort by height, with small fragments left on
             # the exposed ridges. Sample the actual triangles for each foot.
             z = p[...,2]+.055*np.sin(4*x+1.4*y)

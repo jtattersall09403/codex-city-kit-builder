@@ -6,6 +6,7 @@ import bays
 import bloom_ay as bloom
 import roots_ay
 import reach_ay
+import verge_ay
 import sets
 import works_ay as W
 from halls import Halls, Place
@@ -22,9 +23,9 @@ def outside():
         P.put(f"AySeats{s.title()}{i % 3}{'Aisle' if i in (2, 9) else ''}", lambda s=s, i=i: roots_ay.patina(W.seats(state=s, seed=i % 3, aisle=i in (2, 9)),seed=i%3), 0, 0, Z, a)
         if s == "broken":
             P.put(f"AySeatRunner{i%3}", lambda: W.cascade(i%3, rows=8, r0=9.1), 0,0,Z+.84,a)
-        P.put("AyWalk", W.walk, 0, 0, Z+4.2, a)
+        P.put(f"AyWalk{i%3}", lambda i=i: verge_ay.walk(i%3), 0, 0, Z+4.2, a)
         h = (0, 0, 2.6, 0, 0, 0, 0, 1.7, 0, 0, 3.4, 0)[i]
-        P.put(f"AyColumn{h or 'Ring'}", lambda h=h: W.column(4.5, .30, h, 1), 17.4*math.cos(a), 17.4*math.sin(a), Z+4.34, a)
+        P.put(f"AyColumn{h or 'Ring'}Rim{i%3}", lambda h=h, i=i: verge_ay.column(h, i%3), 17.4*math.cos(a), 17.4*math.sin(a), Z+4.34, a)
         if i in (0, 3, 4, 5, 8):
             P.put("AyLintel", W.lintel, 0, 0, Z+8.84, a+math.pi/24)
     roots_ay.dress(P,Z)
@@ -54,9 +55,9 @@ def outside():
         if k == "way":
             P.put("AyPassageCrown", lambda: W.coping(3., 3.1, .22), x, -10.45, Z+4.30)
         else:
-            P.put("AyStageBacking", lambda: W.backfill(depth=1.98,ledge=1.02), x, -10.91, Z+4.52)
+            P.put(f"AyStageBacking{i%3}", lambda i=i: verge_ay.backing(i%3, True), x, -10.91, Z+4.52)
         if abs(x-WAY) < 3.5:
-            P.put("AyRetaining", W.backfill, x, -13.4, Z+4.52)
+            P.put(f"AyBank{i%3}", lambda i=i: verge_ay.backing(i%3), x, -13.4, Z+4.52)
         if i < 9:
             P.put("AyStageFlower",lambda:bloom.shaft(6.36,.303),x+1.5,-8.28,Z)
             P.put("AyBlueFork",bloom.fork,x+1.5,-8.28,Z)
@@ -65,7 +66,7 @@ def outside():
             if i in (0,4,6,8):
                 P.put(f"AyTangle{i%3}",lambda:bloom.tendril(seed=i%3),x+1.5,-8.28,Z)
     for q in (-1, 1):                                        # the wings that hold the hill back
-        P.put("AySeatEnd", W.seat_end, q*7.5, 0, Z, 0 if q > 0 else math.pi)
+        P.put("AySeatEnd", verge_ay.seat_end, q*7.5, 0, Z, 0 if q > 0 else math.pi)
         for j in range(3):
             k = ("arch", "broken", "plain")[(j+(q > 0)) % 3]
             P.put(f"AyWall{k.title()}0", lambda k=k: bays.wall(k, 0), q*15.3, -6.9+3*j, Z, q*math.pi/2)
@@ -95,11 +96,11 @@ def outside():
     # The load door ends the passage. The hill resumes behind its threshold.
     P.put("AyProcessionIn",lambda:W.choir_paving(19,run=3.5),WAY,-10.15,Z-.02)
     for q in (-1, 1):
-        P.put("AyWallPlain1", lambda: bays.wall("plain", 1), WAY+q*1.5, -10.4, Z, q*math.pi/2)
+        P.put("AyPassageSide", bloom.passage_wall, WAY+q*1.5, -10.4, Z, q*math.pi/2)
     P.put("AyCeilPlain0", lambda: bays.ceiling("plain"), WAY, -10.4, Z+4.5)
     for y in (-9.02,-10.76):
         P.put("AyReceding",bloom.throat,WAY,y,Z)
-    P.put("AyWallDoor", lambda: bays.wall("door"), WAY, -11.4, Z, 0)
+    P.put("AyPassageEnd", lambda: bloom.passage_wall(door=True), WAY, -11.4, Z, 0)
     P.put("AySongDoor", bloom.song_door, WAY, -11.65, Z+.02, 0)
     P.put("AyJambClimber", bloom.jamb_growth, WAY, -11.4, Z)
     for q in (-1,1):
@@ -107,12 +108,12 @@ def outside():
                              at=[WAY+q*1.12,-11.17,Z-.02],tall=.46,wide=.96,fixture="joint",
                              why="Drips from the door jamb collect in the flag joint."))
     P.light((WAY-1.08, -10., Z+2.7), colour=(.14,.55,1.), watts=330, why="a crystal in the way")
-    P.put("AyWelkWall", W.lamp_wall, WAY-1.5, -10.0, Z+2.3, -math.pi/2)
+    P.put("AyWelkScroll", lambda: W.lamp_wall(curled=True), WAY-1.5, -10.0, Z+2.3, -math.pi/2)
     for x, y, h, t in ((-10.5, -3.6, 3.1, .3), (11.2, -3.8, 1.5, 2.)):
         P.put(f"AyColumn{h}", lambda h=h: W.column(4.5, .32, h), x, y, Z, t)
     P.put("AyDrums3", lambda: W.drums(3, .33), -9.6, -5.2, Z, .3)
     for x, y, s in ((13.2, -1.6, 1), (-13.4, -6.24, 2), (3.2, -6.24, 3)):
-        P.put(f"AyWetRubble{s}",lambda s=s:bloom.bank_stones(s), x, y, Z)
+        P.put(f"AyWetRubble{s}",lambda s=s:verge_ay.spill(s), x, y, Z)
     for a, k in ((.18, 0), (math.pi-.16, 1)):                # two tall arches on the hill's shoulders, one fallen: the sign from the fens
         P.put(f"AyTusk{k}", lambda k=k: W.tusk_arch(3.4, 7.4, .8, .9, (1., 1.) if k == 0 else (1., .45)), 20.5*math.cos(a), 20.5*math.sin(a), 9.0, a+math.pi/2)
     for x, y in ((4.4, 1.6), (-4.3, 2.2)):
@@ -140,6 +141,7 @@ def outside():
 
 def inside():
     import processional_ay as nave
+    import guard_ay as guard
     h = Halls("KeystoneHall", mix=dict(plain=4, arch=5, niche=1.2, broken=.8), seed=4)
     h.room(0, 0, 1, 1, name="head").stair(0, 1, "s", -1.5)
     h.room(0, 2, 1, 1, -1.5).stair(0, 3, "s", -3.)
@@ -152,7 +154,8 @@ def inside():
     h.stair(3, 12, "n", -9., 9.)
     h.stair(3, 19, "n", -7.5, 7.5)
     h.room(2, 20, 3, 2, -6., 7.5, name="tomb")
-    h.open((3, 5), (3, 6), "door"), h.open((3, 10), (3, 9), "door")
+    # The room face runs flush between the two jamb piers at each end.
+    h.open((3, 6), (3, 5), "door"), h.open((3, 9), (3, 10), "door")
     h.wall((4, 4), "e", ("AyCaveMouth", W.cave_mouth))
     h.wall((0, 0), "s", "door")
     for i in (2, 4):
@@ -168,6 +171,12 @@ def inside():
         h.set(*cell, slab="slab")
     h.finish()
     h.refs=[r for r in h.refs if not (r[0]=="AyStair" and r[2]==36.)]
+    course={"AyStair":("AyStairWorn",lambda:bays.stair(worn=True)),
+            "AyWallPlain0":("AyWallBraid",lambda:bays.wall(carved=True))}
+    for name,x,y,z,t in list(h.refs):
+        if name in course:
+            h.refs.remove((name,x,y,z,t))
+            h.put(*course[name],x,y,z,t)
     h.put("AyStairChoir",nave.steps,9.,36.,-9.)
     h.put("AyStairDetritus",nave.stair_detritus,9.,36.,-9.)
     h.put("AyHallScree",nave.scree,11.97,37.61,-7.5)
@@ -201,8 +210,22 @@ def inside():
         for j in (20.0, 25.0):
             if i != 9:
                 n = 3.4 if (i, j) == (12, 25.) else 0
-                h.put(f"AyColumnHall{n}", lambda n=n: W.column(7.5, .34, n, 3), i, j, -6.)
-    h.put("AyDrums4", lambda: W.drums(4, .34, 2), 12.96, 24.8, -6., -1.55)
+                h.put(f"AyColumnHall{n}", lambda n=n: guard.column(7.5, .34, n), i, j, -6.)
+    h.put("AyDrums4", guard.drums, 12.96, 24.8, -6., -1.55)
+    h.put("AyGuardSpalls",guard.splinters,12.96,24.8,-6.,-1.55)
+    for key,x,y,z,t in h.refs[:]:
+        if key in ("AyPierOut","AyPierUpOut") and x in (7.5,10.5) and y in (16.5,28.5):
+            # With the door flush, the hall sees a straight wall at each
+            # jamb, not the three-quarter outside corner of an open stair.
+            h.refs.remove((key,x,y,z,t))
+            maker = bays.pier if key=="AyPierOut" else bays.pier_up
+            h.put(key[:-3]+"Half",maker,x,y,z,0. if y==16.5 else math.pi)
+        elif key=="AyWallDoor" and (x,y)==(9.,28.5):
+            h.refs.remove((key,x,y,z,t))
+            h.put("AyGuardStairDoor",guard.stair_door,x,y,z,t)
+        elif key.startswith("AyWallBroken") and (x,y)==(16.5,21.):
+            h.refs.remove((key,x,y,z,t))
+            h.put("AyGuardBreach",lambda:guard.breach(int(key[-1])),x,y,z,t)
     # Stagger the stones to leave a clear aisle down the centre.
     # Six consecutive canopies, plus the return above the top step.
     for j in range(7):
@@ -279,6 +302,9 @@ def inside():
                 x,y,-6., role="store", size=(.7,.7,1.), why="Oil pots gathered by the entrance, one split open.",
                 tried="The held jar has no paired broken state.")
     sets.dress(h, "guard", "arms", .75), sets.dress(h, "keystones", "shrine", .9), sets.dress(h, "tomb", "tomb", .8), sets.dress(h, "landing", "camp", .9, most=1)
+    for i,(_,x,y,z,t) in enumerate([r for r in h.refs if r[0]=="AyCabinet" and 16<r[2]<29]):
+        hand = (-1)**i
+        h.put("AyGuardLocks"+("L" if hand<0 else "R"),lambda:guard.fittings(hand=hand),x,y,z,t)
     h.put("AyViseBed",bloom.press_wear,6.01,36.63,-7.5,.69)
     h.thing("stone-clamp","AyStoneVise",bloom.press,6.01,36.63,-7.5,.69,
             role="dressing",size=(1.28,.84,1.91),why="The screw holds a pendant while the pin is driven in.",

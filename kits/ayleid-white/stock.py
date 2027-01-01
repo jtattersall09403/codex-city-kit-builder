@@ -31,10 +31,11 @@ TRACK = "AyTrack"
 CHASED = "AyChased"
 QUARTZ = "AyQuartz"
 SHED, LOCKS, WASH = "AyShed", "AyLocks", "AyWash"
-OWN = (TRACK, CODEX, TUFA, CHASED, RAIN, SHED, LOCKS, WASH, QUARTZ, BARK, FLOOD, ORT, WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF, WORN, FOX, BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH)
-mesh.TILE.update({TRACK: 4., CODEX: 1.21, TUFA: 1., CHASED: .81, RAIN: 4., SHED: 1., LOCKS: 2., WASH: 2., QUARTZ: 1., BARK: 2.4, FLOOD: 4., ORT: 3.2, WHITE: 4., PAVE: 4., TRIM: 4., WELK: 1., METAL: 1., DARK: 3.2, WORN: 3.2, FOX: 1., SILT: 4., COVER: 4., BOOK: 2., LEAF: 1., BRICK: 4., PLASTER: 4., TILE: 4., WOOD: 2., PANE: 1., FIBRE: 2., CLOTH: 4.})
+EMBER = "AyEmber"
+OWN = (EMBER, TRACK, CODEX, TUFA, CHASED, RAIN, SHED, LOCKS, WASH, QUARTZ, BARK, FLOOD, ORT, WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF, WORN, FOX, BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH)
+mesh.TILE.update({EMBER: 1., TRACK: 4., CODEX: 1.21, TUFA: 1., CHASED: .81, RAIN: 4., SHED: 1., LOCKS: 2., WASH: 2., QUARTZ: 1., BARK: 2.4, FLOOD: 4., ORT: 3.2, WHITE: 4., PAVE: 4., TRIM: 4., WELK: 1., METAL: 1., DARK: 3.2, WORN: 3.2, FOX: 1., SILT: 4., COVER: 4., BOOK: 2., LEAF: 1., BRICK: 4., PLASTER: 4., TILE: 4., WOOD: 2., PANE: 1., FIBRE: 2., CLOTH: 4.})
 _f = "Ayleid\\"
-LOOKS = {TRACK: dict(gloss=44, spec=.41,solid="dirt"), CODEX: dict(gloss=60,spec=.54,solid="cloth"), TUFA: dict(gloss=72, spec=.74), CHASED: dict(gloss=174, spec=1., env=("Ore_Steel_e", .66), solid="metal"), RAIN: dict(gloss=238, spec=1.), QUARTZ: dict(gloss=225, spec=1., env=("Ore_Steel_e", 1.53)), BARK: dict(gloss=75, spec=.67, solid="wood"), FLOOD: dict(gloss=140, spec=.93), ORT: dict(gloss=46, spec=.61), WHITE: dict(gloss=45, spec=.45), PAVE: dict(gloss=102, spec=.76), TRIM: dict(gloss=50, spec=.5), WELK: dict(gloss=200, spec=1., glow=1.6), METAL: dict(gloss=160, spec=1., solid="metal", env=("Bronze_e", 1.)),
+LOOKS = {EMBER: dict(gloss=10,spec=.05,glow=1.6,solid="stone"), TRACK: dict(gloss=44, spec=.41,solid="dirt"), CODEX: dict(gloss=60,spec=.54,solid="cloth"), TUFA: dict(gloss=72, spec=.74), CHASED: dict(gloss=174, spec=1., env=("Ore_Steel_e", .66), solid="metal"), RAIN: dict(gloss=238, spec=1.), QUARTZ: dict(gloss=225, spec=1., env=("Ore_Steel_e", 1.53)), BARK: dict(gloss=75, spec=.67, solid="wood"), FLOOD: dict(gloss=140, spec=.93), ORT: dict(gloss=46, spec=.61), WHITE: dict(gloss=45, spec=.45), PAVE: dict(gloss=102, spec=.76), TRIM: dict(gloss=50, spec=.5), WELK: dict(gloss=200, spec=1., glow=1.6), METAL: dict(gloss=160, spec=1., solid="metal", env=("Bronze_e", 1.)),
          DARK: dict(gloss=70, spec=.5), WORN: dict(gloss=110, spec=.8), FOX: dict(gloss=60, spec=.5, glow=.8, solid="wood"), SILT: dict(gloss=60, spec=.35, solid="dirt"), COVER: dict(gloss=12, spec=.1, cutout=True, two=True, solid="dirt"), BOOK: dict(gloss=18, spec=.15, solid="cloth"),
          LEAF: dict(gloss=15, spec=.1, cutout=True, two=True, solid="cloth"), BRICK: dict(gloss=30, spec=.3), PLASTER: dict(gloss=20, spec=.2), TILE: dict(gloss=35, spec=.35), WOOD: dict(gloss=30, spec=.3, solid="wood"),
          PANE: dict(gloss=150, spec=.9, glow=1., solid="wood"), FIBRE: dict(gloss=16, spec=.2, cutout=True, solid="wood"), CLOTH: dict(gloss=14, spec=.12, two=True, solid="cloth")}
@@ -42,8 +43,8 @@ for _key in (SHED, LOCKS, WASH):
     LOOKS[_key] = dict(gloss=10, spec=.1, cutout=True, two=True, solid="dirt")
 for _k, _v in LOOKS.items():
     _v["sheet"] = _f+_k
-W = craft.Stock(WOOD, wood.rows(), 2.)
-F = fibre.stock(FIBRE)
+W = craft.Stock(WOOD, wood.rows(), 2., hewn=.6)
+F = fibre.stock(FIBRE, coat=False)
 BRONZE, SILVER = craft.Stock(METAL, metal.rows(0), 1., "bronze", metal.EDGED), craft.Stock(METAL, metal.rows(1), 1., "silver", metal.EDGED)
 # the bands of the carved sheet: v from its foot, and metres high as painted. All run 4 m along and repeat.
 BANDS = dict(wells=(.752, .998, 1.), flutes=(.502, .748, 1.), script=(.377, .498, .5), knots=(.252, .373, .5), mould=(.127, .248, .5), plain=(.002, .123, .5))

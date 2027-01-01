@@ -35,7 +35,7 @@ def _skin(m, points, tone, upright=False):
     m.poly(ORT,points[-1],col=tone[-1])
 
 
-def _spill(m,g,base,out,size,drop):
+def _spill(m,g,base,out,size,drop,low=False):
     """A moss mat wraps the arris and divides into fine curling streamers."""
     from stock import COVER, LEAF, FOLIAGE, leaf
     from lite import climber
@@ -51,8 +51,20 @@ def _spill(m,g,base,out,size,drop):
         # over the rough stone before gravity turns them down.
         root=crown+side*(k*.26*size)
         w=g.uniform(.29,.49)*size
-        cliff.card(cover,root-w*side-.06*out,root+w*side-.06*out,
-                   .105*out-g.uniform(.07,.15)*up,"moss",bow=.054,col=.63,N=out)
+        fall=g.uniform(.07,.15)
+        if low:
+            # In the splash zone the smaller cushions split round the break.
+            # A broad mat bridging this seam would hang flat across the slot.
+            corner=root-.05*out+.038*k*up
+            for j in (-1,1):
+                centre=corner+.41*w*j*side
+                cross=.46*w*side+.022*j*up
+                cliff.card(cover,centre-cross,centre+cross,
+                           (.073+.026*k)*out-fall*(1+.28*j)*up-.037*j*side,
+                           "weed2" if j==k else "moss",bow=.021,col=.54,N=out)
+        else:
+            cliff.card(cover,root-w*side-.06*out,root+w*side-.06*out,
+                       .105*out-fall*up,"moss",bow=.054,col=.63,N=out)
     phase=g.uniform(0,math.tau)
     for i in range(5):
         x=(i-2+g.uniform(-.36,.36))*.16*size
@@ -547,7 +559,13 @@ def overhang(p,seed,high):
             if g.random()<.17:
                 roots._canopy(cover,g,anchor,g.uniform(.13,.36))
             if i>2 and g.random()<.78:
-                _spill(m,g,anchor,out,g.uniform(.16,.32),g.uniform(.19,1.37)*min(high,1.3))
+                size=g.uniform(.16,.32)
+                drop=g.uniform(.19,1.37)*min(high,1.3)
+                if seed==1:
+                    # Keep fine tips above the next bed, allowing the tilt
+                    # and the length variation of the longest strand.
+                    drop=min(drop,max(.11,(anchor[2]+.55)*.75))
+                _spill(m,g,anchor,out,size,drop,low=seed==17)
     return rock_grain(m)
 
 
@@ -667,11 +685,18 @@ def shale(p,seed,high):
             # Follow the slope of this particular triangle, including beds
             # dipping out over the water. Deep heels key back into the bank.
             s=np.linspace(-.13,1.23,8)[:,None]
+            if seed==15 and i==14:
+                # Move the top scales out onto the shoulder. The scarp is
+                # almost horizontal here, so a thin edge would slice the top.
+                a,b=p[13,j:j+2]
             hinge=a+(b-a)*s
             split=g.uniform(-.12,.06,s.shape)
             reach=g.uniform(.13,.36)*np.sin(np.linspace(.16,2.97,len(s)))[:,None]**.45
             edge=hinge+out*(reach+split)+up*g.uniform(-.078,.047,s.shape)
             thick=up*g.uniform(.126,.226,s.shape)
+            if seed==15:
+                edge+=.059*out+.033*up
+                thick*=1.37
             bed=np.array([hinge-.25*out-.31*up,edge-.052*out-thick*.82,
                           edge,edge-.105*out+thick*.27,hinge-.43*out+up*.037,hinge-.72*out-.39*up])
             uv=np.stack((bed[...,0]+.39*bed[...,1],bed[...,1]-.81*bed[...,2]),2)
@@ -997,11 +1022,15 @@ def _shade_crown(m,g,at,size,facing,n):
         blade=np.stack((mid-side-fold,mid,mid+side-fold),1)
         tint=g.uniform(1.48,2.14)*(.48+.56*np.sin(t*2.42))*[.85,1.,.89]
         m.grid(LEAF,blade,uv,tint,back=True)
+        # Retain the rooted end, arch and tip, including the midrib and
+        # full UV island. Decimating across blades would join their edges.
+        m.distant.grid(LEAF,blade[::7],uv[::7],tint[::7],back=True)
 
 
 def shade_ferns(soil,sign,band):
     """Crowns in the exposed seams of the tilted beds above the wet roots."""
     m=Mesh()
+    m.distant=Mesh()
     g=bays.rng(f"ledge crowns {sign} {band}")
     seats={
         (-1,0): (

@@ -194,32 +194,45 @@ def screen(w=3.,high=6.35,door=False,stone=WHITE,seed=0):
 
 
 def tree(w=3.,high=6.35,metal=BRONZE.mat):
-    """Cupped bronze leaflets on a double stem, tapering to the intrados."""
+    """Leaf sprays cast into one continuous stem, socketed under the arch."""
     m=Mesh()
     r,h=w*.362,high*.775
     a=outline(h*.32,r,h*.68)
+    g=bays.rng("branch-casting")
+    plate=BRONZE.v("plate",[.036,.96])
+    levels=np.linspace(.25,h*.78,10)
+    z=np.r_[.19,levels[1:]-.08,levels[-1]+.28,h-.14,h+.028]
+    stem=np.stack([z*0,z*0-.086,z],1)
+    angle=np.arange(9)*2*pi/9
+    section=np.stack([.056*np.cos(angle),.052*np.sin(angle)],1)
+    sweep(m,metal,stem,section,up=(0,1,0),row=plate,smooth=True,
+          scale=[1.6,1.29,.94,1.12,1.,1.03,.97,1.06,.99,1.08,.89,.72,1.45],
+          col=[.75,.86,1.63,1.11,1.75,1.41,1.3,1.65,1.48,1.72,1.29,1.78,.72])
     for side in (-1,1):
-        bead(m,[(side*.044,-.08,.19),(side*.025,-.08,h)],.033,metal,tone=2.1)
-        for j,z in enumerate(np.linspace(.25,h*.78,10)):
+        for j,z in enumerate(levels):
             dz=min(h-.14-z,.92)
             x=np.interp(z+dz,a[:10,2],a[:10,0])*side
-            t=np.linspace(0,1,9)
+            t=np.linspace(0,1,8)
             line=np.stack((x*(1-np.cos(t*pi/2)),.035*np.sin(t*pi)-.086,z+dz*np.sin(t*pi*.5)),1)
-            # A flared socket runs into the stone. Age the weld and the collar
-            # separately, leaving a worn edge on the shoulder of the casting.
             line[-1,0]+=side*.054
             line=np.insert(line,-1,line[-1]-(side*.101,0,.003),axis=0)
-            patina=.75+.24*math.sin(j*7.1+side)
-            tint=np.array([.28,.66,.62])*patina+1.-patina
-            tone=np.ones((len(line),3))*2.1
-            tone[:2]*=tint
-            tone[-3]*=tint
-            tone[-1]*=tint*.63
-            bead(m,line,.036,metal,tone=tone,taper=np.r_[1.-.48*t[:-1],1.44,1.88],n=5)
-            for k in (4,6):
+            # Vary the oxidised seams along the casting. The first section
+            # lies inside the stem, the flared end inside the stone.
+            patina=g.uniform(.04,.92,len(line))
+            patina[[0,1,-1]]=.94
+            tone=1.94*(1.-patina[:,None]**2*[.92,.38,.46])
+            angle=np.arange(5)*2*pi/5
+            sweep(m,metal,line,.036*np.stack([np.cos(angle),np.sin(angle)],1),
+                  up=(0,1,0),row=plate,smooth=True,col=tone,uv0=g.random(),
+                  scale=np.r_[1.-.48*t[:-1],1.44,1.88])
+            for k in (3,5):
                 base=line[k]
-                tip=base+(side*(.158+.041*math.sin(j*5+k)),.04,.247+.038*math.cos(j*3+side))
-                folio(m,base,tip,(0,1,0),.048,.044,.029,metal,1.6+.47*patina,3 if k==6 else 4)
+                reach=min(r-abs(base[0])-.045,g.uniform(.066,.28))
+                length=g.uniform(.17,.31) if k==3 else g.uniform(.12,.243)
+                tip=base+(side*reach,.04,length)
+                out=(side*g.uniform(-.92,.62),1.,0.)
+                folio(m,base,tip,out,g.uniform(.031,.067),.088,g.uniform(-.035,.055),
+                      metal,g.uniform(1.23,2.06),3 if k==5 else 4)
     return m
 
 
@@ -687,10 +700,17 @@ def canopy(width=1.53,h=5.16,stone=WHITE):
     return Mesh().add(m,scale=(.88,1.,1.))
 
 
+def _press_oak():
+    """Fine straight stock for hand tools and their splintered edges."""
+    from dataclasses import replace
+    from stock import W
+    return replace(W,metres=1.16)
+
+
 def press(w=1.16,deep=.82,high=1.68):
     """Pin vise on a stone bed. Four splayed braces carry the screw's load."""
     from lite import craft
-    from stock import W as oak
+    oak=_press_oak()
     m=Mesh()
     for q in (-1,1):
         x=q*(w/2-.094)
@@ -698,21 +718,30 @@ def press(w=1.16,deep=.82,high=1.68):
         for j in (-1,1):
             craft.member(m,(x,j*.081,.74),(x,j*(deep/2-.053),.123),.095,.135,oak,"beam0",arris=.007)
         for z in (.605,high-.334):
-            craft.member(m,(x,0,z),(x,0,z+.067),.178,.229,BRONZE,"strap",up=(0,1,0),arris=.006)
-        craft.member(m,(x,0,high-.519),(x*.45,0,high-.191),.106,.132,oak,"beam0",arris=.009)
-        craft.pin(m,(x,-.141,high-.106),(x,.141,high-.106),.039,BRONZE,"bar",8)
+            craft.hoop(m,(x,0,z+.0335),(0,0,1),.158,.214,.067,BRONZE,"strap",up=(0,1,0))
+            craft.pin(m,(x,-.117,z+.0335),(x,.117,z+.0335),.011,BRONZE,"plate",8)
+        # Bury the low toe of each angled tenon above the yoke soffit
+        # (high-.217), keeping the inner corner clear of the spindle.
+        craft.member(m,(x,0,high-.519),(x*.39,0,high-.155),.106,.132,oak,"beam0",
+                     up=(0,1,0),arris=.009)
+        for face in (-1,1):
+            # Seated washer with a rolled rim and peened pin through both leaves.
+            craft.turned(m,(x,face*.124,high-.106),(0,face,0),
+                         [(0,.058),(.013,.061),(.02,.057),(.022,.032)],
+                         BRONZE,"strap",10,col=.78,cap=False)
+        craft.pin(m,(x,-.146,high-.106),(x,.146,high-.106),.023,BRONZE,"plate",10)
         for j in (-1,1):
-            craft.pin(m,(x-.056,j*.278,.211),(x+.056,j*.278,.211),.021,BRONZE,"bar",7)
+            craft.pin(m,(x-.056,j*.278,.211),(x+.056,j*.278,.211),.021,BRONZE,"bar",6)
         # The end hoops arrest the split running out from each pin.
         craft.hoop(m,(q*w*.49,0,high-.111),(1,0,0),.269,.212,.038,BRONZE,"strap")
         craft.pin(m,(q*w*.49,-.146,high-.158),(q*w*.49,.146,high-.158),.009,BRONZE,"bar",7)
         craft.turned(m,(x,0,high-.011),(0,0,1),[(0,.063),(.016,.063),(.023,.051),
-                     (.043,.047),(.048,.04)],BRONZE,"bar",9)
+                     (.043,.047),(.048,.04)],BRONZE,"bar",7)
     # Thrust bearing below the crossbar and socket in the hammer.
     for z,scale in ((.74,1.),(high-.257,.82)):
         craft.turned(m,(0,0,z),(0,0,1),[(t,r*scale) for t,r in
                      [(0,.143),(.012,.143),(.018,.117),(.033,.112),(.043,.112)]],
-                     BRONZE,"strap",16,col=.77)
+                     BRONZE,"strap",11,col=.77)
     g=bays.rng("clamp")
     # The later repair plates cross the mortises and wrap onto the feet.
     for q in (-1,1):
@@ -731,7 +760,7 @@ def press(w=1.16,deep=.82,high=1.68):
                 craft.pin(m,(a,y,z),(a,j*(deep*.5+.009),z),.009,BRONZE,"bar",7,heads=(False,True))
             for side in [-1,1]:
                 a=x+side*.074
-                craft.pin(m,(a,y,.139),(a,y,.158),.011,BRONZE,"bar",6)
+                craft.pin(m,(a,y,.139),(a,y,.158),.011,BRONZE,"bar",6,heads=(False,True))
         for side in [-1,1]:
             for j in range(4):
                 x0=x+g.uniform(-.061,.061)
@@ -750,28 +779,25 @@ def press(w=1.16,deep=.82,high=1.68):
             c*=1.-damp[...,None]*np.array([.27,.21,.34])
             if rows is m.parts[oak.mat]:
                 c*=1.61
-    bead(m,[(0,0,.74),(0,0,high+.23)],.078,BRONZE.mat,n=16)
-    a=np.linspace(0,pi*28,225)
-    bead(m,np.stack((.083*np.cos(a),.083*np.sin(a),.749+(high-.918)*a/a[-1]),1),
+    # Turn a stop on the spindle above and below the sliding tommy bar.
+    craft.turned(m,(0,0,.74),(0,0,1),[(0,.078),(high-.83,.078)],
+                 BRONZE,"plate",16,col=.73)
+    craft.turned(m,(0,0,high-.102),(0,0,1),
+                 [(0,.077),(.111,.077),(.119,.095),(.131,.095),(.138,.079),
+                  (.19,.081),(.307,.081),(.322,.087),
+                  (.332,.066)],BRONZE,"plate",14,col=.89)
+    a=np.linspace(0,pi*26,183)
+    bead(m,np.stack((.083*np.cos(a),.083*np.sin(a),.749+(high-.983)*a/a[-1]),1),
          .015,BRONZE.mat,(0,0,1.),tone=1.61,n=4)
-    craft.member(m,(-.39,-.10,high+.153),(.39,.10,high+.153),.049,.063,oak,"beam0",arris=.01)
-    # Strips torn free where each pin wedges the yoke open. A few still
-    # hang over the cheek of the beam, inside the end hoop.
-    fibres=bays.rng("yoke fibres")
+    centre=np.array([0.,0.,high+.153])
+    axis=unit((.39,.10,0.))
+    stop=[(.17,.031),(.331,.033),(.359,.032),(.37,.041),
+          (.387,.042),(.399,.036),(.403,.028)]
+    craft.turned(m,centre,axis,[(-d,r) for d,r in reversed(stop)]+stop,
+                 oak,"beam0",10,col=1.82)
     for q in (-1,1):
-        for j in (-1,1):
-            for i in range(5):
-                z=high-.111+fibres.choice([-1,1])*fibres.uniform(.027,.083)
-                x=q*w*fibres.uniform(.19,.44)
-                craft.member(m,(x,j*.12,z),(x-q*fibres.uniform(.109,.262),
-                             j*fibres.uniform(.146,.165),z+fibres.uniform(-.023,.017)),
-                             .019,fibres.uniform(.012,.028),oak,"edge",arris=0,taper=.05)
-            for i in range(4):
-                craft.member(m,(q*w*.52,j*fibres.uniform(.035,.106),high-.072),
-                             (q*(w*.55+fibres.uniform(.015,.068)),j*fibres.uniform(.048,.127),
-                              high-fibres.uniform(.08,.121)),
-                             .026,.017,oak,"edge",arris=0,taper=.11)
-
+        craft.turned(m,centre,q*axis,[(.334,.032),(.337,.036),(.352,.036),(.355,.031)],
+                     BRONZE,"strap",10,col=.91,cap=False)
     m.solid((0,0,.38),(w,deep,.76))
     m.solid((0,0,high*.5+.35),(w,.35,high-.59))
     return m
@@ -779,7 +805,7 @@ def press(w=1.16,deep=.82,high=1.68):
 
 def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
     """Cut bed, runners and yoke. Shares the spindle datum and collision of press()."""
-    from stock import W as oak
+    oak=_press_oak()
     from lite import craft
     m=Mesh()
     g=bays.rng(f"wedges{seed}")
@@ -817,11 +843,14 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
             for i in range(8):
                 pair=[i,(i+1)%8]
                 row="edge" if i%2 else ("beam1" if half>0 else "beam0")
-                V=z[:,pair] if i in (2,6) else v[:,pair]
+                # A changing bevel width must not bend the fibres at the
+                # arris. Run the edge strip straight along the two rails.
+                V=np.broadcast_to([0.,1.],(n,2)) if i%2 else (
+                    z[:,pair] if i in (2,6) else v[:,pair])
                 uv=np.stack((g.random()+run[:,pair]/oak.metres,
                              oak.v(row,.05+.90*(V-V.min())/max(.02,np.ptp(V)))),2)
                 tone=.12 if i==0 else (1. if i%2 else g.uniform(.87,1.13))
-                m.grid(oak.mat,P[:,pair],uv,tone,smooth=False)
+                m.grid(oak.mat,P[:,pair],uv,tone*1.53,smooth=False)
             offset=g.integers(0,8)
             for end,order in [(0,slice(None,None,-1)),(-1,slice(None))]:
                 uv=np.stack(((offset+.5+.48*v[end]/b)/8,oak.v("end",.5+.48*z[end]/h)),1)
@@ -838,6 +867,23 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
                 craft.member(m,(x+q*.089,y,z),(x+q*g.uniform(.115,.167),y+j*g.uniform(.07,.165),
                              g.uniform(.003,.024)),g.uniform(.014,.032),.012,oak,"edge",
                              arris=0,taper=.17)
+
+    # Strips torn free where each pin wedges the yoke open. A few still
+    # hang over the cheek of the beam, inside the end hoop.
+    fibres=bays.rng("yoke fibres")
+    for q in (-1,1):
+        for j in (-1,1):
+            for i in range(5):
+                z=high-.111+fibres.choice([-1,1])*fibres.uniform(.027,.083)
+                x=q*w*fibres.uniform(.19,.44)
+                craft.member(m,(x,j*.12,z),(x-q*fibres.uniform(.109,.262),
+                             j*fibres.uniform(.146,.165),z+fibres.uniform(-.023,.017)),
+                             .019,fibres.uniform(.012,.028),oak,"edge",arris=0,taper=.05)
+            for i in range(4):
+                craft.member(m,(q*w*.52,j*fibres.uniform(.035,.106),high-.072),
+                             (q*(w*.55+fibres.uniform(.015,.068)),j*fibres.uniform(.048,.127),
+                              high-fibres.uniform(.08,.121)),
+                             .026,.017,oak,"edge",arris=0,taper=.11)
 
     # Chipped rings. Tight groups of three stations fold a fracture into
     # the side and both rims. Keep the inner bearing surfaces level.
@@ -974,16 +1020,16 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
         size=g.uniform(.13,.36)
         _wash(cover,g,np.array([a,d+.044,.006]),np.array([1.,0,0]),
               np.array([0.,-1.,0]),size*1.52,size)
-        _ivy(m,g,np.array((a,d+.094,h-.012)),np.array([0.,1.,0.]),size*.52,size*1.43)
+        _ivy(m,g,np.array((a,d+.067,h-.012)),np.array([0.,1.,0.]),size*.52,size*1.43)
         for j in range(4):
-            x=a+g.uniform(-.24,.24)
+            x=a+g.uniform(-.14,.14)
             q=g.uniform(.009,.037)
             length=size*g.uniform(.34,1.35)*(1-abs(x-a)*4)
-            crest=h+g.uniform(-.031,.021)
-            lock(cover,np.array([x-q,d+.064,crest]),np.array([x+q,d+.064,crest+.019]),
-                       (g.uniform(-.04,.04),.012,-length),'beard',
-                       N=(0,1,0),bow=.016,col=1.35)
-            cliff.card(cover,(x-q,d+.063,h+.006),(x+q,d+.063,h+.006),
+            crest=h+g.uniform(-.013,-.005)
+            lock(cover,np.array([x-q,d+.042,crest]),np.array([x+q,d+.042,crest+.006]),
+                       (g.uniform(-.04,.04),.056,-length),'beard',
+                       N=(0,1,0),bow=-.019,col=1.12)
+            cliff.card(cover,(x-q,d+.055,h+.003),(x+q,d+.055,h+.003),
                        (0,-length,.002),'moss',N=(0,0,1),col=1.28)
     # Moss follows the short returns from the column base along the
     # joint. Keep it below the lip and clear of the passage centre.
@@ -1010,15 +1056,21 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
     # Curl the tops over the rim, bow out under the overhang, then divide
     # into fine tails. No straight edge is left hanging clear of the stone.
     for a in rim[1:-1][tongue[1:-1]>.54]:
+        # Grow from the damp patches. Pull isolated drips into the outer
+        # edge of the nearest patch before turning over the rolled lip.
+        source=mouths[np.argmin(abs(mouths-a))]
+        a=source+np.clip(a-source,-.103,.103)
         for j in range(2):
-            length=g.uniform(.09,.47)*(1.-j*.41)
-            r=g.uniform(.012,.048)
+            length=g.uniform(.12,.53)*(1.-j*.48)
+            r=g.uniform(.014,.058)
             x=a+g.uniform(-.046,.046)
-            t=np.array([0.,.08,.42,1.])[:,None]
-            width=r*np.array([.32,1.,.79,.033])[:,None]
+            t=np.array([0.,.19,.46,1.])[:,None]
+            width=r*np.array([.83,1.12,.87,.033])[:,None]
             X=x+g.uniform(-.047,.047)*t+width*[-1,1]
-            Y=d+np.array([.023,.065,.082,.063])[:,None]+.26*width*[-1,1]
-            Z=h+.006-length*t+width*[-.22,.27]
+            Y=d+np.array([.013,.068,.082,.067])[:,None]+.11*width*[-1,1]
+            Z=h-length*np.array([0.,0.,.24,1.])[:,None]+width*[-.33,.46]
+            Z[0]=h-.009
+            Z[1]=h+.006+width[1]*[-.08,.19]
             cell=g.integers(8)
             u,v=.004+cell%4*.25,.996-cell//4*.5
             uv=np.stack(np.broadcast_arrays([u,u+.242],v-.49*t),2)
@@ -1400,4 +1452,18 @@ def throat(w=2.58,h=4.24,seed=7):
             z=-.016+.0006*k
             m.quad(WASH,(x-r,y-r,z),(x+r,y-r,z),(x+r,y+r,z),(x-r,y+r,z),
                    [(u,v),(U,v),(U,V),(u,V)],.81)
+    return m
+
+def passage_wall(door=False):
+    """Damp accumulates below the lettering and around the load-door jambs."""
+    m=bays.wall("door") if door else bays.wall("plain",1)
+    for mat in (WHITE,TRIM):
+        for p,_,c,_ in m.parts[mat]:
+            # Set the lining proud of the adjoining stage backing at x=±1.5.
+            if not door:
+                p[...,1]+=.006
+            x,y,z=p.transpose(2,0,1)
+            damp=np.clip(.16+.82*np.exp(-z/.64)+.47*np.exp(-abs(z-3.62)/.48)
+                         +.24*np.sin(x*18+z*.69)+.17*np.cos(33*x-z),0,1)
+            c*=1.-damp[...,None]*[.89,.67,.82]
     return m

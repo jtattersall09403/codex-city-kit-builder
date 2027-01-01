@@ -152,6 +152,17 @@ def low_table(width=1.64, depth=.95, high=.58):
     m = Mesh()
     m.lathe(ORT,(0,0,0),[(width*.33,0),(width*.35,.10),(width*.27,.19),(width*.32,high-.14)],18,1.,.68)
     slab(m,WORN,-width/2,-depth/2,width/2,depth/2,high-.16,high,.071,under=True)
+    # Vary the width of the bevel without moving the bearing plane.
+    for p,uv,_,n in m.parts[WORN]:
+        top = p[...,2]==high
+        x,y = p[...,0],p[...,1]
+        x[top] += .012*np.sign(y[top])
+        y[top] -= .016*np.sign(x[top])
+        if top.any():
+            uv[...] = p[...,:2]/2.4
+            a,b = np.diff(p,axis=1).transpose(1,0,2)
+            normal = np.cross(a,b)
+            n[:] = (normal/np.linalg.norm(normal,axis=1,keepdims=True))[:,None]
     m.solid((0,0,(high-.14)/2),(.58*width,.42,high-.14))
     m.solid((0,0,high-.075),(width,depth,.15))
     return m
@@ -171,6 +182,11 @@ def bed(width=2.06, depth=.89, high=.32):
     m = Mesh()
     m.lathe(ORT,(0,0,0),[(width*.42,0),(width*.5,high*.44),(width*.48,high*.84),
                           (width*.43,high),(width*.38,high*.95),(.02,high*.78)],24,.9,depth/width)
+    # The hollow is cut across one bed. A radial unwrap would pinch at
+    # the centre and drag the grain lengthwise over the oval shoulder.
+    p,uv,_,_ = m.parts[ORT][0]
+    top = p[...,2].min(axis=1)>=high*.78-1e-6
+    uv[top] = p[top,:,:2]/1.6
     m.solid((0,0,high*.43),(.86*width,.78*depth,high*.86))
     return m
 

@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay","bath_ay","bathhall_ay","aisles_ay","fall_ay","gemin_ay","vaults_ay")
+    names = ("stock", "bays", "works_ay", "verge_ay", "guard_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay","bath_ay","bathhall_ay","aisles_ay","fall_ay","gemin_ay","vaults_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -361,6 +361,24 @@ def test_press_mortises(kit,w,d,h,seed):
     frame = bloom_ay.press(w,d,h)
     bed = bloom_ay.press_wear(w,d,h,seed)
     assert frame.boxes and not bed.boxes
+    # Both angled tenons are seated across their full width. Pick the
+    # exposed diagonal's head by section and height, clear of the fibres.
+    wood = frame.merged()[stock.WOOD][0].reshape(-1,3)
+    for hand in (-1,1):
+        head = wood[(hand*wood[:,0]>.11) & (hand*wood[:,0]<.27)
+                    & (wood[:,2]>h-.25) & (wood[:,2]<h) & (abs(wood[:,1])<.07)]
+        assert np.ptp(head[:,1]) > .12
+        assert head[:,2].min() > h-.217
+        assert head[:,2].max() < h-.111
+    # The narrow edge strips on the split yoke must follow their rails
+    # from end to end even when the width of the bevel changes.
+    lo, hi = stock.W.v("edge",[1.,0.])
+    strips = [uv for p,uv,*_ in bed.parts[stock.WOOD]
+              if p[...,2].min()>h-.25 and np.ptp(p[...,0])>w
+              and np.all((uv[...,1]>lo) & (uv[...,1]<hi))]
+    assert len(strips)==8
+    for uv in strips:
+        assert len(np.unique(uv[...,1]))==2
     for part,limit in [(frame,4932),(bed,6000)]:
         assert sum(len(p[0]) for p in part.merged().values()) <= limit
         for points,uv,tint,n in part.merged().values():
@@ -599,6 +617,51 @@ def test_ward_windings_and_stair_impost(kit):
         assert np.all(xyz[...,1][xyz[...,2]>3.2]<.41)
 
 
+def test_rim_turf_has_no_stretched_strips(kit):
+    import well_ay
+    stock, _ = kit
+    for seed in range(4):
+        mesh = well_ay.heath(seed)
+        p, uv, *_ = mesh.parts[stock.COVER][0]
+        assert mesh.count < 2000
+        assert uv[..., 1].min() > .75 and uv[..., 1].max() < 1.
+        # All the radial runs cross a substantial part of the turf row.
+        assert np.ptp(uv[..., 1], axis=1).min() > .08
+
+
+def test_ward_broken_plies(kit):
+    import ward_ay
+    stock, _ = kit
+    for seed, turns in enumerate((4, 2, 5, 3, 2)):
+        mesh = ward_ay.ward(2., seed != 4, seed)
+        # Every turn has one broken fibre on each side, and each
+        # hanging tail has three fine shoots. Check their actual rings.
+        for p, uv, *_ in mesh.parts[stock.F.mat]:
+            if len(p) == 100:  # five-sided short hitch
+                tip = p[uv[..., 0] == uv[..., 0].max()]
+                assert np.linalg.norm(np.ptp(tip, axis=0)) < .011
+        ends = [(p, uv) for p, uv, *_ in mesh.parts[stock.F.mat] if len(p) == 18]
+        assert len(ends) == 2*(turns+6)
+        for path, uv in ends:
+            along = uv[..., 0]
+            first = path[along == along.min()]
+            last = path[along == along.max()]
+            assert last[:, 2].mean() < first[:, 2].mean()
+            assert np.linalg.norm(np.ptp(last, axis=0)) < .002
+
+
+def test_silt_stains_on_fracture(kit):
+    stock, works = kit
+    for lean in (.2, -.38):
+        a = works.column(6.4, .42, 5.6, lean=lean)
+        b = works.column(6.4, .42, 5.6, lean=lean, patina=.44)
+        assert a.count == b.count
+        old, _, tint, _ = a.merged()[stock.WHITE]
+        new, _, damp, _ = b.merged()[stock.WHITE]
+        assert np.array_equal(old, new)
+        assert np.allclose(damp, tint*.44)
+
+
 def test_silver_bed_and_fallen_carving(kit):
     import court_ay
     import well_ay
@@ -674,6 +737,41 @@ def test_undercut_clear_of_shaft(kit):
         crown=well_ay.crown(i)
         assert crown.count<4932
         assert crown.bounds()[0][2]<0<crown.bounds()[1][2]
+
+
+def test_bath_ferns_follow_flag_joints(kit):
+    import bath_ay as b
+    stock,_=kit
+    for seed,cost in enumerate((1014,1354,1694,1864,1354)):
+        mat=b.rim_mat(seed)
+        assert mat.count==cost
+        # The seventeen small ferns follow the larger root clusters.
+        blades=[p for p,*_ in mat.parts[stock.LEAF] if len(p)==6][-17*4:]
+        assert len(blades)==17*4
+        for p in blades:
+            assert p[...,2].min()>1.002
+            base=p.reshape(-1,3)
+            x,y,_=np.unique(base[base[:,2]<1.004],axis=0).mean(0)
+            assert np.isclose((np.arctan2(y,x)*60/np.pi)%1,.5)
+
+
+@pytest.mark.parametrize("width,rise",[(3.,1.),(2.4,.95)])
+def test_bath_screen_growth_clears_rake(kit,width,rise):
+    import bath_ay as b
+    stock,_=kit
+    length=round(rise/.166)*.32
+    for side in (-1,1):
+        screen=b.stair_screen(side,width,rise)
+        assert screen.count==4816
+        for p,*_ in screen.parts[stock.LEAF]:
+            x,y,z=p.reshape(-1,3).T
+            reach=abs(x-side*(width/2+.181))
+            if len(p)==6:  # Fern blades rest on the inclined cap.
+                assert np.all(z>=rise*(1+y/length)+.873-1e-7)
+            else:  # The ivy hangs beyond the roll and bows past the ribs.
+                assert reach.min()>.22
+                if len(p)==12:
+                    assert reach[z<rise*(1+y/length)+.60].min()>.28
 
 
 def test_basin_scales_hood_and_swept_columns(kit):
@@ -1350,3 +1448,152 @@ def test_lamp_reaches_the_back_of_an_inset_bay(kit,kind,depth):
     p=room.PIECES[key].merged()[kit[0].TRIM][0]
     assert -.5<p[...,1].min()<-depth
     assert p[...,1].max()>.04
+
+
+@pytest.mark.parametrize("rise",[-3.,3.])
+def test_orma_ramp_rail_returns_into_the_wall(kit,rise):
+    import vaults_ay as v
+    p=v.face(7.,rise=rise).merged()[v.WORN][0]
+    for end in (-3.5,3.5):
+        edge=p[np.isclose(p[...,0],end)]
+        assert len(edge) and np.abs(edge[:,1]).max()<1e-6
+    assert np.max(p[...,1])>.18
+
+
+def test_orma_oval_rest_has_planar_grain_across_its_hollow(kit):
+    import senses_ay as s
+    p,uv,*_=s.bed().merged()[s.ORT]
+    top=p[...,2].min(axis=1)>.24
+    assert np.allclose(uv[top]*1.6,p[top,:,:2])
+
+
+def test_orma_wall_and_vault_share_stone_at_the_spring(kit):
+    import vaults_ay as v
+    r=4.-v.R
+    wall=v.face(r*np.pi/2,"echo",r)
+    dome=v.drum()
+    p,uv,*_=dome.parts[v.ORT][0]
+    rim=np.isclose(p[...,2],v.HEAD)
+    xyz=p[rim]
+    quadrant=(xyz[:,0]>=v.R-1e-6)&(xyz[:,1]<=-v.R+1e-6)
+    u=uv[rim][quadrant,0]%8
+    assert np.isclose(u.min(),0.) and np.isclose(u.max(),1.25)
+    p,uv,*_=wall.merged()[v.ORT]
+    rim=np.isclose(p[...,2],v.HEAD)
+    theta=np.arctan2(p[rim][:,0],r-p[rim][:,1])+np.pi/4
+    assert np.allclose(uv[rim][:,0],theta*1.25/(np.pi/2))
+    assert np.allclose(uv[rim][:,1],1.)
+
+
+def test_home_fire_matches_its_brick_box(kit):
+    import underroad_ay
+    stock, _ = kit
+    fires = []
+    m = underroad_ay.hearth(fires)
+    fire, = fires
+    assert fire["fixture"] == "AyHomeHearth" and fire["own_logs"]
+    p = m.merged()[stock.EMBER][0].reshape(-1, 3)
+    assert np.all(p.min(0) >= [-.46, -.81, .319])
+    assert np.all(p.max(0) <= [.46, -.06, .88])
+    centre = np.array(fire["at"]) - [0, 2.55, 0]
+    assert np.all(p.min(0) < centre) and np.all(centre < p.max(0))
+    assert m.count <= 4932
+
+
+@pytest.mark.parametrize("seed", range(3))
+def test_weathering_keeps_theatre_collision(kit, seed):
+    import verge_ay
+    stock, works = kit
+    height = (0., 1.7, 2.6)[seed]
+    for model, prior in (
+        (verge_ay.walk(seed), works.walk()),
+        (verge_ay.column(height, seed), works.column(4.5, .30, height, 1)),
+        (verge_ay.spill(seed+1), works.rubble(seed=seed+1, mat=stock.FLOOD)),
+    ):
+        np.testing.assert_allclose(model.boxes, prior.boxes)
+        assert len(model.hulls) == len(prior.hulls)
+        for hull, old in zip(model.hulls, prior.hulls):
+            np.testing.assert_allclose(hull, old)
+        assert model.count <= 6000
+        assert all(np.isfinite(a).all() for part in model.merged().values() for a in part)
+
+
+def test_funeral_carving_and_grain(kit):
+    stock, works = kit
+    import sets
+    closed, broken, bearer = works.tomb(), works.tomb(True, 7), sets.bearer()
+    for piece in (closed, broken, bearer):
+        sheets = piece.merged()
+        assert len(sheets) <= 7
+        assert sum(len(p) for p,*_ in sheets.values()) <= 4932
+        assert all(np.isfinite(arr).all() for data in sheets.values() for arr in data)
+    np.testing.assert_allclose(closed.boxes[:-1], broken.boxes)
+    np.testing.assert_allclose(closed.boxes[-1], [0,0,1.10,2.5,.805,.3,0])
+    np.testing.assert_allclose(bearer.boxes, [[0,0,.17,1.04,.95,.34,0],[0,.04,1.4,.72,.56,2.2,0]])
+    # White stone across the cambered lid. Measure the actual surface
+    # area relative to the UV tile, omitting narrow raised mouldings.
+    p, uv, _, _ = closed.merged()[stock.WHITE]
+    mask = (p[...,2].min(1) > .98) & (np.ptp(p[...,0],axis=1) > .1)
+    edges = np.diff(p[mask],axis=1)
+    physical = np.linalg.norm(np.cross(edges[:,0],edges[:,1]),axis=1)
+    mapped = abs(np.linalg.det(np.diff(uv[mask],axis=1))) * works.TILE[stock.WHITE]**2
+    assert physical.sum()/2 > 2.
+    np.testing.assert_allclose(mapped,physical,rtol=.16)
+    # Relief along both faces and individual stone fingertips curled
+    # across the bottom of the shard.
+    side = p.reshape(-1,3)
+    side = side[(abs(side[:,0])<1.1)&(side[:,2]>.45)&(side[:,2]<.68)]
+    assert side[:,1].min() < -.65 and side[:,1].max() > .65
+    hands = bearer.merged()[stock.WHITE][0].reshape(-1,3)
+    front = hands[(abs(hands[:,0])<.06)&(hands[:,1]>.445)&(hands[:,2]>1.2)]
+    assert len(front) > 0 and np.ptp(front[:,2]) > .10
+
+
+def test_carved_course_and_stair_keep_the_hall_clear(kit):
+    import bays
+    for m, base in ((bays.stair(worn=True), bays.stair()),
+                    (bays.wall(carved=True), bays.wall())):
+        assert m.boxes == base.boxes and m.count < 3000
+        for p, uv, c, n in m.merged().values():
+            assert all(np.isfinite(a).all() for a in (p, uv, c, n))
+            area = np.linalg.norm(np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0]), axis=-1)
+            assert min(area) > 1e-6
+
+
+@pytest.mark.parametrize("seed",[1,2])
+def test_guard_fall_and_rooted_bay_preserve_their_solids(kit,seed):
+    import guard_ay as guard
+    import bays
+    stock,works = kit
+    for old,new in [(works.drums(4,.34,seed),guard.drums(seed=seed)),
+                    (bays.wall("broken",seed),guard.breach(seed))]:
+        assert np.allclose(new.boxes,old.boxes)
+        assert new.count<5500
+        assert all(np.isfinite(v).all() for row in new.merged().values() for v in row)
+    p = guard.breach(seed).merged()[stock.BARK][0]
+    assert p[...,1].min()<-.29 and p[...,1].max()>.24
+
+
+@pytest.mark.parametrize("hand",[-1,1])
+def test_guard_drawer_fittings_keep_the_full_first_shelf_clear(kit,hand):
+    import guard_ay as guard
+    m = guard.fittings(hand=hand)
+    assert not m.boxes
+    for p,*_ in m.merged().values():
+        # The registered usable board is 1.48 x .40 m and has .385 m headroom.
+        lo,hi = np.array([-.74,.05,.595]),np.array([.74,.45,.98])
+        clear = ((p.min(axis=1)>=hi)|(p.max(axis=1)<=lo)).any(axis=1)
+        assert clear.all()
+
+
+def test_far_fern_keeps_every_leaf(kit):
+    import gemin_ay
+    stock, _ = kit
+    m = gemin_ay.shade_ferns(lambda x, y: 0., -1, 1)
+    assert max(np.subtract(*m.bounds()[::-1])) > 7
+    assert 0 < m.distant.count == m.count // 7
+    for near, far in zip(m.parts[stock.LEAF], m.distant.parts[stock.LEAF], strict=True):
+        assert len(near[0]) == 56 and len(far[0]) == 8
+        for a, b in zip(near[:2], far[:2]):
+            for corner in b.reshape(-1, a.shape[-1]):
+                assert np.any((a == corner).all(axis=-1))

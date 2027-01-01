@@ -377,12 +377,20 @@ def heath(seed=0):
     start=(AP+.52)/np.cos(angle)
     r=start*(1-t)+t*11.8
     x,y=r*np.cos(angle),r*np.sin(angle)
-    noise=.034*np.sin(5*x+7*y)+.021*np.cos(11*x-3*y)+g.uniform(-.021,.02,x.shape)
-    z=.044+noise-.076*np.cos(t*math.pi/2)**18-.168*t**7
+    noise=.024*np.sin(5*x+7*y)+.016*np.cos(11*x-3*y)+g.uniform(-.018,.018,x.shape)
+    z=.044+noise-(.049+.026*np.sin(7*y+x))*np.cos(t*math.pi/2)**18-.168*t**7
     z+=.073*np.sin(2*y-1.66*x)*np.sin(2*x+y)*np.sin(t*math.pi)
     z[:,[0,-1]]=.028-.164*t**7-.076*np.cos(t*math.pi/2)**18
     p=np.stack([x,y,z],2)
-    uv=np.stack([y/3,.756+.236*np.abs((t*7)%2-1)+0*x],2)
+    # Fold the turf row at mesh stations. A fold inside a panel
+    # interpolates across two equal UVs and stretches a single texel.
+    arc=np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=2),axis=0)
+    arc=np.pad(arc,((1,0),(0,0)))
+    v=np.empty_like(x)
+    for i in range(0,20,2):
+        f=(arc[i:i+3]-arc[i])/(arc[i+2]-arc[i])
+        v[i:i+3]=.756+.236*(f if i%4 else 1-f)
+    uv=np.stack([y/2.7+.046*np.sin(3*x+y)+seed*.21,v],2)
     tone=g.uniform(.72,1.17,x.shape)*(.78+.17*np.cos(x+4*y)+.11*np.sin(3*x+7*y))
     m.grid(COVER,p,uv,tone[...,None]*[1.14,1.08,.97],True,flip=True)
     for i in range(48):
@@ -694,7 +702,7 @@ def calyx(tier, quarter, seed=4):
         # Wrap the grain around the return as it enters the joint.
         arc=np.cumsum(np.linalg.norm(np.diff(p,axis=1),axis=2),axis=1)
         arc=np.pad(arc,((0,0),(1,0)))
-        uv=np.stack([(arc-arc[:,12:13])/4+.24*blade,(z+.15*edge)/4+.27*tier],2)
+        uv=np.stack([(arc-arc[:,12:13])/2.25+.24*blade,(z+.15*edge)/2.25+.27*tier+.13*quarter],2)
         age=np.clip(.54-1.4*t+.36*np.sin(5*u+3*a+t)+g.uniform(-.1,.1,edge.shape),0,1)
         seam=np.exp(-((abs(u)-.69)/.119)**2)
         # Damp follows the hollow and pools behind each break.
@@ -715,16 +723,21 @@ def calyx(tier, quarter, seed=4):
         tone*=(1.-.58*notch+.32*bright)[...,None]
         tone*=1-.48*np.exp(-((t-.08)/.066)**2)[...,None]
         p+=(.019*bright-.022*notch)[...,None]*f*np.sin(math.pi*t)[...,None]
-        _pitted(m,WHITE,p,uv,tone,g,66,.015,True)
+        _pitted(m,WHITE,p,uv,tone,g,66,.007,True)
         for j in (3,21):
             # A narrow roll follows the edge down to the heel. Vary its
             # thickness across the same spalls as the larger cut.
             taper=(.77+.21*np.cos(11*t[:,0]+a))*(1.-.86*loss[:,j])
-            bloom.bead(m,p[:-1,j],.013,WHITE,f,.92,taper[:-1],5)
+            taper[-2:]=(.58,.09)
+            # Carry the roll into the socket instead of terminating
+            # above it. Give it the station from the straightest run.
+            bend=np.linalg.norm(np.diff(p[:9,j],2,axis=0),axis=1)
+            keep=np.arange(len(p))!=1+bend.argmin()
+            bloom.bead(m,p[keep,j],.013,WHITE,f,.92,taper[keep],5)
         cover=bays.m_cover(m)
         for j in (6,18):
             for _ in range(g.integers(2,6)):
-                c=p[int(g.integers(1,10)),j]+.013*f
+                c=p[int(g.integers(1,10)),j]-.006*f
                 w=side*g.uniform(.015,.043)
                 roots.lock(cover,c-w,c+w,f*.033-(0,0,g.uniform(.048,.14)),
                            'beard',bow=.019,N=f,col=1.75)
@@ -732,7 +745,7 @@ def calyx(tier, quarter, seed=4):
         # of the arris. Leave worn stone visible between the roots.
         for j in (4,9,15,20):
             for _ in range(g.integers(1,5)):
-                c=p[int(g.integers(1,7)),j]+.004*f
+                c=p[int(g.integers(1,7)),j]-.005*f
                 w=side*g.uniform(.014,.047)
                 roots.lock(cover,c-w,c+w,f*.018-(0,0,g.uniform(.036,.093)),
                            'moss',bow=.009,N=f,col=g.uniform(.77,1.22))

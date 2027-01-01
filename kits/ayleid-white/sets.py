@@ -64,7 +64,7 @@ def bearer():
     from lite.mesh import Mesh
     m = Mesh()
     W.slab(m, TRIM, -.52, -.45, .52, .5, 0, .34, .03, row=bays.band("wells"))
-    n, rows = 18, []
+    n, rows = 26, []
     A = np.linspace(0, math.tau, n+1)
     for z, r, f, b in ((.34, .44, .05, 0.), (.8, .37, .05, 0.), (1.25, .31, .035, .0), (1.6, .34, .02, .0), (1.86, .36, .012, .02), (2.02, .24, .01, .05), (2.16, .155, .0, .09), (2.32, .165, .0, .12), (2.46, .13, .0, .12), (2.54, .02, .0, .11)):
         q = r*(1+f/r*np.sin(A*7+z*1.2))
@@ -74,8 +74,20 @@ def bearer():
     if (m.parts[WHITE][-1][3][..., :2]*m.parts[WHITE][-1][0][..., :2]).mean() < 0:
         r = m.parts[WHITE].pop()
         m._put(WHITE, *[u[:, ::-1] for u in r[:3]], -r[3][:, ::-1])
-    for q in (-1, 1):                                        # the arms, under the same cloth
-        W.sweep(m, WHITE, [(q*.33, .02, 1.78), (q*.40, .16, 1.42), (q*.20, .34, 1.22), (q*.03, .37, 1.20)], np.array([(.085*math.cos(a), .085*math.sin(a)) for a in np.linspace(0, math.tau, 8)[:-1]]), up=(0, 1, .2), smooth=True)
+    m.poly(WHITE,P[-1,:-1])
+    # Refit the witnesses' carved fingers and bound wrists to the smaller
+    # stone. A flared sleeve falls from each shoulder to meet the elbow.
+    from bloom_ay import witness_hands
+    m.add(witness_hands(), (0,0,-1.59), scale=(.935,.835,1.))
+    angle = np.arange(14)*math.tau/14
+    ring = np.column_stack((np.cos(angle),np.sin(angle)))
+    for q in (-1,1):
+        path = np.array([(.211,.033,1.913),(.303,.044,1.83),(.336,.071,1.70),
+                         (.346,.093,1.55),(.35,.131,1.31),(.342,.165,1.18),
+                         (.329,.184,1.116),(.31,.205,1.106)])*[q,1,1]
+        W.sweep(m, WHITE, path, ring*.1, up=(0,1,0), smooth=True,
+                scale=[.83,1.21,1.19,1.07,1.03,1.16,1.07,.63],
+                col=[.91,1.,.98,.96,.87,.96,.84,.62],caps=(False,True))
     W.crystal(m, (0, .40, 1.18), .36, .07, seed=4)
     m.solid((0, 0, .17), (1.04, .95, .34)), m.solid((0, .04, 1.4), (.72, .56, 2.2))
     return m
