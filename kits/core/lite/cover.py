@@ -501,10 +501,10 @@ def osiers(m, at, X, z0, z1, stock, out, pitch=.037, deep=.021, high=.064, col=1
         for a, e in runs(np.ones(n-1, bool) if skip is None else ~np.asarray(skip(mid, z))): q = slice(2*a, 2*e+1); strand.sheet(m, stock.mat, P[:, q], U[:, q], N[:, q], np.clip(C[:, q], 0, 1))
         z += pitch*g.uniform(.85, 1.13); j += 1
     if stakes:
-        H = np.linspace(z0-high/2, z1+high/2, max(3, round((z1-z0)/.30)+1)); q = H[1:]/2+H[:-1]/2; w = np.diff(X).mean()
-        for i, x0 in enumerate(X[:-1] if closed else X):
+        H = np.linspace(z0-high/2, z1+high/2, max(3, round((z1-z0)/.02)+1)); q = H[1:]/2+H[:-1]/2; w = np.diff(X).mean()
+        for i, x0 in enumerate(X[:-1] if closed else X):          # cut off where an opening begins, to a finger's breadth
             for a, e in runs(np.ones(len(q), bool) if skip is None else [not (np.asarray(skip(np.array([x0-w*.5, x0+w*.5]), v)).all()) for v in q]):
-                k = H[a:e+1]; strand.wand(m, np.asarray(at(x0+.03*w*np.sin(k*4+i*9), k, 0*k-.006), float), r, stakes[0], 'bark', 3, np.clip(np.asarray(stakes[1])*g.uniform(.8, 1.1), 0, 1))
+                k = np.linspace(H[a], H[e], max(2, math.ceil((H[e]-H[a])/.30)+1)); strand.wand(m, np.asarray(at(x0+.03*w*np.sin(k*4+i*9), k, 0*k-.006), float), r, stakes[0], 'bark', 3, np.clip(np.asarray(stakes[1])*g.uniform(.8, 1.1), 0, 1))
 
 
 def rushes(m, at, yaw, w, l, stock, cords, step=.036, col=1., cord_col=.8, seed=0, tie=.135):

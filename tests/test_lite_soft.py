@@ -135,7 +135,7 @@ def test_a_pelt_near_the_eye_ends_in_locks_with_a_body():
 def test_a_wall_of_osiers_goes_before_and_behind_its_stakes_and_leaves_its_door_open():
     from lite import cover, craft
     S = craft.Stock('Osier', {'osier': (0, 1)}, 1.6, 'wood'); X = np.linspace(0, 2.4, 13); m = mesh.Mesh()
-    cover.osiers(m, lambda x, z, o: np.stack(np.broadcast_arrays(x, -np.asarray(o, float), z), -1), X, 0, 2., S, lambda x: np.broadcast_to((0, -1., 0), (len(x), 3)), skip=lambda x, z: (x > .8) & (x < 1.6) & (z < 1.4))
+    cover.osiers(m, lambda x, z, o: np.stack(np.broadcast_arrays(x, -np.asarray(o, float), z), -1), X, 0, 2., S, lambda x: np.broadcast_to((0, -1., 0), (len(x), 3)), skip=lambda x, z: (x > .8) & (x < 1.6) & (z < 1.4), stakes=(F, .6)); E = tris(m, 'f'); assert E[(E[..., 0].min(1) > .9) & (E[..., 0].max(1) < 1.5)][..., 2].min() > 1.36          # nor does a stake hang into it
     P = np.concatenate([np.asarray(r[0]).reshape(-1, 3, 3) for r in m.parts['Osier']]); c = P.mean(1)
     assert P[..., 1].min() < -.012 and P[..., 1].max() > .012
     assert not ((c[:, 0] > .82) & (c[:, 0] < 1.58) & (c[:, 2] < 1.3)).any() and ((c[:, 0] > .82) & (c[:, 0] < 1.58) & (c[:, 2] > 1.5)).any()
