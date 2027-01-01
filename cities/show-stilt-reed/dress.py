@@ -309,7 +309,7 @@ def ClayCellar(r):
     for i, (a, q) in enumerate(((.5, 1.7), (2.5, 1.6), (1.5, 1.9))):
         x, y = q*math.cos(a), q*math.sin(a)
         d(f"Scorch{i}", lambda i=i: hang.scorch(.75, 8, i), (x, y, .0), i, "where the lightning went into the clay")
-    for i, (x, y, n, w) in enumerate(((-.7, .35, 9, .45), (.95, -.35, 11, .50), (.1, 1.25, 5, .30))):
+    for i, (x, y, n, w) in enumerate(((-.7, .35, 9, .45), (.95, -.35, 9, .50), (.1, 1.25, 5, .30))):
         d(f"Roots{i}", lambda x=x, y=y, n=n, w=w, i=i: bone.rootfall((x, y), n, w, .62, i+3), (x, y, bone.claydome(x, y)), 0, "roots through the roof")
     d("Moulds", lambda: bone.dipped(1.25, 3, 1.62, 2, 1), (-2.10, -.25, 0), W, "hands and feet of wood, dipped and hung to dry")
 
