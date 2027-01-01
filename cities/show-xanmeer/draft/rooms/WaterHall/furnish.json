@@ -17,10 +17,10 @@
    "lock": 1,
    "must": true,
    "pose": [
-    4.715,
-    0.405,
+    5.097,
+    0.416,
     1.4,
-    3.1416
+    3.2064
    ],
    "form": "ware:OakChestSmallStore"
   },
@@ -35,8 +35,8 @@
    },
    "why": "the divers' line, long enough for the pool",
    "pose": [
-    2.821,
-    0.272,
+    2.82,
+    0.27,
     1.4,
     3.1416
    ],
@@ -54,7 +54,7 @@
    "why": "lowered into the water and drawn up full",
    "pose": [
     -3.088,
-    0.402,
+    0.404,
     1.4,
     3.1416
    ],
@@ -71,8 +71,8 @@
    },
    "why": "packed with moss for the pottery",
    "pose": [
-    -4.758,
-    0.275,
+    -4.76,
+    0.265,
     1.4,
     3.1416
    ],
@@ -89,7 +89,7 @@
    },
    "why": "whoever is on watch sleeps here, away from the damp",
    "pose": [
-    -6.748,
+    -6.749,
     2.018,
     1.4,
     3.1416
@@ -103,12 +103,12 @@
    "put": {
     "against": "e",
     "in": "zone:S",
-    "along": 0.52
+    "along": 0.31
    },
    "why": "where the line is held",
    "pose": [
-    6.96,
-    1.765,
+    6.954,
+    2.435,
     1.4,
     1.5708
    ],
@@ -125,7 +125,7 @@
    },
    "why": "the net that sieves the mud",
    "pose": [
-    7.036,
+    7.027,
     0.901,
     1.4,
     4.7124
@@ -143,7 +143,7 @@
    },
    "why": "drinking water: nobody drinks from the hall",
    "pose": [
-    6.907,
+    6.868,
     2.691,
     1.4,
     4.7124
@@ -177,7 +177,7 @@
    },
    "why": "broken pottery, sorted",
    "pose": [
-    -6.959,
+    -6.96,
     0.632,
     1.4,
     1.5708
@@ -196,7 +196,7 @@
    "why": "what the pool gives to eat",
    "pose": [
     6.046,
-    0.51,
+    0.503,
     1.4,
     3.1416
    ],
@@ -222,7 +222,7 @@
    ],
    "wide": 1.0,
    "pose": [
-    6.834,
+    6.84,
     19.426,
     1.4,
     4.7124
@@ -239,7 +239,7 @@
    },
    "why": "black oil",
    "pose": [
-    7.038,
+    7.054,
     17.915,
     1.4,
     4.7124
@@ -284,7 +284,7 @@
    "why": "temple water was kept in it",
    "pose": [
     6.591,
-    21.104,
+    21.105,
     1.4,
     0.0
    ],
@@ -302,7 +302,7 @@
    "why": "its fellow, on the other side of the sun",
    "pose": [
     -6.583,
-    21.222,
+    21.099,
     1.4,
     0.0
    ],
@@ -320,7 +320,7 @@
    "why": "an offering jar, stopped with wax",
    "pose": [
     -4.156,
-    21.337,
+    21.335,
     1.4,
     0.0
    ],
@@ -338,7 +338,7 @@
    "why": "an offering jar, open and dry",
    "pose": [
     4.11,
-    21.349,
+    21.341,
     1.4,
     0.0
    ],

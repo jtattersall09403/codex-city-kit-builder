@@ -107,16 +107,16 @@ def hall():
     # the faces that hold the ledges up, with the drowned doorway to the west
     y0 = CH[1]+.5*U; P.wall((-e, 2*U), (-e, 9*U), DEEP, low, band=None, bays=tuple(round(v*U, 3) for v in (.35, 2.1, 3.95, 5.25, 6.65)), niches=((round(1.2*U, 3), 1.45, 1.1, 1.45, .8), (round(3.05*U, 3), 1.45, 1.1, 1.45, .8)), doors=((round(y0-2*U, 3), 1.3, 1.95),), plinth=False); P.wall((e, 9*U), (e, 5.5*U), DEEP, low, band=None, plinth=False, bays=(.6, round(2.9*U, 3)), niches=((round(1.75*U, 3), 1.45, 1.2, 1.5, .8),)); P.wall((e, 5.5*U), (e, 2*U), DEEP, low, band=None, plinth=False, bays=(.5, round(1.9*U, 3), 5.9), niches=((round(1.1*U, 3), 1.45, 1.2, 1.5, .8), (round(2.6*U, 3), 1.45, 1.1, 1.5, .8)))
     P.wall((e, 2*U), (-e, 2*U), DEEP, low, band=None, plinth=False, seed=2); P.wall((-e, 9*U), (e, 9*U), DEEP, low, band=None, plinth=False, seed=3)
-    w = round(2*U, 4); P.put(outside.flight, (0, 2*U, DEEP), math.pi, w=w, h=round(low, 4), cheeks=.50, state='worn'); P.put(outside.flight, (0, 9*U, DEEP), 0., w=w, h=round(low, 4), cheeks=.50, state='worn', seed=2)
+    w = round(2*U, 4); P.put(outside.flight, (0, 2*U, DEEP), math.pi, w=w, h=round(low, 4), cheeks=.50, state='worn', dish=.035); P.put(outside.flight, (0, 9*U, DEEP), 0., w=w, h=round(low, 4), cheeks=.50, state='worn', seed=2, dish=.035)
     for g in (-1, 1):
-        P.put(outside.parapet, (g*e, 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.46, w=.58, who='old', seed=2+g); P.put(halls.architrave, (g*(e+.72), 1.95*U, FL+5.33), math.pi/2, L=round(7.1*U, 3), h=.66, seed=5+g)
-        for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.parapet, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.44, w=.56, who='old', seed=3)
+        P.put(outside.parapet, (g*e, 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.46, w=.58, who='old', seed=2+g, gone=.42); P.put(halls.architrave, (g*(e+.72), 1.95*U, FL+5.33), math.pi/2, L=round(7.1*U, 3), h=.66, seed=5+g)
+        for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.parapet, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.44, w=.56, who='old', seed=3, gone=.35)
         for i in range(4): P.put(carved.serpent, (g*(e+.72), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=5.34, w=.80, coils=2.3, seed=1+i % 2, rear=1.10)
     for g in (-1, 1):
         for y_ in (2*U, 9*U):
             for x_ in (U+.25, e-.02): P.put(outside.newel, (g*x_, y_+(-.02 if y_ > 3*U else .02), FL), 0., w=.56, h=.84, seed=3+(x_ > 3), panel=('serpent', 'maze')[x_ > 3])      # posts where the kerb turns and where the stairs go down
     for y_ in (2*U, 9*U): P.put(outside.sill, (-U-.02, y_-.22, FL-.02), 0., L=round(2*U+.04, 3), seed=int(y_))      # the sill of each stair, cut with signs
-    niche = lambda *x: tuple((round(v*U, 3), .85, 1.15, 1.55, .80) for v in x)
+    niche = lambda *x: tuple((round(v*U, 3), .80, 1.42, 1.50, .95, .10) for v in x)      # deep enough to stand great jars in, their jambs leaning in
     P.wall((-W2, 0), (-W2, 4*U), FL, h, niches=niche(3.6)); P.wall((-W2, 4*U), (-W2, 8*U), FL, h, niches=niche(1.45, 3.35), seed=2); P.wall((-W2, 8*U), (-W2, 12*U), FL, h, doors=((round(2.5*U, 3), 1.5, 2.5),), seed=3)
     P.wall((W2, 12*U), (W2, 8*U), FL, h, niches=niche(1.5, 3.4), seed=4); P.wall((W2, 8*U), (W2, 4*U), FL, h, niches=niche(1.45, 2.5), seed=5); P.wall((W2, 4*U), (W2, 0), FL, h, niches=niche(.4, 2.6), seed=6)
     P.wall((-W2, 12*U), (W2, 12*U), FL, h, band=None, seed=7, niches=niche(1.1, 6.9), bays=(round(2.2*U, 3), round(5.8*U, 3))); P.wall((W2, 0), (-W2, 0), FL, h, seed=8, doors=((round(4*U, 3),),), niches=niche(1.6, 6.4))
@@ -151,7 +151,18 @@ def hall():
     for x, y, a in ((X+1.3*U, Y+5*U-.62, 0.), (X+3.5*U, Y+5*U-.62, 0.)): P.put(relics.bier, (x, y, FL), a, as_=f'bier-{1 if x < X+2*U else 2}'); P.slab = dict(slot='star-slab', at=[-W2-.32, 10.5*U-.75, FL], yaw=math.pi/2)
     for x, y, s in ((-1.6, 2.6, 1), (1.2, 7.6, 2)): P.put(ruins.tumble, (x*U, y*U, DEEP), s*2., w=2.0, d=1.5, n=6, seed=s, big=.7)
     for x, y, z, s in ((-W2-.25, 5.45*U, FL+.85, .22), (W2+.25, 6.55*U, FL+.85, .22), (e+.25, 7*U, DEEP+.5, .26), (e+.25, 4*U, DEEP+.5, .26)): P.put(relics.vakka, (x, y, z), 0., s=s, dry=True)
-    for x, y, a in ((-W2-.44, 3.6*U, math.pi/2), (-W2-.44, 7.35*U, math.pi/2), (W2+.44, 10.5*U, -math.pi/2), (W2+.44, 8.6*U, -math.pi/2), (W2+.44, 5.5*U, -math.pi/2), (W2+.44, 3.6*U, -math.pi/2), (W2+.44, 1.4*U, -math.pi/2), (-W2+1.1*U, 12*U+.44, 0.), (-W2+6.9*U, 12*U+.44, 0.), (W2-1.6*U, -.44, math.pi), (W2-6.4*U, -.44, math.pi)): P.put(relics.niche_god, (x, y, FL+.85), a, seed=int(abs(x*3+y)))      # the gods the niches were cut for
+    for x, y, a in ((-W2-.60, 7.35*U, math.pi/2), (W2+.60, 8.6*U, -math.pi/2), (-W2+1.1*U, 12*U+.60, 0.), (-W2+6.9*U, 12*U+.60, 0.), (W2-1.6*U, -.60, math.pi)): P.put(relics.niche_god, (x, y, FL+.80), a, seed=int(abs(x*3+y)))      # the gods some of the niches were cut for
+    from lamp import oil
+    for x, y, a, q in ((-W2-.62, 3.6*U, math.pi/2, 1), (W2+.62, 5.5*U, -math.pi/2, 2), (W2+.62, 3.6*U, -math.pi/2, 3), (W2+.62, 10.5*U, -math.pi/2, 4), (W2+.62, 1.4*U, -math.pi/2, 5), (W2-6.4*U, -.62, math.pi, 6)):      # and the oil and grain that the others were kept full of
+        c_, s_ = math.cos(a), math.sin(a)
+        for i_, (u_, h_) in enumerate(((-.30, .74), (.24, .56)) if q % 2 else ((.28, .78), (-.22, .60))): P.put(oil, (x+c_*u_-s_*(-.10*i_), y+s_*u_+c_*(-.10*i_), FL+.80), q+i_*1.7, h=h_, seed=q*2+i_)
+    LIP = [(.46, .455), (.10, .462), (.012, .452), (-.012, .40), (-.006, .31), (.05, .29), (.07, .16)]      # the coping of the pit, from its top over its lip
+    for g in (-1, 1):
+        x_ = g*(e-.58-.06)
+        for k_, (y_, l_, mu, q) in enumerate(((2.1, 2.9, .05, 1), (3.9, 3.4, .30, 2), (5.9, 2.6, -.05, 3), (7.35, 2.9, .25, 4))): P.put(ruins.moss_skin, (x_, (y_*U if g < 0 else y_*U+l_), FL), -g*math.pi/2, way=LIP, L=l_, much=mu-.06*(g > 0), thick=.055, seed=q+10*(g > 0), fringe=.20)
+        for y_, l_, hi, q in ((2.3, 3.2, 1.5, 5), (4.6, 2.8, 1.2, 6), (6.9, 3.4, 1.6, 7)): P.put(ruins.moss_skin, (g*(e-.012), (y_*U if g < 0 else y_*U+l_), FL-.02), -g*math.pi/2, way=[(0, 0), (-.004, -hi/2), (0, -hi)], L=l_, much=.12, thick=.045, seed=q+10*(g > 0), fringe=.12)
+        for i in range(4): P.put(ruins.moss_skin, (g*(e+.72)-.58, (2.7+1.86*i)*U-.60, FL+.30), 0., way=[(.16, .002), (.0, .002), (-.03, -.05), (-.02, -.29)], L=1.16, much=.15, thick=.04, seed=21+i+4*(g > 0), fringe=.08) if i < 2 else None
+    for x_, y_, w_, d_, q in ((-3.4, 1.9, 2.6, 1.0, 1), (2.6, 2.6, 2.4, 1.2, 2), (-W2+.15, 4.5*U, 1.6, 1.4, 3), (W2-2.1, 7.1*U, 1.8, 1.3, 4), (2.2, 17.2, 2.6, 1.1, 5)): P.put(ruins.moss_skin, (x_, y_, FL+.004), 0., way=[(d_, 0), (0, 0)], L=w_, much=-.12, thick=.028, seed=40+q, fringe=0)      # in the joints of the floor, where the drip falls
     for x, y, z_, a in ((X-.22, Y+1.2*U, .9, math.pi/2), (X-.22, Y+3.8*U, .9, math.pi/2), (X+5*U-3.9*U, Y-.22, .8, math.pi)): P.put(relics.niche_god, (x, y, FL+z_), a, h=.66, seed=5)
     P.zone('S', (-W2, 0, FL), (W2, 2*U), 6.); P.zone('N', (-W2, 9*U, FL), (W2, 12*U), 6.); P.zone('W', (-W2, 2*U, FL), (-e, 9*U), 4.6); P.zone('E', (e, 2*U, FL), (W2, 9*U), 4.6); P.zone('Q', (-e, 2*U, DEEP), (e, 9*U), 8.); P.zone('T', (X, Y+U, FL), (x1, Y+5*U), 3.2)
     P.use('arrive', (0, 1.3*U, FL), (3., 1.6), 'way in'); P.use('swim', (0, 5.5*U, DEEP), (4., 3.), 'the flooded floor'); P.use('offer', (0, 10.4*U, FL), (2.6, 1.2), 'the altar'); P.use('stars', (c[0], c[1]-1.95, FL), (2., .9), 'the star table'); P.use('dead', (X+2.4*U, Y+4.2*U, FL), (2.4, .9), 'the priests who shut the room')

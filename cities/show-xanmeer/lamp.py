@@ -106,7 +106,7 @@ def rooms():
     P = Place('LampRooms'); k = 19; run = round(k*.27, 3); sw = 1.15
     for i in range(3):
         z = -i*STEP; east = i % 2 == 0; n = dict(niches=((1.5, 1.05, .8, 1.0, .42), (W-1.5, 1.05, .8, 1.0, .42))); e = dict(niches=((2.2, 1.05, .8, 1.0, .42),)) if not east else {}; w_ = dict(niches=((W-2.2, 1.05, .8, 1.0, .42),)) if east else {}
-        P.chamber(f'Room{i+1}', W, W, H, 'old', at=(0, 0), z=z, n=n, e=e, wst=w_, s=dict(doors=((round(W/2, 3),),)) if i == 0 else dict(niches=((W/2, 1.05, 1.4, 1.1, .5),)), roof='flat' if i == 0 else 'none', floor=False, band=('eye', 'glyph', 'fret')[i], seed=61+i*7)
+        P.chamber(f'Room{i+1}', W, W, H, 'old', at=(0, 0), z=z, n=n, e=e, wst=w_, s=dict(doors=((round(W/2, 3),),)) if i == 0 else dict(niches=((W/2, 1.05, 1.5, 1.25, .85, .05),)), roof='flat' if i == 0 else 'none', floor=False, band=('eye', 'glyph', 'fret')[i], seed=61+i*7)
         x = W-sw/2 if east else sw/2
         if i < 2:
             slot = (round(x-sw/2, 3), 1.2, round(x+sw/2, 3), round(1.2+run, 3)); P.put(halls.shaft_floor, (0, 0, z), 0., w=W, d=W, hole=1.7, state=('fallen', 'hung')[i], stair=slot, seed=i+1)
@@ -115,7 +115,7 @@ def rooms():
         else: P.put(outside.paving, (0, 0, z), 0., w=W, d=W, seed=4)
         P.zone('ABC'[i], (0, 0, z), (W, W), H)
     z2, z3 = -STEP, -2*STEP
-    P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=2.55, load=None, seed=2); P.put(relics.hoist, (W/2, W/2, H-.42), 0., L=round(W+.30, 3), down=2.30); P.put(relics.hoist, (W/2, W/2+.02, -.91), 0., L=3.0, seed=2, down=1.35); P.put(relics.cargo, (W/2, W/2+.02, -.91-1.35), .3, seed=2)
+    P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=2.55, load=None, seed=2); P.put(relics.hoist, (W/2, W/2, H-.42), 0., L=round(W+.30, 3), down=2.30); P.put(relics.hoist, (W/2, W/2+.02, -.91), 0., L=3.0, seed=2, down=2.05); P.put(relics.cargo, (W/2, W/2+.02, -.91-2.05), .3, seed=2)
     P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(relics.jaw_bar, (1.9, 0, 0), math.pi); P.put(relics.rubble, (4.35, 3.35, z3), .3, w=2.6, d=2.2, h=.34, n=46, seed=4); P.put(relics.scree, (4.35, 3.35, z3), .3, w=2.6, d=2.2, h=.34, n=90, seed=4); P.put(relics.stele, (4.5, 3.2, z3+.20), .7, w=.95, h=1.5, t=.30, panel='keeper', lean=1.42, roll=.08, seed=5); P.put(fittings.reed_mat, (3.1, 5.9, z3+.004), .1, w=2.2, d=1.2, seed=18); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
     for x, y, h, q in ((.7, W-.7, 1.6, 1), (1.75, W-.62, 1.45, 2), (.62, W-1.75, 1.5, 3), (2.75, W-.6, 1.6, 4)): P.put(oil, (x+3.6*0, y, z3), q, h=h, seed=q)
     P.put(fittings.firebowl, (1.95, 5.3, z2), 0., h=.9); P.put(fittings.firebowl, (4.6, 6.6, z3), 0., h=.9)
@@ -124,7 +124,7 @@ def rooms():
     P.put(fittings.garments, (5.1, W, z2+1.95), 0., L=1.0, what=(('dun', .9), ('red', .7)), seed=2); P.put(fittings.garments, (2.9, W, z2+2.0), 0., L=1.2, what=(('jade', .8), ('dun', .95)), seed=3)
     P.hook(3.536, .607, -.795); P.hook(5.026, 5.115, -4.765)
     from street import niche_panel
-    P.put(niche_panel, (W/2, -.49, z3+1.06), math.pi, which='tree', w=.44, h=1.0)
+    P.put(niche_panel, (W/2, -.84, z3+1.06), math.pi, which='tree', w=.44, h=1.0)
     P.put(fittings.stock, (5.45, .44, 0), math.pi, kind='casks', n=2, seed=11); P.put(fittings.stock, (.50, 1.35, 0), math.pi/2, kind='sacks', n=2, seed=12); P.put(fittings.stock, (4.75, W-.46, 0), 0., kind='crates', n=2, seed=13); P.put(fittings.stock, (2.55, W-.45, 0), 0., kind='jars', n=2, seed=15); P.put(fittings.stock, (W-.5, 5.15, z3), -math.pi/2, kind='casks', n=2, seed=16); P.put(fittings.stock, (5.1, .46, z3), math.pi, kind='sacks', n=3, seed=17)
     for k_, n_, x_, y_, a_, q_ in (('bales', 3, 5.55, 5.1, -math.pi/2, 41), ('crates', 2, 5.62, 3.55, -math.pi/2, 42), ('casks', 2, 5.35, .46, math.pi, 43), ('bales', 2, 1.64, 1.20, math.pi/2, 44)): P.put(fittings.stock, (x_, y_, z2), a_, kind=k_, n=n_, seed=q_)
     P.put(fittings.reed_mat, (4.6, 5.6, z2+.004), .1, w=1.6, d=1.0, seed=46); P.put(fittings.drying_line, (3.66, 1.05, z2+2.55), 0., L=3.6, n=14, seed=48)
@@ -137,6 +137,6 @@ def rooms():
     P.use('arrive', (W/2, 1.2, 0), (1.6, 1.0), 'way in'); P.use('watch', (1.6, 3.4, 0), (1., 1.4), 'the lamp'); P.use('eat', (W-3.6, 1.9, z2), (1.6, .9), 'the crew'); P.use('store', (W-2.0, W-2.2, z3), (1.6, 1.2), 'the cargo')
     P.info = dict(title='The rooms under the light', about='A stair goes down the throat to square rooms one under another. A lever once dropped the floors, and a shaft still falls through all of them. A crew keeps oil, bales and beds here between cargoes.', kind='store', by='the Argonians before the Duskfall', holder='the smugglers', who='the smugglers', sleeps=2, dark='the shaft and the corners behind the jars', gives=[dict(kind='treasure', what="the captain's chest, with brandy and moon sugar", new=True, at=['captain-chest']), dict(kind='treasure', what='old temple bronzes not yet sold, in the niches', new=True, at=['niche-1']), dict(kind='route', what='the fallen shaft: three floors in one jump into the bales', new=True, at=['store'])], people=[dict(who='a smuggler', at='stool-1', side='front', does='eats')])
     P.lights = [dict(kind='daylight', at=[W/2, .9, 1.9], radius=5., strength=1., colour=[.85, .93, 1.], shadow=False, fixture='the open jaws beyond the door', watts=70, size=.5)]
-    P.put(fittings.oil_lamp, (W/2+.4, -.22, z2+1.05), math.pi); P.put(fittings.oil_lamp, (1.2, W+.2, z2+1.05), 0.); P.lights += [dict(kind='well', at=[W/2, W/2, z2-.9], radius=4., strength=.3, colour=[.62, .84, .80], shadow=False, fixture='light that comes up the shaft', watts=30, size=.4)]
+    P.put(fittings.oil_lamp, (W/2+.56, -.14, z2+1.05), math.pi); [P.item(k_, (W/2+x_, -y_, z2+1.05), math.pi+a_, k=s_) for k_, x_, y_, a_, s_ in (('figure', -.10, .66, .1, 1.25), ('figure', .26, .68, -.2, 1.), ('headlet', -.46, .62, .3, 1.))]; P.put(fittings.oil_lamp, (1.2, W+.2, z2+1.05), 0.); P.lights += [dict(kind='well', at=[W/2, W/2, z2-.9], radius=4., strength=.3, colour=[.62, .84, .80], shadow=False, fixture='light that comes up the shaft', watts=30, size=.4)]
     P.views = {'down the throat': ((W/2-.6, .7, 1.65), (W/2+.5, W, .6), 16), 'the crew room': ((4.55, W-.55, z2+1.65), (2.2, .6, z2+.9), 16), 'the oil store': ((W-.8, 1.0, z3+1.65), (1.4, W-.6, z3+.9), 16), 'up the shaft': ((W-.9, 1.3, z3+1.5), (W/2-.6, W/2+.9, z3+3.1), 16)}
     return P

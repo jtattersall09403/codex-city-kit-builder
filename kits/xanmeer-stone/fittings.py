@@ -160,14 +160,14 @@ def drying_line(L=2.6, drop=.16, n=7, seed=1):
         x = L*((i+.5)/n-.5)+R.uniform(-.05, .05); q = z(x); d = R.uniform(.08, .20); craft.rope(m, [(x, 0, q), (x, 0, q-d)], .005, look.REED, sides=4, tail=False); q -= d; k = (0, 1, 2, 1, 2, 1, 2)[i % 7]
         if k == 0:                       # seed pods plaited on a cord, as onions are
             G_ = np.random.default_rng([seed, i]); from lite.hearth import lump
-            for j in range(9): t = j*2.4; zz = q-.02-.028*j; r = G_.uniform(.024, .034)*(1.1-.03*j); lump(m, np.array((x+.030*math.cos(t), .030*math.sin(t), zz-r)), (r, r, r*1.25), 'XanGoods', None, G_, np.array((1.0, .72, .42))*G_.uniform(.7, 1.1), 5)
+            for j in range(9): t = j*2.4; zz = q-.02-.028*j; r = G_.uniform(.030, .042)*(1.1-.03*j); lump(m, np.array((x+.036*math.cos(t), .036*math.sin(t), zz-r)), (r, r, r*.95), 'XanDry', None, G_, np.array((.86, .44, .26) if i % 14 < 7 else (1.15, 1.05, .86))*G_.uniform(.8, 1.1), 7)
             craft.rope(m, [(x, 0, q), (x, 0, q-.34)], .007, look.REED, sides=4)
         elif k == 1:                     # tail feathers bound with thread
             l_ = R.uniform(.22, .38); spread = R.uniform(.045, .08); warm = np.array((.92, .78, .50) if i % 2 else (.66, .76, .42))
-            for j in range(11): t = R.uniform(0, math.tau); k_ = R.random()**.5; f_ = R.uniform(.7, 1.12); w_ = R.uniform(-.5, .5); craft.bent(m, [(x, 0, q+.012), (x+.55*spread*k_*math.cos(t), .55*spread*k_*math.sin(t), q-.28*l_*f_), (x+1.05*spread*k_*math.cos(t+w_*.5), 1.05*spread*k_*math.sin(t+w_*.5), q-.66*l_*f_), (x+.80*spread*k_*math.cos(t+w_), .80*spread*k_*math.sin(t+w_), q-l_*f_)], .006, .004, look.REED, 'thatch', col=warm*R.uniform(.6, 1.1))
+            for j in range(11): t = R.uniform(0, math.tau); k_ = R.random()**.5; f_ = R.uniform(.7, 1.12); w_ = R.uniform(-.5, .5); craft.bent(m, [(x, 0, q+.012), (x+.55*spread*k_*math.cos(t), .55*spread*k_*math.sin(t), q-.28*l_*f_), (x+1.05*spread*k_*math.cos(t+w_*.5), 1.05*spread*k_*math.sin(t+w_*.5), q-.66*l_*f_), (x+.80*spread*k_*math.cos(t+w_), .80*spread*k_*math.sin(t+w_), q-l_*f_)], .011 if j % 2 else .006, .004, look.REED, 'thatch', col=warm*R.uniform(.55, 1.05))
             craft.turns(m, (x, 0, q-.02), (0, 0, 1), .022, .022, 4, .004, look.REED, 'rope', up=(1, 0, 0))
         else:                            # a small bag of matting
-            m.lathe('XanFibre', (x, 0, q-.21), [(.004, 0), (.055, .02), (.075, .08), (.05, .15), (.018, .19), (.03, .22)], 8, [.6, .75, .95, .9, .7, .95], wraps=1)
+            k_ = R.uniform(.8, 1.15); tone_ = np.array(((.92, .70, .40), (.70, .66, .38), (.80, .54, .30))[i % 3]); m.lathe('XanWood', (x, 0, q-.24*k_), [(.004, 0), (.040*k_, .006), (.066*k_, .035*k_), (.074*k_, .072*k_), (.060*k_, .112*k_), (.034*k_, .145*k_), (.025*k_, .180*k_), (.027*k_, .215*k_), (.016*k_, .242*k_)], 9, [tone_*v for v in (.45, .6, .85, 1.0, .95, .85, .9, 1., .8)], wraps=1); craft.turns(m, (x, 0, q-.085*k_), (0, 0, 1), .030*k_, .030*k_, 4, .004, look.REED, 'rope', up=(1, 0, 0))
     return m
 
 
@@ -296,11 +296,11 @@ def leaning(n=3, seed=1, what=('maul', 'pick', 'bar', 'hammer')):
     m.solid((0, -.2, .5), (n*.24, .34, 1.0)); return m
 
 
-def reed_mat(w=2., d=1.1, seed=1):
-    """A mat of plaited reed on a stone floor, its rim rolled and its two short ends left loose: worn pale where people sit, a corner lifting. Its middle is the origin. Held rugs were tried first: they are wool and dyed, and the bare reed mat of these houses is not among them."""
+def reed_mat(w=2., d=1.1, seed=1, press=1.):
+    """A mat of plaited reed on a stone floor, its rim rolled and its two short ends left loose: worn pale where people sit, a corner lifting. press: under 1 where furniture stands on it and holds it down. Its middle is the origin. Held rugs were tried first: they are wool and dyed, and the bare reed mat of these houses is not among them."""
     from lite import cover
     m = Mesh(); g = np.random.default_rng(seed); nx, ny = 7, 5; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx), np.linspace(d/2, -d/2, ny)); Z = .018+.008*np.abs(g.uniform(-1, 1, X.shape)); c = (int(g.integers(2))*-1, int(g.integers(2))*-1); Z[c] += .016; Z[c[0], 1 if c[1] == 0 else -2] += .005; X = X+.012*g.uniform(-1, 1, X.shape); Y = Y+.014*g.uniform(-1, 1, X.shape)
-    P = np.stack([X, Y, Z], -1); cover.mat_over(m, np.swapaxes(P, 0, 1)[::-1], look.REED, 0., .09, True, .026, np.array(((1., 1., 1.), (.80, .74, .62), (.96, .84, .66), (.78, .82, .70))[seed % 4])*float(g.uniform(.86, 1.)), (0, 0, 1), seed)
+    Z = Z*press; P = np.stack([X, Y, Z], -1); cover.mat_over(m, np.swapaxes(P, 0, 1)[::-1], look.REED, 0., .09, True, .026*press, np.array(((1., 1., 1.), (.80, .74, .62), (.96, .84, .66), (.78, .82, .70))[seed % 4])*float(g.uniform(.86, 1.)), (0, 0, 1), seed)
     for s in (-1, 1):
         for i in range(int(d*34)): y = -d/2+.02+(d-.04)*(i+.5)/int(d*34); l = g.uniform(.05, .11); a = g.uniform(-.03, .03); craft.bent(m, [(s*(w/2-.01), y, .014), (s*(w/2+l*.6), y+a*.5, .012), (s*(w/2+l), y+a, .005)], .009, .006, look.REED, 'thatch', col=float(g.uniform(.7, 1.1)))      # its loose ends
     return m

@@ -101,7 +101,7 @@ class Place:
     def wall(self, a, b, z=0., h=3.66, **kw):
         """An inner wall from a to b, looking to the right of the way it runs."""
         d = np.subtract(b, a); L = float(np.hypot(*d)); y = math.atan2(d[1], d[0]); u = d/L; n = np.array([-u[1], u[0]])
-        for x, sill, w, hh, deep in kw.get('niches', ()): self.reserve(f'niche-{sum(r["id"].startswith("niche") for r in self.reserves)+1}', (*(np.array(a)+u*x+n*deep/2), z+sill-.10), y, extent=[w-.08, deep-.06, .10])
+        for x, sill, w, hh, deep, *_ in kw.get('niches', ()): self.reserve(f'niche-{sum(r["id"].startswith("niche") for r in self.reserves)+1}', (*(np.array(a)+u*x+n*deep/2), z+sill-.10), y, extent=[w-.08, deep-.06, .10])
         return self.put(inside.wall, (*a, z), y, L=round(L, 4), h=h, **kw)
 
     def chamber(self, *a, at=(0, 0), **kw):

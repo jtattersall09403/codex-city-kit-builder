@@ -27,15 +27,15 @@ def soot(m, foot=0., damp=.7):
 
 
 def wall(L=4*U, h=3.66, kind='old', doors=(), niches=(), windows=(), bays=(), band='fret', head=None, plinth=True, holes=(), seed=1, thick=.5):
-    """doors: (x[, wide, high, sill]); niches: (x, sill, wide, high, deep); windows: (x, sill, wide, high), lit from outside; holes: (x, sill, wide, high), left open with plain edges.
+    """doors: (x[, wide, high, sill]); niches: (x, sill, wide, high, deep[, lean: how far its jambs close in by the metre]); windows: (x, sill, wide, high), lit from outside; holes: (x, sill, wide, high), left open with plain edges.
     band: a carved course at height `head` (default under the ceiling), None for none. bays: x of flat pilasters."""
     m = Mesh(); R = random.Random(f'wall{L:.2f}{h}{kind}{doors}{niches}{seed}'); f = Face((0, 0, 0), (L, 0, 0), (0, 0, h), (L, 0, h)); f.u0 = R.uniform(0, 4); H = []; who = 'sleeper' if kind == 'sleeper' else 'old'; open_ = []
     for q in doors: x, w, hh, z = (*q, *(None,)*4)[:4]; w, hh, z = w or DOOR[0], hh or DOOR[1], z or 0.; H.append(_hole(m, f, x, z, w, hh, .035, thick, R, who, lintel='glyph' if kind != 'rock' else None)); open_.append((x-w/2, x+w/2, z, z+hh))
     for q in holes: x, z, w, hh = q; H.append(_hole(m, f, x, z, w, hh, .0, thick, R, who, lintel=None)); open_.append((x-w/2, x+w/2, z, z+hh))
     for x, z, w, hh in windows: H.append(_hole(m, f, x, z, w, hh, .012, .34, R, who, 'XanGlow', False))
-    for x, z, w, hh, deep in niches:
+    for x, z, w, hh, deep, *lean_ in niches:
         if kind == 'rock': H.append(_hollow(m, f, x, z, w, hh, deep, R)); open_.append((x-w/2, x+w/2, z, z+hh)); m.solid((x, deep+.06, z+hh/2), (w+.2, .12, hh+.2)); continue
-        lean = .03; H.append(_hole(m, f, x, z, w, hh, lean, deep, R, who, None, False)); t = w/2-lean*hh; B = [f.at(x-w/2, z, -deep), f.at(x+w/2, z, -deep), f.at(x+t, z+hh, -deep), f.at(x-t, z+hh, -deep)]; m.quad(WALL[kind], *B, None, .62); open_.append((x-w/2, x+w/2, z, z+hh)); m.solid((x, deep+.06, z+hh/2), (w+.2, .12, hh+.2))
+        lean = lean_[0] if lean_ else .03; H.append(_hole(m, f, x, z, w, hh, lean, deep, R, who, None, False)); t = w/2-lean*hh; B = [f.at(x-w/2, z, -deep), f.at(x+w/2, z, -deep), f.at(x+t, z+hh, -deep), f.at(x-t, z+hh, -deep)]; m.quad(WALL[kind], *B, None, .62); open_.append((x-w/2, x+w/2, z, z+hh)); m.solid((x, deep+.06, z+hh/2), (w+.2, .12, hh+.2))
     if kind == 'rock': _rock(m, f, H, R)
     else: parts.walled(m, f, WALL[kind], H, cuts=(.8, h*.55), tint=lambda P: (1+.06*noise(P, .9))[:, None]*np.ones(3))
     gaps = sorted((a-.42, b+.42) for a, b, z, _ in open_ if z < .3)
@@ -59,14 +59,16 @@ def wall(L=4*U, h=3.66, kind='old', doors=(), niches=(), windows=(), bays=(), ba
 
 
 def _hollow(m, f, x, z, w, high, deep, R):
-    """A niche picked out of the living rock: an arched mouth with a worn lip, a back that rounds into its sides and its head, a flat sill, and smoke above where a light stands. Gives its outline for the wall."""
+    """A niche picked out of the living rock: an arched mouth with a worn lip that stands a little proud, a back that rounds into its sides and its head with the picks' dents in it, and a thick dressed slab for a sill. Its sheet is laid out from the middle of the back, so it runs on without a pinch. Gives its outline for the wall."""
     g = np.random.default_rng(R.randrange(9999)); r = min(w/2, high*.62); n = 17; side = [(-w/2, v) for v in np.linspace(0, high-r, 5)[:-1]]; top = [(-w/2*math.cos(a), high-r+r*math.sin(a)) for a in np.linspace(0, math.pi, n)]; out = np.array(side+top+[(-q[0], q[1]) for q in side[::-1]]); k = len(out); wob = 1+g.normal(0, .012, k); wob[[0, -1]] = 1; out = out*wob[:, None]
-    T = np.linspace(0, 1, 8); P, C = [], []
-    for i, t in enumerate(T):
-        a = t*math.pi/2; fx, d = math.cos(a)**.62 if t < 1 else .0, deep*math.sin(a)**.9; lip = 0.; row = [f.at(x+u*fx, z+(high*.46+(v-high*.46)*fx if v > high*.46 else v*(1-t)+min(v, high*.46)*t), -d-(.022*g.standard_normal() if 0 < i < 7 else 0)+lip) for u, v in out]; P.append(row); C.append([(.92-.50*t)*(1-.34*min(1., max(0., v/high-.45)*2)*(.3+t))*g.uniform(.95, 1.05) for u, v in out])
-    P, C = np.array(P), np.array(C); m.grid('XanRock', P, np.stack([np.tile(np.linspace(0, (2*high+w)/1.9, k), (8, 1))+g.random(), np.tile(T[:, None]*deep*1.6/1.9, (1, k))], -1), C[..., None]*np.array((1., .97, .93)), flip=np.dot(np.cross(P[0, k//2+1]-P[0, k//2], P[3, k//2]-P[0, k//2]), f.at(x, z, 0)-f.at(x, z+1., 0)) < 0)
-    L, Q = P[:, 0], P[:, -1]
-    for a, b, c, d in zip(L, L[1:], Q, Q[1:]): m.quad('XanRock', a+(0, 0, .004), c+(0, 0, .004), d+(0, 0, .004), b+(0, 0, .004), None, .62)
+    mid = np.array((0., high*.46)); o = g.random(2)*3; ts = np.linspace(0, 1, 12); ring = [(1.17, .002, 1.0), (1.09, .030, 1.06), (1.02, .026, 1.10)]; way = [(math.cos(t*math.pi/2)**.55 if t < 1 else .02, -deep*math.sin(t*math.pi/2)**.9, 1.0-.50*t) for t in ts]; rows = ring+way; P, C, UV = [], [], []; far = np.linalg.norm(out-mid, axis=1).mean(); run = [0.]
+    for (a, d, _), (b, e, _) in zip(rows[::-1], rows[::-1][1:]): run.append(run[-1]+math.hypot((b-a)*far, e-d))
+    run = run[::-1]; dirs = (out-mid)/np.linalg.norm(out-mid, axis=1)[:, None]
+    for (s, d, c), l in zip(rows, run):
+        q = mid+(out-mid)*s; q[:, 1] = np.where((out[:, 1] < .02) & (s < 1), 0., q[:, 1]); dent = (.030*noise(np.c_[q*5, np.full(k, d*5+o[0])], 1.)+.014*noise(np.c_[q*13, np.full(k, d*13)], 1.))*np.clip(-d/.10, 0, 1)
+        P.append([f.at(x+u, z+v, d+e) for (u, v), e in zip(q, dent)]); UV.append((mid+dirs*l+o)/1.9); C.append([c*(1-.30*min(1., max(0., v/high-.45)*2)*(s < .99))*(1+2.2*e) for (_, v), e in zip(q, dent)])
+    P, C = np.array(P), np.array(C); m.grid('XanRock', P, np.array(UV), C[..., None]*np.array((1., .97, .93)), flip=np.dot(np.cross(P[3, k//2+1]-P[3, k//2], P[6, k//2]-P[3, k//2]), f.at(x, z, 0)-f.at(x, z+1., 0)) < 0)
+    block(m, f.at(x, z-.095, -deep/2+.055), (w*1.06+.10, deep+.11, .10), rot(f.yaw()), .022, 'd', 'XanDry', .92, R, .16)
     return [(x+u, z+v) for u, v in out]
 
 

@@ -35,11 +35,12 @@ def mossed(q, much, seed, runs=.0):
 
 def own(name):
     """(colour, height, shine, metres[, alpha][, glow]) of one sheet."""
+    if name == 'XanFlag': c, h, s, m = masonry.stone(look.STONE[name])[:4]; return c, h*1.45, s, m
     if name in look.STONE: return masonry.stone(look.STONE[name])
     if name == 'XanSlab': c, h, s, m = stone.slab(); return mossed((bleach(c, 0., 1)*1.03, h, s, m), .24, 81, .46)
     if name == 'XanDry': c, h, s, m = stone.slab(); return bleach(c, 0., 1)*np.array([1.06, 1.02, .96], 'f4'), h, s, m      # the same slab under a roof, where a fire is kept: no moss
     if name == 'XanCarve': c, h, s, m = stone.hide(scale=(.1333, .1111), block=(1., .6667), worn=.6); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .46, 85, .35)
-    if name == 'XanSnake': c, h, s, m = stone.hide(scale=(.1111, .0909), block=(1., 1.), worn=.12); return mossed((bleach(c, 0., 1)*.95, h*1.25, s, m), .20, 87)
+    if name == 'XanSnake': c, h, s, m = stone.hide(scale=(.1111, .0909), block=(1., 1.), worn=.10); return mossed((bleach(c, 0., 1)*.90, h*2.1, s, m), .30, 87)
     if name == 'XanRock': c, h, s, m = stone.rock(); return bleach(c, .5, 2), h, s, m
     if name == 'XanTrim': c, h, s, m = trim.trim(); return bleach(c, .75, 3), h*1.3, s, m
     if name == 'XanPaint': return trim.trim()
@@ -53,6 +54,7 @@ def own(name):
     if name == 'XanCloth': return cloth.cloth(CLOTHS)
     if name == 'XanLeaf': return leaf.leaf(look.LEAF)
     if name == 'XanMoss': return moss.moss()
+    if name == 'XanTurf': return root.cushion(N=1024, metres=.7, seed=147, dark=(22, 25, 11), green=(66, 74, 28), tip=(122, 126, 54), dry=(104, 86, 48))
     if name == 'XanGoods': return goods.goods(look.CLAY)
     if name == 'XanGlow': return glass.window(look.PANE)
 

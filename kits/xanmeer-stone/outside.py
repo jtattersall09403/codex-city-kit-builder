@@ -88,12 +88,22 @@ def cheek(m, x, w, y0, z0, y1, z1, R, rise=.34, who='old', loose=.01, down=None)
     hull(m, [(x+i*w/2, y, z) for i in (-1, 1) for y, z in ((y0, z0+rise), (y1, z1+rise), (y1, low), (y0, low))])
 
 
-def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='whole', down=0., seed=1):
-    """A stair that comes down from the line of a tier's edge towards you. cheeks: the width of its two sloped sides, 0 for none. down: how far below its foot it runs on, into water."""
+def tread(m, R, q, w, y, z, r, going, dish):
+    """One step of a stair that feet have hollowed: its stones sink to the middle, each in its own way, their noses rubbed round, a corner knocked off here and there."""
+    sink = lambda x: -dish*math.exp(-((x/w)/.27)**2)
+    for s, e in zip(q, q[1:]):
+        n = max(2, round((e-s)/.24)); X = np.linspace(s-w/2+.004, e-w/2-.004, n+1); t = R.uniform(.84, 1.06); dz = R.uniform(-1, .2)*.022; o = R.random(); chip = R.choice((0, n)) if R.random() < .45 else -1; rows = []
+        for i, x in enumerate(X): a = dz+sink(x)+R.uniform(-.006, .004); c = .034+.5*abs(sink(x))+R.uniform(0, .018)+(.07 if i == chip else 0); rows.append([(x, y+.03, z+a*.4), (x, y-going*.45, z+a*.9), (x, y-going+c, z+a), (x, y-going+c*.25, z+a-c*.38), (x, y-going+.004, z+a-c), (x, y-going, z-r-.05)])
+        P = np.array(rows).transpose(1, 0, 2); v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, 0], axis=0), axis=1))]; m.grid(SLAB, P, np.stack([np.broadcast_to(X/4+o, P.shape[:2]), np.broadcast_to(-v[:, None]/4+o*3, P.shape[:2])], -1), t*np.array([.72, 1., 1.06, 1., .86, .42])[:, None, None]*np.ones((1, n+1, 3)), flip=False)
+        for g, i in ((0, 0), (1, n)): p = P[:, i]; m.poly(SLAB, [tuple(b) for b in (p if g else p[::-1])], None, .4)      # its two ends, where it meets its neighbour
+
+
+def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='whole', down=0., seed=1, dish=0.):
+    """A stair that comes down from the line of a tier's edge towards you. cheeks: the width of its two sloped sides, 0 for none. down: how far below its foot it runs on, into water. dish: how deep the middle of each step is trodden out."""
     m = Mesh(); R = random.Random(f'flight{w:.2f}{h}{state}{seed}'); n = max(1, round(h/rise)); r = h/n; k = n+round(down/r); loose = WORN[state][0]
     for i in range(k):
-        z = h-i*r; y = -i*going; q = cuts(R, w, 1.35, .2) if k <= 40 else [0, w]
-        for s, e in zip(q, q[1:]):
+        z = h-i*r; y = -i*going; q = cuts(R, w, 1.35, .2) if k <= 40 else [0, w]; tread(m, R, q, w, y, z, r, going, dish) if dish else None
+        for s, e in zip(q, q[1:]) if not dish else ():
             t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*.9; o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random()+(.13*R.random() if R.random() < .24 else 0) if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
             f = [(a, y+.03, z+dz), (a, y-going+c, z+dz), (a, y-going, z-c+dz), (a, y-going, z-r-.02)]; F = [(b, *v[1:]) for v in f]; run = [0, going-c, going-c+c*1.4, going+r]
             for j in range(3): m.quad(SLAB, f[j+1], F[j+1], F[j], f[j], [g(a, -run[j+1]), g(b, -run[j+1]), g(b, -run[j]), g(a, -run[j])], t*(1. if j < 2 else np.array([.42, .42, .86, .86])))
@@ -124,14 +134,20 @@ def paving(w=2*U, d=2*U, seed=1, lie=.010, lay=None):
     P = np.stack([X, Y, Z], -1); m.grid('XanFlag', P, np.stack([X/4, Y/4], -1)+(r.integers(0, 4, 2)*.25 if lay is None else np.asarray(lay)/4), np.clip(.94+.10*noise(P, .8, seed), 0, 1).reshape(X.shape)[..., None]*np.ones(3)); m.solid((w/2, d/2, -.2), (w, d, .4)); return m
 
 
-def parapet(L=2*U, h=.62, w=.34, who='sleeper', seed=1):
-    """A low wall round a stair's well or a drop: the people's own masonry on both faces, a plinth, and a coping of long stones that fits. It runs from the origin along x and is w deep."""
+def parapet(L=2*U, h=.62, w=.34, who='sleeper', seed=1, gone=0.):
+    """A low wall round a stair's well or a drop: the people's own masonry on both faces, a plinth, and a coping of long stones that fits. gone: how much of the coping has shifted, split or fallen, 0 to 1. It runs from the origin along x and is w deep."""
     m = Mesh(); R = random.Random(f'parapet{L}{h}{seed}'); z0, z1 = .10, h-.15; M = WALL[who]; o = R.random()
     for q, a in (([(0, .03, z0), (L, .03, z0), (L, .03, z1), (0, .03, z1)], L), ([(L, w-.03, z0), (0, w-.03, z0), (0, w-.03, z1), (L, w-.03, z1)], L), ([(0, w-.03, z0), (0, .03, z0), (0, .03, z1), (0, w-.03, z1)], w), ([(L, .03, z0), (L, w-.03, z0), (L, w-.03, z1), (L, .03, z1)], w)): m.quad(M, *q, [(o, z0/4), (o+a/4, z0/4), (o+a/4, z1/4), (o, z1/4)], .95)
     block(m, (L/2, w/2, 0), (L+.05, w+.06, z0+.03), None, .022, 'd', R=R)
     for x in (.13, L-.13): block(m, (x, w/2, z0), (.28, w-.01, z1-z0+.01), None, .025, 'du', R=R, rough=.05)      # a dressed stone closes each end
     q = cuts(R, L+.08, 1.25)
-    for s, e in zip(q, q[1:]): block(m, ((s+e)/2-.04, w/2, z1), (e-s-.005, w+.12+R.uniform(-.008, .008), h-z1+R.uniform(-.004, .004)), None, .035, 'd', R=R, rough=.07)
+    G = random.Random(f'gone{L}{seed}')
+    for s, e in zip(q, q[1:]):
+        k = G.random()
+        if k > gone: block(m, ((s+e)/2-.04, w/2, z1), (e-s-.005, w+.12+R.uniform(-.008, .008), h-z1+R.uniform(-.004, .004)), None, .035, 'd', R=R, rough=.07 if not gone else .22)
+        elif k > gone*.55: c = s+(e-s)*G.uniform(.35, .65); [block(m, ((a+b)/2-.04, w/2+G.uniform(-.05, .05), z1-G.uniform(.0, .02)), (b-a-.02, w+.12, h-z1), rot(G.uniform(-.04, .04), G.uniform(-.02, .02), G.uniform(-.03, .03)), .05, 'd', R=G, rough=.5) for a, b in ((s, c), (c, e))]      # split across
+        else:                                                    # fallen: the rough bed it lay on, and a piece that stayed
+            n = max(2, round((e-s)/.34)); [block(m, (s+(e-s)*(i+.5)/n-.04, w/2+G.uniform(-.03, .03), z1-.06), ((e-s)/n, w*G.uniform(.84, .98), .06+G.uniform(.0, .07)), rot(G.uniform(-.06, .06)), .04, 'd', R=G, rough=.6, tone=.9) for i in range(n)]
     m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m)
 
 

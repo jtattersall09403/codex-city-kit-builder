@@ -142,6 +142,22 @@ def beard(L=2.4, long=.55, n=34, seed=1):
     m = Mesh(); R = random.Random(f'beard{L}{seed}'); grown.hang(m, [(L*(i+R.random())/n, -.02-R.uniform(0, .06), -.01) for i in range(n)], look.BARK, long=long, seed=seed, out=(0, -1, 0), each=3); return m
 
 
+def moss_skin(way, L=2.4, much=.25, thick=.05, seed=1, fringe=.16, tone=1.):
+    """Moss that has grown over an edge, a step or a wall as one thick skin: along x from the origin. way: the (y, z) line of the stone under it, from its top inwards out over the lip (-y) and down; the skin follows that, thick in the middle of each patch and running out to nothing, so that the stone shows between. much: -.5 a few cushions, 0 half, .6 nearly all. fringe: how long it hangs at its lower edge, 0 for a floor. No solid."""
+    m = Mesh(); g = np.random.default_rng(seed); W = np.array(way, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(W, axis=0), axis=1))]; nt = max(4, round(s[-1]/.085)); nx = max(4, round(L/.11)); T, X = np.linspace(0, s[-1], nt+1), np.linspace(0, L, nx+1); Y, Z = (np.interp(T, s, W[:, i]) for i in (0, 1)); d = np.stack([np.gradient(Y), np.gradient(Z)], 1); d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]
+    A, B = np.meshgrid(X, T); q = np.stack([A+seed*7.3, B, 0*A+seed], -1).reshape(-1, 3); N_ = (1.1*noise(q, 2.1, seed)+.6*noise(q, 6.3, 3.)+.28*noise(q, 15., 5.)).reshape(A.shape); low = s[-1]*(.62+.34*noise(np.c_[X*2.6, 0*X+seed, 0*X], 1., 2.)); edge = np.minimum(np.minimum(A, L-A)/.25, np.minimum(B/.12+.2, (low[None]-B)/.16)); w_ = 1.3*np.clip(1-edge, 0, 2); v = np.clip(N_+much+max(0., .45-float((N_+much-w_).max())), -1, 1.1)-w_; H = np.where(v > 0, thick*np.clip(v, 0, 1)**.6+.006, np.clip(v, -1, 0)*.10)+.008*g.uniform(-1, 1, A.shape)*(v > .1)
+    P = np.stack([A, Y[:, None]+d[:, 1:]*H, Z[:, None]-d[:, :1]*H], -1); C = (np.clip(.62+.50*np.clip(v, 0, 1), .5, 1.1)*g.uniform(.86, 1.08, A.shape)*tone)[..., None]*np.ones(3); keep = np.maximum.reduce([v[:-1, :-1], v[1:, :-1], v[:-1, 1:], v[1:, 1:]]) > 0
+    dP = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); dP /= np.maximum(np.linalg.norm(dP, axis=-1, keepdims=True), 1e-9); O = np.stack([0*A, np.broadcast_to(d[:, 1:], A.shape), np.broadcast_to(-d[:, :1], A.shape)], -1); dP *= np.sign((dP*O).sum(-1, keepdims=True)+1e-9); UV = np.stack([A, B], -1)/.7; face = lambda a, b, c: np.dot(np.cross(P[b]-P[a], P[c]-P[a]), O[a]) > 0; I = []
+    for i, j in zip(*np.nonzero(keep)):
+        a, b, c, e = (i, j), (i, j+1), (i+1, j+1), (i+1, j); I += [t if face(*t) else t[::-1] for t in ((a, b, c), (a, c, e))]
+    if I: I = np.array(I); K = (I[..., 0], I[..., 1]); m.tris('XanTurf', P[K], UV[K], C[K], dP[K])
+    if fringe:
+        for j in range(nx):                                      # what hangs from its lower edge
+            w_ = np.nonzero(v[:, j] > .05)[0]
+            if len(w_) and w_[-1] > nt*.3 and g.random() < .62: p = P[w_[-1], j]; l = fringe*g.uniform(.5, 1.3); c = int(g.integers(4)); w = g.uniform(.10, .20); m.quad('XanMoss', (p[0]-w/2, p[1]-.012, p[2]-l), (p[0]+w/2, p[1]-.012, p[2]-l), (p[0]+w/2, p[1]-.004, p[2]+.03), (p[0]-w/2, p[1]-.004, p[2]+.03), [(c*.25+.02, .56), (c*.25+.23, .56), (c*.25+.23, .99), (c*.25+.02, .99)], np.array((.50, .56, .30))*g.uniform(.7, 1.))
+    return m
+
+
 def trail(path, r=.14, forks=5, seed=1):
     """A great root that left its wall and went to look for water: along `path` (x, y, z), thinning, with forks to both sides that dip into the ground."""
     m = Mesh(); g = np.random.default_rng(seed); X = grown.smooth(np.array(path, float), 3); col = np.array((1., .97, .90)); grown.root(m, X, r, r*.22, look.BARK, 'bark', None, col, .3, seed, .4)
