@@ -68,3 +68,4 @@ The steps ended with a gap before the upper board. Fit a nosing where a deck doe
 The first landing probe joined the four treads to the deck but counted the trap stack as a further three steps. Moved the traps away from the stair to the house wall. Recheck the deck before rendering.
 Stair probes now find both landings. Added a three-size top tread regression. The quick writer previously hashed only collision counts, so moving a wall could be missed. Hash the coordinates too. A moved solid now changes its key.
 Quay pinch and both stair probes clear on the new shapes. Regenerate the affected yards and full export. Recheck layout against the written files.
+WeirDeck, WeirLanding, HallSquare, ShellStall, RoseStall and SquatVilla give zero furnishing faults with the raised roofs and stair changes.
