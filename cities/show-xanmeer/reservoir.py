@@ -54,7 +54,7 @@ def outdoors():
     for s in (-1,1):
         P.put(engines.gate_leaf,(1.88*s,-13.73,1.22),w=1.88,h=3.16,right=s>0)
         P.put(outside.pier,(s*2.91,-13.35,1.22),h=3.25,w=1.32,core=True)
-        P.put(outside.pier,(s*4.31,-12.52,1.22),h=7.18,w=1.05,core=True)
+        P.put(outside.pier,(s*4.31,-12.12,1.22),h=3.68,w=1.05,core=True)
         P.put(outside.newel,(s*4.29,-16.06,1.22),panel='serpent')
         P.put(outside.wall_creeper,(s*8.7-1.65,-10.74,.12),L=3.3,h=1.16,seed=4+s)
         for j in range(2):
@@ -63,14 +63,27 @@ def outdoors():
     P.put(apron,(0,-13.56,4.39),w=7.66,h=3.19,d=2.73)
     P.put(wells.iris,(0,-13.74,6.46))
     P.put(wells.deck,(-4.09,-14.18,8.86),w=8.18,d=3.66,thick=.39)
+    P.put(outside.frieze,(-4.07,-14.14,8.43),L=8.14,H=.48)
+    P.put(outside.frieze,(-3.96,-15.44,4.39),L=5.42,H=.48,seed=2)
+    for s in (-1,1):
+        P.put(outside.pier,(s*4.15,-12.55,4.85),w=.71,h=3.64,core=True,seed=2)
+        P.put(outside.wall_creeper,(s*3.1-.78,-13.99,7.69),L=1.49,h=1.2,seed=41+s,full=.9)
+        for j in range(3):
+            P.put(outside.wall_creeper,(s*(12.-2*j)-1.79,-10.72+j*2.74,.11+2.1*j),
+                  L=3.62,h=1.18 if j==0 else 2.11,seed=51+3*s+j,full=1.0)
+        for j in range(2):
+            P.put(outside.newel,(s*(12.7-1.9*j),-9.8+j*2.74,1.22+2.1*j),w=.65,h=.8,panel='maze')
     P.put(water.collector,(0,-12.4,8.86),r=1.74)
     # From a stone walk beside the stairs, turn onto the upper shelf.
     P.put(apron,(-5.16,-21.54,1.22),w=2.4,h=4.,d=5.16)
     P.put(outside.flight,(-5.16,-21.53,0),w=1.65,h=1.22,down=1.8,cheeks=.32)
-    P.put(wells.stair,(-5.16,-20.72,1.22),w=2.28)
-    P.put(wells.deck,(-6.34,-15.32,4.88),w=7.59,d=1.68)
-    P.put(wells.rail,(-6.23,-20.72,1.22),PI/2,L=5.4,rise=H)
-    for x in (-5.76,-3.5):
+    P.put(apron,(-8.75,-16.4,1.19),w=5.71,h=4.,d=5.64)
+    P.put(wells.deck,(-11.6,-16.4,1.22),w=5.7,d=5.64)
+    P.put(wells.stair,(-9.41,-13.34,1.22),-PI/2,w=2.19)
+    P.put(wells.deck,(-4.02,-15.42,4.88),w=5.56,d=1.79)
+    P.put(wells.deck,(-4.02,-13.65,4.88),w=2.1,d=1.52)
+    P.put(wells.rail,(-9.41,-14.46,1.22),L=5.4,rise=H)
+    for x in (-3.62,):
         P.put(outside.pier,(x,-14.75,1.22),w=.65,h=3.22)
     P.put(wells.deck,(-.95,-13.76,4.98),w=1.9,d=2.94,thick=.55)
     P.wall((-3.84,-11.52),(3.84,-11.52),4.98,3.54,doors=((3.84,),))
@@ -91,9 +104,9 @@ def outdoors():
     P.put(outside.kerb,(-8.97,-34.69,.59),PI/2,L=5.07,h=.45)
     P.put(ruins.roots,(-9.,-32.,-1.43),PI/2,h=2.46,wide=2.5,trunk=True)
     P.plants.append(dict(id='jetty-tree',at=[-8.37,-32.,.68],kind='tree',tall=10.2))
-    P.views = {'by the boat':((-5.45,-32.85,2.25),(0,-12.,2.92),19),
+    P.views = {'by the boat':((-5.78,-32.63,2.25),(-.2,-12.,3.48),21),
                'up the steps':((-.96,-19.5,1.63),(0,-13.36,4.72),16),
-               'through the eye':((-2.86,-14.66,6.5),(.3,-12.7,6.02),16)}
+               'through the eye':((-.73,-15.15,6.51),(.15,-11.86,6.22),15)}
     return P
 
 

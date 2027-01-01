@@ -98,5 +98,15 @@
   "space": "QuayEast",
   "made_by": "street.py:STRIPS",
   "for": "boats tie up and the catch is sorted"
+ },
+ {
+  "space": "WellStair",
+  "made_by": "reservoir.py:well",
+  "for": "service galleries around the water shaft"
+ },
+ {
+  "space": "GateRoom",
+  "made_by": "reservoir.py:gate",
+  "for": "regulate flow and clear the submerged inlet"
  }
 ]
