@@ -448,6 +448,9 @@ class Ways:
             if not dry.all():                                                # what lies deep under water is swum: the flight begins where one stands
                 if dry.sum() < 60 or np.ptp(P[dry][:, 2]) < .6: continue
                 f['spots'] = f['spots'][dry]; P = P[dry]; z = P[:, 2]; f['low'] = f['spots'][z < z.min()+.24]; f['high'] = f['spots'][z > z.max()-.24]; f['foot'] = B.P[f['low']].mean(0); f['swum'] = True; lo, hi = z.min(), hi
+            if not re.search('stair|step|flight|ramp', row['name'], re.I):      # blocks heaped like steps, an oven or a tiered plinth, lead up to no floor
+                b = B.P; k = (np.abs(b[:, 2]-hi) < .25) & (np.hypot(*(b[:, :2]-f['head'][:2]).T) < 1.3); k[f['spots']] = False
+                if k.sum()*GRID**2 < .6: continue
             touch = lambda k: thin.query(B.P[k]*1., distance_upper_bound=.55)[0].min() < .55
             low, high = touch(f['low']), touch(f['high'])
             if not (low or high): continue                                    # the back of a vault, a cornice: nobody comes near it
@@ -500,7 +503,7 @@ class Ways:
                 n = (W.part == W.part[i]).sum()*GRID**2; self.say('door cut off', a, f"who comes through {d['name']} gets no farther than {n:.1f} m2: no way joins it to the way in", 'see what is shut off, or a flight that fails, near it; else it wants a stair or a path', 9+n, [W.part[i]])
             else:                                                             # straight on from the sill: nothing stands in the door's own way
                 v = a[:2]-d['at'][:2]; L = np.hypot(*v); v = v/max(L, 1e-6)
-                for t in np.arange(.45, L+.01, .1):
+                for t in np.arange(.8, L+.01, .1):                       # nearer than that one already has the door in hand
                     q = d['at'][:2]+v*t; c = np.rint((q-K.o)/GRID).astype(int); c = np.array([c[0]*K.n[1]+c[1]]); j = np.searchsorted(self.B.key, c*BIG+a[2]+KNEE, 'right')-1
                     if j[0] < 0 or self.B.c[j[0]] != c[0] or abs(self.B.z[j[0]]-a[2]) > .6: continue
                     ok, run, gap = K.body(c, self.B.z[j], TALL, .4)
