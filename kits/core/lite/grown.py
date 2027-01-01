@@ -38,7 +38,7 @@ def root(m, path, r0, r1, stock, row='bark', out=None, col=LIVE, moss=0., seed=0
     """One root along a line: lobed, twisting, thinning from r0 to r1, bark along it. out: the way off what it lies on, one for all or one a point; its far side from that is flat and dark.
     flare: how much wider its start is, where it leaves a trunk. 16 triangles a step at 8 sides."""
     X = np.asarray(path, float); g = np.random.default_rng([abs(int(seed)), 91]); n = len(X); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; t = s/max(s[-1], 1e-9); k = np.arange(n)
-    R = (r0+(r1-r0)*t**.8)*(1+.10*np.sin(k*1.7+g.uniform(0, 6))+.06*np.sin(k*3.3+g.uniform(0, 6)))*(1+flare*np.exp(-s/max(2.2*r0, 1e-6))); sides = sides or (9 if r0 > .10 else 7 if r0 > .045 else 5 if r0 > .016 else 3); sides = sides if near else max(3, sides-2)
+    R = (r0+(r1-r0)*t**.8)*(1+.10*np.sin(k*1.7+g.uniform(0, 6))+.06*np.sin(k*3.3+g.uniform(0, 6)))*(1+flare*np.exp(-s/max(2.2*r0, 1e-6))); sides = sides or (9 if r0 > .10 else 7 if r0 > .05 else 5 if r0 > .025 else 4 if r0 > .012 else 3); sides = sides if near else max(3, sides-2)
     T = np.gradient(X, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-12); A = np.linspace(0, math.tau, sides+1); O = None if out is None else np.broadcast_to(np.asarray(out, float), X.shape); x = np.cross(T[0], UP if abs(T[0][2]) < .9 else [1., 0, 0]); p2, p3, tw = g.uniform(0, 6), g.uniform(0, 6), g.uniform(-1.6, 1.6); G, C = [], []
     for i in range(n):
         if O is not None: y = O[i]-T[i]*(O[i] @ T[i]); y = unit(y if np.linalg.norm(y) > 1e-6 else np.cross(T[i], [1., .3, 0])); x = np.cross(y, T[i])
@@ -70,7 +70,7 @@ def grip(m, F, at, stock, r=.08, long=2.4, way=(0, -1), pull=(0, -1), seed=0, fo
         if bounds is not None: ok = (Q[:, 0] >= bounds[0]) & (Q[:, 0] <= bounds[1]) & (Q[:, 1] >= bounds[2]) & (Q[:, 1] <= bounds[3]); k = len(ok) if ok.all() else int(np.argmin(ok)); P, N, Q = P[:k], N[:k], Q[:k]
         if len(P) < 3: return
         if head and flare == .35: q, o = P[0], N[0]; u = unit(q-P[1]); P = np.vstack([[q-o*head+u*r*.2, q-o*head*.45+u*r*.9, q+u*r*.75+o*r*.1], P]); N = np.vstack([[u, u, unit(u+o)], N])
-        k = 2 if near and r > .03 else 1; X = smooth(P, k); O = smooth(N, k); O /= np.linalg.norm(O, axis=1, keepdims=True); tip = max(.0035, r*.14); root(m, X, r, tip, stock, row, O, np.asarray(col)*g.uniform(.86, 1.08), moss, int(g.integers(1 << 30)), flare, near=near)
+        k = 2 if near and r > .05 else 1; X = smooth(P, k); O = smooth(N, k); O /= np.linalg.norm(O, axis=1, keepdims=True); tip = max(.0035, r*.14); root(m, X, r, tip, stock, row, O, np.asarray(col)*g.uniform(.86, 1.08), moss, int(g.integers(1 << 30)), flare, near=near)
         for i in range(left and forks):
             j = int(np.clip(round((.16+.66*(i+g.uniform(.1, .9))/forks)*(len(Q)-1)), 1, len(Q)-2)); d = unit(Q[j+1]-Q[j-1]); a = (1 if (i+seed) % 2 else -1)*g.uniform(.45, 1.0); w = np.array([d[0]*math.cos(a)-d[1]*math.sin(a), d[0]*math.sin(a)+d[1]*math.cos(a)]); t = j/(len(Q)-1); rr = r*(1-.75*t)
             one(Q[j], w, long*(1-t)*g.uniform(.55, .95)+.15, rr*g.uniform(.55, .80), left-1, .55)

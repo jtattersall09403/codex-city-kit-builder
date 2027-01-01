@@ -15,6 +15,6 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Ropes and ties** | `craft.bind`, as sleeves | Nothing to change: with `coat=True` on the rope's stock each tie slants, rides up and ends in a knot |
 | **Hearths** | A ring of your own, no embers, no irons | `hearth.fire` or `ring`, then `crane`, `spit` or `trivet`, and `hearth.soot` for the hood and the wall. What they return is the row for `fire.py` |
 
-**What it costs.** A hut's roof of 41 square metres goes from about 1,400 to 9,700 triangles, a beam from 28 to about 80, a board from 10 to about 25, a made bed is about 2,000. Count the view afterwards (`python kits/core/lite/cost.py show-<lane>`), and turn far roofs to `fine=False` first.
+**What it costs.** A hut's roof of 41 square metres goes from about 1,400 to 9,700 triangles, a beam of three metres from 28 to 64, a board from 10 to about 22, a made bed is about 2,000. Ties cost what they did. Count the view afterwards (`python kits/core/lite/cost.py show-<lane>`), and turn far roofs to `fine=False` first.
 
 **Velothi and Ayleid (built in Codex)** take the same: timber and joinery, cloth and bedding, hearths, and for Velothi roots and hides.
