@@ -110,7 +110,7 @@ def tile(height, x0, y0, x1, y1, trails=(), seed=0, whole=None, cell=.115):
     P = np.stack([G[0], G[1], base+z], -1)
     under = deep > 0
     c = np.clip(1.0+5.5*(z-.03)-.55*press, .22, 1.3)*np.where(under, 1., np.clip(1-.55*np.exp(-np.maximum(-deep, 0)/.016), .3, 1))
-    c = c[..., None]*np.array([.60, .57, .53])          # wet earth is dark
+    c = c[..., None]*np.array([.46, .455, .43])          # wet earth is dark
     tall = (ROWS["mud"][1]-ROWS["mud"][0])*METRES
     fold = lambda y: 1-np.abs((y/tall) % 2-1)
     I, J = np.meshgrid(np.arange(len(X)-1), np.arange(len(Y)-1), indexing="ij")
@@ -142,8 +142,8 @@ def litter(height, x0, y0, x1, y1, seed=0, stones=46, sticks=26, roots=3):
     R = chance(("litter", seed))
     at = lambda: (lambda x, y: V(x, y, height(x, y)))(R.uniform(x0, x1), R.uniform(y0, y1))
     for i in range(stones):
-        p, r = at(), R.choice((.04, .05, .06, .08, .11, .17))*R.uniform(.8, 1.2)
-        weave.rock(m, p+Z*r*.25, (r, r*R.uniform(.7, 1.), r*.62), FIELD, "all", np.array(R.choice([(.30, .27, .22), (.22, .22, .15), (.26, .24, .21)]))*R.uniform(.7, 1.2), i+seed*99, cut=2, n=4 if r > .07 else 3)
+        p, r = at(), R.choice((.04, .05, .06, .08, .10))*R.uniform(.8, 1.2)
+        weave.rock(m, p+Z*r*.25, (r, r*R.uniform(.7, 1.), r*.62), FIELD, "all", np.array(R.choice([(.22, .20, .17), (.17, .175, .12), (.19, .18, .16)]))*R.uniform(.7, 1.2), i+seed*99, cut=2, n=4 if r > .07 else 3)
     for i in range(sticks):
         p, a, L = at()+Z*.05, R.uniform(0, 6.3), R.uniform(.12, .55)
         e = V(math.cos(a), math.sin(a), R.uniform(-.06, .06))*L/2

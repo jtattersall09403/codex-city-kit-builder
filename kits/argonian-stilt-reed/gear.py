@@ -106,7 +106,7 @@ def bunk(l=2.1, w=.95, tiers=1, who=COAST, seed=0, gap=1.25):
     return m
 
 
-def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
+def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook", stone=False):
     """A clay tray on a boarded floor with its fire, stones round the bed, a pot hook over it. hood: the height of a smoke hood of wattle and clay above it, up to the roof."""
     m = Mesh()
     R = chance(("hearth", seed))
@@ -119,18 +119,33 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
     G = np.array([[sq(a, k*hand(a, z))+Z*(z+(.008*math.sin(4*a+p_)+.005*math.sin(9*a) if z > .18 else 0)) for a in A] for k, z in prof])
     soot = np.array([.26, .36, .46, .54, .60, .58, .44, .30, .18, .10, .05])[:, None]*(1-.45*np.clip(np.sin(3*A+p_)+.5*np.sin(7*A+2*p_), 0, 1)[None]*np.array([.3, .5, .6, .7, .9, 1, 1, 1, .5, 0, 0])[:, None])
     run_ = np.r_[0, np.cumsum([math.dist(p, q) for p, q in zip([(k*(w+d)/4, z) for k, z in prof], [(k*(w+d)/4, z) for k, z in prof][1:])])]
-    m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+.02, run_[:, None]/4+.455), -1), np.clip((soot*(1+.16*np.sin(11*A+2*p_)*np.sin(5*A+p_))[None])[..., None]*np.array([.66, .66, .66]), 0, 1), True)
+    if stone:          # one rough stone hollowed out: knocked about its rim, pitted, grey under the soot
+        from sheets import field
+        nz, fz = field.noise(91+seed, 2, 12, 1.1, shape=(128, 128)), field.noise(92+seed, 2, 34, 1., shape=(128, 128))
+        pk = lambda f, a, i: float(f[int(a/(2*math.pi)*127.9) % 128, int(i*9) % 128])
+        mid_ = V(0, 0, .10)
+        knock = np.array([[(.030*pk(nz, a, i)+.012*pk(fz, a, i)) for a in A[:-1]] for i in range(len(prof))])*np.array([.5, 1, 1, 1, 1, .8, .7, .7, .5, .2, 0])[:, None]
+        knock = np.c_[knock, knock[:, :1]]
+        G = G+knock[..., None]*np.array([[unit((g-mid_)*(1, 1, .6)+V(1e-9, 0, 0)) for g in row_] for row_ in G])
+        t_ = np.clip((.50+9*knock)*np.array([.55, .8, .95, 1., 1.15, 1.3, 1.25, .95, .6, .35, .2])[:, None], .08, 1)
+        v_ = 1-np.abs((run_/FIELD.metres/.11+.15) % 2-1)
+        m.grid(FIELD.mat, G, np.stack(np.broadcast_arrays((A*(w+d)/4/FIELD.metres*1.6)[None], (.010+.106*v_)[:, None]), -1), np.clip(t_[..., None]*np.array([.60, .50, .41]), 0, 1), True)
+    else:
+        m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+.02, run_[:, None]/4+.455), -1), np.clip((soot*(1+.16*np.sin(11*A+2*p_)*np.sin(5*A+p_))[None])[..., None]*np.array([.66, .66, .66]), 0, 1), True)
     k_ = max(9, round((w+d)*4.6))
     for i in range(k_):          # field stones set round the bed, black where the fire licks them
         a = i*2*math.pi/k_+R.uniform(-.12, .12)
         r = (w+d)*.041*R.uniform(.80, 1.25)
+        if kind == "coals":          # river cobbles, round and brown
+            weave.rock(m, sq(a, .655)+Z*(.13+r*.50), (r*1.20, r*R.uniform(.95, 1.1), r*.98), FIELD, "all", np.array([.27, .205, .155])*R.uniform(.70, 1.2), i+seed*20, cut=0, n=6 if weave.NEAR[0] else 4, rough=.045)
+            continue
         weave.rock(m, sq(a, .655)+Z*(.13+r*.46), (r*1.16, r*R.uniform(.85, 1.1), r*.88), FIELD, "all", np.array([.30, .27, .245])*R.uniform(.55, 1.2) if R.random() < .6 else np.array([.34, .255, .19])*R.uniform(.7, 1.15), i+seed*20, cut=2, n=6 if k_ < 13 and weave.NEAR[0] else 4, rough=.07)
     weave.embers(m, w*.68, d*.68, .112, seed, 4 if kind == "cook" else 0)
-    if kind == "coals":          # coals one can count, black above and alight underneath, heaped to the middle
-        for i in range(50 if weave.NEAR[0] else 14):
-            a, q = R.uniform(0, 6.3), math.sqrt(R.random())
-            x, y = q*math.cos(a)*w*.245, q*math.sin(a)*d*.245
-            weave.coal(m, V(x, y, .135+.050*(1-q*q)+R.uniform(-.004, .010)), R.uniform(.020, .038), R.uniform(.05, .32), i+seed*50, ash=.10)
+    if kind == "coals":          # a few burnt lumps one can count on the live bed
+        for i in range(9 if weave.NEAR[0] else 4):
+            a, q = i*2.4+R.uniform(-.3, .3), math.sqrt((i+.4)/9)
+            L = R.uniform(.030, .052)
+            weave.rock(m, V(q*math.cos(a)*w*.21, q*math.sin(a)*d*.21, .135), (L*1.5, L*.85, L*.62), FIELD, "all", np.array([.040, .030, .026])*R.uniform(.7, 1.6), i+seed*50, cut=3, n=4, rough=.10)
     m.solid((0, 0, .10), (w, d, .20))
     m.fires = [dict(kind=kind, at=[0, 0, .15], width=.14 if kind == "coals" else min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
     if spit:

@@ -64,8 +64,8 @@ def _one(m, kind, p, R, s=1.):
             pelt.skullet(m, q, R.uniform(.040, .050)*s, -math.pi/2+R.uniform(-.7, .7), R.randrange(99), R.uniform(.86, 1.))
         else:
             weave.skull(m, q, R.uniform(.045, .062)*s, a, R.uniform(.88, 1.04), R.uniform(.6, 1.3))
-    elif kind == "feather":
-        light = R.random() < .35
+    elif kind in ("feather", "crow"):          # crow: black ones only
+        light = R.random() < .35 and kind == "feather"
         for k in range((6 if s < 1.3 else 4) if weave.NEAR[0] else 3):          # a bunch, spread by its tie
             b = a+k*2.4
             e = V(math.cos(b), math.sin(b), 0)
@@ -1217,7 +1217,14 @@ def gaffs(n=3, w=.7, l=2.0, seed=0):
         works.pole(m, a, b, .023, DARK if i % 3 == 1 else WOOD, sides=9, seed=i+seed, taper=.82, col=(.62, .95, .50, .56, .70)[i % 5]*np.array([1., .84, .66]))
         d = unit(b-a)
         craft.bind(m, b-d*.05, d, .019, 5, REED, .008, sides=6)
-        if i % 2 == 0:
+        if i in (1, 2, 3) and n > 3:          # a fish lance: a leaf of iron with a ridge down it, on a long neck
+            x_, LL = unit(np.cross(d, V(0, 1, 0))), .27
+            y_ = np.cross(d, x_)
+            for f in (-1, 1):
+                P = np.array([[b+d*(.01+LL*t)+x_*k*w_+y_*f*.010*(1-abs(k))*(w_ > .002) for k in (-1, -.5, 0, .5, 1)] for t, w_ in ((0, .011), (.16, .012), (.30, .030), (.42, .036), (.60, .028), (.80, .016), (1., .001))])
+                fl = bool(np.cross(P[2, 1]-P[2, 2], P[3, 2]-P[2, 2]) @ y_*f < 0)
+                m.grid(IRON.mat, P, np.array([[(t*.5+.1*i, float(IRON.v("strap", .1+.2*k))) for k in range(5)] for t in np.linspace(0, 1, 7)]), np.array([.62, .58, .54])*np.ones((7, 5, 3))*np.array([.8, 1, .9, 1, .8])[None, :, None], True, flip=fl)
+        elif i % 2 == 0:
             craft.rope(m, [b-d*.08, b+d*.10, b+d*.20+V(.04, -.02, 0), b+d*.18+V(.12, -.03, 0), b+d*.06+V(.14, -.03, 0), b+d*.10+V(.10, -.03, 0)], .017, IRON, "bar", sides=5, tail=False, col=.7)
         else:
             craft.member(m, b+d*.02-V(.09, 0, 0), b+d*.02+V(.09, 0, 0), .03, .03, WOOD, "beam1", arris=0)
@@ -1663,3 +1670,57 @@ def scatter(l=.60, d=.45, n=130, seed=0):
         else:
             craft.rope(m, [p+u*r*1.6*math.sin(b)+w*(b-1.5)*r*.8+Z*(.004+.004*math.sin(2*b)) for b in np.linspace(0, 3.4, 6)], .0026, pelt.PELT, "tan" if kind == 8 else "dark", sides=3, tail=False, col=(.9, .76, .6))
     return m
+
+
+def broken(m, at, r=.25, seed=0):
+    """A round shield that an axe went through, hung up in its two halves: stained boards in an iron rim, a cross of iron bands, a boss cut in two. Its middle is `at`, it faces -y."""
+    at = np.asarray(at, float)
+    R = chance(("broken", seed))
+    n = 24
+    Zs = np.sin(np.linspace(-math.pi/2, math.pi/2, n+1))*.998
+    jag = np.interp(Zs, np.linspace(-1, 1, 12), [R.uniform(-.09, .09) for _ in range(12)])+.05*np.sin(Zs*2)
+    gap = np.interp(Zs, [-1, -.5, 0, 1], [.05, .085, .035, .15])
+    face = lambda x, z, up=0.: at+V(x*r, -.045*(1-min(1., x*x+z*z))-up, z*r)
+    for s in (-1, 1):
+        tilt = lambda p, s=s: p+V(s*.006, 0, -.012*(s > 0))
+        inner = jag+s*gap/2
+        outer = s*np.sqrt(np.maximum(0, 1-Zs**2))
+        keep = np.abs(outer) > .0
+        T = np.linspace(0, 1, 9)
+        X = inner[:, None]*(1-T)[None]+np.where(s*outer > s*inner, outer, inner)[:, None]*T[None]
+        P = np.array([[tilt(face(x, z)) for x in row_] for row_, z in zip(X, Zs)])
+        plank = np.abs(((X+.03)*3.2) % 1-.5)*2          # boards on end, dark between
+        c = (.72+.16*np.sin(np.floor((X+.03)*3.2)*2.7))*(1-.75*np.exp(-((1-plank)/.10)**2))*(1-.35*T[None]**4)
+        c[:, 0] *= .55
+        uv = np.stack([Zs[:, None]*r/WOOD.metres*np.ones_like(X)+.3, np.asarray(WOOD.v("board0", np.clip(.5+X*.46, .03, .97)))], -1)
+        fl = bool(np.cross(P[n//2, 5]-P[n//2, 4], P[n//2+1, 4]-P[n//2, 4])[1] > 0)
+        m.grid(WOOD.mat, P, uv, np.clip(c[..., None]*np.array([.44, .27, .20]), 0, 1), True, flip=fl)
+        m.grid(WOOD.mat, P+V(0, .014, 0), uv, np.clip(c[..., None]*.20, 0, 1), True, flip=not fl)
+
+        def band(pts, wide, up, tone=.50):          # a strip of iron laid on it along points of the face
+            pts = np.asarray(pts, float)
+            d = np.gradient(pts, axis=0)
+            d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]
+            o = np.c_[-d[:, 1], d[:, 0]]*wide/2
+            B_ = np.array([[tilt(face(*(p+o_*k), u)) for k, u in ((-1, 0), (-.8, up), (.8, up), (1, 0))] for p, o_ in zip(pts, o)])
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]*r/IRON.metres
+            v = np.asarray(IRON.v("strap", np.array([.05, .2, .8, .95])))
+            f_ = bool(np.cross(B_[1, 1]-B_[1, 2], B_[2, 1]-B_[1, 1])[1] < 0)
+            worn = np.array([R.uniform(.75, 1.15) for _ in pts])
+            m.grid(IRON.mat, B_, np.stack(np.broadcast_arrays(run[:, None]+.1, v[None]), -1), np.clip(tone*worn[:, None, None]*np.ones((1, 4, 3)), 0, 1), True, flip=f_)
+        a0, a1 = math.atan2(Zs[1], inner[1]), math.atan2(Zs[-2], inner[-2])
+        arc = np.linspace(a0, a1, 18) if s > 0 else np.linspace(a1, a0+2*math.pi, 18)
+        band([(.955*math.cos(a), .955*math.sin(a)) for a in arc], .11, .010)
+        x0 = jag[n//2]+s*.05
+        band([(x, .0) for x in np.linspace(x0, s*.90, 5)], .12, .008, .44)
+        if s < 0:
+            band([(min(-.07, float(np.interp(z, Zs, inner))-.065), z) for z in np.linspace(.25, .90, 6)], .11, .008, .44)
+        else:
+            band([(max(.07, float(np.interp(z, Zs, inner))+.065), z) for z in np.linspace(-.90, -.25, 6)], .11, .008, .44)
+        q = np.linspace(0, 1, 6)
+        A = np.linspace(math.pi/2, 3*math.pi/2, 13) if s < 0 else np.linspace(-math.pi/2, math.pi/2, 13)
+        D = np.array([[tilt(face(jag[n//2]*.5+s*.018+.27*k*math.cos(a), .27*k*math.sin(a), .004+.050*math.sqrt(max(0, 1-(k/.80)**2)) if k < .80 else .006*(k < .95))) for a in A] for k in q])
+        v = np.asarray(IRON.v("plate", .2+.25*q))
+        f_ = bool(np.cross(D[3, 6]-D[3, 7], D[4, 6]-D[3, 6])[1] < 0)
+        m.grid(IRON.mat, D, np.stack(np.broadcast_arrays((A*.05)[None]+.2, v[:, None]), -1), np.clip(np.array([.60, .60, .58, .52, .36, .50])[:, None, None]*np.ones((1, 13, 3)), 0, 1), True, flip=f_)
+

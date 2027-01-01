@@ -93,17 +93,16 @@ def spike(s, g):
             s.put(f"Y_Mire{i}{j}", lambda q=q: mire.tile(low, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden between the jaw and the skull {i} {j}")
     q = chance("tufts")
     spots = []
-    while len(spots) < 196:          # it keeps to where nobody walks
+    while len(spots) < 270:          # it keeps to where nobody walks
         x, y = q.uniform(12.5, 21.8), q.uniform(-20.6, -9.5)
         if min(math.hypot(x-(a[0]+(b[0]-a[0])*t), y-(a[1]+(b[1]-a[1])*t)) for w in ways for a, b in zip(w, w[1:]) for t in np.linspace(0, 1, 9)) > .42:
-            spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.18, .44)) for _ in range(q.choice((1, 2, 3)))]
-    for i in range(7):
-        s.put(f"Y_MireGrass{i}", lambda i=i: mire.tufts(g, spots[i::7], i), (0, 0, 0), 0, f"grass in the mud {i}")
+            spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.12, .25)*(1.7 if x > 19.6 else 1.)) for _ in range(q.choice((1, 2, 3)))]
+    for i in range(9):
+        s.put(f"Y_MireGrass{i}", lambda i=i: mire.tufts(g, spots[i::9], i, 38, (.21, .40, .15)), (0, 0, 0), 0, f"grass in the mud {i}")
     def boulder():
         m = Mesh()
         with weave.seen(True):
-            weave.rock(m, (0, 0, .10), (.52, .40, .36), mire.FIELD, "all", np.array([.34, .35, .29]), 7, cut=0, n=12, rough=.13)
-            weave.rock(m, (.50, .22, .02), (.20, .16, .15), mire.FIELD, "all", np.array([.26, .29, .18]), 9, cut=1, n=8, rough=.12)
+            weave.rock(m, (0, 0, .10), (.43, .34, .27), mire.FIELD, "all", np.array([.42, .44, .37]), 7, cut=2, n=12, rough=.06)
         m.hull([V(x, y, z) for x in (-.4, .4) for y in (-.3, .3) for z in (-.2, .4)])
         return m
     s.put("Y_Boulder", boulder, (16.5, -12.25, g(16.5, -12.25)+.06), .4, "a stone with moss on it, by the way from the jaw")

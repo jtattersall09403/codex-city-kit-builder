@@ -427,7 +427,7 @@ def roof(m, h, z, inside=False, seed=0):
         for i in range(n):
             a, b = p[i], p[(i+1) % n]
             S = lambda u, t, a=a, b=b: V(*(c+((a-c)*(1-u)+(b-c)*u)*(k+(hole/r-k)*t)), z-.20*(not inside)+(top-z+.20*(not inside))*t-.10*math.sin(math.pi*t)-.08*math.sin(math.pi*u)*(1-t))
-            beasts.hide(m, S, BEAST, h.stuff if h.stuff in SKINS else "scraped", out=lambda u, t, a=a, b=b: V(*((a+b)/2-c), 1.2), seed=seed+i, back=.6, col=who.wash, **(dict(sewn=_sewn(m, seed+i), fine=2, wide=.3) if inside else dict(wide=.6)))
+            beasts.hide(m, S, BEAST, h.stuff if h.stuff in SKINS else "scraped", out=lambda u, t, a=a, b=b: V(*((a+b)/2-c), 1.2), seed=seed+i, back=.6, col=np.asarray(h.wash)*(.86, .84, .80) if inside and h.wash else who.wash, **(dict(sewn=_sewn(m, seed+i), fine=2, wide=.3) if inside else dict(wide=.6)))
             q = V(*(c+(a-c)*1.02), z-.12)
             e = V(*c, top)+(V(*c, top)-q)*(R.uniform(.12, .30) if not inside else .02)
             works.pole(m, q-Z*(.03 if not inside else .10), e-Z*(.02 if not inside else .16), .045, who.wood, seed=i, sides=6)
@@ -666,7 +666,7 @@ def posts(m, h, z0, z1, inside, seed=0):
             if not s:
                 for t in (z0+.28, z1-.30):
                     craft.bind(m, q+Z*t, Z, .095, 4, REED, .015, sides=7)
-                if h.who.trim == "spike" and h.who.dark:          # rings of white paint, in threes
+                if h.who.trim == "spike" and h.who.dark and not (inside and h.wash):          # rings of white paint, in threes
                     for t, r_ in ((z0+.60, .034), (z0+.67, .018), (z0+.72, .010), (z1-.62, .034), (z1-.69, .018), (z1-.74, .010)):
                         craft.turned(m, q+Z*(t-r_), Z, [(0, .101), (2*r_, .101)], BEAST, "bone", sides=8, col=1.25, cap=False)
         d = o*.02

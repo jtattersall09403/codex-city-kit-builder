@@ -200,12 +200,12 @@ def PostHouse(r):
 def _hut(r, h, high):
     d = D(r, h)
     R = 2.50
-    for i, (a, k, z) in enumerate(((20, "teeth", 2.42), (160, "teeth", 2.42), (55, ["joint", "skull", "feather", "skull", "joint"], 2.50), (125, ["skull", "joint", "feather", "joint", "skull"], 2.50))):
+    for i, (a, k, z) in enumerate(((20, "teeth", 2.42), (160, "teeth", 2.42), (55, ["joint", "skull", "crow", "skull", "joint"], 2.50), (125, ["skull", "joint", "crow", "joint", "skull"], 2.50))):
         (x, y), t = d.ring(a, 1.55)
         d.over(f"Line{i}", lambda k=k, i=i: hang.line(1.1, k, 16 if k == "teeth" else 7, i, False, .16, None, 1.25), x, y, z, t, 1.1, "teeth and joints on a cord")
     for i, (a, k) in enumerate(((75, "feather"), (105, "feather"), (270, "feather"))):
         (x, y), t = d.ring(a, 1.0)
-        d.over(f"Feather{i}", lambda i=i: hang.line(.34, "feather", 3, i+3, True), x, y, 2.75, t, .3, "hackwing feathers, one bunch for each storm")
+        d.over(f"Feather{i}", lambda i=i: hang.line(.34, "crow", 3, i+3, True), x, y, 2.75, t, .3, "hackwing feathers, one bunch for each storm")
     return d, R
 
 
@@ -220,7 +220,7 @@ def _paint(h):
         n = len(P)
         e = np.sin(np.linspace(.25, 2.89, n))**.30
         W_ = w*e*np.array([q_.uniform(.80, 1.12) for _ in range(n)])
-        t = np.array([[[q_.uniform(.58, 1.)]*3 for _ in (0, 1)] for _ in range(n)])*np.array([.78, .72, .60])
+        t = np.array([[[q_.uniform(.58, 1.)]*3 for _ in (0, 1)] for _ in range(n)])*np.array([.66, .61, .51])
         weave.ink(m, P, W_, hang.STONE, "all", t, off)
     for i in range(len(p)):
         q, w = V(*p[i], 0), V(*c, 0)
@@ -265,7 +265,7 @@ def HutLow(r):
     d, R = _hut(r, spike.LOW, False)
     at, t = d.onwall(170, 1.75, 0.7, 0.06, 0.01)
     d("Tools", lambda: hang.tools(.8, 1, ("awl", "mallet", "awl", "saw", "awl")), at, t, "what she cuts and stitches with")
-    d.pegged("Bags", lambda: hang.line(.9, ["gourd", "joint", "herb", "skull"], 6, 12), 8, 1.75, .9, .15, "herbs and gourds over the bed")
+    d.pegged("Bags", lambda: hang.line(.9, ["gourd", "joint", "pouch", "skull"], 6, 12), 8, 1.75, .9, .15, "gourds and bones over the bed")
     d.lay("rubber", (-.55, 1.95, 0), 0., .9, .4, "for sale", ["argonian-stilt-reed:raw-rubber"], "sheets of raw rubber", amount="full")
     d("Sap", lambda: gear.bowl(.235, .15, seed=1), (.68, -.42, 0), .5, "sap she is thickening by the fire, and its stick")
     for i, (a, c) in enumerate(((104, AMBER*.80), (115, hang.TAR*1.4), (126, AMBER*.45), (137, AMBER*.65))):
@@ -295,7 +295,6 @@ def HutLow(r):
 
 def HutHigh(r):
     d, R = _hut(r, spike.HIGH, True)
-    d("Bags3", lambda: hang.line(1.0, ["pouch", "gourd", "herb", "joint"], 7, 23), (0, 2.28, 2.05), N, "what the watch has dried")
     d.pegged("Bags4", lambda: hang.line(.8, ["roll", "pouch", "roll"], 3, 24, s=1.15), 42, 1.92, .8, .17, "bedding slung out of the way")
     d("Gaffs", lambda: hang.gaffs(5, 1.15, 1.9, 4), (0, R-.10, 0), N, "eel rakes and hooked poles, tied in the rail")
     d("SnailBowl", lambda: gear.bowl(.15, .11, None, 6), (-.66, 1.22, 0), 0, "a bowl")
@@ -305,13 +304,13 @@ def HutHigh(r):
     d.lay("spears", (0., 1.98, 0), 0., 1.25, .42, "tools", ["King of the Murkmire.esp:1C1C5F", "King of the Murkmire.esp:1AD5D1"], "a guard's bone spear, and a pot")
     for i, (a, z, row) in enumerate(((62, 1.72, "scraped"), (63, .98, "scale"), (118, 1.66, "croc"))):
         at, t = d.onwall(a, z, .5, .5, -.022)
-        d(f"Shield{i}", lambda row=row, i=i: hang.shield(.33-.03*i, row, True, i, col=((.80, .52, .34), (1.4, 1.25, 1.1), (.8, .75, .6))[i]), at, t, "a face painted on hide, its hoop sewn to the wall")
+        d(f"Shield{i}", lambda row=row, i=i: hang.shield(.33-.03*i, row, True, i, col=((.62, .50, .42), (.66, .56, .48), (.58, .50, .44))[i]), at, t, "a face painted on hide, its hoop sewn to the wall")
     for i, (a, L) in enumerate(((3, .34), (177, .30))):          # a torn hide let down over the watch windows
         at, t = d.onwall(a, 1.72, .5, .04, .035)
         d(f"Flap{i}", lambda i=i, L=L: hang.sheet(np.array([.52, .44, .36]), L, .70, i+20), at, t, "a torn hide let down over the window")
     d("Game", lambda: hang.game(2), (-.88, -.18, 0), P2+.06, "a game of bone men, left in the middle")
     for i, a in enumerate((8, 172)):
-        d.pegged(f"Bags{i}", lambda i=i: hang.line(1.0, ["pouch", "herb", "pouch", "skull", "pouch"], 5, i+7, s=1.2), a, 1.78, 1.0, .17, "each guard's own things over his bed")
+        d.pegged(f"Bags{i}", lambda i=i: hang.line(1.0, ["pouch", "teeth", "pouch", "skull", "pouch"], 5, i+7, s=1.2), a, 1.78, 1.0, .17, "each guard's own things over his bed")
     d("BlankA", lambda: hang.blanket(1.7, .74, "sack", .44, .16, (.30, .27, .25), 4, plain=True), (1.75, .42, .435), E, "a blanket")
     d("ThrownA", lambda: hang.thrown(.62, .92, .13, "sack", (.20, .19, .185), 4), (1.72, .78, .47), .2, "a cloth thrown over it")
     d("BlankB", lambda: hang.thrown(.74, .80, .10, "sack", (.20, .185, .18), 9), (-1.74, .80, .445), -.3, "a cloth thrown over his bed")
@@ -377,9 +376,7 @@ def SkullRoom(r):
     d("Blanket", lambda: bone.cloak(1.25, .90, .30, seed=3), (-1.02, 1.62, .485), 0, "a Legion cloak for a blanket")
     d("MatA", lambda: bone.rushmat(1.6, .85, 7), (-.95, .72, 0), .05, "a mat by the bed")
     d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")
-    d("TrophyMask", lambda: base.many([lambda m: [m.add(hang.mask(.19, .29, "plain", "black", 5), tint=np.array([.42, .80, .56])), m.add(hang.cords(.62, 0), (0, -.02, .14))]]), (.90, -.34, 1.22), E, "a face of green stone, taken from somebody's wall")
-    d("TrophyShield", lambda: base.many([lambda m: [m.add(hang.shield(.21, "scraped", True, 4, col=(.44, .36, .30))), m.add(hang.cords(.60, 0), (0, -.03, .20))]]), (.90, .05, 1.30), E, "a beaten people's shield")
-    d("TrophyCords", lambda: hang.line(1.35, ["teeth", "skull", "joint", "teeth", "feather", "joint", "skull"], 9, 5, False, .05, None, 1.1), (1.05, 0, 1.92), E, "what was too small for the bar")
+    d("TrophyMask", lambda: base.many([lambda m: [m.add(hang.mask(.20, .29, "plain", "black", 5), tint=np.array([.26, .58, .36])), m.add(hang.cords(.26, 0), (0, -.02, .14))]]), (.90, -.50, 1.14), E, "a face of green stone, taken from somebody's wall")
     d("MatC", lambda: bone.rushmat(1.35, .84, 10), (-.62, -.72, 0), .10, "a mat under the table and the seat")
 
 

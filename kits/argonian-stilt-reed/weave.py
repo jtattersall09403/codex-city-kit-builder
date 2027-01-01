@@ -107,7 +107,10 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
     lump = lambda s, a: 1+.035*math.sin(3*a+p)+.03*math.sin(9*s+2*a+p)-.13*sum(math.exp(-((s-q)/.045)**2) for q in ((-.27, .27) if ties else ()))
     ring = lambda s, a, q: at+f*(s*w+.012*math.sin(4*a+p)*(abs(s) > .45))+(x*math.cos(a+a0)+y*math.sin(a+a0)*.92)*q
     G = np.array([[ring(s, a, (r-t*(1-a/(2*math.pi)))*lump(s, a)) for a in A] for s in S])
-    cloth(m, G.transpose(1, 0, 2), tint, row, fine, 0., hem=False, under=None, out=G[len(S)//2, k//2]-at, stock=stock)
+    if stock is REED:
+        cloth(m, G.transpose(1, 0, 2), tint, row, fine, 0., hem=False, under=None, out=G[len(S)//2, k//2]-at, stock=stock)
+    else:          # a skin that closes on itself faces away from its own middle at every point
+        tube(m, G, stock, row, lambda p: p-at-f*((p-at) @ f), tint*np.ones(3))
     B = np.linspace(-2*math.pi*(turns-1), 2*math.pi, int(fine_*turns)+1)
     rad = lambda a: max(.006, r-t*(1-a/(2*math.pi)))
     v = float(stock.v(row, .5))

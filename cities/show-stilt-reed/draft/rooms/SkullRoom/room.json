@@ -352,12 +352,12 @@
   "lo": [
    -3.6,
    -2.61,
-   -0.4
+   -0.11
   ],
   "hi": [
-   2.066,
+   2.067,
    2.626,
-   3.708
+   3.641
   ]
  },
  "refs": [
@@ -468,7 +468,7 @@
   },
   {
    "id": "stilt-reed/55453d9fa8268c29",
-   "mesh": "ARGSrdCoalsHut",
+   "mesh": "ARGSrdCoalsStone",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -548,8 +548,8 @@
    "slot": null,
    "position": [
     0.9,
-    -0.34,
-    1.22
+    -0.5,
+    1.14
    ],
    "yaw": -1.570796,
    "scale": 1.0,
@@ -557,37 +557,7 @@
    "what": "SkullRoom: a face of green stone, taken from somebody's wall 4"
   },
   {
-   "id": "stilt-reed/d97dfd01d3a4ed00",
-   "mesh": "ARGSrdDSkullRoomTrophyShield",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.9,
-    0.05,
-    1.3
-   ],
-   "yaw": -1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: a beaten people's shield 5"
-  },
-  {
-   "id": "stilt-reed/42973414f2c975fd",
-   "mesh": "ARGSrdDSkullRoomTrophyCords",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    1.05,
-    0.0,
-    1.92
-   ],
-   "yaw": -1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: what was too small for the bar 6"
-  },
-  {
-   "id": "stilt-reed/7c15dfb6bb50817d",
+   "id": "stilt-reed/32120e31e6bcc4f7",
    "mesh": "ARGSrdDSkullRoomMatC",
    "type": "STAT",
    "slot": null,
@@ -599,7 +569,7 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: a mat under the table and the seat 7"
+   "what": "SkullRoom: a mat under the table and the seat 5"
   }
  ]
 }

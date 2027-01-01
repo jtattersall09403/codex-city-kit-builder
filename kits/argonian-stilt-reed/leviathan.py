@@ -133,7 +133,7 @@ def paint(n=2048):
     rim = np.max([bell(np.hypot((s-q)*LONG, (u-1.075)*1.9)/(.095+.085*L)-1.35, .22) for q, L in TEETH], axis=0)
     z += .012*rim-.03*socket
     dark += .55*gum*(1-.45*rt)*(.8+.35*broad)+.8*socket
-    c = mix(c, c*np.array([.66, .42, .24], 'f4'), np.clip(.95*gum+.75*rim+.35*np.interp(u, [.62, .95], [0, 1])*ease(broad, -.2, 1.3), 0, 1))
+    c = mix(c, c*np.array([.56, .42, .30], 'f4'), np.clip(.95*gum+.75*rim+.35*np.interp(u, [.62, .95], [0, 1])*ease(broad, -.2, 1.3), 0, 1))
     runs = N(3, 10, 260, .9, .12)          # rain has run down it
     run = ease(runs, .4, 1.8)*np.interp(u, [.1, .4, .9], [.3, 1, .6])
     c = mix(c, c*np.array([.58, .52, .42], 'f4'), .34*run)
