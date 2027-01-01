@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-All 17 inherited passes stand. ReedHouse has passed. Lake-table has a new bark finish and served windows in the build.
+All 19 rooms and five inherited exteriors have passed. The new lake-table exterior remains at 83 to 95, awaiting the new draw. Check the guard in CraneHouse before handover.
 
-In hand, ReedHouse scored 96 and 96.1. Its new loft wall is in studies/close. The next complete export will include the new stair, crane guard and root material. Next finish the full build, send the passing exports and check the exterior and guard.
+In hand, The register and studies agree on 24 of 25. The two lofts, guard and new bark sheet are built. Both passing exports use this geometry. Next send the ReedHouse and PearlHouse snapshots, verify the remaining guard and exterior.
 
 ## For the lead
 
@@ -39,6 +39,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
 | Hull house | HullHouse | 96 / 96.25 | line moved off the meal, both zooms passed |
 | Lake taproom | AleHouse | 96 / 96.2 | both angles and zooms passed |
+| Pearl buyer | PearlHouse | 96 / 96.4 | loft and rail passed |
 | Herbalist | ReedHouse | 96 / 96.1 | loft and rail passed |
 | Sail loft | SailHouse | 96 / 96.1 | guard and chart clearance passed |
 | Salt shop | SaltHouse | 96 / 96 | stair and desk checked |
