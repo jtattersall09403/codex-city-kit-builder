@@ -120,6 +120,7 @@ def hall():
     # the way under the water, and the chamber it comes up in
     X, Y = CH; S = round(5*U, 4); x1 = X+5*U; P.put(halls.passage, (-e, y0, DEEP), math.pi/2, L=round(-e-x1, 4), w=1.5, h=2.0)
     pw = round(U, 4); P.put(outside.flight, (x1-POOL, Y+.5*U, DEEP), math.pi/2, w=pw, h=round(low, 4), cheeks=0, rise=.24, going=.235, seed=4)
+    P.put(outside.paving, (x1-1.2, Y, DEEP), 0., w=1.2, d=pw, seed=4)      # the pool's bed before the door
     P.wall((x1, Y+U), (x1, Y), DEEP, low, band=None, plinth=False, doors=((round(.5*U, 3), 1.3, 1.95),), seed=9); 
     P.wall((x1, Y), (x1-POOL, Y), DEEP, low, band=None, plinth=False, seed=11); P.wall((x1-POOL, Y+U), (x1, Y+U), DEEP, low, band=None, plinth=False, seed=12)
     P.put(outside.paving, (X, Y, FL), 0., w=round(5*U-POOL, 4), d=pw, seed=2); P.put(outside.paving, (X, Y+U, FL), 0., w=S, d=round(4*U, 4), seed=6); P.put(outside.kerb, (x1-POOL, Y+U, FL), 0., L=round(POOL, 4), h=.22, w=.30, seed=5)
