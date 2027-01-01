@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall fourth build passes ownlook at 95–97 across seven views and layout at zero findings. Next compare door and west views with closeup.py.
+**In hand** — WaterHall initial study reading 94 with 94.92 mean. Two more independent comparisons next. Keep the middle whole score.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -42,14 +42,14 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 ## Fresh readings
 
 - **QuarryCave** reviewed at 89 / 91.2. The shelves are occupied. Group goods higher on the lower shelves, separate hanging stores from the ceiling, deepen niche returns and close the seams at wall foot and roof.
-- **WaterHall** Close roof slits, carry roots over the coping, seat serpent tails and wear the submerged passage.
+- **WaterHall** Roof sealed, roots carried over the coping, serpent tails seated and submerged passage faced. All seven views cleared ownlook after four rounds.
 - **middle-street** Dress the mat, break up paving joints and mend the bare garden edge.
 - **Passed rows that the same shared parts touch**, looked at by the builder only in part: the lamp rooms (a hoist rope that reaches its load, a chain that meets its slab; looked at, no fault seen), the stair street (the flags, the oven and the moss lie in its views; its picture 1 was drawn and not studied), and any room with a `drying_line`, whose gourds, pods and feathers are fuller.
 
 ## What is left, worst first
 
-1. **WaterHall.** Draw and read it first: most of the last reading's faults are cured in the unread build. Then: the altar's pale lump (a goods row), the kerb bars round the star table that leave a notch at the corners, roof courses of the star chamber that stop short at its corner, the empty wide niche by the star table.
-2. **QuarryCave.** Read it. Then fuller shelves: folded cloth, bowls one in another.
+1. **WaterHall.** Compare the revised hall against the study. Check the median whole score and the mean of the counted squares.
+2. **QuarryCave.** Start with the fresh readings above.
 3. **IdolHall.** Not touched today. Build it another way: bake slabs with their relief in the stone (`sculpts.py`) for `stele` and the seat backs, give the idol a neck and a chest (there is a dark box between jaw and bowl, and a plank between its knees), edge the hole in the roof with rubble, bring the roof courses to the end wall, lay straw under the sledge.
 4. **drowned-temple.** Other bands on each tier in place of one fret, roots that lie matted and grip, a line of algae at the water, worn balustrades, slits in the gate pillars (view 6), a pallet and a log chest that clash in the camp.
 5. **middle-street.** In the new view a stone table stands close on the right and a lamp on the left: move them or the eye. Then fish and roots on the mats, gourds along a bed's rim as `goods`.
@@ -111,3 +111,5 @@ python tools/handover.py check show-xanmeer
 ## For the lead
 
 Merge is reserved for the lead. The seven passed rows in the table agree with the five outstanding rows in the restart order. The previous headline counted one extra pass.
+
+WaterHall review can warn of an invalid divide in `mesh.planar`. Running with `-Werror::RuntimeWarning` traces this to a degenerate side of a measurement block from `Inside.furnish` in kits/core/lite/inside.py. The preview drops zero-area triangles. The kit geometry checked finite. A shared fix could skip collapsed edges before computing UVs. Left the shared renderer unchanged because these preview blocks are outside the export.
