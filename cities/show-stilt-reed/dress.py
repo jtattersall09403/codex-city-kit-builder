@@ -530,7 +530,7 @@ def StiltHall(r):
 def RoseHouse(r):
     h = steps.ROSE
     d = D(r, h)
-    d("Bust", lambda: carved.bust(base.Mesh(), tall=.80, col=(.80, .74, .62)), (-1.80, -.28, 1.052), W*.62, "a small god of the old town, mortared in")
+    d("Bust", lambda: carved.bust(base.Mesh(), tall=.80, col=(.96, .92, .84)), (-1.80, -.28, 1.052), W*.62, "a small god of the old town, mortared in")
     d.shelf("ShelfW2", 1.05, 22, COAST, (-1.98, -1.86, 1.66), W, "vases with the weed still on", ["ewer", "beaker#3", "bottle#3", "ewer"], "for sale")
     d("Rack", lambda: trove.case(1.30, .42, 1.84, 5, 6), (-.60, 2.60, 0), N, "a dealer's bookcase: what the water gave back, for sale")
     JUG, FLASK, JAR, SLIM, SQUAT = "bottle", "potent shein", "King of the Murkmire.esp:9849BD", "mead", "sujamma poisoned"          # five shapes; none taller than a shelf is high
@@ -546,6 +546,44 @@ def RoseHouse(r):
 
     for q in r.site.made["InRose"].parts["SrRose"]:          # a dry room keeps its rose: the street's has bleached
         q[2][...] = np.asarray(q[2])*(1., .83, .73)
+    for q in r.site.made["InRose"].parts["SrWood"]:          # the bed's floor from below: limed once, so that each board and joint of it reads
+        P = np.asarray(q[0]).reshape(-1, 3, 3)
+        up = (np.abs(P[..., 2]-2.55) < .03).all(1)
+        if up.any():
+            C = np.broadcast_to(np.asarray(q[2], float), P.shape).copy() if np.ndim(q[2]) else np.full(P.shape, float(q[2]))
+            C[up] *= np.array([2.5, 2.4, 2.2])
+            q[2][...] = np.clip(C, 0, 1.2).reshape(np.shape(q[2]))
+
+    def trod(P):          # each tread pale where it is trodden, its nose rubbed to a bright edge; what stands up is dark
+        n = max(3, round(2.6/.24))
+        k = np.round(P[:, 2]/(2.6/n))
+        top = np.abs(P[:, 2]-k*2.6/n-.009) < .022
+        nose = np.abs(P[:, 0]-(2.06*(k-.5)/n+.04)+.10) < .035
+        t = (.66+.55*np.exp(-(P[:, 1]/.24)**2)+.05*np.sin(P[:, 1]*23+k*2))*(1+.22*nose)
+        return np.where(top, t, .40)[:, None]*np.array([1., .95, .86])
+    mason.stain(r.site.made["StairRose"], "SrWood", trod, step=.27)
+
+    def head():          # the stair's newel, squared and turned, and the turned drops under the hatch; the joist's end dressed round
+        from lite import joinery
+        m = Mesh()
+        W_ = WOOD
+        for y, z0, z1 in ((-.19, 0, 1.06), (1.985, 2.34, 3.55)):
+            x = .865
+            joinery.beam(m, V(x, y, z0), V(x, y, z1), .078, .078, W_, "beam0", up=(1, 0, 0), col=1.05, seed=int(z1*7), hewn=.7)
+            for z in (z0+.16, z1-.14):
+                craft.turned(m, V(x, y, z), Z, [(0, .050), (.008, .058), (.022, .058), (.030, .050)], W_, "beam1", 12, .95)
+            joinery.finial(m, V(x, y, z1), Z, W_, "bud", .052, .17, col=1.1)
+            finery.rifts(m, V(x, y, z0+.2), V(x, y, z1-.2), (0, -1, 0), .07, 3, 4, W_, off=.041)
+            if z0:
+                joinery.finial(m, V(x, y, z0), -Z, W_, "bud", .050, .16, col=1.1)
+            else:
+                m.solid((x, y, .55), (.09, .09, 1.1))
+        craft.turned(m, V(1.70, -.10, 2.47), (0, 1, 0), [(0, .084), (.022, .084), (.045, .070), (.058, .044), (.062, .002)], W_, "end", 16, .9)
+        finery.web(m, (.84, -.70, 2.545), (-1, 0, 0), (0, 0, -1), .34, 3, 1.5)
+        finery.web(m, (-2.02, 2.50, 2.54), (1, 0, 0), (0, 0, -1), .50, 4, 1.5)
+        finery.web(m, (-.58, -.70, 2.54), (-1, 0, 0), (0, 0, -1), .30, 5, 1.4)
+        return m
+    d("Head", head, (0, 0, 0), 0, "the stair's newel and what the spiders have")
     KEY = ((0, 1, .17, .28, 0), (.0, .13, .17, .83, 0), (0, .83, .72, .83, 0), (.70, .83, .38, .83, 0), (.30, .83, .38, .49, 0), (.30, .43, .38, .60, 0))          # the running key: one line that never lifts from the wall
 
     def frets():          # painted in her plaster, not on it: the wall that is there says where the cracks run
@@ -554,10 +592,15 @@ def RoseHouse(r):
         for i in range(4):
             for a, b in free(h, i, 0, 1.18, 1.48, .16):
                 off = V(*(unit(np.array([-(b-a)[1], (b-a)[0]]))*.075), 0)
-                hang.frieze(m, V(*a, 0)+off, V(*b, 0)+off, 1.20, .27, cols=((.17, .42, .27), (.72, .30, .20)), ground=(1., .86, .40), mat="SrRose", wall=(P, U), piece=.15, key=KEY, gaps=.05)
+                hang.frieze(m, V(*a, 0)+off, V(*b, 0)+off, 1.20, .27, cols=((.17, .42, .27), (.72, .30, .20)), ground=(1., .86, .40), mat="SrRose", wall=(P, U), piece=.15, key=KEY, gaps=.10)
             for a, b in free(h, i, 1, 1.95, 2.2, .16):
                 off = V(*(unit(np.array([-(b-a)[1], (b-a)[0]]))*.075), 0)
                 hang.frieze(m, V(*a, 0)+off, V(*b, 0)+off, 2.6+1.98, .20, cols=((.72, .40, .36), (1., .94, .60)), mat="SrRose", wall=(P, U), piece=.4)
+        for L in m.parts.values():          # two hundred years of sleeves: the paint is thin in clouds, and more so low down
+            for q in L:
+                P_ = np.asarray(q[0], float).reshape(-1, 3)
+                k = np.clip(.80+.26*np.sin(P_[:, 0]*5.3+P_[:, 1]*4.1+2*np.sin(P_[:, 2]*9))+.16*np.sin(P_[:, 0]*17-P_[:, 1]*13+P_[:, 2]*31), .42, 1.15)[:, None]
+                q[2][...] = np.clip(np.asarray(q[2], float).reshape(-1, 3)*k+(1-k).clip(0, .5)*np.array([.20, .13, .09]), 0, 1).reshape(np.shape(q[2]))
         return m
     d("Frets", frets, (0, 0, 0), 0, "a painted band of stepped frets")
     d("Hooks", lambda: finery.corded(1.5, ["gourd", "skull", "joint"], 6, 3), (-.75, 1.45, 2.36), 0, "what is not for sale yet")
@@ -565,7 +608,7 @@ def RoseHouse(r):
     d("StringsB", lambda: finery.strings(1.1, 4, 3), (-.22, -.80, 2.285), 0, "shells on their strings, from the beam over the shop")
     d("Niche", lambda: mason.aedicule(.60, 1.12, 1.05, .27, 0, .12), (-1.98, -.28, 0), W, "a niche off a villa's wall")
     d("Torso", lambda: carved.figure(base.Mesh(), tall=.80, col=(.86, .82, .70)), (1.46, -.52, 0), -.05, "a small god that lost its head")
-    d("CarpetE", lambda: finery.leant(1.45, .095), (1.72, -1.06, 0), E, "a carpet, rolled, by the post")
+    d("CarpetE", lambda: finery.leant(1.06, .105), (1.72, -1.06, 0), E, "a carpet, rolled, by the post")
 
     def frames():
         m = Mesh()
@@ -592,8 +635,11 @@ def RoseHouse(r):
             craft.member(m, (x*1.875, 0, .05), (x*1.875, 0, .0501+.06), .19, .19, WOOD, "beam1", arris=.012, col=.75)
             fittings.brace(m, (x*1.80, 0, 1.72), (x*1.30, 0, 2.30), (0, 1, 0), .11, curve=.10, col=.82, forged=True)
             craft.rope(m, [V(x*1.875+.088*a_, .088*b_, 1.50+.028*(k+j/4)) for k in range(4) for j, (a_, b_) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1)))], .014, REED, sides=6, col=(.80, .68, .48))          # a lashing where the lamp's line is tied off
-            finery.web(m, (x*1.79, .03, 2.30), (-x, 0, 0), (0, 0, -1), .36, x)
+            finery.web(m, (x*1.79, -.085, 2.29), (-x, 0, 0), (0, 0, -1), .46, x, 1.5)
+            for o_, k in (((0, -1, 0), 5), ((-x, 0, 0), 4)):
+                finery.rifts(m, V(x*1.875, 0, .15), V(x*1.875, 0, 2.3), o_, .14, k, x+k, WOOD, (.35, 1.1), (.004, .009), .0765)
         craft.member(m, (-1.95, 0, 2.38), (1.95, 0, 2.38), .15, .17, WOOD, "beam0", arris=.018, col=.80, seed=9)
+        finery.rifts(m, V(-1.8, 0, 2.38), V(1.8, 0, 2.38), (0, -1, 0), .15, 7, 3, WOOD, (.5, 1.4), (.004, .009), .0765)
         for x in (-.9, -.2, .55):          # forged hooks along it
             finery.hook(m, (x, .045, 2.292), .12, .007, 1.3)
         for x in (-1, 1):
@@ -652,20 +698,31 @@ def Vault(r):
                 y, w = -3.8+1.22*k+R.uniform(-.35, .35), R.uniform(.16, .30)
                 finery.patch(m, (s*2.1, y, w*.30), (-s, 0, 0), (w, w*.62), "damp", col=np.array([.62, .66, .58])*R.uniform(.45, .75), off=.006)
         finery.patch(m, (-1.35, -2.9, 0), Z, .9, "straw", up=(0, 1, 0), turn=1., off=.008, col=.55)
+        for s in (-1, 1):          # sand, straw and shell crumbs swept to the walls and under the bench
+            for k in range(9):
+                y = -4.0+.52*k+R.uniform(-.1, .1)
+                finery.patch(m, (s*(1.98-R.uniform(0, .14)), y, 0), Z, (R.uniform(.45, .75), R.uniform(.16, .30)), "grit", up=(0, 1, 0), turn=P2+R.uniform(-.2, .2), off=.010+k*.0003, col=np.array([1., .88, .70])*R.uniform(.7, 1.1))
+        for x, y in ((1.55, -2.9), (1.25, -1.7), (-1.3, -1.9), (1.0, -2.6)):
+            finery.patch(m, (x, y, 0), Z, R.uniform(.34, .52), "straw", up=(0, 1, 0), turn=R.uniform(0, 6), off=.0135, col=.62)
+        for k in range(110):          # crumbs of shell
+            s = R.choice((-1, 1, 1))
+            x, y, a, r_ = s*(2.02-R.random()**2*.95), R.uniform(-4., .4), R.uniform(0, 6.3), R.uniform(.006, .017)
+            o, e, f = V(x, y, .014), V(math.cos(a), math.sin(a), 0)*r_, V(-math.sin(a), math.cos(a), .25)*r_*.6
+            m.quad(finery.PLAIN.mat, o-e, o-f*.8, o+e*.8, o+f, [(.5, float(finery.PLAIN.v("plain", .5)))]*4, np.array([(1., .92, .80), (.72, .60, .52), (.42, .44, .52)][k % 3])*R.uniform(.7, 1.))
         for k in range(12):          # what boots bring in, lodged along the joints and the walls' feet
             x, y = R.uniform(-1.9, 1.9), -4.0+4.6*R.random()**1.3
             finery.patch(m, (x, y, 0), Z, (R.uniform(.3, .6), R.uniform(.10, .20)), "grit", up=(0, 1, 0), turn=R.uniform(-.25, .25), off=.009+k*.0004, col=np.array([.50, .42, .32])*R.uniform(.7, 1.2))
         for s in (-1, 1):          # low moss where the brick meets the boards
-            m.add(trove.moss((s*2.075, -4.0, .02), (s*2.075, .6, .02), (-s, 0, 0), 150, 31+s, (.025, .07), (.20, .27, .10), (.012, .026), 2))
+            m.add(trove.moss((s*2.075, -4.0, .02), (s*2.075, .6, .02), (-s, 0, 0), 100+90*(s > 0), 31+s, (.025, .07+.07*(s > 0)), (.20, .27, .10), (.012, .026), 2))
         return m
 
     def damp(P):          # wet climbs the brick from its foot, in tongues, and greens where it stays
         x = P[:, 1]+P[:, 0]*.7
-        up = .55+.26*np.sin(x*1.7+1)+.16*np.sin(x*4.3)+.10*np.sin(x*9.1+2)
+        up = .55+.30*(P[:, 0] > 0)+.26*np.sin(x*1.7+1)+.16*np.sin(x*4.3)+.10*np.sin(x*9.1+2)
         t = np.clip(1.15-P[:, 2]/np.maximum(up, .12), 0, 1)[:, None]**.8
         g = np.clip(1.-P[:, 2]/np.maximum(up*.55, .1), 0, 1)[:, None]
         g = g*(.55+.45*np.sin(x*3.1+P[:, 2]*5))[:, None].clip(0, 1)
-        return (1-t)+t*np.array([.27, .27, .21])*(1-g*.45)+g*t*np.array([-.03, .11, -.05])
+        return (1-t)+t*np.array([.27, .27, .21])*(1-g*.45)+g*t*(1+.9*(P[:, :1] > 0))*np.array([-.03, .12, -.05])
     mason.stain(r.site.made["InVault"], "SrBrick", damp, below=.95, step=.34, where=lambda P: (P[:, 2] > -.3) & (np.abs(P[:, 0]) > 2.0))
     d("WetGrime", grime, (0, 0, 0), 0, "damp up the wall's foot, lime that lifts")
     d.shelf("ShelfDesk", .95, 41, ARCHON, (2.05, 0, 1.36), E, "what the factor writes with", ["ink", "book"], "papers", .26)

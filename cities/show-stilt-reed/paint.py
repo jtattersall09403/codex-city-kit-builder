@@ -8,7 +8,7 @@ sys.path.insert(0, str(HERE.parents[1]/"kits"/"argonian-stilt-reed"))
 from stock import PAINT  # noqa: E402
 import leviathan  # noqa: E402,F401  (adds SrSkull and SrLit)
 import finery  # noqa: E402,F401  (adds SrFine, SrNet and SrOak)
-import carved  # noqa: E402  (adds SrCarved)
+import carved  # noqa: E402  (adds SrCarved and SrBust)
 import handworn  # noqa: E402,F401  (adds SrHearth, SrRust, SrNet and SrFlake)
 import mire, slough, pelt  # noqa: E401,E402,F401  (add SrMire, SrSlough and SrPelt)
 from sheets import field  # noqa: E402
@@ -19,8 +19,8 @@ OUT = HERE/"draft"/"maps"
 
 def one(k):
     f, m = PAINT[k]
-    if k == carved.SHEET:          # baked from its solids, with the pieces it covers
-        carved.bake()
+    if k in (carved.SHEET, carved.HEAD):          # baked from its solids, with the pieces it covers
+        carved.bake(sheet=k)
         return k
     r = f()
     r = (r,) if not isinstance(r, tuple) else r

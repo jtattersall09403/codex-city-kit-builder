@@ -18,8 +18,10 @@ from lite import sculpt as made  # noqa: E402
 import stock  # noqa: E402
 
 MAPS = Path(os.environ.get("SR_MAPS", HERE.parents[1]/"cities/show-stilt-reed/draft/maps"))
-SHEET, MAT = "SrCarved", "SrCarved"
+SHEET = "SrCarved"
 stock.PAINT[SHEET], stock.SIZE[SHEET], stock.LOOKS[SHEET] = (None, None), 2048, dict(gloss=14, spec=.09, solid="stone")          # paint.py calls bake() for it
+HEAD = "SrBust"          # the bust is looked at from two metres: a sheet of its own
+stock.PAINT[HEAD], stock.SIZE[HEAD], stock.LOOKS[HEAD] = (None, None), 2048, dict(gloss=20, spec=.14, solid="stone")
 N1, N2, N3 = cv.Noise(3, .05, 4, .55), cv.Noise(5, .30, 3), cv.Noise(7, .012, 2)
 ease, mix = cv.ease, lambda a, b, t: np.asarray(a, "f4")+(np.asarray(b, "f4")-np.asarray(a, "f4"))*np.clip(t, 0, 1)[..., None]
 
@@ -60,8 +62,8 @@ def marble(base, green=.0, foot=0., deep=0.):
     return paint
 
 
-def antique(base, dark=None):
-    """Marble that lay in mud: warm grey, grey veins, brown stain in clouds, dirt black in each crease and pale on every ridge. dark(P): what else is in shadow, 0 to 1."""
+def antique(base, dark=None, lichen=.55):
+    """Marble that lay in mud: warm grey, grey veins, brown stain in clouds, dirt black in each crease and pale on every ridge. lichen: how much of it in patches. dark(P): what else is in shadow, 0 to 1."""
     def paint(P, k):
         sh, b = np.clip(k["shade"], 0, 1), np.array(base)
         c = mix(b*.66, b*1.16, .5+.5*N2(P*1.7)+.22*N1(P*.8))
@@ -75,7 +77,7 @@ def antique(base, dark=None):
         c = mix(c, (.060, .046, .030), .86*q)
         c = mix(c, b*1.50, .50*ease(k["edge"], .80, 1.3)*(1-q))
         c = c*(1-.55*ease(-k["fine"], .0008, .0028))[:, None]
-        c = mix(c, (.16, .135, .075), .55*ease(N1(P*.62+5), .42, .95))          # lichen in patches
+        c = mix(c, (.16, .135, .075), lichen*ease(N1(P*.62+5), .42, .95))          # lichen in patches
         return c*(.90+.16*N3(P))[:, None]
     return paint
 
@@ -109,18 +111,21 @@ def _skull(Q):
     d = cv.cut(d, B(s, (.0300, -.106, .1395), (.0210, .0275, .0135)), k=.019)                             # the eye's hollow
     d = cv.join(d, cv.line(s, [(.0050, -.0930, .1565), (.0270, -.0915, .1605), (.0520, -.0690, .1540)], [.0076, .0078, .0056]), k=.014)          # brow
     d = cv.join(d, B(s, (.0300, -.0745, .1380), (.0142, .0135, .0130)), k=.002)                            # eyeball
-    d = cv.join(d, cv.line(s, [(.0150, -.0860, .1372), (.0225, -.0905, .1432), (.0340, -.0890, .1435), (.0465, -.0755, .1365)], [.0026, .0046, .0046, .0028]), k=.0012)
-    d = cv.join(d, cv.line(s, [(.0155, -.0850, .1362), (.0250, -.0875, .1318), (.0355, -.0845, .1320), (.0455, -.0755, .1360)], [.0018, .0027, .0027, .0018]), k=.002)
+    d = cv.join(d, cv.line(s, [(.0145, -.0868, .1372), (.0225, -.0922, .1440), (.0340, -.0908, .1443), (.0475, -.0762, .1365)], [.0026, .0050, .0050, .0030]), k=.0008)
+    d = cv.join(d, cv.line(s, [(.0155, -.0850, .1362), (.0250, -.0888, .1306), (.0355, -.0858, .1308), (.0455, -.0758, .1360)], [.0020, .0034, .0034, .0020]), k=.0012)
+    d = cv.cut(d, cv.line(s, [(.0165, -.0880, .1480), (.0250, -.0925, .1512), (.0360, -.0895, .1510), (.0490, -.0750, .1430)], [.0012, .0020, .0020, .0014]), k=.002)          # the fold over the lid
+    d = cv.cut(d, cv.line(s, [(.0190, -.0865, .1262), (.0290, -.0850, .1235), (.0400, -.0770, .1265)], [.0010, .0018, .0010]), k=.004)          # and the bag under it
+    d = cv.cut(d, cv.line(s, [(.0052, -.1010, .1600), (.0068, -.1000, .1690)], [.0016, .0008]), k=.004)          # a frown
     d = cv.join(d, R(Q, (0, -.0830, .158), (0, -.0900, .106), .0090, .0145), k=.012)
     d = cv.join(d, cv.line(Q, [(0, -.0950, .157), (0, -.1070, .135), (0, -.1165, .1090)], [.0062, .0066, .0080]), k=.009)          # nose, a little hooked
     d = cv.join(d, B(s, (.0112, -.0985, .1035), (.0076, .0125, .0074)), k=.006)
-    d = cv.cut(d, B(s, (.0058, -.1050, .0965), (.0032, .0058, .0032)), k=.003)                             # nostrils
+    d = cv.cut(d, B(s, (.0058, -.1050, .0965), (.0042, .0066, .0040)), k=.002)                             # nostrils
     d = cv.cut(d, R(Q, (0, -.0985, .0940), (0, -.0970, .0865), .0024), k=.006)
-    d = cv.join(d, cv.line(s, [(0, -.0965, .0812), (.0085, -.0960, .0828), (.0270, -.0780, .0765)], [.0066, .0074, .0026]), k=.006)          # lips
-    d = cv.join(d, cv.line(s, [(0, -.0950, .0680), (.0110, -.0920, .0686), (.0255, -.0775, .0745)], [.0088, .0080, .0026]), k=.006)
-    d = cv.cut(d, cv.line(s, [(0, -.1020, .0748), (.0120, -.0990, .0757), (.0265, -.0812, .0752)], [.0024, .0022, .0014]), k=.002)
+    d = cv.join(d, cv.line(s, [(0, -.0965, .0812), (.0085, -.0960, .0828), (.0270, -.0780, .0765)], [.0070, .0080, .0028]), k=.004)          # lips
+    d = cv.join(d, cv.line(s, [(0, -.0950, .0680), (.0110, -.0920, .0686), (.0255, -.0775, .0745)], [.0094, .0086, .0028]), k=.004)
+    d = cv.cut(d, cv.line(s, [(0, -.1020, .0748), (.0120, -.0990, .0757), (.0265, -.0812, .0752)], [.0034, .0030, .0020]), k=.0014)
     d = cv.cut(d, R(Q, (-.012, -.0960, .0560), (.012, -.0960, .0560), .0070), k=.010)                       # under the lip
-    d = cv.cut(d, cv.line(s, [(.0175, -.0985, .1020), (.0300, -.0890, .0860), (.0365, -.0770, .0690)], [.0024, .0026, .0016]), k=.009)          # from nose to mouth
+    d = cv.cut(d, cv.line(s, [(.0175, -.0985, .1020), (.0300, -.0890, .0860), (.0365, -.0770, .0690)], [.0034, .0040, .0024]), k=.006)          # from nose to mouth
     e = cv.cut(B(s, (.0785, .014, .128), (.0095, .0185, .0300)), B(s, (.0900, .009, .131), (.0085, .0115, .0200)), k=.006)          # ear
     e = cv.join(e, cv.line(s, [(.0800, .006, .140), (.0830, .016, .134), (.0810, .012, .118)], [.0028, .0030, .0036]), k=.004)
     return cv.join(d, e, k=.008)
@@ -139,11 +144,11 @@ def _locks(Q):
     c, s_ = math.cos(.42), math.sin(.42)          # the crown lies behind the top of his head
     v = np.stack([v[:, 0], v[:, 1]*c+v[:, 2]*s_, v[:, 2]*c-v[:, 1]*s_], 1)
     th, ph = np.arccos(np.clip(v[:, 2]/np.maximum(cv.length(v), 1e-6), -1, 1)), np.arctan2(v[:, 0], -v[:, 1])
-    t, out = th*.095/.0215, np.full(len(Q), -.0060)
+    t, out = th*.095/.0255, np.full(len(Q), -.0060)
     for back in (2, 1, 0):          # a lock hangs over the two rows below its root
         row = np.floor(t)-back
         u = (t-row)/2.15          # 0 at its root to 1 at its tip
-        n = np.maximum(5, np.rint(2*math.pi*np.sin(np.clip((row+1.)*.0215/.095, .1, 1.5))*.090/.0185))
+        n = np.maximum(5, np.rint(2*math.pi*np.sin(np.clip((row+1.)*.0255/.095, .1, 1.5))*.090/.0235))
         h = lambda k, i: np.abs(np.sin(row*12.9898+i*78.233+k*37.719)*43758.5453) % 1
         x = ph/(2*math.pi)*n+row*.5
         side = np.where(np.abs(ph) < .35, np.where(h(0, row) > .5, 1., -1.), -np.sign(ph))
@@ -155,7 +160,7 @@ def _locks(Q):
             wide = .74*np.sqrt(np.clip(1-u, 0, 1))*(.55+.45*np.clip(u*5, 0, 1))+1e-3
             e = np.clip(1-(w/wide)**2, 0, 1)*(u > 0)*(u < 1)
             strand = np.abs(np.sin((w/wide*1.9+.3*u)*math.pi+h(3, m)*3))**.6
-            z = np.where(e > 0, -.0045+.0016*(2-back)*.5+.0125*np.sqrt(e)*(.50+.50*np.sin(math.pi*np.clip(u*.9+.1, 0, 1)))+.0044*strand*np.sqrt(e)+.0022*h(4, m), -1)
+            z = np.where(e > 0, -.0045+.0016*(2-back)*.5+.0165*np.sqrt(e)*(.50+.50*np.sin(math.pi*np.clip(u*.9+.1, 0, 1)))+.0050*strand*np.sqrt(e)+.0022*h(4, m), -1)
             out = np.maximum(out, z)
     return out
 
@@ -205,7 +210,17 @@ def _bustdark(P):
     Q = _own(P)
     hair = ease(Q[:, 2]-_line(np.arctan2(Q[:, 0], -Q[:, 1])), -.004, .003)*ease(Q[:, 2], .050, .075)
     _, on, s = _toga(P)
-    return np.maximum(hair*(1-ease(_locks(Q), -.002, .0085))*.92, on*(1-hair)*(1-ease(lapped(s, .20), .0, .30))*.75)
+    q = Q.copy()
+    q[:, 0] = np.abs(q[:, 0])
+    eye = np.hypot(q[:, 0]-.0295, Q[:, 2]-.1380)+(Q[:, 1] > -.06)
+    near = lambda pts, r: 1-ease(cv.line(q, pts, [r*.2]*len(pts)), r*.3, r)
+    face = np.maximum.reduce([.97*(1-ease(eye, .0026, .0036)), .55*np.exp(-((eye-.0064)/.0010)**2),
+                              .95*near([(.0150, -.0880, .1372), (.0228, -.0925, .1402), (.0340, -.0912, .1402), (.0470, -.0768, .1360)], .0022),
+                              .70*near([(.0165, -.0880, .1480), (.0250, -.0925, .1512), (.0360, -.0895, .1510), (.0490, -.0750, .1430)], .0026),
+                              .97*near([(0, -.1000, .0748), (.0120, -.0975, .0757), (.0270, -.0800, .0750)], .0030), .97*near([(.0052, -.1040, .0960), (.0066, -.1020, .0965)], .0042),
+                              .62*near([(.0175, -.0985, .1020), (.0300, -.0890, .0860), (.0365, -.0770, .0690)], .0042), .45*near([(-.001, -.0960, .0560), (.0120, -.0940, .0565)], .0050),
+                              .50*near([(.0052, -.1010, .1600), (.0068, -.1000, .1690)], .0026)])
+    return np.maximum.reduce([face*(1-hair), hair*(1-ease(_locks(Q), .0005, .0125))*.96, on*(1-hair)*(1-ease(lapped(s, .20), .0, .30))*.75])
 
 
 def _bustfine(P, k):
@@ -218,11 +233,11 @@ def _bustfine(P, k):
     s_ = Q.copy()
     s_[:, 0] = np.abs(s_[:, 0])
     eye = np.hypot(s_[:, 0]-.0300, Q[:, 2]-.1385)*(Q[:, 1] < -.06)+(Q[:, 1] >= -.06)
-    f = f-.0016*np.exp(-((eye-.0062)/.0012)**2)-.0045*ease(-eye, -.0034, -.0018)          # the iris cut, and its light
+    f = f-.0018*np.exp(-((eye-.0064)/.0012)**2)-.0055*ease(-eye, -.0038, -.0020)          # the iris cut, and its light
     brow = np.exp(-((Q[:, 2]-.1605+np.maximum(0, s_[:, 0]-.026)*.25)/.0028)**2)*(Q[:, 1] < -.055)*ease(s_[:, 0], .007, .012)*(1-ease(s_[:, 0], .044, .052))
     f = f+brow*.0009
-    f = f-.0005*(Q[:, 1] < -.05)*np.exp(-((((Q[:, 2]-.172-.003*np.cos(a*3)) % .0085)-.0042)/.0009)**2)*(Q[:, 2] > .168)*(Q[:, 2] < .186)*(1-hair)          # his forehead's lines
-    return f+worn(P, k)*.8
+    f = f-.0013*(Q[:, 1] < -.05)*np.exp(-((((Q[:, 2]-.172-.003*np.cos(a*3)) % .0085)-.0042)/.0009)**2)*(Q[:, 2] > .168)*(Q[:, 2] < .186)*(1-hair)          # his forehead's lines
+    return f+worn(P, k)*.9-.0014*ease(N3(P*2.6+7.), .55, .9)*ease(N2(P*2.+1.), -.5, .6)          # pits, small, close where the water stood
 
 
 # ------------------------------------------------------------------ the figure, 1.52 m without its head
@@ -354,33 +369,33 @@ def _front(P):
     return np.maximum(cv.box(P, (0, .035, .42), (.80, .05, .84), .004), -1)*0+np.maximum(np.maximum(np.abs(P[:, 0])-.398, np.maximum(-P[:, 2], P[:, 2]-.84)), np.maximum(.010-h*.9-P[:, 1]-.0, P[:, 1]-.06)*.55)
 
 
-PIECES = [cv.Piece("bust", _bust, (-.24, -.16, 0), (.24, .17, .70), tris=5900, grid=.0021, calm=3, fine=_bustfine, colour=antique((.42, .38, .31), _bustdark), cell=(0, 0, .5, .56)),
-          cv.Piece("figure", _figure, (-.34, -.30, 0), (.34, .24, 1.56), tris=5600, grid=.0052, calm=3, fine=_figfine, colour=weedy(antique((.42, .39, .31), _figdark)), cell=(.5, 0, .5, 1.)),
+BUST = [cv.Piece("bust", _bust, (-.24, -.16, 0), (.24, .17, .70), tris=5900, grid=.0019, calm=3, fine=_bustfine, colour=antique((.52, .48, .40), _bustdark, .12), cell=(0, 0, 1., 1.))]
+PIECES = [cv.Piece("figure", _figure, (-.34, -.30, 0), (.34, .24, 1.56), tris=5600, grid=.0052, calm=3, fine=_figfine, colour=weedy(antique((.42, .39, .31), _figdark)), cell=(.5, 0, .5, 1.)),
           cv.Piece("front", _front, (-.41, -.05, -.005), (.41, .065, .845), tris=2200, fine=lambda P, k: worn(P, k)*1.3, colour=marble((.46, .42, .33), .0, .12), open_="back", grid=.0042, cell=(0, .56, .5, .44))]
 
 
-def bake(size=None, only=None):
-    """The sheet into MAPS: SrCarved.npz and the pictures as field.save names them."""
+def bake(size=None, only=None, sheet=SHEET):
+    """One sheet into MAPS: its .npz and the pictures as field.save names them. SrCarved holds the figure and the front, SrBust the bust alone."""
     from PIL import Image
-    cv.bake(MAPS/SHEET, [p for p in PIECES if not only or p.name in only], size)
+    cv.bake(MAPS/sheet, [p for p in (BUST if sheet == HEAD else PIECES) if not only or p.name in only], size)
     for k, o in (("d", "_d.png"), ("n", "_n.png"), ("d", ".png")):
-        im = Image.open(MAPS/f"{SHEET}_{k}.jpg")
-        im.convert("RGBA").save(MAPS/f"{SHEET}{o}")
+        im = Image.open(MAPS/f"{sheet}_{k}.jpg")
+        im.convert("RGBA").save(MAPS/f"{sheet}{o}")
     for k in "dn":
-        (MAPS/f"{SHEET}_{k}.jpg").unlink()
+        (MAPS/f"{sheet}_{k}.jpg").unlink()
 
 
-def _lay(m, name, at, yaw, tall, col, solid=None, **k):
-    if not (MAPS/f"{SHEET}.npz").exists():
-        bake()
-    made.place(m, str(MAPS), SHEET, name, MAT, at, yaw, tall, col=col, solid=False, **k)
+def _lay(m, name, at, yaw, tall, col, solid=None, sheet=SHEET, **k):
+    if not (MAPS/f"{sheet}.npz").exists():
+        bake(sheet=sheet)
+    made.place(m, str(MAPS), sheet, name, sheet, at, yaw, tall, col=col, solid=False, **k)
     if solid:
         m.solid((at[0], at[1], at[2]+solid[2]/2), solid, yaw)
     return m
 
 
 def bust(m, at=(0, 0, 0), yaw=0., tall=.67, col=1.):
-    return _lay(m, "bust", at, yaw, tall, col)
+    return _lay(m, "bust", at, yaw, tall, col, sheet=HEAD)
 
 
 def figure(m, at=(0, 0, 0), yaw=0., tall=1.50, col=1.):
@@ -426,4 +441,6 @@ def roped(tall=1.50, col=1., turns=2):
 
 
 if __name__ == "__main__":
-    bake(only=sys.argv[1:] or None)
+    for k in (SHEET, HEAD):
+        if k in sys.argv or len(sys.argv) < 2:
+            bake(sheet=k)

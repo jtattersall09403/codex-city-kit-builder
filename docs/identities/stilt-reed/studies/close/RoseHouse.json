@@ -7,13 +7,13 @@
   "RoseHouse-right.jpg"
  ],
  "renders_sha": [
-  "133799f8918860318fd640f007a1ecab80a2dbd3e749c9b82c95635b74af2397",
-  "9b20e194dd2b44ffb8ab362a21b77fd4c7364223a42557ae71e50a6326a5a849",
-  "a251e1f59cb5106dc94fc9edcc56cfa596571c7ce9e01c3247ddb6150a7904d0"
+  "ca6e76ebcd93a47aaff2e6bb32ca71c8f303306ff99e0a7179f4494f463655e9",
+  "64c746f288a78dacfc630a91bc2913d0e25a136f7c576e755d6f83593162551b",
+  "63aea21c9787f029cf0072997b811dbe2d5d4a95fc4493808d3034a4783c94b8"
  ],
  "whole": {
-  "says": "Room as full and detailed as the study; short only in the shelf stock, the plain hung goods and the smooth bust and bench.",
-  "score": 95
+  "says": "Ours is a full, well-built room: framing, hung goods, niche, woven counter, stair, rugs and chest carry detail near the study's, with more hanging and more broken plaster. The study is still a step richer in material wear on timber, cushion and metal, in the bust's carving, and in the legibility of the ceiling boards; several of our surfaces are smooth and one-tone.",
+  "score": 93
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.8
    ],
    "render": 2,
-   "there": "Voussoired niche arch, post and braces with iron plate and rope, plaster with broken brick patches, frieze edge.",
-   "says": "Ours has as much form and more material (brick, rope, ironwork); study has cobweb and a larger painted wall. Equal.",
-   "score": 98
+   "there": "Stone voussoir arch with bust, curved brace with iron cleat, rope lashing, plaster with broken patches to brick, frieze.",
+   "says": "Ours has as much or more: deeper arch, brick behind, rope and cleat. Poorer in the arch soffit, which reads as a smooth dark flat slab with hard faceted stones, and there is no cobweb on the timber here as the study has.",
+   "score": 92
   },
   {
    "square": "A2",
@@ -40,8 +40,8 @@
     3.4
    ],
    "render": 1,
-   "there": "Beams, braces, rod with iron hooks and hanging shells, gourds, feathers.",
-   "says": "Timber and hooks equal; our hung goods are smooth, flat, paper-like shapes with little texture or cord, study shells are layered and knotted; ours has no cobweb.",
+   "there": "Plank ceiling, heavy beams, rail of iron hooks with gourds, shell-like fans, feathers and pale pieces.",
+   "says": "Ours is fuller and the beams and hooks equal. The study's strung shells are rounded and ridged; many of ours are flat paper-like cut-outs and smooth one-tone gourds, and there is no cobweb.",
    "score": 90
   },
   {
@@ -54,9 +54,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Beams, joists, plank ceiling, hook, hung gourds, feathers, stair head.",
-   "says": "Ours ceiling boards are darker and flatter with faceted joist ends; hung goods are plain smooth solids; nothing as worked as the helmet and net.",
-   "score": 91
+   "there": "Dark ceiling with beams and poles, hooks, hung goods, stair head.",
+   "says": "Study is richer in the ceiling: every plank and its joint reads and the beams are weathered. Our boards fall into a near-flat dark surface, the pole ends are faceted and blunt, the stair head is plain square sticks; no net.",
+   "score": 89
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Thick curved brace with bolted iron plates, cobweb, beams, plaster, stair.",
-   "says": "Ours as rich or richer: bolts, plates, web, grain.",
-   "score": 99
+   "there": "Big curved brace with bolted iron plates, beams, post, plaster, cobweb, stair behind.",
+   "says": "Ours is about as rich: strong form, bolts, cobweb. The study's wood has more checks and wear; our brace grain is smooth and stretched and the plates are plain flat hexagons.",
+   "score": 95
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     5.8
    ],
    "render": 2,
-   "there": "Carved bust in voussoired stone niche with brick behind and sill.",
-   "says": "Niche equal; our bust is smoother, with a blank face, shallow hair curls and less weathering; flat fan shells hang across the arch.",
-   "score": 92
+   "there": "Marble bust with draped shoulders on a foot, voussoired stone niche, brick backing, sill.",
+   "says": "Niche and brick are equal or richer. The study bust is clearly finer: curled hair, modelled face, pitted marble. Ours has a smooth low-detail face with flat eyes and simple hair.",
+   "score": 87
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.2
    ],
    "render": 2,
-   "there": "Woven counter, scales, candles, small goods, open shelf unit with jars and books.",
-   "says": "Counter equal; our shelf is sparse (a few plain solids and flat slab books, big gaps), study shelf is packed with varied forms; counter top goods are thinner.",
-   "score": 86
+   "there": "Woven counter with plank top, balance scales, tray, books, open shelf with woven back and vessels, candle, blind window.",
+   "says": "Counter and shelf are as rich as the study's. Loose goods are stand-ins and not counted. Poorer in the scales, a matte olive one-tone rod-and-disc shape against worn brass with chains and turned column, and in the flat pale screen beside them.",
+   "score": 92
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     10.0
    ],
    "render": 3,
-   "there": "Open stair, reed blind window, gilt frames, large urn, wall hanging.",
-   "says": "Comparable richness; our treads read darker against the dark gap, less edge wear.",
-   "score": 96
+   "there": "Open stair, slatted blind in a timber frame, gilt frames, hung woven cloth, large jar.",
+   "says": "Window and cloth are equal. Study stair treads are worn, with rounded edges and open raking strings; ours are plain dark boxes that merge together. Our frames read as striped rope or wicker bars without carved mouldings or mitres.",
+   "score": 91
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     10
    ],
    "render": 1,
-   "there": "Post, frieze, rolled rugs, leaning frames, statuette, window.",
-   "says": "Ours is fuller than the study.",
-   "score": 99
+   "there": "Post with rope lashing and brace, frieze, broken plaster, rolled rugs, headless draped statuette, leaning frames, stair.",
+   "says": "Close to equal: statuette drapery and rug pattern are rich. Study post is more deeply split and its plaster cracks and frieze wear finer; our rolled rug is a smooth cylinder with a soft stretched pattern and our frieze a cleaner flat stencil.",
+   "score": 93
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     7.4
    ],
    "render": 2,
-   "there": "Stone niche sill on cracked plaster with brick showing, jug below.",
-   "says": "Ours a little richer: brick, jug and post beside plaster and sill.",
-   "score": 100
+   "there": "Chipped stone sill under the niche, post, plaster broken to brick.",
+   "says": "About equal: sill has thickness and pitting, wall has relief and brick. Study's fine running cracks are subtler; ours shows a straight seam and stamped-looking patches.",
+   "score": 95
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "Woven counter front, fringed patterned rug, plank floor.",
-   "says": "Neither richer: weave, rug pattern, fringe and plank grain of ours match the study in depth and wear.",
-   "score": 100
+   "there": "Woven counter front, patterned fringed rug, plank floor, bench end, crate.",
+   "says": "Equal: crisp weave, bold fringed rug with fine pattern, grained boards with gaps.",
+   "score": 98
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10.0
    ],
    "render": 1,
-   "there": "Red upholstered bench in timber frame, patterned rug, planks.",
-   "says": "Rug and floor equal; our bench cushion is a smooth uniform red slab, no creases, dents or wear as in the study.",
-   "score": 92
+   "there": "Red upholstered bench in a wooden frame, patterned rug, plank floor.",
+   "says": "Rug and floor are equal. The study bench has a worn, mottled, dented cushion and shaped legs; ours is a smooth glossy one-tone red slab on square bars.",
+   "score": 88
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10.0
    ],
    "render": 2,
-   "there": "Strapped chest, crate with straw and jug, terracotta jugs.",
-   "says": "Chest and crate equal; our jugs are uniform smooth terracotta without glaze, chips or colour variation.",
-   "score": 95
+   "there": "Iron-strapped chest with hasp, slatted crate with straw, pottery jugs, wall foot.",
+   "says": "Chest and crate are well built. Pottery is stand-in. Study straw is heaped and stranded and its chest iron and wood are worn with lighter edges; ours straw is a thin flat mat and the straps flat uniform dark.",
+   "score": 92
   }
  ],
- "whole_sha": "f172e5c4e75fd3a6438e5b73c0ff8b0fc571b4b86e6f2619198cec9f584d61cb"
+ "whole_sha": "764c4bd4de531fbea2bdfef4f0714a95cf59a4d77cabd27b1cdca58c20021aae"
 }

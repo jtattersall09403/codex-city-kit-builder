@@ -66,7 +66,7 @@ def build():
     legs("LegsWalk", [(9.5, 0), (10.9, 0), (9.5, -2.4), (10.9, -2.4), (9.5, 4.3), (10.9, 4.3)], ZL)
     s.put("LampLow", lambda: gear.lamp(COAST, "post"), (9.1, -4.9, ZL), 0, "lamp at the water boards")
     # the villa with squatters in it
-    s.put("VillaDry", lambda: old.villa(8.4, 7.2, -3.4, (3.0, 1.9, 4.2, 4.0), doors=[(0, 2.2, .9, 1.5, 3.4)], wins=[(3, 2.2, 1.7, 1.0, 1.3), (3, 5.0, 1.7, 1.0, 1.3), (2, 2.4, 1.7, 1.0, 1.3), (1, 2.6, -1.9, 1., 1.4), (0, 6.0, -1.9, 1., 1.4)], roof=(.5, 1.), floor=1.18, seed=2, coats=.62), (*V2, 0), 0, "the villa with squatters in it", kind="building")
+    s.put("VillaDry", lambda: old.villa(8.4, 7.2, -3.4, (3.0, 1.9, 4.2, 4.0), doors=[(0, 2.2, .9, 1.5, 3.4), (0, 6.0, -3.4, 1.1, 2.5)], wins=[(3, 2.2, 1.7, 1.0, 1.3), (3, 5.0, 1.7, 1.0, 1.3), (2, 2.4, 1.7, 1.0, 1.3), (1, 2.6, -1.9, 1., 1.4)], roof=(.5, 1.), floor=1.18, seed=2, coats=.62), (*V2, 0), 0, "the villa with squatters in it", kind="building")
     s.put("Fence", fence, (V2[0]-4.2+2.2, V2[1]-3.6, 1.2), 0, "the squatters' fence")
     x, y = V2
     for key, make, dx, dy, dz, a, what in (

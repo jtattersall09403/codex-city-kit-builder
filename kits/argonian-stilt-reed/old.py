@@ -501,9 +501,16 @@ def bench(l=1.8, seed=0, shrine=False):
 def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.0, .6, 4.4), water=-1.1, lower=True, seed=0):
     """A Company warehouse from within, along y, its door at -y: a brick barrel vault over a boarded floor, a hatch with a stair, and below it the flooded store with its arch out to the harbour."""
     import shapely
+    import shapely.affinity
     from lite import cover
     m = Mesh()
     y0, y1 = -l/2, l/2
+
+    def stained(P):          # rust and soot run down the white stone, and its foot drinks
+        t = np.arctan2(P[:, 2]-spring, np.abs(P[:, 0]))*2.2+P[:, 1]
+        k = np.clip(.5+.5*np.sin(t*5.1+1.3*np.sin(P[:, 2]*3.7+P[:, 0]))+.35*np.sin(t*13+P[:, 2]*9), 0, 1)[:, None]
+        foot = np.clip(1-(P[:, 2]-floor)/.7, 0, 1)[:, None]*(P[:, 2:3] > floor-.1)
+        return (1-k*np.array([.20, .30, .42]))*(1-foot*np.array([.50, .34, .55]))
 
     def shell_(z0, spr, ris, tide, well=None):          # well: (x0, y0, x1, y1) left open for a stair
         n = 9
@@ -554,7 +561,7 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
                 craft.member(m, V(a*.985, y, b-.03 if b > spr else b), V(c*.985, y, e-.03 if e > spr else e), .30, .12, STONE, "all", up=(0, 1, 0) if False else unit(V(-(a+c)/2, 0, spr-(b+e)/2+.01)), arris=0, col=np.clip(green(np.array([[0, 0, (b+e)/2]]), tide)[0], 0, 1)*.95, ends=(False, False))
             if not well:          # the upper ones are seen from a step away: stone by stone, up the wall and over
                 path = [V(-w/2, y, z0), V(-w/2, y, spr), *[V(-w/2*math.cos(a), y, spr+ris*math.sin(a)) for a in np.linspace(0, math.pi, 41)[1:-1]], V(w/2, y, spr), V(w/2, y, z0)]
-                mason.stones(m, path, lambda p: V(-p[0], 0, max(0., spr-p[2])*(p[2] > spr)+min(0., spr-p[2])*2.) if abs(p[0]) > .01 else V(0, 0, -1), .31, .115, .40, lambda P: np.clip(green(P, tide), 0, 1)*np.array([.84, .81, .76]), seed=int(y*9)+50, n=5, gap=.014, rough=.042, round_=18., stock=trove.PITTED)
+                mason.stones(m, path, lambda p: V(-p[0], 0, max(0., spr-p[2])*(p[2] > spr)+min(0., spr-p[2])*2.) if abs(p[0]) > .01 else V(0, 0, -1), .31, .115, .40, lambda P: np.clip(green(P, tide), 0, 1)*np.array([.84, .81, .76])*stained(P), seed=int(y*9)+50, n=5, gap=.014, rough=.042, round_=18., stock=trove.PITTED)
         return ring
     top = shell_(floor, floor+spring, rise, -9)
     line = np.array(top, float)          # the bricks by the door and along the walls stand out of their joints
@@ -568,9 +575,18 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
 
     def share(s_, h_):
         up = min(h_, run[-1]-h_)          # how far up its own wall
-        return max(0., 1.1-.20*max(0., s_+3.4))*(1. if up < 2.0 else .5)*(1. if s_ > y0+.45 else .3)
-    bloom = lambda s_, h_: math.sin(s_*2.3+1.1*math.sin(h_*3.))+math.sin(h_*3.7+s_*.6+1.) > 1.72 and .5 < min(h_, run[-1]-h_)
+        return max(0., 1.07-.20*max(0., s_+3.4))*(1. if up < 2.0 else .5)*(1. if s_ > y0+.45 else .3)
+    bloom = lambda s_, h_: math.sin(s_*2.3+1.1*math.sin(h_*3.))+math.sin(h_*3.7+s_*.6+1.) > 1.72 and .5 < min(h_, run[-1]-h_) or -2.35 < s_ < -1.55+.3*math.sin(h_*9) and 1.75+.25*math.sin(s_*11) < run[-1]-h_ < 2.5+.3*math.sin(s_*7)
     mason.proud(m, face, (y0+.02, .01, y1-.02, run[-1]-.01), share, col=np.array([.90, .86, .82]), seed=seed, washed=bloom)
+    if y0 < -4:          # lime that crept out of the brick and set: a crust as thick as a finger, broken, in islands
+        Rc = chance(("crust", seed))
+        for s, q_ in ((1, ((-2.14, 1.52, .11, .15, 1), (-2.10, 1.08, .09, .12, 2), (-1.02, .98, .19, .16, 4))), (-1, ((-2.0, 1.25, .25, .21, 5), (-1.62, .90, .12, .10, 6)))):
+            for y_, z_, rx, rz, k_ in q_:
+                g_ = mason.blob(0, 0, rx, rz, seed+k_, .34)
+                for j_ in range(5):
+                    g_ = g_-mason.blob(Rc.uniform(-.7, .7)*rx, Rc.uniform(-.7, .7)*rz, rx*.26, rz*.24, seed+k_*7+j_, .4)
+                a_, b_ = V(s*w/2, y_+s, 0), V(s*w/2, y_-s, 0)          # the room on its right
+                mason.coat(m, a_, b_, shapely.affinity.translate(g_, 1., 0), floor+z_, .036, col=lambda P: np.array([.56, .84, .88])*(.72+.16*np.sin(P[:, 1]*23+P[:, 2]*9)+.12*np.sin(P[:, 2]*31))[:, None])
     for s in (-1, 1):
         m.solid((s*(w/2+.12), 0, floor+spring/2+.3), (.24, l, spring+.6))
         m.hull([V(s*w/2, y, floor+spring) for y in (y0, y1)]+[V(s*w*.33, y, floor+spring+rise*.76) for y in (y0, y1)]+[V(s*w/2+s*.2, y, floor+spring+rise) for y in (y0, y1)])
@@ -579,7 +595,7 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
     R = chance(("vault", seed))
     y = y0
     while y < y1-.02:          # each board split and hewn, its ends worn, its joints open and full of dirt, no two level
-        b = min(R.uniform(.21, .32), y1-y)
+        b = min(R.choice((.16, .19, .23, .26, .31, .35))*R.uniform(.94, 1.06), y1-y)
         t = floor+R.uniform(-.007, .002)
         near = y < .6          # by the door, where every foot falls
         clear = hatch[1]-.01 < y+b/2 < hatch[3]+.01
@@ -587,9 +603,17 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
         cut = X[0]+(X[1]-X[0])*R.uniform(.25, .75)
         X = [X[0], cut, X[1]] if R.random() < (.9 if near else .7) else X
         for p, q in zip(X, X[1:]):
-            c = R.uniform(.60, .94)*np.array([1., R.uniform(.92, .99), R.uniform(.82, .94)])
-            gap = R.uniform(.012, .026) if near else .010
-            joinery.plank(m, V(p+(.008 if p > X[0] else .002), y+b/2, t), V(q-(.008 if q < X[-1] else .002), y+b/2, t+R.uniform(-.004, .004)), b-gap, .06, WOOD, col=c, seed=R.randrange(9999), hewn=1.3 if near else 1., nails=2, split=.6 if near else .35, bevel=1.)
+            c = R.choice((.46, .58, .66, .74, .84, .98))*R.uniform(.92, 1.08)*np.array([1., R.uniform(.90, 1.02), R.uniform(.78, 1.0)])
+            gap = R.uniform(.012, .030) if near else .010
+            ph = R.uniform(0, 6.3)
+            joinery.plank(m, V(p+(.008 if p > X[0] else .002), y+b/2, t), V(q-(.008 if q < X[-1] else .002), y+b/2, t+R.uniform(-.004, .004)), b-gap, .06, WOOD, col=c, seed=R.randrange(9999), hewn=1.5 if near else 1.1, nails=2, split=.75 if near else .4, bevel=1., crack=True, bays=.85, rub=.007, row=f'board{R.randrange(4)}',
+                           tone=lambda P, ph=ph: np.clip(.66+.62*np.exp(-((P[:, 0]-.25)/.95)**2)+.13*np.sin(P[:, 0]*3.1+ph)+.08*np.sin(P[:, 0]*8.3+2*ph), .45, 1.35))          # where feet go it is rubbed pale; by the walls it is black
+            for x in (-1.35, -.45, .45, 1.35):          # a nail or two in every joist, its rust round it
+                if near and p+.15 < x < q-.15:
+                    for e in (-.30, .28):
+                        o = V(x+R.uniform(-.012, .012), y+b/2+e*b+R.uniform(-.012, .012), t+.0075)
+                        for z_, h_, k_ in ((.013, 0, (.34, .20, .13)), (.0075, .0008, (.07, .06, .055))):
+                            m.quad(WOOD.mat, o+V(-z_, 0, h_), o+V(0, -z_, h_), o+V(z_, 0, h_), o+V(0, z_, h_), [(.5, .5)]*4, np.array(k_))
         y += b
     for s in (-1, 1):          # a tarred batten where the boards meet the brick
         for p, q in (((y0, hatch[1]), (hatch[3], y1)) if s < 0 else ((y0, y1),)):

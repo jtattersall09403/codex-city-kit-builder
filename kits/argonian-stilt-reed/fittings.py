@@ -350,7 +350,17 @@ def trunk(w=.95, d=.52, h=.50, seed=0, wood=WOOD, col=.86):
     for s in (-1, 1):
         craft.member(m, (-w/2-.016, s*(d/2+.004), h-.060), (w/2+.016, s*(d/2+.004), h-.060), .056, .020, wood, "beam0", up=(0, s, 0), arris=.004, col=col*.95)
         craft.member(m, (s*(w/2+.006), -d/2, h-.060), (s*(w/2+.006), d/2, h-.060), .056, .020, wood, "beam0", up=(s, 0, 0), arris=.004, col=col*.95)
-    iron = lambda a, b, up, wd=.066, t=.014: craft.member(m, a, b, wd, t, IRON, "worn" if t < .014 else "plate", arris=.0025, up=up, col=.95 if t >= .014 else .62)
+    def iron(a, b, up, wd=.066, t=.014):          # a strap, its two edges rubbed to bright metal
+        a, b, o = V(*a), V(*b), unit(up)
+        x = np.cross(o, unit(b-a))
+        for s_ in (-1, 1):
+            k = np.linspace(0, 1, 5)
+            w_ = [.0035+.0035*abs(math.sin(q*9+a[0]*31+s_)) for q in k]
+            for i_ in range(4):
+                P = [a+(b-a)*k[i_+e]+x*s_*(wd/2-.0022-v*w_[i_+e])+o*(t/2+.0006) for e, v in ((0, 0), (1, 0), (1, 1), (0, 1))]
+                m.quad(IRON.mat, *(P if np.cross(P[1]-P[0], P[2]-P[0]) @ o > 0 else P[::-1]), [(.3+q_ @ unit(b-a)/2, float(IRON.v("worn", .5))) for q_ in P], np.array([1.9, 1.75, 1.5]))
+        craft.member(m, a, b, wd, t, IRON, "worn" if t < .014 else "plate", arris=.0025, up=up, col=.95 if t >= .014 else .62)
+
     for x in (-w*.30, w*.30):
         f, b = -d/2-.016, d/2+.016
         iron((x, f+.013, .02), (x, f+.013, lid-.002), (0, -1, 0))
