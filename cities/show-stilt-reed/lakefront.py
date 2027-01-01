@@ -87,6 +87,7 @@ def build():
                 put("Awning",lambda:works.canopy(3.2,1.5,DYES,"rose",WOOD,REED,high=2.42,bury=.05),x,y-3.52,z)
     put("Lift",lake.jib,14.2,-4.48,STREET,-.68)
     for x in (-11.4,-7.8):
+        put("ServeLamp",lambda:gear.lamp(COAST,"rope",drop=.12),x,-5.99,TURN+2.10)
         put("TapFan",lambda:lake.fan(3.18),x,-6.39,TURN+.39)
         put("TapLeaf",lambda:lake.shutters(2.1,1.1,.14),x,-6.3,TURN+1.)
     put("TapLamp",lambda:gear.lamp(COAST,"bracket"),-9.6,-6.42,TURN+1.85)

@@ -229,6 +229,17 @@ def stair(rise=2.4, run=None, w=1.2, who=RIVER, rails="ns", seed=0, nosing=False
         craft.member(m, (x, -w/2-.04, rise-.039), (x, w/2+.04, rise-.039), depth, .078, who.wood, "board1", arris=.009, col=.91, seed=seed)
         m.solid((x, 0, rise-.07), (depth, w, .14))
     d = V(run, 0, rise)
+    if wharf:
+        for i in range(1,n):
+            x,z=run*(i-1)/n+.015,rise*i/n
+            craft.member(m,(x,-w*.49,z-.027),(x,w*.49,z-.027),.026,.05,
+                         who.wood,"beam"+str(i%2),arris=.006,seed=seed+i,col=.68+.033*i)
+        for side in (-1,1):
+            foot=V(0,side*(w/2+.03),0)
+            for t in (.19,.34,.66,.81):
+                works.pole(m,foot+d*t-Z*.21,foot+d*t+Z*.966,.048,who.wood,sides=7,seed=seed)
+                craft.turns(m,foot+d*t+Z*.89,Z,.10,.11,3,.009,REED)
+            works.pole(m,d*.042+foot+Z*.48,d*.96+foot+Z*.48,.043,who.wood,sides=7,taper=1.)
     for y in (-w/2+.05, w/2-.05):
         craft.member(m, V(-.05, y, -.12), d+V(-.05, y, -.12-.02), .09, .27, who.wood, "beam1", arris=.012, col=.85, seed=int(y*10)+seed)
     for s in rails:

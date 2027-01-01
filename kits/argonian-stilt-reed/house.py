@@ -412,11 +412,18 @@ def frame_(m, h, p, u, o, inside):
         if h.recessed and not inside:
             import lake
             lake.reveal(m,p,u,n,w,t,o.edge==0 and w>2,h.seed+int(o.at*10))
-            q = [v-n*.57 for v in q]
-        m.quad("SrGlass", *q, uv, PANE if not h.recessed or inside else PANE*.17)
-        if not inside:
-            m.quad("SrGlass", *q[::-1], uv[::-1], PANE)
-        else:          # seen from the room: the day, a hand behind, and before it a blind that is never quite down
+            if h.floors==1 and o.edge==0 and w>2:
+                for j in range(6):
+                    z=t*(j+.5)/6
+                    craft.member(m,p-n*.57-u*(w/2)+Z*z,p-n*.57+u*(w/2)+Z*z,
+                                 .047,t/6+.002,wood,"board1",seed=j,col=.31)
+            else:
+                q = [v-n*.57 for v in q]
+        if inside or not (h.recessed and h.floors==1 and o.edge==0 and w>2):
+            m.quad("SrGlass", *q, uv, PANE if not h.recessed or inside else PANE*.17)
+            if not inside:
+                m.quad("SrGlass", *q[::-1], uv[::-1], PANE)
+        if inside:          # seen from the room: the day, a hand behind, and before it a blind that is never quite down
             back = [x+n*.05 for x in q]
             k = HOURS.index(h.sky)
             y0, y1 = 1-(k+.97)/len(HOURS), 1-(k+.03)/len(HOURS)

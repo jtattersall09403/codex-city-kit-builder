@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. 22 of 25 have passed, with the lake exterior, ReedHouse and PearlHouse still short.
 
-In hand, The browser passed all 26 older crossings. It found one fall in 14 lake crossings. A new HatchGuard in lake.py and lakerooms.py blocks the approach. Placement passes. The two lofts are built. Next check loft mounts and pictures, build the guard and repeat the lake walk.
+In hand, The exterior reached 95 at the shopfronts but 83 to 91 elsewhere. SrBark is painted, the stair has a lower rail, the jib is braced and the eaves have rafter ends. Both lofts have zero layout findings. The outgoing pack lacks the new crane guard. Next build the guard with these exterior changes, read PearlHouse and ReedHouse.
 
 ## For the lead
 

@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [p for p in (str(HERE), str(ROOT/"kits"/"core")) if p not in sys.path]
 from lite import beasts, cover, craft, mesh, parts, wares, works  # noqa: E402
-from sheets import beast, chart, cloth, embers, fibre, glass, goods, hung, masonry, metal, mire, net, plaster, roof, soil, strand, weave as yarn, wood  # noqa: E402
+from sheets import beast, chart, cloth, embers, fibre, glass, goods, hung, masonry, metal, mire, net, plaster, roof, root, soil, strand, weave as yarn, wood  # noqa: E402
 
 Mesh = mesh.Mesh
 Z = np.array([0, 0, 1.])
@@ -55,6 +55,7 @@ WARES = goods.Goods(wares=(goods.Ware((150, 82, 54), (92, 58, 44), (206, 184, 14
 BRICKS = masonry.Stone(base=(118, 76, 60), pale=(148, 104, 82), joint=(134, 124, 104), others=(((92, 62, 54), .3), ((132, 100, 82), .22), ((126, 82, 58), .15)), grain="rock_01", high=(.075, .085), long=(.21, .25), chips=.6, tool="none", moss=.25, runs=.5, vary=.8,
                        deep=.012, corner=.008, gap=.010, crooked=.004, belly=.003, stain=.7, seed=15)
 PAINT = {
+    "SrBark": (lambda: root.sinew(1024,metres=2.4,seed=98,bark=((40,30,22),(126,94,62),(188,154,107)),moss=.41,wet=.3,cleft=1.,n1=17),2.4),
     "SrWood": (lambda: wood.timber(wood.Wood(base=(112, 90, 66), grey=.55, wear=.6, checks=.85, moss=.16, tool="hewn", rings=110, joints=False, seed=5), 2048), 2.),
     "SrDark": (lambda: wood.timber(wood.Wood(base=(54, 42, 34), grey=.12, smoke=.55, wear=.35, checks=1., tool="hewn", rings=120, joints=False, seed=9), 2048), 2.),
     "SrReed": (reed, 2.),
@@ -88,6 +89,8 @@ LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=
          "SrBeast": dict(gloss=46, spec=.45, solid="wood"), "SrRose": dict(gloss=22, spec=.18), "SrClay": dict(gloss=30, spec=.25, solid="dirt"), "SrLime": dict(gloss=22, spec=.18), "SrWhite": dict(gloss=30, spec=.3), "SrBrick": dict(gloss=24, spec=.22),
          "SrTile": dict(gloss=28, spec=.25), "SrMetal": dict(metal.LOOK), "SrGoods": dict(gloss=40, spec=.35), "SrCloth": dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), "SrGlass": dict(gloss=60, spec=.5, glow=.85), "SrDay": dict(gloss=10, spec=.0, glow=.85),
          "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.9), "SrAshes": dict(gloss=10, spec=.05, glow=.5), "SrHung": dict(gloss=30, spec=.25, cutout=True), "SrMud": dict(gloss=26, spec=.16, solid="dirt"), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrTrod": dict(gloss=60, spec=.45, solid="dirt", cutout=True), "SrChart": dict(gloss=18, spec=.12, solid="cloth", cutout=True)}
+LOOKS["SrBark"] = dict(gloss=21,spec=.20,solid="wood")
+BARK = craft.Stock("SrBark",{"bark":(0.,1.)},2.4)
 CUT = ("SrTrod", "SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung", "SrChart", "SrNet", "SrSeine", "SrTide", "SrFlake")
 
 ROUND = ("board0", "board1", "board2", "board3")          # what a round pole wears: a beam's rows show the axe's flat cuts, which make facets of it

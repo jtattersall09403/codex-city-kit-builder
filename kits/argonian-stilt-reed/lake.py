@@ -4,7 +4,7 @@ import numpy as np
 
 import frame
 import weave
-from stock import COAST, DARK, WOOD, Mesh, V, Z, craft, works
+from stock import BARK, COAST, DARK, WOOD, Mesh, V, Z, craft, works
 from lite import cover, grown
 
 
@@ -37,10 +37,10 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
         z += (t**14-(1-t)**14)*(.28*np.sin(11*a)+.13*np.cos(19*a))
     x,y = radius*np.cos(a),radius*np.sin(a)
     P = np.stack((z-foot,y,-x) if down else (x,y,z),-1)
-    row = DARK.v("beam0",.5-.46*np.cos(4*a))
-    uv = np.stack((z/DARK.metres,row),-1)
-    col = (1+ridge*2)*(.95-.77*bore)*np.clip(.86+.22*z,.5,1.)
-    m.grid(DARK.mat,P,uv,col[...,None]*(1-root[...,None]*np.array([.31,.04,.37])))
+    row = a/math.pi+.113*seed
+    uv = np.stack((z/BARK.metres+.21*seed,row),-1)
+    col = (1+ridge*2)*(1.17-.9*bore)*np.clip(.86+.22*z,.5,1.)
+    m.grid(BARK.mat,P,uv,col[...,None]*(1-root[...,None]*np.array([.31,.04,.37])))
     for j in (0,-1):
         hub = P[j,:-1].mean(0)
         for p,q in zip(P[j],P[j,1:]):
@@ -55,12 +55,12 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
             knee = g.uniform(.64,1.24)
             sweep = np.cross(Z,u)*g.uniform(-.28,.28)
             path = [u*r*d*(splay if d>1.2 else 1)+sweep*max(0,d-1)+Z*(h*knee if 0<h<1.5 else h) for d,h in ((.22,min(2.24,top*.9)),(.72,1.45),(1.04,1.09),(1.37,.62),(1.73,.32),(1.97,.13),(2.24,-.37),(2.6,foot))]
-            grown.root(m,path,r*g.uniform(.28,.46),.055,DARK,row="beam"+str(i%2),
+            grown.root(m,path,r*g.uniform(.28,.46),.055,BARK,row="bark",
                        moss=.95,col=(.72,.85,.56),seed=seed+i)
             if i%2==0:
                 fork=[path[2]*.83,path[3],path[4]+np.cross(Z,u)*.17,
                       path[5]+np.cross(Z,u)*.36,path[6]+np.cross(Z,u)*.48]
-                grown.root(m,fork,r*.19,.028,DARK,row="beam1",moss=.9,seed=i+31,sides=6)
+                grown.root(m,fork,r*.19,.028,BARK,row="bark",moss=.9,seed=i+31,sides=6)
         # The five-sided distant wrap cuts inside a half-metre post.
         with weave.seen(True):
             weave.lash(m,(0,0,top-.39),Z,r*.93,n=4,rope=.027,per=24,sides=4,across=1)
@@ -159,6 +159,13 @@ def tiles(m,h,z,inside=False):
                 craft.member(m,x-Z*.13,y-Z*.13,.105,.12,WOOD,"beam0",seed=i)
         a,b = corners(0)[k],corners(0)[(k+1)%4]
         craft.member(m,a-Z*.09,b-Z*.09,.14,.17,DARK,"beam1",seed=k)
+        if not inside:
+            c,e=corners(.34)[k],corners(.34)[(k+1)%4]
+            for f in np.linspace(.045,.955,max(7,int(np.linalg.norm(b-a)/.39))):
+                tip=a+(b-a)*f-Z*.15
+                seat=c+(e-c)*f-Z*.16
+                craft.member(m,tip+(tip-seat)*.25,seat,.109,.12,WOOD,"beam1",
+                             seed=int(f*123)+k,arris=0,col=.8+.3*f)
     A,B = corners(r)[0],corners(r)[2]
     if np.linalg.norm(B-A)>.01:
         works.pole(m,A,B,.13,WOOD,sides=10)
@@ -194,10 +201,18 @@ def jib(reach=3.2, high=3.8, drop=3., seed=0):
                   ((0,0,.55),(reach*.68,0,high-.42),.114)]:
         works.pole(m,a,b,r,WOOD,sides=11,seed=seed)
     m.solid((0,0,(high-.9)/2),(.33,.33,high-.9))
-    for z in (.57,high-1.19):
-        weave.lash(m,(0,0,z),Z,.174,n=6,rope=.017)
+    with weave.seen(True):
+        for z in (.57,high-1.19):
+            weave.lash(m,(0,0,z),Z,.181,n=5,rope=.017,per=15,sides=4,across=1)
+    for side in (-1,1):
+        foot=V(-.57,side*.23,.02)
+        shoulder=V(0,side*.096,1.32)
+        craft.member(m,foot,shoulder,.145,.16,DARK,"beam1",seed=seed)
+        works.pole(m,(-.62,side*.23,.025),(.16,side*.23,.025),.08,WOOD,sides=8)
+    works.pole(m,(-.01,-.25,1.28),(-.01,.25,1.28),.034,DARK,sides=7)
     m.add(riverside.pulley(.19,seed),(reach,0,high-.09))
-    weave.lash(m,(reach,0,high-.05),(1,0,.35),.135,n=4,rope=.015)
+    with weave.seen(True):
+        weave.lash(m,(reach,0,high-.05),(1,0,.35),.139,n=4,rope=.015,per=13,across=1)
     p = V(reach,0,high-.48)
     line = [V(0,-.16,.6),V(.15,-.12,high-1.52),p+V(-.16,0,0)]
     line += [p+V(.16*math.cos(a),0,.16*math.sin(a)) for a in np.linspace(math.pi,0,12)]
@@ -402,7 +417,7 @@ def reveal(m,p,u,n,w,t,serving,seed):
         for i,k in enumerate(("jar","cup","stack","dish","gourd")):
             x=(-.78,-.47,-.24,.51,.76)[i]
             m.add(hang.pot(k,.088,seed+i),at(x,.17,.001))
-        for x in (-.35,.35):
+        for x in (-.66,.66):
             craft.member(m,at(x,.42,0),at(x,.42,t),.045,.058,DARK,"beam0",seed=seed)
     else:
         for i in range(1,3 if w>1.1 else 2):

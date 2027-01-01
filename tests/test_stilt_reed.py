@@ -207,7 +207,7 @@ assert len(writes) == 3
 
 def test_lake_piles_damage_and_collision():
     import lake
-    from stock import DARK
+    from stock import BARK
     sound, wormed, fallen = (lake.trunk(4.2, -2.5, .47, kind, seed=8)
                              for kind in ("sound", "wormed", "fallen"))
     for m in (sound, wormed, fallen):
@@ -215,7 +215,7 @@ def test_lake_piles_damage_and_collision():
         assert all(np.isfinite(a).all() for arrays in m.merged().values() for a in arrays)
     assert np.allclose(np.ptp(sound.hulls[0][:, 2]), 6.7)
     assert np.ptp(fallen.hulls[0][:, 0]) > 6
-    assert not np.allclose(sound.merged()[DARK.mat][0], wormed.merged()[DARK.mat][0])
+    assert not np.allclose(sound.merged()[BARK.mat][0], wormed.merged()[BARK.mat][0])
 
 
 def test_lake_bay_leaves_the_lift_clear():

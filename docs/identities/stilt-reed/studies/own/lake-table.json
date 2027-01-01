@@ -10,55 +10,55 @@
   "lake-right.jpg"
  ],
  "renders_sha": [
-  "72c68869e30673b201fa4f17cdcb812994f5261f88afc4d88619290d7105ec41",
-  "9545c6f99423d742188902d5a0dd69c17fc5957f145d803c14d0b662b9047314",
-  "32ba4da9eeb718e54ab6790872a66bf1484b242d91dbab4d172a8e1dc30f5f45",
-  "bf1dcedda40cf63a5afff4b2e43be3fdf7f090f5526e955cffb3c4114ecfe4e3",
-  "8b370483d78f7e075502ea9bc58b0f5d2b138f8e57e46f4d506b71804a541929",
-  "7c7a71b707b9c4559494526902543ecd6a8160ebdcd944314263de53929a7e4f",
-  "67776a730301470b91573ce96583e14c5589a8095164a3c0fcb14ba6e3d9818b",
-  "020a019dc894b8c8e17a27b9d7108aad386bae6e2ba54362460c3486f1e8d5b8"
+  "e54e63bd43b08301e4f4eae4105e5b72623d1860282ee636327d5e9a48794e31",
+  "5ad2be957133ef9c6a1a74bdbce0e8cc9ab4625c613f121f4f68025655fba6f6",
+  "33db7e2503a816db2f400ed7860074c3c6d9373065edf2d0e759b4e9a504ffc7",
+  "69619f8370033de9664846f51f96f6da97de3b7544a31750c0d538be48f238a2",
+  "fa285cc7f0fa35885d85ff60fe578092cdfbc958b88064af274a9dacc4a66ce0",
+  "cf0b8741ca7344ca6d4c840924dbd84bf8560a60ffd4d4971eee137f89a00a51",
+  "af307e8754eebd8cce8763b4bfd1e50dbac9f132943e9f511ba8481a9b35c29f",
+  "9b3f22b4344d37acb206ec522cef91e11f956c1acfc9c5ad09aecf7f6f48600b"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 84,
-   "says": "Distinct roof lines, reed patterns and shell relief. Uniform blinds conceal all interior depth, the counter looks sparse and the feet lack wet bark detail."
+   "score": 89,
+   "says": "Varied fronts and a readable route, but the flat dark hatches, spare stair and plain lower trunks lose depth across the elevation."
   },
   {
    "render": 2,
-   "score": 76,
-   "says": "Strong joist assembly and lamp cages. Over most of the view the timber has repeated fine scoring, disconnected ties and root poles with blunt joins."
+   "score": 83,
+   "says": "Brace pins, lantern ribs and rope strands hold up. The dominant trunk faces and forks lack coarse bark, small branching forms and waterline wear."
   },
   {
    "render": 3,
-   "score": 85,
-   "says": "Pegs, chains, posts and rails resolve clearly. Repeated tread splits and coarse post grain dominate the approach."
+   "score": 88,
+   "says": "Straps and pegged beams hold up above the stair. The repeated tread grain and long bare rail runs make this close approach less finished."
   },
   {
    "render": 4,
-   "score": 89,
-   "says": "Chipped plaster, woven visors and ties read well. Windows have little depth, with few signs of use along the long deck."
+   "score": 95,
+   "says": "Raised shells, chipped plaster, exposed brick, patterned weave, ties and goods give the shop walk comparable close detail."
   },
   {
    "render": 5,
-   "score": 85,
-   "says": "Hoist, roof and stacked barrels give a good working silhouette. End wall and trunk surfaces are spare and lashings visibly broken."
+   "score": 91,
+   "says": "Convincing sheave and roof courses. The broad shed face and junction of jib and wall have little visible framed joinery or rigging detail."
   },
   {
    "render": 6,
-   "score": 80,
-   "says": "Laundry and net add use to the back rail. Repeated plaster wounds, clipped rope and very similar root forms reduce variety."
+   "score": 86,
+   "says": "Rear fittings vary well but similar bare flares and dark cylindrical supports repeat across most of the view."
   },
   {
    "render": 7,
-   "score": 83,
-   "says": "Rich roof courses, shaded openings and stocked landing. Drinking house reads as a closed wall, and lamp post bindings disappear into timber."
+   "score": 89,
+   "says": "Tiled hips and woven patterns are strong. Flat eave strips, closed looking service hatches and thin stair rails lack depth."
   },
   {
    "render": 8,
-   "score": 85,
-   "says": "Patched cloth, crane and shell boards give strong detail above. Counter looks underused and the leg surfaces lack texture changes and continuous binding."
+   "score": 87,
+   "says": "Clear crane silhouette and convincing lamps. Little layered framing on the shed, repetitive lashings and smooth root feet below."
   }
  ],
  "squares": [
@@ -93,158 +93,146 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Two broad shaded bays and shell panels",
-   "wrong": [
-    "Both openings shut with identical orange stripes hide any activity inside"
-   ],
+   "shows": "Twin woven shades and shell panels",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Deck stair, shutters and lanterns",
+   "shows": "Stair crossing below pink shops",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Stall canopy and boxes behind railing",
+   "shows": "Market shade and lamps under deck",
    "wrong": [],
-   "small": [
-    "Little of the long counter looks used"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Boarded hoist shed and hanging loop",
+   "shows": "Timber hoist house and hanging loop",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Lamps above spreading roots",
+   "shows": "Root feet in rippled water",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Basket and small goods beside clear landing",
+   "shows": "Landing with capped piles and baggage",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Boat beside lower dock",
+   "shows": "Boat and splayed roots",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Roots at shore end",
-   "wrong": [
-    "Smooth branch tubes meet the water with no change in surface"
-   ],
+   "shows": "Legs against distant bank",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Rail corner and strapped crossbeam",
+   "shows": "Corner rail and plank bridge",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Lantern beside diagonal knee",
-   "wrong": [
-    "Binding disappears into the post leaving three disconnected flecks"
-   ],
+   "shows": "Wrapped trunk and brace pins",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Sunlit lamp on tall trunk",
-   "wrong": [
-    "Regular horizontal scratches repeat down the shaft"
-   ],
+   "shows": "Amber lantern below rope",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Underside joists and repeated lamp posts",
-   "wrong": [],
-   "small": [
-    "Far bindings also look interrupted"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B1",
-   "shows": "Open steps on angled timbers",
+   "shows": "Joists and bolted knee",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
+   "square": "B1",
+   "shows": "Stair treads on sloping beams",
+   "wrong": [],
+   "small": [
+    "Sparse rail supports leave a long open drop beside the steps."
+   ]
+  },
+  {
+   "render": 2,
    "square": "B2",
-   "shows": "Root projecting from nearest trunk",
-   "wrong": [
-    "Root starts abruptly against smooth trunk like a separate pole"
-   ],
+   "shows": "Two pillars and capped post",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Tall golden brown root",
+   "shows": "Lit trunk with a root rising up its face",
    "wrong": [
-    "Blunt upper end plainly protrudes from the tree"
+    "The broad shaft reads as fine straight boards with repeated short horizontal scratches, with little broken bark relief."
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Shaded rear supports",
+   "shows": "Shadowed legs framing bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Boat ribs and water",
+   "shows": "Boat ribs and root toe",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Bow and leg behind",
+   "shows": "Raised prow and tree base",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Forking feet of main trunk",
+   "shows": "Buttress roots and one slender fork",
    "wrong": [
-    "Same fine ruled grain from dry trunk to wet root, no waterline wear"
+    "The thick root toes carry the same smooth finish right into the water. No convincing wet growth or build-up at their forks."
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Distant root tips and pads",
+   "shows": "Water and shadowed roots",
    "wrong": [],
    "small": []
   },
@@ -260,102 +248,100 @@
   {
    "render": 3,
    "square": "A2",
-   "shows": "Corner posts and rope rail",
+   "shows": "Paired corner rails above beam",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Strapped timber and shut window",
+   "shows": "Metal straps across stair opening",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Patchwork canopy underside and bench",
+   "shows": "Canopy and market table above rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Cross members below walk",
+   "shows": "Joists on slim posts",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Stair rail and thin posts",
+   "shows": "Bridge edge at stair turn",
    "wrong": [],
-   "small": [
-    "Large vertical grain on narrow uprights"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Top flight, chains and door",
+   "shows": "Rail and chain beside upper flight",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Line of lamps under deck",
+   "shows": "Rows of lamps under deck",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Lamp behind post",
+   "shows": "Thinner post in front of wrapped tree",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Near left rail and treads",
+   "shows": "Stair edges and side rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Lower stair fronts",
+   "shows": "Sunlit nosings and open risers",
    "wrong": [
-    "Identical black split across the nose of every step"
+    "The treads repeat the same split along successive front edges."
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Diagonal rail and fluted tree base",
+   "shows": "Handrail foot against trunk",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Shutter and exposed brick over shell",
+   "shows": "Shell tips below slatted shutter",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Tied upright and upper window stays",
+   "shows": "Corner bindings and propped shutters",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Cloud above eave",
+   "shows": "Roof edge and sky",
    "wrong": [],
    "small": []
   },
@@ -369,60 +355,58 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "Patterned reed visor and wave carving",
+   "shows": "Plaster chips and woven shade",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Door canopy, cracks and corner lashings",
+   "shows": "Shop canopy on bound poles",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Open walkway to stall",
+   "shows": "Baskets and table across stair opening",
    "wrong": [],
-   "small": [
-    "Long run of nearly empty shopfronts"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Striped roof beyond counter",
+   "shows": "Striped tiles beyond stalls",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Tied sack against wall",
+   "shows": "Sack below sill",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Crate beside clear doorway",
+   "shows": "Crate beside door and mat support",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Deck overlooking stairs",
+   "shows": "Deck boards at stair opening",
    "wrong": [],
    "small": [
-    "Parallel grain strongly aligned across boards"
+    "Dark grooves line up in parallel runs across much of the deck."
    ]
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Edge rail over lamps",
+   "shows": "Rail and planking above lantern",
    "wrong": [],
    "small": []
   },
@@ -443,14 +427,14 @@
   {
    "render": 5,
    "square": "A3",
-   "shows": "Three diminishing roof peaks",
+   "shows": "Roof ridges receding behind crane",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Roof corner above grey wall",
+   "shows": "End roof against sky",
    "wrong": [],
    "small": []
   },
@@ -464,79 +448,73 @@
   {
    "render": 5,
    "square": "B2",
-   "shows": "Diagonal hoist support by wooden wall",
+   "shows": "Diagonal jib support over siding",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Crane shed and barrel stack",
+   "shows": "Woven shutter shade and stacked casks",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "Blank grey end above rail",
+   "shows": "Blind end wall beyond rail",
    "wrong": [],
    "small": [
-    "Very little variation across both stories"
+    "Similar round patches of lost render occur on both storeys."
    ]
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "Water by bank",
+   "shows": "Shore reflection",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Rope loop, lamp and cut trunk",
-   "wrong": [
-    "Only short ridges remain visible of the binding"
-   ],
+   "shows": "Rope loop above lamps and boat",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Flared roots below shadowed joists",
+   "shows": "Knee braces over shaded roots",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Lamp brackets below walk",
-   "wrong": [
-    "Bands break into small evenly spaced patches"
-   ],
+   "shows": "Amber lights and dark shafts",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "Loops hanging by shade",
+   "shows": "Hanging loops by rear window",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "Rear wall and corner ties",
+   "shows": "Pink wall and line of washing",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Receding line of upper windows",
-   "wrong": [
-    "Identical brick holes repeat at the same positions across houses"
-   ],
+   "shows": "Shuttered windows below eaves",
+   "wrong": [],
    "small": []
   },
   {
@@ -549,23 +527,21 @@
   {
    "render": 6,
    "square": "B1",
-   "shows": "Knees under back walk",
-   "wrong": [
-    "Rope disappears into each trunk between visible scraps"
-   ],
+   "shows": "Braced deck edge on tied trunks",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Drying cloth and stairs seen beneath",
+   "shows": "Laundry above stair glimpsed through legs",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Hanging net beside shutter and lamps",
+   "shows": "Hanging net and corner walk",
    "wrong": [],
    "small": []
   },
@@ -579,30 +555,30 @@
   {
    "render": 6,
    "square": "C1",
-   "shows": "Long shadows on roots",
+   "shows": "Root profiles in shadow",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Low landing beyond flared posts",
-   "wrong": [],
+   "shows": "Small platform between roots",
+   "wrong": [
+    "The legs end in much the same blunt fan of toes across the back row."
+   ],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Row of root silhouettes",
+   "shows": "Legs diminishing across lake",
    "wrong": [],
-   "small": [
-    "Very regular taper and spacing"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Bank reeds",
+   "shows": "Reeds in shallows",
    "wrong": [],
    "small": []
   },
@@ -623,16 +599,18 @@
   {
    "render": 7,
    "square": "A3",
-   "shows": "Terracotta peak and visor",
+   "shows": "Pink upper window and finial",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "Twin upper fronts with woven shades",
+   "shows": "Two cream houses with curved tiled hips",
    "wrong": [],
-   "small": []
+   "small": [
+    "Short angular segments show on the horn curves."
+   ]
   },
   {
    "render": 7,
@@ -644,74 +622,72 @@
   {
    "render": 7,
    "square": "B2",
-   "shows": "Lamp between wide shuttered bays",
+   "shows": "Bar shades with crockery and lamp",
    "wrong": [
-    "Uniform closed slats flatten both large openings"
+    "Both hatches read as screened shut behind the pots. Little depth or visible workspace for the drinking house."
    ],
    "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Corner door and upper walk",
+   "shows": "Bar return and route to stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "Stair head and paired doors",
+   "shows": "Upper flight and shop thresholds",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "Lamp against shore",
+   "shows": "Bank with one lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "Beam and braced tree legs",
-   "wrong": [
-    "Short rope fragments around lamp brackets"
-   ],
+   "shows": "Braces and legs below serving windows",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "Basket at landing and lit trunk",
+   "shows": "Basket and sacks beside capped bollard",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "Stair, shell cap, bottles and coiled line",
+   "shows": "Foot of stairs and bottles",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A1",
-   "shows": "Patched canopy below tiled peak",
+   "shows": "Patched awning below pink gable",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A2",
-   "shows": "Two upper shutters beside shed",
+   "shows": "Paired shades on pale wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A3",
-   "shows": "Striped peak and boom",
+   "shows": "Striped crane roof and jib",
    "wrong": [],
    "small": []
   },
@@ -725,27 +701,25 @@
   {
    "render": 8,
    "square": "B1",
-   "shows": "Stall frame behind rail",
+   "shows": "Stall behind rail and front lantern",
    "wrong": [],
-   "small": [
-    "Counter looks bare over most of its length"
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "B2",
-   "shows": "Boxes below shell panel",
+   "shows": "Crates between house and crane shed",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "Braced shed sill and tied corner",
-   "wrong": [
-    "Rope on trunk ends abruptly on both sides of lamp"
-   ],
-   "small": []
+   "shows": "Sill coil and lashed beam over lamps",
+   "wrong": [],
+   "small": [
+    "Rope coils look nearly identical at successive supports."
+   ]
   },
   {
    "render": 8,
@@ -757,30 +731,30 @@
   {
    "render": 8,
    "square": "C1",
-   "shows": "Boat end and lower landing",
+   "shows": "Boat tip beside landing",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C2",
-   "shows": "Flared front roots",
+   "shows": "Splayed roots under crane",
    "wrong": [
-    "Long smooth tubes show little bark or water wear"
+    "Long smooth shafts give way to nearly unvaried brown feet without visible growth at the water."
    ],
    "small": []
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "Legs beside wooded bank",
+   "shows": "Legs against pale shoreline",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "Bank vegetation",
+   "shows": "Ferns beside water",
    "wrong": [],
    "small": []
   }
