@@ -151,13 +151,13 @@ def _motif(S):
     for cx, cy, k in ((.25, .25, 1), (.75, .75, -1), (.25, 1.25, 1), (1.25, .25, 1), (-.25, .75, -1), (.75, -.25, -1)):
         u, v = (x-cx)*k, y-cy
         r, t = np.hypot(u, v*.9), np.arctan2(v, u)
-        M |= np.abs(r-(.20+.020*np.cos(6*t))) < .0075                         # ogee round each flower
+        M |= np.abs(r-(.20+.020*np.cos(6*t))) < .0115                         # ogee round each flower
         M |= (r < .060*(.62+.38*np.abs(np.cos(3*t)))) & (r > .018)
-        M |= np.abs(np.hypot(u, v)-.110-.010*np.cos(12*t)) < .0055
+        M |= np.abs(np.hypot(u, v)-.110-.012*np.cos(12*t)) < .0095
         for a in range(6):
             b = a*math.pi/3+.4
             p, q = u*math.cos(b)+v*math.sin(b)-.155, -u*math.sin(b)+v*math.cos(b)
-            M |= (p/.030)**2+(q/.011)**2 < 1
+            M |= (p/.034)**2+(q/.016)**2 < 1
         sp = np.abs(((np.log(np.maximum(np.hypot(u+.245, v), 1e-3)/.02)*1.0-np.arctan2(v, u+.245)) % (2*math.pi))-math.pi)
         M |= (sp < .55) & (np.hypot(u+.245, v) < .075)
         M |= (sp < .55) & (np.hypot(u, v+.245) < .06)
@@ -166,14 +166,19 @@ def _motif(S):
 
 def _curtain(kind):
     w, h = CELL[kind][2:]
-    base, gold = ((52, 92, 84), (146, 128, 74)) if kind == "teal" else ((170, 88, 62), (116, 42, 34))
-    S = 180
+    base, gold = ((84, 126, 112), (190, 142, 88)) if kind == "teal" else ((206, 124, 92), (132, 52, 40))
+    S = 168
     M = np.tile(_motif(S), (h//S+1, w//S+1))[:h, :w]
     nz = lambda s, lo, hi, be=1.4: field.noise(s, lo, hi, be, shape=(1024, 1024))[:h, :w]
     k = 3 if kind == "teal" else 9
     M = M*sm(nz(50+k, 20, 200, .8), -1.9, -.3)*(1-.55*sm(nz(51+k, 2, 9), .2, 1.6))                # worn off where it is handled
     C = lin(base)*(1-M[..., None]*.8)+lin(gold)*M[..., None]*.8
     y, x = np.mgrid[0:h, 0:w]
+    edge = np.minimum(np.abs(y-h*.64), np.abs(y-h*.21))
+    rich = (y > h*.64) | (y < h*.21)                             # head and foot, a second course of the figure between the first, on a deeper ground
+    M2 = np.roll(M, S//2, 1)
+    C = np.where(rich[..., None], (C*.80)*(1-M2[..., None]*.75)+lin(gold)*M2[..., None]*.75, C)
+    C = np.where(((edge < 3) | (np.abs(edge-9) < 1.5))[..., None], lin(gold)*.85, C)
     hem = y > h*.90
     band = (y > h*.84) & (y < h*.87) | (y > h*.885) & (y < h*.895)
     C = np.where(hem[..., None], lin(base)*.72, C)
@@ -192,7 +197,7 @@ def _velvet():
     nz = lambda q, lo, hi, be=1.5: field.noise(q, lo, hi, be, shape=(s, s))
     nap = sm(nz(61, 1, 8)+.55*nz(62, 9, 50), -1.1, 1.3)
     bald = sm(nz(63, 2, 14)+.5*nz(64, 30, 128, .9), 1.0, 2.2)
-    C = lin((92, 22, 24))*(1-nap[..., None])+lin((176, 44, 40))*nap[..., None]
+    C = lin((92, 22, 24))*(1-nap[..., None])+lin((150, 42, 36))*nap[..., None]
     C = C*(1-bald[..., None]*.65)+lin((128, 84, 62))*bald[..., None]*.65
     C *= (1+.16*nz(65, 40, 250, .5))[..., None]*(1-.35*sm(nz(66, 2, 10), .6, 2.))[..., None]
     return C, .0010*nz(62, 9, 50)+.0005*nz(67, 50, 250, .6)-.001*bald, np.ones((s, s), 'f4')
@@ -307,11 +312,34 @@ def netsheet(n=1024, m=14):
     return c.clip(0, 1).astype('f4'), (.0022*h+.0006*twist*h).astype('f4'), np.full((n, n), .1, 'f4'), .5, cut.astype('f4')
 
 
+def floatsheet(n=512):
+    """A blown float laid out round and up, its net apart: thin bright green at the rim's foot where the light gathers, dark through the middle, swirls and seeds in the glass, the room's two lights on its shoulder. Tint it."""
+    y, x = (np.mgrid[0:n, 0:n]+.5)/n                   # x once round, y from crown to foot
+    k = lambda s, lo, hi, be=1.3: .5*(field.noise(s, lo, hi, be, shape=(n, n)))
+    th = (1-y)*math.pi
+    L = .20+.50*sm(y, .45, .97)+.16*sm(-y, -.16, -.02)     # light from above comes out of the foot
+    sw = np.abs(np.sin((x*2+y*1.6+.5*k(71, 1, 5))*math.pi*2+2.2*k(72, 1, 7)))
+    L = L*(.74+.42*sw**3)+.05*k(73, 3, 20)
+    C = np.stack([L*.60, L*1.0, L*.86], -1)
+    C += (sm(y, .70, 1.)*.20)[..., None]*lin((214, 236, 170))
+    g = np.random.default_rng(6)
+    for _ in range(150):                               # seeds: bubbles drawn long by the blowing
+        a, b, r = g.uniform(.03, .97), g.uniform(.12, .9), g.uniform(.0025, .007)
+        d = np.hypot((x-a)*math.sin(b*math.pi)*2, (y-b)*.55)/r
+        C += (np.exp(-(d-1)**2*5)*.16-np.exp(-d*d*2)*.05)[..., None]
+    for a in (.12, .46, .80):                          # a light's own shape, bent over the shoulder
+        u, v = (x-a)*np.sin(th)*2, y-.25-.10*((x-a)*6)**2
+        q = sm(-np.abs(u), -.105, -.075)*sm(-np.abs(v), -.062, -.045)*(np.abs(u) > .008)
+        C = C*(1-.75*q[..., None])+lin((232, 240, 222))*.75*q[..., None]
+        C += (np.exp(-((u+.04)/.05)**2-((y-.78)/.03)**2)*.22)[..., None]
+    return C.clip(0, 1).astype('f4'), (.0004*k(74, 2, 12)).astype('f4'), np.full((n, n), .5, 'f4'), 1.
+
+
 OAK = wood.Wood(base=(86, 62, 42), grey=.10, smoke=.16, wear=.42, checks=.95, knots=3.2, rings=150, tool="planed", joints=False, seed=23)
 for k_, f_, s_, l_ in ((FINE, paint, N, dict(gloss=12, spec=.08, solid="cloth", cutout=True, two=True)), (NET, netsheet, 1024, dict(gloss=12, spec=.10, solid="cloth", cutout=True, two=True)),
-                       ("SrOak", lambda: wood.timber(OAK, 2048), 2048, dict(gloss=28, spec=.26, solid="wood"))):
-    stock.PAINT[k_], stock.SIZE[k_], stock.LOOKS[k_] = (f_, 2. if k_ != NET else .5), s_, l_
-stock.mesh.TILE.update({FINE: 2., NET: .5, "SrOak": 2.})
+                       ("SrOak", lambda: wood.timber(OAK, 2048), 2048, dict(gloss=28, spec=.26, solid="wood")), ("SrFloat", floatsheet, 512, dict(gloss=90, spec=.9))):
+    stock.PAINT[k_], stock.SIZE[k_], stock.LOOKS[k_] = (f_, {NET: .5, "SrFloat": 1.}.get(k_, 2.)), s_, l_
+stock.mesh.TILE.update({FINE: 2., NET: .5, "SrOak": 2., "SrFloat": 1.})
 
 
 def dark(m, col=1.):

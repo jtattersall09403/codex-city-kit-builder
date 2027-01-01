@@ -18,8 +18,8 @@
   "ARGSrdDRoseHouseRollS": "dressing, part of the building: a carpet, rolled, by the post 9, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseFrames": "dressing, part of the building: picture frames without pictures 10, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseRolls": "dressing, part of the building: carpets, rolled 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it, and jars out of a villa 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseTrunk": "dressing, part of the building: a strapped chest she cannot open, and two jars that came with it 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseTrunk": "dressing, part of the building: a strapped chest she cannot open 13, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseMatRug": "dressing, part of the building: the carpet a buyer stands on 14, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseFrame": "dressing, part of the building: posts and knees under the bedroom 15, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 16, tied, sewn or pegged where it is",
@@ -431,6 +431,35 @@
     "Skyrim.esm:0C5348"
    ],
    "why": "vases with the weed still on"
+  },
+  {
+   "id": "trunk-top-goods",
+   "role": "goods",
+   "put": {
+    "on": "trunk-top"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0C5348"
+   ],
+   "why": "two jars that came with the chest"
+  },
+  {
+   "id": "crate-top-goods",
+   "role": "goods",
+   "put": {
+    "on": "crate-top"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "_ResourcePack.esl:00011A"
+   ],
+   "why": "a jar out of a villa, in its straw"
   },
   {
    "id": "on-shelfw-goods",

@@ -102,6 +102,38 @@
    "built": true
   },
   {
+   "id": "trunk-top",
+   "role": "top",
+   "position": [
+    -1.7,
+    -1.31,
+    0.475,
+    4.71238898038469
+   ],
+   "extent": [
+    0.74,
+    0.4,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "crate-top",
+   "role": "top",
+   "position": [
+    -1.7,
+    -0.36,
+    0.30500000000000005,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.44,
+    0.4,
+    0.03
+   ],
+   "built": true
+  },
+  {
    "id": "on-shelfw",
    "role": "top",
    "position": [
@@ -755,7 +787,7 @@
    "what": "RoseHouse: carpets, rolled 11"
   },
   {
-   "id": "stilt-reed/6a99fbc35c4cb489",
+   "id": "stilt-reed/9001abca6e05e5fb",
    "mesh": "ARGSrdDRoseHouseCrate",
    "type": "STAT",
    "slot": null,
@@ -767,10 +799,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a crate with straw in it, and jars out of a villa 12"
+   "what": "RoseHouse: a crate with straw in it 12"
   },
   {
-   "id": "stilt-reed/86eca0acd2c86792",
+   "id": "stilt-reed/919a30d658594d55",
    "mesh": "ARGSrdDRoseHouseTrunk",
    "type": "STAT",
    "slot": null,
@@ -782,7 +814,7 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a strapped chest she cannot open, and two jars that came with it 13"
+   "what": "RoseHouse: a strapped chest she cannot open 13"
   },
   {
    "id": "stilt-reed/f0178a57c708274b",

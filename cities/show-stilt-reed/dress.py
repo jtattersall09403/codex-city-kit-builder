@@ -477,8 +477,10 @@ def RoseHouse(r):
                     m.tris(g, P @ M+V(x, y, .02), U, C, None if N_ is None else N_ @ M)
         return m
     d("Rolls", roll, (1.88, 2.42, 0), N, "carpets, rolled")
-    d("Crate", lambda: finery.crate(.62, .46, .32, 2), (-1.70, -.36, 0), -P2, "a crate with straw in it, and jars out of a villa")
-    d("Trunk", lambda: base.many([lambda m: [m.add(fittings.trunk(.80, .50, .50, 4, col=np.array([.88, .70, .52]))), finery.jug(m, (-.24, .06, .50), (.0, .0, 1), .38, .125, (.80, .52, .38), 2), finery.jug(m, (.10, .06, .50), Z, .27, .112, (.62, .66, .54), 1, 16), [craft.rope(m, [V(x+q*math.cos(a), .06+q*math.sin(a), .514+z) for a in np.linspace(0, math.tau, 13)], .014, REED, sides=5, tail=False, col=(.95, .84, .62)) for x, q, z in ((-.24, .062, 0), (-.24, .066, .024), (.10, .056, 0))]]]), (-1.70, -1.31, 0), W, "a strapped chest she cannot open, and two jars that came with it")
+    d("Crate", lambda: finery.crate(.62, .46, .32, 2, jars=0), (-1.70, -.36, 0), -P2, "a crate with straw in it")
+    d("Trunk", lambda: fittings.trunk(.80, .50, .50, 4, col=np.array([.88, .70, .52])), (-1.70, -1.31, 0), W, "a strapped chest she cannot open")
+    d.lay("trunk-top", (-1.70, -1.31, .505), W, .74, .40, "for sale", ["_ResourcePack.esl:000118", "Skyrim.esm:0C5348"], "two jars that came with the chest")
+    d.lay("crate-top", (-1.70, -.36, .335), -P2, .44, .40, "for sale", ["_ResourcePack.esl:00011A"], "a jar out of a villa, in its straw")
     d("MatRug", lambda: finery.carpet(1.35, 1.95, 3), (-.52, -.95, 0), .06, "the carpet a buyer stands on")
 
     def frame_():          # two posts and the beam they carry, kneed and plated: they hold the bed over the shop

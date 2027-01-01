@@ -32,3 +32,11 @@
 | A raft of small cards for reed at a yard's foot filled the heaviest squares | A tussock with a few stalks, and the game's reed rooted in it |
 | Shelves held as one piece with its goods could be neither emptied nor filled | `riverside.store` empty, goods rows at `store_levels` |
 | A held mat set at the water's own height showed only its flower | What floats lies 0.045 m over the water line |
+| A bust, a robed figure and a carved front moulded by pressing a grid of points stayed faceless lumps | `carved`: the solid written as one field and baked to one sheet (`lite/carving`), so a few thousand triangles carry the fine cut |
+| A net of cords cost its triangles and still looked like wire | `finery.net`: a cloth of knotted twine, cut out, laid double where it has fallen |
+| A rug of coloured quads showed blocks | `finery.carpet`: each knot painted in the sheet, the cloth itself only waves and frays |
+| Hewn facets on old dark timber read as tiled steps near at hand | `finery.dark`: the same timbers in a planed oak sheet with the same rows |
+| A lamp's light set inside it drew a hard disc of its foot on the floor | `light_at` a hand under the foot |
+| A rib that stood .14 m and more out of a wall shut the whole wall to furniture | Ribs of `mason.stones` .115 m deep |
+| A rope laid round a figure by its widest reach each way stood off in the air | The rope follows the hull of the slice at its height, where a ray that way leaves it |
+| A float of glass tinted over stone was a green ball | `SrFloat`: the light in its foot, the seeds and the lamps on its shoulder painted once round and up |

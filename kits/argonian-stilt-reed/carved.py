@@ -46,7 +46,7 @@ def marble(base, green=.0, foot=0.):
         c = mix(c, (.235, .215, .085), .42*ease(N1(P*.8+5)+.5*n[:, 2], .45, 1.5))
         c = c*(1-.35*ease(-k["fine"], .0010, .0032))[:, None]
         if foot:
-            c = mix(c, (.060, .085, .030), .85*ease(foot+.16*N2(P*3)-P[:, 2], -.05, .12)+green*ease(N2(P*2.3+2), .2, 1.))
+            c = mix(c, (.085, .100, .045), .72*ease(foot+.16*N2(P*3)-P[:, 2], -.05, .12)+green*ease(N2(P*2.3+2), .2, 1.))
         return c
     return paint
 
@@ -290,7 +290,7 @@ def _front(P):
 
 
 PIECES = [cv.Piece("bust", _bust, (-.24, -.16, 0), (.24, .17, .70), tris=5200, fine=_bustfine, colour=marble((.50, .46, .38)), cell=(0, 0, .5, .56)),
-          cv.Piece("figure", _figure, (-.34, -.30, 0), (.34, .24, 1.56), tris=5600, fine=_figfine, colour=marble((.42, .40, .31), .25, .42), cell=(.5, 0, .5, 1.)),
+          cv.Piece("figure", _figure, (-.34, -.30, 0), (.34, .24, 1.56), tris=5600, fine=_figfine, colour=marble((.42, .40, .31), .10, .20), cell=(.5, 0, .5, 1.)),
           cv.Piece("front", _front, (-.41, -.05, -.005), (.41, .065, .845), tris=2200, fine=lambda P, k: worn(P, k)*1.3, colour=marble((.46, .42, .33), .0, .12), open_="back", grid=.0042, cell=(0, .56, .5, .44))]
 
 
@@ -328,22 +328,35 @@ def front(m, at=(0, 0, 0), yaw=0., wide=.80, high=.84, col=1.):
 
 def roped(tall=1.50, col=1., turns=2):
     """The robed figure as a hall keeps it, a mooring rope thrown over its shoulder and round its waist. z = 0 its foot."""
+    from scipy.spatial import ConvexHull
     from stock import REED, Mesh, craft
     m = figure(Mesh(), tall=tall, col=col)
     P = np.concatenate([np.asarray(t[0]).reshape(-1, 3) for L in m.parts.values() for t in L])
 
-    def round_(z0, z1, n, out=.012):          # a rope drawn tight about the stone: for each way it looks, how far out the stone stands there
-        q = []
-        for a, z in zip(np.linspace(0, math.tau*n, 13*n+1), np.linspace(z0, z1, 13*n+1)):
-            w = z+.05*tall*math.cos(a-.6)
-            b = P[np.abs(P[:, 2]-w) < .045*tall]
-            c = b[:, :2].mean(0)
-            d = np.array([math.cos(a), math.sin(a)])
-            r = ((b[:, :2]-c) @ d).max() if len(b) else .1
-            q.append([*(c+d*(r+out)), w])
-        return [np.array(k) for k in q]
-    craft.rope(m, round_(.60*tall, .68*tall, turns), .012, REED, sides=5, tail=False, col=(.86, .74, .54))
-    craft.rope(m, round_(.84*tall, .845*tall, 1, .014), .012, REED, sides=5, tail=False, col=(.80, .68, .50))
+    def out(a, w, off):                       # the stone's hull at height w, where a ray that way leaves it: a tight rope spans the hollows
+        b = P[np.abs(P[:, 2]-w) < .045*tall][:, :2]
+        d = np.array([math.cos(a), math.sin(a)])
+        h = b[ConvexHull(b).vertices]
+        c = P[:, :2].mean(0)
+        e = np.roll(h, -1, 0)-h
+        n = np.stack([e[:, 1], -e[:, 0]], 1)
+        k = n @ d
+        return c, d, (((h-c)*n).sum(1)[k > 1e-9]/k[k > 1e-9]).min()+off
+
+    def round_(z0, z1, n, off=.011, tip=.05, drop=0.):     # drawn tight about the stone, its end let hang down it
+        A = np.linspace(-2.2, -2.2+math.tau*n, 12*n+1)
+        Z = np.linspace(z0, z1, len(A))+tip*tall*np.cos(A-.6)
+        R = [out(a, w, off) for a, w in zip(A, Z)]
+        r = np.array([k[2] for k in R])
+        r = np.maximum(r, np.convolve(np.pad(r, 1, mode="edge"), (.25, .5, .25), "valid"))
+        q = [np.array([*(k[0]+k[1]*v), w]) for k, v, w in zip(R, r, Z)]
+        for i in range(1, 5 if drop else 0):
+            w = Z[-1]-drop*i/4
+            c, d, v = out(A[-1]+.05*i, w, off+.012*(i == 1))
+            q.append(np.array([*(c+d*v), w]))
+        return q
+    craft.rope(m, round_(.575*tall, .625*tall, turns, drop=.26*tall), .012, REED, sides=5, tail=False, col=(.86, .74, .54))
+    craft.rope(m, round_(.84*tall, .85*tall, 1), .012, REED, sides=5, tail=False, col=(.80, .68, .50))
     return m
 
 

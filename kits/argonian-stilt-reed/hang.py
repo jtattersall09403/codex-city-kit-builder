@@ -1062,9 +1062,9 @@ def glassball(m, p, r=.11, col=(.40, .95, .70), near=True):
     c = p-Z*r
     A, B = np.linspace(0, 2*math.pi, 17 if near else 10), np.linspace(0, math.pi, 10 if near else 7)
     G = np.array([[c+r*V(math.sin(b)*math.cos(a), math.sin(b)*math.sin(a), -math.cos(b)) for a in A] for b in B])
-    k = (.42+.58*np.clip(1-B/math.pi*1.15, 0, 1)**1.2)[:, None, None]*(1+.12*np.sin(A*2+r*90)[None, :, None])          # the light that goes in at its shoulder gathers in its foot
-    uv = np.stack(np.broadcast_arrays(.1+r*A[None]/4, (.02+.05*B/math.pi)[:, None]), -1)          # a pale smooth ground, so that the green is seen: the glass sheet is dark but where it is lit
-    m.grid(STONE.mat, G, uv, np.clip(k*np.asarray(col, float)*np.array([.62, .92, .95]), 0, 1), True)
+    import finery  # noqa: F401  (its sheet SrFloat: blown glass laid out round and up)
+    uv = np.stack(np.broadcast_arrays(A[None]/(2*math.pi)+r*7 % 1, np.clip(B/math.pi, .004, .996)[:, None]), -1)
+    m.grid("SrFloat", G, uv, np.broadcast_to(.40+.60*np.asarray(col, float), G.shape), True)
     q, n = r*(1.045 if near else 1.09), 6 if near else 3
     for i in range(n):          # the net it lies in: diamonds that close at both ends
         for s in (-1, 1):
