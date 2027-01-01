@@ -65,7 +65,7 @@ def cagegate(w=1.22, h=2.15, seed=0):
     for z in (.10, .62, 1.16, h-.10): m.beam('iwmetal', (0, 0, z), (w, 0, z), .06 if z != 1.16 else .12, .03, uvrow=v, up=(0, 1, 0), ends=True)
     for i in range(1, n): x = w*i/n; m.beam('iwmetal', (x, 0, .05), (x, 0, h), .028, .028, uvrow=(I.v('bar', 0), I.v('bar', 1))); craft.turned(m, (x, 0, h), (0, 0, 1), [(0, .016), (.02, .03), (.05, .014), (.11, .003)], I, 'worn', 5)
     for f in (-1, 1): block(m, (w-.14, f*.03, .98), (.24, .03, .34), 'iwmetal', arris=.008, skip='', col=.8)
-    craft.hoop(m, (w-.14, -.055, 1.12), (0, 1, 0), .09, .09, .012, I, 'bar'); m.solid((w/2, 0, h/2), (w, .07, h)); return m
+    ironring(m, (w-.14, -.06, 1.10), (0, 1, 0), .045, .008); m.solid((w/2, 0, h/2), (w, .07, h)); return m
 
 
 def deckring(r0=1.55, r1=5.75, seed=0, well=None, grate=True):
@@ -179,7 +179,7 @@ def pen(w=1.9, h=2.3, deep=3.3, seed=0, scorched=False, step=0.):
         m.add(dress.muck(seed=seed % 4, half=(a-.15, deep*.42), straw=150), (0, deep*.5, .0)); from looks import WV as _
     else:
         for i in range(9): p = (g.uniform(-a+.2, a-.2), g.uniform(.4, deep-.3), .0); block(m, p, (g.uniform(.15, .4), g.uniform(.12, .3), g.uniform(.06, .16)), yaw=g.uniform(0, 3), seed=i, arris=.04, jag=.03, col=.28)
-    craft.hoop(m, (a-.06, deep-.9, .95), (1, 0, 0), .16, .16, .02, I, 'bar'); craft.pin(m, (a+.02, deep-.9, 1.04), (a-.09, deep-.9, 1.04), .018, I, 'worn')
+    ironring(m, (a-.06, deep-.9, .95), (1, 0, 0), .085); craft.pin(m, (a+.02, deep-.9, 1.04), (a-.09, deep-.9, 1.04), .018, I, 'worn')
     for j in range(2 if not scorched else 4):                               # claw marks in threes
         y, z = g.uniform(.5, deep-.6), g.uniform(.6, 1.1); [m.quad('iwearth', (a-.006, y+c*.09, z), (a-.006, y+c*.09+.018, z), (a-.006, y+c*.09+.20, z+.5), (a-.006, y+c*.09+.19, z+.5), None, .25) if False else T.facing(m, 'iwearth', [(a-.006, y+c*.09, z), (a-.006, y+c*.09+.020, z), (a-.006, y+c*.09+.20, z+.5), (a-.006, y+c*.09+.19, z+.5)], (-1, 0, 0), None, .2) for c in range(4)]
     return m
@@ -212,15 +212,21 @@ def ringpost(high=2.1, seed=0):
     from lite import hollow                                                            # noqa: F401
     m = Mesh(); g = rnd(seed, 291); craft.member(m, (0, 0, -.5), (0, 0, high), .34, .34, W, 'beam0', seed=seed, col=.74); block(m, (0, 0, -.12), (.86, .86, .24), arris=.07, jag=.02, seed=seed, skip='b')
     for z, t in ((.16, .12), (high-.14, .10)): craft.hoop(m, (0, 0, z), (0, 0, 1), .34, .34, t, I, 'strap')
-    for a, z in ((0., 1.25), (math.pi/2, .95), (math.pi, 1.45)): d = P(a, 1, 0); craft.pin(m, d*.15+[0, 0, z], d*.22+[0, 0, z], .030, I, 'worn'); craft.hoop(m, d*.235+[0, 0, z-.07], d, .15, .15, .022, I, 'bar')
+    for a, z in ((0., 1.25), (math.pi/2, .95), (math.pi, 1.45)): d = P(a, 1, 0); craft.pin(m, d*.15+[0, 0, z], d*.22+[0, 0, z], .030, I, 'worn'); ironring(m, d*.235+[0, 0, z-.07], d)
     for k in range(7): a = k*math.pi/2+g.uniform(-.1, .1); z = g.uniform(.6, 1.5); d = P(round(a/(math.pi/2))*math.pi/2, 1, 0); t = np.array([-d[1], d[0], 0]); x = g.uniform(-.1, .02); [T.facing(m, 'iwwood', [d*.174+t*(x+c*.035)+[0, 0, z], d*.174+t*(x+c*.035+.012)+[0, 0, z], d*.174+t*(x+c*.035+.05)+[0, 0, z+.36], d*.174+t*(x+c*.035+.042)+[0, 0, z+.36]], d, [(0, W.v('end', .4)), (.02, W.v('end', .4)), (.02, W.v('end', .6)), (0, W.v('end', .6))], 1.15) for c in range(4)]
     q = [(.24, 0, 1.12), (.34, .05, .60), (.52, .12, .12), (.80, .25, .03), (1.10, .18, .03), (1.35, .38, .03)]; craft.chain(m, craft.smooth_path([np.array(p) for p in q], .1) if hasattr(craft, 'smooth_path') else q, I, 'bar', .09, .012); craft.hoop(m, (1.50, .46, .03), (0, 0, 1), .30, .30, .05, I, 'strap'); m.solid((0, 0, high/2), (.38, .38, high)); return m
+
+
+def ironring(m, c, axis, r=.075, bar=.012, col=1.):
+    """A ring of round bar hanging or lying in the plane that `axis` stands on."""
+    from lite.craft import frame
+    _, x, y = frame(np.asarray(c, float), np.asarray(c, float)+np.asarray(axis, float)); craft.rope(m, [np.asarray(c, float)+x*r*math.cos(t)+y*r*math.sin(t) for t in np.linspace(0, TAU, 13)], bar, I, 'bar', sides=5, tail=False, col=col)
 
 
 def roadchain(wide=5.0, seed=0):
     """Two squat posts of stone and a chain of great links between them, with a hook at one end and a lamp-iron on the other."""
     m = Mesh()
-    for s in (-1, 1): x = s*wide/2; block(m, (x, 0, -.4), (.66, .66, .58), arris=.06, jag=.015, seed=2+s); block(m, (x, 0, .18), (.48, .48, .74), arris=.06, jag=.012, seed=4+s, skip='b'); block(m, (x, 0, .92), (.60, .60, .14), arris=.05, seed=6+s, skip=''); block(m, (x, 0, 1.06), (.36, .36, .14), arris=.07, seed=8+s, skip='b'); m.solid((x, 0, .55), (.6, .6, 1.3)); craft.hoop(m, (x-s*.28, 0, .70), (0, 1, 0), .16, .16, .03, I, 'bar')
+    for s in (-1, 1): x = s*wide/2; block(m, (x, 0, -.4), (.66, .66, .58), arris=.06, jag=.015, seed=2+s); block(m, (x, 0, .18), (.48, .48, .74), arris=.06, jag=.012, seed=4+s, skip='b'); block(m, (x, 0, .92), (.60, .60, .14), arris=.05, seed=6+s, skip=''); block(m, (x, 0, 1.06), (.36, .36, .14), arris=.07, seed=8+s, skip='b'); m.solid((x, 0, .55), (.6, .6, 1.3)); ironring(m, (x-s*.30, 0, .68), (0, 1, 0), .085, .016)
     craft.chain(m, craft.sag((-wide/2+.34, 0, .66), (wide/2-.34, 0, .66), .30, 18), I, 'bar', .20, .024); m.solid((0, 0, .5), (wide-.6, .12, .5)); return weathered(m)
 
 

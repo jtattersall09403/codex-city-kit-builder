@@ -5,7 +5,7 @@ from looks import LEAF
 from lite import climber
 from lite.mesh import Mesh
 from sheets import leaf
-CELLS = leaf.cells(LEAF); LOOK = climber.Look(cells=CELLS, leaf='iwleaf', stem='iwwood', flower=0., shade=.80, full=1.25, deep=1.15)
+CELLS = leaf.cells(LEAF); LOOK = climber.Look(cells=CELLS, leaf='iwleaf', stem='iwwood', flower=0., shade=.62, full=1.25, deep=1.15)
 
 
 def creeper(T, foot, out, wide=3., high=4., seed=0, loose=1.):
@@ -19,9 +19,10 @@ def creeper(T, foot, out, wide=3., high=4., seed=0, loose=1.):
         a, b, c, d = CELLS[cell]; lo, hi = b+(d-b)*v0, b+(d-b)*v1; mid = p+along*.55+o*.02; q = [p-across, p+across, mid+across*1.05, mid-across*1.05]; e = p+along-up*abs(np.linalg.norm(along))*.16; r = [q[3], q[2], e+across*.9, e-across*.9]; vm = lo+(hi-lo)*.55
         for P, w0, w1, s in ((q, lo, vm, .86), (r, vm, hi, 1.06)): m.quad('iwleaf', *P, [(a, 1-w0), (c, 1-w0), (c, 1-w1), (a, 1-w1)], np.array([k*s*.92]*2+[k*s]*2), [n]*4)
     for i in range(int(min(len(Q)//3, loose*13*wide*high))):
-        p = Q[int(g.integers(len(Q)))]; k = g.uniform(.80, 1.15)*np.array([.96, 1., .84]); n = (o*.6+up*.8)
+        p = Q[int(g.integers(len(Q)))]; k = g.uniform(.50, .84)*np.array([.94, 1., .74]); n = (o*.6+up*.8)
         if g.random() < .55:                                                # a shoot that hangs free, tip down
             h = g.uniform(.28, .62); half = g.integers(2); a, b, c, d = CELLS['trails']; w = h*.13; x0, x1 = (a, (a+c)/2) if half else ((a+c)/2, c); q = p+o*g.uniform(.03, .10); e = q-up*h+o*g.uniform(.02, .10)+t*g.normal(0, .05); f = t*math.cos(g.uniform(-.7, .7))+o*g.uniform(-.5, .5)
             m.quad('iwleaf', e-f*w, e+f*w, q+f*w, q-f*w, [(x0, 1-d), (x1, 1-d), (x1, 1-b), (x0, 1-b)], np.array([k, k, k*.75, k*.75]), [n]*4)
         else: h = g.uniform(.22, .44); a = g.uniform(-1.2, 1.2); d = t*math.sin(a)+up*math.cos(a)*.7+o*g.uniform(.45, .9); d /= np.linalg.norm(d); s = np.cross(d, o); s /= np.linalg.norm(s); card(p, d*h, s*h*.34, 'bush', 1., .0, k, n)
+    m.parts['iwleaf'] = [(P, U, np.clip(C*np.array([.80, .86, .70]), 0, 1), N) for P, U, C, N in m.parts['iwleaf']]          # Skyrim's ivy is dark: a bright even green reads as plastic
     return m
