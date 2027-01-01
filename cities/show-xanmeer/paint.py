@@ -46,7 +46,7 @@ def own(name):
     if name == 'XanRelief': c, h, s, m = trim.relief(); return bleach(c*1.2, .8, 4), h*2.2, s, m
     if name == 'XanMetal': return metal.pair(*look.METALS)
     if name == 'XanWood': return wood.timber(look.TIMBER, n=2048)
-    if name == 'XanEmber': return embers.embers()
+    if name == 'XanEmber': c, h, s, m, _, g = embers.embers(); return c, h, s, m, g
     if name == 'XanWeave': return weave.weave()
     if name == 'XanRoot': return root.sinew(bark=((30, 26, 20), (80, 69, 54), (126, 112, 90)), moss=.34)
     if name == 'XanFibre': return fibre.sheet(look.FIBRE)
