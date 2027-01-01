@@ -323,9 +323,9 @@ def strangler(height=4.6, reach=2.74, lip=.46, width=.64, drop=1.8, seed=1):
         knots = []
         for t in np.linspace(0, 1, 10):
             a = angle+t*3.3
-            x = (reach+.25)*(1-t)**2.8-width*.22+.16*math.cos(a)
+            x = (reach+.48)*(1-t)**2.5-width*.22+.16*math.cos(a)
             y = .57*(1-t)+.16*math.sin(7*t)+.19*math.sin(a)
-            z = (height+.31)*(1-t)+t*(lip+.43)
+            z = (height+.06)*(1-t)+t*(lip+.43)
             knots.append((x, y, z))
         r = .19 if i%3 == 0 else rng.uniform(.063, .12)
         if i in (2, 5):
@@ -340,7 +340,7 @@ def strangler(height=4.6, reach=2.74, lip=.46, width=.64, drop=1.8, seed=1):
         drift = rng.uniform(-.48, .54)
         nose = -width-r*.31
         fall = drop*rng.uniform(.52, 1.17)
-        knots += [(-width*.46, y*.39, lip+.19), (-width*.75, y*.83, lip+r*.36),
+        knots += [(-width*.56, y*.46, lip+.18), (-width*.85, y*.81, lip+r*.39),
                   (nose, y, lip+.047), (nose-.07, y+drift*.66, lip*.6),
                   (nose, y+drift, -.055), (-width*.51, y+drift*.66, -.13),
                   (-.021, y+drift*.45, -.27), (-.056, y+.12, -fall*.63),
@@ -353,6 +353,14 @@ def strangler(height=4.6, reach=2.74, lip=.46, width=.64, drop=1.8, seed=1):
                                 (-.092, v+u*.33, -.51), (-.055, v+u, -fall*.79),
                                 (.044, v+u*.81, -fall*.97)]
             strand(tips, r*.31, .002, 40+i*3+j, 4)
+        # Thin tips find separate seams rather than returning in a bundle.
+        for j in (-1,1):
+            v = y+j*rng.uniform(.25,.89)
+            twig = np.asarray([knots[13], (nose-.07,y+drift*.25,.066),
+                               (nose,y+drift*.6,-.09), (-width*.59,v,-.21),
+                               (-.041,v,-.33), (-.035,v+j*.13,-fall*.68),
+                               (.018,v+j*.36,-fall*.87)])
+            grown.root(m, twig, .018, .001, look.BARK, seed=i*21+j, sides=3)
     # Fluted skirt of a strangler. Longitudinal ridges thicken into
     # buttresses above the parapet and fold down over its projecting face.
     t, a = np.meshgrid(np.linspace(0,1,15),np.linspace(0,math.tau,33),indexing='ij')
@@ -386,7 +394,7 @@ def split_flags(w=4*U, d=3*U, seed=1, size=1.15):
         centre = p[0,2]
         growth = np.clip(.39+noise(p,6,seed)+noise(p,16,seed+2)*.46,0,1)
         colour[:,:2] *= 1-growth.reshape(p.shape[:2])[:,:2,None]*(.56,.23,.69)
-        if rng.random() < .37:
+        if rng.random() < .13:
             continue
         j = rng.integers(len(edge))
         a,b = edge[j], edge[(j+1)%len(edge)]
@@ -394,11 +402,19 @@ def split_flags(w=4*U, d=3*U, seed=1, size=1.15):
         across = np.clip(.5+rng.normal(0,.16,len(q)),.07,.93)
         base = a+(b-a)*across[:,None]
         line = base+(centre-base)*q[:,None]
-        line[:,2] += .001
+        line[:,2] += .002
         delta = np.gradient(line, axis=0)
         normal = np.stack([-delta[:,1],delta[:,0],0*q],1)
         normal /= np.maximum(np.linalg.norm(normal,axis=1,keepdims=True),1e-7)
-        rim = normal*(.001+.008*(1-q)**1.45)[:,None]
+        rim = normal*(.0015+.012*(1-q)**1.2)[:,None]
         face = np.stack([line-rim,line+rim],1)
-        m.grid(SLAB,face,face[...,:2]/4, (.18,.19,.115),flip=True)
+        m.grid(SLAB,face,face[...,:2]/4, (.12,.12,.075),flip=True)
+        # A finer split turns back from the main one towards the corner.
+        u = np.linspace(0,1,6)[:,None]
+        branch = (1-u)*line[6]+u*(a+[0,0,.002])
+        branch += u*(1-u)*(b-a)*rng.uniform(-.32,.32,(len(u),1))
+        w_ = np.cross(branch[-1]-branch[0],[0,0,1])
+        offset = (.005-.004*u)*w_/max(1e-6,np.linalg.norm(w_))
+        face = np.stack([branch-offset,branch+offset],1)
+        m.grid(SLAB,face,face[...,:2]/4,(.16,.15,.096))
     return m

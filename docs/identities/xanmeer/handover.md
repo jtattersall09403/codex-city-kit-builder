@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall four new coil variants and shallow neck relief in carved.py. Next the rootlets and landing.
+**In hand** — WaterHall ninth revision ready for review. Rebuild records and draw the hall. Compare all revised squares.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
