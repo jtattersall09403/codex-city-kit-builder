@@ -18,6 +18,18 @@ The path climbs between pieces of the south half of the dome. Three loose books 
 
 ![Open and broken flowers along the dome](gandranen-flowers.jpg)
 
+## Where the stair meets the dome
+
+The covered stair rises from the doorway to the eastern spring of the dome. The arch on its outer wall is blind. The entrance is under the hanging roots.
+
+![The returning arch seen from the east](gandranen-return.jpg)
+
+![Vault climbing toward the dome](gandranen-hood.jpg)
+
+![The doorway under its roots](gandranen-canopy.jpg)
+
+![Broken beds over the gallery](gandranen-break-detail.jpg)
+
 ## The reading floor
 
 Eleven teaching volumes sit on open boards in the lower gallery. A copy of *Brief History of the Empire* is on the reading table. Two narrow bands of stone carry the upper gallery past the break in the shell.

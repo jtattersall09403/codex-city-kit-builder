@@ -731,3 +731,7 @@ Verified 10,044 exterior and 8,208 interior points, 1,069 models, 94 far version
 ### 01:20 UTC · returning the doorway to the shell
 
 The previous export 7cfc69c62 matched 1,225 hashes. Posted the pair on PR 26. The two new side cameras revealed a featureless wall. Turned the arch around the east corner and joined the stair hood to the east spring of the shell. Checked the arch collision from the front and both sides, raised the first three courses clear of the door and kept the shortest flags at the sides. The broken crown has projecting beds and the lower bank has worn grooves running over the same grade. Compared the surface normals, triangular area and all 177 grit placements. Retained the stacks untouched. Both routes, 24 goods groups and 112 stock tests passed. About 33 minutes since the last allowance reading, leaving about 7.1 points on the faster estimate.
+
+### 01:26 UTC · Gandranen passed at full width
+
+Viewed all six sheets of the fresh comparison. Whole 96, mean of eight squares 96.375. The threshold and path centre remain at 92 and 94. Kept all eight passed spaces. The combined export is running. Next take Gemin in order. About 39 minutes into the new 9 point reading, leaving roughly 6.8 at the faster historical rate.
