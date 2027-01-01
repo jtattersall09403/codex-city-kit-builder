@@ -241,6 +241,32 @@ def sledge(L=1.9, w=.85, load=True, seed=1, padded=False):
             from lite import drape
             drape.cushion(m, (0., .02, .175), 1.04, 1.51, .155, look.WEAVE,
                           seed=seed, dent=.42, n=11, hem=True, col=(1.,.84,.60))
+            # The stolen cheek of a relief is cradled on the slab,
+            # face up between the two ropes.
+            import carved
+            carving = Mesh()
+            carved.laid(carving, 'mask_old', 1.16)
+            A = np.array([[1.,0.,0.],[0.,0.,1.],[0.,-1.,0.]])
+            for mat, rows in carving.parts.items():
+                for P, uv, col, normal in rows:
+                    m.parts.setdefault(mat, []).append((P @ A.T+(-.02,-.035,.882),uv,col,normal @ A.T))
+            # The outer layer is loosely tied beneath the compressed pad.
+            drape.cushion(m, (0.,.05,.145), 1.14, 1.60, .125, look.WEAVE,
+                          seed=seed+7, dent=.55, n=9, hem=True, col=(.76,.63,.46))
+            g = np.random.default_rng(seed)
+            for sign in (-1,1):
+                for y in (-.57,-.29,-.01,.27,.55):
+                    cover.fringe(m, (.48*sign,y-.15,.23), (.48*sign,y+.15,.23),
+                                 (sign,0,-.52), .24, (sign*.4,0,1), look.REED, g=g)
+                for x in (-.31,0.,.31):
+                    cover.fringe(m, (x-.16,.70*sign,.23), (x+.16,.70*sign,.23),
+                                 (0,sign,-.62), .25, (0,.42*sign,1), look.REED, g=g)
+                for y in (-.83,.79):
+                    for j in range(4):
+                        u = sign*w*.40+.018*(j-1.5)
+                        craft.rope(m, [(u,y-.05,.066),(u,y-.068,.17),(u,y-.05,.204),
+                                       (u,y+.05,.204),(u,y+.07,.12),(u,y+.045,.054)],
+                                   .009, look.REED, sides=5, tail=False)
         else:
             X, Y = np.meshgrid(np.linspace(-.47, .47, 7), np.linspace(.70, -.66, 9)); Z = .215+.035*np.random.default_rng(seed).random(X.shape)-.16*np.clip(np.abs(X)-.40, 0, 1)*3; cover.mat_over(m, np.swapaxes(np.stack([X, Y, Z], -1), 0, 1)[::-1], look.REED, 0., .09, True, .03, .9, (0, 0, 1), seed)      # the reed mat it is bedded on
         for g in (-1, 1): craft.member(m, (g*.385, -.52, .225), (g*.385, .60, .225), .055, .075, look.WOOD, 'beam0', seed=seed+g); [block(m, (g*.385, y, .255), (.05, .035, .09), None, .006, '', 'XanWood', .7, R) for y in (-.40, .05, .48)]      # the chocks it is wedged between
