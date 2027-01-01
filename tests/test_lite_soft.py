@@ -197,3 +197,10 @@ def test_a_ceiling_in_rolls_goes_dark_between_its_bundles():
 def test_a_hearth_of_boulders_stands_higher_than_a_ring_of_cobbles_for_no_more():
     M = craft.Stock('mud', dict(all=(0, 1)), 2., 'soil'); a = tris(made(H.ring, (0, 0, 0), .48, E, W, 'stone', size=.135, seed=4, bed=M)[0]); b_, _ = made(H.ring, (0, 0, 0), .46, E, W, 'stone', size=.175, seed=4, bed=M, bed_col=(.6, .5, .4), boulders=True); b = tris(b_); s, c = tris(b_, 'stone'), tris(b_, 'mud')
     assert len(b) < 1.05*len(a) and .14 < c[..., 2].max() < .28 and s[..., 2].min() < .01 and np.hypot(s[..., 0], s[..., 1]).max() < .80
+
+
+def test_mud_stops_at_a_hatch_and_lies_whole_beside_it():
+    from lite import cover
+    from sheets import mire
+    m, _ = made(cover.mire, (0, 0, 0), 2., 1.6, mire.stock('m'), .2, 3, n=18, clods=.01, clear=[(.35, -.5, 1.2, .5)]); T = tris(m); g = np.random.default_rng(1).dirichlet((1, 1, 1), 40); P = np.einsum('ij,tjk->tik', g, T).reshape(-1, 3); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
+    assert not ((P[:, 0] > .36) & (P[:, 0] < 1.19) & (abs(P[:, 1]) < .49)).any() and (n[:, 2] > -1e-9).all() and ((P[:, 0] < .3) & (abs(P[:, 1]) < .4)).mean() > .3
