@@ -17,8 +17,9 @@ def test_each_scene_and_room_is_held_against_a_study(tmp_path, monkeypatch):
     (s/'mill.jpg').write_text(''); (c/'pair.jpg').write_text('')
     row = dict(of=['mill', 'Loft'], picture='mill.jpg', against='cities/show-x/pair.jpg', verdict='short', says='bare walls')
     put = lambda **k: (s/'studies.json').write_text(json.dumps([row | k]))
-    put(); assert studied.check('show-x', tmp_path) == ['mill, Loft: still short of its study: bare walls']
-    put(verdict='equal'); assert 'square by square' in studied.check('show-x', tmp_path)[0]
-    import closeup; monkeypatch.setattr(closeup, 'faults', lambda *a: []); assert studied.check('show-x', tmp_path) == []
+    import ownlook as o; real = o.faults; monkeypatch.setattr(o, 'faults', lambda *a: []); put(); assert studied.check('show-x', tmp_path) == ['mill, Loft: still short of its study: bare walls']
+    put(verdict='equal'); assert 'square by square' in studied.check('show-x', tmp_path)[0]; monkeypatch.setattr(o, 'faults', real)
+    import closeup, ownlook; monkeypatch.setattr(closeup, 'faults', lambda *a: []); assert 'gone over' in studied.check('show-x', tmp_path)[0]
+    monkeypatch.setattr(ownlook, 'faults', lambda *a: []); assert studied.check('show-x', tmp_path) == []
     put(verdict='equal', against='gone.jpg'); assert 'side by side' in studied.check('show-x', tmp_path)[0]
     put(verdict='equal', picture=None, dropped='three weak tries'); assert studied.check('show-x', tmp_path) == []
