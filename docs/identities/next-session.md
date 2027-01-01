@@ -18,6 +18,8 @@ Take the shared cures before you build: docs/identities/surfaces/take.md and you
 
 No kit is made for one place alone: for each part you add, ask what its general case is, and make that (docs/light-kit.md, "Use, extend or make new").
 
+`python tools/register.py scores` says how good your kit is now and what is short, poorest first. Each reading you keep updates it: push it each time.
+
 Begin with a reading. What your handover lists as changed after the last reading is drawn and read before you build anything. Then take what is nearest to 95 to its end, and one room at a time.
 
 Read the README's "What the study is held against" and "Water, and anything that moves" before the first round.
