@@ -710,7 +710,10 @@ def _press_oak():
 def press(w=1.16,deep=.82,high=1.68):
     """Pin vise on a stone bed. Four splayed braces carry the screw's load."""
     from lite import craft
+    from dataclasses import replace
+    from sheets import metal
     oak=_press_oak()
+    bronze=replace(BRONZE,metres=metal.METRES)
     m=Mesh()
     for q in (-1,1):
         x=q*(w/2-.094)
@@ -718,8 +721,8 @@ def press(w=1.16,deep=.82,high=1.68):
         for j in (-1,1):
             craft.member(m,(x,j*.081,.74),(x,j*(deep/2-.053),.123),.095,.135,oak,"beam0",arris=.007)
         for z in (.605,high-.334):
-            craft.hoop(m,(x,0,z+.0335),(0,0,1),.158,.214,.067,BRONZE,"strap",up=(0,1,0))
-            craft.pin(m,(x,-.117,z+.0335),(x,.117,z+.0335),.011,BRONZE,"plate",8)
+            craft.hoop(m,(x,0,z+.0335),(0,0,1),.158,.214,.067,bronze,"strap",up=(0,1,0),col=1.31)
+            craft.pin(m,(x,-.117,z+.0335),(x,.117,z+.0335),.011,bronze,"plate",8,col=1.33)
         # Bury the low toe of each angled tenon above the yoke soffit
         # (high-.217), keeping the inner corner clear of the spindle.
         craft.member(m,(x,0,high-.519),(x*.39,0,high-.155),.106,.132,oak,"beam0",
@@ -727,21 +730,22 @@ def press(w=1.16,deep=.82,high=1.68):
         for face in (-1,1):
             # Seated washer with a rolled rim and peened pin through both leaves.
             craft.turned(m,(x,face*.124,high-.106),(0,face,0),
-                         [(0,.058),(.013,.061),(.02,.057),(.022,.032)],
-                         BRONZE,"strap",10,col=.78,cap=False)
-        craft.pin(m,(x,-.146,high-.106),(x,.146,high-.106),.023,BRONZE,"plate",10)
+                         [(0,.058),(.013,.061),(.020,.057),(.023,.052),(.022,.032)],
+                         bronze,"bar",12,col=np.broadcast_to(
+                             np.array([.52,.90,1.78,1.29,.56])[:,None],(5,13)),cap=False)
+        craft.pin(m,(x,-.146,high-.106),(x,.146,high-.106),.023,bronze,"plate",10,col=1.42)
         for j in (-1,1):
             craft.pin(m,(x-.056,j*.278,.211),(x+.056,j*.278,.211),.021,BRONZE,"bar",6)
         # The end hoops arrest the split running out from each pin.
-        craft.hoop(m,(q*w*.49,0,high-.111),(1,0,0),.269,.212,.038,BRONZE,"strap")
-        craft.pin(m,(q*w*.49,-.146,high-.158),(q*w*.49,.146,high-.158),.009,BRONZE,"bar",7)
+        craft.hoop(m,(q*w*.49,0,high-.111),(1,0,0),.269,.212,.038,bronze,"bar",col=1.37)
+        craft.pin(m,(q*w*.49,-.146,high-.158),(q*w*.49,.146,high-.158),.009,bronze,"bar",7)
         craft.turned(m,(x,0,high-.011),(0,0,1),[(0,.063),(.016,.063),(.023,.051),
-                     (.043,.047),(.048,.04)],BRONZE,"bar",7)
+                     (.043,.047),(.048,.04)],bronze,"bar",7)
     # Thrust bearing below the crossbar and socket in the hammer.
     for z,scale in ((.74,1.),(high-.257,.82)):
         craft.turned(m,(0,0,z),(0,0,1),[(t,r*scale) for t,r in
                      [(0,.143),(.012,.143),(.018,.117),(.033,.112),(.043,.112)]],
-                     BRONZE,"strap",11,col=.77)
+                     bronze,"strap",11,col=1.02)
     g=bays.rng("clamp")
     # The later repair plates cross the mortises and wrap onto the feet.
     for q in (-1,1):
@@ -767,7 +771,7 @@ def press(w=1.16,deep=.82,high=1.68):
                 v=side*.108
                 bead(m,[(x0,v,.114),(x0+.006,v,.19),
                         (x0-.002,v,.31),(x0+.002,v,g.uniform(.36,.66))],
-                     .0043,DARK,n=4,tone=.48,taper=[1.34,.86,.54,.07])
+                     .0043,DARK,n=3,tone=.48,taper=[1.34,.86,.54,.07])
                 if j%2:
                     craft.member(m,(x0,side*.098,.344),
                                  (x0+q*.024,side*.136,.148),
@@ -779,16 +783,39 @@ def press(w=1.16,deep=.82,high=1.68):
             c*=1.-damp[...,None]*np.array([.27,.21,.34])
             if rows is m.parts[oak.mat]:
                 c*=1.61
-    # Turn a stop on the spindle above and below the sliding tommy bar.
+    # Both ends of the spindle are buried in the bearings. Sink the
+    # roots of each flank into it and spend the hidden faces on the arc.
     craft.turned(m,(0,0,.74),(0,0,1),[(0,.078),(high-.83,.078)],
-                 BRONZE,"plate",16,col=.73)
-    craft.turned(m,(0,0,high-.102),(0,0,1),
-                 [(0,.077),(.111,.077),(.119,.095),(.131,.095),(.138,.079),
-                  (.19,.081),(.307,.081),(.322,.087),
-                  (.332,.066)],BRONZE,"plate",14,col=.89)
-    a=np.linspace(0,pi*26,183)
-    bead(m,np.stack((.083*np.cos(a),.083*np.sin(a),.749+(high-.983)*a/a[-1]),1),
-         .015,BRONZE.mat,(0,0,1.),tone=1.61,n=4)
+                 BRONZE,"plate",24,col=.73,cap=False)
+    a=np.linspace(0,pi*26,13*24+1)
+    z=.749+(high-.983)*a/a[-1]
+    radius=np.tile([.075,.098,.075],(len(a),1))
+    # Run out inside the tapered top bearing, clear of its shoulder.
+    radius[-6:,1]=np.linspace(.098,.084,6)
+    thread=np.stack((np.cos(a)[:,None]*radius,np.sin(a)[:,None]*radius,
+                     z[:,None]+[-.017,0.,.017]),2)
+    uv=np.stack(np.broadcast_arrays((.09*a/bronze.metres)[:,None],
+                                     bronze.v("worn",[.04,.5,.96])),2)
+    # Oxide survives in the roots. The nut polishes only the crest.
+    colour=np.column_stack((.54+0*a,1.68+.23*np.sin(2.3*a),.65+0*a))
+    m.grid(bronze.mat,thread,uv,colour,back=True)
+    # Rolled lips and a pair of recessed seats around the handle.
+    # Use the whole edged row between the seats, with a rubbed return.
+    for profile,row,tints in [
+            ([(0,.077),(.111,.077),(.119,.095),(.131,.095),(.138,.079)],
+             "worn",[.52,.76,1.47,1.59,.59]),
+            ([(.138,.079),(.148,.083),(.158,.081),(.292,.081),(.301,.079)],
+             "strap",[.59,1.45,.82,1.19,.59]),
+            ([(.301,.079),(.307,.081),(.322,.087),(.332,.066)],
+             "worn",[.59,.93,1.61,.87])]:
+        craft.turned(m,(0,0,high-.102),(0,0,1),profile,bronze,row,18,
+                     col=np.broadcast_to(np.array(tints)[:,None],(len(tints),19)),
+                     cap=False)
+    # Close just the exposed end in the same frame as craft.turned.
+    a=np.linspace(0,2*pi,18,endpoint=False)
+    rim=.066*np.stack((np.sin(a),np.cos(a)),1)[::-1]
+    m.poly(bronze.mat,np.column_stack((rim,np.full(len(a),high+.230))),
+           rim+[.5,bronze.v("plate",.5)],.89)
     centre=np.array([0.,0.,high+.153])
     axis=unit((.39,.10,0.))
     stop=[(.17,.031),(.331,.033),(.359,.032),(.37,.041),
@@ -797,7 +824,7 @@ def press(w=1.16,deep=.82,high=1.68):
                  oak,"beam0",10,col=1.82)
     for q in (-1,1):
         craft.turned(m,centre,q*axis,[(.334,.032),(.337,.036),(.352,.036),(.355,.031)],
-                     BRONZE,"strap",10,col=.91,cap=False)
+                     bronze,"bar",10,col=1.19,cap=False)
     m.solid((0,0,.38),(w,deep,.76))
     m.solid((0,0,high*.5+.35),(w,.35,high-.59))
     return m

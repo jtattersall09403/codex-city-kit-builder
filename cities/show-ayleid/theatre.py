@@ -20,9 +20,11 @@ def outside():
     for i in range(12):
         a = math.pi/24+i*math.pi/12
         s = ("whole", "worn", "worn", "broken", "whole", "worn", "whole", "worn", "broken", "worn", "whole", "broken")[i]
-        P.put(f"AySeats{s.title()}{i % 3}{'Aisle' if i in (2, 9) else ''}", lambda s=s, i=i: roots_ay.patina(W.seats(state=s, seed=i % 3, aisle=i in (2, 9)),seed=i%3), 0, 0, Z, a)
+        seat = f"AySeats{s.title()}{i % 3}{'Aisle' if i in (2, 9) else ''}"
+        P.put(seat, lambda s=s, i=i: roots_ay.patina(W.seats(state=s, seed=i % 3, aisle=i in (2, 9)),seed=i%3), 0, 0, Z, a)
         if s == "broken":
-            P.put(f"AySeatRunner{i%3}", lambda: W.cascade(i%3, rows=8, r0=9.1), 0,0,Z+.84,a)
+            P.put(f"AySeatRunner{i%3}", lambda: W.cascade(i%3, rows=8, r0=9.1,
+                  host=P.PIECES[seat]), 0,0,Z+.84,a)
         P.put(f"AyWalk{i%3}", lambda i=i: verge_ay.walk(i%3), 0, 0, Z+4.2, a)
         h = (0, 0, 2.6, 0, 0, 0, 0, 1.7, 0, 0, 3.4, 0)[i]
         P.put(f"AyColumn{h or 'Ring'}Rim{i%3}", lambda h=h, i=i: verge_ay.column(h, i%3), 17.4*math.cos(a), 17.4*math.sin(a), Z+4.34, a)
@@ -336,6 +338,21 @@ def inside():
             h.refs.remove((key,x,y,z,a))
             seed=int(y//3)%3
             h.put(f"AyChoirPaving{seed}",lambda:W.choir_paving(seed),x,y,z)
+    # Water follows the outer stair and the two end chambers.
+    for index,(key,x,y,z,t) in enumerate(h.refs[:]):
+        if 28.5 < y < 58.5:
+            continue
+        seed = (round(x/1.5)+round(y/1.5)+round(z/1.5))%3
+        if key.startswith("AyPier"):
+            upper = key.startswith("AyPierUp")
+            arc = key[8 if upper else 6:].lower()
+            make = lambda arc=arc,seed=seed,upper=upper: guard.pier(arc,seed,upper)
+        elif key.startswith("AyWallPlain") or key in ("AyWallBraid","AyStripTop","AyStripMid"):
+            make = lambda key=key,seed=seed: guard.lining(key,seed)
+        else:
+            continue
+        h.put(f"AyWet{key[2:]}_{seed}",make,x,y,z,t)
+        h.refs[index] = h.refs.pop()
     return reach_ay.fit(h)
 
 

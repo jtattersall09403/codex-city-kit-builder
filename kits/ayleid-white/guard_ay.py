@@ -95,7 +95,7 @@ def fittings(w=1.8,h=2.1,d=.52,hand=1):
 
 def breach(seed=2):
     """The wall's torn arris and an old root wedged between the beds."""
-    m = bays.wall("broken",seed)
+    m = bays.wall("broken",seed,recess=True)
     g = bays.rng(f"jammed-{seed}")
     cover = bays.m_cover(m)
     # The original aperture is already cut out. Split off corners of its lip,
@@ -106,9 +106,9 @@ def breach(seed=2):
         s = g.uniform(.067,.174)
         nave._chips(m,g,at-[0,.018,.042],(s,.134,s*1.53),g.uniform(.71,.98),5)
     for j,points in enumerate([
-            [(-.19,-.37,2.69),(-.26,.09,2.45),(-.05,.248,2.13),(.28,.19,1.99),
+            [(-.19,-.87,2.69),(-.26,.09,2.45),(-.05,.248,2.13),(.28,.19,1.99),
              (.53,.067,1.56),(.52,.188,1.19),(.37,.208,.81),(.48,-.11,.63)],
-            [(-.17,-.39,2.53),(-.18,.18,2.33),(-.54,.174,2.1),(-.77,.033,1.87),
+            [(-.17,-.98,2.53),(-.18,.18,2.33),(-.54,.174,2.1),(-.77,.033,1.87),
              (-.81,.187,1.56),(-.56,.20,1.26),(-.68,.036,.82)]]):
         line = roots._curve(np.asarray(points),34)
         roots._root(cover,line,np.linspace(.134-.038*j,.013,len(line)),9,j,1.54)
@@ -138,4 +138,99 @@ def stair_door():
     for q in (-1,1):
         a,b = sorted((q*.812,q*1.42))
         slab(m,WHITE,a,-.639,b,-.297,-.317,.002,.012,.79)
+    return m
+
+
+def lining(key, seed):
+    """Staggered marble facing, with wet joints under the carved strings."""
+    g = bays.rng(f"facing {key}{seed}")
+    upper = key.startswith("AyStrip")
+    if upper:
+        m = bays.strip(key[7:].lower())
+        levels = [0.,.66] if key=="AyStripTop" else [0.,.79,1.5]
+    else:
+        braid = key=="AyWallBraid"
+        m = bays.wall(seed=0 if braid else int(key[-1]),carved=braid)
+        levels = [.42,1.41,2.48,3.69]
+    # The original continuous face is mortar in the open joints.
+    for _,_,colour,_ in m.parts[WHITE][:1]:
+        colour *= .24
+    leaks = g.uniform(-1.25,1.25,3)
+    for row,(low,high) in enumerate(zip(levels,levels[1:])):
+        n = 2+(row+seed)%2
+        edges = np.linspace(-1.5,1.5,n+1)
+        edges[1:-1] += g.uniform(-.19,.19,n-1)
+        for a,b in zip(edges,edges[1:]):
+            # Each slab has an irregular arris, a split corner, and a
+            # damp trail crossing its face from the course above.
+            x = np.array([b,b-.06,(a+b)/2,a+.06,a])
+            z = np.array([low,low+.06,high-.06,high])
+            X,Z = np.meshgrid(x,z)
+            y = g.uniform(.017,.025)
+            Y = np.full_like(X,y)
+            Y[[0,-1],:] = Y[:,[0,-1]] = -.004
+            X[:,1] += g.uniform(.009,.043,4)
+            X[:,-2] -= g.uniform(.009,.043,4)
+            Z[1] -= g.uniform(.012,.042,5)
+            Z[2] += g.uniform(.012,.042,5)
+            k = g.choice([1,3])
+            X[1,k] += .075*(2-k)
+            Z[1,k] += .063
+            Y[1,k] *= .61
+            p = np.stack([X,Y,Z],2)
+            uv = p[...,[0,2]]/4+g.uniform(0,1,2)
+            wet = np.exp(-((X[...,None]-leaks+.04*np.sin(Z[...,None]*4))/.20)**2).max(2)
+            wet *= np.clip(.38+.66*(Z-low)/(high-low),0,1)
+            c = g.uniform(.84,1.13)*(1-wet[...,None]*[.55,.45,.63])
+            c[Y<0] *= .23
+            c[1,k] *= .57
+            m.grid(WHITE,p,uv,c,False)
+    return m
+
+
+def pier(arc, seed, upper=False):
+    """Shaft drums. Flutes stop on the original collar and capital chords."""
+    m = Mesh()
+    g = bays.rng(f"fluting {arc}{seed}")
+    a0,a1,n = {"half":(0,np.pi,7),"in":(0,np.pi/2,4),"out":(-np.pi/2,np.pi,9)}[arc]
+    if upper:
+        profile = [(.42,0,"plain"),(.30,.10,"plain"),(.30,bays.UP-.22,"flutes"),(.42,bays.UP,"mould")]
+        rings, drums = ((0,2),(2,4)), (1,)
+    else:
+        profile = bays.shaft()
+        rings, drums = ((0,4),(4,8),(8,len(profile))), (3,7)
+    for i,j in rings:
+        bays.spun(m,(0,0,0),profile[i:j],n,a0,a1)
+    a = np.linspace(a0,a1,4*n+1)[None,:]
+    flute = (.5+.5*np.cos(2*np.pi*n*(a-a0)/(a1-a0)))**1.7
+    for i in drums:
+        r,z,_ = profile[i]
+        end,top,_ = profile[i+1]
+        joint = g.uniform(.34,.68)*(top-z)+z
+        h = np.array([z,z+.048,joint-.036,joint,joint+.028,top-.054,top])[:,None]
+        depth = np.array([0,1,1,.17,.92,1,0])[:,None]
+        radius = r+(end-r)*(h-z)/(top-z)+depth*(flute-.54)*.046
+        radius[3] -= .025
+        p = np.stack(np.broadcast_arrays(radius*np.cos(a),radius*np.sin(a),h),2)
+        if upper:
+            # From the floor these short extensions need the fluted outline
+            # only. Keep both returns and use the plain strip of their atlas.
+            p = p[[0,1,-2,-1]]
+        for row in (0,-1):
+            for k in (1,2,3):
+                p[row,k::4] = (p[row,:-1:4]*(4-k)+p[row,4::4]*k)/4
+        if upper:
+            v0,v1 = bays.band("plain")
+            v = v0+(v1-v0)*(p[...,2]-z)/(top-z)
+            uv = np.stack(np.broadcast_arrays(a*.29/4,v),2)
+            col = np.array([.63,.96,1.,.7])[:,None]*(.69+.34*flute)
+            m.grid(TRIM,p,uv,col)
+            return m
+        wet = np.clip(.14+.38*np.sin(7*a+seed)+.19*np.cos(12*a+3*h)-.18*h,0,1)
+        shade = np.array([.54,.84,.99,.26,.9,1.,.61])[:,None]*(.72+.38*flute)
+        tint = shade[...,None]*(1-wet[...,None]*[.61,.44,.66])
+        uv = np.stack(np.broadcast_arrays(a*.29,h),2)/4
+        nave._pitted(m,WHITE,p,uv,tint,g,7,.024,True)
+    bays.capital(m,bays.H,.27,n,a0,a1)
+    m.solid((0,0,bays.H/2),(.62,.62,bays.H))
     return m

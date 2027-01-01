@@ -33,10 +33,9 @@ OUT = Path(os.getenv("QUICK_OUT","/tmp/quick"))
 
 def agx(tmp):
     """Sample this installation's colour transform on a log lattice."""
-    import bpy
-    s = bpy.context.scene
-    s.view_settings.view_transform = "AgX"
-    s.view_settings.look = "AgX - Medium High Contrast"
+    from lite.show import Stage
+    stage = Stage({})
+    s = stage.s
     s.render.image_settings.file_format = "PNG"
     s.render.image_settings.color_depth = "16"
     s.render.dither_intensity = 0.
@@ -44,11 +43,11 @@ def agx(tmp):
     grid = np.exp2(np.linspace(-14., 8., n))
     data = np.ones((n,n,n,4), "f4")
     data[..., :3] = np.stack(np.meshgrid(grid, grid, grid, indexing="ij"), -1)
-    im = bpy.data.images.new("calibration", n*n, n, float_buffer=True)
+    im = stage.b.data.images.new("calibration", n*n, n, float_buffer=True)
     im.pixels.foreach_set(data.ravel())
     path = tmp/"agx.png"
     im.save_render(str(path), scene=s)
-    bpy.data.images.remove(im)
+    stage.b.data.images.remove(im)
     return np.ascontiguousarray(np.asarray(Image.open(path))[::-1,:,:3])
 
 

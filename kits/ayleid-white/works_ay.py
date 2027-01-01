@@ -87,8 +87,52 @@ def cluster(seed=0, s=1.):
 
 # ---- columns and arches -----------------------------------------------------------------------------------------------------------------------------------
 
-def column(h=H, r=.27, broken=0, seed=0, lean=0., head=True, patina=1.):
-    """A free column, its foot at the origin. broken: how much of it still stands, metres (0: whole). lean: metres its top is out of true."""
+def _torn_flutes(m, foot, shoulder, broken, n, g, patina):
+    """Continue one fluted course to a fractured lip. Keep the lower joint at n sides."""
+    r, z, _ = foot
+    R, Z, _ = shoulder
+    taper = (R-r)/(Z-z)
+    a = np.linspace(0, math.tau, 3*n+1)
+    direction = np.stack([np.cos(a), np.sin(a), 0*a], -1)
+    direction[-1] = direction[0]
+    up = np.array([0., 0., 1.])
+    phase, twist = g.uniform(0, math.tau, 2)
+    depth = min(r, (broken-z)*.85)
+    # A tilted shear with smaller missing bites. Continue the shaft's taper
+    # into the surviving splinters, without starting the capital moulding.
+    height = broken + depth*(.34*np.cos(a-phase)+.14*np.sin(3*a+twist)
+                            +.083*np.sin(7*a+phase)+g.uniform(-.14, .12, len(a)))
+    height[-1] = height[0]
+    radius = r+taper*(height-z)
+    base = r*direction+z*up
+    edge = radius[:, None]*direction+height[:, None]*up
+    u = a/math.tau*max(1, round(math.tau*R/.5))*.125
+    v0, v1 = band("flutes")
+    uv = np.stack([u, v0+(v1-v0)*(height-z)/(height.max()-z)], -1)
+    normals = unit(direction-taper*up)
+    tone = 1.-(1.-patina)*g.uniform(.24, .86, len(a))
+    tone[-1] = tone[0]
+    # Three broken edges to each unbroken chord. No T junctions at the collar.
+    for i in range(0, 3*n, 3):
+        j = i+3
+        points = np.vstack([base[i], base[j], edge[i:j+1]])
+        tex = np.vstack([[u[i], v0], [u[j], v0], uv[i:j+1]])
+        normal = np.vstack([normals[i], normals[j], normals[i:j+1]])
+        colours = np.repeat(np.r_[1., 1., tone[i:j+1]][:, None], 3, axis=1)
+        faces = np.array([[0,1,4], [0,4,3], [0,3,2], [1,5,4]])
+        m.tris(TRIM, points[faces], tex[faces], colours[faces], normal[faces])
+    # Narrow chips face out, before the coarser bed of the fracture.
+    bite = depth*g.uniform(.045, .22, (3*n, 1))
+    lip = edge[:-1]+bite*(up-direction[:-1])
+    rim = np.stack([edge, lip[np.arange(3*n+1) % (3*n)]])
+    m.grid(WHITE, rim, rim[..., :2]/TILE[WHITE], .93*patina, smooth=False)
+    jag(m, WHITE, lip, up, g, .21*depth, .86*patina)
+
+
+def column(h=H, r=.27, broken=0, seed=0, lean=0., head=True, patina=1., *, torn=False):
+    """A free column, its foot at the origin. broken: how much of it still stands, metres (0: whole). lean: metres its top is out of true.
+    torn extends a fluted course to a chipped edge when the break lands within it.
+    """
     m, g = Mesh(), rng(f"col{h}{broken}{seed}")
     p = shaft(h, r, head)
     n = 12
@@ -102,15 +146,19 @@ def column(h=H, r=.27, broken=0, seed=0, lean=0., head=True, patina=1.):
         z, s = np.array([q[1] for q in p]), np.array([q[0] for q in p])
         q = [v for v in p if v[1] < broken-.12]
         name = next(v[2] for v in p if v[1] >= broken-.12)
-        rr = float(np.interp(broken, z, s))
-        spun(m, (0, 0, 0), q+[(float(np.interp(broken-.1, z, s)), broken-.1, name)], n)
-        A = np.linspace(0, math.tau, n+1)[:-1]
-        lo = np.array([(rr*math.cos(a), rr*math.sin(a), broken-.1) for a in A])
-        ring = lo+np.array([(0, 0, g.uniform(.0, .42)+.18*math.cos(a-seed)) for a in A])
-        for i in range(n):
-            j = (i+1) % n
-            m.quad(TRIM, lo[i], lo[j], ring[j], ring[i], [(i/n*.5, .60), ((i+1)/n*.5, .60), ((i+1)/n*.5, .64), (i/n*.5, .64)], patina)
-        jag(m, WHITE, ring, (0, 0, 1), g, .22, .86*patina)
+        if torn and name == "flutes" and q and broken <= p[len(q)][1]:
+            spun(m, (0, 0, 0), q, n)
+            _torn_flutes(m, q[-1], p[len(q)], broken, n, g, patina)
+        else:
+            rr = float(np.interp(broken, z, s))
+            spun(m, (0, 0, 0), q+[(float(np.interp(broken-.1, z, s)), broken-.1, name)], n)
+            A = np.linspace(0, math.tau, n+1)[:-1]
+            lo = np.array([(rr*math.cos(a), rr*math.sin(a), broken-.1) for a in A])
+            ring = lo+np.array([(0, 0, g.uniform(.0, .42)+.18*math.cos(a-seed)) for a in A])
+            for i in range(n):
+                j = (i+1) % n
+                m.quad(TRIM, lo[i], lo[j], ring[j], ring[i], [(i/n*.5, .60), ((i+1)/n*.5, .60), ((i+1)/n*.5, .64), (i/n*.5, .64)], patina)
+            jag(m, WHITE, ring, (0, 0, 1), g, .22, .86*patina)
         m.solid((0, 0, broken/2), (r*2, r*2, broken))
     if lean:
         for rows in m.parts.values():
@@ -294,38 +342,41 @@ def altar(w=2.2, d=1.05, h=1.02, glow=True):
     return m
 
 
-def tomb(open_=False, seed=0):
+def tomb(open_=False, seed=0, *, footing_only=False):
     """A lord's tomb: a chest of white stone 2.5 m long whose lid is a boat; open: the lid thrown off and broken."""
     m, g = Mesh(), rng(f"tomb{seed}")
     w, d, h = 2.5, 1.15, .95
     slab(m, TRIM, -w/2-.3, -d/2-.3, w/2+.3, d/2+.3, 0, .20, .03, row=band("mould"))
     from bloom_ay import bead, folio
-    slab(m, WHITE, -w/2, -d/2, w/2, d/2, .20, h-.03, .023, .65)
-    for z0,z1,lip in ((.20,.299,.086),(.284,.328,.048),(.852,.903,.052),(.893,h,.082)):
-        slab(m, WHITE, -w/2-lip, -d/2-lip, w/2+lip, d/2+lip, z0,z1,.019,
-             1.,under=z0>.8)
-    # A pointed arcade with a separate folded leaf under each arch.
-    # The feet die inside the sill, and the corner shafts bind both faces.
-    for q in (-1,1):
-        for out,length,offset,count in [((0,q,0),w,d/2,5),((q,0,0),d,w/2,2)]:
-            normal = np.array(out)
-            along = np.cross(normal,[0,0,1])
-            span = (length-.15)/count
-            for j in range(count):
-                centre = normal*offset+along*(j+.5-count/2)*span
-                arch = [centre+along*t*span+normal*.009+[0,0,z] for t,z in
-                        [(-.41,.303),(-.446,.52),(-.4,.652),(-.28,.737),
-                         (0,.83),(.28,.737),(.4,.652),(.446,.52),(.41,.303)]]
-                bead(m,arch,.041,normal=normal,n=5,taper=[.75,1,1,1,.8,1,1,1,.75])
-                foot = centre+[0,0,.293]
-                folio(m,foot,centre+[0,0,.753],normal,.093,.058,.011,n=5,shallow=True)
-                for side in (-1,1):
-                    folio(m,foot,centre+along*side*.147+[0,0,.595],normal,
-                          .047,.045,.011,n=4,shallow=True)
-        for side in (-1,1):
-            corner = np.array([side*w/2,q*d/2,0])
-            bead(m,[corner+[0,0,z] for z in (.285,.333,.399,.72,.828,.87)],
-                 .066,normal=(0,q,0),taper=[1.1,1.,.71,.79,1.1,1.],n=9)
+    # The excavated version supplies its own hollow stone chest.
+    # Keep its fallen lid, floor and solids, never a second set of sides.
+    if not footing_only:
+        slab(m, WHITE, -w/2, -d/2, w/2, d/2, .20, h-.03, .023, .65)
+        for z0,z1,lip in ((.20,.299,.086),(.284,.328,.048),(.852,.903,.052),(.893,h,.082)):
+            slab(m, WHITE, -w/2-lip, -d/2-lip, w/2+lip, d/2+lip, z0,z1,.019,
+                 1.,under=z0>.8)
+        # A pointed arcade with a separate folded leaf under each arch.
+        # The feet die inside the sill, and the corner shafts bind both faces.
+        for q in (-1,1):
+            for out,length,offset,count in [((0,q,0),w,d/2,5),((q,0,0),d,w/2,2)]:
+                normal = np.array(out)
+                along = np.cross(normal,[0,0,1])
+                span = (length-.15)/count
+                for j in range(count):
+                    centre = normal*offset+along*(j+.5-count/2)*span
+                    arch = [centre+along*t*span+normal*.009+[0,0,z] for t,z in
+                            [(-.41,.303),(-.446,.52),(-.4,.652),(-.28,.737),
+                             (0,.83),(.28,.737),(.4,.652),(.446,.52),(.41,.303)]]
+                    bead(m,arch,.041,normal=normal,n=5,taper=[.75,1,1,1,.8,1,1,1,.75])
+                    foot = centre+[0,0,.293]
+                    folio(m,foot,centre+[0,0,.753],normal,.093,.058,.011,n=5,shallow=True)
+                    for side in (-1,1):
+                        folio(m,foot,centre+along*side*.147+[0,0,.595],normal,
+                              .047,.045,.011,n=4,shallow=True)
+            for side in (-1,1):
+                corner = np.array([side*w/2,q*d/2,0])
+                bead(m,[corner+[0,0,z] for z in (.285,.333,.399,.72,.828,.87)],
+                     .066,normal=(0,q,0),taper=[1.1,1.,.71,.79,1.1,1.],n=9)
     m.solid((0, 0, .1), (w+.6, d+.6, .2))
     m.solid((0, 0, h/2), (w, d, h))
 
@@ -352,12 +403,23 @@ def tomb(open_=False, seed=0):
             a,b = G[j,0],G[j,-1]
             c,d1 = G[j+1,-1],G[j+1,0]
             M.quad(WHITE,a,b,c,d1,None,.68)
-        for x in np.linspace(-1.19,1.19,9):
-            if x0+.032 < x < x1-.032:
+        # Twin rolls flank a high arris. Cut the exposed shoulders back
+        # unevenly, keeping both margins below the cambered surface.
+        for j,x in enumerate(np.linspace(-1.15,1.15,7)):
+            if x0+.055 < x < x1-.055:
                 path = section(x)
-                path[[0,-1],1] *= .98
-                bead(M,path,.028,normal=(1,0,0),n=5,
-                     taper=(.61+.57*A**2)*(1-.92*A**12),tone=.93)
+                outward = unit(np.cross([1,0,0], np.gradient(path,axis=0)))
+                wear = rng(f"lid-{seed}-{j}")
+                profile = np.array([-.044,.029,.014,.055,.014,.029,-.044])
+                relief = (1-.24*A**2)[:,None]*profile
+                relief[wear.integers(2,len(A)-2),wear.choice([1,3,5])] *= .28
+                relief[[0,-1]] = .006
+                path[[0,-1],1] *= .91
+                dx = (.053-.013*A**2)[:,None]*np.array([-1,-.79,-.5,0,.5,.79,1])
+                R = path[:,None]+dx[...,None]*[1,0,0]+outward[:,None]*relief[...,None]
+                uv = np.stack([R[...,0],np.broadcast_to(v[0,:,None],dx.shape)],2)
+                tone = np.array([.51,1.08,.67,1.18,.68,1.09,.53])
+                M.grid(WHITE,R,uv/TILE[WHITE],np.broadcast_to(tone,dx.shape),True)
     if not open_:
         a = Mesh()
         lid(-w/2-.08, w/2+.08, a)
@@ -1062,17 +1124,20 @@ def half_dome(r=8.5, foot=3.2, part=12, seed=0):
 def _bearing(m, x, z, span):
     """The two cast cheeks and bright ends of a transverse suspension pin."""
     craft.turned(m, (x, 0, z), (0, 1, 0),
-                 [(-span, .073), (-span+.016, .098), (-span+.04, .098),
-                  (-span+.048, .067), (span-.048, .067), (span-.04, .098),
-                  (span-.016, .098), (span, .073)], BRONZE, "bar", sides=8)
-    craft.pin(m, (x, -span, z), (x, span, z), .032, SILVER, "worn", sides=8)
+                 [(-span, .063), (-span+.005, .077), (-span+.011, .074),
+                  (-span+.021, .098), (-span+.038, .098), (-span+.048, .061),
+                  (span-.048, .061), (span-.038, .098), (span-.021, .098),
+                  (span-.011, .074), (span-.005, .077), (span, .063)],
+                 BRONZE, "bar", sides=12)
+    craft.pin(m, (x, -span, z), (x, span, z), .032, SILVER, "worn", sides=10)
 
 
 def _shoe(m, x, y, z):
     """Flared bronze shoe driven into a stone mortise."""
     craft.turned(m, (x, y, z), (0, 0, 1),
-                 [(-.012, .093), (.035, .093), (.074, .062), (.13, .051)],
-                 BRONZE, "strap", sides=8)
+                 [(-.012, .093), (.018, .093), (.031, .078),
+                  (.041, .084), (.081, .047), (.125, .054)],
+                 BRONZE, "strap", sides=12)
 
 
 def keystone(live=True, oval=False, chip=0):
@@ -1092,9 +1157,9 @@ def keystone(live=True, oval=False, chip=0):
                 a=i*.604
                 folio(m,root+side*(.017*i),
                       root+side*.369*math.sin(a)+(0,0,.556-.058*i*i),
-                      facing,.093,.045,.01,WHITE,.87,n=4)
+                      facing,.093,.045,.01,WHITE,.87,n=4,shallow=True)
             for q in [-1,1]:
-                t=np.linspace(0,math.pi/2,9)[:,None]
+                t=np.linspace(0,math.pi/2,7)[:,None]
                 bead(m,root+.381*q*side*np.cos(t)+np.sin(t)*[0,0,.555],
                      .024,TRIM,normal=facing,n=4)
         slab(m, TRIM, -.46, -.46, .46, .46, .70, .79, .015, row=band("mould"), under=True)
@@ -1111,12 +1176,12 @@ def keystone(live=True, oval=False, chip=0):
         # Blackened wire links alternate planes. The lowest one catches the
         # silver ferrule just above the fractured pendant.
         for j in range(8):
-            t=np.linspace(0,math.tau,10)
+            t=np.linspace(0,math.tau,9)
             a=.023*np.cos(t)
             path=np.stack((a if j%2 else a*0,a*0 if j%2 else a,
                            2.39+.061*j+.041*np.sin(t)),1)
             bead(m,path,.0075,BRONZE.mat if j%2 else SILVER.mat,
-                 normal=(0,1,0) if j%2 else (1,0,0),n=5)
+                 normal=(0,1,0) if j%2 else (1,0,0),n=4)
         craft.turned(m,(0,0,2.326),(0,0,1),[(0,.045),(.019,.053),(.054,.02),(.073,.023)],
                      SILVER,"worn",sides=8)
         # Two half rings with their scarf joints on the vertical centre line.
@@ -1375,9 +1440,34 @@ def coffer(w=1.15, d=.62, h=.62):
     """A lord's stone chest: a small tomb with a ridged lid and bronze at its corners. The player opens the game's container set over it."""
     m = Mesh()
     slab(m, TRIM, -w/2-.05, -d/2-.05, w/2+.05, d/2+.05, 0, .09, .015, row=band("mould"))
-    slab(m, TRIM, -w/2, -d/2, w/2, d/2, .09, h-.10, 0, row=band("wells"))
-    slab(m, TRIM, -w/2-.04, -d/2-.04, w/2+.04, d/2+.04, h-.10, h, .02, row=band("script"), under=True)
+    from bloom_ay import bead, folio
+    slab(m, WHITE, -w/2, -d/2, w/2, d/2, .09, h-.10, .009, .63)
+    slab(m, TRIM, -w/2-.04, -d/2-.04, w/2+.04, d/2+.04, h-.10, h, .02, row=band("mould"), under=True)
     slab(m, TRIM, -w/2+.08, -d/2+.10, w/2-.08, d/2-.10, h-.01, h+.09, .04, row=band("plain"))
+    # Centre whole sprays in the clear width between the bronze straps.
+    for q in (-1,1):
+        for normal,length,offset in [((q,0,0),d,w/2),((0,q,0),w,d/2)]:
+            out = np.array(normal)
+            side = np.cross((0,0,1),out)
+            count = max(1,round((length-.12)/.46))
+            span = (length-.12)/count
+            rise = h-.19
+            for j in range(count):
+                foot = out*(offset-.005)+side*span*(j+.5-count/2)+[0,0,.089]
+                for i in range(-2,3):
+                    tip = foot+side*(span*.408*math.sin(i*.63))+[0,0,rise*(.89-.11*i*i)]
+                    folio(m,foot+side*.016*i,tip,out,span*.119,.039,.009,
+                          WHITE,1.04-.079*abs(i),n=5,shallow=True)
+                t = np.linspace(-math.pi/2,math.pi/2,13)[:,None]
+                bead(m,foot+side*.462*span*np.sin(t)+[0,0,.978*rise]*np.cos(t),
+                     .019,normal=out,n=5)
+    # A bronze hasp bridges the two lobes of the front panel.
+    craft.member(m,(0,d/2+.028,h-.027),(0,d/2+.028,h-.244),
+                 .061,.034,BRONZE,"strap",arris=.007)
+    craft.turned(m,(0,d/2,h-.233),(0,1,0),
+                 [(-.004,.053),(.036,.067),(.051,.055),(.057,.027)],
+                 BRONZE,"bar",sides=14)
+    craft.pin(m,(0,d/2,h-.233),(0,d/2+.057,h-.233),.014,SILVER,"worn",heads=(False,True))
     for q in (-1, 1):
         for s in (-1, 1):
             craft.member(m, (q*(w/2+.005), s*(d/2+.005), .10), (q*(w/2+.005), s*(d/2+.005), h-.10), .09, .09, BRONZE, "strap", arris=.004)
@@ -1743,11 +1833,35 @@ def oak_leaf(w=1.2, h=2.22):
     return m
 
 
-def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21):
+def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21, *, host=None):
     """A woody runner lodged in the broken tiers, anchored at the upper walk."""
     m, g = Mesh(), rng(f"cascade{seed}")
     from roots_ay import _curve, _root, _canopy
     cover = bays.m_cover(m)
+    # The runner occupies the upper rows of its host. Trace the actual
+    # sunken mortar between two stones, including a broken stone's edge.
+    def grip(path, row, fraction):
+        if host is None:
+            return
+        base = len(host.seat_lips)-rows
+        if base+row < 0:
+            return
+        edges = [stone[5:7,k] for stone in host.seat_lips[base+row] for k in (0,-1)]
+        # Exclude the radial cuts shared with the next wedge.
+        edges = sorted(edges,key=lambda edge:edge[0,1])[1:-1]
+        if not edges:
+            return
+        edge = min(edges,key=lambda e:abs(e[1,1]-path[-1,1]))
+        joint = (1.-fraction)*edge[0]+fraction*edge[1]-[0.,0.,base*rise]
+        # Turn down the seam before crossing the seat plane. Keep the last
+        # stations on the seam so the tapered end can't cut a corner.
+        n = min(len(path)-1,10)
+        t = np.minimum(1.,np.linspace(0.,1.45,n))
+        path[-n:,:2] += (joint[:2]-path[-n:,:2])*(t*t*(3.-2.*t))[:,None]
+        # Let the last few rings fall progressively rather than folding
+        # a shallow sweep back on itself when it reaches the joint.
+        path[-4:,2] = np.linspace(path[-4,2],joint[2]-.038,4)
+
     spine = []
     phase = g.uniform(0.,math.tau)
     for i in reversed(range(rows)):
@@ -1769,6 +1883,7 @@ def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21):
                           (r-.58*deep,y+.68*reach,z-.40*rise),
                           (r-.72*deep,y+.80*reach,z-.91*rise),
                           (r-.84*deep,y+reach,z-1.28*rise)],13)
+            grip(arm,i-1,.28)
             _root(cover,arm,girth*np.linspace(.68,.079,len(arm)),5,i,.99)
             if i%2:
                 _canopy(cover,g,arm[5],g.uniform(.29,.48))
@@ -1776,11 +1891,15 @@ def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21):
                 fork = _curve([arm[4],(r-.53*deep,y+.43*reach,z-.32*rise),
                                (r-1.11*deep,y+.24*reach,z-.82*rise),
                                (r-1.56*deep,y+.31*reach,z-2.19*rise)],9)
+                grip(fork,i-2,.93)
                 _root(cover,fork,girth*np.linspace(.27,.033,len(fork)),4,i+.42,.91)
     spine.append((r0-.41*deep,y-.11,-.11))
     path = _curve(spine,round(6.5*rows))
     radius = thickness*np.linspace(1.,.15,len(path))
     radius[:5] *= [.11,.26,.52,.76,.94]
+    if host is not None:
+        grip(path,-1,.54)
+        radius[-3:] *= [.96,.82,.62]
     _root(cover,path,radius,7,seed,1.04)
     return m
 

@@ -71,8 +71,14 @@ def _spill(m,g,base,out,size,drop,low=False):
         length=drop*(1.-abs(x)/size)*g.uniform(.42,1.27)
         drift=g.uniform(-.13,.13)+x*.41
         # Keep narrow locks independent even at a short, crowded lip.
-        leafy = i in (1,3)
+        leafy = i in (1,3) or low
         width=min(.068,.23*length,size*g.uniform(.14,.27))*(1. if leafy else .46)
+        if low:
+            # Tuck short new growth against the damp joint. Long bare strips
+            # would hang across the air gap between the two stone ledges.
+            width*=.71
+            drift*=.37
+            length*=.75
         seq=np.array([0.,.125,.32,.55,.78,1.])[:,None]
         root0=crown+x*side
         path=root0+out*(.066*np.sin(seq*2.37)+.014*np.sin(seq*6.1))
@@ -90,7 +96,7 @@ def _spill(m,g,base,out,size,drop,low=False):
                                          1.-v0-(v1-v0)*(.018+.96*seq)),2)
         c=g.uniform(.56,.96)*np.array([[.32,.33],[.74,.89],[.79,.72],[.93,.83],[.79,.93],[.6,.74]])
         if leafy:
-            a,b,d,e=climber._cell(look,"trails",i//2)
+            a,b,d,e=climber._cell(look,"trails",(i//2)%2)
             uv=np.stack(np.broadcast_arrays([a,d],b+(e-b)*seq),2)
         m.grid(LEAF if leafy else COVER,p,uv,c)
         if i%2:
@@ -567,7 +573,23 @@ def overhang(p,seed,high):
                     # and the length variation of the longest strand.
                     drop=min(drop,max(.11,(anchor[2]+.55)*.75))
                 _spill(m,g,anchor,out,size,drop,low=seed==17)
-    return rock_grain(m)
+    rock_grain(m)
+    if seed==17:
+        # Unfold the sloping waterline facets about their first edge so
+        # that the grain stays the same size across the folded ridge.
+        for mat in (ORT,FLOOD):
+            for p,uv,_,_ in m.parts.get(mat,()):
+                edge=p[:,1]-p[:,0]
+                a=edge/np.linalg.norm(edge,axis=1)[:,None]
+                b=np.cross(np.cross(a,p[:,2]-p[:,0]),a)
+                b/=np.linalg.norm(b,axis=1)[:,None]
+                u=uv[:,1]-uv[:,0]
+                u/=np.linalg.norm(u,axis=1)[:,None]
+                v=np.stack([-u[:,1],u[:,0]],1)
+                v*=np.sign((v*(uv[:,2]-uv[:,0])).sum(1))[:,None]
+                frame=a[:,:,None]*u[:,None]+b[:,:,None]*v[:,None]
+                uv[:]=uv[:,:1]+(p-p[:,:1])@frame/3.2
+    return m
 
 
 def water_roots(soil,sign,band):
@@ -939,6 +961,15 @@ def fringe(p,seed,high):
             fork=line[3]+np.outer(.067*np.sin(4*u),out)+np.outer(-run*.48*u,side)
             fork[:,2]-=h*u*g.uniform(.25,.83)
             roots._root(cover,fork,.014*(1.-.82*u),3,k,.68)
+            if seed==1 and k==2:
+                # Bring the branching seam out onto the ledge above the
+                # lower fork, carrying small ferns at the first exposed node.
+                tuft=bays.rng(f"joint-{seed}-{j}")
+                roots._rosette(cover,tuft,line[2]+.045*out,.176)
+                for dx in (-1,1):
+                    end=line[2]+.121*dx*side-.072*out+.083*np.array([0.,0.,1.])
+                    stem=np.array([line[3],line[2]+.064*dx*side+.044*out,end])
+                    roots._root(cover,stem,np.array([.006,.014,.019]),4,k,.68)
             for q in (1,3,5):
                 e=side*g.uniform(.017,.055)
                 roots.lock(cover,line[q]-e,line[q]+e,line[q+2]-line[q],

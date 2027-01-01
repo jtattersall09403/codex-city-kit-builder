@@ -70,7 +70,7 @@ def outside():
               x, y, soil(x,y), yaw)
     heads = ((20, -14, 1.3, .2), (25.5, -13.4, 2.3, -.3), (28.2, -14.2, 1.35, .5), (19.6, -19.4, 5.4, .15), (25., -20.55, 1.7, .6), (27.6, -19.6, 3.1, -.5), (31.4, -17.2, 1.1, .1))
     for i, (x, y, h, lean) in enumerate(heads):               # the forecourt: the heads of its pillars, the rest under silt
-        P.put(f"AyPillarHead{i}", lambda i=i, lean=lean: W.column(6.4, .42, 0 if i in (0, 1, 3, 5) else 5.6, i, lean, patina=.44), x, y, soil(x,y)-6.4+h, i*1.1)
+        P.put(f"AyPillarHead{i}", lambda i=i, lean=lean: W.column(6.4, .42, 0 if i in (0, 1, 3, 5) else 5.6, i, lean, patina=.44, torn=True), x, y, soil(x,y)-6.4+h, i*1.1)
         if i in (0,1,3,5):
             P.put(f"AyCapitalMoss{i}",lambda:well.salt(i),x+lean*math.cos(i*1.1),y+lean*math.sin(i*1.1),soil(x,y)+h,i*1.1)
     def bank(x, y):
@@ -307,7 +307,7 @@ def inside():
     h.held("bed-0", "sleeping pallet", "bed", {"against": "w", "in": "zone:workroom", "along": .2}, "a relic-hunter sleeps in the lord's workroom", user="a relic-hunter", owner="the relic-hunters")
     h.held("bed-1", "sleeping pallet", "bed", {"against": "e", "in": "zone:workroom", "along": .8}, "and another, as far from the bones as he can get", user="a relic-hunter", owner="the relic-hunters")
     h.goods({"against": "s", "in": "zone:workroom", "along": .1}, ["Skyrim.esm:01D4EC", "Skyrim.esm:0319E3", "Skyrim.esm:00000A"], "torches, a cup and lockpicks: what they came with", "stores", "some", "the relic-hunters", wide=1.2)
-    h.thing("tomb", "AyTombOpen", lambda: W.tomb(True, 1), 28.2, 15, -1.5, math.pi/2, role="container", size=(3.1, 1.75, 1.0), why="the lord, buried among his sculptures; the hunters have had the lid off", tried="the game's stone coffins are Nordic")
+    h.thing("tomb", "AyTombOpen", lambda: W.tomb(True, 1, footing_only=True), 28.2, 15, -1.5, math.pi/2, role="container", size=(3.1, 1.75, 1.0), why="the lord, buried among his sculptures; the hunters have had the lid off", tried="the game's stone coffins are Nordic")
     h.thing("lords-chest", "AyCoffer", W.coffer, 30.5, 18.6, -1.5, math.pi/2, role="container", size=(1.2, .7, .75), why="elven arms and a silver circlet", tried="held ayleid reliquary: a record only")
     # These bays are full of work abandoned during the stripping of the rods.
     def place(word, x, y, why, angle=0., z=0.):

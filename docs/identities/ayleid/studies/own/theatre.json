@@ -15,40 +15,40 @@
   "at-the-pier-foot.jpg"
  ],
  "renders_sha": [
-  "3b0820eb237c882e9cf94c6a369de0fbfea03af74291a052a22baebcf64e0530",
-  "c12f69f627e8833a18821b70c2b28050585e8ceaad167a1c4a708462393c9058",
-  "26d8f52b40c025fea50450de67122131092ec9052fe3222cd6d093b49fb4333c",
-  "742c56325e7754b9deb3474b1908a174372bc244687892f0e0e6bf3cf25bf507",
-  "1fdcfc6bc9fec5be5b0a3af20a92224d681ec3a6775358e18724cc95b077d78c",
-  "cf6c2ebcca358be11f181041b2cd6c9050f43bc84688f58d4bc77a7e15d4d085",
-  "cfff45c52de7972d33f625f95b92746f4d3271150ac7028771fe8f33baa95002",
-  "2b72eca22c7ef31e09b53e894965f9c149cfdc91197f054dc43d68d968f45ea6",
-  "766e4c21c8d325beccd12174026f721eeb1a5bfd7f4bef8bdb2ce1ac76c0d424",
-  "4c5217c74dbdaf78a825d0f187c210afc01c492f173e117ce87a6fc4d4cac4d1",
-  "f97277288a31cc8d1995a481f252e258a8124caa3666f1d565a33e169110287c",
-  "be31283516752ab4cf37115c5065f06f329f3b49aba5fbf61465a8c96881bdc9",
-  "9af8129485831b407cbd2f97fc288b8479181e57980ffa65f459c97c2fed02e6"
+  "04a0544f0958de37b0b4bc63337656c2c68670bf87ea540a843d461a19eea445",
+  "0d48fcc0e0c44d7b8269e87d7b49a2809a4dbe857fae87dd943fa991a2c0eb61",
+  "e265bfc70899c882a4091b3d20bfd585b58c2a3fba60897529491b0da03352d2",
+  "99ba67f373bad3368d1247ffb3b35fb24468ca31f5d5d5e1984f3faeec8677ae",
+  "14573c9f3832ea2662ef4f17b6041fd3d10f9d3f6941f0d89f318553d5e1e35b",
+  "50f33738cc6960729b116aa1900ef097099b0ce9736efc572660aa9f776f214f",
+  "6929c8a16d6c835f3ec99b19096d0f659865055e7830b908ae4cd4e969dedea5",
+  "5bcb580ebfa8dccb3bc3905f0be3ca84e9ab352a79ad2fbdfd726c982988b96c",
+  "0217b54112df5dcea9f4ab5372fbf4e6f8399afe89caaab6f73d90098b882682",
+  "1926993378cc9e3513bd375608215b9abefef49631ec2b4510c9ea5f857c1aca",
+  "5e2ea0d3b4ecad8bb1854362948b4cd23c0dd4e0910327d80b011257d9543850",
+  "d74d1cc762052ad61e4456eb730ba99dee79c766ebfdb6d36f34373407ef6ca9",
+  "e2c92499f05b986d4c444b744e2185ea0b3699832e1d74ed02b87814e327f21b"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
-   "says": "Radial inlay, broken rim and root masses carry detail out to the perimeter. The long rear walk has fewer changes of surface."
+   "says": "The bands of carved seats, irregular breaks in the colonnade and roots spreading down both sides give depth across the bowl."
   },
   {
    "render": 2,
    "score": 98,
-   "says": "Layered arcades and branching ribs hold up beside the study, with loose pieces and worn seams across the floor."
+   "says": "Layered arch mouldings and branching screens carry as much detail as the study, down to greenery in the narrow floor inlays."
   },
   {
    "render": 3,
    "score": 95,
-   "says": "The interlace, stained tiers and petal rings keep depth across the bowl. The exposed winding roots feel stiff."
+   "says": "The high columns have less surface variation, balanced by interlaced carving, chipped steps and the engraved floor around the quill."
   },
   {
    "render": 4,
    "score": 95,
-   "says": "Braided collars, broken shafts and growth across the rim hold the view together. The close shafts lack some grain."
+   "says": "The smooth shafts show less age than the study piers. Their carved bands, trailing growth and the relief behind them sustain the detail."
   },
   {
    "render": 5,
@@ -57,8 +57,8 @@
   },
   {
    "render": 6,
-   "score": 95,
-   "says": "Worn lips, scattered leaves and carved bands carry the same density. The isolated root lacks a credible opening in the seats."
+   "score": 96,
+   "says": "The worn stone edges, patterned risers and tapering roots meeting staggered joints stand up close alongside the study benches."
   },
   {
    "render": 7,
@@ -72,8 +72,8 @@
   },
   {
    "render": 9,
-   "score": 95,
-   "says": "Fluted feather, open spine and ringed floor are finely resolved. The root across the tiers has a weak contact."
+   "score": 96,
+   "says": "Fine cuts and metal edging on the stone frame deeply layered roots, individual ferns and weathered joints in the seats."
   },
   {
    "render": 10,
@@ -107,7 +107,7 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "Curved beam over fluted columns",
+   "shows": "Three slender fluted supports carrying a pale curved lintel over the outer walk.",
    "wrong": [],
    "small": []
   },
@@ -128,14 +128,14 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Root arching over terraces",
+   "shows": "A high branch with hanging fronds before broken posts and an arched root.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Tiered seats around petal floor",
+   "shows": "Courses of curved seats split by stairways, with dark vines snaking down the steps.",
    "wrong": [],
    "small": []
   },
@@ -163,7 +163,7 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "Broken shaft and green parapet",
+   "shows": "Trailing roots over the retaining wall, snapped column and long leafy coping above a stone table.",
    "wrong": [],
    "small": []
   },
@@ -212,7 +212,7 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Worn benches beside stairs",
+   "shows": "Root tips reaching the joints beside steps down to the ring of brass.",
    "wrong": [],
    "small": []
   },
@@ -240,14 +240,14 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "Leaves and outer metal ring",
+   "shows": "Litter on the front bench and ferns creeping across the rim of the orchestra.",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "petal lines in paving",
+   "shows": "Paired metal strips tracing petals on veined stone with greenery in the seams.",
    "wrong": [],
    "small": []
   },
@@ -296,7 +296,7 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Serpentine root on tiers",
+   "shows": "Bark-covered root curling over the rim and down the seats beside broken steps.",
    "wrong": [],
    "small": []
   },
@@ -310,7 +310,7 @@
   {
    "render": 3,
    "square": "B3",
-   "shows": "Aisle beside twisting root",
+   "shows": "Tall pointed stone before the twisting root and a straight flight of stairs.",
    "wrong": [],
    "small": []
   },
@@ -324,7 +324,7 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "Crystals at petal edge",
+   "shows": "Blue crystal points among displaced pale blocks on the stage.",
    "wrong": [],
    "small": []
   },
@@ -338,7 +338,7 @@
   {
    "render": 3,
    "square": "C3",
-   "shows": "quill base and runes",
+   "shows": "Prongs at the foot of the tall stone, engraved dial and second cluster of crystals.",
    "wrong": [],
    "small": []
   },
@@ -396,17 +396,17 @@
   {
    "render": 4,
    "square": "B3",
-   "shows": "Root sweeping across upper path",
+   "shows": "Split tree growing from the end of the terraces with roots down the wall and over the aisle.",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Column foot and collared stump",
+   "shows": "Small plants at the base and carved collar of a fluted column, with a short broken shaft behind.",
    "wrong": [],
    "small": [
-    "The base has a very uniform sheen beneath the collar."
+    "A small dark patch beyond the far broken column is hard to place against the sky."
    ]
   },
   {
@@ -538,7 +538,7 @@
   {
    "render": 6,
    "square": "A3",
-   "shows": "Root arch over cracked blocks",
+   "shows": "Bark and moss on the arc of a root over the chipped steps.",
    "wrong": [],
    "small": []
   },
@@ -568,17 +568,15 @@
   {
    "render": 6,
    "square": "B3",
-   "shows": "Leaf litter on several rows",
+   "shows": "Dry litter on broad worn seats with patterned fronts and plants below the lip.",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Forked root meets bench tops",
-   "wrong": [
-    "The root and thin fork disappear into unbroken bench tops with no fissure at either contact."
-   ],
+   "shows": "Two root tips reaching joints in successive tiers, leaf caught against the thicker tip.",
+   "wrong": [],
    "small": []
   },
   {
@@ -605,9 +603,11 @@
   {
    "render": 6,
    "square": "C4",
-   "shows": "Stepped joints in shadow",
+   "shows": "Dark crooked twig and scattered leaves on the lower stone treads.",
    "wrong": [],
-   "small": []
+   "small": [
+    "The elbow of the fallen twig looks angular."
+   ]
   },
   {
    "render": 7,
@@ -800,7 +800,7 @@
   {
    "render": 9,
    "square": "A3",
-   "shows": "Open quill slot against beam",
+   "shows": "Gilded inner edges of the split stone against the lintel and a broken column.",
    "wrong": [],
    "small": []
   },
@@ -814,25 +814,25 @@
   {
    "render": 9,
    "square": "B1",
-   "shows": "Root tips on paving",
+   "shows": "Root curtain curling onto paving alongside patterned courses of masonry.",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B2",
-   "shows": "Quill spine and leafy steps",
+   "shows": "Ferns between roots in front of moulded seating and one side of the carved quill.",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B3",
-   "shows": "Solitary winding root on seats",
-   "wrong": [
-    "The isolated root ends abruptly in solid seat stone, offset from the joint."
-   ],
-   "small": []
+   "shows": "Single sinuous root with the tapered end at the dark joint between adjacent seat stones.",
+   "wrong": [],
+   "small": [
+    "The bend at the highest point of the root looks blunt from directly below."
+   ]
   },
   {
    "render": 9,
@@ -1212,5 +1212,5 @@
    ]
   }
  ],
- "enough": "Opposite rim and floor views cover the bowl, rear path, arcade and outer columns. Close views show the seat joints, roots from above and below, quill and socket, screen, pier feet and the broken entrance through to its door."
+ "enough": "The overhead view and views from opposing edges cover the bowl, outer walk and stage. Close views trace the seating, root contacts, quill and socket, then the broken opening, bronze, upper carving, inner passage and foot of the pier."
 }

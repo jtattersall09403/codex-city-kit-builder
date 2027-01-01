@@ -24,139 +24,139 @@
   "under-the-hood.jpg"
  ],
  "renders_sha": [
-  "c6d2355950cee4264e9696860d8868f3c81494f489a38721b446f5ed2e51b08d",
-  "8bcaa675a33e64553279748aed28c6fc28c9995384efa9e9e7f7e2badee2979a",
-  "02910d382986d3e8a82f0929c347d72170fe6a754f7b66a2908404494f98e620",
-  "0c29a58e92662f3995fd9a2951dee6fd6e0e181ca287f00bf196fbe620dac9cc",
-  "9299d64e0d1ca392ea4dcf3a9e737a5319eae7f1bdea0d23b383011b5f6b725e",
-  "54d18491f539d82eba534860fab1293fe0840b6b6c0990ed8ae8a6d2ce975612",
-  "d5516037bd85b35fe9917c0eceddcebe2f49406ee7c6a34bccbe172419fb1059",
-  "3a525cce08deb9476ee1a93e99ee6e58b4de630aa4459af18131aa0f55931877",
-  "e015395bdd4b8926f0dccc65dd2aa932a7426ed87f1b7bcff2f8e36f2da83794",
-  "9c28242846de52d4d1213d61ce65e12086bb2cd23694461b035b02c74a53dbdc",
-  "3b31da30a0226f7d43ab2f0e6325ce14f116cb72e415b30920dd1df0fa687f11",
-  "03f1af07061908620bffcd8a4c7c40b12cceab7e79d111173b14129d35ea5840",
-  "e332c894951a545effa5068b148a29516b88ce42754065d2e4bb2c2ef0f1ad42",
-  "f70a78be05892caba19dcd24f32466ffde328b9064062cfac2ea3354e3b51539",
-  "c090b840075404445f31b4664f2a8e7a52444ea1d35e24554d2cbbe423c8714e",
-  "54e8ac93c009a90e75b5c9f23e6babfd15a059d5f86ddff9a2010cca5f78468f",
-  "58e86adf877628d23fbb30ef15eddcf74715d8f53cf352d6affa7208b38bd422",
-  "bd2fa1977a1e75d5d94f10c65e467aef28d4fbab390ea4694bccc625dd3e7799",
-  "4cb042bf7d265a24b519a59904bfaa4bceb1839e9e2a691de689dffaab6ac0fb",
-  "a5a41a013584637f328d53fd1e615c3618b104a8ca7cf1cf59c01bca5df0e64e",
-  "0bd05488b357c98984b3f8c636ff54c4141e84e5919112f37d5b8d86ce2e0042",
-  "3c664ab383b11c85f4a0d89143d5de2db8fa4bcb796e00113e09c2d29759c391"
+  "f75faf8a6e1891746c0faceef74d133f2be7abb0e408b064489bda59092b1446",
+  "5df5ab69efc32c13b477ddb11de1e5cd57f062fb141983fa78b3de04b678c310",
+  "9e25061f65d694e93874e0cb5d2361aa4375479717962fc4fabac39012aacfcc",
+  "f7798db43d02d95f88e9c7db300a61099ee8d05816e4cf48758cbf1708aad2b9",
+  "f9d4e29f5710ae235660a3e141beb745c4c1db32f5231424361ee4f1f5867068",
+  "d55ba09f7b1451704011461c65ff6bbce48aa78032a6fbce2dcfc137c7bd433b",
+  "e1df5c608c72220264938be1fd322b6fd8be9f032661b1e78dfea1178641700b",
+  "bdca0e86f8e18debe27f2701ae62c1ca985fa9639bf27228aeb63cd979006dca",
+  "3628c61000c8591440e68e7fd166c10def7d2c7596671579c1a705491ffb6d12",
+  "bdca0e86f8e18debe27f2701ae62c1ca985fa9639bf27228aeb63cd979006dca",
+  "4fc67838f53d84be3a8206bc7f309c785c72c50571632b3117b643145d849501",
+  "548b0d7695d25cf77ec99ff7bbc5dc6197add3e37bb339f4a4ea5f68166fa716",
+  "04877a6488d90f88b25d30e77f72db1ae2995fa3c9a06b29685d0154078a2da9",
+  "38abda241824b4c9136bc3a51047f2888c2f62002239997e6a3bb7dfa801dd12",
+  "212355b4a0bce5c1de0bec912448253b901555fe259751de6d76d297c8bfdeff",
+  "3e6cc89f9d98d4f56ead68c89af38ca534ae56647ee864967e020d5a11c8f445",
+  "93ad1bf22b71e2405736ec6b8acc13a048f0988d9e6b838cb0c5c0e4f6b13f00",
+  "26642a612f8be6a9969be97f6642651bbf1292ae7c2c62943135b96db563003b",
+  "45b5b5c9fdbdbd1dbceb5000d32a398e2d860352071d8e2982d9a83c7cf37681",
+  "5019c911afac9fd64e3da8f7d5c17a8be3ecccf7846998d0e66bac56941def09",
+  "9610d00d8f6eebfbf540a68200ca13470f20f8f9fbbb1c00ed4f8dcf8d4d7179",
+  "7938e571aa406a4a1b68491ca6bbd4e7fb14b8a36cd40c627d57cf1dd1ed259d"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
-   "says": "Deeply carved plinths and a veined floor, with a fairly plain foot course."
+   "says": "Deep nested carving and chipped lettering sit above a simpler plinth foot."
   },
   {
    "render": 2,
-   "score": 97,
-   "says": "Weathered path, broken outer growth and fine pierced spire carry the detail."
+   "score": 96,
+   "says": "The jointed path and pointed column foot carry wear and growth into the foreground."
   },
   {
    "render": 3,
    "score": 97,
-   "says": "Layered, recessed blades and mineral veins hold up close."
+   "says": "Layered blades cast deep recesses up to the broken tips."
   },
   {
    "render": 4,
    "score": 97,
-   "says": "Both stair relief and pool shafts retain depth across the scene."
+   "says": "Binding, chipped stair and root growth remain distinct around the rim."
   },
   {
    "render": 5,
    "score": 95,
-   "says": "Stone bevels and variegated growth carry the view despite similar leaf sprays."
+   "says": "Profiles on the scale edges and a split cap course carry the close view despite broad plain scale faces."
   },
   {
    "render": 6,
-   "score": 95,
-   "says": "Fins, stain and ivy read well, roots branch less."
+   "score": 96,
+   "says": "Splits and streaks run down the flutes into sharply cut leaf points."
   },
   {
    "render": 7,
-   "score": 96,
-   "says": "Wet tread wear and undercut branches match the carved stair."
+   "score": 97,
+   "says": "Chipped treads and overlapping leaves meet convincingly at the corner."
   },
   {
    "render": 8,
-   "score": 97,
-   "says": "Carving and growth extend from foreground rubble to the portico."
+   "score": 96,
+   "says": "The rim, broken shafts, crystal and hood all retain their individual profiles across the scene."
   },
   {
    "render": 9,
-   "score": 94,
-   "says": "The layered stone scales hold up, but a frond cuts through the coping."
+   "score": 95,
+   "says": "Relief overlaps and bevels catch light beneath irregular cap joints. Scale faces are comparatively smooth."
   },
   {
    "render": 10,
-   "score": 97,
-   "says": "Rich stair and parapet detail around the pool and worn pillars."
+   "score": 96,
+   "says": "Same view as 8, with distinct joints around the rim and broken profiles across the pool."
   },
   {
    "render": 11,
-   "score": 97,
-   "says": "Ornate border, rising buds and ivy across several depths."
+   "score": 96,
+   "says": "Braided margins meet worn slabs and trailing vines beside the carved stair."
   },
   {
    "render": 12,
    "score": 96,
-   "says": "Inscription, carved capitals and strapped door compensate for plain rail ends."
+   "says": "Column bands, carved capitals and layered door trim sustain the close view."
   },
   {
    "render": 13,
-   "score": 95,
-   "says": "Fine rope lay and deep rail relief, repeated damage on the paving."
+   "score": 97,
+   "says": "Worn stair noses, twisted binding and openwork rail read individually."
   },
   {
    "render": 14,
-   "score": 97,
-   "says": "Layered bud with a sharply recessed core and worn ridges."
+   "score": 96,
+   "says": "Stone veins and overlapping leaf profiles hold up against the sky."
   },
   {
    "render": 15,
    "score": 96,
-   "says": "Faceted crystal, shaped socket and incised band hold fine detail."
+   "says": "Crystal facets sit inside separate petals above an inscribed cornice and recessed fans."
   },
   {
    "render": 16,
-   "score": 95,
-   "says": "Paving has less leaf carving but convincing mottling and double braid."
+   "score": 96,
+   "says": "The wet walk has detailed braid edges, segmented coping and carved rails."
   },
   {
    "render": 17,
-   "score": 90,
-   "says": "Deeply shaped branches, but sharply clipped greenery interrupts two panels."
+   "score": 95,
+   "says": "Separate pointed ribs project over pitted stone with some angular transitions in the curves."
   },
   {
    "render": 18,
-   "score": 96,
-   "says": "Gate wheel relief, carved lintel and scattered masonry add convincing depth."
+   "score": 95,
+   "says": "Fluting and patterned disc survive burial well. Scattered blocks have simpler edges."
   },
   {
    "render": 19,
    "score": 95,
-   "says": "Pier fluting and tangled roots carry the span, with fewer small hanging branches."
+   "says": "Block courses and fan molding remain clear behind branching roots, which thin out near the ends."
   },
   {
    "render": 20,
    "score": 95,
-   "says": "Strong bark and interwoven trunks, less fine branching in the canopy."
+   "says": "Textured twisting trunks wrap over the cap with finer strands across the arch."
   },
   {
    "render": 21,
    "score": 95,
-   "says": "Recessed stone courses and branching pier relief, some straight root strands."
+   "says": "Arched blockwork, vines and forked roots layer well despite a few straight tips."
   },
   {
    "render": 22,
-   "score": 96,
-   "says": "Fluted shafts, interlace, doorway and hanging growth carry the porch."
+   "score": 95,
+   "says": "Clear capital cuts, flutes and leaf rails offset a comparatively plain exposed rail end."
   }
  ],
  "squares": [
@@ -191,14 +191,14 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "sea horizon",
+   "shows": "water and low foliage",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "short carved plinth",
+   "shows": "small gem and tray on carved plinth",
    "wrong": [],
    "small": []
   },
@@ -212,37 +212,39 @@
   {
    "render": 1,
    "square": "B4",
-   "shows": "low brush behind platform",
+   "shows": "roped post beside paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "shore reeds and wall",
+   "shows": "ferns along raised base",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "hanging fronds over arches",
+   "shows": "vines over lettered wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "slabs beside inlay",
+   "shows": "braid joining altar floor",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "dark joint on paving",
+   "shows": "damp wedge slabs",
    "wrong": [],
-   "small": []
+   "small": [
+    "Slab seam widens into a dark wedge by the braid."
+   ]
   },
   {
    "render": 2,
@@ -282,49 +284,49 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "paired plinths and crown",
+   "shows": "crystal and offering pedestal",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "curving rim and trees",
+   "shows": "posts along curving path",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "bundled ribs at pond",
+   "shows": "stone rib over pool",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "shore ferns",
+   "shows": "ferns and grass clumps",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "wet path between plants",
+   "shows": "wet pavement between borders",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "water beside coping",
+   "shows": "water lapping at braid",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "roots around shaft",
+   "shows": "roots at flared column foot",
    "wrong": [],
    "small": []
   },
@@ -408,7 +410,7 @@
   {
    "render": 3,
    "square": "C4",
-   "shows": "fern tips",
+   "shows": "treetop above masonry",
    "wrong": [],
    "small": []
   },
@@ -443,191 +445,189 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "altar beyond ring",
+   "shows": "altar along pool",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "leaning shafts in pool",
+   "shows": "marked stake and sloping ribs",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "broken and leaning shafts",
+   "shows": "broken and whole piers",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "wall above rim",
+   "shows": "trees and curving wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "hanging greenery on relief",
+   "shows": "ferns over scaled facing",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "lashed post and rail",
+   "shows": "rope near stair rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "descending steps",
+   "shows": "worn stone steps",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "scroll rail by post",
+   "shows": "carved rail and ivy",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "interlaced fern leaves",
+   "shows": "ferns over paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "fronds and ivy",
+   "shows": "fronds and trailing growth",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "bent stem over pavement",
+   "shows": "wet paving through leaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "tall fern fan",
+   "shows": "fern and ivy clump",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "coping joint behind leaves",
+   "shows": "leaves across chipped cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "single sweeping frond",
+   "shows": "vine over ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "twin drooping fronds",
+   "shows": "joint in weathered lip",
    "wrong": [],
-   "small": [
-    "The adjacent fronds repeat the same bend."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "large hanging leaves",
+   "shows": "dark fronds against stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "dark ivy and scales",
+   "shows": "overlapping scale ends",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "scale tip and vine",
+   "shows": "pointed scale under vine",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "chipped scallop",
+   "shows": "chipped scale faces",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "leaves at wall",
+   "shows": "ivy over relief",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "broken column in pool",
+   "shows": "broken stump and tall rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "leaning fluted pillar",
+   "shows": "two fluted shafts",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "broad stone face",
+   "shows": "marble shaft in sunlight",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "arched wall and pillar",
+   "shows": "wall beyond tall rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "water ripples",
+   "shows": "reflections below stump",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "base fins and root",
+   "shows": "ferns at pointed molding",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "ferns by flute",
+   "shows": "flutes and leaves near water",
    "wrong": [],
    "small": []
   },
@@ -671,7 +671,7 @@
   {
    "render": 7,
    "square": "A1",
-   "shows": "broken spires across pool",
+   "shows": "stumps behind hanging vine",
    "wrong": [],
    "small": []
   },
@@ -685,70 +685,70 @@
   {
    "render": 7,
    "square": "A3",
-   "shows": "rounded rail",
+   "shows": "sloping rail cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "rope and post",
+   "shows": "roped post behind fronds",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "wet upper step",
+   "shows": "worn top step",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "ivy beside step",
+   "shows": "stair and carved border",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "pointed leaf panel",
+   "shows": "pendant vine on relief",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "shiny rail edge",
+   "shows": "leaves on rounded rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "worn riser",
+   "shows": "pitted step edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "wet tread",
+   "shows": "green staining on tread",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "vine at stair corner",
+   "shows": "vine at step corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "pointed relief",
+   "shows": "pointed interwoven relief",
    "wrong": [],
    "small": []
   },
@@ -783,142 +783,140 @@
   {
    "render": 8,
    "square": "B1",
-   "shows": "blue crystal altar",
+   "shows": "crystal on raised terrace",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B2",
-   "shows": "stumps and distant gate",
+   "shows": "round pool and far gate",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "leaning pillars",
+   "shows": "broken shafts behind post",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "arched shelter and wall",
+   "shows": "arched porch and trees",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C1",
-   "shows": "brush and fallen shaft",
+   "shows": "grass by fallen stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C2",
-   "shows": "lashed stake and rubble",
+   "shows": "tied stake and masonry",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "post and stair foot",
+   "shows": "post beside steps",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "paved approach",
+   "shows": "landing and stair base",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A1",
-   "shows": "stumps behind fern",
+   "shows": "broken shaft over ferns",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A2",
-   "shows": "reeds and flutes",
+   "shows": "water between stumps",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A3",
-   "shows": "post beyond pool",
+   "shows": "post between shafts",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A4",
-   "shows": "small fern below stump",
+   "shows": "stair rail across water",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B1",
-   "shows": "ivy beside coping seam",
+   "shows": "ivy bending over lip",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B2",
-   "shows": "hanging palm leaves",
+   "shows": "fronds above capstone",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B3",
-   "shows": "worn molding",
+   "shows": "joint in upper course",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B4",
-   "shows": "fern on carved band",
-   "wrong": [
-    "The little fern grows from intact knotwork and its frond pokes back out below the stone lip."
-   ],
+   "shows": "recess under cap",
+   "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C1",
-   "shows": "two scallop rows",
+   "shows": "hanging vine across scales",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C2",
-   "shows": "vine beside scales",
+   "shows": "carved points and shadow",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C3",
-   "shows": "scales above recess",
+   "shows": "scales and dark foliage",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C4",
-   "shows": "stone points and base",
+   "shows": "stone scales above footing",
    "wrong": [],
    "small": []
   },
@@ -953,56 +951,58 @@
   {
    "render": 10,
    "square": "B1",
-   "shows": "blue crystal altar",
+   "shows": "crystal and two plinths",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B2",
-   "shows": "stumps and distant gate",
+   "shows": "pool with gate beyond",
    "wrong": [],
-   "small": []
+   "small": [
+    "This overview duplicates render 8 exactly."
+   ]
   },
   {
    "render": 10,
    "square": "B3",
-   "shows": "leaning pillars",
+   "shows": "tall piers behind stake",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B4",
-   "shows": "arched shelter and wall",
+   "shows": "porch by tree wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C1",
-   "shows": "brush and fallen shaft",
+   "shows": "broken piece by grass",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C2",
-   "shows": "lashed stake and rubble",
+   "shows": "stake near fallen stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C3",
-   "shows": "rosettes beside post",
+   "shows": "stair side and grass",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C4",
-   "shows": "paved approach",
+   "shows": "broad stone approach",
    "wrong": [],
    "small": []
   },
@@ -1037,56 +1037,56 @@
   {
    "render": 11,
    "square": "B1",
-   "shows": "ribs rising from water",
+   "shows": "flared pier in pool",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "B2",
-   "shows": "gate behind broken shafts",
+   "shows": "gateway among ribs",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "B3",
-   "shows": "ruined wall and stumps",
+   "shows": "broken stumps by wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "B4",
-   "shows": "portico beside path",
+   "shows": "trees and fluted porch",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "C1",
-   "shows": "wet stone and border",
+   "shows": "braided trim on path",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "C2",
-   "shows": "fronds over rim",
+   "shows": "plants at both rims",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "C3",
-   "shows": "curved paving and vines",
+   "shows": "ivy over scale wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "C4",
-   "shows": "post and stair rail",
+   "shows": "carved rail by post",
    "wrong": [],
    "small": []
   },
@@ -1100,7 +1100,7 @@
   {
    "render": 12,
    "square": "A2",
-   "shows": "capital under vault",
+   "shows": "capital below gable",
    "wrong": [],
    "small": []
   },
@@ -1121,139 +1121,137 @@
   {
    "render": 12,
    "square": "B1",
-   "shows": "marsh grass",
+   "shows": "grass and distant shore",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "B2",
-   "shows": "fluted column beside door",
+   "shows": "column beside ring handle",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "B3",
-   "shows": "arched strapped door",
+   "shows": "pointed doorway and column",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "B4",
-   "shows": "water horizon",
+   "shows": "water through reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "C1",
-   "shows": "fern beside handrail",
+   "shows": "fern at stair head",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "C2",
-   "shows": "steps to doorway",
+   "shows": "ivy by landing",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "C3",
-   "shows": "right rail end",
+   "shows": "stone rail end and door",
    "wrong": [],
-   "small": [
-    "The rail end is a broad flat cut."
-   ]
+   "small": []
   },
   {
    "render": 12,
    "square": "C4",
-   "shows": "reeds by porch",
+   "shows": "shadowed ground grasses",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "A1",
-   "shows": "carved stake and lash",
+   "shows": "rope knot and marked post",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "A2",
-   "shows": "leaning spire",
+   "shows": "flared stone crown",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "A3",
-   "shows": "tree and post",
+   "shows": "trees behind stake",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "A4",
-   "shows": "roof and inscription",
+   "shows": "vines below porch cornice",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "B1",
-   "shows": "frayed rope ends",
+   "shows": "post and fern on rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "B2",
-   "shows": "steps to pool",
+   "shows": "steps up to water",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "B3",
-   "shows": "carved side rail",
+   "shows": "tracery beside steps",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "B4",
-   "shows": "reeds against columns",
+   "shows": "grass before columns",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "C1",
-   "shows": "post beside railing",
+   "shows": "wood grain by rail foot",
    "wrong": [],
-   "small": []
+   "small": [
+    "A thin line cuts across the wood grain."
+   ]
   },
   {
    "render": 13,
    "square": "C2",
-   "shows": "bottom tread",
+   "shows": "bottom riser and newel",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "C3",
-   "shows": "chipped approach slabs",
+   "shows": "scuffed landing slabs",
    "wrong": [],
-   "small": [
-    "The same pair of edge chips recurs on the neighboring slabs."
-   ]
+   "small": []
   },
   {
    "render": 13,
@@ -1335,14 +1333,14 @@
   {
    "render": 14,
    "square": "C3",
-   "shows": "trees and stone",
+   "shows": "pier before treetops",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "C4",
-   "shows": "leaning canopy",
+   "shows": "crown of branching tree",
    "wrong": [],
    "small": []
   },
@@ -1377,7 +1375,7 @@
   {
    "render": 15,
    "square": "B1",
-   "shows": "side pedestal and reeds",
+   "shows": "gem beside metal offering",
    "wrong": [],
    "small": []
   },
@@ -1405,7 +1403,7 @@
   {
    "render": 15,
    "square": "C1",
-   "shows": "pedestal on paving",
+   "shows": "carved pedestal bases",
    "wrong": [],
    "small": []
   },
@@ -1426,21 +1424,21 @@
   {
    "render": 15,
    "square": "C4",
-   "shows": "paved edge and reeds",
+   "shows": "marsh beside altar corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "A1",
-   "shows": "tree behind rib",
+   "shows": "trees perched on arches",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "A2",
-   "shows": "gable and vines",
+   "shows": "rounded gable above columns",
    "wrong": [],
    "small": []
   },
@@ -1461,28 +1459,28 @@
   {
    "render": 16,
    "square": "B1",
-   "shows": "rib and stump",
+   "shows": "two shafts and rooted wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "B2",
-   "shows": "paved curve",
+   "shows": "porch by curving pool",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "B3",
-   "shows": "post by handrail",
+   "shows": "stair rail by stake",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "B4",
-   "shows": "ferns beyond railing",
+   "shows": "sloped cap with vines",
    "wrong": [],
    "small": []
   },
@@ -1503,106 +1501,100 @@
   {
    "render": 16,
    "square": "C3",
-   "shows": "band and slabs",
+   "shows": "braid along wet slabs",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "C4",
-   "shows": "fronds on path",
+   "shows": "ferns along relief",
    "wrong": [],
    "small": []
   },
   {
    "render": 17,
    "square": "A1",
-   "shows": "layered stone leaf",
+   "shows": "carved crossing ribs",
+   "wrong": [],
+   "small": [
+    "A few changes of angle show on the curved relief."
+   ]
+  },
+  {
+   "render": 17,
+   "square": "A2",
+   "shows": "ivy trails over stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 17,
-   "square": "A2",
-   "shows": "ivy below rail",
-   "wrong": [
-    "A patch of ivy is sliced into straight triangles by the solid face of the rail."
-   ],
-   "small": []
-  },
-  {
-   "render": 17,
    "square": "A3",
-   "shows": "rail edge",
+   "shows": "fern above sloped cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 17,
    "square": "A4",
-   "shows": "rope ends and post",
+   "shows": "rope ends by post",
    "wrong": [],
-   "small": [
-    "Several frayed strands have square blunt cuts."
-   ]
+   "small": []
   },
   {
    "render": 17,
    "square": "B1",
-   "shows": "vine on wall",
+   "shows": "relief point above wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 17,
    "square": "B2",
-   "shows": "joining stone branches",
+   "shows": "forked stone bands",
    "wrong": [],
    "small": []
   },
   {
    "render": 17,
    "square": "B3",
-   "shows": "trailing greenery",
-   "wrong": [
-    "The second ivy clump also cuts through the rail right under the cap."
-   ],
+   "shows": "polished leaf shape",
+   "wrong": [],
    "small": []
   },
   {
    "render": 17,
    "square": "B4",
-   "shows": "rail in shadow",
-   "wrong": [
-    "The clipped leaves end in a geometric point on the blank wall."
-   ],
+   "shows": "shadow on coping",
+   "wrong": [],
    "small": []
   },
   {
    "render": 17,
    "square": "C1",
-   "shows": "dark leafy strip",
+   "shows": "vines at wall base",
    "wrong": [],
    "small": []
   },
   {
    "render": 17,
    "square": "C2",
-   "shows": "weathered wall",
+   "shows": "pitted warm stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 17,
    "square": "C3",
-   "shows": "curve of relief",
+   "shows": "lower sweep of rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 17,
    "square": "C4",
-   "shows": "leaf under branch",
+   "shows": "overlap behind ivy",
    "wrong": [],
    "small": []
   },
@@ -1637,42 +1629,42 @@
   {
    "render": 18,
    "square": "B1",
-   "shows": "marsh by tall wall",
+   "shows": "tree wall by marsh",
    "wrong": [],
    "small": []
   },
   {
    "render": 18,
    "square": "B2",
-   "shows": "stakes and rubble",
+   "shows": "posts beside buried gate",
    "wrong": [],
    "small": []
   },
   {
    "render": 18,
    "square": "B3",
-   "shows": "disc in slotted gate",
+   "shows": "round carved disc behind silt",
    "wrong": [],
    "small": []
   },
   {
    "render": 18,
    "square": "B4",
-   "shows": "pool behind mound",
+   "shows": "snapped rib across pool",
    "wrong": [],
    "small": []
   },
   {
    "render": 18,
    "square": "C1",
-   "shows": "reeds at shore",
+   "shows": "grasses at shoreline",
    "wrong": [],
    "small": []
   },
   {
    "render": 18,
    "square": "C2",
-   "shows": "broken stones in silt",
+   "shows": "rubble on cracked earth",
    "wrong": [],
    "small": []
   },
@@ -1686,28 +1678,28 @@
   {
    "render": 18,
    "square": "C4",
-   "shows": "ground plants",
+   "shows": "grasses below pool wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 19,
    "square": "A1",
-   "shows": "fronds atop parapet",
+   "shows": "fronds along wall top",
    "wrong": [],
    "small": []
   },
   {
    "render": 19,
    "square": "A2",
-   "shows": "leafy crowns",
+   "shows": "tree crowns over parapet",
    "wrong": [],
    "small": []
   },
   {
    "render": 19,
    "square": "A3",
-   "shows": "foliage and sky",
+   "shows": "sky between fronds",
    "wrong": [],
    "small": []
   },
@@ -1721,37 +1713,35 @@
   {
    "render": 19,
    "square": "B1",
-   "shows": "arched stone course",
+   "shows": "roots across arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 19,
    "square": "B2",
-   "shows": "rooted pier",
+   "shows": "hanging roots over fan carving",
    "wrong": [],
-   "small": [
-    "Several narrow roots hang almost ruler straight."
-   ]
+   "small": []
   },
   {
    "render": 19,
    "square": "B3",
-   "shows": "double arch springing",
+   "shows": "paired arch springing",
    "wrong": [],
    "small": []
   },
   {
    "render": 19,
    "square": "B4",
-   "shows": "end pier roots",
+   "shows": "roots at arch edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 19,
    "square": "C1",
-   "shows": "arch at shore",
+   "shows": "pier in water",
    "wrong": [],
    "small": []
   },
@@ -1779,7 +1769,7 @@
   {
    "render": 20,
    "square": "A1",
-   "shows": "palm canopy",
+   "shows": "branches under fronds",
    "wrong": [],
    "small": []
   },
@@ -1814,14 +1804,14 @@
   {
    "render": 20,
    "square": "B2",
-   "shows": "root over flutes",
+   "shows": "vine streaks and trunk",
    "wrong": [],
    "small": []
   },
   {
    "render": 20,
    "square": "B3",
-   "shows": "thick root bundle",
+   "shows": "tree roots over coping",
    "wrong": [],
    "small": []
   },
@@ -1870,14 +1860,14 @@
   {
    "render": 21,
    "square": "A2",
-   "shows": "ivy on pier",
+   "shows": "long roots over tracery",
    "wrong": [],
    "small": []
   },
   {
    "render": 21,
    "square": "A3",
-   "shows": "root across parapet",
+   "shows": "root across arch crown",
    "wrong": [],
    "small": []
   },
@@ -1919,14 +1909,14 @@
   {
    "render": 21,
    "square": "C1",
-   "shows": "marsh through arch",
+   "shows": "water beside planted pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 21,
    "square": "C2",
-   "shows": "growth at pier foot",
+   "shows": "greenery on fluted support",
    "wrong": [],
    "small": []
   },
@@ -1954,7 +1944,7 @@
   {
    "render": 22,
    "square": "A2",
-   "shows": "capitals and inscription",
+   "shows": "capitals and carved lettering",
    "wrong": [],
    "small": []
   },
@@ -1975,21 +1965,21 @@
   {
    "render": 22,
    "square": "B1",
-   "shows": "arches beyond rail",
+   "shows": "arch over water behind stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 22,
    "square": "B2",
-   "shows": "door ring and flutes",
+   "shows": "door handle and fluted shafts",
    "wrong": [],
    "small": []
   },
   {
    "render": 22,
    "square": "B3",
-   "shows": "banded columns",
+   "shows": "columns in front of water",
    "wrong": [],
    "small": []
   },
@@ -2003,21 +1993,23 @@
   {
    "render": 22,
    "square": "C1",
-   "shows": "interlaced band and steps",
+   "shows": "carved rail above braid",
    "wrong": [],
    "small": []
   },
   {
    "render": 22,
    "square": "C2",
-   "shows": "square rail end",
+   "shows": "square rail end below ferns",
    "wrong": [],
-   "small": []
+   "small": [
+    "Small triangular opening near the end of the rail cap reveals foliage."
+   ]
   },
   {
    "render": 22,
    "square": "C3",
-   "shows": "column feet",
+   "shows": "column bases by reeds",
    "wrong": [],
    "small": []
   },
@@ -2029,5 +2021,5 @@
    "small": []
   }
  ],
- "enough": "The overviews cover both approaches and the ring. Near views follow the coping inside and out, both faces of the stairs, rope markers, submerged steps, shaft bases and crowns, altar, buried gate, hooded doorway and the arcade from roots to canopy."
+ "enough": "The basin overview and rim views place the close studies of the altar, binding, stairs, scale facing, pier feet and crowns, roofed doorway, buried gate and rooted arcade. Views 8 and 10 duplicate one another."
 }

@@ -220,7 +220,7 @@ def _interlace(m):
         m.grid(WHITE,p,uv,col)
 
 
-def wall(kind="plain", seed=0, *, segments=9, carved=False):
+def wall(kind="plain", seed=0, *, segments=9, carved=False, recess=False):
     """One bay of wall: plain, arch (blind), niche, grate, broken, door, wide. door and wide are open and finished on both faces."""
     m, g = Mesh(), rng(f"{kind}{seed}")
     f = face()
@@ -271,19 +271,25 @@ def wall(kind="plain", seed=0, *, segments=9, carved=False):
                 p = np.array(tri)
                 normal = np.cross(p[1]-p[0],p[2]-p[0])
                 m.tris(WHITE,p,mesh_uv(p,WHITE,normal),wear.uniform(.57,.78))
-        X, Y = np.linspace(-1.35, 1.35, 9), np.linspace(.4, 3.3, 9)
-        E = np.array([[(x, -.36+.20*math.exp(-((x/.8)**2+((z-1.2)/.9)**2))+g.uniform(-.05, .05), z) for x in X] for z in Y])
-        k = TILE[COVER]
-        m.grid(COVER, E, np.stack([E[..., 0]/k+.3, .565+.17*(E[..., 2]-.4)/2.9], -1), g.uniform(.5, .75, (9, 9, 1))*np.array((1., .86, .7)), True)
-        if m.parts[COVER][-1][3][..., 1].mean() < 0:
-            x = m.parts[COVER].pop()
-            m._put(COVER, *[u[:, ::-1] for u in x[:3]], -x[3][:, ::-1])
+        if recess:
+            # Keep the same stream for the fallen blocks. The old backing
+            # uses one draw for displacement and another for tone per point.
+            g.random(2*9*9)
+            _earth(m, bed, seed)
+        else:
+            X, Y = np.linspace(-1.35, 1.35, 9), np.linspace(.4, 3.3, 9)
+            E = np.array([[(x, -.36+.20*math.exp(-((x/.8)**2+((z-1.2)/.9)**2))+g.uniform(-.05, .05), z) for x in X] for z in Y])
+            k = TILE[COVER]
+            m.grid(COVER, E, np.stack([E[..., 0]/k+.3, .565+.17*(E[..., 2]-.4)/2.9], -1), g.uniform(.5, .75, (9, 9, 1))*np.array((1., .86, .7)), True)
+            if m.parts[COVER][-1][3][..., 1].mean() < 0:
+                x = m.parts[COVER].pop()
+                m._put(COVER, *[u[:, ::-1] for u in x[:3]], -x[3][:, ::-1])
         # Keep the rubble stream independent of the number of roots.
         g.random(5*(2+6*2+1))
         for i, reach in enumerate((1.59,1.12,1.83)):
             x = (i-1)*.41+wear.uniform(-.12,.12)
-            top = np.array([x,-.43,2.06+wear.uniform(-.15,.15)])
-            _feeder(m,wear,top,[wear.uniform(-.27,.27),.59,-reach],
+            top = np.array([x,-.92 if recess else -.43,2.06+wear.uniform(-.15,.15)])
+            _feeder(m,wear,top,[wear.uniform(-.27,.27),1.08 if recess else .59,-reach],
                     [1.,0.,0.],i!=1)
         for i in range(6):
             block(m, (g.uniform(-1.1, 1.1), g.uniform(.18, .75), 0), g, g.uniform(.22, .46))
@@ -613,3 +619,25 @@ def stair(rise=UP, *, worn=False):
         m.quad(TRIM, (x0, -B/2-.02, .46), (x1, -B/2-.02, .46), (x1, -B/2+.25, .46), (x0, -B/2+.25, .46), [(0, .01), (.06, .01), (.06, .08), (0, .08)], 1.)
         m.quad(TRIM, (x0, -B/2-.02, 0), (x1, -B/2-.02, 0), (x1, -B/2-.02, .46), (x0, -B/2-.02, .46), [(0, .01), (.06, .01), (.06, .11), (0, .11)], .85)
     return m
+
+
+def _earth(m, bed, seed):
+    """Broken limestone ledges taper back into wet, undercut soil."""
+    g = rng(f"earth {seed}")
+    centre = np.array((.12,-1.16,1.79))
+    rings = [bed]
+    for depth,width in ((-.52,1.04),(-.73,.77),(-.81,.9),(-.98,.52),(-1.13,.26)):
+        ring = centre+(bed-centre)*g.uniform(width*.77,width*1.18,(len(bed),1))
+        ring[:,1] = depth+g.uniform(-.042,.042,len(bed))
+        rings.append(ring)
+    rings.append(np.tile(centre,(len(bed),1)))
+    for i,(a,b) in enumerate(zip(rings,rings[1:])):
+        for j in range(len(bed)):
+            mat = WHITE if i<2 else SILT
+            col = (.79,.68,.97,.68,.44,.23)[i]*g.uniform(.67,1.19)
+            for tri in ((a[j-1],a[j],b[j]),(a[j-1],b[j],b[j-1])):
+                if np.array_equal(tri[1],tri[2]):
+                    continue
+                p = np.array(tri)
+                normal = np.cross(p[1]-p[0],p[2]-p[0])
+                m.tris(mat,p,mesh_uv(p,mat,normal),col)

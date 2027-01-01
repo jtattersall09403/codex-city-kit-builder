@@ -1560,6 +1560,37 @@ def test_carved_course_and_stair_keep_the_hall_clear(kit):
             assert min(area) > 1e-6
 
 
+@pytest.mark.parametrize('seed', range(3))
+def test_guard_facing_and_drums(kit,seed):
+    import bays
+    import guard_ay as guard
+    stock,_ = kit
+    for key,old in [('AyStripTop',bays.strip('top')),('AyStripMid',bays.strip()),
+                    ('AyWallPlain1',bays.wall(seed=1)),('AyWallBraid',bays.wall(carved=True))]:
+        m = guard.lining(key,seed)
+        assert m.boxes==old.boxes and set(m.parts)==set(old.parts)
+        p,_,c,_ = m.merged()[stock.WHITE]
+        assert (p[...,1]>.015).any() and c.min()<.3
+        assert m.count*2 < 6000
+        assert all(np.isfinite(v).all() for row in m.merged().values() for v in row)
+    for arc in ('in','out','half'):
+        ext = guard.pier(arc,seed,upper=True)
+        assert ext.count<300 and not ext.boxes
+        assert set(ext.parts)=={stock.TRIM}
+        np.testing.assert_allclose(ext.bounds(),bays.pier_up(arc).bounds(),atol=1e-8)
+        m = guard.pier(arc,seed)
+        assert m.boxes==bays.pier(arc).boxes and m.count*2<6000
+        p,_,c,_ = m.merged()[stock.WHITE]
+        assert np.isclose(p[...,2].min(),.46) and np.isclose(p[...,2].max(),3.75)
+        assert np.ptp(np.linalg.norm(p[p[...,2]==.508][:,:2],axis=1))>.04
+        assert all(np.isfinite(v).all() for row in m.merged().values() for v in row)
+    m = guard.breach(seed)
+    assert m.boxes==bays.wall("broken",seed).boxes
+    earth = m.merged()[stock.SILT][0]
+    assert earth[...,1].max()<-.67 and earth[...,1].min()<-1.1
+    assert m.merged()[stock.BARK][0][...,1].min()<-.8
+
+
 @pytest.mark.parametrize("seed",[1,2])
 def test_guard_fall_and_rooted_bay_preserve_their_solids(kit,seed):
     import guard_ay as guard
@@ -1597,3 +1628,150 @@ def test_far_fern_keeps_every_leaf(kit):
         for a, b in zip(near[:2], far[:2]):
             for corner in b.reshape(-1, a.shape[-1]):
                 assert np.any((a == corner).all(axis=-1))
+
+
+@pytest.mark.parametrize("seed", range(3))
+def test_cascade_tips_follow_sunken_joints(kit, seed, monkeypatch):
+    import roots_ay
+    _, works = kit
+    seats = works.seats(state="broken", seed=seed)
+    # Measure the last two rings actually emitted, after smoothing and
+    # thinning the paths. A tip buried anywhere in a slab is insufficient.
+    tips = []
+    grid = works.Mesh.grid
+
+    def measure(mesh, mat, p, *args, **kwargs):
+        if mat == roots_ay.BARK:
+            tips.append(p[-2:,:-1].mean(axis=1) + [0.,0.,.84])
+        return grid(mesh, mat, p, *args, **kwargs)
+
+    monkeypatch.setattr(works.Mesh, "grid", measure)
+    runner = works.cascade(seed, rows=8, r0=9.1, host=seats)
+    assert len(tips) == 11
+    assert not runner.boxes and not runner.hulls
+    assert runner.count <= 1458
+    for neck, tip in tips:
+        row = int(tip[2] / .42)
+        edges = [stone[5:7,k] for stone in seats.seat_lips[row] for k in (0,-1)]
+        a,b = min(edges, key=lambda e: abs(e[1,1]-tip[1]))
+        fraction = (tip[0]-a[0])/(b[0]-a[0])
+        assert 0 < fraction < 1
+        seam = a + fraction*(b-a)
+        assert tip[2] < seam[2]-.025 < seam[2] < neck[2]
+        entry = tip + (neck-tip)*((seam[2]-tip[2])/(neck[2]-tip[2]))
+        assert np.linalg.norm(entry-seam) < .009
+
+
+@pytest.mark.parametrize("height,radius,broken,seed,lean", [
+    (6.4, .42, 5.6, 2, .5), (6.4, .42, 5.6, 4, .6),
+    (6.4, .42, 5.6, 6, .1), (4.5, .30, 2.8, 3, -.3)])
+def test_torn_flutes(kit, height, radius, broken, seed, lean):
+    stock, works = kit
+    args = (height, radius, broken, seed, lean)
+    old = works.column(*args)
+    m = works.column(*args, patina=.44, torn=True)
+    np.testing.assert_array_equal(m.boxes, old.boxes)
+    assert set(m.parts) == set(old.parts)
+    assert m.count <= old.count+144
+    trim, uv, _, normal = m.merged()[stock.TRIM]
+    raw = m.merged()[stock.WHITE][0]
+    profile = works.shaft(height, radius)
+    i = next(i for i, (_, z, _) in enumerate(profile) if z >= broken)
+    r, base, _ = profile[i-1]
+    R, top, _ = profile[i]
+    # No intermediate ring or straight seam. Each flute reaches the fracture.
+    above = trim[..., 2] > base
+    edge = np.unique(trim[above], axis=0)
+    assert len(edge) == 36 and np.ptp(edge[:, 2]) > .5*r
+    xy = edge[:, :2] - edge[:, 2:] * [lean/height, 0.]
+    np.testing.assert_allclose(np.linalg.norm(xy, axis=1),
+                               r+(R-r)*(edge[:, 2]-base)/(top-base), atol=1e-6)
+    radial = trim[above, :2]-trim[above, 2:]*[lean/height, 0.]
+    assert np.all(np.sum(normal[above, :2]*radial, axis=1) > .99*r)
+    assert np.ptp(uv[above, 1]) > .02
+    # The jagged rim and stone face meet exactly, including the wrap.
+    from collections import Counter
+    faces = np.concatenate([trim[above.any(1)], raw])
+    edges = Counter(tuple(sorted((tuple(a), tuple(b)))) for tri in faces
+                    for a, b in zip(tri, np.roll(tri, 1, axis=0)) if max(a[2], b[2]) > base)
+    assert set(edges.values()) == {2}
+
+
+@pytest.mark.parametrize("w,d,h", [(1.15,.62,.62), (1.44,.81,.74)])
+def test_coffer_carving_clears_straps(kit,w,d,h):
+    stock,works = kit
+    m = works.coffer(w,d,h)
+    assert m.count <= 4932 and len(m.parts) <= 7
+    np.testing.assert_allclose(m.boxes,[[0,0,h/2,w+.08,d+.08,h+.1,0]])
+    # Every raised leaf and roll fits inside its own mortised frame.
+    p = abs(m.merged()[stock.WHITE][0].reshape(-1,3))
+    for i,span,depth in [(0,w,d),(1,d,w)]:
+        relief = p[p[:,1-i] > depth/2+.001]
+        assert relief[:,i].max() <= span/2-.05
+        assert relief[:,1-i].max() > depth/2+.035
+    uv = m.merged()[stock.TRIM][1]
+    lo,hi = works.band("script")
+    assert not np.any((uv[...,1] > lo) & (uv[...,1] < hi))
+
+
+@pytest.mark.parametrize("opened", [True,False])
+def test_tomb_carved_lid(kit,opened):
+    stock,works = kit
+    m = works.tomb(opened,1)
+    assert m.count <= 4932 and len(m.parts) <= 7
+    assert len(m.boxes) == (2 if opened else 3)
+    if not opened:
+        p = m.merged()[stock.WHITE][0].reshape(-1,3)
+        # A worn arris still rises above the boat's 1.309 m crown.
+        assert 1.34 < p[:,2].max() < 1.38
+
+
+@pytest.mark.parametrize("live", [True,False])
+def test_keystone_castings(kit,live):
+    stock,works = kit
+    m = works.keystone(live,oval=True)
+    assert m.count <= 4932 and len(m.parts) <= 7
+    p = m.merged()[stock.METAL][0].reshape(-1,3)
+    for axis,at,r in [(1,(.48,0,1.49),.098),(2,(.15,.095,.79),.093)]:
+        section = np.delete(p-at,axis,axis=1)
+        edge = section[np.isclose(np.linalg.norm(section,axis=1),r)]
+        assert len(np.unique(edge.round(5),axis=0)) >= 12
+
+
+@pytest.mark.parametrize("w,d,h", [(1.16,.82,1.68), (1.22,.88,1.74)])
+def test_press_thread_and_socket(kit,w,d,h):
+    import bloom_ay
+    stock,_=kit
+    frame=bloom_ay.press(w,d,h)
+    p,uv,c,n=frame.merged()[stock.BRONZE.mat]
+    r=np.linalg.norm(p[...,:2],axis=2)
+    # Both flanks turn outwards. Each turn should have under a millimetre
+    # of chord error on the crest and leave darker roots inside the shaft.
+    flank=np.isclose(r,.075).any(1)
+    assert np.all(np.sum(p[flank,:,:2]*n[flank,:,:2],axis=2)>0)
+    crest=flank[:,None] & (r>.08)
+    heights=np.unique(p[crest,2])
+    assert heights[0]==pytest.approx(.749)
+    assert heights[-1]==pytest.approx(h-.234)
+    assert .098*(1-np.cos(13*np.pi/(len(heights)-1)))<.001
+    assert np.max(r[crest])==pytest.approx(.098)
+    assert np.max(r[crest & np.isclose(p[...,2],h-.234)])<.087
+    assert c[crest].min()>c[np.isclose(r,.075)].max()
+    # The two socket lips get the rubbed bronze. The broad barrel takes
+    # the edged strap between them, with a full repeat around its girth.
+    for z,row in [(.119,"worn"),(.158,"strap"),(.322,"worn")]:
+        lip=uv[np.isclose(p[...,2],h-.102+z) & (r<.10)]
+        lo,hi=stock.BRONZE.v(row,[1.,0.])
+        assert np.all((lip[:,1]>=lo-1e-6)&(lip[:,1]<=hi+1e-6))
+        assert np.ptp(lip[:,0])>=1.
+
+
+def test_court_tomb_replaces_the_chest_instead_of_layering_it(kit):
+    import atelier_ay
+    _, works = kit
+    open_tomb = works.tomb(True, 1)
+    base = works.tomb(True, 1, footing_only=True)
+    carved = atelier_ay.sarcophagus(base)
+    assert carved.boxes == open_tomb.boxes
+    assert carved.count < 4600
+    assert all(p[..., 2].max() < .6 for p, *_ in base.parts[works.WHITE])

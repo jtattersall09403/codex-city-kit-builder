@@ -18,11 +18,11 @@ The clean build and full test suite passed at 612cf7b2f after the ledge name cor
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. Nine spaces pass, including the theatre, Aransel, Vanua Nen and Gandranen pairs and the Gemin interior.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. Eight spaces pass the latest comparisons. The theatre exterior has reopened after the detailed reading of its seat joints.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 95 | 95.08 | Passed. C4 at 90 is the weakest for bends in the finest roots. Keep the graded wet joints, chased inlays, song door, arched rolls and fluted bases. |
+| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. All 13 individual views passed. The stage reader found roots that appear to float, similar tips and upright heaps of leaves. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
@@ -35,7 +35,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-The Gemin banks, theatre and hall, courtyard, bath, vault and ArchHouse hearth have new source. The next joint export is running. The earlier attempt failed before publication on the all-leaf western fern at Gemin. Its far model now retains the bend and tip on each frond. Use the verified pair above until the new one is confirmed. Rebuild all sheets for the new timber and embers. Check which views still need repairs below. The theatre kerb, the hall lamp sockets and the junction of the crossing and bank have changed. The sixth crossing passed 141 stock tests. The 11:30Z order calls for a separate inspection of every space. Track that in the second table below. The primary faults found there are the next work. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
+The Gemin banks, theatre and hall, courtyard, bath, vault and ArchHouse hearth have new source. The joint export is running. The first attempt stopped at the all-leaf west fern. Its far model now keeps each frond at one seventh the cost. The second attempt passed that stage, then stopped at the 6,343-triangle excavated tomb. Removed hidden carving under the hollow sides. This model now costs 4,426 before backs. All 202 stock tests passed. The 22 bath views include two names for the same wide view. Keep only one in the comparison. Use the verified pair above until the new one is confirmed. Rebuild all sheets for the new timber and embers. Check which views still need repairs below. The theatre kerb, the hall lamp sockets and the junction of the crossing and bank have changed. The sixth crossing passed 141 stock tests. The 11:30Z order calls for a separate inspection of every space. Track that in the second table below. The primary faults found there are the next work. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
 
 ## Rebuild and draw
 
@@ -86,16 +86,16 @@ Refresh the register, proof counts, page pictures and [seen.json](../../../citie
 
 ## Separate inspections after 11:30 UTC
 
-The table above records nine successful study comparisons. Each space must also pass this separate check, which counts views at 95 or better with no faults. Remaining spaces await inspection. Recheck changed squares after each repair with DRESSED previews. The game supplies the appearance of loose items. Their size, reach and position count here. Both checks must pass in each space.
+Each new reading replaces the previous result in the table above. Each space must also pass this separate check, which counts views at 95 or better with no faults. Remaining spaces await inspection. Recheck changed squares after each repair with DRESSED previews. The game supplies the appearance of loose items. Their size, reach and position count here. Both checks must pass in each space.
 
 | Space | Clear views | Lowest score | Revisit |
 | --- | ---: | ---: | --- |
 | [KeystoneHall](studies/own/KeystoneHall.json) | 8 / 13 | 84 | down the stair, in the guard hall, at the tomb, at the last stone, the split yoke |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
-| [bath](studies/own/bath.json) | 20 / 22 | 90 | over the scales, the rising ribs |
+| [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
 | [gemin](studies/own/gemin.json) | 14 / 16 | 90 | root hairs, the crust |
 | [sculptor](studies/own/sculptor.json) | 18 / 19 | 91 | the pillar heads |
-| [theatre](studies/own/theatre.json) | 11 / 13 | 95 | along the seats, behind the quill |
+| [theatre](studies/own/theatre.json) | 13 / 13 | 95 | Clear |
 
 ## Refreshing the owner's page
 
