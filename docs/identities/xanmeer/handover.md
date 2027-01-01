@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street in street.py and outside.py. Tiled walk and narrower parapet collision ready. Next oven frame, wall growth, drying bed and full outdoor walk.
+**In hand** — Middle street oven and fruit shelf in street.py, fittings.py and furnishing.py. Recheck four spaces and render the walk.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

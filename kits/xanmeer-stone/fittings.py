@@ -77,7 +77,7 @@ def hearth(w=1.35, seed=1, uprights=False, high=False):
     m.fire = ('hearth', (0, 0, .08), max(.85, w-2*s-.02)); return m
 
 
-def oven(w=1.25, d=1.0, h=.86, seed=1):
+def oven(w=1.25, d=1.0, h=.86, seed=1, courses=False):
     """A stone oven that stands in a street: a block with a slot for the fire in front (-y), over it a slab with a square hole for a pot or a flat loaf. Ash lies in the slot."""
     m = Mesh(); R = random.Random(f'oven{w}{d}{seed}'); z1 = h*.52
     for g in (-1, 1): block(m, (g*(w/2-.15), .02, 0), (.28, d-.06, h-.15), None, .035, 'd', R=R, rough=.12, tone=.92)
@@ -87,6 +87,20 @@ def oven(w=1.25, d=1.0, h=.86, seed=1):
     from lite.hearth import lump
     Q = np.random.default_rng(seed)
     for i in range(26): lump(m, np.array((Q.uniform(-w/2+.34, w/2-.34), Q.uniform(-d/2+.30, d/2-.28), z1*.72+.01)), (Q.uniform(.02, .05),)*3, look.EMBER if i % 3 else 'XanRock', next(iter(look.EMBER.rows)) if i % 3 else None, Q, Q.uniform(.5, .9), 5)
+    if courses:
+        # Shelves for pots on each cheek, with the binding stones
+        # turned across the corner. Keep the fire mouth open.
+        for g in (-1,1):
+            A = rot(g*math.pi/2)
+            for j, low in enumerate((.005,.23,.46)):
+                width = d+.055 if j != 1 else d-.04
+                course(m,A[:2,:2] @ (-width/2,-w/2), A[:2,:2] @ (width/2,-w/2),
+                       low,.225,.055 if j else .092,.21,R,.48,.029,'k',.008,rough=.055)
+            _band(m,'wave',-.42,.42,.235,.172,-w/2-.071,A=A)
+            for face in (-1,1):
+                for j in range(3):
+                    block(m,(g*(w/2-.134),face*(d/2-.09),.216*j),(.27,.232,.218),
+                          None,.028,'',R=R,rough=.07,tone=R.uniform(.72,.96))
     m.solid((0, 0, h/2), (w, d, h)); m.top = h; return weather(m, damp=.35, green=.2)
 
 

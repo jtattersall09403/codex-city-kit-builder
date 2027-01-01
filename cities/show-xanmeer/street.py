@@ -175,11 +175,23 @@ def outdoors():
     for k_, n_, x_, y_, a_, q_ in (('bales', 3, 1.5, RIVER+3.3, .12, 101), ('crates', 2, 2.9, RIVER+3.1, -.10, 102), ('baskets', 2, 1.9, RIVER+2.2, .2, 103), ('sacks', 3, 7.4, RIVER+3.6, 1.5, 104), ('casks', 2, 8.6, RIVER+3.4, .1, 105), ('jars', 3, 7.9, RIVER+2.3, .05, 106), ('wood', 4, -7.3, RIVER+4.0, .1, 107), ('bales', 2, -8.7, RIVER+4.1, -.15, 108)): P.put(fittings.stock, (x_, y_, Q+.01), a_, kind=k_, n=n_, seed=q_)
     P.put(fittings.reed_mat, (4.6, RIVER+3.0, Q+.006), .1, w=2.2, d=1.3, seed=109); P.put(fittings.low_table, (4.6, RIVER+3.9, Q+.01), .08, L=1.8, w=.36, h=.44, seed=110)
     for x_, y_, zz_, a_, w_, d_, n_, q_ in ((-8.9*U, Y2-.45, z, 0., 5., .5, 30, 1), (-6.9*U, Y2-3.1, z, .05, 5., .9, 30, 2), (-3.4*U, Y2-1.6, z, 0., 4.2, 1.6, 20, 3), (-4.4*U, RIVER+6.1, Q, 0., 5., 2.4, 20, 4), (.6*U, RIVER+6.3, Q, 0., 5., 2.6, 20, 5), (4.*U, Y1+4.4, z, 0., 5., 2.4, 20, 6), (-1.5*U, Y3+2.2, z3, 0., 5., 2.4, 20, 7)): P.put(outside.weeds, (x_, y_, zz_+.006), a_, w=w_, d=d_, n=n_, seed=q_)
-    ox, oy = -7.55*U, Y2-3.35; P.put(fittings.oven, (ox, oy, z), .06)
+    ox, oy = -7.55*U, Y2-3.35; P.put(fittings.oven, (ox, oy, z), .06, courses=True)
     for dx, dy, w_, d_, mu, q_ in ((-1.0, -.95, 2.1, .55, .30, 1), (-1.25, -.55, .60, 1.3, .22, 2), (.62, -.60, .60, 1.4, .30, 3), (-.9, .55, 1.8, .40, .05, 4)): P.put(ruins.moss_skin, (ox+dx, oy+dy, z-.004), 0., way=[(d_, 0), (0, 0)], L=w_, much=mu, thick=.040, seed=70+q_)      # moss round its foot, where the washing water runs
     for dx, dy, w_, d_, n_, q_ in ((0., -.85, 2.2, .5, 26, 1), (-.95, 0., .5, 1.6, 26, 2), (.95, 0., .5, 1.6, 26, 3), (-2.3, 1.2, 3.4, 1.4, 26, 4), (1.9, 1.5, 3.6, 1.2, 30, 5), (-1.6, 2.9, 4.6, .4, 30, 6)): P.put(outside.weeds, (ox+dx, oy+dy, z+.004), 0., w=w_, d=d_, n=n_, seed=80+q_, broad=True)
     for x_, y_, L_, mu, q_ in ((-10.2*U, Y2-2.2, 2.6, -.12, 1), (-8.6*U, Y2-.75, 2.4, -.05, 2), (-6.4*U, Y2-2.1, 2.4, -.10, 3), (-9.6*U, Y2-3.3, 2.2, .05, 4)): P.put(ruins.moss_skin, (x_, y_, z-.004), 0., way=[(.8, 0), (0, 0)], L=L_, much=mu, thick=.022, seed=90+q_)
     for x_, y_, a_, L_, q_ in ((-5.98*U-.98, Y1+5.1, -math.pi/2, 3.0, 11), (-5.98*U-.02, Y1+5.27, math.pi, 1.5, 12)): P.put(outside.wall_creeper, (x_, y_, z-.02), a_, L=L_, h=.50, seed=q_, full=.75, face=.02)      # ivy over the walls of the beds
+    # A broad shelf along the north lip of the bed for fruit.
+    P.put(outside.kerb,(-7.2*U-1.29,Y1+3.83,z+.372),0.,L=2.58,h=.146,w=.47,seed=9)
+    for x,y,length,a in ((-7.2*U+1.24,Y1+4.30,2.46,math.pi),
+                         (-5.98*U-.95,Y1+2.,2.64,math.pi/2)):
+        P.put(outside.wall_creeper,(x,y,z-.04),a,L=length,h=.56,seed=32,full=.96,face=.09,stems=True)
+    for i,(dx,dy,length) in enumerate(((-.8,-.44,1.65),(-.85,.40,1.65),(-1.42,-.94,2.12))):
+        P.put(ruins.moss_skin,(ox+dx,oy+dy,z-.008),0.,way=((.42,0.),(0.,0.)),
+              L=length,much=.54,thick=.052,seed=35+i,ragged=True)
+    for x in (-17.15,-13.72,-10.59,-7.37):
+        P.put(ruins.moss_skin,(x-.77,Y2-.59,z-.009),0.,L=1.56,
+              way=((.55,0.),(0.,0.)),much=.42,thick=.045,seed=int(-x),ragged=True)
+        P.put(outside.weeds,(x,Y2-.37,z+.002),0.,w=1.15,d=.35,n=17,broad=True,seed=int(-x))
     # the roof before the shrine, where what is dried and mended lies out
     for k_, n_, x_, y_, a_, q_ in (('baskets', 3, -.9*U, Y2+4.9, .05, 121), ('jars', 3, .9*U, Y2+4.9, 0., 122), ('bales', 3, -4.6*U, Y2+5.3, .1, 123), ('wood', 4, 2.0*U, Y2+4.7, 0., 124), ('crates', 2, -2.1*U, Y2+5.4, -.1, 125)): P.put(fittings.stock, (x_, y_, z3+.01), a_, kind=k_, n=n_, seed=q_)
     P.put(fittings.reed_mat, (.2*U, Y2+3.3, z3+.006), .1, w=2.4, d=1.4, seed=126); P.put(outside.rack, (1.9*U, Y2+3.0, z3), .2, L=2.0, seed=127); P.put(fittings.low_table, (-1.4*U, Y2+3.9, z3+.01), .1, L=1.9, w=.4, h=.44, seed=128)
@@ -277,6 +289,8 @@ def strip(name, box, z, title, about, holder='the hamlet', uses=(), walk=None, *
             P.use(n, (*at, z+.02), size, n)
         for key,x,y in MATS.get(name, ()):
             P.reserve(key, (x,y,z+.02), 0., extent=[1.86,.90,.016])
+        if name == 'RoofEdge':
+            P.reserve('garden-rim', (-7.2*U,Y1+4.065,z+.372), math.pi, extent=[2.40,.42,.146])
         return P
     return f
 
