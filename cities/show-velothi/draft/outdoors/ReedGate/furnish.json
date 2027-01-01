@@ -1,0 +1,14 @@
+{"room": "ReedGate", "kind": "works", "whose": "a bowman from Thorn", "about": "the archer cuts clean lengths while the apprentice searches below", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "cutting-goods", "role": "goods", "put": {"on": "cutting"}, "goods": "tools", "owner": "the archer", "amount": "full", "items": ["Skyrim.esm:01397E", "Skyrim.esm:0800E4", "Skyrim.esm:0319E3", "Skyrim.esm:064B2E", "Skyrim.esm:03199A"], "why": "binding and cutting clean lengths"},
+  {"id": "cord", "piece": "tied sack", "role": "store", "put": {"fills": "cord.spot"}, "user": "a bowman from Thorn", "why": "coils for his traps", "pose": [0.3, 0.76, 0.0, 2.8752], "form": "ware:TiedSack"},
+  {"id": "box", "piece": "small crate", "role": "store", "put": {"fills": "box.spot"}, "user": "a bowman from Thorn", "why": "linen for wrapping", "pose": [-3.63, 1.76, 0.0, 2.4036], "form": "ArgoniaOwn.esp:0F70BF"},
+  {"id": "pitch", "piece": "tall jar", "role": "store", "put": {"fills": "pitch.spot"}, "user": "a bowman from Thorn", "why": "pitch for a torch", "pose": [-3.58, 2.39, 0.0, 2.4096], "form": "ware:OilJar"},
+  {"id": "basket", "piece": "ashlander basket", "role": "store", "put": {"fills": "basket.spot"}, "user": "a bowman from Thorn", "why": "lengths ready to sell", "pose": [0.09, 2.69, 0.0, 2.85], "form": "CampNewZainab.esp:0002D0"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"fills": "sack.spot"}, "user": "a bowman from Thorn", "why": "spare bindings", "pose": [0.18, 1.65, 0.0, 2.8608], "form": "ware:TiedSack"},
+  {"id": "seat", "piece": "stool", "role": "store", "put": {"fills": "seat.spot"}, "user": "a bowman from Thorn", "why": "the archer trims the edges here", "pose": [-2.22, 1.34, 0.0, 5.7144], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "case", "piece": "dunmer box", "role": "store", "put": {"fills": "case.spot"}, "user": "a bowman from Thorn", "why": "the apprentice\u2019s payment", "pose": [-3.42, 0.72, 0.0, 2.4288], "form": "Journey to Baan Malur.esp:318165"},
+  {"id": "drink", "piece": "woven urn", "role": "store", "put": {"fills": "drink.spot"}, "user": "a bowman from Thorn", "why": "water from the reeds", "pose": [-2.71, -0.33, 0.0, 2.514], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"},
+  {"id": "food", "piece": "small crate", "role": "store", "put": {"fills": "food.spot"}, "user": "a bowman from Thorn", "why": "food for the way back", "pose": [-0.8, -0.02, 0.0, 2.7432], "form": "ArgoniaOwn.esp:0F70BF"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "room for the bow on the reed path"}]}

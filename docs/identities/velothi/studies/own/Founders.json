@@ -1,0 +1,482 @@
+{
+ "renders": [
+  "yard245ash-street-1.jpg",
+  "yard245ash-street-2.jpg",
+  "yard245ash-street-3.jpg",
+  "yard245ash-street-4.jpg",
+  "yard245ash-street-5.jpg"
+ ],
+ "renders_sha": [
+  "e242b904c0222e3bf659159adb2e22e569041b23c5870ad66fb30a154fd3b935",
+  "6c63801fac530298fa4a7af5f1e255a1aa98150e0a8562f96936e61036abb74a",
+  "edc862079c1b523d6ebf583764e6f72f780af33f366a86ab1a6e3a6987c6f8c3",
+  "42d51f94e6b3841993e69b7dcf149c04a84321c898ee42769dcc08db30ed4876",
+  "0086c7be90df5d2bb292e784a7535b72c5d8e7471e6460de9e2fea58c7aa7dad"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 98,
+   "says": "The jointed ribs, fan capitals, inset frieze and hanging star carry fine work across the vault. The study shows more mottling along the rib edges."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "The engraved surround, strap joints and ring pull sustain the same detail on the return wall. The back of the altar has deep framed panels and a chipped lip."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "The stepped stonework, patterned ring, folded textile and scatter reach the study’s density. The cloth points are stiffer and the paving has less fine abrasion."
+  },
+  {
+   "render": 4,
+   "score": 96,
+   "says": "Separate pins, stitching and dangling threads give the apron depth against the layered rim and carved tablets. The study has finer wear across the fabric."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "The recessed arch, cut marks, stepped brackets, web tracery and layered fittings hold up close. The stone shafts have less varied wear than the study."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Green and brass frieze over layered arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Ceiling rib against carved rings of masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Hanging star and chain between ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Band of small golden arcs over niche",
+   "wrong": [],
+   "small": [
+    "The top of the arch turns in a few straight runs."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Cups and lidded vessels on two tiers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Single urn above three small jars and large amphora",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Lantern beside tablets and crowded recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Rolls and cup before urns above a framed pot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Two cases with treasure on paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Altar foot at inner edge of inlaid ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Fringed red apron and bronze relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Clear aisle before stepped stone sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Fluted fan capital at wall band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Web engraving on door surround",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Pendant tips against vault springing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Segmented arch below frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Shelf corbel and carved pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Ring pull on braced green door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Fruit and paired cups before urn niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Lidded urn pair above amphora and dishes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Worn pavers before pier foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Feathers and cups by coins on chipped slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Jars and pens over three applied arcs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Bound case beside domed object",
+   "wrong": [],
+   "small": [
+    "stand-in: blurred grain on the long case."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Cut shelf face above urn lids",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Pale shelf ornament and caged jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Tiered corbel above cup and fruit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Broad jar handle beside carved pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Fruit and bowl before three urns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Case straps under stepped niche sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Bound case across red fabric",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Paver joints meeting zigzag border",
+   "wrong": [],
+   "small": [
+    "A couple of narrow black wedges show at the paving joints by the border."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Stepped pier foot by case corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Chest latch and extended cloth fold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Patterned mat edge and loose gems by border",
+   "wrong": [],
+   "small": [
+    "The outer folds of the mat turn in abrupt points."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Fan motif in concentric floor bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Vault lining beside engraved shafts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Single urn between small dishes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Torn hanging between lamps over crowned markers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Pale carved pier and arch return",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Case over textile alongside altar end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Two cups and scrolls above pinned folds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Incised tablets behind coins and jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Large bowl over scalloped rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Gems beside decorated ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Twisted tassels and torn folds",
+   "wrong": [],
+   "small": [
+    "Several tassels fall at almost identical angles."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Triple arc relief behind apron edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Angled corner of framed altar base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Web bands on shafts beside layered arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Left lidded urn beneath dark vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Right lidded urn against masonry",
+   "wrong": [],
+   "small": [
+    "Both green streaks run nearly the same course over the two lids."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Segment joints at arch shoulder",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Shelf end bracket beside incised pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Pale relief across glyph band above urn",
+   "wrong": [],
+   "small": [
+    "The pale relief obscures the middle row of marks on the shelf lip."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Upper cup over metal frame around jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Right corbel and pier bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Case straps against stepped base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Offerings along front of lower shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Ring foot and uprights around large vessel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Faceted shaft ends beside niche lining",
+   "wrong": [],
+   "small": [
+    "A hairline dark gap at the arch block joint."
+   ]
+  }
+ ],
+ "enough": "Views from both sides of the altar show the ring of graves and entrance, with details of the sorting cloth, cases, tablets, apron and the household niches."
+}

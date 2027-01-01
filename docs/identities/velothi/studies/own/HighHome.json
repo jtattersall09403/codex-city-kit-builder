@@ -1,0 +1,387 @@
+{
+ "renders": [
+  "yard227high-doors-1.jpg",
+  "yard227high-doors-2.jpg",
+  "yard227high-doors-3.jpg",
+  "yard227high-doors-4.jpg"
+ ],
+ "renders_sha": [
+  "693375f7a4c2f0cd9c2073e79d179f085502d46acf605cf6f21f747ea5714736",
+  "1246517b3fec0a30f7ba8a53f4c6010e28acd2ff07bfe96cfdc56c0993160a76",
+  "dde09daa24dbd8d316c6e566952d88290ef66f38cf6bdd3280309c2a06587d1d",
+  "829d7be342b245ea4431d908bf610b01ce92fe49520889b0d9cf8e7520c745d5"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 98,
+   "says": "Grained joists with metal straps, paired recessed shelves with varied stores and profiled stair trim sustain the study’s density. The sloping stone underside has a sharper edge."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "The clear entry has deep carved surrounds, radial door straps, a linked pendant and fully set table. The arch fans show slightly less edge wear than the study."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "Braided mouldings, fine web carving, struck marks on the reveal and patinated rings hold up close. The window bar ends and fine wall scars are less convincing."
+  },
+  {
+   "render": 4,
+   "score": 96,
+   "says": "Collars, nosing caps, tarnish on the shoes and layered trim carry detail across the flight. Shaft surfaces are smoother and stud ends more angular than the study’s worn metal."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Bent fluted pier between window and first niche under beams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Timber joists over banded stone cornice and lantern tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Eye lantern and straps tying joists to header above stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Studded stair trim with post and capped tread ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Deep window reveal by shelf of pitcher and papers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Twin fan arches with loaded stone shelves, vessels below",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Two cups above storage jar beside stair foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Slab underside above pegged wood panelling",
+   "wrong": [],
+   "small": [
+    "The underside meets the masonry in a very sharp straight edge."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Jar on flags between sill and storage hamper",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Cups, food, bowl and blades on round table beside rug",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Clear paved strip between table and stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Vertical wall planks pegged above base rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Turned post and rows of rounded stair ends before blind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Wood ceiling and stepped cornice over dressed blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Chain hung lantern, beams and carved door crest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "High wall courses and incised window curve",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Tread ends next to metal strip and wall recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Masonry between recessed arch and decorated door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Ring pull, fluted corner, chair against recess and meal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Two patinated rings and scratch marks by window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Stair studs and bottom fan of wall frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Small chest clear of doorway on paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Table pedestal on rug between chairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Chair beside sill with room behind it",
+   "wrong": [],
+   "small": [
+    "stand-in: The visible seat projects away from the table. The supplied game chair back and yaw place the seat toward it."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Interlaced door arch and flutes meeting ceiling trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Rough upper blocks above splayed stone crest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Mixed heights of pitted masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Incised arch over scalloped glass and upright bars",
+   "wrong": [],
+   "small": [
+    "The left upright stops a little shy of the arch on the glass."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Web motifs between braids beside column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Carved fan at crown of blind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Pair of hanging metal rings between arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Red panes behind brass strips in marked reveal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Lower door ornament and corner pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Vessels on table before chair at recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Chair backs below fine crossed wall marks",
+   "wrong": [],
+   "small": [
+    "Two pale scratches look unusually straight and thin up close."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Window bars seated on deep moulded sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Top rail of pinned panelling below dark blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Light wooden handrail in tarnished metal collar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Turned balusters and rounded nosings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Studded trim over masonry flank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Grain and seams above copper rail backing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Metal cap on post beside stepped tread edges",
+   "wrong": [],
+   "small": [
+    "Long glossy middle of the post shows less grain or wear than its fittings."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Post socket and metal edging with large studs",
+   "wrong": [],
+   "small": [
+    "Facets show around the ends of the large studs on close inspection."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Slanting underside in front of pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Lower steps by timber facing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Metal shoe on tread beside moulded stringer",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Pitted blocks along stair side",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Corner flutes and wood skirting below flight",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Entry and stair, joists and dining table at arm’s length, niche and lit window wall."
+}

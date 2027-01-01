@@ -8,7 +8,7 @@ R = importlib.util.module_from_spec(_at)
 sys.modules['kits_register'] = R
 _at.loader.exec_module(R)
 
-ROW = dict(kind='city', state='in work', look='x', by='x', updated='2026-12-23', own=['its tower'], lends=['its walls, for towns like it'])
+ROW = dict(kind='city', state='in work', look='x', by='x', updated='2026-12-23', own=['its tower'], lends=['its walls, for towns like it'], score={'is': 96, 'at': '2026-12-26', 'from': 'its place'})
 A = ROW | dict(id='a', name='A', folders=['cities/a'])
 B = ROW | dict(id='b', name='B', folders=['cities/b'], family=['fam'])
 FAM = ROW | dict(id='fam', name='Fam', kind='family', folders=['kits/fam'], parts=['kits/fam/shared'])
@@ -56,6 +56,11 @@ def test_a_hist_tree_and_an_empty_row_fail():
 def test_a_city_says_what_it_lends_to_other_places():
     assert R.faults([A], []) == []
     assert [g for g, _ in R.faults([A | dict(lends=[])], [])] == ['d']
+
+
+def test_a_kit_that_is_built_says_how_good_it_is():
+    bare = {f: v for f, v in A.items() if f != 'score'}
+    assert [g for g, _ in R.faults([bare], [])] == ['score'] and R.faults([bare | dict(state='planned')], []) == []
 
 
 def test_uptake_and_page_say_what_is_used_and_what_is_not():
