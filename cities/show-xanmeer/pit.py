@@ -55,7 +55,7 @@ def outdoors():
     # the five gods at the north lip, tipped towards the drop, and the ones already down
     Y = TOPS[0][1]/2*U+1.35
     for i, (x, a, l) in enumerate(IDOLS): P.put(carved.idol, (x*U, Y, -.10), a, h=4.9, pose=('knees', 'bowl', 'knees', 'broken', 'bowl')[i], lean=l, roll=(-.03, .04, -.02, .05, -.05)[i])
-    thrown(P, (1.15*U, 1.2*U, -3*B), 2.62, h=4.4, pose='knees', lean=-1.72, roll=.05); HEAPS = [(.2, -.9, 2.4, 1.6, 8, .6, 6), (.2*U, 1.6*U, 4.6, 3.0, 14, 1.0, 3)]
+    thrown(P, (1.55*U, .75*U, -3*B), -.98, h=4.2, pose='knees', lean=.08, roll=-1.43); HEAPS = [(.2, -.9, 2.4, 1.6, 8, .6, 6), (.2*U, 1.6*U, 4.6, 3.0, 14, 1.0, 3)]
     fallen_head(P, (-.55*U, -.35*U, -3*B), -.9, 1.75, 2)      # its head broke off and rolled to the foot of the heap
     # the yard: cut blocks, a sledge way, the crane at the lip
     X = e0+3.2; P.put(outside.crane, (e0+2.6, 2.2*U, 0), math.pi)

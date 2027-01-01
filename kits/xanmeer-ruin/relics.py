@@ -112,7 +112,7 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     if load == 'face':
         A = rot(.3, .04); q = block(m, end-(0, 0, .95), (.95, .34, .72), A, .04, '', R=R, rough=.12); hull(m, q); v0, v1, tall = look.BAND['glyph']; f = lambda x, z_, y=-.178: end+(0, 0, -.95)+A @ np.array((x, y, z_)); m.quad('XanTrim', f(-.42, .40), f(.42, .40), f(.42, .62), f(-.42, .62), [(.2, v0), (.2+.84*tall/.22/4, v0), (.2+.84*tall/.22/4, v1), (.2, v1)], .95)
         for s in (-1, 1):                                       # two bronze eyes let into its head in lead, and a chain from each to the hook
-            x = s*.27; block(m, f(x, 0, .712), (.15, .13, .020), A, .006, '', 'XanMetal', .55, R); craft.rope(m, [f(x-.045, 0, .70), f(x-.050, 0, .775), f(x, 0, .815), f(x+.050, 0, .775), f(x+.045, 0, .70)], .014, look.BRONZE, 'bar', sides=6, tail=False); craft.chain(m, [f(x, 0, .795), end+(0, 0, .02)], look.BRONZE, 'bar', .085, .012)
+            x = s*.27; block(m, f(x, .712, 0), (.15, .13, .020), A, .006, '', 'XanMetal', .55, R); craft.rope(m, [f(x-.045, .70, 0), f(x-.050, .775, 0), f(x, .815, 0), f(x+.050, .775, 0), f(x+.045, .70, 0)], .014, look.BRONZE, 'bar', sides=6, tail=False); craft.chain(m, [f(x, .795, 0), end+(0, 0, .02)], look.BRONZE, 'bar', .085, .012)
         craft.rope(m, [end+(0, .05, .05), end+(0, .055, -.02), end+(0, .0, -.06), end+(0, -.055, -.02), end+(0, -.045, .03)], .016, look.BRONZE, 'bar', sides=6, tail=False)
     if load == 'net':
         c = end-(0, 0, .78); a = np.linspace(0, math.tau, 14)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
