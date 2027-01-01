@@ -1,0 +1,235 @@
+"""What a road-watch is made of: the great iron cage in ribs and hoops under a dome, the floor it stands on with its grate, the ring pit below with its benches and pens, and what stands by the road.
+
+    m = cage(r=5.2, wall=3.1, top=8.6, gate=-math.pi/2)        # any radius; its zero is the middle of the floor
+    m = ringpit(...)                                           # the shell of the room under it, its pens named by angle"""
+import math
+import numpy as np
+import tower as T
+from looks import BAY, B, F, I, W, WH, WV, R                                      # noqa: F401
+from lite import craft, cover, drape, hearth, joinery, works
+from lite.mesh import Mesh
+from vault import block, rnd
+from stone import WARM, weathered
+P = T.polar; TAU = math.tau; OFF = lambda a, b: abs((a-b+math.pi) % TAU-math.pi)
+RUST = np.array([1., .86, .74])
+
+
+def strap(m, path, w=.085, t=.022, out=None, col=1.):
+    """A flat bar bent along a path, its broad face looking `out` at each point (a function of the point, or one way)."""
+    Q = np.asarray(path, float); v = (I.v('strap', 0), I.v('strap', 1)); L = 0.
+    for i in range(len(Q)-1):
+        a, b = Q[i], Q[i+1]; d = np.linalg.norm(b-a); o = np.asarray(out((a+b)/2) if callable(out) else out, float); u = (b-a)/d; s = np.cross(u, o); s /= np.linalg.norm(s); n = np.cross(s, u); u0, u1 = L/1., (L+d)/1.; L += d; e = u*.006
+        for f in (1, -1): A = [a-e-s*w/2+n*t/2*f, b+e-s*w/2+n*t/2*f, b+e+s*w/2+n*t/2*f, a-e+s*w/2+n*t/2*f]; T.facing(m, 'iwmetal', A, n*f, [(u0, v[0]), (u1, v[0]), (u1, v[1]), (u0, v[1])], col)
+        for f in (1, -1): A = [a-e+s*w/2*f-n*t/2, b+e+s*w/2*f-n*t/2, b+e+s*w/2*f+n*t/2, a-e+s*w/2*f+n*t/2]; T.facing(m, 'iwmetal', A, s*f, [(u0, v[0]), (u1, v[0]), (u1, v[0]+.02), (u0, v[0]+.02)], np.asarray(col)*.8)
+
+
+def profile(wall, top, r, n=9):
+    """The cage's outline: (radius, height) straight up, then round to the crown."""
+    V = np.linspace(0, math.pi/2, n+1)[1:]; return [(r, 0.), (r, wall*.5), (r, wall), *[(r*math.cos(v)**.86+.42*(1-math.cos(v)), wall+(top-wall)*math.sin(v)**1.05) for v in V]]
+
+
+def cage(r=5.2, wall=3.1, top=8.6, ribs=16, gate=-math.pi/2, seed=0, between=3, bent=(1.15,), lamp=True):
+    """ribs: how many great ribs; between: the thin bars from one to the next. bent: angles where a bar or two was pushed out. The gate is a leaf of its own (cagegate)."""
+    m = Mesh(); g = rnd(seed, 201); pr = np.array(profile(wall, top, r)); radial = lambda q: np.array([q[0], q[1], .001+max(0, q[2]-wall)*1.15*math.hypot(q[0], q[1])/r]); ro = lambda z: float(np.interp(z, pr[:, 1], pr[:, 0])); half = .62/r
+    for i in range(ribs):
+        a = gate+TAU*(i+.5)/ribs; c = g.uniform(.82, 1.08)*(RUST if g.random() < .5 else 1.); q = [P(a, x, z) for x, z in pr]; strap(m, q, .21, .06, radial, c); strap(m, [P(a, x+.055, z) for x, z in pr], .085, .06, radial, c*.9)        # a rib is a flat bar with a fillet down its back
+        block(m, P(a, r, -.06), (.42, .42, .20), yaw=a, seed=i, arris=.05, skip='b'); craft.turned(m, P(a, r+.02, .13), (0, 0, 1), [(0, .13), (.05, .14), (.12, .10), (.20, .095), (.23, .115), (.27, .09)], I, 'plate', 8, c)
+        for z in (1.1, 2.1, wall): craft.pin(m, P(a, r-.06, z), P(a, r+.10, z), .030, I, 'worn', sides=6)
+        bx = P(a, r, wall/2); m.solid(bx, (.16, .18, wall), a)
+    bars = ribs*(between+1)
+    for i in range(bars):
+        if i % (between+1) == (between+1)//2 and ribs % 1 == 0 and abs(((i/bars*ribs-.5) % 1)) < 1e-6: continue
+        a = gate+TAU*i/bars; near_gate = OFF(a, gate) < half+.02; k = (i % 2 == 0); hi = pr[-4][1] if k else pr[4][1]
+        if abs(((i/(between+1)-.5) % 1)) < 1e-6: continue
+        push = next((.42*math.exp(-(OFF(a, b)*r/.34)**2) for b in bent if OFF(a, b)*r < .8), 0.); Z = [*np.linspace(2.25 if near_gate else .05, wall, 3 if near_gate or not push else 7), *[z for z in pr[3:, 1] if z <= hi]]
+        m_ = [P(a, ro(z)+push*math.exp(-((z-1.5)/.55)**2), z) for z in Z]; craft.bent(m, m_, .030, .030, I, 'bar', col=g.uniform(.72, 1.05)) if push else [m.beam('iwmetal', p, q, .040, .040, uvrow=(I.v('bar', 0), I.v('bar', 1)), col=g.uniform(.72, 1.)) for p, q in zip(m_, m_[1:])]
+        if not k: craft.turned(m, m_[-1], craft.unit(m_[-1]-m_[-2]), [(0, .018), (.03, .045), (.07, .02), (.16, .004)], I, 'worn', 5)                       # a short bar ends in a spear
+    n = ribs*3
+    for z, w in ((.10, .15), (1.1, .12), (2.25, .15), (wall, .22), (pr[4][1], .14), (pr[6][1], .12), (pr[8][1], .11)):
+        x = ro(z)+.035; A = [gate+TAU*j/n for j in range(n+1)]
+        if z < 2.2: A = [a for a in A if OFF(a, gate) > half]; A = [gate+half, *A, gate+TAU-half] if z > 1 else [gate+half, *A, gate+TAU-half]
+        A = sorted(set(A)); strap(m, [P(a, x, z) for a in A], w, .03, lambda q: np.array([q[0], q[1], 0.]), g.uniform(.85, 1.05)*RUST)
+    c = pr[-1]; craft.turned(m, (0, 0, top-.16), (0, 0, 1), [(0, .30), (.06, .52), (.16, .56), (.22, .46), (.28, .22), (.46, .13), (.60, .20), (.72, .24), (.86, .17), (1.02, .06), (1.35, .012)], I, 'plate', 12, RUST)            # the boss all ribs run into
+    if lamp: craft.chain(m, craft.sag((0, 0, top-.16), (0, 0, top-2.3), 0, 8), I, 'bar', .10, .013)
+    for s in (-1, 1): a = gate+s*half; strap(m, [P(a, r, .0), P(a, r, 2.25)], .10, .05, radial); [craft.turned(m, P(a, r+.07, z-.06), (0, 0, 1), [(0, .035), (.12, .035)], I, 'worn', 7) for z in (.42, 1.78)] if s < 0 else None
+    for i in range(20):
+        a = gate+TAU*(i+.5)/20
+        if OFF(a, gate) > half+.14: m.solid(P(a, r, wall/2), (.12, TAU*r/20+.05, wall), a)
+    return m
+
+
+def cagegate(w=1.22, h=2.15, seed=0):
+    """The leaf of a barred gate, hung at its left edge: flat bars, a lock plate, two long hinges, spikes at its head."""
+    m = Mesh(); v = (I.v('strap', 0), I.v('strap', 1)); n = 7
+    for x in (.035, w-.035): m.beam('iwmetal', (x, 0, .03), (x, 0, h), .07, .035, uvrow=v, up=(0, 1, 0), ends=True)
+    for z in (.10, .62, 1.16, h-.10): m.beam('iwmetal', (0, 0, z), (w, 0, z), .06 if z != 1.16 else .12, .03, uvrow=v, up=(0, 1, 0), ends=True)
+    for i in range(1, n): x = w*i/n; m.beam('iwmetal', (x, 0, .05), (x, 0, h), .028, .028, uvrow=(I.v('bar', 0), I.v('bar', 1))); craft.turned(m, (x, 0, h), (0, 0, 1), [(0, .016), (.02, .03), (.05, .014), (.11, .003)], I, 'worn', 5)
+    for f in (-1, 1): block(m, (w-.14, f*.03, .98), (.24, .03, .34), 'iwmetal', arris=.008, skip='', col=.8)
+    craft.hoop(m, (w-.14, -.055, 1.12), (0, 1, 0), .09, .09, .012, I, 'bar'); m.solid((w/2, 0, h/2), (w, .07, h)); return m
+
+
+def deckring(r0=1.55, r1=5.75, seed=0, well=None, grate=True):
+    """A plank floor laid round a grate, in bays from beam to beam; its top is z = 0. well: (angle, half width in radians, inner radius, outer radius) left open for a stair. The grate is flat bars crossed, in an iron kerb, one bar bent."""
+    m = Mesh(); g = rnd(seed, 211); n = 12; A = np.linspace(0, TAU, n+1)+.13
+    for i, a in enumerate(A[:-1]): craft.member(m, P(a, r0-.05, -.20), P(a, r1, -.20), .22, .26, W, f'beam{i % 2}', seed=i, col=.66)
+    for i, (a, b) in enumerate(zip(A, A[1:])):
+        q = r0+.10
+        while q < r1-.05:
+            wd = min(g.uniform(.24, .31), r1-q); x0, x1 = P(a-.006, q+wd/2, -.035), P(b+.006, q+wd/2, -.035); mid = (a+b)/2
+            if not well or not (OFF(mid, well[0]) < well[1]+.01 and well[2]-.15 < q+wd/2 < well[3]+.15): craft.member(m, x0, x1, wd-.012, .06, W, f'board{int(g.integers(4))}', seed=int(g.integers(999)), col=g.uniform(.66, 1.02), up=(0, 0, 1))
+            q += wd
+    for i in range(24):
+        a0, a1 = TAU*i/24+.13, TAU*(i+1)/24+.13
+        if not well or OFF((a0+a1)/2, well[0]) > well[1]+.06: m.hull([P(a, q, z) for a in (a0, a1) for q in (r0-.1, r1) for z in (-.3, 0)])
+        else: [m.hull([P(a, q, z) for a in (a0, a1) for q in s for z in (-.3, 0)]) for s in ((r0-.1, well[2]), (well[3], r1)) if s[1]-s[0] > .1]
+    N = 30; strap(m, [P(TAU*i/N, r0+.02, -.02) for i in range(N+1)], .16, .05, lambda q: np.array([q[0], q[1], 0]), RUST)
+    if grate:
+        for k in range(-6, 7):
+            x = k*r0/6.6; y = math.sqrt(max(r0*r0-x*x, 0)); v = (I.v('strap', 0), I.v('strap', 1)); b = .10 if k == 3 else 0.
+            for turn in (0, 1):
+                f = (lambda s, z: (x, s, z)) if turn == 0 else (lambda s, z: (s, x, z)); z = -.03-.03*turn; pts = [f(-y, z), f(0, z-b), f(y, z)]; [m.beam('iwmetal', p, q, .045, .03, uvrow=v, col=g.uniform(.75, 1.1)) for p, q in zip(pts, pts[1:])]
+        m.solid((0, 0, -.06), (2*r0*.92, 2*r0*.92, .1))
+    return m
+
+
+def drumfoot(r=6.1, high=2.4, seed=0, slits=5, arches=True):
+    """The low drum the cage stands on: battered stone, a brick band, a moulded rim, and round its foot blind arches where the beasts were brought in, bricked up since. Its zero is the ground."""
+    m = Mesh(); g = rnd(seed, 221); n = 60; T.ringwall(m, r+.22, -1.6, .25, 'iwstone', False, n=n, r1=r+.10); T.ringwall(m, r+.06, .25, high-.34, 'iwstone', False, n=n, r1=r); N = 26
+    for z, out, hh in ((-.25, .24, .52), (high-.36, .10, .17), (high-.19, .24, .19)):
+        k = N if z < 0 else N+6
+        for i in range(k): a = TAU*i/k+g.uniform(-.01, .01); rr = r+out; block(m, P(a, rr-.24, z), (TAU*rr/k*g.uniform(.94, .99), .5, hh), yaw=a+math.pi/2, seed=int(g.integers(999)), skip='b' if z < 0 else '', arris=.05, jag=.014, col=g.uniform(.78, 1.1)*WARM)
+    for i in range(70):
+        a, z = g.uniform(0, TAU), g.uniform(.3, high-.85); w, h = g.uniform(.35, .85), g.uniform(.22, .38)
+        if all(OFF(a, TAU*(j+.5)/slits)*r > .95+w/2 for j in range(slits) if arches): block(m, P(a, r-.08+g.uniform(0, .05), z), (w, .30, h), yaw=a+math.pi/2, seed=i, skip='', jag=.02, arris=.045, col=g.uniform(.74, 1.1)*WARM)
+    for j in range(slits if arches else 0):
+        a = TAU*(j+.5)/slits; d = P(a, 1, 0); t = np.array([-d[1], d[0], 0]); w = .68; s = .95; Q = lambda x, o, z: d*(math.sqrt(max((r+.02)**2-x*x, 0))+o)+t*x+[0, 0, z]; V = np.linspace(0, math.pi, 10); C = [(-w, .2), (w, .2), *[(w*math.cos(v), s+w*.9*math.sin(v)) for v in V]]
+        T.facing(m, 'iwbrick', [Q(x, .03, z) for x, z in C], d, [(x/BAY, z/BAY) for x, z in C], .8)
+        for v0, v1 in zip(V, V[1:]): c = g.uniform(.78, 1.1)*WARM; R_ = lambda v, q, o: Q((w+q)*math.cos(v), o, s+(w*.9+q)*math.sin(v)); e = .01; A_ = [R_(v0+e, 0, .11), R_(v0+e, .26, .11), R_(v1-e, .26, .11), R_(v1-e, 0, .11)]; mid = (v0+v1)/2; up = t*math.cos(mid)+np.array([0, 0, math.sin(mid)]); T.facing(m, 'iwdress', A_, d, None, c); T.facing(m, 'iwdress', [A_[1], A_[2], R_(v1-e, .26, -.02), R_(v0+e, .26, -.02)], up, None, c*.85); T.facing(m, 'iwdress', [A_[0], A_[3], R_(v1-e, 0, .0), R_(v0+e, 0, .0)], -up, None, c*.65)
+        for q in (-1, 1): [block(m, Q(q*(w+.12), -.05, .18+.26*k), (.26 if k % 2 else .34, .26, .25), yaw=a+math.pi/2, seed=k, arris=.03, skip='b') for k in range(3)]
+    A = np.linspace(0, TAU, n+1); G = np.array([[P(a, q, high) for a in A] for q in (r-1.2, r+.22)]); m.grid('iwflag', G[:, ::-1], G[:, ::-1][..., :2]/BAY, .9, False)
+    for i in range(18): a = TAU*(i+.5)/18; m.solid(P(a, r-.35, high/2-.5), (1.1, TAU*r/18+.1, high+1.), a)
+    return weathered(m)
+
+
+def pengate(w=1.9, h=2.3, state='shut', seed=0):
+    """The iron gate of a beast pen in its frame, across y = 0, seen from -y: shut, open (pushed up into its slot by two thirds) or burst (its bars bent out toward you and torn from the foot rail)."""
+    m = Mesh(); g = rnd(seed, 231); v = (I.v('strap', 0), I.v('strap', 1)); up = h*.66 if state == 'open' else 0.; n = max(5, round(w/.24))
+    for x in (-w/2-.05, w/2+.05): m.beam('iwmetal', (x, .0, 0), (x, .0, h+.1), .11, .09, uvrow=v, up=(0, 1, 0), ends=True); [craft.pin(m, (x, -.07, z), (x, .07, z), .022, I, 'worn', sides=6) for z in (.3, h*.5, h-.1)]
+    m.beam('iwmetal', (-w/2-.1, 0, h+.06), (w/2+.1, 0, h+.06), .12, .10, uvrow=v, up=(0, 1, 0), ends=True)
+    for z in (.10, h*.36, h*.68, h-.08):
+        if state == 'burst' and z < h*.6: continue
+        m.beam('iwmetal', (-w/2, .018, z+up), (w/2, .018, z+up), .075, .024, uvrow=v, up=(0, 1, 0), ends=True)
+    for i in range(1, n):
+        x = -w/2+w*i/n; c = g.uniform(.75, 1.05)
+        if state != 'burst': craft.turned(m, (x, 0, .02+up), (0, 0, 1), [(0, .006), (.07, .019), (h-.04, .019), (h, .010)], I, 'bar', 6, c); continue
+        k = math.exp(-((i-n/2)/(n*.30))**2); s = math.copysign(1, x+1e-3); craft.bent(m, [(x, 0, h-.05), (x, -.02, h*.72), (x+s*.16*k, -.34*k, h*.48), (x+s*.34*k, -.75*k, h*.26), (x+s*.40*k, -.95*k-g.uniform(0, .15), h*.10+.5*k*g.random())], .038, .038, I, 'bar', col=c)
+    if state == 'burst': craft.bent(m, [(-w/2, 0, .10), (-w*.2, -.30, .13), (w*.10, -.62, .30), (w*.16, -.90, .22)], .075, .024, I, 'strap', up=(0, 1, 0)); m.solid((-w*.42, 0, h/2), (.3, .12, h)); m.solid((w*.42, 0, h/2), (.3, .12, h))
+    else: m.solid((0, 0, h/2+up), (w, .1, h))
+    return m
+
+
+def bench(a0, a1, r=5.0, tiers=2, rise=.44, deep=.62, seed=0):
+    """Stone benches round a pit from angle a0 to a1, each seat a run of single slabs worn hollow by those who sat, rising outward. r: the face of the lowest."""
+    m = Mesh(); g = rnd(seed, 241)
+    for k in range(tiers):
+        q, z = r+k*deep, (k+1)*rise; n = max(2, round((a1-a0)*q/1.15)); A = np.linspace(a0, a1, n+1); T.ringwall(m, q+.06, 0 if k == 0 else k*rise-.02, z-.10, 'iwstone', True, a0, a1, n=44, col=.86)
+        for a, b in zip(A, A[1:]):
+            e = .006/q; S_ = np.linspace(a+e, b-e, 5); c = g.uniform(.80, 1.10)*WARM; w_ = g.uniform(.008, .028); dz = g.uniform(-.008, .008); G = np.array([[P(s, rr, z+dz-w_*math.sin((j/4)*math.pi)*(1. if i == 1 else .5 if i == 0 else 0.)) for j, s in enumerate(S_)] for i, rr in enumerate((q+.015, q+.26, q+deep+.05))]); m.grid('iwdress', G[:, ::-1], G[:, ::-1][..., :2]/BAY+g.uniform(0, 1, 2), c, True)
+            lip = np.array([[P(s, rr, zz) for s in S_] for rr, zz in ((q-.01, z+dz-.11), (q-.012, z+dz-.03), (q+.015, z+dz-.005))]); m.grid('iwdress', lip[:, ::-1], np.stack((np.broadcast_to(S_*q/BAY, (3, 5)), np.broadcast_to([[0], [.02], [.03]], (3, 5))), -1)[:, ::-1]+g.uniform(0, 1), c*.9, True); u = np.array([[P(s, rr, z+dz-.11) for s in S_] for rr in (q-.01, q+.10)]); m.grid('iwdress', u, u[..., :2]/BAY, c*.5, False)
+        for a, f in ((a0, -1), (a1, 1)): d = np.array([-math.sin(a), math.cos(a), 0])*f; T.facing(m, 'iwstone', [P(a, q, 0), P(a, q+deep+.05, 0), P(a, q+deep+.05, z-.02), P(a, q, z-.02)], d, None, .8)
+        h = max(2, round((a1-a0)*q/1.3)); AA = np.linspace(a0, a1, h+1); [m.hull([P(a, rr, zz) for a in (p, s) for rr in (q, q+deep+.05) for zz in (0, z)]) for p, s in zip(AA, AA[1:])]
+    return m
+
+
+def ringpit(r=7.0, high=4.05, pens=((math.pi*.5, 1.9, 2.3), (math.pi*.02, 1.9, 2.3), (math.pi*.98, 1.9, 2.3), (math.pi*.26, 2.5, 3.15)), stair=-math.pi/2, sand=4.9, seed=0, scorched=3):
+    """The room of the pit: a ring of stone with brick over it, arches for the pens and for the stair, sand in the middle with a worn kerb, flags round it. pens: (angle, width, height); scorched: the one that burnt."""
+    m = Mesh(); g = rnd(seed, 251); ho = [(a, w/2+.06, 0., h+.05) for a, w, h in pens]+[(stair, .78, 0., 2.3)]; T.ringwall(m, r, 1.75, high, 'iwbrick', True, holes=[h for h in ho if h[3] > 1.75], n=52, rows=3); T.ringwall(m, r-.10, 0, 1.75, 'iwstone', True, holes=[(a, w, z, min(h, 1.76)) for a, w, z, h in ho], n=52, rows=2, col=.95)
+    k = 34
+    for i in range(k):                                                      # the string course between them, of single stones
+        a = TAU*(i+.5)/k
+        if all(OFF(a, h[0])*r > h[1]+.45 for h in ho): block(m, P(a, r-.02, 1.68), (TAU*r/k-.012, .42, .19), yaw=a+math.pi/2, seed=i, arris=.035, jag=.01, skip='', col=g.uniform(.84, 1.08)*WARM)
+    for a, w, h in (*pens, (stair, 1.44, 2.25)):                            # each way in has jambs and a flat arch of wedges
+        d = P(a, 1, 0); t = np.array([-d[1], d[0], 0]); y = a+math.pi/2; z = 0.; j = 0; rr = r-.12
+        while z < h-.05: hh = min(g.uniform(.30, .46), h-z); hh = h-z if h-z-hh < .18 else hh; [block(m, d*(rr+.02)+t*q*(w/2+(.20 if j % 2 else .14))+[0, 0, z], (.40 if j % 2 else .28, .36, hh-.01), yaw=y, seed=int(g.integers(99)), arris=.035, jag=.01, skip='', col=g.uniform(.8, 1.1)*WARM) for q in (-1, 1)]; z += hh; j += 1
+        n = 7; lean_ = .06
+        for i in range(n): x = (i-(n-1)/2)/n*(w+.62); ww = (w+.62)/n-.01; block(m, d*(rr+.02)+t*x+[0, 0, h+.01], (ww, .38+.04*(i == n//2), .42+(.10 if i == n//2 else 0)), yaw=y, seed=i, arris=.035, jag=.012, skip='', col=g.uniform(.8, 1.1)*WARM)
+    A = np.linspace(0, TAU, 53); Rr = np.array([sand+.20, 5.9, r+.1]); G = np.array([[P(a, q, 0) for a in A] for q in Rr]); m.grid('iwflag', G[:, ::-1], G[:, ::-1][..., :2]/BAY, .9, False)
+    Q = np.array([[P(a, q, -.10+.035*math.sin(3*a+q*2.2)*math.sin(2.1*q)+.03*math.sin(7*a+q)) for a in A] for q in (.05, 1.1, 2.2, 3.3, 4.2, sand)]); rub = .84+.16*np.sin(3*A[None]+np.arange(6)[:, None]*1.7); m.grid('iwsand', Q[:, ::-1], Q[:, ::-1][..., :2]/2.1, (np.array([1.06, .96, .80])*rub[..., None])[:, ::-1], True)
+    n = 30
+    for i in range(n): a = TAU*(i+.5)/n; block(m, P(a, sand+.12, -.16), (TAU*(sand+.12)/n-.012, .34, .24+g.uniform(-.01, .02)), yaw=a+math.pi/2, seed=i, arris=.045, jag=.014, skip='b', col=g.uniform(.8, 1.1)*WARM)
+    for i in range(26):
+        a = TAU*(i+.5)/26
+        if all(OFF(a, h[0])*r > h[1]+.35 for h in ho): m.solid(P(a, r+.12, high/2), (.44, TAU*r/26+.1, high), a)
+    for a, w, *_ in ho: d = P(a, 1, 0); t = np.array([-d[1], d[0], 0]); h = _[-1]; m.solid(P(a, r+.12, (high+h)/2+.2), (.44, 2*w+.5, high-h-.3), a); [m.solid(d*(r+.12)+t*q*(w+.28)+[0, 0, high/2], (.44, .55, high), a) for q in (-1, 1)]
+    for i in range(12): a0, a1 = TAU*i/12, TAU*(i+1)/12; m.hull([P(a, q, z) for a in (a0, a1) for q in (0., sand) for z in (-.4, -.10)]); m.hull([P(a, q, z) for a in (a0, a1) for q in (sand, r+.1) for z in (-.4, 0.)])
+    return m
+
+
+def pen(w=1.9, h=2.3, deep=3.3, seed=0, scorched=False, step=0.):
+    """A beast's pen behind its gate: its mouth at y = 0, going to +y. Stone to the shoulder, brick barrel over it, a stone trough, a ring in the wall, straw trodden to dirt; scored by claws, or burnt black."""
+    import dress
+    m = Mesh(); g = rnd(seed, 261); a = w/2+.35; s = h*.58; k = .30 if scorched else 1.; rise = h+.25-s; V = np.linspace(0, math.pi, 11); soot = lambda z: k*np.array([1., .96, .92])*(1.-.25*min(1, max(0, z-s)))
+    for q in (-1, 1): [T.facing(m, 'iwstone', [(q*a, y0, 0), (q*a, y1, 0), (q*a, y1, s), (q*a, y0, s)], (-q, 0, 0), None, k*.82*c) for y0, y1, c in ((0, deep/2, 1.), (deep/2, deep, .9))]; m.solid((q*(a+.2), deep/2, h/2), (.4, deep, h+.6))
+    for v0, v1 in zip(V, V[1:]): p = [(a*math.cos(v), s+rise*math.sin(v)) for v in (v0, v1)]; mid = (v0+v1)/2; T.facing(m, 'iwbrick', [(p[0][0], 0, p[0][1]), (p[1][0], 0, p[1][1]), (p[1][0], deep, p[1][1]), (p[0][0], deep, p[0][1])], (-math.cos(mid), 0, -math.sin(mid)), [(0, v0*a/BAY), (0, v1*a/BAY), (deep/BAY, v1*a/BAY), (deep/BAY, v0*a/BAY)], soot(p[0][1])*.72)
+    bk = [(-a, 0), (a, 0), *[(a*math.cos(v), s+rise*math.sin(v)) for v in V]]; T.facing(m, 'iwstone', [(x, deep, z) for x, z in bk], (0, -1, 0), None, k*.75); m.quad('iwflag', (-a, 0, 0), (a, 0, 0), (a, deep, 0), (-a, deep, 0), None, k*.8); m.solid((0, deep+.2, h/2), (2*a, .4, h+.6)); m.solid((0, deep/2, -.15), (2*a, deep, .3))
+    for q in (-1, 1): T.facing(m, 'iwstone', [(q*a, 0, 0), (q*(w/2-.02), 0, 0), (q*(w/2-.02), 0, h+.3), (q*a, 0, h+.3)], (0, 1, 0), None, .6)
+    x = -a+.30
+    if not scorched:
+        for p, sz in (((x, deep-.75, 0), (.50, 1.15, .36)),): block(m, p, sz, arris=.05, seed=seed, jag=.02); m.quad('iwearth', (x-.16, deep-1.22, .365), (x+.16, deep-1.22, .365), (x+.16, deep-.28, .365), (x-.16, deep-.28, .365), None, .35); m.solid((x, deep-.75, .2), (.5, 1.15, .4))
+        m.add(dress.muck(seed=seed % 4, half=(a-.15, deep*.42), straw=150), (0, deep*.5, .0)); from looks import WV as _
+    else:
+        for i in range(9): p = (g.uniform(-a+.2, a-.2), g.uniform(.4, deep-.3), .0); block(m, p, (g.uniform(.15, .4), g.uniform(.12, .3), g.uniform(.06, .16)), yaw=g.uniform(0, 3), seed=i, arris=.04, jag=.03, col=.28)
+    craft.hoop(m, (a-.06, deep-.9, .95), (1, 0, 0), .16, .16, .02, I, 'bar'); craft.pin(m, (a+.02, deep-.9, 1.04), (a-.09, deep-.9, 1.04), .018, I, 'worn')
+    for j in range(2 if not scorched else 4):                               # claw marks in threes
+        y, z = g.uniform(.5, deep-.6), g.uniform(.6, 1.1); [m.quad('iwearth', (a-.006, y+c*.09, z), (a-.006, y+c*.09+.018, z), (a-.006, y+c*.09+.20, z+.5), (a-.006, y+c*.09+.19, z+.5), None, .25) if False else T.facing(m, 'iwearth', [(a-.006, y+c*.09, z), (a-.006, y+c*.09+.020, z), (a-.006, y+c*.09+.20, z+.5), (a-.006, y+c*.09+.19, z+.5)], (-1, 0, 0), None, .2) for c in range(4)]
+    return m
+
+
+def roofbeams(r=7.0, hole_=1.6, high=4.05, seed=0, posts=8, rp=5.75):
+    """What holds the plank floor over the pit: posts of stone, a ring beam on brackets, spokes to an iron kerb, boards over them. Its zero is the pit's floor."""
+    from vault import column
+    m = Mesh(); g = rnd(seed, 271)
+    for i in range(posts): a = TAU*(i+.5)/posts; c = Mesh(); column(c, 0, high-.80, .46, seed+i); block(c, (0, 0, -.0), (.66, .66, .22), arris=.05, seed=i, jag=.01); block(c, (0, 0, high-.82), (.62, .62, .20), arris=.05, seed=i, skip='', jag=.01); m.add(c, P(a, rp, 0), a); m.solid(P(a, rp, high/2), (.5, .5, high), a)
+    for i in range(posts):
+        a, b = TAU*(i+.5)/posts, TAU*(i+1.5)/posts; p, q = P(a, rp, high-.47), P(b, rp, high-.47); craft.member(m, p, q, .28, .30, W, 'beam0', seed=i, col=.66); u = craft.unit(q-p); [joinery.bracket(m, x+u*s*.30-[0, 0, .15], u*s, W, .62, .58, thick=.14, kind='ogee', col=.62) for x, s in ((p, 1), (q, -1))]
+    n = 24
+    for i in range(n): a = TAU*i/n; craft.member(m, P(a, hole_-.05, high-.20), P(a, r+.15, high-.20), .17, .24, W, f'beam{i % 2}', seed=i, col=.62)
+    A = np.linspace(0, TAU, n*2+1)
+    q = hole_+.05
+    while q < r+.1:
+        w = g.uniform(.25, .34)
+        for i in range(0, n, 2): a, b = TAU*i/n, TAU*(i+2)/n; k = g.uniform(.44, .68); D = [P(a, q, high-.08), P(b, q, high-.08), P(b, q+w-.014, high-.08), P(a, q+w-.014, high-.08)]; v = W.v(f'board{int(g.integers(4))}', 0), W.v(f'board{int(g.integers(4))}', 1); L = (b-a)*q/2; u0 = g.uniform(0, 1); v0, v1 = W.v('board1', 0), W.v('board1', 1); T.facing(m, 'iwwood', D, (0, 0, -1), [(u0, v0), (u0+L, v0), (u0+L, v1), (u0, v1)], k)
+        q += w
+    G = np.array([[P(a, x, high-.06) for a in A] for x in (hole_, r+.15)]); m.grid('iwearth', G, G[..., :2]/BAY, .05, False); strap(m, [P(a, hole_, high-.10) for a in A], .30, .05, lambda q: -np.array([q[0], q[1], 0]), RUST)
+    for a_ in A[::2]: pass
+    for k in range(-5, 6):
+        x = k*hole_/5.6; y = math.sqrt(max(hole_**2-x*x, 0)); [m.beam('iwmetal', p, q_, .05, .035, uvrow=(I.v('strap', 0), I.v('strap', 1)), col=.8) for p, q_ in (((x, -y, high-.02), (x, y, high-.02)), ((-y, x, high+.02), (y, x, high+.02)))]
+    return m
+
+
+def roadchain(wide=5.0, seed=0):
+    """Two squat posts of stone and a chain of great links between them, with a hook at one end and a lamp-iron on the other."""
+    m = Mesh()
+    for s in (-1, 1): x = s*wide/2; block(m, (x, 0, -.4), (.66, .66, .58), arris=.06, jag=.015, seed=2+s); block(m, (x, 0, .18), (.48, .48, .74), arris=.06, jag=.012, seed=4+s, skip='b'); block(m, (x, 0, .92), (.60, .60, .14), arris=.05, seed=6+s, skip=''); block(m, (x, 0, 1.06), (.36, .36, .14), arris=.07, seed=8+s, skip='b'); m.solid((x, 0, .55), (.6, .6, 1.3)); craft.hoop(m, (x-s*.28, 0, .70), (0, 1, 0), .16, .16, .03, I, 'bar')
+    craft.chain(m, craft.sag((-wide/2+.34, 0, .66), (wide/2-.34, 0, .66), .30, 18), I, 'bar', .20, .024); m.solid((0, 0, .5), (wide-.6, .12, .5)); return weathered(m)
+
+
+def scaffold(w=3.0, d=2.4, high=4.6, seed=0, tent=True, penned=True):
+    """A lookout of poles lashed at every crossing: a boarded deck at `high` with rails, a ladder up its west side, a tent of old blanket on it, and under it a small pen of bars."""
+    m = Mesh(); g = rnd(seed, 281); C = [(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2)]
+    for i, (x, y) in enumerate(C): works.pole(m, (x*1.12, y*1.12, -.5), (x, y, high+1.15), .085, W, col=.8, seed=i); m.solid((x*1.05, y*1.05, high/2), (.2, .2, high))
+    for z in (high*.5, high-.12):
+        for i in range(4): a, b = C[i], C[(i+1) % 4]; u = craft.unit((b[0]-a[0], b[1]-a[1], 0)); k = 1+.12*(1-z/high); p, q = np.array([a[0]*k, a[1]*k, z])-u*.28+[0, 0, .1*(i % 2)], np.array([b[0]*k, b[1]*k, z])+u*.28+[0, 0, .1*(i % 2)]; works.pole(m, p, q, .062, W, col=.76, seed=i+5); [craft.bind(m, (c[0]*k, c[1]*k, z+.1*(i % 2)), (0, 0, 1), .10, 3, F, .013) for c in (a,)]
+    for i in range(4): a, b = C[i], C[(i+1) % 4]; i % 2 == 0 and works.pole(m, (a[0]*1.1, a[1]*1.1, .15), (b[0]*1.05, b[1]*1.05, high*.5), .050, W, col=.72, seed=i+11)
+    cover.boards(m, (-w/2-.25, -d/2-.25), (1, 0), (0, 1), w+.5, d+.5, high, W); m.solid((0, 0, high-.05), (w+.5, d+.5, .12))
+    for i in range(4):
+        a, b = C[i], C[(i+1) % 4]
+        if i != 3: [works.pole(m, (*a, high+z), (*b, high+z+.03), .038, W, col=.8, seed=i+20) for z in (.5, .98)]; craft.bind(m, (*a, high+.98), (0, 0, 1), .09, 3, F, .012)
+    m.add(works.ladder(high, W, F), (-w/2-.35, .0, 0), -math.pi/2)
+    if tent:
+        z = high+1.75; [works.pole(m, (x, 0, high), (x, 0, z), .04, W, seed=7) for x in (-w/2+.35, w/2-.2)]; works.pole(m, (-w/2+.1, 0, z), (w/2+.1, 0, z), .04, W, seed=8)
+        for f in (-1, 1): cover.skin(m, lambda u, t, f=f: np.array([-w/2+.25+(w-.35)*u, f*(.02+(d/2-.1)*t), z+.05-1.38*t-.16*math.sin(math.pi*t)*(.6+.4*math.sin(u*9+f))]), WV, 'sacking', out=(0, f, .8), both=True, wide=.6, col=np.array([.50, .43, .32]))
+    if penned:
+        for i in range(4):
+            a, b = np.array(C[i])*.82, np.array(C[(i+1) % 4])*.82; n = 9; [m.beam('iwmetal', (*(a+(b-a)*k/n), 0), (*(a+(b-a)*k/n), 1.35), .028, .028, uvrow=(I.v('bar', 0), I.v('bar', 1)), col=.85) for k in range(n)]; [m.beam('iwmetal', (*a, z), (*b, z), .05, .025, uvrow=(I.v('strap', 0), I.v('strap', 1))) for z in (.12, .74, 1.33)]; c = (a+b)/2; m.solid((*c, .7), (float(np.linalg.norm(b-a)), .08, 1.4), math.atan2(b[1]-a[1], b[0]-a[0]))
+    return m

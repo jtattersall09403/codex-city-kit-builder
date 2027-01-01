@@ -1,0 +1,169 @@
+"""Towers that carry a light: the stair round the outside, round rooms one over another, the lamp, and what has been put up where the top has gone."""
+import math
+import numpy as np
+import tower as T
+from looks import BAY, B, F, I, W, WH, WV                                         # noqa: F401
+from lite import cover, craft, joinery, works
+from lite.mesh import Mesh
+from stone import WARM, hole, weathered                                             # noqa: F401
+from vault import block, rnd
+P = T.polar; TAU = math.tau; OFF = lambda a, b: abs((a-b+math.pi) % TAU-math.pi)
+
+
+def outerstair(r=5.3, z0=0., z1=8.4, a0=-1.9, wide=1.15, turn=1, seed=0, loose=(), rope=True, land=.9, run=.33):
+    """Stone treads built into a round wall, climbing round its outside from angle a0: each a single slab with a corbel under it, its edge worn. turn: 1 goes round against the clock. loose: numbers of treads that have slipped. rope: iron stanchions with a rope through them.
+    `m.ends` = (angle at the foot, angle where it arrives); a landing `land` metres long lies at its head."""
+    m = Mesh(); g = rnd(seed, 401); n = max(1, round((z1-z0)/.205)); h = (z1-z0)/n; da = run/(r+wide*.5)*turn; post = []
+    def slab(a, b, z, th, c, tip=0.):
+        A = np.linspace(min(a, b), max(a, b), 4); D = lambda q, zz: np.array([P(x, q, zz-tip*(q-r)) for x in A]); ro = r+wide+g.uniform(-.03, .04); dip = .016; top_ = np.array([D(r-.1, z), D(r+wide*.5, z-dip), D(ro-.03, z-.004), D(ro, z-.035)]); u = g.uniform(0, 1, 2); m.grid('iwdress', top_, top_[..., :2]/BAY+u, c, True); T_ = np.array([D(ro, z-.035), D(ro-.01, z-th)]); m.grid('iwdress', T_, np.stack((np.broadcast_to(A*ro/BAY, (2, 4)), [[0]*4, [-th/BAY]*4]), -1)+u[0], c*.88, False); b_ = np.array([D(ro-.01, z-th), D(r-.1, z-th)]); m.grid('iwdress', b_, b_[..., :2]/BAY, c*.55, False)
+        for x, s in ((A[0], -1), (A[-1], 1)): d = np.array([-math.sin(x), math.cos(x), 0])*s; T.facing(m, 'iwdress', [P(x, r-.1, z), P(x, r+wide*.5, z-dip), P(x, ro, z-.035-tip*wide), P(x, ro-.01, z-th-tip*wide), P(x, r-.1, z-th)], d, None, c*.82)
+        m.hull([P(x, q, zz-tip*(q-r)) for x in (A[0], A[-1]) for q in (r-.05, ro) for zz in (z-th, z)])
+    for i in range(n):
+        a = a0+da*i; z = z0+h*(i+1); c = g.uniform(.80, 1.12)*WARM; slab(a, a+da*1.12, z, .20, c, .07 if i in loose else 0.); mid = a+da*.55
+        if z-z0 > .7: craft.member(m, P(mid, r-.05, z-.60), P(mid, r+wide*.68, z-.24), .17, .17, T.STONE_BAR, 'one', 'one', arris=.035, seed=i, col=.84)
+        elif True: block(m, P(mid, r+wide*.45, min(z0, 0)-.5), (wide*.92, run*.95, z-.2-min(z0, 0)+.5), yaw=mid, seed=i, arris=.03, skip='b')
+        if i % 4 == 1: post.append((mid, z))
+    e = a0+da*n; A = np.linspace(e, e+turn*land/(r+.5), 3); [slab(a, b+turn*.01, z1, .22, .95*WARM) for a, b in zip(A, A[1:])]; [craft.member(m, P(a, r-.05, z1-.75), P(a, r+wide*.75, z1-.26), .20, .20, T.STONE_BAR, 'one', 'one', arris=.035, col=.84) for a in A]; post.append((A[-1], z1)); m.ends = (a0, float(A[1]))
+    if rope:
+        tops = []
+        for a, z in post: p = P(a, r+wide-.10, z-.04); q = P(a+g.uniform(-.006, .006), r+wide-.07, z+.95); m.beam('iwmetal', p, q, .032, .032, uvrow=(I.v('bar', 0), I.v('bar', 1))); craft.turned(m, q, (0, 0, 1), [(0, .022), (.03, .040), (.07, .030), (.09, .01)], I, 'worn', 6); tops.append(q-[0, 0, .10])
+        for p, q in zip(tops, tops[1:]): craft.rope(m, craft.sag(p, q, .10, 5), .016, F)
+    return weathered(m, z0)
+
+
+def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, well=None, mat='iwbrick', thick=.95, last=False, hearth=None):
+    """A round room from inside, its floor at z = 0. holes: (angle, kind) with kind door, window or slit. stair: (angle at its foot, angle at its head): treads let into the wall up to the next floor at `high`+.3. well: (a0, a1) of floor that is open for the stair below. last: its ceiling is whole."""
+    m = Mesh(); g = rnd(seed, 411); K = dict(door=(.60, 0., 2.12), window=(.42, 1.05, 2.15), slit=(.14, 1.1, 2.3), hearth=(.72, 0., 1.35)); ho = [(a, *K[k]) for a, k in holes]; n = 48; wide = 1.02
+    T.ringwall(m, r, .9, high+.3, mat, True, holes=[h for h in ho if h[3] > .9], n=n, rows=2, col=.96); T.ringwall(m, r-.06, 0, .9, 'iwstone', True, holes=[(a, w, z, min(h, .91)) for a, w, z, h in ho if z < .9], n=n, col=.92)
+    for i in range(30):
+        a = TAU*(i+.5)/30
+        if all(OFF(a, h[0])*r > h[1]+.34 for h in ho if h[2] < 1.): block(m, P(a, r-.02, .82), (TAU*r/30-.01, .26, .14), yaw=a+math.pi/2, seed=i, arris=.03, jag=.008, skip='', col=g.uniform(.82, 1.06)*WARM)
+    for (a, k), h in zip(holes, ho):
+        w, lo, hi = h[1:]; y = a+math.pi/2; d = P(a, 1, 0); t = np.array([-d[1], d[0], 0])
+        T.reveal(m, a, w, lo, hi, r-.07, r+thick*(.35 if k == 'door' else .85), 'iwstone', 0. if k == 'door' else w*.25, .88, 'iwglass' if k in ('window', 'slit') else None)
+        if k == 'window': [m.beam('iwmetal', d*(r+.5)+t*q*w+[0, 0, lo], d*(r+.5)+t*q*w+[0, 0, hi], .03, .03, uvrow=(I.v('bar', 0), I.v('bar', 1))) for q in (-.5, 0, .5)]
+        z = lo; j = 0
+        while z < hi-.05: hh = min(g.uniform(.26, .40), hi-z); hh = hi-z if hi-z-hh < .15 else hh; [block(m, d*(r-.03)+t*q*(w+.10+.05*(j % 2))+[0, 0, z], (.22+.10*(j % 2), .24, hh-.008), yaw=y, seed=j, arris=.03, jag=.008, skip='', col=g.uniform(.8, 1.08)*WARM) for q in (-1, 1)]; z += hh; j += 1
+        block(m, d*(r-.03)+[0, 0, hi], (2*w+.62, .26, .26), yaw=y, seed=5, arris=.035, skip='', jag=.01); lo > .3 and block(m, d*(r-.06)+[0, 0, lo-.12], (2*w+.42, .32, .12), yaw=y, seed=6, arris=.03, skip='')
+    A = np.linspace(0, TAU, n+1); inside = lambda a: well and ((a-min(well)) % TAU) < abs(well[1]-well[0])
+    for i in range(n):
+        a, b = A[i], A[i+1]; cut = inside((a+b)/2); q = [0., r*.5, r-wide-.06] + ([] if cut else [r+.03])
+        for s0, s1 in zip(q, q[1:]):
+            if floor == 'iwflag': Q = [P(a, s1, 0), P(b, s1, 0), P(b, s0, 0), P(a, s0, 0)] if s0 > 0 else [P(a, s1, 0), P(b, s1, 0), P(b, 0, 0)]; T.facing(m, 'iwflag', Q, (0, 0, 1), [(p[0]/BAY, p[1]/BAY) for p in Q], .74+.22*(1-s1/r))
+        m.hull([P(x, s, z) for x in (a, b) for s in (0., q[-1]) for z in (-.28, 0)]) if i % 2 == 0 and not cut else None
+        if i % 2 == 0 and cut: m.hull([P(x, s, z) for x in (a, A[min(i+2, n)]) for s in (0., q[-1]) for z in (-.28, 0)])
+        elif i % 2 == 0: m.hull([P(x, s, z) for x in (a, A[min(i+2, n)]) for s in (0., q[-1]) for z in (-.28, 0)])
+    if floor != 'iwflag': roundboards(m, r, r-wide-.06, inside, seed)
+    if stair:
+        a0, a1 = stair; N = max(2, round((high+.3)/.21)); h = (high+.3)/N; da = (a1-a0)/N
+        for i in range(N):
+            a, z = a0+da*i, h*(i+1); q = np.linspace(a, a+da*1.15, 3); q = np.sort(q); c = g.uniform(.82, 1.08)*WARM; G = np.array([[P(x, s, z-(.014 if k == 1 else 0)) for x in q] for k, s in enumerate((r-wide, r-wide*.5, r+.03))]); m.grid('iwdress', G, G[..., :2]/BAY+g.uniform(0, 1, 2), c, False); G = np.array([[P(x, r-wide, zz) for x in q] for zz in (z, z-.19)]); m.grid('iwdress', G, np.stack((np.broadcast_to(q*r/BAY, (2, 3)), [[0]*3, [-.05]*3]), -1), c*.85, False, back=True); G = np.array([[P(x, s, z-.19) for x in q] for s in (r+.03, r-wide)]); m.grid('iwdress', G, G[..., :2]/BAY, c*.5, False)
+            for x, s in ((q[0], -1), (q[-1], 1)): T.facing(m, 'iwdress', [P(x, r-wide, z-.19), P(x, r+.03, z-.19), P(x, r+.03, z), P(x, r-wide, z)], np.array([-math.sin(x), math.cos(x), 0])*s, None, c*.8)
+            m.hull([P(x, s, zz) for x in (q[0], q[-1]) for s in (r-wide, r+.03) for zz in (z-.19, z)]); i > 2 and craft.member(m, P(a+da*.5, r+.05, z-.52), P(a+da*.5, r-wide*.62, z-.22), .14, .15, T.STONE_BAR, 'one', 'one', arris=.03, col=.8)
+        tops = [(P(a0+da*(i+.5), r-wide+.06, h*(i+1))) for i in range(0, N-1, 3)]; [m.beam('iwmetal', p, p+[0, 0, .92], .028, .028, uvrow=(I.v('bar', 0), I.v('bar', 1))) for p in tops]; [craft.rope(m, craft.sag(p+[0, 0, .88], q+[0, 0, .88], .07, 4), .014, F) for p, q in zip(tops, tops[1:])]
+    if well:                                                                 # a rail at the edge of the well
+        a0, a1 = sorted(well); A_ = np.linspace(a0, a1, 7); pts = [P(a, r-wide-.10, 0) for a in A_]; [joinery.turn(m, p, (0, 0, 1), joinery.BALUSTERS['spindle'], WH, r=.045, h=.90, sides=8) for p in pts]; [craft.member(m, p+[0, 0, .93], q+[0, 0, .93], .09, .07, WH, 'beam1', seed=i, col=.8) for i, (p, q) in enumerate(zip(pts, pts[1:]))]; [m.solid((p+q)/2+[0, 0, .5], (.1, float(np.linalg.norm(q-p)), 1.), (a+b)/2) for p, q, a, b in zip(pts, pts[1:], A_, A_[1:])]
+    if last:
+        for k, x in enumerate(np.arange(-r+.4, r, .85)): y = math.sqrt(max(.01, r*r-x*x)); craft.member(m, (x, -y-.1, high-.12), (x, y+.1, high-.12), .18, .22, W, f'beam{k % 2}', seed=k, col=.6)
+        y = -r
+        while y < r: b = g.uniform(.24, .33); x = math.sqrt(max(.01, r*r-min(abs(y), abs(y+b))**2)); v = f'board{int(g.integers(4))}'; u = g.uniform(0, 1); T.facing(m, 'iwwood', [(-x, y, high), (x, y, high), (x, y+b-.01, high), (-x, y+b-.01, high)], (0, 0, -1), [(u, W.v(v, 0)), (u+x, W.v(v, 0)), (u+x, W.v(v, 1)), (u, W.v(v, 1))], g.uniform(.4, .6)); y += b
+        m.solid((0, 0, high+.1), (2*r, 2*r, .2))
+    for i in range(24):
+        a = TAU*(i+.5)/24
+        if all(OFF(a, h[0])*r > h[1]+.25 for h in ho if h[2] < .5): m.solid(P(a, r+.2, high/2), (.44, TAU*r/24+.12, high+.5), a)
+    from lite import weather
+    import dataclasses
+    from stone import KINDS
+    return weather.apply(m, dataclasses.replace(T.CLIMATE, damp=.8, foot=.45, runs=.3), KINDS, foot=0., indoors=True)
+
+
+def roundboards(m, r, ri, inside, seed=0):
+    """Boards and joists for a round floor with a well in its rim: its top is z = 0, its underside is the ceiling of the room below."""
+    g = rnd(seed, 421); y = -r
+    def spans(y0, y1):
+        ym = (y0+y1)/2; xs = np.arange(-r+.05, r, .12); ok = [math.hypot(x, max(abs(y0), abs(y1))) < (ri if inside and inside(math.atan2(ym, x) % TAU) else r-.01) for x in xs]; out = []; a = None
+        for x, k in zip(xs, ok):
+            if k: a = x if a is None else a; b = x
+            elif a is not None: out.append((a-.04, b+.04)); a = None
+        return out+([(a-.04, b+.04)] if a is not None else [])
+    while y < r-.05:
+        b = min(g.uniform(.24, .32), r-y)
+        for p, q in spans(y, y+b): q-p > .25 and craft.member(m, (p, y+b/2, -.03), (q, y+b/2, -.03), b-.010, .06, W, f'board{int(g.integers(4))}', seed=int(g.integers(999)), col=g.uniform(.66, 1.), up=(0, 0, 1))
+        y += b
+    for k, x in enumerate(np.arange(-r+.45, r, .82)):
+        ys = np.arange(-r, r, .1); ok = [math.hypot(x, v) < (ri+.1 if inside and inside(math.atan2(v, x) % TAU) else r+.1) for v in ys]; seg = [v for v, o in zip(ys, ok) if o]
+        if seg: craft.member(m, (x, seg[0], -.18), (x, seg[-1], -.18), .17, .22, W, f'beam{k % 2}', seed=k, col=.58)
+
+
+def sealamp(r=.62, high=1.55, seed=0):
+    """The great lamp: a bronze dish on three lion-footed legs, a cage of glass over it in eight leaves, a cowl with a turned cap. Its flame stands at `m.flame`."""
+    m = Mesh(); n = 8
+    for i in range(3): a = TAU*i/3+.3; craft.bent(m, [P(a, r*.35, .62), P(a, r*.75, .48), P(a, r*.92, .20), P(a, r*1.12, .03)], .07, .05, B, 'bar'); craft.turned(m, P(a, r*1.14, 0), (0, 0, 1), [(0, .09), (.04, .095), (.08, .05)], B, 'plate', 8)
+    craft.turned(m, (0, 0, .46), (0, 0, 1), [(0, .05), (.03, .16), (.06, .12), (.14, .20), (.24, r*.82), (.32, r*1.04), (.36, r*1.08), (.385, r*1.0)], B, 'plate', 20); z0, z1 = .86, .86+high
+    for i in range(n):
+        a, b = TAU*i/n, TAU*(i+1)/n; p, q = P(a, r, z0), P(b, r, z0); e = [0, 0, high]; m.quad('iwglass', p, q, q+e, p+e, [(0, 0), (1, 0), (1, 1), (0, 1)], 1.); m.quad('iwglass', q, p, p+e, q+e, [(0, 0), (1, 0), (1, 1), (0, 1)], .8); m.beam('iwmetal', p-[0, 0, .03], p+e, .05, .05, uvrow=(B.v('bar', 0), B.v('bar', 1)))
+        for z in (z0, z0+high*.5, z1): m.beam('iwmetal', P(a, r, z), P(b, r, z), .06, .05, uvrow=(B.v('strap', 0), B.v('strap', 1)))
+    craft.turned(m, (0, 0, z1), (0, 0, 1), [(0, r*1.16), (.05, r*1.18), (.12, r*1.0), (.30, r*.62), (.42, r*.34), (.48, r*.36), (.56, r*.30), (.60, r*.12), (.74, .07), (.84, .11), (.94, .07), (1.06, .01)], B, 'plate', 16); m.solid((0, 0, 1.2), (r*2, r*2, 2.4)); m.flame = (0, 0, z0+.05); return m
+
+
+def sailhood(r=4.3, high=4.2, mouth=-.6, seed=0, spars=7, span=2.15, col=(.20, .18, .17)):
+    """A hunched hood of tarred sail on ships' spars over the top of a round tower: open toward the angle `mouth`, lashed down all round, patched. Its zero is the tower's top. span: half of what is left open, in radians, at the foot."""
+    m = Mesh(); g = rnd(seed, 431); A = np.linspace(mouth+span*.44, mouth+TAU-span*.44, spars); head = P(mouth+math.pi, r*.34, high); feet = [P(a, r-.12, .1) for a in A]; lift = [1.+(.34 if i in (0, spars-1) else 0) for i in range(spars)]
+    top = [head+P(mouth, r*(.95 if i in (0, spars-1) else .25), .25 if i in (0, spars-1) else 0.)*[1, 1, 1] for i in range(spars)]; mid = [(f+t)/2+craft.unit([*((f+t)/2)[:2], 0])*r*.13+[0, 0, high*.16] for f, t in zip(feet, top)]
+    path = lambda i, t: feet[i]*(1-t)**2+2*mid[i]*t*(1-t)+top[i]*t*t
+    for i in range(spars): q = [path(i, t) for t in np.linspace(0, 1.05, 7)]; [works.pole(m, a, b, .085-.006*k, W, seed=i*7+k, taper=.94, col=.72) for k, (a, b) in enumerate(zip(q, q[1:]))]; craft.bind(m, path(i, .97), craft.unit(path(i, 1.)-path(i, .9)), .09, 5, F, .016); block(m, feet[i]-[0, 0, .1], (.42, .42, .30), yaw=A[i], seed=i, arris=.05, skip='b')
+    def S(u, t):
+        x = u*(spars-1); i = min(int(x), spars-2); f = x-i; a, b = path(i, t*.98+.02), path(i+1, t*.98+.02); p = a*(1-f)+b*f; o = craft.unit([p[0], p[1], r*.4]); belly = math.sin(math.pi*f); return p+o*(.09-.20*belly*(math.sin(math.pi*min(1, t*1.1))*.8+.12)+.02*math.sin(23*u+9*t))+[0, 0, -.10*belly*t]
+    c = np.array(col); cover.skin(m, S, WV, 'linen', out=lambda p: craft.unit([p[0], p[1], r*.4]) if np.ndim(p) else (0, 0, 1), wide=.9, both=True, col=c) if False else _sail(m, S, c, g, spars)
+    for i in range(spars): q = [S(i/(spars-1), t)+craft.unit([*S(i/(spars-1), t)[:2], r*.4])*.02 for t in np.linspace(.03, .97, 7)]; craft.rope(m, q, .018, F)
+    for e in (0., 1.): craft.rope(m, [S(e, t) for t in np.linspace(0, 1, 9)], .026, F)
+    for k in range(18): u = (k+.5)/18; p = S(u, 0.); a = math.atan2(p[1], p[0]); craft.rope(m, [p, P(a, r+.04, -.25)], .011, F)
+    return m
+
+
+def _sail(m, S, c, g, spars):
+    """Strips of sailcloth a hand over each other, sewn up and down, patches on them."""
+    n = (spars-1)*6; U = np.linspace(0, 1, n+1); V = np.linspace(0, 1, 11); G = np.array([[S(u, t) for u in U] for t in V]); v0, v1 = WV.v('linen', 0), WV.v('linen', 1); per = 2
+    for i in range(0, n, per):
+        k = g.uniform(.78, 1.2); q = G[:, i:i+per+1]; uu = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q[:, 0], axis=0), axis=1))]/2+g.uniform(0, 1); uv = np.stack((np.broadcast_to(uu[:, None], (len(V), per+1)), np.broadcast_to(np.linspace(v0, v1, per+1), (len(V), per+1))), -1); shade = (1.-.22*V)[:, None, None]*np.ones((1, per+1, 1)); m.grid('iwweave', q, uv, (c*k)[None, None]*shade, True)
+    for _ in range(7):
+        u, t = g.uniform(.05, .9), g.uniform(.15, .8); w, h = .035, .09; q = np.array([[S(a, b)+craft.unit([*S(a, b)[:2], 2.])*.025 for a in np.linspace(u, u+w, 3)] for b in np.linspace(t, t+h, 3)]); m.grid('iwweave', q, np.stack(np.meshgrid(np.linspace(0, .35, 3), np.linspace(WV.v('sacking', .2), WV.v('sacking', .8), 3)), -1), np.array([.42, .36, .28])*g.uniform(.7, 1.2), True)
+
+
+def loft(w=3.6, d=3.4, high=3.0, seed=0, lean_=(2.5, -3.5), roof=True, window='s'):
+    """A room of driftwood stood on a stump: four crooked posts, boards of unlike length nailed over them with gaps, a shutter propped open, a roof of boards. Its zero is the stump's top; it leans, and is meant to."""
+    m = Mesh(); g = rnd(seed, 441); C = [(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2)]
+    for i, (x, y) in enumerate(C): from drift import pole; q = [np.array([x, y, -.6]), np.array([x+g.uniform(-.07, .07), y+g.uniform(-.07, .07), high*.5]), np.array([x+g.uniform(-.05, .05), y, high+.35])]; [pole(m, a, b, .12, W, col=.86, seed=i) for a, b in zip(q, q[1:])]
+    for s in range(4):
+        a, b = np.array(C[s]), np.array(C[(s+1) % 4]); L = float(np.linalg.norm(b-a)); u = (b-a)/L; o = np.array([u[1], -u[0]]); z = .02; k = 0
+        [craft.member(m, (*(a-u*.2), zz), (*(b+u*.2), zz), .11, .14, W, 'beam0', seed=s, col=.7) for zz in (.05, high-.05)]
+        while z < high-.1:
+            h = g.uniform(.17, .30); t = g.uniform(-.02, .02); cut = ('sewn'[s] == window or s == 0 and window == 's') and 1.0 < z < 1.9; E = [(-.18-g.uniform(0, .2), L+.15+g.uniform(0, .25))] if not cut else [(-.15, L*.30), (L*.72, L+.2)]
+            for p, q in E: g.random() > .05 and craft.member(m, (*(a+u*p+o*(.14+.02*(k % 2))), z+h/2), (*(a+u*q+o*(.14+.02*(k % 2))), z+h/2+t*2), .035, h-.012, W, f'board{k % 4}', seed=int(g.integers(999)), col=g.uniform(.70, 1.12))
+            z += h; k += 1
+        m.solid((*((a+b)/2+o*.12), high/2), (L, .14, high), math.atan2(u[1], u[0]))
+    cover.boards(m, (-w/2, -d/2), (1, 0), (0, 1), w, d, .02, W); m.solid((0, 0, -.05), (w, d, .14))
+    if roof:
+        for k in range(round((w+1)/.26)): x = -w/2-.5+.26*k+.13; craft.member(m, (x, -d/2-.5, high+.18+g.uniform(0, .03)), (x+g.uniform(-.03, .03), d/2+.5+g.uniform(-.1, .2), high+.80), .255, .035, W, f'board{k % 4}', seed=k, col=g.uniform(.62, .95), up=(0, -.18, 1))
+        [craft.member(m, (-w/2-.4, y, high+.18+.62*(y+d/2+.5)/(d+1)-.09), (w/2+.4, y, high+.18+.62*(y+d/2+.5)/(d+1)-.09), .11, .13, W, 'beam1', seed=3, col=.66) for y in (-d/2, 0, d/2)]
+    q = [(-w*.22, -d/2-.18, 1.95), (w*.24, -d/2-.18, 1.95)]; [craft.member(m, (x, -d/2-.18, 1.95), (x, -d/2-.75, 1.55), .20, .03, W, f'board{i % 4}', seed=i, col=.9, up=(0, -.6, .8)) for i, x in enumerate(np.arange(-w*.2, w*.26, .205))]
+    return T.tilt(m, *lean_)
+
+
+def mole(line, wide=3.0, z=1.0, foot=-2.5, seed=0, posts=True):
+    """A landing of great stones along a line, flagged on top, with mooring posts of oak and a few steps down to the water at its end."""
+    m = Mesh(); g = rnd(seed, 451); L_ = [np.array(p, float) for p in line]
+    for a, b in zip(L_, L_[1:]):
+        L = float(np.linalg.norm(b-a)); u = (b-a)/L; o = np.array([-u[1], u[0]]); y = math.atan2(u[1], u[0]); Q = [(*(a+o*wide/2*-1), z), (*(b-o*wide/2), z), (*(b+o*wide/2), z), (*(a+o*wide/2), z)]; T.facing(m, 'iwflag', Q, (0, 0, 1)); m.solid((*((a+b)/2), (z+foot)/2), (L, wide, z-foot), y)
+        for s in (-1, 1):
+            zz = z; k = 0
+            while zz > foot+.1:
+                h = g.uniform(.38, .54); x = -g.uniform(0, .5)
+                while x < L: w = g.uniform(.7, 1.5); x0, x1 = max(x, 0), min(x+w, L); x += w; x1-x0 > .12 and block(m, (*(a+u*(x0+x1)/2+o*s*(wide/2-.14+.03*k+g.uniform(-.02, .03))), zz-h), (x1-x0-.012, .46, h-.01), yaw=y, seed=int(g.integers(999)), arris=.06, jag=.02, skip='' if k == 0 else 'tb', col=g.uniform(.76, 1.06)*WARM)
+                zz -= h; k += 1
+                if k > 5: break
+        if posts:
+            for x in np.arange(1., L, 3.4): p = a+u*x+o*(wide/2+.05); works.pole(m, (*p, foot), (*p, z+.85), .13, W, seed=int(x*3), col=.7); craft.bind(m, (*p, z+.5), (0, 0, 1), .135, 4, F, .018)
+        e = b+u*.0
+    for i in range(5): block(m, (*(e+u*(.18+.34*i)), z-.26*(i+1)-.6), (.38, min(wide, 1.8), .6), yaw=y, seed=i, arris=.05, jag=.014, skip='b', col=g.uniform(.8, 1.)*WARM); m.solid((*(e+u*(.18+.34*i)), z-.26*(i+1)-.5), (.36, 1.8, 1.), y)
+    return weathered(m, .3)
