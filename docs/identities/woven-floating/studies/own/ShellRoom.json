@@ -1,0 +1,150 @@
+{
+ "renders": [
+  "tower-and-shell-7.jpg"
+ ],
+ "renders_sha": [
+  "b41dd37335369e2952651ff009a40c95ee7052776a61ed22ae5b7a58d9f3cab0"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 78,
+   "says": "furnished and well composed; short in paper-fan shells, comb lashings, gauzy mats, lumpy goods and no water surface with floating hexagons"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "woven wall with post, coiled ropes on pegs, window and glass lamp",
+   "wrong": [
+    "the coils hang round thick rope stubs that pass through the rail and post, reading as rope knotted through wood"
+   ],
+   "small": [
+    "rail pieces overlap with offset ends"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "lamp, window, hung leather bag, rope coil and net",
+   "wrong": [
+    "the net hangs from a bundle of dark blocks on no peg, its top floating off the rail"
+   ],
+   "small": [
+    "the hung bag is a smooth plain cylinder",
+    "hung shells are folded paper shapes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "net, caged basket of shells and strings of shells on a rail",
+   "wrong": [
+    "the shells on the clay band are white paper fans stuck on the surface",
+    "the basket of shells is a jumble of flat cones and balls inside a loose rope cage"
+   ],
+   "small": [
+    "strings with shells are stiff straight rods"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "barred window over a clay band with shells",
+   "wrong": [
+    "shells on the band and hung beside the window are flat white paper fans"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "shell heap, work table and basket of shells",
+   "wrong": [
+    "the big shell heap is flat crumpled paper fans, cut like card and passing through one another"
+   ],
+   "small": [
+    "stand-in: goods on the table and in the basket are plain blobs, discs and balls"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "table end, bed with roll, well rim and straw",
+   "wrong": [
+    "floor mats are gauzy see-through patches with shadow stripes and ragged edges",
+    "rim lashings are stacked toothed blocks like combs, not rope turns"
+   ],
+   "small": [
+    "floor is a dark plain plank surface"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "bed with blanket, baskets and the well rim with ladder",
+   "wrong": [
+    "rim lashings are comb-like corrugated blocks standing off the rim"
+   ],
+   "small": [
+    "stand-in: blanket and baskets sit well"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "work table with goods, basket, shells on the floor",
+   "wrong": [
+    "shells on the floor are flat paper fans"
+   ],
+   "small": [
+    "stand-in: goods on the table are pale faceted lumps"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "basket, straw and mats on the floor by the well rim",
+   "wrong": [
+    "straw on the floor is a thin stuck-on scatter of lines"
+   ],
+   "small": [
+    "rim lashings are blocky"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "well rim, posts and rope ladder over dark water",
+   "wrong": [
+    "no water surface is seen, only a dark flat floor with floating pale hexagon chips"
+   ],
+   "small": [
+    "the shaft wall is plain black"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "hung baskets of shells over the well",
+   "wrong": [
+    "flat green hexagon chips hang in the air over the water",
+    "no water surface where the baskets hang"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "posts, plank floor, mat and shell heap",
+   "wrong": [
+    "the shells are flat cut paper fans with faceted outlines"
+   ],
+   "small": [
+    "mat corners are hard flat sheets"
+   ]
+  }
+ ],
+ "enough": "one round room and its pool, seen whole from the door"
+}

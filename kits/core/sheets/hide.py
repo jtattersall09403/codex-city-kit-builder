@@ -166,7 +166,7 @@ def figure(name, w, h, k=2):
             dot(*P[i], .014, 0)
     elif name == 'heron':
         n = np.stack([-.02+.17*np.sin(t*4.4+.3), -.50+.62*t], 1)
-        fill(_band(n, .020+.052*t**2.2))
+        fill(_band(n, .020+.052*t**2.2)); fill([(-.10, .02), (.12, .02), (.10, .20), (-.16, .22)])          # its breast, so that the neck runs into the body
         fill(_band(np.stack([.03-.36*t, .10+.26*t+.10*np.sin(t*3)], 1), .115*np.sin(np.clip(t*.86+.12, 0, 1)*math.pi)**.7+.01))
         c = n[0]
         fill([c+(-.05, -.02), c+(.05, -.03), c+(.36, .055), c+(.04, .035), c+(-.04, .03)])

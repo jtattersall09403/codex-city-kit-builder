@@ -94,7 +94,7 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     way = way or (lambda x, y: Z)
     if shaggy:                                               # long hair, for what lies where one sleeps or sits (drape.fur)
         t = np.asarray(tone, float)
-        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.30), rim=tuple(t*.34+V(.07, .06, .045)), seed=seed, long=.085, n=36, lift=.008)
+        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.52+V(.10, .085, .06)), seed=seed, long=.085, n=36, lift=.008)
         return m
     at_ = _cell("skin")
     t = np.asarray(tone, float)
@@ -209,9 +209,20 @@ def _teeth(m, P, at, seed=0, n=7, w=.20):
 
 
 def _gourd(m, P, at, seed=0):
-    craft.rope(m, [at, at+V(0, -.05, -.16)], .007, P.fibre, sides=3, tail=False)
-    s = 1+.2*(seed % 3)
-    m.lathe(P.earth, at+V(0, -.10, -.16-.34*s), [(.02, 0), (.085*s, .05*s), (.105*s, .12*s), (.07*s, .20*s), (.030*s, .26*s), (.034*s, .33*s), (.01, .34*s)], n=9, col=np.array((.62, .32, .14))*(1-.12*(seed % 3)))
+    """A flask grown in a sling: no two bellies alike, ribbed a little, dark at its neck, stopped with a plug, in a net of cord."""
+    g = np.random.default_rng(seed*7+3)
+    craft.rope(m, [at, at+V(.012, -.06, -.07), at+V(0, -.09, -.17)], .007, P.fibre, sides=4, tail=False)
+    s, lean, q = g.uniform(.95, 1.35), g.uniform(-.03, .03, 2), g.uniform(0, TAU)
+    prof = [(.02, .34, .30), (.030, .338, .42), (.027, .30, .55), (.030, .25, .74), (.052, .205, .88), (.088, .145, 1.), (.104, .090, 1.02), (.094, .040, .84), (.060, .008, .62), (.01, 0, .5)]
+    A, c = np.linspace(0, TAU, 15), at+V(0, -.10, -.165-.34*s)
+    G = np.array([[c+V(math.cos(a)*r*s*(1+.035*math.cos(5*a+q))+lean[0]*(z/.34)**2, math.sin(a)*r*s*(1+.035*math.cos(5*a+q))+lean[1]*(z/.34)**2, z*s) for a in A] for r, z, _ in prof])
+    t = V(.50, .29, .13)*g.uniform(.72, 1.12)
+    C = np.array([[t*k*(.90+.13*math.cos(5*a+q)+.07*math.sin(2*a+z*30)) for a in A] for _, z, k in prof])
+    m.grid(P.earth, G, np.array([[(a/TAU*.5, z*1.4) for a in A] for _, z, _ in prof]), C, True, flip=bool(np.cross(G[5, 1]-G[5, 0], G[6, 0]-G[5, 0]) @ (G[5, 0]-c-Z*.1) < 0))
+    for z, r in ((.235, .040), (.075, .1055)):
+        craft.rope(m, [c+V(math.cos(a)*r*s*1.03+lean[0]*(z/.34)**2, math.sin(a)*r*s*1.03+lean[1]*(z/.34)**2, z*s) for a in np.linspace(0, TAU, 13)], .0045, P.fibre, sides=3, tail=False)
+    for a in np.arange(5)*TAU/5+q:
+        craft.rope(m, [c+V(math.cos(a)*r*s*1.05+lean[0]*(z/.34)**2, math.sin(a)*r*s*1.05+lean[1]*(z/.34)**2, z*s) for r, z in ((.040, .235), (.090, .145), (.1055, .075))], .0035, P.fibre, sides=3, tail=False)
 
 
 def _strip(m, P, at, seed=0, row="red"):

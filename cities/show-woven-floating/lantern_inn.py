@@ -72,7 +72,7 @@ def build():
     for k_ in ("Landing", "LandingWide"):
         TH.weed_piles(g_m, P, sc.models[k_], 70)
     sc.put("Moss", g_m, (0, 0, 0), 0., "weed that hangs along the landing and the raft", big=True)
-    sc.put("InnSign", inn_sign(P), spin(look) @ np.array([L["r"]+1.30, -1.72, 0])+[0, 0, RAFT], look, "the sign of an inn: a bush of straw and a great cup")
+    sc.put("InnSign", inn_sign(P), spin(look) @ np.array([L["r"]+1.62, -2.05, 0])+[0, 0, RAFT], look, "the sign of an inn: a bush of straw and a great cup")
     for i, (x, y, a) in enumerate(((-2.3, -6.1, .2), (3.6, -5.1, 1.3))):          # where guests drink of an evening
         sc.put("TableRaft", F.low_table(P, w=.86, h=.44, seed=3, round=True)[0] if i == 0 else None, (x, y, RAFT), a, "a table on the raft for the inn's guests")
         for j in range(3):
@@ -285,8 +285,6 @@ def lantern_room():
     for i, k in enumerate(("teal", "red", "bark", "teal")):
         r.bed(f"bunk{i+1}", P, k, 1.95, .82, .40, i, long=.55)
         r.bed(f"loft-bunk{i+1}", P, ("bark", "teal", "red", "bark")[i], 1.8, .74, .26, i+4, long=.6)
-    for i, q in enumerate((1.78, 2.46, 3.14)):              # a hide between one sleeper and the next, tied back by day
-        m.add(F.curtain(P, 1.05, 2.05, i, ("teal", "red", "teal")[i], open_=.30), W.spin(q)*3.86, q)
     hang = lambda q, z, d=1.13: W.spin(q)*(T.radius(zg)-d)+Z*z
     for i, (q0, q1, k) in enumerate(((1.55, 2.05, "cloth"), (2.55, 3.0, "cloth"), (3.65, 4.05, "herb"), (4.15, 4.6, "both"))):
         L_.line(m, P, hang(q0, zg+.90) if k == "cloth" else hang(q0, zg-.18), hang(q1, zg+.90) if k == "cloth" else hang(q1, zg-.18), k, 3+i)
@@ -399,7 +397,6 @@ def hull_store():
         L_.rag(m, P, lambda a, b, u=u, s_=s_, w_=w_, h_=h_: S_(u+(a-.5)*w_, s_+(b-.5)*h_), lambda a, b, u=u, s_=s_: -np.asarray(out_(u, s_)), 60+i, .26, off=.045)
     m.add(wares.crate("roots", P.wood, P.goods, .92, .64, .56, 3), (-2.75, -1.50, 0), .05, tint=.55)
     m.add(wares.barrel("rice", P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .29, 2), (-3.52, -1.38, 0), .4, tint=.55)
-    L_.swag(m, P, (-3.2, -1.16, .72), (-2.3, -1.16, .72), .5, .3, 9, floats=False)
     for i, (x, y) in enumerate(((-.62, -1.52), (.05, -1.62), (-.30, -1.12))):
         m.add(wares.barrel(("rice", "roots", "rice")[i], P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .28, 5+i), (x-1.0, y, 0), i*1.3, tint=.5)
     for i, (s_, n_) in enumerate(((.07, 44), (.13, 30), (.93, 44), (.87, 30), (.20, 10), (.80, 10))):          # the bilge grows its own garden along the seams
@@ -409,7 +406,6 @@ def hull_store():
     for x in (-1.6, 2.3):
         works.pole(m, (x, -.80, 0), (x, -.80, 2.12), .05, P.wood, seed=4)
         m.solid((x, -.8, 1.), (.12, .12, 2.1))
-    m.add(F.net(P, 2.0, 1.3, 4, posts=False), (-1.6, -1.98, .85))
     m.add(F.creel(P, 1.0, .32, 4), (3.35, -1.25, 0))
     m.add(F.paddles(P, 3, 5), (-3.1, -1.95, 0), math.pi)
     r.goods("stock1", dict(on="shelf1"), "stores", ITEMS["stores"][2:]+ITEMS["dry"], "crocks of oil, dried fish and bread", "full")

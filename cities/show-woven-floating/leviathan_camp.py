@@ -368,8 +368,9 @@ def hide_frame(P, seed):
             craft.wrap(m, (x*.97, .26-.18*z, z), Z, .11, .11, 4, P.fibre, .012)
     edge = lambda u, t: (.10+.10*math.sin(u*9+seed)*math.sin(t*7))*(1 if t in (0, 1) else .4)
     S = lambda u, t: np.array([(u-.5)*(w-.42)*(1-.22*math.sin(math.pi*t)**2*(1 if 0 < u < 1 else .75)), .16-.18*(.5+1.45*t)+.04*math.sin(3*u), .5+edge(u, t)+(h-.75)*t])
-    for s in (1, -1):
-        cover.skin(m, lambda u, t: S(u, t)+np.array([0, .008*s, 0]), P.skin, "hide", (0, s, 0), wide=.22, high=.3, col=np.array((.70, .50, .34))*(1 if s < 0 else .62), seed=seed)
+    import lived as L
+    for q in (1, -1):                                       # the skin's own outline, pegged by its legs and its neck, hair to the one side and scraped on the other
+        L.pelt(m, P, lambda px, py, q=q: S(min(1, max(0, px/1.62+.5)), min(1, max(0, py/1.52+.5)))+np.array([0, .010*q, 0]), 1.62, 1.52, ((.62, .44, .30), (.50, .34, .22), (.70, .52, .36))[(seed+(q > 0)) % 3], seed, lambda px, py, q=q: np.array([0, q, .1]))
     for u, t in [(q, e) for q in np.linspace(.04, .96, 7) for e in (0, 1)]+[(e, q) for q in np.linspace(.1, .9, 6) for e in (0, 1)]:
         p = S(u, t)
         e = np.array([(-1 if u == 0 else 1)*w/2*.97, .26-.18*p[2], p[2]]) if u in (0, 1) else np.array([p[0]*1.1, .26-.18*(.32 if t == 0 else h), .32 if t == 0 else h])
@@ -528,7 +529,8 @@ def hut_room():
     for i, (a, what) in enumerate(((TAU/4+.38, ("coil", "net", "teeth")), (TAU/4-.45, ("bag", "coil", "gourd")))):
         m.add(L_.pegs(P, 1.0, what, i), *L_.wall(T, a, 1.60, .20))
     for i in range(2):
-        r.fur(f"bed{i+1}", P, ((.50, .34, .22), (.38, .28, .21))[i], i, .95, 1.35, h=.28)
+        r.bed(f"bed{i+1}", P, ("bark", "red")[i], 1.75, .74, .28, 3+i, long=.74, tone=np.array(L_.CLOTHS[("bark", "red")[i]])*.8)
+        r.fur(f"bed{i+1}", P, ((.50, .34, .22), (.62, .47, .33))[i], i, .74, .92, h=.335, along=.46, over=.40)          # wool first, and a pelt across the feet
     for i, (a0, a1, k) in enumerate(((2.35, 1.75, "fish"), (1.55, .75, "herb"), (3.4, 2.6, "herb"))):
         L_.across(m, P, T, a0, a1, 2.12, k, 4+i, .34)
     m.add(L_.scraped(P, .62, .86, 3), *L_.wall(T, 1.10, .1, .28))

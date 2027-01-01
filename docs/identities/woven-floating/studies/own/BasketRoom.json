@@ -9,7 +9,7 @@
   {
    "render": 1,
    "score": 90,
-   "says": "nearly as full and well made; short in the flat torn-edge fur, disc fish with no fire, water with no surface and plainer table and floor goods"
+   "says": "nearly as full and well made; short in the flat torn-edge fur, a rack with no fire, water with no surface and plainer table and floor goods"
   }
  ],
  "squares": [
@@ -61,11 +61,11 @@
    "square": "B2",
    "shows": "hide, fish smoking rack over a pot, beds",
    "wrong": [
-    "the hung fish are stacks of brown ribbed discs that read as loaves or leaves, not fish",
     "no fire or embers under the smoking rack"
    ],
    "small": [
-    "hide is a flat sheet with a cut jagged outline and little fur"
+    "hide is a flat sheet with a cut jagged outline and little fur",
+    "stand-in: hung fish are stacks of brown ribbed discs"
    ]
   },
   {

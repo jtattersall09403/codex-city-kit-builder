@@ -8,7 +8,7 @@
   "337d05ba96dafaf8ed31ed3a5d385a27c2d8fd99227c57ba0b4ebfd70b64dab2"
  ],
  "whole": {
-  "says": "Same room, as full and well made: weave, windows, posts, nets, lamps, beds, well. Thinner in the well water, fish and fire, bed covers, wall shelf and jars.",
+  "says": "Same room, as full and well made: weave, windows, posts, nets, lamps, beds, well. Thinner in the well water, the cold fish rack, bed covers, wall shelf and jars.",
   "score": 91
  },
  "squares": [
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "smoke rack with fish, pot, beds",
-   "says": "study richer: fish read as fish over a fire with smoke, spears; ours disc stacks and no fire",
-   "score": 82
+   "there": "smoke rack, pot, beds, posts",
+   "says": "study richer: rack stands over a lit fire with smoke, patched bed cover; ours cold rack over a pot (fish and spears are game items)",
+   "score": 86
   },
   {
    "square": "B3",

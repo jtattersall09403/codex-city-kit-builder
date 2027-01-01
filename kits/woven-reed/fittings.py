@@ -319,7 +319,7 @@ def round_stair(P, r0, wide=.95, h=2.8, a0=0., turn=2.0, seed=0, radius=None, ra
     return m, A[-1]+turn/n*.5
 
 
-def ring_ties(m, P, r, z, thick, n, seed=0, rope=.016, turns=6):
+def ring_ties(m, P, r, z, thick, n, seed=0, rope=.022, turns=4):
     """Lashings round a bundle that runs in a ring of radius r at height z: cover.bundle ties none where its path has more bends than ties."""
     for i in range(n):
         a = (i+.15*math.sin(i*2.3+seed))*TAU/n
@@ -376,7 +376,9 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
     for x in ends:
         for s in (-1, 1):
             _pole(m, P, V(x+g.uniform(-.05, .05), s*depth/2, -.35), V(x, -s*.13, h+.28), r*g.uniform(.9, 1.1), seed+int(x*5)+s, sides=7)
-        craft.bind(m, V(x, 0, h*1.0), V(1, 0, 0), r*2.0, 4, P.fibre, .018)
+        a_, b_ = (V(x, s*depth/2, -.35)-V(x, -s*.13, h+.28) for s in (-1, 1)); c_ = (depth/2)/(depth/2+.13)*(h+.63)-.35          # where the two cross
+        for s in (-1, 1): craft.bind(m, V(x, 0, c_)+unit(a_ if s < 0 else b_)*(-.10), unit(a_ if s < 0 else b_), r*1.12, 3, P.fibre, .016)
+        craft.bind(m, V(x, 0, c_), V(0, 0, 1), r*1.55, 4, P.fibre, .018, 9)
     y_at = lambda z, s: s*(depth/2-(depth/2+.13)*(z+.35)/(h+.63))
     _pole(m, P, (-l/2-.25, 0, h+.12), (l/2+.25, 0, h+.12), r*.9, seed+4)
     for k in range(rows):
@@ -385,7 +387,7 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
             y = y_at(z, s)+s*r*1.3
             _pole(m, P, (-l/2-.18, y, z), (l/2+.18, y, z+g.uniform(-.03, .03)), r*.62, seed+k)
             for x in ends:
-                craft.bind(m, V(x, y, z), V(1, 0, 0), r*.72, 2, P.fibre, .016, sides=5)
+                craft.bind(m, V(x, y, z), V(1, 0, 0), r*.66, 3, P.fibre, .011, sides=8)
             if fish:
                 x = -l/2+.12
                 while x < l/2-.08:

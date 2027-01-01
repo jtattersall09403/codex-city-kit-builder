@@ -36,11 +36,11 @@ def one(k):
             n_ = lambda s, lo, hi, b: field.noise(s, lo, hi, b, shape=(S, S))
             dirt = field.ease(n_(31, 2, 18, 1.4)+.5*n_(32, 20, 160, 1.), .1, 1.9)[..., None]
             deep = np.clip(1.25-a.mean(-1, keepdims=True)/max(1e-3, float(np.median(a.mean(-1)))), 0, 1)
-            a = a*np.clip(r, .30, 1.25)**.9*(1-.62*np.maximum(dirt*.75, deep)*np.array([.55, .78, 1.]))*np.array([.86, .82, .74])
+            r = field.blur(r.mean(-1), 5)[..., None]; a = a*np.clip(r, .45, 1.15)**.45*(1-.66*np.maximum(dirt*.80, deep)*np.array([.52, .76, 1.]))*np.array([.84, .79, .70])
             d = Image.fromarray((np.clip(a, 0, 1)**(1/2.2)*255).astype("u1"))
             q = np.asarray(n, "f4")/127.5-1
             gy, gx = np.gradient(h*S/1.4)
-            q[..., 0] -= .8*gx; q[..., 1] += .8*gy
+            q[..., 0] -= .28*gx; q[..., 1] += .28*gy
             q /= np.linalg.norm(q, axis=-1, keepdims=True)
             n = Image.fromarray(((q+1)*127.5).clip(0, 255).astype("u1"))
         g = np.asarray(d.convert("L"), "f4")/255

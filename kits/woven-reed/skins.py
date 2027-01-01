@@ -177,8 +177,8 @@ def _hides(L, H, size, seed, shape=None):
     return out
 
 
-def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pucker=.016, mat=None, col=None, thread=.62, lap=.018, grow=1., creases=()):
-    """Pieces of hide, each a shapely polygon in metres, sewn along their edges. at(x, y): the point; way(x, y): the way it looks. col(x, y, p): a further shade. creases: heights where what lies under turns sharply, as at a lip: an edge runs along each and no stitch stands on it."""
+def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pucker=.016, mat=None, col=None, thread=.62, lap=.018, grow=1., creases=(), seams=None):
+    """Pieces of hide, each a shapely polygon in metres, sewn along their edges. at(x, y): the point; way(x, y): the way it looks. col(x, y, p): a further shade. creases: heights where what lies under turns sharply, as at a lip: an edge runs along each and no stitch stands on it. seams: the pieces as they were cut, where `polys` lap one another."""
     from shapely import box, constrained_delaunay_triangles, get_parts, points as pts, distance, contains
     g = np.random.default_rng(seed+61)
     st = P.skin
@@ -218,6 +218,7 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
     if not stitch:
         return m
     from shapely import STRtree, Point
+    polys = seams if seams is not None else polys          # where each hide ended before it was lapped: one row of stitches to a seam
     done, pitch, near = set(), stitch*.62, STRtree(polys)
     lo_, hi_ = min(q.bounds[1] for q in polys), max(q.bounds[3] for q in polys)
     for i, q in enumerate(polys):
@@ -266,9 +267,10 @@ def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=Non
     c = [np.asarray(tones[int(g.integers(len(tones)))])*g.uniform(.66, 1.38)*(1-.22*age) for _ in q]
     bite = lambda p: p+V(.016*math.sin(p[1]*37+p[0]*11)+.010*math.sin(p[1]*83), .016*math.sin(p[0]*41+p[1]*13)+.010*math.sin(p[0]*79))          # each laps the next, and its edge was torn, not ruled
     from shapely import Polygon
+    seams = q
     lapped = [Polygon([bite(np.array(p)) for p in e.buffer(.030, join_style="mitre").segmentize(.30).exterior.coords]).buffer(0) & back for e in q]
     q = [n if n.geom_type == "Polygon" else e for n, e in zip(lapped, q)]
-    return sewn(m, P, at, way, q, c, seed, cell, stitch*1.2, lap=.030, grow=1.55, thread=.95, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
+    return sewn(m, P, at, way, q, c, seed, cell, stitch*1.1, lap=.030, grow=1.55, thread=.95, seams=seams, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
 
 
 def planks(m, S, out, P, seed=0, wide=.27, tone=.078, long=1.6, foot=0., slime=True, lift=.022):

@@ -382,14 +382,14 @@ def basket_room():
     T = W.Turn(BASKET["r"]-.24, BASKET["h"]-.24, "basket")
     r.bed("bed3", P, "red", 1.8, .80, .36, 4, long=.55)
     for i, t in enumerate(((.50, .36, .24), (.36, .26, .20))):
-        r.fur(f"bed{i+1}", P, t, i+2)
+        r.bed(f"bed{i+1}", P, ("teal", "ochre")[i % 2], 1.8, .80, .36, 7+i, long=.60)
+        r.fur(f"bed{i+1}", P, t, i+2, .80, 1.0, h=.42, along=.45, over=.42)
     m.add(L_.smoker(P, 3), W.spin(2.18)*2.45, 2.18-TAU/4)
     r.smoke("smoker", (W.spin(2.18)*2.45+[0, 0, .3]).tolist())
     L_.on_wall(m, P, T, 2.28, 1.80, 1.0, 1.30, (.62, .44, .28), 3, -.12)
     for i, (a, what) in enumerate(((1.32, ("gourd", "coil", "bag")), (.98, ("net", "coil")), (3.22, ("coil", "net", "shell")))):
         m.add(L_.pegs(P, 1.2 if len(what) == 3 else .8, what, i), *L_.wall(T, a, 1.78, .20))
-    for i, (a0, a1) in enumerate(((2.75, 1.85),)):
-        L_.swag(m, P, T.at(a0, T.height(2.95), -.5), T.at(a1, T.height(2.95), -.5), .8, .7, 3+i, on=.62)
+    m.add(L_.pegs(P, 1.1, ("shell", "gourd", "teeth"), 12), *L_.wall(T, 2.72, 1.86, .20))
     L_.across(m, P, T, 1.9, 1.2, 2.75, "herb", 5, .42)
     for i, a in enumerate((1.03, 1.08, 1.13)):              # the long cane shafts of their gaffs, heads stored elsewhere
         works.pole(m, W.spin(a)*2.62+Z*.02, T.at(a+.02, T.height(2.25), -.22), .018, P.wood, seed=i, sides=5)
@@ -418,7 +418,7 @@ def shell_room():
     R, w = SHELL["r"]-.24, 1.45
     m.add(F.ledge(P, R, w, 0., 3))
     # what is under the ledge: the wall going down, and the bed with its clams in rows
-    m.lathe(P.earth, (0, 0, 0), [(R*.98, -2.7), (R*1.02, -1.4), (R*1.02, -.12)], n=22, col=(.07, .38, .29))
+    m.lathe(P.earth, (0, 0, 0), [(R*.98, -2.7), (R*1.02, -1.4), (R*1.02, -.12)], n=22, col=(.20, .66, .52))
     low = m.parts[P.earth][-1]
     m.parts[P.earth][-1] = tuple(q[:, ::-1]*(-1 if j == 3 else 1) for j, q in enumerate(low))
     n = 26                                                  # its bed, with the light that the ripples throw on it
@@ -461,7 +461,6 @@ def shell_room():
     r.litter(P, 6, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
     for i, a in enumerate((.9, 3.6)):
         r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 3.6, 1., "the lagoon's own light, thrown up on the wall")
-    A.weed(m, P, 20, lambda g: W.spin(g.uniform(0, TAU))[:2]*(w-.12)*math.sqrt(g.uniform(.25, 1)), -.54, 12)          # what floats on it, and shows where its surface is
     r.waters.append(dict(id="lagoon", at=[0, 0, -.55], radius=R, colour=[.30, 1.35, 1.0], what="the lagoon, clear and lit by the lamps, open under the wall to a swimmer"))
     m.add(works.ladder(2.3, P.wood, P.fibre), W.spin(.0)*(w-.02)-Z*2.3, TAU/4)
     for i, (q, l) in enumerate(((2.75, 1.5), (.62, 1.5))):

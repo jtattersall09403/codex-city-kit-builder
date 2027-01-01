@@ -421,20 +421,21 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
     the game puts its held lilies here if it has them. where(x, y): False where none may lie."""
     m, g = Mesh(), np.random.default_rng(seed+13)
     st, done = P.skin, []
-    k = 0
-    while len(done) < n and k < 40*n:
+    k, n = 0, round(n*2.3)
+    nests = g.normal(0, .44, (max(3, n//9), 2))*spread*(1.35, .85)          # they grow in clumps, each from one root, small young leaves among the great ones
+    while len(done) < n and k < 60*n:
         k += 1
-        q = g.normal(0, .46, 2)*spread*(1.35, .85)
-        r = g.uniform(.09, .25)
-        if where and not where(*q) or any(math.hypot(q[0]-x, q[1]-y) < .80*(r+s) for x, y, s in done):
+        q = nests[int(g.integers(len(nests)))]+g.normal(0, .19, 2)*spread*(1., .8)
+        r = g.uniform(.055, .17) if g.random() < .8 else g.uniform(.16, .21)
+        if where and not where(*q) or any(math.hypot(q[0]-x, q[1]-y) < .74*(r+s) for x, y, s in done):
             continue
         done.append((*q, r))
         a0, tip = g.uniform(0, TAU), g.random() < .14
-        tone = V(.12, .24, .06)*g.uniform(.6, 1.3) if g.random() < .93 else V(.30, .24, .08)
-        A = a0+np.linspace(.10, TAU-.10, 17)
+        tone = V(.12, .24, .06)*g.uniform(.6, 1.3) if g.random() < .965 else V(.28, .25, .08)
+        A = a0+np.linspace(.10, TAU-.10, 13 if r < .12 else 17)
         vein = lambda a: .88+.22*math.cos((a-a0)*8)**2          # its ribs run from the stalk, and its rim is turned up
         c, ph_ = V(*q, .018), g.uniform(0, TAU)
-        rag_ = lambda a, e, ph_=ph_: 1+.035*math.sin(5*a+ph_)+.02*math.sin(11*a+ph_) if e > .5 else 1.
+        rag_ = lambda a, e, ph_=ph_: 1+.018*math.sin(5*a+ph_) if e > .5 else 1.
         lift = lambda a, e: .006+(.05*max(0, math.cos(a-a0-2))**3 if tip else .010*math.sin(3*a))*e
         for a, b in zip(A, A[1:]):
             for r0, r1, k0, k1 in ((0, .55, 1.25, 1.02), (.55, .93, 1.02, .84), (.93, 1., .84, .55)):
@@ -495,7 +496,7 @@ def boat(P, l=5.2, b=1.15, seed=0, age=.2, mat=True, rot=0.):
     shrink = lambda q: (1-abs(q)**3.2)**.60
     for s in (-1, 1):
         L = [V(q*l/2*(1-.05*abs(q)**4), s*b*.235*shrink(q)+s*.01, keel(q)) for q in t]
-        cover.bundle(m, L, [b*.27*max(.16, shrink(q))**.8 for q in t], P.fibre, tie=.62, sides=8, seed=seed+s, col=P.age(age), rope=.018)
+        cover.bundle(m, L, [b*.27*max(.16, shrink(q))**.8 for q in t], P.fibre, tie=.62, sides=8, seed=seed+s, col=P.age(age), rope=.013)
         R = [V(q*l/2*.86, s*b*.46*shrink(q*.95), keel(q*.9)+b*.24) for q in t]
         cover.bundle(m, R, [b*.115*max(.35, shrink(q)) for q in t], P.fibre, tie=.62, sides=7, seed=seed+5+s, col=P.age(max(0, age-.15)), rope=.014)
     for q, e in ((-1, 1), (1, 1)):                          # the curl's end is one bundle, tied off

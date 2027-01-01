@@ -862,6 +862,10 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     for i in range(bays):
         a = d0+(i+.5)*TAU/bays
         rib(m, P, [T.at(a, t, -.07) for t in np.linspace(0, (.999 if skin == "lit" else .97)*cut, 13)], big, kindr, seed+i, age, dim=.72)
+        if kindr == "pole" and h < 7 and skin != "lit":          # an old lashing or two where a split was bound
+            for z_ in (.62+.18*(i % 3), 1.62+.16*(i % 2)):
+                p_, q_ = T.at(a, T.height(z_), -.07), T.at(a, T.height(z_+.1), -.07)
+                craft.bind(m, p_, unit(q_-p_), big*1.28, 5+i % 3, P.fibre, .013, 9)
     for i in range(hoops):
         t = T.height((h-wall)*(i+1)/(hoops+1)*cut)
         A = np.linspace(0, TAU, 2*bays+1)
@@ -921,7 +925,7 @@ def mud_foot(m, P, T, high=.85, seed=0, gap=None):
     a0, a1 = (gap[1], gap[0]+TAU) if gap else (0., TAU)
     A = np.linspace(a0, a1, 41)
     top = lambda a: high*(1+.16*math.sin(a*5+seed)+.10*math.sin(a*13+2*seed))
-    G = np.array([[T.at(a, T.height(max(.005, top(a)*q)), -(.135+.035*math.sin(a*11+q*5+seed))*(1 if q < 1 else .5)-.05*(1-q)**2) for a in A] for q in (0, .22, .5, .78, 1.)])
+    G = np.array([[T.at(a, T.height(max(.005, top(a)*q)), -(.070+.018*math.sin(a*11+q*5+seed))*(1 if q < 1 else .5)-.03*(1-q)**2) for a in A] for q in (0, .22, .5, .78, 1.)])
     C = np.array([[V(.62, .52, .44)*(w*(.80+.25*math.sin(a*7+w*9+seed)*math.sin(a*3))) for a in A] for w in (.42, .70, .95, 1.05, .70)])
     m.grid(P.earth, G, np.array([[(a*T.r/2.2, q) for a in A] for q in np.array((0, .2, .45, .7, .9))*high/2.2]), C, True, flip=True)
 
@@ -972,7 +976,7 @@ def round_mat(m, P, R, z=.014, age=.1, seed=0):
     cover.bundle(m, [spin(a)*R+Z*(z+.001) for a in np.linspace(0, TAU, 21)], .012, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
     from lite import drape                                    # its ends are let out all round, worn away in places
     g, E_ = np.random.default_rng(seed+3), np.linspace(0, TAU, max(24, round(TAU*R/.16))+1)
-    ring = np.array([spin(a)*(R+.004)+Z*(z+.006) for a in E_])
+    ring = np.array([spin(a)*(R+.004)+Z*(z+.012) for a in E_[::-1]])
     drape._fray(m, ring, ring*[1, 1, 0]/R+Z*.02, P.weave, P.age(age+.1)*.80, g, .10, out=Z*.2)
 
 
