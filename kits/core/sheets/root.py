@@ -333,12 +333,12 @@ def wicker(N=1024, metres=1.2, seed=141, rows=46, stakes=12):
     return C, H, shine, metres
 
 
-def sap(N=1024, metres=1.2, seed=95):
+def sap(N=1024, metres=1.2, seed=95, deep_=(30, 11, 3), clear=(112, 54, 9)):
     """Hist sap, thick as honey: deep amber with lighter veils in it, bubbles, and specks of bark that sank."""
     s = (N, N)
     deep, veil = noise(seed, 1, 7, 1.5, shape=s), noise(seed+1, 2, 26, 1.4, stretch=.6, shape=s)
     swirl = np.sin(6*noise(seed+2, 1, 6, 1.8, shape=s)+3*veil)
-    k = np.clip(.52+.11*blur(deep, N/40)+.018*swirl+.030*veil, 0, 1)          # clear all through: veils in strong contrast read as a beast's spotted hide
+    k = np.clip(.52+.20*blur(deep, N/40)+.03*swirl+.05*veil, 0, 1)          # clear all through: veils in strong contrast read as a beast's spotted hide
     g = np.random.default_rng(seed)
     B, D = np.zeros(s, "f4"), np.zeros(s, "f4")
     for i in range(260):
@@ -351,10 +351,10 @@ def sap(N=1024, metres=1.2, seed=95):
             B[w] = np.maximum(B[w], np.exp(-((d-.8)/.20)**2)*.8+np.clip(1-d, 0, 1)*.25)
         else:
             D[w] = np.maximum(D[w], np.clip(1.4-d*1.4, 0, 1))
-    C = mix(lin(26, 9, 2), lin(86, 42, 6), k**1.6)
-    C = mix(mix(C, lin(168, 98, 18), B*.45), lin(44, 26, 14), D*.8)
-    G = mix(lin(40, 12, 0), lin(186, 108, 8), k**2.2)*(.05+.26*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
-    h = (.0004*swirl+.0012*B+.0005*veil).astype("f4")
+    C = mix(lin(*deep_), lin(*clear), k**1.6)
+    C = mix(mix(C, lin(190, 116, 26), B*.35), lin(30, 17, 9), D*.8)
+    G = mix(lin(70, 32, 2), lin(206, 136, 26), k**1.6)*(.012+.066*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
+    h = (.0010*swirl+.0012*B+.0010*veil).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .93, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
 
 
@@ -425,6 +425,48 @@ def gill(N=1024, metres=1., seed=131, n=17):
     return np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.full(s, .20, "f4"), metres
 
 
+def membrane(N=1024, metres=1., seed=151, skin=((46, 54, 55), (92, 104, 102)), vein=(188, 200, 192), stems=9, fine=1.):
+    """A fungus's gill or the fin of some soft thing, hung up and lit from beside: thin dark flesh and the pale veins that come down it (along v, from its root at 0 to its hem at 1), fork, wander and
+    join by finer ones. It repeats across u alone: a leaf wears it whole from root to hem."""
+    from PIL import Image, ImageDraw
+    g = np.random.default_rng(seed)
+    K = 2
+    im = Image.new("F", (N*K, N*K), 0.)
+    d = ImageDraw.Draw(im)
+    def line(P, w, c):
+        for k in (-1, 0, 1):
+            d.line([(float(x+k)*N*K, float(y)*N*K) for x, y in P], fill=float(c), width=max(1, round(w*K*fine)), joint="curve")
+    def grow(x, y, a, w, c, left):
+        P, y0 = [(x, y)], y
+        l = g.uniform(.16, .34)
+        while y < 1.05 and (left == 0 or y-y0 < l):
+            a = a*.90+g.normal(0, .055)
+            x, y = x+math.sin(a)*.018, y+math.cos(a)*.018
+            P.append((x, y))
+        line(P, w, c)
+        if y < 1. and left:
+            s_ = g.uniform(.16, .30)
+            grow(x, y, a+s_, w*.80, c*.90, left-1), grow(x, y, a-s_*g.uniform(.5, 1.1), w*.80, c*.90, left-1)
+    for i in range(stems):
+        grow((i+g.uniform(.2, .8))/stems, -.02, g.normal(0, .10), 4.4, 1., 2)
+    for i in range(stems*10):          # the finest, that run from one to the next
+        x, y, a = g.random(), g.random(), g.choice([-1, 1])*g.uniform(.7, 1.3)
+        P = [(x, y)]
+        for _ in range(int(g.integers(4, 11))):
+            a += g.normal(0, .25)
+            x, y = x+math.sin(a)*.012, y+abs(math.cos(a))*.012
+            P.append((x, y))
+        line(P, 1.6, .5)
+    V = np.asarray(im.resize((N, N), Image.BOX), "f4")
+    V = np.clip(.8*blur(V, .8)+.5*blur(V, 3.), 0, 1)
+    s = (N, N)
+    fib, mid = noise(seed+1, 8, 240, .8, stretch=6., shape=s), noise(seed+2, 1, 7, 1.4, shape=s)
+    v = np.mgrid[0:N, 0:N][0].astype("f4")/N
+    C = mix(lin(*skin[0]), lin(*skin[1]), np.clip(.35+.5*v+.16*mid, 0, 1))*(1+.10*fib)[..., None]
+    C = mix(C, lin(*vein), np.clip(V*.85, 0, 1))
+    return np.clip(C, 0, 1).astype("f4"), (.0055*V+.0005*fib+.0012*mid).astype("f4"), np.full(s, .34, "f4"), metres
+
+
 def cap(N=1024, metres=3., seed=111):
     """The cap's skin, dark and wet, cracked into plates with the pale flesh under them."""
     s = (N, N)
@@ -451,12 +493,12 @@ def cap(N=1024, metres=3., seed=111):
     return C, h, shine, metres
 
 
-def glow(N=512, seed=121):
+def glow(N=512, seed=121, light=1.):
     """Flesh with its own light, blue-green at its heart: caps in beds, the fringe of a gill, a lit shelf."""
     s = (N, N)
     ray = noise(seed, 5, 160, .9, stretch=.10, shape=s)
     spot, soft = np.clip(noise(seed+1, 10, 90, 1., shape=s)-1.1, 0, 1), noise(seed+2, 1, 8, 1.5, shape=s)
     k = np.clip(.50+.22*soft+.24*ray, .03, 1)
     C = mix(lin(26, 64, 66), lin(112, 172, 156), k)
-    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(.03+.20*k+.5*spot)[..., None]
+    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(light*(.03+.20*k+.5*spot))[..., None]
     return np.clip(C, 0, 1).astype("f4"), (.0012*ray+.002*spot).astype("f4"), np.full(s, .35, "f4"), 1., None, np.clip(G, 0, 1).astype("f4")
