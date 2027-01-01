@@ -166,3 +166,4 @@
 - Handover reader accepted four progress pictures and flagged the camp capstones and quarry lip. Keep the measured furniture and fire stand-ins separate from those masonry findings. Latest walk exposed a possible quay flight overhang.
 - The hull at the head of the river flight ran 30 cm behind the last tread. Added a stone landing to span the 40 cm to the quay paving.
 - Fifth street ownlook 97, closeup 94, 96, 95. Kept the middle 95 with 95.2 across the counted squares. Updated scenes.json from the current eyes and aims.
+- The heaviest view was 417139 against 404000. A blade under 16 mm across does not need the bevels of a squared timber. Use two planes per bend on its old centreline. No change to collision or the number of tufts.

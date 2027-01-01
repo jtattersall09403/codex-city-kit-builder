@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — All twelve original readings pass. Export the fifth street revision. Next check the private ruin design and extend requirements.py. The camp capstones and quarry lip need handover repairs.
+**In hand** — Street passed at 95 but first export refused for cost. Rebuild with lighter weeds in outside.py, push export and read private design found on first refresh.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -496,7 +496,7 @@ def weeds(w=3., d=1.6, n=16, seed=1, broad=False):
         for j in range(k):
             t = math.tau*j/k+g.normal(0, .3); l = g.uniform(.05, .10) if flat else g.uniform(.06, .17); o = np.array((math.cos(t), math.sin(t), 0)); c = np.array((x, y, 0))+o*.008
             if broad:
-                t_ = np.linspace(0.,1.,6)
+                t_ = np.linspace(0.,1.,4)
                 l *= g.uniform(.48,1.16)
                 side = np.array((-o[1],o[0],0.))
                 mid = c+o*l*t_[:,None]+side*g.uniform(-.026,.026)*t_[:,None]**2
@@ -507,7 +507,14 @@ def weeds(w=3., d=1.6, n=16, seed=1, broad=False):
                                 F.v('thatch',g.uniform(.1,.76)+l*.48*t_)),axis=-1)
                 m.grid(F.mat,face,uv,tone*(g.uniform(.78,1.8),1.5,1.38),back=True)
                 continue
-            pts = [c, c+o*l*.55+(0, 0, l*.35), c+o*l+(0, 0, l*.12)] if flat else [c, c+o*l*.22+(0, 0, l*.62), c+o*l*(.45+.3*g.random())+(0, 0, l*g.uniform(.75, 1.))]; craft.bent(m, pts, .016 if flat else .008, .003, F, 'thatch', col=tone*g.uniform(.8, 1.2))
+            pts = [c, c+o*l*.55+(0, 0, l*.35), c+o*l+(0, 0, l*.12)] if flat else [c, c+o*l*.22+(0, 0, l*.62), c+o*l*(.45+.3*g.random())+(0, 0, l*g.uniform(.75, 1.))]
+            # At most 16 mm wide. A two-sided blade shares the original
+            # centreline without the eight bevels of a timber section.
+            half = np.array((-o[1],o[0],0.))*(.008 if flat else .004)
+            offset = np.array([.65,1.,.14])[:,None]*half
+            blade = np.stack((pts-offset,pts+offset),axis=1)
+            uv = np.stack(np.meshgrid([.30,.305],F.v('thatch',np.array([.4,.44,.48]))),axis=-1)
+            m.grid(F.mat,blade,uv,tone*g.uniform(.8,1.2),back=True)
     return m
 
 
