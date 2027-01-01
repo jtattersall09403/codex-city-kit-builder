@@ -7,17 +7,17 @@
   "skull-yard-bone-post-4.jpg"
  ],
  "renders_sha": [
-  "aade501578803293472068bc67a02a8c6538b9ad801b732e0af38b8f222510f9",
-  "abebe6a1a573f8018072b3d4484a8ed77941ac2e20a5aaef90ec35d62130ebb8",
-  "5d36b6ab74559f0c88af0fad5e6a3ebe816cf476bef280f52052b46bc57f91a5",
-  "643d1855d3d425e394aa0f2e46e5870ab6bdfb49f681c8b08dbe9f22a173bfa9",
-  "b49da7583c0017eb13c7d7e4c2543edc7a7dbbe3a01d38ee6f888d6be5c311be"
+  "0405d248077c76e2d1e70c69cfed8240d34b7819e5d7a0ba21b76116764b19f1",
+  "8f4da9aa3380f7b141f5a9a0f9b8fabe7260ee0c8dfb2e8b9e0c4687620a137e",
+  "dfa71896fa904365bab8667ecc8c377ea247b5bf8b63036a2831ec49a1672856",
+  "d022a7bfcdbb1d1600def8f3f1d4acb6870ef2bceada0877598426cfd1f50730",
+  "d44844a9f2b49656be853498fb8c4341ddd5c7896ed137042fae219825016fb2"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 96,
-   "says": "Deep rim relief, varied pits, laced skins and tracked, puddled ground hold up. The spine ends and tooth surfaces have less internal detail."
+   "score": 97,
+   "says": "Deep sockets, frayed-looking lace gaps and pitted, stained bone stand up beside the study. Slightly cleaner jaw and narrower cracks."
   },
   {
    "render": 2,
@@ -26,8 +26,8 @@
   },
   {
    "render": 3,
-   "score": 96,
-   "says": "Coiled feet, stair bracing, carved jaws and a working hearth fill both levels. Ground is plainer."
+   "score": 95,
+   "says": "Rope coils, banded posts, slats, winding stair and cooking area give depth. The yard fence has more regular narrow shafts."
   },
   {
    "render": 4,
@@ -36,68 +36,68 @@
   },
   {
    "render": 5,
-   "score": 94,
-   "says": "The fish, hide screens, hearth and charms carry the full depth of the hall. The bottles break the foreground and the dirt margins have little wear."
+   "score": 96,
+   "says": "Detailed bindings, staggered bone charms, pegged skins and busy work areas. Less surface wear on the screens and decking."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Bound ribs over open sky",
+   "shows": "Lashed arches and short spines against leaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Spiked backbone ending above the arches",
+   "shows": "Knobbled spine above bound ribs",
    "wrong": [],
-   "small": [
-    "The cut spine end has little internal structure."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Cracked skull crown in foliage",
+   "shows": "Cracked crown under foliage",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Canopy and branches",
+   "shows": "Canopy and tree forks",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Lamp slung on post between rib and hide",
+   "shows": "Lamps and hides between ribs, fire beyond",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Ropes, mask, jar and rolled socket lip",
+   "shows": "Painted disk, hanging bones and jutting cheek horn",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Laces visible in cheek opening over pitted muzzle",
+   "shows": "Laced hide behind pitted eye rim",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Recessed nostril with thin bone bridge",
+   "shows": "Snout opening with an inner bar and weathered bone",
    "wrong": [],
-   "small": []
+   "small": [
+    "A few straight facets on the near rim of the nasal hole."
+   ]
   },
   {
    "render": 1,
@@ -109,7 +109,7 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "Rutted mud by skull foot",
+   "shows": "Mud and grass under jaw brace beside boards",
    "wrong": [],
    "small": []
   },
@@ -277,7 +277,7 @@
   {
    "render": 3,
    "square": "C2",
-   "shows": "Fire, stools and timber",
+   "shows": "Fire and seating beyond rope-bound supports",
    "wrong": [],
    "small": []
   },
@@ -414,21 +414,23 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "Two contrasting hides on cords",
+   "shows": "Scale hide and pegged red hide below pendants",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "Barrels, jar, table and arched entry",
+   "shows": "Cord and charm above table and pots near arched doorway",
    "wrong": [],
-   "small": []
+   "small": [
+    "A few pixels of sky show between the short hanging string and its dark tapered charm at upper middle."
+   ]
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Drying fish beside fire spit",
+   "shows": "Tied drying rack, bedding, storage by skull entrance",
    "wrong": [],
    "small": []
   },
@@ -442,33 +444,31 @@
   {
    "render": 5,
    "square": "C1",
-   "shows": "Casks on dirt by screen",
+   "shows": "Barrel foot and hanging screens",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Stump beside boards and hearth",
+   "shows": "Fire tray beside stools and barrels",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Fish rack, stump and two corked necks in walkway",
-   "wrong": [
-    "Two corked bottles emerge through the walking boards only from the shoulders up. A round wooden edge also peeks through the side of the path. Move the support and contents clear of the boards or raise them together."
-   ],
+   "shows": "Bottles and plate now resting fully on planks before fire, fish and stool beside them",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Sack beside split wood and rib foot",
+   "shows": "Sack and woodpile alongside rib foot",
    "wrong": [],
    "small": []
   }
  ],
- "enough": "The skull view shows the muzzle, sockets, spine and wet approach. The four other cameras cover the yard from the water, between the stilt houses, through the horn gate and down the rib hall to the skull, including the work areas and walkway."
+ "enough": "Main approach plus four other yard cameras cover skull profile, waterside huts, stilt bases, gate and the inside of the rib shelter."
 }

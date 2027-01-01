@@ -1,6 +1,6 @@
 # Stilt-reed in progress
 
-11 of 17 passed. RoseHouse passed at 97 / 96.8. Export queued after place.py finishes.
+12 of 17 passed. bone-post passed at 97 / 97.0. Export queued after place.py finishes.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
 All nine read. First repair round in dress.py, rooms.py, yards.py, harbour.py and extra.py built. Drawing skull, SkullRoom and RoseHouse with wide.py. The access probes in the new stair, roof and arcade geometry are clear. Rebuilding the affected yards and final models with place.py now. Next recheck layout and draw the harbour and its rooms. Read the seven again, starting with the harbour. See studies/own for each fault.
 
@@ -34,7 +34,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Roof house | RoofHouse | 92 / 90.9 | thatch, brick stove, logs, model boat, chart |
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
 | Hull house | HullHouse | 90 / 89.1 | hung food, net bags, bricks, pipe, paint, curtains, garments, runners |
-| Bone post | skull | 90 / 87.9 | the long bones are back on the old bone strip |
+| Bone post | skull | **97 / 97.0, passed** | none |
 | Skull room | SkullRoom | 88 / 88.2 | bone wall, hides and seams put back to the version that was read at 94 / 92.3 |
 
 Every square's own words are in `studies/close/<name>.json`, the pairs in the `.jpg` beside it.
