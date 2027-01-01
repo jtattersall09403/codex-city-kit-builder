@@ -1,231 +1,263 @@
+diff --git a/cities/show-stilt-reed/dress.py b/cities/show-stilt-reed/dress.py
+index 660e8b79..b6cd52bf 100644
+--- a/cities/show-stilt-reed/dress.py
++++ b/cities/show-stilt-reed/dress.py
+@@ -16,6 +16,13 @@ P2 = math.pi/2
+ N, S, W, E = 0., math.pi, P2, -P2          # the turn of a thing whose back is to that wall
+ 
+ 
++def rushes(w, l, seed):
++    """A mat of river rushes tied with cord (cover.rushes)."""
++    from lite import cover
++    from stock import OSIER, REED, Mesh
++    m = Mesh(); cover.rushes(m, (0, 0, 0), 0., w, l, OSIER, REED, col=(1., .88, .66), cord_col=(1., .92, .74), seed=seed); return m
++
++
+ class D:
+     """r's room, and a hand to put fixed things in it: d('key', make, at, yaw, what)."""
+     def __init__(self, r, h=None):
+@@ -91,14 +98,31 @@ def WeirHouse(r):
+     d("NetFrame", lambda: hang.frame_net(1.4, 1.35, 3), (-2.02, 3.80, 0), math.pi/4, "a net that is being mended")
+     d.shelf("ShelfN", 1.5, 3, RIVER, (.0, 4.70, 1.45), N, "her pots", ['ewer', 'King of the Murkmire.esp:9849CB', 'bottle#3', 'beaker#2', 'beaker#3'], 'household')
+     d.shelf("ShelfNE", 1.25, 8, RIVER, (2.02, 3.82, 1.50), -math.pi/4, "bowls", ['beaker', 'beaker#2', 'bottle', 'ewer'], 'household')
++    from lite import drape
++    from stock import YARN
++    def thrown(size, col, turn, seed):
++        m = Mesh()
++        drape.throw(m, drape.lying((0, 0, .055), 0., .86, (-1,)), YARN, size, col, turn, seed=seed)
++        return m
+     d("BlankN", lambda: hang.blanket(1.95, .86, "sail", .60, .20, (1.1, .86, .50), 1), (0, 4.22, .50), 0, "her blanket")
+-    d("BlankW", lambda: hang.blanket(1.95, .86, "indigo", .62, .20, 1.15, 2), (2.38, 1.75, .50), E, "his and his wife's blanket")
+-    d("MatDoor", lambda: gear.matfloor(1.7, 1.25, 1, RIVER), (-.55, -3.55, 0), .06, "a mat by the door")
++    d("BlankW", lambda: thrown((1.30, 1.35), (.20, .36, .36), .35, 6), (2.38, 1.75, .50), E, "his and his wife's blanket")
++    d("MatDoor", lambda: rushes(1.7, 1.25, 1), (-.55, -3.55, 0), .06, "a mat by the door")
+     # round the water hole: what wet feet bring up, caked and trodden, and plain reed mats laid in it to stand on
+-    d("MatMud", lambda: riverside.mudpatch(1.25, 2.55, 3, .030, (-.5, .1)), (-1.18, .60, 0), .05, "mud trodden up from the pool")
+-    d("MatMudS", lambda: riverside.mudpatch(1.5, .80, 6, .024, (.1, .5)), (-2.0, -.93, 0), .1, "mud at the ladder's head")
+-    d("MatHole", lambda: gear.matfloor(1.55, .80, 21, RIVER, row="cane"), (-1.12, 1.12, .024), P2+.06, "a reed mat at the water hole")
+-    d("MatHoleS", lambda: gear.matfloor(1.25, .72, 22, RIVER, row="cane"), (-1.02, -.52, .022), P2-.16, "another, half in the mud")
++    def trod(rows, off):
++        from lite import cover
++        from stock import MIRE
++        m = Mesh()
++        for x, y, w, d_, a, sd in rows:
++            cover.mire(m, (x, y, .0015*sd), w*1.35, d_*1.35, MIRE, a, sd, high=.008, n=18, clods=.010, clear=[(-2.75-off[0]-.05, -.5-off[1]-.05, -1.7-off[0]+.05, 1.75-off[1]+.05)])
++        return m
++    d("MatMud", lambda: trod(((-.05, .55, 1.5, 1.5, .4, 1), (.05, -.65, 1.5, 1.35, 2.2, 4)), (-1.18, .60)), (-1.18, .60, 0), .05, "mud trodden up from the pool")
++    d("MatMudS", lambda: trod(((0, 0, 1.9, 1.15, .1, 2), (.75, .10, 1.3, 1.0, 2.9, 5)), (-2.0, -.93)), (-2.0, -.93, 0), .1, "mud at the ladder's head")
++    d("MatHole", lambda: rushes(1.55, .86, 21), (-1.12, 1.12, .034), P2+.06, "a reed mat at the water hole")
++    d("MatHoleS", lambda: rushes(1.35, .86, 22), (-1.02, -.52, .034), P2-.16, "another, half in the mud")
++    from lite import drape
++    from stock import YARN
++
++    d("ThrowN", lambda: thrown((1.05, 1.15), (.40, .19, .07), .75, 3), (.42, 4.22, .50), 0, "a shawl dropped on her bed")
+     d("MatHearth", lambda: gear.matfloor(1.35, .85, 2, RIVER), (-.12, .42, 0), -.04, "a mat by the fire")
+     d("MatBed", lambda: gear.matfloor(1.6, .85, 5, RIVER), (.1, 3.28, 0), .03, "a mat by her bed")
+     d("LampChain", lambda: base.many([lambda m: craft.chain(m, [V(0, 0, 0), V(0, 0, under(weir.WEIR, .9, -1.1)-2.60)], hang.IRON, "bar", .07, .010, col=.7)]), (.9, -1.1, 2.725), 0, "the lantern's chain")
+@@ -123,7 +147,7 @@ def WeirHouse(r):
+ 
+ def PostHouse(r):
+     d = D(r, weir.POST)
+-    d("MatFloor", lambda: gear.matfloor(1.15, .80, 9, RIVER), (-.66, -.14, 0), P2+.06, "a mat for cold feet")
++    d("MatFloor", lambda: rushes(1.15, .80, 9), (-.66, -.14, 0), P2+.06, "a mat for cold feet")
+     d("BlankHam", lambda: hang.blanket(1.25, .52, "indigo", .72, .13, 1.1, 12, far=.10), (.12, 1.45, .555), 0, "a blanket left in the net bed")
+     d.over("Bag", lambda: hang.netbag(.15, .42, .7, 3), 1.05, 1.1, 2.15, 0, .1, "a bag of floats")
+     d("TrapsB", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.56, .52)[k], (.17, .20)[k], k+4), ((0, .02)[k], (0, -.42)[k], 0)) for k in range(2)]), (1.48, 1.30, 0), 0, "two eel creels")
+diff --git a/cities/show-stilt-reed/extra.py b/cities/show-stilt-reed/extra.py
+index b3c7c8bd..a3e22485 100644
+--- a/cities/show-stilt-reed/extra.py
++++ b/cities/show-stilt-reed/extra.py
+@@ -29,9 +29,9 @@ def weir(s, g):
+         s.put(f"Y_GrowthP{i % 3}", lambda i=i: riverside.growth(.125, i+5, .30, 40), (x, y, 0), i*.9, f"weed and shell on a leg {i}")
+     ties = lambda r, n, rope, z: base.many([lambda m: craft.bind(m, (0, 0, z), Z, r, n, REED, rope, sides=9)])
+     for i, (x, y) in enumerate([(sx, sy) for sy in (-10.6, -13.15) for sx in (-8.25, -6.15)]):          # rope made fast round the piles, turn on turn
+-        s.put(f"Y_PileTie{i % 2}", lambda i=i: ties(.151, (10, 13)[i % 2], .021, 1.46), (x, y, 0), i*1.3, f"rope round a pile of the landing {i}")
++        s.put(f"Y_PileTie{i % 2}", lambda i=i: ties(.151, (5, 6)[i % 2], .0125, 1.40), (x, y, 0), i*1.3, f"rope round a pile of the landing {i}")
+     for i, (x, y) in enumerate(((-10.3, -6.3), (-7, -6.3), (-3.7, -6.3), (1.6, -5.2), (3.6, -5.2), (8.6, -4.9), (13.4, -4.9), (9.9, -3.0), (14.1, -3.0))):
+-        s.put(f"Y_LegTie{i % 2}", lambda i=i: ties(.141, (8, 11)[i % 2], .020, 1.40), (x, y, 0), i*1.3, f"rope round a leg {i}")
++        s.put(f"Y_LegTie{i % 2}", lambda i=i: ties(.141, (4, 5)[i % 2], .0115, 1.36), (x, y, 0), i*1.3, f"rope round a leg {i}")
+     # traps the river sees: lying on the deck's edge, and hung over its side to drain
+     for i, (x, z, a) in enumerate(((-6.35, 2.36, .2), (-5.75, 2.30, -.3), (-5.12, 2.38, .1))):
+         def hung(i=i):
 diff --git a/cities/show-stilt-reed/materials.json b/cities/show-stilt-reed/materials.json
-index 4783a217..9e53772d 100644
+index ba38a4e9..15304d9a 100644
 --- a/cities/show-stilt-reed/materials.json
 +++ b/cities/show-stilt-reed/materials.json
-@@ -42,7 +42,8 @@
-   "new": "weathered bone with its sutures, cracks, pits and gum stain where the great skull has them, and creased raw hide",
-   "tried": "beast.beast's bone row over beasts.skin: a row 0.4 m high repeats over an 8 m head, holds no crack or socket where the form has one, and read as soft clay",
-   "since": "2026-12-30",
--  "then": "beast.old_bone"
-+  "then": "beast.old_bone",
-+  "only_here": "the trial of the surfaces lane: the great skull is its own"
-  },
-  "SrLit": {
-   "by": "hide.panels"
-@@ -58,5 +59,17 @@
-  },
+@@ -59,6 +59,12 @@
   "SrHung": {
    "by": "hung.hung"
+  },
++ "SrTwine": {
++  "by": "net.fine"
 + },
-+ "SrWeave": {
-+  "by": "weave.weave"
++ "SrOsier": {
++  "by": "root.osiers"
 + },
-+ "SrEmber": {
-+  "by": "embers.embers"
+  "SrYarn": {
+   "by": "weave.weave"
+  },
+@@ -69,5 +75,8 @@
+   "kits/argonian-stilt-reed/burnt.py": {
+    "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
+   }
 + },
-+ "SrRoot": {
-+  "by": "root.strand"
-+ },
-+ "plain": {
-+  "kits/argonian-stilt-reed/fittings.py": "a tally board of flat slats, sawn for the harbour"
++ "SrMire": {
++  "by": "mire.mire"
   }
--}
-+}
+ }
 \ No newline at end of file
-diff --git a/cities/show-stilt-reed/paint.py b/cities/show-stilt-reed/paint.py
-index e7dd5bea..4ce70d89 100644
---- a/cities/show-stilt-reed/paint.py
-+++ b/cities/show-stilt-reed/paint.py
-@@ -9,7 +9,7 @@ from stock import PAINT  # noqa: E402
- import leviathan  # noqa: E402,F401  (adds SrSkull and SrLit)
- from sheets import field  # noqa: E402
- 
--LIT = "SrGlass", "SrDay", "SrLit"          # sheets that give light
-+LIT = "SrEmber", "SrGlass", "SrDay", "SrLit"          # sheets that give light
- OUT = HERE/"draft"/"maps"
- 
- 
+diff --git a/cities/show-stilt-reed/rooms.py b/cities/show-stilt-reed/rooms.py
+index 9673fd6b..b1b770d7 100644
+--- a/cities/show-stilt-reed/rooms.py
++++ b/cities/show-stilt-reed/rooms.py
+@@ -48,7 +48,14 @@ def WeirHouse():
+     r = Room("WeirHouse", "weir/house", "The weir-keepers' house", "the weir-keepers", ambient=.60, about="One long round-backed room over its own pool. A grandmother, her son and his wife rear gars here; the hatch goes down to the fish.", water=-2.2,
+              people=[dict(who="the grandmother", at="table", side="front", does="mends a bridle"), dict(who="the gar-keeper", at="pool-ledge", side="front", does="feeds the gars")],
+              gives=[dict(kind="trade", what="gar-toothed clubs and smoked fish from the shelf by the door"), dict(kind="treasure", what="the family chest at the head of the grandmother's bed, locked"), dict(kind="way", what="the hatch: a swimmer can come and go by the pool")])
+-    r.shell("InWeir", lambda: inside(h))
++    def part(own):          # the withies and the thatch are models of their own: the room stays inside its cost
++        m = inside(h)
++        if own: m.parts = {own: m.parts.get(own, [])}; m.boxes = []; m.hulls = []
++        else: m.parts = {k: v for k, v in m.parts.items() if k not in ("SrOsier", "SrWattle")}
++        return m
++    r.shell("InWeir", lambda: part(None))
++    r.shell("InWeirWeave", lambda: part("SrOsier"))
++    r.shell("InWeirThatch", lambda: part("SrWattle"))
+     r.shell("InPool", lambda: water.pool(h.plan, 1.1, 1.7, RIVER, gap=2, high=2.2, seed=3), (0, 0, -2.2))
+     r.shell("StairPool", lambda: frame.stair(1.9, 1.95, .92, RIVER, "n", seed=6), (-2.22, 1.72, -1.9), -math.pi/2)
+     leaves(r, h, 0, "weir/house", "LeafRiver", lambda: leaf(RIVER))
+@@ -94,7 +101,14 @@ def PostHouse():
+     h = weir.POST
+     r = Room("PostHouse", "weir/post", "The house on one post", "the gar-hunters", water=-.42, about="One small room over the heart of the maze. Two brothers sleep here in turn and watch the lane: when a fish has gone in, one of them drops the gate.",
+              people=[dict(who="the elder brother", at="stool", side="front", does="watches the lane through the floor")], gives=[dict(kind="treasure", what="the brothers' box, with coin and rings that the river gave up"), dict(kind="bed", what="a net bed, free by day")])
+-    r.shell("InPost", lambda: inside(h))
++    def part(own):          # the withies and the thatch are models of their own: the room stays inside its cost
++        m = inside(h)
++        if own: m.parts = {own: m.parts.get(own, [])}; m.boxes = []; m.hulls = []
++        else: m.parts = {k: v for k, v in m.parts.items() if k not in ("SrOsier", "SrWattle")}
++        return m
++    r.shell("InPost", lambda: part(None))
++    r.shell("InPostWeave", lambda: part("SrOsier"))
++    r.shell("InPostThatch", lambda: part("SrWattle"))
+     leaves(r, h, 0, "weir/post", "LeafRiver", lambda: leaf(RIVER))
+     r.zone("A", (-1.75, -2.05, 0), (1.75, 2.05, 2.7))
+     r.windows(h)
 diff --git a/kits/argonian-stilt-reed/bone.py b/kits/argonian-stilt-reed/bone.py
-index 977584c9..3349ddd8 100644
+index 3553d286..56489c51 100644
 --- a/kits/argonian-stilt-reed/bone.py
 +++ b/kits/argonian-stilt-reed/bone.py
-@@ -866,6 +866,8 @@ def jawhung(m, p, L=.30, seed=0):
- def trophies(w=2.4, high=2.5, seed=0, who=NAGA, skulls=2, rich=None):
-     """A bar on two forked posts with what has been beaten hung from it by cords: skulls, jaws, a shell, long bones and strings of teeth. rich: how close it is looked at, 1 or 0;
-     None: by its height, since the low one stands in a room. Captured arms are held things: they hang from its free cords."""
-+    from dataclasses import replace
-+    REED_ = replace(REED, coat=False)          # a wall of many small ties: the plain ones
+@@ -1080,7 +1080,7 @@ def rootfall(at, n=9, w=.5, long=.75, seed=0, roof=None):
+             p = V(c[0]+big*.45*math.cos(b0), c[1]+big*.45*math.sin(b0), 0)
+             p[2] = top(p[0], p[1])+.05
+             g = np.random.default_rng([seed, k])
+-            N = 14
++            N = 13
+             d = PchipInterpolator(np.linspace(0, 1, 5), np.cumsum(g.normal(0, .055, (5, 2)), 0)*np.array([.3, .7, 1., 1.25, 1.5])[:, None])(np.linspace(0, 1, N))          # it wanders, it does not kink
+             P = [p+V(*(d[j]-d[0]), 0)-Z*(L*(j/(N-1))**.92) for j in range(N)]
+             tone = np.array([.95, .78, .62])*R.uniform(.40, .72)
+@@ -1089,7 +1089,7 @@ def rootfall(at, n=9, w=.5, long=.75, seed=0, roof=None):
+                 f, e = R.uniform(0, 6.3), L*R.uniform(.22, .46)
+                 q0 = P[j]
+                 Q = [q0, q0+V(.22*math.cos(f), .22*math.sin(f), -.30)*e, q0+V(.34*math.cos(f+.3), .34*math.sin(f+.3), -.66)*e, q0+V(.36*math.cos(f+.5), .36*math.sin(f+.5), -1.05)*e]
+-                Q = list(PchipInterpolator([0, .33, .66, 1], np.array(Q))(np.linspace(0, 1, 8)))
++                Q = list(PchipInterpolator([0, .33, .66, 1], np.array(Q))(np.linspace(0, 1, 7)))
+                 grown.root(m, Q, r0*(1-j/N)*.62, .0015, WOOD, "beam0", None, tone*.9, seed=seed*40+k+j*7, sides=4)
+             k += 1
+         grown.hang(m, [V(c[0]+big*.6*math.cos(b), c[1]+big*.6*math.sin(b), top(c[0], c[1])) for b in (.5, 3.6)], WOOD, long*.42, .0032, seed*11+spot, "beam0", (.60, .48, .38), each=2)
+diff --git a/kits/argonian-stilt-reed/frame.py b/kits/argonian-stilt-reed/frame.py
+index 8752eb18..9b06067a 100644
+--- a/kits/argonian-stilt-reed/frame.py
++++ b/kits/argonian-stilt-reed/frame.py
+@@ -259,7 +259,7 @@ def mooring(high=1.3, foot=-3., who=RIVER, seed=0):
+     """A mooring post with its rope and, for a people that has one, its mark at the head. z = 0 is the deck it stands by."""
      m = Mesh()
-     R = chance(("trophy", seed))
-     rich = high < 2.2 if rich is None else rich
-@@ -875,7 +877,7 @@ def trophies(w=2.4, high=2.5, seed=0, who=NAGA, skulls=2, rich=None):
-         for k in (-1, 1):
-             works.pole(m, (s*w/2, 0, high-.12), (s*w/2, k*.16, high+.18), .034, who.wood, seed=k, sides=7)
-         for z in (high-.10, high-.32) if rich else (high-.10,):
--            craft.bind(m, (s*w/2, 0, z), Z, .055, 5, REED, .014, sides=9, col=.75)
-+            craft.bind(m, (s*w/2, 0, z), Z, .055, 5, REED_, .014, sides=9, col=.75)
-     works.pole(m, (-w/2-.25, 0, high+.05), (w/2+.25, 0, high+.05), .045, who.wood, seed=seed, sides=9)
-     n = round(w/(.180 if rich else .25))
-     low = (.10, .46, .16, .62, .06, .38, .24)          # looked at close, they hang at every height
-@@ -887,8 +889,8 @@ def trophies(w=2.4, high=2.5, seed=0, who=NAGA, skulls=2, rich=None):
-         L = {"shell": .16, "lizard": .10, "cat": .22, "bird": .34, "long": .10}.get(kind, R.uniform(.08, .30))+(low[i % 7]*.9 if rich else 0)
-         a = V(x, 0, high)
-         q = a-Z*L
--        craft.bind(m, a+Z*.05, V(1, 0, 0), .047, 2, REED, .008, sides=6, col=.7)
--        craft.rope(m, [a, (a+q)/2+V(.006, .004, 0), q], .006, REED, sides=4, tail=False, col=.8)
-+        craft.bind(m, a+Z*.05, V(1, 0, 0), .047, 2, REED_, .008, sides=6, col=.7)
-+        craft.rope(m, [a, (a+q)/2+V(.006, .004, 0), q], .006, REED_, sides=4, tail=False, col=.8)
-         if kind in ("lizard", "cat", "bird"):
-             s2 = dict(lizard=.27, cat=.20, bird=.16)[kind]
-             beastskull(m, q+V(0, .02, -.0), V(.12*math.sin(i*2.), -.42, -1), V(0, -1, .3), s2*R.uniform(.9, 1.15), kind, i, R.uniform(.84, 1.), teeth=bool(rich), fine=fine)
-@@ -898,13 +900,13 @@ def trophies(w=2.4, high=2.5, seed=0, who=NAGA, skulls=2, rich=None):
-             shellhung(m, q, .15, i)
-         elif kind == "teeth":
-             toothcord(m, q+V(-.055, 0, 0), q+V(.055, 0, 0), .24, 7 if rich else 6, .055, seed=i)
--            craft.rope(m, [q+V(-.055, 0, 0), q, q+V(.055, 0, 0)], .006, REED, sides=4, tail=False)
-+            craft.rope(m, [q+V(-.055, 0, 0), q, q+V(.055, 0, 0)], .006, REED_, sides=4, tail=False)
-         else:
-             for j in range(3 if kind == "bones" else 1):
-                 b = R.uniform(.24, .36) if kind == "bones" else R.uniform(.45, .60)
-                 e = V((j-1)*.022 if kind == "bones" else 0, .012*(j % 2), 0)
-                 beasts.bone(m, [q+e, q+e*1.6-Z*b*.5+V(.01, 0, 0), q+e*1.9-Z*b+V(R.uniform(-.05, .05), 0, 0)], [.018, .013, .019] if kind == "bones" else [.027, .018, .029], old, "tenth", 7 if rich else 5, knob=(1.55, 1.7), step=.12 if rich else .3, seed=i+j, col=R.uniform(.80, 1.)*np.array([1., .92, .78]))
--            craft.bind(m, q-Z*.05, Z, .036 if kind == "bones" else .02, 3, REED, .007, sides=8, col=.7)
-+            craft.bind(m, q-Z*.05, Z, .036 if kind == "bones" else .02, 3, REED_, .007, sides=8, col=.7)
-     for k in range(skulls):          # greater ones on the posts' heads
-         s = -1 if k == 0 else 1
-         beastskull(m, V(s*w/2, .15, high+.27), V(0, -1, -.12), Z, .36, ("cat", "lizard")[k % 2], k+seed, .95, teeth=True, fine=fine)
-@@ -1027,66 +1029,38 @@ def claydome(x, y, r=2.7):
+     b = pile(m, 0, 0, high, foot, .15, who, foot+2., seed=seed)
+-    craft.bind(m, (0, 0, high-.35), Z, .15, 5, REED, .022)
++    craft.bind(m, (0, 0, high-.42), Z, .15, 5, REED, .013)
+     head(m, b, .15, who, seed)
+     return m
  
- 
- def rootmat(m, c, roof, r=.24, n=26, seed=0, hole=.05, col=(.50, .38, .28)):
--    """Where something comes through a baked roof: a burnt ring, and rootlets that run out from it over the clay, holding to it. roof(x, y): its height, the room's axes. About 14 triangles a rootlet."""
--    R = chance(("rootmat", seed))
--    down = lambda x, y, k: V(x, y, roof(x, y)-k)
--    for i in range(n):
--        a, L = i*2.399+R.uniform(-.3, .3), r*R.uniform(.35, 1.)*(1.35 if i % 7 == 0 else 1)
--        turn, w = R.uniform(-1.3, 1.3), R.uniform(.0014, .0040)
--        p, P = np.array([c[0]+hole*.6*math.cos(a), c[1]+hole*.6*math.sin(a)]), []
--        for k in range(5):
--            P.append(down(*p, w*.35))
--            b = a+turn*k/4+R.uniform(-.45, .45)
--            p = p+np.array([math.cos(b), math.sin(b)])*L/4
--        beasts.bone(m, P, [w, w*.9, w*.7, w*.45, .0008], WOOD, "beam0", 4, step=L, seed=i, col=np.array(col)*R.uniform(.6, 1.5))
-+    """Where a post goes into the roof the trees have found it: roots come out round its head, run over the clay, fork and hang."""
-+    from lite import grown
-+    from stock import BARK
-+    R = np.random.default_rng(seed+5)
-+    F, t = (lambda x, y: (np.array([x, y, roof(x, y)]), -unit(np.array([roof(x-.05, y)-roof(x+.05, y), roof(x, y-.05)-roof(x, y+.05), .1])))), np.array(col)*2.1
-+    for i in range(max(3, n//8)):
-+        a = i*2*math.pi/max(3, n//8)+R.uniform(-.3, .3)
-+        e = np.array([math.cos(a), math.sin(a)])
-+        grown.grip(m, F, np.asarray(c[:2])+e*hole, BARK, r*R.uniform(.09, .17), r*R.uniform(2.6, 5.), e, e*.3, seed*31+i, forks=2, depth=1, wander=.42, col=t)
-+    grown.hang(m, [(x, y, roof(x, y)) for x, y in (np.asarray(c[:2])+R.normal(0, r*.8, 2) for _ in range(n//4))], BARK, r*2.2, .006, seed, col=t, each=1)
- 
- 
- def rootfall(at, n=9, w=.5, long=.75, seed=0, roof=None):
--    """Roots that have broken through a baked roof: at each breach a mat of rootlets holds to the clay, and out of it hang crooked roots, thin, kinked where they met a stone, with hair. roof: its height by
--    distance from the middle, else claydome. at: where in the room (x, y); the mesh hangs from that point of the roof, its axes the room's."""
--    m = Mesh()
--    R = chance(("rootfall", seed))
-+    """Roots that have come through the clay and hang: a few thick ones that fork, and the hair round them."""
-+    from lite import grown
-+    from stock import BARK
-     top = (lambda x, y: float(roof(math.hypot(x, y)))) if roof else claydome
--    k, spot = 0, 0
--    while k < n:
--        a, q = R.uniform(0, 6.3), w*R.random()**.6
--        c = V(at[0]+q*math.cos(a), at[1]+q*math.sin(a), 0)
--        c[2] = top(c[0], c[1])
--        big = R.uniform(.035, .06)
--        rootmat(m, c, top, R.uniform(.17, .32), 30, seed*17+spot, big)
--        spot += 1
--        for _ in range(min(n-k, R.choice((1, 2, 3)))):
--            b0, L, r0 = R.uniform(0, 6.3), long*R.uniform(.45, 1.15), R.uniform(.0065, .0125)
--            p = V(c[0]+big*.5*math.cos(b0), c[1]+big*.5*math.sin(b0), 0)
--            p[2] = top(p[0], p[1])+.03
--            P, b, out = [p], b0, R.uniform(.25, .75)
--            m_ = R.choice((5, 6, 7))
--            for j in range(m_):          # each length its own way: it turns, and turns down again
--                b += R.uniform(-1.9, 1.9)
--                out = R.uniform(.05, .85) if j else out
--                d = unit(V(out*math.cos(b), out*math.sin(b), -1))
--                P.append(P[-1]+d*(L/m_*R.uniform(.7, 1.3)))
--            tone = np.array([.95, .76, .60])*R.uniform(.32, .60)
--            fat = lambda t, r0=r0: r0*(1.25-.95*t**.8)
--            line = []          # a kink is a kink: two rings close by each, so the bend is short and the root round
--            for j, p in enumerate(P):
--                if 0 < j < m_:
--                    line += [p+(P[j-1]-p)*.14, p+(P[j+1]-p)*.14]
--                else:
--                    line.append(p)
--            S = np.linspace(0, 1, len(line))
--            beasts.bone(m, line, [fat(t) for t in S], WOOD, "beam0", 6, step=L/(2*m_), seed=k, col=tone)
--            for _ in range(R.choice((3, 4, 5))):          # hair off the kinks
--                j = R.randrange(1, m_)
--                h, e = R.uniform(0, 6.3), L*R.uniform(.12, .34)
--                q0 = P[j]
--                Q = [q0, q0+V(.45*math.cos(h), .45*math.sin(h), -.45)*e, q0+V(.60*math.cos(h+.6), .60*math.sin(h+.6), -1.)*e]
--                beasts.bone(m, Q, [fat(j/m_)*.42, .0022, .0007], WOOD, "beam0", 4, step=e, col=tone*.85)
--            k += 1
--    o = V(at[0], at[1], top(*at))
--    for rows in m.parts.values():
--        rows[:] = [(p-o, a, c, n) for p, a, c, n in rows]
--    return m
-+    m, R, at = Mesh(), np.random.default_rng(seed+9), np.array([at[0], at[1], top(at[0], at[1])])
-+    F = lambda x, y: (np.array([x, y, top(x, y)]), -unit(np.array([top(x-.05, y)-top(x+.05, y), top(x, y-.05)-top(x, y+.05), .1])))
-+    for i in range(max(2, n//3)):
-+        p = at+[R.uniform(-w/2, w/2), R.uniform(-w/2, w/2), 0]
-+        p[2] = top(p[0], p[1])+.06
-+        L = long*R.uniform(.7, 1.2)
-+        d = np.cumsum(R.normal(0, .035, (8, 2)), 0)
-+        q = np.column_stack((p[:2]+d-d[0], p[2]-np.linspace(0, L, 8)))
-+        grown.root(m, q, R.uniform(.016, .030), .003, BARK, 'bark', None, (1., .9, .78), seed=seed*17+i)
-+        grown.grip(m, F, p[:2], BARK, R.uniform(.014, .024), w*R.uniform(.9, 1.5), R.normal(0, 1, 2), (0, 0), seed*13+i, forks=2, depth=1, wander=.45, col=(1., .9, .78))
-+        for k in (2, 4, 5):
-+            e = q[k]+[*R.normal(0, .07, 2), -L*.16]
-+            grown.root(m, [q[k], (q[k]+e)/2+[*R.normal(0, .02, 2), 0], e, e+[*R.normal(0, .03, 2), -L*.14]], .008, .0015, BARK, seed=seed+k*3+i)
-+    grown.hang(m, [(x, y, top(x, y)) for x, y in (at[:2]+R.uniform(-w*.7, w*.7, 2) for _ in range(n//2+2))], BARK, long*.7, .005, seed, each=1, col=(1., .9, .78))
-+    return Mesh().add(m, -at)
- 
- 
- def dipped(w=1.3, n=3, high=1.55, rows=2, seed=0, who=SPIKE):
+@@ -278,4 +278,4 @@ def head(m, at, r, who=RIVER, seed=0, s=1.):
+             tube(m, at-Z*.06+V(math.cos(a), math.sin(a), 0)*r*1.5, R.uniform(.2, .45), R)
+         craft.rope(m, [at-Z*.05+V(math.cos(a), math.sin(a), 0)*r*1.5 for a in np.linspace(0, 2*math.pi, 11)], .018, REED, sides=4, tail=False)
+     elif who.trim == "rope":
+-        craft.bind(m, at-Z*.12, Z, r, 6, REED, .024)
++        craft.bind(m, at-Z*.12, Z, r, 4, REED, .014)
+diff --git a/kits/argonian-stilt-reed/gear.py b/kits/argonian-stilt-reed/gear.py
+index 6cc06fb4..aa080884 100644
+--- a/kits/argonian-stilt-reed/gear.py
++++ b/kits/argonian-stilt-reed/gear.py
+@@ -179,7 +179,8 @@ def table(l=1.6, d=.8, high=.76, who=SOUL, kind="hatch", seed=0):
+         m.grid(who.wood.mat, G, np.stack(np.broadcast_arrays(np.array([0, l/2])[:, None], np.asarray(who.wood.v("beam0", np.linspace(.03, .97, 9)))[None]), -1), .72, True, flip=True)
+         for s in (0, 1):
+             ring = [G[s, i] for i in range(9)]
+-            uv = [(.25+.12*math.cos(a), float(who.wood.v("end", .5+.45*math.sin(a)))) for a in A]
++            size = who.wood.tall("end")/who.wood.metres          # one log: its heart at the middle of the top, its rings round it
++            uv = [(size*(.5+.46*math.cos(a)), float(who.wood.v("end", .5-.46*math.sin(a)*.5))) for a in A]
+             m.poly(who.wood.mat, ring[::-1] if s == 1 else ring, uv[::-1] if s == 1 else uv, .9)
+         m.add(lo)
+         for s in (-1, 1):
 diff --git a/kits/argonian-stilt-reed/hang.py b/kits/argonian-stilt-reed/hang.py
-index 6e2a6bd0..54fd48bb 100644
+index 0ee07781..1bc2e791 100644
 --- a/kits/argonian-stilt-reed/hang.py
 +++ b/kits/argonian-stilt-reed/hang.py
-@@ -401,6 +401,11 @@ def _drape(m, G, stock, row, col, two=True):
- def blanket(l=2.0, w=.9, row="rose", part=.62, over=.24, col=1., seed=0, thick=.045, stock=None, far=0., back_=.17, plain=False):
-     """A blanket over a bed along x whose top is z = 0, head at +x: it covers `part` of the length, hangs in folds over the side at -y (and `far` over the other), and is thrown back at the top.
-     row: a cloth of weave.DYE. plain: one colour, no stripes. back_: how much of it is turned back."""
-+    from lite import drape
-+    from stock import WEAVE
-+    m, c = Mesh(), np.array(weave.PLAIN.get(row, (.8, .7, .55)))**1.5*np.clip(col, 0, 1.15)*.72
-+    drape.blanket(m, (0, 0, .5*thick+.006), l, w, WEAVE, c, part, over, seed=seed, both=bool(far), stripes=None if plain else [(.08, .19, c*.34), (.25, .30, (.78, .60, .34)), (.36, .47, c*.34), (.66, .72, (.78, .60, .34)), (.80, .92, c*.34)])
-+    return m
-     m = Mesh()
-     R = chance(("blanket", seed))
-     p = R.uniform(0, 6)
+@@ -1219,7 +1219,12 @@ def frame_net(w=1.3, h=1.35, seed=0):
+         works.pole(m, P(x, 0), P(x, h+.1), .028, WOOD, sides=6)
+     for z in (.10, h):
+         works.pole(m, P(-w/2-.06, z), P(w/2+.06, z), .024, WOOD, sides=6)
+-    m.add(water.net([P(-w/2, h), P(w/2, h), P(w/2*.8, .28), P(-w/2, .16)], sag=.05, cell=.13, r=.005, seed=seed, floats=False))
++    from lite import netting
++    from stock import TWINE
++    K = netting.hammock(Mesh(), P(-w/2, h), P(w/2, h), P(w/2*.72, .34), P(-w/2, .18), TWINE, sag=.10, seed=seed, cell=.095)          # across a room the sheet's twine breaks into dots: the cords themselves
++    netting.cords(m, K, REED, .0042, col=(.90, .78, .58), knots=False)
++    for q in (K[0], K[-1], K[:, 0], K[:, -1]):
++        craft.rope(m, q, .009, REED, 'rope', sides=4, tail=False, col=(.86, .74, .54))
+     return m
+ 
+ 
 diff --git a/kits/argonian-stilt-reed/house.py b/kits/argonian-stilt-reed/house.py
-index 04e0853c..b60e50bf 100644
+index 92c90a9d..139a6b6f 100644
 --- a/kits/argonian-stilt-reed/house.py
 +++ b/kits/argonian-stilt-reed/house.py
-@@ -412,13 +412,13 @@ def roof(m, h, z, inside=False, seed=0):
+@@ -14,7 +14,7 @@ import shapely
+ from shapely.geometry import Polygon
+ 
+ from stock import *  # noqa: F403
+-from stock import BEAST, CHAR, DARK, GLASS, HOURS, IRON, PLASTER, REED, RIVER, WATTLE, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
++from stock import BEAST, CHAR, DARK, GLASS, HOURS, IRON, OSIER, PLASTER, REED, RIVER, WATTLE, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
+ import frame
+ 
+ SKINS = ("scraped", "scale", "croc", "eel", "shell")
+@@ -148,7 +148,11 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
+     elif wall == "mat":
+         cover.mat(m, a, b, z0, high, REED, col=np.asarray(who.tint)*wash, seed=seed)
+     elif wall == "wattle":
+-        weave(m, a, b, z0, high, np.asarray(who.tint)*wash, seed, close=inside)
++        weave(m, a, b, z0, high, np.asarray(who.tint)*wash*(.26 if inside else 1.), seed, close=inside and high*L < .3)
++        if inside and high > .12 and L > .12:          # what a player stands beside: thin withies in loose bunches, the drawn weave only the dark behind
++            e_ = np.array([-o[0], -o[1], 0.])
++            cover.osiers(m, lambda x, z, q: np.stack([a[0]+u[0]*x+e_[0]*(.020+q), a[1]+u[1]*x+e_[1]*(.020+q), np.broadcast_to(z, np.shape(x)) if np.ndim(z) == 0 else z], -1), np.linspace(0, L, max(2, round(L/.24)+1)), z0+.04, z0+high-.03, OSIER,
++                         lambda x: np.broadcast_to(e_, (len(x), 3)), col=np.asarray(who.tint)*wash*(.66, .57, .46), seed=abs(int(seed))+3, stakes=(REED, np.asarray(who.tint)*(.56, .47, .35)))
+         n = max(1, round(L/(.62 if inside else .8)))
+         for i in range(n+1):          # the uprights it is tied to, on the side you see
+             p = V(*(a+u*np.clip(L*i/n, .02, L-.02)), z0)
+@@ -434,13 +438,13 @@ def roof(m, h, z, inside=False, seed=0):
      laths = max(2, round(np.hypot(D0-h.over, f0(D0)-f0(h.over))/.66))          # rows of withy between wall and ridge
      lines = [k/laths for k in range(1, laths)]
  
--    soot = np.array([.66, .59, .50])*(.62 if h.stuff == "charred" else 1.)          # what years of smoke leave on straw
-+    soot = np.array([.50, .45, .39])*(.62 if h.stuff == "charred" else 1.)          # what years of smoke leave on straw
+-    soot = np.array([.50, .47, .43])*(.62 if h.stuff == "charred" else 1.)          # what years of smoke leave on straw
++    soot = np.array([.52, .50, .47])*(.62 if h.stuff == "charred" else 1.)          # what years of smoke leave on straw
  
      def lining(m, S, normal):
          if h.stuff == "charred":          # boarded over, and the smoke of the fire on it
              cover.sarking(m, S, normal, CHAR, (0., .999), col=.80, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)))
              return
 -        cover.soffit(m, S, normal, WATTLE, [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], col=tint_*soot, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)), tint=tone, **(dict(step=.20, loose=1.2) if np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62 else {}))
-+        cover.soffit(m, S, normal, WATTLE, [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], col=tint_*soot, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)), tint=tone, **(dict(step=.25, loose=.2, age=.9, shag=1.) if np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62 else dict(step=.18, loose=.2, age=.9, shag=1.3)))
-     peak = cover.thatch_roof(m, p, base, sec, REED, over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)
++        cover.soffit(m, S, normal, WATTLE, [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], col=tint_*soot, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)), tint=tone, step=.055, sheaf=.22, hang=.012, belly=.055, rolls=.8, loose=.2, age=.9, shag=1. if np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62 else 1.3)
+     peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
      top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
      if G:
-@@ -487,12 +487,7 @@ def cross(m, at, a, b, see, r, stock, seed=0, rope=.0105, col=.9, fine=True, bac
+@@ -509,12 +513,7 @@ def cross(m, at, a, b, see, r, stock, seed=0, rope=.0105, col=.9, fine=True, bac
      behind. see: the side that is seen. r, back: their radii. fine: "near" five turns, 160 triangles; True three, 96; False two, 64; None one turn, 32."""
      a, b, see = unit(a), unit(b), unit(see)
      turns = {"near": (3, 2), True: (2, 1), None: (1, 0)}.get(fine, (1, 1))
@@ -240,154 +272,89 @@ index 04e0853c..b60e50bf 100644
  
  def limb(m, path, r, stock, sides=7, col=.8, seed=0):
 diff --git a/kits/argonian-stilt-reed/riverside.py b/kits/argonian-stilt-reed/riverside.py
-index 97b61ed8..77ec4501 100644
+index 8b1cdcbe..971489af 100644
 --- a/kits/argonian-stilt-reed/riverside.py
 +++ b/kits/argonian-stilt-reed/riverside.py
-@@ -57,21 +57,9 @@ def boulder(m, p, r, seed=0, col=.6, squash=.72):
- 
- 
- def coals(m, w, d, z, seed=0, n=26, logs=3):
--    """A bed that burns: ash, black lumps with fire between them, ends of logs in it."""
--    R = chance(("coals", seed))
--    A = np.linspace(0, 2*math.pi, 13)
--    G = np.array([[V(math.cos(a)*w/2*k, math.sin(a)*d/2*k, z+h) for a in A] for k, h in ((1., -.02), (.7, .02), (.35, .045), (0, .05))])
--    m.grid(CLAY, G, G[..., :2]/4., np.array([.22, .30, .26, .22])[:, None, None]*np.ones((4, 13, 3)), True)
--    for i in range(n):
--        a, q = R.uniform(0, 6.3), .46*R.random()**.6
--        p = V(math.cos(a)*w*q, math.sin(a)*d*q, z+.03*(1-q))
--        r = R.uniform(.018, .042)
--        hot = R.random() < .55
--        craft.turned(m, p, V(R.uniform(-.5, .5), R.uniform(-.5, .5), 1), [(0, r), (r*.8, r*.95), (r*1.4, r*.3)], GLOW if hot else DARK, "all" if hot else "beam0", sides=5, col=np.array([1., R.uniform(.16, .42), .05]) if hot else .12, cap=not hot)
--    for i in range(logs):
--        a = i*2*math.pi/logs+R.uniform(-.3, .3)
--        e = V(math.cos(a), math.sin(a), 0)
--        works.pole(m, e*min(w, d)*.44+Z*(z+.05), e*.03+Z*(z+.13), .034, stock.CHAR, seed=i, sides=7, col=.9)
-+    """A bed that burns: the kit's one bed of embers."""
-+    import weave
-+    weave.embers(m, w*.92, d*.92, z, seed)
- 
- 
- def firering(w=1.2, seed=0, spit=True, who=RIVER, kind="cook"):
+@@ -68,11 +68,11 @@ def firering(w=1.2, seed=0, spit=True, who=RIVER, kind="cook"):
+     R = chance(("ring", seed))
+     r = w/2
+     craft.turned(m, (0, 0, 0), Z, [(0, r*1.0), (.035, r*.98), (.05, r*.80)], craft.Stock(CLAY, dict(all=(.05, .30)), 4., "stone"), "all", sides=14, col=.42)
+-    for k, (q, z, n, s) in enumerate(((.84, .07, 13, .115), (.79, .175, 12, .095))):
+-        for i in range(n):
+-            a = 2*math.pi*(i+.5*k+R.uniform(-.12, .12))/n
+-            boulder(m, V(math.cos(a)*r*q, math.sin(a)*r*q, z), s*R.uniform(.88, 1.12)*w/1.2, seed*50+i+k*20, np.array([.80, .78, .74])*R.uniform(.38, .72))
+-    coals(m, r*1.36, r*1.36, .10, seed)
++    from lite import hearth as fire_
++    from stock import COAL
++    f = Mesh()
++    fire_.ring(f, (0, 0, .035), r*.72, COAL, who.wood, FIELD, size=.175*w/1.2, seed=seed+3, stone_col=(.50, .48, .46), bed_col=(.20, .25, .29), boulders=True, bed=craft.Stock(CLAY, dict(all=(.05, .30)), 4., "stone"))
++    m.add(f)
+     m.solid((0, 0, .11), (w, w, .22))
+     m.fires = [dict(kind=kind, at=[0, 0, .15], width=w*.52, light=True, fixture="the stone fire ring", light_at=[0, 0, .95])]
+     if spit:
 diff --git a/kits/argonian-stilt-reed/stock.py b/kits/argonian-stilt-reed/stock.py
-index 48ae650a..cf57a42d 100644
+index 08351f27..234fbbe3 100644
 --- a/kits/argonian-stilt-reed/stock.py
 +++ b/kits/argonian-stilt-reed/stock.py
-@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
+@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
  ROOT = HERE.parents[1]
  sys.path[:0] = [p for p in (str(HERE), str(ROOT/"kits"/"core")) if p not in sys.path]
  from lite import beasts, cover, craft, mesh, parts, wares, works  # noqa: E402
-+from sheets import weave as weave_, embers, root  # noqa: E402
- from sheets import beast, cloth, fibre, glass, goods, hung, masonry, metal, plaster, roof, strand, wood  # noqa: E402
+-from sheets import beast, cloth, embers, fibre, glass, goods, hung, masonry, metal, plaster, roof, strand, weave as yarn, wood  # noqa: E402
++from sheets import beast, cloth, embers, mire, fibre, glass, goods, hung, masonry, metal, plaster, roof, root, net, strand, weave as yarn, wood  # noqa: E402
  
  Mesh = mesh.Mesh
-@@ -40,7 +41,7 @@ def reed():
-     """Rope, cane, mats and reed as every kit has them, with the thatch and its loose ends laid stem by stem."""
-     look = fibre.Fibre(straw=(172, 142, 88), cane=(142, 114, 72), rope=(134, 112, 80), dye=(120, 58, 46), weave="lozenge", age=.32, wet=.18, strand=.026, seed=6)
-     c, h, s, m, a = fibre.sheet(look, 2048)
--    c, h, s, a = strand.shag(c, h, s, a, (158, 130, 82), seed=6)
-+    c, h, s, a = strand.shag(c, h, s, a, (158, 130, 82), seed=6, hem=strand.FINE)
-     return c, h, s, m, a
- 
- 
-@@ -53,10 +54,10 @@ CLOTHS = cloth.Cloth(cells=dict(rose=((158, 84, 74), (206, 178, 132), "fringe:st
- WARES = goods.Goods(wares=(goods.Ware((150, 82, 54), (92, 58, 44), (206, 184, 140), (128, 84, 58), "step", .35), goods.Ware((74, 84, 70), (110, 112, 84), (186, 168, 124), (112, 90, 66), "comb", .5)),
-                     sack=(150, 128, 90), mark=(84, 50, 38), heaps=("roots", "shell", "salt"), age=.25, seed=8)
- PAINT = {
--    "SrWood": (lambda: wood.timber(wood.Wood(base=(112, 90, 66), grey=.55, wear=.6, checks=.85, moss=.16, tool="adze", rings=110, joints=False, seed=5)), 2.),
--    "SrDark": (lambda: wood.timber(wood.Wood(base=(54, 42, 34), grey=.12, smoke=.55, wear=.35, checks=1., tool="adze", rings=120, joints=False, seed=9)), 2.),
-+    "SrWood": (lambda: wood.timber(wood.Wood(base=(112, 90, 66), grey=.55, wear=.6, checks=.85, moss=.16, tool="hewn", rings=110, joints=False, seed=5), 2048), 2.),
-+    "SrDark": (lambda: wood.timber(wood.Wood(base=(54, 42, 34), grey=.12, smoke=.55, wear=.35, checks=1., tool="hewn", rings=120, joints=False, seed=9), 2048), 2.),
+ Z = np.array([0, 0, 1.])
+@@ -56,7 +56,7 @@ PAINT = {
+     "SrWood": (lambda: wood.timber(wood.Wood(base=(112, 90, 66), grey=.55, wear=.6, checks=.85, moss=.16, tool="hewn", rings=110, joints=False, seed=5), 2048), 2.),
+     "SrDark": (lambda: wood.timber(wood.Wood(base=(54, 42, 34), grey=.12, smoke=.55, wear=.35, checks=1., tool="hewn", rings=120, joints=False, seed=9), 2048), 2.),
      "SrReed": (reed, 2.),
 -    "SrWattle": (lambda: strand.wattle(strand.Strand(seed=6)), 2.),
-+    "SrWattle": (lambda: strand.wattle(strand.Strand(seed=6, twig=1.)), 2.),
++    "SrWattle": (lambda: strand.wattle(strand.Strand(seed=6, twig=.7, straw=(138, 112, 84))), 2.),
      "SrChar": (strand.char, 2.),
      "SrBeast": (lambda: beast.beast(beast.Beast(seed=3)), 4.),
      "SrRose": (lambda: plaster.plaster(plaster.Plaster(base=(196, 142, 122), under=(170, 134, 108), washes=(((206, 158, 134), .5),), beneath="brick", beneathcolour=(142, 86, 64), joint=(150, 136, 112), grain="white_plaster_rough_01", trowel=.8,
-@@ -71,29 +72,36 @@ PAINT = {
-     "SrCloth": (lambda: cloth.cloth(CLOTHS), 4.),
+@@ -72,24 +72,31 @@ PAINT = {
      "SrGlass": (lambda: glass.window(glass.Window(pattern="slat", panes=(1, 17), tints=(((206, 160, 92), .6), ((186, 132, 74), .4)), lead=(118, 90, 56), clear=.15, even=.75, dirt=.7, seed=19)), 1.),
      "SrDay": (glass.sky, 2.),
-+    "SrWeave": (lambda: weave_.weave(weave_.Weave(seed=4)), 2.),
-+    "SrEmber": (embers.embers, 1.),
-+    "SrRoot": (root.strand, 2.4),
+     "SrYarn": (lambda: yarn.weave(yarn.Weave(stain=.45, seed=4)), 2.),
+-    "SrEmber": (embers.embers, 1.),
++    "SrEmber": (lambda: embers.embers(heat=1.45, ash=.34), 1.),
++    "SrOsier": (root.osiers, 1.6),
++    "SrTwine": (net.fine, 1.),
++    "SrMire": (lambda: mire.mire(2048, gloss=.3, ragged=1., wet=(45, 33, 23), damp=(66, 50, 35), dry=(98, 78, 57)), 2.),
      "SrHung": (lambda: hung.hung(hung.Hung(leaf=(96, 114, 58), seed=21)), 1.),
  }
--SIZE = {"SrHung": 2048, "SrReed": 2048, "SrWattle": 2048, "SrChar": 2048, "SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
-+SIZE = {"SrWood": 2048, "SrDark": 2048, "SrWeave": 2048, "SrHung": 2048, "SrReed": 2048, "SrWattle": 2048, "SrChar": 2048, "SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
+-SIZE = {"SrHung": 2048, "SrWood": 2048, "SrDark": 2048, "SrYarn": 2048, "SrReed": 2048, "SrWattle": 2048, "SrChar": 2048, "SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
++SIZE = {"SrTwine": 1024, "SrOsier": 2048, "SrMire": 2048, "SrHung": 2048, "SrWood": 2048, "SrDark": 2048, "SrYarn": 2048, "SrReed": 2048, "SrWattle": 2048, "SrChar": 2048, "SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
  LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=30, spec=.3, solid="wood"), "SrReed": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True),
++         "SrTwine": dict(gloss=10, spec=.06, solid="cloth", two=True, cutout=True), "SrOsier": dict(gloss=14, spec=.12, solid="wood", two=True, cutout=True), "SrMire": dict(gloss=60, spec=.45, solid="dirt", cutout=True),
           "SrWattle": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True), "SrChar": dict(gloss=34, spec=.32, solid="wood"),
           "SrBeast": dict(gloss=46, spec=.45, solid="wood"), "SrRose": dict(gloss=22, spec=.18), "SrClay": dict(gloss=30, spec=.25, solid="dirt"), "SrWhite": dict(gloss=30, spec=.3), "SrBrick": dict(gloss=24, spec=.22),
           "SrTile": dict(gloss=28, spec=.25), "SrMetal": dict(metal.LOOK), "SrGoods": dict(gloss=40, spec=.35), "SrCloth": dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), "SrGlass": dict(gloss=60, spec=.5, glow=.85), "SrDay": dict(gloss=10, spec=.0, glow=.85),
-          "SrHung": dict(gloss=30, spec=.25, cutout=True)}
--CUT = ("SrReed", "SrWattle", "SrCloth", "SrHung")
-+LOOKS.update(SrWeave=dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), SrRoot=dict(gloss=26, spec=.30, solid="wood"), SrEmber=dict(gloss=10, spec=.05, glow=1.6, solid="stone"))
-+CUT = ("SrWeave", "SrReed", "SrWattle", "SrCloth", "SrHung")
+          "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.9), "SrHung": dict(gloss=30, spec=.25, cutout=True)}
+-CUT = ("SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung")
++CUT = ("SrTwine", "SrOsier", "SrMire", "SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung")
  
--WOOD = craft.Stock("SrWood", wood.rows(), wood.METRES)
--DARK = craft.Stock("SrDark", wood.rows(), wood.METRES)                    # charred or tarred: the tint says which
--REED = fibre.stock("SrReed")
-+WOOD = craft.Stock("SrWood", wood.rows(), wood.METRES, hewn=1.)
-+DARK = craft.Stock("SrDark", wood.rows(), wood.METRES, hewn=.8)                    # charred or tarred: the tint says which
-+REED = fibre.stock("SrReed", coat=True)
+ WOOD = craft.Stock("SrWood", wood.rows(), wood.METRES, hewn=.8)
+ DARK = craft.Stock("SrDark", wood.rows(), wood.METRES, hewn=.9)                    # charred or tarred: the tint says which
+ REED = fibre.stock("SrReed", coat=True)
  WATTLE = craft.Stock("SrWattle", strand.rows(), strand.METRES, "fibre")          # withy: a wall. under: thatch from below. tuft: loose ends
--CHAR = craft.Stock("SrChar", wood.rows(), wood.METRES)                    # burnt through: put it on what stood in the fire, at a tint near 1
-+CHAR = craft.Stock("SrChar", wood.rows(), wood.METRES, hewn=.5)                    # burnt through: put it on what stood in the fire, at a tint near 1
++TWINE = craft.Stock("SrTwine", dict(net=(0., 1.)), 1., "fibre")          # lite/netting.py
++OSIER = craft.Stock("SrOsier", {"osier": (0, 1)}, 1.6, "wood")
+ CHAR = craft.Stock("SrChar", wood.rows(), wood.METRES, hewn=1.)                    # burnt through: put it on what stood in the fire, at a tint near 1
  BEAST = beast.stock("SrBeast")
-+WEAVE = weave_.stock("SrWeave")
-+EMBER = embers.stock("SrEmber")
-+BARK = craft.Stock("SrRoot", dict(bark=(0., 1.)), 2.4)
+ YARN = yarn.stock("SrYarn")                                               # sacks, bedding, blankets, curtains: dyed by vertex colour (lite/drape.py)
++MIRE = mire.stock("SrMire")
+ COAL = embers.stock("SrEmber")                                            # lite/hearth.py
  IRON = craft.Stock("SrMetal", metal.rows(0), metal.METRES, "iron", whole=metal.EDGED)
  COPPER = craft.Stock("SrMetal", metal.rows(1), metal.METRES, "iron", whole=metal.EDGED)
- GLASS = craft.Stock("SrGlass", dict(pane=(0, 1)), 1., "glass")
+@@ -97,7 +104,7 @@ GLASS = craft.Stock("SrGlass", dict(pane=(0, 1)), 1., "glass")
  GOODS = wares.shelf(WARES, "SrGoods")
  DYES = wares.dyes(CLOTHS, "SrCloth")
  PLASTER, CLAY, WHITE, BRICK, TILE, SKIN = "SrRose", "SrClay", "SrWhite", "SrBrick", "SrTile", "SrBeast"
--mesh.TILE.update({"SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1.})
-+mesh.TILE.update({"SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1., "SrWeave": 2., "SrEmber": 1., "SrRoot": 2.4})
+-mesh.TILE.update({"SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1., "SrYarn": 2., "SrEmber": 1.})
++mesh.TILE.update({"SrMire": 2., "SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1., "SrYarn": 2., "SrEmber": 1.})
  
  
  @dataclass(frozen=True)
-diff --git a/kits/argonian-stilt-reed/weave.py b/kits/argonian-stilt-reed/weave.py
-index b31647b3..997507e5 100644
---- a/kits/argonian-stilt-reed/weave.py
-+++ b/kits/argonian-stilt-reed/weave.py
-@@ -228,33 +228,12 @@ def coal(m, p, r, hot=.6, seed=0, ash=.3):
- 
- 
- def embers(m, w, d, z, seed=0, n=46, stock=None):
--    """A bed of coals, w by d across, its foot at z: a crust of ash and cinders over fire, open in cracks where the fire shows, and broken charcoal heaped on it, hottest at the middle."""
--    from stock import DARK
--    n = n if NEAR[0] else n//4
--    R = chance(("embers", seed))
--    na, nq = (30, 9) if NEAR[0] else (14, 5)
--    A, Q = np.linspace(0, 2*math.pi, na+1), np.linspace(0, 1, nq)
--    sq = lambda a, q: V(math.copysign(abs(math.cos(a))**.72, math.cos(a))*w/2*q, math.copysign(abs(math.sin(a))**.72, math.sin(a))*d/2*q, 0)
--    h = lambda q: .050*(1-q*q)
--    g = np.random.default_rng(seed+5)
--    N = g.uniform(-1, 1, (nq, na+1))
--    N[:, -1] = N[:, 0]
--    N[0] = N[0, 0]
--    fire_ = np.array([[sq(a, q)+Z*(z+h(q)) for a in A] for q in Q])
--    crust = fire_+(.0015+.0085*N+.030*np.clip(Q-.62, 0, 1)[:, None])[..., None]*Z
--    v = HEAT[1]+.004*g.random((nq, na+1))
--    m.grid("SrGlass", fire_, np.stack([.1+.2*np.broadcast_to(A[None], v.shape), v], -1), np.array([.30, .05, .015]), True)
--    c = np.clip(.10+.10*g.random((nq, na+1, 1))+.22*np.clip(Q-.55, 0, 1)[:, None, None], 0, 1)*np.array([1., .95, .92])
--    m.grid(DARK.mat, crust, np.stack([crust[..., 0]*.9+.3, float(DARK.v("beam0", .5))+crust[..., 1]*.12], -1), c, True)
--    for i in range(n):
--        a, q = i*2.39996+R.uniform(-.2, .2), ((i+.5)/n)**.62
--        r = R.uniform(.017, .034)*(1.15-.30*q)
--        coal(m, sq(a, q*.93)+Z*(z+h(q)+r*(.45+.7*(R.random() < .3)*(q < .7))), r, max(.10, R.uniform(.45, .95)*(1.05-q)), i+seed*50, .15+.45*q)
--    for i in range(4 if NEAR[0] else 1):          # sticks burnt through at their ends
--        a = i*1.57+R.uniform(-.4, .4)
--        p, e = sq(a, .92)+Z*(z+.045), sq(a+.5, .20)+Z*(z+.090)
--        beasts.bone(m, [p, (p+e)/2+Z*.004, e], [.016, .015, .009], DARK, "beam0", 7, step=.07, col=.20, seed=i)
--        coal(m, e, .014, 1.1, i+900, 0.)
-+    """A bed of coals, w by d across, its foot at z: the library's, with logs burnt through in it."""
-+    from lite import hearth, mesh
-+    from stock import DARK, EMBER
-+    q, r = mesh.Mesh(), max(w, d)/2
-+    hearth.fire(q, (0, 0, 0), r, EMBER, DARK if min(w, d) > .45 else None, logs=4, seed=seed)
-+    m.add(q, (0, 0, z-.01), 0., (w/2/r, d/2/r, 1.))
- 
- 
- def billet(m, a, b, r, seed=0, col=(1., .84, .62), stock=None):
