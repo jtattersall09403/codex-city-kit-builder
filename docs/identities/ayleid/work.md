@@ -969,3 +969,7 @@ Bath Halls now clears 20 of 22. Two views show the same jar feet and one shows a
 The half-cut hall and reading stand now pass. The separate comparison gave 96 whole and 95.7 across eleven counted squares. Leave the reported minor regularity at the capitals, page tears and mushroom caps.
 
 The house trial now seats 23 loose goods on the four shelves and eight on the sorting board. The porch, yard and revised cellar give 9 and 77 furnishings in the placement check. The first stair ferns reached too far over the lower path. Remove the two lowest clusters and pull the rest over the coping. The walk then gave 2.33 m clear outside. Only the upper stair post takes a cap, because a lower one caught the turn by the store. With it removed the house gives 2.15 m clear and all seven made tops and fourteen groups of goods pass. The last Gemin trial removed the diagonal seam but two neighbouring wet blades still showed inside the dry west jamb. Carry the finish across the three hooked returns of the rift.
+
+### 17:14 UTC · Dated passes
+
+Merged the lead’s correction and stopped the repeat library inspection and Bath Halls render. Recorded the dates of the latest passing square readings for nine spaces. The two earlier house comparisons lack a square reading, so neither is marked passed. The remaining comparisons are Gemin and both sides of the occupied causeway. Resolve all movement and mounting findings even where a study has passed. For new parts name the other uses, expose the dimensions and let the example choose its own settings.

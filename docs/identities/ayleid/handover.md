@@ -20,7 +20,7 @@ The clean build and full test suite passed at 612cf7b2f after the ledge name cor
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. Nine spaces pass the latest study comparisons. See the separate inspections for the remaining work on individual views.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The nine dated passes stand under the 1 January order. Only Gemin, arches and ArchHouse still need study comparisons. Resolve physical faults across all spaces and inspect the spots that change.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
@@ -34,8 +34,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BookTunnels](studies/close/BookTunnels.json) | 96 | 95.7 | All 18 views clear. Keep the vault grain, fallen blocks and bindings. The capitals, page tears and mushroom caps have minor regularities. |
 | [gemin](studies/close/gemin.json) | 93 | 91.82 | The shelf and wet ledges clear. Both returns show streaks in grazing light. Close the gap on the leaning bed. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 95 | 95.83 | Passed both checks after the grip, rail and bed changes. The guide nicks and channel grain remain minor details. |
-| arches | — | — | First inspection 58–90. Repair the broken road, chimney, tile seats, paving, washing, hanging growth, arch backs, stair and yard. |
-| ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
+| arches | — | — | Ten of 24 clear on the second trial. Recheck the weathered tile repairs, tackle, stair planting and occupied porch. |
+| ArchHouse | — | — | First inspection complete. Recheck the cellar, kitchen, shelf goods, stairs, jambs, walls and hung furnishings. |
 
 The combined build includes the sixth crossing, new banks, revised pillar heads and seat roots, opened tomb footing, shared materials and ArchHouse hearth. The 22 bath views include two names for the same wide view. Keep one in the comparison. The latest joint build includes contact fixes, Gemin shelf, rain roots, new niche figures, silver work and coffer. The new rear column, shorter theatre roots and passage trials follow it. The last Gemin study reading preceded the trial shelf correction. Individual inspections below refer to the latest trials, which may run ahead of the published pair. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
 
@@ -88,9 +88,9 @@ Refresh the register, proof counts, page pictures and [seen.json](../../../citie
 
 ## Separate inspections after 11:30 UTC
 
-Each new reading replaces the previous result in the table above. Each space must also pass this separate check, which counts views at 95 or better with no faults. Remaining spaces await inspection. Recheck changed squares after each repair with DRESSED previews. The game supplies the appearance of loose items. Their size, reach and position count here. Both checks must pass in each space.
+These are inspection records, including earlier results for spaces that have passed. Under the 1 January order, do not rescore a passed space or its other views. Look only at a changed spot. Gemin, arches and ArchHouse still require both inspections. For the loose items and held furniture check the position, size and reach using the measured stand-ins.
 
-| Space | Clear views | Lowest score | Revisit |
+| Space | Clear views | Lowest score | Findings at last inspection |
 | --- | ---: | ---: | --- |
 | [ArchHouse](studies/own/ArchHouse.json) | 5 / 30 | 84 | at the fire irons, beneath the west light, the beds to let, the blanket chest, the cellar arch, the cellar grate, the cellar threshold, the cheese press, the common room, the cradle wall, the dish rails, the east niche, the elves' cellar, the gallery door, the kitchen arch, the kitchen, the kneading board, the landing shelf, the loft, the stair, the stone descent, the store wall, the upper flight, the wedding star, through the high pier |
 | [BathHalls](studies/own/BathHalls.json) | 20 / 22 | 90 | rolled silver, worked silver |
