@@ -11,7 +11,8 @@ Six levels of sharing. The first three are read from the kit's own code, never f
   b recipes  surfaces painted by the shared painters, each kit with its own settings
   c methods  how kinds of thing are made: joinery, cranes, roofs, openings, rooms, weather
   d family   parts shared inside one family of kits and by nobody else (`parts` of a kit, `family` of its takers)
-  e own      what gives one place its silhouette and character. No other kit may use it
+  e own      what gives one place its silhouette and character: the finished landmark, the plan, the emblems. Never copied whole.
+             The parts it is put together from are lent: `lends` says to whom, `parts` which files
   f held     Skyrim's and the mods' pieces used as they are, never made here
 
 --here reads the files of this checkout for the kit whose branch is checked out. Use it before you push.
@@ -232,6 +233,8 @@ def faults(kits, seen):
                 out.append(('row', f"{k['id']}: no picture at docs/{k['picture']}"))
         elif k.get('state') not in ('planned', 'retired') and not k.get('own'):
             out.append(('e', f"{k['id']} is {k['state']} and does not say what is its own"))
+        if k.get('kind') == 'city' and not k.get('lends'):      # no kit is made for one place alone
+            out.append(('d', f"{k['id']}: `lends` is empty. Say which of its parts other places can be built from, and which places those are"))
         if k.get('state') in ('exported', 'taken in', 'in game') and not k.get('cost'):
             out.append(('row', f"{k['id']} is {k['state']} and has no measured cost"))
     for k, l in seen:
@@ -242,11 +245,11 @@ def faults(kits, seen):
         out += [('a', f"{k['id']}: {f} no longer has {CODE[w][0]}: take it off `owed`") for w, f in sorted(owed - have)]
         for (other, h), users in sorted(l.borrowed.items()):
             o = by[other]
-            if h.startswith(tuple(o.get('parts', [])) or ('\0',)) and other in k.get('family', []):
-                continue                                    # d: a part its family shares
+            if h.startswith(tuple(o.get('parts', [])) or ('\0',)):
+                continue                                    # d: a part its maker lends, to its family and to any place that shares its identity
             if any(b['file'] == h for b in k.get('borrows', [])):
                 continue
-            out.append(('e', f"{k['id']}: {users[0]} uses {h}, which is {other}'s own"))
+            out.append(('e', f"{k['id']}: {users[0]} uses {h}, which is {other}'s own. A part others can use is made general (sizes, colours and seed as arguments) and its file listed in {other}'s `parts`; never copy it"))
         for f, r in l.files.items():
             if re.search(r'(^|/|_)hist(_|\.|$)', f) and 'stand' not in f and not k.get('hist_stand_in'):
                 out.append(('f', f"{k['id']}: {f} makes a Hist tree. Leave a stand-in: the mod puts its own there"))
@@ -268,6 +271,8 @@ def lines(k, l=None, ref=''):
         yield '  b takes from sheets: ' + s(l.takes('sheets'))
         yield '  a own copies: ' + ('; '.join(f"{j}: {', '.join(f)}" for j, f in l.own('code').items()) or 'none')
         yield '  d, e takes from other kits: ' + ('; '.join(f'{h} ({o})' for o, h in l.borrowed) or 'nothing')
+    if k.get('lends'):
+        yield '  d lends: ' + '; '.join(k['lends'])
     if k.get('own'):
         yield '  e its own: ' + '; '.join(k['own'])
     if k.get('held'):
@@ -283,13 +288,13 @@ def uptake(l):
 def page(kits, seen):
     L = {k['id']: l for k, l, _ in seen}
     o = ['# Every kit, and what they share', '', '*Written by `python tools/register.py page` from `kits/register.json` and from each branch. Change those, not this page.*', '',
-         'A kit is one set of parts that builds a place, a family of places, their furnishing or their roads. Before you start one, or make anything for one, read what is already shared here. Then follow "Starting a kit" in [the light kit](light-kit.md).', '',
+         'A kit is one set of parts that combines into many places. It may be made for one place first, a great city above all, and is never made for that place alone. Before you start one, or make anything for one, read what is already shared here. Then follow "Starting a kit" in [the light kit](light-kit.md).', '',
          '## What is shared, and how far', '', '| Level | What it covers | Rule |', '| --- | --- | --- |',
          '| a. Code | Mesh, model writer, sheet packer, corner shade, collision, viewer: `kits/core/lite` | Every kit uses it. A second copy fails the check |',
          '| b. Recipes | Timber, stone, plaster, metal, straw and rope, tiles, glass, cloth, leaves: `kits/core/sheets` | Every kit uses them with its own settings, so no two walls match |',
          '| b. Solved coverings | Thatch, reed walls, mats, wattle, boards, shingles, rope, moss and the rest of [solved materials](solved-materials.md): one call each | Call it first, for every surface. A covering laid by hand fails the check |',
          '| c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Call the shared method; the piece you make with it is your own |',
-         '| d. Family | Parts shared inside one family of kits | Only by the kits of that family |', '| e. Own | What gives a place its outline and character | Never used by another kit. The check fails if it is |',
+         '| d. Lent | Parts of one kit that other places share: a family\'s, or a city\'s (its `parts` and `lends`) | By every place that shares that identity, material or way of building, in new combinations |', '| e. Own | The finished landmark, the plan and the emblems that give a place its outline and character | Never copied whole. What they are put together from is lent like any other part |',
          '| f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree is held, never made. A loose thing a player takes is a held item, or now and then a new one in the items.json of the kit |', '']
     for kind, title in KINDS.items():
         rows = [k for k in kits if k['kind'] == kind]
@@ -312,7 +317,8 @@ def page(kits, seen):
         lite = l.takes('lite')
         still = '; '.join(f'{j} ({len(f)})' for _, j, f, _ in uptake(l))
         o.append(f"| {k['name']} | {', '.join(sorted(set(lite) & low)) or 'none'} | {', '.join(sorted(l.own('code'))) or 'none'} | {', '.join(sorted(l.takes('sheets'))) or 'none'} | {', '.join(sorted(set(lite) - low)) or 'none'} | {still or 'nothing'} |")
-    o += ['', 'The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.', '', '## What is each kit\'s own, and never used elsewhere', '']
+    o += ['', 'The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.', '', '## What each city lends to other places', '', *(f"* **{k['name']}**: {'; '.join(k['lends'])}." for k in kits if k.get('lends')), '',
+          '## What is each kit\'s own, and never copied whole', '']
     o += [f"* **{k['name']}**: {'; '.join(k['own'])}." for k in kits if k.get('own') and k['kind'] != 'family']
     return '\n'.join(o) + '\n'
 

@@ -8,6 +8,8 @@ Run `python tools/inspect_city.py` for the bundled revision, then `python tools/
 
 ## Reuse the generator
 
+No kit is made for one place alone. Before you build a place or a part, settle whether to use a kit, extend one or make a new one, and ask what the general case is: [Use, extend or make new](docs/light-kit.md#use-extend-or-make-new).
+
 Read [the new site walkthrough](docs/new-settlement.md). Translate a verified brief or image archive to a measured plan. Test it with the independent new-site command before loading any Gideon geometry. Correct recurring faults at their shared source and add a regression test on an unseen arrangement. Keep changes to local geography and narrative in the site documents. Run the full skill writers after verified changes. Build another city with python tools/city.py --site cities/NAME. Split large reviews into parallel lanes with [tools/lanes](tools/lanes/README.md).
 
 ## Choose an entry point
