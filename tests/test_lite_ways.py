@@ -135,3 +135,9 @@ def test_a_flight_is_no_shelf():
 def test_a_door_case_goes_straight_down_through_a_heap():
     wall = np.array([[(0, -2, 0), (0, 2, 0), (0, 2, 3)], [(0, -2, 0), (0, 2, 3), (0, -2, 3)], [(.4, -2, 0), (.4, 2, 0), (0, 2, .5)], [(.4, -2, 0), (0, 2, .5), (0, -2, .5)]], float); leg = Mesh(); leg.box('wood', (.05, 0, 0.), (.1, .2, 2.)); end = lambda **k: seat.frame(Mesh(), leg, wall, (1, 0, 0), **k).bounds()[1][0]
     assert end(foot=.7) < .1 and end() > .3
+
+
+def test_a_dive_of_nine_metres_joins_two_halls():
+    """A well in each hall goes down to a passage far under the water."""
+    hall = lambda a, b: [block(a, 0, -9, b, 6, -1.0)]; rock = [*hall(0, 3), *hall(9, 12), block(3, 0, -9, 9, 2, .5), block(3, 4, -9, 9, 6, .5), block(4.5, 2, -7, 7.5, 4, .5)]; s = place(row('rock', block(0, 0, -9.3, 12, 6, -9), *rock), start=(1, 3, -1)); s['lo'][2] = -12; s['water'] = lambda x, y: np.zeros(len(x))
+    w = layout.ways(s); assert (w.W.P[w.main][:, 0] > 10).any()

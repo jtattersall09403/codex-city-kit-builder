@@ -89,6 +89,12 @@ class Stands:
         if water is not None and len(self.c):       # a swimmer goes up and down as well as along
             wet = self.z < water(*K.at(self.c).T)-1.1
             for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1)): i, j = self.near(np.flatnonzero(wet), x, y, 4.); ok = wet[j]; A.append(i[ok]); B.append(j[ok])
+            for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1)):          # over the lip between a passage and a deeper or a higher bed: up first, then across, where a body has room
+                for m in (2, 3, 4, 5, 6, 7):
+                    i, j = self.near(np.flatnonzero(wet), m*x, m*y, 4.); up = wet[j] & (self.z[j] > self.z[i]+KNEE); i, j = i[up], j[up]; ok = np.ones(len(i), bool)
+                    for q in range(m): ok &= K.body(self.c[i]+(x*ny+y)*q, self.z[j], tall, wide)[0] if len(i) else True
+                    A.append(i[ok]); B.append(j[ok])
+            o = np.lexsort((self.z, self.run)); i, j = o[:-1], o[1:]; ok = (self.run[i] == self.run[j]) & (K.clear[self.run[i]] > self.z[j]-self.z[i]); A.append(i[ok]); B.append(j[ok])          # from the bed straight up to the air, however deep, where no ledge lies between
         if least is None and len(self.c):           # a body strides over a gap narrower than itself: between a deck and the first tread, between two boards
             for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 i = np.setdiff1d(np.arange(len(self.c)), self.near(np.arange(len(self.c)), x, y)[0], assume_unique=True)
