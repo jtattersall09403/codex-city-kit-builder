@@ -5,43 +5,41 @@
   "QuarryCave-the-bedside-niche.jpg"
  ],
  "renders_sha": [
-  "29368aaeb549d3af05a2530d8627a5e506e9c462b06dfbbcca6448c38d2dab1c",
-  "e79b905be032be1fb0f4c92cde4a27bcdbbb662eeadc644d472f1d59c2ad1230",
-  "deb810401f7c0fb2963ca20587d9fdae4e9644f8dcf335420b62896b4024fabd"
+  "5471391934034e88ee8deb2326f9a96e7ea8bfef8b21e341085a4ba5900782d8",
+  "0a45a396215089765fe73542f2f92c6755bc03ed3b05e2f93403d1036ad6f549",
+  "ffa9677f186e08bed2d946cd50478a10960597b367577cfbc98acc85ad719c13"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
-   "says": "The dressed pier, stocked shelves, racks, sleeping area and floor debris give the room comparable richness. The table has fewer place settings and dishes."
+   "says": "Carved cap, bound pier, recessed wall bays and used work and eating spaces match the study in detail. Some stacked goods clash with the shelf supports."
   },
   {
    "render": 2,
    "score": 96,
-   "says": "The bench tools, stored stone, textiles, vessels and hanging goods fill the working edges while keeping a usable aisle."
+   "says": "Worked planks, loose tools, stone chips, laden shelves and hanging stores give comparable depth and fullness. The end stacks need clearance."
   },
   {
    "render": 3,
-   "score": 90,
-   "says": "The raised candle dish and deep stone surround suit a bedside recess, but thin black projections interrupt the arch silhouette at nearly every joint."
+   "score": 95,
+   "says": "Deep reveal, individually jointed arch stones, pitted edges and stepped sill give the small bedside setting comparable detail despite a slightly angular back curve."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Dark joists, pleated red partition and carved corner of the capital",
+   "shows": "Curtain rail, weathered timber and glyphs turning the corner of the stone capital",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Panelled capital with stacked ledges, rope turns and drying goods beyond",
+   "shows": "Stepped capital with rope courses, rafters and hanging supplies behind",
    "wrong": [],
-   "small": [
-    "The rope turns around the capital are extremely regular."
-   ]
+   "small": []
   },
   {
    "render": 1,
@@ -53,37 +51,39 @@
   {
    "render": 1,
    "square": "A4",
-   "shows": "Rail tied to a crosspiece carrying three bunches",
+   "shows": "Bundles spaced along a rail tied beneath the rafters",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Curtained berth with a raised base, candle recess and coil on a peg",
+   "shows": "Looped rope on a projecting peg, folded red curtain and a bed under an arch",
    "wrong": [],
-   "small": []
+   "small": [
+    "The coil has a sharp bend at the bottom."
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Pier seam and patterned jars in front of a stocked recess",
+   "shows": "Block pier beside two painted jars, one raised on a plinth before a recess",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Three courses of shelves with figurines, bottles, stacked cloth and dishes above a set table",
-   "wrong": [],
-   "small": [
-    "The two cups and central bowl make a sparser meal setting than the shelves suggest."
-   ]
+   "shows": "Three shelves of bottles, figures, dishes, food and textiles behind a set table",
+   "wrong": [
+    "The right shelf brackets sit in the upper bowl and on the folded cloth below. The lower left bracket also enters a stack of bowls."
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Tools and cord on a rack beside another recess above stone stock and sacks",
+   "shows": "Wall tools and coil between the shelf ends and a stocked niche, sacks below",
    "wrong": [],
    "small": []
   },
@@ -111,7 +111,7 @@
   {
    "render": 1,
    "square": "C4",
-   "shows": "Stacked sacks by a bench leg and the ends of the stone pile",
+   "shows": "Bench foot, burlap sacks and spare masonry beside mat on broken flags",
    "wrong": [],
    "small": []
   },
@@ -141,7 +141,7 @@
   {
    "render": 2,
    "square": "A4",
-   "shows": "Line of drying goods by roof beams and a rope rack",
+   "shows": "Hanging bundles recede along the ceiling above the end of a tool rack",
    "wrong": [],
    "small": []
   },
@@ -162,18 +162,18 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "Set table and stool in front of a curtained bed and candle shelf",
+   "shows": "Set table under the lamp, curtained bed and small recess beyond a banded pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Carved turtle, vessels and painted bowl on shelves seen end on",
-   "wrong": [],
-   "small": [
-    "The upper shelf bracket appears to touch the striped bowl rim, leaving little clearance."
-   ]
+   "shows": "Bottles and turtle figure over nesting dishes, painted jars beyond",
+   "wrong": [
+    "The stone bracket appears to rest inside the green-rimmed bowl, trapping the stack."
+   ],
+   "small": []
   },
   {
    "render": 2,
@@ -199,8 +199,10 @@
   {
    "render": 2,
    "square": "C4",
-   "shows": "Folded textiles above cut blocks and sack",
-   "wrong": [],
+   "shows": "Folded goods beneath a shelf bracket, with spare blocks and woven sack in front",
+   "wrong": [
+    "The top fold of the cloth appears pinched under the bracket."
+   ],
    "small": []
   },
   {
@@ -213,17 +215,15 @@
   {
    "render": 3,
    "square": "A2",
-   "shows": "Left arch crown and adjacent rock",
+   "shows": "Mottled rock surrounding left arch stones and raised keystone",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Right arch stones and fine wall fissure",
-   "wrong": [
-    "The joints at the crown stick past the inner edge of the arch as black fins. Their ends turn sideways in midair."
-   ],
+   "shows": "Right wedge stones above a worn curved inner rim",
+   "wrong": [],
    "small": []
   },
   {
@@ -243,53 +243,51 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "Left jamb, curved lining and edge of candle dish",
+   "shows": "Rounded jamb blocks and pitted inner edge beside the candle and dish",
    "wrong": [],
-   "small": [
-    "A hairline blue strip shows at the back left where the sill meets the lining."
-   ]
-  },
-  {
-   "render": 3,
-   "square": "B3",
-   "shows": "Opposite jamb, deep return and dish on raised block",
-   "wrong": [
-    "The last joint above the right jamb also extends into the recess as a thin black spike."
-   ],
    "small": []
   },
   {
    "render": 3,
+   "square": "B3",
+   "shows": "Deep arched reveal with dark wear near the foot and a projecting dish on a slab",
+   "wrong": [],
+   "small": [
+    "The back of the arch turns in short straight sections."
+   ]
+  },
+  {
+   "render": 3,
    "square": "B4",
-   "shows": "Wall between recess and bed end",
+   "shows": "Mottled wall by bed end",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Bed edge against lower wall",
+   "shows": "Far edge of bed at the wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Left sill and rear of bed",
+   "shows": "Rounded sill end below the left jamb and the raised slab above the bed",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Right sill and edge of bed below",
+   "shows": "Right end of sill carrying the slab, bed in foreground",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Bed end against wall",
+   "shows": "Bed surface and upright end beside the rock wall",
    "wrong": [],
    "small": []
   }

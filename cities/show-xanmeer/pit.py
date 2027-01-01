@@ -125,9 +125,9 @@ def cave():
     P.door('cave-in', (CW/2, 0, 0), math.pi, 'out to the ledge')
     P.put(fittings.bed_ledge, (0, 3.6, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth')
     P.put(fittings.bed_ledge, (CW, 3.6, 0), -math.pi/2, L=2.6, as_='ledge-2', role='berth')
-    P.put(fittings.shelf, (CW/2, CD, 0), 0., L=2.2, boards=3)
-    P.two_rows('shelf-1', (CW/2, CD-.22, 0), 0., 1.44, (.59, 1.05, 1.51), 1.15)
-    [P.item(k_, (CW/2+x_, CD-.20, 1.51), a_) for k_, x_, a_ in (('figure', -.98, .2), ('headlet', -.72, -.3), ('lizard', .78, 1.2), ('turtle', 1.0, .5))]
+    shelves = P.put(fittings.shelf, (CW/2, CD, 0), 0., L=2.2, boards=3, gap=.57)
+    P.two_rows('shelf-1', (CW/2, CD-.22, 0), 0., 1.44, shelves.boards, 1.15)
+    [P.item(k_, (CW/2+x_, CD-.20, shelves.boards[-1]), a_) for k_, x_, a_ in (('figure', -.98, .2), ('headlet', -.72, -.3), ('lizard', .78, 1.2), ('turtle', 1.0, .5))]
     P.put(fittings.joists, (0, 0, h-.005), 0., w=CW, d=CD, lines=(.75, CW/2-2.0, 4.1, 5.6, CW/2+2.5, 8.4), seed=3)
     for i in (0,1):
         P.put(ruins.split_flags, (CW*i/2,0,0), w=CW/2, d=CD, size=1.12, seed=5+3*i, chipped=True)
@@ -144,10 +144,12 @@ def cave():
     P.put(fittings.stock, (5.9, .40, 0), math.pi, kind='baskets', n=2, seed=3)
     P.put(outside.pier, (CW/2-2.0, 3.0, 0), 0., h=h-.155, w=.7, panel=None)
     P.put(outside.pier, (CW/2+2.5, 3.0, 0), 0., h=h-.155, w=.7, panel=None)
-    for j, z in enumerate((.59, 1.05)):
+    for j, z in enumerate(shelves.boards[:-1]):
         for side in (-1, 1):
-            P.put(fittings.shelf_stack, (CW/2+side*.91, CD-.24, z),
+            stack = P.put(fittings.shelf_stack, (CW/2+side*.91, CD-.24, z),
                   kind='cloth' if side==(-1)**j else 'bowls', count=4-j, seed=6+j)
+            # The corbel hangs 16 cm below the 7 cm board.
+            assert z+stack.bounds()[1][2]+.04 < shelves.boards[j+1]-.23
     for a,b,seed in ((.75,CW/2-2.,1),(CW/2-2.,4.1,2),(5.6,CW/2+2.5,3),(CW/2+2.5,8.4,4)):
         P.put(fittings.drying_rail, ((a+b)/2,CD*.90,2.74), L=round(b-a,4), seed=seed)
         if seed in (1,4):
