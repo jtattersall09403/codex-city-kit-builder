@@ -59,7 +59,7 @@ def outdoors():
     fallen_head(P, (-.55*U, -.35*U, -3*B), -.9, 1.75, 2)      # its head broke off and rolled to the foot of the heap
     # the yard: cut blocks, a sledge way, the crane at the lip
     X = e0+3.2; P.put(outside.crane, (e0+2.6, 2.2*U, 0), math.pi)
-    for x, y_, a, k in ((X+3.6, -4., .1, dict()), (X+4.0, -7.4, -.2, dict(nx=2, nz=1, seed=2)), (-6.2*U, -TOPS[0][1]/2*U-3.2, .05, dict(seed=3)), (-5.2*U, -B*0-TOPS[0][1]/2*U+0-6.4, .3, dict(nx=2, ny=1, seed=4))): P.put(outside.blocks, (x, y_, float(land(np.array(x), np.array(y_)))-.04), a, **k)
+    for x, y_, a, k in ((X+3.6, -4., .1, dict(chipped=True)), (X+4.0, -7.4, -.2, dict(nx=2, nz=1, seed=2)), (-6.2*U, -TOPS[0][1]/2*U-3.2, .05, dict(seed=3)), (-5.2*U, -B*0-TOPS[0][1]/2*U+0-6.4, .3, dict(nx=2, ny=1, seed=4))): P.put(outside.blocks, (x, y_, float(land(np.array(x), np.array(y_)))-.04), a, **k)
     P.put(outside.blocks, (5.6*U, -5.65*U, -B), 1.5, nx=2, ny=1, nz=2, seed=5)
     c = 5.55*U; P.put(fittings.hearth, (3.2*U, c-.3, -B), 0., w=1.35)
     for x, y_, L_, q in ((-5.6, 6.5, 2.0, 1), (-4.2, 6.5, 1.3, 4), (1.4, 6.5, 1.7, 2), (4.4, 6.5, 2.1, 3)): P.put(outside.wall_creeper, (x*U, y_*U, -B), 0., L=L_, h=B, seed=q, full=.7, face=.10, stems=True)
@@ -81,6 +81,22 @@ def outdoors():
                 P.put(outside.wall_creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.85, long=True, stems=True, face=.10)
             p0, p1 = G(-n/2+.4, half-.60, zz), G(n/2-.4, half-.60, zz); seam(P, p0[:2], p1[:2], zz, 9, t*5+s, (.45, 1.0), ('fern', 'leafy', 'fern', 'shrub'))
     P.put(relics.tripod, (-1.6*U, .4*U, -3*B), .8, h=3.2, load='face', drop=1.0); P.put(relics.sledge, (-3.3*U, -1.2*U, -3*B), 2.2); P.put(outside.blocks, (3.4*U, 1.9*U, -3*B), .1, nx=2, ny=1, nz=2, seed=7); HEAPS.append((-3.6*U, 2.0*U, 3., 2., 9, .8, 5))
+    # A skirt below the kerb closes the gap wherever the soil dips.
+    from wells import revetment
+    for side in range(4):
+        angle = side*math.pi/2
+        c,q = math.cos(angle),math.sin(angle)
+        length,half = (w*U,d*U/2) if side%2==0 else (d*U,w*U/2)
+        def xy(x,y,z): return (c*x-q*y,q*x+c*y,z)
+        for j in range(6):
+            span = (length+6.52)/6
+            P.put(revetment,xy((j-3)*span,-half-3.14,-.86),angle,L=round(span+.012,4),h=.83,seed=j+side)
+            span = length/6
+            P.put(outside.kerb,xy((j-3)*span,half-.06,-.18),angle,L=round(span,4),h=.215,seed=1+j+side)
+        if side in (1,2,3):
+            for j in (-1,1):
+                P.put(outside.wall_creeper,xy(j*.29*length-1.65,half,-1.83),angle,
+                      L=3.3,h=1.84,seed=31+2*side+j,full=.74,stems=True,face=.1)
     P.views = {'from the south lip': ((-9.5, -TOPS[0][1]/2*U-4.5, 2.6), (1.5, 6, -1.6), 22), 'under the gods': ((-2.8, 5.2*U, -B+1.65), (4.2, Y+.5, 1.2), 18), 'from the pit floor': ((-6.6, -4.2, -3*B+1.65), (3.6, 12, .6), 18), 'the thrown god': ((-4.3, -3.0, -3*B+1.9), (.9, .5, -3*B+.8), 20), 'from the yard': ((e0+9.5, -9.5, 2.3), (-2, 6, .2), 24), 'the family\'s ledge': ((-2.9*U, 4.95*U, -B+1.65), (4.5*U, 5.8*U, -B+.6), 20)}
     return P
 

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Cistern at 95. Read the replacement breathing well with deeper tablet and stone returns in reservoir.py. Stair mural in review. R6 cleared every room walk but exposed a fall at the round lamp floor in lamp.py. Repair that, the camp and the quarry.
+**In hand** — Exterior repairs in lamp.py, pit.py and outside.py await build and fresh pictures. Current air well and WellStair renders running. Inspect results and recheck the complete walk after build.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

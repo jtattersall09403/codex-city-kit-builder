@@ -70,7 +70,7 @@ def disc(r=6.):
     """A round floor of flags."""
     from lite.mesh import Mesh
     m = Mesh(); a = np.linspace(0, math.tau, 25); [m.tris('XanFlag', [(0, 0, 0), (r*math.cos(p), r*math.sin(p), 0), (r*math.cos(q), r*math.sin(q), 0)], [(0, 0), (r*math.cos(p)/4, r*math.sin(p)/4), (r*math.cos(q)/4, r*math.sin(q)/4)], .95) for p, q in zip(a, a[1:])]
-    for i in range(4): m.solid((0, 0, -.2), (2*r*.92, 2*r*.38, .4), i*math.pi/4)
+    m.hull([(r*math.cos(p),r*math.sin(p),z) for p in a[:-1] for z in (-.4,0)])
     return m
 
 

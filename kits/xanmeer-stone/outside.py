@@ -252,7 +252,15 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
                 t_ += w_*R.uniform(.96, 1.12)
         else: course(m, a-u*.02*(shut or i > 0), a+u*(L-(.44 if shut or i < k-1 else 0)), z+.215, parapet+.005, .02, .42, R, 1.25, .030, 'd', loose*.3, 0., rough=rough*.5, gap=.002)
         n = max(1, round(L/(2.4*U)))
-        for j in range(n+(0 if shut else 1)): q = a+u*(.20+(L-.4)*j/n)+np.array([-u[1], u[0]])*.20; block(m, (*q, z+.24), (.52, .52, parapet+.12), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough); block(m, (*q, z+.24+parapet+.12), (.34, .34, .16), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough)       # stepped posts
+        for j in range(n+(0 if shut else 1)):
+            q = a+u*(.20+(L-.4)*j/n)+np.array([-u[1], u[0]])*.20
+            A = rot(math.atan2(u[1],u[0]))
+            # Dress the bearing surface even on an otherwise broken post.
+            broken = state == 'broken'
+            block(m, (*q, z+.24), (.52,.52,parapet+.12), A, .04, 'd', R=R,
+                  rough=.046 if broken else rough)
+            block(m, (*q,z+.24+parapet+(.06 if broken else .12)), (.34,.34,.16),
+                  A,.04,'d',R=R,rough=rough)
     for i in range(k if roof else 0): a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); nn = np.array([u[1], -u[0]]); q = [(*(a-nn*.09), z-.12), (*(e-nn*.09), z-.12), (*(e-nn*.09), z+.34), (*(a-nn*.09), z+.34)]; m.quad('XanRock', *q, None, .34); m.quad('XanRock', (*(a-nn*.30), z+.235), (*(e-nn*.30), z+.235), (*(e+nn*.20), z+.235), (*(a+nn*.20), z+.235), None, .30); m.quad('XanRock', (*(a+nn*.20), z+.012), (*(e+nn*.20), z+.012), (*(e-nn*.30), z+.012), (*(a-nn*.30), z+.012), None, .30)
     flat, roof = roof, z+.22
     if flat: m.poly('XanFlag', [(x*(1-.3/w), y*(1-.3/d), roof) for x, y in c], None, .95)
@@ -417,7 +425,7 @@ def ramp(L=4*U, w=2*U, h=2.44, seed=1):
     hull(m, [(x, y, z) for x in (-w/2, w/2) for y, z in ((0, h), (0, h-1.), (-L, 0), (-L, -.6))]); m.steps = [(0, -L*(i+.5)/12, h*(1-(i+.5)/12)-.3, w, L/12, .6, 0.) for i in range(12)]; return weather(m, green=.25)
 
 
-def blocks(nx=3, ny=2, nz=2, size=(1.3, .85, .62), seed=1):
+def blocks(nx=3, ny=2, nz=2, size=(1.3, .85, .62), seed=1, chipped=False):
     """Cut stone stacked for the sledge, on two baulks of timber."""
     m = Mesh(); R = random.Random(f'blocks{nx}{ny}{nz}{seed}'); a, b, c = size
     for x in (-nx*a*.3, nx*a*.3): craft.member(m, (x, -ny*b/2-.12, .07), (x, ny*b/2+.12, .07), .16, .14, look.WOOD, 'beam0', seed=1)
@@ -425,7 +433,7 @@ def blocks(nx=3, ny=2, nz=2, size=(1.3, .85, .62), seed=1):
         for i in range(nx-(k > 0)*(nx > 2)):
             for j in range(ny):
                 if k == nz-1 and R.random() < .25: continue
-                hull(m, block(m, ((i-(nx-(k > 0)*(nx > 2)-1)/2)*(a+.03)+R.uniform(-.03, .03), (j-(ny-1)/2)*(b+.03)+R.uniform(-.02, .02), .14+k*(c+.005)), size, rot(R.uniform(-.05, .05)), .018, '', R=R, rough=.13, tone=R.uniform(.82, 1.06)))
+                hull(m, block(m, ((i-(nx-(k > 0)*(nx > 2)-1)/2)*(a+.03)+R.uniform(-.03, .03), (j-(ny-1)/2)*(b+.03)+R.uniform(-.02, .02), .14+k*(c+.005)), size, rot(R.uniform(-.05, .05)), .048 if chipped else .018, '', R=R, rough=.19 if chipped else .13, tone=R.uniform(.67 if chipped else .82, 1.06)))
     return weather(m, damp=.2, green=.1)
 
 
