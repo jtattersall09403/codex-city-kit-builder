@@ -78,14 +78,14 @@
  ],
  "bounds": {
   "lo": [
-   -3.083,
-   -6.246,
+   -3.063,
+   -6.258,
    -2.6
   ],
   "hi": [
-   3.086,
-   6.246,
-   4.645
+   3.065,
+   6.259,
+   4.672
   ]
  },
  "zones": [
@@ -858,8 +858,8 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/03ed07b9c509a599",
-   "mesh": "ARGWfHungHerb2",
+   "id": "show-woven-floating/62abd504387972c9",
+   "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -873,67 +873,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/0ca57443ce2afdc9",
-   "mesh": "ARGWfHungHerb2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    2.15,
-    -0.428,
-    2.427
-   ],
-   "yaw": 0.1952,
-   "scale": 1.0,
-   "section": "reed-island/MootRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/b20ba44d091fd136",
-   "mesh": "ARGWfHungHerb3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    2.15,
-    -1.314,
-    2.351
-   ],
-   "yaw": 0.80654,
-   "scale": 1.0,
-   "section": "reed-island/MootRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/0e013eec88865047",
-   "mesh": "ARGWfHungHerb3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.15,
-    0.6,
-    2.376
-   ],
-   "yaw": -0.28447,
-   "scale": 1.0,
-   "section": "reed-island/MootRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/b237a424fc2fa161",
-   "mesh": "ARGWfHungHerb3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.15,
-    1.504,
-    2.367
-   ],
-   "yaw": 2.03142,
-   "scale": 1.0,
-   "section": "reed-island/MootRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/dc45c43a8d982453",
+   "id": "show-woven-floating/1c0cecc3ff8ea3bc",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -948,8 +888,8 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/4cf9b90d4914be84",
-   "mesh": "ARGWfHungHerb0",
+   "id": "show-woven-floating/da802f3acb3d7dd5",
+   "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -958,6 +898,66 @@
     2.392
    ],
    "yaw": -1.70558,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/9c822ec8b941c0b1",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    -1.314,
+    2.351
+   ],
+   "yaw": 0.80654,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/1df0dd6a1253a45b",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    -0.428,
+    2.427
+   ],
+   "yaw": 0.1952,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/b88cdddedd75782b",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    0.6,
+    2.376
+   ],
+   "yaw": -0.28447,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/5e8f08c393d102aa",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    1.504,
+    2.367
+   ],
+   "yaw": 2.03142,
    "scale": 1.0,
    "section": "reed-island/MootRoom",
    "taken": true
@@ -1066,12 +1066,27 @@
    "scale": 1.0,
    "section": "reed-island/MootRoom",
    "taken": false
+  },
+  {
+   "id": "show-woven-floating/32e40033879dfaaf",
+   "mesh": "ARGWfDressMootroomstraw00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 79445,
+  "triangles": 103983,
   "draws": 10,
-  "placed": 42,
+  "placed": 43,
   "models": 2,
   "solids": 64
  }

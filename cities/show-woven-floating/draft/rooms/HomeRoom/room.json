@@ -75,7 +75,7 @@
   "lo": [
    -2.9,
    -3.06,
-   -0.321
+   -0.266
   ],
   "hi": [
    2.9,
@@ -370,8 +370,53 @@
    "section": "reed-island/HomeRoom"
   },
   {
-   "id": "show-woven-floating/4791e62cf39c37fd",
-   "mesh": "ARGWfHungHerb3",
+   "id": "show-woven-floating/b0fc088483e068d4",
+   "mesh": "ARGWfDressHomeroombedbed129",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.879,
+    0.686,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/bd039bc293ba6f73",
+   "mesh": "ARGWfDressHomeroombedbed207",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.878,
+    0.689,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/d2586396cb18d7f9",
+   "mesh": "ARGWfDressHomeroombedbed300",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    2.08,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/afe763bc52278382",
+   "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -385,68 +430,8 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/99fc7f9839c316ab",
-   "mesh": "ARGWfHungHerb3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    1.65,
-    0.521,
-    2.15
-   ],
-   "yaw": 2.59622,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/c8346137da3846e1",
-   "mesh": "ARGWfHungHerb3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.51,
-    -0.351,
-    2.137
-   ],
-   "yaw": -1.51646,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/42c1dddb8e262354",
-   "mesh": "ARGWfHungHerb0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    1.132,
-    1.203,
-    2.111
-   ],
-   "yaw": -0.59143,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
    "id": "show-woven-floating/c911f684902aeddf",
    "mesh": "ARGWfHungHerb1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    1.298,
-    0.985,
-    2.101
-   ],
-   "yaw": -1.00367,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/1c733c90997f33e0",
-   "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -460,7 +445,37 @@
    "taken": true
   },
   {
+   "id": "show-woven-floating/1c733c90997f33e0",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.132,
+    1.203,
+    2.111
+   ],
+   "yaw": -0.59143,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
    "id": "show-woven-floating/57f44df3d4458512",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.65,
+    0.521,
+    2.15
+   ],
+   "yaw": 2.59622,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/3121ae61eee4d9b2",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -475,8 +490,38 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/3121ae61eee4d9b2",
-   "mesh": "ARGWfHungHerb2",
+   "id": "show-woven-floating/7bc64a66ecd8480b",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.298,
+    0.985,
+    2.101
+   ],
+   "yaw": -1.00367,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/43264a431e93dcfe",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.51,
+    -0.351,
+    2.137
+   ],
+   "yaw": -1.51646,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/df394512ee252177",
+   "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -490,7 +535,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/d05ea62a9bc322d8",
+   "id": "show-woven-floating/dc9381f571925642",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -505,7 +550,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/9e920a4816fecc4b",
+   "id": "show-woven-floating/ddc22d924a9c731e",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -520,7 +565,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ff99dc85f1436099",
+   "id": "show-woven-floating/6118bba249e35c3b",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -535,7 +580,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/57d90b079bbc211c",
+   "id": "show-woven-floating/62c8aaf5d1d714f8",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -550,7 +595,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/94648e9e47d6cfbf",
+   "id": "show-woven-floating/7f7628dca9d895ab",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -565,7 +610,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/6fdc0e3dc985a23d",
+   "id": "show-woven-floating/e53d7a07fce618f1",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -580,7 +625,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/62c8aaf5d1d714f8",
+   "id": "show-woven-floating/e8e6a11b9b661c7b",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -595,7 +640,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/7f7628dca9d895ab",
+   "id": "show-woven-floating/58862698e7e69f07",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -610,7 +655,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/50bd859d4538e005",
+   "id": "show-woven-floating/c58839ae7dd73c6f",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -625,7 +670,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/1fc6e9b35ad69cb7",
+   "id": "show-woven-floating/c50baa6a0e18e10e",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -640,7 +685,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/22d19fb34059835b",
+   "id": "show-woven-floating/896ced62d74eb237",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -655,7 +700,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/3d4086a11b2875cf",
+   "id": "show-woven-floating/9d4dc38c1fbff167",
    "mesh": "ARGWfDressCrate03",
    "type": "STAT",
    "slot": null,
@@ -670,7 +715,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/00cbd11fd7729d83",
+   "id": "show-woven-floating/e328c75917651acc",
    "mesh": "ARGWfDressJars33",
    "type": "STAT",
    "slot": null,
@@ -685,7 +730,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/fa0f77ca25d22ada",
+   "id": "show-woven-floating/1e8e0e1f22667849",
    "mesh": "ARGWfDressRugs02",
    "type": "STAT",
    "slot": null,
@@ -700,7 +745,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/90ccd18300a4f6d5",
+   "id": "show-woven-floating/a809bb8ce509cb56",
    "mesh": "ARGWfDressRugs13",
    "type": "STAT",
    "slot": null,
@@ -715,7 +760,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/9edbcb0a174fa1c1",
+   "id": "show-woven-floating/e5d3cfc2edcadf8b",
    "mesh": "ARGWfDressMats30",
    "type": "STAT",
    "slot": null,
@@ -730,7 +775,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/3e05103e44ee29ac",
+   "id": "show-woven-floating/c593ca0d0c6d8cca",
    "mesh": "ARGWfDressMats04",
    "type": "STAT",
    "slot": null,
@@ -743,13 +788,28 @@
    "scale": 1.0,
    "section": "reed-island/HomeRoom",
    "taken": false
+  },
+  {
+   "id": "show-woven-floating/a3896df6a0db2931",
+   "mesh": "ARGWfDressHomeroomstraw00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 31649,
+  "triangles": 39412,
   "draws": 8,
-  "placed": 27,
+  "placed": 31,
   "models": 2,
-  "solids": 42
+  "solids": 46
  }
 }

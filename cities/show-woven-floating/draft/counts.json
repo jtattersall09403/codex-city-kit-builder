@@ -3,24 +3,24 @@
   0.0,
   0.0
  ],
- "placements": 754,
- "models": 292,
- "sheets": 17,
+ "placements": 760,
+ "models": 345,
+ "sheets": 27,
  "rooms": 12,
  "doors": 10,
  "triangles": {
-  "reed-island": 271937,
-  "book-bells": 185688,
-  "leviathan-camp": 223235,
-  "lantern-inn": 147445,
-  "tower-and-shell": 235202
+  "reed-island": 427977,
+  "book-bells": 289263,
+  "leviathan-camp": 349529,
+  "lantern-inn": 229100,
+  "tower-and-shell": 337098
  },
  "draws": {
-  "reed-island": 512,
-  "book-bells": 150,
-  "leviathan-camp": 348,
-  "lantern-inn": 202,
-  "tower-and-shell": 267
+  "reed-island": 534,
+  "book-bells": 161,
+  "leviathan-camp": 361,
+  "lantern-inn": 212,
+  "tower-and-shell": 276
  },
- "solids": 2664
+ "solids": 2665
 }

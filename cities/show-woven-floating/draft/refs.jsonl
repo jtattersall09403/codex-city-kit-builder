@@ -22,6 +22,7 @@
 {"id": "show-woven-floating/8951db798cddfa08", "key": "ARGWfStallShade", "section": "reed-island", "pos": [266.0, -560.0, 43.4], "turn": -2.75, "scale": 1.0, "what": "a mat on four poles over the counter"}
 {"id": "show-woven-floating/a1da0097794bca38", "key": "ARGWfStrings", "section": "reed-island", "pos": [291.4, -498.5, 203.0], "turn": -2.75, "scale": 1.0, "what": "shells on cords under the shade"}
 {"id": "show-woven-floating/be5457b6c0401759", "key": "ARGWfUnder", "section": "reed-island", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "ropes to the anchors, and what hangs in the cool under the island"}
+{"id": "show-woven-floating/57eaad627ec052be", "key": "ARGWfEdgeRope", "section": "reed-island", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "posts and a slack rope along the island's edge"}
 {"id": "show-woven-floating/da93656cc6abd630", "key": "ARGWfIslandHome", "section": "reed-island", "pos": [1372.0, -518.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "an island of cut reed"}
 {"id": "show-woven-floating/de51333cb4d277f2", "key": "ARGWfFamilyHome", "section": "reed-island", "pos": [1442.0, -483.0, 43.4], "turn": 2.733185, "scale": 1.0, "what": "a family's house: a dome of thatch"}
 {"id": "show-woven-floating/7d98010a345fd836", "key": "ARGWfRackHome", "section": "reed-island", "pos": [1274.0, -224.0, 43.4], "turn": -2.9, "scale": 1.0, "what": "a rack of split fish"}
@@ -62,6 +63,9 @@
 {"id": "show-woven-floating/2a1398d97cc62528", "key": "ARGWfLampPost", "section": "reed-island", "pos": [1204.0, -273.0, 43.4], "turn": -2.2, "scale": 1.0, "what": "a gourd lamp on a post"}
 {"id": "show-woven-floating/b6ea0d7254ab5cfd", "key": "ARGWfLeafMat", "section": "reed-island", "pos": [-28.6, -275.5, 43.4], "turn": -0.28, "scale": 1.0, "what": "a door of mat in a pole frame"}
 {"id": "show-woven-floating/ae8c272496a7077b", "key": "ARGWfLeafMat", "section": "reed-island", "pos": [1252.5, -565.0, 43.4], "turn": 1.162389, "scale": 1.0, "what": "a door of mat in a pole frame"}
+{"id": "show-woven-floating/9da83d739b6513f5", "key": "ARGWfReedsMoot", "section": "reed-island", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "loose reed"}
+{"id": "show-woven-floating/006df6a9a6a3ad9a", "key": "ARGWfReedsHome", "section": "reed-island", "pos": [1372.0, -518.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "loose reed"}
+{"id": "show-woven-floating/f89a6d41b269d01d", "key": "ARGWfReedsCook", "section": "reed-island", "pos": [910.0, 728.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "loose reed"}
 {"id": "show-woven-floating/e9d89c5c1ae27111", "key": "ARGWfDressBaskets", "section": "reed-island", "pos": [-164.7, -346.7, 43.4], "turn": -0.28, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
 {"id": "show-woven-floating/6e80eb2338f41933", "key": "ARGWfDressJars", "section": "reed-island", "pos": [-97.4, -327.3, 43.4], "turn": -0.28, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
 {"id": "show-woven-floating/8ccd70e1fe45250d", "key": "ARGWfDressJars", "section": "reed-island", "pos": [1294.5, -626.9, 43.4], "turn": 1.162389, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
@@ -324,6 +328,7 @@
 {"id": "show-woven-floating/61031bbf1c1cb7ba", "key": "ARGWfLilies0", "section": "book-bells", "pos": [15288.0, -1008.0, 0.0], "turn": -0.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
 {"id": "show-woven-floating/73d6e9a751bbd289", "key": "ARGWfLilies1", "section": "book-bells", "pos": [14938.0, -1092.0, 0.0], "turn": -2.0, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
 {"id": "show-woven-floating/478c1dbd86155832", "key": "ARGWfLilies0", "section": "book-bells", "pos": [12950.0, 252.0, 0.0], "turn": -1.0, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/6335abc459a1b556", "key": "ARGWfBeastBack", "section": "leviathan-camp", "pos": [0.0, 14154.0, 42.0], "turn": -0.0, "scale": 1.0, "what": "the bones of its back, along the ridge"}
 {"id": "show-woven-floating/330fe5a1a960f672", "key": "ARGWfBeastHouse", "section": "leviathan-camp", "pos": [0.0, 14154.0, 42.0], "turn": -0.0, "scale": 1.0, "what": "the beast's own ribs, with hides stretched over them"}
 {"id": "show-woven-floating/a9ba2a4c52dd622b", "key": "ARGWfSkull", "section": "leviathan-camp", "pos": [-634.6, 14188.4, 36.5], "turn": -1.944505, "scale": 1.0, "what": "the leviathan's skull"}
 {"id": "show-woven-floating/bdab956f3f0bb99b", "key": "ARGWfNeck", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the bones of its neck"}
@@ -338,6 +343,7 @@
 {"id": "show-woven-floating/0f318b77c4283d8e", "key": "ARGWfLeafSkin", "section": "leviathan-camp", "pos": [-577.2, 13978.4, 42.0], "turn": 1.037088, "scale": 1.0, "what": "a door of hide in a pole frame"}
 {"id": "show-woven-floating/22165f347b55cfd1", "key": "ARGWfBankFoot", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "stones at the bank's foot"}
 {"id": "show-woven-floating/dbdbfd1df39bf8c1", "key": "ARGWfFalseBank", "section": "leviathan-camp", "pos": [0.0, 13972.0, 23.8], "turn": -0.0, "scale": 1.0, "what": "a river bank of turf over wattle, with a gallery behind it and slits to shoot by"}
+{"id": "show-woven-floating/a90f11278fcc1f6a", "key": "ARGWfBankGrass", "section": "leviathan-camp", "pos": [0.0, 13972.0, 23.8], "turn": -0.0, "scale": 1.0, "what": "the grass that has grown on it"}
 {"id": "show-woven-floating/720bb1970f744518", "key": "ARGWfHuntersHut", "section": "leviathan-camp", "pos": [742.0, 14203.0, 33.6], "turn": 2.783185, "scale": 1.0, "what": "a hut of tied cattail"}
 {"id": "show-woven-floating/2c69cbb3e69f3a9b", "key": "ARGWfLeafSkin", "section": "leviathan-camp", "pos": [594.5, 14147.8, 33.6], "turn": 1.212389, "scale": 1.0, "what": "a door of hide in a pole frame"}
 {"id": "show-woven-floating/420b26b8cec58a07", "key": "ARGWfLeanTo", "section": "leviathan-camp", "pos": [602.0, 14532.0, 29.4], "turn": -1.25, "scale": 1.0, "what": "a slope of thatch, open to the camp"}
@@ -530,7 +536,7 @@
 {"id": "show-woven-floating/854b4322e9642597", "key": "ARGWfCreelB", "section": "lantern-inn", "pos": [28434.0, -917.0, 42.0], "turn": -0.4, "scale": 1.0, "what": "an eel trap on its side"}
 {"id": "show-woven-floating/ce7ab9b7520d457b", "key": "ARGWfNetDryLI", "section": "lantern-inn", "pos": [28322.0, -1074.5, 42.0], "turn": -0.0, "scale": 1.0, "what": "a net hung to dry"}
 {"id": "show-woven-floating/272118fb99400c90", "key": "ARGWfMoss", "section": "lantern-inn", "pos": [28000.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "weed that hangs along the landing and the raft"}
-{"id": "show-woven-floating/70bf8ffb94ebb9a0", "key": "ARGWfInnSign", "section": "lantern-inn", "pos": [27879.6, -420.0, 32.2], "turn": 1.570796, "scale": 1.0, "what": "the sign of an inn: a bush of straw and a great cup"}
+{"id": "show-woven-floating/66f7981c77897132", "key": "ARGWfInnSign", "section": "lantern-inn", "pos": [27856.5, -442.4, 32.2], "turn": 1.570796, "scale": 1.0, "what": "the sign of an inn: a bush of straw and a great cup"}
 {"id": "show-woven-floating/ac32c93ac9233eb0", "key": "ARGWfTableRaft", "section": "lantern-inn", "pos": [27839.0, -427.0, 32.2], "turn": -0.2, "scale": 1.0, "what": "a table on the raft for the inn's guests"}
 {"id": "show-woven-floating/6ee303559cdfd5aa", "key": "ARGWfDrumSeat", "section": "lantern-inn", "pos": [27881.8, -390.9, 32.2], "turn": -0.7, "scale": 1.0, "what": "a drum of bound reed to sit on"}
 {"id": "show-woven-floating/c8a9d58c9fffada1", "key": "ARGWfDrumSeat", "section": "lantern-inn", "pos": [27786.3, -407.9, 32.2], "turn": -2.794395, "scale": 1.0, "what": "a drum of bound reed to sit on"}
@@ -654,7 +660,7 @@
 {"id": "show-woven-floating/1baa1e285628e674", "key": "ARGWfRackLong", "section": "tower-and-shell", "pos": [13958.0, 14518.0, 45.1], "turn": -1.2, "scale": 1.0, "what": "a rack of split fish"}
 {"id": "show-woven-floating/34bd1ebc01dc805b", "key": "ARGWfMatRice", "section": "tower-and-shell", "pos": [13608.0, 14042.0, 42.0], "turn": -0.35, "scale": 1.0, "what": "saltrice spread on a mat to dry"}
 {"id": "show-woven-floating/9afc9140a365143d", "key": "ARGWfBenchLong", "section": "tower-and-shell", "pos": [13097.0, 14042.0, 39.2], "turn": 1.2, "scale": 1.0, "what": "a bench of bundled reed"}
-{"id": "show-woven-floating/8f06d09a17d9a64f", "key": "ARGWfBedLong", "section": "tower-and-shell", "pos": [13370.0, 13328.0, 0.0], "turn": -0.25, "scale": 1.0, "what": "a garden afloat: lake mud in a frame of reed"}
+{"id": "show-woven-floating/228d9b400c4fbc2f", "key": "ARGWfBedLongTAS", "section": "tower-and-shell", "pos": [13370.0, 13328.0, 0.0], "turn": -0.25, "scale": 1.0, "what": "a garden afloat: lake mud in a frame of reed"}
 {"id": "show-woven-floating/2c9ac4855c913a05", "key": "ARGWfBoatNew", "section": "tower-and-shell", "pos": [13916.0, 13538.0, 0.0], "turn": -0.5, "scale": 1.0, "what": "a boat of bundled reed"}
 {"id": "show-woven-floating/89d277cd648aa3cd", "key": "ARGWfBoatNew", "section": "tower-and-shell", "pos": [14588.0, 14112.0, 0.0], "turn": -1.2, "scale": 1.0, "what": "a boat of bundled reed"}
 {"id": "show-woven-floating/47ce513c88abeb38", "key": "ARGWfClamNet", "section": "tower-and-shell", "pos": [15022.0, 14070.0, 14.0], "turn": -0.0, "scale": 1.0, "what": "clams kept wet in a net"}

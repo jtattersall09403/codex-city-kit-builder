@@ -196,18 +196,18 @@
    50.4,
    4.2
   ],
-  "turn": 2.2124,
+  "turn": -2.2408,
   "middle": [
    66.5,
    50.4,
    78.4
   ],
   "arrival": [
-   128.2,
-   4.3,
+   6.1,
+   2.6,
    4.2
   ],
-  "facing": 2.2124,
+  "facing": -2.2408,
   "what": "down to the bell",
   "partner": "bell-sleeve"
  },
@@ -432,22 +432,22 @@
   "key": "ARGWfLeafStore",
   "room": "rooms/LanternRoom",
   "pos": [
-   -108.5,
-   -164.5,
+   105.0,
+   -126.0,
    4.2
   ],
-  "turn": -2.4708,
+  "turn": -2.1908,
   "middle": [
-   -108.5,
-   -164.5,
+   105.0,
+   -126.0,
    78.4
   ],
   "arrival": [
-   -156.4,
-   -224.8,
+   42.3,
+   -170.7,
    4.2
   ],
-  "facing": -2.4708,
+  "facing": -2.1908,
   "what": "down to the store in the hull",
   "partner": "store-ladder"
  },

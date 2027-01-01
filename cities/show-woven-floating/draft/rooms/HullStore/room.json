@@ -70,14 +70,14 @@
  ],
  "bounds": {
   "lo": [
-   -4.25,
-   -2.407,
+   -4.275,
+   -2.461,
    -0.11
   ],
   "hi": [
-   4.377,
+   4.212,
    2.522,
-   2.519
+   2.542
   ]
  },
  "zones": [
@@ -142,7 +142,7 @@
    "id": "store1-spot",
    "position": [
     -2.9,
-    1.945,
+    1.908,
     0.0,
     0.0
    ],
@@ -174,7 +174,7 @@
    "id": "store3-spot",
    "position": [
     -2.9,
-    -0.836,
+    -0.875,
     0.0,
     -3.142
    ],
@@ -264,9 +264,9 @@
   {
    "kind": "lantern",
    "at": [
-    -2.5,
-    -1.35,
-    1.5
+    -1.75,
+    -1.55,
+    1.26
    ],
    "light": true,
    "id": "lamp3",
@@ -307,7 +307,37 @@
    "section": "lantern-inn/HullStore"
   },
   {
-   "id": "show-woven-floating/08bfc7b18095e778",
+   "id": "show-woven-floating/a972ee77bd6f676f",
+   "mesh": "ARGWfDressHullstorerollsa00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.55,
+    -1.32,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/af5102d5d7a4235b",
+   "mesh": "ARGWfDressHullstorerollsb00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.2,
+    -1.42,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/a1f62d1bf2727b2f",
    "mesh": "ARGWfDressCrate18",
    "type": "STAT",
    "slot": null,
@@ -322,7 +352,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/88f9444cad5335d0",
+   "id": "show-woven-floating/581c44f5388816bf",
    "mesh": "ARGWfDressCrate18",
    "type": "STAT",
    "slot": null,
@@ -337,7 +367,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/55a07058a4eb8a94",
+   "id": "show-woven-floating/ce6403a33697aa96",
    "mesh": "ARGWfDressCrate00",
    "type": "STAT",
    "slot": null,
@@ -352,7 +382,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/88f1a84739b8e27f",
+   "id": "show-woven-floating/0f3355c98aa2c12f",
    "mesh": "ARGWfDressSacks18",
    "type": "STAT",
    "slot": null,
@@ -367,7 +397,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/e4993ce7c30e2713",
+   "id": "show-woven-floating/b3b9e0e9c786abc3",
    "mesh": "ARGWfDressCoils00",
    "type": "STAT",
    "slot": null,
@@ -382,7 +412,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/91f8aa56ca3eab78",
+   "id": "show-woven-floating/58fdab66092029e1",
    "mesh": "ARGWfDressCoils18",
    "type": "STAT",
    "slot": null,
@@ -397,7 +427,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/f1842780cd988976",
+   "id": "show-woven-floating/d539fedad9706bc5",
    "mesh": "ARGWfDressNetting00",
    "type": "STAT",
    "slot": null,
@@ -410,13 +440,28 @@
    "scale": 1.0,
    "section": "lantern-inn/HullStore",
    "taken": false
+  },
+  {
+   "id": "show-woven-floating/524ddbbad0af6776",
+   "mesh": "ARGWfDressHullstorestraw00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 33106,
-  "draws": 9,
-  "placed": 9,
+  "triangles": 34674,
+  "draws": 11,
+  "placed": 12,
   "models": 2,
-  "solids": 85
+  "solids": 83
  }
 }

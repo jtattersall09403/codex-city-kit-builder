@@ -77,10 +77,10 @@
   "lo": [
    -4.5,
    -4.66,
-   -0.336
+   -0.328
   ],
   "hi": [
-   4.536,
+   4.5,
    4.5,
    8.96
   ]
@@ -193,8 +193,8 @@
    "role": "store",
    "id": "jar2-spot",
    "position": [
-    1.094,
-    -3.528,
+    1.112,
+    -3.585,
     0.0,
     0.301
    ],
@@ -225,8 +225,8 @@
    "role": "store",
    "id": "masks-spot",
    "position": [
-    1.276,
-    -2.851,
+    1.3,
+    -2.906,
     0.0,
     0.421
    ],
@@ -493,14 +493,44 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/e258dc6fc978ce46",
+   "id": "show-woven-floating/8194bb9fe41cc0d2",
+   "mesh": "ARGWfDressRiderroombedbed107",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.189,
+    1.317,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/8afaa1a3c20bc767",
+   "mesh": "ARGWfDressRiderroombedbed212",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.014,
+    -1.679,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/ad910f7aa74a311b",
    "mesh": "ARGWfFace0",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.307,
-    1.647,
-    3.016
+    2.388,
+    1.705,
+    3.064
    ],
    "yaw": -0.0,
    "scale": 1.0,
@@ -508,14 +538,14 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/90718b026ce91f6e",
+   "id": "show-woven-floating/3d33aeeb7231c40b",
    "mesh": "ARGWfFace1",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.777,
-    1.758,
-    3.674
+    1.847,
+    1.827,
+    3.726
    ],
    "yaw": -0.0,
    "scale": 1.0,
@@ -523,14 +553,14 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/37fadbf9f4bd9b99",
+   "id": "show-woven-floating/de62a976dfcf2eb4",
    "mesh": "ARGWfFace2",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.527,
-    2.091,
-    3.502
+    1.585,
+    2.17,
+    3.552
    ],
    "yaw": -0.0,
    "scale": 1.0,
@@ -538,14 +568,14 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/9111ab93bd3070fc",
+   "id": "show-woven-floating/3f53660bf1fcb9a9",
    "mesh": "ARGWfFace3",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.016,
-    1.996,
-    4.162
+    1.06,
+    2.082,
+    4.214
    ],
    "yaw": -0.0,
    "scale": 1.0,
@@ -553,14 +583,14 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/8bb3aad60e5f4d66",
+   "id": "show-woven-floating/d7a093053029f276",
    "mesh": "ARGWfFace4",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.714,
-    2.222,
-    3.989
+    0.743,
+    2.314,
+    4.041
    ],
    "yaw": -0.0,
    "scale": 1.0,
@@ -568,26 +598,41 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/9fd33e16315f3e78",
+   "id": "show-woven-floating/15569c6d12ff8b4c",
    "mesh": "ARGWfFace5",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.296,
-    1.949,
-    4.65
+    0.311,
+    2.044,
+    4.704
    ],
    "yaw": -0.0,
    "scale": 1.0,
    "section": "book-bells/RiderRoom",
    "taken": true
+  },
+  {
+   "id": "show-woven-floating/73bdf946e4ffa276",
+   "mesh": "ARGWfDressRiderroomstraw00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 67320,
-  "draws": 8,
-  "placed": 15,
+  "triangles": 80150,
+  "draws": 12,
+  "placed": 18,
   "models": 2,
-  "solids": 78
+  "solids": 82
  }
 }

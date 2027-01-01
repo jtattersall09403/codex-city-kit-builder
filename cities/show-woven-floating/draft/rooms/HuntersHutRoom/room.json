@@ -75,11 +75,11 @@
   "lo": [
    -2.14,
    -2.36,
-   -0.271
+   -0.315
   ],
   "hi": [
    2.14,
-   2.161,
+   2.14,
    2.66
   ]
  },
@@ -175,8 +175,8 @@
    "role": "store",
    "id": "jar-spot",
    "position": [
-    1.485,
-    -0.811,
+    1.452,
+    -0.793,
     0.0,
     -2.071
    ],
@@ -191,8 +191,8 @@
    "role": "store",
    "id": "basket-spot",
    "position": [
-    -1.496,
-    -0.801,
+    -1.468,
+    -0.786,
     0.0,
     -4.221
    ],
@@ -308,7 +308,37 @@
    "section": "leviathan-camp/HuntersHutRoom"
   },
   {
-   "id": "show-woven-floating/1f6a510586f4cb98",
+   "id": "show-woven-floating/6374069e5c7a8d0d",
+   "mesh": "ARGWfDressHuntershutroombedbed129",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.37,
+    0.612,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/2da378338d63ec51",
+   "mesh": "ARGWfDressHuntershutroombedbed207",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.369,
+    0.614,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/024cb7b52d538583",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -323,7 +353,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/800d75a6cca9ca08",
+   "id": "show-woven-floating/38e40743539eff3a",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -338,8 +368,8 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/13525a3934a922ec",
-   "mesh": "ARGWfHungHerb1",
+   "id": "show-woven-floating/f7cb964a48b4f960",
+   "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -353,68 +383,8 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ae6e2cfbc4df2e66",
-   "mesh": "ARGWfHungHerb2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.352,
-    1.104,
-    1.871
-   ],
-   "yaw": -0.33886,
-   "scale": 1.0,
-   "section": "leviathan-camp/HuntersHutRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/0ccd3b2b10ec2d43",
-   "mesh": "ARGWfHungHerb2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.198,
-    -0.243,
-    1.902
-   ],
-   "yaw": -2.15683,
-   "scale": 1.0,
-   "section": "leviathan-camp/HuntersHutRoom",
-   "taken": true
-  },
-  {
    "id": "show-woven-floating/133e4a553ff71e29",
    "mesh": "ARGWfHungHerb3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.598,
-    0.994,
-    1.872
-   ],
-   "yaw": -0.28447,
-   "scale": 1.0,
-   "section": "leviathan-camp/HuntersHutRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/7bbf5f5dca05054f",
-   "mesh": "ARGWfHungHerb3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.16,
-    0.02,
-    1.872
-   ],
-   "yaw": 0.07889,
-   "scale": 1.0,
-   "section": "leviathan-camp/HuntersHutRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/a96339cebaf45b53",
-   "mesh": "ARGWfHungHerb0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -428,7 +398,67 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/f2d88766df18dc6a",
+   "id": "show-woven-floating/ca15afc578447758",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.352,
+    1.104,
+    1.871
+   ],
+   "yaw": -0.33886,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/f929d0bf983b206f",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.198,
+    -0.243,
+    1.902
+   ],
+   "yaw": -2.15683,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/efb59cb9951565f9",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.598,
+    0.994,
+    1.872
+   ],
+   "yaw": -0.28447,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/e6daf507b233c45d",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.16,
+    0.02,
+    1.872
+   ],
+   "yaw": 0.07889,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/c4ed2d73b6b47eaa",
    "mesh": "ARGWfDressBaskets02",
    "type": "STAT",
    "slot": null,
@@ -443,7 +473,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/5d367d8e5aa80b4e",
+   "id": "show-woven-floating/471e4aadea696c6f",
    "mesh": "ARGWfDressMats07",
    "type": "STAT",
    "slot": null,
@@ -458,7 +488,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/2d8c27cd95f61d8e",
+   "id": "show-woven-floating/fefb7a1a38a40c0a",
    "mesh": "ARGWfDressCoils10",
    "type": "STAT",
    "slot": null,
@@ -473,7 +503,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/3d14ff4fc5b36b6d",
+   "id": "show-woven-floating/849a0d7446056aaa",
    "mesh": "ARGWfDressRugs01",
    "type": "STAT",
    "slot": null,
@@ -486,12 +516,27 @@
    "scale": 1.0,
    "section": "leviathan-camp/HuntersHutRoom",
    "taken": false
+  },
+  {
+   "id": "show-woven-floating/43fa7c1588af95e9",
+   "mesh": "ARGWfDressHuntershutroomstraw00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 22961,
-  "draws": 8,
-  "placed": 14,
+  "triangles": 38515,
+  "draws": 11,
+  "placed": 17,
   "models": 2,
   "solids": 40
  }

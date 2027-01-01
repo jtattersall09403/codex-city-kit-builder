@@ -81,8 +81,8 @@
   ],
   "hi": [
    5.219,
-   2.772,
-   4.288
+   3.022,
+   4.474
   ]
  },
  "zones": [
@@ -325,10 +325,10 @@
    "role": "store",
    "id": "store3-spot",
    "position": [
-    -3.933,
-    -1.003,
+    -3.452,
+    -0.855,
     0.0,
-    -2.774
+    -2.867
    ],
    "extent": [
     0.52,
@@ -341,8 +341,8 @@
    "role": "store",
    "id": "store4-spot",
    "position": [
-    -4.389,
-    0.184,
+    -4.396,
+    0.201,
     0.0,
     0.367
    ],
@@ -421,8 +421,8 @@
    "role": "store",
    "id": "store9-spot",
    "position": [
-    1.853,
-    -0.273,
+    1.857,
+    -0.229,
     0.0,
     -3.229
    ],
@@ -532,9 +532,9 @@
   {
    "kind": "lantern",
    "at": [
-    -6.611,
-    -1.543,
-    2.033
+    -5.87,
+    -1.173,
+    2.219
    ],
    "light": true,
    "id": "lamp1",
@@ -543,9 +543,9 @@
   {
    "kind": "lantern",
    "at": [
-    -3.931,
-    -0.427,
-    2.606
+    -3.404,
+    -0.265,
+    2.681
    ],
    "light": true,
    "id": "lamp2",
@@ -623,7 +623,67 @@
    "section": "leviathan-camp/RibHall"
   },
   {
-   "id": "show-woven-floating/7705d7d5d4555de7",
+   "id": "show-woven-floating/1c39cf120cb9d08e",
+   "mesh": "ARGWfDressRibhallbedbed102",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.659,
+    0.592,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/12b9dbc02ad592ff",
+   "mesh": "ARGWfDressRibhallbedbed300",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.775,
+    1.979,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/6a0f79f0ceb46725",
+   "mesh": "ARGWfDressRibhallbedbed535",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.439,
+    1.413,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/3178cdf9659dbbb2",
+   "mesh": "ARGWfDressRibhallbedbed617",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.775,
+    -1.688,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/5a3c64726eb74ac5",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -638,7 +698,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/c2b307fcc54925f2",
+   "id": "show-woven-floating/faae49501114702f",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -653,7 +713,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/470fc400d9fa593e",
+   "id": "show-woven-floating/52fec517951c2270",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -668,7 +728,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/40c5295208aac1ae",
+   "id": "show-woven-floating/ae0db397683d3bc7",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -683,7 +743,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/5a3c64726eb74ac5",
+   "id": "show-woven-floating/025498f4aeead685",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -698,7 +758,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/faae49501114702f",
+   "id": "show-woven-floating/ed62674d0114266d",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -713,7 +773,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/52fec517951c2270",
+   "id": "show-woven-floating/ce1041c2ad67c4da",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -728,7 +788,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ae0db397683d3bc7",
+   "id": "show-woven-floating/3dc19e224c9583f1",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -743,7 +803,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/025498f4aeead685",
+   "id": "show-woven-floating/e37c476d7d9d6665",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -758,7 +818,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ed62674d0114266d",
+   "id": "show-woven-floating/33b7fd859b52711a",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -773,7 +833,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ce1041c2ad67c4da",
+   "id": "show-woven-floating/86928f7116e46299",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -788,7 +848,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/30d70bd34e2f761c",
+   "id": "show-woven-floating/686f9b7fd4916288",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -803,7 +863,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/f231ef7bd08e095c",
+   "id": "show-woven-floating/ebeaf2016842f9fb",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -818,7 +878,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/c50c344c217283b3",
+   "id": "show-woven-floating/cf3b6141e397bcef",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -833,7 +893,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/594c0067c4742d76",
+   "id": "show-woven-floating/11945c1d3097de2f",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -848,7 +908,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/686f9b7fd4916288",
+   "id": "show-woven-floating/b8df0492ad2f40f8",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -863,7 +923,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ebeaf2016842f9fb",
+   "id": "show-woven-floating/f9f766788765fddb",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -878,7 +938,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/cf3b6141e397bcef",
+   "id": "show-woven-floating/3581a4daf482f116",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -893,7 +953,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/11945c1d3097de2f",
+   "id": "show-woven-floating/d0c03524bcd2107b",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -908,7 +968,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/b8df0492ad2f40f8",
+   "id": "show-woven-floating/d3a9093d3db3599d",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -923,7 +983,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/f9f766788765fddb",
+   "id": "show-woven-floating/c6b1596893ef3df8",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -938,7 +998,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/95f7e80ec132684d",
+   "id": "show-woven-floating/a018e782c71018df",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -953,7 +1013,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/efa5e3e80ae93520",
+   "id": "show-woven-floating/bbcb7802166b5f7c",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -968,7 +1028,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/8cca8a7b78849e6d",
+   "id": "show-woven-floating/084ddde0bac96bdb",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -983,7 +1043,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/0f8a6a1e84a7f5b6",
+   "id": "show-woven-floating/f2264cce5d0923e1",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -998,7 +1058,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/a018e782c71018df",
+   "id": "show-woven-floating/1013904c3294ac3f",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -1013,7 +1073,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/bbcb7802166b5f7c",
+   "id": "show-woven-floating/54228ec4621b9bbc",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -1028,7 +1088,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/084ddde0bac96bdb",
+   "id": "show-woven-floating/058c838debb5e8b9",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -1043,7 +1103,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/58ebf20ebc03a151",
+   "id": "show-woven-floating/2c6040b91b3d946d",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -1058,52 +1118,67 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/4820cf4030dcb8ee",
+   "id": "show-woven-floating/61915b27ab1e297a",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.439,
-    1.478,
-    3.045
+    -4.236,
+    -2.038,
+    2.802
    ],
-   "yaw": 2.46637,
+   "yaw": -1.239,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/4de7d21af1b26a10",
+   "id": "show-woven-floating/c147d2c46a939ac9",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.707,
-    1.404,
-    2.791
+    -2.672,
+    1.43,
+    3.043
    ],
-   "yaw": 2.73813,
+   "yaw": 1.0244,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/8b1f81af70cebe5a",
+   "id": "show-woven-floating/31e443fcd7dacc3f",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
    "position": [
-    3.745,
-    1.09,
-    2.635
+    2.443,
+    1.483,
+    2.874
    ],
-   "yaw": 2.5004,
+   "yaw": -2.5458,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/2c6040b91b3d946d",
+   "id": "show-woven-floating/e8bd63da939773c0",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.261,
+    1.236,
+    2.673
+   ],
+   "yaw": 1.80855,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/18b45b50503c3e5a",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -1118,7 +1193,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/61915b27ab1e297a",
+   "id": "show-woven-floating/a4fc3ccf9556dd4a",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -1133,7 +1208,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/e6090ba1162978db",
+   "id": "show-woven-floating/a97a000e48ab6151",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1148,22 +1223,52 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/308b74a886c8f744",
+   "id": "show-woven-floating/ea662745e593a2b1",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.974,
-    1.323,
-    2.725
+    -2.439,
+    1.478,
+    3.045
    ],
-   "yaw": -0.54306,
+   "yaw": 2.46637,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/6c2f3f603e246133",
+   "id": "show-woven-floating/724f4967b3c5588a",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.907,
+    1.588,
+    3.108
+   ],
+   "yaw": 0.53505,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/994342cd1b02302b",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.707,
+    1.404,
+    2.791
+   ],
+   "yaw": 2.73813,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/e4d3a4e23f8a88e3",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1178,7 +1283,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/5ef1759e1412839f",
+   "id": "show-woven-floating/a92957a2121350b7",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1193,7 +1298,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/e0ecda9461905680",
+   "id": "show-woven-floating/972161441044b6c6",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1208,7 +1313,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/a97a000e48ab6151",
+   "id": "show-woven-floating/cca80e8a327b034f",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1223,7 +1328,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ea662745e593a2b1",
+   "id": "show-woven-floating/96c080d53a114346",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1238,7 +1343,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/c26e891bcabf57c0",
+   "id": "show-woven-floating/fec27d8c45a179ff",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -1253,22 +1358,37 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/12cace59f80a3dc9",
+   "id": "show-woven-floating/05677db916180b8b",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
    "position": [
-    3.261,
-    1.236,
-    2.673
+    2.974,
+    1.323,
+    2.725
    ],
-   "yaw": 1.80855,
+   "yaw": -0.54306,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/14516b11c9080d4d",
+   "id": "show-woven-floating/4f963a06072d52a1",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.745,
+    1.09,
+    2.635
+   ],
+   "yaw": 2.5004,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/b82860767d69d916",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -1283,112 +1403,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/e4495eda3904036c",
-   "mesh": "ARGWfHungHerb0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -4.236,
-    -2.038,
-    2.802
-   ],
-   "yaw": -1.239,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/dd84d2354cbbfd8c",
-   "mesh": "ARGWfHungHerb0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.672,
-    1.43,
-    3.043
-   ],
-   "yaw": 1.0244,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/e6c687908042f93d",
-   "mesh": "ARGWfHungHerb0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.907,
-    1.588,
-    3.108
-   ],
-   "yaw": 0.53505,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/53d3fd5516341099",
-   "mesh": "ARGWfHungHerb0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    2.443,
-    1.483,
-    2.874
-   ],
-   "yaw": -2.5458,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/e68d912318d23897",
-   "mesh": "ARGWfHungHerb0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.045,
-    1.43,
-    3.154
-   ],
-   "yaw": -1.54287,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/a6ec7ec878826e18",
-   "mesh": "ARGWfHungHerb0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.527,
-    -1.08,
-    3.082
-   ],
-   "yaw": -1.16319,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/3b0d7ab2a3bcc2a1",
-   "mesh": "ARGWfHungHerb0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    1.461,
-    1.314,
-    2.985
-   ],
-   "yaw": -2.53791,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/562ba3104b2bfaa7",
+   "id": "show-woven-floating/f03c8e916e87cffa",
    "mesh": "ARGWfDressJars03",
    "type": "STAT",
    "slot": null,
@@ -1403,7 +1418,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/8cf1b4d80fd08993",
+   "id": "show-woven-floating/9a79d951a46456ba",
    "mesh": "ARGWfDressSacks35",
    "type": "STAT",
    "slot": null,
@@ -1418,7 +1433,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/ae0c32031b4492cf",
+   "id": "show-woven-floating/5f1dbf84aec9c58f",
    "mesh": "ARGWfDressSacks00",
    "type": "STAT",
    "slot": null,
@@ -1433,7 +1448,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/317315900858a09f",
+   "id": "show-woven-floating/aba6a94c5a78018c",
    "mesh": "ARGWfDressBaskets02",
    "type": "STAT",
    "slot": null,
@@ -1448,7 +1463,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/2f8b8a8580c4de49",
+   "id": "show-woven-floating/de0234790fa287e7",
    "mesh": "ARGWfDressBaskets17",
    "type": "STAT",
    "slot": null,
@@ -1463,7 +1478,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/0beba4a223346a4d",
+   "id": "show-woven-floating/7500ea201a836b52",
    "mesh": "ARGWfDressMats02",
    "type": "STAT",
    "slot": null,
@@ -1478,7 +1493,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/fc736034ff54d1fb",
+   "id": "show-woven-floating/7b01f57ff3c80b40",
    "mesh": "ARGWfDressMats17",
    "type": "STAT",
    "slot": null,
@@ -1493,7 +1508,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/d747fb2228a4920c",
+   "id": "show-woven-floating/9d668e6b41774fa6",
    "mesh": "ARGWfDressNetting21",
    "type": "STAT",
    "slot": null,
@@ -1508,7 +1523,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/6d5ed019788a2a70",
+   "id": "show-woven-floating/a7f5e1a31c5caf75",
    "mesh": "ARGWfDressCoils20",
    "type": "STAT",
    "slot": null,
@@ -1523,7 +1538,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/e615aaa9f4dc71b8",
+   "id": "show-woven-floating/160b979b22b16d17",
    "mesh": "ARGWfDressRugs02",
    "type": "STAT",
    "slot": null,
@@ -1538,7 +1553,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/3e13bc8f3e8bcfec",
+   "id": "show-woven-floating/8ac89915bfb549fc",
    "mesh": "ARGWfDressRugs35",
    "type": "STAT",
    "slot": null,
@@ -1553,7 +1568,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/4703c945f710b26b",
+   "id": "show-woven-floating/e15b8194843e380f",
    "mesh": "ARGWfDressRugs03",
    "type": "STAT",
    "slot": null,
@@ -1568,7 +1583,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/1ae1d71013c38a61",
+   "id": "show-woven-floating/910824aa66ab802d",
    "mesh": "ARGWfHungMeat0",
    "type": "STAT",
    "slot": null,
@@ -1583,7 +1598,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/910824aa66ab802d",
+   "id": "show-woven-floating/06eff2e9ca95e8a6",
    "mesh": "ARGWfHungMeat0",
    "type": "STAT",
    "slot": null,
@@ -1598,7 +1613,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/06eff2e9ca95e8a6",
+   "id": "show-woven-floating/44badfe8fc230d62",
    "mesh": "ARGWfHungMeat0",
    "type": "STAT",
    "slot": null,
@@ -1613,7 +1628,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/44badfe8fc230d62",
+   "id": "show-woven-floating/ee65e2a2ccdb131d",
    "mesh": "ARGWfHungMeat0",
    "type": "STAT",
    "slot": null,
@@ -1628,7 +1643,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ee65e2a2ccdb131d",
+   "id": "show-woven-floating/b7149943db1f31ea",
    "mesh": "ARGWfHungMeat0",
    "type": "STAT",
    "slot": null,
@@ -1643,7 +1658,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/b7149943db1f31ea",
+   "id": "show-woven-floating/279975697e527dd7",
    "mesh": "ARGWfHungMeat0",
    "type": "STAT",
    "slot": null,
@@ -1658,7 +1673,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/279975697e527dd7",
+   "id": "show-woven-floating/b74ae5ca077fd2c6",
    "mesh": "ARGWfHungMeat0",
    "type": "STAT",
    "slot": null,
@@ -1673,7 +1688,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/9c8e8fbbd9fb5274",
+   "id": "show-woven-floating/df81d34955717266",
    "mesh": "ARGWfHungHerb4",
    "type": "STAT",
    "slot": null,
@@ -1688,7 +1703,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/df81d34955717266",
+   "id": "show-woven-floating/4f6cc10f9f9538c3",
    "mesh": "ARGWfHungHerb4",
    "type": "STAT",
    "slot": null,
@@ -1703,7 +1718,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/4f6cc10f9f9538c3",
+   "id": "show-woven-floating/41b17dea45126cd0",
    "mesh": "ARGWfHungHerb4",
    "type": "STAT",
    "slot": null,
@@ -1716,12 +1731,72 @@
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
+  },
+  {
+   "id": "show-woven-floating/036a1e8147ee1a49",
+   "mesh": "ARGWfHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.045,
+    1.43,
+    3.154
+   ],
+   "yaw": -1.54287,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/0fcc283f4e457d92",
+   "mesh": "ARGWfHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.527,
+    -1.08,
+    3.082
+   ],
+   "yaw": -1.16319,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/0f58a50437cae22b",
+   "mesh": "ARGWfHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.461,
+    1.314,
+    2.985
+   ],
+   "yaw": -2.53791,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/848e0b167c644f23",
+   "mesh": "ARGWfDressRibhallstraw00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 69977,
-  "draws": 9,
-  "placed": 75,
+  "triangles": 106119,
+  "draws": 13,
+  "placed": 80,
   "models": 2,
   "solids": 73
  }
