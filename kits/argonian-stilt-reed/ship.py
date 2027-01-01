@@ -115,25 +115,36 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
                         ss[-1] -= .0007 if run[-1] == i1-1 else 0
                         U = u0+(ss-S[0])*l/2
                         if inside:
-                            rows, shade_ = [(T[j]+.004*w, -.007), (T[j]+.055*w, .004+sag_), (T[j+1]-.055*w, .004-sag_), (T[j+1]-.004*w, -.007)], (.46, 1., 1., .46)
+                            rows, shade_ = [(T[j]+.022*w, -.022), (T[j]+.085*w, .005+sag_), (T[j+1]-.075*w, .004-sag_), (T[j+1]-.020*w, -.022)], (.22, 1., .94, .20)
                             vs = (.03, .10, .90, .97)
                         else:
-                            rows, shade_ = [(T[j]-.01*w, .004), (T[j]+.30*w, .026+sag_), (T[j+1]-.10*w, .066+sag_), (T[j+1]+.02*w, .060+sag_)], (.42, .90, 1., 1.10)
+                            rows, shade_ = [(T[j]-.01*w, .004), (T[j]+.30*w, .026+sag_), (T[j+1]-.10*w, .078+sag_), (T[j+1]+.02*w, .072+sag_)], (.22, .86, 1., 1.16)
                             vs = (.03, .33, .90, .97)
                         uv = np.stack(np.broadcast_arrays(U[None], np.array([float(wood.v(row, v)) for v in vs])[:, None]), -1)
                         C = np.array(shade_)[:, None, None]*c*np.ones((4, len(ss), 1))*np.array([R.uniform(.95, 1.04) for _ in ss])[None, :, None]
                         lay(rows, ss, wood.mat, uv, C)
                         if not inside:          # the under edge of the lap, in its own shadow
-                            e = [(T[j+1]+.02*w, .060+sag_), (T[j+1]+.03*w, .002)]
-                            lay(e, ss, wood.mat, uv[2:], np.array([.5, .28])[:, None, None]*c*np.ones((2, len(ss), 1)), False)
+                            e = [(T[j+1]+.02*w, .072+sag_), (T[j+1]+.03*w, .002)]
+                            lay(e, ss, wood.mat, uv[2:], np.array([.34, .12])[:, None, None]*c*np.ones((2, len(ss), 1)), False)
                         elif k:          # its nails, two at a rib
                             for s in ss[1:-1:2]:
                                 for t in (.22, .78):
                                     q = P(s, T[j]+t*w, .0055)
-                                    a, b_ = unit(P(s+.01, T[j]+t*w, .0055)-q)*.009, unit(P(s, T[j]+(t+.1)*w, .0055)-q)*.009
+                                    a, b_ = unit(P(s+.01, T[j]+t*w, .0055)-q)*.0125, unit(P(s, T[j]+(t+.1)*w, .0055)-q)*.0125
                                     q = [q-a-b_, q+a-b_, q+a+b_, q-a+b_]
                                     f_ = np.cross(q[1]-q[0], q[2]-q[0]) @ (P(s, T[j]+t*w, .1)-P(s, T[j]+t*w, 0)) < 0
-                                    m.quad(IRON.mat, *(q[::-1] if f_ else q), [(.1, .93), (.12, .93), (.12, .95), (.1, .95)], .30)
+                                    m.quad(IRON.mat, *(q[::-1] if f_ else q), [(.1, .93), (.12, .93), (.12, .95), (.1, .95)], .22)
+                            for s in ss[1:-1]:          # a knot here and there, darker than its board and ringed
+                                if R.random() > .16:
+                                    continue
+                                t, r_ = R.uniform(.28, .72), R.uniform(.018, .034)
+                                s = s+R.uniform(-.4, .4)*(ss[1]-ss[0])
+                                q = P(s, T[j]+t*w, .0064)
+                                a, b_, o = unit(P(s+.01, T[j]+t*w, .0064)-q)*r_*1.5, unit(P(s, T[j]+(t+.1)*w, .0064)-q)*r_, unit(P(s, T[j]+t*w, .1)-P(s, T[j]+t*w, 0))
+                                E_ = [(math.cos(x), math.sin(x)) for x in np.arange(10)*math.tau/10]
+                                E_ = E_ if np.cross(a, b_) @ o > 0 else E_[::-1]
+                                for e0_, e1_ in zip(E_, E_[1:]+E_[:1]):
+                                    m.tris(wood.mat, [q, q+a*e0_[0]+b_*e0_[1], q+a*e1_[0]+b_*e1_[1]], [(.31+.03*e[0], float(wood.v("end", .5+.25*e[1]))) for e in ((0, 0), e0_, e1_)], np.array([.34, .62, .62])[:, None]*c*np.array([1., .86, .72]), [o]*3)
                         if inside and R.random() < (.45 if j in (5, 9) else .05 if j > 2 else 0):          # what is left of her paint, in rags along the grain
                             import handworn
                             span = (ss[-1]-ss[0])*l
@@ -143,7 +154,7 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
                             if np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ o < 0:
                                 Q = Q[:, ::-1]
                             if span > .3:
-                                handworn.flakes(m, Q, R.randrange(4), np.array([.66, .76, .72])*R.uniform(.38, .66), R.random())
+                                handworn.flakes(m, Q, R.randrange(4), np.array([.56, .74, .74])*R.uniform(.50, .80), R.random(), True)
                         elif old_paint or R.random() < .06:          # what is left of her paint: long flakes that broke along the grain
                             for _ in range(max(2, round((ss[-1]-ss[0])*l*(2.6 if inside else 1.5)))):          # thin rags of it along the grain, many of them, none as wide as the plank
                                 a = R.uniform(ss[0], ss[-1])

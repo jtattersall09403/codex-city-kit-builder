@@ -7,6 +7,7 @@ import carved
 import finery
 import trove
 import fittings
+import galley
 import handworn
 import hang
 import lodge
@@ -708,28 +709,31 @@ def RoofHouse(r):
 
 def HullHouse(r):
     d = D(r)
-    d("LineC", lambda: hang.line(1.35, ["fish", "onion", "onion", "herb", "fish", "onion", "fish"], 7, 21), (.10, -.92, 2.55), .34, "supper for a month")
+    d("LineC", lambda: hang.line(.67, ["lean", "bulb", "biltong"], 3, 21), (-.22, -1.03, 2.55), .34, "supper for a month")
+    d("LineC2", lambda: hang.line(.67, ["onionpale", "herb", "lean"], 3, 22), (.42, -.81, 2.55), .34, "and for the next")
     d("LineCords", lambda: hang.cords(.56, 1.1), (.10, -.92, 2.55), .34, "its cords")
     d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 5, .016, .20, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
     d("CoilK", lambda: hang.coil(.26, 4, .026, 4), (-1.95, -.35, 0), 0, "hauling cable")
-    d("BagA", lambda: handworn.netsack(.20, .58, 6, .8), (.02, 1.02, 2.80), 0, "a bag of floats")
-    d("BagB", lambda: handworn.netsack(.16, .48, 7, .7, .22), (1.75, .42, 2.98), 0, "a bag of floats")
+    d("BagA", lambda: galley.netload(.20, .58, 6), (.02, 1.02, 2.80), 0, "gourds and onions in a net")
+    d("BagB", lambda: galley.netload(.17, .48, 7, neck=.22, n=12, rows=12, stuff=6, big=.075), (1.75, .42, 2.98), 0, "a net of what keeps")
     d.lay("splice", (-.25, .08, .76), 0, .7, .4, "tools", ["hammer", "King of the Murkmire.esp:03B71C", "leather strips", "chisel"], "what she is splicing with")
-    def stove(coals):          # the coals are a model of their own: a hundred and ninety of them cost as much as the hearth
-        m = fittings.hearth(1.28, .84, .80, .40, 2.66, (.0, -.42), 1, through=(0, -.66, -.75), coals=190)
-        m.parts = {k: v for k, v in m.parts.items() if (k in ("SrRiver", "SrCoals")) == coals}
-        if coals:
-            m.boxes, m.hulls, m.fires = [], [], []
+    def stove(part):          # the coals are a model of their own: a hundred and ninety of them cost as much as the hearth
+        m = fittings.hearth(1.28, .84, .80, .40, 2.66, (.34, -.42), 1, through=(0, -.66, -.75), coals=190)
+        m.parts = {k: v for k, v in m.parts.items() if ("coals" if k in ("SrRiver", "SrCoals") else "bricks" if k in ("SrBrick", "SrHearth") else "pipe" if k == "SrFlue" else "gear") == part}
+        if part != "bricks":
+            m.boxes, m.hulls, m.fires = [], [], m.fires if part == "coals" else []
         return m
-    d("Stove", lambda: stove(False), (-1.05, 1.72, 0), 0, "the ship's galley hearth, bricked in again")
-    d("StoveCoals", lambda: stove(True), (-1.05, 1.72, 0), 0, "its coals")
+    d("Stove", lambda: stove("bricks"), (-1.05, 1.72, 0), 0, "the ship's galley hearth, bricked in again")
+    d("StoveIron", lambda: stove("gear"), (-1.05, 1.72, 0), 0, "its kerb, its irons and its wood")
+    d("StovePipe", lambda: stove("pipe"), (-1.05, 1.72, 0), 0, "its pipe, out through her planks")
+    d("StoveCoals", lambda: stove("coals"), (-1.05, 1.72, 0), 0, "its coals")
     d.lay("stove-top", (-1.42, 1.94, .83), 0, .36, .30, "household", ["beaker", "bowl"], "what they eat from, kept warm")
     d.lay("stove-pots", (-.66, 1.93, .83), 0, .48, .46, "kitchen", ["saxhleel metal pot"], "the pot that is never quite empty")
     d.lay("stove-ledge", (-.60, 1.50, .43), 0, .40, .30, "kitchen", ["bowl"], "what the fish is turned in")
     d("Wash", lambda: handworn.clothes(1.72, ("shirt", "breeches", "shirt"), 0, .13), (.34, 1.20, 2.08), -.72, "washing over the stove's warmth")
     d("WashCords", lambda: hang.cords(.90, 1.70), (.34, 1.20, 2.08), -.72, "the cords it hangs by, from her ribs")
-    d("NetA", lambda: handworn.netsack(.27, .95, 5, .7, floats=5, spread=[(-.30, .04), (.32, -.05)]), (.42, .48, 3.02), .3, "the long net, hauled up out of the way with its corks in it")
-    d("Onions", lambda: hang.line(1.1, ["fish", "herb", "onion", "gourd"], 6, 3), (2.15, -.35, 2.72), .1, "onions and fish, out of the rats' reach")
+    d("NetA", lambda: galley.netload(.27, .95, 5, n=15, rows=15, knots=2, stuff=9, big=.10, full=.5, spread=.31), (.42, .48, 3.02), .3, "the long net, hauled up out of the way with its corks in it")
+    d("Onions", lambda: hang.line(1.1, ["lean", "onionpale", "biltong", "herb"], 4, 3), (2.15, -.35, 2.72), .1, "onions and fish, out of the rats' reach")
     d("OnionCords", lambda: hang.cords(.47, 1.0), (2.15, -.35, 2.72), .1, "its cords")
     d("Curtain", lambda: handworn.curtain(1.0, 1.72, .72, 7, (.76, .70, .58), 9), (1.92, 1.32, 1.95), -P2, "sailcloth between the berth and the bow")
     d("Curtain2", lambda: handworn.curtain(1.0, 1.72, .68, 6, (.74, .68, .57), 9), (1.92, -1.30, 1.95), -P2, "the same")
@@ -737,10 +741,11 @@ def HullHouse(r):
     d.lay("ledge", (-1.48, 1.955, .815), 0., .32, .30, "kitchen", ["saxhleel metal pot"], "the stew pot, off the fire")
     d.lay("ledge-2", (-.62, 1.955, .815), 0., .34, .30, "kitchen", ["pot#2", "bowl"], "a pot and a bowl on the warm end")
     d("LowBed", lambda: handworn.bedding(1.9, .82, (.42, .28, .18), 15, pushed=.34, tick=(.56, .46, .34), sheet=(.58, .50, .38), boards=.16, fall=.20), (1.25, -1.28, 0), 0, "the grandmother's, on boards by the warm end")
-    d("MatA", lambda: handworn.runner(1.5, .8, 11), (.75, .98, 0), 0, "a mat")
+    d("MatA", lambda: galley.runner(1.5, .8, 11), (.75, .98, 0), 0, "a mat")
     d("MatCobbles", lambda: handworn.flags(1.50, .62, 3), (-.98, .99, .002), 0, "a floor of flat stones where sparks fall")
     d("MatCrumbs", lambda: base.many([lambda m: handworn.crumbs(m, 3.2, 1.3, 4, 90, straw=.12)]), (-1.1, .35, 0), .1, "what falls from a basket of kindling")
-    d("MatB", lambda: handworn.runner(1.8, .75, 12, (.62, .53, .40), (.30, .30, .26)), (-.6, -.95, 0), .04, "a mat")
+    d("MatB", lambda: galley.runner(1.8, .75, 12), (-.6, -.95, 0), .04, "a mat")
+    d("Cask", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), (2.72, -1.22, 0), .4, "salt fish, behind the post")
     d("CoilA", lambda: hang.coil(.33, 7, .027), (-1.66, -1.52, 0), 0, "hauling cable, by the chest")
     d("CoilT", lambda: hang.coil(.19, 5, .016, 7), (-.42, .02, .76), 0, "the line that is being spliced")
     d("CoilU", lambda: hang.coil(.24, 4, .022, 8), (-.62, -.02, 0), 0, "cable under the table")
