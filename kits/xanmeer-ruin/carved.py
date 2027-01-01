@@ -333,9 +333,52 @@ def relief(m, name, origin, across, up, step=1):
         m.grid(SLAB, rim, np.stack((rim @ (x+z), rim @ normal), -1)*.25, .65)
 
 
+def _pectoral(m, k):
+    """Two arcs of overlapping pendants on a curved stone backing.
+    The ends tuck under the shoulder ornaments, the centre clears the bowl."""
+    def position(a, t, extra=0.):
+        c = math.cos(a)
+        return k*np.array(((.49+.21*t)*math.sin(a), .045-(.48+.16*t+extra)*c,
+                          2.56-.08*c-t*(.16+.17*c)))
+    angles = np.linspace(-1.48,1.48,33)
+    def ribbon(lower, upper, offset, mat, v0, v1):
+        faces = np.array([[position(a, t, offset) for a in angles] for t in (lower, upper)])
+        m.grid(mat, faces, np.stack(np.meshgrid(np.linspace(0,1,len(angles)),(v0,v1)),-1), .9)
+    ribbon(1., 0., 0., SLAB, .14, .25)
+    v, v1, _ = look.BAND['eye']
+    ribbon(.66, .14, .02, 'XanTrim', v, v1)
+    for j, a in enumerate(np.linspace(-1.35,1.35,19)):
+        for t, width, height in ((.98,.096,.11), (.12,.069,.061)):
+            loc = position(a,t,.017)-np.array([0,0,k*height*.52])
+            block(m, loc, (width*k,.12*k,height*k), rot(a), .018*k, '', R=random.Random(j),
+                  rough=.04, tone=.96 if j%2 else .86)
+
+
+
+    # Fluted vessel follows the bowl silhouette. Keep the lip and inner
+    # wall continuous, with the fluting dying away towards the foot.
+    theta = np.linspace(0,math.tau,97)
+    profile = ((.16,1.58),(.29,1.61),(.41,1.68),(.52,1.78),(.58,1.89),
+               (.61,1.99),(.62,2.044),(.653,2.06),(.655,2.124),(.63,2.15),
+               (.53,2.15),(.509,2.12),(.483,1.98),(.39,1.885),(.22,1.79),(.0,1.75))
+    r, z = np.array(profile).T
+    radius = r[:,None]+.029*np.maximum(0,np.cos(theta*24))**.65*((z>1.60)&(z<2.04)&(np.arange(len(z))<7))[:,None]
+    points = np.stack([radius*np.cos(theta),radius*np.sin(theta)-.9,np.broadcast_to(z[:,None],radius.shape)],-1)
+    uv = np.stack(np.meshgrid(theta/math.tau,np.arange(len(z))*.022),-1)
+    m.grid(SLAB,k*points,uv,.96)
+    # Retaining blocks around the stepped headdress.
+    for g in (-1,1):
+        for j,(x,y,z,w,h) in enumerate(((.46,-.38,3.39,.13,.21),(.36,-.32,3.57,.12,.21),(.246,-.23,3.74,.11,.29))):
+            block(m,k*np.array((g*x,y,z)),k*np.array((w,.135,h)),None,.017*k,'',R=random.Random(j))
+    for i in range(-3,4):
+        block(m,k*np.array((i*.11,-.378,3.42)),k*np.array((.086,.072,.128)),None,.012*k,'',R=random.Random(i))
+
+
+
 def idol(h=5.2, pose='knees', lean=0., roll=0., cut=False):
     """A seated god of the old country on its own block, crocodile-faced, in a crown of steps. Its middle is the origin, it looks towards -y. pose: 'knees', 'bowl', 'votive' (with a pendant and folded kilt) or 'broken'. cut: carve the reverse and underside in relief. lean: radians it has tipped forward, roll: over to its left; a thrown one lies at 1.4."""
     m = Mesh(); k = h/4.02; laid(m, 'god_'+pose if pose in ('bowl', 'votive') else 'god_knees', k, below=.640 if pose == 'broken' else None)
+    if pose == 'votive': _pectoral(m,k)
     if pose == 'broken': R = random.Random(int(h*10)); block(m, (0, .26*k, 2.36*k), (.92*k, .80*k, .30*k), None, .05, 'd', R=R, rough=.45); block(m, (.08*k, .22*k, 2.62*k), (.60*k, .52*k, .20*k), rot(.3, .12), .05, 'd', R=R, rough=.6)          # what is left of the neck
     # its crown, its block and the edges of its seat are flat dressed stone: laid on as such, with sheets of their own, so that they are crisp before the eye
     R_ = random.Random(f'crown{h}{pose}{roll}')

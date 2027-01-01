@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall first round 90 to 94. Correct the causeway, roots and equipment in pit.py, add actual carving to the crown and bowl in carved.py.
+**In hand** — IdolHall second round. Collar, fluted cup and stepped crown in carved.py. Next causeway chips, roof roots and offerings in pit.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
