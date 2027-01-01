@@ -1,0 +1,803 @@
+{
+ "renders": [
+  "lake.jpg",
+  "lake-yard-lake-table-2.jpg",
+  "lake-yard-lake-table-3.jpg",
+  "lake-yard-lake-table-4.jpg",
+  "lake-yard-lake-table-5.jpg",
+  "lake-yard-lake-table-6.jpg",
+  "lake-left.jpg",
+  "lake-right.jpg"
+ ],
+ "renders_sha": [
+  "4b58ef17c1f7dd477ae11e544514eeb8996a7b3ea182334c387eef156d1d8698",
+  "57c6432d65e7d52a5d597ccf918e991c0f90d79def94b399739766c92d93cfda",
+  "43d89c3dae2f782f285647b82c0b094f37a504a2b57700d38661c8fc9f00e0fe",
+  "754d7a09dc2711e0e88028bbf122f8a2283fb0c356ac599e4b4de435627fd7fd",
+  "0345c18764f7aa0712ff5a1c9217ae71bbe2982a55f599b902d3f5b4f82a769b",
+  "6f7fe52844943badb15c3a4e722d985b768e20e05b4b4325520043ed825ff62a",
+  "ea328c239e8695dfc1896d57151b5e01bf50e85647bb732f7758bf9003581e80",
+  "d63855aca6b6096fb270a43f5853a7827aeaea7249872bb6f8a1ab2834af4a39"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 84,
+   "says": "Curved caps, woven shades and carved friezes carry the skyline. Evenly shut windows lose interior depth across the frontage, especially at the drinking house. Bare trunks and sparse deck goods cost fullness."
+  },
+  {
+   "render": 2,
+   "score": 77,
+   "says": "Pegged knees and lantern hardware stand up well. The broad shafts have finely ruled grain in place of rough bark, broken bindings and almost no change in surface down to the water."
+  },
+  {
+   "render": 3,
+   "score": 82,
+   "says": "Links and metal bands enrich the approach. Repeating tread edges, very spare stair rails and broken trunk bindings fall short of the study's joinery."
+  },
+  {
+   "render": 4,
+   "score": 85,
+   "says": "Convincing reed weave, carved wood and fringed fabric. A visible plaster seam and obstructed doorway detract, and the broad working deck carries little beyond the edges."
+  },
+  {
+   "render": 5,
+   "score": 83,
+   "says": "The pulley has depth and the boom is braced. Repeated wear on the flank, blocked entrance and strips of buried rope weaken the view."
+  },
+  {
+   "render": 6,
+   "score": 74,
+   "says": "The loop rack and laundry give the rear some use. Repeated plaster patches, sparse walkway, regular root silhouettes and bare surfaces dominate."
+  },
+  {
+   "render": 7,
+   "score": 81,
+   "says": "The mooring caps, basket and shell panels are detailed. The drinking house shows no depth or activity behind its two closed blinds. The supports lack continuous bindings and waterline growth."
+  },
+  {
+   "render": 8,
+   "score": 84,
+   "says": "Strong hoist silhouette, patched awning and slatted shutters. Fewer layered eave details, largely bare root surfaces and broken bindings cost richness."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Cloud and a tip of foliage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Three upturned horn pairs on tile peaks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Twin ridges over the central row",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Striped roof and derrick with a hanging pulley",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Pink plaster front with woven shades and wave frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Upper houses and stair to a shaded door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Fabric awning, tied rail and rows of braces",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Crane loop beside planked cabin on lit trunks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Flared feet among ripples",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Shell capped landing, basket and stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Boat before the second landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Root clusters at the forest edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Railed deck corner, short tie beam and lantern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Pegged knee, steps and squared trunk head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Faceted lantern over fissured bark",
+   "wrong": [
+    "The lashings show in broken patches through the wood above the lantern."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Joists, braced crossbeams and dark columns",
+   "wrong": [
+    "Short stripes of cord disappear into the right trunk."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Open stair treads on slanted stringer",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Staggered trunks and white mooring cap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Roots fork off a grooved shaft",
+   "wrong": [],
+   "small": [
+    "The root tapers to a sharp seam against the trunk."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Lit columns frame the shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Boat ribs and stair posts entering water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Prow and two sets of feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Four rounded roots flaring out",
+   "wrong": [],
+   "small": [
+    "The toes have much the same bend and thickness."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Water plants in shadow of piles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Deep sill beam and projecting board ends",
+   "wrong": [],
+   "small": [
+    "Crosswise seams in the grain stand out."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Twin posts at turn beside shuttered windows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Banded crossbeam and cord on cut stump",
+   "wrong": [
+    "Three short lengths of rope vanish into the face of the wood."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Crate and net under patched shade behind rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Dark joists on narrower posts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Stair meeting side walkway and braced upper floor",
+   "wrong": [],
+   "small": [
+    "Foreground post texture is fuzzy."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Upper landing, chain links, frieze and ring door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Bracket lamps repeating under planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Slender piles and lamp in shade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Lower rail meets bound upright beside treads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Worn stair boards with open risers",
+   "wrong": [],
+   "small": [
+    "Same dark line runs along every tread nose."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Rail in front of flared trunks and smaller landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Open shutter on pink plaster above a fan carving",
+   "wrong": [
+    "Straight vertical texture break through a patch of exposed brick."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Laced grey house corner and shade struts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Sliver of dark eave under cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Clear sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Woven shade below carved wave",
+   "wrong": [
+    "A straight cut through the brick wear continues above the shade."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Fringed sun cover before two doors and blinds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Goods along wall opposite broad work deck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Crane house behind boxes and workbench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Tied sack below a plastered sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Awning post and small crate at threshold",
+   "wrong": [
+    "The box sits across the foot of the door and obstructs passage."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Rope guard and descending stair in plank opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Hanging chain and beam below edge rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Clouds above tree line",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Bound pulley and curved roof peak",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Successive ridged tile caps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "End roof with curling finial",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Field and distant trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Diagonal timber props boom above cabin corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Shaded doors and stacked casks",
+   "wrong": [
+    "The casks block the grey house door."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Two storeys of end plaster above side walk",
+   "wrong": [
+    "The same dark scars repeat in the same places on both storeys."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Shore reflected by pads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Loop and bracket lamps flanking exposed stump",
+   "wrong": [
+    "Bands of cord break up into separate pieces on the stump."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Trunk under cabin edge with small dock behind",
+   "wrong": [
+    "Broken lashings on the foremost dark column."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Braced posts framing flared roots",
+   "wrong": [
+    "Rope appears buried in both posts."
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Loops hanging beside rear shutter",
+   "wrong": [
+    "The paired black stains just above the floor are duplicated above the middle beam."
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Pink rear wall with stacked windows",
+   "wrong": [],
+   "small": [
+    "Matching scars to either side of the windows."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Row of upper rear shades",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Leaf tips against blue",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Repeated rows of braced posts",
+   "wrong": [
+    "Patches of rope poke out at the post heads."
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Laundry above the stairs seen through piles",
+   "wrong": [
+    "Incomplete wraps again above lamp level."
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Rail turning corner beyond lower windows",
+   "wrong": [],
+   "small": [
+    "Rear walls repeat wear across several buildings."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Foliage at bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Silhouettes of flared posts",
+   "wrong": [
+    "The same toe and narrow notch repeat in a row."
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Low dock between root clusters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Far root line in water",
+   "wrong": [],
+   "small": [
+    "Very regular flare across different trunks."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Reeds by ripples",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Clouds over trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Upturned ends on long ridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Swept tiled cap above pink house",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Two grey houses with narrow and broad shades",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Eave tip against green",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Lantern between broad shaded windows",
+   "wrong": [],
+   "small": [
+    "Identical blind heights close off the whole frontage."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Tavern side door and tied corner beneath ridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Chains flanking upper stair between fronts",
+   "wrong": [
+    "Two piles show isolated rope stripes above lamps."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Lamp at edge of forest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Knees and roots under tavern",
+   "wrong": [
+    "Wraps break apart against the stumps."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Walk to side door above basket and capped post",
+   "wrong": [
+    "Tiny ends of rope emerge in patches over lamp."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Bottles, coil and cap at foot of steps",
+   "wrong": [],
+   "small": [
+    "The cord at the right of the bollard looks partly embedded."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Patchwork canopy before tiled pink house",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Pair of upper shades and cabin eave",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Striped tiling, finial and start of hoist",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Sheave and rope from bound timber boom",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Goods behind rail and lamp under pegged knees",
+   "wrong": [
+    "The trunk binding vanishes beside the lamp."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Wave and shell over door by cabin corner",
+   "wrong": [
+    "Interrupted bindings on both front supports."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Cabin shutter with loose line above braced sill",
+   "wrong": [
+    "Rope breaks into short strips on the right column."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Hoist loop against canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Small jetty, prow and flared trunk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Two light trunks before dark ones",
+   "wrong": [],
+   "small": [
+    "Near roots branch at much the same height."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Root bases of crane platform",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Reeds and trees by shore",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The lake front and two closer views cover the drinking house, landing and crane. Low angles expose the stairs, bindings and framing. The deck, crane side and rear show the thresholds, work area, roofs, gear and remaining supports."
+}

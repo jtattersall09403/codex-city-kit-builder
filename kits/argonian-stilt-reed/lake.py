@@ -29,6 +29,10 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
             u,v = g.integers(0,48),g.integers(10,24)
             bore = np.maximum(bore,np.exp(-65*(1-np.cos(a-u*math.tau/48))-((t*32-v)/.71)**2))
         radius *= 1-.39*bore
+    if not down:
+        # The bark is dressed to a round seat where the binding fits.
+        blend = np.clip((top-z-.82)/.39,0,1)
+        radius = radius*blend+r*.93*(1-blend)
     if down:
         z += (t**14-(1-t)**14)*(.28*np.sin(11*a)+.13*np.cos(19*a))
     x,y = radius*np.cos(a),radius*np.sin(a)
@@ -45,11 +49,14 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
     m.hull(P[[0,-1],:-1:6].reshape(-1,3)*( (1.,.94,.94) if down else (.94,.94,1.)))
     if not down:
         for i in range(7):
-            theta = (i*math.tau-seed)/7
+            theta = (i*math.tau-seed)/7+g.uniform(-.1,.1)
             u = V(math.cos(theta),math.sin(theta),0)
-            path = [u*r*d+Z*h for d,h in ((.63,min(1.9,top*.9)),(1.12,1.05),(1.37,.62),(1.97,.13),(2.24,-.37),(2.6,foot))]
-            grown.root(m,path,r*.39,.055,DARK,row="beam0",moss=.67,seed=seed+i)
-        weave.lash(m,(0,0,top-.39),Z,r*.93,n=5,rope=.025,per=20)
+            splay = g.uniform(.78,1.26)
+            knee = g.uniform(.64,1.24)
+            sweep = np.cross(Z,u)*g.uniform(-.28,.28)
+            path = [u*r*d*(splay if d>1.2 else 1)+sweep*max(0,d-1)+Z*(h*knee if 0<h<1.5 else h) for d,h in ((.63,min(1.9,top*.9)),(1.12,1.05),(1.37,.62),(1.97,.13),(2.24,-.37),(2.6,foot))]
+            grown.root(m,path,r*g.uniform(.28,.46),.055,DARK,row="beam0",moss=.67,seed=seed+i)
+        weave.lash(m,(0,0,top-.39),Z,r*.93,n=5,rope=.025,per=32)
     return m
 
 
@@ -90,7 +97,7 @@ def narrow(front, w=4.2, depth=5.4, seed=0):
     return House(COAST,square(w,depth),[Door(0,door),*wins],high=2.6,floors=2,
                  roof="tile",over=.18,pitch=(.88,1.04,.92,1.11,.96)[front],
                  wall="lime" if front in (1,2,4) else "plaster",seed=seed,
-                 drawn=front in (1,3),up=(w/2-1.2,-.12,w/2-.15,1.94))
+                 continuous=True,drawn=front in (1,3),up=(w/2-1.2,-.12,w/2-.15,1.94))
 
 
 def tile_height(h,x,y):
@@ -340,4 +347,20 @@ def shop_counter(i):
                 craft.member(m,(side*.879,-.33,z),(side*.879,.31,z),.071,.061,WOOD,"beam0",seed=i)
     for j,k in enumerate(("stack","cup","jar","gourd")):
         m.add(hang.pot(k,.073,i*11+j),(-.57+.225*j,.12,.472))
+    return m
+
+
+def lifting_room_trim(w=4.2,d=4.2):
+    """Sacrificial rubbing boards at the height of a crate, and brackets for the blind."""
+    m=Mesh()
+    for x in (-.93,.93):
+        craft.member(m,(x,d/2,2.08),(x,d/2-.34,2.08),.048,.045,DARK,"beam1")
+    for i,(a,b) in enumerate([((-w/2,-d/2+.06),(-.61,-d/2+.06)),((.61,-d/2+.06),(w/2,-d/2+.06)),
+            ((w/2-.06,-d/2),(w/2-.06,d/2)),((w/2,d/2-.06),(-w/2,d/2-.06)),
+            ((-w/2+.06,d/2),(-w/2+.06,-d/2))]):
+        for j,z in enumerate((.17,.38,.59)):
+            craft.member(m,(*a,z),(*b,z),.071,.204,DARK,"board"+str((i+j)%2),seed=i+5*j,col=.73+.11*j)
+        for t in (.08,.53,.92):
+            x,y=np.array(a)*(1-t)+np.array(b)*t
+            craft.member(m,(x,y,.03),(x,y,.73),.106,.135,WOOD,"beam1",seed=i)
     return m

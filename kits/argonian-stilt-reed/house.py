@@ -81,6 +81,7 @@ class House:
     drawn: bool = False               # its blinds hang to the sill
     lining: str = None                # what its walls are faced with inside, when that is not what stands outside: "twill"
     gables: tuple = ()                # edges whose wall goes up to the roof: a round-backed house's two ends, where its doors are
+    continuous: bool = False         # lay plaster across the full storey, cutting out all openings together
 
     @property
     def stuff(self):
@@ -277,17 +278,36 @@ def wall(m, h, i, z0, high, inside=False, floor=0, low=0.):
     P = lambda s: a+u*s
     O = sorted([o for o in h.openings if o.edge % len(h.plan) == i and o.floor == floor], key=lambda o: o.at)
     kw = dict(wall=h.lining if inside and h.lining else h.stuff, who=who, wash=wash, inside=inside)
-    at = 0.
-    for k, o in enumerate(O):
-        s, e = o.at-o.wide/2, o.at+o.wide/2
-        y0 = 0. if isinstance(o, Door) else o.sill
-        facing(m, P(at), P(s), z0-low, high+low, seed=h.seed+i*7+k, **kw)
-        facing(m, P(s), P(e), z0+y0+o.high, high-y0-o.high, seed=h.seed+i*7+k+40, foot=False, **kw)
-        if y0:
-            facing(m, P(s), P(e), z0-low, y0+low, seed=h.seed+i*7+k+80, crest=False, **kw)
-        frame_(m, h, V(*P(o.at), z0+y0), u, o, inside)
-        at = e
-    facing(m, P(at), P(L), z0-low, high+low, seed=h.seed+i*7+9, **kw)
+    if h.continuous and kw["wall"] in ("lime","plaster"):
+        mat = FLAT[kw["wall"]]
+        holes = []
+        for o in O:
+            s,e = o.at-o.wide/2,o.at+o.wide/2
+            y = low+(0 if isinstance(o, Door) else o.sill)
+            holes.append([(s,y),(e,y),(e,y+o.high),(s,y+o.high)])
+            frame_(m,h,V(*P(o.at),z0+y-low),u,o,inside)
+        # Work in the direction of each face. The back has its own origin.
+        for sign in (1,-1):
+            p,q = (a,b) if sign==1 else (b,a)
+            v = V(u[1],-u[0],0)*sign*.07
+            x,y = V(*p,z0-low)+v,V(*q,z0-low)+v
+            f = mesh.Face(x,y,x+Z*(high+low),y+Z*(high+low))
+            f.u0 = ((h.seed+7*i+31*floor)*1.37)%4
+            cuts = holes if sign==1 else [[(L-j,k) for j,k in hole] for hole in holes]
+            parts.walled(m,f,mat,cuts,tint=lambda P:np.ones((len(P),3))*wash,
+                         lay=parts.Lay(f,mat,ground=floor==0,crest=floor==h.floors-1))
+    else:
+        at = 0.
+        for k, o in enumerate(O):
+            s, e = o.at-o.wide/2, o.at+o.wide/2
+            y0 = 0. if isinstance(o, Door) else o.sill
+            facing(m, P(at), P(s), z0-low, high+low, seed=h.seed+i*7+k, **kw)
+            facing(m, P(s), P(e), z0+y0+o.high, high-y0-o.high, seed=h.seed+i*7+k+40, foot=False, **kw)
+            if y0:
+                facing(m, P(s), P(e), z0-low, y0+low, seed=h.seed+i*7+k+80, crest=False, **kw)
+            frame_(m, h, V(*P(o.at), z0+y0), u, o, inside)
+            at = e
+        facing(m, P(at), P(L), z0-low, high+low, seed=h.seed+i*7+9, **kw)
     n = V(u[1], -u[0], 0)
     if not O or not any(isinstance(o, Door) for o in O):
         m.solid((*(a+b)/2, z0+high/2), (L, .16, high), math.atan2(u[1], u[0]))

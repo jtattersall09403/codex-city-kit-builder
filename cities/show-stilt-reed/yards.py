@@ -344,8 +344,8 @@ def LakeQuay():
 def LakeMarket():
     r = Yard("LakeMarket","lake","The daylight market","the quay merchant",(-11.6,4.8,11.6,7.45),6.,
              "market","samples brought to the doors",way=[(-11.,5.76),(11.,5.76)],wide=1.38)
-    for i,(x,piece,why) in enumerate([(-9.1,"tied sack","salt"),(-4.4,"crate","writing reeds"),
-                            (.75,"rope coil","a bolt rope"),(4.92,"net basket","roots"),(9.1,"stack of small casks","oysters")]):
+    for i,(x,piece,why) in enumerate([(-9.1,"tied sack","salt"),(-5.92,"crate","writing reeds"),
+                            (.75,"rope coil","a bolt rope"),(3.81,"net basket","roots"),(10.6,"stack of small casks","oysters")]):
         r.at("sample"+str(i),piece,"store",x,7.,180,why)
     r.lay("tools",2.37,7.,"stores",["hinge","nail","certificate","blade"],"hardware and its bill")
     return r

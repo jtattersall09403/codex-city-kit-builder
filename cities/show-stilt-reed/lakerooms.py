@@ -88,6 +88,7 @@ def make(k):
         r.rec["water"] = -6.
         r.free("sling","zone:A","the door and clear swing for loads through the hatch",wall="s")
         r.shell("HatchFrame",lambda:lake.hatch_frame(h.hatch))
+        r.shell("Bumpers",lake.lifting_room_trim)
         r.shell("LakeTackle",lambda:finery.beamhoist(4.2,2.,belay=(-1.93,0,-1.36)),(0,.64,2.86))
         r.held("safe","small chest","container",W("n",.88),"uncalled pledges",contents="valuables",lock=3,owner=owner)
         r.held("tools","rope coils on a rail","dressing",H("e",.8,1.56),"spare falls")
@@ -134,9 +135,10 @@ def dress_room(r):
         d("Tools",lambda:hang.tools(1.38,28,tied=True),(-1.97,.86,1.89),math.pi/2)
         d("Fan",lambda:lake.fan(1.78),(0,1.94,2.11))
         d("Panel",lambda:hang.hanging(1.14,1.38,"indigo",seed=28),(1.19,-1.95,2.04),math.pi)
+        d("Net",lambda:gear.netwall(1.04,1.13,seed=52),(2.061,.24,.09),-math.pi/2)
         d("Mat",lambda:lodge.rug(.85,1.92,seed=6),(-1.27,.67,.014))
         d("Cords",lambda:lodge.hanks(1.14,n=4,seed=73,long=(.35,.82),sinkers=2),
           (1.96,-.99,2.23),-math.pi/2)
-        d("Curtain",lambda:finery.curtain(1.91,1.26,drawn=.83,seed=17),(0,1.92,2.08))
+        d("Curtain",lambda:finery.curtain(1.91,1.13,drawn=.72,seed=17),(0,1.78,2.08))
         d("Tally",lambda:hang.shelf(.88,31,COAST,things=("jar","stack")),(1.46,2.064,1.12))
         d("Chart",lambda:lodge.chart(.78,seed=14),(-1.31,-1.97,0),math.pi)

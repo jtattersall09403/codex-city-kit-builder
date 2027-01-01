@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, The new test found the first trimmer lashing reached 95 mm into the opening. lake.py moves the trimmer farther west. The stricter test passes on both widths. Next use the current build for its costs only and rebuild with the shifted trimmer before any export.
+In hand, lake-table scored 74 to 85 and CraneHouse 89 to 94. lake.py varies roots and adds replaceable rubbing boards. lakerooms.py lifts the curtain off the sill. Both yards and all six altered rooms have zero furnishing faults. Next build and check the dressed trunks, stall clearance and new stair, export and draw all revised angles.
 
 ## For the lead
 

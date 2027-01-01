@@ -9,11 +9,12 @@
   "ARGSrdDCraneHouseTools": "dressing, part of the building: tools 2, tied, sewn or pegged where it is",
   "ARGSrdDCraneHouseFan": "dressing, part of the building: fan 3, tied, sewn or pegged where it is",
   "ARGSrdDCraneHousePanel": "dressing, part of the building: panel 4, tied, sewn or pegged where it is",
-  "ARGSrdDCraneHouseMat": "dressing, part of the building: mat 5, tied, sewn or pegged where it is",
-  "ARGSrdDCraneHouseCords": "dressing, part of the building: cords 6, tied, sewn or pegged where it is",
-  "ARGSrdDCraneHouseCurtain": "dressing, part of the building: curtain 7, tied, sewn or pegged where it is",
-  "ARGSrdDCraneHouseTally": "dressing, part of the building: tally 8, tied, sewn or pegged where it is",
-  "ARGSrdDCraneHouseChart": "dressing, part of the building: chart 9, tied, sewn or pegged where it is"
+  "ARGSrdDCraneHouseNet": "dressing, part of the building: net 5, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseMat": "dressing, part of the building: mat 6, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseCords": "dressing, part of the building: cords 7, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseCurtain": "dressing, part of the building: curtain 8, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseTally": "dressing, part of the building: tally 9, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseChart": "dressing, part of the building: chart 10, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -30,10 +31,10 @@
    "lock": 3,
    "owner": "winch keeper",
    "pose": [
-    1.329,
-    1.782,
+    1.23,
+    1.735,
     0.0,
-    6.244
+    0.0
    ],
    "form": "ware:OakChestSmallStore"
   },
@@ -49,7 +50,7 @@
    },
    "why": "spare falls",
    "pose": [
-    1.889,
+    1.872,
     0.007,
     1.359,
     4.712
@@ -67,7 +68,7 @@
    },
    "why": "the next lift",
    "pose": [
-    -1.801,
+    -1.754,
     1.159,
     0.0,
     1.571
@@ -85,7 +86,7 @@
    },
    "why": "a short line",
    "pose": [
-    1.823,
+    1.755,
     0.871,
     0.0,
     4.712
