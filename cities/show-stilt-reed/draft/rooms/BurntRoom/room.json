@@ -603,7 +603,37 @@
    "what": "BurntRoom: its cords 10"
   },
   {
-   "id": "stilt-reed/2ec4a781f2d379ed",
+   "id": "stilt-reed/c625ba2e3de81c0a",
+   "mesh": "ARGSrdDBurntRoomChainE",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the chain out of the mine 11"
+  },
+  {
+   "id": "stilt-reed/2689b7c37d6eea55",
+   "mesh": "ARGSrdDBurntRoomChainECords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: its cords 12"
+  },
+  {
+   "id": "stilt-reed/bbec71e97d4d5041",
    "mesh": "ARGSrdDBurntRoomBlock",
    "type": "STAT",
    "slot": null,
@@ -615,10 +645,10 @@
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: the splitting block, and chips 11"
+   "what": "BurntRoom: the splitting block, and chips 13"
   },
   {
-   "id": "stilt-reed/16e1bc450aaa3228",
+   "id": "stilt-reed/1c3a4194182a63f8",
    "mesh": "ARGSrdDBurntRoomSticks",
    "type": "STAT",
    "slot": null,
@@ -630,10 +660,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: split props tied for the fire 12"
+   "what": "BurntRoom: split props tied for the fire 14"
   },
   {
-   "id": "stilt-reed/61ead2c25dbdd532",
+   "id": "stilt-reed/0dfbe99652dda027",
    "mesh": "ARGSrdDBurntRoomTub",
    "type": "STAT",
    "slot": null,
@@ -645,10 +675,10 @@
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: the quenching tub 13"
+   "what": "BurntRoom: the quenching tub 15"
   },
   {
-   "id": "stilt-reed/86659cee31aab6e1",
+   "id": "stilt-reed/ae05df92a7587316",
    "mesh": "ARGSrdDBurntRoomHerbs",
    "type": "STAT",
    "slot": null,
@@ -660,10 +690,10 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 14"
+   "what": "BurntRoom: herbs 16"
   },
   {
-   "id": "stilt-reed/95753be8bc6cfb1f",
+   "id": "stilt-reed/7959526a831f9225",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -675,10 +705,10 @@
    "yaw": 1.096971,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 14: fish 0"
+   "what": "BurntRoom: herbs 16: fish 0"
   },
   {
-   "id": "stilt-reed/5ff349294c93738b",
+   "id": "stilt-reed/de3344f29516575c",
    "mesh": "ARGSrdHungOnion1",
    "type": "STAT",
    "slot": null,
@@ -690,10 +720,10 @@
    "yaw": 2.565237,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 14: onion 1"
+   "what": "BurntRoom: herbs 16: onion 1"
   },
   {
-   "id": "stilt-reed/7331fafb7305b26a",
+   "id": "stilt-reed/442b22ecf8adbd04",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -705,10 +735,10 @@
    "yaw": 0.364315,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 14: herb 2"
+   "what": "BurntRoom: herbs 16: herb 2"
   },
   {
-   "id": "stilt-reed/e52c222591ec0e6a",
+   "id": "stilt-reed/dda242f6a78fa85f",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -720,10 +750,10 @@
    "yaw": 6.22929,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 14: fish 3"
+   "what": "BurntRoom: herbs 16: fish 3"
   },
   {
-   "id": "stilt-reed/a80840cc4d054576",
+   "id": "stilt-reed/4c53284545b83414",
    "mesh": "ARGSrdHungOnion0",
    "type": "STAT",
    "slot": null,
@@ -735,10 +765,10 @@
    "yaw": 1.355424,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 14: onion 4"
+   "what": "BurntRoom: herbs 16: onion 4"
   },
   {
-   "id": "stilt-reed/5c7d002c8fd56897",
+   "id": "stilt-reed/63d9fd898177c08d",
    "mesh": "ARGSrdDBurntRoomHerbsCords",
    "type": "STAT",
    "slot": null,
@@ -750,10 +780,10 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: its cords 15"
+   "what": "BurntRoom: its cords 17"
   },
   {
-   "id": "stilt-reed/47a1577bdd0f5ff8",
+   "id": "stilt-reed/11cd6b816c2be8c8",
    "mesh": "ARGSrdDBurntRoomApron",
    "type": "STAT",
    "slot": null,
@@ -765,10 +795,10 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: his apron, on its nail 16"
+   "what": "BurntRoom: his apron, on its nail 18"
   },
   {
-   "id": "stilt-reed/726fbadae25d9826",
+   "id": "stilt-reed/e7ca658b064e9fbd",
    "mesh": "ARGSrdDBurntRoomOre",
    "type": "STAT",
    "slot": null,
@@ -780,7 +810,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: black glass warming in the coals 17"
+   "what": "BurntRoom: black glass warming in the coals 19"
   }
  ]
 }

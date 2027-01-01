@@ -14,7 +14,7 @@ import shapely
 from shapely.geometry import Polygon
 
 from stock import *  # noqa: F403
-from stock import BEAST, CHAR, DARK, GLASS, HOURS, IRON, PLASTER, REED, RIVER, SEAR, WATTLE, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
+from stock import BEAST, CHAR, CHECKED, DARK, GLASS, HOURS, IRON, PLASTER, REED, RIVER, SEAR, WATTLE, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
 import frame
 
 SKINS = ("scraped", "scale", "croc", "eel", "shell")
@@ -184,21 +184,24 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
     elif wall == "charred":          # burnt props side by side, and reed between them where there were not enough
         n = max(1, round(L/.56))
         R_ = chance(("char", seed, round(L, 2)))
+        if inside:          # no light comes between two boards
+            q_ = [V(*a, z0)+o*.06, V(*b, z0)+o*.06, V(*b, z0+high)+o*.06, V(*a, z0+high)+o*.06]
+            m.quad(DARK.mat, *(q_ if mesh.normal(q_) @ o < 0 else q_[::-1]), [(0, .1), (L/2, .1), (L/2, .12), (0, .12)], .10)
         for k in range(n):
             p, q = a+u*L*k/n, a+u*L*(k+1)/n
             if (k+seed) % 2 or n == 1 or high < .9 or (k*3+seed) % 7 == 0:
                 nb = max(1, round(np.hypot(*(q-p))/.21))
                 for b_ in range(nb):          # props split and set side by side, some burnt to coal, some only smoked, each proud of the next or behind it
                     c_ = p+(q-p)*(b_+.5)/nb
-                    top_ = high-R_.uniform(0, .05)
+                    top_ = high+.05 if inside else high-R_.uniform(0, .05)          # seen from the room they run up behind the wall plate
                     burnt_ = R_.random() < .5
-                    out_ = V(*o[:2], 0)*R_.uniform(-.018, .018)*(1. if foot else .2)
+                    out_ = V(*o[:2], 0)*(R_.uniform(-.018, .018)*(1. if foot else .2)+(.022 if inside else 0))
                     w_ = np.hypot(*(q-p))/nb
-                    craft.member(m, V(*c_, z0)+out_, V(*(c_+(q-p)/nb*R_.uniform(-.05, .05)), z0+top_)+out_, w_*R_.uniform(.90, 1.0), R_.uniform(.085, .115), (CHAR if R_.random() < .85 else SEAR) if burnt_ else DARK, R_.choice(works.BOARDS), up=(*o[:2], 0), arris=.018, col=R_.uniform(.8, 1.) if burnt_ else np.array([1.5, 1.22, .98])*R_.uniform(.72, 1.15), seed=seed+k*7+b_, ends=(False, high-top_ > .02))
+                    craft.member(m, V(*c_, z0)+out_, V(*(c_+(q-p)/nb*R_.uniform(-.05, .05)), z0+top_)+out_, w_*R_.uniform(.90, 1.0), R_.uniform(.085, .115), (CHECKED if inside else CHAR if R_.random() < .85 else SEAR) if burnt_ else DARK, R_.choice(works.BOARDS), up=(*o[:2], 0), arris=.018, col=R_.uniform(.8, 1.) if burnt_ else np.array([1.5, 1.22, .98])*R_.uniform(.72, 1.15), seed=seed+k*7+b_, ends=(False, high-top_ > .02))
             else:
                 if inside:          # lined with stitched cane: it is looked at from two steps away
                     import handworn
-                    handworn.lining(m, p, q, z0, z0+high, o, col=np.asarray(who.tint)*wash*(.96, .97, 1.02), seed=seed*9+k)
+                    handworn.lining(m, p, q, z0, z0+high, o, col=np.asarray(who.tint)*wash*(.96, .97, 1.02), seed=seed*9+k, sprung=0)
                 else:
                     cover.withy(m, p, q, z0, z0+high, WATTLE, col=np.asarray(who.tint)*wash*(1.12, .98, .84), seed=seed+k)
                 for z_ in (.10, .5, .92):          # the lath that holds it, tied at both ends
@@ -438,7 +441,7 @@ def roof(m, h, z, inside=False, seed=0):
 
     def lining(m, S, normal):
         if h.stuff == "charred":          # boarded over, and the smoke of the fire on it
-            cover.sarking(m, S, normal, SEAR, (0., .999), col=.80, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)))
+            cover.sarking(m, S, normal, DARK, (0., .999), board=.085, col=np.array([.92, .80, .68]), seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)))
             return
         cover.soffit(m, S, normal, WATTLE, [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], col=tint_*soot, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)), tint=tone, **(dict(step=.20, loose=1.2) if np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62 else {}))
     peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
@@ -468,7 +471,7 @@ def roof(m, h, z, inside=False, seed=0):
             if i in G:
                 continue
             fan = []
-            for s in [*(np.linspace(0, 1, max(1, round(L/.95))+1))]:
+            for s in [*(np.linspace(0, 1, max(1, round(L/(.72 if burnt else .95)))+1))]:
                 q = V(*(a+(b-a)*s), z)
                 k = min(K, key=lambda k: np.hypot(*(k-q)[:2]))
                 if 0 < s < 1 and len(K) > 1 and abs(np.dot(unit((K[1]-K[0])[:2]), unit(b-a))) > .7:          # a common rafter meets the ridge square
@@ -478,15 +481,12 @@ def roof(m, h, z, inside=False, seed=0):
                 for w in path[1:-1]:
                     dd = np.hypot(*(w-q)[:2])/max(np.hypot(*(k-q)[:2]), 1e-6)
                     w[2] = base+f0(h.over+dd*(D0-h.over))-.165
-                path[0] = q-Z*.06
+                path[0] = q+V(*(unit((a+b)/2-c)*.05), .03) if burnt else q-Z*.06          # a burnt room's rafters are let into the plate
                 fan.append(path)
                 if s < 1:
                     r_ = r0*(1.12 if not s else R.uniform(.86, 1.04))
-                    if burnt:
-                        for w0, w1 in zip(path, path[1:]):
-                            craft.member(m, w0-unit(w1-w0)*.02, w1+unit(w1-w0)*.02, 2*r_, 2.2*r_, wood, "beam0", col=.95, seed=i+int(s*9), arris=.016, ends=(False, False))
-                    else:
-                        limb(m, path, r_, wood, 7, dark_, i*7+int(s*9))
+                    coal_ = burnt and (i*7+int(s*9)) % 4 == 1          # one in four went deep
+                    limb(m, path, r_, CHECKED if coal_ else wood, 8 if burnt else 7, 1. if coal_ else np.array([1.25, 1.06, .88]) if burnt else dark_, i*7+int(s*9))
             inward = unit(V(*(c-(a+b)/2), 0)*.6-Z)
             for t in range(1, len(lines)+1):
                 line = [f[t]-inward*(r0+.030) for f in fan]

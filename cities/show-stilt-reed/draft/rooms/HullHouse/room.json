@@ -878,9 +878,9 @@
    "position": [
     0.42,
     1.22,
-    2.02
+    2.06
    ],
-   "yaw": 0.03,
+   "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: washing over the stove's warmth 8"
@@ -893,9 +893,9 @@
    "position": [
     0.42,
     1.22,
-    2.02
+    2.06
    ],
-   "yaw": 0.03,
+   "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: the cords it hangs by, from her ribs 9"
@@ -1111,7 +1111,7 @@
    "what": "HullHouse: a mat 17"
   },
   {
-   "id": "stilt-reed/b6786bf72ac13bf4",
+   "id": "stilt-reed/d42a391552705954",
    "mesh": "ARGSrdDHullHouseMatCobbles",
    "type": "STAT",
    "slot": null,
@@ -1123,7 +1123,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a floor of beach stones where sparks fall 18"
+   "what": "HullHouse: a floor of flat stones where sparks fall 18"
   },
   {
    "id": "stilt-reed/19add58bf5217ea0",

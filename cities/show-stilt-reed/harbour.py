@@ -31,7 +31,7 @@ def build():
     g = lambda x, y: float(ground(x, y))
     for i in range(NB):          # the arcade: quay before the first two bays, water before the rest
         q = i < 2
-        s.put(f"Bay{'Q' if q else 'W'}{i % 2}", lambda i=i, q=q: handworn.rebrick(_pale(old.bay(seed=i % 2, lower=not q, doorleaf=True, back=True))), (X0+BAYW*i, 0, 0), 0, f"arcade bay {i}", kind="building")
+        s.put(f"Bay{'Q' if q else 'W'}{i % 2}", lambda i=i, q=q: handworn.rebrick(_pale(old.bay(seed=i % 2, lower=not q, doorleaf=True, back=True, plain=True))), (X0+BAYW*i, 0, 0), 0, f"arcade bay {i}", kind="building")
     for i in range(NB):
         s.put("Mould", mouldings, (X0+BAYW*i, 0, 0), 0, f"the mouldings of its arch {i}", kind="building")
     s.put("BayEnd", lambda: handworn.rebrick(_pale(endwall())), (X0+BAYW*NB, 0, 0), 0, "the arcade's end", kind="building")
@@ -40,7 +40,7 @@ def build():
         s.put("Quay", lambda: handworn.rebrick(_pale(old.quay(4.8, 4.2, QZ))), (X0+BAYW*i, 0, 0), 0, f"quay {i}")
     s.put("WaterStair", lambda: _pale(old.waterstair(3.6, QZ, -3.)), (X0+2.4, -4.2, 0), 0, "the water stairs")
     vx = X0+BAYW*2.5
-    s.put("DeckVault", lambda: frame.deck(9.6, 2.4, who=ARCHON, edges="s", gaps=[("s", 3.0, 4.6)], seed=2), (vx+2.4-2.4+2.4, -1.25, QZ), 0, "the timber landing before the vaults")
+    s.put("DeckVault", lambda: landing(), (vx+2.4-2.4+2.4, -1.25, QZ), 0, "the timber landing before the vaults")
     s.put("LegsVault", lambda: frame.piles([(x, -2.2) for x in (vx-2.1, vx+.9, vx+3.9, vx+6.9)], -3., ARCHON, 0., top=QZ-.26), (0, 0, 0), 0, "legs of the timber landing")
     for i in range(NB):          # one door leads in; the others are stores that another place opens: here each has its leaf, and only these two are used
         x = X0+BAYW*i+2.4
@@ -75,7 +75,7 @@ def build():
     s.put("RoofStair", None, (hx+2.4+1.2, 1.2, RZ), math.pi, "its stair to the east, for the roof road goes over the porch")
     d = ROOF.doors()[0][1]
     s.door("harbour/roof", "RoofHouse", "LeafMat", lambda: leaf(ARCHON, 1.1), (hx+d[0], 4.2+d[1], hz+.01), d[3], "the roof house's door", out=.75)
-    s.put("RoofShade", lambda: handworn.awning(3.2, 2.4, 2.5, .35, 5, (.40, .46, .50)), (X0+BAYW*3.9, 2.4, RZ), 0, "an awning on the roof road")
+    s.put("RoofShade", lambda: handworn.awning(3.2, 2.4, 2.7, .55, 5, (.40, .46, .50), sag=.24, valance=.34), (X0+BAYW*3.9, 2.4, RZ), 0, "an awning on the roof road")
     s.put("RoofCounter", lambda: gear.counter(2.2, .7, ARCHON, 2, "mat"), (X0+BAYW*3.9, 1.9, RZ), 0, "the pearl-seller's counter")
     s.put("RoofLamp", lambda: gear.lamp(ARCHON, "post"), (X0+BAYW*.6, .55, RZ), 0, "lamp on the roof road")
     s.put("RoofLamp", None, (X0+BAYW*4.7, .55, RZ), 0, "lamp on the roof road, east")
@@ -96,6 +96,23 @@ def _pale(m):
     for k in ("SrWhite",):
         if k in m.parts:
             m.parts[k] = [(P, U, np.clip(C*np.where((np.asarray(P)[..., 2:3] > .9), np.array([1.12, .96, .80]), np.array([1., .98, .86])), 0, 1.2), N) for P, U, C, N in m.parts[k]]
+    return m
+
+
+def landing(w=9.6, l=2.4, gap=(3.0, 4.6)):
+    """The timber landing, railed like a ship's side: square posts let through the deck, a broad top rail, a mid rail, braces, each joint bound."""
+    m = frame.deck(w, l, who=ARCHON, edges="", seed=2)
+    y, tone = -l/2+.07, np.array([1., .92, .80])
+    for k, (a, b) in enumerate(((-w/2+.08, -w/2+gap[0]), (-w/2+gap[1], w/2-.08))):
+        n = max(1, round((b-a)/1.55))
+        X = np.linspace(a, b, n+1)
+        for i, x in enumerate(X):
+            handworn.hewn(m, (x, y, -.34), (x, y, 1.10+.03*((i*7+k) % 3)), .078, WOOD, sides=6, seed=i+9*k, taper=.94, steps=3, col=tone*(.82+.10*((i*5+k) % 3)))
+            craft.bind(m, (x, y, .95), Z, .078, 4, REED, .012, col=.85)
+        for x0, x1 in zip(X, X[1:]):
+            craft.member(m, V(x0-.06, y-.02, 1.0), V(x1+.06, y-.02, 1.0+.012*math.sin(9*x0)), .135, .085, WOOD, "beam0", arris=.012, col=tone*.95)
+            craft.member(m, V(x0, y-.06, .50), V(x1, y-.06, .52), .045, .115, WOOD, "beam1", arris=.008, col=tone*.80)
+        m.solid(((a+b)/2, y, .5), (b-a, .14, 1.0))
     return m
 
 
@@ -139,7 +156,7 @@ def endwall(side=1):
     mason.laid(m, (0, 0) if side > 0 else (0, 6), (0, 6) if side > 0 else (0, 0), 0, 4.1, keep=lambda s, h: w.contains(shapely.Point(s, h)), bed=False, seed=4, col=lambda P: old._weather(P, .1))
     m.solid((-.15*side, 3, .7), (.3, 6, 7.4))
     m.solid((.05*side, 3, 4.75), (.3, 6, .7))
-    old.buttress(m, 0, 0, -3., 3.45, ring=True, seed=side+4)
+    old.buttress(m, 0, 0, -3., 3.45, ring=True, seed=side+4, plain=True)
     return m
 
 

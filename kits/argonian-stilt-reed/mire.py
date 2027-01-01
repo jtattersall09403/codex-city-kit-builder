@@ -42,6 +42,69 @@ MUD = craft.Stock("SrMire", ROWS, METRES, "dirt")
 FIELD = craft.Stock("SrWhite", dict(all=(.008, .118)), 4., "stone")
 
 
+def silt(n=2048):
+    """What a river leaves and feet close: fine, nearly even, a stone here and there, hair roots. It has no pattern to repeat; its tone is the plain ground's own, and the mesh darkens it where it is wet."""
+    c, h, s, m, _ = soil.dug((116, 98, 75), (96, 79, 59), (126, 108, 84), seed=61, stones=420, threads=150, cracks=.25, packed=.9)
+    c, h, s = np.array(c), np.array(h), np.array(s)
+    k = h.shape[0]
+    f = lambda q, *a, **o: field.noise(6100+q, *a, shape=(k, k), **o)
+    tone = (1+.05*f(1, 2, 12, 1.2)+.04*f(2, 40, 400, .8))[..., None]
+    c = (c*tone).clip(0, 255 if c.dtype == np.uint8 else 1).astype(c.dtype)
+    return c, h*.6, s*.6, METRES, None
+
+
+stock.PAINT["SrSilt"] = (silt, METRES)
+stock.SIZE["SrSilt"] = 2048
+stock.LOOKS["SrSilt"] = dict(gloss=30, spec=.16, solid="dirt")
+stock.mesh.TILE["SrSilt"] = METRES
+
+
+def bank(height, x0, y0, x1, y1, trails=(), seed=0, whole=None, cell=.15, water=0.):
+    """One piece of a boat landing in the world's own x and y: silt in low swells with the feet that crossed it, dark by the water and in its hollows, pale where it has dried, going over into the plain ground in
+    tongues. Its sheet is laid bent and turned, so it does not repeat. Pieces with the same `whole` and seed meet without a seam. Under 6,000 triangles for 5 by 5 m."""
+    m = Mesh()
+    wx0, wy0, wx1, wy1 = whole or (x0, y0, x1, y1)
+    f = _form((wx0-9, wy0-9, wx1+9, wy1+9), trails, seed)
+    N = field.noise(4300+seed, 1, 40, 1.25, shape=(256, 256))
+
+    def soft(x, y, k, o=0):
+        a, b = (np.asarray(x)*k+o) % 256, (np.asarray(y)*k+2*o) % 256
+        i, j = np.floor(a).astype(int), np.floor(b).astype(int)
+        u, v = a-i, b-j
+        q = lambda p, r: N[p % 256, r % 256]
+        return (q(i, j)*(1-u)+q(i+1, j)*u)*(1-v)+(q(i, j+1)*(1-u)+q(i+1, j+1)*u)*v
+    X, Y = (np.linspace(a, b, max(3, round((b-a)/cell))+1) for a, b in ((x0, x1), (y0, y1)))
+    G = np.meshgrid(X, Y, indexing="ij")
+
+    def rise(x, y):
+        z, deep, press = f(x, y)
+        out = np.minimum.reduce([x-wx0, wx1-x, y-wy0, wy1-y])+.75*soft(x, y, 6)+.25*soft(x, y, 19, 7)
+        e = np.clip(out/1.5, 0, 1)
+        e = e*e*(3-2*e)
+        return (z*.55+.030)*e-.075*(1-e), press, e, deep
+    z, press, e, deep = rise(*G)
+    base = np.array([[height(x, y) for y in Y] for x in X])
+    d = .06
+    nx, ny = (rise(G[0]+d, G[1])[0]-rise(G[0]-d, G[1])[0])/(2*d), (rise(G[0], G[1]+d)[0]-rise(G[0], G[1]-d)[0])/(2*d)
+    bx, by = np.gradient(base, X, Y)
+    nrm = np.stack([-nx-bx, -ny-by, np.ones_like(nx)], -1)
+    nrm /= np.linalg.norm(nrm, axis=-1)[..., None]
+    P = np.stack([G[0], G[1], base+z], -1)
+    wet = np.clip(1-(P[..., 2]-water-.02)/(.42+.16*soft(G[0], G[1], 8, 3)), 0, 1)
+    damp = np.clip(.50+.55*soft(G[0], G[1], 10, 11)+.25*soft(G[0], G[1], 31, 5)-6*(z-.03), 0, 1)*e
+    k = np.clip((1-.62*wet)*(1-.42*damp)*(1-.30*press)*(1+.06*soft(G[0], G[1], 60, 2)), .24, 1.1)
+    c = k[..., None]*(1-(1-k[..., None])*np.array([0., .04, .10]))
+    bx_, by_ = G[0]+.7*soft(G[0], G[1], 1.3, 21), G[1]+.7*soft(G[0], G[1], 1.3, 33)
+    uv = np.stack([bx_*.83-by_*.56, bx_*.56+by_*.83], -1)/METRES
+    I, J = (q.ravel() for q in np.meshgrid(np.arange(len(X)-1), np.arange(len(Y)-1), indexing="ij"))
+    T = np.concatenate([np.stack([np.stack([I+a, J+b], -1) for a, b in q], 1) for q in (((0, 0), (1, 0), (1, 1)), ((0, 0), (1, 1), (0, 1)))])
+    a, b = T[..., 0], T[..., 1]
+    keep = z[a, b].max(1) > -.03
+    a, b = a[keep], b[keep]
+    m.tris("SrSilt", P[a, b], uv[a, b], c[a, b], nrm[a, b])
+    return m
+
+
 def _form(whole, trails, seed):
     """(x, y) arrays to (height over the plain ground, how deep under water)."""
     g = np.random.default_rng([41, abs(int(seed))])

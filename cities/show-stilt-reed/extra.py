@@ -217,7 +217,7 @@ def harbour(s, g):
         s.put("Y_WashPoleR", lambda: base.many([lambda m: works.pole(m, (0, 0, -2.05), (0, 0, .15), .035, WOOD, sides=6)]), (X0+BAYW*3.25+e*2.3, .75, RZ+2.05), 0, f"washing pole {e}")
     potplants(s, "roof", ((X0+1.2, .6), (X0+9.4, .6), (X0+14.6, .6), (X0+20.4, .6), (X0+23.2, .6)), RZ)
     # cargo on the quay
-    s.put("Y_AwnQuay", lambda: handworn.awning(2.8, 2.0, 2.6, .40, 1), (X0+2.4, -1.35, QZ), 0, "an awning over a store's door")
+    s.put("Y_AwnQuay", lambda: handworn.awning(2.8, 2.0, 2.95, .78, 1, (.80, .73, .58), 4, sag=.22, valance=.40), (X0+2.4, -1.35, QZ), 0, "an awning over a store's door")
     s.put("Y_BalesQ", lambda: base.many([lambda m, k=k: m.add(soiled(hang.bale(.85, .55, .46, k+4)), ((0, .92, .45, 1.8)[k], (0, .05, 0, 0)[k], (0, 0, .47, 0)[k]), .05*k) for k in range(4)]), (X0+7.3, -.55, QZ), 0, "bales off a prize")
     s.put("Y_JarsQ", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, ("ware0", "ware1")[k % 2], .7+.08*(k % 3), .24, lid=WOOD, seed=k+3), (.56*(k % 4), .52*(k//4), 0)) for k in range(7)]), (X0-3.9, -3.2, QZ), .05, "sealed jars that go below")
     s.put("Y_CoilQ", lambda: hang.coil(.36, 6, .03, 5), (X0+8.4, -2.9, QZ), 0, "a mooring cable")
@@ -240,7 +240,7 @@ def harbour(s, g):
         return m
     s.put("Y_RigNet", lambda: handworn.slungnet((-3.5, 0, 0), (3.5, 0, -.5), 2.0, .8, 7), (16.4, .9, g(16.4, 1.1)+5.6), -.13, "a hauling net hung up between the masts")
     for i, x in enumerate((1.5, 3.5)):
-        s.put("Y_AwnQuayB", lambda: handworn.awning(2.7, 1.7, 2.5, .36, 2, (.72, .66, .54)), (X0+BAYW*x+2.4 if i else X0+BAYW+2.75, -1.25, QZ), 0, f"an awning over a store's door {i}")
+        s.put("Y_AwnQuayB", lambda: handworn.awning(2.7, 1.7, 2.9, .74, 2, (.84, .76, .60), 4, sag=.20, valance=.40), (X0+BAYW*x+2.4 if i else X0+BAYW+2.75, -1.25, QZ), 0, f"an awning over a store's door {i}")
     s.put("Y_CasesW", lambda: fittings.cases([(0, 0, 0, 0, (1.0, .62, .55)), (1.06, .04, 0, .1, (.85, .6, .5)), (.45, 0, .57, -.08, (.9, .55, .45))], 9), (-12.6, -.55, QZ), 0, "cases for the store")
     s.put("Y_CasesW2", lambda: fittings.cases([(0, 0, 0, 0, (.95, .62, .60)), (.98, .02, 0, -.05, (.8, .58, .48))], 15), (-6.9, -.52, QZ), 0, "cases by the last door")
     s.put("Y_JarsW", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, ("ware0", "ware1")[k % 2], .74-.10*(k % 2), .25, lid=WOOD, seed=k+13), ((0, .55, .28)[k], (0, .05, -.45)[k], 0)) for k in range(3)]), (-3.9, -.55, QZ), 0, "oil jars, sealed")
@@ -329,13 +329,13 @@ def harbour(s, g):
     for i, (x, y) in enumerate(((7.4, -6.4), (7.0, -10.8), (7.8, -1.2), (7.2, 2.6), (8.0, -8.6))):
         s.put(f"Y_RushesE{i % 3}", lambda i=i: shore.rushes((.50, .38, .62)[i % 3], (1.15, .85, 1.4)[i % 3], (66, 48, 80)[i % 3], i % 3), (x, y, max(g(x, y), -.2)+.02), i*1.3, f"rushes on the bank {i}")
     import mire          # the landing's ground: trodden by everyone who drags a boat over it
-    whole = (6.9, -14.2, 13.5, -.6)
+    whole = (6.3, -16.6, 15.2, .8)
     ways = [[(7.2, -12.0), (9.4, -10.2), (12.6, -8.8)], [(8.0, -3.4), (10.2, -4.6), (13.2, -6.2)], [(9.0, -13.4), (10.6, -9.0), (10.4, -4.0), (11.6, -1.2)], [(7.4, -7.6), (10.4, -7.0), (13.2, -4.0)]]
-    for i, (xa, xb) in enumerate(((6.9, 10.2), (10.2, 13.5))):
+    for i, (xa, xb) in enumerate(((6.3, 10.75), (10.75, 15.2))):
         for j in range(3):
-            q = (xa, -14.2+13.6*j/3, xb, -14.2+13.6*(j+1)/3)
-            s.put(f"Y_Mire{i}{j}", lambda q=q: handworn.dim(mire.tile(g, *q, ways, 3, whole, .125), (.60, .68, .74), ("SrMire",)), (0, 0, 0), 0, f"mud trodden on the haulers' landing {i} {j}")
-    s.put("Y_MireLitter", lambda: mire.litter(g, 7.2, -14., 13.3, -1., 4, 80, 30, 3), (0, 0, 0), 0, "stones, sticks and roots in the mud")
+            q = (xa, -16.6+17.4*j/3, xb, -16.6+17.4*(j+1)/3)
+            s.put(f"Y_Mire{i}{j}", lambda q=q: mire.bank(g, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden on the haulers' landing {i} {j}")
+    s.put("Y_MireLitter", lambda: mire.litter(g, 7.0, -15., 14.3, -.6, 4, 100, 34, 3), (0, 0, 0), 0, "stones, sticks and roots in the mud")
     # the quay's end, where the marsh has hold of it
     from lite import grown
     def grasp(a, b, k):
@@ -349,7 +349,7 @@ def harbour(s, g):
     for i, (x, y, z, t) in enumerate(((-1.75, .9, 3.9, .9), (-1.75, 2.4, 4.1, 1.1), (-1.7, 4.2, 3.8, 1.), (-1.5, 1.6, 1.6, .9), (-1.2, 3.4, 1.0, 1.2))):
         s.plant(("leafy", "fern")[i % 2], (x, y, max(z, g(x, y))-.05), t, "it has come over the arcade's end", i*1.9)
     for i in (2, 3, 4):
-        s.put(f"Y_ArchWeed{i % 2}", lambda i=i: shore.archweed(1.3, 1.2, 110, i), (X0+BAYW*i+2.4, 0, -.62), 0, f"moss hung from the low arch {i}")
+        s.put(f"Y_ArchWeed{i % 2}", lambda i=i: shore.archweed(1.3, 1.2, 22, i, long=.26), (X0+BAYW*i+2.4, 0, -.62), 0, f"moss hung from the low arch {i}")
     s.put("Y_SnagE", lambda: shore.drift(3.9, .12, 11, (.60, .50, .40), 6), (6.4, -12.2, .0), 1.2, "a drowned tree by the slip")
     for i, (x, y) in enumerate(((14.9, -1.0), (18.6, -4.9))):
         s.put("Y_Camp", lambda: shore.campfire(.55, 1), (x, y, g(x, y)), i*2., f"a fire on the shore {i}")

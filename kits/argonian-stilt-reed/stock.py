@@ -88,6 +88,7 @@ DARK = craft.Stock("SrDark", wood.rows(), wood.METRES, hewn=.9)                 
 REED = fibre.stock("SrReed", coat=True)
 WATTLE = craft.Stock("SrWattle", strand.rows(), strand.METRES, "fibre")          # withy: a wall. under: thatch from below. tuft: loose ends
 CHAR = craft.Stock("SrChar", wood.rows(), wood.METRES, hewn=1.)                    # burnt through: put it on what stood in the fire, at a tint near 1
+CHECKED = craft.Stock("SrCoal", wood.rows(), wood.METRES, hewn=1.)                    # burnt deep and stood so for years: split along the grain, cracked across into checks, for a few timbers seen from near
 SEAR = craft.Stock("SrSear", wood.rows(), wood.METRES, hewn=1.)                    # smoked and scorched, brown where it was not: most of what a fire left standing
 BEAST = beast.stock("SrBeast")
 YARN = yarn.stock("SrYarn")                                               # sacks, bedding, blankets, curtains: dyed by vertex colour (lite/drape.py)

@@ -210,6 +210,39 @@ def kettle(m, at, r=.13, yaw=0.):
     craft.rope(m, q, .0075, IRON, "bar", sides=6, tail=False, col=BLACKED*1.1)
 
 
+def slab(m, at, size, yaw=0., col=1., seed=0):
+    """A kerb stone cut by hand: flat top, chamfered edge, sharp to its neighbour, a corner knocked off. at: the middle of its foot. 34 triangles."""
+    R = chance(("slab", seed))
+    w, d, h = size
+    c, s = math.cos(yaw), math.sin(yaw)
+    put = lambda x, y, z: V(at[0]+c*x-s*y, at[1]+s*x+c*y, at[2]+z)
+    X, Y = w/2, d/2
+    k = [R.uniform(.006, .016) for _ in range(4)]
+    k[R.randrange(4)] = R.uniform(.022, .034)
+    O = []
+    for (x, y), e in zip(((-X, -Y), (X, -Y), (X, Y), (-X, Y)), k):
+        sx, sy = math.copysign(1, x), math.copysign(1, y)
+        p, q = (x-sx*e, y), (x, y-sy*e)
+        O += [q, p] if sx*sy > 0 else [p, q]
+    O = np.array(O)
+    O = O[np.argsort(np.arctan2(O[:, 1]/Y, O[:, 0]/X))]
+    e = .0085
+    I = O*(1-e/X, 1-e/Y)
+    u0, v0, s_ = mason.calm(chance(("slab", seed)), .22, .22)
+    uv = lambda q: (u0+q[0]/4*s_, v0+(q[1]+q[2])/4*s_)
+    n = len(O)
+    T = [(*q, h+R.uniform(-.002, .002)) for q in I]
+    tone = lambda P: np.asarray(col(np.array(P)) if callable(col) else col, float)
+    top = [put(*q) for q in T]
+    m.poly("SrWhite", top, [uv(q) for q in T], tone(top))
+    for i in range(n):
+        j = (i+1) % n
+        for (a, b), lit, up in ((((*O[i], h-e), (*O[j], h-e)), .86, True), (((*O[i], 0.), (*O[j], 0.)), .62, False)):
+            q = [a, b, T[j], T[i]] if up else [a, b, (*O[j], h-e), (*O[i], h-e)]
+            P = [put(*r) for r in q]
+            m.quad("SrWhite", *P, [uv(r) for r in q], tone(P)*lit)
+
+
 def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, through=None, pots=True, coals=95):
     """A ship's open hearth of brick: a low bed of coals in front, kerbed with stone, a kettle over it on an iron trivet; behind it a ledge as high as `h` for the pots, where the pipe goes up; under the bed a
     hole with split wood in it. Poker and tongs lean at its end. Faces -y, its back at +d/2. `fires`: the coals. through: as fittings.stove."""
@@ -242,18 +275,18 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
     laid((x0, ym+.02), (x1, ym+.02), low-.02, h-.005, None, 5)
     # the wood hole: an iron lintel, split logs with their ends out
     craft.member(m, (ha-.05, y0+.03, top-.105), (hb+.05, y0+.03, top-.105), .07, .022, IRON, "strap", arris=.003, col=RUST)
-    for k in range(7):
-        x, z = ha+.055+(k % 4)*.095+(.045 if k > 3 else 0), .048+.082*(k//4)
-        craft.member(m, V(x, y0-.02-R.uniform(0, .07), z), V(x+R.uniform(-.02, .02), ym-.08, z), .080, .072, WOOD, "beam0", arris=.016, up=unit(V(R.uniform(-.7, .7), 0, 1)), col=np.array([1., .86, .68])*R.uniform(.66, .93), seed=k)
+    for k, (x, z, r_, share, turn) in enumerate(((.075, .004, .080, .5, 0.), (.255, .004, .072, .5, 0.), (.150, .078, .078, .5, math.pi*1.06), (.345, .006, .085, .25, .1), (.055, .098, .070, .25, .25), (.270, .100, .074, .5, .15))):          # halves and quarters, thrown in as they came
+        craft_y = y0-.05-R.uniform(.0, .13)
+        handworn.splitlog(m, V(ha+x, craft_y, z), V(ha+x+R.uniform(-.03, .03), ym-.10, z+R.uniform(0, .02)), r_, share, turn, seed*9+k)
     # kerb and ledge: cut stones, no two of a length
-    pale = np.array([.56, .51, .46])
+    pale = np.array([.44, .435, .43])
     ash = lambda P: np.clip(1-.55*glow(P), .25, 1)*pale
     def row(a, b, across, z, n, s, along="x"):
         S = np.r_[a, np.sort([a+(b-a)*(j+R.uniform(-.2, .2))/n for j in range(1, n)]), b]
         for i, (p, q) in enumerate(zip(S, S[1:])):
             c = ((p+q)/2, sum(across)/2) if along == "x" else (sum(across)/2, (p+q)/2)
             size = (q-p-.008, across[1]-across[0]) if along == "x" else (across[1]-across[0], q-p-.008)
-            mason.rock(m, (*c, z), (*size, kerb+R.uniform(0, .010)), 0, (0, 0), ash, seed*50+s+i, 2, 11., .025)
+            slab(m, V(*c, z), (*size, kerb+R.uniform(0, .008)), R.uniform(-.012, .012), lambda P, k_=R.uniform(.74, 1.12): ash(P)*k_, seed*50+s+i)
     row(x0-.025, x1+.025, (y0-.03, y0+.105), top, 6, 0)
     row(y0+.11, ym+.01, (x0-.02, fa), top, 2, 10, "y")
     row(y0+.11, ym+.01, (fb, x1+.02), top, 3, 20, "y")
@@ -291,7 +324,7 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
         bx, by = bend
         knee = h+(pipe_-h)*.42
         path = [P-Z*.02, V(P[0], P[1], knee)] + ([V(P[0]+bx, P[1]+by, knee+max(abs(bx), abs(by))*1.1), V(P[0]+bx, P[1]+by, pipe_)] if (bx or by) else [V(P[0], P[1], pipe_)])
-        pipe(m, path, .088, .46, BLACKED*.62, 14, seed, rusted=(handworn.RUSTY, "plate"))
+        pipe(m, path, .088, .46, OXIDE*np.array([.80, .96, 1.06]), 16, seed, sheet=(handworn.RUSTY, "plate"), rusted=(handworn.RUSTY, "strap"))
         craft.turned(m, P, Z, [(0, .150), (.010, .150), (.016, .118), (.040, .104), (.048, .090)], handworn.RUSTY, "plate", 16, OXIDE*.62, False)
         if through is not None:
             collar(m, V(*path[-1])-Z*.0, .088, through, .15, OXIDE*.66, 20, handworn.RUSTY)

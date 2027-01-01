@@ -59,6 +59,12 @@
  "SrMire": {
   "by": "soil.trodden"
  },
+ "SrSilt": {
+  "by": "soil.dug"
+ },
+ "SrCoal": {
+  "by": "strand.char"
+ },
  "SrSear": {
   "by": "weathered.burned"
  },

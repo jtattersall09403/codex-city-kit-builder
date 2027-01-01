@@ -250,8 +250,9 @@ def _weather(P, tide=0., top=None, soot=.80):
     return np.clip(c, 0, 1)
 
 
-def buttress(m, x, y, low, high, w=.88, d=.45, ring=False, seed=0):
-    """A pier against a wall's face at y, its middle at x: a foot of white stone in courses with a splay, a shaft of brick with stone let into its corners, and a weathered cap."""
+def buttress(m, x, y, low, high, w=.88, d=.45, ring=False, seed=0, plain=False):
+    """A pier against a wall's face at y, its middle at x: a foot of white stone in courses with a splay, a shaft of brick with stone let into its corners, and a weathered cap.
+    plain: the shaft all brick, and its cap one thick stone with a drip under it, a dressed border round its face, chisel strokes across it and a slope back to the wall."""
     R = chance(("buttress", seed, round(x, 1)))
     m.box(WHITE, (x, y-.33, low), (w+.16, .66, -.45-low), col=(.50, .60, .46))
     for k in range(3):
@@ -265,16 +266,21 @@ def buttress(m, x, y, low, high, w=.88, d=.45, ring=False, seed=0):
     z0, z1 = .57, high
     m.box(BRICK, (x, y-d/2+.02, z0), (w-.03, d, z1-z0), col=.88)
     n = max(2, round((z1-z0)/.46))
-    for k in range(n):          # a long stone and a short one by turns, let into each corner
+    for k in range(0 if plain else n):          # a long stone and a short one by turns, let into each corner
         z = z0+(z1-z0)*(k+R.uniform(.3, .6))/n
         for s in (-1, 1):
             q = R.uniform(.20, .34)
             mason.stone(m, (x+s*(w/2-q/2+.012), y-d/2-.012, z), (q, d+.03, .21), 0, 0, STONE, R.uniform(.80, .98), seed*50+k*2+s, .02)
-    mason.laid(m, (x-w/2+.02, y-d+.02), (x+w/2-.02, y-d+.02), z0, z1, keep=lambda s, h: R.random() < .30, bed=False, seed=seed, proud=.016)
-    craft.member(m, (x-w/2-.10, y-d/2-.03, z1+.06), (x+w/2+.10, y-d/2-.03, z1+.06), d+.20, .13, STONE, "all", arris=.02, col=.98, seed=seed)
+    if plain:
+        capstone(m, x, y, z1, w, d, seed)
+    else:
+        mason.laid(m, (x-w/2+.02, y-d+.02), (x+w/2-.02, y-d+.02), z0, z1, keep=lambda s, h: R.random() < .30, bed=False, seed=seed, proud=.016)
+    for _ in range(0 if plain else 1):
+      craft.member(m, (x-w/2-.10, y-d/2-.03, z1+.06), (x+w/2+.10, y-d/2-.03, z1+.06), d+.20, .13, STONE, "all", arris=.02, col=.98, seed=seed)
     f, b = y-d-.05, y+.02
     P = [V(x-w/2-.02, f, z1+.12), V(x+w/2+.02, f, z1+.12), V(x+w/2+.02, b, z1+.46), V(x-w/2-.02, b, z1+.46)]          # its cap leans back into the wall
-    mason.block(m, P, [V(p[0], p[1]+.02, z1+.10) for p in P], STONE, .02, .92, seed)
+    if not plain:
+        mason.block(m, P, [V(p[0], p[1]+.02, z1+.10) for p in P], STONE, .02, .92, seed)
     if ring:
         mason.stone(m, (x, y-d-.005, 2.42), (.30, .06, .30), 0, 0, STONE, .82, seed+3, .03)
         craft.rope(m, [V(x+.15*math.sin(a), y-d-.07-.02*math.cos(a), 2.43+.15*math.cos(a)) for a in np.linspace(0, 2*math.pi, 13)], .024, IRON, "bar", sides=6, tail=False, col=.75)
@@ -282,7 +288,36 @@ def buttress(m, x, y, low, high, w=.88, d=.45, ring=False, seed=0):
     m.solid((x, y-d/2, (low+high)/2), (w, d, high-low))
 
 
-def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upper=True, seed=0, back=False, doorleaf=True):
+def capstone(m, x, y, z, w, d, seed=0, col=(1.12, 1.0, .86)):
+    """The cap of a pier at height z: one stone, wider than the brick, its face worked by a chisel inside a smooth border, its top cut to a slope that throws the rain off."""
+    R = chance(("capstone", seed, round(x, 1)))
+    col = np.array(col)*R.uniform(.92, 1.04)
+    craft.member(m, (x-w/2-.05, y-d/2-.02, z+.03), (x+w/2+.05, y-d/2-.02, z+.03), d+.10, .07, STONE, "all", arris=.014, col=col*.74, seed=seed)          # the drip's shadowed course
+    X, f, lo, hi = w/2+.13, y-d-.12, z+.065, z+.345
+    q = lambda a, h, o=0.: V(x+a, f+o, h)
+    e = .045
+    F, I = [q(-X, lo), q(X, lo), q(X, hi), q(-X, hi)], [q(-X+e, lo+e, .016), q(X-e, lo+e, .016), q(X-e, hi-e, .016), q(-X+e, hi-e, .016)]
+    O = [q(-X+e, lo+e), q(X-e, lo+e), q(X-e, hi-e), q(-X+e, hi-e)]
+    for i in range(4):
+        j = (i+1) % 4
+        m.quad(WHITE, F[i], F[j], O[j], O[i], None, col)
+        m.quad(WHITE, O[i], O[j], I[j], I[i], None, col*(.95 if i == 0 else .55))
+    n = 13          # strokes of the chisel, aslant
+    for k in range(n):
+        a, b = -X+e+(2*X-2*e)*k/n, -X+e+(2*X-2*e)*(k+1)/n
+        mid = (a+b)/2+R.uniform(-.008, .008)
+        p = [(a, 0), (mid, .012), (b, 0)]
+        for (a0, o0), (a1, o1), t in zip(p, p[1:], (.80, 1.0)):
+            m.quad(WHITE, q(a0, lo+e, .016-o0), q(a1, lo+e, .016-o1), q(a1, hi-e, .016-o1), q(a0, hi-e, .016-o0), None, col*t*R.uniform(.92, 1.04))
+    b, top = y+.02, z+.60
+    B = [V(x-X, b, lo), V(x+X, b, lo), V(x+X, b, top), V(x-X, b, top)]
+    m.quad(WHITE, F[1], B[1], B[2], F[2], None, col*.84)
+    m.quad(WHITE, B[0], F[0], F[3], B[3], None, col*.84)
+    m.quad(WHITE, F[0], B[0], B[1], F[1], None, col*.45)
+    m.quad(WHITE, F[3], F[2], B[2], B[3], None, col*1.06)
+
+
+def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upper=True, seed=0, back=False, doorleaf=True, plain=False):
     """One bay of the Company's arcade along x, its front at y = 0 looking to -y, its road-roof at z = high. A round arch in two orders, white stone outside and brick within, over a door on
     the quay (z = quay). Under it a second arch goes down through the water to the harbour floor (z = low), its crown out of the water. The bay's own wall is .9 back, and a pier stands at x = 0."""
     m = Mesh()
@@ -363,8 +398,8 @@ def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upp
     L_ = Polygon(lo).buffer(.40) if lo else Polygon()
     patch = shapely.unary_union([mason.blob(R2.uniform(.4, w-.4), H(R2.uniform(.4, high-.6)), R2.uniform(.4, .9), R2.uniform(.2, .5), seed*9+i) for i in range(5)])-P_-L_
     keep = lambda s, h: h > .1 and h < high-.45 and not (abs(h-quay+.12) < .16) and .45 < s < w-.45 and patch.contains(shapely.Point(s, h-low)) and R2.random() < .72
-    mason.laid(m, (0, 0), (w, 0), 0., high-.4, keep=lambda s, h: keep(s, h), bed=False, seed=seed, proud=.018, col=lambda P: _weather(P, .1))
-    buttress(m, 0, 0, low, high-.95, ring=True, seed=seed)
+    plain or mason.laid(m, (0, 0), (w, 0), 0., high-.4, keep=lambda s, h: keep(s, h), bed=False, seed=seed, proud=.018, col=lambda P: _weather(P, .1))
+    buttress(m, 0, 0, low, high-.95, ring=True, seed=seed, plain=plain)
     m.quad(WHITE, V(0, -.1, high), V(w, -.1, high), V(w, depth, high), V(0, depth, high), None, .88)          # the road on its roof, and its parapet
     m.solid((w/2, depth/2, high-.15), (w, depth+.1, .3))
     P = lambda x0, x1, y, z0, z1: [V(x0, y, z0), V(x1, y, z0), V(x1, y, z1), V(x0, y, z1)]

@@ -12,7 +12,7 @@ from scipy import ndimage as ndi
 from sheets import field, masonry, wood
 
 
-def flaked(n=1024, seed=9):
+def flaked(n=1024, seed=9, rim=.62):
     """Two metres of ship's paint, mostly gone: ragged rags of it along the grain in four strips, each a strake wide, the wood bare between."""
     y, x = (np.mgrid[0:n, 0:n]+.5)/n
     S = (n, n)
@@ -25,7 +25,7 @@ def flaked(n=1024, seed=9):
     a = field.ease(d, -.05, .09)
     thick = field.ease(d, .0, .75)          # it thins towards its edge, and the wood shows through it
     c = np.array(masonry.lin((70, 96, 94)), "f4")*(1+.12*big+.12*torn+.10*grain)[..., None]
-    c = field.mix(c, np.broadcast_to(np.array(masonry.lin((92, 76, 60)), "f4"), c.shape), .62*(1-thick))
+    c = field.mix(c, np.broadcast_to(np.array(masonry.lin((92, 76, 60)), "f4"), c.shape), rim*(1-thick)**(1/(1+2*(rim-.62))))
     c = field.mix(c, np.broadcast_to(np.array(masonry.lin((96, 116, 108)), "f4"), c.shape), .40*thick*field.ease(torn, .5, 1.8))
     return c.clip(0, 1).astype("f4"), (a*.0008*(.4+.6*thick)+.0002*grain).astype("f4"), np.full(S, .10, "f4"), 2., a.astype("f4")
 
@@ -88,7 +88,7 @@ def burned(n=2048, seed=61, burnt=.5, deep=.5, ash=.12):
     return c.clip(0, 1).astype("f4"), h.astype("f4"), s.clip(0, 1).astype("f4"), m
 
 
-def blind(n=2048, seed=71, cane=.0068, tie=.060):
+def blind(n=2048, seed=71, cane=.0068, tie=.060, deep=1.):
     """A metre of smoked cane laid side by side and stitched with twine, as a wall is lined: each cane its own colour and bow with its knots and splits, a pair of twists over it at every stitch."""
     g = np.random.default_rng(seed)
     f = lambda k, lo, hi, beta=1.2, **q: field.noise(seed*1000+k, lo, hi, beta, shape=(n, n), **q)
@@ -108,7 +108,7 @@ def blind(n=2048, seed=71, cane=.0068, tie=.060):
         e = np.abs((x-at[j, a]+.5) % 1-.5)
         knot = np.minimum(knot, e*1000)          # millimetres from a joint of the cane
     c = c*(1-.42*np.exp(-(knot/1.3)**2)+.12*np.exp(-((knot-3)/1.5)**2))[..., None]
-    h = .0026*round_+.0006*np.exp(-(knot/2)**2)+.0002*fine
+    h = .0026*deep*round_+.0006*np.exp(-(knot/2)**2)+.0002*fine
     c = c*(.16+.84*round_**.7)[..., None]
     tw = np.zeros((n, n), "f4")
     for a in range(q):          # the twine: two strands that cross between one cane and the next
@@ -118,4 +118,4 @@ def blind(n=2048, seed=71, cane=.0068, tie=.060):
             tw = np.maximum(tw, o)
     on = field.ease(tw, .12, .4)
     c = field.mix(c*(1-.45*np.exp(-((((x*q) % 1-.5)/q)/.004)**2))[..., None], np.array(masonry.lin((112, 88, 58)), "f4")*(.35+.8*tw)[..., None], on)
-    return c.clip(0, 1).astype("f4"), np.maximum(h, .0030*tw+.0006*(tw > 0)).astype("f4"), (.10+.12*round_).astype("f4"), 1.
+    return c.clip(0, 1).astype("f4"), np.maximum(h, .0030*deep*tw+.0006*(tw > 0)).astype("f4"), (.10+.12*round_).astype("f4"), 1.
