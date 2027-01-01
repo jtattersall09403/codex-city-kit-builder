@@ -2,7 +2,7 @@
 
 Ten of 17 passed including WeirHouse and PostHouse (97 / 96.9). Full inherited build complete in cities/show-stilt-reed/draft.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
-All nine read. Room and yard furnishing checks pass after repairs. Full room build wrote 1,154 models. SwimmerGate included. New access work in frame.py, old.py, weir.py and extra.py needs its own build before drawing. Weir and lookout stair probes are clear. Draw bone-post and SkullRoom from completed pack, then check the quay probe and rebuild access changes before reading two-harbours, RoofHouse, RoseHouse, Vault, HullHouse, bone-post and SkullRoom. See studies/own for squares. Alternate-size hearth and trunk tests pass.
+All nine read. First repair round in dress.py, rooms.py, yards.py, harbour.py and extra.py built. Drawing skull, SkullRoom and RoseHouse with wide.py. The access probes in the new stair, roof and arcade geometry are clear. Rebuilding the affected yards and final models with place.py now. Next recheck layout and draw the harbour and its rooms. Read the seven again, starting with the harbour. See studies/own for each fault.
 
 ## For the lead
 
@@ -13,17 +13,11 @@ payloads to versioned artifact storage, keep their manifests in Git, and retain
 each latest verified build and every pinned intake until its consumer releases it.
 No published branch or old snapshot has been removed.
 
-## Previous handover, superseded pause
-
-The kit is **paused by the owner's order of 18:45Z and not finished**. Eight of its 17 pictures are equal to their studies and are done. Nine are short, all between 88 and 94. Take nothing up again before a newer order stands in [orders.md](orders.md). The register's row stays `in work`, and the show is not merged into main.
-
-All work is on `kits/id-stilt-reed`. The branches `kits/id-stilt-reed-house`, `-stone`, `-ship` and `-bone` were helpers' lanes; everything on them is merged, and they can be deleted.
-
 ## Every scene and room, with its last score
 
 Whole, then the mean of the counted squares, each from a fresh reader on 1 January. The bar is 95 for both. What has passed is not read or scored again (order of 17:25Z), only looked at where something in it is changed.
 
-| Scene or room | Study | Last score | Changed since, seen by no reader |
+| Scene or room | Study | Last score | Changes since last comparison |
 |---|---|---|---|
 | Upper hut | HutHigh | **98 / 97.0, passed** | ties and lashings thinner, to keep the shell under its limit |
 | Lower hut | HutLow | **98 / 96.8, passed** | the same |
@@ -45,7 +39,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 
 Every square's own words are in `studies/close/<name>.json`, the pairs in the `.jpg` beside it.
 
-So the first thing to do is one round of the nine short ones, and a fresh reader for each. Each list of a reader's faults has been worked through once; none of that work has been drawn.
+The seven still below 95 have new inspections in studies/own. See the top of this page for current work.
 
 ## Start here
 
@@ -64,7 +58,7 @@ python tools/export.py push show-stilt-reed           # needs a clean tree
 
 The names a round takes: `weir`, `skull`, `steps`, `harbour`, `gallery` for the scenes, and the rooms by name. A reader keeps a scene under its own id: weir-house, bone-post, drowned-steps, two-harbours, burnt-gallery. Always read what `place.py` prints: when it finds a model over its limit it writes nothing, and the pictures then show the old models.
 
-## What is left, worst first
+## Earlier suggestions before the first redraw
 
 | Where | Short of the study in | Cure to try | Owner |
 |---|---|---|---|
@@ -79,7 +73,7 @@ The names a round takes: `weir`, `skull`, `steps`, `harbour`, `gallery` for the 
 | Two harbours, the whole | near bank, water stair | the same. The hull house's door is not done | `harbour.py`, `shore.py` |
 | Post house A4, B2 | gaff heads, blanket | the same. If the blanket is still boardy, one layer with deeper pleats | `lodge.py` |
 
-## The closing build and its layout findings
+## Original layout findings before repairs
 
 Built whole on 1 January, about 18:50Z: 1,153 models, far cuts with them, rooms and yards 0 faults, `solved.py check` clean, every model and every view inside `docs/cost.md`. Nothing was drawn from it. `layout.py` says:
 
@@ -107,8 +101,7 @@ Built whole on 1 January, about 18:50Z: 1,153 models, far cuts with them, rooms 
 
 - **After the nine pass:** the door walk and outdoor walk (`python tools/explore.py show-stilt-reed --walk`), the cold reading (`tools/handover.py reader`), `takeable.json` read again by a fresh reader and answered by hand, `tools/studied.py check` and `tools/handover.py check show-stilt-reed`.
 - A picture that passes after 1 January owes a look over its own pictures (`tools/ownlook.py`, `docs/studies.md`); the eight that have passed do not.
-- Three of the kit's own tests fail, and were left so: `test_hearth_and_trunk_at_other_sizes` (the shared `lite/hearth.py` tints up to 1.2, the test allows 1.15; the exporter cuts at 1), `test_nothing_comes_through_a_hull_seen_from_within` (86 of 840 looks get out since the strakes have seams: lay a dark skin behind them in `ship.py`), `test_an_opening_is_cut_on_a_clean_curve_however_coarse_the_grid` (the skull wears two sheets now and `leviathan.HEAD` is gone: the test must take `SrHeadA` and `SrHeadB`).
-- `test_a_house_and_its_room_agree` fails when it runs after `test_thorn_reeds.py` in one process, because both kits have a module called `house`. Alone it passes.
+- Targeted tests for skull openings, house imports, hearth, trunk, hull backing and stair nosings pass. Recheck with the complete suite.
 
 ## What others owe or should know
 
