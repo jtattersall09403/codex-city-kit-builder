@@ -162,3 +162,4 @@
 - Whole 93, 92, 92. Kept 92 with the lower square mean. Separate the beds, expose the soil and move the flue back from the drying strip because it reads as one blank coping.
 - Split the inner bed, moved the smoke collar to clear the shoots and exposed the soil. Used worn flagstones without extra fissures and hung five cloths on the low rail. Register check now gives zero faults.
 - Third sweep 89. An extra seam of standalone plants grew through a basket. Removed that strip, rooted the creepers on the bed, stocked the far canopy, and turned to look across the stall from beside the garden.
+- Fourth sweep 94. Tall plants buried the harvest so keep the rim free for it and put a trestle between the seed bed and the rim so a cook can sort roots there.

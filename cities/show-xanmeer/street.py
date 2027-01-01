@@ -124,8 +124,10 @@ def outdoors():
         if zz != z: continue
         for g_ in (-1,): P.put(outside.wall_creeper, (x*U+g_*n/2*U, y+g_*(.475-.20), zz), 0. if g_ < 0 else math.pi, L=u(n*.7), h=.50, seed=i+3*(g_ > 0), full=.35)       # ivy over the rims
     for x, y, zz in ((-10.25, Y1+3.66, z), (.6, Y1+4.0, z), (-6.2, Y2+3.8, z3), (-.6, Y2+3.9, z3), (-8.0, Y3+3.7, z3+S)): P.put(outside.flue, (x*U, y, zz), .0)
-    # Two planting pockets with a lower dividing course between the soil beds.
-    for i,(x_,length) in enumerate(((-17.22,1.39),(-15.55,1.79))):
+    # Between the seed bed and the sunny coping a narrow trestle runs across
+    # the roof so a cook can reach the whole sorting board from the west.
+    P.put(fittings.board,(-15.46,Y1+3.39,z+.01),-math.pi/2,L=1.68,w=.78,h=.71,seed=45)
+    for i,(x_,length) in enumerate(((-17.22,1.39),)):
         P.put(outside.bed,(x_,Y1+3.60,z),0.,L=length,w=1.35,h=.48-.08*i,seed=13+i)
         P.put(outside.weeds,(x_,Y1+3.6,z+.419-.08*i),0.,w=length-.58,d=.69,n=12,seed=59+i,broad=True)
         P.put(outside.wall_creeper,(x_+.49,Y1+4.25,z-.04),math.pi,L=.94,h=.57-.08*i,full=1.32,face=.08,seed=24+i)
@@ -220,6 +222,10 @@ def outdoors():
     for x, y, zz, L, d in ((WF[0]-1.6, Y1-.0, Q+S+.5, 1.5, 1.3), (WF[1]+.1, Y1-.0, Q+S+.4, 1.6, 1.1), (WF[0]-1.4, Y2, z+S+.5, 1.3, 1.2), (WF[1]+.05, Y2, z+S-.05, .6, 1.0)): P.put(outside.wall_creeper, (x, y-.12, zz-S), 0., L=L, h=S, seed=int(x*3) % 7, full=.9)      # green where the spray falls
     for a, b, zz, n, q in (((WF[0]+.25, Y1+1.0), (WF[1]-.25, Y1+1.0), Q, 5, 1), ((WF[0]+.25, Y2+1.0), (WF[1]-.25, Y2+1.0), z, 5, 2), ((-10.8*U, Y1-.30), (-9.9*U, Y1-.30), Q, 4, 3), ((1.7*U, Y1-.30), (3.1*U, Y1-.30), Q, 5, 4), ((5.0*U, Y1-.3), (10.8*U, Y1-.3), Q, 6, 6), ((8.2*U, Y2-.25), (10.8*U, Y2-.25), z, 7, 7), ((1.9*U, Y2-.28), (3.1*U, Y2-.28), z, 4, 8), ((-10.8*U, Y3-.3), (-6.*U, Y3-.3), z3, 6, 9), ((.6*U, Y3+1.35), (1.4*U, Y3+1.35), z3, 4, 10), ((3.2*U, Y3+1.35), (7.4*U, Y3+1.35), z3, 7, 11), ((-10.8*U, RIVER+.72), (10.6*U, RIVER+.72), Q, 9, 12)): seam(P, a, b, zz, n, q)
     seam(P, (-10.6*U, Y2-.10), (-4.2*U, Y2-.10), z, 9, 13, (.22, .42))
+    # Keep the harvest separate from the live plants.
+    P.plants = [q_ for q_ in P.plants if not (-16.39 < q_['at'][0] < -11.72
+                and Y1+2.57 < q_['at'][1] < Y1+4.36 and z-.1 <= q_['at'][2] < z+.7)]
+    P.put(outside.weeds,(-7.2*U,Y1+3.47,z+.38),0.,w=2.27,d=.24,n=15,broad=True,seed=48)
     P.plants = [q_ for q_ in P.plants if all(math.hypot(q_['at'][0]-x_, q_['at'][1]-y_) > .62 or abs(q_['at'][2]-Q) > .5 for x_, y_ in ((4.4, -8.5), (2.8, -8.4), (-.6, -8.5), (2.2, -8.5)))]      # nothing grows through a basket
     P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-5.5*U, RIVER+4.6, Q+1.7), (9, RIVER+5.5, 2.9), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-9.87*U, Y2-4.10, z+1.67), (-7., Y2-1.48, z+.28), 19), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from across the river': ((-29, RIVER-15, 15.), (1, 0, 4.5), 28), 'across the court': ((-3.5, Y3+11., z3+1.7), (-18, Y3+5, z3+.9), 20), 'over the roofs': ((sx+2.5, o-2.55, top+1.7), (-1, RIVER+4, 3), 18)}
     P.z, P.z3, P.top, P.o, P.fx = z, z3, top, o, fx; return P
@@ -308,6 +314,7 @@ def strip(name, box, z, title, about, holder='the hamlet', uses=(), walk=None, *
         for key,x,y in MATS.get(name, ()):
             P.reserve(key, (x,y,z+.02), 0., extent=[1.86,.90,.016])
         if name == 'RoofEdge':
+            P.reserve('sort-board',(-15.46,Y1+3.39,z+.01),-math.pi/2,extent=[1.58,.74,.71])
             P.reserve('garden-rim', (-7.2*U,Y1+4.065,z+.372), math.pi, extent=[2.40,.42,.146])
         return P
     return f

@@ -335,6 +335,8 @@ gone('DiversCamp', 'star', 'net', 'tools', 'basket')
 full('WaterHall', 'star', 'free', 'green stone and gold, one lot to a star', 'ingot gold', 'glazed bowl', 'obsidian', 'bowl:2', 'coin', kind='offerings')
 gone('DiversCamp', 'wood'); ROOMS['DiversCamp']['left_free'] = FREE('A', ('n', "the divers' cloths dry here on the kit's own rail"), ('e', "the kit's own rail of tools hangs over the bench"), ('s', 'broken stone: the wall leans, and nobody hangs a thing on it'))
 gone('SleepersHouse', 'basket-2')
+full('RoofEdge','sort-board','the cooks','the cut roots and the kitchen knife',
+     'root','food gourd','garlic','iron dagger','trama root','garlic','root','food gourd',kind='kitchen')
 full('RoofEdge', 'garden-rim', 'the cooks', 'gourds and onions on the sunny coping',
      'food gourd','garlic','food gourd','root','food gourd','garlic',kind='kitchen')
 full('CookEdge', 'mat', 'the cooks', 'roots, gourds and river fish laid out to dry', 'argonia mullet', 'food gourd', 'trama root', 'eelfin meat', 'garlic', 'argonia mullet', 'root', 'trogfish meat', 'food gourd', 'garlic', 'herb')

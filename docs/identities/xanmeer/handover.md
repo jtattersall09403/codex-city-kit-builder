@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street fourth revision in street.py. Check the angle from beside the beds. Progress redraws in cities/show-xanmeer/progress are in hand.
+**In hand** — Middle street fifth revision. Check the new sort-board in RoofEdge and draw it. The previous walk cleared the pot opening.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
