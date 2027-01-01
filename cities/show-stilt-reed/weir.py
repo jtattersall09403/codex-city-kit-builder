@@ -33,7 +33,7 @@ def build():
     # its front deck, the smoke racks, the way to both banks
     dk("DeckFront", 7.2, 4.8, -7, -4.2, H0, edges="sw", gaps=[("s", 2.6, 4.2), ("w", 1.4, 3.4)], seed=1)
     legs("LegsFront", [(-10.3, -6.3), (-7, -6.3), (-3.7, -6.3), (-10.3, -2.2), (-3.7, -2.2)], H0)
-    s.put("RackSmoke", lambda: water.rack(2.6, 2.0, W, seed=1, kinds=[("fish", 1), ("fish", 4), ("fish", 2), ("gourd", 0), ("gourd", 1), ("fish", 1), ("fish", 0)]), (-8.7, -5.75, H0), 0, "the smoke rack")
+    s.put("RackSmoke", lambda: water.rack(2.6, 2.0, W, seed=1, kinds=[("fish", 1), ("fish", 4), ("fish", 2), ("gourd", 0), ("gourd", 1), ("fish", 1), ("fish", 0)]), (-9.03, -5.75, H0), 0, "the smoke rack")
     s.put("HearthOut", lambda: gear.hearth(1.1, .9, W, spit=False, seed=2), (-8.7, -4.9, H0), 0, "the smoke fire")
     s.put("BenchFish", lambda: gear.bench_(1.9, .65, .86, W, "fish"), (-4.4, -5.6, H0), math.pi/2, "the cutting bench")
     s.put("LampFront", lambda: gear.lamp(W, "post"), (-3.9, -2.35, H0), math.pi, "lamp by the house")
@@ -93,7 +93,7 @@ def build():
     s.put("Hammock", lambda: gear.hammock(2.6, who=W, posts=True), (12.6, .55, H0), 0, "a net bed under the mending roof")
     # the landing
     s.put("Jetty", lambda: works.jetty([(-7.2, -8.0), (-7.2, -13.4)], 1.8, W.wood, REED, z=1.0, start=True, foot=-3), (0, 0, 0), 0, "the landing")
-    s.put("Stair12", lambda: frame.stair(1.2, 1.4, who=W), (-7.2, -8.0, 1.0), math.pi/2, "stair to the landing")
+    s.put("Stair12", lambda: frame.stair(1.2, 1.4, who=W, nosing=True), (-7.2, -8.0, 1.0), math.pi/2, "stair to the landing")
     s.put("Moor", lambda: frame.mooring(1.0, -3.2, W), (-6.0, -12.9, 1.0), 0, "mooring post")
     s.put("Moor", lambda: frame.mooring(1.0, -3.2, W), (-8.4, -10.4, 1.0), 1, "mooring post, west")
     s.put("Canoe", lambda: water.boat(5.2, 1.15, .46, W.wood, "lapped", seats=2, deep=.14), (-5.3, -11.2, -.02), -1.5, "the gar-hunter's boat")

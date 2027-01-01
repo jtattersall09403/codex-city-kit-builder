@@ -2,9 +2,7 @@
 
 Ten of 17 passed including WeirHouse and PostHouse (97 / 96.9). Full inherited build complete in cities/show-stilt-reed/draft.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
-All nine read. Rebuild and draw two-harbours next. harbour.py and extra.py grade the slip and sledge, tie the haul line, align the west quay. Recheck the redirected RoofHouse flue and shifted RoseHouse hanging in dress.py and rooms.py. Vault gate in harbour.py and dress.py, brick bloom in old.py and net in finery.py need a new pack before review. In hand in dress.py and yards.py: check HullHouse cask and bag, StiltHall coil, RibStreet meal and SkullRoom cloak. Then repack and draw. See studies/own for squares. Layout reports eight findings including two loose fittings, three stair ends and three arcade access flags.
-
-Full rebuild in place.py next, then repack two-harbours, drowned-steps and bone-post. Discard the earlier quick pack, which preceded the new Vault gate. Alternate-size hearth and trunk tests now pass.
+All nine read. Room and yard furnishing checks pass after repairs. Full rebuild of room changes running in place.py. New access work in frame.py, old.py, weir.py and extra.py needs its own build before drawing. Probe steps, loft and quay, then repack and read two-harbours, RoofHouse, RoseHouse, Vault, HullHouse, bone-post and SkullRoom. See studies/own for squares. Alternate-size hearth and trunk tests pass.
 
 ## For the lead
 

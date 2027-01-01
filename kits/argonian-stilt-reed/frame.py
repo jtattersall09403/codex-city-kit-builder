@@ -205,7 +205,7 @@ def walk(l=4.8, w=1.8, who=RIVER, rails="", seed=0, worn=0., rise=0., sag=0.):
     return m
 
 
-def stair(rise=2.4, run=None, w=1.2, who=RIVER, rails="ns", seed=0):
+def stair(rise=2.4, run=None, w=1.2, who=RIVER, rails="ns", seed=0, nosing=False):
     """A stair along x from the deck at 0 up to a deck `rise` higher at x = run (as long as it is high). Treads let into two strings."""
     run = run or rise
     m = Mesh()
@@ -215,6 +215,11 @@ def stair(rise=2.4, run=None, w=1.2, who=RIVER, rails="ns", seed=0):
         x, z = run*(i-.5)/n+.04, rise*i/n
         craft.member(m, (x, -w/2-.04, z-.03), (x, w/2+.04, z-.03+R.uniform(-.006, .006)), run/n+.05, .078, who.wood, R.choice(works.BOARDS), arris=.014, col=R.uniform(.8, 1.1), seed=i)
         m.solid((x, 0, z-.07), (run/n+.05, w, .14))
+    if nosing:          # The upper deck ends at x=run, without a projecting board.
+        depth = run/n-.048
+        x = run-depth/2
+        craft.member(m, (x, -w/2-.04, rise-.039), (x, w/2+.04, rise-.039), depth, .078, who.wood, "board1", arris=.009, col=.91, seed=seed)
+        m.solid((x, 0, rise-.07), (depth, w, .14))
     d = V(run, 0, rise)
     for y in (-w/2+.05, w/2-.05):
         craft.member(m, V(-.05, y, -.12), d+V(-.05, y, -.12-.02), .09, .27, who.wood, "beam1", arris=.012, col=.85, seed=int(y*10)+seed)

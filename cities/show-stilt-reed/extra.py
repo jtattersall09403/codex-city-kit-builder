@@ -216,15 +216,15 @@ def steps(s, g):
     s.put("Y_BridgeN", lambda: frame.ropewalk(6.3, 1.1, .5, COAST, seed=3), (-8.9, 8.35, ZR), 1.02, "the bridge to the net loft")
     s.put("Y_LoftDeck", lambda: frame.deck(6.0, 6.0, who=COAST, edges="new", gaps=[("e", 3.2, 4.8)], seed=12), (-4.2, 16.6, ZR), 0, "the net loft's floor")
     legs("Y_LoftLegs", [(x, y) for x in (-6.8, -4.2, -1.6) for y in (14.0, 16.6, 19.2)], ZR)
-    s.put("Y_Loft", lambda: house.shelter(4.6, 4.6, 2.5, COAST, "flare", 7, 1.15), (-4.2, 16.7, ZR), 0, "the net loft, open to the wind", kind="building")
-    s.put("Y_LoftNet", lambda: hang.netdrape(3.6, 3.2, .7, 6, 4), (-4.2, 16.7, ZR+2.45), 0, "nets hung in the loft")
+    s.put("Y_Loft", lambda: house.shelter(4.6, 4.6, 2.92, COAST, "flare", 7, 1.15), (-4.2, 16.7, ZR), 0, "the net loft, open to the wind", kind="building")
+    s.put("Y_LoftNet", lambda: hang.netdrape(3.6, 3.2, .7, 6, 4), (-4.2, 16.7, ZR+2.87), 0, "nets hung in the loft")
     s.put("Y_LoftHam", lambda: gear.hammock(2.5, who=COAST, posts=True), (-4.6, 17.6, ZR), .1, "a net bed in the loft")
-    s.put("Y_LoftLamp", lambda: gear.lamp(COAST, "rope", drop=.4), (-4.2, 15.4, ZR+2.5), 0, "a lamp in the loft")
-    s.put("Y_StairHigh", lambda: frame.stair(2.4, who=COAST, seed=11), (-1.2, 17.6, ZR), 0, "stair to the look-out")
+    s.put("Y_LoftLamp", lambda: gear.lamp(COAST, "rope", drop=.4), (-4.2, 15.4, ZR+2.92), 0, "a lamp in the loft")
+    s.put("Y_StairHigh", lambda: frame.stair(2.4, who=COAST, seed=11, nosing=True), (-1.2, 17.6, ZR), 0, "stair to the look-out")
     s.put("Y_HighDeck", lambda: frame.deck(3.6, 3.6, who=COAST, edges="nes", seed=13), (3.0, 17.6, ZR+2.4), 0, "the look-out's floor")
     legs("Y_HighLegs", [(x, y) for x in (1.5, 4.5) for y in (16.1, 19.1)], ZR+2.4)
-    s.put("Y_High", lambda: house.shelter(2.7, 2.7, 2.3, COAST, "cone", 9, 1.25), (3.1, 17.6, ZR+2.4), 0, "the look-out over the drowned streets", kind="building")
-    for i, (x, y, z) in enumerate(((-3.7, -5.62, ZH+2.55), (3.7, -5.62, ZH+2.55), (-12.6, -.4, ZR+2.3), (3.1, 16.4, ZR+2.4+2.2), (12.4, -7.9, ZL+2.35))):
+    s.put("Y_High", lambda: house.shelter(2.7, 2.7, 2.97, COAST, "cone", 9, 1.25), (3.1, 17.6, ZR+2.4), 0, "the look-out over the drowned streets", kind="building")
+    for i, (x, y, z) in enumerate(((-3.7, -5.62, ZH+2.55), (3.7, -5.62, ZH+2.55), (-12.6, -.4, ZR+2.3), (3.1, 16.4, ZR+2.4+2.87), (12.4, -7.9, ZL+2.35))):
         s.put("Y_LampEave", lambda: gear.lamp(COAST, "rope", drop=.35), (x, y, z), 0, f"a lamp under an eave {i}")
     # washing, cargo, pots, what hangs from eaves
     for i, (x, y, z, a, w) in enumerate(((-9.0, -1.05, ZR+1.75, 0, 5.0), (-2.6, -9.2, ZH+1.55, 0, 2.6), (13.6, 1.2, ZL+2.0, math.pi/2, 3.2))):
@@ -641,7 +641,7 @@ def harbour(s, g):
         s.put("Y_CasesF", lambda: fittings.cases([(0, 0, 0, .1, (.9, .58, .44)), (.95, .12, 0, -.3, (.7, .5, .38)), (.35, .05, .52, .15, (.8, .55, .42))], 21), (x, y, g(x, y)-.02), a_, f"cases above the tide {i}")
     for i, (x, y, a) in enumerate(((12.0, -6.9, 1.9), (18.9, -9.4, 2.6))):
         s.put("Y_CasesF", None, (x, y, g(x, y)-.02), a, f"cases off the boats {i}")
-    for i, (x, y) in enumerate(((X0+15.9, -.60), (X0+22.9, -.62))):          # more of what a quay is for
+    for i, (x, y) in enumerate(((X0+22.9, -.62),)):          # more of what a quay is for
         s.put("Y_BarrelQ", None, (x, y, QZ), i*1.4, f"a barrel against the wall {i}")
     for i, (key, x, y, a) in enumerate((("Y_CasesW2", -9.5, -2.1, .1), ("Y_JarsW", -7.5, -2.05, 2.6),
                                         ("Y_CasesW", -6.1, -.62, 0.), ("Y_BarrelQ", -2.45, -.5, .5), ("Y_BarrelQ", -11.9, -.5, 3.), ("Y_BalesW", -5.6, -2.1, .05), ("Y_BarrelQ", -16.7, -3.5, 2.2), ("Y_BarrelQ", -17.35, -3.7, .2))):

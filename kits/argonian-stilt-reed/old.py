@@ -422,7 +422,11 @@ def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upp
     m.solid((w/2, -.02, high+.37), (w, .3, .74))
     if back:
         m.quad(BRICK, V(w, depth, low), V(0, depth, low), V(0, depth, high), V(w, depth, high), None, .8)
-        m.solid((w/2, depth-.1, (low+high)/2), (w, .3, high-low))
+        # A closed exterior has its rooms in a separate cell. Carry the
+        # backing from just beyond the leaves to the rear face so a swimmer
+        # cannot slip into the undrawn space behind the arcade.
+        rear = min(1., depth-.3)
+        m.solid((w/2, (depth+rear)/2, (low+high)/2), (w, depth-rear, high-low))
     return m
 
 
