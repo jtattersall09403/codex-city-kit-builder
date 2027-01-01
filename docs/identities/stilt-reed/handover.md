@@ -1,6 +1,6 @@
 # Stilt-reed: paused, 1 January 2027
 
-The kit is **paused by the owner's order of 18:45Z and not finished**. Nine of its 17 pictures are equal to their studies and are done. Eight are short, all between 88 and 94. Take nothing up again before a newer order stands in [orders.md](orders.md). The register's row stays `in work`, and the show is not merged into main.
+The kit is **paused by the owner's order of 18:45Z and not finished**. Eight of its 17 pictures are equal to their studies and are done. Nine are short, all between 88 and 94. Take nothing up again before a newer order stands in [orders.md](orders.md). The register's row stays `in work`, and the show is not merged into main.
 
 All work is on `kits/id-stilt-reed`. The branches `kits/id-stilt-reed-house`, `-stone`, `-ship` and `-bone` were helpers' lanes; everything on them is merged, and they can be deleted.
 
@@ -30,7 +30,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 
 Every square's own words are in `studies/close/<name>.json`, the pairs in the `.jpg` beside it.
 
-So the first thing to do is one round of the eight short ones, and a fresh reader for each. Each list of a reader's faults has been worked through once; none of that work has been drawn.
+So the first thing to do is one round of the nine short ones, and a fresh reader for each. Each list of a reader's faults has been worked through once; none of that work has been drawn.
 
 ## Start here
 
@@ -90,8 +90,8 @@ Built whole on 1 January, about 18:50Z: 1,153 models, far cuts with them, rooms 
 
 ## Checks owed
 
-- **After the eight pass:** the door walk and outdoor walk (`python tools/explore.py show-stilt-reed --walk`), the cold reading (`tools/handover.py reader`), `takeable.json` read again by a fresh reader and answered by hand, `tools/studied.py check` and `tools/handover.py check show-stilt-reed`.
-- A picture that passes after 1 January owes a look over its own pictures (`tools/ownlook.py`, `docs/studies.md`); the nine that have passed do not.
+- **After the nine pass:** the door walk and outdoor walk (`python tools/explore.py show-stilt-reed --walk`), the cold reading (`tools/handover.py reader`), `takeable.json` read again by a fresh reader and answered by hand, `tools/studied.py check` and `tools/handover.py check show-stilt-reed`.
+- A picture that passes after 1 January owes a look over its own pictures (`tools/ownlook.py`, `docs/studies.md`); the eight that have passed do not.
 - Three of the kit's own tests fail, and were left so: `test_hearth_and_trunk_at_other_sizes` (the shared `lite/hearth.py` tints up to 1.2, the test allows 1.15; the exporter cuts at 1), `test_nothing_comes_through_a_hull_seen_from_within` (86 of 840 looks get out since the strakes have seams: lay a dark skin behind them in `ship.py`), `test_an_opening_is_cut_on_a_clean_curve_however_coarse_the_grid` (the skull wears two sheets now and `leviathan.HEAD` is gone: the test must take `SrHeadA` and `SrHeadB`).
 - `test_a_house_and_its_room_agree` fails when it runs after `test_thorn_reeds.py` in one process, because both kits have a module called `house`. Alone it passes.
 
