@@ -79,13 +79,10 @@ def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=
             if g.random() < ragged and not bare[0] < float(W[j, 1][2]) < bare[1]:
                 e = W[j, 1]*.5+W[j, 2]*.5+o*.006
                 x_, d = unit(W[j, 2]-W[j, 1]), unit(W[j-1, 1]-W[j, 1])
-                w_ = wide*g.uniform(.45, .75)
-                d = unit(d+o*g.uniform(.02, .12)+x_*g.uniform(-.18, .18))*g.uniform(.13, .30)
-                k_, t_ = .2*int(g.integers(5))+.004, g.uniform(0, .6)          # the free half of a tuft alone: its root is under the tie
-                E_ = [e-x_*w_, e+x_*w_, e+x_*w_+d, e-x_*w_+d]
-                E_ = E_ if np.cross(E_[1]-E_[0], E_[2]-E_[1]) @ o > 0 else [E_[1], E_[0], E_[3], E_[2]]
-                f0, f1 = F.v("fringe", t_), F.v("fringe", t_+.38)
-                m.quad(F.mat, *E_, [(k_+.070, f0), (k_+.070, f1), (k_+.168, f1), (k_+.168, f0)], np.asarray(c[j][1])*g.uniform(.55, .95))
+                for _ in range(5):                       # stem by stem: a card of straw on a wall shows its square
+                    p_, e_ = e+x_*wide*g.uniform(-.42, .42), (d+x_*g.normal(0, .16)+o*g.uniform(.03, .16))*g.uniform(.08, .24)
+                    for q_ in ([p_-x_*.005, p_+x_*.005, p_+e_], [p_+e_, p_+x_*.005, p_-x_*.005]):
+                        m.tris(F.mat, q_, [(0, va), (.02, va), (.01, vb)], np.asarray(c[j][1])*g.uniform(.8, 1.35))
         if g.random() < .5:                                 # a stalk or two that has sprung from the wall, still held at one end
             for _ in range(int(g.integers(1, 3))):
                 j = int(g.integers(1, len(ts)-1))
@@ -180,8 +177,8 @@ def _hides(L, H, size, seed, shape=None):
     return out
 
 
-def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pucker=.016, mat=None, col=None, thread=.62, lap=.018, grow=1.):
-    """Pieces of hide, each a shapely polygon in metres, sewn along their edges. at(x, y): the point; way(x, y): the way it looks. col(x, y, p): a further shade."""
+def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pucker=.016, mat=None, col=None, thread=.62, lap=.018, grow=1., creases=()):
+    """Pieces of hide, each a shapely polygon in metres, sewn along their edges. at(x, y): the point; way(x, y): the way it looks. col(x, y, p): a further shade. creases: heights where what lies under turns sharply, as at a lip: an edge runs along each and no stitch stands on it."""
     from shapely import box, constrained_delaunay_triangles, get_parts, points as pts, distance, contains
     g = np.random.default_rng(seed+61)
     st = P.skin
@@ -191,8 +188,11 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
         x0, y0, x1, y1 = q.bounds
         nx, ny = max(1, round((x1-x0)/cell)), max(1, round((y1-y0)/cell))
         Q = []
+        fold = [(k_-f1)/1.45 for k_ in range(math.ceil(y0*1.45+f1), math.floor(y1*1.45+f1)+1)]          # where the sheet turns back: an edge there, or the grain smears over the turn
+        fold += [k_+d_ for k_ in creases for d_ in (-.05, .05) if y0 < k_+d_ < y1]
+        Y = np.array(sorted([*[y for y in np.linspace(y0, y1, ny+1) if all(abs(y-k_) > .55*cell for k_ in fold) or y in (y0, y1)], *fold]))
         for a, b in zip(np.linspace(x0, x1, nx+1), np.linspace(x0, x1, nx+1)[1:]):
-            for c, d in zip(np.linspace(y0, y1, ny+1), np.linspace(y0, y1, ny+1)[1:]):
+            for c, d in zip(Y, Y[1:]):
                 for r in get_parts(q & box(a, c, b, d)):
                     if r.geom_type == "Polygon" and r.area > 1e-4:
                         Q += [np.array(t.exterior.coords)[:3] for t in constrained_delaunay_triangles(r).geoms]
@@ -219,6 +219,7 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
         return m
     from shapely import STRtree, Point
     done, pitch, near = set(), stitch*.62, STRtree(polys)
+    lo_, hi_ = min(q.bounds[1] for q in polys), max(q.bounds[3] for q in polys)
     for i, q in enumerate(polys):
         L = q.exterior.length
         for s in np.arange(g.uniform(0, pitch), L, pitch):
@@ -226,7 +227,9 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
             key = (round(p[0]/pitch*1.1), round(p[1]/pitch*1.1))
             if key in done or np.linalg.norm(r-p) < 1e-4 or g.random() < .05:
                 continue
-            if len(near.query(Point(p), 'dwithin', .02 if grow == 1 else .11)) < 2:          # an outer edge is sewn to nothing
+            if grow > 2 and not lo_+.07 < p[1] < hi_-.07 or any(abs(p[1]-k_) < .14 for k_ in creases):          # nor along its foot and its rim
+                continue
+            if len(near.query(Point(p), 'dwithin', .02 if grow < 2 else .11)) < 2:          # an outer edge is sewn to nothing
                 continue
             done.add(key)
             f = (r-p)/np.linalg.norm(r-p)
@@ -260,8 +263,12 @@ def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=Non
     q = _hides(L, H, size, seed, shape(L, H) if shape else None)
     back = shape(L, H) if shape else __import__("shapely").box(0, 0, L, H)          # an old hide behind them all, so that no gap shows the day
     sewn(m, P, at, way, [back.buffer(-.004)], [np.array((.10, .065, .04))], seed, .55, 0, .9, 0, lap=-.012)
-    c = [np.asarray(tones[int(g.integers(len(tones)))])*g.uniform(.80, 1.12)*(1-.30*age) for _ in q]
-    return sewn(m, P, at, way, q, c, seed, cell, stitch, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
+    c = [np.asarray(tones[int(g.integers(len(tones)))])*g.uniform(.66, 1.38)*(1-.22*age) for _ in q]
+    bite = lambda p: p+V(.016*math.sin(p[1]*37+p[0]*11)+.010*math.sin(p[1]*83), .016*math.sin(p[0]*41+p[1]*13)+.010*math.sin(p[0]*79))          # each laps the next, and its edge was torn, not ruled
+    from shapely import Polygon
+    lapped = [Polygon([bite(np.array(p)) for p in e.buffer(.030, join_style="mitre").segmentize(.30).exterior.coords]).buffer(0) & back for e in q]
+    q = [n if n.geom_type == "Polygon" else e for n, e in zip(lapped, q)]
+    return sewn(m, P, at, way, q, c, seed, cell, stitch*1.2, lap=.030, grow=1.55, thread=.95, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
 
 
 def planks(m, S, out, P, seed=0, wide=.27, tone=.078, long=1.6, foot=0., slime=True, lift=.022):

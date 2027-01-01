@@ -245,6 +245,8 @@ def build():
 
 
 def bare(P):
+    from dataclasses import replace
+    P = replace(P, fibre=replace(P.fibre, full=False))          # nobody comes close to these lashings
     m = mesh.Mesh()
     t = np.linspace(0, 1, 13)
     line = np.array([(4.8+9.6*q, -.5-7.4*q**1.35, 3.62-3.5*q**1.25) for q in t])

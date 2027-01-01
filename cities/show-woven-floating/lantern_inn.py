@@ -71,7 +71,7 @@ def build():
     TH.moss_on(g_m, P, [np.array([7.22*math.cos(q), 7.22*math.sin(q), .30]) for q in np.linspace(0, TAU, 40)], 110, 5, (.12, .30))
     for k_ in ("Landing", "LandingWide"):
         TH.weed_piles(g_m, P, sc.models[k_], 70)
-    sc.put("Moss", g_m, (0, 0, 0), 0., "weed that hangs along the landing and the raft")
+    sc.put("Moss", g_m, (0, 0, 0), 0., "weed that hangs along the landing and the raft", big=True)
     sc.put("InnSign", inn_sign(P), spin(look) @ np.array([L["r"]+1.30, -1.72, 0])+[0, 0, RAFT], look, "the sign of an inn: a bush of straw and a great cup")
     for i, (x, y, a) in enumerate(((-2.3, -6.1, .2), (3.6, -5.1, 1.3))):          # where guests drink of an evening
         sc.put("TableRaft", F.low_table(P, w=.86, h=.44, seed=3, round=True)[0] if i == 0 else None, (x, y, RAFT), a, "a table on the raft for the inn's guests")
@@ -141,19 +141,20 @@ def lantern(P):
     for z, k in ((.16, .06), (h*.5, .02), (h-.12, .05)):
         cover.bundle(m, [T.at(a, T.height(z), k+.04) for a in np.linspace(0, TAU, 41)], .06, P.fibre, tie=.7, sides=6, col=P.age(.3), rope=.012)
     row = "strap" if "strap" in B.rows else next(iter(B.rows))
-    craft.turned(m, (0, 0, h-.10), Z, [(0, r+.12), (.10, r+.34), (.18, r+.34), (.26, r+.10), (.62, r*.72), (1.02, r*.36), (1.20, r*.30), (1.24, r*.36), (1.30, r*.36), (1.36, r*.26), (1.78, r*.10), (2.2, .10), (2.5, .16), (2.62, .04)], B, "open" if "open" in B.rows else next(iter(B.rows)), sides=48, col=1.)
+    craft.turned(m, (0, 0, h-.10), Z, [(0, r+.12), (.02, r+.29), (.05, r+.35), (.08, r+.35), (.095, r+.31), (.15, r+.31), (.165, r+.37), (.20, r+.38), (.225, r+.34), (.26, r+.10), (.62, r*.72), (1.02, r*.36), (1.20, r*.30), (1.24, r*.36), (1.30, r*.36), (1.36, r*.26), (1.78, r*.10), (2.2, .10), (2.5, .16), (2.62, .04)], B, "open" if "open" in B.rows else next(iter(B.rows)), sides=72, col=1.)
     q_ = [(r+.36, .10), (r+.12, .27), (r*.72+.02, .63), (r*.36+.02, 1.03), (r*.31, 1.20)]          # the plates of the cap are lapped and nailed along ribs, and it has been out in a hundred winters
     for i in range(16):
         a = i*TAU/16
         o, s_ = W.spin(a), W.spin(a+TAU/4)
         G_ = np.array([[o*(x+.006)+s_*e*max(.035, .06*x/r)+Z*(h-.10+z+u) for e, u in ((-1, .0), (-.6, .022), (.6, .022), (1, .0))] for x, z in q_])
         m.grid(B.mat, G_, np.array([[(k*.5, B.v(row, v)) for v in (.05, .3, .7, .95)] for k in range(5)]), np.array([.62, .85, 1.05, .9, .7])[:, None, None]*np.ones((5, 4, 1))*np.array([.80, 1.0, .82]), True, flip=bool(np.cross(G_[1, 1]-G_[1, 0], G_[2, 0]-G_[1, 0])[2] < 0))
-        for x, z in ((r+.10, .30), (r*.86, .46), (r*.60, .76), (r*.42, .97)):
+        for x in (r+.02, r*.86, r*.60, r*.42):
+            z = float(np.interp(-x, [-(r+.10), -r*.72, -r*.36], [.26, .62, 1.02]))+.018
             craft.pin(m, o*x+Z*(h-.10+z), o*(x+.02)+Z*(h-.10+z+.045), .024, B, row, heads=(False, True))
-    ring = [np.array([.0, .62*math.cos(a), h+3.12+.62*math.sin(a)]) for a in np.linspace(0, TAU, 19)]
+    ring = [np.array([.0, .62*math.cos(a), h+3.12+.62*math.sin(a)]) for a in np.linspace(0, TAU, 41)]
     from lite.craft import Stock
     b = Stock(B.mat, B.rows, B.metres, "fibre")
-    craft.rope(m, ring, .075, b, row, sides=6, tail=False)
+    craft.rope(m, ring, .075, b, row, sides=8, tail=False)
     for i in range(20):                                     # studs where cap meets cane
         a = i*TAU/20
         craft.pin(m, T.at(a, .985, .02), T.at(a, .985, .16), .045, B, row, heads=(False, True))
@@ -376,9 +377,18 @@ def hull_store():
     for x in (-2.4, 1.6):                                   # poles, a sweep and oars laid up under the deck
         craft.rope(m, [(x, .72, 2.44), (x, .74, 2.18), (x, 1.22, 2.10), (x, 1.26, 2.36)], .013, P.fibre, sides=4)
     for i, (y, z) in enumerate(((.80, 2.20), (.92, 2.17), (1.06, 2.15), (1.17, 2.18))):
-        works.pole(m, (-3.2+.2*i, y, z), (2.7-.3*(i % 2), y+.02, z+.01), .028, P.wood, seed=i, sides=6, col=.5)
-        if i % 2:
-            craft.member(m, (-3.3+.2*i, y, z), (-2.75+.2*i, y, z), .17, .028, P.wood, "board1", col=.9)
+        works.pole(m, (-3.0+.2*i, y, z), (2.7-.3*(i % 2), y+.02, z+.01), (.030, .026, .034, .025)[i], P.wood, seed=i, sides=8, col=(.62, .80, .46, .72)[i])
+        x0_ = -3.0+.2*i
+        if i % 2:                                           # an oar: its loom runs into a blade that widens and is worn round at its end
+            B_ = [(.30, .030, .024), (.12, .062, .017), (-.10, .088, .013), (-.34, .092, .011), (-.47, .070, .009), (-.52, .020, .005)]
+            G_ = np.array([[(x0_+dx, y+w_*c_, z+t_*s_+.02*abs(c_)**2*(w_ > .05)) for c_, s_ in ((-1, 0), (-.5, .8), (0, 1), (.5, .8), (1, 0), (.5, -.8), (0, -1), (-.5, -.8), (-1, 0))] for dx, w_, t_ in B_])
+            m.grid(P.wood.mat, G_, np.array([[(dx/2, P.wood.v("board1", .1+.1*j)) for j in range(9)] for dx, _, _ in B_]), np.array([[(.80 if k < 5 else .5)*(1.1-.35*(j in (0, 4, 8))) for j in range(9)] for k in range(6)])[..., None]*np.array([1, .94, .84]), True, flip=bool(np.cross(G_[2, 3]-G_[2, 2], G_[3, 2]-G_[2, 2])[2] < 0))
+        elif i == 2:                                        # and a gaff with its hook
+            craft.rope(m, [(x0_+.05, y, z), (x0_-.16, y, z), (x0_-.25, y, z-.04), (x0_-.25, y, z-.13), (x0_-.17, y, z-.17), (x0_-.10, y, z-.12)], .010, craft.Stock(P.metal.mat, P.metal.rows, P.metal.metres, "fibre"), "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), sides=5, tail=False, col=.6)
+            craft.bind(m, (x0_+.03, y, z), (1, 0, 0), .034, 4, P.fibre, .009)
+    for x in (-2.4, -.4, 1.6):
+        for y, z in ((.86, 2.185), (1.115, 2.165)):
+            craft.bind(m, (x+.05, y, z), (1, .0, 0), .098, 3, P.fibre, .012, 9)
     r.fill(5, 4, (-1.95, -1.52, 0), math.pi), r.fill(1, 5, (2.72, -1.62, 0), math.pi)
     r.dress("Crate", (3.05, 2.02, 0), 0.), r.dress("Coils", (1.75, 2.10, 1.50), 0.), r.dress("Netting", (-1.75, 2.10, 1.85), 0.), r.dress("Coils", (-1.6, -2.12, 1.62), math.pi)
     path_ = W.Path([(-4.2, 0, 0), (4.2, 0, 0)], 5.2-.48, 2.75-.24, bays=5)
@@ -392,6 +402,8 @@ def hull_store():
     L_.swag(m, P, (-3.2, -1.16, .72), (-2.3, -1.16, .72), .5, .3, 9, floats=False)
     for i, (x, y) in enumerate(((-.62, -1.52), (.05, -1.62), (-.30, -1.12))):
         m.add(wares.barrel(("rice", "roots", "rice")[i], P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .28, 5+i), (x-1.0, y, 0), i*1.3, tint=.5)
+    for i, (s_, n_) in enumerate(((.07, 60), (.13, 44), (.93, 60), (.87, 44), (.20, 16), (.80, 16))):          # the bilge grows its own garden along the seams
+        TH.moss_on(m, P, [np.asarray(S_(u, s_), float)-np.asarray(out_(u, s_), float)*.06 for u in np.linspace(.03, .97, 24)], n_, 60+i, (.06, .20), (.12, .30), .8)
     r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):
@@ -406,7 +418,7 @@ def hull_store():
         r.by_wall(f"store{i+1}", n, s*TAU/4, why, start=(x, 0), skip=.2)
     r.lamp(F.lamp(P, "rope", .40, 3, .6), (-.55, 1.05, 2.36), 0., "lamp1")
     r.lamp(F.lamp(P, "rope", .40, 5, .6), (3.0, -.35, 2.30), 0., "lamp2")
-    r.lamp(F.lamp(P, "rope", .30, 6, .5), (-2.5, -1.35, 2.02), 0., "lamp3")
+    r.lamp(F.lamp(P, "rope", .30, 6, .5), (-2.5, -1.35, 2.02), 0., "lamp3", light=False, why="it burns low; the other two light the hull, and its cap would throw a blot on the beams")
     r.left = [dict(id="way", at="zone:A", why="casks are rolled down the middle")]
     r.gives = [dict(kind="treasure", what="smugglers' silver and moon sugar behind the painted heron", new=True)]
     return r

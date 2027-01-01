@@ -111,7 +111,7 @@ def build():
     sc.put("RackLong", F.rack(P, 4.6, 2.1, 3, seed=1), (-.6, 7.4, g_(sc, -.6, 7.4)), 1.2, "a rack of split fish")
     sc.put("MatRice", F.drying_mat(P, 2.6, 1.7, "rice", 1), (-5.6, .6, .60), .35, "saltrice spread on a mat to dry")
     sc.put("BenchLong", F.bench(P, 2.0, seed=3)[0], (-12.9, .6, .56), -1.2, "a bench of bundled reed")
-    sc.put("BedLong", A.bed(P, 5.0, 2.0, 2), (-9.0, -9.6, 0), .25, "a garden afloat: lake mud in a frame of reed")
+    sc.put("BedLong", A.bed(P, 5.0, 2.0, 2), (-9.0, -9.6, 0), .25, "a garden afloat: lake mud in a frame of reed", big=True)
     for r in A.rows(5.0, 2.0, (-9.0, -9.6, 0), .25, "rice", 1, gap=.42, z=.16):
         sc.plants.append(dict(id=r["id"], kind="rice", at=r["at"], tall=max(.5, r["high"]), turn=r["turn"]))
     sc.put("BoatNew", A.boat(P, 5.4, 1.2, 2), (-1.2, -6.6, 0), .5, "a boat of bundled reed")
@@ -245,7 +245,7 @@ def broken(P):
     m = mesh.Mesh()
     T = W.Turn(2.6, 4.4, "dome")
     S, out = T.surface(0, TAU, 0, .30)
-    cover.scales(m, lambda u, t: S(u, t*(.72+.28*math.sin(u*TAU*2+1)*math.sin(u*TAU*5))), P.skin, size=.46, seed=8, out=out, col=(.92, .92, .86), under=.30)
+    cover.scales(m, lambda u, t: S(u, t*(.72+.28*math.sin(u*TAU*2+1)*math.sin(u*TAU*5))), P.skin, size=.46, seed=8, out=out, col=(.92, .92, .86), under=.30, fine=True)
     g = np.random.default_rng(21)                           # great shells among the small, some turned, some broken off short; and what grows in the wet between them
     for i in range(46):
         a_, z_ = g.uniform(0, TAU), g.uniform(.12, .95)
@@ -311,7 +311,7 @@ def tower_hall():
         craft.rope(m, [q0+W.spin(.55+TAU/4)*.34-Z*.02, q0-Z*.14, q0-W.spin(.55+TAU/4)*.34-Z*.02], .014, P.fibre, sides=4)
     for i, (a_, z0_) in enumerate(((a1+1.35, 0), (a1+3.0, 0))):          # ladders from the floor to a family's part
         m.add(works.ladder(z1, P.wood, P.fibre, w=.40, lean=.10, past=.45), W.spin(a_)*(T.radius(z1)-1.60)+Z*z0_, a_-TAU/4)
-    for i, (a_, z) in enumerate(((.15, 4.3), (.45, 5.2), (.80, 4.5), (2.35, 4.4), (2.9, 5.3), (3.5, 4.5), (4.9, 5.3), (5.7, 4.6), (6.1, 5.4))):          # what the marsh gives, drying in armfuls where the smoke goes by
+    for i, (a_, z) in enumerate(((.15, 5.35), (.45, 5.6), (.80, 5.3), (2.35, 4.4), (2.9, 5.3), (3.5, 4.5), (4.9, 5.3), (5.7, 4.6), (6.1, 5.4))):          # what the marsh gives, drying in armfuls where the smoke goes by
         p = under(a_, z, .62)
         craft.rope(m, [p+W.spin(a_)*.40+Z*.12, p], .009, P.fibre, sides=3, tail=False)
         TH.hang(m, "HungHerb4", p, i*1.3)

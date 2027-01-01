@@ -6,6 +6,8 @@ import numpy as np
 from lite import cover, craft, works
 from lite.mesh import Mesh
 
+from things import WEED, lock  # noqa: E402
+
 unit, TAU = craft.unit, math.tau
 Z = np.array([0, 0, 1.])
 
@@ -139,7 +141,7 @@ def _woven(m, P, a, b, z0, z1, z2, gap, seed, broken, size=1.35):
     for _ in range(round(L*11)):                               # weed left on it by high water: a few wet strands in a lock
         s, sd = g.uniform(0, L), g.choice((-1, 1))
         p, w = V(*a, 0)+u*s+o*sd*.048+Z*g.uniform(.06, .42), g.uniform(.05, .11)
-        cover.fringe(m, p-u*w, p+u*w, -Z+o*sd*.08, g.uniform(.14, .52), o*sd, P.fibre, V(.30, .40, .16)*g.uniform(.6, 1.5), g)
+        lock(m, P, p, u, o*sd, w*2.6, min(g.uniform(.16, .55), p[2]+.12), WEED*g.uniform(.5, 1.25), g)
 
 
 def stook(P, h=1.9, seed=0, age=.1):

@@ -141,6 +141,23 @@ def cauldron(P, r=.20, seed=0):
     return m
 
 
+def lock(m, P, p, u, o, w, k, tone, g):
+    """One lock of weed, wet root or rotten reed that hangs against an edge: a strand card of sheets/moss.py, narrow where it holds and bent with what it hangs on. u: along the edge; o: outward. 8 triangles, seen from both sides."""
+    c = int(g.integers(8)); x0, y0 = c % 4*.25+.006, 1-c//4*.5-.004
+    u, o = unit(np.asarray(u, float)), unit(np.asarray(o, float))
+    s, b = g.uniform(-.18, .18), g.uniform(.02, .10)
+    R = [np.asarray(p, float)+u*(s*k*t)+o*(.006+b*k*t*(1-.6*t))-Z*k*t for t in (0., .38, 1.)]
+    G = np.array([[q-u*w*f, q+u*w*f] for q, f in zip(R, (.30, .48, .55))])
+    UV = np.array([[(x0+.005+.118*(1-f), y0-.482*t), (x0+.233-.118*(1-f), y0-.482*t)] for t, f in ((0., .62), (.38, .96), (1., 1.))])
+    C = np.array([.55, 1., .85])[:, None, None]*np.asarray(tone, float)*np.ones((3, 2, 1))
+    f = bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ o < 0)
+    m.grid(P.roots, G, UV, C, True, flip=f)
+    m.grid(P.roots, G-o*.003, UV, C*.6, True, flip=not f)
+
+
+WEED = V(.50, .80, .26)
+
+
 def moss_on(m, P, line, n=30, seed=0, long=(.10, .34), wide=(.16, .34), col=.95):
     """Weed and moss that hang along a wet edge: line is the edge, n the locks on it, in drifts."""
     g = np.random.default_rng(seed)
@@ -155,8 +172,7 @@ def moss_on(m, P, line, n=30, seed=0, long=(.10, .34), wide=(.16, .34), col=.95)
         for _ in range(2):
             e, w = p+u*g.normal(0, .06)+g.normal(0, .015, 3), g.uniform(*wide)*.28
             k = g.uniform(*long)
-            for n in (o, -o):                               # it begins at the lip, and is seen from the water and from the boards
-                cover.fringe(m, e-u*w-Z*k*.32, e+u*w-Z*k*.32, -Z, k, n, P.fibre, V(.46, .54, .26)*col*g.uniform(.6, 1.4), g, lift=.004)
+            lock(m, P, e-Z*k*.10, u, o if g.random() < .5 else -o, w*3.2, k*1.25, WEED*col*g.uniform(.55, 1.25), g)
     return m
 
 
@@ -169,7 +185,7 @@ def weed_post(m, P, at, r=.15, z=.22, seed=0, rope=None, n=11):
             a = TAU*(i+g.uniform(-.35, .35))/round(n*f)
             o, t, w = spin(a), spin(a+TAU/4), g.uniform(.05, .09)
             p = V(x, y, z+up+g.uniform(-.05, .06))+o*(r+.006)
-            cover.fringe(m, p-t*w, p+t*w, -Z+o*.10, g.uniform(.24, .62)*(1-.35*k), o, P.fibre, V(.30, .40, .14)*g.uniform(.45, 1.25), g, lift=.010)
+            lock(m, P, p, t, o, w*3., g.uniform(.24, .62)*(1-.35*k), WEED*g.uniform(.45, 1.15), g)
     if rope is not None:
         craft.bind(m, V(x, y, rope), Z, r*.99, int(g.integers(5, 9)), P.fibre, .018, sides=9, col=.8)
     return m

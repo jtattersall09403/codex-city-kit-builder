@@ -43,6 +43,7 @@ class Stock:
     whole: tuple = ()           # rows that carry their own two edges: laid across a piece from edge to edge
     hewn: float = 0.            # timber alone: 0 planed bars; 1 hewn by hand, with worn arrises, bowed faces and split boards (lite/joinery.py). .5 is good house work, 1.5 a wreck
     coat: bool = False          # straw alone: True and cover.thatch lays round bundles that wander, lite/reed.py, in place of ruled steps
+    full: bool = False          # rope alone: True and each turn of a tie round anything thicker than a man's wrist has a round back of two edges in place of one sharp one, for half as many triangles again
 
     def v(self, row, t):
         a, b = self.rows[row]
@@ -420,7 +421,13 @@ def tied(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1., knot=None):
     for i in range(k):
         top = i % 2; q = (r-.003 if i in (0, k-1) else r*o+rope*(g.uniform(1.05, 1.45) if top else .20))*np.ones(sides+1); s = (gaps[i//2]+(gaps[i//2+1]-gaps[i//2])*.5*top if i < k-1 else gaps[-1])*rope+rope*(.55*np.cos(A+ph)+g.uniform(-.25, .25)*np.cos(2*A+ph*2))+lean*np.cos(A+ph*1.7)*(.6+.8*i/k); rows.append(at+f*s[:, None]+q[:, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y)); dark.append(g.uniform(.66, 1.06) if top else .34)
     P = np.array(rows); P[:, -1] = P[:, 0]; u = A*max(1, round(math.tau*r/fibre.metres*2))/2/math.tau; c = np.broadcast_to(np.asarray(col, float), 3); dark = np.asarray(dark)[:, None, None]*c*np.ones((k, sides+1, 3)); v = [float(fibre.v('rope', z)) for z in (.03, .5, .97)]
-    for i in range(0, k-1, 2): m.grid(fibre.mat, P[i:i+3], np.stack(np.broadcast_arrays(u[None]+.13*(i//2), np.array(v)[:, None]), -1), dark[i:i+3], True, flip=True)          # a strip for each turn: one over all would mirror its twist at every dip, and a tie would read as matting
+    if getattr(fibre, 'full', False) and r > .10:          # a thin pole's tie is too small to show it
+        vf = [float(fibre.v('rope', z)) for z in (.03, .30, .70, .97)]; mid = at+f*((P-at) @ f)[..., None]
+        for i in range(0, k-1, 2):
+            a, b, c_ = P[i:i+3]; lift = (b-mid[i+1])*.98+mid[i+1]; Q = np.stack([a, lift+(a-b) @ f[:, None]*f*.52, lift+(c_-b) @ f[:, None]*f*.52, c_]); D = np.stack([dark[i], dark[i+1]*.96, dark[i+1]*1.03, dark[i+2]])
+            m.grid(fibre.mat, Q, np.stack(np.broadcast_arrays(u[None]+.13*(i//2), np.array(vf)[:, None]), -1), D, True, flip=True)
+    else:
+      for i in range(0, k-1, 2): m.grid(fibre.mat, P[i:i+3], np.stack(np.broadcast_arrays(u[None]+.13*(i//2), np.array(v)[:, None]), -1), dark[i:i+3], True, flip=True)          # a strip for each turn: one over all would mirror its twist at every dip, and a tie would read as matting
     if not knot: return
     a = ph+math.pi*.5; w = lambda t, e: at+(x*math.cos(a+t)+y*math.sin(a+t))*(r*o+rope*e); h = n*rope; _rope(m, [w(-.34, 1.2)-f*h, w(0, 2.5), w(.34, 1.2)+f*h], rope*.9, fibre, c*.98)
     for sg in (-1, 1): d = x*math.cos(a)+y*math.sin(a); t = -math.sin(a)*x+math.cos(a)*y; e = w(0, 2.5); L = rope*g.uniform(4., 7.); z = np.array([0, 0, -1.]); _rope(m, [e, e+(t*sg*.5+d*.25+f*g.uniform(-.2, .2))*L*.5+z*L*.15, e+(t*sg*.6+d*.15)*L*.8+z*L*.7], rope*.72, fibre, c*.92)

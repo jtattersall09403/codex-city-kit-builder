@@ -802,6 +802,8 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
         m.add(hood, s, facing(a))
     for i, (a, z) in enumerate(windows):
         on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .15 if skin == "thatch" else .09)
+    if kind == "quill" and cut >= 1:                       # the lip: a rolled hoop the hides are drawn over and tied down to
+        cover.bundle(m, [T.at(q, .84, lift+.02) for q in np.linspace(0, TAU, 33)], .10, P.fibre, tie=.34, sides=8, seed=seed+9, col=P.age(age+.1), rope=.014)
     if top and cut >= 1 and T.radius(h) > .7:                       # a tower that opens like a cup: its rim is a rolled bundle that the hides are drawn over and tied to
         cover.bundle(m, [T.at(q, .992, lift+.03) for q in np.linspace(0, TAU, 2*bays+1)], .085, P.fibre, tie=.5, sides=7, seed=seed+9, col=P.age(age+.1), rope=.014)
         c_, k_ = T.mid(1)*V(1, 1, 0)+Z*(T.at(0, .985)[2]), T.radius(h)
@@ -956,13 +958,12 @@ def round_mat(m, P, R, z=.014, age=.1, seed=0):
         X = np.sqrt(np.maximum(0, R*R-np.clip(Y, -R, R)**2))
         va, vb = P.fibre.v("mat", .04), P.fibre.v("mat", .96)
         G = np.array([[V(x*k, np.clip(y, -R, R), z) for k in K_] for x, y in zip(X, Y)])
-        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in K_] for x, y in zip(X, Y)]), np.array([[P.age(age+.2)*(.70-.08*(i % 2))*(.86+.17*math.sin(q[0]*2.3+seed)*math.sin(q[1]*1.9+2*seed)-.20*math.exp(-((math.hypot(q[0], q[1])/R-.45)/.22)**2)*(.5+.5*math.sin(math.atan2(q[1], q[0])*2+seed))) for q in r] for r in G]), True)
+        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in K_] for x, y in zip(X, Y)]), np.array([[P.age(age+.2)*(.84-.07*(i % 2))*(.86+.17*math.sin(q[0]*2.3+seed)*math.sin(q[1]*1.9+2*seed)-.20*math.exp(-((math.hypot(q[0], q[1])/R-.45)/.22)**2)*(.5+.5*math.sin(math.atan2(q[1], q[0])*2+seed))) for q in r] for r in G]), True)
     cover.bundle(m, [spin(a)*R+Z*(z+.001) for a in np.linspace(0, TAU, 21)], .012, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
-    g = np.random.default_rng(seed+3)                         # its ends are let out all round, and worn away in places
-    E_ = np.linspace(0, TAU, max(16, round(TAU*R/.26))+1)
-    for a, b in zip(E_, E_[1:]):
-        if g.random() < .85:
-            cover.fringe(m, spin(a)*(R-.01)+Z*(z+.008), spin(b)*(R-.01)+Z*(z+.008), spin((a+b)/2+g.uniform(-.2, .2)), g.uniform(.10, .20), Z, P.fibre, P.age(age+.2)*g.uniform(.45, .85), g, lift=.003)
+    from lite import drape                                    # its ends are let out all round, worn away in places
+    g, E_ = np.random.default_rng(seed+3), np.linspace(0, TAU, max(24, round(TAU*R/.16))+1)
+    ring = np.array([spin(a)*(R+.004)+Z*(z+.006) for a in E_])
+    drape._fray(m, ring, ring*[1, 1, 0]/R+Z*.02, P.weave, P.age(age+.1)*.80, g, .10, out=Z*.2)
 
 
 def _porch_inside(m, P, d, R, a, age, seed):

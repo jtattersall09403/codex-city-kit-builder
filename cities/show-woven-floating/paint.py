@@ -27,6 +27,22 @@ def one(k):
     if k in CARVED:                                         # baked with its models: as it is, its shine from its tone
         from PIL import Image
         d, n = (Image.open(ROOT/f"kits/woven-reed/made/{CARVED[k]}_{q}.jpg").convert("RGB") for q in "dn")
+        if k == "WrBeast":                                  # the carving is its own; the years are on it: stained from the ground and in its splits, pitted, bleached where the sun lies
+            from sheets import beast
+            S = d.width
+            c, h, _ = beast.old_bone((S, S), S/1.4, base=(206, 188, 150), cracks=60, seed=9)[:3]
+            r = c/np.median(c.reshape(-1, 3), 0)
+            a = (np.asarray(d, "f4")/255)**2.2
+            n_ = lambda s, lo, hi, b: field.noise(s, lo, hi, b, shape=(S, S))
+            dirt = field.ease(n_(31, 2, 18, 1.4)+.5*n_(32, 20, 160, 1.), .1, 1.9)[..., None]
+            deep = np.clip(1.25-a.mean(-1, keepdims=True)/max(1e-3, float(np.median(a.mean(-1)))), 0, 1)
+            a = a*np.clip(r, .30, 1.25)**.9*(1-.62*np.maximum(dirt*.75, deep)*np.array([.55, .78, 1.]))*np.array([.86, .82, .74])
+            d = Image.fromarray((np.clip(a, 0, 1)**(1/2.2)*255).astype("u1"))
+            q = np.asarray(n, "f4")/127.5-1
+            gy, gx = np.gradient(h*S/1.4)
+            q[..., 0] -= .8*gx; q[..., 1] += .8*gy
+            q /= np.linalg.norm(q, axis=-1, keepdims=True)
+            n = Image.fromarray(((q+1)*127.5).clip(0, 255).astype("u1"))
         g = np.asarray(d.convert("L"), "f4")/255
         d.save(OUT/f"{k}_d.png", compress_level=1)
         d.save(OUT/f"{k}.png", compress_level=1)

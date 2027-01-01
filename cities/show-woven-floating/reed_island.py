@@ -7,11 +7,14 @@ import afloat as A
 import fields as D
 import fittings as F
 import lived as L_
+import things as TH
 import woven as W
 from place import Room, Scene, Yard, islets, r3, spin
 from items import ITEMS
 from lite import cover
 from stock import THREE as P, mesh
+
+Z = np.array([0, 0, 1.])
 
 TAU, DECK = math.tau, A.DECK
 HALL = dict(points=[(0, -6), (0, 6)], w=6.0, h=4.6)
@@ -69,6 +72,27 @@ def build():
     sc.stall = S
     sc.put("Strings", F.strings(P, 7, 1.2, 1.6, 4), spin(2.75) @ np.array([0, -.95, 2.28])+[3.8, -8.0, DECK], 2.75, "shells on cords under the shade")
     sc.put("Under", A.under(P, main, 5.0, 4, 5, 5), (0, 0, 0), 0., "ropes to the anchors, and what hangs in the cool under the island", big=True)
+    # posts along its near edge with a slack rope between them, and what is tied there for the day
+    from lite import craft, works
+    e_ = A._smooth([np.array([*p, 0.]) for p in main], 1) if False else [np.array([*p, 0.]) for p in main]
+    e_ = [p*(1-.55/np.hypot(*p[:2])) for p in e_ if p[1] < -2.5]
+    e_ = sorted(e_, key=lambda p: math.atan2(p[1], p[0]))
+    R_ = mesh.Mesh()
+    w_ = np.r_[0, np.cumsum([np.hypot(*(q-p)[:2]) for p, q in zip(e_, e_[1:])])]
+    K_ = [np.array([np.interp(t, w_, [p[j] for p in e_]) for j in range(2)]+[0.]) for t in np.linspace(0, w_[-1], max(3, round(w_[-1]/2.3)+1))]
+    gap_ = lambda p: any(math.hypot(p[0]-q[0], p[1]-q[1]) < 2.0 for q in ((9.6, -4.6), (3.8, -9.2)))          # where the bridge lands, and before her counter
+    for i, p in enumerate(K_):
+        if gap_(p): continue
+        h_ = 1.02+.10*math.sin(i*2.3)
+        works.pole(R_, p+[0, 0, -.5], p+[.03*math.sin(i*3.), .03*math.cos(i*5.), DECK+h_], .068, P.wood, seed=i, sides=8, tide=.1)
+        craft.bind(R_, p+[0, 0, DECK+h_-.16], Z, .066, 4, P.fibre, .014, 8)
+        TH.weed_post(R_, P, p[:2], .07, .25, i, None, 6)
+        R_.solid((*p[:2], DECK+h_/2), (.14, .14, h_))
+        if i+1 < len(K_) and not gap_(K_[i+1]):
+            q = K_[i+1]
+            for z_, s_ in ((h_-.15, .16), (h_-.52, .10)):
+                craft.rope(R_, craft.sag(p+[0, 0, DECK+z_], q+[0, 0, DECK+z_], s_, 9), .016, P.fibre, sides=4, tail=False)
+    sc.put("EdgeRope", R_, (0, 0, 0), 0., "posts and a slack rope along the island's edge", big=True)
     # ---- the family's island
     ho = np.array([19.6, -7.4, 0])
     sc.put("IslandHome", A.ground(P, home, wells=[(-3.4, -2.9)], horns=[3, 10], age=.35, seed=6, size=1.8), ho, 0., "an island of cut reed", big=True)
@@ -98,8 +122,8 @@ def build():
     link(sc, "BridgeEast", cook, co[:2], home, ho[:2], 23)
     for i, (x, y, a, k) in enumerate(((-15.6, -4.2, 1.42, 0), (-13.0, 7.4, .95, 1), (-18.4, 1.6, 1.36, 0), (24.6, 2.4, .5, 1), (-1.6, -18.4, .12, 0), (-11.4, -16.6, .42, 1))):
         l = (5.0, 3.8)[k]
-        sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k, greens=True) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed")
-        for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=.42, kind="rice", high=.72, z=.16):
+        sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k, greens=True) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed", big=True)
+        for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=.60, kind="rice", high=.72, z=.16):
             if k == 1:
                 break
             sc.plants.append(dict(id=r["id"], kind="rice" if k == 0 or i == 1 else "fern", at=r["at"], tall=max(.5, r["high"]) if k == 0 or i == 1 else .5, turn=r["turn"]))
@@ -181,7 +205,7 @@ def link(sc, name, a, ca, b, cb, seed):
     q, r = Polygon(np.asarray(a)+ca).buffer(-.75), Polygon(np.asarray(b)+cb).buffer(-.75)
     p, s = (np.array(v.coords[0]) for v in nearest_points(q, r))
     v = s-p
-    sc.put(name, A.bridge(P, float(np.hypot(*v)), 1.35, .62, seed), (*p, 0), math.atan2(v[1], v[0]), "an arched bridge of bound reed")
+    sc.put(name, A.bridge(P, float(np.hypot(*v)), 1.35, .62, seed), (*p, 0), math.atan2(v[1], v[0]), "an arched bridge of bound reed", big=True)
 
 
 # ---------------------------------------------------------------------------------------------- the moot hall

@@ -88,6 +88,8 @@ def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0, wall=False):
         U, a, T, b = K._measure(S, .3)
         L, H = a[-1], b[-1]
         u_, t_ = lambda x: float(np.interp(x, a, U)), lambda y: float(np.interp(y, b, T))
+        w_ = np.array([np.asarray(out(.5, t), float) for t in np.linspace(0, 1, 101)])          # a lip, where the shaft turns in to its roof
+        turns = [float(np.interp((i+.5)/100, T, b)) for i in range(100) if w_[i] @ w_[i+1] < .8]
         Q, tones = [], []
         for poly, k in _pattern(pattern, max(3, bays), g):
             e = np.array([(np.interp(u, U, a), np.interp(t, T, b)) for u, t in poly])
@@ -109,7 +111,7 @@ def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0, wall=False):
             Q, tones = [*[q-w for q in Q], w], [*tones, V(.80, .66, .48)*g.uniform(.8, 1.1)]
         flat = [(p, c) for q, c in zip(Q, tones) for p in getattr(q, "geoms", [q]) if p.geom_type == "Polygon" and p.area > .01]
         K.sewn(m, P, lambda x, y: S(u_(x), t_(y)), lambda x, y: out(u_(x), t_(y)), [p for p, _ in flat], [c for _, c in flat], seed, .42, .24, .60, .022, thread=.34, grow=2.1,
-               col=lambda x, y, p: _worn(u_(x), y/H, seed, .22), lap=.030)
+               col=lambda x, y, p: _worn(u_(x), y/H, seed, .22), lap=.030, creases=turns)
         return
     for i, (poly, k) in enumerate(_pattern(pattern, max(3, bays), g)):
         q = Polygon(poly).buffer(-.008, join_style="mitre")
@@ -210,11 +212,12 @@ def lit_wall(m, S, out, P, bays, seed=0, order=(5, 0, 5, 1, 5, 2, 5, 3, 5, 4), t
     for i in range(bays):
         k = order[(i+seed) % len(order)]
         x0, y0 = (k % 3)/3, 1-(k//3)/2
+        tu, tv = bool((i//len(order)+i//2) % 2) and k in (3, 5), k == 5 and (i//2) % 2 == 1          # a plain hide hangs either way round, a shoal swims either way
         n, h, g = 6, 9, np.random.default_rng(seed*97+i+int(order[0])*13)
         dark, warm, a_, b_ = g.uniform(.72, 1.05), g.uniform(-.06, .10), g.uniform(0, 6), g.uniform(0, 6)          # each hide is its own: how thick, how smoked, where it was stained
         tone = lambda u, t: np.array([1., .93-warm, .86-1.6*warm])*dark*(.46+.54*math.sin(math.pi*u)**.6)*(.50+.50*min(1, t/.16))*(.55+.45*min(1, (1-t)/.14))*(1-.22*max(0, math.sin(u*5+a_)*math.sin(t*7+b_)))
         P_ = np.array([[np.asarray(S((i+u)/bays, t0+(t1-t0)*t), float)+np.asarray(out((i+u)/bays, t))*-.05*math.sin(math.pi*u) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
         N = np.asarray(out((i+.5)/bays, .5), float)
         f = np.cross(P_[0, 1]-P_[0, 0], P_[1, 0]-P_[0, 0]) @ N < 0
-        UV = np.array([[(x0+(.012+.976*u)/3, y0-(1-t)*.494-.003) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
+        UV = np.array([[(x0+(.012+.976*(1-u if tu else u))/3, y0-((t if tv else 1-t))*.494-.003) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
         m.grid(P.lit, P_, UV, np.array([[tone(u, t) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)]), True, flip=bool(f))

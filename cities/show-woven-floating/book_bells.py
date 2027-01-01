@@ -191,7 +191,7 @@ def tower(P, r, h, pattern, seed, lean):
     S2, o2 = T.surface(-gap, gap, .84, 1)
     W.lay(m, S2, o2, P, "painted", .15, seed+1, bays=1, planes=pattern)
     top = T.at(0, .84)
-    cover.bundle(m, [T.at(a, .84, .03) for a in np.linspace(0, TAU, 17)], .085, P.fibre, tie=.5, sides=6, col=P.age(.2))
+    cover.bundle(m, [T.at(a, .84, .03) for a in np.linspace(0, TAU, 25)], .10, P.fibre, tie=.34, sides=8, col=P.age(.2), rope=.014)
     W.finial(m, P, T.mid(1)+[0, 0, T.height(1)*0+W.profile("quill", 1.)[1]*h-.1], 1.5, .12, seed)
     z = h*.60
     q = T.mid(z/h)
@@ -319,7 +319,6 @@ def bell_room():
         r.add(F.round_shelf(P, BELL["r"]-.14, a0, a1, (.16, .52, .88, 1.24, 1.60) if i != 1 else (1.10, 1.46), .39, i, radius=rad), id=f"case{i}")
         lots(r, f"case{i}", TITLES["bell"][i*5:]+TITLES["bell"][:i*5], "the missionaries' books, dried and mended; a shell or a skull holds a row up", skip=((1, 1),) if i == 0 else ())
     r.add(F.round_desk(P, 3, 1.05, .52, .68), (0, 1.52, 0), 0., id="desk")
-    r.litter(P, 26, lambda g: (float(g.uniform(-1.6, 1.6)), float(g.uniform(-1.5, 1.3))), 6, .35)
     r.goods("open-book", dict(on="desk"), "papers", TITLES["bell"][6:7]+ITEMS["scholar"][:3], "a book half copied, a pen, ink and a cup", "full")
     r.store("chair", "woven chair", .05, .80, "one chair: a bell has one reader", TAU/2, (.8, .8, 1.2), "seat", user="the scholar")
     r.lamp(F.lamp(P, "rope", .62, 5), (0, .1, 2.86), 0., "lamp1")

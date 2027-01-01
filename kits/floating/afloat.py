@@ -17,6 +17,7 @@ from shapely.geometry import Point
 
 from lite import collide, cover, craft, works
 from lite.mesh import Mesh
+from things import lock  # noqa: E402
 
 unit, TAU = craft.unit, math.tau
 Z = np.array([0, 0, 1.])
@@ -353,11 +354,12 @@ def bed(P, l=4.8, w=2.0, seed=0, age=.3, greens=False):
     for i in range(4):
         a, b = c[i], c[(i+1) % 4]
         d = unit(b-a)*(.42 if i % 2 == 0 else .16)
-        cover.bundle(m, [a-d+Z*(.0 if i % 2 else .10), (a+b)/2+Z*(.0 if i % 2 else .10), b+d+Z*(.0 if i % 2 else .10)], r, P.fibre, tie=.60, sides=9, seed=seed+i, col=P.age(age), rope=.018, brush=(True, True), pinch=.90)
+        cover.bundle(m, [a-d+Z*(.0 if i % 2 else .10), (a+b)/2+Z*(.0 if i % 2 else .10), b+d+Z*(.0 if i % 2 else .10)], r, P.fibre, tie=.60, sides=9, seed=seed+i, col=P.age(age), rope=.018, pinch=.96)
         for e, s_ in ((a-d, -1), (b+d, 1)):                     # its cut end: the ends of the reed, in rings
             e = e+Z*(.0 if i % 2 else .10)+unit(b-a)*s_*r*.38
             y_ = np.cross(Z, unit(b-a))
-            craft.rope(m, [e+(y_*math.cos(t)+Z*math.sin(t))*r*.86*t/(3*TAU) for t in np.linspace(.8, 3*TAU, 15)], .012, P.fibre, "bark", sides=3, col=.5, tail=False)
+            craft.rope(m, [e+(y_*math.cos(t)+Z*math.sin(t))*r*.90*t/(4*TAU) for t in np.linspace(.8, 4*TAU, 30)], .013, P.fibre, "braid", sides=3, col=.62, tail=False)
+            m.poly(P.fibre.mat, [e-unit(b-a)*s_*.02+(y_*math.cos(t)*s_+Z*math.sin(t))*r*.93 for t in np.linspace(0, TAU, 13)[:-1]], [(.3+.1*math.cos(t), P.fibre.v("cane", .5+.3*math.sin(t))) for t in np.linspace(0, TAU, 13)[:-1]], .22)
     n, k = max(6, round(l/.40)), max(10, round(w/.14))
     g = np.random.default_rng(seed)
     G = np.array([[V(-l/2+.05+(l-.1)*i/n, -w/2+.05+(w-.1)*j/k, .17+.05*math.cos(j/k*TAU*2.5)+g.uniform(-.015, .015)) for i in range(n+1)] for j in range(k+1)])
@@ -397,11 +399,15 @@ def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True, age=(.2, 
         t = np.cross(o, Z)*g.uniform(.12, .24)
         d = unit(-Z*g.uniform(.5, 1.)+o*g.uniform(.25, .9)+t*g.uniform(-1.4, 1.4))
         a = p+Z*(z+g.uniform(-.10, .10))+o*g.uniform(.10, .20)
-        cover.fringe(m, a-t, a+t, d, g.uniform(.34, .72), o+Z*.4, P.fibre, P.age(g.uniform(.2, .8))*col*g.uniform(.7, 1.3), g)
+        lock(m, P, a, t, o, g.uniform(.22, .42), g.uniform(.30, .62), V(1., .92, .72)*(.62+.6*col*g.uniform(.3, 1.)), g)
         if weed and g.random() < .42:                        # sedge that has rooted in the rot
             for _ in range(2):
                 b = p+Z*(z+.02)-o*g.uniform(-.06, .16)+t*g.uniform(-1, 1)
-                cover.fringe(m, b-t*.8, b+t*.8, unit(-Z+o*g.uniform(-.5, .1)+t*g.uniform(-.8, .8))*-1, -1*-g.uniform(.22, .50), o, P.fibre, V(.20, .34, .10)*g.uniform(.6, 1.3), g)
+                for _ in range(4):                          # blade by blade
+                    w_, e_ = unit(t)*g.uniform(.006, .011), b+t*g.uniform(-.5, .5)
+                    f_, v_ = e_+(Z+o*g.uniform(-.2, .5)+unit(t)*g.uniform(-.4, .4))*g.uniform(.20, .46), P.fibre.v("reed", .5)
+                    for q_ in ([e_-w_, e_+w_, f_], [f_, e_+w_, e_-w_]):
+                        m.tris(P.fibre.mat, q_, [(0, v_), (.01, v_), (.005, v_)], V(.24, .36, .11)*g.uniform(.6, 1.3))
         if weed and g.random() < .60:
             pts.append(p+o*.24+Z*g.uniform(.0, .16))
     if pts:
@@ -424,14 +430,16 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
         done.append((*q, r))
         a0, tip = g.uniform(0, TAU), g.random() < .14
         tone = V(.12, .24, .06)*g.uniform(.6, 1.3) if g.random() < .93 else V(.30, .24, .08)
-        A = a0+np.linspace(.16, TAU-.16, 10)
-        c = V(*q, .018)
+        A = a0+np.linspace(.10, TAU-.10, 17)
+        vein = lambda a: .88+.22*math.cos((a-a0)*8)**2          # its ribs run from the stalk, and its rim is turned up
+        c, ph_ = V(*q, .018), g.uniform(0, TAU)
+        rag_ = lambda a, e, ph_=ph_: 1+.035*math.sin(5*a+ph_)+.02*math.sin(11*a+ph_) if e > .5 else 1.
         lift = lambda a, e: .006+(.05*max(0, math.cos(a-a0-2))**3 if tip else .010*math.sin(3*a))*e
         for a, b in zip(A, A[1:]):
-            for r0, r1, k0, k1 in ((0, .62, 1.25, .92), (.62, 1., .92, .70)):
-                e = [c+spin(a)*r*r0+Z*lift(a, r0), c+spin(a)*r*r1+Z*lift(a, r1), c+spin(b)*r*r1+Z*lift(b, r1), c+spin(b)*r*r0+Z*lift(b, r0)]
+            for r0, r1, k0, k1 in ((0, .55, 1.25, 1.02), (.55, .93, 1.02, .84), (.93, 1., .84, .55)):
+                e = [c+spin(a)*r*r0+Z*lift(a, r0), c+spin(a)*r*r1*rag_(a, r1)+Z*(lift(a, r1)+.012*(r1 == 1)), c+spin(b)*r*r1*rag_(b, r1)+Z*(lift(b, r1)+.012*(r1 == 1)), c+spin(b)*r*r0*rag_(b, r0)+Z*lift(b, r0)]
                 uv = [(e_[0]*.5, st.v("hide", .3+.2*math.sin(e_[1]*3))) for e_ in e]
-                C = [tone*k0, tone*k1, tone*k1*.9, tone*k0]
+                C = [tone*k0*vein(a), tone*k1*vein(a), tone*k1*vein(b), tone*k0*vein(b)]
                 if r0 == 0:
                     m.tris(st.mat, e[:3], uv[:3], np.array(C[:3]), [Z]*3)
                 else:

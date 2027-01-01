@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from fittings import _pole, _tie, creel
-from lite import basketry, cover, craft, drape, sculpt, wares, works
+from lite import basketry, beasts, cover, craft, drape, sculpt, wares, works
 from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
@@ -173,16 +173,30 @@ def _coil(m, P, at, r=.17, seed=0, n=4):
 
 
 def _bag(m, P, at, seed=0, tone=(.40, .27, .17)):
+    """A satchel of one hide: gathered under its mouth, full at the foot, its flap drawn down by a strap over a toggle of bone. 330 triangles."""
     g = np.random.default_rng(seed)
-    s = g.uniform(.9, 1.15)
-    craft.rope(m, [at+V(0, -.02, 0), at+V(-.10*s, -.05, -.20*s), at+V(-.10*s, -.07, -.28*s)], .009, P.fibre, sides=3, tail=False)
-    craft.rope(m, [at+V(0, -.02, 0), at+V(.10*s, -.05, -.20*s), at+V(.10*s, -.07, -.28*s)], .009, P.fibre, sides=3, tail=False)
-    prof = [(.055, -.62), (.125, -.58), (.150, -.46), (.125, -.34), (.095, -.29), (.110, -.26)]
-    A = np.linspace(0, TAU, 11)
-    G = np.array([[at+V(math.cos(a)*r*1.15*s, -.085+math.sin(a)*r*.62*s, z*s+.012*math.sin(5*a+seed)*(z > -.35)) for a in A] for r, z in prof])
-    m.grid(P.skin.mat, G, np.array([[(a/TAU*.6, P.skin.v("hide", .2+.5*i/5)) for a in A] for i in range(6)]), np.array([[np.asarray(tone)*.62*k*(.8+.2*math.sin(5*a+seed)) for a in A] for k in (.5, .8, 1., .85, .5, .9)]), True)
-    q = [at+V(-.10*s, -.155*s, -.30*s), at+V(.10*s, -.155*s, -.30*s), at+V(.07*s, -.185*s, -.46*s), at+V(-.07*s, -.185*s, -.46*s)]       # its flap
-    m.quad(P.skin.mat, q[3], q[2], q[1], q[0], [(0, P.skin.v("hide", .1)), (.1, P.skin.v("hide", .1)), (.1, P.skin.v("hide", .2)), (0, P.skin.v("hide", .2))], np.asarray(tone)*.5)
+    s, t, q = g.uniform(.9, 1.15), np.asarray(tone, float)*g.uniform(.85, 1.2), g.uniform(0, TAU, 3)
+    for x in (-.115, .115):
+        craft.rope(m, [at+V(0, -.02, 0), at+V(x*s*.9, -.05, -.18*s), at+V(x*s, -.085, -.33*s)], .010, P.fibre, sides=4, tail=False)
+    A = np.linspace(0, TAU, 17)
+    prof = [(.02, .30, -.655, 0), (.110, .62, -.650, .3), (.152, .78, -.60, .5), (.163, .82, -.52, .6), (.150, .70, -.43, .9), (.128, .52, -.35, 1.2), (.122, .42, -.30, 1.3), (.132, .46, -.27, 1.)]
+    fold = lambda a, k, z: 1+k*(.045*math.sin(7*a+q[0]+z*6)+.035*math.sin(11*a+q[1]))
+    G = np.array([[at+V(math.copysign(abs(math.cos(a))**.8, math.cos(a))*r*s*fold(a, k, z), -.095+math.sin(a)*r*d*s*fold(a, k, z), z*s-.012*math.cos(2*a)*(z < -.5)) for a in A] for r, d, z, k in prof])
+    C = np.array([[t*e*(.80+.30*(fold(a, 1, z)-1)/.08)*(.86+.14*math.sin(3*a+q[2])) for a in A] for (r, d, z, k), e in zip(prof, (.35, .55, .85, 1., .95, .72, .48, .6))])
+    m.grid(P.skin.mat, G, np.array([[(.1*seed % 1+a/TAU*.5, P.skin.v("hide", .15+.04*i)) for a in A] for i in range(len(prof))]), C, True, flip=bool(np.cross(G[3, 1]-G[3, 0], G[4, 0]-G[3, 0]) @ (G[3, 0]-G[3, 8]) < 0))
+    U, T = np.linspace(-1, 1, 9), np.linspace(0, 1, 7)          # the flap: over the mouth from behind, its foot cut round
+    F = np.array([[at+V(u*.138*s*(1-.10*v*abs(u)), -.095+s*(.055-.19*min(1, v*2.2)+.03*u*u*min(1, v*2)-.012*math.sin(v*5)), s*(-.262+.018*math.sin(math.pi*min(1, v*2.2))-.235*max(0, v-.35)/.65*(1-.30*u**4))) for u in U] for v in T])
+    D = np.array([[t*(1.18-.45*(v > .97)-.30*abs(u)**6-.25*math.exp(-((v-.2)/.12)**2))*(.94+.10*math.sin(u*5+q[0])) for u in U] for v in T])
+    f = bool(np.cross(F[5, 5]-F[5, 4], F[6, 4]-F[5, 4]) @ V(0, -1, 0) < 0)
+    uv = np.array([[(.5+u*.07, P.skin.v("hide", .55+.14*v)) for u in U] for v in T])
+    m.grid(P.skin.mat, F, uv, D, True, flip=f)
+    m.grid(P.skin.mat, F+V(0, .006, -.004), uv, D*.35, True, flip=not f)
+    for u in np.linspace(-.86, .86, 9):                       # its hem is whipped with cord
+        p = at+V(u*.130*s, -.095-.118*s, s*(-.262-.235*(1-.30*u**4)+.016))
+        craft.rope(m, [p+V(.004, -.004, .010), p+V(-.004, -.006, -.014)], .0035, P.fibre, sides=3, tail=False)
+    k = at+V(0, -.095-.150*s, -.50*s)
+    craft.rope(m, [at+V(0, -.095-.135*s, -.40*s), k+V(0, -.004, 0), k-Z*.05+V(.006, .006, 0)], .007, P.fibre, sides=4, tail=False)
+    beasts.bone(m, [k+V(-.030, -.010, .006), k+V(0, -.012, 0), k+V(.030, -.010, -.006)], np.array([.008, .0065, .008]), P.bone, sides=5, seed=seed, col=np.array((.95, .88, .74)))
 
 
 def _teeth(m, P, at, seed=0, n=7, w=.20):
@@ -330,45 +344,24 @@ def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
 
 
 def _leaf(m, P, p, yaw, seed):
-    """A sheet drying: written on, or painted if the people paint."""
+    """A small skin drying on a cord, written on, or painted if the people paint; its edge is its sheet's (sheets/vellum.py). 130 triangles."""
+    from sheets import vellum
     g = np.random.default_rng(seed)
-    x, y = spin(yaw), spin(yaw+TAU/4)
-    w, h = g.uniform(.24, .32), g.uniform(.34, .46)
-    f = g.uniform(0, TAU, 4)
-    S = lambda u, t: p+x*((u-.5)*w*(1+.05*math.sin(9*t+f[0])*(1 if u > .5 else -1))+.012*math.sin(17*t+f[1])*abs(2*u-1))-Z*(h*t*(1+.06*math.sin(7*u+f[2])))+y*(.045*math.sin(t*3+seed)+.022*math.sin(u*6)+.05*max(0, t-.75)*math.sin(4*u+f[3]))
-    n, rag = 10, g.normal(0, 1, (2, 12))*V(*[1.6]*12)                    # its edge was torn, never cut
-    edge = lambda u, t, i, j: S(min(1, max(0, u))+(.022*rag[0, j % 12]*(1 if u in (0, 1) else 0)), t+(.020*rag[1, i % 12]*(1 if t in (0, 1) else 0)))
-    G = np.array([[edge(u, t, i, j) for i, u in enumerate(np.linspace(0, 1, n+1))] for j, t in enumerate(np.linspace(0, 1, 9))])
-    v = P.skin.v
-    UV = np.array([[(u*w+g.random()*0, v("hide", .1+.3*t)) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 9)])
-    c = V(.72, .60, .42)*g.uniform(.8, 1.05)
-    for d in (1, -1):
-        m.grid(P.skin.mat, G+y*.003*d, UV, np.array([[c*(1 if d > 0 else .8)*(.62+.42*min(1, 5*min(u, 1-u, t, 1-t)))*(1-.35*max(0, math.sin(5*u+f[1])*math.sin(6*t+f[2]))) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 9)]), True, flip=d > 0)
-    paint = P.paints and seed % 2 == 0
-    size = g.uniform(.5, .8)
-    for d in (1, -1):
-        if paint:
-            for i, (b_, s_, ox, oy) in enumerate((("fish", .60, .50, .30), ("boat", .52, .46, .66), ("reader", .34, .80, .72))[:2+seed % 2]):          # a study for a raft: beasts in the people's colours
-                from skins import BEASTS
-                for q in BEASTS[b_]:
-                    e = [S(ox+a_*s_, oy-c_*s_*.72)+y*.008*d for a_, c_ in q]
-                    e = e if (np.cross(e[1]-e[0], e[2]-e[1]) @ y)*d > 0 else e[::-1]
-                    m.poly(P.skin.mat, e, [(.02*j_, v("hide", .2+.02*j_)) for j_ in range(len(e))], np.asarray(P.paints[(seed+i*2) % 5])*.6)
-        else:
-            for t in np.arange(.14, g.uniform(.55, .9), .050):
-                if g.random() < .12:
-                    continue
-                u, u1 = .12+.05*(g.random() < .2), g.uniform(.45, .9)               # words: runs of unlike length, some with a tall stroke or a tail
-                while u < u1:
-                    w_, r_ = g.uniform(.018, .085)*size, g.random()
-                    a_, b_ = (t-.013 if r_ < .35 else t-.002), (t+.014 if r_ > .75 else t+.003)
-                    e = [S(u, t+g.uniform(-.004, .004)), S(u+w_*.45, a_), S(u+w_, t+.002), S(u+w_*.55, b_)]
-                    e = [q+y*.007*d for q in e]
-                    e = e if (np.cross(e[1]-e[0], e[2]-e[0]) @ y)*d > 0 else e[::-1]
-                    m.quad(P.skin.mat, *e, [(0, v("horn", .3)), (.1, v("horn", .3)), (.1, v("horn", .4)), (0, v("horn", .4))], .9)
-                    u += w_+g.uniform(.012, .040)
-    for u in (.12, .88):                                      # split pegs
-        works.pole(m, S(u, 0)+Z*.035, S(u, 0)-Z*.045, .010, P.wood, sides=4)
+    i = 3+(seed//2) % 3 if P.paints and seed % 2 == 0 else seed % 3
+    w, f, x, y = g.uniform(.34, .42), g.uniform(0, TAU, 4), spin(yaw), spin(yaw+TAU/4)
+    h, (u0, v0, u1, v1) = w*g.uniform(1.15, 1.3), vellum.cell(i)
+    way = -1 if i > 2 and g.random() < .5 else 1
+    U, T = np.linspace(0, 1, 7), np.linspace(0, 1, 7)
+    bow = lambda u, t: .030*math.sin(t*3.2+f[0])+.022*math.sin(u*6.5+f[1])*(.35+.65*t)+.055*max(0, t-.62)**1.3*math.sin(3*u+f[2])+.045*(abs(2*u-1)**2.5)*(t-.15)*math.sin(f[3])
+    G = np.array([[p+x*((u-.5)*w)-Z*(h*(t-.075)+.012*math.sin(math.pi*(u-.16)/.68)*(1-t)**4*(1 if .16 < u < .84 else 0))+y*bow(u, t) for u in U] for t in T])
+    UV = np.array([[(u0+(u1-u0)*(u if way > 0 else 1-u), 1-(v0+(v1-v0)*t)) for u in U] for t in T])
+    S_ = np.array([[(.78+4.2*(bow(u+.02, t)-bow(u-.02, t))) for u in U] for t in T]).clip(.5, 1.05)[..., None]*V(1, .97, .90)*g.uniform(.86, 1.)
+    face = bool(np.cross(G[3, 4]-G[3, 3], G[4, 3]-G[3, 3]) @ y > 0)
+    m.grid(P.vellum, G, UV, S_, True, flip=not face)
+    m.grid(P.vellum, G-y*.004, UV, S_*.72, True, flip=face)
+    for u in (.16, .84):                                      # split pegs
+        q = p+x*(u-.5)*w
+        works.pole(m, q+Z*.035, q-Z*.045, .010, P.wood, sides=4)
 
 
 def swag(m, P, a, b, drop=.55, wide=.7, seed=0, floats=True, on=.0):
