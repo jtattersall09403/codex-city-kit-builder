@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, The actual browser reported 0.01 m at the start and 0.25 m at the upper warehouse door. Replaying the viewer collision code put the start at x minus 26 and the exit 1.2 m off its leaf. Updated scenes.py, harbour.py and corresponding records. Next repack Two Harbours and walk it again with lake-table.
+In hand, The full build has 3602950 triangles across 1325 near models. The revised six room sets are drawn. All inherited door walks except Two Harbours passed. Next verify the two arrival changes and the seven new doors, then check the exterior.
 
 ## For the lead
 

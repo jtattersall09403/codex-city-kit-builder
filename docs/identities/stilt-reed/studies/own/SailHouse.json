@@ -8,50 +8,50 @@
   "SailHouse-room-desk.jpg"
  ],
  "renders_sha": [
-  "15e64bc903ad099a9e015f0e5e30653abe41a222b227340e5da67a99e63f5c4f",
-  "c977a0ec28f8b97e1287f1eb0dc86127677b7f00a1be87b5d2620d32ee86168e",
-  "1a276c40140113e21897f8820a1e80050d0b098f8e543ba06157fd62b9d0fa35",
-  "1d7243d0e263d53934f5e6d5ff6371a0bcfa6c420dc995cf40b8c19c60a39222",
-  "1601dab3dd786ab42a67293bf4a7ff57266b74fb2098d871454b6bc958fe2104",
-  "2ff18320b00a87b476be85293124fa81d9db63d66013cd22e6ea8ac388276467"
+  "bf2bb589a4df228f85a90fd936362c3904e5cf84f26baf314deebb9e4a04e195",
+  "85c823b1ab1f004249b69ca92c525720f958662b315692dfabb7917903aa3502",
+  "2f8e18e900c8d177599679d20203abe592ebc9533667ee4b8f1d7f82dc6baf4c",
+  "0f0416875ab2181a28b6c9f00b16666ee5eea7a723c0920ccc60dda5c833ee5e",
+  "54515150c2b64621601ddfe29efb269d332eae46e0ec4d9f1250258767459ac4",
+  "8cc1233cd70f908a6a77b74cc037705d0cd1fde817b5935f499c03dafca716a2"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 89,
-   "says": "Chart, woven runner and lamp give a convincing trade and scale. The sparse rail, regular treads and unadorned plaster miss the depth of detail in the study stair and frontage."
+   "score": 96,
+   "says": "Lashings, chart, tools and worn wall give the workroom comparable detail. Stair edges are cleaner."
   },
   {
    "render": 2,
-   "score": 87,
-   "says": "Door hardware and lantern have good material depth. The brace crosses the map, the rail is scant and the hanging gear is thinner and more regular than the study rigging."
+   "score": 96,
+   "says": "Layered lantern hardware and ring on braced door match the quay fittings. Tread ends repeat."
   },
   {
    "render": 3,
-   "score": 91,
-   "says": "Well filled sleeping and work areas, with convincing chain, roof joints and floor weave. Short repeated grain segments on the rafters and a nearly bare wall around the shelf fall behind the varied finished timber and plaster."
+   "score": 96,
+   "says": "Roof joints, threaded shade, hanging cloth and weave carry the detail into the loft."
   },
   {
    "render": 4,
-   "score": 92,
-   "says": "The chart linework, tool ties and operable blind reward inspection. The brace intrudes on the chart and the tool profiles and wall finish have less individual shaping than the study fittings."
+   "score": 98,
+   "says": "Fine course lines, pegged and curled edges, suspended tools and cage links equal the working gear outside."
   },
   {
    "render": 5,
-   "score": 86,
-   "says": "The weighted line and blind show fine cord work. Repeated bare steps, a stretched lashing and thin rail lack the study stair’s layered joints and worn edges."
+   "score": 95,
+   "says": "Weighted line and blind cords are finely resolved. Open treads have less variation than the quay stair."
   },
   {
    "render": 6,
-   "score": 88,
-   "says": "The pleated cloth, lamp and bound rafters carry detail across the desk. The exposed landing and long near-empty plaster bays lack the protective joinery and surface work of the study."
+   "score": 95,
+   "says": "Rafter joints, striped curtain, woven mat and bracketed shelf give similar craft. Landing guard is plainer."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Grained beam under ceiling boards above pinned chart",
+   "shows": "Brace meets header above lime plaster",
    "wrong": [],
    "small": []
   },
@@ -65,55 +65,51 @@
   {
    "render": 1,
    "square": "A3",
-   "shows": "Ceiling joists frame the stair opening beside a binding",
+   "shows": "Landing opening and rope at rail head",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Short joist enters header over cracked wall",
+   "shows": "Cut end of joist beside opening",
    "wrong": [],
-   "small": [
-    "Abrupt diagonal changes in grain across header"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Aged chart with curled edge, compass and islands",
+   "shows": "Pinned chart curling off wall",
    "wrong": [],
    "small": [
-    "Border turns sharply at bend"
+    "Curl breaks a little sharply halfway along the border."
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Tied hand tools above stocked bench beside hanging lantern",
+   "shows": "Tools hanging beside lamp and stock",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Blind cords against window, clay jar beside stair post",
+   "shows": "Blind pulls above jar beside stair",
    "wrong": [],
-   "small": [
-    "Jar shoulder very close to stair"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Cracked plaster exposing brick by rope ends and steps",
+   "shows": "Looped cord by patch of brick",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Flaking plaster along floorboards under chart",
+   "shows": "Dark wear to plaster near floor",
    "wrong": [],
    "small": []
   },
@@ -127,30 +123,30 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "Striped mat ends clear of stair foot and counter opening",
+   "shows": "Mat fringe and stair foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Stringer meets floor beside damaged plaster below weight",
+   "shows": "Tread ends near worn brick base",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Exposed tread end grain beneath a bound beam",
+   "shows": "Tread end grain and lashings",
    "wrong": [],
    "small": [
-    "Two ends have the same split"
+    "Similar end grain repeats on adjacent steps."
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Lantern chain and dark cage with lit core",
+   "shows": "Chain joins lantern cap",
    "wrong": [],
    "small": []
   },
@@ -164,23 +160,21 @@
   {
    "render": 2,
    "square": "A4",
-   "shows": "Timber upright and projecting chart pin at brace",
+   "shows": "Wall post up to dark edge beam",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Stair treads seated through stringer under rail",
-   "wrong": [
-    "Long rail has a single thin intermediate post and a wide open drop compared with the substantial stair below"
-   ],
+   "shows": "Stringer and thick projecting treads",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Coiled cord on pegs behind lantern, rail binding and bench top",
+   "shows": "Coils behind rail and lamp",
    "wrong": [],
    "small": []
   },
@@ -194,10 +188,8 @@
   {
    "render": 2,
    "square": "B4",
-   "shows": "Curled chart stands out from plaster under timber",
-   "wrong": [
-    "Diagonal brace cuts across the chart face at top left"
-   ],
+   "shows": "Chart curls out from pins",
+   "wrong": [],
    "small": []
   },
   {
@@ -210,7 +202,7 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "Bench foot and open shelf with small vessel",
+   "shows": "Shelf meets counter leg",
    "wrong": [],
    "small": []
   },
@@ -233,14 +225,14 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Roof boards over lashed beam and pegged diagonal",
+   "shows": "Lashing at wall plate and cracked plaster",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Hook plate and linked chain supporting caged lamp",
+   "shows": "Mounting disk, links and lamp hood",
    "wrong": [],
    "small": []
   },
@@ -263,34 +255,30 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Bracketed shelf with vessels beneath brace",
+   "shows": "Fissures above bed foot",
    "wrong": [],
-   "small": [
-    "Shelf passes very close to bottom of brace"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Lamp base over bed foot beside end of crockery shelf",
+   "shows": "Three vessels on shelf behind lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Pillow under wall textile, pitcher on cupboard by blind",
+   "shows": "Blind cords over cabinet, bed clear of rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Empty plaster corner above stair beside cupboard",
+   "shows": "Pocked plaster next to stairwell",
    "wrong": [],
-   "small": [
-    "Same star of cracks recurs down wall"
-   ]
+   "small": []
   },
   {
    "render": 3,
@@ -302,46 +290,42 @@
   {
    "render": 3,
    "square": "C2",
-   "shows": "Papers and narrow tools laid across desk beside candle",
+   "shows": "Papers stacked on reed surface",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Candle and saucer above woven mat at stair edge",
+   "shows": "Candle dish beside mat and rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Open treads seen through framing at landing",
+   "shows": "Clear stair opening along wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Pinned map under sloping brace",
-   "wrong": [
-    "Brace overlaps the drawing beyond the top binding"
-   ],
+   "shows": "Chart upper edge under brace",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Tall plain plaster bay between post and tool rack",
+   "shows": "Peg at chart corner, brace over tools",
    "wrong": [],
-   "small": [
-    "Little variation except cracked areas at edges"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Rope turns, pegged brace and chain above metal lamp",
+   "shows": "Rope wraps above lantern links",
    "wrong": [],
    "small": []
   },
@@ -355,16 +339,14 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "Compass lines and tide-stained paper behind smooth edging",
+   "shows": "Chart coastline and compass lines",
    "wrong": [],
-   "small": [
-    "Small step at lower border joint"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Chart corner, post, hanging mallet and counter end",
+   "shows": "Map corner bows forward beside tool handles",
    "wrong": [],
    "small": []
   },
@@ -387,7 +369,7 @@
   {
    "render": 4,
    "square": "C1",
-   "shows": "Cracks crossing shadow beneath map",
+   "shows": "Damp mark below chart",
    "wrong": [],
    "small": []
   },
@@ -415,30 +397,28 @@
   {
    "render": 5,
    "square": "A1",
-   "shows": "Chain links descend to lamp before patterned shelf",
+   "shows": "Hood and links in front of goods",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Window head and wall cracks below bound beam at stair",
+   "shows": "Timber joins above blind lintel",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Upper stair treads, landing beam and rail",
+   "shows": "Treads entering landing",
    "wrong": [],
-   "small": [
-    "Identical knots on adjacent treads"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Peg projecting above tied loop on wall rack",
+   "shows": "Hook carrying looped line",
    "wrong": [],
    "small": []
   },
@@ -452,27 +432,23 @@
   {
    "render": 5,
    "square": "B2",
-   "shows": "Blind pulls, sill and wide jar rim near stair",
+   "shows": "Blind weights clear of jar lip",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Open treads and handrail lashed at lower post",
-   "wrong": [
-    "Binding at post has broad smooth bands with the twist stretched out across the front"
-   ],
+   "shows": "Rope bands around rail above open treads",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "Several strands of line against exposed brick",
+   "shows": "Hank in front of exposed brick",
    "wrong": [],
-   "small": [
-    "Loops turn at angular bends near the bottom"
-   ]
+   "small": []
   },
   {
    "render": 5,
@@ -484,21 +460,21 @@
   {
    "render": 5,
    "square": "C2",
-   "shows": "Space to walk between grounded jar and counter end",
+   "shows": "Jar foot on boards clear of counter",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Lower stair boards set across both timber supports",
+   "shows": "Newel binding at low treads",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Dark weight on cord beside post and cracked plaster",
+   "shows": "Weight hanging free",
    "wrong": [],
    "small": []
   },
@@ -519,71 +495,65 @@
   {
    "render": 6,
    "square": "A3",
-   "shows": "Right brace and heavy binding at change in roof pitch",
+   "shows": "Rafter fan, rope around beam and brace bolt",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Near brace against plaster beside vertical timber",
+   "shows": "Post between plaster panels",
    "wrong": [],
-   "small": [
-    "Soft grain on closest brace"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "Large bare plaster bay above open stair",
+   "shows": "Guard and cracked wall",
    "wrong": [],
-   "small": [
-    "Same brown chip and surrounding cracks as opposite wall"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Chest by stool, candles and papers on desk beneath lantern",
+   "shows": "Chest beside stool, candles clear of drape",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Pleated curtain and blind beside shelf and brace",
+   "shows": "Blind and curtain beside bracket shelf",
    "wrong": [],
-   "small": [
-    "Vessels align so closely with brace that peg looks like a stopper"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Dark scar in bare plaster with upright by bed",
+   "shows": "Shelf bracket firmly against wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "Unprotected landing edge by mat and chest",
-   "wrong": [
-    "No guard between the narrow bedside path and the stair void"
-   ],
-   "small": []
+   "shows": "Landing rail above stair void",
+   "wrong": [],
+   "small": [
+    "Very straight rail with little edge wear."
+   ]
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Woven runner extends between bed and stool",
+   "shows": "Woven runner clears stool and stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Bed along right wall leaves passage on mat side",
+   "shows": "Bed sits along wall clear of mat",
    "wrong": [],
    "small": []
   },
@@ -595,5 +565,5 @@
    "small": []
   }
  ],
- "enough": "The entry and reverse counter views cover both ends downstairs. Left and right show chart, tool ties, blind, hanks and stair joints up close. Opposing loft views cover roof, shelf, bed, stair opening, desk, curtain and mats."
+ "enough": "Opposing ground views cover the entrance and counter on both faces. The two closer views show the chart, tools, shade, line and stair. Both loft directions show the roof, guard, bed, shelf and desk."
 }
