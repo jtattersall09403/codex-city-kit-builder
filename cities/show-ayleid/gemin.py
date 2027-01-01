@@ -44,7 +44,7 @@ def outside():
         P.put(f"AyGeminScales{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="top"),x,y,z,a)
         if h>.67:
             if i not in (3,4,9,10,19,20,21,22,23):  # exposed crests dry first
-                P.put(f"AyGeminFern{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="fringe"),x,y,z,a)
+                P.put(f"AyGeminLedgeFringe{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="fringe"),x,y,z,a)
             P.put(f"AyGeminTails{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="roots"),x,y,z,a)
     for i in range(13):
         k = i%5

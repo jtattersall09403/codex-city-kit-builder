@@ -777,3 +777,7 @@ The earlier measurement of 31 percentage points over 9 h 11 min gives about 3.38
 ### 02:25 UTC · Fourth outside reading at 2,560 pixels
 
 Inspected the whole and six paired sheets. Gemin rose to 94 overall and 93.27 over eleven squares. A4 rose from 84 to 92 and C3 from 89 to 93. The latest weak patch is now low on the approach. C1 at 87 shows the pointed waterline ledge, C4 at 89 the exposed bed and C2 at 90 the smooth tread rims. No definite broken placement. Keep the two paths, chimes and approved chamber. Preserve the current geometry while the final verification runs. Arches and ArchHouse remain in the review set with their existing furnishings. Their close readings are still owed.
+
+### 02:32 UTC · Plant check and release build
+
+The clean checkout at f0fee3bd8 passed its build and project suite. The full export stopped at the plant check. I had called seven hanging ledge decorations Fern. They are attachment meshes following the upper lip of the cut rock, not freestanding plants on soil. Checked the rule in kits/core/lite/plants.py. Corrected the family name to LedgeFringe and restarted the whole export. The placement rows for ground plants and the checker are unchanged. The model names have no visual effect.
