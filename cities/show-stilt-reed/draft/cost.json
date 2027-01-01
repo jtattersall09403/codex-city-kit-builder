@@ -3267,6 +3267,19 @@
 ],
 "radius": 26.0
 },
+"ARGSrdDRoseHouseCarpetsN": {
+"triangles": 1460,
+"sheets": [
+"SrFine",
+"SrReed"
+],
+"middle": [
+-6.4,
+4.3,
+50.1
+],
+"radius": 53.3
+},
 "ARGSrdDRoseHouseCrate": {
 "triangles": 2016,
 "sheets": [
@@ -3296,17 +3309,17 @@
 "radius": 162.9
 },
 "ARGSrdDRoseHouseFrames": {
-"triangles": 1056,
+"triangles": 1000,
 "sheets": [
 "SrBeast",
 "SrWhite"
 ],
 "middle": [
--2.4,
+-3.5,
 -13.5,
 30.1
 ],
-"radius": 39.5
+"radius": 36.9
 },
 "ARGSrdDRoseHouseFrets": {
 "triangles": 2286,
@@ -6805,7 +6818,7 @@
 "kind": "room"
 },
 "ARGSrdInRose": {
-"triangles": 30722,
+"triangles": 30782,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -9099,11 +9112,11 @@
 "SrOak"
 ],
 "middle": [
-76.9,
--0.1,
-82.1
+68.6,
+0.1,
+82.0
 ],
-"radius": 135.2,
+"radius": 129.9,
 "kind": "room"
 },
 "ARGSrdStairVault": {
@@ -9570,7 +9583,7 @@
 "radius": 124.4
 },
 "ARGSrdVilla": {
-"triangles": 15882,
+"triangles": 15886,
 "sheets": [
 "SrBrick",
 "SrClay",
@@ -9945,17 +9958,16 @@
 "radius": 70.5
 },
 "ARGSrdY_Boulders": {
-"triangles": 3490,
+"triangles": 2950,
 "sheets": [
-"SrWhite",
-"SrWood"
+"SrWhite"
 ],
 "middle": [
 31.8,
 -20.0,
--17.9
+-11.5
 ],
-"radius": 171.5
+"radius": 171.3
 },
 "ARGSrdY_BridgeN": {
 "triangles": 1608,
@@ -10355,43 +10367,43 @@
 "radius": 93.0
 },
 "ARGSrdY_Footing0": {
-"triangles": 4644,
+"triangles": 4584,
 "sheets": [
 "SrWhite",
 "SrWood"
 ],
 "middle": [
 246.2,
-157.7,
--17.0
+158.3,
+-11.2
 ],
-"radius": 328.5
+"radius": 328.8
 },
 "ARGSrdY_Footing1": {
-"triangles": 2274,
+"triangles": 2280,
 "sheets": [
 "SrWhite",
 "SrWood"
 ],
 "middle": [
-115.1,
-69.9,
--16.6
+114.9,
+73.0,
+-11.3
 ],
-"radius": 167.5
+"radius": 167.7
 },
 "ARGSrdY_Footing2": {
-"triangles": 2070,
+"triangles": 2496,
 "sheets": [
 "SrWhite",
 "SrWood"
 ],
 "middle": [
-113.4,
-87.5,
--17.0
+113.6,
+86.4,
+-11.2
 ],
-"radius": 179.9
+"radius": 181.7
 },
 "ARGSrdY_Furled": {
 "triangles": 2444,
@@ -11744,16 +11756,16 @@
 "radius": 302.1
 },
 "ARGSrdY_StepsW": {
-"triangles": 1096,
+"triangles": 1078,
 "sheets": [
 "SrWood"
 ],
 "middle": [
 88.9,
 0.1,
-75.6
+75.3
 ],
-"radius": 176.6
+"radius": 176.5
 },
 "ARGSrdY_SticksB": {
 "triangles": 684,
@@ -11920,17 +11932,17 @@
 "radius": 39.4
 },
 "ARGSrdY_SunkRoof": {
-"triangles": 3938,
+"triangles": 2120,
 "sheets": [
 "SrClay",
 "SrWood"
 ],
 "middle": [
-10.8,
+-0.4,
 0.0,
 -24.1
 ],
-"radius": 317.5
+"radius": 313.0
 },
 "ARGSrdY_Swag0": {
 "triangles": 1982,

@@ -377,7 +377,7 @@ def aedicule(w=.62, h=1.05, up=1.05, d=.26, seed=0, frame=.15, col=(.80, .74, .6
     U = np.stack([np.stack([.30+s/8, np.full(len(s), .72+k*d/8)], -1) for k in (0, 1)])
     m.grid(WHITE, G, U, np.stack([np.full((len(s), 3), .62), np.full((len(s), 3), .30)])*c, False, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ V(1, 0, 0) < 0))
     B = [V(p[0], -d*.12, p[2]) for p in ring][::-1]
-    B = B if np.cross(B[1]-B[0], B[2]-B[0])[1] < 0 else B[::-1]
+    B = B if sum(np.cross(a, b)[1] for a, b in zip(B, B[1:]+B[:1])) < 0 else B[::-1]          # it looks out of the wall: three corners in a line say nothing
     m.poly("SrBrick", B, [(p[0]/4+.2, p[2]/4+.1) for p in B], (.52, .44, .40))
     for q in (-1, 1):
         x = q*(r+frame/2)

@@ -3412,11 +3412,11 @@
   "sig": "STAT",
   "obnd": [
    -26,
-   -27,
-   -37,
+   -26,
+   -33,
    518,
-   342,
-   3
+   343,
+   10
   ]
  },
  "ARGSrdY_Footing1": {
@@ -3424,11 +3424,11 @@
   "sig": "STAT",
   "obnd": [
    -20,
-   -29,
-   -37,
+   -26,
+   -33,
    250,
-   168,
-   4
+   172,
+   10
   ]
  },
  "ARGSrdY_Footing2": {
@@ -3436,11 +3436,11 @@
   "sig": "STAT",
   "obnd": [
    -26,
-   -26,
-   -37,
-   252,
-   201,
-   3
+   -29,
+   -33,
+   253,
+   202,
+   10
   ]
  },
  "ARGSrdY_Boulders": {
@@ -3449,10 +3449,10 @@
   "obnd": [
    -117,
    -103,
-   -46,
+   -39,
    180,
    63,
-   11
+   16
   ]
  },
  "ARGSrdY_SunkRoof": {
@@ -3462,7 +3462,7 @@
    -121,
    -287,
    -60,
-   142,
+   120,
    287,
    12
   ]
@@ -8910,8 +8910,8 @@
    -11,
    -36,
    -15,
-   165,
-   35,
+   149,
+   36,
    179
   ]
  },
@@ -9039,23 +9039,23 @@
   "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseFrames.nif",
   "sig": "STAT",
   "obnd": [
-   -27,
+   -24,
    -25,
    0,
-   22,
+   17,
    -2,
    60
   ]
  },
- "ARGSrdDRoseHouseRolls": {
-  "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseRolls.nif",
+ "ARGSrdDRoseHouseCarpetsN": {
+  "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseCarpetsN.nif",
   "sig": "STAT",
   "obnd": [
+   -23,
    -8,
-   -17,
    0,
-   22,
-   5,
+   10,
+   16,
    100
   ]
  },

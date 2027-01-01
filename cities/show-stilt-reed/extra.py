@@ -148,7 +148,7 @@ def steps(s, g):
         return m
     s.put("Y_Rubble", rubble, (0, -4.9, 0), 0, "what has fallen from the villa's wall")
     # the footings of the street that stood here: their top course lies in the skin of the water, and what fell off them lies under it
-    ftone = lambda P: old._weather(P, .17)*np.array([.96, 1.03, .88])
+    ftone = lambda P: old._weather(P, .17)*np.array([.66, .84, .70])
     for i, (line, x, y, a) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.2, -.12))):
         s.put(f"Y_Footing{i}", lambda i=i, line=line: mason.footing(line, -.46, .12, .56, col=ftone, seed=i+2, gone=.10, course=.29, long=(.50, .95), water=-.10, cut=True), (x, y, 0), a, f"the footing of a drowned house {i}")
 
@@ -175,9 +175,9 @@ def steps(s, g):
             y = -4.0+.42*k
             craft.turned(m, V(R.uniform(-.03, .03), y, .02), V(R.uniform(-.05, .05), 1, R.uniform(-.04, .06)), [(0, .135), (.05, .145), (.40, .115), (.46, .12)], ware, "all", sides=9, col=np.array([1., .62, .46])*R.uniform(.55, .95))
         for k in range(34):
-            x, y = R.uniform(-1.6, 1.6), R.uniform(-3.8, 3.8)
+            x, y = R.uniform(-1.6, 1.6), R.uniform(-3.8, 2.6)          # the slopes end where the tiles do
             z = -.10-abs(x)*.50
-            craft.member(m, V(x-.12, y, z+.05), V(x+.12, y+.04, z+R.uniform(.02, .12)), .22, .03, ware, "all", arris=.006, col=np.array([1., .60, .44])*R.uniform(.5, 1.))
+            craft.member(m, V(x-.12, y, z+.03), V(x+.12, y+.04, z+R.uniform(.0, .06)), .22, .03, ware, "all", arris=.006, col=np.array([1., .60, .44])*R.uniform(.5, 1.))
         for e in (-1, 1):          # weed over the ridge, down its two sides
             mason.weed(m, (e*.13, -3.9), (e*.13, 3.9), .03, 34, .42, 71+e, (e, 0, 0), (.50, .70, .30))
         return m
@@ -204,10 +204,6 @@ def steps(s, g):
             joinery.plank(m, V(x+R.uniform(-.012, .012), -w/2-.06+e, z+R.uniform(-.008, .008)), V(x+R.uniform(-.012, .012), w/2+.06+e, z+R.uniform(-.012, .012)), .29*R.uniform(.93, 1.05), .075, WOOD, col=c*R.uniform(.86, 1.1), seed=i*7, hewn=1.5, nails=2, split=.5)
             craft.member(m, V(x+.10, -w/2+.06, z-.12), V(x+.10, w/2-.06, z-.12), .026, .13, WOOD, works.BOARDS[i % 4], up=(1, 0, 0), arris=0, col=c*.5)
             m.solid((x, 0, z-.05), (run/n+.05, w, .10))
-            if -.30 < wet < .30:
-                for k in range(3):
-                    y0 = R.uniform(-w*.48, w*.30)
-                    mason.weed(m, (x-.15, y0), (x-.15, y0+R.uniform(.3, .8)), z-.02, 9, .22, i*5+k, (-1, 0, 0), (.62, .86, .36))
         d = V(run, 0, rise)
         for y in (-w/2+.10, 0, w/2-.10):
             joinery.beam(m, V(-.05, y, -.16), d+V(-.02, y, -.17), .10, .24, WOOD, "beam1", col=np.array([.60, .60, .50]), seed=int(y*10)+9)

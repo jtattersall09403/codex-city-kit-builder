@@ -439,7 +439,7 @@ def bench(l=1.25, d=.42, h=.46, seed=0, W=WOOD):
             joinery.peg(m, V(x*(l/2-.035), y*(d/2-.004), top-.03), (0, y, 0), .008, W)
     joinery.beam(m, V(-l/2+.03, 0, .13), V(l/2-.03, 0, .13), .036, .044, W, "beam1", col=.70, seed=seed+40, hewn=.7)
     joinery.plank(m, V(-l/2+.04, 0, top+.008), V(l/2-.04, 0, top+.008), d-.07, .02, W, col=.5, seed=seed, nails=0, split=0)
-    cushion(m, V(0, 0, top+.008), l-.135, d-.045, .115, .78, seed=seed)
+    cushion(m, V(0, 0, top+.008), l-.135, d-.045, .115, .55, seed=seed)
     m.solid((0, 0, h/2), (l, d, h))
     return m
 

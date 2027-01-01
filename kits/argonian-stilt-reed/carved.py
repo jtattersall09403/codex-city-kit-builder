@@ -19,7 +19,7 @@ import stock  # noqa: E402
 
 MAPS = Path(os.environ.get("SR_MAPS", HERE.parents[1]/"cities/show-stilt-reed/draft/maps"))
 SHEET, MAT = "SrCarved", "SrCarved"
-stock.PAINT[SHEET], stock.SIZE[SHEET], stock.LOOKS[SHEET] = (None, None), 2048, dict(gloss=26, spec=.22, solid="stone")          # paint.py calls bake() for it
+stock.PAINT[SHEET], stock.SIZE[SHEET], stock.LOOKS[SHEET] = (None, None), 2048, dict(gloss=14, spec=.09, solid="stone")          # paint.py calls bake() for it
 N1, N2, N3 = cv.Noise(3, .05, 4, .55), cv.Noise(5, .30, 3), cv.Noise(7, .012, 2)
 ease, mix = cv.ease, lambda a, b, t: np.asarray(a, "f4")+(np.asarray(b, "f4")-np.asarray(a, "f4"))*np.clip(t, 0, 1)[..., None]
 

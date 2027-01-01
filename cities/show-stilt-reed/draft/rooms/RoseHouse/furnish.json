@@ -15,7 +15,7 @@
   "ARGSrdDRoseHouseStringsB": "dressing, part of the building: shells on their strings, from the beam over the shop 6, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseNiche": "dressing, part of the building: a niche off a villa's wall 7, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseTorso": "dressing, part of the building: a small god that lost its head 8, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseRollS": "dressing, part of the building: a carpet, rolled, by the post 9, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseCarpetE": "dressing, part of the building: a carpet, rolled, by the post 9, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseFrames": "dressing, part of the building: picture frames without pictures 10, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseCarpetsN": "dressing, part of the building: carpets, rolled 11, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it 12, tied, sewn or pegged where it is",
@@ -457,8 +457,7 @@
    "owner": "the antiquary",
    "amount": "some",
    "items": [
-    "Skyrim.esm:0C5348",
-    "King of the Murkmire.esp:9849BE"
+    "Skyrim.esm:0C5348"
    ],
    "why": "jars out of a villa, in their straw"
   },

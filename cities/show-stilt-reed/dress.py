@@ -432,7 +432,7 @@ def StiltHall(r):
 def RoseHouse(r):
     h = steps.ROSE
     d = D(r, h)
-    d("Bust", lambda: carved.bust(base.Mesh(), tall=.60, col=(.80, .72, .58)), (-1.83, -.02, 1.052), W*.55, "a small god of the old town, mortared in")
+    d("Bust", lambda: carved.bust(base.Mesh(), tall=.58, col=(.70, .64, .53)), (-1.84, -.28, 1.052), W*.55, "a small god of the old town, mortared in")
     d.shelf("ShelfW2", 1.05, 22, COAST, (-1.98, -1.86, 1.66), W, "vases with the weed still on", ["ewer", "beaker#3", "bottle#3", "ewer"], "for sale")
     d("HooksB", lambda: hang.line(2.2, ["gourd", "skull", "float", "feather", "joint"], 9, 14), (-.55, .02, 2.40), .05, "what hangs from her beams")
 
@@ -451,18 +451,18 @@ def RoseHouse(r):
     d("Hooks", lambda: hang.line(1.5, ["gourd", "skull", "joint"], 6, 4), (-.75, 1.45, 2.36), 0, "what is not for sale yet")
 
     d("StringsB", lambda: finery.strings(1.5, 5, 3), (-.60, -.80, 2.285), 0, "shells on their strings, from the beam over the shop")
-    d("Niche", lambda: mason.aedicule(), (-1.98, -.02, 0), W, "a niche off a villa's wall")
+    d("Niche", lambda: mason.aedicule(.50, 1.0, 1.05, .26, 0, .12), (-1.98, -.28, 0), W, "a niche off a villa's wall")
     d("Torso", lambda: carved.figure(base.Mesh(), tall=.80, col=(.86, .82, .70)), (1.46, -.52, 0), W*.8, "a small god that lost its head")
-    d("RollS", lambda: finery.leant(1.45, .095), (1.72, -1.06, 0), E, "a carpet, rolled, by the post")
+    d("CarpetE", lambda: finery.leant(1.45, .095), (1.72, -1.06, 0), E, "a carpet, rolled, by the post")
 
     def frames():
         m = Mesh()
         for k, (w, q) in enumerate(((.50, .84), (.42, .64))):
-            f, t = finery.gilt(w, q, ((.95, .66, .26), (.80, .56, .24))[k], k), .16+.05*k
+            f, t = finery.gilt(w, q, ((.95, .66, .26), (.80, .56, .24))[k], k), (.02, .20)[k]
             M = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
             for g, L in f.parts.items():
                 for P, U, C, N_ in L:
-                    m.tris(g, np.asarray(P) @ M+V(-.02-.10*k, -.17-.12*k, .012), U, C, None if N_ is None else np.asarray(N_) @ M)
+                    m.tris(g, np.asarray(P) @ M+V(-.02-.10*k, (-.03, -.19)[k], .012), U, C, None if N_ is None else np.asarray(N_) @ M)
         return m
     d("Frames", frames, (1.98, -.44, 0), E, "picture frames without pictures")
 
@@ -470,7 +470,7 @@ def RoseHouse(r):
     d("Crate", lambda: finery.crate(.62, .46, .32, 2, jars=0), (-1.70, -.36, 0), -P2, "a crate with straw in it")
     d("Trunk", lambda: fittings.trunk(.80, .50, .50, 4, col=np.array([.88, .70, .52])), (-1.70, -1.31, 0), W, "a strapped chest she cannot open")
     d.lay("trunk-top", (-1.70, -1.31, .505), W, .74, .40, "for sale", ["_ResourcePack.esl:000118", "Skyrim.esm:0C5348"], "two jars that came with the chest")
-    d.lay("crate-top", (-1.70, -.36, .335), -P2, .44, .40, "for sale", ["Skyrim.esm:0C5348", "King of the Murkmire.esp:9849BE"], "jars out of a villa, in their straw")
+    d.lay("crate-top", (-1.70, -.36, .335), -P2, .44, .40, "for sale", ["Skyrim.esm:0C5348"], "jars out of a villa, in their straw")
     d("MatRug", lambda: finery.carpet(1.35, 1.95, 3), (-.52, -.95, 0), .06, "the carpet a buyer stands on")
 
     def frame_():          # two posts and the beam they carry, kneed and plated: they hold the bed over the shop
@@ -479,7 +479,7 @@ def RoseHouse(r):
             craft.member(m, (x*1.875, 0, 0), (x*1.875, 0, 2.42), .15, .15, WOOD, "beam0", arris=.018, col=.80, seed=x+3)
             craft.member(m, (x*1.875, 0, .05), (x*1.875, 0, .0501+.06), .19, .19, WOOD, "beam1", arris=.012, col=.75)
             fittings.brace(m, (x*1.80, 0, 1.72), (x*1.30, 0, 2.30), (0, 1, 0), .11, curve=.10, col=.82)
-            craft.hoop(m, (x*1.875, 0, 1.55), (0, 0, 1), .155, .155, .05, hang.IRON, "plate", col=fittings.RUST)
+            craft.member(m, (x*1.875, 0, 1.525), (x*1.875, 0, 1.575), .168, .168, hang.IRON, "bar", arris=.004, col=np.array(fittings.RUST)*.7)
             finery.web(m, (x*1.79, .03, 2.30), (-x, 0, 0), (0, 0, -1), .36, x)
         craft.member(m, (-1.95, 0, 2.38), (1.95, 0, 2.38), .15, .17, WOOD, "beam0", arris=.018, col=.80, seed=9)
         for x in (-.9, -.2, .55):          # forged hooks along it
@@ -514,8 +514,13 @@ def Vault(r):
     d("CoilF", lambda: hang.coil(.30, 5, .024), (1.05, -3.35, 0), 0, "a cable")
     d.lamp("LampA", ARCHON, (-.28, -1.95, 2.93), .62)
     d.lamp("LampB", ARCHON, (.55, .84, 2.44), .20)
+    for q in "AB":          # under its plate a turned wooden drop: iron so near the light shone white
+        m = r.site.made["DVaultLamp"+q]
+        low = min(np.asarray(t[0])[..., 2].min() for t in m.parts[hang.IRON.mat])
+        m.parts[hang.IRON.mat] = [t for t in m.parts[hang.IRON.mat] if np.asarray(t[0])[..., 2].min() > low+.05]
+        craft.turned(m, (0, 0, low), Z, [(0, .004), (.012, .020), (.030, .026), (.044, .016), (.060, .030), (.085, .052), (.102, .100), (.110, .118)], WOOD, "beam0", sides=12, col=.42)
     for f in r.rec["fires"][-2:]:          # the light leaves it under its foot: from within, the foot's ring draws a hard disc on the boards
-        f["light_at"] = [f["at"][0], f["at"][1], f["at"][2]-.34]
+        f["light_at"] = [f["at"][0], f["at"][1], f["at"][2]-.62]
 
     def rail():          # an iron rail on hangers under the second rib
         m = Mesh()
