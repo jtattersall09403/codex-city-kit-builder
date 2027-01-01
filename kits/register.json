@@ -244,7 +244,29 @@
     "every loose thing a player can take",
     "falling water",
     "grass and wild trees"
-   ]
+   ],
+   "score": {
+    "is": 71.0,
+    "passed": 0,
+    "of": 12,
+    "unread": [],
+    "short": {
+     "mud-mouth": 51.2,
+     "BuriedStreet": 56.2,
+     "WallRoom": 59.0,
+     "Burrow": 60.5,
+     "StoneHall": 69.8,
+     "potters-hill": 72,
+     "HerbHouse": 74.8,
+     "Kiln": 75.7,
+     "PotterHouse": 76.2,
+     "DyeShop": 82.2,
+     "stormhold-foot": 86.8,
+     "lake-wall": 87.8
+    },
+    "from": "cities/show-red-clay",
+    "at": "2026-12-30"
+   }
   },
   {
    "id": "xanmeer-stone",
