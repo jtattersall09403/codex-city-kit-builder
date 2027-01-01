@@ -164,7 +164,7 @@ def hall():
     P.put(fittings.reed_mat, (3.1, 1.75, .006), .15, w=2.0, d=1.0, seed=76); P.put(fittings.leaning, (HW, 2.6, 0), -math.pi/2, n=4, seed=7)
     P.put(relics.tripod, (9.75, 2.0, 0), .4, h=3.0, spread=.95, drop=1.0, load='face', seed=3); P.put(relics.sledge, (8.0, 2.75, 0), 1.25); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
     for (x, y, zz), a_, k_ in (((5.15, 4.15, .0), 2.5, dict(lean=.30)), ((8.55, 4.75, .0), -2.2, dict(lean=.26, seed=2))): P.put(relics.saw_left, (x, y, zz), a_, **k_)
-    P.put(rope_coil, (7.3, 2.05, .004), .4); P.put(rope_coil, (4.05, 1.35, .004), 1.4, r=.17, seed=2); P.put(ladder, (11.15, 6.35, 0), .35, h=2.6)
+    P.put(rope_coil, (7.3, 2.05, .004), .4); P.put(rope_coil, (4.05, 1.35, .004), 1.4, r=.17, seed=2)
     for x, y in ((3.1, 2.0), (10.9, 3.6), (12.2, 5.8)): P.put(fittings.oil_lamp, (x, y, 0), 0.)       # the thieves' lamps
     HEAPS += [(5.0, 3.75, 1.6, .9, 7, .38, 8), (8.3, 3.9, 1.8, .9, 7, .42, 9)]
     for x, y in ((1.0, 1.0), (HW-1.0, 1.0), (HW/2-3.3, HD-1.2), (HW/2+3.3, HD-1.2)): P.put(fittings.firebowl if y > 3 else fittings.cold_brazier, (x, y, 0), 0.)
