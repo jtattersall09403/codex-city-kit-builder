@@ -9,9 +9,9 @@
   "WaterHall-the-way-under-the-ledge.jpg"
  ],
  "renders_sha": [
-  "935ccd9fee02ed87e4e4e4d3183b0f6384d8c191dda3cb25ba9c4478617a5fc8",
-  "cfe83b30270f9bcce0a0c22c4e991d46c46b530131553ab3607be7ac3aaee016",
-  "fb49dae692ae447cc3c66bbbb994e7afafbe2fca6323e86cb46594282c20c24d",
+  "d90f6ea6adf7427c452e51ee45b9d2983967968ab7d3a00cd2c7347557e1d82c",
+  "ba483af3d0ac8bd10b269ebda0b3c8e812893d7dbf41d2b1e1cf1c67f2de6315",
+  "280383b082e77863125721f9dfa1f6c0cb0ff76416d9e79229e7145374b6179b",
   "7d8c37b1fb4152efe1f7c62d8491a741cecc2d213060e528e18d9e78d644981f",
   "4dcf59a702188f1848782e9adc44336c9e99d5ab39c76fa2a5892d93dcff8c2d",
   "d36879b2619f7a929c90caabab5b2a14503fdd5e147c96afd3ae7cc6e39ba2fb",
@@ -21,17 +21,17 @@
   {
    "render": 1,
    "score": 96,
-   "says": "Deep corbels, scaly coils, filled niches, varied ledges and the layered sun surround sustain detail across the room."
+   "says": "Scaled columns, hanging roots, carved stair posts and occupied niches carry detail from the near edge to the sun. The large jars are more symmetrically paired than in the study."
   },
   {
    "render": 2,
    "score": 95,
-   "says": "Stocked side aisles, carved posts, roof courses and worn stone joints carry the view. Growth on the coping is less convincing close up."
+   "says": "The clustered goods leave a clear approach to the door. Deep relief, layered coping and root strands match the study overall, though the nearest coils and roots show some regular seams and grooves."
   },
   {
    "render": 3,
-   "score": 93,
-   "says": "Full niches, reliefs and a branching trunk compare well. Prominent raised moss mats and isolated straight stripes fall short of the growth merging into worn stone in the study."
+   "score": 97,
+   "says": "The inlaid sun, filled shelves, cracked ledge and branching trunk hold detail at close range. The open platform gives access to the offerings."
   },
   {
    "render": 4,
@@ -88,58 +88,56 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Scale-covered coils above a jar and draped root",
+   "shows": "Serpents coiled around two pillars behind a jar and a root",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Stocked recess, sun disk, altar and stair flank",
+   "shows": "Left niche with idol and bowls, jars along walk, roots over coping and sun above steps",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Niche between jars, serpent pillars and rooted coping",
+   "shows": "Sun frame and stair, jars around right shrine, root tendrils down the wall",
    "wrong": [],
-   "small": [
-    "The isolated moss patches repeat down the stair flanks."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Jar and deep niche between coils",
+   "shows": "Two coils framing a recessed shelf behind the near jar",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Slab beside serpent post and root crossing coping",
+   "shows": "Near carved stair post, offset coping and a root over the edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Corner post and jointed coping",
+   "shows": "Side panel of the post beside the pool and a worn sill",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Pool edge with two worn slab ends",
+   "shows": "Split ledge stones across the pool lip",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Two carved faces of right post above lintel",
+   "shows": "Carved corner post above the opening in the side wall",
    "wrong": [],
    "small": []
   },
@@ -174,50 +172,48 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Cracked scales on successive coils, jar at foot",
+   "shows": "Pair of scaled pillars above a jar by the ledge",
+   "wrong": [],
+   "small": [
+    "The dark seam down the nearest coil cuts across several scales."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Idol shelf beside the door, brazier and stair, jars along left walk",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
-   "square": "B2",
-   "shows": "Door, fire bowl, niche, vessels and descending stairs",
-   "wrong": [],
-   "small": [
-    "The isolated moss patches repeat down the stair flanks."
-   ]
-  },
-  {
-   "render": 2,
    "square": "B3",
-   "shows": "Grouped pottery in recess, stair and rooted ledge",
+   "shows": "Pottery arranged by height inside a niche above the stair, roots along right walk",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Lit niche, jar, coils and trailing roots",
+   "shows": "Lit offering on recessed shelf between pillars with roots spilling over the wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Roots arch over the mossy coping",
+   "shows": "Cluster of heavy roots curving over staggered coping",
    "wrong": [],
    "small": [
-    "The thick root bends abruptly in facets over the slab."
+    "The thick roots have very even parallel ridges around the bends."
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Stepped outline beside carved post and coping joint",
+   "shows": "Carved stair post next to separated capstones",
    "wrong": [],
-   "small": [
-    "An unusually crisp dark zigzag crosses the slab by the post."
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -229,9 +225,11 @@
   {
    "render": 2,
    "square": "C4",
-   "shows": "Rounded slab edges over roots down the pool wall",
+   "shows": "Worn slabs and fine roots against masonry across pool",
    "wrong": [],
-   "small": []
+   "small": [
+    "A short sliver of bark appears isolated on the face of the opposite pier."
+   ]
   },
   {
    "render": 3,
@@ -270,60 +268,58 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Idol with bowls in a recess and vessel behind a post",
+   "shows": "Statue, bowl and jar by the stepped frame and patterned post",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Sun rays and glyphs over offerings and carved altar",
+   "shows": "Inscribed sun over offerings, carved altar and stair head",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Twisted trunk, filled recesses and steps between carved posts",
+   "shows": "Root descending between the stocked corner niches and serpent pillar",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Recess between snake pillars and offset ledge stones",
+   "shows": "Votive shelf between coils above a recessed lintel",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Jar beside thick moss on coping blocks",
-   "wrong": [
-    "The moss ends in a straight raised lip across the slab and reads as a separate mat."
-   ],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C2",
-   "shows": "Root and moss at coping end facing stair cheek",
-   "wrong": [
-    "The narrow moss stripe on the stair cheek has a squared top and sharp sides unrelated to any crack or seam."
-   ],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C3",
-   "shows": "Jointed green treads and dark growth on far cheek",
+   "shows": "Jar beside green broken stone edging",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
+   "square": "C2",
+   "shows": "Root curling over chipped ledge alongside the sloping stair rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Broad damp steps with staggered joints",
+   "wrong": [],
+   "small": [
+    "Green coating changes little between successive risers."
+   ]
+  },
+  {
+   "render": 3,
    "square": "C4",
-   "shows": "Lintel and jamb at the base of the basin wall",
+   "shows": "Foot of the recessed opening and root ends by the pool",
    "wrong": [],
    "small": []
   },

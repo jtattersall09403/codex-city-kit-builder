@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall fourth build written. Check the three revised views, then closeup.py if clear.
+**In hand** — WaterHall fourth build passes ownlook at 95–97 across seven views and layout at zero findings. Next compare door and west views with closeup.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
