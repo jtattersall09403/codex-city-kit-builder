@@ -77,22 +77,39 @@ def walk(seed):
     return m
 
 
+def _worn_foot(m,seed):
+    """Eroded torus and arris below a twelve-sided shaft."""
+    # The joint at .46 stays at its original radius, height and vertex count.
+    g=bays.rng(f'foot-{seed}')
+    a=np.linspace(0,math.tau,25)
+    d=np.stack([np.cos(a),np.sin(a),0*a],1)
+    d[-1]=d[0]
+    dent=g.uniform(.001,.019,len(a))+.008*(1.+np.sin(5*a+seed))
+    dent[-1]=dent[0]
+    p=np.array([(.465-.15*dent)[:,None]*d,
+                (.465-.23*dent)[:,None]*d+(.164-dent)[:,None]*UP,
+                (.452-dent)[:,None]*d+(.204-.54*dent)[:,None]*UP,
+                (.354-.52*dent)[:,None]*d+(.34-.09*dent)[:,None]*UP,
+                .317*d+.389*UP])
+    shade=np.clip(1.-dent*18,.32,1.)
+    col=np.outer([.44,.91,1.19,.73,.92],shade)[...,None]*[.91,1.,.78]
+    # Exposed fracture grain between the dark bed and the fluted course.
+    uv=np.stack(np.broadcast_arrays(.465*a[None]/W.TILE[FLOOD],p[...,2]/W.TILE[FLOOD]),-1)
+    m.grid(FLOOD,p,uv,col)
+    v,w=bays.band("mould")
+    for i in range(12):
+        j=2*i
+        points=np.array([*p[-1,j:j+3],.258*d[j]+.46*UP,.258*d[j+2]+.46*UP])
+        uv=np.array([(j,v),(j+1,v),(j+2,v),(j,w),(j+2,w)])
+        uv[:,0]/=48
+        faces=np.array([[0,1,3],[1,4,3],[1,2,4]])
+        m.tris(TRIM,points[faces],uv[faces],.86)
+
+
 def column(height,seed):
     """Stains run down flutes from the broken drum and pool above the foot."""
     g=bays.rng(f'drum-{height}-{seed}')
-    m=W.column(4.5,.30,height,1)
-    profile=bays.shaft(4.5,.30)
-    if height:
-        # The flutes taper. Seat the broken cap on the last intact ring's
-        # actual diameter, and continue its normals through the torn lip.
-        radii,levels,_=zip(*profile)
-        seat=np.interp(height-.1,levels,radii)
-        for p,_,_,n in m.parts[TRIM]:
-            at=np.isclose(p[...,2],height-.1)
-            if at.any():
-                direction=unit(p-p[...,2:]*UP)
-                p[at]=seat*direction[at]+(height-.1)*UP
-                n[at]=unit(direction[at]-.038*UP)
+    m=W.column(4.5,.30,height,1,torn=True,foot=lambda m:_worn_foot(m,seed))
     for rows in m.parts.values():
         for p,_,c,_ in rows:
             x,y,z=p.transpose(2,0,1)
@@ -100,39 +117,12 @@ def column(height,seed):
             streak=.51+.31*np.cos(5*a+seed+z*.33)+.19*np.sin(11*a+z)
             wet=np.clip(.77*np.exp(-z/.39)+streak*(.77+.46*np.exp(-abs(z-1.32)*4))
                         +.49*np.exp(-abs(z-(height or 3.82))*3),0,1)
-            c*=(1.-wet[...,None]*[.91,.81,.96])*(1.-.26*np.exp(-z[...,None]/.42))
-    for i,(lo,hi) in enumerate(zip(profile,profile[1:])):
-        if lo[1]>=(height or 3.75)-.12:
-            break
-        if hi[2]!='flutes' and i!=0:
-            continue
-        z=min(hi[1],height-.1) if height else hi[1]
-        r=lo[0]+(hi[0]-lo[0])*(z-lo[1])/(hi[1]-lo[1])
-        for j,cell in enumerate(('moss','moss-2','moss','moss-2')):
-            if not height and j in (1,2):
-                continue
-            a=(np.arange(g.integers(2,4))+3*j+seed-2+i)*math.pi/6
-            d=np.stack([np.cos(a),np.sin(a),0*a],1)
-            band=np.stack([(lo[0]+.005)*d+lo[1]*UP,(r+.005)*d+z*UP])
-            part=g.uniform(.21,.83)
-            k=int(g.integers(2))
-            band[k]+=part*(band[1-k]-band[k])
-            # Alternate long iron runs beneath broken drums with short
-            # damp patches protected by the cups of the standing capitals.
-            if height:
-                cell=("run-red","slick","run-blue","moss-2")[(seed+j+i)%4]
-            _mark(m,band,cell,g.uniform(.52,.94))
-        # Fine streaks follow individual flutes from the collar down.
-        if hi[2]=="flutes" and z-lo[1]>.39:
-            for j in range(4):
-                a=(j*3+seed+i+np.arange(2))*math.pi/6
-                direction=np.stack((np.cos(a),np.sin(a),0*a),1)
-                lower=(lo[0]+.003)*direction+lo[1]*UP
-                upper=(r+.003)*direction+z*UP
-                h=.19+.76*(.5+.5*math.sin(seed+4*j+height+i))
-                _mark(m,np.stack((lower*h+upper*(1-h),upper)),
-                      "run-blue" if (j+seed)%2 else "run-red",.73)
-    for z,r in ((.34,.36),(1.52,.35)):
+            c*=.81*(1.-wet[...,None]*[.91,.81,.96])*(1.-.26*np.exp(-z[...,None]/.42))
+            # The runoff darkens grooves in the stone itself. A cut-out
+            # stain here reads as a flat leaf at the rear camera.
+            run=.29*np.exp(-abs(z-1.16)*6)*(.5+.5*np.sin(7*a+seed))
+            c*=1.-run[...,None]*[.91,.74,.93]
+    for z,r in ((.34,.33),(1.52,.326)):
         a=g.uniform(-.76,.28)+(.87 if height else -.19)*seed
         for j in range(4 if height else 3):
             d=roots.direction(a+g.uniform(-.58,.55))
@@ -140,7 +130,10 @@ def column(height,seed):
             p=d*r+UP*z
             roots.lock(bays.m_cover(m),p-w,p+w,-UP*g.uniform(.17,.39)+d*(.16 if z<1 else -.018),
                        'moss',col=g.uniform(1.04,1.78),bow=-.043,N=d)
-        _fronds(m,g,roots.direction(a)*r+UP*(z-.015),(.19+.075*seed) if z>1 else .36,4 if height else 3)
+        # Upright weeds grow only on the projecting knot collar.
+        # The foot slopes away under them and leaves their roots exposed.
+        if z>1:
+            _fronds(m,g,roots.direction(a)*r+UP*(z-.015),.16+.026*seed,4 if height else 3)
     return m
 
 

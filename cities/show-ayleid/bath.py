@@ -302,7 +302,7 @@ def inside():
     h.thing("night-light", "AyWelkyndCup", B.cup, .977, 36.34, -3., pi, role="light", size=(.61, .61, .88), why="a low crystal picks out the Bather's Ring", tried="held standing lamps are tall iron")
     h.light((.62, 35.98, -2.18), (.22, .66, 1.), 17, 3.75, "welkynd in a flower cup")
     for k, (x, y, s) in enumerate(((6.48, 35.5, 1.23), (5.66, 35.19, .92), (5., 35.63, .69))):
-        h.thing("oil-"+str(k), "AyBathOil"+str(k), lambda s=s:B.oil_jar(s), x, y, -3., pi, role="dressing", size=(.86*s, .86*s, .8*s),
+        h.thing("oil-"+str(k), "AyBathOil"+str(k), lambda s=s, pattern=("spiral","lily","flute")[k]:B.oil_jar(s, pattern), x, y, -3., pi, role="dressing", size=(.86*s, .86*s, .8*s),
                 why = "three graduated vessels for scenting the hot pool", tried="held clay urns lack silver lips")
     place("cool", "seat", 15., 36.96, "rest between immersions")
     place("cold-press", "press", 21., 37.32, "cups for cold water and a rinsing shell", (sets.CUP, shell, sets.BEAKER))

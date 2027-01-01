@@ -925,3 +925,7 @@ All Gemin bank views now clear. The jambs remain at 89 and 93 with pits streakin
 ### 15:10 UTC · Combined build
 
 All 9,819 outdoor and 8,191 indoor walk points pass. The shared walker still warns on infinite distances. All references, door pairs, camera coverage, water, loose goods and furnishings passed. Keep the full kit available for review before the next set of repairs. The theatre trial leaves one sharp foot and pasted moss patch. The two passage views still show stretching after a change of grain direction. Derive grain from actual faces. On the two niche views, deepen the eyes into the face. The 22 BathHalls views cover both pools, crossing, ledges, hook, silver, jars and distinct stonework. Six views found faults in the hook, braid, stone finish or repeated pattern of jar leaves. Keep those findings open.
+
+### 15:17 UTC · Verified handoff and following source
+
+The verified pair above is with the lead. The following source keeps the same shelf, collisions and door. Cut eye sockets into the skull and test their recession from brow and cheeks. Drop the triangular shaft decals and carry damp directly on added fluted rings. Erode the footing and carry its rim back to twelve stations. Set three different spun and raised vessels on the oil shelf. Let the wall braid use actual relief and extend mineral wear to the free piers. The apparently square patches beside the passage are terrain showing through the threshold. Cover them with the recess stone, preserving the opening. Keep the published pair pinned until another joint build passes.

@@ -514,29 +514,48 @@ def memory(pose=0):
         digit([(0,0,.127),(.026,.015,.154),(.046,.036,.163),
                (.057,.055,.158),(.058,.068,.141)],[1.45,.91,1.19,.81,.18])
     bone([(0,1.49,.085),(0,1.38,.087),(0,1.209,.089)],.019,[1.66,1.,.71])
-    # Long jaw and paired brow ridges. The recesses are shadowed stone.
-    # Keep the rearmost point of the fourteen-sided skull bedded
-    # against the niche when flattening the forehead under the orbits.
-    squash=.82
-    bed=-.02-.108*math.cos(math.pi/14)*(1-squash)
-    m.lathe(WHITE,(0,bed,0),[(.03,1.585),(.082,1.62),(.108,1.745),(.084,1.81),
-                              (.036,1.839),(.002,1.844)],14,.88,squash=squash)
+    # One limestone skin from the nasal bridge through both hollows to
+    # the temples. Horizontal sections in mm, rising toward the outer
+    # brow. The cheek flows forward into the long upper jaw.
+    sections = [
+        # z, half width, rise, depths from midline to temple
+        (1585,   0,  0, [-39]*8),
+        (1620,  82,  0, [ 25, 24, 22, 19, 15, 10, -5,-39]),
+        (1655,  97,  3, [105, 97, 79, 68, 63, 55, 30,-39]),
+        (1680, 106,  5, [ 98, 85, 72, 63, 61, 56, 39,-39]),
+        (1691, 107, 10, [ 90, 74, 58, 45, 48, 58, 43,-39]),
+        (1707, 107, 14, [ 82, 68, 43, 36, 39, 54, 46,-39]),
+        (1721, 108, 18, [ 79, 71, 54, 43, 48, 59, 43,-39]),
+        (1733, 108, 17, [ 77, 78, 84, 83, 74, 60, 37,-39]),
+        (1751, 107, 10, [ 69, 70, 71, 69, 60, 48, 25,-39]),
+        (1800,  91,  0, [ 43, 41, 38, 33, 25, 15, -3,-39]),
+        (1833,  51,  0, [  5,  4,  2, -1, -5,-12,-21,-39]),
+        (1844,   0,  0, [-39]*8)]
+    head=[]
+    shade=[]
+    arc=np.linspace(0,math.pi,7)
+    for z,r,rise,depth in sections:
+        x=r*np.array([0,.16,.31,.47,.63,.78,.93,1])
+        h=z+rise*np.array([0,.08,.21,.46,.79,1,.77,0])
+        # Continue clockwise from the nose, keeping the original bed.
+        rear=np.column_stack((r*np.cos(arc),-39-.799*r*np.sin(arc),np.full(7,z)))
+        face=np.column_stack((x,depth,h))
+        head.append(np.vstack((face[:-1],rear,face[-2::-1]*[-1,1,1])))
+        # Grade occlusion down the carved walls on the same stone.
+        tone=np.full(8,.88)
+        if 1680 <= z <= 1733:
+            tone[1:6]=np.interp(depth[1:6],[36,49,62,74],[.19,.39,.77,.88])
+        shade.append(np.r_[tone[:-1],np.full(7,.88),tone[-2::-1]])
+    head=np.array(head)*.001
+    run=np.cumsum(np.linalg.norm(np.diff(head[5],axis=0),axis=1))
+    meridian=np.linalg.norm(np.diff(head,axis=0),axis=2).cumsum(axis=0)
+    v=np.vstack((np.zeros(head.shape[1]),meridian))
+    uv=np.stack(np.broadcast_arrays(np.r_[0,run],v),axis=2)/3.2
+    m.grid(WHITE,head,uv,shade,back=True)
     for q in (-1,1):
-        bone([(q*.088,1.68,.102),(q*.062,1.737,.068),(q*.137,1.84,.013),
+        # Bed the horn root behind the hollow.
+        bone([(q*.088,1.68,.056),(q*.062,1.737,.068),(q*.137,1.84,.013),
               (q*.171,1.952,.008)],.04,[.87,1.33,.67,.05])
-        # Sloping cheek and brow turn in under the orbit. The dark
-        # stone only lines the innermost bowl, behind the white rim.
-        ring=np.array([(.011,.012),(.025,.033),(.064,.041),(.092,.027),
-                       (.09,-.007),(.068,-.031),(.034,-.026),(.014,-.012),(.011,.012)])
-        orbit=[]
-        for scale,depth in ((1.29,-.018),(1.14,.073),(1.,.099),(.91,.095),
-                            (.81,.079),(.57,.064),(0.,.058)):
-            x=.052+(ring[:,0]-.052)*scale
-            z=ring[:,1]*scale
-            orbit.append(np.column_stack((q*x,depth+.18*z-.16*(x-.052),1.699+z)))
-        orbit=np.array(orbit)
-        for mat,face,tone in ((WHITE,orbit[:5],.9),(DARK,orbit[4:],.45)):
-            m.grid(mat,face,face[:,:,[0,2]]/3.2,tone,back=q<0)
         bone([(q*.076,1.657,.116),(q*.061,1.628,.212),(0,1.611,.221)],.034)
         bone([(q*.087,1.637,.072),(q*.042,1.561,.192),(0,1.562,.219)],.016)
         for i in range(4):

@@ -151,7 +151,7 @@ def _fold_return(p,colour,sign,n):
     wear=.5+.5*np.cos(phase+.65*np.sin(i*1.61))
     q[:,:,2]+=.032*np.sin(1.3*phase)
     if n==0:
-        q[:,:,0]+=sign*(.052*wear+.024+.024*np.sin(j*2.8))
+        q[:,:,0]+=sign*(.104*wear+.015+.034*np.sin(j*2.8))
     else:
         q[:,:,0]-=sign*(.014+.024*wear)
         q[:,:,1]+=.012+.029*wear
@@ -159,6 +159,13 @@ def _fold_return(p,colour,sign,n):
     c*=.78+.35*(1-wear if n==0 else wear)
     return (np.concatenate((p[:,:edge+1],q,p[:,edge+1:]),axis=1),
             np.concatenate((colour[:,:edge+1],c,colour[:,edge+1:]),axis=1))
+
+
+def _cleft_grain(p,sign):
+    """Turn the beds across the inner cleavage without changing their scale."""
+    a=.15
+    c,s=math.cos(a),math.sin(a)
+    return p[...,1:]@np.array([[c,s],[-s,c]])/3.2 + sign*.29
 
 
 def fold(sign,band,pits=False):
@@ -201,6 +208,13 @@ def fold(sign,band,pits=False):
         u=np.broadcast_to(x0+.84*np.r_[0,arc.cumsum()],p.shape[:2])
         m.grid(ORT,p,np.stack([u,p[:,:,2]],2)/3.2,
                colour,smooth=True,back=sign>0)
+        if n<3:
+            # The hooked return is one fracture plane. Keep a single
+            # mineral seam across the flutes, even at their arrises.
+            faces,uv,_,_=m.parts[ORT][-1]
+            span=4 if n==0 else 1
+            cheek=faces.reshape(len(p)-1,p.shape[1]-1,2,3,3)[:,:span]
+            uv.reshape(len(p)-1,p.shape[1]-1,2,3,2)[:,:span]=_cleft_grain(cheek,sign)
         # Leave the rain cuts legible across the long, rounded seam.
         _break_gloss(m.parts[ORT][-1],.21)
         for i in (0,-1):
@@ -221,6 +235,12 @@ def fold(sign,band,pits=False):
         area=np.abs(a[:,0]*b[:,1]-a[:,1]*b[:,0])
         scale=np.linalg.norm(normal,axis=1)
         stretch=(area<.62*scale)|(area>scale)
+        if band==0:
+            # A sheared UV triangle can keep its area while crushing
+            # pores along one axis. Limit both principal stretches here.
+            jac=np.linalg.pinv(tri[:,1:]-tri[:,:1])@(uv[:,1:]-uv[:,:1])*3.2
+            major,minor=np.linalg.svd(jac,compute_uv=False).T
+            stretch|=(minor<.57)|(major>1.001)
         face=np.abs(normal).argmax(1)
         for axis,coords in enumerate(((1,2),(0,2),(0,1))):
             mask=stretch&(face==axis)
@@ -255,38 +275,45 @@ def slab(sign=1, high=9.4):
         shadow = np.clip((a-.7)*.23+(b-2.6)*.49,.085,.52)
         tones.append(shadow*np.clip(.88+cut+g.uniform(-.15,.25,n),.28,1.14))
     p = np.array(rings)
-    if sign<0:
-        # The inner flute widens below the arch. Ease its jutting point
-        # back into the bed, splitting the long return with a worn ridge.
-        # Keep the survey grid intact for the hull and hanging growth.
-        bed=p.copy()
-        h=bed[:,3,2]
-        depth=np.maximum(0.,bed[:,3,0]-bed[:,[2,4],0].mean(axis=1))
-        bed[:,3,0]-=.73*depth
-        f=.49+.12*np.sin(4.1*h)
-        ridge=bed[:,3]+f[:,None]*(bed[:,4]-bed[:,3])
-        ridge[:,0]-=.028+.024*np.sin(6.7*h)
-        ridge[:,2]+=.046*np.sin(5.1*h)
-        tint=np.array(tones)
-        _skin(m,np.insert(bed,4,ridge,axis=1),
-              np.insert(tint,4,.45*(tint[:,3]+tint[:,4]),axis=1),True)
-    else:
-        _skin(m,p,np.array(tones),True)
-    _break_gloss(m.parts[ORT][0],.29 if sign<0 else .44)
+    # Work the passage wall between its surveyed shoulders. Uneven spacing
+    # of the outside chips used to fold the rock back over itself here.
+    # Retain the untouched survey for the hull and the hanging growth.
+    start=20 if sign>0 else -6
+    bed=np.roll(p,-start,axis=1)
+    tint=np.roll(np.array(tones),-start,axis=1)
+    steps=17
+    f=np.linspace(0,1,steps+1)[None,:,None]
+    cheek=bed[:,:1]*(1-f)+bed[:,12:13]*f
+    y,h=cheek[:,:,1],cheek[:,:,2]
+    taper=np.sin(math.pi*f[0,:,0])**.65
+    y+=taper*(.044*np.sin(7*y+2*h)+.026*np.sin(14*y-4*h))
+    flute=np.sin(9*y+1.45*h+.53*np.sin(4*h+sign)+1.6*sign)
+    seam=np.cos(16*y-3*h+sign)
+    cheek[:,:,0]+=sign*taper*(-.117+.083*flute+.047*seam+.029*np.cos(13*h+3*y))
+    h+=taper*.036*np.sin(11*y+3*h)
+    colour=np.array([np.interp(12*f[0,:,0],np.arange(13),row[:13]) for row in tint])
+    # Chips follow individual seams instead of continuing through the
+    # full height of the exposed wall. Keep both shoulder seats fixed.
+    chip=bays.rng(f"passage chips {sign}").uniform(-.074,.084,y.shape)
+    cheek[:,:,0]+=sign*taper*chip
+    colour*=1-taper*(.09+.32*flute+.105*seam+2.1*chip)
+    _skin(m,np.concatenate((cheek,bed[:,13:]),axis=1),
+          np.concatenate((colour,tint[:,13:]),axis=1),True)
+    # Keep the weathering on the outer walls as surveyed.
+    amount=np.full((len(p)-1,n+steps-12,2),.29 if sign<0 else .44)
+    amount[:,:steps]=.16
+    _break_gloss(m.parts[ORT][0],amount.reshape(-1,1,1))
     m.hull(p[::10,::5].reshape(-1,3))
     for i,j in [(38,12),(33,7),(23,16),(19,11),(12,5),(8,21)]:
         _veil(m,p[i,j:j+3][abs(p[i,j:j+3,0])>1.58],g,5,g.uniform(.6,2.25))
     rock_grain(m)
-    if sign<0:
-        # Keep one continuous stone projection over the passage wall.
-        faces,uv,_,_=m.parts[ORT][0]
-        inner=faces.reshape(len(p)-1,n+1,2,3,3)[:,:5]
-        grain=uv.reshape(len(p)-1,n+1,2,3,2)[:,:5]
-        a,b,c=np.moveaxis(inner,-2,0)
-        normal=np.cross(b-a,c-a)
-        # Keep the steep undercuts on their own projection.
-        wall=np.abs(normal[...,0])>.61*np.linalg.norm(normal,axis=-1)
-        grain[wall]=inner[wall][...,1:]/3.2
+    faces,uv,_,_=m.parts[ORT][0]
+    inner=faces.reshape(len(p)-1,n+steps-12,2,3,3)[:,:steps]
+    grain=uv.reshape(len(p)-1,n+steps-12,2,3,2)[:,:steps]
+    a,b,c=np.moveaxis(inner,-2,0)
+    normal=np.cross(b-a,c-a)
+    wall=np.abs(normal[...,0])>.58*np.linalg.norm(normal,axis=-1)
+    grain[wall]=_cleft_grain(inner[wall],sign)
     return m
 
 
@@ -509,7 +536,29 @@ def ribs(sign, start, end):
 def recess():
     """Rock at the end of the cleft absorbs the last of the sky."""
     m = Mesh()
-    m.box(ORT,(0,-.51,-.6),(3.8,.5,6.91),col=.008)
+    m.box(ORT,(0,-.51,-.6),(3.8,.5,6.91),col=.008,skip="n")
+    # The toe of the ridge rises through the recess beside the threshold.
+    # Two broken haunches wrap past it and shelter the mouth of the joint.
+    # Leave the unlit plug, its centre line and activation surface in place.
+    g=bays.rng("rift at the ford")
+    x,z=np.meshgrid(np.linspace(-1.9,1.9,36),np.linspace(-.6,6.31,37))
+    fade=np.clip(9*np.minimum(1.9-abs(x),np.minimum(z+.6,6.31-z)),0.,1.)
+    x+=fade*g.uniform(-.024,.024,x.shape)
+    z+=fade*g.uniform(-.048,.048,z.shape)
+    joint=x+.098*np.sin(2*z)+.059*np.sin(5*z)
+    fold=x+.21*z+.061*np.sin(4*z+x)+.038*np.sin(8*z)
+    lip=z-.32*x+.035*np.cos(12*x)
+    bed=.5+.27*np.sin(17*fold)+.13*np.cos(33*fold+2*z)
+    bed+=.1*np.sin(17*lip)
+    split=np.clip((abs(joint)-.096)/.38,0.,1.)
+    y=-.26+fade*split*(.265+.37*bed)
+    # Above the plug the rift narrows into an unbroken lintel.
+    y+=fade*(1-split)*np.clip(z-2.84,0.,1.)*(.25+.28*bed)
+    p=np.stack((x,y,z),2)
+    tone=.008+fade*(.074+.48*bed**2)*split
+    m.grid(ORT,p,p[:,:,(0,2)]/3.2,tone,back=True)
+    _break_gloss(m.parts[ORT][-1],.53)
+    rock_grain(m)
     m.solid((0,-.51,2.855),(3.8,.5,6.91))
     return m
 
@@ -535,24 +584,31 @@ def shingle(soil, sign, centre=10., seed=9):
                 rings.append(np.stack((a+x*q,b+aspect*y*q,h+r*z+slope*x*q),axis=1))
             tone = np.array([.25,.38,.52,.67])[:,None,None]*g.uniform(.6,1.22)
             _skin(m,np.array(rings),tone*g.uniform(.8,1.1,(4,8,1))*(1.,.93,.79))
+    rock_grain(m)
     if sign<0:
         _washout(m,soil)
-    return rock_grain(m)
+    return m
 
 
 def _washout(m,soil):
     """Fine slate bedding exposed beneath the west bank. Keep its high
     points beneath the old roots and let the rim run back into the hill."""
     g=bays.rng("washed earth above the western step")
-    x,y=np.meshgrid(np.linspace(-5.81,-4.06,17),np.linspace(4.25,5.85,16))
+    x,y=np.meshgrid(np.linspace(-7.66,-4.06,17),np.linspace(4.10,6.02,16))
     x+=g.uniform(-.037,.037,x.shape)
     y+=g.uniform(-.034,.034,y.shape)
     h=np.vectorize(soil)(x,y)
-    z=h+g.uniform(.013,.049,x.shape)
+    z=h+g.uniform(.026,.068,x.shape)
     z[[0,-1]]-=.18
     z[:,[0,-1]]-=.18
     stone=np.stack((x,y,z),2)
-    m.grid(ORT,stone,np.stack((x-y*.42,y*.64-.65*z),2)/3.2,
+    # One bedding plane crosses the steep hillside. Keep the grain
+    # continuous across the joints in the land below it.
+    from stock import FLOOD
+    from stock import unit
+    across=unit(np.array([1.,0.,-.31]))
+    down=unit(np.cross(np.array([.31,.76,1.]),across))
+    m.grid(FLOOD,stone,np.stack((stone@across,stone@down),2)/3.2,
            g.uniform(.27,.52,h.shape)[...,None]*[.86,.89,.66])
     for k in range(28):
         a,b,c=stone[g.integers(2,14),g.integers(2,15)]
@@ -657,13 +713,22 @@ def overhang(p,seed,high):
             reach=g.uniform(.12,.36)*np.sin(np.linspace(.16,2.97,9))[:,None]**.35
             edge=line+out*(reach+g.uniform(-.09,.06,s.shape))+up*g.uniform(-.051,.047,s.shape)
             thick=up*g.uniform(.126,.239,s.shape)
+            if seed==17:
+                # The water undercuts the tips faster than the shoulder.
+                end=np.abs(np.linspace(-1.,1.,len(s)))[:,None]**3
+                edge[1:-1]=.25*edge[:-2]+.5*edge[1:-1]+.25*edge[2:]
+                edge-=.104*end*out+.041*end*up
+                thick*=1.-.57*end
             # Return the underside into the bearing course. Deep diagonal
             # fins leave knife edges where two rows cross on a steep face.
-            plate=np.array([line-out*.28-thick*1.38,edge-out*.075-thick,
+            heel=edge-out*.075-thick
+            if seed==17:
+                heel-=out*(.029+.046*end)
+            plate=np.array([line-out*.28-thick*1.38,heel,
                             edge,edge-out*.061+thick*.21,line-out*.35+up*.095])
             uv=np.stack([plate[...,0]-.57*plate[...,1],plate[...,2]-.63*plate[...,1]],2)
             tint=g.uniform(.71,1.05,plate.shape[:2])*np.array([.16,.32,.68,.71,.33])[:,None]
-            m.grid(FLOOD if j%4==1 else ORT,plate,uv/3.2,tint,smooth=False)
+            m.grid(FLOOD if j%4==1 else ORT,plate,uv/3.2,tint,smooth=seed==17)
             for k in (0,-1):
                 m.poly(ORT,plate[::1 if k==0 else -1,k],col=.34)
             anchor=edge[g.integers(2,7)]
@@ -677,8 +742,13 @@ def overhang(p,seed,high):
                     # and the length variation of the longest strand.
                     drop=min(drop,max(.11,(anchor[2]+.55)*.75))
                 _spill(m,g,anchor,out,size,drop,low=seed==17)
+    return _shelf_grain(m,seed in (1,8,15,17))
+
+
+def _shelf_grain(m,unfold):
+    from stock import FLOOD
     rock_grain(m)
-    if seed in (1,8,15,17):
+    if unfold:
         # Unfold the sloping waterline facets about their first edge so
         # that the grain stays the same size across the folded ridge.
         for mat in (ORT,FLOOD):
@@ -1088,6 +1158,7 @@ def water_lip(p,seed,high):
     from stock import FLOOD
     m=Mesh()
     g=bays.rng(f"wave-cut {seed}")
+    spray=bays.rng(f"spray {seed}")
     cover=bays.m_cover(m)
     up=np.array([0.,0.,1.])
     runners=[]
@@ -1103,10 +1174,20 @@ def water_lip(p,seed,high):
             reach=run+g.uniform(-.021,.033,t.shape)
             height=g.uniform(.048,.081,t.shape)
             lip=line+out*reach+up*g.uniform(-.012,.012,t.shape)
-            r=np.array([line-out*.23-.12*up,lip-height*up-.028*out,lip,
+            heel=lip-height*up-.028*out
+            if seed==17:
+                # Round the exposed ends down into the seam. Stagger
+                # the bevels so the nose tapers into a thin broken flake.
+                end=np.abs(np.linspace(-1.,1.,len(t)))[:,None]**3
+                lip[1:-1]=.2*lip[:-2]+.6*lip[1:-1]+.2*lip[2:]
+                lip-=end*(.055*out+.023*up)
+                heel=lip-height*(1.-.56*end)*up-spray.uniform(.031,.074,t.shape)*out
+            r=np.array([line-out*.23-.12*up,heel,lip,
                         lip-out*.039+.019*up,line-.17*out+.023*up,line-.29*out-.11*up])
+            if seed==17:
+                r[3]=lip-spray.uniform(.019,.052,t.shape)*out+spray.uniform(.007,.022,t.shape)*up
             tint=g.uniform(.67,1.04,r.shape[:2])*np.array([.12,.21,.48,.56,.41,.18])[:,None]
-            m.grid(ORT if n==0 else FLOOD,r,r[...,:2]/3.2,tint,smooth=False)
+            m.grid(ORT if n==0 else FLOOD,r,r[...,:2]/3.2,tint,smooth=seed==17)
             for k in (0,-1):
                 m.poly(ORT,r[::1 if k==0 else -1,k],col=.32)
             # A broken crust on the shoulder. Include the fines that
@@ -1129,6 +1210,15 @@ def water_lip(p,seed,high):
                     d=out*.037-up*g.uniform(.037,.18)
                     # Turn the free ends off the lip into the runnel.
                     skew=.23*(q-1.5)*w
+                    if seed==17:
+                        # Broad rooted cushions wrap the rim. Split some
+                        # into shorter leafy falls rather than pinched locks.
+                        base=a-.021*out+.009*up
+                        w+=up*spray.uniform(-.013,.013)
+                        d+=out*.024+tangent*spray.uniform(-.051,.051)
+                        cell=spray.choice(("moss","beard","moss","moss","beard"))
+                        cliff.card(cover,base-w,base+w,d,cell,bow=.022,N=out,col=spray.uniform(.43,.71))
+                        continue
                     roots.lock(cover,a-w-.14*d,a+w+.14*d,d+skew,"beard",bow=.016,col=.68,N=out)
             if i==11:
                 # A continuous runner folds over the successive shelves.
@@ -1153,7 +1243,7 @@ def water_lip(p,seed,high):
         fork=path[k]+np.outer(t,v*.68)+np.outer(.041*np.sin(t*4),roots.direction((k/8-6)*math.tau/36))
         fork-=np.outer(.149*t**1.48,up)
         roots._root(cover,fork,.011*(1.-.97*t),3,k,.53)
-    return rock_grain(m)
+    return _shelf_grain(m,seed==17)
 
 
 def _shade_crown(m,g,at,size,facing,n):

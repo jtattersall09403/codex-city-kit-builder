@@ -167,50 +167,77 @@ def ledge_lily():
     return m
 
 
-def oil_jar(scale=1.):
-    """Chased silver with repoussé leaves. Relief follows the changing belly radius."""
-    import bloom_ay as bloom
-    m=Mesh()
-    profile=np.array([(.192,.0,.35),(.236,.052,.77),(.247,.08,.61),(.213,.103,.43),
-                      (.259,.153,.51),(.323,.236,.67),(.353,.301,.94),(.366,.378,.85),
-                      (.36,.471,.88),(.334,.536,.78),(.29,.603,.9),(.227,.666,.81),
-                      (.204,.684,.57),(.202,.71,.31),(.246,.72,.78),(.25,.74,.97),
-                      (.236,.754,.58),(.254,.777,.83),(.252,.8,.96),(.212,.8,.67),
-                      (.184,.693,.38),(.252,.61,.25),(.299,.51,.28),(.295,.29,.23),(.10,.09,.18),(.001,.08,.1)])
-    r,z,c=profile.T
-    # Repoussé is part of the wall. Hammer the petals into one continuous
-    # sheet, keeping the neck, turned lip and inside on the same meridian.
-    a=np.linspace(0,math.tau,61)
-    g=bays.rng(f"oil {scale}")
-    wear=g.uniform(-1,1,(len(r),len(a)))
-    wear[:,-1]=wear[:,0]
-    height=z[:,None]
-    belly=np.maximum(0.,np.sin((height-.105)*math.pi/.57))
-    belly[13:]=0.
-    # The wide scent jar is squat, the narrow one drawn out above the belly.
-    shape=np.clip((scale-.92)/.31,-1,1)
-    r=r*(1.+shape*belly[:,0]*.054)
-    phase=10*a+(1.07+.89*shape)*np.sin(height*6.7)
-    lobe=(.5+.5*np.cos(phase))**1.42
-    R=r[:,None]+.0017*wear+belly*(.027*lobe-.006)
-    Z=height+.0018*wear*belly
-    p=np.stack([R*np.cos(a),R*np.sin(a),Z],2)
-    patina=.72+.12*np.sin(4*a+Z*7+scale)+.15*wear
-    patina*=1.-.53*belly*(1.-lobe)
-    rust=np.clip(.19+.35*np.sin(9*a+Z*18)+.23*wear+.51*np.exp(-8*Z),0,1)
-    tone=c[:,None,None]*patina[...,None]*[.54,.79,.94]*(1-rust[...,None]*[.34,.64,.83])
+def oil_jar(scale=1., pattern="lily"):
+    """Repoussé oil vessels with a common bearing, rolled silver lip and foot."""
     from stock import CHASED
-    m.grid(CHASED,p*scale,np.stack(np.meshgrid(5*a/math.tau,np.clip(z/.8,.003,.997)),2),tone*[2.35,1.64,1.26]*(1.33-.38*shape))
-    # A finely twisted bronze wire is crimped around the lip and foot.
-    for rad,h,d in ((.247,.733,.009),(.242,.079,.009)):
-        loop=np.stack([rad*np.cos(a),rad*np.sin(a),h+.007*np.sin(20*a)],1)
-        bloom.bead(m,loop*scale,d*scale,BRONZE.mat,tone=.83,n=3,normal=(0,0,1))
-    # Inlaid lappets follow the ridges point for point, even on the smallest pot.
-    for j in range(0,10,2 if scale<.8 else 1):
-        path=p[2:15,j*6].copy()
-        path[:,:2]*=1.004
-        u=(math.cos(a[j*6]),math.sin(a[j*6]),0.)
-        bloom.bead(m,path*scale,.006*scale,BRONZE.mat,u,.86,n=4)
+    from scipy.interpolate import PchipInterpolator
+
+    # Radius at seven heights. Keep the full shoulder of the broad petalled
+    # bowl, drop the weight of the bronze flask and wind the tall ribs to the lip.
+    lobes, twist, radii = {
+        "spiral": (10, .51, (.213,.298,.357,.367,.341,.273,.204)),
+        "lily": (8, 0., (.213,.284,.336,.351,.343,.294,.204)),
+        "flute": (7, -.12, (.213,.292,.337,.318,.277,.199,.174)),
+    }[pattern]
+    m=Mesh()
+    a=np.linspace(0,math.tau,8*lobes+1 if lobes<10 else 61)
+    t=np.linspace(0.,1.,17)[:,None]
+    z=.104+.582*t
+    r=PchipInterpolator([0,.16,.34,.5,.67,.84,1],radii)(t)
+    angle=a+twist*(3*t*t-2*t*t*t)
+    wave=.5-.5*np.cos(lobes*a)
+    fold=wave**(.52 if pattern=="flute" else 1.24)
+    bulge=np.sin(math.pi*t)**1.25
+    wear=bays.rng(f"oil {scale} {pattern}").uniform(-1,1,angle.shape)
+    wear[:,-1]=wear[:,0]
+    radius=r+bulge*(.052*fold-.015+.0024*wear)
+    p=np.stack([radius*np.cos(angle),radius*np.sin(angle),z+.002*wear*bulge],2)
+    # Darken the channels and let the tarnish collect in broken patches near the foot.
+    oxide=np.clip(.31+.24*np.sin(3*angle+7*z)+.23*wear+.39*np.exp(-6*t),0,1)
+    tint=(1-oxide[...,None]*[.63,.38,.30])*(1-.54*bulge*(1-fold))[...,None]
+    if pattern=="lily":
+        uv=np.stack(np.broadcast_arrays(lobes*a/(2*math.tau),.14+.68*t),2)
+        m.grid(CHASED,p*scale,uv,tint)
+    else:
+        # Short courses of hammered plate, each turned on a rubbed seam.
+        metal=SILVER if pattern=="spiral" else BRONZE
+        for i in range(0,16,4):
+            v=metal.v("plate",np.linspace(.99,.01,5))
+            uv=np.stack(np.meshgrid(3*a/math.tau+.17*i,v),2)
+            m.grid(metal.mat,p[i:i+5]*scale,uv,tint[i:i+5])
+
+    # Carry the file across the roll, even where two stations share a height.
+    # Use the actual length of the section rather than projecting by height.
+    def turned(section, start, metal, row, repeats):
+        rr,zz,shade=np.array(section).T
+        length=np.r_[0.,np.cumsum(np.hypot(np.diff(rr),np.diff(zz)))]
+        v=metal.v(row,.98-.96*length/length[-1])
+        q=np.stack(np.broadcast_arrays(rr[:,None]*np.cos(start),rr[:,None]*np.sin(start),zz[:,None]),2)
+        uv=np.stack(np.meshgrid(repeats*a/math.tau,v),2)
+        m.grid(metal.mat,q*scale,uv,np.broadcast_to(shade[:,None],q.shape[:2]))
+
+    turned([(0.,0.,.29),(.196,0.,.35),(.245,.059,.83),(.244,.077,1.),(.213,.104,.47)],
+           a,BRONZE,"strap",3)
+    neck=radii[-1]
+    lip=neck+.05
+    turned([(neck,.686,.43),(neck,.709,.55),(lip-.009,.72,.86),(lip,.737,1.),
+            (lip-.013,.754,.64),(lip,.779,.91),(lip-.003,.8,1.),(neck+.009,.8,.82)],
+           a+twist,SILVER,"plate",2)
+    turned([(neck+.009,.8,.82),(neck-.022,.696,.45),(radii[4]-.071,.52,.26),
+            (.266,.31,.24),(.155,.109,.13),(0.,.098,.1)],a+twist,SILVER,"plate",2)
+
+    # Raised bronze midribs end inside the silver. On the flask pick out
+    # the grooves in silver instead, leaving the broad lobes uninterrupted.
+    step=(len(a)-1)//lobes
+    metal=SILVER if pattern=="flute" else BRONZE
+    for j in range(0,len(a)-1,step):
+        k=j+(0 if pattern=="flute" else step//2)
+        path=p[1:-1,k]
+        radial=unit(path*[1.,1.,0.])
+        taper=np.sin(math.pi*t[1:-1,0])**.7
+        sweep(m,metal.mat,(path+(.008*taper-.007)[:,None]*radial)*scale,
+              np.array([[-.013,-.005],[.013,-.005],[0.,.012]])*scale,
+              up=radial,scale=taper,smooth=True,row=metal.v("bar",[.03,.97]))
     m.solid((0,0,.4*scale),(.64*scale,.64*scale,.8*scale))
     return m
 
@@ -327,32 +354,36 @@ def hook(eye=True, seed=1, projection=.34, *, recess=0.):
         craft.bent(m,curve,.033,.032,BRONZE,"worn",up=(1,0,0),arris=.011,taper=.48)
         a=np.linspace(0.,math.tau,37)
         r=.093+.018*np.cos(6*a)
-        b=np.stack([r*np.cos(a),a*0+.016,r*np.sin(a)],1)
+        b=np.stack([r*np.cos(a),a*0+.029,r*np.sin(a)],1)
         bloom.bead(m,b,.012,BRONZE.mat,tone=.89,n=6)
         for ang in a[:-1:6]:
             d=np.array([math.cos(ang),0.,math.sin(ang)])
-            bloom.folio(m,(0.,.017,0.),.112*d+[0.,.013,0.],(0,1,0),.034,.018,.004,BRONZE.mat,.92,6)
+            bloom.folio(m,(0.,.029,0.),.112*d+[0.,.029,0.],(0,1,0),.034,.018,.004,BRONZE.mat,.92,6)
         # Secondary peg follows a low arc back to the wall. Keep the tassels
         # in front of the stone from the turn over the pin to the frayed ends.
         t=np.linspace(0.,1.,17)
-        rail=np.stack([+.32*t,.025+.073*t,.033*np.sin(2*math.pi*t)],1)
+        rail=np.stack([+.32*t,.034+.064*t,.033*np.sin(2*math.pi*t)],1)
         craft.bent(m,rail,.027,.024,BRONZE,"bar",arris=.008)
-        craft.bent(m,[(+.32,-.024,0),(+.32,.098,0),(+.32,.121,.019),(+.32,.13,.054)],
-                   .031,.032,BRONZE,"bar",arris=.008)
+        # A single rounded pin curls from the seat of the cords into the scroll.
+        bend=np.linspace(0.,math.pi/2,7)
+        neck=np.stack([bend*0+.32,.094+.036*np.sin(bend),.036*(1.-np.cos(bend))],1)
+        t=np.linspace(0,1,24)
+        turn=5.4*t
+        scroll=np.stack([.32+.037*(1.-np.cos(turn)),.13-.029*t*t,.054+.042*np.sin(turn)],1)
+        pin=np.vstack([(.32,-.024,0.),neck,scroll])
+        bloom.bead(m,pin,.018,BRONZE.mat,(1,-1,1),.86,np.r_[1.,1.+.28*np.cos(bend)**4,1.-.79*t],n=9)
         g=bays.rng(f"bathing cords {seed}")
         for j in range(13):
             length=g.uniform(.44,.95)
             phase=g.uniform(0,math.tau)
-            u=np.linspace(0.,1.,13)
+            u=np.linspace(0.,1.,23)
             x=+.307+.024*math.sin(phase)+.02*np.sin(10*u+phase)+.023*u*np.sin(17*u+j)
             y=.101+.019*np.cos(phase+8*u)+.01*np.sin(19*u+j)
             p=np.stack([x,y,.018-length*u],1)
-            p[0]=(+.32+.012*math.sin(j),.076+.021*math.cos(j),.009)
+            grip=np.array([.32+.012*math.sin(j),.076+.021*math.cos(j),.009])
+            p+=(grip-p[0])*np.exp(-9*u[:,None])
             bloom.bead(m,p,g.uniform(.005,.012),BARK,(0,1,0),g.uniform(.56,.93),1.-.94*u**4,n=5)
-        # Scrolled finial over the loops and a silver binding on the shank.
-        t=np.linspace(0,1,16)
-        q=np.stack([.32+.037*np.sin(t*5.4),.13-.029*t,.054+.042*(1.-np.cos(5.4*t))],1)
-        bloom.bead(m,q,.018,BRONZE.mat,tone=.76,taper=1.-.79*t,n=7)
+        # Silver binding on the shank.
         for k in (3,7,11,14):
             a=np.linspace(0.,math.tau,12)
             p=rail[k]+.018*np.stack([0*a,np.sin(a),np.cos(a)],1)
@@ -730,18 +761,55 @@ def flood_grain(m):
                 del m.parts[mat]
 
 
+def _braided_wall():
+    """Sink the crossed strands into a shallow bed under the ring and robe pegs."""
+    m=bays.wall(carved=True)
+    for rows in m.parts.values():
+        for p,_,_,normal in rows:
+            # Retain the full bearing depth of the plinth and cornice.
+            if p[...,2].min()>1.3 and p[...,2].max()<1.6:
+                p[...,1]*=.4
+                normal[...,1]/=.4
+                normal[:]=unit(normal)
+    return m
+
+
+def _wall_fan(m, rise):
+    """Paired stems springing from the drum edges on each side of a drowned bay."""
+    # The pointed leaves fold into the backing at either end and along each edge.
+    t=np.linspace(0.,1.,7)[:,None]
+    arch=np.sin(math.pi*t)
+    for hand in (-1,1):
+        for i in range(3):
+            width=(.082+.021*i)*(.026+.974*arch**.68)
+            # Broad root, then three distinct tips. The lower tier opens
+            # upwards, the returning leaves in the second tier bend down.
+            x=hand*(1.30-(1.30-.41*i)*t**(1.48+.41*i)+width*[-1.,-.22,1.])
+            z=.065+(1.37-.043*i)*t
+            if rise<-bays.UP:
+                z=bays.UP-z
+            y=-.006+arch*(.085-.011*i)*[0.,1.,0.]
+            p=np.stack(np.broadcast_arrays(x,y,z),2)
+            uv=np.stack([p[...,0]/4,(p[...,2]-rise)/4],2)
+            tone=(.87+.13*arch)*[.51,1.24,.74]
+            m.grid(FLOOD,p,uv,tone,back=(hand>0)!=(rise<-bays.UP))
+
+
 def mineral_line(place, level):
     """Carry the same flood height over adjoining shafts, wall panels and returns.
     Leave the shared dry modules intact for the other halls.
     """
     from copy import deepcopy
     for j,(key,x,y,z,a) in enumerate(place.refs):
-        if z>level+(3.5 if key.startswith(("AyPierUp","AyStripTop")) else 2.) or y<7 or not key.startswith(("AyPier","AyWall","AyStrip","AyLilyWall")):
+        if z>level+(3.5 if key.startswith(("AyPierUp","AyStripTop")) else 2.) or y<7 or not key.startswith(("AyPier","AyWall","AyStrip","AyLilyWall","AyBathPier")):
             continue
         rise=level-z
         name=f"AyTarnish{round(100*rise)+100}_{key[2:]}"
         if name not in place.PIECES:
-            m=deepcopy(place.PIECES[key])
+            braided=key=="AyWallPlain0" and rise<0
+            m=_braided_wall() if braided else deepcopy(place.PIECES[key])
+            if key=="AyStripMid" and rise<0:
+                _wall_fan(m,rise)
 
             def skin(p,n):
                 u,v,h=p.T
@@ -752,20 +820,30 @@ def mineral_line(place, level):
                 wet=np.clip(1.-.61*t,0.,1.)*(.79+.21*thread)
                 salt=np.exp(-14*(t-.37)**2)
                 lichen=(.18+.78*thread)*(.29+.71*bloom)*np.clip(1.42-.19*t,.21,1)
+                if key.startswith(("AyPier","AyBathPier")):
+                    streak=.5+.5*np.sin(47*u-37*v+1.22*np.sin(h*4))
+                    lichen+=.31*streak*bloom
                 return ((1.-wet[:,None]*[.47,.39,.56])*(1.-lichen[:,None]*[.79,.56,.84])
                         +salt[:,None]*[.28,.23,.16])
             if key.startswith("AyPierUp"):
-                # Deep flutes against the smooth band of the upper drum.
                 import bloom_ay as bloom
-                from stock import FLOOD
                 low,high,n=(0.,math.pi,7) if key.endswith("Half") else (
                     (0.,math.pi/2,4) if key.endswith("In") else (-math.pi/2,math.pi,9))
+                # Split the shaft at mid-height for damp shading. A braided
+                # shoulder frames the return under the next drum.
+                del m.parts[TRIM]
+                profile=[(.42,0.,"plain"),(.34,.052,"mould"),(.30,.10,"mould"),
+                         (.30,.69,"flutes"),(.30,1.28,"flutes"),(.34,1.32,"mould"),(.39,1.34,"mould"),
+                         (.395,1.465,"knots"),(.42,1.50,"mould")]
+                bays.spun(m,(0,0,0),profile,n,low,high)
                 for angle in np.linspace(low,high,n+1)[1:-1]:
                     d=np.array([math.cos(angle),math.sin(angle),0.])
                     t=np.linspace(0.,1.,6)
                     p=(.292+.019*np.sin(math.pi*t))[:,None]*d+(.078+1.253*t)[:,None]*[0,0,1]
                     bloom.bead(m,p,.029,FLOOD,d,.86,.64+.36*np.sin(math.pi*t),n=5)
             flood_grain(m)
+            if braided:
+                m.parts[FLOOD].extend(m.parts.pop(WHITE))
             m.shade(skin)
             if rise>0.:
                 _salt(m,rise+.182)

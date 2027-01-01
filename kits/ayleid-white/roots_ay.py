@@ -158,10 +158,11 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
             joint = 1 if not m.seat_aisle or abs(stone[4,1,1])>abs(stone[4,7,1]) else 7
             spanwise = slice(0,2) if joint==1 else slice(7,9)
             tint = g.uniform(.97,1.54)
-            trace(WASH,stone[2:6,spanwise],cells[g.choice(['moss','moss-2'])],
-                  .004*(up-d),tint)
+            if g.random()<.64:
+                trace(WASH,stone[2:6,spanwise],cells[g.choice(['moss','moss-2'])],
+                      .004*(up-d),tint)
             trace(WASH,stone[:2,3:6],cells[g.choice(['run-red','run-blue'])],-.005*d,tint*1.68)
-            if g.random()<.78:
+            if g.random()<.43:
                 start = stone[4,joint]+.012*up
                 end = stone[3,joint]-.024*d-up*g.uniform(.048,.22)
                 w = side*g.uniform(.022,.069)
@@ -171,7 +172,7 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
                            long=(.09,.34),wide=(.055,.16),col=tint*1.32)
                 crest = stone[5,joint]+.012*up
                 cliff.card(bed,crest-w,crest+w,start-crest,'moss',col=tint*1.49,N=up)
-            if g.random()<.52:
+            if g.random()<.31:
                 trace(WASH,stone[3:6,3:6],cells['slick'],.004*(up-d),tint)
                 cover.moss(m,[nose-.011*d],LOCKS,seed=int(g.integers(100000)),
                            long=(.067,.21),wide=(.057,.12),col=1.21*tint)

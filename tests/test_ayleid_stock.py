@@ -883,10 +883,16 @@ def test_bath_tarnish_is_local_and_follows_the_water(kit):
     assert tint[p[..., 2] == 0].mean() < tint[p[..., 2] == 4].mean()
 
 
+@pytest.mark.parametrize("pattern", ["lily", "spiral", "flute"])
 @pytest.mark.parametrize("scale", [.69, .92, 1.23])
-def test_bath_oil_vessels_fit_their_measured_shelf(kit, scale):
+def test_bath_oil_vessels_fit_their_measured_shelf(kit, scale, pattern):
     import bathhall_ay as bath
-    jar = bath.oil_jar(scale)
+    jar = bath.oil_jar(scale, pattern)
+    assert len(jar.parts) <= 2
+    # The top of the rolled lip must not sample a single streak of metal.
+    p, uv, *_ = jar.merged()[kit[0].METAL]
+    top = np.isclose(p[..., 2], .8*scale).all(axis=1)
+    assert top.any() and np.all(np.ptp(uv[top, :, 1], axis=1) > .01)
     lo, hi = jar.bounds()
     assert abs(lo[2]) < .001 and abs(hi[2] - .8*scale) < .001
     assert max(hi[:2] - lo[:2]) <= .86*scale
@@ -1278,6 +1284,16 @@ def test_gemin_ford_silt_stays_clear_of_the_crossing(kit,sign):
                 assert np.min(abs(p[...,1]-10.56))>.7
 
 
+def test_gemin_inner_returns_keep_pores_round(kit):
+    import gemin_ay as g
+    # Area alone misses skew on the fractured returns beside the ford.
+    for m in (g.fold(-1,0),g.fold(1,0),g.slab(-1,8.8),g.slab(),g.recess()):
+        p,uv,_,_=m.merged()[g.ORT]
+        jac=np.linalg.pinv(p[:,1:]-p[:,:1])@(uv[:,1:]-uv[:,:1])*3.2
+        scale=np.linalg.svd(jac,compute_uv=False)
+        assert scale.min()>=.57 and scale.max()<=1.001
+
+
 def test_gemin_stone_grain_keeps_scale_on_the_steepest_faces(kit):
     import gemin_ay as g
     from stock import FLOOD
@@ -1408,15 +1424,24 @@ def test_carved_orbits_recede_into_the_niche(kit,pose):
         [[-.69833,-.12529,-.00168],[.69833,.17615,2.29833]],atol=.0001)
     surfaces=part.merged()
     assert all(np.isfinite(field).all() for fields in surfaces.values() for field in fields)
-    dark=surfaces[stock.DARK][0].reshape(-1,3)
-    white=surfaces[stock.WHITE][0].reshape(-1,3)
+    # The dark stone stays on the back panel. Sample the visible
+    # limestone, including any horn root projecting through the bowl.
+    assert surfaces[stock.DARK][0][...,1].max() < -.1
+    a,b,c=surfaces[stock.WHITE][0].transpose(1,0,2)
+    def front(x,z):
+        def area(i,j):
+            return (j[:,0]-i[:,0])*(z-i[:,2])-(j[:,2]-i[:,2])*(x-i[:,0])
+        u,v,w=area(b,c),area(c,a),area(a,b)
+        hit=(u<=1e-10)&(v<=1e-10)&(w<=1e-10)&(u+v+w < -1e-9)
+        y=u*a[:,1]+v*b[:,1]+w*c[:,1]
+        return (y[hit]/(u+v+w)[hit]).max()
     for side in (-1,1):
-        def orbit(p):
-            x,y,z=p.T
-            return y[(side*x>0)&(side*x<.1)&(z>1.67)&(z<1.74)&(y>0)]
-        bowl=orbit(dark)
-        assert np.ptp(bowl)>.018
-        assert bowl.max()+.01 < orbit(white).max()
+        floor=max(front(side*x,z) for x in (.041,.051,.061)
+                  for z in (1.710,1.715,1.720))
+        assert floor+.030 < front(side*.05,1.740)  # brow
+        assert floor+.015 < front(side*.05,1.680)  # cheek
+        assert floor+.030 < front(0,1.715)         # bridge
+        assert floor+.006 < front(side*.085,1.715) # temple
 
 
 @pytest.mark.parametrize("pose",[0,1,2])
@@ -1708,7 +1733,8 @@ def test_far_fern_keeps_every_leaf(kit):
 
 
 @pytest.mark.parametrize("seed", range(3))
-def test_cascade_tips_follow_sunken_joints(kit, seed, monkeypatch):
+@pytest.mark.parametrize("rows", (4,5,8))
+def test_cascade_tips_follow_sunken_joints(kit, seed, monkeypatch, rows):
     import roots_ay
     _, works = kit
     seats = works.seats(state="broken", seed=seed)
@@ -1720,16 +1746,16 @@ def test_cascade_tips_follow_sunken_joints(kit, seed, monkeypatch):
 
     def measure(mesh, mat, p, *args, **kwargs):
         if mat == roots_ay.BARK:
-            tips.append(p[-2:,:-1].mean(axis=1) + [0.,0.,.84])
+            tips.append(p[-2:,:-1].mean(axis=1) + [0.,0.,(10-rows)*.42])
             if p.shape[1] == 6:  # five-sided bearing arms
                 ring = p[len(p)//2,:-1]
                 heels.append(np.linalg.norm(ring-ring.mean(axis=0),axis=1).mean())
         return grid(mesh, mat, p, *args, **kwargs)
 
     monkeypatch.setattr(works.Mesh, "grid", measure)
-    runner = works.cascade(seed, rows=8, r0=9.1, host=seats)
-    assert len(tips) == 11
-    assert len(heels) == 7 and min(heels) > .04
+    runner = works.cascade(seed, rows=rows, r0=7.5+(10-rows)*.8, host=seats)
+    assert len(tips) == rows+(rows-1)//2
+    assert len(heels) == rows-1 and min(heels) > .04
     assert not runner.boxes and not runner.hulls
     assert runner.count <= 1458
     for neck, tip in tips:

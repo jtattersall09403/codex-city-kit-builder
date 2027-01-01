@@ -112,7 +112,7 @@ For dark streaks over the high course call `oculus(runoff=True)` with the same r
 
 ### Vanua Nen fittings
 
-`bathhall_ay.oil_jar(scale)` is 0.8 m high before scaling. The new `AyChased` sheet maps two lilies to each pair of lobes. Repeat it five times around a ten-lobed vessel, keeping V at the fraction of the height above the foot. Paint it with `python kits/ayleid-white/sheets_ay.py AyChased`. Keep the bronze wire on the same meridians as the flower edges.
+`bathhall_ay.oil_jar(scale, pattern="lily")` is 0.8 m high before scaling. Choose `lily` for eight raised petals with chased silver and bronze midribs, `spiral` for ten winding ribs on silver or `flute` for a low-bellied bronze flask with silver fluting. All use AyMetal for the rolled silver lip and turned foot. Paint the lily panel with `python kits/ayleid-white/sheets_ay.py AyChased`.
 
 Use `hook(projection=EYE_PROJECTION)` for the ring on the north wall. Its local +Y faces into the room. The eye, backing flower, bent peg and hanging cords are fixed. Supply the loose ring separately at the measured eye position. `plunge_marker()` goes on the lintel above a dive, pointing down. Apply `mineral_line(place, level)` to the bath layout once after placing the walls. It shades copies so that reusing the original marble shafts elsewhere keeps them dry.
 

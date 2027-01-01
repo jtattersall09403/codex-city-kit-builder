@@ -23,8 +23,11 @@ def outside():
         seat = f"AySeats{s.title()}{i % 3}{'Aisle' if i in (2, 9) else ''}"
         P.put(seat, lambda s=s, i=i: roots_ay.patina(W.seats(state=s, seed=i % 3, aisle=i in (2, 9)),seed=i%3), 0, 0, Z, a)
         if s == "broken":
-            P.put(f"AySeatRunner{i%3}", lambda: W.cascade(i%3, rows=8, r0=9.1,
-                  host=P.PIECES[seat]), 0,0,Z+.84,a)
+            # Short roots enter from the bank above the last broken rows.
+            # Keep the lower tiers clear, where the singers' audience sat.
+            rows=4 if i==3 else 5
+            P.put(f"AySeatRunner{i%3}", lambda: W.cascade(i%3, rows=rows,
+                  r0=7.5+.8*(10-rows),host=P.PIECES[seat]),0,0,Z+.42*(10-rows),a)
         P.put(f"AyWalk{i%3}", lambda i=i: verge_ay.walk(i%3), 0, 0, Z+4.2, a)
         h = (0, 0, 2.6, 0, 0, 0, 0, 1.7, 0, 0, 3.4, 0)[i]
         P.put(f"AyColumn{h or 'Ring'}Rim{i%3}", lambda h=h, i=i: verge_ay.column(h, i%3), 17.4*math.cos(a), 17.4*math.sin(a), Z+4.34, a)

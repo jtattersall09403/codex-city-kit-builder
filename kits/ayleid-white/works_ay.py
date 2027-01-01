@@ -129,12 +129,19 @@ def _torn_flutes(m, foot, shoulder, broken, n, g, patina):
     jag(m, WHITE, lip, up, g, .21*depth, .86*patina)
 
 
-def column(h=H, r=.27, broken=0, seed=0, lean=0., head=True, patina=1., *, torn=False):
+def column(h=H, r=.27, broken=0, seed=0, lean=0., head=True, patina=1., *, torn=False, foot=None):
     """A free column, its foot at the origin. broken: how much of it still stands, metres (0: whole). lean: metres its top is out of true.
     torn extends a fluted course to a chipped edge when the break lands within it.
     """
     m, g = Mesh(), rng(f"col{h}{broken}{seed}")
     p = shaft(h, r, head)
+    if foot is not None:
+        foot(m)
+        # Two extra rings let mineral runs fade between collar and base.
+        lo,hi=p[3:5]
+        rings=[(lo[0]+t*(hi[0]-lo[0]),lo[1]+t*(hi[1]-lo[1]),hi[2])
+               for t in (.22,.82)]
+        p = p[3:4]+rings+p[4:]
     n = 12
     if not broken:
         spun(m, (0, 0, 0), p, n)
@@ -1856,7 +1863,7 @@ def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21, *, host=N
         # Turn down the seam before crossing the seat plane. Keep the last
         # stations on the seam so the tapered end can't cut a corner.
         n = min(len(path)-1,10)
-        t = np.minimum(1.,np.linspace(0.,1.45,n))
+        t = np.minimum(1.,np.linspace(0.,1.68 if rows==4 else 1.45,n))
         path[-n:,:2] += (joint[:2]-path[-n:,:2])*(t*t*(3.-2.*t))[:,None]
         # Let the last few rings fall progressively rather than folding
         # a shallow sweep back on itself when it reaches the joint.
