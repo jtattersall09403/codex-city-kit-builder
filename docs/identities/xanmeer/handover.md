@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall third read left west ledge at 93. New surface in ruins.py and temple.py. Rebuild records and redraw the three pool views.
+**In hand** — WaterHall room record clean with new lichen. Full build and three revised pool views next, then fresh review.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
