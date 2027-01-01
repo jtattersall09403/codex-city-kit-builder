@@ -127,10 +127,10 @@
    },
    "why": "for the sledge",
    "pose": [
-    0.658,
-    0.165,
+    0.96,
+    0.157,
     0.0,
-    3.1055
+    3.1416
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
   },
@@ -403,24 +403,6 @@
     "Skyrim.esm:0F2014",
     "Skyrim.esm:074A19"
    ]
-  },
-  {
-   "id": "stool-m",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.8
-   },
-   "why": "pulled up to the bench when a tool is mended",
-   "pose": [
-    5.784,
-    5.592,
-    0.0,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
   },
   {
    "id": "sack-w",

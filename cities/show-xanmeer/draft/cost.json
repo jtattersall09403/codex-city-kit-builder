@@ -671,19 +671,6 @@
 ],
 "radius": 52.7
 },
-"ARGXanBlocksFAD9": {
-"triangles": 108,
-"sheets": [
-"XanSlab",
-"XanWood"
-],
-"middle": [
-9.3,
-0.0,
-20.3
-],
-"radius": 63.2
-},
 "ARGXanBoard60ED": {
 "triangles": 488,
 "sheets": [
@@ -747,7 +734,7 @@
 "radius": 197.4
 },
 "ARGXanBreach3B5E": {
-"triangles": 7211,
+"triangles": 7227,
 "sheets": [
 "XanEarth",
 "XanFlag",
@@ -757,14 +744,14 @@
 ],
 "middle": [
 256.0,
-30.7,
-72.8
+34.4,
+71.1
 ],
-"radius": 314.8,
+"radius": 314.0,
 "big": true
 },
 "ARGXanBreach5B30": {
-"triangles": 7211,
+"triangles": 7227,
 "sheets": [
 "XanEarth",
 "XanFlag",
@@ -774,14 +761,14 @@
 ],
 "middle": [
 256.0,
-30.7,
-72.8
+34.4,
+71.1
 ],
-"radius": 314.8,
+"radius": 314.0,
 "big": true
 },
 "ARGXanBreach5B9A": {
-"triangles": 7211,
+"triangles": 7227,
 "sheets": [
 "XanEarth",
 "XanFlag",
@@ -791,14 +778,14 @@
 ],
 "middle": [
 256.0,
-30.7,
-72.8
+34.4,
+71.1
 ],
-"radius": 314.8,
+"radius": 314.0,
 "big": true
 },
 "ARGXanBreach5E3C": {
-"triangles": 6633,
+"triangles": 6631,
 "sheets": [
 "XanEarth",
 "XanFlag",
@@ -806,11 +793,11 @@
 "XanSlab"
 ],
 "middle": [
-140.0,
-34.3,
-76.0
+128.2,
+34.8,
+75.3
 ],
-"radius": 226.8,
+"radius": 219.1,
 "big": true
 },
 "ARGXanBreachB4FC": {
@@ -824,8 +811,8 @@
 ],
 "middle": [
 255.8,
-34.4,
-70.1
+34.8,
+69.4
 ],
 "radius": 314.0,
 "big": true
@@ -841,8 +828,8 @@
 ],
 "middle": [
 255.8,
-34.4,
-70.1
+34.8,
+69.4
 ],
 "radius": 314.0,
 "big": true
@@ -858,8 +845,8 @@
 ],
 "middle": [
 255.8,
-34.4,
-70.1
+34.8,
+69.4
 ],
 "radius": 314.0,
 "big": true
@@ -937,7 +924,7 @@
 "radius": 452.5
 },
 "ARGXanChannelBE08": {
-"triangles": 2014,
+"triangles": 844,
 "sheets": [
 "XanSlab"
 ],
@@ -949,7 +936,7 @@
 "radius": 281.0
 },
 "ARGXanChannelDD1F": {
-"triangles": 2344,
+"triangles": 934,
 "sheets": [
 "XanSlab"
 ],
@@ -961,7 +948,7 @@
 "radius": 324.9
 },
 "ARGXanChannelDF4F": {
-"triangles": 1984,
+"triangles": 814,
 "sheets": [
 "XanSlab"
 ],
@@ -1122,18 +1109,6 @@
 ],
 "radius": 109.4
 },
-"ARGXanCurtain8537": {
-"triangles": 2,
-"sheets": [
-"XanMoss"
-],
-"middle": [
-26.4,
-2.9,
--18.0
-],
-"radius": 33.0
-},
 "ARGXanCurtain8665": {
 "triangles": 10,
 "sheets": [
@@ -1290,18 +1265,6 @@
 ],
 "radius": 48.2
 },
-"ARGXanCurtainFA1C": {
-"triangles": 4,
-"sheets": [
-"XanMoss"
-],
-"middle": [
-36.7,
--1.6,
--9.4
-],
-"radius": 38.9
-},
 "ARGXanCurtainFCDF": {
 "triangles": 6,
 "sheets": [
@@ -1327,112 +1290,112 @@
 "radius": 782.1
 },
 "ARGXanDrape4DE6": {
-"triangles": 756,
+"triangles": 1242,
 "sheets": [
 "XanCloth"
 ],
 "middle": [
 0.0,
-4.1,
+4.7,
 18.1
 ],
-"radius": 68.2
+"radius": 67.7
 },
 "ARGXanDrape71AB": {
-"triangles": 672,
+"triangles": 1064,
 "sheets": [
 "XanCloth"
 ],
 "middle": [
 0.0,
-4.1,
-13.7
-],
-"radius": 66.6
-},
-"ARGXanDrapeABAD": {
-"triangles": 720,
-"sheets": [
-"XanCloth"
-],
-"middle": [
-0.0,
-4.2,
-8.0
-],
-"radius": 70.5
-},
-"ARGXanDrapeC056": {
-"triangles": 784,
-"sheets": [
-"XanCloth"
-],
-"middle": [
-0.0,
-4.1,
-13.7
-],
-"radius": 70.9
-},
-"ARGXanDrapeC801": {
-"triangles": 702,
-"sheets": [
-"XanCloth"
-],
-"middle": [
-0.0,
-4.2,
-18.4
-],
-"radius": 65.7
-},
-"ARGXanDrapeD9F0": {
-"triangles": 840,
-"sheets": [
-"XanCloth"
-],
-"middle": [
-0.0,
-4.1,
-7.8
-],
-"radius": 74.7
-},
-"ARGXanDrapeDAB9": {
-"triangles": 616,
-"sheets": [
-"XanCloth"
-],
-"middle": [
-0.0,
-4.1,
+4.6,
 13.8
 ],
-"radius": 64.6
+"radius": 66.1
 },
-"ARGXanDrapeF20B": {
-"triangles": 780,
+"ARGXanDrapeABAD": {
+"triangles": 1140,
 "sheets": [
 "XanCloth"
 ],
 "middle": [
 0.0,
-4.2,
-7.9
+4.4,
+8.0
 ],
-"radius": 72.5
+"radius": 70.3
 },
-"ARGXanDrapeFABE": {
-"triangles": 702,
+"ARGXanDrapeC056": {
+"triangles": 1288,
 "sheets": [
 "XanCloth"
 ],
 "middle": [
 0.0,
-4.2,
+4.6,
+13.8
+],
+"radius": 70.4
+},
+"ARGXanDrapeC801": {
+"triangles": 1134,
+"sheets": [
+"XanCloth"
+],
+"middle": [
+0.0,
+4.7,
 18.4
 ],
-"radius": 65.7
+"radius": 65.2
+},
+"ARGXanDrapeD9F0": {
+"triangles": 1380,
+"sheets": [
+"XanCloth"
+],
+"middle": [
+0.0,
+4.4,
+7.8
+],
+"radius": 74.4
+},
+"ARGXanDrapeDAB9": {
+"triangles": 952,
+"sheets": [
+"XanCloth"
+],
+"middle": [
+0.0,
+4.6,
+13.8
+],
+"radius": 64.1
+},
+"ARGXanDrapeF20B": {
+"triangles": 1260,
+"sheets": [
+"XanCloth"
+],
+"middle": [
+0.0,
+4.4,
+8.0
+],
+"radius": 72.2
+},
+"ARGXanDrapeFABE": {
+"triangles": 1134,
+"sheets": [
+"XanCloth"
+],
+"middle": [
+0.0,
+4.7,
+18.4
+],
+"radius": 65.2
 },
 "ARGXanDrawnCurtain34FF": {
 "triangles": 3932,
@@ -1782,23 +1745,23 @@
 "XanSlab"
 ],
 "middle": [
-1.4,
-1.4,
-4.4
+1.3,
+1.5,
+4.1
 ],
-"radius": 25.4
+"radius": 24.6
 },
 "ARGXanFallen00A4": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
 -0.7,
--1.0,
-1.6
+-1.1,
+1.1
 ],
-"radius": 15.6
+"radius": 15.2
 },
 "ARGXanFallen01BA": {
 "triangles": 44,
@@ -1806,23 +1769,23 @@
 "XanSlab"
 ],
 "middle": [
-2.9,
-1.3,
-6.9
+4.3,
+1.0,
+6.3
 ],
-"radius": 55.2
+"radius": 53.3
 },
-"ARGXanFallen0370": {
-"triangles": 44,
+"ARGXanFallen0611": {
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--0.1,
--2.5,
-7.8
+-2.0,
+1.6,
+4.7
 ],
-"radius": 43.4
+"radius": 25.1
 },
 "ARGXanFallen0614": {
 "triangles": 44,
@@ -1830,11 +1793,11 @@
 "XanSlab"
 ],
 "middle": [
-0.4,
-1.8,
-3.9
+0.3,
+2.0,
+3.6
 ],
-"radius": 31.7
+"radius": 30.9
 },
 "ARGXanFallen0740": {
 "triangles": 44,
@@ -1842,11 +1805,23 @@
 "XanSlab"
 ],
 "middle": [
--0.6,
-0.5,
-2.0
+-0.4,
+0.3,
+2.1
 ],
-"radius": 16.2
+"radius": 15.5
+},
+"ARGXanFallen0891": {
+"triangles": 42,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-4.1,
+3.1,
+4.8
+],
+"radius": 63.5
 },
 "ARGXanFallen08FF": {
 "triangles": 44,
@@ -1854,11 +1829,11 @@
 "XanSlab"
 ],
 "middle": [
-1.7,
-3.7,
-11.3
+2.6,
+3.9,
+10.5
 ],
-"radius": 55.4
+"radius": 54.1
 },
 "ARGXanFallen09BF": {
 "triangles": 42,
@@ -1866,11 +1841,11 @@
 "XanSlab"
 ],
 "middle": [
-1.2,
 1.1,
-3.7
+1.1,
+3.5
 ],
-"radius": 19.4
+"radius": 18.8
 },
 "ARGXanFallen09C1": {
 "triangles": 44,
@@ -1878,35 +1853,23 @@
 "XanSlab"
 ],
 "middle": [
--0.0,
--0.7,
-0.8
+-0.1,
+-0.6,
+0.4
 ],
-"radius": 12.5
+"radius": 12.2
 },
-"ARGXanFallen0C21": {
+"ARGXanFallen0DFB": {
 "triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--3.7,
-2.6,
-5.3
-],
-"radius": 66.0
-},
-"ARGXanFallen0DFB": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--0.7,
+-0.5,
 -2.1,
-5.5
+4.5
 ],
-"radius": 48.2
+"radius": 47.4
 },
 "ARGXanFallen0FA1": {
 "triangles": 44,
@@ -1914,11 +1877,11 @@
 "XanSlab"
 ],
 "middle": [
-0.4,
--0.8,
-5.6
+0.6,
+-0.9,
+5.1
 ],
-"radius": 27.9
+"radius": 27.2
 },
 "ARGXanFallen1177": {
 "triangles": 44,
@@ -1926,11 +1889,11 @@
 "XanSlab"
 ],
 "middle": [
-1.7,
--1.8,
-6.5
+1.9,
+-0.8,
+5.4
 ],
-"radius": 67.5
+"radius": 65.3
 },
 "ARGXanFallen11A3": {
 "triangles": 44,
@@ -1938,121 +1901,13 @@
 "XanSlab"
 ],
 "middle": [
--0.3,
--0.0,
-2.3
-],
-"radius": 34.2
-},
-"ARGXanFallen1770": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-0.4,
-0.2,
-3.7
-],
-"radius": 17.7
-},
-"ARGXanFallen1C90": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--1.3,
-0.3,
-3.4
-],
-"radius": 22.3
-},
-"ARGXanFallen1CFD": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-0.3,
--0.8,
-2.4
-],
-"radius": 16.7
-},
-"ARGXanFallen1FC6": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-0.3,
-0.8,
-2.0
-],
-"radius": 16.4
-},
-"ARGXanFallen20AA": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-0.0,
--0.4,
-1.0
-],
-"radius": 12.4
-},
-"ARGXanFallen216F": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--1.6,
 -1.2,
-9.8
+0.0,
+1.9
 ],
-"radius": 57.5
+"radius": 32.9
 },
-"ARGXanFallen2174": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--0.5,
-0.1,
-1.8
-],
-"radius": 11.6
-},
-"ARGXanFallen2242": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--0.3,
--0.6,
-0.8
-],
-"radius": 8.3
-},
-"ARGXanFallen225E": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-2.2,
-0.2,
-7.2
-],
-"radius": 34.8
-},
-"ARGXanFallen2534": {
+"ARGXanFallen14CD": {
 "triangles": 44,
 "sheets": [
 "XanSlab"
@@ -2060,21 +1915,129 @@
 "middle": [
 0.8,
 -0.2,
-2.2
+2.7
 ],
-"radius": 11.8
+"radius": 21.2
 },
-"ARGXanFallen25A8": {
+"ARGXanFallen1770": {
+"triangles": 42,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.3,
+0.1,
+3.6
+],
+"radius": 17.3
+},
+"ARGXanFallen1C90": {
 "triangles": 44,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--1.2,
-1.3,
-5.5
+-1.4,
+0.0,
+2.7
 ],
-"radius": 43.5
+"radius": 21.5
+},
+"ARGXanFallen1CFD": {
+"triangles": 42,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.1,
+-1.0,
+2.4
+],
+"radius": 16.1
+},
+"ARGXanFallen1FC6": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.4,
+0.9,
+1.9
+],
+"radius": 16.1
+},
+"ARGXanFallen216F": {
+"triangles": 40,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-1.8,
+-1.0,
+10.1
+],
+"radius": 56.7
+},
+"ARGXanFallen2242": {
+"triangles": 40,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.5,
+-0.7,
+0.7
+],
+"radius": 8.1
+},
+"ARGXanFallen24A2": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.4,
+1.5,
+2.6
+],
+"radius": 22.4
+},
+"ARGXanFallen24AD": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+2.4,
+-0.4,
+4.7
+],
+"radius": 37.5
+},
+"ARGXanFallen2534": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.7,
+-0.2,
+1.9
+],
+"radius": 11.4
+},
+"ARGXanFallen25A8": {
+"triangles": 42,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-1.0,
+1.2,
+4.2
+],
+"radius": 42.1
 },
 "ARGXanFallen2A8D": {
 "triangles": 44,
@@ -2082,35 +2045,47 @@
 "XanSlab"
 ],
 "middle": [
-7.0,
-4.3,
-17.9
+9.0,
+4.2,
+17.1
 ],
-"radius": 89.2
+"radius": 86.6
 },
-"ARGXanFallen3429": {
+"ARGXanFallen2F6F": {
+"triangles": 42,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.3,
+-0.8,
+1.4
+],
+"radius": 15.5
+},
+"ARGXanFallen3CE9": {
+"triangles": 42,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.2,
+-1.5,
+5.2
+],
+"radius": 28.3
+},
+"ARGXanFallen3D8B": {
 "triangles": 44,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-1.7,
-0.7,
+2.3,
+-1.0,
 6.1
 ],
-"radius": 25.6
-},
-"ARGXanFallen3C7D": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-1.1,
--1.7,
-3.6
-],
-"radius": 25.3
+"radius": 31.3
 },
 "ARGXanFallen4171": {
 "triangles": 44,
@@ -2118,35 +2093,35 @@
 "XanSlab"
 ],
 "middle": [
--1.3,
--0.6,
-3.7
-],
-"radius": 30.7
-},
-"ARGXanFallen4551": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--0.9,
-0.3,
-3.5
-],
-"radius": 44.7
-},
-"ARGXanFallen479B": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
+-1.5,
 -0.4,
-0.5,
-2.9
+3.1
 ],
 "radius": 30.0
+},
+"ARGXanFallen46C7": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-8.3,
+1.2,
+7.9
+],
+"radius": 64.2
+},
+"ARGXanFallen494D": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.3,
+0.1,
+3.9
+],
+"radius": 19.2
 },
 "ARGXanFallen4A5A": {
 "triangles": 44,
@@ -2154,59 +2129,23 @@
 "XanSlab"
 ],
 "middle": [
--0.6,
--0.8,
-7.6
+-1.0,
+-0.7,
+6.4
 ],
-"radius": 47.0
-},
-"ARGXanFallen4ABF": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-0.1,
--1.4,
-18.7
-],
-"radius": 82.2
+"radius": 45.7
 },
 "ARGXanFallen4DA3": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--0.4,
-0.0,
+-0.9,
+0.1,
 3.8
 ],
-"radius": 20.4
-},
-"ARGXanFallen4DA7": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-1.9,
-1.0,
-4.0
-],
-"radius": 23.2
-},
-"ARGXanFallen4DE3": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-2.5,
--1.2,
-9.5
-],
-"radius": 60.8
+"radius": 19.9
 },
 "ARGXanFallen5038": {
 "triangles": 44,
@@ -2215,10 +2154,22 @@
 ],
 "middle": [
 -0.3,
-0.0,
-3.0
+-0.0,
+2.9
 ],
-"radius": 14.1
+"radius": 13.9
+},
+"ARGXanFallen5141": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+4.3,
+0.9,
+2.6
+],
+"radius": 42.9
 },
 "ARGXanFallen52D6": {
 "triangles": 44,
@@ -2228,9 +2179,21 @@
 "middle": [
 0.2,
 0.1,
-1.0
+0.9
 ],
-"radius": 9.5
+"radius": 9.4
+},
+"ARGXanFallen5341": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+4.1,
+0.6,
+5.3
+],
+"radius": 48.4
 },
 "ARGXanFallen57CD": {
 "triangles": 44,
@@ -2238,59 +2201,59 @@
 "XanSlab"
 ],
 "middle": [
-1.8,
--2.2,
-6.2
+2.2,
+-2.3,
+6.0
 ],
-"radius": 38.4
+"radius": 37.3
+},
+"ARGXanFallen585C": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.7,
+2.8,
+1.9
+],
+"radius": 61.7
 },
 "ARGXanFallen5D99": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--2.2,
-1.1,
-6.4
+-2.6,
+1.5,
+5.9
 ],
-"radius": 51.8
-},
-"ARGXanFallen61FC": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-0.3,
--1.1,
-2.4
-],
-"radius": 30.9
+"radius": 50.5
 },
 "ARGXanFallen6A57": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-1.1,
-1.0,
-1.2
+0.6,
+0.8,
+0.2
 ],
-"radius": 32.5
+"radius": 31.0
 },
-"ARGXanFallen6BA2": {
+"ARGXanFallen6A6E": {
 "triangles": 44,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--0.7,
-2.1,
-4.1
+-0.5,
+0.3,
+1.1
 ],
-"radius": 48.7
+"radius": 11.6
 },
 "ARGXanFallen6DE4": {
 "triangles": 44,
@@ -2298,35 +2261,23 @@
 "XanSlab"
 ],
 "middle": [
--0.4,
+-0.5,
 0.4,
-0.3
+-0.0
 ],
-"radius": 9.8
+"radius": 9.5
 },
-"ARGXanFallen7041": {
+"ARGXanFallen72DD": {
 "triangles": 44,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--0.3,
-3.3,
-3.2
+-0.5,
+-0.5,
+2.7
 ],
-"radius": 63.7
-},
-"ARGXanFallen7398": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--0.7,
-2.1,
-4.1
-],
-"radius": 48.7
+"radius": 17.2
 },
 "ARGXanFallen79DF": {
 "triangles": 44,
@@ -2334,11 +2285,11 @@
 "XanSlab"
 ],
 "middle": [
-1.2,
-2.1,
-3.4
+1.9,
+2.3,
+2.6
 ],
-"radius": 33.8
+"radius": 32.6
 },
 "ARGXanFallen7BF6": {
 "triangles": 44,
@@ -2346,11 +2297,11 @@
 "XanSlab"
 ],
 "middle": [
--0.2,
-0.1,
-4.8
+0.3,
+0.2,
+4.7
 ],
-"radius": 43.8
+"radius": 42.7
 },
 "ARGXanFallen7BF9": {
 "triangles": 42,
@@ -2358,11 +2309,35 @@
 "XanSlab"
 ],
 "middle": [
--3.8,
-1.9,
-8.2
+-4.1,
+1.5,
+7.9
 ],
-"radius": 48.3
+"radius": 46.0
+},
+"ARGXanFallen7C48": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-3.6,
+1.7,
+10.6
+],
+"radius": 61.2
+},
+"ARGXanFallen7FAB": {
+"triangles": 42,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.3,
+-1.2,
+18.2
+],
+"radius": 80.7
 },
 "ARGXanFallen82B9": {
 "triangles": 44,
@@ -2370,47 +2345,35 @@
 "XanSlab"
 ],
 "middle": [
--1.6,
-3.4,
-9.1
+-1.2,
+3.6,
+8.8
 ],
-"radius": 44.7
+"radius": 43.1
 },
 "ARGXanFallen82DB": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--3.6,
-1.6,
-7.2
-],
-"radius": 96.3
-},
-"ARGXanFallen895D": {
 "triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--1.8,
--2.1,
-4.1
+-4.2,
+0.9,
+6.4
 ],
-"radius": 53.8
+"radius": 92.4
 },
-"ARGXanFallen89AF": {
+"ARGXanFallen895D": {
 "triangles": 44,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-2.2,
--0.8,
+-1.2,
+-2.9,
 4.0
 ],
-"radius": 28.1
+"radius": 51.2
 },
 "ARGXanFallen8B5F": {
 "triangles": 44,
@@ -2418,23 +2381,35 @@
 "XanSlab"
 ],
 "middle": [
--0.7,
-1.3,
-7.3
+-0.6,
+1.4,
+7.0
 ],
-"radius": 49.8
+"radius": 48.3
 },
-"ARGXanFallen90E1": {
+"ARGXanFallen8BDF": {
 "triangles": 44,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-1.7,
--2.9,
-4.3
+0.7,
+1.0,
+2.1
 ],
-"radius": 33.2
+"radius": 18.0
+},
+"ARGXanFallen8F25": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.0,
+0.4,
+1.8
+],
+"radius": 16.8
 },
 "ARGXanFallen90F8": {
 "triangles": 44,
@@ -2442,35 +2417,35 @@
 "XanSlab"
 ],
 "middle": [
--0.2,
--1.5,
-2.9
+0.1,
+-1.7,
+2.6
 ],
-"radius": 27.3
+"radius": 26.2
 },
 "ARGXanFallen939F": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--2.4,
-2.3,
-6.1
+-2.5,
+2.5,
+6.0
 ],
-"radius": 44.4
+"radius": 43.4
 },
 "ARGXanFallen94E6": {
-"triangles": 44,
+"triangles": 40,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--0.5,
+-0.6,
 -0.2,
-1.3
+1.2
 ],
-"radius": 8.9
+"radius": 8.6
 },
 "ARGXanFallen96ED": {
 "triangles": 44,
@@ -2478,11 +2453,47 @@
 "XanSlab"
 ],
 "middle": [
--0.4,
+-0.5,
 -0.1,
-1.9
+1.8
 ],
-"radius": 10.1
+"radius": 9.7
+},
+"ARGXanFallen96FF": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.3,
+2.7,
+8.6
+],
+"radius": 39.5
+},
+"ARGXanFallen98D6": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.9,
+0.1,
+4.3
+],
+"radius": 24.7
+},
+"ARGXanFallen997F": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-4.2,
+1.6,
+3.4
+],
+"radius": 54.5
 },
 "ARGXanFallen9A60": {
 "triangles": 44,
@@ -2490,23 +2501,11 @@
 "XanSlab"
 ],
 "middle": [
-0.1,
-0.6,
-4.5
+-0.1,
+0.5,
+3.6
 ],
-"radius": 26.2
-},
-"ARGXanFallen9CB6": {
-"triangles": 42,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-0.8,
-0.6,
-4.6
-],
-"radius": 46.6
+"radius": 25.4
 },
 "ARGXanFallen9D19": {
 "triangles": 44,
@@ -2514,11 +2513,11 @@
 "XanSlab"
 ],
 "middle": [
-0.3,
--0.0,
-1.7
+0.2,
+0.0,
+1.6
 ],
-"radius": 9.1
+"radius": 8.7
 },
 "ARGXanFallenA065": {
 "triangles": 44,
@@ -2526,59 +2525,95 @@
 "XanSlab"
 ],
 "middle": [
--2.2,
--0.3,
-3.6
+-2.0,
+-0.5,
+3.5
 ],
-"radius": 33.9
+"radius": 33.1
 },
 "ARGXanFallenA230": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
 1.7,
 0.7,
-4.9
+4.5
 ],
-"radius": 27.6
+"radius": 27.0
+},
+"ARGXanFallenA5C6": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.9,
+-0.6,
+2.7
+],
+"radius": 26.9
 },
 "ARGXanFallenA9D9": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--0.7,
-0.2,
-2.5
+-0.6,
+-0.0,
+2.6
 ],
-"radius": 14.8
+"radius": 14.0
 },
 "ARGXanFallenAA5E": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
 -0.4,
--0.4,
+-0.3,
 2.3
 ],
-"radius": 11.2
+"radius": 10.9
 },
 "ARGXanFallenACDC": {
-"triangles": 44,
+"triangles": 40,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
 1.4,
--0.6,
-2.7
+-0.5,
+2.1
 ],
-"radius": 15.7
+"radius": 14.8
+},
+"ARGXanFallenAD8C": {
+"triangles": 42,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+3.0,
+-0.2,
+9.1
+],
+"radius": 57.6
+},
+"ARGXanFallenADA8": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.9,
+-0.3,
+1.7
+],
+"radius": 19.6
 },
 "ARGXanFallenB3D7": {
 "triangles": 44,
@@ -2586,11 +2621,11 @@
 "XanSlab"
 ],
 "middle": [
-0.7,
--0.6,
+0.4,
+-0.5,
 2.0
 ],
-"radius": 21.8
+"radius": 21.2
 },
 "ARGXanFallenB477": {
 "triangles": 44,
@@ -2598,11 +2633,11 @@
 "XanSlab"
 ],
 "middle": [
--1.6,
--0.2,
-2.7
+-2.0,
+-0.1,
+2.4
 ],
-"radius": 17.9
+"radius": 17.3
 },
 "ARGXanFallenB566": {
 "triangles": 44,
@@ -2614,7 +2649,7 @@
 0.2,
 1.0
 ],
-"radius": 8.5
+"radius": 8.4
 },
 "ARGXanFallenB73C": {
 "triangles": 44,
@@ -2622,11 +2657,11 @@
 "XanSlab"
 ],
 "middle": [
-0.1,
 -0.1,
-1.2
+-0.1,
+1.1
 ],
-"radius": 8.1
+"radius": 7.8
 },
 "ARGXanFallenB808": {
 "triangles": 44,
@@ -2634,23 +2669,47 @@
 "XanSlab"
 ],
 "middle": [
--0.4,
-0.5,
-2.9
+0.0,
+0.4,
+2.8
 ],
-"radius": 30.0
+"radius": 29.3
+},
+"ARGXanFallenB8E2": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.3,
+0.2,
+4.4
+],
+"radius": 39.9
 },
 "ARGXanFallenBAA8": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-2.4,
+0.3,
+3.8
+],
+"radius": 45.8
+},
+"ARGXanFallenBB34": {
 "triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--2.6,
-0.5,
-4.6
+0.7,
+-1.0,
+4.2
 ],
-"radius": 47.4
+"radius": 48.3
 },
 "ARGXanFallenBE79": {
 "triangles": 44,
@@ -2658,59 +2717,35 @@
 "XanSlab"
 ],
 "middle": [
--1.5,
-3.5,
-19.8
+-0.5,
+3.3,
+19.3
 ],
-"radius": 90.7
+"radius": 89.0
 },
 "ARGXanFallenBF17": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-8.3,
--4.3,
-16.9
+8.5,
+-3.7,
+17.0
 ],
-"radius": 103.0
+"radius": 100.4
 },
-"ARGXanFallenC27E": {
-"triangles": 44,
+"ARGXanFallenCF15": {
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--1.1,
+1.2,
 -0.7,
-2.7
+3.0
 ],
-"radius": 17.0
-},
-"ARGXanFallenC3A4": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-2.8,
-3.9,
-6.7
-],
-"radius": 55.8
-},
-"ARGXanFallenC844": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-2.4,
-1.6,
-4.9
-],
-"radius": 35.7
+"radius": 18.9
 },
 "ARGXanFallenD37E": {
 "triangles": 42,
@@ -2718,23 +2753,11 @@
 "XanSlab"
 ],
 "middle": [
-2.4,
--2.1,
+2.3,
+-1.8,
 4.5
 ],
-"radius": 50.7
-},
-"ARGXanFallenDDF5": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--5.4,
-5.2,
-9.3
-],
-"radius": 106.5
+"radius": 49.8
 },
 "ARGXanFallenDEB8": {
 "triangles": 42,
@@ -2744,9 +2767,9 @@
 "middle": [
 -0.7,
 -0.4,
-2.0
+1.8
 ],
-"radius": 19.3
+"radius": 18.8
 },
 "ARGXanFallenDEFF": {
 "triangles": 44,
@@ -2754,23 +2777,23 @@
 "XanSlab"
 ],
 "middle": [
-1.7,
-0.7,
-6.1
+1.4,
+0.9,
+6.0
 ],
-"radius": 25.6
+"radius": 25.0
 },
 "ARGXanFallenE34F": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--1.6,
-1.1,
-2.0
+-2.0,
+0.6,
+2.1
 ],
-"radius": 30.5
+"radius": 29.6
 },
 "ARGXanFallenE914": {
 "triangles": 44,
@@ -2780,33 +2803,21 @@
 "middle": [
 0.4,
 0.3,
-1.0
+0.9
 ],
-"radius": 7.1
+"radius": 6.8
 },
-"ARGXanFallenEC7D": {
-"triangles": 44,
+"ARGXanFallenEE96": {
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--0.7,
--0.2,
-1.9
+4.1,
+-0.9,
+7.4
 ],
-"radius": 10.1
-},
-"ARGXanFallenEED9": {
-"triangles": 44,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-2.0,
--0.3,
-6.8
-],
-"radius": 35.1
+"radius": 38.9
 },
 "ARGXanFallenF124": {
 "triangles": 44,
@@ -2814,23 +2825,23 @@
 "XanSlab"
 ],
 "middle": [
-4.5,
-0.0,
-7.1
+5.1,
+0.2,
+5.5
 ],
-"radius": 44.6
+"radius": 42.7
 },
-"ARGXanFallenF178": {
+"ARGXanFallenF207": {
 "triangles": 44,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--1.6,
-0.4,
-4.3
+-0.7,
+-0.4,
+3.0
 ],
-"radius": 33.3
+"radius": 28.0
 },
 "ARGXanFallenF5EF": {
 "triangles": 44,
@@ -2838,35 +2849,35 @@
 "XanSlab"
 ],
 "middle": [
-0.9,
--1.8,
-6.8
+1.0,
+-1.7,
+6.6
 ],
-"radius": 37.9
+"radius": 37.3
 },
 "ARGXanFallenFECD": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-0.1,
--0.4,
-1.8
+-0.0,
+-0.2,
+1.5
 ],
-"radius": 28.2
+"radius": 26.6
 },
 "ARGXanFallenFF0D": {
-"triangles": 44,
+"triangles": 42,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-0.6,
+0.5,
 -0.8,
-3.4
+3.1
 ],
-"radius": 16.7
+"radius": 16.2
 },
 "ARGXanFirebowl3835": {
 "triangles": 684,
@@ -3125,7 +3136,7 @@
 "middle": [
 0.0,
 -178.5,
-137.5
+137.4
 ],
 "radius": 231.3,
 "big": true
@@ -3366,6 +3377,20 @@
 ],
 "radius": 61.7
 },
+"ARGXanGarmentsF409": {
+"triangles": 1376,
+"sheets": [
+"XanMetal",
+"XanWeave",
+"XanWood"
+],
+"middle": [
+0.0,
+-6.3,
+-37.5
+],
+"radius": 58.2
+},
 "ARGXanGarmentsFE6E": {
 "triangles": 1996,
 "sheets": [
@@ -3380,233 +3405,161 @@
 ],
 "radius": 68.8
 },
-"ARGXanGrit024C": {
-"triangles": 1744,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--2.6,
-17.8,
-2.1
-],
-"radius": 109.3
-},
-"ARGXanGrit140F": {
-"triangles": 1660,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-1.3,
--1.7,
-1.8
-],
-"radius": 122.5
-},
 "ARGXanGrit2CFC": {
-"triangles": 2192,
+"triangles": 2042,
 "sheets": [
 "XanDry"
 ],
 "middle": [
-0.6,
-0.4,
-2.3
-],
-"radius": 59.7
-},
-"ARGXanGrit51FC": {
-"triangles": 1562,
-"sheets": [
-"XanSlab"
-],
-"middle": [
 1.3,
-5.9,
-1.9
+1.7,
+2.2
 ],
-"radius": 87.0
+"radius": 58.1
 },
 "ARGXanGrit5AF6": {
-"triangles": 3120,
+"triangles": 3222,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
 -5.4,
--1.0,
-1.9
-],
-"radius": 115.5
-},
-"ARGXanGrit6831": {
-"triangles": 1618,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--2.7,
-3.1,
+-0.0,
 2.1
 ],
-"radius": 117.8
+"radius": 115.1
 },
 "ARGXanGrit74BE": {
-"triangles": 3134,
+"triangles": 3284,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--0.4,
--0.9,
-2.1
+-0.3,
+-2.0,
+1.5
 ],
-"radius": 143.4
+"radius": 142.5
 },
 "ARGXanGrit921B": {
-"triangles": 3148,
+"triangles": 3168,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-4.0,
-3.2,
-1.7
+-5.0,
+-6.5,
+2.3
 ],
-"radius": 153.0
+"radius": 146.8
 },
 "ARGXanGrit9422": {
-"triangles": 1926,
+"triangles": 2016,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-1.6,
+-3.1,
 -2.7,
-1.1
+1.2
 ],
-"radius": 134.3
+"radius": 138.3
 },
 "ARGXanGritA3FF": {
-"triangles": 3246,
+"triangles": 3154,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
-14.2,
-3.2,
-2.5
-],
-"radius": 134.3
-},
-"ARGXanGritB4AC": {
-"triangles": 1724,
-"sheets": [
-"XanDry"
-],
-"middle": [
-2.0,
-2.1,
-1.3
-],
-"radius": 74.7
-},
-"ARGXanGritB696": {
-"triangles": 1548,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-0.4,
-0.2,
-2.1
-],
-"radius": 103.5
-},
-"ARGXanGritB898": {
-"triangles": 2904,
-"sheets": [
-"XanSlab"
-],
-"middle": [
-5.7,
--0.9,
+5.6,
+-3.4,
 1.6
 ],
-"radius": 101.9
+"radius": 138.8
+},
+"ARGXanGritB4AC": {
+"triangles": 1764,
+"sheets": [
+"XanDry"
+],
+"middle": [
+-0.5,
+-3.3,
+1.4
+],
+"radius": 75.2
 },
 "ARGXanGritC144": {
-"triangles": 2066,
+"triangles": 2056,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--4.6,
--3.6,
-2.6
-],
-"radius": 123.9
-},
-"ARGXanGritC222": {
-"triangles": 3274,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--7.2,
-7.0,
-2.2
-],
-"radius": 138.7
-},
-"ARGXanGritC669": {
-"triangles": 1424,
-"sheets": [
-"XanDry"
-],
-"middle": [
-0.0,
--7.7,
-2.4
-],
-"radius": 66.8
-},
-"ARGXanGritDB28": {
-"triangles": 2352,
-"sheets": [
-"XanDry"
-],
-"middle": [
--7.1,
-1.2,
-2.2
-],
-"radius": 75.4
-},
-"ARGXanGritE4D4": {
-"triangles": 3204,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--0.0,
-1.2,
-1.8
-],
-"radius": 133.6
-},
-"ARGXanGritF97F": {
-"triangles": 2122,
-"sheets": [
-"XanSlab"
-],
-"middle": [
--10.2,
-0.4,
+7.2,
+2.5,
 2.0
 ],
-"radius": 79.5
+"radius": 121.0
+},
+"ARGXanGritC222": {
+"triangles": 3200,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-3.3,
+-4.9,
+1.9
+],
+"radius": 144.5
+},
+"ARGXanGritC669": {
+"triangles": 1362,
+"sheets": [
+"XanDry"
+],
+"middle": [
+-8.4,
+-3.8,
+1.8
+],
+"radius": 65.3
+},
+"ARGXanGritDB28": {
+"triangles": 2434,
+"sheets": [
+"XanDry"
+],
+"middle": [
+0.5,
+3.8,
+1.8
+],
+"radius": 83.7
+},
+"ARGXanGritDC18": {
+"triangles": 2406,
+"sheets": [
+"XanDry"
+],
+"middle": [
+3.6,
+-0.2,
+2.0
+],
+"radius": 78.6
+},
+"ARGXanGritE4D4": {
+"triangles": 3060,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+1.1,
+0.6,
+2.0
+],
+"radius": 129.3
 },
 "ARGXanHead086F": {
 "triangles": 24616,
@@ -3618,10 +3571,10 @@
 ],
 "middle": [
 0.2,
--383.4,
+-382.5,
 253.7
 ],
-"radius": 526.7,
+"radius": 526.1,
 "big": true
 },
 "ARGXanHead1B1E": {
@@ -3700,19 +3653,6 @@
 56.9
 ],
 "radius": 97.9,
-"big": true
-},
-"ARGXanHeadB7F8": {
-"triangles": 4600,
-"sheets": [
-"XanBeasts"
-],
-"middle": [
-0.1,
--32.3,
-33.8
-],
-"radius": 58.1,
 "big": true
 },
 "ARGXanHeadCA2B": {
@@ -3948,7 +3888,7 @@
 "big": true
 },
 "ARGXanHouseF932": {
-"triangles": 2918,
+"triangles": 2890,
 "sheets": [
 "XanFlag",
 "XanInner",
@@ -3958,11 +3898,11 @@
 "XanWall"
 ],
 "middle": [
--0.3,
-0.7,
+-0.6,
+1.1,
 124.8
 ],
-"radius": 367.9,
+"radius": 368.9,
 "big": true
 },
 "ARGXanHungTools5ED5": {
@@ -4008,166 +3948,193 @@
 "radius": 66.1
 },
 "ARGXanIdol1522": {
-"triangles": 11008,
+"triangles": 11204,
 "sheets": [
 "XanKneeling",
-"XanRelief"
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
-147.7,
--10.9,
-8.3
+148.0,
+-11.2,
+8.1
 ],
-"radius": 201.9,
+"radius": 202.4,
 "big": true
 },
 "ARGXanIdol17E0": {
-"triangles": 11008,
+"triangles": 11204,
 "sheets": [
 "XanKneeling",
-"XanRelief"
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 6.3,
-145.3,
--4.9
+146.2,
+-4.7
 ],
-"radius": 211.6,
+"radius": 212.7,
 "big": true
 },
 "ARGXanIdol2A8D": {
-"triangles": 11008,
+"triangles": 11204,
 "sheets": [
 "XanKneeling",
-"XanRelief"
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 7.1,
-138.8,
+139.2,
 13.5
 ],
-"radius": 192.3,
+"radius": 192.9,
 "big": true
 },
 "ARGXanIdol3024": {
-"triangles": 11000,
+"triangles": 11196,
 "sheets": [
-"XanKneeling"
+"XanKneeling",
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 -3.5,
 -33.0,
-159.8
+160.3
 ],
-"radius": 239.8,
+"radius": 240.6,
 "big": true
 },
 "ARGXanIdol3118": {
-"triangles": 11000,
+"triangles": 11196,
 "sheets": [
-"XanGods"
+"XanGods",
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 4.8,
 -34.5,
-162.3
+163.1
 ],
-"radius": 240.9,
+"radius": 241.6,
 "big": true
 },
 "ARGXanIdol4698": {
-"triangles": 8090,
+"triangles": 8128,
 "sheets": [
 "XanKneeling",
-"XanSlab"
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 7.0,
--14.1,
-112.4
+-14.2,
+112.2
 ],
-"radius": 192.7,
+"radius": 192.9,
 "big": true
 },
 "ARGXanIdol6A55": {
-"triangles": 8090,
+"triangles": 8128,
 "sheets": [
 "XanKneeling",
-"XanSlab"
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 10.8,
--11.7,
-77.7
+-12.0,
+77.6
 ],
-"radius": 149.7,
+"radius": 149.9,
 "big": true
 },
 "ARGXanIdol6BDE": {
-"triangles": 11008,
+"triangles": 11204,
 "sheets": [
 "XanGods",
-"XanRelief"
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
--146.5,
+-146.8,
 -16.2,
-9.3
+8.8
 ],
-"radius": 206.3,
+"radius": 207.0,
 "big": true
 },
 "ARGXanIdolB904": {
-"triangles": 11008,
+"triangles": 11204,
 "sheets": [
 "XanGods",
-"XanRelief"
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 -12.4,
-128.7,
+129.3,
 24.6
 ],
-"radius": 191.4,
+"radius": 192.1,
 "big": true
 },
 "ARGXanIdolD6F6": {
-"triangles": 11000,
+"triangles": 11196,
 "sheets": [
-"XanGods"
+"XanGods",
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 -8.1,
 -28.4,
-165.6
+166.4
 ],
-"radius": 236.1,
+"radius": 237.0,
 "big": true
 },
 "ARGXanIdolF6D7": {
-"triangles": 11000,
+"triangles": 11196,
 "sheets": [
-"XanGods"
+"XanGods",
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 -0.7,
 -22.4,
-188.7
+189.1
 ],
-"radius": 250.9,
+"radius": 251.3,
 "big": true
 },
 "ARGXanIdolFCDF": {
-"triangles": 11000,
+"triangles": 11196,
 "sheets": [
-"XanKneeling"
+"XanKneeling",
+"XanRelief",
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
 -4.9,
 -20.2,
-165.4
+166.1
 ],
-"radius": 231.5,
+"radius": 232.5,
 "big": true
 },
 "ARGXanJawBar404C": {
@@ -4463,6 +4430,58 @@
 81.2
 ],
 "radius": 91.4
+},
+"ARGXanLeaning4FDC": {
+"triangles": 154,
+"sheets": [
+"XanMetal",
+"XanWood"
+],
+"middle": [
+3.7,
+-15.1,
+40.7
+],
+"radius": 48.4
+},
+"ARGXanLeaning6F47": {
+"triangles": 154,
+"sheets": [
+"XanMetal",
+"XanWood"
+],
+"middle": [
+4.1,
+-15.4,
+36.0
+],
+"radius": 43.6
+},
+"ARGXanLeaningAE17": {
+"triangles": 222,
+"sheets": [
+"XanMetal",
+"XanWood"
+],
+"middle": [
+-7.8,
+-14.3,
+37.9
+],
+"radius": 57.5
+},
+"ARGXanLeaningBB18": {
+"triangles": 212,
+"sheets": [
+"XanMetal",
+"XanWood"
+],
+"middle": [
+8.8,
+-14.2,
+37.9
+],
+"radius": 50.3
 },
 "ARGXanLianas3147": {
 "triangles": 2844,
@@ -5141,6 +5160,18 @@
 ],
 "radius": 1260.4
 },
+"ARGXanPaving2337": {
+"triangles": 6,
+"sheets": [
+"XanFlag"
+],
+"middle": [
+23.1,
+190.4,
+0.0
+],
+"radius": 191.8
+},
 "ARGXanPaving23AC": {
 "triangles": 40,
 "sheets": [
@@ -5380,18 +5411,6 @@
 -0.3
 ],
 "radius": 380.0
-},
-"ARGXanPaving6948": {
-"triangles": 6,
-"sheets": [
-"XanFlag"
-],
-"middle": [
-17.5,
-182.0,
-0.0
-],
-"radius": 182.8
 },
 "ARGXanPaving69A5": {
 "triangles": 112,
@@ -6005,6 +6024,30 @@
 ],
 "radius": 107.4
 },
+"ARGXanPier7F9E": {
+"triangles": 252,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.0,
+0.6,
+85.7
+],
+"radius": 92.3
+},
+"ARGXanPier89C2": {
+"triangles": 252,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.2,
+-0.0,
+85.7
+],
+"radius": 92.4
+},
 "ARGXanPierC545": {
 "triangles": 252,
 "sheets": [
@@ -6055,6 +6098,18 @@
 101.5
 ],
 "radius": 119.5
+},
+"ARGXanPierE359": {
+"triangles": 252,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.0,
+-0.3,
+85.7
+],
+"radius": 92.4
 },
 "ARGXanPortal91AE": {
 "triangles": 462,
@@ -6515,6 +6570,18 @@
 ],
 "radius": 88.7
 },
+"ARGXanReedMat5213": {
+"triangles": 2593,
+"sheets": [
+"XanFibre"
+],
+"middle": [
+-0.0,
+-0.3,
+1.6
+],
+"radius": 82.9
+},
 "ARGXanReedMat65E5": {
 "triangles": 2823,
 "sheets": [
@@ -6599,6 +6666,18 @@
 ],
 "radius": 74.1
 },
+"ARGXanReedMatD462": {
+"triangles": 2564,
+"sheets": [
+"XanFibre"
+],
+"middle": [
+0.1,
+-0.0,
+1.6
+],
+"radius": 83.0
+},
 "ARGXanReedMatDC03": {
 "triangles": 2593,
 "sheets": [
@@ -6610,6 +6689,19 @@
 1.7
 ],
 "radius": 86.4
+},
+"ARGXanRoots0CBE": {
+"triangles": 11940,
+"sheets": [
+"XanRoot"
+],
+"middle": [
+-7.0,
+-14.1,
+148.2
+],
+"radius": 185.1,
+"big": true
 },
 "ARGXanRoots4442": {
 "triangles": 3118,
@@ -6650,6 +6742,19 @@
 "radius": 145.4,
 "big": true
 },
+"ARGXanRoots6015": {
+"triangles": 13592,
+"sheets": [
+"XanRoot"
+],
+"middle": [
+7.1,
+-34.7,
+144.1
+],
+"radius": 197.5,
+"big": true
+},
 "ARGXanRoots6077": {
 "triangles": 2702,
 "sheets": [
@@ -6664,16 +6769,16 @@
 "big": true
 },
 "ARGXanRoots666B": {
-"triangles": 23130,
+"triangles": 17116,
 "sheets": [
 "XanRoot"
 ],
 "middle": [
--6.5,
+-10.7,
 37.7,
-128.5
+127.7
 ],
-"radius": 215.1,
+"radius": 213.7,
 "big": true
 },
 "ARGXanRoots6D84": {
@@ -6700,32 +6805,6 @@
 113.9
 ],
 "radius": 145.3,
-"big": true
-},
-"ARGXanRoots7610": {
-"triangles": 14648,
-"sheets": [
-"XanRoot"
-],
-"middle": [
-0.6,
--23.7,
-147.0
-],
-"radius": 204.4,
-"big": true
-},
-"ARGXanRoots7EC9": {
-"triangles": 11648,
-"sheets": [
-"XanRoot"
-],
-"middle": [
-1.0,
--4.0,
-150.3
-],
-"radius": 191.9,
 "big": true
 },
 "ARGXanRootsB520": {
@@ -6781,85 +6860,85 @@
 "big": true
 },
 "ARGXanRootsF708": {
-"triangles": 30188,
+"triangles": 23590,
 "sheets": [
 "XanRoot"
 ],
 "middle": [
--0.1,
-50.7,
-126.1
+-1.3,
+54.4,
+124.9
 ],
-"radius": 257.2,
+"radius": 247.3,
 "big": true
 },
 "ARGXanRubble0267": {
-"triangles": 5436,
+"triangles": 5610,
 "sheets": [
 "XanRock",
 "XanSlab"
 ],
 "middle": [
-2.9,
--2.5,
-24.4
+6.1,
+0.0,
+21.8
 ],
-"radius": 206.1
+"radius": 205.2
 },
 "ARGXanRubble1F65": {
-"triangles": 5056,
+"triangles": 5100,
 "sheets": [
 "XanRock",
 "XanSlab"
 ],
 "middle": [
-3.1,
-2.3,
-25.0
+2.8,
+-3.1,
+24.7
 ],
-"radius": 179.9
+"radius": 179.8
 },
 "ARGXanRubble222B": {
-"triangles": 3468,
+"triangles": 3424,
 "sheets": [
 "XanRock",
 "XanSlab"
 ],
 "middle": [
--1.1,
--0.7,
-16.8
+-2.3,
+0.9,
+16.7
 ],
-"radius": 105.4
+"radius": 105.6
 },
 "ARGXanRubbleDA1E": {
-"triangles": 5836,
+"triangles": 5682,
+"sheets": [
+"XanRock",
+"XanSlab"
+],
+"middle": [
+1.2,
+0.8,
+28.0
+],
+"radius": 216.1
+},
+"ARGXanRubbleFFD3": {
+"triangles": 5022,
 "sheets": [
 "XanRock",
 "XanSlab"
 ],
 "middle": [
 4.3,
--0.8,
-30.0
+-1.5,
+24.0
 ],
-"radius": 218.4
-},
-"ARGXanRubbleFFD3": {
-"triangles": 4978,
-"sheets": [
-"XanRock",
-"XanSlab"
-],
-"middle": [
-5.0,
-0.3,
-22.2
-],
-"radius": 182.5
+"radius": 184.3
 },
 "ARGXanSerpent1B38": {
-"triangles": 7427,
+"triangles": 6859,
 "sheets": [
 "XanBeasts",
 "XanSlab",
@@ -6874,7 +6953,7 @@
 "big": true
 },
 "ARGXanSerpent3375": {
-"triangles": 7428,
+"triangles": 6860,
 "sheets": [
 "XanBeasts",
 "XanSlab",
@@ -7181,18 +7260,6 @@
 ],
 "radius": 87.7
 },
-"ARGXanSledgeCE48": {
-"triangles": 736,
-"sheets": [
-"XanWood"
-],
-"middle": [
-0.0,
--5.4,
-13.8
-],
-"radius": 79.0
-},
 "ARGXanSledgeCEC9": {
 "triangles": 2290,
 "sheets": [
@@ -7347,100 +7414,106 @@
 "radius": 125.0
 },
 "ARGXanStepStone0F18": {
-"triangles": 484,
+"triangles": 262,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--10.2,
-2.1,
-44.7
+-6.2,
+1.4,
+45.1
 ],
-"radius": 75.4
+"radius": 75.7
 },
 "ARGXanStepStone1ABF": {
-"triangles": 484,
+"triangles": 266,
 "sheets": [
+"XanRelief",
 "XanSlab"
 ],
 "middle": [
-5.7,
--2.1,
-44.9
+3.3,
+6.1,
+45.1
 ],
-"radius": 75.6
+"radius": 71.6
 },
 "ARGXanStepStone30B6": {
-"triangles": 484,
+"triangles": 264,
 "sheets": [
+"XanRelief",
 "XanSlab"
 ],
 "middle": [
-1.5,
-1.8,
-44.9
+1.1,
+-1.8,
+45.1
 ],
-"radius": 75.0
+"radius": 74.9
 },
 "ARGXanStepStone3154": {
-"triangles": 436,
+"triangles": 218,
 "sheets": [
+"XanRelief",
 "XanSlab"
 ],
 "middle": [
--0.5,
-0.8,
-45.9
+-4.0,
+-0.7,
+46.6
 ],
-"radius": 67.8
+"radius": 64.2
 },
 "ARGXanStepStone58A7": {
-"triangles": 484,
+"triangles": 258,
 "sheets": [
-"XanSlab"
+"XanSlab",
+"XanTrim"
 ],
 "middle": [
--5.3,
--4.2,
-45.1
+-0.3,
+1.4,
+45.3
 ],
-"radius": 71.4
+"radius": 65.8
 },
 "ARGXanStepStone79FE": {
-"triangles": 482,
+"triangles": 260,
 "sheets": [
+"XanRelief",
 "XanSlab"
 ],
 "middle": [
--5.3,
-5.0,
-45.0
+-0.2,
+4.8,
+45.2
 ],
-"radius": 73.7
+"radius": 79.6
 },
 "ARGXanStepStone8D38": {
-"triangles": 440,
+"triangles": 222,
 "sheets": [
+"XanRelief",
 "XanSlab"
 ],
 "middle": [
-4.9,
--2.9,
-45.9
+6.1,
+-3.8,
+46.7
 ],
-"radius": 71.9
+"radius": 74.5
 },
 "ARGXanStepStoneA14F": {
-"triangles": 484,
+"triangles": 260,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
--0.5,
--1.4,
-45.1
+-6.3,
+-2.8,
+45.0
 ],
-"radius": 67.7
+"radius": 73.9
 },
 "ARGXanStock0169": {
 "triangles": 1572,
@@ -7625,7 +7698,7 @@
 "radius": 63.7
 },
 "ARGXanStock3AF9": {
-"triangles": 2216,
+"triangles": 992,
 "sheets": [
 "XanGoods",
 "XanWood"
@@ -7633,9 +7706,9 @@
 "middle": [
 -0.1,
 0.1,
-19.9
+17.5
 ],
-"radius": 62.6
+"radius": 61.9
 },
 "ARGXanStock3B18": {
 "triangles": 2700,
@@ -7650,7 +7723,7 @@
 "radius": 56.6
 },
 "ARGXanStock3EDB": {
-"triangles": 2224,
+"triangles": 992,
 "sheets": [
 "XanGoods",
 "XanWood"
@@ -7658,9 +7731,9 @@
 "middle": [
 -0.0,
 0.7,
-19.6
+17.5
 ],
-"radius": 61.0
+"radius": 60.3
 },
 "ARGXanStock3FF8": {
 "triangles": 3086,
@@ -7841,7 +7914,7 @@
 "radius": 44.3
 },
 "ARGXanStock7EF8": {
-"triangles": 1144,
+"triangles": 496,
 "sheets": [
 "XanGoods",
 "XanWood"
@@ -7849,22 +7922,35 @@
 "middle": [
 0.1,
 -0.1,
-19.8
+17.5
 ],
-"radius": 39.1
+"radius": 38.0
 },
-"ARGXanStock803E": {
-"triangles": 2240,
+"ARGXanStock7FD2": {
+"triangles": 2998,
+"sheets": [
+"XanFibre",
+"XanGoods"
+],
+"middle": [
+-1.2,
+-1.9,
+15.7
+],
+"radius": 49.0
+},
+"ARGXanStock8F74": {
+"triangles": 1465,
 "sheets": [
 "XanGoods",
 "XanWood"
 ],
 "middle": [
--0.2,
-1.0,
-19.9
+-2.7,
+-1.6,
+28.5
 ],
-"radius": 61.4
+"radius": 65.5
 },
 "ARGXanStock92BB": {
 "triangles": 808,
@@ -7878,20 +7964,21 @@
 ],
 "radius": 43.0
 },
-"ARGXanStock937E": {
-"triangles": 538,
+"ARGXanStock94BD": {
+"triangles": 1282,
 "sheets": [
-"XanGoods"
+"XanGoods",
+"XanWood"
 ],
 "middle": [
-1.6,
-3.3,
-31.5
+3.1,
+-0.4,
+34.8
 ],
-"radius": 44.2
+"radius": 58.7
 },
 "ARGXanStockA3DA": {
-"triangles": 2232,
+"triangles": 992,
 "sheets": [
 "XanGoods",
 "XanWood"
@@ -7899,9 +7986,9 @@
 "middle": [
 0.5,
 -0.5,
-19.8
+17.5
 ],
-"radius": 61.4
+"radius": 60.7
 },
 "ARGXanStockA758": {
 "triangles": 1428,
@@ -8059,18 +8146,6 @@
 ],
 "radius": 36.8
 },
-"ARGXanStockDA91": {
-"triangles": 721,
-"sheets": [
-"XanGoods"
-],
-"middle": [
--0.3,
--0.3,
-22.7
-],
-"radius": 43.0
-},
 "ARGXanStockDCA2": {
 "triangles": 1572,
 "sheets": [
@@ -8111,7 +8186,7 @@
 "radius": 54.3
 },
 "ARGXanStockE537": {
-"triangles": 2192,
+"triangles": 992,
 "sheets": [
 "XanGoods",
 "XanWood"
@@ -8119,9 +8194,9 @@
 "middle": [
 -0.0,
 1.2,
-19.8
+17.5
 ],
-"radius": 60.9
+"radius": 60.2
 },
 "ARGXanStockE66C": {
 "triangles": 2700,
@@ -8290,20 +8365,6 @@
 ],
 "radius": 305.1
 },
-"ARGXanTier2681": {
-"triangles": 410,
-"sheets": [
-"XanRock",
-"XanSlab",
-"XanWall"
-],
-"middle": [
-79.9,
-48.8,
-85.6
-],
-"radius": 141.8
-},
 "ARGXanTier3E96": {
 "triangles": 508,
 "sheets": [
@@ -8416,20 +8477,6 @@
 ],
 "radius": 135.0
 },
-"ARGXanTier762D": {
-"triangles": 348,
-"sheets": [
-"XanRock",
-"XanSlab",
-"XanWall"
-],
-"middle": [
-128.0,
-12.8,
-86.3
-],
-"radius": 161.7
-},
 "ARGXanTier790E": {
 "triangles": 384,
 "sheets": [
@@ -8459,20 +8506,6 @@
 43.1
 ],
 "radius": 114.0
-},
-"ARGXanTier7944": {
-"triangles": 724,
-"sheets": [
-"XanRock",
-"XanSlab",
-"XanWall"
-],
-"middle": [
-256.0,
-13.4,
-86.0
-],
-"radius": 274.4
 },
 "ARGXanTier79E8": {
 "triangles": 724,
@@ -8531,6 +8564,21 @@
 ],
 "radius": 201.2
 },
+"ARGXanTier88B3": {
+"triangles": 286,
+"sheets": [
+"XanRock",
+"XanSlab",
+"XanTrim",
+"XanWall"
+],
+"middle": [
+192.0,
+14.2,
+86.0
+],
+"radius": 215.7
+},
 "ARGXanTier88C1": {
 "triangles": 50,
 "sheets": [
@@ -8544,6 +8592,21 @@
 42.6
 ],
 "radius": 80.8
+},
+"ARGXanTier8938": {
+"triangles": 354,
+"sheets": [
+"XanRock",
+"XanSlab",
+"XanTrim",
+"XanWall"
+],
+"middle": [
+256.0,
+13.5,
+85.9
+],
+"radius": 274.4
 },
 "ARGXanTier8ACE": {
 "triangles": 536,
@@ -8615,19 +8678,50 @@
 ],
 "radius": 215.5
 },
-"ARGXanTierB01D": {
-"triangles": 536,
+"ARGXanTierA7C3": {
+"triangles": 256,
 "sheets": [
 "XanRock",
 "XanSlab",
+"XanTrim",
 "XanWall"
 ],
 "middle": [
 192.0,
-14.2,
+13.3,
+85.0
+],
+"radius": 215.5
+},
+"ARGXanTierA841": {
+"triangles": 188,
+"sheets": [
+"XanRock",
+"XanSlab",
+"XanTrim",
+"XanWall"
+],
+"middle": [
+128.0,
+12.8,
+86.3
+],
+"radius": 161.7
+},
+"ARGXanTierB391": {
+"triangles": 354,
+"sheets": [
+"XanRock",
+"XanSlab",
+"XanTrim",
+"XanWall"
+],
+"middle": [
+256.0,
+13.4,
 86.0
 ],
-"radius": 215.7
+"radius": 274.4
 },
 "ARGXanTierB574": {
 "triangles": 348,
@@ -8657,20 +8751,6 @@
 ],
 "radius": 233.7
 },
-"ARGXanTierC7AE": {
-"triangles": 724,
-"sheets": [
-"XanRock",
-"XanSlab",
-"XanWall"
-],
-"middle": [
-256.0,
-13.5,
-85.9
-],
-"radius": 274.4
-},
 "ARGXanTierCBDE": {
 "triangles": 190,
 "sheets": [
@@ -8684,34 +8764,6 @@
 42.9
 ],
 "radius": 198.4
-},
-"ARGXanTierD64B": {
-"triangles": 506,
-"sheets": [
-"XanRock",
-"XanSlab",
-"XanWall"
-],
-"middle": [
-192.0,
-13.3,
-85.0
-],
-"radius": 215.5
-},
-"ARGXanTierDE5A": {
-"triangles": 410,
-"sheets": [
-"XanRock",
-"XanSlab",
-"XanWall"
-],
-"middle": [
-80.0,
-48.3,
-86.0
-],
-"radius": 142.2
 },
 "ARGXanTierE45E": {
 "triangles": 232,
@@ -8741,6 +8793,36 @@
 42.9
 ],
 "radius": 1409.1
+},
+"ARGXanTierE822": {
+"triangles": 260,
+"sheets": [
+"XanRock",
+"XanSlab",
+"XanTrim",
+"XanWall"
+],
+"middle": [
+81.1,
+48.8,
+85.4
+],
+"radius": 142.4
+},
+"ARGXanTierEC13": {
+"triangles": 230,
+"sheets": [
+"XanRock",
+"XanSlab",
+"XanTrim",
+"XanWall"
+],
+"middle": [
+80.5,
+48.3,
+84.9
+],
+"radius": 141.8
 },
 "ARGXanTierECDA": {
 "triangles": 310,
@@ -8894,43 +8976,43 @@
 "radius": 116.7
 },
 "ARGXanVakka4CE5": {
-"triangles": 198,
+"triangles": 288,
 "sheets": [
 "XanGlow",
 "XanSlab"
 ],
 "middle": [
 0.0,
--0.0,
+-0.3,
 11.9
 ],
-"radius": 24.3
+"radius": 24.5
 },
 "ARGXanVakka9BF3": {
-"triangles": 198,
+"triangles": 288,
 "sheets": [
 "XanGlow",
 "XanSlab"
 ],
 "middle": [
 0.0,
--0.0,
+-0.5,
 19.5
 ],
-"radius": 39.1
+"radius": 39.5
 },
 "ARGXanVakkaE924": {
-"triangles": 198,
+"triangles": 288,
 "sheets": [
 "XanGlow",
 "XanSlab"
 ],
 "middle": [
 0.0,
--0.0,
+-0.2,
 10.0
 ],
-"radius": 20.6
+"radius": 20.8
 },
 "ARGXanVault2ED3": {
 "triangles": 2744,
@@ -9002,6 +9084,20 @@
 "radius": 494.4,
 "big": true
 },
+"ARGXanVaultD8C0": {
+"triangles": 2396,
+"sheets": [
+"XanInner",
+"XanSlab"
+],
+"middle": [
+332.6,
+320.0,
+93.4
+],
+"radius": 471.3,
+"big": true
+},
 "ARGXanVaultE453": {
 "triangles": 1660,
 "sheets": [
@@ -9028,20 +9124,6 @@
 114.5
 ],
 "radius": 501.2,
-"big": true
-},
-"ARGXanVaultF9CF": {
-"triangles": 2396,
-"sheets": [
-"XanInner",
-"XanSlab"
-],
-"middle": [
-320.0,
-320.0,
-93.1
-],
-"radius": 462.5,
 "big": true
 },
 "ARGXanWall0576": {
@@ -9642,10 +9724,9 @@
 "radius": 299.9
 },
 "ARGXanWallCreeper0550": {
-"triangles": 1044,
+"triangles": 624,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 81.9,
@@ -9654,24 +9735,35 @@
 ],
 "radius": 141.1
 },
-"ARGXanWallCreeper09A3": {
-"triangles": 488,
+"ARGXanWallCreeper07CB": {
+"triangles": 1458,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
+117.7,
+-4.6,
+147.2
+],
+"radius": 171.1
+},
+"ARGXanWallCreeper09A3": {
+"triangles": 164,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
 43.5,
 -4.8,
-183.4
+226.8
 ],
-"radius": 113.1
+"radius": 81.2
 },
 "ARGXanWallCreeper0A31": {
-"triangles": 878,
+"triangles": 548,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 86.2,
@@ -9680,20 +9772,7 @@
 ],
 "radius": 121.9
 },
-"ARGXanWallCreeper0B21": {
-"triangles": 1382,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-116.5,
--2.9,
-156.6
-],
-"radius": 175.1
-},
-"ARGXanWallCreeper1023": {
+"ARGXanWallCreeper11E4": {
 "triangles": 1278,
 "sheets": [
 "XanLeaf",
@@ -9705,58 +9784,6 @@
 155.9
 ],
 "radius": 151.9
-},
-"ARGXanWallCreeper1729": {
-"triangles": 1220,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-108.2,
--3.5,
-162.1
-],
-"radius": 154.4
-},
-"ARGXanWallCreeper1FA5": {
-"triangles": 1450,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-117.7,
--4.6,
-146.8
-],
-"radius": 171.4
-},
-"ARGXanWallCreeper206E": {
-"triangles": 1376,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-125.6,
--2.0,
-154.5
-],
-"radius": 169.5
-},
-"ARGXanWallCreeper261A": {
-"triangles": 1210,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-108.2,
--3.5,
-162.1
-],
-"radius": 154.4
 },
 "ARGXanWallCreeper26C6": {
 "triangles": 120,
@@ -9770,19 +9797,6 @@
 ],
 "radius": 149.3
 },
-"ARGXanWallCreeper2C44": {
-"triangles": 1100,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-102.5,
--4.8,
-142.4
-],
-"radius": 146.2
-},
 "ARGXanWallCreeper30EE": {
 "triangles": 216,
 "sheets": [
@@ -9795,11 +9809,23 @@
 ],
 "radius": 115.7
 },
-"ARGXanWallCreeper33DD": {
-"triangles": 990,
+"ARGXanWallCreeper32E8": {
+"triangles": 1382,
 "sheets": [
 "XanLeaf",
 "XanRoot"
+],
+"middle": [
+116.5,
+-2.9,
+156.6
+],
+"radius": 175.1
+},
+"ARGXanWallCreeper33DD": {
+"triangles": 576,
+"sheets": [
+"XanLeaf"
 ],
 "middle": [
 76.6,
@@ -9808,83 +9834,93 @@
 ],
 "radius": 147.1
 },
-"ARGXanWallCreeper3A4F": {
-"triangles": 1176,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-97.1,
--3.1,
-148.3
-],
-"radius": 155.0
-},
 "ARGXanWallCreeper3C3D": {
-"triangles": 2010,
+"triangles": 1104,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 210.7,
 -3.0,
-128.9
+145.2
 ],
-"radius": 239.1
+"radius": 233.9
 },
-"ARGXanWallCreeper3F45": {
-"triangles": 1458,
+"ARGXanWallCreeper3F3C": {
+"triangles": 1340,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-117.7,
--4.6,
-147.2
+116.5,
+-2.0,
+140.0
 ],
-"radius": 171.1
+"radius": 181.6
 },
-"ARGXanWallCreeper407C": {
-"triangles": 922,
+"ARGXanWallCreeper3FB3": {
+"triangles": 1272,
 "sheets": [
 "XanLeaf",
 "XanRoot"
+],
+"middle": [
+109.5,
+-2.0,
+151.5
+],
+"radius": 158.4
+},
+"ARGXanWallCreeper3FC8": {
+"triangles": 1376,
+"sheets": [
+"XanLeaf",
+"XanRoot"
+],
+"middle": [
+125.6,
+-2.0,
+154.5
+],
+"radius": 169.5
+},
+"ARGXanWallCreeper407C": {
+"triangles": 316,
+"sheets": [
+"XanLeaf"
 ],
 "middle": [
 103.1,
 -3.1,
-154.1
+185.8
 ],
-"radius": 156.1
+"radius": 138.8
 },
-"ARGXanWallCreeper4271": {
-"triangles": 1134,
+"ARGXanWallCreeper41AC": {
+"triangles": 1450,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-96.2,
--2.1,
-154.6
+121.2,
+-2.9,
+163.8
 ],
-"radius": 150.8
+"radius": 175.2
 },
 "ARGXanWallCreeper42A3": {
-"triangles": 1472,
+"triangles": 836,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 117.7,
 -5.5,
-186.7
+225.7
 ],
-"radius": 174.3
+"radius": 152.1
 },
 "ARGXanWallCreeper443D": {
 "triangles": 180,
@@ -9899,56 +9935,40 @@
 "radius": 101.4
 },
 "ARGXanWallCreeper4524": {
-"triangles": 792,
+"triangles": 432,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 68.5,
 -4.0,
-126.5
+148.8
 ],
-"radius": 129.2
+"radius": 116.3
 },
 "ARGXanWallCreeper4A4E": {
-"triangles": 1582,
+"triangles": 784,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 140.2,
 -3.0,
-130.4
+141.9
 ],
-"radius": 173.5
+"radius": 168.4
 },
 "ARGXanWallCreeper4BBA": {
-"triangles": 1202,
+"triangles": 560,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 107.8,
 -4.4,
-188.5
+219.4
 ],
-"radius": 165.3
-},
-"ARGXanWallCreeper4CEF": {
-"triangles": 1192,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-103.8,
--3.7,
-141.4
-],
-"radius": 143.5
+"radius": 147.5
 },
 "ARGXanWallCreeper4D32": {
 "triangles": 212,
@@ -9961,19 +9981,6 @@
 46.5
 ],
 "radius": 102.9
-},
-"ARGXanWallCreeper4D69": {
-"triangles": 1462,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-117.7,
--4.6,
-151.6
-],
-"radius": 168.3
 },
 "ARGXanWallCreeper4E17": {
 "triangles": 292,
@@ -10023,18 +10030,31 @@
 ],
 "radius": 108.4
 },
-"ARGXanWallCreeper5720": {
-"triangles": 1304,
+"ARGXanWallCreeper5539": {
+"triangles": 1176,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-109.8,
--3.4,
-154.5
+97.1,
+-3.1,
+148.3
 ],
-"radius": 157.1
+"radius": 155.0
+},
+"ARGXanWallCreeper59D6": {
+"triangles": 1330,
+"sheets": [
+"XanLeaf",
+"XanRoot"
+],
+"middle": [
+98.7,
+-3.4,
+163.2
+],
+"radius": 156.7
 },
 "ARGXanWallCreeper59E4": {
 "triangles": 212,
@@ -10049,33 +10069,57 @@
 "radius": 110.6
 },
 "ARGXanWallCreeper5CA7": {
-"triangles": 660,
+"triangles": 312,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 54.7,
 -2.7,
-200.2
+226.9
 ],
-"radius": 120.7
+"radius": 101.1
 },
 "ARGXanWallCreeper5CB1": {
-"triangles": 1188,
+"triangles": 696,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+122.2,
+-2.8,
+150.9
+],
+"radius": 150.0
+},
+"ARGXanWallCreeper5E06": {
+"triangles": 1526,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-122.2,
--2.8,
-139.0
+131.9,
+-4.6,
+146.4
 ],
-"radius": 155.4
+"radius": 182.2
 },
-"ARGXanWallCreeper5EEE": {
-"triangles": 1304,
+"ARGXanWallCreeper6216": {
+"triangles": 1462,
+"sheets": [
+"XanLeaf",
+"XanRoot"
+],
+"middle": [
+117.7,
+-4.6,
+151.6
+],
+"radius": 168.3
+},
+"ARGXanWallCreeper6243": {
+"triangles": 1290,
 "sheets": [
 "XanLeaf",
 "XanRoot"
@@ -10087,109 +10131,128 @@
 ],
 "radius": 161.5
 },
-"ARGXanWallCreeper62F5": {
-"triangles": 1356,
+"ARGXanWallCreeper6255": {
+"triangles": 1426,
 "sheets": [
 "XanLeaf",
 "XanRoot"
+],
+"middle": [
+133.7,
+-3.4,
+150.6
+],
+"radius": 177.9
+},
+"ARGXanWallCreeper62F5": {
+"triangles": 696,
+"sheets": [
+"XanLeaf"
 ],
 "middle": [
 111.7,
 -4.6,
-181.9
+231.1
 ],
-"radius": 171.5
+"radius": 143.1
 },
 "ARGXanWallCreeper66AC": {
-"triangles": 1094,
+"triangles": 560,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 94.6,
 -5.5,
-132.5
+148.6
 ],
-"radius": 134.6
+"radius": 126.3
 },
 "ARGXanWallCreeper68A9": {
-"triangles": 912,
+"triangles": 444,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 79.7,
 -2.2,
-197.6
+217.9
 ],
-"radius": 141.4
+"radius": 127.9
 },
 "ARGXanWallCreeper6A68": {
-"triangles": 890,
+"triangles": 548,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
-86.3,
+85.4,
 -2.9,
-193.0
+198.6
 ],
-"radius": 143.1
+"radius": 138.7
 },
 "ARGXanWallCreeper6B37": {
-"triangles": 1322,
+"triangles": 656,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 94.9,
 -2.7,
-185.5
+197.0
 ],
-"radius": 162.1
+"radius": 154.2
 },
-"ARGXanWallCreeper70AD": {
-"triangles": 1034,
+"ARGXanWallCreeper7047": {
+"triangles": 1220,
 "sheets": [
 "XanLeaf",
 "XanRoot"
+],
+"middle": [
+108.2,
+-3.5,
+162.1
+],
+"radius": 154.4
+},
+"ARGXanWallCreeper70AD": {
+"triangles": 536,
+"sheets": [
+"XanLeaf"
 ],
 "middle": [
 109.5,
 -3.7,
-129.9
+147.9
 ],
-"radius": 150.5
+"radius": 141.1
 },
-"ARGXanWallCreeper7283": {
-"triangles": 1524,
+"ARGXanWallCreeper7401": {
+"triangles": 1450,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-130.2,
--2.0,
-144.3
+121.2,
+-2.9,
+163.7
 ],
-"radius": 190.5
+"radius": 175.2
 },
 "ARGXanWallCreeper76B5": {
-"triangles": 738,
+"triangles": 336,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
-87.8,
+86.2,
 -2.5,
-166.1
+193.1
 ],
-"radius": 130.4
+"radius": 113.6
 },
 "ARGXanWallCreeper783F": {
 "triangles": 48,
@@ -10203,31 +10266,30 @@
 ],
 "radius": 95.9
 },
-"ARGXanWallCreeper79DA": {
-"triangles": 1340,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-116.5,
--2.0,
-140.0
-],
-"radius": 181.6
-},
 "ARGXanWallCreeper7C0E": {
-"triangles": 1918,
+"triangles": 952,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 179.6,
 -3.2,
-124.5
+146.8
 ],
-"radius": 212.5
+"radius": 204.3
+},
+"ARGXanWallCreeper7D12": {
+"triangles": 1134,
+"sheets": [
+"XanLeaf",
+"XanRoot"
+],
+"middle": [
+96.2,
+-2.1,
+154.6
+],
+"radius": 150.8
 },
 "ARGXanWallCreeper7D49": {
 "triangles": 200,
@@ -10241,57 +10303,79 @@
 ],
 "radius": 189.4
 },
-"ARGXanWallCreeper7DB7": {
-"triangles": 1166,
+"ARGXanWallCreeper7D65": {
+"triangles": 1224,
 "sheets": [
 "XanLeaf",
 "XanRoot"
+],
+"middle": [
+116.5,
+-3.8,
+146.9
+],
+"radius": 178.3
+},
+"ARGXanWallCreeper7DB7": {
+"triangles": 620,
+"sheets": [
+"XanLeaf"
 ],
 "middle": [
 90.6,
 -6.8,
-123.3
+140.5
 ],
-"radius": 138.7
+"radius": 128.9
 },
 "ARGXanWallCreeper7F6C": {
-"triangles": 814,
+"triangles": 436,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 79.0,
 -4.9,
-217.4
+233.8
 ],
-"radius": 118.5
+"radius": 108.8
 },
 "ARGXanWallCreeper8093": {
-"triangles": 1068,
+"triangles": 600,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 82.0,
 -4.6,
-190.7
+197.3
 ],
-"radius": 143.3
+"radius": 138.6
 },
-"ARGXanWallCreeper8342": {
-"triangles": 696,
+"ARGXanWallCreeper822E": {
+"triangles": 1372,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
+130.2,
+-2.0,
+168.0
+],
+"radius": 177.9
+},
+"ARGXanWallCreeper8342": {
+"triangles": 408,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
 77.1,
 -3.4,
-129.8
+145.3
 ],
-"radius": 124.1
+"radius": 115.1
 },
 "ARGXanWallCreeper84AB": {
 "triangles": 260,
@@ -10317,50 +10401,47 @@
 ],
 "radius": 122.0
 },
-"ARGXanWallCreeper8923": {
-"triangles": 1290,
+"ARGXanWallCreeper8C04": {
+"triangles": 1138,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-105.8,
--1.8,
-154.6
+94.5,
+-3.7,
+167.5
 ],
-"radius": 161.5
+"radius": 149.4
 },
 "ARGXanWallCreeper8CCB": {
-"triangles": 1190,
+"triangles": 656,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 103.1,
 -2.3,
-123.4
+136.3
 ],
-"radius": 157.1
+"radius": 150.4
 },
 "ARGXanWallCreeper8E9E": {
-"triangles": 1054,
+"triangles": 568,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 78.8,
 -4.6,
-180.6
+241.1
 ],
-"radius": 156.3
+"radius": 119.9
 },
 "ARGXanWallCreeper8EFB": {
-"triangles": 1178,
+"triangles": 584,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 108.2,
@@ -10370,36 +10451,21 @@
 "radius": 154.5
 },
 "ARGXanWallCreeper90C5": {
-"triangles": 1340,
+"triangles": 572,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 110.0,
 -3.2,
-186.7
+187.4
 ],
-"radius": 168.8
-},
-"ARGXanWallCreeper91CE": {
-"triangles": 1494,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-130.9,
--3.7,
-157.2
-],
-"radius": 180.5
+"radius": 168.3
 },
 "ARGXanWallCreeper9214": {
-"triangles": 1026,
+"triangles": 672,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 104.0,
@@ -10407,45 +10473,6 @@
 205.1
 ],
 "radius": 146.8
-},
-"ARGXanWallCreeper922B": {
-"triangles": 1534,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-131.9,
--4.6,
-145.6
-],
-"radius": 182.7
-},
-"ARGXanWallCreeper9347": {
-"triangles": 1272,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-109.5,
--2.0,
-151.5
-],
-"radius": 158.4
-},
-"ARGXanWallCreeper97B8": {
-"triangles": 1330,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-98.7,
--3.4,
-163.2
-],
-"radius": 156.7
 },
 "ARGXanWallCreeper9935": {
 "triangles": 276,
@@ -10460,10 +10487,9 @@
 "radius": 113.8
 },
 "ARGXanWallCreeper9AEC": {
-"triangles": 1378,
+"triangles": 724,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 132.5,
@@ -10473,23 +10499,21 @@
 "radius": 173.7
 },
 "ARGXanWallCreeper9B1A": {
-"triangles": 1254,
+"triangles": 768,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 120.5,
 -7.2,
-125.9
+142.8
 ],
-"radius": 157.8
+"radius": 149.6
 },
 "ARGXanWallCreeper9BA5": {
-"triangles": 856,
+"triangles": 484,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 89.5,
@@ -10510,6 +10534,32 @@
 ],
 "radius": 131.6
 },
+"ARGXanWallCreeper9F66": {
+"triangles": 1450,
+"sheets": [
+"XanLeaf",
+"XanRoot"
+],
+"middle": [
+117.7,
+-4.6,
+146.8
+],
+"radius": 171.4
+},
+"ARGXanWallCreeperA04A": {
+"triangles": 1326,
+"sheets": [
+"XanLeaf",
+"XanRoot"
+],
+"middle": [
+109.2,
+-6.1,
+157.4
+],
+"radius": 159.7
+},
 "ARGXanWallCreeperA291": {
 "triangles": 252,
 "sheets": [
@@ -10523,49 +10573,84 @@
 "radius": 100.9
 },
 "ARGXanWallCreeperA412": {
-"triangles": 708,
+"triangles": 324,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 70.5,
 -4.3,
-204.9
+236.8
 ],
-"radius": 125.7
+"radius": 105.8
 },
 "ARGXanWallCreeperA706": {
-"triangles": 654,
+"triangles": 180,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 53.2,
 -2.6,
-199.0
+252.3
 ],
-"radius": 132.1
+"radius": 90.6
 },
-"ARGXanWallCreeperB213": {
-"triangles": 924,
+"ARGXanWallCreeperADEB": {
+"triangles": 1304,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-73.4,
--4.4,
-201.0
+109.8,
+-3.4,
+154.5
 ],
-"radius": 130.3
+"radius": 157.1
 },
-"ARGXanWallCreeperB5AB": {
-"triangles": 818,
+"ARGXanWallCreeperAFB4": {
+"triangles": 1304,
 "sheets": [
 "XanLeaf",
 "XanRoot"
+],
+"middle": [
+105.8,
+-1.8,
+154.6
+],
+"radius": 161.5
+},
+"ARGXanWallCreeperAFEB": {
+"triangles": 1524,
+"sheets": [
+"XanLeaf",
+"XanRoot"
+],
+"middle": [
+130.2,
+-2.0,
+144.3
+],
+"radius": 190.5
+},
+"ARGXanWallCreeperB213": {
+"triangles": 552,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+73.4,
+-4.4,
+204.1
+],
+"radius": 128.0
+},
+"ARGXanWallCreeperB5AB": {
+"triangles": 464,
+"sheets": [
+"XanLeaf"
 ],
 "middle": [
 70.4,
@@ -10575,49 +10660,45 @@
 "radius": 126.5
 },
 "ARGXanWallCreeperBC22": {
-"triangles": 796,
+"triangles": 412,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 84.8,
 -2.1,
-136.2
+155.0
 ],
-"radius": 123.8
+"radius": 113.5
 },
 "ARGXanWallCreeperC149": {
-"triangles": 892,
+"triangles": 436,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 71.9,
 -3.7,
-204.3
+233.9
 ],
-"radius": 138.8
+"radius": 121.1
 },
 "ARGXanWallCreeperC360": {
-"triangles": 932,
+"triangles": 572,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
-81.3,
+80.6,
 -2.6,
 133.6
 ],
-"radius": 127.9
+"radius": 127.4
 },
 "ARGXanWallCreeperC477": {
-"triangles": 1202,
+"triangles": 656,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 91.7,
@@ -10627,121 +10708,78 @@
 "radius": 169.7
 },
 "ARGXanWallCreeperC48A": {
-"triangles": 772,
+"triangles": 316,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 52.4,
 -3.3,
-203.2
+235.1
 ],
-"radius": 116.1
+"radius": 93.2
 },
 "ARGXanWallCreeperC769": {
-"triangles": 814,
+"triangles": 472,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 72.0,
 -3.7,
-134.9
+149.0
 ],
-"radius": 123.8
+"radius": 116.5
 },
-"ARGXanWallCreeperC833": {
-"triangles": 1372,
+"ARGXanWallCreeperCBB5": {
+"triangles": 1210,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-130.2,
--2.0,
-168.0
+108.2,
+-3.5,
+162.1
 ],
-"radius": 177.9
+"radius": 154.4
 },
-"ARGXanWallCreeperCB04": {
-"triangles": 670,
+"ARGXanWallCreeperCE29": {
+"triangles": 1494,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-64.4,
--3.6,
-136.1
+130.9,
+-3.7,
+157.2
 ],
-"radius": 106.4
-},
-"ARGXanWallCreeperCDB0": {
-"triangles": 1450,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-121.2,
--2.9,
-163.7
-],
-"radius": 175.2
+"radius": 180.5
 },
 "ARGXanWallCreeperCEC7": {
-"triangles": 726,
+"triangles": 408,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 85.5,
 -2.1,
-130.8
+136.7
 ],
-"radius": 130.8
-},
-"ARGXanWallCreeperD19E": {
-"triangles": 1426,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-133.7,
--3.4,
-150.6
-],
-"radius": 177.9
-},
-"ARGXanWallCreeperD2D8": {
-"triangles": 1108,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-104.5,
--2.1,
-147.2
-],
-"radius": 161.6
+"radius": 127.3
 },
 "ARGXanWallCreeperD345": {
-"triangles": 764,
+"triangles": 308,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 52.4,
 -3.3,
-203.1
+232.1
 ],
-"radius": 116.0
+"radius": 95.0
 },
 "ARGXanWallCreeperD4F4": {
 "triangles": 188,
@@ -10756,84 +10794,42 @@
 "radius": 175.0
 },
 "ARGXanWallCreeperD982": {
-"triangles": 442,
+"triangles": 76,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 13.9,
 -16.0,
-200.2
+236.6
 ],
-"radius": 93.6
-},
-"ARGXanWallCreeperDADA": {
-"triangles": 1526,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-131.9,
--4.6,
-146.4
-],
-"radius": 182.2
-},
-"ARGXanWallCreeperDB2C": {
-"triangles": 1302,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-91.3,
--2.6,
-156.0
-],
-"radius": 151.9
-},
-"ARGXanWallCreeperDD83": {
-"triangles": 1450,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-121.2,
--2.9,
-163.8
-],
-"radius": 175.2
+"radius": 60.6
 },
 "ARGXanWallCreeperDDB9": {
-"triangles": 746,
+"triangles": 392,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 81.0,
 -2.9,
-137.5
+154.5
 ],
-"radius": 122.7
+"radius": 113.5
 },
 "ARGXanWallCreeperE139": {
-"triangles": 522,
+"triangles": 168,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 51.0,
 -1.4,
-134.7
+166.6
 ],
-"radius": 111.1
+"radius": 88.1
 },
-"ARGXanWallCreeperE16A": {
+"ARGXanWallCreeperE2F0": {
 "triangles": 1298,
 "sheets": [
 "XanLeaf",
@@ -10847,56 +10843,40 @@
 "radius": 159.7
 },
 "ARGXanWallCreeperE669": {
-"triangles": 438,
+"triangles": 132,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 47.3,
 -2.2,
-170.6
+212.1
 ],
-"radius": 112.3
-},
-"ARGXanWallCreeperE9F0": {
-"triangles": 1224,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-116.5,
--3.8,
-146.9
-],
-"radius": 178.3
+"radius": 82.9
 },
 "ARGXanWallCreeperEA29": {
-"triangles": 998,
+"triangles": 500,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 124.3,
 -5.5,
-155.0
+197.4
 ],
-"radius": 168.9
+"radius": 147.4
 },
 "ARGXanWallCreeperEC14": {
-"triangles": 1906,
+"triangles": 964,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 178.0,
 -5.3,
-124.2
+130.7
 ],
-"radius": 213.0
+"radius": 210.5
 },
 "ARGXanWallCreeperF2ED": {
 "triangles": 208,
@@ -10910,57 +10890,68 @@
 ],
 "radius": 94.2
 },
-"ARGXanWallCreeperF3AE": {
-"triangles": 1138,
-"sheets": [
-"XanLeaf",
-"XanRoot"
-],
-"middle": [
-94.5,
--3.7,
-167.5
-],
-"radius": 149.4
-},
 "ARGXanWallCreeperF437": {
-"triangles": 998,
+"triangles": 464,
 "sheets": [
-"XanLeaf",
-"XanRoot"
+"XanLeaf"
 ],
 "middle": [
 100.5,
 -4.4,
-208.1
+225.1
 ],
-"radius": 144.5
+"radius": 134.6
 },
-"ARGXanWallCreeperF5E7": {
-"triangles": 1326,
+"ARGXanWallCreeperF464": {
+"triangles": 1108,
 "sheets": [
 "XanLeaf",
 "XanRoot"
 ],
 "middle": [
-109.2,
--6.1,
-157.4
+104.5,
+-2.1,
+147.2
 ],
-"radius": 159.7
+"radius": 161.6
 },
-"ARGXanWallCreeperFC80": {
-"triangles": 1430,
+"ARGXanWallCreeperF95A": {
+"triangles": 1302,
 "sheets": [
 "XanLeaf",
 "XanRoot"
+],
+"middle": [
+91.3,
+-2.6,
+156.0
+],
+"radius": 151.9
+},
+"ARGXanWallCreeperFB30": {
+"triangles": 1534,
+"sheets": [
+"XanLeaf",
+"XanRoot"
+],
+"middle": [
+131.9,
+-4.6,
+145.6
+],
+"radius": 182.7
+},
+"ARGXanWallCreeperFC80": {
+"triangles": 704,
+"sheets": [
+"XanLeaf"
 ],
 "middle": [
 103.0,
 -2.6,
-203.9
+220.1
 ],
-"radius": 156.7
+"radius": 147.7
 },
 "ARGXanWallD315": {
 "triangles": 470,
@@ -11208,7 +11199,7 @@
 ],
 "radius": 150.8
 },
-"ARGXanWorkpiece32BA": {
+"ARGXanWorkpiece0F69": {
 "triangles": 5776,
 "sheets": [
 "XanDry",
@@ -11219,9 +11210,9 @@
 "middle": [
 -3.2,
 5.8,
-44.0
+39.4
 ],
-"radius": 101.8
+"radius": 99.9
 },
 "ARGXanWorksLadder1F60": {
 "triangles": 1174,

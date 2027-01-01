@@ -6,41 +6,41 @@
   "stair-street-12.jpg"
  ],
  "renders_sha": [
-  "eefcca25866dae3ef6a2eb631fe1f50defb97800519805eb4c16fc8620c8ac77",
-  "0b39398ec5f08b7e6e3bf5d641be2d27d23b5b6ff1e654543b6e7fd6bfd2f45b"
+  "ce9829ef8e45f2c4e0502a3d4d15a445f580e0d7f6dc2f426cd9bd0037b6807e",
+  "9ac400813e368b41c419f95a7f07784414a61947abf8b29661208c7b2f68945d"
  ],
  "whole": {
-  "says": "Wall, frieze, ceiling, counter and shelves are the study's level; the serpent head is richer; the working clutter round the bench is thinner and floor barer",
-  "score": 95
+  "says": "shell, frieze and counter are the study's equal; ours reads less as a working carver's shop: few tools and half-done pieces, card-leaf crates, barer floor",
+  "score": 90
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Painted serpent frieze with tile grid, moulded stone string course, ceiling beam end, coursed wall with red joints",
    "ours": [
-    2.0,
-    0.8,
-    4.6,
-    3.3
+    0,
+    0.5,
+    2.5,
+    3.4
    ],
    "render": 1,
-   "there": "Serpent frieze, string course, beam end, coursed wall, a hanging cord",
-   "says": "Level: same relief, courses and joints; cord and herbs are stand-ins",
-   "score": 98
+   "there": "frieze, string course, wall, ledge corner",
+   "says": "level; the hung stand-in crosses it",
+   "score": 100
   },
   {
    "square": "A2",
    "shows": "Frieze, ceiling slab with rods, beam, hung herb bunch",
    "ours": [
-    2.2,
+    2.6,
     0,
-    4.8,
+    5.0,
     3
    ],
    "render": 1,
-   "there": "Frieze, slatted ceiling, beam, ashlar, hanging cord",
-   "says": "Level in form, edges and wear",
-   "score": 98
+   "there": "frieze, ceiling rods, beam, hung stand-in",
+   "says": "level in the frieze tiles, ceiling rods and beam edges",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Lantern under the beam, frieze turning the corner",
-   "says": "Level; lantern is the game's own",
-   "score": 98
+   "there": "frieze, beam, hanging lantern",
+   "says": "level in the lantern frame, beam and frieze relief",
+   "score": 100
   },
   {
    "square": "A4",
@@ -66,106 +66,106 @@
     3
    ],
    "render": 1,
-   "there": "Frieze, ceiling boards and ashlar, hung stand-in",
-   "says": "Level; hung food not counted",
-   "score": 98
+   "there": "frieze, ceiling, hung stand-in",
+   "says": "level in what is built",
+   "score": 100
   },
   {
    "square": "B1",
    "shows": "Window in stone surround, plank board with two ordered rows of real chisels, carved fish",
    "ours": [
     0,
-    2.7,
-    2.9,
-    6.3
+    2.8,
+    3.5,
+    6.4
    ],
    "render": 1,
-   "there": "Window surround stones, ashlar, tool rail",
-   "says": "Stonework level; the study's tool board is noted as not counted",
-   "score": 96
+   "there": "window surround, ashlar, tool board stand-in",
+   "says": "level; the study's carved fish stands on the stump that is left out",
+   "score": 97
   },
   {
    "square": "B2",
    "shows": "Tool board with mallets and chisels, three coils of rope on pegs, shelf end and lantern",
    "ours": [
-    1.2,
-    2.7,
-    5.2,
-    5.6
+    2.3,
+    2.9,
+    5.4,
+    6
    ],
    "render": 1,
-   "there": "Tool rail, rope coil, woven hanging, shelf end with candles",
-   "says": "Wall and shelf level; tools and hanging not counted",
-   "score": 96
+   "there": "ashlar, tool board, woven hanging, shelf niche with wares",
+   "says": "level in wall and shelves",
+   "score": 98
   },
   {
    "square": "B3",
    "shows": "Stone shelves full of figurines, skulls, pots and cups; patterned weaving; counter with tools and two lanterns; crates",
    "ours": [
-    3.6,
-    3,
-    7,
+    4.5,
+    3.5,
+    7.2,
     6.8
    ],
    "render": 1,
-   "there": "Candle-lit stone shelves close set with jars and carvings, counter with lanterns, hanging",
-   "says": "As full and deep as the study's",
-   "score": 97
+   "there": "shelf niche of pots, counter with lanterns and wares, shelf ends",
+   "says": "study has rows of small carved pieces and tools on the counter; ours has repeated pots and few worked things",
+   "score": 93
   },
   {
    "square": "B4",
    "shows": "Two stone shelves with carved figurines, a clay spider, dish; arrows in a pot, two pickaxes, jug",
    "ours": [
-    6.7,
-    3.8,
+    6.8,
+    4,
     9.6,
     7.4
    ],
    "render": 1,
-   "there": "Two stone shelves on brackets with carvings, grain crates below",
-   "says": "Shelves level; crates give depth where the study leans picks, their grain lid flatter",
-   "score": 96
+   "there": "two stone shelves of carved figures, crates of green goods",
+   "says": "shelves level; the crates are heaped with flat green cards and nothing leans in the corner as the picks and arrows do",
+   "score": 87
   },
   {
    "square": "C1",
    "shows": "Hearth between stone blocks: copper pan over glowing coals, stump with carved fish, stone lump",
    "ours": [
     0,
-    6.4,
-    2.9,
+    7,
+    3,
     10
    ],
    "render": 1,
-   "there": "Pan over logs between hearth blocks, patterned basket",
-   "says": "Blocks level; hearth bed has pale logs and no coals or stone lump",
-   "score": 95
+   "there": "hearth blocks, pan over logs, basket",
+   "says": "ours has plainer faceted blocks and no broken stone or bed of embers about the pan",
+   "score": 91
   },
   {
    "square": "C2",
    "shows": "Carver's stone bench with half-carved serpent head, chisels, mallet, heap of stone chips, coiled basket ring",
    "ours": [
     2.6,
-    5,
+    5.1,
     4.9,
-    9.4
+    9.2
    ],
    "render": 1,
-   "there": "Large half-carved serpent head on a stone slab bench with chips and small tools",
-   "says": "Head richer than the study's; the bench does not read as worked: tools barely seen, few chips on it, no mallet",
-   "score": 93
+   "there": "large carved serpent head on a slab bench with mallet and offcuts",
+   "says": "head is rich; bench slab is smooth and marbled and holds no chisels or chips, with thin litter below",
+   "score": 88
   },
   {
    "square": "C3",
    "shows": "Stone counter with painted serpent panel, moulded top and base",
    "ours": [
     4.5,
-    5.8,
+    6,
     7.6,
-    9.6
+    9.8
    ],
    "render": 1,
-   "there": "Painted serpent counter with moulded top and base",
-   "says": "Neither richer: same painted panel, mouldings and wear",
+   "there": "painted stone counter",
+   "says": "level in painted panel, mouldings, edges and wear",
    "score": 100
   },
   {
@@ -173,15 +173,15 @@
    "shows": "Two woven rush mats, clay pot, basket of stone chips, tall two-handled jar, big baskets",
    "ours": [
     7.3,
-    5.6,
+    6.3,
     10,
     10
    ],
    "render": 1,
-   "there": "Grain crates, barrel, two grain baskets, one mat, open flagstones",
-   "says": "Study packs jars and baskets along the wall with two big mats; ours has more bare floor and flat grain lids",
-   "score": 92
+   "there": "flagged floor, mat, crates, barrel, baskets of grain",
+   "says": "floor level; corner is emptier than the study's row of goods and the grain is a smooth dome",
+   "score": 88
   }
  ],
- "whole_sha": "8bc74a17fb1b7355bc2fc9701a2512dc815f941ad5cd2823bbbb1137b3b06293"
+ "whole_sha": "1d84b65cd0ca6a7a1c6156d3f0ba8fc29d8605e2c9a71d793350b8c651f07208"
 }

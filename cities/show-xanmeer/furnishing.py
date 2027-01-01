@@ -310,3 +310,8 @@ add('QuarryCave', t('board-w', "mason's tool board", 'dressing', {'hung': 's', '
 add('LampRooms', t('ropes-s2', 'rope coils on a rail', 'dressing', {'hung': 's', 'in': 'zone:B', 'along': .22, 'height': 1.9}, 'for lowering jars'), t('board-s2', "mason's tool board", 'dressing', {'hung': 's', 'in': 'zone:B', 'along': .80, 'height': 1.9}, 'for prising crates'))
 gone('MiddleStreet', 'loom')
 gone('LampRooms', 'board-s2'); gone('WaterHall', 't-row-1')
+add('CookRow', t('plates', 'plate rail', 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .52, 'height': 1.8}, 'the plates of the whole hamlet'), t('tools-c', "mason's tool board", 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .30, 'height': 1.9}, 'knives, hooks and a cleaver'))
+
+full('CarverShop', 'counter', 'the carver', 'beads of stone, two lamps, chisels and what he was weighing', 'lantern', 'lantern', 'chisel', 'hammer', 'ingot malachite', 'bowl:2', 'coin', 'gem emerald', 'chisel', 'beaker:3', 'beaker:4', kind='for sale')
+full('ElderHouse', 'niche-2', 'the elder', 'lights, shells and herbs before the old faces', 'turtle shell', 'candle', 'serpent feathers', 'beaker', 'shell', 'doll turtle', 'bottle:3', 'candle', 'amber bee', kind='offerings'); full('ElderHouse', 'niche-1', 'the elder', 'her book, feathers and a light', TITLES['Songs of the Stone-Nest People'], 'serpent feathers', 'candle', 'doll turtle', 'beaker:3', 'shell', 'bottle:3', kind='offerings')
+gone('QuarryCave', 'stool-m')

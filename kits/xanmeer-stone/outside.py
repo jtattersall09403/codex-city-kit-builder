@@ -94,7 +94,7 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
     for i in range(k):
         z = h-i*r; y = -i*going; q = cuts(R, w, 1.35, .2) if k <= 40 else [0, w]
         for s, e in zip(q, q[1:]):
-            t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*(.7 if state == 'whole' else 1.5); o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random()+(.13*R.random() if R.random() < .24 else 0) if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
+            t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*.9; o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random()+(.13*R.random() if R.random() < .24 else 0) if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
             f = [(a, y+.03, z+dz), (a, y-going+c, z+dz), (a, y-going, z-c+dz), (a, y-going, z-r-.02)]; F = [(b, *v[1:]) for v in f]; run = [0, going-c, going-c+c*1.4, going+r]
             for j in range(3): m.quad(SLAB, f[j+1], F[j+1], F[j], f[j], [g(a, -run[j+1]), g(b, -run[j+1]), g(b, -run[j]), g(a, -run[j])], t*(1. if j < 2 else np.array([.42, .42, .86, .86])))
     m.steps = [(0, -(i+.5)*going, h-i*r-.3, w, going, .6, 0.) for i in range(k)]+[(g*(w/2+cheeks/2), -(i+1)*going, h-i*r+.0-.5, cheeks, 2*going, 1.5, 0.) for i in range(0, k, 2) for g in ((-1, 1) if cheeks else ())]       # for a check that reads boxes only
@@ -111,7 +111,7 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
 
 def newel(w=.72, h=.95, who='old', seed=1):
     """The block that ends a stair's side, and carries a head or a bowl."""
-    m = Mesh(); R = random.Random(f'newel{w}{h}{seed}'); block(m, (0, 0, 0), (w+.14, w+.14, .20), None, .035, 'd', R=R); block(m, (0, 0, .20), (w, w, h-.40), None, .03, 'du', R=R, taper=.04); block(m, (0, 0, h-.20), (w+.10, w+.10, .20), None, .035, 'd', R=R); m.solid((0, 0, h/2), (w+.08, w+.08, h)); return weather(m)
+    m = Mesh(); R = random.Random(f'newel{w}{h}{seed}'); block(m, (0, 0, 0), (w+.14, w+.14, .20), None, .035, 'd', R=R); block(m, (0, 0, .17), (w, w, h-.33), None, .03, 'du', R=R, taper=.04); block(m, (0, 0, h-.20), (w+.10, w+.10, .20), None, .035, 'd', R=R); m.solid((0, 0, h/2), (w+.08, w+.08, h)); return weather(m)
 
 
 def paving(w=2*U, d=2*U, seed=1, lie=.010):
@@ -201,7 +201,7 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
                 w_ = R.uniform(.35, .95); hh_ = parapet*R.choice((.35, .6, .85, 1.1)); nn_ = np.array([u[1], -u[0]]); c_ = a+u*(t_+w_/2)-nn_*.18
                 if R.random() > .18: broken(m, (*c_, z+.20), (w_, R.uniform(.34, .48), hh_), rot(math.atan2(u[1], u[0])+R.uniform(-.06, .06)), R, tone=R.uniform(.66, .88), snaps=R.randint(1, 3))
                 t_ += w_*R.uniform(.96, 1.12)
-        else: course(m, a-u*.02*(shut or i > 0), a+u*(L-(.44 if shut or i < k-1 else 0)), z+.215, parapet+.005, .02, .42, R, 1.25, .030, 'd', loose*.35, gone*.35, rough=rough*.7, gap=.002)
+        else: course(m, a-u*.02*(shut or i > 0), a+u*(L-(.44 if shut or i < k-1 else 0)), z+.215, parapet+.005, .02, .42, R, 1.25, .030, 'd', loose*.3, 0., rough=rough*.5, gap=.002)
         n = max(1, round(L/(2.4*U)))
         for j in range(n+(0 if shut else 1)): q = a+u*(.20+(L-.4)*j/n)+np.array([-u[1], u[0]])*.20; block(m, (*q, z+.24), (.52, .52, parapet+.12), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough); block(m, (*q, z+.24+parapet+.12), (.34, .34, .16), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough)       # stepped posts
     for i in range(k): a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); nn = np.array([u[1], -u[0]]); q = [(*(a-nn*.09), z-.12), (*(e-nn*.09), z-.12), (*(e-nn*.09), z+.34), (*(a-nn*.09), z+.34)]; m.quad('XanRock', *q, None, .34); m.quad('XanRock', (*(a-nn*.30), z+.235), (*(e-nn*.30), z+.235), (*(e+nn*.20), z+.235), (*(a+nn*.20), z+.235), None, .30); m.quad('XanRock', (*(a+nn*.20), z+.012), (*(e+nn*.20), z+.012), (*(e-nn*.30), z+.012), (*(a-nn*.30), z+.012), None, .30)
@@ -249,7 +249,7 @@ def channel(L=2*U, w=.55, seed=1, spout=False, mouth=None):
     for s in (-1, 1): course(m, (0, s*(w/2+.17)+.17), (L, s*(w/2+.17)+.17), 0, .40, 0, .34, R, 1.1, .035, 'd', .015, rough=.1); m.solid((L/2, s*(w/2+.17), .2), (L, .34, .4))
     m.quad(SLAB, (0, -w/2-.05, .12), (L, -w/2-.05, .12), (L, w/2+.05, .12), (0, w/2+.05, .12), None, np.array([.24, .30, .27])); m.solid((L/2, 0, 0), (L, w, .24)); g_ = np.random.default_rng(seed+5)
     from lite.hearth import lump
-    for i in range(int(L*7)): r_ = g_.uniform(.025, .075); lump(m, np.array((g_.uniform(.05, L-.05), g_.uniform(-w/2+.06, w/2-.06), .12+r_*.2)), (r_*1.3, r_, r_*.7), SLAB, None, g_, g_.uniform(.45, .9), 6)      # what the spring has carried down
+    for i in range(int(L*1.2)): r_ = g_.uniform(.02, .045); lump(m, np.array((g_.uniform(.05, L-.05), g_.uniform(-w/2+.06, w/2-.06), .12+r_*.2)), (r_*1.3, r_, r_*.7), SLAB, None, g_, g_.uniform(.45, .9), 6)      # what the spring has carried down
     if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*((mouth or w-.04)/2+w/2+.14)/2, .14), (1.0, w/2+.14-(mouth or w-.04)/2, .31), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2)); [block(m, (L+a, 0, z), (b, w+.28-.02*i, .275), None, .03, 'd', R=R, rough=.05) for i, (a, b, z) in enumerate(((.02, 1.56, -.335), (-.13, 1.26, -.61), (-.28, .96, -.885)))]; [block(m, (L+a-.04, 0, z), (b-.10, w+.17, .36), None, .01, 'ud', R=R, rough=0, tone=.6) for a, b, z in ((.02, 1.56, -.37), (-.13, 1.26, -.64), (-.28, .96, -.87))]      # three courses that step out of the wall and carry the spout
     return weather(m)
 
@@ -264,10 +264,10 @@ def mooring(seed=1):
     m = Mesh(); R = random.Random(f'mooring{seed}'); block(m, (0, 0, -.3), (.42, .42, .78), None, .06, 'd', R=R); block(m, (0, 0, .48), (.32, .32, .10), None, .02, 'du', R=R); block(m, (0, 0, .58), (.46, .46, .22), None, .07, '', R=R); m.solid((0, 0, .25), (.44, .44, 1.1)); craft.turns(m, (0, 0, .53), (0, 0, 1), .33, .33, 3, .022, look.REED, 'rope', up=(1, 0, 0)); return weather(m)
 
 
-def wall_creeper(L=3., h=2.4, seed=1, full=.8, long=False):
+def wall_creeper(L=3., h=2.4, seed=1, full=.8, long=False, stems=False):
     """Green that hangs over a step's edge, on a run that starts at the origin and looks towards -y. A model of its own, laid on any tier."""
     m = Mesh(); f = Face((0, -.24, 0), (L, -.24, 0), (0, -.24, h), (L, -.24, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1, deep=.5); climber.spill(m, f, .1, L-.1, c, drop=min(h*.92, 3.2) if long else min(h*.8, 1.9), back=.35, seed=seed)
-    if h > 1.2:                                                 # and the old wood it hangs from, down the face
+    if stems:                                                   # and the old wood it hangs from, down the face
         from lite import grown
         G = grown.wall((0, -.10, 0), (1, 0, 0), (0, -1, 0)); g = np.random.default_rng(seed+3)
         for i in range(max(2, round(L/1.1))): grown.grip(m, G, (L*(i+g.uniform(.25, .75))/max(2, round(L/1.1)), h-.02), look.BARK, r=float(g.uniform(.018, .034)), long=h*float(g.uniform(.45, .8)), way=(float(g.uniform(-.3, .3)), -1), pull=(0, -1), seed=seed*7+i, forks=2, wander=.3, grip=.15, moss=.3, near=False, hair=False, bounds=(0, L, .1, h+.1), head=.1)
@@ -416,8 +416,8 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     from lite import hollow
     st = wares.dyes(paint.CLOTHS, 'XanCloth'); m = Mesh(); g = np.random.default_rng(seed); t, h, o = over; top = .26+h
     line = hollow.curve([(0, t+.06, top-back), (0, t+.05, top-.08), (0, t-.02, top+.022), (0, .04, top+.026), (0, -.045, top-.05), (0, -.06, .38), (0, -o-.01, .290), (0, -o-.075, .20), (0, -o-.085, .22-front*.55), (0, -o-.07, .22-front)], .075)[0]
-    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]; run /= run[-1]; n = max(10, round(w/.085)); X = np.linspace(-w/2, w/2, n); hang = np.clip((.2-line[:, 2])/front, 0, 1); inner = np.clip((line[:, 1]-t*.6)/t, 0, 1)*.5; f = np.maximum(hang, inner); ph = g.uniform(0, 6, 3)
-    fold = lambda x, k: (.030*math.sin(13*x+ph[0]+.8*math.sin(3*x+ph[1]))+.014*math.sin(29*x+ph[2]))*f[k]
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]; run /= run[-1]; n = max(14, round(w/.055)); X = np.linspace(-w/2, w/2, n); hang = np.clip((.2-line[:, 2])/front, 0, 1); inner = np.clip((line[:, 1]-t*.6)/t, 0, 1)*.5; f = np.maximum(hang, inner); ph = g.uniform(0, 6, 3)
+    fold = lambda x, k: (.013*math.sin(19*x+ph[0]+1.1*math.sin(4*x+ph[1]))+.006*math.sin(43*x+ph[2]))*f[k]*(.6+.4*math.sin(5*x+ph[1]))
     P = np.array([[(x*(1-.07*hang[k]), y-.02*hang[k]-abs(fold(x, k))*(1 if y < .1 else -1)-.010, z+(.035*math.sin(4*x+ph[1])+.012*math.sin(11*x))*hang[k]) for x in X] for k, (_, y, z) in enumerate(line)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(line), n, 3))*np.array([[1+6*fold(x, k) for x in X] for k in range(len(line))])[..., None]; m.grid('XanCloth', P, UV, C); return m
 
 

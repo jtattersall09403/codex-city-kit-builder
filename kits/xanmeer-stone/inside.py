@@ -93,7 +93,7 @@ def chamber(name, w, d, h=3.66, kind='old', z=0., n=(), e=(), s=(), wst=(), roof
     if roof == 'flat': out.append((f'{name}Roof', ceiling, dict(w=w, d=d, kind=kind, beams=beams, seed=seed), (0, 0, z+h), 0.))
     if roof == 'vault':
         from halls import gable, vault
-        out += [(f'{name}Vault', vault, dict(L=w, span=d, spring=0, kind=kind, seed=seed, **v), (0, 0, z+h), 0.), (f'{name}GableE', gable, dict(span=d, spring=0, kind=kind, **v), (w, d, z+h), -math.pi/2), (f'{name}GableW', gable, dict(span=d, spring=0, kind=kind, **v), (0, 0, z+h), math.pi/2)]
+        out += [(f'{name}Vault', vault, dict(L=round(w+.36, 4), span=d, spring=0, kind=kind, seed=seed, **v), (-.18, 0, z+h), 0.), (f'{name}GableE', gable, dict(span=d, spring=0, kind=kind, **v), (w, d, z+h), -math.pi/2), (f'{name}GableW', gable, dict(span=d, spring=0, kind=kind, **v), (0, 0, z+h), math.pi/2)]
     return out
 
 

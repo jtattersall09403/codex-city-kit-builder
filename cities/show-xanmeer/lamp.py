@@ -52,7 +52,6 @@ def outdoors():
         for i in range(n): P.put(ruins.drum, (x, y, g+i*h_), k*.7, r=r_-.22*i, h=h_, taper=.12, band='fret' if i == n-1 else None, cope=i == n-1, n=20, seed=k)
         HEAPS.append((x+.5, y-.3, r_*1.2, r_, 6, .8, k)); P.put(outside.wall_creeper, (x-.7, y-r_+.30, g+(n-1)*h_), 0., L=1.4, h=round(h_, 3), seed=k, full=.5)
     P.put(boat, (4*U+.2, y0+2.6, .02), 1.45, dry=True); P.put(boat, (-2.7*U, y0-.9, .02), .35, dry=True)
-    for x, y, a, s in ((-.42*U, NECK-L*.97, 0., 1), (.05*U, NECK-L*.985, 0., 2)): P.put(ruins.curtain, (x, y, F+.30*L), a, L=.8, drop=.5, y=0., seed=s)
     for g in (-1, 1):
         for k, (u_, d) in enumerate(((.30, .8), (.52, .6), (.70, .5))): P.put(ruins.curtain, (g*(.245-.09*u_)*L, NECK-(u_ if g < 0 else u_+.11)*L, F+.355*L), -g*-math.pi/2 if g > 0 else -math.pi/2, L=1.2, drop=d, y=-.10, seed=3+k)
     for q, (a0, a1) in enumerate(((.2, 1.1), (1.9, 2.9), (3.4, 4.2))): seam(P, (7.4*math.cos(a0), 7.4*math.sin(a0)), (7.4*math.cos(a1), 7.4*math.sin(a1)), F, 6, 20+q, (.45, .9))

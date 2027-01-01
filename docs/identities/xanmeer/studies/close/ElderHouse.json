@@ -6,12 +6,12 @@
   "stair-street-14.jpg"
  ],
  "renders_sha": [
-  "bd6d6899cb76f55f5fea87e0004ed76b2bf13d15291f61628174b963e1bbbd52",
-  "8c49520c48c6cb0aa13b827b4bdda86b20c5e2465d0348b0a4c423e85d006168"
+  "b65c55bfc9f076889194becd052c37c61ebe4b5a7f1da166f8aafa7a1ce1c9c8",
+  "ab4d44ac7f82aadc752b89c348b653737b9d8e07b91b359fd03b0d6504c90f15"
  ],
  "whole": {
-  "says": "Walls, frieze, niche, hearth and troughs are the study's equal; the niche holds fewer masks, the hung line is repeated gourds and brooms, shelves and floor carry fewer small things",
-  "score": 93
+  "says": "build, stone, frieze and hearth are the study's equal; ours is less rich: fewer figures in the niche, sparser shelves and planting, larger bare stretches of floor",
+  "score": 90
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "Serpent frieze and ashlar with a hung rope of gourds and tassels",
-   "says": "Frieze and wall level; study's herbs are the game's own; our line is as dense",
-   "score": 97
+   "there": "frieze, cornice, ashlar, hung stand-ins",
+   "says": "level in the built wall; hung herbs not counted",
+   "score": 100
   },
   {
    "square": "A2",
@@ -38,23 +38,23 @@
     3
    ],
    "render": 1,
-   "there": "Frieze, ceiling rods, beam, a hung line in front",
-   "says": "Level, ours carries more hung things",
+   "there": "frieze, ceiling slats, beam",
+   "says": "level in relief, wear and joints",
    "score": 100
   },
   {
    "square": "A3",
    "shows": "Ceiling beam with a cord hung with feathers, dried things, gourd and herbs",
    "ours": [
-    5.2,
+    5,
     0.6,
-    8.2,
+    8,
     3.6
    ],
    "render": 1,
-   "there": "Ceiling beam and a roped line hung along the frieze",
-   "says": "Study richer: netted bundle, long feathers, coiled basket, thick sagging rope; ours repeats one smooth turned gourd and stiff straw brooms on a taut cord",
-   "score": 88
+   "there": "ceiling beams, frieze, hanging basket",
+   "says": "level in the built ceiling; the strung cord and its things are left out of count",
+   "score": 98
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Frieze corner, cornice, big side wall ashlar, rope end",
-   "says": "Wall and beam level; study has a netted gourd on knotted cords here, ours only a bare peg and rope",
-   "score": 95
+   "there": "frieze corner, cornice, big ashlar",
+   "says": "level in cornice edges, stone depth and wear",
+   "score": 100
   },
   {
    "square": "B1",
@@ -76,12 +76,12 @@
    "ours": [
     0,
     2.6,
-    3,
+    2.8,
     6
    ],
    "render": 1,
-   "there": "Big weathered ashlar and niche jamb with green mask",
-   "says": "Level: same relief and joints",
+   "there": "ashlar and niche jamb",
+   "says": "level in stone depth and wear",
    "score": 100
   },
   {
@@ -94,9 +94,9 @@
     7.8
    ],
    "render": 1,
-   "there": "Lintelled niche with green masks, turtle and lamps, woven hanging, jar",
-   "says": "Study richer: five or more carved masks and a cloth over the ledge; ours three masks, bare ledge (chair, spear not counted)",
-   "score": 92
+   "there": "mask niche, hanging, chair, jars",
+   "says": "study niche holds some seven carved figures and cloths on the sill; ours has three masks and a bare upper back",
+   "score": 90
   },
   {
    "square": "B3",
@@ -108,23 +108,23 @@
     6.2
    ],
    "render": 1,
-   "there": "Stone shelves of figures and stones, hanging, lit window, painted trough, ferns, jars",
-   "says": "Study fuller: close-set stones and figures, jars stacked and pots at the trough foot; ours spaced out, trough front bare",
-   "score": 93
+   "there": "tub, fern planter, window, hanging, stepped shelves of wares",
+   "says": "study shelves and tub surround are thick with stones, pots and several plants; ours has one fern and sparse shelves",
+   "score": 90
   },
   {
    "square": "B4",
    "shows": "Side wall of ashlar, window reveal with cloth, jars, bed",
    "ours": [
-    7.2,
+    7.4,
     3,
     10,
     7.4
    ],
    "render": 1,
-   "there": "Side wall ashlar, window reveal with cloth, jars, bed end",
-   "says": "Level; jars as rich",
-   "score": 99
+   "there": "side wall, window reveal, jars",
+   "says": "level in wall and reveal",
+   "score": 100
   },
   {
    "square": "C1",
@@ -136,37 +136,37 @@
     9.6
    ],
    "render": 1,
-   "there": "Banded chest and rush mat",
-   "says": "Chest is the game's own, not counted; the mat beside it is level",
-   "score": 98
+   "there": "stand-in chest beside a mat",
+   "says": "not counted: the banded chest is left out on purpose",
+   "score": null
   },
   {
    "square": "C2",
    "shows": "Hearth kerb blocks and fire with logs and embers, chair legs, pot, rush mat",
    "ours": [
-    3.5,
+    3.2,
     6.3,
     5.8,
     9.4
    ],
    "render": 1,
-   "there": "Hearth kerb blocks, standing stone, fire, mat",
-   "says": "Level blocks and stone; fire is not counted",
-   "score": 99
+   "there": "hearth kerb, upright stones, fire, bench",
+   "says": "level in kerb and logs; ours upright is a pointed marker and no ember bed",
+   "score": 95
   },
   {
    "square": "C3",
    "shows": "Hearth blocks, low wooden bench, rush mats, bed foot",
    "ours": [
-    4.9,
+    5,
     6,
     7.8,
-    9.4
+    9.6
    ],
    "render": 1,
-   "there": "Hearth blocks, bench, split rush mats with fringe",
-   "says": "Blocks and bench level; our mat is a flat woven slab with less depth and fringe",
-   "score": 95
+   "there": "hearth blocks, low table, mat, bed end",
+   "says": "level in kerb and floor",
+   "score": 98
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Stone kerb along the wall foot, ashlar, mat edge",
-   "says": "Neither richer: same kerb stones, joints and wear",
+   "there": "kerb along the wall foot, ashlar, mat",
+   "says": "level in kerb joints, stone and wear",
    "score": 100
   }
  ],
- "whole_sha": "60bd7fd2a6b668ac67ce8355b5900fdf4171381228faaaf3a152d913d764b448"
+ "whole_sha": "96f6dc8962d2a0d87286e2102813f97fb404ed3caccb559a3cb1f147072a715a"
 }

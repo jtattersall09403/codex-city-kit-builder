@@ -266,6 +266,44 @@
     "Skyrim.esm:074A19",
     "Skyrim.esm:023D77"
    ]
+  },
+  {
+   "id": "plates",
+   "piece": "plate rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.52,
+    "height": 1.8
+   },
+   "why": "the plates of the whole hamlet",
+   "pose": [
+    -12.541,
+    5.613,
+    6.472,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70DA"
+  },
+  {
+   "id": "tools-c",
+   "piece": "mason's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.3,
+    "height": 1.9
+   },
+   "why": "knives, hooks and a cleaver",
+   "pose": [
+    -15.676,
+    5.724,
+    6.52,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70EF"
   }
  ],
  "left_free": [

@@ -77,8 +77,8 @@ def broken(m, at, size, A=None, R=None, mat=SLAB, tone=1., worn=.10, snaps=2):
     from scipy.spatial import ConvexHull
     R = R or random.Random(repr(np.round(at, 2).tolist())); s = np.array(size, float); A = np.eye(3) if A is None else A; Q = []; gone_ = {R.randrange(8) for _ in range(snaps)}
     for i, c in enumerate(_C):
-        c = np.array(c, float); side = np.where([i >> k & 1 for k in range(3)], 1., -1.); p = c*(1-np.array([R.uniform(0, .16) for _ in range(3)]))
-        for k in range(3): q = p.copy(); q[k] -= side[k]*(R.uniform(.26, .52) if i in gone_ else worn*R.uniform(.5, 1.5)); Q.append(q)
+        c = np.array(c, float); side = np.where([i >> k & 1 for k in range(3)], 1., -1.); p = c*(1-np.array([R.uniform(0, .26) for _ in range(3)]))
+        for k in range(3): q = p.copy(); q[k] -= side[k]*(R.uniform(.30, .66) if i in gone_ else worn*R.uniform(.5, 1.5)); Q.append(q)
     Q = np.array(Q); Q[:, 2] -= Q[:, 2].min(); Q = Q*s; h = ConvexHull(Q); T = Q[h.simplices]; n = h.equations[:, :3]; turn = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*n).sum(1) < 0; T[turn] = T[turn][:, ::-1]; k = mesh.TILE.get(mat, 1.); o = np.array([R.random(), R.random()])
     g = np.abs(n); ax = g.argmax(1); uv = np.stack([T[np.arange(len(T)), :, :][..., [1, 2]], T[..., [0, 2]], T[..., [0, 1]]])[ax, np.arange(len(T))]/k+o; fresh = g.max(1) < .80; col = tone*np.where(fresh, 1.12, 1.)*(.94+.10*n[:, 2])*np.array([R.uniform(.96, 1.04) for _ in range(len(T))]); W = T @ A.T+np.asarray(at, float); N = np.repeat((n @ A.T)[:, None], 3, 1); m.tris(mat, W, uv, np.repeat(col[:, None, None], 3, 1)*np.ones(3), N)
     return Q @ A.T+np.asarray(at, float)

@@ -6,12 +6,12 @@
   "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "3ad5d7cbf9711f3d1b98b2294a0d8ba3a5ffda5c864a62cbadbc1cf5d09dabca",
-  "97ed0558bb87c7548de263ec36a946de082bb77fa84d168c7b8dcc07853e8e88"
+  "ade095747281067c0747e9f8127a387632ccce6d431e53b68baf80c187f317ec",
+  "3db0244e69aea92cc73fc62eaf59456a26f6a96d16b574e22fe32590a1b5b357"
  ],
  "whole": {
-  "says": "architecture, frieze and beams equal or richer; study is more layered with goods, soft things and small finds, and its floor has deeper relief; ours shows faceted fruit and a thin pale niche panel",
-  "score": 90
+  "says": "about level in stonework, frieze and ceiling; the study is a little fuller in its corners and along the walls",
+  "score": 95
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.6
    ],
    "render": 2,
-   "there": "hanging lantern, stepped frieze, beams, ashlar",
-   "says": "frieze is a faded flat stepped band, less crisp and coloured than the moulded glyph band; beams and ashlar as good",
-   "score": 93
+   "there": "a hanging lantern on a bracket over a stepped frieze and ashlar",
+   "says": "level: our frieze and blocks are as crisp and mossed; the lantern is a stand-in",
+   "score": 98
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.6
    ],
    "render": 1,
-   "there": "ceiling slabs, glyph frieze, beam, rope net",
-   "says": "ours richer in form and depth",
-   "score": 98
+   "there": "frieze, slab ceiling, niche head, hoist net and rope",
+   "says": "ours is richer: built beams, slabs, net and gourd line against a bare slab",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     2.8
    ],
    "render": 1,
-   "there": "hoist beam, lashing, roped net, frieze",
-   "says": "ours fuller and deeper than pulley and flat ceiling; net load is angular",
-   "score": 96
+   "there": "hoist beam with lashing, net load, ceiling slabs and frieze",
+   "says": "ours has more form; no pulley wheel, and the net load is faceted wooden lumps",
+   "score": 95
   },
   {
    "square": "A4",
@@ -66,65 +66,65 @@
     3.4
    ],
    "render": 1,
-   "there": "glyph frieze, ceiling slabs, big ashlar",
-   "says": "level: same relief, colour and wear",
+   "there": "painted glyph frieze with colour and big wall blocks",
+   "says": "level: same depth, wear and colour, with added moss",
    "score": 100
   },
   {
    "square": "B1",
    "shows": "laid table with bottles and dishes, stool, net, barrel, crate of straw, pinned papers",
    "ours": [
-    2,
+    2.4,
     4,
     4.8,
-    6.8
+    6.6
    ],
    "render": 1,
-   "there": "table with few wares, barrels, stool, ashlar, mat",
-   "says": "study table is crowded, with net and straw crate and pinned layers; ours is sparse",
-   "score": 85
+   "there": "table with wares, stool, barrels and the ashlar wall",
+   "says": "the study has a net heaped by the table and a fuller floor; ours is a clear wall and floor",
+   "score": 92
   },
   {
    "square": "B2",
    "shows": "niche of statuettes and cups, maps, blades and cloak, lantern on crate, casks on rack, basket, hammock, mats",
    "ours": [
     3,
-    2.9,
-    6,
-    6.1
+    2.8,
+    5.8,
+    6.3
    ],
    "render": 1,
-   "there": "framed niche with carved panel, gourd line, tool board, table, barrels",
-   "says": "niche is filled by a pale shallow panel that reads as a print; less layered depth than niche, shelves and casks",
-   "score": 83
+   "there": "niche over the table, map board, hook rail, gourd line and barrels",
+   "says": "the study packs the corner beside the niche with hangings, mats and stacked things; ours has less on the wall and floor",
+   "score": 92
   },
   {
    "square": "B3",
    "shows": "cargo net on rope full of goods, bench with cloth, tied bundles, rolled matting, fire bowl",
    "ours": [
     5.6,
-    5,
+    4.8,
     9,
     8.2
    ],
    "render": 1,
-   "there": "stone bench with bales and sacks beside the fire bowl",
-   "says": "nearly as full; bench stones good, but no cloth draped and less variety of layers",
-   "score": 92
+   "there": "bales and sacks against a stone bench by the fire bowl",
+   "says": "as rich: well formed sacks and bales; no draped cloth on the bench",
+   "score": 97
   },
   {
    "square": "B4",
    "shows": "fire bowl on pedestal, ashlar wall, cask, bundle",
    "ours": [
     7.4,
-    4.2,
+    3.8,
     10,
-    9.8
+    9.6
    ],
    "render": 1,
-   "there": "fire bowl on carved pedestal, ashlar",
-   "says": "ours pedestal richer, wall level",
-   "score": 98
+   "there": "fire bowl on a carved pedestal before ashlar",
+   "says": "the carved pedestal is richer; a dark slab under the bowl sits askew",
+   "score": 96
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "flagstones, wall, crates and bales",
-   "says": "floor joints and stone relief a little flatter; goods not counted",
-   "score": 93
+   "there": "grain crates and woven bales on the flagstones",
+   "says": "as rich: built crates and heaped grain",
+   "score": 98
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     10
    ],
    "render": 1,
-   "there": "kerb of floor opening, flagstones, mat",
-   "says": "ours kerb and shaft walls richer, with moss and coursing",
+   "there": "hatch kerb with moss, mat and a view below",
+   "says": "level kerb; a pale post in the hatch reads oddly",
    "score": 96
   },
   {
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "kerb and flagstones with sacks",
-   "says": "flags are flatter, with less broken relief and wear than the study",
-   "score": 91
+   "there": "hatch kerb, sacks and mossed flagstones",
+   "says": "kerb as good; the study flagstones have rounder worn edges and deeper joints, ours lie flat",
+   "score": 93
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "flagstones and pedestal foot",
-   "says": "floor is flatter and more even, moss painted on; study cracks are deeper",
-   "score": 90
+   "there": "mossed flagstones, sacks and the pedestal foot",
+   "says": "the study floor has deeper, more broken joints and worn relief; ours is flatter",
+   "score": 93
   }
  ],
- "whole_sha": "f9580995a278992ae657f090a499b3c16fddd34ee3a1d53b2c5412c8650f22b2"
+ "whole_sha": "42e9bc96ff84f681a7b9a06681f580b2b702af07346a3861bcfa05b80fd5b31d"
 }

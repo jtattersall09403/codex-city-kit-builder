@@ -8,14 +8,14 @@
   "drowned-temple-12.jpg"
  ],
  "renders_sha": [
-  "16bfa32c48645cfd3de2fe9b7b11897881c9ef9ede446af97dc92147331681e7",
-  "cef21ddae6f397ada2e3c4abc7b9356bd5a26c012a868aee24c27e9d76ee89d4",
-  "76dab7d54f3f6c78edd11cf0849f36d022295014bb3f825599d94bc03c3c6822",
-  "cfa79133459d7177bd324fdc09b9d36e249a61f01895dfe8db2d9b7ad67942e0"
+  "18e31b140eefd615f15cbee90b19ebfa349ab4b31fd64dba43a29d0e3d0cabdd",
+  "3e9e1b9ed049ddd5434f6f8e5af11a68e89ffda4c7429a68cfcbf52c91013f39",
+  "3bf01824a5f69e6aa316066d69dee74e3c46e468417e032a9e9948dc0576fd50",
+  "b5bad23063ec725c7814b8d9af81f3ad2eba5180c0e7fe8b07a2105f503004f9"
  ],
  "whole": {
-  "score": 81,
-  "says": "A fine stepped temple with deep fret tiers, serpent heads and stair. Short of the study in the great root mass and fallen blocks of the ruined corner, weathering and stain on the stone, and carved variety: one fret panel repeats."
+  "score": 87,
+  "says": "A handsome, well-built stepped temple; short in weathering and glyph variety, grown-in roots, hanging growth and heavy collapse at the water."
  },
  "squares": [
   {
@@ -23,8 +23,8 @@
    "shows": "canopy of a great tree with hanging moss over misty jungle; nothing built",
    "ours": null,
    "render": 1,
-   "there": "nothing of ours: this square is only jungle canopy",
-   "says": "Not counted: nothing built, only trees, haze and sky.",
+   "there": "nothing; not counted",
+   "says": "not counted: free-standing jungle tree and moss, the game's own",
    "score": null
   },
   {
@@ -37,9 +37,9 @@
     5.4
    ],
    "render": 2,
-   "there": "top shrine with frieze, fret cornice, doorway, upper fret tiers and the broad stair",
-   "says": "Level or near: ours has deep fret cornice, parapet blocks and door. The study frieze is cut in relief where ours is a flat painted band, and its stones are more worn.",
-   "score": 89
+   "there": "same thing: top shrine with carved fret frieze, cornices and doorway on ",
+   "says": "shrine as rich with double fret and stair; tier under it carries one repeated panel, no varied glyph carving",
+   "score": 94
   },
   {
    "square": "A3",
@@ -51,8 +51,8 @@
     5.4
    ],
    "render": 2,
-   "there": "stair balustrade with coursed steps and fret terrace tiers with creepers",
-   "says": "Ours carries as much or more built detail than the study corner here; creepers are flat mats.",
+   "there": "same thing: misty jungle; in the lower left a stair balustrade and stepp",
+   "says": "mostly jungle in the study; our stair and carved tiers with creepers are fully as rich",
    "score": 96
   },
   {
@@ -60,8 +60,8 @@
    "shows": "jungle and hanging moss; only the roof edge of the small house, which is left out on purpose",
    "ours": null,
    "render": 1,
-   "there": "nothing of ours: canopy and a roof edge left out on purpose",
-   "says": "Not counted: jungle and haze, and the small house that is left out.",
+   "there": "nothing; not counted",
+   "says": "not counted: jungle, and the small house's roof is left out",
    "score": null
   },
   {
@@ -74,9 +74,9 @@
     7.0
    ],
    "render": 1,
-   "there": "sloped stair side, a serpent head on a post, stick roots and broken footing blocks beside the water",
-   "says": "Study is richer: a thick gripping root mass over torn dark masonry, moss and grass on the ledges, paired deep-cut heads. Ours roots are thin forked sticks.",
-   "score": 77
+   "there": "same thing: stepped broken stone base with roots gripping broken masonry",
+   "says": "ramp and head are good; roots are smooth tubes looped on the blocks, and no broken dark core or heavy fallen block",
+   "score": 86
   },
   {
    "square": "B2",
@@ -88,9 +88,9 @@
     7.2
    ],
    "render": 1,
-   "there": "broken terrace with rubble core, fret tiers, fallen blocks, plants and a serpent head",
-   "says": "Study has deeper broken tiers with carved bands, big roots and large tumbled blocks; ours rubble is a shallow patch of same-sized lumps and small tidy blocks.",
-   "score": 78
+   "there": "same thing: broken carved terraces with fret friezes, torn masonry core,",
+   "says": "one plain spiral panel against layered glyph mouldings; roots stuck on, rubble small, breach shallow",
+   "score": 84
   },
   {
    "square": "B3",
@@ -102,17 +102,17 @@
     8.6
    ],
    "render": 2,
-   "there": "long stair with thick balustrades, two feathered serpent heads and fret terraces",
-   "says": "Level: ours heads and stair are as deep and worn; slightly less chipping on the balustrades.",
-   "score": 95
+   "there": "same thing: long worn stair with block balustrades, serpent head, course",
+   "says": "longer stair, two finely scaled heads and carved tiers: equal or richer",
+   "score": 97
   },
   {
    "square": "B4",
    "shows": "the small house with its own stair, red painted joints: left out on purpose, ours is a ruined camp",
    "ours": null,
    "render": 1,
-   "there": "nothing of ours: the small house is left out on purpose",
-   "says": "Not counted: left out on purpose.",
+   "there": "nothing; not counted",
+   "says": "not counted: the small house is left out on purpose",
    "score": null
   },
   {
@@ -125,9 +125,9 @@
     8.0
    ],
    "render": 1,
-   "there": "footing ledge blocks, rubble, stick roots and a shrub at the waterline",
-   "says": "Study has big tumbled blocks half sunk and a heavy root running into the water; ours are a neat row of small blocks with nothing fallen into the water.",
-   "score": 68
+   "there": "same thing: fallen squared blocks half sunk in water, a bare root and a ",
+   "says": "a neat block kerb where the study has big tumbled blocks and a root lying into the water",
+   "score": 78
   },
   {
    "square": "C2",
@@ -139,9 +139,9 @@
     7.6
    ],
    "render": 1,
-   "there": "coursed footing wall with square openings, a ledge, plants and fallen blocks",
-   "says": "Near level: ours ledge and openings have good depth; the study ledge walk is continuous and slimy with stronger wear.",
-   "score": 88
+   "there": "same thing: fallen blocks and a worn stone ledge walk along the foot of ",
+   "says": "kerb of slotted identical bars with a gap; plainer than a worn fitted ledge walk",
+   "score": 89
   },
   {
    "square": "C3",
@@ -153,19 +153,19 @@
     9.8
    ],
    "render": 2,
-   "there": "the stair foot and balustrades entering the water",
-   "says": "Above the water the steps and balustrades are close; the study stone is more chipped and stained with algae at the waterline. What lies under is not counted.",
-   "score": 88
+   "there": "same thing: stair and balustrades continuing down under green water, alg",
+   "says": "stair and balustrades into the water are as good above the surface; under water not counted",
+   "score": 96
   },
   {
    "square": "C4",
    "shows": "open water with reflections and a sliver of muddy bank",
    "ours": null,
    "render": 1,
-   "there": "nothing of ours: open water and muddy bank",
-   "says": "Not counted: water only.",
+   "there": "nothing; not counted",
+   "says": "not counted: water and bank",
    "score": null
   }
  ],
- "whole_sha": "1e1c0befa94fdf83470d187fa775c6b9105a1d264528ea3b0bdfca44450451b1"
+ "whole_sha": "ef5e10268534c73d5eaa4f3aede102db69acc990a54c2769a276758daba7096d"
 }

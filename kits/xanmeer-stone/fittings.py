@@ -164,7 +164,7 @@ def oil_lamp(r=.085, seed=1):
 def stock(kind='sacks', n=3, seed=1):
     """What a store holds and nobody carries off, finished close to: 'sacks' full ones laid in courses, 'bales' cloth or wool roped in matting, 'jars' the people's own, 'crates' open and full, 'casks' open barrels, 'baskets' heaped. n: how many across. Its back lies to +y."""
     from lite import wares
-    m = Mesh(); R = random.Random(f'stock{kind}{n}{seed}'); G, W, F = look.GOODS, look.WOOD, look.REED; H = ['rice', 'greens'] if kind == 'crates' else ['rice']
+    m = Mesh(); R = random.Random(f'stock{kind}{n}{seed}'); G, W, F = look.GOODS, look.WOOD, look.REED; H = ['rice']
     from lite import basketry, drape
     if kind == 'sacks': drape.stack(m, (0, 0, 0), math.pi/2, look.WEAVE, rows=min(n, 3), wide=n, tie=F, seed=seed); [m.solid((0, 0, i*.225+.13), (.40*(n-i)-.04, .72, .24)) for i in range(min(n, 3))]
     elif kind == 'bales':
@@ -221,6 +221,19 @@ def lamp_hook(L=.36, seed=1):
     """What a hanging lamp hangs from: a bronze plate and ring in the ceiling and a chain down to the lamp's own ring. The origin is the lamp's top; the ceiling is L above it."""
     from lite import craft
     m = Mesh(); R = random.Random(f'hook{L}{seed}'); block(m, (0, 0, L-.012), (.17, .17, .024), None, .006, '', 'XanMetal', .5, R); craft.chain(m, [(0, 0, L), (0, 0, .03)], look.BRONZE, 'bar', .075, .009); craft.bent(m, [(.034*math.cos(t), 0, .012+.050*math.sin(t)) for t in np.linspace(0, math.tau, 13)], .013, .013, look.BRONZE, 'bar'); return m      # the last ring takes the lamp's own
+
+
+def leaning(n=3, seed=1, what=('maul', 'pick', 'bar', 'hammer')):
+    """Long-handled tools stood against a wall at y 0, heads up, as they are put down at night."""
+    m = Mesh(); R = random.Random(f'leaning{n}{seed}'); W = look.WOOD
+    for i in range(n):
+        k = what[(i+seed) % len(what)]; x = (i-(n-1)/2)*.24+R.uniform(-.03, .03); h = R.uniform(.92, 1.18); a = np.array((x+R.uniform(-.08, .08), -.36+R.uniform(-.05, .05), .01)); b = np.array((x, -.055, h)); u = (b-a)/np.linalg.norm(b-a)
+        if k == 'bar': _iron(m, tuple(a), tuple(b), .030, .030, .018); continue
+        craft.member(m, tuple(a), tuple(b), .038, .032, W, 'beam0', seed=seed*5+i, col=R.uniform(.85, 1.05), up=(0, 1, 0)); c = b-u*.07
+        if k == 'pick':
+            for g in (-1, 1): _iron(m, tuple(c+(g*.02, 0, 0)), tuple(c+(g*.17, 0, -.015)), .050, .040, .040); _iron(m, tuple(c+(g*.17, 0, -.015)), tuple(c+(g*.32, 0, -.075)), .040, .034, .008)
+        else: w_, h_ = (.26, .12) if k == 'maul' else (.18, .08); block(m, tuple(c-(0, 0, h_/2)), (w_, .10 if k == 'maul' else .07, h_), rot(R.uniform(-.1, .1)), .014, '', 'XanMetal', .72, R)
+    m.solid((0, -.2, .5), (n*.24, .34, 1.0)); return m
 
 
 def reed_mat(w=2., d=1.1, seed=1):
@@ -292,4 +305,4 @@ def shutter(w=.66, h=.9, open_=1.9, seed=1):
     return m
 
 
-PIECES = {f.__name__: f for f in (stock, garments, drawn_curtain, board, reed_mat, bale, hung_tools, boarded, shutter, firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch, low_table, drying_line)}
+PIECES = {f.__name__: f for f in (leaning, stock, garments, drawn_curtain, board, reed_mat, bale, hung_tools, boarded, shutter, firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch, low_table, drying_line)}

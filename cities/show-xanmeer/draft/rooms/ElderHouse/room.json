@@ -35,7 +35,7 @@
 {"id":"xanmeer/0dfa3f8de4b3fcdd","mesh":"ARGXanHearth2E79","type":"STAT","slot":null,"position":[5.6,2.35,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
 {"id":"xanmeer/c74260bf6ee134d5","mesh":"ARGXanShelfBC68","type":"STAT","slot":null,"position":[0.0,3.2,0.0],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
 {"id":"xanmeer/c9c1853804cefa24","mesh":"ARGXanGarmentsCD90","type":"STAT","slot":null,"position":[0.0,1.5,2.0],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
-{"id":"xanmeer/205783dc9d63428d","mesh":"ARGXanStock937E","type":"STAT","slot":null,"position":[10.8858,0.44,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
+{"id":"xanmeer/6ddcef37323fb487","mesh":"ARGXanStock94BD","type":"STAT","slot":null,"position":[10.5358,0.46,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
 {"id":"xanmeer/fd4ad408e46becee","mesh":"ARGXanOfferingShelfB76A","type":"STAT","slot":null,"position":[9.8358,4.6864,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
 {"id":"xanmeer/06b9962398c4977c","mesh":"ARGXanShelfD0C3","type":"STAT","slot":null,"position":[9.8358,4.6864,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
 {"id":"xanmeer/382486641dad4bcc","mesh":"ARGXanStockC8C3","type":"STAT","slot":null,"position":[9.9858,0.46,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
@@ -51,4 +51,4 @@
 {"id":"xanmeer/06198c28e39925db","mesh":"ARGXanReedMat6A0A","type":"STAT","slot":null,"position":[5.8,0.98,0.004],"yaw":0.05,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
 {"id":"xanmeer/770945b47a54368a","mesh":"ARGXanReedMat2E81","type":"STAT","slot":null,"position":[9.15,2.55,0.004],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
 {"id":"xanmeer/36ff56b2fa7b0362","mesh":"ARGXanOilLamp9ACA","type":"STAT","slot":null,"position":[1.52,4.7164,0.9],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/ElderHouse"},
-{"id":"xanmeer/f280d6556217df81","mesh":"ARGXanOilLamp9ACA","type":"STAT","slot":null,"position":[5.98,4.7164,0.9],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/ElderHouse"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":28010,"draws":53,"placed":32,"models":31,"lights":5}}
+{"id":"xanmeer/f280d6556217df81","mesh":"ARGXanOilLamp9ACA","type":"STAT","slot":null,"position":[5.98,4.7164,0.9],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/ElderHouse"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":28754,"draws":54,"placed":32,"models":31,"lights":5}}
