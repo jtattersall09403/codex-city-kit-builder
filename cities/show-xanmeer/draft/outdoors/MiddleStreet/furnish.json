@@ -21,24 +21,6 @@
    "form": "ware:OilJar"
   },
   {
-   "id": "jar-2",
-   "piece": "wide jar",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.17
-   },
-   "why": "ash for the beds",
-   "pose": [
-    -1.633,
-    0.308,
-    4.928,
-    6.2288
-   ],
-   "form": "ware:StoreJar"
-  },
-  {
    "id": "jar-3",
    "piece": "lidded basket",
    "role": "store",
@@ -55,42 +37,6 @@
     0.0
    ],
    "form": "King of the Murkmire.esp:08EADC"
-  },
-  {
-   "id": "seat",
-   "piece": "short street bench",
-   "role": "seat",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.58
-   },
-   "why": "worn hollow in two places",
-   "pose": [
-    1.64,
-    0.328,
-    4.928,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70E9"
-  },
-  {
-   "id": "basket",
-   "piece": "small wide basket",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.66
-   },
-   "why": "peelings for the beds",
-   "pose": [
-    2.384,
-    0.372,
-    4.928,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
    "id": "loom",

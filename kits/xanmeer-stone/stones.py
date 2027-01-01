@@ -72,6 +72,18 @@ def cuts(R, L, long, jit=.18):
     n = max(1, round(L/long)); return [0.]+[L*(i+R.uniform(-jit, jit))/n for i in range(1, n)]+[L]
 
 
+def broken(m, at, size, A=None, R=None, mat=SLAB, tone=1., worn=.10, snaps=2):
+    """A stone that fell or was torn off: no face square to another, its edges blunt, one to three corners gone with a fresh paler break. It stands on `at` as `block` does. Returns its corners, for a solid. 30 to 60 triangles."""
+    from scipy.spatial import ConvexHull
+    R = R or random.Random(repr(np.round(at, 2).tolist())); s = np.array(size, float); A = np.eye(3) if A is None else A; Q = []; gone_ = {R.randrange(8) for _ in range(snaps)}
+    for i, c in enumerate(_C):
+        c = np.array(c, float); side = np.where([i >> k & 1 for k in range(3)], 1., -1.); p = c*(1-np.array([R.uniform(0, .16) for _ in range(3)]))
+        for k in range(3): q = p.copy(); q[k] -= side[k]*(R.uniform(.26, .52) if i in gone_ else worn*R.uniform(.5, 1.5)); Q.append(q)
+    Q = np.array(Q); Q[:, 2] -= Q[:, 2].min(); Q = Q*s; h = ConvexHull(Q); T = Q[h.simplices]; n = h.equations[:, :3]; turn = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*n).sum(1) < 0; T[turn] = T[turn][:, ::-1]; k = mesh.TILE.get(mat, 1.); o = np.array([R.random(), R.random()])
+    g = np.abs(n); ax = g.argmax(1); uv = np.stack([T[np.arange(len(T)), :, :][..., [1, 2]], T[..., [0, 2]], T[..., [0, 1]]])[ax, np.arange(len(T))]/k+o; fresh = g.max(1) < .80; col = tone*np.where(fresh, 1.12, 1.)*(.94+.10*n[:, 2])*np.array([R.uniform(.96, 1.04) for _ in range(len(T))]); W = T @ A.T+np.asarray(at, float); N = np.repeat((n @ A.T)[:, None], 3, 1); m.tris(mat, W, uv, np.repeat(col[:, None, None], 3, 1)*np.ones(3), N)
+    return Q @ A.T+np.asarray(at, float)
+
+
 def course(m, a, b, z, high, out, deep, R, long=1.3, ch=.035, hide='kd', loose=.012, gone=0., mat=SLAB, tone=1., rough=0., pitch=0., gap=.006):
     """A run of stones from a to b (xy), their face `out` metres in front of the line and `deep` thick. gone: the share that has fallen."""
     a, b = np.asarray(a, float), np.asarray(b, float); d = b-a; L = np.hypot(*d); d = d/L; n = np.array([d[1], -d[0]]); y = math.atan2(d[1], d[0]); q = cuts(R, L, long); left = []

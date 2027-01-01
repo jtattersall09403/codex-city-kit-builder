@@ -76,7 +76,7 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
     if stair: x0, y0, x1, y1 = stair; H.append((np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]), False))
     whole = Polygon([(0, 0), (w, 0), (w, d), (0, d)]).difference(sh.union_all([Polygon(q) for q, _ in H])) if H else Polygon([(0, 0), (w, 0), (w, d), (0, d)])
     for part in sh.get_parts(whole):
-        part = sh.orient_polygons(part); q = np.array(part.exterior.coords)[:-1]; I = [np.array(r.coords)[:-1] for r in part.interiors]; m.poly('XanFlag', [(*p, 0) for p in q], None, .95, [[(*p, 0) for p in r] for r in I]); m.poly(SLAB, [(*p, -thick) for p in q][::-1], None, .5, [[(*p, -thick) for p in r[::-1]] for r in I])
+        part = sh.orient_polygons(part); q = np.array(part.exterior.coords)[:-1]; I = [np.array(r.coords)[:-1] for r in part.interiors]; m.poly('XanFlag', [(*p, 0) for p in q], None, .95, [[(*p, 0) for p in r] for r in I]); m.poly('XanInner', [(*p, -thick) for p in q][::-1], None, .62, [[(*p, -thick) for p in r[::-1]] for r in I])
     for o, rough in H:
         for i in range(len(o)): p, q = o[i], o[(i+1) % len(o)]; m.quad('XanRock' if rough else SLAB, (*p, 0), (*q, 0), (*q, -thick), (*p, -thick), None, .6)
     xs, ys = sorted({0, w, *[float(np.clip(v, 0, w)) for o, _ in H for v in (o[:, 0].min(), o[:, 0].max())]}), sorted({0, d, *[float(np.clip(v, 0, d)) for o, _ in H for v in (o[:, 1].min(), o[:, 1].max())]})

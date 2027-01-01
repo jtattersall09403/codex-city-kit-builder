@@ -12,7 +12,7 @@ from lite import grown
 from lite import craft
 from lite.mesh import Mesh
 from outside import TRIM, WALL, batter, profile
-from stones import SLAB, U, block, course, cuts, hull, noise, rot, weather
+from stones import broken, SLAB, U, block, course, cuts, hull, noise, rot, weather
 
 
 def rubble(m, F, nx, ny, mat='XanRock', tone=.8, k=4.):
@@ -35,8 +35,8 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1., ledge
     import carved
     q = h/2.44; carved.laid(m, 'torn', q, (0, .02, 0), wide=L/7.3152/q, deep=1.)
     for i in range(int(11*spill*L/7)):                          # what came out of it
-        far = R.random()**1.3; s = R.uniform(.45, 1.15)*(1-.35*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = max(.9-far*(3.0*spill+.4*h)-(b if far > .3 else 0), -ledge+.2*s); z = -.17*s
-        A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.7, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.42, .72)), A, .05, '', R=R, rough=.30); hull(m, q)
+        far = R.random()**1.3; s = R.uniform(.45, 1.15)*(1-.35*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = max(.9-far*(3.0*spill+.4*h)-(b if far > .3 else 0), -ledge+.5*s); z = -.17*s
+        A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); hull(m, broken(m, (x, y, z), (s*R.uniform(.7, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.42, .72)), A, R, tone=R.uniform(.8, 1.04), snaps=R.randint(1, 3)))
     for s, e in ((0, mid-edge(-1, h)+.10), (mid+edge(1, h)-.10, L)):
         if e-s > .15: m.quad('XanFlag', (s, .25, h-.030), (e, .25, h-.030), (e, 2.05, h-.030), (s, 2.05, h-.030), None, .9)
     x = mid-half*1.02
@@ -44,21 +44,23 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1., ledge
         w = R.uniform(.35, .85); D = R.uniform(.55, 1.05); block(m, (x+w/2, 2.05-D/2+.12, h-.46-.10*R.random()), (w*1.02, D, .50), rot(R.uniform(-.1, .1), R.uniform(-.10, .03), R.uniform(-.05, .05)), .05, 'k', SLAB if R.random() < .6 else 'XanRock', R.uniform(.55, .85), R, .34); x += w
     for s, e in ((0, mid-edge(-1, h/2)), (mid+edge(1, h/2), L)):
         if e-s > .3: hull(m, [(x, y, z) for x in (s, e) for y, z in ((-b, 0), (.9, 0), (-.05, h), (.9, h))])
+    m.quad('XanFlag', (0, -1.35, -.03), (L, -1.35, -.03), (L, .6, -.03), (0, .6, -.03), None, .8)      # the step below runs on under it
     hull(m, [(mid-half, .25, 0), (mid+half, .25, 0), (mid-half, deep*.9, h*.95), (mid+half, deep*.9, h*.95), (mid-half, deep+.6, 0), (mid+half, deep+.6, 0)]); return weather(m)
 
 
 def grit(w=3., d=2., n=70, seed=1):
     """What the fall of great stones leaves on a floor: chips from a thumb's to a fist's size, thick near the middle, a few larger, their edges blunt with age. No solid: a foot does not feel it."""
-    from lite.hearth import lump
-    m = Mesh(); g = np.random.default_rng([seed, int(w*10), n]); R = random.Random(f'grit{w}{d}{n}{seed}')
+    m = Mesh(); R = random.Random(f'grit{w}{d}{n}{seed}')
     for i in range(n):
-        r = R.random()**.75; a = R.uniform(0, 6.283); s = .022+.085*R.random()**3; lump(m, np.array((r*w/2*math.cos(a), r*d/2*math.sin(a), s*.22)), (s*R.uniform(.9, 1.5), s*R.uniform(.7, 1.), s*R.uniform(.5, .8)), SLAB if R.random() < .7 else 'XanRock', None, g, R.uniform(.50, 1.), 5 if s < .05 else 7)
+        r = R.random()**.75; a = R.uniform(0, 6.283); s = .03+.12*R.random()**3; x, y = r*w/2*math.cos(a), r*d/2*math.sin(a); M_ = SLAB if R.random() < .7 else 'XanRock'; t = R.uniform(.55, 1.02)
+        if s > .06: broken(m, (x, y, -.12*s), (s*R.uniform(1., 1.8), s*R.uniform(.7, 1.1), s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.2, .2), R.uniform(-.2, .2)), R, M_, t, snaps=1)
+        else: block(m, (x, y, -.12*s), (s*R.uniform(1., 1.8), s*R.uniform(.7, 1.1), s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.2, .2), R.uniform(-.2, .2)), s*.2, 'd', M_, t, R, .45)
     return m
 
 
 def fallen(size=.9, seed=1):
     """One block that fell: laid by `Place.heap`, each on what lies under it."""
-    m = Mesh(); R = random.Random(f'fallen{size}{seed}'); s = size*R.uniform(.75, 1.05); hull(m, block(m, (0, 0, -.16*s), (s*R.uniform(.9, 1.7), s*R.uniform(.6, 1.), s*R.uniform(.42, .70)), rot(0, R.uniform(-.28, .28), R.uniform(-.22, .22)), .045*s, '', R=R, rough=.34, tone=R.uniform(.78, 1.04))); return weather(m, green=.16)
+    m = Mesh(); R = random.Random(f'fallen{size}{seed}'); s = size*R.uniform(.75, 1.05); hull(m, broken(m, (0, 0, -.14*s), (s*R.uniform(.9, 1.7), s*R.uniform(.6, 1.), s*R.uniform(.42, .70)), rot(0, R.uniform(-.22, .22), R.uniform(-.2, .2)), R, tone=R.uniform(.78, 1.04), snaps=R.randint(1, 3))); return weather(m, green=.16)
 
 
 def tumble(w=2.6, d=2., n=9, seed=1, big=.9):
@@ -112,8 +114,8 @@ def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10
     Without it: a great root that came through a roof and grips a wall `h` high at y 0 all the way down, its foot run out over the floor towards -y. thick: how stout it is; seed: another way it took. foot=False: it ends in the wall, where people need the floor. near=False: for what is only seen from across a pool, at half the cost. over: how far it comes across the wall's head first."""
     m = Mesh(); R = random.Random(f'roots{h}{wide}{trunk}{seed}'); S = look.BARK; F = grown.wall((0, 0, 0), (1, 0, 0), (0, -1, 0)); col = (1., .97, .90)
     if trunk:
-        grown.spread(m, (0, .7, h), S, r=.20*thick, n=10, long=.95, ground=lambda x, y: h, trunk=.17, seed=seed, col=col, moss=.2); n = max(4, round(wide/.72))
-        for i in range(n): x = wide*((i+.5)/n-.5)+R.uniform(-.12, .12); near = 1-abs(x)/(wide/2)*.6; grown.grip(m, F, (x, h-.02), S, r=(.055+.075*near)*thick, long=h*R.uniform(.95, 1.25), way=(.5*x/wide, -1), pull=(.15*x/wide, -1), seed=seed*17+i, forks=3, wander=.34, grip=.62, col=col, moss=.25, bounds=(-wide/2-.3, wide/2+.3, -.05, h+.1), head=.55+.25*near)
+        grown.spread(m, (0, .7, h), S, r=.20*thick, n=10, long=.95, ground=lambda x, y: h, trunk=.17, seed=seed, col=col, moss=.2); n = max(4, round(wide/.85))
+        for i in range(n): x = wide*((i+.5)/n-.5)+R.uniform(-.12, .12); near = 1-abs(x)/(wide/2)*.6; grown.grip(m, F, (x, h-.02), S, r=(.095+.085*near)*thick, long=h*R.uniform(.95, 1.25), way=(.5*x/wide, -1), pull=(.15*x/wide, -1), seed=seed*17+i, forks=3, wander=.24, grip=.55, col=col, moss=.25, bounds=(-wide/2-.3, wide/2+.3, -.05, h+.1), head=.55+.25*near)
         m.solid((0, .7, h+1.), (.7, .7, 2.1))
     else:
         for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick, long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.30, grip=.12, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=over, near=near, hair=near)

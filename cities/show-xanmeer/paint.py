@@ -46,7 +46,7 @@ def own(name):
     if name == 'XanWood': return wood.timber(look.TIMBER, n=2048)
     if name == 'XanEmber': return embers.embers()
     if name == 'XanWeave': return weave.weave()
-    if name == 'XanRoot': return root.strand()
+    if name == 'XanRoot': return root.sinew()
     if name == 'XanFibre': return fibre.sheet(look.FIBRE)
     if name == 'XanCloth': return cloth.cloth(CLOTHS)
     if name == 'XanLeaf': return leaf.leaf(look.LEAF)

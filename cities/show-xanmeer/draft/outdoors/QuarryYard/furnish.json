@@ -22,24 +22,6 @@
    "form": "King of the Murkmire.esp:08EAC7"
   },
   {
-   "id": "grind",
-   "piece": "grindstone",
-   "role": "station",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.985
-   },
-   "why": "for picks, and for anybody's blade",
-   "pose": [
-    10.096,
-    10.881,
-    -3.05,
-    0.0
-   ],
-   "form": "Skyrim.esm:06E9C2"
-  },
-  {
    "id": "pot",
    "piece": "cooking pot",
    "role": "station",

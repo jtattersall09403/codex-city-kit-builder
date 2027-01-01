@@ -58,4 +58,4 @@ PANEL = {k: ((x+4)/2048, 1-(y+h-4)/1024, (x+w-4)/2048, 1-(y+4)/1024) for k, (x, 
 GOODS = wares.shelf(CLAY, 'XanGoods')
 EMBER = embers.stock('XanEmber')
 WEAVE = weave.stock('XanWeave')
-BARK = craft.Stock('XanRoot', dict(bark=(0., 1.)), 2.)
+BARK = craft.Stock('XanRoot', dict(bark=(0., 1.)), 2.4)

@@ -84,12 +84,12 @@ def little(kind='figure', k=1.):
     m = Mesh(); laid(m, kind, LITTLE[kind]*k); lo, hi = m.bounds(); m.solid(tuple((lo+hi)/2), tuple(hi-lo)); return m
 
 
-def faces(w=1.24, h=1.0, n=5, seed=1):
-    """The faces of the old ones, green stone bedded in the back of a niche or in a wall, each on its own dark plate of slab with four bronze pins. Its foot is z 0, its back y 0. They are set in mortar: nobody takes one."""
+def faces(w=1.24, h=1.0, n=5, seed=1, plate=True):
+    """The faces of the old ones, green stone bedded in the back of a niche or in a wall, each on its own dark plate of slab with four bronze pins. Its foot is z 0, its back y 0. They are set in mortar: nobody takes one. plate=False: bedded in the stone itself, all of the old kind."""
     m = Mesh(); R = random.Random(f'faces{w}{n}{seed}'); K = ('old', 'scale', 'snake'); at = {1: [(0, .52, 1.25)], 3: [(-.33, .50, .95), (0, .58, 1.2), (.33, .50, .95)], 5: [(-.40, .28, .78), (-.40, .74, .84), (0, .54, 1.25), (.40, .28, .80), (.40, .74, .84)]}[n]
     for i, (x, z, k) in enumerate(at):
-        x, z = x*w, z*h; k *= min(w/1.24, h)*.98; e = .24*k; block(m, (x, -.012, z-e), (1.84*e if K[(i+seed) % 3 if n > 1 else 0] == 'old' else 1.5*e, .05, 2*e), None, .012, 'k', 'XanRock', .50, R, .03); laid(m, 'mask_'+K[(i+seed) % 3 if n > 1 else 0], k, (x, -.034, z-.015*k), deep=1.45)
-        for a in (-1, 1):
+        x, z = x*w, z*h; k *= min(w/1.24, h)*.98; e = .24*k; plate and block(m, (x, -.012, z-e), (1.84*e if K[((i+seed) % 3 if n > 1 else 0) if plate else 0] == 'old' else 1.5*e, .05, 2*e), None, .012, 'k', 'XanRock', .50, R, .03); laid(m, 'mask_'+K[((i+seed) % 3 if n > 1 else 0) if plate else 0], k, (x, -.034, z-.015*k), deep=1.45)
+        for a in (-1, 1) if plate else ():
             for b in (-1, 1): block(m, (x+a*.64*e, -.045, z+b*.86*e-.012), (.024, .03, .024), None, .006, '', 'XanMetal', .7, R)
     return m
 
@@ -127,14 +127,18 @@ def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
     if croc:                       # its teeth are single stones, without hide or joints
         P, UV, C, N = m.parts['XanCarve'][0]; q = P.mean(1)/L; q[:, 0] = abs(q[:, 0]); d = np.full(len(q), 9.)
         for i in range(10): u = .34+.066*i; w_ = .21-.080*(u-.36)/.63; d = np.minimum(d, np.minimum(bar(q, (w_-.022, -u, .275), (w_-.014, -u, .205+.02*(i % 3)), .024, .006), bar(q, (w_-.030, -u-.033, .105), (w_-.022, -u-.033, .17-.02*(i % 2)), .021, .006)))
-        g = d < .006; m.parts['XanCarve'][0] = (P[~g], UV[~g], C[~g], N[~g]); m.tris(SLAB, P[g], UV[g], C[g]*1.12, N[g])
+        g = d < .006; m.parts['XanCarve'][0] = (P[~g], UV[~g], C[~g], N[~g]); R_ = random.Random(5); from ruins import tube
+        for i in range(10):
+            u = .34+.066*i; w_ = .21-.080*(u-.36)/.63
+            for g_ in (-1, 1):
+                for x, u_, z0, z1, r_, dn in ((w_-.022, u, .290, .195+.02*(i % 3), .026, 1), (w_-.030, u+.033, .095, .180-.02*(i % 2), .023, -1)):
+                    t = np.linspace(0, 1, 7); bend = .010*np.sin(t*math.pi*.9); P_ = np.stack([g_*(x-bend*.6)*L, -(u_+bend*.5)*L+0*t, (z0+(z1-z0)*t)*L], -1); tube(m, P_, r_*L, .05*r_*L, (1.05, 1.02, .94), 10, SLAB, i); c_ = P_[1]; tube(m, np.array([c_+(0, 0, dn*.05*L*.5), c_, c_-(0, 0, dn*.016*L)]), r_*L*1.32, r_*L*.98, (.70, .66, .58), 10, SLAB, i+40)      # a tooth, and the gum it stands in
     if croc:                       # the roof of its mouth and its throat are dressed stone, ribbed across, without hide
         P, UV, C, N = m.parts['XanCarve'][0]; q = P.mean(1)/L; nz = N.mean(1)[:, 2]; ny = N.mean(1)[:, 1]; g = (nz < -.35) & (q[:, 2] > .20) & (q[:, 2] < .48) & (np.abs(q[:, 0]) < .24) | (ny < -.6) & (q[:, 2] > .09) & (q[:, 2] < .42) & (np.abs(q[:, 0]) < .25) & (q[:, 1] > -.40) | (np.abs(N.mean(1)[:, 0]) > .6) & (np.abs(q[:, 0]) < way[0]/L/2+.02 if way else False) & (q[:, 2] > .10)
         m.parts['XanCarve'][0] = (P[~g], UV[~g], C[~g], N[~g]); k_ = np.abs(N[g].mean(1)).argmax(1); W = P[g]; uv_ = np.where((k_ == 0)[:, None, None], W[..., [1, 2]], np.where((k_ == 1)[:, None, None], W[..., [0, 2]], W[..., [0, 1]]))/4; m.tris('XanInner', W, uv_, C[g]*.95, N[g])
-        for i in range(7):                                       # the ridges of its palate
-            u = .38+.075*i; w_ = .30-.14*(u-.36)/.63; zz = .292*L if u > .40 else .285*L; pts = [(x*w_/2*L*.86, -(u+.018*(1-x*x))*L, zz-.02*L*(1-x*x)*.35) for x in np.linspace(-1, 1, 7)]
-            from lite import craft
-            craft.rope(m, pts, .012*L, craft.Stock(SLAB, dict(rope=(.1, .3)), 4.), 'rope', sides=6, tail=False, col=.72)
+        for i in range(17):                                      # its palate: ribs of cut stone side by side, each a little lower than the roof between them
+            u = .355+.036*i; w_ = .42-.17*(u-.36)/.63; zz = (.290 if u > .40 else .285)*L; w1_ = w_*L*.98; n_ = 3 if w1_ > 2.6 else 2
+            for j in range(n_): block(m, (w1_*((j+.5)/n_-.5), -u*L, zz-.085-.02*(i % 2)), (w1_/n_-.008, .022*L, .16), None, .030, 'u', SLAB, R_.uniform(.60, .86), R_, .12)
     if croc:                       # a course of signs let into each side of the snout, and a key along the jaw
         for name, z0, z1, w0, w1, u0, u1, o in (('glyph', .345, .405, .42, .27, .42, .94, .014), ('fret', .035, .072, .48, .25, .10, .96, .010)):
             for g in (-1, 1):
@@ -164,9 +168,9 @@ def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.62, low=1.75, r
     G4 = [np.array([[c_, -s_, 0], [s_, c_, 0], [0, 0, 1.]]) for c_, s_ in ((1, 0), (0, 1), (-1, 0), (0, -1))]; b = w*.42+.012
     for A in G4:                # signs cut in relief under the capital, a key over the foot
         for z0, hh, name in ((h-.99, .34, 'glyph'), (.60, .22, 'fret')):
-            v0, v1, t_ = look.BAND[name]; kk = t_/(hh-.10)/4; m.quad(SLAB, *[A @ np.array(q) for q in ((-b, -b, z0), (b, -b, z0), (b, -b, z0+hh), (-b, -b, z0+hh))], None, .78); at = lambda x, z, o_, A=A, z0=z0: A @ np.array((x-b, -b-o_, z0+z)); raised(m, at, [(0, 2*b, 0, .05), (0, 2*b, hh-.05, hh)], .045); n_ = 2 if name == 'glyph' else 3
+            v0, v1, t_ = look.BAND[name]; kk = t_/(hh-.10)/4; m.quad(SLAB, *[A @ np.array(q) for q in ((-b, -b, z0), (b, -b, z0), (b, -b, z0+hh), (-b, -b, z0+hh))], None, .78); at = lambda x, z, o_, A=A, z0=z0: A @ np.array((x-b, -b-o_, z0+z)); k_ = 1. if name == 'glyph' else .38; raised(m, at, [(0, 2*b, 0, .05), (0, 2*b, hh-.05, hh)], .045*k_); n_ = 2 if name == 'glyph' else 3
             for i in range(n_):
-                x0, x1 = 2*b*i/n_+.012, 2*b*(i+1)/n_-.012; e = .022; raised(m, at, [(x0, x1, .058, .058+e), (x0, x1, hh-.058-e, hh-.058), (x0, x0+e, .058+e, hh-.058-e), (x1-e, x1, .058+e, hh-.058-e)], .034); c0, c1 = x0+2*e, x1-2*e; q0, q1 = .058+2*e, hh-.058-2*e
+                x0, x1 = 2*b*i/n_+.012, 2*b*(i+1)/n_-.012; e = .022; raised(m, at, [(x0, x1, .058, .058+e), (x0, x1, hh-.058-e, hh-.058), (x0, x0+e, .058+e, hh-.058-e), (x1-e, x1, .058+e, hh-.058-e)], .034*k_); c0, c1 = x0+2*e, x1-2*e; q0, q1 = .058+2*e, hh-.058-2*e
                 if c1-c0 > .05 and q1-q0 > .03: raised(m, at, [(c0, c1, q0, (q0+q1)/2-.008), (c0+(c1-c0)*.35*(i % 2), c1-(c1-c0)*.35*((i+1) % 2), (q0+q1)/2+.008, q1)], .030)
     m.solid((0, 0, h/2), (w*1.3, w*1.3, h)); return weather(m)
 

@@ -11,7 +11,7 @@ import xanlook as look
 from fittings import T, _band
 from lite import craft, hollow
 from lite.mesh import Mesh
-from stones import SLAB, block, hull, rot, weather
+from stones import broken, SLAB, block, hull, rot, weather
 
 
 def altar(w=1.9, d=1.0, h=.96, who='old', seed=1):
@@ -49,7 +49,11 @@ def vakka(s=.30, seed=1):
     """A vakka stone: a cut crystal that holds daylight, clenched in a socket of stone that is part of what it stands on. s: across."""
     m = Mesh(); m.lathe(SLAB, (0, 0, -.01), [(.86*s, 0), (.84*s, .20*s), (.70*s, .34*s), (.50*s, .36*s), (.40*s, .20*s)], 6, [.6, .85, 1., .9, .4], wraps=1); r = np.random.default_rng(seed); n = 6; a = np.linspace(0, math.tau, n, endpoint=False); L = [np.column_stack((k*np.cos(a+t), k*np.sin(a+t), np.full(n, z))) for k, z, t in ((.30*s, 0, 0), (.5*s, .30*s, .5), (.40*s, .95*s, .4))]; tip = np.array([0, 0, 1.35*s])
     for p, q in zip(L, L[1:]): [m.quad('XanGlow', p[i], p[(i+1) % n], q[(i+1) % n], q[i], [(.23, .63), (.37, .63), (.37, .77), (.23, .77)], r.uniform(.45, .8)*np.array((1., .66, .30))) for i in range(n)]
-    [m.tris('XanGlow', [L[2][i], L[2][(i+1) % n], tip], [(.23, .63), (.37, .63), (.3, .77)], r.uniform(.5, .85)*np.array((1., .70, .34))) for i in range(n)]; m.solid((0, 0, .6*s), (.7*s, .7*s, 1.2*s)); m.solid((0, 0, .16*s), (1.3*s, 1.3*s, .34*s)); return m
+    [m.tris('XanGlow', [L[2][i], L[2][(i+1) % n], tip], [(.23, .63), (.37, .63), (.3, .77)], r.uniform(.5, .85)*np.array((1., .70, .34))) for i in range(n)]
+    for i in range(5):                                          # smaller crystals at its foot, and the bronze claws that hold it
+        t = math.tau*(i+.3)/5; o = np.array((.44*s*math.cos(t), .44*s*math.sin(t), .22*s)); up = np.array((.16*s*math.cos(t), .16*s*math.sin(t), (.34+.10*(i % 3))*s)); e = np.array((-math.sin(t), math.cos(t), 0))*.085*s; f = np.array((math.cos(t), math.sin(t), 0))*.085*s; K = [o+e, o+f, o-e, o-f]; [m.tris('XanGlow', [K[j], K[(j+1) % 4], o+up], [(.23, .63), (.37, .63), (.3, .77)], r.uniform(.35, .75)*np.array((1., .62, .26))) for j in range(4)]
+        t += .62; craft.bent(m, [(k*s*math.cos(t), k*s*math.sin(t), z_*s) for k, z_ in ((.74, .30), (.68, .56), (.52, .80), (.40, .90))], .075*s, .055*s, look.BRONZE, 'bar')
+    m.solid((0, 0, .6*s), (.7*s, .7*s, 1.2*s)); m.solid((0, 0, .16*s), (1.3*s, 1.3*s, .34*s)); return m
 
 
 def bier(L=2.1, w=.86, h=.62, seed=1):
@@ -161,8 +165,8 @@ def rubble(w=3.4, d=2.4, h=.55, n=190, seed=1):
     for i in range(n):
         a, k = R.uniform(0, math.tau), R.random()**.6*.97; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .07+.42*R.random()**3.2*(1.1-.5*k)
         if s < .17: lump(m, np.array((x, y, z(x, y)+s*.15)), (s*R.uniform(.5, .8), s*R.uniform(.4, .6), s*.36), SLAB, None, G_, R.uniform(.55, 1.), 6); continue
-        block(m, (x, y, z(x, y)-s*.16), (s*R.uniform(.9, 1.7), s*R.uniform(.7, 1.1), s*R.uniform(.45, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), s*.10, 'd' if s < .2 else '', SLAB if R.random() < .75 else 'XanRock', R.uniform(.68, 1.08), R, .42)
-    for i in range(int(w*d*26)):                                # the small stuff, sharp and of every size, over all of it and out past its edge
+        broken(m, (x, y, z(x, y)-s*.16), (s*R.uniform(.9, 1.7), s*R.uniform(.7, 1.1), s*R.uniform(.45, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), R, SLAB if R.random() < .75 else 'XanRock', R.uniform(.68, 1.08), snaps=R.randint(1, 3))
+    for i in range(int(w*d*7)):                                # the small stuff, sharp and of every size, over all of it and out past its edge
         a, k = R.uniform(0, math.tau), R.random()**.5*1.06; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = R.uniform(.03, .11); block(m, (x, y, max(z(x, y), 0)-s*.2), (s*R.uniform(.8, 1.9), s*R.uniform(.6, 1.1), s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), s*.16, 'kd', SLAB if R.random() < .5 else 'XanRock', R.uniform(.5, 1.05), None, .0)
     hull(m, [(x*w/2, y*d/2, 0) for x in (-.8, .8) for y in (-.8, .8)]+[(x*w/2, y*d/2, h*.62) for x in (-.35, .35) for y in (-.35, .35)]); return weather(m, damp=.4, green=.06)
 
@@ -177,7 +181,7 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
         q = block(m, (.01, .04, .30), (.66, 1.04, .36), rot(.03), .035, '', R=R, rough=.14, tone=.92); hull(m, q); q = block(m, (-.02, .0, .655), (.58, .76, .28), rot(-.05), .045, '', R=R, rough=.24, tone=1.02); hull(m, q); v0, v1, tall = look.BAND['glyph']
         for g in (-1, 1): k = tall/.26/4; m.quad('XanTrim', *[(.01+g*.338, .04-g*(-y_)*.44, z_) for y_, z_ in ((-1, .35), (1, .35), (1, .61), (-1, .61))], [(.1, v0), (.1+.88*k, v0), (.1+.88*k, v1), (.1, v1)], .95)
         k = tall/.24/4; m.quad('XanTrim', (-.27, -.487, .36), (.29, -.487, .36), (.29, -.487, .60), (-.27, -.487, .60), [(.4, v0), (.4+.56*k, v0), (.4+.56*k, v1), (.4, v1)], .95)
-        for i in range(170): x, y = R.uniform(-.44, .44), R.uniform(-.62, .66); a = R.uniform(-.5, .5)+(math.pi/2 if R.random() < .5 else 0); l = R.uniform(.07, .16); z_ = .205+.07*R.random()*(1-abs(x)); craft.bent(m, [(x-l*math.cos(a), y-l*math.sin(a), z_-.02), (x, y, z_+.025), (x+l*math.cos(a), y+l*math.sin(a), z_-.03-.05*R.random())], .011, .007, look.REED, 'thatch', col=np.array((1.15, 1.0, .62))*R.uniform(.75, 1.15))      # the straw it is bedded in
+        for i in range(105): x, y = R.uniform(-.44, .44), R.uniform(-.62, .66); a = R.uniform(-.5, .5)+(math.pi/2 if R.random() < .5 else 0); l = R.uniform(.07, .16); z_ = .205+.07*R.random()*(1-abs(x)); craft.bent(m, [(x-l*math.cos(a), y-l*math.sin(a), z_-.02), (x, y, z_+.025), (x+l*math.cos(a), y+l*math.sin(a), z_-.03-.05*R.random())], .011, .007, look.REED, 'thatch', col=np.array((1.15, 1.0, .62))*R.uniform(.75, 1.15))      # the straw it is bedded in
         for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.43, y, .17), (-.342, y, .315), (-.338, y, .645), (-.322, y, .675), (-.328, y, .915), (-.300, y, .948), (.255, y, .948), (.284, y, .915), (.292, y, .675), (.348, y, .645), (.358, y, .315), (.43, y, .17)], .12), .017, look.REED, tail=False)
     return m
 

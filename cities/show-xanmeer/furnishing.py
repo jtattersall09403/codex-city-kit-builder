@@ -288,3 +288,6 @@ gone('LampRooms', 'bed-3', 'sack-w', 'sack-b', 'casks', 'sacks'); next(r for r i
 gone('WaterHall', 'ledge-urn-2')
 gone('IdolHall', 'bed')          # the gods lie where the leader slept
 gone('QuarryYard', 'grind')
+# our own stores stand there now
+gone('LampRooms', 'stool-2'); gone('QuarryCave', 'crate-2'); gone('IdolHall', 'jars', 'basket'); gone('QuayMiddle', 'wood'); gone('MiddleStreet', 'jar-2', 'seat', 'basket')
+add('QuarryCave', t('sack-w', 'tied sack', 'store', {'against': 's', 'in': 'zone:A', 'along': .18}, 'meal for the month'), t('ropes-e', 'rope coils on a rail', 'dressing', {'hung': 'e', 'in': 'zone:A', 'along': .14, 'height': 1.7}, 'for the crane'))

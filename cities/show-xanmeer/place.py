@@ -122,6 +122,11 @@ class Place:
         T = self.triangles(('XanLeaf', 'XanMoss', 'XanFibre')); a, b, c = T[:, 0], T[:, 1], T[:, 2]; d = (b[:, 1]-c[:, 1])*(a[:, 0]-c[:, 0])+(c[:, 0]-b[:, 0])*(a[:, 1]-c[:, 1]); ok = abs(d) > 1e-9; a, b, c, d = a[ok], b[ok], c[ok], d[ok]
         u = ((b[:, 1]-c[:, 1])*(x-c[:, 0])+(c[:, 0]-b[:, 0])*(y-c[:, 1]))/d; v = ((c[:, 1]-a[:, 1])*(x-c[:, 0])+(a[:, 0]-c[:, 0])*(y-c[:, 1]))/d; k = (u >= 0) & (v >= 0) & (u+v <= 1); z = u*a[:, 2]+v*b[:, 2]+(1-u-v)*c[:, 2]; z = z[k & (z < below)]; return float(z.max()) if len(z) else 0.
 
+    def hook(self, x, y, top):
+        """The plate and chain of a lamp whose ring is at `top`: as long as the ceiling over it asks."""
+        T = self.triangles(); a, b, c = T[:, 0], T[:, 1], T[:, 2]; e = (b[:, 1]-c[:, 1])*(a[:, 0]-c[:, 0])+(c[:, 0]-b[:, 0])*(a[:, 1]-c[:, 1]); k = abs(e) > 1e-9; a, b, c, e = a[k], b[k], c[k], e[k]; u = ((b[:, 1]-c[:, 1])*(x-c[:, 0])+(c[:, 0]-b[:, 0])*(y-c[:, 1]))/e; v = ((c[:, 1]-a[:, 1])*(x-c[:, 0])+(a[:, 0]-c[:, 0])*(y-c[:, 1]))/e; k = (u >= 0) & (v >= 0) & (u+v <= 1); z = (u*a[:, 2]+v*b[:, 2]+(1-u-v)*c[:, 2])[k]; z = z[z > top+.01]
+        if len(z): import fittings; self.put(fittings.lamp_hook, (x, y, round(top, 3)), 0., L=round(float(z.min())-top+.004, 3))
+
     def heap(self, x, y, w, d, n, big=.9, seed=1, below=99., way=()):
         """Fallen blocks, each laid on what lies under it at that spot, the largest first: none hangs. below: nothing above this height bears one; way: points that stay clear for feet."""
         r = np.random.default_rng(seed); under = self.triangles(('XanLeaf', 'XanMoss', 'XanFibre', 'XanRoot'))

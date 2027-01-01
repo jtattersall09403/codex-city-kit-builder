@@ -111,7 +111,7 @@
    "pose": [
     4.572,
     3.511,
-    2.113,
+    2.048,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
@@ -127,10 +127,10 @@
    },
    "why": "for the sledge",
    "pose": [
-    0.57,
-    0.166,
+    0.658,
+    0.165,
     0.0,
-    3.1416
+    3.1055
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
   },
@@ -343,24 +343,6 @@
    ]
   },
   {
-   "id": "crate-2",
-   "piece": "small crate",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.12
-   },
-   "why": "nails and hinges",
-   "pose": [
-    3.723,
-    0.229,
-    0.0,
-    3.1107
-   ],
-   "form": "ArgoniaOwn.esp:0F70BF"
-  },
-  {
    "id": "jar-2",
    "piece": "murk jar",
    "role": "store",
@@ -439,6 +421,43 @@
     3.1416
    ],
    "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "sack-w",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.18
+   },
+   "why": "meal for the month",
+   "pose": [
+    6.986,
+    0.322,
+    0.0,
+    3.0411
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "ropes-e",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.14,
+    "height": 1.7
+   },
+   "why": "for the crane",
+   "pose": [
+    8.955,
+    4.655,
+    1.499,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
   }
  ],
  "left_free": [
