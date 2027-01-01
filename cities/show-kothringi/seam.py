@@ -88,7 +88,7 @@ def cliff():
         skin(m, ROCK, h, deep, 1.2, col=.4)
         dim = lambda P, s, z: np.full(len(P), .74)          # the beds stand out of the back and of both sides as the picks left them
         stick(m, h.buffer(-.05), deep, 1.0, False, dim, int(x0*7)+90, ROCK, (.5, 1.7), (.10, .36)); stick(m, h.buffer(-.05), deep, 1.6, False, dim, int(x0*7)+91, ROCK, (.25, .7), (.06, .20))
-        for sd, xw in ((False, x0+.06), (True, x1-.16)):
+        for sd, xw in ((False, x0-.02), (True, x1-.06)):
             side_ = lambda s, z, xw=xw: np.stack(np.broadcast_arrays(np.asarray(xw, float), np.asarray(s, float), np.asarray(z, float)), -1)
             stick(m, box(.5, z0+.05, 5.0, z0+GAP*.86), side_, 1.3, sd, dim, int(x0*7)+92+sd, ROCK, (.4, 1.5), (.06, .30))
         m.hull([(x, y, z) for x in (x0-.2, x1+.2) for y in (-.3, 5.4) for z in (z0-.6, z0+.02)])

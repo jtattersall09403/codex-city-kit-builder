@@ -286,7 +286,7 @@ def caverndress():
     for q in C:
         m.hull(q)
     for i, (x, y, z) in enumerate(((3.0, .95, .84), (2.4, -.25, .84), (6.35, -.75, .06), (-3.4, 6.7, .92), (6.3, 1.2, .05))):
-        X.wax(m, (x, y, z), 6, i)
+        X.wax(m, (x, y, z), 6, i, .13)
     return m
 
 
@@ -390,7 +390,7 @@ def gallery(S):
     for i, s in enumerate(stubs()):
         p, y = PATH.frame(s)
         n = np.array([math.sin(y), -math.cos(y)])
-        X.wax(w, (*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .16)
+        X.wax(w, (*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .11)
     for a in (A0+14, A0+72, A0+128, A0+190, A0+252, A0+318, A0+372, A0+404):              # each lamp: a bowl of clay on a stone let into the wall
         p, y = PATH.frame(at(a))
         n = np.array([math.sin(y), -math.cos(y)])
@@ -404,7 +404,7 @@ def gallery(S):
     for i, s in enumerate(stubs()):
         p, y = PATH.frame(s)
         n = np.array([math.sin(y), -math.cos(y)])
-        R.flames((*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .16, few=2)
+        R.flames((*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .11, few=2)
     for i, s in enumerate(np.arange(1.2, PATH.L-1, 1.1)):     # what has blown and washed down, and ferns under the windows where day comes in
         p, y = PATH.frame(s)
         X.litter(w, (*p[:2], float(p[2])+.02), 1.5, 1.2, 12, i)
@@ -467,7 +467,7 @@ def cairns(S):
     R.goods("headman", "bier", "offerings", "a shield and a headdress on the slab, a skull between them", "kothringi wheel shield|kothringi headdress|skull", "few")
     R.left += [dict(id="open", at="zone:A", why="mourners walked round the cairns"), *[dict(id=f"w{q}", at="zone:A", wall=q, why="living rock, with figures cut in it") for q in "nesw"]]
     for i, q in enumerate(((3.0, .95, .84), (2.4, -.25, .84), (6.35, -.75, .06), (-3.4, 6.7, .92), (6.3, 1.2, .05))):
-        R.flames(q, 6, i, lit=i in (0, 3), few=3)
+        R.flames(q, 6, i, .13, lit=i in (0, 3), few=3)
     R.gives = [dict(kind="treasure", what="the chest, the headman's shield"), dict(kind="knowledge", what="the book in the statue's lap")]
     for i, a in enumerate((73, 128, -122, -36)):
         R.fires.append(dict(id=f"f{i}", kind="candle", fixture="held", at=[7.3*math.cos((a+9)*D), 7.3*math.sin((a+9)*D), .05], light=True, why="set down before the carved singer"))

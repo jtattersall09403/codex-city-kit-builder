@@ -288,7 +288,7 @@ def build():
         S.fire(f"top{i}", "candle", (t[0], t[1], t[2]+1.9), None, "PillarTop", what="a lamp under the sunshade")
     piece("SunkRing", lambda: K.drum(2.5, 2.25, .72, top=K.broken(4, 2.25, .8, 30, 170), seed=14, moss=.7, wet=1.7)); S.put("SunkRing", -3.9, -8.9, -1.62, 1.1, "the ring of a drowned house")
     piece("Mooring", mooring, big=True); S.put("Mooring", 0, 0, 0, 0, "mooring posts and what is tied to them")
-    S.put("Boat", 5.6, 12.0, 0, .55, "a boat"); S.put("Boat", -12.2, .8, 0, 1.9, "a boat")
+    S.put("Boat", 8.7, 9.6, 0, -.72, "a boat"); S.put("Boat", -12.2, .8, 0, 1.9, "a boat")
     S.put("Shrine", 4.6, 27.6, None, 0, "the smiths' shrine"); S.put("Menhir0", -13.8, 26, None, .5, "a standing stone")
     S.views = {"from the water": ((3.5, -19, 1.9), (0, 10, 4.2), 24), "on the quay": ((13.6, 12.6, 2.95), (-6, 17, 3.2), 22), "on the hung street": ((ta[0]+2.5, ta[1]-.1, ta[2]+1.45), (tb[0], tb[1]+1.4, tb[2]+.6), 20), "at the smith's": ((-12.6, 9.4, 2.95), (-19.5, 13.6, 2.2), 20), "under the pillars": ((-1.5, -3.5, 1.7), (-8, 9, 5.0), 20), "from the air": ((26, -18, 21), (0, 12, 2), 28), "from the land": ((-9.5, 31, 4.6), (3, 12, 4.2), 22)}
     clear = [(22.*math.cos(a*D), 22.*math.sin(a*D), 5.4) for a in (128, 66)]+[(26*math.cos(98*D), 26*math.sin(98*D), 4.4), (22*math.cos(164*D), 22*math.sin(164*D), 4.4), (22.6*math.cos(26*D), 22.6*math.sin(26*D), 4.4), (26, -18, 8), (-9.5, 31, 3)]+[(16.6*math.cos(a*D), 16.6*math.sin(a*D), 2.0) for a in range(0, 190, 6)]
