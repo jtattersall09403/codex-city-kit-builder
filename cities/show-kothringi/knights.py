@@ -234,20 +234,10 @@ def barracksdress():
 
 
 def blanket(m, at, L, colour, s, seed):
-    """A blanket thrown over a bunk's edge toward the way, in folds."""
-    from lite import wares
-    from ko_paint import CLOTH_LOOK
-    from ko_base import CLOTH
-    st = wares.dyes(CLOTH_LOOK, CLOTH)
-    U, V_ = np.meshgrid(np.linspace(0, 1, 9), np.linspace(0, 1, 7))
-    x = np.interp(V_, (0, .62, .70, 1), (.36, -.44, -.50, -.53))
-    z = np.interp(V_, (0, .62, .70, 1), (.03, .03, .0, -.34))
-    q = wave(np.stack([U*2.2, V_*1.6, 0*U], -1), .5, seed)
-    P = np.stack([at[0]-s*x*-1+0*U, at[1]+(U-.5)*L+.05*q, at[2]+z+.035*(q+1)*(V_ < .66)], -1)
-    P[..., 0] = at[0]+s*x-s*.03*(q+1)*(V_ > .66)
-    C = np.clip((.62+.22*(q+1)/2), 0, 1)[..., None]*np.array([.92, .88, .80])
-    m.grid(CLOTH, P, np.stack([U*L/st.metres, np.asarray(st.v(colour, .05+.88*V_))], -1), C, back=s > 0)
-    m.grid(CLOTH, P-[0, 0, .012], np.stack([U*L/st.metres, np.asarray(st.v(colour, .05+.88*V_))], -1), C*.5, back=s < 0)
+    """The blanket of a stone bunk, somebody's last, turned back at its head and hanging over the side toward the way."""
+    from lite import drape
+    from ko_base import DYE, WOOL
+    drape.blanket(m, (at[0], at[1], at[2]+.03), 1.9, .86, WOOL, np.array(DYE[colour])*.72, min(.95, L/1.4), .30, math.pi/2 if s < 0 else -math.pi/2, seed, both=False)
 
 
 def bar():

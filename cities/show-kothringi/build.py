@@ -15,8 +15,8 @@ from lite import shade
 from site_ import CITY, DRAFT, PRE, U
 
 FOLDER = "Kothringi"
-SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp", "KoEmber"]
-SMALL = {"KoLamp", "KoEmber", "KoDay", "KoLeaf", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods"}
+SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp", "KoEmber", "KoWeave", "KoRoot"]
+SMALL = {"KoLamp", "KoEmber", "KoDay", "KoLeaf", "KoMetal", "KoBead", "KoCloth", "KoGoods"}
 
 
 def key_of(k):
@@ -28,7 +28,7 @@ def far(m, share=8):
     import fast_simplification as fs
     out = Mesh()
     for mat, (P, UV, C, N) in m.merged().items():
-        if mat in ("KoBead", "KoCloth", "KoLeaf", "KoDay", "KoLamp", "KoEmber"):
+        if mat in ("KoBead", "KoCloth", "KoWeave", "KoLeaf", "KoDay", "KoLamp", "KoEmber"):
             continue
         n = max(24, len(P)//share)
         V, k = np.unique(np.round(P.reshape(-1, 3), 3), axis=0, return_inverse=True)

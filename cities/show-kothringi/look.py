@@ -91,7 +91,7 @@ def loose(R):
             continue
         g, n = np.random.default_rng(len(on)+len(t["items"])), len(t["items"])*(2 if t.get("amount") == "some" else 3 if t.get("amount") == "full" else 1)
         for i in range(n):
-            s = np.minimum(H[t["items"][i % len(t["items"])]], .6)
+            s = np.minimum(H.get(t["items"][i % len(t["items"])], (.14, .14, .10)), .6)
             u, v = -w/2+w*(i+.5)/n, g.uniform(-.2, .2)*d
             c, k = math.cos(a), math.sin(a)
             r = max(.02, min(s[0], s[1])/2)
@@ -104,7 +104,7 @@ def outside(s, want, out, size, spp):
     refs = [(r["key"], r["at"], r["yaw"], r["scale"], s.name) for r in s.refs]
     hour = os.environ.get("HOUR") or s.said.get("hour", "noon")
     sun, sky, tint, power, ex = HOURS[hour]
-    S = Stage(skins(), ("KoCloth", "KoFibre", "KoReed"), MAPS, sun=sun, sky=sky, both=("water", "ground", "_held", "_loose"))
+    S = Stage(skins(), ("KoCloth", "KoFibre", "KoReed", "KoWeave"), MAPS, sun=sun, sky=sky, both=("water", "ground", "_held", "_loose"))
     import bpy
     L = next(o for o in bpy.data.objects if o.type == "LIGHT").data
     L.color, L.energy, L.angle = tint, power, .03
@@ -152,7 +152,7 @@ def blocks(S, R):
 
 def inside(R, want, out, size, spp):
     refs = [(r["key"], r["at"], r["yaw"], 1., R.name) for r in R.refs]
-    S = Inside(skins(), MAPS, ("KoCloth", "KoFibre", "KoReed"), ambient=R.ambient, tone=R.tone, lit="KoBead", glow=1.6)
+    S = Inside(skins(), MAPS, ("KoCloth", "KoFibre", "KoReed", "KoWeave"), ambient=R.ambient, tone=R.tone, lit="KoBead", glow=1.6)
     S.both |= {"_held", "_loose", "water"}
     S.furnished = True
     for k, v in shaded({r[0] for r in refs}, refs).items():

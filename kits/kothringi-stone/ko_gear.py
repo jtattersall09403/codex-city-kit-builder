@@ -6,50 +6,18 @@ import math
 
 import numpy as np
 
-from ko_base import (CLAY, COPPER, EMBER, FIELD, IRON, LAMP, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, skin, stones, tone, wave)  # noqa: F401
+from ko_base import (CLAY, COAL, COPPER, FIELD, IRON, LAMP, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, skin, stones, tone, wave)  # noqa: F401
 import ko_metal as T
 import ko_stone as K
 from lite import cover
+from lite import hearth as fires
 
 
 def hearth(r=.62, seed=0, pot=False, cold=False):
     """A round hearth of set stones in the middle of a floor, a bed of ash in it; pot: a copper crane over it with a chain's hook at (0, 0, 1.02). Its fire is at z = .10."""
     m, g = Mesh(), np.random.default_rng(seed)
-    n = round(math.tau*r/.36)
-    C = [cuboid((r*q*math.cos(a), r*q*math.sin(a), -.06), (g.uniform(.20, .34), math.tau*r/n*g.uniform(.84, 1.02), g.uniform(.20, .36)), a+g.uniform(-.16, .16), lean=(g.uniform(-.05, .05), g.uniform(-.04, .04)), top=g.uniform(.72, .95)) for a in np.linspace(0, math.tau, n+1)[:-1] for q in (g.uniform(.97, 1.05),)]
-    soot = np.outer(g.uniform(.34, .80, n), (1., .97, .92))    # no two alike, and fire-blackened as each stood to the flame
-    stones(m, C, STONE, soot, .055, .028, g, skip=(0,))
+    fires.ring(m, (0, 0, 0), r, COAL, TIMBER, STONE, size=.155, seed=seed, stone_col=(.84, .81, .75), lit=not cold, logs=3 if cold else 5)
     A = np.linspace(0, math.tau, 13)
-    P = np.array([[(q*math.cos(a), q*math.sin(a), z+.02*wave(np.array([q*math.cos(a), q*math.sin(a), 0.]), .2, seed)) for a in A] for q, z in ((r*.92, .04), (r*.5, .08), (0., .10))])
-    m.grid(CLAY, P, P[..., :2]/4, .10 if not cold else .32)
-    if not cold:                                             # what burns: round billets laid to one middle, charred to their hearts, on a bed of coals
-        import ko_green
-        for i in range(8):                                   # split billets and round ones, bark on, burnt black where they meet
-            a = i*math.tau/8+.5*g.random()
-            d, e = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
-            hi, L_ = .19+.045*(i % 3), r*g.uniform(.66, .86)
-            P = np.array([d*(.02+(L_-.02)*t)+e*.025*math.sin(t*4+i)+[0, 0, hi+(.10-hi)*t] for t in np.linspace(0, 1, 7)])
-            q, k_ = g.uniform(.034, .052), 9
-            A_, R_ = np.linspace(0, math.tau, k_+1), g.uniform(.80, 1.14, k_)
-            R_ = np.r_[R_, R_[0]]
-            split = np.where(np.cos(A_-i*2.1) > .45, .62, 1.)
-            Q = np.array([p+q*(1-.12*(1-t))*((R_*split*(1+.10*np.sin(A_*4+t*9+i)))[:, None]*(np.cos(A_)[:, None]*e+np.sin(A_)[:, None]*[0, 0, 1.])) for p, t in zip(P, np.linspace(0, 1, 7))])
-            v0, v1 = TIMBER.v("beam0", .05), TIMBER.v("beam0", .95)
-            char = np.array([.05, .07, .12, .26, .46, .56, .60])[:, None, None]*np.array([1., .86, .72])*np.ones((7, k_+1, 3))
-            m.grid(TIMBER.mat, Q, np.stack(np.broadcast_arrays((np.linspace(0, L_, 7)*.6+i*.3)[:, None], (v0+(v1-v0)*np.linspace(0, .5, k_+1))[None]), -1), char)
-            for end, c_ in ((0, .05), (-1, .62)):
-                o = Q[end][:-1]
-                m.poly(TIMBER.mat, o if end else o[::-1], [(.02*math.cos(b), v0+.02+.02*math.sin(b)) for b in A_[:-1]], c_)
-                m.poly(TIMBER.mat, o[::-1] if end else o, [(.02*math.cos(b), v0+.02+.02*math.sin(b)) for b in A_[:-1]], c_)
-        B_ = np.array([[(q*math.cos(b), q*math.sin(b), z+.012*math.sin(b*5+q*20)) for b in np.linspace(0, math.tau, 15)] for q, z in ((r*.78, .055), (r*.55, .105), (r*.28, .135), (0., .145))])
-        m.grid(EMBER, B_, B_[..., :2]/.8, 1.)
-        heap(m, (0, 0, .09), r*.66, .06, 30, g, (.035, .075), mat=CLAY, bevel=.014, col=(.12, .10, .095))
-    else:                                                    # what went out five hundred years ago: ends of billets in a heap of ash
-        for i in range(4):
-            a = i*1.7+g.random()
-            d = np.array([math.cos(a), math.sin(a), 0])
-            craft.member(m, d*g.uniform(.05, .16)+[0, 0, .13], d*r*g.uniform(.45, .7)+[0, 0, .10], .075, .06, TIMBER, "beam0", arris=.02, seed=i, col=.22)
-        heap(m, (0, 0, .06), r*.62, .10, 22, g, (.05, .12), mat=CLAY, bevel=.02, col=(.30, .29, .28))
     if pot:                                                  # nobody holds a pot of the Kothringi's copper; the station that cooks is the game's, put here at the intake
         q = [(.0, 0), (.10, .010), (.155, .055), (.178, .12), (.163, .185), (.140, .208), (.155, .226)]
         m.lathe("KoMetal", (0, 0, .60), q, 14, .82 if not cold else .7)

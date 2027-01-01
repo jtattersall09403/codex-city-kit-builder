@@ -7,7 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ko_base  # noqa: E402,F401
-from sheets import cliff, cloth, fibre, field, glass, goods, leaf, masonry, metal, plaster, wood  # noqa: E402
+from sheets import cliff, cloth, embers, fibre, field, glass, goods, leaf, masonry, metal, plaster, root, strand, weave, wood  # noqa: E402
 from sheets.field import N, blur, develop, ease, grain, mix, noise  # noqa: E402
 
 S = masonry.Stone
@@ -151,12 +151,22 @@ CLOTH_LOOK = cloth.Cloth(cells=dict(red=((158, 44, 34), (214, 168, 84), "dagged:
 MAKE = {
     "KoField": lambda: masonry.stone(FIELD), "KoStone": lambda: masonry.stone(PLAIN), "KoPave": lambda: masonry.stone(PAVE), "KoRock": rock, "KoCarve": carving,
     "KoMetal": lambda: metal.pair(CU, FE), "KoBead": lambda: gems(beads()),
-    "KoFibre": lambda: fibre.sheet(fibre.Fibre(straw=(172, 154, 116), cane=(140, 122, 90), rope=(128, 114, 88), dark=(66, 56, 42), age=.6, wet=.25, seed=71)),
-    "KoReed": lambda: fibre.sheet(fibre.Fibre(straw=(178, 146, 88), cane=(156, 122, 72), rope=(150, 126, 88), dye=(150, 52, 38), weave="lozenge", age=.22, wet=.08, seed=72)),
-    "KoWood": lambda: wood.timber(wood.Wood(base=(98, 76, 56), grey=.42, wear=.5, checks=.75, seed=73)),
+    "KoFibre": lambda: straw(THATCH), "KoReed": lambda: straw(FRESH),
+    "KoWood": lambda: wood.timber(wood.Wood(base=(98, 76, 56), grey=.42, wear=.5, checks=.75, tool="hewn", seed=73), n=2048),
+    "KoWeave": lambda: weave.weave(weave.Weave(seed=7)), "KoRoot": lambda: root.strand(),
     "KoCloth": lambda: cloth.cloth(CLOTH_LOOK),
     "KoGoods": lambda: goods.goods(goods.Goods(wares=(goods.Ware(base=(96, 124, 118), belt=(58, 84, 92), line=(214, 200, 162), foot=(134, 108, 84)), goods.Ware(base=(168, 92, 58), belt=(196, 146, 66), line=(74, 48, 40), foot=(134, 96, 70))), heaps=("greens", "roots", "rice"), seed=75)),
     "KoClay": moonclay}
+THATCH = fibre.Fibre(straw=(172, 154, 116), cane=(140, 122, 90), rope=(128, 114, 88), dark=(66, 56, 42), age=.6, wet=.25, seed=71)
+FRESH = fibre.Fibre(straw=(178, 146, 88), cane=(156, 122, 72), rope=(150, 126, 88), dye=(150, 52, 38), weave="lozenge", age=.22, wet=.08, seed=72)
+
+
+def straw(look):
+    c, h, s, metres, al = fibre.sheet(look, 2048)
+    c, h, s, al = strand.shag(c, h, s, al, look.straw, hem=strand.FINE)
+    return c, h, s, metres, al
+
+
 GREEN = leaf.Leaf(low=(38, 56, 24), high=(112, 134, 58), stem=(88, 74, 52), bloom=(214, 168, 78), tip=(150, 128, 70), broad=1.4, full=1.15, dry=.12, flowers=.2, plants=leaf.CLIMBER+("broad", "fern", "ivy", "curtain"), size=1.25, seed=74)
 
 
@@ -182,34 +192,22 @@ def lamplight(n=256):
     return c.clip(0, 1), z, z, 1., (c*.95).clip(0, 1)
 
 
-def embers(n=512):
-    """A fire's bed: black coals under grey ash, with the heat showing in the cracks between them. It gives its own light, and only there."""
-    a, b, d = noise(5, 9, 70, 1.3, shape=(n, n)), noise(6, 2, 9, 1.4, shape=(n, n)), noise(7, 14, 120, 1., shape=(n, n))
-    heat = np.exp(-(a/.30)**2)*ease(b, -1.1, .9)
-    ash = ease(a+.5*d, .5, 1.7)
-    c = np.array([.030, .024, .021], "f4")*(1+.5*d)[..., None].clip(.4, 2)
-    c = mix(c, np.array([.30, .27, .24], "f4"), .8*ash)
-    c = mix(c, np.array([.80, .22, .03], "f4"), .85*heat)
-    h = (.012*np.abs(a)-.004*heat).astype("f4")
-    return c.clip(0, 1).astype("f4"), h, np.full((n, n), .05, "f4"), 1., (heat[..., None]*np.array([1., .30, .045], "f4")).clip(0, 1).astype("f4")
-
-
-MAKE["KoEmber"] = embers
+MAKE["KoEmber"] = embers.embers
 MAKE["KoLamp"] = lamplight
 MAKE["KoDay"] = daylight
 MAKE["KoMoon"] = lambda: masonry.stone(masonry.of(PLAIN, base=(206, 212, 212), joint=(206, 212, 212), pale=(240, 244, 244), rough=.0014, pits=.2, stain=.16, moss=.03, grain="rock_05", depth=.2, seed=75))
 MAKE["KoLeaf"] = lambda: leaf.leaf(GREEN)
-METRES = {"KoEmber": 1., "KoLamp": 1., "KoMoon": 4., "KoDay": 1., "KoLeaf": 2., "KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2.}
+METRES = {"KoEmber": 1., "KoLamp": 1., "KoMoon": 4., "KoDay": 1., "KoLeaf": 2., "KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2., "KoWeave": 2., "KoRoot": 2.}
 
 
 def one(out, k):
     r = MAKE[k]()
     r = r[0] if isinstance(r, tuple) and isinstance(r[0], tuple) else r
     a = g = None
-    if k in ("KoFibre", "KoReed", "KoCloth", "KoLeaf"):
+    if k in ("KoFibre", "KoReed", "KoCloth", "KoLeaf", "KoWeave"):
         a = next((x for x in r[3:] if isinstance(x, np.ndarray) and x.ndim == 2), None)
     if k in ("KoBead", "KoDay", "KoLamp", "KoEmber"):
-        g = next(x for x in r[3:] if isinstance(x, np.ndarray))
+        g = next(x for x in r[3:] if isinstance(x, np.ndarray) and x.ndim == 3)
     field.save(out, k, *r[:3], METRES.get(k, 1.), alpha=a, glow=g)
     p = Path(out)
     (p/f"{k}.png").write_bytes((p/f"{k}_d.png").read_bytes())

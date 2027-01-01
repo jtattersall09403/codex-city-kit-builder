@@ -16,22 +16,26 @@ for p in (ROOT/"kits/core", ROOT/"kits/kothringi-stone", ROOT/"kits/kothringi-de
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 import mapbox_earcut as earcut  # noqa: E402
-from lite import craft, mesh  # noqa: E402
+from lite import craft, mesh, relief  # noqa: E402
 from lite.mesh import Mesh  # noqa: E402,F401
-from sheets import fibre, metal, wood  # noqa: E402
+from sheets import embers, fibre, metal, weave, wood  # noqa: E402
 
 FIELD, STONE, PAVE, ROCK, MOON = "KoField", "KoStone", "KoPave", "KoRock", "KoMoon"      # fieldstone wall; one stone's own face; slabs underfoot; living rock; moonstone
-METAL, FIBRE, WOOD, BEAD, CARVE, CLOTH, GOODS, CLAY, REED, LEAF, DAY, LAMP, EMBER = "KoMetal", "KoFibre", "KoWood", "KoBead", "KoCarve", "KoCloth", "KoGoods", "KoClay", "KoReed", "KoLeaf", "KoDay", "KoLamp", "KoEmber"
-TILES = {FIELD: 4., STONE: 2.6, PAVE: 4., ROCK: 2.8, MOON: 2.6, METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4., LEAF: 2., DAY: 1., LAMP: 1., EMBER: .8}
+METAL, FIBRE, WOOD, BEAD, CARVE, CLOTH, GOODS, CLAY, REED, LEAF, DAY, LAMP, EMBER, WEAVE, ROOT_ = "KoMetal", "KoFibre", "KoWood", "KoBead", "KoCarve", "KoCloth", "KoGoods", "KoClay", "KoReed", "KoLeaf", "KoDay", "KoLamp", "KoEmber", "KoWeave", "KoRoot"
+TILES = {FIELD: 4., STONE: 2.6, PAVE: 4., ROCK: 2.8, MOON: 2.6, METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4., LEAF: 2., DAY: 1., LAMP: 1., EMBER: 1., WEAVE: 2., ROOT_: 2.}
 mesh.TILE.update(TILES)
 LOOKS = {FIELD: dict(gloss=26, spec=.25), STONE: dict(gloss=28, spec=.28), PAVE: dict(gloss=40, spec=.4), ROCK: dict(gloss=30, spec=.3), MOON: dict(gloss=90, spec=.8, tint=(.95, 1., 1.05)),
          METAL: dict(metal.LOOK, solid="metal"), FIBRE: dict(gloss=16, spec=.18, solid="wood", cutout=True), REED: dict(gloss=20, spec=.22, solid="wood", cutout=True), WOOD: dict(gloss=28, spec=.25, solid="wood"),
-         DAY: dict(gloss=5, spec=.0, glow=1.), LAMP: dict(gloss=5, spec=.0, glow=1.), EMBER: dict(gloss=8, spec=.02, glow=1.), LEAF: dict(gloss=18, spec=.16, solid="wood", cutout=True, two=True), BEAD: dict(gloss=160, spec=1., glow=.9), CARVE: dict(gloss=28, spec=.28), CLOTH: dict(gloss=6, spec=.02, solid="cloth", cutout=True, two=True), GOODS: dict(gloss=60, spec=.4), CLAY: dict(gloss=16, spec=.15)}
+         DAY: dict(gloss=5, spec=.0, glow=1.), LAMP: dict(gloss=5, spec=.0, glow=1.), EMBER: dict(gloss=10, spec=.05, glow=1.6), WEAVE: dict(gloss=8, spec=.04, solid="cloth", cutout=True, two=True), ROOT_: dict(gloss=16, spec=.14, solid="wood"), LEAF: dict(gloss=18, spec=.16, solid="wood", cutout=True, two=True), BEAD: dict(gloss=160, spec=1., glow=.9), CARVE: dict(gloss=28, spec=.28), CLOTH: dict(gloss=6, spec=.02, solid="cloth", cutout=True, two=True), GOODS: dict(gloss=60, spec=.4), CLAY: dict(gloss=16, spec=.15)}
 COPPER = craft.Stock(METAL, metal.rows(0), metal.METRES, "bronze", metal.EDGED)
 IRON = craft.Stock(METAL, metal.rows(1), metal.METRES, "iron", metal.EDGED)
-OLD = fibre.stock(FIBRE)          # the Kothringi's thatch: grey, rotted
-NEW = fibre.stock(REED)           # the Chime-Keepers' reed: straw-yellow, tight
-TIMBER = craft.Stock(WOOD, wood.rows(), wood.METRES)
+OLD = fibre.stock(FIBRE, coat=True)          # the Kothringi's thatch: grey, rotted
+NEW = fibre.stock(REED, coat=True)           # the Chime-Keepers' reed: straw-yellow, tight
+TIMBER = craft.Stock(WOOD, wood.rows(), wood.METRES, hewn=.8)      # split and hewn with a narrow iron, never sawn
+COAL = embers.stock(EMBER)
+WOOL = weave.stock(WEAVE)         # every cloth of the living and the last rags of the dead, dyed by the corner
+ROOTS = craft.Stock(ROOT_, {"bark": (0., 1.)}, 2.)
+DYE = dict(red=(.66, .20, .15), blue=(.22, .36, .58), yellow=(.86, .62, .24), hide=(.60, .50, .38), green=(.34, .44, .30), pale=(.92, .86, .74))
 
 PALE = np.array([1., .985, .955])
 
@@ -174,9 +178,24 @@ def heap(m, at, r, h, n, g, size=(.18, .5), mat=STONE, bevel=.05, ground=None, c
     stones(m, C, mat, col, bevel, .03, g)
 
 
-def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0., proud=0., seed=0):
+RELIEF, HIGH = True, 2.7
+MAPS = ROOT/"cities/show-kothringi/draft/maps"
+_TILES = {}
+
+
+def tile_(near=True):
+    """One repeat of the fieldstone sheet as a mesh, made once and kept beside the sheets."""
+    k = "far" if near == "far" else "near"
+    if k not in _TILES:
+        import ko_paint
+        _TILES[k] = relief.tile(ko_paint.FIELD, MAPS/f"KoField_{k}.npz", k == "near")
+    return _TILES[k]
+
+
+def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0., proud=0., seed=0, near=True):
     """A flat outline (shapely, metres s and z, holes allowed) laid over the face f(s, z) -> points. It looks the way ds x dz points; flip turns it about.
-    tint(P, s, z) -> shade. grain: multiply the picture's scale. xs, zs: where it is cut, in place of cells of `cell` metres. level: faces flatter than this take the picture from above, so a dome's crown is not drawn to a point."""
+    tint(P, s, z) -> shade. grain: multiply the picture's scale. xs, zs: where it is cut, in place of cells of `cell` metres. level: faces flatter than this take the picture from above, so a dome's crown is not drawn to a point.
+    near: a wall of fieldstone has its stones in relief (lite/relief.py); "far" has them coarser, for what stands over 5 m up; False leaves it one sheet."""
     region = sh.orient_polygons(region.buffer(0)) if region.geom_type != "MultiPolygon" else region
     x0, z0, x1, z1 = region.bounds
     xs = np.linspace(x0, x1, max(1, math.ceil((x1-x0)/cell))+1) if xs is None else np.asarray(xs, float)
@@ -201,6 +220,13 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
                 w = np.where((e1[:, 0]*e2[:, 1]-e1[:, 1]*e2[:, 0] < 0)[:, None, None], w[:, ::-1], w)
                 S.append(w.reshape(-1, 2))
     if not S:
+        return
+    if mat == FIELD and near is not False and RELIEF:
+        x0, z0, x1, z1 = region.bounds
+        up = near is True and z1 > HIGH+.5 and abs(float(np.asarray(f(np.array((x0+x1)/2), np.array(HIGH))).ravel()[2])-HIGH) < .05      # its second measure is height: what stands over a walker's head is laid coarser
+        for near_, part, free in ((True, region & box(x0-1, z0-1, x1+1, HIGH+.05), (HIGH+.05,)), ("far", region & box(x0-1, HIGH-.05, x1+1, z1+1), (HIGH-.05,))) if up else ((near, region, ()),):
+            for q in relief.lay(tile_(near_), part, f, mesh.TILE.get(mat, 1.)/(grain or 1.), uv0, flip, tint, col, free=free):
+                m.tris(mat, *q)
         return
     S = np.concatenate(S)
     s, z = S[:, 0], S[:, 1]

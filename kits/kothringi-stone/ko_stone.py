@@ -109,9 +109,9 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
         return c
     run = max(1, round((hi-lo)/4.))*4./(hi-lo) if full else 1.      # the picture closes on itself: no seam where the ring does
     if side != "in":
-        skin(m, mat, region, fo, .8, tint=shade, proud=proud, seed=seed, grain=run)
+        skin(m, mat, region, fo, .8, tint=shade, proud=proud, seed=seed, grain=run, near="far")
     if side != "out" and not lime:
-        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud, seed=seed+1, grain=run)
+        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud, seed=seed+1, grain=run, near=True if side == "in" else "far")
     if side != "out" and lime:                               # lime to a man's height and over, its edge brushed by hand; the old stone bare above it
         X = np.linspace(lo, hi, 60)
         Y = np.minimum(lime+.09*np.sin(X*1.1+seed)+.05*np.sin(X*3.7), h-.05)
@@ -370,7 +370,7 @@ def shaft(r0, r1, h, seed=0, lean=(0., 0.), broken_=0., cap=True, seg=16, moss=.
         c = (.80+.20*np.clip(z/2., 0, 1))*(1+.08*wave(P, 1.8, seed+2))
         k = np.clip(wave(P, 1.5, seed+3)*.8+moss-.25, 0, 1)[:, None]
         return np.stack([c]*3, 1)*(1-k*np.array([.40, .28, .60]))
-    skin(m, mat, region, f, xs=np.linspace(0, W, seg+1), zs=np.linspace(-.3, h, n+1), tint=shade, proud=.9 if mat == FIELD else 0, seed=seed, grain=max(1, round(W/4.))*4./W)
+    skin(m, mat, region, f, xs=np.linspace(0, W, seg+1), zs=np.linspace(-.3, h, n+1), tint=shade, proud=.9 if mat == FIELD else 0, seed=seed, grain=max(1, round(W/4.))*4./W, near="far")
     for b in bands:
         k = max(8, round(math.tau*(r0+(r1-r0)*b/h)/.45))
         C = []
@@ -658,7 +658,7 @@ def wall(L, h, t=WALL, holes=(), top=None, seed=0, bow=0., moss=.35, cap=True, s
         return c*(1-np.clip((wet-z)/.25, 0, 1)[:, None]*np.array([.5, .42, .48])) if wet is not None else c
     hot = lambda P, s, z: shade(P, s, z)*(1-lime)+lime*np.array([1., .98, .93])*(.90+.08*wave(P, 1.7, seed+8))[:, None] if lime else shade(P, s, z)
     if side != "in":
-        skin(m, FIELD, region, fo, .85, tint=shade, proud=.9, seed=seed)
+        skin(m, FIELD, region, fo, .85, tint=shade, proud=.9, seed=seed, near="far")
     if side != "out":
         skin(m, FIELD, region, fi, .85, flip=True, tint=hot, uv0=(1.3, .7), proud=0 if lime else .8, seed=seed+1)
     for x0, x1, z0, z1, n, sd in glass:                      # beads in the outer face, off its edges, its openings and what is carved on it (off: x, z, radius)

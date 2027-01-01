@@ -4,14 +4,14 @@ import math
 
 import numpy as np
 
-from ko_base import LEAF, WOOD, wave
+from ko_base import LEAF, ROOTS, WOOD
 from ko_paint import GREEN
-from lite import climber
+from lite import climber, grown
 from lite.mesh import Face
 from sheets import leaf
 
 D = math.pi/180
-LOOK = climber.Look(cells=leaf.cells(GREEN), leaf=LEAF, stem=WOOD, stem_col=(.62, .54, .42), flower=0., size=1.05, full=.85, deep=.75)
+LOOK = climber.Look(cells=leaf.cells(GREEN), leaf=LEAF, stem=WOOD, stem_col=(.62, .54, .42), flower=0., size=1.05, full=.85, deep=.55)
 
 
 class Round(Face):
@@ -48,51 +48,31 @@ def flat(m, a, b, z, h, root=None, high=2.4, wide=2.2, drop=0., seed=1, holes=()
         climber.spill(m, f, .1, f.L-.1, LOOK, drop=drop, seed=seed+1)
 
 
-def limb(m, P, r0, r1=.012, seed=0, sides=6, col=(.92, .82, .66)):
-    """One root or bough through points, thinning, knotted, its bark along it."""
-    P = np.asarray(P, float)
-    t = np.linspace(0, 1, max(4, 2*len(P)-1))
-    k = np.linspace(0, 1, len(P))
-    P = np.stack([np.interp(t, k, P[:, i]) for i in range(3)], 1)
-    P[1:-1] = (P[:-2]+2*P[1:-1]+P[2:])/4
-    T = np.gradient(P, axis=0)
-    T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]
-    e = np.eye(3)[int(np.argmin(np.abs(T).mean(0)))]
-    X = np.cross(T, e)
-    X /= np.linalg.norm(X, axis=1)[:, None]
-    Y = np.cross(T, X)
-    A = np.linspace(0, math.tau, sides+1)
-    R = (r0+(r1-r0)*t**.8)*(1+.16*np.sin(t*23+seed)+.10*np.sin(t*41+seed*2))
-    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    Q = P[:, None]+R[:, None, None]*(np.cos(A)[None, :, None]*X[:, None]+np.sin(A)[None, :, None]*Y[:, None])*(1+.10*np.cos(A*3+seed))[None, :, None]
-    C = np.clip(.78+.22*wave(Q, .35, seed)[..., None]*np.ones(3), .4, 1)*np.asarray(col)
-    m.grid(WOOD, Q, np.stack(np.broadcast_arrays(run[:, None]/2, np.linspace(0, .12, sides+1)[None]), -1), C)
+def limb(m, P, r0, r1=.012, seed=0, sides=None, col=(1., .95, .88), out=None):
+    """One root or bough through points: lite/grown.py's, lobed and furrowed."""
+    from lite.hand import smooth
+    grown.root(m, smooth(np.asarray(P, float), 2), r0, r1, ROOTS, out=out, col=col, seed=seed, sides=sides)
 
 
-def over(m, face, s, drop=2., r=.10, seed=0, back=.8, fork=3):
-    """Roots that come over the head of a wall and down its face, forking as they go. face: Round or lite's Face; s: metres along it."""
-    g = np.random.default_rng(seed)
+def over(m, face, s, drop=2., r=.10, seed=0, back=.8, fork=3, moss=.35, bounds=None):
+    """Roots that come over the head of a wall and grip it, forking as they go. face: Round or lite's Face; s: metres along it."""
     H = face.H
-    top = [face.at(s+g.uniform(-.2, .2), H+.10, -back), face.at(s, H+.17, -.25), face.at(s+g.uniform(-.1, .1), H+.05, .10)]
-    for i in range(fork):
-        L, x, P = drop*g.uniform(.55, 1.), s, list(top)
-        w = g.uniform(-.5, .5)+(i-(fork-1)/2)*.55
-        n = max(3, round(L/.45))
-        for j in range(1, n+1):
-            t = j/n
-            x = s+w*t*.7*min(1., L/1.5)+.10*math.sin(j*2.1+seed+i)
-            P.append(face.at(x, H-L*t, .035*(1-.5*t)+.015*math.sin(j*1.7+i)))
-        limb(m, P, r*g.uniform(.6, 1.), .014, seed+i)
+    def F(q, h):
+        p = np.asarray(face.at(q, h)).reshape(3)
+        n = np.asarray(face.at(q, h, .1)).reshape(3)-p
+        return p, n/np.linalg.norm(n)
+    g = np.random.default_rng(seed)
+    for i in range(max(1, fork//2)):
+        grown.grip(m, F, (s+(i-.5)*.5*(fork > 2)+g.uniform(-.15, .15), H+.02), ROOTS, r*g.uniform(.75, 1.15), drop*g.uniform(.9, 1.25), seed=seed*7+i, forks=3, depth=2, moss=moss, head=min(back, .6), bounds=bounds or (s-2.5, s+2.5, 0., H+.1))
 
 
 def hanging(m, points, long=(.6, 1.8), r=.03, seed=0, each=3):
-    """Roots that have come through a roof and hang: a few from each point, each with its own fork."""
+    """Roots that have come through a roof and hang: a few thick ones from each point and a beard of root hair about them."""
     g = np.random.default_rng(seed)
-    for p in np.asarray(points, float).reshape(-1, 3):
-        for _ in range(each):
-            L = g.uniform(*long)
-            a, k = g.uniform(0, 6.3), g.uniform(.05, .28)
-            P = [p+[k*t*math.cos(a)+.06*math.sin(t*9+a), k*t*math.sin(a)+.06*math.cos(t*7+a), .12-L*t] for t in np.linspace(0, 1, 6)]
-            limb(m, P, r*g.uniform(.6, 1.2), .005, int(g.integers(99)), 4, (.86, .74, .56))
-            q = P[3]
-            limb(m, [q, q+[.10*math.cos(a+1.4), .10*math.sin(a+1.4), -L*.16], q+[.14*math.cos(a+1.4), .14*math.sin(a+1.4), -L*.38]], r*.5, .004, int(g.integers(99)), 3, (.86, .74, .56))
+    P = np.asarray(points, float).reshape(-1, 3)
+    for p in P:
+        for _ in range(max(1, each//2)):
+            L, a = g.uniform(*long), g.uniform(0, 6.3)
+            k = g.uniform(.05, .22)
+            limb(m, [p+[k*t*math.cos(a)+.07*math.sin(t*9+a), k*t*math.sin(a)+.07*math.cos(t*7+a), .15-L*t] for t in np.linspace(0, 1, 6)], r*g.uniform(.6, 1.2), .004, int(g.integers(9999)), None, (.90, .80, .66))
+    grown.hang(m, P, ROOTS, long[1]*.75, max(.005, r*.22), seed, col=(.92, .80, .64), each=each+1, sway=.14)
