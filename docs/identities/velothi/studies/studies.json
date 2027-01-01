@@ -10,7 +10,8 @@
   "against": "docs/identities/velothi/studies/close/high-doors.jpg",
   "verdict": "equal",
   "says": "The two rows frame a complete climb from the laden camp through the terraces to suspended walks. Deep window surrounds, fluted ribs and individual crowns carry comparable detail. Weathering is less continuous across the walls and the patterned tails repeat their folds.",
-  "close": "close/high-doors.json"
+  "close": "close/high-doors.json",
+  "passed": "2026-12-31"
  },
  {
   "of": [
@@ -23,7 +24,8 @@
   "against": "docs/identities/velothi/studies/close/HighHome.jpg",
   "verdict": "equal",
   "says": "The room matches the study for depth and fullness. The projecting fans, inset shelves, plated stair and worked lantern carry detail across the room. Wear is less convincing along the lower stair and across the floor.",
-  "close": "close/HighHome.json"
+  "close": "close/HighHome.json",
+  "passed": "2026-12-30"
  },
  {
   "of": [
@@ -36,7 +38,8 @@
   "against": "docs/identities/velothi/studies/close/HarnessHall.jpg",
   "verdict": "equal",
   "says": "The long run of moulded vaults, suspended ribbed shells with stirrups, lantern cages, packed goods and worked crescent give comparable depth and fullness. The near pier has thinner, more regular breaks in its surface.",
-  "close": "close/HarnessHall.json"
+  "close": "close/HarnessHall.json",
+  "passed": "2026-12-30"
  },
  {
   "of": [
@@ -49,7 +52,8 @@
   "against": "docs/identities/velothi/studies/close/sea-tombs.jpg",
   "verdict": "equal",
   "says": "The stepped towers, bridges on thick shoulders, carved crowns and recessed windows give the group comparable depth and variety. The landing is fully furnished in the closer views. Weathering on the towers stops in a more uniform band than in the study.",
-  "close": "close/sea-tombs.json"
+  "close": "close/sea-tombs.json",
+  "passed": "2026-12-31"
  },
  {
   "of": [
@@ -62,7 +66,8 @@
   "against": "docs/identities/velothi/studies/close/FirstTomb.jpg",
   "verdict": "equal",
   "says": "The deep lined bays, carved ledges, suspended lanterns, root growth and elaborate stair give the room comparable depth and fullness. The study has finer weathering where stone meets paving and on the basin, where the render shows conspicuous separate lumps.",
-  "close": "close/FirstTomb.json"
+  "close": "close/FirstTomb.json",
+  "passed": "2026-12-31"
  },
  {
   "of": [
@@ -75,7 +80,8 @@
   "against": "docs/identities/velothi/studies/close/SecondTomb.jpg",
   "verdict": "equal",
   "says": "The three rigged sails, relief on the altar doors, moulded niches, scale panes and framed urns carry the room even from the threshold. The study carries more irregular wear across the wall bases and cloth, and its nets hang more naturally.",
-  "close": "close/SecondTomb.json"
+  "close": "close/SecondTomb.json",
+  "passed": "2026-12-30"
  },
  {
   "of": [
@@ -88,7 +94,8 @@
   "against": "docs/identities/velothi/studies/close/BarredHall.jpg",
   "verdict": "equal",
   "says": "The overlapping carved ribs, chained lamps, loaded alcoves, grating and double course of worn coping have comparable depth and fullness. The break in the vault and the broad patches on the shelf faces show less convincing weathering.",
-  "close": "close/BarredHall.json"
+  "close": "close/BarredHall.json",
+  "passed": "2026-12-30"
  },
  {
   "of": [
@@ -101,7 +108,8 @@
   "against": "docs/identities/velothi/studies/close/ash-street.jpg",
   "verdict": "equal",
   "says": "The two lamp bays, split courses, projecting ship and furnished shrine carry similar depth and density. The study has finer weathering across the door and more convincing transitions from the broken blocks into ash.",
-  "close": "close/ash-street.json"
+  "close": "close/ash-street.json",
+  "passed": "2026-12-31"
  },
  {
   "of": [
@@ -114,7 +122,8 @@
   "against": "docs/identities/velothi/studies/close/AshWalk.jpg",
   "verdict": "equal",
   "says": "Layered vault ribs, pierced hanging stars, deeply carved door frames, branching roots and drifted tombs carry comparable depth and fullness. The study has finer crusts on the tomb caps and streaks below the metalwork.",
-  "close": "close/AshWalk.json"
+  "close": "close/AshWalk.json",
+  "passed": "2026-12-30"
  },
  {
   "of": [
@@ -127,7 +136,8 @@
   "against": "docs/identities/velothi/studies/close/Founders.jpg",
   "verdict": "equal",
   "says": "Fluted vault ribs, shell capitals, packed recesses, inlaid pavement and branching memorial tablets sustain the detail across the room. The study has finer wear at cloth folds and stone edges.",
-  "close": "close/Founders.json"
+  "close": "close/Founders.json",
+  "passed": "2026-12-30"
  },
  {
   "of": [
@@ -140,7 +150,8 @@
   "against": "docs/identities/velothi/studies/close/netch-farm.jpg",
   "verdict": "equal",
   "says": "The stepped house bases, tied porches, broken stone lane and stocked curing platform make a full working yard. The study has more varied roof panels and more distinct wear on the barn.",
-  "close": "close/netch-farm.json"
+  "close": "close/netch-farm.json",
+  "passed": "2027-01-01"
  },
  {
   "of": [
@@ -153,7 +164,8 @@
   "against": "docs/identities/velothi/studies/close/FarmHouse.jpg",
   "verdict": "equal",
   "says": "The three curtained beds, ringed lights, suspended cooking gear and stocked work areas give the room comparable depth and use. The large hide fields lose some grain and tension at their seams, and the shelves beside the tables have fewer supplies.",
-  "close": "close/FarmHouse.json"
+  "close": "close/FarmHouse.json",
+  "passed": "2026-12-31"
  },
  {
   "of": [
@@ -164,9 +176,10 @@
   "take": "Set the vats at the left hand, an edge for scraping at the right. Set the skins upright and let the light through the lacing. Pack brine, pails and tools at two heights.",
   "leave": "Give the room a closed skin. The shape comes from the dark hoops.",
   "against": "docs/identities/velothi/studies/close/CuringHouse.jpg",
-  "verdict": "short",
-  "says": "C2 at 82: The study has crystals gathering on the band and climbing unevenly up stained staves. The bank here reads as one smooth mass beneath clean boards with a few isolated flecks. B2 at 88: The study has much finer tension folds radiating from each tie and small variations of texture across the skin. Here the long edges between pulls are smooth. B3 at 89: The study gives each stretch a distinct contour and fine rippled margin. This repeats the other frame’s broad angular cuts and sparse ties. B4 at 91: The study shows more use along the working edge. Here the grain is worn but the leading corners are sharp and the surface lacks localized scraping and residue. C1 at 93: Strong hardware and rope relief. The study has finer fiber separation and more varied corrosion around the rivets. the whole at 93: The workshop reads clearly from the door. The study has finer tension and edge detail across the hide racks and more convincing traces of work across the vats and bench. The skins here repeat almost the same outline and broad folds, and the wear on the wood follows the grain more than the use of the piece.",
-  "close": "close/CuringHouse.json"
+  "verdict": "equal",
+  "says": "The vault has extensive handwork at the ribs, and the tubs, stretched skins, tools and hung offcuts give the room much the same fullness. The study has finer wear at the working edges and more varied tension in its rack ties.",
+  "close": "close/CuringHouse.json",
+  "passed": "2026-12-31"
  },
  {
   "of": [
@@ -177,9 +190,10 @@
   "take": "Turn the stair up the left side of the pen. Brace the bed from below, leave an open path for feed and a lamp by the pillow. Repeat the bent roof ribs in the pen gates.",
   "leave": "Leave enough headroom above the loft for a grown man and light the stable through hide. The sack, rolled bedding and loose tools are held stand-ins. Compare where they are placed, leave out the proxy materials.",
   "against": "docs/identities/velothi/studies/close/CalfShed.jpg",
-  "verdict": "short",
-  "says": "A4 at 82: The study shows thickness, pull and creases at individual ties. Here the tabs have flat cut outlines and cords emerge below without clear attachments. C2 at 86: The long side and feet have almost untouched edges and little straw collects around the supports. The study has chipped sides and dense spill. C1 at 89: The tread grain is coarse and even, with little distinction between walked surfaces and sheltered edges compared with the worn noses in the study. C4 at 90: The visible boards between isolated clumps and stiff angular stalks give less depth of feed than the layered hay in the study. Loose proxies excluded. the whole at 90: The room has a full working layout and a well furnished loft. The broad hide panels repeat a stretched pattern, the eaves have blunt cut tabs and the pen rails and troughs show little abrasion or accumulated straw compared with the study. A3 at 91: The joint has depth but the hide grain streaks out from the hub and repeats across the wedges. The study has fine branching marks and folds. B2 at 92: The gate has depth and working hardware. The smooth rail edges and regular hoops lack the study’s rubbed patches and fine checks.",
-  "close": "close/CalfShed.json"
+  "verdict": "equal",
+  "says": "The shed has comparably substantial layered window surrounds, stocked stalls, a rigged sleeping loft and detailed roof lacing. The stair and loft rails look thinner and more regular than the worn poles in the study.",
+  "close": "close/CalfShed.json",
+  "passed": "2026-12-31"
  },
  {
   "of": [
@@ -192,7 +206,8 @@
   "against": "docs/identities/velothi/studies/close/StoneBarn.jpg",
   "verdict": "equal",
   "says": "The layered ties, deep-jointed roof slabs, raised stone footings and individual flags give the open barn comparable substance. Wear varies less along the aisle and timber edges.",
-  "close": "close/StoneBarn.json"
+  "close": "close/StoneBarn.json",
+  "passed": "2026-12-31"
  },
  {
   "of": [
@@ -205,7 +220,8 @@
   "against": "docs/identities/velothi/studies/close/silk-courts.jpg",
   "verdict": "equal",
   "says": "The paved approach, cut rib faces, layers of web and occupied stall give the court comparable depth and fullness. The study has more convincing tension and folds in the silk and more varied breaks in the high stonework.",
-  "close": "close/silk-courts.json"
+  "close": "close/silk-courts.json",
+  "passed": "2027-01-01"
  },
  {
   "of": [
@@ -218,6 +234,7 @@
   "against": "docs/identities/velothi/studies/close/FeedingPit.jpg",
   "verdict": "equal",
   "says": "The layered hoist, worked cages, carved lamp surrounds, spider reliefs, corbels and shrine carry the same richness across the pit. The walk and wall courses have less local wear and growth.",
-  "close": "close/FeedingPit.json"
+  "close": "close/FeedingPit.json",
+  "passed": "2027-01-01"
  }
 ]

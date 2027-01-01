@@ -524,6 +524,9 @@ def scraping_legs(width,depth,height):
     m=Mesh()
     for side in (-1,1):
         x=side*width*.342
+        # Tie the jaw directly to the trestle beneath the removable top.
+        craft.member(m,(x,-depth*.5,height-.085),(x,-depth*.31,height-.085),
+                     .102,.091,WOOD,"beam1",arris=.012)
         for end in (-1,1):
             p=np.array([x*1.09,end*depth*.449,.006])
             q=np.array([x,end*depth*.31,height-.05])

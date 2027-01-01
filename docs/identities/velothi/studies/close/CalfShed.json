@@ -2,28 +2,28 @@
  "leave": "Leave enough headroom above the loft for a grown man and light the stable through hide. The sack, rolled bedding and loose tools are held stand-ins. Compare where they are placed, leave out the proxy materials.",
  "study_sha": "fd9ecdfe533175e46575eb8c2a8726df26ab2118103daac89330827079a3b091",
  "renders": [
-  "yard260netch-farm-1.jpg",
-  "yard260netch-farm-2.jpg",
-  "yard260netch-farm-3.jpg",
-  "yard260netch-farm-4.jpg",
-  "yard260netch-farm-5.jpg",
-  "yard260netch-farm-6.jpg",
-  "yard260netch-farm-7.jpg",
-  "yard260netch-farm-8.jpg"
+  "yard184netch-farm-1.jpg",
+  "yard184netch-farm-2.jpg",
+  "yard184netch-farm-3.jpg",
+  "yard184netch-farm-4.jpg",
+  "yard184netch-farm-5.jpg",
+  "yard184netch-farm-6.jpg",
+  "yard184netch-farm-7.jpg",
+  "yard184netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "2784a718bfee466e6393d7ab6a2b7660f801dcb4ae5ec19e9e08bf3d33262a2d",
-  "72463247f61f6a6189cd00323cf93156d988599d49fe23891e11243ef7c20c09",
-  "7a07d999a39502f897463fee5ad112f9345390aae7c80266f9b74098a36d040f",
-  "b98c3387db3b711fb97a0e394083da5597d5939fd4064875c12366a2ea89a8b0",
-  "1bd7fee93042472504892bfc5b7c38a9cf102775713c9592b4395c2f4f204432",
-  "a02a03860c0671c5ba8e5c745c880b219f6aaf2f2b39722f6ff8a19f13e9ae2a",
-  "16da684b302b457fd26aac664e3ebf9f889a12f8e7048c70cb1db37d1c0604c6",
-  "c47ceddcde292c629a774aef1b5e7d34144cc86c405a18451e5e99195fd1f710"
+  "fda72283e6abfb30810c3dd49db925b7e47ee6d547a2e5098332d03352bb4577",
+  "0a9299d969444aff7b4de46493411bcfeb82fead739c65c3916937d0c9c72002",
+  "d8136c96ad851d3723b74b0d1229a9485cfbf3134e320ea2355076bf39b6400b",
+  "95431b6df42a99f7d574bfb7669a3f92554c0b3a8ff0a4ecac4cf38f73e0fcb8",
+  "4172f2afd089c2215b066d00088880cd202fc16b57d844e40706f404dc362dc4",
+  "9755a42e370047a8f2c482399ecbd5278403acabe81fc232e19b3351809d4cc7",
+  "04cd386021d57e9f589772f1cea76251ebffd587d3f96d4fdedd2deb86ab4736",
+  "f5d0b482e321d2768862106cc99344f99eefcdd2360333b4b51c42d8712043d9"
  ],
  "whole": {
-  "score": 90,
-  "says": "The room has a full working layout and a well furnished loft. The broad hide panels repeat a stretched pattern, the eaves have blunt cut tabs and the pen rails and troughs show little abrasion or accumulated straw compared with the study."
+  "score": 95,
+  "says": "The shed has comparably substantial layered window surrounds, stocked stalls, a rigged sleeping loft and detailed roof lacing. The stair and loft rails look thinner and more regular than the worn poles in the study."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     5.8
    ],
    "render": 1,
-   "there": "Capped posts with rope ends and wrapped handgrips over balusters.",
-   "says": "The grips, split timber and fasteners give comparable construction detail.",
-   "score": 96
+   "there": "Wrapped grips and slender turned spindles at landing",
+   "says": "Study posts have more distinct abraded ends and irregular binding knots.",
+   "score": 94
   },
   {
    "square": "A2",
@@ -50,9 +50,9 @@
     9
    ],
    "render": 5,
-   "there": "Fringed throws and a chained lamp above a wrapped double rail beside the bed.",
-   "says": "The built fittings and placement are as rich, including a bedside board. Bed and loose proxies excluded.",
-   "score": 98
+   "there": "Lantern, chain and fringed hanging over plank bed and rails",
+   "says": "Loft fittings are comparably layered, with less wear on the narrow rails.",
+   "score": 96
   },
   {
    "square": "A3",
@@ -64,9 +64,9 @@
     8.4
    ],
    "render": 6,
-   "there": "Ring with individual sockets, lamp chain and crosspiece between laced ribs.",
-   "says": "The joint has depth but the hide grain streaks out from the hub and repeats across the wedges. The study has fine branching marks and folds.",
-   "score": 91
+   "there": "Socket ring, hanging chain, stitched panels and cross seam",
+   "says": "Comparable joint depth and lacing, slightly less variation across hide panels.",
+   "score": 97
   },
   {
    "square": "A4",
@@ -78,9 +78,9 @@
     5
    ],
    "render": 4,
-   "there": "Broad cut flaps over a striped wall plate with dangling cords and wrapped ribs.",
-   "says": "The study shows thickness, pull and creases at individual ties. Here the tabs have flat cut outlines and cords emerge below without clear attachments.",
-   "score": 82
+   "there": "Loose cords and wavy hide hem overlapping wall trim",
+   "says": "Study has deeper rib shoes and tied-down folds. The broad hem here has a straight striped cut through it.",
+   "score": 89
   },
   {
    "square": "B1",
@@ -92,9 +92,9 @@
     9.9
    ],
    "render": 1,
-   "there": "Strapped stringers, split treads and a wrapped rail over slender balusters.",
-   "says": "Wear on tread edges is slight but the joinery, straps and layered grips add comparable detail.",
-   "score": 95
+   "there": "Open steps, bound rail, side beam and balusters",
+   "says": "Study shows thicker worn tread lips and less uniformly spaced wraps.",
+   "score": 91
   },
   {
    "square": "B2",
@@ -106,23 +106,23 @@
     9
    ],
    "render": 4,
-   "there": "Hoops on wrapped posts, plank gate with two long metal straps and hinges.",
-   "says": "The gate has depth and working hardware. The smooth rail edges and regular hoops lack the study’s rubbed patches and fine checks.",
-   "score": 92
+   "there": "Bent hoops and projecting coils with loose ends over boarded gate",
+   "says": "Comparable construction, slightly less metal wear at the gate.",
+   "score": 98
   },
   {
    "square": "B3",
    "shows": "Deep round stone light and coursed wall",
    "ours": [
-    3.3,
-    2,
-    7,
-    9.5
+    0,
+    0,
+    4.5,
+    9
    ],
-   "render": 3,
-   "there": "Wedge stones around a studded metal surround, stained sill and piers.",
-   "says": "The rim has several distinct layers and the stone has ample variation in staining and relief.",
-   "score": 96
+   "render": 8,
+   "there": "Rough wedge stones, stepped rings and a battered pier",
+   "says": "Render has deeper joints and more articulated masonry.",
+   "score": 100
   },
   {
    "square": "B4",
@@ -134,9 +134,9 @@
     7.4
    ],
    "render": 1,
-   "there": "Chained lamp in an open patterned cage between braced posts above the stalls.",
-   "says": "The layered cap, glass subdivisions and suspension match the study in detail.",
-   "score": 98
+   "there": "Pendant with faceted cage, loop and worked cap beside stall",
+   "says": "Equally complex cage, suspension and fittings.",
+   "score": 100
   },
   {
    "square": "C1",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 7,
-   "there": "Lower treads behind a capped post and a long split strapped stringer.",
-   "says": "The tread grain is coarse and even, with little distinction between walked surfaces and sheltered edges compared with the worn noses in the study.",
-   "score": 89
+   "there": "Strapped stringer, grainy treads, bound post and basket under stair",
+   "says": "Study has more chipped, rounded edges on the lower steps. The stringer edges here are ruler straight.",
+   "score": 92
   },
   {
    "square": "C2",
@@ -159,12 +159,12 @@
     2,
     2,
     8,
-    8
+    9
    ],
    "render": 2,
-   "there": "Trough on runners with corner ropes, segmented lip and scattered stalks.",
-   "says": "The long side and feet have almost untouched edges and little straw collects around the supports. The study has chipped sides and dense spill.",
-   "score": 86
+   "there": "Lashed trough with projecting rim, hay and spilled strands",
+   "says": "Comparable grain and binding depth, slightly squarer feet.",
+   "score": 99
   },
   {
    "square": "C3",
@@ -176,24 +176,24 @@
     10
    ],
    "render": 1,
-   "there": "Paved aisle.",
-   "says": "Bare ground and puddles in the study are excluded.",
+   "there": "Central passage",
+   "says": "Bare ground and water excluded.",
    "score": null
   },
   {
    "square": "C4",
    "shows": "Filled trough with basket and sack beside pen",
    "ours": [
-    0,
     6,
-    4.2,
-    10
+    5.6,
+    9,
+    9.5
    ],
-   "render": 4,
-   "there": "Bound rim around two clumps of straw beside the gate.",
-   "says": "The visible boards between isolated clumps and stiff angular stalks give less depth of feed than the layered hay in the study. Loose proxies excluded.",
-   "score": 90
+   "render": 1,
+   "there": "Hay trough and stores clustered against lashed pen",
+   "says": "Similar fullness and placement, with a little less straw around the trough foot.",
+   "score": 98
   }
  ],
- "whole_sha": "ca7141ddd0f96a8e8b2858f3e6be2528ae944953d02e323d81d4947db47130a9"
+ "whole_sha": "96ce294a07454b1362f2acf8ed70012fe23535f80fcf4a67c649699651de2a2c"
 }

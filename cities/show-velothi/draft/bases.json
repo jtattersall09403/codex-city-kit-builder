@@ -6028,11 +6028,11 @@
   "sig": "STAT",
   "obnd": [
    -10,
-   92,
+   91,
    81,
    10,
-   360,
-   395
+   362,
+   396
   ]
  },
  "ARGVsHouseFlags": {
@@ -6069,6 +6069,18 @@
    361,
    352,
    468
+  ]
+ },
+ "ARGVsMarshSleeve": {
+  "model": "Argonia\\Velothi\\ARGVsMarshSleeve.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -13,
+   22,
+   13,
+   13,
+   185
   ]
  },
  "ARGVsCuringHouseOuterSeam0": {
@@ -6199,8 +6211,8 @@
    79,
    80,
    10,
-   314,
-   368
+   316,
+   369
   ]
  },
  "ARGVsCuringHouseHood": {
@@ -6355,8 +6367,8 @@
    99,
    89,
    10,
-   389,
-   450
+   391,
+   451
   ]
  },
  "ARGVsCalfShedHood": {
@@ -7364,7 +7376,7 @@
    -1,
    68,
    57,
-   61
+   62
   ]
  },
  "ARGVsJawThongs": {

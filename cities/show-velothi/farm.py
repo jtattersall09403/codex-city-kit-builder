@@ -69,6 +69,7 @@ def hook():
         s.door("velothi/"+slot,name,u,v,z,a,says={"home":"the Vandrels’ house","cure":"the brine room","calf":"up to the loft","barn":"the locked barn"}[slot])
         # A timber post instead of a bracket in hide.
         u,v,_ = spin(a)@[-1.68 if slot=="home" else 1.68,-front-.19,0]+[x,y,z]
+        s.put("MarshSleeve",C.lantern_sleeve,u,v,a,z)
         s.lamp("post-"+slot,"post",u,v,z,a,colour=(1.,.31,.12))
     pad = unary_union(pads)
     assert pad.geom_type=="Polygon" and not pad.interiors
@@ -165,7 +166,7 @@ def bank():
         yard.stand(i,k,x,y,a,why=why,z=z)
     yard.stand("table","small table",-.75,-21.,0,"table","the sorting board",z=z)
     yard.goods("knife","tools","a knife, a binding and a midday meal","iron dagger|leather strips|saltrice flatbread|beaker",on="table",amount="full")
-    yard.hold("skins","Dragonborn.esm:01CD7C",.38,-19.54,z+.09,.64,"the dropped hide waiting to be bundled")
+    yard.hold("skins","Dragonborn.esm:01CD7C",-1.84,-20.06,z+.09,.64,"the dropped hide waiting to be bundled")
 
 
 s.info=dict(title="Crooked Causeway",peoples=["velothi"],review=True,water=.04,radius=38,start=(-6.,-26.,z,0),

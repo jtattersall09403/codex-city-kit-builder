@@ -95,7 +95,7 @@ def _puckers(m,skin,uv,shade,seed):
     m.tris(HIDE,fan(p,peak),fan(tex,centre(tex)),col)
 
 
-def _canopy(m, r, h, wall, n, inside, R):
+def _canopy(m, r, h, wall, n, inside, R, clear=False):
     """Six cuts between ribs. The first bay ends at the porch head."""
     sign = -1 if inside else 1
     a = -math.pi/2-math.pi/n+np.linspace(0, math.tau, 6*n+1)
@@ -159,26 +159,25 @@ def _canopy(m, r, h, wall, n, inside, R):
                 arcs=np.linalg.norm(np.diff(skin,axis=1),axis=2)
                 x=np.cumsum(np.pad(arcs,((0,0),(1,0))),axis=1)
                 x-=x[:,3:4].copy()
-                y=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(skin[:,3],axis=0),axis=1))]
-                angle=.41*math.sin(i*13+j*7+r)
-                c,s=math.cos(angle),math.sin(angle)
-                uv=np.stack(np.broadcast_arrays(x,y[:,None]),-1)@np.array([[c,-s],[s,c]])/2.48
-                # Outdoor seams are modelled. Sample a single clear panel of
-                # the sheet between the woven borders for each piece.
-                lo_uv=uv.min(axis=(0,1))
-                span=uv.max(axis=(0,1))-lo_uv
-                uv=(uv-lo_uv)/span*[.404,.265]+[.048+.5*((i+j)%2),.034+row/3]
-            if inside and r==4.6:
-                # Project the broad farmhouse liner at constant scale. Cut
-                # the crown from a single flat piece rather than squeezing
-                # a whole strip of stitches into the narrow end of each bay.
                 if j==3:
-                    uv=skin[...,:2]*.118
+                    uv=skin[...,:2]*.39
                 else:
-                    depth=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(skin[:,3],axis=0),axis=1))]
-                    tangent=unit(skin[0,-1]-skin[0,0])
-                    uv=np.stack(np.broadcast_arrays(skin@tangent,depth[:,None]),2)*.26
-                uv+=np.array([.31*i,.417*j])
+                    # Render each actual half-panel at the scale of its
+                    # grain. Fold the mapping back across the raised join.
+                    idx=int(split*6)
+                    run=x-x[:,idx:idx+1]
+                    uv[...,0]=.053+.5*((i+j)%2)+np.abs(run)*.382/max(.1,np.abs(run).max())
+                    uv[...,1]=.039+row/3+.251*(np.arange(hi-lo+1)[:,None]%2)
+                    if hi-lo==1:
+                        uv[...,1]=.038+row/3+.25*v
+            if inside and clear:
+                # Turn clear grain back along the actual sewn laps.
+                # Each offcut fills the width between the raised seams.
+                run=skin@unit(skin[0,-1]-skin[0,0])
+                run=run-run[:,[int(split*6)]]
+                uvs=.051+.5*((i+j)%2)+np.abs(run)*.39/np.max(np.abs(run))
+                vvs=.038+row/3+.251*(np.arange(hi-lo+1)[:,None]%2)
+                uv=np.stack(np.broadcast_arrays(uvs,vvs),2)
             tone=.84+.14*math.sin(i*11+j*4+r*3)
             if inside and j<3:
                 _puckers(m,skin,uv,shade[lo:hi+1]*tone,71*i+13*j)
@@ -242,9 +241,9 @@ def _porch(m, G, r, inside):
     return front[[0, -1]]
 
 
-def _house(r, h, wall, seed, n, inside):
+def _house(r, h, wall, seed, n, inside, clear=False):
     m, R = Mesh(), rand(("netch", r, h, seed))
-    G = _canopy(m, r, h, wall, n, inside, R)
+    G = _canopy(m, r, h, wall, n, inside, R, clear)
     P = G[0, :-1:6, :2]
     # Start at the right jamb and leave the final edge for the porch.
     P = np.roll(P, -1, axis=0)
@@ -301,9 +300,9 @@ def flue_collar():
     return m
 
 
-def hide_room(r=3.6, h=3.9, wall=1.0, seed=0, n=14):
+def hide_room(r=3.6, h=3.9, wall=1.0, seed=0, n=14, *, clear=False):
     """The room under the hide, with its short porch at -y."""
-    return _house(r, h, wall, seed, n, True)
+    return _house(r, h, wall, seed, n, True, clear)
 
 
 def _roof_slab(m, top, uv, broken, R):

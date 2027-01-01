@@ -123,7 +123,9 @@ def stitches(r,h,wall,seed=0):
         for k,u in enumerate(np.linspace(.14,.86,4)):
             c=p+u*(q-p)
             s=np.linspace(-1.,1.,5)[:,None]
-            path=c+s*[rad*.88,0,0]+along*s*(-1)**k*.039+out*rad*(1.09-.91*s*s)
+            # The hoop is tapered. Seat the returns below the face but
+            # carry the full span outside the widest part of the spar.
+            path=c+s*[rad*.94,0,0]+along*s*(-1)**k*.036+out*rad*(1.34-1.28*s**4)
             tube(m,ASH,path,.012,4,np.array([1.37,.97,.55])*rng.uniform(.74,1.32))
         if j in (1,3,6):
             for shift in (-.093,.093):
@@ -387,4 +389,20 @@ def bed_edge(seed):
         path=np.stack([(-1)**i*.055*np.cos(4*math.pi*t),2.68*t,
                        slope*t+.217+.064*i+.025*np.sin(t*8+i*.2)],1)
         tube(m,ASH,path,.034,4,(1.18,.81,.43))
+    return m
+
+def lantern_sleeve():
+    """Short hammered sleeves seated on the cast post, rivets on alternate faces."""
+    m=Mesh()
+    for j,(a,b,r,s) in enumerate(((.321,.421,.17,.153),(.421,.65,.108,.096),
+                                 (.65,.94,.096,.089),(.94,1.24,.089,.076),
+                                 (1.24,1.34,.103,.092),(1.34,1.75,.078,.072),
+                                 (1.75,2.18,.072,.068),(2.18,2.634,.068,.057))):
+        craft.turned(m,Z*a,Z,[(0.,r),(.014,r+.008),(.027,r),(b-a,s)],
+                     BRZ,"plate" if j%2 else "strap",10,.88+.17*(j%3))
+        for k in range(4):
+            u=(k+.5*(j%2))*math.pi/2
+            n=np.array([math.cos(u),math.sin(u),0])
+            craft.turned(m,Z*(a+.043)+n*(r-.025),n,
+                         [(0,.014),(.028,.016),(.037,.008)],BRZ,"plate",6,1.34)
     return m

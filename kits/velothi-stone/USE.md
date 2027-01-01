@@ -101,3 +101,15 @@ The view group comes from `cities/show-velothi/review.json`. Omit both optional 
 ### Lacing a netch hide
 
 At a house close enough to touch, place three `vs_hide.joins(radius, rise, wall, course, inside)` at the shell origin with the same turn and seed as the shell. Courses 0 and 1 leave the porch clear. Course 2 meets the first continuous band above the door. Use the smaller room dimensions and `inside=True` for the lining. The plain shell works alone at a distance. Repaint `VsHide` when updating an older build so the printed stitches meet the raised laps. The Thornmarsh plots can use `vs_crook.paddy_mark(seed)` at soil level at the head of each row. The crop itself belongs in the planting records.
+
+## Where the parts travel
+
+| Another builder | What to borrow | What to set on site |
+| --- | --- | --- |
+| A Dunmer household or an occupied ruin at Balormaak | Stack the storeys in `vs_tower`, close the room in `vs_hall` and set `vs_wall` bays between openings. Use `vs_relief` on lintels and `vs_captain` for a large domestic hall. | Measure the bay, door side and height first. Choose a fresh prefix and finish in `vs_set`. |
+| A caravan stop, camp or caravanserai at Kornakim | Borrow riding gear from `vs_rider`, fittings from `vs_made` and the paved approaches in `vs_crook`. A post lamp takes `lantern_sleeve()` at its foot with the same axis and turn. | Keep the gangway clear of saddle racks. Fit the sleeve only to the cast post profile. |
+| Builders of tidal vaults and quay shrines | Combine `vs_tide` and `vs_island` with `vs_shore` at the waterline and `vs_bank` along settled edges. | Choose a local tide height, clear landing and drainage direction. Set loose offerings on measured supports. |
+| Builders of a family tomb, ash garden or robbers’ refuge | Take grave bays from `vs_tomb`, broken returns from `vs_dralas`, an apron from `vs_mound` and offering recesses from `vs_pilgrim`. | Use the same elevation function for the apron and `vs_scarp`. Seat `vs_root`, `vs_green` and `vs_overgrowth` on masonry faces and in open joints. |
+| Hide workers, animal keepers and rice farmers at Luntoc or Thornmarsh | Pair `vs_hide.hide_room(..., clear=True)` with visible sewn laps in a light domestic room. Use `vs_farm` for a loft, pens and barn. A tanner can use the `vs_home` scraping jaw, trestle and thongs together. | Give all three bench fittings the same measured length, depth and height, origin and turn. The two bearers under the jaw connect it to the legs. Shorten the pen to clear window piers. |
+| A silk yard, disused cistern or captive pit | Take gates and cloth from `vs_made`, suspended work from `vs_loom` and the shaft fittings from `vs_pit`. | Set spans between actual supports, then check the dry route and the drop separately. |
+| Any of these builders | Use `vs_stock` and `vs_sheets` for shared surface names and scale, and `vs_furnish` for the 17 sets. | Keep each held object’s measured pose, support and approach together. Pick new goods and owners for the new household. |
