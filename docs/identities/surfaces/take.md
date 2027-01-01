@@ -37,3 +37,5 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 **Velothi and Ayleid (built in Codex)** take the same: timber and joinery, cloth and bedding, hearths, and for Velothi roots and hides.
 
 **What caught the trial out, so that it does not catch you.** Look at `stock.py` for a name you already use before you add a stock. A blanket over the game's own pallet lies on that piece's real top, from `kits/core/furnish/table.json`, not on the boards. A glowing sheet (`embers`) goes in the list of sheets that give light where your painter saves them.
+
+**Stilt-reed and root-canopy can start from the trial itself.** All that was changed in their kits is in [trial/stilt-reed.diff](trial/stilt-reed.diff) and [trial/root-canopy.diff](trial/root-canopy.diff): merge main, `git apply --3way` the file, paint the sheets it names, build. Both built inside the cost limits. A few waivers in `materials.json` are marked as the trial's own; replace those with the cure or with your own reason.
