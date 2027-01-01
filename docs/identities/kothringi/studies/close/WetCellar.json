@@ -1,0 +1,185 @@
+{
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "db2d4f603a1d60d21333d3ff13ed252a68bde2522c29324a07be37c992aba7f8",
+ "renders": [
+  "pool-6.jpg"
+ ],
+ "renders_sha": [
+  "c333957f49d27f9ac46ad780d4e60b55c5f89435ad46554660e4d744b20c679f"
+ ],
+ "whole": {
+  "says": "Walls and furnishings rich; floor dry with chip moss, water flat, fewer drowned jars and fishing gear",
+  "score": 87
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Upper left wall of big fieldstones with deep joints, dark ledge course, hanging roots, a dip net",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.3
+   ],
+   "render": 1,
+   "there": "big boulder wall with two stone ledges, coil",
+   "says": "Ours deeper in form than the painted study wall; hanging roots weaker",
+   "score": 100
+  },
+  {
+   "square": "A2",
+   "shows": "Wall with moss and roots under stone rings, two hanging eel traps, lamp chain and bowl",
+   "ours": [
+    4,
+    0,
+    5.8,
+    3.7
+   ],
+   "render": 1,
+   "there": "wall, ledges, chain brazier, hung traps, root tufts",
+   "says": "Wall, chain, bowl level or richer; traps dim, roots black tufts",
+   "score": 93
+  },
+  {
+   "square": "A3",
+   "shows": "Upper wall right of lamp: stone rings, white salt drip, chain and lit copper bowl, roots",
+   "ours": [
+    4.3,
+    0,
+    6.5,
+    3.8
+   ],
+   "render": 1,
+   "there": "wall, ledges, brazier chain, root tufts, traps",
+   "says": "Level wall; no salt drip streak; roots wiry",
+   "score": 95
+  },
+  {
+   "square": "A4",
+   "shows": "Upper right vault stones with thick roots and moss",
+   "ours": [
+    7.3,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "upper wall, ledges, hanging trap on rod, root tufts",
+   "says": "Stone richer; roots stiff dry twigs, no moss or thick root",
+   "score": 90
+  },
+  {
+   "square": "B1",
+   "shows": "Iron-hooped barrel, wicker basket, eel trap, dip net against mossy wall",
+   "ours": [
+    7.6,
+    2.7,
+    9.7,
+    5.8
+   ],
+   "render": 1,
+   "there": "long fish trap, hanging net, wall ledge, pot",
+   "says": "Trap and net well made; net flat; barrel and basket not counted",
+   "score": 94
+  },
+  {
+   "square": "B2",
+   "shows": "Drowned arch niche with jars in water, eel trap, plank kerb, woven eel pen with hatch and floats",
+   "ours": [
+    2.7,
+    3.7,
+    5.5,
+    6.7
+   ],
+   "render": 1,
+   "there": "pool, rim logs, wattle pen with hatch, arch, rope coil",
+   "says": "Pen level; jars in the niche and floats missing, water dull and flat, rim thinner",
+   "score": 88
+  },
+  {
+   "square": "B3",
+   "shows": "Patterned lidded basket, woven pen, arch with jars in clear water",
+   "ours": [
+    5,
+    3.6,
+    7,
+    6.5
+   ],
+   "render": 1,
+   "there": "wattle pen, water gate arch, lidded basket",
+   "says": "Gate backdrop a flat pale card; arch has no jars; water flatter",
+   "score": 88
+  },
+  {
+   "square": "B4",
+   "shows": "Sealed clay jars with tied cloth lids standing in water and on planks, big pot with cord, slimy wall stones",
+   "ours": [
+    8,
+    5,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "two pots on planks against boulder wall",
+   "says": "Pots not counted; wall and planks level; drowned jar niche absent",
+   "score": 93
+  },
+  {
+   "square": "C1",
+   "shows": "Coiled rope and wicker basket on wet planks with moss in joints",
+   "ours": [
+    1.4,
+    6.8,
+    3.2,
+    8.7
+   ],
+   "render": 1,
+   "there": "rope coil with red bindings, plank floor, green chips",
+   "says": "Rope level; moss is faceted loose chips, floor dry",
+   "score": 82
+  },
+  {
+   "square": "C2",
+   "shows": "Wet plank floor with mossy joints, knots, sheen",
+   "ours": [
+    2.5,
+    7,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "planks with thin joints and green chips",
+   "says": "Study has wet sheen and moss grown in joints; ours flat, chips sit on top",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "Wet planks with moss and shine under the basket foot",
+   "ours": [
+    5,
+    6.5,
+    7.5,
+    10
+   ],
+   "render": 1,
+   "there": "dry plank floor, basket foot, green chips",
+   "says": "Floor smooth and dry, joints drawn lines, no moss in them or sheen",
+   "score": 76
+  },
+  {
+   "square": "C4",
+   "shows": "Small jug, cloth-lidded jar and large pot on planks",
+   "ours": [
+    8,
+    6.8,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "plank floor and pots",
+   "says": "Planks well grained but plain of moss and wet; pots not counted",
+   "score": 82
+  }
+ ],
+ "whole_sha": "6a3133d167ed7186f3ce2d2577cc0e98a36cec1153f5c07047e76be6a6971317"
+}

@@ -1,0 +1,245 @@
+{
+ "renders": [
+  "seam-6.jpg",
+  "seam-8.jpg"
+ ],
+ "renders_sha": [
+  "d05be8be3aac59c8dd0c98a318ba718bd55e0803b89ca6ea717498de5e725886",
+  "fe8e42dba3930ff05424fb8319f0089c597fcfa534c57799bcf5a0de8ea12faa"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 79,
+   "says": "Near level in timber and rock, but shard edges, glowing blocks, no lamp flame, thinner mining clutter."
+  },
+  {
+   "render": 2,
+   "score": 68,
+   "says": "Bare chamber; smeared shells, flat floor patch, cut rock plates and glowing boxes; study is fuller."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Rock tunnel roof meeting the left end of a timber cap beam",
+   "wrong": [],
+   "small": [
+    "Rope lashing is flat chevron pads stuck on the post"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Timber beam with two hanging copper tubes under rock roof",
+   "wrong": [],
+   "small": [
+    "Tubes are smooth with soft painted verdigris"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Beam end with rope lashing, cobweb and rock wall",
+   "wrong": [],
+   "small": [
+    "Cobweb is a few straight wire lines"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Bare rock roof close on the right",
+   "wrong": [
+    "Rock is a smeared blurred surface with a stray flat sliver"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Rock wall behind the left timber prop",
+   "wrong": [
+    "Rock is sharp flat shards that cross each other"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Hanging tubes, second prop and crate in the tunnel",
+   "wrong": [],
+   "small": [
+    "Far prop stands on the floor with no footing"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Cobweb, barrel, sack and rock wall down the tunnel",
+   "wrong": [],
+   "small": [
+    "A narrow slot of white shows through behind the barrel"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Near rock wall on the right",
+   "wrong": [
+    "Rock plates overlap with razor straight cut edges"
+   ],
+   "small": [
+    "Texture blurs at arm length"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Glowing yellow blocks beside the left timber prop",
+   "wrong": [
+    "Faceted blocks glow yellow like lit plastic with no lamp or flame"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Flag like rock floor with a rope coil and prop foot",
+   "wrong": [],
+   "small": [
+    "Floor texture is flat with little grit or rubble"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Barrel, woven lid, right prop and floor",
+   "wrong": [
+    "Right prop runs into the rock with no footing seen"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Rock wall behind the woven basket lid",
+   "wrong": [
+    "Wall is a blurred stretched rock surface with flat folds"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Arched tunnel roof of rock slabs close overhead",
+   "wrong": [
+    "A smooth lip of rock overlaps the slabs with a clean cut edge"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Rock roof of the tunnel arch",
+   "wrong": [],
+   "small": [
+    "Same crack pattern repeats over the whole roof"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Vault of the chamber beyond with beam below",
+   "wrong": [
+    "Vault is a smooth shell with a smeared stretched texture"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Rock roof curving down on the right",
+   "wrong": [],
+   "small": [
+    "Surface is soft and blurred close up"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Large near rock wall filling the left",
+   "wrong": [],
+   "small": [
+    "Broad flat face with only painted cracks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Side alcove with red pot, prop, lamp and leaning rock mass",
+   "wrong": [
+    "Red pot hangs clear above the floor",
+    "A great smooth slab leans across the opening like a fallen board",
+    "Wall lamp is a blown out yellow box"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Chamber with props, beam, tubes, stone blocks and rope coil",
+   "wrong": [],
+   "small": [
+    "Stone blocks are similar grey lumps heaped loosely"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Rock pillar edge on the right side of the arch",
+   "wrong": [
+    "Flat triangular flaps of rock stick out with sharp edges"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Near rock wall at the left foot",
+   "wrong": [
+    "Smeared rock with a flat wedge jutting out of it"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Floor patch of different stone between rock walls",
+   "wrong": [
+    "A flat rectangle of another texture lies on the floor with straight edges"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Flag rock floor with a sack and a red jar",
+   "wrong": [],
+   "small": [
+    "Floor is one flat crazed texture with no loose stone"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Right wall foot with overlapping rock plates",
+   "wrong": [
+    "Flat folded plates of rock jut out like torn card"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

@@ -1,0 +1,21 @@
+{"room": "WetCellar", "kind": "store", "whose": "the relic-smith", "about": "a drowned house under the shop: a dry stage of planks, jars in rows, and eels in the black water", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "c0", "piece": "tall jar", "role": "store", "put": {"fills": "c0"}, "why": "sap-wine", "pose": [2.25, 0.95, 0.78, 5.0615], "form": "ware:OilJar"},
+  {"id": "c1", "piece": "tall jar", "role": "store", "put": {"fills": "c1"}, "why": "oil", "pose": [-0.5, -2.55, 0.78, 3.1416], "form": "ware:OilJar"},
+  {"id": "c2", "piece": "wide jar", "role": "store", "put": {"fills": "c2"}, "why": "pickled eel", "pose": [-1.05, -2.35, 0.78, 2.9671], "form": "ware:StoreJar"},
+  {"id": "c3", "piece": "wide jar", "role": "store", "put": {"fills": "c3"}, "why": "rice", "pose": [1.7, 1.45, 0.78, 5.236], "form": "ware:StoreJar"},
+  {"id": "c4", "piece": "store barrel", "role": "container", "put": {"fills": "c4"}, "owner": "the relic-smith", "contents": "food", "lock": 0, "why": "ale", "pose": [-2.1, -1.35, 0.78, 2.0944], "form": "ware:OakBarrelStore"},
+  {"id": "c5", "piece": "fish basket", "role": "store", "put": {"fills": "c5"}, "why": "to lift the eels", "pose": [0.75, 0.75, 0.78, 4.7124], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "c6", "piece": "crate", "role": "store", "put": {"fills": "c6"}, "why": "Kothringi pots, found down here", "pose": [0.15, -2.5, 0.78, 3.1416], "form": "ware:OpenCrate"},
+  {"id": "c7", "piece": "murk jar", "role": "store", "put": {"fills": "c7"}, "why": "honey", "pose": [2.45, 0.35, 0.78, 4.8869], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "c8", "piece": "murk jar", "role": "store", "put": {"fills": "c8"}, "why": "honey", "pose": [2.05, 0.45, 0.78, 5.0615], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "c9", "piece": "rope coil", "role": "store", "put": {"fills": "c9"}, "why": "for the pen", "pose": [-1.856, -0.556, 0.78, 1.5708], "form": "ware:RopeCoil"},
+  {"id": "c10", "piece": "fish basket", "role": "store", "put": {"fills": "c10"}, "why": "for the small ones", "pose": [-2.45, -0.6, 0.78, 1.9199], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "chest", "piece": "strongbox", "role": "container", "put": {"fills": "chest"}, "owner": "the relic-smith", "contents": "treasure", "lock": 4, "why": "what he does not show the customers", "pose": [1.0, 1.5, 0.78, 5.0615], "form": "Skyrim.esm:09424C"},
+  {"id": "n0", "role": "goods", "put": {"on": "n0"}, "goods": "stores", "owner": "the relic-smith", "amount": "some", "items": ["Skyrim.esm:0B9BD2", "_ResourcePack.esl:000118", "_ResourcePack.esl:000118"], "why": "glazed pots, sealed"},
+  {"id": "n1", "role": "goods", "put": {"on": "n1"}, "goods": "stores", "owner": "the relic-smith", "amount": "few", "items": ["Skyrim.esm:0319E4", "Skyrim.esm:0B9BE0"], "why": "a skull the finders put back, with a candle"},
+  {"id": "n2", "role": "goods", "put": {"on": "n2"}, "goods": "stores", "owner": "the relic-smith", "amount": "some", "items": ["_ResourcePack.esl:000118", "Skyrim.esm:0B9BD2", "_ResourcePack.esl:000118"], "why": "salt jars, the lids tied down"},
+  {"id": "jars", "role": "goods", "put": {"on": "shelf"}, "goods": "stores", "owner": "the relic-smith", "amount": "full", "items": ["_ResourcePack.esl:000118", "Skyrim.esm:0F2012", "Skyrim.esm:0B9BD2", "_ResourcePack.esl:000118", "Skyrim.esm:0F2012", "Skyrim.esm:0B9BD2", "_ResourcePack.esl:000118", "Skyrim.esm:0F2012"], "why": "crocks and bottles in a row"},
+  {"id": "jars2", "role": "goods", "put": {"on": "shelf2"}, "goods": "stores", "owner": "the relic-smith", "amount": "full", "items": ["Skyrim.esm:05421B", "Skyrim.esm:0F2012", "_ResourcePack.esl:000118", "Skyrim.esm:05421B", "Skyrim.esm:0F2012", "_ResourcePack.esl:000118"], "why": "honey, wine and salt"}
+ ],
+ "left_free": [{"id": "water", "at": "zone:A", "why": "half the floor is water"}, {"id": "wn", "at": "zone:A", "wall": "n", "why": "wet stone with niches in it"}, {"id": "we", "at": "zone:A", "wall": "e", "why": "wet stone with niches in it"}, {"id": "ws", "at": "zone:A", "wall": "s", "why": "wet stone with niches in it"}, {"id": "ww", "at": "zone:A", "wall": "w", "why": "wet stone with niches in it"}]}

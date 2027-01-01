@@ -1,0 +1,185 @@
+{
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "5d86d76e6ac6e581001b9674ea3e222ce7ccaf744e281c3e56521aa7c159896e",
+ "renders": [
+  "pool-8.jpg"
+ ],
+ "renders_sha": [
+  "63aecffab51c1efeea6d107adc2782c24aeeac7bcaf866a344210f473fc80bdc"
+ ],
+ "whole": {
+  "says": "Rope work, roof, walls and hearth as rich; worktable, shelves and baskets much barer, mats flat",
+  "score": 90
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "reed-and-pole roof with red cord lashings, thick coil of twisted rope, stone band over broken plaster, window jamb",
+   "ours": [
+    0,
+    0,
+    2.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "thatch dome, lashings, wall plate, stone band, top of red hanging",
+   "says": "Roof and stone level; the thick hung rope coil is not there",
+   "score": 92
+  },
+  {
+   "square": "A2",
+   "shows": "lashed roof, sagging rope line with hanks and fibre bunch, deep-set stone window with shutter",
+   "ours": [
+    2.4,
+    0,
+    5,
+    3.6
+   ],
+   "render": 1,
+   "there": "lashed roof, herb bar, rope hanks on the beam",
+   "says": "Ours as full and as rich; no window in view",
+   "score": 98
+  },
+  {
+   "square": "A3",
+   "shows": "lashed roof, rope line with fibre sheaves and hank, stone band",
+   "ours": [
+    5,
+    0,
+    7.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "lashed roof, bell chime, rope hanks on beam",
+   "says": "Level or richer; study fibre sheaves have finer strands",
+   "score": 96
+  },
+  {
+   "square": "A4",
+   "shows": "lashed roof, long rope hanks on line, stone band",
+   "ours": [
+    7.4,
+    0.8,
+    9.8,
+    4
+   ],
+   "render": 1,
+   "there": "roof, beam, tied rope hanks, rope coils on rail",
+   "says": "Rope twist and bindings as good",
+   "score": 98
+  },
+  {
+   "square": "B1",
+   "shows": "red woven hanging on cords, oil lamp on stone bracket, cracked and patched plaster, window corner",
+   "ours": [
+    0,
+    2.8,
+    2.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "red diamond hanging with cord fringe, plaster, loom frame with coils",
+   "says": "Hanging rich; no lamp bracket; fringe loose sticks; plaster level",
+   "score": 93
+  },
+  {
+   "square": "B2",
+   "shows": "small loom frame with pegs, gourd jar, stone shelves with pots, window, flags",
+   "ours": [
+    2,
+    3,
+    4.6,
+    6.6
+   ],
+   "render": 1,
+   "there": "rod loom frame with coils, two jars, plaster",
+   "says": "Frame and plaster level; coils hang without pegs",
+   "score": 92
+  },
+  {
+   "square": "B3",
+   "shows": "shelves of bowls and balls, hanging herbs, baskets of canes, lidded basket, workbench with spools and tools, stool, cauldron",
+   "ours": [
+    4.4,
+    3.4,
+    7.2,
+    7.2
+   ],
+   "render": 1,
+   "there": "shelves with jars, pot crane, fire, canes, work table",
+   "says": "Study richer: baskets, many bowls, spools, tools; ours thin canes and bare top",
+   "score": 75
+  },
+  {
+   "square": "B4",
+   "shows": "three rope coils on a peg rail, bench with dishes, pots on chests, plaster wall",
+   "ours": [
+    6.8,
+    3,
+    9.4,
+    7.4
+   ],
+   "render": 1,
+   "there": "rope coil rail, table with white lump and two chips, boxes, plaster",
+   "says": "Coils and wall level; table dressing poor: unreadable lump and flat chips",
+   "score": 78
+  },
+  {
+   "square": "C1",
+   "shows": "rope-strung cot with turned posts, blue blanket, rolled mat, jute rug with fringe, chest",
+   "ours": [
+    0.6,
+    6.2,
+    4,
+    8.8
+   ],
+   "render": 1,
+   "there": "log pallet bed, patterned deck, flagstones",
+   "says": "Study roped turned-post cot and fringed jute rug richer; ours bed on logs, no rug here",
+   "score": 82
+  },
+  {
+   "square": "C2",
+   "shows": "cot end, jute rugs, fire stones with embers, pot post",
+   "ours": [
+    3,
+    6.4,
+    6,
+    9.4
+   ],
+   "render": 1,
+   "there": "bed end, hearth stones, fire, patterned mat",
+   "says": "Fire and stones level; mat flat, unfringed",
+   "score": 92
+  },
+  {
+   "square": "C3",
+   "shows": "fire ring of dark stones with logs and embers, rug, bench legs, woven tray basket",
+   "ours": [
+    4.2,
+    6.4,
+    7.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "fire ring with logs, mat, table legs, straw",
+   "says": "Hearth as rich; mat flat; no basket; straw drawn strands",
+   "score": 90
+  },
+  {
+   "square": "C4",
+   "shows": "three-leg stool, plank chests with iron fittings, cloth-covered box",
+   "ours": [
+    7.8,
+    6.2,
+    10,
+    9.2
+   ],
+   "render": 1,
+   "there": "two plank boxes, table leg, flagstones",
+   "says": "Floor level; stool and chests not counted",
+   "score": 95
+  }
+ ],
+ "whole_sha": "a00d29d389e7bd034cd83411b9c36390162fd7bd64173c27b8b2907a48f50988"
+}

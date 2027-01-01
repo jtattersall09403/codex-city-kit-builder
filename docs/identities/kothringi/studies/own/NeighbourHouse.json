@@ -1,0 +1,125 @@
+{
+ "renders": [
+  "pool-8.jpg"
+ ],
+ "renders_sha": [
+  "63aecffab51c1efeea6d107adc2782c24aeeac7bcaf866a344210f473fc80bdc"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 92,
+   "says": "Rope hanks, dome, hearth and walls as rich; worktable poorer (no spools or tools, an unreadable white lump), few baskets of fibre"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Wall plate, stone course and the top of a red hanging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Herb bar and rope hanks tied on the wall plate",
+   "wrong": [],
+   "small": [
+    "herbs are flat leaf cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Bell chime, rope hanks, herbs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Rope hanks on the beam, herbs",
+   "wrong": [],
+   "small": [
+    "a rope lies along the beam top ending short"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Red hanging with tassels, plaster, frame edge",
+   "wrong": [],
+   "small": [
+    "tassels are separate short sticks, not joined to the hem"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Rod frame with rope coils, two jars, shelves",
+   "wrong": [
+    "rope coils hang over the frame top with no peg holding them"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Shelves, herbs, canes, big jar, work table",
+   "wrong": [
+    "a white bone-like lump on the table reads as no known thing"
+   ],
+   "small": [
+    "canes are thin straight sticks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Rope coil rail, bare plaster, table end with two coloured chips",
+   "wrong": [],
+   "small": [
+    "right wall is bare",
+    "pink and purple chips are flat shapes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Pallet bed on logs, flagstones",
+   "wrong": [],
+   "small": [
+    "bedding is smooth flat slabs"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Bed end, hearth stones, patterned mat",
+   "wrong": [],
+   "small": [
+    "mat is a flat sheet with no fringe"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Fire, table legs, straw, mat",
+   "wrong": [],
+   "small": [
+    "straw is single drawn strands"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Two plank boxes, rope coil, floor",
+   "wrong": [],
+   "small": [
+    "boxes are plain blocks with a square tab"
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

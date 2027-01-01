@@ -1,0 +1,248 @@
+{
+ "renders": [
+  "seam-5.jpg",
+  "seam-7.jpg"
+ ],
+ "renders_sha": [
+  "85d76c6d709f4db0bcb42b72e3de7c284a304114b1885d97472ff2c10a6320a6",
+  "18903f0322f56c9bbe0b5904629dd3078f7902a6d72d5b01eb777f728bc982ee"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 84,
+   "says": "Rich and close to the study; thinner bench goods, no floor rugs, flat embers, hard bed and plate like cloth."
+  },
+  {
+   "render": 2,
+   "score": 80,
+   "says": "Arch wall and pots are rich; flat mat, card flowers, unseated spit bar and gapped door are poorer."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Hanging copper lamp dish on chains under a green lit rock roof",
+   "wrong": [],
+   "small": [
+    "Dish is faceted and no flame is seen in it"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Rope bound timber beam, curtain rod and red curtain top",
+   "wrong": [],
+   "small": [
+    "Beam passes into rock with no post under its left end"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Herb bunches on a hung rail under the rock roof",
+   "wrong": [],
+   "small": [
+    "Herb bunches are flat identical cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Rock ceiling and a hung rod on a rope",
+   "wrong": [
+    "A bare hung rod slants from one rope with its other end on nothing"
+   ],
+   "small": [
+    "Rock texture smeared and faceted overhead"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Rock wall, peg board, big pot and bowl on the stone bench",
+   "wrong": [],
+   "small": [
+    "Peg board holds only flat sticks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Tied red curtain, shelves with jugs and bells, bed pillow",
+   "wrong": [],
+   "small": [
+    "Little bells are identical copies on the shelf edge"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Hung copper tubes, spit bar, woven basket and grey curtain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Bare rock wall beside the basket",
+   "wrong": [
+    "A large stretch of wall is flat smeared rock with nothing on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Stone topped work bench, stool and flag floor",
+   "wrong": [],
+   "small": [
+    "Wedge peg on the bench leg floats as pale slats"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Curtain hem, low bed with smooth mattress and floor stones",
+   "wrong": [
+    "Mattress is a smooth hard slab like a wooden lid",
+    "Curtain hem is stiff folded card fanned above the floor"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Fire pit with logs, stones, pot and post stump",
+   "wrong": [
+    "Embers are a flat painted sheet with orange blotches"
+   ],
+   "small": [
+    "Logs have a pine cone pattern for bark"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Stone bench with woven mat and folded green leaves or cloth",
+   "wrong": [
+    "Green stack is three flat hard plates, not cloth"
+   ],
+   "small": [
+    "Mat is a flat sheet with no cushion"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Hanging flower and leaf bunches close under the rock roof",
+   "wrong": [
+    "Hung flowers are big flat paper cards at head height"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Flower bunches, rock wall meeting cobble wall",
+   "wrong": [
+    "Carved rock and cobble wall meet in a raw jagged overlap"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Cobble wall with wide mortar",
+   "wrong": [],
+   "small": [
+    "Cobbles are flat polygons of one tone"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Stone arch over the woven door",
+   "wrong": [],
+   "small": [
+    "Arch stones are flat slabs with thin edges"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Rock wall and the left end of the copper spit bar",
+   "wrong": [],
+   "small": [
+    "Bar end sits loosely in its fork"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Bench, pots, sack, stone shelf and small barred window",
+   "wrong": [],
+   "small": [
+    "Window shows a blurred green card outside"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Cobble wall, door jamb and right end of the spit bar",
+   "wrong": [
+    "Spit bar floats above its broken ended post without resting in a fork"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Woven door in the stone arch",
+   "wrong": [
+    "A black gap runs between the door edge and the stone jamb"
+   ],
+   "small": [
+    "Door battens are flat planks with no hinges or latch"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Woven basket, copper post and mat covered bench",
+   "wrong": [],
+   "small": [
+    "Spit post leans and passes beside the bench edge"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Copper pot on a chain over the fire stones",
+   "wrong": [],
+   "small": [
+    "Pot rim is visibly faceted"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Post, round stump and a green floor mat",
+   "wrong": [
+    "Floor mat is a flat sheet of paper lying over the stones"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Door foot, jamb stones and floor flags",
+   "wrong": [],
+   "small": [
+    "Door stands clear of the floor and jamb with dark gaps"
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

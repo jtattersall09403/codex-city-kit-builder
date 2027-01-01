@@ -1,0 +1,202 @@
+{
+ "shell": "CairnMouth",
+ "slot": "show-kothringi/CairnMouth",
+ "scene": "deep",
+ "title": "Before the gate in the hill",
+ "about": "a trodden place before a tomb's gate, where somebody still leaves a light",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the robbers",
+ "built": {
+  "by": "Kothringi",
+  "holder": "the robbers"
+ },
+ "gives": [],
+ "arrival": [
+  0.0,
+  -2.3,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    0.0,
+    -2.3,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -2.3,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -6.425,
+   -4.35,
+   -0.422
+  ],
+  "hi": [
+   6.446,
+   5.618,
+   4.308
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.2,
+    -2.6,
+    0.0
+   ],
+   "hi": [
+    4.2,
+    3.2,
+    4.0
+   ],
+   "floor": 48.7,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {},
+ "reserves": [
+  {
+   "role": "store",
+   "id": "s0",
+   "position": [
+    2.5,
+    1.7,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s1",
+   "position": [
+    -2.4,
+    2.3,
+    0.0,
+    -2.618
+   ],
+   "extent": [
+    0.6990000000000001,
+    0.496,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s2",
+   "position": [
+    -3.1,
+    1.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.5680000000000001,
+    0.5640000000000001,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s3",
+   "position": [
+    1.8,
+    2.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.934,
+    0.8430000000000001,
+    1.013
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s4",
+   "position": [
+    -1.7,
+    2.7,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "chest",
+   "position": [
+    2.6,
+    0.2,
+    0.0,
+    1.0472
+   ],
+   "extent": [
+    0.774,
+    0.537,
+    0.524
+   ],
+   "built": false
+  }
+ ],
+ "fires": [],
+ "lights": [],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.135,
+   0.126,
+   0.114
+  ],
+  "down": [
+   0.1,
+   0.094,
+   0.086
+  ],
+  "sides": [
+   0.12,
+   0.112,
+   0.102
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [],
+ "outdoors": true,
+ "world": [
+  14000.0,
+  -154.0,
+  49.0
+ ]
+}

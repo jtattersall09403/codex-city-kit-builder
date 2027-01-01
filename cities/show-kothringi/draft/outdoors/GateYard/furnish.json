@@ -1,0 +1,18 @@
+{"room": "GateYard", "kind": "works", "whose": "nobody", "about": "the first turn of the street inside the gate, where the last cart was left", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "s0", "piece": "handcart on its legs", "role": "store", "put": {"fills": "s0"}, "why": "the cart they packed and never pulled", "pose": [-4.4, 0.2, 0.0, 2.618], "form": "ArgoniaOwn.esp:0F70C6"},
+  {"id": "s1", "piece": "tall jar", "role": "store", "put": {"fills": "s1"}, "why": "oil, long dry", "pose": [3.6, 0.3, 0.0, 1.5708], "form": "ware:OilJar"},
+  {"id": "s2", "piece": "wide jar", "role": "store", "put": {"fills": "s2"}, "why": "grain, long gone", "pose": [4.3, 1.25, 0.0, 1.5708], "form": "ware:StoreJar"},
+  {"id": "s3", "piece": "crate", "role": "store", "put": {"fills": "s3"}, "why": "linen for the sick", "pose": [-2.7, 1.3, 0.0, 3.1416], "form": "ware:OpenCrate"},
+  {"id": "s4", "piece": "wide jar", "role": "store", "put": {"fills": "s4"}, "why": "water for whoever came", "pose": [-5.8, -1.3, 0.0, 1.5708], "form": "ware:StoreJar"},
+  {"id": "s5", "piece": "tied sack", "role": "store", "put": {"fills": "s5"}, "why": "meal, gone to mould", "pose": [-2.2, 0.5, 0.0, 2.0944], "form": "ware:TiedSack"},
+  {"id": "s6", "piece": "crate", "role": "store", "put": {"fills": "s6"}, "why": "bread for the road", "pose": [4.6, -0.6, 0.0, 5.0615], "form": "ware:OpenCrate"},
+  {"id": "s7", "piece": "tall jar", "role": "store", "put": {"fills": "s7"}, "why": "oil", "pose": [3.0, 1.7, 0.0, 1.5708], "form": "ware:OilJar"},
+  {"id": "s8", "piece": "rope coil", "role": "store", "put": {"fills": "s8"}, "why": "to lash the load", "pose": [-3.5, 1.7, 0.0, 1.5708], "form": "ware:RopeCoil"},
+  {"id": "s9", "piece": "store barrel", "role": "container", "put": {"fills": "s9"}, "owner": "the dead family", "contents": "household", "lock": 0, "why": "ale", "pose": [6.442, -0.542, 0.0, 6.2832], "form": "ware:OakBarrelStore"},
+  {"id": "s10", "piece": "wicker basket", "role": "store", "put": {"fills": "s10"}, "why": "a child's clothes", "pose": [-5.6, 1.3, 0.0, 1.5708], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
+  {"id": "s11", "piece": "wicker basket", "role": "store", "put": {"fills": "s11"}, "why": "tools", "pose": [3.6, -1.4, 0.0, 1.5708], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
+  {"id": "s12", "piece": "small chest", "role": "container", "put": {"fills": "s12"}, "owner": "the dead family", "contents": "household", "lock": 0, "why": "somebody's savings, left in the road", "pose": [-2.6, -1.0, 0.0, 1.5708], "form": "ware:OakChestSmallStore"},
+  {"id": "oncart", "role": "goods", "put": {"on": "s12"}, "goods": "stores", "owner": "nobody", "amount": "few", "items": ["Skyrim.esm:0DABA9", "Skyrim.esm:10CFE4"], "why": "a drum and a cloak on the chest"}
+ ],
+ "left_free": [{"id": "way", "at": "zone:A", "why": "the street runs through"}]}

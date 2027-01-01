@@ -1,0 +1,126 @@
+{
+ "renders": [
+  "pool-5.jpg"
+ ],
+ "renders_sha": [
+  "10d2e57144e91e1963b875fa3b769f7c84cfb5ab246348b1ad6380804de2d03e"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 86,
+   "says": "Dome, screen, bench and hanging are as well made; bench top and shelves are bare of relics and tools, floor beside them empty, mat flat"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Chimes, brazier chain and lashed thatch dome",
+   "wrong": [],
+   "small": [
+    "chime tubes are flat-shaded pipes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Dome ribs and lattice with a hung herb bar",
+   "wrong": [],
+   "small": [
+    "herb bunches are flat cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Hanging brazier, second chime, thatch lattice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Dome ribs, lashings and wall plate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Arched niche window, plaster wall, wattle screen post",
+   "wrong": [],
+   "small": [
+    "niche opens onto flat black",
+    "plaster meets stone in a hard cut edge"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Wattle screen, hung rings, bench end with pot and helmet",
+   "wrong": [],
+   "small": [
+    "screen weave is one repeated strip"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Back bench, small window, wall shelves with jars, basket",
+   "wrong": [
+    "relic bench top and shelves are nearly empty, a few plain flat blocks where relics and tools would lie"
+   ],
+   "small": [
+    "shelves sparsely stocked",
+    "goods on the worktop are flat slabs"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Shelf ends, spear rack, red hanging on a frame",
+   "wrong": [
+    "spear blades are flat cut-out shapes"
+   ],
+   "small": [
+    "plaster top edge is a zigzag cut"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Big basket, pallet bed on logs, flagstones",
+   "wrong": [],
+   "small": [
+    "bedding is smooth flat slabs"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Floor flags, carved bench leg, mat",
+   "wrong": [],
+   "small": [
+    "mat is a flat square with no fringe"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Woven bench front, carved hand stone, mat",
+   "wrong": [],
+   "small": [
+    "mat lies as a flat printed sheet"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Red hanging with tassels on a wattle rail, floor",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

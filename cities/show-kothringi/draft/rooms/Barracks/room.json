@@ -1,0 +1,912 @@
+{
+ "shell": "Barracks",
+ "slot": "show-kothringi/Barracks",
+ "scene": "knights",
+ "title": "The knights' barracks",
+ "about": "a long low hall of stone bunks with sick-beds down the middle, where the knights were shut in with the Flu",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the dead knights",
+ "built": {
+  "by": "Kothringi",
+  "holder": "the dead knights"
+ },
+ "gives": [
+  {
+   "kind": "treasure",
+   "what": "Kothringi shields and masks on the racks, and the pay chest"
+  }
+ ],
+ "arrival": [
+  0.0,
+  0.93,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "show-kothringi/knights/barracks/in",
+   "base": "ARGKoDoorOld",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-kothringi/knights/barracks/out",
+   "to": "knights",
+   "position": [
+    0.0,
+    -0.12,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    0.93,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.5,
+    2.5
+   ],
+   "says": "out to the hall of swords"
+  },
+  {
+   "slot": "show-kothringi/knights/tomb/door",
+   "base": "ARGKoTombDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-kothringi/knights/tomb/in",
+   "to": "CaptainsTomb",
+   "position": [
+    0.0,
+    15.72,
+    0.0,
+    -3.142
+   ],
+   "arrival": [
+    0.0,
+    14.67,
+    0.0,
+    -3.142
+   ],
+   "clear": [
+    1.2,
+    2.05
+   ],
+   "says": "the captain's tomb"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.57,
+   -0.25,
+   -0.4
+  ],
+  "hi": [
+   3.57,
+   15.85,
+   4.731
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.75,
+    0.3,
+    0.0
+   ],
+   "hi": [
+    2.75,
+    15.3,
+    3.4
+   ],
+   "floor": 64.3,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {
+  "from the door": [
+   [
+    0.8,
+    0.6,
+    1.8
+   ],
+   [
+    -0.3,
+    11.0,
+    1.0
+   ],
+   16
+  ],
+  "from the captain's door": [
+   [
+    -0.9,
+    14.6,
+    1.8
+   ],
+   [
+    0.6,
+    3.0,
+    0.9
+   ],
+   17
+  ],
+  "a bunk and a rack": [
+   [
+    -1.4,
+    6.0,
+    1.6
+   ],
+   [
+    2.4,
+    10.6,
+    0.7
+   ],
+   20
+  ]
+ },
+ "reserves": [
+  {
+   "role": "top",
+   "id": "bunk0",
+   "position": [
+    -2.29,
+    1.75,
+    0.5,
+    -1.5708
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    1.0
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bunk1",
+   "position": [
+    -2.29,
+    4.95,
+    0.5,
+    -1.5708
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    1.0
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "rack2",
+   "position": [
+    -2.6,
+    7.35,
+    0.1,
+    -1.5708
+   ],
+   "extent": [
+    1.5,
+    0.26,
+    1.2
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bunk3",
+   "position": [
+    -2.29,
+    10.0,
+    0.5,
+    -1.5708
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    1.0
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bunk4",
+   "position": [
+    -2.29,
+    13.5,
+    0.5,
+    -1.5708
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    1.0
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bunk5",
+   "position": [
+    2.29,
+    1.75,
+    0.5,
+    1.5708
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    1.0
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bunk6",
+   "position": [
+    2.29,
+    4.95,
+    0.5,
+    1.5708
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    1.0
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bunk7",
+   "position": [
+    2.29,
+    7.15,
+    0.5,
+    1.5708
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    1.0
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "rack8",
+   "position": [
+    2.6,
+    10.4,
+    0.1,
+    1.5708
+   ],
+   "extent": [
+    1.5,
+    0.26,
+    1.2
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bunk9",
+   "position": [
+    2.29,
+    13.5,
+    0.5,
+    1.5708
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    1.0
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "berth",
+   "id": "sick0",
+   "position": [
+    -0.35,
+    4.1,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.899,
+    2.054,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "by0",
+   "position": [
+    0.75,
+    5.2,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "sick1",
+   "position": [
+    0.35,
+    7.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.899,
+    2.054,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "by1",
+   "position": [
+    -0.75,
+    8.3,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "sick2",
+   "position": [
+    -0.3,
+    11.2,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.899,
+    2.054,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "by2",
+   "position": [
+    0.8,
+    12.3,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "mail",
+   "position": [
+    -2.35,
+    8.55,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.665,
+    0.486,
+    1.652
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "water",
+   "position": [
+    -2.4061,
+    11.8939,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.743,
+    0.7320000000000001,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "chest",
+   "position": [
+    2.35,
+    11.75,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.155,
+    0.654,
+    0.625
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "sack",
+   "position": [
+    -1.55,
+    0.7,
+    0.0,
+    -0.0
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar2",
+   "position": [
+    1.6,
+    14.9,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "urn",
+   "position": [
+    -1.6,
+    14.95,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar",
+   "position": [
+    1.6,
+    0.55,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.5680000000000001,
+    0.5640000000000001,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "table",
+   "position": [
+    1.3697,
+    3.8303,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.9770000000000001,
+    0.917,
+    0.853
+   ],
+   "built": false
+  }
+ ],
+ "fires": [
+  {
+   "id": "c",
+   "kind": "candle",
+   "fixture": "held",
+   "at": [
+    1.9,
+    3.3,
+    0.95
+   ],
+   "light": true,
+   "why": "the diggers left it"
+  }
+ ],
+ "lights": [
+  {
+   "id": "w-10",
+   "kind": "daylight",
+   "at": [
+    -1.705,
+    3.2,
+    1.85
+   ],
+   "radius": 4.2,
+   "strength": 0.32,
+   "colour": [
+    0.86,
+    0.92,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "a window slit",
+   "set": true
+  },
+  {
+   "id": "w-11",
+   "kind": "daylight",
+   "at": [
+    -1.705,
+    8.0,
+    1.85
+   ],
+   "radius": 4.2,
+   "strength": 0.32,
+   "colour": [
+    0.86,
+    0.92,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "a window slit",
+   "set": true
+  },
+  {
+   "id": "w-12",
+   "kind": "daylight",
+   "at": [
+    -1.705,
+    12.8,
+    1.85
+   ],
+   "radius": 4.2,
+   "strength": 0.32,
+   "colour": [
+    0.86,
+    0.92,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "a window slit",
+   "set": true
+  },
+  {
+   "id": "w10",
+   "kind": "daylight",
+   "at": [
+    1.705,
+    3.2,
+    1.85
+   ],
+   "radius": 4.2,
+   "strength": 0.6,
+   "colour": [
+    1.0,
+    0.86,
+    0.66
+   ],
+   "shadow": true,
+   "fixture": "a window slit",
+   "set": true
+  },
+  {
+   "id": "w11",
+   "kind": "daylight",
+   "at": [
+    1.705,
+    8.0,
+    1.85
+   ],
+   "radius": 4.2,
+   "strength": 0.6,
+   "colour": [
+    1.0,
+    0.86,
+    0.66
+   ],
+   "shadow": true,
+   "fixture": "a window slit",
+   "set": true
+  },
+  {
+   "id": "w12",
+   "kind": "daylight",
+   "at": [
+    1.705,
+    12.8,
+    1.85
+   ],
+   "radius": 4.2,
+   "strength": 0.6,
+   "colour": [
+    1.0,
+    0.86,
+    0.66
+   ],
+   "shadow": true,
+   "fixture": "a window slit",
+   "set": true
+  }
+ ],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.066,
+   0.072,
+   0.077
+  ],
+  "down": [
+   0.052,
+   0.056,
+   0.06
+  ],
+  "sides": [
+   0.06,
+   0.065,
+   0.07
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [
+  {
+   "id": "show-kothringi/Barracks/0-KnightsIn",
+   "mesh": "ARGKoKnightsIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/1-BarracksDress",
+   "mesh": "ARGKoBarracksDress",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/2-KnightsEnds",
+   "mesh": "ARGKoKnightsEnds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/3-DoorOld",
+   "mesh": "ARGKoDoorOld",
+   "type": "DOOR",
+   "slot": "show-kothringi/knights/barracks/in",
+   "position": [
+    -0.75,
+    -0.12,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/4-TombDoor",
+   "mesh": "ARGKoTombDoor",
+   "type": "DOOR",
+   "slot": "show-kothringi/knights/tomb/door",
+   "position": [
+    0.6,
+    15.72,
+    0.0
+   ],
+   "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/5-Bunk0",
+   "mesh": "ARGKoBunk0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.77,
+    1.75,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/6-Bunk2",
+   "mesh": "ARGKoBunk2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.77,
+    4.95,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/7-Rack",
+   "mesh": "ARGKoRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.77,
+    7.35,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/8-Bunk0",
+   "mesh": "ARGKoBunk0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.77,
+    10.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/9-Bunk2",
+   "mesh": "ARGKoBunk2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.77,
+    13.5,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/10-Bunk2",
+   "mesh": "ARGKoBunk2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.77,
+    1.75,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/11-Bunk1",
+   "mesh": "ARGKoBunk1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.77,
+    4.95,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/12-Bunk0",
+   "mesh": "ARGKoBunk0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.77,
+    7.15,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/13-Rack",
+   "mesh": "ARGKoRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.77,
+    10.4,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/14-Bunk1",
+   "mesh": "ARGKoBunk1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.77,
+    13.5,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  }
+ ]
+}

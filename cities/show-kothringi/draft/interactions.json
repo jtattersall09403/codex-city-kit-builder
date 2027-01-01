@@ -1,0 +1,236 @@
+[
+ {
+  "id": "show-kothringi/hill/house/out",
+  "slot": "show-kothringi/hill/house/out",
+  "building": "House",
+  "kind": "entry",
+  "key": "ARGKoDoorPlank",
+  "pos": [
+   -767.2,
+   -921.4,
+   294.0
+  ],
+  "turn": -3.0482,
+  "middle": [
+   -767.2,
+   -921.4,
+   367.5
+  ],
+  "arrival": [
+   -760.0,
+   -844.7,
+   294.0
+  ],
+  "facing": -3.0482,
+  "what": "the way into HillHouse",
+  "partner": "show-kothringi/hill/house/in"
+ },
+ {
+  "id": "show-kothringi/hill/deep/out",
+  "slot": "show-kothringi/hill/deep/out",
+  "building": "HallWall",
+  "kind": "entry",
+  "key": "ARGKoChimeDoor",
+  "pos": [
+   0.0,
+   640.5,
+   465.5
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   640.5,
+   556.5
+  ],
+  "arrival": [
+   0.0,
+   553.0,
+   465.5
+  ],
+  "facing": -0.0,
+  "what": "the way into ChimeGallery",
+  "partner": "show-kothringi/deep/gallery/top"
+ },
+ {
+  "id": "show-kothringi/deep/mouth/out",
+  "slot": "show-kothringi/deep/mouth/out",
+  "building": "Front",
+  "kind": "entry",
+  "key": "ARGKoChimeDoor",
+  "pos": [
+   14000.0,
+   147.0,
+   46.2
+  ],
+  "turn": -0.0,
+  "middle": [
+   14000.0,
+   147.0,
+   137.2
+  ],
+  "arrival": [
+   14000.0,
+   28.0,
+   49.0
+  ],
+  "facing": -0.0,
+  "what": "the way into CairnHall",
+  "partner": "show-kothringi/deep/mouth/in"
+ },
+ {
+  "id": "show-kothringi/pool/shop/out",
+  "slot": "show-kothringi/pool/shop/out",
+  "building": "ShopHouse",
+  "kind": "entry",
+  "key": "ARGKoDoorFlap",
+  "pos": [
+   -722.3,
+   14924.5,
+   80.5
+  ],
+  "turn": -0.6632,
+  "middle": [
+   -722.3,
+   14924.5,
+   155.0
+  ],
+  "arrival": [
+   -666.3,
+   14852.8,
+   80.5
+  ],
+  "facing": -0.6632,
+  "what": "the way into RelicSmith",
+  "partner": "show-kothringi/pool/shop/in"
+ },
+ {
+  "id": "show-kothringi/pool/guest/out",
+  "slot": "show-kothringi/pool/guest/out",
+  "building": "GuestHouse",
+  "kind": "entry",
+  "key": "ARGKoDoorFlap",
+  "pos": [
+   482.9,
+   15084.6,
+   80.5
+  ],
+  "turn": 0.4189,
+  "middle": [
+   482.9,
+   15084.6,
+   155.0
+  ],
+  "arrival": [
+   445.9,
+   15001.4,
+   80.5
+  ],
+  "facing": 0.4189,
+  "what": "the way into GuestHouse",
+  "partner": "show-kothringi/pool/guest/in"
+ },
+ {
+  "id": "show-kothringi/pool/neighbour/out",
+  "slot": "show-kothringi/pool/neighbour/out",
+  "building": "SmallHouse",
+  "kind": "entry",
+  "key": "ARGKoDoorFlapS",
+  "pos": [
+   -180.5,
+   15558.1,
+   80.5
+  ],
+  "turn": -0.2896,
+  "middle": [
+   -180.5,
+   15558.1,
+   151.6
+  ],
+  "arrival": [
+   -154.5,
+   15470.9,
+   80.5
+  ],
+  "facing": -0.2896,
+  "what": "the way into NeighbourHouse",
+  "partner": "show-kothringi/pool/neighbour/in"
+ },
+ {
+  "id": "show-kothringi/knights/barracks/out",
+  "slot": "show-kothringi/knights/barracks/out",
+  "building": "KnightsFront",
+  "kind": "entry",
+  "key": "ARGKoDoorOld",
+  "pos": [
+   28000.0,
+   952.0,
+   61.6
+  ],
+  "turn": -0.0,
+  "middle": [
+   28000.0,
+   952.0,
+   149.1
+  ],
+  "arrival": [
+   28000.0,
+   826.0,
+   64.4
+  ],
+  "facing": -0.0,
+  "what": "the way into Barracks",
+  "partner": "show-kothringi/knights/barracks/in"
+ },
+ {
+  "id": "show-kothringi/seam/house/out",
+  "slot": "show-kothringi/seam/house/out",
+  "building": "FrontLow",
+  "kind": "entry",
+  "key": "ARGKoDoorFlapS",
+  "pos": [
+   13412.0,
+   14010.5,
+   99.4
+  ],
+  "turn": -0.0,
+  "middle": [
+   13412.0,
+   14010.5,
+   170.4
+  ],
+  "arrival": [
+   13412.0,
+   13909.0,
+   99.4
+  ],
+  "facing": -0.0,
+  "what": "the way into FounderHouse",
+  "partner": "show-kothringi/seam/house/in"
+ },
+ {
+  "id": "show-kothringi/seam/mine/out",
+  "slot": "show-kothringi/seam/mine/out",
+  "building": "Cliff",
+  "kind": "entry",
+  "key": "ARGKoDark",
+  "pos": [
+   13090.0,
+   14028.0,
+   63.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   13090.0,
+   14028.0,
+   143.5
+  ],
+  "arrival": [
+   13090.0,
+   13860.0,
+   63.0
+  ],
+  "facing": -0.0,
+  "what": "the way into Mine",
+  "partner": "show-kothringi/seam/mine/in"
+ }
+]

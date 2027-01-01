@@ -1,0 +1,189 @@
+{
+ "leave": "the thin fluted ribs, which are Gothic | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "e7a2c484ed4cbbc6dcbe3e541dc98893845b5d5b9b9b21d47814af73c3bd69a3",
+ "renders": [
+  "knights-2.jpg",
+  "knights-1.jpg",
+  "knights-3.jpg"
+ ],
+ "renders_sha": [
+  "2e66eaa3403086208eb03ff50f1c9cceedc3342224198781b7c21dd3f9b12f29",
+  "c8bc7f66bd8075b291fe2914bab984d8e871699db5c4c18056eb2e95f61e906c",
+  "3c22db636a9fe02b98fc1870267cf3eed4eef557ab7c4ad67d0a10a50b8f12e4"
+ ],
+ "whole": {
+  "says": "ribs, gate and paving read well; springer collars shallow, creeper clumped, bands flat, less moss and weathering",
+  "score": 82
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "great curved rib of pitted weathered blocks, deep joints, green band",
+   "ours": [
+    0,
+    0,
+    1.7,
+    3.2
+   ],
+   "render": 1,
+   "there": "great curved rib of dressed pitted blocks with raised runs, close",
+   "says": "near level: pitted blocks and deep joints; flatter wear, no moss",
+   "score": 92
+  },
+  {
+   "square": "A2",
+   "shows": "curved banded ribs, broken stump, hanging green tubes",
+   "ours": [
+    2.2,
+    0,
+    5.0,
+    3.6
+   ],
+   "render": 1,
+   "there": "curved banded ribs with a broken stump and the hanging chime",
+   "says": "study richer in depth and moss; our bands flat striped tape, stump clean cut",
+   "score": 86
+  },
+  {
+   "square": "A3",
+   "shows": "three banded ribs, hanging tubes",
+   "ours": [
+    5.0,
+    0,
+    7.6,
+    3.6
+   ],
+   "render": 1,
+   "there": "three banded ribs and the hanging strips",
+   "says": "ribs nearly as good; bands and strips flat and painted-looking, no moss",
+   "score": 87
+  },
+  {
+   "square": "A4",
+   "shows": "great rib close, pitted blocks, mouldings",
+   "ours": [
+    7.7,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "great rib close, pitted blocks and raised runs",
+   "says": "near level in relief and wear; ours dry, even and without moss",
+   "score": 91
+  },
+  {
+   "square": "B1",
+   "shows": "pillar with carved sweeping capital, spiral relief, moss, creeper",
+   "ours": [
+    0,
+    3.3,
+    2.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "pillar with swept springer, spirals, plank ledge and creeper",
+   "says": "study deeper carving with roundel and moulded collar; ours shallow applique, plank ledge, leaf mats",
+   "score": 70
+  },
+  {
+   "square": "B2",
+   "shows": "row of carved pillars with spiral capitals, fallen kerb, moss, creeper",
+   "ours": [
+    1.8,
+    3.6,
+    4.3,
+    7.2
+   ],
+   "render": 1,
+   "there": "row of pillars with springers, ledges and clumped creeper",
+   "says": "study collars carved and continuous; ours plank ledges, creeper in blobs, no fallen kerb",
+   "score": 74
+  },
+  {
+   "square": "B3",
+   "shows": "round-arched gabled stone hall with plank gate, wave disc, broken roof; carved pillars",
+   "ours": [
+    1.3,
+    0.8,
+    7.4,
+    8.4
+   ],
+   "render": 3,
+   "there": "stepped stone gate hall with medallions, plank door and greenery",
+   "says": "cobble, medallions and arch are rich and match; gable steps boxy, no broken roof edge",
+   "score": 95
+  },
+  {
+   "square": "B4",
+   "shows": "pillar close: moulded carved spiral capital, pitted mossy stone, creeper",
+   "ours": [
+    7.6,
+    3.2,
+    10,
+    7.0
+   ],
+   "render": 1,
+   "there": "pillar close with springer plate, ledge and creeper",
+   "says": "study moulded capital in deep relief with roundel; ours thin plate and split plank, little moss",
+   "score": 66
+  },
+  {
+   "square": "C1",
+   "shows": "kerb, ferns and grass, mossed pillar foot, paving, bench end",
+   "ours": [
+    0,
+    6.6,
+    2.6,
+    9.8
+   ],
+   "render": 1,
+   "there": "kerb, grass tufts, plain pillar foot on sand",
+   "says": "kerb good; pillar foot a bare block without moulding or ivy, study richer",
+   "score": 80
+  },
+  {
+   "square": "C2",
+   "shows": "broken flag paving with a puddle, kerb, stool, pot frame post",
+   "ours": [
+    2.0,
+    6.6,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "flagged path with kerb, stool and frame post",
+   "says": "flags and kerb as rich, joints and wear good; puddle not counted",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "iron-hung cauldron on timber frame, fire in stones, chest with bottle, mossed low wall",
+   "ours": [
+    4.8,
+    6.8,
+    8.6,
+    10
+   ],
+   "render": 1,
+   "there": "pot on a thin copper frame, fire stones, mossed low wall, chest",
+   "says": "wall good; frame a bent tube without timber grain, fire stones smooth lumps",
+   "score": 82
+  },
+  {
+   "square": "C4",
+   "shows": "fallen mossed blocks, chest, earth, pillar foot",
+   "ours": [
+    7.6,
+    7.3,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "tumbled blocks behind the chest, with plants",
+   "says": "blocks well formed and textured; less moss and fewer small pieces than study",
+   "score": 89
+  }
+ ],
+ "whole_sha": "1688a597e8acbaf1d668769a7b39a04888882f4d6f83ff59eacf4aa69af40d25"
+}

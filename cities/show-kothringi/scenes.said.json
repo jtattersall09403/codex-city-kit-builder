@@ -1,0 +1,272 @@
+{
+ "hill": {
+  "peoples": [
+   "kothringi"
+  ],
+  "review": true,
+  "radius": 48,
+  "start": [
+   -6,
+   -46,
+   20
+  ],
+  "line": "The dead kings' town on its hill: a street curls up past fallen round houses to a great broken hall where robbers have camped, and one house still has its supper laid.",
+  "show": [
+   "from the causeway",
+   "at the gate",
+   "the ring and the hall",
+   "from the air",
+   "up the high steps",
+   "on the lower street",
+   "from the north"
+  ],
+  "stands_for": [
+   "orestheia",
+   "kothringi-ruin-m14-m71",
+   "tribal-camp-m22-m83",
+   "kothringi-ruin-m12-m93",
+   "kothringi-ruin-m24-m89",
+   "bucalos"
+  ],
+  "covers": [
+   "Round fieldstone house wall in four sizes, whole, worn and broken",
+   "Inside of a round house, with its bench, hearth and niches",
+   "Domed thatch with a chimney through it, whole, patched and rotted to its poles",
+   "Round-headed doorway with a carved ring and a plank or hide leaf",
+   "Glass beads set in a wall, giving points of light",
+   "Chime-tower with iron arms, whole, snapped and fallen",
+   "Copper chimes in six lengths: a ring of them, a rail of them, one alone",
+   "Metal rope in any length, taut, slack and snapped, with its eye and tie",
+   "Beads strung on a wire or as a curtain, whole and torn",
+   "Triskelion carved in a slab, a lintel, a boulder and a floor",
+   "Ring of standing stones, whole and leaning",
+   "Flat altar stone and offering shelf",
+   "Curved terrace or bank wall and its coping",
+   "Broad curved steps and straight steps",
+   "Wide drum floor over a hollow, boarded, that sounds underfoot",
+   "Great round hall with a wide dome, whole or broken open",
+   "Round-headed gate in a wall, open, barred or walled up",
+   "Column in any height with an eye for a rope",
+   "Cairn set with beads, four shapes and any height, whole and opened",
+   "Frame of chimes that a tune is played on",
+   "Door of chimes, bronze gate and barred wicket",
+   "Hearth in the middle of a floor with its pot",
+   "Tents and packs of those who camp in a ruin"
+  ]
+ },
+ "deep": {
+  "peoples": [
+   "kothringi"
+  ],
+  "review": true,
+  "radius": 30,
+  "start": [
+   -1,
+   -14,
+   5
+  ],
+  "line": "The tombs under the hill: a gallery of graves winds down round a shaft hung with chimes to a cavern of cairns that shine with glass beads, where the wall of an older people shows through.",
+  "show": [
+   "from the path",
+   "at the gate",
+   "from the slope",
+   "from the west"
+  ],
+  "stands_for": [
+   "orestheia",
+   "kothringi-ruin-m19-m79",
+   "kothringi-ruin-m21-m84",
+   "kothringi-ruin-m14-m71",
+   "peak-m4-m90",
+   "kothringi-ruin-m23-m76",
+   "outpost-m25-m90"
+  ],
+  "covers": [
+   "Glass beads set in a wall, giving points of light",
+   "Copper chimes in six lengths: a ring of them, a rail of them, one alone",
+   "Metal rope in any length, taut, slack and snapped, with its eye and tie",
+   "Beads strung on a wire or as a curtain, whole and torn",
+   "Triskelion carved in a slab, a lintel, a boulder and a floor",
+   "Flat altar stone and offering shelf",
+   "Broad curved steps and straight steps",
+   "Column in any height with an eye for a rope",
+   "Curved gallery with a round vault, in runs, bends and spirals",
+   "Shaft with a ledge or a gallery round it, and openings in",
+   "Niche or grave in a gallery wall, closed and opened",
+   "Small dry-stone dome of rings drawing in",
+   "Cavern hall with a round wall and a rough roof",
+   "Cairn set with beads, four shapes and any height, whole and opened",
+   "Bier and stone coffin",
+   "Joint where fieldstone meets white Ayleid wall or black Argonian stone",
+   "Fallen stretch of vault with rubble",
+   "Flooded run and water's edge",
+   "Statue of moonstone, half out of the rock and finished",
+   "Carved face",
+   "Moonstone and copper veins in a wall",
+   "Frame of chimes that a tune is played on",
+   "Door of chimes, bronze gate and barred wicket",
+   "Shelf for jars and grave gifts",
+   "Lamp: a copper bowl on metal rope, and a niche lamp",
+   "Eye-window gallery behind faces"
+  ]
+ },
+ "pool": {
+  "peoples": [
+   "chime-keepers"
+  ],
+  "review": true,
+  "radius": 40,
+  "start": [
+   2.5,
+   18.2,
+   200
+  ],
+  "line": "A living town of Argonians in old stone houses that they roofed again in reed, with a street of planks hung between two leaning pillars; a smith here mends and sells the dead people's arms.",
+  "show": [
+   "from the water",
+   "on the quay",
+   "on the hung street",
+   "under the pillars",
+   "at the smith's",
+   "from the air",
+   "from the land"
+  ],
+  "stands_for": [
+   "korydon",
+   "toklea",
+   "oeneas",
+   "myroleon",
+   "nemeon",
+   "outpost-m22-m98"
+  ],
+  "covers": [
+   "Round fieldstone house wall in four sizes, whole, worn and broken",
+   "Inside of a round house, with its bench, hearth and niches",
+   "Domed thatch with a chimney through it, whole, patched and rotted to its poles",
+   "Round-headed doorway with a carved ring and a plank or hide leaf",
+   "Glass beads set in a wall, giving points of light",
+   "Chimney standing free, in any height",
+   "Copper chimes in six lengths: a ring of them, a rail of them, one alone",
+   "Metal rope in any length, taut, slack and snapped, with its eye and tie",
+   "Beads strung on a wire or as a curtain, whole and torn",
+   "Triskelion carved in a slab, a lintel, a boulder and a floor",
+   "Curved terrace or bank wall and its coping",
+   "Broad curved steps and straight steps",
+   "Round quay and causeway in steps into water",
+   "Half-drowned and drowned house",
+   "Leaning pillar, plain and with a stair winding up it",
+   "Deck hung on metal rope, level and sloping",
+   "Foot-bridge of metal rope and plank over a gap",
+   "Reed mending: cap, screen and patch on an old wall",
+   "Dyed mats and cloth of the Chime-Keepers",
+   "Flooded run and water's edge",
+   "Shelf for jars and grave gifts",
+   "Workshop bench of the bead-setter, the relic-smith, the healer",
+   "Kothringi arms and armour on racks and pegs",
+   "Hearth in the middle of a floor with its pot",
+   "Lamp: a copper bowl on metal rope, and a niche lamp",
+   "Eel pen, jar cellar and wet cellar under a house",
+   "Boat at a quay"
+  ]
+ },
+ "knights": {
+  "peoples": [
+   "kothringi"
+  ],
+  "review": false,
+  "radius": 40,
+  "start": [
+   -1,
+   -19,
+   3
+  ],
+  "line": "Pairs of stone swords meet overhead along the way to a barracks whose knights were shut in with the Flu; their arms are still on the racks and their captain lies behind the end wall.",
+  "show": [
+   "from the road",
+   "under the swords",
+   "the barracks' front",
+   "from the air",
+   "from the side",
+   "from behind"
+  ],
+  "stands_for": [
+   "kothringi-ruin-m25-m80",
+   "orestheia"
+  ],
+  "covers": [
+   "Round-headed doorway with a carved ring and a plank or hide leaf",
+   "Copper chimes in six lengths: a ring of them, a rail of them, one alone",
+   "Triskelion carved in a slab, a lintel, a boulder and a floor",
+   "Broad curved steps and straight steps",
+   "Round-headed gate in a wall, open, barred or walled up",
+   "Curved stone blade in any size, whole and broken",
+   "Long hall or barracks front, low and round-ended",
+   "Stone bunk, sick-bed and rack along a wall",
+   "Curved gallery with a round vault, in runs, bends and spirals",
+   "Niche or grave in a gallery wall, closed and opened",
+   "Bier and stone coffin",
+   "Joint where fieldstone meets white Ayleid wall or black Argonian stone",
+   "Kothringi arms and armour on racks and pegs",
+   "Lamp: a copper bowl on metal rope, and a niche lamp"
+  ]
+ },
+ "seam": {
+  "peoples": [
+   "chime-keepers",
+   "kothringi"
+  ],
+  "review": true,
+  "radius": 34,
+  "start": [
+   -3,
+   -22,
+   8
+  ],
+  "line": "A family of founders lives in the slot that miners cut across a cliff: lit doors one above another, an open forge between them, a great bell never fetched, and the old mine with its wall of hand prints.",
+  "show": [
+   "from the turf",
+   "up the street",
+   "at the forge",
+   "the casting yard",
+   "the mine's mouth",
+   "the chimes",
+   "from the air"
+  ],
+  "stands_for": [
+   "nacydes",
+   "tydeos",
+   "peak-m11-m84",
+   "khariton",
+   "kharaxos",
+   "kothringi-ruin-m23-m76",
+   "outpost-m20-m77",
+   "kothringi-ruin-m17-m86"
+  ],
+  "covers": [
+   "Inside of a round house, with its bench, hearth and niches",
+   "Round-headed doorway with a carved ring and a plank or hide leaf",
+   "Chimney standing free, in any height",
+   "Copper chimes in six lengths: a ring of them, a rail of them, one alone",
+   "Metal rope in any length, taut, slack and snapped, with its eye and tie",
+   "Curved terrace or bank wall and its coping",
+   "Reed mending: cap, screen and patch on an old wall",
+   "Dyed mats and cloth of the Chime-Keepers",
+   "Curved gallery with a round vault, in runs, bends and spirals",
+   "Small dry-stone dome of rings drawing in",
+   "Fallen stretch of vault with rubble",
+   "Moonstone and copper veins in a wall",
+   "House front that closes a gap in rock, any width",
+   "Kiln or oven, domed, with a door",
+   "Open casting forge with its floor of moulds",
+   "Casting pit with a great bell over it",
+   "Leaning hoist with a hook and drum",
+   "Crooked pit prop and lintel",
+   "Mine gallery in ore rock",
+   "Clay wall printed with palms, whole and broken",
+   "Bank of potsherds or slag against a wall",
+   "Workshop bench of the bead-setter, the relic-smith, the healer",
+   "Hearth in the middle of a floor with its pot",
+   "Lamp: a copper bowl on metal rope, and a niche lamp"
+  ]
+ }
+}

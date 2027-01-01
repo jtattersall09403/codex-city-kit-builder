@@ -1,0 +1,484 @@
+{
+ "renders": [
+  "pool-1.jpg",
+  "pool-2.jpg",
+  "pool-3.jpg",
+  "pool-4.jpg"
+ ],
+ "renders_sha": [
+  "0ad9faca26eb8022616e9e3ebb18d2472381391c3e6a081bc769fd16e2b152bb",
+  "65c1ba180d4f60681275ef5d76100c54048a1c5bd83abf1fbae4a2616f580674",
+  "7af9a139458c66d35e7c7e43ced865f25563062d0d0999bb1c7576400abf54ab",
+  "f6012d7e0bd35bc7bf5ff68d14b073904cd61ed43ec59e77f3bed9e04bbf691f"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 84,
+   "says": "Stone towers, roofs and bridge nearly as rich; short in pool dressing (traps, pots, boats, hung goods), a boulder heap for the built ring, plain house doors"
+  },
+  {
+   "render": 2,
+   "score": 74,
+   "says": "Thatch fringe pixels, star-shaped leaf cut-out, hovering fish pen and unsupported chime pole are poorer than anything in the study"
+  },
+  {
+   "render": 3,
+   "score": 85,
+   "says": "Deck, ropes and roofs well made; rails hoops simple, little dressing on the bridge"
+  },
+  {
+   "render": 4,
+   "score": 79,
+   "says": "Rich roofs and tower stone, but slabs clip the ring, stair is crude blocks, wall stones read flat"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Thatched lookout roof on thin posts with a lamp, against leaves and sky",
+   "wrong": [],
+   "small": [
+    "posts very thin for the roof"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Roof edge and the bridge hand ropes sagging across the sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Bridge ropes and thin uprights rising to the right lookout",
+   "wrong": [],
+   "small": [
+    "uprights read as wire"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right lookout kiosk on the tower cap, trees behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Round stone house, doorway, quay goods, left tower with stair",
+   "wrong": [
+    "square stone beam juts from the tower top into air"
+   ],
+   "small": [
+    "house door is a bare dark arch"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Hung reed hut under the bridge, washing line, tower stair, far house",
+   "wrong": [],
+   "small": [
+    "stair blocks are plain boxes",
+    "washing hangs as flat squares"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Second reed hut hung under the bridge, tower with stair, house behind",
+   "wrong": [],
+   "small": [
+    "reed hut window is one flat pale panel"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Right tower with cantilever stair and a stone house with arched door",
+   "wrong": [
+    "tower stair is loose square blocks stepping out on nothing, outer side open"
+   ],
+   "small": [
+    "doorway is an empty dark hole"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Boulder ring in the pool, boat, posts with a trap",
+   "wrong": [
+    "a thin straight black bar cuts across the boulder ring as a seam",
+    "pool ring is heaped flat-faced boulders, not a built wall"
+   ],
+   "small": [
+    "rock bases cut straight at the water"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "End of the boulder ring and reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Water, foot of the hung hut on thin stakes, one post",
+   "wrong": [],
+   "small": [
+    "stakes under the hut are very thin"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Mooring posts with hanging traps and the stair foot",
+   "wrong": [],
+   "small": [
+    "rope bindings are identical stacked rings",
+    "post tops sawn flat"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Bamboo chimes on a long pole, bridge and kiosk behind",
+   "wrong": [
+    "chime pole crosses the whole view with no post or wall holding it"
+   ],
+   "small": [
+    "chime tubes are flat strips with two colours"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Second chime on the same pole",
+   "wrong": [
+    "long pole hangs in the sky unsupported"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Near thatch roof with a red rope, seen close",
+   "wrong": [
+    "thatch edges break into square pixel stairs close up"
+   ],
+   "small": [
+    "red rope is a smooth ridged tube bent at sharp angles"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Near eave thatch and red rope",
+   "wrong": [
+    "eave fringe is jagged square pixels, like a cut-out"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Reed hut, tower with washing, stone house behind",
+   "wrong": [],
+   "small": [
+    "washing hangs as stiff flat sheets"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Two round houses on the curved quay with awning",
+   "wrong": [],
+   "small": [
+    "door lattice is a flat pattern"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Near house corner of big boulders, hung herbs, eave",
+   "wrong": [
+    "eave thatch is a ragged pixel fringe"
+   ],
+   "small": [
+    "herb bundle is a few flat leaf cards"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Close boulder wall with a leaf clump",
+   "wrong": [
+    "leaf clump is flat cards in a pointed shape stuck on the wall"
+   ],
+   "small": [
+    "boulders far too large against the door and stair scale"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Round wattle fish pen and a boat",
+   "wrong": [
+    "wattle pen hovers above the water, posts ending in air"
+   ],
+   "small": [
+    "boat is a thin plank shell"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Quay kerb, mooring post, broken stone stubs and a plank frame in the pool",
+   "wrong": [
+    "loose stone slabs float flat at the waterline beside the quay"
+   ],
+   "small": [
+    "plank frame in the water reads as debris"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Paved quay and the foot of the boulder house",
+   "wrong": [],
+   "small": [
+    "loose blocks at the wall foot look dropped there"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Big leaf bush against the wall",
+   "wrong": [
+    "leafy shape is a solid star of identical leaf cards with a hole, no stem or root"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Thick rope handrail close up over tree tops",
+   "wrong": [],
+   "small": [
+    "rope weave is a repeated chevron texture"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Sky and fern tree tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Sky, tree top and a roof finial",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Sky and rope rail end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Thatch roof below the bridge, forest, rope rail",
+   "wrong": [],
+   "small": [
+    "thin red line rings the roof like drawn wire"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Rope rail, round house and forest",
+   "wrong": [],
+   "small": [
+    "rail rings are plain orange hoops"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Bridge deck leading to the far lookout, water beyond",
+   "wrong": [],
+   "small": [
+    "a loose stick lies across the deck end"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Rope rail and hoop close up",
+   "wrong": [],
+   "small": [
+    "hoop is a smooth low-sided ring, the upright does not wrap it"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "House door with woven awning and the quay wall below",
+   "wrong": [],
+   "small": [
+    "awning and door are flat printed pattern"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Deck, rail ropes, hung cloth, boat below",
+   "wrong": [],
+   "small": [
+    "hung cloth is a stiff folded card"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Deck planks and a red towel on the rail",
+   "wrong": [],
+   "small": [
+    "plank ends step raggedly without a side rope or beam"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Rail ropes above water with hung traps",
+   "wrong": [],
+   "small": [
+    "a cut rope stub stands free"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Tree tops and the edge of the lookout",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Lookout underside with rafters and lamp, tower cap, bridge end",
+   "wrong": [],
+   "small": [
+    "bridge rail passes through the kiosk posts space"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Bridge underside with planks, towel, gourds and basket",
+   "wrong": [],
+   "small": [
+    "no beams or ropes visibly carry the planks"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Bridge underside and fern fronds",
+   "wrong": [],
+   "small": [
+    "planks are flat boards with open slits"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Round house roof, beads hanging, handrail end",
+   "wrong": [
+    "handrail end stops in mid-air before the roof"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Tower, winding stone stair with a thin rail, reed hut eave",
+   "wrong": [],
+   "small": [
+    "stair treads are rough separate blocks",
+    "eave edge pixelled"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Reed hut roof hung by rods under the bridge",
+   "wrong": [],
+   "small": [
+    "thatch fringe reads as cut-out"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Washing on a line before trees and roofs",
+   "wrong": [
+    "washing line ends in the air among the leaves with no post"
+   ],
+   "small": [
+    "cloths are flat rectangles"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Boat beside quay wall and stair blocks",
+   "wrong": [
+    "boat floats through or hard against the stair foot with no mooring"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Tower base in the water with stair above",
+   "wrong": [],
+   "small": [
+    "wall stones are flat painted shapes with black outlines"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Hung hut floor with short stakes and the stone ring",
+   "wrong": [
+    "hut stakes stop short of the water so the hut seems to float",
+    "dark flat slabs cut through the stone ring wall"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Stone ring, quay wall, steps, plants",
+   "wrong": [
+    "flat dark slabs stick through the ring wall like stray cards"
+   ],
+   "small": [
+    "ring wall stone is a flat print"
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

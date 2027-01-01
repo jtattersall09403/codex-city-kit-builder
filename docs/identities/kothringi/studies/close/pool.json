@@ -1,0 +1,189 @@
+{
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "06a066444415300504f00a15145ae6e57c4f1bbec60ed899aee9c046db28d5cc",
+ "renders": [
+  "pool-1.jpg",
+  "pool-2.jpg",
+  "pool-4.jpg"
+ ],
+ "renders_sha": [
+  "0ad9faca26eb8022616e9e3ebb18d2472381391c3e6a081bc769fd16e2b152bb",
+  "65c1ba180d4f60681275ef5d76100c54048a1c5bd83abf1fbae4a2616f580674",
+  "f6012d7e0bd35bc7bf5ff68d14b073904cd61ed43ec59e77f3bed9e04bbf691f"
+ ],
+ "whole": {
+  "says": "Towers, thatch and bridge level; pool edge barer of pots, traps, boats and lamps, ring cruder",
+  "score": 85
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "thatched lookout kiosk on posts with lamp, red binding, layered thatch; misty mossy trees",
+   "ours": [
+    1.5,
+    1.6,
+    3,
+    3.6
+   ],
+   "render": 1,
+   "there": "thatched lookout on posts with lamp, ragged thatch, rafters, rope and cloth",
+   "says": "Ours as rich in thatch and underside; study has red bindings; level",
+   "score": 98
+  },
+  {
+   "square": "A2",
+   "shows": "great tree with moss (not counted); edge of kiosk; green bridge railing with hung cloth",
+   "ours": [
+    2.4,
+    2.6,
+    5,
+    4
+   ],
+   "render": 1,
+   "there": "kiosk edge and rope bridge with rails, hung cloths, planks",
+   "says": "Ours richer than the thin study railing; tree not counted",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "bridge railing, hung pot, kiosk roof edge, trees",
+   "ours": [
+    5,
+    2.6,
+    7.4,
+    4.1
+   ],
+   "render": 1,
+   "there": "bridge deck, rails, hand ropes, hung cloths",
+   "says": "Ours as rich or richer in depth and parts",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "lookout kiosk with lamp on stone tower top with cap stones; mossy tree",
+   "ours": [
+    7,
+    1,
+    8.8,
+    3.8
+   ],
+   "render": 1,
+   "there": "lookout with lamp on stone tower top, stair and rails",
+   "says": "Level: thatch, posts and cap stones well made",
+   "score": 98
+  },
+  {
+   "square": "B1",
+   "shows": "thatched round stone house with goods, line of coloured cloths, tower with stairs and rails, quay wall, boat, traps, reeds",
+   "ours": [
+    0,
+    4,
+    2.8,
+    7.2
+   ],
+   "render": 1,
+   "there": "thatched stone house, fire and goods, quay, boat, posts with trap, tower stair",
+   "says": "Stone and thatch level; study richer in coloured cloth line, jars, baskets, carved figure",
+   "score": 88
+  },
+  {
+   "square": "B2",
+   "shows": "rope bridge with hung cloths and pots, two thatched round houses with doors, lamps and stall, jars, stone ring",
+   "ours": [
+    2.6,
+    3.6,
+    5.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "bridge underside, hung reed hut, houses, cloth lines, stairs, quay",
+   "says": "Study richer in hung pots and gear, lamps, stall with awning, jars",
+   "score": 83
+  },
+  {
+   "square": "B3",
+   "shows": "bridge deck, lantern basket, round house with lattice door, steps to water, boat, fish trap, pots, tower",
+   "ours": [
+    5,
+    3.2,
+    7.4,
+    6.9
+   ],
+   "render": 1,
+   "there": "bridge, hung reed hut, house behind, steps, tower",
+   "says": "Study richer in lattice door, jars, lamps, boat and fish trap at the water",
+   "score": 83
+  },
+  {
+   "square": "B4",
+   "shows": "tower with green bands, stone stair with rail, house with arched porch, big jars, reeds, hung cloth and charms",
+   "ours": [
+    7,
+    3.4,
+    10,
+    7.1
+   ],
+   "render": 1,
+   "there": "tower with block stair and rail, arched-door house, quay, posts",
+   "says": "Study richer in jars, charms, reeds; our cantilever blocks cruder than its laid stair; doorway empty",
+   "score": 85
+  },
+  {
+   "square": "C1",
+   "shows": "lily pads with flowers, mooring posts, woven fish trap, boat, stone ring ruin",
+   "ours": [
+    0,
+    6.3,
+    2.6,
+    8.8
+   ],
+   "render": 1,
+   "there": "ring of big mossy boulders with a thin dark bar, post, trap frame, boat",
+   "says": "Study ring is coursed small stones, crafted; ours a boulder heap with straight seam; one trap, no round trap",
+   "score": 72
+  },
+  {
+   "square": "C2",
+   "shows": "ruined round ring of stacked mossy stones in the water",
+   "ours": [
+    0.5,
+    5.8,
+    4.4,
+    8.2
+   ],
+   "render": 2,
+   "there": "low broken stone ring pieces and slabs in the pool, quay wall, wattle pen",
+   "says": "Study ring is a clean stacked wall; ours scattered flat slabs and a loose plank frame",
+   "score": 72
+  },
+  {
+   "square": "C3",
+   "shows": "water with reflections; woven fish trap, boat and posts at far edge",
+   "ours": [
+    0,
+    7.4,
+    2.8,
+    10
+   ],
+   "render": 2,
+   "there": "wattle fish pen with posts and rope, plank boat",
+   "says": "Pen detail good but hovers above water; far study trap and boat level otherwise",
+   "score": 86
+  },
+  {
+   "square": "C4",
+   "shows": "stone steps into water, quay wall, reeds and lily weed",
+   "ours": [
+    7.4,
+    5.8,
+    9.8,
+    7.6
+   ],
+   "render": 1,
+   "there": "stone steps with rail, quay wall, posts with hung baskets",
+   "says": "Ours as rich; study only adds reeds, not counted",
+   "score": 96
+  }
+ ],
+ "whole_sha": "2401be7087712dfc5599ac4ddbdd705617a6156a28fcc0263037ca2cf3196642"
+}

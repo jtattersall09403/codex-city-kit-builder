@@ -1,0 +1,185 @@
+{
+ "leave": "the folding screens: the beds are open to the fire here | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "460ea21937d02da9096fb2cde0c1e9fc35e2e2eea78bbba0d7eee05ca7fdfd96",
+ "renders": [
+  "pool-7.jpg"
+ ],
+ "renders_sha": [
+  "78d2d745d045ced92fe3ce06c39820cdd481c787a7c64dccb8b9307d80dbf820"
+ ],
+ "whole": {
+  "says": "Dome, herbs, shelves, floor level; rugs flat plain slabs, screens simpler, hearth and wall dressing thinner",
+  "score": 87
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "domed roof of reed bundles on poles with red lashings, wall plate beam, painted stone band",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.6
+   ],
+   "render": 1,
+   "there": "thatch dome, poles, lashings, herb bunches, painted band",
+   "says": "Ours as rich with hung herbs; study reed bundles crisper, ours thatch a repeated tuft tile",
+   "score": 97
+  },
+  {
+   "square": "A2",
+   "shows": "reed roof, hanging green chimes, lamp chains",
+   "ours": [
+    2.5,
+    0,
+    5.0,
+    3.6
+   ],
+   "render": 1,
+   "there": "dome, chimes, herbs, lamp chain",
+   "says": "Chimes and lashings as rich or richer",
+   "score": 98
+  },
+  {
+   "square": "A3",
+   "shows": "reed roof with lashings and a chime",
+   "ours": [
+    5.0,
+    0,
+    7.5,
+    3.4
+   ],
+   "render": 1,
+   "there": "dome, chime, herb bars",
+   "says": "Level or richer",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "reed roof, wall plate, hanging lamp dish, painted band",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "dome, brazier on chains, herbs, wall plate",
+   "says": "Chain and dish level",
+   "score": 97
+  },
+  {
+   "square": "B1",
+   "shows": "woven tapestry on a rod, wicker folding screens, lidded baskets, plastered stone wall",
+   "ours": [
+    0,
+    3.2,
+    3.1,
+    7.0
+   ],
+   "render": 1,
+   "there": "blue woven hanging and open cane screen",
+   "says": "Hanging good; canes a picket row, simpler than woven panels; no baskets",
+   "score": 86
+  },
+  {
+   "square": "B2",
+   "shows": "wicker screen, stone bench with cushions, round table with vessels, stools, wicker chest, mat, lamp",
+   "ours": [
+    2.0,
+    3.4,
+    5.7,
+    7.0
+   ],
+   "render": 1,
+   "there": "cane screen, red hanging, stone bench, round table, stools",
+   "says": "Bench bare of cushions, no mat under table, no wicker chest",
+   "score": 85
+  },
+  {
+   "square": "B3",
+   "shows": "lit window, wicker screens, cauldron on chain, jars, hanging herbs, bed",
+   "ours": [
+    4.4,
+    3.8,
+    8.0,
+    7.2
+   ],
+   "render": 1,
+   "there": "window with shutter, cauldron crane, jar, bed, hearth",
+   "says": "Ours nearly level; study screen and herbs add depth",
+   "score": 92
+  },
+  {
+   "square": "B4",
+   "shows": "rail of herbs, garlic and chillies, two shelves with glazed jars, jugs, baskets, big jar",
+   "ours": [
+    7.6,
+    2.6,
+    10,
+    6.4
+   ],
+   "render": 1,
+   "there": "herb rail, shelves with glazed jars and jugs, big jar",
+   "says": "Herbs and jars level; shelves lack baskets and bowls, no floor basket",
+   "score": 90
+  },
+  {
+   "square": "C1",
+   "shows": "bed of poles with striped cover and pillow, fringed reed mat, basket",
+   "ours": [
+    0,
+    6.4,
+    3.8,
+    10
+   ],
+   "render": 1,
+   "there": "bed on logs, two flat coloured rugs, flagstones",
+   "says": "Study reed mat with fringe and strands; ours flat plain slab, no basket",
+   "score": 80
+  },
+  {
+   "square": "C2",
+   "shows": "flagstone floor, fringed woven rugs with patterned borders, hearth with grille",
+   "ours": [
+    2.4,
+    6.4,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "two flat plain rugs, hearth stones, flagstones",
+   "says": "Rugs flat, unwoven, unfringed; study woven patterned rugs; no grille",
+   "score": 68
+  },
+  {
+   "square": "C3",
+   "shows": "hearth ring with embers, fire and iron grille, three-legged stool, rugs",
+   "ours": [
+    4.6,
+    6.4,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "hearth ring with logs and ash, flat rug, stool, patterned mat",
+   "says": "Stones and stool level; no grille, ash flat white, rug a flat slab",
+   "score": 80
+  },
+  {
+   "square": "C4",
+   "shows": "flagstones, reed mat, three baskets, bed with blanket",
+   "ours": [
+    7.0,
+    6.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "flagstones, patterned mat, bed ends",
+   "says": "Floor level; no baskets along wall",
+   "score": 92
+  }
+ ],
+ "whole_sha": "0fbdca0f0a698d4c1aa3aa111d09611c6a7937019cbafd5b75c2c30cf0790d50"
+}

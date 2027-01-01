@@ -1,0 +1,187 @@
+{
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "2551ae910549402db19d9dfc2d9b980d764c95bae417d6fffbb283d58afc0073",
+ "renders": [
+  "deep-8.jpg",
+  "deep-6.jpg"
+ ],
+ "renders_sha": [
+  "89592582d1408b4880a560fc8bbd12665573efab86f8d40d50c0f52221b3b19e",
+  "f617bf600fee460e35851c26a89bba98b65865693a72fde57f895631fb154017"
+ ],
+ "whole": {
+  "says": "ours reads as the same hall with good cairns, gate and chest; rock vault, stalactites, pool rim and statues are flatter and less deep",
+  "score": 80
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "fractured rock vault with deep bedding cracks, hanging stalactites, wet sheen",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.2
+   ],
+   "render": 1,
+   "there": "faceted rock vault with painted crack lines, one stalactite edge",
+   "says": "study richer: thick modelled stalactites, deeper bedding breaks, wet sheen; ours crumpled sheet",
+   "score": 65
+  },
+  {
+   "square": "A2",
+   "shows": "broken skylight in the vault, hanging roots and moss, stalactites, layered rock",
+   "ours": [
+    3.6,
+    0,
+    6.2,
+    3.0
+   ],
+   "render": 1,
+   "there": "open skylight ringed by blocks, many hanging roots, thin stalactites",
+   "says": "study richer in moss and solid stalactites; ours spikes are thin blades, rim blocks box-like",
+   "score": 72
+  },
+  {
+   "square": "A3",
+   "shows": "roots, a sagging cord hung with copper bells, stalactite, layered rock",
+   "ours": [
+    3.0,
+    2.2,
+    6.0,
+    5.4
+   ],
+   "render": 1,
+   "there": "sagging cord with bells, rock wall, stalactite tips",
+   "says": "cord and bells as good; study rock deeper, roots drape onto cord",
+   "score": 75
+  },
+  {
+   "square": "A4",
+   "shows": "stalactite and bell cord over fractured rock",
+   "ours": [
+    7.0,
+    2.2,
+    10,
+    5.4
+   ],
+   "render": 1,
+   "there": "cord with two bells over rock wall, thin stalactite",
+   "says": "study has a heavy stalactite and deep strata; ours rock shallow and busy",
+   "score": 68
+  },
+  {
+   "square": "B1",
+   "shows": "breach in a fieldstone wall with pale dressed stone behind, fallen blocks on the floor, red jar",
+   "ours": [
+    0,
+    3.6,
+    2.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "breach in fieldstone wall, jutting blocks, pale dressed panel",
+   "says": "study has clearer stones and thick fallen blocks; ours jutting stones sit like flat slats, panel plain",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "cairn of laid blocks set with glass beads, big banded jar, torch, rock wall",
+   "ours": [
+    2.6,
+    4.0,
+    5.2,
+    7.4
+   ],
+   "render": 1,
+   "there": "laid-block cairn with beads, banded jar, torch glow, rock",
+   "says": "nearly level; ours beads are larger plain balls, study finer glitter and wear",
+   "score": 90
+  },
+  {
+   "square": "B3",
+   "shows": "barred arched gate, torch, standing stone, hanging lamp bowl, tomb chest with candles and lamps, jars, second cairn",
+   "ours": [
+    5.0,
+    3.5,
+    7.8,
+    6.9
+   ],
+   "render": 1,
+   "there": "barred arched gate, statue, hanging bowl on chains, second cairn, bells",
+   "says": "near level; gate with scrolls and chains good; statue and rock softer",
+   "score": 90
+  },
+  {
+   "square": "B4",
+   "shows": "seated stone figure, big jar, cairn, candles, beads on the wall",
+   "ours": [
+    7.2,
+    4.0,
+    10,
+    7.2
+   ],
+   "render": 1,
+   "there": "seated white figure, jar, stepped cairn, rock wall",
+   "says": "study figure has grainy carved stone; ours smooth, smeared and striped; ours lacks fieldstone patch",
+   "score": 72
+  },
+  {
+   "square": "C1",
+   "shows": "near cairn's mossed blocks, cracked rock floor, pool edge",
+   "ours": [
+    0,
+    6.0,
+    2.8,
+    10
+   ],
+   "render": 1,
+   "there": "near cairn of rounded blocks, cracked slab floor, pool edge",
+   "says": "blocks level; ours beads read as blue blobs pushed into stone, slab edges thin and ragged",
+   "score": 85
+  },
+  {
+   "square": "C2",
+   "shows": "cairn foot standing in black reflecting water, cracked floor",
+   "ours": [
+    2.6,
+    6.0,
+    5.6,
+    10
+   ],
+   "render": 1,
+   "there": "block cairn in pool, separate slabs around it",
+   "says": "study floor is one massive rock lip; ours loose thin slabs with gaps, cairn foot meets water sharply",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "pool edge, cracked rock floor, offering bowls with food, jar, head of the bed",
+   "ours": [
+    4.8,
+    6.5,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "pool edge of broken slabs, carved tomb chest, bed head",
+   "says": "study floor continuous and worn; ours jigsaw of plates with stepped, overlapping edges; chest carving good",
+   "score": 78
+  },
+  {
+   "square": "C4",
+   "shows": "bed on a timber frame with blanket and pillows, bowls, candles, floor",
+   "ours": [
+    6.9,
+    6.6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "bed on timber frame, plain blanket, floor slabs",
+   "says": "frame level with study; blanket not counted; floor plates flatter",
+   "score": 88
+  }
+ ],
+ "whole_sha": "33189a269b796560ff24dab54119116517e89af9b8c8830366868d810ea4c010"
+}

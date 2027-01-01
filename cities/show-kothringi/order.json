@@ -1,0 +1,134 @@
+[
+ {
+  "space": "GateYard",
+  "made_by": "hill.py:out",
+  "for": "the street's first turn, where the last cart was left",
+  "scene": "hill"
+ },
+ {
+  "space": "RingAltar",
+  "made_by": "hill.py:out",
+  "for": "the four gods were sung to here",
+  "scene": "hill"
+ },
+ {
+  "space": "RoyalHall",
+  "made_by": "hill.py:hall",
+  "for": "the kings' drum hall; robbers camp in it",
+  "scene": "hill"
+ },
+ {
+  "space": "HillHouse",
+  "made_by": "hill.py:house",
+  "for": "a dead family's one room, supper laid",
+  "scene": "hill"
+ },
+ {
+  "space": "CairnMouth",
+  "made_by": "under.py:mouth",
+  "for": "the tomb's gate in the hill",
+  "scene": "deep"
+ },
+ {
+  "space": "ChimeGallery",
+  "made_by": "under.py:gallery",
+  "for": "the singers' graves round the shaft",
+  "scene": "deep"
+ },
+ {
+  "space": "CairnHall",
+  "made_by": "under.py:cairns",
+  "for": "the dead of a town",
+  "scene": "deep"
+ },
+ {
+  "space": "SmithYard",
+  "made_by": "pool.py:yards",
+  "for": "the relic-smith's forge",
+  "scene": "pool"
+ },
+ {
+  "space": "BeadStall",
+  "made_by": "pool.py:yards",
+  "for": "beads and rings are sold here",
+  "scene": "pool"
+ },
+ {
+  "space": "RelicSmith",
+  "made_by": "pool.py:shop",
+  "for": "old arms mended and sold",
+  "scene": "pool"
+ },
+ {
+  "space": "WetCellar",
+  "made_by": "pool.py:cellar",
+  "for": "eels and wine under the shop",
+  "scene": "pool"
+ },
+ {
+  "space": "GuestHouse",
+  "made_by": "pool.py:guest",
+  "for": "a bed and a meal",
+  "scene": "pool"
+ },
+ {
+  "space": "NeighbourHouse",
+  "made_by": "pool.py:neighbour",
+  "for": "a rope-weaver's home, furnished by the kit's set alone",
+  "scene": "pool"
+ },
+ {
+  "space": "GuardCamp",
+  "made_by": "knights.py:camp",
+  "for": "Gideon's patrol eats here",
+  "scene": "knights"
+ },
+ {
+  "space": "Barracks",
+  "made_by": "knights.py:barracks",
+  "for": "the knights died here",
+  "scene": "knights"
+ },
+ {
+  "space": "CaptainsTomb",
+  "made_by": "knights.py:tomb",
+  "for": "the captain and his arms",
+  "scene": "knights"
+ },
+ {
+  "space": "CastingYard",
+  "made_by": "seam.py:yard",
+  "for": "bells are cast and steel sold",
+  "scene": "seam"
+ },
+ {
+  "space": "FounderHouse",
+  "made_by": "seam.py:house",
+  "for": "the founder and his nephew",
+  "scene": "seam"
+ },
+ {
+  "space": "Mine",
+  "made_by": "seam.py:mine",
+  "for": "ore, and the walled dead",
+  "scene": "seam"
+ },
+ {
+  "space": "NetStore",
+  "made_by": "pool.py:store",
+  "scene": "pool",
+  "for": "nets, reed and rope for the boats"
+ },
+ {
+  "space": "ReedStore",
+  "made_by": "pool.py:store",
+  "scene": "pool",
+  "for": "nets, reed and rope for the boats"
+ },
+ {
+  "space": "HighStore",
+  "made_by": "seam.py:high",
+  "scene": "seam",
+  "for": "ore, wax and the lodger's bed"
+ }
+]

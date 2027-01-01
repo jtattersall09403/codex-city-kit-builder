@@ -1,0 +1,186 @@
+{
+ "leave": "the man in the yard; the jar-shaped kilns | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "7ac6d8925aa9e338d92dc85890a84e651375a7afd1a339f32cd6541ad24893b5",
+ "renders": [
+  "seam-1.jpg",
+  "seam-2.jpg",
+  "seam-3.jpg",
+  "seam-4.jpg"
+ ],
+ "renders_sha": [
+  "3530379d44222c443b29ae4d16f6a6ebc7ffd3b88ae4453ad9c8e05fd64e28a7",
+  "36bf73b392322d75d3481d63c04a593809651760a4e460d2fc5b1d12d78f2b57",
+  "6a6b0c40080f774d4bd705034ea272da5b38652ba4671f5ad75c593a39ed7122",
+  "1227fee54f97d96776a2169f52a3816b55078b894900699997af1e038e4048d1"
+ ],
+ "whole": {
+  "says": "Cliff, forge, stair, ovens and bell all read richly; ovens, pillars, upper house and lit detail are plainer than the study.",
+  "score": 81
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "layered rock face with deep cracks, hanging ivy and roots (tree not counted)",
+   "ours": [
+    0.6,
+    0.4,
+    3,
+    3.4
+   ],
+   "render": 1,
+   "there": "Cracked rock face with hanging vines and root mass under trees",
+   "says": "Rock is as rich; study ivy is dense leaved, ours thin flat strings.",
+   "score": 86
+  },
+  {
+   "square": "A2",
+   "shows": "rock face top with ledges, dense ivy curtain, bare root mass, ferns",
+   "ours": [
+    2.8,
+    0.4,
+    5.4,
+    3.4
+   ],
+   "render": 1,
+   "there": "Cliff top with vine curtains, root knot and plants",
+   "says": "Study ivy masses and ferned ledge are fuller with deeper ledges.",
+   "score": 85
+  },
+  {
+   "square": "A3",
+   "shows": "rock face with ferns and roots on top, awnings over a lit timber screen",
+   "ours": [
+    5,
+    0.6,
+    7.8,
+    3.8
+   ],
+   "render": 1,
+   "there": "Cliff top plants above the slat screen and one red awning",
+   "says": "Study screen is lit and layered with two awnings; ours a flat dim slat wall, one awning hidden.",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "sky and free-standing trees",
+   "ours": null,
+   "render": 1,
+   "there": "Nothing built",
+   "says": "Not counted: sky and free standing trees.",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "cracked cliff, timber-framed mine mouth with hanging pieces, blue awning, stone pillar",
+   "ours": [
+    0,
+    3,
+    2.8,
+    7.2
+   ],
+   "render": 1,
+   "there": "Cliff end, timber mine doorway, lit nook and rough pillar",
+   "says": "Study has a framed arched mouth, awning and coursed pillar; ours a plank door and piled boulders.",
+   "score": 79
+  },
+  {
+   "square": "B2",
+   "shows": "lit forge recess with riveted hood, red awning, lantern, block parapet stair with rail, kiln tops, steam",
+   "ours": [
+    2.6,
+    3.2,
+    5.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "Forge recess with hood, blue awning, red cloth, block stair and oven tops",
+   "says": "Near level; study has lantern, rack, roped rail and finer stone, ours thin rod rail and plainer recess.",
+   "score": 84
+  },
+  {
+   "square": "B3",
+   "shows": "capped stone pillar, green bell on timber A-frames, rubble wall, lit door with rail",
+   "ours": [
+    5.4,
+    3,
+    7.8,
+    7.2
+   ],
+   "render": 1,
+   "there": "Rough pillar, upper door with lamp, retaining wall, bell on A frame",
+   "says": "Bell and frame are level; ours pillar is crude boulders and the upper door small and flat.",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "timber racks hung with chimes in mist",
+   "ours": [
+    8.2,
+    5,
+    10,
+    7.4
+   ],
+   "render": 1,
+   "there": "Timber rack with hung chimes among trunks",
+   "says": "Rack and chimes are about as rich; posts a little rougher, chimes dull.",
+   "score": 89
+  },
+  {
+   "square": "C1",
+   "shows": "mine door base, woodpile, jar, wall foot, ferns and grass",
+   "ours": [
+    0,
+    5.8,
+    2.8,
+    8
+   ],
+   "render": 1,
+   "there": "Mine door base, wall foot, pillar foot, bushes and grass",
+   "says": "Study has a stacked woodpile and deeper wall foot; ours is barer, no woodpile.",
+   "score": 80
+  },
+  {
+   "square": "C2",
+   "shows": "domed earth kiln with dressed stone mouth and fire, firewood, hand cart, sacks and pots",
+   "ours": [
+    2.5,
+    5.8,
+    5.4,
+    8.4
+   ],
+   "render": 1,
+   "there": "Two clay ovens on rock bases, one lit, grass",
+   "says": "Study oven is rounded with a dressed mouth, firewood and cart; ours smooth flat caps on loose rocks.",
+   "score": 70
+  },
+  {
+   "square": "C3",
+   "shows": "jars and tools, stone ring, wall, bell frame feet (man left out)",
+   "ours": [
+    5.2,
+    6,
+    7.8,
+    8.4
+   ],
+   "render": 1,
+   "there": "Pillar foot, flag path, bell ring, frame feet and woven stall",
+   "says": "Ring, feet, wall and path are as well made; the jars are not counted.",
+   "score": 92
+  },
+  {
+   "square": "C4",
+   "shows": "ring, posts, jar rack, ferns and grass",
+   "ours": [
+    7.4,
+    6.4,
+    9.8,
+    8.4
+   ],
+   "render": 1,
+   "there": "Ring edge, bell leg, woven stall, handcart, posts and grass",
+   "says": "Cart, posts and stall are about level; study has more ferns and rocks behind.",
+   "score": 91
+  }
+ ],
+ "whole_sha": "8355a588beeeae235aec00628c9bceabfbe2aba373f78b58a33a0f94b80c4f31"
+}

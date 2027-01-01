@@ -1,0 +1,237 @@
+{
+ "renders": [
+  "hill-5.jpg",
+  "hill-6.jpg"
+ ],
+ "renders_sha": [
+  "ccfcef5a25b745c8187c6361b7587d8e09b1e0599a63404e74d0ac57dcf3078b",
+  "439311ceb95f665ccd46e26c9055190fcaa391a856a807cc3a3cd1e6f9ce5cf4"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 80,
+   "says": "wall, roof and shelves close; shelves emptier, fire bed flat, table smeared, less cloth and clutter"
+  },
+  {
+   "render": 2,
+   "score": 79,
+   "says": "good wall and door; flat fire bed, loose beads, door gaps, plainer bench, less wear and dressing"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "thatch roof frame, wall plate, wall",
+   "wrong": [],
+   "small": [
+    "wall-plate beam has diagonal seams, grain stretched"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "hanging herb rack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "roof frame, clay bells",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "clay bells, beam, wall",
+   "wrong": [],
+   "small": [
+    "bells are identical cones"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "wall, stone seat back, stacked flat slabs",
+   "wrong": [],
+   "small": [
+    "stacked sheets are stiff flat boards with gaps"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "niche figure, shelves, pots, candle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "stone shelves with bottles, hearth crane",
+   "wrong": [],
+   "small": [
+    "shelves hold few things, spaced evenly"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "wall, chest, pale roll on bench",
+   "wrong": [],
+   "small": [
+    "pale roll reads as a giant bone"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "table, cups, bowl, bench mat",
+   "wrong": [
+    "table top grain is smeared and stretched into blurry blotches"
+   ],
+   "small": [
+    "bench mat is a flat grid print"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "table edge, mat, fire ring",
+   "wrong": [
+    "table top grain smeared; round mat is a flat many-sided plate"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "fire ring, floor, leaves, rug",
+   "wrong": [
+    "fire bed is a flat pale disc with a few black chips, no ash or char"
+   ],
+   "small": [
+    "fallen leaves are flat orange cut-outs"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "stone bench with mat and roll",
+   "wrong": [],
+   "small": [
+    "pale roll on the bench reads as a giant bone"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "wall, beam, door arch, bright beads",
+   "wrong": [
+    "red and blue beads hang on the wall with no cord or setting"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "wall, beam, door arch",
+   "wrong": [],
+   "small": [
+    "black sliver between door head and arch"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "wall, beam, small window",
+   "wrong": [],
+   "small": [
+    "window view is a blurred flat green card"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "wall and beam",
+   "wrong": [],
+   "small": [
+    "beam grain breaks in diagonal seams"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "wall, door jamb, beads",
+   "wrong": [
+    "beads float loose on the wall with no string"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "door, stone bench, stool",
+   "wrong": [
+    "black gap under and beside the door leaf, it does not meet floor or jamb"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "table, candle, crane bar, bench",
+   "wrong": [
+    "crane bar and its hooked ends look rested beside the posts, joints do not meet"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "bench with stacked sheets and stone arm",
+   "wrong": [],
+   "small": [
+    "stacked sheets are stiff flat boards"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "basket, floor stones, rug edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "rug and floor",
+   "wrong": [],
+   "small": [
+    "rug is zero-thickness card"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "pot over fire pit",
+   "wrong": [
+    "fire bed is a flat pale disc, logs laid on it like props"
+   ],
+   "small": [
+    "pot and fire stones are coarse faceted"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "bench foot, floor",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

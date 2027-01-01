@@ -1,0 +1,187 @@
+{
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "bd1f3b86371195efcf2e6cc55e0647208020911430e500de432feb013177d976",
+ "renders": [
+  "seam-5.jpg",
+  "seam-7.jpg"
+ ],
+ "renders_sha": [
+  "85d76c6d709f4db0bcb42b72e3de7c284a304114b1885d97472ff2c10a6320a6",
+  "18903f0322f56c9bbe0b5904629dd3078f7902a6d72d5b01eb777f728bc982ee"
+ ],
+ "whole": {
+  "says": "Very close in density and colour; left alcove post, shelf bells, fire and bedding are the poorer parts.",
+  "score": 86
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "cracked rock vault, chained copper bowl lamp, beam end, herb bunch, bells",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.2
+   ],
+   "render": 1,
+   "there": "Chained copper bowl lamp under green rock, beam end",
+   "says": "Study bowl is hammered with fine chain and flame; ours faceted, no flame.",
+   "score": 86
+  },
+  {
+   "square": "A2",
+   "shows": "rock vault, great timber beam, iron straps, bead strings, cloth, copper pipes and bells",
+   "ours": [
+    2.3,
+    0.8,
+    5.0,
+    3.4
+   ],
+   "render": 1,
+   "there": "Rock vault, roped beam, curtain rod and red curtain top",
+   "says": "Study has a carved post, bead strings and bells; ours beam and plain curtain.",
+   "score": 86
+  },
+  {
+   "square": "A3",
+   "shows": "rock vault, beam, rope-bound post, hung bells and pipes",
+   "ours": [
+    4.8,
+    0.8,
+    7.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "Vault, beam, and a rail of hung herb bunches",
+   "says": "Beam and rock are level; herbs add fill but are flat cards; no bells here.",
+   "score": 87
+  },
+  {
+   "square": "A4",
+   "shows": "cracked rock vault",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "Rock vault with a hung rod on one rope",
+   "says": "Rock is as deep, more broken and smeared; the rod hangs oddly.",
+   "score": 86
+  },
+  {
+   "square": "B1",
+   "shows": "rock wall, shelf of bells, table with clay mould, dish, bells, lit oil lamp, tools",
+   "ours": [
+    0,
+    3.2,
+    2.6,
+    7.0
+   ],
+   "render": 1,
+   "there": "Rock wall, peg board, stone bench with pot and dish",
+   "says": "Study shelf carries cast bells and a lit lamp; ours peg board is bare and bench thinner.",
+   "score": 79
+  },
+  {
+   "square": "B2",
+   "shows": "tied woven curtain, post, stone shelves crowded with pots and bells, bedding",
+   "ours": [
+    2.5,
+    2.3,
+    5.4,
+    7.2
+   ],
+   "render": 1,
+   "there": "Tied curtain, stone shelves with jugs and bells, bed",
+   "says": "Shelves are full and curtain good; study post with beads is missing, bells are copies.",
+   "score": 86
+  },
+  {
+   "square": "B3",
+   "shows": "copper pipe rack, post, pot frame, woven hamper",
+   "ours": [
+    5.3,
+    2.7,
+    8.0,
+    7.2
+   ],
+   "render": 1,
+   "there": "Copper tube rack, post, spit frame, woven hamper, grey curtain",
+   "says": "About level in material and fullness; frame a little thinner.",
+   "score": 95
+  },
+  {
+   "square": "B4",
+   "shows": "layered cracked rock wall",
+   "ours": [
+    7.5,
+    2.8,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "there": "Layered rock wall beside the hamper",
+   "says": "Ours is nearly as layered, with blurrier facets and shard overlaps.",
+   "score": 90
+  },
+  {
+   "square": "C1",
+   "shows": "stone table on braced legs with tools, stool, flags",
+   "ours": [
+    0,
+    6.4,
+    3.0,
+    10
+   ],
+   "render": 1,
+   "there": "Stone topped bench on braced legs, stool, flags",
+   "says": "Table, legs, stool and floor are level; tools not counted.",
+   "score": 95
+  },
+  {
+   "square": "C2",
+   "shows": "striped reed rugs, post on stone foot, bed edge with blankets, stool",
+   "ours": [
+    2.6,
+    6.4,
+    5.4,
+    10
+   ],
+   "render": 1,
+   "there": "Curtain hem, bed frame and mattress, floor stones",
+   "says": "Study has a timber post on a stone foot and woven bedding; ours stiff hem and slab bed.",
+   "score": 73
+  },
+  {
+   "square": "C3",
+   "shows": "fire of logs on embers in stone ring, iron cauldron",
+   "ours": [
+    5.0,
+    6.0,
+    7.9,
+    10
+   ],
+   "render": 1,
+   "there": "Stone ring fire with logs and pot on a chain",
+   "says": "Study has bark logs, glowing coals and flames; ours patterned logs on a flat painted ember sheet.",
+   "score": 74
+  },
+  {
+   "square": "C4",
+   "shows": "stone bench with cushion and folded mats, stones, jar",
+   "ours": [
+    7.3,
+    6.6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Stone bench with a woven mat, green folded stack, stones",
+   "says": "Bench and stones are level; mat is flat and stack plate like.",
+   "score": 91
+  }
+ ],
+ "whole_sha": "3b8c46e1d27837a56b5b40a3cc435482d68322f81db541e001c5c65a8143c7d6"
+}

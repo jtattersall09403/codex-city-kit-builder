@@ -1,0 +1,11 @@
+{"room": "NetStore", "kind": "store", "whose": "the town", "about": "a mended house with no door, where the town keeps its nets and jars", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "n0", "piece": "fish basket", "role": "store", "put": {"fills": "n0"}, "why": "for the morning's catch", "pose": [-1.628, 1.245, 0.0, 0.918], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "n1", "piece": "tall jar", "role": "store", "put": {"fills": "n1"}, "why": "pitch for the boats", "pose": [-2.048, -0.093, 0.0, 1.6161], "form": "ware:OilJar"},
+  {"id": "n2", "piece": "wide jar", "role": "store", "put": {"fills": "n2"}, "why": "salt", "pose": [-1.864, -0.853, 0.0, 2.0001], "form": "ware:StoreJar"},
+  {"id": "n3", "piece": "wide jar", "role": "store", "put": {"fills": "n3"}, "why": "sap", "pose": [-1.409, -1.489, 0.0, 2.384], "form": "ware:StoreJar"},
+  {"id": "n4", "piece": "rope coil", "role": "store", "put": {"fills": "n4"}, "why": "wire rope, spliced", "pose": [1.266, 2.441, 0.0, 5.8049], "form": "ware:RopeCoil"},
+  {"id": "n5", "piece": "store barrel", "role": "container", "put": {"fills": "n5"}, "owner": "the town", "contents": "stores", "lock": 0, "why": "water", "pose": [-0.449, -2.713, 0.0, 2.9774], "form": "ware:OakBarrelStore"},
+  {"id": "tools", "role": "goods", "put": {"on": "bench"}, "goods": "tools", "owner": "the town", "amount": "few", "items": ["Skyrim.esm:05CAE1", "Skyrim.esm:03199A", "Skyrim.esm:0B9BE0"], "why": "a hammer, a cracked bowl and a candle"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "room to spread a net"}, {"id": "wn", "at": "zone:A", "wall": "n", "why": "old stone"}, {"id": "we", "at": "zone:A", "wall": "e", "why": "old stone"}, {"id": "ws", "at": "zone:A", "wall": "s", "why": "old stone"}, {"id": "ww", "at": "zone:A", "wall": "w", "why": "old stone"}]}

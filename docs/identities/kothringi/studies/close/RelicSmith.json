@@ -1,0 +1,185 @@
+{
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "56bc94a2585e39cdd52c9b58c33357f21821c5d7823852a0438a861c0cae09f4",
+ "renders": [
+  "pool-5.jpg"
+ ],
+ "renders_sha": [
+  "10d2e57144e91e1963b875fa3b769f7c84cfb5ab246348b1ad6380804de2d03e"
+ ],
+ "whole": {
+  "says": "Dome, walls, floor and bench level; benchtop, shelves and arms corner far barer of relics and tools",
+  "score": 86
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "thatch: bent ribs with red lashings, crossed laths, wall plate, chain lamp",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.7
+   ],
+   "render": 1,
+   "there": "dome ribs, laths, red lashings, wall plate, chain lamp, chime",
+   "says": "Ours as rich: thatch, ribs, lashings, real chain links",
+   "score": 98
+  },
+  {
+   "square": "A2",
+   "shows": "thatch, ribs, laths, hung bead string",
+   "ours": [
+    2.5,
+    0,
+    5.0,
+    3.3
+   ],
+   "render": 1,
+   "there": "thatch, ribs, lashings, herb bar",
+   "says": "Level; study has finer dense laths, ours deeper ribs; bead string absent",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "thatch, ribs, two chain lamps, copper chime",
+   "ours": [
+    4.8,
+    0,
+    7.5,
+    3.4
+   ],
+   "render": 1,
+   "there": "thatch, ribs, chain lamp, chime",
+   "says": "Level; lamp chains richer, chime shorter",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "thatch, ribs, lashings, wall plate, stone top",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.5
+   ],
+   "render": 1,
+   "there": "thatch, ribs, lashings, wall plate, stone top",
+   "says": "Ours level; crooked poles and stones well formed",
+   "score": 98
+  },
+  {
+   "square": "B1",
+   "shows": "round-headed shuttered niche window, plaster with damage, stone course, lamp, basket of tools, loom post",
+   "ours": [
+    0,
+    3.2,
+    2.4,
+    6.6
+   ],
+   "render": 1,
+   "there": "niche window, plaster with damage, stone course, lamp, screen posts",
+   "says": "Stone and plaster level or richer; niche opens to black without shutter; no tool basket",
+   "score": 90
+  },
+  {
+   "square": "B2",
+   "shows": "woven screen, stone course, plaster, jars, bowl of beads, helmet on bench",
+   "ours": [
+    2.1,
+    3.6,
+    5.2,
+    6.3
+   ],
+   "render": 1,
+   "there": "woven screen, stone course, plaster, rings, worktable items",
+   "says": "Screen weave blurred and flatter; bench goods barer than beads, bowl, helmet",
+   "score": 88
+  },
+  {
+   "square": "B3",
+   "shows": "shelf frame, window, stone shelves of helmets and boxes, hamper, scales, sword on cloth, tools on bench",
+   "ours": [
+    4.9,
+    3.8,
+    8.2,
+    6.4
+   ],
+   "render": 1,
+   "there": "shelf frame, window, shelves with jars, hamper, table with wood pieces",
+   "says": "Study much richer: helmets, scales, sword, cloth, many tools; ours sparse plain blocks",
+   "score": 70
+  },
+  {
+   "square": "B4",
+   "shows": "arms rack: spears, tagged armour, shields, chest, shelf end",
+   "ours": [
+    8.0,
+    3.4,
+    10,
+    7.2
+   ],
+   "render": 1,
+   "there": "spear rack behind a red woven hanging on a frame",
+   "says": "Spears are flat blades; no shields, armour, tags or chest; hanging is good but replaces little",
+   "score": 70
+  },
+  {
+   "square": "C1",
+   "shows": "bed with folded blankets on frame, mat, two baskets of broken metal",
+   "ours": [
+    0,
+    6.9,
+    3.0,
+    9.8
+   ],
+   "render": 1,
+   "there": "bed with pallet and smooth covers on log frame, flagstones, basket",
+   "says": "Bedding not counted; floor well built; study mat and two baskets of broken metal, ours none",
+   "score": 82
+  },
+  {
+   "square": "C2",
+   "shows": "flagstones with moss, reed mat, bench leg stone with carving, bed end",
+   "ours": [
+    2.6,
+    6.6,
+    4.8,
+    10
+   ],
+   "render": 1,
+   "there": "flagstones, mat, carved bench leg, bed end",
+   "says": "Carving and floor level; mat flat without fringed edge",
+   "score": 93
+  },
+  {
+   "square": "C3",
+   "shows": "woven bench front, carved stone leg, grindstone on frame, flags",
+   "ours": [
+    4.4,
+    6.3,
+    7.7,
+    9.0
+   ],
+   "render": 1,
+   "there": "woven bench front, carved stone leg, flags",
+   "says": "Bench level; grindstone on frame absent",
+   "score": 88
+  },
+  {
+   "square": "C4",
+   "shows": "woven red frame screen, grindstone, mat, shields",
+   "ours": [
+    8.2,
+    5.0,
+    10,
+    9.4
+   ],
+   "render": 1,
+   "there": "red woven hanging with fringe on wattle frame",
+   "says": "Weave, frame and fringe as well made as the study screen",
+   "score": 95
+  }
+ ],
+ "whole_sha": "a4e74d6c6a841e29edbd6a468fd5c371149771812adbacc56104b2c12e415bcd"
+}

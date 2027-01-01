@@ -1,0 +1,19 @@
+{"room": "CairnHall", "kind": "ring", "whose": "the dead", "about": "a cavern of bead-set cairns round a black pool, with singers of pale stone leaning out of its walls", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "c0", "piece": "household chest", "role": "container", "put": {"fills": "c0"}, "must": true, "owner": "the robbers", "contents": "loot", "lock": 3, "why": "what the robbers have from the opened cairn", "pose": [6.4, -2.2, 0.0, 4.3633], "form": "ware:OakChestStore"},
+  {"id": "c1", "piece": "tied sack", "role": "store", "put": {"fills": "c1"}, "why": "silver and glass", "pose": [5.9, -6.0, 0.0, 3.6652], "form": "ware:TiedSack"},
+  {"id": "c2", "piece": "crate", "role": "store", "put": {"fills": "c2"}, "why": "picks and bars", "pose": [4.4, -6.4, 0.0, 3.3161], "form": "ware:OpenCrate"},
+  {"id": "c3", "piece": "rope coil", "role": "store", "put": {"fills": "c3"}, "why": "to bring it up", "pose": [3.4, -5.2, 0.0, 1.5708], "form": "ware:RopeCoil"},
+  {"id": "c4", "piece": "wide jar", "role": "store", "put": {"fills": "c4"}, "why": "ashes", "pose": [2.4, 7.4, 0.0, 6.2832], "form": "ware:StoreJar"},
+  {"id": "c5", "piece": "painted urn", "role": "store", "put": {"fills": "c5"}, "why": "ashes", "pose": [-1.4, 7.6, 0.0, 6.2832], "form": "ArgonianLakeHouse.esl:000004"},
+  {"id": "c6", "piece": "painted urn", "role": "store", "put": {"fills": "c6"}, "why": "ashes", "pose": [5.9, 1.9, 0.0, 5.0615], "form": "ArgonianLakeHouse.esl:000004"},
+  {"id": "c7", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "c7"}, "why": "a robber keeps the night here", "pose": [3.6, -3.0, 0.0, 1.5708], "form": "ware:ReedPallet"},
+  {"id": "c8", "piece": "great urn", "role": "store", "put": {"fills": "c8"}, "why": "the ashes of a whole house", "pose": [-6.6, 2.6, 0.0, 1.2217], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"},
+  {"id": "c9", "piece": "tall jar", "role": "store", "put": {"fills": "c9"}, "why": "oil for the dead", "pose": [-7.0, -3.0, 0.0, 1.9199], "form": "ware:OilJar"},
+  {"id": "urns0", "role": "goods", "put": {"on": "n0"}, "goods": "offerings", "owner": "the dead", "amount": "few", "items": ["Here There Be Monsters - Curse of Cipactli.esp:5A996D", "Skyrim.esm:0319E4"], "why": "a mask and a skull"},
+  {"id": "urns1", "role": "goods", "put": {"on": "n1"}, "goods": "offerings", "owner": "the dead", "amount": "few", "items": ["King of the Murkmire.esp:098ECC", "Skyrim.esm:063B46", "Skyrim.esm:063B45"], "why": "a bone flute and glass"},
+  {"id": "urns2", "role": "goods", "put": {"on": "n2"}, "goods": "offerings", "owner": "the dead", "amount": "few", "items": ["Skyrim.esm:0B9BE0", "King of the Murkmire.esp:0B7A9B", "Skyrim.esm:0B9BE0"], "why": "candles and a shell"},
+  {"id": "book", "role": "goods", "put": {"on": "lap"}, "goods": "offerings", "owner": "the dead", "amount": "few", "items": ["Skyrim.esm:01ACB9"], "why": "a spell book open in her lap"},
+  {"id": "headman", "role": "goods", "put": {"on": "bier"}, "goods": "offerings", "owner": "the dead", "amount": "few", "items": ["Here There Be Monsters - Curse of Cipactli.esp:150AF8", "Here There Be Monsters - Curse of Cipactli.esp:1468CC", "Skyrim.esm:0319E4"], "why": "a shield and a headdress on the slab, a skull between them"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "mourners walked round the cairns"}, {"id": "wn", "at": "zone:A", "wall": "n", "why": "living rock, with figures cut in it"}, {"id": "we", "at": "zone:A", "wall": "e", "why": "living rock, with figures cut in it"}, {"id": "ws", "at": "zone:A", "wall": "s", "why": "living rock, with figures cut in it"}, {"id": "ww", "at": "zone:A", "wall": "w", "why": "living rock, with figures cut in it"}]}

@@ -1,0 +1,121 @@
+{
+ "renders": [
+  "pool-7.jpg"
+ ],
+ "renders_sha": [
+  "78d2d745d045ced92fe3ce06c39820cdd481c787a7c64dccb8b9307d80dbf820"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 86,
+   "says": "Dome, herbs, shelves and floor as rich; two big rugs are flat plain slabs, screens are bare canes, hearth has no grate, no baskets"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Hung herb bunches on poles under the thatch dome",
+   "wrong": [],
+   "small": [
+    "herbs are leaf cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Two copper chimes and dome lattice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Herb bars, chime and dome lattice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Dome, herbs and large hanging brazier",
+   "wrong": [],
+   "small": [
+    "big brazier bowl is a smooth plain dish"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Blue woven hanging and reed screen against plaster",
+   "wrong": [],
+   "small": [
+    "plaster top edge is a hard zigzag cut"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Reed screen, red hanging, round table, stone bench, stools",
+   "wrong": [],
+   "small": [
+    "stone bench is bare, no cushions",
+    "fruit are plain balls"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Barred window with shutter, pot crane, jars, pallet",
+   "wrong": [],
+   "small": [
+    "shutter hangs beside the window with no hinge"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Stone shelves with jars and hung herbs",
+   "wrong": [
+    "hung herbs pass into the jars on the top shelf"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Log-framed pallet bed and flagstones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Two flat mats, screen foot, hearth stones",
+   "wrong": [
+    "both rugs are flat plain coloured slabs with no weave edge, reading as painted boards"
+   ],
+   "small": [
+    "screen foot stands on the rug"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Hearth ring with logs, stool, patterned mat",
+   "wrong": [],
+   "small": [
+    "logs are stubby cylinders; one stands upright in the fire"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Flagstones, wall foot and bed corner",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "the hides | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "3c435c5e6457f7afdde2fa6b0369e916e57b2a52fd36788e7a95ff2aabf82a7f",
+ "renders": [
+  "knights-5.jpg",
+  "knights-7.jpg"
+ ],
+ "renders_sha": [
+  "72364b11b3a94d20caffb0965a730a73cd31415cfb9c421710a6828db2baa76b",
+  "713af51404091600e3a2eba8ef392dd01feebb6f9696df76c42f61eb3643292d"
+ ],
+ "whole": {
+  "says": "vault, floor and benches near level; walls barer, window frames crude, wall racks missing or empty",
+  "score": 85
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Upper left vault stones with deep joints, window head with cobweb, rib arch at the right",
+   "ours": [
+    0,
+    0,
+    2.5,
+    4
+   ],
+   "render": 1,
+   "there": "upper left rubble vault with rib arch and window head",
+   "says": "stones as deep and varied as study; no cobweb, window head barely shown",
+   "score": 93
+  },
+  {
+   "square": "A2",
+   "shows": "Vault of small stones, dressed rib arch, hanging copper bowl lamp on chains",
+   "ours": [
+    2.3,
+    0,
+    5.2,
+    3.3
+   ],
+   "render": 1,
+   "there": "rubble vault, dressed rib and hanging copper bowl",
+   "says": "vault near level; bowl hangs on a hair line, study has three chains",
+   "score": 90
+  },
+  {
+   "square": "A3",
+   "shows": "Vault courses with a dressed rib of single stones and hanging bowls",
+   "ours": [
+    5,
+    0,
+    7.5,
+    3.5
+   ],
+   "render": 1,
+   "there": "vault courses, dressed rib and hanging bowl",
+   "says": "near level in depth and material; study rib stones stand out more crisply",
+   "score": 93
+  },
+  {
+   "square": "A4",
+   "shows": "Near right vault: big weathered stones with moss in the joints",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "upper right big lit boulders with a thin black line",
+   "says": "study flat stones crisp with moss; ours smeared soft lumps and stray wire",
+   "score": 83
+  },
+  {
+   "square": "B1",
+   "shows": "Window reveal blocks, round bronze shield on a rack with spear, helmet on the bunk end",
+   "ours": [
+    0,
+    3.3,
+    2.8,
+    6.8
+   ],
+   "render": 1,
+   "there": "window recess with bare bar frame, sill, bench end, hung cloth",
+   "says": "study splayed block reveal and wall rack; ours bare bars, no rack, thinner",
+   "score": 77
+  },
+  {
+   "square": "B2",
+   "shows": "Skeleton on a stone bunk, timber rack, stool, bunks and jar down the left wall",
+   "ours": [
+    1.7,
+    3.8,
+    5,
+    7
+   ],
+   "render": 1,
+   "there": "wooden peg rack, benches, stool, armour stand and jar",
+   "says": "rack and bunks as well made; study fuller with remains and hung gear, ours rack empty",
+   "score": 86
+  },
+  {
+   "square": "B3",
+   "shows": "Far door, rack with shields, table goods: bottle, bowl, lit candle; beds beyond",
+   "ours": [
+    4.6,
+    3.8,
+    7.3,
+    7.3
+   ],
+   "render": 1,
+   "there": "far door with medallion, rack, table and cots",
+   "says": "ours full and textured; far door flat slab, study plank door with iron",
+   "score": 90
+  },
+  {
+   "square": "B4",
+   "shows": "Mail shirt on a wall peg rack, weapon, window niche blocks with rolled bandage",
+   "ours": [
+    8,
+    3.5,
+    10,
+    7.5
+   ],
+   "render": 1,
+   "there": "right wall window recess with iron-coloured bars and sill",
+   "says": "study peg rail with mail and deep block niche; ours slivered head, bare bars, no rail",
+   "score": 62
+  },
+  {
+   "square": "C1",
+   "shows": "Stone bunks with fallen blanket, straw, dead leaves at the foot",
+   "ours": [
+    0,
+    6,
+    2.8,
+    10
+   ],
+   "render": 1,
+   "there": "stone bench ends with carved panel, mat and flags",
+   "says": "bench stone near level; study has fallen cloth, straw and leaf drifts",
+   "score": 89
+  },
+  {
+   "square": "C2",
+   "shows": "Cane sick-bed with stained cover and pillow on the flags",
+   "ours": [
+    2.8,
+    6.8,
+    4.9,
+    9.8
+   ],
+   "render": 1,
+   "there": "floor flags with straw round the cot frame",
+   "says": "flags and joints as rich; fewer leaves; cot bedding not counted",
+   "score": 94
+  },
+  {
+   "square": "C3",
+   "shows": "Table on thin legs, stool, leaves on the flags, blanket on a bunk",
+   "ours": [
+    5,
+    6,
+    7.3,
+    9.5
+   ],
+   "render": 1,
+   "there": "flags under the table with straw sticks and a bench block",
+   "says": "floor good; leaf litter absent and straw reads as bare sticks",
+   "score": 88
+  },
+  {
+   "square": "C4",
+   "shows": "Near right bunk: helmet with mail on the end block, straw, rolled cloth",
+   "ours": [
+    7.3,
+    6.3,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "carved bench end block with shield emblem and woven mat",
+   "says": "carving and mat match well; no straw bed, stand-ins not counted",
+   "score": 92
+  }
+ ],
+ "whole_sha": "1f69fb93f0266b7e56df8bf862be4ba2c55413332bcae916b37aac3681eecdfe"
+}

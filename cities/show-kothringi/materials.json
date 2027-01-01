@@ -1,0 +1,98 @@
+{
+ "KoField": {
+  "by": "masonry.stone"
+ },
+ "KoStone": {
+  "by": "masonry.stone"
+ },
+ "KoPave": {
+  "by": "masonry.stone"
+ },
+ "KoRock": {
+  "by": "cliff.face"
+ },
+ "KoMetal": {
+  "by": "metal.pair"
+ },
+ "KoBead": {
+  "by": "glass.four"
+ },
+ "KoFibre": {
+  "by": "fibre.sheet"
+ },
+ "KoReed": {
+  "by": "fibre.sheet"
+ },
+ "KoWood": {
+  "by": "wood.timber"
+ },
+ "KoCloth": {
+  "by": "cloth.cloth"
+ },
+ "KoGoods": {
+  "by": "goods.goods"
+ },
+ "KoClay": {
+  "by": "plaster.plaster"
+ },
+ "KoMoon": {
+  "by": "masonry.stone"
+ },
+ "KoCarve": {
+  "new": "the Kothringi's cut signs, sixteen to a sheet, sunk in the kit's own plain stone",
+  "tried": "trim.relief: its bands are Tsonac's own waves and glyphs, painted red and green, and no other people may wear them",
+  "since": "2026-12-30",
+  "only_here": "the signs belong to one people: the triskelion, the open hand, the harp"
+ },
+ "KoLeaf": {
+  "by": "leaf.leaf"
+ },
+ "KoDay": {
+  "new": "the light behind a window, on a sheet that glows",
+  "tried": "glass.window: it is panes in lead, and these openings have no glass",
+  "since": "2026-12-30",
+  "only_here": "a plain glow behind an opening with no glass: two small gradients in this kit's own greens and lamp yellow"
+ },
+ "KoLamp": {
+  "new": "a lit room behind a window, on a sheet that glows",
+  "tried": "glass.window: these openings have no glass",
+  "since": "2026-12-30",
+  "only_here": "a plain glow behind an opening with no glass: two small gradients in this kit's own greens and lamp yellow"
+ },
+ "KoEmber": {
+  "by": "embers.embers"
+ },
+ "KoWeave": {
+  "by": "weave.weave"
+ },
+ "KoRoot": {
+  "by": "root.strand"
+ },
+ "KoCaptain": {
+  "new": "the captain on his coffin and the seated reader, each its own carving by lite/carving.py, baked to its own sheet",
+  "tried": "the kit's plain stone laid over the same shapes: no face, fold or ring of mail could be read",
+  "since": "2027-01-01",
+  "only_here": "a portrait belongs to its tomb; the way to cut one is shared (lite/carving.py)"
+ },
+ "KoFigures": {
+  "new": "four figures half freed from the rock, each its own carving by lite/carving.py, baked to its own sheet",
+  "tried": "the kit's plain stone laid over the same shapes: no face, fold or ring of mail could be read",
+  "since": "2027-01-01",
+  "only_here": "a portrait belongs to its tomb; the way to cut one is shared (lite/carving.py)"
+ },
+ "KoHung": {
+  "by": "hung.hung"
+ },
+ "KoGuard": {
+  "new": "the guard of the stone swords, by lite/carving.py, baked to its own sheet",
+  "tried": "the kit's plain stone laid over the same shapes: no face, fold or ring of mail could be read",
+  "since": "2027-01-01",
+  "only_here": "the three-armed sign and the sword are the knights' own"
+ },
+ "KoUnder": {
+  "by": "strand.wattle"
+ },
+ "KoMoss": {
+  "by": "moss.moss"
+ }
+}

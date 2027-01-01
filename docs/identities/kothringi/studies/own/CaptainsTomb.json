@@ -1,0 +1,253 @@
+{
+ "renders": [
+  "knights-6.jpg",
+  "knights-8.jpg"
+ ],
+ "renders_sha": [
+  "279f2b19f6083ed1b5ce01384df33f6a0df31668017499b17a00e311999762d8",
+  "77b10428a387ec862f01d9407c4e92df4d130ac6962245fd65e9ed79f7e43267"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 86,
+   "says": "tomb and walls near level; effigy cruder, shield toy-like, shelf goods sparse, bead strings jar"
+  },
+  {
+   "render": 2,
+   "score": 80,
+   "says": "effigy close up is a blob: no face, knob hands, no mail or armour relief to match"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "cobble wall with two stone ledges and a beaded string",
+   "wrong": [
+    "strung red blue green beads along the ledges read as modern fairy lights"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "hanging copper lamp bowl on chains before the ledges",
+   "wrong": [
+    "strung red blue green beads along the ledges read as modern fairy lights"
+   ],
+   "small": [
+    "lamp bowl glows with no visible flame"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "ledges, beaded string, bronze shield and lamp",
+   "wrong": [
+    "strung red blue green beads along the ledges read as modern fairy lights",
+    "shield is a smooth glossy plate with printed dots and stripes, like a toy"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "lamp bowl and beaded string on the right wall",
+   "wrong": [
+    "strung red blue green beads along the ledges read as modern fairy lights"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "cobble wall and a tall terracotta jar",
+   "wrong": [],
+   "small": [
+    "stand-in: jar is smooth with a faceted belly"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "effigy head on a pillow atop the carved tomb, candles on shelves",
+   "wrong": [
+    "effigy face and helm are a lumpy blob, no eyes, nose or mouth",
+    "roundels along the tomb are one identical stamp repeated"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "effigy legs, two stone shelves with candles",
+   "wrong": [
+    "effigy legs and feet are smooth ribbed tubes with no armour detail"
+   ],
+   "small": [
+    "shelves carry only candles and one dish"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "right wall with a course of big dressed blocks",
+   "wrong": [],
+   "small": [
+    "dressed blocks stand as a plain slab course unlike the cobble"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "floor flags beside the jar with a dish",
+   "wrong": [],
+   "small": [
+    "flags overlap with dark gaps and lie uneven"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "tomb base with spiral panel, hand roundel, candles and leaves",
+   "wrong": [
+    "fallen leaves are flat pale cut-out diamonds"
+   ],
+   "small": [
+    "hand carving in the roundel is lost in candle glare"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "tomb base right panel, candles and leaves",
+   "wrong": [
+    "fallen leaves are flat pale cut-out diamonds"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "wooden chest with two strap hoops on the floor",
+   "wrong": [],
+   "small": [
+    "stand-in: chest is a plain grained box with rod straps"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "hanging lamp bowl on chains before the ledges",
+   "wrong": [
+    "strung red blue green beads along the ledges read as modern fairy lights"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "cobble wall, two ledges and beaded strings",
+   "wrong": [
+    "strung red blue green beads along the ledges read as modern fairy lights"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "wall, ledges, beads and the door arch head",
+   "wrong": [
+    "strung red blue green beads along the ledges read as modern fairy lights"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "ledges and beaded string close to the right",
+   "wrong": [
+    "strung red blue green beads along the ledges read as modern fairy lights"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "dressed block course above a chest",
+   "wrong": [],
+   "small": [
+    "block course ends abruptly in the cobble wall"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "block course, small jar, effigy legs and sword",
+   "wrong": [
+    "effigy hands and sword hilt are fused round knobs like dough",
+    "effigy legs and feet are smooth ribbed tubes with no armour detail"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "stone door with trefoil roundel and ring in a dressed arch",
+   "wrong": [],
+   "small": [
+    "door stands slightly askew leaving a dark slot down its left side",
+    "trefoil is a faint green stain more than carving"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "cobble wall right of the door and jar rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "narrow floor between tomb side and chest",
+   "wrong": [],
+   "small": [
+    "small brown lump of candle stubs on the floor reads as debris"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "tomb side roundels, slab top and effigy arm",
+   "wrong": [
+    "effigy arm and body hover above the slab with shadow showing beneath"
+   ],
+   "small": [
+    "roundels stick out as separate discs"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "effigy head on a quilted pillow at the slab corner",
+   "wrong": [
+    "effigy face and helm are a lumpy blob, no eyes, nose or mouth"
+   ],
+   "small": [
+    "pillow grid pattern looks like moulded rubber"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "floor with small ferns beside a large jar",
+   "wrong": [],
+   "small": [
+    "stand-in: jar is faceted with a straight grain"
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "15287b743db84d76dfa755bc9523e5f8a65f986057beb0c8dcdad623f20898e0",
+ "renders": [
+  "seam-6.jpg",
+  "seam-8.jpg"
+ ],
+ "renders_sha": [
+  "d05be8be3aac59c8dd0c98a318ba718bd55e0803b89ca6ea717498de5e725886",
+  "fe8e42dba3930ff05424fb8319f0089c597fcfa534c57799bcf5a0de8ea12faa"
+ ],
+ "whole": {
+  "says": "Timber, tubes and rock close in richness; rock blurs and shards, lamp glows without flame, floor and goods are sparser.",
+  "score": 80
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Upper left vault of layered rock with ledges and cracks, a near hanging verdigris copper tube",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.3
+   ],
+   "render": 1,
+   "there": "Rock vault beside the left lintel end and rope lashing",
+   "says": "Study rock is continuous beds; ours crossing shards, and lashing is flat chevron pads.",
+   "score": 81
+  },
+  {
+   "square": "A2",
+   "shows": "Broken rock vault over the first lintel and post head, near tube on its cord",
+   "ours": [
+    2.2,
+    1.3,
+    4.8,
+    4.6
+   ],
+   "render": 1,
+   "there": "Lintel beam, post head, hanging tubes and vault beyond",
+   "says": "Beam is solid and rich; tubes smoother, lashing flat, rock level.",
+   "score": 88
+  },
+  {
+   "square": "A3",
+   "shows": "Layered vault with deep ledge shadow, lintel end, near tube under a top beam",
+   "ours": [
+    3.8,
+    2,
+    6.4,
+    4.8
+   ],
+   "render": 1,
+   "there": "Beam, tubes, cobweb, far beams and vault",
+   "says": "Study ledges are deeper and tubes more weathered; ours smooth tubes, wire web.",
+   "score": 86
+  },
+  {
+   "square": "A4",
+   "shows": "Upper right rock in blocky beds, tube and top beam",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "Upper right rock surface",
+   "says": "Study has crisp blocky beds; ours a soft blurred surface with a stray sliver.",
+   "score": 70
+  },
+  {
+   "square": "B1",
+   "shows": "Clay lamp burning on a rock ledge, green ore stain running down, near tube",
+   "ours": [
+    0,
+    5.5,
+    2.3,
+    9.8
+   ],
+   "render": 1,
+   "there": "Left wall rock with glowing faceted blocks and prop",
+   "says": "Study has a clay lamp with flame and ore stain; ours glowing lumps, shard rock.",
+   "score": 68
+  },
+  {
+   "square": "B2",
+   "shows": "First prop post, near tube, pick, stacked ingots and crate behind",
+   "ours": [
+    1.7,
+    2.7,
+    4.8,
+    7.5
+   ],
+   "render": 1,
+   "there": "First prop, hanging tubes, far prop and crate",
+   "says": "Posts are good; no footing, pick or ingot stacks, tubes smoother.",
+   "score": 83
+  },
+  {
+   "square": "B3",
+   "shows": "Second props, barrel, far fork with web and blue-green light, rock wall",
+   "ours": [
+    4.8,
+    2.8,
+    7.3,
+    8.2
+   ],
+   "render": 1,
+   "there": "Second prop, web, barrel, far tubes and right wall",
+   "says": "Study fork is framed by thick planks with blue depth; ours thinner, cluttered by a shard wall.",
+   "score": 84
+  },
+  {
+   "square": "B4",
+   "shows": "Right wall: broken rock with deep cracks and ledges",
+   "ours": [
+    7.5,
+    3,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "Right wall rock in overlapping plates",
+   "says": "Study cracks are deep and layered; ours soft with razor straight plate edges.",
+   "score": 79
+  },
+  {
+   "square": "C1",
+   "shows": "Lower left wall of slanting beds and ledges meeting the floor",
+   "ours": [
+    0,
+    5.8,
+    2.5,
+    9.8
+   ],
+   "render": 1,
+   "there": "Lower left wall with glowing blocks and prop",
+   "says": "Study beds run cleanly to the floor; ours broken shards and glowing blocks.",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "Post on a stone pad, trodden rubble floor with puddles, pick, coiled rope, ingots",
+   "ours": [
+    2,
+    6,
+    5.3,
+    10
+   ],
+   "render": 1,
+   "there": "Prop foot, rope coil, crate and flag floor",
+   "says": "Study has footed post, grit, puddles, pick and ingots; ours flat crazed floor, sparse.",
+   "score": 74
+  },
+  {
+   "square": "C3",
+   "shows": "Open woven basket with tools and ore in it",
+   "ours": [
+    5.4,
+    7.6,
+    8.6,
+    10
+   ],
+   "render": 1,
+   "there": "A lidded woven basket stands here",
+   "says": "Not counted: plain stand in for a lidded basket and loose tools.",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "Lower right rock in sloping beds with sharp edges",
+   "ours": [
+    7.5,
+    6.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Lower right wall rock",
+   "says": "Study rock has crisp sloping edges and grain; ours blurred broad faces.",
+   "score": 76
+  }
+ ],
+ "whole_sha": "6dd27a7338462e2982c2d3b25882e0d9cec1af15fe79abe1d2cbb902146b8a25"
+}

@@ -1,0 +1,12 @@
+{"room": "HighStore", "kind": "store", "whose": "the chime-founder", "about": "the topmost gap in the rock, where the founders keep ore, wax and a bed for a lodger", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "q0", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "q0"}, "user": "the lodger", "why": "the lodger's", "pose": [-1.25, 0.3, -0.0, 4.7124], "form": "ware:ReedPallet"},
+  {"id": "q1", "piece": "crate", "role": "store", "put": {"fills": "q1"}, "why": "tin ore", "pose": [1.7, 1.2, -0.0, 4.7124], "form": "ware:OpenCrate"},
+  {"id": "q2", "piece": "wide jar", "role": "store", "put": {"fills": "q2"}, "why": "wax for the moulds", "pose": [1.2, 1.5, -0.0, 6.2832], "form": "ware:StoreJar"},
+  {"id": "q3", "piece": "tall jar", "role": "store", "put": {"fills": "q3"}, "why": "oil", "pose": [0.7, 1.5, -0.0, 6.2832], "form": "ware:OilJar"},
+  {"id": "q4", "piece": "small chest", "role": "container", "put": {"fills": "q4"}, "owner": "the lodger", "contents": "household", "lock": 1, "why": "the lodger's own", "pose": [-0.4, 2.15, -0.0, 6.2832], "form": "ware:OakChestSmallStore"},
+  {"id": "q5", "piece": "tied sack", "role": "store", "put": {"fills": "q5"}, "why": "clay", "pose": [1.8, 0.3, -0.0, 4.7124], "form": "ware:TiedSack"},
+  {"id": "q6", "piece": "rope coil", "role": "store", "put": {"fills": "q6"}, "why": "wire", "pose": [1.95, -0.4, -0.0, 0.0], "form": "ware:RopeCoil"},
+  {"id": "lid", "role": "goods", "put": {"on": "q4"}, "goods": "household", "owner": "the chime-founder", "amount": "few", "items": ["Skyrim.esm:01ACB9", "Skyrim.esm:0B9BE0"], "why": "a book and a candle on the lid"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "room to turn with a load"}]}

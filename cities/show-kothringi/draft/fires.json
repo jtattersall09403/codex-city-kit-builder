@@ -1,0 +1,409 @@
+[
+ {
+  "id": "show-kothringi/hill/hall-fire",
+  "kind": "hearth",
+  "at": [
+   0.0,
+   70.0,
+   473.9
+  ],
+  "fixture": "ARGKoHearthCold",
+  "width": 0.7,
+  "what": "the robbers' fire on the kings' hearth",
+  "own_logs": true,
+  "light": true
+ },
+ {
+  "id": "show-kothringi/deep/wax00",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13879.7,
+   71.9,
+   54.7
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/deep/wax01",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13879.0,
+   67.9,
+   62.2
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax02",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13903.1,
+   77.3,
+   58.7
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax10",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14095.1,
+   72.2,
+   57.8
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax11",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14092.3,
+   77.3,
+   60.1
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax12",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14099.1,
+   77.9,
+   55.1
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax20",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13908.0,
+   31.9,
+   60.8
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax21",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13922.9,
+   41.7,
+   58.9
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax22",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13928.2,
+   42.4,
+   61.9
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax30",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14130.5,
+   34.9,
+   55.9
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax31",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14119.6,
+   25.2,
+   54.4
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax32",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14126.4,
+   20.5,
+   57.0
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/pool/hung0",
+  "kind": "candle",
+  "at": [
+   -304.8,
+   14264.2,
+   187.7
+  ],
+  "fixture": "ARGKoHung0",
+  "what": "a lamp in a hung house's window",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/pool/hung1",
+  "kind": "candle",
+  "at": [
+   355.7,
+   14241.9,
+   162.2
+  ],
+  "fixture": "ARGKoHung1",
+  "what": "a lamp in a hung house's window",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/pool/forge",
+  "kind": "forge",
+  "at": [
+   -1372.0,
+   14833.0,
+   136.5
+  ],
+  "fixture": "ARGKoForge",
+  "width": 0.8,
+  "what": "the relic-smith's fire",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/pool/lamp0",
+  "kind": "candle",
+  "at": [
+   -696.7,
+   15042.0,
+   239.4
+  ],
+  "fixture": "ARGKoLampPost",
+  "what": "an oil lamp",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/pool/lamp1",
+  "kind": "candle",
+  "at": [
+   119.1,
+   15273.4,
+   239.4
+  ],
+  "fixture": "ARGKoLampPost",
+  "what": "an oil lamp",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/pool/lamp2",
+  "kind": "candle",
+  "at": [
+   911.3,
+   14814.1,
+   239.4
+  ],
+  "fixture": "ARGKoLampPost",
+  "what": "an oil lamp",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/pool/lamp3",
+  "kind": "candle",
+  "at": [
+   -1187.6,
+   14392.1,
+   239.4
+  ],
+  "fixture": "ARGKoLampPost",
+  "what": "an oil lamp",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/pool/lamp4",
+  "kind": "candle",
+  "at": [
+   1274.0,
+   14189.0,
+   239.4
+  ],
+  "fixture": "ARGKoLampPost",
+  "what": "an oil lamp",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/pool/top0",
+  "kind": "candle",
+  "at": [
+   -680.3,
+   14277.0,
+   581.0
+  ],
+  "fixture": "ARGKoPillarTop",
+  "what": "a lamp under the sunshade",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/pool/top1",
+  "kind": "candle",
+  "at": [
+   710.4,
+   14229.8,
+   581.0
+  ],
+  "fixture": "ARGKoPillarTop",
+  "what": "a lamp under the sunshade",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/knights/camp",
+  "kind": "hearth",
+  "at": [
+   28070.0,
+   -784.0,
+   73.5
+  ],
+  "fixture": "ARGKoHearthPot",
+  "width": 0.6,
+  "what": "the patrol's fire",
+  "own_logs": true,
+  "light": true
+ },
+ {
+  "id": "show-kothringi/seam/forge",
+  "kind": "forge",
+  "at": [
+   13979.0,
+   14119.0,
+   358.4
+  ],
+  "fixture": "ARGKoForge",
+  "width": 0.85,
+  "what": "the casting fire",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/seam/kiln",
+  "kind": "cook",
+  "at": [
+   13746.4,
+   13197.0,
+   71.4
+  ],
+  "fixture": "ARGKoKiln",
+  "width": 0.6,
+  "what": "the kiln's stoke hole",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/seam/smoke0",
+  "kind": "smoke",
+  "at": [
+   13902.0,
+   13118.0,
+   434.0
+  ],
+  "fixture": "ARGKoChimney5",
+  "what": "the kilns' smoke",
+  "light": false,
+  "why": "it only smokes"
+ },
+ {
+  "id": "show-kothringi/seam/smoke1",
+  "kind": "smoke",
+  "at": [
+   13447.0,
+   13286.0,
+   308.0
+  ],
+  "fixture": "ARGKoChimney3",
+  "what": "the kilns' smoke",
+  "light": false,
+  "why": "it only smokes"
+ },
+ {
+  "id": "show-kothringi/seam/lamp0",
+  "kind": "candle",
+  "at": [
+   13352.5,
+   13956.6,
+   203.0
+  ],
+  "fixture": "ARGKoLampArm",
+  "what": "a lamp by a door",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/seam/lamp1",
+  "kind": "candle",
+  "at": [
+   14609.0,
+   13956.6,
+   609.0
+  ],
+  "fixture": "ARGKoLampArm",
+  "what": "a lamp by a door",
+  "light": true
+ }
+]

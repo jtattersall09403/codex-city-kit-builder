@@ -1,0 +1,1423 @@
+{
+ "shell": "ChimeGallery",
+ "slot": "show-kothringi/ChimeGallery",
+ "scene": "deep",
+ "title": "The chime gallery",
+ "about": "a vaulted way that winds down round a shaft hung with chimes, the singers' graves on its outer side",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the dead",
+ "built": {
+  "by": "Kothringi",
+  "holder": "the dead"
+ },
+ "gives": [
+  {
+   "kind": "treasure",
+   "what": "the robber's hidden crate"
+  },
+  {
+   "kind": "treasure",
+   "what": "the opened graves' masks"
+  }
+ ],
+ "arrival": [
+  -1.029,
+  5.516,
+  0.0,
+  -4.66
+ ],
+ "doors": [
+  {
+   "slot": "show-kothringi/deep/gallery/top",
+   "base": "ARGKoChimeDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-kothringi/hill/deep/out",
+   "to": "RoyalHall",
+   "position": [
+    0.02,
+    5.571,
+    0.0,
+    -4.66
+   ],
+   "arrival": [
+    -1.029,
+    5.516,
+    0.0,
+    -4.66
+   ],
+   "clear": [
+    1.7,
+    2.6
+   ],
+   "says": "up into the royal hall"
+  },
+  {
+   "slot": "show-kothringi/deep/gallery/low",
+   "base": "ARGKoChimeDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-kothringi/deep/cairns/in",
+   "to": "CairnHall",
+   "position": [
+    -4.835,
+    2.768,
+    -8.0,
+    -0.576
+   ],
+   "arrival": [
+    -4.263,
+    3.649,
+    -8.0,
+    -0.576
+   ],
+   "clear": [
+    1.7,
+    2.6
+   ],
+   "says": "on into the cairn hall"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -7.295,
+   -7.741,
+   -11.221
+  ],
+  "hi": [
+   7.262,
+   7.712,
+   3.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -7.0,
+    -7.0,
+    0.0
+   ],
+   "hi": [
+    7.0,
+    7.0,
+    3.0
+   ],
+   "floor": 152.9,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {
+  "coming in": [
+   [
+    -1.5772363582903532,
+    5.335966344569849,
+    1.386363517056929
+   ],
+   [
+    -5.562393581708554,
+    0.14513910712311578,
+    -0.28579609581900556
+   ],
+   18
+  ],
+  "half way down": [
+   [
+    -2.4925760775291113,
+    -5.443723205796392,
+    -1.2599443077752304
+   ],
+   [
+    1.2052315817996757,
+    -4.659216778534814,
+    -2.4548309547650238
+   ],
+   17
+  ],
+  "out of a window into the shaft": [
+   [
+    -2.7032017461536726,
+    -1.8928022399584523,
+    -0.88095238095238
+   ],
+   [
+    1.9659649062935802,
+    1.3765834472425107,
+    -3.78095238095238
+   ],
+   15
+  ],
+  "up the shaft": [
+   [
+    1.1886650729099075,
+    1.8512361665773724,
+    -8.4
+   ],
+   [
+    -0.8,
+    -0.5,
+    -2.0
+   ],
+   14
+  ],
+  "back up from the foot": [
+   [
+    -4.115306941465717,
+    3.7510672138622096,
+    -6.0647726377926965
+   ],
+   [
+    1.1616704121159462,
+    5.447316904249156,
+    -5.027840387124064
+   ],
+   17
+  ]
+ },
+ "reserves": [
+  {
+   "role": "store",
+   "id": "g0",
+   "position": [
+    -3.3131,
+    5.4701,
+    -0.328,
+    -1.032
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g1",
+   "position": [
+    -4.7031,
+    -1.3351,
+    -1.739,
+    1.8321
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g2",
+   "position": [
+    0.045,
+    -6.469,
+    -3.151,
+    1.5545
+   ],
+   "extent": [
+    0.44,
+    0.34299999999999997,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g3",
+   "position": [
+    4.209,
+    -2.156,
+    -4.366,
+    -2.0443
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g4",
+   "position": [
+    5.128,
+    3.819,
+    -5.581,
+    2.2109
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g5",
+   "position": [
+    -0.948,
+    6.125,
+    -6.816,
+    -1.3699
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g6",
+   "position": [
+    -2.783,
+    -3.841,
+    -2.484,
+    2.5146
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g7",
+   "position": [
+    -3.272,
+    3.458,
+    -7.424,
+    0.7577
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "niche0",
+   "position": [
+    -6.55,
+    -2.615,
+    -1.509,
+    -1.191
+   ],
+   "extent": [
+    0.78,
+    0.42,
+    0.9
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "niche1",
+   "position": [
+    6.095,
+    -3.561,
+    -3.946,
+    1.0421
+   ],
+   "extent": [
+    0.78,
+    0.42,
+    0.9
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "niche2",
+   "position": [
+    4.858,
+    5.115,
+    -5.408,
+    2.3819
+   ],
+   "extent": [
+    0.78,
+    0.42,
+    0.9
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "open0",
+   "position": [
+    -6.252,
+    3.526,
+    -0.874,
+    -2.0843
+   ],
+   "extent": [
+    1.5,
+    0.6,
+    0.5
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "open1",
+   "position": [
+    1.063,
+    -7.093,
+    -3.311,
+    0.1488
+   ],
+   "extent": [
+    1.5,
+    0.6,
+    0.5
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "open2",
+   "position": [
+    7.151,
+    -0.589,
+    -3.993,
+    1.4887
+   ],
+   "extent": [
+    1.5,
+    0.6,
+    0.5
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "open3",
+   "position": [
+    2.211,
+    6.831,
+    -6.236,
+    2.8285
+   ],
+   "extent": [
+    1.5,
+    0.6,
+    0.5
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "open4",
+   "position": [
+    -0.955,
+    7.11,
+    -5.943,
+    -3.008
+   ],
+   "extent": [
+    1.5,
+    0.6,
+    0.5
+   ],
+   "built": true,
+   "top": 0.0
+  }
+ ],
+ "fires": [
+  {
+   "id": "torch0",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.6191431478374885,
+    6.494421072510952,
+    0.7533333333333334
+   ],
+   "light": true,
+   "why": "the robbers' torches mark how far they have come"
+  },
+  {
+   "id": "torch1",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -6.372078659177529,
+    2.07041386231215,
+    -0.3514285714285712
+   ],
+   "light": true,
+   "why": "the robbers' torches mark how far they have come"
+  },
+  {
+   "id": "torch2",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -5.274384022200168,
+    -4.120679893733918,
+    -1.4180952380952374
+   ],
+   "light": true,
+   "why": "the robbers' torches mark how far they have come"
+  },
+  {
+   "id": "torch3",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    1.1623581577737603,
+    -6.591513719421373,
+    -2.5990476190476186
+   ],
+   "light": true,
+   "why": "left burning by the last who went down"
+  },
+  {
+   "id": "torch4",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    6.372078659177527,
+    -2.0704138623121535,
+    -3.779999999999999
+   ],
+   "light": true,
+   "why": "left burning by the last who went down"
+  },
+  {
+   "id": "torch5",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    4.483175062604347,
+    4.979070330698545,
+    -5.037142857142857
+   ],
+   "light": true,
+   "why": "left burning by the last who went down"
+  },
+  {
+   "id": "torch6",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.3930083284789831,
+    6.5535889249164985,
+    -6.065714285714286
+   ],
+   "light": true,
+   "why": "left burning by the last who went down"
+  },
+  {
+   "id": "torch7",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -4.649429634646237,
+    4.814762057748727,
+    -6.675238095238093
+   ],
+   "light": true,
+   "why": "left burning by the last who went down"
+  },
+  {
+   "id": "wax8",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -2.556,
+    6.154,
+    -0.342
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax9",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -2.531,
+    6.2,
+    -0.301
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax10",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -6.594,
+    0.808,
+    -1.486
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax11",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -6.522,
+    0.653,
+    -1.417
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax12",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -5.266,
+    -4.096,
+    -2.249
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax13",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -5.242,
+    -4.117,
+    -2.236
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax14",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.541,
+    -6.547,
+    -2.956
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax15",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.821,
+    -6.443,
+    -2.982
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax16",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    3.865,
+    -5.404,
+    -3.915
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax17",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    3.925,
+    -5.331,
+    -3.973
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax18",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    6.292,
+    1.908,
+    -5.323
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax19",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    6.315,
+    1.984,
+    -5.281
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax20",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    4.12,
+    5.42,
+    -6.027
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax21",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    3.915,
+    5.346,
+    -6.006
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax22",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -2.029,
+    6.376,
+    -7.017
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax23",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.999,
+    6.37,
+    -7.048
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax24",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -4.603,
+    4.953,
+    -7.523
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax25",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -4.372,
+    5.007,
+    -7.539
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  }
+ ],
+ "lights": [
+  {
+   "id": "cold0",
+   "kind": "glow",
+   "at": [
+    -4.628596439157378,
+    0.8161464350345723,
+    -0.12380952380952381
+   ],
+   "radius": 3.0,
+   "strength": 1.0,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "day from the shaft"
+  },
+  {
+   "id": "cold1",
+   "kind": "glow",
+   "at": [
+    -0.8161464350345726,
+    -4.628596439157378,
+    -1.838095238095237
+   ],
+   "radius": 3.0,
+   "strength": 1.0,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "day from the shaft"
+  },
+  {
+   "id": "cold2",
+   "kind": "glow",
+   "at": [
+    4.628596439157378,
+    -0.8161464350345728,
+    -3.5523809523809526
+   ],
+   "radius": 3.0,
+   "strength": 1.0,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "day from the shaft"
+  },
+  {
+   "id": "cold3",
+   "kind": "glow",
+   "at": [
+    0.8161464350345731,
+    4.628596439157378,
+    -5.266666666666666
+   ],
+   "radius": 3.0,
+   "strength": 1.0,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "day from the shaft"
+  },
+  {
+   "id": "day",
+   "kind": "daylight",
+   "at": [
+    0,
+    0,
+    5.2
+   ],
+   "radius": 9.0,
+   "strength": 1.5,
+   "colour": [
+    0.72,
+    0.86,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "the eye of the shaft"
+  },
+  {
+   "id": "low",
+   "kind": "glow",
+   "at": [
+    0,
+    0,
+    -7.6
+   ],
+   "radius": 5.0,
+   "strength": 0.6,
+   "colour": [
+    0.35,
+    0.75,
+    0.85
+   ],
+   "shadow": false,
+   "fixture": "the water at the foot"
+  }
+ ],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.057,
+   0.065,
+   0.072
+  ],
+  "down": [
+   0.046,
+   0.051,
+   0.056
+  ],
+  "sides": [
+   0.052,
+   0.059,
+   0.065
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [
+  {
+   "id": "show-kothringi/ChimeGallery/0-Gallery0",
+   "mesh": "ARGKoGallery0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/1-Gallery1",
+   "mesh": "ARGKoGallery1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/2-Gallery2",
+   "mesh": "ARGKoGallery2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/3-Gallery3",
+   "mesh": "ARGKoGallery3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/4-Gallery4",
+   "mesh": "ARGKoGallery4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/5-Shaft",
+   "mesh": "ARGKoShaft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    -10.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/6-ShaftTop",
+   "mesh": "ARGKoShaftTop",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    -10.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/7-ShaftFloor",
+   "mesh": "ARGKoShaftFloor",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    -9.9
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/8-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.326,
+    5.058,
+    2.27
+   ],
+   "yaw": -1.1397,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/9-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.116,
+    2.194,
+    1.468
+   ],
+   "yaw": 2.7365,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/10-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.267,
+    -1.801,
+    0.666
+   ],
+   "yaw": 0.3296,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/11-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.7,
+    -4.867,
+    -0.136
+   ],
+   "yaw": 4.2058,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/12-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.259,
+    -5.421,
+    -0.938
+   ],
+   "yaw": 1.7989,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/13-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.568,
+    -3.179,
+    -1.739
+   ],
+   "yaw": 5.6751,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/14-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.52,
+    0.703,
+    -2.541
+   ],
+   "yaw": 3.2682,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/15-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.625,
+    4.222,
+    -3.343
+   ],
+   "yaw": 7.1445,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/16-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.14,
+    5.563,
+    -4.145
+   ],
+   "yaw": -1.5457,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/17-ChimeFall0",
+   "mesh": "ARGKoChimeFall0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/18-ChimeFall1",
+   "mesh": "ARGKoChimeFall1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/19-ChimeFall2",
+   "mesh": "ARGKoChimeFall2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/20-EndWall",
+   "mesh": "ARGKoEndWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.16,
+    5.578,
+    0.0
+   ],
+   "yaw": -1.5184,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/21-ChimeDoor",
+   "mesh": "ARGKoChimeDoor",
+   "type": "DOOR",
+   "slot": "show-kothringi/deep/gallery/top",
+   "position": [
+    0.02,
+    5.571,
+    0.0
+   ],
+   "yaw": -4.66,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/22-EndWall",
+   "mesh": "ARGKoEndWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.911,
+    2.651,
+    -8.0
+   ],
+   "yaw": -0.576,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/23-ChimeDoor",
+   "mesh": "ARGKoChimeDoor",
+   "type": "DOOR",
+   "slot": "show-kothringi/deep/gallery/low",
+   "position": [
+    -4.835,
+    2.768,
+    -8.0
+   ],
+   "yaw": -0.576,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/24-Behind",
+   "mesh": "ARGKoBehind",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.419,
+    5.592,
+    0.0
+   ],
+   "yaw": -1.5184,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/25-Behind",
+   "mesh": "ARGKoBehind",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.053,
+    2.433,
+    -8.0
+   ],
+   "yaw": -3.7176,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/26-Slab7",
+   "mesh": "ARGKoSlab7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.207,
+    5.364,
+    -0.328
+   ],
+   "yaw": 2.1096,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/27-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.597,
+    -1.229,
+    -1.739
+   ],
+   "yaw": 0.2613,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/28-Slab4",
+   "mesh": "ARGKoSlab4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.105,
+    -6.469,
+    -3.151
+   ],
+   "yaw": -1.5871,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/29-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.209,
+    -2.156,
+    -4.366
+   ],
+   "yaw": 2.6681,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/30-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.128,
+    3.819,
+    -5.581
+   ],
+   "yaw": 0.6401,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/31-Slab7",
+   "mesh": "ARGKoSlab7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.248,
+    6.125,
+    -6.816
+   ],
+   "yaw": 1.7717,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/32-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.783,
+    -3.841,
+    -2.484
+   ],
+   "yaw": 0.9438,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/33-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.272,
+    3.458,
+    -7.424
+   ],
+   "yaw": -0.8131,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/34-GalleryDress",
+   "mesh": "ARGKoGalleryDress",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  }
+ ],
+ "water": -10.05
+}

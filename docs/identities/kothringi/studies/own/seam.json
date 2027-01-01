@@ -1,0 +1,482 @@
+{
+ "renders": [
+  "seam-1.jpg",
+  "seam-2.jpg",
+  "seam-3.jpg",
+  "seam-4.jpg"
+ ],
+ "renders_sha": [
+  "3530379d44222c443b29ae4d16f6a6ebc7ffd3b88ae4453ad9c8e05fd64e28a7",
+  "36bf73b392322d75d3481d63c04a593809651760a4e460d2fc5b1d12d78f2b57",
+  "6a6b0c40080f774d4bd705034ea272da5b38652ba4671f5ad75c593a39ed7122",
+  "1227fee54f97d96776a2169f52a3816b55078b894900699997af1e038e4048d1"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 79,
+   "says": "Pillars are piled boulders not jointed columns, ovens smooth caps, fewer goods by the ovens and doors."
+  },
+  {
+   "render": 2,
+   "score": 74,
+   "says": "Stone and stair are rich, but flat cloth, stuck shelf, thin rails and gapped blocks are poorer."
+  },
+  {
+   "render": 3,
+   "score": 66,
+   "says": "Alcove is a flat painted box with ruled corners, stuck blocks and smeared posts; thinner than the study forge."
+  },
+  {
+   "render": 4,
+   "score": 78,
+   "says": "Bell and frame are near level; cobble wall repeats, ovens and pillar are crude, stall is bare."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Trees, fern and hanging vines over the left end of the rock cliff",
+   "wrong": [],
+   "small": [
+    "Hanging vines read as flat green strings against the rock"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Cliff face with hanging vine curtains and moss patches",
+   "wrong": [
+    "Vine curtains are flat, straight strips of one leaf, stuck on the rock"
+   ],
+   "small": [
+    "Rock cracks texture repeats across the face"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Cliff top with trees and the slat wall of the upper house",
+   "wrong": [],
+   "small": [
+    "Slat wall sits flat against the rock with a ruled top edge"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Open sky with free standing trees and palms",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Cliff left end with timber mine doorway and a lit side nook",
+   "wrong": [],
+   "small": [
+    "Mine doorway frame is thin square poles against smooth rock"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Stair parapet, forge alcove with blue awning and hood",
+   "wrong": [
+    "Stair parapet is a row of identical square blocks stepped like toys",
+    "Oven tops are smooth bare clay slabs with no courses or wear"
+   ],
+   "small": [
+    "Stair handrail is one hair thin rod"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Rough stone pillar, upper door, retaining wall and hung bell",
+   "wrong": [
+    "Pillar is angular boulders piled with gaps, not a built column"
+   ],
+   "small": [
+    "Upper door is a small dark shape with little frame"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Jungle trees and the timber chime rack on the right",
+   "wrong": [],
+   "small": [
+    "Rack posts are plain straight poles with few hangings"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Grass tufts, bushes and foot of the left pillar and doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Two clay ovens on rough stone bases, one lit, and grass",
+   "wrong": [
+    "Ovens are squat smooth caps overhanging loose rocks, unlike built kilns"
+   ],
+   "small": [
+    "Dark oven mouth on the left is clogged with cobbles"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Flagstone path, oil jar, pillar foot and bell curb",
+   "wrong": [],
+   "small": [
+    "Path slabs are laid loose on top of the soil"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Path edge, small cart, woven stall and tree trunks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Underside of the cliff overhang and top of the slat screen",
+   "wrong": [
+    "Rock texture is smeared and stretched close overhead",
+    "Slat screen is a flat card with a stepped top stuck against rock"
+   ],
+   "small": [
+    "A loose lump of rock sticks out of the face"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Forge alcove mouth, awnings and hung herb bunches",
+   "wrong": [
+    "A smeared pale wedge of rock juts from the overhang like torn paper"
+   ],
+   "small": [
+    "Awning cloth is a flat stiff sheet"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Cliff edge, red awning on poles and rail posts against sky",
+   "wrong": [],
+   "small": [
+    "Cliff silhouette shows flat cut leaf cards along the edge"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Sky with a few palm fronds at the bottom",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Slat screen, woven shelf and awning pole above loose stone wall",
+   "wrong": [
+    "Woven shelf hangs off the wall on one stick leaning on nothing",
+    "Wall top is loose separate blocks with see through gaps"
+   ],
+   "small": [
+    "Awning spar runs past its post with a free end"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Red cloth awning, stair stones and forge fire behind",
+   "wrong": [
+    "Red awning cloth runs into the stair stones and passes through them"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Top of the stair with rail posts and stone side wall",
+   "wrong": [
+    "Rail posts are thin square bars with pale untextured faces"
+   ],
+   "small": [
+    "Stair side wall top is jagged separate blocks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Trees, palms, bell frame and rack in the yard",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Cobble wall under the stair with a small niche",
+   "wrong": [
+    "A thin bright white sliver stands in the wall niche like a hole"
+   ],
+   "small": [
+    "Wall boulders sit apart with dark gaps and no mortar"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Rough stone steps with a copper handrail",
+   "wrong": [],
+   "small": [
+    "Rail collar is a coil floating loosely round the post"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Stair side wall end, flowering plants and basket",
+   "wrong": [
+    "A narrow slot gapes between the stair block and the wall"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Barrel, woven counter, jar, bell frame and stone curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Forge alcove ceiling, back wall and cut edge of the opening",
+   "wrong": [
+    "Ceiling meets wall in a ruled straight line like a box",
+    "Alcove edge is a clean straight slice, cut like paper"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Hanging herb bunches, forge hood and flue",
+   "wrong": [
+    "Herb bunches are flat crossed leaf cards, stiff and identical"
+   ],
+   "small": [
+    "Flue enters the ceiling with no collar"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Herb rail, a spare beam and the alcove back wall",
+   "wrong": [
+    "A loose beam hangs in mid air with nothing holding its end",
+    "Wall stones are painted on a flat face with few raised blocks"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Near timber post, awning and ledge outside the alcove",
+   "wrong": [
+    "Near post is a smooth box with smeared stretched grain"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Alcove back wall with a few raised blocks",
+   "wrong": [
+    "Flat rock picture with odd brick boxes stuck on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Forge fire ring of stones under the hide hood",
+   "wrong": [
+    "Fire ring is separate lumps with gaps, hood posts stand in the rim"
+   ],
+   "small": [
+    "Hood is a smooth thin cone"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Fire ring, stone trough and back wall",
+   "wrong": [
+    "Square blocks float out of the wall as stuck on boxes"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Near post and dark rock beside the alcove",
+   "wrong": [
+    "Post grain is stretched into blurred streaks at arm length"
+   ],
+   "small": [
+    "Rock beyond is a smeared dark surface"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Clay pots on a sand bed and wooden looking side wall",
+   "wrong": [
+    "Side wall reads as stretched planks, not rock"
+   ],
+   "small": [
+    "A grey slab edge cuts into the alcove on the left"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Clay vessels on a sand bed with a block kerb",
+   "wrong": [],
+   "small": [
+    "Kerb blocks are near identical and evenly spaced"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Large flat flagstones of the alcove floor",
+   "wrong": [],
+   "small": [
+    "Flags are a flat even grid with one repeated texture"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Floor flags, near post and a copper rod",
+   "wrong": [
+    "Near post is a plain square box filling the view"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Treetops and the top of the rough stone pillar",
+   "wrong": [
+    "Pillar cap is a loose stack of blocks with holes through it"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Treetops, bell beam and cliff edge against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Bell beam, hanging loops and rope bound post before the cliff",
+   "wrong": [],
+   "small": [
+    "Hanging loops look like thin bent wire for so big a bell"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Cobble retaining wall with rail and parapet above",
+   "wrong": [],
+   "small": [
+    "Cobble wall repeats one round stone over a large flat face"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Far trees, clay oven and rough pillar",
+   "wrong": [
+    "Oven is a smooth faceted lump with no built courses"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Clay oven, a slab on a trestle, log stack and bell leg",
+   "wrong": [
+    "A smooth flat disc leans on a trestle and reads as nothing usable"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Bell mouth, frame legs, barrel and stool by the wall",
+   "wrong": [],
+   "small": [
+    "Bell is smooth with streaked paint and no clapper seen"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Stall awning, woven counter and jar before the wall",
+   "wrong": [
+    "Stall awning is a flat board on one thin bent stick"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Grass and loose flagstones in the yard",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Grass, curb ring and edge of the cart",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Handcart with woven sides and coiled rope by the curb",
+   "wrong": [],
+   "small": [
+    "Rope coil hangs on the shaft ends above the ground"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Crate, woven screen, large jar and grass",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

@@ -1,0 +1,474 @@
+{
+ "renders": [
+  "knights-1.jpg",
+  "knights-2.jpg",
+  "knights-3.jpg",
+  "knights-4.jpg"
+ ],
+ "renders_sha": [
+  "c8bc7f66bd8075b291fe2914bab984d8e871699db5c4c18056eb2e95f61e906c",
+  "2e66eaa3403086208eb03ff50f1c9cceedc3342224198781b7c21dd3f9b12f29",
+  "3c22db636a9fe02b98fc1870267cf3eed4eef557ab7c4ad67d0a10a50b8f12e4",
+  "8bad50d91c45fc8114c75f3ed8bb9ac416ece42234df8b59c70668319ab41161"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 74,
+   "says": "ribs lack the study's deep carved collars, bevelled stones and hanging moss; creeper and ledges crude"
+  },
+  {
+   "render": 2,
+   "score": 77,
+   "says": "springers thinner and shallower than study, ledges plank-like, bands flat, little moss or weathering on ribs"
+  },
+  {
+   "render": 3,
+   "score": 83,
+   "says": "cobble and medallions are rich; door is bare, stepped cap boxy, no moss or wear on the gate wall"
+  },
+  {
+   "render": 4,
+   "score": 74,
+   "says": "from above ribs are plain block arcs, ridge beam boxy, strips flat, paving edge hard and site sparse"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "sky and treetops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "sky, treetops and the banded stone flank of the ribs",
+   "wrong": [
+    "arch bands are flat candy-striped tape, no rivets, relief or metal wear"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "apex of the great arches with copper bands, hanging strips and tube chime",
+   "wrong": [
+    "hanging strips are flat identical striped ribbons with square ends, like painted card",
+    "arch bands are flat candy-striped tape, no rivets, relief or metal wear",
+    "arch tip overshoots the crossing and ribs pierce each other with no keystone or joint"
+   ],
+   "small": [
+    "chime tubes hang from a single hair-thin cord"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "two tree ferns beside the outer rib with bands",
+   "wrong": [
+    "arch bands are flat candy-striped tape, no rivets, relief or metal wear"
+   ],
+   "small": [
+    "stand-in: tree fern trunks are smooth striped poles"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "broadleaf trees and ferns behind the ruin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "closed flank of ribs with springers, ledges and creeper",
+   "wrong": [
+    "creeper is clumped leaf mats pasted on pillar faces, no stems or trailing ends"
+   ],
+   "small": [
+    "ribs repeat the same block pattern side by side"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "standing and broken ribs with carved springers, fire rack below",
+   "wrong": [
+    "creeper is clumped leaf mats pasted on pillar faces, no stems or trailing ends"
+   ],
+   "small": [
+    "broken rib ends in a clean flat cut with no ragged fracture or fallen stone"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "right hand rib with carved springer and trees behind",
+   "wrong": [
+    "creeper is clumped leaf mats pasted on pillar faces, no stems or trailing ends"
+   ],
+   "small": [
+    "carved springer plate looks like a thin applique on the block face"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "grass, bushes and ferns in the foreground",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "grass, ferns, bush and pillar feet",
+   "wrong": [],
+   "small": [
+    "pillar feet stand straight on the soil with no plinth or drift"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "camp with bed, jar, fire, pot rack and stools on the paving",
+   "wrong": [],
+   "small": [
+    "stand-in: jar and bedding are plain smooth shapes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "grass, ferns, stacked logs and the paving edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "close rib blocks with trees behind",
+   "wrong": [],
+   "small": [
+    "block courses are evenly ruled with shallow relief"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "rib rising to the apex, hanging frame and chime",
+   "wrong": [
+    "arch bands are flat candy-striped tape, no rivets, relief or metal wear",
+    "a bare thin wire rectangle stands above the apex stone, holding nothing",
+    "hanging strips are flat identical striped ribbons with square ends, like painted card"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "ribs meeting at the apex block with chime rods",
+   "wrong": [
+    "rib tips thin to slivers and butt into a hanging block with no visible joint",
+    "arch bands are flat candy-striped tape, no rivets, relief or metal wear",
+    "hanging strips are flat identical striped ribbons with square ends, like painted card"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "near rib blocks, mossed and shadowed",
+   "wrong": [],
+   "small": [
+    "rib face is flat, with no moulding or edge wear like the springers"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "springer with spiral carving, ledge and creeper",
+   "wrong": [
+    "springer ledge is a plain flat slab whose end pieces split, showing see-through slits",
+    "creeper is clumped leaf mats pasted on pillar faces, no stems or trailing ends"
+   ],
+   "small": [
+    "carved bracket plate stands off the pillar like a thin cut-out"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "left row of pillars running to the gate wall",
+   "wrong": [
+    "creeper is clumped leaf mats pasted on pillar faces, no stems or trailing ends"
+   ],
+   "small": [
+    "same springer repeated on every pillar without variation"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "gate wall with medallions and door, right pillars",
+   "wrong": [
+    "creeper is clumped leaf mats pasted on pillar faces, no stems or trailing ends"
+   ],
+   "small": [
+    "gate wall is a flat slab with square stepped blocks on top"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "large springer and ledge on the right hand pillar",
+   "wrong": [
+    "ledge juts far past the pillar as a thin plank with squared ends, carrying nothing",
+    "creeper is clumped leaf mats pasted on pillar faces, no stems or trailing ends"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "pillar foot, sand, ferns and kerb",
+   "wrong": [],
+   "small": [
+    "sand between pillars is flat and featureless"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "flagged path, kerb and a fallen banded piece",
+   "wrong": [],
+   "small": [
+    "fallen band frame lies as a flat bright outline on the stone"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "pot on a rack over the fire, stool and chest edge, low fallen rib",
+   "wrong": [],
+   "small": [
+    "stand-in: pot and stool are smooth plain bodies"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "open chest body and tumbled blocks",
+   "wrong": [],
+   "small": [
+    "stand-in: chest is a plain grained box with wire straps"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "near pillar underside and leaves against sky",
+   "wrong": [],
+   "small": [
+    "stand-in: near leaves are flat dark cut-outs"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "stepped gable top with cobble wall and wave medallion",
+   "wrong": [],
+   "small": [
+    "stepped cap stones are separate square boxes with no coping"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "right side of the stepped gable against sky",
+   "wrong": [],
+   "small": [
+    "gable steps are identical square blocks"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "right pillar shaft against trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "springer ledge end, ferns and gate wall corner",
+   "wrong": [
+    "springer ledge is a plain flat slab whose end pieces split, showing see-through slits"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "cobble wall with two medallions and door arch",
+   "wrong": [],
+   "small": [
+    "lower medallion carving is faint and hard to read in shade"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "cobble wall right of the door with two medallions",
+   "wrong": [],
+   "small": [
+    "lower right medallion is a nearly blank disc with rings"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "tree and right pillar with springer",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "dense ferns by the left pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "door jamb, wall foot, kerb and paving",
+   "wrong": [
+    "door has no handle, ring or latch, only two flat painted stripes for straps",
+    "rusty L-shaped stubs on both jambs hold nothing"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "door jamb, squared log, flowers and paving",
+   "wrong": [
+    "rusty L-shaped stubs on both jambs hold nothing"
+   ],
+   "small": [
+    "squared log lies loose by the wall with no purpose"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "kerb, ferns and pillar foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "tree canopy from above",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "canopy and the top of one arch with ridge beam",
+   "wrong": [],
+   "small": [
+    "ridge beam is a row of plain stone boxes"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "canopy and ridge beam with hanging strips",
+   "wrong": [],
+   "small": [
+    "ridge beam blocks butt unevenly at the rib heads"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "canopy and tree fern crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "broadleaf canopy close up",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "gate wall, broken pillar and path from above",
+   "wrong": [],
+   "small": [
+    "from above the gate wall reads as a thin screen"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "ribs, ridge beam, strips and fallen rib over the path",
+   "wrong": [
+    "hanging strips are flat identical striped ribbons with square ends, like painted card"
+   ],
+   "small": [
+    "bands read as flat orange dashes from this height"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "end arch and tree ferns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "trees and their shadows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "grass, ferns and rubble beside the path",
+   "wrong": [],
+   "small": [
+    "grass tufts are evenly scattered over bare flat ground"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "two pillar feet, camp fire and paving",
+   "wrong": [],
+   "small": [
+    "paving edge is a hard sawtooth cut with no kerb at the camp end"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "paving corner and open grass",
+   "wrong": [],
+   "small": [
+    "paving corner stops square on the sand"
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

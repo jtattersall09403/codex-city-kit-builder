@@ -1,0 +1,189 @@
+{
+ "leave": "the same even height of all roofs: ours has taller towers | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "54241f6d0169d7eb522e58319b04ede0b5ae04b92cbbdbbd6310f4eb433a0205",
+ "renders": [
+  "hill-1.jpg",
+  "hill-2.jpg",
+  "hill-7.jpg"
+ ],
+ "renders_sha": [
+  "dce532b4cae5c3c84ca5c5686983f098b334b8613eaada2f0dd518ae84c0d7f7",
+  "54ff397b7bf4920aaf3cdcee805d3dd37543317c5e05242bf3d4ffa044f365f7",
+  "db4ccce8a1668c9fc69edbe6dec6cd7811642ecf8a96a71c8ad20e8485c40ba1"
+ ],
+ "whole": {
+  "says": "same layout and pieces, well built; study walls broken, ivied and mossed, paving set, more wear; ours clean and even",
+  "score": 77
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "a great swamp tree with hanging moss against haze; nothing built",
+   "ours": [
+    0,
+    0,
+    2.2,
+    4.5
+   ],
+   "render": 1,
+   "there": "free tree leaves and branches",
+   "says": "not counted: free-standing tree",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "crown of a stone tower: capped head, curved iron arms, bundles of green tubes, a wire with a hanger; sky and trees",
+   "ours": [
+    3.8,
+    1.7,
+    5.0,
+    3.2
+   ],
+   "render": 1,
+   "there": "stone tower cap, flat iron arms, many tube bundles, cord and bead strings",
+   "says": "study cap is rounder and finer; ours has as many chimes; arms are flat bars",
+   "score": 92
+  },
+  {
+   "square": "A3",
+   "shows": "tower of small fieldstones with capital and iron arms; wire with tube bundles and bead strings",
+   "ours": [
+    5.4,
+    0.2,
+    7.3,
+    2.4
+   ],
+   "render": 1,
+   "there": "fieldstone tower with cap, iron arms, cord with tubes and beads",
+   "says": "near level; study cap and collar more moulded, its arms curved",
+   "score": 92
+  },
+  {
+   "square": "A4",
+   "shows": "tower head with chimes beside a great tree (tree not counted)",
+   "ours": [
+    6.2,
+    0.2,
+    7.3,
+    1.6
+   ],
+   "render": 1,
+   "there": "tower cap with arms and chime bundles",
+   "says": "near level; ours arms straight-jointed flat bars, cap faceted lumps",
+   "score": 92
+  },
+  {
+   "square": "B1",
+   "shows": "broken tower stump with moss, bare dome ribs over a ruined round house, stepped broken front wall with ivy",
+   "ours": [
+    0,
+    4.5,
+    3.0,
+    7.2
+   ],
+   "render": 1,
+   "there": "tower stump behind trees, little roof frame, hut edge, outer wall with uneven top",
+   "says": "study richer: stepped broken wall, bold copings, ivy, clear bare dome; ours low, flat, muddled",
+   "score": 74
+  },
+  {
+   "square": "B2",
+   "shows": "round house with layered thatch and stone chimney, coursed wall, broken front wall with ivy; the great ribbed dome behind",
+   "ours": [
+    1.9,
+    3.7,
+    5.3,
+    7.1
+   ],
+   "render": 1,
+   "there": "thatched small house with stone lump chimney, great dome, front wall",
+   "says": "study richer: built chimney, crisp broken wall with ivy; ours wall plain, chimney a rock lump",
+   "score": 76
+  },
+  {
+   "square": "B3",
+   "shows": "ribbed dome, standing stones, terrace walls, stair, storage jars and crates, gate pier with carved discs and ivy",
+   "ours": [
+    2.0,
+    2.0,
+    7.6,
+    9.0
+   ],
+   "render": 3,
+   "there": "great thatched house, standing stones, terrace wall, stair",
+   "says": "study has more terrace layers, ivy, moss and broken edges; ours stair and stones good, buttresses flat",
+   "score": 83
+  },
+  {
+   "square": "B4",
+   "shows": "gate arch of wedge stones with carved discs and ivy; a rooted swamp tree behind; a tower shaft",
+   "ours": [
+    3.6,
+    1.0,
+    8.4,
+    9.7
+   ],
+   "render": 2,
+   "there": "gate arch with carved discs, deep stones, stair through",
+   "says": "ours carving and stone relief as good or better; no ivy or moss trails, coping repeats",
+   "score": 91
+  },
+  {
+   "square": "C1",
+   "shows": "wall foot, stones and leaf litter under broad leaves and ferns",
+   "ours": [
+    0,
+    6.2,
+    3.0,
+    8.8
+   ],
+   "render": 1,
+   "there": "grass, ferns and foot of the outer wall",
+   "says": "not counted: free plants and ground; the wall is judged in B1",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "cobbled way of set stones with moss in the joints, leaf litter at its edges, wall foot behind",
+   "ours": [
+    5.0,
+    7.0,
+    8.2,
+    10
+   ],
+   "render": 1,
+   "there": "flat stones laid as a path on sand",
+   "says": "study richer: set cobbles with mossy joints and litter; ours loose even pads on bare dirt",
+   "score": 68
+  },
+  {
+   "square": "C3",
+   "shows": "domed mossed cairn, broken jar, loose kerb stones, jars by the stair, wet litter",
+   "ours": [
+    3.0,
+    6.6,
+    5.0,
+    8.6
+   ],
+   "render": 1,
+   "there": "fallen carved stone with smooth green back, pots, plants",
+   "says": "study cairn is mossed and cracked with kerb stones round; ours smooth skin, nothing loose",
+   "score": 76
+  },
+  {
+   "square": "C4",
+   "shows": "carved disc leaning on the cairn, fallen jar, fern, paving and litter",
+   "ours": [
+    4.0,
+    6.8,
+    6.0,
+    9.0
+   ],
+   "render": 1,
+   "there": "fallen carved stone, paving, plants",
+   "says": "study has disc, cairn, set paving and litter; ours disc good, ground work sparse",
+   "score": 78
+  }
+ ],
+ "whole_sha": "2b1af3f41991a016228273ee70c092e7cde1c13a7c7c0a084d1a3b6fc7d8df69"
+}

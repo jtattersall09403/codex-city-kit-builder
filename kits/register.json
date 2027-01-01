@@ -293,7 +293,7 @@
    "id": "kothringi-stone",
    "name": "Kothringi stone",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Round fieldstone towers, rings and ship halls hung with chimes",
    "own": [
     "a ruined town that is an instrument"
@@ -327,8 +327,47 @@
     "tydeos"
    ],
    "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3"
+   "updated": "2027-01-01",
+   "evidence": "docs/design/kits-audit.md section 3",
+   "folders": [
+    "kits/kothringi-stone",
+    "cities/show-kothringi"
+   ],
+   "branch": "kits/id-kothringi",
+   "repo": "kits",
+   "family": [
+    "kothringi-deep"
+   ],
+   "parts": [
+    "kits/kothringi-stone/"
+   ],
+   "cost": "245 models for five scenes and eleven rooms; heaviest outdoor view 394,000 triangles of 404,000",
+   "score": {
+    "is": 82.6,
+    "passed": 0,
+    "of": 16,
+    "unread": [],
+    "short": {
+     "ChimeGallery": 65.9,
+     "hill": 77,
+     "deep": 78,
+     "Mine": 78.1,
+     "CairnHall": 78.2,
+     "seam": 81,
+     "knights": 82,
+     "pool": 85,
+     "Barracks": 85,
+     "FounderHouse": 85.7,
+     "RelicSmith": 86,
+     "WetCellar": 87,
+     "GuestHouse": 87,
+     "CaptainsTomb": 87,
+     "HillHouse": 89,
+     "NeighbourHouse": 90
+    },
+    "from": "cities/show-kothringi",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "lilmothiit-den",
@@ -428,7 +467,7 @@
    "id": "kothringi-deep",
    "name": "Kothringi Deep",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Fieldstone galleries wrapped round older white Ayleid halls, cairn vaults glittering with beads",
    "own": [
     "the building of two peoples in one wall"
@@ -450,8 +489,47 @@
     "orestheia"
    ],
    "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md"
+   "updated": "2027-01-01",
+   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md",
+   "folders": [
+    "kits/kothringi-deep",
+    "cities/show-kothringi"
+   ],
+   "branch": "kits/id-kothringi",
+   "repo": "kits",
+   "family": [
+    "kothringi-stone"
+   ],
+   "parts": [
+    "kits/kothringi-deep/"
+   ],
+   "cost": "245 models for five scenes and eleven rooms; heaviest outdoor view 394,000 triangles of 404,000",
+   "score": {
+    "is": 82.6,
+    "passed": 0,
+    "of": 16,
+    "unread": [],
+    "short": {
+     "ChimeGallery": 65.9,
+     "hill": 77,
+     "deep": 78,
+     "Mine": 78.1,
+     "CairnHall": 78.2,
+     "seam": 81,
+     "knights": 82,
+     "pool": 85,
+     "Barracks": 85,
+     "FounderHouse": 85.7,
+     "RelicSmith": 86,
+     "WetCellar": 87,
+     "GuestHouse": 87,
+     "CaptainsTomb": 87,
+     "HillHouse": 89,
+     "NeighbourHouse": 90
+    },
+    "from": "cities/show-kothringi",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "imperial-workings",

@@ -1,0 +1,22 @@
+{"room": "NeighbourHouse", "kind": "home", "whose": "the rope-weaver", "about": "one limed round room with its fire in the middle, where a weaver of metal rope lives", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "w0", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "w0"}, "user": "the rope-weaver", "must": true, "why": "by the wall, its head from the door", "pose": [-2.105, 0.296, 0.0, 1.4312], "form": "ware:ReedPallet"},
+  {"id": "w1", "piece": "household chest", "role": "container", "put": {"fills": "w1"}, "must": true, "owner": "the rope-weaver", "contents": "household", "lock": 1, "why": "clothes, silver and the good cloth", "pose": [-2.417, -1.424, 0.0, 2.1031], "form": "ware:OakChestStore"},
+  {"id": "w2", "piece": "wicker basket", "role": "store", "put": {"fills": "w2"}, "why": "reed split for weaving", "pose": [1.843, -2.012, 0.0, 3.8834], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
+  {"id": "w3", "piece": "fish basket", "role": "store", "put": {"fills": "w3"}, "why": "today's eels", "pose": [2.529, -1.073, 0.0, 4.311], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "w4", "piece": "small chest", "role": "container", "put": {"fills": "w4"}, "owner": "the rope-weaver", "contents": "household", "lock": 0, "why": "beads and wire", "pose": [2.998, 0.03, 0.0, 4.6862], "form": "ware:OakChestSmallStore"},
+  {"id": "w5", "piece": "crate", "role": "store", "put": {"fills": "w5"}, "why": "old chimes to be mended", "pose": [2.79, 0.853, 0.0, 5.0091], "form": "ware:OpenCrate"},
+  {"id": "w6", "piece": "short firewood", "role": "store", "put": {"fills": "w6"}, "why": "for the pot", "pose": [2.432, 1.671, 0.0, 5.3145], "form": "ware:SplitLogsShort"},
+  {"id": "w7", "piece": "tall jar", "role": "store", "put": {"fills": "w7"}, "why": "water", "pose": [1.838, 2.23, 0.0, 5.5938], "form": "ware:OilJar"},
+  {"id": "w8", "piece": "tied sack", "role": "store", "put": {"fills": "w8"}, "why": "meal", "pose": [-1.353, 2.6, 0.0, 0.48], "form": "ware:TiedSack"},
+  {"id": "w9", "piece": "wide jar", "role": "store", "put": {"fills": "w9"}, "why": "rice", "pose": [-1.96, 2.139, 0.0, 0.7418], "form": "ware:StoreJar"},
+  {"id": "w10", "piece": "rope coil", "role": "store", "put": {"fills": "w10"}, "why": "metal rope, spliced this week", "pose": [-1.801, -2.305, 0.0, 2.4784], "form": "ware:RopeCoil"},
+  {"id": "w12", "piece": "murk jar", "role": "store", "put": {"fills": "w12"}, "why": "pickled roots", "pose": [1.366, 2.681, 0.0, 5.812], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "f0", "piece": "small table", "role": "table", "put": {"fills": "f0"}, "why": "where they eat", "pose": [1.585, 0.657, 0.0, 0.4553], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "f1", "piece": "round rug", "role": "dressing", "put": {"fills": "f1"}, "why": "yellow and blue, by the fire", "pose": [0.0, -1.516, 0.0, 3.1416], "form": "Skyrim.esm:0954A3"},
+  {"id": "s0", "role": "goods", "put": {"on": "shelf0"}, "goods": "household", "owner": "the rope-weaver", "amount": "full", "items": ["Skyrim.esm:0318FA", "Skyrim.esm:03199A", "_ResourcePack.esl:000118", "Skyrim.esm:0C5348", "Skyrim.esm:03199A", "Skyrim.esm:0319E3"], "why": "clay pots, bowls and a jug"},
+  {"id": "s1", "role": "goods", "put": {"on": "shelf1"}, "goods": "household", "owner": "the rope-weaver", "amount": "full", "items": ["Skyrim.esm:0B9BD2", "Skyrim.esm:0F2012", "King of the Murkmire.esp:098ECC", "Skyrim.esm:0B9BCC", "_ResourcePack.esl:000118"], "why": "glazed jars, and a flute between them"},
+  {"id": "t0", "role": "goods", "put": {"on": "w1"}, "goods": "kitchen", "owner": "the rope-weaver", "amount": "some", "items": ["King of the Murkmire.esp:1AD5D1", "King of the Murkmire.esp:005C43", "Skyrim.esm:03199A", "Skyrim.esm:0319E3"], "why": "flat bread, stew and a cup"},
+  {"id": "t1", "role": "goods", "put": {"on": "f0"}, "goods": "household", "owner": "the rope-weaver", "amount": "some", "items": ["Skyrim.esm:063B45", "King of the Murkmire.esp:0B7A9B", "King of the Murkmire.esp:098ECC"], "why": "a garnet, a shell and a bone flute"}
+ ],
+ "left_free": [{"id": "wn", "at": "zone:A", "wall": "n", "why": "limed, with stores along its foot"}, {"id": "we", "at": "zone:A", "wall": "e", "why": "limed, with stores along its foot"}, {"id": "ws", "at": "zone:A", "wall": "s", "why": "limed, with stores along its foot"}, {"id": "ww", "at": "zone:A", "wall": "w", "why": "limed, with stores along its foot"}]}

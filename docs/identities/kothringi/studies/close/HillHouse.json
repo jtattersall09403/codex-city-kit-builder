@@ -1,0 +1,187 @@
+{
+ "leave": "the round-cornered crazy paving of its wall | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "05d0236b4ffdbd5f33cb16b85864a467655bf99bb22dc6ca7fc10480abfc1f6b",
+ "renders": [
+  "hill-5.jpg",
+  "hill-6.jpg"
+ ],
+ "renders_sha": [
+  "ccfcef5a25b745c8187c6361b7587d8e09b1e0599a63404e74d0ac57dcf3078b",
+  "439311ceb95f665ccd46e26c9055190fcaa391a856a807cc3a3cd1e6f9ce5cf4"
+ ],
+ "whole": {
+  "says": "room, wall, roof, shelves and hearth close to study; fewer things on shelves, flat fire bed, smeared table, less wear and moss",
+  "score": 89
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "dark roof of packed reed sticks on lashed poles and rafters; wall of big stones with deep joints",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.6
+   ],
+   "render": 1,
+   "there": "lashed pole roof over reed, timber wall plate, cobble wall",
+   "says": "level: ours cross-braced lattice and plate as rich; stones deep enough",
+   "score": 98
+  },
+  {
+   "square": "A2",
+   "shows": "reed roof with lashed pole lattice, hanging roots at the skylight; stone wall; small pots",
+   "ours": [
+    2.3,
+    0,
+    4.8,
+    3.6
+   ],
+   "render": 1,
+   "there": "lattice roof, herb rack, plate, cobble wall",
+   "says": "ours at least as rich: lashings and herb bunches; lacks hanging roots",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "roof lattice with lashings, pale hanging roots at smoke hole; stone wall; two jars",
+   "ours": [
+    4.6,
+    0,
+    7.1,
+    3.6
+   ],
+   "render": 1,
+   "there": "lattice roof with hanging straws, plate, wall, stone shelf",
+   "says": "near level; study roots finer, ours are flat straw blades",
+   "score": 95
+  },
+  {
+   "square": "A4",
+   "shows": "bell chime on cords from a wooden ring with many cast green bells, roof lattice, stone wall",
+   "ours": [
+    7,
+    0,
+    9.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "clay bell chime on ring, roof lattice, plate, wall",
+   "says": "near level; study bells hang from bridle and rope, ours cones repeat",
+   "score": 95
+  },
+  {
+   "square": "B1",
+   "shows": "stone wall with coloured beads set in it; carved stone seat end; stitched cushion on bench",
+   "ours": [
+    0,
+    3.4,
+    3.1,
+    7
+   ],
+   "render": 1,
+   "there": "cobble wall, carved stone seat end, stacked flat slabs, candle",
+   "says": "study has set beads and deeper joints; ours no beads here, wall calmer",
+   "score": 90
+  },
+  {
+   "square": "B2",
+   "shows": "wall niche with carved idol, stone shelves with pots, big red jars, two woven baskets, fern",
+   "ours": [
+    2.8,
+    3.2,
+    5.4,
+    7
+   ],
+   "render": 1,
+   "there": "niche with figure, stone shelves, red jar, fern, crane",
+   "says": "study shelves fuller, niche deeper; ours niche surround and corbels good",
+   "score": 91
+  },
+  {
+   "square": "B3",
+   "shows": "shelves with varied pots, carved mask, iron chain and cauldron, basket, banded wooden chest, fern",
+   "ours": [
+    4.2,
+    3.4,
+    8.2,
+    7.2
+   ],
+   "render": 1,
+   "there": "stone shelves with few bottles, copper crane and pot, plank chest, fern",
+   "says": "study shelves crowded, carved mask, beads; ours sparse, evenly spaced",
+   "score": 83
+  },
+  {
+   "square": "B4",
+   "shows": "stone wall with bead, iron-banded chest, handled clay jug, roll on bench",
+   "ours": [
+    6.7,
+    3,
+    9.6,
+    7.4
+   ],
+   "render": 1,
+   "there": "cobble wall, chest stand-in, pale roll on bench",
+   "says": "wall near level; study beads add interest; ours none here",
+   "score": 93
+  },
+  {
+   "square": "C1",
+   "shows": "round plank table, turned bowl of grain, clay mug, fringed woven cloth on stone bench",
+   "ours": [
+    0,
+    6.2,
+    3.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "stone bench with grid mat beside table (table not counted)",
+   "says": "study bench thick with fringed cloth; ours mat flat grid print, slab plainer",
+   "score": 84
+  },
+  {
+   "square": "C2",
+   "shows": "wooden plate with a broken loaf and crumbs, table edge, hearth ring stones, mossy flags, dead leaves",
+   "ours": [
+    2.2,
+    6.4,
+    5.2,
+    9.4
+   ],
+   "render": 1,
+   "there": "hearth ring stones, flag floor, dry leaves (table not counted)",
+   "says": "stones near level; ours floor lacks moss and twig litter, leaves flat",
+   "score": 88
+  },
+  {
+   "square": "C3",
+   "shows": "ring of weathered hearth stones with ash heap, flag floor with moss in joints and fallen leaves",
+   "ours": [
+    4.1,
+    6,
+    7.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "ring of hearth stones, flag floor, pale fire disc with logs",
+   "says": "study has ash heap, mossy joints; ours fire bed a flat blank disc",
+   "score": 80
+  },
+  {
+   "square": "C4",
+   "shows": "stone slab bench on stone legs, rolled corded blanket",
+   "ours": [
+    7.4,
+    5.6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "stone slab bench on stone legs with mat, pale roll stand-in",
+   "says": "bench near level: ribbed edge, cut legs; study stone more worn",
+   "score": 93
+  }
+ ],
+ "whole_sha": "e3c28c209b37a494363005ed4626159bcf97bc33720c1d02df572ef5ac3545ba"
+}

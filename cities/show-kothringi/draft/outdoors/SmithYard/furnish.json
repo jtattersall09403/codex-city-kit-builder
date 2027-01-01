@@ -1,0 +1,14 @@
+{"room": "SmithYard", "kind": "works", "whose": "the relic-smith", "about": "an open forge on the quay, where old Kothringi iron is cleaned and new chimes are cast", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "y0", "piece": "anvil", "role": "station", "put": {"fills": "y0"}, "user": "the relic-smith", "must": true, "why": "within a step of the fire", "pose": [0.646, 1.746, 0.0, 2.7925], "form": "Skyrim.esm:01A2AD"},
+  {"id": "y1", "piece": "grindstone", "role": "station", "put": {"fills": "y1"}, "user": "the relic-smith", "why": "to take off five hundred years of rust", "pose": [1.9, -1.2, 0.0, 4.3633], "form": "Skyrim.esm:06E9C2"},
+  {"id": "y2", "piece": "wide jar", "role": "store", "put": {"fills": "y2"}, "why": "charcoal", "pose": [-2.9, 1.4, 0.0, 1.5708], "form": "ware:StoreJar"},
+  {"id": "y3", "piece": "crate", "role": "store", "put": {"fills": "y3"}, "why": "relics as the divers bring them", "pose": [2.8, 3.4, 0.0, 0.0], "form": "ware:OpenCrate"},
+  {"id": "y4", "piece": "rope coil", "role": "store", "put": {"fills": "y4"}, "why": "wire, drawn and coiled", "pose": [-1.6, -2.4, 0.0, 1.5708], "form": "ware:RopeCoil"},
+  {"id": "y5", "piece": "store barrel", "role": "container", "put": {"fills": "y5"}, "owner": "the relic-smith", "contents": "stores", "lock": 0, "why": "water for the quench", "pose": [-2.85, 0.2, 0.0, 1.5708], "form": "ware:OakBarrelStore"},
+  {"id": "y6", "piece": "stool", "role": "seat", "put": {"fills": "y6"}, "why": "for whoever waits", "pose": [0.9, -2.1, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "y7", "piece": "tied sack", "role": "store", "put": {"fills": "y7"}, "why": "clay for the moulds", "pose": [2.2, 3.6, 0.0, 4.7124], "form": "ware:TiedSack"},
+  {"id": "y8", "piece": "fish basket", "role": "store", "put": {"fills": "y8"}, "why": "her supper", "pose": [2.5, -2.4, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "mended", "role": "goods", "put": {"on": "y5"}, "goods": "tools", "owner": "the relic-smith", "amount": "few", "items": ["Skyrim.esm:05CAE1", "Skyrim.esm:05CAE0"], "why": "a hammer and tongs on the lid"}
+ ],
+ "left_free": [{"id": "work", "at": "zone:A", "why": "room to swing a hammer, and the quay's own way"}]}

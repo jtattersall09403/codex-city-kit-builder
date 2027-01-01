@@ -1,0 +1,647 @@
+{
+ "shell": "FounderHouse",
+ "slot": "show-kothringi/FounderHouse",
+ "scene": "seam",
+ "title": "The chime-founder's house",
+ "about": "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the chime-founder",
+ "built": {
+  "by": "Chime-Keepers",
+  "holder": "the chime-founder"
+ },
+ "gives": [
+  {
+   "kind": "service",
+   "what": "teaches smithing at the forge"
+  },
+  {
+   "kind": "treasure",
+   "what": "his chest"
+  }
+ ],
+ "arrival": [
+  -0.9,
+  0.93,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "show-kothringi/seam/house/in",
+   "base": "ARGKoDoorFlapS",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-kothringi/seam/house/out",
+   "to": "seam",
+   "position": [
+    -0.9,
+    -0.12,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -0.9,
+    0.93,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.05,
+    2.05
+   ],
+   "says": "out to the street"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.479,
+   -0.457,
+   -0.3
+  ],
+  "hi": [
+   3.799,
+   5.671,
+   3.3
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.6,
+    0.3,
+    0.0
+   ],
+   "hi": [
+    2.6,
+    4.7,
+    2.6
+   ],
+   "floor": 17.8,
+   "headroom": 2.6
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {
+  "from the door": [
+   [
+    -0.7,
+    0.5,
+    1.7
+   ],
+   [
+    0.4,
+    4.2,
+    1.1
+   ],
+   15
+  ],
+  "from the back": [
+   [
+    -0.45,
+    3.2,
+    1.75
+   ],
+   [
+    1.1,
+    0.3,
+    1.0
+   ],
+   15
+  ]
+ },
+ "reserves": [
+  {
+   "role": "top",
+   "id": "shelfA",
+   "position": [
+    -0.2,
+    4.55,
+    0.9,
+    -3.1416
+   ],
+   "extent": [
+    1.7,
+    0.3,
+    0.44
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "shelfB",
+   "position": [
+    -0.2,
+    4.55,
+    1.38,
+    -3.1416
+   ],
+   "extent": [
+    1.7,
+    0.3,
+    0.44
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bench",
+   "position": [
+    -2.18,
+    3.22,
+    0.88,
+    -1.5708
+   ],
+   "extent": [
+    1.2,
+    0.6,
+    0.8
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bunktop",
+   "position": [
+    2.14,
+    1.6,
+    0.5,
+    1.5708
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    1.0
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "berth",
+   "id": "h0",
+   "position": [
+    -0.2,
+    4.05,
+    0.0,
+    -0.0
+   ],
+   "extent": [
+    0.899,
+    2.054,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "h1",
+   "position": [
+    -2.15,
+    2.05,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.774,
+    0.537,
+    0.524
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "h2",
+   "position": [
+    -1.6,
+    3.4,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "h3",
+   "position": [
+    -0.15,
+    1.9,
+    0.0,
+    -0.5236
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "h4",
+   "position": [
+    -2.2,
+    0.65,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "h5",
+   "position": [
+    1.4197,
+    1.1503,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.5680000000000001,
+    0.5640000000000001,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "h6",
+   "position": [
+    1.7061,
+    3.1061,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.934,
+    0.8430000000000001,
+    1.013
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "h7",
+   "position": [
+    1.2,
+    0.72,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "dressing",
+   "id": "h8",
+   "position": [
+    -0.8,
+    1.5,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.02,
+    1.061,
+    0.014
+   ],
+   "built": false
+  }
+ ],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "hearth",
+   "own_logs": true,
+   "fixture": "ARGKoHearthG",
+   "at": [
+    0.75,
+    2.35,
+    0.12
+   ],
+   "width": 0.62,
+   "light": true,
+   "why": "supper"
+  },
+  {
+   "id": "lamp",
+   "kind": "candle",
+   "fixture": "ARGKoLampR",
+   "at": [
+    -1.5,
+    2.5,
+    2.1
+   ],
+   "light": true,
+   "why": "over the bench"
+  }
+ ],
+ "lights": [
+  {
+   "id": "roof",
+   "kind": "glow",
+   "at": [
+    0.3,
+    2.6,
+    2.0
+   ],
+   "radius": 4.5,
+   "strength": 0.45,
+   "colour": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "shadow": false,
+   "fixture": "firelight thrown back by the rock"
+  },
+  {
+   "id": "win",
+   "kind": "daylight",
+   "at": [
+    0.9299999999999999,
+    0.217,
+    1.85
+   ],
+   "radius": 4.5,
+   "strength": 0.64,
+   "colour": [
+    1.0,
+    0.72,
+    0.48
+   ],
+   "shadow": true,
+   "fixture": "the window",
+   "set": true
+  }
+ ],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.101,
+   0.094,
+   0.086
+  ],
+  "down": [
+   0.076,
+   0.072,
+   0.066
+  ],
+  "sides": [
+   0.09,
+   0.084,
+   0.077
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [
+  {
+   "id": "show-kothringi/FounderHouse/0-RockRoom",
+   "mesh": "ARGKoRockRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/1-FounderDress",
+   "mesh": "ARGKoFounderDress",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/2-FrontIn",
+   "mesh": "ARGKoFrontIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "yaw": 3.1416,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/3-DoorFlapS",
+   "mesh": "ARGKoDoorFlapS",
+   "type": "DOOR",
+   "slot": "show-kothringi/seam/house/in",
+   "position": [
+    -1.425,
+    -0.12,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/4-HearthG",
+   "mesh": "ARGKoHearthG",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.75,
+    2.35,
+    0.0
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/5-PropIn",
+   "mesh": "ARGKoPropIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.1,
+    3.55,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/6-ShelfS2",
+   "mesh": "ARGKoShelfS2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.2,
+    4.9,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/7-Bunk1",
+   "mesh": "ARGKoBunk1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.62,
+    1.6,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/8-WorkBench",
+   "mesh": "ARGKoWorkBench",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.55,
+    3.45,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/9-ChimeFrame",
+   "mesh": "ARGKoChimeFrame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.75,
+    4.0,
+    0.0
+   ],
+   "yaw": -0.5,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/10-LampArm",
+   "mesh": "ARGKoLampArm",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.5,
+    2.5,
+    2.95
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/11-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.011,
+    2.709,
+    2.42
+   ],
+   "yaw": 1.634,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/12-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.156,
+    2.726,
+    2.42
+   ],
+   "yaw": 1.9221,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/13-HerbBunch1",
+   "mesh": "ARGKoHerbBunch1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.393,
+    2.749,
+    2.42
+   ],
+   "yaw": 2.5057,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/14-HerbBunch0",
+   "mesh": "ARGKoHerbBunch0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.641,
+    2.774,
+    2.42
+   ],
+   "yaw": 1.7318,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/15-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.862,
+    2.796,
+    2.42
+   ],
+   "yaw": 1.5315,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  }
+ ]
+}

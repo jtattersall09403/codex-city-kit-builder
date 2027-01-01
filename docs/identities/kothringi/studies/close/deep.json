@@ -1,0 +1,177 @@
+{
+ "leave": "the bare grass in front | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "364a6b254b1ef1e56445bac4fb00cff856c2e1aff79721353220cd6ee7714b34",
+ "renders": [
+  "deep-1.jpg",
+  "deep-2.jpg"
+ ],
+ "renders_sha": [
+  "455694f009992afe8eefa763a893def7857fe3c1ec3c5a8575035b8097aaba86",
+  "8e75d7012b5c6024aaa6f1426a9324b9dd82ff8eb22c6ef0eab141acbf13b36d"
+ ],
+ "whole": {
+  "says": "same tomb front, stones, hoist and cairns, well carved; study has great roots over the wall, mossed boulder ledges, crisp jointed stonework and layered undergrowth; ours bare earth bank, flat creeper, floating blocks",
+  "score": 78
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "free tree, far woods, mossed boulders, ferns, the top of a tapered standing stone",
+   "ours": [
+    0.3,
+    4.3,
+    1.4,
+    6.2
+   ],
+   "render": 1,
+   "there": "carved standing stone against creeper bank",
+   "says": "built stone as rich, carved; trees and ferns not counted",
+   "score": 95
+  },
+  {
+   "square": "A2",
+   "shows": "free-standing great trees hung with creeper, far rocks",
+   "ours": null,
+   "render": 1,
+   "there": "ours has none",
+   "says": "free-standing trees and far rocks: not counted",
+   "score": null
+  },
+  {
+   "square": "A3",
+   "shows": "leaning timber hoist with pulley wheel, rope, hook, bead-strung wire; small stone cairn top",
+   "ours": [
+    5.6,
+    0,
+    7.0,
+    3.0
+   ],
+   "render": 1,
+   "there": "timber hoist with pulley, rope, hook, bead wires",
+   "says": "level: wood, joints, wire all there; small cairn top not in view",
+   "score": 95
+  },
+  {
+   "square": "A4",
+   "shows": "free-standing tree and hanging moss against sky",
+   "ours": null,
+   "render": 1,
+   "there": "ours has none",
+   "says": "free-standing tree against sky: not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "bank thick with ferns and ground creeper, mossed boulder shelf, cairn steps, two standing stones",
+   "ours": [
+    0.0,
+    3.3,
+    2.6,
+    6.3
+   ],
+   "render": 1,
+   "there": "two to three carved stones, cairn edge, creeper bank",
+   "says": "study has mossed boulder shelf and layered ground cover; ours bank is flat repeated leaf cards, no shelf",
+   "score": 78
+  },
+  {
+   "square": "B2",
+   "shows": "left half of tomb wall: deep-jointed fieldstone, carved discs, voussoir arch, creeper, great roots over the top, standing stone, jar",
+   "ours": [
+    1.5,
+    1.5,
+    5.7,
+    8.0
+   ],
+   "render": 2,
+   "there": "fieldstone tomb wall, arch, carved discs, creeper, plank door",
+   "says": "wall and arch good; study has great roots clasping the top and crisper jointed stones",
+   "score": 80
+  },
+  {
+   "square": "B3",
+   "shows": "right half of tomb wall: fieldstone, disc, stepped coping, roots gripping it, beads, basket, mossed rock ledge and creeper",
+   "ours": [
+    4.6,
+    0.8,
+    9.8,
+    8.0
+   ],
+   "render": 2,
+   "there": "wall with discs, arch, creeper, woven basket, bare bank above",
+   "says": "study roots grip coping and mossed rock ledge; ours bare smooth earth with odd grey lumps above",
+   "score": 74
+  },
+  {
+   "square": "B4",
+   "shows": "carved standing stone, beaded cairn with dark mouth, fern bank, mossed ledge, rooted tree",
+   "ours": [
+    7.8,
+    4.4,
+    9.5,
+    7.4
+   ],
+   "render": 1,
+   "there": "carved stone, beaded cairn with dark mouth, block pillar, creeper",
+   "says": "study has mossed rock ledge with rooted tree behind; ours flat creeper wall and blocky pillar",
+   "score": 70
+  },
+  {
+   "square": "C1",
+   "shows": "beaded cairn foot with tumbled stones, bare earth, grass tufts",
+   "ours": [
+    0.0,
+    5.4,
+    2.0,
+    8.5
+   ],
+   "render": 1,
+   "there": "cairn foot with beads, earth, grass tufts",
+   "says": "study has heaped tumbled boulders at foot; ours tidy sharp stack, ground smooth",
+   "score": 82
+  },
+  {
+   "square": "C2",
+   "shows": "offering jars, box, candle bowls before gate, broken paving stones, grass",
+   "ours": [
+    1.1,
+    6.0,
+    5.0,
+    9.6
+   ],
+   "render": 2,
+   "there": "cobbled paving before door, stand-in jars, candles",
+   "says": "paving as rich, slightly uniform; study stones broken into turf",
+   "score": 90
+  },
+  {
+   "square": "C3",
+   "shows": "woven basket, candle bowls, barrel, fallen rubble, paving, grass",
+   "ours": [
+    5.8,
+    6.3,
+    10,
+    10
+   ],
+   "render": 2,
+   "there": "loose grey stones on speckled earth, basket, bowl",
+   "says": "study paving and rubble heap with more forms; ours small box-like stones dotted on flat soil",
+   "score": 72
+  },
+  {
+   "square": "C4",
+   "shows": "standing stone foot, rubble, earth, thick grass",
+   "ours": [
+    7.2,
+    6.0,
+    9.2,
+    8.8
+   ],
+   "render": 1,
+   "there": "stone feet, little rubble, earth, grass",
+   "says": "stone foot level; little rubble, ground plain",
+   "score": 85
+  }
+ ],
+ "whole_sha": "42655739b4552eaa4daff7ce3f29f84b33ff761746e9b7e7a237834e30af6352"
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "the flat strips for chimes: ours are tubes | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
+ "study_sha": "34bae202c674ea7994bcab83f34873c31b55e6b98b582a549a53b188497132a1",
+ "renders": [
+  "deep-7.jpg",
+  "deep-5.jpg"
+ ],
+ "renders_sha": [
+  "48fec626a88cefa322fca2d84c151b8e4c0d2639c6f0da757395ed4cd8a6c3c7",
+  "7cf1e8110fb93d9e48541bcc3073f22945453e72a7d8b96da791a6a4e9ae9879"
+ ],
+ "whole": {
+  "says": "ours has the layout, chimes, window and grave wall; masonry is lumpy rubble with smeared surfaces and lacks dressed courses, roots and grit",
+  "score": 66
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Upper left wall: rough fieldstones in uneven courses, deep joints, moss and grit, each stone with its own broken face",
+   "ours": [
+    0,
+    0,
+    2.2,
+    3
+   ],
+   "render": 1,
+   "there": "big polygonal stones set in smooth mortar, faceted flat faces",
+   "says": "study coursed rough stones with deep joints and grit; ours crystal-like lumps with smeared texture",
+   "score": 52
+  },
+  {
+   "square": "A2",
+   "shows": "Rib arch of dressed wedge stones over coursed wall, hanging roots, second arch and far chimes",
+   "ours": [
+    5.2,
+    1.2,
+    9.4,
+    4.2
+   ],
+   "render": 2,
+   "there": "ring of large wedge stones, rubble vault, chime frame",
+   "says": "study tight dressed arch over coursed wall with roots and second arch; ours uneven blobs, no roots",
+   "score": 60
+  },
+  {
+   "square": "A3",
+   "shows": "Near chime row: copper pipes with verdigris on forged chain links, bead strings between, iron bar, roots behind",
+   "ours": [
+    4.9,
+    1.6,
+    6.2,
+    3.6
+   ],
+   "render": 1,
+   "there": "copper tubes on small rings, bright beads, dark rock",
+   "says": "tubes sound; study has forged chain links, stone beads and verdigris wear; ours toy-bright balls, striped metal",
+   "score": 72
+  },
+  {
+   "square": "A4",
+   "shows": "Near chimes: long verdigris pipes, chain links, strung beads of uneven size",
+   "ours": [
+    5.9,
+    1.6,
+    7.2,
+    3.6
+   ],
+   "render": 1,
+   "there": "tubes with ring hangers, coloured beads",
+   "says": "as A3: ring hangers thin, metal smooth banded, beads uniform plastic spheres",
+   "score": 72
+  },
+  {
+   "square": "B1",
+   "shows": "Round-headed window of dressed stones with cold blue shaft and a second window seen across it",
+   "ours": [
+    1,
+    0.3,
+    4.2,
+    6.5
+   ],
+   "render": 1,
+   "there": "pointed opening, irregular stones and one huge slab jamb, dark beyond",
+   "says": "study neat voussoir arch, jambs, second window behind; ours crude lumps, blank dark void",
+   "score": 48
+  },
+  {
+   "square": "B2",
+   "shows": "Dressed pier stones, narrow round window with sill, passage beyond with chimes",
+   "ours": [
+    3.2,
+    1.5,
+    6.6,
+    8.2
+   ],
+   "render": 2,
+   "there": "pier with pointed arch, passage with chimes and grave wall",
+   "says": "study clean dressed pier and narrow round window; ours pier faces large, blank and blurred",
+   "score": 68
+  },
+  {
+   "square": "B3",
+   "shows": "Grave slabs carved with hands in stone frames, skulls, lamp niche with candles, bracket candle, dish",
+   "ours": [
+    5.2,
+    3.8,
+    8.3,
+    7.8
+   ],
+   "render": 2,
+   "there": "framed grave slabs with carved discs, ledges, candles, debris",
+   "says": "study has crisp framed hands, arched lamp niche, bracket; ours lower gaps filled with jumbled flat pieces",
+   "score": 72
+  },
+  {
+   "square": "B4",
+   "shows": "Two carved hand slabs set in projecting stone frames and shelves, bones below",
+   "ours": [
+    6.7,
+    3.7,
+    9,
+    7
+   ],
+   "render": 1,
+   "there": "slab with carved disc in ledged frame, lamp niche",
+   "says": "study hands are clean cut into smooth slabs; ours disc mark unclear as a hand, surface noisy speckle",
+   "score": 68
+  },
+  {
+   "square": "C1",
+   "shows": "Window jamb blocks and deep sill of worn stones, a turned column drum at the left",
+   "ours": [
+    1.3,
+    5.5,
+    4.2,
+    9
+   ],
+   "render": 1,
+   "there": "window jamb stones and thick sill slab over rubble",
+   "says": "study dressed blocks and drum; ours jamb of tipped lumps with a stray knob, sill slab decent",
+   "score": 65
+  },
+  {
+   "square": "C2",
+   "shows": "Sill and pier foot of rough coursed blocks, grit and pebbles where wall meets floor",
+   "ours": [
+    2.2,
+    6.8,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "sill slab over rounded rubble, flag floor",
+   "says": "study coursed pier foot with grit; ours rounded cobbles with gaps, little grit",
+   "score": 72
+  },
+  {
+   "square": "C3",
+   "shows": "Worn flagged floor with deep joints, loose grit and pebbles, wall foot and a stone bench end",
+   "ours": [
+    3.8,
+    6,
+    7,
+    10
+   ],
+   "render": 1,
+   "there": "flagged floor with dark joints, flat leaves, few pebbles",
+   "says": "study richer in grit, chipped flags, wear; ours leaves are flat cut-outs",
+   "score": 82
+  },
+  {
+   "square": "C4",
+   "shows": "Low grave niches between stone piers with skull, ribs, carved urn, beads; bench slab",
+   "ours": [
+    6.6,
+    6,
+    9.6,
+    10
+   ],
+   "render": 1,
+   "there": "low niche with candle, dishes, ledge slabs, rough stones",
+   "says": "study tiered coursed niches between piers; ours loose slabs and lumps, one stone plinth jutting",
+   "score": 60
+  }
+ ],
+ "whole_sha": "e3818d19c7499dec9c519e7010e813864106bb7953c00c9ac1246853dad1c82d"
+}
