@@ -5,25 +5,25 @@
   "Vault-room-flooded.jpg"
  ],
  "renders_sha": [
-  "72be8d754ee2107c78c43ff8a21ccc816ebd7448941cb0d3616a3d26f159314c",
-  "30c2f7aefa9650c57eaedfcc5068ab7b83d4840d3c5edd09bafb4051fb13e384",
-  "4da761c0d1fb5d4e89e738dade8b971d742476748a40ee51c51f6e37396b65ff"
+  "6fa65a29410a6a4020afcdc2dcf2ab98483d33508ac5f59e1b804efa15730fb0",
+  "6fc2732f4a165e56d7b926d838cf27a97335d1e983780a53923119580f6943b5",
+  "fa14d4a2fb4369ca566b353f094d28bfe4adcf57fe775cbf7ebc96fb0249dfcd"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "The cage, pulley, balance and tally are fully worked. The cutout lime, suspended net peak and comparatively clean floor joints fall short of the worn surfaces and piled mesh in the study."
+   "score": 97,
+   "says": "Jointed arch, individual brick relief and heavily fitted hoist match the study well, down to the peg heads and loose net. Less ingrained dirt and splitting on the floor."
   },
   {
    "render": 2,
-   "score": 94,
-   "says": "The rail anchors, strapped beam, bound bales and arch are strong. Repeated flat lime shapes and less wear in the nearest boards and wall keep this just below the study."
+   "score": 96,
+   "says": "The iron hangers, pulley, shelf braces, sack seams and scattered straw sustain the detail around the door. Less grain variation and weathering on planks."
   },
   {
    "render": 3,
-   "score": 86,
-   "says": "The bare stepped gate against black is the main loss. The piers and long brick runs lack the broken edges, joint depth, growth and fittings seen upstairs. The stair, nailed bench and irregular paving supply much of the missing detail."
+   "score": 95,
+   "says": "The gate has individual wedges, keystone, fastened straps and a ring pull. Lashed rail, eased step ends, damp courses and irregular paving carry the finish through the swimming route. Pier faces and tread ends have less local wear."
   }
  ],
  "squares": [
@@ -60,11 +60,11 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Pale patches with spiky edges on the left brick wall beside the pier",
-   "wrong": [
-    "Two sizes of the same opaque spiked cutout cover the mortar and brick alike. The lime looks like paper stuck to the wall."
-   ],
-   "small": []
+   "shows": "Jointed stone at left and varied header depths on the brick curve",
+   "wrong": [],
+   "small": [
+    "The near faces have softer grain than the stone."
+   ]
   },
   {
    "render": 1,
@@ -76,51 +76,49 @@
   {
    "render": 1,
    "square": "B3",
-   "shows": "Back lamp, casks, stool, writing table, shelf with balance and line on a peg",
+   "shows": "Hooped barrel and rolls behind a stool, lamp, books, scale and hanging lines",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Pale patches beside the nailed timber tally frame and marks in fives",
-   "wrong": [
-    "The same flower-shaped lime cutout repeats by the tally with broad flat faces and sharp tips."
-   ],
-   "small": []
+   "shows": "Pegged frame and scratched strokes on dark boards surrounded by proud brick",
+   "wrong": [],
+   "small": [
+    "A few pale brick returns look unusually smooth."
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Roped crates with baskets of sticks and scattered straw",
+   "shows": "Bound chests and baskets of sticks stacked along the wall with spilled straw",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Nailed floor planks ending at the stair frame and jar bases",
+   "shows": "Jars in rope rings by staggered, nailed planks",
    "wrong": [],
    "small": [
-    "Some nail rows run well away from board ends."
+    "Several boards have much the same long dark grain."
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Mesh on the floor by the desk and a cable on the bench",
-   "wrong": [
-    "A single sheet of fine net tents up in empty space by the bench with no folded mass or support beneath its peak."
-   ],
-   "small": []
+   "shows": "Sagging mesh beside stool and bench feet, straw, thick coiled rope",
+   "wrong": [],
+   "small": [
+    "The finest net threads break into dots."
+   ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Shell catch under netting, tally frame and pale wall patches beside the arch",
-   "wrong": [
-    "Below the tally the same angular lime silhouette repeats with horizontal streaks across its hole."
-   ],
+   "shows": "Mesh over a mound of catch below the tally rail and stone jamb",
+   "wrong": [],
    "small": []
   },
   {
@@ -156,26 +154,22 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Coils bound and looped over pegs next to arch pier",
+   "shows": "Coils in several sizes hung on pegs beside a stone arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Balance on bracketed shelf over occupied writing desk, stool, sling and braced door",
+   "shows": "Desk and stool with a lamp, shelf of scales, braced door and floor coil",
    "wrong": [],
-   "small": [
-    "The pale door boards have little wear at the foot."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Hook over hatch by pottery, crates, bound bales and pale patches",
-   "wrong": [
-    "The same pale cutouts recur above the crates on the return view."
-   ],
+   "shows": "Hook and hanging chain above jars, baskets, tied sacks and swept straw",
+   "wrong": [],
    "small": []
   },
   {
@@ -188,21 +182,21 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "Pale curved object resting across top of timber counter",
+   "shows": "Pale curled object resting along a wooden chest lid",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Stool and desk feet on staggered planks with nail rows",
+   "shows": "Open path of staggered planks with nail rows past desk foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Dark space through timber-trimmed hatch below the arch foot",
+   "shows": "Timber rim around well with brickwork and stone cap beneath",
    "wrong": [],
    "small": []
   },
@@ -216,80 +210,74 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Green brick below waterline with pale upright stone strip",
+   "shows": "Green brick courses and a stone pier topped by a wider cap",
    "wrong": [],
    "small": [
-    "The pier is very even and clean at the water line."
+    "Dark stripe through the cap resembles another joint."
    ]
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Water surface above far left wall and second support",
+   "shows": "Water surface over corner of wall and distant cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Water overhead and sliver of wall by stair rail",
+   "shows": "Water above upper right wall and rail tip",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Upper steps with clipped tread corners, post, rail and pier behind",
+   "shows": "Handrail, post and chamfered tread ends over a wide stringer by a pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Long dark green brick courses and a single joint across pier",
+   "shows": "Stained lower brickwork and stacked pier blocks",
    "wrong": [],
-   "small": [
-    "Little variation in relief or growth along this stretch of wall."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Patterned basket in front of barred arched doorway with pull ring",
-   "wrong": [
-    "Square-ended vertical boards step around the curve against a black void. No arch lining, jamb or hinge connects the door to the wall."
-   ],
+   "shows": "Patterned hamper beside a ringed slat gate in a keyed arch",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Other half of barred door, three jars against the wall, lower rail fastening",
-   "wrong": [
-    "The right half of the gate also has blunt stepped ends and thin crosspieces without visible fasteners against featureless black."
-   ],
+   "shows": "Three banded jars against the wall beyond the lashed end of a rail",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Open timber steps and rail post landing on the stringer",
+   "shows": "Exposed stair undersides and rounded tread corners by a post",
    "wrong": [],
    "small": [
-    "Tread ends are very regular with no pegs visible."
+    "Tread ends are quite uniform in colour and wear."
    ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Damp brick and end of nailed bench",
+   "shows": "End of a plank bench with nails against the green brickwork",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Bench with loose goods near its front edge, flagstones beneath",
+   "shows": "Loose metal, pale flared items and small red goods spread along bench by uneven flag joints",
    "wrong": [],
    "small": []
   },
@@ -303,12 +291,10 @@
   {
    "render": 3,
    "square": "C4",
-   "shows": "Dark space beneath stair beyond straight edge of paving",
+   "shows": "Foot of block pier under the steps and shadowed brick over the edge of paving",
    "wrong": [],
-   "small": [
-    "Paving ends in a very straight line at the drop."
-   ]
+   "small": []
   }
  ],
- "enough": "Opposed views along the arcades show both walls, hoists, the dry store and stair opening. The submerged view covers the lower flight, bench, paving, wet stores and gate."
+ "enough": "The arcade and reverse stair view cover both walls, the door, hoists and work spaces. From below the flooded store shows the full stair, bench, piers and gate."
 }

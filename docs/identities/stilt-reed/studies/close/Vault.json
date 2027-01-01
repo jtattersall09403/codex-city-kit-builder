@@ -7,183 +7,183 @@
   "Vault-right.jpg"
  ],
  "renders_sha": [
-  "58dedb5db254372807b7ab24c191a663f19157791f16f36aedc6692557222684",
-  "ce03f79f2c0f8f9f23ac31c23f20508a3f3f818884f0c770205b321f5f57d819",
-  "f6e77d4f7dba8d4ba001d12f81c028b3fba6fe1495c44b69095bb722005ea5a4"
+  "6fa65a29410a6a4020afcdc2dcf2ab98483d33508ac5f59e1b804efa15730fb0",
+  "d8aed3cc9d8d396dfc599a9fdcb3a399cf923bffe68a494dad0b443dc12bbabb",
+  "35791fb2112c83034f34fce08b321f4bdafb80ab5ff047bb4ad7efb52e8f5d15"
  ],
  "whole": {
-  "says": "Ours is close in form and fullness, with more ironwork, moss and stone blocks. The study is richer in age: grime, damp and lime on the brick, worn split floor boards with grit. Ours surfaces are cleaner and more even, with notched plank ends and streaked brick sides.",
-  "score": 93
+  "score": 97,
+  "says": "The pulley assemblies, lamp cages, tally and loose gear sustain the detail of the study throughout the room. The closest brick and boards show less embedded grit and surface erosion."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "dressed stone outer arch with pitted blocks; uneven brick vault with deep mortar; beam end",
+   "shows": "Rough arch edge meeting uneven red brick courses",
    "ours": [
-    0,
-    0,
+    0.0,
+    0.0,
     2.6,
-    3.2
+    3.4
    ],
    "render": 1,
-   "there": "pitted dressed-stone arch blocks and a brick vault with raised bricks and mortar",
-   "says": "Study richer in wear: its arch stone is stained and mottled and its bricks have soft broken edges. Ours has equal depth and pitted stone, but bricks jut as crisp boxes with smeared side faces and the mortar and grime vary less.",
-   "score": 93
+   "there": "Jointed porous stone against uneven courses at the spring of the vault.",
+   "says": "The extra depth of individual headers and dressed stone joints nearly matches the study's fine brick grain and more eroded edges.",
+   "score": 95
   },
   {
    "square": "A2",
-   "shows": "iron-strapped timber beam, hanging chain, barred iron lantern with flame on a chain, brick vault",
+   "shows": "Caged lantern on linked chain by strapped timber",
    "ours": [
-    2.6,
-    0,
-    5.2,
-    4.3
-   ],
-   "render": 1,
-   "there": "strapped timber beam with pulley and chains, barred lantern on a chain, mossed brick vault",
-   "says": "About equal; ours has more ironwork and moss. The study's lantern has a finer hanging ring, heavier riveted bands and a better read of glass.",
-   "score": 98
-  },
-  {
-   "square": "A3",
-   "shows": "brick vault, stone inner arch rib, iron rod rail, far lantern",
-   "ours": [
-    4.9,
-    0,
-    7.4,
+    2.4,
+    0.0,
+    5.0,
     4.4
    ],
    "render": 1,
-   "there": "brick vault, strapped beam, stone arch rib, iron rod, far lantern",
-   "says": "Ours as rich or richer: beam and straps as well as the rib, rod and lantern.",
-   "score": 99
+   "there": "Hanging cage, chain links, iron bands and pulley housing.",
+   "says": "Ours shows more construction detail in the rivets, cage lid, fittings and moving parts.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Variegated brick crown over stone rib and lamp rail",
+   "ours": [
+    4.0,
+    0.0,
+    7.0,
+    3.0
+   ],
+   "render": 1,
+   "there": "Brick crown above the beam with moss and a second rail beyond.",
+   "says": "Strong depth variation and growth across joints compensate for slightly smoother brick faces.",
+   "score": 98
   },
   {
    "square": "A4",
-   "shows": "brick vault meeting the dressed stone outer arch",
+   "shows": "Pitted right arch and brick shoulder with pale crust",
    "ours": [
-    7.4,
-    0,
-    10,
-    3.3
+    7.5,
+    0.0,
+    10.0,
+    3.6
    ],
    "render": 1,
-   "there": "brick vault meeting pitted dressed-stone arch blocks",
-   "says": "Study richer: worn rounded bricks and a crusted lime patch. Ours shows several wedge slivers and juts whose side faces carry streaked, stretched texture, and brick faces are flatter and more even.",
-   "score": 90
+   "there": "Stone corner with several pale headers and deep brick returns.",
+   "says": "Study has uneven weathered outlines and mineral crust. Ours has sharp projections and soft texture across the nearest brick faces.",
+   "score": 91
   },
   {
    "square": "B1",
-   "shows": "brick wall with stone jamb, mossed bricks, crate top and stick basket",
+   "shows": "Irregular bricks and stained stone above stores",
    "ours": [
-    0,
-    3.0,
-    2.8,
-    7.4
+    0.0,
+    2.0,
+    3.9,
+    7.3
    ],
-   "render": 1,
-   "there": "brick wall with moss, stone block jamb, crate top and stick basket",
-   "says": "Near equal: ours has relief, moss and a coursed block jamb. Study has a little more dirt and colour depth in the mortar.",
+   "render": 2,
+   "there": "Projecting brick ends, green stains and separate porous stone blocks.",
+   "says": "Comparable variation in depth and staining. Study has more granular mortar and rougher faces.",
    "score": 96
   },
   {
    "square": "B2",
-   "shows": "iron hook on chain, stone pilaster, clay pots on a shelf, lit water hatch with ladder and timber frame",
+   "shows": "Damp wall, hook and stone pier over framed stair opening",
    "ours": [
-    3.2,
-    1.8,
+    3.3,
+    3.0,
     8.0,
-    8.8
+    8.6
    ],
    "render": 2,
-   "there": "brick shaft and walls, block pilaster, timber hatch frame and ladder, iron hooks on chains, jars",
-   "says": "Near equal in structure. Ours hook is visibly made of separate faceted segments, and the pilaster is plain stacked blocks where the study's is a stained arched rib.",
-   "score": 95
+   "there": "Two chains ending over a framed stair with a jointed pier and mossy brickwork.",
+   "says": "Ours carries the growth over several courses and adds ring, hook socket, distinct step supports and worn timber edging.",
+   "score": 100
   },
   {
    "square": "B3",
-   "shows": "barred lantern, barrel, stacked kegs, stool, table with brass scales, ledger, oil lamp and stamps, coiled cords on pegs",
+   "shows": "Rear wall, caged lamp and balance pans on chains by desk",
    "ours": [
-    2.3,
-    1.3,
-    7.2,
-    9.4
+    2.0,
+    1.0,
+    6.4,
+    7.5
    ],
    "render": 3,
-   "there": "brick end wall and vault, arch rib, lantern, plank floor, scales on a shelf; desk, stool, casks as stand-ins",
-   "says": "Near equal in the built shell. Study's arch rib and scales have a little more worn detail.",
-   "score": 96
+   "there": "Rear brick courses, hanging cage and a balance on a bracketed shelf.",
+   "says": "Equal fullness with more distinct pan links, shelf brackets, overhead supports and green patches in ours.",
+   "score": 100
   },
   {
    "square": "B4",
-   "shows": "tally board with chalk marks, rope coil, rough brick wall with lime patches",
+   "shows": "Chalk tally on dark panel amid salt spotted brick",
    "ours": [
-    5.9,
-    1.8,
-    10,
-    9.8
+    6.6,
+    2.8,
+    10.0,
+    9.9
    ],
    "render": 3,
-   "there": "framed tally board with chalk marks on a raised brick wall, block jamb, rope coils",
-   "says": "Board frame in ours is as good or better. Study wall is richer: lime crust and efflorescence patches and more broken brick faces; ours wall is cleaner and shows stretched brick sides.",
-   "score": 93
+   "there": "Pegged tally frame, rows of scratches, projecting brick and pier.",
+   "says": "Stronger framing and scratch detail in ours, slightly outweighed by the study's lime deposits and irregular mortar.",
+   "score": 97
   },
   {
    "square": "C1",
-   "shows": "roped crates, sacking bale, woven basket of sticks, wall foot",
+   "shows": "Bound stores with basket of sticks against lower brick and stone",
    "ours": [
-    0,
-    6.4,
+    0.0,
+    6.6,
     3.8,
-    10
+    10.0
    ],
    "render": 2,
-   "there": "block jamb, brick wall foot, plank floor behind stand-in crates and baskets",
-   "says": "Built parts near equal. Study has more grime and damp at the wall foot and worn edges on the floor.",
-   "score": 95
+   "there": "Stacked bound crates and stick baskets at left.",
+   "says": "The dominant stack of crates is listed as a game stand-in. Its placement leaves the aisle clear.",
+   "score": null
   },
   {
    "square": "C2",
-   "shows": "wet worn plank floor with nails and grit, hatch glow, pots and crate",
+   "shows": "Split planks and grit around the staggered joints beside well",
    "ours": [
-    2.0,
-    5.8,
+    2.4,
+    6.6,
     5.6,
-    10
+    10.0
    ],
    "render": 1,
-   "there": "plank floor with butt joints, gaps and nail dots",
-   "says": "Study richer in wear: splits, knots, uneven and cupped boards, grit and dirt in the joints. Ours boards are flat and alike with one streaky grain, and many plank ends show odd triangular notches.",
-   "score": 85
+   "there": "Long plank seams, varied grain, staggered ends, dark nail heads and straw.",
+   "says": "Nails and staggered joints give clear construction. The study has more grit worked into seams and more visible splits across the grain.",
+   "score": 93
   },
   {
    "square": "C3",
-   "shows": "plank floor, heaped net, bench with coiled rope and netted shellfish",
+   "shows": "Looped rope, netted catch and loose mesh over worn bench and boards",
    "ours": [
-    4.6,
-    6.2,
-    8.8,
-    10
+    5.3,
+    7.0,
+    9.0,
+    10.0
    ],
    "render": 1,
-   "there": "plank floor, plank bench with coiled rope and netted shellfish, heaped net",
-   "says": "Study richer: grit and debris on the floor, thick weathered bench timber with end grain and joints. Ours floor is clean with notched ends and the bench is smooth streaked slabs on thin legs.",
-   "score": 85
+   "there": "Thick twisted line, draped mesh, loose straw and catch on a plank bench.",
+   "says": "Ours resolves the rope twist and shape of the fallen net particularly well. The study has heavier strands and deeper wear on the bench.",
+   "score": 96
   },
   {
    "square": "C4",
-   "shows": "bench end with net and shellfish, brick wall with damp green foot, stone jamb",
+   "shows": "Dark stained lower brick and rough pier at bench end",
    "ours": [
-    7.2,
+    8.3,
     6.8,
-    10,
-    10
+    10.0,
+    10.0
    ],
    "render": 1,
-   "there": "bench end, framed board foot, raised brick wall, block jamb",
-   "says": "Study richer: damp green staining and growth up the wall foot and a weathered bench end. Ours shows no damp foot, brick sides are streaked and the bench planks are plain.",
-   "score": 87
+   "there": "Pitted jamb and dark projecting brick faces beside the catch.",
+   "says": "Study has a broad band of green-black damp near the floor and rough mortar. Ours shows limited staining and smoother, sharper brick ends here.",
+   "score": 89
   }
  ],
- "whole_sha": "4ff8f22b19a82a1c19426d7c72f8d780579ddf1e8a1d5d2a455828aa533a3f9f"
+ "whole_sha": "2bece8fdc0467dbdbbe4b54d683b8f933473e60cb8ec168717fb72ddde889c0f"
 }

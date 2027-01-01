@@ -1,9 +1,8 @@
 # Stilt-reed in progress
 
-14 of 17 passed. SkullRoom passed at 97 / 97.2. Export queued after place.py finishes.
+15 of 17 passed. Vault passed at 97 / 95.9. Export queued after place.py finishes.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
-Restarting place.py after restoring its cache read. Pending exports RoseHouse, bone-post, RoofHouse and SkullRoom.
-All nine read. First repair round in dress.py, rooms.py, yards.py, harbour.py and extra.py built. Drawing skull, SkullRoom and RoseHouse with wide.py. The access probes in the new stair, roof and arcade geometry are clear. Rebuilding the affected yards and final models with place.py now. Next recheck layout and draw the harbour and its rooms. Read the seven again, starting with the harbour. See studies/own for each fault.
+Full rebuild in place.py after restoring its cache read. Export queue in order of pass is RoseHouse, bone-post, RoofHouse, SkullRoom, Vault. Access probes clear and all changed spaces furnished with zero faults. HullHouse reading in progress. Next draw two-harbours with wide.py --both harbour once repacked and check layout.py on the written models.
 
 ## For the lead
 
@@ -30,7 +29,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Drowned steps | steps | **95 / 97.7, passed** | a door under water into the villa; the loft's rail |
 | Two harbours | harbour | 92 / 96.1 | quay stair, crane, casks, awnings, bank, nets, columns, hull strakes |
 | Post house, inside | PostHouse | **97 / 96.9, passed** | none |
-| Vault | Vault | 93 / 92.7 | boards, broken bricks, damp, bench |
+| Vault | Vault | **97 / 95.9, passed** | none |
 | Rose house | RoseHouse | **97 / 96.8, passed** | none |
 | Roof house | RoofHouse | **96 / 96.9, passed** | none |
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
