@@ -9,12 +9,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT/"kits"/"core"), str(ROOT/"kits"/"woven-reed"), str(ROOT/"kits"/"floating")]
 from lite import craft, mesh, wares  # noqa: E402
-from sheets import cliff, cloth, fibre, field, glass, goods, hide, hung, metal, moss, painted, plaster, root, soft, strand, strewn, weave, wild, embers, wood  # noqa: E402,F401
+from sheets import cliff, cloth, fibre, field, glass, goods, hide, hung, metal, moss, painted, beast, plaster, root, soft, soil, strand, strewn, weave, wild, embers, wood  # noqa: E402,F401
 import folk  # noqa: E402
 
 FIBRE, WOOD, SKIN, LIT, EARTH, TURF, METAL, PANE, CLOTH, GOODS, ROOTS, SOFT, STRAW, PAINTED, HUNG, WICKER, MUD = "WrFibre", "WrWood", "WrSkin", "WrLit", "WrEarth", "WrTurf", "WrMetal", "WrPane", "WrCloth", "WrGoods", "WrRoots", "WrSoft", "WrStraw", "WrPainted", "WrHung", "WrWicker", "WrMud"
-WEAVE, EMBER, RIVER = "WrWeave", "WrEmber", "WrRiver"
-mesh.TILE.update({WEAVE: weave.METRES, EMBER: 1., RIVER: 1., FIBRE: 2., WOOD: 2., SKIN: 2., LIT: 1., EARTH: 3., TURF: 4., METAL: 1., PANE: 1., CLOTH: 1., GOODS: 2., ROOTS: 1., SOFT: 2., STRAW: 1., PAINTED: 3., HUNG: 1., WICKER: 1.2, MUD: 2.4})
+WEAVE, EMBER, RIVER, BONE, BEAST, FACES = "WrWeave", "WrEmber", "WrRiver", "WrBone", "WrBeast", "WrFaces"
+CARVED = {BEAST: "beast", FACES: "faces"}          # sheets that were baked with their models: kits/woven-reed/made
+mesh.TILE.update({BONE: 2., BEAST: 2., FACES: 2., WEAVE: weave.METRES, EMBER: 1., RIVER: 1., FIBRE: 2., WOOD: 2., SKIN: 2., LIT: 1., EARTH: 3., TURF: 4., METAL: 1., PANE: 1., CLOTH: 1., GOODS: 2., ROOTS: 1., SOFT: 2., STRAW: 1., PAINTED: 3., HUNG: 1., WICKER: 1.2, MUD: 2.4})
 WARES = goods.Goods(wares=(goods.Ware((150, 96, 62), (112, 58, 40), (222, 198, 150), (140, 92, 62), "comb", .15), goods.Ware((92, 86, 72), (64, 74, 66), (196, 176, 128), (120, 88, 62), "coil", .35)),
                     sack=(158, 138, 96), mark=(), heaps=("shell", "rice", "roots"), seed=4)
 DYED = cloth.Cloth(cells=dict(red=((132, 44, 34), (206, 164, 92), "fringe:stripe"), teal=((44, 98, 98), (212, 184, 120), "straight:band"), ochre=((192, 134, 52), (92, 44, 36), "fringe:step"), bark=((112, 88, 62), (160, 136, 98), "fringe:plain")), fade=.35, dirt=.4, seed=4)
@@ -24,6 +25,8 @@ def _straw():                                  # the straw of the thatch laid st
     L = fibre.Fibre(straw=(252, 212, 128), cane=(214, 174, 106), rope=(142, 114, 74), dark=(58, 44, 28), dye=(150, 108, 58), age=.10, weave="twill", strand=.019, seed=4)
     c, h, s, m, a = fibre.sheet(L, 2048)
     strand.shag(c, h, s, a, L.straw, hem=strand.FINE)
+    strand.reeds(c, h, s, L.cane, seed=4, stain=.8)
+    strand.trodden(c, h, seed=4, wear=.7)
     return c, h, s, m, a
 
 
@@ -49,20 +52,21 @@ PAINT = {
     PAINTED: lambda: painted.painted(painted.Painted(seed=4)),
     HUNG: lambda: hung.hung(hung.Hung(seed=4)),
     WICKER: lambda: _five(root.wicker(seed=144)),
-    MUD: lambda: _five(root.mud(seed=54)),
+    MUD: lambda: soil.trodden(base=(92, 74, 55), dark=(56, 44, 33), pale=(116, 96, 70))[:4]+(None,),
+    BONE: lambda: (*beast.old_bone((2048, 2048), 1024, base=(206, 190, 152), cracks=34), 2., None),
     WEAVE: lambda: weave.weave(weave.Weave(stain=.5, seed=4)),
     EMBER: lambda: _lit(embers.embers()),
     RIVER: lambda: _five(wild.river_stone()),
     ROOTS: lambda: moss.moss(12, (44, 34, 24), (124, 98, 66), (92, 104, 58)),
 }
 CUT = (WEAVE, FIBRE, TURF, CLOTH, ROOTS, SOFT, STRAW, PAINTED, HUNG)
-SIZE = {WEAVE: 2048, FIBRE: 2048, WOOD: 2048, LIT: 2048, SKIN: 2048, PAINTED: 2048, HUNG: 2048}
-LOOKS = {WEAVE: dict(gloss=10, spec=.06, cutout=True, two=True, solid="cloth"), EMBER: dict(gloss=16, spec=.12, glow=1., solid="stone"), RIVER: dict(gloss=24, spec=.2, solid="stone"), FIBRE: dict(gloss=16, spec=.2, cutout=True, solid="wood"), WOOD: dict(gloss=26, spec=.25, solid="wood"), SKIN: dict(gloss=34, spec=.3, solid="cloth"), LIT: dict(gloss=30, spec=.3, glow=.45, solid="cloth"),
+SIZE = {BONE: 2048, BEAST: 2048, FACES: 2048, MUD: 2048, WEAVE: 2048, FIBRE: 2048, WOOD: 2048, LIT: 2048, SKIN: 2048, PAINTED: 2048, HUNG: 2048}
+LOOKS = {BONE: dict(gloss=30, spec=.25, solid="stone"), BEAST: dict(gloss=30, spec=.25, solid="stone"), FACES: dict(gloss=34, spec=.28, solid="wood"), WEAVE: dict(gloss=10, spec=.06, cutout=True, two=True, solid="cloth"), EMBER: dict(gloss=16, spec=.12, glow=1., solid="stone"), RIVER: dict(gloss=24, spec=.2, solid="stone"), FIBRE: dict(gloss=16, spec=.2, cutout=True, solid="wood"), WOOD: dict(gloss=26, spec=.25, solid="wood"), SKIN: dict(gloss=34, spec=.3, solid="cloth"), LIT: dict(gloss=30, spec=.3, glow=.45, solid="cloth"),
          EARTH: dict(gloss=20, spec=.2, solid="dirt"), TURF: dict(gloss=12, spec=.12, cutout=True, solid="dirt"), METAL: dict(**{k: v for k, v in metal.LOOK.items() if k != "sheet"}, solid="metal"), PANE: dict(gloss=60, spec=.4, glow=1., solid="wood"),
          CLOTH: dict(gloss=10, spec=.1, cutout=True, two=True, solid="cloth"), GOODS: dict(gloss=40, spec=.35, solid="stone"), ROOTS: dict(gloss=12, spec=.12, cutout=True, solid="wood"), MUD: dict(gloss=60, spec=.45, solid="dirt"), WICKER: dict(gloss=16, spec=.2, solid="wood"), HUNG: dict(gloss=30, spec=.22, cutout=True, two=True, solid="cloth"), PAINTED: dict(gloss=18, spec=.14, cutout=True, solid="wood"), STRAW: dict(gloss=10, spec=.08, cutout=True, solid="wood"), SOFT: dict(gloss=9, spec=.08, cutout=True, two=True, solid="cloth")}
 
 BASE = dict(fibre=fibre.stock(FIBRE, coat=True), wood=craft.Stock(WOOD, wood.rows(), wood.METRES, hewn=.7), skin=hide.stock(SKIN), lit=LIT, earth=EARTH, turf=TURF, metal=craft.Stock(METAL, metal.rows(0), metal.METRES, "iron", whole=metal.EDGED), pane=PANE,
-            glass=craft.Stock(PANE, dict(pane=(0, 1)), 1., "glass"), cloth=wares.dyes(DYED, CLOTH), goods=wares.shelf(WARES, GOODS), roots=ROOTS, soft=SOFT, straw=STRAW, painted=PAINTED, hung=HUNG, wicker=WICKER, mud=MUD, weave=weave.stock(WEAVE), ember=embers.stock(EMBER), river=RIVER)
+            glass=craft.Stock(PANE, dict(pane=(0, 1)), 1., "glass"), cloth=wares.dyes(DYED, CLOTH), goods=wares.shelf(WARES, GOODS), roots=ROOTS, soft=SOFT, straw=STRAW, painted=PAINTED, hung=HUNG, wicker=WICKER, mud=MUD, weave=weave.stock(WEAVE), ember=embers.stock(EMBER), river=RIVER, bone=craft.Stock(BONE, dict(bone=(0, 1)), 2., "bone"), beast=BEAST, faces=FACES)
 THREE = folk.three_waters(**BASE)
 AGA = folk.agaceph(**BASE)
 TUM = folk.tumnatu(**BASE)

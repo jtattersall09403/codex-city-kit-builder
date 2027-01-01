@@ -58,7 +58,7 @@
   "note": "the round house and the fish fences: withies on stakes"
  },
  "WrMud": {
-  "by": "root.mud",
+  "by": "soil.trodden",
   "note": "the hunters' camp: trodden mud, wet in its hollows"
  },
  "strips": {
@@ -98,5 +98,20 @@
  "WrRiver": {
   "by": "wild.river_stone",
   "note": "the stones round a hearth"
+ },
+ "WrBone": {
+  "new": "sheets/beast.py old_bone as a whole sheet, for ribs larger than a house",
+  "tried": "the bone row of beast.beast: it stretches on a rib a forearm thick",
+  "since": "2027-01-01"
+ },
+ "WrBeast": {
+  "new": "a sheet baked with its models by lite/carving.py: no other piece can wear it",
+  "since": "2027-01-01",
+  "tried": "sheets/hide.py's bone over a modelled skull: three readings called it smooth and all alike"
+ },
+ "WrFaces": {
+  "new": "a sheet baked with its models by lite/carving.py: no other piece can wear it",
+  "since": "2027-01-01",
+  "tried": "painted.face on a modelled mask: readers saw paint without carving"
  }
 }

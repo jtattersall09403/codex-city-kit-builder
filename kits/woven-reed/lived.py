@@ -8,11 +8,12 @@ loose reed underfoot. All of it is fast to the house; what a player takes lies b
     L.litter(m, P, n, where, seed)                              # loose reed; where(g) gives a point
 """
 import math
+from pathlib import Path
 
 import numpy as np
 
 from fittings import _pole, _tie, creel
-from lite import basketry, cover, craft, drape, wares, works
+from lite import basketry, cover, craft, drape, sculpt, wares, works
 from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
@@ -20,6 +21,9 @@ Z = np.array([0, 0, 1.])
 from things import hang  # noqa: E402
 
 CLOTHS = dict(teal=(.17, .34, 1.15), red=(.62, .20, .20), ochre=(.95, .60, .30), bark=(.52, .48, .56))      # dyes over one plain cloth: indigo, madder, bark, and undyed
+
+
+MADE = str(Path(__file__).resolve().parent/"made")
 
 
 def V(*q): return np.array(q, float)
@@ -35,7 +39,7 @@ def _cell(name):
     return lambda a, b: (u0+(u1-u0)*(.004+.992*a), 1-(v0+(v1-v0)*(.002+.996*b)))
 
 
-DYES = dict(red=((.50, .13, .09), (.78, .56, .26)), teal=((.11, .24, .32), (.62, .50, .30)), ochre=((.72, .42, .13), (.30, .10, .08)), bark=((.34, .26, .19), (.66, .54, .38)))          # a blanket's wool and its stripes, over the pale weave
+DYES = dict(red=((.30, .085, .06), (.52, .38, .20)), teal=((.075, .125, .165), (.42, .34, .22)), ochre=((.46, .28, .10), (.22, .08, .06)), bark=((.34, .26, .19), (.66, .54, .38)))          # a blanket's wool and its stripes, over the pale weave
 
 
 def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.30, tone=None):
@@ -331,6 +335,11 @@ def swag(m, P, a, b, drop=.55, wide=.7, seed=0, floats=True, on=.0):
 # ------------------------------------------------------------------------------------------------ makers' things
 def mask(P, seed=0, h=.56):
     """A carved face for a dancer: long snout or round, brow and crest, painted in planes. It looks along -y, its back on y = 0, its middle on 0."""
+    if P.faces:                                             # the carved ones (carve.py faces)
+        m = Mesh()
+        q, n, uv = sculpt._figure(MADE, "faces", f"face{seed % 6}")
+        m.tris(P.faces, q*(h/.58), uv, np.ones(q.shape), n)
+        return m
     m, g = Mesh(), np.random.default_rng(seed)
     w = h*(.62+.10*(seed % 3))
     snout, brow = (.32, .14, .22)[seed % 3], .06

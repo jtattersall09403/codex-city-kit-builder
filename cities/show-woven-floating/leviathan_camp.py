@@ -46,7 +46,9 @@ def build():
     path = W.Path([(*p, 0) for p in LINE], WIDE, HIGH)
     house = W.run(P, LINE, WIDE, HIGH, skin="hide", sec="loaf", ends=("door", "wall"), age=AGE, seed=3, bays=6, windows=((.42, -1), (.75, -1)), hole=.55)
     top = [path.skin("loaf", .34)[0](u, .5)+[0, 0, .10] for u in np.linspace(0, 1, 13)]
-    O.spine(house, P, top, .30, 1, .62)
+    back = mesh.Mesh()
+    O.spine(back, P, top, .30, 1, .62)
+    sc.put("BeastBack", back, b, 0., "the bones of its back, along the ridge", big=True)
     sc.put("BeastHouse", house, b, 0., "the beast's own ribs, with hides stretched over them", big=True)
     # the skull lies before the door, a little aside, as if it looked at whoever comes
     d0 = np.array([LINE[1][0]-LINE[0][0], LINE[1][1]-LINE[0][1]])/math.dist(LINE[0], LINE[1])
@@ -103,7 +105,7 @@ def build():
     X, Y = np.meshgrid(np.linspace(-17.5, 12.5, nx+1), np.linspace(-12.6, 10.6, ny+1))
     H_, e, rough, w_, rut = lie(X, Y)
     tone = (.52+7.*rough-.20*w_-.16*rut)*np.clip(e, .25, 1)
-    mud.grid(P.mud, np.stack([X, Y, H_], -1), np.stack([X/2.4, Y/2.4], -1), np.clip(tone, .14, 1.)[..., None]*np.array([1.04, 1., .94]), True)
+    mud.grid(P.mud, np.stack([X, Y, H_], -1), np.stack([X/4, Y/4], -1), np.clip(tone, .14, 1.)[..., None]*np.array([1.04, 1., .94]), True)
     sc.put("CampMud", mud, (0, 0, 0), 0., "trodden mud", big=True)
     # what a camp of butchers leaves about: straw let down over the wet, bones, a snapped stake, stones that were kicked from a fire
     waste, g = mesh.Mesh(), np.random.default_rng(12)

@@ -4,7 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from stock import HERE, PAINT, SIZE, field
+from stock import CARVED, HERE, PAINT, ROOT, SIZE, field
 
 OUT = HERE/"draft"/"maps"
 
@@ -20,10 +20,18 @@ def ground(seed=5):
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.12+0*h).astype("f4"), 3., "plaster", .7), 3.)
 
 
-ALL = {**PAINT, "ground": ground}
+ALL = {**PAINT, **dict.fromkeys(CARVED), "ground": ground}
 
 
 def one(k):
+    if k in CARVED:                                         # baked with its models: as it is, its shine from its tone
+        from PIL import Image
+        d, n = (Image.open(ROOT/f"kits/woven-reed/made/{CARVED[k]}_{q}.jpg").convert("RGB") for q in "dn")
+        g = np.asarray(d.convert("L"), "f4")/255
+        d.save(OUT/f"{k}_d.png", compress_level=1)
+        d.save(OUT/f"{k}.png", compress_level=1)
+        Image.fromarray(np.dstack([np.asarray(n), np.rint(np.clip(.10+.5*g, 0, 1)*255)]).astype("u1")).save(OUT/f"{k}_n.png", compress_level=1)
+        return k
     c, h, s, m, *more = ALL[k]()
     a, g = (list(more)+[None, None])[:2]
     field.save(OUT, k, c, h, s, m, alpha=a, glow=g)

@@ -645,12 +645,10 @@ def curtain(P, w=2.2, h=2.1, seed=0, row=None, open_=.35):
     """A hanging across a long room, drawn part way back: hide, or dyed cloth if row is given. Along x, its rail at z = h."""
     m = Mesh()
     _pole(m, P, (-w/2-.1, 0, h+.04), (w/2+.1, 0, h+.04), .034, seed)
-    a, b, at = V(-w/2, 0, h+.0), V(w/2, 0, h), .48
+    a, b = V(-w/2, 0, h), V(w/2, 0, h)
     if row:
         from lived import DYES
-        drape.curtain(m, a, b, h-.05, P.weave, col=DYES[row][0], folds=4.6, deep=.060, open_=open_, seed=seed, rings=P.fibre, gather=at, band=DYES[row][1])
+        drape.curtain(m, a, b, h-.05, P.weave, col=DYES[row][0], folds=4.6, deep=.060, open_=open_, seed=seed, rings=P.fibre, band=DYES[row][1])
     else:
-        drape.curtain(m, a, b, h-.05, P.skin, col=(.36, .22, .13), folds=3.4, deep=.085, open_=open_, seed=seed, row="hide", rings=P.fibre, hem=False, gather=at)
-    x1 = -w/2+w*(1-open_)*.38                               # where the tie holds its free edge
-    craft.rope(m, [V(-w/2, .03, h*.56), V((x1-w/2)/2, -.11, h*.51), V(x1+.02, 0, h*.50), V((x1-w/2)/2, .11, h*.51), V(-w/2, .03, h*.56)], .013, P.fibre, sides=5, tail=False)
+        drape.curtain(m, a, b, h-.05, P.skin, col=(.36, .22, .13), folds=3.4, deep=.085, open_=open_, seed=seed, row="hide", rings=P.fibre, hem=False)
     return m

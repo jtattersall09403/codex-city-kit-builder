@@ -18,7 +18,7 @@ import math
 import numpy as np
 
 import skins as K
-from lite import cover, craft, reed, works
+from lite import beasts, cover, craft, reed, works
 from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
@@ -207,7 +207,9 @@ def rib(m, P, line, r=.07, kind=None, seed=0, age=.2, feet=.25, dim=1.):
     elif kind == "bone":
         n = len(L)
         R = r*(1.45-.75*np.abs(np.linspace(-1, 1, n))**1.5)
-        cover.bundle(m, L, R, P.skin, tie=.8, sides=7, seed=seed, col=np.array((.92, .88, .78))*dim, pinch=.97, row="bone", rope=0)
+        g = np.random.default_rng(seed+8)
+        R = R*(1+.06*np.sin(np.arange(n)*1.7+seed)+.04*g.normal(size=n).clip(-1, 1))*g.uniform(.92, 1.08)
+        beasts.bone(m, L, R*1.1, P.bone, sides=10, flat=.82, seed=seed, col=np.array((.96, .90, .78))*dim*g.uniform(.80, 1.), up=unit(np.cross(L[-1]-L[0], L[len(L)//2]-L[0])+1e-9))
     else:
         raise ValueError(kind)
 

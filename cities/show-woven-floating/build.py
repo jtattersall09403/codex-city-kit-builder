@@ -10,7 +10,7 @@ import numpy as np
 
 import place
 from place import D, MAPS, PRE, SCENES, U, r3, spin, world
-from stock import HERE, LOOKS, PAINT, SIZE, mesh  # noqa: F401
+from stock import CARVED, HERE, LOOKS, PAINT, SIZE, mesh  # noqa: F401
 from lite import dds, nif
 
 FOLDER = r"Argonia\WovenFloating"
@@ -101,7 +101,7 @@ def main(want):
             lod.append(dict(model=rf"{FOLDER}\{PRE}{k}.nif", lod=rf"{FOLDER}\{PRE}{k}_lod_0.nif", triangles=sum(len(v[0]) for v in far(m, size).values())))
     t = D/"Data"/"textures"/"Argonia"/"WovenFloating"
     worn = {q for m in models.values() for q in m.parts}
-    stale = [k for k in PAINT if k in worn and (not (t/f"{k}.dds").exists() or (t/f"{k}.dds").stat().st_mtime < (MAPS/f"{k}_d.png").stat().st_mtime)]
+    stale = [k for k in (*PAINT, *CARVED) if k in worn and (not (t/f"{k}.dds").exists() or (t/f"{k}.dds").stat().st_mtime < (MAPS/f"{k}_d.png").stat().st_mtime)]
     if stale:
         dds.pack(MAPS, t, stale, {k: SIZE.get(k, 1024) for k in stale}, 1)
     if rows:
