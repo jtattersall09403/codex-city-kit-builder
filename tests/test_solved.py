@@ -70,9 +70,10 @@ def test_an_old_count_may_fall_and_never_rise():
 
 
 def test_the_list_is_whole_and_the_page_is_made_from_it():
-    from lite import beasts, clay, craft, cliff, cover, hollow, hull, ironwork, parts, rooms, strand, wares, works
+    from lite import basketry, drape, grown, hearth
+    from lite import beasts, clay, craft, cliff, cover, hand, hollow, hull, ironwork, joinery, parts, reed, rooms, strand, wares, works
     from sheets import hide, net, root, sand, stone, wild
-    here = dict(beasts=beasts, clay=clay, hollow=hollow, hull=hull, strand=strand, hide=hide, net=net, root=root, sand=sand, stone=stone, wild=wild, cover=cover, craft=craft, parts=parts, cliff=cliff, ironwork=ironwork, rooms=rooms, wares=wares, works=works)
+    here = dict(basketry=basketry, drape=drape, grown=grown, hearth=hearth, joinery=joinery, reed=reed, hand=hand, beasts=beasts, clay=clay, hollow=hollow, hull=hull, strand=strand, hide=hide, net=net, root=root, sand=sand, stone=stone, wild=wild, cover=cover, craft=craft, parts=parts, cliff=cliff, ironwork=ironwork, rooms=rooms, wares=wares, works=works)
     for k, v in S.LIST['materials'].items():
         assert v['paint'] in S.LIST['painters'] and (S.ROOT / 'docs' / v['picture']).is_file(), k
         for c in v['call']:
