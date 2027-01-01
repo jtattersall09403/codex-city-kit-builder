@@ -6,7 +6,7 @@ import numpy as np
 import bays
 from lite import cliff
 from lite.mesh import Mesh
-from stock import ORT, sweep
+from stock import ORT, sweep, unit
 
 
 def dark():
@@ -565,6 +565,7 @@ def roundstone(seed=1, width=.88, depth=.79, height=.14, seat=False):
 def ribs(sign, start, end, *, chips=40, lichen=20):
     """Three worn guides, with paired raised bands abreast of each stone."""
     m = Mesh()
+    grit = Mesh()
     c = bays.m_cover(m)
     g = bays.rng(f"guide {sign} {start}")
     wear = bays.rng(f"cord flakes {sign} {start}")
@@ -611,7 +612,12 @@ def ribs(sign, start, end, *, chips=40, lichen=20):
         colours = np.where(shoulder,stain,tone[:,None])*(1.-1.37*cut)
         rim = np.concatenate((rib,rib[:,:1]),1)
         skin = Mesh()
-        skin.grid(ORT,rim,rim[:,:,:2]/3.2,
+        # Unroll each guide as a single worn strip. Changing projection
+        # triangle by triangle leaves a visible sawtooth on the shoulders.
+        u = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
+        v = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(rim,axis=1),axis=2).mean(0))]
+        grain = np.stack(np.broadcast_arrays(u[:,None],v[None,:]),axis=2)/3.2
+        skin.grid(ORT,rim,grain,
                   np.column_stack((colours,colours[:,0]))[:,:,None]*(1.,.94,.66),back=True)
         p,uv,tint,norm = skin.merged()[ORT]
         # Sink a sharp flake inside the larger exposed faces. Leave the
@@ -643,7 +649,10 @@ def ribs(sign, start, end, *, chips=40, lichen=20):
             pit = anchor-depth*n
             triangles = np.stack((p[k],np.roll(p[k],-1,0),np.tile(pit,(3,1))),1)
             shade = np.stack((tint[k],np.roll(tint[k],-1,0),np.tile(.52*(w@tint[k]),(3,1))),1)
-            m.tris(ORT,triangles,triangles[:,:,:2]/3.2,shade)
+            # Preserve the surrounding normals at a chip's rim.
+            normals = np.stack((norm[k],np.roll(norm[k],-1,0),np.tile(n,(3,1))),1)
+            grain = np.stack((uv[k],np.roll(uv[k],-1,0),np.tile(w@uv[k],(3,1))),1)
+            m.tris(ORT,triangles,grain,shade,normals)
             if q<lichen:
                 across = d[k]/np.linalg.norm(d[k])
                 length = wear.uniform(.033,.076)
@@ -676,8 +685,19 @@ def ribs(sign, start, end, *, chips=40, lichen=20):
                 cliff.card(c,root-e,root+e,v,"moss" if q else "weed2",
                            col=g.uniform(.31,.64),bow=-.17*size,N=n)
                 if q:
-                    _ford_grit(m,g,*anchor,g.uniform(.009,.022),False)
-    return rock_grain(m)
+                    _ford_grit(grit,g,*anchor,g.uniform(.009,.022),False)
+    # Keep strip coordinates at the flake seams. Limit only faces where
+    # a crushed edge or deep cut would otherwise distort the grain.
+    for p,uv,_,_ in m.parts[ORT]:
+        physical=np.linalg.norm(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]),axis=1)
+        area=np.abs(np.linalg.det(3.2*(uv[:,1:]-uv[:,:1])))
+        ratio=area/physical
+        bad=(ratio<.58)|(ratio>1.)
+        if bad.any():
+            center=uv[bad].mean(1,keepdims=True)
+            scale=np.sqrt(np.clip(ratio[bad],.58,1.)/ratio[bad])
+            uv[bad]=center+(uv[bad]-center)*scale[:,None,None]
+    return m.add(rock_grain(grit))
 
 
 def recess():
@@ -734,10 +754,10 @@ def shingle(soil, sign, centre=10., seed=9):
             slope, aspect = g.uniform(-.3,.3), g.uniform(.51,1.14)
             rings = []
             for z,s in [(-1.86,.77),(.08,1.),(.53,.79),(.72,.43)]:
-                q = r*s*g.uniform(.85,1.14,8)
+                q = r*s*g.uniform(.9,1.1,8)
                 rings.append(np.stack((a+x*q,b+aspect*y*q,h+r*z+slope*x*q),axis=1))
             tone = np.array([.25,.38,.52,.67])[:,None,None]*g.uniform(.6,1.22)
-            _skin(m,np.array(rings),tone*g.uniform(.8,1.1,(4,8,1))*(1.,.93,.79))
+            _pebble(m,np.array(rings),tone*g.uniform(.8,1.1,(4,8,1))*(1.,.93,.79))
     rock_grain(m)
     if sign<0:
         _washout(m,soil)
@@ -1068,7 +1088,20 @@ def shale(p,seed,high):
     return rock_grain(m)
 
 
-def _ford_grit(m,g,x,y,z,r,moss):
+def _pebble(m,p,tone):
+    """Roll the highlights continuously across the shoulder and crown."""
+    # Close the last ring at a single rounded summit. Grid welds the
+    # coincident apex normals. The buried base stays on its own plane.
+    top = p[-1].mean(0)
+    top[2] += .11*np.linalg.norm(p[-1]-top,axis=1).mean()
+    rim = np.concatenate((p,np.broadcast_to(top,p[:1].shape)))
+    colour = np.concatenate((tone,tone[-1:]))
+    rim = np.concatenate((rim,rim[:,:1]),axis=1)
+    m.grid(ORT,rim,rim[:,:,:2]/3.2,np.concatenate((colour,colour[:,:1]),axis=1))
+    m.poly(ORT,p[0,::-1],col=.42)
+
+
+def _ford_grit(m,g,x,y,z,r,moss,rounded=True):
     """A chip with a round shoulder and a tuft caught under its lee edge."""
     if r<.031:
         # A buried point holds the flake in steep mud. Spend the facets
@@ -1083,10 +1116,10 @@ def _ford_grit(m,g,x,y,z,r,moss):
                        np.stack(((i+1)%5,i,i*0+6),1)))
         tri = (v*r+(x,y,z))[t]
         tint = g.uniform(.19,.74)*np.array([1.,.84,.63])
-        m.tris(ORT,tri,tri[:,:,:2]/3.2,tint*(.69+.36*v[t,2,None]))
+        m.tris(ORT,tri,tri[:,:,:2]/3.2,tint*(.69+.36*v[t,2,None]),unit(v[t]) if rounded else None)
         return
-    u,v = _outline(6,2.3)
-    q = r*g.uniform(.78,1.17,6)
+    u,v = _outline(6,2.17)
+    q = r*g.uniform(.87,1.12,6)
     a = u*q
     b = v*q*g.uniform(.64,1.39)
     skew = g.uniform(-.28,.28)
@@ -1094,18 +1127,21 @@ def _ford_grit(m,g,x,y,z,r,moss):
     p = np.array([np.column_stack((x+t*(a+b*skew),y+t*b,z+h*r+tilt*a))
                   for t,h in ((.77,-1.45),(1.,.23),(.56,.73))])
     tone = np.array([.18,.47,.69])[:,None,None]*g.uniform(.42,1.04)
-    _skin(m,p,tone*g.uniform(.8,1.11,(3,6,1))*(1.,.91,.73))
+    _pebble(m,p,tone*g.uniform(.8,1.11,(3,6,1))*(1.,.91,.73))
     if moss:
         cover = bays.m_cover(m)
-        for i in g.choice(6,3,replace=False):
-            d = np.array([u[i],v[i],0.])
-            e = np.array([-v[i],u[i],0.])*r*g.uniform(.32,.9)
-            k = p[1,i]-.22*r*d
-            tip = r*(d*g.uniform(.41,1.12)+(0,0,g.uniform(.18,.92)))
-            cliff.card(cover,k-e,k+e,tip,"moss",bow=.22*r,
-                       col=g.uniform(.47,.91),N=(0,0,1))
-            cliff.card(cover,k+e*.52,k-e*.52,tip*.76+e*.48,"weed2",
-                       col=.53,N=(0,0,1))
+        # Short fans rooted at the actual shoulder. Let one spray bend
+        # down around it and the other rise obliquely out of the crack.
+        for i in g.choice(len(u),3,replace=False):
+            d = unit(p[1,i]-[x,y,p[1,i,2]])
+            e = np.array([-d[1],d[0],tilt+skew])*r*g.uniform(.21,.46)
+            k = p[1,i]-.09*r*d
+            tip = r*(g.uniform(.24,.41)*d-(0,0,g.uniform(.39,.82)))
+            cliff.card(cover,k-e,k+e,tip,"moss",bow=.14*r,
+                       col=g.uniform(.47,.83),N=unit(d+(0,0,.46)))
+            shoot = r*(.26*d+(0,0,.59+tilt))+.64*e
+            cliff.card(cover,k+e*.64,k-e*.64,shoot,"weed2",
+                       col=.53,N=unit(d+(0,0,.68)))
 
 
 def _ford_toe(soil,sign,band,fine=False):
@@ -1164,12 +1200,15 @@ def _ford_toe(soil,sign,band,fine=False):
         for j in range(3):
             angle = g.uniform(-1.45,1.45)
             d = np.array([-sign*math.cos(angle),math.sin(angle),0])
-            e = np.array([-d[1],d[0],0])*g.uniform(.031,.095)
-            tip = d*g.uniform(.057,.14)+(0,0,g.uniform(-.035,.072))
-            cliff.card(c,a-e,a+e,tip,"moss",bow=g.uniform(.018,.049),
-                       col=g.uniform(.56,.95),N=(0,0,1))
-            cliff.card(c,a-e*.46,a+e*.46,tip*.5+(0,0,g.uniform(.04,.093)),
-                       "weed2" if j else "tuft",col=.64,N=(0,0,1))
+            # Narrow, twisted sprays break up the lip. The wide blade
+            # bends down the bank, its neighbour turns up into the light.
+            e = np.array([-d[1],d[0],.58*math.sin(3*angle)])*g.uniform(.022,.052)
+            tip = d*g.uniform(.035,.072)-(0,0,g.uniform(.041,.093))
+            cliff.card(c,a-e,a+e,tip,"moss",bow=g.uniform(.021,.036),
+                       col=g.uniform(.43,.77),N=unit(d+(0,0,.58)))
+            shoot = .43*tip+.62*e+(0,0,g.uniform(.082,.134))
+            cliff.card(c,a-e*.67,a+e*.67,shoot,
+                       "weed2" if j else "tuft",col=.64,N=unit(d+(0,0,1)))
     return rock_grain(m)
 
 
@@ -1194,7 +1233,7 @@ def _cord_silt(sign):
                                       (.054,mid-.011),(.091,mid-.164))]).transpose(1,0,2)
             p[[0,-1],:,2] -= .17
             m.grid(SILT,p,p[:,:,:2]/4,g.uniform(.037,.17,p.shape[:2])[...,None]*(1.,.81,.51),back=sign<0)
-            for q,k in enumerate(g.choice(np.arange(1,8),4,replace=False)):
+            for q,k in enumerate(g.choice(np.arange(1,8),3 if j%4==3 else 4,replace=False)):
                 _ford_grit(m,g,sign*x[k],ys[k],mid[k],
                            g.uniform(.032,.062),q==0)
                 a,b = p[k,2],p[k,g.choice([1,3])]
@@ -1348,7 +1387,7 @@ def water_lip(p,seed,high):
             # collect at the heel of the tallest projecting flakes.
             for k in g.choice(np.arange(1,7),2,replace=False):
                 chip=r[3,k]
-                _ford_grit(m,g,*chip,g.uniform(.012,.028),False)
+                _ford_grit(m,g,*chip,g.uniform(.012,.028),False,rounded=False)
                 if g.random()<.64:
                     a=chip+.004*up
                     w=tangent*g.uniform(.021,.046)
@@ -1458,4 +1497,54 @@ def shade_ferns(soil,sign,band):
         if z>soil(x,y):
             at=np.array([x,y,z])-.039*np.array([-.74*sign,.68,.32])
             _shade_crown(m,g,at,size,a,n)
+    return m
+
+
+def seam_roots(beds, seed, shoots=9, reach=1.34, min_height=3.65):
+    """Fine branching roots in the rain cracks of a steep rock face.
+
+    Use the face meshes in place coordinates, joint running up Z, rain
+    coming from +Y. Each shoot starts on a forward triangle of a bed.
+    """
+    import roots_ay as roots
+    from stock import SLATE,ORT
+    m,g=Mesh(),bays.rng(f"split fern {seed}")
+    cover=bays.m_cover(m)
+    p=np.concatenate([q for bed in beds for mat in (SLATE,ORT)
+                      for q,*_ in bed.parts.get(mat,())])
+    a=p.mean(1)
+    x,y,z=a.T
+    ok=(z>min_height)&(y>3.13)&(abs(x)>.57)&(abs(x)<3.51)
+    choices=np.flatnonzero(ok)
+    out=np.array([0.,1.,0.])
+    for j in range(shoots):
+        if not len(choices):
+            break
+        target=g.choice(choices)
+        d=np.linalg.norm((a[:,[0,2]]-a[target,[0,2]])*[1.,.49],axis=1)
+        group=choices[d[choices]<.19]
+        i=group[y[group].argmax()]
+        root=a[i]
+        choices=choices[d[choices]>.48]
+        height=min(reach*g.uniform(.45,1.06),(root[2]-2.99)/1.34)
+        sign=g.choice([-1,1])
+        t=np.linspace(0.,1.,12)
+        path=root+np.stack([sign*(.23*t+.054*np.sin(7*t)),
+                            .19*(1.-np.exp(-16*t))+.082*np.sin(3*t),
+                            .091*np.sin(8*t)*np.exp(-7*t)-height*t],1)
+        path[0]-=.043*out
+        roots._root(cover,path,.026*(1.-.91*t),5,j,.61)
+        _spill(m,g,root,out,g.uniform(.19,.36),height*.87)
+        for k in (2,5,7):
+            u=np.linspace(0.,1.,6)
+            drift=sign*(.22 if k==5 else -.19)
+            tip=path[k]+np.stack([drift*u+.023*np.sin(6*u),
+                                   .076*np.sin(4*u),-height*u*g.uniform(.29,.65)],1)
+            roots._root(cover,tip,.011*(1.-.94*u),3,k,.77)
+            if k==5:
+                roots._ivy(m,g,tip[1],out,.114,height*.38)
+            else:
+                r=np.array([.053,0.,0.])
+                roots.lock(cover,tip[2]-r,tip[2]+r,tip[-1]-tip[2],
+                           "beard",bow=.026,N=out,col=.82)
     return m

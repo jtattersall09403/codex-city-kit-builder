@@ -74,6 +74,8 @@ def outside():
                 face=P.PIECES[f"AyGeminFold{side}{band}"]
                 P.put("AySplitScale"+side,lambda:G.cleft_weather(face,sign,7),0,0)
             P.put(f"AyGeminPits{side}{band}",lambda s=sign,b=band:G.fold(s,b,pits=True),0,0,0)
+        beds=[P.PIECES[f"AyGeminFold{side}{b}"] for b in range(3)]
+        P.put("AyRainSeam"+side,lambda:G.seam_roots(beds,114+sign),0,0)
         for j in range(2):
             P.put(f"AyGeminThreads{side}{j}",lambda j=j,sign=sign: G.ribs(sign,2.5+7*j,9.5+7*j),0,0)
         P.put(f"AyGeminShingle{side}",lambda sign=sign: G.shingle(soil,sign),0,0)

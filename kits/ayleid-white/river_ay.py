@@ -36,10 +36,20 @@ def _till(m, half, colour):
         for i in (-1,1):
             craft.member(m,(x,.126*i,.206),(x,.126*i,.607),.246,.046,W,"board1",
                          up=(1,0,0),seed=i+7,col=colour*.83)
-        # Bronze shoes bolt the shelf to each stone at the inner edge of the flute.
-        craft.bent(m,[(side*(half+.16),.026,.38),(side*(half+.156),.026,.184),
-                      (side*(half+.12),.026,.163),(side*(half-.14),.026,.163)],
-                   .042,.016,BRONZE,"strap",up=(1,0,0),col=.69)
+        # Twin knees seat in the flutes and bear under the two shelf boards.
+        # The cross strap turns up over both edges within the exposed end.
+        seat = side*(half+.052)
+        for hand in (-1,1):
+            y = hand*.135
+            craft.bent(m,[(side*(half+.208),y,.361),(side*(half+.176),y,.196),
+                          (side*(half+.14),y,.139),(side*(half+.025),y,.139)],
+                       .044,.020,BRONZE,"strap",up=(1,0,0),col=.68)
+            craft.pin(m,(side*(half+.216),y,.318),(side*(half+.189),y,.318),
+                      .009,BRONZE,"worn",heads=(False,True))
+        craft.bent(m,[(seat,y,z) for y,z in ((-.271,.214),(-.271,.171),
+                   (-.251,.1555),(.251,.1555),(.271,.171),(.271,.214))],
+                   .055,.014,BRONZE,"strap",up=(0,1,0),col=.77)
+        craft.pin(m,(seat,-.278,.193),(seat,.278,.193),.009,BRONZE,"worn")
     craft.member(m,(-half,0,.624),(half,0,.624),.51,.05,W,"board0",col=colour)
     for z in (.221,.406):
         craft.member(m,(-half+.034,0,z),(half-.034,0,z),.473,.022,W,
@@ -297,19 +307,57 @@ def plinth(w=1.24, d=1.14, height=.78, colour=.91):
     return m
 
 
+def _counter_lip(m,w,d,colour,g):
+    """Vary the outer arris only. Keep the entire goods plane at .93."""
+    a,b = w/2+.02,d/2+.02
+    corners = np.array([[-a,-b],[a,-b],[a,b],[-a,b]])
+    top = corners-.012*np.sign(corners)
+    for i,start in enumerate(corners):
+        end = corners[(i+1)%4]
+        length = np.linalg.norm(end-start)
+        n = max(6,round(length/.105))
+        u = np.linspace(0,1,n+1)
+        u[1:-1] += g.uniform(-.38,.38,n-1)/n
+        wear = .002+.009*g.random(n+1)**2
+        wear[g.integers(1,n)] = .019
+        wear[[0,-1]] = .009
+        outer = start+u[:,None]*(end-start)
+        inner = top[i]+u[:,None]*(top[(i+1)%4]-top[i])
+        edge = outer-(outer-inner)*wear[:,None]*36
+        P = np.array([np.c_[outer,np.full(n+1,.866)],
+                      np.c_[edge,.919-wear],np.c_[inner,np.full(n+1,.93)]])
+        uv = np.stack(np.broadcast_arrays(length*u,P[:,:,2]),-1)/bays.TILE[WORN]
+        tone = colour*np.outer([.54,.97,1.08],1-17*wear)
+        m.grid(WORN,P,uv,tone)
+    m.quad(WORN,*[(*p,.93) for p in top],None,colour)
+    m.quad(WORN,*[(*p,.866) for p in corners[::-1]],None,.6*colour)
+
+
 def weighing(w=2.35, d=.82, colour=.84):
     """A lintel on two capitals. Its recessed lower board stays clear of high water."""
-    m = Mesh()
+    m,g = Mesh(),bays.rng("weighing stone")
     for x in (-w*.33,w*.33):
-        bays.spun(m,(x,0,0),[(.29,-.04,"plain"),(.31,.06,"plain"),(.22,.16,"mould"),
-            (.19,.53,"flutes"),(.26,.59,"plain"),(.32,.66,"knots"),(.33,.73,"mould")],18,col=colour)
+        # Scour the projecting foot, keeping the joint to the shaft fixed.
+        angle = np.linspace(0,math.tau,19)
+        radial = np.stack([np.cos(angle),np.sin(angle)],1)
+        loss = g.uniform(.002,.019,19)
+        loss[g.integers(18)] = .036
+        loss[-1] = loss[0]
+        foot = np.array([np.c_[x+r*radial[:,0],r*radial[:,1],z+0*angle]
+                         for r,z in ((.29,-.04),(.31-loss*.5,.047-loss*.44),
+                                     (.301-loss,.081-loss*.71),(.22,.16))])
+        uv = np.stack(np.broadcast_arrays(.30*angle,foot[:,:,2]),-1)/bays.TILE[WORN]
+        m.grid(WORN,foot,uv,colour*np.outer([.31,.66,1.08,.91],1-loss*13))
+        bays.spun(m,(x,0,0),[(.22,.16,"plain"),(.19,.53,"flutes"),(.26,.59,"plain"),
+                  (.32,.66,"knots"),(.33,.73,"mould")],18,col=colour)
         _calyx(m,x,.46,.203,.322,.224,12,colour)
         m.solid((x,0,.36),(.49,.49,.72))
+    end = w*.33-.245
     for i in (-1,1):
-        craft.member(m,(-w*.34,i*.135,.19),(w*.34,i*.135,.19),.26,.055,W,"board1",seed=i+2)
+        craft.member(m,(-end,i*.135,.19),(end,i*.135,.19),.26,.055,W,"board1",seed=i+2)
     _till(m,w*.33-.348,colour)
     slab(m,TRIM,-w/2,-d/2,w/2,d/2,.72,.875,.018,colour,under=True,row=bays.band("script"))
-    slab(m,WORN,-w/2-.02,-d/2-.02,w/2+.02,d/2+.02,.866,.93,.012,colour,under=True)
+    _counter_lip(m,w,d,colour,g)
     m.solid((0,0,.825),(w,d,.21))
     return m
 

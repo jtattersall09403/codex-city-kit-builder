@@ -58,6 +58,19 @@ def outside():
                                  (1.26,-10.76,9.04,1.52),(9.41,-13.51,3.58,1.42))):
         P.put(f"AyYardWay{i}",lambda i=i,w=w,d=d: A.lane(w,d,i),x,y,G)
     P.put("AyCreekWay",A.bend,-6.19,-15.91,G,-.47)
+    # Walk the margins with the grass on the left, leaving breaks
+    # opposite the landing and the two approaches to the market.
+    soil=ground.sampler("arches")
+    for i,(a,b,rush) in enumerate((
+            ((-6.84,-11.61),(-6.84,-6.28),.48),
+            ((-1.42,-6.23),(-6.93,-6.23),.34),
+            ((-1.26,-10.33),(-1.26,-7.28),.27),
+            ((-6.08,-15.87),(-3.97,-11.53),.25),
+            ((-3.97,-11.53),(-2.31,-8.13),.16),
+            ((1.24,-5.37),(1.24,-10.44),.27),
+            ((2.88,-9.13),(2.88,-5.09),.21),
+            ((-7.08,-10.85),(-5.09,-10.85),.34))):
+        P.put(f"AyPathWrack{i}",lambda i=i:porch_ay.wayside(a,b,soil,i,rush=rush),0,0)
     P.put("AyQuayWay",lambda: A.lane(2.1,5.69,77),-9.16,-11.94,G)
     import river_ay
     river_ay.yard(P,5.65,-7.05,G)
