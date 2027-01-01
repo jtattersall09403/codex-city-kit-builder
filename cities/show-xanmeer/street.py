@@ -68,10 +68,10 @@ def outdoors():
     # the street above it
     z = Q+S
     for x, width, seed in ((-11,2.15,5),(-8.85,2.87,11)):
-        P.put(ruins.split_flags,(x*U,Y1+3*U-.28,z),0.,w=u(width),
-              d=round(Y2-Y1-3*U+.34,4),size=.91,seed=seed,chipped=True)      # before the cooks, where everybody walks: laid stone by stone
+        P.put(outside.flags,(x*U,Y1+3*U-.28,z),0.,w=u(width),
+              d=round(Y2-Y1-3*U+.34,4),size=.94,seed=seed,worn=1.09,joint=.014,earth=(.19,.21,.09))      # before the cooks, where everybody walks: laid stone by stone
     for x0, x1 in ((-3.42, WF[0]/U), (WF[1]/U, 11)): P.put(outside.paving, (x0*U, Y1+3*U-.28, z), 0., w=u(x1-x0), d=round(Y2-Y1-3*U+.34, 4), seed=2)
-    P.put(outside.paving, (-5.98*U, Y1+5.22, z-.004), 0., w=u(2.56), d=round(Y2-Y1-5.17, 4), seed=3)
+    P.put(outside.flags, (-5.98*U, Y1+5.22, z-.004), 0., w=u(2.56), d=round(Y2-Y1-5.17, 4), seed=3)
     for x in (-5.98, -3.42): P.put(outside.parapet, (x*U+(0 if x < -5 else .34), Y1+5.4, z), -math.pi/2, L=5.1, h=.62, w=.34, seed=4)
     # the second row: the cooks' open front, the elder's house beside the water, a garden step, the upper stair
     P.put(outside.loggia, (-11*U, Y2, z), 0., L=u(7.4), d=u(3), crown='wave', bays=4, seed=5)
@@ -123,7 +123,13 @@ def outdoors():
     for i, (x, y, zz, n) in enumerate(beds):
         if zz != z: continue
         for g_ in (-1,): P.put(outside.wall_creeper, (x*U+g_*n/2*U, y+g_*(.475-.20), zz), 0. if g_ < 0 else math.pi, L=u(n*.7), h=.50, seed=i+3*(g_ > 0), full=.35)       # ivy over the rims
-    for x, y, zz in ((-8.4, Y1+3.9, z), (.6, Y1+4.0, z), (-6.2, Y2+3.8, z3), (-.6, Y2+3.9, z3), (-8.0, Y3+3.7, z3+S)): P.put(outside.flue, (x*U, y, zz), .0)
+    for x, y, zz in ((-10.25, Y1+3.66, z), (.6, Y1+4.0, z), (-6.2, Y2+3.8, z3), (-.6, Y2+3.9, z3), (-8.0, Y3+3.7, z3+S)): P.put(outside.flue, (x*U, y, zz), .0)
+    # Two planting pockets with a lower dividing course between the soil beds.
+    for i,(x_,length) in enumerate(((-17.22,1.39),(-15.55,1.79))):
+        P.put(outside.bed,(x_,Y1+3.60,z),0.,L=length,w=1.35,h=.48-.08*i,seed=13+i)
+        P.put(outside.weeds,(x_,Y1+3.6,z+.374-.08*i),0.,w=length-.58,d=.69,n=12,seed=59+i,broad=True)
+        P.put(outside.wall_creeper,(x_+.49,Y1+4.25,z-.04),math.pi,L=.94,h=.57-.08*i,full=.91,face=.095,seed=24+i,stems=True)
+        P.plants.append(dict(id='sprouts-'+str(i),kind='fern',at=[x_-.24,Y1+3.41,z+.37-.08*i],tall=.46))
     for x, y, zz, w_, l_, dye, q in ((9.0, Y1+3.6, z, 3.4, 2.6, 'red', 1), (-3.6, Y2+3.4, z3, 3.4, 2.6, 'jade', 2), (-3.0, Y3+5.0, z3, 4.0, 3.0, 'straw', 3)): P.put(shade, (x*U, y, zz), .0, w=w_, l=l_, dye=dye, seed=q)
     P.put(outside.wall_creeper, (-10.4*U, Y3+3*U+.1, z3+.5), math.pi, L=3.2, h=S, seed=4, full=.8) if False else None; P.put(ladder, (-5.55*U, Y3-.25, z3), math.pi, h=S)
     # the flanks, where no house shows its side
@@ -135,6 +141,8 @@ def outdoors():
     for x, y, zz, L, q in ((-10.6, Y1, Q, 2.6, 1), (.6, Y1, Q, 2.0, 2), (9.0, Y1, Q, 3.0, 3), (-9.0, Y2, z, 3.4, 4), (.6, Y2, z, 2.2, 5), (8.4, Y2, z-.50, 3.2, 6), (-8.6, Y3, z3, 3.0, 7)): P.put(outside.wall_creeper, (x*U, y-.16, zz+.55), 0., L=L, h=S, seed=q, full=.95)
     for x, y, zz, L, q in ((-6.4, Y2, z, 2.8, 8), (-4.6, Y2, z, 2.2, 9), (-1.6, Y2, z, 2.4, 10), (-7.0, Y1, Q, 2.6, 11), (-2.4, Y1, Q, 2.4, 12), (5.2, Y1, Q, 2.8, 13), (-8.0, Y2, z, 2.8, 16), (-9.9, Y2, z, 2.6, 17), (1.9, Y1, Q, 2.2, 18)): P.put(outside.wall_creeper, (x*U, y-.16, zz+.55), 0., L=L, h=S, seed=q, full=1.0, long=q % 3 == 0)
     P.put(shade, (-3.55*U, Y2-1.9, z), .0, w=3.0, l=2.4, dye='red', seed=5)
+    P.put(fittings.garments,(-3.55*U,Y2-3.09,z+2.13),math.pi,L=3.02,
+          what=(('red',.93),('straw',.63),('jade',.8),('dun',.59),('red',.82)),seed=38)
     for x, y, zz, q in ((-10.4*U, RIVER+2.2, Q, 1), (-7.0*U, RIVER+2.0, Q, 3), (9.7*U, Y1-1.6, Q, 2)): P.put(outside.blocks, (x, y, zz), .15*q, nx=2, ny=1, nz=2, seed=q+4)
     for x, y, a_, q in ((-9.9*U, RIVER+4.9, .5, 1), (-8.3*U, RIVER+4.6, 1.2, 2)): P.put(relics.sledge, (x, y, Q), a_, load=q == 1, seed=q)
     for x, y, q in ((-8.6*U, RIVER+3.4, 1), (-6.0*U, RIVER+2.6, 2)): P.put(ruins.grit, (x, y, Q), q, w=3.4, d=2.2, n=60, seed=q)
@@ -164,7 +172,7 @@ def outdoors():
     # Storage against the piers leaves both entrances and the sunny strip clear.
     for x,k,n,a in ((-15.78,'baskets',2,-.19),(-13.59,'jars',3,.12),(-8.97,'wood',5,.06)):
         P.put(fittings.stock,(x,Y2-1.,z+.014),a,kind=k,n=n,seed=76)
-    P.put(fittings.drying_line,(-14.94,Y2+.08,z+2.45),0.,L=2.91,n=9,seed=16)
+    P.put(fittings.drying_line,(-14.94,Y2+.08,z+2.69),0.,L=2.91,n=9,seed=16)
     # the walk before the cooks: beds along the well, ivy on its walls, a stone table, what the hamlet keeps against the wall
     for x_, y_ in ((-6.06*U, Y1+.02), (5.10*U, Y2+.02)): P.put(outside.paving, (x_-.30, y_, (z if x_ < 0 else z3)-.006), 0., w=.66, d=5.44, seed=7)      # what shuts the joint of roof and parapet
     for x_, y_, L_, q_ in ((-5.98*U-.56, Y1+3.55, 3.4, 61), (-5.98*U-.56, Y1+.9, 1.5, 62), (-3.42*U+.60, Y1+3.9, 2.6, 63)):
@@ -181,7 +189,7 @@ def outdoors():
     for x_, y_, zz_, a_, w_, d_, n_, q_ in ((-8.9*U, Y2-.45, z, 0., 5., .5, 30, 1), (-6.9*U, Y2-3.1, z, .05, 5., .9, 30, 2), (-3.4*U, Y2-1.6, z, 0., 4.2, 1.6, 20, 3), (-4.4*U, RIVER+6.1, Q, 0., 5., 2.4, 20, 4), (.6*U, RIVER+6.3, Q, 0., 5., 2.6, 20, 5), (4.*U, Y1+4.4, z, 0., 5., 2.4, 20, 6), (-1.5*U, Y3+2.2, z3, 0., 5., 2.4, 20, 7)): P.put(outside.weeds, (x_, y_, zz_+.006), a_, w=w_, d=d_, n=n_, seed=q_)
     ox, oy = -7.55*U, Y2-3.35; P.put(fittings.oven, (ox, oy, z), .06, courses=True)
     for dx, dy, w_, d_, mu, q_ in ((-1.0, -.95, 2.1, .55, .30, 1), (-1.25, -.55, .60, 1.3, .22, 2), (.62, -.60, .60, 1.4, .30, 3), (-.9, .55, 1.8, .40, .05, 4)): P.put(ruins.moss_skin, (ox+dx, oy+dy, z-.004), 0., way=[(d_, 0), (0, 0)], L=w_, much=mu, thick=.040, seed=70+q_)      # moss round its foot, where the washing water runs
-    for dx, dy, w_, d_, n_, q_ in ((0., -.85, 2.2, .5, 26, 1), (-.95, 0., .5, 1.6, 26, 2), (.95, 0., .5, 1.6, 26, 3), (-2.3, 1.2, 3.4, 1.4, 26, 4), (1.9, 1.5, 3.6, 1.2, 30, 5), (-1.6, 2.9, 4.6, .4, 30, 6)): P.put(outside.weeds, (ox+dx, oy+dy, z+.004), 0., w=w_, d=d_, n=n_, seed=80+q_, broad=True)
+    for dx, dy, w_, d_, n_, q_ in ((0., -.85, 2.2, .5, 26, 1), (-.95, 0., .5, 1.6, 26, 2), (.95, 0., .5, 1.6, 26, 3), (-2.3, 1.2, 3.4, 1.4, 26, 4), (1.9, 1.5, 3.6, 1.2, 30, 5), (-1.6, 2.9, 4.6, .4, 30, 6)): P.put(outside.weeds, (ox+dx, oy+dy, z+.004), 0., w=w_, d=d_, n=n_//2, seed=80+q_, broad=True)
     for x_, y_, L_, mu, q_ in ((-10.2*U, Y2-2.2, 2.6, -.12, 1), (-8.6*U, Y2-.75, 2.4, -.05, 2), (-6.4*U, Y2-2.1, 2.4, -.10, 3), (-9.6*U, Y2-3.3, 2.2, .05, 4)): P.put(ruins.moss_skin, (x_, y_, z-.004), 0., way=[(.8, 0), (0, 0)], L=L_, much=mu, thick=.022, seed=90+q_)
     for x_, y_, a_, L_, q_ in ((-5.98*U-.98, Y1+5.1, -math.pi/2, 3.0, 11), (-5.98*U-.02, Y1+5.27, math.pi, 1.5, 12)): P.put(outside.wall_creeper, (x_, y_, z-.02), a_, L=L_, h=.50, seed=q_, full=.75, face=.02)      # ivy over the walls of the beds
     # A broad shelf along the north lip of the bed for fruit.
@@ -195,7 +203,7 @@ def outdoors():
     for x in (-17.15,-13.72,-10.59,-7.37):
         P.put(ruins.moss_skin,(x-.77,Y2-.59,z-.009),0.,L=1.56,
               way=((.55,0.),(0.,0.)),much=.42,thick=.045,seed=int(-x),ragged=True)
-        P.put(outside.weeds,(x,Y2-.37,z+.002),0.,w=1.15,d=.35,n=17,broad=True,seed=int(-x))
+        P.put(outside.weeds,(x,Y2-.37,z+.002),0.,w=1.15,d=.24,n=8,broad=True,seed=int(-x))
     # the roof before the shrine, where what is dried and mended lies out
     for k_, n_, x_, y_, a_, q_ in (('baskets', 3, -.9*U, Y2+4.9, .05, 121), ('jars', 3, .9*U, Y2+4.9, 0., 122), ('bales', 3, -4.6*U, Y2+5.3, .1, 123), ('wood', 4, 2.0*U, Y2+4.7, 0., 124), ('crates', 2, -2.1*U, Y2+5.4, -.1, 125)): P.put(fittings.stock, (x_, y_, z3+.01), a_, kind=k_, n=n_, seed=q_)
     P.put(fittings.reed_mat, (.2*U, Y2+3.3, z3+.006), .1, w=2.4, d=1.4, seed=126); P.put(outside.rack, (1.9*U, Y2+3.0, z3), .2, L=2.0, seed=127); P.put(fittings.low_table, (-1.4*U, Y2+3.9, z3+.01), .1, L=1.9, w=.4, h=.44, seed=128)
@@ -207,7 +215,7 @@ def outdoors():
     for a, b, zz, n, q in (((WF[0]+.25, Y1+1.0), (WF[1]-.25, Y1+1.0), Q, 5, 1), ((WF[0]+.25, Y2+1.0), (WF[1]-.25, Y2+1.0), z, 5, 2), ((-10.8*U, Y1-.30), (-9.9*U, Y1-.30), Q, 4, 3), ((1.7*U, Y1-.30), (3.1*U, Y1-.30), Q, 5, 4), ((5.0*U, Y1-.3), (10.8*U, Y1-.3), Q, 6, 6), ((8.2*U, Y2-.25), (10.8*U, Y2-.25), z, 7, 7), ((1.9*U, Y2-.28), (3.1*U, Y2-.28), z, 4, 8), ((-10.8*U, Y3-.3), (-6.*U, Y3-.3), z3, 6, 9), ((.6*U, Y3+1.35), (1.4*U, Y3+1.35), z3, 4, 10), ((3.2*U, Y3+1.35), (7.4*U, Y3+1.35), z3, 7, 11), ((-10.8*U, RIVER+.72), (10.6*U, RIVER+.72), Q, 9, 12)): seam(P, a, b, zz, n, q)
     seam(P, (-10.6*U, Y2-.10), (-4.2*U, Y2-.10), z, 9, 13, (.22, .42)); seam(P, (-10.6*U, Y1+3*U+.25), (-5.0*U, Y1+3*U+.25), z, 8, 16, (.25, .45))
     P.plants = [q_ for q_ in P.plants if all(math.hypot(q_['at'][0]-x_, q_['at'][1]-y_) > .62 or abs(q_['at'][2]-Q) > .5 for x_, y_ in ((4.4, -8.5), (2.8, -8.4), (-.6, -8.5), (2.2, -8.5)))]      # nothing grows through a basket
-    P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-5.5*U, RIVER+4.6, Q+1.7), (9, RIVER+5.5, 2.9), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-9.90*U, Y2-2.28, z+1.65), (fx-5, Y2-2.70, z-.19), 18), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from across the river': ((-29, RIVER-15, 15.), (1, 0, 4.5), 28), 'across the court': ((-3.5, Y3+11., z3+1.7), (-18, Y3+5, z3+.9), 20), 'over the roofs': ((sx+2.5, o-2.55, top+1.7), (-1, RIVER+4, 3), 18)}
+    P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-5.5*U, RIVER+4.6, Q+1.7), (9, RIVER+5.5, 2.9), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-9.77*U, Y2-2.37, z+1.70), (fx-5, Y2-3.25, z-.18), 18), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from across the river': ((-29, RIVER-15, 15.), (1, 0, 4.5), 28), 'across the court': ((-3.5, Y3+11., z3+1.7), (-18, Y3+5, z3+.9), 20), 'over the roofs': ((sx+2.5, o-2.55, top+1.7), (-1, RIVER+4, 3), 18)}
     P.z, P.z3, P.top, P.o, P.fx = z, z3, top, o, fx; return P
 
 

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street 92 after close comparison. Rebuild the foreground planting bed in street.py, hang cloth and soften the paving.
+**In hand** — Middle street revision three in street.py. Draw, then rebuild records and check the walk.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
