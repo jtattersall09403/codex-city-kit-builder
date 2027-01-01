@@ -294,7 +294,7 @@ def osiers(N=2048, metres=1.6, seed=11, tones=((126, 106, 82), (100, 84, 65), (1
     for j in range(OSIERS):
         n = int(g.integers(rods[0], rods[1]+1)); mid = (j+.5)*b; lie = np.sort(g.uniform(-.28, .28, n)*.3+np.linspace(-.28, .28, n)*.8)
         for k in g.permutation(n):
-            r0 = b*g.choice([g.uniform(.085, .115), g.uniform(.150, .195)]); end = g.uniform(0, N); d = (x-end) % N; thick = 1.18-.55*d/N                          # its butt at one end, its tip under the next one's butt
+            r0 = b*g.uniform(.115, .170); end = g.uniform(0, N); d = (x-end) % N; thick = 1.18-.55*d/N                          # its butt at one end, its tip under the next one's butt
             r = r0*thick*(1+.07*wave(3, 14)+.16*np.clip(wave(9, 22)-1.3, 0, 1)); cy = mid+b*(lie[k]+.07*wave(1, 3)+.035*wave(4, 11)); cy = np.clip(cy, j*b+r+3, (j+1)*b-r-4)
             lift = g.uniform(0, .9)*r0+.7*r0*wave(1, 5)+r0*1.1*np.exp(-d/(N*.03)); rows = np.arange(j*b, (j+1)*b)
             q = (rows[:, None]-cy[None])/np.maximum(r[None], .6); on = (np.abs(q) < 1) & (d[None] > 3); up = np.sqrt(np.clip(1-q*q, 0, 1)); z = np.where(on, lift[None]+up*r[None]*1.2, -1e9); see = z > Z_[rows]
