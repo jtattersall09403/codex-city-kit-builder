@@ -443,7 +443,7 @@ def roof(m, h, z, inside=False, seed=0):
         if h.stuff == "charred":          # boarded over, and the smoke of the fire on it
             g_ = np.array([[S(u, d)+normal(u, d)*.006 for u in np.linspace(0, 1, 5)] for d in np.linspace(0, .999, 9)])          # black behind the butts, where the day came through
             f_ = np.cross(g_[4, 3]-g_[4, 2], g_[5, 2]-g_[4, 2]) @ -normal(.5, .5) > 0
-            m.grid(DARK.mat, g_, np.stack(np.broadcast_arrays(np.linspace(0, 2, 5)[None], np.full((9, 1), float(DARK.v("board0", .5)))), -1), np.full((9, 5, 3), .05), False, flip=not f_)
+            m.grid(PLASTER, g_, np.stack(np.broadcast_arrays(np.linspace(0, 2, 5)[None], np.linspace(0, 1, 9)[:, None]), -1), np.full((9, 5, 3), .02), False, flip=not f_)
             cover.sarking(m, S, normal, DARK, (0., .999), board=.085, col=np.array([.92, .80, .68]), seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)))
             return
         cover.soffit(m, S, normal, WATTLE, [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], col=tint_*soot, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)), tint=tone, **(dict(step=.20, loose=1.2) if np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62 else {}))
@@ -497,6 +497,9 @@ def roof(m, h, z, inside=False, seed=0):
                         path = [path[0], *low, *path[1:]]
                     limb(m, path, r_, CHECKED if coal_ else wood, 8 if burnt else 7, 1. if coal_ else np.array([1.25, 1.06, .88]) if burnt else dark_, i*7+int(s*9))
             inward = unit(V(*(c-(a+b)/2), 0)*.6-Z)
+            if burnt:          # the plate the rafters' feet are let into, proud of the wall: no foot ends in the air
+                n_ = V(*unit(c-(a+b)/2), 0)*.07
+                craft.member(m, V(*a, z-.19)+n_, V(*b, z-.19)+n_, .16, .19, DARK, f"beam{i % 2}", up=Z, arris=.02, col=np.array([1.25, 1.06, .88]), seed=i+31)
             for t in range(1, len(lines)+1):
                 line = [f[t]+inward*(r0+.030)*(1 if burnt else -1) for f in fan]          # boarded, the pole runs under the rafters; thatched, the thatch lies on it
                 line[0], line[-1] = line[0]-V(*(unit(b-a)*.05), 0), line[-1]+V(*(unit(b-a)*.05), 0)

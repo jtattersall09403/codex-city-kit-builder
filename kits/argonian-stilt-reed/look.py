@@ -48,7 +48,7 @@ def main():
     D = pickle.loads(Path(pkl).read_bytes())
     import bpy
     room, hour = D.get("room"), D.get("hour", "day")
-    S = Stage(D["skins"], cutout=("SrReed", "SrCloth", "SrWattle", "SrYarn", "SrHung", "SrNet", "SrFlake"), maps=D["maps"], both=("water", "ground", "_block"))
+    S = Stage(D["skins"], cutout=("SrReed", "SrCloth", "SrWattle", "SrYarn", "SrHung", "SrNet", "SrSeine", "SrFlake"), maps=D["maps"], both=("water", "ground", "_block"))
     el, (energy, colour, low, high, sky) = HOURS[hour][0], HOURS[hour][1:]
     sun = next(o for o in bpy.data.objects if o.type == "LIGHT")
     bg = S.s.world.node_tree.nodes["Background"]

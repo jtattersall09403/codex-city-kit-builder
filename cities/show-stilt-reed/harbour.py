@@ -275,7 +275,7 @@ def east(s, g):
     s.put("MastB", lambda: ship.mast(9.5, .18, -.12, None, seed=2), (20.4, .6, g(20, .6)), .2, "a leaning mast")
     s.put("MastC", lambda: ship.mast(8.5, .17, .06, None, seed=3), (14.6, -5.0, g(14.6, -5)), 1.2, "a mast, south")
     a, b, c = (V(12.9, 2.8, 8.0), V(19.6, .4, 7.4), V(15.0, -4.7, 7.0))
-    s.put("NetTent", lambda: handworn.slungnet(a, b, 2.1, 1.1, 4), (0, 0, 0), 0, "nets hung from the masts")
+    s.put("NetTent", lambda: handworn.seine([a, b], 1.35, 4, 1.07, .15, .7, every=0, col=(.66, .56, .44)), (0, 0, 0), 0, "nets hung from the masts")
     s.put("Slip", lambda: shore.rungs(8.6, 2.6, 1.75, 1, .58), (*turned((-3.6, 0), 0., (12.0, -9.0)), -.95), 0., "the slip of logs")
     x, y = turned((7.4, 0), 0., (12.0, -9.0))
     s.put("Capstan", ship.capstan, (x, y, g(x, y)), 0, "the haul-wheel")

@@ -38,5 +38,12 @@
 | A stair to a roof ended in front of a parapet 0.75 m high | It goes as high as the parapet, a small deck lies over it, and steps go down behind |
 | A ladder on a gallery's face had its foot over the edge and its head under the eaves | A stage on legs for the foot and a gap in the rail at both floors (`burnt.gallery(gates=)`); the last one goes up inside, where only the eave of the thatch is kept (`roof="eave"`), through a hole in the watch's floor |
 | A flat cloth on four poles read as a board | `handworn.awning`: the cloth bellies between its corners, its edges draw in, creases run from each tie, patches show from below as well |
-| A net slung from a regular lattice read as a fence | `handworn.slungnet`: the knots are in the sheet, the cloth hangs in deep folds from a sagging head rope, in two thicknesses |
+| A net slung from a regular lattice, or drawn in folds by a formula, read as a fence or a cloth | `handworn.seine` and `seineheap` over `lite/netting.py`: one swag between two masts, let go and settled |
+| A net of true twine was gone from the picture thirty metres off | A sheet with twine twice as thick for its mesh (`SrSeine`, `net.fine(thick=.0092, mesh=.07)`), and the same for net bags seen across a room |
 | Round piles with bark mirrored down the middle | `handworn.hewn`: each axe cut is a flat with its own piece of grain. `works.jetty(post=)` takes it |
+| Mud laid with one tiled pebble sheet read as scales with a hard edge | `mire.bank` over a near-plain silt sheet: bent mapping, tint by height and wetness, one skin down under the water line |
+| Rafters let into a bent roof of boards showed as stubs short of the wall | Their lower points follow the boards' own bend, and a plate proud of the wall takes their feet |
+| Poles tied behind the rafters were hidden by the roof boards, and only their lashings showed | Under a boarded roof the poles run below the rafters, of a paler wood |
+| Chain links of eight sides read as hexagons | `handworn.links`: straight sides, half-round ends, thin bar |
+| A line of washing across the room was seen edge-on | Turned across the eye at the room's first view, each piece hung from two pegs |
+| A shaft with the marsh's own water in it read as a pale plate | Peat-black water of its own just over the water line, split props afloat in it |

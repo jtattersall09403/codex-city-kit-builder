@@ -12,7 +12,7 @@ import stock
 import weave
 from stock import *  # noqa: F403
 from stock import GOODS, REED, WOOD, YARN, Mesh, V, Z, chance, cover, craft, math, mesh, np, unit, works
-from lite import drape
+from lite import drape, netting
 from sheets import embers, masonry, metal, net, strand, weathered, wild
 
 # ------------------------------------------------------------------------------------------------- sheets
@@ -49,18 +49,20 @@ stock.PAINT.update({
     "SrBlind": (lambda: weathered.blind(cane=.0115, tie=.078, deep=1.9), 1.),
     "SrHearth": (lambda: masonry.stone(OLD, 2048), 2.),
     "SrRust": (lambda: metal.metal(metal.Metal(base=(58, 50, 47), bright=(112, 98, 90), skin=(40, 33, 31), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.58, gloss=.42, seed=33)), metal.METRES),
-    "SrNet": (lambda: net.net(1024, twine=(116, 104, 82)), 1.),
+    "SrNet": (net.fine, 1.),
+    "SrSeine": (lambda: net.fine(1024, 9, thick=.0092, mesh=.07), 1.),          # the same net for what hangs far off: thin twine is gone from a small picture of it
     "SrFlake": (lambda: weathered.flaked(rim=1.), 2.),
     "SrCoals": (lambda: embers.embers(seed=8, heat=.56, ash=.35), 1.)})
 stock.LOOKS["SrCoals"] = dict(gloss=10, spec=.05, glow=.9)
 stock.SIZE.update(SrCoal=2048, SrSear=2048, SrHearth=2048, SrBlind=2048, SrQuay=2048)
-stock.LOOKS.update({"SrSear": dict(gloss=26, spec=.24, solid="wood"), "SrCoal": dict(gloss=20, spec=.14, solid="wood"), "SrRiver": dict(gloss=30, spec=.25), "SrQuay": dict(gloss=24, spec=.22), "SrBlind": dict(gloss=20, spec=.2, solid="wood"), "SrHearth": dict(gloss=22, spec=.16), "SrRust": dict(gloss=20, spec=.16), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrFlake": dict(gloss=18, spec=.15, solid="wood", cutout=True)})
-stock.mesh.TILE.update({"SrCoal": 2., "SrSear": 2., "SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRiver": 2., "SrRust": .5, "SrNet": 1., "SrFlake": 2.})
+stock.LOOKS.update({"SrSear": dict(gloss=26, spec=.24, solid="wood"), "SrCoal": dict(gloss=20, spec=.14, solid="wood"), "SrRiver": dict(gloss=30, spec=.25), "SrQuay": dict(gloss=24, spec=.22), "SrBlind": dict(gloss=20, spec=.2, solid="wood"), "SrHearth": dict(gloss=22, spec=.16), "SrRust": dict(gloss=20, spec=.16), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrSeine": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrFlake": dict(gloss=18, spec=.15, solid="wood", cutout=True)})
+stock.mesh.TILE.update({"SrCoal": 2., "SrSear": 2., "SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRiver": 2., "SrRust": .5, "SrNet": 1., "SrSeine": 1., "SrFlake": 2.})
 RUSTY = craft.Stock("SrRust", {k: (a+.004, b-.004) for k, (a, b) in metal.ROWS.items()}, metal.METRES, "iron", whole=metal.EDGED)
 
 
 SKINNED = stock.BEAST
 CORK = craft.Stock("SrClay", dict(all=(.25, .37)), 4., "stone")
+KNOT = netting.stock("SrSeine")          # what is let go and settles
 
 
 # ------------------------------------------------------------------------------------------------- hewn timber
@@ -357,7 +359,7 @@ def knotted(m, P, fine=1.5, col=1., shift=0., across=None):
     down = np.r_[0, np.linalg.norm(np.diff(P, axis=0), axis=-1).mean(1).cumsum()]*fine
     if across:
         run = np.linspace(0, across/11, P.shape[1])
-    m.grid("SrNet", P, np.stack(np.broadcast_arrays(run[None]+shift, down[:, None]+shift), -1), col, True)
+    m.grid("SrSeine", P, np.stack(np.broadcast_arrays(run[None]+shift, down[:, None]+shift), -1), col, True)
 
 
 def netsack(r=.2, h=.6, seed=0, full=.75, neck=.16, floats=4, col=(1., .94, .82), spread=None):
@@ -624,6 +626,30 @@ def awning(w=2.8, l=2.0, high=2.6, fall=.40, seed=0, col=(.66, .60, .49), patche
             p, q = ring[i], ring[(i+1) % len(ring)]
             o = craft.unit(np.cross(q-p, Z))*.012
             craft.rope(m, [(p+q)/2-o, (p+q)/2+Z*.005, (p+q)/2+o], .0028, REED, sides=3, tail=False, col=.5)
+    return m
+
+
+def seine(hooks, drop=2., seed=0, slack=1.16, cell=.17, dense=.6, dip=.5, every=1.7, col=(1., .90, .74)):
+    """A seine hung up to dry from two hooks or more, its cork line along its head: settled twine (lite/netting.py).
+    dip: how far the line it is tied up to gives between its hooks; every: how far apart it is tied to that line; 0: to its two ends only, one swag and no line."""
+    m = Mesh()
+    P = [np.asarray(hooks[0], float)]
+    for a, b in zip(hooks, hooks[1:]):
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        line = [a+(b-a)*s-Z*4*dip*s*(1-s) for s in np.linspace(0, 1, 9)]
+        if every:
+            craft.rope(m, line, .016, REED, sides=5, tail=False, col=.8)
+        n = max(1, round(np.linalg.norm(b-a)/every)) if every else 1
+        P += [a+(b-a)*s-Z*4*dip*s*(1-s) for s in np.linspace(0, 1, n+1)[1:]]
+    netting.slung(m, P, KNOT, drop, REED, slack, col, seed, corks=WOOD, cell=cell, dense=dense)
+    return m
+
+
+def seineheap(w, d, high=.3, seed=0, cell=.09, dense=.9, col=(.95, 1.04, 1.16)):
+    """A seine let go on the ground, its cork line wound over it."""
+    m = Mesh()
+    netting.heap(m, (0, 0, 0), w, d, KNOT, high, rope=REED, corks=WOOD, col=col, seed=seed, cell=cell, dense=dense)
+    m.solid((0, 0, high*.35), (w*.7, d*.7, high*.7))
     return m
 
 
