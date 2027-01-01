@@ -40,6 +40,9 @@ def make(k):
     r.windows(h)
     if shop:
         r.shell("LakeTread",lake.shop_stair,(1.42,-.14,0),math.pi/2)
+        if i in (3,4):
+            r.shell("StepTrim"+str(i),lambda:lake.stair_iron(i),(1.42,-.14,0),math.pi/2)
+            r.shell("Pins"+str(i),lambda:lake.loft_pins(i==3))
         r.zone("B",(-2.,-2.6,2.6),(2.,2.6,5.3))
         r.held("bed","saxhleel bed","bed",W("w",.68,"B"),"above the stock",user=owner,must=True)
         r.held("strong","small chest","container",W("e",.81 if i in (0,1) else .67,"B"),"the day's takings",contents="valuables",lock=3,owner=owner)
@@ -124,6 +127,13 @@ def dress_room(r):
         d("Tools",lambda:hang.tools(1.18,i,tied=True),(-1.98,1.63,1.74),math.pi/2)
         d("Curtain",lambda:finery.curtain(1.66,1.34,seed=i),(0,-2.51,4.78),math.pi)
         d("MatTop",lambda:lodge.canemat(1.12,1.93,i),(.12,.16,2.615))
+        if i in (3,4):
+            d("WallFan",lambda:lake.fan(1.91,i),(1.97,.07,4.32),-math.pi/2)
+            d("Weave",lambda:hang.hanging(1.04,1.19,"indigo",seed=9*i),(1.97,.58,4.18),-math.pi/2)
+            if i==3:
+                d("Dry",lambda:hang.line(1.27,("herb","onion","herb"),5,seed=12),(1.97,-.96,4.09),-math.pi/2)
+            else:
+                d("Beads",lambda:lodge.hanks(1.23,n=4,seed=2,segments=22,sinkers=3),(1.97,-1.02,4.11),-math.pi/2)
         d("Shelf",lambda:hang.shelf(1.14,i,COAST),(-1.97,-.39,4.12),math.pi/2)
         d("Hanks",lambda:lodge.hanks(n=4,seed=i,segments=23,sinkers=1,long=(.35,.72)),(1.97,-1.07,1.85),-math.pi/2)
     elif i==6:

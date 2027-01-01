@@ -6,56 +6,54 @@
   "CraneHouse-right.jpg"
  ],
  "renders_sha": [
-  "392f49e53b402ea8a021ea1e3da3ae6f53941ebda8f1c7328b2abe23c6efbca1",
-  "d29223a5a02a847005a68e0d5084e1ea4d668dc1ad4f89accdc075d0527c12eb",
-  "0b0015c109e403a2f7f1de892890ccb0f995d5616de8dd66f3c21e9fd215f6e5",
-  "155fc8cd8dc6acf9abbaf1421a94aaa98e7aa29cca34740ee62bc07bdd7b06a8"
+  "02d06633559e0456f7661deae45488ca96e543d7417be3334319aafccd64ed9e",
+  "a9b39de5ff2e5e5c10211d81e37fda4f49603e2bfa3782577d11e0215d1f073b",
+  "e2bf5168d994ff91d7aaa4be213121be7151184ac1b29d7dfa3718bfdbbc6b52",
+  "f56b960d287c569439cd1fca99ca75a8491c8e1a693951380af173aea33ecc0a"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 96,
-   "says": "Bound knees, pulley, sun carving, fingered fringe and well framing sustain the detail of the lake crane and deck. Boards show less localized wear."
+   "score": 95,
+   "says": "Sheave, anchored chain, contrasting fabric and raised carving carry the detail across the room. The hatch edge is plainer."
   },
   {
    "render": 2,
    "score": 96,
-   "says": "Woven panel, riveted door, curled map and caged lamp give the entry the layered craft of the lake stalls. Floorboards along the load path are cleaner."
+   "says": "Woven hanging, door fittings, chart and lantern enrich the entry. Grain could vary more."
   },
   {
    "render": 3,
-   "score": 95,
-   "says": "The tied implements, separate slats and cords, patterned folds and forged hook stand up to the lake gear. The counter front is less worked than the deck edge."
+   "score": 97,
+   "says": "Tools have distinct shapes and lashings, and the pleated fabric has a fine rim, loops and hanging hardware."
   },
   {
    "render": 4,
    "score": 95,
-   "says": "Rope loops over real mesh, braced crockery shelf, curtain rings and cut ornaments fill the working wall. The net header and lower rails have less surface variation than the exterior bindings."
+   "says": "Coils, pegged rack and blind have comparable depth. The net header shows less surface detail."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Lit edge of lantern and knotted vertical timbers meet window header.",
+   "shows": "Lantern edge against upright wall planks over bound tool rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Angled knee has dark pins and a thick bundle of lashings at the beam.",
+   "shows": "Rope binding and pegs join brace and overhead girder by sloping chain",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Iron bands support pulley cheeks over carved sun and hanging chain.",
+   "shows": "Metal straps hold sheave above carved and painted sun panel",
    "wrong": [],
-   "small": [
-    "Short seams break the grain along the beam."
-   ]
+   "small": []
   },
   {
    "render": 1,
@@ -74,14 +72,14 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Tied hand tools over counter end with clear space beside curtain.",
+   "shows": "Chain ends on a wall fitting alongside the pleated drape and counter",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Pull cord hangs clear of bracketed pottery shelf above accessible chest.",
+   "shows": "Blind pull over the strapped chest beside a shelf of pots",
    "wrong": [],
    "small": []
   },
@@ -134,23 +132,23 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Lintel and deep frame over door with chart corner at right.",
+   "shows": "Deep roof timbers over framed door and chart",
    "wrong": [],
    "small": [
-    "Narrow black line over closed door."
+    "Similar grain runs along several adjacent upright boards."
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Caged light hangs beside bolted brace with two chain runs in front.",
+   "shows": "Lamp hangs beside lashed brace and chains above blind",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Ends of lashed tool handles below a short bracing timber.",
+   "shows": "Anchor chain slopes past joint pin and tied tool handles",
    "wrong": [],
    "small": []
   },
@@ -173,16 +171,14 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "Free end of chain in front of counter with writing goods under slatted window.",
+   "shows": "Pots flank a roll in a stand on counter below blind",
    "wrong": [],
-   "small": [
-    "No nearby cleat apparent for securing the free end."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "High board wall behind crate with edge of curtain projecting in front.",
+   "shows": "Iron plate takes the chain alongside blue fabric edge",
    "wrong": [],
    "small": []
   },
@@ -226,25 +222,23 @@
   {
    "render": 3,
    "square": "A2",
-   "shows": "Mallet, tongs, blade and awl hang from individual lashings.",
+   "shows": "Pegs through brace over individually lashed hand tools",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Wave tips carved over a rod threaded through curtain loops.",
+   "shows": "Sloped links cross vertical boards next to curtain rings",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Linked chain passes in front of sunburst, fabric folds and reed slats.",
+   "shows": "Gold fan and teal relief above drape and open blind behind chain",
    "wrong": [],
-   "small": [
-    "Links look angular when enlarged."
-   ]
+   "small": []
   },
   {
    "render": 3,
@@ -256,23 +250,21 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "Far end of roll and little pot on the planked top.",
+   "shows": "Pot just visible beyond roll on counter beside wall lining",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Heavy patterned curtain ends in a rippled gold edge.",
+   "shows": "Decorative curtain border hangs clear of dark lower boards",
    "wrong": [],
-   "small": [
-    "A few tiny dark spikes interrupt the piping."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "A red weight dangles under blind beside two chains of unequal length.",
+   "shows": "Pendant on blind cord behind chain and edged fabric",
    "wrong": [],
    "small": []
   },
@@ -309,14 +301,14 @@
   {
    "render": 4,
    "square": "A1",
-   "shows": "Individual rings suspend folded cloth below carved green waves.",
+   "shows": "Curtain rings below raised waves and fan",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "End of rod clears a tied blind beside chain and gold fan.",
+   "shows": "Rod end seated above blind and folds with chain in front",
    "wrong": [],
    "small": []
   },
@@ -339,16 +331,14 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "Peaked scallops at base of folded curtain above dark boarding.",
+   "shows": "Gold piping follows irregular green folds above dark boards",
    "wrong": [],
-   "small": [
-    "Gold trim disappears into folds in short stretches."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Chain hangs free in front of blind pull, sill and braced shelf.",
+   "shows": "Chain by sill, weighted blind cord and shelf bracket",
    "wrong": [],
    "small": []
   },
@@ -399,5 +389,5 @@
    ]
   }
  ],
- "enough": "The entry looks down the hoist into the framed hatch. The reverse covers the door, chart, lantern and hanging. The side views enlarge the tool rail, counter, blinds, curtain, dish shelf, net and line storage."
+ "enough": "The entry shows the hoist and open hatch. Looking back covers the door, lantern, chart, hanging and counter. The two closer views resolve the tools, blind, curtain, chain fixings, pots and rope storage."
 }

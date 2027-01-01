@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. 22 of 25 have passed, with the lake exterior, ReedHouse and PearlHouse still short.
 
-In hand, The loft guard, rail bindings and chart at SailHouse passed at 96 with 96.1 across ten squares. PearlHouse and ReedHouse still need the long loft wall and tread ends in lake.py. Next export SailHouse, check the changed areas in earlier passes and fit both remaining shops.
+In hand, SailHouse snapshot 36185cc8 sent. PearlHouse and ReedHouse in lakerooms.py pass placement with a new guard cap, worn tread plates, worked panels and drying rails. Next build the two rooms, check layout and read them against the study.
 
 ## For the lead
 

@@ -414,3 +414,35 @@ def reveal(m,p,u,n,w,t,serving,seed):
             z=t-.038-.069*j
             craft.member(m,at(-w/2,.11,z),at(w/2,.11,z),.026,.07,WOOD,"board1",
                          up=Z+n*.48,seed=seed+j,col=.83+.05*j)
+
+
+def stair_iron(seed=0):
+    """Riveted wear strips, carved caps and seized corners for the narrow stair."""
+    from stock import IRON
+    m=Mesh()
+    g=np.random.default_rng(seed)
+    for i in range(1,11):
+        x=2.06*(i-1)/11+.015
+        z=2.6*i/11-.035
+        l,r=g.uniform(.346,.431,2)
+        craft.member(m,(x,-l,z),(x,r,z),.016,.053,IRON,"worn",arris=.004,
+                     seed=i+seed,col=g.uniform(.65,1.05))
+        for y in (-l+.06,r-.06):
+            craft.turned(m,(x-.006,y,z),(-1,0,0),[(0,.015),(.008,.015),(.015,.006)],
+                         IRON,"worn",6,.78)
+    for j,x in enumerate((-.064,.748,1.56)):
+        p=V(x,.59,2.6)
+        for z in (.47,.88):
+            weave.lash(m,p+Z*z,Z,.054,n=3,rope=.009,per=10,across=1)
+        craft.turned(m,p+Z*.92,Z,[(0,.057),(.078,.063),(.096,.078),(.119,.055),
+                     (.161,.063),(.233,.005)],DARK,"beam1",sides=9,col=.84)
+        craft.turned(m,p+Z*1.002,Z,[(0,.075),(.024,.084),(.035,.071)],IRON,"worn",sides=9,col=.78)
+    return m
+
+
+def loft_pins(plant):
+    """Through wall pegs for the two rods. The outer heads keep the ends from slipping."""
+    m=Mesh()
+    for y,z in ((.12,4.18),(1.03,4.18),(-1.51,4.09 if plant else 4.11),(-.47,4.09 if plant else 4.11)):
+        craft.turned(m,V(2.065,y,z-.012),(-1,0,0),[(0,.022),(.12,.018),(.13,.031),(.14,.022)],DARK,"beam1",sides=7)
+    return m
