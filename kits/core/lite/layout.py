@@ -477,7 +477,7 @@ class Ways:
 
     def knock(self):
         """Flights that run into one another: where they cross, one has no room over the other."""
-        F = self.cuts
+        t = cKDTree(self.T.P[self.thin]) if self.thin.any() else None; F = [f for f in self.cuts if t is not None and t.query(self.B.P[f['spots']])[0].min() < 1.1]          # not the back of a vault
         for i, f in enumerate(F):
             A = self.B.P[f['spots']]; t = cKDTree(A[:, :2])
             for g in F[:i]:
@@ -522,7 +522,8 @@ class Ways:
             if not j.any(): continue
             free = scene(self.s).run(A[j].astype('f4'), (D[j]/L[j][:, None]).astype('f4'), query='DISTANCE', dists=L[j].astype('f4')) >= L[j]*.999
             d, j = self.tree.query(W.P[i]*[1, 1, 1], k=1, distance_upper_bound=2.2); near = np.isfinite(d); up = np.median(W.P[i][near][:, 2]-self.tree.data[j[near]][:, 2]) if near.any() else 9.
-            if KNEE < up < 1.9 and len(i)*GRID**2 < 8: continue              # the top of a tomb or a counter: nobody stands under it, so it is no storey
+            thick = np.median(W.K.hi[W.run[i]]-W.K.lo[W.run[i]])
+            if len(i)*GRID**2 < 8 and KNEE < up < 3.2 and (up < 1.9 or thick > .9): continue          # the top of a tomb or a counter: nobody stands under it, so it is no storey
             if free.sum() > 5: lost.append((q, i))
         told = self.pinched(self.B, [q for q, _ in lost], 2.5) if lost else ()
         for q, i in lost:
@@ -674,6 +675,9 @@ def frames(F, say):
         for e in (1, -1):                                                    # a frame goes round an opening; a coil or a hoop hangs on a plain wall
             r_, g_, t_ = F.hits(O, np.tile(n*e, (9, 1)), np.full(9, 1.), np.full(9, -1), 4); d_ = np.full(9, 1.); on = ~np.isin(g_, k); np.minimum.at(d_, r_[on], t_[on]); deep.append(np.median(d_))
         if min(deep) < .14 or not F.seen(k, t, m): continue
+        O = (m+u*cx+v*cy)+1.22*np.array([(math.cos(q), math.sin(q)) for q in np.linspace(0, 2*math.pi, 13)[:-1]])@np.array([u*w, v*h]); wall = np.zeros(12, bool)
+        for e in (1, -1): r_, g_, _ = F.hits(O-n*e*.05, np.tile(n*e, (12, 1)), np.full(12, BACK), np.full(12, -1), 4); wall[r_[~np.isin(g_, k)]] = True
+        if wall.mean() < .5: continue                                        # a hoop round a pipe or a sleeve: no wall goes on beyond it
         # round its outer edge, in 32 arms: how near is anything that it could sit on, behind it or beside it
         mine = np.zeros(F.n, bool); mine[k] = True; near = np.flatnonzero(((F.lo < hi+BACK) & (F.hi > lo-BACK)).all(1) & ~mine & ~F.soft)
         if not len(near): continue
@@ -685,7 +689,7 @@ def frames(F, say):
             if len(e): gap[g] = off(P[e[::max(1, len(e)//12)]], T)
         gap = gap[np.isfinite(gap)]; seen = len(gap); bad = (gap > OFF) & (gap < BACK)
         if any(k[0] in q[3] for q in getattr(F, 'shown', ())): continue      # told already: it touches nothing
-        if seen < 20 or (gap >= BACK).any() or bad.mean() < .2: continue     # it stands free of any wall, or sits on it
+        if seen < 20 or (gap >= BACK).any() or not .2 <= bad.mean() < .92: continue     # it stands free of any wall, or sits on it
         name = F.s['rows'][F.own[k[0]]]['name']; by.setdefault(name, []).append((bad.sum()/seen, gap.max(), m, 2*w, 2*h, k))
     for name, R in by.items():
         R.sort(key=lambda r: -r[0]*r[1]); share, far, at, w, h, k = R[0]; F.off = getattr(F, 'off', [])+[(name, at, max(w, h), k)]; say('off its wall', at, f"{len(R)} frame{'s' if len(R) > 1 else ''} of {name} stand{'' if len(R) > 1 else 's'} off the wall behind: one {w:.1f} by {h:.1f} m, along {100*share:.0f} in 100 of its edge, by up to {100*far:.0f} cm", 'bend the frame to the wall or cut a flat seat for it: `seat.frame` does either', share*w*h)
