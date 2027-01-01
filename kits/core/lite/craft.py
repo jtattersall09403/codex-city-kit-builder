@@ -397,9 +397,9 @@ def stock_coat(s): return getattr(s, 'coat', False)
 
 
 def tied(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1., knot=None):
-    """`bind` as hands do it, for what `bind` costs: each turn slants against the last and bites or rides up, and one tie in three shows its knot, with two cut ends and a turn that crosses
-    the rest. knot: True or False for a tie before the eye; 90 triangles more."""
-    at = np.asarray(at, float); f, x, y = frame(at, at+np.asarray(axis, float)); g = _chance(7, at); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); rows, dark = [], []; ph = g.uniform(0, math.tau); knot = r > .018 and rope > .007 and g.random() < .34 if knot is None else knot
+    """`bind` as hands do it, for what `bind` costs: each turn slants against the last and bites or rides up, and one tie in five shows its knot, with two cut ends and a turn that crosses
+    the rest. knot: True or False for a tie before the eye; 50 triangles more."""
+    at = np.asarray(at, float); f, x, y = frame(at, at+np.asarray(axis, float)); g = _chance(7, at); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); rows, dark = [], []; ph = g.uniform(0, math.tau); knot = r > .018 and rope > .007 and g.random() < .22 if knot is None else knot
     for i in range(k):
         top = i % 2; q = (r-.003 if i in (0, k-1) else r*o+rope*(g.uniform(1.15, 1.70) if top else .34))*np.ones(sides+1); s = (i-n)*rope+rope*(.55*np.cos(A+ph)+g.uniform(-.25, .25)*np.cos(2*A+ph*2)); rows.append(at+f*s[:, None]+q[:, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y)); dark.append(g.uniform(.86, 1.08) if top else .42)
     P = np.array(rows); P[:, -1] = P[:, 0]; u = np.broadcast_to(A*r/fibre.metres, (k, sides+1))+.13*(np.arange(k)//2)[:, None]; v = np.broadcast_to(np.asarray([float(fibre.v('rope', .5 if i % 2 else .02)) for i in range(k)])[:, None], u.shape); c = np.broadcast_to(np.asarray(col, float), 3)
@@ -409,7 +409,7 @@ def tied(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1., knot=None):
     for sg in (-1, 1): d = x*math.cos(a)+y*math.sin(a); t = -math.sin(a)*x+math.cos(a)*y; e = w(0, 2.5); L = rope*g.uniform(4., 7.); z = np.array([0, 0, -1.]); _rope(m, [e, e+(t*sg*.5+d*.25+f*g.uniform(-.2, .2))*L*.5+z*L*.15, e+(t*sg*.6+d*.15)*L*.8+z*L*.7], rope*.72, fibre, c*.92)
 
 
-def _rope(m, P, r, fibre, col): rope(m, P, r, fibre, 'rope', sides=4, tail=True, col=col)
+def _rope(m, P, r, fibre, col): rope(m, P, r*1.1, fibre, 'rope', sides=3, tail=True, col=col)
 
 
 def chain(m, path, stock, row, link=.09, bar=.012, col=1.):
