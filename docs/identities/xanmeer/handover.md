@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall revised fan in room.json. Redraw three pool views and review with the new seal from the previous draw. Full build required before export.
+**In hand** — WaterHall round six full build written. Four changed views under fresh inspection. Compare against the study next if clear.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

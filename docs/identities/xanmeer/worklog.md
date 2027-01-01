@@ -85,3 +85,4 @@
 - The fifth complete build exported 1080 near models locally with 1486616 triangles. Four changed views cover the hall sides, both ends and the seal.
 - The ledge showed five equally spaced strands making the same turn. Let the branches share a base and part in different directions over the lip. Vary radius, drop and forks. 5364 triangles and finite attributes.
 - Rebuilt the revised room with zero faults. Only the pool fan and wall root changed since the previous draw.
+- Only two near models changed in this build. Cost and bounds recorded. The four reviewed views include the sealed door because the pier beside it changed.

@@ -8722,19 +8722,6 @@
   ],
   "piece": "roots"
  },
- "ARGXanRoots5E56": {
-  "model": "Argonia\\Xanmeer\\ARGXanRoots5E56.nif",
-  "sig": "STAT",
-  "obnd": [
-   -94,
-   -56,
-   -13,
-   77,
-   29,
-   292
-  ],
-  "piece": "roots"
- },
  "ARGXanRoots666B": {
   "model": "Argonia\\Xanmeer\\ARGXanRoots666B.nif",
   "sig": "STAT",
@@ -8758,6 +8745,19 @@
    63,
    29,
    271
+  ],
+  "piece": "roots"
+ },
+ "ARGXanRoots837D": {
+  "model": "Argonia\\Xanmeer\\ARGXanRoots837D.nif",
+  "sig": "STAT",
+  "obnd": [
+   -89,
+   -56,
+   -11,
+   80,
+   34,
+   278
   ],
   "piece": "roots"
  },
@@ -11014,11 +11014,11 @@
   "model": "Argonia\\Xanmeer\\ARGXanStrangler5E56.nif",
   "sig": "STAT",
   "obnd": [
-   -56,
-   -62,
-   -127,
+   -59,
+   -72,
+   -141,
    205,
-   94,
+   129,
    350
   ],
   "piece": "strangler"

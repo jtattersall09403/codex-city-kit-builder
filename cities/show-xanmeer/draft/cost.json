@@ -8517,19 +8517,6 @@
 "radius": 155.1,
 "big": true
 },
-"ARGXanRoots5E56": {
-"triangles": 12876,
-"sheets": [
-"XanRoot"
-],
-"middle": [
--8.7,
--13.5,
-139.4
-],
-"radius": 178.8,
-"big": true
-},
 "ARGXanRoots666B": {
 "triangles": 14300,
 "sheets": [
@@ -8554,6 +8541,19 @@
 131.0
 ],
 "radius": 156.6,
+"big": true
+},
+"ARGXanRoots837D": {
+"triangles": 10950,
+"sheets": [
+"XanRoot"
+],
+"middle": [
+-4.7,
+-10.9,
+133.2
+],
+"radius": 172.4,
 "big": true
 },
 "ARGXanRoots941E": {
@@ -10801,16 +10801,16 @@
 "radius": 56.8
 },
 "ARGXanStrangler5E56": {
-"triangles": 5616,
+"triangles": 5364,
 "sheets": [
 "XanRoot"
 ],
 "middle": [
-74.4,
-15.9,
-111.7
+72.9,
+28.4,
+104.6
 ],
-"radius": 282.3
+"radius": 295.9
 },
 "ARGXanSunBay2ACF": {
 "triangles": 1088,
