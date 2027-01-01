@@ -6,162 +6,167 @@
   "lantern-inn-4.jpg"
  ],
  "renders_sha": [
-  "ebdf681298f8ba871751d3c64009de7829972b976bdec97a8f42c8f7c905e9c5",
-  "8bf93df08f751b000a8d19b575a5610421cd77784fa629551961012d9e647e75"
+  "0131d32dc9aeca81cc324eb73791256480bacd71c48dbfc356ebf52e229b6acb",
+  "b5d5322edd196ff46b788e8201868aa536f37be9995c0807f5f8c615ae30b1bc"
  ],
  "whole": {
-  "says": "study richer in surface: hide seams and grime, rim mouldings, mossy wet boards, roped posts, weed; ours has the same forms but hide pattern repeats, door is flat and timber is clean",
-  "score": 76
+  "says": "Strong same-quality silhouette and composition; short in hide variation, the door, the flat cap, clean unweathered timber and the saw-edged rope wraps",
+  "score": 74
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "sky with a far tree crown",
+   "shows": "sky and a far tree",
    "ours": null,
    "render": 1,
-   "there": "nothing: sky",
-   "says": "sky, haze and far trees or water only; not counted",
+   "there": "nothing built",
+   "says": "sky and a free tree, not counted",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "sky; left half of the lantern house cap: ribbed rim with verdigris, dome, knob and ring, stitched hide panels below",
+   "shows": "ring finial, verdigris cap, cap rim with rivets, stitched hide panels",
    "ours": [
-    2.5,
-    0,
-    5,
-    3.33
+    2.8,
+    0.8,
+    5.1,
+    3.4
    ],
    "render": 1,
-   "there": "left of cap: ring, neck, rim, top of hide panels",
-   "says": "study richer: moulded and bolted rim with wear; ours a faceted ring, a plain dark dome and rim with little relief, hide a clean flat orange",
-   "score": 72
+   "there": "ring, cap and rim over hide panels",
+   "says": "study richer: cap is a flat dark band, ring visibly faceted, no rim moulding or wear; small dark flecks float detached above the rim",
+   "score": 65
   },
   {
    "square": "A3",
-   "shows": "cap ring, dome, moulded rim with bolts, hide panels with battens",
+   "shows": "ring finial, cap and rim, hide panels",
    "ours": [
-    5,
-    0,
-    7.5,
-    3.33
+    5.0,
+    0.8,
+    7.3,
+    3.4
    ],
    "render": 1,
-   "there": "ring, neck, rim and hide panels of the cap",
-   "says": "study richer in the rim mouldings, dome steps, battens and stitched hide; ours dark flat rim, faceted ring, thin battens, little wear",
-   "score": 72
+   "there": "ring, cap and rim",
+   "says": "study richer: same flat faceted cap and ring, detached flecks above the rim",
+   "score": 65
   },
   {
    "square": "A4",
-   "shows": "sky only",
+   "shows": "sky with thin cloud only",
    "ours": null,
    "render": 1,
-   "there": "nothing: sky",
-   "says": "sky, haze and far trees or water only; not counted",
+   "there": "nothing built",
+   "says": "sky, not counted",
    "score": null
   },
   {
    "square": "B1",
-   "shows": "free-standing trees, mist and shore",
+   "shows": "far trees and mist",
    "ours": null,
    "render": 1,
-   "there": "nothing counted",
-   "says": "sky, haze and far trees or water only; not counted",
+   "there": "nothing built",
+   "says": "far trees and mist, not counted",
    "score": null
   },
   {
    "square": "B2",
-   "shows": "curved hide wall with stitching, painted fish, bamboo ribs and hoop, hung hides, arched wrapped doorframe and plank door, crate and mooring post on the raft",
+   "shows": "left half of lantern house: bamboo ribs, stitched hides, fish paintings, hung pelts, arched door",
    "ours": [
+    3.3,
     2.9,
-    3.4,
-    5.2,
-    7.3
+    5.0,
+    7.0
    ],
    "render": 1,
-   "there": "hide wall with fish, door in bound reed arch, hide on frame, baskets",
-   "says": "study richer: stitched patches, grime and glow variation, plank door with irons, hung hides; ours a repeating blotch pattern, a blurred flat dark door, clean hide",
-   "score": 68
+   "there": "ribbed hide wall, paintings, straw-shaded lamp on a bracket, arched door",
+   "says": "study richer: hides repeat one scalloped patch tile with thin stitching and flat glow; door is a murky patched panel with no planks or ironwork",
+   "score": 72
   },
   {
    "square": "B3",
-   "shows": "hide wall with stitching, painted centipede and ship, lantern on a braced post, painted banner on a frame, jars and fish trap",
+   "shows": "right half: lamp post with iron lantern, ship and serpent paintings, heron banner",
    "ours": [
-    5,
-    3.4,
-    7.6,
+    5.0,
+    2.9,
+    7.5,
     7.3
    ],
    "render": 1,
-   "there": "hide wall, lantern post, painted banner, jars and trap",
-   "says": "lantern and post as good; study richer in hide seams and wear, ship painting, stained torn banner; ours wall pattern repeats and banner is clean and flat",
-   "score": 75
+   "there": "ribs, serpent painting, lamp post and lantern, heron banner",
+   "says": "study richer: same repeating hide tile, no ship painting, banner has the wall skin and reads flat; lantern and post hold up",
+   "score": 72
   },
   {
    "square": "B4",
-   "shows": "far trees, mist and water; a small fish trap and a floating lamp",
-   "ours": null,
+   "shows": "far trees; woven fish trap and floating lamp at the bottom",
+   "ours": [
+    7.3,
+    6.2,
+    7.8,
+    7.1
+   ],
    "render": 1,
-   "there": "nothing counted",
-   "says": "far trees, mist, water and a far small lamp; not counted",
-   "score": null
+   "there": "woven fish trap on the raft (judged at 128 px)",
+   "says": "trap is there; its thin bars break into aliasing speckle and it has less weave",
+   "score": 75
   },
   {
    "square": "C1",
-   "shows": "bundled reed boat with woven chevron deck and rope lashings, small jetty, reed-roll raft rim, lilies",
+   "shows": "reed boat with bindings and woven mat, reed raft edge, small timber landing",
    "ours": [
     0,
-    6.67,
-    2.5,
+    6.8,
+    2.2,
     10
    ],
    "render": 1,
-   "there": "bundled reed boat with chevron deck and lashings, raft rim, reeds",
-   "says": "boat nearly as rich; study has a fuller lashed knob at the prow, finer straw, the small jetty and thick lilies; ours flat dark lily shards",
-   "score": 86
+   "there": "reed boat with bindings and woven mat, reeds",
+   "says": "very near; bindings flatter and straw a little coarser",
+   "score": 88
   },
   {
    "square": "C2",
-   "shows": "plank walkway with worn wet moss-grown boards, raft rim of lashed reed rolls with hanging weed, bench, rope coil, jar, roped mossy post",
+   "shows": "plank jetty with moss and wet, mooring post with rope, reed-bundle raft edge with hanging weed, bench, coils",
    "ours": [
-    2.3,
+    2.1,
     6.6,
-    5.3,
+    5.4,
     10
    ],
    "render": 1,
-   "there": "plank walkway, raft rim of reed rolls, post, woven sacks",
-   "says": "study richer: worn split wet mossy boards, hanging weed, rope on post; ours even clean repeated planks, bare rim, bare post",
-   "score": 68
+   "there": "plank jetty, post, reed raft edge, sacks",
+   "says": "study richer: planks uniform with no moss, wet or warp; post wrap is a stack of saw-edged bands, not rope; little hanging weed on the raft",
+   "score": 66
   },
   {
    "square": "C3",
-   "shows": "roped mossy mooring post, clinker rowboat, raft rim with weed, rope coil, jars, basket, oars",
+   "shows": "rope-bound post with weed, wooden rowboat, raft edge, pots, coils, paddles",
    "ours": [
-    5,
-    6.6,
-    7.6,
+    5.2,
+    6.4,
+    7.3,
     10
    ],
    "render": 1,
-   "there": "mooring post, rowboat, raft rim, jars and crate",
-   "says": "boat as good; study post has rope and moss and the rim weed and coiled rope; ours bare post and clean rim, lilies flat",
-   "score": 74
+   "there": "post, rowboat, raft edge, pots, crate",
+   "says": "study richer: saw-edged band for rope, post bare of moss, raft edge without hanging weed; boat is good",
+   "score": 70
   },
   {
    "square": "C4",
-   "shows": "rowboat stern and oars, two roped mossy posts, floating lamp, cattails, lilies",
+   "shows": "rowboat stern, rope-bound posts with barnacles and weed, floating lamp",
    "ours": [
-    7.5,
-    6.67,
-    10,
+    7.2,
+    6.4,
+    9.7,
     10
    ],
    "render": 1,
-   "there": "rowboat stern and oars, two posts, floating lamp",
-   "says": "boat as good; study richer: rope on the big post, moss, barnacles, cattails, round lilies; ours bare smooth post, angular lily flakes, no cattails",
-   "score": 72
+   "there": "rowboat, two posts, floating lamp",
+   "says": "study richer: rope wraps are saw-edged discs, posts have no weed or barnacles; boat and lamp are close",
+   "score": 68
   }
  ],
- "whole_sha": "337218a1bfe7984d12678459e7e8da4a206808820643c777664e126c5beb1d64"
+ "whole_sha": "662ce25ef14924ac000035e87ee9ccf4b21e239de89873f46447e57de058d2f9"
 }

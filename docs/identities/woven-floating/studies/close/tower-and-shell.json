@@ -6,177 +6,177 @@
   "tower-and-shell-3.jpg"
  ],
  "renders_sha": [
-  "83cacfd5c6bef5e2ccadc3eb06e48a791e0305f03339f8e08ccfa88bf793f8cc",
-  "d6c69ee23daa3ee83a04cd4f63d4413ebd02ce01978d6805bb2c1a390f9c8c55"
+  "873a9df1612c527ee872dfa8e5aa7df08e7413606714857759aec5536241a9ca",
+  "7df475ec305f355e2ca9b47ea51941bff0529d5998072fe16a63fba987f411a8"
  ],
  "whole": {
-  "says": "Study richer: weed and barnacle growth on rings and stilts, hung nets, traps and jetty under the dome, deeper weave and shell relief, hurdle fences of round withies. Ours has the same masses and good domes, tower and boat, but smooth clean parts and flat plants.",
-  "score": 78
+  "says": "Same village, all main pieces built and well formed. Study is richer in foreground: nets, traps, baskets, jetty, weed and barnacles on floats and stilts; ours has flat weed strips and thinner dressing.",
+  "score": 80
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "dome crown left: fine woven wicker, lashed cane ribs, round latticed window with rope rim; sky and a small tree",
+   "shows": "wicker dome top with ribs and a barred round window",
    "ours": [
-    1.2,
-    1.8,
+    1.0,
+    2.4,
     3.0,
-    4.2
+    4.4
    ],
    "render": 1,
-   "there": "dome crown with lashed ribs, hoops and a rope-rimmed latticed window",
-   "says": "nearly as rich; ours weave is flatter and more even, window pane a flat fill",
-   "score": 90
+   "there": "dome top with ribs, round barred window, patch",
+   "says": "Ribs, lashings, window as rich; weave reads a little flatter and more tiled",
+   "score": 93
   },
   {
    "square": "A2",
-   "shows": "dome crown with rod-bundle finial, woven wicker and ribs; thatched cone tower top with finial and gallery rail",
+   "shows": "dome crown with ribs and reed finial; tower top with rail",
    "ours": [
-    2.3,
+    1.6,
     1.0,
-    5.2,
-    4.2
+    5.0,
+    3.8
    ],
    "render": 1,
-   "there": "finialed wicker dome, thatched cone with finial, hoop and gallery rail",
-   "says": "close in form and wear; the darker weathering of the study's weave is missing and a mesh patch lies flat on ours",
+   "there": "dome crown with finial, tower top with rail",
+   "says": "As well formed; tower cap thatch lumpy with less layered edge",
    "score": 92
   },
   {
    "square": "A3",
-   "shows": "sky, a sliver of gallery rail",
+   "shows": "sky, a scrap of rail",
    "ours": null,
    "render": 1,
-   "there": "sky",
-   "says": "only sky and a sliver of rail",
+   "there": "nothing",
+   "says": "Only sky and a scrap of rail: not counted",
    "score": null
   },
   {
    "square": "A4",
-   "shows": "shell dome finial and curved weathered rafters; hanging-moss tree",
+   "shows": "shell dome finial and bare rib frame",
    "ours": [
-    7.8,
+    7.6,
     2.2,
     10,
-    4.2
+    4.4
    ],
    "render": 1,
-   "there": "shell dome with bundle finial, weathered lashed ribs and battens",
-   "says": "close; upper scallops a little flat and even",
-   "score": 92
+   "there": "shell dome with finial and frame hoops",
+   "says": "As rich or richer",
+   "score": 96
   },
   {
    "square": "B1",
-   "shows": "dome belly of fine wicker with straw patch, reed-bundle ring, wattle fence, hanging net, conical trap",
+   "shows": "wicker dome side with ribs, patch, reed float ring, fence, net, fish trap",
    "ours": [
-    0.8,
-    3.7,
-    3.1,
-    7.0
-   ],
-   "render": 1,
-   "there": "dome belly, reed ring, flat mesh patch, reed blades, wattle under",
-   "says": "study far richer: rounded weave, woven straw patch, hung net, conical trap; ours patch is a flat grid decal and there is no net or trap",
-   "score": 68
-  },
-  {
-   "square": "B2",
-   "shows": "dome belly with latticed window and ribs, lashed reed ring, barnacled stilts, baskets, jetty, tower thatch behind",
-   "ours": [
-    2.7,
-    3.7,
-    5.2,
+    0.6,
+    3.6,
+    2.8,
     7.2
    ],
    "render": 1,
-   "there": "dome belly with lit window, reed ring, plain stilts, net on posts, thatch tower behind",
-   "says": "study richer: barnacled stilts, baskets and jetty under the dome; ours stilts smooth and the underside bare and dark",
-   "score": 77
+   "there": "wicker dome side, float ring, reeds, stilts, wattle below",
+   "says": "Dome weave and ribs good; patch is a flat cross-hatch disc laid on; no fish net or trap; ring dark and plain",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "dome side with window, float ring, stilts, baskets, thatch tower",
+   "ours": [
+    2.6,
+    3.6,
+    5.4,
+    7.0
+   ],
+   "render": 1,
+   "there": "dome side, window, ring, stilts, thatch tower",
+   "says": "Dome as good; stilts bare with no barnacles, no jetty or baskets; tower thatch smeared without layered courses",
+   "score": 86
   },
   {
    "square": "B3",
-   "shows": "spiral stair, fish drying rack, reed boat, posts, floating lamp, reeds",
+   "shows": "tower stair, fish drying rack, reed boat, float lamp, posts",
    "ours": [
-    4.8,
+    4.4,
     4.6,
     7.4,
-    6.9
+    7.0
    ],
    "render": 1,
-   "there": "spiral stair, fish rack, reed boat, mooring posts, floating lamp, reeds",
-   "says": "near equal; ours dried fish are flat orange pads",
+   "there": "tower stair, drying rack, reed boat, float lamp, posts",
+   "says": "Nearly as rich; thatch behind is flat, hanging fish read as flat orange pads",
    "score": 90
   },
   {
    "square": "B4",
-   "shows": "shell dome: overlapping scallops, bare timber ribs and lashed battens, wattle behind, lit window",
+   "shows": "shell dome with ribs, laths, wattle, window, large shells",
    "ours": [
-    7.5,
-    3.6,
+    8.0,
+    3.4,
     10,
-    7.8
+    7.6
    ],
    "render": 1,
-   "there": "shell dome with lit window behind a lashed timber frame",
-   "says": "study richer: scallops stand proud with their own shadow, bare ribs show wattle and growth; ours courses flatter, big plates at the base flat and passing through each other",
-   "score": 82
+   "there": "shell dome with front hoop frame, window, large shells",
+   "says": "Frame reads as a separate cage standing before a closed shell wall, two ribs dominate; dark weed cards hang in the gap; window pane blotched; shells faceted (wattle hole left out on purpose)",
+   "score": 80
   },
   {
    "square": "C1",
-   "shows": "wattle fence of woven withies and posts, net, trap, tall reeds",
+   "shows": "wattle fence with stakes, net, trap, tall grass",
    "ours": [
     0,
-    6.3,
-    2.6,
-    9.6
+    6.0,
+    2.8,
+    9.8
    ],
    "render": 1,
-   "there": "plank-like weave fence with posts, square dark bar strips, sparse flat reed blades",
-   "says": "study far richer: round crooked withies, dense reeds, net and trap; ours weave is flat ribbon and the weed is rectangular bars",
-   "score": 55
+   "there": "wattle fence with reeds and flat weed strips",
+   "says": "Fence sound but weed is flat rectangular cards; no net or trap behind",
+   "score": 65
   },
   {
    "square": "C2",
-   "shows": "wattle fence draped with weed and net, baskets and jetty, lily pads",
+   "shows": "wattle fence with weed and net draped, lily pads",
    "ours": [
-    2.3,
-    6.5,
-    4.8,
+    1.8,
+    6.6,
+    4.6,
     9.6
    ],
    "render": 1,
-   "there": "same fence on posts, bar strips, flat lily pads",
-   "says": "study far richer: trailing weed and draped net on the fence; ours weed reads as green sticks, no net, lily pads flat polygons",
-   "score": 50
+   "there": "wattle fence with weed cards, lily pads",
+   "says": "Draped weed and net become flat green rectangles stuck to the face; lily pads flat angular polygons",
+   "score": 60
   },
   {
    "square": "C3",
-   "shows": "wattle fence end, floating lamp, lilies and duckweed, rippled water, reed ring edge",
+   "shows": "fence end, float lamp, lilies, water",
    "ours": [
-    3.6,
-    6.2,
-    6.8,
-    8.8
+    3.4,
+    6.4,
+    4.8,
+    8.6
    ],
    "render": 1,
-   "there": "fence end, floating lamp, lily pads, duckweed flecks",
-   "says": "lamp good; study richer: withy fence with tangle, round lilies, clumped duckweed; ours pads are angular flat cut-outs and the fence end plain",
-   "score": 68
+   "there": "fence end on water with weed cards",
+   "says": "Fence sound; weed flat rectangles, lilies sparse flat polygons; float lamp is built elsewhere",
+   "score": 74
   },
   {
    "square": "C4",
-   "shows": "lowest scallop courses, floating log ring with weed and barnacle clumps, water reflection",
+   "shows": "shell skirt on reed float ring with weed and barnacles",
    "ours": [
-    7.4,
-    6.6,
+    8.0,
+    6.4,
     10,
-    9.6
+    8.8
    ],
    "render": 1,
-   "there": "reed-bundle float ring, large flat scallop plates, two frame posts, reed blades",
-   "says": "study richer: weed and barnacle clumps along the ring and crisp ribbed shells; ours ring is clean and bare, scallops soft and faceted",
-   "score": 65
+   "there": "shell skirt on reed ring behind frame posts",
+   "says": "Big shells faceted and coarse, ring has no weed or barnacle growth",
+   "score": 74
   }
  ],
- "whole_sha": "070c6607f82b2c9d8af1a5f0610d321743a69309d31ec9940d6243fa143d6f68"
+ "whole_sha": "6ad699a7ddb2298741612775442960da81dc80a3e2aa0493b9e2f6da5c5f792d"
 }

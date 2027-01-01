@@ -4,168 +4,166 @@
  "renders": [
   "reed-island-1.jpg",
   "reed-island-4.jpg",
-  "reed-island-5.jpg",
-  "reed-island-3.jpg"
+  "reed-island-5.jpg"
  ],
  "renders_sha": [
-  "327b5d118c022e48866408c1ef65c04e7a76288e80d295b16d9cc9d189e37a03",
-  "5f41331d5f3427c1ef80a409169c5fd4a2b3a2465dcf01c4ccd6c2ca743be416",
-  "23b4bd89af4e6ce782c2f3b69f2346201b9b7e365b1f3b12fe1e83d2fbb39be5",
-  "8b8e82e5b42096d504421501f493808c35fa8928c48bd2f7c1ee4e91d5b1783d"
+  "38a7da78025b09384053091363a0a85a411dff99234ec34b9daaad908f2d6e25",
+  "24443ad461f0c80c7536113cb87d87fa23df3de57e8157a1b1c4a93492ce7db5",
+  "59acecd6441595dd9fa2bc801928f596a03f92a92dc7319d5c2a1e3ba6c21a1f"
  ],
  "whole": {
-  "says": "Study richer: strand-thatched reed decks, porch ornament, ridge horns, planted beds with soil and rows, ropes between posts. Ours has flat matted ground and smooth bundle edges, plainer house fronts, fuzzy thatch, lumpy planted raft.",
-  "score": 70
+  "says": "Same village of reed houses on floating rafts with mast, boats, lamps and planters. The longhouse and dome hut are well made. The study is richer in the rafts (laid reed decks, bundle edges, posts and rope), in crisp golden reed with ribs and lashings, and in planted soil beds. Ours stands on a bare earth-coloured island ringed by coarse straw tubes with tab straps.",
+  "score": 74
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "sky and far jungle trees",
+   "shows": "sky and far trees",
    "ours": null,
    "render": 1,
-   "there": "none looked for",
-   "says": "not counted: sky, haze and far trees",
+   "there": "not counted",
+   "says": "only sky, haze, far or water plants, or an item left out on purpose",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "bamboo mast with cross yard, lashings, draped nets and strings of shells",
+   "shows": "ritual mast: lashed crossbar, draped nets, strings of shells, stays",
    "ours": [
-    5.0,
+    5.1,
     1.8,
     5.9,
-    5.0
+    4.8
    ],
    "render": 1,
-   "there": "pole mast with cross frame, shell strings and straw finial",
-   "says": "study richer: swagged nets and more rigging; ours a small frame and short strings (crop only 144 px, needs a closer render)",
-   "score": 78
+   "there": "mast with crown bundle, crossbar, stays, small net and hanging strings",
+   "says": "study richer: broad draped net swags and fat shells; ours has a tiny dark web and thread-thin strings of small flat chips",
+   "score": 80
   },
   {
    "square": "A3",
-   "shows": "sky, far trees, tip of the thatched cone with finial",
+   "shows": "sky, trees and the top of the thatched cone with finial (left out)",
    "ours": null,
    "render": 1,
-   "there": "none looked for",
-   "says": "not counted: sky, far trees, and the cone with finial that the notes leave out",
+   "there": "not counted",
+   "says": "only sky, haze, far or water plants, or an item left out on purpose",
    "score": null
   },
   {
    "square": "A4",
-   "shows": "sky and jungle trees",
+   "shows": "sky and trees",
    "ours": null,
    "render": 1,
-   "there": "none looked for",
-   "says": "not counted: sky, haze and far trees",
+   "there": "not counted",
+   "says": "only sky, haze, far or water plants, or an item left out on purpose",
    "score": null
   },
   {
    "square": "B1",
-   "shows": "planted reed raft, reed canoe, floating lamps, jetty posts and ropes before a reed house",
+   "shows": "deck edge with posts and ropes, moored reed boat, planter raft, floating lanterns, side of a domed house",
    "ours": [
-    0.6,
-    5.6,
-    6.2,
-    7.6
+    0,
+    5.3,
+    3.2,
+    7.4
    ],
    "render": 1,
-   "there": "float lamp, reed bundle island edge, reed canoe, one post",
-   "says": "study richer: thatched deck, several posts with ropes, planted raft, two lamp rafts; ours a bare bundle wall and one bare post",
-   "score": 68
+   "there": "lantern on a little raft before a rim of stacked straw tubes, log pile, net",
+   "says": "study richer: railed deck edge with posts and rope, reed boat, planter raft; ours is a plain stacked tube wall with repeated tab straps and a faceted lantern",
+   "score": 62
   },
   {
    "square": "B2",
-   "shows": "domed reed house with arched doorway, reed raft decks, mast foot braced, canoes, footbridge",
+   "shows": "domed reed house with arched porch, lashed ribs, on a reed raft with posts, boats, plank bridge, mast foot",
    "ours": [
-    8.6,
+    8.4,
     3.4,
     10,
-    6.5
+    6.6
    ],
    "render": 1,
-   "there": "domed thatch house with arched doorway and a canoe in front",
-   "says": "study richer: lashed ribs, raft decks, braced mast foot, footbridge, ropes; ours soft banded thatch and little around it (crop 224 px, needs closer render)",
-   "score": 68
+   "there": "dome hut with thatch courses, arched woven door, crest tuft, lantern raft, tube rim",
+   "says": "study richer: deeper porch, raised lashed ribs over the dome, deck with baskets, plank bridge and boats; ours is soft thatch on a low island with little around it",
+   "score": 78
   },
   {
    "square": "B3",
-   "shows": "barrel-arched reed house front with crossed horns, swags and hanging ornaments, cone hut, thatched deck",
+   "shows": "barrel house gable with thick lashed arch, crossed horns, draped cords, deck of laid reed; cone house behind",
    "ours": [
-    0.5,
-    0.3,
-    4.2,
-    8.0
+    0,
+    0,
+    4.6,
+    8
    ],
    "render": 2,
-   "there": "reed house gable, arched door, bundle frame, paddles, pots",
-   "says": "study richer: deep open porch, swags and hanging ornament, crossed horns, strand deck; ours a flat slatted gable on flat ground",
-   "score": 70
-  },
-  {
-   "square": "B4",
-   "shows": "long arched reed house flank, lashed ribs and lattice of battens, ridge, deck edge",
-   "ours": [
-    2.3,
-    0.8,
-    7.3,
-    7.4
-   ],
-   "render": 2,
-   "there": "long thatched flank with ribs and two round lit windows",
-   "says": "study richer in crisp lattice battens, ridge horns and deck edge; ours thatch reads as smeared cards and meets flat ground",
+   "there": "longhouse gable with lashed arch, woven door, tools, pots",
+   "says": "near in structure; study richer in crisp arch lashing, crossed horns, draped cords over the entrance and a laid reed deck; ours gable wall is flat upright slats and the ground a blurry straw sheet",
    "score": 82
   },
   {
+   "square": "B4",
+   "shows": "barrel house side: close reed matting held by a grid of ribs, ridge pole, raft edge",
+   "ours": [
+    2.6,
+    0.8,
+    7.4,
+    7.8
+   ],
+   "render": 2,
+   "there": "longhouse side: shaggy thatch courses, thin ribs, two lit windows",
+   "says": "study richer: tight reed matting in a clear grid of ribs and a raft edge under the wall; ours thatch cards are blurry and the ribs thin, the wall meets the ground with no edge",
+   "score": 83
+  },
+  {
    "square": "C1",
-   "shows": "water sedges and floating plants in the foreground",
+   "shows": "water reeds and water",
    "ours": null,
    "render": 1,
-   "there": "none looked for",
-   "says": "not counted: free water plants",
+   "there": "not counted",
+   "says": "only sky, haze, far or water plants, or an item left out on purpose",
    "score": null
   },
   {
    "square": "C2",
-   "shows": "reed canoe with ribs, thick reed-bundle deck with cut ends, rope and post, water lilies",
+   "shows": "small reed canoe, corner of a thick reed raft with cut bundle ends, mooring post and rope",
    "ours": [
     3.5,
-    5.6,
-    6.4,
-    7.4
+    5.5,
+    6.3,
+    7.3
    ],
    "render": 1,
-   "there": "big reed canoe with lashed bundles and poles",
-   "says": "study richer: raft deck with cut reed ends and strand thatch, mooring rope, canoe ribs; ours coarse repeated bundles, no rope",
-   "score": 70
+   "there": "reed canoe of lashed bundles with poles, against the tube rim",
+   "says": "study richer: smooth tight golden reeds, ribbed hull interior, cut bundle ends, rope; ours is noisy straw texture on faceted tubes with flat strap tabs",
+   "score": 72
   },
   {
    "square": "C3",
-   "shows": "floating lantern on a little raft and a planted bed framed in lashed reed bundles",
+   "shows": "floating lantern on a little raft; planter frame of lashed reed bundles with soil and rows of shoots",
    "ours": [
-    5.7,
-    6.5,
-    9.4,
-    8.9
+    5.6,
+    6.4,
+    10,
+    9
    ],
    "render": 1,
-   "there": "reed-bundle framed bed full of grass",
-   "says": "study richer: crisp bundles with cut ends, dark soil, crops in rows, lamp raft alongside; ours ragged fuzzy bundles and a uniform grass mat",
-   "score": 68
+   "there": "planter frame of thick straw tubes holding a dense grass block",
+   "says": "study richer: fine reed bundles with neat cut ends, dark soil, spaced rows of shoots; ours has torn ragged ends with a flat hexagon cap and uniform grass with no soil",
+   "score": 62
   },
   {
    "square": "C4",
-   "shows": "two planted beds framed in lashed reed bundles with crops in rows",
+   "shows": "two planter frames of lashed golden reed with soil and crops",
    "ours": [
-    2.4,
+    5.6,
     6.2,
-    4.6,
-    7.7
+    8.6,
+    8.8
    ],
-   "render": 4,
-   "there": "raft of bundles holding two smooth mounds with spiky tufts",
-   "says": "study far richer: two beds with soil and leafy crops; ours reads as two sacks or rocks, not a garden",
-   "score": 45
+   "render": 1,
+   "there": "the same planter frame and grass, boats behind",
+   "says": "study richer: two crisp frames with soil and leafy crops; ours one coarse dark frame, no crop to be told from wild grass",
+   "score": 62
   }
  ],
- "whole_sha": "c564af8e15beebdbcf2bbb7c5284bc8a230cdfa150cf8ac7684a8ba344f315d5"
+ "whole_sha": "7b4a8570fa2f456054a1d8aefdd61eb6390479dcc3987cc413434d1cf0964728"
 }

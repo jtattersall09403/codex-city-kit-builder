@@ -5,170 +5,170 @@
   "reed-island-8.jpg"
  ],
  "renders_sha": [
-  "8f74c539f52741ab5e395114a09e8684c4d09be63e26d0b6ca2d625221c27ef3"
+  "be97020af6c9d4f845c9a895ecdafd39d0be2ec59069570129c21e0dc68bb25b"
  ],
  "whole": {
-  "says": "Both full and warm. Study richer: heavy timber posts with rope bindings, rumpled cloth, frayed layered mats, grime on the wall foot. Ours has thin structure, slab-like blankets, hard-edged floor mats.",
-  "score": 82
+  "says": "A room as full as the study and in places fuller, with cane walls, lashed oval windows, hung things, beds and mats. Short in the timber frame (thin, faint posts where the study has thick round lashed posts), the table top, the floor mats edges and the blankets.",
+  "score": 89
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "post, roof poles with lashings, cord of dried fish, top of bound oval window",
+   "shows": "reed-cane wall, lashed pole and post, cord with fish, lashed window frame top",
    "ours": [
-    0.0,
-    0.0,
-    3.0,
+    0,
+    0,
+    2.8,
     3.4
    ],
    "render": 1,
-   "there": "crowded strings of fish and leaf-like pieces over the window",
-   "says": "study richer in structure: heavy post and pole with lashings; ours hangings crowd and hide window and timber",
-   "score": 78
+   "there": "cane wall, window frame, cord of hung fish and leaf shapes",
+   "says": "near as rich; study has a thick bark post and lashed poles, ours has no such post and the hung flat shapes (game food aside, the leaf-like ones) crowd over the window",
+   "score": 89
   },
   {
    "square": "A2",
-   "shows": "posts, rails, dried fish, herb bunches, big paper lamp, net, straw sheaf, shell charm",
+   "shows": "post, rails, herb bunches, net, reed sheaf top, shell hanging, faceted lamp",
    "ours": [
-    3.0,
-    0.0,
+    3,
+    0,
     5.4,
-    3.4
+    4
    ],
    "render": 1,
-   "there": "lamp, fish, straw sheaf, thin rails",
-   "says": "lamp level; study richer: thick posts, bindings, herbs, net, shell charm",
-   "score": 80
-  },
-  {
-   "square": "A3",
-   "shows": "roof pole, hung fish, herbs and sheaves, posts and rails",
-   "ours": [
-    4.9,
-    0.0,
-    7.6,
-    3.2
-   ],
-   "render": 1,
-   "there": "candle shelf, three herb bunches, lamp edge",
-   "says": "study richer: thick post and roof pole with rope, rope-hung lines; ours thin rails",
-   "score": 80
-  },
-  {
-   "square": "A4",
-   "shows": "roof pole, herb bunches, bound oval window",
-   "ours": [
-    7.4,
-    0.5,
-    10,
-    4.4
-   ],
-   "render": 1,
-   "there": "oval window with herb bunches on cord",
-   "says": "window level; study has a heavy lashed roof pole; ours herbs break up into ragged pixels",
+   "there": "hung fish, sheaf, lamp, thin rails",
+   "says": "study richer: two thick lashed timber posts and pole joints; ours rails are thin slats and the corner post barely reads",
    "score": 85
   },
   {
-   "square": "B1",
-   "shows": "bound window, rails, rod holding a rolled basket, bed with rumpled blankets",
+   "square": "A3",
+   "shows": "lashed posts and beam, hung fish, herbs, dried sheaf, shelf candle",
    "ours": [
-    0.6,
-    2.4,
-    3.6,
+    4.9,
+    0,
+    7.8,
+    3.4
+   ],
+   "render": 1,
+   "there": "shelf with candle and dish, hung herbs, cord",
+   "says": "study richer: heavy post and beam with rope lashing; ours wall is nearly bare of frame, with small pale torn-paper tufts stuck on the canes",
+   "score": 84
+  },
+  {
+   "square": "A4",
+   "shows": "lashed rail, herb bunches, lashed oval window frame",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.6
+   ],
+   "render": 1,
+   "there": "lashed cord, herb bunches, window frame",
+   "says": "as rich; herbs full; study poles are rounder than ours cord and rail",
+   "score": 94
+  },
+  {
+   "square": "B1",
+   "shows": "window sill frame, rail, pegged pole with hung woven case, bed corner with blankets, sooted wall foot",
+   "ours": [
+    0.3,
+    3,
+    3,
     6.4
    ],
    "render": 1,
-   "there": "window, rope coil, rails, rolled mat, bed",
-   "says": "ours as full; study richer in post, wall grime and rumpled cloth",
-   "score": 86
+   "there": "window frame, rail, mat roll hung on pegs, coiled rope",
+   "says": "near; study has a thick post and soot and wear at the wall foot, ours wall is uniform",
+   "score": 90
   },
   {
    "square": "B2",
-   "shows": "net, tied reed sheaf, jugs, lidded basket, bowl, bed ends, rolled mat",
+   "shows": "hung net, reed sheaf, jars, lidded basket, coal bowl, bed with pillow and mat roll",
    "ours": [
-    3.8,
-    2.0,
-    7.2,
-    6.8
+    2.8,
+    3,
+    5.2,
+    6.4
    ],
    "render": 1,
-   "there": "sheaf, bed with hide, large jars, shelves",
-   "says": "level in fullness; study richer in posts, net and weathering",
-   "score": 88
+   "there": "woven chest, hanging trap, gourd, bed with mat and cloth",
+   "says": "near as full; study has more wear and rounder post and net; ours is dim and the gourd is smooth",
+   "score": 90
   },
   {
    "square": "B3",
-   "shows": "rope-hung shelf with cups and lamp, bed with blankets, coopered tub, rolled mat",
+   "shows": "rope-hung shelf with cups and candle, small bed with cloths, tub, posts, mat roll",
    "ours": [
-    4.2,
-    2.0,
+    4.1,
+    2.2,
     7.4,
     6.6
    ],
    "render": 1,
-   "there": "bed, jars, shelf with candle, hung gourd",
-   "says": "ours as full; study richer in the big bound posts and rope-hung shelf",
-   "score": 85
+   "there": "shelf, small bed with fur cloth, large jars, hung pots",
+   "says": "as full in another arrangement; posts thinner",
+   "score": 93
   },
   {
    "square": "B4",
-   "shows": "bound window, rail with rod and rolled basket, bed end",
+   "shows": "lashed window frame, pegged pole with hung case, bed with mat roll",
    "ours": [
-    7.0,
-    2.4,
+    7,
+    2.6,
     10,
     6.4
    ],
    "render": 1,
-   "there": "bound window, rail, fringed rolled mat, bed end",
-   "says": "level; ours fringed mat is rich, wall less weathered",
-   "score": 92
+   "there": "lashed window frame, rail, hung fringed mat rolls",
+   "says": "as rich as the study",
+   "score": 96
   },
   {
    "square": "C1",
-   "shows": "bed with woven top, rolled mat, draped cloth blanket, strewn straw on mats",
+   "shows": "bed with rolled mat, patterned top, blue and red cloth, loose reeds on woven floor",
    "ours": [
-    0.0,
-    5.8,
+    0,
+    5.6,
     3.6,
-    9.6
+    10
    ],
    "render": 1,
-   "there": "woven bed, rolled mat, folded blanket, straw tuft",
-   "says": "study richer: draped frayed cloth, scattered reeds; ours blanket stiff, straw one clump, roll end polygonal",
-   "score": 80
+   "there": "bed with red bordered blanket, coiled mat, loose straw on mat floor",
+   "says": "study richer: folds and frayed hem; ours blanket is stiff with a hard edge, the mat roll end is a flat faceted spiral, straw is a clump of short sticks",
+   "score": 84
   },
   {
    "square": "C2",
-   "shows": "layered frayed floor mats, strewn reeds, low round table",
+   "shows": "layered floor mats with fringes, low round table with lashed rim",
    "ours": [
-    2.6,
+    2.4,
     6.4,
-    6.0,
+    6,
     10
    ],
    "render": 1,
-   "there": "slatted low table, diamond mats, straw",
-   "says": "study richer: woven table top, layered mats with frayed edges; ours bare slats and flat mats with cut edges (plate stand-in not counted)",
-   "score": 75
+   "there": "slat-topped round table, mat floor, straw",
+   "says": "study richer: woven top in a bound rim and layered fringed mats; ours top is loose plank slats with gaps and ragged ends, floor one repeated weave",
+   "score": 82
   },
   {
    "square": "C3",
-   "shows": "layered frayed floor mats, low round table with lashed rim",
+   "shows": "layered fringed mats, table edge with cups and bowls, bed foot",
    "ours": [
-    5.0,
+    4,
     6.4,
-    8.0,
+    8,
     10
    ],
    "render": 1,
-   "there": "table edge, mats with straw fringe cards, bed end",
-   "says": "study richer: frayed layered mats; ours flat polygon mats with pasted straw strips",
-   "score": 70
+   "there": "table and layered mats with straw fringe",
+   "says": "study richer: fine thread fringes and varied weaves; ours mat edges are thick wavy black-lined cut-outs with flat straw cards for fringe",
+   "score": 80
   },
   {
    "square": "C4",
-   "shows": "bed with rumpled red and blue cloth and cushion, woven top, straw on floor",
+   "shows": "bed with draped blankets, cushion, leg joinery, loose reeds",
    "ours": [
     6.8,
     5.8,
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "bed with a smooth green striped blanket",
-   "says": "study far richer: rumpled folds over the frame, frayed edge; ours a smooth box shape with a loose strap-like flap",
-   "score": 62
+   "there": "bed with green blanket, mat top",
+   "says": "study richer: two creased cloths with frayed hems and visible bed legs; ours one smooth lumpy slab of blanket covering most of the bed",
+   "score": 84
   }
  ],
- "whole_sha": "7689ebb2f7cdba213051ea8310c3894b0ff6b918c0d29c2c88474e423daf4a81"
+ "whole_sha": "61180cbb947c1b3e94fb3f6b0f58511dfe28fae7700e1eaf3c2fa32fb66ecb07"
 }

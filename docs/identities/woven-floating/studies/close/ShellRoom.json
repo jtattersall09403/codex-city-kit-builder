@@ -5,181 +5,181 @@
   "tower-and-shell-7.jpg"
  ],
  "renders_sha": [
-  "6b8be5c89f55801e89c07a60b0e5d5686b55dca5e512331b2c38c15a02f10a74"
+  "e24613d5585da5a93df9fd856a49061adbfd95927f0625603ed5fe249e44a0ba"
  ],
  "whole": {
-  "says": "Same layout, walls, windows, rim and pool as full. Study richer: shell-inlaid daub band, a floor of reed mats over weathered planks with wet stains, rope lashings on the rim, growth down the well; ours floor is one even stripe, the band plain and the shells flat paper fans.",
-  "score": 80
+  "says": "Same round room with pool, ladder, tables, bed, windows and hung shells, fully furnished. Study is richer in the water, inlaid shell band, shell heaps and rope lashings; ours shows comb-like lashing blocks and flat shell cards.",
+  "score": 82
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "mat wall, lashed post, rail, oval window, rope-hung amber lamp",
+   "shows": "lashed post, rail, oval window, hanging lamp",
    "ours": [
     0.8,
     0,
-    3.2,
-    3.2
-   ],
-   "render": 1,
-   "there": "post, rail, oval window, rope-hung amber lamp, coiled ropes",
-   "says": "near equal; ours window rim is straight flat segments and the lamp glass plainer",
-   "score": 94
-  },
-  {
-   "square": "A2",
-   "shows": "mat wall, post, rails, hung scallops, lamp",
-   "ours": [
-    2.6,
-    0,
-    5.2,
-    3.2
-   ],
-   "render": 1,
-   "there": "mat wall, post, rails, lamp, shell strings, rope coil, net",
-   "says": "neither clearly richer: ours fittings are as many and as well made; hung scallops a little smaller and flatter",
-   "score": 96
-  },
-  {
-   "square": "A3",
-   "shows": "scallop hangers on a knotted rope, net bags of shells, mat wall, posts",
-   "ours": [
-    5.4,
-    0,
-    7.6,
+    3.0,
     3.4
    ],
    "render": 1,
-   "there": "net cage of shells, rows of flat scallops on strings, rail, posts",
-   "says": "study richer: knotted rope swag with slung net bags; ours scallops are flat paper fans and the cage a lump",
-   "score": 85
+   "there": "post, window, lamp, rope coils",
+   "says": "As rich or richer: coils add depth; weave, window and lamp match",
+   "score": 98
   },
   {
-   "square": "A4",
-   "shows": "oval window, net bag of goods, rail, post",
+   "square": "A2",
+   "shows": "lamp, window, post, woven wall, hung shells",
    "ours": [
-    7.7,
-    0.6,
-    10,
+    2.4,
+    0,
+    5.4,
     3.6
    ],
    "render": 1,
-   "there": "oval window with lashed rim, rail, mat wall, shell strings",
-   "says": "window equal in size; study has the slung net bag and a finer rounded rim, ours rim is faceted flat plates",
-   "score": 91
+   "there": "lamp, window, post, gourd, coil, net, shells",
+   "says": "Ours fuller than the study, as well made",
+   "score": 98
+  },
+  {
+   "square": "A3",
+   "shows": "hung shells on strings, rope swag, net bags of shells",
+   "ours": [
+    4.4,
+    0,
+    7.4,
+    3.2
+   ],
+   "render": 1,
+   "there": "hung shells, net, hanging shell basket",
+   "says": "As full; shells read as thin folded paper and the lower row as a flat fringe on straight sticks",
+   "score": 89
+  },
+  {
+   "square": "A4",
+   "shows": "oval window with net bag, rail, post",
+   "ours": [
+    7.4,
+    0.4,
+    10,
+    3.8
+   ],
+   "render": 1,
+   "there": "oval window, rail, wall band with shells",
+   "says": "Window and weave as rich; no hung net bag over it, sheet shells on the band",
+   "score": 93
   },
   {
    "square": "B1",
-   "shows": "shelf of jars, trestle table with open shells, shell heap under it, shell-inlaid daub band",
+   "shows": "jar shelf, work table heaped with shells, shell pile under, wall band",
    "ours": [
-    0.8,
-    3.5,
-    3.3,
-    7.3
+    0,
+    3.4,
+    3.4,
+    7.4
    ],
    "render": 1,
-   "there": "trestle table with stand-in goods, shell basket, heap of big shells, mat",
-   "says": "study richer: shell-inlaid band, many small shells strewn with depth; ours band is bare and the heap is big flat fans passing through each other (shelf not counted)",
-   "score": 66
-  },
-  {
-   "square": "B2",
-   "shows": "inlaid band, table end, cot with bedroll, reed floor, rim bundle, rope ladder head",
-   "ours": [
-    2.8,
-    3.6,
-    5.4,
-    7.0
-   ],
-   "render": 1,
-   "there": "cot with bedroll and cloth, table end, floor, rim, ladder head",
-   "says": "study richer: inlaid band, reed mats, planks and stains on the floor, rope-lashed rim; ours floor even stripes, rim collars flat dark plates",
+   "there": "work table, discs, basket, heap of flat shells",
+   "says": "Shell heap is flat crumpled cards, not cupped shells; table nearly bare of worked detail (goods are stand-ins; jar shelf left out)",
    "score": 70
   },
   {
-   "square": "B3",
-   "shows": "cot with hide, basket, inlaid band, net bags, plank floor, lashed rim",
+   "square": "B2",
+   "shows": "table end, bed with roll, mats, pool rim with rope ladder",
    "ours": [
-    4.4,
+    2.6,
     3.6,
-    7.2,
-    6.6
+    5.6,
+    6.8
    ],
    "render": 1,
-   "there": "cot with woven cloth, lidded baskets, floor, rim",
-   "says": "cloth and baskets rich; study richer in inlaid band, fur, net bags and plank floor, ours floor plain",
+   "there": "table end, bed with cover, fringed mats, rim",
+   "says": "Rim lashings are comb-like corrugated blocks; mats gauzy see-through patches with shadow stripes; floor dark and plain",
    "score": 76
   },
   {
+   "square": "B3",
+   "shows": "bed, plank floor, basket, table end, rim",
+   "ours": [
+    4.2,
+    3.8,
+    7.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "bed, baskets, jar basket, rim lashings",
+   "says": "Baskets and bed rich; rim lashings toothed blocks instead of rope turns",
+   "score": 80
+  },
+  {
    "square": "B4",
-   "shows": "table of pearl bowls, strings of pearls on the inlaid band, lamp, baskets under",
+   "shows": "table with bowls and lamp, hung pearl strings, shell-set clay band, baskets under",
    "ours": [
-    7.0,
-    3.0,
-    9.5,
-    6.6
+    6.8,
+    3.2,
+    10,
+    6.8
    ],
    "render": 1,
-   "there": "trestle table with pale stand-in goods, basket of shells under, bare wall",
-   "says": "goods not counted; study richer: inlaid daub band with pearl strings hung on it and baskets under; ours wall behind the table is bare weave",
-   "score": 72
-  },
-  {
-   "square": "C1",
-   "shows": "reed mats over planks, wet stain, thick lashed rim",
-   "ours": [
-    0,
-    6.6,
-    3.4,
-    10
-   ],
-   "render": 1,
-   "there": "even striped floor, loose straw, tipped basket, faceted reed rim, shell heap",
-   "says": "study far richer: reed mats over planks, wet stain, thick rope lashings; ours floor one flat stripe and the collars flat dark plates",
-   "score": 65
-  },
-  {
-   "square": "C2",
-   "shows": "pool: rim, mossy wall, bamboo posts, rope ladder, net baskets, lit water",
-   "ours": [
-    2.6,
-    5.6,
-    5.2,
-    10
-   ],
-   "render": 1,
-   "there": "rim, posts, rung ladder, hanging fringe, dark water",
-   "says": "study richer: knotted rope ladder, thick hanging growth, mossy wall; ours rungs smooth bars, growth a thin flat fringe (water not counted)",
+   "there": "table, basket, shell band, shell heap",
+   "says": "Band inlay is white flat cut-outs stuck on, not inset mother-of-pearl; flat shell cards at the foot; goods stand-ins",
    "score": 77
   },
   {
-   "square": "C3",
-   "shows": "pool: hanging growth, posts, net bags of shells on a line, rim, water",
+   "square": "C1",
+   "shows": "reed mats over plank floor, wet stains, lashed rim",
    "ours": [
-    5.2,
-    5.8,
-    8.0,
+    0,
+    6.4,
+    3.2,
     10
    ],
    "render": 1,
-   "there": "paired hanging baskets of shells, posts, rim, mooring posts",
-   "says": "study richer: trailing growth on the wall, net bags on a line; ours wall bare and baskets all alike",
-   "score": 78
+   "there": "plank floor, loose straw, mat scraps, basket, rim",
+   "says": "No laid reed matting or wet stain; straw strands and frayed patches float on planks; lashings blocky",
+   "score": 74
+  },
+  {
+   "square": "C2",
+   "shows": "pool shaft with piles, rope ladder, weed, net baskets, clear water",
+   "ours": [
+    2.4,
+    6.0,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "pool shaft, posts, ladder, weed strips",
+   "says": "No water surface, depth or net baskets on the line in this side; dark floor with floating hexagon chips; weed flat cards",
+   "score": 64
+  },
+  {
+   "square": "C3",
+   "shows": "pool shaft with weed, piles, hung oyster nets, water",
+   "ours": [
+    5.0,
+    6.0,
+    7.8,
+    10
+   ],
+   "render": 1,
+   "there": "pool shaft with hung baskets of oysters, posts",
+   "says": "Hung baskets good; no water surface, no trailing weed, flat hexagon chips, dim flat shaft wall",
+   "score": 68
   },
   {
    "square": "C4",
-   "shows": "mooring posts, lashed rim, wet plank and mat floor, basket",
+   "shows": "plank floor, mats, rim posts, splashes, basket",
    "ours": [
     7.4,
-    6.2,
+    6.4,
     10,
     10
    ],
    "render": 1,
-   "there": "two mooring posts, rim, even striped floor, mat, shell heap",
-   "says": "study richer: planks and reed mats with wet sheen, rope lashing, basket; ours floor flat and uniform, shells flat fans",
-   "score": 67
+   "there": "plank floor, mats, posts, shell heap",
+   "says": "Mats frayed flat scraps, shells flat sheets; planks thin in detail",
+   "score": 74
   }
  ],
- "whole_sha": "cc0e5785111a6c8f3ac02710fec9e4fe75523a0af2d1f71d55a931a2cb44535b"
+ "whole_sha": "0b2c9cb363c3d810e23e0cfa8b9e5d64843b70a93780a4efe02beee22003e60c"
 }

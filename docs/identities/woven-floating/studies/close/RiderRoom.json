@@ -6,182 +6,182 @@
   "book-bells-8.jpg"
  ],
  "renders_sha": [
-  "e89766d43764b40e35cf0716eba418e70e15a4f6fd8ffcd82056994c6ccfb9d0",
-  "349eeaa5e9d17446ef095e58642be9b06fd2862e60785214aae7d2d77f35b810"
+  "a4e35f44d0d54a74a8a50fcfa45045b3c5039db49056ec3ac95e655e433e2cf4",
+  "71906526926e7ee47cff6cc642097f7daf9111d9927233fafe9a3af6ddb2eaef"
  ],
  "whole": {
-  "says": "as full and rich in shields, stair and gallery; ours shield paint blotchier, wall straw coarser, hearth a plain glowing dish, painting corner thinner",
-  "score": 91
+  "says": "A tall, full, well-made room of equal ambition; poorer in the cleaner flatter panel paint, hard-cut hides on the line, the thin work table and the fire pit that reads as a smooth glowing basin",
+  "score": 93
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "underside of reed gallery: struts, beams, lashed rim pole, rail",
+   "shows": "Underside of the gallery: lashed log edge, reed deck, struts, rope rail",
    "ours": [
-    0,
-    0,
-    3,
-    3
+    0.0,
+    0.0,
+    2.7,
+    3.0
    ],
    "render": 1,
-   "there": "reed gallery underside with struts, lashed pole and rail",
-   "says": "equal in joinery, lashing and depth",
-   "score": 98
+   "there": "Gallery underside with lashed log edge, struts, rope rail",
+   "says": "Neither is richer: same lashings, deck and struts, ours with rope rail as detailed",
+   "score": 100
   },
   {
    "square": "A2",
-   "shows": "gallery rail, painted shields on reed wall, hanging clay bells",
+   "shows": "Painted weathered shield panels, gallery rail, bells",
    "ours": [
     2.4,
-    0,
-    5.2,
-    3.2
+    0.0,
+    5.1,
+    3.0
    ],
    "render": 1,
-   "there": "rail, painted shields, clay bells",
-   "says": "study shields have chipped flaking paint and crisp plank seams; ours paint is blotchy soft patches on flat boards, wall canes coarse",
-   "score": 90
+   "there": "Painted panels, rope rail, bells, reed wall",
+   "says": "Study richer in wear: flaking, grained paint and plank depth; ours panels are flat colour blocks",
+   "score": 89
   },
   {
    "square": "A3",
-   "shows": "hanging bells, painted shields, reed wall",
+   "shows": "Bell strings, painted panels",
    "ours": [
-    5,
-    0,
-    7.6,
-    3.2
+    4.8,
+    0.0,
+    7.4,
+    3.0
    ],
    "render": 1,
-   "there": "bells, painted shields, masks",
-   "says": "as full, masks add; shield paint smeared and flatter than the chipped original",
+   "there": "Bells, painted panels, small masks",
+   "says": "Bells equal and masks add; panel paint flatter and cleaner than the study's",
    "score": 92
   },
   {
    "square": "A4",
-   "shows": "beam, painted shield tips, ring pole on reed wall",
+   "shows": "Panel points, beams, reed wall",
    "ours": [
-    7.4,
-    0,
-    10,
+    7.6,
+    0.0,
+    10.0,
     3.2
    ],
    "render": 1,
-   "there": "shield, beams, ring pole on straw wall",
-   "says": "study richer: fine reed courses and crisp worn shield; ours wall is coarse stretched straw, paint flat",
-   "score": 88
+   "there": "Panels, beams, straw thatch",
+   "says": "Thatch richer in ours; panel paint flat with little wear",
+   "score": 93
   },
   {
    "square": "B1",
-   "shows": "wall with brace struts, rail beam, painted shield",
+   "shows": "Struts, beam, reed wall, painted panel",
    "ours": [
-    0,
-    2.8,
+    0.0,
+    2.0,
     2.6,
-    6.4
+    5.8
    ],
    "render": 1,
-   "there": "struts and beam on reed wall, line of painted skins",
-   "says": "skins add fullness; wall texture coarser, skins flat with repeated dash print",
-   "score": 92
+   "there": "Hide line under the gallery, struts, panel behind",
+   "says": "Study's panel is richly worn; ours hides are flat hard-edged polygons with crude glyph marks",
+   "score": 86
   },
   {
    "square": "B2",
-   "shows": "gallery edge, struts, stair top, shield, wall rack",
+   "shows": "Gallery end, stair head, posts, panel",
    "ours": [
-    2.6,
-    2.8,
-    5.6,
-    6.8
+    2.9,
+    3.2,
+    5.4,
+    6.2
    ],
    "render": 1,
-   "there": "gallery edge, struts, stair head, shields, skins",
-   "says": "as rich in timber; wall rack of the study absent",
-   "score": 95
+   "there": "Gallery end, stair head, hides, panels",
+   "says": "Joinery equal; hides flat and hard-edged",
+   "score": 93
   },
   {
    "square": "B3",
-   "shows": "stair rail and steps, shields, three carved masks",
+   "shows": "Three carved masks, panels, stair rail",
    "ours": [
-    5,
-    3.5,
-    7.6,
-    7
+    5.3,
+    1.4,
+    7.4,
+    4.4
    ],
    "render": 1,
-   "there": "stair rail and steps, shields, wall",
-   "says": "stair equal; wall canes coarser",
-   "score": 95
+   "there": "Creature masks on painted panels",
+   "says": "Fuller variety; paint is a blotchy decal with less carved relief than the study's masks",
+   "score": 93
   },
   {
    "square": "B4",
-   "shows": "five carved painted masks between shields",
+   "shows": "Five carved painted wooden masks on the reed wall",
    "ours": [
-    5.6,
-    2,
-    8,
-    4.6
+    0.0,
+    0.0,
+    2.4,
+    2.1
    ],
-   "render": 1,
-   "there": "five painted animal and face masks on a shield",
-   "says": "as rich in form and paint",
-   "score": 98
+   "render": 2,
+   "there": "Three creature masks close up",
+   "says": "Study richer in carving: ours paint is camouflage-like blotches crossed by dark stripe lines, shallow eyes",
+   "score": 87
   },
   {
    "square": "C1",
-   "shows": "woven banner, post, shield, bench with hide and rolled mats",
+   "shows": "Striped woven hanging, post, bench with rolled mat and hide",
    "ours": [
-    0,
-    6,
-    3,
-    10
+    0.0,
+    6.4,
+    2.9,
+    9.7
    ],
    "render": 1,
-   "there": "banner, post, bench with red cloth and hide",
-   "says": "study richer: soft draped fur and thick rolled mats; ours hide is a flat stiff angular sheet",
-   "score": 85
+   "there": "Striped hanging, post, bench with blanket, rope coil, gourd",
+   "says": "Neither is richer in form: same woven hanging, post and bench with cloth, ours with as much texture",
+   "score": 97
   },
   {
    "square": "C2",
-   "shows": "painting trestle table with pots, wall rack, shield, hearth stones",
+   "shows": "Painted trestle work table with pots and brushes, paint on mat, hanging rack, fire stones",
    "ours": [
-    2.4,
-    6.2,
-    5.6,
-    10
+    3.0,
+    6.5,
+    5.2,
+    9.3
    ],
    "render": 1,
-   "there": "plank painting table on trestles, fire tripod",
-   "says": "study table thicker with paint wear, wall rack and paint splashes on the mat; ours table thin and dark, mat clean; ours hearth is a smooth glowing clay disc",
-   "score": 80
+   "there": "One trestle table with painted top, dish, cup",
+   "says": "Study richer: two sturdy trestles, thick paint-crusted top, paint splashed on the mat; ours is a thin dark plank with flat squares",
+   "score": 83
   },
   {
    "square": "C3",
-   "shows": "low bed bench with hide and rolled mat, baskets, pots, stair, cauldron",
+   "shows": "Fire, cooking pot, bench with hide, basket, jars, woven mat",
    "ours": [
-    5.4,
+    4.6,
     6.6,
-    8,
-    9.6
+    7.4,
+    10.0
    ],
    "render": 1,
-   "there": "mat and wall under stair, jars and sacks",
-   "says": "bed left out on purpose, stand-ins not counted; mat and wall near equal, straw litter reads as pale scratches",
-   "score": 90
+   "there": "Tripod, black pot, fire in a smooth round basin, jars, sacks",
+   "says": "Jars fine; fire basin is a plain glowing disc with white log stubs, the black pot has no shading",
+   "score": 86
   },
   {
    "square": "C4",
-   "shows": "stair foot: treads, stringer, post; rolled mat, crate, jar",
+   "shows": "Open plank stair with rope rail, rolled mat, crate, jar",
    "ours": [
-    7.4,
-    6,
-    10,
-    10
+    7.0,
+    6.0,
+    9.8,
+    9.8
    ],
    "render": 1,
-   "there": "stair foot, lattice crate",
-   "says": "stair equal; study has a thick rolled mat and jointed crate with more depth; ours corner dark and flat",
-   "score": 92
+   "there": "Open stair with rope rail, lattice crate, sacks",
+   "says": "Stair equal; goods are stand-ins",
+   "score": 98
   }
  ],
- "whole_sha": "2d205f728d1892cecce62b68318fb5f83ce9426bbb742167a3e7fff333b1a7d7"
+ "whole_sha": "d7cf45a93e447abd4d64d849da162624aeb467a9a170893b2eaf10fa0b7e256d"
 }

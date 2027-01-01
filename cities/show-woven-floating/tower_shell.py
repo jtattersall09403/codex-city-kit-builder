@@ -277,7 +277,7 @@ def tower_hall():
     r.add(F.hearth(P, .70, 5), (0, 0, 0), .4)
     r.fires.append(dict(id="hearth", kind="hearth", at=[0, 0, .22], width=.88, light=True, fixture="built in"))
     z1, z2 = 2.30, 5.1
-    s1, a1 = F.round_stair(P, 3.7, .98, z1, -1.02, 1.75, 2, radius=lambda z: T.radius(z+1.25)-.06)          # a pace clear of the wall, which leans in over whoever climbs
+    s1, a1 = F.round_stair(P, 3.7, .98, z1, -1.02, 1.75, 2, radius=lambda z: T.radius(z+1.75)-.08)          # a pace clear of the wall, which leans in over whoever climbs
     m.add(s1)
     m.add(F.ring_shelf(P, T.radius(z1), z1, 1.55, a1+.02, a1+4.25, 5, posts=True, rail=.9, bays=8))
     a2 = a1+4.25                                            # the high ring holds seed rice alone: under this roof nobody could stand on it, so no stair goes up

@@ -7,183 +7,178 @@
   "book-bells-4.jpg"
  ],
  "renders_sha": [
-  "871635638a58a355346d094dd9607b2edeaaba1dca8e9d8fba3df396dd1ac1d0",
-  "70d9e241032d0097af620d9440a50a677ecc9449290bb5f41c40076ec5cfbdce",
-  "d6a73bf869dad880fad94bd5bff899be75aee82c0a6b2ea1dddfd41802d4f3f2"
+  "3f473e10dd811c4fb380f25c0056b90302478b91af4476d521e93228b1a0a4ec",
+  "43e2769cd872f041c64c9fcacd34be8ba04424bca89192c43d94a27b5a7275c1",
+  "5c307b107245443a87312b9039faa184ce2cd52c4b99507dfcd9980f4ec249ff"
  ],
  "whole": {
-  "says": "same set, as full and colourful; ours towers are flatter (no stitching, patches or raised ribs), middle tower rim reads ragged and unfinished, rafts lack straw fringe, float bases ragged",
-  "score": 84
+  "says": "Same three buildings, rich and well laid; short on the middle tower's ragged top with loose stitch flecks, flat sawtooth float fringes, no canoe at the hut, flatter hide surfaces without wear",
+  "score": 92
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "free-standing cypress with hanging moss in haze",
-   "ours": [
-    0,
-    2.5,
-    2,
-    6
-   ],
+   "shows": "Tall mossy swamp tree crown (free-standing tree, not counted)",
+   "ours": null,
    "render": 1,
-   "there": "a free-standing broadleaf tree",
-   "says": "not counted: free-standing tree, the game's own",
+   "there": "Nothing in this place",
+   "says": "Free-standing tree: not counted",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "pole tips and lashed ring at the hut peak, top slats, edge of the centre tower rim with its frame",
+   "shows": "Top of the cone hut: pointed painted panels, bound crown poles; edge of the middle tower rim",
    "ours": [
-    2.4,
+    2.6,
     1.4,
-    4.4,
-    4
+    4.3,
+    3.6
    ],
    "render": 1,
-   "there": "pole tips with lashed ring over slatted hut peak",
-   "says": "as rich in form, edges and wear",
+   "there": "Cone hut tip with bound poles and painted panels",
+   "says": "Neither is richer: same form, edges and painted material; ours is as detailed",
    "score": 100
   },
   {
    "square": "A3",
-   "shows": "centre tower head: stitched hide panels, painted eye, rim frame poles, finial, bell line",
+   "shows": "Middle tower flared top: stitched coloured hides, ribs, bent iron-like brackets, rivets, cap, finial, bell cord",
    "ours": [
     4.4,
-    0,
-    7.2,
-    3.4
-   ],
-   "render": 1,
-   "there": "tower head of flat ragged-topped cloth strips with dark battens, finial",
-   "says": "study richer: stitched seams, painted eye, sharp inset motifs, bent rim frame poles; ours has loose flat slabs at the rim that read unfinished, one brown flap stuck over the top, smeared blotchy material",
-   "score": 68
-  },
-  {
-   "square": "A4",
-   "shows": "right tower cap: pointed roof, finial, hoop with posts, bell line",
-   "ours": [
-    7.7,
-    0.5,
-    9.2,
+    0.0,
+    7.0,
     3.6
    ],
    "render": 1,
-   "there": "pointed roof, finial, hoop, faceted tan and red panels",
-   "says": "near equal; study has more frame poles at the hoop, ours panel material is plainer and blotchy",
-   "score": 90
+   "there": "Flared top with stitched panels, ribs, finial",
+   "says": "Study's top is closed, with brackets and a cap. Ours has panel ends sticking up unhemmed and black stitch pieces floating in the air beyond the hide edge",
+   "score": 70
+  },
+  {
+   "square": "A4",
+   "shows": "Right tower top: pointed cap, bamboo ring, finial, striped hides, struts",
+   "ours": [
+    7.7,
+    0.6,
+    9.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "Pointed cap, ring, finial, stitched patches",
+   "says": "Equal in form and detail",
+   "score": 96
   },
   {
    "square": "B1",
-   "shows": "hut's left flank on its reed raft: crates under cloth, basket, mooring post, lantern float",
+   "shows": "Swamp trees; hut left flank with crates under cloth and reed baskets on the float, lantern post with rope",
    "ours": [
-    1,
-    4.6,
-    3,
-    7
+    1.0,
+    4.2,
+    2.9,
+    7.0
    ],
    "render": 1,
-   "there": "hut flank, diamond screen, jars and a low crate on the reed raft",
-   "says": "study richer: stacked crates under draped cloth and a woven basket; ours is sparser at that spot",
-   "score": 88
+   "there": "Hut flank, jars, crate, lantern post, float",
+   "says": "About equal; goods are plain stand-ins",
+   "score": 96
   },
   {
    "square": "B2",
-   "shows": "hut: pennant slats, diamond screen, arched reed door, reed canoe, painted gate, lamp post",
+   "shows": "Hut front: overlapping painted panels, harlequin screen, reed-arched door, banner screen, canoe, lamp post, bell cord",
    "ours": [
-    2,
-    3.2,
-    5,
-    7
+    2.1,
+    3.3,
+    5.0,
+    7.0
    ],
    "render": 1,
-   "there": "hut with slats, screen, arched door, gate, lamp post, bunting",
-   "says": "hut as rich; ours lacks the reed canoe and basket in front of it",
-   "score": 93
-  },
-  {
-   "square": "B3",
-   "shows": "centre tower body: stitched panels, patch, oval window, thatched porch with lean-to poles",
-   "ours": [
-    4.6,
-    3,
-    7.4,
-    6.8
-   ],
-   "render": 1,
-   "there": "waisted tower with strips, oval window, thatch lean-to",
-   "says": "study richer: stitched joins, torn hide patch, dirt at the foot; ours has smooth strips and a flat grey clay-like patch",
-   "score": 76
-  },
-  {
-   "square": "B4",
-   "shows": "right tower waisted shaft with tall ladder, lashings, raft below",
-   "ours": [
-    7.6,
-    3.2,
-    9.4,
-    6.8
-   ],
-   "render": 1,
-   "there": "tower shaft with faceted patches, ladder, lamps line",
-   "says": "study has layered overlapping panels, raised ribs and top lashings with struts; ours is a flat faceted quilt",
-   "score": 83
-  },
-  {
-   "square": "C1",
-   "shows": "reeds and cattails, lily pads, lantern float",
-   "ours": [
-    0.5,
-    6.2,
-    2,
-    7.6
-   ],
-   "render": 1,
-   "there": "lantern on tripod over a flat ragged dark scrap",
-   "says": "study's float is a neat bound reed ring; ours base is a shapeless dark mat that reads broken",
-   "score": 68
-  },
-  {
-   "square": "C2",
-   "shows": "reed canoe and thick lashed reed-bundle raft edge with hanging fringe, reflections",
-   "ours": [
-    3.9,
-    6,
-    6,
-    7.8
-   ],
-   "render": 1,
-   "there": "lashed reed rolls with upturned reed prow",
-   "says": "reed work as rich; lacks the hanging straw fringe at the waterline",
+   "there": "Hut front, screen, arched door, banner, lamp post",
+   "says": "Nearly equal; ours has no canoe at the hut float",
    "score": 90
   },
   {
-   "square": "C3",
-   "shows": "centre raft rim: fat lashed reed rolls with fringe, plank deck, mooring post with rope",
+   "square": "B3",
+   "shows": "Middle tower waist: stitched hides, oval lattice window, ragged pale hide, reed-thatch lean-to with posts and pole",
    "ours": [
     4.6,
-    6,
+    3.5,
     7.4,
-    8
+    6.9
    ],
    "render": 1,
-   "there": "reed-roll rim, plank deck, post, crates with leather covers",
-   "says": "study rim has hanging straw fringe and deeper shadowed waterline; ours sits on the water as a clean edge, leather covers read as crumpled scraps",
-   "score": 86
+   "there": "Waist with lattice window, stitched hides, thatch lean-to",
+   "says": "Study richer in material: stitched bands across, torn pale hide, grime at the foot. Ours is flat lumpy colour, the grey patch reads as clay",
+   "score": 85
+  },
+  {
+   "square": "B4",
+   "shows": "Right tower shaft: striped hide panels, long ladder, top lashing, float ring",
+   "ours": [
+    7.8,
+    3.2,
+    9.4,
+    6.7
+   ],
+   "render": 1,
+   "there": "Patchwork shaft, ladder, float",
+   "says": "Neither is richer: ours has patched stitched hides with as much form and detail as the study's striped panels",
+   "score": 96
+  },
+  {
+   "square": "C1",
+   "shows": "Lantern on a small reed raft among reeds and lilies; float edge",
+   "ours": [
+    0.8,
+    6.0,
+    2.4,
+    7.4
+   ],
+   "render": 1,
+   "there": "Lantern raft with post and rope, float",
+   "says": "Equal or richer",
+   "score": 100
+  },
+  {
+   "square": "C2",
+   "shows": "Canoe moored at the hut float and the bundled-reed float ring of the middle tower with hanging straw",
+   "ours": [
+    2.9,
+    6.1,
+    5.4,
+    7.8
+   ],
+   "render": 1,
+   "there": "Float rings with fringe and a curved reed horn",
+   "says": "No canoe; the fringe under the float is flat jagged cut-outs, not hanging straw",
+   "score": 84
+  },
+  {
+   "square": "C3",
+   "shows": "Middle tower float: fat lashed reed rolls with hanging straw, plank deck, mooring post with rope",
+   "ours": [
+    4.9,
+    6.2,
+    7.5,
+    7.9
+   ],
+   "render": 1,
+   "there": "Reed rolls, prow, crates, mooring post",
+   "says": "Rolls are as rich; hanging straw tufts are poorer",
+   "score": 93
   },
   {
    "square": "C4",
-   "shows": "far raft rim and lantern float, cattails",
+   "shows": "Float edges, lantern raft at right, cattails",
    "ours": [
-    8,
-    6,
-    10,
-    7.2
+    7.5,
+    6.0,
+    10.0,
+    7.3
    ],
    "render": 1,
-   "there": "far raft rim and lantern float",
-   "says": "study rim has fringe; ours float base a dark ragged scrap",
-   "score": 85
+   "there": "Float edge, plank, lantern raft",
+   "says": "Float fringe reads as flat sawtooth strip; otherwise equal",
+   "score": 91
   }
  ],
- "whole_sha": "dec9f15219426fc274f23b2c7d743c7596de7cc3b6312cec5575fd670bb118ed"
+ "whole_sha": "b12b93a33642c4df31d844b0b144ee860de3306f5f1e56cec76f378884c3f81c"
 }
