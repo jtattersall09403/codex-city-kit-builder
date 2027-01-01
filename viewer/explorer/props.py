@@ -430,7 +430,7 @@ class Shop:
         self.make, self.sheet, self.made, self.unknown, self.used = make, 'explorer\\'+paint.MAKES[make].lower(), {}, {}, {}
         self.table = json.loads((FURNISH/'table.json').read_text())['pieces']
         for p in sorted((FURNISH/'made').glob('*.json')): self.table.update(json.loads(p.read_text())['pieces'])
-        self.held = json.loads((FURNISH/'held.json').read_text())['things']; self._all = None
+        self.held = json.loads((FURNISH/'held.json').read_text())['things']; self._all = None; self.mine = {}; self.standing = set()
         self.library = library.given(); self.real, self.plain = {}, {}              # {what stands as its own model, or as a plain block: how often}
 
     def own(self, kind, name, size, middle=(0, 0), foot=0.):
@@ -450,6 +450,7 @@ class Shop:
     def measure(self, id_):
         """The name, the kind and the size of a loose thing, by its id."""
         if id_ in self.held: return self.held[id_]
+        if id_ in self.mine: return dict(words=[], **{k: self.mine[id_][k] for k in ('name', 'kind', 'size')})
         if self._all is None: self._all = {r['id']: r for r in map(json.loads, (FURNISH/'measures.jsonl').read_text().splitlines())}
         r = self._all.get(id_)
         if not r:                                                                  # a title of books.jsonl, whose model was not measured by itself: a book's middling size
@@ -481,6 +482,11 @@ class Shop:
     def loose(self, id_, i=0):
         r = self.measure(id_)
         if not r: self.unknown[id_] = 'nothing'; return None, None
+        if id_ in self.mine:                                                       # the kit's own thing, once: where it stands by a row of the room it is not laid again
+            q = self.mine[id_]; k = f'mine:{id_}'
+            if q['stem'] in self.standing: return None, None
+            if k not in self.made: self.made[k] = q['shapes']()
+            lo, hi = box(self.made[k]); M = np.eye(4); M[:3, 3] = (-(lo[0]+hi[0])/2, -(lo[1]+hi[1])/2, -lo[2]); return k, M
         if self.library: return self.own('item', id_, r['size'])
         W = tokens(r['name']); size = r['size']; weapon = r.get('kind') in ('weapon', 'armour', 'book', 'food or potion')
         flat = min(size) < .05 and max(size) > .2; n = self.name(W, size, dict(weapon='sword', armour='cuirass', book='book').get(r.get('kind'), 'bottle' if r.get('kind') == 'food or potion' else 'hide' if flat else 'purse'))

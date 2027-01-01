@@ -479,7 +479,7 @@ def roof(m, h, z, inside=False, seed=0):
             return
         cuts, s_ = [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13))
         big = np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 45          # a bigger roof is farther off: broader locks, fewer
-        cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.1, across=1) if wide_ else dict(wide=.62, pitch=.45, long=.62, across=1) if big else dict(wide=.36, pitch=.27)), bays=True, root=.34, feet=(.86, .50), coat=.62, col=tint_*soot*(np.array([.60, .55, .50]) if h.stuff == "wattle" else np.array([.86, .78, .72])), seed=s_, tint=tone)
+        cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.1, across=1) if wide_ else dict(wide=.62, pitch=.45, long=.62, across=1) if big else dict(wide=.36, pitch=.27)), bays=True, straws=4. if wide_ else 10., root=.34, feet=(.90, .60), coat=.62, col=tint_*soot*(np.array([1.05, .96, .88]) if h.stuff == "wattle" else np.array([1.3, 1.16, 1.04])), seed=s_, tint=tone)
     peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15*h.coat, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
     if G:

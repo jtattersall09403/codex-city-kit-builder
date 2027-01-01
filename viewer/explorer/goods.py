@@ -47,6 +47,20 @@ def hang(shape, x):
     return T
 
 
+def row_of(shop, space, M, items, wide, gap=.05):
+    """Things with their own models hung along a rail, each at its own width beside the last, as many as the rail is wide for."""
+    import props
+    got, x = [], 0.
+    for j in range(int(wide/.12)+1):
+        G, f = model(shop, items[j % len(items)], j)
+        if not G: continue
+        T = hang(shop.made[G], 0.)@f; lo, hi = props.box([dict(s, P=s['P']@T[:3, :3].T+T[:3, 3]) for s in shop.made[G]]); w = hi[0]-lo[0]
+        if got and x+w > wide+.05: break
+        T[0, 3] += x-lo[0]; got.append((G, T)); x += w+gap
+    for G, T in got: T[0, 3] -= (x-gap)/2; space.add(G, shop.made[G], M@T)
+    return len(got)
+
+
 def one(shop, space, words, id_, M):
     """A single held thing said in words, or by its id, at a pose."""
     id_ = id_ or shop.library and shop.find([w for w in re.findall('[a-z]+', str(words).lower().split(',')[0]) if w not in PEOPLE])
@@ -59,12 +73,13 @@ def one(shop, space, words, id_, M):
     space.add(key, shop.made[key], M@f); return 1
 
 
-def spread(shop, space, M, tops, items, share, seed, most=26):
-    """Lays things over flat places: the largest first at the back, the rest where they are clear of what lies there."""
+def spread(shop, space, M, tops, items, share, seed, most=26, taken=()):
+    """Lays things over flat places: the largest first at the back, the rest where they are clear of what lies there. `taken`: (outline, height) of
+    what stands there already; what is laid is added to it."""
     import props
     rng = np.random.default_rng(seed); n = 0; full = sum(t[0].area for t in tops) or 1.
     todo = [items[j % len(items)] for j in range(max(len(items), min(most, int(len(items)*(1+share*2)))))] if share > .4 else items[:max(1, math.ceil(len(items)*max(share*1.8, .5)))]
-    got = [(j, *model(shop, q, j)) for j, q in enumerate(todo)]; got = [(j, k, f, *props.box([dict(P=s['P']@f[:3, :3].T+f[:3, 3]) for s in shop.made[k]])) for j, k, f in got if k]; got.sort(key=lambda g: (g[0] >= len(items), -np.prod((g[4]-g[3])[:2]))); laid = {i: [] for i in range(len(tops))}
+    got = [(j, *model(shop, q, j)) for j, q in enumerate(todo)]; got = [(j, k, f, *props.box([dict(P=s['P']@f[:3, :3].T+f[:3, 3]) for s in shop.made[k]])) for j, k, f in got if k]; got.sort(key=lambda g: (g[0] >= len(items), -np.prod((g[4]-g[3])[:2]))); laid = {i: [q for q, at in taken if abs(at-t[1]) < .06] for i, t in enumerate(tops)}
     for g, (j, k, f, lo, hi) in enumerate(got):
         w, d, h = hi-lo; order = sorted(range(len(tops)), key=lambda i: (sum(p.area for p in laid[i])/max(tops[i][0].area, 1e-3), i))
         for i in order:
@@ -74,13 +89,24 @@ def spread(shop, space, M, tops, items, share, seed, most=26):
             for t in range(60):
                 a = rng.normal()*.35 if t < 35 else rng.random()*math.tau; x, y = rng.uniform(x0, x1), y1-(y1-y0)*rng.random()**(1.2 if h > .15 else .7); q = affinity.translate(affinity.rotate(rect(-w/2-.008, -d/2-.008, w/2+.008, d/2+.008), a, (0, 0), use_radians=True), x, y)
                 if A.buffer(.02 if t < 40 else .05).contains(q) and not any(q.intersects(p) for p in laid[i]):
-                    laid[i].append(q); c, s = math.cos(a), math.sin(a); T = np.eye(4); T[:2, :2] = [[c, -s], [s, c]]; m = (lo+hi)/2; T[:3, 3] = (x-c*m[0]+s*m[1], y-s*m[0]-c*m[1], z-lo[2]+.001); space.add(k, shop.made[k], M@T@f); n += 1; done = True; break
+                    laid[i].append(q); taken.append((q, z)) if isinstance(taken, list) else None; c, s = math.cos(a), math.sin(a); T = np.eye(4); T[:2, :2] = [[c, -s], [s, c]]; m = (lo+hi)/2; T[:3, 3] = (x-c*m[0]+s*m[1], y-s*m[0]-c*m[1], z-lo[2]+.001); space.add(k, shop.made[k], M@T@f); n += 1; done = True; break
             if done: break
     return n
 
 
+def stands(shop, stood, M, on):
+    """(outline, height) in M's own frame of every other piece of the room."""
+    out, back = [], np.linalg.inv(M)
+    for i, (q, N) in stood.items():
+        size = (row := shop.table.get(q['piece'], {})).get('size')
+        if i == on or not size: continue
+        T = back@N; m = row.get('middle', [0, 0]); P = [(T@[m[0]+a*size[0]*.48, m[1]+b*size[1]*.48, 0, 1])[:3] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        out.append((Polygon([p[:2] for p in P]), float(P[0][2])))
+    return out
+
+
 def lay(shop, space, things, stood, reserves, M0, wrong, where):
-    n = 0; own = json.loads
+    n = 0; own = json.loads; done = {}
     for r in things:
         if r.get('role') != 'goods': continue
         put = r.get('put') or {}; share = AMOUNT.get(str(r.get('amount')), .5); items = pick(shop, r); seed = int(hashlib.md5(f"{where}{r['id']}".encode()).hexdigest()[:8], 16); on = put.get('on'); tops = []; M = None
@@ -96,9 +122,11 @@ def lay(shop, space, things, stood, reserves, M0, wrong, where):
             *p, a = r['pose']; c, s = math.cos(a), math.sin(a); M = M0@np.array([[c, -s, 0, p[0]], [s, c, 0, p[1]], [0, 0, 1, p[2]], [0, 0, 0, 1.]]); w = float(r.get('wide') or 1.)
             if 'hung' in put:                                                       # on pegs: each hangs by its middle, a hand's breadth off its neighbour
                 import props
-                for j, x in enumerate(np.arange(-w/2+.16, w/2-.1, .30)): k = shop.draw('hanging', j) if j % 2 else shop.draw('cloth', j); G, f = model(shop, items[j % len(items)], j); T = np.eye(4); T[:3, :3] = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]; T[:3, 3] = (x, .02, 0.); T = hang(shop.made[G], x) if G and shop.library else T; (space.add(G, shop.made[G], M@T@f) if G else None); n += bool(G)
+                if shop.library: n += row_of(shop, space, M, items, w); continue
+                for j, x in enumerate(np.arange(-w/2+.16, w/2-.1, .30)): k = shop.draw('hanging', j) if j % 2 else shop.draw('cloth', j); G, f = model(shop, items[j % len(items)], j); T = np.eye(4); T[:3, :3] = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]; T[:3, 3] = (x, .02, 0.); (space.add(G, shop.made[G], M@T@f) if G else None); n += bool(G)
                 continue
             tops = [(rect(-w/2, -.24, w/2, .26), 0., None)]
         else: wrong.append(f"{where}: goods `{r['id']}` are put {put}, which gives no place here: `on` must be the id of a piece or a reserve of this room"); continue
-        n += spread(shop, space, M, [t for t in tops if t[0].area > .004], items, share, seed)
+        mine = done.setdefault(on or r['id'], stands(shop, stood, M, on))
+        n += spread(shop, space, M, [t for t in tops if t[0].area > .004], items, share, seed, taken=mine)
     return n

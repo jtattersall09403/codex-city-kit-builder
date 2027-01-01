@@ -37,6 +37,7 @@ class Hide:
     seed: int = 1
     power: float = 1.                   # `panels` only: how bright the lamp behind them is
     tall: float = 1.                    # `panels` only: how many times taller the wall's panel is than the sheet's: hides, seams and stitches are laid that much shorter, so that they stand true on it
+    laced: bool = False                 # `panels` only, with sewn: a few great hides, thick dark ones among thin pale ones, drawn together with cord over raised lips; those behind a figure are the thin ones
     sewn: float = 0.                    # `panels` only: how many hides are sewn into the height of one panel, 0 for one hide a panel
 
 
@@ -120,8 +121,9 @@ def hide(look=Hide(), n=1024):
             rings = np.sin(d*(46+9*(i % 2))+noise(s+60, 2, 12, 1.2, shape=(n, n))[t]*1.4)
             tone = np.array([lin(q) for q in look.shell])[i % len(look.shell)]
             band = .5+.5*np.sin(d*17+i*1.9)
-            C[t] = tone*(.84+.20*ribs+.035*rings+.07*band-.45*ease(d, .86, 1.02)-.30*(1-ease(d, .02, .20)))[..., None]*np.stack([1+.05*band, 1+.01*band, 1-.05*band], -1)
-            H[t] = .0045*ribs*ease(d, .05, .5)+.0007*rings+.006*(1-d*d)
+            fan = an*(34+4*(i % 3))/math.tau; one = np.modf(np.abs(np.sin(np.floor(fan+.5)*12.9898+i*7.1))*43758.5)[0]; old = noise(s+62, 2, 14, 1.3, shape=(n, n))[t]; grow = np.exp(-((np.modf(d*6.3+.10*old+i*.37)[0]-.5)/.05)**2)*ease(old, -.6, .9)          # each rib its own tone, a few years' dark growth lines, no plaid
+            C[t] = tone*(.84+.17*ribs+.13*(one-.5)+.020*rings-.20*grow-.10*ease(old, .4, 2.)-.45*ease(d, .86, 1.02)-.30*(1-ease(d, .02, .20)))[..., None]*np.stack([1+.05*band, 1+.01*band-.05*grow, 1-.05*band-.10*grow], -1)
+            H[t] = .0045*ribs*ease(d, .05, .5)-.0012*grow+.0002*rings+.006*(1-d*d)
             G[t] = .34
     return *develop(C.clip(0, 1), H, G.clip(0, 1), METRES, 'plaster', 1.), METRES
 
@@ -164,7 +166,7 @@ def figure(name, w, h, k=2):
             dot(*P[i], .014, 0)
     elif name == 'heron':
         n = np.stack([-.02+.17*np.sin(t*4.4+.3), -.50+.62*t], 1)
-        fill(_band(n, .020+.052*t**2.2))
+        fill(_band(n, .020+.052*t**2.2)); fill([(-.10, .02), (.12, .02), (.10, .20), (-.16, .22)])          # its breast, so that the neck runs into the body
         fill(_band(np.stack([.03-.36*t, .10+.26*t+.10*np.sin(t*3)], 1), .115*np.sin(np.clip(t*.86+.12, 0, 1)*math.pi)**.7+.01))
         c = n[0]
         fill([c+(-.05, -.02), c+(.05, -.03), c+(.36, .055), c+(.04, .035), c+(-.04, .03)])
@@ -214,17 +216,18 @@ def figure(name, w, h, k=2):
 def unit2(v): return v/max(np.hypot(*v), 1e-9)
 
 
-def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', None), n=2048, high=1.5):
-    """Six panels, three across and two down, each `high` times as tall as it is wide. The hide's veins and seams stand dark against the lamp."""
+def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', None), n=2048, high=1.5, across=3, drawn=None):
+    """Panels, `across` to a row (six in two rows, or four in one for a tall wall seen near), each `high` times as tall as it is wide. drawn: how many times taller than wide its figures are drawn, where the wall's panel is
+    far taller than they should be: 1. as they are, 1.4 a little drawn up; None fills the panel with them. The hide's veins and seams stand dark against the lamp."""
     N = round(n*max(1., look.tall))                         # made at the wall's own shape, and brought down to the sheet's at the end
     c, h, thick, v = _skin(look, n, (N, n))
     M = np.zeros((N, n), 'f4')
     wob = noise(look.seed+905, 6, 60, 1., shape=(N, n))
-    w, t = n/3, N//2
+    down = len(figures)//across; w, t = n/across, N//down
     for i, f in enumerate(figures):
-        x0, x1, y0 = round(i % 3*w), round((i % 3+1)*w), i//3*t
+        x0, x1, y0 = round(i % across*w), round((i % across+1)*w), i//across*t
         if f:
-            a = figure(f, x1-x0, round((x1-x0)*high))
+            a = figure(f, x1-x0, round((x1-x0)*high) if drawn is None else round(t/drawn))
             a = np.asarray(Image.fromarray((a*255).astype('u1')).resize((x1-x0, t), Image.BILINEAR), 'f4')/255
             M[y0:y0+t, x0:x1] = a
     yy, xx = np.mgrid[:N, :n]
@@ -232,7 +235,8 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
     dry = ease(noise(look.seed+907, 20, 260, .7, shape=(N, n)), .9, 2.4)*.45
     M = M*(1-dry)
     seam = rim = np.zeros((N, n), 'f4'); each = np.ones((N, n), 'f4')
-    if look.sewn:                                           # pieces of many hides: thick at their edges, a dark seam with its stitches between them
+    if look.laced: c, h, thick, seam, rim, each = _laced_hides(look, c, h, thick, N, n, figures, across)
+    elif look.sewn:                                           # pieces of many hides: thick at their edges, a dark seam with its stitches between them
         from scipy.spatial import cKDTree
         g = np.random.default_rng(look.seed+31); wx, wy = 26*noise(look.seed+911, 3, 30, 1.3, shape=(N, n)), 26*noise(look.seed+912, 3, 30, 1.3, shape=(N, n))
         k = max(1, round(look.sewn)); Q = np.array([((i+.5*(j % 2)+g.uniform(.15, .85))*w/1.5, (j+g.uniform(.2, .8))*t/k) for i in range(-1, 6) for j in range(-1, 2*k+1)])
@@ -259,18 +263,44 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
     return *q, 2., None, glow.clip(0, 1).astype('f4')
 
 
-def laced(N=1024, seed=81):
-    """Scraped hide sewn on withies with the light behind it: amber, thick at its seams, veined."""
+def _laced_hides(look, c, h, thick, N, n, figures, across=3):
+    """What `panels` sews when its look is `laced`: look.sewn hides to the height of a panel."""
+    from scipy.spatial import cKDTree
+    f = lambda k, lo, hi, b=1.3: noise(look.seed+930+k, lo, hi, b, shape=(N, n))
+    yy, xx = np.mgrid[:N, :n]; w, t = n/across, N//(len(figures)//across); g = np.random.default_rng(look.seed+33); k = max(1, round(look.sewn)); Q, pale = [], []
+    for p in range(len(figures)):
+        for j in range(k):
+            for i in range(2 if (j+p) % 2 else 1): Q.append(((p % across+((i+.5)/2 if (j+p) % 2 else .5)+g.uniform(-.13, .13))*w, (p//across+(j+.5+g.uniform(-.20, .20))/k)*t)); pale.append(g.uniform(.92, 1.18) if figures[p] and g.random() < .84 else g.uniform(.12, .32) if g.random() < .74 else .9)
+    Q, pale = np.array(Q), np.array(pale, 'f4'); panel = (np.minimum(xx//w, across-1).astype(int)+across*np.minimum(yy//t, len(figures)//across-1)).ravel(); wx, wy = 20*f(1, 3, 22), 20*f(2, 3, 22); d = np.empty((N*n, 2), 'f4'); i = np.empty((N*n, 2), int); at = np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1)
+    own = np.array([int(min(x//w, across-1))+across*int(min(y//t, len(figures)//across-1)) for x, y in Q])
+    for p in range(len(figures)): o = np.flatnonzero(own == p); s = panel == p; a, b = cKDTree(Q[o]).query(at[s], 2); d[s] = a; i[s] = o[b]
+    far = ((d[:, 1]-d[:, 0])/2).reshape(N, n); i0, i1 = (i[:, q].reshape(N, n) for q in (0, 1)); u = n/2048; way = Q[i1]-Q[i0]; way /= np.linalg.norm(way, axis=-1, keepdims=True)+1e-9; side = np.where(i0 < i1, 1., -1.); way *= side[..., None]; run = (-(yy+wy)*way[..., 0]+(xx+wx)*way[..., 1])/(56.*u); s_ = far*side/u          # along the seam and, signed, across it
+    slip = np.abs((run-s_/70.) % 1-.5); cord = (1-ease(slip, .15, .21))*(1-ease(far/u, 29, 33)); hole = np.exp(-((far/u-33)/6.)**2)*(1-ease(slip, .16, .30)); lip = np.exp(-((far/u-14)/11.)**2); gap = np.exp(-(far/u/4.5)**2); pull = np.exp(-far/u/46.)*(.5-slip)*2
+    each = pale[i0]; skin = 1-each.clip(0, 1); wr = f(3, 20, 150, .9); wr = np.exp(-(wr/.16)**2)*ease(f(4, 2, 10), -.4, 1.); pore = ease(f(5, 150, 700, .3), .8, 2.2); stain = ease(f(6, 3, 24, 1.4), .1, 1.8); grain = f(7, 30, 500, .7)
+    c = mix(c, lin(look.dark), (.62*skin+.38*lip+.34*stain+.30*wr+.25*pore+.16*pull).clip(0, .92))*(1+.10*grain+.20*pull)[..., None]; c = mix(c, lin((168, 132, 84)), .94*cord*(1-.35*np.abs(2*slip/.17-.0).clip(0, 1)))
+    h = h+.0055*lip-.0060*gap*(1-cord)+.0070*cord*(1-(slip/.2).clip(0, 1)**2)+.0022*pull-.0016*wr-.0008*pore+.0005*grain; thick = thick*.8+.55*stain+.50*wr+.45*pore-.30*pull-.12*grain
+    return c, h, thick, np.maximum(gap*(1-cord), .85*hole), np.maximum(.95*lip, .97*cord), each
+
+
+def laced(N=1024, seed=81, seams=True, stain=0.):
+    """Scraped hide sewn on withies with the light behind it: amber, thick at its seams, veined.
+    seams=False where the seams are made (`drape.seam`): painted ones beside them read as a blurred double. stain: 1 for old hide, clouded from honey to
+    brown, its veins dark, forked, coming and going."""
     lin_ = lambda *c: ((np.array(c, 'f4')/255+.055)/1.055)**2.4
     yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
     cloud, vein = noise(seed, 1, 14, 1.5, shape=(N, N)), abs(noise(seed+1, 2, 40, 1.5, shape=(N, N)))
     v = np.clip(1-vein*3.4, 0, 1)**1.6
     seam = np.exp(-((((xx*2+.02*np.sin(yy*19)) % 1)-.5)/.030)**2)
     stitch = seam*(np.sin(yy*2*math.pi*22) > .1)
+    if not seams: seam, stitch = seam*0, stitch*0
     fine = noise(seed+2, 40, 400, .6, shape=(N, N))
     k = np.clip(.68+.11*cloud-.20*v-.42*seam, .04, 1)
+    if stain:
+        s_ = (N, N); wide, mid = noise(seed+5, 1, 4, 1.3, shape=s_), noise(seed+6, 3, 18, 1.5, shape=s_); here = np.clip(.5+.55*noise(seed+7, 1, 9, 1.3, shape=s_), 0, 1)
+        line = lambda q, lo, hi, w: np.clip(1-abs(noise(seed+q, lo, hi, 1.7, shape=s_))*w, 0, 1); thick, thin, halo = line(1, 2, 40, 9.)**1.2*here, line(8, 5, 90, 8.)**1.4*here**2, line(1, 2, 40, 2.2)**2*here
+        k = k*(1-stain)+stain*np.clip(.66+.115*wide+.100*mid-.12*halo-.40*np.maximum(thick, .7*thin)-.42*seam, .03, 1)
     C = mix(lin_(74, 48, 26), lin_(186, 128, 66), k)*(1+.07*fine)[..., None]
     C = mix(C, lin_(52, 38, 26), stitch*.85)
-    G = mix(lin_(64, 22, 5), lin_(246, 158, 58), k**1.4)*(.25+.85*k)[..., None]*(1-.8*stitch)[..., None]
+    G = mix(lin_(64, 22, 5)*(1-stain)+lin_(84, 28, 4)*stain, lin_(246, 158, 58)*(1-stain)+lin_(232, 128, 36)*stain, k**1.4)*(.25+.85*k)[..., None]*(1-.8*stitch)[..., None]
     h = (.0016*v+.0040*stitch+.0016*seam+.0002*fine+.0011*cloud).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full((N, N), .24, "f4"), 1., None, G.astype("f4")
