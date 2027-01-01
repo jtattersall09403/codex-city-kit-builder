@@ -142,7 +142,7 @@ def spike(s, g):
     for i in range(3):
         for j in range(4):
             q = (9.6+4.2*i, -23.4+4.5*j, 13.8+4.2*i, -18.9+4.5*j)
-            s.put(f"Y_Mire{i}{j}", lambda q=q: slough.tile(low, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden between the jaw and the skull {i} {j}")
+            s.put(f"Y_Slough{i}{j}", lambda q=q: slough.tile(low, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden between the jaw and the skull {i} {j}")
     q = chance("tufts")
     spots = []
     while len(spots) < 390:          # it keeps to where nobody walks
@@ -150,7 +150,7 @@ def spike(s, g):
         if min(math.hypot(x-(a[0]+(b[0]-a[0])*t), y-(a[1]+(b[1]-a[1])*t)) for w in ways for a, b in zip(w, w[1:]) for t in np.linspace(0, 1, 9)) > .42:
             spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.13, .24)*(1.7 if x > 19.6 else 1.)) for _ in range(q.choice((1, 2, 3)))]
     for i in range(14):
-        s.put(f"Y_MireGrass{i}", lambda i=i: slough.tufts(g, spots[i::14], i, 38, (.15, .30, .11)), (0, 0, 0), 0, f"grass in the mud {i}")
+        s.put(f"Y_SloughGrass{i}", lambda i=i: slough.tufts(g, spots[i::14], i, 38, (.15, .30, .11)), (0, 0, 0), 0, f"grass in the mud {i}")
     def boulder():
         m = Mesh()
         with weave.seen(True):
@@ -158,7 +158,7 @@ def spike(s, g):
         m.hull([V(x, y, z) for x in (-.4, .4) for y in (-.3, .3) for z in (-.2, .4)])
         return m
     s.put("Y_Boulder", boulder, (16.5, -12.25, g(16.5, -12.25)+.06), .4, "a stone with moss on it, by the way from the jaw")
-    s.put("Y_MireLitter", lambda: slough.litter(g, 11., -18., 20.6, -6.5, 4), (0, 0, 0), 0, "stones, sticks and roots in the mud")
+    s.put("Y_SloughLitter", lambda: slough.litter(g, 11., -18., 20.6, -6.5, 4), (0, 0, 0), 0, "stones, sticks and roots in the mud")
     for i, (x, y, k, h) in enumerate(((12.9, -15.4, "fern", .9), (13.5, -14.9, "fern", .7), (12.3, -14.5, "fern", .8), (17.9, -19.3, "fern", .8), (22.4, -19.4, "leafy", .8))):
         s.plant(k, (x, y, g(x, y)-.03), h, "it grows where nobody treads", i*1.7)
     for key, make, x, y, a, what in (

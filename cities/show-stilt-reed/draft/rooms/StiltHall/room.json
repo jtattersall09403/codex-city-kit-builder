@@ -630,8 +630,8 @@
   ],
   "hi": [
    3.84,
-   5.02,
-   7.436
+   5.034,
+   7.443
   ]
  },
  "refs": [
@@ -852,10 +852,10 @@
    "slot": null,
    "position": [
     3.32,
-    2.3959,
-    -1.4645
+    2.4055,
+    -1.4627
    ],
-   "yaw": 2.459967,
+   "yaw": 3.510488,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: floats and shells 5: gourd 2"
@@ -867,10 +867,10 @@
    "slot": null,
    "position": [
     3.32,
-    1.7461,
-    -1.5056
+    1.7191,
+    -1.5039
    ],
-   "yaw": 4.302594,
+   "yaw": 2.99164,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: floats and shells 5: gourd 6"
@@ -882,10 +882,10 @@
    "slot": null,
    "position": [
     3.32,
-    1.0681,
-    -1.3818
+    1.1083,
+    -1.3939
    ],
-   "yaw": 2.142658,
+   "yaw": 2.430301,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: floats and shells 5: gourd 10"
@@ -1012,7 +1012,7 @@
   },
   {
    "id": "stilt-reed/70a76fce8ef8ba04",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish4",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1057,7 +1057,7 @@
   },
   {
    "id": "stilt-reed/cf7f1d3654e2e02d",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1102,7 +1102,7 @@
   },
   {
    "id": "stilt-reed/cb6b9a37acdd89c7",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -2017,7 +2017,7 @@
   },
   {
    "id": "stilt-reed/73b60dae2774326e",
-   "mesh": "ARGSrdHungFish2",
+   "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -2047,7 +2047,7 @@
   },
   {
    "id": "stilt-reed/c811bddf7c9f77ad",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -2092,7 +2092,7 @@
   },
   {
    "id": "stilt-reed/4635292fd000b9aa",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
