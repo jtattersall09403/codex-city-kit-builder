@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Relief family in kits/xanmeer-ruin/pictures.py. Next make the separate works and test their pivots, then fit the three views. Handover repairs outstanding.
+**In hand** — Fourteen engine models in kits/xanmeer-ruin/engines.py pass the writer. Add the trough, water pieces, poses and scene. Camp and quarry handover repairs pending.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
