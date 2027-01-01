@@ -29,6 +29,9 @@ def _ring(m, c, normal, r=.133):
                   for a in np.linspace(0,math.tau,17)],.018,6)
     craft.turned(m, boss-normal*.078, normal,
                  [(0, .126), (.076, .131), (.095, .105), (.107, .066), (.136, .053)], BRZ, "plate", 12)
+    for r in (.076,.126):
+        tube(m,METAL,[boss+.017*normal+r*(math.cos(a)*t+math.sin(a)*Z)
+                      for a in np.linspace(0,math.tau,21)],.008,5,(1.46,1.18,.72))
     for side in (-1, 1):
         craft.turned(m, boss+side*.094*t, normal,
                      [(0, .021), (.028, .023), (.042, .014)], FE, "bar", 6)
@@ -138,7 +141,7 @@ def _ramp(m, r, depth, width, R):
                 # deeper scallop from a chain sliding over the edge.
                 t=np.linspace(0.,1.,8)[:,None,None]
                 cap=G[0]+t*(G[1]-G[0])
-                chip=chips.uniform(.002,.017,(8,2,1))
+                chip=chips.uniform(.002,.024,(8,2,1))
                 chip[chips.integers(1,7),j%2]+=.023
                 cap[:,3:5]-=chip*Z
                 cap[:,2:4]-=u[0]*chip[:,:1]
@@ -151,9 +154,9 @@ def _ramp(m, r, depth, width, R):
                 if k:
                     # The worn coping is floor stone. Carry one metre scale
                     # across all six faces, including the narrow bevels.
-                    u0,u1=steps[j:j+2]*STEP*inner/1.97
+                    u0,u1=steps[j:j+2]*STEP*inner/1.21
                     seam=sum(math.dist(sec[i],sec[i+1]) for i in range(q))
-                    v0,v1=.14+seam/1.97,.14+(seam+v)/1.97
+                    v0,v1=.14+seam/1.21,.14+(seam+v)/1.21
                     uv=np.stack(np.broadcast_arrays(np.linspace(u0,u1,8)[:,None],[v0,v1]),2)
                     m.grid(material,cap[:,[q,nxt]],uv,R.uniform(.78,1.01),back=True)
                     continue
@@ -339,8 +342,8 @@ def bearing():
     axis=np.array([0.,1.,0.])
     for sign in (-1,1):
         d=axis*sign
-        for r in (.24,.34):
-            tube(m,METAL,[.151*d+r*np.array([math.cos(a),0.,math.sin(a)])
+        for r in (.13,.24,.34,.391):
+            tube(m,METAL,[.159*d+r*np.array([math.cos(a),0.,math.sin(a)])
                           for a in np.linspace(0.,math.tau,41)],.021,6,(1.52,1.04,.63))
         for j in range(8):
             a=j*math.pi/4
@@ -435,16 +438,16 @@ def gossamer(corners,sag,seed):
     uv=np.stack([u*.94+.1*seed+.04*np.sin(v*9)*arch,.476-v*.44],2)
     uv[...,0]+=u*.82
     m.grid(made.SILK,P,uv,.69+.17*pleat)
-    t=np.linspace(0,1,17)[:,None]
+    t=np.linspace(0,1,21)[:,None]
     for rim in (P[0],P[-1],P[:,0],P[:,-1]):
         tube(m,made.ASH,rim,.005,4,(1.49,1.47,1.43))
         for corner in (0,-1):
             start=rim[corner]
             for strand in range(4):
                 end=rim[rng.integers(3,len(rim)-3)]
-                line=start+t*(end-start)-Z*np.sin(math.pi*t)*rng.uniform(.084,.36)
+                line=start+t*(end-start)-Z*np.sin(math.pi*t)*rng.uniform(.08,.51)
                 tube(m,made.ASH,line,rng.uniform(.002,.005),3,(1.63,1.55,1.43))
-    for j in rng.choice(np.arange(3,34),9,replace=False):
+    for j in rng.choice(np.arange(3,34),4,replace=False):
         tube(m,made.ASH,P[:,j],.003,3,(1.51,1.47,1.38))
     return m
 
@@ -502,14 +505,14 @@ def collars(drop,h,opened):
         craft.turned(m,bend[k]-.044*f,f,[(0,.038),(.012,.048),(.025,.039),
                      (.059,.039),(.073,.048),(.088,.035)],BRZ,"plate",9)
     # A continuous hoop locks the ten swaged ribs under their collars.
-    for dz,r in ((.14,.397),(.41,.54),(.494,.548)):
+    for dz,r in ((.14,.397),(.39,.54),(.41,.54),(.494,.548),(.513,.547)):
         tube(m,METAL,[r*ray(i)-(drop+dz)*Z for i in np.linspace(0,16,49)],.017,6)
-    for dz in (h-.121,h+.012):
+    for dz in (h-.121,h-.015,h+.018):
         tube(m,METAL,[.548*ray(i)-(drop+dz)*Z for i in np.linspace(0,16,41)],.028,6)
     for i in range(20):
         d=ray(i*.8)
         for dz in (.425,.475,h-.093):
-            craft.turned(m,.52*d-(drop+dz)*Z,d,[(0,.015),(.04,.021),(.055,.011)],FE,"bar",7)
+            craft.turned(m,.52*d-(drop+dz)*Z,d,[(0,.02),(.044,.029),(.067,.018)],BRZ,"plate",8,col=1.63)
         craft.turned(m,.522*d-(drop+h-.06)*Z,d,[(0,.023),(.043,.031),(.065,.014)],BRZ,"plate",7)
     return m
 
@@ -548,6 +551,18 @@ def windlass():
     craft.turned(m,centre-.24*y,y,[(0,.236),(.043,.243),(.071,.185),(.401,.185),
                  (.443,.243),(.48,.236)],BRZ,"plate",16)
     craft.turned(m,centre-.43*y,y,[(0,.061),(.083,.069),(.77,.069),(.82,.096)],FE,"bar",10)
+    for side in (-1,1):
+        axis=side*y
+        drum=centre+.236*axis
+        for r in (.104,.219,.246):
+            tube(m,METAL,[drum+r*(math.cos(a)*x+math.sin(a)*Z)
+                          for a in np.linspace(0,math.tau,29)],.013,6,(1.63,1.33,.81))
+        craft.turned(m,drum-.013*axis,axis,[(0,.13),(.022,.123),(.029,.108),
+                     (.036,.094),(.044,.097),(.066,.079)],BRZ,"plate",16)
+        for a in np.arange(10)*math.tau/10:
+            spoke=math.cos(a)*x+math.sin(a)*Z
+            craft.turned(m,drum+.172*spoke,axis,[(0,.02),(.023,.026),(.037,.014)],
+                         BRZ,"plate",7,col=1.55)
     crank=centre-.385*y
     craft.member(m,crank,crank+.37*x-.12*Z,.078,.064,BRZ,"strap",arris=.008)
     craft.turned(m,crank+.37*x-.12*Z,-y,[(0,.041),(.06,.051),(.211,.053),(.23,.068)],WOOD,"beam1",9)

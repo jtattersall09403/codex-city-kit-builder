@@ -12,7 +12,7 @@ from lite import strand
 import vs_root
 
 
-def _leaf(m, rng, base, a, length, lift, broad=True):
+def _leaf(m, rng, base, a, length, lift, broad=True, *, petiole=False):
     front = np.array([math.sin(a), -math.cos(a), 0.])
     cross = np.array([math.cos(a), math.sin(a), 0.])
     t = np.linspace(0., 1., 7 if broad else 5)[:, None]
@@ -34,6 +34,8 @@ def _leaf(m, rng, base, a, length, lift, broad=True):
     colour = np.array([age,1.,.74])*rng.uniform(.81,1.32)
     c = colour*(.59+.62*np.sin(.35+2.53*t[:,None]))*(1.17-.36*abs(v))
     m.grid(LEAF,p,uv,c,back=True)
+    if petiole:
+        strand.wand(m,axis[:3],[.007,.005,.002],ROPE,"bark",4,(.69,.78,.24))
     if broad:
         strand.wand(m,axis+.001*up,[.004,.003,.0009],ROPE,'bark',4,(.69,.78,.24))
 

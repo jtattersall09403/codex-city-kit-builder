@@ -48,7 +48,12 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
     # Let the cutout silk carry the little holes. For the burned
     # opening relax the rim toward an ellipse before binding the cut.
     keep=np.ones((16,n),bool)
-    if burnt:
+    if length>10 and heavy:
+        # A tear pulls the pale strands round its edge into cords. Trace
+        # the actual boundary so that no threads terminate in open air.
+        radius=np.minimum.reduce([np.hypot((u-at)*ratio,v-level)+.013*np.sin(31*u-17*v)
+                        for at,level,ratio in ((.22,.46,3.5),(.57,.56,2.4),(.83,.38,4.1))])
+    if burnt or (length>10 and heavy):
         keep=(radius[:-1,:-1]+radius[1:,:-1]+radius[:-1,1:]+radius[1:,1:])>.86
         cells=np.pad(keep,1,constant_values=True).astype(int)
         around=cells[1:,1:]+cells[:-1,1:]+cells[1:,:-1]+cells[:-1,:-1]
@@ -68,14 +73,22 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
         tube(m,ASH,path,r,4,(1.56,1.45,1.26))
     # Torn ends curl back to their closest sound crossing. Trace only
     # the actual edges of the surviving web, including the burned tear.
+    rim_width=.017 if length>10 else .006
     for i,j in np.argwhere(keep[:,:-1]!=keep[:,1:]):
-        spin(p[i:i+2,j+1],.006)
+        spin(p[i:i+2,j+1],rim_width)
     for i,j in np.argwhere(keep[:-1]!=keep[1:]):
-        spin(p[i+1,j:j+2],.006)
+        spin(p[i+1,j:j+2],rim_width)
     if length>10:
-        # Fine fibres are part of the felt sheet itself. The only stout
-        # line is the taut header, buried in the dust at the upper edge.
-        spin(p[0],.006)
+        # Draw paired edge lines with the same fall as the felt.
+        spin(p[0],.014 if heavy else .005)
+        if heavy:
+            spin(p[-2],.012)
+            for j in (0,-1):
+                for offset in (8,21,32):
+                    a=p[0,j]
+                    b=p[-2,offset if not j else -offset]
+                    t=np.linspace(0,1,24)[:,None]
+                    spin(a+(b-a)*t-.23*Z*np.sin(math.pi*t),.008)
         for start in (0,-1):
             craft.bind(m,p[0,start],unit(p[0,2 if start==0 else -3]-p[0,start]),
                        .037,4,ROPE,rope=.009,sides=6)
@@ -141,6 +154,11 @@ def rib_shell(index,side):
     loss=.47 if broken else 0.
     wear=.021*np.sin(27*t+side*index)+rng.uniform(-.031,.017,len(path))
     wear[rng.integers(2,len(path)-1)]-=.032
+    if not broken:
+        # Salt has eaten away one edge near the crown. Each arch
+        # weathers on a different side of the drip.
+        scar=rng.integers(len(path)//2,len(path)-1)
+        wear[scar:scar+2]-=(.074,.026)
     sweep(m,TRIM,front-.07*out,width+.047,.199,out,.69,band="plain",fracture=loss)
     for sign in (-1,1):
         side_axis=np.array([0.,sign,0.])
@@ -152,8 +170,8 @@ def rib_shell(index,side):
     # A root runs up from the silt in the wet seam between the outer
     # moulding and the rib. Twigs emerge from this strand, never from ashlar.
     if side<0 or index in (0,2):
-        base=path+(.45*depth[:,None]-.044)*out
-        base[:,1]-=.4*width+.143
+        base=path+(.45*depth[:,None]+(.135 if broken else -.044))*out
+        base[:,1]-=.4*width+.171
         base+=.076*np.sin(t[:,None]*17+index)*out
         base[:,1]-=.066*(1.+np.sin(19*t+index))
         end=len(base)-1 if broken else rng.integers(12,20)
@@ -163,12 +181,12 @@ def rib_shell(index,side):
             centre=vine[j]
             length=rng.uniform(.19,.48)
             u=np.linspace(0,1,7)[:,None]
-            branch=centre+length*u*(rng.choice((-1.,1.))*.59*out[j//3]
+            branch=centre+length*u*(rng.choice((.11,1.) if broken else (-1.,1.))*.59*out[j//3]
                      -[0.,.44,.18])-length*.49*u*u*Z
             grown.root(m,branch,.024,.004,DARK,row="beam0",moss=.41,seed=98+j)
             for k in (1,2,4,6):
                 _leaf(m,rng,branch[k],(-1)**(k//2)*rng.uniform(.47,1.42),
-                      rng.uniform(.107,.231),rng.uniform(-.51,.47),False)
+                      rng.uniform(.107,.231),rng.uniform(-.51,.47),False,petiole=True)
     return m
 
 

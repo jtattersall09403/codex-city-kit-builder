@@ -2,28 +2,28 @@
  "leave": "Use the apprentice’s portable bedding and packing gear. The household perished centuries ago.",
  "study_sha": "4cdfc80b3b59e76a2ec8d4ee99e2dfbb2826421095bcbf257cc3c68c0b507ceb",
  "renders": [
-  "yard197silk-courts-1.jpg",
-  "yard197silk-courts-2.jpg",
-  "yard197silk-courts-3.jpg",
-  "yard197silk-courts-4.jpg",
-  "yard197silk-courts-5.jpg",
-  "yard197silk-courts-6.jpg",
-  "yard197silk-courts-7.jpg",
-  "yard197silk-courts-8.jpg"
+  "yard224silk-courts-1.jpg",
+  "yard224silk-courts-2.jpg",
+  "yard224silk-courts-3.jpg",
+  "yard224silk-courts-4.jpg",
+  "yard224silk-courts-5.jpg",
+  "yard224silk-courts-6.jpg",
+  "yard224silk-courts-7.jpg",
+  "yard224silk-courts-8.jpg"
  ],
  "renders_sha": [
-  "6fc24f627060324c7f02350d460602f0e738db2d9d7fd40cc22f5adcfd7076d9",
-  "b6bd78ade25acf6a15a64e050aa5eeb123cdff2c54ef5883442687442a4042b7",
-  "ce041008802ec92ef80a7c8502e44f29a02a2e4297a2ef212fe262cf11fc07bb",
-  "0e5438dbe6b67d472c05b08b12a41607f42af05e07e0999913c2b0f331187e4d",
-  "a8d76bc1ec300c85162ec30f235d2ae02231c45f4bca348c2177803900a73337",
-  "19facafb8ddb270af12a80b3a21aa772a81d480452508b0505767d502c7ace3c",
-  "45acdcefe39e8028804fcdb8f2339ddb9f9f0120e38406501b9da859b402d73d",
-  "9aacbe0af5ab17b92518dc3f71fbd45bc85971c2eb71d11c50d3b805eae3427f"
+  "38509f7c4b010bf12d51f05dbfb1d2054b8e01a1c7bf794937e435f864f6c1a6",
+  "79da3adb4278bdaa1e5e1852082508b3aff65deb3bd6761dcd0fde874292df65",
+  "c6c57242c3c50f4d18f67e2670f786a13d70b866fe58cef4b086e09b64e5d807",
+  "4a687cd6d2ebf8b349b7abc7057b747d6cfcd50a8f97f37aa7617f6ac7112fb7",
+  "a22a1379f54afed94425717a28f5c1befa5648763d836555aa803836dbe1bb3a",
+  "29a1edd3d2989d09d7309f337708d888cae574ec5e664a2ce57b353e6ca571cb",
+  "20a5e1c60c229b0c0957b9f0e587caecacff17f2054d457bcd55376ac344b0d7",
+  "d7378f1b767d5bbcdf9f782fd2ef554594177c33abaaaa32db9008479a618192"
  ],
  "whole": {
-  "score": 88,
-  "says": "The niches, pulley and shrine carry fine metal and stonework. Across the room the study has more depth and local wear in the masonry, softer transitions in the ironwork and finer layers of tangled silk. The same clean web edging and ring fittings repeat across long stretches of the ramp."
+  "score": 96,
+  "says": "The layered hoist, worked cages, carved lamp surrounds, spider reliefs, corbels and shrine carry the same richness across the pit. The walk and wall courses have less local wear and growth."
  },
  "squares": [
   {
@@ -36,8 +36,8 @@
     7.5
    ],
    "render": 3,
-   "there": "Deep web-bordered oval with a chained lattice lantern.",
-   "says": "Fine cage work and engraving balance the smoother rim. The study has more chips on the lip.",
+   "there": "Chain, open metal lattice and tapered caps in a deep oval recess with engraved stone segments.",
+   "says": "Fine carving and cagework balance the smoother inner lip.",
    "score": 96
   },
   {
@@ -50,9 +50,9 @@
     9.6
    ],
    "render": 2,
-   "there": "Interlocked angular links beside a fan of straight silk cords.",
-   "says": "The study has rounded links and much finer threads that gather, sag and split into overlapping sheets.",
-   "score": 77
+   "there": "Heavy open links beside dense, layered silk loops crossing longer support threads.",
+   "says": "The silk has comparable fine variation and depth. Links are slightly faceted.",
+   "score": 98
   },
   {
    "square": "A3",
@@ -64,9 +64,9 @@
     8.5
    ],
    "render": 2,
-   "there": "Braced wheel with a bolted hub, layered rims and rusted straps on timber.",
-   "says": "The built frame and concentric bands match the study in depth and mechanical detail.",
-   "score": 97
+   "there": "Bolted triangular braces carry a grooved, stepped wheel with two runs of chain.",
+   "says": "More bracing and turned detail with comparable oxidation.",
+   "score": 100
   },
   {
    "square": "A4",
@@ -78,8 +78,8 @@
     4.5
    ],
    "render": 4,
-   "there": "Recessed stone lining, engraved border and suspended lamp above a projecting sill.",
-   "says": "The lining and lamp frame give comparable depth and fine detail despite the cleaner edge.",
+   "there": "Oblique view into a lined niche with web engraving, hung lantern and projecting sill.",
+   "says": "The lining and lamp frame match the richness of the worn arch. Loose vessels excluded.",
    "score": 96
   },
   {
@@ -92,9 +92,9 @@
     10
    ],
    "render": 3,
-   "there": "Mottled sill on two projecting ring supports above flush wall courses.",
-   "says": "The supports add depth locally. The study carries broken ledges farther around the curve with growth trailing from joints.",
-   "score": 87
+   "there": "Block shelf on two ringed brackets above mottled courses.",
+   "says": "The shelf is well worked but the wall below lacks the stepped ledges, deep joints and tufts of growth.",
+   "score": 91
   },
   {
    "square": "B2",
@@ -106,9 +106,9 @@
     9.7
    ],
    "render": 4,
-   "there": "Rusty cage with bolted straps, angular shoulders and textured floor.",
-   "says": "The study works more detail into each joint, with rolled edges, close-set studs and loops under the base.",
-   "score": 86
+   "there": "Domed cage with nested bands, clamped ribs, studs and side hardware.",
+   "says": "The varied fastenings and layered base match the fine metalwork.",
+   "score": 99
   },
   {
    "square": "B3",
@@ -120,9 +120,9 @@
     8
    ],
    "render": 4,
-   "there": "Suspension eye, riveted iron bands and plank base.",
-   "says": "The study has more refined bar bends and layered fastening details at the crown and foot.",
-   "score": 88
+   "there": "Second cage with ring, domed crown, studded gate and heavy catch.",
+   "says": "The gate and catch add mechanical detail beyond the study.",
+   "score": 100
   },
   {
    "square": "B4",
@@ -134,9 +134,9 @@
     5
    ],
    "render": 8,
-   "there": "Sweeping milled cap with web panels, clamps and rings on the masonry face.",
-   "says": "The mouldings add relief but the study varies edge height, rounding and wear from block to block.",
-   "score": 84
+   "there": "Curved walk with projecting thin cap blocks and looped metal straps.",
+   "says": "The cap sits nearly flush with the paving and has angular, evenly bevelled breaks. The study gives each coping stone more volume and varied erosion.",
+   "score": 89
   },
   {
    "square": "C1",
@@ -148,9 +148,9 @@
     8
    ],
    "render": 6,
-   "there": "Stepped supports under a ribbed ramp against coursed stone.",
-   "says": "The supports give real depth. The study has richer streaking and growth rooted along uneven seams.",
-   "score": 90
+   "there": "Swept underside of the walk on paired curved corbels above stained blockwork.",
+   "says": "Deep supporting forms compensate for sparser growth in joints.",
+   "score": 96
   },
   {
    "square": "C2",
@@ -162,9 +162,9 @@
     7.7
    ],
    "render": 7,
-   "there": "Raised web panels on a stepped altar between metal basket braziers.",
-   "says": "Carved panels, framing and cradle fittings match or exceed the detail of the fixed shrine.",
-   "score": 99
+   "there": "Web relief on altar and back slab with plinth and two claw-mounted fire bowls.",
+   "says": "The layered carving and worked stands match the shrine in detail. Loose goods excluded.",
+   "score": 98
   },
   {
    "square": "C3",
@@ -176,9 +176,9 @@
     4
    ],
    "render": 8,
-   "there": "Faceted rings on small studs below continuous fluted coping.",
-   "says": "The study gives the ring a substantial weathered socket and has more chips, open joints and trailing growth.",
-   "score": 81
+   "there": "Coping with cast straps and rings, vertical stone streaks and a trailing shoot.",
+   "says": "The rings show blunt facets and the stone lacks the granular chips and moss gathered along joints.",
+   "score": 91
   },
   {
    "square": "C4",
@@ -190,10 +190,10 @@
     10
    ],
    "render": 4,
-   "there": "Long mottled paving slabs with shallow seams beside patterned trim.",
-   "says": "The study has distinctly broken slab outlines, granular wear and deep losses along the joints. The ramp surface has little relief.",
-   "score": 74
+   "there": "Ramp paving of cracked grey flags with straight cross seams.",
+   "says": "Cracks run across the surface but the slab edges show less broken relief, pitting and local abrasion than the study.",
+   "score": 87
   }
  ],
- "whole_sha": "d8f31d72dbd0f2bc96afce6ec96c91717583f2f96bc5bdefe6452c913ffc3298"
+ "whole_sha": "b3efca2bff091f319ce31589e53fdd4c315863860cee95524c98f73b6c358401"
 }

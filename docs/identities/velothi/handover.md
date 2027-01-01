@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 13:32 UTC
+## Current sitting, 01 January 2027 at 13:48 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1044 files of the earlier cf2e1dad snapshot at export 36151e90. Main is merged through 27d85bb5. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1045 files of the earlier ff963e6c snapshot at export 83c3ba12. Main is merged through d9612358. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -21,12 +21,32 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | CalfShed | 95 | 95.82 | 11 | equal | Passed the study comparison. |
 | StoneBarn | 96 | 96.42 | 12 | equal | Passed the study comparison. |
 | CuringHouse | 95 | 95.50 | 12 | equal | Passed the study comparison. |
-| silk-courts | 94 | 95.27 | 11 | short | A3 · The study resolves distinct thick cords around openings and into the corner. Ours loses that structure in a scatter of similar thin lines and cloudy patches. |
-| FeedingPit | 88 | 87.92 | 12 | short | C4 · The study has distinctly broken slab outlines, granular wear and deep losses along the joints. The ramp surface has little relief. |
+| silk-courts | 95 | 95.82 | 11 | equal | Passed the study comparison. |
+| FeedingPit | 96 | 95.08 | 12 | equal | Passed the study comparison. |
+
+### Player layout check
+
+- high-doors: shut off at (-7.2, -0.3, 1.4): 7.8 m2 of floor about (-6.2, 4.0, 1.5) cannot be reached: ARGVsStorey80AAAAFr1 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
+- high-doors: in the door at (-7.3, 4.0, 9.4): the way in by velothi/high-home is not clear: ARGVsStorey72WDAAr1 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
+- high-doors: in the door at (7.5, 11.0, 9.4): the way in by velothi/harness-hall is not clear: ARGVsStorey88WAADr leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
+- sea-tombs: door cut off at (260.0, -0.9, 9.6): who comes through velothi/roof-0 gets no farther than 29.0 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
+- sea-tombs: door cut off at (260.0, 16.6, 17.6): who comes through velothi/roof-1 gets no farther than 29.0 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
+- sea-tombs: in the door at (260.0, -7.1, 1.6): the way in by velothi/sea-0 is not clear: ARGVsSalt0Storey80DASPr10 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
+- AshWalk: shut off at (1.6, 22.2, -0.0): 4.9 m2 of floor about (3.1, 22.3, -0.0) cannot be reached: ARGVsStreetTomb8 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
+- AshWalk: floats at (-5.3, 11.1, 1.4): 2 parts of ARGVsBankShade touch nothing, the largest 1.01 m long and 0.08 m from anything. Cure: hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall
+- BarredHall: no way at (0.0, 4.5, -2.4): 3.3 m2 of floor at (0.0, 4.5, -2.4) are seen and no way leads to them. Cure: give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor
+- CuringHouse: shut off at (-3.5, 1.0, -0.0): 6.8 m2 of floor about (1.2, 0.8, 0.9) cannot be reached: tied sack (lime) leaves a way 0.5 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
+- FirstTomb: door cut off at (2.2, -1.5, 4.0): who comes through velothi/roof-0/in gets no farther than 21.4 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
+- FirstTomb: shut off at (2.2, 1.7, 4.0): 20.4 m2 of floor about (-0.2, -0.6, 4.0) cannot be reached: ARGVsRockLoft leaves a way 0.1 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
+- HarnessHall: no way at (-1.6, -9.3, 2.0): 4.6 m2 of floor at (-1.5, -9.3, 2.0) are seen and no way leads to them. Cure: give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor
+- HarnessHall: no way at (-0.5, -21.1, 1.9): 4.4 m2 of floor at (-0.5, -21.1, 1.9) are seen and no way leads to them. Cure: give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor
+- HarnessHall: no way at (-1.5, -15.1, 2.4): 3.1 m2 of floor at (-1.5, -15.1, 2.4) are seen and no way leads to them. Cure: give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor
+- SecondTomb: door cut off at (2.4, -1.6, 4.0): who comes through velothi/roof-1/in gets no farther than 25.8 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
+- SecondTomb: shut off at (3.1, 1.8, 4.0): 23.9 m2 of floor about (-0.2, -0.7, 4.0) cannot be reached: ARGVsPilotLoft leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
 
 ### Blind inspection findings by space
 
-AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0 (new pictures), FirstTomb 18, Founders 11, HarnessHall 1, HighHome 1, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 6, netch-farm 33, sea-tombs 17, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
+AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0, FirstTomb 18, Founders 11, HarnessHall 1, HighHome 1, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 6, netch-farm 33, sea-tombs 17, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
 
 ### Continue here
 
@@ -59,8 +79,6 @@ The first complete assembly is High doors. The three comparisons in cities/show-
 From the repository root, activate the environment printed by tools/codex_setup.sh. The following rebuild the first scene on its own in a fresh copy.
 
 ```sh
-python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel
-python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel VsSilk
 python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel VsSilk VsMetal VsTrim
 python cities/show-velothi/paint.py
 python cities/show-velothi/rooms.py street
@@ -85,8 +103,6 @@ The fifth assembly is Virtluush. Start on the reed path. Take the south gate, th
 Run these from the root after setup. For a single assembly pass its module name to rooms.py and thresholds.py. Keep the cumulative list for build.py to preserve the other models.
 
 ```sh
-python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel
-python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel VsSilk
 python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel VsSilk VsMetal VsTrim
 python cities/show-velothi/paint.py
 python cities/show-velothi/rooms.py street sea ash farm silk
@@ -116,13 +132,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 13:32 UTC
+## Checkpoint on 01 January 2027 at 13:48 UTC
 
-I gave the worn stone fans a salt loss mask, grew stalks from branches and moved the rubble clear of the low wall. The trial with extra exposed lines made the high silk look wired. This build gathers the strands directly into the heavy silk sheet. All eight outside views passed the separate level reading. The comparison came to 94 whole and 95.27 for counted detail. The larger tension lines still need to stand out. Inside, a reusable bronze saddle with folded edges now carries the ring pair at each fifth coping stone. Keeping the hardware separate brought the shaft below the model limit. I raised the metal sheet to 2048, dressed the winches, broke the paving into individual slabs and added jointed bronze legs to the votives. The pit still needs clearer wheel wear and a more distinct edge to the cage bands. New trial pictures stay out of this checkpoint until matched to their build.
+Silk Courts now reaches 95 whole and 95.82 detail. The pit reaches 96 and 95.08. Both also clear all sixteen per-view scores and have no wrong squares. The large tear now carries its own thick rim. A leaf on a broken rib appeared to hang clear of its branch, so the twigs turn away from the stone and a stalk reaches into each leaf. In the pit the wheel and drum have separate rims and pin heads and the hoops carry two courses of rivets. The new body check found 17 lines in other spaces. The next High Doors trial cleared the outside by letting the wall solids follow the door reveals and reducing the spread of the landing foot. There the remaining three reports coincide with the inaccessible tops of the three suspended riding shells. Check those against the room brief. Finish the remaining four scenes in turn with the new view levels, player check and comparisons.
 
-15 of 17 last study readings reached 95 on both measures. All 126 tests passed. The walks returned zero faults with the nonfinite subtraction warning in walked.py. The latest blind inspections cover 17 of 17 spaces. 11 of 16 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
+17 of 17 last study readings reached 95 on both measures. All 126 tests passed. The point walks returned zero faults with the nonfinite subtraction warning in walked.py. The new player layout check reports 17 findings. The latest blind inspections cover 17 of 17 spaces. 16 of 16 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
 
-There are 870 models, 137 far models and 38 textures. The heaviest block contains 400,953 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,953 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 870 models, 137 far models and 38 textures. The heaviest block contains 400,982 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,982 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 
