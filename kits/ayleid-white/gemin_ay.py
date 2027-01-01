@@ -35,20 +35,59 @@ def _skin(m, points, tone, upright=False):
     m.poly(ORT,points[-1],col=tone[-1])
 
 
-def _veil(m,p,g,number,drop):
-    """Fine beards of moss hooked over the leading arris of a bed."""
-    import roots_ay as roots
+def _spill(m,g,base,out,size,drop):
+    """A moss mat wraps the arris and divides into fine curling streamers."""
+    from stock import COVER
+    from sheets.cliff import CELL, ROWS
+    up=np.array([0.,0.,1.])
+    side=np.cross(up,out)
+    v0,v1=ROWS["cells"]
     cover=bays.m_cover(m)
-    for i in range(number if len(p) else 0):
-        a=p[i%len(p)]
-        w=g.uniform(.019,.066)
-        h=drop*g.uniform(.19,.58)
-        anchor=a+[g.uniform(-.041,.041),-.014,.001]
-        side=np.array([w,.012,0.])
-        roots.lock(cover,anchor-side,anchor+side,[g.uniform(-.24,.24),.18,-h],
-                   "beard",bow=.062,N=(0,.97,.18),col=1.08)
-        if i%3==0:
-            roots._rosette(cover,g,anchor,g.uniform(.16,.43))
+    crown=base+.022*out+.015*up
+    for k in (-1,0,1):
+        # Roots enter the face beneath the cushion, and creep up
+        # over the rough stone before gravity turns them down.
+        root=crown+side*(k*.26*size)
+        w=g.uniform(.29,.49)*size
+        cliff.card(cover,root-w*side-.06*out,root+w*side-.06*out,
+                   .105*out-g.uniform(.07,.15)*up,"moss",bow=.054,col=.63,N=out)
+    phase=g.uniform(0,math.tau)
+    for i in range(5):
+        x=(i-2+g.uniform(-.36,.36))*.16*size
+        length=drop*(1.-abs(x)/size)*g.uniform(.42,1.27)
+        drift=g.uniform(-.13,.13)+x*.41
+        width=min(.083,size*g.uniform(.13,.32))
+        seq=np.array([0.,.125,.32,.55,.78,1.])[:,None]
+        root0=crown+x*side
+        path=root0+out*(.082*np.sin(seq*2.37)+.047*np.sin(seq*6.1))
+        path+=side*(drift*seq+.037*np.sin(9*seq+phase+i)*seq)
+        path-=up*(length*seq)
+        path[0]-=.047*out
+        angle=phase+i+seq*3.33
+        radius=width*np.array([.29,.94,.65,.49,.23,.018])[:,None]
+        edge=radius*(side*(.74+.23*np.cos(angle))+out*.46*np.sin(angle))
+        edge+=up*radius*.51*np.cos(angle*1.77)
+        p=np.stack([path-edge,path+edge],1)
+        u=CELL.index("beard")
+        uv=np.stack(np.broadcast_arrays((u+np.array([.034,.966]))/8,
+                                         1.-v0-(v1-v0)*(.018+.96*seq)),2)
+        c=g.uniform(.56,.96)*np.array([[.32,.33],[.74,.89],[.79,.72],[.93,.83],[.79,.93],[.6,.74]])
+        m.grid(COVER,p,uv,c)
+        if i%2:
+            k=g.integers(1,4)
+            a=path[k]
+            d=side*width*.39
+            cliff.card(cover,a-d,a+d,(path[k+2]-a)*.89+side*drift*.52,
+                       "beard",bow=.041,col=.66,N=out)
+
+
+def _veil(m,p,g,number,drop):
+    """Short mats beneath the horizontal fracture, on damp patches only."""
+    if not len(p):
+        return
+    for i in range(0,number,5):
+        _spill(m,g,p[i%len(p)],np.array([0.,1.,0.]),g.uniform(.11,.22),
+               g.uniform(.34,.79)*drop)
 
 
 def fold(sign,band,pits=False):
@@ -195,49 +234,68 @@ def roundstone(seed=1, width=.88, depth=.79, height=.14, seat=False):
         n *= 2
         p, tones = split(p), split(tones)
         wet = np.interp(np.arange(n)/2,np.arange(n//2),wet,period=n//2)
+        # Broken shelves project above a submerged undercut. Narrow joints
+        # run up through both courses, fading at the inner edge of the tread.
         scar = g.random(n)**5
-        scar += .35*np.roll(scar,1)+.15*np.roll(scar,-1)
-        scar = np.minimum(1.,scar)
+        scar = np.minimum(1.,scar+.29*np.roll(scar,1)+.12*np.roll(scar,-1))
         p[0,1::2,:2] *= g.uniform(.99,1.01,(n//2,1))
-        for row,loss,drop in ((3,.02,.05),(4,.07,.14),(5,.095,.31),(6,.055,.24)):
-            p[row,:,:2] *= (1-loss*scar+g.uniform(-.019,.019,n))[:,None]
-            p[row,:,2] -= height*(drop*scar+g.uniform(-.022,.046,n))
-            tones[row] *= (1-.49*scar)[:,None]
-            tones[row] *= 1-wet[:,None]**2*(.29,.15,.48)
-        # A broken inner edge dies into the level standing surface.
-        p[7,:,:2] *= (1-.067*scar+g.uniform(-.026,.007,n))[:,None]
+        axis = p[2,:,:2]/1.01
+        bed = g.uniform(-.035,.035,n)
+        rough = g.random(n)**2
+        layers = [(1.01,.00,.05,.00,2), (.91,.24,.09,.07,3),
+                  (.97,.44,.13,.14,4), (.93,.58,.16,.21,4),
+                  (.97,.80,.15,.29,5), (.91,.89,.17,.30,5),
+                  (.79,.98,.14,.23,6), (.70,1.,.062,.00,7)]
+        p = np.concatenate((p[:2],p[[k for *_,k in layers]]))
+        tones = np.concatenate((tones[:2],tones[[k for *_,k in layers]]))
+        for row,(radius,z,loss,drop,k) in enumerate(layers,2):
+            chip = .7*scar+.3*rough
+            radial = radius-loss*scar+g.uniform(-.026,.026,n)
+            if row<9:
+                radial += bed
+                z = z-drop*chip+g.uniform(-.075,.01,n)
+                if row>2:
+                    z = np.maximum(z,p[row-1,:,2]/height+.027)
+                tones[row] *= (1-.72*scar)[:,None]*(1-wet[:,None]*(.48,.24,.66))
+            p[row,:,:2] = axis*radial[:,None]
+            p[row,:,2] = z*height
     # Follow the rolled edge in both directions so the grain keeps its scale.
     rim = np.concatenate((p,p[:,:1]),axis=1)
     u = np.linalg.norm(np.diff(rim,axis=1),axis=2).mean(axis=0)
     v = np.linalg.norm(np.diff(rim,axis=0),axis=2)
     U,V = np.broadcast_arrays(np.r_[0,u.cumsum()],np.vstack((np.zeros(n+1),v.cumsum(axis=0))))
-    m.grid(ORT,rim,shift+np.stack((U,V),axis=2)/3.2,np.concatenate((tones,tones[:,:1]),axis=1))
+    uv = shift+np.stack((U,V),axis=2)/3.2
+    colors = np.concatenate((tones,tones[:,:1]),axis=1)
+    # Keep sharp breaks at the projecting beds.
+    for a,b in (((0,8),) if seat else ((0,5),(4,7),(6,10))):
+        m.grid(ORT,rim[a:b],uv[a:b],colors[a:b])
     m.poly(ORT,p[0,::-1],col=.25)
     m.poly(ORT,p[-1],shift+p[-1,:,:2]/3.2,tones[-1])
     if not seat:
-        # Nest ragged moss cushions in the damp hollows. Fans turn across
-        # the slope and shorten towards the margins of each colony.
+        # Continuous low mats along the seam, taller sprays gathered above
+        # the wettest fractures. Each tuft bends around two neighbouring beds.
         c = bays.m_cover(m)
-        weight = wet**2*(.25+scar)+.001
+        def tuft(i,k,size,angle):
+            d = p[k,i]*[1.,1.,0.]
+            d /= np.linalg.norm(d)
+            t = np.array([-d[1],d[0],0.])
+            slope = p[k+1,i]-p[k-1,i]
+            slope /= np.linalg.norm(slope)
+            normal = np.cross(t,slope)
+            a = p[k,i]+normal*.005
+            e = (math.cos(angle)*t+math.sin(angle)*slope)*size*g.uniform(.31,.56)
+            v = (math.sin(angle)*t-math.cos(angle)*slope)*size
+            cliff.card(c,a-e-v*.5,a+e-v*.5,v,"moss",col=g.uniform(.21,.41),
+                       bow=size*.11,N=normal)
+
+        for i in range(n):
+            tuft(i,4 if wet[i]<.4 else 6,g.uniform(.086,.142)*(.82+wet[i]*.5),g.uniform(-1.3,1.3))
+        weight = wet**2*(.35+scar)+.02
         for root in g.choice(n,17,replace=False,p=weight/weight.sum()):
-            row = g.integers(4,7)
-            scale = g.uniform(.096,.171)
-            for j in range(5):
-                i = (root+round(g.normal(0,.27*j)))%n
-                k = np.clip(row+g.integers(-1,2),3,6)
-                d = p[k,i]*[1.,1.,0.]
-                d /= np.linalg.norm(d)
-                t = np.array([-d[1],d[0],0.])
-                slope = p[k+1,i]-p[k-1,i]
-                slope /= np.linalg.norm(slope)
-                normal = np.cross(t,slope)
-                a = p[k,i]+normal*.006
-                angle = g.uniform(-1.4,1.4)
-                size = scale*(1-.11*j)
-                e = (math.cos(angle)*t+math.sin(angle)*slope)*size*g.uniform(.27,.58)
-                v = (math.sin(angle)*t-math.cos(angle)*slope)*size
-                cliff.card(c,a-e-v*.5,a+e-v*.5,v,"moss",col=g.uniform(.24,.47),
-                           bow=size*.115,N=normal)
+            size = g.uniform(.11,.18)
+            for j in range(7):
+                i = (root+round(g.normal(0,.22*j)))%n
+                tuft(i,g.integers(4,9),size*(1-.084*j),g.uniform(-1.4,1.4))
         return m
     # Tufts follow the damp patches and curl back over the shoulder.
     c = bays.m_cover(m)
@@ -272,15 +330,57 @@ def ribs(sign, start, end):
         z = -.018+.016*np.sin(2*y+.33*i)-.076*np.clip(4.-y,0,1)+.007*np.cos(15*y+phase)
         scale = 1.+.08*np.sin(17*y+phase)+.24*rise-.11*(np.sin(33*y+phase)**14)
         tone = .245+.07*np.sin(4*y+phase)+.068*np.cos(17*y)+.09*rise
-        rib = sweep(m,ORT,np.column_stack((sign*x,y,z)),ring,uv0=start+i,smooth=True,
-                    caps=(True,True),col=tone[:,None]*(1.,.94,.66),scale=scale)
-        for k in np.flatnonzero((tone<.235)&(y>4.)):
-            j = g.choice([1,4])
-            e = np.array([0,g.uniform(.04,.105),0])
-            d = np.array([.037 if j==1 else -.037,0,-.084])
-            a0 = rib[k,j]
-            cliff.card(c,a0-e*.46,a0+e*.54,d*.62,"weed2",col=.36,N=(0,0,1))
-    return m
+        # Keep the section at each join and the underside of the guide.
+        # A split takes one shoulder low, with smaller losses at its edges.
+        path = np.column_stack((sign*x,y,z))
+        rib = sweep(Mesh(),ORT,path,ring,smooth=True,scale=scale)
+        active = (y>4.6)&(y>start+.21)&(y<end-.21)
+        if sign>0:
+            active &= abs(y-10.56)>1.08
+        cut = np.zeros_like(rib[:,:,0])
+        for k in np.flatnonzero(active):
+            cut[k,1:5] = g.uniform(.003,.075,4)
+            j = g.integers(1,5)
+            cut[k,j] += g.uniform(.04,.31)
+            cut[k,j-1] += g.uniform(.02,.11)
+            cut[k,j+1] += g.uniform(.02,.11)
+        cut[(sign*rib[:,:,0]).min(1)<.85] = 0.
+        rib -= cut[:,:,None]*(rib-path[:,None])
+        colours = tone[:,None]*(1.-1.37*cut)
+        rim = np.concatenate((rib,rib[:,:1]),1)
+        m.grid(ORT,rim,rim[:,:,:2]/3.2,
+               np.column_stack((colours,colours[:,0]))[:,:,None]*(1.,.94,.66),back=True)
+        for k in (0,-1):
+            m.poly(ORT,rib[k] if k else rib[k,::-1],col=tone[k]*.78)
+
+        # Broken crusts follow the pockets along the wet edge. Root each
+        # tuft and flake on a face of the chipped stone.
+        rows = np.flatnonzero(active&(sign*rib[:,:,0]>.93).all(1))
+        weight = cut[rows].max(1)/tone[rows]
+        if not len(rows):
+            continue
+        for k in g.choice(rows,min(16,len(rows)),replace=False,p=weight/weight.sum()):
+            j = cut[k].argmax()
+            side = 1 if j<3 else -1
+            a = rib[k,j]
+            d = rib[k,j+side]-a
+            t = rib[k-side,j]-a
+            n = np.cross(d,t)
+            n /= np.linalg.norm(n)
+            along = t/np.linalg.norm(t)
+            across = np.cross(n,along)
+            for q in range(3):
+                anchor = a+g.dirichlet([2,1,1])[1:]@np.array([d,t])
+                size = g.uniform(.025,.055)
+                angle = g.uniform(-1.45,1.45)
+                e = size*.48*(math.cos(angle)*along+math.sin(angle)*across)
+                v = size*(math.cos(angle)*across-math.sin(angle)*along+.24*n)
+                root = anchor-.37*v
+                cliff.card(c,root-e,root+e,v,"moss" if q else "weed2",
+                           col=g.uniform(.31,.64),bow=-.17*size,N=n)
+                if q:
+                    _ford_grit(m,g,*anchor,g.uniform(.009,.022),False)
+    return rock_grain(m)
 
 
 def recess():
@@ -401,6 +501,8 @@ def overhang(p,seed,high):
     g=bays.rng(f"parting {seed}")
     for i in (2,6,11):
         for j in range(4,14):
+            if i==2 and high<1.:
+                continue
             a,b=p[i,j:j+2]
             if i==2 and j%3==0:
                 continue
@@ -419,11 +521,10 @@ def overhang(p,seed,high):
             for k in (0,-1):
                 m.poly(ORT,plate[::1 if k==0 else -1,k],col=.34)
             anchor=edge[g.integers(2,7)]
-            if g.random()<.36:
-                roots._canopy(cover,g,anchor,g.uniform(.18,.58))
-            if i>2 and g.random()<.63:
-                roots._ivy(m,g,anchor,out,g.uniform(.14,.35),g.uniform(.28,1.21)*min(high,1.3))
-                _veil(m,edge[3:6],g,g.integers(1,5),g.uniform(.22,1.67)*min(high,1.3))
+            if g.random()<.17:
+                roots._canopy(cover,g,anchor,g.uniform(.13,.36))
+            if i>2 and g.random()<.78:
+                _spill(m,g,anchor,out,g.uniform(.16,.32),g.uniform(.19,1.37)*min(high,1.3))
     return rock_grain(m)
 
 
@@ -451,12 +552,11 @@ def water_roots(soil,sign,band):
         z[[0,-1]]-=.28
         path=np.stack([x,y,z],1)
         roots._root(cover,path,r,6,j,.72)
-        for k in (3,7,13):
+        for k in (4,11):
             at=path[k]
             roots._canopy(cover,g,at,g.uniform(.28,.63))
             roots._rosette(cover,g,at,g.uniform(.19,.43))
-            if k==7:
-                roots._fronds(cover,g,at,g.uniform(.69,1.12))
+
     return m
 
 
@@ -532,8 +632,8 @@ def shale(p,seed,high):
     m=Mesh()
     cover=bays.m_cover(m)
     g=bays.rng(f"fractured shingle {seed}")
-    for i in (12,13,14):
-        for j in range(4,15):
+    for i in (12,14):
+        for j in range(5,14):
             a,b=p[i,j:j+2]
             out=roots.direction((j+.5)*math.tau/36)
             up=np.array([0.,0.,min(.98,high)])
@@ -554,8 +654,8 @@ def shale(p,seed,high):
                 m.poly(ORT,bed[::1 if k==0 else -1,k],col=.32)
             anchor=edge[g.integers(2,6)]
             if g.random()<.52:
-                roots._ivy(m,g,anchor,out,g.uniform(.105,.33),g.uniform(.16,.42))
-            if g.random()<.25:
+                _spill(m,g,anchor,out,g.uniform(.12,.26),g.uniform(.19,.62))
+            if g.random()<.13:
                 roots._rosette(cover,g,anchor,g.uniform(.21,.46))
     return rock_grain(m)
 
@@ -755,7 +855,7 @@ def fringe(p,seed,high):
     g=bays.rng(f"fork hairs {seed}")
     m=Mesh()
     cover=bays.m_cover(m)
-    for j in range(4,15):
+    for j in range(5,14):
         out=roots.direction((j+.5)*math.tau/36)
         side=roots.direction((j+.5)*math.tau/36+math.pi/2)
         a,b=p[11,j:j+2]
@@ -764,7 +864,7 @@ def fringe(p,seed,high):
         edge=a+np.outer(t,b-a)+np.outer(.17*np.sin(math.pi*t)-.073,out)
         edge[:,2]+=.035*np.sin(8*t+j)
         roots._root(cover,edge,g.uniform(.028,.074,len(t)),5,j,.72)
-        for k in (2,4,6):
+        for k in (2,5):
             start=edge[k]
             h=g.uniform(.17,.93)*min(1.32,high)
             run=g.uniform(-.31,.31)
@@ -772,7 +872,7 @@ def fringe(p,seed,high):
             line+=np.outer(t*run+.046*np.sin(8*t),side)
             line[:,2]-=t*h
             roots._root(cover,line,g.uniform(.011,.026)*(1.-.88*t),4,k,.71)
-            if k==4:
+            if k==5:
                 roots._rosette(cover,g,start,g.uniform(.17,.37))
             u=np.linspace(0.,1.,6)
             fork=line[3]+np.outer(.067*np.sin(4*u),out)+np.outer(-run*.48*u,side)
@@ -835,3 +935,59 @@ def water_lip(p,seed,high):
                 path[[0,-1]]-=.19*out+.071*up
                 roots._root(cover,path,g.uniform(.016,.034,8),4,j,.63)
     return rock_grain(m)
+
+
+def _shade_crown(m,g,at,size,facing,n):
+    """Long fronds fold down either side of a curved, twisting midrib."""
+    import roots_ay as roots
+    from lite import climber
+    from stock import FOLIAGE, LEAF, leaf
+    look=climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF)
+    u,v,w,h=climber._cell(look,"palm")
+    t=np.linspace(0.,1.,15)[:,None]
+    uv=np.stack(np.broadcast_arrays([u,(u+w)/2,w],h+(v-h)*t),2)
+    up=np.array([0.,0.,1.])
+    for i in range(n):
+        age=i/(n-1)
+        a=facing+1.37*math.sin(2.4*i+.79)+g.uniform(-.17,.17)
+        d=roots.direction(a)
+        right=roots.direction(a+math.pi/2)
+        length=size*(.53+.61*math.sin(2.16*age))*g.uniform(.86,1.17)
+        slope=g.uniform(1.32,1.57)-.87*age
+        bend=.95+1.46*age+g.uniform(-.18,.21)
+        theta=slope-bend*t
+        mid=at+(length/bend)*(d*(math.sin(slope)-np.sin(theta))
+                             +up*(np.cos(theta)-math.cos(slope)))
+        mid+=right*length*g.uniform(-.16,.16)*t**2
+        normal=up*np.cos(theta)-d*np.sin(theta)
+        roll=g.uniform(-.73,.73)*t+g.uniform(-.39,.39)
+        width=length*g.uniform(.16,.24)*(.41+.66*np.sin(math.pi*t**.75))
+        side=width*(right*np.cos(roll)+normal*np.sin(roll))
+        fold=width*g.uniform(.27,.53)*(normal*np.cos(roll)-right*np.sin(roll))
+        blade=np.stack((mid-side-fold,mid,mid+side-fold),1)
+        tint=g.uniform(1.48,2.14)*(.48+.56*np.sin(t*2.42))*[.85,1.,.89]
+        m.grid(LEAF,blade,uv,tint,back=True)
+
+
+def shade_ferns(soil,sign,band):
+    """Crowns in the exposed seams of the tilted beds above the wet roots."""
+    m=Mesh()
+    g=bays.rng(f"ledge crowns {sign} {band}")
+    seats={
+        (-1,0): (
+            (-2.87,5.54,2.28,.71,.16,7),(-3.43,6.34,2.23,1.48,.94,11),
+            (-3.89,6.54,2.32,.55,1.42,6),(-4.59,6.69,2.46,.96,1.31,8),
+            (-5.64,6.74,2.25,.72,1.65,6),(-2.90,6.96,1.51,.58,.47,7)),
+        (-1,1): (
+            (-3.25,4.53,3.57,.72,1.12,7),(-4.5,5.07,3.89,1.19,1.21,9),
+            (-5.76,4.98,4.44,.61,1.52,6),(-7.16,4.96,4.31,1.01,1.27,7),
+            (-8.41,5.61,4.48,.84,1.02,7),(-9.06,6.32,3.59,1.26,1.43,9)),
+        (1,0): (
+            (3.58,4.25,1.49,.74,2.11,7),(4.32,4.48,1.37,1.16,1.93,10),
+            (5.72,4.64,1.11,.78,1.89,7),(6.24,4.97,1.03,.51,2.24,5),
+            (3.54,5.34,.72,.65,2.14,6))}
+    for x,y,z,size,a,n in seats[sign,band]:
+        if z>soil(x,y):
+            at=np.array([x,y,z])-.039*np.array([-.74*sign,.68,.32])
+            _shade_crown(m,g,at,size,a,n)
+    return m

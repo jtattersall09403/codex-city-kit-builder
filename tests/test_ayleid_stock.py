@@ -1190,3 +1190,28 @@ def test_gemin_exposed_lips_have_a_stone_bearing(kit,seed,w,d,h,slope):
         assert all(np.isfinite(x).all() for x in (p,uv,col,n))
         # Reject the repeat of a broken plate stranded above the water.
         assert bed.query(p.reshape(-1,3))[0].max()<.78
+
+
+@pytest.mark.parametrize("sign,band",[(-1,0),(-1,1),(1,0)])
+def test_gemin_crowns_clear_the_cleft(kit,sign,band):
+    import gemin_ay as g
+    from stock import LEAF
+    m=g.shade_ferns(lambda x,y:0.,sign,band)
+    assert 0<m.count<3000 and not m.hulls and not m.boxes
+    p,uv,col,n=m.merged()[LEAF]
+    assert all(np.isfinite(a).all() for a in (p,uv,col,n))
+    assert np.min(sign*p[...,0])>2. and p[...,2].min()>.35
+
+
+@pytest.mark.parametrize("sign",[-1,1])
+def test_gemin_guide_bands_keep_the_stone_grain(kit,sign):
+    import gemin_ay as g
+    for start in (2.5,9.5):
+        m=g.ribs(sign,start,start+7.)
+        assert 0<m.count<6000 and not m.hulls and not m.boxes
+        p,uv,col,n=m.merged()[g.ORT]
+        assert all(np.isfinite(a).all() for a in (p,uv,col,n))
+        physical=np.linalg.norm(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]),axis=1)
+        projected=np.abs(np.linalg.det(3.2*(uv[:,1:]-uv[:,:1])))
+        assert np.all(projected>=physical*.57)
+        assert np.all(projected<=physical*1.001)

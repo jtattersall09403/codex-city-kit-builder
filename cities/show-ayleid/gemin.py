@@ -67,6 +67,8 @@ def outside():
         for band in range(3):
             if sign<0 or band==0:
                 P.put(f"AyGeminRoots{side}{band}",lambda s=sign,b=band:G.water_roots(soil,s,b),0,0)
+                if band<2:
+                    P.put(f"AyGeminOverhang{side}{band}",lambda s=sign,b=band:G.shade_ferns(soil,s,b),0,0)
             P.put(f"AyGeminFold{side}{band}",lambda s=sign,b=band:G.fold(s,b),0,0,0)
             P.put(f"AyGeminPits{side}{band}",lambda s=sign,b=band:G.fold(s,b,pits=True),0,0,0)
         for j in range(2):
@@ -170,6 +172,8 @@ EXPOSURE = dict(outside=.66, inside=2.05)
 
 
 CLOSE=dict(outside={
+    "the-wardens-rest": ((6.36,10.1,1.72),(7.65,10.57,.91),32),
+    "sound-the-stones": ((6.07,8.5,1.62),(7.6,8.23,.93),20),
     "the-crust": ((-1.42,8.41,1.07),(-2.58,7.33,.59),33),
     "the-loose-stones": ((-1.32,10.55,.92),(-2.04,10.25,.14),34),
     "the-rims": ((-.38,8.76,.44),(.26,7.69,.073),31),

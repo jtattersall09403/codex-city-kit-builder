@@ -807,3 +807,7 @@ The fifth Gemin crossing is in the joint draft. Rechecked the reviewed ridge cam
 Downloaded the fifth Gemin build from export 73c080bd9 and checked 1,360 hashes. Posted the matching source a6ca9e507 to the lead. Merged main and read the new order. Matched the last study renders for every passed space to their hashes for a fresh independent visual review. Started by the turning rail and in the sculptor’s court. Drawing any missing main views as well.
 
 DRESSED used to show loose things only indoors. The full outdoor rows were already in the export. Extended the local drawing path to read the same scene-local poses. Counted 43 preview items across the six exteriors. Added close cameras for the rest and the sounding stones. Asked the lead how to distinguish a proxy silhouette from a real placement fault when keeping the new readings.
+
+### 11:30 UTC · The sixth crossing
+
+Kept the original walking hulls. Split the eroded rims into pockets, let the growth meet beneath them and added local chips along the raised guides. Replaced abrupt strips with locks trailing over the wet lips. Used the exposed seams to seat seventeen fern crowns. Checked each origin against the beds with six rays and added tests for clearances and grain on the guides. 141 stock tests passed. The first two independent inspections found a cut through the pale strands at the cistern, stretched stone by the thumb rail, a stepped breach, angular roots and a knee gap in the court. Retaining the findings until repaired and reviewed again.

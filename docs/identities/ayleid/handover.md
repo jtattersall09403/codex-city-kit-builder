@@ -35,7 +35,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-The owner resumed work on 1 January at 11:05 UTC. New waterline flaking, treads and gravel passed 136 tests and both routes. The sixth Gemin exterior has revised tread rims, rounded stone guides, hanging mats and fern crowns. It awaits independent inspection. The new order at 11:30Z requires a separate ownlook reading for every space including the nine past the study threshold. Vault and court checks started. Preserve the nine cleared spaces. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
+The owner resumed work on 1 January at 11:05 UTC. New waterline flaking, treads and gravel passed 136 tests and both routes. The sixth Gemin exterior has revised tread rims, rounded stone guides, hanging mats and fern crowns. It awaits independent inspection. The new order at 11:30Z requires a separate ownlook reading for every space including the nine past the study threshold. The first two ownlook inspections found cropped strands and stretched stone in the vaults and a stepped breach, angular roots and a knee gap in the court. Repair and repeat both. The sixth crossing passed 141 stock tests. Preserve the nine cleared spaces. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
 
 ## Rebuild and draw
 
