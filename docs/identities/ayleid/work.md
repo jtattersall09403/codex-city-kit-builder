@@ -793,3 +793,7 @@ Downloaded export 7cef6a1c50538d230f67027d6f23d3568ca9d164 made from 7a1d02ab52d
 ### 1 January, 11:11 UTC · Resumed after allowance reset
 
 The owner renewed the goal to all twelve independent passes. Pulled, checked orders and lead comments, and reviewed the previous Gemin comparisons. A visibility sample from sixty directions found decorative layers of beds 6 and 20 wholly buried. Retained their bearing stones and collision but reassigned the hidden detail to exposed ends. Broke the lower rims into shallow overlapping shells. Seated finer grit in the mud and clustered moss at the scoured pockets of each step. All 136 tests passed. The 21.5 m outside route still has a maximum rise of 205 mm. The furnished 96.9 m vault route and all four swims passed too. Keeping the prior export available until this one verifies.
+
+### 11:17 UTC · Fifth reading
+
+Read all six sheets from the comparison. The intervening ledges improved. C1 scored 90 and C4 scored 92. The reader found that the new moss looks isolated along the tread rims and begins too abruptly above. The weakest scores are A4 at 82 and C2 at 86. Going back to the actual attachment of the mats and the turn of the edge. Pulled the new owner guidance. The new shared layout checker is still in development. Reran both sides of the theatre, sculptor, bath and library routes including headroom and supports. All passed.

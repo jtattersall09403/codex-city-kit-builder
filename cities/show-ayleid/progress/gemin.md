@@ -10,6 +10,10 @@ Paired bands on each stone guide mark a place to step. A spur leads towards the 
 
 ![The gravel lip along the crossing](gemin-the-wash.jpg)
 
+![The low broken ledge as seen from the stepping stones](gemin-the-crust.jpg)
+
+![Worn edges and a level centre under the foot](gemin-marks-on-the-tread.jpg)
+
 ![The last dry step between the slabs](gemin-under-the-slabs.jpg)
 
 ![The warden’s station below the broken ridge](gemin-ridge.jpg)

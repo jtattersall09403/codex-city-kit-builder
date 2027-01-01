@@ -30,12 +30,12 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
 | [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
-| [gemin](studies/close/gemin.json) | 94 | 93.27 | Fourth reading. C1 at 87 for the smooth pointed ledge at the water. C4 at 89 for fine gravel. C2 at 90 for the regular moss on the tread rims. Keep the new root forks and smooth approach. |
+| [gemin](studies/close/gemin.json) | 92 | 91.45 | Fifth reading. The shelf behind the wash is richer. Rework the abrupt starts to the hanging mats (A4, 82), the tread rims (C2, 86) and the repeated fronds (B4, 87).
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 96 | 95.58 | Passed. The bend in the rail scored 91. The smooth apron closed the gap in the floor carving. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-The owner resumed work on 1 January at 11:05 UTC. New waterline flaking, treads and gravel passed 136 tests and both routes. The Gemin exterior is awaiting a fresh comparison. Preserve the nine cleared spaces. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
+The owner resumed work on 1 January at 11:05 UTC. New waterline flaking, treads and gravel passed 136 tests and both routes. The Gemin exterior is being reworked after its fifth comparison. Preserve the nine cleared spaces. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
 
 ## Rebuild and draw
 
