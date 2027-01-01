@@ -75,3 +75,12 @@ This order comes before every older one that says to wrap up or hand over. Merge
 4. **Furnish and dress every room and outdoor space completely.**
 5. You have no export: push one as soon as the surfaces are in. The root road is the farthest from its study: after the shared roots are in, take it by itself.
 6. Finish what is nearest to 95 first, one scene or room at a time. Push a new export whenever a scene passes, or twice a day, so that the owner's page shows it. He sees the game's real furniture there, at your poses.
+
+## 1 January 2027, 16:50Z: the root road and the gill hall are built another way
+
+The root road reads 51.5 (55 at 14:00Z) and the gill hall 73: touching them up does not raise them. Every one of the road's squares says the same: near walls of one stretched, striped grain, flat where the study has furrows a hand deep; upright slabs cut off at the base where the study has buttresses running out into the floor; flat orange sap.
+
+1. Take the root road by itself, before anything else. The walls, arches and pillars a player stands beside are solids with the furrows, ridges and forks in their shape, not a grain on a smooth wall: start from `grown.py` and `root.cushion` on main and your own buttress roots, and make the strand or plate the wall is laid from. Each pillar is two strands wound tight, its foot running out along the floor. Moss stands off the bark in the wet places, hair roots hang in quantity, and the floor is earth and moss with roots crossing it.
+2. Sap is clear and wet, thick where it gathers and in strings where it drips, over a worn rim: look at how the other kits on main draw glass and water before making a new surface.
+3. Judge the first stretch of wall alone against squares B1, B4 and C1 before you build the rest from it. Then do the gill hall the same way.
+4. For every scene: within three points of the bar, either side, take two more fresh readings of the same pictures and keep the one whose whole score is the middle of the three, never the best. A scene that has passed is read again only if something in it changed.
