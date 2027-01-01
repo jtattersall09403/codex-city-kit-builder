@@ -875,3 +875,7 @@ The 33 root tips now enter existing seating joints. Thirteen theatre views clear
 ### 13:03 UTC · Vanua Nen
 
 All 21 distinct views of the bath exterior reached at least 95, with no blocking defects. The 22nd name is the same wide camera. The independent study reading on distinct pictures returned 96 whole and 96.33 mean. The weakest square was the altar walk, at 92. The shared viewer now supplies both calibration and the drawing context for fire. The new layout checks on main apply to all six pairs. Run them on the last published pair first to separate three-dimensional contact findings from the current repairs, then repeat on the new export.
+
+### 13:13 UTC · Gemin and Loriasel
+
+Keep the improved bank profile. All sixteen pictures now pass individually, but the study reading at 93 and 91.82 still shows where the moss starts in squares and roots end abruptly. Changed the theatre seat wear and drew leaf growth nearer the ends of the roots to cover exposed blunt tips. Test those changes at full size. The layout check found the stepped tops of the two archive walls and vault above the stair. The closest is 2.64 m from the reachable network. Send that evidence to the lead before considering a change to the shared checker.

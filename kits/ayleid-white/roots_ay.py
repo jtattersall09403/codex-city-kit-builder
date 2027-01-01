@@ -112,7 +112,7 @@ def _fallen(m, g, p, n, size):
     w = np.cross(n,h)*g.uniform(.26,.47)
     dry = g.random()<.46
     tone = np.array([.42,.23,.086] if dry else [.18,.071,.029])*g.uniform(.67,1.21)
-    curl = size*n*(g.uniform(.34,.66) if dry else g.uniform(.16,.32))
+    curl = size*n*(g.uniform(.11,.28) if dry else g.uniform(.04,.12))
     tip = p+h+g.uniform(-.55,.55)*w+curl
     base = p-.94*h+.23*curl
     mid = p+.062*h+.056*size*n
@@ -127,7 +127,7 @@ def _fallen(m, g, p, n, size):
 def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
     """Follow the actual chipped profile, including gaps in the broken rows."""
     from lite import cover
-    from sheets import stains, strewn
+    from sheets import stains
     from stock import SHED, WASH, LOCKS
 
     g = bays.rng(f"tide-{seed}")
@@ -182,26 +182,27 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
                 if m.seat_aisle and np.min(abs(stone[6,j:j+2,1]))<m.seat_aisle+.11:
                     continue
                 gutter = stone[6:,j:j+2]
-                if g.random()<.57:
-                    # A bank of lobed leaves wedges under the next riser.
-                    # Widen the fall at the back and run it into the bed joint.
-                    sl=slice(1,4) if j==2 else slice(5,8)
-                    bank=stone[6:,sl].copy()
-                    bank[0]+=(bank[1]-bank[0])*drift.uniform(.03,.81,(3,1))
-                    # Scant leaves in exposed joints, broad brown patches
-                    # in sheltered hollows. Do not repeat one circular heap.
-                    choice=scatter.choice(4,p=[.29,.37,.18,.16])
-                    u,v=((.507,.494),(.757,.494),(.007,.994),(.507,.994))[choice]
-                    width=.236 if choice<2 else .486
-                    span=scatter.uniform(.37,1.)
-                    k=scatter.uniform(.08,.92)
-                    q=(1.-k)*bank[:,:1]+k*bank[:,-1:]
-                    bank=q+(bank-q)*span
-                    trace(SHED,bank,(u,v,u+width,v-.488),.007*up,drift.uniform(.69,1.03))
-                if drift.random()<.17:
-                    start=drift.choice([.506,.756])
-                    trace(SHED,stone[5:7,j:j+2],(start,.494,start+.236,.006),.007*up,.71)
-                for k in range(g.choice([0,1,1,2,2,3])):
+                # A drift follows the gutter from the bed joint. Map the
+                # stems along the row at the stone's actual spacing, keeping
+                # the original diagonals through the dished seat.
+                if scatter.random()<.64:
+                    bank = stone[6:,:4] if j==2 else stone[6:,5:]
+                    lengths = np.linalg.norm(np.diff(bank[0],axis=0),axis=1)
+                    run = lengths.sum()
+                    if run>.21 and (not m.seat_aisle or np.min(abs(bank[...,1]))>m.seat_aisle):
+                        u = scatter.choice([.507,.757])
+                        across = np.array([u,u+.236])
+                        if scatter.random()<.5:
+                            across = across[::-1]
+                        along = np.r_[0.,lengths.cumsum()]/run
+                        if scatter.random()<.5:
+                            along = 1.-along
+                        uv = np.stack(np.meshgrid(across,.006+.488*along,indexing='ij'),axis=-1)
+                        m.grid(SHED,bank+.005*up,uv,scatter.uniform(.83,1.46),back=True)
+                # A few reed tips lie out beyond the damp line.
+                if scatter.random()<.23:
+                    trace(SHED,stone[5:7,j:j+2],(.007,.994,.493,.506),.005*up,.93)
+                for k in range(g.choice([0,0,1,1,2,3,3])):
                     i = 6 if g.random()<.35 else 5
                     a,c = stone[i,j],stone[i+1,j+1]
                     b = stone[i,j+1] if g.random()<.5 else stone[i+1,j]
@@ -209,19 +210,23 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
                     n = unit(np.cross(c-a,b-a))
                     if n[2]<0:
                         n = -n
-                    size = min(g.uniform(.068,.129),.39*np.linalg.norm(c-a))
-                    leaf = p+(.009+.002*k)*n
+                    size = min(g.uniform(.039,.098),.41*np.linalg.norm(stone[i,j+1]-stone[i,j]))
+                    leaf = p+(.004+.001*k)*n
                     _fallen(m,g,leaf,n,size)
-                if g.random()<.25:
-                    p = .71*gutter[1,1]+.29*gutter[0,0]
-                    for leaf_id in range(5):
-                        a = leaf_id*2.4+g.uniform(-.4,.4)
-                        length = g.uniform(.19,.38)
-                        w = direction(a+math.pi/2)*length*.38
-                        stem = length*(direction(a)*.55+up*g.uniform(.33,1.12))
+                if scatter.random()<.26:
+                    # A fern starts in the sheltered crease, opens toward
+                    # the light and trails its older leaves over the seat.
+                    p = .78*gutter[1,1]+.22*gutter[0,0]-.009*up
+                    scale = scatter.uniform(.13,.36)
+                    for leaf_id in range(scatter.integers(3,8)):
+                        a = scatter.uniform(-1.48,1.48)
+                        outward = math.sin(a)*side-math.cos(a)*d
+                        length = scale*scatter.uniform(.68,1.22)
+                        w = np.cross(up,outward)*length*scatter.uniform(.21,.42)
+                        stem = length*(outward*(.38+.094*leaf_id)+up*(.94-.127*leaf_id))
                         tip = p+stem
-                        cliff.card(bed,tip-w,tip+w,-stem,('fern','fern2')[leaf_id%2],
-                                   col=g.uniform(1.49,2.14),bow=length*.27,N=up)
+                        cliff.card(bed,tip-w,tip+w,-stem,scatter.choice(['fern','fern2']),
+                                   col=scatter.uniform(1.49,2.14),bow=-length*.24,N=up)
     return m
 
 
@@ -246,11 +251,11 @@ def _ease(path):
     return path
 
 
-def _root(cover, path, radii, sides, phase, tone):
-    return _bark(cover,path,radii,sides,phase,tone,root=True)
+def _root(cover, path, radii, sides, phase, tone, *, weathered=False):
+    return _bark(cover,path,radii,sides,phase,tone,root=True,weathered=weathered)
 
 
-def _bark(cover, path, radii, sides, phase, tone, *, root=False):
+def _bark(cover, path, radii, sides, phase, tone, *, root=False, weathered=False):
     """Transport a corrugated skin along the root without flipping its grain at a bend.
     Older skin buckles around the calluses. The young shoots retain
     the longitudinal fibres of the common bark sheet.
@@ -319,8 +324,14 @@ def _bark(cover, path, radii, sides, phase, tone, *, root=False):
     shade = tone*np.clip(grain,.55,1.13)**1.21*(.79+.093*np.cos(2*a+s*2))
     lichen = np.clip(.92*np.sin(2*a+1.84*s)+g.normal(0.,.74,a.shape)-.67,0.,1.)
     c = shade[...,None]*([1.13,.87,.74]+lichen[...,None]*[.15,1.12,-.24])
-    if root:
+    if root and not weathered:
         c *= [.82,.76,.77]
+    elif weathered:
+        # Ochre on raised ridges, dark mossy creases on the older bark.
+        # Stagger the bands along the grain so adjacent roots do not
+        # share the same colour or highlight all the way down.
+        worn = np.clip((grain-.87)*2.6+.31*np.sin(4*a+s*2+phase),0.,1.)
+        c *= [.76,.69,.64] + worn[...,None]*[.38,.25,.12]
     c[:,-1]=c[:,0]
     # Keep the endpoints and most curved rings. Spend fewer stations
     # on the nearly straight runs of the smaller offshoots.
@@ -395,7 +406,7 @@ def crown(seed=0, radius=.67, height=5.85, *, _lines=None):
             _lines.append(path)
             g.uniform(.6,1.96,3)
             continue
-        _root(cover,path,rr,11,i*.49,tone)
+        _root(cover,path,rr,11,i*.49,tone,weathered=True)
         if i in (1,4):
             j = 8+i
             _scar(m,path[j-1:j+2],rr[j],direction(theta[j]),i)
@@ -403,9 +414,9 @@ def crown(seed=0, radius=.67, height=5.85, *, _lines=None):
         # high, comes clear of the trunk, then fuses back into the flare.
         j = 13+i%4
         u = np.linspace(0.,1.,j)
-        a = theta[j:0:-1]+.74*np.sin(u*5.3+i)+.16*np.cos(u*12+i)
+        a = theta[j:0:-1]+.46*np.sin(u*4.7+i)+.09*np.cos(u*9+i)
         d = np.stack([np.cos(a),np.sin(a),np.zeros_like(a)],axis=1)
-        relief = np.sin(math.pi*u)**.48*(.51+.18*np.sin(u*7.6+i))
+        relief = np.sin(math.pi*u)**.84*(.52+.15*np.sin(u*6.2+i))
         strand = path[j:0:-1]+d*(relief*radius)[:,None]
         strand[1:-1] += .26*(strand[2:]+strand[:-2]-2*strand[1:-1])
         _root(cover,strand,radius*(.095+.071*np.sin(u*math.pi)),6,i,.89)
@@ -551,7 +562,7 @@ def runners(seed=0, deep=.8, rise=.42, rows=8, width=1.42, thickness=.28, hand=1
         phase = i*2.4+.3*seed
         t = np.linspace(0,1,len(path))
         r = _girth(i,t,thickness)
-        rings=_root(cover,path,r,9,phase,g.uniform(.73,1.15))
+        rings=_root(cover,path,r,9,phase,g.uniform(.73,1.15),weathered=True)
         # Each root carries a foot on the steps it covers. Stop where the
         # taper disappears under a seat, and follow the bends with short hulls.
         for j in range(0,len(path)-4,6):
@@ -575,6 +586,11 @@ def skirt(seed=0, hand=1, height=5.85):
         lip = -.42*course+.126
         x = -.8*course+(i%2-.5)*.43
         bend = .48*math.sin(phase)
+        # Some roots fold into the first paving joint against the cheek.
+        # Others splay well clear, exposing the last fork between them.
+        spread = (.35,.97,.61,1.26,.43,.84)[i]
+        toe = x-1.15+bend
+        turn = (.34,-.64,.29,.48,-.23,-.81)[i]
         path = _curve([root,
                        [x*.28,-.72*hand,.72+lip*.31],
                        [x*.68,-1.24*hand,.36+lip*.74],
@@ -584,22 +600,23 @@ def skirt(seed=0, hand=1, height=5.85):
                        [x-.5+bend,-1.91*hand,-1.92+.13*math.sin(phase)],
                        [x-.8-.31*bend,-1.976*hand,-2.55],
                        [x-1.03+.6*bend,-1.946*hand,-2.99],
-                       [x-1.15+bend,-2.13*hand,-3.332],
-                       [x-1.39+bend,-(2.54+.29*math.sin(phase))*hand,-3.379],
-                       [x-1.79,-(2.95+.44*math.cos(phase))*hand,-3.54]],34)
+                       [toe,-2.07*hand,-3.27],
+                       [toe+turn*.45,-(2.07+.63*spread)*hand,-3.34],
+                       [toe+turn,-(2.07+spread)*hand,-3.49]],34)
         t = np.linspace(0.,1.,len(path))
-        r = g.uniform(.18,.33)*(1-.98*t)**.77
+        r = g.uniform(.18,.33)*(1-.98*t)**(.65+.27*math.cos(phase))
+        r *= 1.+.16*np.sin(t*13+phase)+.11*np.cos(t*18-phase)
         path[:,0]+=.079*np.sin(24*t+phase)*np.sin(math.pi*t)
         path[:,1]+=hand*.071*np.sin(t*32+phase)*np.sin(math.pi*t)
         r[:3] *= [.28,.63,.87]
-        _root(cover,_ease(path),r,7,phase,.94)
+        _root(cover,_ease(path),r,7,phase,.94,weathered=True)
         green=bays.rng(f"rind-{seed}-{i}")
         if i%2==0:
             _fronds(cover,bays.rng(f"crest-{seed}-{i}"),path[9]-(0.,hand*r[9]*.7,0.),.94)
         for k in (7,13,19,25):
             _canopy(cover,green,path[k]-(0.,hand*r[k]*.61,0.),green.uniform(.21,.47))
         # A mat of epiphytes anchors the last forks in the damp crack.
-        for k in (28,30):
+        for k in (29,32):
             at=path[k].copy()
             at[2]=-3.378
             _canopy(cover,green,at,green.uniform(.19,.46))
@@ -612,7 +629,14 @@ def skirt(seed=0, hand=1, height=5.85):
                       [base[0]+dx*1.6,-1.97*hand,-2.82],
                       [base[0]+dx*1.5,-2.07*hand,-3.357],
                       [base[0]+dx*1.16,-2.49*hand,-3.52]],15)
-        _root(cover,arm,r[j]*np.linspace(.64,.052,len(arm)),6,phase,.61)
+        _root(cover,arm,np.linspace(min(.118,.72*r[j]),.006,len(arm)),5,phase,.73)
+        if i%2:
+            # One last toe turns away from the parent into the wet joint.
+            p=_heartwood(path)[26]
+            side=_curve([p,path[28]+[-.13*turn,-.06*hand,0.],
+                         [toe-.48*turn,-2.32*hand,-3.312],
+                         [toe-.91*turn,-2.61*hand,-3.45]],10)
+            _root(cover,side,np.linspace(.056,.006,10),4,phase+.2,.94)
         # A thin feeder turns sideways and vanishes in a cheek joint.
         if i!=4:
             p=path[16]
@@ -819,23 +843,26 @@ def suckers(seed=0,hand=1,height=5.85):
                            bow=.042,N=out,col=g.uniform(.97,1.49))
             if k<3:
                 _ivy(m,g,p[7],direction(-2.17*hand),g.uniform(.21,.38),g.uniform(.19,.43))
-    # A few visible aerial cords tie the shoulder of the fork into
-    # individual buttresses. Leave daylight under the centre of each loop.
+    # Secondary roots split lengthwise out of the shoulder, pass
+    # across the old wood and disappear beneath the lower flare.
     lines=[]
     crown(seed,height=height,_lines=lines)
     for i in (0,2,3,5):
         main=_heartwood(_runner(seed,i,.8,.42,8,1.42,hand,height))
         foot=main[12+i%4]
-        # Choose the closest high shoulder to this runner.
-        start=min((line[9+i%5] for line in lines),key=lambda p:np.linalg.norm(p-foot))
+        stem=min(lines,key=lambda line:np.linalg.norm(line[10]-foot))
         t=np.linspace(0.,1.,21)
-        sway=np.sin(t*math.pi)
-        path=_curve([start,start+[-.28,.12*hand,.025],
-                     main[4]+[-.53,.19*hand,.41],
-                     main[8]+[-.26,-.29*hand,.36],foot],len(t))
-        path[:,1]+=.23*np.sin(6*t+i)*sway
-        path[:,2]+=(.07+.11*np.cos(i))*sway
-        _root(cover,_ease(path),.046+.027*sway,6,i+seed,.94)
+        path=_curve([stem[11],stem[8]+[-.27,0.,0.],
+                     main[5]+[-.32,.18*hand,.15],
+                     main[9]+[-.13,-.18*hand,.29],foot],len(t))
+        path[:,1]+=.12*np.sin(6*t+i)*np.sin(math.pi*t)
+        path[1:-1]+=.32*np.diff(path,2,axis=0)
+        r=.097*(1.-.83*t**1.55)
+        _root(cover,_ease(path),r,5,i+seed,.94)
+        # Dip a finer fork along the opposite face of the buttress.
+        twig=_curve([path[6],path[9]+[-.05,.13*hand,-.07],
+                     path[13]+[.09,.29*hand,-.16],main[11]],10)
+        _root(cover,_ease(twig),np.linspace(.043,.006,10),4,i+.74,.87)
     return m
 
 

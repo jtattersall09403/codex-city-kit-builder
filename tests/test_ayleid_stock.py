@@ -67,6 +67,25 @@ def test_spent_keystones_share_the_socket(kit):
         assert works.WELK in live.parts
 
 
+@pytest.mark.parametrize("state,seed,aisle", [("whole",1,False), ("broken",2,False), ("worn",0,True)])
+def test_seat_drifts_follow_the_dished_stone(kit,state,seed,aisle):
+    import roots_ay
+    stock, works = kit
+    m = works.seats(state=state,seed=seed,aisle=aisle)
+    boxes = list(m.boxes)
+    # Even the narrowest chips must retain the stone's diagonal under
+    # the leaf cutout. A stretched quad cuts across the twisted channel.
+    faces = {f.tobytes() for f in m.merged()[stock.FLOOD][0]+[0.,0.,.005]}
+    roots_ay.patina(m,seed=seed)
+    shed, uv, _, _ = m.merged()[stock.SHED]
+    assert all(tri.tobytes() in faces for tri in shed)
+    assert np.any(uv[...,0]>.5)
+    if aisle:
+        assert np.min(abs(shed[...,1]))>m.seat_aisle
+    np.testing.assert_array_equal(m.boxes,boxes)
+    assert m.count<=6000 and len(m.parts)<=9
+
+
 def test_seat_runner_stays_in_broken_wedge(kit):
     _, works = kit
     for seed in range(3):
@@ -1638,16 +1657,21 @@ def test_cascade_tips_follow_sunken_joints(kit, seed, monkeypatch):
     # Measure the last two rings actually emitted, after smoothing and
     # thinning the paths. A tip buried anywhere in a slab is insufficient.
     tips = []
+    heels = []
     grid = works.Mesh.grid
 
     def measure(mesh, mat, p, *args, **kwargs):
         if mat == roots_ay.BARK:
             tips.append(p[-2:,:-1].mean(axis=1) + [0.,0.,.84])
+            if p.shape[1] == 6:  # five-sided bearing arms
+                ring = p[len(p)//2,:-1]
+                heels.append(np.linalg.norm(ring-ring.mean(axis=0),axis=1).mean())
         return grid(mesh, mat, p, *args, **kwargs)
 
     monkeypatch.setattr(works.Mesh, "grid", measure)
     runner = works.cascade(seed, rows=8, r0=9.1, host=seats)
     assert len(tips) == 11
+    assert len(heels) == 7 and min(heels) > .04
     assert not runner.boxes and not runner.hulls
     assert runner.count <= 1458
     for neck, tip in tips:
@@ -1660,6 +1684,35 @@ def test_cascade_tips_follow_sunken_joints(kit, seed, monkeypatch):
         assert tip[2] < seam[2]-.025 < seam[2] < neck[2]
         entry = tip + (neck-tip)*((seam[2]-tip[2])/(neck[2]-tip[2]))
         assert np.linalg.norm(entry-seam) < .009
+
+
+@pytest.mark.parametrize("seed,hand,height", [(0,1,5.85),(1,-1,4.69)])
+def test_storm_root_forks_and_cheek_grips(kit,seed,hand,height,monkeypatch):
+    import roots_ay as roots
+    paths = []
+    grid = roots.Mesh.grid
+
+    def measure(mesh, mat, p, *args, **kwargs):
+        if mat == roots.BARK:
+            paths.append(p[:,:-1].mean(axis=1))
+        return grid(mesh, mat, p, *args, **kwargs)
+
+    monkeypatch.setattr(roots.Mesh, "grid", measure)
+    cords = roots.suckers(seed, hand, height)
+    shoulders = [p for p in paths if len(p) > 10]
+    assert len(shoulders) == 4
+    for p in shoulders:
+        # Even the shortest stock needs room to round the split.
+        axes = roots.unit(np.diff(p, axis=0))
+        assert np.min(np.sum(axes[1:] * axes[:-1], axis=1)) > .45
+
+    paths.clear()
+    skirt = roots.skirt(seed, hand, height)
+    toes = np.array([p[-1] for p in paths if len(p)>20])
+    assert len(toes) == 6 and np.max(toes[:,2]) < -3.36
+    assert np.ptp(toes[:,1]) > .8
+    assert skirt.count + cords.count <= 7880
+    assert not (skirt.hulls or skirt.boxes or cords.hulls or cords.boxes)
 
 
 @pytest.mark.parametrize("height,radius,broken,seed,lean", [

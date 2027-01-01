@@ -3,222 +3,208 @@
  "study_sha": "f498ed965182d6556aa114a655541e39360b0f61ea8f03dd585b47818b74a048",
  "renders": [
   "at-the-cleft.jpg",
-  "the-right-shelf.jpg",
   "below-the-bank.jpg",
-  "above-the-guides.jpg",
-  "the-cords.jpg",
-  "the-wash.jpg",
-  "the-runoff.jpg",
-  "root-hairs.jpg",
-  "the-wet-flank.jpg",
-  "tilted-courses.jpg",
-  "the-carved-bank.jpg",
   "leaning-bed.jpg",
-  "at-the-water.jpg",
-  "waterline.jpg",
-  "among-the-ferns.jpg",
-  "the-stone-teeth.jpg",
   "marks-on-the-tread.jpg",
-  "two-slabs-on-the-marsh.jpg",
-  "the-way-out.jpg",
-  "under-the-slabs.jpg",
+  "root-hairs.jpg",
+  "sound-the-stones.jpg",
+  "the-cords.jpg",
   "the-crust.jpg",
-  "the-loose-stones.jpg",
-  "the-rims.jpg"
+  "the-right-shelf.jpg",
+  "the-warden's-bank.jpg",
+  "the-wardens-rest.jpg",
+  "the-wash.jpg",
+  "the-way-out.jpg",
+  "tilted-courses.jpg",
+  "two-slabs-on-the-marsh.jpg",
+  "under-the-slabs.jpg"
  ],
  "renders_sha": [
-  "2dab7feacd874b72c11ab4509234e423ab8a0108a0aab0a3a485c5b648d69bd6",
-  "94201128fefd764238b580362512b304a052eb54766ab07953e727ef285a37a1",
-  "d9f18f9d2a03b18e944c542e7e2c539532493a80543964b10acc91976a9e47a5",
-  "1f7e04d40baf8e4c6d4649342d1c6c377832b9f024e62f6627dd90880096c333",
-  "a4eef49dbbd6e96002aa96cd117537d2b6ca562fd12f2bb754f4d54422d7e9ca",
-  "320b31e9e95e76c98eeb3f5a841a0feba803f410293ade6901f452f0d122a389",
-  "5ffe831c92a56136a63000008eec355cef1874f1be1527a003a1a41f18d6ece8",
-  "f0cbf688dcc9a2a0c526d35a9c92509f9772b007e7dbf96623e22f415d648b19",
-  "1154a6bc2071956dc48fa2bf03bbeadf08ed92374899219e1f98c4a6779d3dab",
-  "c4877bf0e5921267974aba2dc44ae1892d7d7eea58b1b5a241862b8c926f3cb9",
-  "7e0727c545d77efcc06aadc6c95e93690a73d0402b17f3e0f2b786f3155224c1",
-  "8562b65894c28e17f57a64dbde8a8b78ce6383053180dab509965dd50cd46962",
-  "a7b438d66f30fd236cbfe9fd4a2f8d19b86fd3d22e64eaf1c32c1c73182cb8e1",
-  "d25887e2313f4bf0d525c0884daed9f1c6f60c45fbea13188c392bf25475ccee",
-  "7f3201e086ac4cc7d27ad927c9a175cc051c9cb40abd0e47c49a5cdb60ce10f3",
-  "036cade5bdfe9db0e5742954cf0cf88455ad7719a3c4f2bfd561cd2240b737c5",
-  "f8df75dfbeea21f1e2979cb25314f822e1838226f2f81913a7c99b1809c08f3d",
-  "d10bae1c65139fd6dc1021d4b4a98b2c39c8e86c05463e7b7747abeb8b4d0a91",
-  "f61dc5fa418d861d44fc94b1dd658a64bb64b1b69206035b58f8a4575ac0e93a",
-  "70cea9b1dea2b4ede40aa8763ff0357f945dfb28f18abdb8c2bf22574a7c4075",
-  "fbeb71ce4267ee92afaf9cd20888d6fa4d9332bb9112d653a794cb2a0b162311",
-  "f2b9b79e6e14e3008542559671aaf85e2c814b2c3287b0f23cee6327c8249f3f",
-  "ba5a9b3f40d5571693f1be8cda0e50ff0f786e478138a8db0a63141874113889"
+  "56e42c44948c06e459eb4c0d85bfaa7be42027e5c7770ea7feea7ccdab29eaa4",
+  "f14765488055d7018b40a6a8b81ff0043a0df3b5378486094a893f577af220a2",
+  "696b536aa157c4b48c933317aa514546bc6bedb69ba39fef1fb3c73a703000bc",
+  "935c3c338cff028aeb4d2f9fa692779426f966b3cc601017c4ad38427f9e2a6d",
+  "a21c48e505095b22b94740a45f5be78589873eb55032213b5d6348b652f9a5fa",
+  "20d64b83045a9094772d8d169c3af92500ca0251073ba32555ec95af4a8d7624",
+  "59cf57a6f90bb6f3c839a79e9eb0ff2c7d56b71669709d6eafbdfd21a02fabf8",
+  "acb853133b8768be3190485f98a25554e5ccc15146e552729a3a7da7c2292922",
+  "d7a69baf926d43542994b500d29569be8446bc1c086848c24e6e4f2934da23cf",
+  "65dfd53b06a86c8bdc8fe0342d4b77d78f79da08840926819ae5cd8fa0aa837c",
+  "4c5652ee454e63aaf3ba196591c2f9012d98f20e3815a66a929f20f0d8c9d2a6",
+  "57ff388c1e8a6d3b62b1e1de66ff05a88253aa4bd4eee3cb80e8eb3d73059907",
+  "1b89cc287dd4e02bda405159203902b95397a1a0724e85a94949fbaf5c44604d",
+  "e42cfb04369372749fcb16563e8a524ebf5238b27f78af4761d8f5e6dedcd54d",
+  "addcb591acbdbe1bf9c7fdd05663e74b14323f7448866473ee1e27e37f7b8328",
+  "9ebef6a9f66a339d3a597cf9775a8418bf697658bf98b0c30438794d63020fe7"
  ],
  "whole": {
-  "score": 92,
-  "says": "The splayed ribs and receding treads make a convincing deep entrance. Both banks have several scales of relief and growth. The study carries small edge fractures and trailing growth continuously from the high shelves down to the approach. Here repeated fans and strips stand out individually, and the treads have much smoother rims."
+  "score": 93,
+  "says": "The cleft has convincing depth, and the eroded ribs, curving ridges and worn steps give the approach a strong progression of detail. Repeated isolated tufts on the shelves and abrupt edges on the foreground stones leave the study richer where growth meets masonry."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Overhead boughs and distant canopy",
+   "shows": "Canopy and hanging vines beyond the ruin.",
    "ours": null,
    "render": 1,
-   "there": "No corresponding tree",
-   "says": "Only independent canopy and distant forest.",
+   "there": "No corresponding structure.",
+   "says": "Free canopy and atmosphere excluded.",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "Steep flank with narrow furrows and tangled growth spilling over the stone",
-   "ours": [
-    4,
-    0,
-    10,
-    8
-   ],
-   "render": 9,
-   "there": "Deeply split buttress with small vines tucked into joints and ledges behind",
-   "says": "Comparable depth and greater variation in projecting faces, with less fine trailing cover along the ribs.",
-   "score": 95
-  },
-  {
-   "square": "A3",
-   "shows": "Crown of the split jamb with eroded cavities, vertical flutes and chipped lips",
-   "ours": [
-    5,
-    1,
-    10,
-    10
-   ],
-   "render": 12,
-   "there": "Ridged crown with raised sockets and patches of flaking surface",
-   "says": "The deep irregular channels and layered surface loss match the richness of the pitted crest.",
-   "score": 97
-  },
-  {
-   "square": "A4",
-   "shows": "Recessed masonry under layered projecting courses with long fringes of growth",
-   "ours": [
-    0,
-    0,
-    7,
-    8
-   ],
-   "render": 8,
-   "there": "Heavy overhang with clumps on top and long narrow green streamers below",
-   "says": "Strong undercut. Several streamers start abruptly on the bare face and hang as straight folded strips. The study has a much finer branching fringe continuous over the lip.",
-   "score": 82
-  },
-  {
-   "square": "B1",
-   "shows": "Low stepped outer end of bank with growth following the narrow shelves",
+   "shows": "The upper left slope meets a steep rib with plants spilling down the joint.",
    "ours": [
     1,
+    0,
     4,
-    5,
-    8
+    4
    ],
-   "render": 7,
-   "there": "Stacked broken blocks with small fans, hanging roots and runners between courses",
-   "says": "Greater depth and varied projections compensate for some repeated fan shapes.",
-   "score": 96
-  },
-  {
-   "square": "B2",
-   "shows": "Inclined stone courses turning into the ribbed foot of the entrance, with plants in joints",
-   "ours": [
-    3,
-    3,
-    10,
-    10
-   ],
-   "render": 9,
-   "there": "Stepped returns against deeply split ribs with thick roots and small plants",
-   "says": "Rich massing and joint depth. The study has finer chips across the long edges and more gradual changes from moss to bare stone.",
+   "render": 1,
+   "there": "Overlapping dark ledges abut a deeply grooved slope with pocks and small cascades of greenery.",
+   "says": "Excellent depth and variety of erosion. The study carries finer growth along the seams between tiers.",
    "score": 94
   },
   {
-   "square": "B3",
-   "shows": "Foot of pitted jamb meeting vegetated low ledges beside the cleft",
+   "square": "A3",
+   "shows": "A tapering upper jamb with deeply pitted channels and crumbling edges.",
    "ours": [
-    0,
+    4,
     1,
-    8,
-    10
+    9,
+    8
    ],
-   "render": 11,
-   "there": "Scoured ribs with cavities, seams, small leaf trails and worn adjacent steps",
-   "says": "Comparable relief, with convincing changes in surface wear across the folds and deep gaps at the returns.",
+   "render": 3,
+   "there": "Faceted ribs with projecting collars, deep holes and plants tucked into the recesses.",
+   "says": "The changing profiles and depth of the cavities balance the study’s finer flaking at the edges.",
    "score": 96
   },
   {
-   "square": "B4",
-   "shows": "Fern-filled recess under a broken ledge",
+   "square": "A4",
+   "shows": "Staggered shelves with trailing growth in fine tassels along the overhang.",
    "ours": [
-    1,
     2,
-    8,
-    9
+    1,
+    6,
+    5
+   ],
+   "render": 14,
+   "there": "Deeply undercut courses with woody forks and bunches of long green strands.",
+   "says": "The squared caps of several bunches sit on vertical faces, with strips falling in parallel. The study has finer branching, more convincing attachment and a continuous fringe.",
+   "score": 83
+  },
+  {
+   "square": "B1",
+   "shows": "Low broken courses at the outer left toe of the slope.",
+   "ours": [
+    0,
+    3,
+    3,
+    6
+   ],
+   "render": 1,
+   "there": "Outer courses of different thicknesses with trailing roots and plants emerging at breaks.",
+   "says": "The depth of overlapping stones and variety in the joints match the richness of this stretch of bank.",
+   "score": 95
+  },
+  {
+   "square": "B2",
+   "shows": "Left foot of the doorway, tilted stone fins interlocking with low ledges and moss.",
+   "ours": [
+    4,
+    1,
+    10,
+    8
    ],
    "render": 2,
-   "there": "Several tiers of ferns and star-shaped plants in broken stone pockets",
-   "says": "Full and deep, though repeated rigid rosettes and angular fronds lack the varied droop and leaf edges in the study.",
-   "score": 87
+   "there": "Tall blades of stone meet a pale broken shelf with patches of foliage and hanging fronds.",
+   "says": "Strong relief, but several sharply bounded leaf mats cover the face like pads. A frond emerges through the underside of the central block. The study has subtler transitions at the joints.",
+   "score": 90
+  },
+  {
+   "square": "B3",
+   "shows": "Hollowed lower right jamb, grooves running into a broken bank.",
+   "ours": [
+    5,
+    3,
+    8,
+    7
+   ],
+   "render": 1,
+   "there": "Pitted jamb with nested channels, fine trailing leaves in the holes and projecting ledges beside it.",
+   "says": "Richly varied relief from the small collars around the pits to the deep clefts running the height of the jamb.",
+   "score": 97
+  },
+  {
+   "square": "B4",
+   "shows": "Fronds rooted among layered ledges with small trailing leaves beneath.",
+   "ours": [
+    0,
+    2,
+    7,
+    8
+   ],
+   "render": 9,
+   "there": "Arching fronds of several sizes grow across the ledge with moss and finer leaves below.",
+   "says": "Good layering and density. The leaflets bend in uniform groups and some vanish into the front lip. The study has more individually articulated tips and bases.",
+   "score": 91
   },
   {
    "square": "C1",
-   "shows": "Low exposed stones and patches of growth at the near margin",
+   "shows": "Stony left margin of the approach, small fissures and moss among the rock.",
    "ours": [
     0,
-    1,
-    5,
-    5
+    8,
+    4,
+    10
    ],
-   "render": 5,
-   "there": "Cluster of rough stones with low patches of foliage on top and between",
-   "says": "Varied sizes and good recesses. More planar edges and sharply bounded foliage lack the fine broken transitions of the study.",
+   "render": 1,
+   "there": "Crowded boulders, smaller chips and moss alongside the ridges.",
+   "says": "Convincing distribution of sizes. Broad facets have less fine edge wear and fewer shallow fissures than the study.",
    "score": 90
   },
   {
    "square": "C2",
-   "shows": "Broad worn stepping stones with irregular mossy rims beside guides",
+   "shows": "Stepping stones, worn faces over broken rounded edges and moss.",
    "ours": [
     0,
     1,
     7,
     9
    ],
-   "render": 17,
-   "there": "Large scratched, mineral-streaked slabs with scattered moss islands",
-   "says": "Good variation on the tread. The broad even bevel and isolated moss patches lose the smaller crags, crevices and growth wrapping the rim.",
-   "score": 86
+   "render": 4,
+   "there": "Pitted tread with fine scoring, irregular bites around the rim and thick patches of leaves.",
+   "says": "Strong surface variation. Several bites end in straight vertical sides and the foliage has a sharp boundary. The study carries more fine fractures down the rim.",
+   "score": 92
   },
   {
    "square": "C3",
-   "shows": "Three rounded stone guides with chipped shoulders and small stones in the seams",
+   "shows": "Three curved ridges, worn along the crest with stones caught between them.",
    "ours": [
-    0,
-    0,
-    6,
-    10
+    1,
+    1,
+    10,
+    9
    ],
-   "render": 4,
-   "there": "Three swelling ridges with pockets of trapped debris and silt",
-   "says": "The pockets add convincing depth. Long sections of each ridge have less chipped relief and less accumulated growth than the study.",
-   "score": 91
+   "render": 7,
+   "there": "Three undulating stone crests with worn dips, patches of green and lodged pebbles.",
+   "says": "The rubble gives the gaps real depth. Long stretches of the crests have smoother planes and less small-scale wear than the study.",
+   "score": 94
   },
   {
    "square": "C4",
-   "shows": "Broken shelf overgrown at its edge and pebbles on the bank below",
+   "shows": "Right margin of the approach, loose pebbles and plant litter below shelves.",
    "ours": [
     1,
     1,
     9,
-    9
+    8
    ],
-   "render": 6,
-   "there": "Fractured pale shelf with roots, stones of several sizes, and leafy patches around exposed soil",
-   "says": "Good range of debris, though the angular stones and abrupt ends of the woody pieces make the bank less finely weathered.",
-   "score": 92
+   "render": 12,
+   "there": "Gravel, blocky boulders, leaf mats and splinters of wood across the right bank.",
+   "says": "Good detail in the small debris. The wood appears in a line of disconnected lengths with blunt ends disappearing into rocks. The study has more natural accumulation and worn edges.",
+   "score": 88
   }
  ],
- "whole_sha": "b3f206c9ce48e607b2a06ac506cd36b4ff6fac2b5693fefb23cbfdec4bef2664"
+ "whole_sha": "77958ee9a4d5de92005e6b9c451b36434dbf7f8e91b63f19f8a68deec7e59836"
 }

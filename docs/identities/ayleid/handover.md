@@ -16,6 +16,8 @@ The clean build and full test suite passed at 612cf7b2f after the ledge name cor
 
 **1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The verified build is posted above.
 
+**13:13 UTC.** The new layout check on the published export reported four contact problems, a narrow approach on the Gemin bank and two apparent stair crossings on the inaccessible backs of the Book Tunnels vault. Recheck after the joint build.
+
 ## Independent readings
 
 Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. Eight spaces pass the latest comparisons. The theatre exterior has reopened after the detailed reading of its seat joints.
@@ -30,7 +32,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
 | [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
-| [gemin](studies/close/gemin.json) | 92 | 91.45 | Fifth reading. The shelf behind the wash is richer. Rework the abrupt starts to the hanging mats (A4, 82), the tread rims (C2, 86) and the repeated fronds (B4, 87). |
+| [gemin](studies/close/gemin.json) | 93 | 91.82 | All 16 individual views passed. Break up the squared pads and parallel strips in A4, join woody ends in C4 and check frond clipping in B2 and B4. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 95 | 95.83 | Passed both checks after the grip, rail and bed changes. The guide nicks and channel grain remain minor details. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
@@ -93,7 +95,7 @@ Each new reading replaces the previous result in the table above. Each space mus
 | [KeystoneHall](studies/own/KeystoneHall.json) | 8 / 13 | 84 | down the stair, in the guard hall, at the tomb, at the last stone, the split yoke |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 14 / 16 | 90 | root hairs, the crust |
+| [gemin](studies/own/gemin.json) | 16 / 16 | 95 | Clear |
 | [sculptor](studies/own/sculptor.json) | 18 / 19 | 91 | the pillar heads |
 | [theatre](studies/own/theatre.json) | 13 / 13 | 95 | Clear |
 

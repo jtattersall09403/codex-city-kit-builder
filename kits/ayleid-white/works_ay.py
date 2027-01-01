@@ -1867,15 +1867,18 @@ def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21, *, host=N
     for i in reversed(range(rows)):
         r = r0+i*deep
         y = .57*math.sin(i*1.23+phase)+.17*math.cos(1.73*i+phase)
+        # Leave the fine roots room to separate on either side of the
+        # spine. A slow drift avoids a corkscrew seen from the stage.
+        drift = .25*math.sin(i*.78+phase)+.29*y if host is not None else y
         z = (i+1)*rise
         girth = thickness*(.19+.81*i/rows)
         if i==rows-1:
             # The narrow end enters the back joint before the wood swells.
             spine.append((r+.91*deep,y+.31,z-.08))
-            spine.append((r+.54*deep,y+.19,z+1.16*girth))
+            spine.append((r+.54*deep,drift+.14,z+.84*girth))
         # Bridge several risers in one arc. The fingers grip a lower
         # tread, occasionally following the joint instead of crossing it.
-        spine.append((r-.105*deep,y,z+.021+girth*g.uniform(.92,1.36)))
+        spine.append((r-.105*deep,drift,z+.021+girth*g.uniform(.92,1.36)))
         if i:
             side = -1 if y>0 else 1
             reach = side*g.uniform(.63,1.24)
@@ -1884,15 +1887,21 @@ def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21, *, host=N
                           (r-.72*deep,y+.80*reach,z-.91*rise),
                           (r-.84*deep,y+reach,z-1.28*rise)],13)
             grip(arm,i-1,.28)
-            _root(cover,arm,girth*np.linspace(.68,.079,len(arm)),5,i,.99)
+            # Spread the branch into a load-bearing heel, losing girth
+            # only where the wood enters the seam. Keep the toe fixed.
+            t = np.linspace(0.,1.,len(arm))
+            arm[:-4,1] += side*.25*np.sin(np.linspace(0.,math.pi,len(arm)-4))**2
+            heel = min(.119,girth*1.16)*(1.-.92*t**2)
+            _root(cover,arm,heel,5,i,.99)
             if i%2:
-                _canopy(cover,g,arm[5],g.uniform(.29,.48))
+                _canopy(cover,g,arm[5],g.uniform(.49,.78))
             if not i%2:
                 fork = _curve([arm[4],(r-.53*deep,y+.43*reach,z-.32*rise),
                                (r-1.11*deep,y+.24*reach,z-.82*rise),
                                (r-1.56*deep,y+.31*reach,z-2.19*rise)],9)
                 grip(fork,i-2,.93)
-                _root(cover,fork,girth*np.linspace(.27,.033,len(fork)),4,i+.42,.91)
+                fork[:-3,1] -= side*.19*np.sin(np.linspace(0.,math.pi,len(fork)-3))**2
+                _root(cover,fork,girth*np.linspace(.58,.033,len(fork)),4,i+.42,.91)
     spine.append((r0-.41*deep,y-.11,-.11))
     path = _curve(spine,round(6.5*rows))
     radius = thickness*np.linspace(1.,.15,len(path))
