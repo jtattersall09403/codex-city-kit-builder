@@ -55,3 +55,4 @@ Decisions, each with its reason.
 - PostHouse passed the independent grid check at 97 and 96 and the comparison at 97 / 96.9. Leave the minor reed stitching difference and blade wear because the reader found no visible placement fault. Exporting full snapshot.
 - WeirHouse passed five own views and the comparison at 97 / 96.9. The minor abrupt mud edge and shelf density difference do not justify reopening a passed room.
 Harbour and RoofHouse need repairs even before study comparison. The reverse views exposed a loose haul rope, mud and a quay gap, and a roof timber crossing the flue.
+Skip old Data checkout in tools/export.py push. A complete replacement needs only the parent and file identities. Verified filtered metadata fetch, deletions and hash round trip in tests/test_export.py. Keeps ancestry and take unchanged.

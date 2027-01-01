@@ -42,11 +42,18 @@ def half(folder: Path) -> list:
     return sorted(w for w in want-have if re.sub(r'_[a-z]\.dds$', '.dds', w) in have)
 
 
-def branch(url: str, name: str, at: Path) -> bool:
+def branch(url: str, name: str, at: Path, *, replace=False) -> bool:
     """A small repository of its own at `at`, with the branch's last state in it if there is one."""
     git(at, 'init', '-q', '-b', f'export/{name}'); git(at, 'remote', 'add', 'origin', url)
-    if git(at, 'fetch', '-q', '--depth', '1', 'origin', f'export/{name}', ok=True) is None: return False
-    git(at, 'reset', '-q', '--hard', 'FETCH_HEAD'); return True
+    # Push supplies a complete replacement tree. Only the parent and its
+    # trees are needed to skip unchanged blobs, never check out old Data.
+    flags = ['--filter=blob:none'] if replace else []
+    if git(at, 'fetch', '-q', '--depth', '1', *flags, 'origin', f'export/{name}', ok=True) is None: return False
+    if replace:
+        git(at, 'update-ref', 'HEAD', 'FETCH_HEAD')
+    else:
+        git(at, 'reset', '-q', '--hard', 'FETCH_HEAD')
+    return True
 
 
 def dear(name: str, folder: Path) -> list:
@@ -66,9 +73,9 @@ def push(name: str, folder: Path, root: Path = ROOT) -> str:
     if gone := half(folder): raise SystemExit(f"nothing is sent: models name {', '.join(gone)}, which the paint command did not make beside the sheet's other files")
     if bad := dear(name, folder): raise SystemExit('Over the cost, nothing is sent (docs/cost.md):\n' + '\n'.join(bad))
     with tempfile.TemporaryDirectory() as t:
-        at = Path(t); branch(git(root, 'remote', 'get-url', 'origin'), name, at)
+        at = Path(t); branch(git(root, 'remote', 'get-url', 'origin'), name, at, replace=True)
         for k in ('user.name', 'user.email'): git(at, 'config', k, git(root, 'config', k, ok=True) or 'kit builder')
-        shutil.rmtree(at/'Data', ignore_errors=True); [((at/'Data'/f).parent.mkdir(parents=True, exist_ok=True), shutil.copyfile(folder/f, at/'Data'/f)) for f in got]
+        [((at/'Data'/f).parent.mkdir(parents=True, exist_ok=True), shutil.copyfile(folder/f, at/'Data'/f)) for f in got]
         (at/'manifest.json').write_text(json.dumps(dict(made_at=made, files=got), indent=1) + '\n')
         git(at, 'add', '-A', '-f'); git(at, 'commit', '-q', '-m', f'{name}: export of {made[:8]}'); git(at, 'push', '-q', 'origin', f'HEAD:refs/heads/export/{name}')
     n = sum(f.endswith('.nif') for f in got)

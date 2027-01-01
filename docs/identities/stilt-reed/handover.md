@@ -1,8 +1,7 @@
 # Stilt-reed in progress
 
 Ten of 17 passed including WeirHouse and PostHouse (97 / 96.9). Full inherited build complete in cities/show-stilt-reed/draft.
-Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. Verified both corrected packs. Now drawing the nine views
-with wide.py for harbour, PostHouse, RoofHouse, RoseHouse, Vault,
+Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
 Harbour and RoofHouse inspections saved. Finish inherited reads in wide.py for Vault, RoseHouse, HullHouse, bone-post and SkullRoom. Then fix harbour.py slip, haul rope and quay, then RoofHouse stove clearance.
 
 The opening and house import tests below now pass. The 1.7 m hearth test measures
@@ -11,7 +10,7 @@ SrWood. Check the split in dress.HullHouse and the material bounds after review.
 
 ## For the lead
 
-Share clone_lane.sh, README.md and .gitignore with the other builders after review.
+Share tools/export.py (skip downloading old build on push), tests/test_export.py, clone_lane.sh, README.md and .gitignore with the other builders after review.
 Export branches alone took 4.33 GB packed. Ordinary fetches can skip them because
 export.py fetches its own snapshot. For bounded server storage, move future export
 payloads to versioned artifact storage, keep their manifests in Git, and retain
