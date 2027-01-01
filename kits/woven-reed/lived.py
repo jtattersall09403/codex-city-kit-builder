@@ -60,10 +60,14 @@ def skin_outline(w, l, seed=0):
     return [((x*w*1.05+g.uniform(-.012, .012)), y*l+g.uniform(-.015, .015)) for x, y in q]
 
 
-def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True):
+def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True, shaggy=False):
     """A skin with its hair on, on any surface: at(x, y) the point under it, way(x, y) the way it looks. Neck at +y. Pegged out on a wall, thrown on a bed: its rim curls up
     a little and is never quite flat. 140 triangles. fur: False for one that is scraped and bare."""
     way = way or (lambda x, y: Z)
+    if shaggy:                                               # long hair, for what lies where one sleeps or sits (drape.fur)
+        t = np.asarray(tone, float)
+        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.62), rim=tuple(t*.55+V(.20, .17, .12)), seed=seed, long=.085, n=36, lift=.008)
+        return m
     at_ = _cell("skin")
     t = np.asarray(tone, float)
     t = t/t.max()*(.40+.46*t.max())*V(.80, 1.0, 1.24)       # a tone over a brown skin

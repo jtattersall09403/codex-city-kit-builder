@@ -438,7 +438,7 @@ def rib_hall():
         else:
             x, y, _, a = next(q for q in r.reserves if q["id"] == f"bed{i+1}")["position"]
             c, R_ = np.array([x, y, 0]), spin(a)
-            L_.pelt(m, P, lambda px, py, c=c, R_=R_: c+R_ @ np.array([.25+py, px, .415+.02*math.sin(px*9)*math.sin(py*7)-.8*max(0, -px-.40)]), 1.05, 1.30, (.46, .30, .19), i, lambda px, py: Z)
+            L_.pelt(m, P, lambda px, py, c=c, R_=R_: c+R_ @ np.array([.25+py, px, .415+.02*math.sin(px*9)*math.sin(py*7)-.8*max(0, -px-.40)]), 1.05, 1.30, (.46, .30, .19), i, lambda px, py: Z, shaggy=True)
     on = lambda u, s, z: (lambda k: path.skin("loaf")[0](u, k if s > 0 else 1-k)-path.skin("loaf")[1](u, k if s > 0 else 1-k)*.13)(W._height_s(path, "loaf", u, z))
     for i, (u, s, what) in enumerate(((.18, 1, ("coil", "bag", "teeth")), (.27, 1, ("net", "coil")), (.60, 1, ("bag", "coil", "teeth")), (.84, 1, ("coil", "bark", "bag")), (.66, -1, ("teeth", "bag", "coil")), (.92, -1, ("net", "coil")))):
         p, f, l, w, h = path.at(u)
