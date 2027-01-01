@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. 22 of 25 have passed, with the lake exterior, ReedHouse and PearlHouse still short.
 
-In hand, CraneHouse held at 95 and 95.8, SaltHouse reached 96 and 96, InkHouse reached 95 and 95.7. The new outside render shows complete trunk wraps. The next export will include the last two lofts. Next check the current door walk, draw the new lofts and review the six lake views and zooms.
+In hand, All 26 inherited crossings pass the browser walk. Outside lake-table has six views and two zooms in work/wide. The last two shops are rebuilding. Next read the new exterior and check the latest loft details.
 
 ## For the lead
 
