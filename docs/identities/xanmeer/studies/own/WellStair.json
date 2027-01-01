@@ -1,310 +1,401 @@
 {
  "renders": [
+  "WellStair-at-the-stairhead.jpg",
   "WellStair-from-the-foot.jpg",
   "WellStair-from-the-middle-landing.jpg",
   "WellStair-from-the-upper-rail.jpg"
  ],
  "renders_sha": [
-  "c169c102e3abe70e22a3877a7334efe056f5b1720fd4e066dcf0db3b4c87c8c9",
-  "1a967b6544ffd876252c82fba751af318d5340f9b7c5f329e8c320dbaecc5843",
-  "49c4f163a351c1c0abb33b863a99c90a79612272315064cfac18e0cb673af285"
+  "76763579f4eae6c326e8b359e208ea24a58eb3ce4c0c39d03338e35a04565126",
+  "801d748758d64a860520e24038087bf34423d904483951e826ecc2a12ebe2d62",
+  "9b34d2f022cbebaa5a8d97320575115704873f70a66f734809d202020b15d19b",
+  "ee69cd0994a6bdb7518e7f32d8e7e521207c1e8376f1f6972eaf5e4ab2e4d655"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "The gallery and carved piers are well layered. The tree has less fine branching and surface detail than the study, with thin crossing strips and a sparse root fan below."
+   "score": 91,
+   "says": "The ceremonial objects and working space feel complete. Repeated leaf cuts and the long plain foreground rail lack the fine carving and joint wear of the study."
   },
   {
    "render": 2,
-   "score": 96,
-   "says": "The painted panels, carved pier faces, gate controls, fire bowls and stores give the landing comparable detail and leave a usable path. The near coping has less varied wear."
+   "score": 89,
+   "says": "The foot exposes both the sparse crown and the comb of roots. The smaller carved collars carry more detail than the wall relief."
   },
   {
    "render": 3,
-   "score": 90,
-   "says": "The repeated forks and visibly disjointed twigs dominate the view. Regular tread edges and repeating stains on the paving lack the local wear of the study. The open landing is credible as a crossing."
+   "score": 96,
+   "says": "The layered gallery, decorated piers, painted panels, gate hardware and stores around a clear approach give this side comparable depth and fullness."
+  },
+  {
+   "render": 4,
+   "score": 87,
+   "says": "The tree dominates this angle. Its leaves merge at panel seams and the limbs lack fine modeling. Repeated paving marks and uninterrupted coping add to the uniformity."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Slab soffit above two coloured courses and a faded wave frieze",
+   "shows": "Slab soffit and striped courses above a worn wave frieze",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Stepped pier top beside trailing growth at the open roof",
+   "shows": "Stepped capital beside trailing foliage at the open rim",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Slab soffit between roof opening and tree crown",
-   "wrong": [],
+   "shows": "Roots over the tree crown behind a pale block shaft",
+   "wrong": [
+    "The leaves have the same thick V cuts and the same plain faces from twig to twig."
+   ],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Slab ceiling returning over the stair rail",
+   "shows": "Dark corner under the return with red and green inlays",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Capped posts flanking steps under the wave band",
+   "shows": "Weathered wall bands behind the near stair post",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Snake carving, coloured ledges and a stair meeting the gallery",
+   "shows": "Return stair to a tiled platform with pots, serpent pillar and brazier",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Forked tree relief behind the balcony rail",
+   "shows": "Branching relief above the open path between rail and wall",
    "wrong": [
-    "Several narrow twigs cross the broader carved limbs like loose sticks laid on top."
+    "The wide unworked branch faces and repeated chevron leaves make a sparse centerpiece."
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Stair end by a snake plaque and projecting coloured ledges",
+   "shows": "Foot emblem and brazier against patterned wall",
    "wrong": [],
-   "small": [
-    "The last bit of orange band peeks out as a sliver below the stair."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Large damp blocks behind the foot of the railing",
+   "shows": "Two tiers of the near stone post cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Striped capital, block shaft and edge of the root panel",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C3",
-   "shows": "Paired angular roots across the lower stone panel",
-   "wrong": [],
-   "small": [
-    "A fine bright seam runs through the middle of the root fan."
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C4",
-   "shows": "Courses of pale speckled stone supporting the gallery",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A1",
-   "shows": "Stair rising beside the red and green courses",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A2",
-   "shows": "Upper gallery with a snake on each visible face of the pier",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A3",
-   "shows": "Long stone railing and coloured slab ends",
-   "wrong": [],
-   "small": [
-    "The ends of the coloured strips stop at slightly different points under the right plinth."
-   ]
-  },
-  {
-   "render": 2,
-   "square": "A4",
-   "shows": "Rail continuing around the right pier",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "B1",
-   "shows": "Large blocks forming the stair cheek below a capped upright",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "B2",
-   "shows": "Snake panels and a flared base in front of painted wall signs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "B3",
-   "shows": "Fish and bird panels above the raised grille and plank door",
-   "wrong": [],
-   "small": [
-    "The grille has no obvious side guides above the lintel."
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B4",
-   "shows": "Edge of hand emblem and striped side wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "C1",
-   "shows": "Near handrail with a hanging chain and stores behind it",
-   "wrong": [],
-   "small": [
-    "The sides of two balusters have unusually coarse black speckling."
-   ]
-  },
-  {
-   "render": 2,
-   "square": "C2",
-   "shows": "Double cap close to the eye with a lever and flame beyond",
-   "wrong": [],
-   "small": [
-    "A dotted line of white shows along the dark joint below the top block."
-   ]
-  },
-  {
-   "render": 2,
-   "square": "C3",
-   "shows": "Door sill between the near rail and a fire bowl",
-   "wrong": [],
-   "small": [
-    "There is a very dark strip under the door, difficult to distinguish from a recessed threshold."
-   ]
-  },
-  {
-   "render": 2,
-   "square": "C4",
-   "shows": "Vessels on a bench and larger containers along the side wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A1",
-   "shows": "Weathered wave ornament between bright tile courses",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A2",
-   "shows": "Tall shaft in front of wall bands, hanging roots and a fire bowl",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A3",
-   "shows": "Two tiers of branching relief on large split slabs",
+   "shows": "Near handrail over the shaft",
    "wrong": [
-    "The thin rods cross the thick limbs and some end in midair against the backing. Repeated identical angular forks with sparse tips make the centrepiece look unfinished."
+    "The long unbroken bar has no coping joints or changes of wear along its length."
    ],
    "small": []
   },
   {
-   "render": 3,
-   "square": "A4",
-   "shows": "Pointed ends of the relief beside the right pier",
+   "render": 1,
+   "square": "C3",
+   "shows": "Stair treads and capped posts beside the serpent tablet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Jars along the edge of the paved turning space",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Upper blockwork, faded waves and projecting stripes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Leafy rim, stepped column head and paving underside",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Roots hanging over the roof opening and top of the tree",
    "wrong": [],
    "small": [
-    "Several tips show a sharp change in thickness at the slab joint."
+    "Two dangling roots have abrupt angular bends."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Corner of the stone ceiling and ascending rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Two stair rails crossing below the frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Serpent relief and glyph collar where stair meets gallery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Tree crown behind gallery balusters",
+   "wrong": [
+    "The repeated angular leaf tips and broad blank limbs have very little carved detail even at this distance."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Glyphs and snake panel at the right stair junction",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Stair cheek with irregular dark block joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Left support and the edge of the root tablet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Root relief below the gallery",
+   "wrong": [
+    "The roots end in a row of simple pointed prongs with little secondary branching or surface relief."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Right support made of large pale blocks",
+   "wrong": [],
+   "small": [
+    "The same pale mottling runs down most of this shaft."
    ]
   },
   {
    "render": 3,
+   "square": "A1",
+   "shows": "Ascending stair with decorated posts and pots at the top",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Snake tablet and carved ledge at the gallery corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Upper balustrade over colored courses and jointed soffit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Gallery turning right behind the pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
    "square": "B1",
-   "shows": "Near coping across a view of the wall frieze",
+   "shows": "Large staggered stones under the stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Treads between paired rails and containers at the landing",
+   "shows": "Serpent pier in front of painted foot and sprout panels",
    "wrong": [],
-   "small": [
-    "Nearly identical edges on successive treads give little sense of foot wear."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Open paved crossing between the relief and railing",
+   "shows": "Fish and bird panels over a barred timber door",
    "wrong": [],
-   "small": [
-    "The same dark streak repeats across several adjacent paving blocks."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Snake plaque on the near face of the shaft and a hand sign behind",
+   "shows": "Hand emblem behind the pillar and a striped wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Paving beside the near rail and post",
+   "shows": "Near balusters with a hanging chain beyond",
+   "wrong": [],
+   "small": [
+    "Coarse dark pits on the baluster sides stand out from the grain elsewhere."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Stepped newel cap, lever and fire bowl beyond",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
-   "square": "C2",
-   "shows": "Close view of the two layers of the post cap",
-   "wrong": [],
-   "small": [
-    "The grain across the top is soft at this range."
-   ]
-  },
-  {
-   "render": 3,
    "square": "C3",
-   "shows": "Foot of a pier below the striped crossing",
+   "shows": "Timber threshold, paved approach and second fire bowl",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Right stair cheek, balusters and glyph band at the corner",
+   "shows": "Table of vessels and larger containers along the wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Striped masonry with a faded wave border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Block shaft beside a corner with jars and fire bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Center of the tree across horizontal panel joints",
+   "wrong": [
+    "Pairs of leaves crowd into each other at the seams while the trunk and limbs are plain flat strips."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Right branches next to pale pillar",
+   "wrong": [
+    "Several broad arrowhead leaves repeat the same cut with no internal carving."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Long coping in front of the striped stair wall",
+   "wrong": [
+    "The rail reads as one uninterrupted beam with no block divisions."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Return flight beside snake pier and jars at the wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Lower branches, loose stones and open gallery paving",
+   "wrong": [
+    "The same patch of green and white speckling repeats across adjacent paving stones."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Snake panel above a glyph border beside the foot marker",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Paving behind the near rail and corner post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Close view of two beveled cap blocks",
+   "wrong": [],
+   "small": [
+    "The grain on the upper cap goes soft at this distance."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Lower pier at the water and gallery edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Rail and stair cheek at right gallery junction",
    "wrong": [],
    "small": []
   }
  ],
- "enough": "Looking down and up the two flights sees both ends, the carved wall and the pool. The middle landing looks back to the other side and both doors."
+ "enough": "The two ends, the stairhead and the turn show the mural, pool, galleries, rails, flights and opposite door wall."
 }

@@ -188,3 +188,4 @@
 - Rope looked like flat ledges around the square post. Replace it with a round grooved stone, wind one continuous line around the neck, bind the returned end at the stern and bed worn flags and moss underfoot.
 - Repeated narrow tools made the limbs look detached. Cut the canopy as a continuous taper with pointed, veined leaves. Individual flags and debris replace the repeated landing stains.
 - Lead the roots out of the coping instead of stopping them at an unbroken ceiling. Stagger the tank masonry and rivet three bands to the feed pipe. Five bands were too expensive at 8840 triangles. Three bring it to 4496.
+- Taper did not recover the tree. The flat language works at tablet scale, but this relief occupies a whole wall. Rebuild in actual depth and bring all four courses above the bridge.
