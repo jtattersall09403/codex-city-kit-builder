@@ -24,7 +24,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. The root and litter changes passed. Break up the paired moss stains beneath the collars in the rear view. |
+| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. The next reading found hard drips on the broken shaft and isolated root arches over the seats. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 96 | 96.00 | All 13 views passed. The weakest square is C4 at 89. Check the moss attachment on the fallen pier. |
 | [sculptor](studies/close/sculptor.json) | 97 | 96.80 | All 19 individual views clear. Fine pitting and angular chips in A2 and A3 reached 95. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
@@ -32,7 +32,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
 | [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
-| [gemin](studies/close/gemin.json) | 93 | 91.82 | The earlier 16 individual passes reopened on the shelf trial. Break up the squared pads and parallel strips in A4, join woody ends in C4 and check frond clipping in B2 and B4. |
+| [gemin](studies/close/gemin.json) | 93 | 91.82 | The shelf trial now clears 11 of 16. Rework the inner jambs, wet ledges and far edge of the shingle. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 95 | 95.83 | Passed both checks after the grip, rail and bed changes. The guide nicks and channel grain remain minor details. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
@@ -96,9 +96,9 @@ Each new reading replaces the previous result in the table above. Each space mus
 | [SculptorsCourt](studies/own/SculptorsCourt.json) | 19 / 26 | 76 | at the ankle, at the runnel, in the niche, silver work, stone lock, the fallen, water jars |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 4 / 16 | 84 | at the cleft, two slabs on the marsh, the way out, under the slabs, the right shelf, root hairs, the crust, marks on the tread, the cords, tilted courses, leaning bed, below the bank |
+| [gemin](studies/own/gemin.json) | 11 / 16 | 86 | the way out, under the slabs, root hairs, the crust, tilted courses |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
-| [theatre](studies/own/theatre.json) | 12 / 13 | 93 | from behind |
+| [theatre](studies/own/theatre.json) | 8 / 13 | 91 | from the stage, from behind, along the seats, behind the quill, under the roots |
 
 ## Refreshing the owner's page
 
