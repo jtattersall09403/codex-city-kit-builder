@@ -436,7 +436,7 @@ def RoseHouse():
     r.held("lamp-b", "hanging lantern", "light", O(.45, .35, "B"), "over the desk and the bed")
     r.held("cloth", "small hanging", "dressing", H("n", .20, 1.75, "B"), "indigo, from the coast")
     r.goods("ledger", dict(on="case"), "papers", ["King of the Murkmire.esp:332E47", "King of the Murkmire.esp:332E48", "King of the Murkmire.esp:9849C1", "King of the Murkmire.esp:A75073", "chart", "ink", "pen"], "ledgers, a chart and ink")
-    r.goods("counter-top", dict(on="counter"), "for sale", ["coin", "gem sapphire", "lockpick", "book", "candle", "gem sapphire"], "sapphires, a coin, picks and the book where she writes down what each of them was", amount="full")
+    r.goods("counter-top", dict(on="counter"), "for sale", ["coin", "gem sapphire", "lockpick", "book", "candle", "gem sapphire", "ink", "mortar", "candle", "claw", "beaker", "doll"], "sapphires, a coin, picks and the book where she writes down what each of them was", amount="full")
     r.goods("find", dict(on="desk"), "tools", ["blade", "ingot silver", "soap", "old velothi ingot"], "a blade half cleaned, and soap")
     r.goods("book", dict(on="drawers"), "household", ["King of the Murkmire.esp:9849C2", "candle"], "Sighs of Blackwood, and a candle to read it by")
     r.free("stair-n", "zone:A", "the stair goes up along it", wall="e")

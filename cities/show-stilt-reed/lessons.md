@@ -58,3 +58,7 @@
 | Straw on cards was a yellow cloth | `trove.straw`: 250 crossed stalks, dark at the bottom, over a dark bed |
 | Pitted stone with black pits was spotted like a leopard at six metres | Pits half as dark and deep in the relief: the light draws them |
 | The chamfer of a bent timber drew one hair of grain across its whole width | `craft.bent(fine=True)` |
+| Brick read as wallpaper: one sheet on a flat face, no joint a hand could go in | `mason.proud`: each brick cut out of the sheet along its own joint, dense by the eye and thinning away, 16 triangles a brick |
+| Stone columns wore smeared bands: the sheet turns back at each quarter and 18 sides put no corner there | Sides in fours |
+| A dropped net was a faint mat at two metres | `finery.netted`: one peak with folds running to a skirt, open pale meshes over two close dark folds |
+| A board's rubbed edge was a smeared band: a hair of the sheet drawn over three centimetres | `joinery.plank(bevel=1.)`: the edge takes its own width of the grain |

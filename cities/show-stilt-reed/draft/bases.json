@@ -3375,11 +3375,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_Rubble.nif",
   "sig": "STAT",
   "obnd": [
-   -257,
-   -93,
-   -32,
-   230,
-   -3,
+   -248,
+   -88,
+   -31,
+   248,
+   7,
    19
   ]
  },
@@ -9472,10 +9472,10 @@
   "sig": "STAT",
   "obnd": [
    -53,
-   -5,
-   -26,
+   -7,
+   -28,
    53,
-   5,
+   7,
    2
   ]
  },
@@ -9483,10 +9483,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseStringsB.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
+   -30,
    -6,
    -39,
-   40,
+   35,
    6,
    1
   ]
@@ -9831,12 +9831,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDVaultNetHeap.nif",
   "sig": "STAT",
   "obnd": [
-   -39,
+   -42,
    -34,
-   0,
-   31,
-   39,
-   20
+   -2,
+   42,
+   35,
+   27
   ]
  },
  "ARGSrdDVaultCoilF": {
@@ -9887,26 +9887,14 @@
    202
   ]
  },
- "ARGSrdDVaultLime": {
-  "model": "Argonia\\StiltReed\\ARGSrdDVaultLime.nif",
-  "sig": "STAT",
-  "obnd": [
-   -147,
-   -207,
-   12,
-   147,
-   209,
-   97
-  ]
- },
  "ARGSrdDVaultWetGrime": {
   "model": "Argonia\\StiltReed\\ARGSrdDVaultWetGrime.nif",
   "sig": "STAT",
   "obnd": [
-   -147,
+   -149,
    -293,
-   -1,
-   147,
+   -2,
+   149,
    257,
    13
   ]

@@ -6,6 +6,7 @@ from shapely.geometry import Polygon
 
 import mason
 import trove
+from lite import joinery
 
 TONE = {PLASTER: (.95, .95, .92), BRICK: (.95, .92, .90), WHITE: (1., .99, .94)}
 
@@ -521,6 +522,20 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
                 mason.stones(m, path, lambda p: V(-p[0], 0, max(0., spr-p[2])*(p[2] > spr)+min(0., spr-p[2])*2.) if abs(p[0]) > .01 else V(0, 0, -1), .31, .115, .40, lambda P: np.clip(green(P, tide), 0, 1)*np.array([.84, .81, .76]), seed=int(y*9)+50, n=5, gap=.014, rough=.042, round_=18., stock=trove.PITTED)
         return ring
     top = shell_(floor, floor+spring, rise, -9)
+    line = np.array(top, float)          # the bricks by the door and along the walls stand out of their joints
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+
+    def face(s_, h_):
+        x_, z_ = np.interp(h_, run, line[:, 0]), np.interp(h_, run, line[:, 1])
+        dx, dz = (np.interp(h_+.06, run, line[:, k])-np.interp(h_-.06, run, line[:, k]) for k in (0, 1))
+        n_ = np.stack([dz, 0*dx, -dx], -1)
+        return np.stack([x_, s_, z_], -1), n_/np.linalg.norm(n_, axis=-1, keepdims=True)
+
+    def share(s_, h_):
+        up = min(h_, run[-1]-h_)          # how far up its own wall
+        return max(0., 1.1-.20*max(0., s_+3.4))*(1. if up < 2.0 else .5)*(1. if s_ > y0+.45 else .3)
+    bloom = lambda s_, h_: math.sin(s_*2.3+1.1*math.sin(h_*3.))+math.sin(h_*3.7+s_*.6+1.) > 1.72 and .5 < min(h_, run[-1]-h_)
+    mason.proud(m, face, (y0+.02, .01, y1-.02, run[-1]-.01), share, col=np.array([.90, .86, .82]), seed=seed, washed=bloom)
     for s in (-1, 1):
         m.solid((s*(w/2+.12), 0, floor+spring/2+.3), (.24, l, spring+.6))
         m.hull([V(s*w/2, y, floor+spring) for y in (y0, y1)]+[V(s*w*.33, y, floor+spring+rise*.76) for y in (y0, y1)]+[V(s*w/2+s*.2, y, floor+spring+rise) for y in (y0, y1)])
@@ -528,20 +543,18 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
     g = shapely.box(-w/2, y0, w/2, y1)-shapely.box(*hatch)
     R = chance(("vault", seed))
     y = y0
-    while y < y1-.02:          # each board its own, worn hollow at its edges, nailed at its ends, no two level
-        b = min(R.uniform(.22, .31), y1-y)
-        t = floor-.03+R.uniform(-.006, .003)
+    while y < y1-.02:          # each board split and hewn, its ends worn, its joints open and full of dirt, no two level
+        b = min(R.uniform(.21, .32), y1-y)
+        t = floor+R.uniform(-.007, .002)
+        near = y < .6          # by the door, where every foot falls
         clear = hatch[1]-.01 < y+b/2 < hatch[3]+.01
         X = [hatch[2], w/2] if clear else [-w/2, w/2]
         cut = X[0]+(X[1]-X[0])*R.uniform(.25, .75)
-        X = [X[0], cut, X[1]] if R.random() < .7 else X
-        for i, (p, q) in enumerate(zip(X, X[1:])):
+        X = [X[0], cut, X[1]] if R.random() < (.9 if near else .7) else X
+        for p, q in zip(X, X[1:]):
             c = R.uniform(.60, .94)*np.array([1., R.uniform(.92, .99), R.uniform(.82, .94)])
-            craft.member(m, V(p+.003, y+b/2, t), V(q-.003, y+b/2, t+R.uniform(-.004, .004)), b-.009, .06, WOOD, works.BOARDS[R.randrange(len(works.BOARDS))], arris=.011, col=c, seed=R.randrange(9999))
-            for x in (p+.05, q-.05):
-                for e in (-.27, .27):
-                    n = V(x+R.uniform(-.008, .008), y+b*(.5+e), t+.031)
-                    m.quad("SrMetal", n+V(-.009, -.008, 0), n+V(.009, -.009, 0), n+V(.008, .009, 0), n+V(-.009, .008, 0), [(.3, .3), (.31, .3), (.31, .31), (.3, .31)], (.75, .52, .38))
+            gap = R.uniform(.012, .026) if near else .010
+            joinery.plank(m, V(p+(.008 if p > X[0] else .002), y+b/2, t), V(q-(.008 if q < X[-1] else .002), y+b/2, t+R.uniform(-.004, .004)), b-gap, .06, WOOD, col=c, seed=R.randrange(9999), hewn=1.3 if near else 1., nails=2, split=.6 if near else .35, bevel=1.)
         y += b
     for s in (-1, 1):          # a tarred batten where the boards meet the brick
         for p, q in (((y0, hatch[1]), (hatch[3], y1)) if s < 0 else ((y0, y1),)):
