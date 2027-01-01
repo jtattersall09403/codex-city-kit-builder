@@ -7,13 +7,13 @@
   "weir-right.jpg"
  ],
  "renders_sha": [
-  "4b9d10736d5afeebcfa7492a04fe37e8236633a6d8e869c5072531fe5ec991d1",
-  "4d035fd6fc10e01e42312afbbda8f014f0c3546278c344cea9105848f4ef9aee",
-  "d1364d6ac497989cfd66af893fa9b33b89e199c3483b1811d3ea95e26fe0ab12"
+  "2a8226b77f159dbb2359bae55d20ec02316f8503ed84929a7fc18718885ed890",
+  "92f92c4d92abb0d83a2f02031e75cfafd499b0987251a287cbdbeb03cc019bab",
+  "666800f4a204f911a315435262bd77a72820e230f7fbe81ed45469886e21fadb"
  ],
  "whole": {
-  "says": "the built forms are about as full; ours is poorer in the pen walls (flat rod stacks under the hut), thatch depth, pile-foot growth that reads as a stuck-on cone, and sparse floating debris",
-  "score": 93
+  "says": "built forms about as full; poorer in the dim flat pens under the hut, bare pile feet and waterline, and sparse growth and debris",
+  "score": 94
  },
  "squares": [
   {
@@ -21,7 +21,7 @@
    "shows": "game trees only",
    "ours": null,
    "render": 1,
-   "there": "nothing; only game trees in the study square",
+   "there": "nothing built",
    "says": "game trees only, not counted",
    "score": null
   },
@@ -36,7 +36,7 @@
    ],
    "render": 2,
    "there": "upper thatch cap and turned finial of the hut",
-   "says": "ours turned finial and fringe are as rich as the study tip; trees not counted",
+   "says": "ours finial and fringe are as rich as the study tip; trees not counted",
    "score": 100
   },
   {
@@ -49,9 +49,9 @@
     3.4
    ],
    "render": 1,
-   "there": "tower thatch roof and finial",
-   "says": "study richer: deeper, darker-edged thatch tiers that read one over another and horned finial; ours tiers are shallow steps on a smooth even cone with broken little edge nicks, and the finial top is a ragged knot",
-   "score": 90
+   "there": "tower thatch tiers and finial",
+   "says": "tiers and fringe about as full; ours top cap under the finial is a hard smooth faceted bell without straw and the finial reads as a muddled stack",
+   "score": 94
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
    ],
    "render": 3,
    "there": "pavilion thatch and turned finial",
-   "says": "equal: layered thatch and turned finial; trees not counted",
-   "score": 100
+   "says": "equal or richer layered thatch and finial; one dark seam runs down the thatch",
+   "score": 97
   },
   {
    "square": "B1",
@@ -77,8 +77,8 @@
     9
    ],
    "render": 2,
-   "there": "drying rack, rope-bound posts, creel, stair, crate, rope coil, fish traps",
-   "says": "about equal: rack, creel, lashings and goods are all there with bark and rope detail",
+   "there": "drying rack, rope-bound posts, creels, stair, crate, rope coil",
+   "says": "same goods and timber; the study hanging traps are fatter and banded, ours thinner strips",
    "score": 96
   },
   {
@@ -91,9 +91,9 @@
     8.7
    ],
    "render": 2,
-   "there": "hut with thatch tiers, barrel, traps, basket, jar, slat pen walls under deck",
-   "says": "thatch and goods equal; study richer under the deck: tight upright-woven pens with depth between bound posts, ours a flat dim stack of plain horizontal rods repeated panel after panel",
-   "score": 89
+   "there": "hut thatch, barrel, creels, jar, woven pen walls under the deck",
+   "says": "thatch and goods equal; under the deck ours is a dim flat run of repeated panels with gappy horizontal rods, study has tight upright bundles with depth between posts",
+   "score": 91
   },
   {
    "square": "B3",
@@ -105,9 +105,9 @@
     9
    ],
    "render": 3,
-   "there": "tower cabin, stair, railed deck, braces, wicker pens, lashings",
-   "says": "near equal in structure; study richer in hung gear on the cabin wall and a true rope lashing on the trunk, ours trunk wrap is a dark ribbed drum of stacked discs and the wall is sparse",
-   "score": 92
+   "there": "tower cabin, stair, railed deck, braces, cloths, pens, lashings",
+   "says": "as full as the study in structure and hung goods; cabin wall gear a little flatter",
+   "score": 96
   },
   {
    "square": "B4",
@@ -119,8 +119,8 @@
     8.8
    ],
    "render": 3,
-   "there": "pavilion with thatch, hung goods, cloths, net, hammock, pot, pen wall",
-   "says": "equal: thatch, hung goods and cloths are as full; net and hammock a little thinner",
+   "there": "pavilion thatch, hung goods, cloths, net, hammock, pot",
+   "says": "thatch and goods as rich; net and hammock read thinner and fainter",
    "score": 96
   },
   {
@@ -133,9 +133,9 @@
     8.8
    ],
    "render": 1,
-   "there": "jetty, lashed logs, piles, two boats, weed sleeve on a pile",
-   "says": "boats and timber equal; study pile foot has moss and barnacles hugging the wood, ours has a stiff dark-green cone with jagged points standing off the pile, stuck with flat pale chips; no scum or weed at the waterline",
-   "score": 85
+   "there": "jetty, lashed logs, piles, two boats",
+   "says": "boats, timber and lashing equal; study pile feet carry barnacle crust, moss relief and floating weed, ours only a flat green stain with a few pale dots",
+   "score": 92
   },
   {
    "square": "C2",
@@ -147,9 +147,9 @@
     8.8
    ],
    "render": 1,
-   "there": "boat, float cluster, sticks, pile with green foot, one grass tuft",
-   "says": "boat and floats equal; pile foot growth is a smooth dark sleeve with no moss relief, and the waterline there is bare",
-   "score": 93
+   "there": "boat, float cluster, sticks, grass tufts",
+   "says": "boat and floats equal; pile feet barer than the study",
+   "score": 95
   },
   {
    "square": "C3",
@@ -161,9 +161,9 @@
     9.6
    ],
    "render": 3,
-   "there": "woven pen walls, braced piles, barnacle dots at pile feet",
-   "says": "study richer: fine basket weave with rounded stakes and weed gathered round the pile foot; ours weave is coarse flat strips with little depth and the pile feet are bare but for pale dots",
-   "score": 88
+   "there": "woven pen walls, braced piles, moss-stained pile feet",
+   "says": "wall depth and stakes good; study weave is tighter and weed gathers round the pile foot, ours none",
+   "score": 94
   },
   {
    "square": "C4",
@@ -175,10 +175,10 @@
     10
    ],
    "render": 3,
-   "there": "pen wall, pile, float cluster, two thin grass tufts",
-   "says": "floats equal; study has a tangle of twigs and leaf litter and thick growth against the wall foot, ours a flat raft of straight rods and two sparse tufts",
-   "score": 88
+   "there": "pen wall, pile, float cluster, thin reeds",
+   "says": "floats equal; ours wall foot has wiry see-through reed strokes and single tufts where the study has thick growth against it",
+   "score": 93
   }
  ],
- "whole_sha": "3cc8292804c0f8e060db8ae87a9f6c6882fe1dd06e4c0d87b10babf87a7137ee"
+ "whole_sha": "5844c9695072bb0cf080ff1ef4e468251cbec5f12028e037ddd0b27c9ee0f8a3"
 }

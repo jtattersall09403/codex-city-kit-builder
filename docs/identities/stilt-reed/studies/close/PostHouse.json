@@ -7,12 +7,12 @@
   "PostHouse-right.jpg"
  ],
  "renders_sha": [
-  "eab855c3a31210ef039ff175e85b8ad788a604b2fe291600345b8b3fb3348e5c",
-  "27fbc332d458a6d850945e0cab60c99a629bf8a57541cef88cf40db305c33e5e",
-  "17a3ce3827ec6e63b9028771252c509508948789b7b9c31f5faa5b489f04abf7"
+  "a8dc0795856da90be0dbc2cc4f5e9d28a5b65a4312bca9e15cd11a139165a826",
+  "d27fd5f577d1d24e286c215a50d504a00898335d8e1706ae4fc87b390cc560a2",
+  "648624561ea6ecc9dbd8b9530fe33425eff28b5a682bcee95228d4fb91aba862"
  ],
  "whole": {
-  "says": "as full or fuller in goods and timber; poorer in the thatch (ragged cut-outs and black gaps over the whole ceiling), the hammock cloth (stiff sheet), the mat edge and a few square black holes in the walls",
+  "says": "as full of things as the study; poorer in the thatch underside (sparse cut-out sprigs), the wall weave (loose parallel rods) and the faceted chest handles",
   "score": 93
  },
  "squares": [
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "woven wall, posts, window head, rope lashings, rafters and thatch",
-   "says": "wall, posts and lashings equal; ours thatch is thin ragged cut-out strands with black holes where the study is a dense straw bed, and a square black hole shows in the wall",
-   "score": 93
+   "there": "window head, woven wall, posts, lashings, rafters and thatch",
+   "says": "timber and lashings as rich; study wall is a tight weave, ours loose rods with stray ends jutting over the posts, and the thatch is a thin ragged fringe with holes",
+   "score": 91
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, lashed rafters, pulley block with ropes, tooth string, window",
-   "says": "study richer: a shaped block with grooved sheave that reads clearly, and packed thatch; ours block is a flat wooden disc with a strap, lost against ragged hanging thatch",
-   "score": 88
+   "there": "thatch, rafters, pulley with ropes, window head, tooth string",
+   "says": "rafters and lashings equal; study thatch is dense straw bundles with depth, ours a sparse lacy layer of sprigs; pulley reads as a flat rope coil",
+   "score": 91
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     3.6
    ],
    "render": 1,
-   "there": "rafter corner, fish on a line, netted float, floats, shelf with mug, hung herbs",
-   "says": "goods equal or fuller; ours thatch is a fringe of cut-out strands full of black gaps and swallows the rafter corner, study is solid layered straw with each rafter clear",
+   "there": "rafter corner, fish line, net float, shelf with cup, hung herbs",
+   "says": "hung goods as full or fuller; study thatch dense and layered, ours sparse twiggy sprigs with black gaps",
    "score": 91
   },
   {
@@ -68,9 +68,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, woven wall, window head, spear heads",
-   "says": "wall and timber equal; ours thatch is sparse ragged cut-outs with black between, and a square black hole is in the wall",
-   "score": 92
+   "there": "thatch, wall, window head, gaff heads",
+   "says": "study richer: thick straw and a stitched weave; ours thatch reads as flat ragged cut-outs and the wall as straight parallel rods",
+   "score": 89
   },
   {
    "square": "B1",
@@ -82,8 +82,8 @@
     7.8
    ],
    "render": 1,
-   "there": "window with slat blind, cords, deep sill, posts",
-   "says": "near equal; study blind has a thick rolled foot with rope loops and weathered slats, ours is pale, even and ends in a thin bar",
+   "there": "window with blind, sill, posts, wall",
+   "says": "blind, ties and sill equal; ours wall rods are loose with protruding ends and less woven depth",
    "score": 94
   },
   {
@@ -96,9 +96,9 @@
     6.4
    ],
    "render": 1,
-   "there": "hammock with cloth on lashed post, window with blind",
-   "says": "net and lashings equal; study blanket is thick sacking slumped in folds inside the net, ours a stiff thin checked sheet standing through the netting and ropes",
-   "score": 89
+   "there": "hammock with blanket on lashed post, window with blind",
+   "says": "window and post equal; study hammock has a knotted mesh and a full heavy blanket, ours thin strands and a small flat limp cloth",
+   "score": 92
   },
   {
    "square": "B3",
@@ -111,8 +111,8 @@
    ],
    "render": 3,
    "there": "hammock end, two creels, shelf, hooks, rope coil, chime",
-   "says": "equal: same build of creels, coil, hooks and chime",
-   "score": 96
+   "says": "same goods; study creels and shelf are sturdier, ours creel weave thinner and hooks faint",
+   "score": 95
   },
   {
    "square": "B4",
@@ -125,8 +125,8 @@
    ],
    "render": 1,
    "there": "window with blind, chime, rack of spears",
-   "says": "about equal; study heads and hooks are a little more varied and the blind more worn",
-   "score": 95
+   "says": "study rack has a head rail and four barbed gaffs with bound sockets; ours two faceted spear heads and plain poles, less crowded rack",
+   "score": 93
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "sill, woven wall, chest, jar",
-   "says": "sill and wall equal; chest and jar are stand-ins, not counted",
-   "score": 98
+   "there": "sill, woven wall, chest with handles, jar",
+   "says": "sill and jar equal; ours chest handles are faceted flat dark hoops where the study has twisted rope, and the wall below the sill is flat straw streaks",
+   "score": 91
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "floor boards, mat, hatch, post foot; chest, jar, stool stand-ins",
-   "says": "boards and hatch equal; ours mat edge is a clean cut with no fringe",
-   "score": 95
+   "there": "chest, jar, small basket, stool, mat, floor hatch",
+   "says": "mat, boards, stool and hatch as rich; chest handles are plain faceted hoops, not rope",
+   "score": 94
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "mat, floor boards, hatch, wall foot",
-   "says": "boards equal and pattern rich; study mat has a frayed fringe and coarse rush ribs, ours is a flat smooth sheet with ruled edges",
-   "score": 92
+   "there": "stool, mat, floor boards, wall foot",
+   "says": "equal: ribbed mat with stepped pattern and fringe, worn boards",
+   "score": 97
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "spear rack foot rail, shafts, lashings, boards",
-   "says": "equal; study rail blocks stand a little prouder",
-   "score": 96
+   "there": "spear rack foot, shafts, boards, wall",
+   "says": "boards and shafts equal; study foot rail has chocks for each shaft, ours a plain beam and wall rods reading as stripes",
+   "score": 94
   }
  ],
- "whole_sha": "415b2fac642a2e3cbfc7a1368121840aca3f81bb1831fa91e12044f848ac5f9e"
+ "whole_sha": "f2a1f36d20e684a1b6468ce73312ebedebb9dafecfc8d9b08a447c3c90a6bc83"
 }
