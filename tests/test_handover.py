@@ -51,6 +51,7 @@ def test_the_session_reads_its_own_pictures(tmp_path, capsys):
 
 
 def test_the_walk_is_told_and_fails_nothing(tmp_path, capsys, monkeypatch):
+    import sys; sys.path.insert(0, str(H.ROOT/'kits/core')) if hasattr(H, 'ROOT') else None
     from lite import walked
     H.walk(tmp_path); assert 'not made' in capsys.readouterr().out
     (tmp_path / 'refs.jsonl').write_text(''); (tmp_path / 'Data').mkdir()

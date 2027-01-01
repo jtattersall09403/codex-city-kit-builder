@@ -2,6 +2,8 @@
 
 Everything that is modelled follows from the first few pictures, so they are made before any modelling and judged hard. A study is a generated picture of how the thing should look in the game. They are made with Fal, within [an allowance](#credit); Codex makes its own.
 
+What a study shows is built from parts made for their general case, since no kit is made for one place alone ([use, extend or make new](light-kit.md#use-extend-or-make-new)).
+
 ## The owner's own art comes first
 
 `cities/<place>/concept/` is where the owner's concept art for a place goes. Look there first. When there is a picture in it, it is the start and outranks every generated study: give it as the reference image of each study you make, and change the plan to suit it. An empty or missing folder means there is none.
@@ -50,6 +52,8 @@ The owner has ruled this several times, last on 30 December 2026: the judging is
 3. The reader judges **the whole** first, then goes over **the study square by square**: it says what each of the twelve squares shows, finds the place in your picture that is meant to be that thing, wherever it is, and compares the two enlarged. The pair must show the same thing: a tree in the study is held against our tree, or not counted, never against an arch.
 4. The tool writes the verdict from the reader's scores: `equal` when the whole, and the mean of the squares that count, reach 95 per cent of the study's **quality and detail**. **You never write a verdict yourself.**
 5. **Cure** what is short, at the lowest level that owns it, and draw and read again. Start at the sheets that the most surface wears: in the ship kit, one change to the planks brought the pictures nearer than any model did. Lay the study and your render one over the other at one size: that shows whether the surface, the shade in the corners or the fullness is the lack. Crop your picture to each thing the reader points out before you cure it: the cause is mostly one plain thing that the whole picture hides, such as a piece drawn inside out. Then one room at a time: small things added to every room at once moved no score in five kits. Only where the surfaces are the study's equal and the room is emptier than it, fill it: goods on every board, something in every niche, a store in each corner. Two readers of one picture differ by up to ten points, so a smaller change says nothing. What the squares show is remembered, so a later round only looks at the pairs.
+
+**The score goes into the register of kits by itself.** `closeup.py keep` writes the kit's latest score, and what is short, into its row of `kits/register.json` ([how](../tools/scores.py)). Commit and push that with the reading: whoever comes to use the kit reads there how good it is and what it still needs.
 
 `tools/studied.py check` refuses an `equal` that no reader's squares stand behind, and so do `tools/handover.py check` and with it every hand-over, of a kit or of a place.
 

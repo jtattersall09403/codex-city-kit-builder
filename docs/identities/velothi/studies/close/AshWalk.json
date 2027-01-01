@@ -1,0 +1,194 @@
+{
+ "leave": "The words give one fracture. Keep that green opening instead of the many windows. Small cases, sacks and the pick are held stand-ins. Judge their presence and layout, leave their temporary surfaces out.",
+ "study_sha": "d2ce5bb320b9004508478d6839c3489495f6badf7498d7c47f3fbaeae1a45ca3",
+ "renders": [
+  "yard244ash-street-1.jpg",
+  "yard244ash-street-2.jpg",
+  "yard244ash-street-3.jpg",
+  "yard244ash-street-4.jpg",
+  "yard244ash-street-5.jpg",
+  "yard244ash-street-6.jpg",
+  "yard244ash-street-7.jpg",
+  "yard244ash-street-8.jpg"
+ ],
+ "renders_sha": [
+  "dcb154238947f63e39a34cf06caded2d057a4bab520144ab6db61c82535da8bc",
+  "c010d1057e0c137772139ae39db2de11402cf5996793b1876ac21245c4a24393",
+  "35151e9a1518a093c11efb6c35888ad7b01e2762355bba8436565c5391683ff6",
+  "9d0b2306df7887861c99671f68a83bf12b3fd2e5db74bc42c51013488dee4b89",
+  "da46ae4f4c6fdc53c6a073556d1ad810276a0f9fb30db318253c9f2ef0103bfa",
+  "d69f1ee2ebc843fb278b4a8ff29a60709bd5119414421937d090e93067be9f3e",
+  "3f8fd529bb1d6948daa5591e070848cf355b4c29a7dbbd5e4b60f5bb63b2cc42",
+  "7ce0d1459545afc654902111b48ea433f7e1aea2ccec16bf1cf39b6b5c3647be"
+ ],
+ "whole": {
+  "score": 95,
+  "says": "Layered vault ribs, pierced hanging stars, deeply carved door frames, branching roots and drifted tombs carry comparable depth and fullness. The study has finer crusts on the tomb caps and streaks below the metalwork."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Green opening in deep masonry, ivy strands and moss trailing over projecting courses.",
+   "ours": [
+    3,
+    0,
+    8,
+    7
+   ],
+   "render": 2,
+   "there": "A dense curtain of individual leaves and stems around a thick knotted root filling an arch between fluted piers.",
+   "says": "More layered growth in ours balances the study's deeper visible reveal and moss on the sill.",
+   "score": 97
+  },
+  {
+   "square": "A2",
+   "shows": "Gilt piercing and bright panes on six pointed stars suspended from individual chain links at uneven heights.",
+   "ours": [
+    1,
+    0,
+    2.6,
+    1.6
+   ],
+   "render": 1,
+   "there": "The nearest hanging star has an open lattice of long triangular points around a round cage with separate coloured panes.",
+   "says": "Equally intricate metalwork, with more nested forms visible inside ours.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Nested vault ribs showing weathered stone joints with stars scattered across the span.",
+   "ours": [
+    2,
+    0,
+    8,
+    4
+   ],
+   "render": 1,
+   "there": "Successive moulded arches have projecting keystones and grouped blocks, with multiple suspended cages.",
+   "says": "Ours has greater relief in the ribs and comparably distinct stone courses.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Deeply splayed round windows cut through the right springing, moss below.",
+   "ours": null,
+   "render": 1,
+   "there": "The single green breach is covered in A1.",
+   "says": "The design explicitly leaves out repeated openings.",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "Rounded tomb cap over a corroded metal band and red pierced lantern on a curled hook.",
+   "ours": [
+    3,
+    2,
+    9,
+    7
+   ],
+   "render": 7,
+   "there": "Paired bronze rails with green patina and bosses turn around a tomb corner over an engraved arch and hooked lantern.",
+   "says": "The study has broken, crusted edges and mineral trails down the stone below the band. Our corrosion mostly stops at the rail and the stone faces are smoother.",
+   "score": 91
+  },
+  {
+   "square": "B2",
+   "shows": "A thick tree trunk splitting into roots with fine side strands twisting down onto the drift.",
+   "ours": [
+    0,
+    3,
+    8,
+    10
+   ],
+   "render": 2,
+   "there": "Knotted, furrowed wood branches into twisting cords that disappear into the bank.",
+   "says": "Comparable density and depth, with distinct bark grain and fine roots winding around the thicker limbs.",
+   "score": 99
+  },
+  {
+   "square": "B3",
+   "shows": "Opposing tilted tombs half sunk under a relief of a ship with curled ends, sail and waves above the far portal.",
+   "ours": [
+    0,
+    0,
+    10,
+    10
+   ],
+   "render": 3,
+   "there": "Submerged stepped tombs flank an incised oval doorway with a ship panel above and debris on the step.",
+   "says": "The carved frame and layered panels match the study's richness. The study separates the hull from its waves more clearly.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Staggered tombs with medallions, stepped shoulders, verdigris trim and red caged lamps.",
+   "ours": [
+    6.6,
+    4.3,
+    9.4,
+    7.5
+   ],
+   "render": 1,
+   "there": "Overlapping stepped lids, a spoke boss, doubled bronze trim, a hooked cage lamp and a punched arch.",
+   "says": "The metalwork has ample relief. The broad lid edges are sharper and more uniformly cut than the pitted, worn courses in the study.",
+   "score": 93
+  },
+  {
+   "square": "C1",
+   "shows": "Open studded chest with bowls and patterned silk, worn shovels leaning beside tied sacks.",
+   "ours": [
+    1,
+    3,
+    7,
+    10
+   ],
+   "render": 4,
+   "there": "A woven hamper and a low board with vessels and hanging folded patterned cloth occupy the platform beside a tomb.",
+   "says": "Comparable grouping and fine cloth folds on a worn planked platform. Held item surfaces excluded.",
+   "score": 97
+  },
+  {
+   "square": "C2",
+   "shows": "Second open chest with a hanging necklace, side handle and sacks nestled in stony ash.",
+   "ours": [
+    2,
+    3,
+    8,
+    10
+   ],
+   "render": 6,
+   "there": "A case between sacks and a stocked table with a jar behind it and small goods at the front.",
+   "says": "Comparable fullness across the platform and table. Only layout counts for the held objects.",
+   "score": 97
+  },
+  {
+   "square": "C3",
+   "shows": "Unequal overlapping ash crests taper to a scoop at the water with stones and twigs in hollows.",
+   "ours": [
+    0,
+    4,
+    9,
+    10
+   ],
+   "render": 8,
+   "there": "Sculpted overlapping ridges curl down from the tombs, with ripples and clusters of projecting stones.",
+   "says": "Comparable drift depth and a finer ripple pattern. The study blends smaller chips into the ridges more gradually.",
+   "score": 95
+  },
+  {
+   "square": "C4",
+   "shows": "Ring pull on a recessed plank door, ash banking around its sill with loose stones.",
+   "ours": [
+    3.8,
+    4.3,
+    7,
+    10
+   ],
+   "render": 7,
+   "there": "A heavy segmented ring hangs from a boss on a strapped door recessed inside a scroll punched surround.",
+   "says": "Our engraved surround and layered hardware match the detail of the weathered sill and worn pull.",
+   "score": 98
+  }
+ ],
+ "whole_sha": "73f8c18e8e6808dfc8e1587dd2245c1c7787aa873e52ebbc78dbc7f5c7520991"
+}

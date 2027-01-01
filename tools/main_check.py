@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLACE = 'cities/dressing/build.py'
 LIVE = re.compile(r'from lite|import lite|from sheets|core/furnish|\blite\.')
-TOOLS = {f'test_{n}.py' for n in ('register', 'handover', 'export', 'solved', 'furnished', 'studied', 'loose', 'closeup', 'ownlook', 'shared', 'main_check')}
+TOOLS = {f'test_{n}.py' for n in ('register', 'handover', 'export', 'solved', 'furnished', 'studied', 'loose', 'closeup', 'ownlook', 'scores', 'shared', 'main_check')}
 # Shapes a test makes once: each file's name holds the sum of all the code that makes it, so an old one is never taken for a new one.
 KEPT = ('work/ts',)
 WORDS = ('.md', '.jpg', '.png', '.webp')
