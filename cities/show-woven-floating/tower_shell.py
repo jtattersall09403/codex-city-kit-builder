@@ -48,6 +48,19 @@ def build():
     sc.put("BasketFloor", platform(P, 3.75), b+[0, 0, zb], 0., "the hall's floor on its legs", big=True)
     sc.door("basket-hall", type("q", (), dict(id="BasketRoom")), b+[0, 0, zb]+spin(lb) @ W.door_at(BASKET["r"], BASKET["h"], "basket", 0.)[0], lb, "LeafMat", "BasketHall", "the hall's door")
     e = b+spin(lb) @ np.array([4.2, 0, 0])
+    gear = mesh.Mesh()                                      # what a trapper hangs under the edge of his floor, in the cool: a net to mend, creels, a coil
+    for i, (q0, q1) in enumerate(((-2.05, -1.72), (-1.10, -.74))):
+        netting.slung(gear, [W.spin(q)*3.72+Z*-.16 for q in np.linspace(q0, q1, 3)], P.net, .62, P.fibre, slack=1.3, seed=5+i, corks=P.wood, cell=.10)
+    for i, q in enumerate((-1.58, -1.30, -.55)):
+        craft.rope(gear, [W.spin(q)*3.66+Z*-.12, W.spin(q)*3.68+Z*-.36], .012, P.fibre, sides=4)
+        gear.add(F.creel(P, .46, .17, 3+i), W.spin(q)*3.68+Z*-.86, i*1.3)
+    for i in range(18):
+        q = -2.6+i*.17
+        TH.barnacles(gear, P, W.spin(q)*3.60+Z*(-.96+.05*math.sin(i*3)), W.spin(q), 9, .09, i)
+    sc.put("BasketGear", gear, b+[0, 0, zb], 0., "nets and creels hung under the hall's edge", big=True)
+    sc.put("Staging", A.raft(P, 2.4, 1.3, seed=8, age=.5), b+[1.2, -4.9, 0], .2, "a staging to work the trap from")
+    sc.put("StagingCreel", F.creel(P, 1.0, .32, 4), b+[.7, -4.8, A.RAFT], 0., "a creel on the staging")
+    sc.put("StagingLying", F.creel(P, .9, .28, 5, lie=True), b+[1.7, -5.1, A.RAFT], .5, "a creel on its side")
     s_ = np.array([-2.4, -1.6, 0])
     sc.put("Walk", works.jetty([tuple(e[:2]), tuple((e+(s_-e)*.55)[:2]), tuple(s_[:2])], 1.5, P.wood, P.fibre, z=zb, water=0., foot=-2.2, start=True, end=False, seed=3), (0, 0, 0), 0., "a plank walk to the hall", big=True)
     sc.put("WalkSteps", steps(P, zb-.55), s_+[*(spin(math.atan2(*(s_-e)[1::-1])) @ np.array([.05, 0, 0]))[:2], 0], math.atan2(*(s_-e)[1::-1]), "steps down to the silt")
@@ -272,9 +285,9 @@ def broken(P):
     TH.moss_on(m, P, [T.at(q, T.height(1.0+.6*math.sin(q*4)), .26) for q in np.linspace(0, TAU, 40)], 26, 8, (.10, .30))
     for i in range(10):
         a = i*TAU/10
-        W.rib(m, P, [T.at(a, t*.985, .24-.20*t) for t in np.linspace(0, 1, 11)], .075, "pole", i, .6)
+        W.rib(m, P, [T.at(a, t*.985, .19-.15*t) for t in np.linspace(0, 1, 11)], .075, "pole", i, .6)
     for z, a1 in ((.40, TAU), (.62, TAU), (.82, TAU)):
-        cover.bundle(m, [T.at(a, T.height(z*4.4), .24-.20*T.height(z*4.4)) for a in np.linspace(.2, .2+a1, 19)], .045, P.fibre, tie=.6, sides=5, col=P.age(.6), rope=.012)
+        cover.bundle(m, [T.at(a, T.height(z*4.4), .19-.15*T.height(z*4.4)) for a in np.linspace(.2, .2+a1, 19)], .045, P.fibre, tie=.6, sides=5, col=P.age(.6), rope=.012)
     cover.bundle(m, [W.spin(a)*2.78+Z*.38 for a in np.linspace(0, TAU, 25)], .17, P.fibre, tie=.7, sides=7, col=P.age(.5), rope=.018)
     m2 = mesh.Mesh().add(m, (0, 0, -.35))
     for i in range(10):
@@ -346,7 +359,9 @@ def tower_hall():
         for s in (-1, 1):
             craft.rope(m, [q0+W.spin(.55+TAU/4)*s*.30+Z*.12, q0+W.spin(.55+TAU/4)*s*.12+Z*1.35], .014, P.fibre, sides=4)
             r.hold(q0+W.spin(.55+TAU/4)*s*.12+Z*1.35)
-        craft.rope(m, [q0+W.spin(.55+TAU/4)*.34-Z*.02, q0-Z*.14, q0-W.spin(.55+TAU/4)*.34-Z*.02], .014, P.fibre, sides=4)
+        n_ = W.spin(.55+TAU/4)                             # a sling under each end, as thick as a thumb, its knot over the rail
+        craft.rope(m, [q0+n_*.12+Z*1.35, q0+n_*.30+Z*.34, q0+n_*.36+Z*.10, q0+n_*.24-Z*.10, q0-Z*.16, q0-n_*.24-Z*.10, q0-n_*.36+Z*.10, q0-n_*.30+Z*.34, q0-n_*.12+Z*1.35], .021, P.fibre, sides=6)
+        for s in (-1, 1): craft.bind(m, q0+n_*s*.30+Z*.36, n_*-s*.35+Z, .024, 5, P.fibre, .010, 8)
     for i, (a_, z0_) in enumerate(((a1+1.35, 0), (a1+3.0, 0))):          # ladders from the floor to a family's part
         m.add(F.ladder(P, z1), W.spin(a_)*(T.radius(z1)-1.60)+Z*z0_, a_-TAU/4)
     for i, (a_, z) in enumerate(((.15, 5.35), (.45, 5.6), (.80, 5.3), (2.35, 4.4), (2.9, 5.3), (3.5, 4.5), (4.9, 5.3), (5.7, 4.6), (6.1, 5.4))):          # what the marsh gives, drying in armfuls where the smoke goes by

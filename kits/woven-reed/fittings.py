@@ -417,7 +417,7 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
                     which, yaw = g.random(), g.uniform(-.25, .25)+(0 if s < 0 else math.pi)
                     p = V(x, y, z-r*.5)
                     if kind == "trunk": hang(m, "HungMeat0" if which < .46 else "HungMeat1" if which < .82 else "HungMeat2", p, yaw)
-                    else: hang(m, "HungFish2" if which < .20 else "HungFish1" if which < .42 else "HungFish0" if which < .64 else "HungFish3" if which < .90 else "HungMeat2", p, yaw+g.uniform(-.5, .5))
+                    else: hang(m, "HungFish2" if which < .10 else "HungFish1" if which < .18 else "HungMeat2" if which < .34 else "HungFish0" if which < .70 else "HungFish3" if which < .90 else "HungMeat2", p, yaw+g.uniform(-.5, .5))
                     x += g.uniform(.22, .42) if kind != "trunk" else g.uniform(.34, .60)
     for x in ends:
         m.solid((x, 0, h*.35), (.3, depth*.8, h*.7))

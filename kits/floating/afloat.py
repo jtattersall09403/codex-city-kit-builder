@@ -492,7 +492,7 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
         done.append((*q, r))
         a0, tip = g.uniform(0, TAU), g.random() < .14
         tone = V(.12, .24, .06)*g.uniform(.6, 1.3) if g.random() < .965 else V(.28, .25, .08)
-        A = a0+np.linspace(.12, TAU-.12, 9 if r < .12 else 12)
+        A = a0+np.linspace(.12, TAU-.12, 11 if r < .12 else 15)
         vein = lambda a: .88+.22*math.cos((a-a0)*8)**2          # its ribs run from the stalk, and its rim is turned up
         c, ph_ = V(*q, .018), g.uniform(0, TAU)
         rag_ = lambda a, e, ph_=ph_: 1+.018*math.sin(5*a+ph_) if e > .5 else 1.
@@ -520,7 +520,7 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
             if where and not where(*q):
                 continue
             r, a = g.uniform(.018, .045), g.uniform(0, TAU)
-            e = [V(*q, .014)+spin(a+j*TAU/5)*r*g.uniform(.7, 1.2) for j in range(5)]
+            e = [V(*q, .014)+spin(a+j*TAU/7)*r*g.uniform(.85, 1.12) for j in range(7)]
             m.poly(st.mat, e, [(p[0]*.5, st.v("hide", .3)) for p in e], V(.28, .42, .10)*g.uniform(.6, 1.2))
     return m
 

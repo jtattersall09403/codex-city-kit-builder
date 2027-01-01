@@ -703,11 +703,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.463,
-    -0.756,
-    2.379
+    -7.614,
+    -0.864,
+    2.363
    ],
-   "yaw": -2.30573,
+   "yaw": -2.58262,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
@@ -718,11 +718,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.097,
-    -0.493,
-    2.453
+    -7.213,
+    -0.577,
+    2.425
    ],
-   "yaw": -1.86486,
+   "yaw": -2.44423,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
@@ -733,17 +733,32 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -6.705,
-    -0.211,
-    2.58
+    -6.96,
+    -0.395,
+    2.491
    ],
-   "yaw": -2.5283,
+   "yaw": -2.23443,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
    "id": "show-woven-floating/025498f4aeead685",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.589,
+    -0.128,
+    2.628
+   ],
+   "yaw": -2.09645,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/ed62674d0114266d",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -758,7 +773,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ed62674d0114266d",
+   "id": "show-woven-floating/ce1041c2ad67c4da",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.054,
+    1.558,
+    3.082
+   ],
+   "yaw": -1.7113,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/3dc19e224c9583f1",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -773,37 +803,37 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ce1041c2ad67c4da",
-   "mesh": "ARGWfHungFish0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -0.311,
-    -1.401,
-    3.042
-   ],
-   "yaw": -1.53905,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/3dc19e224c9583f1",
-   "mesh": "ARGWfHungFish0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.204,
-    -1.382,
-    3.045
-   ],
-   "yaw": -1.80104,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
    "id": "show-woven-floating/e37c476d7d9d6665",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.498,
+    -1.408,
+    3.061
+   ],
+   "yaw": -1.38129,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/33b7fd859b52711a",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.018,
+    -1.389,
+    3.035
+   ],
+   "yaw": -1.63911,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/86928f7116e46299",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -818,37 +848,37 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/33b7fd859b52711a",
+   "id": "show-woven-floating/7557f16b6301f109",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.613,
-    -1.671,
-    3.006
+    -2.259,
+    -1.619,
+    3.028
    ],
-   "yaw": -1.49662,
+   "yaw": -1.43338,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/86928f7116e46299",
+   "id": "show-woven-floating/262c29cc1a3ba77d",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.085,
-    -1.594,
-    3.053
+    -1.927,
+    -1.571,
+    3.082
    ],
-   "yaw": -1.94793,
+   "yaw": -1.61686,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/686f9b7fd4916288",
+   "id": "show-woven-floating/cf3b6141e397bcef",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -863,52 +893,52 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ebeaf2016842f9fb",
-   "mesh": "ARGWfHungFish3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -7.332,
-    -0.662,
-    2.4
-   ],
-   "yaw": -1.85226,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/cf3b6141e397bcef",
-   "mesh": "ARGWfHungFish3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -6.96,
-    -0.395,
-    2.491
-   ],
-   "yaw": -2.23443,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
    "id": "show-woven-floating/11945c1d3097de2f",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
    "position": [
-    -6.589,
-    -0.128,
-    2.628
+    -7.463,
+    -0.756,
+    2.379
    ],
-   "yaw": -2.09645,
+   "yaw": -2.30573,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
    "id": "show-woven-floating/b8df0492ad2f40f8",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -7.097,
+    -0.493,
+    2.453
+   ],
+   "yaw": -1.86486,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/f9f766788765fddb",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.839,
+    -0.308,
+    2.53
+   ],
+   "yaw": -2.28396,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/3581a4daf482f116",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -923,22 +953,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/f9f766788765fddb",
-   "mesh": "ARGWfHungFish3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.208,
-    1.526,
-    3.062
-   ],
-   "yaw": -1.63823,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/3581a4daf482f116",
+   "id": "show-woven-floating/d0c03524bcd2107b",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -953,22 +968,37 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/d0c03524bcd2107b",
+   "id": "show-woven-floating/d3a9093d3db3599d",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.145,
-    -1.395,
-    3.035
+    -0.311,
+    -1.401,
+    3.042
    ],
-   "yaw": -1.5706,
+   "yaw": -1.53905,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/d3a9093d3db3599d",
+   "id": "show-woven-floating/c6b1596893ef3df8",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.204,
+    -1.382,
+    3.045
+   ],
+   "yaw": -1.80104,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/0cbfcbb6fc0fbf83",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -983,121 +1013,91 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/c6b1596893ef3df8",
+   "id": "show-woven-floating/bf277444075e2d1a",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.927,
-    -1.571,
-    3.082
+    -2.613,
+    -1.671,
+    3.006
    ],
-   "yaw": -1.61686,
+   "yaw": -1.49662,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/a018e782c71018df",
-   "mesh": "ARGWfHungFish1",
+   "id": "show-woven-floating/e27216ebe92e57ac",
+   "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.614,
-    -0.864,
-    2.363
+    -2.085,
+    -1.594,
+    3.053
    ],
-   "yaw": -1.01182,
+   "yaw": -1.94793,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/bbcb7802166b5f7c",
-   "mesh": "ARGWfHungFish1",
+   "id": "show-woven-floating/154ccd71c20534f2",
+   "mesh": "ARGWfHungMeat2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.213,
-    -0.577,
-    2.425
+    -7.332,
+    -0.662,
+    2.4
    ],
-   "yaw": -0.87344,
+   "yaw": -0.28147,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/084ddde0bac96bdb",
-   "mesh": "ARGWfHungFish1",
+   "id": "show-woven-floating/75d3ca9d0f0d5aa1",
+   "mesh": "ARGWfHungMeat2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -6.839,
-    -0.308,
-    2.53
+    -6.705,
+    -0.211,
+    2.58
    ],
-   "yaw": -0.71317,
+   "yaw": -0.95751,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/f2264cce5d0923e1",
-   "mesh": "ARGWfHungFish1",
+   "id": "show-woven-floating/1fada3477124f6a4",
+   "mesh": "ARGWfHungMeat2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.054,
-    1.558,
-    3.082
+    -2.208,
+    1.526,
+    3.062
    ],
-   "yaw": -0.14051,
+   "yaw": -0.06744,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
   },
   {
-   "id": "show-woven-floating/1013904c3294ac3f",
-   "mesh": "ARGWfHungFish1",
+   "id": "show-woven-floating/ae059eebc648e957",
+   "mesh": "ARGWfHungMeat2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.498,
-    -1.408,
-    3.061
-   ],
-   "yaw": 0.18951,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/54228ec4621b9bbc",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.018,
-    -1.389,
+    -0.145,
+    -1.395,
     3.035
    ],
-   "yaw": -0.06831,
-   "scale": 1.0,
-   "section": "leviathan-camp/RibHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/058c838debb5e8b9",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.259,
-    -1.619,
-    3.028
-   ],
-   "yaw": 0.13742,
+   "yaw": 0.00019,
    "scale": 1.0,
    "section": "leviathan-camp/RibHall",
    "taken": true
@@ -1839,7 +1839,7 @@
   }
  ],
  "cost": {
-  "triangles": 118672,
+  "triangles": 119034,
   "draws": 14,
   "placed": 83,
   "models": 2,

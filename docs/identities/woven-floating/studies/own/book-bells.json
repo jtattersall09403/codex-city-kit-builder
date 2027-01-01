@@ -5,15 +5,15 @@
   "book-bells-4.jpg"
  ],
  "renders_sha": [
-  "4343e473b8968c1f8b313128843a7dabbed0d5c1d5a3a05c19d30383beba1dc5",
-  "c3ba9477584481994e1e4b678bd5f275723df1eca86fb21b8ef019cb7efa14a5",
-  "456bb22c2bcf330b7e31283a443a1633fcba20b3676bd3f577e6eac7258db3d1"
+  "3923eabd333c8b04866b6d913b45e42d3510d7a0d08464681b9634edda22599a",
+  "db4d12d1a7243127082d837e9159a5f15e5f3d87bdf48f39d5ef15c513f10be2",
+  "095e05da9a418b76525be06fff27617160a074d87a3b5969e37127e1093d92a6"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 93,
-   "says": "three buildings and rafts full and well made; study richer in painted pattern, seams and grime on the hides and in straw fringe"
+   "score": 94,
+   "says": "three buildings and rafts full and well made; the study richer in painted pattern, stitched seams and grime on the hides and in deep raft fringe"
   },
   {
    "render": 2,
@@ -22,8 +22,8 @@
   },
   {
    "render": 3,
-   "score": 92,
-   "says": "cone, screen and door rich; a stray edge-on strip on the cone, a rail ending in air, flat boards and boat"
+   "score": 93,
+   "says": "cone, screen and door rich; edge-on strip on the cone, flat boards, dead-flat screen"
   }
  ],
  "squares": [
@@ -37,7 +37,7 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "painted plank cone with lashed pole tip, rim of the middle tower",
+   "shows": "painted plank cone with lashed pole tip and the middle tower rim",
    "wrong": [],
    "small": []
   },
@@ -47,7 +47,7 @@
    "shows": "flared top of the middle tower: rope-bound rim, mast, hide gores, bell line",
    "wrong": [],
    "small": [
-    "square hide tabs under the rim look like flat cards laid on"
+    "square hide tabs under the rim look like cards laid on"
    ]
   },
   {
@@ -71,16 +71,16 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "painted cone: screen, reed door arch, flag line, painted gate, lamp post",
+   "shows": "painted cone with screen, reed door arch, flag line, gate and lamp post",
    "wrong": [],
    "small": [
-    "flags are flat stiff squares"
+    "flags are flat stiff strips"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "middle tower of stitched hides, lattice window, thatch lean-to, covered crates",
+   "shows": "middle tower of stitched hides, lattice window, thatch lean-to and crates",
    "wrong": [],
    "small": [
     "lean-to thatch is flat layered cards"
@@ -141,17 +141,18 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "underside of the middle tower hides and lit window",
+   "shows": "middle tower hides, cane hoop and lit window",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "bell line and flag line tied to the tower over the awning",
+   "shows": "bell line and flag line tied to the tower above the awning",
    "wrong": [],
    "small": [
-    "flags are flat cloth with no sag or fold"
+    "bells are plain cups like flower pots",
+    "flags are flat with little fold"
    ]
   },
   {
@@ -182,7 +183,7 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "awning underside, hanging lamp, painted screen across the water",
+   "shows": "awning underside, hanging lamp and painted screen across the water",
    "wrong": [],
    "small": []
   },
@@ -244,7 +245,7 @@
     "a thin flat strip stands edge-on down the front of the cone through the hoops, like a blade stuck into it"
    ],
    "small": [
-    "short dark peg sticks lie on the boards like loose dashes"
+    "short dark peg sticks lie on the boards like dashes"
    ]
   },
   {
@@ -273,10 +274,10 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "painted boards and hoops on the cone, edge of the door arch",
+   "shows": "painted boards and hoops on the cone beside the door arch",
    "wrong": [],
    "small": [
-    "short sticks lie across the boards with nothing holding them"
+    "short sticks across the boards look loose"
    ]
   },
   {
@@ -306,15 +307,15 @@
    "render": 3,
    "square": "C2",
    "shows": "boards, a lashed rail and the door arch posts",
-   "wrong": [
-    "a lashed rail runs from the screen post across the boards and stops in mid-air short of the door arch"
-   ],
-   "small": []
+   "wrong": [],
+   "small": [
+    "screen cloth is dead flat"
+   ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "painted door with cane bars, arch posts, deck",
+   "shows": "painted door with cane bars, arch posts and deck",
    "wrong": [],
    "small": [
     "door handle is a bare stick",

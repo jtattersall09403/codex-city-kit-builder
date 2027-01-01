@@ -104,7 +104,7 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     way = way or (lambda x, y: Z)
     if shaggy or fur and P.pelt:                             # long hair (drape.fur); shaggy: with a body to its edge, for what lies where one sleeps or sits
         t = np.asarray(tone, float)
-        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.52+V(.065, .060, .048)), seed=seed, long=.085 if shaggy else .065, n=26, lift=.008, near=True, out=None if shaggy else np.asarray(way(0., 0.), float))
+        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.52+V(.065, .060, .048)), seed=seed, long=.085 if shaggy else .065, n=26, lift=.008, near=True, legs=.30, loft=.042, out=None if shaggy else np.asarray(way(0., 0.), float))
         return m
     at_ = _cell("skin")
     t = np.asarray(tone, float)
@@ -339,7 +339,7 @@ def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
         k = what if what != "both" else ("fish", "herb")[(i//2) % 2]
         if g.random() < .9:
             if k == "fish":
-                hang(m, ("HungFish0", "HungFish3", "HungFish1")[i % 3], p, yaw+(TAU/4 if i % 3 < 2 else 0)+g.uniform(-.4, .4))
+                hang(m, ("HungFish0", "HungFish3", "HungFish0", "HungFish3", "HungMeat2")[i % 5], p, yaw+(TAU/4 if i % 5 < 4 else 0)+g.uniform(-.4, .4))
             elif k == "herb": hang(m, f"HungHerb{(1, 2, 3)[(seed+i) % 3]}", p, g.uniform(0, TAU))
             elif k == "leaves": _leaf(m, P, p, yaw, seed+i)
             elif k == "cloth":
@@ -555,7 +555,7 @@ def clams(P, depth=1.2, n=3, seed=0):
     return m
 
 
-def rag(m, P, surface, out, seed=0, tone=.6, off=.012, n=9, deep=1.):
+def rag(m, P, surface, out, seed=0, tone=.6, off=.012, n=9, deep=1., frays=True):
     """A torn piece of sacking over anything: a floor, a wall, the edge of a bed. surface(a, b) for 0 to 1 both ways; wrinkled, its corners pulled, all four edges frayed. 260 triangles."""
     g = np.random.default_rng(seed)
     q = g.uniform(0, TAU, 6)
@@ -574,13 +574,17 @@ def rag(m, P, surface, out, seed=0, tone=.6, off=.012, n=9, deep=1.):
     col = V(.80, .68, .50)*tone
     drape._lay(m, G, P.weave, "sacking", col, N.mean((0, 1)), deep=1.2, shade=.78+.22*np.sin(np.add.outer(U*5+q[4], U*7)))
     for e, d in ((G[0], G[0]-G[1]), (G[-1], G[-1]-G[-2]), (G[:, 0], G[:, 0]-G[:, 1]), (G[:, -1], G[:, -1]-G[:, -2])):
-        drape._fray(m, e, d/np.linalg.norm(d, axis=1)[:, None], P.weave, col*.9, g, .07, out=N[0, 0])
+        d = d/np.linalg.norm(d, axis=1)[:, None]
+        if frays: drape._fray(m, e, d, P.weave, col*.9, g, .07, out=N[0, 0])
+        else:                                                # on a floor one looks down on its edge: its own threads, let out a finger long
+            from woven import fringe
+            fringe(m, P, e+V(0, 0, .004), lambda p, e=e, d=d: d[int(np.argmin(np.linalg.norm(e-p, axis=1)))], g.uniform(.03, .055), abs(int(seed+e[0][0]*50)), col*1.3, every=.024)
     return m
 
 
 def floor_rag(m, P, at, yaw, w, d, z=.016, seed=0, tone=.6):
     x, y, c = spin(yaw)*w, spin(yaw+TAU/4)*d, V(*at, z)
-    return rag(m, P, lambda a, b: c+x*(a-.5)+y*(b-.5), lambda a, b: Z, seed, tone, 0., deep=.35)
+    return rag(m, P, lambda a, b: c+x*(a-.5)+y*(b-.5), lambda a, b: Z, seed, tone, 0., n=9, deep=.35, frays=False)
 
 
 def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36), size=.85, held=None, z=None):

@@ -6,12 +6,12 @@
   "reed-island-7.jpg"
  ],
  "renders_sha": [
-  "19c280a4996551db218f09f751e0fed4f26fc384a5557e4615b4ace0a2eae5e7",
-  "36d1e101a3e664dbd87c284df71069b7590db1908278bb0835282d420750988b"
+  "fd5484bddebbf61fb6d29e9c7f08d446d87322bc130c46027be464ee700de219",
+  "d1f7148bb0668bfec9d55aa490cf4b67642411b9f47b9fc357cabba21d8aa2b1"
  ],
  "whole": {
-  "says": "vault, ribs, lattice, hangings and fire are as full as the study; study still richer in layered depth, worn material, the laid table and post, and ours floor mats are flat sheets",
-  "score": 93
+  "score": 96,
+  "says": "as rich overhead and on the walls, fuller in places; floor bedding thinner and bolsters plainer"
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.2
    ],
    "render": 1,
-   "there": "herringbone mat vault, a thick reed rib with rope lashings, two poles and a hung fish",
-   "says": "level: ours has as much weave, rib and rope; study only a touch deeper in relief and shade",
-   "score": 97
+   "there": "woven vault, lashed reed rib, poles, hung goods",
+   "says": "level: weave, reeds and rope as deep as the study",
+   "score": 98
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.4
    ],
    "render": 1,
-   "there": "receding lashed ribs, mat vault, poles, hung lamp and the lattice head",
-   "says": "level in depth and count; study softer shading in the weave, ours lamp hard faceted",
-   "score": 96
+   "there": "receding lashed ribs, mat vault, cross poles, lamp",
+   "says": "level in form and depth",
+   "score": 98
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "vault with lashed ribs, cross poles, hung shells and a shell basket",
-   "says": "level, ours fuller in hangings; ribs lashings read as flat dark bands on the far ribs",
-   "score": 95
+   "there": "ribs with lashings, mat vault, poles, hung shells and basket",
+   "says": "level; ours as full",
+   "score": 98
   },
   {
    "square": "A4",
@@ -66,8 +66,8 @@
     3.4
    ],
    "render": 1,
-   "there": "a big lashed rib across the mat vault with wall poles, a tied rope and a shell basket",
-   "says": "level: as much weave, rope and wood, with ties and basket",
+   "there": "thick lashed rib, mat wall, two poles, rope ties, shell basket",
+   "says": "level; shells are rough lumps",
    "score": 97
   },
   {
@@ -80,9 +80,9 @@
     6.2
    ],
    "render": 2,
-   "there": "lashed reed columns, mat wall, wall rail, hung herbs and a net on pegs",
-   "says": "level in columns and rope; study net bag a little fuller than our thin strings",
-   "score": 95
+   "there": "lashed reed columns, mat wall, net rack, hung herbs",
+   "says": "level in columns and rope; nets a little thin",
+   "score": 97
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.1
    ],
    "render": 1,
-   "there": "the lattice end wall with wheels, lamps, hung shelves with pots and a bed bench",
-   "says": "study richer in a deeper layered lattice with round panes and a laid long table with stools; ours is one even flat grid",
-   "score": 90
+   "there": "lattice end wall with wheels and lanterns, hung shelves with pots",
+   "says": "study round panes and laid table a little richer; ours as full",
+   "score": 95
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7
    ],
    "render": 1,
-   "there": "receding ribs and columns with hung shell basket, herbs, net and shelves",
-   "says": "ours as dense in hangings; study richer in the standing ritual post and ladder rack",
-   "score": 94
+   "there": "reed columns, hung shell frame, herbs, shelves, bolster",
+   "says": "level; study has the ritual post and ladder rack, ours has hung goods as full",
+   "score": 96
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "rope coils on a rail before a window, a lashed column and hung grasses",
-   "says": "level: coils, rail and column as rich as the spear rack, net and basket",
-   "score": 95
+   "there": "rope coils on a rail before a bound window, lashed column",
+   "says": "level in density and material",
+   "score": 97
   },
   {
    "square": "C1",
@@ -136,17 +136,17 @@
     10
    ],
    "render": 1,
-   "there": "a column foot and a long tied reed bolster with pale cut end on the mats",
-   "says": "study richer in the wound cut end, round canes and deep litter; ours bolster is faceted with a painted end",
-   "score": 90
+   "there": "long tied reed bolster, rib foot, mat wall, woven floor",
+   "says": "study bolster ends and floor litter richer; ours bolster is a faceted tube",
+   "score": 93
   },
   {
    "square": "C2",
    "shows": "rush litter floor boards with a pool rim and ferns (floor boards, ferns, water are left out)",
    "ours": null,
    "render": 1,
-   "there": "nothing of ours is paired here",
-   "says": "not counted: floor boards, ferns and water are left out by the builder",
+   "there": "none",
+   "says": "left out: rush boards, pool rim, ferns and water are in the leave list",
    "score": null
   },
   {
@@ -159,9 +159,9 @@
     9
    ],
    "render": 1,
-   "there": "the cracked clay fire pit with logs, embers, tripod and pot on woven mats",
-   "says": "the ringed kerb and roots are richer in layering; ours is a well made pit but a smooth faceted bowl",
-   "score": 92
+   "there": "clay fire pit with logs, flames, pot and stone ring",
+   "says": "as rich as the study pool in form and material; water itself not counted",
+   "score": 97
   },
   {
    "square": "C4",
@@ -173,10 +173,10 @@
     10
    ],
    "render": 1,
-   "there": "reed bolsters on short legs, column, basket and cup against the mat wall",
-   "says": "ours as full; study crisper in the bolster cut end and floor grain, ours discs and mats are flat",
+   "there": "reed bolsters, lidded basket, cup, column foot",
+   "says": "study spiral bolster end and deep littered floor richer; ours end discs faceted",
    "score": 93
   }
  ],
- "whole_sha": "3886d99229bcacbf3f72b3362af333396686b5623972a3aee5d8e44f5bfc14dd"
+ "whole_sha": "d3a59a8ffca5db77f80430f241706e17960caace020504e895335468b254e3fb"
 }

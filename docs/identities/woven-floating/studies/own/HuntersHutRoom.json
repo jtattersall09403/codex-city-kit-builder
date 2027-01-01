@@ -3,53 +3,51 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "7ef44f1297b740d170e2b876e61c28a8300f7dc8faf4e4846da2c357b3587e96"
+  "6eb2f7a36c93a3302b9a65bdad6ed9041de658566875d68a3ad44e8d2a0fa6e1"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "full, warm, well lit room near the study; roof without purlins, flat pelt and hide, stiff straw litter"
+   "score": 94,
+   "says": "full, warm room with purlins and many hung goods; short in one-tone pelts and hide beside the study mottled furs, and card-edged floor cloth"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "dried bunches tied on a rope line under the reed roof, rafters and a post",
+   "shows": "dried bunches hung on a rope line under roof purlins and rafters",
    "wrong": [],
    "small": [
-    "leaf bunches are flat cards",
-    "roof is the same reed strip as the wall, no purlins"
+    "leaf bunches are flat cards"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "pelt on a peg, red-brown leaf, white fish and the lit lamp on the line",
+   "shows": "pelt on a peg, red-brown leaf or hide, white fish and lit lamp",
    "wrong": [],
    "small": [
-    "red leaf reads as a flat cut-out",
+    "red-brown leaf reads as a flat cut-out",
     "white fish is smooth and flat in colour"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "lamp, hung flower and leaf bunches on a line, window head",
+   "shows": "lamp, hung flowers and leaf bunches, rope line, window head",
    "wrong": [],
    "small": [
-    "rope stub ends in a floating hexagon peg",
-    "roof reeds read as pleated strips"
+    "rope stub ends in a small peg tied to nothing seen"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "rafter lashed to post, window frame",
+   "shows": "rafter lashed to post, purlins and window frame",
    "wrong": [],
    "small": [
-    "lashing is stacked rings"
+    "lashing is a stack of rings"
    ]
   },
   {
@@ -64,21 +62,21 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "pelts, rope coil, net, baskets, reed bundle and bed fur",
+   "shows": "pelt, rope, net, baskets, reed bundle, fur on the bed",
    "wrong": [],
    "small": [
-    "fur edge is a sawtooth",
+    "fur edge is a regular sawtooth",
     "net hangs as a flat sheet"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "leather bag, rope, gourd by the window, hide laced in a frame",
+   "shows": "leather bag, gourd by the window, hide laced in a frame",
    "wrong": [],
    "small": [
     "hide is flat with one dark stripe",
-    "stand-in: jar and gourd"
+    "stand-in: jar"
    ]
   },
   {
@@ -100,10 +98,8 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "floor matting, loose straw, low woven table and bed edge",
-   "wrong": [
-    "the loose straw is single stiff sticks lying like dropped wire"
-   ],
+   "shows": "floor matting, thin straw, low woven table and bed edge",
+   "wrong": [],
    "small": [
     "stand-in: knife and jar"
    ]
@@ -111,9 +107,9 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "low table, straw litter, mats and the second bed",
+   "shows": "low table, floor mats and cloth pieces, second bed",
    "wrong": [
-    "the straw litter is a patch of crossed hard lines that reads as wire laid on the mats, not straw"
+    "the brown floor cloth by the table is a flat sheet with a hard zigzag outline and dark rim, cut like card"
    ],
    "small": [
     "stand-in: knife and jar"
@@ -125,7 +121,7 @@
    "shows": "bed with sacking and a fringed pelt",
    "wrong": [],
    "small": [
-    "pelt is a single-toned sheet with comb edges"
+    "pelt is one tone with comb edges"
    ]
   }
  ],

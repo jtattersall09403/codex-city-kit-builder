@@ -754,7 +754,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/8d5179824ea0c434",
+   "id": "show-woven-floating/595853b8d29b1fda",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.565,
+    -0.406,
+    2.338
+   ],
+   "yaw": 3.0807,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/511e41b530cb2ab2",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -769,7 +784,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/511e41b530cb2ab2",
+   "id": "show-woven-floating/bf04ad8ff6cc19da",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -784,37 +799,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/bf04ad8ff6cc19da",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.565,
-    -0.406,
-    2.338
-   ],
-   "yaw": -1.63169,
-   "scale": 1.0,
-   "section": "tower-and-shell/BasketRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/702e06743fb8cc68",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.725,
-    0.347,
-    2.412
-   ],
-   "yaw": -2.10945,
-   "scale": 1.0,
-   "section": "tower-and-shell/BasketRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/70a0159d2944b59c",
+   "id": "show-woven-floating/cf5f8c9f26f8c2b0",
    "mesh": "ARGWfHungMeat2",
    "type": "STAT",
    "slot": null,
@@ -829,7 +814,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/bb6a47f1ce6dfb40",
+   "id": "show-woven-floating/70a0159d2944b59c",
    "mesh": "ARGWfHungMeat2",
    "type": "STAT",
    "slot": null,
@@ -839,6 +824,21 @@
     0.735
    ],
    "yaw": -0.56908,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/bb6a47f1ce6dfb40",
+   "mesh": "ARGWfHungMeat2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.523,
+    -0.606,
+    2.338
+   ],
+   "yaw": -2.0437,
    "scale": 1.0,
    "section": "tower-and-shell/BasketRoom",
    "taken": true
@@ -894,11 +894,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.523,
-    -0.606,
-    2.338
+    -2.725,
+    0.347,
+    2.412
    ],
-   "yaw": 2.66869,
+   "yaw": 2.60294,
    "scale": 1.0,
    "section": "tower-and-shell/BasketRoom",
    "taken": true
@@ -1100,7 +1100,7 @@
   }
  ],
  "cost": {
-  "triangles": 48861,
+  "triangles": 48933,
   "draws": 10,
   "placed": 33,
   "models": 2,

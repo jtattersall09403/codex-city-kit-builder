@@ -383,8 +383,8 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/c289e2f8df101a7c",
-   "mesh": "ARGWfHungFish1",
+   "id": "show-woven-floating/503d15e5305eef9b",
+   "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -392,14 +392,14 @@
     1.066,
     1.879
    ],
-   "yaw": -0.38039,
+   "yaw": -1.95119,
    "scale": 1.0,
    "section": "leviathan-camp/HuntersHutRoom",
    "taken": true
   },
   {
-   "id": "show-woven-floating/1c0002b265ef1818",
-   "mesh": "ARGWfHungFish0",
+   "id": "show-woven-floating/2e8e6a9f105e9003",
+   "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -579,7 +579,7 @@
   }
  ],
  "cost": {
-  "triangles": 38626,
+  "triangles": 39532,
   "draws": 12,
   "placed": 20,
   "models": 2,

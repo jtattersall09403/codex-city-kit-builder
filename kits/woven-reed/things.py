@@ -224,6 +224,22 @@ def moss_on(m, P, line, n=30, seed=0, long=(.10, .34), wide=(.16, .34), col=.95)
     return m
 
 
+def rod(m, P, line, r=.014, col=1., v=None, sides=4):
+    """One withy along a line, round and lit from above: 2 triangles a side and step. For what is woven of them and seen near."""
+    L = np.asarray(line, float)
+    T = np.gradient(L, axis=0)
+    T = T/np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
+    X = np.array([unit(np.cross(t, Z) if abs(t[2]) < .9 else np.cross(t, V(1, 0, 0))) for t in T])
+    Y = np.cross(X, T)
+    A = np.linspace(0, TAU, sides+1)+TAU/8
+    G = L[:, None]+(X[:, None]*np.cos(A)[None, :, None]+Y[:, None]*np.sin(A)[None, :, None])*r
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
+    v_ = float(P.fibre.v("bark", .5 if v is None else v))
+    C = np.broadcast_to(np.asarray(col, float), 3)*(.72+.28*np.sin(A))[None, :, None]*np.ones((len(L), 1, 1))
+    m.grid(P.fibre.mat, G, np.array([[(e/2, v_+.004*j) for j in range(sides+1)] for e in s]), C, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-L[0]) < 0))
+    return m
+
+
 def hug(m, P, at, axis, poles, r=.012, turns=3, slack=1., seed=0, col=1.):
     """Turns of rope drawn tight round poles that lie side by side. at: a point; axis: the way they run; poles: [(across, up, radius)] of each, from `at`. 60 triangles a turn."""
     from shapely import Point, union_all

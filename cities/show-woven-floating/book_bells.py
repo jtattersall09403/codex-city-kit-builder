@@ -120,7 +120,7 @@ def build():
     sc.lamp("LampPost", lamps[1], t+[1.5, 3.2, RAFT], 1.0, "lamp-post", what="a gourd lamp on a post")
     # from tower to tower: washing and bells; what lies about on the rafts
     ENDS = dict(read=(t, look, W.Turn(TOWER["r"], TOWER["h"], "quill", .7, 1.2), 5.3, .05), low=(v, 2.9, W.Turn(1.75, 6.4, "quill", .5, 1.0), 4.9, .05), tall=(u, .75, W.Turn(1.55, 10.4, "quill", -.6, 1.0), 6.6, .05), hall=(c, ca, W.Turn(CONE["r"], CONE["h"], "cone"), 3.7, .42))
-    for i, (a, b, k) in enumerate((("read", "low", "bell"), ("hall", "read", "cloth"), ("read", "tall", "bell"))):
+    for i, (a, b, k) in enumerate((("read", "low", "bell"), ("hall", "low", "cloth"), ("read", "tall", "bell"))):
         m_ = mesh_()
         a, b = hook(m_, ENDS[a], ENDS[b][0]), hook(m_, ENDS[b], ENDS[a][0])
         sc.put(f"HighLine{i}", L_.line(m_, P, a, b, k, 3+i, drop=.55), (0, 0, 0), 0., "bells on a line from roof to roof" if i == 0 else "washing on a line from roof to roof")

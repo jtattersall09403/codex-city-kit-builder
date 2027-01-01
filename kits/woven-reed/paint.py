@@ -108,6 +108,17 @@ def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0, wall=False):
                         c_ = np.asarray(C[(k+more+seed) % len(C)])
                         if z.centroid.y < .32*H and c_[2] > 1.2*c_[0] and c_[2] > 1.2*c_[1]: c_ = np.asarray(C[(k+more+seed+1) % len(C)])          # blue over the mud's brown reads as clay
                         tones.append(c_*g.uniform(.80, 1.05))
+        for _ in range(2):                                  # no hide is as tall as a tower: each broad plane is pieced from several, a shade apart
+            Q2, t2 = [], []
+            for q, c_ in zip(Q, tones):
+                x0, y0, x1, y1 = q.bounds
+                if y1-y0 < 1.25 or q.area < .45: Q2.append(q), t2.append(c_); continue
+                y_, k_ = g.uniform(.38, .62)*(y1-y0)+y0, g.uniform(-.5, .5)
+                lower = Polygon([(x0-1, y0-1), (x1+1, y0-1), (x1+1, y_+k_*(x1-x0)*.5), *[(x0+(x1-x0)*e, y_+k_*(x1-x0)*(e-.5)+.035*math.sin(e*9+y_*5)) for e in (.8, .6, .4, .2)], (x0-1, y_-k_*(x1-x0)*.5)]).buffer(0)
+                for z, f_ in ((q & lower, g.uniform(.74, 1.0)), (q-lower, g.uniform(.90, 1.14))):
+                    for z in getattr(z.buffer(-.011, join_style="mitre"), "geoms", [z.buffer(-.011, join_style="mitre")]):
+                        if z.geom_type == "Polygon" and z.area > .02: Q2.append(z), t2.append(c_*f_)
+            Q, tones = Q2, t2
         for x, y, r in zip(g.uniform(.05, .95, 4)*L, g.uniform(.12, .75, 4)*H, g.uniform(.28, .55, 4)):          # torn, and mended with a hide nobody painted
             w = Polygon([(x+r*k_*math.cos(q), y+1.2*r*k_*math.sin(q)) for q, k_ in zip(np.linspace(0, TAU, 9)[:-1], g.uniform(.65, 1.15, 8))]).buffer(0)
             Q, tones = [*[q-w for q in Q], w], [*tones, V(.80, .66, .48)*g.uniform(.8, 1.1)]
@@ -120,7 +131,7 @@ def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0, wall=False):
             Q.append(foot_ & Polygon([(x0+.014, -1), (x1-.014, -1), (x1-.014, 9), (x0+.014, 9)]))
             tones.append(V(.50, .34, .22)*g.uniform(.7, 1.15))
         flat = [(p, c) for q, c in zip(Q, tones) for p in getattr(q, "geoms", [q]) if p.geom_type == "Polygon" and p.area > .01]
-        K.sewn(m, P, lambda x, y: S(u_(x), t_(y)), lambda x, y: out(u_(x), t_(y)), [p for p, _ in flat], [c for _, c in flat], seed, .36, .24, .60, .022, thread=.34, grow=1.7,
+        K.sewn(m, P, lambda x, y: S(u_(x), t_(y)), lambda x, y: out(u_(x), t_(y)), [p for p, _ in flat], [c for _, c in flat], seed, .36, .24, .60, .022, thread=.85, grow=1.7,
                col=lambda x, y, p: _worn(u_(x), y/H, seed, .22), lap=.012, creases=turns, proud=.013)
         return
     for i, (poly, k) in enumerate(_pattern(pattern, max(3, bays), g)):
@@ -244,18 +255,18 @@ def lit_seams(m, S, out, P, seed=0, size=(1.55, 1.35)):
     u_, t_ = lambda x: float(np.interp(x, a, U)), lambda y: float(np.interp(y, b, T))
     at, way = lambda x, y: np.asarray(S(u_(x), t_(y)), float), lambda x, y: np.asarray(out(u_(x), t_(y)), float)
     Q = K._hides(L, H, size, seed+5)
-    v, g, done = P.skin.v("hide", .5), np.random.default_rng(seed+9), set()
-    for q in Q:
-        e = np.array(q.exterior.segmentize(.30).coords)
+    from shapely import line_merge, set_precision
+    from shapely.ops import unary_union
+    v, edges = P.skin.v("hide", .5), line_merge(unary_union([set_precision(q.exterior.simplify(.02), .02) for q in Q]))
+    for line in getattr(edges, "geoms", [edges]):
+        e = np.array(line.segmentize(.42).coords)
         for p, r in zip(e, e[1:]):
             c = (p+r)/2
-            key = (round(c[0]/.09), round(c[1]/.09))
-            if min(c[0], L-c[0], c[1], H-c[1]) < .05 or any((key[0]+i, key[1]+j) in done for i in (-1, 0, 1) for j in (-1, 0, 1)) or np.linalg.norm(r-p) < 1e-3: continue
-            done.add(key)
+            if min(c[0], L-c[0], c[1], H-c[1]) < .05 or np.linalg.norm(r-p) < .012: continue
             d = (r-p)/np.linalg.norm(r-p)
             n = V(-d[1], d[0])
             w0, w1 = (.020+.008*math.sin(k[0]*9+k[1]*7) for k in (p, r))
             N = unit(way(*c))
             G = np.array([[at(*(k-n*w))+N*.003, at(*(k+n*w*.2))+N*.015, at(*(k+n*w))+N*.004] for k, w in ((p-d*.006, w0), (r+d*.006, w1))])
             m.grid(P.skin.mat, G, np.array([[(k, v), (k, v+.01), (k, v+.02)] for k in (0, .1)]), np.array([[V(.20, .115, .055), V(.34, .20, .10), V(.085, .05, .025)]]*2), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ N < 0))
-    K.sewn(m, P, at, way, [], [], seed, stitch=.20, seams=Q, grow=1.15, lap=.012, thread=.80)
+    K.sewn(m, P, at, way, [], [], seed, stitch=.215, seams=Q, grow=1.15, lap=.012, thread=.80)

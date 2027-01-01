@@ -126,23 +126,24 @@ def _withies(m, S, out, P, age, seed, U, a, T, b, patches, foot, size=1.7):
         t = float(np.interp(j*1.15, b, T))
         for d in (-.030, .022):
             cover.bundle(m, [at(u, min(1, t+d/b[-1]), .012+.012*math.sin(i*math.pi/2+(d > 0)*2)) for i, u in enumerate(np.linspace(0, 1, 2*n//3+1))], .030, F, tie=9, sides=4, row="bark", col=P.age(age)*.80, rope=0, pinch=1., seed=seed+j)
-    for i in range(60):                                         # ends that have sprung out of the weave
+    for i in range(14):                                         # ends that have sprung out of the weave
         u, t = g.random(), g.uniform(.05, .92)
         p, o = at(u, t), np.asarray(out(u, t), float)
         w = at(min(1, u+.004), t)-p
         w = unit(w)*g.choice((-1, 1))
-        cover.bundle(m, [p-o*.01, p+w*.14+o*.05, p+w*g.uniform(.24, .42)+o*g.uniform(.08, .16)+Z*g.uniform(-.06, .08)], [.012, .010, .004], F, tie=9, sides=3, row="bark", col=P.age(age*.6)*g.uniform(.6, 1.1), rope=0, pinch=1.)
+        cover.bundle(m, [p-o*.01, p+w*.08+o*.02, p+w*g.uniform(.12, .20)+o*g.uniform(.03, .06)+Z*g.uniform(-.06, .08)], [.012, .010, .004], F, tie=9, sides=3, row="bark", col=P.age(age*.6)*g.uniform(.6, 1.1), rope=0, pinch=1.)
+    from things import rod
     for pu, pt, pw, ph_ in patches:                             # let in this year, wider apart and pale
         for i in range(int(pw/.055)):
             x = pu+(i*.055-pw/2+g.uniform(-.01, .01))/a[-1]
             h = ph_/2*(1-.5*abs(2*i*.055/pw-1)**3)*g.uniform(.85, 1.1)
             q = [at(x+.003*math.sin(z*9), float(np.clip(pt+z*h/b[-1], 0, 1)), .045+.012*(-1)**(i+s)) for s, z in enumerate(np.linspace(-1, 1, 8))]
-            cover.bundle(m, q, .014, F, tie=9, sides=3, row="cane", col=P.age(0)*g.uniform(.85, 1.15), rope=0, pinch=1.)
+            rod(m, P, q, .015, V(1.55, 1.25, .78)*g.uniform(.8, 1.15))
         for i in range(int(ph_/.075)):
             y = float(np.clip(pt+(i*.075-ph_/2+g.uniform(-.01, .01))/b[-1], 0, 1))
             w = pw/2*(1-.4*abs(2*i*.075/ph_-1)**3)*g.uniform(.9, 1.12)
             q = [at(pu+z*w/a[-1], y, .058-.012*(-1)**(i+s)) for s, z in enumerate(np.linspace(-1, 1, 9))]
-            cover.bundle(m, q, .015, F, tie=9, sides=3, row="cane", col=P.age(0)*g.uniform(.75, 1.10), rope=0, pinch=1.)
+            rod(m, P, q, .016, V(1.55, 1.25, .78)*g.uniform(.72, 1.1))
     return m
 
 

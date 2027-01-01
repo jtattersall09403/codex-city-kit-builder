@@ -7,13 +7,13 @@
   "book-bells-4.jpg"
  ],
  "renders_sha": [
-  "4343e473b8968c1f8b313128843a7dabbed0d5c1d5a3a05c19d30383beba1dc5",
-  "c3ba9477584481994e1e4b678bd5f275723df1eca86fb21b8ef019cb7efa14a5",
-  "456bb22c2bcf330b7e31283a443a1633fcba20b3676bd3f577e6eac7258db3d1"
+  "3923eabd333c8b04866b6d913b45e42d3510d7a0d08464681b9634edda22599a",
+  "db4d12d1a7243127082d837e9159a5f15e5f3d87bdf48f39d5ef15c513f10be2",
+  "095e05da9a418b76525be06fff27617160a074d87a3b5969e37127e1093d92a6"
  ],
  "whole": {
-  "score": 93,
-  "says": "the same three buildings and rafts, full and well made; study richer in painted pattern, stitched seams and grime on the two towers"
+  "score": 94,
+  "says": "built parts nearly as rich; study richer in painted pattern, stitched seams and weathering on the towers"
  },
  "squares": [
   {
@@ -21,8 +21,8 @@
    "shows": "free-standing tree with hanging moss in mist",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: a free-standing tree in mist is the game's own",
+   "there": "none",
+   "says": "free-standing tree, the game own, not counted",
    "score": null
   },
   {
@@ -35,8 +35,8 @@
     3.6
    ],
    "render": 1,
-   "there": "cone tip with lashed poles, cane hoops and pointed painted boards",
-   "says": "level: ours has as much form and wear as the study",
+   "there": "cone tip with lashed poles, pointed painted boards, hoops",
+   "says": "level or richer",
    "score": 99
   },
   {
@@ -49,9 +49,9 @@
     3.3
    ],
    "render": 1,
-   "there": "flared tower top with rope-bound rim, mast, hide gores and poles",
-   "says": "study richer in painted pattern, studded seams, embossing and angled brackets; ours broad plain gores in one bumpy grain with flat tabs under the rim",
-   "score": 89
+   "there": "tower top with rope-bound rim, mast, hide gores, hoop",
+   "says": "study richer in stitched seams, fine painted pattern and angular brackets; ours broad plain gores",
+   "score": 91
   },
   {
    "square": "A4",
@@ -63,9 +63,9 @@
     3.4
    ],
    "render": 1,
-   "there": "pointed hide cap, finial, bound ring, poles and patches",
-   "says": "nearly level: study has crisper frame struts and seams on the panels",
-   "score": 94
+   "there": "conical cap, finial, bound ring, hide panels",
+   "says": "level; study painted panels slightly crisper",
+   "score": 96
   },
   {
    "square": "B1",
@@ -77,8 +77,8 @@
     7
    ],
    "render": 1,
-   "there": "cone left flank, screen, pots, cloth on a ledge, reed raft",
-   "says": "level: study a little richer in the covered crates and fish trap",
+   "there": "cone flank with screen, pots, covered hide, reed raft",
+   "says": "level in boards and raft",
    "score": 96
   },
   {
@@ -91,9 +91,9 @@
     6.9
    ],
    "render": 1,
-   "there": "cone front, painted screen, reed door arch, gate, lamp post",
-   "says": "level: door arch, screen and lamp as well made; study boards a little grimier",
-   "score": 97
+   "there": "cone front, screen, door arch, gate, lamp post, reed boat",
+   "says": "level in every part",
+   "score": 98
   },
   {
    "square": "B3",
@@ -105,9 +105,9 @@
     6.9
    ],
    "render": 1,
-   "there": "tower waist with stitched patches, lattice window, thatch lean-to, crates under cloth",
-   "says": "study richer in studded seam lines, painted zigzags and ground-in dirt; ours larger plain patches in even grain",
-   "score": 92
+   "there": "stitched hide waist, lattice window, patches, thatch lean-to, crates",
+   "says": "study richer in seam stitching and grime; ours hides are one even bumpy grain",
+   "score": 93
   },
   {
    "square": "B4",
@@ -119,9 +119,9 @@
     6.8
    ],
    "render": 1,
-   "there": "patched shaft with ladder and top brace on a reed raft",
-   "says": "study richer in proud framing battens and depth; ours flat patches with thin seams",
-   "score": 93
+   "there": "patched hide shaft, ladder, raft",
+   "says": "level in parts; ours panels flatter in grain and seam",
+   "score": 95
   },
   {
    "square": "C1",
@@ -133,8 +133,8 @@
     7.3
    ],
    "render": 1,
-   "there": "lamp float on a reed ring, tied to a post",
-   "says": "level as to the built float; water and reeds not counted",
+   "there": "lamp float on reed ring, mooring post with rope",
+   "says": "lamp float and rope level; reeds are plants and water not counted",
    "score": 97
   },
   {
@@ -147,9 +147,9 @@
     7.7
    ],
    "render": 1,
-   "there": "reed rafts with fringe, horned bundle, screens",
-   "says": "level in the raft bundles and binding; water reflections not counted",
-   "score": 95
+   "there": "reed rafts with fringe, curved reed boat prow, painted gate",
+   "says": "level; reflections not counted",
+   "score": 97
   },
   {
    "square": "C3",
@@ -161,9 +161,9 @@
     7.9
    ],
    "render": 1,
-   "there": "reed raft with horned bundles, mooring post, crates",
-   "says": "level or richer in built form; water not counted",
-   "score": 96
+   "there": "reed boat and raft with bindings, mooring post",
+   "says": "level or richer",
+   "score": 98
   },
   {
    "square": "C4",
@@ -175,10 +175,10 @@
     7.2
    ],
    "render": 1,
-   "there": "reed raft edges, plank walk, lamp float and post",
-   "says": "level: raft straw and lamp as well made; cattails and water not counted",
-   "score": 95
+   "there": "reed rafts with fringe, plank walk, lamp floats",
+   "says": "level in built parts",
+   "score": 97
   }
  ],
- "whole_sha": "ded0e872f66280b4a181bc94a8161c8eb99779a1a419864f6e399a382b4622b1"
+ "whole_sha": "4b31fc4244d56fff5facbd7d7be059a1f7cc8fd267c7f2affe215bc2917e7fa6"
 }
