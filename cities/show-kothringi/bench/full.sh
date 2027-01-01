@@ -6,5 +6,5 @@ cd $B; export NIFLY=$R/work/scratch/nifly; L=$R/work/scratch/go6.log; date +%H:%
 python3 -W ignore $C/build.py > $R/work/scratch/b.log 2>&1; tail -1 $R/work/scratch/b.log >> $L; grep -q " models," $R/work/scratch/b.log || { tail -12 $R/work/scratch/b.log >> $L; echo finished badly >> $L; exit 1; }
 python3 $C/build.py --sheets | tail -1 | cut -c1-100 >> $L; date +%H:%M:%S >> $L
 python3 tools/explore.py show-kothringi --all --out $R/work/explore/show-kothringi 2>&1 | cut -c1-300 >> $L; date +%H:%M:%S >> $L
-rsync -a --exclude maps --exclude Data $C/draft/ $R/$C/draft/; cp $C/scenes.json $R/$C/
+tar -C $C/draft --exclude=./maps --exclude=./Data -cf - . | tar -C $R/$C/draft -xf -; cp $C/scenes.json $R/$C/
 O=$R/work/explore/show-kothringi; rm -rf $O/big; for s in hill,seam pool deep,knights; do node $C/bench/big.js $O $s pictures > $R/work/scratch/big-$s.log 2>&1 & done; wait; date +%H:%M:%S >> $L; echo finished >> $L
