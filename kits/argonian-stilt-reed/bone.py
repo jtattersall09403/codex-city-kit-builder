@@ -630,7 +630,7 @@ def _within(l, w, h, door=True):
         T_ = np.linspace(-.06, 1.06, 9)          # where a seam gave, a thin skin behind it with the day in it
         back_ = np.array([[F.place(a*(1-t)+b_*t, s*(lo_*(1-t)+hi_*t), -span_(a*(1-t)+b_*t, lo_*(1-t)+hi_*t)-.012, l, w, h)*k for t in T_] for (a, b_, lo_, hi_) in ((.284, .470, .625, .695), (.284, .470, .665, .815))])
         g_ = np.cross(back_[0, 1]-back_[0, 0], back_[1, 0]-back_[0, 0]) @ np.array([0, -s, 0]) < 0
-        far.grid("SrLit", back_, np.array([[(.05+.25*t, .1+.35*v_) for t in T_] for v_ in (0, 1)]), np.array([.62, .46, .42]), True, flip=bool(g_))
+        far.grid("SrLit", back_, np.array([[(.05+.25*t, .1+.35*v_) for t in T_] for v_ in (0, 1)]), np.array([.20, .105, .085]), True, flip=bool(g_))
         L0, N0 = along(sk["E"][3], sk["E"][2])          # one seam gave: what is left of it is webbed over the hole
         L1, _ = along(sk["C"][0], sk["C"][1])
         pick_ = np.linspace(7, 38, 9).round().astype(int)
@@ -638,10 +638,10 @@ def _within(l, w, h, door=True):
         for z, r, e, c3 in ((.20, .21, 0, .62), (.58, .19, .03, .72)):          # squared logs laid along the foot of the wall
             line = [(x, float(np.interp(x, S*l-.42*l, [p[-1][1] for p in P]))-.03-e) for x in np.linspace(-.42*l+.10, l*(END-.42), 7)]
             log(far, [V(x, s*y, z) for x, y in line], r, WOOD, c3, seed=int(z*50)+s)
-        for q3, z in ((.472, .02),):          # a stub of bone where a bar was broken off, a cord's end round it
-            b = at(q3, s*.70, -.05)
-            d = V(.10, -s*.42, -.05)
-            beasts.fang(m, b, d, .66, .130, BEAST, "bone", bend=(.07, 0, .04), blunt=.16, seed=int(q3*90), foot=(.14, .10, .07), body=(.30, .27, .23), tip=(.26, .23, .19), rings=12, sides=14)
+        for q3, z in ((.515, .02),):          # a stub of bone where a bar was broken off, a cord's end round it
+            b = at(q3, s*.665, -.05)
+            d = V(-.50, -s*.30, .03)
+            beasts.fang(m, b, d, .66, .130, BEAST, "bone", bend=(.07, 0, .04), blunt=.16, seed=int(q3*90), foot=(.20, .15, .10), body=(.44, .40, .33), tip=(.36, .32, .26), rings=12, sides=14)
     _crown(m, at, -.42*l+.25, l*(END-.42)-.05, l)
     back = [p*(1, .985, .985) for p in P[1]]
     _door(m, back, door, .9, True)
@@ -903,7 +903,7 @@ def spears(line, high=2.5, seed=0, every=.42, gap=(), dressed=.35, who=NAGA):
     return m
 
 
-def cloak(l=1.25, w=.86, over=.30, row="blood", seed=0, col=(1., .80, .74), z=.0, dye=(.37, .085, .085), fringe=0.):
+def cloak(l=1.25, w=.86, over=.30, row="blood", seed=0, col=(1., .80, .74), z=.0, dye=(.37, .085, .085), fringe=0., sag=0.):
     """A torn cloth thrown over a low bed: it lies in folds on the hide, slides over the front rail (-y) and hangs there, its hem in rags. Its middle at 0, the bed's top at z."""
     m = Mesh()
     full = w+over
@@ -916,13 +916,13 @@ def cloak(l=1.25, w=.86, over=.30, row="blood", seed=0, col=(1., .80, .74), z=.0
         flat = w-.03
         lump = .026+.030*max(0., math.sin(7*a+9*b+ph[4]))**3+.022*max(0., math.sin(13*a+5*b+ph[5]))**3+.020*math.sin(9*a+5*b+ph[1])*math.sin(6*b-4*a+ph[2])+.012*math.sin(19*a-7*b+ph[3])
         if d < flat:
-            return V(x, w/2-d, z+lump+.028*math.exp(-((d-flat)/.06)**2))
+            return V(x, w/2-d, z-sag*math.sin(math.pi*min(1, d/flat))+lump+.028*math.exp(-((d-flat)/.06)**2))
         q = d-flat
         t = min(q/.06, 1)*math.pi/2
         y = -w/2-.045*math.sin(t)
         zz = z+.03-.045*(1-math.cos(t))-max(0, q-.06)*(1+.30*math.sin(8*a+ph[5])+.22*math.sin(21*a+ph[1]))
         return V(x, y-.035*math.sin(15*a+ph[2])*min(1, q/.12), zz)
-    beasts.pelt(m, S, ((0, 0), (1, 0), (1, 1), (0, 1)), lambda p: V(0, -.3, 1), YARN, "wool", pins=(0, 4, 7, 3), sag=.0, pull=(.0, .09, .10, .08), fold=.026, thick=.010, cell=.038, col=np.array(col)*np.array(dye), tone=lambda p: np.clip(.78+.22*np.sin(p[:, 0]*9+2*np.sin(p[:, 1]*7))*np.sin(p[:, 1]*11+p[:, 0]*4)-.35*np.clip(np.sin(p[:, 0]*5.1+1)*np.sin(p[:, 1]*6.3+p[:, 2]*5), 0, 1)**2, .2, 1)[:, None]*np.ones(3), seed=seed, back=.5, eyes=False, span=(.06, .94))
+    beasts.pelt(m, S, ((0, 0), (1, 0), (1, 1), (0, 1)), lambda p: V(0, -.3, 1), YARN, "wool", pins=(0, 4, 7, 3), sag=.0, pull=(.0, .09, .10, .08) if not fringe else (.0, .012, .006, .012), fold=.026, thick=.010, cell=.038, col=np.array(col)*np.array(dye), tone=lambda p: np.clip(.78+.22*np.sin(p[:, 0]*9+2*np.sin(p[:, 1]*7))*np.sin(p[:, 1]*11+p[:, 0]*4)-.35*np.clip(np.sin(p[:, 0]*5.1+1)*np.sin(p[:, 1]*6.3+p[:, 2]*5), 0, 1)**2, .2, 1)[:, None]*np.ones(3), seed=seed, back=.5, eyes=False, span=(.06, .94))
     if fringe:          # its warp ends, two or three twisted together
         for a in np.arange(.02, .985, .0125):
             p, L = S(a, .985), fringe*R.uniform(.55, 1.15)

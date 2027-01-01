@@ -2047,11 +2047,11 @@
 "SrYarn"
 ],
 "middle": [
-1.7,
--3.6,
+1.3,
+-4.0,
 -13.1
 ],
-"radius": 49.1
+"radius": 49.4
 },
 "ARGSrdDHutHighShield0": {
 "triangles": 1618,
@@ -3691,16 +3691,16 @@
 "radius": 29.2
 },
 "ARGSrdDSkullRoomBlanket": {
-"triangles": 4392,
+"triangles": 3696,
 "sheets": [
 "SrYarn"
 ],
 "middle": [
 2.2,
--4.4,
--7.6
+-4.5,
+-9.6
 ],
-"radius": 65.0
+"radius": 59.2
 },
 "ARGSrdDSkullRoomCaptured": {
 "triangles": 2546,
@@ -9022,60 +9022,60 @@
 "big": true
 },
 "ARGSrdSling": {
-"triangles": 2668,
+"triangles": 2508,
 "sheets": [
 "SrBeast",
-"SrPelt",
-"SrReed"
+"SrReed",
+"SrYarn"
 ],
 "middle": [
 -0.0,
 -0.0,
-21.8
+21.0
 ],
-"radius": 91.4
+"radius": 91.2
 },
 "ARGSrdSlingHigh": {
-"triangles": 5808,
+"triangles": 5768,
 "sheets": [
 "SrBeast",
-"SrPelt",
-"SrReed"
+"SrReed",
+"SrYarn"
 ],
 "middle": [
 -0.0,
 0.1,
-21.8
+21.0
 ],
-"radius": 90.9
+"radius": 90.7
 },
 "ARGSrdSlingLow": {
-"triangles": 5936,
+"triangles": 5896,
 "sheets": [
 "SrBeast",
-"SrPelt",
-"SrReed"
+"SrReed",
+"SrYarn"
 ],
 "middle": [
 -0.0,
 0.1,
-21.8
+21.0
 ],
-"radius": 90.9
+"radius": 90.7
 },
 "ARGSrdSlingNaga": {
-"triangles": 5936,
+"triangles": 5896,
 "sheets": [
 "SrBeast",
-"SrPelt",
-"SrReed"
+"SrReed",
+"SrYarn"
 ],
 "middle": [
 -0.0,
 0.1,
-21.8
+21.0
 ],
-"radius": 91.6
+"radius": 91.4
 },
 "ARGSrdSlip": {
 "triangles": 2544,

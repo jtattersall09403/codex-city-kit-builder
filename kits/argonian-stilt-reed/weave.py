@@ -91,6 +91,36 @@ def creases(R, w, d, n=7, high=.024, wide=.040):
     return at
 
 
+def bolster(m, at, w=.55, r=.11, axis=(0, 1, 0), col=(.20, .18, .16), end=(.52, .42, .30), turns=3.2, seed=0, stock=None, row="wool", flat=.84):
+    """A thick blanket rolled for a pillow: soft, a little pressed by its own weight, its two ends pale and wound, each turn a groove that runs in to the middle. It rests on `at` less r*flat.
+    About 1,000 triangles near by."""
+    from stock import YARN
+    stock = stock or YARN
+    R = chance(("bolster", seed))
+    f, x, y = craft.frame(np.zeros(3), np.asarray(axis, float))
+    if abs(x[2]) > abs(y[2]):
+        x, y = y, x
+    y = y*(1 if y[2] >= 0 else -1)
+    at, f = np.asarray(at, float), unit(axis)
+    n, k = (28, 7) if NEAR[0] else (12, 3)
+    A = np.linspace(0, 2*math.pi, n+1)
+    p = [R.uniform(0, 6.3) for _ in range(4)]
+    shape = lambda s, a: 1+.030*math.sin(2*a+5*s+p[0])+.018*math.sin(3*a-9*s+p[1])-.05*(abs(2*s)**6)
+    spot = lambda s, a, q: at+f*(s*w+.012*math.sin(a+p[2])*abs(2*s)**4)+x*math.cos(a)*q*1.05+y*math.sin(a)*q*(flat if math.sin(a) > 0 else flat*.96)
+    S = np.linspace(-.5, .5, 6 if NEAR[0] else 3)
+    P = np.array([[spot(s, a, r*shape(s, a)) for a in A] for s in S])
+    lap = np.array([[1-.55*math.exp(-((math.atan2(math.sin(a-2.3), math.cos(a-2.3)))/.10)**2) for a in A] for s in S])          # where its outer edge lies
+    tube(m, P, stock, row, lambda q: q-at-f*((q-at) @ f), np.clip(lap[..., None]*np.asarray(col, float), 0, 1))
+    T = np.linspace(0, 1, k+1)
+    for e in (-1, 1):
+        wind = lambda t, a: (t*turns-a/(2*math.pi)) % 1
+        groove = lambda t, a: math.exp(-(min(wind(t, a), 1-wind(t, a))/.20)**2)*(t > .04)
+        F = np.array([[spot(e*.5, a, r*shape(e*.5, a)*t)+f*e*(.016*(1-t*t)*(t < 1)-.007*groove(t, a)*(t < 1)) for a in A] for t in T])
+        c = np.array([[(1-.62*groove(t, a))*(.95-.25*(t > .97))+.05*math.sin(5*a+9*t) for a in A] for t in T])
+        uv = np.array([[(.4+.5*r*t*math.cos(a)/stock.metres*2, float(stock.v(row, .5+.30*t*math.sin(a)))) for a in A] for t in T])
+        m.grid(stock.mat, F, uv, np.clip(c[..., None]*np.asarray(end, float), 0, 1), True, flip=bool(np.cross(F[2, 1]-F[2, 0], F[3, 0]-F[2, 0]) @ f*e < 0))
+
+
 def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, ties=2, seed=0, stock=None, row="cane", fine=1.8):
     """Bedding rolled up, w long along `axis` about its middle `at`, its spiral to be seen at both ends."""
     R = chance(("roll", seed))

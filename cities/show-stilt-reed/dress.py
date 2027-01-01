@@ -313,11 +313,11 @@ def HutHigh(r):
     d("Game", lambda: hang.game(2), (-.88, -.18, 0), P2+.06, "a game of bone men, left in the middle")
     for i, a in enumerate((8, 172)):
         d.pegged(f"Bags{i}", lambda i=i: hang.line(1.0, ["pouch", "teeth", "pouch", "skull", "pouch"], 5, i+7, s=1.2), a, 1.78, 1.0, .17, "each guard's own things over his bed")
-    over = lambda: bone.cloak(.62, .86, .34, seed=5, col=(1., 1., 1.), dye=(.150, .118, .088), fringe=.055)
+    over = lambda: bone.cloak(.62, .86, .34, seed=5, col=(1., 1., 1.), dye=(.150, .118, .088), fringe=.055, sag=.058)
     d("OverA", over, (1.75, .98, .475), E, "a cloth hung over the end of his bed")
     d("OverA", None, (-1.75, .98, .475), P2, "a cloth hung over the end of his bed")
-    d("ThrownA", lambda: hang.thrown(.62, .92, .13, "sack", (.20, .19, .185), 4), (1.74, .84, .505), .2, "a cloth thrown over it")
-    d("BlankB", lambda: hang.thrown(.74, .80, .10, "sack", (.20, .185, .18), 9), (-1.74, .84, .505), -.3, "a cloth thrown over his bed")
+    d("ThrownA", lambda: hang.thrown(.62, .92, .13, "sack", (.20, .19, .185), 4), (1.74, .84, .455), .2, "a cloth thrown over it")
+    d("BlankB", lambda: hang.thrown(.74, .80, .10, "sack", (.20, .185, .18), 9), (-1.74, .84, .455), -.3, "a cloth thrown over his bed")
     d("BlankF", lambda: hang.fold(.50, .42, .115, "sack", (.19, .18, .18), 3, 6, .9), (-1.72, -.12, .425), -1.25, "a blanket folded")
     d("Skin", lambda: hang.pouch(.125, .40, 7, (.90, .74, .60)), (1.27, .02, .44), .4, "a water skin, slung from the bed")
 
@@ -377,7 +377,7 @@ def ClayCellar(r):
 def SkullRoom(r):
     d = D(r)
     d.lay("taken", (.66, -.52, 0), -1.5, .7, .5, "stores", ["chitin plate", "Skyrim.esm:0135B8", "Skyrim.esm:013982", "Skyrim.esm:01397E"], "what the beaten carried, in a heap, waiting to be shared out")
-    d("Blanket", lambda: bone.cloak(1.25, .90, .30, seed=3), (-1.02, 1.62, .485), 0, "a Legion cloak for a blanket")
+    d("Blanket", lambda: bone.cloak(1.05, .90, .30, seed=3, sag=.055), (-.86, 1.62, .485), 0, "a Legion cloak for a blanket")
     d("MatA", lambda: bone.rushmat(1.6, .85, 7), (-.95, .72, 0), .05, "a mat by the bed")
     d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")
     d("TrophyMask", lambda: base.many([lambda m: [m.add(hang.mask(.20, .29, "plain", "black", 5), tint=np.array([.26, .58, .36])), m.add(hang.cords(.26, 0), (0, -.02, .14))]]), (.90, -.50, 1.14), E, "a face of green stone, taken from somebody's wall")

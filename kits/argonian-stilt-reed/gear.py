@@ -72,7 +72,7 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None, fra
             y0, y1 = (V(s*(l/2-.085), (w-.10)*(t-.5), .462) for t in (k/4, (k+1)/4))
             lace(y0, y1, (s, 0, 0))
     if head:
-        weave.roll(m, V(l/2-.25, 0, .462-.018+.096), w*.64, .100, (.95, .92, .88) if woven else (.80, .76, .72), "", seed=seed+3, stock=pelt.PELT, row="dark", fine=1.)
+        weave.bolster(m, V(l/2-.25, 0, .462-.030+.095), w*.66, .112, seed=seed+3, col=(.215, .185, .155) if woven else (.24, .165, .11))
     m.solid((0, 0, .24), (l, w, .48))
     return m
 
