@@ -94,12 +94,12 @@ def outside():
         hang.stained(q.M, (rk.FLESH,), .85, seed, low=0., foot=1.8)
         P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
     M = mesh.Mesh()
-    spots = [(4.6, -4.0, .6), (-5.9, .2, .5), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6)]
+    spots = [(4.6, -4.0, .6), (-5.9, .2, .5), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (1.2, -9.2, .5), (-.6, -10.2, .35)]
     fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[::2]], 4, 1.4, 4)
     N = mesh.Mesh()
     fungus.bed(N, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[1::2]], 7, 1.4, 4)
     U_ = mesh.Mesh()
-    hang.undergrowth(U_, g, ((-4.4, -4.4, 2.8, 36), (4.4, -4.6, 2.6, 34), (-7.6, 3.4, 3., 34), (9.5, 1.6, 3., 34), (1.8, -10.4, 2.6, 30), (-10.6, 5.2, 3., 26), (5.8, 2.4, 2.2, 22)), 44, (.72, .85, .62))
+    hang.undergrowth(U_, g, ((-4.4, -4.4, 2.8, 36), (4.4, -4.6, 2.6, 34), (-7.6, 3.4, 3., 34), (9.5, 1.6, 3., 34), (-10.6, 5.2, 3., 26), (5.8, 2.4, 2.2, 22)), 44, (.72, .85, .62))
     P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper on the islets", U_)
     P.put("GlowbedsTwo", 0, 0, 0, 0, "more of them", N)
     N = mesh.Mesh()
@@ -109,17 +109,20 @@ def outside():
     P.put("Glowbeds", 0, 0, 0, 0, "caps planted for lamps, that have spread", M, True)
     for i, (x, y, w_) in enumerate(spots[:7]):
         P.lights.append(dict(id=f"bed{i}", at=(x, y, float(g(x, y))+.5), radius=3.4, colour=[.62, .90, .82], strength=.20, why="the caps give a light of their own"))
-    M = mesh.Mesh()          # a fallen cap in rounds on the shore, where the giants have been
-    q = fungus.stem(.75, 5.0, 31, curve=.3, top="flat")
-    q.build(solid=False)
-    import trunk
-    hang.stained(q.M, (rk.FLESH,), 1., 7, low=0., foot=9.)
-    b, _ = trunk.lay(q.M, (0, 0, .30), 2.5, .02)
-    hang.mossy(b, 1., (rk.FLESH,), seed=12)
-    M.add(b)
-    P.put("Fallen", 2.6, -10.9, None, 0, "a stem that was knocked down, half sunk", M)
     F, G = mesh.Mesh(), lambda x, y: float(g(x, y))
-    A_, r_ = roots.great(F, [(4.8, -9.4, .42), (7.2, -8.8, .62), (9.8, -7.6, .30), (12.0, -6.4, -.5)], [.80, .76, .60, .40], rk.DEAD, sides=56, n=46, plies=3, strands=3, ends=(True, False), seed=61)          # a mossy trunk that fell across the shore
+    A_, r_ = roots.great(F, [(-1.9, -8.3, .62), (-.2, -9.4, .78), (1.9, -10.7, .66), (3.5, -11.7, .30)], [.74, .84, .80, .92], rk.DEAD, sides=60, n=50, plies=3, strands=3, ends=(True, False), seed=61)          # a mossy trunk that fell along the shore, its roots in the water
+    gr = rk.rng(65)
+    d_ = np.array([.84, -.54, 0])
+    for k_ in range(17):          # the spread of its roots, forked and gnarled, some up in the air and some down in the mud
+        b_ = k_*2.4
+        e_ = rk.unit(np.array([-d_[1], d_[0], 0])*math.cos(b_)+np.array([0, 0, 1.])*math.sin(b_)+d_*gr.uniform(.25, .9))
+        l_, w_ = gr.uniform(.9, 2.1), gr.uniform(.08, .19)
+        t_ = np.linspace(0, 1, 9)
+        L_ = np.array([3.3, -11.58, .42])+e_*(.35+l_*t_)[:, None]+np.stack([.16*np.sin(t_*6+k_), .16*np.cos(t_*7+k_), .12*np.sin(t_*8+2*k_)-.35*t_**2], 1)*t_[:, None]
+        rk.tube(F, rk.spline(L_, 15), [w_*1.5, w_, w_*.72, w_*.4, w_*.10], 9, rk.BARK, rk.DEAD*gr.uniform(.6, .95), tip=True)
+        for q_ in (3, 5, 6):
+            f_ = rk.unit(e_+gr.normal(0, .6, 3))*l_*gr.uniform(.25, .5)
+            rk.tube(F, rk.spline([L_[q_], L_[q_]+f_*.5+gr.normal(0, .05, 3), L_[q_]+f_-(0, 0, .1)], 7), [w_*.5, w_*.3, w_*.05], 6, rk.BARK, rk.DEAD*gr.uniform(.6, .95), tip=True)
     hang.green(F, A_[::3], r_[::3], 26, 62, .7, ("mat", "trails", "mat"), 1.0, (.66, .76, .40))
     gl = rk.rng(64)
     for k_, (i_, a_, l_, w_) in enumerate(((.18, .5, 2.6, .20), (.34, -.9, 2.0, .15), (.50, 1.4, 3.0, .22), (.62, -.3, 2.4, .16), (.80, .7, 3.4, .20))):          # limbs it broke off as it fell, grey and forked
@@ -139,6 +142,9 @@ def outside():
     hang.billets(F, (.9, -4.9, G(.9, -4.9)), (1, .3, 0), (4, 3, 2), .75, .075, 58)
     fungus.twigs(F, [(x, y, G(x, y)+.02) for x, y in ((4.8, -5.2), (-5.4, -3.2), (2.2, -9.0), (-7.0, 4.2), (7.4, .2))], 63, 9, 1.1, (.62, .54, .44))
     hang.mossy(F, 1., seed=8)
+    PD = mesh.Mesh()
+    hang.cushions(F, 120, (.10, .34), (rk.BARK,), up=.15, seed=7, drift_=.3, into=PD)
+    P.put("ShoreMoss", 0, 0, 0, 0, "moss on the trunk across the shore", PD, True)
     P.put("ShoreWood", 0, 0, 0, 0, "a mossy trunk across the shore, creels and split wood by the landing", F, True)
     P.put("Jetty", -5.2, -8.4, 0, -2.2, "the boatmen's landing", works.jetty([(0, 0), (6.6, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.7, start=True, seed=9))
     P.put("Boat", -10.2, -10.6, -.04, -1.2, "a river boat", works.boat(5.2, 1.35, .52, rk.WOOD, "smooth", rk.FIBRE, seed=3))

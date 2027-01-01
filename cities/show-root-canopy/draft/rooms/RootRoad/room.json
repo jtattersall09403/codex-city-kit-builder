@@ -680,9 +680,9 @@
    "id": "seep-1",
    "kind": "glow",
    "at": [
-    -3.0,
-    24.0,
-    -0.6
+    -1.4,
+    21.4,
+    -0.3
    ],
    "radius": 5.5,
    "colour": [
@@ -690,7 +690,7 @@
     0.7,
     0.36
    ],
-   "strength": 0.5,
+   "strength": 0.95,
    "shadow": false,
    "why": "sap that weeps through the wall"
   },
@@ -1149,7 +1149,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/dd350058c0b33b0c",
+   "id": "show-root-canopy/91b24dcb7a59dcd1",
+   "key": "ARGRcnKnotMossPads",
+   "mesh": "ARGRcnKnotMossPads",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/69c4b835a97c23d6",
    "key": "ARGRcnRoadDownWall",
    "mesh": "ARGRcnRoadDownWall",
    "type": "STAT",
@@ -1171,7 +1193,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/0a27233f67cc54ff",
+   "id": "show-root-canopy/2b9adf37ed7b851b",
    "key": "ARGRcnKnotBraid",
    "mesh": "ARGRcnKnotBraid",
    "type": "STAT",
@@ -1193,7 +1215,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/88358e2167c4e8c1",
+   "id": "show-root-canopy/b1f0a311ed79a48b",
    "key": "ARGRcnKnotSap",
    "mesh": "ARGRcnKnotSap",
    "type": "STAT",
@@ -1215,7 +1237,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/5621dd9a3176cca0",
+   "id": "show-root-canopy/b19bdb89f00654df",
    "key": "ARGRcnKnotFit",
    "mesh": "ARGRcnKnotFit",
    "type": "STAT",
@@ -1237,7 +1259,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/5b3e0c1a0e6ae477",
+   "id": "show-root-canopy/7fd33b932b86c29b",
    "key": "ARGRcnKnotHair",
    "mesh": "ARGRcnKnotHair",
    "type": "STAT",
@@ -1259,7 +1281,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/cee37350b52c46fb",
+   "id": "show-root-canopy/8081e77525357702",
    "key": "ARGRcnKnotMoss",
    "mesh": "ARGRcnKnotMoss",
    "type": "STAT",
@@ -1281,7 +1303,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/89d4e0dc5da458ad",
+   "id": "show-root-canopy/f954637f4353a419",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",
@@ -1303,7 +1325,7 @@
    "what": "gourds in a net"
   },
   {
-   "id": "show-root-canopy/0f54cbef451f91c7",
+   "id": "show-root-canopy/91a914391e4c8c28",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1325,7 +1347,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/91a914391e4c8c28",
+   "id": "show-root-canopy/30fe854384e83cae",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1347,7 +1369,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/30fe854384e83cae",
+   "id": "show-root-canopy/1704a5ab81dead36",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",

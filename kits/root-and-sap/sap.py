@@ -37,13 +37,13 @@ def pool(M, ring, z=0., seed=1, lip=True):
         w = min(.34, .16+.10*r)*(1+.35*np.sin(3*a+ph[0])+.25*np.sin(7*a+ph[1]))
         d = unit(P-c)
         o = np.array([1.5, .95, .45, .10, -.12])
-        h = np.array([-.03, .028, .050, .034, -.02])
+        h = np.array([-.03, .045, .075, .052, -.02])
         X = np.stack([np.concatenate([P+d*(w*k)[:, None], (z+v+.012*np.sin(9*a+ph[2])*(v > 0))[:, None]], 1) for k, v in zip(o, h)])
         N = unit(np.stack([np.concatenate([d*k, np.full((n, 1), 1.)], 1) for k in (.2, .4, .0, -.7, -.9)]))
         sheet(M, rk.MUD, X, X[..., :2]/2.4, N, np.array([.85, .80, .72, .50, .34])[:, None, None]*np.array([1., .86, .66])*np.ones((1, n, 1)))
     q = np.array([1.05, 1.03, .96, .86, .55, .25, .0])          # thick sap swells over its own edge, lobe by lobe
     lob = 1+.045*np.sin(11*a+ph[1])+.03*np.sin(19*a+ph[2])
-    X = np.stack([np.concatenate([c+(P-c)*(k*lob if k > .8 else np.full(n, k))[:, None], np.full((n, 1), z+v)], 1) for k, v in zip(q, (.0, .022, .042, .046, .040, .038, .038))])
+    X = np.stack([np.concatenate([c+(P-c)*(k*lob if k > .8 else np.full(n, k))[:, None], np.full((n, 1), z+v)], 1) for k, v in zip(q, (.0, .014, .026, .028, .024, .022, .022))])
     X[4:, :, 2] += .006*np.sin(X[4:, :, 0]*4+seed)*np.sin(X[4:, :, 1]*3.1)
     N = np.broadcast_to((0, 0, 1.), X.shape).copy()
     N[0, :, :2] = 1.6*unit(P-c)
@@ -109,7 +109,7 @@ def drips(M, pts, seed=1, long=.8, r=.05, find=True, skin=None):
             for m in range(33):
                 u = first+k*w*lobes[m]*np.array([math.cos(a[m])*1.3, math.sin(a[m]), 0])
                 z = over(u) if find and m < 32 else X[i, 0, 2]+v if find else first[2]
-                z = first[2] if z is None else min(max(z, first[2]-.5*k*w-.02), first[2]+.5*k*w+.02)
+                z = first[2] if z is None else min(max(z, first[2]-.16*k*w-.01), first[2]+.16*k*w+.01)
                 X[i, m] = u[0], u[1], z-v
             X[i, -1] = X[i, 0]
         N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+np.array([0, 0, -1e-7]))

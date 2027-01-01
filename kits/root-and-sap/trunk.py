@@ -56,7 +56,7 @@ class Trunk:
         for a_, z_, w_, h_ in s.burls:
             d = np.hypot(((a-a_+math.pi) % (2*math.pi)-math.pi)*s.r/w_, (z-z_)/(w_*1.5))
             knot = knot+h_*(np.exp(-d*d)-.55*np.exp(-(d*2.6)**2))          # a ring of bark round a healed hollow
-        return base*(1+swell*.5)+s.r*s.flute*s.ridge*(b-.6)*k+s.flare*b*low*k+(.030*s.r*fine+(.060 if s.near else .034)*min(s.r, 2.4)*s.furrow(a, zz)+knot)*s.ridge*(.35+.65*k)
+        return base*(1+swell*.5)+s.r*s.flute*s.ridge*(b-.6)*k+s.flare*b*low*k+(.030*s.r*fine+(.060 if s.near else .034)*getattr(s, 'deep', 1.)*min(s.r, 2.4)*s.furrow(a, zz)+knot)*s.ridge*(.35+.65*k)
 
     def furrow(s, a, z):
         """The deep cracks of old bark: ridges that run up the trunk, part and join. -1 in a crack, up to .5 on a ridge."""

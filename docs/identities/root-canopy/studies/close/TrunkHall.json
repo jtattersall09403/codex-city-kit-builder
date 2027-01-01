@@ -5,10 +5,10 @@
   "trunk-hall.jpg"
  ],
  "renders_sha": [
-  "76e65184277b4b135a2d33f49e4c3e0897411e9cdfbc8ea31ed365904c95729c"
+  "aeba13da8d9d5aca3c58d8a8786115c2c3cbcad2a277fb9985d74fd3f5990d72"
  ],
  "whole": {
-  "says": "Close; study has full shelves and bench tops, hides and herbs on the walls and a roped roof hatch; ours is emptier, with a flat hatch panel.",
+  "says": "architecture, floor and surfaces match the study's finish; ours is poorer in fullness: shelves and benches half empty, hung wall goods sparse, ceiling hatch a flat disc",
   "score": 88
  },
  "squares": [
@@ -16,57 +16,57 @@
    "square": "A1",
    "shows": "grained curved wood vault with moulded rib",
    "ours": [
+    0.5,
     0,
-    0,
-    2.5,
+    3.4,
     3.3
    ],
    "render": 1,
-   "there": "grained vault and rib",
-   "says": "Near equal; study grain has deep dark gouges and the rib is a moulded, banded timber, ours smoother.",
-   "score": 92
+   "there": "grained vault and a barked log rib",
+   "says": "study richer: rib has cut channels and dowels, grain has deep rippled relief; ours rib is a faceted polygonal log and the vault is flatter with faint stepped patch seams",
+   "score": 90
   },
   {
    "square": "A2",
    "shows": "moulded ribs, roof hatch with ropes, window port, lanterns",
    "ours": [
-    2.3,
-    0,
-    5.2,
-    3.6
+    2.1,
+    0.6,
+    5.5,
+    4.5
    ],
    "render": 1,
-   "there": "ribs, hatch disc, lanterns",
-   "says": "Arches as rich; study hatch is a deep opening with frame and rope bracing, ours a flat faceted panel.",
-   "score": 87
+   "there": "timber ribs, flat hatch disc, lanterns, sliver of window",
+   "says": "study richer: hatch is a deep opening with rope bracing and iron-dark rim, ribs moulded; ours hatch is a flat translucent-looking disc with no ropes",
+   "score": 86
   },
   {
    "square": "A3",
    "shows": "roof hatch with rope bracing, lantern, ribs, window",
    "ours": [
-    4.8,
-    0,
-    7.5,
-    3.3
+    4.6,
+    0.6,
+    7.8,
+    4.5
    ],
    "render": 1,
-   "there": "hatch disc, lantern, ribs",
-   "says": "Study richer at the hatch: dark depth, ropes, beam; ours a flat faint polygon on the vault.",
-   "score": 85
+   "there": "hatch disc, lanterns, ribs, leaf window",
+   "says": "study richer in the hatch (depth, ropes, bracing); ours hatch is a flat disc; lanterns, ribs and window are as good",
+   "score": 88
   },
   {
    "square": "A4",
    "shows": "grained vault and moulded rib",
    "ours": [
-    7.5,
+    6.9,
     0,
-    10,
-    3.3
+    9.9,
+    3.4
    ],
    "render": 1,
-   "there": "grained vault and rib",
-   "says": "Near equal; ours rib has hard facet kinks and the grain lacks the study's dark slits.",
-   "score": 92
+   "there": "vault with log rib",
+   "says": "near equal grain and rib; ours rib silhouette is faceted and the vault surface slightly flatter",
+   "score": 94
   },
   {
    "square": "B1",
@@ -74,112 +74,112 @@
    "ours": [
     0,
     4.3,
-    2.5,
-    7.2
+    2.4,
+    7.0
    ],
    "render": 1,
-   "there": "tool rail, shelf top with a smooth lozenge dish",
-   "says": "Study richer: lidded basket, turned billet, figures on the top; ours one smooth lozenge on a bare top, though the tool rail above is good (masks left out).",
-   "score": 80
+   "there": "shelf top with pots, pegged tool rail behind",
+   "says": "study richer: two full tool racks under the shelf, basket and turned billet on top; ours under-shelf is a dim row of identical handles and the top holds only plain bodies",
+   "score": 87
   },
   {
    "square": "B2",
    "shows": "bow frame with staves and pegged pieces, table and stools beyond",
    "ours": [
     2.6,
-    3.9,
-    5,
-    7.2
+    4.0,
+    5.4,
+    7.8
    ],
    "render": 1,
-   "there": "stave rack on poles, table and stool",
-   "says": "Rack with lashings nearly as rich; study has strung bows and pegged pieces on a solid figured board.",
-   "score": 89
+   "there": "lashed stave rack with table, stool and back wall beyond",
+   "says": "both rich; ours staves are thin uniform rods against the study's shaped bows with wraps and pegged cross pieces",
+   "score": 93
   },
   {
    "square": "B3",
    "shows": "hung hides and herbs, furred bed, tall jar, bench with bowl and stick cup, masks",
    "ours": [
-    5,
-    3.8,
-    7.3,
-    7.2
+    5.2,
+    4.0,
+    8.0,
+    6.9
    ],
    "render": 1,
-   "there": "bed, bench with candles, rope tool hank",
-   "says": "Study richer: hung hides and herbs, furs on the bed, tall jar, bowl and stick cup; ours a nearly bare far wall and flat plain pads.",
-   "score": 78
+   "there": "bed, bench with pot and candle, jar, tool rail, back wall",
+   "says": "study far fuller: fur-covered bed, hung hides and herbs on a line along the wall, tall jar, bench with tools; ours bed is flat pads, the far wall is bare and the bench holds one pot",
+   "score": 80
   },
   {
    "square": "B4",
    "shows": "tool board, staves, basket, rope line with herb bunches and stakes",
    "ours": [
-    7.2,
-    3.3,
+    7.4,
+    3.4,
     10,
-    6.8
+    6.9
    ],
    "render": 1,
-   "there": "tool rail, herb bunches on the post, staves",
-   "says": "Study richer: framed tool board and a rope line hung with several dried bunches and tied stakes; ours has no hanging line and flat leaf-card bunches.",
-   "score": 80
+   "there": "tool rail, staves, herb bunches on post",
+   "says": "study richer: rope line with varied dry bunches, roots and bound stakes, framed tool board; ours is a row of near-identical tools and stretches of bare plank",
+   "score": 89
   },
   {
    "square": "C1",
    "shows": "shelves packed with chisels, mallets, blocks, baskets",
    "ours": [
     0,
-    6.3,
-    2.5,
-    10
+    6.5,
+    2.4,
+    9.9
    ],
    "render": 1,
-   "there": "shelves with candles, green lump, flat boards",
-   "says": "Study much richer: shelves packed with chisels, mallets, blocks and baskets; ours sparse, with a plain pale green lump that reads as nothing and dim tools lost in the back.",
-   "score": 64
+   "there": "three shelves with few things",
+   "says": "study shelves are packed with chisels, mallets, stacked blocks and baskets; ours are mostly empty board with flat slabs, among them a flat orange-brown plate with a teal blotch that reads as a placeholder",
+   "score": 70
   },
   {
    "square": "C2",
    "shows": "shelf end, stave basket, frame foot, shavings, woven mat",
    "ours": [
-    2,
+    1.9,
     6.8,
-    4.8,
+    4.5,
     10
    ],
    "render": 1,
-   "there": "shelf end, stave basket, frame foot, shavings, mat",
-   "says": "Near equal; study has a second basket and offcuts on the shelf end, ours bare shelf boards; mat, basket and shavings as good.",
+   "there": "shelf end, stave basket, frame foot, shavings, woven mat",
+   "says": "basket and mat are as good or better; ours shelf end is empty and the shavings are separate uniform curls",
    "score": 91
   },
   {
    "square": "C3",
    "shows": "shavings heaps, two stools, bench legs, basket",
    "ours": [
-    5.2,
+    5.5,
     6.5,
-    8.2,
+    8.6,
     10
    ],
    "render": 1,
-   "there": "shavings heaps, stools, bench legs",
-   "says": "Equal: heaps, curls, stools and boards as rich as the study.",
-   "score": 97
+   "there": "shavings heaps, stools, bench legs, basket",
+   "says": "near equal; ours big heap sits on a flat orange patch and its curls are larger, uniform cards",
+   "score": 92
   },
   {
    "square": "C4",
    "shows": "bench top with bound reed bundle, handled tools, offcuts, vice",
    "ours": [
-    7.4,
+    7.3,
     6.5,
     10,
-    9.8
+    9.9
    ],
    "render": 1,
-   "there": "bench with candle, few tools, stacked timber, stool",
-   "says": "Study richer on the bench top: bound reed bundle, handled tools, offcuts; ours mostly bare with a candle and a flat white strip.",
-   "score": 82
+   "there": "bench edge with candles, a few tools, timber on the lower rail, stool",
+   "says": "study bench top has bound reed bundle, vice, handled tools and offcuts; ours is a long near-bare plank with a flat rust-coloured strip and two candles",
+   "score": 79
   }
  ],
- "whole_sha": "bb13edb1ecb42c886a966db87907c1e2135e6d0b55d95231d8202ada080a6df8"
+ "whole_sha": "876d4d81f4fd0c4d6c5b6f0cb2eab7f1d2da66cbd1ea5a534caaa4bbf9cc306b"
 }

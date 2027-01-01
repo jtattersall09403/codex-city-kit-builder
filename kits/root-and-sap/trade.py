@@ -353,9 +353,9 @@ def awning(w=3.6, d=3., seed=1, high=2.35):
     N = np.where(N[..., 2:] < 0, -N, N)
     v0, v1 = strand.rise(rk.DYES, "hide")
     px, py = np.floor(np.clip(u, 0, .999)*4).astype(int), np.floor(np.clip(v, 0, .999)*3).astype(int)          # one skin beside another, each of its own beast
-    own = np.random.default_rng(seed+5).uniform(.68, 1.08, (3, 4))[py, px]
+    own = np.random.default_rng(seed+5).uniform(.86, 1.04, (3, 4))[py, px]
     fu, fv = (np.clip(u, 0, .999)*4) % 1, (np.clip(v, 0, .999)*3) % 1
-    lap = 1-.30*np.exp(-(np.minimum(fu, 1-fu)/.07)**2)-.30*np.exp(-(np.minimum(fv, 1-fv)/.08)**2)
+    lap = 1-.22*np.exp(-(np.minimum(fu, 1-fu)/.07)**2)-.30*np.exp(-(np.minimum(fv, 1-fv)/.08)**2)
     c = (own*lap*(.86+.16*np.sin(u*7+ph[5])*np.sin(v*6)))[..., None]*np.array([.98, .78, .56])
     UV = np.stack([.25*(np.clip(u, 0, 1)*4*.96+.02), v0+(v1-v0)*(.06+.88*np.abs(((np.clip(v, 0, 1)*3+1) % 2)-1))], -1)
     for k in (1, -1):

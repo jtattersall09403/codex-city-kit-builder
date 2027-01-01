@@ -5,166 +5,181 @@
   "egg-gallery.jpg"
  ],
  "renders_sha": [
-  "5eebd273581e90531ab64a4522d6b2305694033b0e99f7659e025cd19c2dda06"
+  "ce189496226be11e03f2e2c1b710ecab5c8f522f7999a25d2590a374f8d14b28"
  ],
  "whole": {
-  "says": "Study richer: deep rootlet mat over mossy stony walls and wet glossy roots; ours is matte, with bare rods and floating lumps over a flat dark grain wall.",
-  "score": 78
+  "says": "great root, nests and baskets hold up; ours is poorer in the back wall (flat, sparse, straight rootlets), the dry uniform floor and the flat pool",
+  "score": 83
  },
  "squares": [
   {
    "square": "A1",
    "shows": "cord with hanging strings of shells and beads over dense rootlets and thick twisted roots",
    "ours": [
-    2.3,
+    3.6,
     0,
-    4.6,
+    6.1,
     2.8
    ],
    "render": 1,
-   "there": "bead strings on cords, rootlets, stones, leaf tufts",
-   "says": "Study richer: beads of many sizes and colours and a dense rootlet mat; ours has tiny identical beads, stones floating loose on the strings, a bare plank and a flat grain wall behind.",
-   "score": 72
+   "there": "cord with strings of beads and pale lumps between roots",
+   "says": "study strings are thick, varied shells and coloured beads over a dense mat of rootlets; ours strings are hair-thin, the pale lumps look like floating pebbles and the back wall is flat",
+   "score": 80
   },
   {
    "square": "A2",
    "shows": "bones hung among twisted roots, mossy earth and fine rootlets, small shell string",
    "ours": [
-    4.2,
+    2.3,
     0,
-    6.4,
-    2.8
+    4.6,
+    3.4
    ],
    "render": 1,
-   "there": "bead strings, pale lumps, roots on a dark wall",
-   "says": "Study richer: mossy earth with fine branching rootlets in depth; ours shows faceted pale lumps hanging in the air, wire-straight twigs and a flat near-black wall.",
-   "score": 68
+   "there": "hung amber-coloured bone shape, roots, moss tufts, pale stones",
+   "says": "study has two clear bones, mossy earth and fine rootlets; ours bone reads as a resin drip, moss is separate tufts and stones stick on a flat wood-grain wall",
+   "score": 77
   },
   {
    "square": "A3",
    "shows": "dense mat of branching rootlets over twisted roots, bones hung",
    "ours": [
-    6,
+    5.0,
     0,
-    8,
-    3.3
+    7.5,
+    3.4
    ],
    "render": 1,
-   "there": "twisted roots and sticks, bead cord, dark wall",
-   "says": "Study richer: a dense mat of branching rootlets over twisted roots; ours has straight flat tapered sticks with gaps onto one flat wall texture.",
-   "score": 66
+   "there": "twisted roots and straight sticks, cord with strings",
+   "says": "study is a dense mat of branching rootlets over thick roots; ours is straight unbranched rods on a flat dark wood-grain wall",
+   "score": 72
   },
   {
    "square": "A4",
    "shows": "forked rootlets, great slanting root, mossy soil with set pebbles, a bone",
    "ours": [
-    7.8,
+    7.3,
     0,
     10,
     3.8
    ],
    "render": 1,
-   "there": "twisted roots, stick twig, dark wall, few pale lumps",
-   "says": "Study richer: forked rootlets, moss, soil with set pebbles; ours has no rootlets, moss or soil, only crossing rods on a flat wood-grain sheet with lumps stuck on.",
-   "score": 66
+   "there": "twisted roots over flat wall",
+   "says": "study has forked rootlets, mossy soil with set pebbles and a great slanting root; ours has smooth repeating roots, no fine rootlets and a bare wood-grain wall",
+   "score": 68
   },
   {
    "square": "B1",
    "shows": "rooty wall with stone, woven basket with fern, worn stool, folded cloth, bowls, lamp",
    "ours": [
-    0.9,
-    4.1,
-    3.3,
-    6.8
+    0,
+    3.4,
+    3.0,
+    7.4
    ],
    "render": 1,
-   "there": "patterned basket, small fern baskets, nest edge",
-   "says": "Basket weave and ferns as good; study richer in the wall behind (stone, moss, hanging rootlets), which in ours is plain dark grain.",
-   "score": 86
+   "there": "patterned basket, small baskets, potted fern, chest, wall",
+   "says": "baskets are very fine; study wall is rooted and mossy with a set stone and hanging rootlets, ours wall is flat and dark and the corner thinner",
+   "score": 85
   },
   {
    "square": "B2",
    "shows": "egg nests of grass ringed with pebbles, mossy wall, roots, bowls",
    "ours": [
     2.4,
-    4.5,
-    4.9,
-    7
+    4.4,
+    4.8,
+    7.1
    ],
    "render": 1,
-   "there": "two egg nests with pebble rings",
-   "says": "Straw as rich as the study; ours eggs visibly faceted, pebbles uniform pale, and no mossy wall behind.",
-   "score": 84
+   "there": "egg nests of grass ringed with stones, fern basket",
+   "says": "nests as rich; ours wall behind is nearly black and flat where the study has moss and rootlets",
+   "score": 91
   },
   {
    "square": "B3",
    "shows": "egg nest with pebble ring before the great furrowed root",
    "ours": [
-    4.5,
-    4.4,
-    7,
-    6.8
+    4.6,
+    4.2,
+    7.0,
+    6.9
    ],
    "render": 1,
    "there": "egg nest with pebble ring before the great root",
-   "says": "Near equal nest; study pebbles vary in size and colour and have leaves among them; ours eggs faceted, pebbles spaced evenly and alike.",
-   "score": 85
+   "says": "as rich; ours nest is a flat-topped straw drum and the pebbles are uniform white",
+   "score": 93
   },
   {
    "square": "B4",
    "shows": "great root with furrowed wet grain and a wrapping root, wall behind",
    "ours": [
-    7,
-    3.5,
+    6.4,
+    3.2,
     10,
-    6.8
+    7.0
    ],
    "render": 1,
-   "there": "great root with wrapping strand",
-   "says": "Study richer: deep long furrows and wet sheen; ours one matte, busy repeated grain with little relief and a smooth outline.",
-   "score": 82
+   "there": "great furrowed root with wrapping root",
+   "says": "grain and form as rich but dry and one even orange; the wall behind is sticks on flat black",
+   "score": 91
   },
   {
    "square": "C1",
    "shows": "wet mud floor, stool legs, clay pot, lamp stone",
-   "ours": null,
+   "ours": [
+    0,
+    6.4,
+    2.8,
+    10
+   ],
    "render": 1,
-   "there": "",
-   "says": "Not counted: bare floor, and stool, pot and lamp are loose things.",
-   "score": null
+   "there": "litter floor, chest end, black root lines",
+   "says": "study floor is wet mud with pale root threads and sheen; ours is an even dry straw speckle with a few black wire-like strips",
+   "score": 80
   },
   {
    "square": "C2",
    "shows": "wet mud floor with root lines, edge of amber pool",
-   "ours": null,
+   "ours": [
+    2.4,
+    6.7,
+    5.1,
+    10
+   ],
    "render": 1,
-   "there": "",
-   "says": "Not counted: bare floor ground.",
-   "score": null
+   "there": "litter floor, nest pebbles, pool edge",
+   "says": "study floor has raised pale roots, wet dark patches and amber runs; ours is one uniform speckle",
+   "score": 80
   },
   {
    "square": "C3",
    "shows": "thick amber pool with lumpy rim and amber runs over a rooted floor",
    "ours": [
-    4.6,
+    4.5,
+    7.0,
     7.2,
-    6.8,
-    9.5
+    9.7
    ],
    "render": 1,
-   "there": "amber pool sunk in the floor",
-   "says": "Study richer: thick rounded lumpy rim and amber runs spilling over the floor; ours a thin flat sheet with a jagged straight-sided polygon edge, dotted, no drips.",
-   "score": 76
+   "there": "flat amber pool",
+   "says": "study pool is thick with a rounded lumpy rim and amber runs; ours is a thin flat sheet with a jagged polygon outline in a soft hollow",
+   "score": 73
   },
   {
    "square": "C4",
    "shows": "squared wet timber in front, left out by the builder's notes",
-   "ours": null,
+   "ours": [
+    7.2,
+    6.8,
+    10,
+    10
+   ],
    "render": 1,
-   "there": "",
-   "says": "Not counted: the squared timber, left out by the builder's notes.",
+   "there": "great root and floor in front",
+   "says": "not counted: the study's squared timber is left out by the builder's notes",
    "score": null
   }
  ],
- "whole_sha": "901234b2af63d6def976083959609bae6119bbda09f32200396d12d61171066b"
+ "whole_sha": "24cc6172ac6fd36e8fad4355562ee40fb5fe75946055f489683eaee1e02c57f3"
 }

@@ -72,15 +72,15 @@ class Lodge:
             for u in (0., 1.):
                 cover.verge(M, lambda u_, t, k=side: s.roof(u_, t, k), u, FIBRE, .20, SEDGE*.8, 9)
         for side in (-1, 1):          # poles laid over the sedge and tied down through it, and the stems that wind and birds have pulled out
-            for t_ in (.30, .62):
-                pole = np.array([s.roof(u, t_, side, .20) for u in np.linspace(.01, .99, 9)])
+            for t_ in (.20, .44, .68, .90):
+                pole = np.array([s.roof(u, t_, side, .37) for u in np.linspace(.01, .99, 9)])
                 tube(M, pole+s.g.uniform(-.02, .02, pole.shape), [.036, .032, .026], 6, STRAND, LIVE*s.g.uniform(.62, .8), tip=True)
                 for j in range(1, 8):
                     hang.bound(M, pole[j], pole[j]-pole[j-1], .040, 3, .012, .6, 7)
-            for u in np.linspace(.07, .93, 6):
-                q = np.array([s.roof(u+.012*math.sin(i*3+u*9), t_, side, .235) for i, t_ in enumerate(np.linspace(.05, .94, 7))])
+            for u in np.linspace(.05, .95, 8):
+                q = np.array([s.roof(u+.012*math.sin(i*3+u*9), t_, side, .40) for i, t_ in enumerate(np.linspace(.04, .96, 9))])
                 tube(M, q, [.034, .030, .024], 5, STRAND, LIVE*s.g.uniform(.6, .85), tip=True)
-            for i in range(340):
+            for i in range(180):
                 u, t_ = s.g.uniform(.01, .99), s.g.random()**1.3*.93
                 p, d = s.roof(u, t_, side, .15), s.roof(u, max(t_-.05, 0), side, .15)
                 e = unit(p-d)
@@ -88,7 +88,9 @@ class Lodge:
                 o = o if o[2] > 0 else -o
                 l = s.g.uniform(.20, .50)
                 rk.wand(M, [p, p-e*l*.55+o*l*.14, p-e*l+o*l*s.g.uniform(.05, .45)+(s.g.uniform(-.10, .10), 0, 0)], [.011, .010, .003], row="reed", sides=3, col=SEDGE*s.g.uniform(.65, 1.15))
-        cover.ridge(M, [s.roof(u, 1., 1, .05) for u in np.linspace(0, 1, 9)], FIBRE, r=.17)
+        cover.ridge(M, [s.roof(u, 1., 1, .16) for u in np.linspace(0, 1, 9)], FIBRE, r=.24)
+        for u in np.linspace(.03, .97, 15):          # the roll along the ridge, bound every two feet
+            hang.bound(M, s.roof(u, 1., 1, .16), (1., 0, 0), .255, 4, .014, .6, 12)
         for e in (-1, 1):
             x = e*s.l/2
             s.canes(M, (x, -s.w/2), (x, s.w/2), .02, s.gable(x))
@@ -151,9 +153,12 @@ class Lodge:
             for k in half:
                 P = [np.array([x, k*(s.w/2+(.05 if not inside else -.06)), -.4 if not inside else 0]), np.array([x, k*(s.w/2+(.05 if not inside else -.06)), s.o])]
                 P += [s.roof((x/(s.l/2+.35)+1)/2, t, k, -.24 if inside else -.13) for t in (.2, .4, .6, .8, 1.)]
-                tube(M, spline(P, 11), [.07, .058, .045], 6, STRAND, LIVE*s.g.uniform(.65, .9), tip=False)
+                tube(M, spline(P, 11), [.085, .074, .060] if inside else [.07, .058, .045], 7 if inside else 6, STRAND, LIVE*s.g.uniform(.65, .9), tip=False)
                 if inside:
-                    decks.lash(M, P[1], (0, 0, 1.), .06, 4)
+                    decks.lash(M, P[1], (0, 0, 1.), .078, 4)
+                    Y_ = spline(P, 11)
+                    for j_ in (4, 6, 8):          # bound to the battens where they cross
+                        hang.bound(s.weave, Y_[j_], Y_[j_+1]-Y_[j_-1], .078, 4, .013, .8, 8)
 
     def inside(s):
         """The room: canes with the light between them, sedge overhead, a floor of split boards under mats."""
@@ -176,7 +181,7 @@ class Lodge:
                 rk.wand(s.weave, [q, q+(g_.uniform(-.09, .09), k*g_.uniform(-.04, .16), -g_.uniform(.05, .22))], [.008, .003], row="reed", sides=3, col=g_.uniform(.6, 1.1))
         day = np.array([.62, .60, .55])
         for a, b, zt in (((-s.l/2, s.w/2), (s.l/2, s.w/2), s.o+.35), ((s.l/2, s.w/2), (s.l/2, -s.w/2), s.gable(1)), ((-s.l/2, -s.w/2), (-s.l/2, s.w/2), s.gable(1)), ((s.l/2, -s.w/2), (dw/2+.1, -s.w/2), s.o+.35), ((-dw/2-.1, -s.w/2), (-s.l/2, -s.w/2), s.o+.35)):
-            s.canes(M, a, b, .0, zt, gap=.088, near=s.weave)
+            s.canes(M, a, b, .0, zt, gap=.074, near=s.weave)
             a_, b_ = np.array(a, float), np.array(b, float)          # the day behind them: a hide-pale skin that glows
             f = unit(b_-a_)
             o = np.array([f[1], -f[0]])*-1 if False else unit((a_+b_)/2)*.09

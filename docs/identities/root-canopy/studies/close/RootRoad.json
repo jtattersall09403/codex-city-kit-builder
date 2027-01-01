@@ -5,11 +5,11 @@
   "root-inside.jpg"
  ],
  "renders_sha": [
-  "9c4e44a1ece35f8b55bdf95acbaa98c8220fab4ea415d78d2b02fd1315d0044f"
+  "2e87b77a6efc44978cf1d7ac813f48581a8b9ff97774d5dc94777717bdda0f4f"
  ],
  "whole": {
-  "says": "the ringed way and rooted hall read well, but the near tube is smooth stretched-grain ribbing with little moss, root or wetness; sap and pools are flat; hall emptier",
-  "score": 52
+  "score": 52,
+  "says": "Ours has the ribbed way, the braided pillars, sap and pools, but the near walls and vault, most of the frame, are blurred stretched grain with little relief, stick-like twigs, no moss or wet gloss; pools and sap look like flat orange cut-outs. Model bark relief and buttress feet first."
  },
  "squares": [
   {
@@ -22,37 +22,37 @@
     3.3
    ],
    "render": 1,
-   "there": "ribbed bough, a few limp leaf strands and a black clump",
-   "says": "study has deep furrows, moss, wet gloss and forked hair roots; ours is a smooth sweep with stretched grain, clump reads as a black blot",
-   "score": 45
+   "there": "flat wall of striped grain with two thin angular twigs and a stub",
+   "says": "Study richer: deep ribs, cracked bark, moss and hanging roots; ours is a flat stretched grain print with stiff wire twigs. Model ridged ribs, add moss, wet gloss and tapering hanging roots.",
+   "score": 42
   },
   {
    "square": "A2",
    "shows": "arched bark ribs with moss, thick sap curtain with long strings from a wound, hair roots",
    "ours": [
-    2.5,
-    0,
-    5,
-    3.3
+    3.8,
+    0.4,
+    6.4,
+    4.4
    ],
    "render": 1,
-   "there": "arch ribs with three leaf strands, thin sap at bottom edge",
-   "says": "study has knotted mossy bark and a thick sap curtain from a wound; ours is plain smooth ribs, sap is a few thin threads set far behind",
-   "score": 42
+   "there": "grain-striped lintel with smooth sap drips and twisted pillars behind",
+   "says": "Study richer in arched ribs, moss, hair roots and glossy translucent sap; ours sap is opaque smooth plastic under a flat-textured band. Make the sap translucent with highlights and strings from a wound, rib the arch.",
+   "score": 55
   },
   {
    "square": "A3",
    "shows": "crotch where arches branch, cracked bark, fine roots, sap drips",
    "ours": [
-    5,
-    0,
-    7.5,
-    3.3
+    6,
+    0.3,
+    8.5,
+    3.6
    ],
    "render": 1,
-   "there": "arch ribs with vines and a fern",
-   "says": "study has a branching crotch, cracks, fine roots; ours is parallel smooth bands with grain only",
-   "score": 48
+   "there": "grain wall with a few sticks and the top of the sap drips",
+   "says": "Study has a branching crotch of arches in deep relief; ours is a nearly flat printed surface with thin bent wires. Model branching boughs, cracks and fine roots.",
+   "score": 38
   },
   {
    "square": "A4",
@@ -64,65 +64,65 @@
     3.3
    ],
    "render": 1,
-   "there": "bough with four vine strands, a sawtooth seam at right",
-   "says": "study has angled mossy bough with wet cracks; ours has stretched grain and a stepped seam",
-   "score": 45
+   "there": "flat grain wall with one curved ridge and wire twigs",
+   "says": "Study has an angled ribbed mossy bough with roots; ours is a blurred swirl texture with no relief and stick twigs. Model the bough in relief, sharpen the bark, add moss and roots.",
+   "score": 32
   },
   {
    "square": "B1",
    "shows": "deep furrowed wall, creeping mossy vines on bark, worn lip of opening, hair roots",
    "ours": [
-    0,
+    0.2,
     3.3,
-    2.5,
+    3,
     6.6
    ],
    "render": 1,
-   "there": "flat trunk wall with two vines and a leaf tuft",
-   "says": "study has deep fissures, moss, creeping vines, drips; ours is a flat plank-grained surface with almost no relief",
-   "score": 35
+   "there": "flat wall with faceted branch strips stuck on it",
+   "says": "Study has deep furrows, creeping mossy vines and a worn lip; ours has blurred grain and flat faceted branch strips crossing each other. Furrow the wall, round and taper the vines, add moss.",
+   "score": 42
   },
   {
    "square": "B2",
    "shows": "twisted braided root pillar, wattle screen, jars, sap drips",
    "ours": [
+    3,
     2.8,
-    3.4,
-    4.8,
-    6.6
+    4.9,
+    7
    ],
    "render": 1,
-   "there": "woven screen, arched way, single trunk",
-   "says": "screen readable and arch good, but trunk is barely twisted and joins are smooth; study braid is far deeper",
-   "score": 52
+   "there": "twisted pillar, wattle screen, dark doorway, sap",
+   "says": "Pillar and screen are there, but ours lacks jars and depth, bark is a smooth streaked texture and roots hang as flat sticks. Add cracked bark relief, moss, goods by the screen.",
+   "score": 66
   },
   {
    "square": "B3",
    "shows": "two braided roots wound tight, moss, sap seam, woven screen, moss bed",
    "ours": [
-    4.4,
-    2.5,
-    6.4,
-    6.6
+    4.7,
+    2.7,
+    6.9,
+    7.2
    ],
    "render": 1,
-   "there": "one twisted trunk, sap window behind, ivy flecks, stair",
-   "says": "study two tight braids with deep grooves and moss; ours shallow spiral; sap mass behind reads as a flat orange cut-out",
-   "score": 55
+   "there": "twisted pillar with root foot and log stair",
+   "says": "Twist and foot are well formed; study adds tight braids with cracks, moss, sap seam and a dressed bed nook. Add bark depth between strands, moss and sap seam.",
+   "score": 68
   },
   {
    "square": "B4",
    "shows": "gnarled ribbed wall with sap seeping down a wound, hanging roots",
    "ours": [
-    6.6,
-    3.3,
-    9,
-    6.6
+    6.4,
+    2.3,
+    8.4,
+    5.8
    ],
    "render": 1,
-   "there": "flat grained wall with one vine",
-   "says": "study gnarled ribs, sap seep, hanging roots; ours a smooth flat slab",
-   "score": 30
+   "there": "flat grain wall with forked sticks, a stair behind",
+   "says": "Study has a gnarled ribbed jamb with glowing sap wound; ours is a flat textured face with thorn-like stick twigs. Rib the jamb and add the sap wound and natural roots.",
+   "score": 42
   },
   {
    "square": "C1",
@@ -134,52 +134,52 @@
     10
    ],
    "render": 1,
-   "there": "smooth flared trunk foot",
-   "says": "study buttress roots with wet furrows and moss; ours smooth folded sheet with stretched grain, no roots into floor",
+   "there": "vertical streaked wall reaching the floor with thin sticks",
+   "says": "Study has a great buttress foot spreading into mossy wet roots; ours is a straight streaked wall with no foot at all. Flare the jambs into buttress roots running over the floor, add moss and gloss.",
    "score": 32
   },
   {
    "square": "C2",
    "shows": "floor of moss and earth, roots crossing, sap pools in worn rims, bowl under drip",
    "ours": [
-    2.8,
-    6.4,
-    5,
-    9.6
+    2.9,
+    6.6,
+    5.4,
+    9.9
    ],
    "render": 1,
-   "there": "flat floor with two sap patches and flat leaf cards",
-   "says": "study rimmed glossy pools, crossing roots, moss mounds; ours pools are flat cut-out shapes with leaf cards over them, floor flat",
-   "score": 40
+   "there": "flat litter floor with cut-out sap patches and root ends",
+   "says": "Study floor has crossing roots, moss mounds, pools in worn rims and a bowl; ours is flat with sharp-edged orange decals and a few tufts. Sink pools into rims, run roots across, add moss relief and bowls.",
+   "score": 45
   },
   {
    "square": "C3",
    "shows": "pillar foot gripping floor, bowl under a sap drip, wet pools, twigs",
    "ours": [
-    4.6,
-    5.8,
+    4.4,
+    6,
     7,
-    9.2
+    8.6
    ],
    "render": 1,
-   "there": "trunk roots and one large flat sap patch",
-   "says": "study rimmed wet pools, mossy root feet, drip into bowl; ours roots are good but pool is a flat paper shape with no rim, angular root stub",
-   "score": 45
+   "there": "pillar root toes over large flat sap pools",
+   "says": "Root toes are good form; pools are flat sharp-cut sheets, no bowl under a drip, no twigs or moss at the grip. Rim the pools, add bowl, drip, moss and litter.",
+   "score": 60
   },
   {
    "square": "C4",
    "shows": "mossy buttress root sweeping down into floor, wet gloss",
    "ours": [
-    6.8,
+    6.9,
     6.6,
     9.6,
     10
    ],
    "render": 1,
-   "there": "flat wall with a pointed notch at the foot",
-   "says": "study mossy buttress root sweeping into floor; ours a flat slab with stretched grain and faceted gap",
-   "score": 28
+   "there": "streaked upright wall with thin sticks",
+   "says": "Study has a mossy buttress sweeping into the floor; ours is a vertical streaked plank-like face that meets nothing. Add the sweeping buttress with moss and gloss.",
+   "score": 32
   }
  ],
- "whole_sha": "5a1fa0f5f3a13584359285e5b9cfda5f62a33badc9ac109a41ce84aec59cfc12"
+ "whole_sha": "eda2653d4553710ecb2e401ac6417b36070790e40a5b9541439e3774cc431e23"
 }

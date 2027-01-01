@@ -60,6 +60,9 @@ def outside():
     hang.hair(a, top[:, :3]-(0, 0, .95), .95, 46, 1.5, 22, rk.LIVE)
     crown.vines(a, [p_-(0, sd*.8, 1.0) for p_ in top[2:-2] for sd in (-1, 1)], 2, 1.8, 23)
     hang.mossy(a, 1., seed=3)
+    PD = mesh.Mesh()
+    hang.cushions(a, 115, (.10, .36), up=.05, seed=3, into=PD, keep=lambda p: not (abs(p[1]) < .75 and p[2] > 1.))
+    P.put("ArchMoss", -1.2, -2.0, .55, .08, "moss on the flanks of the arch", PD, True)
     P.put("Arch", -1.2, -2.0, .55, .08, "the root's great hump, steps pared along its back", a, True)
     M = mesh.Mesh()          # it goes under and comes up again, and so into the bank
     A_, r_ = roots.great(M, [(6.0, -1.0, -1.6), (8.6, .2, .4), (11.2, 1.0, 1.0), (13.8, .8, .2), (16.4, 0, -1.2)], [.95, .95, .85, .7, .5], seed=6, strands=5)
@@ -69,6 +72,9 @@ def outside():
     hang.hair(M, A_, r_, 30, .9, 5, rk.LIVE, floor=1.)
     roots.great(M, [(-17.5, 1.5, -.6), (-17.6, 4.5, 1.4), (-17.4, 8.0, 3.6), (-16.0, 11.5, 3.2)], [.5, .5, .5, .45], seed=8, strands=2, sides=10)
     hang.mossy(M, 1., seed=4)
+    PD = mesh.Mesh()
+    hang.cushions(M, 90, (.10, .36), up=.20, seed=4, into=PD)
+    P.put("RunsMoss", 0, 0, 0, 0, "moss on the root where it runs", PD, True)
     P.put("Runs", 0, 0, 0, 0, "the same root, going under and coming up", M, True)
     # the egg-minders' woven room, leaning into the root where it lands
     from rooms import minder_ball
@@ -126,21 +132,19 @@ def outside():
     a_, b_ = np.array([7.3, -10.2, .72]), np.array([-6.3, -11.2, 1.22])
     P.put("FenBridge", *mid(a_, b_), 0, 0, "a low bridge of planks and rope", recentre(decks.bridge(a_, b_, seed=8, sag=.45), mid(a_, b_)))
     P.put("NotchedLog", -10.1, .2, None, 0, "a notched log up to the root's back", decks.notched((1.6, -1.6, 0), (-.3, .6, 2.35)))
-    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-13, -15, 19, 11), 4000, 91, keep=lambda x, y: not (-7.5 < x < 9. and abs(y+10.7-.0735*(x-.5)) < 1.3) and math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.6, (y-9.)/3.6) > 1)):
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-13, -15, 19, 11), 2450, 91, keep=lambda x, y: not (-7.5 < x < 9. and abs(y+10.7-.0735*(x-.5)) < 1.3) and math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.6, (y-9.)/3.6) > 1)):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
-    P.put("CampSward", 0, 0, 0, 0, "trodden grass and fallen sedge in the Wardens' yard", hang.margin(g, (6.5, .5, 20, 14), 3100, 95, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.4, (y-9.)/3.) > 1)[1], True)
-    P.put("Hearth", 7.8, 3.6, None, .3, "a ring of clay and root for the fire", hearth(False))
+    P.put("CampSward", 0, 0, 0, 0, "trodden grass and fallen sedge in the Wardens' yard", hang.margin(g, (6.5, .5, 20, 14), 1750, 95, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.4, (y-9.)/3.) > 1)[1], True)
+    P.put("Hearth", 7.8, 3.6, None, .3, "a ring of clay and root for the fire", hearth())
     TR = mesh.Mesh()          # three poles tied at their heads over the fire, straw where they sit, coils of rope left by it
     hz = float(g(7.8, 3.6))
     top_ = np.array([0, 0, 2.05])
-    for k in range(3):
+    for k in range(0):          # the forked poles stand in the hearth itself now
         t_ = k*2.094+.5
         decks.pole(TR, np.array([1.05*math.cos(t_), 1.05*math.sin(t_), -.1]), top_+np.array([-.16*math.cos(t_), -.16*math.sin(t_), .28]), .036, .7, 6)
-    hang.bound(TR, top_, (0, 0, 1.), .075, 6, .013, .8, 9)
-    rk.wand(TR, [top_, (.01, 0, 1.45), (0, 0, .98)], .011, row="rope", sides=5, col=.7)
     gg = rk.rng(37)
-    for i in range(900):
-        q_, b_, h_ = 1.15+2.0*gg.random()**1.4, gg.uniform(0, 6.28), gg.uniform(0, 6.28)
+    for i in range(1300):
+        q_, b_, h_ = 1.15+2.6*gg.random()**1.4, gg.uniform(0, 6.28), gg.uniform(0, 6.28)
         x_, y_ = q_*math.cos(b_), q_*math.sin(b_)
         d_ = np.array([math.cos(h_), math.sin(h_), 0])*gg.uniform(.06, .17)
         p_ = np.array([x_, y_, float(g(7.8+x_, 3.6+y_))-hz+.012+.02*gg.random()])
@@ -151,8 +155,8 @@ def outside():
             t_ = np.linspace(0, 2*math.pi, 17)
             R_ = .24-.018*(i % 3)
             rk.wand(TR, np.stack([x_+R_*np.cos(t_)+.012*math.sin(i*2), y_+R_*np.sin(t_), 0*t_+z_+.03+.026*(i//3)+.006*np.sin(t_*3+i)], 1), .016, row="rope", sides=5, col=.75+.05*(i % 4))
-    P.put("CampFire", 7.8, 3.6, None, 0, "three poles over the fire, straw and rope about it", TR, True)
-    P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (7.8, 3.6, float(g(7.8, 3.6))+.62), .3, "it hangs from the poles over the fire, black with use")
+    P.put("CampFire", 7.8, 3.6, None, 0, "straw and rope about the fire", TR, True)
+    P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (7.8, 3.6, float(g(7.8, 3.6))+.55), .3, "it hangs from the bar over the fire, black with use")
     P.fire("camp", "cook", (7.8, 3.6, float(g(7.8, 3.6))+.13), .9, own_logs=True)
     for i, (x, y) in enumerate(((-18.5, -4), (-20.3, -2.2), (-19.2, .4), (-21.6, 1.4), (-22.3, -4.6), (-17.8, -7.4))):
         P.put(f"Stake{i%3}", x, y, None, i*1.3, "a grave-stake", lodge.stake((2.2, 2.9, 4.6)[i % 3], 40+i) if i < 3 else None)
@@ -160,6 +164,28 @@ def outside():
         P.put("LampArm", x, y, z, q, "a bent withy for a lamp", lamp_arm() if i == 0 else None)
         P.lantern(f"lamp{i}", (x+.72*math.cos(q), y+.72*math.sin(q), z), q)
     P.put("WeaveScreen", 10.4, .6, None, .9, "a work screen, half woven", works.screen(2.2, 1.75, rk.FIBRE, rk.WOOD, "weave", broken=.02, seed=4))
+    from rooms import hurdle
+    FN = mesh.Mesh()          # the Wardens' fence along the back of the yard, and a screen in their zigzag at the lodge's end
+    G9 = lambda x, y: float(g(x, y))
+    L_ = [(8.9, 9.3), (7.4, 11.0), (5.4, 12.3), (3.0, 13.0)]
+    for i, (p_, q_) in enumerate(zip(L_, L_[1:])):
+        z_ = (G9(*p_)+G9(*q_))/2
+        hurdle(FN, (*p_, 0.), (*q_, 0.), z_+.05, z_+1.05, 60+i, .075)
+    hang.zigzag(FN, (9.0, 8.1), (10.0, 9.4), G9(9.5, 8.8)+.22, G9(9.5, 8.8)+1.95, ("green", "straw", "black", "straw"), step=.085, n=5, seed=13)
+    P.put("WardenFence", 0, 0, 0, 0, "a wattle fence, and the Wardens' zigzag at its end", FN, True)
+    FR = mesh.Mesh()          # a rack of fish by the egg-minders' path
+    R_ = [np.array([11.6, 1.2]), np.array([13.8, 1.9])]
+    for p_ in R_:
+        decks.pole(FR, (*p_, G9(*p_)-.4), (*p_, G9(*p_)+1.85), .050, .7, 7)
+    zr = max(G9(*p_) for p_ in R_)
+    for dz in (1.72, 1.20):
+        decks.pole(FR, (*(R_[0]-(.2, .06)), zr+dz), (*(R_[1]+(.2, .06)), zr+dz), .030, .7, 6)
+        for p_ in R_:
+            decks.lash(FR, (*p_, zr+dz), (0, 0, 1.), .055, 4)
+        for k in range(9):
+            t_ = (k+.7)/9.4
+            hang.leave(FR, "HungFish", (*(R_[0]+(R_[1]-R_[0])*t_), zr+dz-.02), .3+.2*math.sin(k*3))
+    P.put("FishRack", 0, 0, 0, 0, "a rack of pond fish drying", FR, True)
     P.put("CaneScreen", 9.2, 12.4, None, 1.7, "a drying screen of cane", works.screen(2.2, 1.75, rk.FIBRE, rk.WOOD, "cane", loose=.1, broken=.05, seed=5))
     M = mesh.Mesh()          # the Wardens' work, standing where they left it at the last meal
     G = lambda x, y: float(g(x, y))

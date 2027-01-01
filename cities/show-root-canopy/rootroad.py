@@ -62,6 +62,9 @@ def outside():
     sap.drips(TP, [face(g_.uniform(.3, 1), g_.uniform(.42, .58))[0]+(0, 0, .06) for i in range(12)], 3, 1.5, .07, find=False)
     hang.mossy(M, .8, seed=5)
     P.put("RearingTaps", 0, 0, 0, 0, "the taps of a hundred years, and what grows over them", TP, True)
+    PD = mesh.Mesh()          # moss in cushions on the back of the root
+    hang.cushions(M, 130, (.12, .46), up=.35, seed=5, into=PD)
+    P.put("RearingMoss", 0, 0, 0, 0, "moss on the back of the root", PD, True)
     P.put("Rearing", 0, 0, 0, 0, "the root that rears out of the bank, furred with taps", M, True)
     # two more that hold the bank up, and what runs over the shelf
     M = mesh.Mesh()
@@ -118,6 +121,9 @@ def outside():
     hang.rootlets(BF, bank(2.7, 16.5), 34, 62, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.09)
     P.put("BankFace", 0, 0, 0, 0, "fine roots over the cut of the bank", BF, True)
     P.put("BankLip", 0, 0, 0, 0, "turf over the cut bank, and the roots that hang from under it", LIP, True)
+    PD = mesh.Mesh()
+    hang.cushions(M, 130, (.08, .30), up=.20, seed=6, into=PD)
+    P.put("BracingMoss", 0, 0, 0, 0, "moss on the roots of the bank", PD, True)
     P.put("Bracing", 0, 0, 0, 0, "roots that hold the bank", M, True)
     M = mesh.Mesh()          # what the gatherers hung up to thicken and to keep off flies
     for i in range(5):

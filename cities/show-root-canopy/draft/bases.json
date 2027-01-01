@@ -1,25 +1,37 @@
 {
+ "ARGRcnVilHouseMoss": {
+  "model": "Argonia\\RootCanopy\\ARGRcnVilHouseMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -681,
+   -562,
+   -108,
+   536,
+   690,
+   1021
+  ]
+ },
  "ARGRcnVilHouse": {
   "model": "Argonia\\RootCanopy\\ARGRcnVilHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -605,
-   -736,
-   -152,
-   645,
-   740,
-   1603
+   -718,
+   -735,
+   -147,
+   714,
+   768,
+   1574
   ]
  },
  "ARGRcnVilHouseDeck": {
   "model": "Argonia\\RootCanopy\\ARGRcnVilHouseDeck.nif",
   "sig": "STAT",
   "obnd": [
-   -576,
-   -577,
+   -581,
+   -582,
    120,
-   576,
-   576,
+   580,
+   581,
    393
   ]
  },
@@ -119,16 +131,28 @@
    427
   ]
  },
+ "ARGRcnVilRootWayMoss": {
+  "model": "Argonia\\RootCanopy\\ARGRcnVilRootWayMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -182,
+   -579,
+   -137,
+   165,
+   442,
+   530
+  ]
+ },
  "ARGRcnVilRootWay": {
   "model": "Argonia\\RootCanopy\\ARGRcnVilRootWay.nif",
   "sig": "STAT",
   "obnd": [
    -194,
    -572,
-   -168,
-   193,
+   -150,
+   191,
    498,
-   554
+   539
   ]
  },
  "ARGRcnVilHungWest": {
@@ -222,7 +246,7 @@
    -858,
    -1376,
    -46,
-   995,
+   985,
    302,
    125
   ]
@@ -234,7 +258,7 @@
    -568,
    -1334,
    -40,
-   980,
+   895,
    291,
    79
   ]
@@ -455,6 +479,18 @@
    1
   ]
  },
+ "ARGRcnHungFish": {
+  "model": "Argonia\\RootCanopy\\ARGRcnHungFish.nif",
+  "sig": "STAT",
+  "obnd": [
+   -10,
+   -2,
+   -31,
+   8,
+   3,
+   1
+  ]
+ },
  "ARGRcnTrunkHouseIn": {
   "model": "Argonia\\RootCanopy\\ARGRcnTrunkHouseIn.nif",
   "sig": "STAT",
@@ -532,11 +568,23 @@
   "sig": "STAT",
   "obnd": [
    -212,
-   -205,
+   -204,
    -37,
-   212,
+   208,
    212,
    260
+  ]
+ },
+ "ARGRcnHungGuestSeams": {
+  "model": "Argonia\\RootCanopy\\ARGRcnHungGuestSeams.nif",
+  "sig": "STAT",
+  "obnd": [
+   -205,
+   -205,
+   25,
+   210,
+   205,
+   206
   ]
  },
  "ARGRcnHungGuestFit": {
@@ -549,6 +597,18 @@
    185,
    196,
    187
+  ]
+ },
+ "ARGRcnHungGuestCloth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnHungGuestCloth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   72,
+   31,
+   72,
+   146,
+   55
   ]
  },
  "ARGRcnHungFamilyIn": {
@@ -571,8 +631,20 @@
    -204,
    -37,
    212,
-   212,
+   208,
    260
+  ]
+ },
+ "ARGRcnHungFamilySeams": {
+  "model": "Argonia\\RootCanopy\\ARGRcnHungFamilySeams.nif",
+  "sig": "STAT",
+  "obnd": [
+   -205,
+   -172,
+   25,
+   205,
+   210,
+   206
   ]
  },
  "ARGRcnHungFamilyFit": {
@@ -587,6 +659,18 @@
    175
   ]
  },
+ "ARGRcnHungFamilyCloth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnHungFamilyCloth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -147,
+   -29,
+   31,
+   73,
+   147,
+   55
+  ]
+ },
  "ARGRcnRooRearingTaps": {
   "model": "Argonia\\RootCanopy\\ARGRcnRooRearingTaps.nif",
   "sig": "STAT",
@@ -597,6 +681,18 @@
    384,
    1031,
    871
+  ]
+ },
+ "ARGRcnRooRearingMoss": {
+  "model": "Argonia\\RootCanopy\\ARGRcnRooRearingMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1088,
+   -659,
+   -150,
+   382,
+   960,
+   860
   ]
  },
  "ARGRcnRooRearing": {
@@ -633,6 +729,18 @@
    1217,
    607,
    365
+  ]
+ },
+ "ARGRcnRooBracingMoss": {
+  "model": "Argonia\\RootCanopy\\ARGRcnRooBracingMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -988,
+   -237,
+   -41,
+   1017,
+   992,
+   472
   ]
  },
  "ARGRcnRooBracing": {
@@ -824,7 +932,7 @@
    -12,
    128,
    47,
-   47
+   49
   ]
  },
  "ARGRcnRooJetty": {
@@ -963,12 +1071,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnRoadDown.nif",
   "sig": "STAT",
   "obnd": [
-   -329,
+   -440,
    1198,
-   -263,
-   81,
-   1820,
-   130
+   -266,
+   95,
+   1871,
+   176
   ]
  },
  "ARGRcnKnot": {
@@ -1047,24 +1155,36 @@
   "model": "Argonia\\RootCanopy\\ARGRcnKnotThroat.nif",
   "sig": "STAT",
   "obnd": [
-   -458,
-   1465,
-   -278,
-   11,
+   -453,
+   1428,
+   -277,
+   78,
    1958,
-   83
+   153
+  ]
+ },
+ "ARGRcnKnotMossPads": {
+  "model": "Argonia\\RootCanopy\\ARGRcnKnotMossPads.nif",
+  "sig": "STAT",
+  "obnd": [
+   -839,
+   1444,
+   -275,
+   64,
+   2675,
+   141
   ]
  },
  "ARGRcnRoadDownWall": {
   "model": "Argonia\\RootCanopy\\ARGRcnRoadDownWall.nif",
   "sig": "STAT",
   "obnd": [
-   -353,
-   1549,
+   -338,
+   1528,
    -246,
-   -30,
-   1862,
-   7
+   -3,
+   1895,
+   41
   ]
  },
  "ARGRcnKnotBraid": {
@@ -1127,6 +1247,18 @@
    -246
   ]
  },
+ "ARGRcnEggArchMoss": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggArchMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -585,
+   -146,
+   -150,
+   624,
+   122,
+   420
+  ]
+ },
  "ARGRcnEggArch": {
   "model": "Argonia\\RootCanopy\\ARGRcnEggArch.nif",
   "sig": "STAT",
@@ -1137,6 +1269,18 @@
    656,
    167,
    419
+  ]
+ },
+ "ARGRcnEggRunsMoss": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggRunsMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1275,
+   -197,
+   -98,
+   1169,
+   947,
+   292
   ]
  },
  "ARGRcnEggRuns": {
@@ -1227,12 +1371,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnEggWardenLodge.nif",
   "sig": "STAT",
   "obnd": [
-   -367,
+   -352,
    -278,
    -29,
-   348,
+   367,
    278,
-   415
+   417
   ]
  },
  "ARGRcnEggLodgeHide": {
@@ -1335,11 +1479,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnEggReeds.nif",
   "sig": "STAT",
   "obnd": [
-   -934,
+   -916,
    -1110,
    -45,
    1331,
-   826,
+   793,
    121
   ]
  },
@@ -1359,10 +1503,10 @@
   "model": "Argonia\\RootCanopy\\ARGRcnEggCampSward.nif",
   "sig": "STAT",
   "obnd": [
-   428,
-   -8,
+   444,
+   2,
    34,
-   1454,
+   1450,
    1001,
    74
   ]
@@ -1371,24 +1515,24 @@
   "model": "Argonia\\RootCanopy\\ARGRcnEggHearth.nif",
   "sig": "STAT",
   "obnd": [
-   -74,
+   -89,
    -88,
-   -7,
+   -36,
    89,
    90,
-   26
+   128
   ]
  },
  "ARGRcnEggCampFire": {
   "model": "Argonia\\RootCanopy\\ARGRcnEggCampFire.nif",
   "sig": "STAT",
   "obnd": [
-   -221,
-   -218,
-   -9,
-   226,
-   213,
-   165
+   -268,
+   -258,
+   -24,
+   268,
+   264,
+   13
   ]
  },
  "ARGRcnEggStake0": {
@@ -1449,6 +1593,30 @@
    83,
    7,
    134
+  ]
+ },
+ "ARGRcnEggWardenFence": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggWardenFence.nif",
+  "sig": "STAT",
+  "obnd": [
+   204,
+   559,
+   9,
+   706,
+   914,
+   196
+  ]
+ },
+ "ARGRcnEggFishRack": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggFishRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   795,
+   76,
+   13,
+   981,
+   140,
+   177
   ]
  },
  "ARGRcnEggCaneScreen": {
@@ -1601,10 +1769,10 @@
   "obnd": [
    -290,
    -430,
-   -25,
+   -26,
    279,
    283,
-   284
+   282
   ]
  },
  "ARGRcnGalleryRoot": {
@@ -1617,6 +1785,30 @@
    181,
    1341,
    188
+  ]
+ },
+ "ARGRcnNestMat": {
+  "model": "Argonia\\RootCanopy\\ARGRcnNestMat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -470,
+   793,
+   -38,
+   76,
+   1291,
+   237
+  ]
+ },
+ "ARGRcnNestWallMoss": {
+  "model": "Argonia\\RootCanopy\\ARGRcnNestWallMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -471,
+   635,
+   -51,
+   41,
+   1257,
+   168
   ]
  },
  "ARGRcnNestFit": {
@@ -1703,6 +1895,18 @@
    266
   ]
  },
+ "ARGRcnMinderSeams": {
+  "model": "Argonia\\RootCanopy\\ARGRcnMinderSeams.nif",
+  "sig": "STAT",
+  "obnd": [
+   -229,
+   -196,
+   35,
+   214,
+   225,
+   216
+  ]
+ },
  "ARGRcnMinderLodgeFit": {
   "model": "Argonia\\RootCanopy\\ARGRcnMinderLodgeFit.nif",
   "sig": "STAT",
@@ -1713,6 +1917,18 @@
    214,
    171,
    180
+  ]
+ },
+ "ARGRcnMinderLodgeCloth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnMinderLodgeCloth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -152,
+   -29,
+   31,
+   72,
+   152,
+   55
   ]
  },
  "ARGRcnSedgeLodgeIn": {
@@ -1851,11 +2067,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapUndergrowth.nif",
   "sig": "STAT",
   "obnd": [
-   -962,
-   -919,
+   -946,
+   -511,
    -12,
    893,
-   554,
+   570,
    83
   ]
  },
@@ -1864,9 +2080,9 @@
   "sig": "STAT",
   "obnd": [
    -564,
-   -732,
-   33,
-   368,
+   -714,
+   31,
+   135,
    757,
    101
   ]
@@ -1876,7 +2092,7 @@
   "sig": "STAT",
   "obnd": [
    -580,
-   -737,
+   -750,
    29,
    962,
    750,
@@ -1887,24 +2103,24 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapGlowbeds.nif",
   "sig": "STAT",
   "obnd": [
-   112,
-   -353,
+   -84,
+   -763,
    24,
    949,
    300,
    393
   ]
  },
- "ARGRcnCapFallen": {
-  "model": "Argonia\\RootCanopy\\ARGRcnCapFallen.nif",
+ "ARGRcnCapShoreMoss": {
+  "model": "Argonia\\RootCanopy\\ARGRcnCapShoreMoss.nif",
   "sig": "STAT",
   "obnd": [
-   -306,
-   -117,
-   -87,
-   139,
-   248,
-   143
+   -169,
+   -975,
+   -148,
+   371,
+   -543,
+   146
   ]
  },
  "ARGRcnCapShoreWood": {
@@ -1912,11 +2128,11 @@
   "sig": "STAT",
   "obnd": [
    -593,
-   -724,
-   -65,
-   948,
+   -980,
+   -146,
+   615,
    375,
-   228
+   245
   ]
  },
  "ARGRcnCapJetty": {
@@ -2048,7 +2264,7 @@
    -1,
    214,
    215,
-   438
+   476
   ]
  },
  "ARGRcnStemFit": {
@@ -2061,6 +2277,18 @@
    179,
    210,
    353
+  ]
+ },
+ "ARGRcnStemCloth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnStemCloth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -235,
+   -113,
+   9,
+   44,
+   214,
+   208
   ]
  },
  "ARGRcnHallWay": {
@@ -2181,6 +2409,18 @@
    577,
    377,
    424
+  ]
+ },
+ "ARGRcnFalTrunkMoss": {
+  "model": "Argonia\\RootCanopy\\ARGRcnFalTrunkMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -686,
+   -175,
+   88,
+   722,
+   299,
+   410
   ]
  },
  "ARGRcnFalLongTrunk": {
@@ -2493,6 +2733,30 @@
    496,
    160,
    154
+  ]
+ },
+ "ARGRcnTrunkHallHides": {
+  "model": "Argonia\\RootCanopy\\ARGRcnTrunkHallHides.nif",
+  "sig": "STAT",
+  "obnd": [
+   -506,
+   -121,
+   15,
+   228,
+   104,
+   258
+  ]
+ },
+ "ARGRcnTrunkHallCloth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnTrunkHallCloth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -449,
+   90,
+   29,
+   -171,
+   170,
+   59
   ]
  }
 }

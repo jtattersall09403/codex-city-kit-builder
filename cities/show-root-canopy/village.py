@@ -33,19 +33,23 @@ def outside():
     P = Place("crown-village", (0, 0), ground)
     g = P.g
     # the house
-    t = trunk.Trunk(4.1, 16.2, 4, flare=2.1, foot=2.9, clear=(-S,), lobes=9, jag=4.4, taper=.30, flute=.21)
+    t = trunk.Trunk(4.1, 16.2, 4, flare=2.1, foot=2.9, clear=(-S,), lobes=9, jag=4.4, taper=.30, flute=.21, around=112)
+    t.deep = 1.9          # one walks up to this one: its bark is cleft a hand deep
     d = t.door(-S, DECK, w=1.32, h=2.26)
     for l, W in WIN.items():
         for k in W:
-            t.window((k*rk.EIGHTH+math.pi) % (2*math.pi)-math.pi+(.02 if k == 4 else 0) if k != 4 else math.pi-.25, DECK+l*3.2+1.12, .78, .98)
+            t.window((k*rk.EIGHTH+math.pi) % (2*math.pi)-math.pi+(.02 if k == 4 else 0) if k != 4 else math.pi-.25, DECK+l*3.2+1.12, .78, .98, frame=.17)
     t.build()
     t.roots(1.0, .52, ground=lambda x, y: float(g(x, y)), sides=8)
     t.wrap(5, .4, DECK-.5, .13)
     crown.climb(t.M, t, 60, .3, 15., 4)
-    crown.mossed(t.M, t, 190, -.2, 15., 8, side=-2.2)
+    crown.mossed(t.M, t, 30, -.2, 15., 8, side=-2.2)
     for i, (a_, z_, w_) in enumerate(((-2.35, 1.1, .8), (-2.2, 1.75, .7), (-2.42, 2.4, .62), (-2.25, 3.0, .5), (-.75, 9.6, .7), (-.62, 10.3, .55), (-.82, 11.0, .45), (-1.95, 5.2, .9), (-1.8, 5.9, .75), (-2.05, 6.6, .6), (-1.2, 7.9, .8), (-1.05, 8.6, .6), (-2.6, 9.4, .7), (-1.5, 11.6, .6), (2.75, 5.6, .7), (2.9, 6.3, .55), (.75, 2.0, .7), (.9, 2.7, .55), (-1.0, 12.8, .5))):          # brackets that live on the dead wood
         fungus.shelf(t.M, t.point(a_, z_, -.05), a_, w_, w_*1.5, 300+i, thick=.10)
     hang.mossy(t.M, .8, low=0., seed=4, foot=2.6)
+    PD = mesh.Mesh()          # moss in cushions at its foot and up its weather side
+    hang.cushions(t.M, 120, (.12, .42), up=.15, low=0., foot=1.5, seed=4, into=PD, keep=lambda p: p[2] < 4. or p[0] < -1.)
+    P.put("HouseMoss", 0, 0, 0, 0, "moss on the hollow cypress", PD, True)
     P.put("House", 0, 0, 0, 0, "the hollow cypress", t.M, True)
     P.door("TrunkHouse", d, what="the hunters' door, a round-headed leaf of split board")
     r = decks.ring(t, DECK, 2.3, 0, 8, gaps=[(-S-.62, 1.7), (2.42, 1.5), (.36, 1.5)], seed=3)
@@ -81,7 +85,11 @@ def outside():
     a, b = rim(HOUSE, 6.35, .36, DECK), rim(EAST, 3.95, math.pi-.15, 4.9)
     P.put("BridgeEast", *mid(a, b), 0, 0, "a rope bridge", recentre(decks.bridge(a, b, seed=5), mid(a, b)))
     a, b = np.array([-3.2, -15.6, .55]), rim(HOUSE, 6.30, -S-.62, DECK)
-    P.put("RootWay", *mid(a, b), 0, 0, "a root led up to the deck, its back pared to steps", hang.mossy(recentre(roots.ramp(a, b, .72, 1.35, seed=3, arched=1), mid(a, b)), .95, seed=9), True)
+    RY = hang.mossy(recentre(roots.ramp(a, b, .72, 1.35, seed=3, arched=1), mid(a, b)), .95, seed=9)
+    PD = mesh.Mesh()
+    hang.cushions(RY, 150, (.08, .30), up=.25, seed=9, into=PD, keep=lambda p: p[2] > 3.2 or p[2] < 1.)
+    P.put("RootWayMoss", *mid(a, b), 0, 0, "moss on the root that leads up", PD, True)
+    P.put("RootWay", *mid(a, b), 0, 0, "a root led up to the deck, its back pared to steps", RY, True)
     # hung rooms
     for key, room, (x, y), z, top, yaw, seed in (("HungWest", "HungGuest", (-15.6, 2.7), 6.4, (-15.1, 2.4, 14.2), math.pi-.30, 1), ("HungEast", "HungFamily", (15.9, -2.25), 4.9, (15.8, -2.4, 13.6), math.pi-.1, 2)):
         b = hung.Basket(seed=seed, hides=(1, 3, 6, 9, 12, 14) if seed == 1 else (2, 5, 7, 10, 13), wick=((.70, .71, .57), (.88, .74, .63))[seed-1])
@@ -118,7 +126,7 @@ def outside():
     P.put("Boat", 14.6, -20.2, -.20, .4, "a boat of one log's boards", works.boat(5.2, 1.3, .5, rk.WOOD, "smooth", rk.FIBRE, seed=4))
     c = trade.awning(3.6, 3., 3)
     P.put("Shade", 7.6, -11.4, None, .5, "hides laced over the smoking floor", c)
-    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-12, -19, 14, 4), 2700, 91, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.5) > .8 and not (abs((x-8.6)*.62-(y+17.)*-.78) < 1.6 and y < -15))):
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-12, -19, 14, 4), 1900, 91, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.5) > .8 and not (abs((x-8.6)*.62-(y+17.)*-.78) < 1.6 and y < -15))):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Hearth", 4.2, -13.2, None, .2, "a ring of clay and root for the fire", hearth())
     P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (4.2, -13.2, float(g(4.2, -13.2))+.55), .3, "it hangs from the bar over the fire, black with use")

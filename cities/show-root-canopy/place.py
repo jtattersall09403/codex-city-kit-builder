@@ -117,8 +117,8 @@ def shared():
     return dict(Leaf=cell.leaf(), Lamp=lamp.lamp(), **herbs.models())
 
 
-SHARED = ("Leaf", "Lamp", *herbs.BUNCHES, "HungGourds", "HungRoots", "HungSapSkin")
-WHAT = dict(HungGourds="gourds in a net", HungRoots="roots on a string", HungSapSkin="a skin of sap hung to thicken")
+SHARED = ("Leaf", "Lamp", *herbs.BUNCHES, "HungGourds", "HungRoots", "HungSapSkin", "HungFish")
+WHAT = dict(HungFish="pond fish split and hung to dry", HungGourds="gourds in a net", HungRoots="roots on a string", HungSapSkin="a skin of sap hung to thicken")
 
 
 def hung(P, refs, extra=()):

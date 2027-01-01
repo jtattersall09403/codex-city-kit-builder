@@ -80,6 +80,9 @@ def outside():
             rk.tube(TM, Q_, [.020, .012, .004], 4, rk.STRAND, rk.DEAD*np.array([.9, .74, .56])*g5.uniform(.6, 1.1), tip=True)
     P.put("TrunkMats", 0, 0, 0, 0, "root hair where the earth fell away", TM, True)
     hang.mossy(M, 1., seed=5, sides=-.12, tint=(.52, .74, .30))
+    PD = mesh.Mesh()          # moss in cushions along its back and in the lee of its plates
+    hang.cushions(M, 230, (.10, .42), up=.05, seed=5, into=PD, drift_=.40, keep=lambda p: not (abs(p[0]) < 1.1 and p[1] < 0) and not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.4 and p[2] > 4.6))
+    P.put("TrunkMoss", 0, 0, 0, 0, "moss on the fallen trunk", PD, True)
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", hang.held_up(M), True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
     P.put("RootPlate", 9.2, 1.0, 3.6, math.pi, "the plate of its roots, on edge", hang.held_up(hang.mossy(roots.disc(4.3, 3, n=52), .7, seed=9)), True)

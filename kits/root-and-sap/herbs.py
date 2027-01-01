@@ -108,5 +108,25 @@ def sapskin():
     return M
 
 
+def fish(seed=4):
+    """Two pond fish on one withy through the gills, split and drying."""
+    M = rk.mesh.Mesh()
+    g = rk.rng(seed)
+    rk.wand(M, [(0, 0, 0), (.003, 0, -.06), (0, .004, -.13)], .005, row="rope", sides=3, col=.7)
+    for i, (x, l) in enumerate(((-.035, .36), (.040, .30))):
+        q = np.array([0, .05, .14, .30, .48, .66, .80, .88, .94, 1.])
+        w = np.array([.012, .030, .046, .060, .056, .038, .018, .016, .040, .058])*l/.34
+        t = np.array([.010, .018, .024, .026, .022, .014, .007, .004, .003, .002])
+        a = np.linspace(0, 2*math.pi, 11)
+        c = np.stack([x+.03*q*(1 if x > 0 else -1)+.008*np.sin(q*5), .012*np.sin(q*4+i), -.05-.03*i-q*l], 1)
+        X = np.stack([c[:, None, 0]+w[:, None]*np.cos(a), c[:, None, 1]+t[:, None]*np.sin(a), np.broadcast_to(c[:, None, 2], (10, 11))+.0*a], -1)
+        X[-1, :, 2] += -.030*abs(np.cos(a))**1.5
+        N = rk.unit(np.stack([np.broadcast_to(np.cos(a)/w[:, None]*.02, (10, 11)), np.broadcast_to(np.sin(a)/t[:, None]*.02, (10, 11)), np.zeros((10, 11))], -1)+1e-9)
+        k = np.where(np.cos(a) > .3, 1.0, np.where(np.cos(a) < -.5, .42, .68))[None, :, None]*np.array([.95, .90, .76])*(1+.12*np.sin(q*40))[:, None, None]
+        rk.sheet(M, rk.FLESH, X, np.stack([np.broadcast_to(q[:, None]*l, (10, 11)), np.broadcast_to(a[None]*.03, (10, 11))], -1)*2, N, np.clip(k, 0, 1))
+        bead(M, (c[1, 0]+.012, c[1, 1]+.016, c[1, 2]), .0055, (.08, .07, .05))
+    return M
+
+
 def models():
-    return {**{k: bunch(*v, seed=i+2) for i, (k, v) in enumerate(KIND.items())}, "HungGourds": gourds(), "HungRoots": roots(), "HungSapSkin": sapskin()}
+    return {**{k: bunch(*v, seed=i+2) for i, (k, v) in enumerate(KIND.items())}, "HungGourds": gourds(), "HungRoots": roots(), "HungSapSkin": sapskin(), "HungFish": fish()}

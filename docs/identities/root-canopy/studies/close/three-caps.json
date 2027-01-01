@@ -5,11 +5,11 @@
   "three-caps.jpg"
  ],
  "renders_sha": [
-  "08e20243eb3e3e8e4b2ae761483392852c17b7ab3fb8dd728037f7a6a3dd13b2"
+  "20475735b6c510697b85e4a2edf30085a9c87933ea720ded37c9090158ac4f05"
  ],
  "whole": {
-  "says": "study richer in bark, door and windows, torn veil, mossed log and root spread; ours caps close to equal, stems smooth and the log plain",
-  "score": 72
+  "says": "The caps, jetty and boat are close. Poorer: the fallen log and its roots, the smooth bark of the main stem and its few openings, shallow gills, thin brackets and stair treads.",
+  "score": 86
  },
  "squares": [
   {
@@ -17,23 +17,23 @@
    "shows": "sky, far tree crowns and a dead snag",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "free trees and sky only; not counted",
+   "there": "none",
+   "says": "Not counted: sky and the game's own far trees and snag.",
    "score": null
   },
   {
    "square": "A2",
    "shows": "main cap left half: scaled red skin, torn ragged veil hanging off the rim, grass tufts, deep fine gills running into a barked stem",
    "ours": [
-    2.8,
+    2.85,
     0.7,
     5.0,
-    4.0
+    3.9
    ],
    "render": 1,
-   "there": "main cap left, gills, stem, smooth wavy rim",
-   "says": "study richer: ragged torn veil flaps over crisp deep gills; ours rim a clean smooth scalloped pale band with no torn veil, gills shallow and mottled, fading flat",
-   "score": 70
+   "there": "main cap left half: scaled red skin, grass, pale fibrous veil, gills, barked stem",
+   "says": "Study richer: gills are deep sharp ribs, torn veil flaps are thick and varied. Ours gills are shallow and murky, the veil an even pale fringed curtain, thin green rods hang before them.",
+   "score": 88
   },
   {
    "square": "A3",
@@ -41,50 +41,50 @@
    "ours": [
     5.0,
     0.7,
-    7.0,
-    3.8
+    6.9,
+    3.9
    ],
    "render": 1,
-   "there": "main cap right, pale rim band, gills, small chime",
-   "says": "study richer: each gill a deep ridge, torn teeth, large copper chime; ours gill underside a dim flat noisy surface, no veil, chime tiny and green, lost against gills",
-   "score": 65
+   "there": "main cap right half: scaled skin, veil, gills, chime",
+   "says": "Study richer in gill depth and crisp ribs. Ours gills are flat and dim behind a uniform veil band; loose green rods read as stray sticks. Skin is equal.",
+   "score": 88
   },
   {
    "square": "A4",
    "shows": "free-standing tree",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "free tree, not counted",
+   "there": "none",
+   "says": "Not counted: free-standing tree.",
    "score": null
   },
   {
    "square": "B1",
    "shows": "small left cap with scaled skin, gills, thick-footed brackets and flared stem",
    "ours": [
-    1.5,
+    1.45,
     3.7,
     3.7,
-    6.3
+    6.8
    ],
    "render": 1,
-   "there": "small cap, gills, brackets, flared stem",
-   "says": "near equal cap; ours brackets thin funnels stuck on by a point, stem smooth streaks",
-   "score": 83
+   "there": "small left cap, scaled skin, gills, veil fringe, flared stem, three brackets",
+   "says": "Near equal. Study brackets are thick, rounded and weathered; ours are thin smooth pale-blue funnels with ruled lines.",
+   "score": 93
   },
   {
    "square": "B2",
    "shows": "main stem with split bark, framed warm windows with hoods, bracket, moulded door frame with lanterns, chime",
    "ours": [
-    3.8,
-    3.4,
-    5.3,
-    7.0
+    3.75,
+    3.3,
+    5.45,
+    7.2
    ],
    "render": 1,
-   "there": "main stem, small windows, doorway arch, brackets, post lamp",
-   "says": "study far richer: torn split scaly bark, deep hooded framed windows, lanterns by the door, thick shelf brackets; ours smooth wood-grain stem, small flush windows, thin funnel brackets, chime out of the crop",
-   "score": 57
+   "there": "main stem, bracket, moulded doorway with lanterns, windows",
+   "says": "Study richer: split cracked bark with peeling plates, two hooded deep-framed windows, thicker brackets. Ours bark is a smooth streaked surface, one small window shows, brackets thin.",
+   "score": 82
   },
   {
    "square": "B3",
@@ -92,21 +92,21 @@
    "ours": [
     5.0,
     3.8,
-    6.5,
-    7.1
+    6.55,
+    7.2
    ],
    "render": 1,
-   "there": "stem side, window, lamp, open stair with thin rail, third cap",
-   "says": "study richer: thick rounded treads, post and rope rail, framed hooded window, lit upper door; ours thin slat stair with stick rail leading to no clear door, windows flush, stem smooth",
-   "score": 65
+   "there": "stem side, window, lamp, open stair with rail, third cap",
+   "says": "Study richer: thick rounded treads, posts and rope rail, crisp bark. Ours treads are thin flat slabs with a stick rail; bark smooth.",
+   "score": 86
   },
   {
    "square": "B4",
    "shows": "free-standing mossed tree",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "free tree, not counted",
+   "there": "none",
+   "says": "Not counted: free-standing tree.",
    "score": null
   },
   {
@@ -114,42 +114,42 @@
    "shows": "clinker rowing boat with ribs and thwarts; red fungi on the stem foot; ferns and shore",
    "ours": [
     2.9,
-    7.8,
-    4.6,
-    8.9
+    7.5,
+    4.7,
+    8.8
    ],
    "render": 1,
-   "there": "low sunken boat hull by the jetty, reeds",
-   "says": "study richer: sound clinker boat with thwarts and ribs, red fungi at stem foot; ours a thin flat broken hull awash, few boards, reads as debris, no fungi on that foot",
-   "score": 55
+   "there": "clinker boat with ribs and thwarts beside the jetty, reeds",
+   "says": "Study a little richer: clinker strakes, gunwale and ribs stand out. Ours hull is smooth long planks with few ribs; the red shelf fungi on the stem foot do not show.",
+   "score": 90
   },
   {
    "square": "C2",
    "shows": "plank jetty on log piles, thick posts, door with lanterns, boats, net, crates",
    "ours": [
     4.0,
-    6.1,
-    5.8,
-    8.8
+    5.9,
+    5.7,
+    8.9
    ],
    "render": 1,
-   "there": "plank jetty, posts, baskets, post lamp, doorway",
-   "says": "jetty nearly equal; study richer: framed door with two lanterns, second boat, net; ours a bare dark hole of a doorway, sparser",
-   "score": 75
+   "there": "jetty on log piles, thick posts, doorway with lanterns, baskets, boat edge",
+   "says": "Jetty and posts equal. Study richer round the door: deep moulded frame and fitted wall, second boat, net heap. Ours doorway is a plain dark hole in a smooth wishbone frame with a bare sand yard.",
+   "score": 87
   },
   {
    "square": "C3",
    "shows": "mossy fallen log with furrowed bark, glowing mushrooms, stair foot, jetty post",
    "ours": [
     5.2,
-    6.1,
-    7.9,
-    7.8
+    5.6,
+    7.4,
+    7.9
    ],
    "render": 1,
-   "there": "smooth log, ferns, stair foot, jetty post",
-   "says": "study richer: furrowed mossed bark, clear cap fungi cluster; ours log a smooth squared orange beam with stretched grain, no moss on its side, glow fungi barely seen behind ferns",
-   "score": 55
+   "there": "stair foot, fallen log, fern, jetty post, mud bank",
+   "says": "Study much richer: round furrowed log with moss and a glowing mushroom cluster. Ours log is a flat-sided smooth orange beam with no bark relief or moss; one glow only.",
+   "score": 62
   },
   {
    "square": "C4",
@@ -157,14 +157,14 @@
    "ours": [
     6.8,
     6.0,
-    8.3,
-    7.8
+    8.4,
+    7.9
    ],
    "render": 1,
-   "there": "log end hidden under fern fronds",
-   "says": "study far richer: splintered broken end, moss, gnarled roots reaching into water; ours no roots or broken end to be seen, a smooth stepped stump behind ferns",
-   "score": 35
+   "there": "fallen log end in ferns, root stubs, reeds",
+   "says": "Study much richer: splintered mossed break and a spread of gnarled roots into the water. Ours is a stepped block end hidden by fern, with a few smooth grey tubes for roots.",
+   "score": 55
   }
  ],
- "whole_sha": "45084b68c4a17644777aaf8f3b3b319610efc80a22fd87fc67366e7fc6072555"
+ "whole_sha": "d54c5b0b79461b3fcee7968dfca5692543169bb33e37e8e4f69ca69e5d0dbb0b"
 }

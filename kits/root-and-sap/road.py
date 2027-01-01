@@ -96,20 +96,22 @@ class Throat:
         s.d, s.s_ = np.array([math.cos(a), math.sin(a), 0]), np.array([math.sin(a), -math.cos(a), 0])
         s.floor = floor or (lambda x: 0*x)
         x = (np.arange(n)+g.uniform(.15, .85, n))/n*(long+.3)-.1
-        s.R = [(x_, g.uniform(.11, .25)*(1.25 if i % 3 == 0 else 1), g.uniform(.14, .34)*(1.35 if i % 3 == 0 else 1)*(1 if x_ < long-1.6 else .75), g.uniform(-.26, .26), g.uniform(.05, .13), *g.uniform(0, 6.28, 3)) for i, x_ in enumerate(x)]
+        gap = (long+.3)/n
+        s.R = [(x_, gap*g.uniform(.46, .70)*(1.35 if i % 4 == 0 else 1), g.uniform(.15, .27)*(1.5 if i % 4 == 0 else 1)*(1 if x_ < long-1.6 else .75), g.uniform(-.14, .14), g.uniform(.03, .08), *g.uniform(0, 6.28, 3)) for i, x_ in enumerate(x)]
         s.ph = g.uniform(0, 6.28, 6)
 
     def rise(s, x, f):
         """(how far it stands in, how deep in a cleft 0..1)"""
         t = (f-math.pi/2)
-        H = np.zeros(np.broadcast(x, f).shape)
+        H, base = np.zeros(np.broadcast(x, f).shape), np.zeros(np.broadcast(x, f).shape)
         for c, w, h, lean, wan, p0, p1, p2 in s.R:
             m = c+lean*t/1.57+wan*np.sin(f*2.3+p0)+.05*np.sin(f*5.7+p1)
             ww = w*(1+.22*np.sin(f*3.1+p2))
-            r = np.clip(1-((x-m)/ww)**2, 0, 1)**.62*h*(1+.18*np.sin(f*4.3+p1)+.10*np.sin(f*9+p0))
-            H = np.maximum(H, r)+.18*np.minimum(H, r)
-        base = H.copy()
-        u = x*21+1.9*np.sin(f*2.1+s.ph[0])+.9*np.sin(f*6.3+x*3+s.ph[1])          # the cords each ridge is made of
+            q = np.clip(1-((x-m)/(ww*np.where(x < m, .62, 1.38)))**2, 0, 1)          # steep towards whoever comes
+            r = q**.75*h*(1+.18*np.sin(f*4.3+p1)+.10*np.sin(f*9+p0))
+            base = np.maximum(base, q**.8*(.72+.9*h))
+            H = np.maximum(H, r)
+        u = x*34+1.9*np.sin(f*2.1+s.ph[0])+.9*np.sin(f*6.3+x*3+s.ph[1])          # the cords each ridge is made of
         H = H+.028*(abs(np.sin(u))**.6-.5)+.014*np.sin(x*57+3*np.sin(f*4+s.ph[2])+f*2)
         knot = np.exp(-(((x*.9+s.ph[3]) % 1.-.5)/.13)**2-(((f*1.9+s.ph[4]+np.floor(x*.9+s.ph[3])*1.7) % 2.1-1.05)/.16)**2)
         return H+.085*knot, base
@@ -118,7 +120,8 @@ class Throat:
         foot = np.clip(1-np.sin(np.clip(f, 0, math.pi))/.42, 0, 1)**2
         off = off*(1+.9*foot)+.10*foot
         out = np.clip((x-(s.L-.55))/.55, 0, 1)**2*s.flare+np.clip(1-x/.35, 0, 1)*.30
-        w, h = s.w+.02+out-off, s.h+.02+out-off
+        fun = np.clip(1-x/(s.L-1.), 0, 1)**.9
+        w, h = s.w-.06+1.05*fun+out-off, s.h-.04+.95*fun+out-off          # it narrows towards the hall, so that each ring turns its face to whoever comes
         c, z = np.cos(f), np.sin(f)
         X, Z = np.sign(c)*abs(c)**.72*w, np.sign(z)*abs(z)**.82*h
         return s.at0+s.d*x[..., None]+s.s_*X[..., None]+np.array([0, 0, 1.])*(Z+s.floor(x))[..., None]
@@ -140,12 +143,13 @@ class Throat:
         N = unit(np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1))+1e-12)
         I = s.inward(x, f)
         N = np.where((N*I).sum(-1, keepdims=True) < 0, -N, N)
-        k = np.clip(.08+3.0*b+4.2*(H-b), .07, 1.15)*np.interp(x, [0, .5], [.7, 1.])
+        c1 = H-s.rise(np.clip(x+.03, 0, s.L), f)[0], H-s.rise(np.clip(x-.03, 0, s.L), f)[0]
+        k = np.clip(.06+1.02*b+3.*np.clip(c1[0]+c1[1], -.1, .1), .05, 1.15)*np.interp(x, [0, .5], [.7, 1.])
         col = k[..., None]*s.state
         q = .5+.5*np.sin(x*2.3+f*3+s.ph[5])*np.sin(f*5-x*1.7+s.ph[1])+.25*np.sin(x*9+f*13)          # moss keeps to the clefts and the feet
-        q = np.clip((q-.62)*3+1.2*np.clip(.5-np.sin(np.clip(f, 0, math.pi)), 0, 1), 0, 1)*moss*np.clip(1.5-3*b, .25, 1)
+        q = np.clip((q-.62)*3+1.2*np.clip(.5-np.sin(np.clip(f, 0, math.pi)), 0, 1), 0, 1)*moss*np.clip(1.4-1.0*b, .3, 1)
         col = col*(1-q[..., None])+np.clip(k*1.05, .25, 1)[..., None]*np.array([.52, .66, .22])*q[..., None]
-        sheet(M, STRAND, P, np.stack([f*2.35/1.6+.05*np.sin(x*7), x/1.6], -1), N, col)
+        sheet(M, rk.BARK, P, np.stack([f*2.35/1.9+.05*np.sin(x*7), x/1.9], -1), N, col)
         for c, w, h, lean, wan, p0, p1, p2 in s.R:          # every ridge goes to ground as a root: out over the floor, forked, and under
             for side in (0, 1):
                 if s.g.random() < .4:
@@ -160,13 +164,14 @@ class Throat:
                 e = unit(o*s.g.uniform(.25, .75)+s.d*s.g.choice([-1, 1, 1])*s.g.uniform(.5, 1.))
                 n_ = np.array([-e[1], e[0], 0])*s.g.uniform(-.25, .25)
                 g0 = a_*(1, 1, 0)+fl
-                L = [a_-o*(r*1.5)+(0, 0, .12), a_*(1, 1, .5)+fl*.5-o*r*.5, g0+o*.05+(0, 0, r*.8), g0+e*l*.35+n_+(0, 0, r*.45), g0+e*l*.7+n_*.3+(0, 0, r*.22), g0+e*l-(0, 0, r*.9)]
+                i_ = s.inward(np.array(x0), np.array(f0+(v_ if side == 0 else -v_)))
+                L = [a_-i_*(r*2.3)+(0, 0, .22), a_*(1, 1, .55)+fl*.45-o*r*.9, g0+o*.05+(0, 0, r*.8), g0+e*l*.35+n_+(0, 0, r*.45), g0+e*l*.7+n_*.3+(0, 0, r*.22), g0+e*l-(0, 0, r*.9)]
                 Y = spline(np.array(L), 17)
-                tube(M, Y, [r*1.25, r*1.15, r*.85, r*.55, r*.25], 9, STRAND, s.state*s.g.uniform(.66, 1.), tip=True)
+                tube(M, Y, [r*1.25, r*1.15, r*.85, r*.55, r*.25], 9, rk.BARK, s.state*s.g.uniform(.66, 1.), tip=True)
                 for j in (8, 11):
                     v = unit((Y[j+1]-Y[j-1])*(1, 1, 0)+np.array([-e[1], e[0], 0])*s.g.choice([-1, 1])*s.g.uniform(.5, 1.))
                     m = l*s.g.uniform(.3, .6)
-                    tube(M, spline(np.array([Y[j], Y[j]*(1, 1, 0)+fl+v*m*.5+(0, 0, r*.2), Y[j]*(1, 1, 0)+fl+v*m-(0, 0, r*.5)]), 9), [r*.5, r*.32, r*.10], 7, STRAND, s.state*s.g.uniform(.66, 1.), tip=True)
+                    tube(M, spline(np.array([Y[j], Y[j]*(1, 1, 0)+fl+v*m*.5+(0, 0, r*.2), Y[j]*(1, 1, 0)+fl+v*m-(0, 0, r*.5)]), 9), [r*.5, r*.32, r*.10], 7, rk.BARK, s.state*s.g.uniform(.66, 1.), tip=True)
         return s
 
 
@@ -358,7 +363,7 @@ class Way:
                 continue
             if s.g.random() < across:
                 a = s.g.uniform(.1, .9)*s.L
-                q = np.clip(a+s.g.uniform(-1.3, 1.3)*(t-.5)+.2*np.sin(t*6+i), .06, s.L-.06)
+                q = np.clip(a+s.g.uniform(-1.3, 1.3)*(t-.5)+.2*np.sin(t*6+i), .06, (upto or s.L)-.06)
                 f = np.linspace(-.03, math.pi+.03, 17)
                 if s.g.random() < .5:
                     f = f[::-1]
@@ -366,7 +371,7 @@ class Way:
                 q, f = q[:max(8, int(17*k))], f[:max(8, int(17*k))]
             else:
                 a = s.g.uniform(.0, .55)*s.L
-                q = np.clip(a+t*s.g.uniform(.4, .6)*s.L, .06, s.L-.06)
+                q = np.clip(a+t*s.g.uniform(.4, .6)*s.L, .06, (upto or s.L)-.06)
                 f = np.clip(s.g.uniform(.15, 3.)+.30*np.sin(t*s.g.uniform(3, 6)+i), .06, math.pi-.06)
             P = s.skin(q, f)+s.inward(q, f)*r*.25
             P[0] -= s.inward(q[0], f[0])*r*1.8

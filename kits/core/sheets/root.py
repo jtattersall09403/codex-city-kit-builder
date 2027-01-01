@@ -301,6 +301,36 @@ def sap(N=1024, metres=1.2, seed=95):
     return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .93, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
 
 
+def cushion(N=1024, metres=.7, seed=141, dark=(20, 27, 9), green=(66, 82, 20), tip=(146, 150, 52), dry=(112, 88, 44), count=7000):
+    """Cushion moss from an arm's length: thousands of little stars of leaves, each a shoot seen from above, the young ones pale and high, the old ones dark between them, a few gone brown.
+    For real cushions of moss laid on root, trunk, stone or thatch; for moss as a stain use the bark's own."""
+    g = np.random.default_rng(seed)
+    s = (N, N)
+    H, I = np.zeros(s, "f4"), np.zeros(s, "f4")
+    T = np.zeros((count, 3), "f4")
+    soft = noise(seed+1, 2, 14, 1.4, shape=s)
+    for i in range(count):
+        r, x, y = g.uniform(7, 19)*N/1024, g.random()*N, g.random()*N
+        m = int(r)+2
+        yy, xx = np.arange(int(y)-m, int(y)+m), np.arange(int(x)-m, int(x)+m)
+        dy, dx = (yy-y)[:, None]/r, (xx-x)[None]/r
+        d, a = np.hypot(dx, dy), np.arctan2(dy, dx)
+        k = int(g.integers(6, 10))
+        leaf = np.abs(np.cos(k*a/2+g.uniform(0, 6)+d*g.uniform(-.8, .8)))**.8          # its leaves, which turn a little as they go out
+        top = g.uniform(.35, 1.)*(i/count*.5+.5)
+        h = np.where(d < .25+.75*leaf, top*(1.05-.75*d**1.4)*(.72+.28*leaf), 0)
+        w = np.ix_(yy % N, xx % N)
+        on = h > H[w]
+        H[w] = np.where(on, h, H[w])
+        I[w] = np.where(on, i, I[w])
+        u = g.random()
+        T[i] = lin(*dry) if u < .045 else mix(lin(*green), lin(*tip), np.float32(np.clip(g.normal(.34, .22), 0, 1)))
+    C = T[I.astype(int)]
+    k = ease(H, .16, .78)[..., None]
+    C = lin(*dark)*(1-k)+C*k*(.82+.14*soft)[..., None]
+    return np.clip(C, 0, 1).astype("f4"), (H*.016+.004*soft).astype("f4"), np.full(s, .18, "f4"), metres
+
+
 def flesh(N=1024, metres=2., seed=101):
     """Pale fungus flesh: threads as thick as a finger that run up the stem (along u), part and join, split where it grew too fast, frayed at the splits, bruised brown where it was touched."""
     s = (N, N)

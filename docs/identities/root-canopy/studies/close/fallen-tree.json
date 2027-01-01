@@ -5,11 +5,11 @@
   "fallen-tree.jpg"
  ],
  "renders_sha": [
-  "ad739cfba0141e81a4af4e0fe0fad1da48de021d02cc2a171265eb30996b8663"
+  "8854d0342e86ade7a65ad0972f8c8aca974ae7487d40256558b74977a422d53e"
  ],
  "whole": {
-  "says": "layout and fittings near the study; study richer in the log itself (deep bark, thick moss and ferns) and the dense root plate",
-  "score": 77
+  "says": "Stair, nest, jetty, door and yard goods are full and near the study. Poorer: the log's bark and moss are shallow, the root plate is smooth tubes, the awning is flat scraps.",
+  "score": 86
  },
  "squares": [
   {
@@ -17,8 +17,8 @@
    "shows": "free-standing mossed tree",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "free tree; not counted",
+   "there": "none",
+   "says": "Not counted: free-standing tree.",
    "score": null
   },
   {
@@ -26,51 +26,51 @@
    "shows": "far tree with broken trunk",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "far tree; not counted",
+   "there": "none",
+   "says": "Not counted: far tree.",
    "score": null
   },
   {
    "square": "A3",
    "shows": "far tree; rail top and root tips (built part: root tips and rail)",
    "ours": [
-    5.7,
-    1.8,
+    5.8,
+    1.5,
     8.0,
-    4.1
+    4.2
    ],
    "render": 1,
-   "there": "rail, post tops and root spikes",
-   "says": "rail equal or richer in ours; root spikes smoother, no fine twigs",
-   "score": 90
+   "there": "deck rail with posts and rope, root tips of the root plate",
+   "says": "Rail equal. Study root tips carry fine twigs and split grain; ours are smooth thick tapering tubes.",
+   "score": 92
   },
   {
    "square": "A4",
    "shows": "root spikes with fine twigs and the nest platform of interwoven sticks",
    "ours": [
-    7.3,
+    7.1,
     1.4,
-    9.5,
-    4.1
+    9.6,
+    4.2
    ],
    "render": 1,
-   "there": "root spikes and stick nest",
-   "says": "study richer: tangle of fine twigs round the spikes and a finely woven nest; ours thick smooth horns and a solid spindle with loose sticks laid over it",
-   "score": 72
+   "there": "root spikes and the interwoven stick nest",
+   "says": "Nest equal. Study spikes are bristled with fine roots and twigs; ours are smooth pointed tubes with no twigs.",
+   "score": 91
   },
   {
    "square": "B1",
    "shows": "free tree; awning end and stacked wood",
    "ours": [
-    1.8,
-    5.0,
-    3.0,
-    7.0
+    1.6,
+    4.8,
+    3.2,
+    7.2
    ],
    "render": 1,
-   "there": "awning corner, logs, stools",
-   "says": "study richer: one sagging hide with ragged fringe; ours separate flat patches with gaps and triangle tags",
-   "score": 72
+   "there": "awning end on posts, stacked poles, stump",
+   "says": "Study richer: one sagging hide with weave, seams and ragged fringe over a stocked corner. Ours awning is flat separate orange scraps with gaps; a few poles and a plain stump.",
+   "score": 82
   },
   {
    "square": "B2",
@@ -79,92 +79,92 @@
     2.4,
     3.8,
     5.2,
-    6.4
+    6.9
    ],
    "render": 1,
-   "there": "log house front with awning, staves, door",
-   "says": "study richer: deep furrowed bark in relief, thick moss top, round lit window, sagging awning; ours bark a flat smooth texture, flat leaf cards and flat plate fungi stuck on, no window seen beside the door (hidden behind the awning)",
-   "score": 63
+   "there": "log wall with leaf clumps, hide awning, stave racks, door in bent frame, window, jar, trestle",
+   "says": "Door and racks equal. Study richer in deeply furrowed bark and moss cushions, ragged awning, clear framed window, split-log pile. Ours bark is shallow and flat, leaf cards and thin slabs stand on it, the awning is scraps, the window half hidden, the log pile uniform rods.",
+   "score": 83
   },
   {
    "square": "B3",
    "shows": "rail deck, ladder, mossed and ferned log with furrowed bark plates, hair roots, stones, lamp",
    "ours": [
-    5.2,
-    3.3,
+    5.0,
+    3.2,
     7.5,
-    6.3
+    6.8
    ],
    "render": 1,
-   "there": "rail deck, ladder, log face, round window, fungi, root bundles",
-   "says": "study far richer: bark plates in deep relief, thick moss and ferns, hanging hair roots, stones at the foot; ours flat smooth log, identical cup fungi floating in rows, root bundles like stuck-on brush, moss a green tint",
-   "score": 58
+   "there": "rail deck, ladder, log wall, two framed windows, lamp, barrel, hide frame, root tufts",
+   "says": "Deck, ladder, windows equal. Study much richer in the log: deep bark plates, thick moss, ferns, hanging hair roots, stones. Ours is a smooth tinted surface with small flat ledges and flat root mats stuck near its foot.",
+   "score": 80
   },
   {
    "square": "B4",
    "shows": "dense root plate with earth and fine roots, nest deck on trunk posts, lamp post, rail stair",
    "ours": [
-    7.4,
-    3.5,
-    9.7,
-    7.0
+    7.3,
+    3.2,
+    9.8,
+    7.1
    ],
    "render": 1,
-   "there": "root mass, nest deck, trunk posts, rail stair",
-   "says": "stair and posts equal; study richer: dense root plate packed with earth and fine roots; ours a few smooth tapered horns on a brown drum",
-   "score": 76
+   "there": "root plate, nest on trunk posts, lamp post, rail stair",
+   "says": "Stair, posts, nest and lamp equal. Study root plate is a dense mass of fine roots and earth; ours is a few smooth tubes on a wrapped-looking clod.",
+   "score": 86
   },
   {
    "square": "C1",
    "shows": "water, reeds, basket, sawhorse",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "water, reeds, loose basket and trestle; not counted",
+   "there": "none",
+   "says": "Not counted: water, reeds, and the game's own basket and sawhorse.",
    "score": null
   },
   {
    "square": "C2",
    "shows": "plank canoe with thwarts, shaving horse with chips, log pile, bucket",
    "ours": [
-    2.6,
-    6.5,
+    2.7,
+    6.2,
     5.0,
     7.9
    ],
    "render": 1,
-   "there": "long plank boat, shaving horse, small block",
-   "says": "near equal; ours boat well planked, fewer chips, no log pile or bucket by it",
-   "score": 88
+   "there": "plank canoe, shaving horse, shavings mats, posts",
+   "says": "Study richer: bright chips litter, stacked log pile, canoe with clear thwarts and depth. Ours canoe is well planked but shallow inside, shavings are flat mats, no pile by the water.",
+   "score": 87
   },
   {
    "square": "C3",
    "shows": "canoe bow, shore, reeds, lilies",
    "ours": [
-    4.1,
-    6.9,
+    3.9,
+    6.7,
     5.1,
-    7.9
+    8.0
    ],
    "render": 1,
-   "there": "boat bow on sand",
-   "says": "bow equal to the study; the bank differs only in bare ground, which is not counted",
-   "score": 100
+   "there": "canoe bow on the shore, reeds",
+   "says": "Study slightly richer: gunwale, thwarts and ribs open to view. Ours bow shows planking and small uprights but reads shallow and plain inside.",
+   "score": 90
   },
   {
    "square": "C4",
    "shows": "plank jetty with roped post, stair foot, bank",
    "ours": [
-    7.8,
-    6.4,
+    7.6,
+    6.3,
     10,
-    9.2
+    9.4
    ],
    "render": 1,
-   "there": "plank jetty with posts",
-   "says": "equal: ours planks and posts as rich",
-   "score": 100
+   "there": "plank jetty with lashed posts, stair foot, bank",
+   "says": "Equal: uneven planks, grain, rope lashing and log posts as rich as the study's.",
+   "score": 97
   }
  ],
- "whole_sha": "fa4bf3f2612c3b3facc5cafb47f60640d3071632a6781b2ca9df55ddbb16eedc"
+ "whole_sha": "84d29f822e450b5f2e3185da1ce203d24f9475ed43881983a92e730f8aa823b8"
 }

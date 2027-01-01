@@ -5,82 +5,82 @@
   "wardens-camp.jpg"
  ],
  "renders_sha": [
-  "fb71e4243feb3d109995c72d9f050df6781fb1adf0a13b347c5efbf24802591f"
+  "b15babc79b887234aa16915c0e6757253c2b2b5d6fcd9eda10157f4da51e8767"
  ],
  "whole": {
-  "says": "hut, finials, lantern, basket stand well; short in the speckled flaky thatch and its ties, the screen and wattle fence, the cooking hearth",
-  "score": 82
+  "says": "House, lantern and yard goods are full and well made. Poorer: speckled untied thatch, plain screen with no fence, crude fire and cooking frame.",
+  "score": 88
  },
  "squares": [
   {
    "square": "A1",
    "shows": "sky, leaves, roof pole end",
    "ours": [
-    2.3,
-    0.6,
+    2.2,
+    0.8,
     3.2,
-    3
+    3.0
    ],
    "render": 1,
-   "there": "roof end with finial; study square is sky and leaves",
-   "says": "not counted: sky, free tree leaves and only a sliver of roof end",
-   "score": null
+   "there": "roof pole end, thatch corner, bound sheaf finial",
+   "says": "Finial and pole ends equal. Ours thatch courses break into ragged dotted edges with dark holes and carry no cords.",
+   "score": 90
   },
   {
    "square": "A2",
    "shows": "roof end with pole ends, sheaf finial, thatch courses with rope lattice",
    "ours": [
-    2.3,
+    2.4,
     0,
     4.8,
     3.4
    ],
    "render": 1,
-   "there": "roof end, finial, thatch with poles",
-   "says": "study richer: dense straight straw courses under a twisted-rope lattice and a rolled ridge; ours ragged flakes with see-through specks, dark tufts on the ridge, sparse pale poles",
-   "score": 82
+   "there": "roof end, pole ends, sheaf finial, thatch courses",
+   "says": "Study richer: tight straw courses held by a rope and rod lattice. Ours is clumped wavy tufts with speckled see-through edges and black gaps, a few loose sticks and no lattice.",
+   "score": 84
   },
   {
    "square": "A3",
    "shows": "ridge thatch with lattice, finial",
    "ours": [
-    4.6,
-    1,
+    4.8,
+    1.0,
     7.6,
     3.4
    ],
    "render": 1,
-   "there": "ridge thatch, finial",
-   "says": "study richer: clean layered ridge under a rope net; ours torn lumpy ridge with brown tufts like weeds and loose sticks",
-   "score": 79
+   "there": "ridge thatch and finial",
+   "says": "Finial equal or better. Study ridge is neat layers under a crossed rope lattice; ours ridge is crumpled tufts with jagged dotted edges and only odd poles.",
+   "score": 84
   },
   {
    "square": "A4",
    "shows": "sky, leaves, roof corner",
    "ours": [
-    7.3,
+    7.2,
     2.2,
     8.4,
     4.4
    ],
    "render": 1,
-   "there": "roof end thatch",
-   "says": "thatch end as full; ours flat chips and stray slats stick out, edge speckled",
-   "score": 86
+   "there": "roof right corner",
+   "says": "Thatch deep and layered; edges speckled and no cord binding, where the study's small corner is tied.",
+   "score": 90
   },
   {
    "square": "B1",
    "shows": "zigzag screen on posts, wattle fence, rail",
    "ours": [
-    0.6,
-    4.2,
-    2.6,
-    6.6
+    0.4,
+    4.0,
+    2.8,
+    6.8
    ],
    "render": 1,
-   "there": "bare palisade panel behind the tripod",
-   "says": "study far richer: zigzag woven screen on posts and a long wattle fence; ours a bare stick panel, no fence",
-   "score": 55
+   "there": "stick screen on posts, stakes, brush",
+   "says": "Study much richer: a woven two-colour zigzag screen and a long wattle fence behind. Ours is one short plain stick panel with no weave and no fence run.",
+   "score": 68
   },
   {
    "square": "B2",
@@ -89,54 +89,54 @@
     2.7,
     2.8,
     5.4,
-    6.6
+    7.0
    ],
    "render": 1,
-   "there": "shaggy thatch, lantern post with lashing",
-   "says": "lantern and post as rich; study thatch has deeper tiers with shadow and braided ties; ours one pale speckled mat of flakes",
-   "score": 85
+   "there": "thatch courses, lantern post with lashing, slat wall",
+   "says": "Lantern, lashing and wall equal. Study straw is crisper with rope ties along each course; ours course edges are speckled and untied.",
+   "score": 90
   },
   {
    "square": "B3",
    "shows": "wavy thatch over door, curtain, baskets",
    "ours": [
-    5,
+    5.0,
     3.8,
     7.8,
-    6.9
+    7.0
    ],
    "render": 1,
-   "there": "thatch over door, wall, baskets",
-   "says": "nearly as rich; study's thatch courses are distinct and crisp, ours merge into a ragged pale mass",
-   "score": 87
+   "there": "wavy thatch over door, slat wall, door post, baskets, jar",
+   "says": "Wave of the eave, wall and goods equal. Study straw strands and cords are crisper; ours fringe dissolves into dots.",
+   "score": 91
   },
   {
    "square": "B4",
    "shows": "roof end thatch; ferns and water",
    "ours": [
     7.3,
-    3.4,
-    9,
+    3.3,
+    9.2,
     6.4
    ],
    "render": 1,
-   "there": "roof end thatch",
-   "says": "near as rich; ours tiers less distinct",
-   "score": 88
+   "there": "thatched roof end over slat wall, among plants",
+   "says": "Near equal depth of thatch; edges more speckled and no ties.",
+   "score": 92
   },
   {
    "square": "C1",
    "shows": "half-made basket, trough of rushes, knife, rope coils, hung pot on spit, fire",
    "ours": [
     0,
-    6.5,
-    3,
+    6.2,
+    3.0,
     10
    ],
    "render": 1,
-   "there": "half-made basket, hung pot, mat, tripod",
-   "says": "basket as rich; study richer: spit frame with lashings, straw litter and bundles; ours pot on a thin bail with no spit (trough, knife, coils, pot are loose things)",
-   "score": 72
+   "there": "half-made basket, pot on bail, fire stones, mat",
+   "says": "Basket weave equal. Study richer: lashed spit frame, iron pot on a hook, wooden trough of rushes, rope coils. Ours pot is a plain faceted copper tub beside bare tripod legs; no trough or coils.",
+   "score": 82
   },
   {
    "square": "C2",
@@ -148,38 +148,33 @@
     10
    ],
    "render": 1,
-   "there": "pot, stones, mat, tripod legs",
-   "says": "study far richer: fire with embers and ash in a banked hearth, thick straw litter; ours no hearth bank, no embers to be seen, lumpy rock stones, bare ground with wisps",
-   "score": 60
+   "there": "pot, fire stones, tripod legs, plaited mat",
+   "says": "Study richer: lashed crossed sticks, embers and charred wood, rounded stones, clay rim, deep straw litter, rope coils. Ours stones are large faceted lumps, no embers or char, thin straw, low-sided pot.",
+   "score": 76
   },
   {
    "square": "C3",
    "shows": "bare ground, grass, puddle, a bundle",
    "ours": [
-    4.6,
+    4.5,
     6.6,
-    7.2,
-    9
+    7.4,
+    9.0
    ],
    "render": 1,
-   "there": "rolls and bundle on ground",
-   "says": "not counted: the study square is bare ground, water and grass with only loose litter",
-   "score": null
+   "there": "rolled mats, straw bundles, basket, grass",
+   "says": "Equal or richer than the study's single bundle and rope. Ground not counted.",
+   "score": 100
   },
   {
    "square": "C4",
    "shows": "grass, fern, puddle, tree foot",
-   "ours": [
-    7,
-    7,
-    10,
-    10
-   ],
+   "ours": null,
    "render": 1,
-   "there": "table, fern, tree foot",
-   "says": "not counted: the study square is ground, water and free plants",
+   "there": "none",
+   "says": "Not counted: ground, grass, fern, puddle and tree foot.",
    "score": null
   }
  ],
- "whole_sha": "a1f537b22c4d5d9e860bde464376a8d962d3a6414ab94ff479b684c07acbd7d0"
+ "whole_sha": "8e60b3780e59a2bcb20d4a6fe2b292afcf4c4592a4adf203e588b46bbcdd1215"
 }

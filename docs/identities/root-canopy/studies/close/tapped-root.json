@@ -5,11 +5,11 @@
   "tapped-root.jpg"
  ],
  "renders_sha": [
-  "dd2883904067f2c72ca5c4804cf86c80fcae97284470a4f1d9861bf805ffeffa"
+  "443c2b900ee7c2837fa4ed97897bf922130aa2ec0b34edc751ffd3a1463f6706"
  ],
  "whole": {
-  "says": "layout and goods close, root head bark rich; study richer in the broken bank with hair roots, the deep lit tunnel, the bent root over the shelter; ours bank and tunnel smooth clay, drips flat orange",
-  "score": 75
+  "score": 85,
+  "says": "A full, well lit work shore that comes close: root head, pegs, arch, goods and landing are rich. Short in the bank roots (flat strips), the shallow over-lit tunnel with a flat back wall, the missing boat and the zigzag broken end."
  },
  "squares": [
   {
@@ -17,154 +17,154 @@
    "shows": "free trees",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "free trees; not counted",
+   "there": "nothing built: free trees and sky",
+   "says": "Not counted: only free-standing trees and sky, the game's own.",
    "score": null
   },
   {
    "square": "A2",
    "shows": "underside of the tapped root head: ridged bark, thick crowd of tap pegs with green plugs, glowing sap drips",
    "ours": [
-    2.0,
-    0.8,
+    2.2,
+    0.9,
     6.2,
-    3.8
+    3.9
    ],
    "render": 1,
-   "there": "root underside with pegs, cups, hanging moss, orange drips",
-   "says": "study slightly richer: dense bristling fringe of taps with green plugs and glowing drips; ours taps thinner and sparser, dark lumps for cups, drips flat ragged orange ribbons",
-   "score": 80
+   "there": "underside of the root head with tap pegs, plugs and sap drips",
+   "says": "Ours has as much ridged bark, pegs and drips; the plugs are dark blunt blocks, the pegs sparser and the sap flat opaque orange. Round the plugs, crowd the pegs, make sap glossy and lit.",
+   "score": 90
   },
   {
    "square": "A3",
    "shows": "corner of the root's dark sawn end with growth rings, and a free tree",
    "ours": [
-    6.4,
-    0.3,
+    6.3,
+    0.2,
     7.7,
-    3.5
+    3.6
    ],
    "render": 1,
-   "there": "root's sawn end",
-   "says": "study richer: clear concentric growth rings on a cut face; ours end is a folded faceted dark lip with smeared grain that reads as neither cut nor torn",
-   "score": 68
+   "there": "broken end of the root head with a hollow, trunk behind",
+   "says": "Study has a crisp sawn end with growth rings; ours end is a zigzag faceted lip with smeared swirl texture and a black hole. Model splinters or growth rings with smooth curved edges.",
+   "score": 72
   },
   {
    "square": "A4",
    "shows": "free tree",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "free tree; not counted",
+   "there": "nothing built: free tree and sky",
+   "says": "Not counted: only a free-standing tree and sky.",
    "score": null
   },
   {
    "square": "B1",
    "shows": "cut earth bank with a fringe of fine rootlets, surface root, bent lamp post",
    "ours": [
-    0.0,
+    0,
     4.4,
     2.8,
-    6.6
+    6.8
    ],
    "render": 1,
-   "there": "sloped bank, flat root strips, pebbles, lamp",
-   "says": "study richer: broken overhanging lip, fine hair-root fringe, surface root; ours one smooth slope with flat root strips laid on and stuck-on pale pebbles",
-   "score": 62
+   "there": "earth bank with slanting root strips, pebbles, lamp post, ferns",
+   "says": "Study bank has a dense fringe of fine rootlets under a surface root; ours has flat evenly spaced green-brown strips that read as painted, with loose white pebbles. Make round tapering roots of varied size and a hanging rootlet fringe.",
+   "score": 66
   },
   {
    "square": "B2",
    "shows": "twisted root stem rising out of the bank with a root collar and dense hanging rootlets",
    "ours": [
     0.3,
-    2.4,
-    3.0,
-    5.6
+    2.3,
+    3,
+    5.7
    ],
    "render": 1,
-   "there": "root head and twisted roots above the bank",
-   "says": "ours bark and twist rich; study richer: root collar biting into a broken lip with dense hair roots; ours bank meets the root along a straight ledge, no rootlets",
-   "score": 68
+   "there": "root head coming down onto the bank",
+   "says": "Ours mass is richly knotted but its foot meets the bank in a straight edge with no collar or hanging rootlets. Add a root collar gripping the bank and dense rootlets.",
+   "score": 76
   },
   {
    "square": "B3",
    "shows": "tunnel mouth framed by a thick grained root arch, lit throat going deep, gnarled roots, coiled rope, pole racks",
    "ours": [
-    3.4,
+    3.3,
     4.2,
-    5.5,
-    6.6
+    5.4,
+    6.8
    ],
    "render": 1,
-   "there": "round ringed doorway, shallow alcove, roots above",
-   "says": "study far richer: deep lit tunnel, grained root arch, rope coil, pole racks; ours a shallow pale alcove ending in a flat panel with a fern in it, smooth clay wall, no depth or rope",
-   "score": 52
+   "there": "grained root arch tunnel mouth with lamp",
+   "says": "Arch grain is good; study throat goes deep into warm shadow with racks and coiled rope and gnarled roots beside; ours ends in a flat wall after a few metres, over-lit, with thin flat roots. Deepen and darken the throat, add gnarled roots, rope and pole rack.",
+   "score": 68
   },
   {
    "square": "B4",
    "shows": "great grey root plunging to the ground, awning on poles, rootlets curtain and hung goods under it, log on bank top",
    "ours": [
-    5.5,
+    5.6,
     3.9,
     8.4,
     6.8
    ],
    "render": 1,
-   "there": "upright root stump, awning frame, hung goods",
-   "says": "study richer: ridged grey root bending over the shelter, rootlet curtain behind, log on the bank; ours stump a smooth green-smeared tapered post that stops short, bank smooth, hung pieces identical discs",
-   "score": 72
+   "there": "great mossy root down to the ground beside a pole rack with hung goods",
+   "says": "Study root is a heavy plunging limb with deep grain, with a covered awning and a rootlet curtain; ours is a blunt post-like stump with flat moss, an open rack on bare bank. Thicken and furrow the root, roof part of the rack, add rootlets.",
+   "score": 82
   },
   {
    "square": "C1",
    "shows": "water, bare bank, reeds",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "water, bank ground and reeds, loose fish trap; not counted",
+   "there": "water, bare bank and reeds",
+   "says": "Not counted: only water, bare land and reeds.",
    "score": null
   },
   {
    "square": "C2",
    "shows": "hollowed log trough with pale cut rim, mooring post, bank",
    "ours": [
-    3.5,
-    6.6,
-    5.1,
-    7.7
+    3.4,
+    6.5,
+    5.2,
+    7.8
    ],
    "render": 1,
-   "there": "hollow log trough with sap",
-   "says": "near equal; ours grain and sap good, end cuts flat polygons, no mooring post or litter round it",
-   "score": 90
+   "there": "hollowed log trough full of sap",
+   "says": "Ours trough is about as rich, with glossy sap; its splintered ends are flat triangular spikes and the pale cut rim is lost. Cut clean pale ends and rim.",
+   "score": 93
   },
   {
    "square": "C3",
    "shows": "plank landing with end posts; jars, baskets, racks behind",
    "ours": [
-    7.0,
-    7.4,
-    9.3,
-    9.7
+    5.1,
+    6.2,
+    7.8,
+    8.9
    ],
    "render": 1,
-   "there": "plank jetty, roped post",
-   "says": "landing equal or richer in ours: separate worn planks, rope lashing",
-   "score": 100
+   "there": "jars, baskets, log stack, hearth and plank landing with posts",
+   "says": "Ours is as rich or richer: jars, baskets, stacked poles, worn planks and posts.",
+   "score": 96
   },
   {
    "square": "C4",
    "shows": "moored plank boat with thwarts, hearth stones with hung pot, posts, stools",
    "ours": [
-    6.5,
-    5.6,
-    8.7,
-    7.6
+    6.4,
+    5.7,
+    8.8,
+    7.8
    ],
    "render": 1,
-   "there": "hearth with stones, pot frame, posts, stool, bench, jars",
-   "says": "study richer: big iron cauldron and a moored plank boat; ours pot tiny on a thin cord, no boat in view; rest equally full",
+   "there": "hearth with hung pot, stools, bench, posts, jars; no boat",
+   "says": "Hearth, stools and goods are as good; study also has a moored plank boat with thwarts, which ours has nowhere, and a larger pot. Add a moored boat and enlarge the pot.",
    "score": 80
   }
  ],
- "whole_sha": "52be2d586214f6875c09c4bc6a4087baa10dc30ff5b8bbad837ac80236659582"
+ "whole_sha": "91dcb4f74aff103c5d745155cd9d94c3fefa1025e19d6ddcab241b9de27ad392"
 }

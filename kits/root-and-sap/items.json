@@ -102,5 +102,18 @@
   ],
   "gives": "Skyrim.esm:063B5F",
   "why": "Tried the held resin strings and the amber crocks: neither is sap still soft in the skin it was drawn into."
+ },
+ {
+  "id": "HungFish",
+  "name": "Pond fish drying",
+  "kind": "harvest",
+  "model": "ARGRcnHungFish.nif",
+  "size": [
+   0.18,
+   0.06,
+   0.46
+  ],
+  "gives": "Skyrim.esm:106E1A",
+  "why": "Tried the game's hung salmon: a mountain river's fish, a yard long; these are the hand's length that come out of a marsh pool."
  }
 ]

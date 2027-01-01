@@ -193,7 +193,7 @@ def netbag(M, at, r=.15, n=3, seed=1, drop_=.35, up=.0):
     leave(M, "HungGourds", at-(0, 0, long), seed*1.3)
 
 
-def hank(M, p, long=.55, r=.055, col=(1, 1, 1), g=None, down=True):
+def hank(M, p, long=.55, r=.072, col=(1, 1, 1), g=None, down=True):
     """A bundle bound near its head, spreading to loose ends."""
     g = g or rk.rng(1)
     p, r = np.asarray(p, float), r*1.35
@@ -569,6 +569,72 @@ def mossy(M, amount=.9, mats=(STRAND, rk.BARK), low=None, seed=1, tint=(.56, .86
                 u = np.maximum(u*np.clip(1.2-(P[..., 2]-low)/9, .25, 1), .95*np.exp(-np.clip(P[..., 2]-low, 0, None)/foot))
             u = np.clip(u*amount*(.25+1.15*drift(P, seed)), 0, .96)[..., None]
             rows[i] = (P, U, np.asarray(C)*(1-u)+np.asarray(C)*t*u*1.12, N)
+    return M
+
+
+def pad_(M, p, r, g, col=(1., 1., 1.), high=.30):
+    """One cushion of moss on level ground."""
+    p = np.asarray(p, float)
+    A = np.linspace(0, 2*math.pi, 11)
+    R, t = np.array([1.05, .90, .62, .30, 0.]), high*r*np.array([-.16, .34, .78, .97, 1.02])*g.uniform(.7, 1.2)
+    e = r*(1+.20*np.sin(2*A+g.uniform(0, 6))+.13*np.sin(3*A+g.uniform(0, 6)))
+    X = np.stack([p[0]+R[:, None]*e*np.cos(A), p[1]+R[:, None]*e*np.sin(A), p[2]+t[:, None]*(1+.16*np.sin(5*A+p[0]*9)*(R[:, None] > .2))], -1)
+    X[:, -1], X[-1] = X[:, 0], X[-1].mean(0)
+    N = np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+(0, 0, 1e-7)
+    N = unit(np.where(N[..., 2:] < 0, -N, N))
+    N[-1] = (0, 0, 1)
+    rk.sheet(M, rk.PADS, X, X[..., :2]/.7+g.random(2), N, np.array([.42, .72, .92, 1., 1.])[:, None, None]*np.array(col)*g.uniform(.7, 1.08)*np.ones((1, 11, 1)))
+
+
+def cushions(M, n=120, size=(.10, .34), mats=(STRAND, rk.BARK), up=.25, low=None, foot=1.2, high=.28, seed=1, col=(1., 1., 1.), keep=None, into=None, drift_=.45, off=(0, 0, 0)):
+    """Moss that stands off the bark: n cushions grown together in drifts, each moulded to what is under it, thick in its middle, its edge let into the wood.
+    up: the least its ground may face the sky; low: a height near which it grows on every side. into: another model they are laid in (its place from M's: off). About 70 triangles each."""
+    from scipy.spatial import cKDTree
+    g = rk.rng(seed*17+3)
+    V, O = [], []
+    for k in mats:
+        for P, U, C, N in M.parts.get(k, []):
+            V.append(np.asarray(P, float).reshape(-1, 3)), O.append(np.asarray(N, float).reshape(-1, 3))
+    if not V:
+        return M
+    V, O = np.concatenate(V), unit(np.concatenate(O)+1e-12)
+    T = cKDTree(V)
+    w = np.clip((O[:, 2]-up)/.35, 0, 1)
+    if low is not None:
+        w = np.maximum(w, np.exp(-np.clip(V[:, 2]-low, 0, None)/foot)*(O[:, 2] > -.35))
+    w = w*(drift(V, seed) > drift_)
+    if keep is not None:
+        w = w*np.array([bool(keep(p)) for p in V]) if w.any() else w
+    if w.sum() <= 0:
+        return M
+    D = M if into is None else into
+    A = np.linspace(0, 2*math.pi, 11)
+    R = np.array([1.06, .90, .62, .30, 0.])
+    for c in g.choice(len(V), n, p=w/w.sum()):
+        p, o = V[c], O[c]
+        r = g.uniform(*size) if g.random() < .6 else size[0]*g.uniform(.7, 1.6)
+        t1 = unit(np.cross(o, (.3, .2, 1.) if abs(o[2]) < .9 else (1., 0, .2)))
+        t2 = np.cross(o, t1)
+        e = 1+.20*np.sin(2*A+g.uniform(0, 6))+.13*np.sin(3*A+g.uniform(0, 6))
+        a, b = g.uniform(.8, 1.35), g.uniform(.7, 1.)
+        Q = p+(R[:, None]*r*e)[..., None]*(np.cos(A)[None, :, None]*t1*a+np.sin(A)[None, :, None]*t2*b)
+        d, j = T.query(Q.reshape(-1, 3))
+        v, m = V[j].reshape(Q.shape), O[j].reshape(Q.shape)
+        h = np.einsum("...k,...k->...", Q-v, m)
+        X = Q-m*np.clip(h, -.5*r, .5*r)[..., None]
+        m = unit(m.mean((0, 1))*.5+m*.5+1e-9)
+        t = high*r*np.array([-.16, .34, .78, .97, 1.02])*g.uniform(.7, 1.2)
+        X = X+m*(t[:, None]*(1+.16*np.sin(5*A+c)*(R[:, None] > .2)))[..., None]
+        X[:, -1], X[-1] = X[:, 0], X[-1].mean(0)
+        N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+m*1e-6)
+        N = np.where((N*m).sum(-1, keepdims=True) < 0, -N, N)
+        N[0] = unit(N[0]*.6+m[0]*.6)
+        N[-1] = m[-1]
+        N[:, -1] = N[:, 0]
+        q = g.random(2)
+        U = np.stack([(X-p) @ t1/.7+q[0], (X-p) @ t2/.7+q[1]], -1)
+        k = np.array([.42, .72, .92, 1., 1.])[:, None, None]*np.array(col)*g.uniform(.70, 1.08)*np.ones((1, 11, 1))
+        rk.sheet(D, rk.PADS, X+np.asarray(off, float), U, N, k)
     return M
 
 

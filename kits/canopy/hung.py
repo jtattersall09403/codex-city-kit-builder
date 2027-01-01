@@ -74,8 +74,9 @@ class Basket:
                         l = s.g.uniform(.12, .34)
                         rk.wand(M, [q-o*.03, q+d*l*.6+o*l*.18, q+d*l+o*l*.45+(0, 0, s.g.uniform(-.06, .06))], [.011, .009, .004], row="bark", sides=3, col=.75)
         s.weave = mesh.Mesh() if inside else M          # inside, the weave is a model of its own: the room can be taken with another people's wall
-        s.withies(s.weave, A, inside, door, dh, getattr(s, 'step', .043) if inside else .106 if door else .19)
-        s.stitches(s.weave, A, Z, inside)
+        s.withies(s.weave, A, inside, door, dh, getattr(s, 'step', .043) if inside else .124 if door else .19)
+        s.seams = mesh.Mesh() if inside else M
+        s.stitches(s.seams, A, Z, inside)
         for i, z in enumerate(Z[1:-1]):          # hoops over the joins
             q = np.linspace(0, 2*math.pi, 25)
             if door and -.25 < z-s.fz < dh+.1:
@@ -103,10 +104,14 @@ class Basket:
             z0, z1 = lo[0]+.03, hi[-1]-.03
             z = np.linspace(z0, z1, max(4, int((z1-z0)/(.085*s.sew))))          # the seam down its middle, where two skins lap: the lip of one, and a stitch every hand's breadth through both
             mid = A[0]+(k+.5)*n+.02*np.sin(z*3+k)
-            rk.wand(M, s.at(mid, z, o*(.016 if inside else .010)+0*z+(.0 if inside else 0)), .007, row="rope", sides=4, col=np.array([.62, .42, .24]))
-            for i, v in enumerate(z[:-1]):
-                w = .030/s.r*(1+.25*math.sin(i*2.7+k))
-                rk.wand(M, s.at(mid[i]+np.array([-w, 0, w]), v+np.array([0, .012, .030]), np.array([.006, .026, .006])*o+(-.03 if inside else 0)), .0062, row="rope", sides=3, col=np.array([.42, .28, .17]))
+            rk.wand(M, s.at(mid, z, o*.012+0*z-(.03 if inside else 0)), .012, row="rope", sides=4, col=np.array([.56, .38, .22]))
+            for i, v in enumerate(z[:-1]):          # crossed through both lips, a bead of bone at every other cross
+                w = .034/s.r*(1+.12*math.sin(i*2.7+k))
+                u_ = float(z[i+1]-v)
+                for e_ in (-1, 1) if s.sew < 1.2 else (1 if i % 2 else -1,):
+                    rk.wand(M, s.at(mid[i]+np.array([-w, 0, w])*e_, v+np.array([0, .5, 1.])*u_, np.array([.006, .024, .006])*o+(-.03 if inside else 0)), .0072, row="rope", sides=3, col=np.array([.86, .68, .42]))
+                if i % 2 and s.sew < 1.2:
+                    hang.bead(M, s.at(mid[i], v+.5*u_, .032*o-(.03 if inside else 0)), .014, (.95, .86, .66))
             for a, d in ((A[0]+k*n, 1), (A[0]+(k+1)*n, -1)):          # and laced round the rib at each side, hole by hole
                 z = np.linspace(z0, z1, max(4, int((z1-z0)/(.105*s.sew))))
                 rk.wand(M, s.at(a+d*.062/s.r, z, o*.010+(-.03 if inside else 0)+0*z), .0085, row="rope", sides=4, col=np.array([.60, .42, .25]))

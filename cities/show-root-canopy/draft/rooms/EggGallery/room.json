@@ -66,12 +66,12 @@
   "lo": [
    -6.887,
    -0.031,
-   -0.953
+   -0.961
   ],
   "hi": [
    2.029,
    18.592,
-   3.449
+   3.427
   ]
  },
  "headroom": 2.6,
@@ -528,7 +528,51 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/768dcd221b3a9ba6",
+   "id": "show-root-canopy/3fe36db40d8bba2c",
+   "key": "ARGRcnNestMat",
+   "mesh": "ARGRcnNestMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/EggGallery",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/6e96bbba36302409",
+   "key": "ARGRcnNestWallMoss",
+   "mesh": "ARGRcnNestWallMoss",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/EggGallery",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/fea3506ccc669587",
    "key": "ARGRcnNestFit",
    "mesh": "ARGRcnNestFit",
    "type": "STAT",
@@ -550,7 +594,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/f747d57881c347cf",
+   "id": "show-root-canopy/e062322fab0a1bf0",
    "key": "ARGRcnNestRings",
    "mesh": "ARGRcnNestRings",
    "type": "STAT",
@@ -572,7 +616,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/a1e77d6155e5919c",
+   "id": "show-root-canopy/776a5e1b7fc17e2e",
    "key": "ARGRcnNestMoss",
    "mesh": "ARGRcnNestMoss",
    "type": "STAT",
@@ -594,7 +638,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/b295e71eea70a50e",
+   "id": "show-root-canopy/40001facc70aad32",
    "key": "ARGRcnNestHair",
    "mesh": "ARGRcnNestHair",
    "type": "STAT",
@@ -616,7 +660,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/3e1caebe529ea62e",
+   "id": "show-root-canopy/b661a0f81e826a80",
    "key": "ARGRcnNestRoots",
    "mesh": "ARGRcnNestRoots",
    "type": "STAT",
