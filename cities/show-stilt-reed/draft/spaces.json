@@ -1,6 +1,154 @@
 {
  "spaces": [
   {
+   "id": "LakeQuay",
+   "name": "Where the ferry ties up",
+   "use": "quay",
+   "for": "rice and tackle wait for a porter",
+   "holder": "the ferryman",
+   "outline": [
+    [
+     167664.0,
+     153580.0
+    ],
+    [
+     168000.0,
+     153580.0
+    ],
+    [
+     168000.0,
+     153748.0
+    ],
+    [
+     167664.0,
+     153748.0
+    ]
+   ],
+   "ground": 42.0,
+   "ways_in": [
+    {
+     "at": [
+      167832.0,
+      153599.6,
+      42.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       167832.0,
+       153599.6,
+       42.0
+      ],
+      [
+       167832.0,
+       153731.2,
+       42.0
+      ]
+     ],
+     "wide": 1.35,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      167832.0,
+      153599.6,
+      162.4
+     ],
+     "target": [
+      167832.0,
+      153664.0,
+      112.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LakeMarket",
+   "name": "The daylight market",
+   "use": "market",
+   "for": "samples brought to the doors",
+   "holder": "the quay merchant",
+   "outline": [
+    [
+     167188.0,
+     154336.0
+    ],
+    [
+     168812.0,
+     154336.0
+    ],
+    [
+     168812.0,
+     154521.5
+    ],
+    [
+     167188.0,
+     154521.5
+    ]
+   ],
+   "ground": 420.0,
+   "ways_in": [
+    {
+     "at": [
+      167230.0,
+      154403.2,
+      420.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       167230.0,
+       154403.2,
+       420.0
+      ],
+      [
+       168770.0,
+       154403.2,
+       420.0
+      ]
+     ],
+     "wide": 1.38,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      167230.0,
+      154403.2,
+      540.4
+     ],
+     "target": [
+      168000.0,
+      154428.8,
+      490.0
+     ]
+    }
+   ]
+  },
+  {
    "id": "WeirDeck",
    "name": "The cutting deck",
    "use": "yard",
