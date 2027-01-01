@@ -85,3 +85,4 @@ SkullRoom export verified and sent from 2d6f8e990. The complete snapshot include
 Vault export verified and sent from 69b0e970e. The complete snapshot includes every previously passed room.
 HullHouse export verified and sent from e8cad7582. The complete snapshot includes every previously passed room.
 All six queued exports pushed. Isolated main_check passed on retry with CC0 access. Written models give zero layout findings. Restored shared export files to their main versions for the lane handover. c41f17d05 keeps the reviewed change and tests for the lead without pushing main.
+- Tested clone_lane.sh --slim on a file protocol Git server against 3b03ecf1d. Preserved lane and main ancestry, all kit studies and code. Skipped 2,501 archival pictures (869,733,917 bytes) from three other cities. Clean checkout with 219.33 MiB in Git packs and 555 MiB total. Opt in because cross-city work can need the pictures.

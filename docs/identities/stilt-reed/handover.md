@@ -2,7 +2,7 @@
 
 16 of 17 passed. All eight new passes exported and logged. The full build has 1,154 models, 116 far cuts and 54 sheets. Zero layout findings. The isolated build and tests passed at c2bd85e0d with the CC0 download available. Run them again at completion.
 
-In hand, two-harbours from wide.py --both harbour. The changed quay, sledge, haul rope and arcade in harbour.py, extra.py and old.py are packed and the remaining views are drawing. Next fresh inspection and comparison, then USE.md for the new lake scene.
+In hand, two-harbours from wide.py --both harbour. The changed quay, sledge, haul rope and arcade in harbour.py, extra.py and old.py are packed. Fresh comparison is in progress. Inventory read in USE.md. Next the lake study.
 
 ## For the lead
 
@@ -39,7 +39,6 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 
 Every square's own words are in `studies/close/<name>.json`, the pairs in the `.jpg` beside it.
 
-The seven still below 95 have new inspections in studies/own. See the top of this page for current work.
 
 ## Start here
 

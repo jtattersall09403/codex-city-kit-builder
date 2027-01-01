@@ -12,6 +12,11 @@ In an existing all-branch clone, run
 `git config --add remote.origin.fetch '^refs/heads/export/*'` once to skip future
 export downloads on ordinary fetches. This leaves existing objects on disk.
 
+To skip the JPG and PNG reference collections in Thorn, Tsonac and Gideon,
+use `bash clone_lane.sh --slim stilt-reed`. All kit studies remain available.
+Run `git sparse-checkout disable` to restore the pictures before working on
+those cities or running checks that need their art.
+
 [Tsonac](cities/tsonac/) · [Illustrated diary](https://github.com/jtattersall09403/codex-city-kit-builder/issues/2) · [Connected plan](cities/tsonac/blocks/) · [Current reviews](cities/tsonac/progress/)
 
 [Thorn and Fort Thornmoth](cities/thorn/STATUS.md) · [Plan](cities/thorn/study.png) · [Game brief](cities/thorn/game.md) · [Regional architecture](cities/thorn/evidence.md) · [Image prompts](cities/thorn/reference.md)
