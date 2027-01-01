@@ -130,3 +130,4 @@
 - The exported walk no longer finds a missing floor at the breach. Three street defects remain. Gate reliefs now have their own block proud of all joints. Both flights use independent stones even beyond forty steps. Feeder roots grip the battered face below the fig.
 - Own inspection 97, 96, 95, 95, 96, 95, 96. Two minor notes on bends and wear. Layout had zero findings. Proceed to blind study comparison.
 - Temple closeup whole scores 96, 94, 95. Middle reading 95 with 95.25 mean. All readers note room for more taper and finer growth at the hollow under the fig. Keep this passing build and advance in the specified order.
+- Verified export at b2e77a7a, 1232 models and 68 other files, 227 MB. Use the current hall and study to locate all surfaces that need physical carving.
