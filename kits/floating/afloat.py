@@ -423,7 +423,7 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
     the game puts its held lilies here if it has them. where(x, y): False where none may lie."""
     m, g = Mesh(), np.random.default_rng(seed+13)
     st, done = P.skin, []
-    k, n = 0, round(n*2.3)
+    k, n = 0, round(n*1.9)
     nests = g.normal(0, .44, (max(3, n//9), 2))*spread*(1.35, .85)          # they grow in clumps, each from one root, small young leaves among the great ones
     while len(done) < n and k < 60*n:
         k += 1
@@ -434,13 +434,13 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
         done.append((*q, r))
         a0, tip = g.uniform(0, TAU), g.random() < .14
         tone = V(.12, .24, .06)*g.uniform(.6, 1.3) if g.random() < .965 else V(.28, .25, .08)
-        A = a0+np.linspace(.10, TAU-.10, 13 if r < .12 else 17)
+        A = a0+np.linspace(.12, TAU-.12, 9 if r < .12 else 12)
         vein = lambda a: .88+.22*math.cos((a-a0)*8)**2          # its ribs run from the stalk, and its rim is turned up
         c, ph_ = V(*q, .018), g.uniform(0, TAU)
         rag_ = lambda a, e, ph_=ph_: 1+.018*math.sin(5*a+ph_) if e > .5 else 1.
         lift = lambda a, e: .006+(.05*max(0, math.cos(a-a0-2))**3 if tip else .010*math.sin(3*a))*e
         for a, b in zip(A, A[1:]):
-            for r0, r1, k0, k1 in ((0, .55, 1.25, 1.02), (.55, .93, 1.02, .84), (.93, 1., .84, .55)):
+            for r0, r1, k0, k1 in ((0, .62, 1.25, .98), (.62, 1., .98, .66)) if r < .15 else ((0, .55, 1.25, 1.02), (.55, .93, 1.02, .84), (.93, 1., .84, .55)):
                 e = [c+spin(a)*r*r0+Z*lift(a, r0), c+spin(a)*r*r1*rag_(a, r1)+Z*(lift(a, r1)+.012*(r1 == 1)), c+spin(b)*r*r1*rag_(b, r1)+Z*(lift(b, r1)+.012*(r1 == 1)), c+spin(b)*r*r0*rag_(b, r0)+Z*lift(b, r0)]
                 uv = [(e_[0]*.5, st.v("hide", .3+.2*math.sin(e_[1]*3))) for e_ in e]
                 C = [tone*k0*vein(a), tone*k1*vein(a), tone*k1*vein(b), tone*k0*vein(b)]
@@ -457,7 +457,7 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
                 for d in (1, -1):
                     m.quad(st.mat, *(p if d > 0 else p[::-1]), [(0, st.v("bone", .3)), (.02, st.v("bone", .3)), (.02, st.v("bone", .5)), (0, st.v("bone", .5))], V(1.0, .78, .82)*(1 if d > 0 else .8))
     if duckweed:
-        for i in range(n*7):
+        for i in range(n*3):
             q = g.normal(0, .60, 2)*spread*(1.35, .85)
             if where and not where(*q):
                 continue
