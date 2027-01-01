@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, 41 inherited pictures are in progress/views and draft/seen.json, including the submerged street. Next a fresh inventory of things a player would pick up and the lake pictures.
+In hand, place.py --quick wrote 107 models and explore.py packed lake-table at 23.3 MB with 213 loose things. Next layout checks and wide.py --both lake, then the rooms.
 
 ## For the lead
 
