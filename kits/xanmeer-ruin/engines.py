@@ -30,9 +30,9 @@ def spindle(m,a,b,r,stock,row,sides=10,col=1.):
     craft.pin(m,a,b,r,stock,row,sides=sides,col=col)
 
 
-def axle(m, at, r, depth, col=1.):
+def axle(m, at, r, depth, col=1., sides=12):
     a = np.array([0.,depth/2,0.])
-    spindle(m,at-a,at+a,r,B,'bar',sides=12,col=col)
+    spindle(m,at-a,at+a,r,B,'bar',sides=sides,col=col)
 
 
 def wheel(r=1.32, spokes=8, handles=True):
@@ -44,7 +44,11 @@ def wheel(r=1.32, spokes=8, handles=True):
         a = j*math.tau/spokes
         u = np.array((math.sin(a),0.,math.cos(a)))
         block(m,u*r*.1,(r*.097,r*.094,r*.89),rot(pitch=-a),.016,'du',METAL,.94,taper=.18)
-        axle(m,u*r*.91,.031*r,.102*r)
+        if handles:
+            for at in (.29,.84):
+                block(m,u*r*at,(r*.138,r*.123,r*.055),rot(pitch=-a),.012,mat=METAL)
+                axle(m,u*r*(at+.027),.016*r,.148*r,sides=6)
+        axle(m,u*r*.91,.031*r,.102*r,sides=8)
         if handles and not j%2: axle(m,u*r+(0,-.104*r,0),.032*r,.25*r)
     axle(m,np.zeros(3),r*.14,r*.24)
     ring(m,(0,-.061*r,0),r*.21,.022*r)

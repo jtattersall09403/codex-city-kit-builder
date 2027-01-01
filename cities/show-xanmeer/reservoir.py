@@ -317,8 +317,12 @@ def gate():
         P.put(halls.architrave,(-1.62,y,-1.14),L=3.24,w=.46,h=.48)
         for s in (-1,1):
             P.put(outside.pier,(s*1.4,y,-depth),h=2.18,w=.42,core=True)
+    P.put(outside.flags,(-1.53,14,-depth+.024),w=3.06,d=5.,worn=1.34)
+    for s in (-1,1):
+        for y in (15.26,17.73):
+            P.put(pictures.tablet,(s*1.49,y,-2.83),-s*PI/2,w=1.61,h=.96,subject='fish',wet=False,mirror=s<0,t=.09)
     P.chamber('Bell',4.26,6.,5.72,at=(-2.13,19),z=-depth,s=dict(doors=((2.13,2.62,2.45),)))
-    P.put(outside.flight,(0,24.25,-depth),h=2.98,w=2.08,cheeks=.28,going=.27)
+    P.put(outside.flight,(0,24.25,-depth),h=2.98,w=2.08,cheeks=.28,going=.27,dish=.023,cracked=True)
     P.put(wells.deck,(-2.11,24.25,-.27),w=4.22,d=.75)
     P.put(pictures.tablet,(0,24.77,-.22),w=2.67,h=2.43,subject='bird',invert=True)
     for s in (-1,1):
@@ -368,8 +372,8 @@ def gate():
     for i in range(3):
         y = 8.1+i*.83
         P.put(engines.plate,(0,y,.011),w=2.86,d=.823,h=.2,subject=pictures.SUBJECTS[i])
-    for j in range(5):
-        P.put(pictures.tablet,(6.81,10.46-j*1.79,1.07),-PI/2,subject=pictures.SUBJECTS[j],w=1.43,h=1.84)
+    for j,y in enumerate((10.03,8.79,6.23,4.89,3.91)):
+        P.put(pictures.tablet,(6.81,y,1.25),-PI/2,subject=pictures.SUBJECTS[j],w=1.08 if j<3 else .86,h=1.48)
     for i,s in enumerate((-1,1)):
         P.put(fittings.low_table,(s*4.2,.82,0),PI,L=2.22,w=.77,h=.66,as_='gifts-'+str(i+1))
     vessels(P,[(s*x,y,0.) for s in (-1,1) for x,y in
