@@ -3,11 +3,11 @@ import base  # noqa: F401
 from base import *  # noqa: F403
 
 HALL = House(COAST, square(7.2, 9.6), [Door(0, 3.6, wide=1.2), Win(1, 2.0), Win(1, 7.6), Win(3, 2.4), Win(3, 7.2), Win(2, 2.0), Win(2, 5.2)], roof="flare", over=1.0, pitch=1.02, high=2.7, seed=21, hatch=(-3.4, .2, -2.2, 4.3), smoke=True)
-ROSE = House(COAST, square(4.2, 5.4), [Door(0, 1.3), Win(0, 3.1, wide=.8), Win(1, 3.4), Win(3, 2.0), Win(0, 2.1, 1, 1.4, .95), Win(1, 1.6, 1), Win(3, 3.6, 1), Win(2, 2.1, 1)], roof="flare", over=.85, pitch=1.2, high=2.6, floors=2, wall="plaster", seed=22, up=(.9, .26, 1.95, 2.55))
+ROSE = House(COAST, square(4.2, 5.4), [Door(0, 1.3), Win(0, 3.1, wide=.8), Win(1, 3.4), Win(3, 2.0), Win(0, 2.1, 1, 1.4, .95), Win(1, 1.6, 1), Win(3, 3.6, 1), Win(2, 2.1, 1)], roof="flare", over=.85, pitch=1.2, high=2.6, floors=2, wall="plaster", seed=22, up=(.9, -.12, 1.95, 1.94))
 V1, V2 = (0., 0.), (12.2, 8.4)
 ZH, ZR, ZL = 3.6, 6.0, 1.2
 RO = (-10.2, 4.2)
-VILLA = dict(w=7.2, l=9.6, foot=-3.4, heads=(3.2, 3.2, 3.2, 3.2), wins=[(1, 2.0, -1.0, 1.0, 1.7), (1, 7.0, -1.0, 1.0, 1.7), (3, 2.6, -1.0, 1.0, 1.7), (0, 1.5, -1.0, 1.0, 1.7)], doors=[(0, 4.4, -.6, 1.3, 2.3)], floor=-.62, coats=.30)
+VILLA = dict(w=7.2, l=9.6, foot=-3.4, heads=(3.2, 3.2, 3.2, 3.2), wins=[(1, 2.0, -1.0, 1.0, 1.7), (1, 7.0, -1.0, 1.0, 1.7), (3, 2.6, -1.0, 1.0, 1.7), (0, 1.5, -1.0, 1.0, 1.7)], doors=[(0, 4.4, -.74, 1.3, 2.44)], floor=-.76, coats=.30)
 
 
 def ground(x, y):

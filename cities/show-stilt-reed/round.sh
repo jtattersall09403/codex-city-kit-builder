@@ -10,6 +10,7 @@ mapfile -t scenes < <(printf '%s\n' "${scenes[@]}" | sort -u)
 python tools/solved.py check show-stilt-reed | grep -v 'every surface'
 { printf '%s\n' "${rooms[@]}" | grep . | xargs -P3 -I{} python $C/rooms.py {}; python $C/yards.py; } 2>&1 | grep -v ' 0 faults' | tail -25 | cut -c1-240
 python $C/scenes.py >/dev/null && python $C/place.py --quick 2>&1 | grep -v shaded | cut -c1-240 | tail -6
-python $C/draw.py "${scenes[@]}" --pack --only 99 | grep WRONG; python $C/wide.py "$@" | grep WRONG
+python $C/draw.py "${scenes[@]}" --pack --only 99 | grep WRONG; flock -u 9; exec 9>&-          # drawing takes one core: the next build may start
+python $C/wide.py "$@" | grep WRONG
 for n in "$@"; do d=work/close/$n; k=$n; [[ $n =~ ^[a-z] ]] && k=${AT[$n]}; mkdir -p $d; [ -f $d/form.json ] || cp $S/close/$k.json $d/form.json
 python tools/closeup.py cut $d $S/$n.jpg work/wide/$n.jpg work/wide/$n-left.jpg work/wide/$n-right.jpg | tail -1; done

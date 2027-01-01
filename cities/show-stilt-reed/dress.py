@@ -452,35 +452,25 @@ def RoseHouse(r):
 
     d("StringsB", lambda: finery.strings(1.5, 5, 3), (-.60, -.80, 2.285), 0, "shells on their strings, from the beam over the shop")
     d("Niche", lambda: mason.aedicule(), (-1.98, -.02, 0), W, "a niche off a villa's wall")
-    d("Torso", lambda: carved.figure(base.Mesh(), tall=.80, col=(.86, .82, .70)), (1.66, -.60, 0), W*.8, "a small god that lost its head")
-    d("RollS", lambda: finery.leant(1.45, .095), (1.72, -.40, 0), E, "a carpet, rolled, by the post")
+    d("Torso", lambda: carved.figure(base.Mesh(), tall=.80, col=(.86, .82, .70)), (1.46, -.52, 0), W*.8, "a small god that lost its head")
+    d("RollS", lambda: finery.leant(1.45, .095), (1.72, -1.06, 0), E, "a carpet, rolled, by the post")
 
     def frames():
         m = Mesh()
-        for k, (w, q) in enumerate(((.66, .84), (.52, .64))):
+        for k, (w, q) in enumerate(((.50, .84), (.42, .64))):
             f, t = finery.gilt(w, q, ((.95, .66, .26), (.80, .56, .24))[k], k), .16+.05*k
             M = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
             for g, L in f.parts.items():
                 for P, U, C, N_ in L:
                     m.tris(g, np.asarray(P) @ M+V(-.02-.10*k, -.17-.12*k, .012), U, C, None if N_ is None else np.asarray(N_) @ M)
         return m
-    d("Frames", frames, (1.98, .02, 0), E, "picture frames without pictures")
+    d("Frames", frames, (1.98, -.44, 0), E, "picture frames without pictures")
 
-    def roll():
-        m = Mesh()
-        for (x, y), l, rad, lean, k in (((0, -.13), 1.40, .105, (.05, .06), 0), ((.21, -.14), 1.12, .080, (-.03, .06), 1)):
-            t = fittings.rolled(l, rad, seed=k, field=(.54, .17, .14) if k == 0 else (.22, .30, .36))
-            f, u, v = craft.frame((0, 0, 0), (*lean, 1.))
-            M = np.array([u, np.cross(f, u), f])
-            for g, L in t.parts.items():
-                for P, U, C, N_ in L:
-                    m.tris(g, P @ M+V(x, y, .02), U, C, None if N_ is None else N_ @ M)
-        return m
-    d("Rolls", roll, (1.88, 2.42, 0), N, "carpets, rolled")
+    d("CarpetsN", lambda: base.many([lambda m: [m.add(finery.leant(*q), V(x, y, 0)) for q, x, y in (((1.40, .10, .09, 5), 0, 0), ((1.12, .08, .07, 6), -.22, -.02))]]), (1.80, 2.58, 0), N, "carpets, rolled")
     d("Crate", lambda: finery.crate(.62, .46, .32, 2, jars=0), (-1.70, -.36, 0), -P2, "a crate with straw in it")
     d("Trunk", lambda: fittings.trunk(.80, .50, .50, 4, col=np.array([.88, .70, .52])), (-1.70, -1.31, 0), W, "a strapped chest she cannot open")
     d.lay("trunk-top", (-1.70, -1.31, .505), W, .74, .40, "for sale", ["_ResourcePack.esl:000118", "Skyrim.esm:0C5348"], "two jars that came with the chest")
-    d.lay("crate-top", (-1.70, -.36, .335), -P2, .44, .40, "for sale", ["_ResourcePack.esl:00011A"], "a jar out of a villa, in its straw")
+    d.lay("crate-top", (-1.70, -.36, .335), -P2, .44, .40, "for sale", ["Skyrim.esm:0C5348", "King of the Murkmire.esp:9849BE"], "jars out of a villa, in their straw")
     d("MatRug", lambda: finery.carpet(1.35, 1.95, 3), (-.52, -.95, 0), .06, "the carpet a buyer stands on")
 
     def frame_():          # two posts and the beam they carry, kneed and plated: they hold the bed over the shop
@@ -489,7 +479,7 @@ def RoseHouse(r):
             craft.member(m, (x*1.875, 0, 0), (x*1.875, 0, 2.42), .15, .15, WOOD, "beam0", arris=.018, col=.80, seed=x+3)
             craft.member(m, (x*1.875, 0, .05), (x*1.875, 0, .0501+.06), .19, .19, WOOD, "beam1", arris=.012, col=.75)
             fittings.brace(m, (x*1.80, 0, 1.72), (x*1.30, 0, 2.30), (0, 1, 0), .11, curve=.10, col=.82)
-            craft.hoop(m, (x*1.875, 0, 1.55), (0, 0, 1), .155, .155, .05, hang.IRON, "strap", col=fittings.RUST)
+            craft.hoop(m, (x*1.875, 0, 1.55), (0, 0, 1), .155, .155, .05, hang.IRON, "plate", col=fittings.RUST)
             finery.web(m, (x*1.79, .03, 2.30), (-x, 0, 0), (0, 0, -1), .36, x)
         craft.member(m, (-1.95, 0, 2.38), (1.95, 0, 2.38), .15, .17, WOOD, "beam0", arris=.018, col=.80, seed=9)
         for x in (-.9, -.2, .55):          # forged hooks along it

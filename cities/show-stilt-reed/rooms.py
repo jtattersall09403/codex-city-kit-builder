@@ -418,7 +418,7 @@ def RoseHouse():
     r = Room("RoseHouse", "steps/rose", "The antiquary's house", "the antiquary", kind="home", about="A shop below and a bedroom above, in rose plaster. The antiquary buys what divers bring up out of the villas and sells it back to people who say that they are the families.",
              people=[dict(who="the antiquary", at="counter", side="back", does="sells")], gives=[dict(kind="trade", what="heirlooms and old Imperial armour from the drowned villas, and picks and rope to go and find more"), dict(kind="treasure", what="the best piece, in the locked chest at the foot of the bed")])
     r.shell("InRose", lambda: inside(h))
-    r.shell("StairRose", lambda: frame.stair(2.6, 2.3, .90, COAST, "", seed=9), (1.42, .22, 0), math.pi/2)
+    r.shell("StairRose", lambda: frame.stair(2.6, 2.06, .90, COAST, "", seed=9), (1.42, -.14, 0), math.pi/2)
     leaves(r, h, 0, "steps/rose", "LeafPlank", lambda: leaf(COAST, 1.1, 2.05, "plank", 2))
     r.zone("A", (-2.0, -2.6, 0), (2.0, 2.6, 2.4))
     r.zone("B", (-2.0, -2.6, 2.6), (2.0, 2.6, 5.3))
