@@ -30,6 +30,8 @@ The whole picture, and the mean of its squares, of 100. The bar is 95 for both. 
 - **Passed rooms share parts that were changed later:** the floor mats, the thinner litter, the lashings and the weed. TowerRoom, BellRoom, RiderRoom, MootRoom and book-bells have not been looked at since their reading. HomeRoom and RibHall were read with most of it.
 - Readers of one unchanged picture differ by up to 6 points.
 
+**The export** on `export/show-woven-floating` is `d9fbf83c`, made at `9a83def4`. Main was merged once after it: the tree still builds inside its limits, and its models were not written again.
+
 ## Built but not read, and not looked at by anybody
 
 The last build came after round ten. Nobody has seen a picture of these:
