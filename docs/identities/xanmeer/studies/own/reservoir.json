@@ -5,15 +5,15 @@
   "reservoir-up-the-steps.jpg"
  ],
  "renders_sha": [
-  "d4a3c1467e4a59c45b5c05c02b990cbcf55a20b6c9f364e05cc82a37af3ed2e0",
-  "fc321d4b67df45756941eea787a5c552a126dd03fa65fc40b4c562062750a208",
-  "0805158badefe4d4c6f1b5d11a66e589e76d4324774cbdbf07d4445412954409"
+  "5fadc45acf6bbc3ed06c98e6dfd9d813de601c49bee38ceb41a1c91e55b4847f",
+  "b69481ff04273eb3c0bbe7a449af5a202e57c17d4ee0211f9e8e008ee46ebee5",
+  "777ef3fb17f0d8a9c37eaeeeef57360af7edf59746c05efcdd58c4f849279dbc"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "The foreground dock has broad clean slabs and scant growth in its seams. Rope turns and bow attachment are much less convincing than the study. The wings have layered glyph work but less depth and trailing growth along the waterline."
+   "score": 95,
+   "says": "The ribbed boat and knotted line give the landing a clear use. Layered wall relief, plants spilling over successive ledges and two distinct stair approaches fill the far bank. The quay has less wear and growth between slabs than the study."
   },
   {
    "render": 2,
@@ -22,8 +22,8 @@
   },
   {
    "render": 3,
-   "score": 96,
-   "says": "Strong depth in the eye, cornice, fire stands and door relief, with distinct worn surfaces and small metal fittings. The long upper trim is more regular and less chipped than the study."
+   "score": 97,
+   "says": "The door has depth down to the serpent teeth, hinge collars and ring mounts. Detailed carved pedestals frame a clear approach, with glyphs continuing around the capitals and stone joints visible beneath the balcony."
   }
  ],
  "squares": [
@@ -58,60 +58,58 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Two tiers of snake piers and glyph friezes with planting between",
+   "shows": "Two stepped terraces with serpent piers, recessed glyphs and vines over lower stonework",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Diagonal stair against large uneven blocks, left brazier, door and eye",
+   "shows": "Diagonal open rail, coursed masonry, side landing and left half of eye above fire bowl",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Stepped entrance with right snake door, fire and planted wing",
+   "shows": "Raised serpent doors, flanking decorated piers, right fire bowl and broad stepped approach",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "End pier on a long recessed quay edge",
+   "shows": "End of lower terrace with painted corner pier above a row of recessed blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Low painted dock post on greenish paving",
+   "shows": "Low capped marker with inset dots set on stained quay slabs",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Paving joints facing the narrow submerged steps",
+   "shows": "Quay paving facing partly submerged steps across the channel",
    "wrong": [],
-   "small": [
-    "A few isolated stone tips show in line with the sunken side rails."
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C3",
-   "shows": "Capped stone mooring post with several rope turns leading to the bow",
-   "wrong": [
-    "The rope turns below the cap form a stack of sharp flat ledges. The line runs straight into the bow post with no visible fastening."
-   ],
    "small": []
   },
   {
    "render": 1,
+   "square": "C3",
+   "shows": "Braided turns on a stone bollard, slack rope to the bow, plants and loose stones in the joints",
+   "wrong": [],
+   "small": [
+    "Bollard crown has a more regular faceted rim and less edge wear than the nearby caps."
+   ]
+  },
+  {
+   "render": 1,
    "square": "C4",
-   "shows": "Curved planked hull with ribs, thwarts and oarlocks",
+   "shows": "Timber hull with overlapping boards, ribs and cross benches",
    "wrong": [],
    "small": []
   },
@@ -241,14 +239,14 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "Balcony with deep patterned edge above hinged door and red snake head",
+   "shows": "Balcony underside and fretwork above left hinge and raised serpent head",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Right eye corner, glyph capital and matching raised snake",
+   "shows": "Right serpent and hinge alongside a stepped capital with a glyph border and two painted bands",
    "wrong": [],
    "small": []
   },
@@ -271,23 +269,23 @@
   {
    "render": 3,
    "square": "C2",
-   "shows": "Glyph fire stand beside bronze pull and raised green zigzags",
+   "shows": "Left flame bowl on carved pedestal, door ring and two raised rows of waves",
    "wrong": [],
    "small": [
-    "The bowl side has conspicuous vertical streaks."
+    "Fine vertical streaks stretch down the outside of the bowl."
    ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Paired wave strips, right ring and lower pivot beside fire stand",
+   "shows": "Right ring, copper pivot, zigzag bands and matching pedestal along the sill",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Open landing beside planted ledges, painted piers and sloping courses",
+   "shows": "Paved landing between pedestal and stair end with planted terrace beyond",
    "wrong": [],
    "small": []
   }

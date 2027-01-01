@@ -45,12 +45,22 @@ def trough(L=2.3,d=.76,h=.58):
     return m
 
 
-def gutter(r=.28,L=2.4):
+def gutter(r=.28,L=2.4,braced=False):
     """An open downpipe. At the top rim, running down."""
     m = Mesh()
     profile = [(r,-L),(r,-.16),(r+.044,-.14),(r+.044,-.02),
                (r,0),(r-.058,0),(r-.058,-L),(r,-L)]
-    m.lathe('XanMetal',(0,0,0),profile,20,.85)
+    m.lathe('XanMetal',(0,0,0),profile,40,.85)
+    if braced:
+        for z in np.arange(-.54,-L,-1.52):
+            for dz in (-.095,.095):
+                engines.ring(m,(0,0,z+dz),r+.01,.026,24,plane='xy')
+            m.lathe('XanMetal',(0,0,z),[(r,-.082),(r+.023,-.075),
+                    (r+.023,.075),(r,.082)],32,(.25,.65,.62))
+            for j in range(8):
+                a = math.tau*j/8
+                block(m,((r+.017)*math.cos(a),(r+.017)*math.sin(a),z-.032),
+                      (.053,.063,.064),rot(a),.014,mat='XanMetal')
     m.solid((0,0,-L/2),(1.8*r,1.8*r,L))
     return m
 
@@ -87,10 +97,12 @@ def cistern(r=7.8,h=4.,n=24,i=0,gap=0.,seed=1):
         # A rectangular stone the width of the inner chord opens at the back.
         block(m,(0,b+.37,z-.008),(2*width*(b+.65)+.04,.6,H+.016),
               ch=.006,tone=.37)
-        for k in range(2):
-            x = (k-.5)*width*b
-            block(m,(x,b+.31,z),(width*b-.009,.64,H-.004),
-                  ch=.042,rough=.028,R=rng,tone=.78+.035*j)
+        count = 2+(i+j)%2
+        size = 2*width*b/count
+        for k in range(count):
+            x = (k+.5-count/2)*size
+            block(m,(x,b+.31+rng.uniform(-.026,.026),z),(size-.006,.64,H-.004),
+                  ch=.04,rough=.061,R=rng,tone=.72+.031*j+rng.uniform(-.07,.09))
         m.solid((0,b+.31,z+H/2),(2*width*b,.63,H))
     _band(m,'wave',-width*b+.04,width*b-.04,h-.65*H,H*.44,b-.02)
     if not gap and h>3.5:

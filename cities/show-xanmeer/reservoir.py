@@ -301,7 +301,7 @@ def gate():
     for s in (-1,1):
         P.put(outside.pier,(cx+s*.92,cy+r-.16,0),w=.39,h=4.38,core=True)
     P.put(ruins.lianas,(cx-1.09,cy+1.53,4.35),L=2.14,drop=1.43,seed=9,n=6)
-    P.put(water.gutter,(cx-1.65,cy,4.39),L=4.6)
+    P.put(water.gutter,(cx-1.65,cy,4.39),L=4.6,braced=True)
     P.put(engines.port,(cx,cy+r-.21,-2.27),r=.41)
     for s in (-1,1):
         P.put(outside.pier,(cx+s*1.33,13.89,0.),h=2.9,w=.6,core=True)
@@ -345,7 +345,12 @@ def gate():
     for s in (-1,1):
         P.put(outside.pier,(s*1.66,24.57,-depth),w=.45,h=5.71,core=True)
         P.put(wells.ribbon,(s*2.05,21.01 if s<0 else 24.99,.64),-s*PI/2,L=3.98)
-        P.put(ruins.lianas,(s*1.24-.68,24.22,2.44),L=1.36,drop=1.55,seed=5+s,n=5)
+        P.put(ruins.coping_roots,(s*1.17,24.74,2.065),width=.53,height=.37,drop=1.55,spread=1.04,seed=5+s)
+        P.put(ruins.moss_skin,(s*1.29-.78,24.37,2.44),L=1.56,
+              way=((.36,0),(0,0),(-.04,-.49),(.16,-.52)),much=.38,seed=7+s,ragged=True)
+        for z in (.39,.94):
+            P.put(ruins.moss_skin,(s*2.05,21.17 if s<0 else 24.83,z),-s*PI/2,L=3.66,
+                  way=((0,0),(-.06,0),(-.07,-.31)),ragged=True,seed=12+s+round(z*4))
         P.put(engines.gauge,(s*1.69,24.26,-.28),h=1.85,marks=5)
     P.put(halls.architrave,(-2.13,24.6,2.06),L=4.26,h=.42)
     P.put(outside.frieze,(-1.39,24.63,-.48),L=2.78,H=.41)
