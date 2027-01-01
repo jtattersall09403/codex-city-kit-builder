@@ -32,7 +32,7 @@ def spin(a): return V(math.cos(a), math.sin(a), 0)
 
 def bound(m, path, r, stock, **k):
     """lite's bundle with its reed laid straight along it, stem by stem: what floats is bound tight, or it would take up water."""
-    return cover.bundle(m, path, r, stock, **{"row": "reed", **k})
+    return cover.bundle(m, path, r, stock, **{"row": "reed", **k, "col": np.asarray(k.get("col", 1.))*np.array([1.20, 1.24, 1.26])})
 
 
 def cut_end(m, P, at, way, r, seed=0, col=(1., .84, .58), dark=.16):
