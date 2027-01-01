@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, draft/cost.json counts 1318 models and the new build includes 129 far models. kits/register.json records pieces and use. HullHouse and AleHouse pass. Next send HullHouse then AleHouse, redraw six rooms and the outside.
+In hand, The export holds 1448 models including far models and 117 other files. Lake-table packs at 24.6 MB with all seven doors. New pictures are being rendered from the full build. Next send the AleHouse export and start the fresh CraneHouse comparison.
 
 ## For the lead
 
