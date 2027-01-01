@@ -410,8 +410,8 @@ def StiltHall(r):
         d(f"CurtainL{i}", lambda i=i: finery.curtain(2.05, 1.12, "teal" if i else "coral", .36, i), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
         d(f"CurtainR{i}", lambda i=i: finery.curtain(2.05, 1.12, "coral" if i else "teal", .28, i+3, rod=False, face=1), (-2.50, y, 1.40), -P2, "the curtain's other half")
         d(f"BlankL{i}", lambda i=i: hang.blanket(1.95, .82, "rose" if i else "sail", .6, .10, 1.05, i+9), (-3.0, y, .44), W, "a blanket")
-        d(f"BlankM{i}", lambda i=i: hang.cushion(1.96, .84, .13, "sail", .85, seed=i, full=.15), (-3.0, y, 1.53), P2, "a mattress stuffed with reed")
-        d(f"BlankU{i}", lambda i=i: hang.blanket(1.90, .80, "rose" if i == 0 else "indigo", .66, .13, .95, i+13), (-3.0, y, 1.645), W, "a blanket on the upper berth")
+        d(f"BlankM{i}", lambda i=i: hang.cushion(1.96, .84, .105, "sail", .85, seed=i, full=.15), (-3.0, y, 1.53), P2, "a mattress stuffed with reed")
+        d(f"BlankU{i}", lambda i=i: hang.blanket(1.90, .80, "rose" if i == 0 else "indigo", .66, .13, .95, i+13), (-3.0, y, 1.662), W, "a blanket on the upper berth")
         d(f"BlankP{i}", lambda i=i: hang.cushion(.36, .62, .12, "sail", .95, seed=i+4, full=.30), (-3.0, y+.74, 1.65), P2, "a pillow")
     for k in range(4):
         d("Carving", lambda: carved.front(Mesh(), (0, 0, 0), 0., .735, .84, (.86, .80, .68)), (.375+.75*k, 2.7-.35-.055, .03), 0, "a carved stone off a villa's court, set into the counter's front")
