@@ -181,19 +181,6 @@
   ],
   "piece": "bed"
  },
- "ARGXanBed2E12": {
-  "model": "Argonia\\Xanmeer\\ARGXanBed2E12.nif",
-  "sig": "STAT",
-  "obnd": [
-   -67,
-   -52,
-   0,
-   67,
-   52,
-   45
-  ],
-  "piece": "bed"
- },
  "ARGXanBed2EBF": {
   "model": "Argonia\\Xanmeer\\ARGXanBed2EBF.nif",
   "sig": "STAT",
@@ -752,6 +739,19 @@
    61
   ],
   "piece": "blocks"
+ },
+ "ARGXanBoard0833": {
+  "model": "Argonia\\Xanmeer\\ARGXanBoard0833.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -28,
+   -1,
+   60,
+   28,
+   51
+  ],
+  "piece": "board"
  },
  "ARGXanBoard60ED": {
   "model": "Argonia\\Xanmeer\\ARGXanBoard60ED.nif",
@@ -7353,6 +7353,19 @@
    0,
    257,
    185,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving4359B0C": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving4359B0C.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   308,
+   31,
    0
   ],
   "piece": "paving"
@@ -14026,19 +14039,6 @@
   ],
   "piece": "wall_creeper"
  },
- "ARGXanWallCreeper6633": {
-  "model": "Argonia\\Xanmeer\\ARGXanWallCreeper6633.nif",
-  "sig": "STAT",
-  "obnd": [
-   -12,
-   -33,
-   -11,
-   69,
-   25,
-   72
-  ],
-  "piece": "wall_creeper"
- },
  "ARGXanWallCreeper68A9": {
   "model": "Argonia\\Xanmeer\\ARGXanWallCreeper68A9.nif",
   "sig": "STAT",
@@ -14452,19 +14452,6 @@
    141,
    1,
    217
-  ],
-  "piece": "wall_creeper"
- },
- "ARGXanWallCreeperB796": {
-  "model": "Argonia\\Xanmeer\\ARGXanWallCreeperB796.nif",
-  "sig": "STAT",
-  "obnd": [
-   15,
-   -10,
-   21,
-   33,
-   0,
-   38
   ],
   "piece": "wall_creeper"
  },
@@ -15222,6 +15209,19 @@
   ],
   "piece": "weeds"
  },
+ "ARGXanWeeds2759": {
+  "model": "Argonia\\Xanmeer\\ARGXanWeeds2759.nif",
+  "sig": "STAT",
+  "obnd": [
+   -82,
+   -18,
+   -1,
+   -2,
+   17,
+   11
+  ],
+  "piece": "weeds"
+ },
  "ARGXanWeeds431B": {
   "model": "Argonia\\Xanmeer\\ARGXanWeeds431B.nif",
   "sig": "STAT",
@@ -15336,19 +15336,6 @@
    -27,
    58,
    11
-  ],
-  "piece": "weeds"
- },
- "ARGXanWeedsB209": {
-  "model": "Argonia\\Xanmeer\\ARGXanWeedsB209.nif",
-  "sig": "STAT",
-  "obnd": [
-   -36,
-   -37,
-   -1,
-   12,
-   2,
-   12
   ],
   "piece": "weeds"
  },

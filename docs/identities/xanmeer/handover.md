@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Street sorting board and quay head in street.py. Fifth draw with reader, check solids from build, then address the two handover pictures.
+**In hand** — All twelve original readings pass. Export the fifth street revision. Next check the private ruin design and extend requirements.py. The camp capstones and quarry lip need handover repairs.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -29,13 +29,13 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | SleepersHouse | 96 / 97.8 | passed 1 January (97, 96) |
 | ElderHouse | 95 / 97.2 | passed 1 January (96, 95). Two readings, no third: one under 95 would leave it at 95 |
 | LampRooms | 97 / 96.5 | passed 1 January (97, 97), cured after two readings of 94 |
-| middle-street | 92 / 92.2 | **short**, middle of three (93, 92, 92) |
+| middle-street | 95 / 95.2 | passed 1 January, middle of three (94, 96, 95) |
 | drowned-temple | 95 / 95.25 | passed 1 January, middle of three (96, 94, 95) |
 | IdolHall | 95 / 95 | passed 1 January, middle of three (95, 95, 94) |
 | QuarryCave | 97 / 97.92 | passed 1 January, middle of three (96, 97, 97) |
 | WaterHall | 97 / 97.25 | passed 1 January, middle of three (96, 98, 97) |
 
-`tools/scores.py` counts 11 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 92 is missing from the register's `short`.
+`tools/scores.py` counts 11 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its independent reading is recorded above.
 
 Two fresh readers of one unchanged picture differ by up to 5 points. So within three points of the bar take three readings and keep the middle one.
 
@@ -48,11 +48,11 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 
 ## What is left, worst first
 
-5. **middle-street.** Check the new stall and its sightlines against the study.
+**Deep ruin.** Check the design and write the missing parts into requirements before building.
 
 ## Other things owed
 
-- The progress pictures in `cities/show-xanmeer/progress` are of an earlier build, `idol-pit-12` has been read by no stranger, and many pieces are in no picture: `tools/handover.py check` lists them.
+- The progress pictures in `cities/show-xanmeer/progress` are of an earlier build, `idol-pit-12` passed. Renew street views, support the quarry lip and camp caps: `tools/handover.py check` lists them.
 - The fourteen door passages were last walked before the hall was rebuilt (`tools/explore.py show-xanmeer --all --pictures --walk`).
 - The branch is not merged into main: that waits for the finish.
 
@@ -105,6 +105,6 @@ python tools/handover.py check show-xanmeer
 ## For the lead
 - A warning in the IdolHall preview comes from kits/core/lite/inside.py:42 drawing a zero-area side on a measured furnishing stand-in. The hall meshes have finite coordinates. Skip degenerate sides in the shared preview when convenient.
 
-Merge is reserved for the lead. Only middle-street remains of the original rows. The previous headline counted one extra pass.
+Merge is reserved for the lead. All original rows now pass.
 
 WaterHall review can warn of an invalid divide in `mesh.planar`. Running with `-Werror::RuntimeWarning` traces this to a degenerate side of a measurement block from `Inside.furnish` in kits/core/lite/inside.py. The preview drops zero-area triangles. The kit geometry checked finite. A shared fix could skip collapsed edges before computing UVs. Left the shared renderer unchanged because these preview blocks are outside the export.

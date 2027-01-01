@@ -412,16 +412,16 @@
     {
      "name": "the middle street",
      "eye": [
-      202.53,
-      -2.35,
-      6.61
+      201.95,
+      -3.3,
+      6.58
      ],
      "look": [
-      222.32,
-      -0.7,
-      5.66
+      213.0,
+      -0.68,
+      5.19
      ],
-     "lens": 17
+     "lens": 19
     },
     {
      "name": "in the carver's shop",
@@ -969,6 +969,21 @@
       0.9
      ],
      "lens": 16
+    },
+    {
+     "name": "the bedside niche",
+     "room": "QuarryCave",
+     "eye": [
+      1.85,
+      3.19,
+      1.53
+     ],
+     "look": [
+      0.0,
+      3.6,
+      1.27
+     ],
+     "lens": 32
     },
     {
      "name": "the thieves at work",

@@ -177,19 +177,6 @@
 ],
 "radius": 151.6
 },
-"ARGXanBed2E12": {
-"triangles": 1608,
-"sheets": [
-"XanRock",
-"XanSlab"
-],
-"middle": [
--0.0,
--0.0,
-22.0
-],
-"radius": 87.2
-},
 "ARGXanBed2EBF": {
 "triangles": 4892,
 "sheets": [
@@ -748,6 +735,18 @@
 30.3
 ],
 "radius": 45.8
+},
+"ARGXanBoard0833": {
+"triangles": 488,
+"sheets": [
+"XanWood"
+],
+"middle": [
+0.1,
+0.0,
+25.2
+],
+"radius": 70.3
 },
 "ARGXanBoard60ED": {
 "triangles": 488,
@@ -7260,6 +7259,18 @@
 0.0
 ],
 "radius": 157.7
+},
+"ARGXanPaving4359B0C": {
+"triangles": 4,
+"sheets": [
+"XanFlag"
+],
+"middle": [
+153.6,
+15.0,
+0.0
+],
+"radius": 154.4
 },
 "ARGXanPaving453C67A": {
 "triangles": 2,
@@ -13911,18 +13922,6 @@
 ],
 "radius": 143.1
 },
-"ARGXanWallCreeper6633": {
-"triangles": 52,
-"sheets": [
-"XanLeaf"
-],
-"middle": [
-28.8,
--4.4,
-30.4
-],
-"radius": 63.8
-},
 "ARGXanWallCreeper68A9": {
 "triangles": 444,
 "sheets": [
@@ -14316,18 +14315,6 @@
 139.3
 ],
 "radius": 105.1
-},
-"ARGXanWallCreeperB796": {
-"triangles": 12,
-"sheets": [
-"XanLeaf"
-],
-"middle": [
-23.6,
--4.8,
-29.9
-],
-"radius": 12.5
 },
 "ARGXanWallCreeperC149": {
 "triangles": 436,
@@ -15075,6 +15062,18 @@
 ],
 "radius": 43.1
 },
+"ARGXanWeeds2759": {
+"triangles": 1620,
+"sheets": [
+"XanFibre"
+],
+"middle": [
+-42.1,
+-0.5,
+4.8
+],
+"radius": 43.0
+},
 "ARGXanWeeds431B": {
 "triangles": 820,
 "sheets": [
@@ -15182,18 +15181,6 @@
 5.4
 ],
 "radius": 80.0
-},
-"ARGXanWeedsB209": {
-"triangles": 1320,
-"sheets": [
-"XanFibre"
-],
-"middle": [
--12.0,
--17.4,
-5.5
-],
-"radius": 30.7
 },
 "ARGXanWeedsBDAA": {
 "triangles": 1120,
