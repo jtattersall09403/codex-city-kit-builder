@@ -180,7 +180,7 @@ def hall():
     P.wall((0, 0), (0, HD/2), 0, h, niches=((3.2, 1.1, .9, 1.2, .5),), band='glyph', seed=1); P.wall((0, HD/2), (0, HD), 0, h, niches=((3.6, 1.1, .9, 1.2, .5),), band='glyph', seed=2); P.wall((HW, HD), (HW, HD/2), 0, h, niches=((3.6, 1.1, .9, 1.2, .5),), band='glyph', seed=3); P.wall((HW, HD/2), (HW, 0), 0, h, niches=((4.0, 1.1, .9, 1.2, .5),), band='glyph', seed=4)
     P.wall((0, HD), (HW, HD), 0, h, band='glyph', seed=5); P.wall((HW, 0), (0, 0), 0, h, band='glyph', seed=6, bays=(.42, 2.35, 4.35), doors=((round(HW/2, 3),),))
     v = dict(span=round(HW, 4), spring=0, rise=3.0, steps=5, gap=1.6)
-    for y, n, o in ((0, 3, False), (3, 2, True), (5, 3, False)): P.put(halls.vault, (HW, y*U, h), math.pi/2, L=round(n*U, 4), open_=o, seed=3+y, **v)
+    for y, n, o in ((0, 3, False), (3, 2, True), (5, 3, False)): P.put(halls.vault, (HW, y*U, h), math.pi/2, L=round(n*U, 4), open_=o, worn=.58, projection=.14, seed=3+y, **v)
     P.put(halls.gable, (0, HD, h), 0., **v); P.put(halls.gable, (HW, 0, h), math.pi, **v)
     P.door('hall-in2', (HW/2, 0, 0), math.pi, 'out to the pit')
     # the largest sits at the far wall; the rest lie as they fell, with slabs laid over them for a way across
@@ -195,13 +195,14 @@ def hall():
     for x, y, z, a, k in ((1.35, 4.05, -.12, .30, dict(w=1.55, h=2.7, panel='serpent', lean=.20, roll=.10, seed=1)), (2.95, 5.35, .35, .12, dict(w=1.35, h=2.9, panel='maze', lean=.16, roll=1.42, seed=2)), (10.15, 4.35, -.10, -.28, dict(w=1.5, h=2.5, panel='keeper', lean=.30, roll=-.16, seed=3)), (11.85, 4.9, -.10, -.55, dict(w=1.4, h=2.7, panel='tree', lean=.18, roll=.20, seed=4))): P.put(relics.stele, (x, y, z), a, cut=True, **k)
     for x, y, w_, d_, h_, q in ((2.9, 5.1, 5.2, 3.0, .70, 1), (9.9, 5.4, 4.8, 3.0, .62, 2), (1.9, 8.6, 3.4, 3.6, .75, 3), (11.0, 9.0, 3.4, 3.6, .70, 4), (11.3, 12.3, 2.2, 1.8, .35, 6)): P.put(relics.rubble, (x, y, 0), q*.3, w=w_, d=d_, h=h_, n=60, seed=q); P.put(relics.scree, (x, y, 0), q*.3, w=w_, d=d_, h=h_, seed=q); P.put(relics.scree, (x, y, 0), q*.3, w=w_, d=d_, h=h_, seed=q, lot=2, big=.30, n=70)
     for x, y, a, k in ((HW-.30, 1.25, -math.pi/2+.06, dict(w=1.15, h=2.35, t=.30, panel='serpent', lean=.10, seed=8)), (HW-.30, 3.55, -math.pi/2-.05, dict(w=1.25, h=2.6, t=.32, panel='tree', lean=.09, roll=.03, seed=9)), (.30, 2.65, math.pi/2, dict(w=1.1, h=2.3, t=.30, panel='keeper', lean=.10, seed=10))): P.put(relics.stele, (x, y, -.02), a, cut=True, **k)      # slabs the thieves stood against the walls to choose from
-    for x_, y_, a_, L__, q in ((HW/2-.80, 5*U, -math.pi/2, 2*U, 1), (HW/2+.80, 3*U, math.pi/2, 2*U, 2), (HW/2+.8, 5*U-.02, math.pi, 1.6, 3), (HW/2-.8, 3*U+.02, 0., 1.6, 4)): P.put(ruins.ragged, (x_, y_, h+3.0), a_, L=round(L__, 3), seed=q)
+    for x_, y_, a_, L__, q in ((HW/2-.80, 3*U, math.pi/2, 2*U, 1), (HW/2+.80, 5*U, -math.pi/2, 2*U, 2), (HW/2-.8, 5*U-.02, 0., 1.6, 3), (HW/2+.8, 3*U+.02, math.pi, 1.6, 4)): P.put(ruins.ragged, (x_, y_, h+3.0), a_, L=round(L__, 3), seed=q)
     for x, y, q, n_ in ((3.2, 2.3, 7, 7), (9.6, 3.9, 8, 7), (5.4, 1.9, 9, 5), (7.2, 5.6, 10, 6)): HEAPS.append((x, y, 1.9, 1.4, n_, .30, q))      # chips and grit
     for x, y, w_, d_, q in ((4.6, 2.2, 3.4, 2.6, 1), (8.4, 2.4, 3.4, 2.4, 2), (2.4, 3.6, 2.6, 2.2, 3), (10.8, 2.6, 2.8, 2.6, 4), (6.4, 11.4, 3.6, 2.2, 5)): P.put(ruins.grit, (x, y, 0), q*.6, w=w_, d=d_, n=90, seed=q)
     for x, y, q in ((HW/2-.95, 3.02*U, 5), (HW/2-.2, 3.02*U, 6), (HW/2-.6, 4.98*U, 7)): P.put(ruins.lianas, (x, y, h+3.0), 0., L=.9, drop=2.3, n=7, seed=q)
     for x, a_, q in ((HW/2-.92, -math.pi/2, 2), (HW/2+.92, math.pi/2, 4)): P.put(ruins.curtain, (x, (4.9 if a_ < 0 else 3.1)*U, h+3.0), a_, L=round(1.8*U, 3), drop=1.1, y=0., seed=q, tone=.8)
     for k_, n_, x_, y_, a_, q_ in (('crates', 2, 2.02, .48, math.pi, 71), ('baskets', 2, 4.35, 2.95, .5, 72), ('sacks', 2, 3.2, .62, math.pi, 73), ('bales', 3, 11.9, 1.05, -math.pi/2, 74), ('wood', 4, 4.9, .55, math.pi, 75)): P.put(fittings.stock, (x_, y_, 0), a_, kind=k_, n=n_, seed=q_)      # the thieves' camp just inside the door
     P.put(fittings.reed_mat, (3.1, 1.75, .006), .15, w=2.0, d=1.0, seed=76); P.put(fittings.leaning, (HW, 2.6, 0), -math.pi/2, n=4, seed=7)
+    P.put(relics.straw, (8.0, 2.75, .004), 1.25, seed=3)
     P.put(relics.tripod, (9.75, 2.0, 0), .4, h=3.0, spread=.95, drop=1.0, load='face', seed=3); P.put(relics.sledge, (8.0, 2.75, 0), 1.25); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
     for (x, y, zz), a_, k_ in (((5.15, 4.15, .0), 2.5, dict(lean=.30)), ((8.55, 4.75, .0), -2.2, dict(lean=.26, seed=2))): P.put(relics.saw_left, (x, y, zz), a_, **k_)
     P.put(rope_coil, (7.3, 2.05, .004), .4); P.put(rope_coil, (4.05, 1.35, .004), 1.4, r=.17, seed=2)

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall cut tablets and fallen seats in relics.py, carved.py and pit.py. Votive bake running. Next connect the new pose and fit the roof.
+**In hand** — IdolHall roof and reeds in pit.py and relics.py. Votive bake running. Next register its sheet and check the room meshes for invalid UVs.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -211,6 +211,21 @@ def scree(w=3.4, d=2.4, h=.55, n=105, seed=1, lot=1, big=.13):
     return weather(m, damp=.4, green=.05)
 
 
+def straw(w=1.26, L=2.04, seed=1):
+    """Loose packing reeds under a load, thinnest at the four corners."""
+    m = Mesh()
+    r = random.Random(seed)
+    for i in range(162):
+        a = r.uniform(0, math.tau)
+        radius = r.random()**.42
+        x, y = radius*math.sin(a)*w/2, radius*math.cos(a)*L/2
+        angle = r.uniform(-1, 1) if i%3 else a
+        dx, dy = r.uniform(.10,.26)*math.sin(angle), r.uniform(.12,.32)*math.cos(angle)
+        craft.bent(m, [(x-dx, y-dy, .003), (x, y, r.uniform(.009,.035)), (x+dx, y+dy, .002)],
+                   .014, .005, look.REED, 'thatch', col=r.uniform(.78,1.27))
+    return m
+
+
 def sledge(L=1.9, w=.85, load=True, seed=1):
     """A stone-hauler's sledge: two runners turned up in front (-y), slats, and a wrapped face roped down on straw."""
     m = Mesh(); R = random.Random(f'sledge{L}{seed}')
@@ -252,4 +267,4 @@ def saw(L=1.7, seed=1):
     m = Mesh(); block(m, (0, 0, 0), (L, .012, .16), None, .004, '', 'XanMetal', .8, random.Random(1)); [craft.member(m, (s*(L/2-.05), 0, .06), (s*(L/2-.05), 0, .52), .045, .045, look.WOOD, 'beam0') for s in (-1, 1)]; m.solid((0, 0, .1), (L, .05, .2)); return m
 
 
-PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, niche_god, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, cargo, saw, saw_left, hoist, stele, rubble, scree)}
+PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, niche_god, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, straw, cargo, saw, saw_left, hoist, stele, rubble, scree)}
