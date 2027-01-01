@@ -334,9 +334,9 @@ def tub(r=.27, h=.34, seed=0, wood=DARK, fill=(.20, .24, .24)):
     return m
 
 
-def growth(r=.20, seed=0, up=.34, n=54):
+def growth(r=.20, seed=0, up=.34, n=54, big=1.):
     """What grows on a pile where the water comes and goes: a green crust with a torn upper edge, shells crowded in it, thickest at its foot, and weed hanging. z = 0 is the water; r is the pile's own radius.
-    8 triangles a shell."""
+    8 triangles a shell. big: how large they are."""
     m = Mesh()
     q = np.random.default_rng([9, abs(int(seed))])
     A = np.linspace(0, 2*math.pi, 13)
@@ -352,7 +352,7 @@ def growth(r=.20, seed=0, up=.34, n=54):
     for i in range(n):
         a, z = side[i % 5]+g.normal(0, .42), -.06+up*g.random()**1.8*1.1
         e = V(math.cos(a), math.sin(a), g.uniform(-.3, .5))
-        s = g.uniform(.009, .021)*(1.1-.5*max(z, 0)/up)
+        s = big*g.uniform(.009, .021)*(1.1-.5*max(z, 0)/up)
         k_ = .012*min(1., max(0., 1.6-1.4*max(z, 0)/up))
         craft.turned(m, V(math.cos(a)*(r+k_), math.sin(a)*(r+k_), z), e, [(0, s), (s*1.3, s*.45)], FIELD, "all", sides=4, col=np.array([.84, .84, .74])*g.uniform(.35, 1.), cap=False)
         craft.turned(m, V(math.cos(a)*(r+k_), math.sin(a)*(r+k_), z)+unit(e)*s*1.25, e, [(0, s*.44), (.001, s*.40)], FIELD, "all", sides=4, col=.16)
@@ -360,6 +360,31 @@ def growth(r=.20, seed=0, up=.34, n=54):
         a = g.uniform(0, 6.3)
         p = V(math.cos(a), math.sin(a), 0)*(r+.016)+Z*up*g.uniform(.25, .8)
         craft.rope(m, [p, p+V(math.cos(a), math.sin(a), 0)*.012-Z*.10, p-Z*g.uniform(.16, .30)], .008, REED, "bark", sides=3, tail=False, col=np.array([.20, .30, .12]))
+    return m
+
+
+def flotsam(w=2.4, d=1.2, seed=0, n=34):
+    """What a slow river gathers and lets lie on its face: crooked sticks half under, cane, rotted leaves, a skin of bark, drawn out the way the water goes (x). z = 0 is the water."""
+    m = Mesh()
+    R = chance(("flotsam", seed))
+    for i in range(n):
+        x, y = R.gauss(0, w*.22), R.gauss(0, d*.22)
+        L, r, a = R.uniform(.18, .75)*(1.9 if i % 9 == 0 else 1.), R.uniform(.004, .011)*(1.8 if i % 9 == 0 else 1.), R.gauss(0, .55)
+        e, o = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
+        P = [V(x, y, 0)+e*L*t+o*L*R.uniform(-.07, .07)+Z*R.uniform(-.2, 1.1)*r for t in (-.5, -.2, .15, .5)]
+        c = np.array([1., .90, .76])*R.uniform(.30, .80)
+        craft.rope(m, P, r, WOOD, "beam0", sides=4, tail=False, col=c)
+        if i % 3 == 0:          # a fork
+            q = P[1+i % 2]
+            craft.rope(m, [q, q+e*L*.16+o*L*R.choice((-.14, .14)), q+e*L*.30+o*L*R.choice((-.2, .2))+Z*R.uniform(0, .05)], r*.6, WOOD, "beam0", sides=3, tail=False, col=c)
+    for i in range(n*3):          # leaves, flat on the water
+        x, y, a, l = R.gauss(0, w*.26), R.gauss(0, d*.26), R.uniform(0, 6.3), R.uniform(.025, .060)
+        e, o = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
+        p, z = V(x, y, .006+.004*R.random()), R.uniform(0, .010)
+        Q = [p-e*l, p-o*l*.42, p+e*l+Z*z, p+o*l*.42]
+        v = float(REED.v("bark", R.uniform(.2, .8)))
+        c = np.array(R.choice(((.52, .46, .18), (.40, .28, .14), (.34, .44, .16), (.62, .46, .20))))*R.uniform(.6, 1.1)
+        m.quad(REED.mat, *Q, [(0, v), (.02, v-.008), (.04, v), (.02, v+.008)], c, np.array([Z]*4))
     return m
 
 

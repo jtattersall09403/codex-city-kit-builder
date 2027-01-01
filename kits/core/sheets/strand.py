@@ -32,6 +32,9 @@ class Strand:
     rod: tuple = (.0055, .0100)             # half the thickness of a withy, metres
     depth: float = 1.
     seed: int = 1
+    stalk: tuple = (1.7, 4.3)               # half a stalk's thickness in `under`, in pixels of a sheet of 2048: about (2.6, 6.6) where the roof is near the eye, or it reads as needles
+    stalks: int = 3000                      # and how many of them
+    lock: float = 1.                        # how far the sheaves differ, pale against dark
 
 
 def rows():
@@ -81,7 +84,7 @@ def _wave(g, L, size, step):
     return np.interp(np.arange(L), np.linspace(0, L, k), g.normal(0, size, k))
 
 
-def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=None, tips=None):
+def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=None, tips=None, lock=1.):
     """Straw over a bed. tips: (x of the root in pixels, longest) for a fringe, whose stems all start together and end where they like."""
     ppm = n/METRES
     base = lin(np.array(look.straw))
@@ -94,7 +97,7 @@ def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=Non
         q = np.arange(L)
         lump = float(clump[int(np.clip(y0, 0, b.t-1)), int(x0+L*.4) % n])
         line = y0+lean*q+g.normal(0, .10)*q*q/max(L, 1)+_wave(g, L, .8, 60)
-        c = base*np.clip(g.normal(1+.22*lump, .22), .35, 1.7)*(np.array((1, .93, .78)) if g.random() < .3 else 1)
+        c = base*np.clip(g.normal(1+.22*lock*lump, .22*(1+.3*(lock-1))), .35, 1.7)*(np.array((1, .93, .78)) if g.random() < .3 else 1)
         c = _pale(c, g.uniform(0, .45))
         b.stem(g, x0, line, g.uniform(*r)*n/2048, (g.uniform(0, 7)+4.*lump+i/count*6)*n/2048, c)
 
@@ -165,7 +168,7 @@ def wattle(look=Strand(), n=2048):
             c, h = _finish(b, n, look)
             G[y:y+t] = .12+.10*ease(h, 0, .02)
         elif k == 'under':
-            _straw(b, g, look, n, 3000, (.16, .55), (1.7, 4.3), .13)
+            _straw(b, g, look, n, look.stalks, (.16, .55), look.stalk, .13, lock=look.lock)
             c, h = _finish(b, n, look)
         else:
             for q in range(4):

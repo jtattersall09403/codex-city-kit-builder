@@ -18,9 +18,11 @@
   "ARGSrdDWeirHouseCoilD": "dressing, part of the building: a wet line 11, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseCoilE": "dressing, part of the building: a mending line 12, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseFishA": "dressing, part of the building: split fish in the smoke 13, tied, sewn or pegged where it is",
-  "ARGSrdHungFish0": "dressing, part of the building: fish 6, tied, sewn or pegged where it is",
-  "ARGSrdHungFish1": "dressing, part of the building: fish 7, tied, sewn or pegged where it is",
-  "ARGSrdHungFish2": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
+  "ARGSrdHungFish1": "dressing, part of the building: fish 6, tied, sewn or pegged where it is",
+  "ARGSrdHungFish2": "dressing, part of the building: fish 7, tied, sewn or pegged where it is",
+  "ARGSrdHungFish3": "dressing, part of the building: fish 3, tied, sewn or pegged where it is",
+  "ARGSrdHungFish4": "dressing, part of the building: fish 4, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseFishACords": "dressing, part of the building: its cords 14, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseFishB": "dressing, part of the building: more of the same 15, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseFishBCords": "dressing, part of the building: its cords 16, tied, sewn or pegged where it is",
@@ -46,19 +48,20 @@
   "ARGSrdDWeirHouseFloats": "dressing, part of the building: floats on a line 36, tied, sewn or pegged where it is",
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 8, tied, sewn or pegged where it is",
   "ARGSrdHungGourd1": "dressing, part of the building: gourd 5, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseCoilA": "dressing, part of the building: a hauling line 37, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 38, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 39, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 40, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 41, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHanksB": "dressing, part of the building: lines and bridles, more of them 37, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTableCoil": "dressing, part of the building: the cord she is mending with 38, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 39, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 40, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 41, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 42, tied, sewn or pegged where it is",
   "ARGSrdHungHerb0": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 5, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 42, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 43, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseStore": "dressing, part of the building: what they sell, and what they keep 44, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseBaskets": "dressing, part of the building: two open baskets by the bed 45, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 46, tied, sewn or pegged where it is"
+  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 43, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 44, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseStore": "dressing, part of the building: what they sell, and what they keep 45, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBaskets": "dressing, part of the building: two open baskets by the bed 46, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 47, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -77,7 +80,7 @@
    "must": true,
    "pose": [
     -2.613,
-    -1.292,
+    -1.293,
     0.0,
     1.571
    ],
@@ -96,8 +99,8 @@
    "owner": "the weir-keepers",
    "contents": "stores",
    "pose": [
-    2.491,
-    -2.346,
+    2.376,
+    -2.513,
     0.0,
     4.712
    ],
@@ -114,8 +117,8 @@
    },
    "why": "fish oil for the lamp",
    "pose": [
-    2.491,
-    -1.631,
+    2.376,
+    -1.798,
     0.0,
     4.712
    ],
@@ -172,8 +175,8 @@
    },
    "why": "she wove it the year her son was hatched",
    "pose": [
-    -2.707,
-    2.076,
+    -2.703,
+    2.062,
     1.214,
     1.571
    ],
@@ -190,8 +193,8 @@
    },
    "why": "the morning's catch goes in it",
    "pose": [
-    -2.467,
-    -2.508,
+    -2.409,
+    -2.718,
     0.0,
     1.571
    ],
@@ -208,8 +211,8 @@
    },
    "why": "a line for the trap",
    "pose": [
-    -1.719,
-    -2.508,
+    -1.661,
+    -2.718,
     0.0,
     1.571
    ],
@@ -223,12 +226,15 @@
    },
    "goods": "kitchen",
    "owner": "the weir-keepers",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "ArgonianLakeHouse.esl:00000C",
     "Journey to Baan Malur.esp:1E4816",
     "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
-    "ArgonianLakeHouse.esl:00000B"
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:000009",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A4",
+    "Skyrim.esm:10D666"
    ],
    "why": "rice, eel and a beaker for each"
   },
@@ -250,7 +256,7 @@
    "why": "her flute and her basket",
    "wide": 0.7,
    "pose": [
-    2.487,
+    2.594,
     -0.981,
     0.0,
     4.7124
@@ -317,7 +323,7 @@
    "pose": [
     -2.45,
     -2.4,
-    -1.903,
+    -2.043,
     1.572
    ],
    "form": "King of the Murkmire.esp:0A3261"

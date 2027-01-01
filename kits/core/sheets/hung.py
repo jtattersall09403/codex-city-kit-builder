@@ -34,6 +34,8 @@ class Hung:
     dry: tuple = (142, 124, 76)
     flower: tuple = (112, 78, 116)
     seed: int = 1
+    fine: bool = False            # fish shaded by fields: slim, soft from back to belly, scales that are felt and not counted, a small eye. Drawn by polygons a fish is a toy from a pace away
+    slim: float = .74             # and its girth then, of the other's
 
 
 def box(name):
@@ -115,6 +117,66 @@ def _fish(p, L, kind):
     x, y = at(.30, .70)                                       # the fin at its side
     p.poly([(x, y), (x+.05, y-.02), (x+.075, y-.19), (x+.02, y-.20), (x-.02, y-.10)], fin*1.2, 200, cut=False)
     p.line([at(-.05, t) for t in np.linspace(.04, .76, 14)], .004, back*.6, 80, cut=False)
+
+
+def _fine(w, L, kind):
+    """A fish as light finds it: (colour 0..255, height 0..255, cut 0..1), w by 2w. Its back to the left, tail up, like _fish."""
+    f = lambda k, lo, hi, b=1.1, **q: noise(L.seed*100+40+10*kind+k, lo, hi, b, shape=(2*w, 2*w), **q)[:, :w]
+    Y, X = (np.mgrid[0:2*w, 0:w]+.5)/w
+    X = X-.5-.018*np.sin(Y*2.1+kind)
+    y0, y1 = .34, 1.88
+    t = (Y-y0)/(y1-y0)
+    b = np.maximum(_belly(1-np.clip(t, 0, 1))*L.slim, .004)
+    s = X/b
+    body = (np.abs(s) < 1) & (t > -.02) & (t < 1)
+    side, back, pale = (A(L.silver), A(L.back, .72), A(L.silver, 1.22)) if kind == 0 else (A(L.brown, .92), A(L.brown, .34), A(L.brown, 1.25)*(1, .88, .70))
+    k = ease(s+.10*f(1, 2, 20), -.95, .05)
+    C = mix(np.broadcast_to(back, (2*w, w, 3)), side, k)
+    C = mix(C, pale, .75*ease(s+.06*f(2, 4, 40), .25, .95))
+    row, col = t*46, s*6.5*np.clip(b/.2, .5, 1.2)                     # scales: a lattice of arcs, lost toward the belly and the tail
+    col = col+.5*(np.floor(row) % 2)
+    u, v = row % 1, (col % 1)-.5
+    arc = np.exp(-((u-.25-1.9*v*v)/.16)**2)
+    on = ease(t, .04, .12)*(1-ease(t, .70, .76))*(1-.5*ease(s, .3, 1))
+    C = C*(1+(.10*(u-.5)-.15*arc)*on)[..., None]*(1+.10*f(3, 20, 200, .8)+.10*f(4, 2, 12))[..., None]
+    if kind:
+        C = mix(C, A(L.brown, .30), .55*ease(f(5, 3, 26, 1.2), .3, 1.6)) # smoke settles in patches
+    else:
+        C = mix(C, A(L.back), .30*ease(f(5, 6, 40, 1.), .9, 2.)*(s < .2))
+    C = C*(1-.20*np.exp(-((s+.12+.05*np.sin(t*7))/.025)**2)*on)[..., None] # the line along its side
+    gill = np.exp(-((t-.775-.030*(1-np.clip(s, -1, 1)**2)*1.2)/.0065)**2)*(np.abs(s) < .92)
+    lid = np.exp(-((t-.830-.016*(1-np.clip(s, -1, 1)**2))/.006)**2)*(np.abs(s) < .7)*.5
+    head = ease(t, .775, .80)
+    C = mix(C, C.mean(-1, keepdims=True)*.35+C*.55, .5*head)
+    C = C*(1-.72*gill-.35*lid)[..., None]
+    ex, ey = -.26*_belly(1-.905)*L.slim/.2*.5, y0+(y1-y0)*.905
+    e = np.hypot(X-ex, Y-ey)
+    C = mix(C, A(L.back, .5), .8*(1-ease(e, .024, .034)))
+    C = mix(C, A((168, 158, 120)) if kind == 0 else A((120, 96, 60)), 1-ease(e, .016, .021))
+    C = mix(C, A((14, 12, 12)), 1-ease(e, .009, .012))
+    C = C*(1-.75*np.exp(-((X-.25*b-(t-.985)*.5)/.006)**2)*ease(t, .955, .965)*(s > -.2))[..., None]
+    H = np.where(body, 90+120*np.sqrt(np.clip(1-s*s, 0, 1))-30*arc*on-60*gill, 0.)
+    M = body.astype("f4")
+    rays = lambda q: .72+.45*(np.sin(q) > .2)
+    fin = A(L.back, .95) if kind == 0 else A(L.brown, .55)
+    # the tail: two blades out of its wrist, frayed
+    r, a = (y0+.06-Y)/.34, np.abs(X)/np.maximum((y0+.10-Y)*.72, .01)
+    tail = (Y < y0+.06) & (a < 1+.06*f(6, 20, 90)) & (r < .30+.72*np.clip(a, 0, 1)**1.3+.05*f(7, 30, 160))
+    for out, where, q in ((-1, (.34, .60, .085), 0), (1, (.24, .36, .060), 1), (1, (.66, .76, .07), 2)):          # fins on back and belly, leaning to the tail
+        t0, t1, high = where
+        z = np.clip((t-t0+.35*(np.abs(X)-b)/(y1-y0)*2)/(t1-t0), 0, 1)
+        over = (np.abs(X)-b)/high
+        edge = np.sin(np.pi*np.clip(z, .0, 1)**.7)**.6*(.9+.10*f(8+q, 30, 140))
+        on_ = (np.sign(X) == out) & (z > 0) & (z < 1) & (over > -.1) & (over < edge) & ~body
+        C = np.where(on_[..., None], fin*rays(z*60)[..., None]*(.7+.5*np.clip(over, 0, 1))[..., None], C)
+        H, M = np.where(on_, 60+40*(rays(z*60) > 1), H), np.maximum(M, on_)
+    C = np.where((tail & ~body)[..., None], fin*rays(np.arctan2(X, y0+.12-Y)*48)[..., None]*(.75+.4*np.clip(r, 0, 1))[..., None], C)
+    H, M = np.where(tail & ~body, 70., H), np.maximum(M, tail)
+    px, py = X-.10*b/.2, (Y-(y0+(y1-y0)*.735))                       # the fin at its side, laid back
+    fan = (py < .01) & (py > -.17) & (np.abs(px+py*.25) < .006-py*.22)
+    C = np.where(fan[..., None], C*.25+fin*.98*rays(px/np.minimum(py-.01, -.01)*40)[..., None], C)
+    H = H+22*fan
+    return C.clip(0, 255), H.clip(0, 255), M
 
 
 def _split(p, L):
@@ -224,6 +286,9 @@ def hung(look=Hung(), n=2048):
     for name, k in CELL.items():
         p = _Pen(w*2, g, tuple(int(q) for q in dict(fish0=A(L.back), fish1=A(L.brown, .5), split=A(L.brown, .6), joint=A(L.meat), leaf=A(L.leaf, .55), flower=A(L.dry, .5), broad=A(L.dry, .5), seed=A(L.dry, .6))[name]))
         (_fish(p, L, k) if k < 2 else _split(p, L) if name == "split" else _joint(p, L) if name == "joint" else _herbs(p, L, name))
+        if L.fine and k < 2:
+            c_, h_, a_ = _fine(2*w, L, k)
+            p.C, p.H, p.A = Image.fromarray(np.where((a_ > .5)[..., None], c_, np.array(p.C.getpixel((0, 0)), "f4")).astype("u1")), Image.fromarray(h_.astype("u1")), Image.fromarray((a_*255).astype("u1"))
         near = p.C.filter(ImageFilter.GaussianBlur(5))
         c, a = np.asarray(p.C, "f4"), np.asarray(p.A, "f4")/255
         c = np.where((a > .5)[..., None], c, np.asarray(near, "f4"))
@@ -246,8 +311,8 @@ def _card(m, mat, G, uv, col):
     m.grid(mat, G, uv, col, True)
 
 
-def fish(m, mat, at, l=.42, yaw=0., which=0, col=1.):
-    """Hung by its tail: a body with its own thickness, both sides painted, and its fins as a card through the middle."""
+def fish(m, mat, at, l=.42, yaw=0., which=0, col=1., slim=1., across=5):
+    """slim: Hung.slim, where the sheet is fine. across: points over a side. Hung by its tail: a body with its own thickness, both sides painted, and its fins as a card through the middle."""
     at, x, y = np.asarray(at, float), _spin(yaw), _spin(yaw+math.pi/2)
     u0, v0, u1, v1 = box(f"fish{which % 2}")
     k = l/1.56                                                # the cell's width in metres, its height twice that
@@ -257,10 +322,10 @@ def fish(m, mat, at, l=.42, yaw=0., which=0, col=1.):
     for s in (1, -1):
         G, UV, C = [], [], []
         for t in T:
-            w, z = float(_belly(1-t))*.99, .34+1.54*t
-            row = np.linspace(-1, 1, 5)
-            G.append([at+x*(e*w*k)-Z*((z-.02)*k)+y*s*k*(.52*w*math.sqrt(max(0, 1-e*e))+.006) for e in row])
-            UV.append([(u0+(u1-u0)*(.5+e*w), v0+(v1-v0)*z/2) for e in row])
+            w, z = float(_belly(1-t))*.99*slim, .34+1.54*t
+            row = np.linspace(-1, 1, across)
+            G.append([at+x*((e*w+(.018*math.sin(z*2.1+which % 2) if slim < 1 else 0))*k)-Z*((z-.02)*k)+y*s*k*(.52*w*math.sqrt(max(0, 1-e*e))+.006) for e in row])
+            UV.append([(u0+(u1-u0)*(.5+e*w+(.018*math.sin(z*2.1+which % 2) if slim < 1 else 0)), v0+(v1-v0)*z/2) for e in row])
             C.append([np.ones(3)*(.72+.30*math.sqrt(max(0, 1-e*e))) for e in row])
         G = np.array(G)
         m.grid(mat, G, np.array(UV), np.array(C)*col, True, flip=bool(np.cross(G[4, 2]-G[4, 1], G[5, 1]-G[4, 1]) @ y*s < 0))

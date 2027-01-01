@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [p for p in (str(HERE), str(ROOT/"kits"/"core")) if p not in sys.path]
 from lite import beasts, cover, craft, mesh, parts, wares, works  # noqa: E402
-from sheets import beast, cloth, embers, fibre, glass, goods, hung, masonry, metal, plaster, roof, strand, weave as yarn, wood  # noqa: E402
+from sheets import beast, chart, cloth, embers, fibre, glass, goods, hung, masonry, metal, plaster, roof, soil, strand, weave as yarn, wood  # noqa: E402
 
 Mesh = mesh.Mesh
 Z = np.array([0, 0, 1.])
@@ -56,7 +56,7 @@ PAINT = {
     "SrWood": (lambda: wood.timber(wood.Wood(base=(112, 90, 66), grey=.55, wear=.6, checks=.85, moss=.16, tool="hewn", rings=110, joints=False, seed=5), 2048), 2.),
     "SrDark": (lambda: wood.timber(wood.Wood(base=(54, 42, 34), grey=.12, smoke=.55, wear=.35, checks=1., tool="hewn", rings=120, joints=False, seed=9), 2048), 2.),
     "SrReed": (reed, 2.),
-    "SrWattle": (lambda: strand.wattle(strand.Strand(seed=6)), 2.),
+    "SrWattle": (lambda: strand.wattle(strand.Strand(straw=(146, 124, 90), stalk=(2.6, 6.4), stalks=1750, lock=1.7, seed=6)), 2.),
     "SrChar": (strand.char, 2.),
     "SrBeast": (lambda: beast.beast(beast.Beast(seed=3)), 4.),
     "SrRose": (lambda: plaster.plaster(plaster.Plaster(base=(196, 142, 122), under=(170, 134, 108), washes=(((206, 158, 134), .5),), beneath="brick", beneathcolour=(142, 86, 64), joint=(150, 136, 112), grain="white_plaster_rough_01", trowel=.8,
@@ -73,21 +73,24 @@ PAINT = {
     "SrDay": (glass.sky, 2.),
     "SrYarn": (lambda: yarn.weave(yarn.Weave(stain=.45, seed=4)), 2.),
     "SrEmber": (embers.embers, 1.),
-    "SrHung": (lambda: hung.hung(hung.Hung(leaf=(96, 114, 58), seed=21)), 1.),
+    "SrHung": (lambda: hung.hung(hung.Hung(leaf=(88, 98, 58), brown=(132, 92, 62), fine=True, seed=21)), 1.),
+    "SrMud": (lambda: soil.trodden((92, 74, 56), (54, 42, 32), (124, 104, 80), seed=41), 4.),
+    "SrChart": (chart.chart, 1.),
 }
-SIZE = {"SrHung": 2048, "SrWood": 2048, "SrDark": 2048, "SrYarn": 2048, "SrReed": 2048, "SrWattle": 2048, "SrChar": 2048, "SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
+SIZE = {"SrHung": 2048, "SrMud": 2048, "SrWood": 2048, "SrDark": 2048, "SrYarn": 2048, "SrReed": 2048, "SrWattle": 2048, "SrChar": 2048, "SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
 LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=30, spec=.3, solid="wood"), "SrReed": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True),
          "SrWattle": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True), "SrChar": dict(gloss=34, spec=.32, solid="wood"),
          "SrBeast": dict(gloss=46, spec=.45, solid="wood"), "SrRose": dict(gloss=22, spec=.18), "SrClay": dict(gloss=30, spec=.25, solid="dirt"), "SrWhite": dict(gloss=30, spec=.3), "SrBrick": dict(gloss=24, spec=.22),
          "SrTile": dict(gloss=28, spec=.25), "SrMetal": dict(metal.LOOK), "SrGoods": dict(gloss=40, spec=.35), "SrCloth": dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), "SrGlass": dict(gloss=60, spec=.5, glow=.85), "SrDay": dict(gloss=10, spec=.0, glow=.85),
-         "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.9), "SrHung": dict(gloss=30, spec=.25, cutout=True)}
-CUT = ("SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung")
+         "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.9), "SrHung": dict(gloss=30, spec=.25, cutout=True), "SrMud": dict(gloss=54, spec=.5, solid="dirt"), "SrChart": dict(gloss=18, spec=.12, solid="cloth", cutout=True)}
+CUT = ("SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung", "SrChart")
 
-WOOD = craft.Stock("SrWood", wood.rows(), wood.METRES, hewn=.8)
-DARK = craft.Stock("SrDark", wood.rows(), wood.METRES, hewn=.9)                    # charred or tarred: the tint says which
+ROUND = ("board0", "board1", "board2", "board3")          # what a round pole wears: a beam's rows show the axe's flat cuts, which make facets of it
+WOOD = craft.Stock("SrWood", wood.rows(), wood.METRES, hewn=.8, pole=ROUND)
+DARK = craft.Stock("SrDark", wood.rows(), wood.METRES, hewn=.9, pole=ROUND)                    # charred or tarred: the tint says which
 REED = fibre.stock("SrReed", coat=True)
 WATTLE = craft.Stock("SrWattle", strand.rows(), strand.METRES, "fibre")          # withy: a wall. under: thatch from below. tuft: loose ends
-CHAR = craft.Stock("SrChar", wood.rows(), wood.METRES, hewn=1.)                    # burnt through: put it on what stood in the fire, at a tint near 1
+CHAR = craft.Stock("SrChar", wood.rows(), wood.METRES, hewn=1., pole=ROUND)                    # burnt through: put it on what stood in the fire, at a tint near 1
 BEAST = beast.stock("SrBeast")
 YARN = yarn.stock("SrYarn")                                               # sacks, bedding, blankets, curtains: dyed by vertex colour (lite/drape.py)
 COAL = embers.stock("SrEmber")                                            # lite/hearth.py
@@ -97,7 +100,7 @@ GLASS = craft.Stock("SrGlass", dict(pane=(0, 1)), 1., "glass")
 GOODS = wares.shelf(WARES, "SrGoods")
 DYES = wares.dyes(CLOTHS, "SrCloth")
 PLASTER, CLAY, WHITE, BRICK, TILE, SKIN = "SrRose", "SrClay", "SrWhite", "SrBrick", "SrTile", "SrBeast"
-mesh.TILE.update({"SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1., "SrYarn": 2., "SrEmber": 1.})
+mesh.TILE.update({"SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1., "SrMud": 4., "SrChart": 1., "SrYarn": 2., "SrEmber": 1.})
 
 
 @dataclass(frozen=True)

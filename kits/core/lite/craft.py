@@ -43,6 +43,7 @@ class Stock:
     whole: tuple = ()           # rows that carry their own two edges: laid across a piece from edge to edge
     hewn: float = 0.            # timber alone: 0 planed bars; 1 hewn by hand, with worn arrises, bowed faces and split boards (lite/joinery.py). .5 is good house work, 1.5 a wreck
     coat: bool = False          # straw alone: True and cover.thatch lays round bundles that wander, lite/reed.py, in place of ruled steps
+    pole: tuple = ()            # timber alone: the rows a ROUND pole wears (works.pole), where a beam's rows show flat axe cuts. Empty: the beam's
 
     def v(self, row, t):
         a, b = self.rows[row]
@@ -371,9 +372,10 @@ def turns(m, at, axis, w, h, n, r, stock, row='rope', up=(0, 0, 1), col=1.):
     m.grid(stock.mat, rows[::-1], uv[::-1], np.repeat(dark, 5, 1)[..., None] * np.broadcast_to(np.asarray(col, float), 3), True)
 
 
-def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0):
+def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0, shown=False):
     """n turns of rope round two round things that cross or lie side by side, w by h over all: `turns` with its corners rounded, so that it sits on poles and never stands out from
-    them in points. The turns run a little askew, as they are pulled. 32 triangles a turn."""
+    them in points. The turns run a little askew, as they are pulled. 32 triangles a turn.
+    shown: only what is seen from the side of `up`, where the back lies against a roof or a wall: 20 triangles a turn."""
     at = np.asarray(at, float); f, x, y = frame(at, at+np.asarray(axis, float), up); g = np.random.default_rng(abs(int(seed))+3)
     c = min(w, h)*.36; W, H = w/2, h/2
     ring = np.array([(-W+c, -H), (W-c, -H), (W, -H+c), (W, H-c), (W-c, H), (-W+c, H), (-W, H-c), (-W, -H+c), (-W+c, -H)]); out = ring/np.linalg.norm(ring, axis=1)[:, None]
@@ -382,7 +384,8 @@ def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0):
     P = np.array([[at+x*(a+o*e)+y*(b+q*e)+f*((i-n)*rope+skew[0]*a+skew[1]*b) for (a, b), (o, q) in zip(ring, out)] for i, e in enumerate(d)])
     uv = np.array([[(u+.13*(i//2), float(fibre.v('rope', .5 if i % 2 else .02))) for u in run] for i in range(k)])
     dark = np.array([1. if i % 2 else .45 for i in range(k)])[:, None, None]*np.broadcast_to(np.asarray(col, float), 3)
-    m.grid(fibre.mat, P, uv, np.broadcast_to(dark, (k, 9, 3)), True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]-at) < 0))
+    if shown: P, uv = P[:, 2:8], uv[:, 2:8]
+    m.grid(fibre.mat, P, uv, np.broadcast_to(dark, (k, P.shape[1], 3)), True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]-at) < 0))
 
 
 def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):

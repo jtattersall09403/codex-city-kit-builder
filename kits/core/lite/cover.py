@@ -172,6 +172,53 @@ def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., 
             craft.rope(m, [p-d*L*.5-N[i]*.004, p+N[i]*g.uniform(.006, .016), p+d*L*.5+N[i]*g.uniform(.002, .030)], g.uniform(.0022, .0042), stock, 'under', sides=3, tail=False, col=np.asarray(col, float)*g.uniform(.8, 1.15))
 
 
+def locks(m, S, normal, stock, cuts, rows=3, wide=.34, long=.44, gap=.030, lift=.045, col=1., seed=0, tint=None, slack=.5, dark=.42):
+    """Thatch seen from the room under it, in locks: `soffit` for a bed, in shade, and over it row on row of ragged tufts, each lifting off the bed at its tips and lying over the roots of
+    the row below. A bed alone is a picture of straw however well it is painted: what says straw is the torn edge of one lock against the shadow of the next.
+
+    S, normal, cuts, tint: as for `soffit`. stock: rows `under` and `tuft` (sheets/strand.py), cut out. rows: of locks from lath to lath. wide, long: a lock. gap, lift: how far its root and
+    its tips stand off the bed. slack: loose cords a metre of course. About 150 triangles a square metre."""
+    g = np.random.default_rng(seed+23)
+    shade = (lambda p: 1.) if tint is None else tint
+    col = np.asarray(col, float)*np.ones(3)
+    soffit(m, S, normal, stock, cuts, hang=.012, belly=.018, col=col*.72, seed=seed, tint=tint, loose=0., step=.24, sheaf=.5)
+    lo, hi = cuts[0], cuts[-1]
+    U = np.linspace(0, 1, 9)
+    a, b = stock.rows['tuft']
+    for d0, d1 in zip(cuts[:-1], cuts[1:]):
+        for r in range(rows):
+            t = d1+(d0-d1)*(r+.15)/rows
+            run = np.r_[0, np.linalg.norm(np.diff([S(u, t) for u in U], axis=0), axis=1).cumsum()]
+            if run[-1] < .10:
+                continue
+            k = max(1, round(run[-1]/(wide*.74)))
+            for i in range(k):
+                x = (i+.5+g.uniform(-.28, .28))/k*run[-1]
+                u = float(np.interp(x, run, U))
+                p, n_ = S(u, t), -np.asarray(normal(float(np.clip(u, .01, .99)), t), float)
+                e = 2e-3
+                down = unit(S(u, max(lo, t-e))-S(u, t+e))
+                side = unit(np.cross(n_, down))
+                turn = g.normal(0, .13)
+                way, over = down*math.cos(turn)+side*math.sin(turn), side*math.cos(turn)-down*math.sin(turn)
+                w, L = wide*g.uniform(.78, 1.25)/2, long*g.uniform(.74, 1.15)
+                w = min(w, .5*run[-1])
+                q = np.clip(x+over @ side*np.array([-w, w]), 0, run[-1])-x          # never through the hip beside it
+                up = lift*g.uniform(.5, 1.5)
+                P = np.array([[p+over*o+way*L*v+n_*(gap+up*v**1.3+.010*math.sin(3*v+i)+s_*.010) for o, s_ in zip(q, (g.uniform(-1, 1), g.uniform(-1, 1)))] for v in (0, .5, 1.)])
+                c0 = g.integers(4)/4+.002
+                share = (q[1]-q[0])/(b-a)/stock.metres
+                v0 = a+(b-a)*(1-min(1., share))*g.random()
+                vs = np.asarray([1-v0, 1-v0-(b-a)*min(1., share)])
+                uv = np.array([[(c0+.236*v, y) for y in vs] for v in (0, .5, 1.)])
+                tone = col*np.broadcast_to(np.asarray(shade(p), float), 3)*g.uniform(.66, 1.30)
+                C = np.array([[tone*f]*2 for f in (dark, .86, 1.12)])
+                m.grid(stock.mat, P, uv, C, True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ n_ > 0))
+            for _ in range(int(slack*run[-1]/rows+g.random())):          # a cord that has come loose, lying across the locks
+                u = g.uniform(.1, .9); n_ = -np.asarray(normal(u, t), float); w = g.uniform(.10, .26)/run[-1]
+                craft.rope(m, [S(float(np.clip(u+w*q, .01, .99)), float(np.clip(t+(d1-d0)*z, lo, hi)))+n_*(gap+lift+.02+y) for q, z, y in ((-1, g.uniform(-.2, .2), -.03), (-.4, g.uniform(-.2, .2), .01), (.3, g.uniform(-.2, .2), .012), (1, g.uniform(-.2, .2), -.03))], .0045, stock, 'under', sides=3, tail=False, col=col*1.15)
+
+
 def sarking(m, S, normal, stock, cuts, board=.20, col=1., seed=0, tint=None):
     """A roof boarded over its rafters, as it is seen from the room: split boards along the roof, each lapped on the one below it, butted where they are too short. S, normal, cuts: as for `soffit`.
     stock: a timber sheet. About 45 triangles a square metre."""

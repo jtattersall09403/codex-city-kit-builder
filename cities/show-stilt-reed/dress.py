@@ -5,6 +5,7 @@ import base  # noqa: F401
 from base import *  # noqa: F403
 import fittings
 import hang
+import lodge
 import weave
 import mason
 import sculpt
@@ -44,11 +45,11 @@ class D:
         self.r.rec["reserves"].append(dict(id=id, role="top", position=[float(at[0]), float(at[1]), float(at[2])-.03, float(yaw)+math.pi], extent=[w, deep, .03], built=True))
         self.r.goods(id+"-goods", dict(on=id), kind, items, why, amount, **k)
 
-    def shelf(self, key, w, seed, who, at, yaw, why, items, kind="household", deep=.30):
+    def shelf(self, key, w, seed, who, at, yaw, why, items, kind="household", deep=.30, amount="some"):
         """A plank on pegs with the house's own things on it, each an item."""
         self(key, lambda: hang.shelf(w, seed, who, (), 0., deep), at, yaw, "a shelf: "+why)
         c, s_ = math.cos(yaw), math.sin(yaw)
-        self.lay("on-"+key.lower(), (at[0]+s_*deep/2, at[1]-c*deep/2, at[2]+.02), yaw, w-.06, deep-.02, kind, items, why)
+        self.lay("on-"+key.lower(), (at[0]+s_*deep/2, at[1]-c*deep/2, at[2]+.02), yaw, w-.06, deep-.02, kind, items, why, amount)
 
     def store(self, key, at, yaw, why, rows, w=1.1, d=.36, h=1.62, seed=0, who=RIVER):
         """A rack of shelves on a wall with the house's things on it. rows: from the lowest shelf up, each (kind, items)."""
@@ -61,7 +62,7 @@ class D:
         """Rope made up and hung on a peg of its own."""
         def make():
             m = Mesh()
-            fittings.rope_hank(m, V(0, -.055, 0), r, long, n, t, col, seed)
+            hang.loop(m, V(0, -.050, .012), long, r*.62, n, t, col, seed, True, long*.18)
             craft.pin(m, V(0, .02, -.005), V(0, -.13, .02), .014, WOOD, "beam0", heads=(False, True), head=1.15)
             craft.turned(m, V(0, .01, -.005), (0, -1, .17), [(0, .016), (.13, .013), (.14, .004)], WOOD, "beam0", sides=7, col=.8)
             return m
@@ -75,11 +76,11 @@ class D:
 
 def WeirHouse(r):
     d = D(r, weir.WEIR)
-    d("PoolCoil", lambda: hang.hung_coil(.19, 6, .015, .8, 31), (-2.90, 2.2, -.62), W, "a wet line over the ledge")
-    d("PoolGaffs", lambda: hang.gaffs(3, .55, 1.55, 32), (-2.92, -1.1, -1.90), W, "gaffs and a rake for the pool")
+    d("PoolCoil", lambda: hang.hung_coil(.19, 6, .015, .8, 31), (-2.97, 2.2, -.62), W, "a wet line over the ledge")
+    d("PoolGaffs", lambda: hang.gaffs(3, .55, 1.55, 32), (-2.92, -1.3, -2.04), W, "gaffs and a rake for the pool")
     d("PoolBag", lambda: hang.netbag(.17, .5, .9, 33), (-2.45, .55, -.35), 0, "floats over the pool")
     d("PoolBag2", lambda: hang.netbag(.19, .55, .8, 34), (2.35, -2.2, -.35), 0, "a keep-net")
-    d("PoolTrap", lambda: base.many([lambda m, k=k: m.add(water.trap(1.0, .21, k, 0), (0, .05*k, .22+.38*k), .1*k) for k in range(2)]), (2.42, 2.6, -1.90), P2, "gar traps, drying")
+    d("PoolTrap", lambda: base.many([lambda m, k=k: m.add(water.trap(1.0, .21, k, 0), (0, .05*k, .22+.38*k), .1*k) for k in range(2)]), (2.42, 2.6, -2.04), P2, "gar traps, drying")
     d("PoolLine", lambda: hang.line(2.2, ["float", "shell", "float"], 13, 35, False, .2), (-2.86, -3.2, -.55), W, "floats on the wall")
     d.over("BagA", lambda: hang.netbag(.19, .55, .8, 1), 2.3, -.2, 2.05, 0, .1, "a bag of floats")
     d.over("BagB", lambda: hang.netbag(.16, .48, .6, 2), -2.0, .9, 2.0, 0, .1, "a bag of floats")
@@ -88,26 +89,28 @@ def WeirHouse(r):
     d.over("FishA", lambda: hang.line(1.15, "fish", 9, 1), -.05, 1.15, 2.72, .1, .9, "split fish in the smoke")
     d.over("FishB", lambda: hang.line(1.0, "fish", 8, 2), .45, 1.95, 2.80, -.05, .8, "more of the same")
     d("Pot", lambda: hang.cauldron(.21, .34), (.25, 1.5, 1.14), .6, "the pot on its chain")
-    d("NetFrame", lambda: hang.frame_net(1.4, 1.35, 3), (-2.02, 3.80, 0), math.pi/4, "a net that is being mended")
+    d("NetFrame", lambda: lodge.netframe(1.5, 1.42, 3), (-2.02, 3.80, 0), math.pi/4, "a net that is being mended")
     d.shelf("ShelfN", 1.5, 3, RIVER, (.0, 4.70, 1.45), N, "her pots", ['ewer', 'King of the Murkmire.esp:9849CB', 'bottle#3', 'beaker#2', 'beaker#3'], 'household')
     d.shelf("ShelfNE", 1.25, 8, RIVER, (2.02, 3.82, 1.50), -math.pi/4, "bowls", ['beaker', 'beaker#2', 'bottle', 'ewer'], 'household')
     d("BlankN", lambda: hang.blanket(1.95, .86, "sail", .60, .20, (1.1, .86, .50), 1), (0, 4.22, .50), 0, "her blanket")
     d("BlankW", lambda: hang.blanket(1.95, .86, "indigo", .62, .20, 1.15, 2), (2.38, 1.75, .50), E, "his and his wife's blanket")
     d("MatDoor", lambda: gear.matfloor(1.7, 1.25, 1, RIVER), (-.55, -3.55, 0), .06, "a mat by the door")
     # round the water hole: what wet feet bring up, caked and trodden, and plain reed mats laid in it to stand on
-    d("MatMud", lambda: riverside.mudpatch(1.25, 2.55, 3, .030, (-.5, .1)), (-1.18, .60, 0), .05, "mud trodden up from the pool")
-    d("MatMudS", lambda: riverside.mudpatch(1.5, .80, 6, .024, (.1, .5)), (-2.0, -.93, 0), .1, "mud at the ladder's head")
-    d("MatHole", lambda: gear.matfloor(1.55, .80, 21, RIVER, row="cane"), (-1.12, 1.12, .024), P2+.06, "a reed mat at the water hole")
-    d("MatHoleS", lambda: gear.matfloor(1.25, .72, 22, RIVER, row="cane"), (-1.02, -.52, .022), P2-.16, "another, half in the mud")
+    N_, S_ = (-1.10, 1.02, 1.45, .78, P2+.06), (-1.18, -1.70, 1.45, .86, .16)
+    d("MatMud", lambda: lodge.mud(1.34, 2.9, 3, .030, (-.5, .1), mats=[(N_[0]+1.0, N_[1]-.55, *N_[2:])]), (-1.0, .55, 0), 0, "mud trodden up from the pool")
+    d("MatMudS", lambda: lodge.mud(2.5, 1.9, 6, .032, (-.2, .6), .068, 12, [(S_[0]+1.45, S_[1]+1.50, *S_[2:])]), (-1.45, -1.50, 0), 0, "mud at the ladder's head")
+    d("MatHole", lambda: gear.matfloor(N_[2], N_[3], 21, RIVER, row="cane"), (N_[0], N_[1], .006), N_[4], "a reed mat at the water hole")
+    d("MatHoleS", lambda: gear.matfloor(S_[2], S_[3], 22, RIVER, row="cane"), (S_[0], S_[1], .006), S_[4], "another, half in the mud")
     d("MatHearth", lambda: gear.matfloor(1.35, .85, 2, RIVER), (-.12, .42, 0), -.04, "a mat by the fire")
     d("MatBed", lambda: gear.matfloor(1.6, .85, 5, RIVER), (.1, 3.28, 0), .03, "a mat by her bed")
     d("LampChain", lambda: base.many([lambda m: craft.chain(m, [V(0, 0, 0), V(0, 0, under(weir.WEIR, .9, -1.1)-2.60)], hang.IRON, "bar", .07, .010, col=.7)]), (.9, -1.1, 2.725), 0, "the lantern's chain")
     d("Traps", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.60, .72)[k], (.19, .22)[k], k), (0, .50*k, 0)) for k in range(2)]), (-2.55, 2.45, 0), 0, "eel creels")
     d.over("Tray", lambda: riverside.tray(.62, .72, 1, .10), -1.30, 1.55, 2.62, .15, .5, "a tray of split reed, for drying")
-    d("FloatHeap", lambda: riverside.floatheap(12, 3), (2.25, -3.05, 0), .3, "floats off a net")
+    d("FloatHeap", lambda: riverside.floatheap(12, 3), (1.62, -2.62, 0), .3, "floats off a net")
     d("FloatLine", lambda: riverside.floats([(-.75, 0, .10), (0, -.03, -.12), (.75, 0, .08)], 9, .058, 2), (-2.88, -3.45, 1.95), W, "cork wheels on their line")
     d("Floats", lambda: hang.line(1.1, ["float", "float", "gourd"], 9, 4, False, .10), (2.02, -3.80, 1.62), -3*math.pi/4, "floats on a line")
-    d.hank("CoilA", (-2.90, -2.72, 1.70), W, .14, .56, 6, .014, 1., 1, "a hauling line")
+    d("HanksB", lambda: lodge.hanks(1.05, 7, 5, (.44, .68), 1.88), (-2.90, -1.48, 0), W, "lines and bridles, more of them")
+    d("TableCoil", lambda: hang.coil(.085, 4, .009, 3), (.80, -1.62, .722), 0, "the cord she is mending with")
     d.hank("CoilB", (-2.90, 2.50, 1.72), W, .10, .42, 6, .009, (.55, .95, .80), 2, "metal rope of the Kothringi")
     d("Oars", lambda: hang.oars(3, 2.15, 1), (-2.05, -3.78, 0), 3*math.pi/4, "two oars and a gaff")
     d("Chime", lambda: water.chimes(.55, 5, 3, (.10, .24)), (2.88, -1.52, 1.76), P2, "chimes in the window")
@@ -124,13 +127,12 @@ def WeirHouse(r):
 def PostHouse(r):
     d = D(r, weir.POST)
     d("MatFloor", lambda: gear.matfloor(1.15, .80, 9, RIVER), (-.66, -.14, 0), P2+.06, "a mat for cold feet")
-    d("BlankHam", lambda: hang.blanket(1.25, .52, "indigo", .72, .13, 1.1, 12, far=.10), (.12, 1.45, .555), 0, "a blanket left in the net bed")
     d.over("Bag", lambda: hang.netbag(.15, .42, .7, 3), 1.05, 1.1, 2.15, 0, .1, "a bag of floats")
     d("TrapsB", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.56, .52)[k], (.17, .20)[k], k+4), ((0, .02)[k], (0, -.42)[k], 0)) for k in range(2)]), (1.48, 1.30, 0), 0, "two eel creels")
-    d.over("Fish", lambda: hang.line(.75, "fish", 7, 3), .85, 1.72, 2.05, 0, .6, "a string of fish")
+    d("Fish", lambda: hang.line(1.05, "fish", 5, 3, False, .10), (1.10, 1.96, 2.12), 0, "a string of fish")
     d("Gourds", lambda: riverside.floats([(-.55, 0, .12), (-.1, -.02, -.02), (.55, 0, .16)], 8, .062, 6), (1.71, .90, 2.10), E, "cork wheels on their line")
     d.hank("Coil", (1.74, 1.12, 1.50), E, .16, .58, 7, .016, 1., 4)
-    d.shelf("ShelfE", .74, 5, RIVER, (1.75, 1.36, 1.66), E, "all they want within reach", ["lizard tooth", "leather strips", "resin", "beaker"], "tools", .24)
+    d.shelf("ShelfE", .74, 5, RIVER, (1.75, 1.36, 1.66), E, "all they want within reach", ["beaker#2", "lizard tooth", "leather strips", "resin", "beaker"], "tools", .24, "full")
     d("Hooks", lambda: riverside.hooks(.34, 2, 1), (1.74, 1.52, 1.44), E, "hooks for the big ones")
     d.hank("Coil2", (-1.74, 1.10, 1.78), W, .10, .44, 6, .010, (.55, .95, .80), 5, "metal rope")
 
@@ -566,29 +568,31 @@ def Vault(r):
 
 def RoofHouse(r):
     d = D(r, harbour.ROOF)
-    d.lay("stove-top", (1.86, -1.86, .78), E, .5, .42, "household", ["pot#2", "ewer"], "her pot, always warm")
+    d.lay("stove-top", (1.80, -1.945, .745), E, .24, .24, "household", ["pot#2"], "her pot, always warm")
     d.shelf("ShelfE", 1.1, 33, ARCHON, (2.32, -.95, 1.70), E, "what she trades for", ["bottle#2", "ewer", "beaker#2", "shell"])
     d("ToolsS", lambda: hang.tools(.8, 7, ("awl", "saw", "mallet", "awl")), (.35, -2.32, 1.72), S, "for mending a boat")
     d("CoilS", lambda: hang.hung_coil(.18, 6, .014, .8, 17), (.30, -2.30, 1.18), S, "a sounding line")
     d("BagR", lambda: hang.netbag(.17, .5, .9, 12), (1.45, -.75, 2.35), 0, "a bag of floats")
     d("LineR", lambda: hang.line(1.2, ["herb", "fish", "onion", "herb"], 9, 26), (.3, -2.0, 2.45), 0, "fish and herbs from the harbour")
-    d("Chart", lambda: hang.chart(.95, .72, 1.62, 1), (2.32, 1.38, 0), E, "soundings of the harbour, corrected every year")
-    d("PegRail", lambda: hang.pegrail(.74, 3, 7), (2.32, 1.46, 1.15), E, "sounding lines, and the leads that take them down")
+    d("Chart", lambda: lodge.chart(1.02, None, 1.64, 1), (2.34, 1.38, 0), E, "soundings of the harbour, corrected every year")
+    d("PegRail", lambda: lodge.hanks(.74, 3, 7, (.46, .62), 0., 3), (2.32, 1.46, 1.15), E, "sounding lines, and the leads that take them down")
     d.shelf("ShelfN", .95, 31, ARCHON, (1.52, 2.32, 1.75), N, "her jars", ['ewer', 'King of the Murkmire.esp:9849C0', 'King of the Murkmire.esp:9849BD', 'beaker', 'bottle#2'], 'household')
 
     d("Pot", lambda: hang.pot("bowl", .105, 5, fill=hang.TAR), (2.22, .27, 1.0), 0, "a pot of earth set into the sill, planted")
-    d.lay("sill-n", (.02, 2.22, 1.0), N, .72, .20, "household", ["bowl", "beaker#3", "bowl#2"], "pots of earth on the sill over her bed", amount="full")
-    for i, (x, y) in enumerate(((2.22, .27),)):
+    for i, x in enumerate((-.24, .01, .27)):
+        d(f"PotN{i}", lambda i=i: hang.pot("bowl", (.078, .068, .080)[i], 6+i, fill=hang.TAR), (x, 2.33, 1.0), i*1.1, "a pot of earth on the sill over her bed, planted")
+    for i, (x, y) in enumerate(((2.22, .27), (-.24, 2.33), (.01, 2.33), (.27, 2.33))):
         r.rec["plants"].append(dict(kind="leafy", id=f"sill-{i}", at=[x, y, 1.05], tall=.24, turn=i*1.3, why="what grows on a pilot's sill"))
     d("Boat", lambda: hang.modelboat(.40, 3), (2.22, -.12, 1.0), P2+.1, "the boat the hatchling is making")
-    d("Wood", lambda: hang.woodstack(.40, .38, 3, 4), (2.02, -1.16, 0), E, "split wood for the stove")
-    d("Irons", lambda: hang.fireirons(.56), (1.53, -1.50, .66), E, "her shovel and tongs")
-    d("BlankR", lambda: hang.blanket(2.46, 1.44, "rose", .66, .30, 1., 21, far=.16), (.05, 1.533, .625), 0, "her blanket, striped as her mother wove it")
+    d("Wood", lambda: lodge.splitlogs(.46, .40, 3, 4), (2.02, -1.14, 0), E, "split wood for the stove")
+    d("Kindling", lambda: lodge.kindling(.40, 30, 2), (1.34, -1.36, 0), .5, "kindling, dropped where it is wanted")
+    d("Irons", lambda: hang.fireirons(.56), (1.47, -1.56, .655), E, "her shovel and tongs")
+    d("BlankR", lambda: lodge.blanket(2.46, 1.46, .72, .44, 21), (.05, 1.533, .625), 0, "her blanket, striped as her mother wove it")
     d("MatR", lambda: gear.matfloor(2.5, 1.75, 22, ARCHON, "mat", 1.15), (.05, -.42, 0), .03, "a mat plaited in the harbour's pattern")
-    d("Kettle", lambda: hang.kettle(.14), (1.80, -1.62, .77), 1.1, "a kettle on the hob")
+    d("Kettle", lambda: hang.kettle(.14), (1.815, -1.673, .742), 1.1, "a kettle on the hob")
     d("EggBowl", lambda: gear.bowl(.16, .11, None, 5), (-1.36, 1.02, 0), 0, "a bowl by the nest")
     d.lay("egg", (-1.36, 1.02, .085), 0., .22, .22, "household", ["bird egg"], "an egg that did not hatch")
-    d("Nest", lambda: hang.nest(.37, .24, 3), (-1.80, 1.62, 0), .9, "the hatchling's nest, with half of the egg in it")
+    d("Nest", lambda: lodge.mossnest(.37, .24, 3), (-1.80, 1.62, 0), .9, "the hatchling's nest, with half of the egg in it")
     d("Shells", lambda: hang.line(.8, "shell", 7, 12, False, .10), (-1.60, 2.30, 1.55), N, "shells for the hatchling to look at")
     d("Dado", lambda: base.many([lambda m: [craft.member(m, V(*a, .055), V(*b, .055), .03, .11, WOOD, "beam1", col=.7) for i in range(4) for a, b in free(harbour.ROOF, i, 0, 0, .1, .1)]]), (0, 0, 0), 0, "a skirting board")
 

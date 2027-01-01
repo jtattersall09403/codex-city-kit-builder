@@ -21,18 +21,21 @@ CHARGE = craft.Stock("SrDay", dict(all=(.06, .18)), 2., "glass")          # the 
 CLOTHS = ("rose", "indigo", "sail", "blood", "sack")          # what a cloth can be called: weave.DYE
 
 
-HARVEST = dict(fish=3, herb=3, onion=2, gourd=2)          # what is hung to be eaten or brewed, and how many shapes each has
+HARVEST = dict(fish=5, herb=3, onion=2, gourd=2)          # what is hung to be eaten or brewed, and how many shapes each has
 
 
 def bunch(kind, k=0):
     """One hung fish, bunch of herbs, string of onions or gourd, its zero at the hook."""
     m = Mesh()
     with weave.seen(True):          # one model serves the rooms and the street
-        _one(m, kind, V(0, 0, 0), chance(("bunch", kind, k)))
+        _one(m, kind, V(0, 0, 0), chance(("bunch", kind, k)), k=k)
     return m
 
 
-def _one(m, kind, p, R, s=1.):
+CATCH = ((0, .46, (1., 1., 1.)), (1, .42, (1.10, .84, .70)), (2, .44, (1., 1., 1.)), (0, .37, (.70, .78, .84)), (1, .48, (.72, .66, .62)))          # a string is never one fish many times: which, how long, over its colour
+
+
+def _one(m, kind, p, R, s=1., k=None):
     """One thing on its cord, its top at p."""
     drop = R.uniform(.03, .12)
     q = p-Z*drop
@@ -41,11 +44,12 @@ def _one(m, kind, p, R, s=1.):
     a = R.uniform(0, 6.28)
     d = V(math.cos(a), math.sin(a), 0)
     if kind == "fish":          # some fresh and silver, some brown from the smoke, some split and held open
-        L, w = R.uniform(.34, .46)*s, R.random()
-        if w > .82:
+        w, L, c = CATCH[(R.randrange(5) if k is None else k) % 5]
+        L = L*R.uniform(.95, 1.05)*s
+        if w == 2:
             dried.split(m, "SrHung", q+Z*.02, L*1.05, a)
         else:
-            dried.fish(m, "SrHung", q+Z*.02, L*1.1, a, int(w > .5))
+            dried.fish(m, "SrHung", q+Z*.02, L*1.1, a, w, np.array(c), dried.Hung.slim, 7)
         weave.lash(m, q-Z*L*.13, Z, L*.022, 2, .0045, 0, per=6, sides=3)
     elif kind == "herb":
         L = R.uniform(.36, .52)*s
@@ -82,9 +86,10 @@ def _one(m, kind, p, R, s=1.):
             else:
                 craft.turned(m, o, -Z, [(0, r*.25), (r*.5, r*.85), (r*1.3, r), (r*2.1, r*.6), (r*2.3, .004)], WOOD, "beam0", sides=9, col=c)
     elif kind == "shell":
-        for k in range(3):
-            r = R.uniform(.03, .05)*s
-            craft.turned(m, q-Z*k*.10, d, [(0, r), (r*.35, r*.8), (r*.55, r*.2)], BEAST, "shell", sides=7, col=R.uniform(.85, 1.15))
+        for k in range(3):          # whole shells, ribbed, turned each its own way
+            r = R.uniform(.026, .038)*s
+            o = V(math.cos(a+k*1.9), math.sin(a+k*1.9), .15)
+            scallop(m, q-Z*(.02+k*.095)+o*.006, o, r, R.uniform(.72, 1.05), 5 if weave.NEAR[0] else 3, R.uniform(-.4, .4)+math.pi)
         craft.rope(m, [q, q-Z*.26], .005, REED, sides=3, tail=False)
     elif kind == "joint":
         beasts.bone(m, [q, q-Z*R.uniform(.14, .30)*s], [.017*s, .015*s], BEAST, "bone", 8 if weave.NEAR[0] else 5, knob=(1.65, 1.55), step=.05 if weave.NEAR[0] else .3, col=np.array([.92, .84, .68])*R.uniform(.8, 1.05), seed=R.randrange(9))
@@ -1189,22 +1194,32 @@ def coil(r=.26, n=5, t=.022, seed=0, col=1.):
     return m
 
 
-def hung_coil(r=.18, n=4, t=.012, col=1., seed=0):
-    """A line coiled and hung on a peg at z = 0, on a wall: long loops of several lengths, a turn round their neck, an end that hangs."""
-    m = Mesh()
-    R = chance(("hung", seed))
-    k = 14
-    P = []
-    L = [R.uniform(.90, 1.16) for _ in range(n+1)]
+def loop(m, at, long=.5, r=.10, n=6, t=.012, col=1., seed=0, tie=True, tail=.25):
+    """Line made up for a peg at `at`: turns of their own length and width, each hung over the peg and lying on the last, a few round their neck, an end that hangs. Nothing in it is a ring."""
+    R = chance(("loop", seed))
+    at, P = V(*at), []
+    p, k = R.uniform(0, 6), 12
+    L = [long*R.uniform(.86, 1.10) for _ in range(n+1)]
+    W = [r*R.uniform(.72, 1.15) for _ in range(n+1)]
+    D = [R.uniform(-.018, .018) for _ in range(n+1)]
     for i in range(k*n+1):
-        a = 2*math.pi*i/k
-        q = np.interp(i/k, np.arange(n+1), L)
-        s, c = math.sin(a), math.cos(a)
-        P.append(V(r*.62*s*(1-.42*max(0, c))*q+.010*math.sin(i*.31+seed), -.032-.045*(i/(k*n))-.010*abs(s), -r*1.15*q+r*1.17*q*c+.012))
-    e = P[-1]
-    P += [e+V(.012, -.012, -.04), e+V(.018, -.010, -r*1.5), e+V(.035, -.004, -r*2.7)]
-    craft.rope(m, P, t, REED, sides=5, tail=False, col=col)
-    weave.lash(m, V(0, -.055, -.075-t), Z, .030+t*.9, 3, t*.75, 0, per=9, sides=4, col=np.asarray(col)*.9)
+        a, q = math.tau*i/k, i/k
+        l, b, e = (np.interp(q, np.arange(n+1), z) for z in (L, W, D))
+        s, c = math.sin(a), (1-math.cos(a))/2
+        P.append(at+V(b*s*(.55+.60*c)+e*c+.004*math.sin(5*a+p), -.012-.040*q/n-.012*abs(s)-.006*math.sin(3*a+p), -l*c+t*.9*(1-c)))
+    craft.rope(m, P, t, REED, sides=5 if t > .008 else 4, tail=False, col=col)
+    if tie:
+        q = at-Z*long*.30+V(0, -.034, 0)
+        weave.lash(m, q, Z, r*.44, 4, t*.85, 0, per=10, sides=4, col=np.asarray(col)*.92)
+    if tail:
+        x = R.uniform(-.03, .03)
+        craft.rope(m, [at+V(r*.2, -.05, -long*.28), at+V(r*.35+x, -.055, -long*.7), at+V(r*.25-x, -.045, -long-tail)], t*.95, REED, sides=4, col=np.asarray(col)*.95)
+
+
+def hung_coil(r=.18, n=4, t=.012, col=1., seed=0):
+    """A line made up and hung on a peg at z = 0, on a wall (`loop`)."""
+    m = Mesh()
+    loop(m, V(0, -.050, .010), r*2.3, r*.58, n, t, col, seed, True, r*1.1)
     craft.turned(m, (0, 0, 0), (0, -1, .2), [(0, .014), (.13, .012), (.135, .003)], WOOD, "beam0", sides=7)
     return m
 
@@ -1324,7 +1339,7 @@ def pegrail(w=.7, n=3, seed=0, sinkers=True):
     return m
 
 
-def modelboat(l=.34, seed=0, col=(.30, .46, .40)):
+def modelboat(l=.34, seed=0, col=(.36, .66, .52)):
     """A child's boat, its keel along x at z = 0: planked, painted, pointed at both ends, a thwart and a mast in it."""
     m = Mesh()
     S, A = np.linspace(-1, 1, 15), np.linspace(-1, 1, 11)

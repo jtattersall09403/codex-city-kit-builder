@@ -60,7 +60,7 @@ def boat(l, b, d, wood, skin="smooth", seats=2, deep=0., **k):
     return m
 
 
-def withies(m, a, b, z0, z1, o, col=1., seed=0, step=.105, r=.021, swing=.075, posts=2, both=False, wet=.25):
+def withies(m, a, b, z0, z1, o, col=1., seed=0, step=.105, r=.021, swing=.075, posts=2, both=False, wet=.25, sides=3):
     """Round withies woven in front of a fence from a to b, each in front of one post and behind the next, so that the wall stands out and in as wattle does: 24 triangles each a metre and a half.
     o: the way the side that is seen looks. posts: how many posts' spans there are. wet: up to what height they are black from the water."""
     g = np.random.default_rng([13, abs(int(seed))])
@@ -71,7 +71,7 @@ def withies(m, a, b, z0, z1, o, col=1., seed=0, step=.105, r=.021, swing=.075, p
         thick = r*g.uniform(.78, 1.2)
         for sd in ((1, -1) if both else (1,)):
             P = [V(*(a+(b-a)*j/k+o*sd*(.018+(swing if (j//2+i) % 2 == (sd > 0) else .012) if j % 2 == 0 else .018+swing*.45)), z+g.uniform(-.012, .012)) for j in range(k+1)]
-            craft.rope(m, P, thick, REED, "bark", sides=3, tail=False, col=np.asarray(col, float)*g.uniform(.62, 1.12)*(np.array([.42, .50, .34]) if z < wet else 1.))
+            craft.rope(m, P, thick, REED, "bark", sides=sides, tail=False, col=np.asarray(col, float)*g.uniform(.62, 1.12)*(np.array([.42, .50, .34]) if z < wet else 1.))
         z += step*g.uniform(.82, 1.2)
         i += 1
 
@@ -156,8 +156,9 @@ def trap(l=1.3, r=.27, seed=0, cord=1.):
     return m
 
 
-def rack(w=3.0, high=2.1, who=RIVER, rows=2, fish=True, seed=0, deep=.9):
-    """A drying rack: two A-frames and poles between them. The split fish on it are items of their own, harvested where they hang: `hung`, which Site.put lays."""
+def rack(w=3.0, high=2.1, who=RIVER, rows=2, fish=True, seed=0, deep=.9, kinds=None):
+    """A drying rack: two A-frames and poles between them. The split fish on it are items of their own, harvested where they hang: `hung`, which Site.put lays.
+    kinds: what hangs, in turn: (kind, which of hang.HARVEST)."""
     m = Mesh()
     m.hung = []
     R = chance(("rack", seed))
@@ -172,7 +173,8 @@ def rack(w=3.0, high=2.1, who=RIVER, rows=2, fish=True, seed=0, deep=.9):
         works.pole(m, (-w/2-.22, y, z), (w/2+.22, y, z), .034, who.wood, seed=int(z*9), sides=6)
         x = -w/2+.18
         while fish and x < w/2-.12:
-            m.hung.append(("fish", V(x, y, z-.02), R.uniform(-.6, .6)+(math.pi if R.random() < .5 else 0), R.randrange(99)))
+            kind, which = R.choice(kinds) if kinds else ("fish", R.randrange(99))
+            m.hung.append((kind, V(x, y, z-.02), R.uniform(-.6, .6)+(math.pi if R.random() < .5 else 0), which))
             x += R.uniform(.16, .30)
     return m
 
@@ -227,9 +229,9 @@ def chimes(w=1.2, n=9, seed=0, long=(.25, .7)):
     return m
 
 
-def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, walls=True, step=None):
+def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, walls=True, step=None, lay=.30):
     """The room under a house, from within: posts and wattle down into the water on all sides, a ledge of planks round the wall, open water in the middle. Its water is z = 0, the
-    ledge at .30, the floor of the house at `high`. gap: the edge of the plan the river lane comes in by. step: ledge edges left out."""
+    ledge at `lay`, the floor of the house at `high`. gap: the edge of the plan the river lane comes in by. step: ledge edges left out."""
     import shapely
     from shapely.geometry import Polygon
     m = Mesh()
@@ -243,9 +245,9 @@ def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, wall
         c, u = (a+b)/2, unit(b-a)
         o = np.array([-u[1], u[0]])
         ring = ring-Polygon([c-u*.9-o*.2, c+u*.9-o*.2, c+u*.9+o*(ledge+.1), c-u*.9+o*(ledge+.1)])
-    cover.boards_over(m, ring, (0, 1), .30, who.wood, .24, .05, .80, (0, .03), seed=seed)
+    cover.boards_over(m, ring, (0, 1), lay, who.wood, .24, .05, .80, (0, .03), seed=seed)
     for q in shapely.get_parts(shapely.constrained_delaunay_triangles(ring)):
-        m.hull([(*k, z) for k in np.array(q.exterior.coords)[:-1] for z in (.16, .30)])
+        m.hull([(*k, z) for k in np.array(q.exterior.coords)[:-1] for z in (lay-.14, lay)])
     for i in range(n):
         a, b = p[i], p[(i+1) % n]
         L = np.hypot(*(b-a))
@@ -273,15 +275,15 @@ def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, wall
         if walls:          # thick withies woven in and out of its posts, on the river's side
             u = (b-a)/L
             o = np.array([u[1], -u[0]])*(1 if Polygon(p).exterior.is_ccw else -1)
-            withies(m, a, b, .06 if i != gap else .95, high-.06, o, np.asarray(who.tint)*1.02, seed*17+i, .112, .026, .085, k, False, .22)
+            withies(m, a, b, .06 if i != gap else .95, high-.06, o, np.asarray(who.tint)*np.array([1.26, 1.14, .98]), seed*17+i, .082, .031, .115, k, False, .22, 4)
     c = np.array(inner.exterior.coords)
     for a, b in zip(c, c[1:]):          # the pool's own posts, close enough that a gar cannot pass
         L = np.hypot(*(b-a))
         k = max(1, round(L/.42))
         for j in range(k):
             q = a+(b-a)*j/k
-            works.pole(m, (*q, -depth-.3), (*q, .30+.10*((i+j) % 3)), .05, who.wood, tide=.16, seed=j, sides=6)
-        craft.member(m, (*a, .22), (*b, .22), .07, .16, who.wood, "beam1", col=.8)
+            works.pole(m, (*q, -depth-.3), (*q, lay+.10*((i+j) % 3)), .05, who.wood, tide=.16, seed=j, sides=6)
+        craft.member(m, (*a, lay-.08), (*b, lay-.08), .07, .16, who.wood, "beam1", col=.8)
     bed = g.buffer(.3, join_style=2)
     q = np.array(shapely.orient_polygons(bed).exterior.coords)[:-1]
     m.poly("SrClay", np.column_stack([q, np.full(len(q), -depth)]), None, .38)

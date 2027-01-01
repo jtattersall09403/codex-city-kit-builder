@@ -7,6 +7,7 @@ from room import Room
 
 import dress
 import hang
+import lodge
 import gallery
 import harbour
 import spike
@@ -49,21 +50,23 @@ def WeirHouse():
              people=[dict(who="the grandmother", at="table", side="front", does="mends a bridle"), dict(who="the gar-keeper", at="pool-ledge", side="front", does="feeds the gars")],
              gives=[dict(kind="trade", what="gar-toothed clubs and smoked fish from the shelf by the door"), dict(kind="treasure", what="the family chest at the head of the grandmother's bed, locked"), dict(kind="way", what="the hatch: a swimmer can come and go by the pool")])
     r.shell("InWeir", lambda: inside(h))
-    r.shell("InPool", lambda: water.pool(h.plan, 1.1, 1.7, RIVER, gap=2, high=2.2, seed=3), (0, 0, -2.2))
-    r.shell("StairPool", lambda: frame.stair(1.9, 1.95, .92, RIVER, "n", seed=6), (-2.22, 1.72, -1.9), -math.pi/2)
+    r.shell("InPool", lambda: water.pool(h.plan, 1.1, 1.7, RIVER, gap=2, high=2.2, seed=3, lay=.16), (0, 0, -2.2))
+    r.shell("LadderPool", lambda: works.ladder(1.52, RIVER.wood, REED, past=.42, seed=8), (-1.83, 2.45, -3.58), math.pi/2)          # out of the water onto the ledge, by the stair
+    r.shell("LadderPool", None, (-1.83, -1.9, -3.58), math.pi/2)          # and onto the ledge beyond the river's lane
+    r.shell("StairPool", lambda: frame.stair(2.04, 1.95, .92, RIVER, "n", seed=6), (-2.22, 1.46, -2.04), -math.pi/2)
     leaves(r, h, 0, "weir/house", "LeafRiver", lambda: leaf(RIVER))
     r.zone("A", (-2.95, -4.7, 0), (2.95, 4.7, 2.6))
-    r.zone("P", (-2.95, -4.7, -1.9), (-1.95, 4.7, -.2))
+    r.zone("P", (-2.95, -4.7, -2.04), (-1.95, 4.7, -.2))
     r.windows(h)
-    r.reserve("ledge-spot", "store", (-2.45, -2.4, -1.9), -1.57, (.6, .6, 1.))
+    r.reserve("ledge-spot", "store", (-2.45, -2.4, -2.04), -1.57, (.6, .6, 1.))
     r.built("hearth", "hearth", "HearthIn", lambda: riverside.firering(1.15, 1), (.25, 1.5, 0), math.pi/2, (1.15, 1.15, 1.2), use="cook")
     r.built("berth-n", "berth", "BunkR", lambda: gear.bunk(2.1, .95, 1, RIVER, 2), (0., 4.22, 0), 0, (2.1, .95, .28), lie=.28)
     r.built("berth-w", "berth", "BunkR", None, (2.38, 1.75, 0), -math.pi/2, (2.1, .95, .28), lie=.28)
     r.built("table", "top", "TableSplit", lambda: gear.table(1.7, .8, .72, RIVER, "split"), (.9, -1.1, 0), math.pi/2, (1.7, .8, .72), use="eat")
     r.built("bench-w", "seat", "SeatRiver", lambda: gear.seat(1.6, .34, .43, RIVER, "plank"), (.05, -1.1, 0), math.pi/2, (1.6, .34, .43))
     r.built("bench-e", "seat", "SeatRiver", None, (1.75, -1.1, 0), math.pi/2, (1.6, .34, .43))
-    r.built("bridles", "wall", "Bridles", lambda: gear.pegs(2.2, RIVER, 8), (-2.86, -2.0, 0), math.pi/2, (2.2, .2, 2.0))
-    r.built("net", "wall", "NetIn", lambda: gear.netwall(1.5, 1.3, 2), (2.86, .05, 0), -math.pi/2, (1.5, .2, 2.0))
+    r.built("bridles", "wall", "Bridles", lambda: lodge.hanks(1.05, 7, 4, (.44, .68), 1.88), (-2.90, -2.56, 0), math.pi/2, (1.05, .2, 2.0))
+    r.built("net", "wall", "NetIn", lambda: gear.netwall(.9, 1.0, 2), (2.86, -2.50, 0), -math.pi/2, (.9, .2, 2.0))
     r.held("chest", "household chest", "container", W("w", .30), "the family's clothes and silver, by the grandmother's head", contents="household", lock=2, must=True)
     r.held("barrel", "store barrel", "container", W("e", .86), "salt for the catch", contents="stores")
     r.held("jar", "wide jar", "store", dict(at="barrel", side="left", gap=.1), "fish oil for the lamp")
@@ -72,7 +75,7 @@ def WeirHouse():
     r.held("star", "woven star", "dressing", H("w", .80, 1.55), "she wove it the year her son was hatched")
     r.held("basket", "fish basket", "store", W("w", .06), "the morning's catch goes in it")
     r.held("rope", "rope coil", "store", A("basket", "front", .12), "a line for the trap")
-    r.goods("supper", dict(on="table"), "kitchen", ["bowl", "saltrice porridge", "eelfin meat cooked", "beaker"], "rice, eel and a beaker for each")
+    r.goods("supper", dict(on="table"), "kitchen", ["bowl", "saltrice porridge", "eelfin meat cooked", "beaker", "dish", "red snapper meat cooked", "food gourd"], "rice, eel and a beaker for each", amount="full")
     r.goods("bed-n", W("e", .64), "household", ["saxhleel bone flute", "basket"], "her flute and her basket", wide=.7)
     r.goods("tools", dict(on="bench-e"), "tools", ["chisel", "resin", "iron dagger"], "resin for the seams, a knife")
     r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth-n"), "her place, warmest by the wall", user="the grandmother")
@@ -98,7 +101,7 @@ def PostHouse():
     leaves(r, h, 0, "weir/post", "LeafRiver", lambda: leaf(RIVER))
     r.zone("A", (-1.75, -2.05, 0), (1.75, 2.05, 2.7))
     r.windows(h)
-    r.built("net-bed", "berth", "HamPost", lambda: gear.hammock(2.6, .8, RIVER, seed=5), (.1, 1.45, 0), 0, (2.7, .9, 1.7))
+    r.built("net-bed", "berth", "HamPost", lambda: lodge.nethammock(2.6, .8, RIVER, 5), (.1, 1.45, 0), 0, (2.7, .9, 1.7))
     r.built("rail", "wall", "RailRiver", lambda: riverside.harpoons(5, 1.15, 2.05, 2, sill=True), (1.74, -1.16, 0), -math.pi/2, (1.2, .3, 1.7))
     r.built("traps", "store", "TrapsIn", lambda: base.many([lambda m, k=k: m.add(water.trap(1.1, .22, k, 0), (0, 0, .40*k), .12*k) for k in range(2)]), (-1.42, -1.45, 0), math.pi/2, (1.2, .5, .9))
     r.held("box", "small chest", "container", W("w", .52), "their own box", contents="household", lock=3, owner="the gar-hunters")
@@ -503,7 +506,7 @@ def RoofHouse():
     r.held("table", "round table", "table", W("e", .55), "by the window that looks on the harbour")
     r.held("stool-1", "stool", "seat", A("table", "front", .06), "hers", user="the pilot")
     r.held("chest", "household chest", "container", W("w", .52), "clothes, a brass glass and a pilot's licence", contents="household", owner="the pilot", lock=1)
-    r.built("burner", "hearth", "StoveRoof", lambda: hang.stove(.85, .58, .70, 3.1, (0, -.15), 3), (1.86, -1.86, 0), -math.pi/2, (.85, .58, .75), use="cook")
+    r.built("burner", "hearth", "StoveRoof", lambda: lodge.range_(.85, .58, .70, 3.1, (0, -.15), 3), (1.86, -1.86, 0), -math.pi/2, (.85, .58, .75), use="cook")
     r.held("jar", "tall jar", "store", W("w", .06), "sweet water, carried up")
     r.held("lamp", "hanging lantern", "light", O(.42, .45), "it is seen from the bar")
     r.goods("breakfast", dict(on="table"), "kitchen", ["dish", "red snapper meat cooked", "beaker", "food gourd", "bowl", "fork", "hammer"], "snapper, a gourd, one beaker, and what she was mending with", amount="full")
