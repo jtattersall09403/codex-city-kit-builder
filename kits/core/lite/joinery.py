@@ -44,8 +44,8 @@ def _rgb(c): return np.broadcast_to(np.asarray(c, float), 3)
 
 def beam(m, a, b, w, h, stock, row, end='end', up=(0, 0, 1), col=1., seed=0, taper=1., ends=(True, True), hewn=1.):
     """A hewn timber where craft.member lays a planed one, with the same arguments: it is bowed a little, its faces swell, and each arris is worn away by its own amount and comes and
-    goes. About 30 triangles for each length of .7 m."""
-    a, b = np.asarray(a, float), np.asarray(b, float); f, r, q = craft.frame(a, b, up); L = np.linalg.norm(b-a); g = craft._chance(seed, a+b*.31); k = max(2, min(7, round(L/.7)+1)); s = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.22, .22, k-1))/k), 1]; n = k+1
+    goes. 32 triangles, and 16 more for each further metre."""
+    a, b = np.asarray(a, float), np.asarray(b, float); f, r, q = craft.frame(a, b, up); L = np.linalg.norm(b-a); g = craft._chance(seed, a+b*.31); k = max(1, min(6, round(L/1.1))); s = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.22, .22, k-1))/k), 1]; n = k+1
     S = min(w, h); bow = np.sin(math.pi*s)[:, None]*g.normal(0, 1, 2)*min(.0035*L, .07*S)*hewn; Wd, Hd = (d*(1+(taper-1)*s)*(1+g.normal(0, .022*hewn, n)*(s > 0)*(s < 1)) for d in (w, h)); C = a+(b-a)*s[:, None]+r*bow[:, :1]+q*bow[:, 1:]
     e = (.07+.24*min(hewn, 1.3)*np.clip(g.beta(1.2, 2., (n, 4))+g.uniform(-.10, .32, 4), .0, 1))*S; e = np.minimum(e, .36*S); e[1:-1] = (e[1:-1]*2+e[:-2]+e[2:])/4
     N = [-q, r, q, -r]; corner = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; way = [r, q, -r, -q]; P = np.zeros((n, 8, 3))          # two points a corner: where face i-1 stops and where face i starts
@@ -75,7 +75,7 @@ def _sheet(m, mat, P, UV, C, N):
 def plank(m, a, b, wide, thick, stock, up=(0, 0, 1), col=.9, seed=0, hewn=1., under=True, nails=2, row=None, split=.35):
     """One split board from a to b, the middle of its top between them: its edges wander and are rubbed round, it is cupped, one end may be split, and nails or pegs hold it.
     About 24 triangles, 2 more a nail."""
-    a, b = np.asarray(a, float), np.asarray(b, float); f, r, q = craft.frame(a, b, up); g = craft._chance(seed, a*1.7+b); L = np.linalg.norm(b-a); k = max(1, round(L/1.5)); s = np.linspace(0, 1, k+1); n = k+1; M = stock.metres; row = row or f'board{int(g.integers(4))}'; u0 = g.random()
+    a, b = np.asarray(a, float), np.asarray(b, float); f, r, q = craft.frame(a, b, up); g = craft._chance(seed, a*1.7+b); L = np.linalg.norm(b-a); k = max(1, round(L/2.4)); s = np.linspace(0, 1, k+1); n = k+1; M = stock.metres; row = row or f'board{int(g.integers(4))}'; u0 = g.random()
     edge = [g.normal(0, .020*hewn*wide, n)+sg*wide/2 for sg in (-1, 1)]; worn = min(.36*thick, .015)*min(hewn, 1.4)+.002; lift = g.normal(0, .0025*hewn, n); cup = g.choice([-1, 1])*g.uniform(0, .010)*wide*hewn*2; at = lambda i, x, z: a+(b-a)*s[i]+r*x+q*z
     rows = [[at(i, x, z) for i in range(n)] for x, z in ()]; X = [(0, 0, -thick), (0, 0, -worn), (0, worn*1.6, 0), (1, -worn*1.6, 0), (1, 0, -worn), (1, 0, -thick)]; P = np.array([[at(i, edge[c][i]+d, z+(lift[i]+(cup if z == 0 else cup*.6) if z > -thick else 0)) for c, d, z in X] for i in range(n)])
     if split and g.random() < split*hewn: i = g.choice([0, n-1]); d = (b-a)/L*(1 if i == 0 else -1); e = int(g.integers(2)); P[i, 3*e:3*e+3] += d*g.uniform(.015, .06)
