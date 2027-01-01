@@ -1,6 +1,8 @@
-# Kothringi: where it stands, 1 January 2027, 18:45Z
+# Kothringi: paused, 1 January 2027
 
-**Not finished.** The bar is 95 for the whole and for the mean of the squares; no scene or room is there yet. Furnishing, loose things, surfaces, doors (22 crossings) and cost pass their checks. Exports go to `export/show-kothringi`; the last is of 18:06Z. Nothing but shared code has gone to main.
+**Not finished.** Paused by the owner's order (`orders.md`, 18:45Z). The bar is 95 for the whole and for the mean of the squares; no scene or room is there yet, and the kit stands at 82.6 in the register. Furnishing, loose things, surfaces and the cost of every model pass their checks. All 22 door crossings passed when last walked, at 16:20Z. `tools/studied.py check` fails, as it must under 95. What others can use is on main: `lite/fieldwall.py`, `lite/rockwall.py`, `lite/relief.py`, the tied curtain of `lite/drape.py`.
+
+Take it up again only on a newer order.
 
 ## How far it is
 
@@ -22,7 +24,21 @@ Readers of one picture differ by up to six points: take the middle of three.
 
 ## What made the difference
 
-The stone. A sheet with joints painted on it reads as paper beside a player, in relief or not. `lite/fieldwall.py` builds every stone as a body; `lite/rockwall.py` carves living rock. How to call them is in `kits/kothringi-stone/USE.md`, "The stone". Changed since the last reading and not yet read: the gallery's split courses and window arches, the singers and the rock behind them, the calmer sheet of dressed stone, the hill house's hearth, leaves and carved face, the racks, the kilns, the royal hall's wall.
+The stone. A sheet with joints painted on it reads as paper beside a player, in relief or not. `lite/fieldwall.py` builds every stone as a body; `lite/rockwall.py` carves living rock. How to call them is in `kits/kothringi-stone/USE.md`, "The stone". 
+
+## Changed since the last reading, so unread
+
+- **Built, in the last export, with pictures of 18:32Z**: HillHouse (hearth of ash, leaves, a carved face, no loose beads), ChimeGallery (split courses, window arches clear of the wall), CairnHall (singers half freed from carved rock), hill (the royal hall's wall of real stone, plainer outer walls).
+- **In the code, not built**: Mine (lamps on the ledges, broken rock at the fork), deep (the blocks that floated on the bank are gone), the racks with mail and rags (Barracks, RelicSmith), the kilns, the forge inside its limit, finer stone on the walls of pool, knights and seam. The export holds these three scenes as built at 17:57Z, with the calmer sheet of dressed stone over them.
+
+So the first work is one full build, then a reading of all that is named here.
+
+## What was tried and failed
+
+- The fieldstone sheet cut into a mesh (`relief.py`) for walls close by: torn and smeared at full depth, paper at a quarter of it. Good from five metres on.
+- Each stone of that mesh with its own piece of a plain sheet: one grey porridge, for the joints were lost.
+- Slabs laid in beds for living rock: a stack of boards. Rock carved in lengths, but with the face function turned inside out or the plain wall left in front of it: flaps of paper. The plain wall belongs .15 to .20 m behind.
+- All sixteen at once: the mean stood at 80 for four hours. One room's stone made right, then carried over, lifted ten.
 
 ## Start here
 

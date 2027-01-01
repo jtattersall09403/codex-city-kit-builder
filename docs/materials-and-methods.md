@@ -4,6 +4,8 @@ Read this page before you paint a sheet, write a mesh helper or set up a render.
 
 **Start at [solved materials](solved-materials.md).** It has one finished call for each surface, with its picture and cost. This page says how the painters behind them work and how to give them your city's look. A surface the library holds is called from there and never laid by hand: `python tools/solved.py check <city>` fails a kit that does.
 
+**No kit is made for one place alone.** Before you model a part or paint a sheet, ask what its general case is, and make that: [use, extend or make new](light-kit.md#use-extend-or-make-new).
+
 This page owns the craft. [Skyrim asset methods](skyrim-asset-methods.md) owns what Skyrim itself does and costs. [The light kit](light-kit.md) owns the order of work, the budgets and the hand-over to the mod.
 
 [Every kit](kits.md) lists the kits there are and what each may take from the others. It was made on 23 December 2026 by painting every sheet of the four city sessions and Gideon side by side at the same scale, under the same light. The pictures are linked in each row.

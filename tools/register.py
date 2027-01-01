@@ -3,6 +3,8 @@
     python tools/register.py show [kit]            a kit's row, and what it takes at each level, read from its branch
     python tools/register.py check [kit] [--here]  is the register whole, and does each kit share as it must
     python tools/register.py uptake [kit]          what a kit still makes for itself that a shared recipe does
+    python tools/register.py scores                every kit's latest score and what is short, each from the branch it is made on (tools/scores.py)
+    python tools/register.py gather                main's rows as they stand on the branches, each with its picture: the lead, when kits are paused or finished
     python tools/register.py page                  writes docs/kits.md
     python tools/register.py places FILE           writes each kit's places from skyrim-argonia's place_designs.jsonl
 
@@ -27,6 +29,7 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
 FILE = ROOT / 'kits/register.json'
 KINDS = dict(family='Families of buildings', city='Cities', furnishing='Furnishing and dressing', roads='Roads and bridges', rocks='Rocks and cliffs')
 STATES = ('planned', 'in work', 'exported', 'taken in', 'in game', 'retired')
@@ -55,6 +58,39 @@ def git(*a, ok=False):
 
 def load(file=FILE):
     return json.loads(Path(file).read_text())['kits']
+
+
+def live(kits):
+    """Each kit's row as it stands: its own branch's (kits/ for a people's kit, build/ for a place's) while that holds work main has not, else main's."""
+    out = {k['id']: k for k in kits}
+    for ref in git('for-each-ref', '--no-merged=origin/main', '--format=%(refname:short)', 'refs/remotes/origin/kits', 'refs/remotes/origin/build', ok=True).split():
+        text = git('show', f'{ref}:kits/register.json', ok=True)
+        for k in json.loads(text)['kits'] if text else ():
+            if f"origin/{k.get('branch')}" == ref:
+                out[k['id']] = {**out.get(k['id'], {}), **k}
+    return list(out.values())
+
+
+def gather(kits):
+    """The live rows for main's own register. A picture that is only on the branch comes with its row."""
+    out = live(kits)
+    for k in out:
+        p = ROOT / 'docs' / k['picture'] if k.get('picture') else None
+        if p and not p.is_file():
+            got = subprocess.run(['git', '-C', str(ROOT), 'show', f"origin/{k.get('branch')}:docs/{k['picture']}"], capture_output=True)
+            if got.returncode:
+                continue
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(got.stdout)
+    return out
+
+
+def score_lines(kits):
+    from scores import at_bar, words
+    for k in sorted(kits, key=lambda k: (at_bar(k.get('score')), (k.get('score') or {'is': -1})['is'])):
+        s = k.get('score'); yield f"{k['id']}: {words(s)}"
+        if s and s.get('short'): yield '    short: '+', '.join(f'{n} {v:g}' for n, v in s['short'].items())
+        if s and s.get('unread'): yield '    never read: '+', '.join(s['unread'])
 
 
 class Tree:
@@ -233,6 +269,8 @@ def faults(kits, seen):
                 out.append(('row', f"{k['id']}: no picture at docs/{k['picture']}"))
         elif k.get('state') not in ('planned', 'retired') and not k.get('own'):
             out.append(('e', f"{k['id']} is {k['state']} and does not say what is its own"))
+        if k.get('kind') in ('family', 'city') and k.get('state') not in ('planned', 'retired') and not k.get('score'):
+            out.append(('score', f"{k['id']} is {k['state']} and has no score: read it against its studies (tools/closeup.py)"))
         if k.get('kind') == 'city' and not k.get('lends'):      # no kit is made for one place alone
             out.append(('d', f"{k['id']}: `lends` is empty. Say which of its parts other places can be built from, and which places those are"))
         if k.get('state') in ('exported', 'taken in', 'in game') and not k.get('cost'):
@@ -271,6 +309,9 @@ def lines(k, l=None, ref=''):
         yield '  b takes from sheets: ' + s(l.takes('sheets'))
         yield '  a own copies: ' + ('; '.join(f"{j}: {', '.join(f)}" for j, f in l.own('code').items()) or 'none')
         yield '  d, e takes from other kits: ' + ('; '.join(f'{h} ({o})' for o, h in l.borrowed) or 'nothing')
+    if k['state'] != 'planned' or k.get('score'):
+        from scores import words
+        yield '  score: ' + words(k.get('score'))
     if k.get('lends'):
         yield '  d lends: ' + '; '.join(k['lends'])
     if k.get('own'):
@@ -296,6 +337,13 @@ def page(kits, seen):
          '| c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Call the shared method; the piece you make with it is your own |',
          '| d. Lent | Parts of one kit that other places share: a family\'s, or a city\'s (its `parts` and `lends`) | By every place that shares that identity, material or way of building, in new combinations |', '| e. Own | The finished landmark, the plan and the emblems that give a place its outline and character | Never copied whole. What they are put together from is lent like any other part |',
          '| f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree is held, never made. A loose thing a player takes is a held item, or now and then a new one in the items.json of the kit |', '']
+    from scores import BAR, at_bar
+    o += ['## How good each kit is', '', f'The latest score of each, written into its row by the tool that made the reading ([how](../tools/scores.py)). {BAR} is the bar, and a kit is at it when every scene and room has passed. '
+          'Whoever uses a kit that is under it, or was never scored, brings it up to the bar as part of that work ([use, extend or make new](light-kit.md#use-extend-or-make-new)). The newest: `python tools/register.py scores`.', '',
+          '| Kit | Score | Passed | Read | Poorest |', '| --- | --- | --- | --- | --- |']
+    for k in sorted((k for k in kits if k.get('score')), key=lambda k: (-at_bar(k['score']), -k['score']['is'])):
+        s = k['score']; o.append(f"| {k['name']} | {s['is']:g}{'' if at_bar(s) else ', under the bar'} | {str(s['passed']) + ' of ' + str(s['of']) if 'of' in s else s['from']} | {s['at']} | {', '.join(f'{n} {v:g}' for n, v in list((s.get('short') or {}).items())[:4])} |")
+    o += ['', 'Never scored: ' + ', '.join(k['name'] for k in kits if not k.get('score')) + '.', '']
     for kind, title in KINDS.items():
         rows = [k for k in kits if k['kind'] == kind]
         if not rows:
@@ -307,7 +355,7 @@ def page(kits, seen):
             continue
         o += [f'## {title}', '', '| Kit | Look | State | Places | Cost, measured |' if kind != 'family' else '| Kit | Look | State | Places | Its own |', '| --- | --- | --- | --- | --- |']
         for k in rows:
-            pic = f"![{k['name']}]({k['picture']})<br>" if k.get('picture') else ''
+            pic = f"![{k['name']}]({k['picture']})<br>" if k.get('picture') and (ROOT / 'docs' / k['picture']).is_file() else ''
             pl = k.get('places', [])
             o.append(f"| {pic}**{k['name']}** | {k['look']} | {k['state']}{', `' + k['branch'] + '`' if k.get('branch') else ''} | {len(pl)}{': ' + ', '.join(pl) if 0 < len(pl) < 5 else ''} | {k.get('cost', '') if kind != 'family' else '; '.join(k.get('own', []))} |")
         o.append('')
@@ -358,11 +406,19 @@ def rows(kit):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('do', choices=('show', 'check', 'uptake', 'page', 'places'))
+    p.add_argument('do', choices=('show', 'check', 'uptake', 'scores', 'gather', 'page', 'places'))
     p.add_argument('kit', nargs='?')
     p.add_argument('--here', action='store_true')
     a = p.parse_args()
     kits = load()
+    if a.do in ('scores', 'page', 'show') and not a.here:
+        kits = live(kits)
+    if a.do == 'scores':
+        print('\n'.join(score_lines([k for k in kits if not a.kit or k['id'] == a.kit])))
+        return 0
+    if a.do == 'gather':
+        save(gather(kits))
+        return 0
     if a.do == 'places':
         save(set_places(kits, [json.loads(x) for x in Path(a.kit).read_text().splitlines() if x.strip()]))
         return 0

@@ -1,0 +1,3 @@
+# Stop: this lane moves to another builder
+
+The project owner is moving the lane velothi to Codex (30 December 2026). If you are the Claude session on it: begin nothing new. Keep your work: `git pull --rebase`, then commit and push everything that stands to kits/id-velothi, unfinished files too; write docs/identities/velothi/handover.md (done; half done and in which file; not begun, in the order you would do it; how to build and draw it; what you learned); run `python tools/spent.py velothi`; push; comment `Handed over at <sha>` on the pull request; end. Do not merge into main, and do not write `Finished`.

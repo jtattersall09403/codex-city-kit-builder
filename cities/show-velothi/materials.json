@@ -1,0 +1,85 @@
+{
+ "plain": {
+  "drape": "The calf trough bedding consists of individual broken rushes and loose fodder, with space in the middle for salt. The actual sleeping pallets, bed and sacks use measured owned pieces."
+ },
+ "VsWall": {
+  "by": "masonry.stone"
+ },
+ "VsFloor": {
+  "by": "masonry.stone"
+ },
+ "VsMetal": {
+  "by": "metal.pair"
+ },
+ "VsPlank": {
+  "by": "wood.timber"
+ },
+ "VsPanel": {
+  "by": "wood.timber"
+ },
+ "VsCloth": {
+  "by": "cloth.cloth"
+ },
+ "VsFibre": {
+  "by": "fibre.sheet"
+ },
+ "VsLamp": {
+  "by": "glass.window"
+ },
+ "VsTrim": {
+  "new": "a carved band sheet in this people's own marks: scallops, the web, a laden ship, names, hollows",
+  "tried": "trim.trim: its bands are Tsonac's own drawings (scale and eye, meander) and say Tsonac wherever they are laid",
+  "since": "2026-12-30",
+  "only_here": "the marks are the Velothi's"
+ },
+ "VsAsh": {
+  "new": "funeral ash, blown in ripples with flakes of bone; the model's colour makes it sand or silt",
+  "tried": "plaster.plaster tinted grey: it reads as a trowelled coat with cracks and has no ripples",
+  "since": "2026-12-30",
+  "only_here": "The pale residue of the Velothi ancestor pits contains bone and char at the scale of their offering bowls. Their cut stone and skins also reuse this powder as a local weathering layer."
+ },
+ "VsSilk": {
+  "new": "old spider silk: crossed threads, felted dust, torn holes",
+  "tried": "cloth.cloth in grey: an even weave with a cut hem, which is made cloth and not a web",
+  "since": "2026-12-30",
+  "only_here": "The two cutout rows fit the opaque feeding curtains and torn roof spans of the Silk Courts spiders. Their holes and ragged foot line up with these suspension cuts."
+ },
+ "VsShell": {
+  "new": "strider shell: horn in growth lines",
+  "tried": "wood.timber in brown: straight grain with knots, plainly wood",
+  "since": "2026-12-30",
+  "only_here": "The rings and worn growth rims follow the plates recovered from the Dunmer silt strider carcasses. Ordinary horn lacks the sequence of growth lines on these plates."
+ },
+ "VsHide": {
+  "new": "netch hide, thin enough to light through: veins, sewn seams, its own light sheet",
+  "tried": "cloth.cloth's hide row: one beast's outline with a dark spine, no seams and no light sheet",
+  "since": "2026-12-30",
+  "only_here": "The translucent netch panels are cut to the Vandrel domes. Three hoop courses, two widths between ribs and an amber emission map match their sewn laps."
+ },
+ "strips": {
+  "cities/show-velothi/sets.py": {
+   "boards": "The board field is the shelf number in a furnishing record, with no geometry."
+  },
+  "kits/velothi-stone/vs_green.py": {
+   "thatch": "Folded blades of hanging leaves and individual locks of moss from the fibre comb."
+  },
+  "kits/velothi-stone/vs_made.py": {
+   "boards": "Curved vat staves, flared and stained inside at the jelly line."
+  }
+ },
+ "VsTrack": {
+  "by": "soil.trodden"
+ },
+ "VsLittoral": {
+  "by": "wild.river_stone"
+ },
+ "VsBrine": {
+  "by": "wild.river_stone"
+ },
+ "VsLeaf": {
+  "by": "wild.leaf"
+ },
+ "VsIvy": {
+  "by": "leaf.leaf"
+ }
+}

@@ -1,0 +1,1486 @@
+{
+ "shell": "CuringHouse",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/CuringHouse",
+ "title": "The brine room",
+ "turn": 0,
+ "about": "Green hides come off the scraping table and go straight onto the drying frames.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.41800000000000004,
+   0.37510000000000004,
+   0.3146
+  ],
+  "down": [
+   0.30400000000000005,
+   0.27280000000000004,
+   0.2288
+  ],
+  "sides": [
+   0.38,
+   0.341,
+   0.286
+  ]
+ },
+ "haze": 0.013,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the Vandrels",
+  "for": "the Vandrels"
+ },
+ "gives": {
+  "who": "the Vandrels",
+  "before": "the rice fields",
+  "use": "works",
+  "open": "day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "ingredient",
+    "what": "netch jelly, both cure and poison",
+    "new": false,
+    "at": [
+     "samples"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "the Vandrels",
+ "arrival": [
+  0.0,
+  -3.86,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/cure/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/cure",
+   "position": [
+    0.0,
+    -5.11,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    0.0,
+    -3.86,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "back to the flooded fields"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.95,
+   -5.35,
+   0.0
+  ],
+  "hi": [
+   3.95,
+   3.95,
+   5.0
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.95,
+    -5.35,
+    0.0
+   ],
+   "hi": [
+    3.95,
+    3.95,
+    5.0
+   ],
+   "floor": 73.5,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "salt.spot",
+   "role": "store",
+   "position": [
+    -3.57,
+    -0.65,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.94,
+    0.403,
+    1.004
+   ],
+   "built": false
+  },
+  {
+   "id": "scrape.spot",
+   "role": "table",
+   "position": [
+    2.04,
+    -1.12,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.449,
+    1.688,
+    0.914
+   ],
+   "built": false
+  },
+  {
+   "id": "cure.spot",
+   "role": "table",
+   "position": [
+    1.27,
+    0.8,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.987,
+    0.927,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "id": "brine.spot",
+   "role": "store",
+   "position": [
+    -0.89,
+    1.72,
+    0.0,
+    -2.6641
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "bark.spot",
+   "role": "store",
+   "position": [
+    0.62,
+    1.83,
+    0.0,
+    2.8149
+   ],
+   "extent": [
+    0.55,
+    0.553,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "id": "offcuts.spot",
+   "role": "store",
+   "position": [
+    1.62,
+    -2.79,
+    0.0,
+    0.5261
+   ],
+   "extent": [
+    0.525,
+    0.527,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "straps.spot",
+   "role": "store",
+   "position": [
+    3.23,
+    -1.17,
+    0.0,
+    1.2233
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "sand.spot",
+   "role": "store",
+   "position": [
+    3.19,
+    -0.43,
+    0.0,
+    1.4368
+   ],
+   "extent": [
+    0.55,
+    0.553,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "id": "wax.spot",
+   "role": "store",
+   "position": [
+    3.09,
+    0.21,
+    0.0,
+    1.6387
+   ],
+   "extent": [
+    0.352,
+    0.352,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "lime.spot",
+   "role": "store",
+   "position": [
+    -2.69,
+    0.63,
+    0.0,
+    -1.8009
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "vat-light",
+   "kind": "lantern",
+   "at": [
+    0.0,
+    0.43,
+    2.73
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage23",
+   "colour": [
+    1.0,
+    0.59,
+    0.31
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "rack-light",
+   "kind": "lantern",
+   "at": [
+    -3.05,
+    0.86,
+    1.36
+   ],
+   "light": true,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.54,
+    0.23
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "morning",
+   "kind": "daylight",
+   "at": [
+    2.844,
+    -0.82,
+    3.18
+   ],
+   "reach": 6.4,
+   "strength": 1.68,
+   "colour": [
+    1.0,
+    0.77,
+    0.48
+   ],
+   "shadow": false
+  },
+  {
+   "id": "rice",
+   "kind": "daylight",
+   "at": [
+    -2.686,
+    1.36,
+    2.82
+   ],
+   "reach": 5.6,
+   "strength": 1.43,
+   "colour": [
+    1.0,
+    0.83,
+    0.6
+   ],
+   "shadow": false
+  }
+ ],
+ "people": [],
+ "held": [
+  {
+   "id": "pail",
+   "want": "bucket",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:0747FB"
+   ],
+   "item": "Skyrim.esm:0747FB",
+   "at": [
+    -0.17,
+    1.77,
+    0.0
+   ],
+   "turn": 0.48,
+   "why": "to measure brine for each frame"
+  },
+  {
+   "id": "rinse",
+   "want": "bucket",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:0747FE"
+   ],
+   "item": "Skyrim.esm:0747FE",
+   "at": [
+    1.04,
+    -2.66,
+    0.0
+   ],
+   "turn": -0.12,
+   "why": "wash the blade before cutting a fresh skin"
+  }
+ ],
+ "refs": [
+  {
+   "id": "velothi/c2b701e70061cba8",
+   "mesh": "ARGVsCuringHouseSkin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/f146a707ec52ecff",
+   "mesh": "ARGVsCuringHouseInsideSeam0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/01750071ec6819ae",
+   "mesh": "ARGVsCuringHouseInsideSeam1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/21790f8d152f8a4f",
+   "mesh": "ARGVsCuringHouseInsideSeam2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/17513529bf647b3d",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.91719,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/1df3d413c25da395",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.91719,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/df059b45f14d2b4b",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.69279,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/bfaca64569b3ddc2",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.69279,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/ffbeba88de2cc979",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.69279,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/d4e3aa3c91dd495a",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.46839,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/ffffa7c0e72fc7ef",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.24399,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/414ffcf8c0102a97",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.24399,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/b240314967c7289b",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.24399,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/24a270e80a0040d0",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.0196,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/1e6df44094c2220e",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.7952,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/7fc21e192ce784d5",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.7952,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/f85e92a41a0e4172",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.7952,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/1fe3fbd4dc8941e0",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/34b2919af72a5a43",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.3464,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/e790c16541ae9010",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.3464,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/c86456e18014a650",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.3464,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/bb07bae83c5eda06",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.122,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/79bf0c89c77bd7c6",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.8976,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/83852b9c23dce46c",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.8976,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/d135a440e3741ac6",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.8976,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/02ec1b69fd5892f1",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.6732,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/41ef66854b35b18c",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/7444fe35fe56a353",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/2db1aa5e2582b1d7",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/b96ba85a429ca2a2",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.2244,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/09e0ba7ea209b939",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/d4dcd0a62c3fe4f2",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/41a7811e11102927",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/08bc52a2d0727b90",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.2244,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/2124b6000a7900e8",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/bbf3b324176825ea",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/1070e9f926fee45d",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/e45301d94fbc2aa4",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.6732,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/ccbf5f7b4a0e7d17",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.8976,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/fbb55477376efe9a",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.8976,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/2a87b4c5702447e3",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.8976,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/cfe4ea55c27150b6",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.122,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/69f89a0c8d4a6ced",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.3464,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/cd48220f4f8f3e4f",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.3464,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/b3e7cc709b2f6010",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.3464,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/84e71791d067df84",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/572c0421621f0e02",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.7952,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/84d0b0ad4fdf6988",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.7952,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/abcdf15d83af879e",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.7952,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/2537b74517c38451",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.0196,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/92163842501690d0",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.24399,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/f5ab2e1d8f2e60c9",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.24399,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/5e7f754786d056fc",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.24399,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/93af4cf4ddc9eadf",
+   "mesh": "ARGVsBrineSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.46839,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/4553a835e1e2c73b",
+   "mesh": "ARGVsBrineHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.69279,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/a46d0ef41ff05e37",
+   "mesh": "ARGVsBrineHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.69279,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/b51bfafd144786cf",
+   "mesh": "ARGVsBrineHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.69279,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/5eda344e029ef04f",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/cure/in",
+   "position": [
+    0.0,
+    -5.11,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/5671fd8def077dc5",
+   "mesh": "ARGVsLampCage23",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.43,
+    4.85
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/284ddbce1c3a0d8a",
+   "mesh": "ARGVsLampBracket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.81,
+    0.86,
+    1.96
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/f1326420d3516193",
+   "mesh": "ARGVsBrineFrame0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.297,
+    1.786,
+    0.0
+   ],
+   "yaw": 0.91,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/961d2c405f1cf5d8",
+   "mesh": "ARGVsBrineFrame1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    2.91,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/ca2d183dd298cf26",
+   "mesh": "ARGVsBrineFrame2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.224,
+    1.876,
+    0.0
+   ],
+   "yaw": -0.87,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/7c788dd03d951bd0",
+   "mesh": "ARGVsBrineFull",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.48,
+    -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/f4feb2c6b59ed485",
+   "mesh": "ARGVsBrineHalf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.53,
+    -0.04,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/b279c886ef078818",
+   "mesh": "ARGVsVatRimFull",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.48,
+    -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/24300756e3bb70a2",
+   "mesh": "ARGVsVatCrustFull",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.48,
+    -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/9102ce9ac6f396cc",
+   "mesh": "ARGVsVatBandsFull",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.48,
+    -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/4d236beeb2c28f49",
+   "mesh": "ARGVsVatLiftingFull",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.48,
+    -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/b1b2813f4f8fbf60",
+   "mesh": "ARGVsVatLimeFull",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.48,
+    -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/1515cb112f3241db",
+   "mesh": "ARGVsVatRimHalf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.53,
+    -0.04,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/855a3e1535bd10b0",
+   "mesh": "ARGVsVatCrustHalf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.53,
+    -0.04,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/dfae1b128aa0c515",
+   "mesh": "ARGVsVatBandsHalf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.53,
+    -0.04,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/4f2f909d54df3f99",
+   "mesh": "ARGVsVatLiftingHalf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.53,
+    -0.04,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/ddb108d787cbad49",
+   "mesh": "ARGVsVatLimeHalf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.53,
+    -0.04,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/c6b1ea288ea87b83",
+   "mesh": "ARGVsScrapingFeet",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.04,
+    -1.12,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/96917217d2e449d0",
+   "mesh": "ARGVsJawThongs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.04,
+    -1.12,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/482c84a774638916",
+   "mesh": "ARGVsScrapingJaw",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.04,
+    -1.12,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  }
+ ]
+}

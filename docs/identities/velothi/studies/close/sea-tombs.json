@@ -1,0 +1,194 @@
+{
+ "leave": "The level walk must meet the next door without a hump. Keep the broken stone stacked at the top.",
+ "study_sha": "f695273f1c687cab3d276715272592a866ac05acd010efcd2b2ac0c91f276cc9",
+ "renders": [
+  "yard237sea-tombs-1.jpg",
+  "yard237sea-tombs-2.jpg",
+  "yard237sea-tombs-3.jpg",
+  "yard237sea-tombs-4.jpg",
+  "yard237sea-tombs-5.jpg",
+  "yard237sea-tombs-6.jpg",
+  "yard237sea-tombs-7.jpg",
+  "yard237sea-tombs-8.jpg"
+ ],
+ "renders_sha": [
+  "cd1eacf279fbcd0b73805f1b6d2f3210ac53aae05fa317e0378ad4df5998209c",
+  "9306cbb4fe1873b1f4772e2a95a4e83d71c46a76db986d6c0738c5b526a87b83",
+  "d722f941acde11d067aa3d5e7d380863400e737216ff75ebbd227c5a8345b94a",
+  "8d795be5d37b173c739f6f30e95bb2e308453ecfd38afc427669e4a19af28659",
+  "c457e7db0856d935f616010ba737b580faeef4ba44979a2bda21b30cbd890c44",
+  "c5d3c5547d6b864a0c2ca4c50d7ead4b73a53792438bc4df09bdedbcb0497d6a",
+  "9b0c583f203d7f436a305e4bf58bcad9f3845385de5b5b04d5e1f26dbd565a88",
+  "f81e948e0a74c4befdd5ecf3d7faf3e03620b004ae33f51ece128cf92711b640"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "The stepped towers, bridges on thick shoulders, carved crowns and recessed windows give the group comparable depth and variety. The landing is fully furnished in the closer views. Weathering on the towers stops in a more uniform band than in the study."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Free tree with hanging moss",
+   "ours": null,
+   "render": 1,
+   "there": "No matching built feature.",
+   "says": "The free tree is outside the kit.",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "Curved tips of the paired stone horns below the tree",
+   "ours": [
+    3.9,
+    0.4,
+    6.4,
+    2.4
+   ],
+   "render": 3,
+   "there": "Curving stone points with longitudinal ribs and transverse joints.",
+   "says": "The extra fluting carries at least as much detail through the taper.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Middle tower horns framing a broken crown and barred window",
+   "ours": [
+    3.5,
+    1.65,
+    5,
+    3.96
+   ],
+   "render": 1,
+   "there": "Horned corners, pierced-looking carved roundels and a second tier with a pointed recess and finial above a gridded window.",
+   "says": "Ours has more depth and ornament at the crown.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Tall tower has tapered horns, stacked stone crown and deep pointed barred opening",
+   "ours": [
+    1.95,
+    1.55,
+    3.48,
+    4.08
+   ],
+   "render": 1,
+   "there": "A stepped block parapet behind three ridged points with deep arched windows, a metal door and a wall lamp below.",
+   "says": "The study has more chipped and displaced stones along the skyline. Ours has a very regular stair pattern.",
+   "score": 94
+  },
+  {
+   "square": "B1",
+   "shows": "Broken gate of lichen covered blocks behind a ribbed brazier",
+   "ours": [
+    0.7,
+    2.5,
+    5.3,
+    6.8
+   ],
+   "render": 3,
+   "there": "A thick arch with incised webbing, projecting piers, hanging roots and a brazier just inside.",
+   "says": "The arch carving and reveal add depth comparable to the broken blockwork. Moss repeats on similar ledges.",
+   "score": 98
+  },
+  {
+   "square": "B2",
+   "shows": "Smaller tower narrowing above salt marked plinth with deep red opening",
+   "ours": [
+    5.28,
+    2.8,
+    7.3,
+    7.15
+   ],
+   "render": 1,
+   "there": "Broad stepped flanks and salt-streaked foot under a red window and carved upper shrine.",
+   "says": "The upper work is rich but the wide wall below the window has little relief or wear between the buttresses. The study breaks that span with a projecting ledge, slits and patchy lichen.",
+   "score": 91
+  },
+  {
+   "square": "B3",
+   "shows": "Middle tower shoulder with projecting ledge carrying a narrow stone bridge and door",
+   "ours": [
+    2.83,
+    2.85,
+    5.22,
+    6.96
+   ],
+   "render": 1,
+   "there": "The middle shoulder carries two arch springings at different levels, recessed panels and a lamp beside the door.",
+   "says": "The layered openings and bridge supports give comparable depth, with fewer trails of wear down from the ledges.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Lower wall and projecting buttress with ragged bands of lichen and salt",
+   "ours": [
+    0.4,
+    0.7,
+    9.9,
+    8.2
+   ],
+   "render": 7,
+   "there": "Streaks of salt over mossy footings below a band of orange growth, with a projecting stepped corner.",
+   "says": "The study carries ragged colonies up across several courses. Ours has a sharp horizontal cutoff and the streaks stretch sideways over the projecting corner.",
+   "score": 92
+  },
+  {
+   "square": "C1",
+   "shows": "Fishing gear on the landing including wicker trap and plank box",
+   "ours": [
+    4.4,
+    4,
+    7.8,
+    10
+   ],
+   "render": 5,
+   "there": "A woven trap with doubled hoop, bindings and loops around the mouth.",
+   "says": "The layered weave and folded ties show more construction detail. The crate is excluded as a stand-in.",
+   "score": 100
+  },
+  {
+   "square": "C2",
+   "shows": "Fishing net and coil of thick rope at the edge of the landing",
+   "ours": [
+    1.8,
+    1.4,
+    7,
+    7.4
+   ],
+   "render": 5,
+   "there": "Sagging mesh with knots, floats and wrapped posts above coiled rope.",
+   "says": "Ours has richer attachments and equally detailed strands. The study has more irregular folds.",
+   "score": 99
+  },
+  {
+   "square": "C3",
+   "shows": "Causeway of uneven broken slabs with worn corners and interrupted kerbs",
+   "ours": [
+    0.2,
+    3.2,
+    6.9,
+    9.9
+   ],
+   "render": 8,
+   "there": "Pitted slabs with chipped corners, open joints, scattered shoots and offset kerbs.",
+   "says": "The study has more wear along the edges. Our wide seams form repeated straight runs with little growth between slabs.",
+   "score": 93
+  },
+  {
+   "square": "C4",
+   "shows": "Remnant stone piers with blunt broken tops and tide growth",
+   "ours": [
+    3.4,
+    2.1,
+    6.6,
+    7.9
+   ],
+   "render": 6,
+   "there": "Offset blocks with rounded fractured corners and orange, white and green deposits.",
+   "says": "The visible joints, battered corners and streaked surfaces carry at least as much detail as the study piers.",
+   "score": 100
+  }
+ ],
+ "whole_sha": "129cc8527c025a737ab0339ecb812c56197a117873a07e0013219375f605389a"
+}

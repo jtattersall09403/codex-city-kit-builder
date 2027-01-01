@@ -25,3 +25,6 @@
 | 2027-01-01 | New pieces never showed in the rooms' pictures | Looking for a fault in the pieces | `rec.py` writes the rooms' records, `build.py` does not: both in every build | `bench/full.sh` |
 | 2027-01-01 | Small striped tabs on far walls | Blaming the relief | A stone in a wall looks outward with its head: its picture is laid by the face's own sides, not by x and y | `ko_base.chips` |
 | 2027-01-01 | Chimes hung at head height across the gallery | | The bar at 2.74 m, the longest tube .58: nothing under 1.9 m in a way | `under.gallery` |
+| 2027-01-01 | Walls read as paper, whatever was done to their sheet | Relief of the painted sheet, at three depths | Every stone a body, laid out by plan and built (`lite/fieldwall.py`); joints narrow, corners barely worn | `ko_base.skin` |
+| 2027-01-01 | A statue stayed blurred | Deeper folds, darker hollows | The slab behind it had most of the sheet: it is carved rock now, and the figure has the sheet to itself | `under.carved` |
+| 2027-01-01 | Dressed stone beside a candle broke into black and white streaks | Darker and lighter stones | A calmer sheet: half the grain's depth, half the pits | `ko_paint.PLAIN` |

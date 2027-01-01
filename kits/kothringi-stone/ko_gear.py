@@ -182,7 +182,7 @@ def forge(seed=0, top=3.5):
     ends = [cuboid((.80*math.cos(a), .10*0+.80*math.sin(a), -.05), (.50, .24, .97), a, top=.96) for a in (math.radians(-40), math.radians(220))]
     stones(m, ends, STONE, .84, .035, .015, g)               # a dressed stone closes each end of the ring
     K.disc(m, .66, .76, CLAY, seed=seed, tint=lambda P, s, v: .10+.05*wave(P, .3, seed))
-    fires.fire(m, (0, 0, .77), .36, COAL, None, seed=seed)
+    fires.fire(m, (0, 0, .77), .28, COAL, None, seed=seed)
     stones(m, [cuboid((0, -.62, -.05), (1.15, .42, .74), 0)], STONE, .72, .045, .02, g)
     A = np.linspace(-.15, math.pi+.15, 10)
     P = np.array([[(q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a))) for a in A] for q, z in ((1.02, 1.72), (.70, 2.05), (.30, 2.62), (.24, top))])
@@ -190,7 +190,7 @@ def forge(seed=0, top=3.5):
     U = np.array([[(i*.16, v0+(v1-v0)*j/3) for i in range(10)] for j in range(4)])
     m.grid("KoMetal", P, U, (1., .74, .56))
     for q, z in ((1.025, 1.74), (.705, 2.06), (.305, 2.63), (.25, top-.5)):               # hoops where its sheets lap, and the rivets that hold them
-        L_ = [np.array([q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a) if z < 3 else 0)]) for a in np.linspace(-.15, math.pi+.15, 14)]
+        L_ = [np.array([q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a) if z < 3 else 0)]) for a in np.linspace(-.15, math.pi+.15, 12)]
         T.wire(m, L_, .020, col=(.62, .56, .46))
         stones(m, [cuboid(p*[1.01, 1.01, 1]+[0, 0, -.055], (.034, .034, .034), 0) for p in L_], IRON.mat, .8, .012, .001, g)
     m.grid("KoMetal", P*[.97, .97, 1], U, .5, back=True)

@@ -1,0 +1,340 @@
+[
+ {
+  "id": "velothi/high-home",
+  "slot": "velothi/high-home",
+  "building": "HighHome",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   -541.8,
+   280.0,
+   658.0
+  ],
+  "turn": -1.5708,
+  "middle": [
+   -541.8,
+   280.0,
+   752.5
+  ],
+  "arrival": [
+   -445.2,
+   280.0,
+   658.0
+  ],
+  "facing": 1.5708,
+  "what": "the driver's house",
+  "partner": "velothi/high-home/in"
+ },
+ {
+  "id": "velothi/harness-hall",
+  "slot": "velothi/harness-hall",
+  "building": "HarnessHall",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   555.8,
+   770.0,
+   658.0
+  ],
+  "turn": 1.5708,
+  "middle": [
+   555.8,
+   770.0,
+   752.5
+  ],
+  "arrival": [
+   459.2,
+   770.0,
+   658.0
+  ],
+  "facing": -1.5708,
+  "what": "the captain's house",
+  "partner": "velothi/harness-hall/in"
+ },
+ {
+  "id": "velothi/sea-0",
+  "slot": "velothi/sea-0",
+  "building": "FirstTomb",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   18200.0,
+   -466.2,
+   112.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   18200.0,
+   -466.2,
+   206.5
+  ],
+  "arrival": [
+   18200.0,
+   -564.2,
+   112.0
+  ],
+  "facing": -3.1416,
+  "what": "into the tomb",
+  "partner": "velothi/sea-0/in"
+ },
+ {
+  "id": "velothi/roof-0",
+  "slot": "velothi/roof-0",
+  "building": "FirstTomb",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   18200.0,
+   -172.2,
+   672.0
+  ],
+  "turn": -3.1416,
+  "middle": [
+   18200.0,
+   -172.2,
+   766.5
+  ],
+  "arrival": [
+   18200.0,
+   -63.7,
+   672.0
+  ],
+  "facing": -0.0,
+  "what": "down into the tower",
+  "partner": "velothi/roof-0/in"
+ },
+ {
+  "id": "velothi/sea-1",
+  "slot": "velothi/sea-1",
+  "building": "SecondTomb",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   18200.0,
+   758.8,
+   672.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   18200.0,
+   758.8,
+   766.5
+  ],
+  "arrival": [
+   18200.0,
+   660.8,
+   672.0
+  ],
+  "facing": -3.1416,
+  "what": "into the tomb",
+  "partner": "velothi/sea-1/in"
+ },
+ {
+  "id": "velothi/roof-1",
+  "slot": "velothi/roof-1",
+  "building": "SecondTomb",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   18200.0,
+   1052.8,
+   1232.0
+  ],
+  "turn": -3.1416,
+  "middle": [
+   18200.0,
+   1052.8,
+   1326.5
+  ],
+  "arrival": [
+   18200.0,
+   1161.3,
+   1232.0
+  ],
+  "facing": -0.0,
+  "what": "down into the tower",
+  "partner": "velothi/roof-1/in"
+ },
+ {
+  "id": "velothi/sea-2",
+  "slot": "velothi/sea-2",
+  "building": "BarredHall",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   18200.0,
+   1983.8,
+   1232.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   18200.0,
+   1983.8,
+   1326.5
+  ],
+  "arrival": [
+   18200.0,
+   1885.8,
+   1232.0
+  ],
+  "facing": -3.1416,
+  "what": "into the tomb",
+  "partner": "velothi/sea-2/in"
+ },
+ {
+  "id": "velothi/mound",
+  "slot": "velothi/mound",
+  "building": "AshWalk",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   518.0,
+   18049.5,
+   96.6
+  ],
+  "turn": -1.5708,
+  "middle": [
+   518.0,
+   18049.5,
+   191.1
+  ],
+  "arrival": [
+   630.0,
+   18049.5,
+   96.6
+  ],
+  "facing": 1.5708,
+  "what": "the ship door",
+  "partner": "velothi/mound/in"
+ },
+ {
+  "id": "velothi/home",
+  "slot": "velothi/home",
+  "building": "FarmHouse",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   17541.3,
+   17220.0,
+   39.9
+  ],
+  "turn": -1.5708,
+  "middle": [
+   17541.3,
+   17220.0,
+   134.4
+  ],
+  "arrival": [
+   17632.3,
+   17220.0,
+   39.9
+  ],
+  "facing": 1.5708,
+  "what": "the Vandrels\u2019 house",
+  "partner": "velothi/home/in"
+ },
+ {
+  "id": "velothi/cure",
+  "slot": "velothi/cure",
+  "building": "CuringHouse",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   18015.2,
+   17850.0,
+   39.9
+  ],
+  "turn": 1.5708,
+  "middle": [
+   18015.2,
+   17850.0,
+   134.4
+  ],
+  "arrival": [
+   17924.2,
+   17850.0,
+   39.9
+  ],
+  "facing": -1.5708,
+  "what": "the brine room",
+  "partner": "velothi/cure/in"
+ },
+ {
+  "id": "velothi/calf",
+  "slot": "velothi/calf",
+  "building": "CalfShed",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   17520.3,
+   18606.0,
+   39.9
+  ],
+  "turn": -1.5708,
+  "middle": [
+   17520.3,
+   18606.0,
+   134.4
+  ],
+  "arrival": [
+   17611.3,
+   18606.0,
+   39.9
+  ],
+  "facing": 1.5708,
+  "what": "up to the loft",
+  "partner": "velothi/calf/in"
+ },
+ {
+  "id": "velothi/barn",
+  "slot": "velothi/barn",
+  "building": "StoneBarn",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   19180.0,
+   18482.8,
+   39.9
+  ],
+  "turn": -3.1416,
+  "middle": [
+   19180.0,
+   18482.8,
+   134.4
+  ],
+  "arrival": [
+   19180.0,
+   18573.8,
+   39.9
+  ],
+  "facing": -0.0,
+  "what": "the locked barn",
+  "partner": "velothi/barn/in"
+ },
+ {
+  "id": "velothi/pit",
+  "slot": "velothi/pit",
+  "building": "FeedingPit",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   36400.0,
+   9110.5,
+   101.5
+  ],
+  "turn": -3.1416,
+  "middle": [
+   36400.0,
+   9110.5,
+   196.0
+  ],
+  "arrival": [
+   36400.0,
+   9201.5,
+   101.5
+  ],
+  "facing": -0.0,
+  "what": "down to the cages",
+  "partner": "velothi/pit/in"
+ }
+]

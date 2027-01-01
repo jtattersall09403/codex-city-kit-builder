@@ -86,7 +86,12 @@
      "why": "the family grew out of Gideon, and this file still sits in the city folder"
     }
    ],
-   "cost": "529 pieces"
+   "cost": "529 pieces",
+   "score": {
+    "is": 90,
+    "at": "2026-12-28",
+    "from": "Gideon's own figures, the lower one: outside 90, rooms 98"
+   }
   },
   {
    "id": "argonian-stilt-reed",
@@ -268,7 +273,21 @@
    "evidence": "docs/design/kits-audit.md section 3",
    "repo": "kits",
    "branch": "build/tsonac-exterior",
-   "folders": []
+   "folders": [],
+   "score": {
+    "is": 93.0,
+    "passed": 7,
+    "of": 11,
+    "unread": [],
+    "short": {
+     "WaterHall": 84.3,
+     "drowned-temple": 89,
+     "IdolHall": 89,
+     "QuarryCave": 90
+    },
+    "from": "cities/show-xanmeer",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "kothringi-stone",
@@ -308,7 +327,7 @@
     "tydeos"
    ],
    "by": "kits-131 lane",
-   "updated": "2026-12-30",
+   "updated": "2027-01-01",
    "evidence": "docs/design/kits-audit.md section 3",
    "folders": [
     "kits/kothringi-stone",
@@ -322,7 +341,33 @@
    "parts": [
     "kits/kothringi-stone/"
    ],
-   "cost": "Not finished: scores 65 to 90 of 95 against its studies. Five scenes together: 236 models, 1,190,150 triangles before the far cuts"
+   "cost": "245 models for five scenes and eleven rooms; heaviest outdoor view 394,000 triangles of 404,000",
+   "score": {
+    "is": 82.6,
+    "passed": 0,
+    "of": 16,
+    "unread": [],
+    "short": {
+     "ChimeGallery": 65.9,
+     "hill": 77,
+     "deep": 78,
+     "Mine": 78.1,
+     "CairnHall": 78.2,
+     "seam": 81,
+     "knights": 82,
+     "pool": 85,
+     "Barracks": 85,
+     "FounderHouse": 85.7,
+     "RelicSmith": 86,
+     "WetCellar": 87,
+     "GuestHouse": 87,
+     "CaptainsTomb": 87,
+     "HillHouse": 89,
+     "NeighbourHouse": 90
+    },
+    "from": "cities/show-kothringi",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "lilmothiit-den",
@@ -444,7 +489,7 @@
     "orestheia"
    ],
    "by": "kits-131 lane",
-   "updated": "2026-12-30",
+   "updated": "2027-01-01",
    "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md",
    "folders": [
     "kits/kothringi-deep",
@@ -458,7 +503,33 @@
    "parts": [
     "kits/kothringi-deep/"
    ],
-   "cost": "Not finished: scores 52 to 83 of 95 against its studies. Five scenes together: 236 models, 1,190,150 triangles before the far cuts"
+   "cost": "245 models for five scenes and eleven rooms; heaviest outdoor view 394,000 triangles of 404,000",
+   "score": {
+    "is": 82.6,
+    "passed": 0,
+    "of": 16,
+    "unread": [],
+    "short": {
+     "ChimeGallery": 65.9,
+     "hill": 77,
+     "deep": 78,
+     "Mine": 78.1,
+     "CairnHall": 78.2,
+     "seam": 81,
+     "knights": 82,
+     "pool": 85,
+     "Barracks": 85,
+     "FounderHouse": 85.7,
+     "RelicSmith": 86,
+     "WetCellar": 87,
+     "GuestHouse": 87,
+     "CaptainsTomb": 87,
+     "HillHouse": 89,
+     "NeighbourHouse": 90
+    },
+    "from": "cities/show-kothringi",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "imperial-workings",
@@ -728,10 +799,12 @@
    "id": "velothi-stone",
    "name": "Velothi stone",
    "kind": "family",
-   "state": "planned",
+   "state": "exported",
    "look": "Black stone keeps, stepped domes, scalloped tops and buttresses, whole and fallen",
    "own": [
-    "twelve black ruins of twelve plans"
+    "the claws that close over a roof",
+    "the egg-headed way",
+    "the carved web, ship and names"
    ],
    "picture": "images/kits/velothi-stone.jpg",
    "styles": [
@@ -742,20 +815,59 @@
    "places": [
     "bala-karag",
     "balormaak",
+    "farm-m1-m64",
     "kaochalit",
     "kharraluhl",
     "kornakim",
+    "luntoc",
     "ovezza",
+    "tenmal",
+    "tselan",
     "velothi-ruin-23-m73",
     "velothi-ruin-23-m97",
     "velothi-ruin-24-m84",
     "velothi-ruin-28-m82",
     "velothi-ruin-28-m92",
-    "virtluush"
+    "virtluush",
+    "yina"
    ],
-   "by": "minor places lane",
-   "updated": "2026-12-23",
-   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\""
+   "by": "the velothi lane, pull request 28",
+   "updated": "2027-01-01",
+   "evidence": "docs/identities/velothi/requirements.md, cities/show-velothi/scenes.json and progress/pairs",
+   "branch": "kits/id-velothi",
+   "folders": [
+    "kits/velothi-stone",
+    "cities/show-velothi"
+   ],
+   "models": [
+    "velothi:"
+   ],
+   "repo": "kits",
+   "held": [
+    "Dunmer furniture and every loose thing a player can take"
+   ],
+   "pieces": "875 models from adjustable towers, vaulted halls, domes, arches, stairs, burial fronts, working farms, broken courts and their fittings. 17 furnishing sets with 86 measured loose and held items.",
+   "take": "Use kits/velothi-stone/USE.md for snap rules and examples. Start from a storey or a bay. Choose furnishings by space and seed with vs_furnish.furnish. The five assemblies in cities/show-velothi join each outer door to an interior. The review build is at export/show-velothi. Match the source commit to made_at in its manifest.",
+   "cost": "The heaviest block contains 401,815 triangles, 22 joined draws, 14 sheets and 4 lights across 25 squares. The heaviest scene view has 401,815 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.",
+   "parts": [
+    "kits/velothi-stone"
+   ],
+   "lends": [
+    "Towers, halls, stair runs, arched ways and carved stone for Velothi households and streets at Balormaak and Kornakim",
+    "Tidal bays, shafts, tomb shells, ash banks and broken walls for burial grounds at Dralas and Kharraluhl",
+    "Hide domes, hoods, barn roofs, threshing floors, lofts, pens, curing racks and vats for the farms of Luntoc and Thornmarsh",
+    "Webs, suspended walks, gates and feeding wells for silk yards at Virtluush",
+    "Riding fittings, lamps, reliefs and measured furnishing sets for Dunmer camps, occupied ruins, tomb keepers and caravan stops"
+   ],
+   "score": {
+    "is": 95.4,
+    "passed": 17,
+    "of": 17,
+    "unread": [],
+    "short": {},
+    "from": "cities/show-velothi",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "ayleid-white",
@@ -830,7 +942,12 @@
      "what": "shade",
      "file": "cities/gideon/interior/see.py"
     }
-   ]
+   ],
+   "score": {
+    "is": 90,
+    "at": "2026-12-28",
+    "from": "Gideon's own figures, the lower one: outside 90, rooms 98"
+   }
   },
   {
    "kind": "city",
@@ -858,7 +975,12 @@
    ],
    "lends": [
     "castle walls, hall and undercroft, whole and breached, for Imperial keeps and ruins"
-   ]
+   ],
+   "score": {
+    "is": 90,
+    "at": "2026-12-26",
+    "from": "Castle Giovesse's own figures, the lower one: outside 90, rooms 90"
+   }
   },
   {
    "kind": "city",
@@ -886,7 +1008,12 @@
    ],
    "lends": [
     "the signal tower, its landing and its cellar, straight or leaning, for Imperial watches and lighthouses"
-   ]
+   ],
+   "score": {
+    "is": 90,
+    "at": "2026-12-26",
+    "from": "Gideon South Watch's own figures, the lower one: outside 90, rooms 90"
+   }
   },
   {
    "kind": "city",
@@ -957,7 +1084,12 @@
      "file": "cities/gideon/interior/furnish.py",
      "why": "the one furnishing check; it still sits in the city folder it began in"
     }
-   ]
+   ],
+   "score": {
+    "is": 97,
+    "at": "2026-12-26",
+    "from": "Tsonac's own figures, the lower one: outside 97"
+   }
   },
   {
    "kind": "city",
@@ -1002,7 +1134,12 @@
    ],
    "models": [
     "tsonac:ARGTsoIn"
-   ]
+   ],
+   "score": {
+    "is": 95,
+    "at": "2026-12-26",
+    "from": "Tsonac's own figures, the lower one: rooms 95"
+   }
   },
   {
    "kind": "city",
@@ -1052,7 +1189,12 @@
      "file": "cities/gideon/interior/furnish.py",
      "why": "the one furnishing check; it still sits in the city folder it began in"
     }
-   ]
+   ],
+   "score": {
+    "is": 94,
+    "at": "2026-12-28",
+    "from": "Thorn's own figures, the lower one: outside 94"
+   }
   },
   {
    "kind": "city",
@@ -1094,7 +1236,12 @@
      "file": "cities/gideon/interior/furnish.py",
      "why": "the one furnishing check; it still sits in the city folder it began in"
     }
-   ]
+   ],
+   "score": {
+    "is": 93,
+    "at": "2026-12-28",
+    "from": "Thorn's own figures, the lower one: rooms 93"
+   }
   },
   {
    "id": "furniture",
@@ -1242,7 +1389,12 @@
      "file": "cities/gideon/interior/furnish.py",
      "why": "the one furnishing check; it still sits in the city folder it began in"
     }
-   ]
+   ],
+   "score": {
+    "is": 90,
+    "at": "2026-12-26",
+    "from": "Ysan's own figures, the lower one: outside 90, rooms 90"
+   }
   },
   {
    "id": "highwater",
@@ -1274,7 +1426,12 @@
     "every Hist tree: a stand-in here, the held tree in the mod",
     "every loose thing a player can take"
    ],
-   "cost": "71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592"
+   "cost": "71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592",
+   "score": {
+    "is": 90,
+    "at": "2026-12-26",
+    "from": "Highwater's own figures, the lower one: outside 93, rooms 90"
+   }
   },
   {
    "id": "teel-fen",
@@ -1313,7 +1470,12 @@
      "file": "cities/gideon/interior/furnish.py",
      "why": "the one furnishing check; it still sits in the city folder it began in"
     }
-   ]
+   ],
+   "score": {
+    "is": 90,
+    "at": "2026-12-28",
+    "from": "Hist-Deek Fen's own figures, the lower one: outside 92, rooms 90"
+   }
   },
   {
    "id": "tsonac-rocks",
@@ -1591,7 +1753,116 @@
    ],
    "by": "Fort Thornmoth cloud session (docs/briefs/fort-thornmoth.md)",
    "repo": "kits",
-   "updated": "2026-12-24"
+   "updated": "2026-12-24",
+   "score": {
+    "is": 90,
+    "at": "2026-12-28",
+    "from": "Fort Thornmoth's own figures, the lower one: outside 99, rooms 90"
+   }
+  },
+  {
+   "id": "coldbrine",
+   "name": "Coldbrine Mine",
+   "kind": "city",
+   "state": "exported",
+   "look": "Seven shallow pans of still water step down a slope, green, red, rose and white with salt, over a mine of grey rock salt",
+   "family": [],
+   "branch": "build/coldbrine-marshgate",
+   "folders": [
+    "cities/coldbrine"
+   ],
+   "places": [
+    "mine-28-m65"
+   ],
+   "models": [
+    "coldbrine:"
+   ],
+   "own": [
+    "the crusted pans in seven tints",
+    "the crab's track",
+    "the rock-salt mine",
+    "the furniture of a salt works: draining rack, packing bench, bin, vat, tubs, fuel crib, props"
+   ],
+   "by": "Coldbrine and Marshgate cloud session",
+   "repo": "kits",
+   "updated": "2026-12-25",
+   "held": [
+    "every loose thing a player can take"
+   ],
+   "cost": "230,973 triangles, 46 draws once joined and 11 sheets of its own outside; its mine 175,761, a room in parts",
+   "borrows": [
+    {
+     "file": "cities/marshgate/hedge_sheet.py",
+     "why": "two places that touch, one build: one painter writes the sheets of both"
+    }
+   ],
+   "lends": [
+    "stepped salt pans with their crusts and sluices, and a mine of cut rock salt, for brine works and salt caves"
+   ],
+   "score": {
+    "is": 90,
+    "at": "2026-12-28",
+    "from": "Coldbrine Mine's own figures, the lower one: outside 90, rooms 90"
+   }
+  },
+  {
+   "id": "marshgate",
+   "name": "Marshgate Watch",
+   "kind": "city",
+   "state": "exported",
+   "look": "A tower-high hedge of mangroves on locked roots across a road, with one square gap, a reed house over it and a dark channel inside",
+   "family": [],
+   "branch": "build/coldbrine-marshgate",
+   "folders": [
+    "cities/marshgate"
+   ],
+   "places": [
+    "outpost-29-m66"
+   ],
+   "models": [
+    "marshgate:"
+   ],
+   "own": [
+    "the hedge's sections and its roots",
+    "the bark-grown shackle"
+   ],
+   "by": "Coldbrine and Marshgate cloud session",
+   "repo": "kits",
+   "updated": "2026-12-25",
+   "borrows": [
+    {
+     "file": "cities/coldbrine/stock.py",
+     "why": "two places that touch, one build: they share their old timber, iron and rope"
+    },
+    {
+     "file": "cities/coldbrine/land.py",
+     "why": "one ground and one frame for both places"
+    },
+    {
+     "file": "cities/coldbrine/models.py",
+     "why": "one build"
+    },
+    {
+     "file": "cities/coldbrine/spots.py",
+     "why": "one build"
+    },
+    {
+     "file": "cities/coldbrine/salt.py",
+     "why": "two places that touch, one build: the stones packed round its post feet are cut by Coldbrine's code"
+    }
+   ],
+   "held": [
+    "every loose thing a player can take"
+   ],
+   "cost": "246,182 triangles, 21 draws once joined and 3 sheets of its own",
+   "lends": [
+    "a planted hedge of mangroves on arched roots in sections, with its gap and the house over it, for living walls, gates and toll posts in the swamp"
+   ],
+   "score": {
+    "is": 90,
+    "at": "2026-12-26",
+    "from": "Marshgate Watch's own figures, the lower one: outside 90, rooms 90"
+   }
   },
   {
    "id": "dressing",
@@ -1646,6 +1917,39 @@
    ],
    "by": "Shared pieces cloud session (docs/briefs/shared-pieces.md)",
    "updated": "2026-12-24"
+  },
+  {
+   "id": "water",
+   "name": "Water that falls, runs and stands",
+   "kind": "furnishing",
+   "state": "in work",
+   "look": "Falls, runs, pools, drips and mist that move, set to the stone a kit builds for them",
+   "folders": [
+    "cities/show-water"
+   ],
+   "places": [],
+   "models": [],
+   "own": [
+    "the spring quarry and its hall, where it is tried"
+   ],
+   "lends": [
+    "every fall, pool and run, by rows in water.json (docs/water.md), to any kit that holds water"
+   ],
+   "cost": "docs/water.md",
+   "by": "water cloud session, pull request 35",
+   "updated": "2026-12-30",
+   "score": {
+    "is": 47.5,
+    "passed": 0,
+    "of": 2,
+    "unread": [],
+    "short": {
+     "spring-quarry": 44.2,
+     "SpringHall": 50.8
+    },
+    "from": "cities/show-water",
+    "at": "2027-01-01"
+   }
   }
  ]
 }

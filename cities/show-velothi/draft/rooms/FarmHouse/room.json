@@ -1,0 +1,1753 @@
+{
+ "shell": "FarmHouse",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/FarmHouse",
+ "title": "The Vandrels\u2019 farmhouse",
+ "turn": 0,
+ "about": "The rice pot simmers under the vent. A fourth place waits at breakfast for Saveri.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.37400000000000005,
+   0.319,
+   0.264
+  ],
+  "down": [
+   0.272,
+   0.23199999999999998,
+   0.192
+  ],
+  "sides": [
+   0.34,
+   0.29,
+   0.24
+  ]
+ },
+ "haze": 0.008,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the Vandrels",
+  "for": "the Vandrels"
+ },
+ "gives": {
+  "who": "the Vandrels",
+  "before": "the raised causeway",
+  "use": "home",
+  "open": "day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "station",
+    "what": "cook over the farmhouse hearth",
+    "new": false,
+    "at": [
+     "pot"
+    ]
+   }
+  ]
+ },
+ "lives": [
+  "the Dunmer farmer",
+  "his Argonian wife",
+  "the farmer\u2019s mother"
+ ],
+ "operator": "the Vandrels",
+ "arrival": [
+  0.0,
+  -4.51,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/home/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/home",
+   "position": [
+    0.0,
+    -5.76,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    0.0,
+    -4.51,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "back to the flooded fields"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.6,
+   -6.0,
+   0.0
+  ],
+  "hi": [
+   4.6,
+   4.6,
+   5.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.6,
+    -6.0,
+    0.0
+   ],
+   "hi": [
+    4.6,
+    4.6,
+    5.4
+   ],
+   "floor": 97.5,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "light-hearth",
+   "role": "light",
+   "position": [
+    0.0,
+    0.0,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    1.46,
+    1.46,
+    0.59
+   ],
+   "built": true
+  },
+  {
+   "id": "farmer.spot",
+   "role": "berth",
+   "position": [
+    -2.443,
+    2.234,
+    0.0,
+    0.83
+   ],
+   "extent": [
+    0.912,
+    2.063,
+    0.826
+   ],
+   "built": false
+  },
+  {
+   "id": "wife.spot",
+   "role": "berth",
+   "position": [
+    -0.0,
+    3.31,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.912,
+    2.063,
+    0.826
+   ],
+   "built": false
+  },
+  {
+   "id": "mother.spot",
+   "role": "berth",
+   "position": [
+    2.443,
+    2.234,
+    0.0,
+    -0.83
+   ],
+   "extent": [
+    0.912,
+    2.063,
+    0.826
+   ],
+   "built": false
+  },
+  {
+   "id": "drink.spot",
+   "role": "table",
+   "position": [
+    -1.47,
+    3.72,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.594,
+    0.594,
+    0.505
+   ],
+   "built": false
+  },
+  {
+   "id": "remedy.spot",
+   "role": "table",
+   "position": [
+    1.47,
+    3.72,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.594,
+    0.594,
+    0.505
+   ],
+   "built": false
+  },
+  {
+   "id": "mat.spot",
+   "role": "dressing",
+   "position": [
+    -0.06,
+    1.61,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.03,
+    1.071,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "red.spot",
+   "role": "dressing",
+   "position": [
+    0.3,
+    -1.92,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "rush.spot",
+   "role": "dressing",
+   "position": [
+    0.0,
+    -3.28,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.03,
+    1.071,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "meal.spot",
+   "role": "table",
+   "position": [
+    -2.16,
+    -1.53,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.403,
+    1.371,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "bolts.spot",
+   "role": "store",
+   "position": [
+    3.44,
+    -1.83,
+    0.0,
+    1.0408
+   ],
+   "extent": [
+    0.96,
+    0.498,
+    1.48
+   ],
+   "built": false
+  },
+  {
+   "id": "pantry.spot",
+   "role": "store",
+   "position": [
+    -3.91,
+    0.44,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.504,
+    0.893,
+    0.923
+   ],
+   "built": false
+  },
+  {
+   "id": "sew.spot",
+   "role": "table",
+   "position": [
+    2.24,
+    -1.77,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.465,
+    0.927,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "id": "loom.spot",
+   "role": "store",
+   "position": [
+    3.68,
+    -0.52,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.665,
+    0.795,
+    2.114
+   ],
+   "built": false
+  },
+  {
+   "id": "shrine.spot",
+   "role": "store",
+   "position": [
+    3.75,
+    1.16,
+    0.0,
+    1.9008
+   ],
+   "extent": [
+    1.504,
+    0.893,
+    0.923
+   ],
+   "built": false
+  },
+  {
+   "id": "kindling.spot",
+   "role": "store",
+   "position": [
+    -3.81,
+    -1.44,
+    0.0,
+    -1.2094
+   ],
+   "extent": [
+    0.68,
+    0.442,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "id": "catch.spot",
+   "role": "store",
+   "position": [
+    -2.99,
+    -2.88,
+    0.0,
+    -0.8041
+   ],
+   "extent": [
+    0.525,
+    0.527,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "eggs.spot",
+   "role": "store",
+   "position": [
+    -2.63,
+    -3.21,
+    0.0,
+    -0.6864
+   ],
+   "extent": [
+    0.47,
+    0.526,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "fibre.spot",
+   "role": "store",
+   "position": [
+    2.48,
+    -2.95,
+    0.0,
+    0.6991
+   ],
+   "extent": [
+    0.944,
+    0.853,
+    1.013
+   ],
+   "built": false
+  },
+  {
+   "id": "wool.spot",
+   "role": "store",
+   "position": [
+    1.73,
+    -3.5,
+    0.0,
+    0.4591
+   ],
+   "extent": [
+    0.525,
+    0.527,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "dyes.spot",
+   "role": "store",
+   "position": [
+    1.58,
+    -2.89,
+    0.0,
+    0.5003
+   ],
+   "extent": [
+    1.008,
+    0.376,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "id": "oil.spot",
+   "role": "store",
+   "position": [
+    2.97,
+    -2.57,
+    0.0,
+    0.8575
+   ],
+   "extent": [
+    0.352,
+    0.352,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "wick.spot",
+   "role": "store",
+   "position": [
+    2.86,
+    1.73,
+    0.0,
+    2.1148
+   ],
+   "extent": [
+    0.364,
+    0.352,
+    0.307
+   ],
+   "built": false
+  },
+  {
+   "id": "seed.spot",
+   "role": "store",
+   "position": [
+    -1.6,
+    -3.76,
+    0.0,
+    -0.4023
+   ],
+   "extent": [
+    0.362,
+    0.345,
+    0.161
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "coals",
+   "kind": "cook",
+   "at": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "light": true,
+   "fixture": "ARGVsRiceHearth",
+   "colour": [
+    1.0,
+    0.54,
+    0.22
+   ],
+   "width": 0.61,
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "hoop--1",
+   "kind": "lantern",
+   "at": [
+    -1.676,
+    2.102,
+    2.567
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage24",
+   "colour": [
+    1.0,
+    0.49,
+    0.26
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "hoop-1",
+   "kind": "lantern",
+   "at": [
+    1.676,
+    2.102,
+    2.567
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage24",
+   "colour": [
+    1.0,
+    0.49,
+    0.26
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "morning",
+   "kind": "daylight",
+   "at": [
+    0.61,
+    -2.31,
+    4.02
+   ],
+   "reach": 7.0,
+   "strength": 2.45,
+   "colour": [
+    1.0,
+    0.83,
+    0.6
+   ],
+   "shadow": false
+  }
+ ],
+ "people": [],
+ "held": [],
+ "refs": [
+  {
+   "id": "velothi/405f4abcffa0597e",
+   "mesh": "ARGVsFarmHouseSkin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/11e7fc044ffa0ae0",
+   "mesh": "ARGVsFarmHouseInsideSeam0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/f910ff9c9fb7470a",
+   "mesh": "ARGVsFarmHouseInsideSeam1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/e6ae098d58fb8a91",
+   "mesh": "ARGVsFarmHouseInsideSeam2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/f257edbdf3cef3b9",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.91719,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/30339a99f8d91368",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.91719,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/c40bd56017bd445a",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.69279,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/d070b6e947b5d75f",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.69279,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/cef37c03c1941ae3",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.69279,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/50f2c63eb25b3109",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.46839,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/abe976314b7f5fe9",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.24399,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/4ff502157c3cb3b3",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.24399,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/305702b4f8d89257",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.24399,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/82b9a297e24cbfab",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -2.0196,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/75954ae046018870",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.7952,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/bcd9eddeb3ac4634",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.7952,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/c4fbec0f539b649d",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.7952,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/f7669ae11b9e30d9",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/0cdddb268dd26090",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.3464,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/b887b908a0500510",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.3464,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/240bde1fbcf2d363",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.3464,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/1be6db0911f7d47b",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.122,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/9c02794fc49f1f2c",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.8976,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/77b27116b554f451",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.8976,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/d6bd0d75f21e43aa",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.8976,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/5109c61c3bb3dbf0",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.6732,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/fdaa4c54141f7d35",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/6398c5db3556cf2d",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/09deb65d53ad52ea",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/13be45d9eeadaf93",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.2244,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/797bdca3c508f5e6",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/3ebee87e90c3b233",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/5d05b0208a06bfc1",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/dacc01edfe742ac9",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.2244,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/e7b4d1b899c34b4b",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/182d7fc71be7fdf1",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/ee60a6276a6a0c8a",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/be2f48501224c0ff",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.6732,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/fddedce6bca74074",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.8976,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/56424731f6643bf9",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.8976,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/745c36b99493d03b",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.8976,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/91a707d961e16d06",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.122,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/a3aeea858b62d932",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.3464,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/a93d5c4c3cca39f3",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.3464,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/b0f9d44150aa6f7e",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.3464,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/ad4dcb4153cec80b",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/f9e5038bae73382b",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.7952,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/6f4e3af0318e013c",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.7952,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/49a641c5471129b3",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.7952,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/46166165bcf94d57",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.0196,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/668d0a25035f1ca3",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.24399,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/a9b0ba765bfc8240",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.24399,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/e45a3e2e612b5b87",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.24399,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/ab5bdca9fdf052ae",
+   "mesh": "ARGVsHomeSinew",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.46839,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/64787f14622fa422",
+   "mesh": "ARGVsVandrelHem1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.69279,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/775c5ff03840fd71",
+   "mesh": "ARGVsVandrelHem3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.69279,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/2c74a778816e6550",
+   "mesh": "ARGVsVandrelHem6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 2.69279,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/a31813a36de91a89",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/home/in",
+   "position": [
+    0.0,
+    -5.76,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/90b9e6eb776a9ead",
+   "mesh": "ARGVsHearthRing",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    5.4
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/4d4f7499d8953607",
+   "mesh": "ARGVsWarpTails",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.12,
+    -0.52,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/4a3b1929393e521c",
+   "mesh": "ARGVsCalfLight",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.174,
+    -0.36,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/e8dccc992dc2e206",
+   "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.174,
+    -0.36,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/6ba448d1628763a4",
+   "mesh": "ARGVsCalfLight",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.174,
+    -0.36,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/b43d225387a41f9d",
+   "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.174,
+    -0.36,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/90f4a199ec57b677",
+   "mesh": "ARGVsRiceHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/10892ce9fbd23c91",
+   "mesh": "ARGVsRiceBand",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/0035d2582a8876dd",
+   "mesh": "ARGVsHearthBlocks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/3a0f8a997994a804",
+   "mesh": "ARGVsPotHook",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/4f96de510dcf46eb",
+   "mesh": "ARGVsBlackClinker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/782479edcd9fac6d",
+   "mesh": "ARGVsCookFrame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/9c974d407fc60fb6",
+   "mesh": "ARGVsLampCage24",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.676,
+    2.102,
+    4.787
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/f511e7375d9eb3c9",
+   "mesh": "ARGVsLampCage24",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.676,
+    2.102,
+    4.787
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/434407c5d594d8d7",
+   "mesh": "ARGVsBedClothFarmer",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.443,
+    2.234,
+    0.0
+   ],
+   "yaw": 0.83,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/028cc323e5b5c386",
+   "mesh": "ARGVsBedHoodFarmer",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.443,
+    2.234,
+    0.0
+   ],
+   "yaw": 0.83,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/e97c0fc43019238c",
+   "mesh": "ARGVsBedClothWife",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    3.31,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/d9ad9123b22ac28e",
+   "mesh": "ARGVsBedHoodWife",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    3.31,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/e6a0b7791d306d82",
+   "mesh": "ARGVsBedClothMother",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.443,
+    2.234,
+    0.0
+   ],
+   "yaw": -0.83,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/543dd70f399e7e0d",
+   "mesh": "ARGVsBedHoodMother",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.443,
+    2.234,
+    0.0
+   ],
+   "yaw": -0.83,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/2355416b71fc640c",
+   "mesh": "ARGVsRushEdging",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.06,
+    1.61,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/49483ff5aa850e24",
+   "mesh": "ARGVsRushEdging",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.28,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/663572e3e9a8b490",
+   "mesh": "ARGVsMadderEdging",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.3,
+    -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/a405aeeb6ff7133b",
+   "mesh": "ARGVsTensionComb",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.12,
+    -0.52,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/835649d084c579e0",
+   "mesh": "ARGVsWarpingFrame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.12,
+    -0.52,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  }
+ ]
+}
