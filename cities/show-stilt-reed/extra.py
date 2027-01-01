@@ -289,7 +289,7 @@ def harbour(s, g):
         m = Mesh()
         b = V(15.3, -7.5, g(15.3, -7.5))
         works.pole(m, b-Z*.5, b+Z*.95, .09, DARK, sides=7)
-        craft.rope(m, craft.sag(V(13.45, -9.0, .52), b+Z*.62, .30, 9), .022, REED, sides=5, col=(1., .84, .60))
+        craft.rope(m, craft.sag(V(12.45, -9.0, .52), b+Z*.62, .30, 9), .022, REED, sides=5, col=(1., .84, .60))
         craft.bind(m, b+Z*.62, Z, .10, 4, REED, .020, sides=9)
         return m
     s.put("Y_Moor", moor, (0, 0, 0), 0, "a boat's line")
@@ -334,7 +334,7 @@ def harbour(s, g):
     for i, (xa, xb) in enumerate(((6.9, 10.2), (10.2, 13.5))):
         for j in range(3):
             q = (xa, -14.2+13.6*j/3, xb, -14.2+13.6*(j+1)/3)
-            s.put(f"Y_Mire{i}{j}", lambda q=q: mire.tile(g, *q, ways, 3, whole, .125), (0, 0, 0), 0, f"mud trodden on the haulers' landing {i} {j}")
+            s.put(f"Y_Mire{i}{j}", lambda q=q: handworn.dim(mire.tile(g, *q, ways, 3, whole, .125), (.60, .68, .74), ("SrMire",)), (0, 0, 0), 0, f"mud trodden on the haulers' landing {i} {j}")
     s.put("Y_MireLitter", lambda: mire.litter(g, 7.2, -14., 13.3, -1., 4, 80, 30, 3), (0, 0, 0), 0, "stones, sticks and roots in the mud")
     # the quay's end, where the marsh has hold of it
     from lite import grown
@@ -350,7 +350,7 @@ def harbour(s, g):
         s.plant(("leafy", "fern")[i % 2], (x, y, max(z, g(x, y))-.05), t, "it has come over the arcade's end", i*1.9)
     for i in (2, 3, 4):
         s.put(f"Y_ArchWeed{i % 2}", lambda i=i: shore.archweed(1.3, 1.2, 110, i), (X0+BAYW*i+2.4, 0, -.62), 0, f"moss hung from the low arch {i}")
-    s.put("Y_SnagE", lambda: shore.drift(3.9, .12, 21, (.60, .50, .40), 6), (6.4, -12.2, .0), 1.2, "a drowned tree by the slip")
+    s.put("Y_SnagE", lambda: shore.drift(3.9, .12, 11, (.60, .50, .40), 6), (6.4, -12.2, .0), 1.2, "a drowned tree by the slip")
     for i, (x, y) in enumerate(((14.9, -1.0), (18.6, -4.9))):
         s.put("Y_Camp", lambda: shore.campfire(.55, 1), (x, y, g(x, y)), i*2., f"a fire on the shore {i}")
     for i, (x, y, a_) in enumerate(((12.0, 3.6, .2), (16.4, -3.6, 1.), (13.0, -2.0, 2.))):

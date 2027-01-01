@@ -317,6 +317,35 @@
    "why": "what the fish is turned in"
   },
   {
+   "id": "ledge-goods",
+   "role": "goods",
+   "put": {
+    "on": "ledge"
+   },
+   "goods": "kitchen",
+   "owner": "the haulers' family",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:1AD5D1"
+   ],
+   "why": "the stew pot, off the fire"
+  },
+  {
+   "id": "ledge-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "ledge-2"
+   },
+   "goods": "kitchen",
+   "owner": "the haulers' family",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "ArgonianLakeHouse.esl:00000C"
+   ],
+   "why": "a pot and a bowl on the warm end"
+  },
+  {
    "id": "bow-low-goods",
    "role": "goods",
    "put": {

@@ -194,7 +194,7 @@ def pales(line, high=1.8, seed=0, every=.34, lean=.14, rails=(.45, 1.15)):
     def pale(a, b, r, k):
         hot = g.random()
         handworn.hewn(m, a, b, r, BLACK if hot < .3 else SEAR, sides=7, seed=k*13+seed*101, taper=.88, steps=2, tip=g.uniform(.20, .34), bow=g.uniform(0, .012), col=g.uniform(.72, 1.05), strips=int(hot > .55),
-                      pale=np.array([1.15, .88, .62])*g.uniform(.75, 1.1), foot=False)
+                      pale=np.array([.80, .61, .45])*g.uniform(.75, 1.1), foot=False)
     at_z = {}
     for k, s in enumerate(S):
         p, u = at(s), way(s)

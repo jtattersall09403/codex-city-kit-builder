@@ -210,7 +210,7 @@ def kettle(m, at, r=.13, yaw=0.):
     craft.rope(m, q, .0075, IRON, "bar", sides=6, tail=False, col=BLACKED*1.1)
 
 
-def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, through=None, pots=True):
+def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, through=None, pots=True, coals=95):
     """A ship's open hearth of brick: a low bed of coals in front, kerbed with stone, a kettle over it on an iron trivet; behind it a ledge as high as `h` for the pots, where the pipe goes up; under the bed a
     hole with split wood in it. Poker and tongs lean at its end. Faces -y, its back at +d/2. `fires`: the coals. through: as fittings.stove."""
     m = Mesh()
@@ -263,7 +263,7 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
     m.grid(mason.STONE.mat, G, G[..., :2]/4+V(.22, .80), np.array([[np.array([.42, .38, .36])*(.55+.6*min(1, min(i, 7-i, j, 5-j)*.6)) for i in range(8)] for j in range(6)]), True)
     c, ry = V((fa+fb)/2, (y0+.10+ym)/2, top), (ym-y0-.10)/2
     bed = Mesh()
-    handworn.coalbed(bed, (fb-fa)*.94, 2*ry*.94, top+.004, seed, 190, .42, small=.72)
+    handworn.coalbed(bed, (fb-fa)*.94, 2*ry*.94, top+.004, seed, coals, .42, small=.72 if coals > 150 else .95)
     m.add(bed, (c[0], c[1], 0))
     m.fires = [*(getattr(m, "fires", None) or []), dict(at=[float(c[0]), float(c[1]), float(top+.04)], size=.24, kind="embers", role="cook")]
     if pots:          # trivet and kettle; what stands loose on its ledges is laid by goods rows

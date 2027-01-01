@@ -143,7 +143,7 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
                             if np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ o < 0:
                                 Q = Q[:, ::-1]
                             if span > .3:
-                                handworn.flakes(m, Q, R.randrange(4), np.array([.62, .84, .84])*R.uniform(.5, .9), R.random())
+                                handworn.flakes(m, Q, R.randrange(4), np.array([.66, .76, .72])*R.uniform(.38, .66), R.random())
                         elif old_paint or R.random() < .06:          # what is left of her paint: long flakes that broke along the grain
                             for _ in range(max(2, round((ss[-1]-ss[0])*l*(2.6 if inside else 1.5)))):          # thin rags of it along the grain, many of them, none as wide as the plank
                                 a = R.uniform(ss[0], ss[-1])

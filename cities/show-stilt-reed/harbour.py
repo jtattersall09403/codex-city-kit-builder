@@ -262,8 +262,8 @@ def east(s, g):
     s.put("Slip", lambda: shore.rungs(8.6, 2.6, 1.75, 1, .58), (*turned((-3.6, 0), 0., (12.0, -9.0)), -.95), 0., "the slip of logs")
     x, y = turned((7.4, 0), 0., (12.0, -9.0))
     s.put("Capstan", ship.capstan, (x, y, g(x, y)), 0, "the haul-wheel")
-    s.put("HaulRope", lambda: base.many([lambda m: craft.rope(m, craft.sag(V(x-.6, y, g(x, y)+.6), V(*turned((1.4, 0), 0., (12.0, -9.0)), 1.05), .25, 8), .032, REED, sides=5)]), (0, 0, 0), 0, "the hauling rope")
-    s.put("SlipBoat", lambda: water.boat(5.6, 1.7, .62, WOOD, "lapped", oars=True, seed=6), (*turned((-1.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
+    s.put("HaulRope", lambda: base.many([lambda m: craft.rope(m, craft.sag(V(x-.6, y, g(x, y)+.6), V(*turned((.4, 0), 0., (12.0, -9.0)), 1.05), .25, 8), .032, REED, sides=5)]), (0, 0, 0), 0, "the hauling rope")
+    s.put("SlipBoat", lambda: water.boat(5.6, 1.7, .62, WOOD, "lapped", oars=True, seed=6), (*turned((-2.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
     for key, make, px, py, dz, a, what in (          # the shore itself: what a haulers' beach is covered with
             ("RackEast", lambda: water.rack(3.2, 2.1, SOUL, seed=9), 17.6, -1.6, 0, .5, "a fish rack on the shore"),
             ("RackEast", None, 14.0, -4.0, 0, 1.4, "a fish rack by the slip"),

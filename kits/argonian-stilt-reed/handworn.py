@@ -63,7 +63,7 @@ CORK = craft.Stock("SrClay", dict(all=(.25, .37)), 4., "stone")
 
 
 # ------------------------------------------------------------------------------------------------- hewn timber
-def hewn(m, a, b, r, stock, sides=7, seed=0, taper=.92, steps=2, tip=0., pale=(1.05, .80, .56), fresh=WOOD, col=1., bow=.0, rough=.16, strips=0, rows=("beam0", "beam1"), foot=False, head=True):
+def hewn(m, a, b, r, stock, sides=7, seed=0, taper=.92, steps=2, tip=0., pale=(.74, .56, .40), fresh=WOOD, col=1., bow=.0, rough=.16, strips=0, rows=("beam0", "beam1"), foot=False, head=True):
     """A round timber dressed with an axe: every cut is a flat of its own width with its own piece of the grain on it, so no side is another's mirror, and the corners between them stand sharp.
     tip: how long a point it is cut to, its cuts going through to clean wood (fresh, tinted pale). strips: rags of bark still on it. 2 triangles a side a step."""
     a, b = np.asarray(a, float), np.asarray(b, float)
@@ -752,7 +752,7 @@ def bedding(l=1.94, w=.86, col=(.40, .09, .05), seed=0, pushed=.7, tick=(.64, .5
         for y in (-w/2-.035, w/2+.035):
             craft.member(m, (-l/2-.05, y, boards-.055), (l/2+.05, y, boards-.055), .04, .13, stock.DARK, "beam0", arris=.006, col=.9)
         m.solid((0, 0, boards/2), (l+.1, w+.1, boards))
-    drape.bed(m, (0, 0, boards), l, w, YARN, np.asarray(col), np.asarray(sheet), np.asarray(tick), 0., .13 if not boards else .10, .135, seed, part=pushed)
+    drape.bed(m, (0, 0, boards), l, w, YARN, np.asarray(col), np.asarray(sheet), np.asarray(tick), 0., .17 if not boards else .13, .15, seed, part=pushed)
     for y in (-1, 1):          # the tick's edge, sewn over with twine where no blanket hides it
         for x in np.arange(-l/2+l*pushed+.06, l/2-.06, .085):
             q = V(x, y*(w/2+.004), boards+.075)

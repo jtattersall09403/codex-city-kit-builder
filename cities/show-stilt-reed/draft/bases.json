@@ -4227,7 +4227,7 @@
   "model": "Argonia\\StiltReed\\ARGSrdHaulRope.nif",
   "sig": "STAT",
   "obnd": [
-   937,
+   867,
    -633,
    68,
    1317,
@@ -4899,7 +4899,7 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_Moor.nif",
   "sig": "STAT",
   "obnd": [
-   940,
+   870,
    -632,
    28,
    1084,
@@ -5391,12 +5391,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_SnagE.nif",
   "sig": "STAT",
   "obnd": [
-   -139,
-   -154,
-   -4,
-   111,
-   32,
-   65
+   -141,
+   -15,
+   -6,
+   66,
+   211,
+   26
   ]
  },
  "ARGSrdY_Camp": {
@@ -10517,10 +10517,10 @@
   "obnd": [
    -71,
    -36,
-   -1,
+   -3,
    70,
    37,
-   19
+   20
   ]
  },
  "ARGSrdDHullHouseLowBed": {
@@ -10532,19 +10532,19 @@
    -1,
    73,
    35,
-   30
+   31
   ]
  },
  "ARGSrdDHullHouseMatA": {
   "model": "Argonia\\StiltReed\\ARGSrdDHullHouseMatA.nif",
   "sig": "STAT",
   "obnd": [
-   -60,
-   -30,
+   -62,
+   -33,
    0,
-   61,
-   30,
-   4
+   62,
+   33,
+   2
   ]
  },
  "ARGSrdDHullHouseMatCobbles": {
@@ -10575,12 +10575,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHullHouseMatB.nif",
   "sig": "STAT",
   "obnd": [
-   -71,
-   -28,
+   -73,
+   -31,
    0,
-   71,
-   28,
-   4
+   73,
+   31,
+   2
   ]
  },
  "ARGSrdDHullHouseCoilA": {
@@ -10757,10 +10757,10 @@
   "obnd": [
    -71,
    -37,
-   -3,
+   -5,
    70,
    38,
-   18
+   19
   ]
  },
  "ARGSrdDBurntRoomShelfS": {

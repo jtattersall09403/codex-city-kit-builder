@@ -428,7 +428,7 @@
 "radius": 144.7
 },
 "ARGSrdBurntHouse": {
-"triangles": 12222,
+"triangles": 12236,
 "sheets": [
 "SrChar",
 "SrDark",
@@ -758,9 +758,9 @@
 "middle": [
 -0.4,
 0.3,
-7.5
+6.9
 ],
-"radius": 79.4
+"radius": 79.6
 },
 "ARGSrdDBurntRoomBlock": {
 "triangles": 470,
@@ -1293,9 +1293,9 @@
 "middle": [
 -0.5,
 0.3,
-8.7
+8.4
 ],
-"radius": 79.1
+"radius": 79.3
 },
 "ARGSrdDHullHouseBoat": {
 "triangles": 530,
@@ -1513,33 +1513,33 @@
 "middle": [
 -0.9,
 -0.2,
-14.5
+15.0
 ],
-"radius": 82.3
+"radius": 82.4
 },
 "ARGSrdDHullHouseMatA": {
-"triangles": 832,
+"triangles": 4572,
 "sheets": [
 "SrReed"
 ],
 "middle": [
+-0.1,
 0.2,
-0.0,
-1.6
+0.9
 ],
-"radius": 66.7
+"radius": 69.6
 },
 "ARGSrdDHullHouseMatB": {
-"triangles": 872,
+"triangles": 4984,
 "sheets": [
 "SrReed"
 ],
 "middle": [
-0.3,
--0.0,
-1.6
+0.1,
+0.1,
+0.9
 ],
-"radius": 75.7
+"radius": 78.5
 },
 "ARGSrdDHullHouseMatCobbles": {
 "triangles": 1226,
@@ -6048,11 +6048,11 @@
 "SrReed"
 ],
 "middle": [
-1127.2,
+1092.2,
 -630.0,
 91.4
 ],
-"radius": 190.7
+"radius": 225.4
 },
 "ARGSrdHeadSquare": {
 "triangles": 330,
@@ -6752,7 +6752,7 @@
 "radius": 149.2
 },
 "ARGSrdInBurnt": {
-"triangles": 16034,
+"triangles": 16048,
 "sheets": [
 "SrBlind",
 "SrChar",
@@ -11280,11 +11280,11 @@
 "SrReed"
 ],
 "middle": [
-1012.0,
--573.2,
+977.1,
+-573.3,
 79.5
 ],
-"radius": 105.0
+"radius": 131.3
 },
 "ARGSrdY_Moored": {
 "triangles": 780,
@@ -12280,11 +12280,11 @@
 "SrWood"
 ],
 "middle": [
--14.3,
--61.1,
-30.4
+-37.3,
+98.2,
+10.0
 ],
-"radius": 159.0
+"radius": 153.1
 },
 "ARGSrdY_SpearsRow": {
 "triangles": 923,

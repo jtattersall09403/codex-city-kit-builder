@@ -7,6 +7,7 @@
 Metres; z = 0 is the water or the ground."""
 import fittings
 import handworn
+import mire  # noqa: F401  (adds SrMire)
 import stock
 import weave
 from stock import *  # noqa: F403
@@ -247,14 +248,14 @@ def archweed(half=1.3, rise=1.2, n=90, seed=0, tall=.34, long=.42):
         c = np.array([(.16, .21, .06), (.24, .29, .09), (.11, .14, .05), (.30, .31, .13)])[g.integers(4)]*g.uniform(.6, 1.15)
         if i % 3 == 0:
             r = g.uniform(.035, .10)
-            weave.lump(m, p+V(0, .01, 0), r, MOSS, col=np.minimum(c*3.4, 1), seed=i+seed*100, sides=7, rings=5, rough=.3)
+            weave.lump(m, p+V(0, .01, 0), r, MOSS, col=np.minimum(c*3.0*(1.1, .92, .5), 1), seed=i+seed*100, sides=7, rings=5, rough=.3)
         for _ in range(3):
             q = p+V(g.normal(0, .05), -g.uniform(.01, .05), g.normal(0, .03))
             L, b = long*g.random()**1.5+.06, g.uniform(.006, .014)
             s_ = g.normal(0, .03)
             P = [q, q+V(s_*.5, -.012, -L*.55), q+V(s_, .0, -L)]
             x = V(b, 0, 0)
-            flat(m, [[P[0]-x*.7, P[1]-x, P[1]+x], [P[0]-x*.7, P[1]+x, P[0]+x*.7], [P[1]-x, P[2], P[1]+x]], c*g.uniform(.8, 1.2)*(1., .92, .7))
+            flat(m, [[P[0]-x*.7, P[1]-x, P[1]+x], [P[0]-x*.7, P[1]+x, P[0]+x*.7], [P[1]-x, P[2], P[1]+x]], c*g.uniform(.6, .95)*(1.1, .92, .5))
     return m
 
 
