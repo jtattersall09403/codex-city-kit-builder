@@ -65,6 +65,8 @@ The owner, 1 January 2027: "Should also do grid zooming on their own stills to c
 
 **It must end.** What a player who walks by would see is wrong is cured. What is found only by looking for it is written as small, and waits. Where a round finds as much as the one before, the cause is in a shared surface or piece: cure that once, and not the squares one by one. Do not draw more pictures of what has passed.
 
+**Stand-ins.** Our renderer draws the game's own furniture, loose things, trees and plants as plain bodies of the right size, and the owner sees the real ones. Give the reader the list of them ("these are plain stand-ins for the game's own things: judge where they stand, lie and lean, their size and their reach, never how they look"). What it still says of their looks goes under `small`, beginning `stand-in:`. A wrong pose, a thing that floats or cannot be reached is `wrong` like any other. What the kit itself makes is never a stand-in.
+
 It holds for whatever is made, a kit, a place, a room, a shared piece or a surface. `tools/studied.py check`, and with it every hand-over, refuses a scene or room that was not gone over so, or in which something is still wrong.
 
 ## What is kept
