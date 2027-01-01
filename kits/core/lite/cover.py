@@ -122,13 +122,14 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
     return D
 
 
-def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., seed=0, tint=None, loose=2.2, step=.12, lip=.055, age=0., shag=0.):
+def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., seed=0, tint=None, loose=2.2, step=.12, lip=.055, age=0., shag=0., rolls=0.):
     """Thatch as it is seen from the room under it: one thick coat with the bundles standing out of it, each course come down over the head of the next with a rounded, closed foot, and a few
     stalks that have worked loose. No card and no gap: whoever looks along it sees straw. S and normal: as `thatch` hands them to its `under`.
 
     cuts: where the laths run, as shares of the way from eave to ridge, 0 and 1 included. stock: row `under` (sheets/strand.py). hang + belly: how far it comes down, less than the laths before it stand
     off. loose: stalks a metre of course. age: 0 to 1, the smoke and the years on it: each bundle its own brown, blacker behind the laths and up towards the ridge. shag: 1 hangs
-    tufts of loose straw out of every course and its foot, which is the depth a room sees; 4 triangles a tuft, where a loose stalk is 12, so take loose down to .2. Row `tuft`. About 85 triangles a square metre."""
+    tufts of loose straw out of every course and its foot, which is the depth a room sees; 4 triangles a tuft, where a loose stalk is 12, so take loose down to .2. Row `tuft`. About 85 triangles a square metre.
+    rolls: .8 for a ceiling near the eye, each bundle a round roll with the dark between it and the next: give it points to be round with (sheaf=.22, step=.055, belly=.055, hang=.012), 320 a square metre."""
     g = np.random.default_rng(seed+15)
     shade = (lambda p: 1.) if tint is None else tint
     T = np.array([0., .40, .82, 1., 1.])
@@ -166,6 +167,8 @@ def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., 
         if age:          # its own numbers, so that age 0 lays what it always laid
             h = np.random.default_rng([abs(int(seed)), k, 7]); own = h.uniform(0, 1, len(at))[j]**1.3; up = (d0+d1)/2; brown = np.array([.40, .33, .27])
             C *= (1-age*(.30+.34*own+h.uniform(-.10, .10, n+1)).clip(0, 1)[None, :, None]*(1-brown))*(1-age*.34*up)*(1-age*np.array([.86, .34, 0., -.08, .6])[:, None, None])
+        if rolls:
+            C = C*(1-rolls*(1-np.sin(np.pi*np.clip(q, 0, 1))**.55))[None, :, None]*(1+.18*rolls)
         out = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ N[0] > 0
         m.grid(stock.mat, P, uv, C, True, flip=not out)
         if shag:
