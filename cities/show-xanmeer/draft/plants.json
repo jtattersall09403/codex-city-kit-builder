@@ -13014,7 +13014,7 @@
    -321.3,
    369.43
   ],
-  "tall": 0.46
+  "tall": 0.6
  },
  {
   "id": "sprouts-1",
@@ -13024,7 +13024,7 @@
    -321.3,
    363.83
   ],
-  "tall": 0.46
+  "tall": 0.6
  },
  {
   "id": "StairStreet-seam-205",
@@ -28804,110 +28804,6 @@
   "at": [
    14283.5,
    49.7,
-   343.7
-  ],
-  "tall": 0.65,
-  "wide": 0.9,
-  "fixture": "joint",
-  "why": "it seeded itself where the paving meets the wall"
- },
- {
-  "id": "StairStreet-seam-1740",
-  "kind": "fern",
-  "at": [
-   14149.8,
-   -155.4,
-   343.7
-  ],
-  "tall": 0.45,
-  "wide": 0.9,
-  "fixture": "joint",
-  "why": "it seeded itself where the paving meets the wall"
- },
- {
-  "id": "StairStreet-seam-1741",
-  "kind": "fern",
-  "at": [
-   14304.5,
-   -156.1,
-   343.7
-  ],
-  "tall": 0.45,
-  "wide": 0.9,
-  "fixture": "joint",
-  "why": "it seeded itself where the paving meets the wall"
- },
- {
-  "id": "StairStreet-seam-1742",
-  "kind": "fern",
-  "at": [
-   14336.7,
-   -156.8,
-   343.7
-  ],
-  "tall": 0.45,
-  "wide": 0.9,
-  "fixture": "joint",
-  "why": "it seeded itself where the paving meets the wall"
- },
- {
-  "id": "StairStreet-seam-1743",
-  "kind": "fern",
-  "at": [
-   14473.2,
-   -156.8,
-   343.7
-  ],
-  "tall": 0.45,
-  "wide": 0.9,
-  "fixture": "joint",
-  "why": "it seeded itself where the paving meets the wall"
- },
- {
-  "id": "StairStreet-seam-1744",
-  "kind": "leafy",
-  "at": [
-   14117.6,
-   -154.7,
-   343.7
-  ],
-  "tall": 0.65,
-  "wide": 0.9,
-  "fixture": "joint",
-  "why": "it seeded itself where the paving meets the wall"
- },
- {
-  "id": "StairStreet-seam-1745",
-  "kind": "fern",
-  "at": [
-   14260.4,
-   -158.9,
-   343.7
-  ],
-  "tall": 0.45,
-  "wide": 0.9,
-  "fixture": "joint",
-  "why": "it seeded itself where the paving meets the wall"
- },
- {
-  "id": "StairStreet-seam-1746",
-  "kind": "fern",
-  "at": [
-   14354.9,
-   -158.9,
-   343.7
-  ],
-  "tall": 0.45,
-  "wide": 0.9,
-  "fixture": "joint",
-  "why": "it seeded itself where the paving meets the wall"
- },
- {
-  "id": "StairStreet-seam-1747",
-  "kind": "leafy",
-  "at": [
-   14422.1,
-   -161.7,
    343.7
   ],
   "tall": 0.65,

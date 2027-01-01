@@ -92,6 +92,24 @@
     "Skyrim.esm:10D666",
     "Skyrim.esm:034D22"
    ]
+  },
+  {
+   "id": "brine",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "at": "mat",
+    "side": "left",
+    "gap": 0.14
+   },
+   "why": "brine to put down the cut roots",
+   "pose": [
+    -17.87,
+    -2.4,
+    4.928,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
   }
  ],
  "left_free": [
