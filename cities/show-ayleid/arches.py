@@ -78,7 +78,7 @@ def outside():
     A.riverside(P,ground.sampler("arches"))
     import spans_ay
     spans_ay.fit(P,base)
-    P.zones.append(dict(zone="yard", lo=[2.8, -9.2, G+.045], hi=[10.4, -3., G+2.6]))
+    P.zones.append(dict(zone="yard", lo=[2.8, -9.75, G+.045], hi=[10.4, -3., G+2.6]))
     P.doors.append(dict(slot="ayleid/arches", base="AyOakLeaf", at=[0,-2.53,base], turn=math.pi, to="ArchHouse", says="into the house in the arches"))
     P.doors.append(dict(slot="ayleid/arches/loft", base="AyOakLeaf", at=[9.62,0,TOP], turn=-math.pi/2, to="ArchHouse", says="into the loft"))
     # One pool at the porch serves the two wicks. The lit panes on

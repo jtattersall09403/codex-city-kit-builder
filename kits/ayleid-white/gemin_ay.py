@@ -703,6 +703,9 @@ def recess():
     shoulder=np.clip((abs(joint)-.15)/.64,0.,1.)
     y=-.26+fade*split*(.31+.43*bed)
     y+=fade*shoulder*(.26+.18*np.sin(7*lip+.34*np.cos(x*7)))
+    # Keep both cheeks behind the activation strip up to lintel height.
+    reveal=np.clip((abs(x)-.78)/.37,0.,1.)
+    y-=np.maximum(y-.37,0.)*(1.-reveal)*np.clip((3.12-z)/.46,0.,1.)
     # Above the plug the rift narrows into an unbroken lintel.
     y+=fade*(1-split)*np.clip(z-2.84,0.,1.)*(.25+.28*bed)
     p=np.stack((x,y,z),2)

@@ -143,7 +143,7 @@ def record(scene, P, name, kind, outdoor=None, pieces=None):
     if doors:
         arrival = doors[0]["arrival"]
     elif outdoor == "yard":
-        arrival = r4([5.65, -9.15, lo[2], 0.])
+        arrival = r4([5.65, -9.55, lo[2], 0.])
     elif outdoor == "warden":
         arrival = r4([4.9, 10.56, lo[2], -math.pi/2])
     elif outdoor == "spring":

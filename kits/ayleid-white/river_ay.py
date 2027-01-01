@@ -213,7 +213,7 @@ def drying_rail(span=2.76, high=1.85, seed=3):
     Local x joins post centres. The post axes pass through y=0."""
     from stock import CLOTH
     m = Mesh()
-    y = -.29
+    y = -.185
     for sign in (-1,1):
         x = sign*(span/2+.012)
         craft.member(m,(x,.044,high-.052),(x,y-.07,high-.052),.057,.061,
@@ -414,7 +414,7 @@ def yard(p,x,y,z,*,prefix="",owner="the family",shade=True):
     put("AyRiverShield",windbreak,3.35,2.02)
     for i in (-1,1):
         p.thing(prefix+("west" if i<0 else "east"),"AySmokeBench"+("W" if i<0 else "E"),lambda i=i:seat(i),
-                x+1.93*i,y,z,i*math.pi/2,role="seat",size=(1.6,.46,.44),
+                x+(1.77 if i<0 else 1.93)*i,y,z,i*math.pi/2,role="seat",size=(1.6,.46,.44),
                 why="The family share a bench on either side of the old capital.",
                 tried="The held seats have timber legs that rot in flood water.",owner=owner)
     for row,make,key,offset,top,size in zip(CATALOGUE["people"]["gideon-frontier"]["rooms"]["yard"]["stations"],
