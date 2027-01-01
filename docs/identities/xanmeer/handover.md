@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Street export e40c1e7c succeeded. Reservoir study in studies/reservoir.png. Next build the relief and mechanism families then the landing, WellStair and GateRoom. Camp caps and quarry paving still to cure before handover.
+**In hand** — Relief family in kits/xanmeer-ruin/pictures.py. Next make the separate works and test their pivots, then fit the three views. Handover repairs outstanding.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

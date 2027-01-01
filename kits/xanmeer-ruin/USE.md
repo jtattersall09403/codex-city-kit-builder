@@ -46,3 +46,9 @@ Any place with something older under it: Hixinoag's sunk head, Sunken Grove's ro
 ## Left for the place
 
 A turtle as large as a house, the hands and bearers of The Open Hands, wraxu reliefs, siege ramps, the onyx bath, and all puzzles: the slab's sockets, the jaw bar and the floors that drop are shapes without a working.
+
+## Picture stones
+
+`pictures.tablet(subject, w, h, t=.18, wet=True)` stands on its lower centre, the carved face at y=0 looking towards negative y. Give it a name from `pictures.SUBJECTS`, `tree`, `serpent` or a list of (pigment name, stroke width, points). Points run from (0,0) at lower left to (100,100) at upper right. A zero width closes and fills an outline. Use the palette in `pictures.PIGMENT`. Use separate stones for very detailed scenes. The six examples take both finishes.
+
+Choose `wet=False` for the grey twin. Enable only one twin at the same origin. For a wall set `count` to the number of courses and place `course=i` at i*h/count for i from 0 to count less one. Use `invert=True` for the bottom half of a reflection and `mirror=True` for the other leaf of a gate. Leave a real gap for a submerged door by splitting the wall into panels on either side. `pictures.cut` lays the raised work directly into another mesh.
