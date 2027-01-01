@@ -40,7 +40,7 @@ def trough(L=2.3,d=.76,h=.58):
         block(m,(s*(L-.1)/2,0,-h/2),(.1,d-.16,h),ch=.018)
         m.solid((0,y,(H-h)/2),(L,.08,H))
         m.solid((s*(L-.1)/2,0,0),(.1,d-.16,h))
-        craft.pin(m,(s*.48*L,0,0),(s*(L/2+.27),0,0),.071,look.BRONZE,'bar')
+        engines.spindle(m,(s*.48*L,0,0),(s*(L/2+.27),0,0),.071,look.BRONZE,'bar')
     _band(m,'wave',-.44*L,.44*L,-.19,.185,-d/2-.003)
     return m
 
@@ -98,7 +98,7 @@ def grille(w=1.36,h=1.35,n=7):
     for z in (0,h-.133):
         block(m,(0,0,z),(w,.14,.133),mat='XanMetal',ch=.021)
     for x in np.linspace(.09-w/2,w/2-.09,n):
-        craft.pin(m,(x,0,.08),(x,0,h-.08),.041,look.BRONZE,'bar',sides=8)
+        engines.spindle(m,(x,0,.08),(x,0,h-.08),.041,look.BRONZE,'bar',sides=8)
     m.solid((0,0,h/2),(w,.12,h))
     return m
 

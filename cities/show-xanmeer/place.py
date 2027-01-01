@@ -35,6 +35,7 @@ def stamp(src):
     """What a piece's file and the kit files it calls hold now: a made piece is thrown away when any of them changes."""
     src = Path(src); more = [ROOT/'kits/xanmeer-stone'/f'{n}.py' for n in CALLS.get(src.stem, ('stones', 'outside', 'inside', 'fittings'))]
     if src.stem in ('engines', 'hydraulics'): more.append(ROOT/'kits/xanmeer-ruin/pictures.py')
+    if src.stem == 'hydraulics': more.append(ROOT/'kits/xanmeer-ruin/engines.py')
     if src.stem in ('carved', 'ruins', 'relics', 'fittings', 'lamp'): more += [ROOT/'kits/xanmeer-ruin/carved.py', *sorted((ROOT/'kits/xanmeer-ruin/made').glob('*.npz'))]
     more += [ROOT/'kits/core/lite'/f'{n}.py' for n in ('mesh', 'craft', 'drape', 'cover', 'hearth', 'wares', 'basketry', 'works', 'hollow', 'grown', 'climber')]      # the shared hands it is made with
     return hashlib.sha1(b''.join(q.read_bytes() for q in dict.fromkeys((src, *more)))).hexdigest()[:10]
@@ -108,11 +109,11 @@ class Place:
     def chamber(self, *a, at=(0, 0), **kw):
         for key, f, args, p, yaw in inside.chamber(*a, **kw): self.wall((p[0]+at[0], p[1]+at[1]), (p[0]+at[0]+math.cos(yaw)*args['L'], p[1]+at[1]+math.sin(yaw)*args['L']), p[2], **{k: v for k, v in args.items() if k != 'L'}) if f is inside.wall else self.put(f, (p[0]+at[0], p[1]+at[1], p[2]), yaw, **args)
 
-    def door(self, slot, at, yaw, says, base='Leaf', kind='entry', clear=(1.24, 2.36), arrival=1.25, opens=0.):
+    def door(self, slot, at, yaw, says, base='Leaf', kind='entry', clear=(1.24, 2.36), arrival=1.25, opens=0., leaf=outside.leaf):
         """A door in a wall that looks along yaw (its front, -y, is the side it is seen from). Its leaf hangs in the wall."""
         c, s = math.cos(yaw), math.sin(yaw); out = np.array([s, -c]); w = outside.LEAF[0]; h = np.array(at[:2])-np.array([c, s])*w/2-out*.30
         self.doors.append(dict(slot=slot, base=base, kind=kind, leaves=1, at=[float(v) for v in at], yaw=yaw, says=says, clear=list(clear), hinge=[*np.round(h, 4).tolist(), at[2]+.02], arrival=[*np.round(np.array(at[:2])+out*arrival, 3).tolist(), at[2]], opens=opens))
-        k, _ = piece(outside.leaf, {}); self.refs.append((k, (*np.round(h, 4).tolist(), at[2]+.02), yaw+opens, 1., 'door:'+slot)); self.put(outside.paving, (*(np.array(at[:2])-np.array([c, s])*.80-out*.55), at[2]-.006), yaw, w=1.6, d=.62, seed=3) if at[2] > -50 and self.sill else None
+        k, _ = piece(leaf, {}); self.doors[-1]["model"] = k; self.refs.append((k, (*np.round(h, 4).tolist(), at[2]+.02), yaw+opens, 1., 'door:'+slot)); self.put(outside.paving, (*(np.array(at[:2])-np.array([c, s])*.80-out*.55), at[2]-.006), yaw, w=1.6, d=.62, seed=3) if at[2] > -50 and self.sill else None
 
     @property
     def pieces(self): return {k: MADE[k] for k in {r[0] for r in self.refs}}

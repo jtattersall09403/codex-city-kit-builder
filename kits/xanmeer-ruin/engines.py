@@ -24,9 +24,15 @@ def ring(m, at, r, bar, sides=32, col=1., plane='xz'):
     craft.rope(m,pts,bar,B,'bar',sides=8,col=col,tail=False)
 
 
+def spindle(m,a,b,r,stock,row,sides=10,col=1.):
+    # craft.pin supplies only the upset ends of a hidden nail.
+    craft.rope(m,[a,b],r,stock,row,sides=sides,col=col,tail=False)
+    craft.pin(m,a,b,r,stock,row,sides=sides,col=col)
+
+
 def axle(m, at, r, depth, col=1.):
     a = np.array([0.,depth/2,0.])
-    craft.pin(m,at-a,at+a,r,B,'bar',sides=12,col=col)
+    spindle(m,at-a,at+a,r,B,'bar',sides=12,col=col)
 
 
 def wheel(r=1.32, spokes=8, handles=True):
@@ -119,9 +125,9 @@ def gauge(h=4., marks=8, seed=0):
 
 def lever(length=.76):
     m = Mesh()
-    craft.pin(m,(-.22,0,0),(.22,0,0),.09,B,'bar',sides=12)
-    craft.pin(m,(0,0,0),(0,0,length),.038,B,'bar',sides=10)
-    craft.pin(m,(-.17,0,length),(.17,0,length),.05,B,'bar',sides=9)
+    spindle(m,(-.22,0,0),(.22,0,0),.09,B,'bar',sides=12)
+    spindle(m,(0,0,0),(0,0,length),.038,B,'bar',sides=10)
+    spindle(m,(-.17,0,length),(.17,0,length),.05,B,'bar',sides=9)
     for s in (-1,1):
         craft.bind(m,(s*.1,0,length),(1,0,0),.049,5,look.REED,.009)
     m.solid((0,0,length/2),(.11,.11,length))
@@ -160,7 +166,7 @@ def gate_leaf(w=1.55,h=3.25,d=.27,subject='serpent',right=False,wet=True,ports=F
     for z in (.07,h-.17):
         block(m,(s*w/2,0,z),(w,.05+d,.10),ch=.013,mat=METAL)
     for z in (.25,h-.25):
-        craft.pin(m,(0,0,z-.21),(0,0,z+.21),d*.56,B,'bar',sides=12)
+        spindle(m,(0,0,z-.21),(0,0,z+.21),d*.56,B,'bar',sides=12)
     x = s*w*.79
     axle(m,np.array((x,-d/2-.06,1.28)),.066,.22)
     ring(m,(x,-d/2-.18,1.13),.17,.024,18)
@@ -197,4 +203,23 @@ def spikes(w=1.55,n=5,length=.82):
     for x in np.linspace(-w*.42,w*.42,n):
         m.lathe(METAL,(x,0,0),[(.077,0),(.06,.12),(.045,length*.7),(.0,length)],9,.9)
     m.solid((0,0,0),(w,.2,.2))
+    return m
+
+
+def leaf_bossed():
+    """The ordinary plank door with the furniture pinned into the leaf."""
+    import outside
+    m = outside.leaf()
+    w,h,t = outside.LEAF
+    for s in (-1,1):
+        for z in (.485,1.265,2.015):
+            for x in (.09,.28,w-.28,w-.09):
+                axle(m,np.array((x,s*t*.71,z)),.038,.055)
+            block(m,(.14,s*t*.75,z-.094),(.22,.042,.188),ch=.019,mat=METAL)
+        x = w-.24
+        block(m,(x,s*t*.76,.78),(.24,.05,.45),ch=.031,mat=METAL)
+        axle(m,np.array((x,s*.128,1.09)),.071,.17)
+        ring(m,(x,s*.184,.954),.143,.023,24)
+        for z in (.83,1.17):
+            for a in (-.08,.08): axle(m,np.array((x+a,s*.099,z)),.024,.03)
     return m

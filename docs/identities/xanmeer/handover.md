@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Reservoir first square readings 88, 90, 96. Repair the quay stair returns, line and inner door in reservoir.py. Spare models tested with alternates.py. Interior pictures in progress. Camp and quarry repairs remain.
+**In hand** — New painter, quay stair, hinged bronze door and exposed axle shafts in reservoir.py and engines.py. Redraw outside and check GateRoom cistern and throat. Camp and quarry repairs remain.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

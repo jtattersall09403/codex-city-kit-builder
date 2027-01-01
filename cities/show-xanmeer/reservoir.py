@@ -34,10 +34,13 @@ def apron(w=8.,h=2.,d=3.):
     return m
 
 
-def painter(L=2.3):
+def painter(L=1.57):
     m = Mesh()
-    craft.rope(m,[(0,0,0),(.32,.18,-.44),(.37,L*.54,-.69),(.37,L,-.79)],
-               .028,look.REED,tail=False)
+    path = [(.21*math.cos(a),.21*math.sin(a),.031*a) for a in np.linspace(-4.,0.,18)]
+    for v in np.linspace(0,1,18):
+        path.append((.21+(L-.21)*v,v,-.55*v-.24*math.sin(math.pi*v)))
+    path.extend([(L+.064,1.04,-.68),(L-.036,1.018,-.72),(L-.045,.98,-.48)])
+    craft.rope(m,path,.036,look.REED,tail=False)
     return m
 
 
@@ -58,7 +61,7 @@ def outdoors():
         P.put(outside.newel,(s*4.29,-16.06,1.22),panel='serpent')
         P.put(outside.wall_creeper,(s*8.7-1.65,-10.74,.12),L=3.3,h=1.16,seed=4+s)
         for j in range(2):
-            P.put(outside.wall_creeper,(s*(8.2-1.5*j)-1.81,-8.02+2.74*j,1.31+2.55*j),
+            P.put(outside.wall_creeper,(s*(8.2-1.5*j)-1.81,-8.02+2.74*j,1.72+2.55*j),
                   L=3.64,h=2.05,full=.83,seed=34+j+s)
     P.put(apron,(0,-13.56,4.39),w=7.66,h=3.19,d=2.73)
     P.put(wells.lining,(0,-13.74,6.46))
@@ -70,14 +73,14 @@ def outdoors():
         P.put(outside.pier,(s*4.15,-12.55,4.85),w=.71,h=3.64,core=True,seed=2)
         P.put(outside.wall_creeper,(s*3.1-.78,-13.99,7.69),L=1.49,h=1.2,seed=41+s,full=.9)
         for j in range(3):
-            P.put(outside.wall_creeper,(s*(12.-2*j)-1.79,-10.72+j*2.74,.11+2.55*j),
+            P.put(outside.wall_creeper,(s*(12.-2*j)-1.79,-10.72+j*2.74,(.065 if j==0 else 1.66+2.55*(j-1))),
                   L=3.62,h=1.18 if j==0 else 2.11,seed=51+3*s+j,full=1.0)
         for j in range(2):
             P.put(outside.newel,(s*(12.7-1.9*j),-9.8+j*2.74,1.22+2.55*j),w=.65,h=.8,panel='maze')
         for j in range(2):
             x = s*(15.8-j*2.46)
             P.put(outside.pier,(x,-10.14+2.74*j,1.22+j*2.55),w=1.17,h=2.55,core=True)
-            P.put(outside.wall_creeper,(x-1.02,-10.98+2.74*j,2.19+j*2.55),L=2.15,h=1.62,seed=10+s+j)
+            P.put(outside.wall_creeper,(x-1.02,-10.98+2.74*j,2.12+j*2.55),L=2.15,h=1.62,seed=10+s+j)
             P.put(wells.ribbon,(x-.63,-10.77+2.74*j,3.09+j*2.55),L=1.26)
         P.put(outside.pier,(s*5.16,-10.99,1.22),w=1.74,h=6.42,core=True)
         P.put(wells.deck,(s*5.08-1.24,-12.36,8.15),w=2.48,d=3.42,thick=.58)
@@ -103,24 +106,29 @@ def outdoors():
         P.put(outside.pier,(x,-14.75,1.22),w=.65,h=3.22)
     P.put(wells.deck,(-.95,-13.76,4.98),w=1.9,d=2.94,thick=.55)
     P.wall((-3.84,-11.52),(3.84,-11.52),4.98,3.54,doors=((3.84,),))
-    P.door('well',(0,-11.52,4.98),0.,'into the well stair')
+    P.door('well',(0,-11.52,4.98),0.,'into the well stair',leaf=engines.leaf_bossed)
+    P.put(outside.flags,(-.92,-13.81,5.004),w=1.84,d=2.22,seed=19)
     for s in (-1,1):
+        P.put(outside.pier,(s*1.05,-11.97,4.98),w=.51,h=2.87,core=True)
+        P.put(wells.ribbon,(s*1.05-.26,-12.24,7.16),L=.52)
         x = s*2.38
         P.put(apron,(x,-12.66,8.48),w=2.87,h=4.12,d=1.24)
         P.put(fittings.firebowl,(s*1.7,-15.58,1.22))
     # A separate landing and submerged causeway lead up to the island.
     P.put(apron,(-5.8,-35,.56),w=7.,d=6.,h=5.)
     P.put(wells.deck,(-9.3,-35,.59),w=7.,d=6.)
-    P.put(outside.flight,(-5.2,-29.01,-.61),PI,w=2.05,h=1.2,down=.63)
+    P.put(outside.flight,(-5.2,-29.01,-.61),PI,w=2.05,h=1.2,down=.63,cheeks=0)
+    for x in (-6.47,-3.93):
+        P.put(outside.newel,(x,-29.31,.54),w=.47,h=.58,panel="maze")
     P.put(water.ridge,(-5.2,-27.24,-.54),L=4.02)
     for x in (-8.48,-3.03):
         P.put(outside.mooring,(x,-29.44,.59))
-    P.put(boat,(-.17,-28.12,-.05),.12,dry=True)
-    P.put(painter,(-3.03,-29.44,1.1),0.,L=1.01)
+    P.put(boat,(1.12,-28.12,-.05),.12,dry=True)
+    P.put(painter,(-3.03,-29.44,1.1),0.,L=1.57)
     P.put(outside.kerb,(-8.97,-34.69,.59),PI/2,L=5.07,h=.45)
     P.put(ruins.roots,(-9.,-32.,-1.43),PI/2,h=2.46,wide=2.5,trunk=True)
     P.plants.append(dict(id='jetty-tree',at=[-8.37,-32.,.68],kind='tree',tall=10.2))
-    P.views = {'by the boat':((-5.78,-32.63,2.25),(-.2,-12.,3.48),21),
+    P.views = {'by the boat':((-4.93,-33.96,2.19),(-.2,-12.,3.48),21),
                'up the steps':((-.96,-19.5,1.63),(0,-13.36,4.72),16),
                'through the eye':((-.73,-15.15,6.51),(.15,-11.86,6.22),15)}
     return P
