@@ -108,8 +108,8 @@ class Relief:
 # ---- the tool
 class Piece:
     """name; solid; lo, hi: a box that holds it; tris; fine; colour; cells: a dict name -> (size, squash) of scales to lay, given to fine and colour as k[name]; open_: 'foot' leaves out what stands on the ground, 'back' what lies against a wall
-    at the largest y; grid: metres of the mesh it is cut from; most: how far `fine` may move the surface; cell: its place on the sheet; finish: called with the triangles before they are laid out."""
-    def __init__(self, name, solid, lo, hi, tris=3000, fine=None, colour=None, cells=None, open_=None, grid=None, most=.05, cell=None): self.__dict__.update(locals())
+    at the largest y; grid: metres of the mesh it is cut from; most: how far `fine` may move the surface; cell: its place on the sheet; calm: 3 where folds are steeper than a solid's distance may be, so that a texel finds the skin in short steps and no speckle stands in them; finish: called with the triangles before they are laid out."""
+    def __init__(self, name, solid, lo, hi, tris=3000, fine=None, colour=None, cells=None, open_=None, grid=None, most=.05, cell=None, calm=1): self.__dict__.update(locals())
 
 
 def many(f, *A, step=25000):
@@ -180,7 +180,7 @@ def _texels(P, N, U, size):
 def _look(p, S, T, P, N):
     """What the sheet shows at points P of the light mesh, whose normals are N: (normal in space, colour)."""
     f = p.solid; P = P.astype('f4'); N = N.astype('f4'); near = P.copy()
-    for _ in range(5): near -= np.clip(f(near), -.03, .03)[:, None]*N                       # down to the solid itself
+    for _ in range(5*p.calm): near -= np.clip(f(near), -.03, .03)[:, None]*N/p.calm                       # down to the solid itself
     def grad(F, Q, e):
         g = 0.
         for s in ((1, -1, -1), (-1, -1, 1), (-1, 1, -1), (1, 1, 1)): s = np.array(s, 'f4'); g = g+s*F(Q+s*e)[:, None]
