@@ -773,3 +773,7 @@ The revised bank drew 93 overall and 91.27 over eleven squares. This supersedes 
 ### 02:21 UTC · Last bank pass before delivery
 
 The earlier measurement of 31 percentage points over 9 h 11 min gives about 3.38 points an hour. Since the 9 percent report at 00:47 the estimate is 5.3 points spent. This is an estimate, with a reserve for a full build, tests and verification. Chose a verified delivery of all six scenes over leaving one final geometry change without a matching export. The 132 tests and both Gemin routes passed again. Left the four drowned stair approaches clear. The final combined export is running.
+
+### 02:25 UTC · Fourth outside reading at 2,560 pixels
+
+Inspected the whole and six paired sheets. Gemin rose to 94 overall and 93.27 over eleven squares. A4 rose from 84 to 92 and C3 from 89 to 93. The latest weak patch is now low on the approach. C1 at 87 shows the pointed waterline ledge, C4 at 89 the exposed bed and C2 at 90 the smooth tread rims. No definite broken placement. Keep the two paths, chimes and approved chamber. Preserve the current geometry while the final verification runs. Arches and ArchHouse remain in the review set with their existing furnishings. Their close readings are still owed.

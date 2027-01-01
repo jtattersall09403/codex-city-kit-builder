@@ -2,7 +2,7 @@
 
 Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
-**Review handover, 31 December.** All six scenes and all six rooms are included. [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md) and [Vanua Nen](../../../cities/show-ayleid/progress/vanua.md). [Visit Gandranen](../../../cities/show-ayleid/progress/gandranen.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where independent scores are short. The register stays in work.
+**Review handover, 1 January.** All six scenes and all six rooms are included. [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md) and [Vanua Nen](../../../cities/show-ayleid/progress/vanua.md). [Visit Gandranen](../../../cities/show-ayleid/progress/gandranen.md). [Visit Gemin](../../../cities/show-ayleid/progress/gemin.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where independent scores are short. The register stays in work.
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `e1801a2d000a0a52c0f686f3eb19b9ed9fb02437` and export `80ae41fae3f5e4277d30e977fc83dbc02b48a5f0`. Pin the export with the script. The ordinary take command only follows the current export head.
 
@@ -18,7 +18,7 @@ The clean build and full test suite passed on the repaired ridge at b3662c20f. A
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre, Aransel, Vanua Nen and Gandranen pairs pass.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. Nine spaces pass, including the theatre, Aransel, Vanua Nen and Gandranen pairs and the Gemin interior.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
@@ -30,12 +30,12 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
 | [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
-| [gemin](studies/close/gemin.json) | 93 | 91.27 | Third reading. A4 at 84 for straight strips of moss. Break up the roots and the gravel bed. The revised oblique view was read as basic for thin left edges and repeated growth. |
+| [gemin](studies/close/gemin.json) | 94 | 93.27 | Fourth reading. C1 at 87 for the smooth pointed ledge at the water. C4 at 89 for fine gravel. C2 at 90 for the regular moss on the tread rims. Keep the new root forks and smooth approach. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 96 | 95.58 | Passed. The bend in the rail scored 91. The smooth apron closed the gap in the floor carving. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-The crest, chimes and fringe have been changed and tested. The last joint export and reading are in progress. Preserve the nine cleared spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+Next, fix the low ledge and tread wear at Gemin. Leave the 205 mm maximum step on the warden approach intact. Review the outside at full width again before proceeding to the Arches. Preserve the nine cleared spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
 
 ## Rebuild and draw
 
