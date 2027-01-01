@@ -19,9 +19,20 @@ FINISH = dict(stone='iwstone', brick='iwbrick', rose='iwrose', lime='iwlime'); K
 WARM = np.array([1., .985, .95])
 
 
+WET = [None]                                                                 # the height of the water a scene stands in: its walls are green and dark to a hand over it
+
+
 def weathered(m, foot=0., sills=(), **k):
     from lite import weather
-    return weather.apply(m, T.CLIMATE, KINDS, foot=foot, sills=sills, **k)
+    m = weather.apply(m, T.CLIMATE, KINDS, foot=foot, sills=sills, **k) or m
+    if WET[0] is not None:
+        for n in ('iwstone', 'iwdress', 'iwbrick'):
+            if n not in m.parts: continue
+            out = []
+            for P, U, C, N in m.parts[n]:
+                P = np.asarray(P, float); C = np.array(C, float); z = P[..., 2]-WET[0]; t = np.clip(1-(z-.06-.14*np.sin(P[..., 0]*1.7+P[..., 1]*1.3)-.07*np.sin(P[..., 0]*5.1))/.62, 0, 1)[..., None]; C = C[..., :3]*(1-t)+C[..., :3]*np.array([.44, .58, .34])*t if C.ndim == P.ndim else C; out.append((P, U, C, N))
+            m.parts[n] = out
+    return m
 
 
 _T = []
@@ -91,6 +102,8 @@ def wall(long, high, thick=1.1, holes=(), finish='stone', inside='brick', top=No
         for i in range(nx):
             z = max([Z[j+1] for j in range(nz) if K[i, j]] or [foot])
             if z < high-.05 and z > -.2 and g.random() < .8: stone(m, (xm[i], g.uniform(.15, t-.15), z+.04), (g.uniform(.30, .62), .34, .26), seed*50+i, flat=True, jag=.07)
+            if z < high-.05 and z > -.2:
+                for _ in range(int(g.integers(1, 3))): w_ = g.uniform(.24, .52); block(m, (xm[i]+g.uniform(-.07, .07), g.uniform(.2, max(.25, t-.2)), z-.03), (w_, g.uniform(.3, .5), g.uniform(.16, .42)), yaw=g.uniform(-.5, .5), seed=int(g.integers(999)), skip='b', jag=.05, arris=.06, col=g.uniform(.62, 1.0)*WARM)
             if z < high-.05 and z > .2 and g.random() < .5: block(m, (xm[i]+g.uniform(-.1, .1), .18-g.uniform(0, .08), z-.02), (g.uniform(.34, .7), .42, g.uniform(.18, .34)), yaw=g.uniform(-.12, .12), seed=i, skip='b', jag=.04, arris=.05, col=g.uniform(.8, 1.08)*WARM)
     return m
 
@@ -348,6 +361,42 @@ def range_(w=12.6, d=5.6, high=3.5, seed=0, doors=(3.2, 9.4), windows=(1.2, 5.2,
     m.solid((0, 0, high+.9), (w*.8, d*.5, 1.2)); return weathered(m)
 
 
+def slated(m, seed=0, size=(.36, .30), lost=.03, tone=(.60, .63, .68)):
+    """Lays every sheet of painted slate in m again in slates of their own: courses that lap, each stone its own shade and a little askew, a few slipped, more gone toward a broken edge. What lay there is left as the boards under them."""
+    import shapely as sh
+    from scipy.spatial import cKDTree
+    rows = m.parts.pop('iwslate', []); g = rnd(seed, 141)
+    if not rows: return m
+    V = np.concatenate([np.asarray(r[0], float).reshape(-1, 3, 3) for r in rows]); N = np.cross(V[:, 1]-V[:, 0], V[:, 2]-V[:, 0]); A = np.linalg.norm(N, axis=1); V, N = V[A > .06], (N/np.maximum(A, 1e-9)[:, None])[A > .06]; key = np.round(np.arctan2(N[:, 1], N[:, 0])/(math.pi/2)).astype(int) % 4
+    for k in np.unique(key):
+        T_ = V[key == k]; n = craft.unit(N[key == k].mean(0)); dn = craft.unit(np.array([0, 0, -1.])+n*n[2]); ax = np.cross(dn, n); ax = craft.unit(ax); o = T_.reshape(-1, 3).mean(0); S = np.stack(((T_-o)@ax, (T_-o)@dn), -1); W_ = sh.unary_union([sh.Polygon(t).buffer(.012) for t in S]); tree = cKDTree(S.mean(1)); off = ((T_.mean(1)-o)@n); x0, y0, x1, y1 = W_.bounds; w, h = size; edge = W_.buffer(-.34)
+        m.tris('iwwood', T_, [[(p[0]/2., W.v('board1', .1+.8*((p[1]/.5) % 1))) for p in t] for t in S], .36)
+        P = lambda u, v, up: o+ax*u+dn*v+n*(up+float(off[tree.query((u, v))[1]]))
+        for j in range(int(math.ceil((y1-y0)/h))+1):
+            v1 = y1-j*h+.03; v0 = v1-h*1.55                              # from the eave up: the foot of each lies on the two below
+            for i in range(int(math.ceil((x1-x0)/w))+1):
+                u0 = x0+(i-.5*(j % 2))*w; u1 = u0+w; c = sh.Point((u0+u1)/2, v1-h*.5)
+                if not W_.contains(c): continue
+                near = not edge.contains(c)
+                if g.random() < (lost*5 if near else lost): continue
+                e, sk, dr = .006, g.uniform(-.014, .014), g.uniform(-.008, .014)+(.10 if g.random() < (.14 if near else .03) else 0); lift = .050+g.uniform(0, .014); q = [P(u0+e, max(v0, y0)+dr, .012), P(u1-e, max(v0, y0)+dr, .012), P(u1-e+sk, v1+dr, lift), P(u0+e+sk, v1+dr, lift)]; c_ = g.uniform(.58, 1.10)*np.array(tone)*(np.array([.86, 1.0, .78]) if g.random() < .12 else 1); a, b = g.uniform(0, 1, 2)
+                T.facing(m, 'iwdress', q, n, [(a, b), (a+w/BAY, b), (a+w/BAY, b+.1), (a, b+.1)], c_); T.facing(m, 'iwdress', [q[3], q[2], q[2]-n*.028, q[3]-n*.028], dn, None, c_*.34)
+    return m
+
+
+def hoarding(long=4.2, high=1.35, seed=0, out=.62):
+    """A timber walk hung on the face of a broken wall with hurdles before it: struts, joists, planks, posts of unlike height, wattle between them. Its zero is the walk's top on the wall's face; it stands out to -y."""
+    from lite import cover
+    m = Mesh(); g = rnd(seed, 151); n = max(2, round(long/1.45)); X = np.linspace(.1, long-.1, n+1)
+    for i, x in enumerate(X):
+        craft.member(m, (x, .22, -.13), (x, -out-.16, -.12), .13, .15, W, 'beam0', seed=i, col=.62); craft.member(m, (x, .06, -1.12), (x, -out+.02, -.20), .11, .12, W, 'beam1', seed=i+4, col=.60); block(m, (x, .05, -1.32), (.28, .26, .20), arris=.05, seed=i, skip='', col=.8); t = high+g.uniform(-.05, .32); craft.member(m, (x, -out-.02, -.22), (x+g.uniform(-.03, .03), -out-.05, t), .095, .095, W, 'beam1', seed=i+9, col=.70); craft.bind(m, (x, -out-.03, .36), (0, 0, 1), .075, 4, F, .014); craft.bind(m, (x, -out-.04, high*.86), (0, 0, 1), .075, 4, F, .014)
+    cover.boards(m, (-.12, -out-.02), (1, 0), (0, 1), long+.24, out+.02, .0, W, wide=.21, thick=.045, seed=seed, over=.05)
+    for i, (a, b) in enumerate(zip(X, X[1:])):
+        if i == n-1 and n > 2: [craft.member(m, (a-.1, -out-.10, z), (b+.12, -out-.10, z+g.uniform(-.06, .1)), .035, .19, W, f'board{k}', seed=k, col=.74) for k, z in enumerate((.18, .46, .78))]; continue
+        cover.wattle(m, (a+.05, -out-.04), (b-.05, -out-.04), .06, high*g.uniform(.82, 1.0), F, W, gap=.36, seed=seed+i, ragged=.14, broken=.12)
+    m.solid((long/2, -out/2, -.05), (long, out, .1)); m.solid((long/2, -out-.04, high/2), (long, .1, high)); return m
+
+
 def covered(w, d, rise, fallen=0., seed=0, cover='iwslate'):
     """The workings' hipped roof in slate or round tile, with a ridge of half-round tiles and, in tile, a row of them along each eave."""
     m = T.roof(w, d, rise, fallen, seed)
@@ -359,6 +408,7 @@ def covered(w, d, rise, fallen=0., seed=0, cover='iwslate'):
         a, b = np.array(a, float), np.array(b, float); u = craft.unit(b-a); s = craft.unit(np.cross(u, (0, 0, 1))); v = np.cross(s, u); v = v if v[2] > 0 else -v; A = np.linspace(-.1, math.pi+.1, n+1); R = [[p+s*q*r*math.cos(x)+v*r*q*math.sin(x) for x in A] for p, q in ((a, .88), (b, 1.06))]
         for i in range(n): T.facing(m, 'iwdress', [R[0][i], R[0][i+1], R[1][i+1], R[1][i]], s*math.cos((A[i]+A[i+1])/2)+v*math.sin((A[i]+A[i+1])/2), None, clay*c)
         c_ = b+v*.0; [T.facing(m, 'iwdress', [c_, R[1][i], R[1][i+1]], u, None, clay*c*.35) for i in range(n)]
+    if cover == 'iwslate': slated(m, seed)
     gone = lambda x: (x/h*.5+.5) > 1-fallen-.12 if fallen else False
     run = [(-rl, 0, rise-.03), (rl, 0, rise-.03)]; hips = [[(sx*rl, 0, rise-.03), (sx*(h+ov), sy*(e+ov), -.38)] for sx in (-1, 1) for sy in (-1, 1)]
     for a, b in (run, *hips):

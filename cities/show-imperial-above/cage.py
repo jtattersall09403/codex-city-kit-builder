@@ -61,6 +61,16 @@ def outside():
     half = .62/5.45; a = SPIN-half; d.put(watch.cagegate, P(a, 5.45, UP+.03), SPIN+Q+1.9, name='CageLeaf', section='swing')
     w = 2.3; d.put(stone.steps, (w/2*-1, -6.02-15*.30, 0), Q, high=UP, wide=w, run=.30, both=True)
     for s in (-1, 1): d.put(stone.rail, (0, 0, 0), pts=((s*(w/2-.1), -10.07, .35), (s*(w/2-.1), -6.35, UP)), name=f'StepRail{"LR"[s > 0]}', section='iron')
+    # what is left of the drum's battlements, outside the bars, and a flagged landing before the steps
+    m = Mesh(); g = np.random.default_rng(17); nm = 22
+    for i in range(nm):
+        a = math.tau*(i+.5)/nm
+        if abs((a+Q+math.pi) % math.tau-math.pi) < .27 or i in (6, 13): continue
+        hh = .62 if g.random() > .22 else .30; r_ = 6.10; w_ = math.tau*r_/nm*.58; [vault.block(m, P(a+(q-.5)*w_*.5/r_*1.0, r_, UP+.0), (w_*.5-.006, .34, hh*.55), yaw=a+Q, arris=.035, jag=.01, seed=i*2+k, skip='b', col=g.uniform(.66, .98)*stone.WARM) for k, q in enumerate((0, 1))]
+        if hh > .5: vault.block(m, P(a, r_, UP+hh*.55), (w_*.96, .33, hh*.42), yaw=a+Q, arris=.035, jag=.012, seed=i+50, skip='', col=g.uniform(.66, .98)*stone.WARM); vault.block(m, P(a, r_, UP+hh*.97), (w_+.08, .44, .09), yaw=a+Q, arris=.03, jag=.008, seed=i+90, skip='', col=g.uniform(.74, 1.)*stone.WARM)
+        m.solid(P(a, r_, UP+hh/2), (w_, .34, hh), a+Q)
+    d.own('CageMerlons', stone.weathered(m))
+    m = Mesh(); stone.flagged(m, [(-1.75, -12.0), (1.75, -12.0), (1.75, -10.35), (-1.75, -10.35)], .075, None, .92); m.solid((0, -11.2, -.05), (3.5, 1.7, .25)); [vault.block(m, (s*1.90, -11.95+(j+.5)*.56, -.12), (.30, .55, .34+.03*(j % 2)), arris=.05, jag=.015, seed=j+5*(s > 0), skip='b', col=.85*stone.WARM) for s in (-1, 1) for j in range(3)]; [vault.block(m, (s*1.92, -10.15, -.1), (.52, .52, 1.05), arris=.05, jag=.012, seed=3+s, skip='b', col=.9*stone.WARM) or vault.block(m, (s*1.92, -10.15, .95), (.66, .66, .14), arris=.04, seed=5+s, skip='', col=.95*stone.WARM) for s in (-1, 1)]; [m.solid((s*1.92, -10.15, .5), (.52, .52, 1.1)) for s in (-1, 1)]; d.own('CageLanding', stone.weathered(m))
     # the well of the stair: four walls of stone, a flight, an oak door at its foot
     m = Mesh(); L = 3.3; c0 = WC-WU*L/2; out = WC/np.linalg.norm(WC); ya = math.atan2(WU[1], WU[0]); q = Mesh(); q.add(stone.steps(2.4, 1.26, .262, seed=3), (0, 0, 0), 0)
     n = 12

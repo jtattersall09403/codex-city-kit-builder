@@ -124,9 +124,6 @@ def hungnet(seed=0, w=2.2, d=1.3, drop=.55):
 
 
 def boat(l, b, d, *a, **k):
-    """`works.boat` with its bottom boards laid, so that no water shows in it: an oval floor a hand over the keel."""
-    from lite import works
-    m = works.boat(l, b, d, *a, **k); z = .17; n = 5
-    for i in range(n):
-        y0, y1 = (-.5+i/n)*b*.74, (-.5+(i+1)/n)*b*.74; L_ = lambda y: l*.43*math.sqrt(max(.05, 1-(y/(b*.44))**2)); e = .006; v0, v1 = W.v(f'board{i % 4}', .04), W.v(f'board{i % 4}', .96); P_ = [(-L_(y0), y0+e, z), (L_(y0), y0+e, z), (L_(y1), y1-e, z), (-L_(y1), y1-e, z)]; m.quad('iwwood', *P_, [(p[0]/2.4, v0 if j < 2 else v1) for j, p in enumerate(P_)], .55+.06*(i % 3))
-    return m
+    """`works.boat` with its bottom boards laid, so that no water shows in it: a floor a hand over the keel."""
+    from lite import cover, works
+    m = works.boat(l, b, d, *a, **k); cover.boards(m, (-l*.34, -b*.30), (1, 0), (0, 1), l*.68, b*.60, .17, W, wide=.19, thick=.03, col=.62, over=.0); return m

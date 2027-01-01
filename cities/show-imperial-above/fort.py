@@ -18,6 +18,7 @@ def shape(X, Y):
 
 
 def outside():
+    stone.WET[0] = WATER          # every wall here stands in the lake
     d = Space('fort-yard', 'The flooded yard', 'works', 'the garrison', 'a cold Legion forge with its anvil on the island, iron under the fallen roof, and the way up to the captain\'s room', outside=True); d.shape = shape; h = lambda x, y: float(shape(np.array([[x]]), np.array([[y]]))[0, 0])
     gate = d.put(stone.gatehouse, (0, GY, 0), w=GW, d=GD, high=10.6, gate=(3.0, 4.1), lift=2.5, niche='e', side_door='w', seed=3)
     # the curtains, their walks at 5.2, the two corner towers: one whole, one torn open to its floors
@@ -68,6 +69,9 @@ def outside():
     for s in 'nesw': [d.leave(f'bare-{z}{s}', f'zone:{z}', 'open to the yard', wall=s) for z in 'BI']
     V = SCENE['views']; keep = ((-21, -21, 21, 20, 0), (-3, -36, 3, -20, .5)); land.green(d, shape, 120, 42, 9, views=V, wet=(-.75, .9), min_r=0, tall=(.6, 1.7), clear=keep, kinds=('reed', 'reed', 'fern', 'leafy', 'reed', 'shrub'))
     land.wood(d, shape, [(-24, -20), (-27, -8), (-25, 6), (-22, 20), (-8, 23), (4, 24), (16, 22), (24, 12), (26, -1), (24, -24), (-24, -31), (16, -35), *land.ring_of_trees(54, 27, 74, 12, lambda x, y: not (abs(x) < 24 and y < -18), 4.4)], 9, (14, 22), .85, V)
+    fy = GY-GD/2+1.; gf = GY-GD/2; d.own('FortTide', growth.tide([(-14.6, fy, 0, -1), (-4.3, fy, 0, -1)], WATER, 1), section='green'); d.own('FortTide1', growth.tide([(4.3, fy, 0, -1), (14.6, fy, 0, -1)], WATER, 2), section='green'); d.own('FortTide2', growth.tide([(-4.2, gf-.1, 0, -1), (-1.9, gf-.1, 0, -1)], WATER, 3), section='green'); d.own('FortTide3', growth.tide([(1.9, gf-.1, 0, -1), (4.2, gf-.1, 0, -1)], WATER, 4), section='green'); d.own('FortTide4', growth.tide([(4.3, fy+1.7, 0, 1), (14.6, fy+1.7, 0, 1)], WATER, 5), section='green'); d.own('FortTide5', growth.tide([(-4.2, GY+GD/2+.1, 0, 1), (-1.8, GY+GD/2+.1, 0, 1)], WATER, 6), section='green'); d.own('FortTide6', growth.tide([(1.8, GY+GD/2+.1, 0, 1), (4.2, GY+GD/2+.1, 0, 1)], WATER, 7), section='green')
+    d.put(stone.hoarding, (GW/2+1.1, fy, 3.55), long=4.3, seed=2, section='timber')
+    stone.WET[0] = None
     return d
 
 

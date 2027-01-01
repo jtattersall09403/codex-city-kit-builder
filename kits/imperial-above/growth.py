@@ -28,6 +28,18 @@ def creeper(T, foot, out, wide=3., high=4., seed=0, loose=1.):
     return m
 
 
+def tide(path, z=0., seed=0, every=.24, out=.05, long=(.10, .34), wide=(.22, .42)):
+    """Weed along a wall's foot where the water comes: short tufts hanging from the joints to the surface. path: points (x, y) along the wall's face, each with the way the wall looks (x, y, nx, ny)."""
+    from lite.mesh import Mesh; from lite import cover; import numpy as np
+    m = Mesh(); g = np.random.default_rng([seed, 88]); P = []
+    for a, b in zip(path, path[1:]):
+        a, b = np.array(a, float), np.array(b, float); L = float(np.hypot(*(b-a)[:2])); n = max(1, round(L/every))
+        for i in range(n):
+            if g.random() < .22: continue
+            q = a+(b-a)*((i+g.uniform(0, 1))/n); P.append((q[0]+q[2]*out, q[1]+q[3]*out, z+g.uniform(.05, .30)))
+    cover.moss(m, P, 'iwmoss', seed=seed, long=long, wide=wide, col=np.array([.50, .66, .34])); return m
+
+
 def roots(wide=2.2, high=3.4, seed=0, r=.085, every=.55, round_=None, low=.05):
     """Living roots that have come through at the wall's head and grip it down to the floor: thick ones few, fine ones many, moss on their backs. On a wall at y = 0 that looks to -y; round_: the radius of a round room, whose wall bends toward the eye at both sides."""
     from lite import grown; from lite.mesh import Mesh; from looks import R; import math, numpy as np
