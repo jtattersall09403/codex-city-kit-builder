@@ -116,9 +116,10 @@ def plate(m, P, stock, row='bone', skip=None, out=None, metres=None, col=1., ton
             m.quad(stock.mat, *q, uv, c)
 
 
-def skin(m, P, stock, row='bone', skip=None, out=(0, 0, 1), tone=1., up=1.):
+def skin(m, P, stock, row='bone', skip=None, out=(0, 0, 1), tone=1., up=1., even=False):
     """One unbroken skin over a bent grid of points P[i, j]: a skull, a coat, a mask. Its light is smooth, and the row runs on over many cells, turned back only where its own width
-    is used up, so no cell shows. tone: a colour, or one for each point [i, j, 3]; skip(i, j): a cell left open; out: which way it faces, or a function of a point; up: how much of the row's width to use before it turns."""
+    is used up, so no cell shows. tone: a colour, or one for each point [i, j, 3]; skip(i, j): a cell left open; out: which way it faces, or a function of a point; up: how much of the row's width to use before it turns.
+    even: the row is laid by the length of each line of points, not by their mean, and turns back cell by cell: for a grid whose cells differ much, where the mean would draw the grain out."""
     P = np.asarray(P, float)
     n, k = P.shape[:2]
     a, b = np.gradient(P, axis=0), np.gradient(P, axis=1)
@@ -136,6 +137,13 @@ def skin(m, P, stock, row='bone', skip=None, out=(0, 0, 1), tone=1., up=1.):
     u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=-1).mean(1))]/stock.metres
     C = np.broadcast_to(np.asarray(tone, float), P.shape) if np.ndim(tone) else np.full(P.shape, float(tone))
     C = np.clip(C, 0, 1)
+    if even:
+        from scipy.ndimage import gaussian_filter1d as soft
+        Q = soft(soft(P, 6., axis=0, mode='nearest'), 6., axis=1, mode='nearest')          # by the form as a whole: each bump's own length would shear the row
+        la, lb = np.linalg.norm(np.diff(Q, axis=0), axis=-1), np.linalg.norm(np.diff(Q, axis=1), axis=-1)
+        U = soft(np.vstack([np.zeros((1, k)), np.cumsum(la, 0)]), 2., axis=1)/stock.metres
+        W = np.hstack([np.zeros((n, 1)), np.cumsum(lb, 1)])
+        W = soft(W-W[:, k//2][:, None], 2., axis=0)/(stock.tall(row)*.94)+.5
     for i in range(n-1):
         for j in range(k-1):
             if skip and skip(i, j):
@@ -143,6 +151,13 @@ def skin(m, P, stock, row='bone', skip=None, out=(0, 0, 1), tone=1., up=1.):
             q = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]
             if s < 0:
                 q = q[::-1]
+            if even:
+                w_ = np.array([W[e] for e in q])
+                t_ = np.floor(w_.mean())
+                w_ = np.clip(w_-t_, 0, 1)
+                w_ = 1-w_ if int(t_) % 2 else w_
+                m.quad(stock.mat, *(P[e] for e in q), [(U[e], float(stock.v(row, .03+.94*a_))) for e, a_ in zip(q, w_)], np.array([C[e] for e in q]), [N[e] for e in q])
+                continue
             m.quad(stock.mat, *(P[e] for e in q), [(u[e[0]], v[e[1]]) for e in q], np.array([C[e] for e in q]), [N[e] for e in q])
 
 

@@ -146,8 +146,8 @@ def plaster(seed=91):
     return c, h.astype('f4'), .07, m
 
 
-def rock(seed=111):
-    """The fresh and the old break of the hill, for the cut."""
+def rock(seed=111, picks=1.):
+    """The fresh and the old break of the hill, for the cut. picks: how clear the slanting marks of the picks are; near 0 for a wall that has been rubbed by those who live against it."""
     det, hd = grain('rock_05')
     d2, h2 = grain('quarry_wall')
     k = ease(noise(seed, 2, 12), -.4, .8)
@@ -155,7 +155,7 @@ def rock(seed=111):
     bend = noise(seed + 6, 2, 10) * 1.1
     pick = np.maximum(0, np.sin(46 * x + 30 * y + bend)) ** .6 * ease(noise(seed + 7, 5, 30), -.5, .6)      # slanting pick marks, where the break is fresh
     big = noise(seed + 4, 2, 14, 1.8)
-    h = .010 * hd * (1 - k) + .012 * h2 * k + .024 * big + .0055 * pick * (1 - k)
+    h = .010 * hd * (1 - k) + .012 * h2 * k + .024 * big + .0055 * picks * pick * (1 - k)
     c = _stone(seed + 20, det * (1 - k) + d2 * k, .5 * (1 - k) + .5 * noise(seed + 1, 3, 20) - .2, .15)
     c = mix(c, UMBER, .55 * ease(-cavity(h.astype('f4'), 9), .3, 1.3))
     c = mix(c, PALE * 1.15, .35 * ease(cavity(h.astype('f4'), 5), .3, 1.2) * (1 - .6 * k))

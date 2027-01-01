@@ -94,15 +94,15 @@ def laid(m, at, yaw, S, long=.74, r=.20, col=1., tie=None, seed=0, under=None, r
     P = np.array(P); P[-1, :, 0] += long*(.022*np.sin(4*A+p0)+.014*np.sin(7*A+2*p0)); P[-1, :, 1:] *= (1+.16*np.sin(5*A+p0))[:, None]; P[:, -1] = P[:, 0]; P[..., 1] += .05*long*np.sin(P[..., 0]/long*3+p0); c, s = math.cos(yaw), math.sin(yaw); W = P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])+np.asarray(at, float)
     if under is not None: low = np.array([[under(*p[:2]) for p in q] for q in W]); W[..., 2] = np.maximum(W[..., 2], low+.004)
     sh = np.clip(.52+1.25*(P[..., 2]/(1.5*r)), .45, 1.04); sh[-3:] = np.maximum(sh[-3:], .9); _lay(m, W, S, row, col, None, wrap=True, shade=sh, deep=.9)
-    for i, o in ((0, -1), (-1, 1)): q = W[i]; mid = q.mean(0)-np.array([c, s, 0])*o*(.11 if o > 0 else 0)*long; e = [q[:-1], q[1:]]; t = np.array([[a, b, mid] for a, b in zip(*e)]); t = t if np.cross(t[0, 1]-t[0, 0], t[0, 2]-t[0, 0]) @ np.array([c, s, 0])*o > 0 else t[:, ::-1]; m.tris(S.mat, t, np.broadcast_to(np.array([[.3, float(S.v(row, .4))], [.31, float(S.v(row, .4))], [.305, float(S.v(row, .42))]]), (len(t), 3, 2)), .55*_rgb(col) if o < 0 else np.where((np.abs(t-mid) < 1e-9).all(-1)[..., None], .12, .72)*_rgb(col))      # the mouth is dark only in its depth
+    for i, o in ((0, -1), (-1, 1)): q = W[i]; mid = q.mean(0)-np.array([c, s, 0])*o*(.11 if o > 0 else 0)*long; e = [q[:-1], q[1:]]; t = np.array([[a, b, mid] for a, b in zip(*e)]); t = t if np.cross(t[0, 1]-t[0, 0], t[0, 2]-t[0, 0]) @ np.array([c, s, 0])*o > 0 else t[:, ::-1]; m.tris(S.mat, t, np.broadcast_to(np.array([[.3, float(S.v(row, .4))], [.31, float(S.v(row, .4))], [.305, float(S.v(row, .42))]]), (len(t), 3, 2)), .55*_rgb(col) if o < 0 else np.where((np.abs(t-mid) < 1e-9).all(-1)[..., None], .30, .78)*_rgb(col))      # the mouth is dark only in its depth
     if tie is not None: craft.bind(m, W[8].mean(0), np.array([c, s, 0]), .21*r, 3, tie, .008, 7)
 
 
-def stack(m, at, yaw, S, rows=3, wide=3, col=1., tie=None, seed=0, r=.20, long=.74):
-    """Full sacks in courses, each lying in the hollow of two and sagging into it."""
+def stack(m, at, yaw, S, rows=3, wide=3, col=1., tie=None, seed=0, r=.20, long=.74, flip=True):
+    """Full sacks in courses, each lying in the hollow of two and sagging into it. flip: some lie the other way about; without it every tied mouth is at the far end, to a wall."""
     g = np.random.default_rng([abs(int(seed)), 61]); c, s = math.cos(yaw), math.sin(yaw); at = np.asarray(at, float)
     for i in range(min(rows, wide)):
-        for j in range(wide-i): x, y = g.normal(0, .03), (j-(wide-i-1)/2)*2.12*r+g.normal(0, .012); laid(m, at+[c*x-s*y, s*x+c*y, i*1.20*r], yaw+g.normal(0, .07)+(math.pi if g.random() < .4 else 0), S, long*g.uniform(.94, 1.05), r*g.uniform(.95, 1.05), _rgb(col)*g.uniform(.84, 1.08), tie, seed*31+i*7+j)
+        for j in range(wide-i): x, y = g.normal(0, .03), (j-(wide-i-1)/2)*2.12*r+g.normal(0, .012); laid(m, at+[c*x-s*y, s*x+c*y, i*1.20*r], yaw+g.normal(0, .07)+(math.pi if g.random() < .4 and flip else 0), S, long*g.uniform(.94, 1.05), r*g.uniform(.95, 1.05), _rgb(col)*g.uniform(.84, 1.08), tie, seed*31+i*7+j)
 
 
 def cushion(m, at, w, d, h, S, yaw=0., col=1., seed=0, row='linen', dent=.3, n=10, hem=False, slump=0.):
