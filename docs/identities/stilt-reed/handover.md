@@ -2,7 +2,7 @@
 
 Ten of 17 passed including WeirHouse and PostHouse (97 / 96.9). Full inherited build complete in cities/show-stilt-reed/draft.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
-Harbour and RoofHouse inspections saved. Finish inherited reads in wide.py for Vault, RoseHouse, HullHouse, bone-post and SkullRoom. Then fix harbour.py slip, haul rope and quay, then RoofHouse stove clearance.
+Last inherited inspection in hand (bone-post). Next repair harbour.py and extra.py (haul rope, sledge, quay), RoofHouse flue, RoseHouse hanging, Vault gate, lime and nets, HullHouse cask and SkullRoom cloak. See studies/own for squares.
 
 The opening and house import tests below now pass. The 1.7 m hearth test measures
 15,482 triangles before the scene divides it into parts and tints up to 1.315 in

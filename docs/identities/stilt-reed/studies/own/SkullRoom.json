@@ -1,0 +1,205 @@
+{
+ "renders": [
+  "SkullRoom.jpg",
+  "SkullRoom-room-front.jpg"
+ ],
+ "renders_sha": [
+  "e6146dc48fb92d75e55bc51df4cfd3b9abd88ff439838d23352cd3220d0f6bc6",
+  "38a1109e013590a60788d2630e02cf065277f369d84b9255597fb198c7ed315f"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 93,
+   "says": "Cracks in the crown, hanging trophies, woven mats and detailed lashings carry well. The hides lack fine grain and gathers under tension, the repairs repeat across the aisle and the cloak crosses the bed rail."
+  },
+  {
+   "render": 2,
+   "score": 91,
+   "says": "The reverse angle shows convincing ribs, deep side folds and a carefully hollowed seat. The end wall has much less relief and fastening detail than the study hides. The cot rail breaks through the drape."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Sloping hide panels joined at a three-way seam with heavy twisted stitches.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Square repair under the scalloped, cracked bone arch above the trophy rail.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Rope loops around the knobbly ridge and pits in the ceiling above the rack.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Patch over a laced slit and two converging runs of heavy stitches.",
+   "wrong": [],
+   "small": [
+    "Patches and long bright slits line up almost exactly across the room, making the two repairs look duplicated."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Cloudy red-brown hide and a loose row of cord loops down to the log.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Rolled headrest and lashed cot below a snapped spur, dangling bones and a low hearth.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Split shield, green face and helmet hanging over a chest, dish and candlelit supper.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Bottle and cup against a marbled skin with coarse stitches along its edges.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Lashed foot of the cot, taut skin under the lifted end of a red cover.",
+   "wrong": [],
+   "small": [
+    "The foot edge of the cloak holds an unusually high arch above the hide."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Red cloak hanging over the pale cot rail beside a gappy woven mat.",
+   "wrong": [
+    "The pale bed rail breaks through the middle of the red fold. The cloth continues below the exposed wood on the outside of the rail."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Hollowed bony stool on frayed reeds, crossed trestle legs and uneven floorboards.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Cord wraps around the trestle by stacked logs and the edge of a basket.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Bright square patch with dark thread loops beneath the big top seam.",
+   "wrong": [],
+   "small": [
+    "Part of the top edge of the patch disappears into the wall between stitches."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Wrinkled hide pulled against a pitted bone arch with heavy stitches.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Rope slings under the cracked central ridge and a pale lintel below.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Deep folds in the lining and a seam running up the side.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Riveted helmet in the foreground and a candle, mug and food by the laced slit.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Bottle, mug and blade on planks above a basket and the log ends.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Broad hide infill around pale doorposts and a leaf with horizontal stitching.",
+   "wrong": [],
+   "small": [
+    "The broad infill around the doorway has little relief or edge fastening compared with the side panels."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Veined hide, pinched folds and cord fastenings just over the logs.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Helmet rim near chest and a bound pair of crossed table legs.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Dished seat with irregular prongs on coarse weave, small basket beyond.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Two mats and the cot rail showing through the draped red cloth.",
+   "wrong": [
+    "The same pale rail cuts out through the cloak in several places along the aisle side of the cot."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Blanket folds across a skin bed with a bound corner close to the log.",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The two views cover the room from opposite ends. One shows the trophy rack, fire and head of the bed, the other the entrance, foot of the bed and back of the table. Together they show both walls, crown, floor and furnishings at close range."
+}

@@ -1,0 +1,203 @@
+{
+ "renders": [
+  "HullHouse.jpg",
+  "HullHouse-room-bow.jpg"
+ ],
+ "renders_sha": [
+  "cd98e566a927fe95662b06747fb1d719643d0a7eccdd304e0c56761901b88931",
+  "7ce4c6af2cfb1d11c5137a57f44a60770c4e9a9b2a84145f3d06665f0e977b64"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 94,
+   "says": "Full and layered, with open nets, distinct ribs, pegged clothes and patched dividers. Smoother pipe and brick faces, less relief in bedding and floor weave, and simpler skins on hanging food leave a small gap."
+  },
+  {
+   "render": 2,
+   "score": 93,
+   "says": "Strong hammock weave, lashings and overlapping household gear. The cask breaks through the hammock, the reverse of the curtains has very regular folds, and the aisle boards show less wear than in the study."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Pegged hull boards, broad curved rib and banded flue elbow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Two open diamond mesh bags sagging around loose orange and yellow fruit under the cross timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Herbs, fish and strings of bulbs knotted onto a suspended rail near the lamp",
+   "wrong": [],
+   "small": [
+    "Bulbs have visible polygon edges in enlargement."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Broken turquoise paint on pegged boards and a curving timber over the rope bar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Rusty pipe bends past a slatted vent and enters the brick stove",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Pegged clothes on a sagging line above the covered berth, patched divider, port and loaded shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Hammock and rope post beside looped patchwork divider, low berth, louvers and spare line",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Three turns of cable tied off on pegs against worn ribs and strakes",
+   "wrong": [],
+   "small": [
+    "The three cable ends hang at very similar angles."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Kettle over split embers in stone surround with brick backing and flanged pipe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Irons, stacked sticks, scattered chips on cobbles, stool and fringed runner by the bed",
+   "wrong": [],
+   "small": [
+    "Cut ends of the sticks are nearly black."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Iron strap over trestle planks and woven bedside runner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Sea chest between rib, runner and coil with approach clear",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Dark curved frames against flecked ceiling planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Lamp over the passage with hanging fish and lines beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Tied mesh sacks against curving planks, with wash behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Light catching a broad rib above the shutter lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Worn paint between ribs, slatted shutter and curtain pole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Woven hammock lashed to post beside looped curtain and chest, door beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Braced door, washing, stool, kettle and folded sailcloth seen from behind",
+   "wrong": [],
+   "small": [
+    "A few small triangular spots on the reverse of the patches."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Slatted light in thick frame set between curved timbers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Hooped cask full of pale lumps beside the red and ivory woven hammock",
+   "wrong": [
+    "The near lip of the open cask cuts through the bound edge and patterned cloth of the hammock."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Bound hammock edge and foot of low berth against planked passage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Small chest and bottle on work surface beside curtain and mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Curtain edge, lashing behind, timber feet and floor",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The opposite ends give overlapping views of both berths, the table, passage, stove, gear and shelving, including the reverse sides of both curtains and the occupied space beside the hammock."
+}

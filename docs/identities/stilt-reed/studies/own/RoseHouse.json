@@ -1,0 +1,296 @@
+{
+ "renders": [
+  "RoseHouse.jpg",
+  "RoseHouse-room-counter.jpg",
+  "RoseHouse-room-above.jpg"
+ ],
+ "renders_sha": [
+  "ba63e88b1a1ec06ee6692e4e2ee7e8f3f3ab6ebe934e01bbfa3c96005f238737",
+  "91c806b7ff5a664817669db15023c9fce45736704e3beca280e1ac8cdf9d7a6a",
+  "187bba7a97a5da9c74c86224b13f28178ffe0f6148fd54053eaf1f1a5f412cd9"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "The carved folds, curls and worn niche, padded seat, layered rugs, hooked goods and open stair match the study in depth. A few shells and the rolled rug lose finer texture."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "Weathered timbers, turned balance and linked chains, wall finish and tied treasures hold up close. The metal is more evenly bright and the weave more regular than in the study."
+  },
+  {
+   "render": 3,
+   "score": 93,
+   "says": "The thatch, lashings, plaster and boarding hold up to the study. The sill breaking through a prominent textile spoils its depth and how it hangs."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Ceiling boards on dark beams, cracks in salmon plaster beside the bolted knee and web",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Iron hooks, cords of fluted shells and gourds among dark feathers in front of the lamp",
+   "wrong": [],
+   "small": [
+    "The palest shells show little relief from the back."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Ceiling joists and stair head, bundle on a twisted cord above a hanging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Iron straps and bolts around a curved brace with fine spider threads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Painted green fret and exposed brick beside the rope-bound post and carved head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Draped bust in pitted masonry by the blind, balance and goods over woven diamonds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Bookshelf and wall textile behind urn, turned newel and open steps with carpet rolls beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Lashed timber beside the slatted shade and stair ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Riveted corner straps and hasp on trunk with pottery on its lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Bordered floor textile beside a straw crate and counter facing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Indented red cushion between turned pins beside worn treads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Nested mitred gold frames and tied carpet with the spiral showing at its end",
+   "wrong": [],
+   "small": [
+    "The pattern softens at the near bend of the rug roll."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Stair string and end grain of treads beneath the ceiling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Rope around hanging bones, shell and gourd with feathers farther back",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Lantern over the shop under the hanging goods and joists",
+   "wrong": [],
+   "small": [
+    "The bottom of the gourd has a visible polygonal point."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Strings of small shells and gourd beside a close view of woven screen",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Window behind the stair, worn paint band and exposed brick",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Steps past empty frames and rolled textile under a shelf of pottery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Plank door and slatted blind behind linked chains, trays and turned shaft of scales",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Side of woven panel bound to upright beside the books",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Large jar edge by wall cracks and dark floorboards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Back of counter with lower shelf over planking and space for stool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Tray, coins, pale curved object over the foot of balance on planked counter",
+   "wrong": [],
+   "small": [
+    "The pale loose piece straddles the scale base awkwardly."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Binding around edge of tightly woven panel at counter end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Thatch below lashed timbers over worn terracotta fret and suspension cord",
+   "wrong": [],
+   "small": [
+    "The hanging cord apex lacks a visible nail."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Lamp under dense thatch, faded painted border and short hanging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Individual straws and tied cross poles over broken plaster and draped cord",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Lashed roof corner meets two walls with a faded painted band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Fringed brown and ochre diamond hanging beside cracked plaster and sill",
+   "wrong": [
+    "The wooden window sill sticks through the lower right portion of the large diamond hanging by the foot of the bed."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Slatted blind, sill and edge of cloth over the foot of the bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Bedhead and armour stand beside cabinet with book and candles below the window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Open wall by stair with cracks, base brick and bound corner post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Goods on reed table beside the chair back",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Chair and bed legs planted on weathered boards with space between",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Floorboard ends and framing at open stair with urn visible below",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Treads between stringers by the wall with rolled rugs visible downstairs",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The shop view covers the counter front, niche, stock, seat and stair. The reverse view shows the counter fittings, ceiling, entry and stair underside. The bedroom view covers the upper floor, stair opening, walls, furnishings and roof."
+}
