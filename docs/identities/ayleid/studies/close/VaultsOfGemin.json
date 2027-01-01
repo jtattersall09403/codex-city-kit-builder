@@ -1,0 +1,217 @@
+{
+ "leave": "No permanent source of light. A visitor carries the torch.",
+ "study_sha": "ef4c29792d7e19caecfd3468a9f171322f82683bacea2624dba488c04856263b",
+ "renders": [
+  "the-listening-room.jpg",
+  "at-the-turn.jpg",
+  "from-the-drop.jpg",
+  "falling-water.jpg",
+  "the-low-hum.jpg",
+  "the-cistern.jpg",
+  "the-vault-at-the-foot.jpg",
+  "the-guide.jpg",
+  "listening.jpg",
+  "the-pipes.jpg",
+  "the-rest.jpg",
+  "the-hollows.jpg",
+  "grooved.jpg",
+  "the-foot-rings.jpg",
+  "turning.jpg",
+  "the-cup.jpg",
+  "the-warning.jpg"
+ ],
+ "renders_sha": [
+  "58ca6f8d1d1f184cdcf578de8c875df7054762f485043079eb147d85174b1594",
+  "1b6792dcd0067e13bdc76f72347dc46b350b6c690868bd89346c6eae9ef9ef7a",
+  "f83edd176fca65ed96811324dd2c1a93c7941a64d8136106fcce394dc7b03b74",
+  "2415977762d2a5d2c4f7dd0980f08216d251305630ff0470736b08c6be882bcd",
+  "e17fece57deea209426227ad8ca4073cbc0ff6b7efcf0820e7a09ada77e64bc3",
+  "8267eff73ef4ff75a15acb31108cea98205457fe2a42266d68afb63160b0c347",
+  "a4469e21d1f8fa7a7d908b86610a15723015f2485c5524235a95dd4c2394d8e2",
+  "374cda32151570c697028d170f57178fb58d8e7671b924431bce17ed89576851",
+  "63b2736961d501d3d060ce0cfa19177e8b5d5405b5dd8ae55d6cccea6d333893",
+  "99e43174b7fdbafcfd20d3370164ffe5f35ff38028c64c7b85bcb77193e48fb9",
+  "01a674f88a80a2c01bf14c262da005c244a3d72c6dc3f1cf3d013a6f8c0ed402",
+  "fdb2efabeb2e9fa48a3433b9fd2058bcf813f4dfd74fa4146f9f6d5bfe7352d1",
+  "b27a853f58979e01d366ff63c4779061a1f771cf988b04f4d38697964dfdabfc",
+  "afe304dc1736c114b8c79e28cf48599ecae16ed8482a0a5340e44314014335db",
+  "f745d56d8f1d6a3ac7418426848af114675db5b575b9088a5e3d5f16a0bbc41e",
+  "ba83e6c90d9f92990107efc89bf97af21d9db09e25f417b75f7ba70af6547468",
+  "0edb18edfbfa15dfe8553b23b2c9dbd4d44aee9b9e25361933911679e086dee9"
+ ],
+ "whole": {
+  "says": "The vaulted shell, deep varied hollows, collared pipes, seat and carved paths form a complete room. The study shows richer local wear on the guide and seat and more resolved joins in the floor carving. Light, water, atmosphere and free plants excluded.",
+  "score": 92
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Broken lip and rough face above the long recess",
+   "ours": [
+    7,
+    1,
+    10,
+    5
+   ],
+   "render": 4,
+   "there": "The niche has a wavering brow beneath a pocked and streaked face.",
+   "says": "The study has more chipped relief along the lip and directional erosion down the face.",
+   "score": 87
+  },
+  {
+   "square": "A2",
+   "shows": "Wall turning up into the vault above an arched opening",
+   "ours": [
+    2,
+    0,
+    6,
+    5
+   ],
+   "render": 3,
+   "there": "A rolling ceiling blends into the arched pipe recess and adjoining hollows.",
+   "says": "Comparable sculpting and depth, with fine branching seams across our crown.",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "Uneven vault over pipe heads and circular hollow",
+   "ours": [
+    0,
+    0,
+    5,
+    5
+   ],
+   "render": 9,
+   "there": "A low uneven roof folds down over thick rims and staggered pipe tops.",
+   "says": "Comparable surface variation and depth, with a stronger distinction between the rims and roof in ours.",
+   "score": 96
+  },
+  {
+   "square": "A4",
+   "shows": "Varied deep round hollows pierced through a curved face",
+   "ours": [
+    2,
+    0,
+    10,
+    8
+   ],
+   "render": 12,
+   "there": "Deep bowls of different diameters with rough throats and battered surrounds.",
+   "says": "Ours resolves even the backs and lower lips of the hollows with distinct erosion.",
+   "score": 99
+  },
+  {
+   "square": "B1",
+   "shows": "Pitted wall with mineral trails meeting a rounded rail",
+   "ours": [
+    0,
+    2,
+    3.5,
+    6
+   ],
+   "render": 4,
+   "there": "A broad recessed channel has a pitted face and a gently rippling lower rail.",
+   "says": "The study has more local variation from vertical mineral build-up to scuffed rail.",
+   "score": 88
+  },
+  {
+   "square": "B2",
+   "shows": "Guide turning toward the recessed opening along a curved wall",
+   "ours": [
+    0,
+    3,
+    5.5,
+    6
+   ],
+   "render": 7,
+   "there": "A recessed guide follows the curve and ends beside a deep niche.",
+   "says": "The study carries the projecting guide more fully around the bend. Our channel has depth but a simpler cut end.",
+   "score": 90
+  },
+  {
+   "square": "B3",
+   "shows": "Nested narrow raised rings around a flat centre",
+   "ours": [
+    0,
+    3,
+    10,
+    10
+   ],
+   "render": 14,
+   "there": "Nested convex bands rise around a worn central stone with a ribbed outer border.",
+   "says": "Comparable depth and material contrast. Our border adds another scale of carving.",
+   "score": 97
+  },
+  {
+   "square": "B4",
+   "shows": "Curved seat with rolled front and a raised return",
+   "ours": [
+    1,
+    4,
+    9,
+    10
+   ],
+   "render": 11,
+   "there": "A rounded back sweeps into a thick seat on a curved stone foot.",
+   "says": "Study has richer wear along the front lip and a more fully sculpted end. Ours has a convincing hollow in the seat.",
+   "score": 90
+  },
+  {
+   "square": "C1",
+   "shows": "Battered round guide edge and undercut",
+   "ours": [
+    0,
+    0,
+    8,
+    4
+   ],
+   "render": 16,
+   "there": "The pale round moulding changes thickness along the wall.",
+   "says": "Study shows finer scratches, pits and wear across its crown. Our grain is more uniform.",
+   "score": 86
+  },
+  {
+   "square": "C2",
+   "shows": "Closely spaced ridges worn down into the walking surface",
+   "ours": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "render": 17,
+   "there": "Bowed bars between raised borders meet the field of warning studs.",
+   "says": "Ours has more distinct profiles, similarly worn crests and a well defined transition to studs.",
+   "score": 96
+  },
+  {
+   "square": "C3",
+   "shows": "Two grooved runs meeting across a smooth narrow wedge",
+   "ours": [
+    0,
+    3,
+    6,
+    10
+   ],
+   "render": 13,
+   "there": "Two straight tracks enter the radial strip. At the near entry transverse bars pass through the radial ribs and leave short stubs.",
+   "says": "Study keeps each groove distinct. Our crossing has a visible step in the border and crowded partial ridges.",
+   "score": 78
+  },
+  {
+   "square": "C4",
+   "shows": "Plain worn floor between grooved strip, bench and wall",
+   "ours": [
+    0.8,
+    3,
+    5,
+    6
+   ],
+   "render": 15,
+   "there": "Scuffed stone extends from the bench foot to the carved track.",
+   "says": "Comparable subtle mottling, curved boundary and clean contact at the foot.",
+   "score": 95
+  }
+ ],
+ "whole_sha": "e3874d58a6eef5ecce23bfc7182ab31d98fa592eca7592738d11198077652a6e"
+}

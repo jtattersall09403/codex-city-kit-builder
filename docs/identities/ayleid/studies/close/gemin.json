@@ -1,0 +1,204 @@
+{
+ "leave": "Leave space on the bank for the occasional warden.",
+ "study_sha": "f498ed965182d6556aa114a655541e39360b0f61ea8f03dd585b47818b74a048",
+ "renders": [
+  "at-the-cleft.jpg",
+  "two-slabs-on-the-marsh.jpg",
+  "under-the-slabs.jpg",
+  "the-way-out.jpg",
+  "the-stone-teeth.jpg",
+  "the-carved-bank.jpg",
+  "leaning-bed.jpg",
+  "at-the-water.jpg",
+  "waterline.jpg",
+  "among-the-ferns.jpg",
+  "tilted-courses.jpg",
+  "the-wet-flank.jpg",
+  "marks-on-the-tread.jpg"
+ ],
+ "renders_sha": [
+  "a4c20e63d7d5cde578d020af4fc1ddc815ac9dc1556a5e05661a5ebf1ae46472",
+  "c60a6a1da2e14184423d0bc97df360ddf8849809409c2ce29ebef14948eb2c9c",
+  "a2a88da397c2804175f740c451601888209cf378cbe0b4b270e8c722babc14c6",
+  "16799add95ce33c5b74f3083b54cfe3017ca2478d9064cdb180a427ac5620fa0",
+  "287406cdc9ceac488bca06a51b502989125660a5788ff3d843d26e751d7f8960",
+  "777d6e1a56908e6c7ef824a0777891f037e61e915239f4e90bff958a71bc0862",
+  "a3615bd8ceff6ee3645f8395ba186f54ca690d0acd0bb2408bee4592a8e4984f",
+  "99cff138e3820c006167c0b8e9f31714bc6a1eedc15049fc06213fd1ae33a58a",
+  "ba434ac63ddbb400c3089772ca6af8eedd495043496954bc10317497a2fc1879",
+  "9b644c9e89ccc7d2286ef282a4635eb2b7c36644cb035931a7f812d12a72c446",
+  "66355ca1e506556e740d23cccf64cf6d66ecc9d5d75e62749026433f17303159",
+  "95117dc56dfaeb808af3c71de04a9afbab529fc0d460657e544e4df221f5f8af",
+  "661434506d1d7ea770e27945a4d72a65783ba4f4b59e9e21178684a0180458dd"
+ ],
+ "whole": {
+  "score": 90,
+  "says": "The split, receding steps and high banks have convincing scale and depth. The worked faces and marked treads reward inspection. Repeated hanging tufts, smooth strips between ribs and a ruler-straight bank edge beside the right cords leave less varied transitions than in the study. The open bank for the warden, free plants, water, lighting and distance are excluded."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Tree canopy, mist and distant woodland.",
+   "ours": null,
+   "render": 1,
+   "there": "No built subject.",
+   "says": "Free trees and atmosphere are excluded.",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "Climbing vegetation on the sloping upper shoulder and a sliver of rough rock.",
+   "ours": [
+    5,
+    0,
+    9,
+    5
+   ],
+   "render": 12,
+   "there": "Layered stone shoulders with deep cuts, climbing patches and drooping fronds.",
+   "says": "Strong relief matches the study, with less interwoven fine growth at the crest.",
+   "score": 92
+  },
+  {
+   "square": "A3",
+   "shows": "Pitted flutes and deep holes on the upper split slab.",
+   "ours": [
+    6,
+    2,
+    10,
+    9
+   ],
+   "render": 7,
+   "there": "High sharp flutes with deep sockets and chipped overlapping arrises.",
+   "says": "The depth and changing profiles compete well. The study has more small pits between large cavities.",
+   "score": 95
+  },
+  {
+   "square": "A4",
+   "shows": "Overhanging layered shelves dripping with fine growth.",
+   "ours": [
+    2,
+    2,
+    6,
+    7
+   ],
+   "render": 11,
+   "there": "Multiple recessed courses carry trailing roots and long green bunches.",
+   "says": "Good undercuts and coverage. Roots recur at similar intervals and the hanging ends have less varied thickness and branching.",
+   "score": 86
+  },
+  {
+   "square": "B1",
+   "shows": "Low courses taper into the marsh under tussocks.",
+   "ours": [
+    0,
+    6,
+    4,
+    9
+   ],
+   "render": 2,
+   "there": "Broad descending stone tongues run out into grass beside the bank.",
+   "says": "The slope is clear but wide bare planes and a long even seam lose the small fractured strata at the toe.",
+   "score": 86
+  },
+  {
+   "square": "B2",
+   "shows": "Inclined ledges run into the upright bed with drapes of moss at the join.",
+   "ours": [
+    4,
+    4,
+    9,
+    10
+   ],
+   "render": 12,
+   "there": "A notched ledge meets a deep rib with hanging clumps and small plants down the joint.",
+   "says": "Substantial depth and an intricate joint. Large unbroken upper planes and similar tassels make the ledge less rich.",
+   "score": 90
+  },
+  {
+   "square": "B3",
+   "shows": "Lower fluted jamb with eroded sockets and vegetation at the outer edge.",
+   "ours": [
+    1,
+    3,
+    6,
+    10
+   ],
+   "render": 6,
+   "there": "Hollowed bosses, flaking patches, intersecting bevels and plants in deep channels.",
+   "says": "The carved facets and weathered recesses give comparable richness at several scales.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "A fern grows from the open seam of a stone shelf.",
+   "ours": [
+    4,
+    3,
+    7,
+    9
+   ],
+   "render": 10,
+   "there": "Fern fronds rise between ledges under curtains of growth.",
+   "says": "Dense layered growth, though its junction with the shelf has less undercut and fine moss than the study.",
+   "score": 89
+  },
+  {
+   "square": "C1",
+   "shows": "Ragged low stone apron with reeds in its fissures.",
+   "ours": [
+    1,
+    7,
+    3,
+    8.5
+   ],
+   "render": 2,
+   "there": "Low stone lips with thin shoots in an open crack and trailing growth over the end.",
+   "says": "The broken end is convincing but the long upper lip has less chipping and encrustation.",
+   "score": 88
+  },
+  {
+   "square": "C2",
+   "shows": "Thick rounded stepping stones with rough broken rims and encrusted sides.",
+   "ours": [
+    0,
+    2,
+    7,
+    10
+   ],
+   "render": 13,
+   "there": "Rounded tread with worn concentric markings, a scalloped perimeter and moss across the rim.",
+   "says": "The marks add detail that balances the smoother side. The moss patches have unusually distinct outlines.",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "Three narrow worn stone cords following the approach past loose stones.",
+   "ours": [
+    6,
+    4,
+    10,
+    10
+   ],
+   "render": 5,
+   "there": "Three thick irregular cords bend toward the jamb, with visible joints and mottled surfaces.",
+   "says": "The profiles vary well, but wear is fairly uniform across the three and little debris or growth catches in their gaps.",
+   "score": 90
+  },
+  {
+   "square": "C4",
+   "shows": "Pebble scatter below the lowest broken ledge.",
+   "ours": [
+    0,
+    8,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "Rounded, streaked stones sit in a loose bank of smaller pieces.",
+   "says": "Well modelled larger stones. Fewer fine sizes and less moss wedged between them than in the study.",
+   "score": 88
+  }
+ ],
+ "whole_sha": "a997a40f6ad403255c7d563fdd8c970f936ff3cd01ff5a715e523ba0e206b7a0"
+}
