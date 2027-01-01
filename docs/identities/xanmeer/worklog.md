@@ -66,3 +66,4 @@
 - The 1.3 m narrowing doorway let a swimmer see the edge of its reveal inside the 1.5 m passage. Returned the jamb into the tunnel with the same lean and laid a continuous sill under each joint.
 - The regular groups read as straps. Varied their number and scale, carried a continuous trail from the trunk to the water side, and swept the bends over the lip. Four crowns and the trail cost 12486 triangles together.
 - The rectangular growth margins came from the sampled grid. Displace the boundary, bury thin edges and give the matching stair slope two irregular moss skins. The two stair pieces built at 892 and 734 triangles.
+- WaterHall furnished with zero faults after the return jambs, root trail and stair growth. Check the movement space using rebuilt collision.

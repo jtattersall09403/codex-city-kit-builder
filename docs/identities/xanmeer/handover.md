@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall second round in temple.py, ruins.py and halls.py. Verify room records and seven views after the return stones and moss. Then fresh readers.
+**In hand** — WaterHall second records passed. Rebuild and run layout.py show-xanmeer WaterHall --again, then read the new views against the first repair.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
