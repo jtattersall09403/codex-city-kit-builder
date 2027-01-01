@@ -9,29 +9,29 @@
   "WaterHall-the-way-under-the-ledge.jpg"
  ],
  "renders_sha": [
-  "ea675ca64314c9f190ed1e66c977fce00194b8d1863bf537ec4239be3e4cff0b",
-  "cd6afa796c9b46bf9982b5088961eaee75a24145d8b0dd3e8992dc2f5c48d112",
-  "07c5fb8d2ca20045dbdf771a08e3f50f80796faf52d62e2fa5373b0bfc2b6924",
+  "e31709fda9780839fef3602a67d76cfb5e6a421f82932a6fd3977691bed985de",
+  "81e57aa7900ce14cb29864a3381a4a5bd66eb3c160d5ac1548f92f07f3ddcc65",
+  "a1a42309233c42881e94bee55b09860a114d98d9fdae3044cb2ea1d4e7158d62",
   "7d8c37b1fb4152efe1f7c62d8491a741cecc2d213060e528e18d9e78d644981f",
-  "5cdb71433ad55ecff37db99d9cdd370d4a0ee61480cc0781d4c60ba52f6991d2",
+  "9e1aec73200d9823da2c0ba350a89696e8d03808ad17f89741ee2289f45ee761",
   "d36879b2619f7a929c90caabab5b2a14503fdd5e147c96afd3ae7cc6e39ba2fb",
   "acca998764a761b43026ea99bcbd060ab938db9fd2e195458a2a517b7cc00bbc"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 96,
-   "says": "Layered vault, sculpted shafts, stocked niches and raised sun surround carry detail from the first posts to the far wall."
+   "score": 97,
+   "says": "Deeply layered roof, individually scaled coils, flanking stocked niches and varied vessel groups frame a finely worked sun and altar. Both walks have the fullness of the study."
   },
   {
    "render": 2,
    "score": 95,
-   "says": "Paired shrines and braziers frame a clear approach. Rich coils, carved bands and hanging roots fill both ledges, though the near roots bend stiffly."
+   "says": "Recessed offerings, carved trim, clustered pots and hanging roots break up the long edges well. The foreground root bends are a bit stiffer than in the study."
   },
   {
    "render": 3,
    "score": 96,
-   "says": "Deep relief on the sun, offerings at several heights and broken mossy ledges give comparable fullness. Growth on the stair is more even."
+   "says": "The stair has more even staining than the study. Deep corner shelves, varied groups of goods, root forks and layered sun relief give comparable richness across the landing."
   },
   {
    "render": 4,
@@ -40,8 +40,8 @@
   },
   {
    "render": 5,
-   "score": 97,
-   "says": "The carved coil, painted lintel and inset serpent fill the approach with detail while the jars leave the threshold clear."
+   "score": 96,
+   "says": "A carved seal, separate lintel signs, worn floor joints and a fully modeled coiled guardian give close detail while the vessels leave the door approachable. Tail scales stretch slightly."
   },
   {
    "render": 6,
@@ -72,7 +72,7 @@
   {
    "render": 1,
    "square": "A3",
-   "shows": "Opposite roof slope and stepped frame over sun",
+   "shows": "Staggered corbels beside the opening over the sun wall",
    "wrong": [],
    "small": []
   },
@@ -86,28 +86,28 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Coiled snakes above mossy bases and vessel",
+   "shows": "Jar by scaled coils and trimmed pillar feet along the left walk",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Stocked niche, left ledge, stairs and half sun",
+   "shows": "Idol niche, grouped vessels and offerings beside sun altar and green stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Right offering niches and ledge beside stair",
+   "shows": "Tall root over right walk, pots at niche, relief posts by stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Coils above vessels by right parapet",
+   "shows": "Right ledge jar, chipped curb and coils beside recessed shelf",
    "wrong": [],
    "small": []
   },
@@ -142,7 +142,7 @@
   {
    "render": 2,
    "square": "A1",
-   "shows": "Open jaws beside stepped capital",
+   "shows": "Fanged head under stepped capital and patterned roof strip",
    "wrong": [],
    "small": []
   },
@@ -170,38 +170,38 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Scaled coils around shaft by vessels",
+   "shows": "Thick branching root in front of two snake pillars and a jar",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Left niche and brazier beside plank door and stair",
+   "shows": "Door above stair with brazier, idol shelf and jars along left curb",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Right niche, brazier and end of ledge",
+   "shows": "Paired snakes above vessels, root ends, painted jars in niche and brazier",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Offering shelf behind coils and trailing roots",
+   "shows": "Offering shelf between wrapped pillars above roots trailing over coping",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Woody roots bending over mossy curb",
+   "shows": "Forked roots curling across mossy curb beside post",
    "wrong": [],
    "small": [
-    "Thick root bends at a sharp elbow over the ledge."
+    "Several roots bend at sharp angles over the same edge, giving the thinner forks a stiff look up close."
    ]
   },
   {
@@ -242,11 +242,9 @@
   {
    "render": 3,
    "square": "A3",
-   "shows": "Corbels above root trunk and serpent",
+   "shows": "Corbels, ornamental band and large root at roof joint",
    "wrong": [],
-   "small": [
-    "Thick trunk narrows very little where it meets the beam."
-   ]
+   "small": []
   },
   {
    "render": 3,
@@ -272,14 +270,14 @@
   {
    "render": 3,
    "square": "B3",
-   "shows": "Niches and vessels by trunk spreading over curb",
+   "shows": "Corner group of stocked niches and jars above stair post and spreading roots",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Lit recess between serpent shafts",
+   "shows": "Small offerings on inset shelf behind a jar between coils",
    "wrong": [],
    "small": []
   },
@@ -300,10 +298,10 @@
   {
    "render": 3,
    "square": "C3",
-   "shows": "Green worn stair treads and sloping stone border",
+   "shows": "Moss-stained treads and jointed sloping curb at pool",
    "wrong": [],
    "small": [
-    "Moss coverage is very even across successive treads."
+    "Green staining follows the courses quite evenly across successive risers."
    ]
   },
   {
@@ -406,7 +404,7 @@
   {
    "render": 5,
    "square": "A1",
-   "shows": "Scaled neck on patterned pier",
+   "shows": "Raised scaled neck at patterned capital by block wall",
    "wrong": [],
    "small": []
   },
@@ -434,9 +432,11 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "Coil with fissure above stepped base",
+   "shows": "Large coil and tapering tail on green plinth by recessed shelf",
    "wrong": [],
-   "small": []
+   "small": [
+    "Scale pattern stretches along the narrow tip of the tail."
+   ]
   },
   {
    "render": 5,

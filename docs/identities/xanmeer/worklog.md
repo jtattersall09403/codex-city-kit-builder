@@ -92,3 +92,4 @@
 - A strand now runs from the wall head over the walk and down the coping in one mesh. The path has 3.01 m headroom across the middle 1.33 m. Mesh finite at 4676 triangles.
 - Recorded the two changes of method in lessons.md. The new tree leaves all furnishing checks clear.
 - The west view shows the continuous flare and the door crop has no cut masonry lines across the scales. Geometry changed on one model. Inspect the throat transition in review.
+- All seven views scored 95 to 97. Small issues recorded include root stiffness, even stair staining and scale stretch at the tail. Both new scale textures reached the local export.
