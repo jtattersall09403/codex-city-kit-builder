@@ -123,3 +123,4 @@
 - The side view showed the stone brackets entering stacked bowls despite clean furnishing checks. Increased board pitch to 57 cm and placed all goods from the generated board heights. An assertion now keeps at least 4 cm above every stack. Zero room faults.
 - Scores 95, 96, 95 with no wrong squares. The earlier layout run read the new room record before its new shelf model was written. Discard that mixed run and check the full rebuild.
 - Whole readings 96, 97, 97. Kept the middle 97 with lower tied mean 97.92. Minor B4 sill shadow and wall texture change and B2 bare strip recorded in the form. All three own views passed, complete matching layout zero findings.
+- Export of 1472f341 verified with 1208 models and 68 other files, 226 MB. The inherited outdoor reading predates the new roots and camp poses. Inspect them before edits.

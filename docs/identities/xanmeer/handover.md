@@ -1,10 +1,10 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave passed 97 and 97.92. Push clean export, then drowned-temple in temple.py.
+**In hand** — QuarryCave export pushed at 1472f341. Drowned temple in temple.py next. Draw the current outdoor scene to locate the remaining inherited faults.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
-The latest verified export is 62494f66. Restore with `python tools/export.py take show-xanmeer 62494f66` in a fresh checkout before editing. The branch continues past that export.
+The latest verified export is 1472f341. Restore with `python tools/export.py take show-xanmeer 1472f341` in a fresh checkout before editing. The branch continues past that export.
 
 The inherited build has now been read. It builds, every model is within its cost, the layout check has 0 findings and every room walks with 0 faults.
 
