@@ -78,6 +78,10 @@ def test_a_ladder_joins_two_floors():
     loft = row('loft', block(5.1, 0, 2.5, 12, 6, 2.8)); assert kinds(place(row('floor', FLOOR), loft, r)) == [] and 'no way' not in kinds(place(row('floor', FLOOR), loft, r))
 
 
+def test_a_louvred_shutter_is_no_ladder():
+    slats = [block(5, 2.8, z, 5.05, 3.3, z+.015) for z in np.arange(.3, 2., .085)]; r = row('a shutter', *slats); assert not layout.rungs(r['drawn'][0][1], r['members'])
+
+
 def test_a_way_is_cut_out_of_coarse_solids():
     m = Mesh(); m.solid((3, 0, 1.6), (.3, 3, 1.), 0.); m.solid((3, 0, 3.3), (.3, 3, 1.), 0.); assert ways.clear(m, [(0, 0, 0), (6, 0, 1.2)], .9, 1.9) == 1 and len(m.boxes) == 1 and m.hulls
     assert all(ways.common(P, ways.prism((0, 0, 0), (6, 0, 1.2), .88, .08, 1.88)) is None for P in ways.bodies(m))
