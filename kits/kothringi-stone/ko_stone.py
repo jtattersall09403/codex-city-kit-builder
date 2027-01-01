@@ -153,7 +153,7 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
                 q = r+(k+.5)*t/n+(batter*(h-z)*.6)*k/n
                 if ruin and g.random() < .14:
                     continue
-                C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), z-.22-g.uniform(0, .10)), (t/n*g.uniform(1., 1.25), L*g.uniform(.98, 1.08)*q/R, (g.uniform(.24, .40) if ruin else g.uniform(.30, .46))+up), c/R+(g.normal(0, .22) if ruin else 0), lean=tuple(g.normal(0, .035, 2)) if ruin else (0, 0), top=g.uniform(.70, .9) if ruin else .9))
+                C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), z-(.34 if ruin else .22)-g.uniform(0, .10)), (t/n*g.uniform(1., 1.25), L*g.uniform(.98, 1.08)*q/R, (g.uniform(.36, .52) if ruin else g.uniform(.30, .46))+up), c/R+(g.normal(0, .22) if ruin else 0), lean=tuple(g.normal(0, .035, 2)) if ruin else (0, 0), top=g.uniform(.70, .9) if ruin else .9))
             s += L
         C, K = np.array(C), tone(g, len(C), .62 if ruin else .70, .98)*(1-moss*.25*np.array([.5, .3, .9]))
         if not near[0]:                                      # of a wall that is one of many: every third stone keeps its arris, the rest slope a little more

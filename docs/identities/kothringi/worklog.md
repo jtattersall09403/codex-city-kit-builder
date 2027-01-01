@@ -55,3 +55,12 @@ Square by square, against the studies (bar: 95 for the whole and for the mean of
 | Mean of all | 68.6 / 63.8 | 79.6 / 78.7 | 76.8 / 75.9 |
 
 The rest is in [handover.md](handover.md).
+
+## 1 January 2027, from 12:18Z
+
+- The shared surfaces taken in; stones in relief (`kits/core/lite/relief.py`) made for the walls a player walks beside and sent to main, with curtains tied back in round folds (`lite/drape.py`).
+- Living rock is beds, not noise: `Q.beds` lays slabs that dip with the strata on a mine's walls, `cavefloor(slabs=)` splits a cave's floor. Both because the readers found painted rock washed out from near by.
+- The room records are written by `rec.py`, not by `build.py`. Until 14:53Z the pictures showed rooms with the records of 13:19Z, so new pieces and goods were not in them. `bench/full.sh` now writes them in every build.
+- Two readings a round from now on: our own pictures (`tools/ownlook.py`), then the studies (`tools/closeup.py`), one reader a scene with its rooms (`bench/ask.txt`, `bench/ownready.py`, `bench/ready.py`).
+- The third house hung under the street is gone: it hid every house front on the quay.
+- First export pushed at 15:05Z from 44a4eb99.

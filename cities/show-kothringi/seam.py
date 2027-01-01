@@ -75,7 +75,7 @@ def cliff():
         return np.stack([c, c, c*.97], 1)*(1-g*np.array([.62, .12, .34]))
     skin(m, ROCK, region, face, .62, tint=shade, grain=.5, near="far", slabs=10.)
     stick(m, region.buffer(-.2), face, .11, False, shade, 7, ROCK, (.6, 1.9), (.08, .30))         # ledges and split blocks, large and small
-    stick(m, region.buffer(-.2), face, .25, False, shade, 8, ROCK, (.22, .6), (.04, .14))
+    stick(m, region.buffer(-.2), face, .25, False, shade, 8, ROCK, (.30, .6), (.03, .11))
     for h in holes:
         o = np.array(h.exterior.coords)[:-1]
         if Polygon(o).exterior.is_ccw is False:

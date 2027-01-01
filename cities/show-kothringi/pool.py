@@ -85,6 +85,7 @@ def models():
     piece("DoorFlapS", lambda: K.leaf(1.05, 2.03, "hide", 3))
     piece("Drowned", lambda: K.drum(3.3, 2.7, holes=[dict(a=-90, w=1.05, h=2.1), dict(a=100, w=.42, h=.6, z=1.3)], top=K.broken(4, 2.7, 1.5, 200, 290), seed=54, wet=2.0, moss=.6, near=(False, False)).add(K.bench(K.disc(Mesh(), 3.4, .02, seed=3), 3.25, 20, 150)).add(G.hearth(cold=True)), big=True)
     piece("Quay", lambda: quay())
+    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 22, np.random.default_rng(3), (.16, .6)), m)[1])(Mesh()))
     piece("QuaySteps", lambda: K.steps(9, 2.4, .22, .34, seed=9, moss=.6))
     l0, l1 = (3.0, 0.), (3.0, 0.)
     piece("PillarStair", lambda: K.pillar(8.6, 1.55, (2.6, 0), True, 200, 1.4, 3)[0], big=True)          # its head comes out a quarter turn from where the street leaves, so that nobody climbs into the deck
@@ -230,7 +231,7 @@ def build():
             continue
         S.put("Quay", 0, 0, LEVEL-3.02, a*D, "the round quay")
     S.put("Quay", 0, 0, LEVEL-3.02, 90*D, "the round quay")
-    S.put("QuaySteps", 0, 0+RQ-9*.34-.1, LEVEL-9*.22, 0, "steps into the pool") if False else S.put("QuaySteps", (RQ-3.1)*math.cos(80*D), (RQ-3.1)*math.sin(80*D), LEVEL-9*.22+.01, 80*D-math.pi/2, "steps into the pool")
+    S.put("Rubble", 4.6, 13.1, -1.95, .4, "stones fallen from the quay, under water"); S.put("QuaySteps", (RQ-3.1)*math.cos(80*D), (RQ-3.1)*math.sin(80*D), LEVEL-9*.22+.01, 80*D-math.pi/2, "steps into the pool")
     for (n, r, a, q), key, leaf in zip(HOMES, ("ShopHouse", "GuestHouse", "SmallHouse", "SmallHouse", "SmallHouse"), ("DoorFlap", "DoorFlap", "DoorFlapS", "DoorFlapS", "DoorFlapS")):
         x, y, yaw = q*math.cos(a*D), q*math.sin(a*D), a*D-math.pi/2+(.0 if n != "Small" else .15)
         S.put(key, x, y, LEVEL, yaw, "a mended house")

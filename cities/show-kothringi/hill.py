@@ -225,7 +225,7 @@ def build():
         S.put(k, x, y, MID, yaw, "a round house")
         if k != "House":
             S.put("RuinIn"+k[-1], x, y, MID+.03, yaw+.4, "its floor, bench and hearth")
-            S.put("Rubble", x+3.6*math.cos(yaw+1.3), y+3.6*math.sin(yaw+1.3), MID, yaw, "its fallen wall")
+            S.put("Rubble", x+3.6*math.cos(yaw+1.3), y+3.6*math.sin(yaw+1.3), MID-.12, yaw, "its fallen wall")
     for k, a, r, z in (("Tower12", -68, 23.2, MID), ("Tower15", 14, 23., MID), ("Tower9", -104, 12.6, TOP), ("TowerSnapped", -143, 24.4, MID), ("Tower12", 128, 22.5, MID), ("Tower9", 60, 24., MID)):
         S.put(k, r*math.cos(a*D), r*math.sin(a*D), z-.1, a*D, "a chime-tower")
     S.put("TowerFallen", -26., -23., None, 2.3, "a chime-tower that fell down the hill")

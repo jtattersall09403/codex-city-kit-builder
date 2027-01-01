@@ -258,7 +258,7 @@ def caverndress():
         a, q, z = i*math.tau/26+g.uniform(-.1, .1), g.uniform(1.55, 2.25), g.uniform(8.3, 9.1)
         R_.append(cuboid((q*math.cos(a), q*math.sin(a), z), (g.uniform(.7, 1.5), g.uniform(.5, 1.0), g.uniform(.18, .42)), a, lean=(g.uniform(-.2, .2), g.uniform(-.2, .2)), top=g.uniform(.7, 1.)))
     stones(m, R_, ROCK, tone(g, 26, .55, .95), .05, .05, g)
-    L.hanging(m, [(1.5*math.cos(a), 1.5*math.sin(a), 8.9) for a in np.linspace(0, math.tau, 13)[:-1]], (1.2, 3.6), .07, 3, 4)
+    L.hanging(m, [(1.78*math.cos(a), 1.78*math.sin(a), 9.1) for a in np.linspace(0, math.tau, 13)[:-1]], (1.2, 3.6), .07, 3, 4)
     g2 = np.random.default_rng(31)
     for i in range(26):                                      # stone that has grown down from the roof, in families
         a, q = g2.uniform(0, math.tau), g2.uniform(1.8, 7.6)
@@ -390,7 +390,7 @@ def gallery(S):
         p, y = PATH.frame(at(a))
         n = np.array([math.sin(y), -math.cos(y)])
         q = p[:2]+n*(W/2-.12)
-        stones(w, [cuboid((*(p[:2]+n*(W/2-.02)), float(p[2])+.80), (.34, .36, .12), y, top=1.08)], STONE, .8, .025, .006)
+        stones(w, [cuboid((*(p[:2]+n*(W/2+.20)), float(p[2])+.80), (.34, .80, .12), y, top=1.04)], STONE, .8, .025, .006)
         w.lathe(CLAY, (*q, float(p[2])+.92), [(.0, 0), (.06, .005), (.10, .035), (.105, .055)], 10, .55)
         w.lathe(CLAY, (*q, float(p[2])+.925), [(.0, .032), (.092, .036)], 10, .22)
     for i, s in enumerate((3.2, 9.0, 14.5, 19.5, 24.0, 30.0, 34.5, 38.0)):
