@@ -524,16 +524,16 @@ def mine(S):
     for i, (P, s, k) in enumerate(((A, 2.9, "candle"), (A, 8.4, "candle"), (B2, 5.2, "candle"), (A, 19.4, "candle"), (A, 15.2, "candle"), (B2, 1.8, "candle"))):
         q, y = P.frame(s)
         n = np.array([-math.sin(y), math.cos(y)])*(1 if i % 2 == 0 else -1)
-        c = q[:2]+n*(1.18 if k == "torch" else .9)
+        c = q[:2]+n*(1.18 if k == "torch" else .882)
         R.fires.append(dict(id=f"t{i}", kind=k, fixture="built in", at=[*map(float, c), 1.12], **({"out": [float(-n[0]), float(-n[1])]} if k == "torch" else {}), light=True, why="the founder's own" if i < 3 else "for those behind the wall"))
     w, g_ = Mesh(), np.random.default_rng(17)
     for i, (P, s) in enumerate(((A, 2.9), (A, 8.4), (B2, 5.2), (A, 19.4), (A, 15.2), (B2, 1.8))):                    # each lamp has a shelf of rock let into the wall
         q, y = P.frame(s)
         n = np.array([-math.sin(y), math.cos(y)])*(1 if i % 2 == 0 else -1)
-        c = q[:2]+n*1.16
-        stones(w, [cuboid((*c, .98), (.5, .42, .12), y)], ROCK, .8, .05, .02)
-        stones(w, [cuboid((*(c+n*.10), .52), (.36, .40, .47), y, top=1.35)], ROCK, .66, .05, .03)          # and what bears it
-        w.lathe(CLAY, (*(q[:2]+n*1.02), 1.09), [(.0, 0), (.06, .005), (.095, .03), (.10, .045)], 9, .55)
+        c = q[:2]+n*1.14
+        stones(w, [cuboid((*c, .97), (.62, .66, .10), y)], ROCK, .8, .035, .02)
+        stones(w, [cuboid((*(c+n*.16), .50), (.40, .44, .48), y, top=1.35)], ROCK, .66, .05, .03)          # and what bears it
+        DR.claylamp(w, (*(q[:2]+n*.99), 1.072), math.atan2(-n[1], -n[0]), .085); X_ = q[:2]+n*.95+np.array([math.cos(y), math.sin(y)])*.16; DR.wax(w, (*X_, 1.072), 2, i+70, .03)
     for P, a, b in ((A, 1.2, 11.), (A, 13, 21.5), (B2, 1., B2.L-.6)):                                                 # rock fallen from the walls along both feet
         for k in range(round((b-a)*3.2)):
             s = g_.uniform(a, b)
@@ -544,12 +544,14 @@ def mine(S):
             stones(w, [cuboid((*(q[:2]+n), -.06), (r*1.4, r, r*.8), g_.uniform(0, 3), lean=(g_.uniform(-.05, .05), 0), top=.8)], ROCK, g_.uniform(.55, .85), .05, .03, g_)
     for i, (P, s, sd) in enumerate(((A, 2.9, 1), (A, 8.4, -1), (B2, 5.2, 1), (A, 19.4, -1), (A, 15.2, 1), (B2, 1.8, -1))):      # the ore's green has run down the rock about each lamp, where the wet comes out
         q, y = P.frame(s); n = np.array([-math.sin(y), math.cos(y)])*sd; d = np.array([math.cos(y), math.sin(y)])
-        for j in range(7):
-            o = (-.55+.18*j); zz = 1.02+.30*math.sin(j*2.1+i); c = q[:2]+d*o+n*(1.38-.02*(j % 3))
+        for j in (0, 1, 5, 6):
+            o = (-.64+.21*j); zz = 1.02+.30*math.sin(j*2.1+i); c = q[:2]+d*o+n*(1.38-.02*(j % 3))
             stones(w, [cuboid((*c, zz-.07), (.17+.05*(j % 3), .56, .10+.05*(j % 2)), y, lean=(g_.uniform(-.03, .03), g_.uniform(-.03, .03)))], ROCK, np.array([.36, .52, .41])*g_.uniform(.75, 1.05), .025, .02, g_)
     for s, sd in ((1.5, 1), (4.0, -1), (7.6, 1), (14.2, -1)):                                 # webs between the props and their lintels
         q, y = A.frame(s); n = np.array([-math.sin(y), math.cos(y), 0])*sd
         DR.web(w, q+n*.86+[0, 0, 2.06], -n, (0, 0, -1), .55, int(s*7))
+    for P, s in ((B2, .15), (B2, .9), (A, 12.6), (A, 11.0)):                                  # broken rock lies where the two galleries were driven into one another
+        q, y = P.frame(s); heap(w, (*(q[:2]+np.array([-math.sin(y), math.cos(y)])*(.85 if P is A else -.8)), 0), .75, .35, 15, np.random.default_rng(int(s*9)+3), (.10, .38), mat=ROCK, bevel=.05, col=np.array([.62, .59, .55]))
     piece("MineDress", w, big=True); R.put("MineDress")
     R.lights += [dict(id="day", kind="daylight", at=[0, .9, 1.7], radius=5., strength=.8, colour=[1., .75, .52], shadow=True, fixture="the mine's mouth"), dict(id="behind", kind="glow", at=[float(p[0])+2.6, float(p[1]), 2.2], radius=4., strength=.6, colour=[.55, .85, .75], shadow=False, fixture="fungus on the graves")]
     R.gives = [dict(kind="goods", what="copper and tin to dig"), dict(kind="treasure", what="the miners' chest behind the clay wall")]

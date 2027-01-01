@@ -248,10 +248,6 @@ def bank():
             return np.stack([x, y-d*.75, ground(x.ravel(), y.ravel()).reshape(x.shape)+d*.6], -1)
     for i in range(6):
         L.climber.climb(m, Behind(-5.2+1.75*i, 2.0), 1.0, L.LOOK, high=2.3-.3*(i % 2), wide=1.9, seed=i+110)
-    for i in range(16):                                      # stones that hold it
-        x = -4.6+.62*i
-        y = 3.0+.5*(i % 3)
-        stones(m, [cuboid((x, y, h(x, y)-.18), (g.uniform(.4, .8), .5, g.uniform(.3, .5)), g.uniform(-.4, .4))], ROCK, .8*np.array([.9, 1., .75]), .08, .04, g)
     for i, (x0, s, L_, r) in enumerate(((-5.0, 1.1, 3.6, .17), (-3.2, .9, 2.9, .11), (2.4, 1.0, 3.3, .15), (3.6, 1.2, 3.9, .18))):      # roots of the trees above come over the wall's shoulders and grip it
         L.over(m, Brow(x0, 2.4), s, L_, r, i*5+40, back=.5, fork=3, moss=.5, bounds=(-1.2, 3.4, .0, 4.4))
     for i, (x0, w) in enumerate(((-4.8, 3.4), (-1.7, 3.4), (1.5, 3.5))):

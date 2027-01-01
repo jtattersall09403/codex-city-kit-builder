@@ -136,11 +136,11 @@
   "sig": "STAT",
   "obnd": [
    2265,
-   -2,
+   -1,
    -16,
    2470,
-   637,
-   168
+   625,
+   170
   ]
  },
  "ARGKoGateRing": {
@@ -185,7 +185,7 @@
   "obnd": [
    1655,
    -4,
-   -16,
+   -14,
    1848,
    346,
    177
@@ -233,7 +233,7 @@
   "obnd": [
    877,
    -2,
-   -15,
+   -14,
    1042,
    156,
    183
@@ -243,12 +243,12 @@
   "model": "Argonia\\Kothringi\\ARGKoWayGate.nif",
   "sig": "STAT",
   "obnd": [
-   -878,
-   -5079,
-   24,
-   115,
-   -2059,
-   140
+   -891,
+   -5080,
+   26,
+   124,
+   -2067,
+   139
   ]
  },
  "ARGKoWayStreet": {
@@ -267,12 +267,12 @@
   "model": "Argonia\\Kothringi\\ARGKoWayHouses.nif",
   "sig": "STAT",
   "obnd": [
-   -1302,
-   -1278,
-   286,
-   109,
-   359,
-   303
+   -1306,
+   -1299,
+   288,
+   114,
+   347,
+   302
   ]
  },
  "ARGKoWayTop": {
@@ -440,7 +440,7 @@
    -19,
    666,
    127,
-   104
+   102
   ]
  },
  "ARGKoWire0": {
@@ -1699,7 +1699,7 @@
    -58,
    -5,
    60,
-   59,
+   57,
    99
   ]
  },
@@ -1746,7 +1746,7 @@
    -537,
    -533,
    -239,
-   -8,
+   -6,
    148,
    112
   ]
@@ -2008,7 +2008,7 @@
   "sig": "STAT",
   "obnd": [
    473,
-   21,
+   20,
    -1,
    678,
    458,
@@ -2043,48 +2043,48 @@
   "model": "Argonia\\Kothringi\\ARGKoFigure0.nif",
   "sig": "STAT",
   "obnd": [
-   -64,
+   -79,
    -50,
-   0,
-   71,
-   44,
-   176
+   -11,
+   91,
+   87,
+   170
   ]
  },
  "ARGKoFigure1": {
   "model": "Argonia\\Kothringi\\ARGKoFigure1.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -96,
    -36,
-   0,
-   65,
-   44,
-   162
+   -11,
+   79,
+   93,
+   187
   ]
  },
  "ARGKoFigure2": {
   "model": "Argonia\\Kothringi\\ARGKoFigure2.nif",
   "sig": "STAT",
   "obnd": [
-   -60,
+   -86,
    -56,
-   0,
-   63,
-   44,
-   175
+   -11,
+   81,
+   94,
+   160
   ]
  },
  "ARGKoFigure3": {
   "model": "Argonia\\Kothringi\\ARGKoFigure3.nif",
   "sig": "STAT",
   "obnd": [
-   -71,
+   -79,
    -38,
-   0,
-   71,
-   44,
-   160
+   -11,
+   84,
+   94,
+   162
   ]
  },
  "ARGKoReader": {
