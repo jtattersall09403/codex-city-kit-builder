@@ -1,8 +1,13 @@
 # Stilt-reed in progress
 
-Eight prior passes stand. Read all lane requirements. In hand are paint.py (Poly Haven textures cached)
-and round.sh in cities/show-stilt-reed for the nine unread changes below.
+Eight prior passes stand. In hand are cities/show-stilt-reed/paint.py and rooms.py.
+PostHouse and RoofHouse gave zero furnishing faults. Next check the remaining rooms
+and yards, pack the inherited models and draw the nine views with wide.py.
 First review is two-harbours. No new verdicts yet.
+
+The opening and house import tests below now pass. The 1.7 m hearth test measures
+15,482 triangles before the scene divides it into parts and tints up to 1.315 in
+SrWood. Check the split in dress.HullHouse and the material bounds after review.
 
 ## For the lead
 

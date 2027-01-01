@@ -39,7 +39,8 @@ def test_two_walks_meet_on_the_grid():
 
 
 def test_a_house_and_its_room_agree():
-    import house
+    from importlib import import_module
+    house = import_module("kits.argonian-stilt-reed.house")  # Thorn also imports a module named house.
     from stock import COAST
     h = house.House(COAST, house.square(4.8, 7.2), [house.Door(0, 2.4), house.Win(1, 2.)])
     a, b = house.outside(h).bounds(), house.inside(h).bounds()
@@ -104,7 +105,8 @@ def _points(m): return np.concatenate([np.asarray(r[0], float).reshape(-1, 3) fo
 
 def test_a_lashing_goes_round_both_poles():
     """Two poles that cross at an angle no roof of the show has: rope on the near side, the far side and between, and none of it far off."""
-    import house
+    from importlib import import_module
+    house = import_module("kits.argonian-stilt-reed.house")  # Thorn also imports a module named house.
     from stock import REED, Mesh
     a, b = np.array([1., .35, .2]), np.array([-.3, 1., .5])
     see = np.cross(a, b)
