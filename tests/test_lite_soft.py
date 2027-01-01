@@ -120,7 +120,9 @@ def test_mud_lies_low_on_its_floor_and_faces_up():
 
 
 def test_a_pelt_over_cushions_lies_on_their_real_shape():
-    from scipy.interpolate import griddata
-    c = mesh.Mesh(); D.cushion(c, (-.4, 0, .12), 1.1, .9, .21, C, seed=2, n=20, hem=True); D.cushion(c, (.4, 0, .12), .7, .9, .24, C, seed=3, n=20, hem=True); a = tris(c).reshape(-1, 3); a = a[a[:, 2] > .2]
-    def through(face): m = mesh.Mesh(); D.fur(m, face, pelt.stock('p'), (1., 1.1), seed=2); b = tris(m).reshape(-1, 3); z = griddata(b[:, :2], b[:, 2], a[:, :2]); return np.nanmax(a[:, 2]-z)
-    flat = D.lying((0, 0, .2), 0., .9); assert through(flat) > .03 and through(D.resting(flat, c)) < .004
+    c = mesh.Mesh(); D.cushion(c, (-.4, 0, .12), 1.1, .9, .21, C, seed=2, n=20, hem=True); D.cushion(c, (.4, 0, .12), .7, .9, .24, C, seed=3, n=20, hem=True); a = np.unique(tris(c).reshape(-1, 3).round(5), axis=0); a = a[a[:, 2] > .2]
+
+    def through(face):          # measured only where the pelt is, against the highest of its own triangles there
+        m = mesh.Mesh(); D.fur(m, face, pelt.stock('p'), (1., 1.1), seed=2); T = tris(m); o, u, v = T[:, 0], T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]; det = u[:, 0]*v[:, 1]-u[:, 1]*v[:, 0]; ok = abs(det) > 1e-9; o, u, v, det = o[ok], u[ok], v[ok], det[ok]
+        d = a[:, None, :2]-o[None, :, :2]; s, r = (d[..., 0]*v[:, 1]-d[..., 1]*v[:, 0])/det, (u[:, 0]*d[..., 1]-u[:, 1]*d[..., 0])/det; z = np.where((s >= 0) & (r >= 0) & (s+r <= 1), o[:, 2]+s*u[:, 2]+r*v[:, 2], -9).max(1); return (a[:, 2]-z)[z > -1]
+    flat = D.lying((0, 0, .2), 0., .9); assert through(flat).max() > .03; got = through(D.resting(flat, c)); assert len(got) > 300 and got.max() < .004, got.max()
