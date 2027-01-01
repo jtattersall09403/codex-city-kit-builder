@@ -279,3 +279,26 @@ def test_distant_post_binding_round_at_game_detail():
     midpoints = cord.mean(axis=1)
     assert np.linalg.norm(midpoints[:,:2],axis=1).min() > .52*.93-.012
     assert rail.count < 6000
+
+
+def test_stair_well_has_inward_brick_faces_on_both_returns():
+    import old
+    hatch = (-2.10, -1.10, -.45, 2.65)
+    vault = old.vault(hatch=hatch)
+    points, uv, _, normals = vault.merged()[old.BRICK]
+    for y, sign in ((hatch[1], 1), (hatch[3], -1)):
+        side = (np.isclose(points[:, :, 1], y).all(axis=1)
+                & (points[:, :, 2].max(axis=1) <= 0)
+                & (points[:, :, 0].max(axis=1) <= hatch[2]+.001))
+        assert side.any()
+        assert (normals[side, :, 1]*sign > .99).all()
+        np.testing.assert_allclose(uv[side], points[side][:, :, (0, 2)]/4)
+
+
+def test_slip_collision_supports_both_paths_and_leaves_keel_open():
+    import shore
+    slip = shore.rungs(7.4, 2.1, 1.85, 3)
+    assert len(slip.hulls) == 2
+    for sign, hull in zip((-1, 1), slip.hulls):
+        assert (hull[:, 1]*sign > .45).all()
+        assert np.isclose((hull[:, 2]-hull[:, 0]*.25).max(), .165)

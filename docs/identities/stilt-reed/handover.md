@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, The hall trial now has 33818 triangles. takeable.json covers every view and loose.py passes. The previous full build stopped at the guard bed, two cane mats and pearl net. Next check the revised model count and collision then draw the changed squares.
+In hand, 37 tests passed in tests/test_stilt_reed.py and tests/test_stilt_bone.py. Two cold findings were about held proxies and have explicit reasons in draft/seen.json. Next verify model costs then draw the repaired views and review them against the controls.
 
 ## For the lead
 
