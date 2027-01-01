@@ -1598,7 +1598,7 @@
 "SpoGill"
 ],
 "middle": [
--1.0,
+-0.9,
 728.1,
 250.9
 ],
@@ -1606,16 +1606,16 @@
 "big": true
 },
 "ARGRcnHallRuffs": {
-"triangles": 35200,
+"triangles": 38400,
 "sheets": [
 "SpoGill"
 ],
 "middle": [
--7.2,
-730.5,
-221.9
+-7.5,
+730.4,
+223.1
 ],
-"radius": 448.3,
+"radius": 447.5,
 "big": true
 },
 "ARGRcnHallThreads": {
@@ -2107,8 +2107,9 @@
 "big": true
 },
 "ARGRcnMinderLodgeFit": {
-"triangles": 16012,
+"triangles": 17888,
 "sheets": [
+"RooCushion",
 "RooFibre",
 "RooFur",
 "RooLeaf",
@@ -2946,9 +2947,9 @@
 "middle": [
 0.0,
 -3.5,
-232.0
+221.5
 ],
-"radius": 415.1,
+"radius": 421.6,
 "big": true
 },
 "ARGRcnTrunkFurs": {

@@ -146,8 +146,8 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
         a = a0+sweep*(q-.5)+.025*np.sin(q*9+i)
         zt = roof(q)-.02
         t = np.linspace(0, 1, len(q))
-        l = (.60 if short else 1.)*long*g.uniform(.86, 1.10)*(.25+.75*np.sin(np.clip(t*.90+.07, 0, 1)*math.pi)**.7)*(1+.07*np.sin(t*15+i)+.025*np.sin(t*24+i*2))
-        l = l*(1-.16*np.clip(np.sin(t*21+i*2.3), 0, 1)**4-.010*g.random(len(q)))          # torn along its hem
+        l = (.60 if short else 1.)*long*g.uniform(.86, 1.10)*(.25+.75*np.sin(np.clip(t*.90+.07, 0, 1)*math.pi)**.7)*(1+.05*np.sin(t*9+i))
+        l = l*(1-.06*np.clip(np.sin(t*13+i*2.3), 0, 1)**2)          # torn along its hem
         l = np.minimum(l, np.maximum(zt-under, .10))
         T = np.stack([c[0]+q*r*np.cos(a), c[1]+q*r*np.sin(a), z+zt+.12], -1)
         e = unit(np.gradient(T, axis=0)*(1, 1, 0))
@@ -165,14 +165,14 @@ def ruff(M, x, y, top, r=.36, tiers=6, each=5, long=.75, drop=.34, seed=1, lit=.
     """Gills that closed round a pillar where it met the roof: cupped leaves of flesh in tiers, one over another as on an old oyster shell, veined from root to hem, the hem thin, waved and torn.
     top: the height of the highest tier; each: leaves in a tier. About 180 triangles a leaf."""
     g = rk.rng(seed)
-    u, v = np.meshgrid(np.linspace(-1, 1, 12), np.array([0, .22, .52, .84, 1.]), indexing="ij")
+    u, v = np.meshgrid(np.linspace(-1, 1, 13), np.array([0, .22, .52, .84, 1.]), indexing="ij")
     for t in range(tiers):
         R = r*(1+.10*(tiers-t))
         for k in range(each):
             a = (k+.5*(t % 2)+g.uniform(-.12, .12))*2*math.pi/each
             L, D = long*(1-.09*t)*g.uniform(.75, 1.12), g.uniform(.45, .9)*long
             w = math.pi/each*g.uniform(1.05, 1.45)
-            hem = 1+.07*np.sin(u*9+t+k)+.05*np.sin(u*19+k*2)-.07*np.clip(np.sin(u*6+k*3), 0, 1)**4-.22*np.abs(u)**4
+            hem = 1+.05*np.sin(u*7+t+k)+.02*np.sin(u*13+k*2)-.07*np.clip(np.sin(u*6+k*3), 0, 1)**4-.22*np.abs(u)**4
             q = v*hem
             b = a+u*w*(1-.25*v**2)
             rad = R+L*np.sin(q*1.35)/np.sin(1.35)*(1-.28*u*u)

@@ -8,23 +8,23 @@ Whole picture / mean of its squares, each by a fresh reader. Two readers of the 
 
 | Scene or room | First scored reading | Last reading |
 |---|---|---|
-| RootRoad | 45 / 33 | 48 / 36 |
-| crown-village | 55 / 46 | 68 / 65 |
-| three-caps | 70 / 62 | 73 / 64 |
-| GillHall | 70 / 65 | 73 / 70 |
-| tapped-root | 68 / 69 | 76 / 75 |
-| fallen-tree | 80 / 68 | 77 / 72 |
-| EggGallery | 70 / 66 | 78 / 76 |
-| TrunkHouse | 88 / 80 | 81 / 76 |
-| SedgeLodge | 76 / 71 | 81 / 77 |
-| MinderLodge | 73 / 68 | 81 / 78 |
-| HungFamily | 72 / 68 | 81 / 80 |
-| wardens-camp | 76 / 74 | 83 / 81 |
-| HungGuest | 74 / 74 | 84 / 84 |
-| StemLodging | 82 / 81 | 87 / 85 |
-| TrunkHall | 88 / 86 | 89 / 85 |
-| egg-bank | 82 / 86 | 92 / 92 |
-| **Average** | **73 / 69** | **78 / 75** |
+| RootRoad | 45 / 33 | 61 / 55 |
+| crown-village | 55 / 46 | 73 / 72 |
+| three-caps | 70 / 62 | 84 / 80 |
+| GillHall | 70 / 65 | 68 / 65 |
+| tapped-root | 68 / 69 | 89 / 85 |
+| fallen-tree | 80 / 68 | 82 / 83 |
+| EggGallery | 70 / 66 | 88 / 87 |
+| TrunkHouse | 88 / 80 | 89 / 87 |
+| SedgeLodge | 76 / 71 | 89 / 89 |
+| MinderLodge | 73 / 68 | 90 / 90 |
+| HungFamily | 72 / 68 | 86 / 87 |
+| wardens-camp | 76 / 74 | 90 / 88 |
+| HungGuest | 74 / 74 | 89 / 90 |
+| StemLodging | 82 / 81 | 90 / 89 |
+| TrunkHall | 88 / 86 | 91 / 89 |
+| egg-bank | 82 / 86 | 90 / 92 |
+| **Average** | **73 / 69** | **84 / 83** |
 
 Two went down as whole pictures, TrunkHouse and fallen-tree: another reader, and no cure of theirs that showed.
 

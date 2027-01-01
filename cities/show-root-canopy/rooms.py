@@ -858,8 +858,11 @@ def minder_lodge():
     trade.creel(F, (p[0]*.84, p[1]*.84, 0), .24, .36, "moss", 5)
     q_ = side(7, a)[0]
     trade.creel(F, (q_[0]*.62, q_[1]*.92, 0), .17, .30, "fern", 6)
-    r.sol_more = [axis_box((p[0]*.84, p[1]*.84, .18), (.48, .48, .36)), axis_box((q_[0]*.62, q_[1]*.92, .15), (.34, .34, .3))]
-    r.stand("egg-sick", "King of the Murkmire.esp:1655EE", "egg", (p[0]*.84, p[1]*.84, .36), .4, "a cold egg, kept by her bed till it is warm")
+    for i, (x_, y_) in enumerate(((1.62, .02), (1.98, .30))):          # moss for the nests, picked over and waiting
+        trade.creel(F, (x_, y_, 0), .19-.02*i, .26+.06*i, "moss", 7+i)
+        hang.pad_(F, (x_, y_, .25+.06*i), .16, rk.rng(i+3), (1.1, 1.1, .9), .5)
+    r.sol_more = [axis_box((1.62, .02, .15), (.38, .38, .3)), axis_box((1.98, .30, .16), (.36, .36, .32)), axis_box((p[0]*.84, p[1]*.84, .18), (.48, .48, .36)), axis_box((q_[0]*.62, q_[1]*.92, .15), (.34, .34, .3))]
+    r.stand("egg-sick", "King of the Murkmire.esp:1655ED", "egg", (p[0]*.84, p[1]*.84, .36), .4, "a cold egg, kept by her bed till it is warm")
     for i, (q, z) in enumerate(((.95, 2.52), (.80, 2.40), (.64, 2.5), (.48, 2.42), (.30, 2.5), (.12, 2.42), (3.4, 2.4), (3.6, 2.35))):
         rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .13)+(0, 0, .015), W(q, z, .17)+(0, 0, .04)], [.013, .012, .010, .007], row="bark", sides=5, col=.7)
         hang.bunch(F, W(q, z, .13), kind=("HungHackle", "HungFrond", "HungBloom", "HungSwampLeaf", "HungMoss")[i % 5])

@@ -210,7 +210,7 @@ class Cell:
             wide = (a1-a0)/m*(s.ri+ro)/2
             if s.flesh:
                 import fungus
-                fungus.shelf(M, d*(ro+.05)+(0, 0, z), q+math.pi, ro-s.ri+.12, wide*1.9, i+l*40, thick=.10, top_=rk.FLESH, plain=True)
+                fungus.shelf(M, d*(ro+.05)+(0, 0, z), q+math.pi, ro-s.ri+.12, wide*1.9, i+l*40, thick=.17, col=.82, top_=rk.FLESH, plain=True)
             else:
                 craft.member(M, d*(s.ri+.03)+(0, 0, z-.045), d*(ro+.12)+(0, 0, z-.045), wide*1.20, .09, WOOD, f"board{i % 4}")
                 if i % 3 == 1:          # the root that carries it
