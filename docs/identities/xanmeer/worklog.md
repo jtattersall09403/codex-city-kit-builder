@@ -103,3 +103,4 @@
 - Readers returned 94, 94, 93. Kept 94 and the lower tied mean. The study shows two narrow, nearly horizontal turns under a steep rise. Our relief also stands too far from the throat despite touching the neck.
 - The first throat projection missed an edge and failed the finite check. Replaced it with ray intersections on the actual triangles. Four windings build finite, with no more than 12 mm of throat relief before scale.
 - Added tapering rootlets seeking separate wall joints and moved the crown into the wall. Branching fissures now follow each flag and lichen reaches the end coping. Checked 5920 triangles for the tree and under 3900 per landing half.
+- Four different winding profiles keep the same collision. Only room.json changed in the room record. Furnishing check clean.

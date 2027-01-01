@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall ninth revision ready for review. Rebuild records and draw the hall. Compare all revised squares.
+**In hand** — WaterHall ninth record clean. Inspect revised views and rebuild full export.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
