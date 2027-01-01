@@ -7,13 +7,13 @@
   "skull-right.jpg"
  ],
  "renders_sha": [
-  "e55ce0ce1978eb55e828aed3b2022975d23555b3bce6f2636bcfbab55ba66a26",
-  "8975bd05d6a49e816f2b1e53d07ca5c573935b157dad81108ee27523b02f7983",
-  "bcbd2fa699b59df784c207466f41d91654be07956e0cf79c2fa9bf059faa1b88"
+  "1cd64b41c2403c8c8c046aa0b74641fe20eed4680256db076be3aef2cbbf4c52",
+  "f100a908badd7cd4e2b166b64126f00a383b490400b8ad71d9d154cab6acc2a1",
+  "eecc2ec89f3474407437a2bd0f1784b390917181f44237dbc23564d0979dc89f"
  ],
  "whole": {
-  "says": "Study richer: bone has depth and weathering, hide screens and clutter fuller, ground is wet trodden mud; ours ground is flat sand, bone and hide smoother and flatter.",
-  "score": 78
+  "says": "ours is a rich, full scene close to the study; poorer in the jaw teeth sockets, hide patches, bare ground and lumpier bone",
+  "score": 90
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     4.5
    ],
    "render": 1,
-   "there": "rib arches with rope lashings, spine and hung bone charms",
-   "says": "Ours has as many ribs and more hung pieces; bone is a smoother tube with drawn crack lines, less weathered grain.",
-   "score": 92
+   "there": "rib cage with rope lashings, hanging bone charms, small spines",
+   "says": "study smoother tapered ribs and a clear vertebra chain; ours has cracked surface and lashings but lumpier ribs, vertebrae lost behind them",
+   "score": 93
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.5
    ],
    "render": 1,
-   "there": "spine vertebrae with spikes, sawn end, lashed ribs, horns",
-   "says": "Study richer: ours vertebrae are flat faceted blocks with blunt knobs and a blank sawn end.",
-   "score": 80
+   "there": "spine spikes, vertebrae run, cut end, ribs, horns",
+   "says": "ours vertebrae a fused lumpy block with few joints and a plain cut end with no grain",
+   "score": 87
   },
   {
    "square": "A3",
@@ -54,17 +54,17 @@
     4.5
    ],
    "render": 1,
-   "there": "crown of skull with horns, sockets with hide, cracks",
-   "says": "Study richer: ours horns are smooth unbanded cones and the crown has streaked, stretched texture with faint cracks.",
-   "score": 83
+   "there": "skull crown, cracks, brow ridges, horns among trees",
+   "says": "ours horns are flat dark spikes without banding; brow straps stretched and crossing",
+   "score": 88
   },
   {
    "square": "A4",
    "shows": "trees only",
    "ours": null,
    "render": 1,
-   "there": "trees only",
-   "says": "not counted: free-standing trees",
+   "there": "",
+   "says": "only free-standing trees and sky, the game's own, so not counted",
    "score": null
   },
   {
@@ -77,9 +77,9 @@
     8.8
    ],
    "render": 2,
-   "there": "ribs, weapon rack with banners and hide, brazier post, fire, sack",
-   "says": "Near equal in fittings; study has deeper wear on posts and hide, drying rack and stacked fire pit; ours flat hides and bare ground.",
-   "score": 87
+   "there": "weapon rack, banners, hide frame, ribs, brazier, fire pit, charms",
+   "says": "near as full; fire ground and drying rack plainer, no deck or wood pile at the fire",
+   "score": 93
   },
   {
    "square": "B2",
@@ -91,9 +91,9 @@
     8.8
    ],
    "render": 2,
-   "there": "hide screens, one jar, bench, skull muzzle with spikes",
-   "says": "Study richer: ours has one jar and a bench against a table, casks, rolls and ropes; screens plain, muzzle spikes smooth cones.",
-   "score": 78
+   "there": "hide screens, mat, jar, casks, bales, muzzle spikes",
+   "says": "screens good; no slung ropes, less lived-in floor, deck under goods barely reads, muzzle rim plainer",
+   "score": 91
   },
   {
    "square": "B3",
@@ -105,9 +105,9 @@
     8.2
    ],
    "render": 3,
-   "there": "great socket with laced hide patches, small hole, cracked bone",
-   "says": "Study far richer: ours hide is flat even orange with ruler-straight lacing, shallow, and a smooth lip; study has layered stained patches, depth and deep cracks.",
-   "score": 72
+   "there": "great socket with dark hide patches lit behind",
+   "says": "ours hides flat with few seams, straight polygon cut edges, stitches read as loose black sticks; socket lip smoother",
+   "score": 82
   },
   {
    "square": "B4",
@@ -119,9 +119,9 @@
     7.8
    ],
    "render": 3,
-   "there": "snout with two nostril holes, cracks, pits",
-   "says": "Study richer: ours nostrils are shallow cups not open through, cracks painted on, speckle repeats, little moss.",
-   "score": 80
+   "there": "snout with nostril openings, pits, drawn cracks",
+   "says": "pits even round dots, cracks painted lines, openings black and blank, less relief and moss",
+   "score": 89
   },
   {
    "square": "C1",
@@ -133,9 +133,9 @@
     10
    ],
    "render": 1,
-   "there": "plank walk, mossy stone/bone lump, ground",
-   "says": "Study far richer: ours lump is a blurred blocky shape, ground flat pale sand with no wet or stones, planks with little grain.",
-   "score": 60
+   "there": "plank walk, smooth rocks, bones, mud, grass",
+   "says": "rocks smooth featureless ovals without moss or facets of wear; planks dark with weak grain and gaps",
+   "score": 80
   },
   {
    "square": "C2",
@@ -147,9 +147,9 @@
     9.6
    ],
    "render": 1,
-   "there": "plank walk, jaw-end root, ground with grass",
-   "says": "Study far richer: ours ground is blank smooth sand, no mud, footprints or stones; only grass tufts.",
-   "score": 55
+   "there": "dry grainy mud with footprint dents, grass blades",
+   "says": "mud uniform granular, prints vague, grass sparse flat blades, little water",
+   "score": 85
   },
   {
    "square": "C3",
@@ -161,9 +161,9 @@
     10
    ],
    "render": 3,
-   "there": "teeth along jaw edge, grass",
-   "says": "Study richer: ours jaw underside is a blurred stretched texture, teeth plain cones stuck in with no gum sockets or stain.",
-   "score": 72
+   "there": "teeth hung under jaw on square collars, grass, flat ground",
+   "says": "each tooth sits in a boxy block collar stuck below the jaw instead of set in it; ground flat and featureless",
+   "score": 80
   },
   {
    "square": "C4",
@@ -175,10 +175,10 @@
     10
    ],
    "render": 3,
-   "there": "teeth along jaw edge, grass",
-   "says": "Study somewhat richer: ours teeth are well cracked but uniform pale cones, jaw texture blurred; no reeds.",
-   "score": 80
+   "there": "teeth on square collars, grass, flat ground",
+   "says": "same block collars; tooth surface plain; ground a smooth flat sheet",
+   "score": 78
   }
  ],
- "whole_sha": "b3214e17d1d28e6e642200f9715eb5dadcae5d02bd5ec51de379ed1b9c9b6477"
+ "whole_sha": "d216afb3f979bc3b107a3811583cca74e052f96cc9b0deeb4e0ff0bcf6a8aabf"
 }
