@@ -13,15 +13,16 @@
   "ARGSrdDVaultBaleA": "dressing, part of the building: raw cloth 6, tied, sewn or pegged where it is",
   "ARGSrdDVaultBaleB": "dressing, part of the building: raw cloth 7, tied, sewn or pegged where it is",
   "ARGSrdDVaultCatch": "dressing, part of the building: this morning's shell under its net 8, tied, sewn or pegged where it is",
-  "ARGSrdDVaultNetHeap": "dressing, part of the building: a wet net where it was dropped 9, tied, sewn or pegged where it is",
-  "ARGSrdDVaultCoilF": "dressing, part of the building: a cable 10, tied, sewn or pegged where it is",
-  "ARGSrdDVaultLampA": "dressing, part of the building: a ship's lantern in its cage 11, tied, sewn or pegged where it is",
-  "ARGSrdDVaultLampB": "dressing, part of the building: a ship's lantern in its cage 12, tied, sewn or pegged where it is",
-  "ARGSrdDVaultRail": "dressing, part of the building: a rail for lamps and slings 13, tied, sewn or pegged where it is",
-  "ARGSrdDVaultWetGrime": "dressing, part of the building: damp up the wall's foot, lime that lifts 14, tied, sewn or pegged where it is",
-  "ARGSrdDVaultShelfDesk": "dressing, part of the building: what the factor writes with 15, tied, sewn or pegged where it is",
-  "ARGSrdDVaultScales": "dressing, part of the building: the Company's scales, screwed to her shelf 16, tied, sewn or pegged where it is",
-  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 17, tied, sewn or pegged where it is"
+  "ARGSrdDVaultSwimmerGate": "dressing, part of the building: the submerged arch and the feet of the ribs 9, tied, sewn or pegged where it is",
+  "ARGSrdDVaultNetHeap": "dressing, part of the building: a wet net where it was dropped 10, tied, sewn or pegged where it is",
+  "ARGSrdDVaultCoilF": "dressing, part of the building: a cable 11, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLampA": "dressing, part of the building: a ship's lantern in its cage 12, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLampB": "dressing, part of the building: a ship's lantern in its cage 13, tied, sewn or pegged where it is",
+  "ARGSrdDVaultRail": "dressing, part of the building: a rail for lamps and slings 14, tied, sewn or pegged where it is",
+  "ARGSrdDVaultWetGrime": "dressing, part of the building: damp up the wall's foot, lime that lifts 15, tied, sewn or pegged where it is",
+  "ARGSrdDVaultShelfDesk": "dressing, part of the building: what the factor writes with 16, tied, sewn or pegged where it is",
+  "ARGSrdDVaultScales": "dressing, part of the building: the Company's scales, screwed to her shelf 17, tied, sewn or pegged where it is",
+  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 18, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -36,7 +37,7 @@
    "why": "where it is all written down",
    "pose": [
     1.515,
-    0.171,
+    0.111,
     0.0,
     4.712
    ],
@@ -55,7 +56,7 @@
    "user": "the factor",
    "pose": [
     0.784,
-    0.171,
+    0.111,
     0.0,
     4.712
    ],
@@ -255,7 +256,7 @@
    },
    "why": "clams by the hundred",
    "pose": [
-    1.604,
+    1.515,
     -2.632,
     -4.2,
     4.712

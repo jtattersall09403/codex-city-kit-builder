@@ -384,11 +384,11 @@
  "bounds": {
   "lo": [
    -2.311,
-   -4.287,
+   -4.58,
    -4.421
   ],
   "hi": [
-   2.163,
+   2.18,
    4.2,
    2.998
   ]
@@ -605,7 +605,22 @@
    "what": "Vault: this morning's shell under its net 8"
   },
   {
-   "id": "stilt-reed/d82b61118da76b41",
+   "id": "stilt-reed/3fc13bf9bf155ada",
+   "mesh": "ARGSrdDVaultSwimmerGate",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -4.2,
+    -4.2
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: the submerged arch and the feet of the ribs 9"
+  },
+  {
+   "id": "stilt-reed/2f11d819a20f91c1",
    "mesh": "ARGSrdDVaultNetHeap",
    "type": "STAT",
    "slot": null,
@@ -617,10 +632,10 @@
    "yaw": 0.9,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a wet net where it was dropped 9"
+   "what": "Vault: a wet net where it was dropped 10"
   },
   {
-   "id": "stilt-reed/40894cbc32ecd049",
+   "id": "stilt-reed/af55de3ec6b8b3d6",
    "mesh": "ARGSrdDVaultCoilF",
    "type": "STAT",
    "slot": null,
@@ -632,10 +647,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a cable 10"
+   "what": "Vault: a cable 11"
   },
   {
-   "id": "stilt-reed/22d93ffe8c9fc6ae",
+   "id": "stilt-reed/0fc940f05056ef7b",
    "mesh": "ARGSrdDVaultLampA",
    "type": "STAT",
    "slot": null,
@@ -647,10 +662,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a ship's lantern in its cage 11"
+   "what": "Vault: a ship's lantern in its cage 12"
   },
   {
-   "id": "stilt-reed/0fc940f05056ef7b",
+   "id": "stilt-reed/981693b91e727d3e",
    "mesh": "ARGSrdDVaultLampB",
    "type": "STAT",
    "slot": null,
@@ -662,10 +677,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a ship's lantern in its cage 12"
+   "what": "Vault: a ship's lantern in its cage 13"
   },
   {
-   "id": "stilt-reed/7f4f79d546b81183",
+   "id": "stilt-reed/c3e783cf01f0fb6e",
    "mesh": "ARGSrdDVaultRail",
    "type": "STAT",
    "slot": null,
@@ -677,10 +692,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a rail for lamps and slings 13"
+   "what": "Vault: a rail for lamps and slings 14"
   },
   {
-   "id": "stilt-reed/d2f7d2189803a4a4",
+   "id": "stilt-reed/c7f1247ee55e6746",
    "mesh": "ARGSrdDVaultWetGrime",
    "type": "STAT",
    "slot": null,
@@ -692,10 +707,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: damp up the wall's foot, lime that lifts 14"
+   "what": "Vault: damp up the wall's foot, lime that lifts 15"
   },
   {
-   "id": "stilt-reed/791638fe2a596d21",
+   "id": "stilt-reed/e30533574696ac88",
    "mesh": "ARGSrdDVaultShelfDesk",
    "type": "STAT",
    "slot": null,
@@ -707,10 +722,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a shelf: what the factor writes with 15"
+   "what": "Vault: a shelf: what the factor writes with 16"
   },
   {
-   "id": "stilt-reed/934f1ddbaa26e46e",
+   "id": "stilt-reed/7e81a56418874093",
    "mesh": "ARGSrdDVaultScales",
    "type": "STAT",
    "slot": null,
@@ -722,10 +737,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: the Company's scales, screwed to her shelf 16"
+   "what": "Vault: the Company's scales, screwed to her shelf 17"
   },
   {
-   "id": "stilt-reed/88c3c1ae875ccfb8",
+   "id": "stilt-reed/133774a6a858d799",
    "mesh": "ARGSrdDVaultMossA",
    "type": "STAT",
    "slot": null,
@@ -737,7 +752,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: weed under the floor 17"
+   "what": "Vault: weed under the floor 18"
   }
  ]
 }

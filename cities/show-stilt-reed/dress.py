@@ -694,8 +694,8 @@ def Vault(r):
                     x = side*2.05
                     craft.member(m, (x, y, .38*i+.004), (x, y, .38*i+.376), .26 if i in (0,7) else .17, .42 if i in (0,7) else .33, old.STONE, "all", up=(0,1,0), arris=.015, col=stone*(.64+.05*i), seed=i)
         return m
-    d("WetGate", watergate, (0, -4.2, -4.2), 0, "the submerged arch and the feet of the ribs")
-    d("NetHeap", lambda: finery.netted(1.10, .90, .13, 5, lean=(.08, -.06)), (1.24, -.93, 0), .9, "a wet net where it was dropped")
+    d("SwimmerGate", watergate, (0, -4.2, -4.2), 0, "the submerged arch and the feet of the ribs")
+    d("NetHeap", lambda: finery.netted(1.10, .90, .13, 5), (1.24, -.93, 0), .9, "a wet net where it was dropped")
     d("CoilF", lambda: hang.coil(.30, 5, .024), (1.05, -3.35, 0), 0, "a cable")
     d.light("LampA", lambda: finery.cage(.54, .172, .58), (-.28, -1.95, 2.93), 0, "a ship's lantern in its cage", below=.66)
     d.light("LampB", lambda: finery.cage(.46, .150, .16), (.55, .84, 2.44), 0, "a ship's lantern in its cage", below=.62)
