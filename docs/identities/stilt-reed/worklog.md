@@ -47,3 +47,4 @@ Decisions, each with its reason.
 - Corrected the cold painter count to 54. Explorer pack found six missing references across two scenes because only the scene code imported trove. Register it in paint.py, include the amber glow, and compare a standalone painter against every sheet in cost.json. Regression passed, four missing sheets packed.
 - Both corrected packs report nothing wrong. Avoid rendering each headless still twice because goTo already settles the camera and snapshot draws a complete frame. No explorer changes.
 - SwiftShader took about five minutes for the first PostHouse still. Added STILT_ANGLE for a Mesa timing comparison, with the same camera and resolution. EGL surfaceless reported llvmpipe on this machine.
+- Added wide.py --other to take reverse, upper, underwater and yard views from the existing room and scene records. Checked 18 distinct additional cameras across the nine outstanding spaces. PostHouse main still opened at 2560 by 1440.

@@ -1,5 +1,6 @@
 """python cities/show-stilt-reed/wide.py [study ...]     The render of each study's view 2560 pixels wide, and two closer ones of its left and right, for tools/closeup.py:
-work/wide/<study>.jpg, -left.jpg, -right.jpg. The scenes are packed first: draw.py --pack."""
+work/wide/<study>.jpg, -left.jpg, -right.jpg. The scenes are packed first: draw.py --pack.
+Use --other before the study names to draw the remaining room and yard cameras for ownlook.py."""
 import json
 import os
 import subprocess
@@ -13,7 +14,21 @@ CITY = "show-stilt-reed"
 S = {f"{s['id']}-{i}": dict(v, scene=s["id"]) for s in json.loads((ROOT/"cities"/CITY/"scenes.json").read_text())["scenes"] for i, v in enumerate(s["views"], 1)}
 UNDER = dict(steps="drowned-steps-9")          # what lies under water is judged from under it: a fourth picture
 R = []
-for k in sys.argv[1:] or OF:
+other = sys.argv[1:2] == ["--other"]
+for k in sys.argv[2 if other else 1:] or OF:
+    if other:
+        first = S[OF[k]]
+        if room := first.get("room"):
+            views = json.loads((ROOT/"cities"/CITY/"draft"/"rooms"/room/"room.json").read_text())["views"]
+            for key, (eye, look, lens) in views.items():
+                if key != "door":
+                    R.append(dict(scene=first["scene"], room=room, eye=eye, look=look, lens=lens,
+                                  to=str(ROOT/f"work/wide/{k}-room-{key}.jpg")))
+        else:
+            for key, view in S.items():
+                if view["scene"] == first["scene"] and not view.get("room") and key != OF[k]:
+                    R.append(dict(view, to=str(ROOT/f"work/wide/{k}-yard-{key}.jpg")))
+        continue
     for end, zoom, aim in (("", 0, 0), ("-left", 1.9, 21), ("-right", 1.9, -21)):
         R.append(dict(S[OF[k]], to=str(ROOT/f"work/wide/{k}{end}.jpg"), zoom=zoom, aim=aim))
     if k in UNDER:
