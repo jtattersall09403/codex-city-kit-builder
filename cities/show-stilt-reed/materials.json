@@ -39,7 +39,7 @@
   "by": "glass.window"
  },
  "SrSkull": {
-  "new": "weathered bone with its sutures, cracks, pits and gum stain where the great skull has them, and creased raw hide",
+  "new": "weathered bone for walls, ribs and joints, and creased raw hide",
   "tried": "beast.beast's bone row over beasts.skin: a row 0.4 m high repeats over an 8 m head and read as soft clay",
   "since": "2026-12-30",
   "only_here": "it is the picture of this one skull, laid out on its own form; the bone and the hide in it are the library's, beast.old_bone and beast.rawhide"
@@ -84,6 +84,15 @@
   "kits/argonian-stilt-reed/handworn.py": {
    "hearth with embers": "a tray of broken charcoal 0.7 m by 0.5 in a clay rim: no logs, no ring; hearth.fire draws a round bed of logs",
    "hide in bands": "an apron cut to a pattern, with a bib and straps: beasts.hide draws a whole skin with its legs"
+  },
+  "kits/argonian-stilt-reed/bone.py": {
+   "boards": "no boards: the grey, split top of a round of a log and the side of it, where the plank's grain and cracks are the nearest the sheet has"
+  },
+  "kits/argonian-stilt-reed/hang.py": {
+   "boards": "no boards: the furrowed bark of a hollow stump that a drum is made of, taken from the plank's grain"
+  },
+  "kits/argonian-stilt-reed/weave.py": {
+   "hearth with embers": "hearth.fire lays it: the strip is only asked for, to tell its dead coals from its live ones and darken them"
   }
  },
  "SrCarved": {
@@ -172,5 +181,29 @@
  },
  "SrRiver": {
   "by": "wild.river_stone"
+ },
+ "SrPelt": {
+  "new": "worked skins: a spotted fur, tanned leather, and leather gone dark with use, for bags, rugs, mends and rolled hides",
+  "tried": "beast.beast's scraped row: one even orange with a printed vein, and every bag and rug read as plastic; soft.soft has one grey fur and no leather",
+  "since": "2027-01-01",
+  "then": "beast.pelt"
+ },
+ "SrHeadA": {
+  "new": "weathered bone with its sutures, cracks, pits, moss and gum stain where the great skull has them, 2 mm to a pixel",
+  "tried": "one sheet for the whole head (4 mm to a pixel): soft beside the study",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of this one skull, laid out on its own form; the bone in it is the library's, beast.old_bone"
+ },
+ "SrHeadB": {
+  "new": "weathered bone with its sutures, cracks, pits, moss and gum stain where the great skull has them, 2 mm to a pixel",
+  "tried": "one sheet for the whole head (4 mm to a pixel): soft beside the study",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of this one skull, laid out on its own form; the bone in it is the library's, beast.old_bone"
+ },
+ "SrSlough": {
+  "by": "soil.trodden"
+ },
+ "SrAshes": {
+  "by": "embers.embers"
  }
 }

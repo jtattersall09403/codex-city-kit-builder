@@ -73,6 +73,7 @@ PAINT = {
     "SrDay": (lambda: glass.sky(dict(glass.HOURS, day=((178, 186, 164), (206, 212, 204), (50, 70, 34)))), 2.),
     "SrYarn": (lambda: yarn.weave(yarn.Weave(stain=.45, seed=4)), 2.),
     "SrEmber": (embers.embers, 1.),
+    "SrAshes": (lambda: embers.embers(heat=.70, ash=.35), 1.),
     "SrHung": (lambda: hung.hung(hung.Hung(leaf=(88, 98, 58), brown=(132, 92, 62), fine=True, seed=21)), 1.),
     "SrMud": (lambda: soil.trodden((92, 74, 56), (54, 42, 32), (124, 104, 80), seed=41), 4.),
     "SrChart": (chart.chart, 1.),
@@ -83,7 +84,7 @@ LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=
          "SrWattle": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True), "SrChar": dict(gloss=34, spec=.32, solid="wood"),
          "SrBeast": dict(gloss=46, spec=.45, solid="wood"), "SrRose": dict(gloss=22, spec=.18), "SrClay": dict(gloss=30, spec=.25, solid="dirt"), "SrWhite": dict(gloss=30, spec=.3), "SrBrick": dict(gloss=24, spec=.22),
          "SrTile": dict(gloss=28, spec=.25), "SrMetal": dict(metal.LOOK), "SrGoods": dict(gloss=40, spec=.35), "SrCloth": dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), "SrGlass": dict(gloss=60, spec=.5, glow=.85), "SrDay": dict(gloss=10, spec=.0, glow=.85),
-         "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.9), "SrHung": dict(gloss=30, spec=.25, cutout=True), "SrMud": dict(gloss=26, spec=.16, solid="dirt"), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrChart": dict(gloss=18, spec=.12, solid="cloth", cutout=True)}
+         "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.9), "SrAshes": dict(gloss=10, spec=.05, glow=.5), "SrHung": dict(gloss=30, spec=.25, cutout=True), "SrMud": dict(gloss=26, spec=.16, solid="dirt"), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrChart": dict(gloss=18, spec=.12, solid="cloth", cutout=True)}
 CUT = ("SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung", "SrChart", "SrNet", "SrSeine", "SrFlake")
 
 ROUND = ("board0", "board1", "board2", "board3")          # what a round pole wears: a beam's rows show the axe's flat cuts, which make facets of it
@@ -96,6 +97,7 @@ CHECKED = craft.Stock("SrCoal", wood.rows(), wood.METRES, hewn=1.)              
 SEAR = craft.Stock("SrSear", wood.rows(), wood.METRES, hewn=1.)                    # smoked and scorched, brown where it was not: most of what a fire left standing
 BEAST = beast.stock("SrBeast")
 YARN = yarn.stock("SrYarn")                                               # sacks, bedding, blankets, curtains: dyed by vertex colour (lite/drape.py)
+ASHES = embers.stock("SrAshes")                                          # a fire that has sunk
 COAL = embers.stock("SrEmber")                                            # lite/hearth.py
 IRON = craft.Stock("SrMetal", metal.rows(0), metal.METRES, "iron", whole=metal.EDGED)
 COPPER = craft.Stock("SrMetal", metal.rows(1), metal.METRES, "iron", whole=metal.EDGED)
@@ -103,7 +105,7 @@ GLASS = craft.Stock("SrGlass", dict(pane=(0, 1)), 1., "glass")
 GOODS = wares.shelf(WARES, "SrGoods")
 DYES = wares.dyes(CLOTHS, "SrCloth")
 PLASTER, CLAY, WHITE, BRICK, TILE, SKIN = "SrRose", "SrClay", "SrWhite", "SrBrick", "SrTile", "SrBeast"
-mesh.TILE.update({"SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1., "SrMud": 4., "SrChart": 1., "SrNet": 1., "SrYarn": 2., "SrEmber": 1.})
+mesh.TILE.update({"SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1., "SrMud": 4., "SrChart": 1., "SrNet": 1., "SrYarn": 2., "SrEmber": 1., "SrAshes": 1.})
 
 
 @dataclass(frozen=True)

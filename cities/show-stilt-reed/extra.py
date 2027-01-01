@@ -12,6 +12,7 @@ import mason
 import trove
 import carved
 from lite import joinery  # noqa: E402
+import weave
 
 
 def potplants(s, name, spots, z, seed=0):
@@ -131,7 +132,44 @@ def spike(s, g):
     for i, (x, y) in enumerate(((19.4, -9.6), (20.0, 3.8), (28.9, -9.4), (-24.6, -2.2))):
         s.put("Y_Bones", bone.bonepile, (x, y, g(x, y)), i*1.4, f"bones thrown out {i}")
     s.put("Y_RackN", lambda: water.rack(2.6, 2.1, NAGA, seed=9), (18.9, 1.2, .45), 1.3, "meat in the smoke")
-    s.light("spike/cheek", (18.6, -12.2, 1.4), (1., .46, .18), 6., .6, "firelight through the hide in the skull's cheek")
+    import slough          # the way from the jaw to the skull and the camp, trodden to mud
+    whole = (9.6, -23.4, 22.2, -5.4)
+
+    def low(x, y):          # it lies lower where the planks from the jaw run over it
+        t = min(1, max(0, ((x-14.8)*7.6+(y+10.0)*2.35)/(7.6**2+2.35**2)))
+        return g(x, y)-.17*max(0, min(1, (1.25-math.hypot(x-14.8-7.6*t, y+10.0-2.35*t))/.4))
+    ways = [[(13.6, -16.6), (16.0, -13.4), (18.4, -10.6), (21.0, -8.0)], [(12.4, -14.8), (15.2, -15.0), (18.2, -14.0), (20.8, -14.8)], [(17.0, -18.0), (17.4, -14.5), (18.8, -11.6), (19.6, -7.4)], [(13.4, -17.8), (15.4, -16.4), (17.6, -16.2)]]
+    for i in range(3):
+        for j in range(4):
+            q = (9.6+4.2*i, -23.4+4.5*j, 13.8+4.2*i, -18.9+4.5*j)
+            s.put(f"Y_Mire{i}{j}", lambda q=q: slough.tile(low, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden between the jaw and the skull {i} {j}")
+    q = chance("tufts")
+    spots = []
+    while len(spots) < 390:          # it keeps to where nobody walks
+        x, y = q.uniform(12.5, 21.8), q.uniform(-20.6, -9.5)
+        if min(math.hypot(x-(a[0]+(b[0]-a[0])*t), y-(a[1]+(b[1]-a[1])*t)) for w in ways for a, b in zip(w, w[1:]) for t in np.linspace(0, 1, 9)) > .42:
+            spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.13, .24)*(1.7 if x > 19.6 else 1.)) for _ in range(q.choice((1, 2, 3)))]
+    for i in range(14):
+        s.put(f"Y_MireGrass{i}", lambda i=i: slough.tufts(g, spots[i::14], i, 38, (.15, .30, .11)), (0, 0, 0), 0, f"grass in the mud {i}")
+    def boulder():
+        m = Mesh()
+        with weave.seen(True):
+            weave.rock(m, (0, 0, .10), (.43, .34, .27), slough.FIELD, "all", np.array([.42, .44, .37]), 7, cut=2, n=12, rough=.06)
+        m.hull([V(x, y, z) for x in (-.4, .4) for y in (-.3, .3) for z in (-.2, .4)])
+        return m
+    s.put("Y_Boulder", boulder, (16.5, -12.25, g(16.5, -12.25)+.06), .4, "a stone with moss on it, by the way from the jaw")
+    s.put("Y_MireLitter", lambda: slough.litter(g, 11., -18., 20.6, -6.5, 4), (0, 0, 0), 0, "stones, sticks and roots in the mud")
+    for i, (x, y, k, h) in enumerate(((12.9, -15.4, "fern", .9), (13.5, -14.9, "fern", .7), (12.3, -14.5, "fern", .8), (17.9, -19.3, "fern", .8), (22.4, -19.4, "leafy", .8))):
+        s.plant(k, (x, y, g(x, y)-.03), h, "it grows where nobody treads", i*1.7)
+    for key, make, x, y, a, what in (
+            ("Y_CampTable", lambda: gear.table(1.5, .7, .70, NAGA, "bone"), 26.8, -2.6, math.pi/2, "the band's table"),
+            ("Y_CampCask", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), 26.9, .6, 0, "a cask of brine"),
+            ("Y_CampCask", None, 25.9, -7.4, 2., "a cask of brine, south"),
+            ("Y_CampMat", lambda: bone.rushmat(1.5, .8, 9), 22.9, -3.2, 1.45, "a mat to sit on"),
+            ("Y_CampSeat", lambda: bone.stool(sides=18), 25.9, -2.7, 2., "a joint to sit on at the table"),
+            ("Y_CampBales", lambda: base.many([lambda m, k=k: m.add(hang.bale(.7, .46, .36, k+7), ((0, .74, .36)[k], 0, (0, 0, .37)[k]), .07*k) for k in range(3)]), 22.3, -7.4, .5, "what they took, roped up"),
+            ("Y_CampWood", lambda: hang.woodstack(.7, .5, 3, 8), 22.3, .3, .2, "wood for the fire")):
+        s.put(key, make, (x, y, z0+.30 if 22.6 < x < 25.5 and key != "Y_CampBales" else max(g(x, y), z0-.02)), a, what)
     s.put("Y_Shield0", lambda: hang.shield(.40, "scraped", True, 3, col=(.9, .45, .32)), (19.86, -6.02, .45+1.6), 2.2, "a shield with the band's face on it")
     for i, (x, y, a) in enumerate(((-19.9, -3.2, 1.2), (-13.2, 4.0, -.6))):
         s.put(f"Y_Mask{i}", lambda i=i: base.many([lambda m: [works.pole(m, (0, 0, -.3), (0, 0, 2.3), .07, DARK, sides=7), m.add(hang.mask(.46, .70, "beast", "black", i+3), (0, -.07, 1.9)), m.add(hang.line(.5, "feather", 3, i+2), (0, -.05, 1.45))]]), (x, y, g(x, y)), a, f"a face on a post {i}")

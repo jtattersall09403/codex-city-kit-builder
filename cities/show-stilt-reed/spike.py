@@ -30,8 +30,8 @@ def build():
     s.put("Mast", lambda: bone.mast(15.5, .40, 2.4, seed=2, driven=False, face=.4), (*MAST, zm), 0, "the storm mast", kind="building")
     s.put("MastStair", lambda: frame.spiral(.40, 4.8, 1.15, SPIKE, turn=1.25, start=-.9), (*MAST, zm), 0, "the stair round the mast")
     e = math.degrees(-.9+1.25*2*math.pi) % 360
-    s.put("MastRing", lambda: frame.ring(.50, 2.0, SPIKE, open_=[(e-32, e+30)], seed=3), (MAST[0], MAST[1], zm+4.8), 0, "the look-out on the mast")
-    s.put("RingProps", lambda: base.many([lambda m, k=k: works.pole(m, V(.36*math.cos(k*1.05), .36*math.sin(k*1.05), 3.3), V(1.75*math.cos(k*1.05), 1.75*math.sin(k*1.05), 4.6), .07, DARK, sides=6, seed=k) for k in range(6)]), (*MAST, zm), 0, "props of the look-out")
+    s.put("MastRing", lambda: frame.lookout(.50, 2.75, 1.68, (e-238, e+4), SPIKE, seed=3), (MAST[0], MAST[1], zm+4.8), 0, "the look-out on the mast")
+    s.put("RingProps", lambda: base.many([lambda m, k=k: works.pole(m, V(.36*math.cos(k*1.05), .36*math.sin(k*1.05), 3.3), V(2.35*math.cos(k*1.05), 2.35*math.sin(k*1.05), 4.6), .07, DARK, sides=6, seed=k) for k in range(6)]), (*MAST, zm), 0, "props of the look-out")
     # two huts, each on its own post of leg bones
     for n, (h, at, z, a, tint) in enumerate(((LOW, A, ZA, TA, 0), (HIGH, B, ZB, TB, 1))):
         name = ("Low", "High")[n]
@@ -135,10 +135,15 @@ def naga(s, g):
             s.put(f"Rib{i}{'EW'[side < 0]}", lambda k=k, side=side, i=i: bone.rib(6.6*k, 3.9*k, .30, i+side+2, 1.0, side), (RIBS, y, z0), 0, f"rib {i} {'east' if side > 0 else 'west'}")
     for i, (y, z, p) in enumerate(((-9.4, 5.6, 0), (-4.0, 6.3, 0), (1.4, 6.2, 0))):
         s.put(f"Spine{i}", lambda i=i: bone.spine(5.4, .46, i, walk=False), (RIBS, y, z+.35), math.pi/2, f"backbone {i}")
-    for i in range(3):          # the tail, gone down into the mud
-        s.put(f"Tail{i}", lambda i=i: bone.spine(2.4, .36-.07*i, 9+i, walk=False), (RIBS+.3*i, 7.8+2.5*i, 5.2-2.3*i*.9), math.pi/2, f"tail bone {i}")
+    T = [V(RIBS, 6.75, 6.50), V(RIBS+.02, 9.1, 5.35), V(RIBS+.12, 11.5, 3.35), V(RIBS+.32, 13.7, .55)]          # the tail, joint on joint down from the backbone into the mud
+    for i, (a, b) in enumerate(zip(T, T[1:])):
+        e = b-a
+        flat = math.hypot(e[0], e[1])
+        s.put(f"Tail{i}", lambda i=i, e=e, flat=flat: bone.spine(math.hypot(flat, e[2])+.10, (.40, .32, .24)[i], 9+i, walk=False, down=math.atan2(-e[2], flat)), tuple(a), math.atan2(e[1], e[0]), f"tail bone {i}")
     zs = z0+.40
     s.put("Skull", lambda: bone.skull(), (*SKULL, zs), -math.pi/2, "the leviathan's skull", kind="building")
+    for a, side in (("E", 1), ("W", -1)):
+        s.put("SkullTeeth"+a, lambda side=side: bone.skull(part="teeth", seed=side), (*SKULL, zs), -math.pi/2, "the skull's teeth", kind="building")
     p = (SKULL[0], SKULL[1]+8.4*.42-.04)
     s.door("spike/skull", "SkullRoom", "LeafSkull", lambda: leaf(NAGA, 1.08, 1.90, "hide", 5), (*p, zs), math.pi, "the hide at the back of the skull", out=1.2)
     s.put("SkullStep", lambda: frame.deck(2.4, 1.2, who=NAGA, seed=8), (p[0], p[1]+.75, zs-.02), 0, "step before the skull")

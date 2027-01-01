@@ -10,10 +10,10 @@ import leviathan  # noqa: E402,F401  (adds SrSkull and SrLit)
 import finery  # noqa: E402,F401  (adds SrFine, SrNet and SrOak)
 import carved  # noqa: E402  (adds SrCarved)
 import handworn  # noqa: E402,F401  (adds SrHearth, SrRust, SrNet and SrFlake)
-import mire  # noqa: E402,F401  (adds SrMire)
+import mire, slough, pelt  # noqa: E401,E402,F401  (add SrMire, SrSlough and SrPelt)
 from sheets import field  # noqa: E402
 
-LIT = "SrGlass", "SrDay", "SrLit", "SrEmber", "SrCoals"          # sheets that give light
+LIT = "SrGlass", "SrDay", "SrLit", "SrEmber", "SrAshes", "SrCoals"          # sheets that give light
 OUT = HERE/"draft"/"maps"
 
 

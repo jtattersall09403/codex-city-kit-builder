@@ -44,12 +44,12 @@ def stripes(name, s):
 
 def cloth(m, P, col=1., row="cane", fine=1.8, thick=.012, bands=None, stock=None, **k):
     """`cover.woven` in this kit's reed sheet; a hide (stock BEAST) is `beasts.skin` on both its faces with a bound edge."""
-    if stock is BEAST:
+    if stock is BEAST or getattr(stock, "mat", "") == "SrPelt":
         P, c = np.asarray(P, float), np.asarray(col, float)*(1. if k.get("tone") is None else np.asarray(k["tone"], float))
         o = np.asarray(k.get("out", (0, 0, 1)), float)
-        beasts.skin(m, P+o*thick/2, BEAST, row, out=o, tone=c)
+        beasts.skin(m, P+o*thick/2, stock, row, out=o, tone=c)
         if k.get("under", .62) is not None:
-            beasts.skin(m, P-o*thick/2, BEAST, row, out=-o, tone=np.asarray(c)*k.get("under", .62))
+            beasts.skin(m, P-o*thick/2, stock, row, out=-o, tone=np.asarray(c)*k.get("under", .62))
         hem = k.get("hem", True)
         for q in "lrtb" if hem is True else hem or "":
             craft.rope(m, list(dict(l=P[:, 0], r=P[:, -1], t=P[0], b=P[-1])[q]), thick*.62, REED, "braid", sides=4, tail=False, col=np.clip(np.asarray(col, float)*.9, 0, 1))
@@ -91,6 +91,36 @@ def creases(R, w, d, n=7, high=.024, wide=.040):
     return at
 
 
+def bolster(m, at, w=.55, r=.11, axis=(0, 1, 0), col=(.20, .18, .16), end=(.52, .42, .30), turns=3.2, seed=0, stock=None, row="wool", flat=.84):
+    """A thick blanket rolled for a pillow: soft, a little pressed by its own weight, its two ends pale and wound, each turn a groove that runs in to the middle. It rests on `at` less r*flat.
+    About 1,000 triangles near by."""
+    from stock import YARN
+    stock = stock or YARN
+    R = chance(("bolster", seed))
+    f, x, y = craft.frame(np.zeros(3), np.asarray(axis, float))
+    if abs(x[2]) > abs(y[2]):
+        x, y = y, x
+    y = y*(1 if y[2] >= 0 else -1)
+    at, f = np.asarray(at, float), unit(axis)
+    n, k = (28, 7) if NEAR[0] else (12, 3)
+    A = np.linspace(0, 2*math.pi, n+1)
+    p = [R.uniform(0, 6.3) for _ in range(4)]
+    shape = lambda s, a: 1+.030*math.sin(2*a+5*s+p[0])+.018*math.sin(3*a-9*s+p[1])-.05*(abs(2*s)**6)
+    spot = lambda s, a, q: at+f*(s*w+.012*math.sin(a+p[2])*abs(2*s)**4)+x*math.cos(a)*q*1.05+y*math.sin(a)*q*(flat if math.sin(a) > 0 else flat*.96)
+    S = np.linspace(-.5, .5, 6 if NEAR[0] else 3)
+    P = np.array([[spot(s, a, r*shape(s, a)) for a in A] for s in S])
+    lap = np.array([[1-.55*math.exp(-((math.atan2(math.sin(a-2.3), math.cos(a-2.3)))/.10)**2) for a in A] for s in S])          # where its outer edge lies
+    tube(m, P, stock, row, lambda q: q-at-f*((q-at) @ f), np.clip(lap[..., None]*np.asarray(col, float), 0, 1))
+    T = np.linspace(0, 1, k+1)
+    for e in (-1, 1):
+        wind = lambda t, a: (t*turns-a/(2*math.pi)) % 1
+        groove = lambda t, a: math.exp(-(min(wind(t, a), 1-wind(t, a))/.20)**2)*(t > .04)
+        F = np.array([[spot(e*.5, a, r*shape(e*.5, a)*t)+f*e*(.016*(1-t*t)*(t < 1)-.007*groove(t, a)*(t < 1)) for a in A] for t in T])
+        c = np.array([[(1-.62*groove(t, a))*(.95-.25*(t > .97))+.05*math.sin(5*a+9*t) for a in A] for t in T])
+        uv = np.array([[(.4+.5*r*t*math.cos(a)/stock.metres*2, float(stock.v(row, .5+.30*t*math.sin(a)))) for a in A] for t in T])
+        m.grid(stock.mat, F, uv, np.clip(c[..., None]*np.asarray(end, float), 0, 1), True, flip=bool(np.cross(F[2, 1]-F[2, 0], F[3, 0]-F[2, 0]) @ f*e < 0))
+
+
 def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, ties=2, seed=0, stock=None, row="cane", fine=1.8):
     """Bedding rolled up, w long along `axis` about its middle `at`, its spiral to be seen at both ends."""
     R = chance(("roll", seed))
@@ -99,32 +129,39 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
     at, f = np.asarray(at, float), unit(axis)
     tint = np.asarray(col, float)*np.array(PLAIN.get(name, (1., 1., 1.)))
     p = R.uniform(0, 6.3)
-    k, fine_ = (17, 12) if NEAR[0] else (11, 6)
+    k, fine_ = ((26, 20) if r > .055 else (23, 18)) if NEAR[0] else (11, 6)          # what is looked at close is round
     A = np.linspace(0, 2*math.pi, k)
     a0 = -.9
-    S = np.linspace(-.5, .5, 9 if NEAR[0] else 5)
+    S = np.array([-.5, -.33, -.27, -.21, .21, .27, .33, .5]) if NEAR[0] else np.linspace(-.5, .5, 5)          # a line of it at each tie, and one on either side: it is drawn in there
     t = r/turns*.92
-    lump = lambda s, a: 1+.035*math.sin(3*a+p)+.03*math.sin(9*s+2*a+p)-.10*sum(math.exp(-((s-q)/.045)**2) for q in ((-.27, .27) if ties else ()))
-    ring = lambda s, a, q: at+f*(s*w+.012*math.sin(4*a+p)*(abs(s) > .45))+(x*math.cos(a+a0)+y*math.sin(a+a0)*.92)*q
+    lump = lambda s, a: 1+.012*math.sin(3*a+p)+.03*math.sin(9*s+2*a+p)-.13*sum(math.exp(-((s-q)/.045)**2) for q in ((-.27, .27) if ties else ()))
+    ring = lambda s, a, q: at+f*(s*w+.012*math.sin(4*a+p)*(abs(s) > .45))+(x*math.cos(a+a0)+y*math.sin(a+a0)*.90)*q
     G = np.array([[ring(s, a, (r-t*(1-a/(2*math.pi)))*lump(s, a)) for a in A] for s in S])
-    cloth(m, G.transpose(1, 0, 2), tint, row, fine, 0., hem=False, under=None, out=G[len(S)//2, k//2]-at, stock=stock)
+    if stock is REED:
+        cloth(m, G.transpose(1, 0, 2), tint, row, fine, 0., hem=False, under=None, out=G[len(S)//2, k//2]-at, stock=stock)
+    else:          # a skin that closes on itself faces away from its own middle at every point
+        tube(m, G, stock, row, lambda p: p-at-f*((p-at) @ f), tint*np.ones(3))
     B = np.linspace(-2*math.pi*(turns-1), 2*math.pi, int(fine_*turns)+1)
     rad = lambda a: max(.006, r-t*(1-a/(2*math.pi)))
     v = float(stock.v(row, .5))
     for e in (-1, 1):
         s = e*.5
         O = np.array([ring(s, a, rad(a)*lump(s, a if a > 0 else 0)) for a in B])
-        I = np.array([ring(s, a, max(.003, rad(a)-t*.62)*lump(s, a if a > 0 else 0)) for a in B])-f*e*.004
+        tele = np.array([(.030*(1-rad(a)/r)+.006*math.sin(2.3*a+p))*r/.1*(a < 0) for a in B])[:, None]*f*e*(stock is not REED)          # each turn stands out past the one round it
+        I = np.array([ring(s, a, max(.003, rad(a)-t*.72)*lump(s, a if a > 0 else 0)) for a in B])-f*e*.010+tele
+        O = O+tele
         L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(O, axis=0), axis=1))]*fine/stock.metres
         G2 = np.array([I, (I+O)/2+f*e*.006, O])
         uv = np.stack(np.broadcast_arrays(L[None], np.array([v-.012, v, v+.012])[:, None]), -1)
-        c = np.array([.45, 1., .85])[:, None, None]*tint*np.ones((3, len(B), 3))
+        c = np.array([.50, 1., .95])[:, None, None]*tint*np.ones((3, len(B), 3))
         m.grid(stock.mat, G2, uv, np.clip(c, 0, 1), True, flip=bool(np.cross(G2[0, 1]-G2[0, 0], G2[1, 0]-G2[0, 0]) @ f*e < 0))
         D = [ring(s, a, r*.94)-f*e*.022 for a in A[:-1]]
         m.poly(stock.mat, D if np.cross(D[1]-D[0], D[2]-D[1]) @ f*e > 0 else D[::-1], [(.1, v)]*len(D), tint*.16)
     for q in ((-.27, .27) if ties else ()):
-        for d in (-.010, .010):
-            craft.rope(m, [ring(q, a, r*.93)+f*d for a in A], .007, REED, sides=3, tail=False, col=.8)
+        for d in (0,):          # drawn down into it: it lies on the skin at every point round
+            cord = .0082 if r > .055 else .0048
+            craft.rope(m, [ring(q, a, (r-t*(1-a/(2*math.pi)))*lump(q, a)+cord*.55)+f*d for a in A], cord, REED, sides=3, tail=False, col=.62)
+        craft.rope(m, [ring(q, 2.2, r*lump(q, 2.2)+.004), ring(q, 2.35, r*1.10)+f*.02, ring(q, 2.0, r*1.02)+f*.05], .0055 if r > .055 else .004, REED, sides=3, tail=False, col=.62)
 
 
 def lash(m, at, axis, r, n=4, rope=.011, across=2, turn=0., col=1., per=8, sides=4):
@@ -194,7 +231,7 @@ def rock(m, p, r, stock, row="all", col=1., seed=0, cut=6, n=5, rough=.10):
             G = np.array([[at(d) for d in row_] for row_ in D])
             N_ = np.array([[unit(np.cross(at(d+u*e)-at(d-u*e), at(d+v*e)-at(d-v*e))) for d in row_] for row_ in D])
             t = min(1., 1.6*max(r)/stock.tall(row))
-            uv = np.array([[(R0+a*max(r)*.8/stock.metres, float(stock.v(row, .5+.45*t*b))) for b in T] for R0 in (R.random(),) for a in T])
+            uv = np.array([[(R0+a*max(r)*.8/stock.metres, float(stock.v(row, .5+.45*t*b))) for b in T] for R0 in ((.28+.55*R.random() if stock.mat == "SrWhite" else R.random()),) for a in T])
             c = np.clip(.72+.28*(G[..., 2]-p[2])/r[2], .4, 1)[..., None]*col
             for i in range(n-1):
                 for j in range(n-1):
@@ -227,13 +264,18 @@ def coal(m, p, r, hot=.6, seed=0, ash=.3):
     m.poly(DARK.mat, hi, None, grey)
 
 
-def embers(m, w, d, z, seed=0, logs=0, stock=None, lit=True, at=(0., 0.)):
+def embers(m, w, d, z, seed=0, logs=0, stock=None, lit=True, at=(0., 0.), low=False):
     """A bed of live coals under ash, w by d across, its foot at z, with `logs` burnt through laid into it: lite/hearth.py, drawn out to the tray it lies in."""
-    from stock import COAL
+    from stock import ASHES, COAL
     from lite import hearth
     f, k = Mesh(), min(w, d)
-    hearth.fire(f, (0, 0, 0), k/2/1.14, COAL, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
-    m.add(f, (*at, z), 0., (w/k, d/k, 1.))
+    stk = ASHES if low else COAL
+    hearth.fire(f, (0, 0, 0), k/2/1.14, stk, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
+    if low:          # a fire that has sunk, in a dark hut: its own light falls on it from a hand away, and ash as pale as ash reads as snow
+        lo, hi = sorted(float(stk.v("coals", q)) for q in (0, 1))
+        for rows in f.parts.values():
+            rows[:] = [(P, uv, np.asarray(c, float)*np.where((np.asarray(uv)[..., 1:] >= lo) & (np.asarray(uv)[..., 1:] <= hi), np.array([.40, .165, .065]), .22), N) for P, uv, c, N in rows]
+    m.add(f, (*at, z), 0., (w/k, d/k, 1.), **(dict(tint=.34) if low else {}))
 
 
 def billet(m, a, b, r, seed=0, col=(1., .84, .62), stock=None):
