@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Temple export pushed at b2e77a7a. IdolHall in pit.py, carved.py, relics.py, sculpts.py. Compare the five current views, then rebuild the idol and tablets.
+**In hand** — IdolHall in sculpts.py, new votive pose. Bake this separate sheet, then integrate in carved.py and pit.py and carve the slabs.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -59,16 +59,30 @@ class God:
         D['seat'] = join(box(P, (0, -.16, .13), (2.06, 2.26, .26), .03), box(P, (0, .82, 1.44), (2.06, .36, 2.76), .035), box(P, (0, .35, .52), (1.5, .8, .5), .04), k=.02)
         body = join(egg(X, (0, .34, 1.20), (.66, .44, .72)), egg(X, (.18, .20, 2.02), (.58, .40, .46)), egg(X, (.76, .24, 2.22), (.30, .30, .27)), egg(X, (0, .18, 2.62), (.40, .36, .40)), k=.16)
         thigh = join(rod(X, (.40, .30, .92), (.50, -.62, .98), .32, .27), egg(X, (.50, -.70, 1.00), (.27, .24, .25)), rod(X, (.50, -.72, .90), (.50, -.66, .40), .235, .175), k=.10); foot = join(box(X, (.50, -.80, .35), (.40, .62, .24), .08), *[rod(X, (.50+i*.125, -.98, .37), (.50+i*.145, -1.17, .30), .078, .05) for i in (-1, 0, 1)], k=.04)
-        if self.pose == 'bowl':
+        if self.pose in ('bowl', 'votive'):
             arm = join(rod(X, (.88, .20, 2.18), (1.00, -.10, 1.58), .215, .20), rod(X, (1.00, -.10, 1.56), (.50, -.72, 1.60), .19, .13), k=.08); hand = join(egg(X, (.40, -.80, 1.62), (.17, .15, .10)), *[line(X, np.array([(.46-.02*i, -.70-.100*i, 1.64), (.31-.02*i, -.74-.100*i, 1.575), (.17, -.76-.092*i, 1.60)], 'f4'), (.046, .044, .034)) for i in range(4)], rod(X, (.44, -.72, 1.70), (.47, -.92, 1.86), .055, .04), k=.010)
             r = np.hypot(P[..., 0], P[..., 1]+.90); z = P[..., 2]; out = np.interp(z, [1.60, 1.63, 1.74, 1.90, 2.06, 2.13], [.17, .24, .42, .545, .60, .61]); inn = np.interp(z, [1.70, 1.78, 1.92, 2.13], [.02, .28, .45, .54]); bowl = np.maximum(np.maximum((r-out)*.75, np.abs(z-1.865)-.265), -np.maximum((inn-r)*-1.*-.75, 1.72-z)*0-9); bowl = np.maximum(np.maximum((r-out)*.75, np.abs(z-1.865)-.265), np.minimum((inn-r)*.75, z-1.72)*1.); bowl = np.minimum(bowl, np.maximum(np.abs(r-.585)-.050, np.abs(z-2.09)-.045)); D['bowl'] = bowl
         else:
             arm = join(rod(X, (.88, .20, 2.18), (.98, .02, 1.52), .215, .19), rod(X, (.98, .02, 1.50), (.60, -.60, 1.32), .185, .13), k=.08); hand = join(egg(X, (.54, -.70, 1.285), (.17, .17, .075)), *[line(X, np.array([(.40+.095*i, -.76, 1.31), (.40+.10*i, -.92, 1.25), (.40+.10*i, -.985, 1.10)], 'f4'), (.050, .046, .034)) for i in range(4)], k=.022)
         D['skin'] = join(body, thigh, arm, k=.05); D['skin'] = join(D['skin'], foot, hand, k=.03)
         D['kilt'] = join(box(P, (0, -.70, .74), (.40, .10, 1.0), .02), box(P, (0, .02, 1.22), (1.30, .86, .20), .05), k=.02); r = np.hypot(P[..., 0], P[..., 1]*1.35-.20); D['collar'] = np.maximum(np.abs(length(np.stack([P[..., 0]*.88, (P[..., 1]-.22)*1.25, (P[..., 2]-2.62)*1.05], -1))-.60)-.045, P[..., 2]-2.52)
+        if self.pose == 'votive':
+            # The throat swells out under the jaw. A rounded breast and
+            # paired tendons take its weight down to the shoulders.
+            breast = egg(X, (.16, -.05, 2.12), (.49, .34, .40))
+            throat = egg(P, (0, -.09, 2.47), (.37, .34, .39))
+            tendon = rod(X, (.22, -.29, 2.63), (.50, -.19, 2.18), .083, .12)
+            D['skin'] = join(D['skin'], breast, throat, tendon, k=.084)
+            D['collar'] = join(rod(X, (.53, -.22, 2.39), (.04, -.435, 2.20), .055, .065),
+                               egg(P, (0, -.43, 2.20), (.14, .065, .14)), k=.023)
+            # Three folds rise from the belt, part over the thighs and
+            # round under the knees. Leave daylight down to the footrest.
+            folds = [rod(X, (i*.081, -.39, 1.24), (i*.13, -.83, .78+.065*i),
+                         .115, .086) for i in range(3)]
+            D['kilt'] = join(egg(P, (0, -.16, 1.19), (.66, .39, .145)), *folds, k=.025)
         def ring(a, b, t, w, r):
             a, b = np.asarray(a, 'f4'), np.asarray(b, 'f4'); d = b-a; l = float(np.linalg.norm(d)); d = d/l; q = X-a-d*t*l; h = q @ d; return np.maximum(np.abs(h)-w/2, length(q-h[..., None]*d)-r)
-        A1, A2 = ((.88, .20, 2.18), (1.00, -.10, 1.58)) if self.pose == 'bowl' else ((.88, .20, 2.18), (.98, .02, 1.52)); B1, B2 = ((1.00, -.10, 1.56), (.50, -.72, 1.60)) if self.pose == 'bowl' else ((.98, .02, 1.50), (.60, -.60, 1.32))
+        A1, A2 = ((.88, .20, 2.18), (1.00, -.10, 1.58)) if self.pose in ('bowl', 'votive') else ((.88, .20, 2.18), (.98, .02, 1.52)); B1, B2 = ((1.00, -.10, 1.56), (.50, -.72, 1.60)) if self.pose in ('bowl', 'votive') else ((.98, .02, 1.50), (.60, -.60, 1.32))
         D['rings'] = np.min([ring(A1, A2, .34, .17, .255), ring(A1, A2, .34, .06, .285), ring(B1, B2, .66, .16, .195), ring(B1, B2, .84, .05, .185), ring((.50, -.72, .90), (.50, -.66, .40), .62, .17, .245), ring((.50, -.72, .90), (.50, -.66, .40), .62, .06, .272)], 0)
         # its head: a crocodile's, broad in the snout, eyes high and to the side
         T = turn(.06); skull = egg(X, (0, .02, 3.02), (.45, .48, .33)); q = -P[..., 1]; w = np.interp(q, [.05, .45, .85, 1.05, 1.15], [.40, .325, .27, .255, .20]); top = np.interp(q, [.1, .45, .8, 1.02, 1.12], [3.24, 3.13, 3.075, 3.12, 3.06]); foot_ = 2.90; S = np.stack([np.abs(P[..., 0])-w+.09, np.abs(q-.60)-.56+.09, np.abs(P[..., 2]-(top+foot_)/2)-(top-foot_)/2+.09], -1); snout = (length(np.maximum(S, 0))+np.minimum(S.max(-1), 0)-.09)*.85
@@ -282,7 +296,7 @@ def mask(kind): m = Mask(kind); return cv.Piece(f'mask_{kind}', m.solid, (-.20, 
 def quarter(p, x, y, w=.5, h=.5): p.cell = (x, y, w, h); return p
 
 
-SHEETS = dict(earth=lambda: [quarter(torn(), 0, 0, 1., 1.)], gods=lambda: [god('bowl')], kneeling=lambda: [god('knees')], small=lambda: [quarter(q, .25*(i % 4), .5*(i//4), .25, .5) for i, q in enumerate((figure(), turtle(), lizard(), headlet(), mask('scale'), mask('snake'), mask('old')))], beasts=lambda: [quarter(head(), 0, 0, .5, 1.), quarter(cobra(), .5, 0, .5, 1.)], works=lambda: [quarter(head('half', True), 0, 0, .5, 1.), quarter(sun(), .5, 0, .5, 1.)])
+SHEETS = dict(earth=lambda: [quarter(torn(), 0, 0, 1., 1.)], votive=lambda: [god('votive')], gods=lambda: [god('bowl')], kneeling=lambda: [god('knees')], small=lambda: [quarter(q, .25*(i % 4), .5*(i//4), .25, .5) for i, q in enumerate((figure(), turtle(), lizard(), headlet(), mask('scale'), mask('snake'), mask('old')))], beasts=lambda: [quarter(head(), 0, 0, .5, 1.), quarter(cobra(), .5, 0, .5, 1.)], works=lambda: [quarter(head('half', True), 0, 0, .5, 1.), quarter(sun(), .5, 0, .5, 1.)])
 
 
 def main(want):
