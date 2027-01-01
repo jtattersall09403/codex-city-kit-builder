@@ -2,186 +2,186 @@
  "leave": "The knight's armour: his is the game's own steel, on a held stand. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung food, tools and tool boards, wares, table, stools, bedding, curtain, jars, lanterns, armour, mats, the lantern close to the eye.",
  "study_sha": "b6b7a8ef83cdd814114c07cef66d18489b8bd9abf928d5eb50f24131ccba8ce1",
  "renders": [
-  "idol-pit-5.jpg",
-  "idol-pit-11.jpg"
+  "QuarryCave-in-the-cave.jpg",
+  "QuarryCave-to-the-cave-door.jpg"
  ],
  "renders_sha": [
-  "7b9dad5f5bcc09d065605486f8c01c7b59340c6a33b8cc1b50666067be7a5cac",
-  "5838ac0ac16d930e68da33eed71e8dd17eefd2dac516b71e111fc6eff0d93722"
+  "23f2db8573a7ec8f662ba6bbf8a0840697f9861699bee2b7e6af60c08c1307e9",
+  "61ad8499244154b7ee38f325021d577d6a08eb3b5f3847cbe4f0496a86c85632"
  ],
  "whole": {
-  "says": "Study is denser and more worn: grained sooted ceiling, cracked flags, crowded shelves and walls. Ours has a fine carved pillar but large bare rock, flat ceiling and floor joints, thin stocking.",
-  "score": 84
+  "score": 89,
+  "says": "The pillars, beams and workbench have strong material detail. The dining table has a single central bowl and few accompaniments, the lower shelves and overhead stores look sparse, and the open aisle takes up more of the view. Angular niche surrounds and regular paving seams lose the finer wear of the study."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Plank ceiling and timber joist, rough rock wall, two pickaxes on a rail",
+   "shows": "Mottled stone wall at the ceiling joint with a dark beam and wall tools.",
    "ours": [
+    7,
     0,
-    0.5,
-    2,
-    4.6
+    9.5,
+    4.3
    ],
-   "render": 2,
-   "there": "Rough wall, joist stub, capital edge, tool board (stand-in)",
-   "says": "Wall relief is as rich; study ceiling has board grain where ours is a plain slab. Pickaxes and board not counted.",
-   "score": 90
+   "render": 1,
+   "there": "Weathered beam end over veined stone with a loaded tool rail.",
+   "says": "Comparable stone variation and richer timber grain.",
+   "score": 99
   },
   {
    "square": "A2",
-   "shows": "Sooted ceiling with joists, rock wall, hanging garlic and onions, tools on rail",
+   "shows": "Grained narrow beams cross streaky, soot-stained ceiling stone.",
    "ours": [
-    5.9,
+    6.2,
     0,
-    9.2,
-    4.2
+    9.3,
+    3.5
    ],
-   "render": 1,
-   "there": "Flat ceiling slabs with ruled seams, one joist, wall, herbs and tool rail",
-   "says": "Study richer: sooted board-grained ceiling with three framed joists; ours flat pale slabs crossed by thin lines.",
-   "score": 78
+   "render": 2,
+   "there": "Deep crossing timbers with dark grain and mottled rough ceiling panels.",
+   "says": "Ours has stronger timber relief and comparable surface variation.",
+   "score": 98
   },
   {
    "square": "A3",
-   "shows": "Stepped stone pillar capital, lantern on iron bracket, joists, curtain rail",
+   "shows": "Three projecting stone cap courses with eased corners above cord winding.",
    "ours": [
     1.4,
-    0,
-    4.2,
-    3.4
+    0.8,
+    4.1,
+    3.6
    ],
    "render": 1,
-   "there": "Carved glyph capital with rope bands under joists",
-   "says": "Ours is as rich or richer: carved frieze and rope bands.",
+   "there": "Three projecting courses, patterned frieze, pitted stone and braided wraps.",
+   "says": "Ours adds varied relief and detailed cordage to equally substantial courses.",
    "score": 100
   },
   {
    "square": "A4",
-   "shows": "Joists, curtain head, two herb bunches and strings of onions and garlic",
+   "shows": "Beam along the wall carries four separately hung bundles.",
    "ours": [
-    7.6,
-    0.6,
+    6.8,
+    0.5,
     10,
-    3.4
+    3.3
    ],
    "render": 1,
-   "there": "Flat ceiling slab, a thin stray line, two joist ends, herbs, rough wall",
-   "says": "Study richer: grained ceiling with long joists bearing the hung goods; ours a bare slab with a dark line across it. Herbs and curtain not counted.",
+   "there": "Two separated clusters tucked up against the ceiling between beam ends.",
+   "says": "The study has a fuller run at varying heights with a clear supporting rail. Ours leaves long gaps and the right group merges into the ceiling.",
    "score": 76
   },
   {
    "square": "B1",
-   "shows": "Stone shelves on corbels full of jars, bowls, folded cloths; pegs with rope and tools",
+   "shows": "Three thin stone shelves on corbels densely filled with stacked dishes, vessels and folded goods.",
    "ours": [
-    4.7,
-    3.4,
+    5.2,
+    3.5,
     7.8,
-    6.6
+    6.3
    ],
    "render": 1,
-   "there": "Three stone shelves on corbels with pots, rope rail, table",
-   "says": "Shelves and wall as well made; ours thinner stocked, no stacked plates or folded cloth and less depth at the shelf edges.",
-   "score": 91
+   "there": "Three supported shelves with a crowded top row but low single items spaced across the other two.",
+   "says": "Stone supports match well. The study has more stacked groups filling the height between shelves.",
+   "score": 89
   },
   {
    "square": "B2",
-   "shows": "Shelves with figurines, laid table with bread and candles, saws and knives, rope, niche, tall jars",
+   "shows": "Square wall recess framed by projecting lintel, jambs and sill with tall storage jars in front.",
    "ours": [
-    3.8,
-    3.0,
-    7.0,
-    6.7
+    3.6,
+    3.2,
+    4.9,
+    6.5
    ],
    "render": 1,
-   "there": "Shelves with figures and pots, patterned jar by a round niche, rope rail",
-   "says": "Study fuller and deeper: dressed stone niche frame with lintel and sill, more carved figures and crowded shelves; ours has a soft round niche and bare wall.",
-   "score": 87
+   "there": "Round opening behind raised storage jars, with a thin sill and abrupt changes of plane around the arch.",
+   "says": "Study has more depth at the jambs and a clearer succession of projecting and inset edges. Ours has little separation between the recess and the surrounding wall.",
+   "score": 81
   },
   {
    "square": "B3",
-   "shows": "Stone pillar with tools hung on it, arched lit niche, bed with blanket and pillow, curtain",
+   "shows": "Broad pale pillar shaft in two softened blocks with a pegged tool and cord.",
    "ours": [
-    0.8,
-    2.3,
-    4.1,
-    7.6
+    1.9,
+    3.3,
+    3.8,
+    6.9
    ],
    "render": 1,
-   "there": "Pillar with rope bands, niche with lamp, pallet on painted plinth, curtain",
-   "says": "Level: pillar and niche as well modelled; bedding not counted.",
-   "score": 95
+   "there": "Two grained and pitted shaft blocks with bevelled corners, tool peg and coiled rope.",
+   "says": "Comparable edge definition and richer visible stone pores.",
+   "score": 98
   },
   {
    "square": "B4",
-   "shows": "Arched lit niche with candles and lamp on rock wall (armour not counted)",
+   "shows": "Deep rounded niche with worn lip, fissured back and small offerings above bed.",
    "ours": [
-    8.9,
+    6.3,
     3.5,
-    10,
-    5.8
-   ],
-   "render": 1,
-   "there": "Arched niche with a green figure",
-   "says": "Study richer: crisp deep recess with a rough plaster reveal; ours a lumpy tube rim stuck on the rock round a flat smooth back.",
-   "score": 75
-  },
-  {
-   "square": "C1",
-   "shows": "Stool, woven pot, folded stack, rush mat under table, flagstones",
-   "ours": [
-    5.2,
-    5.4,
     7.5,
-    8.4
+    5.2
    ],
-   "render": 1,
-   "there": "Flagstones, stone blocks under the table, table and stools",
-   "says": "Study richer: broken slab edges with deep cracks and relief, goods stowed under the table; ours flat slabs with smooth joints. Mats and stools not counted.",
-   "score": 80
-  },
-  {
-   "square": "C2",
-   "shows": "Stool with rungs, table, stacked stone blocks, fringed mats, flagstones",
-   "ours": [
-    5.5,
-    5.9,
-    8.7,
-    9.0
-   ],
-   "render": 1,
-   "there": "Stacked stone blocks on timbers, flagstones, stools",
-   "says": "Blocks are as good; flagstones flatter, joints smooth bands where the study has ragged deep cracks.",
+   "render": 2,
+   "there": "Recess above the sleeping platform with stepped sill and angular wedges around the arch.",
+   "says": "Study has a continuous worn return into the recess and more fissures on the back. The sharp radial facets around ours interrupt the rock grain.",
    "score": 83
   },
   {
-   "square": "C3",
-   "shows": "Moulded pillar base, large woven mat, flagstones",
+   "square": "C1",
+   "shows": "Stone flags under the storage and seating edge with broken joints, green patches and worn faces.",
    "ours": [
-    2,
-    6.2,
-    6,
-    10
+    7.4,
+    6.4,
+    9.8,
+    9.6
    ],
    "render": 1,
-   "there": "Moulded pillar base with rubble, flagstones, mats",
-   "says": "Pillar base is as rich; floor flatter with straight smooth joints against cracked, chipped slabs.",
+   "there": "Green stained flags with long straight bevels under sacks by the workbench.",
+   "says": "Comparable face detail, but fewer broken corners or changes in joint width than the study.",
+   "score": 90
+  },
+  {
+   "square": "C2",
+   "shows": "Crossing of flag seams by the stool and mat with irregular eroded edges and moss.",
+   "ours": [
+    4.3,
+    7.2,
+    7.5,
+    9.9
+   ],
+   "render": 1,
+   "there": "Mottled flagstones between mats with a straight deep seam at the stool.",
+   "says": "The study has chipped, wandering margins and green in the crevices. Ours reads as a regular cut with wear spread over the faces.",
    "score": 85
   },
   {
-   "square": "C4",
-   "shows": "Bed with woven blanket and pillow on painted plinth, rubble, timber post, mat",
+   "square": "C3",
+   "shows": "Stepped green-stained pillar foot with rounded bruised edges and loose grit at the joint.",
    "ours": [
-    1.3,
-    5.3,
-    2.5,
-    8.3
+    1.8,
+    6.2,
+    4.1,
+    8.8
    ],
    "render": 1,
-   "there": "Painted plinth with pallet on log runners, pillar foot",
-   "says": "Plinth and painted band level; bedding not counted; study adds a timber post and broken floor at the foot.",
-   "score": 92
+   "there": "Two softened green courses with substantial scattered fragments around the toe.",
+   "says": "Equally worn steps and more rubble depth in ours.",
+   "score": 99
+  },
+  {
+   "square": "C4",
+   "shows": "Raised stone bed plinth with broad slab over painted triangular trim and chips on floor.",
+   "ours": [
+    1.1,
+    5,
+    2.4,
+    7.7
+   ],
+   "render": 1,
+   "there": "Stone bed slab with a recessed painted geometric band and loose chips by the curtain.",
+   "says": "Comparable layered trim and stone finish with a little less debris along the edge.",
+   "score": 96
   }
  ],
- "whole_sha": "1981415eed9873cbb738659e21c779852ad607a74ee5d094f0bd8665c5c66d3c"
+ "whole_sha": "e681f604eb7df9c8867b9cfe54c987f4b9fb0cfaa21b8cea554c1483a5588a65"
 }

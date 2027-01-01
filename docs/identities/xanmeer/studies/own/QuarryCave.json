@@ -1,281 +1,225 @@
 {
  "renders": [
-  "idol-pit-5.jpg",
-  "idol-pit-11.jpg"
+  "QuarryCave-in-the-cave.jpg",
+  "QuarryCave-to-the-cave-door.jpg"
  ],
  "renders_sha": [
-  "7b9dad5f5bcc09d065605486f8c01c7b59340c6a33b8cc1b50666067be7a5cac",
-  "5838ac0ac16d930e68da33eed71e8dd17eefd2dac516b71e111fc6eff0d93722"
+  "23f2db8573a7ec8f662ba6bbf8a0840697f9861699bee2b7e6af60c08c1307e9",
+  "61ad8499244154b7ee38f325021d577d6a08eb3b5f3847cbe4f0496a86c85632"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 82,
-   "says": "Well laid room with carved capital, shelves and niches, but emptier than the study: bare wall stretches, little on the table, flat ceiling without soot or planking, plain floor joints."
+   "score": 87,
+   "says": "The pier carving, woven mats, pots and shelf supports bear close inspection. The open lines around the room spoil the joins. Niche mouths break up into angular patches around much smoother backs, with less convincing thickness and wear than the study. The wrapping and curtain folds are mechanically regular and the eating place and tool wall are more sparsely stocked."
   },
   {
    "render": 2,
-   "score": 80,
-   "says": "Good pillar and bench foreground, but large bare walls at left and back, smeared right wall, black gap at the left wall foot, ceiling flat and plain."
+   "score": 89,
+   "says": "The work surface, supplies, scattered chips and dressed blocks carry the detail well into the foreground. Open roof and floor seams are especially obvious from this end. Abrupt changes across beam grain, ruler-straight courses of rope without visible ties, and the ragged halo of rock round the rear recess fall short of the study's material detail."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "ceiling, joists, curtain head on rail, pillar capital with glyph frieze",
-   "wrong": [],
+   "shows": "Curtain rail, dark rafters and band of carved signs on the pier",
+   "wrong": [
+    "A thin straight slit runs along the ceiling joint above the red curtain."
+   ],
    "small": [
-    "ceiling is flat smooth slabs crossed by thin ruled strips that read as paint lines, not joints or timber",
-    "stand-in: curtain hooks and folds stiff"
+    "The wood grain changes abruptly at a diagonal on the near beam."
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "pillar capital, rope bands, beam, hanging herbs",
-   "wrong": [
-    "ceiling is flat smooth slabs crossed by thin ruled strips that read as paint lines, not joints or timber"
-   ],
+   "shows": "Stepped stone capital, tightly wound cord, two small pendants",
+   "wrong": [],
    "small": [
-    "stand-in: herb bunches thin and flat"
+    "The cord turns the corner in an exceptionally regular stack."
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "hanging lantern, ceiling, joist ends",
-   "wrong": [
-    "ceiling is flat smooth slabs crossed by thin ruled strips that read as paint lines, not joints or timber"
-   ],
-   "small": [
-    "stand-in: lantern is a plain faceted body"
-   ]
+   "shows": "Large ceiling pendant over the eating place, rough stone behind",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "ceiling, short joists, two herb bunches, rough wall",
-   "wrong": [
-    "a long thin dark line runs diagonally across the ceiling down to a herb bunch, reads as a crack in the model or a stray wire"
-   ],
+   "shows": "Two smaller hangings between the ends of the timbers",
+   "wrong": [],
    "small": [
-    "stand-in: herb bunches flat"
+    "The right hanging looks partly embedded at the top."
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "curtain, niche with lamp, sleeping pallet on log runners, rope on pillar",
+   "shows": "Red divider, furnished recess, coil over a projecting peg",
    "wrong": [],
    "small": [
-    "stand-in: mattress is a smooth lozenge with no blanket or pillow",
-    "stand-in: rope coil regular and tube-like"
+    "The coil has a sharp bottom corner and the folds of the divider are unusually straight."
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "pillar, two patterned jars, jar on stone block, niche",
-   "wrong": [],
-   "small": [
-    "pillar stone is soft mottled noise with little edge wear"
-   ]
+   "shows": "Stone shaft, raised painted pots against a niche, floor edge",
+   "wrong": [
+    "There is a visible slit between wall and paving behind the jars."
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "three stone shelves of pots on corbels, table, rope rail",
-   "wrong": [],
+   "shows": "Stocked stone shelves, two cups and serving bowl on small table",
+   "wrong": [
+    "The same break at the foot of the wall runs under the shelves."
+   ],
    "small": [
-    "stand-in: pots, fruit and bottles plain and single-coloured",
-    "shelves are plain straight slabs"
+    "The lowest shelf directly behind the table looks awkward to reach."
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "rope and tool rail, niche with green figure, stacked blocks, bench end",
-   "wrong": [
-    "niche surround is a smooth lumpy tube stuck on the rock and the niche inside is flat and smooth, not a carved recess"
-   ],
-   "small": [
-    "stand-in: tools and dish plain",
-    "stacked blocks identical"
-   ]
+   "shows": "Wall tools, coil, stacked blocks, bags and partly visible niche",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "curtain foot, bed plinth, mat, flagstones, rubble, pillar base",
-   "wrong": [
-    "flagstone joints are smooth untextured olive-brown strips and ramps, like flat card between the slabs"
-   ],
+   "shows": "Curtain hem over a low step, flagstones and rug fringe",
+   "wrong": [],
    "small": [
-    "stand-in: curtain hem stiff",
-    "rubble chips are small uniform cubes"
+    "The folds end in thin straight flaps against the stone."
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "pillar base, rubble, flagstones, two mats",
-   "wrong": [
-    "flagstone joints are smooth untextured olive-brown strips and ramps, like flat card between the slabs"
-   ],
-   "small": [
-    "mats are flat cards with stiff spiky fringe",
-    "rubble chips uniform"
-   ]
+   "shows": "Stone plinth, rubble and woven mat with loose ends",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "stools and table legs on mats, flagstones",
+   "shows": "Two seats facing a table on a dark mat, edge of a second mat",
    "wrong": [],
-   "small": [
-    "mats flat with repeating weave",
-    "stand-in: stools plain"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "stacked blocks on timbers, sacks, bench leg, mat, flagstones",
-   "wrong": [
-    "flagstone joints are smooth untextured olive-brown strips and ramps, like flat card between the slabs"
-   ],
+   "shows": "Bags, stacked blocks on bearers and a workbench leg",
+   "wrong": [],
    "small": [
-    "sacks read as smooth cushions with pointed corners, no ties or slump"
+    "A sliver of open seam shows beyond the leg."
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "pillar capital, rope band, joist, rough wall",
+   "shows": "Carved pier head and wrapping under a beam against the rough wall",
    "wrong": [],
-   "small": [
-    "pillar stone texture is blurred mottling"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "capital frieze, rope band, ceiling and joists",
+   "shows": "Tiered capital and rope, timbered roof behind",
    "wrong": [
-    "ceiling is flat smooth slabs crossed by thin ruled strips that read as paint lines, not joints or timber"
+    "A wedge of background shows at the far ceiling between timbers above the cloth rack."
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "joists, ceiling, hanging lantern, far capital",
-   "wrong": [
-    "beam surface repeats staggered board ends, so a single joist reads as glued laminate or brickwork",
-    "ceiling is flat smooth slabs crossed by thin ruled strips that read as paint lines, not joints or timber"
-   ],
+   "shows": "Large hanging, parallel beams and far pier",
+   "wrong": [],
    "small": [
-    "stand-in: lantern plain"
+    "Several sharp diagonal changes in grain across the closest timber."
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "joists, hanging herbs, right wall, rope coils",
-   "wrong": [
-    "right wall rock texture is pulled into long vertical and diagonal smears, reads as brushed plaster or wood",
-    "beam surface repeats staggered board ends, so a single joist reads as glued laminate or brickwork"
-   ],
-   "small": [
-    "stand-in: herbs flat",
-    "stand-in: rope coils are ridged rings"
-   ]
+   "shows": "Small ceiling hangings by the right wall above the coil",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "wall, tool board, rope, pillar",
+   "shows": "Rough rock, wall fitting and a coil partly hidden by the pier",
    "wrong": [],
-   "small": [
-    "stand-in: tool board is a flat plank with line drawings of tools",
-    "stand-in: rope coil"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "pillar shaft, hung cloths, chest, candle glow",
-   "wrong": [],
+   "shows": "Pier joint, hanging cloths above storage and an open stretch of floor",
+   "wrong": [
+    "The ceiling gap above the cloths is conspicuous from here too."
+   ],
    "small": [
-    "stand-in: cloths hang as flat stiff strips",
-    "back wall panel beyond is flat and plain"
+    "A hairline break along the shaft joint and another at floor level near the chest."
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "far pillar, curtain, niche, table with bowl, pallet behind",
+   "shows": "Set table, second pier, red curtain and recess above rear furniture",
    "wrong": [],
-   "small": [
-    "stand-in: bowl, mug and fruit plain",
-    "far left wall is a flat grey panel"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "shelves with pots and turtle, big jars, rope",
-   "wrong": [
-    "right wall rock texture is pulled into long vertical and diagonal smears, reads as brushed plaster or wood"
-   ],
-   "small": [
-    "stand-in: pots and bottle plain",
-    "stand-in: rope coils are ridged rings"
-   ]
+   "shows": "Deep stocked shelves on corbels, coiled rope and decorated storage pots",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "pillar base, stacked blocks, rubble, floor meeting left wall",
+   "shows": "Paving, stone offcuts, rubble and pier base alongside mat",
    "wrong": [
-    "a continuous black gap runs between the foot of the left wall and the floor: the wall does not reach the ground"
+    "The paving stops short of the wall on the left with a clear open line."
    ],
-   "small": [
-    "rubble chips uniform"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "pillar base, workbench end, candle",
+   "shows": "Bench beside stepped pier foot, candle and small implements",
    "wrong": [],
    "small": [
-    "pillar base texture blurred"
+    "The bench end sits very close to the stone."
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "workbench with saw and tools, stools, mats",
+   "shows": "Saw and tools on pegged boards, seat just beyond",
    "wrong": [],
-   "small": [
-    "stand-in: saw and tools are flat brown cut-outs",
-    "bench planks butt with straight black slits"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "low stone shelf with gourds, stacked blocks, sack",
-   "wrong": [
-    "flagstone joints are smooth untextured olive-brown strips and ramps, like flat card between the slabs"
-   ],
-   "small": [
-    "stacked blocks all one size and shape, crowded under the shelf",
-    "stand-in: gourds plain"
-   ]
+   "shows": "Low shelf with food above stacked stone and sacking",
+   "wrong": [],
+   "small": []
   }
  ],
- "enough": "Two opposite views from inside the room show all four walls, both pillars, the ceiling, floor, shelves, bed corner and bench large."
+ "enough": "Opposing corners show the whole cave, both pillars, table and shelves, bedding and niches, and both ends of the beams."
 }

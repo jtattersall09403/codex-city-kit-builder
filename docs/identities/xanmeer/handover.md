@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Drawing the inherited WaterHall, QuarryCave and middle-street in cities/show-xanmeer/{temple,pit,street}.py for fresh readings before edits. Seven of twelve rows have passed. Next, cure WaterHall first.
+**In hand** — QuarryCave in pit.py is read. Finish WaterHall and middle-street baseline readings in temple.py and street.py before curing WaterHall. Seven of twelve rows have passed.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too. First readings exposed missing loose goods in see.py. Redrawing with explorer goods before holding the views against the studies.
 
@@ -32,7 +32,7 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | middle-street | 90 / 90.5 | **short**, changed since |
 | drowned-temple | 89 / 89.6 | **short** |
 | IdolHall | 89 / 90.1 | **short** |
-| QuarryCave | 84 / 86.0 | **short**, changed since |
+| QuarryCave | 89 / 91.2 | **short**, fresh baseline |
 | WaterHall | 84 / 83.7 | **short**, built another way, changed since |
 
 `tools/scores.py` counts 7 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 90 is missing from the register's `short`.
@@ -41,7 +41,7 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 
 ## Unread: what changed after the last reading
 
-- **QuarryCave**: joints of the flags tight and dark, the slab roof that hung through the rock one taken out, the rim of the niches rougher and thinner, no black gap at the wall's foot.
+- **QuarryCave** reviewed at 89 / 91.2. The shelves are occupied. Group goods higher on the lower shelves, separate hanging stores from the ceiling, deepen niche returns and close the seams at wall foot and roof.
 - **WaterHall**: coping and sill laid straight, moss with a thinning edge, calmer and fuller roof courses, one stout trunk among the roots, snakes that grip the shaft and end in a thin tail, the vakka stone in facets, darker risers.
 - **middle-street**: flagstones before the cooks, moss and weeds round the oven, ivy on the beds, the oven moved a metre and a half west, a view from further back.
 - **Passed rows that the same shared parts touch**, looked at by the builder only in part: the lamp rooms (a hoist rope that reaches its load, a chain that meets its slab; looked at, no fault seen), the stair street (the flags, the oven and the moss lie in its views; its picture 1 was drawn and not studied), and any room with a `drying_line`, whose gourds, pods and feathers are fuller.
