@@ -531,7 +531,32 @@
     "every loose thing a player can take",
     "ferns, shrubs and trees"
    ],
-   "note": "Four scenes and eleven rooms built, furnished, lit, walked and exported. Not finished: by fresh readers they stand at 45 to 92 per cent of their studies, and 95 passes (docs/identities/wild-deep/handover.md)."
+   "note": "Four scenes and eleven rooms built, furnished, lit, walked and exported. Not finished: by fresh readers they stand at 45 to 92 per cent of their studies, and 95 passes (docs/identities/wild-deep/handover.md).",
+   "score": {
+    "is": 57.1,
+    "passed": 0,
+    "of": 15,
+    "unread": [],
+    "short": {
+     "FireGalleries": 35.3,
+     "StormPool": 36.6,
+     "UnderJungle": 41.8,
+     "GlassHome": 46.5,
+     "rock-of-wings": 48,
+     "ClamHouse": 48.3,
+     "LimeGallery": 48.5,
+     "great-wheel": 52,
+     "wood-under-the-ground": 55.9,
+     "RoostHouse": 62.8,
+     "NestShaft": 68,
+     "SternCabin": 69.5,
+     "EarCave": 70.8,
+     "GalleryHall": 80.5,
+     "stacks-by-the-fall": 92
+    },
+    "from": "cities/show-wild-deep",
+    "at": "2026-12-30"
+   }
   },
   {
    "id": "spore-tree",
