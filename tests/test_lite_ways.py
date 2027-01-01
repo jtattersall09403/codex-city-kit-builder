@@ -116,3 +116,17 @@ def test_islands_of_a_skin_go_and_the_body_stays():
 def test_a_room_in_hand_is_looked_at_before_it_is_written():
     m = Mesh(); [m.box('stone', c, size) for c, size in (((6, 3, -.15), (12, 6, .3)),)]; m.solid((6, 3, -.15), (12, 6, .3)); d = dict(name='in', at=(0, 3, 0), arrival=(1.2, 3, 0)); got = lambda: [f['kind'] for f in layout.looked(layout.space('hall', [layout.piece('hall', m)], [d]))['found']]; assert got() == []
     m.box('stone', (1.0, 3, 1.), (.2, .2, 2.)); m.solid((1.0, 3, 1.), (.2, .2, 2.)); assert 'in the door' in got() or 'door shut in' in got()
+
+
+def test_one_dives_under_a_ledge():
+    """Two pools joined by a passage whose roof is under the water: the far bank is reached by swimming through."""
+    bed = block(0, 0, -2.5, 12, 6, -2.2); near = block(0, 0, -2.2, 2, 6, .3); far = block(10, 0, -2.2, 12, 6, .3); ledge = block(5, 0, -.2, 7, 6, 2.5); steps = [block(a, 0, -2.2, b, 6, z) for a, b, z in ((2, 2.5, -.1), (2.5, 3., -.5), (3., 3.5, -.9), (9.5, 10, -.1), (9., 9.5, -.5), (8.5, 9., -.9))]
+    def reach(ledge):
+        s = place(row('bed', bed, near, far, ledge, *steps), start=(1, 2, .3)); s['water'] = lambda x, y: np.zeros(len(x)); w = layout.ways(s); P = w.W.P[w.main]; return bool(((P[:, 0] > 10.5) & (abs(P[:, 2]-.3) < .1)).any())
+    assert reach(ledge) and not reach(block(5, 0, -2.0, 7, 6, 2.5))
+
+
+def test_a_flight_is_no_shelf():
+    """`Flight` holds the word `light`: a stair kept its wedge only once it was no longer taken for a lamp that goods lie on."""
+    from lite import shelved
+    assert not shelved.carries(dict(path='a/ARGXanFlightB1DA.nif')) and shelved.carries(dict(path='a/ARGThoLight01.nif')) and shelved.carries(dict(path='a/ARGXanSkylight.nif'))
