@@ -33,3 +33,9 @@ def test_a_push_behind_main_stops_before_the_build():
     # A commit of its own with no history: in a shallow clone the oldest commit can be HEAD itself, and the check would then run itself without end.
     other = subprocess.run(["git", "-C", str(main_check.ROOT), "-c", "user.name=t", "-c", "user.email=t@t", "commit-tree", "HEAD^{tree}", "-m", "t"], capture_output=True, text=True, check=True).stdout.strip()
     assert main_check.main(other, "HEAD") == 1
+
+
+def test_a_shape_made_once_serves_the_next_checkout(tmp_path):
+    a, b = tmp_path/'a', tmp_path/'b'; (a/'work/ts').mkdir(parents=True); (a/'work/ts/rocks-1.pkl').write_bytes(b'x'); b.mkdir()
+    main_check.carry(a, b); assert (b/'work/ts/rocks-1.pkl').read_bytes() == b'x'
+    (b/'work/ts/rocks-1.pkl').write_bytes(b'y'); main_check.carry(a, b); assert (b/'work/ts/rocks-1.pkl').read_bytes() == b'y'
