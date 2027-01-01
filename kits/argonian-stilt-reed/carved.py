@@ -374,7 +374,18 @@ PIECES = [cv.Piece("figure", _figure, (-.34, -.30, 0), (.34, .24, 1.56), tris=56
           cv.Piece("front", _front, (-.41, -.05, -.005), (.41, .065, .845), tris=2200, fine=lambda P, k: worn(P, k)*1.3, colour=marble((.46, .42, .33), .0, .12), open_="back", grid=.0042, cell=(0, .56, .5, .44))]
 
 
-def bake(size=None, only=None, sheet=SHEET):
+def bake(size=None, only=None, sheet=SHEET, *, reuse=False):
+    """Room checks and the painter can request the same carving on a cold checkout."""
+    import fcntl
+    MAPS.mkdir(parents=True, exist_ok=True)
+    with (MAPS/f".{sheet}.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if reuse and all((MAPS/f"{sheet}{ext}").is_file() for ext in (".npz", "_d.png", "_n.png", ".png")):
+            return
+        _bake(size, only, sheet)
+
+
+def _bake(size, only, sheet):
     """One sheet into MAPS: its .npz and the pictures as field.save names them. SrCarved holds the figure and the front, SrBust the bust alone."""
     from PIL import Image
     cv.bake(MAPS/sheet, [p for p in (BUST if sheet == HEAD else PIECES) if not only or p.name in only], size)
@@ -386,8 +397,7 @@ def bake(size=None, only=None, sheet=SHEET):
 
 
 def _lay(m, name, at, yaw, tall, col, solid=None, sheet=SHEET, **k):
-    if not (MAPS/f"{sheet}.npz").exists():
-        bake(sheet=sheet)
+    bake(sheet=sheet, reuse=True)
     made.place(m, str(MAPS), sheet, name, sheet, at, yaw, tall, col=col, solid=False, **k)
     if solid:
         m.solid((at[0], at[1], at[2]+solid[2]/2), solid, yaw)

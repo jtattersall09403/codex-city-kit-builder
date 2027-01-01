@@ -17,10 +17,10 @@ LIT = "SrGlass", "SrDay", "SrLit", "SrEmber", "SrAshes", "SrCoals"          # sh
 OUT = HERE/"draft"/"maps"
 
 
-def one(k):
+def one(k, reuse=False):
     f, m = PAINT[k]
     if k in (carved.SHEET, carved.HEAD):          # baked from its solids, with the pieces it covers
-        carved.bake(sheet=k)
+        carved.bake(sheet=k, reuse=reuse)
         return k
     r = f()
     r = (r,) if not isinstance(r, tuple) else r
@@ -35,9 +35,14 @@ def one(k):
 
 def main(want):
     OUT.mkdir(parents=True, exist_ok=True)
-    todo = [k for k in PAINT if k in want or not want and not (OUT/f"{k}_d.png").exists()]
+    def complete(k):
+        suffixes = [".png", "_d.png", "_n.png"]
+        if k in (carved.SHEET, carved.HEAD):
+            suffixes.append(".npz")
+        return all((OUT/f"{k}{suffix}").is_file() for suffix in suffixes)
+    todo = [k for k in PAINT if k in want or not want and not complete(k)]
     with ProcessPoolExecutor(3) as ex:
-        for r in ex.map(one, todo):
+        for r in ex.map(one, todo, [not want]*len(todo)):
             print("painted", r)
 
 

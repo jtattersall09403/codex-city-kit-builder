@@ -1,7 +1,7 @@
 # Stilt-reed in progress
 
 Eight prior passes stand. In hand are cities/show-stilt-reed/paint.py and rooms.py.
-PostHouse and RoofHouse gave zero furnishing faults. Next check the remaining rooms
+PostHouse and RoofHouse gave zero furnishing faults. carved.py now locks each bake for concurrent first runs. Next check the remaining rooms
 and yards, pack the inherited models and draw the nine views with wide.py.
 First review is two-harbours. No new verdicts yet.
 
