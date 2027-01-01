@@ -21,6 +21,11 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Baskets** | `wares.basket`, lathed cones | `basketry.figured` in the pattern of your people's mat, `basketry.basket` for the coarse ones, with `wares.heap` in them |
 | **Ropes and ties** | `craft.bind`, as sleeves | Nothing to change: with `coat=True` on the rope's stock each tie slants, rides up and ends in a knot |
 | **Hearths** | A ring of your own, no embers, no irons | `hearth.fire` or `ring`, or `ring(..., bed=CLAY)` for one set in clay indoors, then `crane`, `spit` or `trivet`, and `hearth.soot` for the hood and the wall. What they return is the row for `fire.py` |
+| **Wicker walls, wattle, great baskets** | `root.wicker()`, small and even | `root.withies()` at 2048, 1.6 metres a repeat: every rod laid by itself over and under upright stakes. `wild=0` for a fine basket, 1.6 for an old wall; `pitch` is the distance from one rod to the next. Lay it a little larger than true where it is seen from across water |
+| **Woven mats** | The painted twill of `fibre.sheet` | After `fibre.sheet(...)`, `strand.plaited(c, h, s, pale, dark)`: a herringbone with a body, in two tones that should be far apart. Then `strand.trodden(..., wear=.35)`. The mats you lay stay as they are |
+| **Painted boards** | A paint's colour over hide or plaster | `wood.painted()`, white: the vertex colour is the paint, the grain stands through it and bare wood shows where it has gone |
+| **Skins and papers that hang** | An outline cut from triangles | `vellum.vellum()`: six small skins with torn edges, written and painted |
+| **Lamp-lit hide near the eye** | `hide.panels`, six to a sheet | `across=4`, four tall panels to a sheet, `Hide(laced=True)`, and `drawn` so that a figure is not stretched |
 
 **The bar of each material** is the study that shows it best. Hold yours against it in the squares named, whatever your own study shows.
 
