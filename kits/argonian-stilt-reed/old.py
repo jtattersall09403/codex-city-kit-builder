@@ -606,7 +606,7 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
             c = R.choice((.46, .58, .66, .74, .84, .98))*R.uniform(.92, 1.08)*np.array([1., R.uniform(.90, 1.02), R.uniform(.78, 1.0)])
             gap = R.uniform(.012, .030) if near else .010
             ph = R.uniform(0, 6.3)
-            joinery.plank(m, V(p+(.008 if p > X[0] else .002), y+b/2, t), V(q-(.008 if q < X[-1] else .002), y+b/2, t+R.uniform(-.004, .004)), b-gap, .06, WOOD, col=c, seed=R.randrange(9999), hewn=1.5 if near else 1.1, nails=2, split=.75 if near else .4, bevel=1., crack=True, bays=.85, row=f'board{R.randrange(4)}',
+            joinery.plank(m, V(p+(.008 if p > X[0] else .002), y+b/2, t), V(q-(.008 if q < X[-1] else .002), y+b/2, t+R.uniform(-.004, .004)), b-gap, .06, WOOD, col=c, seed=R.randrange(9999), hewn=1.5 if near else 1.1, nails=2, split=.75 if near else .4, bevel=1., crack=True, bays=.85, rub=.007, row=f'board{R.randrange(4)}',
                            tone=lambda P, ph=ph: np.clip(.66+.62*np.exp(-((P[:, 0]-.25)/.95)**2)+.13*np.sin(P[:, 0]*3.1+ph)+.08*np.sin(P[:, 0]*8.3+2*ph), .45, 1.35))          # where feet go it is rubbed pale; by the walls it is black
             for x in (-1.35, -.45, .45, 1.35):          # a nail or two in every joist, its rust round it
                 if near and p+.15 < x < q-.15:

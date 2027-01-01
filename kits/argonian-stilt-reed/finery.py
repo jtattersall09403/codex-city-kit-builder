@@ -202,7 +202,7 @@ def _velvet():
     # each stroke of a hand or a coat lays the pile over: a patch that is light or dark as a whole, with a clean edge on one side
     stroke = np.clip(np.sin((x*2.3+y*1.1+.55*nz(66, 1, 6))*math.pi*2)*1.6, -1, 1)*.5+np.clip(nz(60, 2, 14)*1.5, -1, 1)*.5
     mix = lambda a, b, t: a+(b-a)*t[..., None]
-    C = mix(np.broadcast_to(lin((116, 36, 34)), (s, s, 3)), lin((186, 82, 72)), (.42*nap+.58*(.5+.5*stroke)))
+    C = mix(np.broadcast_to(lin((98, 34, 34)), (s, s, 3)), lin((204, 104, 96)), (.42*nap+.58*(.5+.5*stroke)))
     C = mix(C, lin((200, 148, 120)), bald*.62)
     C = C*(1+.24*nz(65, 90, 250, .3)+.05*np.sin((y*190+1.5*nz(68, 2, 9))*math.pi*2))[..., None]
     d = np.minimum(np.abs(y-.345), np.abs(y-.655))
@@ -519,7 +519,7 @@ def bench(l=1.25, d=.42, h=.46, seed=0, W=WOOD):
             joinery.peg(m, V(x*(l/2-.035), y*(d/2-.004), top-.03), (0, y, 0), .008, W)
     joinery.beam(m, V(-l/2+.03, 0, .13), V(l/2-.03, 0, .13), .036, .044, W, "beam1", col=.70, seed=seed+40, hewn=.7)
     joinery.plank(m, V(-l/2+.04, 0, top+.008), V(l/2-.04, 0, top+.008), d-.07, .02, W, col=.5, seed=seed, nails=0, split=0)
-    cushion(m, V(0, 0, top+.008), l-.135, d-.045, .125, (.52, .46, .46), seed=seed, sag=.34)
+    cushion(m, V(0, 0, top+.008), l-.135, d-.045, .125, (.50, .56, .60), seed=seed, sag=.34)
     m.solid((0, 0, h/2), (l, d, h))
     return m
 
@@ -867,7 +867,7 @@ def gilt(w, h, col=1., seed=0, wide=.085):
     S, t = craft.Stock("SrGilt", dict(plain=(.52, .98), leaf=(.19, .375), pearl=(.425, .49)), .25, "wood"), wide
     path = [V(x*(w/2-t/2), y*(h/2-t/2), 0) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     parts = (("plain", .62, ((.5, .0), (.5, .30), (.46, .36))), ("plain", 1., ((.46, .36), (.40, .56), (.30, .64), (.18, .60), (.08, .46), (.02, .32))), ("plain", .5, ((.02, .32), (.0, .27), (-.02, .27))),
-             ("leaf", 1.05, ((-.02, .27), (-.10, .26), (-.19, .31), (-.26, .40))), ("plain", 1.15, ((-.26, .40), (-.30, .43), (-.34, .40))), ("pearl", 1.1, ((-.34, .36), (-.40, .40), (-.46, .34))), ("plain", .45, ((-.46, .34), (-.5, .22), (-.5, .0))))
+             ("leaf", .58, ((-.02, .27), (-.10, .26), (-.19, .31), (-.26, .40))), ("plain", 1.15, ((-.26, .40), (-.30, .43), (-.34, .40))), ("pearl", .8, ((-.34, .36), (-.40, .40), (-.46, .34))), ("plain", .45, ((-.46, .34), (-.5, .22), (-.5, .0))))
     for row, k, o in parts:
         joinery.moulding(f, path, S, tuple(o), t, row=row, col=c*k, closed=True)
     joinery.moulding(f, path, WOOD, ((.48, .0), (.48, -.06), (-.48, -.06), (-.48, .0)), t, row="beam1", col=.8, closed=True)
@@ -882,7 +882,7 @@ def gilt(w, h, col=1., seed=0, wide=.085):
                 f.quad(WOOD.mat, *(P if np.cross(P[1]-P[0], P[2]-P[0]) @ (o_*(1. if x0 > .45 else .0)+Z) > 0 else P[::-1]), [(.5, .5)]*4, .10)
         for s_ in (-1, 1):          # a leaf to each side of it, on the ogee
             d_ = unit(-o_+n_*s_*1.15)
-            leaf(f, a+o_*t*.34+n_*s_*.010+Z*t*.60, d_, Z, t*.95, t*.40, S, c*1.15, "plain")
+            leaf(f, a+o_*t*.34+n_*s_*.010+Z*t*.60, d_, Z, t*.95, t*.40, S, c*.95, "plain")
     m = Mesh()
     M = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0.]])
     for g, Ls in f.parts.items():
@@ -935,7 +935,7 @@ def catch(l=1.9, d=.50, h=.56, seed=0, n=34, W=WOOD):
     y = -d/2
     for k, b in enumerate((.37, .27, .36)):
         t = h-(.004, .0, .007)[k]
-        joinery.plank(m, V(-l/2+(.0, .045, .015)[k], y+b*d/2, t), V(l/2-(.035, .0, .05)[k], y+b*d/2, t), b*d-.011, T, W, col=np.array([1., .97, .90])*(.96, .66, .82)[k], seed=seed+k, nails=0, hewn=1.7, bevel=1., crack=True, split=.9, bays=1., row=f"board{k}",
+        joinery.plank(m, V(-l/2+(.0, .045, .015)[k], y+b*d/2, t), V(l/2-(.035, .0, .05)[k], y+b*d/2, t), b*d-.011, T, W, col=np.array([1., .97, .90])*(.96, .66, .82)[k], seed=seed+k, nails=0, hewn=1.7, bevel=1., rub=.009, crack=True, split=.9, bays=1., row=f"board{k}",
                       tone=lambda P, k=k: np.clip(.86+.26*np.exp(-((P[:, 0]+.15)/.5)**2)+.16*np.sin(P[:, 0]*7+k*2), .5, 1.3))
         for x in (-1, 1):
             for e in (-.25, .25)[:2 if k != 1 else 1]:
