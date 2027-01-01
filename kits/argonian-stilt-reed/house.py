@@ -78,6 +78,8 @@ class House:
     tread: object = None              # the wood of its floors within, where feet have kept it paler than the frame
     sky: str = "day"                  # what its windows show from within: a strip of SrDay, day or dusk
     coat: float = 1.                  # how thick its thatch is: each course stands so much prouder of the one under it
+    drawn: bool = False               # its blinds hang to the sill
+    lining: str = None                # what its walls are faced with inside, when that is not what stands outside: "twill"
     gables: tuple = ()                # edges whose wall goes up to the roof: a round-backed house's two ends, where its doors are
 
     @property
@@ -165,6 +167,9 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
     wash = np.asarray(wash, float)
     if wall == "reed":
         cover.reed_wall(m, a, b, z0, high, REED, col=np.asarray(who.tint)*wash, seed=seed, ragged=ragged, ties=(.10, .52, .92) if high > 1.2 else (.5,))
+    elif wall == "twill":
+        import finery
+        finery.twill(m, a, b, z0, high, -o if inside else o, who.wood, np.asarray(who.tint)*wash, seed)
     elif wall == "mat":
         cover.mat(m, a, b, z0, high, REED, col=np.asarray(who.tint)*wash, seed=seed)
     elif wall == "wattle":
@@ -257,7 +262,7 @@ def wall(m, h, i, z0, high, inside=False, floor=0, low=0.):
     who, wash = h.who, h.wash or h.who.wash
     P = lambda s: a+u*s
     O = sorted([o for o in h.openings if o.edge % len(h.plan) == i and o.floor == floor], key=lambda o: o.at)
-    kw = dict(wall=h.stuff, who=who, wash=wash, inside=inside)
+    kw = dict(wall=h.lining if inside and h.lining else h.stuff, who=who, wash=wash, inside=inside)
     at = 0.
     for k, o in enumerate(O):
         s, e = o.at-o.wide/2, o.at+o.wide/2
@@ -381,7 +386,7 @@ def frame_(m, h, p, u, o, inside):
             if burnt:
                 slats(m, p, u, n, w, t, R)
             else:
-                blind(m, p, u, n, w, t, t*(.20+.26*((o.at*7+o.edge*3) % 1)), wood, R)
+                blind(m, p, u, n, w, t, .012 if h.drawn else t*(.20+.26*((o.at*7+o.edge*3) % 1)), wood, R)
         if not inside and o.prop:          # a mat on a frame, propped out from its head
             A = p+Z*(t+.10)+n*(thick/2+.03)
             d = unit(n*.80-Z*.62)

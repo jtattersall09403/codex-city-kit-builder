@@ -191,6 +191,7 @@ def table(l=1.6, d=.8, high=.76, who=SOUL, kind="hatch", seed=0):
             for x in (-l*.38, l*.38):
                 craft.member(m, (x, -d/2-.03, high+.012), (x, d/2+.03, high+.012), .06, .012, IRON, "strap", arris=0)
                 craft.member(m, (x, -d*.46, high-.09), (x, d*.46, high-.09), .08, .09, who.wood, "beam1")
+                craft.member(m, (x, -d*.33, .32), (x, d*.33, .32), .05, .07, who.wood, "beam1")          # what the long rail is let into
                 for s in (-1, 1):
                     craft.member(m, (x, s*d*.52, 0), (x, s*d*.10, high-.12), .06, .07, who.wood, "beam0", seed=s)
             craft.member(m, (-l*.38, 0, .32), (l*.38, 0, .32), .05, .09, who.wood, "beam1")

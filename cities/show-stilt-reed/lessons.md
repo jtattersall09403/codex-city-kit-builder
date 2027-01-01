@@ -57,3 +57,29 @@
 | Mud had a hard rim on the boards | Closed but at its edge, and there it dries pale toward the boards' own tone: a dark film draws an outline |
 | A net across a room thinned out to specks | Its twine is made (`netting.cords` on the knots `netting.slung` returns), the sheet kept for nets close by or heaped |
 | A round wrote no models and said so only in its log | A new painter is listed in kits/core/solved.json before the sheet is used |
+| A bust, a robed figure and a carved front moulded by pressing a grid of points stayed faceless lumps | `carved`: the solid written as one field and baked to one sheet (`lite/carving`), so a few thousand triangles carry the fine cut |
+| A net of cords cost its triangles and still looked like wire | `finery.net`: a cloth of knotted twine, cut out, laid double where it has fallen |
+| A rug of coloured quads showed blocks | `finery.carpet`: each knot painted in the sheet, the cloth itself only waves and frays |
+| Hewn facets on old dark timber read as tiled steps near at hand | `finery.dark`: the same timbers in a planed oak sheet with the same rows |
+| A lamp's light set inside it drew a hard disc of its foot on the floor | `light_at` a hand under the foot |
+| A rib that stood .14 m and more out of a wall shut the whole wall to furniture | Ribs of `mason.stones` .115 m deep |
+| A rope laid round a figure by its widest reach each way stood off in the air | The rope follows the hull of the slice at its height, where a ray that way leaves it |
+| A float of glass tinted over stone was a green ball | `SrFloat`: the light in its foot, the seeds and the lamps on its shoulder painted once round and up |
+| Footings of rounded rock in the water's skin read as floating bars | `mason.footing(cut=True)`: squared stones laid close, their top a hand over the water |
+| A stair whose well ended at the wall had headroom and no landing | A steeper flight begun farther back: well over the whole flight, 0.65 m of floor at its head |
+| Two models whose names differ only by a capital were one file to the game, and the older was drawn | Names that differ by more than a capital |
+| A polygon turned by its first three corners vanished where those stood in a line | Turn it by the area of all its corners |
+| Footings with their tops a hand over opaque water read as floating bars, three times over | `mason.sunken`: coursed walls from the bed to a hand under the water, one broken corner out of it, judged in a picture from below (`wide.py` UNDER) |
+| Ribbons of a wall of slats stayed flat in a broad hall | `finery.twill`: widths of broad plaited cane between laths, on a sheet of its own (`SrTwill`) |
+| A net lying over a catch or folded in a heap read as a flat veil | `finery.shroud`: the cloth takes its height from each thing under it; `finery.netpile`: folds run down from a crown over a dense dark core |
+| Hoops of a cage turned as bands came closed, and were plates with the light on them | `craft.turned(cap=False)` for whatever is seen through |
+| Green leaf cards for damp on brick | `mason.stain`: the wall's own colour goes dark and green from its foot up; a few low tufts besides |
+| A bust's curls and folds vanished at four paces | Cut deeper than true, darkened in their hollows (`marble(deep=)`), and the bust a third larger than life |
+| Two lamps of our own beside the game's hung lamps lit a cook eight times | Our lamp takes the held one's place: count what reaches each fire with `rooms.py` |
+| A net shaped by a formula over what lay under it, and a heap of folded cloths, both read as wire or a veil | `lite/netting.py`: let go and settled (`thrown` over the boards and each shell, nothing past the edge; `heap`; `trove.floats` tied at eight points under a roof, or it bellies to half its width) |
+| A lantern's hide from a sheet of many pieces read as painted squiggles | `SrAmber`: one round of hide, clouds and three laced seams, the lamp's own light in the sheet |
+| Frames of plain brass moulding with leaves stuck on were bent bars | `SrGilt` with `finery.gilt`: the carving is in the sheet, the profile in the moulding, a leaf over each mitre |
+| A rolled carpet drawn as a cylinder was a printed tube | `finery.roll`: the last turn lifted with its fringe, drawn in at its cords, pale warp ends and dark gaps in the spiral |
+| Straw on cards was a yellow cloth | `trove.straw`: 250 crossed stalks, dark at the bottom, over a dark bed |
+| Pitted stone with black pits was spotted like a leopard at six metres | Pits half as dark and deep in the relief: the light draws them |
+| The chamfer of a bent timber drew one hair of grain across its whole width | `craft.bent(fine=True)` |

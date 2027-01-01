@@ -23,13 +23,21 @@ CHARGE = craft.Stock("SrDay", dict(all=(.06, .18)), 2., "glass")          # the 
 CLOTHS = ("rose", "indigo", "sail", "blood", "sack")          # what a cloth can be called: weave.DYE
 
 
-HARVEST = dict(fish=5, herb=3, onion=2, gourd=2)          # what is hung to be eaten or brewed, and how many shapes each has
+HARVEST = dict(fish=5, herb=5, onion=2, gourd=2, poppy=2, rush=2, garlic=2)          # what is hung to be eaten or brewed, and how many shapes each has
+AS = dict(poppy="herb", rush="herb", garlic="onion")          # the item that a shape of trove.DRY is harvested as
 
 
 def bunch(kind, k=0):
     """One hung fish, bunch of herbs, string of onions or gourd, its zero at the hook."""
     m = Mesh()
     with weave.seen(True):          # one model serves the rooms and the street
+        if kind == "herb" and k > 2:          # a long trailing bunch, and a short full one in seed
+            p, L = V(0, 0, 0), (.66, .25)[k-3]
+            craft.rope(m, [p, p-Z*.06], .006, REED, sides=3, tail=False)
+            dried.bunch(m, "SrHung", p-Z*.03, L, 40+k, (2, 3)[k-3], (.9, 1.25)[k-3])
+            dried.bunch(m, "SrHung", p-Z*.03, L*.72, 50+k, (1, 2)[k-3], .9, 2)
+            weave.lash(m, p-Z*.095, Z, (.015, .021)[k-3], 4, .0045, 0, per=7, sides=3)
+            return m
         _one(m, kind, V(0, 0, 0), chance(("bunch", kind, k)), k=k)
     return m
 
@@ -41,6 +49,10 @@ def _one(m, kind, p, R, s=1., k=None):
     """One thing on its cord, its top at p."""
     drop = R.uniform(.03, .12)
     q = p-Z*drop
+    if kind in AS:
+        import trove
+        craft.rope(m, [p, q], .006, REED, sides=3, tail=False)
+        return trove.DRY[kind][0](m, q, R, s)
     if kind != "teeth":
         craft.rope(m, [p, q], .006, REED, sides=3, tail=False)
     a = R.uniform(0, 6.28)
@@ -456,14 +468,15 @@ def fold(w=.5, d=.36, h=.10, row="indigo", col=1., n=3, seed=0, soft=1.):
     return m
 
 
-def cushion(w=.5, d=.4, h=.13, row="rose", col=1., stock=None, seed=0):
-    """A stuffed cushion, a pillow or a mattress: full in the middle, its corners drawn out, a corded seam round it and dents where it has been lain on."""
+def cushion(w=.5, d=.4, h=.13, row="rose", col=1., stock=None, seed=0, full=.42):
+    """A stuffed cushion, a pillow or a mattress: full in the middle, its corners drawn out, a corded seam round it and dents where it has been lain on.
+    full: .42 thins to its edges as a pillow does; .15 keeps its height to them, a mattress."""
     m = Mesh()
     R = chance(("cushion", seed, round(w, 2)))
     p = R.uniform(0, 6)
     nx, ny = max(9, min(21, round(w/.055)))|1, max(9, min(15, round(d/.055)))|1
     U, W = np.sin(np.linspace(-1, 1, nx)*math.pi/2), np.sin(np.linspace(-1, 1, ny)*math.pi/2)
-    f = lambda u, v: ((1-abs(u)**(2+w*3))*(1-abs(v)**(2+d*3)))**.42 if max(abs(u), abs(v)) < 1 else 0.
+    f = lambda u, v: ((1-abs(u)**(2+w*3))*(1-abs(v)**(2+d*3)))**full if max(abs(u), abs(v)) < 1 else 0.
     dent = weave.creases(R, w, d, 5, .13*h, .05)
     pull = lambda u, v: 1-.05*(1-abs(v)**3)*(abs(u) > .9)-.05*(1-abs(u)**3)*(abs(v) > .9)
     name = row if row in weave.PLAIN else "sail"
@@ -850,9 +863,10 @@ def chart(w=.95, h=.7, up=1.6, seed=0):
     return m
 
 
-def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46)), mat=PLASTER, n=None, ground=None, wall=None, piece=.11):
+def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46)), mat=PLASTER, n=None, ground=None, wall=None, piece=.11, key=None, gaps=.13):
     """A painted band of stepped frets along a wall from a to b, the room on its left as inside() faces: two lines and between them the step and its answer.
     ground: the colour of a lime wash under it, laid on the whole stone's sheet so that the band stands clear of the wall; then it is worn, gapped and flaked as old paint is.
+    key: your own unit of the band, rectangles (x0, x1, y0, y1, which of cols) in shares of it, 1.3 heights long; gaps: how often a stroke has a piece out.
     wall: (P, UV) triangles of the wall that is there: the paint then lies in that wall's own plaster, with its cracks and hollows, and is lost where the plaster is; piece: how finely it follows them."""
     a, b = V(*a[:2], z), V(*b[:2], z)
     L = np.linalg.norm(b-a)
@@ -909,7 +923,7 @@ def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46))
     def stroke(s0, s1, h0, h1, c):
         """One stroke of the brush: whole, or with a piece gone out of it."""
         c = np.asarray(c)*(R.uniform(.82, 1.) if worn else 1.)
-        if worn and R.random() < .13:
+        if worn and R.random() < gaps:
             t = R.uniform(.25, .75)
             e = R.uniform(.05, .16)
             for p, q in ((0, t-e), (t+e, 1)):
@@ -928,6 +942,10 @@ def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46))
     w = L/k
     for i in range(k):
         s = i*w
+        if key is not None:
+            for x0, x1, y0, y1, c in key:
+                stroke(s+w*x0, s+w*x1, h*y0, h*y1, cols[c])
+            continue
         for x0, x1, y0, y1 in ((.04, .84, .20, .32), (.04, .16, .20, .80), (.04, .66, .68, .80), (.54, .66, .44, .80), (.30, .66, .44, .56)):
             if worn and R.random() < .03:
                 continue
@@ -1069,9 +1087,9 @@ def glassball(m, p, r=.11, col=(.40, .95, .70), near=True):
     c = p-Z*r
     A, B = np.linspace(0, 2*math.pi, 17 if near else 10), np.linspace(0, math.pi, 10 if near else 7)
     G = np.array([[c+r*V(math.sin(b)*math.cos(a), math.sin(b)*math.sin(a), -math.cos(b)) for a in A] for b in B])
-    k = (.42+.58*np.clip(1-B/math.pi*1.15, 0, 1)**1.2)[:, None, None]*(1+.12*np.sin(A*2+r*90)[None, :, None])          # the light that goes in at its shoulder gathers in its foot
-    uv = np.stack(np.broadcast_arrays(.1+r*A[None]/4, (.02+.05*B/math.pi)[:, None]), -1)          # a pale smooth ground, so that the green is seen: the glass sheet is dark but where it is lit
-    m.grid(STONE.mat, G, uv, np.clip(k*np.asarray(col, float)*np.array([.62, .92, .95]), 0, 1), True)
+    import finery  # noqa: F401  (its sheet SrFloat: blown glass laid out round and up)
+    uv = np.stack(np.broadcast_arrays(A[None]/(2*math.pi)+r*7 % 1, np.clip(B/math.pi, .004, .996)[:, None]), -1)
+    m.grid("SrFloat", G, uv, np.broadcast_to(.40+.60*np.asarray(col, float), G.shape), True)
     q, n = r*(1.045 if near else 1.09), 6 if near else 3
     for i in range(n):          # the net it lies in: diamonds that close at both ends
         for s in (-1, 1):
@@ -1089,6 +1107,10 @@ def netdrape(w=2.4, d=1.6, sag=.5, seed=0, balls=3, cell=.24):
     R = chance(("drape", seed))
     for k in range(balls):
         p = V(R.uniform(-.4, .4)*w, R.uniform(-.4, .4)*d, -.02)
+        u_, v_ = p[0]/w+.5, p[1]/d+.5
+        p[2] = -sag*(4*u_*(1-u_)*.5+4*v_*(1-v_)*.5+4*u_*(1-u_)*v_*(1-v_)*.4)          # tied to the net where the net hangs, by a twine through two of its meshes
+        for e in (V(cell*.75, 0, 0), V(0, cell*.75, 0)):
+            craft.rope(m, [p-e+Z*.02, p, p+e+Z*.02], .006, REED, sides=3, tail=False)
         q = p-Z*R.uniform(.15, .45)
         craft.rope(m, [p, q], .006, REED, sides=3, tail=False)
         glassball(m, q, R.uniform(.08, .13), R.choice([(.40, .95, .70), (.45, .80, .95), (.8, .95, .5)]), w*d < 6)
@@ -1137,6 +1159,10 @@ def gaffs(n=3, w=.7, l=2.0, seed=0):
     """Hooked poles and eel rakes leaned in a rack on a wall: tools of the boats, tied in by their necks."""
     m = Mesh()
     R = chance(("gaffs", seed))
+    for z, y in ((l*.74, -.112), (.22, -.176)):          # the rack: a bar on two blocks, top and foot
+        craft.member(m, (-w/2-.04, y, z), (w/2+.04, y, z), .05, .05, WOOD, "beam1", arris=.006, col=.8, seed=seed)
+        for s in (-1, 1):
+            craft.member(m, (s*(w/2-.02), 0, z), (s*(w/2-.02), y, z), .05, .045, WOOD, "beam1", arris=.004, col=.7)
     for i in range(n):
         x, L = ((i+.5)/n-.5)*w, l*R.uniform(.84, 1.)
         a, b = V(x+.03, -.22, .10), V(x, -.13, L)

@@ -7,6 +7,9 @@ import hang
 import lodge
 import fittings
 import mason
+import trove
+import carved
+from lite import joinery  # noqa: E402
 
 
 def potplants(s, name, spots, z, seed=0):
@@ -156,8 +159,10 @@ def steps(s, g):
     # washing, cargo, pots, what hangs from eaves
     for i, (x, y, z, a, w) in enumerate(((-9.0, -1.05, ZR+1.75, 0, 5.0), (-2.6, -9.2, ZH+1.55, 0, 2.6), (13.6, 1.2, ZL+2.0, math.pi/2, 3.2))):
         s.put(f"Y_Wash{i}", lambda i=i, w=w: hang.washing(w, round(w*1.7), i+20), (x, y, z), a, f"washing {i}")
-        if i != 1:
-            for e in (-1, 1):
+        for e in (-1, 1):
+            if i == 2:          # over open water: its poles are driven into the bed
+                s.put("Y_WashPoleDeep", lambda: base.many([lambda m: works.pole(m, (0, 0, -6.4), (0, 0, .15), .055, WOOD, tide=-3.1, sides=7)]), (x+e*w/2*math.cos(a), y+e*w/2*math.sin(a), z), 0, f"washing pole {i} {e}")
+            else:
                 s.put("Y_WashPole", lambda: base.many([lambda m: works.pole(m, (0, 0, -1.9), (0, 0, .15), .035, WOOD, sides=6)]), (x+e*w/2*math.cos(a), y+e*w/2*math.sin(a), z), 0, f"washing pole {i} {e}")
     s.put("Y_EaveA", lambda: hang.line(4.2, ["gourd", "shell", "float", "herb", "shell"], 15, 31), (1.0, -5.55, ZH+2.35), 0, "shells and gourds under the tavern's eave")
     s.put("Y_EaveB", lambda: hang.line(3.4, ["fish", "fish", "onion"], 14, 32), (4.35, -2.2, ZH+2.35), math.pi/2, "fish under the tavern's eave")
@@ -184,61 +189,109 @@ def steps(s, g):
         R = chance("rubble")
         for k in range(30):
             x = R.uniform(-3.6, 3.6)
+            if abs(x-.8) < 1.15:          # the villa's door is kept clear
+                continue
             brick = k % 3
             mason.stone(m, (x, -R.uniform(.1, 1.1), -.42+R.uniform(0, .20)), (R.uniform(.2, .5), R.uniform(.2, .45), R.uniform(.25, .5)) if not brick else (.24, .12, .5), R.uniform(0, 3), R.uniform(-.2, .2), mason.STONE if not brick else mason.CLAYS, (lambda P: old._weather(P, .1)) if not brick else R.choice(mason.RED)*.7, k)
         return m
     s.put("Y_Rubble", rubble, (0, -4.9, 0), 0, "what has fallen from the villa's wall")
-    # the footings of the street that stood here: just out of the water at the ebb
-    ftone = lambda P: old._weather(P, .16)
-    for i, (line, x, y, a, top) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04, .36), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10, .08), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.2, -.12, .36))):
-        s.put(f"Y_Footing{i}", lambda i=i, line=line, top=top: mason.footing(line, -.48, top, .54, col=ftone, seed=i+2, gone=.14, course=.28, long=(.40, .78)), (x, y, 0), a, f"the footing of a drowned house {i}")
+    # the street that stood here: walls of coursed stone under the water, corner and course, one corner of each broken above it; fallen blocks and weed at their feet
+    def ftone(P):          # wet and dark at the water's skin, green in the deep, dry and pale above
+        P = np.asarray(P, float).reshape(-1, 3)
+        n = .5+.5*np.sin(P[:, 0]*2.3+P[:, 1]*3.1+P[:, 2]*4)
+        dry = np.clip((P[:, 2]-.10-.05*n)/.14, 0, 1)[:, None]
+        wet = np.array([.50, .52, .46])*(1-np.array([.30, .12, .34])*np.clip(-P[:, 2]/2.2, 0, 1)[:, None])*(.80+.25*n)[:, None]
+        skin = 1-.45*np.exp(-((P[:, 2]-.02)/.09)**2)[:, None]
+        return (wet*(1-dry)+np.array([.86, .82, .74])*(.85+.2*n)[:, None]*dry)*skin
+    ftone_ = lambda P: ftone(np.asarray(P, float).reshape(-1, 3)-V(0, 0, 3.))          # on the bed, whatever its own zero
+    for i, (line, x, y, a, rise) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04, (0, .36, 0)), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10, (0, .30, 0)), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.6, -.12, (0, .34, 0)))):
+        b_ = min(g(x, y), g(x+3, y))
+        s.put(f"Y_Sunken{i}", lambda i=i, line=line, b_=b_, rise=rise: mason.sunken(line, (-.20, -.26, -.22)[i], b_, .60, i+2, ftone, rise=rise, weeds=False, body=False, stock=trove.PITTED, chips=2), (x, y, 0), a, f"the walls of a drowned house {i}")
+        for k in (0, 1):
+            s.put(f"Y_SunkLeg{i}{k}", lambda i=i, k=k, line=line, b_=b_: mason.sunkleg(line, k, (-.20, -.26, -.22)[i], b_, .60, i+2, ftone, stock=trove.PITTED), (x, y, 0), a, f"the wall under it, down to the bed {i} {k}")
+            p, q = (np.array([*v, 0.]) for v in line[k:k+2])
+            u = unit(q-p)
+            o = V(u[1], -u[0], 0)
+            top = (-.20, -.26, -.22)[i]-.64
+            def mossy(p=p, q=q, o=o, top=top, i=i, k=k):
+                m = Mesh()
+                for e in (-1, 1):
+                    m.add(trove.moss(p+o*e*.30+Z*top, q+o*e*.30+Z*top, o*e, 84, i*9+k*3+e, (.05, .32), (.50, .62, .28), (.020, .046), 4), (0, 0, 0))
+                return m
+            s.put(f"Y_Moss{i}{k}", mossy, (x, y, 0), a, f"weed on its ledges {i} {k}")
 
-    def boulders():
+    def boulders(seed, floor, n=3):          # squared blocks that rolled: two or three stand out of the water, the rest lie on the bed
         m = Mesh()
-        R = chance("boulders")
-        for k in range(9):
-            w = R.uniform(.35, .95)
-            mason.rock(m, (R.gauss(0, 1.0), R.gauss(0, .6), -.52), (w*.8, w*R.uniform(.45, .7), .46+w*R.uniform(.04, .24)), R.uniform(0, 3), (R.uniform(-.28, .28), R.uniform(-.28, .28)), ftone, k, 4, R.uniform(5., 9.), .20)
+        R = chance(("boulders", seed))
+        for k in range(n):
+            w = (1.15, .80, .58)[k]*R.uniform(.9, 1.1)
+            x, y = ((-.15, .0), (.95, .35), (-.90, .48))[k]
+            high = w*.95
+            top = (.34, .18, .08)[k]
+            mason.rock(m, (x, y, top-high), (w, w*R.uniform(.66, .84), high), R.uniform(0, 3), (R.uniform(-.24, .24), R.uniform(-.24, .24)), ftone, seed*10+k, 7, 15., .075, trove.PITTED)
+            z = top-high+.10
+            while z > floor:          # what it lies on, down to the bed
+                w = w*R.uniform(1.05, 1.2)
+                mason.rock(m, (x+R.uniform(-.28, .28), y+R.uniform(-.22, .22), z-.8), (w, w*.8, .92), R.uniform(0, 3), (R.uniform(-.06, .06), R.uniform(-.06, .06)), ftone, seed*70+k+int(z*9), 4, 13., .07, trove.PITTED)
+                z -= .80
+        for k in range(7):
+            w = R.uniform(.35, .9)
+            mason.rock(m, (R.gauss(0, 1.3), R.gauss(0, .8), floor-.12), (w, w*R.uniform(.6, .9), w*R.uniform(.5, .8)), R.uniform(0, 3), (R.uniform(-.3, .3), R.uniform(-.3, .3)), ftone, seed*30+k, 3, 9., .10, trove.PITTED)
         return m
-    for i, (x, y, a) in enumerate(((-1.2, -19.6, 0), (-8.6, -18.4, 2.), (5.9, -18.6, 1.))):
-        s.put("Y_Boulders", boulders, (x, y, 0), a, f"fallen blocks {i}")
+    for i, (x, y, a) in enumerate(((-6.2, -19.3, .4), (6.9, -19.4, 1.1))):
+        s.put(f"Y_Blocks{i}", lambda i=i, x=x, y=y: boulders(i+1, g(x, y)), (x, y, 0), a, f"fallen blocks {i}")
+    for i, (x, y) in enumerate(((-2.2, -15.9), (-7.6, -13.2), (9.0, -14.9), (2.6, -15.4), (-7.4, -20.4))):
+        s.put(f"Y_Kelp{i % 2}", lambda i=i: trove.weedbed(1.5, (.5, 1.5), 72, i), (x, y, g(x, y)), i*2., f"weed on the drowned floors {i}")
+    for i, (x, y, a) in enumerate(((-7.25, -14.55, .10+math.pi/2+math.pi), (-4.6, -14.9, -math.pi/2), (-9.0, -15.35, .10), (-1.4, -17.75, .04), (8.9, -16.95, -.12))):
+        s.put(f"Y_Tumble{i % 3}", lambda i=i: mason.tumble(2.8, 1.5, .8, i, ftone_, trove.PITTED), (x, y, g(x, y)), a, f"what came down off the drowned walls {i}")
     def sunkroof():          # what makes a drowned roof a roof: its ridge, a hole with the rafters bare, tiles that slid, weed
         m = Mesh()
         R = chance("sunk")
         ware = craft.Stock("SrClay", dict(all=(.05, .3)), 4., "stone")
+        works.pole(m, (0, -4.1, -.03), (0, 4.1, -.03), .085, WOOD, sides=7, col=.5)
         for k in range(19):
             if k in (6, 7, 13):
                 continue
             y = -4.0+.42*k
             craft.turned(m, V(R.uniform(-.03, .03), y, .02), V(R.uniform(-.05, .05), 1, R.uniform(-.04, .06)), [(0, .135), (.05, .145), (.40, .115), (.46, .12)], ware, "all", sides=9, col=np.array([1., .62, .46])*R.uniform(.55, .95))
         for k in range(34):
-            x, y = R.uniform(-1.6, 1.6), R.uniform(-3.8, 3.8)
+            x, y = R.uniform(-1.6, 1.6), R.uniform(-3.8, 2.6)          # the slopes end where the tiles do
             z = -.10-abs(x)*.50
-            craft.member(m, V(x-.12, y, z+.05), V(x+.12, y+.04, z+R.uniform(.02, .12)), .22, .03, ware, "all", arris=.006, col=np.array([1., .60, .44])*R.uniform(.5, 1.))
-        m.add(hang.roots(3.0, 26, .7, 71), V(.6, 0, -.05))
+            craft.member(m, V(x-.12, y, z+.03), V(x+.12, y+.04, z+R.uniform(.0, .06)), .22, .03, ware, "all", arris=.006, col=np.array([1., .60, .44])*R.uniform(.5, 1.))
+        for e in (-1, 1):          # weed over the ridge, down its two sides
+            mason.weed(m, (e*.13, -3.9), (e*.13, 3.9), .03, 34, .42, 71+e, (e, 0, 0), (.50, .70, .30))
         return m
     s.put("Y_SunkRoof", sunkroof, (-9.2, 3.4, .92), 0, "the ridge of the drowned roof")
     def moored():          # a slack line from each skiff to the nearest post
         m = Mesh()
-        for a, b, sag in (((6.15, -9.75, .42), (7.7, -9.1, 1.7), .42), ((15.75, -9.9, .40), (13.9, -9.1, 1.7), .45), ((5.0, -13.7, .40), (-.4+3.3, -13.6, .6), .30)):
+        for a, b, sag in (((6.15, -9.75, .42), (7.7, -9.1, 1.7), .42), ((8.75, -12.75, .40), (7.7, -9.1, 1.7), .45), ((5.0, -13.7, .40), (-.4+3.3, -13.6, .6), .30)):
             craft.rope(m, craft.sag(a, b, sag, 9), .024, REED, sides=5, col=(1., .84, .60))
             craft.bind(m, V(*b), Z, .15, 4, REED, .022, sides=9)
         return m
     s.put("Y_Moored", moored, (0, 0, 0), 0, "mooring lines")
     s.put("Y_JarsRose", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, "ware0", (.95, .80, .88)[k], .30, seed=k+23), (.62*k, .06*(k % 2), 0)) for k in range(2)]), (-12.0, -.75, ZR), 0, "the merchant's oil jars at the end of her deck")
-    s.put("Y_NetRose", lambda: water.net([(-1.5, 0, 0), (1.5, 0, 0), (1.3, .15, -1.7), (-1.2, .15, -1.5)], sag=.12, cell=.26, r=.013, seed=5), (-10.6, -1.42, ZR+.95), 0, "a net over her rail")
+    s.put("Y_NetRose", lambda: water.net([(-1.5, 0, 0), (1.5, 0, 0), (1.3, .15, -1.7), (-1.2, .15, -1.5)], sag=.12, cell=.26, r=.013, seed=5), (-10.6, -1.25, ZR-.04), 0, "a net hung from the edge of her deck")
     s.put("Y_CasesLow", lambda: fittings.cases([(0, 0, 0, .1, (.68, .50, .46)), (.02, .02, .48, -.1, (.6, .46, .38))], 21), (10.25, -8.95, ZL), .2, "cases on the water boards")
     s.put("Y_NetLow", lambda: fittings.netheap(1.2, .85, .38, 7, .15, 7, r=.010), (8.7, -8.3, ZL), 1., "a net on the water boards")
-    s.put("Y_StepsW", lambda: frame.stair(2.4, 2.6, 3.0, COAST, "", seed=14), (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
-    def treads():          # closed boards under each tread: the flight is seen from the water
+    def watersteps(rise=2.4, run=2.6, w=3.0, n=10):          # thick treads, no two alike, green where the tide stands and weed on the lowest that are dry
         m = Mesh()
-        for k in range(10):
-            craft.member(m, V(.13+.26*k, -1.45, .12+.24*k), V(.13+.26*k, 1.45, .12+.24*k), .03, .22, WOOD, works.BOARDS[k % 4], up=(1, 0, 0), arris=0, col=.62)
+        R = chance("watersteps")
+        for i in range(1, n+1):
+            x, z = run*(i-.5)/n+.04, rise*i/n
+            wet = z+ZL-rise
+            c = np.array([.92, .90, .84]) if wet > .5 else np.array([.56, .66, .44]) if wet > .02 else np.array([.34, .42, .30])
+            e = R.uniform(-.06, .06)
+            joinery.plank(m, V(x+R.uniform(-.012, .012), -w/2-.06+e, z+R.uniform(-.008, .008)), V(x+R.uniform(-.012, .012), w/2+.06+e, z+R.uniform(-.012, .012)), .29*R.uniform(.93, 1.05), .075, WOOD, col=c*R.uniform(.86, 1.1), seed=i*7, hewn=1.5, nails=2, split=.5)
+            craft.member(m, V(x+.10, -w/2+.06, z-.12), V(x+.10, w/2-.06, z-.12), .026, .13, WOOD, works.BOARDS[i % 4], up=(1, 0, 0), arris=0, col=c*.5)
+            m.solid((x, 0, z-.05), (run/n+.05, w, .10))
+        d = V(run, 0, rise)
+        for y in (-w/2+.10, 0, w/2-.10):
+            joinery.beam(m, V(-.05, y, -.16), d+V(-.02, y, -.17), .10, .24, WOOD, "beam1", col=np.array([.60, .60, .50]), seed=int(y*10)+9)
         return m
-    s.put("Y_Treads", treads, (10.6, -12.2, ZL-2.4), math.pi/2, "the boards behind the treads")
+    s.put("Y_StepsW", watersteps, (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
     # statues to the waist in the water
-    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .30), (-8.4, -13.8, -1.10, .45))):
-        s.put(f"Y_Statue{i}", lambda i=i: hang.statue(3.1, i+8), (x, y, z), a, f"a statue of the drowned street {i}")
+    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .12), (-11.6, -7.6, -1.85, 2.4))):
+        s.put(f"Y_Statue{i}", lambda i=i: carved.figure(Mesh(), tall=2.9, col=(.62, .70, .52)) if i else carved.figure(Mesh(), tall=2.9, col=(.72, .74, .60)), (x, y, z), a, f"a statue of the drowned street {i}")
         s.put("Y_Plinth", lambda: base.many([lambda m: [m.box("SrWhite", (0, 0, -1.9), (1.2, 1.2, 1.95), col=(.55, .66, .52)), m.solid((0, 0, -.95), (1.2, 1.2, 1.9))]]), (x, y, z), a, f"its plinth {i}")
 
 

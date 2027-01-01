@@ -6,6 +6,7 @@ from base import *  # noqa: F403
 from room import Room
 
 import dress
+import finery
 import hang
 import lodge
 import gallery
@@ -392,9 +393,6 @@ def StiltHall():
     r.held("jar", "tall jar", "store", A("counter", "left", .12), "water, let down for by night")
     r.held("basket-1", "wide basket", "store", W("e", .30), "roots for the pot")
     r.held("wood", "firewood", "store", A("hearth", "left", .3), "from a wreck: it burns green")
-    r.held("lamp-1", "hanging lantern", "light", dict(over="table-1", where=[.5, .5], foot=2.05), "over the divers")
-    r.held("lamp-2", "hanging lantern", "light", dict(over="counter", where=[.5, .5], foot=2.05), "over the counter")
-    r.held("lamp-3", "hanging lantern", "light", O(.26, .30, foot=2.0), "by the bunks")
     r.held("net", "rope coils on a rail", "dressing", H("e", .46, 1.5), "a diver's lines, left for a debt")
     r.held("map", "small wall map", "dressing", H("s", .22, 1.6), "the streets below, as somebody remembers them")
     r.held("hang", "small hanging", "dressing", H("n", .20, 1.7), "the weaver of Karketa paid with it")
@@ -431,13 +429,12 @@ def RoseHouse():
     r = Room("RoseHouse", "steps/rose", "The antiquary's house", "the antiquary", kind="home", about="A shop below and a bedroom above, in rose plaster. The antiquary buys what divers bring up out of the villas and sells it back to people who say that they are the families.",
              people=[dict(who="the antiquary", at="counter", side="back", does="sells")], gives=[dict(kind="trade", what="heirlooms and old Imperial armour from the drowned villas, and picks and rope to go and find more"), dict(kind="treasure", what="the best piece, in the locked chest at the foot of the bed")])
     r.shell("InRose", lambda: inside(h))
-    r.shell("StairRose", lambda: frame.stair(2.6, 2.3, .90, COAST, "", seed=9), (1.42, .22, 0), math.pi/2)
+    r.shell("StairRose", lambda: frame.stair(2.6, 2.06, .90, COAST, "", seed=9), (1.42, -.14, 0), math.pi/2)
     leaves(r, h, 0, "steps/rose", "LeafPlank", lambda: leaf(COAST, 1.1, 2.05, "plank", 2))
     r.zone("A", (-2.0, -2.6, 0), (2.0, 2.6, 2.4))
     r.zone("B", (-2.0, -2.6, 2.6), (2.0, 2.6, 5.3))
     r.windows(h)
     r.built("counter", "top", "CounterRose", lambda: gear.counter(1.7, .62, COAST, 9, "mat"), (-.75, .55, 0), 0, (1.7, .62, .95))
-    r.held("shelves", "wide shop shelves", "store", W("n", .30), "what the water gave back")
     r.held("case", "narrow tall book shelves", "store", W("w", .60), "ledgers: who lost what, and where it lay")
     r.held("armour", "armour stand", "dressing", W("n", .25, "B"), "a centurion's, less one plate")
     r.held("stool", "stool", "seat", A("counter", "back", .12, slide=-.5), "hers", user="the antiquary")
@@ -452,7 +449,6 @@ def RoseHouse():
     r.held("chair", "saxhleel chair", "seat", A("desk", "front", .06), "for the cleaning", user="the antiquary")
     r.held("lamp-b", "hanging lantern", "light", O(.45, .35, "B"), "over the desk and the bed")
     r.held("cloth", "small hanging", "dressing", H("n", .20, 1.75, "B"), "indigo, from the coast")
-    r.goods("shown", dict(on="shelves"), "for sale", ["glazed bowl", "ewer", "old velothi scrap", "skull", "shell", "candle", "napkin", "bottle#3", "book", "beaker", "dish", "bottle", "crock"], "a glazed bowl, an ewer, dishes and bottles off the sea floor, a skull with a gold tooth", amount="full")
     r.goods("ledger", dict(on="case"), "papers", ["King of the Murkmire.esp:332E47", "King of the Murkmire.esp:332E48", "King of the Murkmire.esp:9849C1", "King of the Murkmire.esp:A75073", "chart", "ink", "pen"], "ledgers, a chart and ink")
     r.goods("counter-top", dict(on="counter"), "for sale", ["coin", "gem sapphire", "lockpick", "book", "candle", "gem sapphire"], "sapphires, a coin, picks and the book where she writes down what each of them was", amount="full")
     r.goods("find", dict(on="desk"), "tools", ["blade", "ingot silver", "soap", "old velothi ingot"], "a blade half cleaned, and soap")
@@ -477,14 +473,14 @@ def Vault():
     r.zone("U", (-2.05, -4.1, -4.2), (2.05, 4.1, -.6))
     r.built("rack", "top", "RackVault", lambda: gear.counter(2.2, .6, ARCHON, 6, "plank", .8), (1.70, 2.6, 0), -math.pi/2, (2.2, .6, .8))
     r.built("rack-u", "top", "RackUnder", lambda: gear.table(2.0, .6, .7, ARCHON, "hatch"), (1.65, .6, -4.2), -math.pi/2, (2.0, .6, .7))
-    r.held("desk", "desk", "table", W("e", .36), "where it is all written down")
+    r.held("desk", "desk", "table", W("e", .50), "where it is all written down")
     r.held("seat", "high stool", "seat", A("desk", "front", .06), "the factor's", user="the factor")
-    r.held("crates", "stack of crates", "store", W("w", .14), "blades, in straw")
-    r.held("crates-2", "stack of crates", "store", W("w", .30), "sealed for Stormhold")
-    r.held("jars", "stack of jars", "store", W("w", .44), "oil")
+    r.held("crates", "stack of crates", "store", W("w", .12), "blades, in straw")
+    r.held("crates-2", "stack of crates", "store", W("w", .26), "sealed for Stormhold")
+    r.held("jars", "stack of jars", "store", W("w", .45), "oil")
     r.held("casks", "stack of small casks", "store", W("n", .88), "rum with the pirate's mark burnt off")
     r.held("barrel", "store barrel", "container", W("n", .46), "nails and hooks", contents="stores", owner="the factor")
-    r.held("rope", "rope coils on a rail", "dressing", H("e", .55, 1.45), "for the hoist")
+    r.held("rope", "rope coils on a rail", "dressing", H("e", .28, 1.50), "for the hoist")
     r.held("jar-u", "tall jar", "store", W("w", .10, "U"), "sealed with wax: water does it no harm")
     r.held("jar-u2", "tall jar", "store", A("jar-u", "left", .08), "the same")
     r.held("jar-u3", "wide jar", "store", W("w", .32, "U"), "live clams, with a stone on the lid")
@@ -618,6 +614,10 @@ ALL = dict(WeirHouse=WeirHouse, PostHouse=PostHouse, HutLow=HutLow, HutHigh=HutH
 def made(k):
     r = ALL[k]()
     dress.ROOMS[k](r)
+    if k in ("RoseHouse", "Vault"):          # a dry house and a brick store: old dark oak, not the coast's grey
+        for key, m in r.site.made.items():
+            if not key.startswith(("Leaf", "Hung")):
+                finery.dark(m)
     return r
 
 

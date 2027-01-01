@@ -15,11 +15,14 @@
   "ARGSrdDVaultCatch": "dressing, part of the building: this morning's shell under its net 8, tied, sewn or pegged where it is",
   "ARGSrdDVaultNetHeap": "dressing, part of the building: a wet net where it was dropped 9, tied, sewn or pegged where it is",
   "ARGSrdDVaultCoilF": "dressing, part of the building: a cable 10, tied, sewn or pegged where it is",
-  "ARGSrdDVaultLampA": "dressing, part of the building: a lamp 11, tied, sewn or pegged where it is",
-  "ARGSrdDVaultLampB": "dressing, part of the building: a lamp 12, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLampA": "dressing, part of the building: a ship's lantern in its cage 11, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLampB": "dressing, part of the building: a ship's lantern in its cage 12, tied, sewn or pegged where it is",
   "ARGSrdDVaultRail": "dressing, part of the building: a rail for lamps and slings 13, tied, sewn or pegged where it is",
-  "ARGSrdDVaultLime": "dressing, part of the building: lime wash, most of it fallen 14, tied, sewn or pegged where it is",
-  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 15, tied, sewn or pegged where it is"
+  "ARGSrdDVaultLime": "dressing, part of the building: two coats of lime plaster, most of it fallen 14, tied, sewn or pegged where it is",
+  "ARGSrdDVaultWetGrime": "dressing, part of the building: damp up the wall's foot, lime that lifts 15, tied, sewn or pegged where it is",
+  "ARGSrdDVaultShelfDesk": "dressing, part of the building: what the factor writes with 16, tied, sewn or pegged where it is",
+  "ARGSrdDVaultScales": "dressing, part of the building: the Company's scales, screwed to her shelf 17, tied, sewn or pegged where it is",
+  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 18, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -29,12 +32,12 @@
    "put": {
     "against": "e",
     "in": "zone:A",
-    "along": 0.36
+    "along": 0.5
    },
    "why": "where it is all written down",
    "pose": [
-    1.538,
-    0.711,
+    1.515,
+    0.171,
     0.0,
     4.712
    ],
@@ -52,8 +55,8 @@
    "why": "the factor's",
    "user": "the factor",
    "pose": [
-    0.807,
-    0.711,
+    0.784,
+    0.171,
     0.0,
     4.712
    ],
@@ -66,12 +69,12 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.14
+    "along": 0.12
    },
    "why": "blades, in straw",
    "pose": [
-    -1.785,
-    -2.595,
+    -1.755,
+    -2.705,
     0.0,
     1.571
    ],
@@ -84,12 +87,12 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.3
+    "along": 0.26
    },
    "why": "sealed for Stormhold",
    "pose": [
-    -1.871,
-    -1.442,
+    -1.852,
+    -1.73,
     0.0,
     1.571
    ],
@@ -102,14 +105,14 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.44
+    "along": 0.45
    },
    "why": "oil",
    "pose": [
-    -1.913,
-    -0.435,
+    -1.894,
+    -0.31,
     0.0,
-    1.571
+    1.536
    ],
    "form": "ArgoniaOwn.esp:0F70CF"
   },
@@ -158,14 +161,14 @@
    "put": {
     "hung": "e",
     "in": "zone:A",
-    "along": 0.55,
-    "height": 1.45
+    "along": 0.28,
+    "height": 1.5
    },
    "why": "for the hoist",
    "pose": [
     1.998,
-    0.037,
-    1.249,
+    1.571,
+    1.299,
     4.712
    ],
    "form": "ArgoniaOwn.esp:0F70DE"
@@ -329,6 +332,21 @@
     "Skyrim.esm:01397E"
    ],
    "why": "blades off three ships"
+  },
+  {
+   "id": "on-shelfdesk-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfdesk"
+   },
+   "goods": "papers",
+   "owner": "the factor",
+   "amount": "some",
+   "items": [
+    "Journey to Baan Malur.esp:0D0B68",
+    "Skyrim.esm:01ACB9"
+   ],
+   "why": "what the factor writes with"
   }
  ],
  "left_free": [

@@ -71,9 +71,6 @@
  "SrEmber": {
   "by": "embers.embers"
  },
- "SrMud": {
-  "by": "soil.trodden"
- },
  "SrChart": {
   "new": "a pilot's chart on old skin: coasts with bays within bays, hachures, soundings, courses from two roses, stains, folds and a torn edge",
   "tried": "strips of ink as triangles over beast.beast's scraped hide: from a pace away a few drawn lines",
@@ -84,5 +81,56 @@
   "kits/argonian-stilt-reed/burnt.py": {
    "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
   }
+ },
+ "SrCarved": {
+  "new": "a marble bust, a robed figure and a carved counter front, each with its own fine cut, shade and weed baked from its solid",
+  "tried": "mason's pressed grid with the library's plaster over it: faces and folds stayed smooth lumps",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of these three carvings, laid out on their own forms by the library's lite/carving.bake"
+ },
+ "SrFine": {
+  "new": "a knotted carpet, worn velvet, two figured curtains, a torn web, lime, damp, grit and straw, each cut out of one sheet",
+  "tried": "cloth.cloth and weave.weave: their repeats hold no medallion, border or torn edge, and coloured quads showed as blocks",
+  "since": "2027-01-01",
+  "only_here": "one-off cloths and stains at their true size; a repeat is the library's"
+ },
+ "SrTwill": {
+  "new": "a metre of wall matting plaited of broad split cane, over three and under three, its slant turning back every six",
+  "tried": "house.battens and the house's split-cane wall: read as flat slats in a big room; weave.weave is fine cloth, its strands too narrow",
+  "since": "2027-01-01",
+  "only_here": "the plaited lining of this coast's better rooms, laid by finery.twill; other walls keep the kit's battens and wattle"
+ },
+ "SrFloat": {
+  "new": "a blown glass float laid out once round and up, its light gathered in its foot",
+  "tried": "glass.window and a tinted plaster: a flat pane wrapped on a ball showed bars, and the tint a painted ball",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of one ball, its lamps on its shoulder"
+ },
+ "SrOak": {
+  "by": "wood.timber"
+ },
+ "SrAmber": {
+  "new": "one round of oiled hide with a lamp behind it, three laced seams, smoked at its ends",
+  "tried": "SrLit (sheets/hide.panels): its many pieces, veins and creases read as painted squiggles at a lantern's size",
+  "since": "2027-01-01",
+  "only_here": "it is laid out as one round of trove.hidelamp"
+ },
+ "SrPitted": {
+  "new": "a metre of soft limestone eaten into pits and hollows, one stone all over",
+  "tried": "SrWhite's fine-grained places (mason.calm): flat and clean at two metres",
+  "since": "2027-01-01",
+  "only_here": "the old town's stone; a stock for mason.dressed and mason.stones"
+ },
+ "SrTick": {
+  "new": "half a metre of coarse striped ticking",
+  "tried": "weave.cloth in one colour: an orange slab; stripes as coloured cells of a grid were stepped",
+  "since": "2027-01-01",
+  "only_here": "bedding and bolsters"
+ },
+ "SrGilt": {
+  "new": "a quarter of a metre of carved gilt moulding laid flat: pearls, a hollow of leaves, a bound torus; worn to its red ground",
+  "tried": "SrMetal's brass on a plain moulding with leaves stuck on: thin bent bars",
+  "since": "2027-01-01",
+  "only_here": "picture frames (finery.gilt); a stock for any moulding"
  }
 }
