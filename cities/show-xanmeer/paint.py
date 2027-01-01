@@ -42,6 +42,9 @@ def own(name):
     if name == 'XanCarve': c, h, s, m = stone.hide(scale=(.1333, .1111), block=(1., .6667), worn=.6); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .46, 85, .35)
     if name == 'XanSnake': c, h, s, m = stone.hide(scale=(.1111, .0909), block=(1., 1.), worn=.10); return mossed((bleach(c, 0., 1)*.90, h*2.1, s, m), .30, 87)
     if name == 'XanRock': c, h, s, m = stone.rock(); return bleach(c, .5, 2), h, s, m
+    if name == 'XanTread':                 # a flag that has been walked on and rained through: pale where feet go, brown and green where damp stands
+        c, h, s, m = stone.rock(seed=151, picks=0.); c = bleach(c, .25, 7); l = c.mean(-1, keepdims=True); n = l.shape[:2]; f = field.noise(152, 5, 60, 1.2, shape=n); damp = field.ease(field.noise(153, 3, 30, 1.3, shape=n)+.45*f, -.35, 1.25)[..., None]; c = c*(l/l.mean())**.9*1.10; c = c*(1-damp*np.array([.62, .58, .74], 'f4')); return mossed((c.astype('f4'), h*.75, s, m), .30, 155)
+    if name == 'XanCave': c, h, s, m = stone.rock(seed=131, picks=.10); return bleach(c, .35, 6)*np.array([1.04, .98, .86], 'f4'), h*.85, s, m
     if name == 'XanTrim': c, h, s, m = trim.trim(); return bleach(c, .75, 3), h*1.3, s, m
     if name == 'XanPaint': return trim.trim()
     if name == 'XanRelief': c, h, s, m = trim.relief(); return bleach(c*1.2, .8, 4), h*2.2, s, m

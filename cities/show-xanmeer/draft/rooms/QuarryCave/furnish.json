@@ -109,7 +109,7 @@
    "pose": [
     4.572,
     3.511,
-    2.119,
+    2.14,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
@@ -517,6 +517,106 @@
     "Skyrim.esm:064B41",
     "Skyrim.esm:0319E3"
    ]
+  },
+  {
+   "id": "dry-0",
+   "piece": "seed-head bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.66,
+     0.9
+    ]
+   },
+   "why": "next year's seed",
+   "pose": [
+    6.035,
+    5.267,
+    2.41,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CB"
+  },
+  {
+   "id": "dry-1",
+   "piece": "broad-leaved herb bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.72,
+     0.9
+    ]
+   },
+   "why": "for the pot",
+   "pose": [
+    6.584,
+    5.267,
+    2.546,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "dry-2",
+   "piece": "long-stemmed herb bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.79,
+     0.9
+    ]
+   },
+   "why": "for fevers",
+   "pose": [
+    7.141,
+    5.267,
+    2.294,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
+  },
+  {
+   "id": "dry-3",
+   "piece": "seed-head bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.25,
+     0.9
+    ]
+   },
+   "why": "the same",
+   "pose": [
+    2.286,
+    5.267,
+    2.414,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CB"
+  },
+  {
+   "id": "dry-4",
+   "piece": "broad-leaved herb bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.31,
+     0.9
+    ]
+   },
+   "why": "the same",
+   "pose": [
+    2.835,
+    5.267,
+    2.55,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
   }
  ],
  "left_free": [

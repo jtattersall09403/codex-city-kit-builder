@@ -66,8 +66,8 @@ def _hollow(m, f, x, z, w, high, deep, R):
     run = run[::-1]; dirs = (out-mid)/far
     for (s, d, c), l in zip(rows, run):
         q = mid+(out-mid)*s; q[:, 1] = np.where((out[:, 1] < .02) & (s < 1), 0., q[:, 1]); dent = (.030*noise(np.c_[q*5, np.full(k, d*5+o[0])], 1.)+.014*noise(np.c_[q*13, np.full(k, d*13)], 1.))*np.clip(-d/.10, 0, 1)
-        P.append([f.at(x+u, z+v, d+e) for (u, v), e in zip(q, dent)]); UV.append((mid+dirs*l+o)/1.9); C.append([c*(1-.30*min(1., max(0., v/high-.45)*2)*(s < .99))*(1+2.2*e) for (_, v), e in zip(q, dent)])
-    P, C = np.array(P), np.array(C); m.grid('XanDry', P, np.array(UV)*.475, C[..., None]*np.array((1.02, .93, .80)), flip=np.dot(np.cross(P[3, k//2+1]-P[3, k//2], P[6, k//2]-P[3, k//2]), f.at(x, z, 0)-f.at(x, z+1., 0)) < 0)
+        P.append([f.at(x+u, z+v, d+e) for (u, v), e in zip(q, dent)]); UV.append((mid+dirs*l+o)/4); C.append([c*(1-.30*min(1., max(0., v/high-.45)*2)*(s < .99))*(1+2.2*e) for (_, v), e in zip(q, dent)])
+    P, C = np.array(P), np.array(C); m.grid('XanCave', P, np.array(UV), C[..., None]*np.array((1.02, .93, .80)), flip=np.dot(np.cross(P[3, k//2+1]-P[3, k//2], P[6, k//2]-P[3, k//2]), f.at(x, z, 0)-f.at(x, z+1., 0)) < 0)
     block(m, f.at(x, z-.095, -deep/2+.055), (w*1.06+.10, deep+.11, .10), rot(f.yaw()), .022, 'd', 'XanDry', .92, R, .16)
     return [(x+u, z+v) for u, v in out]
 
@@ -80,16 +80,23 @@ def _rock(m, f, H, R):
     def deep(S, T):
         q = np.stack([S+o, T*1.15, 0*S+o], -1).reshape(-1, 3); g = noise(q, .55); h = .115*g+.045*noise(q, 1.7, 3.)+.016*noise(q, 5., 7.); u = S.ravel()*.55+T.ravel()*1.35+.45*noise(q, .9, 5.); h += .050*np.abs((u % 1.)-.5)*2*np.clip(.6+noise(q, .7, 9.), 0, 1); return h.reshape(S.shape)
     edge = np.minimum(np.minimum(S, f.L-S), np.minimum(T, f.H-T)); away = sh.distance(O, sh.points(S, T)) if H else np.full(S.shape, 9.); keep = np.clip(edge/.30, 0, 1)*np.clip((away-.25)/.32, 0, 1); D = (deep(S, T)-.02)*keep; gs, gt = np.gradient(D, t, s)[::-1]; C = np.clip(.90+1.5*(D-.03)+.05*noise(np.stack([S+o, T, 0*S], -1).reshape(-1, 3), 1.3).reshape(S.shape), .6, 1.08)
-    P = np.array([[f.at(S[i, j], T[i, j], D[i, j]) for j in range(n+1)] for i in range(k+1)]); ax, up, out = f.at(1., 0, 0)-f.at(0, 0, 0), f.at(0, 1., 0)-f.at(0, 0, 0), f.at(0, 0, 1.)-f.at(0, 0, 0); N = out-gs[..., None]*ax-gt[..., None]*up; N /= np.linalg.norm(N, axis=-1, keepdims=True); UV = np.stack([(S+o)/1.9, T/1.9], -1); tri, uv, col, nor = [], [], [], []
+    P = np.array([[f.at(S[i, j], T[i, j], D[i, j]) for j in range(n+1)] for i in range(k+1)]); ax, up, out = f.at(1., 0, 0)-f.at(0, 0, 0), f.at(0, 1., 0)-f.at(0, 0, 0), f.at(0, 0, 1.)-f.at(0, 0, 0); N = out-gs[..., None]*ax-gt[..., None]*up; N /= np.linalg.norm(N, axis=-1, keepdims=True); UV = np.stack([(S+o)/4, T/4], -1); tri, uv, col, nor = [], [], [], []
     for i in range(k):
         for j in range(n):
             c = sh.box(s[j], t[i], s[j+1], t[i+1])
             if H and O.intersects(c):
                 for q in sh.get_parts(c.difference(sh.union_all(holes))):
-                    if q.geom_type == 'Polygon' and q.area > 1e-5: p = np.array(sh.orient_polygons(q).exterior.coords)[:-1]; m.poly('XanRock', [f.at(a, b, 0.) for a, b in p], (p+[o, 0])/1.9, .88)
+                    if q.geom_type == 'Polygon' and q.area > 1e-5: p = np.array(sh.orient_polygons(q).exterior.coords)[:-1]; m.poly('XanCave', [f.at(a, b, 0.) for a, b in p], (p+[o, 0])/4, .88)
                 continue
             for a in (((i, j), (i, j+1), (i+1, j+1)), ((i, j), (i+1, j+1), (i+1, j))): tri.append([P[v] for v in a]); uv.append([UV[v] for v in a]); col.append([C[v] for v in a]); nor.append([N[v] for v in a])
-    m.tris('XanRock', np.array(tri), np.array(uv), np.array(col)[..., None]*np.ones(3), np.array(nor))
+    m.tris('XanCave', np.array(tri), np.array(uv), np.array(col)[..., None]*np.ones(3), np.array(nor))
+
+
+def rock_roof(w, d, seed=1, soot_=()):
+    """The underside of the hill over a room cut in it, a corner at the origin: one skin that swells and dips, true at its edges. soot_: (x, y, r) where a fire or a lamp has blackened it."""
+    m = Mesh(); nx, ny = round(w/.28), round(d/.28); X, Y = np.meshgrid(np.linspace(-.12, w+.12, nx+1), np.linspace(-.12, d+.12, ny+1)); q = np.stack([X+seed*3.1, Y, 0*X+seed], -1).reshape(-1, 3); Z = (.060*noise(q, .8)+.030*noise(q, 2.3, 3.)+.012*noise(q, 6., 7.)).reshape(X.shape)+.05; C = np.clip(.74+2.2*(Z-.05)+.05*noise(q, 1.6, 2.).reshape(X.shape), .45, 1.)
+    for x, y, r in soot_: C = C*(1-.72*np.exp(-((X-x)**2+(Y-y)**2)/r**2*(1+.5*noise(q, 3.).reshape(X.shape))))
+    m.grid('XanCave', np.stack([X, Y, Z], -1)[::-1], np.stack([X/4, Y/4], -1)[::-1], C[::-1][..., None]*np.array((1., .96, .90))); m.solid((w/2, d/2, .2), (w, d, .3)); return m
 
 
 def ceiling(w, d, kind='old', beams=0, seed=1):
@@ -115,4 +122,4 @@ def chamber(name, w, d, h=3.66, kind='old', z=0., n=(), e=(), s=(), wst=(), roof
     return out
 
 
-PIECES = {f.__name__: f for f in (wall, ceiling)}
+PIECES = {f.__name__: f for f in (wall, ceiling, rock_roof)}

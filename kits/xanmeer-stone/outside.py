@@ -134,6 +134,27 @@ def paving(w=2*U, d=2*U, seed=1, lie=.010, lay=None):
     P = np.stack([X, Y, Z], -1); m.grid('XanFlag', P, np.stack([X/4, Y/4], -1)+(r.integers(0, 4, 2)*.25 if lay is None else np.asarray(lay)/4), np.clip(.94+.10*noise(P, .8, seed), 0, 1).reshape(X.shape)[..., None]*np.ones(3)); m.solid((w/2, d/2, -.2), (w, d, .4)); return m
 
 
+def flags(w=2*U, d=2*U, size=1.15, seed=1, mat='XanTread', worn=1., joint=.020, col=(1., .97, .90), earth=(.24, .23, .13)):
+    """Flagstones laid one by one, a corner at the origin: great uneven stones of no two sizes with earth and moss in real joints, edges rubbed round, corners gone, one split here and there, each lying a little its own way. size: how long a side is; worn: how rough. For floors that are seen from close by, where `paving` is one painted skin; about 70 triangles a stone."""
+    m = Mesh(); R = random.Random(f'flags{w}{d}{size}{seed}'); g = np.random.default_rng(seed); ny = max(1, round(d/size/.92)); ys = [0.]+[d*(i+R.uniform(-.16, .16))/ny for i in range(1, ny)]+[d]; bend = [[R.uniform(-.07, .07) if 0 < j < ny else 0. for _ in range(12)] for j in range(ny+1)]
+    line = lambda j, x: ys[j]+float(np.interp(x, np.linspace(0, w, 12), bend[j])); U_ = lambda p, o: (p[0]/4+o[0], p[1]/4+o[1])
+    nx_ = max(2, round(w/.8)); gx, gy = np.meshgrid(np.linspace(0, w, nx_+1), np.linspace(0, d, max(2, round(d/.8))+1)); m.grid(SLAB, np.stack([gx, gy, 0*gx-.020], -1), np.stack([gx/4, gy/4], -1), np.asarray(earth)*g.uniform(.6, 1.15, gx.shape)[..., None])
+    for j in range(ny):
+        q = cuts(R, w, size*R.uniform(.95, 1.35), .28)
+        for a, b in zip(q, q[1:]):
+            la, lb = (R.uniform(-.05, .05) if 0 < a else 0.), (R.uniform(-.05, .05) if b < w else 0.); quads = [[(a-la, line(j, a)), (b-lb, line(j, b)), (b+lb, line(j+1, b)), (a+la, line(j+1, a))]]
+            if R.random() < .16*worn and b-a > .8: t, u = R.uniform(.35, .65), R.uniform(.35, .65); A_, B_, C_, D_ = quads[0]; p = (A_[0]+(B_[0]-A_[0])*t, A_[1]+(B_[1]-A_[1])*t); r = (D_[0]+(C_[0]-D_[0])*u, D_[1]+(C_[1]-D_[1])*u); quads = [[A_, p, r, D_], [p, B_, C_, r]]
+            for Q in quads:
+                Q = np.array(Q); c = Q.mean(0); o = g.random(2); tilt = g.normal(0, .0035*worn, 2); up = R.uniform(-.007, .003)*worn; tone = R.uniform(.72, 1.08); E = []
+                for k in range(4):
+                    p, r = Q[k], Q[(k+1) % 4]; e_ = r-p; L_ = np.hypot(*e_); n_ = np.array((-e_[1], e_[0]))/max(L_, 1e-6); s_ = max(2, round(L_/.29)); knock = R.random() < .30*worn
+                    for i in range(s_): t = i/s_; E.append(p+e_*t+n_*(joint*.5+abs(g.normal(0, .007*worn)))+((c-p)/np.linalg.norm(c-p)*(R.uniform(.03, .09) if knock else .014) if i == 0 else 0))
+                E = np.array(E); N_ = len(E); z = lambda p: up+float(tilt @ (p-c)); din = np.linalg.norm(E-c, axis=1)[:, None]; I = E+(c-E)/din*np.clip(g.normal(.040, .012*worn, N_), .018, .075)[:, None]
+                P = np.array([[(*p, -.045) for p in E], [(*p, z(p)-.017) for p in E], [(*p, z(p)) for p in I]]); P = np.concatenate([P, P[:, :1]], 1); col_ = np.asarray(col)*tone; sh = np.array((.34, .62, 1.))[:, None, None]; wear = np.ones((3, N_+1)); wear[2, :-1] = np.clip(.84+.5*np.array([float(noise(np.array([[*p, seed]]), 2.2)[0]) for p in I])*.5, .62, 1.04); wear[2, -1] = wear[2, 0]
+                m.grid(mat, P, np.array([[U_(p, o) for p in r] for r in P]), np.clip(sh*col_, 0, 1.1)*np.ones((3, N_+1, 1))*wear[:, :, None]); T_ = [(P[2, i], P[2, i+1], np.array((*c, z(c)+.003))) for i in range(N_)]; m.tris(mat, np.array(T_), np.array([[U_(p, o) for p in t] for t in T_]), np.array([[col_*wear[2, i], col_*wear[2, i+1], col_*1.10] for i in range(N_)]), np.tile((0, 0, 1.), (N_, 3, 1)))
+    m.solid((w/2, d/2, -.2), (w, d, .4)); return m
+
+
 def parapet(L=2*U, h=.62, w=.34, who='sleeper', seed=1, gone=0.):
     """A low wall round a stair's well or a drop: the people's own masonry on both faces, a plinth, and a coping of long stones that fits. gone: how much of the coping has shifted, split or fallen, 0 to 1. It runs from the origin along x and is w deep."""
     m = Mesh(); R = random.Random(f'parapet{L}{h}{seed}'); z0, z1 = .10, h-.15; M = WALL[who]; o = R.random()

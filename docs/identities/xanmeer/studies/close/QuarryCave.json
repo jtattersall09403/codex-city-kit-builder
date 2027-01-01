@@ -6,12 +6,12 @@
   "idol-pit-11.jpg"
  ],
  "renders_sha": [
-  "ba13b8aa851a9c1c28949d3ac3f893d619fe882b69b1f357e29ed5a475787a3f",
-  "dcc3b59edb7abefd5eae6aefe7349a73a83c7eb487f1c648462447fdd6826144"
+  "8ed1e632267bdec8fe6ed7d8819dba1d131b15d087a575ec4b704423e935f2d2",
+  "38272a8e59d5eaa15b0caa337e81bdc75a4e87eb7c63aa87a49b7ddf25fbf658"
  ],
  "whole": {
-  "says": "Close in quality: carved pillar, curtain and beams are the study's equal; ours is thinner on shelves, table and wall, floor joints are flat and the wall streaks repeat.",
-  "score": 93
+  "says": "Same kind of room, nearly as built-up; ours has a smeared repeating wall surface, plainer niches, a thinner hung line and less wear.",
+  "score": 90
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4.6
    ],
    "render": 2,
-   "there": "plank ceiling, beam, rough wall, tool board, pillar capital",
-   "says": "Ours has more: planks, beams, dressed capital and rough wall.",
-   "score": 100
+   "there": "ceiling, joist, rock wall, board of tool outlines, pillar capital",
+   "says": "Timber and rock are as detailed; our wall stroke is smeared and evenly repeated, with less pitting and staining than the study's.",
+   "score": 93
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4.2
    ],
    "render": 1,
-   "there": "plank ceiling, beams, wall, hung cord, tool rail",
-   "says": "Ours is as rich in ceiling and rail; study has a soot stain, ours more grain.",
-   "score": 97
+   "there": "plank ceiling with joist, rock wall, hung line and tool rail",
+   "says": "Study's ceiling has soot and clean joists meeting the wall; ours has stray black dashes, thin lines and a joist that stops short of the wall.",
+   "score": 87
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.4
    ],
    "render": 1,
-   "there": "stepped capital with carved painted band, rope binding, joists",
-   "says": "Ours is richer: carved band and rope.",
+   "there": "stepped capital with carved glyph band and rope binding",
+   "says": "Ours is richer: carved painted band as well as the stepped stones.",
    "score": 100
   },
   {
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "plank ceiling, beam, cord with gourds and stalks",
-   "says": "Level; our gourds are faceted and the stalks thin, ceiling carries stray black strokes.",
-   "score": 95
+   "there": "ceiling, hung line of gourds, feathers and orange pieces",
+   "says": "Study shows full bunches on clean joists; our line of gourds and feathers is thin, with flat detached tabs and straw frames.",
+   "score": 85
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "stone shelves on corbels with crockery, rope hoops",
-   "says": "Study shelves are fuller, with stacks and folded cloths; ours are spaced singly.",
-   "score": 88
+   "there": "three stone shelves on corbels against the rock wall",
+   "says": "Shelves and corbels are about as well made; our wall is smeared where theirs is pitted and worn.",
+   "score": 93
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.7
    ],
    "render": 1,
-   "there": "shelves with two figures, table, patterned jar before a niche",
-   "says": "Study has more carved figures, a laden table, tool rails close by and a framed stone niche; ours is thinner and the niche plain.",
-   "score": 87
+   "there": "shelves, table, jar on plinth before a niche",
+   "says": "Study has a niche framed by cut lintel and jambs and more carved figures; ours is a plain smooth arched hole.",
+   "score": 90
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.6
    ],
    "render": 1,
-   "there": "pillar with rope and mallet, lit niche, pallet on painted plinth, curtain",
-   "says": "Level: same parts, as well made.",
-   "score": 97
+   "there": "pillar with rope and tool peg, niche, pallet on a ledge, curtain",
+   "says": "Pillar, ledge and painted band match; our niche is smooth and plain.",
+   "score": 94
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     5.8
    ],
    "render": 1,
-   "there": "large arched niche with a lamp dish",
-   "says": "Study niche has a worn warm rim and dressed inside; ours is a pale flat hollow with dark smears and one thing in it.",
-   "score": 86
+   "there": "smooth arched niche with a green figure and plate",
+   "says": "Study's niche has a rough hewn edge and textured back; ours is smooth with stretched surface and a blocky figure.",
+   "score": 83
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     8.4
    ],
    "render": 1,
-   "there": "stools, table, mat, flagstones",
-   "says": "Ours is clean and built; the floor joints are flat painted bands where the study's stones have broken edges.",
-   "score": 92
+   "there": "stools, table, mats, flagstones, block stack",
+   "says": "Floor is a little flatter, its joints painted-looking; pot and cloth stack are stand-ins.",
+   "score": 91
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.0
    ],
    "render": 1,
-   "there": "table, stool, stacked blocks, fringed mat, flagstones",
-   "says": "Blocks and mat level; flagstone edges flatter.",
-   "score": 92
+   "there": "table, stools, mats, stacked blocks on timbers, flagstones",
+   "says": "Study's blocks are smaller, chipped and varied; ours are larger smooth repeats, and the flags have less relief.",
+   "score": 90
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "moulded mossy pillar base, rubble, mat, flagstones",
-   "says": "Base level and rubble richer; floor joints flatter.",
-   "score": 96
+   "there": "pillar base, rubble, large mat, flagstones",
+   "says": "Base is equal; flags have shallower, painted joints and rubble is clean-cut.",
+   "score": 92
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     8.2
    ],
    "render": 1,
-   "there": "painted stone plinth, log-borne pallet, rubble, mat",
-   "says": "Plinth and mat as rich; floor there is hidden or simpler.",
+   "there": "plinth with painted band, pallet, rubble, mat",
+   "says": "Plinth and band are as good; bedding not counted.",
    "score": 95
   }
  ],
- "whole_sha": "641c7e3ec9f602982280e59f436371967af8e56d67b5596700a98ef087518a5f"
+ "whole_sha": "5975f86673468348c1db930cc7f41a905547a645b180fcc4e4968e83abeefd26"
 }

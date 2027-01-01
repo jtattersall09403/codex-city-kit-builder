@@ -93,7 +93,7 @@ def oven(w=1.25, d=1.0, h=.86, seed=1):
 def joists(w, d, step=.95, r=.15, seed=1, lines=None):
     """Round-edged timbers across a room under its slabs, a corner of the room at the origin and their backs at z 0. They run along y, each a little out of true. lines: where each lies, when piers carry some of them."""
     m = Mesh(); R = random.Random(f'joists{w}{d}{seed}'); n = len(lines) if lines else max(2, round(w/step))
-    for i in range(n): x = lines[i] if lines else w*(i+.5)/n+R.uniform(-.06, .06); craft.member(m, (x, -.04, -r/2-.005), (x+R.uniform(-.04, .04), d+.05, -r/2-.005), r*R.uniform(.85, 1.1), r, look.WOOD, f'beam{i % 2}', seed=seed+i, col=.72)
+    for i in range(n): x = lines[i] if lines else w*(i+.5)/n+R.uniform(-.06, .06); craft.member(m, (x, -.14, -r/2-.005), (x+R.uniform(-.04, .04), d+.14, -r/2-.005), r*R.uniform(.85, 1.1), r, look.WOOD, f'beam{i % 2}', seed=seed+i, col=.72)
     return m
 
 
