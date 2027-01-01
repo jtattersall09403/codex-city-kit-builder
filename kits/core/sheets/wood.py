@@ -225,3 +225,14 @@ def timber(look=Wood(), n=1024, metres=METRES, table=ROWS):
 
 def of(look, **change):
     return replace(look, **change)
+
+
+def painted(look=None, n=2048, gone=.35, coats=1.):
+    """Old paint over hewn boards, white, so that one sheet serves every colour: lay it with the paint's own tone as the vertex colour. The grain and the checks stand through it, it is thin on the raised
+    fibre, cracked along the boards, streaked by rain, and where it has gone the weathered wood is bare. gone: how much of it, 0 to 1. Same rows as `timber`."""
+    look = look or Wood(base=(236, 228, 212), grey=.1, tool='hewn', rings=80, checks=.7, joints=False, seed=9); c, h, s, m = timber(look, n)[:4]
+    f = lambda k, lo, hi, b=1., st=1.: field.noise(look.seed*77+k, lo, hi, b, stretch=st, shape=(n, n)); lum = c.mean(-1); lum = lum/np.median(lum); up = (h-field.blur(h, n/170)); up = up/(up.std()+1e-9)
+    worn = f(1, 3, 120, 1.1, .16)+.55*f(2, 20, 700, .6, .05)+.28*up*.5; t = 1.9-1.7*gone; bare = field.ease(worn, t, t+.16); thin = field.ease(worn, t-1.1, t+.1); rain = f(3, 2, 60, 1., 6.)
+    brush = f(4, 40, 900, .5, .03); paint = .66*np.clip(lum, .25, 1.5)**(.50)*(1+.06*brush+.06*rain+.07*f(5, 1, 8, 1.4))*(1-.26*thin); rim = np.clip(np.roll(bare, 2, 0)-bare, 0, 1)
+    wood_ = np.array([.150, .108, .072], 'f4')*np.clip(lum, .2, 1.8)[..., None]**1.15; C = paint[..., None]*np.array([1., .985, .95], 'f4')*(1-.5*rim)[..., None]; C = C*(1-bare)[..., None]+wood_*bare[..., None]
+    return C.clip(0, 1).astype('f4'), (h*.9+.0007*coats*(1-bare)).astype('f4'), np.clip(s+.05*(1-bare), 0, 1).astype('f4'), m
