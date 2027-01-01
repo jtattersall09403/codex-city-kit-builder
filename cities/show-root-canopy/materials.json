@@ -70,5 +70,11 @@
  },
  "RooWet": {
   "by": "root.sinew"
+ },
+ "SpoVein": {
+  "by": "root.membrane"
+ },
+ "SpoEarth": {
+  "by": "soil.trodden"
  }
 }

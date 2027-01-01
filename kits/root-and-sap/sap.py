@@ -134,6 +134,39 @@ def drips(M, pts, seed=1, long=.8, r=.05, find=True, skin=None):
         sheet(M, AMBER, X, X[..., :2]/1.2, N, (np.array([.34, .5, .7, .75, .75, .75])[:, None, None]*np.array([1., .90, .78]))*np.ones((1, 33, 1)))
 
 
+def curtain(M, line, out, long=.8, strings=6, seed=1, thick=.05):
+    """Sap that wells out of a long wound and has poured over its lip: one sheet that gathers into strings as it falls, each with its bead, the gaps between them rounded.
+    line: the wound, points from end to end; out: the way off the wall it came down."""
+    g = rk.rng(seed*11+2)
+    L = spline(np.asarray(line, float), 61)
+    o = unit(np.asarray(out, float))
+    u = np.linspace(0, 1, 61)
+    c = (np.arange(strings)+g.uniform(.2, .8, strings))/strings
+    l = long*g.uniform(.35, 1., strings)*np.sin(np.clip(c, .08, .92)*math.pi)**.4
+    w = g.uniform(.10, .20, strings)*.36
+    near = np.argmin(abs(u[:, None]-c), 1)
+    d = np.stack([l_*np.exp(-(abs(u-c_)/w_)**1.1) for c_, l_, w_ in zip(c, l, w)]).max(0)+.06*long
+    t = np.array([0, .04, .12, .25, .42, .60, .78, .90, .97, 1.])
+    X, N, C = [], [], []
+    for k_ in t:
+        pull = (k_**.7)*np.clip(d/long*1.3, 0, .93)
+        uu = u+(c[near]-u)*pull
+        p = np.stack([np.interp(uu, u, L[:, i]) for i in range(3)], 1)
+        X.append(p+o*(thick*(.5+1.2*math.sin(min(1, k_*3+.15)*math.pi)*.5))-np.array([0, 0, 1.])*(d*k_)[:, None])
+    X = np.array(X)
+    X[0] -= o*thick
+    N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+o*1e-6)
+    N = np.where((N @ o)[..., None] < 0, -N, N)
+    k = np.interp(t, [0, .2, .6, 1.], [.30, .55, .85, 1.3])[:, None, None]*np.array([1.15, 1., .8])*np.ones((1, 61, 1))
+    for s_ in (1, -1):
+        sheet(M, AMBER, X+N*s_*thick*.30*np.interp(t, [0, .5, 1], [1, .6, .1])[:, None, None], X[..., 2:]*np.array([0, .8])+np.stack([u*1.2]*10)[..., None]*np.array([1., 0]), N*s_, np.clip(k, 0, 1.3))
+    for c_, l_ in zip(c, l):
+        p = np.array([np.interp(c_, u, L[:, i]) for i in range(3)])+o*thick*.6
+        z = np.array([.05, .35, .62, .82, .91, .96, 1.0, 1.03])*(l_+.06*long)
+        r = thick*g.uniform(.32, .55)
+        tube(M, np.stack([p[0]+0*z, p[1]+0*z, p[2]-z], 1), r*np.array([1.9, 1.15, .7, .55, .85, 1.15, 1., .4]), 11, AMBER, np.linspace(.6, 1.3, 8)[:, None]*np.array([1.15, 1., .8]), tip=True)
+
+
 def run(M, line, r=.10, seed=1):
     """A runnel down a wall or over a floor: flat, thick at its end."""
     P = spline(line, 10)

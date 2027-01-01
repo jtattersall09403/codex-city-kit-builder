@@ -1192,23 +1192,23 @@
   "sig": "STAT",
   "obnd": [
    -375,
-   1599,
-   -272,
-   -33,
+   1597,
+   -271,
+   -30,
    1964,
-   34
+   35
   ]
  },
  "ARGRcnKnotCords1": {
   "model": "Argonia\\RootCanopy\\ARGRcnKnotCords1.nif",
   "sig": "STAT",
   "obnd": [
-   -421,
-   1617,
-   -270,
-   -50,
+   -424,
+   1610,
+   -271,
+   -44,
    2027,
-   24
+   26
   ]
  },
  "ARGRcnKnotCords2": {
@@ -1216,23 +1216,35 @@
   "sig": "STAT",
   "obnd": [
    -522,
-   1639,
-   -271,
+   1640,
+   -272,
    -60,
    2051,
-   17
+   18
   ]
  },
  "ARGRcnKnotCords3": {
   "model": "Argonia\\RootCanopy\\ARGRcnKnotCords3.nif",
   "sig": "STAT",
   "obnd": [
-   -374,
-   1665,
+   -375,
+   1663,
    -271,
-   -69,
-   1960,
-   9
+   -65,
+   1961,
+   13
+  ]
+ },
+ "ARGRcnKnotVines": {
+  "model": "Argonia\\RootCanopy\\ARGRcnKnotVines.nif",
+  "sig": "STAT",
+  "obnd": [
+   -456,
+   1599,
+   -264,
+   -55,
+   2045,
+   14
   ]
  },
  "ARGRcnKnotHairs": {
@@ -1251,12 +1263,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnKnotMossButtress.nif",
   "sig": "STAT",
   "obnd": [
-   -431,
-   1601,
-   -265,
-   -33,
-   2024,
-   31
+   -416,
+   1598,
+   -266,
+   -67,
+   1968,
+   36
   ]
  },
  "ARGRcnKnotMossPads": {
@@ -1271,6 +1283,18 @@
    -245
   ]
  },
+ "ARGRcnKnotSapCurtain": {
+  "model": "Argonia\\RootCanopy\\ARGRcnKnotSapCurtain.nif",
+  "sig": "STAT",
+  "obnd": [
+   -337,
+   1702,
+   -153,
+   -156,
+   1889,
+   -44
+  ]
+ },
  "ARGRcnKnotBraid1": {
   "model": "Argonia\\RootCanopy\\ARGRcnKnotBraid1.nif",
   "sig": "STAT",
@@ -1280,7 +1304,7 @@
    -272,
    -165,
    2273,
-   135
+   136
   ]
  },
  "ARGRcnKnotBraid2": {
@@ -1292,7 +1316,7 @@
    -271,
    -412,
    2396,
-   133
+   134
   ]
  },
  "ARGRcnKnotBraid3": {
@@ -1323,12 +1347,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnKnotMossFeet.nif",
   "sig": "STAT",
   "obnd": [
-   -718,
+   -732,
    1639,
-   -265,
+   -267,
    -65,
-   2572,
-   119
+   2556,
+   117
   ]
  },
  "ARGRcnKnotSap": {
@@ -2487,7 +2511,7 @@
   "model": "Argonia\\RootCanopy\\ARGRcnGillHall.nif",
   "sig": "STAT",
   "obnd": [
-   -383,
+   -371,
    -496,
    -22,
    374,
@@ -2523,11 +2547,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHallCaps.nif",
   "sig": "STAT",
   "obnd": [
-   -293,
-   -298,
+   -287,
+   -79,
    -3,
-   317,
-   299,
+   227,
+   227,
    55
   ]
  },
@@ -2535,35 +2559,47 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHallGills.nif",
   "sig": "STAT",
   "obnd": [
-   -338,
-   392,
-   137,
-   336,
-   1064,
-   364
+   -246,
+   467,
+   158,
+   262,
+   984,
+   358
+  ]
+ },
+ "ARGRcnHallPillarGills": {
+  "model": "Argonia\\RootCanopy\\ARGRcnHallPillarGills.nif",
+  "sig": "STAT",
+  "obnd": [
+   -262,
+   467,
+   150,
+   262,
+   993,
+   292
   ]
  },
  "ARGRcnHallRuffs": {
   "model": "Argonia\\RootCanopy\\ARGRcnHallRuffs.nif",
   "sig": "STAT",
   "obnd": [
-   -344,
-   451,
-   125,
-   329,
-   1009,
-   322
+   -321,
+   403,
+   140,
+   324,
+   1035,
+   355
   ]
  },
  "ARGRcnHallCapsFar": {
   "model": "Argonia\\RootCanopy\\ARGRcnHallCapsFar.nif",
   "sig": "STAT",
   "obnd": [
-   -323,
-   527,
-   -38,
-   334,
-   1067,
+   -284,
+   427,
+   -37,
+   307,
+   1032,
    3
   ]
  },
@@ -2571,24 +2607,36 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHallThreads.nif",
   "sig": "STAT",
   "obnd": [
-   -410,
-   357,
+   -379,
+   340,
    -36,
-   407,
-   1126,
-   -13
+   441,
+   1129,
+   -17
   ]
  },
  "ARGRcnHallTwigs": {
   "model": "Argonia\\RootCanopy\\ARGRcnHallTwigs.nif",
   "sig": "STAT",
   "obnd": [
-   -356,
-   381,
-   -37,
-   347,
+   -341,
+   388,
+   -45,
+   346,
    1072,
-   -18
+   19
+  ]
+ },
+ "ARGRcnHallFunnels": {
+  "model": "Argonia\\RootCanopy\\ARGRcnHallFunnels.nif",
+  "sig": "STAT",
+  "obnd": [
+   -382,
+   396,
+   -1,
+   355,
+   1033,
+   270
   ]
  },
  "ARGRcnHallFrame": {

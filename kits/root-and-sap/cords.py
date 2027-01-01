@@ -51,7 +51,7 @@ def relief(s, a, r, seed, ridges=5):
     return H, deep, wet
 
 
-def cord(M, line, r, seed=1, out=None, sides=26, step=.06, mat=WET, tint=(1., 1., 1.), moss=.8, low=None, near=True, ridges=None, tip=True, forks=0, floor=None):
+def cord(M, line, r, seed=1, out=None, bold=1., sides=26, step=.06, mat=WET, tint=(1., 1., 1.), moss=.8, low=None, near=True, ridges=None, tip=True, forks=0, floor=None):
     """low: the floor's height, moss is thick near it. forks: how many of its own roots it gives off in its last third. floor(x, y): what they run over."""
     g = rk.rng(seed*7+1)
     line = np.asarray(line, float)
@@ -71,6 +71,7 @@ def cord(M, line, r, seed=1, out=None, sides=26, step=.06, mat=WET, tint=(1., 1.
         A = np.r_[np.linspace(-1.9, 1.9, f+1), np.linspace(1.9, 2*math.pi-1.9, sides-f+1)[1:]]+math.pi/2
     a, S = np.meshgrid(A, s)
     H, deep, wet = relief(S, a, float(r.mean()), seed, ridges or max(4, min(7, round(4+float(r.mean())*8))))
+    H = H*bold
     H[:, -1], deep[:, -1], wet[:, -1] = H[:, 0], deep[:, 0], wet[:, 0]
     R = r[:, None]*(1+H)
     Q = P[:, None]+(X_[:, None]*np.cos(A)[None, :, None]+Y[:, None]*np.sin(A)[None, :, None])*R[..., None]
@@ -99,7 +100,7 @@ def cord(M, line, r, seed=1, out=None, sides=26, step=.06, mat=WET, tint=(1., 1.
         if floor is not None:
             q = [q[0]]+[np.array([v[0], v[1], max(floor(v[0], v[1])+w*h, min(v[2], q[0][2]))]) for v, h in zip(q[1:], (.7, .45, -.6))]
             q[1][2], q[2][2], q[3][2] = (q[0][2]+2*(floor(*q[1][:2])+w*.6))/3, floor(*q[2][:2])+w*.45, floor(*q[3][:2])-w*.6
-        cord(M, q, [w*1.25, w, w*.7, w*.25], seed*31+i, None, 12, .075, mat, tint, moss, low, True, 4, True)
+        cord(M, q, [w*1.25, w, w*.7, w*.25], seed*31+i, None, 1., 12, .075, mat, tint, moss, low, True, 4, True)
     return Q, P, r
 
 
@@ -157,17 +158,47 @@ def braid(M, foot, head, r=.30, turns=1.1, n=2, seed=1, run=(1.1, 2.0), floor=No
         ax = foot+(head-foot)*np.clip((Y[:, 2:]-foot[2])/(head[2]-foot[2]), 0, 1)
         o = Y-ax
         o = np.where((Y[:, 2:] < foot[2]+r*1.6), np.array([0, 0, 1.])*1.2+o*.25, o)
-        cord(M, L, W, seed*41+i, unit(o+1e-6), 26, .07, tint=tint, low=low, moss=moss)
+        cord(M, L, W, seed*41+i, unit(o+1e-6), 1.1, 26, .07, tint=tint, low=low, moss=moss)
         for j in range(5):          # its foot divides
             p = spline(F[::-1], 30)[int(g.integers(9, 27))]
             e = unit(np.array([math.cos(bb[2]+g.uniform(-1.1, 1.1)), math.sin(bb[2]+g.uniform(-1.1, 1.1)), 0]))
             w_, l_ = r*g.uniform(.26, .42), g.uniform(.5, 1.2)
             Q = [p, p+e*l_*.3, p+e*l_*.65, p+e*l_]
             Q = [Q[0]]+[np.array([v[0], v[1], fl(v[0], v[1])+w_*h]) for v, h in zip(Q[1:], (.9, .4, -.7))]
-            cord(M, Q, [w_*1.2, w_, w_*.7, w_*.3], seed*97+i*7+j, None, 11, .08, tint=tint, low=low, moss=moss)
+            cord(M, Q, [w_*1.2, w_, w_*.7, w_*.3], seed*97+i*7+j, None, 1., 11, .08, tint=tint, low=low, moss=moss)
     for i in range(3):          # thin ones that have wound on over both
         u = np.linspace(g.uniform(0, .2), g.uniform(.6, .95), 20)
         th = g.uniform(0, 6.28)+way*(turns+g.uniform(-.5, .1))*2*math.pi*u
         R = w+r*(.95+.1*np.sin(u*21+i))
         P = foot+(head-foot)*u[:, None]+np.stack([R*np.cos(th), R*np.sin(th), 0*u], 1)
-        cord(M, P, [.02, .05, .06, .045, .018], seed*13+i, None, 9, .08, tint=tint, moss=moss)
+        cord(M, P, [.02, .05, .06, .045, .018], seed*13+i, None, 1., 9, .08, tint=tint, moss=moss)
+
+
+def vines(M, Q, n=5, seed=1, r=(.010, .030), tint=(.80, .78, .60), moss=1., seen=(.12, .66)):
+    """Thin roots and mossy creepers that grow over a cord: Q is what `cord` gave. Each keeps to its skin, crosses its ridges aslant and forks. seen: which share round it, from and to."""
+    g = rk.rng(seed*23+9)
+    m, k = Q.shape[0], Q.shape[1]-1
+    ax = Q[:, :-1].mean(1)
+    def one(i, j, di, w, left):
+        P, dj = [], g.choice([-1, 1])*g.uniform(.05, .35)
+        L = int(g.uniform(.12, .34)*m)
+        for q in range(L):
+            i += di
+            dj = dj*.93+g.normal(0, .11)
+            j = float(np.clip(j+dj, seen[0]*k, seen[1]*k))
+            if not 1 < i < m-2:
+                break
+            a, b = int(j), j-int(j)
+            v = Q[i, a]*(1-b)+Q[i, (a+1) % k]*b
+            P.append(v+unit(v-ax[i])*w*.55)
+        if len(P) < 5:
+            return
+        P = np.array(P)
+        P[1:-1] = (P[:-2]+P[1:-1]*2+P[2:])/4
+        P = P[::2] if len(P) > 9 else P
+        tube(M, P, [w*.5, w, w*.9, w*.7, w*.25], 5 if w > .014 else 3, WET, np.array(tint)*g.uniform(.6, 1.1)*(1 if g.random() > .35*moss else np.array([.72, 1.05, .42])), tip=True)
+        if left:
+            for _ in range(2):
+                one(int(np.clip(i-di*g.uniform(.2, .8)*len(P), 2, m-3)), float(np.clip(j+g.normal(0, 1.), 0, k-1)), di, w*.6, left-1)
+    for _ in range(n):
+        one(int(g.integers(3, m-4)), g.uniform(*seen)*k, int(g.choice([-1, 1])), g.uniform(*r), 1)

@@ -21,17 +21,19 @@ for p in (ROOT/"kits/spore-tree", ROOT/"kits/canopy", HERE, ROOT/"kits/core"):
 import grown  # noqa: E402
 from grown import SKIN, STRAND, frames, sheet, spline, tube, unit  # noqa: E402,F401
 from lite import craft, grown as gripping, mesh, strand, wares  # noqa: E402
-from sheets import cloth, embers, fibre, field, goods, leaf, metal, moss, pelt, root, stone, weave, wood  # noqa: E402
+from sheets import soil, cloth, embers, fibre, field, goods, leaf, metal, moss, pelt, root, stone, weave, wood  # noqa: E402
 
 MAPS = ROOT/"work/root-canopy/maps"
 MUD, AMBER, HEART, HIDE = "RooMud", "RooSap", "RooHeart", "RooHide"
 BARK = "RooBark"          # an old trunk and its limbs, cleft deep; STRAND is living root
 LEAF, MOSS, CLOTH, WICK = "RooLeaf", "RooMoss", "RooCloth", "RooWick"
 FLESH, CAP, GLOW, GILL = "SpoFlesh", "SpoCap", "SpoGlow", "SpoGill"
+EARTH = "SpoEarth"          # the white hall's floor: pale, beaten, cracked as it dried
+VEIN = "SpoVein"          # a gill seen near: pale veins that fork down dark flesh
 RADII, STOREY, EIGHTH = (2.4, 3.6, 4.8), 3.2, math.pi/4
 LIVE, DEAD, STONE = np.array([1., .96, .90]), np.array([.88, .98, 1.16]), np.array([.72, .88, 1.02])
 
-mesh.TILE.update({BARK: 2.4, MUD: 2.4, AMBER: 1.2, HEART: 2.4, HIDE: 1., FLESH: 2., CAP: 3., GLOW: 1., GILL: 1., LEAF: 1., MOSS: 1., WICK: 1.2, "RooStone": 1.6, "RooIron": metal.METRES, "RooCushion": .7, "RooWet": 1.6})
+mesh.TILE.update({BARK: 2.4, MUD: 2.4, AMBER: 1.2, HEART: 2.4, HIDE: 1., FLESH: 2., CAP: 3., GLOW: 1., GILL: 1., LEAF: 1., MOSS: 1., WICK: 1.2, "RooStone": 1.6, "RooIron": metal.METRES, "RooCushion": .7, "RooWet": 1.6, "SpoVein": 1., "SpoEarth": 4.})
 WOOD = craft.Stock("RooWood", wood.rows(), wood.METRES, hewn=1.)
 FIBRE = fibre.stock("RooFibre", coat=True)
 ROOT_ = craft.Stock(STRAND, gripping.ROWS, 2.4)          # the lane's bark for lite/grown.py: roots that grip, fork and thin
@@ -47,14 +49,14 @@ GOODS = wares.shelf(WARE, "RooGoods")
 LEAVES = leaf.Leaf(low=(28, 40, 22), high=(80, 96, 44), stem=(60, 48, 34), tip=(112, 90, 50), broad=.8, full=1.25, dry=.12, plants=("bush", "fern", "ivy", "curtain", "beard", "trails", "mat", "bloom"), bloom=(168, 40, 34), seed=11)
 CELL = leaf.cells(LEAVES)
 
-LOOKS = {STRAND: dict(gloss=38, spec=.42, solid="wood"), "RooWet": dict(gloss=70, spec=.85, solid="wood"), "RooCushion": dict(gloss=8, spec=.06, solid="dirt"), BARK: dict(gloss=18, spec=.18, solid="wood"), SKIN: dict(gloss=34, spec=.36, solid="wood"), HEART: dict(gloss=30, spec=.28, solid="wood"),
+LOOKS = {STRAND: dict(gloss=38, spec=.42, solid="wood"), "SpoEarth": dict(gloss=40, spec=.34, solid="dirt"), "SpoVein": dict(gloss=44, spec=.34, solid="wood"), "RooWet": dict(gloss=70, spec=.85, solid="wood"), "RooCushion": dict(gloss=8, spec=.06, solid="dirt"), BARK: dict(gloss=18, spec=.18, solid="wood"), SKIN: dict(gloss=34, spec=.36, solid="wood"), HEART: dict(gloss=30, spec=.28, solid="wood"),
          MUD: dict(gloss=46, spec=.38, solid="dirt"), MOSS: dict(gloss=12, spec=.12, cutout=True, solid="dirt"), LEAF: dict(gloss=16, spec=.15, cutout=True, two=True, solid="dirt"),
          AMBER: dict(gloss=200, spec=1., glow=.02, solid="wood"), HIDE: dict(gloss=40, spec=.3, glow=.7, two=True, solid="cloth"),
          WICK: dict(gloss=20, spec=.22, solid="wood"),
          "RooWood": dict(gloss=24, spec=.25, solid="wood"), "RooFibre": dict(gloss=14, spec=.14, cutout=True, two=True, solid="wood"), CLOTH: dict(gloss=12, spec=.10, cutout=True, two=True, solid="cloth"),
          "RooEmber": dict(gloss=10, spec=.05, glow=1.6), "RooFur": dict(gloss=14, spec=.10, cutout=True, two=True, solid="cloth"), "RooStone": dict(gloss=26, spec=.2, solid="stone"), "RooWeave": dict(gloss=10, spec=.06, cutout=True, two=True, solid="cloth"),
-         "RooIron": dict(metal.LOOK), "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=22, spec=.16, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=.30, solid="wood"), GILL: dict(gloss=24, spec=.16, solid="wood")}
-SIZES = {STRAND: 2048, "RooWet": 2048, BARK: 2048, FLESH: 2048, "RooWeave": 2048, "RooWood": 2048, "RooFibre": 2048, HEART: 2048, LEAF: 2048, "RooIron": 512, GILL: 1024}
+         "RooIron": dict(metal.LOOK), "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=40, spec=.34, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=.30, solid="wood"), GILL: dict(gloss=24, spec=.16, solid="wood")}
+SIZES = {STRAND: 2048, "SpoEarth": 2048, "RooWet": 2048, BARK: 2048, FLESH: 2048, "RooWeave": 2048, "RooWood": 2048, "RooFibre": 2048, HEART: 2048, LEAF: 2048, "RooIron": 512, GILL: 1024}
 CUT = [k for k, v in LOOKS.items() if v.get("cutout")]
 
 
@@ -82,6 +84,7 @@ def painters():
     P["RooIron"] = lambda: metal.pair(metal.of(metal.IRON, rust=.25, rub=.6), metal.of(metal.IRON, rust=.5))
     P["RooEmber"] = embers.embers
     P["RooCushion"] = root.cushion
+    P["SpoEarth"] = lambda: soil.trodden((98, 92, 80), (56, 52, 46), (134, 128, 114))[:4]
     P["RooWet"] = lambda: root.sinew(2048, 1.6, 23, ((48, 36, 25), (112, 84, 56), (168, 134, 92)), .16, 1., .55, 5)
     P["RooFur"] = pelt.pelt
     P["RooWeave"] = weave.weave

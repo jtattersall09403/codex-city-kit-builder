@@ -64,7 +64,7 @@
  ],
  "bounds": {
   "lo": [
-   -5.459,
+   -5.29,
    -0.001,
    -1.091
   ],
@@ -663,7 +663,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/20dc056dd30d1a5c",
+   "id": "show-root-canopy/62cff9c0e7462eb9",
+   "key": "ARGRcnHallPillarGills",
+   "mesh": "ARGRcnHallPillarGills",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/af59d075019ff3d4",
    "key": "ARGRcnHallRuffs",
    "mesh": "ARGRcnHallRuffs",
    "type": "STAT",
@@ -685,7 +707,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/cbb41216e2b0cc1c",
+   "id": "show-root-canopy/14bd84b9ec87576b",
    "key": "ARGRcnHallCapsFar",
    "mesh": "ARGRcnHallCapsFar",
    "type": "STAT",
@@ -707,7 +729,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/9c9980e9dc03994f",
+   "id": "show-root-canopy/536f4fe4fbf344c8",
    "key": "ARGRcnHallThreads",
    "mesh": "ARGRcnHallThreads",
    "type": "STAT",
@@ -729,7 +751,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/24ffe353da89a8cd",
+   "id": "show-root-canopy/178f41699a179c93",
    "key": "ARGRcnHallTwigs",
    "mesh": "ARGRcnHallTwigs",
    "type": "STAT",
@@ -751,7 +773,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/f96efc899ce3f381",
+   "id": "show-root-canopy/8b883bc155d762ce",
+   "key": "ARGRcnHallFunnels",
+   "mesh": "ARGRcnHallFunnels",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/2d491319f435fcfa",
    "key": "ARGRcnHallFrame",
    "mesh": "ARGRcnHallFrame",
    "type": "STAT",
@@ -773,7 +817,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/1393b939e711adc7",
+   "id": "show-root-canopy/48d0b17ab1afff7a",
    "key": "ARGRcnHallCaps",
    "mesh": "ARGRcnHallCaps",
    "type": "STAT",
