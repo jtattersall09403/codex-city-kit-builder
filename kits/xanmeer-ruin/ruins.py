@@ -227,24 +227,23 @@ def coping_roots(width=.58, height=.46, drop=1.4, spread=1.6, seed=0, colour=(.8
     bark = look.BARK
     # A common crown splits before the lip. Keep the walk behind it clear.
     edge = -width-.06
-    for i, fraction in enumerate((0., -.34, .23, -.16, .46, .10)):
-        r = (.125, .052, .074, .043, .035, .062)[i]
-        x = spread*fraction
-        end = rng.uniform(.55, 1.)*drop
-        bend = rng.uniform(-.18, .18)
-        knots = [(0, .018, -.09), (x*.05, .05, .10), (x*.12, .03, height-.12),
-                 (x*.20, .045, height+.026), (x*.32, -.08, height+r*.44),
-                 (x*.64, edge*.58, height+.014), (x, edge+.04, height+.035),
-                 (x+bend*.2, edge-.03, height-.02), (x+bend*.4, edge, .22),
-                 (x+bend*.52, edge+.035, .015), (x+bend*.6, edge+.08, -.05),
-                 (x+bend*.66, edge*.50, -.018), (x+bend*.76, -.05, -.035),
-                 (x+bend, -.015, -.21), (x+bend+.06, -.02, -end*.68),
-                 (x+bend*1.7, .045, -end)]
-        path = grown.smooth(np.array(knots), 2)
+    for i in range(3+seed % 4):
+        r = (.112 if not i else rng.uniform(.026, .066))*min(1., spread/1.4)
+        x = spread*rng.uniform(-.55, .55) if i else spread*rng.uniform(-.18, .18)
+        end = rng.uniform(.56, 1.)*drop
+        bend = rng.uniform(-.28, .28)
+        nose = edge-rng.uniform(.012, .085)
+        knots = [(0, .01, -.04), (x*.15, .05, .14), (x*.22, .032, height-.063),
+                 (x*.32, -.075, height+.022), (x*.57, edge*.49, height+r*.39),
+                 (x-.08, edge+.14, height+.028), (x, nose, height-.021),
+                 (x+.11, nose-.022, height*.62), (x+bend*.37, nose+.02, .063),
+                 (x+bend*.58, nose+.125, -.064), (x+bend*.91, edge*.44, -.055),
+                 (x+bend, -.046, -.146), (x+bend*.86, -.026, -end*.45),
+                 (x+bend+.09, -.02, -end*.72), (x+bend*1.7, .045, -end)]
+        path = grown.smooth(np.array(knots), 3)
         grown.root(m, path, r, .006, bark, col=colour, moss=.55, seed=seed*21+i, flare=.45)
-        # Hair roots run diagonally off the moist outer face, never out of bare air.
         for j in range(3):
-            start = path[np.argmin(np.linalg.norm(path-np.array(knots[7+j]), axis=1))]
+            start = path[(6+j)*3]
             side = (-1)**(i+j)
             reach = rng.uniform(.09, .29)*side
             length = rng.uniform(.26, .95)*drop

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall passage returns built in halls.py. Next, main root and moss changes in ruins.py and temple.py, then regenerate records and views.
+**In hand** — WaterHall second round. Main root now crosses the landing in temple.py. Next soften moss cutoffs and stair sides, verify records and inspect the fresh views.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

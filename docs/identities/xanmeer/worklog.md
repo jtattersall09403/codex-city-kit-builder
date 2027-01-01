@@ -64,3 +64,4 @@
 - WaterHall records built with zero faults. Run the full writer as well because room records alone do not check packed models or their costs.
 - Full build wrote 1090 near models and 110 far models with 33 sheets, every space furnished without faults. The passage rose from 68 to 87, but the reverse faces of the jambs and floor joints are open. West ledge rose to 90. Three other views reached 95 or better. Hold closeup until ownlook clears.
 - The 1.3 m narrowing doorway let a swimmer see the edge of its reveal inside the 1.5 m passage. Returned the jamb into the tunnel with the same lean and laid a continuous sill under each joint.
+- The regular groups read as straps. Varied their number and scale, carried a continuous trail from the trunk to the water side, and swept the bends over the lip. Four crowns and the trail cost 12486 triangles together.

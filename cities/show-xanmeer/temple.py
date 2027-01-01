@@ -128,6 +128,13 @@ def hall():
     P.put(ruins.roots, (e, 7.6*U, DEEP), -math.pi/2, h=round(low-.02, 4), wide=2.2, trunk=False, over=.05, thick=1.1, bole=2.0, seed=6); P.put(ruins.roots, (W2, 8.95*U, FL), -math.pi/2, h=h, wide=2.0, thick=1.3, bole=2.6, trunk=False, seed=5)
     P.put(ruins.roots, (-e, 3.5*U, DEEP), math.pi/2, h=round(low-.02, 4), wide=2.6, trunk=False, over=.05, thick=1.1, bole=2.1, seed=4)
     for g, y, w_, q in ((-1, 2.55, 1.8, 13), (1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 14), (-1, 7.25, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), -g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=.9, bole=1.9, seed=q)
+    # Cross the landing flush with the flags, then rise against the kerb.
+    P.put(ruins.trail, (e, 8.62*U, FL), path=((W2-e+.12, .67, 2.8),
+          (2.53, .58, 1.55), (2.39, .78, .47), (2.01, .84, .12),
+          (1.57, .73, -.08), (.93, .46, -.046), (.32, .27, .03),
+          (.09, .08, .30), (-.04, 0, .51), (-.39, -.025, .48),
+          (-.63, -.18, .45), (-.71, -.29, .24), (-.66, -.40, .04),
+          (-.49, -.45, -.22), (-.12, -.41, -.47), (.05, -.52, -.85)), r=.22, forks=6)
     import drowned
     for x, y, a, w_, d_, h_, c_, q in ((-e, 2*U, math.pi/2, 2.6, 1.7, .7, True, 1), (e, 9*U, -math.pi/2, 2.8, 1.8, .8, True, 2), (e, 2.9*U, -math.pi/2, 2.2, 1.2, .45, False, 3)): P.put(drowned.silt, (x+(0 if c_ is False else 0), y+(1.3 if a > 0 else -1.4)*(1 if c_ else 0), DEEP), a, w=w_, d=d_, h=h_, corner=c_, seed=q)
     P.door('hall-in', (0, .0, FL), math.pi, 'out to the top of the temple')
@@ -156,7 +163,7 @@ def hall():
     LIP = [(.46, .455), (.10, .462), (.012, .452), (-.012, .40), (-.006, .31), (.05, .29), (.07, .16)]      # the coping of the pit, from its top over its lip
     for g in (-1, 1):
         x_ = g*(e-.58-.06)
-        for y_, width_, seed_ in ((3.5, 1.2, 4), (6.55, 1.7, 9)) if g < 0 else ((3.35, 1.3, 8), (5.35, 1.2, 14), (7.6, 1.7, 6)):
+        for y_, width_, seed_ in ((3.5, .92, 4), (6.55, 1.86, 11)) if g < 0 else ((5.35, .78, 8), (8.62, 2.04, 6)):
             P.put(ruins.coping_roots, (g*e, y_*U, FL), -g*math.pi/2, spread=width_, seed=seed_)
         for k_, (y_, l_, mu, q) in enumerate(((2.1, 2.9, .05, 1), (3.9, 3.4, .30, 2), (5.9, 2.6, -.05, 3), (7.35, 2.9, .25, 4))): P.put(ruins.moss_skin, (x_, (y_*U if g < 0 else y_*U+l_), FL), -g*math.pi/2, way=LIP, L=l_, much=mu-.06*(g > 0), thick=.030, seed=q+10*(g > 0))
         for y_, l_, hi, q in ((2.3, 3.2, 1.5, 5), (4.6, 2.8, 1.2, 6), (6.9, 3.4, 1.6, 7)): P.put(ruins.moss_skin, (g*(e-.012), (y_*U if g < 0 else y_*U+l_), FL-.02), -g*math.pi/2, way=[(0, 0), (-.004, -hi/2), (0, -hi)], L=l_, much=.12, thick=.028, seed=q+10*(g > 0))
