@@ -41,7 +41,7 @@ stock.SIZE["SrMire"] = 2048
 stock.LOOKS["SrMire"] = dict(gloss=90, spec=1.1, solid="dirt")
 stock.mesh.TILE["SrMire"] = METRES
 MUD = craft.Stock("SrMire", ROWS, METRES, "dirt")
-FIELD = craft.Stock("SrWhite", dict(all=(.008, .118)), 4., "stone")
+FIELD = craft.Stock("SrWhite", dict(all=(.018, .108)), 4., "stone")
 
 
 def _form(whole, trails, seed):
@@ -86,7 +86,7 @@ def _form(whole, trails, seed):
             press = np.maximum(press, np.where(near, np.exp(-r**4), 0))
             rim = np.maximum(rim, np.where(near, np.exp(-((r-1.35)/.28)**2), 0))
         z = z-.062*press+.024*rim*(1-press)
-        level = -.034
+        level = -.020
         out = np.minimum.reduce([(x-x0), (x1-x), (y-y0), (y1-y)])+.45*pick(M, x+40, y-13, 11)
         edge = np.clip(out/.9, 0, 1)
         edge = edge*edge*(3-2*edge)

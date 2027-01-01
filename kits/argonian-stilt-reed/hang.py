@@ -91,7 +91,7 @@ def _one(m, kind, p, R, s=1.):
             craft.turned(m, q-Z*k*.10, d, [(0, r), (r*.35, r*.8), (r*.55, r*.2)], BEAST, "shell", sides=7, col=R.uniform(.85, 1.15))
         craft.rope(m, [q, q-Z*.26], .005, REED, sides=3, tail=False)
     elif kind == "joint":
-        beasts.bone(m, [q, q-Z*R.uniform(.14, .30)*s], [.017*s, .015*s], BEAST, "bone", 8 if weave.NEAR[0] else 5, knob=(1.65, 1.55), step=.05 if weave.NEAR[0] else .3, col=np.array([.92, .84, .68])*R.uniform(.8, 1.05), seed=R.randrange(9))
+        beasts.bone(m, (lambda h_: [q, q-Z*h_*.5+d*.010*s, q-Z*h_])(R.uniform(.14, .30)*s), [.017*s, .0095*s, .015*s], BEAST, "bone", 8 if weave.NEAR[0] else 5, knob=(1.85, 1.75), step=.05 if weave.NEAR[0] else .3, col=np.array([.92, .84, .68])*R.uniform(.8, 1.05), seed=R.randrange(9))
     elif kind == "pouch":
         r = R.uniform(.060, .085)*s
         m.add(pouch(r, r*R.uniform(2.3, 3.0), R.randrange(99), np.array([.95, .86, .78])*R.uniform(.62, 1.05)), q, -math.pi/2+R.uniform(-.6, .6))
@@ -519,7 +519,7 @@ def fold(w=.5, d=.36, h=.10, row="indigo", col=1., n=3, seed=0, soft=1.):
             G.append(row_)
         G = np.array(G)
         c = np.clip(np.asarray(col, float)*R.uniform(.82, 1.05), 0, 1)*np.array(weave.PLAIN[row])
-        weave.cloth(m, G, c, "cane", 1.5, max(.008, .22*e), None, hem="lr", out=(0, -1, 0), under=.4)
+        weave.cloth(m, G, c, "cane", 3.4, max(.008, .22*e), None, hem="lr", out=(0, -1, 0), under=.4)
         for s in (0, -1):          # the thickness seen at its sides: the folded edges pressed together
             E = G[:, s]
             c_ = E.mean(0)
@@ -1340,6 +1340,12 @@ def game(seed=0):
 
     def man(p, way, L, dark):
         f = unit(way)
+        kind = R.randrange(3)
+        if kind and f[2] > .5:          # a man with a head, or a low one, turned
+            c = (np.array([.50, .27, .17]) if dark else np.array([.90, .80, .62]))*R.uniform(.85, 1.)
+            H = L*(1.15 if kind == 1 else .70)
+            craft.turned(m, p-Z*.008, f, [(0, L*.25), (H*.12, L*.27), (H*.24, L*.15), (H*.55, L*.12), (H*.64, L*.18), (H*.72, L*.10), (H*.86, L*.17), (H*.97, L*.10), (H, .001)], BEAST, "bone", sides=8, col=c)
+            return
         c = np.array([.62, .36, .24]) if dark else np.array([.96, .88, .72])*R.uniform(.85, 1.)
         beasts.bone(m, [p, p+f*L*.5, p+f*L], [L*.17, L*.12, L*.16], BEAST, "bone", 8, knob=(1.75, 1.65), step=L*.22, col=c, seed=R.randrange(99))
     S = [(i, j) for i in range(6) for j in range(6) if (j < 2 or j > 3)]
@@ -1382,7 +1388,7 @@ def thrown(w=.95, d=.70, h=.11, row="sack", col=1., seed=0):
             row_.append(V(x*k, y*k, .012+max(0, z_(u, v))*(1-.35*b**6)+.010*max(0, b-.90)*10*(.5+.5*math.sin(9*(u-v)+p[0]))))
         G.append(row_)
     G = np.array(G)
-    weave.cloth(m, G, np.clip(col, 0, 1)*np.array(weave.PLAIN[row]), "cane", 1.6, .010, None, out=(0, 0, 1))
+    weave.cloth(m, G, np.clip(col, 0, 1)*np.array(weave.PLAIN[row]), "cane", 3.4, .010, None, out=(0, 0, 1))
     return m
 
 

@@ -17,7 +17,7 @@ WRAP = 1.17
 LONG, ROUND = 8.4, 4.4          # metres that the head's picture covers along s, and across u
 ROWS = dict(head=(.002, .558), old=(.562, .798), raw=(.802, .998))
 # an opening: s, u, half its length behind and before its middle, half its height, how much it narrows forward, how thick its lip
-HOLES = ((.335, .585, .052, .056, .175, .0, 1.5), (.492, .700, .068, .125, .150, .55, 1.0), (.668, .660, .018, .024, .055, .0, .55), (.205, .725, .046, .044, .135, .0, .9), (.858, .480, .042, .058, .118, .45, .9))
+HOLES = ((.335, .585, .052, .056, .175, .0, 1.5), (.492, .700, .068, .125, .150, .55, 1.0), (.668, .660, .018, .024, .055, .0, .55), (.205, .725, .046, .044, .135, .0, .9), (.850, .490, .062, .070, .150, .50, 1.0))
 #   where each tooth stands and how long it is: none like the next, two gone
 TEETH = ((.468, .34), (.500, .50), (.538, .30), (.572, .62), (.613, .40), (.645, .54), (.690, .72), (.726, .36), (.768, .56), (.800, .28), (.840, .80), (.880, .46), (.915, .66), (.950, .40))
 GONE = (4, 9)
@@ -47,7 +47,7 @@ def forms(s, u):
         r = ring(s, u, o)
         d += o[6]*(.115*bell(r-1.34, .27)-.10*bell(r-1., .15))
     line = np.interp(s, [.40, .55, .75, .97], [.50, .44, .34, .16])          # the ridge from the brow to the nose, the hollow of the cheek under it
-    on = np.interp(s, [.38, .46, .62, .80, 1.], [0, .17, .14, .08, .02])
+    on = np.interp(s, [.38, .46, .62, .80, 1.], [0, .22, .20, .14, .03])
     d += on*bell(u-line, .040)-.75*on*bell(u-line-.105, .055)
     d += .11*bell(u-.885, .05)*np.interp(s, [.26, .36, .55, .62], [0, 1, 1, 0])                    # the cheek bone's lower bar
     d -= .10*bell(u-.80, .055)*np.interp(s, [.56, .66, .80, .90], [0, 1, .8, 0])                   # hollow over the roots
@@ -55,7 +55,7 @@ def forms(s, u):
     d -= .07*bell(u-.52, .10)*bell(s-.115, .035)
     d -= .075*bell(u-.17, .055)*np.interp(s, [.10, .20, .38, .46], [0, 1, 1, 0])
     jaw = np.interp(u, [.80, .93, 1.02, WRAP], [0, 1., 1.1, .7])
-    d += jaw*np.interp(s, [.38, .50, .97, .99], [0, 1, 1, 0])*(.135*roots(s)-.042)
+    d += jaw*np.interp(s, [.38, .50, .97, .99], [0, 1, 1, 0])*(.100*roots(s)-.030)
     d += (.085*bell(u-.965, .045)-.06*bell(u-.875, .035))*np.interp(s, [.05, .14, .38, .50], [0, 1, 1, 0])          # the cheek bone's rolled edge, the groove over it
     d += (.020*np.sin(61*s+4*np.sin(9*u))*np.sin(23*u+9*s)+.016*np.sin(97*s-5*u)*np.sin(41*u))*np.interp(u, [.55, .75, 1.0, 1.1], [0, 1, 1, .3])*np.interp(s, [.45, .6, .97], [0, 1, 1])          # knuckled over the roots
     d += .030*np.sin(9*s+5*u)*np.sin(7*u-4*s)+.012*np.sin(37*s+3*u)*np.sin(19*u+6*s)
@@ -82,7 +82,7 @@ def place(s, t, d=0., l=LONG, w=5.2, h=3.5):
         y, z = W-r*(1-math.cos(a)), -r*math.sin(a)
         out = np.array([0., math.cos(a), -math.sin(a)])
     y, z = y+brow*.55+d*out[1], z+crest+brow*.5+d*out[2]
-    z += .035*max(0., 1-abs(u-1.05)/.17)*(1-float(np.clip(roots(np.array(s)), 0, 1)))*(s > .45)          # the edge lifts between two teeth
+    z += .014*max(0., 1-abs(u-1.05)/.17)*(1-float(np.clip(roots(np.array(s)), 0, 1)))*(s > .45)          # the edge lifts between two teeth
     c = .30*H
     return V(x+(.35*d if s > .93 else 0), side*max(y, 0. if u < .01 else .004)*e, c+(z-c)*e)
 

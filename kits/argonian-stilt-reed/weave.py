@@ -117,7 +117,9 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
     for e in (-1, 1):
         s = e*.5
         O = np.array([ring(s, a, rad(a)*lump(s, a if a > 0 else 0)) for a in B])
-        I = np.array([ring(s, a, max(.003, rad(a)-t*.62)*lump(s, a if a > 0 else 0)) for a in B])-f*e*.004
+        tele = np.array([(.030*(1-rad(a)/r)+.006*math.sin(2.3*a+p))*r/.1*(a < 0) for a in B])[:, None]*f*e*(stock is not REED)          # each turn stands out past the one round it
+        I = np.array([ring(s, a, max(.003, rad(a)-t*.50)*lump(s, a if a > 0 else 0)) for a in B])-f*e*.010+tele
+        O = O+tele
         L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(O, axis=0), axis=1))]*fine/stock.metres
         G2 = np.array([I, (I+O)/2+f*e*.006, O])
         uv = np.stack(np.broadcast_arrays(L[None], np.array([v-.012, v, v+.012])[:, None]), -1)
@@ -199,7 +201,7 @@ def rock(m, p, r, stock, row="all", col=1., seed=0, cut=6, n=5, rough=.10):
             G = np.array([[at(d) for d in row_] for row_ in D])
             N_ = np.array([[unit(np.cross(at(d+u*e)-at(d-u*e), at(d+v*e)-at(d-v*e))) for d in row_] for row_ in D])
             t = min(1., 1.6*max(r)/stock.tall(row))
-            uv = np.array([[(R0+a*max(r)*.8/stock.metres, float(stock.v(row, .5+.45*t*b))) for b in T] for R0 in (R.random(),) for a in T])
+            uv = np.array([[(R0+a*max(r)*.8/stock.metres, float(stock.v(row, .5+.45*t*b))) for b in T] for R0 in ((.28+.55*R.random() if stock.mat == "SrWhite" else R.random()),) for a in T])
             c = np.clip(.72+.28*(G[..., 2]-p[2])/r[2], .4, 1)[..., None]*col
             for i in range(n-1):
                 for j in range(n-1):

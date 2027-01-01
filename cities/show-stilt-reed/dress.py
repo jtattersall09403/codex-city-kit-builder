@@ -200,10 +200,11 @@ def PostHouse(r):
 def _hut(r, h, high):
     d = D(r, h)
     R = 2.50
-    for i, (a, k, z) in enumerate(((20, "teeth", 2.42), (160, "teeth", 2.42), (55, ["joint", "skull", "crow", "skull", "joint"], 2.50), (125, ["skull", "joint", "crow", "joint", "skull"], 2.50))):
+    c_ = "skull" if high else "crow"
+    for i, (a, k, z) in enumerate(((20, "teeth", 2.42), (160, "teeth", 2.42), (55, ["joint", "skull", c_, "skull", "joint"], 2.50), (125, ["skull", "joint", c_, "joint", "skull"], 2.50))):
         (x, y), t = d.ring(a, 1.55)
         d.over(f"Line{i}", lambda k=k, i=i: hang.line(1.1, k, 16 if k == "teeth" else 7, i, False, .16, None, 1.25), x, y, z, t, 1.1, "teeth and joints on a cord")
-    for i, (a, k) in enumerate(((75, "feather"), (105, "feather"), (270, "feather"))):
+    for i, (a, k) in enumerate(((75, "feather"), (105, "feather"), (270, "feather")) if not high else ()):
         (x, y), t = d.ring(a, 1.0)
         d.over(f"Feather{i}", lambda i=i: hang.line(.34, "crow", 3, i+3, True), x, y, 2.75, t, .3, "hackwing feathers, one bunch for each storm")
     return d, R
@@ -299,7 +300,7 @@ def HutHigh(r):
     d("Gaffs", lambda: hang.gaffs(5, 1.15, 1.9, 4), (0, R-.10, 0), N, "eel rakes and hooked poles, tied in the rail")
     d("SnailBowl", lambda: gear.bowl(.15, .11, None, 6), (-.66, 1.22, 0), 0, "a bowl")
     d.lay("snails", (-.66, 1.22, .06), 0., .22, .22, "kitchen", ["snail meat", "snail meat#2"], "snails for the watch", amount="full")
-    d("BoxB", lambda: fittings.case(.52, .34, .27, 8, True, np.array([.62, .50, .42])), (1.66, -.02, 0), P2, "a box under his bed")
+    d("BoxB", lambda: fittings.case(.52, .34, .27, 8, True, np.array([.62, .50, .42])), (1.46, -.08, 0), P2+.06, "a box under his bed")
     d("Drum", lambda: hang.drum(.23, .60, 2), (1.02, 1.66, 0), .3, "the drum that wakes the lower hut")
     d.lay("spears", (0., 1.98, 0), 0., 1.25, .42, "tools", ["King of the Murkmire.esp:1C1C5F", "King of the Murkmire.esp:1AD5D1"], "a guard's bone spear, and a pot")
     for i, (a, z, row) in enumerate(((62, 1.72, "scraped"), (63, .98, "scale"), (118, 1.66, "croc"))):
@@ -322,10 +323,10 @@ def HutHigh(r):
         craft.turned(m, (-.45, 0, .062), (1, 0, 0), [(0, .052), (.02, .058), (.62, .056), (.70, .052), (.86, .026), (.96, .003)], WOOD, "beam0", sides=9, col=np.array([1., .88, .70]))
         q = chance("shavings")
         for k in range(30):          # each curls as the blade left it
-            a, r_, t = q.uniform(0, 6.3), q.uniform(.012, .026), q.uniform(2.2, 5.2)
-            p, u, w = V(q.uniform(-.15, .80), q.uniform(-.28, .28), .003), V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*q.uniform(.008, .016)
-            n_ = 5
-            P = np.array([[p+u*(r_*math.sin(b_)+.012*b_)+Z*(r_*(1-math.cos(b_)))+w*s_ for s_ in (-1, 1)] for b_ in np.linspace(0, t, n_)])
+            a, r_, t = q.uniform(0, 6.3), q.uniform(.010, .019), q.uniform(3.6, 8.5)
+            p, u, w = V(q.uniform(-.15, .80), q.uniform(-.28, .28), .003), V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*q.uniform(.007, .013)
+            n_ = 10
+            P = np.array([[p+u*(r_*math.sin(b_)+.006*b_)+w*(.5*b_)+Z*(r_*(1-math.cos(b_)))+w*s_ for s_ in (-1, 1)] for b_ in np.linspace(0, t, n_)])
             for f in (False, True):
                 m.grid(WOOD.mat, P, np.array([[(.05*i, float(WOOD.v("beam0", .3+.1*j))) for j in (0, 1)] for i in range(n_)]), np.array([1., .90, .70])*q.uniform(.75, 1.), True, flip=f)
         return m

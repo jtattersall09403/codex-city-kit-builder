@@ -2012,7 +2012,7 @@
    -43,
    344,
    221,
-   318
+   317
   ]
  },
  "ARGSrdLeafSkull": {
@@ -5983,7 +5983,7 @@
    -3,
    -26,
    53,
-   3,
+   2,
    2
   ]
  },
@@ -7611,7 +7611,7 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutLowBench.nif",
   "sig": "STAT",
   "obnd": [
-   -22,
+   -23,
    -20,
    -1,
    26,
@@ -7768,10 +7768,10 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -13,
-   -58,
+   -9,
+   -38,
    39,
-   8,
+   5,
    1
   ]
  },
@@ -7792,10 +7792,10 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -10,
-   -55,
+   -11,
+   -37,
    39,
-   10,
+   5,
    1
   ]
  },
@@ -7809,78 +7809,6 @@
    40,
    1,
    51
-  ]
- },
- "ARGSrdDHutHighFeather0": {
-  "model": "Argonia\\StiltReed\\ARGSrdDHutHighFeather0.nif",
-  "sig": "STAT",
-  "obnd": [
-   -18,
-   -10,
-   -41,
-   21,
-   13,
-   2
-  ]
- },
- "ARGSrdDHutHighFeather0Cords": {
-  "model": "Argonia\\StiltReed\\ARGSrdDHutHighFeather0Cords.nif",
-  "sig": "STAT",
-  "obnd": [
-   -11,
-   -1,
-   0,
-   12,
-   1,
-   84
-  ]
- },
- "ARGSrdDHutHighFeather1": {
-  "model": "Argonia\\StiltReed\\ARGSrdDHutHighFeather1.nif",
-  "sig": "STAT",
-  "obnd": [
-   -23,
-   -11,
-   -44,
-   17,
-   12,
-   2
-  ]
- },
- "ARGSrdDHutHighFeather1Cords": {
-  "model": "Argonia\\StiltReed\\ARGSrdDHutHighFeather1Cords.nif",
-  "sig": "STAT",
-  "obnd": [
-   -11,
-   -1,
-   0,
-   12,
-   1,
-   84
-  ]
- },
- "ARGSrdDHutHighFeather2": {
-  "model": "Argonia\\StiltReed\\ARGSrdDHutHighFeather2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -17,
-   -10,
-   -40,
-   18,
-   10,
-   2
-  ]
- },
- "ARGSrdDHutHighFeather2Cords": {
-  "model": "Argonia\\StiltReed\\ARGSrdDHutHighFeather2Cords.nif",
-  "sig": "STAT",
-  "obnd": [
-   -11,
-   -1,
-   0,
-   12,
-   1,
-   85
   ]
  },
  "ARGSrdDHutHighBags4": {
@@ -8019,12 +7947,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutHighGame.nif",
   "sig": "STAT",
   "obnd": [
-   -28,
+   -31,
    -16,
    -1,
-   28,
+   32,
    17,
-   9
+   8
   ]
  },
  "ARGSrdDHutHighBags0": {
@@ -8142,7 +8070,7 @@
    -32,
    -20,
    0,
-   56,
+   55,
    19,
    9
   ]

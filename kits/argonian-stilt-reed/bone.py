@@ -367,7 +367,7 @@ def _panes(m, l, w, h, k=(1, 1, 1), n=(0, 1, 3)):
             n0 = np.cross(q[4, 3]-q[4, 2], q[5, 2]-q[4, 2]) @ out < 0
             m.grid("SrLit", q, uv, np.array([1., .92, .84]), True, flip=bool(n0))
             sets = {0: (((-1.02, -.98), (.97, -.90), (1.0, .02), (-1.0, -.06)), ((-1.0, .10), (1.0, .24), (.93, 1.0), (-.95, .98))),
-                    1: (((-1.03, -1.0), (-.12, -.92), (-.24, 1.02), (-1.0, 1.0)), ((-.02, -.95), (.50, -.88), (.42, 1.04), (-.10, .98)), ((.58, -1.05), (1.0, -.92), (1.0, .96), (.51, 1.03))),
+                    1: (((-1.03, -1.0), (-.20, -.92), (-.02, 1.02), (-1.0, 1.0)), ((-.14, -.95), (.60, -.88), (.34, 1.04), (.05, .98)), ((.64, -1.05), (1.0, -.92), (1.0, .96), (.46, 1.03))),
                     3: (((-1.0, -1.0), (.97, -.88), (.99, .26), (-1.0, .34)), ((-1.0, .50), (.99, .42), (.88, 1.0), (-.92, .95)))}[i]
             made = []
             for j, K in enumerate(sets):
@@ -378,7 +378,7 @@ def _panes(m, l, w, h, k=(1, 1, 1), n=(0, 1, 3)):
                     a, b2 = q_(34, 0), q_(95, 60)
                     dark = np.clip(.8*a+.5*b2-.35, 0, 1)
                     return np.clip(np.array([.95, .88, .80])*(1+.12*b2)[:, None]+np.clip(-a-.6, 0, 1)[:, None]*.25-dark[:, None]*np.array([.44, .56, .58]), .10, 1)
-                made.append(beasts.pelt(m, f, K, out, F.OLD, "raw", (5, 4, 5, 4) if i != 1 else (4, 9, 4, 9), sag=.06, pull=.034, fold=.022, thick=.014, cell=.100 if i == 1 else .112, col=c, tone=tone, seed=i*7+j+side, eyes=False, fans=((0, 0, .8, .03), (1, 1, -2.3, .03)) if j != 1 else ((0, 1, -.8, .03),)))
+                made.append(beasts.pelt(m, f, K, out, F.OLD, "raw", (5, 4, 5, 4) if i != 1 else (4, 9, 4, 9), sag=.075, pull=.050, fold=.034, thick=.016, cell=.100 if i == 1 else .112, col=c, tone=tone, seed=i*7+j+side, eyes=False, fans=((0, 0, .8, .06), (1, 1, -2.3, .055)) if j != 1 else ((0, 1, -.8, .06), (1, 0, 2.3, .04))))
             if i != 0:          # a hole in the greatest of them, mended with a piece of another
                 K = ((-.86, -.22), (-.46, -.40), (-.38, .24), (-.74, .34)) if i == 1 else ((-.52, -.66), (.06, -.80), (.22, -.30), (-.34, -.14))
                 g2 = lambda a, b, f=f: f(a, b, d=-.140)
@@ -425,6 +425,8 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True, part
         beasts.bone(m, [at(.035, s*.40, -.05), at(.12, s*.40, .06), at(.22, s*.385, .08), at(.30, s*.37, -.04)], [.11, .14, .13, .10], old, "fifth", 10, step=.25, seed=s+8)
         # the bone over the socket: a strut from the brow to the snout, as thick as an arm
         beasts.bone(m, [at(.405, s*.500, -.10), at(.45, s*.525, .02), at(.52, s*.565, .03), at(.585, s*.605, -.09), at(.625, s*.63, -.34)], [.13, .095, .085, .11, .07], old, "fifth", 9, step=.22, seed=s+12, col=np.array([.90, .85, .76]))
+        # the bridge that parts the nostril
+        beasts.bone(m, [at(.800, s*.555, -.12), at(.826, s*.500, -.02), at(.866, s*.452, -.01), at(.925, s*.425, -.10)], [.070, .045, .042, .075], old, "fifth", 9, step=.16, seed=s+15, col=np.array([.88, .82, .72]))
         # horns over the brow and down the cheek, ringed as they grew, one snapped
         for q, t, L, w3 in ((.36, .33, 1.35, .17), (.27, .30, 1.05, .15), (.17, .26, .75, .13), (.09, .24, .55, .11), (.12, .925, .85, .13), (.20, 1.0, .6, .11)):
             p, n3 = at(q, s*t, -.08), F.place(q, s*t, 1., l, w, h)-F.place(q, s*t, 0., l, w, h)
@@ -449,7 +451,7 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True, part
         q = at(.035, s*1.0, 0)
         beasts.bone(m, [q+V(-.05, -s*.06, -.02), q+V(.25, s*.10, -.17), q+V(.75, s*.16, -.24), q+V(1.35, s*.08, -.36), q+V(1.9, -s*.05, -.52)], [.17, .19, .15, .12, .05], old, "third", 11, step=.22, seed=s+20, col=np.array([.80, .70, .56]))
         beasts.bone(m, [q+V(-.10, s*.02, -.08), q+V(.10, s*.20, -.30), q+V(.45, s*.28, -.44), q+V(.95, s*.30, -.56)], [.15, .16, .12, .05], old, "fifth", 10, step=.2, seed=s+22, col=np.array([.70, .60, .46]))
-    up = lambda p: p+np.stack([0*p[..., 0], 0*p[..., 0], .44*np.clip((p[..., 0]+1.5)/2.3, 0, 1)**2*(3-2*np.clip((p[..., 0]+1.5)/2.3, 0, 1))+.10*np.clip(p[..., 0]/(.58*l), 0, 1.1)], -1)          # the nose is off the ground: the teeth hang free of the mud
+    up = lambda p: p+np.stack([0*p[..., 0], 0*p[..., 0], .30*np.clip((p[..., 0]+1.5)/2.3, 0, 1)**2*(3-2*np.clip((p[..., 0]+1.5)/2.3, 0, 1))+.10*np.clip(p[..., 0]/(.58*l), 0, 1.1)], -1)          # the nose is off the ground: the teeth hang free of the mud
     for rows in m.parts.values():
         rows[:] = [(up(p), a, c, n) for p, a, c, n in rows]
     Pl, Pr = up(Pl), up(Pr)
@@ -576,7 +578,7 @@ def _within(l, w, h, door=True):
         for z, r, e, c3 in ((.20, .21, 0, .62), (.58, .19, .03, .72)):          # squared logs laid along the foot of the wall
             line = [(x, float(np.interp(x, S*l-.42*l, [p[-1][1] for p in P]))-.03-e) for x in np.linspace(-.42*l+.10, l*(END-.42), 7)]
             log(far, [V(x, s*y, z) for x, y in line], r, WOOD, c3, seed=int(z*50)+s)
-        for q3, z in ((.305, .0), (.472, .02)):          # a stub of bone where a bar was broken off, a cord's end round it
+        for q3, z in ((.472, .02),):          # a stub of bone where a bar was broken off, a cord's end round it
             b = at(q3, s*.70, -.05)
             d = V(.10, -s*.42, -.05)
             beasts.fang(m, b, d, .60, .078, BEAST, "bone", bend=(.07, 0, .04), blunt=.10, seed=int(q3*90), foot=(.34, .26, .19), body=(.62, .53, .40), tip=(.50, .41, .30), rings=12, sides=14)

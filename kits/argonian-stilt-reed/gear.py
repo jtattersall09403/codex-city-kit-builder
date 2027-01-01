@@ -10,7 +10,7 @@ from stock import BEAST, CLAY, COAST, DYES, IRON, NAGA, REED, RIVER, SKIN, SOUL,
 
 LIE = dict(hammock=.52, slingbed=.50, bunk=.52)          # the height of the surface a sleeper lies on
 
-FIELD = craft.Stock("SrWhite", dict(all=(.008, .118)), 4., "stone")
+FIELD = craft.Stock("SrWhite", dict(all=(.018, .108)), 4., "stone")
 
 
 def hammock(l=2.7, w=.8, who=RIVER, posts=True, seed=0):
@@ -49,7 +49,7 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
     n = 12 if weave.NEAR[0] else 5                                   # laces a side
     nx, ny = 2*n+1, 9 if weave.NEAR[0] else 6
     pull = lambda t: math.sin(math.pi*t)**2                          # between two laces the edge draws in
-    E = lambda u, s: V(-l/2+.085+(l-.17)*u, s*(w/2-.050-.026*pull(u*n)), .462)
+    E = lambda u, s: V(-l/2+.085+(l-.17)*u, s*(w/2-.050-.016*pull(u*n)), .462)
     G = []
     for i in range(nx):
         u = i/(nx-1)
@@ -58,7 +58,7 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
                   -.075*(math.sin(math.pi*u)**.7)*math.sin(math.pi*t)**.8+.007*math.cos(2*math.pi*u*n)*math.exp(-min(t, 1-t)*w/.09)+.006*math.sin(9*u+5*t+seed)*math.sin(math.pi*t)) for t in np.linspace(0, 1, ny)])
     G = np.array(G)
     c = np.asarray(col if col is not None else (1., 1., 1.) if woven else (.62, .50, .42), float)
-    weave.cloth(m, G, c*np.array(weave.PLAIN[row]) if woven else c, "cane" if woven else row, 1.7 if woven else 2.5 if row in ("croc", "scale") else 1.25, .012, None, hem="lrtb" if weave.NEAR[0] else "", stock=None if woven else BEAST, under=.5)
+    weave.cloth(m, G, c*np.array(weave.PLAIN[row]) if woven else c, "cane" if woven else row, 3.2 if woven else 2.5 if row in ("croc", "scale") else 1.25, .012, None, hem="lrtb" if weave.NEAR[0] else "", stock=None if woven else BEAST, under=.5)
 
     def lace(e0, e1, out):          # from the hem up over the rail, under it and back
         mid = (e0+e1)/2
@@ -129,7 +129,7 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook", s
         G = G+knock[..., None]*np.array([[unit((g-mid_)*(1, 1, .6)+V(1e-9, 0, 0)) for g in row_] for row_ in G])
         t_ = np.clip((.50+14*knock)*np.array([.55, .8, .95, 1., 1.15, 1.3, 1.25, .95, .6, .35, .2])[:, None], .08, 1)
         v_ = 1-np.abs((run_/FIELD.metres/.11+.15) % 2-1)
-        m.grid(FIELD.mat, G, np.stack(np.broadcast_arrays((A*(w+d)/4/FIELD.metres*1.6)[None], (.010+.106*v_)[:, None]), -1), np.clip(t_[..., None]*np.array([.60, .50, .41]), 0, 1), True)
+        m.grid(FIELD.mat, G, np.stack(np.broadcast_arrays((.27+.94*A/(2*math.pi))[None], (.020+.086*v_)[:, None]), -1), np.clip(t_[..., None]*np.array([.60, .50, .41]), 0, 1), True)
     else:
         m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+.02, run_[:, None]/4+.455), -1), np.clip((soot*(1+.16*np.sin(11*A+2*p_)*np.sin(5*A+p_))[None])[..., None]*np.array([.66, .66, .66]), 0, 1), True)
     k_ = max(9, round((w+d)*4.6))
@@ -147,7 +147,7 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook", s
             L = R.uniform(.030, .052)
             weave.rock(m, V(q*math.cos(a)*w*.21, q*math.sin(a)*d*.21, .135), (L*1.5, L*.85, L*.62), FIELD, "all", np.array([.040, .030, .026])*R.uniform(.7, 1.6), i+seed*50, cut=3, n=4, rough=.10)
     m.solid((0, 0, .10), (w, d, .20))
-    m.fires = [dict(kind=kind, at=[0, 0, .15], width=.14 if kind == "coals" else min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
+    m.fires = [dict(kind=kind, at=[0, 0, .15], width=.085 if kind == "coals" else min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
     if spit:
         fire_.spit(m, (0, 0, .12), who.wood, IRON, wide=w*.94, high=1.03, seed=seed)
         craft.rope(m, [(0, 0, 1.15), (0, 0, .98)], .010, IRON, "bar", sides=4, tail=False)
