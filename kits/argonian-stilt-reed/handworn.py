@@ -13,7 +13,7 @@ import weave
 from stock import *  # noqa: F403
 from stock import GOODS, REED, WOOD, YARN, Mesh, V, Z, chance, cover, craft, math, mesh, np, unit, works
 from lite import drape, netting
-from sheets import embers, masonry, metal, net, strand, weathered, wild
+from sheets import embers, masonry, metal, net, strand, tide, weathered, wild
 
 # ------------------------------------------------------------------------------------------------- sheets
 OLD = masonry.Stone(base=(112, 65, 47), pale=(126, 82, 62), joint=(132, 119, 98), others=(((120, 71, 51), .24), ((100, 59, 45), .22), ((126, 82, 62), .10), ((84, 54, 45), .07)), grain="rock_01",
@@ -48,20 +48,27 @@ stock.PAINT.update({
     "SrSear": (lambda: weathered.burned(seed=67, burnt=.40, deep=.30, ash=.06), 2.),
     "SrBlind": (lambda: weathered.blind(cane=.0115, tie=.078, deep=1.9), 1.),
     "SrHearth": (lambda: masonry.stone(OLD, 2048), 2.),
-    "SrRust": (lambda: metal.metal(metal.Metal(base=(58, 50, 47), bright=(112, 98, 90), skin=(40, 33, 31), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.36, grain=1., rusty=(98, 62, 42), gloss=.42, seed=33)), metal.METRES),
+    "SrRust": (lambda: metal.metal(metal.Metal(base=(52, 54, 58), bright=(108, 110, 112), skin=(35, 36, 39), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.27, grain=1., rusty=(98, 62, 42), gloss=.42, seed=33)), metal.METRES),
+    "SrFlue": (lambda: metal.metal(metal.Metal(base=(46, 43, 42), bright=(104, 98, 92), skin=(29, 26, 25), blows=0., dents=.35, drawn=.10, pits=1., skinned=.6, rub=.22, rust=.20, grain=.35, rusty=(94, 48, 26), gloss=.72, seed=37)), metal.METRES),          # a stove's pipe: black-brown, pitted, with the dull sheen of iron that is hot every day
     "SrNet": (net.fine, 1.),
     "SrSeine": (lambda: net.fine(1024, 9, thick=.0092, mesh=.07), 1.),          # the same net for what hangs far off: thin twine is gone from a small picture of it
+    "SrTide": (tide.tide, 2.),          # what grows where the water comes and goes, cut out: lite/tideline.py
     "SrFlake": (lambda: weathered.flaked(rim=1.), 2.),
     "SrCoals": (lambda: embers.embers(seed=8, heat=.56, ash=.35), 1.)})
+stock.LOOKS["SrFlue"] = dict(gloss=46, spec=.62)
+stock.LOOKS["SrTide"] = dict(gloss=45, spec=.35, cutout=True, two=True)
 stock.LOOKS["SrCoals"] = dict(gloss=10, spec=.05, glow=.9)
-stock.SIZE.update(SrCoal=2048, SrSear=2048, SrHearth=2048, SrBlind=2048, SrQuay=2048)
+stock.SIZE.update(SrCoal=2048, SrSear=2048, SrHearth=2048, SrBlind=2048, SrQuay=2048, SrTide=2048)
 stock.LOOKS.update({"SrSear": dict(gloss=26, spec=.24, solid="wood"), "SrCoal": dict(gloss=20, spec=.14, solid="wood"), "SrRiver": dict(gloss=30, spec=.25), "SrQuay": dict(gloss=24, spec=.22), "SrBlind": dict(gloss=20, spec=.2, solid="wood"), "SrHearth": dict(gloss=22, spec=.16), "SrRust": dict(gloss=20, spec=.16), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrSeine": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrFlake": dict(gloss=18, spec=.15, solid="wood", cutout=True)})
-stock.mesh.TILE.update({"SrCoal": 2., "SrSear": 2., "SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRiver": 2., "SrRust": .5, "SrNet": 1., "SrSeine": 1., "SrFlake": 2.})
+stock.mesh.TILE.update({"SrCoal": 2., "SrSear": 2., "SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRiver": 2., "SrRust": .5, "SrNet": 1., "SrSeine": 1., "SrFlake": 2., "SrTide": 2., "SrFlue": .5})
 RUSTY = craft.Stock("SrRust", {k: (a+.004, b-.004) for k, (a, b) in metal.ROWS.items()}, metal.METRES, "iron", whole=metal.EDGED)
+
+FLUE = craft.Stock("SrFlue", RUSTY.rows, metal.METRES, "iron", whole=metal.EDGED)
 
 
 SKINNED = stock.BEAST
 CORK = craft.Stock("SrClay", dict(all=(.25, .37)), 4., "stone")
+TIDE = tide.stock("SrTide")          # moss, shells and scum at the water line
 KNOT = netting.stock("SrSeine")          # what is let go and settles
 
 
@@ -472,16 +479,16 @@ def curtain(w=1., h=1.75, cover=.55, seed=0, col=SAIL, patches=8, rail=True):
         d = V(-(f(u+.004)-f(u-.004))/.008/L, 1., 0.)
         d /= np.linalg.norm(d)
         sag_ = .022*abs(math.sin(math.pi*k*u))*max(0, 1-t*6)          # it droops between its ties
-        return V(-w/2+u*L*(1+.07*t*math.sin(ph[3])), f(u), -.03-sag_-h*(t+(t**6)*float(np.interp(u, np.linspace(0, 1, 61), tear))))-d*off
+        return V(-w/2+u*L*(1+.07*t*math.sin(ph[3])), 1.25*f(u), -.03-sag_-h*(t+(t**6)*float(np.interp(u, np.linspace(0, 1, 61), tear))))-d*off
     T = np.array([0, .02, .06, .13, .22, .33, .45, .57, .69, .80, .89, .95, 1.])
     U = np.linspace(0, 1, n+1)
     P = np.array([[at(u, t) for u in U] for t in T])
     dirt = 1-.46*np.clip((T-.58)/.42, 0, 1)[:, None]*(1+.35*np.sin(U*17+ph[0])*np.sin(U*7+ph[1]))[None]-.12*np.exp(-(T/.08)**2)[:, None]
     blot = 1-.26*np.clip(np.sin(U[None]*9+4*T[:, None]+ph[2])*np.sin(6*T[:, None]-3*U[None]+ph[3]), 0, 1)
     cloths = np.where((U*L/.34).astype(int) % 2, 1., .90)[None]
-    drape._lay(m, P, YARN, "linen", col, (0, -1, 0), two=True, shade=dirt*blot*cloths, fine=2.2, deep=1.5)
+    drape._lay(m, P, YARN, "linen", col, (0, -1, 0), two=True, shade=dirt*blot*cloths, fine=2.2, deep=1.9)
     drape._fray(m, P[-1], -Z, YARN, col*.62, g, .07, out=(0, -1, 0))
-    TONE = [np.array(c) for c in ((.46, .30, .19), (.86, .79, .64), (.40, .33, .27), (.66, .52, .34), (.36, .22, .15))]
+    TONE = [np.array(c) for c in ((.40, .25, .15), (.74, .66, .50), (.31, .26, .22), (.56, .41, .25), (.28, .17, .12))]
     done = []
     for j in range(patches*16):          # the mends: what was to hand, torn to size and sewn round with long stitches
         u, t, a, b = g.uniform(.12, .88), g.uniform(.07, .86), g.uniform(.06, .15)/L, g.uniform(.07, .17)/h
@@ -493,14 +500,16 @@ def curtain(w=1., h=1.75, cover=.55, seed=0, col=SAIL, patches=8, rail=True):
         q_ = g.uniform(0, 6.3, 3)
         R_ = (np.abs(np.cos(A))**4+np.abs(np.sin(A))**4)**-.25*(1+.10*np.sin(2*A+q_[0])+.09*np.sin(3*A+q_[1])+.07*np.sin(7*A+q_[2]))*np.r_[(w_ := g.uniform(.93, 1.06, N_)), w_[:1]]
         pt = lambda r, i, off: at(min(.995, max(.005, u+a*r*R_[i]*math.cos(A[i]))), min(.97, max(.02, t+b*r*R_[i]*math.sin(A[i]))), off)
-        Q = np.array([[pt(r, i, .0065 if r < 1 else .0035) for i in range(N_+1)] for r in (1., .90, .62, .32, .02)])
-        sh = np.array([.62, .92, 1., 1., 1.])[:, None]*(1-.25*max(0, t-.6))
+        Q = np.array([[pt(r, i, .0125 if r < 1 else .0035) for i in range(N_+1)] for r in (1., .90, .62, .32, .02)])
+        sh = np.array([.38, 1.05, .96, 1., 1.])[:, None]*(1-.25*max(0, t-.6))
         uv = np.stack([Q[..., 0]/YARN.metres*2+.3*j, np.asarray(YARN.v("sacking" if j % 2 else "linen", np.clip(.5+(Q[..., 2]-Q[-1, 0, 2])*1.1, .04, .96)))], -1)
         m.grid(YARN.mat, Q, uv, np.clip(sh[..., None]*TONE[j % 5]*g.uniform(.9, 1.15), 0, 1)*np.ones(Q.shape), True, flip=bool(np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0])[1] > 0))
         for i in range(0, N_):
-            p0, p1 = pt(1.10, i, .0075), pt(.84, i, .0095)
-            s_ = unit(np.cross(p1-p0, (0, 1, 0)))*.0019
-            m.quad(REED.mat, p0-s_, p1-s_, p1+s_, p0+s_, [(0, .52), (.01, .52), (.01, .53), (0, .53)], (.62, .52, .38))
+            p0, p1 = pt(1.13, i, .0085), pt(.82, i, .0165)
+            s_ = unit(np.cross(p1-p0, (0, 1, 0)))*.0034
+            m.quad(REED.mat, p0-s_, p1-s_, p1+s_, p0+s_, [(0, .52), (.01, .52), (.01, .53), (0, .53)], (.80, .66, .44) if j % 5 in (0, 2, 4) else (.34, .25, .17))
+    for t in (.018, .955):          # its hems, turned and sewn
+        craft.rope(m, [at(u, t, .004) for u in U[::2]], .0058, YARN, "linen", sides=4, tail=False, col=col*(.95 if t < .5 else .55))
     if rail:
         works.pole(m, (-w/2-.05, 0, 0), (w/2+.05, 0, 0), .016, WOOD, sides=7, col=.7)
     for i in range(k+1):          # lashed to it, a turn at each fold
@@ -516,7 +525,7 @@ def _limb(m, A, B, ra, rb, col, g, rows=6, n=10, flat=.42, up=(0, 1, 0), tear=.0
     y = unit(V(*up)-f*(V(*up) @ f))
     x = np.cross(y, f)
     p = g.uniform(0, 6.3, 3)
-    P = np.array([[A+(B-A)*t*(1+(tear*math.sin(3*a+p[2]) if t > .99 else 0))+(x*math.cos(a)*(1+.10*math.sin(7*t+p[0]))+y*math.sin(a)*flat*(1+.5*math.sin(2*a+6*t+p[1])))*(ra+(rb-ra)*t)+y*.012*math.sin(8*t+p[0]) for a in np.linspace(0, math.tau, n+1)] for t in np.linspace(0, 1, rows)])
+    P = np.array([[A+(B-A)*t*(1+(tear*math.sin(3*a+p[2]) if t > .99 else 0))+(x*math.cos(a)*(1+.10*math.sin(7*t+p[0]))+y*math.sin(a)*flat*(1+.5*math.sin(2*a+6*t+p[1])))*(ra+(rb-ra)*t)+y*(.012*math.sin(8*t+p[0])+.010*math.sin(21*t+4*math.cos(a)+p[2])*(.15 < t < .95)) for a in np.linspace(0, math.tau, n+1)] for t in np.linspace(0, 1, rows)])
     drape._lay(m, P, YARN, "linen", col, None, wrap=True, two=False, deep=1.3)
     Q = P[-2:].copy()          # the dark of its mouth
     drape._lay(m, Q-(Q-Q.mean(1, keepdims=True))*.05, YARN, "linen", np.asarray(col)*.35, -Q.mean((0, 1))+Q[0, 0], wrap=True)
@@ -535,13 +544,15 @@ def shirt(m, at, w=.46, h=.56, col=SAIL, seed=0):
         half = w/2*np.interp(t, [0, .05, .14, .3, 1], [.90, .97, 1., .90, .98])
         y = .034*np.interp(t, [0, .05, .3, 1], [.35, .8, 1.2, 1.5])*math.sin(a)*(1+.3*math.sin(3*a+p[0]))
         c_ = math.cos(a)
-        fold = .040*(.20+t**.6)*(crest(8.5*c_+p[1]+1.4*t)-.4)+.010*math.sin(17*c_+5*t+p[0])*t
+        fold = .052*(.24+t**.6)*(crest(8.5*c_+p[1]+1.4*t)-.4)+.010*math.sin(17*c_+5*t+p[0])*t
         droop = .060*max(0, 1-(c_/.93)**2)*math.exp(-t*3.2)+.030*max(0, (abs(c_)-.93)/.07)*(t < .1)          # it hangs from two pegs, and sags between them
-        drag = .014*math.sin(13*t-6*abs(c_)+p[2])*math.exp(-t*2.)          # creases that run down from each
+        drag = .024*math.sin(13*t-6*abs(c_)+p[2])*math.exp(-t*2.)          # creases that run down from each
         return at+V(half*c_, y+fold+drag, .012-h*t-droop-(.030*math.sin(4*c_+p[2])+.018*math.sin(11*c_+p[0]))*(t > .9))
     P = np.array([[body(t, a) for a in A] for t in T])
     stain = 1-.25*np.clip((np.array(T)-.5)/.5, 0, 1)[:, None]*(1+.5*np.sin(3*A+p[0]))[None]
-    drape._lay(m, P, YARN, "linen", col, None, wrap=True, two=True, deep=1.3, shade=stain)
+    drape._lay(m, P, YARN, "linen", col, None, wrap=True, two=True, deep=1.8, shade=stain)
+    for q in (P[0], P[-2]):          # its neck and its hem, turned and sewn
+        craft.rope(m, list(q[::3]+(q[::3]-q.mean(0))*(.03, .10, 0)), .0050, YARN, "linen", sides=3, tail=False, col=col*.70)
     drape._fray(m, P[-1], -Z, YARN, col*.7, g, .035)
     for s in (-1, 1):
         _limb(m, at+V(s*w*.395, 0, -.045), at+V(s*(w*.70+g.uniform(0, .05)), g.uniform(-.03, .03), -h*g.uniform(.66, .84)), .074, .050, col*.94, g)
@@ -554,8 +565,9 @@ def breeches(m, at, w=.36, h=.62, col=(.42, .46, .50), seed=0):
     col = np.asarray(col, float)
     A = np.linspace(0, math.tau, 25)
     p = g.uniform(0, 6.3, 2)
-    P = np.array([[at+V(w/2*(1+.06*t)*math.cos(a), .036*math.sin(a)*(1+.4*math.sin(3*a+p[0]))+.030*(crest(7*math.cos(a)+p[1]+t)-.4), .010-h*.36*t-.045*max(0, 1-(math.cos(a)/.8)**2)*math.exp(-3*t)) for a in A] for t in (0, .12, .5, 1.)])
-    drape._lay(m, P, YARN, "linen", col, None, wrap=True, two=True, deep=1.3, shade=np.array([.7, 1., 1., .95])[:, None])
+    P = np.array([[at+V(w/2*(1+.06*t)*math.cos(a), .036*math.sin(a)*(1+.4*math.sin(3*a+p[0]))+.042*(crest(7*math.cos(a)+p[1]+t)-.4)+.012*math.sin(15*t+5*math.cos(a)+p[0]), .010-h*.36*t-.045*max(0, 1-(math.cos(a)/.8)**2)*math.exp(-3*t)) for a in A] for t in (0, .12, .5, 1.)])
+    drape._lay(m, P, YARN, "linen", col, None, wrap=True, two=True, deep=1.8, shade=np.array([.7, 1., 1., .95])[:, None])
+    craft.rope(m, list(P[1]+(P[1]-P[1].mean(0))*(.02, .10, 0)), .0065, YARN, "linen", sides=3, tail=False, col=col*.62)
     for s in (-1, 1):
         _limb(m, at+V(s*w*.25, 0, -h*.30), at+V(s*(w*.27+g.uniform(0, .03)), g.uniform(-.02, .02), -h*g.uniform(.90, 1.04)), w*.265, w*.19, col*g.uniform(.9, 1.), g, 7)
 
@@ -999,9 +1011,10 @@ def apron(w=.46, h=.86, col=(.36, .205, .125), seed=0):
 
 
 # ------------------------------------------------------------------------------------------------- paint
-def flakes(m, G, strip=0, col=1., u0=0.):
-    """Old paint over a grid of points [2, n] laid a hair over a plank, foot row first: one strip of SrFlake, which is four planks high."""
+def flakes(m, G, strip=0, col=1., u0=0., true=False):
+    """Old paint over a grid of points [2, n] laid a hair over a plank, foot row first: one strip of SrFlake, which is four planks high.
+    true: as long as it is high on the sheet, so that it breaks in flakes; else drawn out along the grain."""
     G = np.asarray(G, float)
-    s = np.r_[0, np.linalg.norm(np.diff(G[0], axis=0), axis=1).cumsum()]/2+u0
+    s = np.r_[0, np.linalg.norm(np.diff(G[0], axis=0), axis=1).cumsum()]/2*(.48/max(.05, np.linalg.norm(G[1]-G[0], axis=1).mean()) if true else 1.)+u0
     v = 1-(np.array([strip+.985, strip+.015]) % 4.0001)/4
     m.grid("SrFlake", G, np.stack(np.broadcast_arrays(s[None], v[:, None]), -1), col, True)

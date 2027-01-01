@@ -573,7 +573,7 @@ def HullHouse():
         for k in "nsew":
             r.free(f"hull-{z}{k}", f"zone:{z}", "her ribs and her planks lean in: they are the room's own dressing", wall=k)
     for s in (-1, 1):
-        r.rec["lights"].append(dict(kind="daylight", id=f"seam-{s}", at=[-1.2, s*1.5, 2.0], radius=5., strength=1.2, colour=[1., .84, .62], shadow=False, fixture="a seam that has opened"))
+        r.rec["lights"].append(dict(kind="daylight", id=f"seam-{s}", at=[-1.2, s*1.5, 2.0], radius=5., strength=.5, colour=[1., .84, .62], shadow=False, fixture="a seam that has opened"))
     r.view("door", (x0+.5, .35, 1.7), (1.4, -.2, 1.), 14)
     r.view("bow", (4.2, .5, 1.6), (-1.6, -.2, 1.), 14)
     return r

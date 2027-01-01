@@ -3,12 +3,15 @@ import math
 
 import base  # noqa: F401
 from base import *  # noqa: F403
+import galley
 import hang
 import lodge
 import handworn
 import shore
 import fittings
 import mason
+from lite import drape, tideline
+from stock import YARN
 import trove
 import carved
 from lite import joinery  # noqa: E402
@@ -350,14 +353,15 @@ def harbour(s, g):
     s.put("Y_ShedLad", lambda: works.ladder(2.2, WOOD, REED, past=.9), (X0+BAYW*.75+2.55, 3.2, RZ), -math.pi/2, "the loft's ladder")
     s.put("Y_ShedHam", lambda: gear.hammock(2.5, who=ARCHON, posts=True), (X0+BAYW*.75, 4.2, RZ+2.2), 0, "a net bed for the watch")
     s.put("Y_ShedLamp", lambda: gear.lamp(ARCHON, "rope", drop=.35), (X0+BAYW*.75, 2.9, RZ+4.3), 0, "a lamp in the loft")
-    s.put("Y_WashR", lambda: handworn.clothes(4.6, ("sheet", "shirt", "breeches", "sheet", "shirt", "rag"), 40, .07), (X0+BAYW*3.25, .75, RZ+2.05), 0, "washing over the roof road")
+    s.put("Y_WashR", lambda: handworn.clothes(4.6, ("sheet", "shirt", "breeches", "sheet", "rag"), 40, .07), (X0+BAYW*3.25, .75, RZ+2.05), 0, "washing over the roof road")
     for e in (-1, 1):
         s.put("Y_WashPoleR", lambda: base.many([lambda m: works.pole(m, (0, 0, -2.05), (0, 0, .15), .035, WOOD, sides=6)]), (X0+BAYW*3.25+e*2.3, .75, RZ+2.05), 0, f"washing pole {e}")
     potplants(s, "roof", ((X0+1.2, .6), (X0+9.4, .6), (X0+14.6, .6), (X0+20.4, .6), (X0+23.2, .6)), RZ)
     # cargo on the quay
-    s.put("Y_AwnQuay", lambda: handworn.awning(2.8, 2.0, 2.95, .78, 1, (.80, .73, .58), 4, sag=.22, valance=.40), (X0+2.4, -1.35, QZ), 0, "an awning over a store's door")
-    s.put("Y_BalesQ", lambda: base.many([lambda m, k=k: m.add(soiled(hang.bale(.85, .55, .46, k+4)), ((0, .92, .45, 1.8)[k], (0, .05, 0, 0)[k], (0, 0, .47, 0)[k]), .05*k) for k in range(4)]), (X0+7.3, -.55, QZ), 0, "bales off a prize")
-    s.put("Y_JarsQ", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, ("ware0", "ware1")[k % 2], .7+.08*(k % 3), .24, lid=WOOD, seed=k+3), (.56*(k % 4), .52*(k//4), 0)) for k in range(7)]), (X0-3.9, -3.2, QZ), .05, "sealed jars that go below")
+    for i in (0, 1):
+        s.put(f"Y_BalesQ{i}", lambda i=i: base.many([lambda m, k=k: m.add(soiled(hang.bale(.85, .55, .46, k+4)), ((0, .92, .45, 1.8)[k], (0, .05, 0, 0)[k], (0, 0, .47, 0)[k]), .05*k) for k in ((0, 2), (1, 3))[i]]), (X0+7.3, -.55, QZ), 0, f"bales off a prize {i}")
+    for i in (0, 1):
+        s.put(f"Y_JarsQ{i}", lambda i=i: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, ("ware0", "ware1")[k % 2], .7+.08*(k % 3), .24, lid=WOOD, seed=k+3), (.56*(k % 4), .52*(k//4), 0)) for k in range(3*i, 3*i+3)]), (X0-3.9, -3.2, QZ), .05, f"sealed jars that go below {i}")
     s.put("Y_CoilQ", lambda: hang.coil(.36, 6, .03, 5), (X0+8.4, -2.9, QZ), 0, "a mooring cable")
     for i in range(5):
         x = X0+BAYW*i
@@ -379,14 +383,14 @@ def harbour(s, g):
                 craft.rope(m, [p, (p+q)/2-Z*.04, q], .018, REED, sides=3, tail=False, col=.7)
         return m
     for i, x in enumerate((1.5, 3.5)):
-        s.put("Y_AwnQuayB", lambda: handworn.awning(2.7, 1.7, 2.9, .74, 2, (.84, .76, .60), 4, sag=.20, valance=.40), (X0+BAYW*x+2.4 if i else X0+BAYW+2.75, -1.25, QZ), 0, f"an awning over a store's door {i}")
+        s.put("Y_AwnQuayB", lambda: handworn.awning(2.9, 1.8, 2.9, .74, 2, (.84, .76, .60), 6, sag=.44, valance=.34), (X0+BAYW*x+2.4 if i else X0+BAYW+2.75, -1.25, QZ), 0, f"an awning over a store's door {i}")
     s.put("Y_CasesW", lambda: fittings.cases([(0, 0, 0, 0, (1.0, .62, .55)), (1.06, .04, 0, .1, (.85, .6, .5)), (.45, 0, .57, -.08, (.9, .55, .45))], 9), (-12.6, -.55, QZ), 0, "cases for the store")
     s.put("Y_CasesW2", lambda: fittings.cases([(0, 0, 0, 0, (.95, .62, .60)), (.98, .02, 0, -.05, (.8, .58, .48))], 15), (-6.9, -.52, QZ), 0, "cases by the last door")
     s.put("Y_JarsW", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, ("ware0", "ware1")[k % 2], .74-.10*(k % 2), .25, lid=WOOD, seed=k+13), ((0, .55, .28)[k], (0, .05, -.45)[k], 0)) for k in range(3)]), (-3.9, -.55, QZ), 0, "oil jars, sealed")
-    s.put("Y_NetW", lambda: handworn.seineheap(1.3, .8, .30, 6), (-8.2, -.85, QZ), .1, "a net on the landing")
+    s.put("Y_NetW", lambda: galley.seine(1.4, .9, .40, 6), (-8.2, -.85, QZ), .1, "a net on the landing")
     s.put("Y_BarrelQ", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), (-16.05, -.62, QZ), 0, "a barrel on the landing")
     s.put("Y_BarrelQ", None, (-15.34, -.58, QZ), 1.1, "a second barrel, clear of the vault's door")
-    s.put("Y_BalesW", lambda: base.many([lambda m, k=k: m.add(soiled(hang.bale(.8, .5, .44, k+11)), ((0, .88, .42)[k], 0, (0, 0, .45)[k]), .05*k) for k in range(3)]), (-9.4, -.62, QZ), 0, "bales for the hoist")
+    s.put("Y_BalesW", lambda: base.many([lambda m, k=k: m.add(soiled(hang.bale(.8, .5, .44, k+11)), ((0, .88, .42)[k], 0, (0, 0, .45)[k]), .05*k) for k in range(2)]), (-9.4, -.62, QZ), 0, "bales for the hoist")
     for i in (2, 3, 4):
         s.plant("fern", (X0+BAYW*i+.55, -.16, RZ-.22), .7, "it has rooted in the brick", i*1.3)
         s.plant("leafy", (X0+BAYW*i-.5, -2.95, .35), .6, "it grows where the tide leaves the pier", i*2.)
@@ -417,12 +421,16 @@ def harbour(s, g):
     s.put("Y_Pipe2", flue(4.32, 1.16, 2.22, 4.05, .12, 1), harbour_.HULLAT, HT, "a second pipe, from the bow end")
     s.put("Y_Furled", lambda: fittings.furled(5.4, .20, 3), (12.4+.10*8.2*math.cos(.5)+.2*math.sin(.5), 1.6+.10*8.2*math.sin(.5)-.2*math.cos(.5), g(12.4, 1.6)+8.13), .5, "a seine rolled up on the yard")
     for i, (x, y, a) in enumerate(((11.2, 1.7, .4), (16.0, -2.4, 1.9), (13.6, -6.6, 3.0))):
-        s.put("Y_NetHeap", lambda: handworn.seineheap(2.0, 1.5, .78, 4, .15), (x, y, g(x, y)-.03), a, f"a seine thrown down to dry {i}")
+        s.put("Y_NetHeap", lambda: galley.seine(2.0, 1.5, .66, 4), (x, y, g(x, y)-.03), a, f"a seine thrown down to dry {i}")
     s.put("Y_CasesE", lambda: fittings.cases([(0, 0, 0, .1, (1.1, .7, .6)), (1.2, .1, 0, -.2, (.9, .65, .55)), (.5, .05, .62, .05, (.9, .6, .5)), (-1.0, .3, 0, .6, (.8, .6, .5))], 3), (17.2, 1.8, g(17.2, 1.8)-.02), .35, "cases off the last lighter")
     s.put("Y_Slip2", lambda: shore.rungs(7.4, 2.1, 1.85, 3), (6.9, -3.7, -.52), .40, "the slip up to the house: beams, planks and stakes")
-    s.put("Y_Weed3", lambda: base.many([lambda m: mason.weed(m, (.5, -.02), (BAYW-.5, -.02), .22, 34, .34, 3)]), (X0+BAYW*2, -2.82, 0), 0, "weed at the tide's edge")
-    for i in (3, 4):
-        s.put("Y_Weed3", None, (X0+BAYW*i, -2.82, 0), 0, f"weed at the tide's edge {i}")
+    for i in (2, 3, 4, 5):          # what the water leaves: on the quay's front, on the stairs, on the piles that stand in it
+        s.put(f"Y_Tide{i}", lambda i=i: harbour_.tidequay(i > 2, i < 5, i), (X0+BAYW*i, -2.8, 0), 0, f"moss and shell at the quay's foot {i}")
+    s.put("Y_TideStair", harbour_.tidestair, harbour_.STAIRAT, 0, "moss and shell on the broad stair")
+    s.put("Y_TideStairW", lambda: harbour_.tidesteps(3.6, .34, 1.7, cheek=False), (X0+2.4, -4.2, 0), -math.pi/2, "moss and shell on the water stairs")
+    s.put("Y_TideW", lambda: base.many([lambda m: tideline.wall(m, (0, 0, 0), (1, 0), (0, -1), 5.0, .42, crust=handworn.TIDE, leaf=REED, seed=8)]), (X0+4.55, -4.206, 0), 0, "moss and shell at the west quay's foot")
+    legs = ((X0-5.6, -6.2), (X0-3.6, -6.2), (X0-5.6, -4.6))
+    s.put("Y_TideLegs", lambda: harbour_.tidelegs([(frame.piles(legs, -3., ARCHON, 0., top=QZ-.26, brace=False), (0, 0, 0))], legs), (0, 0, 0), 0, "moss and shell on the legs of the quay's timber end")
 
     def moor():          # the slip boat's line to its post
         m = Mesh()
@@ -434,7 +442,7 @@ def harbour(s, g):
     s.put("Y_Moor", moor, (0, 0, 0), 0, "a boat's line")
     for i, (x, y, t) in enumerate(((-1.7, 2.2, 1.2), (-1.3, 4.0, 1.4), (-.9, 6.0, 1.2), (8.6, -7.2, 1.2), (8.9, -10.4, 1.3), (9.0, .9, 1.))):
         s.plant(("leafy", "reed", "leafy", "reed", "reed", "reed")[i], (x, y, max(g(x, y), -.5)-.03), t, "the bank grows over", i*1.7)
-    for i, (x, y, k, a) in enumerate(((-1.35, 1.0, 1.25, .4), (9.9, -7.0, .9, 1.9), (6.5, -14.7, 1.15, 3.1), (9.7, 5.4, 1., 4.4))):          # the bank's own growth, where the tide has washed the mud from it
+    for i, (x, y, k, a) in enumerate(((-1.35, 1.0, 1.25, .4), (9.9, -7.0, .9, 1.9), (8.0, -14.9, 1.15, 3.1), (9.7, 5.4, 1., 4.4))):          # the bank's own growth, where the tide has washed the mud from it
         s.put(f"Y_Props{i}", lambda i=i, k=k: fittings.proproots(8+i % 3, 1.45*k, 1.35*k, i+5), (x, y, max(g(x, y), -.75)-.05), a, f"mangrove roots at the water's edge {i}")
     for i, (x, y) in enumerate(((13.6, -9.9), (17.6, 3.4), (12.9, 8.2))):
         s.put(f"Y_Stake{i % 2}", lambda i=i: bone.totem(2.3+.3*(i % 2), .19, SOUL, "stake", i+3), (x, y, g(x, y)-.1), i*1.3, f"a carved post on the shore {i}")
@@ -462,23 +470,94 @@ def harbour(s, g):
     edge = lambda y: next(x for x in np.arange(1., 16., .1) if g(x, y) > .03)          # where the bank comes out of the water
     shore_ = [(edge(y), y) for y in np.linspace(-17, 7, 23)]
     for i in range(4):
-        s.put(f"Y_WrackE{i}", lambda i=i: shore.wrack([(x+.5, y) for x, y in shore_[i*5:i*5+7]], 2.0, 20+i, 50, 40, 50, g), (0, 0, 0), 0, f"what the tide left on the haulers' bank {i}")
+        s.put(f"Y_WrackE{i}", lambda i=i: shore.wrack([(x+.5, y) for x, y in shore_[i*5:i*5+7]], 2.0, 20+i, 32, 26, 30, g), (0, 0, 0), 0, f"what the tide left on the haulers' bank {i}")
         s.put(f"Y_WrackF{i}", lambda i=i: shore.wrack([(x+3.0, y) for x, y in shore_[i*5:i*5+7]], 3.0, 30+i, 22, 30, 70, g), (0, 0, 0), 0, f"what is trodden into the haulers' ground {i}")
     for i, (x, y, a_) in enumerate(((4.6, -9.6, .4), (5.0, -5.4, 2.2), (4.2, -12.4, 1.1), (5.6, -1.6, 4.), (2.6, -14.6, 5.2), (3.4, -7.4, 3.))):
         s.put(f"Y_PadsE{i % 3}", lambda i=i: shore.pads((1.9, 1.5, 2.4)[i % 3], (17, 12, 24)[i % 3], i % 3), (x, y, .012), a_, f"lily pads off the bank {i}")
     for i, (x, y) in enumerate(((7.4, -6.4), (7.0, -10.8), (7.8, -1.2), (7.2, 2.6), (8.0, -8.6))):
         s.put(f"Y_RushesE{i % 3}", lambda i=i: shore.rushes((.50, .38, .62)[i % 3], (1.15, .85, 1.4)[i % 3], (66, 48, 80)[i % 3], i % 3), (x, y, max(g(x, y), -.2)+.02), i*1.3, f"rushes on the bank {i}")
+    # what stands about on a working quay
+    for i, (x, y, z_, a_) in enumerate(((-13.15, -.62, 0, .3), (-17.35, -.55, 0, 1.2))):
+        s.put("Y_BarrelBig", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, h=1.06, r=.36, seed=8), (x, y, QZ+z_), a_, f"a great cask {i}")
+    for i, (x, y, a_) in enumerate(((-14.45, -.60, .2), (-12.55, -1.30, 2.6), (-2.75, -1.35, 1.9))):
+        s.put("Y_BarrelSmall", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, h=.60, r=.215, seed=9), (x, y, QZ), a_, f"a keg {i}")
+    for i, (x, y, a_) in enumerate(((-13.75, -1.25, .35), (-17.2, -1.45, -.3))):
+        s.put("Y_BarrelLying", lambda: harbour_.lying(.86, .29, 5), (x, y, QZ), a_, f"a cask laid on its side {i}")
+    s.put("Y_HandCart", harbour_.handcart, (-15.3, -1.65, QZ), .30, "a porter's cart")
+    s.put("Y_BalesSack", lambda: base.many([lambda m: [drape.sack(m, (x, y, z_), YARN, .60, .22, c, seed=k, yaw=k*1.3, lean=(.03*(k % 3-1), .02)) for k, (x, y, z_, c) in enumerate(((0, 0, 0, .9), (.50, .05, 0, .72), (.24, -.42, 0, .82)))]]), (-20.3, -.62, QZ), 0, "sacks off the lighter")
+    for i, (x, y) in enumerate(((-16.6, -2.1), (-12.2, -2.1))):
+        s.put("Y_CoilQ", None, (x, y, QZ), i*2.+1, f"a cable let down in a coil {i}")
+    s.put("Y_JarsS", lambda: base.many([lambda m: [m.add(wares.jar(hang.GOODS, w, h, r, lid=l, seed=k+31), (x, y, 0)) for k, (x, y, h, r, w, l) in enumerate(((0, 0, .98, .34, "ware0", None), (-.68, -.12, .62, .30, "ware1", None), (-.30, -.58, .44, .19, "ware1", WOOD), (.52, -.34, .56, .17, "ware0", WOOD)))]]), (-8.75, -1.15, QZ), .2, "jars of four sizes at the head of the stair")
     import mire          # the landing's ground: trodden by everyone who drags a boat over it
     whole = (2.4, -22.4, 15.2, .8)
     ways = [[(7.2, -12.0), (9.4, -10.2), (12.6, -8.8)], [(8.0, -3.4), (10.2, -4.6), (13.2, -6.2)], [(9.0, -13.4), (10.6, -9.0), (10.4, -4.0), (11.6, -1.2)], [(7.4, -7.6), (10.4, -7.0), (13.2, -4.0)], [(4.6, -15.2), (7.4, -14.2), (10.6, -12.0)], [(6.4, -18.4), (8.4, -14.6), (12.4, -11.2)]]
     clods = lambda x, y: g(x, y)+max(0., .034+.045*math.sin(x*2.9+1.3*math.sin(y*1.7))*math.cos(y*3.3+.8*math.sin(x*2.1))+.030*math.sin(x*6.1+y*2.3)*math.sin(y*5.7-x*1.9))*min(1., max(0., (15.2-x)/1.5))
+    plain_, soft_ = clods, lambda x, y: .5+.25*math.sin(x*3.1+1.7*math.sin(y*2.3))+.25*math.sin(y*4.3+1.2*math.sin(x*3.7))
+    spit = lambda x, y: min(1., max(0., (9.4-x)/1.2))*min(1., max(0., (-12.9-y)/.9))
+    lip = lambda x, y: .15+.11*soft_(x, y)          # where the water has bitten into the bank: the height its cut edge starts at
+    def clods(x, y):          # under the cut the mud has slumped and is washed thin; over it the bank stands a hand high and runs out inland
+        h = plain_(x, y)
+        k = spit(x, y)
+        if k <= 0:
+            return h
+        e = min(1., max(0., (h-lip(x, y))/.055))
+        return h+k*(e*(.10+.20*soft_(y*.7, x*.7))*min(1., max(0., (.95-h)/.35))-(1-e)*.05*(h > -.2))
     for i in range(3):
         for j in range(5):
             q = (2.4+12.8*i/3, -22.4+23.2*j/5, 2.4+12.8*(i+1)/3, -22.4+23.2*(j+1)/5)
-            s.put(f"Y_Mire{i}{j}", lambda q=q: mire.bank(clods, *q, ways, 3, whole, .125), (0, 0, 0), 0, f"mud trodden on the haulers' landing {i} {j}")
-    s.put("Y_MireLitter", lambda: mire.litter(g, 7.0, -15., 14.3, -.6, 4, 100, 34, 3), (0, 0, 0), 0, "stones, sticks and roots in the mud")
+            s.put(f"Y_Mire{i}{j}", lambda q=q: handworn.dim(mire.bank(clods, *q, ways, 3, whole, .125), (.70, .72, .74)), (0, 0, 0), 0, f"mud trodden on the haulers' landing {i} {j}")
+    s.put("Y_MireLitter", lambda: mire.litter(g, 7.0, -15., 14.3, -.6, 4, 56, 30, 3), (0, 0, 0), 0, "stones, sticks and roots in the mud")
     s.put("Y_MireEdge", lambda: handworn.dim(mire.litter(g, 8.4, -14.8, 12.6, -8.2, 9, 64, 16, 2), 1.5, ("SrWhite",)), (0, 0, 0), 0, "stones and roots the river has washed out of the bank")
-    s.put("Y_MireSpit", lambda: mire.litter(g, 3.6, -19.5, 9.4, -12.4, 12, 66, 26, 2), (0, 0, 0), 0, "stones, sticks and roots on the spit")
+    s.put("Y_MireSpit", lambda: mire.litter(clods, 3.6, -19.5, 9.4, -12.4, 12, 24, 26, 2), (0, 0, 0), 0, "stones, sticks and roots on the spit")
+
+    def shingle(k):          # stones of three sizes that the water has washed out of the spit: most lie under the cut, the great ones sit in it to their shoulders
+        m = Mesh()
+        q = base.chance(("shingle", k))
+        R_, count, n = ((.27, 15, 3), (.115, 42, 2), (.050, 90, 1))[k]
+        got = []
+        for _ in range(9000):
+            if len(got) >= count:
+                break
+            x, y = q.uniform(2.8, 9.2), q.uniform(-19.4, -12.9)
+            h = plain_(x, y)
+            d = h-lip(x, y)
+            if not (-.34 < d < .05 or d >= .05 and q.random() < (.05, .035, .02)[k]) or h < -.22:
+                continue
+            r = R_*q.uniform(.62, 1.25)*(1.5 if k == 0 and len(got) < 3 else 1)
+            if any((x-a)**2+(y-b)**2 < (r+c)**2*(.9, .7, .4)[k] for a, b, c in got):
+                continue
+            got.append((x, y, r))
+            z = clods(x, y)
+            pale = np.array([(.46, .44, .38), (.38, .36, .31), (.54, .49, .40), (.33, .34, .30)][q.randrange(4)])*q.uniform(.75, 1.15)
+            skin = lambda P, pale=pale, z=z: pale*np.where(np.asarray(P).reshape(-1, 3)[:, 2:3] < .07, np.array([.48, .52, .44]), 1.)          # wet to the tide's own height
+            mason.rock(m, (x, y, z-r*(.62, .42, .30)[k]), (r*2*q.uniform(.95, 1.4), r*1.75, r*q.uniform(1.3, 1.75)), q.uniform(0, 6), (q.uniform(-.25, .25), q.uniform(-.25, .25)), skin, k*300+len(got), n, 3.2, .13)
+        return m
+    for k in range(3):
+        s.put(f"Y_Shingle{k}", lambda k=k: shingle(k), (0, 0, 0), 0, f"stones washed out of the spit {k}")
+
+    def cutroots():          # what held the bank together, hanging out of its cut edge
+        m = Mesh()
+        q = base.chance("cutroots")
+        n = 0
+        for _ in range(20000):
+            x, y = q.uniform(2.8, 9.0), q.uniform(-19.4, -12.9)
+            h = plain_(x, y)
+            if not .05 < h-lip(x, y) < .085 or n >= 76:
+                continue
+            n += 1
+            gx, gy = (plain_(x+.1, y)-plain_(x-.1, y)), (plain_(x, y+.1)-plain_(x, y-.1))
+            o = -V(gx, gy, 0)/max(1e-6, math.hypot(gx, gy))
+            side = V(-o[1], o[0], 0)*q.uniform(-.16, .16)
+            z = clods(x, y)
+            l, r = q.uniform(.16, .42), q.choice((.006, .009, .009, .016, .024))
+            p = V(x, y, z)
+            foot = p+o*l+side*2
+            foot[2] = clods(foot[0], foot[1])+r*.5
+            craft.rope(m, [p-o*.22-Z*.035, p+Z*r*.6, p+o*l*.42+side-Z*.07, foot, foot+o*l*.3+side-Z*.05], r, WOOD, "beam0", sides=3, tail=False, col=np.array([.62, .48, .36])*q.uniform(.6, 1.1))
+        return m
+    s.put("Y_CutRoots", cutroots, (0, 0, 0), 0, "roots out of the spit's cut edge")
+    west = [(next((x for x in np.arange(2., 9., .05) if plain_(x, y) > .03), 9.), y) for y in np.linspace(-19.3, -13.4, 9)]
+    s.put("Y_WrackSpit", lambda: shore.wrack([(x+.12, y) for x, y in west], .55, 44, 34, 30, 26, clods), (0, 0, 0), 0, "the tide's line on the spit")
 
     def rocks(k):          # what the bank is made of, where the water has taken the mud from it
         m = Mesh()
@@ -493,7 +572,7 @@ def harbour(s, g):
     for k in range(4):
         s.put(f"Y_Rocks{k}", lambda k=k: rocks(k), (0, 0, 0), 0, f"stones at the water's edge {k}")
     # the haulers' gear, where it was let go
-    for i, (x, y, a) in enumerate(((11.9, -14.4, 2.2), (16.9, -7.6, .9), (10.9, -2.0, 1.2))):
+    for i, (x, y, a) in enumerate(((11.9, -14.4, 2.2), (13.3, -7.5, .9), (10.9, -2.0, 1.2))):
         s.put("Y_NetHeap", None, (x, y, g(x, y)-.03), a, f"a seine thrown down by the boats {i}")
     s.put("Y_Sledge", harbour_.sledge, (13.6, -10.9, g(13.6, -10.9)+.02), .35, "the sledge that nets and wood are dragged up on")
     s.put("Y_Sledge", None, (9.8, 1.6, g(9.8, 1.6)+.02), 2.1, "a second sledge by the first mast")
@@ -522,8 +601,8 @@ def harbour(s, g):
         return m
     for i, (a, b) in enumerate(((.3, 2.7), (2.9, 5.4))):
         s.put(f"Y_Grasp{i}", lambda a=a, b=b, i=i: grasp(a, b, 5+i), (X0+BAYW*5, 0, 0), 0, f"roots over the arcade's end {i}")
-    for i, (x, y, k, a) in enumerate(((-.7, 1.6, 1.2, 1.1), (-.9, 2.6, 1.3, 2.9), (-.5, 4.6, 1.2, 5.0))):
-        s.put(f"Y_PropsQ{i}", lambda i=i, k=k: fittings.proproots(11, 1.35*k, 1.30*k, i+15), (x, y, max(g(x, y), -.75)-.05), a, f"mangrove roots on the bank by the quay {i}")
+    for i, (x, y, k, a) in enumerate(((-.7, 1.6, 1.5, 1.1), (-.9, 2.9, 1.5, 2.9), (-.5, 4.6, 1.3, 5.0), (-.75, .1, 1.55, 3.9), (.55, .9, 1.6, .3), (-1.05, -1.2, 1.15, 2.2), (.9, 2.3, 1.45, 4.6))):
+        s.put(f"Y_PropsQ{i}", lambda i=i, k=k: fittings.proproots(13, 1.35*k, 1.30*k, i+15), (x, y, max(g(x, y), -.75)-.05), a, f"mangrove roots on the bank by the quay {i}")
     for i, (x, y, z, t) in enumerate(((-1.75, .9, 3.9, .9), (-1.75, 2.4, 4.1, 1.1), (-1.7, 4.2, 3.8, 1.), (-1.5, 1.6, 1.6, .9), (-1.2, 3.4, 1.0, 1.2))):
         s.plant(("leafy", "fern")[i % 2], (x, y, max(z, g(x, y))-.05), t, "it has come over the arcade's end", i*1.9)
     for i in (2, 3, 4):

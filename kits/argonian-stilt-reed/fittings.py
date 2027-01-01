@@ -246,6 +246,7 @@ def slab(m, at, size, yaw=0., col=1., seed=0):
 def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, through=None, pots=True, coals=95):
     """A ship's open hearth of brick: a low bed of coals in front, kerbed with stone, a kettle over it on an iron trivet; behind it a ledge as high as `h` for the pots, where the pipe goes up; under the bed a
     hole with split wood in it. Poker and tongs lean at its end. Faces -y, its back at +d/2. `fires`: the coals. through: as fittings.stove."""
+    import galley          # it hangs its food by `hang`, which is made of these fittings
     m = Mesh()
     R = chance(("hearth", seed))
     y0, ym, y1 = -d/2, -d/2+d*.56, d/2          # front, the foot of the ledge, the back
@@ -262,22 +263,22 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
     m.box("SrBrick", (.01, (ym+y1)/2+.015, 0), (w-.05, y1-ym-.05, h-.02), col=dark)
     m.box("SrBrick", (0, (y0+ym)/2+.02, top-.09), (w-.05, ym-y0-.05, .05), col=dark*.6)
     glow = lambda P: np.exp(-(((P[:, 0]-(fa+fb)/2)/.34)**2+((P[:, 2]-low-.10)/.26)**2))[:, None]
-    soot = lambda P: np.clip(1-.70*glow(P)-.22*(P[:, 2:3] < .06), .2, 1)*np.ones(3)
+    smoke = lambda P: np.exp(-((P[:, 0]-(fa+fb)/2)/(.20+.55*np.clip(P[:, 2]-low, 0, 1)))**2)[:, None]*np.clip(1.15-.5*(P[:, 2:3]-low)/max(.1, h-low), 0, 1)*(P[:, 2:3] > low-.1)*(.80+.20*np.sin(P[:, 0:1]*23+P[:, 2:3]*31))
+    soot = lambda P: np.clip(1-.86*smoke(P)-.30*(P[:, 2:3] < .06), .10, 1)*np.array([.92, .88, .86])
     def laid(a, b, za, zb, keep=None, s=0, c=soot):
         a, b = V(*a, za), V(*b, za)
-        handworn.bricks(m, a, b-a, Z, np.linalg.norm(b-a), zb-za, keep, c, seed*9+s)
+        galley.brickwork(m, a, b-a, Z, np.linalg.norm(b-a), zb-za, keep, c, seed*9+s, fine=s == 5)
     laid((x0, y0+.02), (x1, y0+.02), 0, top, lambda s, z: not (ha-x0-.01 < s < hb-x0+.01 and z < top-.13), 0)
     laid((x0+.02, y1), (x0+.02, ym+.02), 0, h-.005, None, 1)
-    handworn.bricks(m, V(x0+.02, ym+.02, h-.008), (1, 0, 0), (0, 1, 0), w-.02, y1-ym-.02, None, lambda P: np.clip(1-.35*np.exp(-((P[:, 0]-.10)**2+(P[:, 1]-(ym+y1)/2)**2)/.05), .2, 1)[:, None]*np.array([.80, .76, .72]), seed*9+7)
+    galley.brickwork(m, V(x0+.02, ym+.02, h-.016), (1, 0, 0), (0, 1, 0), w-.02, y1-ym-.02, None, lambda P: np.clip(1-.55*np.exp(-((P[:, 0]-.10)**2+(P[:, 1]-(ym+y1)/2)**2)/.05), .2, 1)[:, None]*np.array([.74, .68, .64]), seed*9+7, out=(.006, .014))
     laid((x0+.02, ym), (x0+.02, y0), 0, top, None, 2)
     m.quad("SrBrick", V(x1-.004, y0+.02, 0), V(x1-.004, ym, 0), V(x1-.004, ym, top), V(x1-.004, y0+.02, top), None, .55)          # the end by the berth is seen from nowhere near
     m.quad("SrBrick", V(x1-.004, ym, 0), V(x1-.004, y1, 0), V(x1-.004, y1, h-.05), V(x1-.004, ym, h-.05), None, .55)
     laid((x0, ym+.02), (x1, ym+.02), low-.02, h-.005, None, 5)
     # the wood hole: an iron lintel, split logs with their ends out
     craft.member(m, (ha-.05, y0+.03, top-.105), (hb+.05, y0+.03, top-.105), .07, .022, IRON, "strap", arris=.003, col=RUST)
-    for k, (x, z, r_, share, turn) in enumerate(((.075, .004, .080, .5, 0.), (.255, .004, .072, .5, 0.), (.150, .078, .078, .5, math.pi*1.06), (.345, .006, .085, .25, .1), (.055, .098, .070, .25, .25), (.270, .100, .074, .5, .15))):          # halves and quarters, thrown in as they came
-        craft_y = y0-.05-R.uniform(.0, .13)
-        handworn.splitlog(m, V(ha+x, craft_y, z), V(ha+x+R.uniform(-.03, .03), ym-.10, z+R.uniform(0, .02)), r_, share, turn, seed*9+k)
+    for k, (x, z, r_, half, turn, far) in enumerate(((.050, .050, .050, False, 0., .10), (.160, .058, .058, False, 0., .19), (.275, .050, .050, False, 0., .13), (.375, .045, .045, False, 0., .22), (.105, .145, .052, True, .25, .15), (.215, .148, .050, False, 0., .08), (.325, .135, .060, True, -.35, .17), (.170, .232, .042, False, 0., .05))):
+        galley.log(m, V(ha+x-.02, y0-far, z), V(ha+x-.02+R.uniform(-.02, .02), ym-.10, z+R.uniform(0, .012)), r_, seed*9+k, half, turn)
     # kerb and ledge: cut stones, no two of a length
     pale = np.array([.44, .435, .43])
     ash = lambda P: np.clip(1-.55*glow(P), .25, 1)*pale
@@ -286,7 +287,7 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
         for i, (p, q) in enumerate(zip(S, S[1:])):
             c = ((p+q)/2, sum(across)/2) if along == "x" else (sum(across)/2, (p+q)/2)
             size = (q-p-.008, across[1]-across[0]) if along == "x" else (across[1]-across[0], q-p-.008)
-            slab(m, V(*c, z), (*size, kerb+R.uniform(0, .008)), R.uniform(-.012, .012), lambda P, k_=R.uniform(.74, 1.12): ash(P)*k_, seed*50+s+i)
+            mason.rock(m, V(*c, z-.012), (*size, kerb+.016+R.uniform(0, .014)), R.uniform(-.03, .03), (R.uniform(-.03, .03), R.uniform(-.05, .05)), lambda P, k_=np.array([1., R.uniform(.94, 1.04), R.uniform(.84, 1.)])*R.uniform(.70, 1.20): ash(np.asarray(P).reshape(-1, 3))*k_, seed*50+s+i, 3, 6., .11)
     row(x0-.025, x1+.025, (y0-.03, y0+.105), top, 6, 0)
     row(y0+.11, ym+.01, (x0-.02, fa), top, 2, 10, "y")
     row(y0+.11, ym+.01, (fb, x1+.02), top, 3, 20, "y")
@@ -324,10 +325,10 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
         bx, by = bend
         knee = h+(pipe_-h)*.42
         path = [P-Z*.02, V(P[0], P[1], knee)] + ([V(P[0]+bx, P[1]+by, knee+max(abs(bx), abs(by))*1.1), V(P[0]+bx, P[1]+by, pipe_)] if (bx or by) else [V(P[0], P[1], pipe_)])
-        pipe(m, path, .088, .46, OXIDE*np.array([.80, .96, 1.06]), 16, seed, sheet=(handworn.RUSTY, "plate"), rusted=(handworn.RUSTY, "strap"))
-        craft.turned(m, P, Z, [(0, .150), (.010, .150), (.016, .118), (.040, .104), (.048, .090)], handworn.RUSTY, "plate", 16, OXIDE*.62, False)
+        pipe(m, path, .088, .46, np.array([1.25, 1.18, 1.10]), 18, seed, sheet=(handworn.FLUE, "plate"), rusted=(handworn.FLUE, "strap"))
+        craft.turned(m, P, Z, [(0, .150), (.010, .150), (.016, .118), (.040, .104), (.048, .090)], handworn.FLUE, "plate", 18, (.70, .62, .56), False)
         if through is not None:
-            collar(m, V(*path[-1])-Z*.0, .088, through, .15, OXIDE*.66, 20, handworn.RUSTY)
+            collar(m, V(*path[-1])-Z*.0, .088, through, .11, (.95, .84, .76), 20, handworn.FLUE)
     m.solid((0, (y0+ym)/2, top/2), (w, ym-y0, top))
     m.solid((0, (ym+y1)/2, h/2), (w, y1-ym, h))
     return m
