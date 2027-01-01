@@ -122,7 +122,7 @@ def bound(M, p, axis, r, n=3, cord=.009, col=.55, sides=11):
         rk.wand(M, p+T*(q+cord*.7*np.sin(t+i))[:, None]+(a*np.cos(t)[:, None]+b*np.sin(t)[:, None])*(r+cord*.35), cord, row="rope", sides=3, col=np.asarray(col)*(.9+.1*(i % 2)))
 
 
-def held_up(M, gap=.07, step=.07):
+def held_up(M, gap=.06, step=.055):
     """The same model without the twigs and hairs that touch nothing else of it: each thing laid as one sheet is held against all the rest."""
     from scipy.spatial import cKDTree
     R = [(k, i, np.asarray(r[0])) for k, rows in M.parts.items() for i, r in enumerate(rows)]
@@ -139,10 +139,13 @@ def held_up(M, gap=.07, step=.07):
     own = np.repeat(np.arange(len(D)), [len(d) for d in D])
     A = np.concatenate(D)
     tree, big = cKDTree(A), [len(T) > 260 for _, _, T in R]
-    gone = []
-    for j, d in enumerate(D):
-        if not big[j] and not any((own[q] != j).any() for q in tree.query_ball_point(d[::max(1, len(d)//160)], gap)):
-            gone.append(R[j][:2])
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    pairs = tree.query_pairs(gap, output_type="ndarray")
+    a, b = own[pairs[:, 0]], own[pairs[:, 1]]
+    c = connected_components(coo_matrix((np.ones(len(a)), (a, b)), (len(D), len(D))), directed=False)[1]
+    low, high = np.array([d.min(0) for d in D]), np.array([d.max(0) for d in D])
+    gone = [R[j][:2] for q in np.unique(c) for m in [np.flatnonzero(c == q)] if np.linalg.norm(high[m].max(0)-low[m].min(0)) < 3.4 and not any(big[j] for j in m) for j in m]
     for k, i in sorted(gone, reverse=True):
         del M.parts[k][i]
     M.parts = {k: v for k, v in M.parts.items() if v}

@@ -283,8 +283,8 @@ def mat(M, at, yaw=0., w=1.1, l=1.8, dye="straw", seed=1, hem="brown", worn=.5, 
             hang.straw(M, [e-f*k*.02+UP*.004, e+d-UP*(e[2]-at[2]-.012)], [.014, .007], np.array(DYE[dye])*g.uniform(1., 1.5))
 
 
-def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0, fur=0):
-    """A skin laced wet into a frame of withies: p the middle of its foot, out the way it looks. Too big and too wet for the bag. fur: its hair is still on."""
+def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0, fur=0, pegs=0.):
+    """A skin laced wet into a frame of withies: p the middle of its foot, out the way it looks. Too big and too wet for the bag. fur: its hair is still on. pegs: how far behind it the wall is that it is pegged to."""
     g = rk.rng(seed)
     p, o = np.asarray(p, float), level(out)
     f = np.array([-o[1], o[0], 0])
@@ -292,6 +292,10 @@ def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0, fur
     at = lambda x, z, y=0.: p+f*x*w/2+up*z*h+o*(y+.02)
     for a, b in (((-1.04, -.06), (-1., 1.07)), ((1.02, -.05), (1.05, 1.05)), ((-1.12, .03), (1.12, .0)), ((-1.12, .99), (1.12, 1.02))):
         decks.pole(M, at(*a), at(*b), .021, .72, 6)
+    if pegs:
+        for x in (-.98, .98):
+            for z in (.03, .99):
+                decks.pole(M, at(x, z)+o*.02, at(x, z)-o*pegs, .017, .6, 5)
     for x in (-1.02, 1.03):
         for z in (.02, 1.0):
             hang.bound(M, at(x, z), f*x+up*(1 if z > .5 else -1), .030, 3, .007)

@@ -53,14 +53,12 @@
 {"id": "show-root-canopy/56c0ab90c1bd315d", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [2443.8, 1163.3, -106.7], "turn": -1.01365, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/4c3ed5dde116e4ed", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [-2380.6, 1597.5, -106.0], "turn": -5.97404, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/42e34c9b82f7c67b", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [2211.6, 1765.7, -102.6], "turn": -0.17076, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/3c20f0e36bfab4f0", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [1056.9, 2390.9, -104.8], "turn": -3.32347, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/c47a2b189b70bb03", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [-1830.0, 1673.1, -104.4], "turn": -2.79642, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/9ae6d0f22aa6fbab", "key": "ARGRcnVilUndergrowth", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "moss, fern and creeper on the islets"}
-{"id": "show-root-canopy/3b30b46c00179630", "key": "ARGRcnVilSmokeYard", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "skins laced wet, creels and split wood round the smoking fire"}
-{"id": "show-root-canopy/536aa6d3208f871d", "key": "ARGRcnVilSkins", "section": "crown-village", "pos": [686.0, -1022.0, 43.1], "turn": -2.2, "scale": 1, "what": "skins of the hunters' catch drying on a line"}
-{"id": "show-root-canopy/b88cadf5825a4251", "key": "ARGRcnHungSwampLeaf", "section": "crown-village", "pos": [295.8, -323.0, 375.2], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/f081a78896d0ebb5", "key": "ARGRcnHungHackle", "section": "crown-village", "pos": [326.2, -288.8, 375.2], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/98c416b19e080747", "key": "ARGRcnHungBloom", "section": "crown-village", "pos": [371.8, -237.5, 375.2], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/6e48e7d27ece9e57", "key": "ARGRcnVilUndergrowth", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "moss, fern and creeper on the islets"}
+{"id": "show-root-canopy/8b55dba2607e0245", "key": "ARGRcnVilSmokeYard", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "skins laced wet, creels and split wood round the smoking fire"}
+{"id": "show-root-canopy/72c2869fea89f1aa", "key": "ARGRcnVilSkins", "section": "crown-village", "pos": [686.0, -1022.0, 43.1], "turn": -2.2, "scale": 1, "what": "skins of the hunters' catch drying on a line"}
+{"id": "show-root-canopy/309fec64f7b92a2f", "key": "ARGRcnHungSwampLeaf", "section": "crown-village", "pos": [295.8, -323.0, 375.2], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/c0857ddf12f9825a", "key": "ARGRcnHungHackle", "section": "crown-village", "pos": [326.2, -288.8, 375.2], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/00faaad24207092f", "key": "ARGRcnHungBloom", "section": "crown-village", "pos": [371.8, -237.5, 375.2], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}
 {"id": "show-root-canopy/2b60373b5c254e86", "key": "ARGRcnRooRearing", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "the root that rears out of the bank, furred with taps"}
 {"id": "show-root-canopy/6667a66e61f238b0", "key": "ARGRcnRooBankFace", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "fine roots over the cut of the bank"}
 {"id": "show-root-canopy/ec3de32317e83906", "key": "ARGRcnRooBankLip", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "turf over the cut bank, and the roots that hang from under it"}
@@ -112,13 +110,11 @@
 {"id": "show-root-canopy/ee549c348fb2c6d8", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [12746.3, 51.3, 36.9], "turn": -3.24184, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/7291ee2247832a14", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [12861.5, 679.4, 373.0], "turn": -1.10661, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/5c124d38455f67c0", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [13207.2, -580.9, -112.0], "turn": -4.37736, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/a81675ed116c4bad", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [13905.5, 2250.6, 357.8], "turn": -1.07547, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/28939f8e5ee4f40d", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [14421.2, 2030.9, 363.2], "turn": -0.65134, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/5470ce7bd98e7268", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16002.0, -122.5, 197.8], "turn": -0.0, "scale": 1, "what": "a skin of sap hung to thicken"}
-{"id": "show-root-canopy/33ecb53ce316d025", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16038.4, -109.2, 197.8], "turn": -1.0, "scale": 1, "what": "a skin of sap hung to thicken"}
-{"id": "show-root-canopy/24f5346a62ee4bc8", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16074.8, -95.9, 197.8], "turn": -2.0, "scale": 1, "what": "a skin of sap hung to thicken"}
-{"id": "show-root-canopy/ed40108fc9e86207", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16111.2, -82.6, 197.8], "turn": -3.0, "scale": 1, "what": "a skin of sap hung to thicken"}
-{"id": "show-root-canopy/54910cbd8fdae06d", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16147.6, -69.3, 197.8], "turn": -4.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/ce891e0a0353ba94", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16002.0, -122.5, 197.8], "turn": -0.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/9937756ff0023acd", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16038.4, -109.2, 197.8], "turn": -1.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/5470ce7bd98e7268", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16074.8, -95.9, 197.8], "turn": -2.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/33ecb53ce316d025", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16111.2, -82.6, 197.8], "turn": -3.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/24f5346a62ee4bc8", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16147.6, -69.3, 197.8], "turn": -4.0, "scale": 1, "what": "a skin of sap hung to thicken"}
 {"id": "show-root-canopy/111590d9757927b0", "key": "ARGRcnEggArch", "section": "egg-bank", "pos": [-84.0, 15260.0, 38.5], "turn": -0.08, "scale": 1, "what": "the root's great hump, steps pared along its back"}
 {"id": "show-root-canopy/d0c8cc970b7b117f", "key": "ARGRcnEggRuns", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "the same root, going under and coming up"}
 {"id": "show-root-canopy/5a588b5941c92871", "key": "ARGRcnEggMinderBall", "section": "egg-bank", "pos": [-672.0, 14882.0, 87.5], "turn": -0.35, "scale": 1, "what": "the egg-minders' woven room, let into the bank"}
@@ -169,26 +165,25 @@
 {"id": "show-root-canopy/253cd511583b05c1", "key": "ARGRcnEggWardenMats", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "mats in the Wardens' zigzag, stood up to dry"}
 {"id": "show-root-canopy/316709a65c1bc00f", "key": "ARGRcnEggWardenYard", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "creels, cut sedge in bundles and a skin to dry"}
 {"id": "show-root-canopy/819425a661e78932", "key": "ARGRcnEggWardenWork", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "a basket half made, as big as its maker"}
-{"id": "show-root-canopy/67e8a1bf08e6b31c", "key": "ARGRcnEggStakeStrings", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "shells for the dead and for the unhatched"}
-{"id": "show-root-canopy/0667b8c1f23bf601", "key": "ARGRcnEggBoat", "section": "egg-bank", "pos": [-42.0, 14770.0, -14.0], "turn": -1.45, "scale": 1, "what": "a reed-cutter's boat"}
-{"id": "show-root-canopy/78ca92cdce806306", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [-1750.0, 16240.0, 206.1], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/ad30070b7d88716b", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [1750.0, 16660.0, 43.0], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/6b75490ca2217dac", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [210.0, 17150.0, -88.1], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/47b5d5b148cf4808", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-630.0, 17080.0, 213.5], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/57a1a8b0471258a4", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [1960.0, 15540.0, 48.4], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/454de738d3e5a69a", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-2030.0, 14980.0, 80.5], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/8085303361b38937", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [1890.0, 14280.0, -112.0], "turn": -5.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/6404b0d7b6870a14", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-2603.6, 14650.7, 80.4], "turn": -2.86034, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/89339c163ee92665", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [2481.0, 14675.1, 38.1], "turn": -5.43944, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/ff1bf20e585dcd0e", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [714.8, 17481.4, 47.4], "turn": -6.08807, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/b46a5fb82b1a9194", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [1795.3, 17544.6, 42.9], "turn": -5.56942, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/ebddc83b20a1cc8a", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [2715.9, 15562.9, 46.3], "turn": -1.97769, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/73e374c31ef17c51", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [-350.7, 18246.6, 91.2], "turn": -1.19159, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/6f2a7be20619bd07", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-1160.3, 17617.2, 213.5], "turn": -5.20754, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/9f0f28238ea4f39c", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [-2593.4, 16628.3, 213.5], "turn": -4.03171, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/1bd0f96ac1e11061", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-2325.4, 16028.4, 132.2], "turn": -5.63617, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/0f212d0902574c9a", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [-1727.0, 17066.8, 213.5], "turn": -4.748, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/afd399112c214af5", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [2194.0, 17047.6, 43.4], "turn": -2.61304, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/b306f35ba9637cc7", "key": "ARGRcnEggArchFoot", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "a boarded place to turn at the foot of the steps"}
+{"id": "show-root-canopy/db6fb5580d48d0c8", "key": "ARGRcnEggStakeStrings", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "shells for the dead and for the unhatched"}
+{"id": "show-root-canopy/84787a9c09ff0b68", "key": "ARGRcnEggBoat", "section": "egg-bank", "pos": [-42.0, 14770.0, -14.0], "turn": -1.45, "scale": 1, "what": "a reed-cutter's boat"}
+{"id": "show-root-canopy/0c2d894041c709e6", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [-1750.0, 16240.0, 206.1], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/dd38bd694318c3f9", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [1750.0, 16660.0, 43.0], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/d4823cb8f8054ff2", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [210.0, 17150.0, -88.1], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/0686fb3baa150536", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-630.0, 17080.0, 213.5], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/8849bd88c6b5c8a1", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [1960.0, 15540.0, 48.4], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/81ad961f522f723b", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-2030.0, 14980.0, 80.5], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4727a032d7506d0f", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [1890.0, 14280.0, -112.0], "turn": -5.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/19788f0c4485700a", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-2603.6, 14650.7, 80.4], "turn": -2.86034, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/13bfd17f1ad21f3d", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [2481.0, 14675.1, 38.1], "turn": -5.43944, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/e99edd41c42b45d5", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [714.8, 17481.4, 47.4], "turn": -6.08807, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/ec8c4ad7e578fec6", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [1795.3, 17544.6, 42.9], "turn": -5.56942, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/18975c3d3c7c849a", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [2715.9, 15562.9, 46.3], "turn": -1.97769, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/5096c66766332ed7", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [-350.7, 18246.6, 91.2], "turn": -1.19159, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/5d4a85225e1b1046", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-1160.3, 17617.2, 213.5], "turn": -5.20754, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/ee6b344782fcee65", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [-2593.4, 16628.3, 213.5], "turn": -4.03171, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/55c1da93d86b50bb", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [-2325.4, 16028.4, 132.2], "turn": -5.63617, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/e2a3e3b715697888", "key": "ARGRcnCapCapTurf", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "grass on the great cap"}
 {"id": "show-root-canopy/b8f976b005a95eda", "key": "ARGRcnCapReeds", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
 {"id": "show-root-canopy/9538c598c1da056a", "key": "ARGRcnCapSward", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
@@ -225,8 +220,6 @@
 {"id": "show-root-canopy/f3b100b628d74ea1", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [15648.2, 18107.9, -110.7], "turn": -3.681, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/677a21a56f0c1a0b", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [14659.4, 17946.1, -111.4], "turn": -4.79829, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/e5cda805e6253e54", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [12637.2, 16102.9, -111.0], "turn": -2.28583, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/654ce2b41cdb9a94", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [18024.9, 16378.6, -115.2], "turn": -3.21783, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/38153090ae0272b3", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [13751.8, 17108.1, -111.6], "turn": -3.04207, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/1a84a072aff7dc8e", "key": "ARGRcnFalLongTrunk", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "a cypress thrown by the wind and hollowed from end to end"}
 {"id": "show-root-canopy/6060b91748be9ed4", "key": "ARGRcnLeaf", "section": "fallen-tree", "pos": [7653.8, -14843.5, 66.5], "turn": -0.0, "scale": 1, "what": "the door cut in the trunk's flank"}
 {"id": "show-root-canopy/217dcfcf90e76f84", "key": "ARGRcnFalRootPlate", "section": "fallen-tree", "pos": [8344.0, -14630.0, 252.0], "turn": -3.14159, "scale": 1, "what": "the plate of its roots, on edge"}
@@ -270,8 +263,6 @@
 {"id": "show-root-canopy/69b5e66250bee13f", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [8444.3, -12011.4, -94.4], "turn": -2.27975, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/d80de0fbcb41c62b", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7910.6, -12060.9, -101.6], "turn": -1.34312, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/1fe5400a0fda6158", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [4973.6, -14426.1, -96.2], "turn": -1.15529, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/22b07cfad0f701ab", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9353.4, -12714.9, -91.3], "turn": -3.95297, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/34f9cad907beed6e", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [8825.5, -12703.6, -103.1], "turn": -3.22142, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/d3917de09d0b2f31", "key": "ARGRcnHungSwampLeaf", "section": "fallen-tree", "pos": [7322.0, -15042.8, 210.6], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/6084cb22ee8d41db", "key": "ARGRcnHungHackle", "section": "fallen-tree", "pos": [7378.0, -15037.8, 210.6], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/d57cb93d15efac3f", "key": "ARGRcnHungBloom", "section": "fallen-tree", "pos": [7462.0, -15030.2, 210.6], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/f388427044fd4eba", "key": "ARGRcnHungSwampLeaf", "section": "fallen-tree", "pos": [7322.0, -15042.8, 210.6], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/09b2db51c66cc92a", "key": "ARGRcnHungHackle", "section": "fallen-tree", "pos": [7378.0, -15037.8, 210.6], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/c6f0e4da28787d56", "key": "ARGRcnHungBloom", "section": "fallen-tree", "pos": [7462.0, -15030.2, 210.6], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}

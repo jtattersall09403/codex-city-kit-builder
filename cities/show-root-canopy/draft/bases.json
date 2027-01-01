@@ -463,8 +463,8 @@
    -293,
    -29,
    293,
-   303,
-   708
+   333,
+   725
   ]
  },
  "ARGRcnTrunkHouseFit": {
@@ -510,7 +510,7 @@
    -213,
    -230,
    -67,
-   210,
+   226,
    213,
    276
   ]
@@ -532,11 +532,11 @@
   "sig": "STAT",
   "obnd": [
    -202,
-   -53,
+   -124,
    0,
-   76,
-   150,
-   143
+   185,
+   196,
+   188
   ]
  },
  "ARGRcnHungFamilyIn": {
@@ -567,12 +567,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHungFamilyFit.nif",
   "sig": "STAT",
   "obnd": [
-   -151,
+   -183,
    -105,
    -1,
-   108,
+   190,
    196,
-   153
+   176
   ]
  },
  "ARGRcnRooRearing": {
@@ -930,7 +930,7 @@
    -388,
    -256,
    -31,
-   240,
+   259,
    237,
    282
   ]
@@ -1475,16 +1475,28 @@
    130
   ]
  },
+ "ARGRcnEggArchFoot": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggArchFoot.nif",
+  "sig": "STAT",
+  "obnd": [
+   -656,
+   -227,
+   37,
+   -526,
+   -104,
+   102
+  ]
+ },
  "ARGRcnEggStakeStrings": {
   "model": "Argonia\\RootCanopy\\ARGRcnEggStakeStrings.nif",
   "sig": "STAT",
   "obnd": [
    -1422,
-   -365,
-   175,
-   -811,
+   -368,
+   45,
+   -807,
    -153,
-   263
+   273
   ]
  },
  "ARGRcnEggBoat": {
@@ -1638,9 +1650,9 @@
    -221,
    -126,
    -1,
-   119,
-   153,
-   140
+   214,
+   171,
+   181
   ]
  },
  "ARGRcnSedgeLodgeIn": {
@@ -2139,12 +2151,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnFalDeckStair2.nif",
   "sig": "STAT",
   "obnd": [
-   367,
-   161,
+   384,
+   118,
    162,
-   774,
-   393,
-   480
+   778,
+   390,
+   478
   ]
  },
  "ARGRcnFalLeaningTrunk": {
@@ -2356,7 +2368,7 @@
   "sig": "STAT",
   "obnd": [
    -530,
-   -200,
+   -230,
    -14,
    530,
    178,

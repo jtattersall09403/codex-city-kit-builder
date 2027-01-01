@@ -209,7 +209,9 @@ class Basket:
             rk.wand(M, [(q*.56, -s.prof(s.fz)-1.08, -.08), (q*.60, -s.prof(s.fz)-.45, .95), (q*.55, -s.prof(s.fz+1.7)-.02, 1.72)], .013, row="rope", sides=4, col=.8)
         for z0, z1, k in ((0, .5, .8), (.5, s.h-s.fz, 1.)):
             q = np.arange(8)*E8_
-            M.hull(np.concatenate([s.at(q, s.fz+z0, -.12), s.at(q, s.fz+min(z1, 2.2), -.12)]))
+            k_ = min(z1, 2.2)
+            lean = np.where(q == 6*E8_, np.minimum(0, float(s.prof(s.fz))-s.prof(s.fz+k_)), 0)          # over the door it stands no farther out than the sill: whoever comes out is not met by the belly of the room
+            M.hull(np.concatenate([s.at(q, s.fz+z0, -.12), s.at(q, s.fz+k_, -.12+lean)]))
         M.hull(np.concatenate([s.at(np.arange(8)*E8_, .05, -.05), s.at(np.arange(8)*E8_, s.fz, -.12)]))
         M.hull(np.concatenate([s.at(np.arange(8)*E8_, s.fz+2.2), s.at(np.arange(8)*E8_, s.h*.97)]))
         return M

@@ -113,6 +113,7 @@ class Lodge:
             for x0, x1 in ([(-s.l/2, -dw/2), (dw/2, s.l/2)] if side < 0 else [(-s.l/2, s.l/2)]):
                 M.solid(((x0+x1)/2, side*s.w/2, 1.), (x1-x0, .25, 2.))
         M.solid((0, -s.w/2+.5, 1.1), (dw, .1, 2.2))
+        M.solid((0, .30, 1.1), (s.l-.3, s.w-.9, 2.2))          # no floor inside: the room is a space of its own
         for e in (-1, 1):
             M.solid((e*s.l/2, 0, 1.4), (.25, s.w, 2.8))
         M.hull(np.array([s.roof(u, t, k) for u in (0, 1) for t in (.45, 1.) for k in (-1, 1)]))

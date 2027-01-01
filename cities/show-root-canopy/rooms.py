@@ -159,15 +159,15 @@ def trunk_house():
     up = np.array([0, 0, 1.])
     on = lambda k, l, u, z: (lambda q: q[0]-0*up)(c.face(k, l)(u, z/3.1))
     hang.charms(X, on(3, 0, .06, 2.45)*(.96, .96, 1), on(3, 0, .94, 2.4)*(.96, .96, 1), 9, .30, 3)
-    hang.netbag(X, (-1.55, 2.35, 2.90), .15, 3, 4, .55)
-    hang.netbag(X, (1.25, 2.55, 2.90), .12, 3, 9, .45)
+    hang.netbag(X, (-1.55, 2.35, 2.90), .15, 3, 4, .55, .35)
+    hang.netbag(X, (1.25, 2.55, 2.90), .12, 3, 9, .45, .35)
     hang.hanks(X, (.55, 3.05, 2.55), (2.35, 2.35, 2.55), 6, .42, 5, ("brown", "straw", "green", "red"))
     rk.wand(X, [(.4, 3.10, 2.56), (2.5, 2.28, 2.56)], .016, row="bark", sides=5, col=.7)
     n1 = np.array([*c.dirs(1)[0][:2], 0])
     t1 = np.array([-n1[1], n1[0], 0])
     F = r.deco["TrunkHouseFit"] = mesh.Mesh()
     for u, w_, h_, sd in ((.62, .82, 1.22, 2), (-.40, .70, 1.05, 3)):
-        trade.stretched(r.deco.setdefault("TrunkHides", mesh.Mesh()), n1*3.60+t1*u+(0, 0, .32), -n1, w_, h_, sd, lean=-.05, col=((.74, .56, .40), (.60, .50, .42))[sd % 2], fur=3200)
+        trade.stretched(r.deco.setdefault("TrunkHides", mesh.Mesh()), n1*3.60+t1*u+(0, 0, .32), -n1, w_, h_, sd, lean=-.05, col=((.74, .56, .40), (.60, .50, .42))[sd % 2], fur=3200, pegs=.5)
     trade.mat(F, (.55, -1.45, .002), .1, 1.05, 1.9, "straw", 3)
     trade.mat(F, (-1.75, -1.35, .002), .75, .95, 1.6, "brown", 5, "red")
     trade.mat(F, (0, .1, 3.202), .0, 1.1, 2.0, "straw", 8)
@@ -294,18 +294,18 @@ def hung_guest():
     r.lamp("lamp-0", (0, 0, 2.92))
     W = lambda q, z, o=.09: on_wall(b, q, z, o)[0]
     hang.hammock(M, W(2.55, 2.05), W(3.95, 2.0), .8, .55, 3, "straw", "green")
-    hang.mobile(M, W(.95, 2.45, .35), 5, .75, .13, 4)
-    hang.charms(M, W(1.95, 2.25), W(2.55, 2.2), 5, .4, 5)
+    hang.mobile(M, W(.95, 2.45, .35), 5, .75, .13, 4, .7)
+    hang.charms(M, W(1.95, 2.25, -.12), W(2.55, 2.2, -.12), 5, .4, 5)
     for i, (q, z, dye) in enumerate(((.05, 2.15, "green"), (.22, 2.2, "straw"), (.40, 2.15, "red"), (2.35, 2.5, "brown"))):
         hang.hank(M, W(q, z, .14), .38, .045, hang.DYE[dye], rk.rng(i))
     hang.hat(M, W(-.62, 1.78, .06), on_wall(b, -.62, 1.7)[1], .22, "straw")
     hang.pegs(M, W(.72, 1.85), W(.12, 1.85), 5, 6, .42)
-    hang.charms(M, W(1.35, 2.3), W(.80, 2.3), 6, .5, 7)
+    hang.charms(M, W(1.35, 2.3, -.12), W(.80, 2.3, -.12), 6, .5, 7)
     F = r.deco["HungGuestFit"] = mesh.Mesh()
     fur(r, F, next(q for q in r.res if q["role"] == "berth"), -.38, 21, (.44, .38, .30))
     trade.mat(F, (0, -.12, .002), 0., 1.25, 2.0, "green", 4, "brown", figure="straw")
     for i, (q, z) in enumerate(((2.62, 2.62), (2.86, 2.58), (1.68, 2.35), (1.46, 2.38), (.16, 2.62), (-.06, 2.55), (.34, 2.55), (3.62, 2.3), (3.80, 2.25))):
-        rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .15)+(0, 0, .05)], [.013, .012, .008], row="bark", sides=5, col=.7)
+        rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .13)+(0, 0, .015), W(q, z, .17)+(0, 0, .04)], [.013, .012, .010, .007], row="bark", sides=5, col=.7)
         hang.bunch(F, W(q, z, .13), kind=("HungBloom", "HungHackle", "HungFrond", "HungMoss")[i % 4])
     for q, z, rad, dye in ((2.98, 1.62, .20, "straw"), (3.17, 1.86, .15, "brown")):
         hang.tray(F, W(q, z, .05), on_wall(b, q, z)[1], rad, dye)
@@ -323,15 +323,15 @@ def hung_family():
             dict(id="mirriam", piece="broad-leaved herb bunch", role="dressing", put={"over": A, "where": [.86, .40], "foot": 1.95}, why="to keep midges from the cradle")])
     r.lamp("lamp-0", (0, 0, 2.92))
     W = lambda q, z, o=.09: on_wall(b, q, z, o)[0]
-    hang.charms(M, W(2.35, 2.25), W(2.95, 2.15), 7, .48, 3)
-    hang.netbag(M, W(1.62, 2.45, .28), .14, 3, 4, .28)
-    hang.netbag(M, W(-.35, 2.35, .22), .12, 3, 5, .22)
+    hang.charms(M, W(2.35, 2.25, -.12), W(2.95, 2.15, -.12), 7, .48, 3)
+    hang.netbag(M, W(1.62, 2.45, .28), .14, 3, 4, .28, .5)
+    hang.netbag(M, W(-.35, 2.35, .22), .12, 3, 5, .22, .5)
     for i, (q, z, dye) in enumerate(((.62, 2.3, "green"), (.30, 2.35, "brown"), (.12, 2.25, "green"), (-.12, 2.3, "straw"))):
         hang.hank(M, W(q, z, .14), .42, .05, hang.DYE[dye], rk.rng(i+9))
-    hang.mobile(M, W(.45, 2.5, .75), 6, .5, .12, 6)
+    hang.mobile(M, W(.45, 2.5, .75), 6, .5, .12, 6, .9)
     hang.pegs(M, W(2.32, 1.72), W(1.78, 1.72), 5, 16, .36)
     hang.pegs(M, W(.72, 1.95), W(.10, 1.95), 5, 17, .42)
-    hang.charms(M, W(3.15, 2.1), W(2.42, 2.0), 8, .55, 18)
+    hang.charms(M, W(3.15, 2.1, -.12), W(2.42, 2.0, -.12), 8, .55, 18)
     hang.tray(M, W(3.35, 1.8, .06), on_wall(b, 3.35, 1.7)[1], .23, "brown")
     F = r.deco["HungFamilyFit"] = mesh.Mesh()
     trade.mat(F, (.05, -.15, .002), .06, 1.25, 1.9, "straw", 7, "red", figure="brown")
@@ -343,9 +343,9 @@ def hung_family():
     p_, n_ = on_wall(b, 2.14, 1.72, .15)
     hang.quiver(F, p_, np.cross((0, 0, 1.), n_)*-.5+(0, 0, 1.), n_, seed=3)
     p, n = on_wall(b, 1.98, 1.22, .10)
-    trade.stretched(F, p, n, .46, .74, 4)
+    trade.stretched(F, p, n, .46, .74, 4, pegs=.4)
     for i, (q, z) in enumerate(((2.62, 2.22), (.30, 2.42), (-.10, 2.45), (.88, 2.45), (3.55, 2.3))):
-        rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .15)+(0, 0, .05)], [.013, .012, .008], row="bark", sides=5, col=.7)
+        rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .13)+(0, 0, .015), W(q, z, .17)+(0, 0, .04)], [.013, .012, .010, .007], row="bark", sides=5, col=.7)
         hang.bunch(F, W(q, z, .13), kind=("HungHackle", "HungBloom", "HungFrond", "HungRoots")[i % 4])
     p, _ = side(7, a)
     trade.creel(F, (p[0]*.80, p[1]*.80, 0), .19, .40, "moss", 4)
@@ -699,6 +699,7 @@ def egg_gallery():
             continue
         d_ = np.array([math.cos(h_), math.sin(h_), 0])*g9.uniform(.03, .075)
         hang.straw(NM, [np.array([x_, y_, .008])-d_, np.array([x_, y_, .020]), np.array([x_, y_, .010])+d_], [.008, .034, .004], np.array([(1.0, .66, .36), (.80, .58, .34), (.58, .62, .30)][i % 3])*g9.uniform(.5, 1.), row="bark")
+    hang.held_up(F)
     r.deco["NestRings"] = mesh.Mesh().add(NR, tuple(c), 0.)
     r.sol += solids_of(r.deco["NestRings"])
     r.deco["NestMoss"] = mesh.Mesh().add(NM, tuple(c), 0.)
@@ -743,7 +744,7 @@ def minder_lodge():
     hang.mobile(M, W(2.52, 2.55, .30), 6, .8, .14, 4)
     hang.mobile(M, W(1.18, 2.6, .35), 4, .6, .10, 5)
     hang.pegs(M, W(.92, 1.85), W(.42, 1.85), 4, 26, .42)
-    hang.charms(M, W(2.95, 2.2), W(2.25, 2.25), 8, .6, 27)
+    hang.charms(M, W(2.95, 2.2, -.12), W(2.25, 2.25, -.12), 8, .6, 27)
     for i, (q, w) in enumerate(((3.05, .25), (2.0, -.30), (1.45, .22), (-.42, .25), (3.75, -.2))):          # the roots that clasp the room from outside have come through its weave
         z = np.linspace(2.75, .02, 26)
         P = np.array([W(q+w*(1-v/2.75)+.05*math.sin(v*3.1+i)+.022*math.sin(v*8.3+2*i), v, .05+.05*math.sin(v*3+i)**2) for v in z])
@@ -763,7 +764,7 @@ def minder_lodge():
     r.sol_more = [axis_box((p[0]*.84, p[1]*.84, .18), (.48, .48, .36)), axis_box((q_[0]*.62, q_[1]*.92, .15), (.34, .34, .3))]
     r.stand("egg-sick", "King of the Murkmire.esp:1655EE", "egg", (p[0]*.84, p[1]*.84, .36), .4, "a cold egg, kept by her bed till it is warm")
     for i, (q, z) in enumerate(((.95, 2.52), (.80, 2.40), (.64, 2.5), (.48, 2.42), (.30, 2.5), (.12, 2.42), (3.4, 2.4), (3.6, 2.35))):
-        rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .15)+(0, 0, .05)], [.013, .012, .008], row="bark", sides=5, col=.7)
+        rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .13)+(0, 0, .015), W(q, z, .17)+(0, 0, .04)], [.013, .012, .010, .007], row="bark", sides=5, col=.7)
         hang.bunch(F, W(q, z, .13), kind=("HungHackle", "HungFrond", "HungBloom", "HungSwampLeaf", "HungMoss")[i % 5])
     hang.tray(F, W(3.05, 1.75, .06), on_wall(b, 3.05, 1.75)[1], .20, "straw")
     finish_basket(r, b, M, a)
@@ -927,7 +928,7 @@ def stem_lodging():
             p, o_ = c.face(k, l)(min(.97, max(.03, u+.05*math.sin(j*2.4))), .16+.12*j+.03*math.sin(j*5+k))
             fungus.shelf(X, p, math.atan2(o_[1], o_[0]), .10+.05*((j*3+k) % 3), .24+.08*((j+k) % 3), 200+k*10+l*50+j, thick=.05, lit=(j+k) % 4 == 0, back=.03)
     hang.chimes(X, (1.05, 1.62, 2.90), 6, .42, .13, 5)          # green copper tubes, tuned by nobody
-    hang.charms(X, on(2, 1, .1, 2.2)*(.95, .95, 1)+(0, 0, .16), on(2, 1, .9, 2.25)*(.95, .95, 1)+(0, 0, .16), 6, .4, 14)
+    hang.charms(X, on(2, 1, .1, 2.2)*(1.0, 1.0, 1)+(0, 0, .16), on(2, 1, .9, 2.25)*(1.0, 1.0, 1)+(0, 0, .16), 6, .4, 14)
     hang.netbag(X, (1.2, 1.2, 6.2), .15, 3, 15, .5)
     hang.netbag(X, (-.3, 2.0, 6.2), .12, 3, 16, .4)
     for i_, (k, u, z) in enumerate(((4, .35, 1.75), (4, .68, 1.6), (6, .5, 1.8))):
