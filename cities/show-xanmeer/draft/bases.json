@@ -142,6 +142,19 @@
   ],
   "piece": "apron"
  },
+ "ARGXanApronF30F": {
+  "model": "Argonia\\Xanmeer\\ARGXanApronF30F.nif",
+  "sig": "STAT",
+  "obnd": [
+   -97,
+   0,
+   -131,
+   97,
+   378,
+   0
+  ],
+  "piece": "apron"
+ },
  "ARGXanArchitrave08D0": {
   "model": "Argonia\\Xanmeer\\ARGXanArchitrave08D0.nif",
   "sig": "STAT",
@@ -1208,6 +1221,19 @@
   ],
   "piece": "ceiling"
  },
+ "ARGXanChainRun2121": {
+  "model": "Argonia\\Xanmeer\\ARGXanChainRun2121.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -4,
+   -108,
+   4,
+   4,
+   2
+  ],
+  "piece": "chain_run"
+ },
  "ARGXanChainRun5C48": {
   "model": "Argonia\\Xanmeer\\ARGXanChainRun5C48.nif",
   "sig": "STAT",
@@ -2075,6 +2101,19 @@
    -34,
    284,
    312,
+   1
+  ],
+  "piece": "deck"
+ },
+ "ARGXanDeckE602": {
+  "model": "Argonia\\Xanmeer\\ARGXanDeckE602.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -4,
+   -34,
+   197,
+   382,
    1
   ],
   "piece": "deck"
@@ -4887,19 +4926,6 @@
   ],
   "piece": "gate_leaf"
  },
- "ARGXanGateLeaf67E2": {
-  "model": "Argonia\\Xanmeer\\ARGXanGateLeaf67E2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -110,
-   -25,
-   -6,
-   17,
-   17,
-   212
-  ],
-  "piece": "gate_leaf"
- },
  "ARGXanGateLeaf7A59": {
   "model": "Argonia\\Xanmeer\\ARGXanGateLeaf7A59.nif",
   "sig": "STAT",
@@ -4936,19 +4962,6 @@
    131,
    17,
    205
-  ],
-  "piece": "gate_leaf"
- },
- "ARGXanGateLeafE1F3": {
-  "model": "Argonia\\Xanmeer\\ARGXanGateLeafE1F3.nif",
-  "sig": "STAT",
-  "obnd": [
-   -17,
-   -25,
-   -6,
-   110,
-   17,
-   212
   ],
   "piece": "gate_leaf"
  },
@@ -6691,6 +6704,19 @@
    38,
    31,
    103
+  ],
+  "piece": "load"
+ },
+ "ARGXanLoad90AF": {
+  "model": "Argonia\\Xanmeer\\ARGXanLoad90AF.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   -66,
+   0,
+   66,
+   66,
+   89
   ],
   "piece": "load"
  },
@@ -10565,6 +10591,19 @@
    101,
    58,
    1
+  ],
+  "piece": "plate"
+ },
+ "ARGXanPlateA97F": {
+  "model": "Argonia\\Xanmeer\\ARGXanPlateA97F.nif",
+  "sig": "STAT",
+  "obnd": [
+   -231,
+   0,
+   -20,
+   231,
+   280,
+   0
   ],
   "piece": "plate"
  },
@@ -18523,6 +18562,19 @@
    121
   ],
   "piece": "wheel"
+ },
+ "ARGXanWorksLadder01D0": {
+  "model": "Argonia\\Xanmeer\\ARGXanWorksLadder01D0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -37,
+   -3,
+   25,
+   2,
+   257
+  ],
+  "piece": "works_ladder"
  },
  "ARGXanWorksLadder1F60": {
   "model": "Argonia\\Xanmeer\\ARGXanWorksLadder1F60.nif",

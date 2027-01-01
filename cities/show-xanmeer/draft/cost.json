@@ -133,6 +133,18 @@
 ],
 "radius": 54.6
 },
+"ARGXanApronF30F": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+0.0,
+189.0,
+-65.1
+],
+"radius": 222.0
+},
 "ARGXanArchitrave08D0": {
 "triangles": 524,
 "sheets": [
@@ -1210,6 +1222,18 @@
 ],
 "radius": 452.5
 },
+"ARGXanChainRun2121": {
+"triangles": 624,
+"sheets": [
+"XanMetal"
+],
+"middle": [
+0.0,
+0.0,
+-52.8
+],
+"radius": 54.8
+},
 "ARGXanChainRun5C48": {
 "triangles": 1632,
 "sheets": [
@@ -2036,6 +2060,18 @@
 -16.7
 ],
 "radius": 213.9
+},
+"ARGXanDeckE602": {
+"triangles": 616,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+96.6,
+189.0,
+-16.8
+],
+"radius": 217.8
 },
 "ARGXanDeckE888": {
 "triangles": 528,
@@ -4762,19 +4798,6 @@
 ],
 "radius": 139.1
 },
-"ARGXanGateLeaf67E2": {
-"triangles": 3724,
-"sheets": [
-"XanMetal",
-"XanSlab"
-],
-"middle": [
--46.5,
--3.9,
-103.2
-],
-"radius": 127.3
-},
 "ARGXanGateLeaf7A59": {
 "triangles": 1382,
 "sheets": [
@@ -4813,19 +4836,6 @@
 99.8
 ],
 "radius": 129.8
-},
-"ARGXanGateLeafE1F3": {
-"triangles": 3729,
-"sheets": [
-"XanMetal",
-"XanSlab"
-],
-"middle": [
-46.5,
--3.9,
-103.2
-],
-"radius": 127.3
 },
 "ARGXanGateLeafF410": {
 "triangles": 2646,
@@ -6589,6 +6599,20 @@
 51.3
 ],
 "radius": 70.5
+},
+"ARGXanLoad90AF": {
+"triangles": 1212,
+"sheets": [
+"XanMetal",
+"XanSlab",
+"XanTrim"
+],
+"middle": [
+0.0,
+0.0,
+44.3
+],
+"radius": 102.3
 },
 "ARGXanLoggia458A": {
 "triangles": 1988,
@@ -10333,6 +10357,18 @@
 -6.6
 ],
 "radius": 104.4
+},
+"ARGXanPlateA97F": {
+"triangles": 44,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+-0.1,
+140.0,
+-9.8
+],
+"radius": 269.6
 },
 "ARGXanPlateAA8E": {
 "triangles": 506,
@@ -18315,6 +18351,19 @@
 0.0
 ],
 "radius": 173.0
+},
+"ARGXanWorksLadder01D0": {
+"triangles": 1280,
+"sheets": [
+"XanFibre",
+"XanWood"
+],
+"middle": [
+-0.0,
+-17.3,
+127.0
+],
+"radius": 133.2
 },
 "ARGXanWorksLadder1F60": {
 "triangles": 1174,
