@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, The export holds 1448 models including far models and 117 other files. Lake-table packs at 24.6 MB with all seven doors. New pictures are being rendered from the full build. Next send the AleHouse export and start the fresh CraneHouse comparison.
+In hand, The full layout found a gap behind one CraneHouse bracket. lakerooms.py and room.json now move the shelf back 124 mm. Local furnishing checks pass. Next rebuild and check the exact mounting in the layout, judge the other rooms from the ongoing draw.
 
 ## For the lead
 

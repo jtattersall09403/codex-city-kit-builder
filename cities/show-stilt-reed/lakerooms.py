@@ -137,5 +137,5 @@ def dress_room(r):
         d("Cords",lambda:lodge.hanks(1.14,n=4,seed=73,long=(.35,.82),sinkers=2),
           (1.96,-.99,2.23),-math.pi/2)
         d("Curtain",lambda:finery.curtain(1.91,1.26,drawn=.83,seed=17),(0,1.92,2.08))
-        d("Tally",lambda:hang.shelf(.88,31,COAST,things=("jar","stack")),(1.46,1.94,1.12))
+        d("Tally",lambda:hang.shelf(.88,31,COAST,things=("jar","stack")),(1.46,2.064,1.12))
         d("Chart",lambda:lodge.chart(.78,seed=14),(-1.31,-1.97,0),math.pi)
