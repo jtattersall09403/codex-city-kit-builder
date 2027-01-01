@@ -3494,17 +3494,17 @@
 "radius": 43.7
 },
 "ARGWfHungMeat0": {
-"triangles": 684,
+"triangles": 432,
 "sheets": [
 "WrFibre",
 "WrSkin"
 ],
 "middle": [
-5.5,
-1.1,
+5.6,
+1.0,
 -18.9
 ],
-"radius": 27.7
+"radius": 27.6
 },
 "ARGWfHungMeat1": {
 "triangles": 198,
@@ -5523,7 +5523,7 @@
 "kind": "hall"
 },
 "ARGWfTowerLow": {
-"triangles": 11104,
+"triangles": 10272,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -5589,7 +5589,7 @@
 "kind": "room"
 },
 "ARGWfTowerTall": {
-"triangles": 13263,
+"triangles": 11919,
 "sheets": [
 "WrFibre",
 "WrSkin",
