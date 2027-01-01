@@ -192,3 +192,8 @@ def test_a_ceiling_in_rolls_goes_dark_between_its_bundles():
     from lite import cover, craft
     Q = craft.Stock('q', dict(under=(.0, .5), tuft=(.5, .9)), 2., 'fibre'); lay = lambda **k: made(cover.soffit, lambda u, t: np.array([u*2.4, -t*1.2, t*1.3]), lambda u, t: np.array([0, .735, .678]), Q, [0, .5, .999], loose=0., seed=3, sheaf=.22, step=.055, belly=.055, hang=.012, **k)[0]
     a, b = lay(), lay(rolls=.8); A, B = (np.concatenate([p[2] for v in m.parts.values() for p in v]).reshape(-1, 3).mean(1) for m in (a, b)); r = B/np.maximum(A, 1e-6); assert np.array_equal(tris(a), tris(b)) and r.min() < .45 and r.max() > 1.05
+
+
+def test_a_knotted_seam_has_a_knot_at_every_hole_and_lies_on_its_skin():
+    z = np.linspace(0, 1.05, 9); m, _ = made(D.knotted, np.stack([0*z, 0*z, z], 1), (0, -1, 0), F, every=.042); T = tris(m); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
+    assert len(T) == 25*4+26*4 and (n[:, 1] < 0).all() and -.02 < T[..., 1].min() and T[..., 1].max() < .001 and np.abs(T[..., 0]).max() < .04
