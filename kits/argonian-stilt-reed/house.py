@@ -14,7 +14,7 @@ import shapely
 from shapely.geometry import Polygon
 
 from stock import *  # noqa: F403
-from stock import BEAST, CHAR, DARK, GLASS, HOURS, IRON, PLASTER, REED, RIVER, WATTLE, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
+from stock import BEAST, chart, CHAR, DARK, GLASS, HOURS, IRON, PLASTER, REED, RIVER, WATTLE, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
 import frame
 
 SKINS = ("scraped", "scale", "croc", "eel", "shell")
@@ -75,6 +75,7 @@ class House:
     seed: int = 0
     boards: str = "x"
     ground: bool = False              # its lowest wall stands in the wet
+    tread: object = None              # the wood of its floors within, where feet have kept it paler than the frame
     sky: str = "day"                  # what its windows show from within: a strip of SrDay, day or dusk
     gables: tuple = ()                # edges whose wall goes up to the roof: a round-backed house's two ends, where its doors are
 
@@ -112,6 +113,22 @@ def planks(m, a, b, z0, high, stock, seed=0, col=.95, ragged=.03, wide=.24):
     for s, e in zip(c, c[1:]):
         p = a+u*(s+e)/2+o*R.uniform(-.008, .008)
         craft.member(m, p+Z*(z0-R.uniform(0, ragged)), p+Z*(z0+high+R.uniform(-ragged, ragged)), e-s-R.uniform(.004, .018), .034, stock, R.choice(works.BOARDS), arris=0, up=o, col=np.clip(np.asarray(col)*R.uniform(.72, 1.12), 0, 1.2), seed=R.randrange(999), ends=(False, ragged > .05))
+
+
+def wicker(m, a, b, z0, high, col=1., seed=0):
+    """A wall of broad splints over and under, a hand long and two fingers deep (the lower band of sheets/chart.py), in pieces sewn edge to edge, each a tone of its own, both faces."""
+    a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
+    L, R = np.hypot(*(b-a)), chance(("wicker", seed, round(z0, 2), round(np.hypot(*(b-a)), 2)))
+    n, k, u = max(1, round(L/1.3)), max(1, math.ceil(high/chart.BAND-.05)), (b-a)/L
+    for i in range(n):
+        f, c = R.random(), np.asarray(col, float)*R.uniform(.90, 1.04)
+        for j in range(k):
+            lo, hi = z0+chart.BAND*j, z0+min(high, chart.BAND*(j+1))
+            P = [V(*(a+u*L*s), z) for s, z in ((i/n, lo), ((i+1)/n, lo), ((i+1)/n, hi), (i/n, hi))]
+            v0, v1 = 1-chart.LOW+.0005, 1-chart.LOW+(hi-lo)
+            q = [(f, v0), (f+L/n, v0), (f+L/n, v1), (f, v1)]
+            m.quad("SrChart", *P, q, c)
+            m.quad("SrChart", *P[::-1], q[::-1], c*.72)
 
 
 def plait(m, a, b, z0, high, col=1., seed=0, big=2.3):
@@ -175,7 +192,7 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
             lo, hi = max(z0, z1), min(z0+high, z2)
             if hi-lo > .02:
                 if r_ == "cane":
-                    plait(m, a, b, lo, hi-lo, np.asarray(who.tint)*wash*1.12, seed)
+                    wicker(m, a, b, lo, hi-lo, np.asarray(who.tint)*wash, seed)
                 else:
                     cover.mat(m, a, b, lo, hi-lo, REED, col=np.asarray(who.tint)*wash*.95, seed=seed, row=r_)
                 if z2 < 9 and hi == z2:
@@ -662,7 +679,7 @@ def posts(m, h, z0, z1, inside, seed=0):
             works.pole(m, q+Z*(z0-.12), q+Z*(z1+.02), .095 if not s else .075, wood, seed=i*9+int(s*5), sides=8, col=.92, taper=.95, caps=(False, False))
             if not s:
                 for t in (z0+.28, z1-.30):
-                    craft.bind(m, q+Z*t, Z, .095, 4, REED, .015, sides=7)
+                    craft.coils(m, q+Z*t, .095, 3, REED, .021, 8, 1., i) if n < 7 and inside and L < 6 else craft.bind(m, q+Z*t, Z, .095, 4, REED, .015, sides=7)
                 if h.who.trim == "spike" and h.who.dark:          # rings of white paint, in threes
                     for t, r_ in ((z0+.60, .034), (z0+.67, .018), (z0+.72, .010), (z1-.62, .034), (z1-.69, .018), (z1-.74, .010)):
                         craft.turned(m, q+Z*(t-r_), Z, [(0, .101), (2*r_, .101)], BEAST, "bone", sides=8, col=1.25, cap=False)
@@ -726,7 +743,7 @@ def inside(h, floor=True):
         if hole:
             q = q-shapely.box(*hole)
         if f or floor:
-            cover.boards_over(m, q, (1, 0) if h.boards == "x" else (0, 1), z, h.who.wood, .24, .05, .92, (0, .02), seed=h.seed+f)
+            cover.boards_over(m, q, (1, 0) if h.boards == "x" else (0, 1), z, h.tread or h.who.wood, .24, .05, .92, (0, .02), seed=h.seed+f)
             for c in shapely.get_parts(shapely.constrained_delaunay_triangles(q)):
                 m.hull([(*k, z+d) for k in np.array(c.exterior.coords)[:-1] for d in (-.16, 0)])
         if hole:

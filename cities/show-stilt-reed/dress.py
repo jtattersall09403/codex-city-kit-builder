@@ -114,7 +114,7 @@ def WeirHouse(r):
     d.hank("CoilB", (-2.90, 2.50, 1.72), W, .10, .42, 6, .009, (.55, .95, .80), 2, "metal rope of the Kothringi")
     d("Oars", lambda: hang.oars(3, 2.15, 1), (-2.05, -3.78, 0), 3*math.pi/4, "two oars and a gaff")
     d("Chime", lambda: water.chimes(.55, 5, 3, (.10, .24)), (2.88, -1.52, 1.76), P2, "chimes in the window")
-    d.over("Herbs", lambda: hang.line(.9, "herb", 6, 5), -1.35, -1.55, 2.42, P2, .7, "herbs for the pot")
+    d.over("Herbs", lambda: hang.line(.9, ["fish", "herb", "fish", "fish"], 7, 5), -1.35, -.35, 2.42, P2, .7, "herbs for the pot")
     d("Hang", lambda: hang.hanging(.55, .95, "sail", (1.1, .72, .40), 1), (-2.90, 1.98, 1.95), W, "a cloth in the family's ochre")
     d.store("Store", (2.86, .10, 0), E, "what they sell, and what they keep", [("household", ["basket", "bucket"]), ("for sale", ["ripper eel scales", "argonia mullet", "lizard tooth", "swamp ray meat cooked"]), ("household", ["ewer", "beaker", "bottle", "bowl"]), ("household", ["bottle#3", "King of the Murkmire.esp:9849CB", "beaker#2", "leather strips"])], seed=3)
     d("Baskets", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.40, .30)[k], (.20, .17)[k], k+11, .80), ((0, .42)[k], (0, -.03)[k], 0)) for k in range(2)]), (1.36, 3.86, 0), -.9, "two open baskets by the bed")
@@ -126,7 +126,7 @@ def WeirHouse(r):
 
 def PostHouse(r):
     d = D(r, weir.POST)
-    d("MatFloor", lambda: gear.matfloor(1.15, .80, 9, RIVER), (-.66, -.14, 0), P2+.06, "a mat for cold feet")
+    d("MatFloor", lambda: lodge.rug(1.75, 1.15, 9), (-.30, -.72, 0), .10, "a rug for cold feet")
     d.over("Bag", lambda: hang.netbag(.15, .42, .7, 3), 1.05, 1.1, 2.15, 0, .1, "a bag of floats")
     d("TrapsB", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.56, .52)[k], (.17, .20)[k], k+4), ((0, .02)[k], (0, -.42)[k], 0)) for k in range(2)]), (1.48, 1.30, 0), 0, "two eel creels")
     d("Fish", lambda: hang.line(1.05, "fish", 5, 3, False, .10), (1.10, 1.96, 2.12), 0, "a string of fish")
@@ -138,9 +138,9 @@ def PostHouse(r):
 
     def gate():
         m = Mesh()
-        m.add(riverside.pulley(.11), (0, -.02, 2.75))
-        craft.rope(m, [V(-.09, -.02, 2.42), V(-.30, .22, 1.86), V(-.42, .33, 1.10)], .012, REED, sides=5, tail=False)
-        craft.rope(m, [V(.09, -.02, 2.42), V(.42, .16, 1.70), V(.50, .20, 1.16)], .012, REED, sides=5, tail=False)
+        m.add(riverside.pulley(.11), (0, -.10, 2.66))
+        craft.rope(m, [V(-.09, -.10, 2.33), V(-.30, .22, 1.86), V(-.42, .33, 1.10)], .012, REED, sides=5, tail=False)
+        craft.rope(m, [V(.09, -.10, 2.33), V(.42, .16, 1.70), V(.50, .20, 1.16)], .012, REED, sides=5, tail=False)
         craft.turned(m, V(.50, .20, 1.17), -Z, [(0, .03), (.10, .035), (.16, .004)], WOOD, "beam0", sides=6)
         return m
     d("Gate", gate, (-.35, 1.70, 0), 0, "the rope that drops the gate")
@@ -567,14 +567,14 @@ def Vault(r):
 
 
 def RoofHouse(r):
-    d = D(r, harbour.ROOF)
+    d = D(r, harbour.ROOF_IN)
     d.lay("stove-top", (1.80, -1.945, .745), E, .24, .24, "household", ["pot#2"], "her pot, always warm")
     d.shelf("ShelfE", 1.1, 33, ARCHON, (2.32, -.95, 1.70), E, "what she trades for", ["bottle#2", "ewer", "beaker#2", "shell"])
     d("ToolsS", lambda: hang.tools(.8, 7, ("awl", "saw", "mallet", "awl")), (.35, -2.32, 1.72), S, "for mending a boat")
     d("CoilS", lambda: hang.hung_coil(.18, 6, .014, .8, 17), (.30, -2.30, 1.18), S, "a sounding line")
     d("BagR", lambda: hang.netbag(.17, .5, .9, 12), (1.45, -.75, 2.35), 0, "a bag of floats")
     d("LineR", lambda: hang.line(1.2, ["herb", "fish", "onion", "herb"], 9, 26), (.3, -2.0, 2.45), 0, "fish and herbs from the harbour")
-    d("Chart", lambda: lodge.chart(1.02, None, 1.64, 1), (2.34, 1.38, 0), E, "soundings of the harbour, corrected every year")
+    d("Chart", lambda: lodge.chart(1.20, None, 1.66, 1), (2.34, 1.38, 0), E, "soundings of the harbour, corrected every year")
     d("PegRail", lambda: lodge.hanks(.74, 3, 7, (.46, .62), 0., 3), (2.32, 1.46, 1.15), E, "sounding lines, and the leads that take them down")
     d.shelf("ShelfN", .95, 31, ARCHON, (1.52, 2.32, 1.75), N, "her jars", ['ewer', 'King of the Murkmire.esp:9849C0', 'King of the Murkmire.esp:9849BD', 'beaker', 'bottle#2'], 'household')
 
@@ -594,7 +594,7 @@ def RoofHouse(r):
     d.lay("egg", (-1.36, 1.02, .085), 0., .22, .22, "household", ["bird egg"], "an egg that did not hatch")
     d("Nest", lambda: lodge.mossnest(.37, .24, 3), (-1.80, 1.62, 0), .9, "the hatchling's nest, with half of the egg in it")
     d("Shells", lambda: hang.line(.8, "shell", 7, 12, False, .10), (-1.60, 2.30, 1.55), N, "shells for the hatchling to look at")
-    d("Dado", lambda: base.many([lambda m: [craft.member(m, V(*a, .055), V(*b, .055), .03, .11, WOOD, "beam1", col=.7) for i in range(4) for a, b in free(harbour.ROOF, i, 0, 0, .1, .1)]]), (0, 0, 0), 0, "a skirting board")
+    d("Dado", lambda: base.many([lambda m: [craft.member(m, V(*a, .055), V(*b, .055), .03, .11, DARK, "beam1", col=.7) for i in range(4) for a, b in free(harbour.ROOF, i, 0, 0, .1, .1)]]), (0, 0, 0), 0, "a skirting board")
 
 
 def HullHouse(r):

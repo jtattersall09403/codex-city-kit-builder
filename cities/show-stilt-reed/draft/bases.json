@@ -5919,11 +5919,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdInWeir.nif",
   "sig": "STAT",
   "obnd": [
-   -227,
-   -355,
+   -229,
+   -353,
    -15,
-   227,
-   355,
+   229,
+   353,
    248
   ]
  },
@@ -6616,10 +6616,10 @@
   "sig": "STAT",
   "obnd": [
    -153,
-   -174,
+   -175,
    -14,
    153,
-   174,
+   175,
    365
   ]
  },
@@ -6663,12 +6663,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDPostHouseMatFloor.nif",
   "sig": "STAT",
   "obnd": [
-   -48,
-   -30,
+   -67,
+   -42,
    0,
-   48,
-   30,
-   4
+   67,
+   42,
+   2
   ]
  },
  "ARGSrdDPostHouseBag": {
@@ -6784,11 +6784,11 @@
   "sig": "STAT",
   "obnd": [
    -31,
-   -9,
+   -14,
    70,
    38,
    24,
-   195
+   188
   ]
  },
  "ARGSrdDPostHouseChime": {
@@ -8127,11 +8127,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdInHall.nif",
   "sig": "STAT",
   "obnd": [
-   -280,
-   -367,
+   -284,
+   -372,
    -15,
-   280,
-   367,
+   284,
+   372,
    527
   ]
  },
@@ -8944,10 +8944,10 @@
   "sig": "STAT",
   "obnd": [
    -175,
-   -215,
+   -218,
    -9,
    175,
-   215,
+   218,
    604
   ]
  },
@@ -9423,11 +9423,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdInRoof.nif",
   "sig": "STAT",
   "obnd": [
-   -197,
    -198,
+   -199,
    -9,
-   197,
    198,
+   199,
    381
   ]
  },
@@ -9507,12 +9507,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDRoofHouseChart.nif",
   "sig": "STAT",
   "obnd": [
-   -36,
+   -42,
    -7,
-   89,
-   36,
+   86,
+   42,
    0,
-   140
+   146
   ]
  },
  "ARGSrdDRoofHousePegRail": {

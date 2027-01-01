@@ -32,3 +32,11 @@
 | A raft of small cards for reed at a yard's foot filled the heaviest squares | A tussock with a few stalks, and the game's reed rooted in it |
 | Shelves held as one piece with its goods could be neither emptied nor filled | `riverside.store` empty, goods rows at `store_levels` |
 | A held mat set at the water's own height showed only its flower | What floats lies 0.045 m over the water line |
+| One lining of straw from below, however well painted, read as a flat print from the floor | `cover.locks`: ragged tufts row on row over a shaded bed; what says straw is a torn edge against the next lock's shadow |
+| Locks laid straight under a round roof ran into it, and the bed showed through in patches like a jigsaw | Each lock follows the roof: its middle and its tips are measured on the surface |
+| A chart of ink strips modelled on a hide was a few lines from a pace away | Paint it (`sheets/chart.py`): a coast is where a noise goes through a level, so it has bays at every size |
+| The sheet's fine weave drawn twice its size on a wall was a grid of squares | A band of its own, splints a hand long (`house.wicker`), painted in the unused foot of a sheet the room has anyway |
+| A band painted at the foot of a sheet drew what stands at its head | v counts from the foot: what is measured from the top is 1 less it |
+| A binding with one ridge a turn is a saw against the light when it stands near | `craft.coils` near the eye, `craft.bind` farther off |
+| Hung fish from one cell were copies | Cells by kind, and each fish its own length, tone and girth (`hang.CATCH`) |
+| A ledge 1.7 m under a floor could be seen and not walked | `water.pool(lay=)`: 1.85 m from the ledge to the joists; a ladder wherever one can swim |

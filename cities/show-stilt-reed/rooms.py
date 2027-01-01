@@ -75,7 +75,7 @@ def WeirHouse():
     r.held("star", "woven star", "dressing", H("w", .80, 1.55), "she wove it the year her son was hatched")
     r.held("basket", "fish basket", "store", W("w", .06), "the morning's catch goes in it")
     r.held("rope", "rope coil", "store", A("basket", "front", .12), "a line for the trap")
-    r.goods("supper", dict(on="table"), "kitchen", ["bowl", "saltrice porridge", "eelfin meat cooked", "beaker", "dish", "red snapper meat cooked", "food gourd"], "rice, eel and a beaker for each", amount="full")
+    r.goods("supper", dict(on="table"), "kitchen", ["bowl", "saltrice porridge", "eelfin meat cooked", "beaker", "dish", "red snapper meat cooked", "beaker#2"], "rice, eel and a beaker for each", amount="full")
     r.goods("bed-n", W("e", .64), "household", ["saxhleel bone flute", "basket"], "her flute and her basket", wide=.7)
     r.goods("tools", dict(on="bench-e"), "tools", ["chisel", "resin", "iron dagger"], "resin for the seams, a knife")
     r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth-n"), "her place, warmest by the wall", user="the grandmother")
@@ -495,7 +495,7 @@ def Vault():
 
 
 def RoofHouse():
-    h = harbour.ROOF
+    h = harbour.ROOF_IN
     r = Room("RoofHouse", "harbour/roof", "A pilot's house on the roof", "the pilot", kind="home", about="A mat-walled room on short legs over the Company's arcade. A pilot lives here with her hatchling and knows every keel by its sound.",
              people=[dict(who="the pilot", at="table", side="front", does="reads the harbour from her window")], gives=[dict(kind="passage", what="a place in her boat"), dict(kind="treasure", what="a pearl in the votive bowl, which nobody should take")])
     r.shell("InRoof", lambda: inside(h))

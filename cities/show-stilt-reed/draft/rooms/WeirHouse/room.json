@@ -1780,7 +1780,7 @@
    "slot": null,
    "position": [
     -1.35,
-    -1.55,
+    -0.35,
     2.42
    ],
    "yaw": 1.570796,
@@ -1789,19 +1789,19 @@
    "what": "WeirHouse: herbs for the pot 42"
   },
   {
-   "id": "stilt-reed/afd8c1d5cfb40e5b",
-   "mesh": "ARGSrdHungHerb0",
+   "id": "stilt-reed/516a521246ded033",
+   "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.35,
-    -1.9576,
+    -0.742,
     2.41
    ],
-   "yaw": 7.637624,
+   "yaw": 6.952103,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 42: herb 0"
+   "what": "WeirHouse: herbs for the pot 42: fish 0"
   },
   {
    "id": "stilt-reed/93e046a67f65bd5a",
@@ -1810,58 +1810,58 @@
    "slot": null,
    "position": [
     -1.35,
-    -1.7936,
+    -0.6043,
     2.41
    ],
-   "yaw": 3.50835,
+   "yaw": 5.644229,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
    "what": "WeirHouse: herbs for the pot 42: herb 1"
   },
   {
-   "id": "stilt-reed/0076526446be9126",
-   "mesh": "ARGSrdHungHerb2",
+   "id": "stilt-reed/34927398223d737e",
+   "mesh": "ARGSrdHungFish2",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.35,
-    -1.6135,
+    -0.4829,
     2.41
    ],
-   "yaw": 6.603692,
+   "yaw": 5.956164,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 42: herb 2"
+   "what": "WeirHouse: herbs for the pot 42: fish 2"
   },
   {
-   "id": "stilt-reed/373ff1578f3a854c",
-   "mesh": "ARGSrdHungHerb0",
+   "id": "stilt-reed/6be43fce143ab659",
+   "mesh": "ARGSrdHungFish3",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.35,
-    -1.4659,
+    -0.3257,
     2.41
    ],
-   "yaw": 2.017363,
+   "yaw": 4.479052,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 42: herb 3"
+   "what": "WeirHouse: herbs for the pot 42: fish 3"
   },
   {
-   "id": "stilt-reed/191a60d4cfd9e822",
-   "mesh": "ARGSrdHungHerb1",
+   "id": "stilt-reed/610f952c0fad3bac",
+   "mesh": "ARGSrdHungFish4",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.35,
-    -1.3508,
+    -0.2414,
     2.41
    ],
-   "yaw": 3.919326,
+   "yaw": 5.758197,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 42: herb 4"
+   "what": "WeirHouse: herbs for the pot 42: fish 4"
   },
   {
    "id": "stilt-reed/704ea94b696557d2",
@@ -1870,22 +1870,37 @@
    "slot": null,
    "position": [
     -1.35,
-    -1.1421,
+    -0.0713,
     2.41
    ],
-   "yaw": 3.901263,
+   "yaw": 3.062273,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
    "what": "WeirHouse: herbs for the pot 42: herb 5"
   },
   {
-   "id": "stilt-reed/15ebeaa2a2deaac1",
+   "id": "stilt-reed/509d4a5efd3fb18d",
+   "mesh": "ARGSrdHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    0.0264,
+    2.41
+   ],
+   "yaw": 4.24606,
+   "scale": 1.0,
+   "section": "show-stilt-reed/WeirHouse",
+   "what": "WeirHouse: herbs for the pot 42: fish 6"
+  },
+  {
+   "id": "stilt-reed/e12b18f5b9a2d753",
    "mesh": "ARGSrdDWeirHouseHerbsCords",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.35,
-    -1.55,
+    -0.35,
     2.42
    ],
    "yaw": 1.570796,
@@ -1894,7 +1909,7 @@
    "what": "WeirHouse: its cords 43"
   },
   {
-   "id": "stilt-reed/d95b927daf4ff60a",
+   "id": "stilt-reed/6e1791ceb9734e11",
    "mesh": "ARGSrdDWeirHouseHang",
    "type": "STAT",
    "slot": null,
@@ -1909,7 +1924,7 @@
    "what": "WeirHouse: a cloth in the family's ochre 44"
   },
   {
-   "id": "stilt-reed/6c533e278fec3d3d",
+   "id": "stilt-reed/c66c05b895f0ed3f",
    "mesh": "ARGSrdDWeirHouseStore",
    "type": "STAT",
    "slot": null,
@@ -1924,7 +1939,7 @@
    "what": "WeirHouse: a rack: what they sell, and what they keep 45"
   },
   {
-   "id": "stilt-reed/1df9c308197d6ab8",
+   "id": "stilt-reed/b462f949732d99f5",
    "mesh": "ARGSrdDWeirHouseBaskets",
    "type": "STAT",
    "slot": null,
@@ -1939,7 +1954,7 @@
    "what": "WeirHouse: two open baskets by the bed 46"
   },
   {
-   "id": "stilt-reed/c4fca9b9df7a06d7",
+   "id": "stilt-reed/71db8b767d4330b4",
    "mesh": "ARGSrdDWeirHouseLampN",
    "type": "STAT",
    "slot": null,

@@ -70,7 +70,7 @@ PAINT = {
     "SrGoods": (lambda: goods.goods(WARES), 1.),
     "SrCloth": (lambda: cloth.cloth(CLOTHS), 4.),
     "SrGlass": (lambda: glass.window(glass.Window(pattern="slat", panes=(1, 17), tints=(((206, 160, 92), .6), ((186, 132, 74), .4)), lead=(118, 90, 56), clear=.15, even=.75, dirt=.7, seed=19)), 1.),
-    "SrDay": (glass.sky, 2.),
+    "SrDay": (lambda: glass.sky(dict(glass.HOURS, day=((178, 186, 164), (206, 212, 204), (50, 70, 34)))), 2.),
     "SrYarn": (lambda: yarn.weave(yarn.Weave(stain=.45, seed=4)), 2.),
     "SrEmber": (embers.embers, 1.),
     "SrHung": (lambda: hung.hung(hung.Hung(leaf=(88, 98, 58), brown=(132, 92, 62), fine=True, seed=21)), 1.),

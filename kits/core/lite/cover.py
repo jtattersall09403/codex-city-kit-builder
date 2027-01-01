@@ -181,7 +181,7 @@ def locks(m, S, normal, stock, cuts, rows=3, wide=.34, long=.44, gap=.030, lift=
     g = np.random.default_rng(seed+23)
     shade = (lambda p: 1.) if tint is None else tint
     col = np.asarray(col, float)*np.ones(3)
-    soffit(m, S, normal, stock, cuts, hang=.012, belly=.018, col=col*.72, seed=seed, tint=tint, loose=0., step=.24, sheaf=.5)
+    soffit(m, S, normal, stock, cuts, hang=.004, belly=.010, col=col*.72, seed=seed, tint=tint, loose=0., step=.24, sheaf=.5)
     lo, hi = cuts[0], cuts[-1]
     U = np.linspace(0, 1, 9)
     a, b = stock.rows['tuft']
@@ -205,7 +205,12 @@ def locks(m, S, normal, stock, cuts, rows=3, wide=.34, long=.44, gap=.030, lift=
                 w = min(w, .5*run[-1])
                 q = np.clip(x+over @ side*np.array([-w, w]), 0, run[-1])-x          # never through the hip beside it
                 up = lift*g.uniform(.5, 1.5)
-                P = np.array([[p+over*o+way*L*v+n_*(gap+up*v**1.3+.010*math.sin(3*v+i)+s_*.010) for o, s_ in zip(q, (g.uniform(-1, 1), g.uniform(-1, 1)))] for v in (0, .5, 1.)])
+                pace = np.linalg.norm(S(u, max(lo, t-e))-S(u, t+e))/(t+e-max(lo, t-e))
+                lie = {}
+                for v in (0, .5, 1.):          # it lies along the roof as the roof bends: laid straight, it would run into a round one and the bed would show through in patches
+                    s_ = t-L*v*math.cos(turn)/max(pace, 1e-6)
+                    lie[v] = S(u, max(lo, s_))+down*max(0., lo-s_)*pace-side*math.sin(turn)*L*v
+                P = np.array([[lie[v]+over*o+n_*(gap+up*v**1.3+.010*math.sin(3*v+i)+s_*.010) for o, s_ in zip(q, (g.uniform(-1, 1), g.uniform(-1, 1)))] for v in (0, .5, 1.)])
                 c0 = g.integers(4)/4+.002
                 share = (q[1]-q[0])/(b-a)/stock.metres
                 v0 = a+(b-a)*(1-min(1., share))*g.random()

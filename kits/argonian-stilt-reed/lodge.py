@@ -55,7 +55,7 @@ def nethammock(l=2.6, w=.80, who=RIVER, seed=0, cloth="sack", posts=True):
     if posts:
         for s in (-1, 1):
             works.pole(m, (s*l/2, 0, -.05), (s*l/2+.02*s, 0, 1.78), .062, who.wood, seed=s+seed, sides=8)
-            craft.bind(m, (s*l/2, 0, top), Z, .062, 7, REED, .015, sides=8)
+            craft.coils(m, (s*l/2, 0, top), .062, 5, REED, .022, 8, 1., s)
             works.pole(m, (s*l/2, -.45, .04), (s*l/2, .45, .04), .05, who.wood, sides=6)
             m.solid((s*l/2, 0, .85), (.14, .14, 1.7))
 
@@ -92,7 +92,7 @@ def nethammock(l=2.6, w=.80, who=RIVER, seed=0, cloth="sack", posts=True):
                 out = .030*math.sin(11*a+p_)+.022*math.sin(19*a+q_)
                 row.append(V(x, s[1]-(.035+.10*over+out*min(1, over*6) if over else 0), s[2]+.014+heap(x, y)*(.6 if over else 1.)-over*.92+.010*math.sin(9*x+6*y+p_)))
             G.append(row)
-        weave.cloth(m, np.array(G), np.array([.78, .66, .48]), "cane", 2.4, .007, None, out=(0, 0, 1))
+        weave.cloth(m, np.array(G), np.array([.60, .50, .37]), "cane", 2.4, .007, None, out=(0, 0, 1))
     m.solid((0, 0, .45), (l*.62, w*.8, .14))
     return m
 
@@ -235,6 +235,42 @@ def blanket(l=2.4, w=1.4, part=.78, over=.42, seed=0, bands=((.62, .24, .15), (.
     return m
 
 
+def rug(w=1.9, l=1.25, seed=0, ground=(.88, .44, .29), figure=(.40, .60, .52), cell=.042):
+    """A flat-woven rug: a warm ground, a band in the second colour inside each long edge, a row of stepped lozenges down the middle, worn paler where it is trodden, a fringe at both ends. Every run
+    of one colour is one face, so the figure is as sharp as the weave and costs a few hundred triangles."""
+    m = Mesh()
+    R = chance(("rug", seed))
+    nx, ny = round(w/cell), round(l/cell)
+    dx, dy = w/nx, l/ny
+    each = nx/5
+    va, vb = float(YARN.v("wool", .06)), float(YARN.v("wool", .94))
+    for j in range(ny):
+        e = min(j, ny-1-j)
+        row = []
+        for i in range(nx):
+            a, b = abs((i+.5) % each-each/2), abs(j+.5-ny/2)
+            k = 1 if e in (3, 4) or 1.2 < a*1.0+b*1.3 < 4.6 and ny*.5-abs(b) > 6 else 2 if e == 6 or a+b*1.3 <= 1.2 else 0
+            row.append(k)
+        y, i, tone = -l/2+j*dy, 0, R.uniform(.90, 1.08)
+        while i < nx:
+            n = i
+            while n < nx and row[n] == row[i] and n-i < 9:
+                n += 1
+            c = np.array((ground, figure, (.70, .30, .20))[row[i]])*tone*R.uniform(.95, 1.05)*(1+.10*math.exp(-((j/ny-.5)/.3)**2))
+            q = [V(-w/2+i*dx, y, .014), V(-w/2+n*dx, y, .014), V(-w/2+n*dx, y+dy, .014), V(-w/2+i*dx, y+dy, .014)]
+            f = [(-w/2+i*dx)/YARN.metres+.13*(j % 7), (-w/2+n*dx)/YARN.metres+.13*(j % 7)]
+            g = va+(vb-va)*((j*.31) % .7)
+            h = g+(vb-va)*.3
+            m.quad(YARN.mat, *q, [(f[0], g), (f[1], g), (f[1], h), (f[0], h)], c)
+            i = n
+    for s in (-1, 1):
+        craft.rope(m, [V(-w/2, s*l/2, .010), V(0, s*(l/2+.004), .010), V(w/2, s*l/2, .010)], .009, REED, "bark", sides=4, tail=False, col=np.array(ground)*.8)
+        for k in range(round(l/.030)):
+            y = -l/2+.015+.030*k
+            craft.rope(m, [V(s*(w/2-.01), y, .013), V(s*(w/2+.03), y+R.uniform(-.006, .006), .010), V(s*(w/2+R.uniform(.055, .08)), y+R.uniform(-.018, .018), .005)], .0035, REED, "bark", sides=3, tail=False, col=(.92, .74, .56))
+    return m
+
+
 def _plate(m, a, b, z0, z1, y, col, thick=.012, rivets=True):
     """An iron plate on a face that looks to -y, its edge turned, rivets at its corners."""
     craft.member(m, V((a+b)/2, y, z0), V((a+b)/2, y, z1), b-a, thick, IRON, "plate", arris=.003, up=(0, -1, 0), col=col)
@@ -250,8 +286,8 @@ def range_(w=.85, d=.58, h=.70, pipe_=3.1, bend=(0, -.15), seed=0, kind="burner"
     m = Mesh()
     R = chance(("range", seed))
     y0, black = -d/2, np.array([.40, .37, .36])
-    brick = [np.array(c) for c in ((.74, .42, .34), (.60, .34, .29), (.86, .50, .38), (.46, .30, .28), (.66, .44, .36), (.38, .27, .26))]
-    m.box("SrBrick", (0, .01, 0), (w-.03, d-.03, h-.01), col=.26, skip="b")
+    brick = [np.array(c) for c in ((.54, .40, .35), (.43, .34, .31), (.62, .46, .38), (.34, .28, .27), (.50, .41, .36), (.27, .24, .24))]
+    m.box("SrBrick", (0, .01, 0), (w-.03, d-.03, h-.01), col=.55, skip="b")
     fw = .46          # the iron front, between two piers
     iron = lambda s, z: not (abs(s-w/2) < fw/2+.01 and .08 < z < h-.05)
     sooty = lambda P: np.clip(1-.55*np.exp(-((np.abs(P[:, 0])-fw/2)/.10)**2)*(P[:, 2] > .25)-.25*(P[:, 2] < .09)-.28*(P[:, 2] > h-.12), .25, 1)[:, None]*np.ones(3)

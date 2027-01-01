@@ -396,6 +396,17 @@ def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
     m.grid(fibre.mat, P, np.stack([u, v], -1), np.broadcast_to(np.asarray([1. if i % 2 else .5 for i in range(k)])[:, None, None]*np.broadcast_to(np.asarray(col, float), 3), (*u.shape, 3)), True, flip=True)
 
 
+def coils(m, at, r, n, fibre, rope=.02, sides=8, col=1., seed=0):
+    """`bind` round an upright post that stands near the eye: each turn is flat on top, so its edge against the light is a row of rounds and no saw. Six triangles a side and turn."""
+    g, at = np.random.default_rng(abs(int(seed))+5), np.asarray(at, float); A = np.linspace(0, math.tau, sides+1); o = 1/math.cos(math.pi/sides); G, v, c, u = [], [], [], []
+    for i in range(n):
+        out, tilt = rope*g.uniform(.86, 1.06), g.uniform(-.12, .12)*rope
+        for dz, dr, y, k in ((0, .12, .02, .42), (.24, .96, .30, .92), (.76, .96, .72, 1.)):
+            q = r*o+out*dr; G.append(at+np.stack([np.cos(A)*q, np.sin(A)*q, (i-n/2+dz)*rope+tilt*np.cos(A)], 1)); v.append(float(fibre.v('rope', y))); c.append(k); u.append(A*r*1.4/fibre.metres+.17*i)
+    G.append(at+np.stack([np.cos(A)*r, np.sin(A)*r, np.full(len(A), n/2*rope)], 1)); v.append(float(fibre.v('rope', .02))); c.append(.42); u.append(u[-1]); G = np.array(G)
+    m.grid(fibre.mat, G, np.stack([np.array(u), np.broadcast_to(np.array(v)[:, None], G.shape[:2])], -1), np.broadcast_to(np.array(c)[:, None, None]*np.broadcast_to(np.asarray(col, float), 3), G.shape), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-at) < 0))
+
+
 def stock_coat(s): return getattr(s, 'coat', False)
 
 

@@ -17,6 +17,7 @@ STONE = craft.Stock(WHITE, dict(all=(.01, .115)), 4., "stone")
 POT = craft.Stock(CLAY, dict(all=(.05, .30)), 4., "stone")
 GLOW = craft.Stock("SrGlass", dict(all=(.02, .98)), 1., "glass")
 Y_ = V(0, 1, 0)
+DRY = np.array([1., .80, .74])          # over a bunch of herbs: days under the roof take the green out of them
 CHARGE = craft.Stock("SrDay", dict(all=(.06, .18)), 2., "glass")          # the bright of the sky: what a struck bone gives
 CLOTHS = ("rose", "indigo", "sail", "blood", "sack")          # what a cloth can be called: weave.DYE
 
@@ -53,9 +54,9 @@ def _one(m, kind, p, R, s=1., k=None):
         weave.lash(m, q-Z*L*.13, Z, L*.022, 2, .0045, 0, per=6, sides=3)
     elif kind == "herb":
         L = R.uniform(.36, .52)*s
-        dried.bunch(m, "SrHung", q+Z*.03, L, R.randrange(99), R.choice((0, 0, 1, 0, 2, 3)), 1.)
+        dried.bunch(m, "SrHung", q+Z*.03, L, R.randrange(99), R.choice((0, 0, 1, 0, 2, 3)), DRY)
         if R.random() < .5:          # two tied as one
-            dried.bunch(m, "SrHung", q+Z*.03, L*.8, R.randrange(99), 0, .9, 2)
+            dried.bunch(m, "SrHung", q+Z*.03, L*.8, R.randrange(99), 0, .9*DRY, 2)
         weave.lash(m, q-Z*.035, Z, .015*s, 3, .0045, 0, per=7, sides=3)
     elif kind == "teeth":
         L = R.uniform(.05, .11)*s

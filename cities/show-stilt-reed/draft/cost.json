@@ -2772,10 +2772,10 @@
 ],
 "middle": [
 3.5,
-7.8,
-132.5
+5.0,
+129.3
 ],
-"radius": 72.1
+"radius": 70.1
 },
 "ARGSrdDPostHouseGourds": {
 "triangles": 848,
@@ -2829,16 +2829,17 @@
 "radius": 17.8
 },
 "ARGSrdDPostHouseMatFloor": {
-"triangles": 768,
+"triangles": 1298,
 "sheets": [
-"SrReed"
+"SrReed",
+"SrYarn"
 ],
 "middle": [
-0.1,
 0.0,
-1.7
+0.0,
+0.7
 ],
-"radius": 56.0
+"radius": 78.5
 },
 "ARGSrdDPostHouseShelfE": {
 "triangles": 140,
@@ -2974,9 +2975,9 @@
 "middle": [
 0.0,
 -3.5,
-114.8
+116.2
 ],
-"radius": 43.7
+"radius": 51.4
 },
 "ARGSrdDRoofHouseCoat": {
 "triangles": 728,
@@ -3033,7 +3034,7 @@
 "ARGSrdDRoofHouseDado": {
 "triangles": 140,
 "sheets": [
-"SrWood"
+"SrDark"
 ],
 "middle": [
 0.0,
@@ -5865,13 +5866,13 @@
 "radius": 118.6
 },
 "ARGSrdHamPost": {
-"triangles": 5932,
+"triangles": 5964,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
-0.1,
+0.0,
 0.0,
 60.5
 ],
@@ -6649,7 +6650,7 @@
 "radius": 149.2
 },
 "ARGSrdInBurnt": {
-"triangles": 16488,
+"triangles": 16624,
 "sheets": [
 "SrChar",
 "SrDark",
@@ -6695,10 +6696,10 @@
 ],
 "middle": [
 0.0,
--0.0,
+0.0,
 255.9
 ],
-"radius": 534.5,
+"radius": 539.9,
 "kind": "hall"
 },
 "ARGSrdInHigh": {
@@ -6781,7 +6782,7 @@
 "kind": "room"
 },
 "ARGSrdInPost": {
-"triangles": 25756,
+"triangles": 25832,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -6795,13 +6796,15 @@
 0.0,
 175.5
 ],
-"radius": 298.9,
+"radius": 299.1,
 "kind": "room"
 },
 "ARGSrdInRoof": {
-"triangles": 29042,
+"triangles": 29270,
 "sheets": [
 "SrBeast",
+"SrChart",
+"SrDark",
 "SrDay",
 "SrGlass",
 "SrReed",
@@ -6809,15 +6812,15 @@
 "SrWood"
 ],
 "middle": [
--0.0,
 0.0,
-186.1
+0.0,
+186.2
 ],
-"radius": 339.9,
+"radius": 341.0,
 "kind": "room"
 },
 "ARGSrdInRose": {
-"triangles": 33750,
+"triangles": 33782,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -6832,7 +6835,7 @@
 0.0,
 297.7
 ],
-"radius": 412.4,
+"radius": 414.0,
 "kind": "room"
 },
 "ARGSrdInSkull": {
@@ -6892,10 +6895,10 @@
 ],
 "middle": [
 0.0,
-0.0,
+-0.0,
 116.7
 ],
-"radius": 440.5,
+"radius": 439.5,
 "kind": "room"
 },
 "ARGSrdInWet": {
@@ -8449,8 +8452,9 @@
 "radius": 95.6
 },
 "ARGSrdRoofHouse": {
-"triangles": 16504,
+"triangles": 16716,
 "sheets": [
+"SrChart",
 "SrGlass",
 "SrReed",
 "SrWood"

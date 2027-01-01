@@ -16,15 +16,41 @@ from .masonry import lin
 
 @dataclass(frozen=True)
 class Chart:
-    skin: tuple = (202, 178, 132)
+    skin: tuple = (222, 202, 160)
     old: tuple = (140, 100, 58)
     ink: tuple = (52, 36, 26)
     red: tuple = (134, 48, 34)
     land: float = .40             # share of it that is land
+    splint: tuple = (200, 160, 106)
     seed: int = 5
 
 
 TALL = .70                        # the share of the sheet, from its top, that the chart takes
+BAND, LOW = .276, .988            # under it: a band of broad wicker that runs round the sheet, its height and where its foot is, in metres from the top
+
+
+def wicker(look, n, N):
+    """Colour and height of splints over and under, .125 m long and .017 deep, each course half a splint on from the last, two thin withies standing where they go under. Repeats along x and up each BAND."""
+    y, x = (np.mgrid[0:n, 0:n]+.5)/n
+    long, deep = 1/8, BAND/16
+    row = np.floor((LOW-y)/deep).astype(int)
+    v = (LOW-y)/deep-row
+    s = x/long+.5*(row % 2)
+    k = np.floor(s).astype(int) % 8
+    u = s-np.floor(s)
+    g = np.random.default_rng(look.seed+40)
+    T = g.normal(0, 1, (16, 8, 2))[row % 16, k]
+    over = np.clip(np.minimum(u, 1-u)/.24, 0, 1)
+    body = ease(np.minimum(v, 1-v), .02, .16)
+    bow = np.sqrt(np.clip(1-(2*v-1)**2*.75, 0, 1))
+    stake = np.maximum(np.exp(-((u-.045)/.022)**4), np.exp(-((u-.955)/.022)**4))
+    grain = N(31, 90, 420, .5)*.5+.5*np.sin(((LOW-y)/deep*7+.5*N(32, 2, 30))*math.tau)*.35
+    tone = 1+.15*T[..., 0]+.16*grain
+    C = np.broadcast_to(lin(look.splint), (n, n, 3))*(tone*(.40+.60*over**.7)*(.16+.84*body)*(.55+.45*bow))[..., None]
+    C = mix(C, lin((150, 112, 66)), .30*ease(T[..., 1]+.5*N(33, 2, 20), .6, 1.9))
+    C = mix(C, lin((216, 180, 124))*(.30+.62*body+.08*grain)[..., None], .85*stake)
+    C = C*(1+.06*N(34, 2, 9, 1.2)-.22*ease(N(35, 2, 30, 1.2), 1.1, 2.2))[..., None]
+    return C, .0042*over*body*bow+.0036*stake+.0002*grain
 
 
 def chart(look=Chart(), n=1024):
@@ -37,9 +63,9 @@ def chart(look=Chart(), n=1024):
     inner = ease(np.minimum(np.minimum(x, 1-x), np.minimum(t, 1-t)*TALL), .064, .066)
     px = np.hypot(*np.gradient(d))+1e-6
     off = d/px                                                                                 # pixels from the coast
-    coast = np.exp(-(off/1.5)**2)
+    coast = np.exp(-(off/3.0)**2)
     sea = np.exp(-((off+6)/1.0)**2)*.55+np.exp(-((off+11)/1.0)**2)*.35+np.exp(-((off+17)/1.)**2)*.2
-    hatch = ease(off, 0, 1)*(1-ease(off, 9, 13))*(np.sin((x*.8+y)*n*.9) > .1)*.55
+    hatch = ease(off, 0, 1)*(1-ease(off, 9, 13))*(np.sin((x*.8+y)*n*.9) > .1)*.72
     hill = ease(d, .55, .9)*(np.exp(-((N(3, 12, 50, .9))/.16)**2))*.5
     im = Image.new("L", (2*n, 2*n), 0)
     r = Image.new("L", (2*n, 2*n), 0)
@@ -48,7 +74,7 @@ def chart(look=Chart(), n=1024):
     for cx, cy, R in ((.36, .74, .050), (.74, .58, .034)):                                      # roses, and the courses from them
         for k in range(32):
             a = k*math.tau/32
-            I.line([q(cx, cy), (q(cx, cy)[0]+3*n*math.cos(a), q(cx, cy)[1]+3*n*math.sin(a))], fill=88 if k % 2 else 128, width=2)
+            I.line([q(cx, cy), (q(cx, cy)[0]+3*n*math.cos(a), q(cx, cy)[1]+3*n*math.sin(a))], fill=120 if k % 2 else 175, width=3)
         c = q(cx, cy)
         for w in (1., .86, .5):
             b = R*2*n*w
@@ -91,17 +117,20 @@ def chart(look=Chart(), n=1024):
     worn = ease(N(4, 3, 90, 1.1), -1.6, .6)                                                     # the pen ran dry, and hands have been over it
     ink = np.clip(np.maximum(down(im), (coast+sea+hatch+hill)*inner), 0, 1)*(.45+.5*worn)
     red = down(r)*(.5+.5*worn)
-    C = mix(np.broadcast_to(lin(look.skin), (n, n, 3)), lin(look.old), .55*ease(N(5, 1, 9, 1.4), -.6, 1.6))
+    C = mix(np.broadcast_to(lin(look.skin), (n, n, 3)), lin(look.old), .42*ease(N(5, 1, 9, 1.4), -.6, 1.6))
     edge = np.minimum(np.minimum(x, 1-x), np.minimum(t, 1-t)*TALL)+.012*N(6, 4, 60, 1.3)
-    C = mix(C, lin((86, 54, 30)), .80*(1-ease(edge, .012, .075)))
-    for cx, cy, R in ((.22, .30, .07), (.80, .80, .09), (.58, .22, .045)):                      # a cup stood here
+    C = mix(C, lin((86, 54, 30)), .92*(1-ease(edge, .014, .060)))
+    for cx, cy, R in ((.20, .33, .034), (.83, .78, .038)):                      # a cup stood here
         b = np.hypot(x-cx, y-cy*TALL)+.004*N(7, 4, 20)
         C = mix(C, lin((104, 66, 36)), .5*np.exp(-((b-R)/.004)**2)+.16*(b < R))
     C = C*(1+.10*N(8, 20, 300, .8)+.05*N(9, 200, 500, .3))[..., None]
     C = mix(C, lin(look.red), .85*red)
-    C = mix(C, lin(look.ink), .88*ink)
+    C = mix(C, lin(look.ink), np.clip(1.25*ink, 0, .95))
     fold = sum(np.exp(-((a-b+.002*N(10+i, 2, 20))/.0022)**2) for i, (a, b) in enumerate(((x, .335), (x, .668), (y, TALL*.5))))
     C = C*(1-.38*np.clip(fold, 0, 1))[..., None]
     h = .0016*N(13, 2, 24, 1.3)-.0022*np.clip(fold, 0, 1)+.0002*N(14, 60, 400, .6)
     a = ease(edge, .006, .009)*(t < 1)
+    low = y > TALL+.004
+    wc, wh = wicker(look, n, N)
+    C, h, a = np.where(low[..., None], wc, C), np.where(low, wh, h), np.where(low, 1., a)
     return C.clip(0, 1).astype("f4"), h.astype("f4"), np.full((n, n), .14, "f4"), 1., a.astype("f4")
