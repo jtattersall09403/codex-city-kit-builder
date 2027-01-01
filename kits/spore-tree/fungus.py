@@ -52,10 +52,10 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
     w = np.interp(b, a, lip)
     d = np.interp(b, a, drop)
     p = np.r_[.985, np.linspace(.93, max(.10, stem_r*.55/R), 5)]
-    deep = np.array([.0, .42, .62, .66, .58, .34])*h*.46
+    deep = np.array([.0, .46, .70, .78, .70, .42])*h*.62
     zz = np.interp(p, [.12, .5, .8, .93, .985], [.42, .30, .10, -.10, -.27])*h
     Y = np.stack([c[0]+p[:, None]*w*R*np.cos(b), c[1]+p[:, None]*w*R*np.sin(b), c[2]+zz[:, None]+d*p[:, None]**3-sag*p[:, None]**4-deep[:, None]*(np.arange(m+1) % 2)], -1)
-    col = np.where((np.arange(m+1) % 2)[None, :, None] > 0, 1.05, .22)*PALE*np.interp(p, [.1, .96], [.72, 1.])[:, None, None]
+    col = np.where((np.arange(m+1) % 2)[None, :, None] > 0, 1.15, .10)*PALE*np.interp(p, [.1, .96], [.72, 1.])[:, None, None]
     UV_ = np.stack([np.broadcast_to((1-p)[:, None]*R/2, Y.shape[:2]), np.broadcast_to(np.arange(m+1)[None]*.21, Y.shape[:2])], -1)
     for i in range(m):          # each side of a fold is lit by the way it faces: lit alike from below, the folds are a flat painted fan
         e_ = np.gradient(Y[:, i], axis=0)
@@ -70,9 +70,9 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
     rr = np.stack([np.cos(tc), np.sin(tc), 0*tc], -1)
     for w_ in (1, -1):
         sheet(M, FLESH, H-rr*w_*-.012, np.stack([np.stack([0*l, l*.6, l])/2, np.broadcast_to(tc*R/2, (3, len(tc)))], -1), np.broadcast_to(rr*w_, H.shape), np.array([.7, .95, 1.15])[:, None, None]*np.ones((1, len(tc), 1))*PALE)
-    for i in range(n*3):          # and rags of it that never fell
+    for i in range(n*4):          # and rags of it that never fell
         j = int(g.integers(0, n*5))
-        f_, l_ = np.array([math.cos(tc[j]), math.sin(tc[j]), 0]), R*g.uniform(.03, .13)
+        f_, l_ = np.array([math.cos(tc[j]), math.sin(tc[j]), 0]), R*g.uniform(.03, .16)
         s_, w_ = np.array([-f_[1], f_[0], 0]), R*g.uniform(.008, .022)
         p_ = H[1, j]
         q_ = np.linspace(0, 1, 5)

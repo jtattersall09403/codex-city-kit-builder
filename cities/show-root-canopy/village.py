@@ -135,14 +135,28 @@ def outside():
         P.put("LampArm", x, y, z, [2.6, .5, -2.4, -1.9, .7][i], "a bent withy for a lamp", lamp_arm() if i == 0 else None)
         q = [2.6, .5, -2.4, -1.9, .7][i]
         P.lantern(f"lamp{i}", (x+.72*math.cos(q), y+.72*math.sin(q), z), q)
-    lit, used = 0, []
+    lit, used, lash_ = 0, [], []
     for E, at in ((LIMBS[0], (-7.5, 14.)), (LIMBS[1], (20., 9.)), (LIMBS[1], (9.5, 9.5)), (LIMBS[0], (-4.5, 6.)), (LIMBS[0], (-17., 4.)), (LIMBS[1], (12., -2.)), (LIMBS[1], (21., 0.))):          # lights hung out on the limbs, each on a cord from the end of a bough
         p = min((q for q in E if 10 < q[2] < 15 and all(np.linalg.norm(q-u) > 2. for u in used)), key=lambda q: math.hypot(q[0]-at[0], q[1]-at[1]))
         z = p[2]-3.1-.9*(lit % 3 == 1)
         used.append(p)
-        P.put("BasketLamp", p[0], p[1], z, lit*1.3, "a basket hung out with a light in it", basket_lamp() if lit == 0 else None)
+        lash_.append(p); P.put("BasketLamp", p[0], p[1], z, lit*1.3, "a basket hung out with a light in it", basket_lamp() if lit == 0 else None)
         P.fire(f"far{lit}", "lantern", (float(p[0]), float(p[1]), float(z)), .12)
         lit += 1
+    RM = mesh.Mesh()          # how each is made fast, and the lines they are hauled up by, slack from bough to bough
+    for p_ in lash_:
+        hang.bound(RM, np.asarray(p_)-(0, 0, .03), (1., .2, 0), .115, 7, .019, .9, 10)
+        rk.wand(RM, [np.asarray(p_)-(0, 0, .05), np.asarray(p_)-(0, 0, .6)], .030, row="rope", sides=6, col=.8)
+    for E in LIMBS:
+        E_ = sorted((q for q in E if 8 < q[2] < 15), key=lambda q: math.atan2(*(q-np.mean(E, 0))[[1, 0]]))
+        for a_, b_ in zip(E_, E_[1:]):
+            d_ = np.linalg.norm(b_-a_)
+            if 1.5 < d_ < 9:
+                rk.wand(RM, rk.spline([a_, (a_+b_)/2-(0, 0, .22*d_), b_], 13), .026, row="rope", sides=5, col=.78)
+                hang.bound(RM, a_, b_-a_+(0, 0, .2), .11, 4, .018, .85, 8)
+    from lite import cover as cover_
+    cover_.moss(RM, [q-(0, 0, .05) for E in LIMBS for q in E if q[2] < 16], rk.MOSS, 15, (.5, 1.7), (.35, .7))
+    P.put("Rigging", 0, 0, 0, 0, "lines and lashings in the boughs", RM, True)
     # the forest that closes it in
     far(P, ((-25, -7, .3), (27, 18, 1.9), (4, 25, 4.), (-9, 27, 5.2), (32, -9, 2.6), (-27, 16, 1.1), (19, 27, .6)), ring=6)
     M = mesh.Mesh()
@@ -224,7 +238,7 @@ def hearth(bar=True):
                 rk.tube(M, [(k*.985, 0, 1.40), (k*.985, e*.6, 1.53), (k*.99, e, 1.50+l)], [.044, .034, .022], 7, rk.STRAND, rk.LIVE*.7)
             decks.lash(M, (k*.985, 0, 1.53), (0, 0, 1.), .058, 4)
         decks.pole(M, (-1.24, .01, 1.575), (1.22, -.01, 1.60), .036, .6, 7)
-        rk.wand(M, [(0, 0, 1.60), (.01, 0, 1.20), (0, 0, .92)], .012, row="rope", sides=5, col=.7)
+        rk.wand(M, [(0, 0, 1.60), (.01, 0, 1.20), (0, 0, .84)], .013, row="rope", sides=5, col=.7)
         decks.lash(M, (0, 0, 1.585), (1., 0, 0), .042, 4)
     M.hull(np.array([(.90*math.cos(t), .90*math.sin(t), v) for t in np.arange(8)*rk.EIGHTH for v in (0, .2)]))
     return M

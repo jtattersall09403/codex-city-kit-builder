@@ -29,12 +29,13 @@ def ground(x, y):
 def outside():
     P = Place("three-caps", (220, 220), ground)
     g = P.g
-    t = fungus.stem(3.9, 14.5, 6, taper=.36, curve=0., clear=(-2.75,), flare=1.2, foot=2.0)
+    t = fungus.stem(3.9, 14.5, 6, taper=.36, curve=0., clear=(-2.75,), flare=1.2, foot=2.0, around=104)
     d0 = t.gap(-2.75, .72, w=1.4, h=2.25)
     d1 = t.door(-.35, UP, w=1.32, h=2.26)
     for l, W in WIN.items():
         for k in W:
             t.window(k*rk.EIGHTH-.35+S if k*rk.EIGHTH-.35+S < math.pi-.2 else k*rk.EIGHTH-.35+S-2*math.pi, UP+l*3.2+1.12, .74, .90)
+    t.deep = 1.9          # its bark is split as deep as a hand, where a boat's crew walks up to it
     t.build()
     M = t.M
     fungus.cap(M, t.axis(13.6), 9.6, 3.4, 3, 56, 2.6, sag=1.5, folds=56)
@@ -69,7 +70,7 @@ def outside():
     P.put("GreatCap", 0, 0, 0, 0, "the greatest of the three, its stem sawn into rooms", M, True)
     P.door("GillHall", d0, what="a doorway sawn open again in a bulge of new flesh", leaf=None)
     P.door("StemLodging", d1, what="the boatmen's door, half way up the stem")
-    w, a = decks.winder(t, .75, UP, -1.92, 1, 1.35, "shelf", seed=3, rails=True, shelf=lambda *a, **k: fungus.shelf(*a, **{**k, "top_": rk.FLESH, "plain": True, "thick": .12}))
+    w, a = decks.winder(t, .75, UP, -1.92, 1, 1.35, "shelf", seed=3, rails=True, shelf=lambda *a, **k: fungus.shelf(*a, **{**k, "top_": rk.FLESH, "plain": True, "thick": .30}))
     P.put("ShelfStair", 0, 0, 0, 0, "shelf fungus grown into a stair", w, True)
     M = mesh.Mesh()
     fungus.shelf(M, t.point(-.35, UP, -.15), -.35, 2.3, 3.6, 5, thick=.42)

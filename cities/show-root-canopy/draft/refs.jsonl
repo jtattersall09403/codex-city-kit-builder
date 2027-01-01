@@ -39,25 +39,26 @@
 {"id": "show-root-canopy/d800db6dff843415", "key": "ARGRcnVilBasketLamp", "section": "crown-village", "pos": [-662.0, 89.0, 725.1], "turn": -5.2, "scale": 1, "what": "a basket hung out with a light in it"}
 {"id": "show-root-canopy/9fa6cb1242d1bf62", "key": "ARGRcnVilBasketLamp", "section": "crown-village", "pos": [809.3, -57.8, 768.0], "turn": -6.5, "scale": 1, "what": "a basket hung out with a light in it"}
 {"id": "show-root-canopy/0210a6e080004e56", "key": "ARGRcnVilBasketLamp", "section": "crown-village", "pos": [1505.4, 121.7, 805.4], "turn": -7.8, "scale": 1, "what": "a basket hung out with a light in it"}
-{"id": "show-root-canopy/2ad2845d6f6bb7f0", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [-1750.0, -490.0, 27.0], "turn": -0.3, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/8f36159d382dd2af", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [1890.0, 1260.0, 25.6], "turn": -1.9, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/47809a8f78794b0c", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [280.0, 1750.0, 36.6], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/bd60cb0c59096545", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [-630.0, 1890.0, 26.7], "turn": -5.2, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/a643bd11ebf79512", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [2240.0, -630.0, 29.4], "turn": -2.6, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/21ae8bc9aeda9e51", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [-1890.0, 1120.0, -105.1], "turn": -1.1, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/d81b4dcfaadc8e2d", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [1330.0, 1890.0, -106.3], "turn": -0.6, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/cd0ddf65e5b3a9ad", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [-1330.2, 1990.3, -106.2], "turn": -1.92004, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/d0bbc269cce68955", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [-2569.4, -421.9, -107.3], "turn": -5.22641, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/87b447a040b18382", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [2542.7, 76.0, -102.5], "turn": -4.04652, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/cc009f20b77cadda", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [44.5, 2269.0, -105.2], "turn": -5.25738, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/56c0ab90c1bd315d", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [489.0, 2797.4, -104.5], "turn": -2.73749, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/4c3ed5dde116e4ed", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [-2462.4, 208.3, -103.6], "turn": -5.41561, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/125f4d77b3e0eabe", "key": "ARGRcnVilUndergrowth", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "moss, fern and creeper on the islets"}
-{"id": "show-root-canopy/cea5d3d45df8d015", "key": "ARGRcnVilSmokeYard", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "skins laced wet, creels and split wood round the smoking fire"}
-{"id": "show-root-canopy/71f5cd2d15f57192", "key": "ARGRcnVilSkins", "section": "crown-village", "pos": [686.0, -1022.0, 43.1], "turn": -2.2, "scale": 1, "what": "skins of the hunters' catch drying on a line"}
-{"id": "show-root-canopy/baf6b0a59f9b610f", "key": "ARGRcnHungSwampLeaf", "section": "crown-village", "pos": [295.8, -323.0, 375.2], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/9ba1ee6b83940234", "key": "ARGRcnHungHackle", "section": "crown-village", "pos": [326.2, -288.8, 375.2], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/dd7a151b9f8c0006", "key": "ARGRcnHungBloom", "section": "crown-village", "pos": [371.8, -237.5, 375.2], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/7f7bf1d441cd7405", "key": "ARGRcnVilRigging", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "lines and lashings in the boughs"}
+{"id": "show-root-canopy/153d85f3747ad05d", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [-1750.0, -490.0, 27.0], "turn": -0.3, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/cdc4aedaf5094604", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [1890.0, 1260.0, 25.6], "turn": -1.9, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/ddcbb2fecd6e04f1", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [280.0, 1750.0, 36.6], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/3804783276da8bfe", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [-630.0, 1890.0, 26.7], "turn": -5.2, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/b77c1aa21ee5ce9c", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [2240.0, -630.0, 29.4], "turn": -2.6, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/fd4707e8e04e733e", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [-1890.0, 1120.0, -105.1], "turn": -1.1, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4a4789d17744ea71", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [1330.0, 1890.0, -106.3], "turn": -0.6, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/965c76b09fd97706", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [-1330.2, 1990.3, -106.2], "turn": -1.92004, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/46824672939c060e", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [-2569.4, -421.9, -107.3], "turn": -5.22641, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/a0dee3c3d6ae392b", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [2542.7, 76.0, -102.5], "turn": -4.04652, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/2cb1b457a10a69c0", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [44.5, 2269.0, -105.2], "turn": -5.25738, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/fe9b205efa902614", "key": "ARGRcnVilFarTrunk1", "section": "crown-village", "pos": [489.0, 2797.4, -104.5], "turn": -2.73749, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/0468111b15914ec4", "key": "ARGRcnVilFarTrunk0", "section": "crown-village", "pos": [-2462.4, 208.3, -103.6], "turn": -5.41561, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/6e48e7d27ece9e57", "key": "ARGRcnVilUndergrowth", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "moss, fern and creeper on the islets"}
+{"id": "show-root-canopy/8b55dba2607e0245", "key": "ARGRcnVilSmokeYard", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "skins laced wet, creels and split wood round the smoking fire"}
+{"id": "show-root-canopy/72c2869fea89f1aa", "key": "ARGRcnVilSkins", "section": "crown-village", "pos": [686.0, -1022.0, 43.1], "turn": -2.2, "scale": 1, "what": "skins of the hunters' catch drying on a line"}
+{"id": "show-root-canopy/309fec64f7b92a2f", "key": "ARGRcnHungSwampLeaf", "section": "crown-village", "pos": [295.8, -323.0, 375.2], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/c0857ddf12f9825a", "key": "ARGRcnHungHackle", "section": "crown-village", "pos": [326.2, -288.8, 375.2], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/00faaad24207092f", "key": "ARGRcnHungBloom", "section": "crown-village", "pos": [371.8, -237.5, 375.2], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}
 {"id": "show-root-canopy/f55c4dca7ca1463b", "key": "ARGRcnRooRearingTaps", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "the taps of a hundred years, and what grows over them"}
 {"id": "show-root-canopy/c7934c558def2b19", "key": "ARGRcnRooRearingMoss", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "moss on the back of the root"}
 {"id": "show-root-canopy/998e1f1e6a7d9de4", "key": "ARGRcnRooRearing", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "the root that rears out of the bank, furred with taps"}
@@ -208,7 +209,7 @@
 {"id": "show-root-canopy/b8f976b005a95eda", "key": "ARGRcnCapReeds", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
 {"id": "show-root-canopy/9538c598c1da056a", "key": "ARGRcnCapSward", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
 {"id": "show-root-canopy/b7cf08dc081d5762", "key": "ARGRcnCapGreatCap", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "the greatest of the three, its stem sawn into rooms"}
-{"id": "show-root-canopy/21bb41d2e893f64a", "key": "ARGRcnLeaf", "section": "three-caps", "pos": [15604.1, 15276.3, 252.0], "turn": -1.2208, "scale": 1, "what": "the boatmen's door, half way up the stem"}
+{"id": "show-root-canopy/21bb41d2e893f64a", "key": "ARGRcnLeaf", "section": "three-caps", "pos": [15605.2, 15275.9, 252.0], "turn": -1.2208, "scale": 1, "what": "the boatmen's door, half way up the stem"}
 {"id": "show-root-canopy/ad7a38b21d03defd", "key": "ARGRcnCapShelfStair", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "shelf fungus grown into a stair"}
 {"id": "show-root-canopy/b8552e7eacac07fc", "key": "ARGRcnCapShelves", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "the landing before the door, and shelves that give light"}
 {"id": "show-root-canopy/50056cea5b36a018", "key": "ARGRcnCapEastCap", "section": "three-caps", "pos": [16135.0, 15785.0, 47.1], "turn": -0.0, "scale": 1, "what": "a lesser cap"}
@@ -223,11 +224,11 @@
 {"id": "show-root-canopy/4231f4ddbb926fd2", "key": "ARGRcnCapBoat", "section": "three-caps", "pos": [14686.0, 14658.0, -2.8], "turn": 1.2, "scale": 1, "what": "a river boat"}
 {"id": "show-root-canopy/dfc4725a8ed82cd6", "key": "ARGRcnCapLampArm", "section": "three-caps", "pos": [15148.0, 14938.0, 203.0], "turn": -1.2, "scale": 1, "what": "a bent withy for a lamp"}
 {"id": "show-root-canopy/78e30fa7a60c5e88", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15166.3, 14985.0, 203.0], "turn": -1.2, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/0bbb148a5e8a1b8f", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15582.3, 15240.1, 423.5], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/5fd64ea1be6e5ef9", "key": "ARGRcnCapDoorWithyL", "section": "three-caps", "pos": [15132.9, 15386.2, 200.9], "turn": -0.0, "scale": 1, "what": "a withy for a lamp"}
-{"id": "show-root-canopy/5f24c152843c2b69", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15132.9, 15386.2, 200.9], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/efe26697925d9b75", "key": "ARGRcnCapDoorWithyR", "section": "three-caps", "pos": [15163.0, 15187.2, 200.9], "turn": -0.0, "scale": 1, "what": "a withy for a lamp"}
-{"id": "show-root-canopy/392cac3906dfab56", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15163.0, 15187.2, 200.9], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/0bbb148a5e8a1b8f", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15586.5, 15236.4, 423.5], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/5fd64ea1be6e5ef9", "key": "ARGRcnCapDoorWithyL", "section": "three-caps", "pos": [15120.3, 15385.6, 200.9], "turn": -0.0, "scale": 1, "what": "a withy for a lamp"}
+{"id": "show-root-canopy/5f24c152843c2b69", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15120.3, 15385.6, 200.9], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/efe26697925d9b75", "key": "ARGRcnCapDoorWithyR", "section": "three-caps", "pos": [15159.2, 15183.8, 200.9], "turn": -0.0, "scale": 1, "what": "a withy for a lamp"}
+{"id": "show-root-canopy/392cac3906dfab56", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15159.2, 15183.8, 200.9], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
 {"id": "show-root-canopy/5df988f83b3b18cc", "key": "ARGRcnCapRedCaps", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "red caps about the feet of the stems"}
 {"id": "show-root-canopy/29de4891d2fe9930", "key": "ARGRcnCapLampPeg", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "a peg for the lamp by the door"}
 {"id": "show-root-canopy/ead697795da616d0", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [13720.0, 16450.0, 27.1], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}

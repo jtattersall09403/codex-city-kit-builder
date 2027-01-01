@@ -225,7 +225,7 @@ def ramp(a, b, r=.7, wide=1.3, state=LIVE, seed=1, rail=True, grown=True, arched
     if arched:          # a second root that leaps over the way up, as high as two men over it, and goes down by the deck
         o = -s*(wide/2+r*.75)*arched
         h = [a-f*1.9+o*1.5-(0, 0, 1.2), a+f*.1+o*1.35+(0, 0, 1.3), a*.72+b*.28+o*1.15+(0, 0, 3.3), m+o*.55+(0, 0, 4.1), a*.26+b*.74-o*.55+(0, 0, 3.75), b-o*1.35-f*.25+(0, 0, 1.7), b-o*1.75-f*.1-(0, 0, 1.2), b-o*1.5-f*.4-(0, 0, 3.4)]
-        C, w_ = great(M, h, [r*.74, r*.66, r*.56, r*.50, r*.48, r*.46, r*.44, r*.40], state, seed=seed+9, plies=3, twist=.5, strands=7, sides=16, n=34, solid=False, moss=.8)
+        C, w_ = great(M, h, [r*.74, r*.66, r*.56, r*.50, r*.48, r*.46, r*.44, r*.40], state, seed=seed+9, plies=3, twist=.5, strands=7, sides=48, n=70, solid=False, moss=.8, mat=rk.BARK)
         hang.hair(M, C[8:-10], w_[8:-10], 30, 1.0, seed+2, state, floor=min(a[2], b[2])+2.3)
         hang.green(M, C, w_, 100, seed+3, .48, ("fern", "fern", "ivy", "trails", "mat"), 1.1, (.85, 1., .7), k0=3, k1=len(C)-6)
     return M

@@ -30,7 +30,8 @@ def outside():
     g = P.g
     G = lambda x, y: float(g(x, y))
     # the hollow trunk, lying west to east, its thick end east where the roots stand up
-    q = trunk.Trunk(3.0, 19.0, 5, flare=.4, foot=2.0, lobes=8, jag=1.3, tint=(.95, .96, .92), taper=.16)
+    q = trunk.Trunk(3.0, 19.0, 5, flare=.4, foot=2.0, lobes=8, jag=1.3, tint=(.95, .96, .92), taper=.16, around=90)
+    q.deep = 1.9
     d = q.door(math.pi/2+.0, 9.2, w=1.34, h=2.2) if False else None
     q.build(solid=False)
     z0 = 2.35
@@ -81,7 +82,7 @@ def outside():
     P.put("TrunkMats", 0, 0, 0, 0, "root hair where the earth fell away", TM, True)
     hang.mossy(M, 1., seed=5, sides=-.12, tint=(.52, .74, .30))
     PD = mesh.Mesh()          # moss in cushions along its back and in the lee of its plates
-    hang.cushions(M, 230, (.10, .42), up=.05, seed=5, into=PD, drift_=.40, keep=lambda p: not (abs(p[0]) < 1.1 and p[1] < 0) and not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.4 and p[2] > 4.6))
+    hang.cushions(M, 400, (.08, .36), up=-.10, seed=5, into=PD, drift_=.40, keep=lambda p: not (abs(p[0]) < 1.1 and p[1] < 0) and not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.4 and p[2] > 4.6))
     P.put("TrunkMoss", 0, 0, 0, 0, "moss on the fallen trunk", PD, True)
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", hang.held_up(M), True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")

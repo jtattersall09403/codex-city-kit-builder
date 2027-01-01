@@ -140,6 +140,10 @@ def throw(r, M, berth, seed=1, col=(.50, .30, .20), band=(.80, .68, .44), part=.
     """A woven blanket over a built berth's pallet, turned back at its head as it was left, two bands of another dye in it."""
     x, y, z, q = berth["position"]
     long, wide = berth["extent"][0]*.94, berth["extent"][1]*.90
+    drape.blanket(M, (x, y, z+top-.012), long*.985, wide, rk.WEAVE, (.78, .68, .50), .97, .10, q, seed+5, False, "sacking")          # a tick of coarse stuff over the whole pad
+    c_, s_ = math.cos(q), math.sin(q)
+    for k_, (u_, v_, w_, h_) in enumerate(((.385, .02, .40, .19), (.27, -.05, .30, .14))[:1 if seed % 2 else 2]):          # and a bolster stuffed with moss
+        drape.cushion(M, (x+long*u_*c_-v_*s_, y+long*u_*s_+v_*c_, z+top+.005), w_, wide*(.70-.12*k_), h_, rk.WEAVE, q+.06*(k_*2-1), ((.72, .58, .38), (.52, .36, .24))[k_], seed+k_, "sacking", .25, 12)
     drape.blanket(M, (x, y, z+top), long, wide, rk.WEAVE, col, part, .16, q, seed, True, "wool", [(.16, .24, band), (.30, .33, band), (.62, .70, band)], band)
 
 
@@ -318,7 +322,7 @@ def hung_guest():
         hang.hank(M, W(q, z, .14), .38, .045, hang.DYE[dye], rk.rng(i))
     hang.hat(M, W(-.62, 1.78, .06), on_wall(b, -.62, 1.7)[1], .22, "straw")
     hang.pegs(M, W(.72, 1.85), W(.12, 1.85), 5, 6, .42)
-    hang.charms(M, W(1.35, 2.3, -.12), W(.80, 2.3, -.12), 6, .5, 7)
+    hang.charms(M, W(1.35, 2.3, -.12), W(.80, 2.3, -.12), 6, .6, 7, size=1.7)
     F = r.deco["HungGuestFit"] = mesh.Mesh()
     fur(r, F, next(q for q in r.res if q["role"] == "berth"), -.38, 21, (.44, .38, .30))
     throw(r, r.deco.setdefault(r.name+"Cloth", mesh.Mesh()), next(q for q in r.res if q["role"] == "berth"), 21, (.34, .36, .22), (.72, .62, .40))
@@ -433,8 +437,30 @@ def root_road():
     TM = r.deco["KnotThroat"] = mesh.Mesh()
     th_.build(TM, .8)
     hang.mossy(TM, .9, low=float(hk[2]), seed=8, foot=1.1, sides=.22)
+    BU = r.deco['KnotButtress'] = mesh.Mesh()          # great roots that come over the mouth, down its walls and out over the floor: what one walks between
+    fl_ = lambda x_: float(th_.at0[2]+th_.floor(np.array(x_)))
+    for i, (x0, lean_, sd, rr_, out_, run_) in enumerate(((2.55, .55, 1, .27, .62, 1.5), (4.15, .35, 1, .23, .75, 1.3), (2.35, .60, -1, .28, .58, 1.6), (3.95, .30, -1, .24, .70, 1.4), (5.15, .15, 1, .20, .55, 1.2), (5.05, .10, -1, .21, .55, 1.2))):
+        W_2 = lambda x_, h_: (h_ if sd > 0 else math.pi-h_)
+        L_ = []
+        for h_, k_ in ((1.80, -2.2), (1.62, -.7), (1.42, .0), (1.15, .10), (.80, .10), (.50, .06), (.28, .08)):
+            a_ = x0-lean_*(h_-.3)/1.3
+            L_.append(th_.skin(a_, W_2(a_, h_))+th_.inward(a_, W_2(a_, h_))*(rr_*k_))
+        p_ = L_[-1]
+        o_ = -th_.s_*sd          # from the wall towards the middle of the way
+        L_ += [np.array([*(p_+o_*.20+TD*.10)[:2], fl_(x0)+rr_*.85]), np.array([*(p_+o_*out_*.55+TD*run_*.35)[:2], fl_(x0+.4)+rr_*.42]), np.array([*(p_+o_*out_*.85+TD*run_*.72)[:2], fl_(x0+.9)+rr_*.16]), np.array([*(p_+o_*out_+TD*run_)[:2], fl_(x0+1.2)-rr_*.5])]
+        C_, R_2 = roots.great(BU, L_, [rr_*.7, rr_*.8, rr_*.9, rr_, rr_*1.1, rr_*1.25, rr_*1.35, rr_*1.3, rr_*.9, rr_*.6, rr_*.25], rk.LIVE*np.array([.80, .70, .56]), sides=48, n=36, plies=3, strands=2, seed=120+i, moss=.9, solid=False, mat=rk.BARK)
+        g_b = rk.rng(140+i)
+        for j_ in (22, 25, 28, 31):          # its foot divides
+            e_ = rk.unit((C_[min(j_+2, len(C_)-1)]-C_[j_-2])*(1, 1, 0)+o_*g_b.uniform(-1.1, .9))
+            w_ = float(R_2[j_])*g_b.uniform(.35, .5)
+            q_ = C_[j_]
+            zf = fl_(x0+.6)
+            l_ = g_b.uniform(.5, .95)
+            rk.tube(BU, rk.spline([q_, q_+e_*l_*.3+(0, 0, -.25*(q_[2]-zf)), np.array([*(q_+e_*l_*.65)[:2], zf+w_*.35]), np.array([*(q_+e_*l_)[:2], zf-w_])], 13), [w_*1.2, w_, w_*.7, w_*.25], 9, rk.BARK, rk.LIVE*np.array([.76, .68, .54])*g_b.uniform(.8, 1.1), tip=True)
     MP = r.deco['KnotMossPads'] = mesh.Mesh()          # moss that stands off the wood, thick at the feet and on every ledge
-    hang.cushions(TM, 230, (.05, .20), up=.10, fine=True, low=float(hk[2]), foot=.9, seed=3, into=MP, col=(1.25, 1.2, 1.))
+    BM = r.deco['KnotMossButtress'] = mesh.Mesh()
+    hang.cushions(BU, 230, (.05, .17), up=.22, low=float(hk[2]), foot=.5, seed=5, into=BM, fine=True, drift_=.30, high=.22, col=(1.15, 1.1, .95))
+    hang.cushions(TM, 120, (.05, .20), up=.10, fine=True, low=float(hk[2]), foot=.9, seed=3, into=MP, col=(1.25, 1.2, 1.))
     RW = r.deco["RoadDownWall"] = mesh.Mesh()          # what the eye meets on the walls one stands beside where the hall opens
     road.near_wall(RW, th_.skin, th_.inward, (((1.5, 5.0), (.10, 1.25)), ((1.5, 5.0), (math.pi-1.25, math.pi-.10))), 71, rk.LIVE*np.array([.70, .64, .54]), 6, 0, 0)
     g9 = rk.rng(91)
@@ -670,7 +696,7 @@ def egg_gallery():
     old_ = road.STRAND
     road.STRAND = rk.MUD          # the bank itself: wet earth, held by what grows through it
     try:
-        n = road.chamber(3.9, 4.0, (-S+.08,), 24, np.array([.62, .52, .42]), out=4.6, roots=0, hair=0, mouths=7)
+        n = road.chamber(3.9, 4.0, (-S+.08,), 24, np.array([.62, .52, .42]), out=4.6, roots=0, hair=46, mouths=7)
     finally:
         road.STRAND = old_
     M = n.M
@@ -724,9 +750,9 @@ def egg_gallery():
     WM = mesh.Mesh()
     hang.cushions(M, 150, (.06, .24), (rk.MUD,), up=-.55, seed=15, into=WM, drift_=.5, keep=lambda p: p[2] > .15 and p[2] < 2.9 and math.hypot(p[0], p[1]) > 2.6)
     r.deco["NestWallMoss"] = mesh.Mesh().add(WM, tuple(c), 0.)
-    hang.charms(NR, n.skin(2.75, .62)+n.inward(2.75, .62)*.12, n.skin(2.05, .60)+n.inward(2.05, .60)*.12, 10, .75, 4)
-    hang.charms(NR, n.skin(1.95, .56)+n.inward(1.95, .56)*.2, n.skin(1.25, .56)+n.inward(1.25, .56)*.2, 9, .7, 14)
-    hang.charms(NR, n.skin(1.15, .60)+n.inward(1.15, .60)*.12, n.skin(.55, .62)+n.inward(.55, .62)*.12, 6, .45, 5)
+    hang.charms(NR, n.skin(2.75, .62)+n.inward(2.75, .62)*.12, n.skin(2.05, .60)+n.inward(2.05, .60)*.12, 10, .75, 4, size=1.8)
+    hang.charms(NR, n.skin(1.95, .56)+n.inward(1.95, .56)*.2, n.skin(1.25, .56)+n.inward(1.25, .56)*.2, 9, .7, 14, size=1.8)
+    hang.charms(NR, n.skin(1.15, .60)+n.inward(1.15, .60)*.12, n.skin(.55, .62)+n.inward(.55, .62)*.12, 6, .45, 5, size=1.8)
     hang.litter(M, (0, 0, .01), 3.0, 70, 6, (.8, .9, .5))
     r.add("NestRoom", M, c, 0, "the nest room")
     a = 3.75
@@ -747,6 +773,25 @@ def egg_gallery():
     sap.drips(q.M, [(-.3, 3.2, 2.0), (-1.9, 7.8, 1.6), (-.6, 5.4, 1.9)], 7, .5, .05)
     hang.creepers(q.M, lambda u, v: (q.skin(u*q.L, .12+v*1.3), q.inward(u*q.L, .12+v*1.3)), 34, 8, (.010, .035), rk.LIVE*.95, 1., .8, .35)
     hang.creepers(q.M, lambda u, v: (q.skin(u*q.L, math.pi-.12-v*1.3), q.inward(u*q.L, math.pi-.12-v*1.3)), 34, 9, (.010, .035), rk.LIVE*.95, 1., .8, .35)
+    FR_ = r.deco["NestFloor"] = mesh.Mesh()          # the floor as the sap and the damp have made it: roots that run through it, wet hollows, moss
+    gf_ = rk.rng(811)
+    for i in range(46):
+        b_, r0_ = gf_.uniform(-3.1, 3.1), gf_.uniform(1.3, 3.6)
+        l_, w_, k_ = gf_.uniform(.7, 2.2), gf_.uniform(-.9, .9), gf_.uniform(.010, .042)
+        t_ = np.linspace(0, 1, 13)
+        h_ = b_+math.pi+gf_.uniform(-.9, .9)+w_*t_+.35*np.sin(t_*7+i)
+        xy = np.array([r0_*math.cos(b_), r0_*math.sin(b_)])+np.cumsum(np.stack([np.cos(h_), np.sin(h_)], 1)*l_/13, 0)
+        if min(math.hypot(x_-u_, y_-v_)-q_ for x_, y_ in xy for u_, v_, q_ in ((.75, 1.35, 1.1), (-.75, 2.25, .95), (-1.55, 1.05, .85), (.15, -.95, .62))) < 0 or np.hypot(*xy.T).max() > 3.7:
+            continue
+        L_ = np.column_stack([xy, k_*(.35+.55*np.sin(t_*9+i))])
+        L_[[0, -1], 2] = -k_*1.3
+        rk.tube(FR_, L_+c, [k_*.7, k_, k_*.8, k_*.5, k_*.2], 7, rk.STRAND, rk.LIVE*np.array([.84, .70, .54])*gf_.uniform(.7, 1.1), tip=True)
+    for i in range(60):
+        x_, y_ = gf_.normal(0, 1.9), gf_.normal(.2, 1.8)
+        if 1.0 < math.hypot(x_, y_) < 3.5 and math.hypot(x_-.15, y_+.95) > .75:
+            hang.pad_(FR_, np.array([x_, y_, -.005])+c, gf_.uniform(.05, .17), gf_, (1.1, 1.05, .9), .22)
+    for i, (x_, y_, r_) in enumerate(((1.0, -1.9, .20), (-.9, -.5, .16), (1.25, -.5, .13), (-.5, -2.0, .15))):
+        sap.pool(FR_, sap.blob(x_+c[0], y_+c[1], r_, 30+i, 1.7, i*1.1), c[2]+.016)
     F = r.deco["NestFit"] = mesh.Mesh()          # (what hangs in the air of it is taken out below)
     F2 = lambda x, y, z=0.: np.array([x, y, z])+c
     trade.creel(F, F2(-2.15, 1.75), .27, .46, "fern", 3)
@@ -835,11 +880,12 @@ def minder_lodge():
              dict(id="moss", piece="lidded basket", role="store", put={"fills": r.by("moss-spot", 5, a, .0, 0, .5, .55, off=.16)}, user=who, why="dry moss"), dict(id="stool", piece="stool", role="seat", put={"fills": r.by("stool-spot", 0, a, .55, 0, .45, .5, off=.35)}, user=who, why="the one good stool"),
              dict(id="over-0", piece="long-stemmed herb bunch", role="dressing", put={"over": A, "where": [.74, .72], "foot": 1.98}, why="tied to dry"), dict(id="over-1", piece="resin strings", role="dressing", put={"over": A, "where": [.70, .30], "foot": 1.98}, why="for sealing a cracked shell")])
     r.lamp("lamp-0", (0, 0, 3.0))
+    MS = r.deco['MinderStrings'] = mesh.Mesh()
     W = lambda q, z, o=.09: on_wall(b, q, z, o)[0]
-    hang.mobile(M, W(2.52, 2.55, .30), 6, .8, .14, 4, .4)
-    hang.mobile(M, W(1.18, 2.6, .35), 4, .6, .10, 5)
+    hang.mobile(MS, W(2.52, 2.55, .30), 6, .8, .14, 4, .4)
+    hang.mobile(MS, W(1.18, 2.6, .35), 4, .6, .10, 5)
     hang.pegs(M, W(.92, 1.85), W(.42, 1.85), 4, 26, .42)
-    hang.charms(M, W(2.95, 2.2, -.12), W(2.25, 2.25, -.12), 8, .6, 27)
+    hang.charms(MS, W(2.95, 2.2, -.12), W(2.25, 2.25, -.12), 9, .75, 27, size=1.9)
     for i, (q, w) in enumerate(((3.05, .25), (2.0, -.30), (1.45, .22), (-.42, .25), (3.75, -.2))):          # the roots that clasp the room from outside have come through its weave
         z = np.linspace(2.75, .02, 26)
         P = np.array([W(q+w*(1-v/2.75)+.05*math.sin(v*3.1+i)+.022*math.sin(v*8.3+2*i), v, .05+.05*math.sin(v*3+i)**2) for v in z])

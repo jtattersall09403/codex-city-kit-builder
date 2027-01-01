@@ -93,7 +93,7 @@ class Basket:
             for z in Z[2:-2] if inside else Z[2:-2:2]:          # each rib is tied where a hoop crosses it
                 if not (door and abs((a+math.pi/2+math.pi) % (2*math.pi)-math.pi) < da*1.3 and z-s.fz < dh+.3):
                     p = s.at(np.array([a, a, a]), np.array([z-.1, z, z+.1]), -.06 if inside else .03)
-                    hang.bound(M, p[1], p[2]-p[0], .056, 4 if s.sew < 2 else 2, .0125, np.array([1.0, .82, .54]), 6)
+                    hang.bound(M, p[1], p[2]-p[0], .060, 5 if s.sew < 2 else 2, .0135, np.array([1.25, 1.02, .68]), 6)
 
     def stitches(s, M, A, Z, inside):
         """Cord that laces each hide to the ribs at its two sides."""

@@ -5,11 +5,11 @@
   "tapped-root.jpg"
  ],
  "renders_sha": [
-  "7f00c24c803aa70d0ef9ca66efd0b7116c3db978d032de06cd8359df4d5f84d4"
+  "ca8d7fa2a3e1f4323914409e94e96aae4a4571576df368157eec4791c1f6ae3f"
  ],
  "whole": {
-  "says": "very close in composition and fullness; study richer in bank rootlets, the lit deep tunnel, the sawn root end and the moored boat; ours bank straps look flat and the tunnel stops short",
-  "score": 89
+  "says": "Ours is a full, well dressed camp under a great gnarled tapped root, as rich as the study in the root head, jars, racks and landing. It is poorer in the bank (flat strap stripes where the study has fine hanging rootlets), the tunnel throat (short, washed out, flat back wall), the missing boat and the uncovered awning.",
+  "score": 86
  },
  "squares": [
   {
@@ -17,45 +17,45 @@
    "shows": "free trees",
    "ours": null,
    "render": 1,
-   "there": "free trees, not paired",
-   "says": "only free-standing trees: the game's own, not counted",
+   "there": "",
+   "says": "not counted: only free trees, which are the game's own",
    "score": null
   },
   {
    "square": "A2",
    "shows": "underside of the tapped root head: ridged bark, thick crowd of tap pegs with green plugs, glowing sap drips",
    "ours": [
-    2.4,
+    2.2,
     0.6,
     6,
-    3.6
+    3.8
    ],
    "render": 1,
-   "there": "ridged root underside crowded with pegs and hanging sap",
-   "says": "near equal, longer and fuller; study has glowing sap, green plugs and crisper pegs; ours drips dull flat brown and pegs read as small lumps",
+   "there": "underside of the tapped root with pegs, cups and orange drips",
+   "says": "study has green plugs and brighter glowing drips on a clear crowd of pegs; ours is as rich in bark and pegs but the pegs and cups are small, dark brown and read weakly, drips thin and dull. Brighter, thicker drips and pegs that stand out in tone would raise it",
    "score": 93
   },
   {
    "square": "A3",
    "shows": "corner of the root's dark sawn end with growth rings, and a free tree",
    "ours": [
-    6,
+    5.8,
     0,
     7.8,
     3.6
    ],
    "render": 1,
-   "there": "the root's broken end with a dark hollow",
-   "says": "study richer: clean growth rings on the cut end; ours a stair-stepped jagged lip with a blank dark hollow and no rings",
-   "score": 72
+   "there": "broken end of the great root",
+   "says": "study shows a sawn end with growth rings; ours has a jagged end with a stair-stepped saw-tooth edge and dark blank hollow, no end grain. End grain on the break and smoother splinters without the square steps would raise it",
+   "score": 82
   },
   {
    "square": "A4",
    "shows": "free tree",
    "ours": null,
    "render": 1,
-   "there": "free tree, not paired",
-   "says": "only a free-standing tree: the game's own, not counted",
+   "there": "",
+   "says": "not counted: a free tree",
    "score": null
   },
   {
@@ -63,27 +63,27 @@
    "shows": "cut earth bank with a fringe of fine rootlets, surface root, bent lamp post",
    "ours": [
     0,
-    4.4,
+    4.2,
     2.6,
     7
    ],
    "render": 1,
-   "there": "earth bank laid with root strips and pebbles, lamp post",
-   "says": "study richer: a fine fringe of hanging rootlets under a lip and a surface root; ours flat striped straps pasted down the slope, little relief, no fringe; lamp equal",
-   "score": 78
+   "there": "cut bank with surface roots and bent lamp post",
+   "says": "study richer in a fringe of fine rootlets hanging from the lip and crumbly eroded earth; ours bank is striped with evenly spaced flat strap-like bands and scattered white pebbles, lamp good. Replace the straps with round branching roots and a hanging rootlet fringe under a broken lip",
+   "score": 70
   },
   {
    "square": "B2",
    "shows": "twisted root stem rising out of the bank with a root collar and dense hanging rootlets",
    "ours": [
     0.4,
-    1.6,
+    2,
     2.8,
-    5
+    5.6
    ],
    "render": 1,
-   "there": "knotted root head twisting out of the bank",
-   "says": "form and relief are strong; study also has a root collar over a dense curtain of fine rootlets, which ours lacks",
+   "there": "gnarled root stem rising out of the bank",
+   "says": "study richer in a root collar over the bank with a dense rootlet curtain; ours stem has strong gnarled form but meets the bank with no collar or hanging rootlets and reads dark and lumpy. A collar root and rootlet fringe at its foot would raise it",
    "score": 86
   },
   {
@@ -96,9 +96,9 @@
     7
    ],
    "render": 1,
-   "there": "round root arch tunnel with lamp and rootlets",
-   "says": "study richer: throat goes deep with warm light and further lamps, coil of rope and pole racks; ours ends in a flat wall just inside, washed out, with a fern standing in it",
-   "score": 80
+   "there": "tunnel mouth in a root arch",
+   "says": "study richer in a deep lit throat, gnarled roots round the mouth, coiled rope and pole racks; ours arch is grained but the throat stops at a flat wall with a fern in front, the light washes the sand white, no rope or rack at the mouth. A throat that turns away into warm shade, knotted roots and coiled rope would raise it",
+   "score": 77
   },
   {
    "square": "B4",
@@ -110,61 +110,61 @@
     7
    ],
    "render": 1,
-   "there": "mossy root plunging by a pole rack with hung goods and hearth",
-   "says": "near equal and full of goods; study has a canvas awning, a thick rootlet curtain and a log along the bank top",
-   "score": 90
+   "there": "great root plunging to the ground with drying frame and goods",
+   "says": "study richer in an awning cover, a rootlet curtain behind the hung goods and a log on the bank top; ours root and frame with hung goods are good but the frame is bare sticks, the root mossy and smeared, the bank behind striped. A cover on the frame, rootlets and a log on the bank would raise it",
+   "score": 87
   },
   {
    "square": "C1",
    "shows": "water, bare bank, reeds",
    "ours": null,
    "render": 1,
-   "there": "water and bank",
-   "says": "only water, the game's bare bank and reeds: not counted",
+   "there": "",
+   "says": "not counted: water, bare bank and reeds",
    "score": null
   },
   {
    "square": "C2",
    "shows": "hollowed log trough with pale cut rim, mooring post, bank",
    "ours": [
-    3.3,
+    3.2,
     6.3,
     5.3,
     8
    ],
    "render": 1,
-   "there": "hollowed log trough holding liquid",
-   "says": "close; study has a clean pale cut rim; ours rim is dark and crumbly and the ends are spiky stakes; no mooring post by it",
-   "score": 85
+   "there": "hollowed log trough",
+   "says": "both a well made hollowed log; ours has bark, torn ends and liquid inside, rim darker than the study's pale cut but equally detailed",
+   "score": 95
   },
   {
    "square": "C3",
    "shows": "plank landing with end posts; jars, baskets, racks behind",
    "ours": [
-    5,
-    6.4,
-    7.8,
-    9
+    5.1,
+    6.2,
+    8,
+    9.4
    ],
    "render": 1,
-   "there": "plank landing with posts, jars, log stacks, baskets",
-   "says": "as rich as the study in planks, posts and goods",
-   "score": 96
+   "there": "plank landing with posts, jars, baskets, logs behind",
+   "says": "ours is as rich or richer: worn planks, roped post, jars, woven baskets, stacked poles and reeds",
+   "score": 98
   },
   {
    "square": "C4",
    "shows": "moored plank boat with thwarts, hearth stones with hung pot, posts, stools",
    "ours": [
     6.4,
-    5.8,
+    5.6,
     8.8,
-    8.2
+    8.4
    ],
    "render": 1,
-   "there": "hearth with hung pot, posts, stools, pots behind",
-   "says": "hearth, stools and goods equal; study has a well-made plank boat with thwarts, ours has none there",
-   "score": 84
+   "there": "hearth with hung pot, stools, posts, racks",
+   "says": "study richer in a moored plank boat with thwarts and a big rounded pot on hearth stones; ours has hearth, stools, racks and hides but no boat and a tiny pot on a long chain. A moored boat and a larger pot would raise it",
+   "score": 86
   }
  ],
- "whole_sha": "f671fc849e15b67eee5e9a69385df7cb9d16d4df35e4caf5a3aef685b7f633e8"
+ "whole_sha": "d750a8179dac0ac26fe8177ca3a5d0e0757190dbd7e27faab2874aa8cb317888"
 }

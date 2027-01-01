@@ -5,11 +5,11 @@
   "minder-lodge.jpg"
  ],
  "renders_sha": [
-  "38e6d076f54b651bf8bd81b59f3e1f861a07f89cd4de892803a2389513819e23"
+  "f3138fc0260b00f4aa6b875aac9070d9854c1c11ac05d544f4dc9393a765c33d"
  ],
  "whole": {
-  "says": "A rich room, near the study in frame, floor and roots. Poorer in smooth bedding, a wall weave that is broader and more uniform, paler windows, thin egg strings, and the odd red ball where the egg basket stands.",
-  "score": 90
+  "says": "Close: roots, wattle, baskets and floor are rich; the study keeps the lead in textured bed pads and in larger, readable hung things.",
+  "score": 93
  },
  "squares": [
   {
@@ -18,55 +18,55 @@
    "ours": [
     0,
     0,
-    3,
+    2.6,
     4
    ],
    "render": 1,
-   "says": "Root-post and lashings as rich as the study's root, without its fine rootlets; wattle broader with olive bands, window paler.",
-   "score": 91,
-   "there": "window, gnarled root-post, wattle, rope wheel"
+   "there": "thick twisted root post, laced skin window, wattle, corded disc",
+   "says": "Nearly equal: ours root and disc are bold and well barked; the study root has fine rootlets and side shoots that ours lacks.",
+   "score": 94
   },
   {
    "square": "A2",
    "shows": "hung strings of eggs and shells, laced window, lantern",
    "ours": [
-    2.6,
+    2.2,
     0,
-    5.6,
-    3.9
+    5.4,
+    4
    ],
    "render": 1,
-   "says": "Study strings carry many pale eggs and shells with volume; ours are thin threads with tiny slivers that vanish against the wall.",
-   "score": 83,
-   "there": "hung strings, window, lantern, root"
+   "there": "thin bead strings and a ring mobile, laced window, wattle, root, lantern",
+   "says": "Study's hung eggs and shells are large, pale and shaped and read at once; ours strings are hair-thin with tiny dark beads that vanish against the wall.",
+   "score": 88
   },
   {
    "square": "A3",
    "shows": "lantern, skin window, wattle, root, herb bunches",
    "ours": [
-    4.5,
+    4.4,
     0,
     7.6,
     4
    ],
    "render": 1,
-   "says": "Roots and lantern good; bunches thin and see-through, window glare paler with less grain, wattle coarser.",
-   "score": 89,
-   "there": "lantern, window, roots, herb bunches"
+   "there": "lantern, laced window, bead mobile, twisted roots, stick bundle",
+   "says": "Equal: the roots and window are as rich as the study's.",
+   "score": 96
   },
   {
    "square": "A4",
    "shows": "herb bunches before a skin window, bound posts",
    "ours": [
-    7.6,
+    7.7,
     0,
     10,
-    4
+    4.2
    ],
    "render": 1,
-   "says": "Study bunches have leaf, seed and colour; ours are dark, near flat silhouettes of one green-brown; braid seam heavy.",
-   "score": 89,
-   "there": "herb bunches before a skin window, posts"
+   "there": "dried bunches with leaves before a laced skin window, lashed posts",
+   "says": "Close; study bunches are fuller with varied green and rust leaves, ours are dark flat silhouettes of one colour.",
+   "score": 93
   },
   {
    "square": "B1",
@@ -74,112 +74,112 @@
    "ours": [
     0,
     2.8,
-    3,
+    2.6,
     6.8
    ],
    "render": 1,
-   "says": "Post and struts at least as rich; wattle coarser, bench bedding smoother, window paler.",
-   "score": 93,
-   "there": "window, root-post with struts, wattle, bench end"
+   "there": "twisted root post and struts, disc, wattle, bed end",
+   "says": "As rich or richer in form; barked root and lashings are strong.",
+   "score": 96
   },
   {
    "square": "B2",
    "shows": "wattle, roots, window, two benches meeting",
    "ours": [
-    2.2,
-    3.8,
+    2.6,
+    3,
     5.4,
-    7.2
+    7
    ],
    "render": 1,
-   "says": "Logs and frame equal or better; study pads are thick coarse weave, ours flat thin cloth and a smooth cream pillow; wattle coarser.",
-   "score": 90,
-   "there": "two benches meeting, window, wattle"
+   "there": "wattle, roots, laced window, two beds meeting at a forked post",
+   "says": "Study pads are thick coarse woven cushions; ours covers are thin creased cloth and the pillow smooth and blank.",
+   "score": 93
   },
   {
    "square": "B3",
    "shows": "bench with mat bed, window, root; robe and lamp left out",
    "ours": [
-    4.2,
+    4.4,
     3,
     7.4,
-    7.4
+    7
    ],
    "render": 1,
-   "says": "Bench and roots rich; basket holds a smooth bright red ball, far poorer than the speckled egg in moss, and reads as a plain stand-in or a giant apple.",
-   "score": 90,
-   "there": "far bench, window, roots, basket at bed end"
+   "there": "bed with fleece and cloth, root lattice, window, orange ball in a basket",
+   "says": "Root lattice is richer than the study; the egg in its moss basket has become a flat untextured faceted orange ball, and the fleece is stiff straw.",
+   "score": 91
   },
   {
    "square": "B4",
    "shows": "window, shelf table on leaning legs, mushrooms, basket; loose vessels left out",
    "ours": [
     7.6,
-    3.8,
+    3.6,
     10,
     7.6
    ],
    "render": 1,
-   "says": "Shelf legs and mushrooms equal; ours shelf has flat slab books and a plain pot, window paler, wattle below coarse and large.",
-   "score": 91,
-   "there": "window, shelf on leaning legs, mushrooms; vessels left out"
+   "there": "shelf on leaning leg, mushrooms, cloth folds, cup, window, bunch",
+   "says": "Shelf and window as well made; ours mushrooms are plain smooth discs and the shelf foot carries less.",
+   "score": 95
   },
   {
    "square": "C1",
    "shows": "bed with woven pads, patterned mat, log frame, patterned basket",
    "ours": [
     0,
-    6.4,
+    5.8,
     3,
     10
    ],
    "render": 1,
-   "says": "Basket, mat edge and logs equal; study pillow and pad are deep coarse weave, ours smooth cream with no texture.",
-   "score": 86,
-   "there": "bed end with pillow and pads, patterned mat, basket"
+   "there": "bed with pale pillow and pad, patterned mat, log frame, patterned basket",
+   "says": "Study pads are deep coarse weave with rounded edges; ours pillow and pad are smooth pale shapes and the cover a flat folded sheet with hard corners and a black gap under it.",
+   "score": 84
   },
   {
    "square": "C2",
    "shows": "bed log rail, planks with moss, diamond-pattern mat",
    "ours": [
-    2.2,
-    6.4,
+    2.4,
+    6.2,
     5.4,
     10
    ],
    "render": 1,
-   "says": "Logs, planks and fringed corded mat equal; straw bits stand for the moss.",
-   "score": 97,
-   "there": "bed rail, planks with moss, mat"
+   "there": "bed log rail, planks with litter, herringbone mat with cord and fringe",
+   "says": "Equal: weave, planks and rail as rich as the study.",
+   "score": 98
   },
   {
    "square": "C3",
    "shows": "planks, patterned mat, basket, stool",
    "ours": [
-    4.8,
-    6.2,
+    5.4,
+    6,
     8.2,
     10
    ],
    "render": 1,
-   "says": "Floor, basket and stool equal; mat pattern plainer than the study's diamonds yet with fringe and cord.",
-   "score": 96,
-   "there": "planks, mat, basket, stool"
+   "there": "planks with straw litter, mat, basket, stool",
+   "says": "Equal in material and detail.",
+   "score": 98
   },
   {
    "square": "C4",
    "shows": "stool, moss baskets, chest stand-in, clay pot, wattle",
    "ours": [
     7.4,
-    6.8,
+    6.6,
     10,
     10
    ],
    "render": 1,
-   "says": "The two baskets of moss are missing, leaving bare wall and floor; ours wall weave is very large and flat.",
-   "score": 82,
-   "there": "stool, two moss-filled baskets, chest stand-in, pot, wattle"
+   "there": "stool, two moss baskets with rope handles, chest stand-in, clay pot, wattle",
+   "says": "Equal or richer.",
+   "score": 100
   }
  ],
- "whole_sha": "111612c3193279e2ab619ecd13e55a92bf1b7f0ef4842e214d3b903dd9fa47b7"
+ "whole_sha": "86d22f058102035f8a23f6bbf6fd1f3bc9c0289d631028b6fdf36486f93fc04d"
 }

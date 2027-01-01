@@ -346,6 +346,8 @@ def awning(w=3.6, d=3., seed=1, high=2.35):
     z = (H[0]*(1-u)+H[1]*u)*(1-v)+(H[3]*(1-u)+H[2]*u)*v
     sag = np.clip(np.sin(np.clip(u, 0, 1)*math.pi), 0, 1)*np.clip(np.sin(np.clip(v, 0, 1)*math.pi), 0, 1)
     z = z+.045-.30*sag-.05*np.clip(np.sin(np.clip(u, 0, 1)*math.pi), 0, 1)*(1+.0*v)+.022*np.sin(u*13+ph[2])*np.sin(v*9+ph[3])+.012*np.sin(u*29+v*17+ph[4])
+    fold = np.clip(1-np.clip(v, 0, 1)*2.2, 0, 1)          # it is heavy: soft folds fall from where it is tied towards the middle
+    z = z-.055*np.abs(np.sin(u*math.pi*5+1.2*np.sin(v*3)))**.8*np.clip(np.sin(np.clip(v, 0, 1)*math.pi), 0, 1)-.05*fold*np.abs(np.sin(u*math.pi*4))
     drop = np.clip(-vv, 0, None)+np.clip(vv-1, 0, None)*.6+np.clip(-u, 0, None)*.5+np.clip(u-1, 0, None)*.5
     z = z-drop*d*1.1
     X = np.stack([-w/2+w*u, -d/2+d*np.clip(vv, -.035, 1.03), z], -1)
@@ -359,7 +361,7 @@ def awning(w=3.6, d=3., seed=1, high=2.35):
     c = (own*lap*(.86+.16*np.sin(u*7+ph[5])*np.sin(v*6)))[..., None]*np.array([.98, .78, .56])
     UV = np.stack([.25*(np.clip(u, 0, 1)*4*.96+.02), v0+(v1-v0)*(.06+.88*np.abs(((np.clip(v, 0, 1)*3+1) % 2)-1))], -1)
     for k in (1, -1):
-        sheet(M, rk.CLOTH, X+N*.005*k, UV, N*k, np.clip(c*(1. if k > 0 else .58), 0, 1.2))
+        sheet(M, rk.WEAVE.mat, X+N*.005*k, np.stack([u*w/rk.WEAVE.metres, rk.WEAVE.v("linen", np.abs(((v*d/1.1+4) % 2)-1)*.9+.05)], -1), N*k, np.clip(c*np.array([.86, .80, .74])*(1. if k > 0 else .58), 0, 1.2))
     at = lambda a, b: np.array([float(np.interp(a, u[0], X[int(np.argmin(abs(v[:, 0]-b))), :, i])) for i in range(3)])
     for j in range(1, 4):          # the seams, stitch by stitch
         for t in np.linspace(.03, .97, 26):

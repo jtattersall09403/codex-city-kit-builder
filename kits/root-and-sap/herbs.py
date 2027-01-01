@@ -14,8 +14,8 @@ from rootkit import FIBRE, STRAND, sheet, tube, unit
 UP = np.array([0, 0, 1.])
 BUNCHES = ("HungHackle", "HungFrond", "HungSwampLeaf", "HungMoss", "HungBloom", "HungHackle")
 KIND = dict(          # the leaf's shape, stems, how long, a leaf's length and width, spread, colour, its flowers
-    HungHackle=("leaf", 26, .50, (.046, .015), .13, (.62, .68, .36)), HungFrond=("frond", 22, .54, (.044, .009), .14, (.86, .70, .40)), HungSwampLeaf=("leaf", 20, .46, (.062, .022), .13, (.44, .60, .32)),
-    HungMoss=("moss", 34, .54, (.11, .006), .07, (.66, .70, .48)), HungBloom=("leaf", 24, .48, (.040, .012), .14, (.50, .56, .36), (.86, .50, .74)))
+    HungHackle=("leaf", 19, .50, (.050, .018), .13, (.62, .70, .36), (.96, .62, .24)), HungFrond=("frond", 22, .54, (.044, .009), .14, (.86, .70, .40)), HungSwampLeaf=("leaf", 20, .46, (.062, .022), .13, (.44, .60, .32)),
+    HungMoss=("moss", 34, .54, (.11, .006), .07, (.66, .70, .48)), HungBloom=("leaf", 19, .48, (.046, .016), .14, (.44, .58, .34), (.94, .52, .72)))
 
 
 def bunch(shape, n, long, leaf, spread, col, bloom=None, seed=1):
@@ -48,12 +48,12 @@ def bunch(shape, n, long, leaf, spread, col, bloom=None, seed=1):
             b = a+(k % 2*2-1)*g.uniform(.5, 1.5)
             e = np.array([math.cos(b), math.sin(b), 0])
             down = dict(leaf=.9, frond=.55, moss=2.6)[shape]
-            blade(p, unit(e-UP*down*g.uniform(.6, 1.3)), unit(e+UP*.8), leaf[0]*g.uniform(.8, 1.45)*(1.2-.4*t), leaf[1]*g.uniform(1.0, 1.7), np.clip(c*g.uniform(1., 1.6), 0, 1.4))
+            blade(p, unit(e-UP*down*g.uniform(.6, 1.3)), unit(e+UP*.8), leaf[0]*g.uniform(.8, 1.45)*(1.2-.4*t), leaf[1]*g.uniform(1.0, 1.7), np.clip(c*g.uniform(1.15, 1.9), 0, 1.6))
         if bloom is not None:
-            for k in range(7):          # a head of small flowers
+            for k in range(10):          # a head of small flowers
                 b = k*2.4
                 e = np.array([math.cos(b), math.sin(b), -.5])
-                blade(S[4]+UP*g.uniform(-.02, .05)+e*.012*math.sqrt(k), unit(e), UP, .026, .022, np.array(bloom)*g.uniform(.75, 1.2))
+                blade(S[4]+UP*g.uniform(-.02, .05)+e*.012*math.sqrt(k), unit(e), UP, .034, .030, np.array(bloom)*g.uniform(.95, 1.5))
     P, C, NN = (np.array(v, float) for v in (P, C, NN))
     M.tris(FIBRE.mat, P, np.stack([P[..., 2]*.5+P[..., 0], np.clip(v0+.02+(P[..., 1]*.12) % .05, v0+.01, v1-.01)], -1), np.clip(C, 0, 1), NN)
     rk.wand(M, [UP*(tie+.020), UP*(tie-.020)], .022, row="rope", sides=8, col=.75)
