@@ -111,7 +111,7 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
 
 def newel(w=.72, h=.95, who='old', seed=1, panel=None):
     """The block that ends a stair's side, and carries a head or a bowl. panel: a figure cut on its four faces."""
-    m = Mesh(); R = random.Random(f'newel{w}{h}{seed}'); block(m, (0, 0, 0), (w+.14, w+.14, .20), None, .035, 'd', R=R); block(m, (0, 0, .17), (w, w, h-.33), None, .03, 'du', R=R, taper=.04); block(m, (0, 0, h-.20), (w+.10, w+.10, .20), None, .035, 'd', R=R); m.solid((0, 0, h/2), (w+.08, w+.08, h))
+    m = Mesh(); R = random.Random(f'newel{w}{h}{seed}'); block(m, (0, 0, 0), (w+.14, w+.14, .20), None, .035, 'd', R=R); block(m, (0, 0, .17), (w, w, h-.33), None, .03, 'd', R=R, taper=.04); block(m, (0, 0, h-.20), (w+.10, w+.10, .20), None, .035, 'd', R=R); m.solid((0, 0, h/2), (w+.08, w+.08, h))
     if panel:
         x0, y0, x1, y1 = look.PANEL[panel]; t0, t1 = .23, h-.22
         for i in range(4): A = rot(i*math.pi/2); m.quad('XanRelief', *[A @ np.array((g*w*.40, -w/2*(1-.04*q)-.004, t0+(t1-t0)*q)) for g, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(x0, y0), (x1, y0), (x1, y0+(y1-y0)*min(1, (t1-t0)/(w*.8)*.5)), (x0, y0+(y1-y0)*min(1, (t1-t0)/(w*.8)*.5))], .95)
@@ -169,8 +169,8 @@ def _hole(m, f, s, h0, w, high, lean, deep, R, who, back=None, door=True, lintel
     if grand:
         for g in (-1, 1): x = s+g*(w/2-lean*high/2+J+.09); block(m, f.at(x, h0-.02, .03-.13), (.22, .24, high+.30), A @ np.array([[1, 0, -g*lean], [0, 1, 0], [0, 0, 1.]]), .035, 'k', R=R, rough=.08, tone=.9); block(m, f.at(s+g*(w*.42), h0-.44, .14-.15), (.24, .30, .30), A, .05, 'k', R=R, rough=.12)
         v0, v1, z = look.BAND['glyph']; u = R.random(); k = z/.18/4; m.quad(TRIM[who], *[f.at(s+x*(W/2-.14), h0+high+.04+q*.18, .105) for x, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(u, v0), (u+(W-.28)*k, v0), (u+(W-.28)*k, v1), (u, v1)], 1.05)
-        block(m, f.at(s, h0+high+.26, .16-.19), (W+.22, .38, .16), A, .045, 'k', R=R, rough=.16); block(m, f.at(s, h0-.16, .22-.21), (W+.16, .42, .16), A, .045, 'k', R=R, rough=.18)
-    elif not door: block(m, f.at(s, h0-.14, .10-.15), (w+.5, .30, .14), A, .03, 'k', R=R)
+        block(m, f.at(s, h0+high+.26, .16-.19), (W+.22, .38, .16), A, .045, 'k', R=R, rough=.16); block(m, f.at(s, h0-.16, .22-.21), (W+.16, .42, .16), A, .045, 'k', R=R, rough=.18); block(m, f.at(s, h0-.33, .09-.21), (W-.02, .42, .19), A, .04, 'k', R=R, rough=.10, tone=.88)
+    elif not door: block(m, f.at(s, h0-.14, .10-.15), (w+.5, .30, .14), A, .03, 'k', R=R); block(m, f.at(s, h0-.27, .055-.15), (w+.34, .30, .14), A, .03, 'k', R=R, tone=.9)
     return [(s-w/2, h0), (s+w/2, h0), (s+t, h0+high), (s-t, h0+high)]
 
 
@@ -277,9 +277,9 @@ def mooring(seed=1):
     m = Mesh(); R = random.Random(f'mooring{seed}'); block(m, (0, 0, -.3), (.42, .42, .78), None, .06, 'd', R=R); block(m, (0, 0, .48), (.32, .32, .10), None, .02, 'du', R=R); block(m, (0, 0, .58), (.46, .46, .22), None, .07, '', R=R); m.solid((0, 0, .25), (.44, .44, 1.1)); craft.turns(m, (0, 0, .53), (0, 0, 1), .33, .33, 3, .022, look.REED, 'rope', up=(1, 0, 0)); return weather(m)
 
 
-def wall_creeper(L=3., h=2.4, seed=1, full=.8, long=False, stems=False):
-    """Green that hangs over a step's edge, on a run that starts at the origin and looks towards -y. A model of its own, laid on any tier."""
-    m = Mesh(); f = Face((0, -.24, 0), (L, -.24, 0), (0, -.24, h), (L, -.24, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1, deep=.5); climber.spill(m, f, .1, L-.1, c, drop=min(h*.92, 3.2) if long else min(h*.8, 1.9), back=.35, seed=seed)
+def wall_creeper(L=3., h=2.4, seed=1, full=.8, long=False, stems=False, face=.24):
+    """Green that hangs over a step's edge, on a run that starts at the origin and looks towards -y. A model of its own, laid on any tier. face: how far the wall stands out of the line at its head: .24 for a battered step, .10 for a quarry's."""
+    m = Mesh(); f = Face((0, -face, 0), (L, -face, 0), (0, -face, h), (L, -face, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1, deep=.5); climber.spill(m, f, .1, L-.1, c, drop=min(h*.92, 3.2) if long else min(h*.8, 1.9), back=.35 if face > .2 else .10, seed=seed)
     if stems:                                                   # and the old wood it hangs from, down the face
         from lite import grown
         G = grown.wall((0, -.10, 0), (1, 0, 0), (0, -1, 0)); g = np.random.default_rng(seed+3)
@@ -380,23 +380,23 @@ def _sawn(m, P, x0, x1, z0, z1, o, t, R, i):
     """A bed that was sawn free: smooth stone in one or two courses, each proud of the kerf between them."""
     n = 2 if z1-z0 > .7 else 1; h = (z1-z0)/n
     for c in range(n):
-        a, b = z0+c*h, z0+(c+1)*h; e = .022; q = o+R.uniform(.0, .035); u, v = R.random(), R.random(); m.quad(SLAB, P(x0+e, a+e, q), P(x1-e, a+e, q), P(x1-e, b-e, q), P(x0+e, b-e, q), [(x/4+u, y/4+v) for x, y in ((x0, a), (x1, a), (x1, b), (x0, b))], t*.92)
+        a, b = z0+c*h, z0+(c+1)*h; e = .013; q = o+R.uniform(-.006, .010); u, v = R.random(), R.random(); m.quad(SLAB, P(x0+e, a+e, q), P(x1-e, a+e, q), P(x1-e, b-e, q), P(x0+e, b-e, q), [(x/4+u, y/4+v) for x, y in ((x0, a), (x1, a), (x1, b), (x0, b))], t*.92)
         for A, B in (((x0+e, a+e), (x0, a)), ((x1-e, a+e), (x1, a)), ((x1-e, b-e), (x1, b)), ((x0+e, b-e), (x0, b))): pass
         r = [(x0+e, a+e), (x1-e, a+e), (x1-e, b-e), (x0+e, b-e)]; f = [(x0, a), (x1, a), (x1, b), (x0, b)]
-        for k in range(4): l = (k+1) % 4; m.quad(SLAB, P(*f[k], o-.03), P(*f[l], o-.03), P(*r[l], q), P(*r[k], q), None, t*(.95 if k == 2 else .5))
+        for k in range(4): l = (k+1) % 4; m.quad(SLAB, P(*f[k], o-.014), P(*f[l], o-.014), P(*r[l], q), P(*r[k], q), None, t*(.92 if k == 2 else .62))
 
 
 def _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u):
     """A slab of the living rock as the wedge left it: it swells and breaks in facets, true only at its rim."""
     nx, nz = max(3, round((x1-x0)/.22)), max(3, round((z1-z0)/.22)); X, Z = np.meshgrid(np.linspace(x0, x1, nx+1), np.linspace(z0, z1, nz+1)); D = .62*g.uniform(-.09, .13, X.shape); D[1:-1, 1:-1] = .5*D[1:-1, 1:-1]+.125*(D[:-2, 1:-1]+D[2:, 1:-1]+D[1:-1, :-2]+D[1:-1, 2:]); D *= 1.5; D[[0, -1]] = 0; D[:, [0, -1]] = 0; X[1:-1, 1:-1] += g.uniform(-.05, .05, X[1:-1, 1:-1].shape); Z[1:-1, 1:-1] += g.uniform(-.05, .05, Z[1:-1, 1:-1].shape)
-    Q = np.array([[P(X[i, j], Z[i, j], o+D[i, j]) for j in range(nx+1)] for i in range(nz+1)]); C = t*(1+1.4*D+g.uniform(-.06, .06, D.shape)); m.grid('XanRock', Q, np.stack([(run+X)/2.6+u, Z/2.6+u], -1), C[..., None]*np.ones(3), smooth=True)
+    Q = np.array([[P(X[i, j], Z[i, j], o+D[i, j]) for j in range(nx+1)] for i in range(nz+1)]); C = t*(1+.7*D+g.uniform(-.025, .025, D.shape)); m.grid('XanRock', Q, np.stack([(run+X)/2.6+u, Z/2.6+u], -1), C[..., None]*np.ones(3), smooth=True)
 
 
 def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
     """A bench of a quarry: the living rock cut back in slabs, with the grooves of the picks, ledges where a block came away, and a row of wedge holes. Runs and corners as `tier`."""
     m = Mesh(); R = random.Random(f'quarry{L}{h}{corner}{seed}'); g = np.random.default_rng(seed*7+int(L*10)); path = [(0, 0), (L, 0)]+({'out': [(L, L)], 'in': [(L, -L)]}[corner] if corner else []); n = 4; Z = [0, h*.30, h*.62, h*.86, h]; run = 0.
     for i in range(len(path)-1):
-        a, c = np.array(path[i], float), np.array(path[i+1], float); Q = np.hypot(*(c-a)); d = (c-a)/Q; nn = np.array([d[1], -d[0]]); k = max(2, round(Q/1.25)); xs = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))*Q/k), Q]; O = np.zeros((k, n)); O = .06+g.uniform(0, .075, (k, n)); O[0] = O[-1] = .06
+        a, c = np.array(path[i], float), np.array(path[i+1], float); Q = np.hypot(*(c-a)); d = (c-a)/Q; nn = np.array([d[1], -d[0]]); k = max(2, round(Q/1.25)); xs = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))*Q/k), Q]; O = np.zeros((k, n)); O = .06+g.uniform(0, .034, (k, n)); O[0] = O[-1] = .06
         for j in range(k):
             for z in range(n):
                 o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)

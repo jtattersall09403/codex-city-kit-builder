@@ -61,7 +61,7 @@ def _rock(m, f, H, R):
     """A face cut with picks: it swells and dips, but is true at its ends, its foot, its head and round its openings."""
     import shapely as sh
     from shapely.geometry import Polygon
-    n, k = max(2, round(f.L/.7)), max(2, round(f.H/.7)); S, T = np.meshgrid(np.linspace(0, f.L, n+1), np.linspace(0, f.H, k+1)); g = np.random.default_rng(R.randrange(9999)); D = g.uniform(-.16, .20, S.shape); D[:, [0, -1]] = 0; D[[0, -1]] = 0; O = sh.union_all([Polygon(o).buffer(.30, join_style='mitre') for o in H]) if H else Polygon()
+    n, k = max(2, round(f.L/.45)), max(2, round(f.H/.45)); S, T = np.meshgrid(np.linspace(0, f.L, n+1), np.linspace(0, f.H, k+1)); g = np.random.default_rng(R.randrange(9999)); D = g.uniform(-.11, .15, S.shape); D[:, [0, -1]] = 0; D[[0, -1]] = 0; O = sh.union_all([Polygon(o).buffer(.30, join_style='mitre') for o in H]) if H else Polygon()
     keep = ~sh.contains_xy(O.buffer(.25), S.ravel(), T.ravel()).reshape(S.shape) if H else np.ones(S.shape, bool); D = D*keep
     for i in range(k):
         for j in range(n):
@@ -70,7 +70,7 @@ def _rock(m, f, H, R):
                 for q in sh.get_parts(c.difference(sh.union_all([Polygon(o) for o in H]))):
                     if q.geom_type == 'Polygon' and q.area > 1e-4: p = np.array(sh.orient_polygons(q).exterior.coords)[:-1]; z = lambda s, t: ((1-(s-S[i, j])/(S[i, j+1]-S[i, j]))*(1-(t-T[i, j])/(T[i+1, j]-T[i, j]))*D[i, j]+(s-S[i, j])/(S[i, j+1]-S[i, j])*(1-(t-T[i, j])/(T[i+1, j]-T[i, j]))*D[i, j+1]+(s-S[i, j])/(S[i, j+1]-S[i, j])*(t-T[i, j])/(T[i+1, j]-T[i, j])*D[i+1, j+1]+(1-(s-S[i, j])/(S[i, j+1]-S[i, j]))*(t-T[i, j])/(T[i+1, j]-T[i, j])*D[i+1, j]); m.poly('XanRock', [f.at(s, t, z(s, t)) for s, t in p], p/4)
                 continue
-            q = [(i, j), (i, j+1), (i+1, j+1), (i+1, j)]; P = [f.at(S[a], T[a], D[a]) for a in q]; uv = [(S[a]/4, T[a]/4) for a in q]; t = R.uniform(.82, 1.05)
+            q = [(i, j), (i, j+1), (i+1, j+1), (i+1, j)]; P = [f.at(S[a], T[a], D[a]) for a in q]; uv = [(S[a]/4, T[a]/4) for a in q]; t = R.uniform(.92, 1.04)
             for a in ((0, 1, 2), (0, 2, 3)): m.tris('XanRock', [P[v] for v in a], [uv[v] for v in a], t)
 
 

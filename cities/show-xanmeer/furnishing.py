@@ -322,3 +322,8 @@ gone('IdolHall', 'rope', 'chips')
 gone('LampRooms', 'coil-b')
 gone('QuarryCave', 'sack')
 gone('IdolHall', 'urn-2')
+gone('SleepersHouse', 'ropes-s', 'ropes-n'); gone('IdolHall', 'rope-t')
+next(r for r in ROOMS['QuarryCave']['things'] if r['id'] == 'chair-1').update(piece='stool')
+add('SleepersHouse', t('basket-e', 'deep basket', 'store', {'against': 'n', 'in': 'zone:A', 'along': .97}, 'reed for the roof'))
+next(r for r in ROOMS['QuarryYard']['things'] if r['id'] == 'wood')['put']['along'] = .63
+gone('IdolHall', 'saws'); next(r for r in ROOMS['QuarryCave']['things'] if r['id'] == 'sack-w')['put']['along'] = .20

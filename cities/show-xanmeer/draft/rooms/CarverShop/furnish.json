@@ -15,7 +15,7 @@
    "must": true,
    "pose": [
     1.514,
-    0.973,
+    0.982,
     0.0,
     3.1416
    ],
@@ -36,10 +36,10 @@
    "lock": 2,
    "must": true,
    "pose": [
-    6.891,
-    4.316,
+    6.884,
+    4.307,
     0.0,
-    0.0
+    6.2522
    ],
    "form": "ware:OakChestSmallStore"
   },
@@ -204,7 +204,7 @@
    "why": "pieces too good to throw out",
    "pose": [
     0.291,
-    3.402,
+    3.407,
     0.0,
     1.5708
    ],
@@ -222,7 +222,7 @@
    "why": "straw to pack a head in",
    "pose": [
     3.415,
-    4.32,
+    4.323,
     0.0,
     0.0
    ],

@@ -72,7 +72,7 @@
    "must": true,
    "pose": [
     1.31,
-    0.451,
+    0.454,
     0.0,
     3.1416
    ],
@@ -91,7 +91,7 @@
    "must": true,
    "pose": [
     4.488,
-    0.566,
+    0.572,
     0.0,
     3.1416
    ],
@@ -108,7 +108,7 @@
    "why": "one of three",
    "pose": [
     5.27,
-    0.566,
+    0.572,
     0.0,
     1.5708
    ],
@@ -142,7 +142,7 @@
    "why": "a night of it",
    "pose": [
     10.64,
-    2.12,
+    2.118,
     0.0,
     4.7124
    ],
@@ -443,7 +443,7 @@
    "wide": 0.9,
    "pose": [
     9.22,
-    4.324,
+    4.322,
     0.0,
     0.0
    ]
@@ -689,42 +689,22 @@
    "form": "ArgoniaOwn.esp:0F70EF"
   },
   {
-   "id": "ropes-s",
-   "piece": "rope coils on a rail",
-   "role": "dressing",
+   "id": "basket-e",
+   "piece": "deep basket",
+   "role": "store",
    "put": {
-    "hung": "s",
+    "against": "n",
     "in": "zone:A",
-    "along": 0.22,
-    "height": 1.8
+    "along": 0.97
    },
-   "why": "rope for the sledge",
+   "why": "reed for the roof",
    "pose": [
-    8.262,
-    0.102,
-    1.599,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70DE"
-  },
-  {
-   "id": "ropes-n",
-   "piece": "rope coils on a rail",
-   "role": "dressing",
-   "put": {
-    "hung": "n",
-    "in": "zone:A",
-    "along": 0.84,
-    "height": 1.9
-   },
-   "why": "the long rope, when it is not at the crane",
-   "pose": [
-    8.868,
-    4.496,
-    1.699,
+    10.034,
+    4.327,
+    0.0,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70DE"
+   "form": "ware:DeepBasket"
   }
  ],
  "left_free": [
