@@ -79,3 +79,12 @@ This order comes before every older one that says to wrap up or hand over. Merge
 4. **Furnish and dress every room and outdoor space completely.**
 5. You have no export: push one as soon as the surfaces are in. The captain's effigy may be carved with `lite/carving.py`; stones near the eye want faces of their own.
 6. Finish what is nearest to 95 first, one scene or room at a time. Push a new export whenever a scene passes, or twice a day, so that the owner's page shows it. He sees the game's real furniture there, at your poses.
+
+## 1 January 2027, 17:25Z: what has passed is not done again
+
+The owner, today, of the order to go over every view: "they don't need to redo ones that have already passed".
+
+- A scene or room that has already reached 95 against its study is done. Do not go over its pictures again, and do not score its other views. Write `"passed": "<the date it passed>"` in its row of `studies.json`; once you have merged main, `tools/studied.py check` then asks nothing more of it.
+- If you are in the middle of such a pass, stop it and go to what has not passed yet.
+- Look again only at what you change. What has not passed is still gone over square by square, as `docs/studies.md` says.
+- Your list in `docs/identities/layout/` still stands: stairs, headroom and loose fittings are cured wherever they are. Look only at the spot you cured.
