@@ -380,7 +380,38 @@
     "kits/root-and-sap"
    ],
    "branch": "kits/id-root-canopy",
-   "parts": ["kits/root-and-sap"], "family": ["canopy", "spore-tree"]
+   "parts": [
+    "kits/root-and-sap"
+   ],
+   "family": [
+    "canopy",
+    "spore-tree"
+   ],
+   "score": {
+    "is": 83.9,
+    "passed": 0,
+    "of": 15,
+    "unread": [],
+    "short": {
+     "RootRoad": 54.2,
+     "GillHall": 71.8,
+     "crown-village": 73.2,
+     "three-caps": 73.8,
+     "fallen-tree": 81,
+     "tapped-root": 86,
+     "SedgeLodge": 89.8,
+     "egg-bank": 90,
+     "EggGallery": 90,
+     "HungFamily": 90.4,
+     "MinderLodge": 90.8,
+     "TrunkHouse": 91.1,
+     "HungGuest": 92,
+     "StemLodging": 92,
+     "TrunkHall": 92.8
+    },
+    "from": "cities/show-root-canopy",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "drowned-xanmeer",
@@ -553,7 +584,38 @@
     "kits/spore-tree"
    ],
    "branch": "kits/id-root-canopy",
-   "parts": ["kits/spore-tree"], "family": ["canopy", "root-and-sap"]
+   "parts": [
+    "kits/spore-tree"
+   ],
+   "family": [
+    "canopy",
+    "root-and-sap"
+   ],
+   "score": {
+    "is": 83.9,
+    "passed": 0,
+    "of": 15,
+    "unread": [],
+    "short": {
+     "RootRoad": 54.2,
+     "GillHall": 71.8,
+     "crown-village": 73.2,
+     "three-caps": 73.8,
+     "fallen-tree": 81,
+     "tapped-root": 86,
+     "SedgeLodge": 89.8,
+     "egg-bank": 90,
+     "EggGallery": 90,
+     "HungFamily": 90.4,
+     "MinderLodge": 90.8,
+     "TrunkHouse": 91.1,
+     "HungGuest": 92,
+     "StemLodging": 92,
+     "TrunkHall": 92.8
+    },
+    "from": "cities/show-root-canopy",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "woven-reed",
@@ -638,7 +700,38 @@
     "kits/canopy"
    ],
    "branch": "kits/id-root-canopy",
-   "parts": ["kits/canopy"], "family": ["root-and-sap", "spore-tree"]
+   "parts": [
+    "kits/canopy"
+   ],
+   "family": [
+    "root-and-sap",
+    "spore-tree"
+   ],
+   "score": {
+    "is": 83.9,
+    "passed": 0,
+    "of": 15,
+    "unread": [],
+    "short": {
+     "RootRoad": 54.2,
+     "GillHall": 71.8,
+     "crown-village": 73.2,
+     "three-caps": 73.8,
+     "fallen-tree": 81,
+     "tapped-root": 86,
+     "SedgeLodge": 89.8,
+     "egg-bank": 90,
+     "EggGallery": 90,
+     "HungFamily": 90.4,
+     "MinderLodge": 90.8,
+     "TrunkHouse": 91.1,
+     "HungGuest": 92,
+     "StemLodging": 92,
+     "TrunkHall": 92.8
+    },
+    "from": "cities/show-root-canopy",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "floating",
