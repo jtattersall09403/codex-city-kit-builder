@@ -88,3 +88,7 @@ The owner's budget is nearly used, and the other Claude lanes are wrapping up. Y
 ## Hand over now (20:58 UTC): the 21:30 of the last order is withdrawn
 
 The spend came in higher than recorded. No more cures or readings, by you or by any helper of yours: stop your helpers. Push what stands, the export if it is older than the last build, then the handover page, register rows, `spent.json`, and the last comment `Handed over at <time>`, by 21:10 UTC.
+
+## 1 January 2027: go on to the end
+
+The work goes on, and this order comes before every older one that says to wrap up or hand over. Merge main, then read `docs/identities/owner-2027-01-01.md`. Read the nine scenes and rooms that are short before you build: each holds cures nobody has scored. Then take the nearest to 95 to its end, one at a time, until all twelve pass. Fill the niches and shelves. The shared surfaces and the layout check arrive on main during the day: merge main before each scene and take them. Generate nothing. When a scene passes, push a new export with it, so that it can go on the owner's page.
