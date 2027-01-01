@@ -1,10 +1,10 @@
 # Stilt-reed in progress
 
-Nine of 17 passed including PostHouse (97 / 96.9). Full inherited build complete in cities/show-stilt-reed/draft.
+Ten of 17 passed including WeirHouse and PostHouse (97 / 96.9). Full inherited build complete in cities/show-stilt-reed/draft.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. Verified both corrected packs. Now drawing the nine views
 with wide.py for harbour, PostHouse, RoofHouse, RoseHouse, Vault,
 WeirHouse, HullHouse, skull and SkullRoom. Use wide.py --other for reverse room and yard views. First cure is two-harbours. PostHouse reviewed. Next review the five harbour views.
-Harbour, PostHouse, WeirHouse and skull main pictures opened. Retry RoseHouse after a browser timeout. WeirHouse reading in progress.
+Harbour, PostHouse, WeirHouse and skull main pictures opened. Retry RoseHouse after a browser timeout. Harbour reading in progress.
 
 The opening and house import tests below now pass. The 1.7 m hearth test measures
 15,482 triangles before the scene divides it into parts and tints up to 1.315 in
@@ -44,7 +44,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Vault | Vault | 93 / 92.7 | boards, broken bricks, damp, bench |
 | Rose house | RoseHouse | 93 / 91.8 | bust, cushion, gilt frames, scales, webs, shells, stair, frieze; thatch |
 | Roof house | RoofHouse | 92 / 90.9 | thatch, brick stove, logs, model boat, chart |
-| Weir house, inside | WeirHouse | 91 / 90.3 | thatch, stitched walls, mud, nets, fire, rack, blankets |
+| Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
 | Hull house | HullHouse | 90 / 89.1 | hung food, net bags, bricks, pipe, paint, curtains, garments, runners |
 | Bone post | skull | 90 / 87.9 | the long bones are back on the old bone strip |
 | Skull room | SkullRoom | 88 / 88.2 | bone wall, hides and seams put back to the version that was read at 94 / 92.3 |

@@ -1,0 +1,486 @@
+{
+ "renders": [
+  "WeirHouse.jpg",
+  "WeirHouse-room-back.jpg",
+  "WeirHouse-room-pool.jpg",
+  "WeirHouse-left.jpg",
+  "WeirHouse-right.jpg"
+ ],
+ "renders_sha": [
+  "53225f82a7440dfc47a03a86780480b6bbf50f055ebbfd13d7d16e42eebc3c5e",
+  "d61d86f57069b79a6f40ee5eb68dcc340f0321e6a620d1c6c2042bc2ce26bea2",
+  "26c8beaa53e1f225c04607d330859b0502a98b2d91166338822185e8f79b959d",
+  "cb92395426e38b196730d90161fddbd171b00712ee9c11cf1d315ad4bef8a557",
+  "2c7cd3094509e860ef9503385b5eba87c87f04c51ffdc6a1fa57e6f4200f154d"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "Layered straw, tied roof, weighted blinds, damp tracks and frayed mats hold up. The framed mesh is less dense."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "Rafter joints, suspended fish, hearth logs and coals, and fringed throw match the study. Wall hangings are slightly stiff."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "The plank walk and inlet are plainer than the room upstairs, but pilings, stair joinery, hooped traps, cage lamp and loaded net give the working pool comparable craft."
+  },
+  {
+   "render": 4,
+   "score": 96,
+   "says": "The layered throws, woven baskets, split reeds and cords hold up. Repair mesh is less slack and edges of mud less subtle."
+  },
+  {
+   "render": 5,
+   "score": 97,
+   "says": "Lashings, hanging bag, rumpled blanket, knotted screen and hearth stones match the study. Shelf contents are sparse."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Lashed curved timbers over loose straw",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Ridge ties, suspended herbs, woven tray and fish racks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Lantern chain hooked below the heavy beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Crossing strands above rope turns and the eaves",
+   "wrong": [],
+   "small": [
+    "Straw depth diminishes at the brightest eave."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Blind weights, looped lines, coloured cloths and a trap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Net repair frame, layered bedding, pots and fire",
+   "wrong": [],
+   "small": [
+    "Mending mesh is more taut and less fine than the study."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Blanket spilling over cot, basket stack, rack and crockery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Graduated chimes on reed blind, net edge and barrel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Chest beside timber-lined hatch and muddy boards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Dark churned tracks between reed mats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Bench and table legs splayed onto worn boards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Jug beside barrel, bundled floats below bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Rope turns on rafters above stoppered pot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Dark straw gable, lantern and cranked rafters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Fish strung by their tails in two colours",
+   "wrong": [],
+   "small": [
+    "The two fish colours repeat quite regularly."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Suspended reed tray with straw behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Boarded rack beside a loaded net, pot and cask",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Meal set between benches, gourds by closed door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Woven hamper, chest and lines behind pot support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Hanging coils and coloured fringed cloth by blind",
+   "wrong": [],
+   "small": [
+    "The chevron cloth hangs very straight."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Frayed blanket near loaded bottom shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Woven bedcover falling towards planks and bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Stew over log fire in stone and clay hearth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Trap by hatch frame and frayed mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Light through floor seams above reed wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Posts under boards and caged lamp hanger",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Shaded floor underside and stair opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Timber around hatch above stairs and net cord",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Hooped traps stacked at wall by grille",
+   "wrong": [],
+   "small": [
+    "Upper and lower traps have very similar bindings."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Barred water inlet between plank walks, caged lamp",
+   "wrong": [],
+   "small": [
+    "The inlet bars have little visible wear."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Curved walkway with stakes and stair rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Mesh bag of floats beside upper treads",
+   "wrong": [],
+   "small": [
+    "Bag overlaps the stair in projection but leaves the main path clear."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Retaining boards on stakes extending below water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Submerged pilings reaching silty bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Foot of stair rail at water edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Broad grainy steps over narrow walkway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Coils hung beside rolled slats and eaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Tied mesh bag over cloths and mending net",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Fish and woven tray above shelf of pots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Diagonal thatch and bracketed wall shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Weighted slats and hanging cord ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Two wicker traps beside taut repair frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Ochre throw on tied timber cot",
+   "wrong": [],
+   "small": [
+    "The loose corner of the blanket has a thin edge."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Banded storage baskets between cots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Chest straps against woven wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Rim of open hatch and descending line",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Two bound mats with mud tracked between",
+   "wrong": [],
+   "small": [
+    "A few mud flecks end abruptly near the mat."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Bench and firewood beside stone ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Drying fish above rope-bound posts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Lantern at lashed beam near window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Bag of floats over high shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Knots securing net rod below eaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Cauldron slung on forked posts near baskets",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Green throw and pillow beside rack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Boarded shelves near basket of sticks",
+   "wrong": [],
+   "small": [
+    "Middle shelf is sparsely stocked."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Diamond cord mesh beside blind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Stones around fire and split wood on reed mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Mugs above splayed legs and worn boards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Tool and coil on split log table beside bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Earthenware jar and hooped cask against wall",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Front and reverse show both ends of the upper floor and its walls, with side views enlarging the beds, gear and hearth. The lower pool angle shows the second floor, wall lining, stair, inlet and surrounding walk."
+}

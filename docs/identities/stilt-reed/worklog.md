@@ -53,3 +53,4 @@ Decisions, each with its reason.
 - Four main frames opened. The broad harbour view needs closer yard angles for both shores. Added wide.py --both to reuse one browser for all views of the same scene. Verified RoseHouse has three study views and two other cameras.
 - Opened both shores in close-up and the arcade from the water. Full-size reverse PostHouse frame verified at 2560 by 1440 after small startup. Begin independent reads as rooms become available, with two-harbours still first for cures.
 - PostHouse passed the independent grid check at 97 and 96 and the comparison at 97 / 96.9. Leave the minor reed stitching difference and blade wear because the reader found no visible placement fault. Exporting full snapshot.
+- WeirHouse passed five own views and the comparison at 97 / 96.9. The minor abrupt mud edge and shelf density difference do not justify reopening a passed room.
