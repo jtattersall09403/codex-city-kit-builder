@@ -366,6 +366,7 @@ class Ways:
         self.W = Stands(self.K, water=s['water']); self.T = Stands(self.K, 1., .2, water=s['water']); self.B = Stands(self.K, least=.65); self.found = []; W, T = self.W, self.T; self.climb()
         self.start = next((i for i in (W.find(p) for p in s['start']) if i >= 0), -1); self.main = W.part == W.part[self.start] if self.start >= 0 else np.zeros(len(W.c), bool)
         k = [T.find(p, .6) for p in s['start']]; k = [i for i in k if i >= 0]; self.thin = np.isin(T.part, T.part[k]) if k else np.zeros(len(T.c), bool); self.tree = cKDTree(W.P[self.main]) if self.main.any() else None
+        k = [T.find(d['arrival'], .6) for d in s['doors'] if d['arrival'] is not None]; k = [i for i in k if i >= 0]; self.trod = self.thin | np.isin(T.part, T.part[k]) if k else self.thin          # and from every door: a roof or a deck may be come to from inside alone
         held = np.array([bool(r.get('held')) for r in s['rows']]+[False]); self.floor = ~held[self.K.top[W.run]] if len(W.c) else np.zeros(0, bool); self.same = self.match(T); self.leaves = {d.get('key') for d in s['doors']}
 
     def climb(self):
@@ -448,7 +449,7 @@ class Ways:
         return hit/n
 
     def stairs(self):
-        W, B, K = self.W, self.B, self.K; all_ = cKDTree(W.P) if len(W.c) else None; thin = cKDTree(self.T.P[self.thin]) if self.thin.any() else None; self.flights = []; self.cuts = []
+        W, B, K = self.W, self.B, self.K; all_ = cKDTree(W.P) if len(W.c) else None; thin = cKDTree(self.T.P[self.trod]) if self.trod.any() else None; self.flights = []; self.cuts = []
         if thin is None: return
         for f in flights(B):
             owner = np.bincount(K.top[B.run[f['spots']]]).argmax(); row = self.s['rows'][owner]; f['name'] = row['name']; self.cuts += [f] if f['flat'] > .6 and not row.get('held') and len(f['spots']) > 80 else []; P = B.P[f['spots']]; lo, hi = B.z[f['low']].mean(), B.z[f['high']].mean()
@@ -489,7 +490,7 @@ class Ways:
 
     def knock(self):
         """Flights that run into one another: where they cross, one has no room over the other."""
-        t = cKDTree(self.T.P[self.thin]) if self.thin.any() else None; F = [f for f in self.cuts if t is not None and t.query(self.B.P[f['spots']])[0].min() < 1.1]          # not the back of a vault
+        t = cKDTree(self.T.P[self.trod]) if self.trod.any() else None; F = [f for f in self.cuts if t is not None and t.query(self.B.P[f['spots']])[0].min() < 1.1]          # not the back of a vault
         for i, f in enumerate(F):
             A = self.B.P[f['spots']]; t = cKDTree(A[:, :2])
             for g in F[:i]:
