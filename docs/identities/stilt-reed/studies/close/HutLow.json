@@ -7,13 +7,13 @@
   "HutLow-right.jpg"
  ],
  "renders_sha": [
-  "a932ba47a3d59fa5485155f6c2e13ddcc1a8a92bcce4b00bdcaee36c44c2ea21",
-  "350f1a7b228ba520727b2703e41f3678e5085c8eccfd0a85b7b9cfca993e5261",
-  "a1f44eab45c8c5b092824ff4190059d125ca42cc89ea9904b8d029acedcc409f"
+  "4c7e96f742533e536c7391bc3e100270aa053bf98a329f4dc339343d4bb7bdbd",
+  "fa47fe48745e68d7accd0ff104ff054d3e9d1d64299ad9a1db5cf9f2639fd320",
+  "32c5cb28d4a136455ce3e22128221faf037ab5ff4c34311e2f42d42957b07f7f"
  ],
  "whole": {
-  "says": "Ours is as furnished and the shell is close. The study has finer small goods, feathers and charms, a real ember bed and more worn, integrated surfaces; ours is smoother and some paint and patches look stuck on.",
-  "score": 87
+  "says": "Close in fullness and craft. The study's tool table, feathers, bed rolls, paintwork and hearth embers are finer; ours repeats gloves, hides and tool rolls.",
+  "score": 91
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.8
    ],
    "render": 1,
-   "there": "rafter, ring pole with painted stripes, rope binding, stitched scale hide, window head, tooth garland, tool rail",
-   "says": "Close in wall, timber and rope. Ours paint is thinner with no ring motif and the rafter's hide edge strip is weaker; the added teeth are smooth.",
-   "score": 90
+   "there": "Rafter, painted pole, rope wrap, stitched scale hide, tooth string, tool rail, window head.",
+   "says": "About equal; our painted marks are thinner and flatter.",
+   "score": 93
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.2
    ],
    "render": 1,
-   "there": "posts and pole, feather bundles, bone, skull and tooth strings",
-   "says": "Ours is as full. Flat card feathers and smooth dowel bones against the study's layered plumage and knuckled vertebrae.",
-   "score": 85
+   "there": "Posts, poles, feather bundles, bone, skull and tooth strings.",
+   "says": "Ours is full, but the feathers are flat stiff blades and the study's vertebra string and soft plumes are finer.",
+   "score": 89
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4
    ],
    "render": 1,
-   "there": "feathers, bone and tooth string, horned mask, cord charms, posts",
-   "says": "Study charms are knotted and intricate. Ours bones and skulls are plain, the cord charms are thin sticks; mask is fair.",
-   "score": 85
+   "there": "Feather bundles, bone strings, horned mask, hung cords, posts.",
+   "says": "Rich; the feathers read as cards and the mask is more simply carved than the study's.",
+   "score": 90
   },
   {
    "square": "A4",
@@ -68,8 +68,8 @@
     3.8
    ],
    "render": 1,
-   "there": "rafter joint, striped pole, rope, stitched hide, tooth garland, rail of gourds",
-   "says": "Near equal. Ours shows faint segment lines on the pole and sparser, hooked stitches.",
+   "there": "Rafter joint, painted poles, rope wrap, stitched hide, pouch rail.",
+   "says": "Nearly equal; our paint is thinner and the pole shows faint segment lines.",
    "score": 92
   },
   {
@@ -82,9 +82,9 @@
     7
    ],
    "render": 2,
-   "there": "stitched scale wall, striped post, window with blind, tool rail, table end",
-   "says": "Wall and window as rich. Ours post stripes are raised broken strips that look stuck on, and the post has less bark.",
-   "score": 87
+   "there": "Stitched scale wall, painted post, tool rail, window with blind, tool table end.",
+   "says": "Ours has more in it; the post's painted marks are broken slivers, weaker than the study's clean chevrons.",
+   "score": 94
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     9.2
    ],
    "render": 2,
-   "there": "tool table with rolls and small pieces, hung hides, glove rail, pot, dish, floor",
-   "says": "Study table is crowded with varied worn goods; ours has repeated rolls and small sticks. Ours hides are smooth sheets with little thickness; gloves are small and doll-like.",
-   "score": 80
+   "there": "Tool table with rolls and tools, hung hides, glove rail, pot.",
+   "says": "The study's table is heaped with varied small goods; ours repeats like rolls, and the hides are flat sheets. Coats and boots not counted.",
+   "score": 84
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8
    ],
    "render": 3,
-   "there": "horned mask, cords, glove rail, pot, quill jar, stool, lidded basket, laced cot",
-   "says": "Ours is as full and the pot, stool and cot are good. Gloves are crude, the rack under them is bare and the wall reads flat and grey between stitches.",
-   "score": 85
+   "there": "Mask, cords, glove rail, pot, jar, basket, stool, laced cot.",
+   "says": "As full or fuller; gloves are copies of one another and the mask and cot leather have less fine wear.",
+   "score": 92
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7
    ],
    "render": 3,
-   "there": "window, striped post, stitched scale wall, rail of gourds, cot edge",
-   "says": "Study wall has deeper scales and the post rounder bark. Ours has more hung things but patchy overlaid wall panels and thin stuck-on stripes.",
-   "score": 86
+   "there": "Window, painted post, stitched wall, hung gourds, cot edge.",
+   "says": "Equal or richer in ours.",
+   "score": 96
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, stump block, table leg, wall foot",
-   "says": "Equal or near it: floor, lashing and stump all carry grain; ours stump top is softer and less cracked.",
-   "score": 93
+   "there": "Plank floor, stump block, lashed table leg, wall foot.",
+   "says": "Equal: stump, planks and binding are well made.",
+   "score": 96
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth with stones and fire, stump, hide rug, table leg",
-   "says": "Study richer: a bed of glowing embers and a soft fur edge. Ours fire is a white glare with thin flame streaks and the rug is a flat cut sheet.",
-   "score": 83
+   "there": "Hearth with stones and embers, stump, spotted hide rug, table leg.",
+   "says": "Study's embers and fur are finer; our rug is flat with regular spots.",
+   "score": 89
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth, wooden dish with stick, hide rug, cot rail (dish is a stand-in)",
-   "says": "Floor and cot rail hold up. Ours embers are weak, the hearth rim has dark painted-like cracks and the rug has no pile at the edge.",
-   "score": 83
+   "there": "Hearth, dish with stick, bone stool, cot rail.",
+   "says": "Hearth, stool and rail comparable; our ember bed is thinner. The bowl is a game stand-in and not counted.",
+   "score": 92
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 3,
-   "there": "cot end with lashings and rolled hide",
-   "says": "Cot weave and lashing are rich. Ours roll has an angular flat spiral end and plain surface; loose ragged cords under it look untidy.",
-   "score": 85
+   "there": "Cot end with tied roll, hide webbing, rope lashings.",
+   "says": "Lashings and webbing are rich; the roll's end is a crude faceted spiral beside the study's tight coil.",
+   "score": 86
   }
  ],
- "whole_sha": "c95c64d0c08941ab38e384e204d2e0864d37900637f0bfa7bf93e730c32f251c"
+ "whole_sha": "bb5b785750f004765209b3255e7d0ae37aa08366ffff1b4c06f32e026dc7bf6c"
 }
