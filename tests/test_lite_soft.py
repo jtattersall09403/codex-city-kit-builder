@@ -101,4 +101,4 @@ def test_a_figured_basket_is_a_ware():
 
 
 def test_a_seam_lies_on_its_skin_and_looks_out():
-    m, _ = made(D.seam, [(0, 0, z) for z in np.linspace(0, 1.2, 9)], (0, -1, 0), F); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); assert T[..., 1].max() < .006 and -.03 < T[..., 1].min() < -.008 and abs(T[..., 0]).max() < .03 and N[:, 1].sum() < 0 and len(T) < 520
+    m, _ = made(D.seam, [(0, 0, z) for z in np.linspace(0, 1.2, 9)], (0, -1, 0), F); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); assert T[..., 1].max() < .006 and -.03 < T[..., 1].min() < -.008 and abs(T[..., 0]).max() < .03 and N[:, 1].sum() < 0 and len(T) < 190
