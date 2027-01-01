@@ -40,7 +40,7 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 
 ## The visitor
 
-He is the game's own player, in metres of 70 units: eyes 1.72 m above the feet, 1.707 m tall, 0.59 m wide, and he steps up 0.45 m. So a way he cannot pass here is one the player cannot pass in the game, and the cure is a higher lintel. `node viewer/explorer/low.js work/explore/show-<name> <scene>,<scene>` floods every space of a packed scene with that body and with one of chest height, and tells each way that only the low one gets through: where, how much is clear under the solids, and how much floor is shut off.
+He is the game's own player, in metres of 70 units: eyes 1.72 m above the feet, 1.707 m tall, 0.59 m wide, and he steps up 0.45 m. So a way he cannot pass here is one the player cannot pass in the game, and the cure is a higher lintel. `python kits/core/lite/layout.py show-<name>` walks every way with the player's body and tells each that is too low, with its cure; where that is clear and the walk here is shut, the fault is the explorer's.
 
 In water deeper than 1.15 m he swims where he looks. Space and Q, or the buttons `Up` and `Down`, take him up and down, and a door under water opens like any other.
 

@@ -71,6 +71,8 @@ def tile(look, store=None, fine=True, n=2048, sheet=True, coarse=1.):
 def lay(T, region, f, metres=4., uv0=(0., 0.), flip=False, tint=None, col=1., round_=.35, joint=.34, edge=.07, sink=.012, scale=None, free=(), wears=None):
     """The tile laid over a face and cut to an outline. metres: how many of the face one repeat covers. flip: the face looks the other way than ds x dz. tint(P, s, z) -> shade, as in `skin`.
     joint: how dark the bottom of a joint is. edge: within so much of a cut it comes back to the face, so that what frames an opening still meets it. sink: how far the faces lie behind the plan. wears: metres one repeat of the sheet covers, where that is not the tile's own.
+    scale: how much of the painted depth is built, 1 at metres=4. Where a player walks along the wall take a quarter of it (scale=.25*metres/4): a side steeper than 50 degrees draws the picture out, and seen along the wall the stones have torn, smeared edges.
+    wears is for a sheet with no joints painted on it: on a painted wall it slides the joints off the stones.
     free: heights at which a cut is no edge, because another tile runs on from there."""
     from mapbox_earcut import triangulate_float64
     k, sg = metres, -1. if flip else 1.; region = region.buffer(0)
