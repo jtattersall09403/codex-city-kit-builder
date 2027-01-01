@@ -3761,10 +3761,10 @@
 ],
 "middle": [
 0.0,
--1.6,
+-5.5,
 108.5
 ],
-"radius": 115.3
+"radius": 116.2
 },
 "ARGSrdDRoofHouseStraw0": {
 "triangles": 5472,
@@ -7005,16 +7005,16 @@
 "kind": "ware"
 },
 "ARGSrdHaulRope": {
-"triangles": 86,
+"triangles": 268,
 "sheets": [
 "SrReed"
 ],
 "middle": [
-1092.2,
--630.0,
-91.4
+1113.7,
+-613.0,
+85.2
 ],
-"radius": 225.4
+"radius": 240.8
 },
 "ARGSrdHeadSquare": {
 "triangles": 450,
@@ -8166,13 +8166,12 @@
 "kind": "room"
 },
 "ARGSrdInVault": {
-"triangles": 39311,
+"triangles": 36603,
 "sheets": [
 "SrBrick",
 "SrClay",
 "SrOak",
 "SrPitted",
-"SrRose",
 "SrWhite"
 ],
 "middle": [
@@ -8640,17 +8639,17 @@
 "radius": 74.6
 },
 "ARGSrdLeafUnder": {
-"triangles": 376,
+"triangles": 2156,
 "sheets": [
 "SrMetal",
 "SrWood"
 ],
 "middle": [
 0.0,
--3.2,
+0.0,
 84.0
 ],
-"radius": 123.7
+"radius": 124.0
 },
 "ARGSrdLeafVault": {
 "triangles": 260,
@@ -10392,11 +10391,11 @@
 "SrWood"
 ],
 "middle": [
-297.4,
-0.5,
-47.0
+297.3,
+0.3,
+62.2
 ],
-"radius": 364.0
+"radius": 367.8
 },
 "ARGSrdSlipBoat": {
 "triangles": 2292,
@@ -13312,9 +13311,9 @@
 "middle": [
 914.7,
 -756.0,
-18.5
+17.0
 ],
-"radius": 226.6
+"radius": 227.0
 },
 "ARGSrdY_Mire23": {
 "triangles": 2502,
@@ -13324,9 +13323,9 @@
 "middle": [
 914.7,
 -431.2,
-23.9
+18.7
 ],
-"radius": 225.2
+"radius": 226.3
 },
 "ARGSrdY_Mire24": {
 "triangles": 2455,
@@ -13350,7 +13349,7 @@
 ],
 "middle": [
 736.1,
--782.0,
+-782.1,
 -22.9
 ],
 "radius": 326.4
@@ -13394,9 +13393,9 @@
 "middle": [
 975.5,
 -573.5,
-78.6
+65.2
 ],
-"radius": 129.9
+"radius": 129.8
 },
 "ARGSrdY_Moored": {
 "triangles": 936,
@@ -14455,11 +14454,11 @@
 "SrWhite"
 ],
 "middle": [
-552.1,
+541.6,
 -901.4,
-16.2
+19.5
 ],
-"radius": 341.6
+"radius": 332.4
 },
 "ARGSrdY_Rocks2": {
 "triangles": 990,
@@ -14755,17 +14754,17 @@
 "radius": 319.2
 },
 "ARGSrdY_Sledge": {
-"triangles": 1444,
+"triangles": 1454,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
--70.3,
+-16.8,
 -0.0,
 27.5
 ],
-"radius": 152.9
+"radius": 103.1
 },
 "ARGSrdY_Slip2": {
 "triangles": 3348,
@@ -16789,11 +16788,11 @@
 "SrWood"
 ],
 "middle": [
-561.1,
--954.8,
--41.8
+559.8,
+-949.2,
+-41.5
 ],
-"radius": 405.5
+"radius": 408.1
 },
 "ARGSrdY_WrackE1": {
 "triangles": 3674,
@@ -16802,11 +16801,11 @@
 "SrWood"
 ],
 "middle": [
-865.8,
--588.4,
-12.3
+900.9,
+-593.9,
+9.5
 ],
-"radius": 276.5
+"radius": 295.6
 },
 "ARGSrdY_WrackE2": {
 "triangles": 3676,
@@ -16841,11 +16840,11 @@
 "SrWood"
 ],
 "middle": [
-754.2,
--960.3,
-22.3
+750.7,
+-952.0,
+21.4
 ],
-"radius": 455.9
+"radius": 458.3
 },
 "ARGSrdY_WrackF1": {
 "triangles": 2820,
@@ -16854,11 +16853,11 @@
 "SrWood"
 ],
 "middle": [
-1068.0,
--556.6,
-40.8
+1144.5,
+-559.7,
+44.7
 ],
-"radius": 350.4
+"radius": 376.4
 },
 "ARGSrdY_WrackF2": {
 "triangles": 2816,
