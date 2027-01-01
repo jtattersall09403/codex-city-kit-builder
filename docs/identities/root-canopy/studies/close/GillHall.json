@@ -5,181 +5,181 @@
   "gill-hall.jpg"
  ],
  "renders_sha": [
-  "4890a1b9063f2e10044b952eafd7863e819edc25ce1aa95c21254fe30c566166"
+  "dbf9f9fe55202bc93aa39e6629c9c7e6fcaafa4237815f651a2b5f24b8cca10e"
  ],
  "whole": {
-  "score": 73,
-  "says": "Study much richer: veined gill blades with edges and depth, moulded caps, round-capped mushrooms in drifts, pale twig bushes, cracked wet ground with pools; ours has flat jagged gill sheets with one pinstripe, flat-topped shelf discs, one bark grain on everything."
+  "says": "strong same-kind hall; gills are flat wood-grained cards, brackets slab-like, caps faceted, walls and floor read as timber rather than fungus",
+  "score": 66
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "long hanging gill blades with vein detail, a blue bracket cap on the wall",
+   "shows": "long pointed gill curtains with fine branching veins, fluted cap behind",
    "ours": [
-    1,
     0,
-    3.5,
+    0,
+    2.5,
     3.3
    ],
    "render": 1,
-   "there": "flat gill sheets, arch rim, stem",
-   "says": "Study far richer: separate hanging blades with branching veins and a moulded blue cap; ours overlapping flat cut-outs with sawtooth edges and no cap.",
-   "score": 62
+   "there": "stacked shelf bracket, flat scalloped gill sheets",
+   "says": "study veined, layered pointed curtains; ours flat cards with wood-like streak texture and no veins, shelf underside is bare striped slats",
+   "score": 52
   },
   {
    "square": "A2",
-   "shows": "layered hanging gill curtains in ragged tiers, stem, pale translucent frond on top",
+   "shows": "layered gill curtains in stacked tiers round a pillar, torn hems",
    "ours": [
-    2.3,
+    2.2,
     0,
-    5.4,
+    5,
     3.3
    ],
    "render": 1,
-   "there": "gill sheets and stems",
-   "says": "Study richer: ragged ribbed tiers with thickness and dark depth, pale frond above; ours flat zigzag sheets with the same ruled stripes, reading as cut paper.",
-   "score": 64
+   "there": "tiers of flat scalloped cards round a pillar",
+   "says": "study curtains with veins, torn hems, stacked tiers with depth; ours same flat jagged sheets, noisy grain, thickness none",
+   "score": 48
   },
   {
    "square": "A3",
-   "shows": "thick furrowed stem with a ribbed blue bracket cap, hanging gills",
+   "shows": "veined gills, fluted bracket on a ridged pillar",
    "ours": [
-    5.6,
+    5.3,
     0,
     8,
-    3.3
+    3.4
    ],
    "render": 1,
-   "there": "two shelf caps on a stem, gill sheets",
-   "says": "Study's cap is domed with fine gills; ours a flat-cut slab with hard polygon rim and ruled stripes, hanging sheets flat.",
-   "score": 72
+   "there": "two bracket shelves on pillar, card gills",
+   "says": "study fluted bracket with deep fine gills; ours brackets are cut-off slabs with flat faces, hard open edges at the join",
+   "score": 52
   },
   {
    "square": "A4",
-   "shows": "tiers of hanging veined gill plates, a ribbed blue cap",
+   "shows": "rows of veined gill sheets, bright fluted cap",
    "ours": [
-    7.4,
+    7.6,
     0,
     10,
-    3.3
+    3.4
    ],
    "render": 1,
-   "there": "arch rim, gill sheets, one shelf cap",
-   "says": "Study far richer: thick veined plates in tiers and a frilled blue cap; ours flat sheets, the arch rim covering much of the square.",
-   "score": 62
+   "there": "card gills, part-hidden bracket",
+   "says": "study long rows of veined sheets; ours flat bands, little separation, no veins",
+   "score": 50
   },
   {
    "square": "B1",
-   "shows": "tall mottled wall, gills above, ladder-back chair, pale dead twigs",
-   "ours": [
-    0.8,
-    3,
-    3,
-    6.8
-   ],
-   "render": 1,
-   "there": "wall, stem, shelf caps, hanging sheets",
-   "says": "Study wall has soft layered mottling and a pale twig bush; ours a busy uniform grain, no twig bush, caps flat.",
-   "score": 80
-  },
-  {
-   "square": "B2",
-   "shows": "bracket caps up stems, wooden table with objects, chair, mushrooms",
-   "ours": [
-    2,
-    3.3,
-    5,
-    7.2
-   ],
-   "render": 1,
-   "there": "stems with shelf caps, fallen log, mushrooms",
-   "says": "Study richer: rounded ribbed caps and a small mushroom scene at the back; ours flat-topped discs with a bright edge strip, sparse back floor.",
-   "score": 75
-  },
-  {
-   "square": "B3",
-   "shows": "arched doorway to a lit room, furrowed great stem, caps",
-   "ours": [
-    4.8,
-    3,
-    7,
-    7.5
-   ],
-   "render": 1,
-   "there": "arched doorway, stem, mushrooms, jar",
-   "says": "Arch has depth; study has ridged bark in deep relief and a lit room beyond, ours a flat grain stem and dim empty arches.",
-   "score": 80
-  },
-  {
-   "square": "B4",
-   "shows": "wall, stem with gill folds, caps, pale twig bush",
-   "ours": [
-    7.4,
-    3,
-    9.8,
-    7
-   ],
-   "render": 1,
-   "there": "wall, stem, caps, hanging sheets",
-   "says": "Study has twig bushes and veined gill folds down the stem; ours none at the foot, flat blades above.",
-   "score": 80
-  },
-  {
-   "square": "C1",
-   "shows": "dense clusters of blue mushrooms, rock, pale dead twig mats on cracked earth",
+   "shows": "pale fibrous wall, white thread tuft, chair",
    "ours": [
     0,
-    6.5,
-    3,
-    10
+    3.3,
+    2.5,
+    6.6
    ],
    "render": 1,
-   "there": "mushrooms, twig sticks, wall, stem base",
-   "says": "Study much richer: dense domed caps on stalks, fine pale twig mats, rock, cracked earth; ours faceted streaked caps, thick spiked sticks, no rock.",
-   "score": 65
-  },
-  {
-   "square": "C2",
-   "shows": "path with mushroom drifts, twig mats, puddle, wooden chest",
-   "ours": [
-    2.4,
-    6.3,
-    5.6,
-    9.6
-   ],
-   "render": 1,
-   "there": "mushrooms, sticks, box, jar, floor",
-   "says": "Study richer: fine twig tangles, cracked path, a puddle, a banded chest; ours a plain box, sparse large-thorn sticks, flat wood-grain floor.",
-   "score": 68
-  },
-  {
-   "square": "C3",
-   "shows": "great furrowed stem base with glossy highlight, mushroom cluster, twigs, clay jar",
-   "ours": [
-    4.8,
-    6,
-    8,
-    10
-   ],
-   "render": 1,
-   "there": "great stem base, jar, mushrooms",
-   "says": "Study richer: deep furrowed wet bark, thick mushroom bank and twigs at the foot; ours a smooth cone with flat grain, a thin single row of caps, bare foot, no pool.",
+   "there": "wall with one ribbed bracket",
+   "says": "fair; ours wall is dark wood plank grain, not pale fibrous fungus flesh, bracket base is plank-like, no white tuft",
    "score": 70
   },
   {
-   "square": "C4",
-   "shows": "wet pool with reflections, mushroom banks, dead bushes, crate, soil heap",
+   "square": "B2",
+   "shows": "funnel brackets with fine gills on pillars, wall, table, caps",
    "ours": [
-    7.4,
-    6.5,
+    2.2,
+    3.3,
+    4.8,
+    7
+   ],
+   "render": 1,
+   "there": "pillars with shelf brackets, small caps, wall",
+   "says": "study funnel brackets with radiating gills; ours flat shelves with plank undersides",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "ridged pillar, dark framed arch to a lit room",
+   "ours": [
+    5,
+    3.2,
+    7.6,
+    6.6
+   ],
+   "render": 1,
+   "there": "ridged pillar and plain tunnel arch",
+   "says": "study framed doorway with depth and pitted ridged pillar; ours tunnel dim and featureless, pillar smooth wood grain",
+   "score": 62
+  },
+  {
+   "square": "B4",
+   "shows": "fibrous wall, bracket, pillar, white threads",
+   "ours": [
+    7.7,
+    3.3,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "there": "wall with hanging cards",
+   "says": "close; ours reads as wood boards, no white thread tufts",
+   "score": 68
+  },
+  {
+   "square": "C1",
+   "shows": "dense bed of domed caps on stems, white thread mats, stones, cracked floor",
+   "ours": [
+    0,
+    6.4,
+    2.8,
+    10
+   ],
+   "render": 1,
+   "there": "cap bed, thorn-like twigs, log",
+   "says": "study dense caps with rounded smooth heads and fine white thread mats, stones; ours faceted caps, thorny dark sticks, sparser",
+   "score": 58
+  },
+  {
+   "square": "C2",
+   "shows": "caps round a pillar foot, thread mats, cracked earth, wet pool",
+   "ours": [
+    2.4,
+    6.4,
+    4.8,
+    9.6
+   ],
+   "render": 1,
+   "there": "small cap cluster at pillar foot, plank floor",
+   "says": "study long cap rows, thread mats, cracked earth; ours sparse cluster, floor reads as floorboards",
+   "score": 55
+  },
+  {
+   "square": "C3",
+   "shows": "ridged glossy pillar foot, caps, threads",
+   "ours": [
+    5.4,
+    6.4,
+    8.2,
+    10
+   ],
+   "render": 1,
+   "there": "big smooth pillar foot, few caps",
+   "says": "study dense cap cushion and white branching threads, knobbed trunk; ours smooth cone, caps few and small",
+   "score": 50
+  },
+  {
+   "square": "C4",
+   "shows": "two rich cap beds, wet pool, litter, threads",
+   "ours": [
+    7.8,
+    6.4,
     10,
     10
    ],
    "render": 1,
-   "there": "mushroom drift, sticks, stem",
-   "says": "Study richer: wet pool with reflections, soil heap, crate, pale bushes; ours no water or heap, streaked caps, a small dark stray frame-like plant at front right.",
+   "there": "broad cap bed with twigs",
+   "says": "good fullness; caps faceted with striped paint, no wet pool, threads are thorn sticks",
    "score": 66
   }
  ],
- "whole_sha": "c3aafaa1205a21055e2a04e8f74bb2acc4e48211d9df08adc6e53b2d56abe9e1"
+ "whole_sha": "08f18f8b40af548ad4a4fb23ccb3da4142215ebbdc10a3420431cf6d4a740a58"
 }

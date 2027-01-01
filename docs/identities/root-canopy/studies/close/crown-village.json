@@ -1,185 +1,185 @@
 {
- "leave": "Iron chains, the pointed dormers; The living-root stair and the long bridge are the study's own arrangement: ours is a root ramp from the landing, short rope bridges between three trees, and a smoking floor on the shore",
+ "leave": "Iron chains, the pointed dormers; The living-root stair and the long bridge are the study's own arrangement: ours is a root ramp from the landing, short rope bridges between three trees, and a smoking floor on the shore; The bare ground between the pieces and the shore's own slope: the game's land, not the kit's (README, What the study is held against)",
  "study_sha": "9d6378a8e620532b85a1643544091d848148a1d1b871d120bc5ea60ff73e4172",
  "renders": [
   "crown-village.jpg"
  ],
  "renders_sha": [
-  "5374d661bb1148469642aecdcc507ed285b9004b3941d32737d36f39e369ba54"
+  "5779966f9b4be1362f606345f617f2d4d6a3f5c9f57e65ef848a8260a0477a28"
  ],
  "whole": {
-  "says": "study fuller: hanging ropes, ferns and moss clumps, arched root stair, flared roots, patched lanterns; ours bark and fungi now good but the deck, stair, rails and roots stay plain and bare",
-  "score": 68
+  "says": "rich, well composed village; poorer in bark relief, buttress roots, moss and rope on the trees and decks; trunk house is a plain tube",
+  "score": 65
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "woven lantern with stitched hide panes on a chain from a limb; fine layered foliage, moss beards",
+   "shows": "canopy, bough, rope, basket lamp with skin panels on chain",
    "ours": [
-    2,
-    1.5,
-    3.6,
-    5
+    3.5,
+    2.4,
+    4.2,
+    3.6
    ],
    "render": 1,
-   "there": "two wicker lanterns with ribbed panes, foliage cards, a bare hanging rod",
-   "says": "study richer: patched hide panes, lashed ribs, chain tied round a limb; ours regular identical ribs, clean panes with printed stitching, hung on a thin straight rod",
-   "score": 73
-  },
-  {
-   "square": "A2",
-   "shows": "trunk and crooked limbs hung with many ropes and moss; woven lantern",
-   "ours": [
-    2.2,
-    0,
-    4,
-    3
-   ],
-   "render": 1,
-   "there": "leaf cards, hanging moss strips, one lantern, thin limbs",
-   "says": "study richer: crooked thick limbs hung with many sagging ropes; ours no ropes, flat ragged leaf cards, moss as flat strips, limbs barely read",
-   "score": 55
-  },
-  {
-   "square": "A3",
-   "shows": "jagged broken snag crown of the house tree, leaves and moss strands",
-   "ours": [
-    3.7,
-    0,
-    6.8,
-    3
-   ],
-   "render": 1,
-   "there": "upper house trunk with furrowed bark, shelf fungi, moss patches, window",
-   "says": "study richer: jagged splintered crown, moss strands; ours bark now furrowed but trunk a smooth cylinder, fungi identical grey shells stuck on, moss flat leaf decals",
-   "score": 62
-  },
-  {
-   "square": "A4",
-   "shows": "heavy limb with rope lashing, iron chain, long grey moss, furrowed bark",
-   "ours": [
-    8,
-    0,
-    10,
-    3
-   ],
-   "render": 1,
-   "there": "limb, flat moss curtains, lantern",
-   "says": "study richer: furrowed limb with rope lashing and chain, fine grey moss; ours flat identical moss cards, no lashing",
+   "there": "slatted basket lamp with panes, short cord (only 179 px wide)",
+   "says": "study lamp has skin panels, lashed withies, chain and rope over a bough; ours is regular flat hoops with blank panes, hung by a thread",
    "score": 60
   },
   {
-   "square": "B1",
-   "shows": "great arched living root carrying a stair, moss, ferns, vines, crooked rail",
+   "square": "A2",
+   "shows": "mossy boughs wound with many ropes, hanging moss, basket lamp",
    "ours": [
-    0,
-    5.4,
-    3.3,
-    10
+    2.3,
+    3.2,
+    3.8,
+    5.1
    ],
    "render": 1,
-   "there": "straight root ramp with block treads and pole rails, mossed flank",
-   "says": "study far richer: arched living root, twisting vines, ferns, crooked rail; ours straight slab, identical treads, straight pipe rails, no ferns or vines",
+   "there": "large woven globe house half hidden behind a curling root with leaf cards",
+   "says": "study mossy boughs wound in many ropes and moss; ours has no rope, flat leaf cards, fine thin weave",
    "score": 48
   },
   {
-   "square": "B2",
-   "shows": "strutted plank deck round a trunk, post rail, ivy, rope bridge, lanterns",
+   "square": "A3",
+   "shows": "broken splintered trunk crown, canopy, hanging moss",
    "ours": [
-    6.6,
-    4.8,
-    10,
-    8
-   ],
-   "render": 1,
-   "there": "deck edge, post and rope rail, rope bridge, a few vine strips",
-   "says": "study richer: strutted underside, ivy, moss, lanterns, rooted trunk; ours bare deck edge, no struts, thin ropes, flat vine cards",
-   "score": 66
-  },
-  {
-   "square": "B3",
-   "shows": "gnarled house tree with plank door, round lit windows, fungus shelves, rope bridge",
-   "ours": [
-    3.6,
+    4.6,
     0,
-    7,
-    6.6
+    6.6,
+    3.3
    ],
    "render": 1,
-   "there": "house trunk with arched door, windows, fungi, lamp",
-   "says": "study richer: framed plank door, deep round windows, flared gnarled buttresses; ours dim shallow door, small windows, near-uniform cylinder",
-   "score": 66
+   "there": "smooth trunk column with two windows and shelf brackets",
+   "says": "study splintered broken crown with ridged dead wood; ours a plain tube with flat streaked bark",
+   "score": 40
   },
   {
-   "square": "B4",
-   "shows": "big lantern of wicker and stitched hide; red shaggy trunk with ropes and ivy",
+   "square": "A4",
+   "shows": "heavy bough with rope lashing, chain lamp, hanging moss, furrowed trunk",
    "ours": [
-    2,
-    3,
-    3.6,
-    5.2
+    8.4,
+    1.6,
+    10,
+    4.2
    ],
    "render": 1,
-   "there": "large wicker lantern",
-   "says": "study richer: stitched hide patches, thick cross lashing, shaggy roped trunk beside; ours regular and clean, panes flat with printed seams",
-   "score": 76
+   "there": "smooth bent bough and trunk, moss decals, lamp underside",
+   "says": "study rope lashing, furrowed bark, deep moss drapes; ours smooth tubes with flat moss patches and faceted knuckle",
+   "score": 42
   },
   {
-   "square": "C1",
-   "shows": "broad weathered plank deck with mossy gaps, root stair, lashed posts, rope rail",
+   "square": "B1",
+   "shows": "living root arch with ferns, vines, moss, half-log treads and root handrail",
    "ours": [
-    2.4,
-    5.4,
-    5.8,
-    8
+    1.5,
+    3.4,
+    4.3,
+    7.2
    ],
    "render": 1,
-   "there": "deck planks, post and rope rail, furniture",
-   "says": "study richer: thick separate planks with gaps and moss, lashed posts; ours flush planks, no moss, posts thin",
+   "there": "curled root with stair, rail, fern cards",
+   "says": "study many braided roots, thick moss, log treads; ours one root with flat leaf cards, thinner growth",
+   "score": 65
+  },
+  {
+   "square": "B2",
+   "shows": "deck round trunk on braces, post rail, basket lamps, ivy",
+   "ours": [
+    3.9,
+    4.4,
+    6.2,
+    7
+   ],
+   "render": 1,
+   "there": "plank deck, braces, rope rail, lamps, arched door frame",
+   "says": "near equal deck; ours lacks ivy and moss on trunk and deck edge, hanging strips are flat black cards",
    "score": 68
   },
   {
-   "square": "C2",
-   "shows": "sagging rope bridge with thick twisted rope rail, fungus steps, buttress roots",
+   "square": "B3",
+   "shows": "hollow trunk house with plank doors, framed round windows, shelf fungi, bridge",
    "ours": [
-    7.6,
-    4.8,
+    4.7,
+    0.8,
+    6.6,
+    5.8
+   ],
+   "render": 1,
+   "there": "smooth trunk, two small windows, brackets, arch, deck",
+   "says": "study deeply fluted trunk with roots round plank doors and many framed windows; ours straight tube, arch with no real plank door, few openings",
+   "score": 40
+  },
+  {
+   "square": "B4",
+   "shows": "large basket lamp of skin and withies, furrowed trunk with ropes and moss",
+   "ours": [
+    8.6,
+    0.5,
+    9.7,
+    2.1
+   ],
+   "render": 1,
+   "there": "slatted lamp, panes with jagged leading, ragged slats",
+   "says": "study skin stitched panels, tight weave; ours flat glowing panes, ragged jagged slats, coarse low detail",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "mossy plank deck, split half-log treads, lashed posts, rope rail",
+   "ours": [
+    2.1,
+    5.4,
+    4.4,
+    8.4
+   ],
+   "render": 1,
+   "there": "stair treads on root, thin rail",
+   "says": "study split, gapped, mossy planks with lashed posts and twisted rope; ours uniform flat treads, wire-thin rail",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "rope bridge with planks, twisted rope rails, shelf fungus steps",
+   "ours": [
+    7.4,
+    4.6,
+    8.8,
+    6.2
+   ],
+   "render": 1,
+   "there": "rope bridge between posts",
+   "says": "close; ours planks thin and even, rope thinner, hanging growth is jagged flat cards, no fungus steps",
+   "score": 65
+  },
+  {
+   "square": "C3",
+   "shows": "landing over buttressed roots, fungus steps, ivy",
+   "ours": [
+    4.4,
+    5.4,
+    7.2,
+    8
+   ],
+   "render": 1,
+   "there": "smooth trunk below deck, braces, hanging strips, mat rack",
+   "says": "study great spreading buttress roots, fungus steps, ivy; ours a smooth wall with dark flat strips and hardly a root",
+   "score": 38
+  },
+  {
+   "square": "C4",
+   "shows": "plank deck with posts, log braces, hanging moss",
+   "ours": [
+    8.3,
+    4.6,
     10,
     6.8
    ],
    "render": 1,
-   "there": "short rope bridge",
-   "says": "study richer: thick twisted rope rail, dense weathered planks; ours thread-thin ropes, sparse gappy planks, no moss",
-   "score": 64
-  },
-  {
-   "square": "C3",
-   "shows": "round deck before the door, fungus steps below, splayed buttress roots in water",
-   "ours": [
-    2.8,
-    5.6,
-    8.6,
-    10
-   ],
-   "render": 1,
-   "there": "round deck, pots, root buttresses on sand, grass",
-   "says": "study richer: deep rounded buttresses into water, fungus stair, ivy curtain; ours buttresses low and flat-textured, smooth sand, no fungus under deck",
-   "score": 67
-  },
-  {
-   "square": "C4",
-   "shows": "deck with stout posts, diagonal log braces, hanging moss",
-   "ours": [
-    5.6,
-    5.8,
-    8.8,
-    9
-   ],
-   "render": 1,
-   "there": "deck edge, rail, pots, hanging greenery",
-   "says": "study richer: stout log braces, thick uneven planks, hanging moss; ours braces slight and lost against the trunk, planks flush",
-   "score": 70
+   "there": "deck with posts, rope rail, braces, moss cards",
+   "says": "good match; ours braces thinner, joins plain, deck edge uniform, moss flat",
+   "score": 72
   }
  ],
- "whole_sha": "b9592b2d30208d97797317bfe7ebdb5975d259fe67b7a046a3e22ddff0bfb195"
+ "whole_sha": "cf04fbcf848fd2365f84e99f8c6b1790bc26492495aca4e325d6ca155064456a"
 }

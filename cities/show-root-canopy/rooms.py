@@ -634,9 +634,9 @@ def egg_gallery():
             Q_ = n.skin(a2, v2)+n.inward(a2, v2)*(R_*.5+.03*np.sin(np.arange(m_)))[:, None]
             Q_[0] = P_[k_]
             rk.tube(ROOTS, Q_, [R_*.6, R_*.42, R_*.3, R_*.12], 7, rk.STRAND, c_*.9, tip=True)
-    hang.charms(M, n.skin(2.75, .62)+n.inward(2.75, .62)*.12, n.skin(2.05, .60)+n.inward(2.05, .60)*.12, 10, .75, 4)
-    hang.charms(M, n.skin(1.95, .56)+n.inward(1.95, .56)*.2, n.skin(1.25, .56)+n.inward(1.25, .56)*.2, 9, .7, 14)
-    hang.charms(M, n.skin(1.15, .60)+n.inward(1.15, .60)*.12, n.skin(.55, .62)+n.inward(.55, .62)*.12, 6, .45, 5)
+    hang.charms(NR, n.skin(2.75, .62)+n.inward(2.75, .62)*.12, n.skin(2.05, .60)+n.inward(2.05, .60)*.12, 10, .75, 4)
+    hang.charms(NR, n.skin(1.95, .56)+n.inward(1.95, .56)*.2, n.skin(1.25, .56)+n.inward(1.25, .56)*.2, 9, .7, 14)
+    hang.charms(NR, n.skin(1.15, .60)+n.inward(1.15, .60)*.12, n.skin(.55, .62)+n.inward(.55, .62)*.12, 6, .45, 5)
     hang.litter(M, (0, 0, .01), 3.0, 70, 6, (.8, .9, .5))
     r.add("NestRoom", M, c, 0, "the nest room")
     a = 3.75
@@ -699,7 +699,6 @@ def egg_gallery():
             continue
         d_ = np.array([math.cos(h_), math.sin(h_), 0])*g9.uniform(.03, .075)
         hang.straw(NM, [np.array([x_, y_, .008])-d_, np.array([x_, y_, .020]), np.array([x_, y_, .010])+d_], [.008, .034, .004], np.array([(1.0, .66, .36), (.80, .58, .34), (.58, .62, .30)][i % 3])*g9.uniform(.5, 1.), row="bark")
-    hang.held_up(F)
     r.deco["NestRings"] = mesh.Mesh().add(NR, tuple(c), 0.)
     r.sol += solids_of(r.deco["NestRings"])
     r.deco["NestMoss"] = mesh.Mesh().add(NM, tuple(c), 0.)

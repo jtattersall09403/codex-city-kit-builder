@@ -188,7 +188,7 @@
 {"id": "show-root-canopy/b8f976b005a95eda", "key": "ARGRcnCapReeds", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
 {"id": "show-root-canopy/9538c598c1da056a", "key": "ARGRcnCapSward", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
 {"id": "show-root-canopy/b7cf08dc081d5762", "key": "ARGRcnCapGreatCap", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "the greatest of the three, its stem sawn into rooms"}
-{"id": "show-root-canopy/21bb41d2e893f64a", "key": "ARGRcnLeaf", "section": "three-caps", "pos": [15586.5, 15282.7, 252.0], "turn": -1.2208, "scale": 1, "what": "the boatmen's door, half way up the stem"}
+{"id": "show-root-canopy/21bb41d2e893f64a", "key": "ARGRcnLeaf", "section": "three-caps", "pos": [15604.1, 15276.3, 252.0], "turn": -1.2208, "scale": 1, "what": "the boatmen's door, half way up the stem"}
 {"id": "show-root-canopy/ad7a38b21d03defd", "key": "ARGRcnCapShelfStair", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "shelf fungus grown into a stair"}
 {"id": "show-root-canopy/b8552e7eacac07fc", "key": "ARGRcnCapShelves", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "the landing before the door, and shelves that give light"}
 {"id": "show-root-canopy/50056cea5b36a018", "key": "ARGRcnCapEastCap", "section": "three-caps", "pos": [16135.0, 15785.0, 47.1], "turn": -0.0, "scale": 1, "what": "a lesser cap"}
@@ -200,69 +200,75 @@
 {"id": "show-root-canopy/190c6aaea278d06f", "key": "ARGRcnCapFallen", "section": "three-caps", "pos": [15582.0, 14637.0, 36.3], "turn": -0.0, "scale": 1, "what": "a stem that was knocked down, half sunk"}
 {"id": "show-root-canopy/7db3bae11f5529c9", "key": "ARGRcnCapShoreWood", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "a mossy trunk across the shore, creels and split wood by the landing"}
 {"id": "show-root-canopy/63c891ebf45b0f4a", "key": "ARGRcnCapJetty", "section": "three-caps", "pos": [15036.0, 14812.0, 0.0], "turn": 2.2, "scale": 1, "what": "the boatmen's landing"}
-{"id": "show-root-canopy/4231f4ddbb926fd2", "key": "ARGRcnCapBoat", "section": "three-caps", "pos": [14658.0, 14630.0, -14.0], "turn": 1.2, "scale": 1, "what": "a river boat"}
+{"id": "show-root-canopy/4231f4ddbb926fd2", "key": "ARGRcnCapBoat", "section": "three-caps", "pos": [14686.0, 14658.0, -2.8], "turn": 1.2, "scale": 1, "what": "a river boat"}
 {"id": "show-root-canopy/dfc4725a8ed82cd6", "key": "ARGRcnCapLampArm", "section": "three-caps", "pos": [15148.0, 14938.0, 203.0], "turn": -1.2, "scale": 1, "what": "a bent withy for a lamp"}
 {"id": "show-root-canopy/78e30fa7a60c5e88", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15166.3, 14985.0, 203.0], "turn": -1.2, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/0bbb148a5e8a1b8f", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15580.1, 15242.0, 423.5], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/d60bdefeecd2c8ba", "key": "ARGRcnCapLampPeg", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "a peg for the lamp by the door"}
-{"id": "show-root-canopy/ffeb5f71f06f9446", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [13720.0, 16450.0, 27.1], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/111926ece3ca0b3e", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [17150.0, 14910.0, 25.8], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/494ecd5448b6d64d", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [16030.0, 17220.0, 31.0], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/609cc1fd9ee69296", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [14280.0, 17290.0, -113.3], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/14618180d52ec34b", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [17500.0, 16660.0, -108.8], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/3c18414fd065db6e", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [13300.0, 15120.0, -112.2], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/d9a667e479260440", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [17796.2, 15840.9, -108.7], "turn": -3.89783, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/aca872229523b8b9", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [13227.5, 16014.9, -112.5], "turn": -3.51979, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/6f1a0287b51b4f1e", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [17866.7, 14914.4, -109.8], "turn": -2.03905, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/f8d28cb0f206b8fe", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [12747.8, 14816.3, -111.0], "turn": -4.75296, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/55c7cbbad54e5030", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [13312.1, 16814.4, -111.0], "turn": -2.44771, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/b47dd9d8356c9048", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [16934.8, 17421.8, -115.0], "turn": -3.7586, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/f3b100b628d74ea1", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [15648.2, 18107.9, -110.7], "turn": -3.681, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/677a21a56f0c1a0b", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [14659.4, 17946.1, -111.4], "turn": -4.79829, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/e5cda805e6253e54", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [12637.2, 16102.9, -111.0], "turn": -2.28583, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/1a84a072aff7dc8e", "key": "ARGRcnFalLongTrunk", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "a cypress thrown by the wind and hollowed from end to end"}
-{"id": "show-root-canopy/6060b91748be9ed4", "key": "ARGRcnLeaf", "section": "fallen-tree", "pos": [7653.8, -14843.5, 66.5], "turn": -0.0, "scale": 1, "what": "the door cut in the trunk's flank"}
-{"id": "show-root-canopy/217dcfcf90e76f84", "key": "ARGRcnFalRootPlate", "section": "fallen-tree", "pos": [8344.0, -14630.0, 252.0], "turn": -3.14159, "scale": 1, "what": "the plate of its roots, on edge"}
-{"id": "show-root-canopy/370290c178e81a3a", "key": "ARGRcnFalLowDeck", "section": "fallen-tree", "pos": [8554.0, -14784.0, 0.0], "turn": -0.0, "scale": 1, "what": "a deck among the roots"}
-{"id": "show-root-canopy/398a9b2f601cdfa3", "key": "ARGRcnFalHighDeck", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "a deck on the trunk's back"}
-{"id": "show-root-canopy/2c4bb230e655ab93", "key": "ARGRcnFalLadderHead", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "where the ladder comes up"}
-{"id": "show-root-canopy/12e09e48a3d36206", "key": "ARGRcnFalDeckStair", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "plank steps from the ground to the deck"}
-{"id": "show-root-canopy/dec4f07be73c4f31", "key": "ARGRcnFalDeckStair2", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "plank steps up to the trunk's back"}
-{"id": "show-root-canopy/76eac10efa7f072f", "key": "ARGRcnFalLeaningTrunk", "section": "fallen-tree", "pos": [6790.0, -15085.0, -89.7], "turn": -0.0, "scale": 1, "what": "a tree the storm half threw, held up on a prop for every child"}
-{"id": "show-root-canopy/484a01b475ff2c74", "key": "ARGRcnFalGreatNest", "section": "fallen-tree", "pos": [8995.0, -13755.0, -48.7], "turn": -0.0, "scale": 1, "what": "a nest as wide as a barn on three dead trunks"}
-{"id": "show-root-canopy/9582e5056f60bd05", "key": "ARGRcnFalNestRamp", "section": "fallen-tree", "pos": [8470.0, -14196.0, 44.2], "turn": -0.0, "scale": 1, "what": "a trunk fallen against it, the way up"}
-{"id": "show-root-canopy/1a1d5fef9de780e7", "key": "ARGRcnFalShade", "section": "fallen-tree", "pos": [7378.0, -15148.0, 31.4], "turn": -0.1, "scale": 1, "what": "hides laced over the shaping yard"}
-{"id": "show-root-canopy/514cae926db7d992", "key": "ARGRcnFalUndergrowth", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "moss, fern and creeper round the trunk"}
-{"id": "show-root-canopy/5b6b739d39228460", "key": "ARGRcnFalTrunkFoot", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "stones at the foot of the trunk"}
-{"id": "show-root-canopy/4a45adb8807be815", "key": "ARGRcnFalShapingWork", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "the shapers' bench, their staves, creels and wood"}
-{"id": "show-root-canopy/fe559e9adc4b20f5", "key": "ARGRcnFalReeds", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
-{"id": "show-root-canopy/971c715dc3767673", "key": "ARGRcnFalSward", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
-{"id": "show-root-canopy/cc18a459cbd6ec37", "key": "ARGRcnFalJetty", "section": "fallen-tree", "pos": [8288.0, -15218.0, 0.0], "turn": 1.5708, "scale": 1, "what": "a plank landing for the shapers' boats"}
-{"id": "show-root-canopy/b43bc251b12a6547", "key": "ARGRcnFalCanoe", "section": "fallen-tree", "pos": [7637.0, -15302.0, -1.4], "turn": -0.35, "scale": 1, "what": "a canoe drawn up on the bank"}
-{"id": "show-root-canopy/1abee293c55adea0", "key": "ARGRcnFalYardLitter", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "curls of wood and staves leant to season"}
-{"id": "show-root-canopy/37d5967cf1782f78", "key": "ARGRcnFalLadder", "section": "fallen-tree", "pos": [7952.0, -14871.5, 55.5], "turn": -0.0, "scale": 1, "what": "a ladder to the deck"}
-{"id": "show-root-canopy/196329742abda969", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [7812.0, -14889.0, 224.0], "turn": 1.2, "scale": 1, "what": "a bent withy for a lamp"}
-{"id": "show-root-canopy/479c5f7a0b009b8e", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [7830.3, -14936.0, 224.0], "turn": 1.2, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/5a8df212ad334482", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [8358.0, -14994.0, 343.0], "turn": 2.2, "scale": 1, "what": "a bent withy for a lamp"}
-{"id": "show-root-canopy/5f8ada5a3f551bd6", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [8328.3, -15034.7, 343.0], "turn": 2.2, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/e8bd3b2f03c6aeb1", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [7224.0, -15022.0, 245.0], "turn": 0.6, "scale": 1, "what": "a bent withy for a lamp"}
-{"id": "show-root-canopy/abfde9e65549e520", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [7265.6, -15050.5, 245.0], "turn": 0.6, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/0a363339ff8cd511", "key": "ARGRcnFalCutBridge", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "a rope bridge, cut"}
-{"id": "show-root-canopy/4668192a27ef2f8b", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5880.0, -13860.0, -101.7], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/daeae4f6c2b5c5c4", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9730.0, -14700.0, -97.3], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/9f9fdb387f1a0c46", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [7910.0, -13160.0, -94.4], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/caa6525f4d3a46a0", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7070.0, -13230.0, -97.9], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/bfcce9ab099a738a", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5740.0, -15680.0, -93.7], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/4fb06bab185f7a1f", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9590.0, -15890.0, -95.9], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/058b393c5ccb9275", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [10024.5, -13344.1, -92.6], "turn": -3.65574, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/dcdfc05bdca73e6c", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [10315.4, -13811.3, -104.1], "turn": -3.28533, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/c2d59299ae3bd393", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [10432.9, -14946.7, -96.1], "turn": -5.03125, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/0041248da64bc1c6", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7396.2, -12318.2, -104.8], "turn": -2.38898, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/8eb282a15cf17305", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5338.7, -13210.2, -97.5], "turn": -1.72815, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/3377ad6818632574", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [6066.0, -12445.6, -95.0], "turn": -1.42347, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/69b5e66250bee13f", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [8444.3, -12011.4, -94.4], "turn": -2.27975, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/d80de0fbcb41c62b", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7910.6, -12060.9, -101.6], "turn": -1.34312, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/1fe5400a0fda6158", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [4973.6, -14426.1, -96.2], "turn": -1.15529, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/f388427044fd4eba", "key": "ARGRcnHungSwampLeaf", "section": "fallen-tree", "pos": [7322.0, -15042.8, 210.6], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/09b2db51c66cc92a", "key": "ARGRcnHungHackle", "section": "fallen-tree", "pos": [7378.0, -15037.8, 210.6], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/c6f0e4da28787d56", "key": "ARGRcnHungBloom", "section": "fallen-tree", "pos": [7462.0, -15030.2, 210.6], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/0bbb148a5e8a1b8f", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15582.3, 15240.1, 423.5], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/5fd64ea1be6e5ef9", "key": "ARGRcnCapDoorWithyL", "section": "three-caps", "pos": [15132.9, 15386.2, 200.9], "turn": -0.0, "scale": 1, "what": "a withy for a lamp"}
+{"id": "show-root-canopy/5f24c152843c2b69", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15132.9, 15386.2, 200.9], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/efe26697925d9b75", "key": "ARGRcnCapDoorWithyR", "section": "three-caps", "pos": [15163.0, 15187.2, 200.9], "turn": -0.0, "scale": 1, "what": "a withy for a lamp"}
+{"id": "show-root-canopy/392cac3906dfab56", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15163.0, 15187.2, 200.9], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/5df988f83b3b18cc", "key": "ARGRcnCapRedCaps", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "red caps about the feet of the stems"}
+{"id": "show-root-canopy/29de4891d2fe9930", "key": "ARGRcnCapLampPeg", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "a peg for the lamp by the door"}
+{"id": "show-root-canopy/ead697795da616d0", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [13720.0, 16450.0, 27.1], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/fe70361ad3fc8802", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [17150.0, 14910.0, 25.8], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/c64e0419c474aa70", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [16030.0, 17220.0, 31.0], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/d682285b21ad7089", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [14280.0, 17290.0, -113.3], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/a1c5ed31f62f641e", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [17500.0, 16660.0, -108.8], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4e6c18af585589dd", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [13300.0, 15120.0, -112.2], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/ecd841f4c828834e", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [17796.2, 15840.9, -108.7], "turn": -3.89783, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/d0c4eb7e1dc0ccee", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [13227.5, 16014.9, -112.5], "turn": -3.51979, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4234f000e2ca007e", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [17866.7, 14914.4, -109.8], "turn": -2.03905, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/b3f5c13462ca1501", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [12747.8, 14816.3, -111.0], "turn": -4.75296, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/9d598a6f3df65d44", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [13312.1, 16814.4, -111.0], "turn": -2.44771, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/6cb2875a9458caa0", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [16934.8, 17421.8, -115.0], "turn": -3.7586, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/6b7b177caf2d72f3", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [15648.2, 18107.9, -110.7], "turn": -3.681, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/12dcdba931fea128", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [14659.4, 17946.1, -111.4], "turn": -4.79829, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/abe35d86cf307526", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [12637.2, 16102.9, -111.0], "turn": -2.28583, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/fed1e5a2f0acb378", "key": "ARGRcnFalTrunkMats", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "root hair where the earth fell away"}
+{"id": "show-root-canopy/4d058b2226825067", "key": "ARGRcnFalLongTrunk", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "a cypress thrown by the wind and hollowed from end to end"}
+{"id": "show-root-canopy/3649c600a20c91d7", "key": "ARGRcnLeaf", "section": "fallen-tree", "pos": [7653.8, -14843.5, 66.5], "turn": -0.0, "scale": 1, "what": "the door cut in the trunk's flank"}
+{"id": "show-root-canopy/128f5c0f98beb175", "key": "ARGRcnFalRootPlate", "section": "fallen-tree", "pos": [8344.0, -14630.0, 252.0], "turn": -3.14159, "scale": 1, "what": "the plate of its roots, on edge"}
+{"id": "show-root-canopy/35a209c32d8e25c0", "key": "ARGRcnFalLowDeck", "section": "fallen-tree", "pos": [8554.0, -14784.0, 0.0], "turn": -0.0, "scale": 1, "what": "a deck among the roots"}
+{"id": "show-root-canopy/276f47f821ee5b8c", "key": "ARGRcnFalHighDeck", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "a deck on the trunk's back"}
+{"id": "show-root-canopy/ec0e2214d1b0cad5", "key": "ARGRcnFalLadderHead", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "where the ladder comes up"}
+{"id": "show-root-canopy/c56dce5754059c3c", "key": "ARGRcnFalDeckStair", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "plank steps from the ground to the deck"}
+{"id": "show-root-canopy/3f6062ed402d725a", "key": "ARGRcnFalDeckStair2", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "plank steps up to the trunk's back"}
+{"id": "show-root-canopy/6f9ac93b387b738f", "key": "ARGRcnFalLeaningTrunk", "section": "fallen-tree", "pos": [6790.0, -15085.0, -89.7], "turn": -0.0, "scale": 1, "what": "a tree the storm half threw, held up on a prop for every child"}
+{"id": "show-root-canopy/8b820322aecd59e2", "key": "ARGRcnFalGreatNest", "section": "fallen-tree", "pos": [8995.0, -13755.0, -48.7], "turn": -0.0, "scale": 1, "what": "a nest as wide as a barn on three dead trunks"}
+{"id": "show-root-canopy/b83193c1ad9b1b04", "key": "ARGRcnFalNestRamp", "section": "fallen-tree", "pos": [8470.0, -14196.0, 44.2], "turn": -0.0, "scale": 1, "what": "a trunk fallen against it, the way up"}
+{"id": "show-root-canopy/ef6dae45fe09cf45", "key": "ARGRcnFalShade", "section": "fallen-tree", "pos": [7378.0, -15148.0, 31.4], "turn": -0.1, "scale": 1, "what": "hides laced over the shaping yard"}
+{"id": "show-root-canopy/11a30c18529490e4", "key": "ARGRcnFalUndergrowth", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "moss, fern and creeper round the trunk"}
+{"id": "show-root-canopy/f0d46b1af0947065", "key": "ARGRcnFalTrunkFoot", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "stones at the foot of the trunk"}
+{"id": "show-root-canopy/7356adbecbcda305", "key": "ARGRcnFalShapingWork", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "the shapers' bench, their staves, creels and wood"}
+{"id": "show-root-canopy/dc2478554cdcb476", "key": "ARGRcnFalReeds", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
+{"id": "show-root-canopy/67c65ed9335317bf", "key": "ARGRcnFalSward", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
+{"id": "show-root-canopy/5d9213ac3729c5a1", "key": "ARGRcnFalJetty", "section": "fallen-tree", "pos": [8288.0, -15218.0, 0.0], "turn": 1.5708, "scale": 1, "what": "a plank landing for the shapers' boats"}
+{"id": "show-root-canopy/3db6e5a0d978ad0e", "key": "ARGRcnFalCanoe", "section": "fallen-tree", "pos": [7637.0, -15302.0, -1.4], "turn": -0.35, "scale": 1, "what": "a canoe drawn up on the bank"}
+{"id": "show-root-canopy/40b9185e3adb2f42", "key": "ARGRcnFalYardLitter", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "curls of wood and staves leant to season"}
+{"id": "show-root-canopy/ebae26fa8625caeb", "key": "ARGRcnFalLadder", "section": "fallen-tree", "pos": [7952.0, -14871.5, 55.5], "turn": -0.0, "scale": 1, "what": "a ladder to the deck"}
+{"id": "show-root-canopy/1b8a3ca06b9ebed0", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [7812.0, -14889.0, 224.0], "turn": 1.2, "scale": 1, "what": "a bent withy for a lamp"}
+{"id": "show-root-canopy/00a0e8d7130588dc", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [7830.3, -14936.0, 224.0], "turn": 1.2, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/710a3e5f22abdfa2", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [8358.0, -14994.0, 343.0], "turn": 2.2, "scale": 1, "what": "a bent withy for a lamp"}
+{"id": "show-root-canopy/d671c94b271baf8b", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [8328.3, -15034.7, 343.0], "turn": 2.2, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/b76fea51f9ef9c2b", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [7224.0, -15022.0, 245.0], "turn": 0.6, "scale": 1, "what": "a bent withy for a lamp"}
+{"id": "show-root-canopy/aae03094c27f91b4", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [7265.6, -15050.5, 245.0], "turn": 0.6, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/a9715bf45779b32f", "key": "ARGRcnFalCutBridge", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "a rope bridge, cut"}
+{"id": "show-root-canopy/337b9a55599d00b4", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5880.0, -13860.0, -101.7], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/6a838016aa6f88db", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9730.0, -14700.0, -97.3], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/5f157bdeeea355ec", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [7910.0, -13160.0, -94.4], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4b74371f77141ddd", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7070.0, -13230.0, -97.9], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/01a08a044c7ef446", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5740.0, -15680.0, -93.7], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/05f26a585489fc1b", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9590.0, -15890.0, -95.9], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/e45deafd7ad54efc", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [10024.5, -13344.1, -92.6], "turn": -3.65574, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/d94c6f297852d01d", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [10315.4, -13811.3, -104.1], "turn": -3.28533, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/e4ae6f535332eb21", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [10432.9, -14946.7, -96.1], "turn": -5.03125, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4ef469eb0c794167", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7396.2, -12318.2, -104.8], "turn": -2.38898, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/7676d503fc75057e", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5338.7, -13210.2, -97.5], "turn": -1.72815, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/95f8db8c99e551df", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [6066.0, -12445.6, -95.0], "turn": -1.42347, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4e4fb3d962f8f6c3", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [8444.3, -12011.4, -94.4], "turn": -2.27975, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/86d4d63d0fe507f5", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7910.6, -12060.9, -101.6], "turn": -1.34312, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/631262f05bd1e501", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [4973.6, -14426.1, -96.2], "turn": -1.15529, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/7fbf6d965cdaeb84", "key": "ARGRcnHungSwampLeaf", "section": "fallen-tree", "pos": [7322.0, -15042.8, 210.6], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/c4884adcd83877e7", "key": "ARGRcnHungHackle", "section": "fallen-tree", "pos": [7378.0, -15037.8, 210.6], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/6901d46afa0c30d3", "key": "ARGRcnHungBloom", "section": "fallen-tree", "pos": [7462.0, -15030.2, 210.6], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}

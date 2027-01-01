@@ -277,10 +277,10 @@ def mat(M, at, yaw=0., w=1.1, l=1.8, dye="straw", seed=1, hem="brown", worn=.5, 
         for q in (.0, .07):          # two bound courses, then the loose ends
             y = np.linspace(-w/2, w/2, 7)
             rk.wand(M, at+f*k*(l/2-.02-q)+o*y[:, None]+UP*(lift(0*y+k*l/2, y)+.004)[:, None], .009, row="rope", sides=4, col=np.array(DYE[hem]))
-        for y in np.arange(-w/2+.02, w/2, .034):
-            e = at+f*k*l/2+o*y+UP*(float(lift(k*l/2, y))+.002)
-            d = f*k*g.uniform(.020, .048)+o*g.uniform(-.025, .025)
-            hang.straw(M, [e-f*k*.02+UP*.004, e+d-UP*(e[2]-at[2]-.012)], [.014, .007], np.array(DYE[dye])*g.uniform(1., 1.5))
+        for y in np.arange(-w/2+.01, w/2, .014):          # a fringe, every end its own way
+            e = at+f*k*(l/2-.01)+o*y+UP*(float(lift(k*l/2, y))+.002)
+            d = f*k*g.uniform(.045, .115)+o*g.uniform(-.045, .045)
+            hang.straw(M, [e, e+d*.5+UP*.010, e+d-UP*(e[2]-at[2]-.006)], [.010, .008, .003], np.array(DYE[dye])*g.uniform(.7, 1.3))
 
 
 def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0, fur=0, pegs=0.):
@@ -323,6 +323,60 @@ def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0, fur
         b = at(*((1.02*np.sign(x), e[1]) if abs(x) > abs(z)*.9 else (x, 1.0 if z > 0 else .02)))
         a = P[-1, i]
         rk.wand(M, [a-(b-a)*.12+o*.008, a+(b-a)*.5, b+o*.022, b+(b-a)*.06-o*.012], .0042, row="rope", sides=3, col=.8)
+
+
+def awning(w=3.6, d=3., seed=1, high=2.35):
+    """A roof of hides sewn into one sheet and laced over four poles: it sags between them, is patched, and its edge hangs in tongues. Returns the model; its foot is at z = 0."""
+    from lite import mesh
+    M, g = mesh.Mesh(), rk.rng(seed)
+    H = np.array([high*.94, high*.90, high*1.06, high*1.10])+g.uniform(-.04, .04, 4)
+    C = np.array([(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2)])
+    top = [np.array([*c, h]) for c, h in zip(C, H)]
+    for p in top:
+        decks.pole(M, p*(1.03, 1.03, 0)-UP*.5, p+UP*.16, .050, g.uniform(.6, .8), 7)
+        hang.bound(M, p-UP*.02, UP, .056, 4, .012, .7, 9)
+    for a, b in ((0, 1), (3, 2), (0, 3), (1, 2)):
+        f = unit(top[b]-top[a])
+        decks.pole(M, top[a]-f*.22-UP*.035, top[b]+f*.22-UP*.035, .036, g.uniform(.6, .8), 7)
+    nu, nv = 29, 23
+    u, v = np.meshgrid(np.linspace(-.06, 1.06, nu), np.linspace(-.09, 1.06, nv))
+    ph = g.uniform(0, 6, 6)
+    rag = .035*np.sin(u*23+ph[0])+.022*np.sin(u*51+ph[1])
+    vv = v+np.where(v < 0, rag-.03, 0)
+    z = (H[0]*(1-u)+H[1]*u)*(1-v)+(H[3]*(1-u)+H[2]*u)*v
+    sag = np.clip(np.sin(np.clip(u, 0, 1)*math.pi), 0, 1)*np.clip(np.sin(np.clip(v, 0, 1)*math.pi), 0, 1)
+    z = z+.045-.30*sag-.05*np.clip(np.sin(np.clip(u, 0, 1)*math.pi), 0, 1)*(1+.0*v)+.022*np.sin(u*13+ph[2])*np.sin(v*9+ph[3])+.012*np.sin(u*29+v*17+ph[4])
+    drop = np.clip(-vv, 0, None)+np.clip(vv-1, 0, None)*.6+np.clip(-u, 0, None)*.5+np.clip(u-1, 0, None)*.5
+    z = z-drop*d*1.1
+    X = np.stack([-w/2+w*u, -d/2+d*np.clip(vv, -.035, 1.03), z], -1)
+    N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0)))
+    N = np.where(N[..., 2:] < 0, -N, N)
+    v0, v1 = strand.rise(rk.DYES, "hide")
+    px, py = np.floor(np.clip(u, 0, .999)*4).astype(int), np.floor(np.clip(v, 0, .999)*3).astype(int)          # one skin beside another, each of its own beast
+    own = np.random.default_rng(seed+5).uniform(.68, 1.08, (3, 4))[py, px]
+    fu, fv = (np.clip(u, 0, .999)*4) % 1, (np.clip(v, 0, .999)*3) % 1
+    lap = 1-.30*np.exp(-(np.minimum(fu, 1-fu)/.07)**2)-.30*np.exp(-(np.minimum(fv, 1-fv)/.08)**2)
+    c = (own*lap*(.86+.16*np.sin(u*7+ph[5])*np.sin(v*6)))[..., None]*np.array([.98, .78, .56])
+    UV = np.stack([.25*(np.clip(u, 0, 1)*4*.96+.02), v0+(v1-v0)*(.06+.88*np.abs(((np.clip(v, 0, 1)*3+1) % 2)-1))], -1)
+    for k in (1, -1):
+        sheet(M, rk.CLOTH, X+N*.005*k, UV, N*k, np.clip(c*(1. if k > 0 else .58), 0, 1.2))
+    at = lambda a, b: np.array([float(np.interp(a, u[0], X[int(np.argmin(abs(v[:, 0]-b))), :, i])) for i in range(3)])
+    for j in range(1, 4):          # the seams, stitch by stitch
+        for t in np.linspace(.03, .97, 26):
+            p = at(j/4, t)
+            rk.wand(M, [p-(.045, .012, -.008), p+UP*.016, p+(.045, .012, .008)], .006, row="rope", sides=3, col=np.array([.62, .44, .28]))
+    for t in np.linspace(.04, .96, 13):          # laced to the poles in front and behind
+        for b in (.0, 1.):
+            p = at(t, b)
+            rk.wand(M, [p+(0, -.03, .012), p+(.02, .02, .03), p+(.03, .05, -.05), p+(0, -.01, -.085), p+(-.01, -.05, -.03)], .007, row="rope", sides=3, col=.8)
+    for i in range(22):          # tongues and tails at its front edge
+        t = g.uniform(.0, 1.)
+        p = at(t, -.09)
+        l = g.uniform(.06, .24)
+        hang.straw(M, [p+UP*.02, p-UP*l*.5+(g.normal(0, .02), -.01, 0), p-UP*l+(g.normal(0, .05), .01, 0)], [.05, .035, .006], np.array([.62, .46, .32])*g.uniform(.6, 1.1), row="bark", up=(0, -1., .1))
+    for p in top:
+        M.hull(np.array([(p[0]*1.02+x, p[1]*1.02+y, z_) for x in (-.06, .06) for y in (-.06, .06) for z_ in (-.3, p[2])]))
+    return M
 
 
 def loom(M, i, at, turn, w=1.25, h=1.72, done=.62, dyes=("green", "straw", "black", "straw"), seed=1, solid=True):

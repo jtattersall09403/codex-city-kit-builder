@@ -74,8 +74,8 @@ class Basket:
                         l = s.g.uniform(.12, .34)
                         rk.wand(M, [q-o*.03, q+d*l*.6+o*l*.18, q+d*l+o*l*.45+(0, 0, s.g.uniform(-.06, .06))], [.011, .009, .004], row="bark", sides=3, col=.75)
         s.weave = mesh.Mesh() if inside else M          # inside, the weave is a model of its own: the room can be taken with another people's wall
-        s.withies(s.weave, A, inside, door, dh, .047 if inside else .090 if door else .19)
-        s.stitches(M, A, Z, inside)
+        s.withies(s.weave, A, inside, door, dh, .040 if inside else .090 if door else .19)
+        s.stitches(s.weave, A, Z, inside)
         for i, z in enumerate(Z[1:-1]):          # hoops over the joins
             q = np.linspace(0, 2*math.pi, 25)
             if door and -.25 < z-s.fz < dh+.1:
@@ -92,21 +92,26 @@ class Basket:
             for z in Z[2:-2] if inside else Z[2:-2:2]:          # each rib is tied where a hoop crosses it
                 if not (door and abs((a+math.pi/2+math.pi) % (2*math.pi)-math.pi) < da*1.3 and z-s.fz < dh+.3):
                     p = s.at(np.array([a, a, a]), np.array([z-.1, z, z+.1]), -.06 if inside else .03)
-                    hang.bound(M, p[1], p[2]-p[0], .054, 4 if s.sew < 2 else 2, .0095, np.array([1.0, .82, .54]), 6)
+                    hang.bound(M, p[1], p[2]-p[0], .056, 4 if s.sew < 2 else 2, .0125, np.array([1.0, .82, .54]), 6)
 
     def stitches(s, M, A, Z, inside):
         """Cord that laces each hide to the ribs at its two sides."""
         lo, hi = [z for z in Z if z > .24*s.h-BAND*.5], [z for z in Z if z < .80*s.h+BAND*.5]
         n = 2*math.pi/s.ribs
         for k in s.hides:
-            z = np.linspace(lo[0]+.03, hi[-1]-.03, int((hi[-1]-lo[0])/(.050*s.sew)))          # and the seam down its middle, where two skins were joined
-            o_ = np.where(np.arange(len(z)) % 2, .021, -.021)/s.r
-            rk.wand(M, s.at(A[0]+(k+.5)*n+.02*np.sin(z*3+k)+o_, z, np.full(len(z), .044 if inside else .014)*(-1 if inside else 1)), .0060, row="rope", sides=3, col=np.array([.80, .56, .34]))
-            for a, d in ((A[0]+k*n, 1), (A[0]+(k+1)*n, -1)):
-                m = int((hi[-1]-lo[0])/(.075*s.sew))
-                z = np.linspace(lo[0]+.03, hi[-1]-.03, m)
-                w = np.where(np.arange(m) % 2, .012, .085)/s.r
-                rk.wand(M, s.at(a+d*w, z, np.where(np.arange(m) % 2, .066, .042 if inside else .012)*(-1 if inside else 1)), .0085, row="rope", sides=3, col=np.array([.86, .62, .38]))
+            o = -1 if inside else 1
+            z0, z1 = lo[0]+.03, hi[-1]-.03
+            z = np.linspace(z0, z1, max(4, int((z1-z0)/(.085*s.sew))))          # the seam down its middle, where two skins lap: the lip of one, and a stitch every hand's breadth through both
+            mid = A[0]+(k+.5)*n+.02*np.sin(z*3+k)
+            rk.wand(M, s.at(mid, z, o*(.016 if inside else .010)+0*z+(.0 if inside else 0)), .007, row="rope", sides=4, col=np.array([.62, .42, .24]))
+            for i, v in enumerate(z[:-1]):
+                w = .030/s.r*(1+.25*math.sin(i*2.7+k))
+                rk.wand(M, s.at(mid[i]+np.array([-w, 0, w]), v+np.array([0, .012, .030]), np.array([.006, .026, .006])*o+(-.03 if inside else 0)), .0062, row="rope", sides=3, col=np.array([.42, .28, .17]))
+            for a, d in ((A[0]+k*n, 1), (A[0]+(k+1)*n, -1)):          # and laced round the rib at each side, hole by hole
+                z = np.linspace(z0, z1, max(4, int((z1-z0)/(.105*s.sew))))
+                rk.wand(M, s.at(a+d*.062/s.r, z, o*.010+(-.03 if inside else 0)+0*z), .0085, row="rope", sides=4, col=np.array([.60, .42, .25]))
+                for i, v in enumerate(z):
+                    rk.wand(M, s.at(a+d*np.array([.078, .040, -.030])/s.r, v+np.array([0, .014, .034]), np.array([.004, .060, .074])*o+(-.03 if inside else 0)), .0080, row="rope", sides=3, col=np.array([.80, .60, .38])*(.8+.2*math.sin(i*1.7)))
 
     def withies(s, M, A, inside, door, dh, step=.066):
         """The weave itself: every withy a bent rod that goes before one stake and behind the next, none quite level, of its own thickness and age."""
@@ -122,14 +127,14 @@ class Basket:
             hide = np.isin(rib, s.hides) & (.24*s.h-.02 < z) & (z < .80*s.h+.2) & ((np.floor(z/BAND)*BAND+BAND/2 > .24*s.h) & (np.floor(z/BAND)*BAND+BAND/2 < .80*s.h))
             way = (np.abs(d) < math.pi/s.ribs*1.35) & (z-s.fz > -.3) & (z-s.fz < dh+.3) if door else np.zeros(m, bool)
             on = ~(hide | way)
-            w = step*g.uniform(.24, .46)
+            w = step*g.uniform(.26, .56)
             zz = z+.018*np.sin(a*3+j*1.7)+.010*np.sin(a*11+j)
             zz[-1] = zz[0]
             bow = .021*np.where((np.arange(m+1)+j) % 2, 1, -1)+.006
             e = np.stack([np.cos(a), np.sin(a), 0*a], 1)*o
             X = np.stack([s.at(a, zz+q*w, o*(b_+(bow if True else 0))-(.03 if inside else 0)*1) for q, b_ in ((-1, -.006), (0, w*.75), (1, -.006))])
             N = np.stack([unit(e+(0, 0, -.9)), e, unit(e+(0, 0, .9))])
-            moss = np.clip(np.sin(a*2+z*1.3+1)*np.sin(a*5-z*2.9)*1.5-.55, 0, .9)          # a green damp that has crept into it from outside
+            moss = np.clip(np.sin(a*2+z*1.3+1)*np.sin(a*5-z*2.9)*1.6-.30+.25*np.sin(a*19+z*23), 0, .9)          # a green damp that has crept into it from outside
             tone = s.wick*s.tint*g.uniform(.62, 1.18)*(.88 if inside else 1.)*np.array([1.18, 1.06, .92])
             U = np.stack([np.broadcast_to(a*max(float(s.prof(z)), .4)/FIBRE.metres+j*.37, (3, m+1)), np.broadcast_to(np.array([.06, .30, .54])[:, None]*(v1-v0)+v0+(j % 5)*.09*(v1-v0), (3, m+1))], -1)
             k = np.array([.34, 1.22, .66])[:, None, None]*(np.where((np.arange(m+1)+j) % 2, 1.02, .86)*(1+.13*np.sin(a*g.uniform(5, 13)+j*2.1)))[None, :, None]*np.ones((3, m+1, 1))*tone*(1-moss[None, :, None]*np.array([.45, .16, .55]))
@@ -184,6 +189,7 @@ class Basket:
     def outside(s, rope=6., to=None, dw=1.15, dh=1.95, sill=.95):
         """to: the point it hangs from; its floor is at z = 0 and its door looks to -y."""
         M = mesh.Mesh()
+        s.sew = 1.5*s.sew
         s.skin(M, dw=dw, dh=dh)
         s.frame(M, dw, dh)
         top = np.array([0, 0, s.h-s.fz])
@@ -255,7 +261,7 @@ class Basket:
 E8_ = rk.EIGHTH
 
 
-def nest(r=5.2, deep=1.6, n=230, seed=1, hole=True):
+def nest(r=5.2, deep=1.6, n=230, seed=1, hole=True, fine=0):
     """Its rim at z = 0. Boughs laid round and through each other, a floor of finer ones."""
     M, g = mesh.Mesh(), rk.rng(seed)
     a = np.linspace(0, 2*math.pi, 29)
@@ -279,6 +285,13 @@ def nest(r=5.2, deep=1.6, n=230, seed=1, hole=True):
         e = unit(d+o*g.uniform(-.35, .5)+(0, 0, g.uniform(-.25, .35)))
         rr = g.uniform(.028, .085)
         tube(M, [p-e*l/2-o*l*l*.02, p+o*.06, p+e*l/2-o*l*l*.02+(0, 0, g.uniform(-.1, .2))], [rr, rr*.9, rr*.3], 4, STRAND, rk.DEAD*g.uniform(.55, 1.1))
+    for i in range(fine):          # twigs pushed in between the boughs, ends out: what makes it a nest and not a ring of logs
+        b, z_ = g.uniform(0, 6.28), g.uniform(-deep*1.0, .30)
+        o, d = np.array([math.cos(b), math.sin(b), 0]), np.array([-math.sin(b), math.cos(b), 0])*g.choice([-1, 1])
+        p = o*r*(np.interp(z_, [-deep, -deep*.4, 0, .3], [.80, 1.0, 1.0, .92])+g.uniform(-.04, .03))+(0, 0, z_)
+        e = unit(d+o*g.uniform(-.1, .7)+(0, 0, g.uniform(-.35, .5)))*g.uniform(.5, 1.5)
+        rr = g.uniform(.008, .020)
+        tube(M, [p-e*.5-o*.06, p+g.normal(0, .03, 3), p+e*.5+g.normal(0, .06, 3)], [rr, rr, rr*.3], 3, STRAND, rk.DEAD*g.uniform(.5, 1.05))
     for i in range(7):          # the logs it was begun on, laid across what carries it
         q_ = (i-3)*r*.27
         h = math.sqrt(max(.1, (r*1.06)**2-q_**2))

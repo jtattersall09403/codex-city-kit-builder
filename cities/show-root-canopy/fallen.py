@@ -50,7 +50,8 @@ def outside():
         off = np.linalg.norm((V-c_)-d_[:, None]*o_, axis=1)
         trunk.porthole(M, c_+o_*float(np.median(d_[d_ > 1.][np.argsort(off[d_ > 1.])[:4]])), o_, .34, seed=int(abs(x_)*10))
     ax = np.stack([np.linspace(-9.2, 8.6, 20), np.full(20, 1.0), np.full(20, z0)], 1)
-    hang.green(M, ax, 2.97, 330, 5, 1.35, tint=(.66, .74, .38), side=.95, kinds=("mat", "mat", "mat", "fern", "trails", "ivy"), keep=lambda p: not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.5))
+    TR_ = mesh.Mesh()
+    hang.green(TR_, ax, 2.97, 330, 5, 1.35, tint=(.66, .74, .38), side=.95, kinds=("mat", "mat", "mat", "fern", "trails", "ivy"), keep=lambda p: not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.5))
     trunk.plates(M, ax, 2.98, 60, 9, rk.DEAD, keep=lambda p: not (abs(p[0]) < 1.6 and p[1] < 0) and not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.3 and p[2] > 4))
     hang.green(M, ax-(0, 0, 0), 2.95, 60, 12, 1.0, side=.5, bare=1.55, kinds=("mat", "fern", "ivy"), keep=lambda p: not abs(p[0]) < 1.6)
     hang.hair(M, ax[12:], 2.9, 24, 1.2, 6, rk.DEAD, floor=.9)
@@ -66,14 +67,18 @@ def outside():
             continue
         a_ = g5.uniform(-.55, .25)
         p_ = np.array([x_, 1.0-2.98*math.cos(a_), z0+2.98*math.sin(a_)])
-        fungus.shelf(M, p_+(0, .10, 0), -S, g5.uniform(.16, .34), g5.uniform(.3, .6), 400+i, thick=.05, back=.05)
+        for k_ in range(int(g5.integers(1, 5))):          # a few together, a broad one over small ones, no row of them alike
+            e_ = np.array([g5.normal(0, .22), .10+.03*k_, -.11*k_+g5.normal(0, .03)])
+            fungus.shelf(M, p_+e_, -S+g5.normal(0, .3), g5.uniform(.10, .36)*(1-.13*k_), g5.uniform(.2, .75)*(1-.13*k_), 400+i*5+k_, thick=g5.uniform(.04, .10), back=.05, top_=(rk.FLESH, rk.CAP)[i % 3 == 0])
+    TM = TR_
     for x_ in (3.3, 6.1, -4.6, -7.2, 7.6):          # and mats of root that hang where the earth fell out from under
         for i in range(26):
             u_, l_ = x_+g5.normal(0, .32), g5.uniform(.4, 1.35)
             a_ = -.12
             t_ = np.linspace(0, 1, 8)
             Q_ = np.stack([u_+g5.uniform(-.3, .3)*t_+.05*np.sin(t_*9+i), 1.0-3.02*math.cos(a_)-.05-.10*np.sin(t_*3), z0+3.02*math.sin(a_)-l_*t_], 1)
-            rk.tube(M, Q_, [.020, .012, .004], 4, rk.STRAND, rk.DEAD*np.array([.9, .74, .56])*g5.uniform(.6, 1.1), tip=True)
+            rk.tube(TM, Q_, [.020, .012, .004], 4, rk.STRAND, rk.DEAD*np.array([.9, .74, .56])*g5.uniform(.6, 1.1), tip=True)
+    P.put("TrunkMats", 0, 0, 0, 0, "root hair where the earth fell away", TM, True)
     hang.mossy(M, 1., seed=5, sides=-.12, tint=(.52, .74, .30))
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", hang.held_up(M), True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
@@ -119,14 +124,14 @@ def outside():
         q.build()
         q.roots(1.5, .22, sides=5)
         M.add(q.M, (x, y, G(nx+x, ny+y)-G(nx, ny)))
-    M.add(hung.nest(5.0, seed=4, n=330), (0, 0, 9.6))
+    M.add(hung.nest(5.0, seed=4, n=330, fine=420), (0, 0, 9.6))
     P.put("GreatNest", nx, ny, None, 0, "a nest as wide as a barn on three dead trunks", hang.held_up(M), True)
     q = trunk.Trunk(.95, 17.5, 77, flare=.3, foot=1.2, jag=.5, lobes=6, tint=rk.DEAD, around=20)
     q.build(solid=False)
     M, _ = trunk.lay(q.M, (0, 0, .2), 1.05, .56)
     P.put("NestRamp", 11.0, .0+7.2, None, 0, "a trunk fallen against it, the way up", ramp_solid(M, 1.05, .56, 17.5), True)
     # the yard of whoever shapes wood here
-    P.put("Shade", -4.6, -6.4, None, .1, "hides laced over the shaping yard", works.canopy(3.8, 3., rk.DYES, "hide", rk.WOOD, rk.FIBRE, posts="pole", hem="fringe", seed=8))
+    P.put("Shade", -4.6, -6.4, None, .1, "hides laced over the shaping yard", trade.awning(3.8, 3., 8))
     M = mesh.Mesh()          # the shapers' litter, and staves leant to season
     for i, (x, y, r_, n_) in enumerate(((-3.6, -5.6, 1.1, 60), (-6.6, -7.4, 1.2, 90), (-1.4, -6.6, 1.1, 80), (-3.8, -8.4, 1.0, 70))):
         hang.shavings(M, (x, y, G(x, y)+.02), r_, n_, i, .12)

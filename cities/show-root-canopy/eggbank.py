@@ -213,7 +213,7 @@ def outside():
     for x_, y_, z_ in ((-12.9, -5.2, 2.6), (-11.6, -4.5, 2.5)):
         decks.pole(M, c_(x_, y_, -.5), c_(x_+.03, y_, z_+.14), .042, .7, 7)
     P.put("ArchFoot", 0, 0, 0, 0, "a boarded place to turn at the foot of the steps", decks.span((-9.15, -2.42, 1.44), (-7.72, -2.28, 1.44), 1.35, foot=lambda x, y: G(x, y), rails=(0, 0), seed=17))
-    P.put("StakeStrings", 0, 0, 0, 0, "shells for the dead and for the unhatched", M)
+    P.put("StakeStrings", 0, 0, 0, 0, "shells for the dead and for the unhatched", M, True)
     P.put("Boat", -.6, -9.0, -.20, 1.45, "a reed-cutter's boat", works.boat(4.4, 1.15, .45, rk.WOOD, "lapped", rk.FIBRE, seed=9))
     far(P, ((-25, 12, .2), (25, 18, 1.3), (3, 25, 2.8), (-9, 24, 4), (28, 2, .8), (-29, -6, 2.0), (27, -16, 5)))
     P.start = (8.6, -11.6, .6, 325)

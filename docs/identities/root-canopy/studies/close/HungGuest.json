@@ -5,181 +5,181 @@
   "hung-guest.jpg"
  ],
  "renders_sha": [
-  "309b74e2e40c847249d8bcc64532b8d55ced75e84e4ff985000f33bff8cc1b8e"
+  "ed4065a52a82204a6f04e5668625912d66ad4e4692ae427001cb3cb6d37da776"
  ],
  "whole": {
-  "says": "study richer: finer mossy wicker, cross-lashed joints, fuller herbs, fine-mesh hammock; ours coarse uniform weave, flat leaf bundles, flat hide over the bed",
-  "score": 84
+  "says": "Room as full and well laid out; wall weave coarser and barer than study, seams drawn lines",
+  "score": 86
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "round rod wicker with moss, two full flowering herb bunches, lashed post, net hammock end, green outside through gaps",
+   "shows": "wattle, bound post, herb bunches with flowers, net edge",
    "ours": [
-    1.5,
+    0.8,
     0,
-    3.5,
-    3
+    3.4,
+    3.6
    ],
    "render": 1,
-   "there": "wicker, two herb bunches, lashed ribs, hammock end",
-   "says": "study finer rods, moss, flowering herbs with stems; ours coarse thick rods, flat leaf cards",
-   "score": 80
+   "there": "coarse wattle, post, two leaf bunches, slung net",
+   "says": "Study weave far finer and tighter with moss; its bunches have long stems and flower heads of two kinds, ours two like leaf-card cones",
+   "score": 78
   },
   {
    "square": "A2",
-   "shows": "zigzag-laced hide window, slung net hammock, lantern",
+   "shows": "skin window with lacing, slung net, lantern",
    "ours": [
     0,
-    0,
+    0.5,
     5,
-    4.5
+    4
    ],
    "render": 1,
-   "there": "hammock, laced window, lantern, herbs",
-   "says": "study fine net mesh and wound lacing; ours coarse rope lattice over a flat dark slab, flat zigzag",
-   "score": 81
-  },
-  {
-   "square": "A3",
-   "shows": "lantern, laced window, two herb bunches, long charm string of shells and stones",
-   "ours": [
-    4.5,
-    0,
-    7.8,
-    3.5
-   ],
-   "render": 1,
-   "there": "lantern, window, two bunches, charm strings",
-   "says": "study shaped shells, wound lacing, green herbs; ours faceted beads, drawn zigzag down the pane, dull brown bundles",
+   "there": "coarse wattle, laced window, net, lantern, bunches",
+   "says": "Net and lantern equal or near (ours net wider mesh); study wattle finer, seams laced with cord against black zigzag",
    "score": 84
   },
   {
-   "square": "A4",
-   "shows": "lashed curved post, rod wicker with moss, two leafy herb bunches, peg rail",
+   "square": "A3",
+   "shows": "lantern, skin window with lacing, strung seed charm, herbs",
    "ours": [
-    7.5,
+    4.6,
     0,
-    10,
-    3.8
+    7.6,
+    3.6
    ],
    "render": 1,
-   "there": "ribbed post, herbs and straw bundles, rope ring",
-   "says": "study moss, thick twine lashings, finer rods; ours thin lashings, coarse rods, hard-edged leaf and straw cards",
-   "score": 82
+   "there": "lantern, laced window, seed charm, dried bunches, wattle",
+   "says": "Charm and lantern equal; ours weave coarser, seams drawn zigzag, not cord laced round the post",
+   "score": 86
+  },
+  {
+   "square": "A4",
+   "shows": "wattle, bound post, herb bunches, peg rail",
+   "ours": [
+    7.6,
+    0,
+    10,
+    3.6
+   ],
+   "render": 1,
+   "there": "coarse wattle, post, reed and leaf bunches, rope ring",
+   "says": "Study weave finer with moss tufts, lashings thick and wound; ours bunches flat blades, weave coarse",
+   "score": 80
   },
   {
    "square": "B1",
-   "shows": "open window onto green, sill rails, lashed post, mossy wicker, chest top",
+   "shows": "wattle, bound curved post; window opening left out",
    "ours": [
     0,
-    3,
-    2.5,
-    6.6
+    3.4,
+    2.6,
+    6.8
    ],
    "render": 1,
-   "there": "wicker wall and post under the hammock (window left out)",
-   "says": "study cross lashings at every rail, moss; ours almost no lashings, smooth uniform rods",
-   "score": 81
+   "there": "coarse wattle and curved post, net above",
+   "says": "Study weave about twice as fine, moss growing in it, post lashed at each rod; ours post bare, no growth",
+   "score": 76
   },
   {
    "square": "B2",
-   "shows": "window opening, laced hide panel, bed head with pillow, bench post",
+   "shows": "laced skin window, bed head, wall",
    "ours": [
-    2.5,
-    3.2,
+    2.7,
+    3,
     5,
     7
    ],
    "render": 1,
-   "there": "laced window, bed head, pillow, bench post",
-   "says": "near; study wound rope lacing and lashed joints, ours flat black zigzag",
+   "there": "laced window, bed head, wattle",
+   "says": "Bed and frame equal; ours seams zigzag lines without wrapped cord, weave coarser",
    "score": 86
   },
   {
    "square": "B3",
-   "shows": "bed with green blanket, folded cloth, laced window, hanging cloak",
+   "shows": "bed, laced skin window, wattle",
    "ours": [
     4,
-    4.8,
-    7.3,
-    7.4
+    3.2,
+    7,
+    7
    ],
    "render": 1,
-   "there": "bed with cream pad, red pad and hide",
-   "says": "study neat stitched padding and folded cloth; ours flat jagged hide sheet with ragged card edge standing over the frame, smooth red slab",
-   "score": 74
+   "there": "bed frame, fur, laced window, wattle",
+   "says": "Frame equal; bedding not counted; weave coarser, seam lacing flat",
+   "score": 86
   },
   {
    "square": "B4",
-   "shows": "cloak and leather satchel on peg rail, lit candle on shelf, lashed post",
+   "shows": "wattle, bound post, candle shelf; cloak and satchel left out",
    "ours": [
     7.6,
-    2.8,
+    3.2,
     10,
     7
    ],
    "render": 1,
-   "there": "post, wicker, straw bundles, rope ring, shelf with cups",
-   "says": "study thick lashings on the post; ours almost none; cloak and satchel left out",
-   "score": 81
+   "there": "coarse wattle, post, candle shelf, pots",
+   "says": "Study weave finer, post wound with lashings at each crossing; ours post unlashed; shelf equal",
+   "score": 80
   },
   {
    "square": "C1",
-   "shows": "iron-banded chest, angled post, rod wicker, planks",
+   "shows": "wattle foot, sill rail, rib foot, floor, chest stand-in",
    "ours": [
     0,
-    6,
+    5.6,
     3,
-    9.5
+    9
    ],
    "render": 1,
-   "there": "wall, post and floor (chest stand-in not counted)",
-   "says": "near equal; study wicker finer",
-   "score": 90
+   "there": "wattle foot, rib feet, floor, chest stand-in",
+   "says": "Floor equal; study sill-level weave finer and shaded, ours open coarse lattice",
+   "score": 86
   },
   {
    "square": "C2",
-   "shows": "chest, planks with dappled light, mat with border stripes and diamonds",
+   "shows": "plank floor, flat mat, bed leg",
    "ours": [
-    1.8,
-    6.5,
-    5.2,
+    2.6,
+    6.2,
+    5.6,
     10
    ],
    "render": 1,
-   "there": "patterned woven mat, planks, bench leg",
-   "says": "ours richer in weave relief, pattern and bound edge; the study mat is a flat print",
-   "score": 96
+   "there": "planks, woven diamond-pattern mat, bed leg",
+   "says": "Ours mat richer than the flat study one; floor equal",
+   "score": 100
   },
   {
    "square": "C3",
-   "shows": "bench, planks, patterned green mat",
+   "shows": "plank floor, mat, bed rail and post foot",
    "ours": [
-    4.5,
-    6.5,
-    7.5,
+    5,
+    6.2,
+    7.8,
     10
    ],
    "render": 1,
-   "there": "patterned mat, bench, planks",
-   "says": "ours richer in weave relief, pattern and bound edge; the study mat is a flat print",
-   "score": 97
+   "there": "planks, woven mat, bed rail and post",
+   "says": "Equal or better",
+   "score": 100
   },
   {
    "square": "C4",
-   "shows": "stool with bowl, jug, cup and fruit dish",
+   "shows": "stool with pots, wattle, rib feet",
    "ours": [
-    7.3,
-    7.3,
+    7.2,
+    6.6,
     10,
     10
    ],
    "render": 1,
-   "there": "three-legged stool",
-   "says": "study round top with worked rim and grain, lashed post; ours twelve-sided top, blurred texture (dishes are loose)",
-   "score": 80
+   "there": "faceted stool, wattle, rib feet",
+   "says": "Stool top a flat eight-sided slab against a round worn top with bark rim; pots are loose things; weave coarser",
+   "score": 86
   }
  ],
- "whole_sha": "ba1976cdf0f3c33db1939bdb3f5222d868d5bbebd02fe1e8b22484a0195fde47"
+ "whole_sha": "0511849406474e58e371dae3c5e9ce2c8b9c0d1b5e019d57ed9eb478ae863428"
 }

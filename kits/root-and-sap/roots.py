@@ -17,9 +17,10 @@ from lite import craft
 from rootkit import HEART, LIVE, MUD, STRAND, frames, mesh, sheet, spline, tube, unit
 
 
-def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, seed=1, strands=4, ends=(False, False), solid=True, moss=.5, blunt=False):
+def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, seed=1, strands=4, ends=(False, False), solid=True, moss=.5, blunt=False, mat=None):
     """The mass is one skin whose cross-section has `plies` lobes that wind along it; thinner roots lie in its valleys."""
     g = rk.rng(seed)
+    mat = mat or (rk.BARK if np.asarray(state)[2] > 1 else STRAND)          # dead wood has the deep bark of its age
     P = np.asarray(P, float)
     L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum()
     R = np.atleast_1d(np.asarray(R, float))
@@ -52,12 +53,21 @@ def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, see
     c = np.repeat((np.clip(.50+.55*(q/r[:, None]-.80)/.28, .42, 1.1))[..., None], 3, -1)*state*col
     up = np.clip(N[..., 2:], 0, 1)*moss*(.6+.4*np.sin(s*1.7+ph[0]))[:, None, None]
     c = c*(1-up)+c*np.array([.66, .98, .42])*up
-    sheet(M, STRAND, X, UV, N, c)
+    sheet(M, mat, X, UV, N, c)
     for e, on in zip((0, -1), ends):
         if on:          # a torn end: dark heart in a ragged rim
             k = P[e]+T[e]*(-1 if e == 0 else 1)*r[e]*.05
             Q = X[e, :-1] if e else X[e, :-1][::-1]
-            M.poly(HEART, Q+(k-P[e]), None, .5)
+            w_ = T[e]*(-1 if e == 0 else 1)
+            q_ = np.array([1., .93, .80, .62, .40, .18, .0])          # its rings, each worn to a depth of its own, and the splinters it tore in
+            Y = np.stack([P[e]+(X[e]-P[e])*k_+w_*r[e]*(d_+.03*np.sin(th*5+k_*9)+.05*np.sin(th*11+k_*4)*(k_ > .3))[:, None] for k_, d_ in zip(q_, (0., .05, -.02, .03, -.06, -.12, -.16))])
+            NN = unit(np.cross(np.gradient(Y, axis=0), np.gradient(Y, axis=1))+w_*1e-4)
+            sheet(M, HEART, Y, np.stack([np.broadcast_to(th/(2*math.pi)*.35, Y.shape[:2]), np.broadcast_to(q_[:, None]*r[e]/2.4+.2, Y.shape[:2])], -1), np.where((NN @ w_)[..., None] < 0, -NN, NN), np.array([.50, .95, .62, .90, .58, .40, .22])[:, None, None]*np.ones((1, sides+1, 1))*state)
+            for _ in range(13):
+                a_, k_ = g.uniform(0, 6.28), g.uniform(.45, .98)
+                s_ = P[e]+(A[e]*math.cos(a_)+B[e]*math.sin(a_))*r[e]*k_
+                l_ = r[e]*g.uniform(.25, .95)
+                tube(M, [s_-w_*.15, s_+w_*l_*.5+g.normal(0, .02, 3), s_+w_*l_+g.normal(0, .05, 3)], [r[e]*.11, r[e]*.075, .004], 4, HEART, state*g.uniform(.5, 1.05), tip=True)
     if blunt:          # its last end is a worn stump: the bark drawn in over a dark, rotted heart
         E, c0 = X[-1], P[-1]
         e1 = c0+(E-c0)*.90+T[-1]*r[-1]*.34+T[-1]*(.16*r[-1]*np.sin(th*3+ph[1])+.10*r[-1]*np.sin(th*7+ph[2]))[:, None]
@@ -79,7 +89,7 @@ def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, see
         rr = r[i].mean()*g.uniform(.12, .22)
         sink = np.interp(np.arange(len(i)), [0, 2, len(i)-3, len(i)-1], [rr*1.3, 0, 0, rr*1.3])          # it comes out of the wood and goes back into it: cut off on top, it reads as a plank nailed on
         p = P[i]+(A[i]*np.cos(tt)[:, None]+B[i]*np.sin(tt)[:, None])*(rad(i, tt)+.02-sink)[:, None]
-        tube(M, spline(p, 2*len(p)-1), [rr*.45, rr*.9, rr, rr*.8, rr*.35], 8, STRAND, state*col*g.uniform(.8, 1.05), tip=False)
+        tube(M, spline(p, 2*len(p)-1), [rr*.45, rr*.9, rr, rr*.8, rr*.35], 8, mat, state*col*g.uniform(.8, 1.05), tip=False)
     if solid:
         for i in range(0, n-1, 2):
             j = min(i+2, n-1)

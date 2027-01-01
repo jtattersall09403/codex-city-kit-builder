@@ -364,10 +364,10 @@
   "sig": "STAT",
   "obnd": [
    -12,
-   -13,
-   -43,
-   12,
-   12,
+   -12,
+   -47,
+   13,
+   11,
    1
   ]
  },
@@ -375,11 +375,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHungFrond.nif",
   "sig": "STAT",
   "obnd": [
-   -14,
    -13,
-   -46,
-   12,
+   -13,
+   -50,
    14,
+   13,
    1
   ]
  },
@@ -387,10 +387,10 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHungSwampLeaf.nif",
   "sig": "STAT",
   "obnd": [
-   -13,
    -14,
-   -43,
-   13,
+   -11,
+   -45,
+   12,
    13,
    1
   ]
@@ -401,7 +401,7 @@
   "obnd": [
    -7,
    -8,
-   -52,
+   -54,
    7,
    7,
    1
@@ -411,11 +411,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHungBloom.nif",
   "sig": "STAT",
   "obnd": [
+   -13,
    -14,
-   -14,
-   -41,
-   14,
-   15,
+   -49,
+   13,
+   16,
    1
   ]
  },
@@ -486,8 +486,8 @@
    120,
    133,
    17,
-   218,
-   233,
+   239,
+   253,
    114
   ]
  },
@@ -536,7 +536,7 @@
    0,
    185,
    196,
-   188
+   187
   ]
  },
  "ARGRcnHungFamilyIn": {
@@ -571,8 +571,8 @@
    -105,
    -1,
    190,
-   196,
-   176
+   220,
+   175
   ]
  },
  "ARGRcnRooRearing": {
@@ -1456,7 +1456,7 @@
   "sig": "STAT",
   "obnd": [
    242,
-   -8,
+   -12,
    17,
    1201,
    730,
@@ -1575,12 +1575,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnNestRings.nif",
   "sig": "STAT",
   "obnd": [
-   -346,
+   -357,
    1046,
    -48,
-   -76,
+   -31,
    1233,
-   -15
+   188
   ]
  },
  "ARGRcnNestMoss": {
@@ -1640,7 +1640,7 @@
    -27,
    231,
    231,
-   264
+   267
   ]
  },
  "ARGRcnMinderLodgeFit": {
@@ -1652,7 +1652,7 @@
    -1,
    214,
    171,
-   181
+   180
   ]
  },
  "ARGRcnSedgeLodgeIn": {
@@ -1683,10 +1683,10 @@
   "model": "Argonia\\RootCanopy\\ARGRcnSedgeLodgeFit.nif",
   "sig": "STAT",
   "obnd": [
-   -257,
+   -261,
    -131,
    -4,
-   264,
+   267,
    188,
    133
   ]
@@ -1743,11 +1743,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapShelfStair.nif",
   "sig": "STAT",
   "obnd": [
-   -147,
-   -422,
+   -148,
+   -426,
    27,
    218,
-   -165,
+   -167,
    316
   ]
  },
@@ -1755,11 +1755,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapShelves.nif",
   "sig": "STAT",
   "obnd": [
-   -374,
-   -291,
+   -376,
+   -293,
    118,
-   391,
-   324,
+   411,
+   328,
    674
   ]
  },
@@ -1827,7 +1827,7 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapGlowbeds.nif",
   "sig": "STAT",
   "obnd": [
-   114,
+   112,
    -353,
    24,
    949,
@@ -1843,7 +1843,7 @@
    -117,
    -87,
    139,
-   247,
+   248,
    143
   ]
  },
@@ -1895,15 +1895,51 @@
    13
   ]
  },
+ "ARGRcnCapDoorWithyL": {
+  "model": "Argonia\\RootCanopy\\ARGRcnCapDoorWithyL.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2,
+   -2,
+   0,
+   36,
+   6,
+   27
+  ]
+ },
+ "ARGRcnCapDoorWithyR": {
+  "model": "Argonia\\RootCanopy\\ARGRcnCapDoorWithyR.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2,
+   -2,
+   0,
+   35,
+   32,
+   27
+  ]
+ },
+ "ARGRcnCapRedCaps": {
+  "model": "Argonia\\RootCanopy\\ARGRcnCapRedCaps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -593,
+   -386,
+   43,
+   654,
+   554,
+   85
+  ]
+ },
  "ARGRcnCapLampPeg": {
   "model": "Argonia\\RootCanopy\\ARGRcnCapLampPeg.nif",
   "sig": "STAT",
   "obnd": [
-   150,
-   -165,
+   152,
+   -166,
    420,
-   185,
-   -129,
+   187,
+   -131,
    431
   ]
  },
@@ -2075,16 +2111,28 @@
    -18
   ]
  },
+ "ARGRcnFalTrunkMats": {
+  "model": "Argonia\\RootCanopy\\ARGRcnFalTrunkMats.nif",
+  "sig": "STAT",
+  "obnd": [
+   -675,
+   -196,
+   44,
+   577,
+   377,
+   424
+  ]
+ },
  "ARGRcnFalLongTrunk": {
   "model": "Argonia\\RootCanopy\\ARGRcnFalLongTrunk.nif",
   "sig": "STAT",
   "obnd": [
    -851,
-   -320,
-   -94,
+   -247,
+   -96,
    715,
-   377,
-   424
+   350,
+   422
   ]
  },
  "ARGRcnFalRootPlate": {
@@ -2163,24 +2211,24 @@
   "model": "Argonia\\RootCanopy\\ARGRcnFalLeaningTrunk.nif",
   "sig": "STAT",
   "obnd": [
-   -1284,
-   -189,
-   -214,
-   224,
+   -1286,
+   -191,
+   -215,
+   225,
    1207,
-   1260
+   1261
   ]
  },
  "ARGRcnFalGreatNest": {
   "model": "Argonia\\RootCanopy\\ARGRcnFalGreatNest.nif",
   "sig": "STAT",
   "obnd": [
-   -396,
+   -421,
    -403,
    -114,
-   417,
-   486,
-   729
+   423,
+   458,
+   735
   ]
  },
  "ARGRcnFalNestRamp": {
@@ -2199,12 +2247,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnFalShade.nif",
   "sig": "STAT",
   "obnd": [
-   -145,
-   -113,
-   -22,
-   145,
-   113,
-   200
+   -150,
+   -122,
+   -36,
+   150,
+   122,
+   195
   ]
  },
  "ARGRcnFalUndergrowth": {
@@ -2379,7 +2427,7 @@
   "model": "Argonia\\RootCanopy\\ARGRcnTrunkHallFit.nif",
   "sig": "STAT",
   "obnd": [
-   -288,
+   -292,
    -161,
    -2,
    496,

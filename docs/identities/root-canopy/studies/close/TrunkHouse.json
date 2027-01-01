@@ -5,181 +5,181 @@
   "trunk-house.jpg"
  ],
  "renders_sha": [
-  "dda33e07ee0b2b72041405b98136819ba074395cce8f91a8b90203de2604dd03"
+  "98e7969bc44b89dd6262e08090583121baa2a6c3cb5377352b09cb338c969445"
  ],
  "whole": {
-  "says": "study richer: hung pelts with fur, window, full shelf with hanging fish and herbs, straw, vines on posts; ours flat stiff hides in frames, no window, sparse shelf, flat-cut pelt rug, clean floor. Beams, stair, table and stools equal",
-  "score": 81
+  "says": "Study richer: furred pelts, barred window, full shelf with hung fish and herbs, straw and vines; ours sparser, with mat-like pelts, no window, bare left wall.",
+  "score": 82
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "beams, dark grained plank wall, bow ends, wall post",
+   "shows": "beams under a mottled ceiling, reed wall with knots and gaps, strung bow on pegs",
    "ours": [
     0,
     0,
-    2.6,
-    3.2
+    2.5,
+    3.3
    ],
    "render": 1,
-   "there": "beams, plank wall, post",
-   "says": "study richer: wall with knots, gaps and lashed fittings; ours one even streaked grain with little relief; beams equal",
-   "score": 80
+   "there": "beams, ceiling, reed wall, trunk post",
+   "says": "Beams as good; study wall has deep knots and gaps and a lashed bow, ours one even streaked grain with little relief.",
+   "score": 83
   },
   {
    "square": "A2",
-   "shows": "ceiling with rope-bound hatch rim, beams, hung hide shield, lantern",
+   "shows": "beams, rope-bound hatch rim, hanging stitched shield, lantern",
    "ours": [
-    2.4,
+    2.3,
     0,
     5.2,
     3.6
    ],
    "render": 1,
-   "there": "ceiling, hatch rim, beams, hide shield, lantern",
-   "says": "study richer: rope bound along the hatch rim, stitched worn shield; ours thin bare rim, shield plain pale faceted",
-   "score": 74
+   "there": "beams, hatch rim, pale shield, lantern",
+   "says": "Study richer: rope bound along the hatch rim and a stitched worn shield; ours thin bare rim strip and a plain pale faceted shield.",
+   "score": 78
   },
   {
    "square": "A3",
-   "shows": "ceiling opening with stitched rim, beams, lantern, hanging cord, vines on post",
+   "shows": "stitched hatch edge, beams, lantern, vines on the corner post",
    "ours": [
     4.8,
     0,
-    7.4,
-    3.4
+    7.5,
+    3.3
    ],
    "render": 1,
-   "there": "hatch rim, beams, lantern, hanging pole",
-   "says": "study richer: stitched hatch edge, twisted vines on the post; ours bare rim strip, no vines; beams and lantern equal",
-   "score": 81
+   "there": "hatch rim, beams, lantern, drying line",
+   "says": "Study richer: stitched hatch edge and twisted vines on the post; ours a bare polygon rim strip and no vines; beams and lantern equal.",
+   "score": 84
   },
   {
    "square": "A4",
-   "shows": "underside of wood stair, beams, supports",
+   "shows": "open plank stair with posts and curved brace under beams",
    "ours": [
-    7.2,
+    7,
     0,
     10,
-    3.4
+    3.5
    ],
    "render": 1,
-   "there": "stair underside, beams, struts",
-   "says": "nearly equal: same build and wood; ours as rich",
-   "score": 96
+   "there": "open stair with posts and curved brace",
+   "says": "Near equal; ours treads carry a stretched rope-like texture with diagonal cracks that reads less as plank than the study's grain.",
+   "score": 91
   },
   {
    "square": "B1",
-   "shows": "rack of poles (left out), bow, hearth back with bowls, hung basket, twisted post",
+   "shows": "pole rack, strung bow, hung basket, twisted post, clay hearth back with bowls",
    "ours": [
     0,
-    2.8,
-    2.8,
+    3,
+    2.7,
     6.6
    ],
    "render": 1,
-   "there": "tool rail, hearth back, post, pot",
-   "says": "study richer: strung bow, hung basket, knotted twisted post, bowls on the hearth back; ours a good tool rail on an otherwise bare wall (pole rack left out)",
-   "score": 76
+   "there": "tool rail with knives and mallet, clay back, trunk post",
+   "says": "Study richer: strung bow, hung basket, bowls on the hearth back, knotted twisted post; ours one good tool rail on an otherwise bare wall (pole rack left out).",
+   "score": 77
   },
   {
    "square": "B2",
-   "shows": "baskets, window with shelves and crockery, pots, bundles, food on table",
+   "shows": "barred window in bent wood frame with shelves, hung basket and quiver, pots",
    "ours": [
-    2.6,
-    2.4,
-    5,
-    7
-   ],
-   "render": 1,
-   "there": "two shelves, crockery, pot, basket, hung line",
-   "says": "study richer: barred window framed in bent wood, hung baskets and holder; ours no window, no hung basket, plain shelves",
-   "score": 68
-  },
-  {
-   "square": "B3",
-   "shows": "shelf full of baskets, pots, hanging fish and herbs, rolls; baskets; vines",
-   "ours": [
-    4.6,
+    2.8,
     3,
-    7,
+    5,
     6.8
    ],
    "render": 1,
-   "there": "woven-back shelf, jars, baskets, hung bundles above",
-   "says": "study richer: shelf packed with baskets and rolls, hanging fish and herbs, vines beside; ours sparse shelves, nothing hung on them, a candle flame glare on the middle shelf, no vines",
-   "score": 66
+   "there": "two shelves with bottles, cups, line of bunches",
+   "says": "Study richer: barred window framed in bent wood, hung basket and quiver; ours two thin shelves with no window and small items.",
+   "score": 75
   },
   {
-   "square": "B4",
-   "shows": "pole hung with pelts, herb bunches, hung basket",
+   "square": "B3",
+   "shows": "full shelf with baskets, rolls, hung fish and herbs, vines beside",
    "ours": [
-    7,
-    2.6,
-    10,
-    7
+    4.8,
+    3.5,
+    6.8,
+    6.6
    ],
    "render": 1,
-   "there": "two stretched hides in frames, rolled mats, bundles",
-   "says": "study far richer: furred pelts with shaped edges, leafy herb bunch, hung basket; ours flat brown sheets with no fur or thickness",
-   "score": 62
-  },
-  {
-   "square": "C1",
-   "shows": "clay hearth with embers, pot, bowl with spoon, mortar, woven mat",
-   "ours": [
-    0,
-    5.8,
-    3,
-    9.8
-   ],
-   "render": 1,
-   "there": "clay hearth with round lumps, mat corner",
-   "says": "study richer: worn clay, glowing embers, bowl with spoon, mortar; ours sharp clean clay blocks, pale round lumps and no embers, no mortar (loose pots not counted)",
+   "there": "shelf unit with woven back, jars, candle",
+   "says": "Study richer: shelf packed with baskets and rolls, hung fish and herbs, vines beside; ours largely empty shelves against a loud patterned back, candle glare on the middle shelf, no vines.",
    "score": 68
   },
   {
-   "square": "C2",
-   "shows": "woven mats, stool, trunk table, pelt under it",
+   "square": "B4",
+   "shows": "furred pelts on a pole line, herb bunch, hung basket",
    "ours": [
-    2.2,
-    6.2,
-    5,
-    9.6
+    7.2,
+    3.5,
+    9.4,
+    7
    ],
    "render": 1,
-   "there": "stool, trunk table, mat, floor",
-   "says": "nearly equal: stool, trunk and boards as good; study pelt under the table has fur, ours a dim flat patch",
+   "there": "two pelts on wire frames with rolled mats",
+   "says": "Study richer: pelts with two-tone fur and legged shapes, leafy bunch, hung basket; ours two same mirrored fringe-edged rectangles that read as straw matting, on wire grids.",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "clay hearth with embers, pot and bowl with spoon, mortar, woven mat",
+   "ours": [
+    0,
+    6.2,
+    2.8,
+    10
+   ],
+   "render": 1,
+   "there": "clay hearth bench with pale lumps, plank floor, mat edge",
+   "says": "Study richer: glowing embers, worn clay, mortar, woven mat across the floor; ours clean flat-edged blocks and pale round lumps with no embers or mortar (pots not counted).",
+   "score": 72
+  },
+  {
+   "square": "C2",
+   "shows": "stool, stump table, woven mats, pelt under table, plank floor",
+   "ours": [
+    3,
+    6,
+    5.8,
+    10
+   ],
+   "render": 1,
+   "there": "stool, stump table, mat corner, pelt",
+   "says": "Stool, stump and boards as good; study has two woven mats and a furred pelt, ours a straw-fringed pelt repeated in layers and one mat corner.",
    "score": 90
   },
   {
    "square": "C3",
-   "shows": "table, stool, strewn straw, boards, pelt",
+   "shows": "stool, stump table, plank floor, straw, pelt edge",
    "ours": [
-    5.2,
+    4.8,
     6,
-    7.6,
-    9.6
+    7.3,
+    10
    ],
    "render": 1,
-   "there": "stool, table, boards, pelt edge",
-   "says": "nearly equal: study has more straw and a furred pelt",
-   "score": 91
+   "there": "stool, stump table, pelt, boards",
+   "says": "Near equal; study has straw litter and a furred pelt; ours a clean floor and a layered fringe pelt that reads as matting.",
+   "score": 89
   },
   {
    "square": "C4",
-   "shows": "pelt rug, straw litter, stair newel post, basket",
+   "shows": "furred pelt rug, straw litter, knotted log newel post and rail",
    "ours": [
-    7.4,
-    5.8,
+    6.7,
+    6.8,
     10,
-    9.8
+    10
    ],
    "render": 1,
-   "there": "flat pelt rug, rolled mats, basket",
-   "says": "study richer: furred pelt with ragged edge, straw litter, log newel post and rail; ours flat hard-cornered brown sheet, clean boards, no newel",
-   "score": 55
+   "there": "pale fringed rug, boards, basket, rolled mats",
+   "says": "Study richer: furred pelt with ragged legged outline, straw litter, log newel post and rail; ours a flat squared fringe mat, clean boards, no newel or rail.",
+   "score": 62
   }
  ],
- "whole_sha": "6b9947ac3f7ef810bcd421899feaaac359d4949b7c2107c01af12f581e040d8f"
+ "whole_sha": "8676ab274f7102e568dd32f9e93500533c0b39d2382f4205600861aa202e2f60"
 }

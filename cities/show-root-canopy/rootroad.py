@@ -164,7 +164,7 @@ def outside():
     P.door("RootRoad", dict(at=(0, 4.0, .55), angle=-S, w=2.6, h=2.6), what="the dark between the roots", leaf=None)
     # the gatherers' yard
     for i, (x, y, a, row) in enumerate(((9.6, -1.6, .35, "amber"), (12.6, 3.4, 1.2, "straw"))):
-        P.put(f"HideShelter{i}", x, y, None, a, "a shelter of laced hide", works.canopy(3.4, 2.8, rk.DYES, row, rk.WOOD, rk.FIBRE, posts="pole", hem="raw", seed=6+i))
+        P.put(f"HideShelter{i}", x, y, None, a, "a shelter of laced hide", trade.awning(3.4, 2.8, 6+i))
     from village import hearth, lamp_arm
     for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-14, -13, 17, 6), 3300, 91, keep=lambda x, y: math.hypot(x-6.6, y+4.4) > 2. and abs(x) > 1.6 and not (3.9 < x < 6.5 and y < -6.2))):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)

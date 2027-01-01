@@ -1,185 +1,170 @@
 {
- "leave": "The warm shutters; The plank door at the foot: ours is the doorway of the white hall, sawn open in new flesh, with no leaf in it. The fallen tree's shape",
+ "leave": "The warm shutters; The plank door at the foot: ours is the doorway of the white hall, sawn open in new flesh, with no leaf in it. The fallen tree's shape; The bare ground between the pieces and the shore's own slope: the game's land, not the kit's (README, What the study is held against)",
  "study_sha": "6f70b771a65c41d47e312a1f53af593de3fe0a62625088e15a5bc05ca75948d3",
  "renders": [
   "three-caps.jpg"
  ],
  "renders_sha": [
-  "b168bf67a612780621bf6f59b05cbbbed9775b08e117f21b140d09fa968de724"
+  "08e20243eb3e3e8e4b2ae761483392852c17b7ab3fb8dd728037f7a6a3dd13b2"
  ],
  "whole": {
-  "says": "study richer: deep gill blades and torn cap veil, framed lit plank-width doorway with lanterns, crates and nets, dark littered ground with shells, broken rooted log; ours mottled smooth gill underside, shallow windows, bare smooth sand islets, plain orange log",
-  "score": 73
+  "says": "study richer in bark, door and windows, torn veil, mossed log and root spread; ours caps close to equal, stems smooth and the log plain",
+  "score": 72
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "bare pointed snag, dead twigs, leaf masses, edge of cap, clouds",
-   "ours": [
-    0,
-    0,
-    2.6,
-    3.3
-   ],
+   "shows": "sky, far tree crowns and a dead snag",
+   "ours": null,
    "render": 1,
-   "there": "tree crowns and sky",
-   "says": "free-standing tree and sky: not counted",
+   "there": "",
+   "says": "free trees and sky only; not counted",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "cap top with torn veil, grass tufts, close gills, stem head with peeling flap",
+   "shows": "main cap left half: scaled red skin, torn ragged veil hanging off the rim, grass tufts, deep fine gills running into a barked stem",
    "ours": [
     2.8,
     0.7,
-    5.2,
-    4
+    5.0,
+    4.0
    ],
    "render": 1,
-   "there": "cap with tufts, rim band, gill underside, chimes",
-   "says": "study richer: deep radiating gill blades and ragged veil flaps over the rim; ours gills read as mottled stone, rim a smooth pale band, no torn veil",
-   "score": 66
+   "there": "main cap left, gills, stem, smooth wavy rim",
+   "says": "study richer: ragged torn veil flaps over crisp deep gills; ours rim a clean smooth scalloped pale band with no torn veil, gills shallow and mottled, fading flat",
+   "score": 70
   },
   {
    "square": "A3",
-   "shows": "cap rim scaled, gills, copper chime hung from rim",
+   "shows": "main cap right half: scaled skin, torn veil teeth, deep gills, copper chime with tubes",
    "ours": [
-    4.9,
+    5.0,
     0.7,
-    7,
-    3.6
+    7.0,
+    3.8
    ],
    "render": 1,
-   "there": "cap rim, gill underside, two chimes",
-   "says": "study richer: crisp deep gills and hanging tatters; ours faint shallow gills, clean rim band; chime as good",
-   "score": 69
+   "there": "main cap right, pale rim band, gills, small chime",
+   "says": "study richer: each gill a deep ridge, torn teeth, large copper chime; ours gill underside a dim flat noisy surface, no veil, chime tiny and green, lost against gills",
+   "score": 65
   },
   {
    "square": "A4",
-   "shows": "cypress crown with hanging moss and dead twigs",
-   "ours": [
-    7.4,
-    0,
-    10,
-    3.3
-   ],
+   "shows": "free-standing tree",
+   "ours": null,
    "render": 1,
-   "there": "cypress crown with moss",
-   "says": "free-standing tree and sky: not counted",
+   "there": "",
+   "says": "free tree, not counted",
    "score": null
   },
   {
    "square": "B1",
-   "shows": "left cap, stem, shelf brackets, mossy ivied trunk behind",
+   "shows": "small left cap with scaled skin, gills, thick-footed brackets and flared stem",
    "ours": [
-    1.4,
-    3.6,
-    3.8,
-    6.8
+    1.5,
+    3.7,
+    3.7,
+    6.3
    ],
    "render": 1,
-   "there": "left cap, stem, shelf brackets",
-   "says": "study richer: ridged stem, blotched weathered bark, thick brackets; ours smoother stem, thin repeated fan brackets",
-   "score": 76
+   "there": "small cap, gills, brackets, flared stem",
+   "says": "near equal cap; ours brackets thin funnels stuck on by a point, stem smooth streaks",
+   "score": 83
   },
   {
    "square": "B2",
-   "shows": "main stem with bark folds, windows with frames, shelf brackets, door head with two lanterns, chime",
+   "shows": "main stem with split bark, framed warm windows with hoods, bracket, moulded door frame with lanterns, chime",
    "ours": [
-    3.7,
-    3.2,
-    5.7,
-    7.3
+    3.8,
+    3.4,
+    5.3,
+    7.0
    ],
    "render": 1,
-   "there": "main stem, windows, door head, shelf brackets, lamp",
-   "says": "study far richer: cracked peeling bark folds, deep framed windows with sills, moulded door head with lanterns; ours flat speckle texture, small shallow windows, plain lintel",
-   "score": 62
+   "there": "main stem, small windows, doorway arch, brackets, post lamp",
+   "says": "study far richer: torn split scaly bark, deep hooded framed windows, lanterns by the door, thick shelf brackets; ours smooth wood-grain stem, small flush windows, thin funnel brackets, chime out of the crop",
+   "score": 57
   },
   {
    "square": "B3",
-   "shows": "stem window, lantern, rope-railed curved stair of wood treads, third cap",
+   "shows": "stem side with window, bracket, lit lamp, open stair of thick rounded treads with post and rope rail, third cap",
    "ours": [
-    5,
-    3.7,
-    6.7,
+    5.0,
+    3.8,
+    6.5,
     7.1
    ],
    "render": 1,
-   "there": "stair with metal rail, window, lantern, third cap",
-   "says": "study richer: thick wooden treads with rope rail, deep framed window; ours thin pale slabs that look to float, wire-thin rail",
-   "score": 67
+   "there": "stem side, window, lamp, open stair with thin rail, third cap",
+   "says": "study richer: thick rounded treads, post and rope rail, framed hooded window, lit upper door; ours thin slat stair with stick rail leading to no clear door, windows flush, stem smooth",
+   "score": 65
   },
   {
    "square": "B4",
-   "shows": "large cypress with hung moss, dead branches, buttress",
-   "ours": [
-    7.3,
-    3,
-    10,
-    7
-   ],
+   "shows": "free-standing mossed tree",
+   "ours": null,
    "render": 1,
-   "there": "tree trunks",
-   "says": "free-standing tree and sky: not counted",
+   "there": "",
+   "says": "free tree, not counted",
    "score": null
   },
   {
    "square": "C1",
-   "shows": "left islet: ferns, litter and dark soil, shelf shells, reeds, canoe with boards",
+   "shows": "clinker rowing boat with ribs and thwarts; red fungi on the stem foot; ferns and shore",
    "ours": [
-    1.3,
-    6.3,
-    4.7,
-    9.2
-   ],
-   "render": 1,
-   "there": "left islet, reeds, sunk canoe",
-   "says": "study richer: plank canoe with thwarts, shelf shells, dark littered soil; ours thin open hull, smooth bare sand, no shells",
-   "score": 62
-  },
-  {
-   "square": "C2",
-   "shows": "plank door, lanterns, crates, planters, nets, canoe, plank pier with posts",
-   "ours": [
-    3.8,
-    6,
-    5.9,
+    2.9,
+    7.8,
+    4.6,
     8.9
    ],
    "render": 1,
-   "there": "doorway, pier, baskets, post lamp",
-   "says": "study far richer: crates, nets, planters, door lanterns, small boat; ours a few baskets and a plain dark doorway; pier nearly equal",
-   "score": 69
+   "there": "low sunken boat hull by the jetty, reeds",
+   "says": "study richer: sound clinker boat with thwarts and ribs, red fungi at stem foot; ours a thin flat broken hull awash, few boards, reads as debris, no fungi on that foot",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "plank jetty on log piles, thick posts, door with lanterns, boats, net, crates",
+   "ours": [
+    4.0,
+    6.1,
+    5.8,
+    8.8
+   ],
+   "render": 1,
+   "there": "plank jetty, posts, baskets, post lamp, doorway",
+   "says": "jetty nearly equal; study richer: framed door with two lanterns, second boat, net; ours a bare dark hole of a doorway, sparser",
+   "score": 75
   },
   {
    "square": "C3",
-   "shows": "curved stair, glowing blue mushrooms, mossy fallen log, litter shore",
+   "shows": "mossy fallen log with furrowed bark, glowing mushrooms, stair foot, jetty post",
    "ours": [
-    5.1,
-    5.9,
-    7.6,
-    8
+    5.2,
+    6.1,
+    7.9,
+    7.8
    ],
    "render": 1,
-   "there": "stair, log, ferns, mushrooms",
-   "says": "study richer: rough mossy barked log, pebbles and stick litter, clear cluster of blue mushrooms; ours smooth orange log, bare smooth bank, mushrooms hidden behind ferns",
-   "score": 60
+   "there": "smooth log, ferns, stair foot, jetty post",
+   "says": "study richer: furrowed mossed bark, clear cap fungi cluster; ours log a smooth squared orange beam with stretched grain, no moss on its side, glow fungi barely seen behind ferns",
+   "score": 55
   },
   {
    "square": "C4",
-   "shows": "log end with broken roots and branches, reeds, lily pads, far buttress trunk",
+   "shows": "fallen log's broken end with moss and a spread of gnarled roots into the water",
    "ours": [
-    6.4,
-    6.3,
-    8.6,
-    8.2
+    6.8,
+    6.0,
+    8.3,
+    7.8
    ],
    "render": 1,
-   "there": "log end, ferns, reeds, bank",
-   "says": "study far richer: splintered log end with spreading roots and branches; ours blunt smooth log buried in ferns, no roots, smooth mud bank",
-   "score": 46
+   "there": "log end hidden under fern fronds",
+   "says": "study far richer: splintered broken end, moss, gnarled roots reaching into water; ours no roots or broken end to be seen, a smooth stepped stump behind ferns",
+   "score": 35
   }
  ],
- "whole_sha": "aaf7ca8eeeda6e48044ab764016573db7e6a69200d06a662732ab9e28e542b94"
+ "whole_sha": "45084b68c4a17644777aaf8f3b3b319610efc80a22fd87fc67366e7fc6072555"
 }

@@ -74,7 +74,7 @@ def painters():
     P = {k: own.MADE[k] for k in own.MADE if k in LOOKS}
     P.update(fungus_sheets.MADE)
     P["RooWood"] = lambda: wood.timber(wood.Wood(base=(104, 82, 58), grey=.42, tool="hewn", moss=.22, rings=90, checks=.8, joints=False, seed=13), n=2048)
-    P["RooFibre"] = lambda: thatched(fibre.Fibre(straw=(142, 123, 90), cane=(118, 99, 72), rope=(122, 102, 76), dye=(112, 94, 58), age=.35, wet=.2, weave="plain", strand=.027, lay=.10, seed=13))
+    P["RooFibre"] = lambda: thatched(fibre.Fibre(straw=(142, 123, 90), cane=(118, 99, 72), rope=(122, 102, 76), dye=(112, 94, 58), age=.35, wet=.2, weave="twill", strand=.022, lay=.07, seed=13))
     P[LEAF] = lambda: leaf.leaf(LEAVES)
     P[MOSS] = lambda: moss.moss(9, (40, 43, 29), (98, 102, 72), (88, 74, 50))
     P[CLOTH] = lambda: cloth.cloth(CLOTHS)

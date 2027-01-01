@@ -43,7 +43,7 @@ def outside():
     cp = t.axis(13.6)
     for i in range(7):          # copper that the boatmen hang from its rim, for the wind
         a_ = i*.9+.2
-        hang.chimes(M, cp+(8.9*math.cos(a_), 8.9*math.sin(a_), -1.9-.2*(i % 2)), 6, .9, .24, 70+i)
+        hang.chimes(M, cp+(8.9*math.cos(a_), 8.9*math.sin(a_), -1.5-.2*(i % 2)), 7, 1.7, .40, 70+i)
     g_ = rk.rng(71)
     V_ = [np.asarray(p[0]).reshape(-1, 3) for p in M.parts[rk.CAP]]
     N_ = [np.asarray(p[3]).reshape(-1, 3) for p in M.parts[rk.CAP]]
@@ -81,7 +81,7 @@ def outside():
     for z_ in (.55, .95):
         rk.wand(M, rk.spline([q_+(0, 0, z_-.05*(i % 2)) for i, q_ in enumerate(Q)], 21), .018, row="rope", sides=5, col=.85)
     for i, (q, z, w_, dd) in enumerate(((1.1, 5.2, 1.6, 2.6), (2.0, 6.4, 1.2, 2.0), (-1.2, 7.6, 1.5, 2.2), (2.9, 4.4, 1.7, 2.4), (.4, 9.2, 1.2, 1.9), (-2.4, 9.6, 1.4, 2.2))):
-        fungus.shelf(M, t.point(q, z, -.15), q, w_, dd, 20+i, lit=i % 2 == 0, thick=.26)
+        fungus.shelf(M, t.point(q, z, -.15), q, w_, dd, 20+i, lit=i % 2 == 0, thick=.40)
     P.put("Shelves", 0, 0, 0, 0, "the landing before the door, and shelves that give light", M, True)
     for key, x, y, r, h, R, hh, seed, gap in (("EastCap", 10.5, 5.5, 1.7, 9.2, 6.2, 2.4, 11, None), ("WestCap", -9.5, 6.5, 1.5, 7.0, 5.0, 2.1, 17, None)):
         q = fungus.stem(r, h, seed, curve=1.2, flare=.8)
@@ -90,7 +90,7 @@ def outside():
         fungus.cap(q.M, q.axis(h*.95), R, hh, seed, 44, r*.8, sag=1., folds=44)
         for i in range(5):
             b, z = i*1.9+seed, 1.6+i*.95
-            fungus.shelf(q.M, q.point(b, z, -.12), b, 1.0, 1.5, seed+i, lit=i % 2 == 0, thick=.2)
+            fungus.shelf(q.M, q.point(b, z, -.12), b, 1.0, 1.5, seed+i, lit=i % 2 == 0, thick=.30)
         hang.stained(q.M, (rk.FLESH,), .85, seed, low=0., foot=1.8)
         P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
     M = mesh.Mesh()
@@ -106,7 +106,7 @@ def outside():
     fungus.threads(N, [(x, y, float(g(x, y))+.01) for x, y, w_ in spots], 5, 3, 1.1)
     P.put("Threads", 0, 0, 0, 0, "white threads of the fungus in the mud", N)
     hang.charms(M, t.point(-1.05, UP+1.9, .06), t.point(-.62, UP+2.0, .06), 6, .6, 4)
-    P.put("Glowbeds", 0, 0, 0, 0, "caps planted for lamps, that have spread", M)
+    P.put("Glowbeds", 0, 0, 0, 0, "caps planted for lamps, that have spread", M, True)
     for i, (x, y, w_) in enumerate(spots[:7]):
         P.lights.append(dict(id=f"bed{i}", at=(x, y, float(g(x, y))+.5), radius=3.4, colour=[.62, .90, .82], strength=.20, why="the caps give a light of their own"))
     M = mesh.Mesh()          # a fallen cap in rounds on the shore, where the giants have been
@@ -141,13 +141,26 @@ def outside():
     hang.mossy(F, 1., seed=8)
     P.put("ShoreWood", 0, 0, 0, 0, "a mossy trunk across the shore, creels and split wood by the landing", F, True)
     P.put("Jetty", -5.2, -8.4, 0, -2.2, "the boatmen's landing", works.jetty([(0, 0), (6.6, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.7, start=True, seed=9))
-    P.put("Boat", -10.6, -11.0, -.20, -1.2, "a river boat", works.boat(5.2, 1.35, .52, rk.WOOD, "smooth", rk.FIBRE, seed=3))
+    P.put("Boat", -10.2, -10.6, -.04, -1.2, "a river boat", works.boat(5.2, 1.35, .52, rk.WOOD, "smooth", rk.FIBRE, seed=3))
     for i, (x, y, z, q) in enumerate(((-3.6, -6.6, 2.9, 1.2), (4.9, -3.2, UP+2.2, 2.6))):
         P.put("LampArm", x, y, z if i == 0 else z, q, "a bent withy for a lamp", lamp_arm() if i == 0 else None) if i == 0 else None
         if i == 0:
             P.lantern(f"lamp{i}", (x+.72*math.cos(q), y+.72*math.sin(q), z), q)
     p = t.point(-.72, UP+2.45, .30)
     P.lantern("lamp1", p, 0)
+    for k_ in (-.34, .34):          # two lamps by the white hall's doorway, for whoever goes in to gather
+        q_ = t.point(-2.75+k_, .72+2.15, .34)
+        b_ = t.point(-2.75+k_, .72+2.45, -.2)
+        rk.tube(M_ := mesh.Mesh(), [b_-q_, (b_-q_)*.45+(0, 0, .22), (0, 0, .02)], [.045, .034, .018], 7, rk.STRAND, rk.LIVE*.8, tip=True)
+        P.put("DoorWithyR" if k_ > 0 else "DoorWithyL", *map(float, q_), 0, "a withy for a lamp", M_)
+        P.lantern(f"door{int(k_ > 0)}", tuple(map(float, q_)), 0, light=k_ > 0)
+    RC = mesh.Mesh()          # red caps in tufts about the stems' feet
+    gr = rk.rng(83)
+    for x_, y_, n_ in ((-3.3, -4.6, 9), (-8.0, 5.0, 8), (-7.6, 7.4, 7), (3.2, -5.0, 8), (8.9, 4.0, 7), (-4.9, -2.6, 6)):
+        for i_ in range(n_):
+            a_, d_ = i_*2.4, .17*math.sqrt(i_)
+            fungus.toad(RC, (x_+d_*math.cos(a_), y_+d_*math.sin(a_), float(g(x_, y_))-.01), gr.uniform(.06, .17)*(1.5 if i_ == 0 else 1.), gr.uniform(.12, .32), False, (.03*math.cos(a_), .03*math.sin(a_)), 10, i_)
+    P.put("RedCaps", 0, 0, 0, 0, "red caps about the feet of the stems", RC)
     M = mesh.Mesh()
     decks.pole(M, t.point(-.72, UP+2.45, -.25), t.point(-.72, UP+2.52, .38), .04, .7, 5)
     P.put("LampPeg", 0, 0, 0, 0, "a peg for the lamp by the door", M)

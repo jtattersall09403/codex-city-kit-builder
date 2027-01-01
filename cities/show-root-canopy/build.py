@@ -192,7 +192,8 @@ def main(a):
         for k, m in P.items():
             if m.count > 40000:
                 print(f"OVER its cost: {k} {m.count:,} triangles")
-        cost.LIMITS["building"] = dict(cost.LIMITS["building"], triangles=90000)
+        for k in ("building", "model"):
+            cost.LIMITS[k] = dict(cost.LIMITS[k], triangles=90000)
     n = nif.write([dict(path=at/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big) for k, m in P.items() if k in fresh], TEX, rk.LOOKS)
     B = {}
     for k, m in P.items():

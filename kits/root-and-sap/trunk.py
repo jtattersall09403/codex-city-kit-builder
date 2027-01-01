@@ -28,6 +28,9 @@ class Trunk:
         s.ridge = ridge
         s.around = around or int(np.clip(round(2*math.pi*r/.40), 32, 72))
         s.cuts, s.M, s.jobs = [], mesh.Mesh(), []
+        s.near = s.around > 24          # seen from beside it: its bark is modelled; the trees of the background have it painted alone
+        h_ = np.random.default_rng([abs(int(seed)), 7])
+        s.burls = [(h_.uniform(-math.pi, math.pi), h_.uniform(.06, .8)*h, h_.uniform(.16, .34)*min(r, 2.6), h_.uniform(.05, .13)*min(r, 2.6)) for _ in range(9 if s.near else 0)]          # knots it closed over its lost boughs
 
     def lobe(s, a):
         a = np.asarray(a, float)
@@ -49,7 +52,11 @@ class Trunk:
         base = s.r*(1-s.taper*np.clip(z/s.h, 0, 1.15))
         fine = .5*np.sin(13*a+2.1*np.sin(z*.35+s.ph[0])+s.ph[1])+.5*np.sin(21*a+1.6*np.sin(z*.5+s.ph[2])+s.ph[3])
         swell = .05*np.sin(z*.7+s.ph[4]+2*np.sin(a+s.ph[5]))
-        return base*(1+swell*.5)+s.r*s.flute*s.ridge*(b-.6)*k+s.flare*b*low*k+(.030*s.r*fine+.034*min(s.r, 2.4)*s.furrow(a, zz))*s.ridge*(.35+.65*k)
+        knot = 0.
+        for a_, z_, w_, h_ in s.burls:
+            d = np.hypot(((a-a_+math.pi) % (2*math.pi)-math.pi)*s.r/w_, (z-z_)/(w_*1.5))
+            knot = knot+h_*(np.exp(-d*d)-.55*np.exp(-(d*2.6)**2))          # a ring of bark round a healed hollow
+        return base*(1+swell*.5)+s.r*s.flute*s.ridge*(b-.6)*k+s.flare*b*low*k+(.030*s.r*fine+(.060 if s.near else .034)*min(s.r, 2.4)*s.furrow(a, zz)+knot)*s.ridge*(.35+.65*k)
 
     def furrow(s, a, z):
         """The deep cracks of old bark: ridges that run up the trunk, part and join. -1 in a crack, up to .5 on a ridge."""
@@ -95,7 +102,7 @@ class Trunk:
         p = s.point(a, z+h*.45, -deep+.05)
         return dict(at=(float(p[0]), float(p[1]), float(z)), turn=a-math.pi/2, w=w, h=h, angle=a)
 
-    def window(s, a, z, w=.72, h=.95, deep=.22, frame=.07):
+    def window(s, a, z, w=.72, h=.95, deep=.26, frame=.11):
         s.cut(a, z, w+.04, h+.02)
         s.jobs.append(("window", a, z, w, h, deep, frame))
         p = s.point(a, z+h/2, .15)
@@ -114,7 +121,7 @@ class Trunk:
         zs = [-1.2, -.4, 0, .5, 1.1, 1.9, 2.9]
         z = 2.9
         while z < s.h-1.:
-            z += min(1.7, .9+z*.05)
+            z += min(1.7, .9+z*.05) if not s.near else min(.85, .48+z*.02)
             zs.append(z)
         Z = np.array([v for v in zs if v < s.h-.7]+[s.h])
         for i, (a, da, z0, z1) in enumerate(s.cuts):
@@ -223,7 +230,7 @@ class Trunk:
             over = half[-1]-t*k*(.32*w)+(0, 0, fr*.9)
             path = [half[0]+t*k*fr*1.1+c*fr*.5-(0, 0, .35 if kind != "window" else .10)]+[p+t*k*fr*.62*(1-i/10)+np.array([0, 0, fr*.62*i/10])+c*(.02+.03*math.sin(i*1.7+k)) for i, p in enumerate(half[1::2])]+[over+c*(.05+.05*(k > 0)), over-t*k*w*.42-(0, 0, fr*.2 if kind != "window" else .02)-c*.02, over-t*k*w*.62-(0, 0, .02 if kind == "window" else fr*3.)-c*fr*.9]
             path[-1] = path[-1]-c*.30          # its end goes into the bark
-            tube(M, spline(path, 15 if kind != "window" else 10), [fr*1.35, fr*1.02, fr*.95, fr*.8, fr*.45], 7 if kind != "window" else 5, STRAND, s.tint*(.78+.12*g.random()), tip=False)
+            tube(M, spline(path, 15 if kind != "window" else 10), [fr*1.35, fr*1.02, fr*.95, fr*.8, fr*.45], 7, STRAND, s.tint*(.78+.12*g.random()), tip=False)
 
     def torn(s, A, top):
         """The broken head: splinters of the wall standing round a dark hollow."""
@@ -234,6 +241,10 @@ class Trunk:
         g = s.g
         I = s.point(A, top-.12*g.random(n)-.05, -thick)
         I[-1] = I[0]
+        for i in range(34 if s.near else 8):          # long splinters that stood when the rest tore away
+            a = g.uniform(-3.1, 3.1)
+            p, l = s.point(a, float(s.rim(np.array([a]))[0])-.25, -thick*g.uniform(.1, .9)), s.jag*g.uniform(.25, .75)
+            tube(M, [p-(0, 0, .3), p+(0, 0, l*.5)+np.append(g.normal(0, .04, 2), 0), p+(0, 0, l)+np.append(g.normal(0, .09, 2), 0)], [.085, .055, .006], 4, s.inner, s.tint*g.uniform(.55, 1.), tip=True)
         D = s.point(A, np.full(n, s.h-1.5*s.jag-.6), -thick*1.7)
         loft(M, s.inner, O, I, .80, n=n, look=(0, 0, 1), uv=None)
         loft(M, s.inner, I, D, np.array([[.62]*3, [.22]*3]), n=n, look=("to", s.axis(s.h-2)))
@@ -335,7 +346,7 @@ def plates(M, P, r, n=26, seed=1, tint=rk.LIVE, keep=None, size=1.):
         o = g.random(2)
         U = np.stack([np.broadcast_to((t*l/2)[:, None], (7, 6)), B*r[k]], -1)/2.4+o
         col = tint*g.uniform(.50, .74)
-        sheet(M, STRAND, X, U, d, col)
+        sheet(M, rk.BARK, X, U, d, col)
         R = np.concatenate([X[0], X[1:, -1], X[-1, ::-1][1:], X[::-1, 0][1:]])
         D = np.concatenate([d[0], d[1:, -1], d[-1, ::-1][1:], d[::-1, 0][1:]])
         v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R, axis=0), axis=1))]

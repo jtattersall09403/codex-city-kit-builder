@@ -35,23 +35,48 @@ def bead(M, c, r, col, squash=1., long=1., n=6):
 
 
 def drop(M, p, long, g):
-    """One string with things on it, let down from p."""
+    """One string with things on it, let down from p: shells with their lips, teeth, split feathers, eggs blown and dyed, beads of clay and glass, no two of one size."""
     p = np.asarray(p, float)
     rk.wand(M, [p, p-(0, 0, long*.5)+(g.uniform(-.01, .01), g.uniform(-.01, .01), 0), p-(0, 0, long)], .005, row="rope", sides=3, col=.8)
-    z = .06
+    z = .05
     while z < long+.02:
-        k = int(g.integers(4))
-        c = p-(0, 0, z)
-        if k == 0:
-            bead(M, c, g.uniform(.028, .042), SHELL*g.uniform(.8, 1.1), .35, .9)
-        elif k == 1:
-            t = g.uniform(.06, .11)
-            tube(M, [c, c-(.008, 0, t*.5), c-(-.012, 0, t)], [.013, .010, .003], 5, STRAND, BONE*g.uniform(.85, 1.05))
-        elif k == 2:
-            bead(M, c, g.uniform(.018, .028), POD*g.uniform(.7, 1.2), 1., 1.5)
-        else:
-            bead(M, c, .012, np.array([.5, .85, .75])*g.uniform(.7, 1.2))
-        z += g.uniform(.07, .15)
+        k = int(g.integers(6))
+        c, a = p-(0, 0, z), g.uniform(0, 6.28)
+        e = np.array([math.cos(a), math.sin(a), 0])
+        if k == 0:          # a shell: ribbed, cupped, its lip pale
+            r = g.uniform(.026, .046)
+            t, q = np.linspace(-1.25, 1.25, 9), np.array([.06, .55, 1.])
+            o = np.cross(e, (0, 0, 1.))
+            rib = 1+.07*np.cos(t*14)
+            X = np.stack([c+e*(k_*r*rib*np.sin(t))[:, None]-np.array([0, 0, 1.])*(k_*r*1.15*rib*np.cos(t))[:, None]+o*(r*.42*np.sin(k_*math.pi*.8)+.0*t)[:, None] for k_ in q])
+            tone = np.array([(.62, .40, .30), (.95, .76, .62), (1., .97, .88)])*g.uniform(.8, 1.05)
+            for f_ in (1, -1):
+                sheet(M, STRAND, X+o*.001*f_, np.stack([np.broadcast_to(q[:, None]*.02+c[0], (3, 9)), np.broadcast_to(t*.01+c[1], (3, 9))], -1), np.broadcast_to(o*f_, X.shape), np.repeat(tone[:, None], 9, 1)*(1. if f_ > 0 else .7))
+            z += r*1.3
+        elif k == 1:          # a tooth or a claw
+            t = g.uniform(.07, .13)
+            tube(M, [c, c-(0, 0, t*.3)+e*.006, c-(0, 0, t*.7)+e*.004, c-(0, 0, t)-e*.016], [.011, .014, .010, .002], 7, STRAND, BONE*g.uniform(.85, 1.05))
+            rk.wand(M, [c+(0, 0, .006), c-(0, 0, .012)], .014, row="rope", sides=6, col=.55)
+            z += t
+        elif k == 2:          # a feather
+            l, o = g.uniform(.09, .15), np.cross(e, (0, 0, 1.))
+            q = np.linspace(0, 1, 6)
+            P = c-np.array([0, 0, 1.])*(q*l)[:, None]+e*(.02*q*q)[:, None]
+            w = np.array([.003, .014, .018, .017, .011, .002])
+            col = np.array([(.50, .42, .34), (.85, .80, .70), (.30, .36, .30)][int(g.integers(3))])
+            for f_ in (1, -1):
+                sheet(M, FIBRE.mat, np.stack([P-o*w[:, None], P+e*.002*f_, P+o*w[:, None]]), np.stack([np.broadcast_to(q*l/2+c[0], (3, 6)), np.broadcast_to(np.array([.70, .72, .74])[:, None], (3, 6))], -1), np.broadcast_to(e*f_, (3, 6, 3)), np.array([1., .5, .9])[:, None, None]*np.ones((1, 6, 1))*col)
+            z += l*.8
+        elif k == 3:          # an egg, blown
+            r = g.uniform(.020, .030)
+            bead(M, c-(0, 0, r), r, np.array([(1., .94, .82), (.92, .74, .56), (.72, .80, .74)][int(g.integers(3))])*g.uniform(.9, 1.), 1., 1.3, 9)
+            z += r*1.6
+        else:          # three or four beads together
+            for _ in range(int(g.integers(2, 5))):
+                r = g.uniform(.008, .016)
+                bead(M, p-(0, 0, z), r, np.array([(.95, .55, .30), (.40, .72, .62), (.90, .84, .70), (.34, .24, .18), (1., .74, .28)][int(g.integers(5))])*g.uniform(.75, 1.1), 1., .8, 7)
+                z += r*1.7
+        z += g.uniform(.02, .07)
 
 
 def charms(M, a, b, n=7, long=.45, seed=1, sag=.12):
@@ -342,7 +367,7 @@ def chimes(M, at, n=6, long=.7, r=.22, seed=1, col=(.42, 1.0, .78)):
         o = np.array([math.cos(a), math.sin(a), 0])*r
         l = long*g.uniform(.55, 1.2)
         rk.wand(M, [at, at+o-(0, 0, .5), at+o-(0, 0, .72)], .007, row="rope", sides=3, col=.8)
-        tube(M, [at+o-(0, 0, .72), at+o-(0, 0, .72+l)], [.034, .034], 8, STRAND, np.array(col)*g.uniform(.7, 1.1), tip=False)
+        tube(M, [at+o-(0, 0, .72), at+o-(0, 0, .72+l)], [r*.155, r*.155], 9, STRAND, np.array(col)*g.uniform(.7, 1.1), tip=True, round_=.15)
 
 
 def rolled(M, a, b, r=.11, dye="straw"):

@@ -5,181 +5,181 @@
   "sedge-lodge.jpg"
  ],
  "renders_sha": [
-  "b0297237fd6f96d289e562ea1887377ebfb5e5b78440439b2ff1e3b88adbeeaa"
+  "855d8c291d016f7fb0b449dc18474d7b44c547d685b6b571394184b9822f56a9"
  ],
  "whole": {
-  "says": "study fuller: stacks of baskets, rush bundles lying, reed hammocks, hung pot, deep reed thatch; ours bare floor, thin net hammock, streaked flat thatch, floor mats thin",
-  "score": 81
+  "says": "room, loom and hanging row well made; short in the thatch, hammocks, bed, hung pot, floor litter and mats",
+  "score": 82
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "lantern, reed thatch roof with lashed ribs, big tied sheaves of rush in green, tan, pale",
+   "shows": "lantern, tied sedge sheaves on a cord, reed thatch, ribs with rope lashings",
    "ours": [
     0,
     0,
-    2.8,
-    2.8
-   ],
-   "render": 1,
-   "there": "sheaves and leaf bunches on rails under thatch, lantern",
-   "says": "study crisp tied sheaves with fine stems; ours flat strips and leaf cards over streaked blurred thatch",
-   "score": 82
-  },
-  {
-   "square": "A2",
-   "shows": "row of dense sheaves on a rail, reed roof, ribs",
-   "ours": [
-    2.8,
-    0.5,
-    5.8,
+    2.6,
     3
    ],
    "render": 1,
-   "there": "row of sheaves and leaf bunches on rails",
-   "says": "study dense full sheaves in a tight row, layered reed thatch; ours thinner, gappier, flat",
-   "score": 81
-  },
-  {
-   "square": "A3",
-   "shows": "curved ribs, reed roof, lantern",
-   "ours": [
-    5,
-    0,
-    7.8,
-    3
-   ],
-   "render": 1,
-   "there": "ribs, thatch, sheaves, lantern",
-   "says": "study round ribs with rope lashings and coursed reeds; ours ribs sunk into the thatch, no lashings",
-   "score": 78
-  },
-  {
-   "square": "A4",
-   "shows": "tall slatted reed wall, diagonal braces, woven hat and mask",
-   "ours": [
-    7.5,
-    0.8,
-    10,
-    4.5
-   ],
-   "render": 1,
-   "there": "slat wall, braces, round plaited discs (masks not counted)",
-   "says": "study deep domed hats and tied slats; ours flat cartwheel discs that do not read as hats, few slat ties",
-   "score": 82
-  },
-  {
-   "square": "B1",
-   "shows": "slat wall, post lashing, stacked baskets, rolled reed mat",
-   "ours": [
-    0,
-    3.8,
-    2.5,
-    7.5
-   ],
-   "render": 1,
-   "there": "slat wall, rolled mats, sheaves, one basket, large jar",
-   "says": "study stack of four fine-woven baskets; ours one coarse basket and a smooth faceted jar",
+   "there": "lantern, sheaves and leaf bunches on a cord, thatch",
+   "says": "study richer: crisp fine-stemmed sheaves and coursed reeds with lashed ribs; ours flat strip sheaves, large leaf cards, streaked thatch with ribs sunk in it",
    "score": 83
   },
   {
-   "square": "B2",
-   "shows": "tall loom with warp threads and zigzag weaving, stool, trough of rushes, rushes bundle",
+   "square": "A2",
+   "shows": "row of dense tied sheaves, reed thatch, lashed ribs",
    "ours": [
-    2,
-    3.5,
-    5,
-    7.6
-   ],
-   "render": 1,
-   "there": "loom with zigzag weave, stool, rush basket",
-   "says": "loom near equal; study denser warp and a trough of rushes",
-   "score": 89
-  },
-  {
-   "square": "B3",
-   "shows": "hung woven fish traps, baskets of several sizes, rolled mat, hammock, bed with cloth",
-   "ours": [
-    4,
-    3.3,
-    7.6,
-    7.2
-   ],
-   "render": 1,
-   "there": "hung lattice traps, one basket, red slab, mat screen, bed pad",
-   "says": "study baskets of many sizes, reed hammock, bed with cloth; ours one basket, bare wall foot, an unreadable red slab, hollow pale traps",
-   "score": 66
-  },
-  {
-   "square": "B4",
-   "shows": "masks and hats on wall, hammock with rope fan, wicker screen",
-   "ours": [
-    6.4,
     3,
-    10,
-    7
+    0.3,
+    7,
+    3
    ],
    "render": 1,
-   "there": "net hammock, woven screen, discs, bed pad",
-   "says": "study slung reed hammocks with many cords and a wicker screen with relief; ours hammock a thin stringy net that barely reads, screen a flat printed panel",
-   "score": 72
+   "there": "row of sheaves and leaf bunches under thatch",
+   "says": "study richer: dense full sheaves in a tight row, layered reed thatch; ours thinner, gappier, flat strips, streaked thatch",
+   "score": 80
   },
   {
-   "square": "C1",
-   "shows": "bed, baskets, rush bundle, woven mats",
+   "square": "A3",
+   "shows": "lashed ribs, coursed reeds, lantern, sheaves",
    "ours": [
-    0,
     6.2,
-    3,
-    10
+    0,
+    8.8,
+    3
    ],
    "render": 1,
-   "there": "mats and planks, foot of jar and basket",
-   "says": "study bed, baskets and a tied rush bundle lying; ours mats and floor only",
-   "score": 75
-  },
-  {
-   "square": "C2",
-   "shows": "stool, trough, two thick woven mats with fringe",
-   "ours": [
-    2,
-    6.8,
-    5,
-    10
-   ],
-   "render": 1,
-   "there": "mat under stool, planks, straw bits",
-   "says": "study two thick fringed mats and a trough of rushes; ours one thin flat mat, bare planks",
+   "there": "lantern, ribs, sheaves, thatch",
+   "says": "study richer: round ribs proud of coursed reeds with rope lashings; ours ribs half sunk in the thatch with no lashings",
    "score": 81
   },
   {
-   "square": "C3",
-   "shows": "mat, strewn straw, rush bundle, fire bowl on stones with hung pot",
+   "square": "A4",
+   "shows": "reed wall with poles, woven hats (masks left)",
    "ours": [
-    4.3,
-    6.3,
-    7.3,
-    10
+    7.6,
+    1.8,
+    10,
+    5.2
    ],
    "render": 1,
-   "there": "fire bowl on stones, mat edge, planks",
-   "says": "study hung pot, rush bundle, thick strewn straw; ours no pot, bare floor, sticks as fire",
+   "there": "reed wall, woven discs, hammock end",
+   "says": "study richer: finely bound canes and woven domed hats; ours plain smooth slats with pegs and flat wheel discs",
+   "score": 86
+  },
+  {
+   "square": "B1",
+   "shows": "slat wall, roped post, stacked fine baskets, rolled mat",
+   "ours": [
+    0,
+    4,
+    2.4,
+    7.4
+   ],
+   "render": 1,
+   "there": "wall, roped post, rolled mats, sedge bundles; pot and baskets stand-ins",
+   "says": "wall, post and rolls nearly as rich; ours wall foot has less binding and grain",
+   "score": 89
+  },
+  {
+   "square": "B2",
+   "shows": "loom with zigzag mat, stool, trough of rushes",
+   "ours": [
+    2.1,
+    3.6,
+    4.4,
+    7.4
+   ],
+   "render": 1,
+   "there": "loom with zigzag mat and stool",
+   "says": "near equal; study has a denser warp, ours weave is coarser blocks",
+   "score": 92
+  },
+  {
+   "square": "B3",
+   "shows": "hung fish traps on a rail, baskets of many sizes, bed with cloth, hammock",
+   "ours": [
+    4.3,
+    3.2,
+    6.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "hung traps, basket, bare wall foot, red slab",
+   "says": "study richer: bed, hammock and traps with depth; ours no hammock or bed here, bare wall foot, an unreadable red slab, pale traps",
+   "score": 75
+  },
+  {
+   "square": "B4",
+   "shows": "two slung reed hammocks with cords, woven wicker screen",
+   "ours": [
+    6.1,
+    3.8,
+    8.4,
+    7.5
+   ],
+   "render": 1,
+   "there": "screen, net hammock, bed pad",
+   "says": "study two deep slung reed hammocks with many cords and a wicker screen in relief; ours a thin stringy net that barely reads and a flat printed panel",
    "score": 71
   },
   {
-   "square": "C4",
-   "shows": "fire bowl with pot, bed with folded blankets, mat with striped cloth",
+   "square": "C1",
+   "shows": "bed, baskets, tied rush bundle lying, fringed mats",
    "ours": [
-    5.7,
-    6,
-    10,
+    0,
+    6.3,
+    2.8,
     10
    ],
    "render": 1,
-   "there": "fire bowl, green bed pad, chest stand-in, mat",
-   "says": "study made-up bed, hung pot, wicker screen base; ours thin bare pad, no pot, empty floor (folded cloths and chest not counted)",
-   "score": 69
+   "there": "two thin mats on planks, no bundle",
+   "says": "study richer: tied rush bundle lying, shaggy mats, bed edge; ours thin flat mats and bare floor",
+   "score": 80
+  },
+  {
+   "square": "C2",
+   "shows": "two thick fringed mats, stool, trough",
+   "ours": [
+    1.5,
+    6.3,
+    4.6,
+    8.8
+   ],
+   "render": 1,
+   "there": "one long thin mat, stool",
+   "says": "study two thick fringed mats; ours one flat mat with a printed weave",
+   "score": 85
+  },
+  {
+   "square": "C3",
+   "shows": "fringed mat, strewn straw, fire bowl, hung pot",
+   "ours": [
+    4,
+    6.5,
+    6.9,
+    9.4
+   ],
+   "render": 1,
+   "there": "bare planks, fire bowl, stones",
+   "says": "study richer: thick fringed mat, strewn straw, hung pot; ours bare floor with a few sprigs, no pot",
+   "score": 74
+  },
+  {
+   "square": "C4",
+   "shows": "fire bowl, pot, made-up bed, wicker screen base, mat",
+   "ours": [
+    5.6,
+    5.6,
+    8.8,
+    8.8
+   ],
+   "render": 1,
+   "there": "fire bowl, screen, thin green pad, chest",
+   "says": "study made-up bed with timber frame and straw, hung pot, wicker screen base; ours thin bare pad, no pot or hanger, empty floor",
+   "score": 72
   }
  ],
- "whole_sha": "f66f49d787d32238d7f73f6fb5d5eab8b113fbba0c78556c086f61e5b98d3cf2"
+ "whole_sha": "85d4eb404a96359c21a280d8717fc2ed76d3c5be7826716ffd025765b9fea3d0"
 }

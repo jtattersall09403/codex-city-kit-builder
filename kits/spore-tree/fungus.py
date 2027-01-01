@@ -70,6 +70,15 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
     rr = np.stack([np.cos(tc), np.sin(tc), 0*tc], -1)
     for w_ in (1, -1):
         sheet(M, FLESH, H-rr*w_*-.012, np.stack([np.stack([0*l, l*.6, l])/2, np.broadcast_to(tc*R/2, (3, len(tc)))], -1), np.broadcast_to(rr*w_, H.shape), np.array([.7, .95, 1.15])[:, None, None]*np.ones((1, len(tc), 1))*PALE)
+    for i in range(n*3):          # and rags of it that never fell
+        j = int(g.integers(0, n*5))
+        f_, l_ = np.array([math.cos(tc[j]), math.sin(tc[j]), 0]), R*g.uniform(.03, .13)
+        s_, w_ = np.array([-f_[1], f_[0], 0]), R*g.uniform(.008, .022)
+        p_ = H[1, j]
+        q_ = np.linspace(0, 1, 5)
+        C_ = p_-np.array([0, 0, 1.])*(q_*l_)[:, None]+f_*(.10*l_*np.sin(q_*4+i))[:, None]
+        for v_ in (1, -1):
+            sheet(M, FLESH, np.stack([C_-s_*(w_*(1-q_*.85))[:, None], C_+s_*(w_*(1-q_*.85))[:, None]]), np.stack([np.stack([q_*l_/2]*2), np.stack([0*q_+i*.1, 0*q_+i*.1+.03])], -1), np.broadcast_to(f_*v_, (2, 5, 3)), PALE*g.uniform(.6, 1.05))
     k = np.linspace(0, 2*math.pi, 9)[:-1]
     M.hull(np.array([[c[0]+R*.93*math.cos(t), c[1]+R*.93*math.sin(t), c[2]+v] for t in k for v in (-.4*h, .0)]+[[c[0]+R*.5*math.cos(t), c[1]+R*.5*math.sin(t), c[2]+.75*h] for t in k]))
 
