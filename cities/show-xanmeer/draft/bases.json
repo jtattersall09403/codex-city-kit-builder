@@ -9398,19 +9398,6 @@
   ],
   "piece": "shaft_floor"
  },
- "ARGXanShelf2141": {
-  "model": "Argonia\\Xanmeer\\ARGXanShelf2141.nif",
-  "sig": "STAT",
-  "obnd": [
-   -77,
-   -31,
-   25,
-   77,
-   0,
-   106
-  ],
-  "piece": "shelf"
- },
  "ARGXanShelf28BA": {
   "model": "Argonia\\Xanmeer\\ARGXanShelf28BA.nif",
   "sig": "STAT",
@@ -9421,6 +9408,19 @@
    60,
    0,
    94
+  ],
+  "piece": "shelf"
+ },
+ "ARGXanShelf50B1": {
+  "model": "Argonia\\Xanmeer\\ARGXanShelf50B1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -31,
+   25,
+   77,
+   0,
+   122
   ],
   "piece": "shelf"
  },

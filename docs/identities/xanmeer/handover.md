@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave niche clear. Round four in pit.py increases shelf spacing. Redraw the diagonals and recheck the shelf brackets.
+**In hand** — QuarryCave round four inspection passed. New shelf model written. Verify matching layout and compare to the study next.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

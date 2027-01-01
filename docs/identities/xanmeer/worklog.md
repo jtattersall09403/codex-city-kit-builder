@@ -121,3 +121,4 @@
 - Sill and arch changes preserve furnishing clearances in QuarryCave.
 - Seven near models updated for the sill and intrados. The bedside crop now shows a continuous reveal.
 - The side view showed the stone brackets entering stacked bowls despite clean furnishing checks. Increased board pitch to 57 cm and placed all goods from the generated board heights. An assertion now keeps at least 4 cm above every stack. Zero room faults.
+- Scores 95, 96, 95 with no wrong squares. The earlier layout run read the new room record before its new shelf model was written. Discard that mixed run and check the full rebuild.

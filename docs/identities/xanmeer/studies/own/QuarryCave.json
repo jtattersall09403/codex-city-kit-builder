@@ -5,20 +5,20 @@
   "QuarryCave-the-bedside-niche.jpg"
  ],
  "renders_sha": [
-  "5471391934034e88ee8deb2326f9a96e7ea8bfef8b21e341085a4ba5900782d8",
-  "0a45a396215089765fe73542f2f92c6755bc03ed3b05e2f93403d1036ad6f549",
+  "76cb84cfcf62db0781a46a24ab95d5258ae7388376d664ed4e023912a89cd04f",
+  "2e61678b78e16914204c01446df5cfac47d90b9c13fd5da97deee74575a0fb27",
   "ffa9677f186e08bed2d946cd50478a10960597b367577cfbc98acc85ad719c13"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 96,
-   "says": "Carved cap, bound pier, recessed wall bays and used work and eating spaces match the study in detail. Some stacked goods clash with the shelf supports."
+   "score": 95,
+   "says": "The three stocked shelves, separate groups of tools and supplies, and dressed sleeping corner match the density of the study overall. The table has fewer small dishes and the wall under the tools is spare."
   },
   {
    "render": 2,
    "score": 96,
-   "says": "Worked planks, loose tools, stone chips, laden shelves and hanging stores give comparable depth and fullness. The end stacks need clearance."
+   "says": "The bench tools, deep shelves with accessible stacks at the ends, hanging stores, painted jars and bedside textiles give successive layers of detail while keeping the aisle clear."
   },
   {
    "render": 3,
@@ -44,7 +44,7 @@
   {
    "render": 1,
    "square": "A3",
-   "shows": "Pendant lamp under rock between two joists",
+   "shows": "Lamp beneath the rough ceiling with a timber behind and hanging supplies beyond",
    "wrong": [],
    "small": []
   },
@@ -74,18 +74,20 @@
   {
    "render": 1,
    "square": "B3",
-   "shows": "Three shelves of bottles, figures, dishes, food and textiles behind a set table",
-   "wrong": [
-    "The right shelf brackets sit in the upper bowl and on the folded cloth below. The lower left bracket also enters a stack of bowls."
-   ],
-   "small": []
+   "shows": "Three bracketed stone shelves carrying vessels, figures, food and folded cloth behind a table set for two",
+   "wrong": [],
+   "small": [
+    "The meal setting is sparse around the central bowl compared with the busy shelves."
+   ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Wall tools and coil between the shelf ends and a stocked niche, sacks below",
+   "shows": "Coil and hand tools hung between the shelves and an arched niche, with stone and sacks below",
    "wrong": [],
-   "small": []
+   "small": [
+    "The tools cluster near the top of the wall, leaving a bare patch above the sacks."
+   ]
   },
   {
    "render": 1,
@@ -141,7 +143,7 @@
   {
    "render": 2,
    "square": "A4",
-   "shows": "Hanging bundles recede along the ceiling above the end of a tool rack",
+   "shows": "Bundles hanging along the ceiling beams above the wall rack and bottles",
    "wrong": [],
    "small": []
   },
@@ -169,10 +171,8 @@
   {
    "render": 2,
    "square": "B4",
-   "shows": "Bottles and turtle figure over nesting dishes, painted jars beyond",
-   "wrong": [
-    "The stone bracket appears to rest inside the green-rimmed bowl, trapping the stack."
-   ],
+   "shows": "Shelf ends on stone corbels with nested bowls, bottles and two large patterned jars beyond",
+   "wrong": [],
    "small": []
   },
   {
@@ -192,17 +192,15 @@
   {
    "render": 2,
    "square": "C3",
-   "shows": "Saw and tools across planks with a stool beyond",
+   "shows": "Saw, small blade and fragments on the plank workbench beside a stool on a mat",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Folded goods beneath a shelf bracket, with spare blocks and woven sack in front",
-   "wrong": [
-    "The top fold of the cloth appears pinched under the bracket."
-   ],
+   "shows": "Folded cloth on the lowest shelf above stacked blocks and a woven sack",
+   "wrong": [],
    "small": []
   },
   {

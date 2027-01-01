@@ -9197,18 +9197,6 @@
 ],
 "radius": 363.4
 },
-"ARGXanShelf2141": {
-"triangles": 210,
-"sheets": [
-"XanDry"
-],
-"middle": [
--0.0,
--15.4,
-65.4
-],
-"radius": 88.2
-},
 "ARGXanShelf28BA": {
 "triangles": 140,
 "sheets": [
@@ -9220,6 +9208,18 @@
 68.9
 ],
 "radius": 66.0
+},
+"ARGXanShelf50B1": {
+"triangles": 210,
+"sheets": [
+"XanDry"
+],
+"middle": [
+-0.0,
+-15.4,
+73.1
+],
+"radius": 92.0
 },
 "ARGXanShelf56A3": {
 "triangles": 210,
