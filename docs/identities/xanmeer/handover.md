@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street revision two in street.py and fittings.py. Check records and draw again.
+**In hand** — Middle street ownlook 95. Close readings under way. Rebuild the pot opening in fittings.py and check the walk.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -52,7 +52,6 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 
 ## Other things owed
 
-- `tools/register.py check` names seven plants of the beds under the height of their kind: in `street.py`, `well-plant`, leafy and shrub need 0.65 m or more, and the range there starts at 0.45.
 - The progress pictures in `cities/show-xanmeer/progress` are of an earlier build, `idol-pit-12` has been read by no stranger, and many pieces are in no picture: `tools/handover.py check` lists them.
 - The fourteen door passages were last walked before the hall was rebuilt (`tools/explore.py show-xanmeer --all --pictures --walk`).
 - The branch is not merged into main: that waits for the finish.

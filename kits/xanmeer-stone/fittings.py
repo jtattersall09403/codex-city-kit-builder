@@ -102,7 +102,14 @@ def oven(w=1.25, d=1.0, h=.86, seed=1, courses=False):
                 for j in range(3):
                     block(m,(g*(w/2-.134),face*(d/2-.09),.216*j),(.27,.232,.218),
                           None,.028,'',R=R,rough=.07,tone=R.uniform(.72,.96))
-    m.solid((0, 0, h/2), (w, d, h)); m.top = h; return weather(m, damp=.35, green=.2)
+    # A pot stands on the rim. Leave the throat clear down to the ash.
+    m.solid((0,0,z1*.36),(w,d,z1*.72))
+    m.solid((0,-d/2+.15,z1/2),(w-.66,.24,z1))
+    m.solid((0,d/2-.14,(h-.15)/2),(w-.66,.22,h-.15))
+    for g in (-1,1):
+        m.solid((g*(w/2-.165),0,h/2),(.33,d,h))
+        m.solid((0,g*(d/2-.139),h-.075),(w-.66,.278,.15))
+    m.top = h; return weather(m, damp=.35, green=.2)
 
 
 def joists(w, d, step=.95, r=.15, seed=1, lines=None):

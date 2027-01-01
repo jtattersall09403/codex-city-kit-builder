@@ -371,7 +371,8 @@
    "pieces": "43 functions that take their sizes: outside 25, inside 3, fittings 15, and 14 furnishing groups",
    "take": "kits/xanmeer-stone/USE.md; the worked example is cities/show-xanmeer/street.py",
    "parts": [
-    "kits/xanmeer-stone/"
+    "kits/xanmeer-stone/",
+    "cities/show-xanmeer/furnish_check.py"
    ],
    "borrows": [
     {
@@ -662,6 +663,9 @@
    },
    "lends": [
     "`drown` puts any kit's piece under water"
+   ],
+   "parts": [
+    "kits/drowned-xanmeer/drowned.py"
    ]
   },
   {
