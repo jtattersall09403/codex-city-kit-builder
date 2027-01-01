@@ -206,8 +206,23 @@ def hall():
     for x_, y_, a_, L__, q in ((HW/2-.80, 3*U, math.pi/2, 2*U, 1), (HW/2+.80, 5*U, -math.pi/2, 2*U, 2), (HW/2-.8, 5*U-.02, 0., 1.6, 3), (HW/2+.8, 3*U+.02, math.pi, 1.6, 4)): P.put(ruins.ragged, (x_, y_, h+3.0), a_, L=round(L__, 3), seed=q)
     for x, y, q, n_ in ((3.2, 2.3, 7, 7), (9.6, 3.9, 8, 7), (5.4, 1.9, 9, 5), (7.2, 5.6, 10, 6)): HEAPS.append((x, y, 1.9, 1.4, n_, .30, q))      # chips and grit
     for x, y, w_, d_, q in ((4.6, 2.2, 3.4, 2.6, 1), (8.4, 2.4, 3.4, 2.4, 2), (2.4, 3.6, 2.6, 2.2, 3), (10.8, 2.6, 2.8, 2.6, 4), (6.4, 11.4, 3.6, 2.2, 5)): P.put(ruins.grit, (x, y, 0), q*.6, w=w_, d=d_, n=90, seed=q)
-    for x, y, q in ((HW/2-.95, 3.02*U, 5), (HW/2-.2, 3.02*U, 6), (HW/2-.6, 4.98*U, 7)): P.put(ruins.lianas, (x, y, h+3.0), 0., L=.9, drop=1.94, n=5, seed=q, curling=True)
-    for x, a_, q in ((HW/2-.92, -math.pi/2, 2), (HW/2+.92, math.pi/2, 4)): P.put(ruins.curtain, (x, (4.9 if a_ < 0 else 3.1)*U, h+3.0), a_, L=round(1.8*U, 3), drop=1.1, y=0., seed=q, tone=.8)
+    # Water follows the underside of a projecting course and collects
+    # at its nose. Several joints feed their own fine sprays of roots.
+    edge = ((.00,.34),(-.12,.23),(-.145,.07),(-.12,-.026),(.0,-.037),(.26,-.009))
+    for g in (-1,1):
+        for i,mid,length,seed in ((2,6.,1.65,7),(3,9.3,2.1,4),(4,4.9,2.2,1),(4,8.6,2.45,3)):
+            x = HW/2+g*(.80+(4-i)*(HW-1.60)/10)
+            y = mid+g*length/2+g*.38
+            yaw = -g*math.pi/2
+            foot = (x,y,h+.60*i-.02)
+            P.put(ruins.moss_skin,foot,yaw,L=length,way=edge,much=.49,thick=.036,seed=seed,ragged=True)
+            P.put(ruins.beard,(x-g*.048,y,h+.60*i+.012),yaw,L=length,long=.43,n=23,seed=seed)
+    for x,y,q in ((HW/2-.8,3.04*U,5),(HW/2+.2,3.04*U,6),(HW/2-.75,4.97*U,7)):
+        P.put(ruins.lianas,(x,y,h+2.96),0.,L=.64,drop=1.45,n=4,seed=q, curling=True)
+    for x,y,a,q in ((5.53,3.14,-.6,1),(7.36,3.48,1.24,4),(4.87,2.55,.72,3),
+                    (9.01,3.75,-.22,2),(8.72,2.14,.09,5),(5.52,10.67,1.24,6),
+                    (7.44,10.74,.55,4),(1.7,3.24,.2,3),(10.43,4.1,-.5,2)):
+        P.put(ruins.wash,(x,y,.004),a,seed=q)
     for k_, n_, x_, y_, a_, q_ in (('crates', 2, 2.02, .48, math.pi, 71), ('baskets', 2, 4.35, 2.95, .5, 72), ('sacks', 2, 3.2, .62, math.pi, 73), ('bales', 3, 11.9, 1.05, -math.pi/2, 74), ('wood', 4, 4.9, .55, math.pi, 75)): P.put(fittings.stock, (x_, y_, 0), a_, kind=k_, n=n_, seed=q_)      # the thieves' camp just inside the door
     P.put(fittings.reed_mat, (3.1, 1.75, .006), .15, w=2.0, d=1.0, seed=76); P.put(fittings.leaning, (HW, 2.6, 0), -math.pi/2, n=4, seed=7)
     P.put(relics.straw, (8.0, 2.75, .004), 1.25, seed=3)

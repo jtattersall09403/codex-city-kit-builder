@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall fourth revision in relics.py. Carved cargo, two compressed layers, loose reed edge and runner lashings fitted. Next roof seam growth and stone dust.
+**In hand** — IdolHall fourth round, damp joints and stone dust in pit.py and ruins.py. Run records, layout and redraw before blind inspection.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

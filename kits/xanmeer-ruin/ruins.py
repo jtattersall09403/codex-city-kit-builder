@@ -54,6 +54,28 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1., ledge
     hull(m, [(mid-half, .25, 0), (mid+half, .25, 0), (mid-half, deep*.9, h*.95), (mid+half, deep*.9, h*.95), (mid-half, deep+.6, 0), (mid+half, deep+.6, 0)]); return weather(m)
 
 
+def wash(w=1.8, d=.82, seed=1):
+    """Stone dust swept into a joint, centre on the floor. No solid."""
+    m = Mesh()
+    rng = np.random.default_rng(seed)
+    x,y = np.meshgrid(np.linspace(-1,1,27),np.linspace(-1,1,15))
+    z = .047*(.8-x*x-y*y)+rng.uniform(-.018,.014,x.shape)
+    p = np.stack([x*w/2,y*d/2,z],-1)
+    m.grid('XanRock',p,p[:,:,:2]/1.8,np.array((.69,.55,.41))*rng.uniform(.64,1.16,(*x.shape,1)))
+    for i in range(164):
+        u,v = rng.uniform(-.91,.91,2)
+        size = rng.uniform(.008,.024)+.064*rng.random()**6
+        centre = (u*w*.5,v*d*.5,max(0,.047*(.8-u*u-v*v))-.004)
+        angles = np.linspace(0,math.tau,7)
+        r = rng.uniform(.64,1.23,6)
+        a = np.r_[r,r[0]]
+        ring = np.column_stack([a*np.cos(angles),a*np.sin(angles)*.77,np.zeros(7)])
+        rock = np.stack([ring-(0,0,.37),ring*.72+(0,0,.29),ring*.19+(.12,.04,.57)])
+        q = centre+size*rock
+        m.grid(SLAB,q,q[:,:,:2]/1.3,rng.uniform(.5,1.15),smooth=False)
+    return m
+
+
 def grit(w=3., d=2., n=70, seed=1):
     """What the fall of great stones leaves on a floor: chips from a thumb's to a fist's size, thick near the middle, a few larger, their edges blunt with age. No solid: a foot does not feel it."""
     m = Mesh(); R = random.Random(f'grit{w}{d}{n}{seed}')
@@ -222,17 +244,17 @@ def lianas(L=3.6, drop=2.6, n=9, seed=1, curling=False):
     m = Mesh(); R = random.Random(f'lianas{L}{drop}{seed}'); S = look.BARK; tips = []
     if curling:
         for i in range(n):
-            x, d = L*(i+.5)/n, drop*R.uniform(.34,1.)
+            x, d = L*(i+.5)/n, drop*R.uniform(.3,.92)
             a = R.uniform(0,6.28)
             path = np.array([(x+.117*math.sin(7*t+a),.109*math.cos(6*t+a),.16-d*t)
                              for t in np.linspace(0,1,22)])
-            grown.root(m,path,R.uniform(.022,.044),.001,S,seed=41*seed+i,moss=.36)
+            grown.root(m,path,R.uniform(.014,.033),.0006,S,seed=41*seed+i,moss=.36)
             for j in (4,9,15):
-                fork = np.array([path[j]+(.14*math.sin(3*t)*(-1)**j,.14*math.sin(t*4),-d*.31*t)
+                fork = np.array([path[j]+(.085*math.sin(4*t)*(-1)**j,.093*math.sin(t*5),-d*.42*t)
                                  for t in np.linspace(0,1,10)])
-                grown.root(m,fork,.013,.001,S,seed=i*17+j)
+                grown.root(m,fork,.009,.0005,S,seed=i*17+j)
                 tips.append(fork[5])
-        grown.hang(m,tips,S,long=.33,seed=seed,each=2)
+        grown.hang(m,tips,S,long=.42,r=.004,seed=seed,each=4)
         return m
     for i in range(n):
         x, y, d = L*(i+.5)/n+R.uniform(-.2, .2), R.uniform(-.25, .25), drop*R.uniform(.35, 1.); q = R.uniform(-.3, .3); w = lambda t: (x+q*.6*t+.10*math.sin(5*t+i*2.1), y+q*.4*t+.09*math.sin(4.3*t+i*1.3), -d*t); grown.root(m, [(x, y, .3), *[w(t) for t in np.linspace(.1, 1, 9)]], R.uniform(.030, .062), .005, S, seed=seed*31+i, col=np.array((1., .95, .88))*R.uniform(.8, 1.1), sides=7)
@@ -258,7 +280,7 @@ def claw(h=3.7, lean=1.35, r=.46, seed=1):
     return weather(m, damp=.8, green=.35)
 
 
-PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw, grit, ragged, fallen)}
+PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw, grit, wash, ragged, fallen)}
 
 
 def _soft_bend(knots):
