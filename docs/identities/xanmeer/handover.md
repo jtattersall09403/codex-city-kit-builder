@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — First full build passed. WaterHall ownlook still short. Next, close both passage reveals in halls.py and link the main root across the ledge in ruins.py and temple.py. Export remains at the inherited commit.
+**In hand** — WaterHall passage returns built in halls.py. Next, main root and moss changes in ruins.py and temple.py, then regenerate records and views.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

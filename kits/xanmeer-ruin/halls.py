@@ -57,7 +57,7 @@ def gable(span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', seed=1)
     m.solid((span/2, .25, spring+rise/2), (span, .5, rise)); return m
 
 
-def passage(L=2*U, w=1.6, h=2.6, drop=0., kind='old', ends=(False, False), seed=1, worn=False):
+def passage(L=2*U, w=1.6, h=2.6, drop=0., kind='old', ends=(False, False), seed=1, worn=False, reveal=None):
     """A way through the stone along +y, its floor's middle at the origin, its last courses stepping in. drop: it goes down by that much, in steps. ends: a wall across its near or far end. worn: face a level run with eroded courses and carved corbels."""
     m = Mesh(); R = random.Random(f'passage{L}{w}{drop}{seed}'); mat = WALL[kind]; n = max(1, round(abs(drop)/.2)) if drop else 0; s = -drop/L if drop else 0.; Z = lambda y: s*y
     if n:
@@ -93,6 +93,25 @@ def passage(L=2*U, w=1.6, h=2.6, drop=0., kind='old', ends=(False, False), seed=
             face(w/2, h-1.10, .14, .31, 1.15, 'glyph')
             face(w/2-.20, h-.78, .29, .36, .91)
             face(w/2-.42, h-.40, .32, .40, 1.35)
+    if reveal:
+        # The host wall shows the outside of the jamb. Return it inside the
+        # passage, closing the back of the reveal down to a through sill.
+        clear, depth = reveal
+        if drop or not 0 < clear < w or not 0 < depth < L/2:
+            raise ValueError("a level passage needs a narrower opening at each end")
+        for sign in (-1, 1):
+            y = depth if sign < 0 else L-depth
+            block(m, (0, y+sign*depth/2, -.09), (w+.12, depth+.24, .115),
+                  None, .015, 'd', R=R, rough=.035)
+            for g in (-1, 1):
+                for i in range(3):
+                    z = (h-.07)*i/3
+                    width = (w-clear)/2+.18
+                    # Same lean as the door stones on the other side.
+                    lean = np.array([[1., 0., -g*.035], [0., 1., 0.], [0., 0., 1.]])
+                    block(m, (g*(clear/2+width/2-.035*z-.01), y, z),
+                          (width, .28, (h-.07)/3), lean, .032, '', R=R, rough=.045)
+            block(m, (0, y, h-.07), (w+.08, .34, .105), None, .026, 'u', R=R, rough=.04)
     return soot(m, -99)
 
 
