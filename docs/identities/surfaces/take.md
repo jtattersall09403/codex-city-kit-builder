@@ -9,7 +9,10 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Thatch** | `fibre.stock(NAME)` | `fibre.stock(NAME, coat=True)`, its sheet painted at 2048 through `strand.shag(c, h, s, a, straw, hem=strand.FINE)`. `thatch_roof` lays the ridge and the gables' rolls by itself. Age, mending and moss are arguments of `reed.coat`; `fine=False` for a roof nobody comes within 15 m of |
 | **Sacking** | `wares.sack`, `wares.pile`, bags of your own | `drape.sack`, `laid`, `stack`, over one sheet of `sheets/weave.py` |
 | **Beds, blankets, curtains, throws, cushions** | Functions of your own, slabs | `drape.bed`, `curtain`, `over`, `cushion`, in your people's dyes (`col=`, `stripes=`). It is the same sheet as the sacks: one draw |
-| **Hides** | A rectangle | `drape.hide` with a row of `sheets/beast.py`; `beasts.hide` stays right for a wall of bands |
+| **Hides** | A rectangle; a seam drawn as a flat zigzag | `drape.hide` with a row of `sheets/beast.py`; `drape.seam` where two are sewn together; `beasts.hide` stays right for a wall of bands |
+| **Furs** | A flat card with a spiked edge | `drape.fur(m, drape.lying(top, yaw, wide), F, ...)`, `F = pelt.stock(NAME)`, the sheet `pelt.pelt()` at 2048, two sided and cut out. Its colours are lit hard by a lamp: start at a quarter of what the hair should look like |
+| **Poles that cross** | `craft.wrap` both ways, which stands off the joint | `craft.crossing(m, at, a, b, see, ra, rb, FIBRE)`: as small as the joint, for what `wrap` costs |
+| **Thatch from below** | One bright straw colour | `cover.soffit(..., age=.9, shag=1.3, loose=.2)`: each bundle its own brown, blacker behind the laths and up to the ridge, tufts hanging from every course, for what the loose stalks cost. Its sheet from `strand.wattle(strand.Strand(twig=1.))`: straw as thick as a pencil, tumbled, black between |
 | **Roots, creepers, overgrowth** | Tubes laid on a wall, `hand.root_mass` | `grown.overgrow` for a stretch of wall, `grip` for one root, `spread` for a tree's foot, `hang` under a roof. Bark is `root.strand()`; `climber.Look(deep=.55)` keeps leaf close to the stone |
 | **Baskets** | `wares.basket`, lathed cones | `basketry.figured` in the pattern of your people's mat, `basketry.basket` for the coarse ones, with `wares.heap` in them |
 | **Ropes and ties** | `craft.bind`, as sleeves | Nothing to change: with `coat=True` on the rope's stock each tie slants, rides up and ends in a knot |
@@ -34,3 +37,5 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 **Velothi and Ayleid (built in Codex)** take the same: timber and joinery, cloth and bedding, hearths, and for Velothi roots and hides.
 
 **What caught the trial out, so that it does not catch you.** Look at `stock.py` for a name you already use before you add a stock. A blanket over the game's own pallet lies on that piece's real top, from `kits/core/furnish/table.json`, not on the boards. A glowing sheet (`embers`) goes in the list of sheets that give light where your painter saves them.
+
+**Stilt-reed and root-canopy can start from the trial itself.** All that was changed in their kits is in [trial/stilt-reed.diff](trial/stilt-reed.diff) and [trial/root-canopy.diff](trial/root-canopy.diff): merge main, `git apply --3way` the file, paint the sheets it names, build. Both built inside the cost limits. A few waivers in `materials.json` are marked as the trial's own; replace those with the cure or with your own reason.
