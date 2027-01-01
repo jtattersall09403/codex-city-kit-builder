@@ -35,7 +35,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-The crest and chimes have been changed and tested. Preserve the nine cleared spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+The crest, chimes and fringe have been changed and tested. The last joint export and reading are in progress. Preserve the nine cleared spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
 
 ## Rebuild and draw
 

@@ -43,6 +43,8 @@ def outside():
         P.put(f"AyGeminLips{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="edge"),x,y,z,a)
         P.put(f"AyGeminScales{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="top"),x,y,z,a)
         if h>.67:
+            if i not in (3,4,9,10,19,20,21,22,23):  # exposed crests dry first
+                P.put(f"AyGeminFern{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="fringe"),x,y,z,a)
             P.put(f"AyGeminTails{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="roots"),x,y,z,a)
     for i in range(13):
         k = i%5
@@ -160,6 +162,9 @@ EXPOSURE = dict(outside=.66, inside=2.05)
 
 
 CLOSE=dict(outside={
+    "below-the-bank": ((1.64,7.41,1.23),(4.89,4.21,1.08),35),
+    "the-right-shelf": ((-1.09,8.89,1.19),(-4.15,6.33,2.89),33),
+    "above-the-guides": ((-1.44,10.35,1.61),(-1.91,9.66,.048),30),
     "the-cords": ((.68,8.51,.63),(1.38,7.38,.02),29),
     "the-wash": ((-.65,10.32,1.24),(-2.26,9.14,.09),34),
     "the-runoff": ((1.96,8.46,1.69),(5.11,4.08,1.59),26),

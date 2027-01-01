@@ -41,11 +41,11 @@ def _veil(m,p,g,number,drop):
     cover=bays.m_cover(m)
     for i in range(number if len(p) else 0):
         a=p[i%len(p)]
-        w=g.uniform(.041,.175)
-        h=drop*g.uniform(.26,1.)
-        anchor=a+[g.uniform(-.061,.061),-.044,.011]
+        w=g.uniform(.019,.066)
+        h=drop*g.uniform(.19,.58)
+        anchor=a+[g.uniform(-.041,.041),-.014,.001]
         side=np.array([w,.012,0.])
-        roots.lock(cover,anchor-side,anchor+side,[g.uniform(-.12,.12),.15,-h],
+        roots.lock(cover,anchor-side,anchor+side,[g.uniform(-.24,.24),.18,-h],
                    "beard",bow=.062,N=(0,.97,.18),col=1.08)
         if i%3==0:
             roots._rosette(cover,g,anchor,g.uniform(.16,.43))
@@ -147,6 +147,8 @@ def strata(seed=0, wide=3., deep=2., high=1.3, tilt=.12, lip=False):
     p = np.array(rings)
     if lip=="roots":
         return hanging(p,seed,high)
+    if lip=="fringe":
+        return fringe(p,seed,high)
     if lip=="top":
         return shale(p,seed,high)
     if lip=="edge":
@@ -222,7 +224,7 @@ def ribs(sign, start, end):
         x = (1.17+.211*i+.14*np.sin(.94*y+.3)+.11*np.cos(.62*y))*np.clip((y-1.)/4.,.33,1.)
         x += .008*np.sin(13*y+phase)
         z = -.018+.016*np.sin(2*y+.33*i)-.076*np.clip(4.-y,0,1)+.007*np.cos(15*y+phase)
-        scale = 1.+.08*np.sin(17*y+phase)+.24*rise
+        scale = 1.+.08*np.sin(17*y+phase)+.24*rise-.11*(np.sin(33*y+phase)**14)
         tone = .245+.07*np.sin(4*y+phase)+.068*np.cos(17*y)+.09*rise
         rib = sweep(m,ORT,np.column_stack((sign*x,y,z)),ring,uv0=start+i,smooth=True,
                     caps=(True,True),col=tone[:,None]*(1.,.94,.66),scale=scale)
@@ -231,7 +233,7 @@ def ribs(sign, start, end):
             e = np.array([0,g.uniform(.04,.105),0])
             d = np.array([.037 if j==1 else -.037,0,-.084])
             a0 = rib[k,j]
-            cliff.card(c,a0-e,a0+e,d,"moss",col=.42,N=(0,0,1))
+            cliff.card(c,a0-e*.46,a0+e*.54,d*.62,"weed2",col=.36,N=(0,0,1))
     return m
 
 
@@ -532,11 +534,11 @@ def _ford_grit(m,g,x,y,z,r,moss):
             k = p[1,i]-.12*r*d
             cliff.card(cover,k-e,k+e,r*(1.24*d+(0,0,-.23)),"moss",
                        bow=.49*r,col=g.uniform(.31,.63),N=(0,0,1))
-            cliff.card(cover,k+e,k-e,r*(.35*d+(0,0,1.28)),"tuft",
+            cliff.card(cover,k+e,k-e,r*(.58*d+(0,0,1.21)),"weed2",
                        col=.47,N=(0,0,1))
 
 
-def _ford_toe(soil,sign,band):
+def _ford_toe(soil,sign,band,fine=False):
     """Undercut earth, with loose fans of gravel below each washed-out notch."""
     from stock import SILT
     m = Mesh()
@@ -562,6 +564,24 @@ def _ford_toe(soil,sign,band):
         tone.append(g.uniform(.64,1.18,6)*(.16,.27,.49,.58,.51,.22))
     p = np.array(rim)
     p[[0,-1],:,2] -= .26
+    if fine:
+        # Barycentric points on the actual sloping triangles, so that
+        # even a 12 mm flake picks up the shore under its centre.
+        for k in range(3,n-4):
+            for i in (1,2,3):
+                a,b,c=p[k,i],p[k+1,i],p[k+1,i+1]
+                if g.random()<.5:
+                    b=p[k,i+1]
+                x,y,z=g.dirichlet([1,1,1])@np.array([a,b,c])
+                t=g.uniform(.012,.048)
+                angle=g.uniform(0.,6.29)
+                u=np.arange(5)*math.tau/5+angle
+                dx=t*np.cos(u)
+                dy=t*.77*np.sin(u)
+                f=np.array([np.stack((x+dx*r,y+dy*r,z+0*dx+h*t+.29*dy),1)
+                            for r,h in ((.86,-1.3),(1.,.14),(.55,.62))])
+                _skin(m,f,g.uniform(.14,.61,(3,5)))
+        return rock_grain(m)
     colours = np.array(tone)[...,None]*(.179,.214,.145)
     m.grid(SILT,p,p[:,:,:2]/4,colours,back=sign<0)
     for j in range(18):
@@ -607,13 +627,6 @@ def _cord_silt(sign):
             for q,k in enumerate(g.choice(np.arange(1,8),4,replace=False)):
                 _ford_grit(m,g,sign*x[k]+g.uniform(-.024,.024),ys[k],mid[k],
                            g.uniform(.026,.059),q<2)
-            # Moss spreads up one flank of a cord from a trapped chip.
-            for k in (2,4,6):
-                a = p[k,2]-(0,0,.007)
-                e = np.array([0,.053,0])
-                side = sign if j%2 else -sign
-                cliff.card(bays.m_cover(m),a-side*e,a+side*e,
-                           (.109*side,0,.028),"moss",bow=.037,col=.49,N=(0,0,1))
     return m
 
 
@@ -621,6 +634,7 @@ def dress_ford(P,soil):
     """The low banks and deposits are visual dressing, clear of the spur."""
     for sign,side in ((-1,"West"),(1,"East")):
         for band in (0,1):
+            P.put(f"AyGeminGrit{side}{band}",lambda s=sign,b=band: _ford_toe(soil,s,b,True),0,0)
             P.put(f"AyGeminShoal{side}{band}",lambda s=sign,b=band: _ford_toe(soil,s,b),0,0)
         P.put(f"AyGeminSilt{side}",lambda s=sign: _cord_silt(s),0,0)
 
@@ -669,3 +683,39 @@ def outcrop(sign,foot=False):
         if j%4==0:
             roots._canopy(cover,g,p[4,2],size*.77)
     return rock_grain(m)
+
+
+def fringe(p,seed,high):
+    """Forked root hairs trail from thin horizontal seams of moss."""
+    import roots_ay as roots
+    g=bays.rng(f"fork hairs {seed}")
+    m=Mesh()
+    cover=bays.m_cover(m)
+    for j in range(4,15):
+        out=roots.direction((j+.5)*math.tau/36)
+        side=roots.direction((j+.5)*math.tau/36+math.pi/2)
+        a,b=p[11,j:j+2]
+        # Follow the rolled edge. Sink both ends in the rock.
+        t=np.linspace(0.,1.,8)
+        edge=a+np.outer(t,b-a)+np.outer(.17*np.sin(math.pi*t)-.073,out)
+        edge[:,2]+=.035*np.sin(8*t+j)
+        roots._root(cover,edge,g.uniform(.028,.074,len(t)),5,j,.72)
+        for k in (2,4,6):
+            start=edge[k]
+            h=g.uniform(.17,.93)*min(1.32,high)
+            run=g.uniform(-.31,.31)
+            line=start+np.outer(.19*np.sin(2.3*t)+.04*np.sin(9*t),out)
+            line+=np.outer(t*run+.046*np.sin(8*t),side)
+            line[:,2]-=t*h
+            roots._root(cover,line,g.uniform(.011,.026)*(1.-.88*t),4,k,.71)
+            if k==4:
+                roots._rosette(cover,g,start,g.uniform(.17,.37))
+            u=np.linspace(0.,1.,6)
+            fork=line[3]+np.outer(.067*np.sin(4*u),out)+np.outer(-run*.48*u,side)
+            fork[:,2]-=h*u*g.uniform(.25,.83)
+            roots._root(cover,fork,.014*(1.-.82*u),3,k,.68)
+            for q in (1,3,5):
+                e=side*g.uniform(.017,.055)
+                roots.lock(cover,line[q]-e,line[q]+e,line[q+2]-line[q],
+                           "beard",bow=.042,N=out,col=.83)
+    return m

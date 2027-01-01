@@ -4,6 +4,8 @@ Paired bands on each stone guide mark a place to step. A spur leads towards the 
 
 ![The two leaning rock faces and the guides running through shallow water](gemin-at-the-cleft.jpg)
 
+![Small root forks and chips following the split beds](gemin-shelf.jpg)
+
 ![Grit held by the raised guides](gemin-the-cords.jpg)
 
 ![The gravel lip along the crossing](gemin-the-wash.jpg)

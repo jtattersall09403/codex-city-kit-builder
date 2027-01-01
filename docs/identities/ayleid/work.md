@@ -769,3 +769,7 @@ Published the first 1,330-file Gemin build and checked each downloaded hash. The
 ### 02:16 UTC · Third outside reading
 
 The revised bank drew 93 overall and 91.27 over eleven squares. This supersedes the earlier pass. A4 at 84 showed strips, C4 at 88 exposed clean areas between loose chips and C3 at 89 showed moss laps across the cords. Removed the cross strips, split the long pendants into short, narrow forks, anchored pebbles in the actual triangles of the slope and left exposed high faces dry. The clean checkout of b3662c20f passed both the model build and project suite. No change to the room.
+
+### 02:21 UTC · Last bank pass before delivery
+
+The earlier measurement of 31 percentage points over 9 h 11 min gives about 3.38 points an hour. Since the 9 percent report at 00:47 the estimate is 5.3 points spent. This is an estimate, with a reserve for a full build, tests and verification. Chose a verified delivery of all six scenes over leaving one final geometry change without a matching export. The 132 tests and both Gemin routes passed again. Left the four drowned stair approaches clear. The final combined export is running.

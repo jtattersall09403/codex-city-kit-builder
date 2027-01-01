@@ -1140,7 +1140,8 @@ def test_orma_turn_leaves_a_smooth_apron_between_ribs(kit,radius):
 @pytest.mark.parametrize("sign",[-1,1])
 def test_gemin_ford_silt_stays_clear_of_the_crossing(kit,sign):
     import gemin_ay as g
-    for m in (g._cord_silt(sign),*(g._ford_toe(lambda x,y:.12*x,sign,i) for i in (0,1))):
+    for m in (g._cord_silt(sign),*(g._ford_toe(lambda x,y:.12*x,sign,i,fine)
+                                   for i in (0,1) for fine in (True,False))):
         assert m.count<=5100 and not m.hulls and not m.boxes
         for p,uv,tint,n in m.merged().values():
             assert all(np.isfinite(a).all() for a in (p,uv,tint,n))
