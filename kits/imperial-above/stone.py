@@ -244,7 +244,7 @@ def roundel(m, at, out, r, g):
 def seghead(m, x, z1, a, y=0., f=1, g=None, rise=.22, over=.30, n=9, mat='iwdress'):
     """A low arch of nine wedges over a door whose leaf is cut to it: its crown is at z1, and it covers the square corners of the hole behind."""
     g = g or rnd(3, 77); VV = np.linspace(0, math.pi, n+1); s = z1-rise
-    for i, (v0, v1) in enumerate(zip(VV, VV[1:])): key = i == n//2; voussoir(m, (x, s), (a, rise), v0+.008, v1-.008, over+g.uniform(-.015, .02)+.07*key, y, f, .07+g.uniform(0, .02)+.025*key, g.uniform(.80, 1.08)*WARM, g.uniform(0, 1), mat)
+    for i, (v0, v1) in enumerate(zip(VV, VV[1:])): key = i == n//2; voussoir(m, (x, s), (a, rise), v0+.008, v1-.008, over+g.uniform(-.015, .02)+.07*key, y, f, .07+g.uniform(0, .02)+.025*key, np.array(TONES[int(g.integers(5))][0])*g.uniform(.80, 1.08)*(np.array([.80, .96, .60]) if g.random() < .3 else 1), g.uniform(0, 1), mat)
 
 
 def brace(m, foot, out, reach=.85, drop=.95, w=.15, seed=0, col=.66, strap=True):
@@ -643,7 +643,7 @@ def milestone(seed=0):
     m.solid((0, 0, .5), (.46, .26, 1.1)); return T.tilt(m, 4, -5)
 
 
-def room(w, d, h, holes=None, finish='rose', seed=0, floor='iwflag', ceiling='beams', dado=1.0, skirt=True, step=.68, open_=(), well=None, proud=.25, col=.94, lay='x'):
+def room(w, d, h, holes=None, finish='rose', seed=0, floor='iwflag', ceiling='beams', dado=1.0, skirt=True, step=.68, open_=(), well=None, proud=.25, col=.94, lay='x', avoid=()):
     """A room from inside: four walls that look inward, a floor at z = 0, a ceiling of beams and boards at h. Its south-west corner is (0, 0). holes: {'n': [hole(x), ...]}, x from the left of somebody who looks at that wall.
     open_: sides left out (another room goes on there). well: (x0, y0, x1, y1) of floor that is not there. Doors and windows are as in `wall`; a window's glass lights it."""
     m = Mesh(); g = rnd(seed, 301); H_ = holes or {}; S = dict(n=((0, d), 0., w), e=((w, d), -math.pi/2, d), s=((w, 0), math.pi, w), w=((0, 0), math.pi/2, d))
@@ -664,7 +664,7 @@ def room(w, d, h, holes=None, finish='rose', seed=0, floor='iwflag', ceiling='be
     if finish == 'brick' and ceiling:
         for k, (at, yaw, L) in S.items():
             if k not in open_: m.add(dentils(Mesh(), L, h-.60, H_.get(k, ()), seed+ord(k)), (*at, 0), yaw)
-    if ceiling: beams(m, w, d, h, step, seed, clear=[(v['x'] if (k in 'n') else (w-v['x']), v['w']/2) for k in 'ns' for v in H_.get(k, ())] if w >= d else ())
+    if ceiling: beams(m, w, d, h, step, seed, clear=[(v['x'] if (k in 'n') else (w-v['x']), v['w']/2) for k in 'ns' for v in H_.get(k, ())]+list(avoid) if w >= d else avoid)
     from lite import weather
     import dataclasses
     return weather.apply(m, dataclasses.replace(T.CLIMATE, damp=.9, foot=.5, runs=.35), KINDS, foot=0., indoors=True)
@@ -675,9 +675,31 @@ def frame(d, h, w=.22, seed=0, col=.56, reach=1.05, drop=1.15):
     m = Mesh(); g = rnd(seed, 341)
     for k, (y, s) in enumerate(((w/2+.05, 1), (d-w/2-.05, -1))):
         block(m, (0, y, 0), (w+.14, w+.16, .40), arris=.045, seed=seed+k, skip='b', jag=.008, col=.96*WARM); block(m, (0, y, .40), (w+.07, w+.08, .07), arris=.025, seed=seed+k+4, skip='', col=WARM); craft.member(m, (0, y, .46), (0, y, h-.50), w, w, W, f'beam{k}', seed=seed+k, col=col*1.1, up=(0, 1, 0)); m.solid((0, y, h/2), (w+.1, w+.12, h))
-        p, q = np.array([0, y+s*w*.42, h-.50-drop]), np.array([0, y+s*(w*.42+reach), h-.47]); craft.member(m, p, q, w*.62, w*.74, W, 'beam1', seed=seed+k+2, col=col)
+        p, q = np.array([0, y+s*w*.42, h-.50-drop]), np.array([0, y+s*(w*.42+reach), h-.47]); mid_ = (p+q)/2+np.array([0, -s*.13, .13]); craft.bent(m, [p*(1-t)**2+2*mid_*t*(1-t)+q*t*t for t in np.linspace(0, 1, 7)], w*.62, w*.74, W, 'beam1', up=(1, 0, 0), arris=.022, seed=seed+k+2, col=col)
         for e in (p+(q-p)*.07, p+(q-p)*.92): [craft.turned(m, e+[sx*w*.30, 0, 0], (sx, 0, 0), [(0, .016), (.018, .014), (.022, .002)], W, 'beam0', 6, .9) for sx in (-1, 1)]
     craft.member(m, (0, -.08, h-.35), (0, d+.08, h-.35), w*1.15, .30, W, 'beam0', seed=seed+7, col=col); return m
+
+
+def passage(long=4.5, w=1.9, spring=1.75, seed=0, ribs=1.5, end='window'):
+    """A vaulted way in the thickness of a fort: walls of stone to the spring, a barrel of brick over it, a rib on piers at every `ribs` metres, flags underfoot. It runs along x from 0, its middle is y = 0; its near end
+    is open, for an arch in any wall; end: 'window' (barred, lit), 'niche', or None when it goes on."""
+    m = Mesh(); g = rnd(seed, 351); r = w/2; top = spring+r; n = 12
+    for s in (-1, 1): q = wall(long, spring+.02, .3, (), 'stone', seed=seed+s+2, foot=-.1, inner=False, clip=False); m.add(q, (0, r, 0) if s > 0 else (long, -r, 0), 0 if s > 0 else math.pi)
+    v = Mesh(); A = np.linspace(0, math.pi, n+1); X = np.linspace(0, long, max(2, round(long/1.4))+1)
+    for a, b in zip(A, A[1:]):
+        for x0, x1 in zip(X, X[1:]): T.facing(v, 'iwbrick', [(x0, r*math.cos(a), spring+r*math.sin(a)), (x1, r*math.cos(a), spring+r*math.sin(a)), (x1, r*math.cos(b), spring+r*math.sin(b)), (x0, r*math.cos(b), spring+r*math.sin(b))], (0, -math.cos((a+b)/2), -math.sin((a+b)/2)), [(x0/BAY, a*r/BAY), (x1/BAY, a*r/BAY), (x1/BAY, b*r/BAY), (x0/BAY, b*r/BAY)], .9)
+    faced(v, lambda P: (P[:, 0], np.arctan2(P[:, 2]-spring, P[:, 1])*r, r-np.hypot(P[:, 1], P[:, 2]-spring)), lambda s_, z_, d_: np.column_stack((s_, np.cos(np.asarray(z_)/r)*(r-np.asarray(d_)), spring+np.sin(np.asarray(z_)/r)*(r-np.asarray(d_)))), seed+5, tol=.03, brick=True); m.add(v)
+    for k, x in enumerate(np.arange(.35, long-.1, ribs)):
+        for s in (-1, 1):
+            z = 0.
+            while z < spring-.16: h = min(g.uniform(.26, .40), spring-.14-z); h = spring-.14-z if spring-.14-z-h < .14 else h; block(m, (x, s*(r-.07), z), (.34, .26, h-.006), arris=.035, jag=.006, seed=int(g.integers(999)), skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.82, 1.06)); z += h
+            block(m, (x, s*(r-.10), spring-.14), (.44, .36, .14), arris=.035, seed=k, skip='', col=WARM); m.solid((x, s*(r-.08), spring/2), (.34, .24, spring))
+        for f in (-1, 1):
+            q = Mesh(); N_ = 15; V = np.linspace(0, math.pi, N_+1); [voussoir(q, (0, spring), (r-.16, r-.16), v0+.006, v1-.006, .17, 0., 1, .165, np.array(TONES[int(g.integers(5))][0])*g.uniform(.84, 1.08), g.uniform(0, 1), back=.0) for v0, v1 in zip(V, V[1:])]; m.add(q, (x, 0, 0), f*math.pi/2)
+    flagged(m, [(-.05, -r), (long, -r), (long, r), (-.05, r)], 0., None, .86); m.solid((long/2, 0, -.15), (long+.1, w, .3))
+    if end:
+        q = wall(w+.1, top+.1, .3, [hole(w/2+.05, 'window', 1.15, .8, 1.2, lit=.9) if end == 'window' else hole(w/2+.05, 'niche', .95, .8, 1.15, glass=False)], 'stone', seed=seed+9, foot=-.1, inner=False, clip=False); m.add(q, (long, r+.05, 0), -math.pi/2)
+    return m
 
 
 def boarded(m, w, d, well, seed, lay='x'):

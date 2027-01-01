@@ -54,6 +54,7 @@ def outerstair(r=5.3, z0=0., z1=8.4, a0=-1.9, wide=1.15, turn=1, seed=0, loose=(
 
 def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, well=None, mat='iwbrick', thick=.95, last=False, hearth=None):
     """A round room from inside, its floor at z = 0. holes: (angle, kind) with kind door, window or slit. stair: (angle at its foot, angle at its head): treads let into the wall up to the next floor at `high`+.3. well: (a0, a1) of floor that is open for the stair below. last: its ceiling is whole."""
+    from stone import TONES
     m = Mesh(); g = rnd(seed, 411); K = dict(niche=(.36, 1.15, 2.02), door=(.60, 0., 2.12), window=(.42, 1.05, 2.15), slit=(.14, 1.1, 2.3), hearth=(.72, 0., 1.35)); ho = [(a, *K[k]) for a, k in holes]; n = 48; wide = 1.02
     T.ringwall(m, r, .9, high+.3, mat, True, holes=[h for h in ho if h[3] > .9], n=n, rows=2, col=.96); T.ringwall(m, r-.06, 0, .9, 'iwstone', True, holes=[(a, w, z, min(h, .91)) for a, w, z, h in ho if z < .9], n=n, col=.92)
     from stone import faced_round; faced_round(m, r-.06, -1, seed+5, tol=.03); mat == 'iwbrick' and faced_round(m, r, -1, seed+6, tol=.03, brick=True)
@@ -62,13 +63,13 @@ def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, wel
         if all(OFF(a, h[0])*r > h[1]+(.10 if h[1] > .7 else .34) for h in ho if h[2] < 1.): block(m, P(a, r-.02, .82), (TAU*r/30-.01, .26, .14), yaw=a+math.pi/2, seed=i, arris=.03, jag=.008, skip='', col=g.uniform(.82, 1.06)*WARM)
     for (a, k), h in zip(holes, ho):
         w, lo, hi = h[1:]; y = a+math.pi/2; d = P(a, 1, 0); t = np.array([-d[1], d[0], 0])
-        T.reveal(m, a, w, lo, hi, r-.07, r+thick*(.35 if k == 'door' else .34 if k == 'niche' else .85), 'iwstone', 0. if k == 'door' else w*.25, .88, 'iwglass' if k in ('window', 'slit') else None)
-        if k == 'niche': rb = r+thick*.34; T.facing(m, 'iwdress', [d*rb+t*q+[0, 0, z] for q, z in ((-w, lo), (w, lo), (w, hi), (-w, hi))], -d, [(q/BAY, z/BAY) for q, z in ((-w, lo), (w, lo), (w, hi), (-w, hi))], .8)
+        T.reveal(m, a, w, lo, hi, r-.07, r+thick*(.35 if k == 'door' else .34 if k == 'niche' else .85), 'iwstone', 0. if k == 'door' else 0. if k == 'niche' else w*.25, .46 if k == 'niche' else .88, 'iwglass' if k in ('window', 'slit') else None)
+        if k == 'niche': rb = r+thick*.34; T.facing(m, 'iwdress', [d*rb+t*q+[0, 0, z] for q, z in ((-w-.3, lo-.1), (w+.3, lo-.1), (w+.3, hi+.2), (-w-.3, hi+.2))], -d, [(q/BAY, z/BAY) for q, z in ((-w-.3, lo-.1), (w+.3, lo-.1), (w+.3, hi+.2), (-w-.3, hi+.2))], .40)
         if k == 'window': [m.beam('iwmetal', d*(r+.5)+t*q*w+[0, 0, lo], d*(r+.5)+t*q*w+[0, 0, hi], .03, .03, uvrow=(I.v('bar', 0), I.v('bar', 1))) for q in (-.5, 0, .5)]
         z = lo; j = 0
-        while z < hi-.05: hh = min(g.uniform(.26, .40), hi-z); hh = hi-z if hi-z-hh < .15 else hh; [block(m, d*(r+(.08 if k == 'door' else -.03))+t*q*(w+.10+.05*(j % 2))+[0, 0, z], (.22+.10*(j % 2), .46 if k == 'door' else .24, hh-.008), yaw=y, seed=j, arris=.03, jag=.008, skip='', col=g.uniform(.8, 1.08)*WARM) for q in (-1, 1)]; z += hh; j += 1
+        while z < hi-.05: hh = min(g.uniform(.26, .40), hi-z); hh = hi-z if hi-z-hh < .15 else hh; [block(m, d*(r+(.08 if k == 'door' else -.03))+t*q*(w+.10+.05*(j % 2)-.065*(k == 'door'))+[0, 0, z], (.22+.10*(j % 2), .46 if k == 'door' else .24, hh-.008), yaw=y, seed=j, arris=.03, jag=.008, skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.78, 1.06)*(np.array([.80, .96, .60]) if g.random() < .28 else 1)) for q in (-1, 1)]; z += hh; j += 1
         if k in ('door', 'niche'):
-            from stone import seghead; q_ = Mesh(); seghead(q_, 0, hi, w, 0., 1, g, rise=.22 if k == 'door' else w*.9); m.add(q_, P(a, r-.07, 0), a-math.pi/2)
+            from stone import seghead; q_ = Mesh(); seghead(q_, 0, hi, w-(.06 if k == 'door' else 0), 0., 1, g, rise=.22 if k == 'door' else w*.9); m.add(q_, P(a, r-.07, 0), a-math.pi/2)
         else: block(m, d*(r-.03)+[0, 0, hi], (2*w+.62, .26, .26), yaw=y, seed=5, arris=.035, skip='', jag=.01)
         lo > .3 and block(m, d*(r-.06)+[0, 0, lo-.12], (2*w+.42, .32, .12), yaw=y, seed=6, arris=.03, skip='')
     A = np.linspace(0, TAU, n+1); inside = lambda a: well and ((a-min(well)) % TAU) < abs(well[1]-well[0])
@@ -87,12 +88,12 @@ def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, wel
         for i in range(nu):
             a, b = a0+da*i, a0+da*(i+1); zt = h*i-.02; T.facing(under, 'iwstone', [P(a, rw, -.02), P(b, rw, -.02), P(b, rw, zt), P(a, rw, zt)], -P((a+b)/2, 1, 0))
         e_ = a0+da*nu; zt = h*(nu-1)-.02; T.facing(under, 'iwstone', [P(e_, rw, -.02), P(e_, r, -.02), P(e_, r, zt), P(e_, rw, zt)], np.array([-math.sin(e_), math.cos(e_), 0])*np.sign(da), None, .8)
-        from stone import faced, faced_round; faced_round(under, rw, -1, seed+9, tol=.03); ca, sa = math.cos(e_), math.sin(e_); sg = np.sign(da); faced(under, lambda P_: (P_[:, 0]*ca+P_[:, 1]*sa, P_[:, 2], (-P_[:, 0]*sa+P_[:, 1]*ca)*sg), lambda s_, z_, d_: np.column_stack((np.asarray(s_)*ca-np.asarray(d_)*sg*sa, np.asarray(s_)*sa+np.asarray(d_)*sg*ca, z_)), seed+10, tol=.01); m.add(under)
+        from stone import faced, faced_round; faced_round(under, rw, -1, seed+9, tol=.03, high=(h, h+1e-6), proud=(.010, .030)); ca, sa = math.cos(e_), math.sin(e_); sg = np.sign(da); faced(under, lambda P_: (P_[:, 0]*ca+P_[:, 1]*sa, P_[:, 2], (-P_[:, 0]*sa+P_[:, 1]*ca)*sg), lambda s_, z_, d_: np.column_stack((np.asarray(s_)*ca-np.asarray(d_)*sg*sa, np.asarray(s_)*sa+np.asarray(d_)*sg*ca, z_)), seed+10, tol=.01, high=(h, h+1e-6)); m.add(under)
         tops = [P(a0+da*(i+.5), r-wide+.07, h*(i+1)) for i in range(0, N-1, 2)]
         for p in tops: craft.turned(m, p, (0, 0, 1), [(0, .060), (.02, .056), (.04, .028), (.30, .021), (.33, .038), (.36, .040), (.39, .022), (.62, .021), (.65, .036), (.68, .022), (.86, .021), (.90, .030)], I, 'worn', 8)
         for p, q in zip(tops, tops[1:]):                                     # wrought scrolls between its posts, back to back
             e = q-p; o_ = craft.unit(np.array([*e[:2], 0.])); mid = (p+q)/2+[0, 0, .50]
-            for s_ in (-1, 1): V_ = np.linspace(.5, 2.75*math.pi, 15); R0 = .030+.0135*V_; craft.bent(m, [mid+o_*s_*(.105-.0+ra*math.cos(v)*.9)+[0, 0, ra*math.sin(v)*1.1+s_*.105*e[2]/max(.2, np.hypot(*e[:2]))] for v, ra in zip(V_, R0)], .016, .016, I, 'bar', up=np.cross(o_, (0, 0, 1)), arris=.002)
+            for s_ in (-1, 1): V_ = np.linspace(.5, 2.75*math.pi, 15); R0 = .026+.0146*V_; craft.bent(m, [mid+o_*s_*(.105-.0+ra*math.cos(v)*.9)+[0, 0, ra*math.sin(v)*1.1+s_*.105*e[2]/max(.2, np.hypot(*e[:2]))] for v, ra in zip(V_, R0)], .024, .020, I, 'bar', up=np.cross(o_, (0, 0, 1)), arris=.003)
         for p, q in zip(tops, tops[1:]): craft.member(m, p+[0, 0, .92], q+[0, 0, .92], .095, .070, WH, 'beam1', seed=int(p[2]*9), col=.66); rod(m, p+[0, 0, .345], q+[0, 0, .345], .014); rod(m, p+[0, 0, .665], q+[0, 0, .665], .014)
     if well: [block(m, P(a, r-.02, -.09), (.44, .26, .17), yaw=a+math.pi/2, seed=i, arris=.03, jag=.006, skip='', col=g.uniform(.82, 1.06)*WARM) for i, a in enumerate(np.arange(min(well)-.05, max(well)+.06, .43/r))]          # a course of stone where the two storeys meet
     if well:                                                                 # a rail at the edge of the well
