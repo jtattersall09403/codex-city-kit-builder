@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall fifth room record clean. Finish full build and draw four changed views for ownlook.
+**In hand** — WaterHall round five build complete. Check renders and fresh reviews next. Layout running.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

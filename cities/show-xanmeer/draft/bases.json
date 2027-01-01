@@ -961,19 +961,6 @@
   ],
   "piece": "cold_brazier"
  },
- "ARGXanCopingRoots1972": {
-  "model": "Argonia\\Xanmeer\\ARGXanCopingRoots1972.nif",
-  "sig": "STAT",
-  "obnd": [
-   -57,
-   -54,
-   -94,
-   88,
-   10,
-   39
-  ],
-  "piece": "coping_roots"
- },
  "ARGXanCopingRoots2ACE": {
   "model": "Argonia\\Xanmeer\\ARGXanCopingRoots2ACE.nif",
   "sig": "STAT",
@@ -3132,8 +3119,8 @@
   ],
   "piece": "flags"
  },
- "ARGXanFlags759C": {
-  "model": "Argonia\\Xanmeer\\ARGXanFlags759C.nif",
+ "ARGXanFlags8038": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlags8038.nif",
   "sig": "STAT",
   "obnd": [
    -3,
@@ -3483,14 +3470,14 @@
   ],
   "piece": "gable"
  },
- "ARGXanGableCBD1": {
-  "model": "Argonia\\Xanmeer\\ARGXanGableCBD1.nif",
+ "ARGXanGableCFE7": {
+  "model": "Argonia\\Xanmeer\\ARGXanGableCFE7.nif",
   "sig": "STAT",
   "obnd": [
-   26,
+   36,
    0,
    0,
-   998,
+   988,
    0,
    318
   ],
@@ -8800,19 +8787,6 @@
   ],
   "piece": "roots"
  },
- "ARGXanRootsC3FF": {
-  "model": "Argonia\\Xanmeer\\ARGXanRootsC3FF.nif",
-  "sig": "STAT",
-  "obnd": [
-   -78,
-   -83,
-   -16,
-   80,
-   52,
-   383
-  ],
-  "piece": "roots"
- },
  "ARGXanRootsCF93": {
   "model": "Argonia\\Xanmeer\\ARGXanRootsCF93.nif",
   "sig": "STAT",
@@ -9151,28 +9125,28 @@
   ],
   "piece": "scree"
  },
- "ARGXanSerpent5300": {
-  "model": "Argonia\\Xanmeer\\ARGXanSerpent5300.nif",
+ "ARGXanSerpent0943": {
+  "model": "Argonia\\Xanmeer\\ARGXanSerpent0943.nif",
   "sig": "STAT",
   "obnd": [
    -54,
    -113,
    0,
    54,
-   55,
+   53,
    322
   ],
   "piece": "serpent"
  },
- "ARGXanSerpent9519": {
-  "model": "Argonia\\Xanmeer\\ARGXanSerpent9519.nif",
+ "ARGXanSerpent76D4": {
+  "model": "Argonia\\Xanmeer\\ARGXanSerpent76D4.nif",
   "sig": "STAT",
   "obnd": [
-   -55,
+   -54,
    -113,
    0,
    54,
-   54,
+   52,
    322
   ],
   "piece": "serpent"
@@ -11036,6 +11010,19 @@
   ],
   "piece": "stock"
  },
+ "ARGXanStrangler5E56": {
+  "model": "Argonia\\Xanmeer\\ARGXanStrangler5E56.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -62,
+   -127,
+   205,
+   94,
+   350
+  ],
+  "piece": "strangler"
+ },
  "ARGXanSunBay2ACF": {
   "model": "Argonia\\Xanmeer\\ARGXanSunBay2ACF.nif",
   "sig": "STAT",
@@ -11634,19 +11621,6 @@
   ],
   "piece": "trail"
  },
- "ARGXanTrailF9B3": {
-  "model": "Argonia\\Xanmeer\\ARGXanTrailF9B3.nif",
-  "sig": "STAT",
-  "obnd": [
-   -71,
-   -66,
-   -69,
-   218,
-   69,
-   201
-  ],
-  "piece": "trail"
- },
  "ARGXanTripod9918": {
   "model": "Argonia\\Xanmeer\\ARGXanTripod9918.nif",
   "sig": "STAT",
@@ -11790,52 +11764,52 @@
   ],
   "piece": "vakka"
  },
- "ARGXanVault0592": {
-  "model": "Argonia\\Xanmeer\\ARGXanVault0592.nif",
+ "ARGXanVault23BB": {
+  "model": "Argonia\\Xanmeer\\ARGXanVault23BB.nif",
   "sig": "STAT",
   "obnd": [
    -23,
    0,
-   -3,
-   278,
+   -4,
+   279,
    1025,
    439
   ],
   "piece": "vault"
  },
- "ARGXanVault09F0": {
-  "model": "Argonia\\Xanmeer\\ARGXanVault09F0.nif",
+ "ARGXanVault2FF7": {
+  "model": "Argonia\\Xanmeer\\ARGXanVault2FF7.nif",
   "sig": "STAT",
   "obnd": [
    0,
    0,
-   -3,
+   -4,
    513,
    1025,
    336
   ],
   "piece": "vault"
  },
- "ARGXanVault9ADC": {
-  "model": "Argonia\\Xanmeer\\ARGXanVault9ADC.nif",
+ "ARGXanVault3A5B": {
+  "model": "Argonia\\Xanmeer\\ARGXanVault3A5B.nif",
   "sig": "STAT",
   "obnd": [
    0,
    0,
-   -3,
+   -4,
    385,
    1025,
    336
   ],
   "piece": "vault"
  },
- "ARGXanVaultC26C": {
-  "model": "Argonia\\Xanmeer\\ARGXanVaultC26C.nif",
+ "ARGXanVault9CF4": {
+  "model": "Argonia\\Xanmeer\\ARGXanVault9CF4.nif",
   "sig": "STAT",
   "obnd": [
    0,
    0,
-   -3,
+   -4,
    385,
    1025,
    336
