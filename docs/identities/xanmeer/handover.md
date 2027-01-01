@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall second round padding in relics.py, next solve the room and draw the result.
+**In hand** — IdolHall second reading in studies/own. Replace the repeated rectangular fragments on step_stone in pit.py, then draw the changed views.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -143,3 +143,4 @@
 - Give the offering figure a curved collar with individual beads and a rounded vessel fluted up to its lip. Crown ends now project in stone. The assembled figure is finite at 21872 triangles.
 - Make all twenty steps distinct and keep chips inside the planar top, clear of the chamfer. The fallen seats now lie at different angles. Set small offerings on the apron and side shelves and add rope and chips around the workers.
 - Replace the paper-thin sled mat and projecting reeds at close range with a compressed straw cushion and a sewn seam. Only the indoor sledge uses this version.
+- Second scores 94, 95, 95, 96, 94. Layout clear. The individual stone patterns differ now but each still has six rectangular chips. Cut scalene fragments instead and group them where the tread meets the riser.
