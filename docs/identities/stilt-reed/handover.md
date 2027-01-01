@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, The solved material check rejected adjusting tuft coordinates. The shared 31 cm bundle option passed instead with 33914 triangles and identical hulls in the new test. Next write all models and verify view cost.
+In hand, All models are written and the full cost check passes. The latest geometry and costs are recorded in draft and kits/register.json. Next draw the repaired rooms and exteriors and repeat the cold checks.
 
 ## For the lead
 

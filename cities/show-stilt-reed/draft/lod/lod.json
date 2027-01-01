@@ -2,7 +2,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x1.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdLakeLeg60x1_lod_0.nif",
-  "triangles": 270
+  "triangles": 266
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x0.nif",
@@ -12,7 +12,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x3.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdLakeLeg60x3_lod_0.nif",
-  "triangles": 270
+  "triangles": 266
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x2.nif",
@@ -25,29 +25,14 @@
   "triangles": 217
  },
  {
-  "model": "Argonia\\StiltReed\\ARGSrdLakeSaltHouse.nif",
-  "lod": "Argonia\\StiltReed\\ARGSrdLakeSaltHouse_lod_0.nif",
-  "triangles": 2442
- },
- {
   "model": "Argonia\\StiltReed\\ARGSrdLakeInkHouse.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdLakeInkHouse_lod_0.nif",
-  "triangles": 2562
- },
- {
-  "model": "Argonia\\StiltReed\\ARGSrdLakeSailHouse.nif",
-  "lod": "Argonia\\StiltReed\\ARGSrdLakeSailHouse_lod_0.nif",
-  "triangles": 2447
+  "triangles": 2577
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdLakeReedHouse.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdLakeReedHouse_lod_0.nif",
-  "triangles": 2465
- },
- {
-  "model": "Argonia\\StiltReed\\ARGSrdLakePearlHouse.nif",
-  "lod": "Argonia\\StiltReed\\ARGSrdLakePearlHouse_lod_0.nif",
-  "triangles": 2554
+  "triangles": 2486
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdLakeAleHouse.nif",
@@ -377,7 +362,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdStiltHall.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdStiltHall_lod_0.nif",
-  "triangles": 3613
+  "triangles": 4241
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdDeckSquare.nif",
@@ -417,7 +402,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdVillaDry.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdVillaDry_lod_0.nif",
-  "triangles": 1773
+  "triangles": 2014
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdCornerPost.nif",
@@ -532,7 +517,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdSlip.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdSlip_lod_0.nif",
-  "triangles": 440
+  "triangles": 468
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_RigA.nif",
@@ -547,7 +532,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_Slip2.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_Slip2_lod_0.nif",
-  "triangles": 419
+  "triangles": 447
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_WrackE0.nif",
