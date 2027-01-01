@@ -4,7 +4,7 @@ DRESSED=1 adds the explorer props indoors and outdoors. Run record.py and export
 Requires g++, libembree4.so.4 and the workshop's Python environment.
 """
 import ctypes as ct
-import importlib
+import importlib.util
 import math
 import os
 from pathlib import Path
@@ -230,7 +230,11 @@ def lighting(P, hour, inside, eye, aim):
 
 def main(scene,side="outside",*want):
     start = time.monotonic()
-    M = importlib.import_module(scene)
+    # Keep the scene out of the explorer's import namespace. Its own
+    # library.py supplies the measured stand-ins for every scene.
+    spec = importlib.util.spec_from_file_location("ay_scene_"+scene, Path(__file__).with_name(scene+".py"))
+    M = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(M)
     cameras = {**M.VIEWS[side], **getattr(M,"CLOSE",{}).get(side,{})}
     views = {k.replace(" ","-"):v for k,v in cameras.items()}
     inside = side != "outside"

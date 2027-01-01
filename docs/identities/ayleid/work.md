@@ -917,3 +917,7 @@ Chromium passed both Gemin door directions. The latest exterior reading cleared 
 ### 14:34 UTC · Rear colonnade
 
 The shorter seat roots and fluted fracture cleared two more views. A ray through the floating brown tuft in the rear view hits AyColumn2.6Rim2 at 9.55 m, above the foot and below the knot collar. The slope of the foot leaves the weed exposed. Keep upright weeds on the collar only. Test a duller shaft with broken wet patches following the facets. The 10 of 13 reading describes the trial before these last changes. Keep the joint export isolated while checking this version.
+
+### 14:45 UTC · Passage and reading floor
+
+All Gemin bank views now clear. The jambs remain at 89 and 93 with pits streaking around the return. Test turning the beds across the split. During the library inspection Python resolved the Explorer’s library module to our scene of the same name. Load the scene by its own path under a distinct name, so Explorer can draw loose goods at their recorded poses. Exercised the two layouts in the same process and counted 19 loose stand-ins on ReadingFloor and 48 in BookTunnels. The 25 outside views cover the banks, paths, press, galleries, jamb, ribs and broken sections, with one close view per distinct finish.

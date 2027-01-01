@@ -32,7 +32,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
 | [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
-| [gemin](studies/close/gemin.json) | 93 | 91.82 | The shelf trial now clears 11 of 16. Rework the inner jambs, wet ledges and far edge of the shingle. |
+| [gemin](studies/close/gemin.json) | 93 | 91.82 | The shelf and wet ledges now clear. The two entrance views still show stretched grain. 14 of 16 passed. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 95 | 95.83 | Passed both checks after the grip, rail and bed changes. The guide nicks and channel grain remain minor details. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
@@ -96,7 +96,7 @@ Each new reading replaces the previous result in the table above. Each space mus
 | [SculptorsCourt](studies/own/SculptorsCourt.json) | 19 / 26 | 76 | at the ankle, at the runnel, in the niche, silver work, stone lock, the fallen, water jars |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 11 / 16 | 86 | the way out, under the slabs, root hairs, the crust, tilted courses |
+| [gemin](studies/own/gemin.json) | 14 / 16 | 89 | the way out, under the slabs |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
 | [theatre](studies/own/theatre.json) | 10 / 13 | 93 | from the stage, from behind, along the seats |
 
