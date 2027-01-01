@@ -196,11 +196,11 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
                     w_ = np.hypot(*(q-p))/nb
                     craft.member(m, V(*c_, z0)+out_, V(*(c_+(q-p)/nb*R_.uniform(-.05, .05)), z0+top_)+out_, w_*R_.uniform(.90, 1.0), R_.uniform(.085, .115), CHAR if burnt_ else DARK, R_.choice(works.BOARDS), up=(*o[:2], 0), arris=.018, col=R_.uniform(.8, 1.) if burnt_ else np.array([.98, .84, .72])*R_.uniform(.75, 1.), seed=seed+k*7+b_, ends=(False, high-top_ > .02))
             else:
-                cover.withy(m, p, q, z0, z0+high, WATTLE, col=np.asarray(who.tint)*wash*(1.12, .98, .84), seed=seed+k)
-                for z_ in np.arange(.16, high-.05, .23) if inside else ():          # thicker withies in and out of it
-                    e_ = R_.uniform(.010, .026)
-                    P_ = [V(*(p+(q-p)*t_), z0+z_+R_.uniform(-.015, .015))-V(*o[:2], 0)*d_ for t_, d_ in ((0, .012), (.33, .012+e_), (.66, .012+.026-e_), (1, .012))]
-                    craft.rope(m, P_, R_.uniform(.010, .014), REED, "bark", sides=3, tail=False, col=np.asarray(who.tint)*R_.uniform(.62, 1.05))
+                if inside:          # lined with stitched cane: it is looked at from two steps away
+                    import handworn
+                    handworn.lining(m, p, q, z0, z0+high, o, col=np.asarray(who.tint)*wash*(1.15, 1.06, .96), seed=seed*9+k)
+                else:
+                    cover.withy(m, p, q, z0, z0+high, WATTLE, col=np.asarray(who.tint)*wash*(1.12, .98, .84), seed=seed+k)
                 for z_ in (.10, .5, .92):          # the lath that holds it, tied at both ends
                     d_ = o*(-.022 if inside else .022)
                     works.pole(m, V(*(p-u*.03), z0+high*z_)+d_, V(*(q+u*.03), z0+high*z_)+d_, .014, who.wood, sides=5, col=.9, seed=seed+k, taper=1., caps=(False, False))
@@ -741,7 +741,7 @@ def inside(h, floor=True):
         for k, f in (("SrDark", .52), ("SrWood", np.array([.24, .22, .22]))):
             if k in m.parts:
                 m.parts[k] = [(P, U, C*f, N) for P, U, C, N in m.parts[k]]
-        for k, lost in (("SrReed", .62), ("SrWattle", .50)):
+        for k, lost in (("SrReed", .62), ("SrWattle", .50), ("SrBlind", .30)):
             if k in m.parts:
                 m.parts[k] = [(P, U, C*np.clip(.98-lost*P[..., 2:3]/top_, .16, 1.), N) for P, U, C, N in m.parts[k]]
     return m

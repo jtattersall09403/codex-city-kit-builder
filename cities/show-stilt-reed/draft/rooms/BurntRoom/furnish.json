@@ -16,12 +16,13 @@
   "ARGSrdDBurntRoomSticks": "dressing, part of the building: split props tied for the fire 9, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomTub": "dressing, part of the building: the quenching tub 10, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomHerbs": "dressing, part of the building: herbs 11, tied, sewn or pegged where it is",
-  "ARGSrdHungHerb0": "dressing, part of the building: herb 0, tied, sewn or pegged where it is",
-  "ARGSrdHungGourd1": "dressing, part of the building: gourd 3, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 3, tied, sewn or pegged where it is",
+  "ARGSrdHungOnion1": "dressing, part of the building: onion 1, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
-  "ARGSrdHungHerb1": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
+  "ARGSrdHungOnion0": "dressing, part of the building: onion 4, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomHerbsCords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomOre": "dressing, part of the building: black glass warming in the coals 13, tied, sewn or pegged where it is"
+  "ARGSrdDBurntRoomApron": "dressing, part of the building: his apron, on its nail 13, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomOre": "dressing, part of the building: black glass warming in the coals 14, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -56,8 +57,8 @@
    },
    "why": "one bowl each",
    "pose": [
-    -1.821,
-    0.328,
+    -1.831,
+    0.358,
     0.0,
     1.571
    ],
@@ -75,8 +76,8 @@
    "why": "his",
    "user": "the glass-splitter",
    "pose": [
-    -1.059,
-    0.328,
+    -1.069,
+    0.358,
     0.0,
     1.571
    ],
@@ -94,7 +95,7 @@
    "why": "water: a hot flake goes in it",
    "pose": [
     1.387,
-    1.479,
+    1.477,
     0.0,
     0.0
    ],
@@ -128,13 +129,13 @@
    "put": {
     "hung": "e",
     "in": "zone:A",
-    "along": 0.28,
+    "along": 0.52,
     "height": 1.55
    },
    "why": "tongs and wedges",
    "pose": [
-    2.158,
-    0.922,
+    2.26,
+    -0.938,
     1.242,
     4.712
    ],

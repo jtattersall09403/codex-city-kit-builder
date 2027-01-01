@@ -618,34 +618,34 @@
    "what": "BurntRoom: herbs 11"
   },
   {
-   "id": "stilt-reed/4894dae86b32230b",
-   "mesh": "ARGSrdHungHerb0",
+   "id": "stilt-reed/26ff808a9ad71bb3",
+   "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.9793,
-    0.0353,
+    0.9926,
+    0.0394,
     2.24
    ],
-   "yaw": 2.958472,
+   "yaw": 1.096971,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 11: herb 0"
+   "what": "BurntRoom: herbs 11: fish 0"
   },
   {
-   "id": "stilt-reed/3f2bb9f7d7111c59",
-   "mesh": "ARGSrdHungGourd1",
+   "id": "stilt-reed/713bee3fee85cbf9",
+   "mesh": "ARGSrdHungOnion1",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.2022,
-    0.1043,
+    1.1612,
+    0.0916,
     2.24
    ],
-   "yaw": 2.461514,
+   "yaw": 2.565237,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 11: gourd 1"
+   "what": "BurntRoom: herbs 11: onion 1"
   },
   {
    "id": "stilt-reed/d473f40dd614406c",
@@ -653,44 +653,44 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.3501,
-    0.15,
+    1.3785,
+    0.1588,
     2.24
    ],
-   "yaw": 5.450197,
+   "yaw": 0.364315,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
    "what": "BurntRoom: herbs 11: herb 2"
   },
   {
-   "id": "stilt-reed/5e1704735e40745a",
-   "mesh": "ARGSrdHungGourd1",
+   "id": "stilt-reed/a1670c0aef674f9d",
+   "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.5563,
-    0.2138,
+    1.4947,
+    0.1948,
     2.24
    ],
-   "yaw": 5.539276,
+   "yaw": 6.22929,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 11: gourd 3"
+   "what": "BurntRoom: herbs 11: fish 3"
   },
   {
-   "id": "stilt-reed/5cb4b65982fa7fe0",
-   "mesh": "ARGSrdHungHerb1",
+   "id": "stilt-reed/ef7942029ec872ec",
+   "mesh": "ARGSrdHungOnion0",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.666,
-    0.2477,
+    1.6641,
+    0.2472,
     2.24
    ],
-   "yaw": 1.696289,
+   "yaw": 1.355424,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 11: herb 4"
+   "what": "BurntRoom: herbs 11: onion 4"
   },
   {
    "id": "stilt-reed/768e7e512a1a8576",
@@ -708,7 +708,22 @@
    "what": "BurntRoom: its cords 12"
   },
   {
-   "id": "stilt-reed/76044d704f3ed020",
+   "id": "stilt-reed/40c9c88a34d09d41",
+   "mesh": "ARGSrdDBurntRoomApron",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.28,
+    -1.76,
+    1.62
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: his apron, on its nail 13"
+  },
+  {
+   "id": "stilt-reed/cd7c69eba27b3f37",
    "mesh": "ARGSrdDBurntRoomOre",
    "type": "STAT",
    "slot": null,
@@ -720,7 +735,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: black glass warming in the coals 13"
+   "what": "BurntRoom: black glass warming in the coals 14"
   }
  ]
 }

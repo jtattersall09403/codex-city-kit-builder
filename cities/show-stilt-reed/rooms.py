@@ -8,6 +8,8 @@ from room import Room
 import dress
 import hang
 import gallery
+import handworn  # noqa: E402
+import handworn
 import harbour
 import spike
 import steps
@@ -551,7 +553,7 @@ def HullHouse():
     r.held("stool", "stool", "seat", A("table", "back", .1), "for the guest", user="a guest")
     r.held("lamp", "hanging lantern", "light", dict(over="table", where=[.5, .5], foot=1.95), "it swung over the same table at sea")
     r.held("lamp-b", "hanging lantern", "light", O(.30, .5, "B", foot=1.95), "in the bow")
-    r.held("rope", "rope coil", "store", A("net-bed", "right" , .1), "hauling line")
+    r.held("rope", "rope coil", "store", A("net-bed", "front", .1), "hauling line")
     r.held("rib", "strongbox", "store", dict(on="h-6"), "the ship's own: nobody has the key")
     r.held("crates", "crate", "store", dict(fills="h-7"), "sheaves and pins")
     r.held("jars", "murk jar", "store", dict(fills="h-8"), "tar")
@@ -578,14 +580,14 @@ def BurntRoom():
     r.zone("A", (-2.3, -1.7, 0), (2.3, 1.7, 2.7))
     r.windows(h, light=(.52, .64, .92))
     r.built("berth", "berth", "BunkBurnt", lambda: gear.bunk(2.05, .92, 1, BURNER, 5), (1.15, -1.25, 0), math.pi, (2.05, .92, .28), lie=.28)
-    r.built("hearth", "hearth", "HearthBurnt", lambda: riverside.firebasin(1.1, .85, 8, BURNER), (-1.55, -1.15, 0), math.pi, (1.1, .85, 1.2), use="cook")
+    r.built("hearth", "hearth", "HearthBurnt", lambda: handworn.smithfire(1.1, .85, 8), (-1.55, -1.15, 0), math.pi, (1.1, .85, 1.2), use="cook")
     r.built("bench", "top", "BenchGlass", lambda: gear.bench_(1.5, .6, .84, BURNER, "shell"), (1.95, .75, 0), -math.pi/2, (1.5, .6, .84))
     r.held("chest", "small chest", "container", W("s", .50), "the family's", contents="household", owner="the smith's family", lock=1)
     r.held("table", "small table", "table", W("w", .62), "one bowl each")
     r.held("stool", "stool", "seat", A("table", "front", .06), "his", user="the glass-splitter")
     r.held("jar", "wide jar", "store", W("n", .90), "water: a hot flake goes in it")
     r.held("lamp", "hanging lantern", "light", O(.62, .5), "over the table")
-    r.held("board", "smith's tool board", "dressing", H("e", .28, 1.55), "tongs and wedges")
+    r.held("board", "smith's tool board", "dressing", H("e", .52, 1.55), "tongs and wedges")
     r.held("wood", "short firewood", "store", W("w", .92), "mine props, the last of them")
     r.held("token", "narrow rail for tokens and cords", "dressing", H("s", .52, 1.6), "a cord for each who went down")
     r.goods("glass", dict(on="bench"), "for sale", ["obsidian", "hammer", "blade", "charcoal", "chisel", "leather strips"], "black glass, a hammer to split it, a blade and leather to bind it", amount="full")

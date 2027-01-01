@@ -54,7 +54,22 @@
   "by": "strand.wattle"
  },
  "SrChar": {
-  "by": "strand.char"
+  "by": "weathered.scorched"
+ },
+ "SrBlind": {
+  "by": "weathered.blind"
+ },
+ "SrHearth": {
+  "by": "masonry.stone"
+ },
+ "SrRust": {
+  "by": "metal.metal"
+ },
+ "SrNet": {
+  "by": "net.net"
+ },
+ "SrFlake": {
+  "by": "weathered.flaked"
  },
  "SrHung": {
   "by": "hung.hung"
@@ -68,6 +83,13 @@
  "strips": {
   "kits/argonian-stilt-reed/burnt.py": {
    "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
+  },
+  "kits/argonian-stilt-reed/handworn.py": {
+   "hearth with embers": "a tray of broken charcoal 0.7 m by 0.5 in a clay rim: no logs, no ring; hearth.fire draws a round bed of logs",
+   "hide in bands": "an apron cut to a pattern, with a bib and straps: beasts.hide draws a whole skin with its legs"
   }
+ },
+ "SrQuay": {
+  "by": "masonry.stone"
  }
 }

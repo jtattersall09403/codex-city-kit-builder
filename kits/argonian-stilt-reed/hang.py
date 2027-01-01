@@ -68,6 +68,9 @@ def _one(m, kind, p, R, s=1.):
             L = R.uniform(.26, .46)*min(s, 1.5)
             weave.feather(m, q-Z*.005*k+e*.006, unit(e*R.uniform(.10, .34)-Z), L, L*R.uniform(.15, .20), (.86, .80, .68) if light else np.array([.95, .98, 1.])*R.uniform(.7, 1.), "horn" if light else "black", R.uniform(-.12, .20), b+R.uniform(-.7, .7), R.randrange(99), k % 2 if light else 0)
         weave.lash(m, q-Z*.02, Z, .012*s, 4, .004, 0, per=7, sides=3)
+    elif kind == "onion":
+        import handworn
+        handworn.onions(m, q, R.randrange(8, 12), .036*s, R.randrange(99), R.choice(((1., .62, .36), (.86, .34, .30))))
     elif kind in ("onion", "gourd", "float"):
         n = 5 if kind == "onion" else 1
         for k in range(n):

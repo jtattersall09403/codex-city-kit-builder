@@ -2,6 +2,7 @@
 
 A bay is 2.4 along x and 3.0 deep (y), its floor at z = 0 and the next one's at 2.6. Bays go end to end, turn on a square bay, and stand two or three high. The Empire's numbers are still cut in the props."""
 import stock
+from handworn import RUSTY, rebrick
 from stock import *  # noqa: F403
 from stock import BURNER, DARK, IRON, REED, WATTLE, WOOD, Mesh, V, Z, chance, cover, craft, math, np, unit, works
 
@@ -136,7 +137,7 @@ def casing(high=5.2, r=1.5, who=BURNER, seed=0, doors=((0, -math.pi/2),), inside
         for z in np.arange(.5, high, 1.3):
             if any(lo < z < hi for lo, hi in spans):
                 k = 1.03
-                craft.member(m, p*(k, k, 1)+Z*z, q*(k, k, 1)+Z*z, .05, .09, IRON, "strap", up=(0, 0, 1), arris=0, ends=(False, False))
+                craft.member(m, p*(k, k, 1)+Z*z, q*(k, k, 1)+Z*z, .05, .10, RUSTY, "strap", up=(0, 0, 1), arris=0, ends=(False, False), col=(1., .84, .72))
     craft.turned(m, (0, 0, -.4), Z, [(0, .20), (high+.4, .17)], DARK, "beam0", sides=10, col=CHAR*1.4)
     m.add(f.spiral(.18, high, r-.34, who, turn=high/2.9, seed=seed, start=doors[0][1]+.4, prop=False))
     if hood:
@@ -148,7 +149,7 @@ def casing(high=5.2, r=1.5, who=BURNER, seed=0, doors=((0, -math.pi/2),), inside
 def firebasket(drop=2.2, r=.42, seed=0):
     """An iron basket of fire on a chain; z = 0 is what it hangs from."""
     m = Mesh()
-    craft.chain(m, [(0, 0, 0), (0, 0, -drop+.55)], IRON, "bar", .17, .026, col=1.)
+    craft.chain(m, [(0, 0, 0), (0, 0, -drop+.55)], RUSTY, "bar", .20, .034, col=(1., .84, .72))
     for i in range(8):
         a = i*math.pi/4
         d = V(math.cos(a), math.sin(a), 0)
@@ -197,8 +198,8 @@ def pales(line, high=1.8, seed=0, every=.34, lean=.14, rails=(.45, 1.15)):
         tip = b+f*g.uniform(.20, .36)+x*g.uniform(-.02, .02)
         E = G[-1]
         for j in range(n):          # hewn: every other cut goes through the char
-            c = np.array([1., .74, .50])*g.uniform(.50, .85) if (j+k) % 4 == 0 else np.array([.5, .42, .36])*g.uniform(.6, 1.)
-            m.tris(WOOD.mat if (j+k) % 4 == 0 else BLACK.mat, [E[j], E[j+1], tip], [(u0, v[j]), (u0, v[j+1]), (u0+.14, (v[j]+v[j+1])/2)], c)
+            c = np.array([1., .74, .50])*g.uniform(.50, .85) if (j+k) % 3 == 0 else np.array([.78, .62, .48])*g.uniform(.4, .9)
+            m.tris(WOOD.mat if (j+k) % 3 != 2 else BLACK.mat, [E[j], E[j+1], tip], [(u0, v[j]), (u0, v[j+1]), (u0+.14, (v[j]+v[j+1])/2)], c)
     at_z = {}
     for k, s in enumerate(S):
         p, u = at(s), way(s)
@@ -232,7 +233,7 @@ def chimney(high=5.6, w=.95, seed=0):
     B = "SrBrick"
     h1 = high*.42
     for z0, z1, k, c in ((-.6, h1, 1., .62), (h1, h1+.12, 1.07, .72), (h1+.12, high-.42, .74, .60), (high-.42, high-.33, .82, .55), (high-.33, high-.20, .92, .60), (high-.20, high-.02, .80, .42)):
-        m.box(B, (0, 0, z0), (w*k, w*k, z1-z0), col=np.array([1., .94, .90])*c)
+        m.box(B, (0, 0, z0), (w*k, w*k, z1-z0), col=np.array([1., .94, .90])*c*1.35)
     for z in (h1*.55, h1+(high-h1)*.45):
         q = w*(1. if z < h1 else .74)
         craft.hoop(m, (0, 0, z), Z, q, q, .07, IRON, "strap", col=.8)
@@ -245,7 +246,7 @@ def chimney(high=5.6, w=.95, seed=0):
         t = g.uniform(-.36, .36)*q
         m.box(B, (c*q/2-s*t, s*q/2+c*t, z-.04), (.05 if abs(c) > .5 else .22, .22 if abs(c) > .5 else .05, .075), col=np.array([1., .92, .86])*g.uniform(.45, .85))
     m.solid((0, 0, high/2), (w, w, high))
-    return m
+    return rebrick(m)
 
 
 def firebox(w=1.5, d=1.0, seed=0):
@@ -301,7 +302,7 @@ def headframe(high=6.0, w=2.6, seed=0):
         a = k*math.pi/3
         for y in (-.09, .09):
             craft.member(m, c+V(.10*math.cos(a), y, .10*math.sin(a)), c+V(.54*math.cos(a), y, .54*math.sin(a)), .07, .045, DARK, "beam1", arris=0, col=.75, up=(0, 1, 0))
-    craft.chain(m, [c+V(.54*math.cos(a), 0, .54*math.sin(a)) for a in np.linspace(math.pi, 0, 9)]+[c+V(.54, 0, -.5), V(.30, 0, high-.25)], IRON, "bar", .17, .026, col=1.)
+    craft.chain(m, [c+V(.54*math.cos(a), 0, .54*math.sin(a)) for a in np.linspace(math.pi, 0, 9)]+[c+V(.54, 0, -.5), V(.30, 0, high-.25)], RUSTY, "bar", .20, .034, col=(1., .84, .72))
     craft.pin(m, V(0, -.3, high+.62), V(0, .3, high+.62), .04, IRON, "bar")
     for s in (-1, 1):
         prop(m, V(-.3, s*.24, high+.1), V(0, s*.24, high+.68), .12, 3)
@@ -325,10 +326,14 @@ def embers(w=2.4, d=1.6, high=.7, seed=0):
     H = high*(1-q2**.9)**.75*(1+.22*np.sin(3*X+seed)*np.cos(4*Y))+.030*np.sin(9*X+seed)*np.sin(8*Y+2)+g.uniform(-.022, .022, X.shape)
     H = np.where(q2 > .97, -.10, H)
     P = np.stack([X*w/2, Y*d/2, H], -1)
-    hot = np.clip(1.15-1.25*q2**.8+.35*np.sin(5*X+seed)*np.sin(4*Y), 0, 1)          # alive at its heart, a grey crust at its skirt
-    c = np.where(hot > .30, hot, .30)[..., None]*np.array([1., .92, .86])
+    hot = .62*np.clip(1.05-1.25*q2**.8+.45*np.sin(5*X+seed)*np.sin(4*Y)+.3*np.sin(11*X+2*Y)*np.sin(9*Y+seed), 0, 1)          # alive at its heart, a grey crust at its skirt
+    c = np.where(hot > .14, hot, .14)[..., None]*np.array([1., .92, .86])
     v = .05+.90*np.abs((Y*d/2/COAL.metres/1.15/COAL.tall("coals")+.2) % 2-1)
     m.grid(COAL.mat, P, np.stack([X*w/2/1.6+.1*Y, np.asarray(COAL.v("coals", v))], -1), c, True)
+    for i in range(70):          # pieces of it that have rolled and gone out, bedded in the crust
+        a, q = g.uniform(0, 6.283), g.uniform(.1, 1.05)
+        r = g.uniform(.035, .10)
+        hearth.lump(m, V(math.cos(a)*w/2*q, math.sin(a)*d/2*q, high*max(0., 1-q**1.8)**.75+r*.2), (r*1.5, r, r*.8), BLACK, "beam0", g, np.array([.7, .66, .64])*g.uniform(.5, 1.5))
     for i in range(34):          # sods broken off it, dead or alive
         a, q = g.uniform(0, 6.283), g.uniform(.45, 1.12)
         z = high*max(0., 1-q**1.8)**.75

@@ -288,7 +288,7 @@ def footing(line, z0, z1, wide=.55, stock=STONE, col=1., seed=0, gone=.12, cours
                     continue
                 loose = j > 0 and R.random() < .16
                 x = a+u*(p+q)/2+o*(R.uniform(-.018, .018)+(R.choice((-1, 1))*R.uniform(.05, .13) if loose else 0))
-                rock(m, (*x[:2], z0+j*course-(.004 if j else 0)), (q-p-.008, wide*R.uniform(.95, 1.02), course*1.01), yaw+(R.uniform(-.09, .09) if loose else R.uniform(-.012, .012)), (R.uniform(-.05, .05) if loose else 0, 0), col, seed*100+j*37+int(p*20)+i*1000, 4, 13., .030, stock)
+                rock(m, (*x[:2], z0+j*course-(.004 if j else 0)), (q-p-.008, wide*R.uniform(.95, 1.02), course*1.01), yaw+(R.uniform(-.09, .09) if loose else R.uniform(-.012, .012)), (R.uniform(-.05, .05) if loose else 0, 0), col, seed*100+j*37+int(p*20)+i*1000, 3, 13., .030, stock)
                 if water is not None and z0+j*course < water+.10 < z0+(j+1)*course:          # weed on the stones the tide reaches, none where a stone is gone
                     for side in (-1, 1):
                         e = o*side*wide/2

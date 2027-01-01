@@ -2,6 +2,8 @@
 import base  # noqa: F401
 from base import *  # noqa: F403
 import hang
+import handworn
+import shore
 import mason
 
 ROOF = House(ARCHON, square(4.8, 4.8), [Door(0, 1.3), Win(0, 3.4), Win(1, 2.4), Win(3, 2.4), Win(2, 2.4)], roof="flare", over=.9, pitch=.95, high=2.4, wall="matband", seed=31)
@@ -29,11 +31,11 @@ def build():
     g = lambda x, y: float(ground(x, y))
     for i in range(NB):          # the arcade: quay before the first two bays, water before the rest
         q = i < 2
-        s.put(f"Bay{'Q' if q else 'W'}{i % 2}", lambda i=i, q=q: old.bay(seed=i % 2, lower=not q, doorleaf=True, back=True), (X0+BAYW*i, 0, 0), 0, f"arcade bay {i}", kind="building")
-    s.put("BayEnd", endwall, (X0+BAYW*NB, 0, 0), 0, "the arcade's end", kind="building")
-    s.put("BayEndW", lambda: endwall(-1), (X0, 0, 0), 0, "the arcade's west end", kind="building")
+        s.put(f"Bay{'Q' if q else 'W'}{i % 2}", lambda i=i, q=q: handworn.rebrick(old.bay(seed=i % 2, lower=not q, doorleaf=True, back=True)), (X0+BAYW*i, 0, 0), 0, f"arcade bay {i}", kind="building")
+    s.put("BayEnd", lambda: handworn.rebrick(endwall()), (X0+BAYW*NB, 0, 0), 0, "the arcade's end", kind="building")
+    s.put("BayEndW", lambda: handworn.rebrick(endwall(-1)), (X0, 0, 0), 0, "the arcade's west end", kind="building")
     for i in range(2):
-        s.put("Quay", lambda: old.quay(4.8, 4.2, QZ), (X0+BAYW*i, 0, 0), 0, f"quay {i}")
+        s.put("Quay", lambda: handworn.rebrick(old.quay(4.8, 4.2, QZ)), (X0+BAYW*i, 0, 0), 0, f"quay {i}")
     s.put("WaterStair", lambda: old.waterstair(3.6, QZ, -3.), (X0+2.4, -4.2, 0), 0, "the water stairs")
     vx = X0+BAYW*2.5
     s.put("DeckVault", lambda: frame.deck(9.6, 2.4, who=ARCHON, edges="s", gaps=[("s", 3.0, 4.6)], seed=2), (vx+2.4-2.4+2.4, -1.25, QZ), 0, "the timber landing before the vaults")
@@ -56,7 +58,7 @@ def build():
     s.put("StairRoof", lambda: frame.stair(3.2, 3.2, 1.2, ARCHON, "n"), (X0-3.4, -1.2, QZ), 0, "stair to the roof road")
     s.put("DeckStair", lambda: frame.deck(2.4, 2.4, who=ARCHON, edges="ws", seed=8), (X0-4.6, -1.2, QZ), 0, "landing of the roof stair")
     s.put("DeckStair2", lambda: frame.deck(2.4, 4.2, who=ARCHON, edges="", seed=9), (X0-4.6, -4.4, QZ), 0, "the quay's timber end")
-    s.put("QuayEnd", lambda: old.quay(4.8, 4.2, QZ, rings=False), (X0-4.8+.0, 0, -.02), 0, "quay, its west end")
+    s.put("QuayEnd", lambda: handworn.rebrick(old.quay(4.8, 4.2, QZ, rings=False)), (X0-4.8+.0, 0, -.02), 0, "quay, its west end")
     s.put("LegsQuayEnd", lambda: frame.piles([(X0-5.6, -6.2), (X0-3.6, -6.2), (X0-5.6, -4.6)], -3., ARCHON, 0., top=QZ-.26, brace=False), (0, 0, 0), 0, "legs of the quay's timber end")
     # the town on the roof
     hx, hz = X0+BAYW*2.3, RZ+1.2
@@ -222,7 +224,7 @@ def east(s, g):
     s.put("MastC", lambda: ship.mast(8.5, .17, .06, None, seed=3), (14.6, -5.0, g(14.6, -5)), 1.2, "a mast, south")
     a, b, c = (V(12.9, 2.8, 8.0), V(19.6, .4, 7.4), V(15.0, -4.7, 7.0))
     s.put("NetTent", lambda: water.net([a, b, c+V(.3, .2, -.4), c+V(-.4, -.1, -.8)], 1.3, .55, .012), (0, 0, 0), 0, "nets hung from the masts")
-    s.put("Slip", lambda: ship.slip(8.4, 4.0, 1.7), (*turned((-3.6, 0), 0., (12.0, -9.0)), -.95), 0., "the slip of logs")
+    s.put("Slip", lambda: shore.rungs(8.6, 2.6, 1.75, 1, .58), (*turned((-3.6, 0), 0., (12.0, -9.0)), -.95), 0., "the slip of logs")
     x, y = turned((7.4, 0), 0., (12.0, -9.0))
     s.put("Capstan", ship.capstan, (x, y, g(x, y)), 0, "the haul-wheel")
     s.put("HaulRope", lambda: base.many([lambda m: craft.rope(m, craft.sag(V(x-.6, y, g(x, y)+.6), V(*turned((1.4, 0), 0., (12.0, -9.0)), 1.05), .25, 8), .032, REED, sides=5)]), (0, 0, 0), 0, "the hauling rope")
