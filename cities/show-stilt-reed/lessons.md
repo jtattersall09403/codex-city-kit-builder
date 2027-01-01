@@ -102,3 +102,7 @@
 | Stone columns wore smeared bands: the sheet turns back at each quarter and 18 sides put no corner there | Sides in fours |
 | A dropped net was a faint mat at two metres | `finery.netted`: one peak with folds running to a skirt, open pale meshes over two close dark folds |
 | A board's rubbed edge was a smeared band: a hair of the sheet drawn over three centimetres | `joinery.plank(bevel=1.)`: the edge takes its own width of the grain |
+| Three-cornered bites at the ends of boards | `joinery.plank(..., crack=True)`: a split is a thin dark wedge along the grain; `tone` wears the middle pale |
+| Bricks that stand proud have smeared sides | Each side gets a uv of its own at true size; corners and faces are broken by seed, slivers left out (`mason.proud`) |
+| A bust's face is mush on a sheet it shares | It gets a sheet to itself at 2048 (`carved.bake(only, sheet)`), and a mask that lays dirt in lids, nostrils, lips and folds; large pits read as camouflage, so pits stay under 3 mm |
+| A dark stair whose treads do not read | `mason.stain` on the made stair: each tread pale where feet go, its nose brighter, all that stands up dark |

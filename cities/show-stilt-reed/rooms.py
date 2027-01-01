@@ -614,7 +614,7 @@ def made(k):
     dress.ROOMS[k](r)
     if k in ("RoseHouse", "Vault"):          # a dry house and a brick store: old dark oak, not the coast's grey
         for key, m in r.site.made.items():
-            if not key.startswith(("Leaf", "Hung")):
+            if not key.startswith(("Leaf", "Hung", "StairRose")):          # her stair has been scrubbed pale
                 finery.dark(m)
     return r
 

@@ -214,6 +214,8 @@ def proud(m, at, box, share, look=None, mat=BRICK, metres=4., col=1., seed=0, ou
     import stock as sheets_
     R = chance(("proud", seed))
     B = _outlines(look or sheets_.BRICKS)
+    side = np.minimum(B[:, 5, 1]-B[:, 0, 1], B[:, 3, 1]-B[:, 2, 1])
+    B = B[(side > .052) & (np.abs((B[:, 5, 1]-B[:, 0, 1])-(B[:, 3, 1]-B[:, 2, 1])) < .020)]          # no wedges: what the sheet pinched stays flat
     s0, h0, s1, h1 = box
     F, S = [], []
     for i in range(math.floor(s0/metres)-1, math.ceil(s1/metres)+1):
@@ -224,10 +226,16 @@ def proud(m, at, box, share, look=None, mat=BRICK, metres=4., col=1., seed=0, ou
                 if R.random() > share(*c):
                     continue
                 q = q+np.sign(c-q)*inset*np.array([R.uniform(.6, 1.5), R.uniform(.5, 1.1)])
-                if R.random() < .25:          # a corner knocked off
-                    k = R.choice((0, 2, 3, 5))
-                    q[k] += (c-q[k])*np.array([R.uniform(.12, .34), R.uniform(.25, .7)])
-                F.append((q, R.uniform(*out), R.uniform(.80, 1.06), R.uniform(-.006, .006), bool(washed and washed(*c))))
+                low = np.zeros(6)
+                for k in (0, 2, 3, 5):          # corners knocked off: a little way in, and worn down to the break
+                    if R.random() < .34:
+                        q[k] += (c-q[k])*np.array([R.uniform(.06, .24), R.uniform(.10, .42)])
+                        low[k] = R.uniform(.2, .75)
+                if R.random() < .16:          # one in six has lost its face at one end
+                    for k in R.choice(((0, 5), (2, 3), (0, 1), (3, 4))):
+                        low[k] = R.uniform(.6, .9)
+                shade_ = R.uniform(.62, 1.08)
+                F.append((q, R.uniform(*out), [shade_*R.uniform(.82, 1.12)*(1+.25*v) for v in low], R.uniform(-.006, .006), bool(washed and washed(*c)), low))
     if not F:
         return
     q = np.array([f[0] for f in F])
@@ -235,30 +243,33 @@ def proud(m, at, box, share, look=None, mat=BRICK, metres=4., col=1., seed=0, ou
     P, N = P.reshape(*q.shape[:2], 3), N.reshape(*q.shape[:2], 3)
     lean = np.linspace(-1, 1, 6)[[0, 2, 5, 5, 2, 0]]
     d = np.array([f[1] for f in F])[:, None]+np.array([f[3] for f in F])[:, None]*lean
+    d = np.maximum(d*(1-np.array([f[5] for f in F])), .002)
     T = P+N*d[..., None]
     shade = np.array([f[2] for f in F])
     wash = np.array([f[4] for f in F])
     uv_ = q/metres
-    e = (q-q.mean(1, keepdims=True))/metres*.06          # the sides draw a strip of the brick's own edge
     flip = np.cross(P[0, 2]-P[0, 0], P[0, 5]-P[0, 0]) @ N[0, 0] < 0
     for on, M, tint in ((~wash, mat, np.ones(3)), (wash, WHITE, np.array([.80, .70, .60]))):
         if not on.any():
             continue
-        a, n, t, u, x, g = P[on], N[on], T[on], uv_[on], e[on], shade[on]
+        a, n, t, u, x, g = P[on], N[on], T[on], uv_[on], d[on], shade[on]
         if on is wash:          # from the middle of a block of the white stone: never over its joints
             k = np.array([(.835, .17), (.44, .17), (.29, .79), (.85, .94), (.45, .94), (.22, .06)])[np.arange(len(u)) % 6]
             u = u-u.mean(1, keepdims=True)+k[:, None]
         tri, UV, C, NN = [], [], [], []
         for f in ((0, 1, 5), (1, 4, 5), (1, 2, 3), (1, 3, 4)):
             f = list(f)
-            tri.append(t[:, f]); UV.append(u[:, f]); NN.append(n[:, f]); C.append(np.broadcast_to(g[:, None], (len(t), 3)))
+            tri.append(t[:, f]); UV.append(u[:, f]); NN.append(n[:, f]); C.append(g[:, f])
         for k in range(6):
             l = (k+1) % 6
             o = t[:, [k, l]]-t.mean(1, keepdims=True)
             o = (o/np.maximum(np.linalg.norm(o, axis=-1, keepdims=True), 1e-9)*.8+n[:, [k, l]]*.6)
             lo = a[:, [k, l]]
-            for v, w, c_, z in (((lo[:, 0], lo[:, 1], t[:, l]), (u[:, k]-x[:, k], u[:, l]-x[:, l], u[:, l]), (.28, .28, .92), (0, 1, 1)), ((lo[:, 0], t[:, l], t[:, k]), (u[:, k]-x[:, k], u[:, l], u[:, k]), (.28, .92, .92), (0, 1, 0))):
-                tri.append(np.stack(v, 1)); UV.append(np.stack(w, 1)); C.append(g[:, None]*np.array(c_)); NN.append(np.stack([o[:, i] for i in z], 1))
+            r = u[:, l]-u[:, k]          # the side goes on with the brick's own sheet, as deep as it is
+            r = np.stack([-r[:, 1], r[:, 0]], 1)/np.maximum(np.linalg.norm(r, axis=1), 1e-9)[:, None]
+            bk, bl = u[:, k]+r*x[:, k, None]/metres, u[:, l]+r*x[:, l, None]/metres
+            for v, w, c_, z, at_ in (((lo[:, 0], lo[:, 1], t[:, l]), (bk, bl, u[:, l]), (.28, .28, .88), (0, 1, 1), (k, l, l)), ((lo[:, 0], t[:, l], t[:, k]), (bk, u[:, l], u[:, k]), (.28, .88, .88), (0, 1, 0), (k, l, k))):
+                tri.append(np.stack(v, 1)); UV.append(np.stack(w, 1)); C.append(g[:, list(at_)]*np.array(c_)); NN.append(np.stack([o[:, i] for i in z], 1))
         tri, UV, C, NN = (np.concatenate(k) for k in (tri, UV, C, NN))
         NN = NN/np.maximum(np.linalg.norm(NN, axis=-1, keepdims=True), 1e-9)
         C = C[..., None]*tint
@@ -685,10 +696,11 @@ def aedicule(w=.62, h=1.05, up=1.05, d=.26, seed=0, frame=.15, col=(.80, .74, .6
     zs = up+h-r-frame
     A = np.linspace(0, math.pi, 15)
     ring = [V(-r, -d, up), V(-r, -d, (up+zs)/2), *[V(-r*math.cos(a), -d, zs+r*math.sin(a)) for a in A], V(r, -d, (up+zs)/2), V(r, -d, up)]
-    G = np.array([ring, [p*V(1, .12, 1) for p in ring]])
+    back = [V(0, 0, p[2])+V(p[0], p[1], 0)*V(1, 1, 1)+unit(V(p[0], 0, max(0., p[2]-zs)))*.014 for p in ring]          # the mortar behind them: the stones' own flanks are what is seen
+    G = np.array([back, [p*V(1, .12, 1) for p in back]])
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[0], axis=0), axis=1))]
     U = np.stack([np.stack([.30+s/8, np.full(len(s), .72+k*d/8)], -1) for k in (0, 1)])
-    m.grid(WHITE, G, U, np.stack([np.full((len(s), 3), .62), np.full((len(s), 3), .30)])*c, False, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ V(1, 0, 0) < 0))
+    m.grid(WHITE, G, U, np.stack([np.full((len(s), 3), .40), np.full((len(s), 3), .22)])*c, False, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ V(1, 0, 0) < 0))
     B = [V(p[0], -d*.12, p[2]) for p in ring][::-1]
     B = B if sum(np.cross(a, b)[1] for a, b in zip(B, B[1:]+B[:1])) < 0 else B[::-1]          # it looks out of the wall: three corners in a line say nothing
     m.poly("SrBrick", B, [(p[0]/4+.2, p[2]/4+.1) for p in B], (.52, .44, .40))
