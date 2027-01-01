@@ -81,11 +81,14 @@ class Stands:
     def __init__(self, K, tall=TALL, wide=WIDE, water=None, least=None):
         self.K = K; k = np.flatnonzero((K.nz >= LEVEL) & (K.clear > (tall if least is None else least)-WIDE/2)); c, z, run = K.c[k], K.hi[k], k
         if water is not None and len(c):            # one swims where it is deep: afloat, the feet hang 1.15 m under the water (the explorer's measure)
-            z = np.maximum(z, water(*K.at(c).T)-1.15)
+            top = water(*K.at(c).T)-1.15; deep = z < top; c, run, z = np.r_[c, c[deep]], np.r_[run, run[deep]], np.r_[np.maximum(z, top), z[deep]]      # and one dives: every deep spot is a spot at its bed too
         if least is None: ok = K.body(c, z, tall, wide)[0]; c, z, run = c[ok], z[ok], run[ok]
         o = np.lexsort((z, c)); self.c, self.z, self.run = c[o], z[o], run[o]; self.key = self.c*BIG+self.z; self.P = np.column_stack((K.at(self.c), self.z)) if len(c) else np.zeros((0, 3)); ny = K.n[1]; A, B = [], []
         for x, y in ((1, 0), (0, 1), (1, 1), (1, -1)):
             i, j = self.near(np.arange(len(self.c)), x, y); A.append(i); B.append(j)
+        if water is not None and len(self.c):       # a swimmer goes up and down as well as along
+            wet = self.z < water(*K.at(self.c).T)-1.1
+            for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1)): i, j = self.near(np.flatnonzero(wet), x, y, 4.); ok = wet[j]; A.append(i[ok]); B.append(j[ok])
         if least is None and len(self.c):           # a body strides over a gap narrower than itself: between a deck and the first tread, between two boards
             for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 i = np.setdiff1d(np.arange(len(self.c)), self.near(np.arange(len(self.c)), x, y)[0], assume_unique=True)
