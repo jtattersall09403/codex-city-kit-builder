@@ -2,7 +2,7 @@
 
 16 inherited passes stand. HullHouse is reopened for a collision in the close views. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, the lake preview now packs in 24.4 MB, including all shops and their rooms. All yards passed. Next inspect the street, both harbour levels and every room in wide.py.
+In hand, layout.py passed on the updated block. New AleHouse, CraneHouse and SaltHouse views have been drawn in work/wide. Next fresh readings and inventory for the lake, plus the HullHouse close views.
 
 ## For the lead
 
