@@ -2,37 +2,37 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdWeirHouse.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdWeirHouse_lod_0.nif",
-  "triangles": 1647
+  "triangles": 3787
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdWeirPool.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdWeirPool_lod_0.nif",
-  "triangles": 1569
+  "triangles": 4175
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdDeckFront.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdDeckFront_lod_0.nif",
-  "triangles": 196
+  "triangles": 308
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdLegsEast.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdLegsEast_lod_0.nif",
-  "triangles": 88
+  "triangles": 97
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdOnePost.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdOnePost_lod_0.nif",
-  "triangles": 191
+  "triangles": 432
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdMast.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdMast_lod_0.nif",
-  "triangles": 868
+  "triangles": 921
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdHutRingLow.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdHutRingLow_lod_0.nif",
-  "triangles": 89
+  "triangles": 178
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdHutRailLow.nif",
@@ -42,7 +42,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdHutRingHigh.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdHutRingHigh_lod_0.nif",
-  "triangles": 88
+  "triangles": 177
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdHutRailHigh.nif",
@@ -87,142 +87,222 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdSkull.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdSkull_lod_0.nif",
-  "triangles": 4298
+  "triangles": 4701
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass0.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass0_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass1.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass1_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass2.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass2_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass3.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass3_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass4.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass4_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass5.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass5_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass6.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass6_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass7.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass7_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass8.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass8_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass9.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass9_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass10.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass10_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass11.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass11_lod_0.nif",
+  "triangles": 666
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass12.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass12_lod_0.nif",
+  "triangles": 642
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass13.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass13_lod_0.nif",
+  "triangles": 642
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughLitter.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughLitter_lod_0.nif",
+  "triangles": 392
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdVilla.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdVilla_lod_0.nif",
-  "triangles": 1437
+  "triangles": 2138
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdVillaBeams.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdVillaBeams_lod_0.nif",
-  "triangles": 32
+  "triangles": 85
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdStiltHall.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdStiltHall_lod_0.nif",
-  "triangles": 1374
+  "triangles": 3613
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdDeckSquare.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdDeckSquare_lod_0.nif",
-  "triangles": 183
+  "triangles": 323
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdLegsSquare.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdLegsSquare_lod_0.nif",
-  "triangles": 349
+  "triangles": 436
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdDeckRose.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdDeckRose_lod_0.nif",
-  "triangles": 362
+  "triangles": 581
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdLegsRose.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdLegsRose_lod_0.nif",
-  "triangles": 535
+  "triangles": 688
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdRoseHouse.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdRoseHouse_lod_0.nif",
-  "triangles": 1185
+  "triangles": 2325
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdVillaSunk.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdVillaSunk_lod_0.nif",
-  "triangles": 190
+  "triangles": 343
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdDeckLow.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdDeckLow_lod_0.nif",
+  "triangles": 195
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdVillaDry.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdVillaDry_lod_0.nif",
-  "triangles": 1261
+  "triangles": 1783
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdCornerPost.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdCornerPost_lod_0.nif",
+  "triangles": 604
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_LoftLegs.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_LoftLegs_lod_0.nif",
-  "triangles": 420
+  "triangles": 541
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_HighLegs.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_HighLegs_lod_0.nif",
-  "triangles": 142
+  "triangles": 174
  },
  {
-  "model": "Argonia\\StiltReed\\ARGSrdY_Footing0.nif",
-  "lod": "Argonia\\StiltReed\\ARGSrdY_Footing0_lod_0.nif",
-  "triangles": 664
+  "model": "Argonia\\StiltReed\\ARGSrdY_Sunken0.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_Sunken0_lod_0.nif",
+  "triangles": 741
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SunkLeg01.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SunkLeg01_lod_0.nif",
+  "triangles": 628
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SunkRoof.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SunkRoof_lod_0.nif",
-  "triangles": 431
- },
- {
-  "model": "Argonia\\StiltReed\\ARGSrdY_Moored.nif",
-  "lod": "Argonia\\StiltReed\\ARGSrdY_Moored_lod_0.nif",
-  "triangles": 91
+  "triangles": 283
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdBayQ0.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdBayQ0_lod_0.nif",
-  "triangles": 340
+  "triangles": 251
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdBayQ1.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdBayQ1_lod_0.nif",
-  "triangles": 356
+  "triangles": 251
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdBayW0.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdBayW0_lod_0.nif",
-  "triangles": 387
+  "triangles": 296
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdBayW1.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdBayW1_lod_0.nif",
-  "triangles": 405
+  "triangles": 296
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdBayEnd.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdBayEnd_lod_0.nif",
-  "triangles": 556
+  "triangles": 482
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdBayEndW.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdBayEndW_lod_0.nif",
-  "triangles": 550
+  "triangles": 482
  },
  {
-  "model": "Argonia\\StiltReed\\ARGSrdDeckVault.nif",
-  "lod": "Argonia\\StiltReed\\ARGSrdDeckVault_lod_0.nif",
-  "triangles": 159
- },
- {
-  "model": "Argonia\\StiltReed\\ARGSrdLegsVault.nif",
-  "lod": "Argonia\\StiltReed\\ARGSrdLegsVault_lod_0.nif",
-  "triangles": 49
+  "model": "Argonia\\StiltReed\\ARGSrdQuayStair.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdQuayStair_lod_0.nif",
+  "triangles": 116
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdRoofHouse.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdRoofHouse_lod_0.nif",
-  "triangles": 1180
+  "triangles": 2248
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdHoist.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdHoist_lod_0.nif",
-  "triangles": 458
+  "triangles": 489
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdHull.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdHull_lod_0.nif",
-  "triangles": 1168
+  "triangles": 1176
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdHullFloor.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdHullFloor_lod_0.nif",
-  "triangles": 116
+  "triangles": 274
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdHullLegs.nif",
@@ -232,32 +312,27 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdHullRoof.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdHullRoof_lod_0.nif",
-  "triangles": 2023
+  "triangles": 2432
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdMastA.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdMastA_lod_0.nif",
-  "triangles": 152
+  "triangles": 216
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdMastB.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdMastB_lod_0.nif",
-  "triangles": 113
+  "triangles": 173
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdMastC.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdMastC_lod_0.nif",
-  "triangles": 113
- },
- {
-  "model": "Argonia\\StiltReed\\ARGSrdNetTent.nif",
-  "lod": "Argonia\\StiltReed\\ARGSrdNetTent_lod_0.nif",
-  "triangles": 228
+  "triangles": 158
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdSlip.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdSlip_lod_0.nif",
-  "triangles": 280
+  "triangles": 440
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_RigA.nif",
@@ -272,32 +347,82 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_Slip2.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_Slip2_lod_0.nif",
-  "triangles": 226
+  "triangles": 419
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WrackE0.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_WrackE0_lod_0.nif",
+  "triangles": 718
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WrackF0.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_WrackF0_lod_0.nif",
+  "triangles": 353
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WrackE1.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_WrackE1_lod_0.nif",
+  "triangles": 718
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WrackF1.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_WrackF1_lod_0.nif",
+  "triangles": 353
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WrackE2.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_WrackE2_lod_0.nif",
+  "triangles": 718
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WrackF2.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_WrackF2_lod_0.nif",
+  "triangles": 353
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WrackF3.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_WrackF3_lod_0.nif",
+  "triangles": 353
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_MireLitter.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_MireLitter_lod_0.nif",
+  "triangles": 736
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_MireEdge.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_MireEdge_lod_0.nif",
+  "triangles": 461
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_Rocks1.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_Rocks1_lod_0.nif",
+  "triangles": 169
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdGal1.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdGal1_lod_0.nif",
-  "triangles": 268
+  "triangles": 513
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdGal2.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdGal2_lod_0.nif",
-  "triangles": 409
+  "triangles": 560
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdGal3.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdGal3_lod_0.nif",
-  "triangles": 362
+  "triangles": 559
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdCasing.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdCasing_lod_0.nif",
-  "triangles": 454
+  "triangles": 1058
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdHeadframe.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdHeadframe_lod_0.nif",
-  "triangles": 468
+  "triangles": 765
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_Chimney.nif",
@@ -305,8 +430,13 @@
   "triangles": 48
  },
  {
+  "model": "Argonia\\StiltReed\\ARGSrdY_PlateLow.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_PlateLow_lod_0.nif",
+  "triangles": 37
+ },
+ {
   "model": "Argonia\\StiltReed\\ARGSrdY_ShaftDeck.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_ShaftDeck_lod_0.nif",
-  "triangles": 209
+  "triangles": 247
  }
 ]

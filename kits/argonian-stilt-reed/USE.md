@@ -28,6 +28,14 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 | `mason.py` | dressed blocks, a course of bars, an arch of wedge stones on one radius with its joint behind, brick laid one by one where the render has fallen, a torn coat of render; `rock` a stone rounded by the water with its true normals, `footing` a stump of wall in level courses that break joint, `weed` the fronds at its tide line |
 | `sculpt.py` | carved heads, a bust and a standing figure from distance fields, a fluted urn: `fine=` sets the triangles, `tide=` the line where the water stood |
 | `fittings.py` | riveted pipe and collar, a brick stove, an open ship's hearth with its kettle and irons, iron pots, a strapped chest, a niche, a hoist, stuffed pads, carpets flat and rolled, heaped and spread netting with corks, shells, a catch, jars, packed crates, knee braces, rope hanks, lashed cases, a furled sail |
+| `handworn.py` | what is seen from a step away and has been used for years: old brick with soot and gone mortar, rusted stove iron, patched curtains, clothes on a line, a trodden hearth apron, cargo nets with their load, strings of onions, awnings, wedges and links |
+| `lodge.py` | what fills a river people's house: a net in its frame, a hammock, a pilot's chart, a cooking range, rumpled blankets, cane mats, moss nests, hanks of rope |
+| `finery.py` | carpets knot by knot, flat and rolled, worn velvet, figured curtains, webs, picture frames with a gilt moulding, turned scales, cages, strings of shells |
+| `trove.py` | an oiled hide lamp, a striped mattress, pitted stone, dried poppies, rushes and garlic, packing cases, trays |
+| `carved.py` | a Roman's bust, a robed figure without head or arms, a carved counter front: each a solid baked to one sheet |
+| `pelt.py` | worked skins with their sewn seams: a spotted fur, tanned leather, leather gone dark |
+| `mire.py`, `slough.py` | trodden ground: a silt landing in swells and tongues, and a wet path with prints, ruts and puddles; both lie over any height you give them |
+| `shore.py` | what lies where water meets ground: lily pads, snags, rushes, the line the last flood left, roots down a wall, rungs of a slip |
 | `items.json` | the kit's own five items: four hung bunches and the sheet of raw rubber |
 | `room.py`, `assemble.py` | one furnished room; one outdoor scene with its doors, fires and lights |
 | `sets.py`, `furnish.json` | the furnishing sets of the eight peoples |
@@ -56,6 +64,12 @@ The first six stand in `cities/show-stilt-reed`; the last two are combinations n
 - `frame.py` and `water.py`: any place that stands in water.
 - `old.py`: Imperial coast towns that have sunk. `burnt.py`: any mine or burnt town.
 - `ship.py`: wreckers' and pirates' places.
+- `carved.py`, `finery.py`, `trove.py`: the rooms of anyone who trades in old or costly things: Blackrose, Soulrest, Lilmoth, an estate.
+- `mire.py`, `slough.py`, `shore.py`: every landing, ford and camp on wet ground, whoever lives there.
+- `handworn.py`, `lodge.py`: poor and working houses of any river people; give them another people of `stock.py`.
+- `bone.py`, `pelt.py`: the Naga's camps and any place that lives off great beasts.
+
+Nets, growth at the water line, thatch from below and hung fish and herbs are in the shared library (`kits/core/lite/netting.py`, `tideline.py`, `cover.combed`, `kits/core/sheets/hung.py`).
 
 ## Left for a place to make
 
