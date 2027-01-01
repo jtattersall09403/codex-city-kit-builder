@@ -342,7 +342,7 @@ def page(kits, seen):
           'Whoever uses a kit that is under it, or was never scored, brings it up to the bar as part of that work ([use, extend or make new](light-kit.md#use-extend-or-make-new)). The newest: `python tools/register.py scores`.', '',
           '| Kit | Score | Passed | Read | Poorest |', '| --- | --- | --- | --- | --- |']
     for k in sorted((k for k in kits if k.get('score')), key=lambda k: (-at_bar(k['score']), -k['score']['is'])):
-        s = k['score']; o.append(f"| {k['name']} | {s['is']:g}{'' if at_bar(s) else ', under the bar'} | {str(s['passed']) + ' of ' + str(s['of']) if 'of' in s else s['from']} | {s['at']} | {', '.join(f'{n} {v:g}' for n, v in list((s.get('short') or {}).items())[:4])} |")
+        s = k['score']; o.append(f"| {k['name']} | {s['is']:g}{'' if at_bar(s) else ', under the bar' if s['is'] < BAR else ', not all passed'} | {str(s['passed']) + ' of ' + str(s['of']) if 'of' in s else s['from']} | {s['at']} | {', '.join(f'{n} {v:g}' for n, v in list((s.get('short') or {}).items())[:4])} |")
     o += ['', 'Never scored: ' + ', '.join(k['name'] for k in kits if not k.get('score')) + '.', '']
     for kind, title in KINDS.items():
         rows = [k for k in kits if k['kind'] == kind]
