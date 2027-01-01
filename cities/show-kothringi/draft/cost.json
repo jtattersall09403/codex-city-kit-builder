@@ -1087,10 +1087,10 @@
 ],
 "middle": [
 1.3,
--11.0,
+-12.1,
 161.0
 ],
-"radius": 296.2,
+"radius": 296.5,
 "big": true
 },
 "ARGKoGateRing": {
@@ -1457,23 +1457,21 @@
 "big": true
 },
 "ARGKoHouseIn": {
-"triangles": 44976,
+"triangles": 38149,
 "sheets": [
 "KoBead",
 "KoDay",
 "KoField",
 "KoMetal",
-"KoPave",
 "KoStone"
 ],
 "middle": [
 2.4,
 -4.8,
-92.6
+91.8
 ],
-"radius": 371.6,
-"big": true,
-"kind": "hall"
+"radius": 371.9,
+"big": true
 },
 "ARGKoHouseRoof": {
 "triangles": 37728,
@@ -2438,10 +2436,10 @@
 ],
 "middle": [
 -8.0,
--7.3,
+-5.7,
 184.5
 ],
-"radius": 482.4,
+"radius": 483.5,
 "big": true
 },
 "ARGKoRuin2": {
@@ -2455,10 +2453,10 @@
 ],
 "middle": [
 -0.4,
--6.6,
+-8.2,
 97.0
 ],
-"radius": 428.1,
+"radius": 429.2,
 "big": true
 },
 "ARGKoRuinIn0": {
@@ -2973,11 +2971,11 @@
 "KoWood"
 ],
 "middle": [
-949.7,
+950.9,
 135.0,
 101.7
 ],
-"radius": 207.4
+"radius": 207.9
 },
 "ARGKoTerrace15g1": {
 "triangles": 1728,
@@ -2989,11 +2987,11 @@
 "KoWood"
 ],
 "middle": [
-953.1,
+954.7,
 128.4,
 101.0
 ],
-"radius": 203.7
+"radius": 204.5
 },
 "ARGKoTerrace15g2": {
 "triangles": 1836,
@@ -3005,11 +3003,11 @@
 "KoWood"
 ],
 "middle": [
-951.6,
+952.7,
 134.7,
 100.9
 ],
-"radius": 214.1
+"radius": 214.6
 },
 "ARGKoTerrace26": {
 "triangles": 1730,
@@ -3069,11 +3067,11 @@
 "KoWood"
 ],
 "middle": [
-1735.9,
+1737.5,
 248.1,
 97.3
 ],
-"radius": 294.2
+"radius": 294.8
 },
 "ARGKoTerrace26g2": {
 "triangles": 2712,

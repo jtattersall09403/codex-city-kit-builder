@@ -328,6 +328,7 @@ def idol():
     m = V.figure("singer", 0, .05, 2200, 3, .30)
     m.boxes, m.hulls = [], []
     stones(m, [cuboid((0, .02, -.04), (.30, .24, .06), 0), cuboid((0, .34, -.12), (.80, .16, .95), 0)], "KoStone", .62, .015, .004)
+    m.shade(lambda P, N: np.array([.62, .55, .44]))          # five hundred years of hearth smoke
     X.wax(m, (0, -.10, .02), 3, 5, .07)
     return m
 
