@@ -638,10 +638,10 @@ def woven(m, P, stock, row="cane", col=1., fine=1.8, thick=.012, bands=None, hem
 
 
 # ---------------------------------------------------------------- bent-pole houses: bundled reed, one skin on any curve, shell scales
-def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=(False, False), row='thatch', taper=1., rope=.014, over=None):
+def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=(False, False), row='thatch', taper=1., rope=.014, over=None, turns=2):
     """Reed bound into a pole along any path: an arch, a raft's edge, a rail, a mast. It swells between its ties and is drawn in under each.
     r: one radius or one a point. brush: loose ends spread at the start, at the end. taper: what is left of r at the end. over: only this arc of its
-    round is made, (from, to) in turns with 0 up, for what lies half in something. About 14 triangles a tie and side, and 32 a tie for its rope."""
+    round is made, (from, to) in turns with 0 up, for what lies half in something. turns: how often its rope goes round at each tie: five read as a lashing near the eye. About 14 triangles a tie and side, and 32 a tie for its rope."""
     P = np.asarray(path, float)
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     g = np.random.default_rng(seed+31)
@@ -671,7 +671,7 @@ def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=
     m.grid(stock.mat, X, np.stack(np.broadcast_arrays((u0+s/stock.metres)[:, None], V[None]), -1), C3, True, flip=bool(flip))
     if rope and over is None:
         for i in range(1, N, 2) if bound else ():
-            craft.bind(m, C[i], way[i], R[i]*.96, 2, stock, rope, sides=sides if sides > 8 else min(sides, 6), col=.9)          # a round body takes a round lashing
+            craft.bind(m, C[i], way[i], R[i]*.96, turns, stock, rope, sides=sides if sides > 8 else min(sides, 6), col=.9)          # a round body takes a round lashing
     for k, sg, on in ((0, -1, brush[0]), (N, 1, brush[1])):
         ring = X[k][:sides]
         tip = C[k]+way[k]*sg*R[k]*.4

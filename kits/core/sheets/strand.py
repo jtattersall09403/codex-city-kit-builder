@@ -3,6 +3,8 @@
     from sheets import strand
     colour, height, shine, metres, alpha = strand.wattle(strand.Strand(withy=(104, 80, 52)))        # rows withy, under, tuft
     strand.shag(c, h, s, al, fibre look)            # the same straw put into a fibre.sheet's thatch row, whole part and loose ends
+    strand.reeds(c, h, s, fibre look's cane)        # and standing reed, stem by stem with knuckles and sheaths, into its reed row
+    strand.trodden(c, h)                             # years of feet on its woven row
     colour, height, shine, metres = strand.char(wood.Wood(...))                                     # the rows of wood.timber, burnt
 
 Noise stretched along one way reads as a smear at arm's length: there is no stem in it to follow. Here each stem is a round thing with two ends,
@@ -212,6 +214,103 @@ def shag(c, h, s, al, straw, seed=1, whole=.60, tall=.62, cells=5, hem=(170, 2.0
         cc, hh, _ = develop(cc.clip(0, 1).astype('f4'), hh.astype('f4'), np.full(hh.shape, .1, 'f4'), METRES, 'fibre', 1.)
         c[lo:hi], h[lo:hi] = cc*np.clip(level/max(float(np.median(cc.mean(-1))), 1e-4), .5, 1.6), hh
     return c.clip(0, 1), h, s, al
+
+
+def reeds(c, h, s, cane, seed=1, at=.62, tall=.36, across=(.0068, .0112), stain=.6, sheath=.35):
+    """Standing reed laid stem by stem over the reed row of a fibre.sheet (at: where the row begins, metres): each with its own knuckles, thickness, colour and lean, some split, some still in
+    their papery sheath, a few broken off or fallen across the rest, and damp drawn down them in streaks. For walls, screens and linings that are seen from within three metres.
+    across: how thick a reed is at the least and the most, metres. Same place, same use."""
+    n = c.shape[0]
+    ppm, g = n/METRES, np.random.default_rng(seed+91)
+    lo, hi = round(at*ppm), round((at+tall)*ppm)
+    T, level = hi-lo, float(np.median(c[lo:hi].mean(-1)))
+    b, base, X = Bed(T, n, lin(np.array((26, 19, 12)))), lin(np.array(cane)), np.arange(n)
+
+    def coat(L, r, tone):                                       # a reed's colour along its length: knuckles dark with a pale collar, the green gone out of it unevenly
+        x, k = np.arange(L), np.ones(L)
+        q, joints = g.uniform(0, .25)*ppm, []
+        while q < L:
+            joints.append(q)
+            q += g.uniform(.17, .34)*ppm
+        for j in joints:
+            k *= 1-.58*np.exp(-((x-j)/(.0026*ppm))**2)
+            k *= 1+.24*np.exp(-((x-j-.009*ppm)/(.006*ppm))**2)
+        hue = np.array([(1, 1, 1), (1.06, .96, .80), (.90, .98, .78), (.80, .72, .62), (1.12, 1.08, 1.0)])[g.choice(5, p=[.34, .24, .16, .14, .12])]
+        k = k*(1+_wave(g, L, .11, .06*ppm)+_wave(g, L, .05, .008*ppm))*tone
+        col = base*hue*k[:, None]
+        for j in joints:                                        # the sheath: a pale papery leaf that wraps it above a knuckle and ends in a torn edge
+            if g.random() < sheath:
+                a, e = int(j), int(min(L, j+g.uniform(.04, .15)*ppm))
+                col[a:e] = col[a:e]*.35+base*np.array((1.18, 1.12, 1.02))*.72*(1+_wave(g, e-a, .14, .004*ppm))[:, None] if e-a > 4 else col[a:e]
+        return col
+    y = -.004*ppm
+    while y < T+.004*ppm:                                       # the wall itself: reeds side by side, each of two or three lengths that lap
+        r = g.uniform(*across)*ppm/2
+        x0, left = int(g.integers(n)), n
+        tone = np.clip(g.normal(1, .17), .55, 1.5)
+        for k in range(int(g.integers(1, 4))):
+            L = int(n*g.uniform(.45, .9)) if left == n else left+int(.05*ppm)
+            L = min(L, n)
+            line = y+r+_wave(g, L, .0016*ppm, .28*ppm)+np.linspace(0, g.normal(0, .0022)*ppm, L)
+            b.stem(g, x0, line, r*g.uniform(.88, 1.08), g.uniform(0, .0035)*ppm, coat(L, r, tone*g.uniform(.9, 1.1)))
+            x0, left = x0+L-int(.03*ppm), left-L+int(.03*ppm)
+            if left <= 0:
+                break
+        if left > 0:
+            line = y+r+_wave(g, left+8, .0016*ppm, .28*ppm)
+            b.stem(g, x0, line, r, .001*ppm, coat(left+8, r, tone))
+        y += r*2*g.uniform(.84, 1.02)
+    for _ in range(26):                                         # thin ones that slipped, broke or fell across
+        L = int(g.uniform(.12, .9)*ppm)
+        y0 = g.uniform(.02, .98)*T
+        line = y0+np.arange(L)*g.normal(0, .035)+_wave(g, L, .002*ppm, .2*ppm)
+        b.stem(g, g.integers(n), line, g.uniform(.0014, .0032)*ppm, .0095*ppm, coat(L, 1, g.uniform(.7, 1.25)))
+    cc, hh = _finish(b, n, None, 1.)
+    k = n/2048
+    split = ease(noise(seed+17, 6, 900, .3, stretch=.012, shape=(T+T % 2, n))[:T], 1.25, 1.9)          # hair cracks along them
+    run = ease(noise(seed+18, 1.5, 60, .9, stretch=.06, shape=(T+T % 2, n))[:T], .25, 1.9)*stain       # damp, drawn along the reed
+    spot = ease(noise(seed+19, 12, 160, .6, stretch=.5, shape=(T+T % 2, n))[:T], 1.2, 2.2)*stain
+    cc = cc*(1-.5*split-.0*k)[..., None]*(1-run[..., None]*np.array((.50, .56, .62)))*(1-.45*spot)[..., None]
+    cc, hh, _ = develop(cc.clip(0, 1).astype('f4'), hh.astype('f4'), np.full(hh.shape, .12, 'f4'), METRES, 'fibre', 1.)
+    c[lo:hi], h[lo:hi] = cc*np.clip(level/max(float(np.median(cc.mean(-1))), 1e-4), .5, 1.6), hh
+    return c.clip(0, 1), h, s
+
+
+def trodden(c, h, seed=1, at=.98, tall=.44, strand=.0183, wear=.6):
+    """Years of feet and hands on the woven row of a fibre.sheet (at: where it begins, metres; strand: how wide one of its strands is): each strand gets a tone and a grain of its own, the dye
+    fades in patches, some strands have snapped and left a dark gap with a splinter beside it, and dirt lies between them. wear: 0 new to 1 worn out. Same place, same use."""
+    n = c.shape[0]
+    ppm, g = n/METRES, np.random.default_rng(seed+93)
+    lo, hi = round(at*ppm), round((at+tall)*ppm)
+    T, w = hi-lo, strand*ppm
+    q, z, S = c[lo:hi].copy(), h[lo:hi].copy(), (T+T % 2, n)
+    u = n/(24*max(1, round(METRES/strand/24)))                  # the weave comes round whole along U, so its strands are a little wider or narrower that way
+    i, j = (np.arange(n)/u).astype(int), (np.arange(T)/w).astype(int)
+    along = np.repeat(g.normal(1, .13, (j.max()+1, n//97+2)), 97, 1)[:, :n]           # one strand changes its tone every few hands
+    up = np.repeat(g.normal(1, .11, (T//71+2, i.max()+1)), 71, 0)[:T]
+    hair = noise(seed+21, 30, 900, .3, shape=S)[:T]
+    q = q*((along[j]+up[:, i])/2*(1+.09*hair))[..., None]
+    fade = ease(noise(seed+22, 1.5, 12, 1.1, shape=S)[:T], -.2, 1.6)*wear*.62                       # where it is walked on, both colours come to one
+    mean = q.mean((0, 1))
+    q = q*(1-fade[..., None])+(mean*(.55+.6*(q.mean(-1)/q.mean())[..., None]))*fade[..., None]
+    dirt = ease(noise(seed+23, 3, 60, .9, shape=S)[:T], .3, 2.)*wear
+    q = q*(1-.55*dirt[..., None]*np.array((.85, .95, 1.05)))
+    low = ease(-z/(z.std()+1e-9)+z.mean()/(z.std()+1e-9), .2, 1.8)
+    q = q*(1-.45*low*wear)[..., None]
+    for _ in range(int(46*wear)):                               # snapped strands
+        a, b = int(g.integers(i.max()+1)), int(g.integers(1, j.max()))
+        k = int(g.integers(1, 4))
+        ys, xs = (slice(int(b*w), int((b+1)*w)), slice(int(a*u), int((a+k)*u))) if g.random() < .5 else (slice(int(b*w), int((b+k)*w)), slice(int(a*u), int((a+1)*u)))
+        q[ys, xs] *= g.uniform(.22, .45)
+        z[ys, xs] -= .0028
+    b = Bed(T, n, (0, 0, 0))
+    for _ in range(int(60*wear)):                               # and their splinters
+        L = int(g.uniform(.015, .07)*ppm)
+        b.stem(g, g.integers(n), g.uniform(0, T)+np.arange(L)*g.normal(0, .6), g.uniform(.0006, .0016)*ppm, .003*ppm, mean*g.uniform(.9, 2.))
+    on = b.A > 0
+    q[on], z[on] = b.C[on], z[on]+.002
+    c[lo:hi], h[lo:hi] = q.clip(0, 1), z
+    return c, h
 
 
 def char(look=wood.Wood(base=(66, 48, 36), grey=.05, wear=.3, checks=1., tool='adze', joints=False), n=2048, burnt=.72, ash=.16, seed=3):
