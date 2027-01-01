@@ -217,6 +217,14 @@ def bank():
         m.add(b, (x, y, h(x, y)-r*.45), g.uniform(0, 6))
     for i, (x0, w) in enumerate(((-15.4, 3.4), (-12.2, 3.6), (-8.8, 3.0), (-6.4, 2.4), (4.2, 2.6), (6.6, 3.2), (9.6, 3.4), (12.8, 3.0))):      # the great roots of the trees on the brow, gripping the slope, each forking as it goes
         L.over(m, Slope(x0, w), w*g.uniform(.3, .7), g.uniform(3.2, 4.6), (.17, .11, .20, .13)[i % 4], i*3+2, back=.5, fork=3, moss=.45, bounds=(-1.5, w+1.5, .0, 4.4))
+    for i, (x, y, r) in enumerate(((-7.4, 3.3, 1.35), (-11.8, 2.9, 1.25), (7.0, 3.4, 1.4), (10.6, 2.8, 1.2), (-4.9, 3.7, .95), (4.9, 3.6, .9))):      # mossed ledges that stand out of the bank, the roots and moss of what grows on them hanging under the lip
+        b = K.boulder(r, i+71, .42)
+        b.shade(lambda P, N: np.where(N[:, 2:] > .25, np.array([.50, .68, .30]), .85))
+        z_ = h(x, y)-.05
+        m.add(b, (x, y, z_), g.uniform(-.3, .3))
+        lip = [(x+u*r*.72, y-r*.74*math.sqrt(max(0., 1-(u*.8)**2)), z_+r*.16) for u in np.linspace(-1, 1, 5)+g.normal(0, .06, 5)]
+        L.hanging(m, lip, (.25, .8), .016, i+5, 4)
+        X.foot(m, [(x-r, y-r*.55), (x, y-r*.95), (x+r, y-r*.55)][::-1], i+11, z=h, big=.20)
     class Brow(Slope):                                       # over the wall's head, from the brow down to its coping
         def at(self, s, up, d=0.):
             s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
@@ -281,7 +289,7 @@ def build():
     S.put("Column", -2.5, -7.4, None, .3, "a column for a cable"); S.put("ColumnBroken", 2.1, -8.6, None, 1.1, "a column, snapped")
     S.put("FaceStone", -6.6, .1, None, .35, "a face cut in a standing block"); S.put("FaceStone2", 7.2, -2.6, None, -.55, "a face cut in a standing block")
     S.put("Rubble", 3.9, 1.0, None, .3, "fallen stones")
-    S.views = {"from the path": ((-3.5, -15.5, 2.5), (.6, 3, 3.4), 26), "at the gate": ((2.6, -5.2, 2.4), (-.4, 2.4, 2.4), 22), "from the slope": ((15, -6, 6.4), (0, 4, 3), 28), "from the west": ((-13.5, -5.5, 2.6), (0, 3.4, 2.9), 26)}
+    S.views = {"from the path": ((-.3, -14.6, 2.4), (.1, 3, 3.1), 24), "at the gate": ((2.6, -5.2, 2.4), (-.4, 2.4, 2.4), 22), "from the slope": ((15, -6, 6.4), (0, 4, 3), 28), "from the west": ((-13.5, -5.5, 2.6), (0, 3.4, 2.9), 26)}
     clear = [(-.5, y, 1.9) for y in range(-30, 3, 2)]+[(-15.5, 1.5, 3), (15, -6, 3), (2.6, -5.2, 2.5), (-3.5, -15.5, 3)]
     S.put("PathMouth", 0, 0, 0, 0, "the old path")
     piece("MouthDress", mouthdress); S.put("MouthDress", 0, 0, 0, 0, "wax and bowls left before the gate")

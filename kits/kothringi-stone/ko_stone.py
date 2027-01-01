@@ -208,18 +208,18 @@ def cobbled(c, wide, ragged, g, size=(.34, .27)):
             l = size[0]*g.uniform(.62, 1.35)
             if g.random() > .02+.5*max(0., (abs(x+l/2)-w*.80)/(w*.4)):
                 X.append(mid+o*(x+l/2)+d*g.uniform(-.03, .03))
-                T.append((l*1.17, row*1.17, math.atan2(o[1], o[0])+g.normal(0, .07)))
+                T.append((l*1.03, row*1.04, math.atan2(o[1], o[0])+g.normal(0, .07)))
             x += l
         s += row
     return np.array(X), np.array(T)
 
 
 def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
-    """Cobbles bedded in the ground: each a low worn cushion of seven sides, no two alike, mossed down its flanks. 21 triangles each."""
-    n, k = len(X), 7
+    """Cobbles bedded in the ground: each a low worn cushion of eight sides, no two alike, mossed down its flanks. 24 triangles each."""
+    n, k = len(X), 8
     A = np.linspace(0, math.tau, k+1)[:-1]+g.uniform(0, 1, (n, 1))
-    R = g.uniform(.86, 1.06, (n, k))
-    sq = lambda v: np.sign(v)*np.abs(v)**.72                        # nearer a worn block than an egg
+    R = g.uniform(.93, 1.05, (n, k))
+    sq = lambda v: np.sign(v)*np.abs(v)**.42                        # a worn block, never an egg
     u, v = sq(np.cos(A))*R*T[:, :1]/2, sq(np.sin(A))*R*T[:, 1:2]/2
     c, s = np.cos(T[:, 2:]), np.sin(T[:, 2:])
     z0 = gz(X[:, 0], X[:, 1])+lift+g.normal(0, .010, n)
@@ -227,7 +227,7 @@ def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
     def ring(q, h):
         a, b = u*q, v*q
         return np.stack([X[:, :1]+c*a-s*b, X[:, 1:]+s*a+c*b, z0[:, None]+h+a*lean[:, :1]+b*lean[:, 1:]], -1)
-    O, I = ring(1.0, -.055), ring(.80, .0)
+    O, I = ring(1.0, -.045), ring(.86, .0)
     M = np.stack([X[:, 0], X[:, 1], z0+.016], -1)
     tone_ = tone(g, n, .62, .96)*np.array([.98, 1., .93]) if col is None else np.broadcast_to(np.asarray(col, float), (n, 3))
     off, kt = g.random((n, 1, 2))*3, TILES.get(mat, 1.)
@@ -250,7 +250,7 @@ def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
         m.tris(mat, np.stack(P, 2).reshape(-1, 3, 3), np.stack([uv(q) for q in P], 2).reshape(-1, 3, 2), np.clip(np.stack([full(q) for q in C], 2), 0, 1).reshape(-1, 3, 3), np.stack(N, 2).reshape(-1, 3, 3))
 
 
-def way(line, wide, ground, seed=0, lift=.035, ragged=.35):
+def way(line, wide, ground, seed=0, lift=.018, ragged=.35):
     """A cobbled way laid on the land along points (x, y): it follows ground(x, y), and its edges run out among the grass stone by stone. Foot: the scene's own height."""
     m, g = Mesh(), np.random.default_rng(seed)
     c = sh.LineString(np.asarray(line, float))
@@ -648,11 +648,15 @@ def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
 
 
 # ---------------------------------------------------------------- ground works
-def terrace(r, h, a0, a1, t=.7, seed=0, coping=True, out=True, moss=.45, wet=None, lip=0., walk=1.5):
+def terrace(r, h, a0, a1, t=.7, seed=0, coping=True, out=True, moss=.45, wet=None, lip=0., walk=1.5, foot=True):
     """A curved bank wall, h high, on an arc of radius r. out: it looks away from the middle (a hill), or toward it (a basin). It has earth behind it, so one face. walk: how wide a paved strip lies behind the coping."""
     m, g = Mesh(), np.random.default_rng(seed+3)
     side = drum(r-t if out else r, h, t, side="out" if out else "in", batter=.09, a0=a0, a1=a1, seed=seed, moss=moss, wet=wet, foot=out, cap=False)
     m.add(side)
+    if out and foot:
+        import ko_dress
+        A_ = np.linspace(a1, a0, max(3, round((a1-a0)/4)+1))*D
+        ko_dress.foot(m, [((r+.14)*math.cos(a), (r+.14)*math.sin(a)) for a in A_], seed)
     if walk and out:
         disc(m, r-.42, h-.01, PAVE, hole=r-.42-walk, a0=a0, a1=a1, seed=seed, thick=.25)
     if coping:
@@ -825,7 +829,16 @@ def boulder(r, seed=0, squash=.7, carve=None, mat=ROCK):
         k = np.clip(N[..., 2:]*1.3-.35+.5*wave(P, .8*max(r, .5), seed)[..., None], 0, 1)
         m.tris(mat, P, uv, np.clip(lum*(1-k*np.array([.42, .22, .66])), 0, 1), N)
     P = np.concatenate([p[0].reshape(-1, 3) for v in m.parts.values() for p in v])
-    if carve:
+    if carve:                                                # a mound that is somebody's: a broken kerb of stones about its foot, leaves and grit blown in between
+        C_, n_ = [], round(math.tau*r*1.15/.42)
+        for a in np.linspace(0, math.tau, n_+1)[:-1]:
+            if g.random() < .18 or abs((a-1.5*math.pi+math.pi) % math.tau-math.pi) < .35:
+                continue
+            e = g.uniform(.20, .38)
+            C_.append(cuboid((r*1.12*math.cos(a), r*1.0*math.sin(a), -.08), (e*.8, e*1.2, e*.85), a+g.normal(0, .25), lean=tuple(g.normal(0, .03, 2)), top=g.uniform(.7, .92)))
+        stones(m, C_, STONE, tone(g, len(C_), .55, .9)*np.array([.94, 1., .84]), .055, .02, g, skip=(0,))
+        import ko_dress
+        ko_dress.litter(m, (0, 0, .01), r*3., r*2.8, 90, seed)
         f = P[(np.abs(P[:, 0]) < .3*r) & (P[:, 2] > .05*r) & (P[:, 2] < r*squash*.8)]
         disc_cut(m, np.array([0, float(np.percentile(f[:, 1], 3))-.02, r*squash*.38]), (0, -1, .18), r*.95, carve)
     m.hull(P[::7])

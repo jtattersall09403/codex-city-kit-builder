@@ -14,3 +14,9 @@
 | 2026-12-30 | A name decides what a check takes a model for | `DoorReed` was a plant, `DoorHide` a thing to take, `Kiln2` a fire without a fire | Plain names: `DoorFlap`, `KilnCold` | `build.py` |
 | 2026-12-30 | A window in the gallery was half blind | Moving the camera, wider openings, a darker shaft behind | Joints of the five lengths only where no opening is cut: one ran through the window | `under.models` |
 | 2026-12-30 | A round of small additions to every room moved no score | Doing it twice | One picture opened at full size, its one real fault found at its root | `bench/ask.txt` |
+| 2027-01-01 | A stone wall is one flat sheet up close | Single stones stuck on it; a deeper painted joint | Its own sheet cut into a mesh: a ring of corners and a middle on each stone, joints between (`relief.tile`, `relief.lay`) | `kits/core/lite/relief.py` |
+| 2027-01-01 | Relief read as torn shards and streaks at arm's length | Joints 13 cm deep, six corners to a stone, the sheet's grain drawn out over their sides | Half the depth, a corner every 10 cm of edge, and for rock a picture that runs on down each step (`wears=`) | `relief.lay(scale=, wears=)` |
+| 2027-01-01 | Rock in the mine and the cave read as smeared | More blocks and ledges; a deeper relief of the same scan | Another scan with cracks in it (`marble_cliff_03`), painted at full contrast: look at all of them side by side first | `ko_paint.rock` |
+| 2027-01-01 | A carved figure stayed a mannequin in the dark | More triangles; a deeper fold | Hollows of the fine work darkened in the sheet itself, as candle soot does | `ko_sculpt.granite` |
+| 2027-01-01 | An edit during a build broke the build | Waiting | The build runs in a worktree of the last commit | `bench/full.sh` |
+| 2027-01-01 | One picture of one room took two minutes | More processes, until the memory ran out | A model is made when it is first asked for: 24 seconds | `site_.Made` |

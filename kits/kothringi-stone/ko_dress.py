@@ -357,6 +357,28 @@ def litter(m, at, w, l, n=80, seed=0):
         m.grid(LEAF, P, np.array([[(cu-q, cv-q), (cu+q, cv-q)], [(cu-q, cv+q), (cu+q, cv+q)]]), np.array(((1.10, .72, .44), (.72, .46, .30), (1.2, .92, .5), (.9, .5, .3))[int(g.integers(4))])*g.uniform(.4, .85))
 
 
+def foot(m, line, seed=0, each=1.3, wide=.45, z=None, big=.26):
+    """What gathers along the foot of an old outdoor wall: stones out of its head, chips between them, leaves banked in the corner. line: points (x, y) along the foot, the wall on its left. z(x, y): the ground."""
+    g, P = np.random.default_rng(seed+71), np.asarray(line, float)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    z = z or (lambda x, y: 0.)
+    C, K = [], []
+    for s in np.arange(each*.3, L[-1], each*.24):
+        a = np.array([np.interp(s, L, P[:, k]) for k in (0, 1)])
+        b = np.array([np.interp(min(s+.05, L[-1]), L, P[:, k]) for k in (0, 1)])-np.array([np.interp(max(s-.05, 0), L, P[:, k]) for k in (0, 1)])
+        o = np.array([b[1], -b[0]])/max(np.hypot(*b), 1e-9)
+        for _ in range(int(g.integers(1, 4))):
+            q = a+o*abs(g.normal(.10, wide*.55))+b/max(np.hypot(*b), 1e-9)*g.normal(0, .15)
+            e = big*g.beta(1.1, 3.2)+.035
+            C.append(cuboid((*q, z(*q)-e*.28), (e*g.uniform(1., 1.6), e*g.uniform(.8, 1.1), e*g.uniform(.55, .85)), g.uniform(0, 3.1), lean=tuple(g.normal(0, .05*e, 2)), top=g.uniform(.72, .95)))
+            t = g.uniform(.45, .9)
+            K.append((t*(1-.3*g.random()), t, t*(.72+.2*g.random())))
+        if g.random() < .5:
+            q = a+o*abs(g.normal(.15, .22))
+            litter(m, (*q, z(*q)+.004), .55, .5, 7, int(g.integers(9999)))
+    stones(m, C, STONE, np.array(K), .05, .016, g, skip=(0,))
+
+
 def sprout(m, at, h=.45, seed=0, out=(0, 0), kind="fern"):
     """A small fern that has rooted in a floor's joint or a wall's foot; out: which way it leans, away from the wall."""
     g, at = np.random.default_rng(seed), np.asarray(at, float)
