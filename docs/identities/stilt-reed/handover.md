@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, stock.py and lake.py now give pale merchant houses a lime wash because SrWhite proved to be harbour masonry. Next paint SrLime, seat the two projecting decks and move the lifting line clear of the stair.
+In hand, lakefront.py adds bearers, shutters, a second landing, mooring rope and market goods. The first AleHouse cameras are ready. Next verify the new exterior, check AleHouse and inspect the other rooms.
 
 ## For the lead
 

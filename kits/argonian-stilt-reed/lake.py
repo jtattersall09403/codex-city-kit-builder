@@ -206,3 +206,37 @@ def taproom(w=7.2, depth=5.4, seed=102):
     return House(COAST,square(w,depth),[Door(1,depth/2),Win(0,w/4,wide=w*2.1/7.2,high=1.1),
                  Win(0,3*w/4,wide=w*2.1/7.2,high=1.1),Win(3,depth/2,wide=1.4),Win(2,w*1.6/7.2)],
                  roof="tile",pitch=.58,high=2.75,over=.48,wall="plaster",seed=seed)
+
+
+def bearer(length, seed=0):
+    """Under a projecting deck. The two end knees land inside the pile heads."""
+    m = Mesh()
+    a = length/2
+    craft.member(m,(-a-.24,0,-.39),(a+.24,0,-.39),.32,.39,WOOD,"beam1",seed=seed)
+    m.solid((0,0,-.39),(length+.48,.32,.39))
+    for sign in (-1,1):
+        end = V(sign*a,0,-1.57)
+        seat = V(sign*(a-1.28),0,-.42)
+        craft.member(m,end,seat,.23,.24,WOOD,"beam0",seed=seed)
+        for f in (.36,.88):
+            p = end+(seat-end)*f
+            works.pole(m,p-V(0,.14,0),p+V(0,.14,0),.045,DARK,sides=8)
+        weave.lash(m,(sign*(a-.36),0,-.39),(1,0,0),.237,n=4,rope=.02,per=12)
+    return m
+
+
+def shutters(w=1.5, high=1.05, angle=.4, seed=0):
+    """Louvred leaves hinged to the two sides of an opening on the south wall."""
+    m = Mesh()
+    for sign in (-1,1):
+        panel = Mesh()
+        width = min(.53, w*.42)
+        for x in (0,width):
+            craft.member(panel,(x,0,0),(x,0,high),.053,.069,DARK,"beam0",seed=seed)
+        for z in (0,high):
+            craft.member(panel,(0,0,z),(width,0,z),.062,.064,WOOD,"beam1",seed=seed)
+        for j,z in enumerate(np.linspace(.07,high-.07,round(high/.094))):
+            craft.member(panel,(0,0,z),(width,0,z),.025,.081,WOOD,"board0",
+                         up=(0,sign*.54,1),seed=seed+j,col=.84+.03*(j%3))
+        m.add(panel,(sign*(w/2+.036),-.097,0),-angle if sign>0 else math.pi+angle)
+    return m

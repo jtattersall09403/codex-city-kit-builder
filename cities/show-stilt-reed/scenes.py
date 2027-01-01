@@ -51,11 +51,11 @@ LAKE = dict(zip(SHOPS+["CraneHouse","AleHouse"],["The salt factor","The copyist"
 S.append(scene("lake","lake-table","The town on one floor",["murkmire-coast"],
                "Merchants live above a wood of lamps. Porters carry rice up the front stair and stop at the taproom on the turn.",42,
                list(LAKE),(-2.4,-5.4,.65,0),"day",
-               [("From the ferry",(0,-28,2.),(0,2,6.25),26),
+               [("From the ferry",(1,-29,2.),(.8,2,6.25),25),
                 ("Through the piles",(5.95,-6.8,1.44),(.2,8,2.7),21),
                 ("The turning stair",(-2.54,-5.51,2.23),(-2.93,1.18,4.18),17),
                 ("The five shops",(-11.84,3.63,7.63),(1.8,7.76,8.52),18),
-                ("The hoist from the east",(20.8,-12.6,7.5),(9.6,-.8,7.7),20),
+                ("The hoist from the east",(23.8,-6.6,7.5),(9.6,-.8,7.7),20),
                 ("From the back channel",(13.3,23.8,3.6),(-4.2,8.2,6.1),19)]
                +[(LAKE[k],k,(.15,-2.33,1.66),(-.32,1.27,1.18),14) for k in SHOPS]
                +[(LAKE["CraneHouse"],"CraneHouse",(.02,-1.83,1.65),(-.1,.86,1.15),13),
