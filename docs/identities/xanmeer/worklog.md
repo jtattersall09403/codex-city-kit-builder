@@ -99,3 +99,4 @@
 - Fitted fractures to individual flag faces with joint staining. Two landing sections checked finite at 3418 and 3259 triangles.
 - Added placement and clearance notes for serpent_stack and split_flags. Room record returned zero faults.
 - Full build wrote five near models and no far changes. Tested all nine throat shields at 450 sample points. Each intersects the carved neck and extends through to the outside.
+- All views scored 95–97 with no blocking defects. Minor fork and coil regularity noted.
