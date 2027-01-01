@@ -57,8 +57,8 @@ def gable(span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', seed=1)
     m.solid((span/2, .25, spring+rise/2), (span, .5, rise)); return m
 
 
-def passage(L=2*U, w=1.6, h=2.6, drop=0., kind='old', ends=(False, False), seed=1):
-    """A way through the stone along +y, its floor's middle at the origin, its last courses stepping in. drop: it goes down by that much, in steps. ends: a wall across its near or far end."""
+def passage(L=2*U, w=1.6, h=2.6, drop=0., kind='old', ends=(False, False), seed=1, worn=False):
+    """A way through the stone along +y, its floor's middle at the origin, its last courses stepping in. drop: it goes down by that much, in steps. ends: a wall across its near or far end. worn: face a level run with eroded courses and carved corbels."""
     m = Mesh(); R = random.Random(f'passage{L}{w}{drop}{seed}'); mat = WALL[kind]; n = max(1, round(abs(drop)/.2)) if drop else 0; s = -drop/L if drop else 0.; Z = lambda y: s*y
     if n:
         for i in range(n):
@@ -79,6 +79,20 @@ def passage(L=2*U, w=1.6, h=2.6, drop=0., kind='old', ends=(False, False), seed=
     m.hull(np.array([(x, y, h+Z(y)+t) for x in (-w/2, w/2) for y in (0, L) for t in (0, .3)]))
     for far, y in enumerate((0, L)):
         if ends[far]: q = [(-w/2, y, Z(y)), (w/2, y, Z(y)), (w/2, y, h+Z(y)), (-w/2, y, h+Z(y))]; m.quad(mat, *(q if far else q[::-1]), None, .8); m.solid((0, y+(.2 if far else -.2), h/2+Z(y)), (w, .4, h))
+    if worn and not drop:
+        # Break the arrises along the two projecting shoulders, using the
+        # original continuous backing to close each chipped joint.
+        for side in (-1, 1):
+            def face(x, z, depth, height, long, mark=None):
+                ends = [(side*x, 0), (side*x, L)]
+                if side > 0:
+                    ends.reverse()
+                course(m, *ends, z, height, .036, depth, R, long, .035, 'k',
+                       loose=.005, rough=.48, signs=mark, tone=R.uniform(.72, .95))
+            face(w/2, 0, .18, .22, .78)
+            face(w/2, h-1.10, .14, .31, 1.15, 'glyph')
+            face(w/2-.20, h-.78, .29, .36, .91)
+            face(w/2-.42, h-.40, .32, .40, 1.35)
     return soot(m, -99)
 
 

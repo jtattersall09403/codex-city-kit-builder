@@ -133,8 +133,8 @@ def hall():
     P.door('hall-in', (0, .0, FL), math.pi, 'out to the top of the temple')
     P.waters = [dict(kind='flooded', top=[0., 5.5*U, 0.], foot=[0., 5.5*U, DEEP], wide=round(5*U, 2), deep=-DEEP, why='the hall stands in the lake: one level, still and green, from wall to wall of the pit and through the low passage'), dict(kind='flooded', top=[CH[0]+5*U-POOL/2, CH[1]+.5*U, 0.], foot=[CH[0]+5*U-POOL/2, CH[1]+.5*U, DEEP], wide=round(U, 2), deep=-DEEP, why='the pool in the star chamber where the swum way comes up: the same level')]
     # the way under the water, and the chamber it comes up in
-    X, Y = CH; S = round(5*U, 4); x1 = X+5*U; P.put(halls.passage, (-e, y0, DEEP), math.pi/2, L=round(-e-x1, 4), w=1.5, h=2.0)
-    pw = round(U, 4); P.put(outside.flight, (x1-POOL, Y+.5*U, DEEP), math.pi/2, w=pw, h=round(low, 4), cheeks=0, rise=.24, going=.235, seed=4)
+    X, Y = CH; S = round(5*U, 4); x1 = X+5*U; P.put(halls.passage, (-e, y0, DEEP), math.pi/2, L=round(-e-x1, 4), w=1.5, h=2.0, worn=True)
+    pw = round(U, 4); P.put(outside.flight, (x1-POOL, Y+.5*U, DEEP), math.pi/2, w=pw, h=round(low, 4), cheeks=0, rise=.24, going=.235, seed=4, dish=.027, state="worn")
     P.put(outside.paving, (x1-1.2, Y, DEEP), 0., w=1.2, d=pw, seed=4)      # the pool's bed before the door
     P.wall((x1, Y+U), (x1, Y), DEEP, low, band=None, plinth=False, doors=((round(.5*U, 3), 1.3, 1.95),), seed=9); 
     P.wall((x1, Y), (x1-POOL, Y), DEEP, low, band=None, plinth=False, seed=11); P.wall((x1-POOL, Y+U), (x1, Y+U), DEEP, low, band=None, plinth=False, seed=12)

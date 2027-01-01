@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall roof, roots and coils await new views. Next the submerged passage in halls.py, then a room build and redraw.
+**In hand** — WaterHall first repairs in halls.py, carved.py, ruins.py and temple.py. Build records WaterHall, inspect seven views and rerun independent reviews. Full export still inherited.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
