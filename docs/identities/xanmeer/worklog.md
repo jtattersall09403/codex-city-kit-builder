@@ -106,3 +106,4 @@
 - Four different winding profiles keep the same collision. Only room.json changed in the room record. Furnishing check clean.
 - Eight near models updated, 1083 in the build. The door and ledge show the new narrow lower turns and rounded throat relief.
 - Fresh review returned 97, 95, 97 and 96 for the changed views. Minor observations kept with their squares.
+- WaterHall passed with whole readings 96, 98, 97. Kept 97 and 97.25 mean by closeup.py. All seven views at least 95, layout clear. The near curb corner in C3 was the only minor short square on the retained form.

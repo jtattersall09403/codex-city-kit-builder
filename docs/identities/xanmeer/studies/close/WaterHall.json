@@ -6,182 +6,182 @@
   "WaterHall-from-the-west-ledge.jpg"
  ],
  "renders_sha": [
-  "a57b007195621258413ddaa3c7644e6043babad9bf47e6adecf0db74137afdd2",
-  "90b057364ca8d050b3b0cfa301488952f1e42e4be75970fe5984a788df3bdd36"
+  "23874836b8508a960a00b2023a866fdce08edcfce863a757243fb100da8a418f",
+  "a6968ee708f02aaa83a1c71afecbcad6a7c20b8f4b566360829ef0df300daf61"
  ],
  "whole": {
-  "says": "The glyph bands, layered sun shrine, deep niches and carved stair posts give the hall strong depth and detail. Identical thick loops dominate both long sides and the stone paving and roots have less individual wear and organic variation than the study.",
-  "score": 94
+  "says": "The paired galleries, staggered roof, rooted masonry and sun shrine sustain detail from foreground to far wall. Carving and recessed offerings enrich the bays. The closest left curb joint looks split into overlapping planes.",
+  "score": 97
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Scaled snake with open jaws and bent neck below a banded, carved capital.",
+   "shows": "Serpent head under a carved, layered capital, scales down a bent throat and open jaws.",
    "ours": [
     0,
     1,
     2,
-    4.5
+    4
    ],
    "render": 1,
-   "there": "Open jaws, eye, teeth, hood scales and angular band beneath stepped cap.",
-   "says": "The study has smoother turns in the neck. The fine carving of the eye and cap here offsets most of that difference.",
-   "score": 96
+   "there": "Fanged head with separate jaw, eye, sculpted scales and flared hood under a stepped fretwork capital.",
+   "says": "Comparable sculptural depth and finer facial work here, slightly smoother block faces.",
+   "score": 98
   },
   {
    "square": "A2",
-   "shows": "Stone-lined roof opening above high masonry between close ceiling ribs.",
+   "shows": "Stepped masonry vault closing around a stone lined shaft over the coursed end wall.",
    "ours": [
-    3.5,
+    3,
     0,
-    6.3,
+    7,
     3
    ],
    "render": 1,
-   "there": "Tall block-lined well between densely jointed ribs above the end wall.",
-   "says": "Comparable depth and more visible joints here. Study has more naturally chipped edges inside the opening.",
+   "there": "Deep ranks of offset roof stones ending against a blockwork gable around a lined opening.",
+   "says": "Equally substantial masonry. The shaft lining has less variation in its joints.",
    "score": 96
   },
   {
    "square": "A3",
-   "shows": "Long projecting roof courses with deep steps, staggered seams and worn arrises.",
+   "shows": "Long corbel courses over the colonnade with staggered joints and chipped arrises.",
    "ours": [
     5,
     0,
     9,
-    2.5
+    3
    ],
    "render": 2,
-   "there": "Individually projecting stones over a glyph course with uneven lengths and corners.",
-   "says": "Strong depth and edge variation here, with an extra band of carving below.",
-   "score": 99
+   "there": "Staggered projecting corbels with cut and broken corners over two bands of glyphs.",
+   "says": "Our relief and carved bands add depth equal to the fine erosion in the study.",
+   "score": 100
   },
   {
    "square": "A4",
-   "shows": "Hooded serpent with fangs and belly plates against a carved cap and wall blocks.",
+   "shows": "Hooded serpent with exposed belly plates, deep mouth and fangs beneath carved cornice.",
    "ours": [
-    8.6,
-    1.2,
+    8,
+    1,
     10,
-    4.4
+    4.5
    ],
-   "render": 2,
-   "there": "Wide hood, distinct fangs and individual plates jutting from the throat.",
-   "says": "The study integrates the curved belly plates into the neck better. These make a stiff ladder of flat shelves.",
-   "score": 92
+   "render": 1,
+   "there": "Long open snout and ribbed throat widening into a scaled hood under a banded capital.",
+   "says": "Comparable anatomy and detail. The study separates belly plates a little more sharply.",
+   "score": 97
   },
   {
    "square": "B1",
-   "shows": "Coils taper down to mossy pier bases along a broken shelf carrying jars.",
+   "shows": "Coils taper onto mossy layered plinths beside a worn ledge with vessels.",
    "ours": [
     0,
-    3.8,
+    4,
     3,
-    7.1
+    7
    ],
    "render": 1,
-   "there": "Large scaled loops of almost constant thickness in matched stacks on tiered bases, vessels along the ledge.",
-   "says": "The study varies pitch and radius and thins the tail into the plinth. The uniform loops here look like springs and repeat identically across bays.",
-   "score": 84
+   "there": "Scaly coils narrowing to stacked rings over green stone feet with jars spaced by the gallery edge.",
+   "says": "Matching fullness and fine scale relief. The study has more varied damage across the plinth faces.",
+   "score": 95
   },
   {
    "square": "B2",
-   "shows": "Patinated sun with raised boss, rings and fine rays framed in masonry over the landing.",
+   "shows": "Raised bronze sun with a domed boss, patina, narrow concentric borders and pointed rays.",
    "ours": [
-    1.4,
-    0.45,
-    4.8,
-    6
+    2,
+    1,
+    4.5,
+    5
    ],
    "render": 2,
-   "there": "Relief face, faceted rays, engraved ring and mottled metal within nested glyph frames.",
-   "says": "Richer relief and finer inscription here, down to individual marks and layered borders.",
+   "there": "Sculpted face inside folded rays on mottled metal, surrounded by glyphs, studs and a recessed square frame.",
+   "says": "Richer relief and border detail here.",
    "score": 100
   },
   {
    "square": "B3",
-   "shows": "A trunk forks over a ledge between niche and serpent, roots dangling down the wall.",
+   "shows": "Serpent pier beside a twisting root spreading over the gallery lip into fine branching strands.",
    "ours": [
-    5.4,
+    6,
     2,
-    7.9,
+    8,
     7
    ],
    "render": 2,
-   "there": "Long grooved trunk splays into sharply crooked branches over the ledge beside the hood.",
-   "says": "Study roots swell into the joints and taper more smoothly. Here the trunk has a blunt top and the roots make several abrupt elbows.",
-   "score": 90
-  },
-  {
-   "square": "B4",
-   "shows": "Deep sloped niche with grouped vessels above a narrow shelf at a serpent base.",
-   "ours": [
-    7.6,
-    3.25,
-    9.8,
-    6.2
-   ],
-   "render": 2,
-   "there": "Battered jambs and inscribed lintel enclose a deep recess with several small objects, one larger vessel outside.",
-   "says": "Additional carved depth and layering here, with comparable fullness around the sill.",
-   "score": 98
-  },
-  {
-   "square": "C1",
-   "shows": "Recess under walkway with mossy piers, deep joints and fine trailing roots.",
-   "ours": [
-    6.9,
-    5.6,
-    10,
-    7.95
-   ],
-   "render": 2,
-   "there": "Cracked glyph lintel with thick and fine roots crossing a recessed opening.",
-   "says": "Strong fine ornament and root depth here. Study has more irregular erosion on the vertical stones.",
-   "score": 97
-  },
-  {
-   "square": "C2",
-   "shows": "Central stair with worn raised edges descending into pool, visible part only.",
-   "ours": [
-    3.4,
-    5.5,
-    7.4,
-    9.1
-   ],
-   "render": 2,
-   "there": "Jointed green treads with rounded noses and broad sloping side stones.",
-   "says": "Comparable depth, with more individual seams and mottled staining here.",
-   "score": 98
-  },
-  {
-   "square": "C3",
-   "shows": "Near stair lip and a low worn border turning onto the landing.",
-   "ours": [
-    1.3,
-    6.8,
-    5.4,
-    10
-   ],
-   "render": 1,
-   "there": "Bevelled slabs beside a capped newel with a carved snake and stepped line.",
-   "says": "The relief adds intricacy. The exposed coping has less local wear than in the study.",
+   "there": "Bark ridges run down a thick trunk beside the coils into a dense spray of roots over the broken rim.",
+   "says": "The study twists and divides higher up, ours has equally intricate roots below and more masonry relief.",
    "score": 96
   },
   {
-   "square": "C4",
-   "shows": "Landing flags with chipped seams, hairline splits and moss at the curb.",
+   "square": "B4",
+   "shows": "Deep splayed recess framed by rough blocks with vessels in the recess and along the shelf.",
    "ours": [
-    1.9,
-    5.3,
-    4,
-    6.5
+    7.75,
+    2.6,
+    9.75,
+    6
    ],
    "render": 2,
-   "there": "Moss-streaked flags with deep straight joints and chunky bevels.",
-   "says": "Study has distinct branching splits, exposed worn patches and growth following the joints. Here the broad mottling cuts across otherwise plain flags.",
-   "score": 88
+   "there": "Recess with sloped jambs, inscribed lintel, supported sill, several small offerings and a larger vessel in front.",
+   "says": "Equal depth and fullness, richer lintel and sill here.",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "Stained pool wall broken by low framed doorway and exposed rootlets.",
+   "ours": [
+    7,
+    5.6,
+    9.5,
+    7.7
+   ],
+   "render": 2,
+   "there": "Roots cross a recessed opening with a decorated header and mottled stone jambs.",
+   "says": "The study has denser surface growth, ours has more carved layers and branching.",
+   "score": 98
+  },
+  {
+   "square": "C2",
+   "shows": "Exposed steps down to the water between raised stone cheeks.",
+   "ours": [
+    3.5,
+    5.5,
+    7,
+    9
+   ],
+   "render": 2,
+   "there": "Segmented steps with softened noses and green staining between sloping stone borders.",
+   "says": "Ours shows more detail at the joints and along the cheeks.",
+   "score": 100
+  },
+  {
+   "square": "C3",
+   "shows": "Worn raised edge of near landing with joints and a return beside flat paving.",
+   "ours": [
+    0,
+    7,
+    3.5,
+    10
+   ],
+   "render": 1,
+   "there": "Carved corner post beside raised coping with a long thin diagonal wedge across the slab left of the post.",
+   "says": "The carving adds detail but the wedge looks like intersecting slabs, less convincing than the worn continuous return in the study.",
+   "score": 89
+  },
+  {
+   "square": "C4",
+   "shows": "Broad landing with cracked, uneven flags, moss in the joints and low stone curb.",
+   "ours": [
+    1.5,
+    5.1,
+    4.5,
+    6.8
+   ],
+   "render": 2,
+   "there": "Uneven flags with dark fractures, streaky moss and chipped edging alongside a relief post.",
+   "says": "Comparable variation in joints and wear, more articulated coping here.",
+   "score": 98
   }
  ],
- "whole_sha": "cef491c5592fc1d9aeda30818c8a2512daefce61488cfbd9e7fa09aeb04e2264"
+ "whole_sha": "8b8c592b5cdb5516daa082f2ac145d8941e8678824b4713baeea9842290c4579"
 }
