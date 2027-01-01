@@ -43,7 +43,7 @@
    "put": {
     "against": "e",
     "in": "zone:B",
-    "along": 0.67
+    "along": 0.81
    },
    "why": "the day's takings",
    "contents": "valuables",
@@ -51,7 +51,7 @@
    "owner": "copyist",
    "pose": [
     1.761,
-    -0.754,
+    -1.376,
     2.6,
     4.712
    ],
@@ -84,12 +84,12 @@
    "put": {
     "against": "s",
     "in": "zone:B",
-    "along": 0.23
+    "along": 0.61
    },
    "why": "private workbench",
    "pose": [
-    0.713,
-    -1.752,
+    -0.293,
+    -1.759,
     2.6,
     3.142
    ],
@@ -103,13 +103,13 @@
     "at": "desk",
     "side": "front",
     "gap": 0.06,
-    "slide": 0.18
+    "slide": 0.38
    },
    "why": "for writing",
    "user": "copyist",
    "pose": [
-    0.793,
-    -0.781,
+    -0.124,
+    -0.788,
     2.6,
     3.142
    ],

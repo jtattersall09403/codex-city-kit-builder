@@ -319,7 +319,17 @@ def hatch_frame(hole):
 def shop_stair():
     """Pin the treads to the strings. One handhold on the open side of the stair."""
     run,rise=2.06,2.6
-    m = frame.stair(rise,run,.9,COAST,"n",seed=9,nosing=True)
+    m = frame.stair(rise,run,.9,COAST,"",seed=9,nosing=True)
+    rake=V(run,0,rise)
+    frame.rail(m,[(-.064,.59),(1.56,.59)],COAST,high=.91,base=rise,every=.77,seed=40)
+    for i,t in enumerate((.05,.34,.64,.94)):
+        p = rake*t+V(0,.469,0)
+        works.pole(m,p-Z*.18,p+Z*.96,.054,WOOD,seed=i,sides=8)
+        for z in (.44,.884):
+            weave.lash(m,p+Z*z,Z,.055,n=3,rope=.008,per=10,across=1)
+    for z,r in ((.48,.027),(.95,.047)):
+        p=V(0,.469,z)
+        works.pole(m,p+rake*.018,p+rake*.97,r,DARK,sides=9,taper=1.)
     n=round(rise/.24)
     for i in range(1,n):
         x,z=run*(i-.5)/n+.04,rise*i/n

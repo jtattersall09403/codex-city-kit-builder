@@ -996,7 +996,17 @@ def beamhoist(l=2.6, drop=.9, seed=0, W=WOOD, straps=.8, belay=None):
     craft.turned(m, V(0, -.036, -.29), (0, 1, 0), [(0, .104), (.010, .106), (.022, .078), (.050, .078), (.062, .106), (.072, .104)], IRON, "plate", 18, c*.9)
     craft.turned(m, V(0, -.100, -.29), (0, 1, 0), [(0, .010), (.004, .024), (.196, .024), (.200, .010)], IRON, "worn", 8, c)
     craft.chain(m, [V(.082, 0, -.29), V(.082, 0, -.29-drop)], IRON, "bar", .078, .013, col=c)
-    craft.chain(m, [V(-.082, 0, -.29), V(-.082, 0, -.29-drop*.55), V(-.10, .02, -.29-drop*.72)], IRON, "bar", .078, .011, col=c*.9)
+    if belay is None:
+        craft.chain(m, [V(-.082, 0, -.29), V(-.082, 0, -.29-drop*.55), V(-.10, .02, -.29-drop*.72)], IRON, "bar", .078, .011, col=c*.9)
+    else:
+        # Run the return over the sheave to a bolted horn on the wall.
+        B = V(*belay)
+        p = V(-.082,0,-.29)
+        craft.chain(m,[p,(p+B)*.5-Z*.14,B],IRON,"bar",.13,.019,col=c*.9)
+        craft.member(m,B-V(.148,0,.18),B-V(.148,0,-.18),.12,.052,IRON,"strap",up=(1,0,0),col=c)
+        craft.turned(m,B-V(.155,0,0),(1,0,0),[(0,.04),(.155,.026),(.17,.047),(.21,.044)],IRON,"worn",9,c)
+        for t in (-.12,.12):
+            craft.turned(m,B+V(-.14,0,t),(1,0,0),[(0,.02),(.039,.014)],IRON,"worn",7,c)
     P = V(.082, 0, -.31-drop)
     craft.turned(m, P-Z*.075, Z, [(0, .018), (.014, .032), (.046, .032), (.060, .016), (.085, .012)], IRON, "worn", 9, c)
     H = [P-Z*.07, P-Z*.11, *[P+V(.075*math.cos(a), 0, -.205+.080*math.sin(a)) for a in np.linspace(.42*math.pi, -1.12*math.pi, 13)]]

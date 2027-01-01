@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, InkHouse passed at 95 and 95.75. CraneHouse and InkHouse have comparison records in studies/close. Next export InkHouse from this clean build and check the revised rail at SailHouse.
+In hand, CraneHouse and InkHouse passed at 95. CraneHouse export d229f3db is sent. SailHouse scored 86 to 92. lake.py now includes the loft guard and midrail. The actual belay path is in finery.py. The chart, shelf and InkHouse chair have moved and placements pass. Next rebuild the revised rooms, redraw and verify while reading the exterior.
 
 ## For the lead
 
