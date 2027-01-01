@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, The ray at the high hut hit the flat base of the roof solid 2.10 metres above the floor while the drawn skin was at 4.19 metres. In house.py the base now sits on the wall plate. The slip and mangrove collision findings are gone and every interior walk is clean. Next finish the review draws and rebuild for final collision.
+In hand, The ceiling change in house.py only affects collision. The drawn surfaces are unchanged. Next review the pictures and rebuild the collision.
 
 ## For the lead
 
