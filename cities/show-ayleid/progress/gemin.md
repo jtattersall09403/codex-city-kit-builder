@@ -4,6 +4,10 @@ Paired bands on each stone guide mark a place to step. A spur leads towards the 
 
 ![The two leaning rock faces and the guides running through shallow water](gemin-at-the-cleft.jpg)
 
+![Grit held by the raised guides](gemin-the-cords.jpg)
+
+![The gravel lip along the crossing](gemin-the-wash.jpg)
+
 ![The last dry step between the slabs](gemin-under-the-slabs.jpg)
 
 ## The listening room
@@ -13,6 +17,8 @@ The Orma left no lamps. These views follow a visitor carrying a light. One hand 
 ![The passage opening into the listening room](gemin-the-listening-room.jpg)
 
 ![Listening hollows in the wall and a bench curved to fit](gemin-at-the-turn.jpg)
+
+![The smooth turn between the straight approach and the circular track](gemin-grooved.jpg)
 
 ## Beyond the second dive
 

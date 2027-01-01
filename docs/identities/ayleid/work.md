@@ -749,3 +749,7 @@ At Gemin the smooth hillside did not explain why the slabs lean. Replaced its fa
 ### 01:47 UTC · First readings of the ford and vaults
 
 Inspected all twelve paired sheets. The outside reached 90 overall and 90.45 for the scored squares. A4 and B1 both 86. The guide cords need silt caught between them, the ledges smaller fractures and the roots a wider range of ages. Inside reached 92 and 91.5. C3 at 78 identified a real crossing of bars outside the listening rings. A smooth crescent between the two tracks leaves each groove legible to the foot. Reworking the guide and seat too. Both library door directions passed in Chromium.
+
+### 01:53 UTC · The smooth turn
+
+Cut the spoke back before the continuous quarter bands, flared the lips around the turn and tested the separation at both chamber radii. Kept the closed bench shell and all collision bounds. Gave the niche returns a worn end, differentiated the rubbed hollows from the rougher seat edge, turned the cut ledges back into the bank and confused the waterline with gravel and silt. The 127 tests passed, including clearance at the warden's crossing. Both routes passed again. The register counted 26 objects inside and two on the bank before loose goods. Kept the silt visible under the chips for this build. A separate pebble-strip treatment remains an option if the fresh reading finds the shore too bare.

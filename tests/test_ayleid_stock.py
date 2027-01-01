@@ -1121,3 +1121,29 @@ def test_orma_furniture_is_closed_and_within_budget(kit,name):
     edges=np.stack((idx,np.roll(idx,1,axis=1)),axis=2).reshape(-1,2)
     _,copies=np.unique(np.sort(edges,axis=1),axis=0,return_counts=True)
     assert np.all(copies==2)
+
+
+@pytest.mark.parametrize("radius",[4.,5.])
+def test_orma_turn_leaves_a_smooth_apron_between_ribs(kit,radius):
+    import vaults_ay as v
+    bend=v.bend()
+    fork=v.fork(radius)
+    assert 0<max(bend.count,fork.count)<5200
+    def radial_limits(mesh,centre):
+        p,_,_,n=mesh.merged()[v.WORN]
+        assert np.isfinite(n).all()
+        assert n[...,2][p[...,2]>.021].min() > 0.
+        return np.linalg.norm(p[...,:2]-centre,axis=-1)
+    assert radial_limits(fork,[0,radius]).min()-radial_limits(bend,[0,0]).max()>.04
+
+
+@pytest.mark.parametrize("sign",[-1,1])
+def test_gemin_ford_silt_stays_clear_of_the_crossing(kit,sign):
+    import gemin_ay as g
+    for m in (g._cord_silt(sign),*(g._ford_toe(lambda x,y:.12*x,sign,i) for i in (0,1))):
+        assert m.count<=5100 and not m.hulls and not m.boxes
+        for p,uv,tint,n in m.merged().values():
+            assert all(np.isfinite(a).all() for a in (p,uv,tint,n))
+            assert np.min(sign*p[...,0])>.84
+            if sign>0:
+                assert np.min(abs(p[...,1]-10.56))>.7

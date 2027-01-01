@@ -23,18 +23,19 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
     The thumb cut and the rubbed bead share a continuous profile. Above
     them the mouths of the listening bowls roll into blind stone throats.
     """
+    from processional_ay import _pitted
     m = Mesh()
     G = bays.rng(f"orma-wall{seed}{mode}")
     turn = bool(radius) and mode in ("echo","hum")
     pocket = mode in ("echo","hum","niche","bed")
     rail = turn or not (pocket or mode in ("bare","fall"))
     if pocket:
-        steps = 8 if turn else 16
+        steps = 8 if turn else (34 if mode=="niche" else 16)
         cells = width*(np.array([0,.402,.518,.865,1])-.5) if turn else np.array([-width/2,width/2])
         U = np.concatenate([np.linspace(l,r,steps,endpoint=False)
                             for l,r in zip(cells,cells[1:])]+[cells[-1:]])
     else:
-        n = min(55,max(12,round(width/.084)))
+        n = min(52 if rail and not radius and not rise else 55,max(12,round(width/.084)))
         U = np.linspace(-width/2,width/2,n+1)
     phase = G.uniform(0,math.tau)
     def map_points(x,depth,z):
@@ -52,6 +53,14 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
         grain = .049*np.cos(3.7*x+2*z)+.039*np.sin(6*z-2*x)+.065*vein
         ease = np.clip((width/2-np.abs(x))/.26,0,1)*np.clip(np.minimum(z,high-z)*4,0,1)
         tone = (.81+.115*vein+.086*np.sin(4*z-x*.72))*np.interp(z,[0,.23,1.9,high],[.56,1,1,.74])
+        if mode in ("ridge","niche"):
+            # Short mineral runs cross the bedding in bunches. The wet
+            # channels erode first, leaving a hard high edge to one side.
+            trail = x+.023*np.sin(3*x+4*z+phase)+.008*np.sin(12*z+7*x)
+            run = np.maximum(0,np.sin(trail*28+phase)+.5*np.sin(trail*41))**2
+            wet = np.clip(.48+.36*np.cos(2*x-2*z)+.28*np.sin(9*x+z),0,1)
+            grain -= .034*run*wet
+            tone *= 1-.33*run*wet
         return grain*ease,tone
 
     if rail:
@@ -88,6 +97,21 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
         z += reach*hand*(.013*np.sin(3.6*u)+.005*np.sin(11*u))
         z += reach*shoulder*(.018*np.sin(u*3+phase)+.009*np.sin(u*7))
         tint = (tint*(1-hand)+hand)*np.interp(v,profile[:,0],profile[:,2])
+        # Rubbed lobes on the high edge, separated by narrow losses.
+        palm = np.exp(-((v-1.026)/.068)**4)*reach
+        chip = np.maximum(0,np.cos(17*u-9*v)+.62*np.cos(27*u+phase)-.54)
+        wear = .48+.32*np.sin(6*u-4*v)+.20*np.sin(11*u+phase)
+        y += palm*(.023*np.sin(7*u+phase)-.024*chip+.006*np.sin(26*u+8*v))
+        z += palm*((v-1.016)*(.21-.37*wear)-.01*chip)
+        tint *= 1-palm*(.12+.26*wear+.28*chip)
+        if not turn:
+            # Mineral fingers overhang the upper cut, then taper to a point.
+            lip = np.exp(-((v-1.56)/.089)**2)*reach
+            crust = np.maximum(0,.54*np.cos(13*u+phase)+.44*np.sin(23*u)+.42)
+            loss = np.maximum(0,np.sin(27*u+3*v)-.57)
+            y += lip*(.065*crust-.082*loss)
+            z -= lip*(.041*crust+.025*loss)
+            tint *= 1-lip*(.34*crust+.73*loss)
         if turn:
             z[-1] = V[-1]
             y[-1],tint[-1] = stone(U,V[-1])
@@ -101,8 +125,31 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
     if rail:
         arc = np.r_[0.,np.cumsum(np.hypot(np.diff(cut[:,0]),np.diff(V)))]
         run = np.broadcast_to(arc[:,None],u.shape)
-        for sl,mat in ((slice(None,9),ORT),(slice(8,15),WORN),(slice(14,None),ORT)):
-            _grid(m,P[sl],u[sl],run[sl],tint[sl],mat,True)
+        _grid(m,P[:9],u[:9],run[:9],tint[:9],ORT,True)
+        # The smoother crown carries a finer grain along its length.
+        uv = np.stack([u*1.44,run*2.8+.029*np.sin(10*u)],-1)/3.2
+        _pitted(m,WORN,P[13:7:-1],uv[13:7:-1],tint[13:7:-1],G,
+                min(43,round(11*width)),.011,True)
+        if not (radius or rise):
+            # Continue the bead around the nosing of the jamb. The last
+            # quadrant rolls flush with the end of the wall.
+            for i,sign in ((0,-1),(-1,1)):
+                a = np.linspace(0,PI/2,7)[None,:]
+                r = y[7:17,i,None]
+                X = sign*(width/2+.83*r*np.sin(a))
+                Y = r*np.cos(a)
+                Z = z[7:17,i,None]+0*a
+                Q = map_points(X,Y,Z)
+                _grid(m,Q,sign*(width/2+a*.17)*1.44,arc[7:17,None]*2.8+.029*np.sin(10*X),
+                      np.broadcast_to(tint[7:17,i,None],Z.shape),WORN,sign>0)
+                m.poly(ORT,Q[:,-1] if sign>0 else Q[::-1,-1],col=.49)
+        if turn:
+            _grid(m,P[13:],u[13:],run[13:],tint[13:],ORT,True)
+        else:
+            # Streaks on the recess follow gravity down to the palm rest.
+            uv = np.stack([run+.045*np.sin(u*13),-u*1.52],-1)/3.2
+            weights = .03+np.exp(-((v[14:,1:]-1.57)/.105)**2)
+            _pitted(m,ORT,P[:12:-1],uv[:12:-1],tint[:12:-1],G,29,.016,True,weights[::-1])
     else:
         _grid(m,P,u,v,tint,ORT,True)
 
@@ -132,6 +179,10 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
             rays = np.unwrap(np.arctan2(ez-cz,ex-cx))
             angle = .32*angle+.68*rays
             rough = 1+.024*np.sin(3*angle+i)+.013*np.cos(7*angle+phase)
+            if mode=="niche":
+                # Individual flakes missing from the arch's mineral crust.
+                spall = np.maximum(0,np.sin(19*angle)+.65*np.cos(31*angle)-.46)
+                rough += .046*spall
             dx,dz = np.cos(angle),np.sin(angle)
             if not turn:
                 # Deep arch over the sounding bars, squarer at its foot.
@@ -155,10 +206,18 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
                 d,c = stone(x,h)
                 d = d*min(1.,rad**4)+offset*(scale if offset>0 else depth)
                 c = c*shade*(1-np.clip(-offset*6,0,1)*.76*np.sin(angle)*min(1.,rad*2))
+                if mode=="niche":
+                    loss = spall*np.exp(-((rad-1.)/.075)**2)
+                    d -= .054*loss
+                    c *= 1-.41*loss
                 rings.append((x,d,h,c))
             X,D,H,C = np.array(rings).transpose(1,0,2)
             Q = map_points(X,D,H)
-            _grid(m,Q[:7],X[:7],H[:7],C[:7],back=True)
+            if mode=="niche":
+                uv = np.stack([H,-X*1.52],-1)/3.2
+                _pitted(m,ORT,Q[6::-1],uv[6::-1],C[6::-1],G,103,.021,True)
+            else:
+                _grid(m,Q[:7],X[:7],H[:7],C[:7],back=True)
             dist = np.vstack([D[6]*0,np.cumsum(np.linalg.norm(np.diff(Q[6:],axis=0),axis=2),axis=0)])
             _grid(m,Q[6:10],angle[None]*3.2/math.tau,dist[:4],C[6:10],WORN,back=True)
             _grid(m,Q[9:13],angle[None]*3.2/math.tau,dist[3:7],C[9:13],back=True)
@@ -166,7 +225,9 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
     # Curved returns already meet their neighbours on the wall plane.
     # A full end cap there would cut across the groove in a crossing ramp.
     for i in (() if rise or radius else (0,-1)):
-        points = P[:,i]
+        points = P[:,i].copy()
+        if rail:
+            points[7:17,1] = 0
         deep = map_points(u[:,i],np.full(len(V),-.24),v[:,i])
         G0 = np.stack([points,deep],1)
         _grid(m,G0,np.array([0,.24]),V[:,None],.5,back=i!=0)
@@ -325,6 +386,63 @@ def track(path, wide=.65, pitch=.125):
     return m
 
 
+WAY_RADIUS=1.74
+WAY_WIDTH=.422
+
+
+def fork(radius):
+    """A bell mouth on the spoke. Each cross bar bows around the outer kerb
+    before the smooth apron between the two paths. No overlapping ribs."""
+    rim=WAY_RADIUS+WAY_WIDTH/2+.056
+    length=radius-rim-.054
+    m=track([(0.,0.),(0.,length)],pitch=.112)
+    for faces in m.parts.values():
+        for p,uv,_,_ in faces:
+            x,y,z=np.moveaxis(p,-1,0)
+            f=np.clip(1-(length-y)/.81,0.,1.)
+            # Both margins roll out towards the transverse path. Ease the
+            # raised edge into the floor, leaving a smooth crescent beyond.
+            scale=1.+f**3*.88
+            x*=scale
+            y+=f*f*(rim-np.sqrt(rim**2-x*x))
+            z-=.036*f**16
+            uv[...,:]=p[...,:2]/3.2
+    # Join the new normals at every shared edge in this carved strip.
+    result=Mesh()
+    for material,(p,uv,tint,_) in m.merged().items():
+        _,idx=np.unique(p.reshape(-1,3),axis=0,return_inverse=True)
+        tri=idx.reshape(-1,3)
+        norm=np.zeros((idx.max()+1,3))
+        normal=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+        for corner in tri.T:
+            np.add.at(norm,corner,normal)
+        norm/=np.maximum(1.e-10,np.linalg.norm(norm,axis=1)[:,None])
+        result.tris(material,p,uv,tint,norm[tri])
+    return result
+
+
+def bend():
+    """One quadrant. A half-pitch at each joint makes the rhythm continuous."""
+    m=Mesh()
+    g=bays.rng("Orma circular track")
+    for i in range(23):
+        v=np.linspace(-1.,1.,8)[None,:]
+        t=np.array([-.49,-.37,-.21,-.031,.21,.38,.49])[:,None]
+        a=(i+.5+t+.034*np.cos(v*3+i))*PI/46
+        r=WAY_RADIUS+v*(WAY_WIDTH*.5-.018)
+        z=np.array([-.014,.004,.018,.024,.021,.006,-.013])[:,None]-.012*v**8
+        z-=g.uniform(.002,.011)*np.exp(-((v-g.uniform(-.5,.5))/.26)**2)
+        p=np.stack([r*np.cos(a),r*np.sin(a),z],2)
+        _grid(m,p,p[...,0],p[...,1],np.clip(.51+19*z,.19,1.),WORN)
+    a=np.linspace(0.,PI/2,81)
+    for side in (-1,1):
+        r=WAY_RADIUS+side*(WAY_WIDTH/2+np.array([-.041,-.021,0,.015,.034,.056])[:,None])
+        z=np.array([-.014,.012,.025,.031,.018,-.017])[:,None]*(.89+.095*np.cos(56*a)+.03*np.sin(28*a))
+        p=np.stack([r*np.cos(a),r*np.sin(a),z],2)
+        _grid(m,p,p[...,0],p[...,1],.59+11*z,WORN,side>0)
+    return m
+
+
 def chamber(h,x,y,z,doors,modes,radius=4.,lift=1.64,voices=()):
     """Join four 2.8 m flats with quarters of an oval, open at named bearings."""
     key = f"{round(10*radius)}x{round(100*lift)}"
@@ -335,7 +453,7 @@ def chamber(h,x,y,z,doors,modes,radius=4.,lift=1.64,voices=()):
         sx,sy = x+radius*s,y-radius*c
         if side in doors:
             h.put("AyOrmaBrow",brow,sx,sy,z,a)
-            h.put("AyOrmaSpoke"+key,lambda:track([(0,0),(0,radius-1.47)]),sx,sy,z,a)
+            h.put("AyOrmaSpoke"+key,lambda:fork(radius),sx,sy,z,a)
         else:
             mode = modes.get(side,"ridge")
             h.put("AyOrmaFlat"+mode.title(),lambda:face(mode=mode),sx,sy,z,a)
@@ -347,9 +465,8 @@ def chamber(h,x,y,z,doors,modes,radius=4.,lift=1.64,voices=()):
               x+mid*(c+s),y+mid*(s-c),z,a+PI/4)
     h.put("AyOrmaRings",rings,x,y,z)
     # Branch to both sides of the rings where sound changes direction.
-    p = [(1.65*math.cos(a),1.65*math.sin(a)) for a in np.linspace(0.,PI/2,11)]
     for i in range(4):
-        h.put("AyOrmaRoundWay",lambda:track(p,.43),x,y,z,i*PI/2)
+        h.put("AyOrmaRoundWay",bend,x,y,z,i*PI/2)
 
 
 def way(h,key,x,y,z,length,yaw,rise=0.,warning_at=None,mode="ridge"):

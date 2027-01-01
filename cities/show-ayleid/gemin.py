@@ -37,7 +37,10 @@ def outside():
         (-4.88,5.44,2.15,1.98,1.33,.59,-.11,-.17),(-4.35,6.35,1.42,1.62,1.43,.41,-.06,-.38),
         (-3.54,6.91,.79,1.29,1.34,.44,-.052,-.11),(-5.28,8.13,1.08,2.95,1.46,.39,-.047,.19))):
         P.put(f"AyGeminBeds{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t),x,y,z,a)
-        P.put(f"AyGeminLips{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip=True),x,y,z,a)
+        P.put(f"AyGeminLips{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="edge"),x,y,z,a)
+        P.put(f"AyGeminScales{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="top"),x,y,z,a)
+        if h>.67:
+            P.put(f"AyGeminTails{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="roots"),x,y,z,a)
     for i in range(13):
         k = i%5
         P.put(f"AyGeminTread{k}" if i>1 else f"AyGeminLipStone{k}",
@@ -60,6 +63,7 @@ def outside():
     P.zones.append(dict(zone="warden",lo=[4.4,7.,.46],hi=[9.6,12.,3.46]))
     sets.warden(P,7.6,8.23,.46)
     P.free.append(dict(id="crossing",at="zone:warden",why="A clear space for travellers coming in from the ford."))
+    G.dress_ford(P,soil)
     G.waterside(P,soil)
     return P
 
@@ -150,6 +154,10 @@ EXPOSURE = dict(outside=.66, inside=2.05)
 
 
 CLOSE=dict(outside={
+    "the-cords": ((.68,8.51,.63),(1.38,7.38,.02),29),
+    "the-wash": ((-.65,10.32,1.24),(-2.26,9.14,.09),34),
+    "the-runoff": ((1.96,8.46,1.69),(5.11,4.08,1.59),26),
+    "root-hairs": ((-2.16,6.78,3.15),(-4.17,5.08,3.44),26),
     "the-stone-teeth": ((-.76,9.24,1.1),(.26,4.7,.13),29),
     "the-carved-bank": ((-.12,6.39,2.27),(-3.44,4.12,3.05),22),
     "leaning-bed": ((1.27,6.41,1.82),(2.39,4.24,4.72),21),
@@ -162,6 +170,8 @@ CLOSE=dict(outside={
     inside={
     "at-the-turn": ((.54,-2.26,1.22),(-.95,-7.6,1.29),18),
     "from-the-drop": ((5.42,-6.85,1.22),(-1.14,-8.81,1.45),19),
+    "thumb-groove": ((.21,-1.66,1.35),(1.42,-3.03,1.17),30),
+    "the-bend": ((-.13,-5.77,1.1),(-2.61,-9.2,.82),31),
     "the-guide": ((-.63,-1.54,1.42),(-1.31,-2.81,1.14),19),
     "listening": ((1.01,-4.89,1.62),(-1.08,-9.17,1.58),17),
     "the-pipes": ((-.67,-8.12,1.32),(.06,-10.56,1.19),24),

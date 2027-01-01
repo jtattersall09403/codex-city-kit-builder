@@ -25,22 +25,50 @@ def bench(width=2.35, depth=.91, high=.70):
         (-.327,.981,1.),(-.367,1.,1.),(-.401,.998,1.),(-.44,.968,.96),
         (-.457,.92,.91),(-.46,.834,.87),(-.445,.45,.79),(-.46,0,.6)
     ]).T[:,:,None]
-    X = np.r_[-1.,-.994,-.977,np.linspace(-.95,.95,39),.977,.994,1.]
-    end = np.interp(abs(X),[.95,.977,.994,1.],[0,.007,.026,.064])
+    # The roll broadens across each end, then dips where a hand slides
+    # down from the back. Keep the foot of the stone on its setting line.
+    X = np.r_[-1.,-.995,-.983,-.964,np.linspace(-.94,.94,55),.964,.983,.995,1.]
+    scars = ((-.734,.012,.8),(-.36,.018,.56),(-.113,.011,1.),(.288,.012,.64),(.712,.014,.92))
+    X = np.sort(np.r_[X,[x for centre,w,_ in scars for x in (centre-w,centre,centre+w)
+                         if np.min(abs(X-x))>.005]])
+    end = np.interp(abs(X),[.9,.94,.964,.983,.995,1.],[0,.004,.011,.026,.049,.09])
     worn = np.exp(-((X+.51)/.23)**2)+.76*np.exp(-((X-.46)/.28)**2)
     grain = np.sin(14*X+5*z)+.53*np.cos(39*X-9*y)
-    Y = .28*X**2+y-end*(y+.10)*2.5+.004*grain
-    Y += .038*abs(X)**12
+    Y = .28*X**2+y-end*(y+.10)*4.1+.004*grain+.079*abs(X)**14
+    Z = z*(1-.055*X**8-end+.006*grain)-.036*worn*np.exp(-((y+.04)/.17)**4)*z
+    # A low rise for the palm just inside the rounded ends. Carry it up
+    # the back so that the seat has a hollow where the two meet.
+    palm = np.exp(-((abs(X)-.925)/.102)**2)*np.exp(-((y+.096)/.224)**2)
+    Z += .255*palm*z*np.clip((1-z)*3.5,0,1)
+    Z += .075*abs(X)**10*np.exp(-((z-.61)/.145)**2)
+    # Local spalls along the nose, widest at the crown. Let the cut run
+    # obliquely under the lip and fade into the two knee hollows.
+    lip = np.exp(-((z-.591)/.069)**2)*np.clip((y-.115)/.09,0.,1.)
+    cut = sum(k*np.exp(-((X-x+.073*(z-.591))/w)**2) for x,w,k in scars)
+    scar = lip*cut
+    Y -= .03*scar+.011*worn*lip
+    Y += .031*abs(X)**10*np.exp(-((z-.37)/.1)**2)
+    Z -= .028*scar+.023*worn*lip
     Y = np.where(z==0,.28*X**2+y,np.clip(Y,-.46,.53))
-    Z = z*(1-.12*X**8-end+.005*grain)-.032*worn*np.exp(-((y+.04)/.17)**4)*z
-    Z = np.minimum(Z,1.)
+    Z = np.where(z==0,0.,np.minimum(Z,1.))
+    # Dark beds remain at the base of the back and inside broken arrises.
+    stain = .095*np.sin(63*X+17*y)+.067*np.cos(122*X-13*z)+.052*np.sin(86*X+24*z)
+    shade = tone*(.61+stain+.063*grain+.15*worn+.38*lip+.13*palm-.81*scar)
     G = np.stack(np.broadcast_arrays(X*width/2,Y*depth,Z*high),-1)
     # Measure the sheet over both bends, including under the rolled lip.
     u = np.r_[0,np.cumsum(np.hypot(np.diff(X)*width/2,.28*depth*np.diff(X**2)))]
     v = np.r_[0,np.cumsum(np.hypot(depth*np.diff(y[:,0]),high*np.diff(z[:,0])))]
     uv = np.stack(np.broadcast_arrays(u,v[:,None]),-1)/3.2
-    for a,b,mat in ((0,4,ORT),(4,24,WORN),(24,27,ORT)):
-        m.grid(mat,G[a:b+1],uv[a:b+1],tone[a:b+1]*(1+.03*grain[a:b+1]),back=True)
+    # Keep one continuous normal where the rough edge gives way to
+    # the pair of smooth hollows. Let the bedding run across the lip.
+    skin = Mesh()
+    skin.grid(ORT,G,uv,shade.clip(.18,1.),back=True)
+    p,t,c,n = skin.parts[ORT][0]
+    along = t[...,1].mean(1)*3.2
+    polish = (along>v[11]) & (along<v[15])
+    m.tris(WORN,p[polish],t[polish],c[polish],n[polish])
+    stone = t[~polish]@np.array([[0.,1.],[-1.,0.]])
+    m.tris(ORT,p[~polish],stone,c[~polish],n[~polish])
     for i in (0,-1):
         P = G[:,i]
         m.poly(ORT,P if i==-1 else P[::-1])
