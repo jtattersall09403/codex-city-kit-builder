@@ -12,7 +12,7 @@ import numpy as np
 import clay
 from clay import Along, Clay, Round
 from stock import BAND, BANDS, COAT, GLAZE, HOT, KIND, RED, SLIP, TROD
-from lite import collide, shade, weather
+from lite import collide, seat, shade, weather
 from lite.mesh import Mesh
 
 RISE, GOING, SLOPE = .2, .32, .2/.32
@@ -21,9 +21,19 @@ RISE, GOING, SLOPE = .2, .32, .2/.32
 class Site:
     """One mass of earth and all that is joined to it. b: its body; m: what is not earth; fires, doors, plants, spots: rows in the place's metres."""
     def __init__(self, name, seed=0, wall=RED, climate=HOT, air=False, uneven=(.045, 1.7), hand=(.012, .42), rain=(0., .8)):
-        self.name, self.seed, self.wall, self.climate, self.b, self.m = name, seed, wall, climate, Clay(seed, air, uneven, hand, rain), Mesh(); self.fires, self.doors, self.soot, self.g, self.feet = [], [], [], np.random.default_rng(seed), []; self.tops = []; self.tint = None; self.age = {}
+        self.frames = []; self.name, self.seed, self.wall, self.climate, self.b, self.m = name, seed, wall, climate, Clay(seed, air, uneven, hand, rain), Mesh(); self.fires, self.doors, self.soot, self.g, self.feet = [], [], [], np.random.default_rng(seed), []; self.tops = []; self.tint = None; self.age = {}
 
     def fire(self, kind, at, width=None, **k): r = dict(kind=kind, at=[round(float(v), 3) for v in at], light=True, fixture='built in', **k); r |= dict(width=width) if width else {}; r['id'] = f'{self.name.lower()}-{len(self.fires)}'; self.fires.append(r); return r
+
+    def framed(self, out):
+        """A mesh of its own for a frame that will lie on the wall, which looks along `out`: it is pressed on when the wall is as it will be."""
+        F = Mesh(); self.frames.append((F, np.asarray(out, float))); return F
+
+    def press(self, m):
+        """Bends each kept frame to the finished skin m, its back in the clay."""
+        T = np.concatenate([r[0] for rows in m.parts.values() for r in rows])
+        for F, o in self.frames: seat.frame(self.m, F, T, o, sink=.03)
+        self.frames = []
 
     def foot(self, x, y):
         """Height of the ground a wall stands on: the highest terrace under it."""
@@ -39,6 +49,7 @@ class Site:
     def finish(self, tris, h=.13, run=18., tint=1., part=True, sills=(), keep=None, reach=5., flood=None, **k):
         """Skin the mass, weather it, shade its corners, and cut it into models no wider than `run`."""
         m = self.b.skin(Mesh(), tris, self.wall, self.tint or tint, h=h, keep=keep, **k)
+        self.press(m)
         import age; age.wear(m, self.seed, self.foot, self.soot, **{'damp': .55, 'high': .5, 'stain': .4, **self.age})
         weather.apply(m, self.climate, KIND, foot=self.foot, fires=self.soot, sills=sills)
         weather.apply(self.m, self.climate, KIND, foot=lambda x, y: self.foot(x, y)-2., fires=self.soot); m.add(self.m)

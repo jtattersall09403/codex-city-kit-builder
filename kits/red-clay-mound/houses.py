@@ -49,7 +49,7 @@ def window(s, at, a, r=.34, deep=.42, tall=0., lit=True, trim=None):
     """A round hole with a clay rim and slats of split cane in it, lamplight behind. tall: a round-topped one instead, so high, 2r wide, a reed blind let half down in it."""
     if tall: return _tall(s, np.asarray(at, float), a, 2*r, tall, deep, lit, trim)
     at = np.asarray(at, float); o = np.array([math.cos(a), math.sin(a), 0.]); v = np.array([-o[1], o[0], 0]); yaw = a+math.pi/2; s.b.put(clay.blob(at, np.abs(o)*.16+np.abs(v)*(r+.17)+[0, 0, r+.17]+.02), k=.12)
-    rim(s.m, at-[0, 0, r]+o*.10, a, 2*r+.05, 2*r+.05, .065, tint=.92, seed=int(abs(at[0]*7)) % 90); q = _hole(at, o, v, r, deep); s.b.dig(q, k=.06); A = np.linspace(0, math.tau, 13)[:-1]; c = at-o*(deep-.06)
+    rim(s.framed(o), at-[0, 0, r]+o*.10, a, 2*r+.05, 2*r+.05, .065, tint=.92, seed=int(abs(at[0]*7)) % 90); q = _hole(at, o, v, r, deep); s.b.dig(q, k=.06); A = np.linspace(0, math.tau, 13)[:-1]; c = at-o*(deep-.06)
     s.m.poly(GLASS_, [c+(v*math.cos(t)+np.array([0, 0, math.sin(t)]))*(r+.05) for t in A], [(.5+.42*math.cos(t), .5+.42*math.sin(t)) for t in A], 1. if lit else .3)
     for x in (-.34, 0, .34): works.pole(s.m, c+o*.05+v*x*r*1.5+[0, 0, -math.sqrt(1-x*x*2)*r], c+o*.05+v*x*r*1.5+[0, 0, math.sqrt(1-x*x*2)*r], .022, WOOD, sides=5, caps=(False, False), seed=int(s.g.integers(99)))
 
@@ -57,7 +57,7 @@ def window(s, at, a, r=.34, deep=.42, tall=0., lit=True, trim=None):
 def _tall(s, at, a, w, h, deep, lit, trim):
     o = np.array([math.cos(a), math.sin(a), 0.]); v = np.array([-o[1], o[0], 0]); yaw = a+math.pi/2; f = at-[0, 0, h/2]; s.b.put(clay.door(f+o*.02, yaw, w+.34, h+.17, .30, low=.17), k=.10)
     if trim: e = clay.door(f, yaw, w+.40, h+.20, .8, low=.20); s.b.rule(lambda C, n: e(C.astype('f4')) < 0, trim)
-    rim(s.m, f+o*.13, a, w+.05, h+.02, .07, foot=True, tint=.92, seed=int(abs(at[0]*7)) % 90); s.b.dig(clay.door(f+o*(.6-deep/2), yaw, w, h, 1.2+deep), k=.09); b = at-o*(deep-.05); Z = np.linspace(-h/2-.05, h/2+.05, 2); s.m.quad(GLASS_, *[b-v*x*(w/2+.05)+[0, 0, z] for x, z in ((1, Z[0]), (-1, Z[0]), (-1, Z[1]), (1, Z[1]))], [(.1, .05), (.9, .05), (.9, .95), (.1, .95)], 1. if lit else .35)
+    rim(s.framed(o), f+o*.13, a, w+.05, h+.02, .07, foot=True, tint=.92, seed=int(abs(at[0]*7)) % 90); s.b.dig(clay.door(f+o*(.6-deep/2), yaw, w, h, 1.2+deep), k=.09); b = at-o*(deep-.05); Z = np.linspace(-h/2-.05, h/2+.05, 2); s.m.quad(GLASS_, *[b-v*x*(w/2+.05)+[0, 0, z] for x, z in ((1, Z[0]), (-1, Z[0]), (-1, Z[1]), (1, Z[1]))], [(.1, .05), (.9, .05), (.9, .95), (.1, .95)], 1. if lit else .35)
     cover.reed_wall(s.m, tuple((b+o*.07-v*w*.5)[:2]), tuple((b+o*.07+v*w*.5)[:2]), b[2]+h*.02, h*.5, FIBRE, ragged=.02, seed=int(abs(at[0]*9)) % 50); works.pole(s.m, b+o*.09-v*w*.55+[0, 0, h*.02], b+o*.09+v*w*.55+[0, 0, h*.02], .028, WOOD, sides=6, seed=3)
 
 

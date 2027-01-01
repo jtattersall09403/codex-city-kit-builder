@@ -17,7 +17,7 @@ import clay
 import earth
 from clay import Along, Round
 from stock import BAND, BANDS, BRICK, CARVED, COIL, COAT, DARK, FIBRE, KIND, METAL, MUD, RED, SLIP, STRAW, TROD, WOOD, weather
-from lite import collide, cover, craft, shade, works
+from lite import collide, cover, craft, shade, ways, works
 from lite.mesh import Mesh
 
 DAY = 'RcDay'
@@ -28,7 +28,7 @@ DEG = math.pi/180
 class Room(earth.Site):
     """A hollow in the earth. floors: (outline or None, height); ways: lines with their heights and widths; reserves, lights, spots: rows for its record."""
     def __init__(self, name, seed=0, wall=RED, climate=INSIDE, uneven=(.05, 1.5), hand=(.021, .4)):
-        super().__init__(name, seed, wall, climate, True, uneven, hand); self.hidden, self.late = [], []; self.age = {}; self.fit = Mesh(); self.reserves, self.lights, self.spots, self.levels, self.ways, self.chambers, self.waters, self.free = [], [], [], set(), [], [], [], []
+        super().__init__(name, seed, wall, climate, True, uneven, hand); self.hidden, self.late = [], []; self.age = {}; self.fit = Mesh(); self.reserves, self.lights, self.spots, self.levels, self.ways, self.chambers, self.waters, self.free, self.passes = [], [], [], set(), [], [], [], [], []
 
     def fire(self, kind, at, width=None, **k):
         r = super().fire(kind, at, width, **k)
@@ -43,6 +43,7 @@ class Room(earth.Site):
         [f() for f in self.late]; self.late = []          # what is pressed on the wall waits until the wall is as it will be
         m = self.b.skin(Mesh(), tris, self.wall, 1. if self.tint is None else self.tint, h=h, keep=(lambda C: ~np.any([f(C) for f in self.hidden], 0)) if self.hidden else None); self.shell = m
         if solids: self._solid(m, step)
+        self.press(m)
         import living; living.drape(self, m)
         import age; age.wear(m, self.seed, self.depth, self.soot, **self.age)
         weather.apply(m, self.climate, KIND, foot=lambda x, y: self.depth(x, y), fires=self.soot, indoors=True); weather.apply(self.m, self.climate, KIND, foot=-9., fires=self.soot, indoors=True); m.add(self.m)
@@ -59,7 +60,9 @@ class Room(earth.Site):
 
     def _solid(self, m, step):
         """Upright solids along the walls as they are drawn, a course at a time, and the floors: what is a hole is a hole."""
-        T = np.concatenate([r[0] for k, rows in m.parts.items() for r in rows if k != 'RcEdges']); lo, hi = T[..., 2].min(), T[..., 2].max(); Z = sorted({round(v, 3) for v in self.levels if lo < v < hi} | {lo}); E = [Z[0]]
+        T = np.concatenate([r[0] for k, rows in m.parts.items() for r in rows if k != 'RcEdges']); q = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); T = T[np.abs(q[:, 2]) < .80*np.maximum(np.linalg.norm(q, axis=1), 1e-9)]          # walls alone: a floor or a crown that slopes through a course's middle would stand across its own way
+        if any(np.ptp(L[:, 2]) > .3 for L, *_ in self.ways): step = min(step, .5)
+        lo, hi = T[..., 2].min(), T[..., 2].max(); Z = sorted({round(v, 3) for v in self.levels if lo < v < hi} | {lo}); E = [Z[0]]
         for a, b in zip(Z, [*Z[1:], hi]): n = max(1, round((b-a)/step)); E += [a+(b-a)*(i+1)/n for i in range(n)]
         for a, b in zip(E, E[1:]):
             c = (a+b)/2; f = T[..., 2]-c; k = (f.max(1) > 0) & (f.min(1) < 0); t, g = T[k], f[k]; S = []
@@ -75,6 +78,7 @@ class Room(earth.Site):
                     d = p1-p0; n = math.hypot(*d)
                     if n < .10: continue
                     o = np.array([-d[1], d[0]])/n; mid = (p0+p1)/2; probe = np.r_[mid+o*.2, c][None].astype('f4'); o = o if self.b.field(probe)[0] > 0 else -o; m.solid((*(mid+o*.15), c), (n+.10, .30, b-a), math.atan2(d[1], d[0]))
+        for L, w, h in [*self.ways, *self.passes]: ways.clear(m, L, max(.8, min(w-.3, 1.2)), min(h-.06, 2.05), upright=.35)          # what the courses still hold of a way's own room
         for c, r, z, poly in self.chambers: g = Polygon(poly) if poly is not None else shapely.Point(c).buffer(r+.1, quad_segs=5); collide.slab(m, g, lambda x, y, h=z: np.full(len(x), h))
         for L, w, _ in self.ways:
             for a, b in zip(L, L[1:]):
@@ -113,7 +117,7 @@ def apart(s, make, tris=2600, h=.05, seed=0, wall=None):
 def way_out(s, at, a, w=1.5, h=2.3, deep=.9, leaf='Leaf', slot=None, trim=SLIP, z=None):
     """The room's own door: its reveal through the thickness of the wall, its painted jamb, and its leaf. at: the middle of its foot on the wall's face, a the way out."""
     at = np.asarray(at, float); z = at[2] if len(at) > 2 else z or 0.; o = _out(a); at = np.r_[at[:2], z]; yaw = a-math.pi/2; s.b.put(clay.door(at-o*.02, yaw, w+.46, h+.24, .36, low=.3), k=.10); e = clay.door(at+o*.15, yaw, w+.58, h+.30, .95, low=.05); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & ((n @ o < .5) | True) & (n[:, 2] < .8), trim, 1., e)
-    s.b.dig(clay.door(at+o*(deep/2-.25), yaw, w, h, deep+.5), k=.07); level(s, clay.block(at+o*(deep/2-.2)-[0, 0, .5], (w+.6, deep+.9, 1.), yaw, .01), z); p = at+o*(deep-.10); v = np.array([-o[1], o[0], 0]); s.m.quad(DARK, *[at+o*(deep+.05)+v*x+[0, 0, t] for x, t in ((w*.7, -.2), (-w*.7, -.2), (-w*.7, h+.2), (w*.7, h+.2))], None, .1)
+    s.b.dig(clay.door(at+o*(deep/2-.25), yaw, w, h, deep+.5), k=.07); level(s, clay.block(at+o*(deep/2-.2)-[0, 0, .5], (w+.6, deep+.9, 1.), yaw, .01), z); p = at+o*(deep-.10); v = np.array([-o[1], o[0], 0]); s.passes.append((np.array([at-o*1.1, at+o*(deep-.25)]), w, h)); s.m.quad(DARK, *[at+o*(deep+.05)+v*x+[0, 0, t] for x, t in ((w*.7, -.2), (-w*.7, -.2), (-w*.7, h+.2), (w*.7, h+.2))], None, .1)
     s.doors.append(dict(id=slot or f'{s.name.lower()}/door-{len(s.doors)+1}', key=leaf, at=p.round(3).tolist(), yaw=yaw+math.pi, inward=(at-o*.95).round(3).tolist(), face=a+math.pi, clear=[w, h])); s.m.solid((*(p+o*.2)[:2], z+h/2), (w+.4, .2, h), yaw); s.m.solid((*(at+o*deep/2)[:2], z-.2), (w+.2, deep+.6, .4), yaw); return s
 
 
@@ -126,7 +130,7 @@ def niche(s, a, z=1.05, w=.75, h=.72, deep=.42, c=(0, 0), id=None, trim=None, bo
     """A round-topped recess in the wall to keep things in, its sill level. board: a plank shelf half way up it."""
     a = a*DEG; p = wall_at(s, a, z+.2, c) if at is None else np.asarray(at, float); p = np.r_[p[:2], z]; o = _out(a); yaw = a-math.pi/2; s.b.dig(clay.door(p+o*(deep/2-.15), yaw, w, h, deep+.3), k=.07); sill = clay.block(p+o*(deep/2-.05)-[0, 0, .1], (w+.1, deep+.2, .2), yaw, .005); s.b.flat(sill, cut=True, k=0.); s.levels |= {round(z, 3), round(z+h, 3)}
     if trim: e = clay.door(p+o*.0, yaw, w+.22, h+.10, .9+2*deep, low=.10); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (np.abs(n[:, 2]) < .7), trim, 1., e)
-    if trim: from houses import rim; rim(s.m, p-o*.035, a+math.pi, w+.06, h+.03, .05, SLIP if trim == SLIP else trim, seed=int(abs(a*9)) % 90, foot=True)
+    if trim: from houses import rim; rim(s.framed(-o), p-o*.035, a+math.pi, w+.06, h+.03, .05, SLIP if trim == SLIP else trim, seed=int(abs(a*9)) % 90, foot=True)
     s.m.solid((*(p+o*(deep/2-.02))[:2], z-.08), (w+.02, deep+.02, .16), yaw)
     if board: b = Mesh(); cover.boards(b, (-w/2-.03, .02), (1, 0), (0, 1), w+.06, deep-.06, 0, WOOD, wide=.2, thick=.035); s.m.add(b, p+[0, 0, h*.5], a-math.pi/2); import takes; g = np.random.default_rng(int(abs(a)*31)+int(z*7)); [takes.pot(s.m, p+np.r_[_out(a+math.pi/2)[:2], 0]*w*x+o*(deep*.5-.03)+[0, 0, h*.5+.004], r, r*q, False, int(g.integers(99))) for x, r, q in zip((-.27, 0, .27), g.uniform(.085, .115, 3), g.choice([1., 1.7, 2.4], 3)) if g.random() < .85]; s.m.solid((*(p+o*(deep/2))[:2], z+h*.5-.02), (w, deep-.05, .04), yaw)
     if id: s.hold(id, 'top', p+o*(deep/2-.06), a+math.pi/2, (w-.10, deep-.12, .02), z)

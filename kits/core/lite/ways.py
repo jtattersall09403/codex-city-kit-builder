@@ -59,7 +59,9 @@ def bodies(m):
     return out+[np.asarray(h, float).reshape(-1, 3) for h in m.hulls]
 
 
-def _box(b): b = np.concatenate([np.ravel(np.asarray(v, float)) for v in b]) if not np.isscalar(b[0]) else np.asarray(b, float); return b[:3], b[3:6], b[6:15].reshape(3, 3) if len(b) >= 15 else np.eye(3)
+def _box(b):
+    """A row of Mesh.boxes: middle, size, and its turn about the upright."""
+    b = np.asarray(b, float).ravel(); c, d = math.cos(b[6]), math.sin(b[6]); return b[:3], b[3:6], np.array([[c, -d, 0], [d, c, 0], [0, 0, 1.]])
 
 
 def prism(a, b, wide, low, high, back=0., on=0.):
@@ -67,10 +69,15 @@ def prism(a, b, wide, low, high, back=0., on=0.):
     a, b = np.asarray(a, float), np.asarray(b, float); d = b-a; n = max(math.hypot(d[0], d[1]), 1e-9); u = np.array([d[0], d[1], 0])/n; v = np.array([-u[1], u[0], 0])*wide/2; return np.array([p+v*s+[0, 0, h] for p in (a-u*back, b+u*on) for s in (-1, 1) for h in (low, high)])
 
 
-def clear(m, line, wide=.9, high=2., low=.06):
+def clear(m, line, wide=.9, high=2., low=.06, upright=None):
     """Cuts a way's own room out of the solids of m, and nothing more: for solids that were made in courses, or from a plan, and reach into it. What is drawn there stays, so
-    never use it to hide a low vault: the check asks for what is drawn too. Returns how many solids it touched."""
-    L = np.asarray(line, float); rooms = [prism(a, b, wide, low, high, .1, .1) for a, b in zip(L, L[1:]) if math.dist(a[:2], b[:2]) > .02]; lo, hi = np.min([r.min(0) for r in rooms], 0), np.max([r.max(0) for r in rooms], 0); nb = len(m.boxes); keep = [True]*nb; hulls = []; n = 0
+    never use it to hide a low vault: the check asks for what is drawn too. upright: cut in lengths of so many metres with level tops and feet, so that upright
+    solids stay upright; call it then before the way's own floor is laid, for it takes the whole height of each length. Returns how many solids it touched."""
+    L = np.asarray(line, float)
+    if upright:
+        run = np.r_[0, np.cumsum(np.hypot(*np.diff(L[:, :2], axis=0).T))]; slope = np.ptp(L[:, 2])/max(run[-1], 1e-6); q = np.unique(np.r_[run, np.linspace(0, run[-1], max(1, math.ceil(run[-1]/upright))+1)]) if slope > .04 else run; L = np.column_stack([np.interp(q, run, L[:, j]) for j in range(3)])
+        rooms = [prism([*a[:2], 0], [*b[:2], 0], wide, min(a[2], b[2])+(low if slope <= .04 else 0), max(a[2], b[2])+high, .05, .05) for a, b in zip(L, L[1:]) if math.dist(a[:2], b[:2]) > .02]
+    else: rooms = [prism(a, b, wide, low, high, .1, .1) for a, b in zip(L, L[1:]) if math.dist(a[:2], b[:2]) > .02]; lo, hi = np.min([r.min(0) for r in rooms], 0), np.max([r.max(0) for r in rooms], 0); nb = len(m.boxes); keep = [True]*nb; hulls = []; n = 0
     for i, P in enumerate(bodies(m)):
         R = [] if (P.max(0) < lo).any() or (P.min(0) > hi).any() else [r for r in rooms if (P.max(0) > r.min(0)).all() and (P.min(0) < r.max(0)).all() and common(P, r) is not None]; parts = [P]
         for r in R: parts = [q for p in parts for q in less(p, r)]

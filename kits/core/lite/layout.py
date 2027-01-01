@@ -513,7 +513,7 @@ class Ways:
 
 
 # ---- fittings -----------------------------------------------------------------------------------------------------------------------
-NEAR, LOOSE, OFF, BACK = .025, .06, .045, .6                 # m: what is so near touches; what stands farther off shows light behind it; how far behind a fitting its wall is looked for
+NEAR, LOOSE, OFF, BACK = .025, .08, .045, .6                 # m: what is so near touches; what stands farther off shows light behind it; how far behind a fitting its wall is looked for
 
 
 class Fixed:
@@ -616,7 +616,7 @@ def afloat(F, say):
     for q, k in zip(*_split(c)):
         if big[q] or F.soft[k].all(): continue
         lo, hi = F.box(k); size = np.linalg.norm(hi-lo)
-        if size < .18: continue
+        if size < .18 or F.s['rows'][F.own[k[0]]].get('leaf'): continue
         t = F.tris(k)
         if len(t) < 8: continue                                              # a dark sheet behind a door or a pane
         gap = F.gap(k, t, lo, hi)
