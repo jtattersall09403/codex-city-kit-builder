@@ -72,3 +72,14 @@ The budget the owner set is nearly used. Start no new round and no new reading. 
 ## Hand over now (20:58 UTC): the 21:30 of the last order is withdrawn
 
 The spend came in higher than recorded. No more cures or readings, by you or by any helper of yours: stop your helpers. Push what stands, the export if it is older than the last build, then the handover page, register rows, `spent.json`, and the last comment `Handed over at <time>`, by 21:10 UTC.
+
+## 1 January 2027, 18:30Z: this kit goes on in Codex
+
+The session in Codex that finished Velothi takes this kit next. Everything older here that says to wrap up or hand over was for the sessions before. Read [codex.md](../codex.md) for what differs in Codex, [next-session.md](../next-session.md) whole with `red-clay` for `<lane>`, and `handover.md` here.
+
+1. The layout lane's cures for this kit and today's main are merged into this branch: start from it. `docs/identities/layout/red-clay.md` says what was cured; build, and it must still read 0.
+2. **Take the shared surfaces** by `docs/identities/surfaces/take.md` (timber and joinery, cloth, bedding, hearths, thatch, trodden mud, water line), then draw all four scenes and eight rooms and read them once against their studies. Nobody has read the last round of 30 December. The studies exist: make no new ones.
+3. Then one scene or room at a time, nearest to 95 first, the middle of three fresh readings once it is within 3 points. What passes is dated in `studies.json` and closed. The far ones are built another way, not touched up: the mud mouth (56), the wall room, the last room, the buried street.
+4. Furnish and dress every room and outdoor space completely, from `kits/core/furnish`.
+5. No kit is made for one place alone: each part in its general case, and `USE.md` and the register say who else can use it.
+6. Push an export as soon as the surfaces are in, then whenever a scene passes: the owner walks it in the explorer.
