@@ -267,7 +267,7 @@ def build():
         return T.deck(span_-2.5, 2.0, .55, 3, hung=1.9).add(q)
     piece("StreetDeck", streetdeck, big=True)
     S.put("StreetDeck", *(mid+[0, 0, .03]), yaw, "the hung street")
-    for i, t in enumerate((.24, .52, .80)):                                     # houses hung under the street, each by its own cable from the deck's
+    for i, t in enumerate((.155, .845)):                                     # houses hung under the street, each by its own cable from the deck's
         q, r = ta+(tb-ta)*t, (1.35, 1.55, 1.25)[i]
         z = q[2]-4*.55*t*(1-t)-.42-1.9*r
         S.put(f"Hung{i}", q[0], q[1], z, (.25, -.2, .1)[i], "a hung house of reed")
@@ -284,7 +284,7 @@ def build():
         S.fire(f"lamp{i}", "candle", (x+.6*math.cos(a), y+.6*math.sin(a), LEVEL+2.77-.50), None, "LampPost", what="an oil lamp")
     for i, t in enumerate((ta, tb)):
         S.fire(f"top{i}", "candle", (t[0], t[1], t[2]+1.9), None, "PillarTop", what="a lamp under the sunshade")
-    piece("SunkRing", lambda: K.drum(2.5, 1.9, .55, top=K.broken(4, 1.9, .7, 30, 170), seed=14, moss=.5, wet=1.5)); S.put("SunkRing", -5.4, -8.6, -1.62, .4, "the ring of a drowned house")
+    piece("SunkRing", lambda: K.drum(2.5, 2.25, .72, top=K.broken(4, 2.25, .8, 30, 170), seed=14, moss=.7, wet=1.7)); S.put("SunkRing", -3.4, -6.6, -1.62, 1.1, "the ring of a drowned house")
     piece("Mooring", mooring, big=True); S.put("Mooring", 0, 0, 0, 0, "mooring posts and what is tied to them")
     S.put("Boat", 5.6, 12.0, 0, .55, "a boat"); S.put("Boat", -12.2, .8, 0, 1.9, "a boat")
     S.put("Shrine", 4.6, 27.6, None, 0, "the smiths' shrine"); S.put("Menhir0", -13.8, 26, None, .5, "a standing stone")

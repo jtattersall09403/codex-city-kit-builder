@@ -87,6 +87,7 @@ def cliff():
         reveal(m, ROCK, o, lambda s, z: face(s, z, .16), deep, np.array(.62), foot=True, inner=.35)
         skin(m, ROCK, h, deep, 1.2, col=.4)
         m.hull([(x, y, z) for x in (x0-.2, x1+.2) for y in (-.3, 5.4) for z in (z0-.6, z0+.02)])
+        if (x0+x1)/2 > 5: m.hull([(x, y, z) for x in (x0, x1) for y in (1.0, 5.4) for z in (z0, z0+GAP)])          # the highest house is shut for good: nobody stands behind its front
         for a in (x0-.5, x1+.5):
             m.hull([(a+d, y, z) for d in (-.4, .4) for y in (-.6, 5.4) for z in (z0, z0+GAP)])
     for h, dp in ((mouth, 2.4),):
@@ -542,6 +543,9 @@ def mine(S):
         for j in range(7):
             o = (-.55+.18*j); zz = 1.02+.30*math.sin(j*2.1+i); c = q[:2]+d*o+n*(1.20-.02*(j % 3))
             stones(w, [cuboid((*c, zz-.07), (.17+.05*(j % 3), .22, .10+.05*(j % 2)), y, lean=(g_.uniform(-.03, .03), g_.uniform(-.03, .03)))], ROCK, np.array([.34, .78, .58])*g_.uniform(.75, 1.05), .025, .02, g_)
+    for s, sd in ((1.5, 1), (4.0, -1), (7.6, 1), (14.2, -1)):                                 # webs between the props and their lintels
+        q, y = A.frame(s); n = np.array([-math.sin(y), math.cos(y), 0])*sd
+        DR.web(w, q+n*.86+[0, 0, 2.06], -n, (0, 0, -1), .55, int(s*7))
     piece("MineDress", w, big=True); R.put("MineDress")
     R.lights += [dict(id="day", kind="daylight", at=[0, .9, 1.7], radius=5., strength=.8, colour=[1., .75, .52], shadow=True, fixture="the mine's mouth"), dict(id="behind", kind="glow", at=[float(p[0])+2.6, float(p[1]), 2.2], radius=4., strength=.6, colour=[.55, .85, .75], shadow=False, fixture="fungus on the graves")]
     R.gives = [dict(kind="goods", what="copper and tin to dig"), dict(kind="treasure", what="the miners' chest behind the clay wall")]

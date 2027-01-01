@@ -385,6 +385,16 @@ def straw(m, at, w, l, n=70, seed=0, yaw=0.):
         craft.rope(m, [p-d, p+d], .0032, NEW, sides=3, col=g.uniform(.8, 1.2), tail=False)
 
 
+def web(m, at, a, b, r=.45, seed=0):
+    """An old cobweb in a corner: threads from `at` between the ways a and b, slack rounds from thread to thread, some torn. Under 500 triangles."""
+    g, at, a, b = np.random.default_rng([abs(int(seed)), 3]), np.asarray(at, float), np.asarray(a, float), np.asarray(b, float); a, b = a/np.linalg.norm(a), b/np.linalg.norm(b); R = []
+    for t in np.linspace(0, 1, 7): d = a*(1-t)+b*t; R.append(d/np.linalg.norm(d)*r*g.uniform(.78, 1.1))
+    for q in R: craft.rope(m, [at, at+q], .0013, NEW, sides=3, col=(1.1, 1.12, 1.1), tail=False)
+    for k in np.linspace(.22, .96, 7):
+        for p, q in zip(R, R[1:]):
+            if g.random() < .84: craft.rope(m, [at+p*k, at+(p+q)/2*k*.90, at+q*k], .0011, NEW, sides=3, col=(1.05, 1.08, 1.05), tail=False)
+
+
 def claylamp(m, at, yaw=0., r=.085):
     """A dish of red clay pinched to a spout, oil in it. Gives where its flame stands."""
     at, d = np.asarray(at, float), np.array([math.cos(yaw), math.sin(yaw), 0])
@@ -413,7 +423,7 @@ def litter(m, at, w, l, n=80, seed=0):
         d, e = np.array([math.cos(a), math.sin(a), 0])*k*1.25, np.array([-math.sin(a), math.cos(a), 0])*k*g.uniform(.55, .9)
         cu, cv, q = u0+(u1-u0)*g.uniform(.34, .66), 1-(v0+(v1-v0)*g.uniform(.34, .66)), .022
         P = np.array([[p-d, p-e*.9+[0, 0, g.uniform(.004, .02)]], [p+e*.9+[0, 0, g.uniform(.004, .02)], p+d+[0, 0, g.uniform(0, .03)]]])
-        m.grid(LEAF, P, np.array([[(cu-q, cv-q), (cu+q, cv-q)], [(cu-q, cv+q), (cu+q, cv+q)]]), np.array(((1.10, .72, .44), (.72, .46, .30), (1.2, .92, .5), (.9, .5, .3))[int(g.integers(4))])*g.uniform(.4, .85))
+        m.grid(LEAF, P, np.array([[(cu-q, cv-q), (cu+q, cv-q)], [(cu-q, cv+q), (cu+q, cv+q)]]), np.array(((1.25, .66, .36), (.86, .46, .26), (1.3, .86, .42), (1.0, .48, .26))[int(g.integers(4))])*g.uniform(.45, .95))
 
 
 def foot(m, line, seed=0, each=1.3, wide=.45, z=None, big=.26):

@@ -118,10 +118,15 @@ def models():
     arc = lambda r, a0, a1, n=9: [(r*math.cos(a*D), r*math.sin(a*D)) for a in np.linspace(a0, a1, n)]
     piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 2.6, G_, 2, ragged=.5, size=(.48, .385)))
     piece("WayStreet", lambda: K.way([(0, -25.4), (1.0, -22.6), (5.5, -19.6), (10, -16.8), (12.9, -13.6)], 2.5, G_, 3, size=(.56, .46)))
-    piece("WayHouses", lambda: K.way(arc(17.1, -86, -196, 14), 1.9, G_, 4, ragged=.45, size=(.60, .50)))
+    piece("WayHouses", lambda: K.way(arc(17.1, -86, -196, 14), 1.9, G_, 4, ragged=.45, size=(.64, .53)))
     piece("WayTop", lambda: K.way([(9.6, -9.6), (6.2, -9.4), (2.2, -8.8), (0, -7.4)], 2.3, G_, 5))
     piece("StepsLow", lambda: K.steps(13, 3.0, (MID-LOW)/13, .36, curve=9, seed=2))
     piece("StepsHigh", lambda: K.steps(13, 2.6, (TOP-MID)/13, .36, curve=9, seed=3))
+    def landing(w, deep=1.25):
+        m, g = Mesh(), np.random.default_rng(4); E = np.linspace(-w/2, w/2, 4)+np.r_[0, g.uniform(-.15, .15, 2), 0]
+        stones(m, [cuboid(((a+b)/2, deep*(j+.5)/2, -.34), (b-a-.015, deep/2-.015, .34), 0) for a, b in zip(E, E[1:]) for j in (0, 1)], K.STONE, .84, .03, .008, g); m.solid((0, deep/2, -.2), (w, deep, .4))
+        return m
+    piece("LandingLow", lambda: landing(3.2)); piece("LandingHigh", lambda: landing(2.8))
     piece("Gate", lambda: gate(), big=True)
     def ringgreen():
         m = K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 1.9+.34*np.round(1.5*np.sin(np.asarray(a)*.9+1.)), seed=15, moss=.7, cap=True)
@@ -203,6 +208,7 @@ def build():
     for r, a, k, z in ((R2, A1, "StepsLow", LOW-.02), (R1, A2, "StepsHigh", MID-.02)):
         q = r+13*.36-.75
         S.put(k, q*math.cos(a*D), q*math.sin(a*D), z, a*D+math.pi/2, "steps")
+        S.put("Landing"+k[5:], (q-13*.36-.06)*math.cos(a*D), (q-13*.36-.06)*math.sin(a*D), (MID if r == R2 else TOP)+.03, a*D+math.pi/2, "the landing at their head")
         n = "15" if r < 20 else "26"
         w = 10.9 if r > 20 else 8.7                          # from the last whole length, 15 degrees off, to the flight's own cheek
         for b0 in (a+15-w, a-15):

@@ -110,7 +110,7 @@ def mouthdress():
     for i, (x, y) in enumerate(WAX):
         z = float(ground(np.array([x]), np.array([y]))[0])
         stones(m, [cuboid((x, y, z-.16), (.62, .40, .18), g.uniform(-.3, .3))], STONE, .85, .03, .01, g)
-        X.wax(m, (x, y, z+.02), 7, i+60, .16)
+        X.wax(m, (x, y, z+.02), 6, i+60, .16)
     return m
 
 
@@ -302,7 +302,7 @@ def build():
     S.put("PathMouth", 0, 0, 0, 0, "the old path")
     piece("MouthDress", mouthdress); S.put("MouthDress", 0, 0, 0, 0, "wax and bowls left before the gate")
     for i, (x, y) in enumerate(WAX):
-        for j, p in enumerate(X.wax(Mesh(), (x, y, S.g(x, y)+.02), 7, i+60, .16)[:3]):
+        for j, p in enumerate(X.wax(Mesh(), (x, y, S.g(x, y)+.02), 6, i+60, .16)[:3]):
             S.fires.append(dict(id=f"deep/wax{i}{j}", kind="candle", fixture="built in", at=[round(float(v), 3) for v in p], width=.035, high=.085, what="a light left for the dead"))
     S.grow(FOOT, [(x+.4*(i % 3), y) for i, (x, y) in enumerate([(s*(2.2+.55*j), 1.35-.10*j) for s in (-1, 1) for j in range(6)]+[(-4.8, -2.1), (5.2, -2.9), (-6.4, 2.6), (8.4, -.4), (-8.4, -5.2), (-7.3, -3.7), (4.3, .1)])], 5, clear)
     S.grow(LOW, [(x, y) for x in np.arange(-15, 16, 1.7) for y in np.arange(4.2, 20, 2.1) if abs(x-3.6) > 2.8 or abs(y-7.4) > 3], 6, clear)

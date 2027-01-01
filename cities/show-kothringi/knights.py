@@ -215,6 +215,18 @@ def barracksdress():
             if (s, j) in ((-1, 2), (1, 3)):
                 continue
             blanket(m, (s*(W/2-.51), y+g.uniform(-.2, .2), .50), g.uniform(.9, 1.3), ("hide", "blue", "red")[int(g.integers(3))], s, int(g.integers(99)))
+    from lite import drape as DP
+    from ko_base import DYE, WOOL
+    for s, j, y, c, q in ((1, 0, 1.75, "hide", .62), (-1, 1, 4.95, "red", .55), (1, 1, 4.95, "blue", .5), (-1, 3, 10.0, "hide", .6), (1, 2, 7.15, "red", .46), (1, 4, 13.5, "hide", .6)):      # a cloak or a rag thrown over the bunk's head by whoever lay down there last
+        x, yh = s*(W/2-.51), y-s*1.13
+        DP.over(m, (x-.26, yh, .965), (x+.24, yh, .965), q, WOOL, np.array(DYE[c])*.55, j*3+int(s > 0), r=.135, folds=6., fringe=.07)
+    for s, y, c, k in ((1, 5.5, "hide", 1), (-1, 5.6, "blue", 2), (1, 14.5, "hide", 3), (-1, 10.6, "red", 4)):                    # cloaks on pegs between the windows
+        x = s*(W/2-.03)
+        craft.member(m, (x-s*.03, y-.34, 1.72), (x-s*.03, y+.34, 1.72), .05, .11, TIMBER, "beam1", arris=.01)
+        for q in (-.2, .2): craft.member(m, (x-s*.05, y+q, 1.72), (x-s*.17, y+q, 1.76), .032, .032, TIMBER, "beam0", arris=.006)
+        DP.curtain(m, (x-s*.14, y-.27, 1.745), (x-s*.14, y+.05, 1.745), 1.0, WOOL, np.array(DYE[c])*.5, folds=9., deep=.05, seed=k, gather=.06, out=(-s, 0, 0))
+    for s in (-1, 1):
+        for y, z in ((.28, 2.5), (3.95, 2.1), (9.0, 2.0), (15.3, 2.4)): X.web(m, (s*(W/2-.02), y, z), (0, 1 if y < 9 else -1, .1), (-s*.5, .2, -.9), .55, int(y*3)+s+1)
     for y in (2.6, 7.8, 13.0):
         l, _ = T.lamp(int(y), .8)
         m.add(l, (0, y, 3.9))
@@ -224,9 +236,9 @@ def barracksdress():
     for s in (-1, 1):                                        # the last straw of the bunks, and what has been trodden off them
         for j, y in enumerate((1.75, 4.95, 6.95 if s < 0 else 7.15, 10.0, 13.5)):
             if (s, j) not in ((-1, 2), (1, 3)):
-                X.straw(m, (s*(W/2-.51), y, .50), .8, 1.8, 130, j+7*s+20)
-                X.straw(m, (s*(W/2-1.25), y, .02), .8, 2.0, 60, j+7*s+60)
-    X.litter(m, (0, 1.6, .012), 3.4, 2.4, 90, 5); X.litter(m, (0, 8., .012), 2.6, 13., 130, 6)
+                X.straw(m, (s*(W/2-.51), y, .50), .8, 1.8, 190, j+7*s+20); X.straw(m, (s*(W/2-.55), y+.5*(j % 3-1), .53), .5, .7, 150, j+7*s+40); X.straw(m, (s*(W/2-.95), y+.3, .25), .25, 1.2, 40, j+7*s+80)
+                X.straw(m, (s*(W/2-1.25), y, .02), .8, 2.0, 110, j+7*s+60)
+    X.litter(m, (0, 1.6, .012), 3.8, 2.8, 210, 5); X.litter(m, (0, 8., .012), 3.2, 13., 200, 6)
     for i, (x, y) in enumerate(((-2.6, .5), (2.6, .9), (-2.6, 3.4), (2.6, 6.0), (-2.6, 8.6), (2.6, 12.2), (-2.62, 14.8))):
         X.sprout(m, (x, y, 0), .30+.05*(i % 3), i, (-x/2.6, 0))
     for i in range(23):                                     # days, cut in fives beside the door
@@ -318,13 +330,13 @@ def barracks(S):
     for s in (-1, 1):
         for j, y in enumerate((1.75, 4.95, 6.95 if s < 0 else 7.15, 10.0, 13.5)):
             if (s, j) in ((-1, 2), (1, 3)):
-                R.put("Rack", s*(W/2-.05), y+.4, 0, s*math.pi/2+math.pi*0+(0 if s < 0 else 0)+0, "a rack on the wall") if False else R.put("Rack", s*(W/2-.03), y+.4, 0, -math.pi/2 if s > 0 else math.pi/2, "a rack on the wall")
+                R.put("Rack", s*(W/2-.03), y+.4, 0, -math.pi/2 if s > 0 else math.pi/2, "a rack on the wall")
                 R.spot(f"rack{i}", "top", s*(W/2-.20), y+.4, .10, math.pi/2 if s > 0 else -math.pi/2, (1.5, .26, 1.2), True)
                 R.goods(f"arms{i}", f"rack{i}", "tools", "their shields and their masks, stood where they left them", "kothringi wheel shield|kothringi heavy shield|kothringi headdress" if s > 0 else "kothringi heavy shield|corroded sword blade|kothringi wheel shield|corroded sword blade", "some")
             else:
                 R.put(f"Bunk{(i+j) % 3}", s*(W/2-.03), y, 0, -math.pi/2 if s > 0 else math.pi/2, "a knight's bunk")
                 R.spot(f"bunk{i}", "top", s*(W/2-.51), y, .50, math.pi/2 if s > 0 else -math.pi/2, (1.9, .8, 1.), True)
-                if True:
+                if i >= 0:
                     R.goods(f"b{i}", f"bunk{i}", "household", ("a skull, a cloak drawn up and the owner's shield", "a burial mask laid on a folded cloak, a bowl beside it", "a skull, a silver necklace and a cloak")[i % 3], ("skull|cloak|kothringi wheel shield|kothringi headdress", "kothringi burial mask|cloak|bowl", "skull|silver jeweled necklace|cloak")[i % 3], "some")
             i += 1
     for k, (y, why, p) in enumerate(((4.1, "a sick-bed carried in when the bunks were full", "sleeping pallet"), (7.2, "a sick-bed", "sleeping pallet"), (11.2, "a sick-bed", "sleeping pallet"))):

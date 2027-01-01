@@ -18,9 +18,15 @@ from lite.hand import smooth
 def hearth(r=.62, seed=0, pot=False, cold=False):
     """A round hearth of set stones in the middle of a floor, a bed of ash in it; pot: a copper crane over it with a chain's hook at (0, 0, 1.02). Its fire is at z = .10."""
     m, g = Mesh(), np.random.default_rng(seed)
-    fires.ring(m, (0, 0, 0), r, COAL, TIMBER, STONE, size=.205, seed=seed, stone_col=(.84, .81, .75), lit=not cold, logs=3 if cold else 5)
+    fires.fire(m, (0, 0, 0), r*.74, COAL, TIMBER, seed=seed, lit=not cold, logs=3 if cold else 5)
+    k = round(math.tau*(r+.03)/.30); C, K_ = [], []          # a ring of fieldstones as big as a head, each against the next, blackened toward the fire
+    for i in range(k):
+        a, w = (i+g.uniform(-.10, .10))*math.tau/k, math.tau*(r+.03)/k; h_, q = g.uniform(.19, .27), r+.03+g.uniform(-.02, .03)
+        C.append(cuboid((q*math.cos(a), q*math.sin(a), -.05), (g.uniform(.22, .28), w*g.uniform(.90, 1.0), h_), a+g.normal(0, .10), lean=tuple(g.normal(0, .012, 2)), top=g.uniform(.80, .95))); K_.append(g.uniform(.50, .74))
+    stones(m, C, STONE, np.array(K_)[:, None]*np.array([1., .97, .91]), .060, .022, g)
+    P_, U_, C_, N_ = m.parts[STONE][-1]; hot = np.clip((r+.10-np.hypot(P_[..., 0], P_[..., 1]))/.20, 0, 1)[..., None]; m.parts[STONE][-1] = (P_, U_, C_*(1-.78*hot), N_)
     for i in range(26):                                      # small stones wedged between the great ones, inside and out, where ash has been raked over them
-        a, q, s = i*math.tau/26+g.uniform(-.08, .08), r+(.155 if i % 2 else -.135)+g.uniform(-.03, .03), g.uniform(.055, .095)
+        a, q, s = i*math.tau/26+g.uniform(-.08, .08), r+(.155 if i % 2 else -.135)+g.uniform(-.03, .03), g.uniform(.045, .080)
         fires.lump(m, (q*math.cos(a), q*math.sin(a), s*.22), (s*g.uniform(.9, 1.3), s, s*g.uniform(.55, .8)), STONE, None, g, (.36 if i % 2 == 0 else .74)*g.uniform(.8, 1.2)*np.array([1., .96, .90]), 7, .8)
     A = np.linspace(0, math.tau, 13)
     if pot:                                                  # nobody holds a pot of the Kothringi's copper; the station that cooks is the game's, put here at the intake
