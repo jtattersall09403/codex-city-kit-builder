@@ -18,7 +18,7 @@ from stock import BEAST, chart, CHAR, CHECKED, DARK, GLASS, HOURS, IRON, PLASTER
 import frame
 
 SKINS = ("scraped", "scale", "croc", "eel", "shell")
-FLAT = dict(plaster=PLASTER, brick="SrBrick", clay="SrClay", white="SrWhite")
+FLAT = dict(lime="SrLime", plaster=PLASTER, brick="SrBrick", clay="SrClay", white="SrWhite")
 
 
 @dataclass(frozen=True)
@@ -257,7 +257,7 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
             d = o*(.07 if side > 0 else -.07)
             f = mesh.Face(p+d, q+d, p+d+Z*high, q+d+Z*high)
             f.u0 = (seed*1.37) % 4
-            if mat == PLASTER:
+            if mat in (PLASTER,"SrLime"):
                 parts.walled(m, f, mat, tint=lambda P: np.ones((len(P), 3))*wash, lay=parts.Lay(f, mat, ground=foot, crest=crest))
             else:
                 parts.walled(m, f, mat, tint=lambda P: np.ones((len(P), 3))*wash)

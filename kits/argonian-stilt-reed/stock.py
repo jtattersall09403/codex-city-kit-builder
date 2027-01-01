@@ -63,6 +63,7 @@ PAINT = {
     "SrBeast": (lambda: beast.beast(beast.Beast(seed=3)), 4.),
     "SrRose": (lambda: plaster.plaster(plaster.Plaster(base=(196, 142, 122), under=(170, 134, 108), washes=(((206, 158, 134), .5),), beneath="brick", beneathcolour=(142, 86, 64), joint=(150, 136, 112), grain="white_plaster_rough_01", trowel=.8,
                                                        flaked=.12, fallen=.03, cracks=.6, runs=.7, damp=.9, moss=.55, mosscolour=(74, 92, 50), seed=12)), 4.),
+    "SrLime": (lambda: plaster.plaster(plaster.Plaster(base=(225,218,199), under=(187,161,132), washes=(((205,207,194),.6),), beneath="brick", beneathcolour=(146,91,70), joint=(145,130,112), grain="white_plaster_rough_01", trowel=.86, flaked=.075, fallen=.018, cracks=.55, runs=.76, damp=.62, moss=.34, seed=86)), 4.),
     "SrClay": (lambda: plaster.plaster(plaster.Plaster(base=(150, 108, 76), under=(122, 88, 62), beneath="mud", beneathcolour=(112, 80, 56), grain="clay_plaster", trowel=.9, flaked=.05, fallen=.01, cracks=.9, damp=.5, moss=.15, seed=13)), 4.),
     "SrWhite": (white, 4.),
     "SrBrick": (lambda: masonry.stone(BRICKS), 4.),
@@ -84,7 +85,7 @@ PAINT = {
 SIZE = {"SrHung": 2048, "SrMud": 2048, "SrWood": 2048, "SrDark": 2048, "SrYarn": 2048, "SrReed": 2048, "SrWattle": 2048, "SrChar": 2048, "SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
 LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=30, spec=.3, solid="wood"), "SrReed": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True),
          "SrWattle": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True), "SrChar": dict(gloss=34, spec=.32, solid="wood"),
-         "SrBeast": dict(gloss=46, spec=.45, solid="wood"), "SrRose": dict(gloss=22, spec=.18), "SrClay": dict(gloss=30, spec=.25, solid="dirt"), "SrWhite": dict(gloss=30, spec=.3), "SrBrick": dict(gloss=24, spec=.22),
+         "SrBeast": dict(gloss=46, spec=.45, solid="wood"), "SrRose": dict(gloss=22, spec=.18), "SrClay": dict(gloss=30, spec=.25, solid="dirt"), "SrLime": dict(gloss=22, spec=.18), "SrWhite": dict(gloss=30, spec=.3), "SrBrick": dict(gloss=24, spec=.22),
          "SrTile": dict(gloss=28, spec=.25), "SrMetal": dict(metal.LOOK), "SrGoods": dict(gloss=40, spec=.35), "SrCloth": dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), "SrGlass": dict(gloss=60, spec=.5, glow=.85), "SrDay": dict(gloss=10, spec=.0, glow=.85),
          "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.9), "SrAshes": dict(gloss=10, spec=.05, glow=.5), "SrHung": dict(gloss=30, spec=.25, cutout=True), "SrMud": dict(gloss=26, spec=.16, solid="dirt"), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrTrod": dict(gloss=60, spec=.45, solid="dirt", cutout=True), "SrChart": dict(gloss=18, spec=.12, solid="cloth", cutout=True)}
 CUT = ("SrTrod", "SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung", "SrChart", "SrNet", "SrSeine", "SrTide", "SrFlake")
@@ -108,7 +109,7 @@ GLASS = craft.Stock("SrGlass", dict(pane=(0, 1)), 1., "glass")
 GOODS = wares.shelf(WARES, "SrGoods")
 DYES = wares.dyes(CLOTHS, "SrCloth")
 PLASTER, CLAY, WHITE, BRICK, TILE, SKIN = "SrRose", "SrClay", "SrWhite", "SrBrick", "SrTile", "SrBeast"
-mesh.TILE.update({"SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1., "SrMud": 4., "SrChart": 1., "SrNet": 1., "SrTrod": 2., "SrYarn": 2., "SrEmber": 1., "SrAshes": 1.})
+mesh.TILE.update({"SrWood": 2., "SrDark": 2., "SrReed": 2., "SrWattle": 2., "SrChar": 2., "SrBeast": 4., "SrLime": 4., "SrRose": 4., "SrClay": 4., "SrWhite": 4., "SrBrick": 4., "SrTile": 4., "SrCloth": 4., "SrGoods": 1., "SrHung": 1., "SrMud": 4., "SrChart": 1., "SrNet": 1., "SrTrod": 2., "SrYarn": 2., "SrEmber": 1., "SrAshes": 1.})
 
 
 @dataclass(frozen=True)

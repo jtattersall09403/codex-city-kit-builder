@@ -89,7 +89,7 @@ def narrow(front, w=4.2, depth=5.4, seed=0):
         wins.append(Win(0,w/2+(.0,.0,-.26,.28,.0)[front],1,1.5+.09*front,1.06,.88))
     return House(COAST,square(w,depth),[Door(0,door),*wins],high=2.6,floors=2,
                  roof="tile",over=.18,pitch=(.88,1.04,.92,1.11,.96)[front],
-                 wall="white" if front in (1,2,4) else "plaster",seed=seed,
+                 wall="lime" if front in (1,2,4) else "plaster",seed=seed,
                  drawn=front in (1,3),up=(w/2-1.2,-.12,w/2-.15,1.94))
 
 
@@ -101,7 +101,7 @@ def tile_height(h,x,y):
 
 def tiles(m,h,z,inside=False):
     """A flared hip on a rectangular plan. The two skins use the same rafter lines."""
-    from stock import TILE, WHITE
+    from stock import TILE
     w,d = np.ptp(h.plan,axis=0)/2+h.over
     r = min(w,d)
     peak = tile_height(h,0,0)
@@ -127,7 +127,7 @@ def tiles(m,h,z,inside=False):
                 p,q = j/n,(j+1)/n
                 A,B,C,D = a+(b-a)*p,a+(b-a)*q,c+(e-c)*q,c+(e-c)*p
                 pale = h.roof=="striped" and j%2
-                mat = WHITE if pale else TILE
+                mat = "SrLime" if pale else TILE
                 low = Z*(.09 if i==0 else .026)
                 if not inside:
                     uv = [(v[k%2]*(-1 if k>1 else 1)/3,u/3) for v,u in ((A,t),(B,t),(C,T),(D,T))]

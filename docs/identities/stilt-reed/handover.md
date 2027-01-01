@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, takeable.json covers the 41 inherited images. The toy hull and mast have collision. RoofHouse still has zero furnishing faults. Layout had zero findings on c06c19452. Next inspect the lake exterior and rooms, then repeat checks after the full build.
+In hand, stock.py and lake.py now give pale merchant houses a lime wash because SrWhite proved to be harbour masonry. Next paint SrLime, seat the two projecting decks and move the lifting line clear of the stair.
 
 ## For the lead
 
