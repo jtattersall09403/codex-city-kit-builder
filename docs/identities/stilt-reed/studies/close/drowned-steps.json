@@ -1,19 +1,21 @@
 {
- "leave": "glowing shapes under the water",
+ "leave": "glowing shapes under the water; what lies under the water: the explorer's water hides it, it is judged in the picture from below",
  "study_sha": "041bc7f8a82cb99e247c5621bf7ba72b17ac5b30dd9b8be7d398e1ec853dc97e",
  "renders": [
   "steps.jpg",
   "steps-left.jpg",
-  "steps-right.jpg"
+  "steps-right.jpg",
+  "steps-under.jpg"
  ],
  "renders_sha": [
-  "9727760e8bd8abc792b052bf405838ad9e0333b399a4b188d7b6429b43e27ae1",
-  "41a266933787e8e5700c82b45a6c320d33a80f61482baec0047aa7aa4e3811ab",
-  "ccc4c9db2c73ec32e11e6c2ad4f28c2e3530e415f8de099b75afc891afa42a73"
+  "fd724c588d46d00cee61a23038b1c1d7541146502f1f17b5e2bc44526055b320",
+  "54c4fe664ce5d11507e93ef1551a5d3ce672e994dda56c1369bef79971e4b99c",
+  "f3031032c2b10ee238cf8ce5a8d9cbf570f0cef0108fedfbef51981b095c8ace",
+  "2dc33f8c655540fd1e8c3b6ed488aa481e55d504dfdcc1d801920e2af6087d30"
  ],
  "whole": {
-  "says": "Houses, deck, stall and thatch are near or at the study. The drowned foundations pull it down: ruled rows of identical slabs and smooth boulders sitting on the water where the study has coursed, broken, overgrown masonry.",
-  "score": 87
+  "says": "Buildings, stilts, stall and boats equal the study. Short: the drowned torso statues are lumpy wavy-ribbed blobs, the foreground blocks are plain smooth cuboids, and the drowned walls from below are flat and bare.",
+  "score": 93
  },
  "squares": [
   {
@@ -26,8 +28,8 @@
     2.2
    ],
    "render": 2,
-   "there": "tower eave, thatch, wall and window shutter",
-   "says": "Ours shows layered thatch, eave underside and woven shutter; at least as rich as the study's sliver.",
+   "there": "tower thatch eave, wall, shutter",
+   "says": "Thatch courses, soffit and plaster fully equal. Sky not counted.",
    "score": 100
   },
   {
@@ -36,13 +38,13 @@
    "ours": [
     2.2,
     1.4,
-    5.0,
+    5.2,
     4.2
    ],
    "render": 1,
-   "there": "pink tower with thatch roof, finials, windows, second thatch cone",
-   "says": "Ours equals it: layered thatch, finials, woven awning, plaster wear, plus hung cloths.",
-   "score": 97
+   "there": "tower thatch roof, finials, shuttered window, second cone",
+   "says": "Stepped thatch, finials, shutter and plaster equal or richer.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -55,16 +57,16 @@
    ],
    "render": 1,
    "there": "thatch cone with finial",
-   "says": "Ours has fine layered reeds and a finial; fully as rich.",
-   "score": 100
+   "says": "Layered fringed thatch as rich; finial reads the same.",
+   "score": 99
   },
   {
    "square": "A4",
    "shows": "sky and far tree tops",
    "ours": null,
    "render": 1,
-   "there": "nothing paired",
-   "says": "Only sky and far tree tops; not counted.",
+   "there": "no pair",
+   "says": "Only sky and far tree tops: not counted.",
    "score": null
   },
   {
@@ -77,9 +79,9 @@
     9.2
    ],
    "render": 2,
-   "there": "deck edge with painted jars, lamp, rail, netting, stilts, mooring post",
-   "says": "Patterned jars, net, lashed stilts and split post match in material and detail.",
-   "score": 96
+   "there": "deck edge with patterned jars, rail, netting, stilts, mooring post",
+   "says": "Jars, rail, net and lashed stilts equal. Tree and far bank not counted.",
+   "score": 98
   },
   {
    "square": "B2",
@@ -91,9 +93,9 @@
     9.4
    ],
    "render": 2,
-   "there": "tower, braced deck, lit hut wall and door, brick ruin with round opening",
-   "says": "Study is a little richer: a hanging iron lamp on a bracket and a ruin with arch and deep mortar relief. Ours ruin has a stack of loose-looking grey blocks and a flat pale plaster slab; the hut's glow shows no lamp.",
-   "score": 92
+   "there": "tower, stilted deck with braces and laundry, reed hut wall and door, brick ruin",
+   "says": "Stilts, deck and tower equal. Ours brick ruin is a straighter block with a plain round hole and square opening, less broken edge and plaster than the study's arched ruin; the hut wall is an even reed sheet. Lamp glow not counted.",
+   "score": 95
   },
   {
    "square": "B3",
@@ -105,65 +107,65 @@
     9.8
    ],
    "render": 3,
-   "there": "hut deck with cloths and pots, banded post, stair, stone column, ruin",
-   "says": "Deck and stair match. Ours banded post is identical segments repeated with a weak top; column skin is a bark-like blotch without the study's chipped stone; the pink ruin behind is flatter.",
-   "score": 92
+   "there": "deck with hung cloths, pots, carved post, stair, stone column, ruin",
+   "says": "Carved post, column, stair and deck equal or richer.",
+   "score": 97
   },
   {
    "square": "B4",
    "shows": "market stall with awning, woven counter, baskets, drying rack, pink ruin",
    "ours": [
     4.6,
-    5.0,
+    4.9,
     9.8,
     8.4
    ],
    "render": 3,
-   "there": "stall with awning and woven counter, baskets, crates, fish rack, net, dock posts",
-   "says": "Ours is as full and detailed; rack, lanterns, crates and weave all hold up.",
-   "score": 98
+   "there": "awning stall, woven counter, baskets, fish drying rack, posts, pink ruin",
+   "says": "Stall, counter, baskets and posts equal. Ours fish are one silver shape repeated in flat rows against the study's varied clustered catch.",
+   "score": 95
   },
   {
    "square": "C1",
    "shows": "water with sunken stones seen through it, post stumps",
    "ours": [
     0,
-    6.0,
-    3.0,
-    9.8
+    1.0,
+    4.2,
+    8.0
    ],
-   "render": 1,
-   "there": "flat mossy slabs and rubble lying on the water, two statue torsos, split post",
-   "says": "Study stones sit under the water with soft edges and bed growth. Ours are identical flat loaves in ruled rows on top of the water, one mustard-green surface, no bed or thickness; reads as floating.",
-   "score": 62
+   "render": 4,
+   "there": "drowned ashlar wall top, fallen blocks, weeds, seen from below",
+   "says": "Study has mossy slabs, a boulder and weed tufts with soft worn edges. Ours is a sheer wall of even blocks, lower courses nearly blank; weeds are flat dark triangle cards and the left broken stone looks like folded sheets.",
+   "score": 74
   },
   {
    "square": "C2",
    "shows": "sunken stone foundation walls with slabs and rubble, post stumps",
    "ours": [
-    0.0,
-    6.4,
-    5.6,
-    9.6
+    3.8,
+    1.2,
+    9.4,
+    8.6
    ],
-   "render": 1,
-   "there": "one line of separate flat slabs, low lumps of rubble, post stump",
-   "says": "Study has a thick coursed foundation with a corner, joints, broken edges, rubble and weed. Ours is a single row of near-identical thin slabs and a few smooth boulders; no wall, depth or growth.",
-   "score": 58
+   "render": 4,
+   "there": "drowned walls of coursed blocks with weeds, seen from below",
+   "says": "Study has slab-topped foundation walls, rubble, moss and grass on a pebbled bed. Ours upper blocks are good but the faces below are flat with thin scored joints, no rubble, moss or bed detail; weeds are thin flat blades.",
+   "score": 76
   },
   {
    "square": "C3",
    "shows": "moored rowing boat with ropes, stone column, sunken stones",
    "ours": [
-    5.1,
+    1.3,
     5.5,
-    7.7,
-    9.6
+    5.1,
+    10
    ],
-   "render": 1,
-   "there": "stone column, moored boat with rope, two mossy lumps",
-   "says": "Boat, rope and column hold up. The study's sunken blocks, rubble and weed are almost all missing: open water with two smooth lumps at the edge.",
-   "score": 80
+   "render": 3,
+   "there": "moored rowing boat, rope, stone column, carved post",
+   "says": "Boat, rope and column equal. Drowned stones are judged in C1 and C2.",
+   "score": 99
   },
   {
    "square": "C4",
@@ -175,10 +177,10 @@
     10.0
    ],
    "render": 3,
-   "there": "plank steps into water, dock posts, long boat end",
-   "says": "Steps and posts are as good. The long boat is only a stub behind the post and the rocks in the foreground are missing.",
-   "score": 86
+   "there": "plank steps into water, long boat, dock posts",
+   "says": "Steps, boat and posts equal. Drowned rocks not counted here.",
+   "score": 98
   }
  ],
- "whole_sha": "223b27f38b6a4e36fd16006f283e4ec6152127dde6291ea8d92a732b8dfa7986"
+ "whole_sha": "3352eef0f3f0e335a47218460b49a16210ef87e34a41cecb25bea2fc62afcfed"
 }

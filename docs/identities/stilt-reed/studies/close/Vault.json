@@ -7,13 +7,13 @@
   "Vault-right.jpg"
  ],
  "renders_sha": [
-  "975399dac7253b3d09f4148339b83b83e6ad7b5a17a493ea9b39b66fd7ddebab",
-  "671b20fb2b6e3f7a3902c2967f3eeec5589d45a50ed13cf0296452b046709708",
-  "7c0923ca0670870c0d2c33197b254d2d9b9b04684ccfde788f49a324ec0f434f"
+  "b45afe8ccd0ed6c500b8f3f51b78231b2d9833507dce2042f7bc03ff4295e25f",
+  "4b9bf2042e20e84a24311f48bd3ddc396a853972d73e53344d0104ebcd9d05b5",
+  "cb71a5585b39fd7be2d5bb0c01abcafd0fb462019e7a58738538c1f90050e060"
  ],
  "whole": {
-  "says": "Vault, brick, stone and fittings stand level with the study; short in the flat lanterns, stiff flat nets, flecked floor grit and sticker-like moss.",
-  "score": 94
+  "says": "Close in brick, timber, ironwork and fullness. Poorer in flat nets, flat painted blotches on the floor, smoother stone, clean wall foot and blotched lantern glass.",
+  "score": 93
  },
  "squares": [
   {
@@ -27,8 +27,8 @@
    ],
    "render": 1,
    "there": "dressed stone arch, brick vault",
-   "says": "Blocks and bricks nearly equal; ours mortar joints and stone pitting a little shallower.",
-   "score": 95
+   "says": "Study richer: arch stones mottled, deeply pitted, with clear joints; ours are flatter, speckled blocks with faint joints. Brick equal.",
+   "score": 94
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4.4
    ],
    "render": 1,
-   "there": "timber beam with iron straps, louvred lantern on a rope, brick vault",
-   "says": "Beam and vault as rich; ours lantern is flat striped panes with no visible flame, glass depth or cage, and hangs on rope where the study has a heavy iron chain and ring.",
-   "score": 89
+   "there": "timber beam with iron straps, barred lantern with flame on a chain, brick vault",
+   "says": "Beam, chain and vault as rich; ours lantern panes carry ragged black torn-edged blotches top and bottom and a washed flat glow, where the study glass is clear with depth.",
+   "score": 93
   },
   {
    "square": "A3",
@@ -55,8 +55,8 @@
    ],
    "render": 1,
    "there": "brick vault, inner arch rib, rod rail, far lantern, strapped beam",
-   "says": "Equal in form and material.",
-   "score": 96
+   "says": "Equal: brick variety, rib, rail and lantern; strapped beam adds detail.",
+   "score": 97
   },
   {
    "square": "A4",
@@ -69,7 +69,7 @@
    ],
    "render": 1,
    "there": "brick vault meeting dressed stone arch",
-   "says": "Bricks and blocks a little smoother and shallower than the study pitted stone and deep joints.",
+   "says": "Study richer: deeper joints, crusted patch, rugged pitted stone; ours stone is smooth with fine dots.",
    "score": 94
   },
   {
@@ -82,8 +82,8 @@
     7.2
    ],
    "render": 1,
-   "there": "brick wall, stone jamb, moss, crate top, stick basket",
-   "says": "As rich in brick variety and growth.",
+   "there": "brick wall, stone jamb, moss, crate top, stick basket, plaster patch",
+   "says": "As rich in brick variety, relief and growth.",
    "score": 96
   },
   {
@@ -96,8 +96,8 @@
     8.6
    ],
    "render": 2,
-   "there": "chains, hooks, pilaster, pots, hatch with ladder",
-   "says": "Richer in ironwork; wall, pots and hatch equal.",
+   "there": "brick walls, pilaster, jars, hatch with ladder, chains and hooks, lantern",
+   "says": "Richer in ironwork; walls, pilaster and hatch equal.",
    "score": 97
   },
   {
@@ -110,9 +110,9 @@
     9.2
    ],
    "render": 3,
-   "there": "lantern, barrel, kegs, shelf with scales, table, stool, rope coils",
-   "says": "Dense and equal in wall and arch; ours scales are tiny and lost on the shelf behind a candle, and the hanging lantern is flat striped panes.",
-   "score": 93
+   "there": "back wall, arch, hanging lantern, barrel, kegs, shelf with scales, table, stool, rope hanks",
+   "says": "Wall, arch and shelf as full; ours slatted table top and blank book slabs are a little plainer.",
+   "score": 95
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     9.4
    ],
    "render": 3,
-   "there": "tally board, rope hanks, brick wall with lime patches",
-   "says": "Board frame, chalk and wall as rich or richer.",
-   "score": 98
+   "there": "tally board, rope hanks, brick wall, stone jamb",
+   "says": "Board frame, chalk and brick as rich.",
+   "score": 95
   },
   {
    "square": "C1",
@@ -138,8 +138,8 @@
     10
    ],
    "render": 2,
-   "there": "stone jamb, wall foot, moss, roped crates and stick basket",
-   "says": "Wall foot equal (crates not counted); ours green growth reads as flat leaf cut-outs stuck on the brick and floating off its face.",
+   "there": "stone jamb, brick wall foot, moss, plaster patch, roped crates and stick basket (stand-ins)",
+   "says": "Brick and jamb equal; ours plaster patch is a flat grey hard-edged cut-out with no thickness.",
    "score": 93
   },
   {
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor with grit, hatch edge, pots and crates",
-   "says": "Planks good; ours grit is pale and red flat flecks scattered like confetti, and the board joints and wear have less relief than the study.",
-   "score": 92
+   "there": "plank floor with flat brown patches, hatch edge, jars and crates",
+   "says": "Study boards have worn edges, raised grain and grit in the gaps; ours carry flat hard-edged brown blotches that read as paint, and small pale green dots.",
+   "score": 91
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, net heap, bench with rope coil and netted shellfish",
-   "says": "Rope coil and bench good; ours floor net is a flat square lattice lying like a decal where the study has a bunched heap, and the bench net is a rigid grid.",
-   "score": 88
+   "there": "plank floor, netting, rope coil and netted shellfish on a bench",
+   "says": "Rope coil good; ours floor net is a thin flat veil with no bunched folds or readable cord, and the bench net is a rigid flat grid; floor has flat brown blotches.",
+   "score": 86
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "bench end with net and shellfish, brick wall with damp foot, stone jamb",
-   "says": "Ours net is a stiff flat grid hovering over the shells, not draped; the damp foot is bright leaf sprigs where the study has a soft stain in the brick.",
-   "score": 90
+   "there": "bench end with net and shellfish, brick wall, stone jamb",
+   "says": "Ours net is a stiff flat grid hovering over the shells, not draped; wall foot lacks the damp mossy stain and grime that the study has.",
+   "score": 89
   }
  ],
- "whole_sha": "5d2ff8cbef287c0bb64bd3c79d5cd5626f241dab7040fe9ea4c4b5d5d7177101"
+ "whole_sha": "27a6492b8f3ee68b8d1ae505594af31861cafa04a1f2437c218b633ec4c008af"
 }
