@@ -60,8 +60,8 @@
   "shapes": 1
  },
  "ARGAyBrokenShoulder": {
-  "full": 3677,
-  "far": 491,
+  "full": 3676,
+  "far": 492,
   "shapes": 1
  },
  "ARGAyChased1": {
@@ -81,27 +81,27 @@
  },
  "ARGAyClayEast": {
   "full": 3303,
-  "far": 439,
+  "far": 441,
   "shapes": 1
  },
  "ARGAyClayWest": {
   "full": 3321,
-  "far": 444,
+  "far": 445,
   "shapes": 1
  },
  "ARGAyCleftRootsEast0": {
-  "full": 3614,
-  "far": 457,
+  "full": 3616,
+  "far": 458,
   "shapes": 1
  },
  "ARGAyCleftRootsEast1": {
   "full": 3617,
-  "far": 484,
+  "far": 485,
   "shapes": 1
  },
  "ARGAyCleftRootsEast2": {
-  "full": 3617,
-  "far": 433,
+  "full": 3619,
+  "far": 434,
   "shapes": 1
  },
  "ARGAyCleftRootsWest0": {
@@ -110,12 +110,12 @@
   "shapes": 1
  },
  "ARGAyCleftRootsWest1": {
-  "full": 3618,
+  "full": 3616,
   "far": 485,
   "shapes": 1
  },
  "ARGAyCleftRootsWest2": {
-  "full": 3616,
+  "full": 3617,
   "far": 414,
   "shapes": 1
  },
@@ -125,8 +125,8 @@
   "shapes": 1
  },
  "ARGAyDomeBank": {
-  "full": 2732,
-  "far": 365,
+  "full": 3563,
+  "far": 478,
   "shapes": 1
  },
  "ARGAyFloodRoll0": {
@@ -215,17 +215,17 @@
   "shapes": 1
  },
  "ARGAyGore11": {
-  "full": 1769,
+  "full": 1768,
   "far": 236,
   "shapes": 1
  },
  "ARGAyGore12": {
-  "full": 3226,
-  "far": 412,
+  "full": 3227,
+  "far": 413,
   "shapes": 1
  },
  "ARGAyGore13": {
-  "full": 3044,
+  "full": 3042,
   "far": 382,
   "shapes": 1
  },
@@ -235,13 +235,13 @@
   "shapes": 1
  },
  "ARGAyGore15": {
-  "full": 3882,
+  "full": 3883,
   "far": 500,
   "shapes": 1
  },
  "ARGAyGore3": {
-  "full": 4186,
-  "far": 536,
+  "full": 4187,
+  "far": 535,
   "shapes": 1
  },
  "ARGAyGore4": {
@@ -285,28 +285,28 @@
   "shapes": 1
  },
  "ARGAyLibraryVaultRib": {
-  "full": 4756,
-  "far": 638,
+  "full": 4761,
+  "far": 639,
   "shapes": 1
  },
  "ARGAyLitter0": {
-  "full": 3503,
-  "far": 470,
+  "full": 3191,
+  "far": 427,
   "shapes": 1
  },
  "ARGAyLitter1": {
-  "full": 3475,
-  "far": 466,
+  "full": 3187,
+  "far": 427,
   "shapes": 1
  },
  "ARGAyLitter2": {
-  "full": 3513,
-  "far": 470,
+  "full": 3211,
+  "far": 430,
   "shapes": 1
  },
  "ARGAyLitter3": {
-  "full": 3592,
-  "far": 482,
+  "full": 3262,
+  "far": 438,
   "shapes": 1
  },
  "ARGAyLoft": {
@@ -425,8 +425,8 @@
   "shapes": 1
  },
  "ARGAySlideVerge": {
-  "full": 2995,
-  "far": 400,
+  "full": 2767,
+  "far": 370,
   "shapes": 1
  },
  "ARGAyStage": {
@@ -434,19 +434,24 @@
   "far": 613,
   "shapes": 1
  },
+ "ARGAyStairHood": {
+  "full": 4444,
+  "far": 594,
+  "shapes": 1
+ },
  "ARGAyTornArch0": {
-  "full": 4598,
+  "full": 4593,
   "far": 615,
   "shapes": 1
  },
  "ARGAyTornArch4": {
-  "full": 4713,
-  "far": 631,
+  "full": 4700,
+  "far": 630,
   "shapes": 1
  },
  "ARGAyTornCourses": {
-  "full": 2300,
-  "far": 308,
+  "full": 3387,
+  "far": 453,
   "shapes": 1
  },
  "ARGAyTusk0": {

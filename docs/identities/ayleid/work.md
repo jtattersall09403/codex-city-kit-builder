@@ -735,3 +735,7 @@ The previous export 7cfc69c62 matched 1,225 hashes. Posted the pair on PR 26. Th
 ### 01:26 UTC · Gandranen passed at full width
 
 Viewed all six sheets of the fresh comparison. Whole 96, mean of eight squares 96.375. The threshold and path centre remain at 92 and 94. Kept all eight passed spaces. The combined export is running. Next take Gemin in order. About 39 minutes into the new 9 point reading, leaving roughly 6.8 at the faster historical rate.
+
+### 01:36 UTC · Gandranen in the six-scene build
+
+Kept the two returned half piers because the exposed side of the gate needed its own arch at the turn. Checked the earlier sight line with the current reference IDs. No uncovered large model. Updated the two gallery and buttress pictures. All 1,071 models and their placements matched. The shared walker reported zero faults over 10,024 exterior and 8,208 interior points. Left the carried lamp in the dark vaults as ordered.

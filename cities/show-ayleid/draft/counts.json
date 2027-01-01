@@ -1,15 +1,15 @@
 {
- "bases": 1069,
- "far_models": 94,
+ "bases": 1071,
+ "far_models": 95,
  "sheets": 30,
  "dds_bytes": 168829992,
- "solids": 3202,
+ "solids": 3222,
  "anchor": [
   0,
   0
  ],
  "units_per_metre": 70.0,
- "placements": 895,
+ "placements": 897,
  "doors": 7,
  "rooms": 6,
  "room_placements": 3080,
@@ -84,12 +84,12 @@
    "references": 911
   },
   "library/outside": {
-   "shell": 398565,
-   "furniture": 6109,
-   "references": 160
+   "shell": 403335,
+   "furniture": 6111,
+   "references": 162
   },
   "library/inside": {
-   "shell": 811931,
+   "shell": 811930,
    "furniture": 44766,
    "references": 506
   },

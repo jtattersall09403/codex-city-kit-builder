@@ -8,13 +8,13 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 **1 January 01:18 UTC verified delivery.** Source `a5d612dd663171630b1ff8a233943a6dae2afe06` and export `7cfc69c6218d2c8d097a9f17529fb896207aeb60` matched all 1,225 hashes on download. The 292 MB build includes the passed stacks. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex AyTrack`.
 
-The latest joint build produced 1069 models, 94 distant versions and 62 texture maps from 30 sheets. The worst view used 408,238 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 895 exterior and 3,080 interior placements match the model set. All seven door pairs, 10,044 outdoor and 8,208 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The latest joint build produced 1071 models, 95 distant versions and 62 texture maps from 30 sheets. The worst view used 408,238 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 897 exterior and 3,080 interior placements match the model set. All seven door pairs, 10,024 outdoor and 8,208 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 The 112 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
 The clean build and full test suite passed on the earlier geometry at 20857d745. All 14 browser door directions passed across serial walks. The previous refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the four study rows below. Resume at Gemin.
 
-**1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The previous verified build remains available until the new combined export is posted.
+**1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The previous verified build remains available until publication.
 
 ## Independent readings
 

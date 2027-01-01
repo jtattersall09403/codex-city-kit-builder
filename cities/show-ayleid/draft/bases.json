@@ -1083,12 +1083,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyClayToe.nif",
   "obnd": [
-   -155,
-   -1134,
+   -154,
+   -1133,
    0,
    170,
-   -816,
-   78
+   -817,
+   76
   ]
  },
  "ARGAyClayWest": {
@@ -1435,7 +1435,7 @@
   "model": "Argonia\\Ayleid\\ARGAyCutBed0.nif",
   "obnd": [
    237,
-   -614,
+   -613,
    -17,
    412,
    -460,
@@ -1448,7 +1448,7 @@
   "model": "Argonia\\Ayleid\\ARGAyCutBed1.nif",
   "obnd": [
    207,
-   -702,
+   -700,
    -3,
    364,
    -541,
@@ -1505,6 +1505,19 @@
    239,
    45,
    43
+  ]
+ },
+ "ARGAyEastRespond": {
+  "edid": "ARGAyEastRespond",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyEastRespond.nif",
+  "obnd": [
+   -172,
+   -161,
+   -5,
+   -110,
+   15,
+   295
   ]
  },
  "ARGAyFanScales": {
@@ -4879,8 +4892,8 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyShellBed13.nif",
   "obnd": [
-   122,
-   -682,
+   123,
+   -681,
    137,
    293,
    -436,
@@ -4906,7 +4919,7 @@
   "model": "Argonia\\Ayleid\\ARGAyShellBed15.nif",
   "obnd": [
    512,
-   -1063,
+   -1062,
    -20,
    836,
    -829,
@@ -5355,6 +5368,19 @@
    451
   ]
  },
+ "ARGAyStairHood": {
+  "edid": "ARGAyStairHood",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyStairHood.nif",
+  "obnd": [
+   369,
+   -649,
+   2,
+   700,
+   -1,
+   658
+  ]
+ },
  "ARGAyStairPier": {
   "edid": "ARGAyStairPier",
   "sig": "STAT",
@@ -5620,12 +5646,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyTornCourses.nif",
   "obnd": [
-   -607,
-   -27,
-   486,
-   612,
+   -616,
+   -42,
+   478,
+   629,
    260,
-   1012
+   1031
   ]
  },
  "ARGAyTornLip0": {
@@ -5633,12 +5659,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyTornLip0.nif",
   "obnd": [
-   142,
+   135,
    -186,
    531,
-   572,
-   -26,
-   968
+   574,
+   -22,
+   1017
   ]
  },
  "ARGAyTornLip4": {
@@ -5646,12 +5672,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyTornLip4.nif",
   "obnd": [
-   140,
-   25,
+   136,
+   23,
    539,
-   561,
-   189,
-   967
+   567,
+   191,
+   988
   ]
  },
  "ARGAyTornRib0": {
