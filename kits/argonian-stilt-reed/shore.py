@@ -19,6 +19,8 @@ def flat(m, T, c):
     m.tris(LEAF, T, np.stack([T[..., 0]/18+.3, (T[..., 1]+T[..., 2])/18+.3], -1), np.minimum(np.asarray(c)*2.6, 1))
 
 
+ROOT = craft.Stock("SrWood", dict(WOOD.rows, bark=WOOD.rows["beam1"]), WOOD.metres, hewn=.8)          # a root's skin, by the name grown.py asks for
+MOSS = craft.Stock("SrRiver", dict(all=(.05, .30)), 4., "stone")
 LEAF = "SrRiver"          # a plain skin, no joint and no pattern on it, that a leaf's own colour is laid over
 GREEN = 2.4*np.array([(.20, .30, .07), (.27, .36, .09), (.15, .24, .07), (.36, .36, .10), (.33, .22, .09)])
 
@@ -105,24 +107,76 @@ def snag(l=3.0, r=.13, seed=0, col=(.52, .44, .36)):
 
 
 def rushes(r=.45, high=1.5, n=46, seed=0, dead=.22):
-    """A clump of rushes: each stem bends its own way from a tight foot, some broken over, some dead, brown heads on a few, short blades at the foot. 8 triangles a stem."""
+    """A clump of rushes, no two alike: each a tapering stem with its own lean, thickness and place to bend, fanned out from a tight foot; one in six snapped, brown heads on a few, dead ones among them.
+    18 triangles a stem."""
     m = Mesh()
     g = np.random.default_rng([83, seed])
+    F = g.normal(0, r*.42, (max(2, n//11), 2))*(1, .8)          # they grow in tufts
     for i in range(n):
-        a, q = g.uniform(0, math.tau), g.random()**.7*r
-        p = V(q*math.cos(a), q*math.sin(a), -.25)
-        h = high*g.choice([.38, .62, .85, 1., 1.16], p=(.2, .2, .2, .25, .15))*g.uniform(.9, 1.1)
-        o = V(math.cos(a+g.uniform(-.9, .9)), math.sin(a+g.uniform(-.9, .9)), 0)
-        lean = h*g.uniform(.03, .30)
-        c = np.array((.50, .36, .17) if g.random() < dead else (.30, .37, .11))*g.uniform(.65, 1.2)*(1, g.uniform(.9, 1.1), 1)
-        pts = [p, p+Z*(.25+h*.45)+o*lean*.25, p+Z*(.25+h*.80)+o*lean*.62, p+Z*(.25+h)+o*lean]
-        if g.random() < .16:          # broken over
-            pts[3] = pts[2]+o*h*.26-Z*h*g.uniform(.02, .20)
-        w = g.uniform(.0045, .0085)*(1.5 if h < .7*high else 1.)
-        craft.rope(m, pts, w, REED, "bark", sides=3, tail=False, col=np.minimum(c, 1))
-        if h > .9*high and g.random() < .35:
-            f = unit(pts[3]-pts[2])
-            craft.turned(m, pts[3]-f*.05, f, [(0, .004), (.012, .012), (.12, .013), (.14, .004)], WOOD, "beam0", sides=6, col=(.36, .22, .12))
+        e = F[g.integers(len(F))]
+        p = V(*(e+g.normal(0, .045, 2)), -.22)
+        h = high*g.triangular(.22, .55, 1.12)
+        out = math.atan2(p[1]-e[1], p[0]-e[0])+g.normal(0, .7)
+        d, t = V(math.cos(out), math.sin(out), 0), abs(g.normal(0, .17))
+        bend, late = abs(g.normal(.12, .34))*(1+.5*h/high), g.uniform(1.2, 4.)
+        k = np.array([0, g.uniform(.34, .48), g.uniform(.66, .82), 1.])
+        snap = g.random() < .16
+        P, L = [p], h+.22
+        for a, b in zip(k, k[1:]):
+            q = t+bend*((a+b)/2)**late*2
+            if snap and a == k[2]:
+                q = g.uniform(1.7, 2.7)
+            P.append(P[-1]+(d*math.sin(q)+Z*math.cos(q))*L*(b-a))
+        P = np.array(P)
+        w = g.choice([.0030, .0046, .0068], p=(.4, .4, .2))*g.uniform(.85, 1.15)
+        green = np.array((.25, .33, .09))*(1-(x := g.random()**2))+np.array((.46, .42, .15))*x
+        c = (np.array((.46, .33, .17)) if g.random() < dead else green)*g.uniform(.60, 1.2)
+        s = V(-d[1], d[0], 0)
+        A = g.uniform(0, 6)+np.arange(4)*math.tau/3
+        R = w*np.array([1.15, 1., .72, .12])
+        G = P[:, None]+R[:, None, None]*(np.cos(A)[None, :, None]*d+np.sin(A)[None, :, None]*s)
+        u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/REED.metres+g.random()
+        v = np.asarray(REED.v("bark", np.array([.3, .5, .7, .3])))
+        m.grid(REED.mat, G, np.stack(np.broadcast_arrays(u[:, None], v[None]), -1), (np.array([.45, .85, 1.05, 1.2])[:, None, None]*c*np.ones((4, 4, 1))).clip(0, 1), True, flip=True)
+        if not snap and h > .8*high and g.random() < .30:
+            f = unit(P[3]-P[2])
+            craft.turned(m, P[3]-f*.16, f, [(0, .004), (.012, .011), (.11, .012), (.13, .004)], WOOD, "beam0", sides=6, col=(.30, .18, .10))
+    return m
+
+
+def drift(l=2.4, r=.045, seed=0, col=(.84, .74, .60), forks=4):
+    """A limb the river stripped and left: round, crooked, the bark off it and the wood gone pale, thinning through every fork to twigs, its butt torn. It lies on z = 0 and some of it stands out."""
+    m = Mesh()
+    g = np.random.default_rng([85, seed])
+    c = np.asarray(col, float)
+
+    def limb(p, a, rise, L, q, deep):
+        n = 6 if deep == 2 else 4 if deep else 3
+        P, d, e = [np.asarray(p, float)], a, rise
+        for i in range(n):
+            d += g.normal(0, .26)
+            e = np.clip(e+g.normal(0, .16)-.05, -.30, .9)
+            o = P[-1]+V(math.cos(d)*math.cos(e), math.sin(d)*math.cos(e), math.sin(e))*L/n*g.uniform(.8, 1.2)
+            o[2] = max(o[2], .25*q)
+            P.append(o)
+        grown.root(m, P, q, max(q*.28, .0022), WOOD, "beam0", None, c*g.uniform(.78, 1.12), seed=seed*17+int(g.integers(999)), sides=(4, 6, 8)[deep], tip=True)
+        if deep:
+            for k in range(forks if deep == 2 else 2):
+                i = 1+int((k+g.random())*(n-1)/(forks if deep == 2 else 2))
+                i = min(i, n-1)
+                limb(P[i]-unit(P[i+1]-P[i])*q*.3, d*.3+a*.7+g.choice([-1, 1])*g.uniform(.45, 1.15), g.uniform(-.05, .75), L*g.uniform(.26, .52)*(1-.08*i), q*g.uniform(.38, .60), deep-1)
+        return P
+    P = limb((-l*.45, 0, r*.6), 0., .06, l, r, 2)
+    f = unit(P[0]-P[1])          # the torn butt: splinters, each its own length
+    x = unit(np.cross(f, Z))
+    y = np.cross(f, x)
+    for k in range(8):
+        a = k*math.tau/8
+        o = (x*math.cos(a)+y*math.sin(a))*r
+        b = (x*math.cos(a+.8)+y*math.sin(a+.8))*r
+        t = P[0]+(o+b)*.34+f*r*g.uniform(.5, 2.4)
+        for T in ([P[0]+o*.95-f*.01, P[0]+b*.95-f*.01, t], [P[0]+b*.3, P[0]+o*.3, t]):
+            m.tris(WOOD.mat, T, [(.3, .8), (.3, .81), (.34, .805)], np.array([1., .80, .56])*g.uniform(.6, 1.0))
     return m
 
 
@@ -182,6 +236,28 @@ def tideweed(r=.15, h=.34, seed=0, n=42):
     return m
 
 
+def archweed(half=1.3, rise=1.2, n=90, seed=0, tall=.34, long=.42):
+    """What hangs from an arch of wet stone, whose crown is `rise` over z = 0 and which looks to -y: moss in cushions on its ring and strings of it that hang free over the opening. Flat on a wall at y = 0."""
+    m = Mesh()
+    g = np.random.default_rng([88, seed])
+    for i in range(n):
+        a = g.uniform(.10, math.pi-.10)
+        k = g.uniform(-.03, tall)
+        p = V(-(half+k)*math.cos(a), -.11, (rise+k)*math.sin(a))
+        c = np.array([(.16, .21, .06), (.24, .29, .09), (.11, .14, .05), (.30, .31, .13)])[g.integers(4)]*g.uniform(.6, 1.15)
+        if i % 3 == 0:
+            r = g.uniform(.035, .10)
+            weave.lump(m, p+V(0, .01, 0), r, MOSS, col=np.minimum(c*3.4, 1), seed=i+seed*100, sides=7, rings=5, rough=.3)
+        for _ in range(3):
+            q = p+V(g.normal(0, .05), -g.uniform(.01, .05), g.normal(0, .03))
+            L, b = long*g.random()**1.5+.06, g.uniform(.006, .014)
+            s_ = g.normal(0, .03)
+            P = [q, q+V(s_*.5, -.012, -L*.55), q+V(s_, .0, -L)]
+            x = V(b, 0, 0)
+            flat(m, [[P[0]-x*.7, P[1]-x, P[1]+x], [P[0]-x*.7, P[1]+x, P[0]+x*.7], [P[1]-x, P[2], P[1]+x]], c*g.uniform(.8, 1.2)*(1., .92, .7))
+    return m
+
+
 def wallroots(w=3.4, n=22, long=1., seed=0, face=lambda x: 0.):
     """Root hair and a few thick roots that come out of a wall at z = 0 and go down its face, which looks to -y. face(x): how far the wall stands out there, in metres; they start inside it, so none hangs in the air."""
     m = Mesh()
@@ -198,7 +274,7 @@ def wallroots(w=3.4, n=22, long=1., seed=0, face=lambda x: 0.):
     return m
 
 
-def netpile(w=1.6, d=1.1, h=.5, seed=0, layers=3, corks=11, col=(.80, .74, .62)):
+def netpile(w=1.6, d=1.1, h=.5, seed=0, layers=3, corks=11, col=(.50, .47, .41)):
     """A seine thrown down in folds: layers of fine net one over another, each fallen its own way over a dark heart, its edge trailing out, its cork line wound over it."""
     m = Mesh()
     g = np.random.default_rng([86, seed])
@@ -206,18 +282,23 @@ def netpile(w=1.6, d=1.1, h=.5, seed=0, layers=3, corks=11, col=(.80, .74, .62))
     for k in range(layers+1):
         f = fittings.heap_of(w, d, h*(1-.05*k), seed*7+k, 9.+2*k, .05)
         A, T = np.linspace(0, math.tau, 45), np.array([.01, .22, .42, .60, .76, .90, 1.04, 1.2+.10*k])
-        fold = lambda a, t: 1+.05*math.sin(7*a+k*2.+3*t)+.06*math.sin(3*a+k)
+        fold = lambda a, t: 1+.07*math.sin(7*a+k*2.+3*t)+.09*math.sin(3*a+k)
+        swell = lambda a, t: .17*h*(1-abs(2*min(t, 1)-1)**3)*(math.sin(9*a+5.5*t+k*1.7)+.7*math.sin(4*a-7*t+k))          # folds as thick as an arm
         G = np.array([[V(t*w/2*math.cos(a)*fold(a, t), t*d/2*math.sin(a)*fold(a, t), 0) for a in A] for t in T])
         for row in G:
             for p in row:
-                p[2] = max(f(*p[:2])[0], 0)+.012+.014*(layers-k)*(1 if k else 1)
+                p[2] = max(f(*p[:2])[0], 0)+.012+.014*(layers-k)
+        for i, t in enumerate(T):
+            for j, a in enumerate(A):
+                G[i, j, 2] = max(.010+.01*(layers-k), G[i, j, 2]+swell(a, t))
         G[:, -1] = G[:, 0]
         if k == layers:          # the heart of it: dark
             G[..., 2] = np.maximum(G[..., 2]-.05, .004)
             m.grid(LEAF, G[:7]*(.93, .93, 1.), G[:7, :, :2]/4, c*.12, True)
             continue
-        s = np.stack([G[..., 0]*.9+.21*k, G[..., 1]*.9+G[..., 2]*.5+.37*k], -1)
-        crest = np.clip(.62+1.6*(G[..., 2]/max(h, .01)-.3), .40, 1.15)[..., None]*(1-.10*k)
+        s = np.stack([G[..., 0]*1.5+.21*k, G[..., 1]*1.5+G[..., 2]*.8+.37*k], -1)
+        lie = np.array([[max(f(*p[:2])[0], 0) for p in row] for row in G])
+        crest = np.clip(.80+5.5*(G[..., 2]-lie-.03)/max(h, .01)*.45, .22, 1.35)[..., None]*(1-.10*k)
         m.grid("SrNet", G, s, np.clip(c*crest*1.3, 0, 1), True)
     f = fittings.heap_of(w, d, h, seed*7, 9., .05)
     P = []

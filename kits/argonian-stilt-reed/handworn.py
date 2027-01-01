@@ -11,18 +11,18 @@ import functools
 import stock
 import weave
 from stock import *  # noqa: F403
-from stock import GOODS, REED, WOOD, YARN, Mesh, V, Z, chance, craft, math, mesh, np, unit, works
+from stock import GOODS, REED, WOOD, YARN, Mesh, V, Z, chance, cover, craft, math, mesh, np, unit, works
 from lite import drape
 from sheets import embers, masonry, metal, net, weathered, wild
 
 # ------------------------------------------------------------------------------------------------- sheets
-OLD = masonry.Stone(base=(112, 60, 45), pale=(132, 88, 70), joint=(146, 134, 114), others=(((122, 68, 50), .28), ((98, 54, 44), .22), ((80, 50, 44), .07)), grain="rock_01",
-                    high=(.146, .164), long=(.43, .51), chips=.75, pits=1., tool="none", vary=.35, deep=.020, corner=.022, gap=.044, crooked=.0055, belly=.005, rough=.006, flush=.18, stain=.55, seed=51)          # painted at twice its size: 2 metres of wall
+OLD = masonry.Stone(base=(104, 62, 48), pale=(126, 88, 72), joint=(112, 103, 90), others=(((122, 74, 54), .24), ((88, 54, 46), .22), ((134, 92, 72), .12), ((66, 46, 42), .12)), grain="rock_01",
+                    high=(.146, .164), long=(.43, .51), chips=.75, pits=1., tool="none", vary=.35, deep=.026, corner=.018, gap=.030, crooked=.004, belly=.005, rough=.005, flush=.05, stain=.55, seed=51)          # painted at twice its size: 2 metres of wall
 
 
 # the harbour's brick: one fire, one clay, its age in the joints and not in the colour of each brick
-QUAY = masonry.Stone(base=(124, 74, 56), pale=(146, 96, 76), joint=(120, 110, 92), others=(((108, 62, 50), .26), ((136, 86, 64), .22), ((92, 58, 50), .06)), grain="rock_01", high=(.075, .085), long=(.21, .25), chips=.55,
-                     tool="none", vary=.22, deep=.013, corner=.008, gap=.011, crooked=.0035, belly=.003, rough=.003, stain=.5, seed=52)
+QUAY = masonry.Stone(base=(124, 74, 56), pale=(146, 96, 76), joint=(120, 110, 92), others=(((114, 68, 53), .24), ((132, 82, 62), .20), ((100, 62, 52), .05)), grain="rock_01", high=(.075, .085), long=(.21, .25), chips=.55,
+                     tool="none", vary=.13, deep=.016, corner=.008, gap=.011, crooked=.0035, belly=.003, rough=.003, stain=.5, seed=52)
 
 
 def rebrick(m, mat="SrQuay", was="SrBrick"):
@@ -41,24 +41,106 @@ def dim(m, k, only=None):
 
 
 stock.PAINT.update({
-    "SrRiver": (wild.river_stone, 2.),
+    "SrRiver": (lambda: wild.river_stone(1024, .25, .10), 2.),
     "SrQuay": (lambda: masonry.stone(QUAY, 2048), 4.),
-    "SrChar": (weathered.scorched, 2.),
+    "SrChar": (lambda: weathered.burned(burnt=.64, deep=.52), 2.),
+    "SrSear": (lambda: weathered.burned(seed=67, burnt=.40, deep=.30, ash=.06), 2.),
     "SrBlind": (weathered.blind, 1.),
     "SrHearth": (lambda: masonry.stone(OLD, 2048), 2.),
     "SrRust": (lambda: metal.metal(metal.Metal(base=(58, 50, 47), bright=(112, 98, 90), skin=(40, 33, 31), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.58, gloss=.42, seed=33)), metal.METRES),
-    "SrNet": (lambda: net.net(1024, twine=(150, 126, 86)), 1.),
+    "SrNet": (lambda: net.net(1024, twine=(116, 104, 82)), 1.),
     "SrFlake": (weathered.flaked, 2.),
     "SrCoals": (lambda: embers.embers(seed=8, heat=.56, ash=.35), 1.)})
 stock.LOOKS["SrCoals"] = dict(gloss=10, spec=.05, glow=.9)
-stock.SIZE.update(SrHearth=2048, SrBlind=2048, SrQuay=2048)
-stock.LOOKS.update({"SrRiver": dict(gloss=30, spec=.25), "SrQuay": dict(gloss=24, spec=.22), "SrBlind": dict(gloss=20, spec=.2, solid="wood"), "SrHearth": dict(gloss=22, spec=.16), "SrRust": dict(gloss=44, spec=.45), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrFlake": dict(gloss=18, spec=.15, solid="wood", cutout=True)})
-stock.mesh.TILE.update({"SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRiver": 2., "SrRust": .5, "SrNet": 1., "SrFlake": 2.})
+stock.SIZE.update(SrSear=2048, SrHearth=2048, SrBlind=2048, SrQuay=2048)
+stock.LOOKS.update({"SrSear": dict(gloss=26, spec=.24, solid="wood"), "SrRiver": dict(gloss=30, spec=.25), "SrQuay": dict(gloss=24, spec=.22), "SrBlind": dict(gloss=20, spec=.2, solid="wood"), "SrHearth": dict(gloss=22, spec=.16), "SrRust": dict(gloss=44, spec=.45), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrFlake": dict(gloss=18, spec=.15, solid="wood", cutout=True)})
+stock.mesh.TILE.update({"SrSear": 2., "SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRiver": 2., "SrRust": .5, "SrNet": 1., "SrFlake": 2.})
 RUSTY = craft.Stock("SrRust", {k: (a+.004, b-.004) for k, (a, b) in metal.ROWS.items()}, metal.METRES, "iron", whole=metal.EDGED)
 
 
 SKINNED = stock.BEAST
 CORK = craft.Stock("SrClay", dict(all=(.25, .37)), 4., "stone")
+
+
+# ------------------------------------------------------------------------------------------------- hewn timber
+def hewn(m, a, b, r, stock, sides=7, seed=0, taper=.92, steps=2, tip=0., pale=(1.05, .80, .56), fresh=WOOD, col=1., bow=.0, rough=.16, strips=0, rows=("beam0", "beam1"), foot=False, head=True):
+    """A round timber dressed with an axe: every cut is a flat of its own width with its own piece of the grain on it, so no side is another's mirror, and the corners between them stand sharp.
+    tip: how long a point it is cut to, its cuts going through to clean wood (fresh, tinted pale). strips: rags of bark still on it. 2 triangles a side a step."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    g = np.random.default_rng([61, abs(int(seed))])
+    f, x, y = craft.frame(a, b)
+    L = np.linalg.norm(b-a)
+    A = (np.arange(sides)+g.uniform(-.24, .24, sides))*math.tau/sides+g.uniform(0, 6)
+    S = np.r_[0, np.sort((np.arange(1, steps)+g.uniform(-.25, .25, steps-1))/steps), 1.]
+    way = g.uniform(0, 6)
+    off = bow*L*np.sin(np.pi*S)[:, None]*(math.cos(way)*x+math.sin(way)*y)
+    R = r*(1-(1-taper)*S)[:, None]*(1+g.uniform(-rough, rough*.6, (len(S), sides)))
+    P = a+(b-a)*S[:, None]+off
+    G = P[:, None]+R[..., None]*(np.cos(A)[None, :, None]*x+np.sin(A)[None, :, None]*y)
+    c = np.broadcast_to(np.asarray(col, float), 3)
+
+    def face(mat, st, Q, tone, along=None):          # one flat, the grain up it
+        w = max(np.linalg.norm(Q[0][1]-Q[0][0]), np.linalg.norm(Q[-1][1]-Q[-1][0]), .004)
+        row = rows[int(g.integers(len(rows)))]
+        t = min(w/st.tall(row), .9)
+        v0 = g.uniform(.02, .98-t)
+        u = g.random()+np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q[:, 0], axis=0), axis=1))]/st.metres
+        m.grid(mat, Q, np.array([[(q, float(st.v(row, v0))), (q, float(st.v(row, v0+t)))] for q in u]), np.broadcast_to(np.clip(tone, 0, 1.25), (len(Q), 2, 3)), False, flip=True)
+    for j in range(sides):
+        k = (j+1) % sides
+        face(stock.mat, stock, G[:, [j, k]], c*g.uniform(.72, 1.08))
+    if tip:
+        o = P[-1]+f*tip+(x*g.uniform(-.2, .2)+y*g.uniform(-.2, .2))*r
+        cut = [G[-1, j]+f*tip*g.uniform(-.18, .18) for j in range(sides)]
+        mid = [o+(q-P[-1]-f*((q-P[-1]) @ f))*g.uniform(.26, .36)-f*tip*.34 for q in cut]          # cut twice: a long slope and a short one
+        for j in range(sides):
+            k = (j+1) % sides
+            t = np.asarray(pale, float)*g.uniform(.62, 1.12)
+            if g.random() < .18:
+                t = t*.45
+            face(stock.mat, stock, np.array([[G[-1, j]-f*.001, G[-1, k]-f*.001], [cut[j], cut[k]]]), c*.8)
+            face(fresh.mat, fresh, np.array([[cut[j], cut[k]], [mid[j], mid[k]]]), t)
+            m.tris(fresh.mat, [mid[j], mid[k], o+f*.0], [(.3, float(fresh.v("beam0", .3))), (.3, float(fresh.v("beam0", .36))), (.36, float(fresh.v("beam0", .33)))], t*1.1)
+    elif head or foot:
+        for on, E, n in ((head, G[-1], f), (foot, G[0], -f)):
+            if on:
+                q = stock.tall("end")/stock.metres*.46
+                u0 = math.floor(g.random()*6)*.25*0+.5*stock.tall("end")/stock.metres
+                C = P[-1] if n is f else P[0]
+                uv = lambda p: (u0+(p-C) @ x/r*q, float(stock.v("end", .5+.46*np.clip((p-C) @ y/r, -1, 1))))
+                for j in range(1, sides-1):
+                    T = [E[0], E[j], E[j+1]]
+                    T = T if np.cross(T[1]-T[0], T[2]-T[1]) @ n > 0 else T[::-1]
+                    m.tris(stock.mat, T, [uv(p) for p in T], c*.95)
+    for _ in range(strips):          # bark that came half away
+        j, s0 = int(g.integers(sides)), g.uniform(.05, .6)
+        q, e = g.uniform(.12, .34), A[j]+math.pi/sides
+        d = math.cos(e)*x+math.sin(e)*y
+        t = np.cross(f, d)
+        w = r*g.uniform(.35, .7)
+        base = [a+(b-a)*(s0+q*k/2)+off[min(1, len(off)-1)]*.8+d*r*(1.02+(.02, .03, g.uniform(.12, .5))[k]) for k in range(3)]
+        Q = np.array([[p-t*w*(1, .9, .4)[k], p+t*w*(1, .8, .3)[k]] for k, p in enumerate(base)])
+        for o in (False, True):
+            m.grid(stock.mat, Q, np.array([[(.1+q*k/2*L/stock.metres, float(stock.v("beam1", .2+.2*i))) for i in (0, 1)] for k in range(3)]), c*(.50 if o else .72), False, flip=o)
+    return G[-1]
+
+
+def lashed(m, p, f, u, r, q=.030, turns=3, cord=.011, fibre=None, col=.95, seed=0, both=True):
+    """A rail made fast to a post: turns of cord that go over the rail on one slant and then on the other, drawn tight to both, an end left hanging. p: where the rail's middle crosses the post's line,
+    f: up the post, u: along the rail, r, q: their half thickness; the rail lies on the side of cross(u, f)."""
+    fibre = fibre or stock.REED
+    g = np.random.default_rng([62, abs(int(seed))])
+    f, u = craft.unit(f), craft.unit(u)
+    n = craft.unit(np.cross(u, f))          # from the post out to the rail
+    for s in (1, -1) if both else (1,):
+        for k in range(turns):
+            e = (k-(turns-1)/2)*cord*1.85
+            h = f*(r*.62*s)
+            o = craft.unit(f-u*s)*e
+            L = [p+n*(r+2*q+cord)*1.+o, p+n*(r+q*1.2)+u*(r*1.02+cord)*1+h*.9+o, p-n*(r*.35)+u*(r+cord)+h*.9+o, p-n*(r+cord)+o, p-n*(r*.35)-u*(r+cord)-h*.9+o, p+n*(r+q*1.2)-u*(r*1.02+cord)-h*.9+o]
+            craft.rope(m, [*L, L[0]], cord, fibre, sides=4, tail=False, col=col*g.uniform(.82, 1.1))
+    e = p+n*(r+2*q+cord)+u*r*g.uniform(-.5, .5)
+    craft.rope(m, [e, e+n*.02-f*.05+u*.02, e+n*.008-f*g.uniform(.10, .18)+u*g.uniform(-.03, .04)], cord*.8, fibre, sides=4, tail=True, col=col)
 
 
 # ------------------------------------------------------------------------------------------------- brick
@@ -364,7 +446,7 @@ def clothes(w=1.5, what=("shirt", "breeches", "rag", "shirt"), seed=0, sag=.06):
     at = lambda t: V((t-.5)*w, 0, -4*sag*t*(1-t))
     craft.rope(m, [at(t) for t in np.linspace(0, 1, 9)], .007, REED, sides=4, tail=False, col=.9)
     dye = [np.array(c) for c in ((1., .74, .44), (.42, .52, .62), (1., .88, .68), (.80, .52, .30), (.62, .36, .28))]
-    size = dict(shirt=.56, breeches=.36, rag=.26)
+    size = dict(shirt=.56, breeches=.36, rag=.26, sheet=.92)
     gap = (w*.94-sum(size[q] for q in what))/max(1, len(what))
     s = .03*w+gap/2
     for i, q in enumerate(what):
@@ -374,12 +456,111 @@ def clothes(w=1.5, what=("shirt", "breeches", "rag", "shirt"), seed=0, sag=.06):
             shirt(m, p, .40, g.uniform(.46, .56), c, seed*7+i)
         elif q == "breeches":
             breeches(m, p, .33, g.uniform(.56, .66), c, seed*7+i)
+        elif q == "sheet":
+            drape.over(m, p-V(.44, 0, 0), p+V(.44, 0, 0), g.uniform(.62, .80), YARN, c, seed+i, "linen", .012, .85, 5., None, .04)
         else:
             drape.over(m, p-V(.11, 0, 0), p+V(.11, 0, 0), g.uniform(.24, .36), YARN, c, seed+i, "linen", .008, .5, 6., None, .03)
-        if q != "rag":
+        if q not in ("rag", "sheet"):
             for k in (-1, 1):          # a split peg at each side
                 craft.member(m, p+V(k*size[q]*.30, -.004, -.045), p+V(k*size[q]*.30, .0, .030), .012, .016, WOOD, "beam0", arris=0, col=(1., .86, .62))
         s += size[q]+gap
+    return m
+
+
+def awning(w=2.8, l=2.0, high=2.6, fall=.40, seed=0, col=(.66, .60, .49), patches=7, bury=.02, sag=.30):
+    """An old sail made fast over a stall: four crooked poles with rails lashed to them, the cloth bellied between its corners by its own weight and last night's rain, pulled to a point and tied at each,
+    its front edge hanging in scallops with a torn end, cloths of two tones sewn together, patches of other sails stitched over the worn places. Front to -y, lower by `fall`. 2,600 triangles."""
+    m = Mesh()
+    g = np.random.default_rng([79, seed])
+    x, y = w/2, l/2
+    H = {-1: high-fall, 1: high}
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            lean = g.uniform(-.05, .05, 2)
+            h = H[sy]+g.uniform(.10, .26)
+            hewn(m, (sx*(x+.05)+lean[0], sy*(y+.03)+lean[1], -bury), (sx*x, sy*y, h), .045, WOOD, sides=6, seed=seed*9+sx+3*sy, taper=.82, steps=3, bow=.008, col=np.array([1., .90, .76])*g.uniform(.66, .95))
+            m.solid((sx*x, sy*y, high/2), (.16, .16, high))
+            craft.bind(m, (sx*x, sy*y, H[sy]-.03), Z, .046, 4, REED, .0115, col=.8)
+    for sy in (-1, 1):
+        hewn(m, (-x-.20, sy*(y-.055), H[sy]-.035), (x+.22, sy*(y-.055), H[sy]-.02), .032, WOOD, sides=6, seed=seed+sy+40, col=np.array([1., .90, .76])*.8, taper=.8, bow=.006, steps=3, foot=True)
+    nx, ny = 29, 17
+    U, T = np.linspace(-1, 1, nx), np.linspace(0, 1, ny)
+    ph = g.uniform(0, 6.3, 5)
+    e = .045
+
+    def at(u, t, off=0.):          # u across, t from the back edge to the front one
+        pull = (1-u*u)*.055*w*(abs(2*t-1)**2)          # edges draw in between the corners
+        side = (1-(2*t-1)**2)*.06*w
+        X = u*(x-e)-math.copysign(side, u)*abs(u)**3
+        Y = (y-e)*(1-2*t)+(pull if t > .5 else -pull)*abs(2*t-1)
+        belly = sag*(1-abs(u)**2.4)*(.35+.65*math.sin(math.pi*min(1., t*.95+.02)))
+        fold = .016*math.sin(7*u+3.1*t+ph[0])*(1-.5*abs(u))+.011*math.sin(13*u*t+ph[1])+.012*math.sin(9*t+4*u+ph[2])
+        rays = .020*math.sin(11*math.atan2(1.02-t, 1.05-abs(u))+ph[3])*max(0., 1-math.hypot(1-abs(u), min(t, 1-t)*1.6)/.9)          # creases that run from each corner
+        return V(X, Y, high-.01-fall*t-belly-fold-rays+off)
+    P = np.array([[at(u, t) for u in U] for t in T])
+    c = np.asarray(col, float)
+    widths = np.where((np.arange(nx)//7) % 2, 1., .88)[None]
+    damp = 1-.30*np.clip(np.sin(3*U[None]+5*T[:, None]+ph[4])*np.sin(7*T[:, None]-2*U[None]+ph[0]), 0, 1)-.20*np.exp(-((T[:, None]-.6)/.22)**2)*np.exp(-(U[None]/.5)**2)
+    drape._lay(m, P, YARN, "linen", c, (0, 0, 1), two=True, shade=widths*damp, fine=1.6)
+    F = P[-1]          # the valance: what hangs over the front rail
+    d = np.array([.02, .5, 1.])
+    drop = .20*(.55+.45*np.abs(np.sin(U*math.pi*2.5+.4)))*(1+.5*(U > .55)*np.sin(U*40))
+    G = np.array([[p+V(0, -.030-.030*math.sin(9*u+ph[2])*q, -q*k) for p, u, k in zip(F, U, drop)] for q in d])
+    drape._lay(m, G, YARN, "linen", c*.92, (0, -1, 0), two=True, shade=np.array([.8, 1., .8])[:, None]*widths, fine=1.6)
+    drape._fray(m, G[-1], -Z, YARN, c*.7, g, .05, out=(0, -1, 0))
+    for sx in (-1, 1):          # its four corners, each drawn to its pole with three turns and an end
+        for t, sy in ((0., 1), (1., -1)):
+            p, q = at(sx, t), V(sx*x, sy*y, H[sy]+.03)
+            craft.rope(m, [p, p+(q-p)*.5+Z*.012, q], .009, REED, sides=4, tail=False, col=.8)
+            craft.rope(m, [q, q+V(.02*sx, -.03, -.10), q+V(.045*sx, -.035, -g.uniform(.22, .40))], .007, REED, sides=4, tail=True, col=.75)
+    TONE = [np.array(a) for a in ((.52, .36, .24), (.80, .74, .62), (.36, .38, .38), (.60, .50, .34), (.44, .28, .20))]
+    done = []
+    for _ in range(patches*14):
+        u, t, a, b = g.uniform(-.8, .8), g.uniform(.10, .90), g.uniform(.10, .24)/w*2, g.uniform(.10, .22)/l
+        if len(done) >= patches or any(abs(u-q[0]) < a+q[2] and abs(t-q[1]) < b+q[3] for q in done):
+            continue
+        done.append((u, t, a, b))
+        sk = g.uniform(-.3, .3)
+        Us, Ts = np.linspace(u-a, u+a, 7), np.linspace(t-b, t+b, 6)
+        Q = np.array([[at(min(1, max(-1, i+sk*(j-t))), min(1, max(0, j)), .010) for i in Us] for j in Ts])
+        edge = np.ones((6, 7))
+        edge[[0, -1]] = edge[:, [0, -1]] = .70
+        drape._lay(m, Q, YARN, "linen", TONE[len(done) % 5]*g.uniform(.8, 1.1), (0, 0, 1), shade=edge, fine=1.6)
+        drape._lay(m, Q-Z*.022, YARN, "linen", TONE[len(done) % 5]*.55, (0, 0, -1), shade=edge, fine=1.6)          # it shows below as well, where people stand
+        ring = [*Q[0], *Q[1:, -1], *Q[-1, -2::-1], *Q[-2:0:-1, 0]]
+        for i in range(0, len(ring), 2):
+            p, q = ring[i], ring[(i+1) % len(ring)]
+            o = craft.unit(np.cross(q-p, Z))*.012
+            craft.rope(m, [(p+q)/2-o, (p+q)/2+Z*.005, (p+q)/2+o], .0028, REED, sides=3, tail=False, col=.5)
+    return m
+
+
+def slungnet(a, b, drop=1.9, sag=.7, seed=0, col=(.62, .54, .42)):
+    """A seine hung from two points to dry: gathered where it is held, falling in deep folds between, its foot uneven, its head rope with corks. Fine knotted net in two thicknesses."""
+    m = Mesh()
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    g = np.random.default_rng([80, seed])
+    L = np.linalg.norm((b-a)[:2])
+    u = craft.unit((b-a)*(1, 1, 0))
+    n = np.cross(u, Z)
+    ph = g.uniform(0, 6.3, 6)
+    k = max(4, round(L*1.3))
+    S, T = np.linspace(0, 1, k*6+1), np.array([0, .05, .14, .26, .40, .56, .72, .88, 1.])
+    head = lambda s: a+(b-a)*s-Z*sag*4*s*(1-s)*(1+.10*math.sin(7*s+ph[0]))
+    for layer in (0, 1):
+        def at(s, t):
+            deep = .05+.20*t*(1-.3*t)
+            f = math.sin(math.tau*k*s+ph[1]+layer*2.+.9*math.sin(5*s+ph[2])+.7*t)+.35*math.sin(math.tau*k*.5*s+ph[3])
+            long = drop*(.55+.45*math.sin(math.pi*min(1, max(0, s)))**.6)*(1+.20*math.sin(4.3*s*math.pi+ph[4]+layer)+.07*math.sin(17*s+ph[5]))*(1-.25*layer)
+            return head(s)+n*(f*deep+.02*layer)+u*.10*math.sin(3*t+6*s+ph[3])*t-Z*t*long
+        G = np.array([[at(s, t) for s in S] for t in T])
+        knotted(m, G, 1.0, np.asarray(col)*(1., .70)[layer], .3*layer)
+    craft.rope(m, [head(s)+Z*.01 for s in np.linspace(0, 1, 19)], .020, REED, sides=5, tail=False, col=.8)
+    for i in range(round(L*2.2)):
+        s = (i+.5)/round(L*2.2)
+        p, q = head(s-.01), head(s+.01)
+        f = craft.unit(q-p)
+        craft.turned(m, p-f*.03, f, [(0, .020), (.014, .042), (.085, .042), (.10, .020)], CORK, "all", 7, np.array([1., .72, .46])*g.uniform(.6, 1.))
     return m
 
 
@@ -424,7 +605,7 @@ def stone(m, p, r, col=.6, seed=0, squash=.7, mat="SrRiver"):
     m.grid(mat, G, uv, np.minimum(1, 1.9*np.asarray(col, float))*np.ones(3)*np.interp(B, [-1.3, -.2, .6, 1.6], [.35, .7, 1., 1.05])[:, None, None]*np.ones((6, 11, 1)), True)
 
 
-def coalbed(m, w, d, z, seed=0, n=90, heat=.55):
+def coalbed(m, w, d, z, seed=0, n=90, heat=.55, small=1.):
     """A bed of broken charcoal alight from under: a bowl of embers, and over it pieces that lie every way, red where they touch, grey where they have gone out. 12 triangles a piece."""
     from stock import DARK
     g = np.random.default_rng([73, seed])
@@ -435,7 +616,7 @@ def coalbed(m, w, d, z, seed=0, n=90, heat=.55):
     m.grid(GLEED.mat, G, np.stack([G[..., 0]*1.6+.3, v(G[..., 1])], -1), hot[:, None, None]*np.array([1., .34, .22])*np.ones((4, 21, 1)), True)
     for i in range(n):
         a, q = g.uniform(0, math.tau), math.sqrt(g.random())*.97
-        r = g.uniform(.014, .030)
+        r = g.uniform(.012, .030)*small
         c = V(w/2*q*math.cos(a), d/2*q*math.sin(a), z+.016*(1-q*q)+g.uniform(-.006, .018))
         t = g.uniform(0, math.tau)
         f = unit(V(math.cos(t), math.sin(t), g.uniform(-.45, .45)))
@@ -453,9 +634,9 @@ def coalbed(m, w, d, z, seed=0, n=90, heat=.55):
                 e = g.random(2)
                 m.quad(GLEED.mat, P[j], Q[j], Q[k], P[k], [(e[0], float(v(e[1]))), (e[0]+.06, float(v(e[1]))), (e[0]+.06, float(v(e[1]+.02))), (e[0], float(v(e[1]+.02)))], np.array([1., .32, .20])*heat*min(1., .25+lit))
             else:
-                m.quad(stock.CHAR.mat, P[j], Q[j], Q[k], P[k], None, np.array([.20, .18, .17])*g.uniform(.8, 1.1) if ash and j == 2 else np.array([.085, .07, .065])*g.uniform(.6, 1.5))
-        m.quad(stock.CHAR.mat, *P, None, .09)
-        m.quad(stock.CHAR.mat, *Q[::-1], None, .09)
+                m.quad("SrRiver", P[j], Q[j], Q[k], P[k], None, np.array([.20, .18, .17])*g.uniform(.8, 1.1) if ash and j == 2 else np.array([.075, .060, .055])*g.uniform(.5, 1.6))
+        m.quad("SrRiver", *P, None, .09)
+        m.quad("SrRiver", *Q[::-1], None, .09)
 
 
 def smithfire(w=1.1, d=.85, seed=0):
@@ -472,38 +653,62 @@ def smithfire(w=1.1, d=.85, seed=0):
     g = np.random.default_rng([74, seed])
     for p, r, s, col in laid:
         stone(m, np.asarray(p)+Z*.02, r*g.uniform(.85, 1.35), np.asarray(col)*(.34, .29, .24), s, .78)
-    coalbed(m, w*.66, d*.62, .125, seed, 110, .40)
+    coalbed(m, w*.66, d*.62, .125, seed, 210, .46, small=.78)
     return m
 
 
 def kindling(n=13, l=.95, r=.085, seed=0):
-    """Branches and burnt props stood in a bundle, tied twice with a withy: each crooked, knotted and broken off in its own way."""
+    """A ragged bundle stood on its end: branches broken off anyhow, crooked, forked and forked again, some burnt, tied twice with cord."""
+    from lite import grown
     m = Mesh()
     g = np.random.default_rng([75, seed])
+
+    def stick(P, q0, q1, S, c, deep):
+        P = np.array(P)
+        grown.root(m, P, q0, q1, S, "beam0", None, c, seed=int(g.integers(9999)), sides=6 if deep else 4, tip=True)
+        for _ in range(int(g.integers(1, 4)) if deep else 0):
+            k = int(g.integers(len(P)//2, len(P)-1))
+            a, e = g.uniform(0, math.tau), g.uniform(.35, .9)
+            d = unit(unit(P[k+1]-P[k])+V(math.cos(a), math.sin(a), 0)*e)
+            L = l*g.uniform(.12, .30)
+            o = V(*g.normal(0, .12, 2), .10)
+            stick([P[k], P[k]+d*L*.5, P[k]+unit(d+o)*L], q0*.5, q1*.6, S, c, False)
     for i in range(n):
-        a, q = i*2.4, r*math.sqrt((i+.3)/n)
-        foot, k = V(q*math.cos(a), q*math.sin(a), 0), g.uniform(1.2, 2.5)
-        t, L = g.uniform(.010, .021), l*g.uniform(.62, 1.1)
-        side = unit(V(*g.uniform(-1, 1, 2), 0))
-        P = [foot*1.3, foot*1.02+Z*L*.3+side*g.uniform(-.008, .008), foot*(1+k*.35)+Z*L*.62+side*g.uniform(-.030, .030), V(foot[0]*k, foot[1]*k, L)+side*g.uniform(-.035, .035)]
-        R_ = np.array([1.1, 1., .86, .62])*t
-        A = np.linspace(0, math.tau, 7)
-        lump = 1+g.uniform(-.16, .16, (4, 7))
-        lump[:, -1] = lump[:, 0]
-        S = stock.CHAR if i % 3 == 0 else stock.DARK if i % 3 == 1 else WOOD
-        G = np.array([[p+V(math.cos(b), math.sin(b), 0)*rr*e for b, e in zip(A, row)] for p, rr, row in zip(P, R_, lump)])
-        vv = np.asarray(S.v(f"beam{i % 2}", np.linspace(.1, .9, 7)))
-        u0 = g.random()
-        m.grid(S.mat, G, np.array([[(u0+p[2]/S.metres, v) for v in vv] for p in P]), np.array([1., .84, .66])*g.uniform(.55, 1.)*np.ones((4, 7, 3)), True)
-        e = P[-1]+Z*t*g.uniform(.5, 2.2)+side*t*.5          # snapped, not sawn
-        m.tris(WOOD.mat, [[G[-1, j], G[-1, j+1], e] for j in range(6)], [[(u0, vv[j]), (u0, vv[j+1]), (u0+.02, vv[j])] for j in range(6)], (.95, .76, .52))
-        if i % 3 == 2:
-            s = P[2]
-            craft.rope(m, [s, s+side*.05+Z*.05, s+side*.07+Z*.13], t*.45, S, "beam0", sides=4, tail=False, col=.75)
-    for z in (.27, .58):
-        craft.bind(m, (0, 0, l*z), Z, r*(1.12+.35*z), 3, REED, .009, sides=10, col=.75)
+        a, q = i*2.4, r*.9*math.sqrt((i+.3)/n)
+        foot, k, L = V(q*math.cos(a), q*math.sin(a), 0), g.uniform(1.4, 3.2), l*g.choice([.55, .75, .95, 1.15])*g.uniform(.9, 1.1)
+        S = (stock.CHAR, stock.SEAR, WOOD, stock.SEAR)[i % 4]
+        bend = g.normal(0, .018, (6, 2))
+        bend[0] = 0
+        P = [foot*(1+(k-1)*t**1.6)+V(*bend[j], L*t) for j, t in enumerate(np.linspace(0, 1, 6))]
+        stick(P, g.uniform(.010, .019), .004, S, np.array([.95, .80, .64])*g.uniform(.55, 1.05), True)
+    for z, e in ((.25, 1.05), (.47, 1.22)):
+        craft.bind(m, (0, 0, l*z), Z, r*e, 3, REED, .0075, sides=10, col=.75)
     m.solid((0, 0, l*.4), (2*r, 2*r, l*.8))
     return m
+
+
+def links(m, path, link=.095, bar=.0112, col=(.30, .24, .22), stuff=None):
+    """A chain of forged links along a path, each a long ring of eight by five sides set square to the next: fine and round where it is looked at from a step away. 80 triangles a link."""
+    stuff = stuff or stock.IRON
+    P = np.asarray(path, float)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    n = max(1, round(s[-1]/(link*.70)))
+    at = lambda q: np.array([np.interp(q, s, P[:, i]) for i in range(3)])
+    A, B = np.linspace(0, math.tau, 9), np.linspace(0, math.tau, 6)
+    v = np.asarray(stuff.v("bar", .2+.6*np.abs(np.linspace(-1, 1, 6))))
+    for i in range(n):
+        q = (i+.5)*s[-1]/n
+        c = at(q)
+        f, x, y = craft.frame(c, c+unit(at(min(s[-1], q+.03))-at(max(0, q-.03))))
+        x, y = (x+y, y-x) if i % 2 else (x-y, x+y)
+        x, y = unit(x), unit(y)
+        G = []
+        for a in A:          # an oval ring: two long sides, two round ends
+            mid = f*(math.copysign(min(1., abs(math.cos(a))*1.25), math.cos(a))*(link/2-bar))+x*math.sin(a)*link*.30
+            o = unit(f*math.cos(a)*.8+x*math.sin(a))
+            G.append([c+mid+(o*math.cos(b)+y*math.sin(b))*bar*(.9 if abs(math.sin(a)) > .5 else 1.05) for b in B])
+        G[-1] = G[0]
+        m.grid(stuff.mat, np.array(G), np.stack(np.broadcast_arrays((A*link*.5/stuff.metres+i*.13)[:, None], v[None]), -1), np.asarray(col, float)*(.85+.3*((i*7) % 5)/4), True, flip=True)
 
 
 def quench(r=.27, h=.34, seed=0):
@@ -530,12 +735,32 @@ def quench(r=.27, h=.34, seed=0):
     B = np.linspace(0, math.tau, 25)
     w = h*.80
     G = np.array([[V(q*(rad(w)-.022)*math.cos(a), q*(rad(w)-.022)*math.sin(a), w+.0025*math.sin(5*a+6*q)*(q > .1)) for a in B] for q in (1., .62, .28, .001)])
-    m.grid("SrGlass", G, np.broadcast_to(np.array([.5, .2995]), (4, 25, 2)), np.array([.055, .075, .075])*np.ones((4, 25, 3)), True)
+    m.grid("SrGlass", G, np.broadcast_to(np.array([.5, .2995]), (4, 25, 2)), np.array([.030, .045, .042])*np.array([.55, .9, 1.25, 1.1])[:, None, None]*(1+.35*np.sin(3*B+1))[None, :, None]*np.ones((4, 25, 3)), True)
     m.solid((0, 0, h/2), (1.7*r, 1.7*r, h))
     return m
 
 
-def apron(w=.46, h=.86, col=(.52, .21, .13), seed=0):
+def bedding(l=1.94, w=.86, col=(.40, .09, .05), seed=0, pushed=.7, tick=(.64, .52, .34), sheet=(.72, .66, .55), boards=0.):
+    """A bed made up whole, for a bunk's boards (z = 0) or its own low boards on the floor: a tick of straw that bulges and shows its stitched edge, a pillow with a head's hollow in it, a blanket over
+    `pushed` of it from the foot, turned back. Nothing lies in anything else. Head at +x."""
+    m = Mesh()
+    g = np.random.default_rng([78, seed])
+    if boards:
+        cover.boards(m, (-l/2-.04, -w/2-.03), (1, 0), (0, 1), l+.08, w+.06, boards, stock.DARK, wide=.19, thick=.035, seed=seed, col=.95)
+        for x in (-l/2+.10, 0, l/2-.10):
+            craft.member(m, (x, -w/2-.02, boards/2-.02), (x, w/2+.02, boards/2-.02), .09, boards-.036, stock.DARK, "beam1", arris=.006, col=.8)
+        for y in (-w/2-.035, w/2+.035):
+            craft.member(m, (-l/2-.05, y, boards-.055), (l/2+.05, y, boards-.055), .04, .13, stock.DARK, "beam0", arris=.006, col=.9)
+        m.solid((0, 0, boards/2), (l+.1, w+.1, boards))
+    drape.bed(m, (0, 0, boards), l, w, YARN, np.asarray(col), np.asarray(sheet), np.asarray(tick), 0., .13 if not boards else .10, .135, seed, part=pushed)
+    for y in (-1, 1):          # the tick's edge, sewn over with twine where no blanket hides it
+        for x in np.arange(-l/2+l*pushed+.06, l/2-.06, .085):
+            q = V(x, y*(w/2+.004), boards+.075)
+            craft.rope(m, [q+V(-.010, -y*.004, .022), q+V(.010, -y*.004, -.022)], .0035, REED, sides=3, tail=False, col=.7)
+    return m
+
+
+def apron(w=.46, h=.86, col=(.34, .17, .095), seed=0):
     """A smith's leather apron on a nail: a bib, a skirt that has taken the shape of him, straps, a scorched hem."""
     m = Mesh()
     g = np.random.default_rng([77, seed])
@@ -544,8 +769,8 @@ def apron(w=.46, h=.86, col=(.52, .21, .13), seed=0):
     S = np.linspace(-1, 1, 17)
     p = g.uniform(0, 6.3, 3)
     col = np.asarray(col, float)
-    P = np.array([[V(s*w/2*q*(1-.06*math.sin(3*t+p[0])), -.030-.030*t-.022*t*math.sin(5.2*s+p[1]+1.5*t)-.010*math.sin(9*s+p[2])*t, -.14-h*t-.018*math.sin(4*s+p[2])*(t == 1)-.012*abs(s)*(t == 0)) for s in S] for t, q in zip(T, half)])
-    shade = np.array([1., 1., .95, .9, 1., 1., .92, .74, .42])[:, None]*(1+.10*np.sin(4*S+p[0])+.18*np.cos(5.2*S+p[1]))[None]
+    P = np.array([[V(s*w/2*q*(1-.06*math.sin(3*t+p[0])), -.030-.030*t-.046*t*math.sin(5.2*s+p[1]+1.5*t)-.016*math.sin(9*s+p[2]+2*t)*t, -.14-h*t-.018*math.sin(4*s+p[2])*(t == 1)-.012*abs(s)*(t == 0)) for s in S] for t, q in zip(T, half)])
+    shade = np.array([1., 1., .95, .9, 1., 1., .92, .74, .42])[:, None]*(1+.10*np.sin(4*S+p[0])+.30*np.cos(5.2*S+p[1]))[None]
     uv = np.stack([P[..., 0]/4+.3, np.broadcast_to(np.asarray(SKINNED.v("scraped", np.linspace(.1, .8, len(T))))[:, None], P.shape[:2])], -1)
     c = np.clip(col*shade[..., None], 0, 1)
     m.grid(SKINNED.mat, P, uv, c, True)

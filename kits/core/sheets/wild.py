@@ -127,7 +127,7 @@ def mould(n=2048, clay=None, fur=(70, 118, 108), light=(52, 214, 188), edge=(150
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.22-.14*mat).astype("f4"), metres, "plaster", 1.1), metres, None, glow.clip(0, 1).astype("f4"))
 
 
-def river_stone(n=1024):
+def river_stone(n=1024, lichen=1., moss=1.):
     """A river stone's skin: grey-brown, pitted, blotched with lichen and moss. Two metres a repeat."""
     f = lambda s, *a, **k: field.noise(s, *a, shape=(n, n), **k)
     big, mid, fine, pit, vein = f(91, 2, 8, 1.3), f(92, 10, 90, 1.1), f(93, 90, 500, .4), f(94, 40, 300, .7), f(95, 4, 40, 1.1)
@@ -136,10 +136,10 @@ def river_stone(n=1024):
     hole = field.ease(-pit, .9, 1.8)
     C = C*(1-.45*hole)[..., None]
     k = field.ease(f(96, 6, 60, 1.)+.4*mid, .75, 1.25)
-    C = field.mix(C, lin((150, 152, 128))*(.8+.2*fine)[..., None], .6*k)
+    C = field.mix(C, lin((150, 152, 128))*(.8+.2*fine)[..., None], .6*k*lichen)
     g = field.ease(f(97, 3, 30, 1.2)+.35*mid, .55, 1.3)
-    C = field.mix(C, lin((74, 88, 40))*(.8+.35*fine)[..., None], .65*g)
-    h = .012*big+.008*mid+.003*fine-.006*hole+.002*k+.004*g
+    C = field.mix(C, lin((74, 88, 40))*(.8+.35*fine)[..., None], .65*g*moss)
+    h = .012*big+.008*mid+.003*fine-.006*hole+.002*k*lichen+.004*g*moss
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.18+.08*mid-.1*g).clip(.03, .4).astype("f4"), 2., "stone", 1.), 2., None)
 
 

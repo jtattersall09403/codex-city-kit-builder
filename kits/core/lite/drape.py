@@ -115,14 +115,14 @@ def _bump(x, y, g, n, size, high):
     return z
 
 
-def bed(m, at, long, wide, S, col=(.62, .24, .18), sheet=1., tick=(.96, .90, .78), yaw=0., over=.24, tick_h=.14, seed=0, pillow=True, slept=True, row='wool', stripes=None):
+def bed(m, at, long, wide, S, col=(.62, .24, .18), sheet=1., tick=(.96, .90, .78), yaw=0., over=.24, tick_h=.14, seed=0, pillow=True, slept=True, row='wool', stripes=None, part=None):
     """What lies on a bed's boards: a straw tick that bulges, a sheet, a pillow at +x, and a blanket that falls over both sides in folds, turned down at its head and pushed about. at: the middle
-    of the boards' top. over: how far it hangs. stripes: [(from, to, colour)] in metres from its foot. Returns the height of its top. 1,700 triangles."""
+    of the boards' top. over: how far it hangs. stripes: [(from, to, colour)] in metres from its foot. part: how much of the bed the blanket covers from its foot, all but the pillow's end when None. Returns the height of its top. 1,700 triangles."""
     g = np.random.default_rng([abs(int(seed)), 71]); c, s = math.cos(yaw), math.sin(yaw); at = np.asarray(at, float); put = lambda X, Y, H: np.stack([X*c-Y*s, X*s+Y*c, H], -1)+at; up = np.zeros(3)+Z
     u, v = np.linspace(-1, 1, 15), np.linspace(-1, 1, 9); X, Y = np.meshgrid(u, v); e = (np.clip(1-np.abs(X)**9, 0, 1)*np.clip(1-np.abs(Y)**6, 0, 1))**.5; H = tick_h*(.34+.66*e)+.010*np.sin(7*X+seed)*np.cos(5*Y); k = 1+.03*np.clip(1-e, 0, 1); _lay(m, put(X*long/2, Y*wide/2*k, H), S, 'sacking', tick, up, shade=.62+.38*e); R = np.concatenate([np.stack([a, b], 1) for a, b in ((u*long/2, 0*u-wide/2), (0*v+long/2, v*wide/2), (-u*long/2, 0*u+wide/2), (0*v-long/2, -v*wide/2))]); q = np.stack([put(R[:, 0], R[:, 1], tick_h*t+0*R[:, 0]) for t in (0, .18, .34)]); q[1, :, :2] += (q[1, :, :2]-at[:2])*.02; _lay(m, q, S, 'sacking', np.asarray(tick)*.72, None, wrap=True)
     top = tick_h+.008; head = long/2-.50
     if pillow: cushion(m, put(np.array(long/2-.235), np.array(g.normal(0, .03)), np.array(top-.03)), .40, wide*.74, .15, S, yaw+g.normal(0, .05), sheet, seed+3)
-    blanket(m, at+Z*(top+.028), long, wide, S, col, 1-.47/long, over, yaw, seed, slept, row, stripes, sheet, both=True); return float(at[2]+top+.06)
+    blanket(m, at+Z*(top+.028), long, wide, S, col, 1-.47/long if part is None else part, over, yaw, seed, slept, row, stripes, sheet, both=True); return float(at[2]+top+.06)
 
 
 def blanket(m, at, long, wide, S, col=(.62, .24, .18), part=.72, over=.24, yaw=0., seed=0, slept=True, row='wool', stripes=None, sheet=None, both=True):

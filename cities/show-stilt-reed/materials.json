@@ -54,7 +54,13 @@
   "by": "strand.wattle"
  },
  "SrChar": {
-  "by": "weathered.scorched"
+  "by": "weathered.burned"
+ },
+ "SrMire": {
+  "by": "soil.trodden"
+ },
+ "SrSear": {
+  "by": "weathered.burned"
  },
  "SrBlind": {
   "by": "weathered.blind"

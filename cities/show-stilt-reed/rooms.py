@@ -547,7 +547,6 @@ def HullHouse():
     r.built("berth-1", "berth", "BunkShip", lambda: gear.bunk(2.05, .92, 1, SOUL, 3), (.6, 1.72, 0), 0, (2.05, .92, .28), lie=.28)
     r.built("table", "top", "TableShip", lambda: gear.table(1.6, .8, who=SOUL, kind="hatch"), (-.6, -.05, 0), 0, (1.6, .8, .76), use="eat")
     r.built("net-bed", "berth", "HamShip", lambda: gear.hammock(2.5, .8, SOUL, seed=4), (3.3, -.65, 0), .05, (2.6, .9, 1.7))
-    r.held("pallet", "sleeping pallet", "bed", dict(fills="h-1"), "the grandmother's, by the warm end", user="her mother")
     r.held("wood", "short firewood", "store", dict(fills="h-3"), "her upper works, a plank at a time")
     r.held("chest", "household chest", "container", dict(fills="h-4"), "a mate's sea-chest", contents="household", owner="the haulers' family", lock=1, must=True)
     r.held("stool", "stool", "seat", A("table", "back", .1), "for the guest", user="a guest")
@@ -560,7 +559,6 @@ def HullHouse():
     r.goods("meal", dict(on="table"), "kitchen", ["bread", "food salmon cooked", "bowl", "ale"], "bread, salmon and ale")
     r.goods("draught", dict(on="h-6"), "for sale", ["bottle", "bottle#3", "root"], "bottles of the haulers' draught and the root it is made from")
     r.goods("salvage", dict(on="h-6"), "stores", ["nail", "hinge", "hammer", "saw"], "nails, hinges and a hammer")
-    r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth-1"), "the hauler's", user="the hauler")
     for z in "AB":
         for k in "nsew":
             r.free(f"hull-{z}{k}", f"zone:{z}", "her ribs and her planks lean in: they are the room's own dressing", wall=k)
@@ -591,7 +589,6 @@ def BurntRoom():
     r.held("token", "narrow rail for tokens and cords", "dressing", H("s", .52, 1.6), "a cord for each who went down")
     r.goods("glass", dict(on="bench"), "for sale", ["obsidian", "hammer", "blade", "charcoal", "chisel", "leather strips"], "black glass, a hammer to split it, a blade and leather to bind it", amount="full")
     r.goods("bowls", dict(on="table"), "kitchen", ["bowl", "mud chowder", "beaker", "tong"], "chowder and a beaker, and the tongs he forgot")
-    r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth"), "the family sleeps in turns", user="the glass-splitter")
     r.free("burnt-w", "zone:A", "the table and the smoke", wall="w")
     r.free("burnt-n", "zone:A", "the door, and the gallery beyond it", wall="n")
     r.view("door", (-.3, 1.5, 1.7), (.3, -1.4, .8), 13)

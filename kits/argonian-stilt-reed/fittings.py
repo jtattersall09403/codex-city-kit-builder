@@ -35,8 +35,9 @@ def rivet(m, p, n, r=.009, col=1.):
         m.quad(IRON.mat, q[i], q[j], e[j], e[i], k, np.asarray(col)*.8, [unit(q[i]-p), unit(q[j]-p), n, n])
 
 
-def pipe(m, path, r=.085, long=.50, col=RUST, sides=10, seed=0, seam=True, sheet=None):
-    """A stove's pipe of rolled sheet along a path: each length slips over the next with a rolled lip and a ring of rivets, bends are cut in three gores. sheet: (stock, row) of another metal than iron."""
+def pipe(m, path, r=.085, long=.50, col=RUST, sides=10, seed=0, seam=True, sheet=None, rusted=None):
+    """A stove's pipe of rolled sheet along a path: each length slips over the next with a rolled lip and a ring of rivets, bends are cut in three gores. sheet: (stock, row) of another metal than iron.
+    rusted: (stock, row) of the metal where wet stands: its lips, its seams and its bends' laps."""
     R = chance(("pipe", seed))
     metal, row = sheet or (IRON, "plate")
     P = [V(*p) for p in path]
@@ -61,6 +62,8 @@ def pipe(m, path, r=.085, long=.50, col=RUST, sides=10, seed=0, seam=True, sheet
             s = L/n*i
             c = np.asarray(col)*np.array([1., R.uniform(.88, 1.06), R.uniform(.80, 1.1)])*R.uniform(.72, 1.)
             craft.turned(m, a+d*s, d, [(0, r*1.05), (.006, r*1.10), (.016, r*1.10), (.022, r*1.045), (.050, r*1.04), (.054, r), (L/n, r*.985)], metal, row, sides, c, False)
+            if rusted:
+                craft.turned(m, a+d*s, d, [(-.004, r*1.02), (.005, r*1.112), (.017, r*1.112), (.026, r*1.05), (.040, r*1.044)], *rusted, sides, OXIDE*R.uniform(.62, .95), False)
             f, x, y = craft.frame(a, b)
             for j in range(4):
                 t = j*math.tau/4+.3
@@ -259,7 +262,9 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
     G = np.array([[V(x, y, top-.022+.022*math.sin(9*x+4*y)*math.cos(7*y)) for x in A] for y in B])
     m.grid(mason.STONE.mat, G, G[..., :2]/4+V(.22, .80), np.array([[np.array([.42, .38, .36])*(.55+.6*min(1, min(i, 7-i, j, 5-j)*.6)) for i in range(8)] for j in range(6)]), True)
     c, ry = V((fa+fb)/2, (y0+.10+ym)/2, top), (ym-y0-.10)/2
-    weave.embers(m, (fb-fa)*.90, 2*ry*.90, top-.018, seed, 2, at=c[:2])
+    bed = Mesh()
+    handworn.coalbed(bed, (fb-fa)*.94, 2*ry*.94, top+.004, seed, 190, .42, small=.72)
+    m.add(bed, (c[0], c[1], 0))
     m.fires = [*(getattr(m, "fires", None) or []), dict(at=[float(c[0]), float(c[1]), float(top+.04)], size=.24, kind="embers", role="cook")]
     if pots:          # trivet and kettle; what stands loose on its ledges is laid by goods rows
         tz = top+.150
@@ -286,10 +291,10 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
         bx, by = bend
         knee = h+(pipe_-h)*.42
         path = [P-Z*.02, V(P[0], P[1], knee)] + ([V(P[0]+bx, P[1]+by, knee+max(abs(bx), abs(by))*1.1), V(P[0]+bx, P[1]+by, pipe_)] if (bx or by) else [V(P[0], P[1], pipe_)])
-        pipe(m, path, .088, .46, OXIDE, 14, seed, sheet=(handworn.RUSTY, "plate"))
-        craft.turned(m, P, Z, [(0, .150), (.010, .150), (.016, .118), (.040, .104), (.048, .090)], handworn.RUSTY, "plate", 16, OXIDE*.9, False)
+        pipe(m, path, .088, .46, BLACKED*.62, 14, seed, rusted=(handworn.RUSTY, "plate"))
+        craft.turned(m, P, Z, [(0, .150), (.010, .150), (.016, .118), (.040, .104), (.048, .090)], handworn.RUSTY, "plate", 16, OXIDE*.62, False)
         if through is not None:
-            collar(m, V(*path[-1])-Z*.0, .088, through, .13, OXIDE, 20, handworn.RUSTY)
+            collar(m, V(*path[-1])-Z*.0, .088, through, .15, OXIDE*.66, 20, handworn.RUSTY)
     m.solid((0, (y0+ym)/2, top/2), (w, ym-y0, top))
     m.solid((0, (ym+y1)/2, h/2), (w, y1-ym, h))
     return m

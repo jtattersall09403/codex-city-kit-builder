@@ -1,12 +1,13 @@
-"""What fire, smoke and weather leave of a surface: timber burnt till it scaled, the last rags of paint on a plank, cane stitched into a blind and smoked brown.
+"""What fire, smoke and weather leave of a surface: timber the fire has been at, the last rags of paint on a plank, cane stitched into a blind and smoked brown.
 
-    c, h, s, metres = weathered.scorched()          # on the rows of wood.timber: craft.Stock(name, wood.rows(), wood.METRES)
+    c, h, s, metres = weathered.burned()            # on the rows of wood.timber: craft.Stock(name, wood.rows(), wood.METRES)
     c, h, s, metres = weathered.blind()             # a metre of cane, lying along u, its twine up v
     c, h, s, metres, alpha = weathered.flaked()     # a cutout, four strips of it a strake wide
 Colours are linear, heights in metres, as every painter's here."""
 import math
 
 import numpy as np
+from scipy import ndimage as ndi
 
 from sheets import field, masonry, wood
 
@@ -15,44 +16,75 @@ def flaked(n=1024, seed=9):
     """Two metres of ship's paint, mostly gone: ragged rags of it along the grain in four strips, each a strake wide, the wood bare between."""
     y, x = (np.mgrid[0:n, 0:n]+.5)/n
     S = (n, n)
-    big = field.noise(seed, 1, 7, 1.0, 3.5, shape=S)
-    grain = field.noise(seed+1, 5, 170, .8, .06, shape=S)          # long and thin along u
-    bits = field.noise(seed+2, 12, 150, .9, .45, shape=S)
+    big = field.noise(seed, 1, 6, 1.1, 2.6, shape=S)
+    torn = field.noise(seed+1, 4, 46, 1.15, .22, shape=S)          # a hand long, a finger high
+    grain = field.noise(seed+2, 6, 240, .9, .05, shape=S)          # the grain it parted along
+    fine = field.noise(seed+4, 20, 200, .9, .30, shape=S)
     strip = 1-np.abs((y*4) % 1*2-1)          # thin at a plank's edges, where it is rubbed
-    a = field.ease(.55*big+.55*grain+.42*bits+2.2*np.clip(strip, 0, .55)-.95, -.07, .07)
-    c = np.array(masonry.lin((78, 100, 98)), "f4")*(1+.10*big+.10*field.noise(seed+3, 3, 30, 1.2, shape=S)+.08*bits)[..., None]
-    c = field.mix(c, np.broadcast_to(np.array(masonry.lin((116, 126, 114)), "f4"), c.shape), .5*field.ease(grain+.5*bits, .6, 2.))
-    return c.clip(0, 1).astype("f4"), (a*.0006+.0002*grain).astype("f4"), np.full(S, .10, "f4"), 2., a.astype("f4")
+    d = .80*big+.62*torn+.26*grain+.07*fine+1.7*np.clip(strip, 0, .5)-1.02
+    a = field.ease(d, -.05, .09)
+    thick = field.ease(d, .0, .75)          # it thins towards its edge, and the wood shows through it
+    c = np.array(masonry.lin((70, 96, 94)), "f4")*(1+.12*big+.12*torn+.10*grain)[..., None]
+    c = field.mix(c, np.broadcast_to(np.array(masonry.lin((92, 76, 60)), "f4"), c.shape), .62*(1-thick))
+    c = field.mix(c, np.broadcast_to(np.array(masonry.lin((96, 116, 108)), "f4"), c.shape), .40*thick*field.ease(torn, .5, 1.8))
+    return c.clip(0, 1).astype("f4"), (a*.0008*(.4+.6*thick)+.0002*grain).astype("f4"), np.full(S, .10, "f4"), 2., a.astype("f4")
 
 
-def scorched(n=2048, seed=61, long=.074, wide=.028, burnt=.70):
-    """Timber burnt till it scaled: the coal stands in cushions between deep cracks, long with the grain and short across it, as a lizard's back; brown wood where the scales have dropped, ash on a few
-    of their crowns. On the rows of wood.timber, so a craft.Stock over SrChar's rows takes it."""
-    from scipy.spatial import cKDTree
-    c, h, s, m = wood.timber(wood.Wood(base=(70, 50, 36), grey=.05, wear=.3, checks=1., tool="adze", joints=False), n)
+def burned(n=2048, seed=61, burnt=.5, deep=.5, ash=.12):
+    """Timber the fire has been at, in its three states on one sheet: wood smoked brown, wood seared dark with its grain standing, and coal. It splits along the grain first, long and tapering to nothing
+    at both ends; only inside the deepest burnt patches is the coal cracked across, short, between one split and the next. A row's edges stay brown, as an arris that was rubbed. burnt: how much of it is
+    seared, deep: how much of that is coal. On the rows of wood.timber: craft.Stock(name, wood.rows(), wood.METRES)."""
+    c, h, s, m = wood.timber(wood.Wood(base=(80, 59, 45), grey=.12, wear=.4, checks=.8, tool="adze", joints=False), n)
     g = np.random.default_rng(seed)
+    ppm = n/m
     f = lambda k, lo, hi, beta=1.2, **q: field.noise(seed*1000+k, lo, hi, beta, shape=(n, n), **q)
-    wx, wy, fine, big = f(1, 4, 50), f(2, 4, 50), f(3, 60, 700, .6), f(4, 2, 9, 1.4, stretch=.35)
-    size = f(5, 2, 6, 1.5)
-    k, r = round(m/long), round(m/wide)
-    P = np.stack(np.meshgrid(np.arange(k), np.arange(r)), -1).reshape(-1, 2)+g.uniform(.04, .96, (k*r, 2))
-    P[:, 0] += .5*(P[:, 1].astype(int) % 2)
-    P = np.concatenate([P+(a*k, b*r) for a in (-1, 0, 1) for b in (-1, 0, 1)])
-    P = P[(P > -3).all(1) & (P[:, 0] < k+3) & (P[:, 1] < r+3)]
-    y, x = (np.mgrid[0:n, 0:n]+.5)/n
-    d, i = cKDTree(P).query(np.stack([x*k+.24*wx, y*r+.24*wy], -1).reshape(-1, 2), 2, workers=-1)
-    d, i = d.reshape(n, n, 2), i.reshape(n, n, 2)[..., 0]
-    gap = d[..., 1]-d[..., 0]          # nothing in a crack, about 1 at a cushion's crown
-    tone = g.uniform(.65, 1.45, len(P))[i]
-    hot = field.ease(big*.6+fine*.04+.10*wx+(burnt-.5)*2.6, -.5, .35)
-    crack = (1-field.ease(gap+.05*fine, .05, .20+.05*size))*hot
-    belly = np.clip(gap/.75, 0, 1)**.55
-    coal = np.array(masonry.lin((41, 36, 35)), "f4")*(tone*(.50+.75*belly)*(1+.16*fine))[..., None].clip(.2, 2.4)
-    c = field.mix(c, coal, .96*hot)
-    c = field.mix(c, np.broadcast_to(np.array(masonry.lin((122, 117, 112)), "f4"), c.shape), .30*hot*field.ease(belly+.25*fine+.35*wy+.3*size, 1.15, 1.9))
-    c = c*(1-.93*crack)[..., None]
-    h = h*(1-.6*hot)+(.0050*belly*hot-.0060*crack).astype("f4")
-    s = s*(1-hot)+hot*(.08+.26*belly)*(1-crack)
+    big, mid, fine, grain = f(1, 2, 9, 1.3, stretch=.30), f(2, 6, 40, 1.2, stretch=.30), f(3, 60, 700, .6), f(4, 4, 420, .75, stretch=.035)
+    for name, (v0, v1) in wood.rows(m).items():
+        a, b = round(v0*n), round(v1*n)
+        t = b-a
+        if name.startswith("end"):
+            c[a:b] *= np.array((.50, .45, .42))
+            continue
+        yy = np.arange(t)[:, None]
+        rim = np.minimum(yy, t-1-yy)/ppm          # metres from the row's edge
+        heat = .62*big[a:b]+.30*mid[a:b]+.10*grain[a:b]+(burnt-.5)*3.2-.55*np.exp(-rim/.022)
+        sear = field.ease(heat, -.45, .35)
+        coal = field.ease(heat-(.5-deep)*2.4+.22*grain[a:b], .30, 1.25)
+        split, half = np.zeros((t, n), "f4"), np.full((t, n), 1., "f4")
+        for _ in range(round(t/ppm*m*72)):
+            L = int(g.choice([.12, .25, .5, 1.0], p=(.35, .33, .22, .10))*g.uniform(.7, 1.3)*ppm)
+            w = g.uniform(.0007, .0028)*ppm*(1.5 if L > .4*ppm else 1.)
+            k = np.arange(L)
+            way = g.uniform(0, t)+np.cumsum(ndi.gaussian_filter1d(g.normal(0, 1, L), 22*n/2048))*.10
+            x = (k+g.integers(n)) % n
+            full = np.sin(np.pi*(k+.5)/L)**.6*(1+.35*ndi.gaussian_filter1d(g.normal(0, 1, L), 9)*5)
+            q = (.30+.70*sear[np.clip(way.astype(int), 0, t-1), x])*np.clip(full, .05, 2)*w          # it opens where the fire was
+            d = np.abs(yy-way[None])
+            split[:, x] = np.maximum(split[:, x], 1-field.ease(d, .45*q, 1.25*q+.7))
+            half[:, x] = np.minimum(half[:, x], np.clip(d/(.011*ppm), 0, 1))
+        over = np.zeros((t, n), "f4")
+        P = np.argwhere(coal[::6, ::6] > .75)*6
+        for y0, x0 in P[g.permutation(len(P))[:round(len(P)*.022)]] if len(P) else ():          # the short cracks across
+            r = int(g.uniform(.006, .017)*ppm)
+            k = np.arange(-r, r)
+            y = y0+k
+            on = (y >= 0) & (y < t)
+            way = x0+k*g.normal(0, .16)+g.normal(0, .08)*k*k/max(r, 1)
+            w = g.uniform(.0008, .0024)*ppm*np.sqrt(np.clip(1-(k/r)**2, 0, 1))
+            for dx in range(-4, 5):
+                e = np.round(way).astype(int)+dx
+                v = 1-field.ease(np.abs(e-way), .5*w, w+.8)
+                over[y[on], e[on] % n] = np.maximum(over[y[on], e[on] % n], v[on])
+        over *= coal
+        stand = np.clip(1+.34*grain[a:b], .35, 1.8)          # the hard grain stands, the soft has gone
+        seared = np.array(masonry.lin((54, 39, 30)), "f4")*(stand*(1+.10*fine[a:b]))[..., None]
+        black = np.array(masonry.lin((31, 27, 25)), "f4")*((.50+.60*half**.6)*(1+.12*fine[a:b])*(.35+.65*stand))[..., None]
+        q = field.mix(field.mix(c[a:b], seared, .90*sear), black, .95*coal)
+        q = field.mix(q, np.broadcast_to(np.array(masonry.lin((118, 112, 106)), "f4"), q.shape), ash*coal*field.ease(stand+.15*fine[a:b]+.3*mid[a:b], 1.2, 1.9))
+        crack = np.maximum(split*(.55+.40*sear), .85*over)
+        c[a:b] = q*(1-crack)[..., None]
+        h[a:b] = h[a:b]*(1-.45*coal)+(.0011*(stand-1)*sear+.0020*half*coal+.0014*(stand-1)*coal-.0055*crack).astype("f4")
+        s[a:b] = (s[a:b]*(1-sear)+sear*.10+coal*.14*half)*(1-crack)
     return c.clip(0, 1).astype("f4"), h.astype("f4"), s.clip(0, 1).astype("f4"), m
 
 

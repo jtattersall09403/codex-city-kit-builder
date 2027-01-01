@@ -105,6 +105,38 @@
     "ArgonianLakeHouse.esl:00000C"
    ],
    "why": "snapper, cabbage and bread"
+  },
+  {
+   "id": "stack-0",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-stack-0"
+   },
+   "why": "the haulers' goods, off the boat and not yet sold",
+   "pose": [
+    20.6,
+    2.7,
+    0.002,
+    1.571
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "stack-1",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-stack-1"
+   },
+   "why": "the haulers' goods, off the boat and not yet sold",
+   "pose": [
+    22.2,
+    4.3,
+    0.008,
+    1.571
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
   }
  ],
  "left_free": [
