@@ -1,0 +1,185 @@
+{
+ "leave": "the metal pot chain; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "209c83c52a51d2e5da36f027c5b3b8e6880d67331b2a4b1c8bc7b38c078dc48a",
+ "renders": [
+  "lake-wall-6.jpg"
+ ],
+ "renders_sha": [
+  "45540c7796c850288f3717ed0f2a10140ea226996723b42892a5035f27513ce1"
+ ],
+ "whole": {
+  "says": "study richer: lit soft plaster, dressed benches and niches, rugs; ours has a blotchy stretched texture, left side murky and sparse, rock-like forms, thin window",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "window reveal with reed blind under cracked plaster vault, painted band",
+   "ours": [
+    6.8,
+    2.0,
+    8.8,
+    6.6
+   ],
+   "render": 1,
+   "there": "window reveal with blind under painted band",
+   "says": "study richer: smooth deep splay; ours faceted reveal, ragged band edge",
+   "score": 72
+  },
+  {
+   "square": "A2",
+   "shows": "cracked, trowelled plaster vault",
+   "ours": [
+    2.2,
+    0,
+    4.6,
+    2.6
+   ],
+   "render": 1,
+   "there": "left vault",
+   "says": "study richer in form and plaster grain; ours flat, smeared streaked texture and a rectangular patch",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "cracked vault curving to the hearth wall",
+   "ours": [
+    4.6,
+    0,
+    6.8,
+    2.8
+   ],
+   "render": 1,
+   "there": "vault meeting band",
+   "says": "study has swept trowel form; ours crack map, smeared, a small black gap at band end",
+   "score": 62
+  },
+  {
+   "square": "A4",
+   "shows": "cracked plaster wall and vault above the painted band",
+   "ours": [
+    0,
+    0,
+    2.6,
+    2.6
+   ],
+   "render": 1,
+   "there": "upper left vault and band",
+   "says": "ours has flat dark stickers for holes, blurred texture, torn band end",
+   "score": 50
+  },
+  {
+   "square": "B1",
+   "shows": "deep splayed window, reed blind, jar on sill, painted wave frieze",
+   "ours": [
+    6.7,
+    3.9,
+    8.8,
+    7.8
+   ],
+   "render": 1,
+   "there": "right window with jar and blind",
+   "says": "study has timber frame, soft light; ours blown pale, faceted, blind floats with no frame, flat card outdoors",
+   "score": 62
+  },
+  {
+   "square": "B2",
+   "shows": "peg rails with nets, straw hat, baskets, herbs; bench with cushions, jars, low table with bowls and fish",
+   "ours": [
+    2.4,
+    4.3,
+    4.4,
+    7.3
+   ],
+   "render": 1,
+   "there": "peg rail, herbs, table, niche",
+   "says": "study fuller: hat, baskets, bench, cushions; ours dark, sparse, thin",
+   "score": 60
+  },
+  {
+   "square": "B3",
+   "shows": "hooded hearth with pot and fire, log store, jars; bed niche with lamp niche, ladle",
+   "ours": [
+    4.4,
+    3.4,
+    6.8,
+    6.2
+   ],
+   "render": 1,
+   "there": "hearth and bed niche",
+   "says": "study smooth hood, hearth shelf, pots; ours lumpy rock hood, blocky slab, melted niche jamb",
+   "score": 65
+  },
+  {
+   "square": "B4",
+   "shows": "tall bed niche with inner lamp niche, frieze over it",
+   "ours": [
+    0.9,
+    3.8,
+    2.8,
+    8.0
+   ],
+   "render": 1,
+   "there": "lamp niche over bench",
+   "says": "ours dim; dark patches read as decals, bedding a black lump, no frieze depth",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "bench bed end with fringed reed mat, pillow, stained wall under window",
+   "ours": [
+    0.9,
+    6.2,
+    2.7,
+    8.7
+   ],
+   "render": 1,
+   "there": "bench end with mat",
+   "says": "ours nearly black, bedding unreadable",
+   "score": 45
+  },
+  {
+   "square": "C2",
+   "shows": "bench bed with reed mat, folded blankets, pillow; woven runner, stool table",
+   "ours": [
+    1.1,
+    6.4,
+    4.4,
+    9.4
+   ],
+   "render": 1,
+   "there": "bench, mat, runner",
+   "says": "study far richer in textile and light; ours crushed dark, one flat mat",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "plasterer's board with float and wet clay, staved bucket, bowl, two runners, cracked floor",
+   "ours": [
+    4.6,
+    7.4,
+    6.8,
+    10
+   ],
+   "render": 1,
+   "there": "board, float, bucket",
+   "says": "near equal props; ours lacks bowl, runners, board floats a little, clay a smooth lump",
+   "score": 75
+  },
+  {
+   "square": "C4",
+   "shows": "bed niche with mat, blankets, pillow; bucket of slip; flood-stained pier",
+   "ours": [
+    5.6,
+    5.4,
+    7.0,
+    8.6
+   ],
+   "render": 1,
+   "there": "right bed niche",
+   "says": "ours faceted stepped bench, plain flat blanket, thin pillow",
+   "score": 62
+  }
+ ],
+ "whole_sha": "169349ac8dedacf789ef2c2bd241e3833c299e0a288df0eff821835b89bfd82b"
+}

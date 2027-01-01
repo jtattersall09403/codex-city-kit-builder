@@ -1,0 +1,16 @@
+{"room": "BorderMarket", "kind": "works", "whose": "both peoples", "about": "Two stalls on the ground between the mud houses and the stone. The Dunmer pay in coin and the Argonians in herbs, and each thinks the other a fool.", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "stool-spot"}, "user": "a stallholder", "why": "behind the counter", "pose": [10.5, -10.6, 0.0, 3.3161], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "barrel", "piece": "store barrel", "role": "container", "put": {"fills": "barrel-spot"}, "owner": "a stallholder", "contents": "stores", "lock": 0, "why": "smoked eel", "pose": [13.2, -11.6, 0.0, 0.3491], "form": "ware:OakBarrelStore"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"fills": "sack-spot"}, "user": "a stallholder", "why": "saltrice", "pose": [8.9, -11.1, 0.0, 3.1416], "form": "ware:TiedSack"},
+  {"id": "sack-2", "piece": "sack", "role": "store", "put": {"fills": "sack-2-spot"}, "user": "a stallholder", "why": "saltrice", "pose": [12.6, -10.4, 0.0, 3.1416], "form": "Skyrim.esm:10E886"},
+  {"id": "bask", "piece": "wide basket", "role": "store", "put": {"fills": "bask-spot"}, "user": "a stallholder", "why": "reed mats", "pose": [12.0, -13.6, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "jar", "piece": "tall jar", "role": "store", "put": {"fills": "jar-spot"}, "user": "a stallholder", "why": "oil for scales", "pose": [14.4, -13.4, 0.0, 3.1416], "form": "ware:OilJar"},
+  {"id": "crate", "piece": "stack of crates", "role": "store", "put": {"fills": "crate-spot"}, "user": "a Dunmer porter", "why": "waiting for somebody to carry them up the stair", "pose": [12.6, -7.0, 0.0, 4.7124], "form": "ArgoniaOwn.esp:0F70C0"},
+  {"id": "cart", "piece": "handcart on its legs", "role": "store", "put": {"fills": "cart-spot"}, "user": "a Dunmer porter", "why": "he has gone for a drink", "pose": [13.2, -9.0, 0.0, 4.5379], "form": "ArgoniaOwn.esp:0F70C6"},
+  {"id": "bask-2", "piece": "lidded basket", "role": "store", "put": {"fills": "bask-2-spot"}, "user": "a stallholder", "why": "herbs from the clay house", "pose": [9.2, -10.3, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "jars", "piece": "stack of jars", "role": "store", "put": {"fills": "jars-spot"}, "user": "a stallholder", "why": "clay jars, up from the south", "pose": [13.9, -7.6, 0.0, 4.8869], "form": "ArgoniaOwn.esp:0F70CF"},
+  {"id": "casks", "piece": "stack of small casks", "role": "store", "put": {"fills": "casks-spot"}, "user": "a Dunmer porter", "why": "sujamma for the hall", "pose": [11.073, -5.8, 0.0, 3.1416], "form": "ArgoniaOwn.esp:0F70B5"},
+  {"id": "counter-top", "role": "goods", "put": {"on": "counter"}, "goods": "for sale", "owner": "a stallholder", "amount": "full", "why": "gourds, fish, bottles and herbs", "items": ["Skyrim.esm:10D666", "King of the Murkmire.esp:0FD88D", "Skyrim.esm:0F2012", "Dragonborn.esm:01FF75", "Skyrim.esm:0B9BD2", "King of the Murkmire.esp:005C43"]}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "people and carts cross it"}]}

@@ -1,0 +1,185 @@
+{
+ "leave": "the scarabs on the hanging; crystals, helmet, shield and scales: things of the game that whoever lives there brings; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "7a1817afab2a4afd46164f758a3e1a78d540f68fded35b4dfe397d4a9d4a5154",
+ "renders": [
+  "stormhold-foot-7.jpg"
+ ],
+ "renders_sha": [
+  "77396469425b143f843fed02ffd8da85e4be00e6659230e7649e45aabada85c7"
+ ],
+ "whole": {
+  "says": "coffers, piers, hearth and dado good; walls flat mottled orange with no stone courses or damp, over-lit glare flattens carving and stone, one stripe textile repeated, lattice screen plain",
+  "score": 74
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "coffered plank ceiling, carved scroll band, stone block course, red hanging, pier cap, root",
+   "ours": [
+    0,
+    0,
+    2.6,
+    4.2
+   ],
+   "render": 1,
+   "there": "coffers, scroll band, hanging, lantern",
+   "says": "ceiling near; band soft and shallow, no stone block course or pier cap, wall flat blotched plaster",
+   "score": 72
+  },
+  {
+   "square": "A2",
+   "shows": "coffers, beams, lanterns, stepped pier capital, carved band",
+   "ours": [
+    2.5,
+    0,
+    5,
+    4
+   ],
+   "render": 1,
+   "there": "coffers, lanterns, band, pier cap",
+   "says": "ceiling as rich; band shallow, lanterns flat shells",
+   "score": 84
+  },
+  {
+   "square": "A3",
+   "shows": "coffers, hood top with cracks, stepped capitals, two lanterns",
+   "ours": [
+    4.6,
+    0,
+    7.2,
+    4
+   ],
+   "render": 1,
+   "there": "coffers, hood top, stepped capitals",
+   "says": "ceiling and capitals good; hood a flat blank plaster wedge with thin edge straps, no cracked stone",
+   "score": 74
+  },
+  {
+   "square": "A4",
+   "shows": "coffers, lanterns, carved band, round pier with stepped head",
+   "ours": [
+    7.4,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "there": "coffers, blue lantern, band, hanging",
+   "says": "lantern a flat faceted blue ball with black hoops and no paper or ribs; pier barely there",
+   "score": 74
+  },
+  {
+   "square": "B1",
+   "shows": "hanging, shelf with vessels, rack with hide, helmet and shields, scales",
+   "ours": [
+    0,
+    3,
+    2.6,
+    7
+   ],
+   "render": 1,
+   "there": "hanging, shelf with books, candles",
+   "says": "study richer: woven motif and fringe; ours flat stripe hanging, shelf sparse",
+   "score": 62
+  },
+  {
+   "square": "B2",
+   "shows": "shrine niche with carved back, urn, candles, red cloth, pots, chest",
+   "ours": [
+    2.6,
+    3.3,
+    5,
+    7
+   ],
+   "render": 1,
+   "there": "small arched niche with vessel and candles, casks",
+   "says": "study richer: deep carved-back shrine with cloth; ours a plain small stone arch, washed out, mostly behind a chair",
+   "score": 62
+  },
+  {
+   "square": "B3",
+   "shows": "carved stone fireplace and hood, logs and embers, block lining, jar",
+   "ours": [
+    4.3,
+    4,
+    7,
+    7.5
+   ],
+   "render": 1,
+   "there": "stone hearth with hood, fire",
+   "says": "study richer: carved dark surround, log bed; ours washed-out glare, faceted arch ring, no logs seen, plain soft mantel band",
+   "score": 70
+  },
+  {
+   "square": "B4",
+   "shows": "bed with pillow, carved screen, chest, carved band",
+   "ours": [
+    7.2,
+    4.5,
+    10,
+    8
+   ],
+   "render": 1,
+   "there": "lattice screen, bed behind",
+   "says": "study richer: carved screen; ours uniform lattice, bed an untextured pink mass",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "heavy work table with scales, stones, hide, lower shelf of tools",
+   "ours": [
+    0,
+    5.8,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "shelf, bench, tools on floor, flags",
+   "says": "table is a stand-in; flags good; floor tools are simple sticks",
+   "score": 75
+  },
+  {
+   "square": "C2",
+   "shows": "flagstone floor with fringed rug edge",
+   "ours": [
+    2,
+    7,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "flags, rug edge",
+   "says": "flags near; joints are wavy black grooves; rug flat without fringe or pile",
+   "score": 82
+  },
+  {
+   "square": "C3",
+   "shows": "low carved table with tea set, patterned rug, cushion",
+   "ours": [
+    2.8,
+    7.6,
+    7.4,
+    10
+   ],
+   "render": 1,
+   "there": "rug and cushion",
+   "says": "study richer: dense patterned rug with fringe; ours flat repeated stripes, no pile or fringe",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "rug, cushion, carved screen foot",
+   "ours": [
+    7,
+    6.3,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "screen foot, plank panels, rug",
+   "says": "study richer: carved panels; ours plank boards with coarse streak grain",
+   "score": 62
+  }
+ ],
+ "whole_sha": "ae6881e05c8a70f129d796e84add75dc6445ad8edc459fecb8b7646e6d002d33"
+}

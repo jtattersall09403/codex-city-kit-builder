@@ -1,0 +1,984 @@
+{
+ "ref_frame": "metres-ccw",
+ "shell": "WallRoom",
+ "slot": "red-clay/wall/in",
+ "title": "The guest room in the wall",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "about": "A long curved room on the first floor of the wall, five round windows on the lake, warmed by the cook's hearth at its end.",
+ "ambient": {
+  "up": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "down": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "sides": [
+   0.04,
+   0.04,
+   0.04
+  ]
+ },
+ "built": {
+  "by": "Clay-Mound People",
+  "for": "travellers",
+  "holder": "the cook",
+  "sleeps": 1
+ },
+ "gives": {
+  "who": "the cook",
+  "before": "the back stair, first landing",
+  "use": "lodging and food",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "service",
+    "what": "a bed for the night on the mat under the window",
+    "new": false,
+    "at": [
+     "mat"
+    ]
+   },
+   {
+    "kind": "service",
+    "what": "eel-paste and rice, at the hearth",
+    "new": false,
+    "at": [
+     "table"
+    ]
+   }
+  ],
+  "why": "Gaweja's guest bed on the third floor"
+ },
+ "lives": [
+  {
+   "who": "the cook",
+   "use": "bed",
+   "at": "berth"
+  }
+ ],
+ "operator": "the cook",
+ "arrival": [
+  0.0,
+  0.95,
+  0.0,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "red-clay/wall/in",
+   "base": "ARGRcLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "red-clay/wall/out",
+   "position": [
+    0.0,
+    2.7,
+    0.0,
+    3.1416
+   ],
+   "arrival": [
+    0.0,
+    0.95,
+    0.0,
+    3.1416
+   ],
+   "clear": [
+    1.5,
+    2.3
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -8.876,
+   -3.962,
+   -0.2
+  ],
+  "hi": [
+   8.848,
+   2.856,
+   3.106
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -8.639,
+    -3.725,
+    0.0
+   ],
+   "hi": [
+    -5.139,
+    -0.225,
+    2.6
+   ],
+   "floor": 8.9,
+   "headroom": 2.6
+  },
+  {
+   "zone": "B",
+   "lo": [
+    5.139,
+    -3.725,
+    0.0
+   ],
+   "hi": [
+    8.639,
+    -0.225,
+    2.6
+   ],
+   "floor": 8.9,
+   "headroom": 2.6
+  },
+  {
+   "zone": "C",
+   "lo": [
+    -0.8,
+    0.15,
+    0.0
+   ],
+   "hi": [
+    0.8,
+    1.825,
+    2.6
+   ],
+   "floor": 2.5,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {
+  "zone A": [
+   -6.889,
+   -1.975,
+   0.0
+  ],
+  "zone B": [
+   6.889,
+   -1.975,
+   0.0
+  ],
+  "zone C": [
+   0.0,
+   0.987,
+   0.0
+  ]
+ },
+ "routes": {},
+ "views": {
+  "in": [
+   [
+    -0.1,
+    1.2,
+    1.7
+   ],
+   [
+    3.6,
+    -1.2,
+    1.1
+   ],
+   14
+  ],
+  "west": [
+   [
+    0.6,
+    0.8,
+    1.7
+   ],
+   [
+    -5.4,
+    -1.4,
+    1.1
+   ],
+   14
+  ],
+  "east": [
+   [
+    -3.2,
+    -0.6,
+    1.7
+   ],
+   [
+    6.0,
+    -1.5,
+    1.1
+   ],
+   16
+  ]
+ },
+ "uses": [],
+ "serves": [
+  "sleep",
+  "food"
+ ],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "berth",
+   "position": [
+    -5.139,
+    1.23,
+    0.0,
+    3.4907
+   ],
+   "extent": [
+    2.12,
+    0.98,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "sill-bench",
+   "position": [
+    1.783,
+    1.663,
+    0,
+    3.0116
+   ],
+   "extent": [
+    1.261,
+    0.48,
+    0.46
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "berth-2",
+   "position": [
+    2.428,
+    -2.595,
+    0.44,
+    -0.2269
+   ],
+   "extent": [
+    2.12,
+    0.98,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "hearth",
+   "id": "hearth",
+   "position": [
+    7.771,
+    -1.788,
+    0.0,
+    1.7802
+   ],
+   "extent": [
+    1.48,
+    1.48,
+    1.6
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-a",
+   "position": [
+    -2.199,
+    1.889,
+    1.0,
+    3.2877
+   ],
+   "extent": [
+    0.7,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-b",
+   "position": [
+    2.545,
+    1.835,
+    1.0,
+    2.9724
+   ],
+   "extent": [
+    0.7,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-c",
+   "position": [
+    4.851,
+    1.265,
+    1.0,
+    2.8185
+   ],
+   "extent": [
+    0.7,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "float-board",
+   "position": [
+    0.15,
+    -0.92,
+    0,
+    0.35
+   ],
+   "extent": [
+    0.9,
+    0.6,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "clay-bucket",
+   "position": [
+    0.98,
+    -1.12,
+    0,
+    0.8
+   ],
+   "extent": [
+    0.36,
+    0.36,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "cloth-basket",
+   "position": [
+    -1.3,
+    1.42,
+    0,
+    0.8
+   ],
+   "extent": [
+    0.54,
+    0.54,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "table",
+   "id": "table-spot",
+   "position": [
+    3.51,
+    0.743,
+    0.0,
+    2.8972
+   ],
+   "extent": [
+    1.455,
+    0.917,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "chest-spot",
+   "position": [
+    -8.125,
+    -1.525,
+    0.0,
+    4.3633
+   ],
+   "extent": [
+    1.258,
+    0.668,
+    0.569
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "mat-spot",
+   "position": [
+    -2.708,
+    -1.565,
+    0.0,
+    0.1571
+   ],
+   "extent": [
+    2.054,
+    0.899,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "shelf-spot",
+   "position": [
+    -7.084,
+    -0.586,
+    0.0,
+    3.2812
+   ],
+   "extent": [
+    0.996,
+    0.602,
+    1.618
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-0",
+   "position": [
+    -8.249,
+    -2.525,
+    0,
+    5.0964
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-1",
+   "position": [
+    -7.834,
+    -3.063,
+    0,
+    5.5676
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-2",
+   "position": [
+    -7.164,
+    -3.388,
+    0,
+    6.0912
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-3",
+   "position": [
+    -6.478,
+    -3.408,
+    0,
+    6.5624
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x1-0",
+   "position": [
+    7.524,
+    -0.674,
+    0,
+    2.6878
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x1-1",
+   "position": [
+    5.738,
+    -2.941,
+    0,
+    5.4105
+   ],
+   "extent": [
+    0.67,
+    0.432,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x1-2",
+   "position": [
+    7.117,
+    -0.356,
+    0,
+    3.002
+   ],
+   "extent": [
+    0.342,
+    0.342,
+    0.369
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "candle",
+   "at": [
+    -5.89,
+    1.68,
+    0.63
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "wallroom-0",
+   "light_at": [
+    -5.774,
+    1.36,
+    0.78
+   ]
+  },
+  {
+   "kind": "candle",
+   "at": [
+    2.832,
+    -3.427,
+    1.07
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "wallroom-1",
+   "light_at": [
+    2.908,
+    -3.096,
+    1.22
+   ]
+  },
+  {
+   "kind": "cook",
+   "at": [
+    7.533,
+    -1.839,
+    0.53
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    6.603,
+    -2.036,
+    0.95
+   ],
+   "id": "wallroom-2",
+   "width": 0.62
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -3.9,
+    -0.6,
+    1.993
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "lamp",
+   "shadow": false
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "day-0",
+   "at": [
+    -4.604,
+    -2.449,
+    1.27
+   ],
+   "radius": 4.2,
+   "strength": 0.75,
+   "colour": [
+    0.86,
+    0.82,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "day-1",
+   "at": [
+    -2.296,
+    -1.76,
+    1.27
+   ],
+   "radius": 4.2,
+   "strength": 0.75,
+   "colour": [
+    0.86,
+    0.82,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "day-2",
+   "at": [
+    0.089,
+    -1.41,
+    1.27
+   ],
+   "radius": 4.2,
+   "strength": 0.75,
+   "colour": [
+    0.86,
+    0.82,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "day-3",
+   "at": [
+    4.722,
+    -2.54,
+    1.27
+   ],
+   "radius": 4.2,
+   "strength": 0.75,
+   "colour": [
+    0.86,
+    0.82,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  }
+ ],
+ "waters": [],
+ "people": [
+  {
+   "who": "the cook",
+   "at": "table",
+   "side": "front",
+   "does": "cooks"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "red-clay/WallRoom/WallRoom",
+   "mesh": "ARGRcWallRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/WallRoom"
+  },
+  {
+   "id": "red-clay/WallRoom/WallRoomThings",
+   "mesh": "ARGRcWallRoomThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/WallRoom"
+  },
+  {
+   "id": "red-clay/wall/in",
+   "mesh": "ARGRcLeaf",
+   "type": "DOOR",
+   "slot": "red-clay/wall/in",
+   "position": [
+    0.0,
+    2.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "red-clay/WallRoom"
+  },
+  {
+   "id": "red-clay/WallRoom/take-0",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -4.185,
+    -2.978,
+    0.785
+   ],
+   "yaw": 0.0,
+   "scale": 0.95,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/WallRoom/take-1",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.99,
+    -2.361,
+    0.785
+   ],
+   "yaw": 2.0,
+   "scale": 0.95,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/WallRoom/take-2",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.264,
+    -2.062,
+    0.785
+   ],
+   "yaw": 4.0,
+   "scale": 0.95,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/WallRoom/take-3",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    4.627,
+    -3.208,
+    0.785
+   ],
+   "yaw": 6.0,
+   "scale": 0.95,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/WallRoom/take-4",
+   "mesh": "ARGRcBunchBush",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    6.568,
+    0.169,
+    1.6
+   ],
+   "yaw": 5.5552,
+   "scale": 0.624,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-bush"
+  },
+  {
+   "id": "red-clay/WallRoom/take-5",
+   "mesh": "ARGRcBunchBeard",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    6.43,
+    0.24,
+    1.6
+   ],
+   "yaw": 1.8633,
+   "scale": 0.744,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-beard"
+  },
+  {
+   "id": "red-clay/WallRoom/take-6",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    6.224,
+    0.345,
+    1.6
+   ],
+   "yaw": 3.2322,
+   "scale": 0.634,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/WallRoom/take-7",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    6.055,
+    0.431,
+    1.6
+   ],
+   "yaw": 5.5685,
+   "scale": 0.668,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/WallRoom/take-8",
+   "mesh": "ARGRcBunchBush",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    5.927,
+    0.497,
+    1.6
+   ],
+   "yaw": 3.6795,
+   "scale": 0.743,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-bush"
+  },
+  {
+   "id": "red-clay/WallRoom/take-9",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.426,
+    1.895,
+    1.003
+   ],
+   "yaw": 0.5346,
+   "scale": 0.938,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/WallRoom/take-10",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.174,
+    1.896,
+    1.003
+   ],
+   "yaw": 0.6744,
+   "scale": 1.073,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/WallRoom/take-11",
+   "mesh": "ARGRcRawPot",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.951,
+    1.931,
+    1.003
+   ],
+   "yaw": 5.9564,
+   "scale": 0.791,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:raw-pot"
+  },
+  {
+   "id": "red-clay/WallRoom/take-12",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    4.622,
+    1.34,
+    1.003
+   ],
+   "yaw": 0.6822,
+   "scale": 0.951,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/WallRoom/take-13",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    4.842,
+    1.262,
+    1.003
+   ],
+   "yaw": 1.3081,
+   "scale": 1.027,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/WallRoom/take-14",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    5.04,
+    1.186,
+    1.003
+   ],
+   "yaw": 0.3831,
+   "scale": 0.869,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:jar-green"
+  }
+ ],
+ "cost": {
+  "triangles": 48636,
+  "draws": 21,
+  "solids": 622
+ }
+}

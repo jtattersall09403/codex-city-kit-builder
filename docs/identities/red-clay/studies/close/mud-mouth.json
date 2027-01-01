@@ -1,0 +1,157 @@
+{
+ "leave": "the pebbles at the lip; grass and wild plants on the ground, which the place lays; trees, grass, ferns and reeds, the bare land between the yards, and racks and jars that are the game's own and stand here as plain shapes",
+ "study_sha": "f60c34404acf7f56afdacbb165a2116aef58155442a73e1bb46e24b25c1b9445",
+ "renders": [
+  "mud-mouth-2.jpg",
+  "mud-mouth-1.jpg"
+ ],
+ "renders_sha": [
+  "323080ed09db102570feab35bd6fb95875ccd549a52496c827e41730cad34316",
+  "05b7208621d4035777b52a596625c9a67424e7a0bf07297722aa898aa3e7eecd"
+ ],
+ "whole": {
+  "says": "study is one heavy smooth wet-clay back of several joined humps with an eye-shaped mouth on a worn muddy yard; ours is one ragged faceted dome with a separate rocky shell, screen-filled mouth, little wet slick, flat dry ground; yard and racks read well",
+  "score": 56
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tree with buttress roots, hanging moss, mist; grass tuft at mound edge",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "free-standing trees, sky or ground plants: the game's own, not counted",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "vine-hung tree, mist, grassed mound crest",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "free-standing trees, sky or ground plants: the game's own, not counted",
+   "score": null
+  },
+  {
+   "square": "A3",
+   "shows": "free-standing tree crowns and grey sky",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "free-standing trees, sky or ground plants: the game's own, not counted",
+   "score": null
+  },
+  {
+   "square": "A4",
+   "shows": "free-standing tree crowns",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "free-standing trees, sky or ground plants: the game's own, not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "left flank of the clay lodge: flowing clay with runs and cracks, poking roots, moss and grass lip, mouth edge with stake wall",
+   "ours": [
+    2.3,
+    3.4,
+    3.7,
+    6.0
+   ],
+   "render": 1,
+   "there": "lodge left flank and mouth edge: brown clay shell, reed screen, faint flat moss",
+   "says": "study richer: deep clay runs, cracks, roots, thick grassed lip; ours lumpy facets, smeared texture, sharp torn-looking edge round the mouth, no roots at the foot",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "lodge mouth: thick rolled clay brow and wet glossy lip, deep dark room with stakes and goods, baskets and clay bowls, hide frame",
+   "ours": [
+    2.5,
+    3.5,
+    4.8,
+    6.1
+   ],
+   "render": 1,
+   "there": "wide dark mouth with two reed screens, faceted brow, stick rods on the clay",
+   "says": "study richer: thick rolled brow, swollen wet lower lip, stakes and goods in a deep room; ours a ragged polygon brow, no lower lip or slick (flat red patches only), flat screens, empty blue-grey interior, rods stuck on",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "working yard: stretched hide, herb rack, smoking clay fire ring, woven wattle fence, pots and baskets, more clay mounds behind",
+   "ours": [
+    3.2,
+    4.3,
+    8.9,
+    8.3
+   ],
+   "render": 1,
+   "there": "herb rack, two hides on a frame, stone fire ring, baskets, jars, log stack, mud idol, reed fence",
+   "says": "stations hold up; hides are two near-identical flat cut-outs without lacing or edge, fire a flat orange glow with stick logs and no smoke, lumpy knobbled mound behind rack reads unformed, no clay mounds beyond",
+   "score": 70
+  },
+  {
+   "square": "B4",
+   "shows": "far clay mound by water with moss cap and wattle end; rooted trees",
+   "ours": [
+    1.2,
+    3.3,
+    2.9,
+    5.0
+   ],
+   "render": 1,
+   "there": "second mound: dark faceted rock shell with a pole frame and wattle rail",
+   "says": "study a smooth moss-capped clay dome with a tight wattle end; ours reads as a crumpled faceted rock shelter with hard polygon edges and no moss cap, thin open rail",
+   "score": 40
+  },
+  {
+   "square": "C1",
+   "shows": "reeds, ferns, duckweed pool, two stones",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "free-standing trees, sky or ground plants: the game's own, not counted",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "trodden wet clay with red runoff channel, churned bank of a pool",
+   "ours": [
+    2.0,
+    5.6,
+    5.0,
+    8.0
+   ],
+   "render": 1,
+   "there": "flat red-brown yard with faint creases, a dark patch, goods",
+   "says": "study churned wet relief, raised red runoff channel, cut bank; ours flat, dry, even tone, printed creases, no channel or gloss",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "churned muddy ground with ruts, pool edge, plants",
+   "ours": [
+    4.0,
+    7.0,
+    7.0,
+    9.4
+   ],
+   "render": 1,
+   "there": "flat red yard, one pale pebble, flat dark round stains",
+   "says": "study ruts, clods, wet sheen, litter; ours smooth, repeating crease lines and round stains, no clods",
+   "score": 42
+  },
+  {
+   "square": "C4",
+   "shows": "cattails and water",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "free-standing trees, sky or ground plants: the game's own, not counted",
+   "score": null
+  }
+ ],
+ "whole_sha": "7fb2307e74c279599e11bd9ddfa239c7dd91bdafd3d9a459931da51d63a6dcfc"
+}

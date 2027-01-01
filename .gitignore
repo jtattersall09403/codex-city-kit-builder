@@ -8,5 +8,6 @@ __pycache__/
 .DS_Store
 shell.npy
 cities/gideon/interior/rooms/*/shell.npz
+.keep.lock
 cities/*/draft/Data/
 cities/*/draft/.build/

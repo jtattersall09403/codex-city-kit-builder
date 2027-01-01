@@ -1,0 +1,1459 @@
+{
+ "kit": "red-clay-mound",
+ "how": "Take a kind of room. Build what `built` names, by the kit's own calls. Put in every group of `must` and `of` of those in `pick`, each turned and changed by its `vary`; give the rows to freewall.fill for the free wall. Then a wealth, a trade and one thing that nobody else has.",
+ "peoples": {
+  "clay-mound": {
+   "first": "what a visitor sees first is made of the house itself: a bed, a bench and a hearth in the wall",
+   "earth": [
+    "RcRed",
+    "RcOchre",
+    "RcSlip"
+   ],
+   "cloth": [
+    "red",
+    "yellow"
+   ],
+   "bands": [
+    "steps",
+    "water",
+    "hands",
+    "roots",
+    "eggs",
+    "eels"
+   ],
+   "wealth": "pots nobody would sell, stood where the door light falls on them",
+   "floor": "rush or woven mats, never fur",
+   "habits": [
+    "ware stands in rows, in the order in which it will be fired",
+    "one niche by the door has something for the dead under the floor: a shell, a candle, a turtle",
+    "nothing is kept on the floor within a metre of the hearth",
+    "wet things hang from one pole across the dome",
+    "a guest finds a trowel and a bucket of clay by the door"
+   ],
+   "never": [
+    "iron pots as a show",
+    "timber walls",
+    "fur",
+    "silver"
+   ]
+  },
+  "paatru": {
+   "first": "the fire in its thick rim, and wet mud beyond it",
+   "earth": [
+    "RcMud"
+   ],
+   "cloth": [
+    "hide"
+   ],
+   "bands": [],
+   "wealth": "teeth, horns and shells of what was hunted",
+   "floor": "trodden mud, a reed mat where people sleep",
+   "habits": [
+    "everything hangs on a root peg or stands in a basket: the floor is wet",
+    "the drier the room, the older the person who sleeps in it",
+    "gifts lie on ledges near the water, each with a small light",
+    "bows stand in mud to stay supple"
+   ],
+   "never": [
+    "metal cooking gear",
+    "doors of plank",
+    "colour, but for the red mud",
+    "any light outside"
+   ]
+  },
+  "stormhold-north": {
+   "first": "in a mud house the hanging herbs, in a stone hall the hearth and the shrine",
+   "earth": [
+    "RcOchre",
+    "RcSlip",
+    "RcDunmer"
+   ],
+   "cloth": [
+    "red",
+    "brown"
+   ],
+   "bands": [
+    "teeth",
+    "stripes"
+   ],
+   "wealth": "coloured silk lanterns, a rug from over the border",
+   "floor": "mats below, rugs above",
+   "habits": [
+    "Dunmer furniture never stands in a mud house, nor clay furniture in a stone hall",
+    "every Dunmer room has its dead: an urn in a niche, a red cloth, two candles",
+    "an Argonian shop has shells pressed in its counter"
+   ],
+   "never": [
+    "stone and mud in one wall",
+    "Nordic work"
+   ]
+  }
+ },
+ "built": {
+  "bed": "rooms.bed",
+  "bench": "rooms.bench",
+  "counter": "rooms.bench(high=.9)",
+  "hearth": "kilns.hearth",
+  "niche": "rooms.niche",
+  "pole": "insides.pole over rooms.dry_pole",
+  "wheel": "rooms.wheel",
+  "shelf of clay": "yard.kiln_shelf",
+  "mud hearth and its pole": "insides.burrow, insides.hearth_pole",
+  "shrine": "border.shrine",
+  "lantern": "border.silk_lantern",
+  "dye vat": "insides.shop"
+ },
+ "groups": {
+  "sleep-in-the-wall": {
+   "what": "a bed-place with what its owner wants by the head",
+   "pieces": [
+    {
+     "piece": "sleeping pallet",
+     "put": "fills the built bed"
+    },
+    {
+     "piece": "saxhleel log chest",
+     "put": "beside it, toward the door"
+    }
+   ],
+   "goods": [
+    {
+     "on": "the niche by the head",
+     "goods": "household",
+     "amount": "few",
+     "items": [
+      "Skyrim.esm:0B9BE0",
+      "King of the Murkmire.esp:0B7A9B",
+      "King of the Murkmire.esp:19DFC9",
+      "King of the Murkmire.esp:098ECC"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound",
+    "stormhold-north"
+   ],
+   "vary": "a small chest for a poor house, a lidded basket for a child"
+  },
+  "sleep-on-a-mat": {
+   "what": "a second sleeper",
+   "pieces": [
+    {
+     "piece": "sleeping pallet",
+     "put": "against the cool wall, away from the door"
+    },
+    {
+     "piece": "small lidded basket",
+     "put": "beside its head"
+    }
+   ],
+   "goods": [],
+   "people": [
+    "clay-mound",
+    "stormhold-north",
+    "paatru"
+   ]
+  },
+  "meal": {
+   "what": "where the family eats, their backs to the fire",
+   "pieces": [
+    {
+     "piece": "small table",
+     "put": "a stride from the hearth"
+    },
+    {
+     "piece": "stool",
+     "put": "at its left"
+    },
+    {
+     "piece": "stool",
+     "put": "at its right"
+    }
+   ],
+   "goods": [
+    {
+     "on": "small table",
+     "goods": "kitchen",
+     "amount": "some",
+     "items": [
+      "Skyrim.esm:065C97",
+      "Skyrim.esm:10D666",
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:03199A",
+      "Journey to Baan Malur.esp:1E4816",
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0319E3",
+      "Skyrim.esm:098620",
+      "King of the Murkmire.esp:005C43"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound",
+    "stormhold-north"
+   ],
+   "vary": "three stools and the work table for five"
+  },
+  "hearth-side": {
+   "what": "what a cook reaches for",
+   "pieces": [
+    {
+     "piece": "short firewood",
+     "put": "within reach of the hearth, never before it"
+    },
+    {
+     "piece": "murk jar",
+     "put": "against the wall beyond it"
+    },
+    {
+     "piece": "tall jar",
+     "put": "beside that"
+    }
+   ],
+   "goods": [
+    {
+     "on": "the nearest niche",
+     "goods": "kitchen",
+     "amount": "some",
+     "items": [
+      "Skyrim.esm:074A19",
+      "Skyrim.esm:034D22",
+      "_ResourcePack.esl:000118",
+      "_ResourcePack.esl:000119",
+      "_ResourcePack.esl:00011A",
+      "Skyrim.esm:0B9BCC"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound",
+    "stormhold-north"
+   ]
+  },
+  "potter-at-work": {
+   "what": "a wheel, a bench for painting, clay and slip",
+   "pieces": [
+    {
+     "piece": "work table",
+     "put": "under a window"
+    },
+    {
+     "piece": "stool",
+     "put": "at its front"
+    },
+    {
+     "piece": "deep basket",
+     "put": "beside the wheel"
+    },
+    {
+     "piece": "wide jar",
+     "put": "beside that"
+    },
+    {
+     "piece": "open shelf",
+     "put": "against the coolest wall"
+    }
+   ],
+   "goods": [
+    {
+     "on": "work table",
+     "goods": "tools",
+     "amount": "some",
+     "items": [
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:03199A",
+      "Journey to Baan Malur.esp:04EF1F",
+      "Dwarfsphere.esp:501865",
+      "Dwarfsphere.esp:501866",
+      "Dwarfsphere.esp:50186A",
+      "Skyrim.esm:04C3C8",
+      "King of the Murkmire.esp:0B7A9B"
+     ]
+    },
+    {
+     "on": "open shelf",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:03199A",
+      "Skyrim.esm:0B9BCC",
+      "Skyrim.esm:0B9BD2",
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0319E3",
+      "Skyrim.esm:098620",
+      "Skyrim.esm:0F2012",
+      "Skyrim.esm:0F2013",
+      "Skyrim.esm:0F2014"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ]
+  },
+  "ware-to-go": {
+   "what": "fired ware that waits for the boat",
+   "pieces": [
+    {
+     "piece": "stack of jars",
+     "put": "against a wall"
+    },
+    {
+     "piece": "small crate",
+     "put": "beside it"
+    },
+    {
+     "piece": "lidded basket",
+     "put": "beside that"
+    }
+   ],
+   "goods": [],
+   "people": [
+    "clay-mound"
+   ]
+  },
+  "dyer-at-work": {
+   "what": "steeping jars, cloth to sell, powders",
+   "pieces": [
+    {
+     "piece": "wide jar",
+     "put": "against a wall"
+    },
+    {
+     "piece": "tall jar",
+     "put": "beside it"
+    },
+    {
+     "piece": "rack of cloth bolts",
+     "put": "where the door light falls"
+    },
+    {
+     "piece": "spice stand",
+     "put": "beside the counter"
+    }
+   ],
+   "goods": [
+    {
+     "on": "spice stand",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:03199A",
+      "Skyrim.esm:0B9BD2",
+      "Dwarfsphere.esp:501865",
+      "Dwarfsphere.esp:501866",
+      "Dwarfsphere.esp:50186A"
+     ]
+    },
+    {
+     "on": "the counter",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Dwarfsphere.esp:501865",
+      "Dwarfsphere.esp:501866",
+      "Dwarfsphere.esp:50186A",
+      "Journey to Baan Malur.esp:0A91A4",
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:03199A",
+      "Skyrim.esm:077E1D"
+     ]
+    },
+    {
+     "on": "a niche",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Skyrim.esm:077E1D",
+      "Skyrim.esm:077E1C",
+      "Skyrim.esm:02F44C",
+      "Skyrim.esm:0516C8"
+     ]
+    },
+    {
+     "on": "a niche",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Journey to Baan Malur.esp:0A9185",
+      "Skyrim.esm:074A19",
+      "Skyrim.esm:034CDD"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ]
+  },
+  "potion-seller": {
+   "what": "jars sealed with clay, herbs bought at the door",
+   "pieces": [
+    {
+     "piece": "work table",
+     "put": "before the counter"
+    },
+    {
+     "piece": "alchemy set",
+     "put": "on the work table"
+    },
+    {
+     "piece": "narrow chest of drawers",
+     "put": "behind the counter"
+    },
+    {
+     "piece": "lidded basket",
+     "put": "beside it"
+    }
+   ],
+   "goods": [
+    {
+     "on": "the counter",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Skyrim.esm:0F2012",
+      "Skyrim.esm:0F2013",
+      "Skyrim.esm:0F2014",
+      "Journey to Baan Malur.esp:0A91A4",
+      "Skyrim.esm:05421B",
+      "Skyrim.esm:0B9BD2",
+      "Dragonborn.esm:01FF75",
+      "Skyrim.esm:057F91"
+     ]
+    },
+    {
+     "on": "a niche",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Dragonborn.esm:017008",
+      "Skyrim.esm:07E8B7",
+      "Skyrim.esm:01BCBC",
+      "Skyrim.esm:06ABCB",
+      "Skyrim.esm:034D22"
+     ]
+    },
+    {
+     "on": "a niche",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Skyrim.esm:0F2012",
+      "Skyrim.esm:0F2013",
+      "Skyrim.esm:0F2014",
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0319E3",
+      "Skyrim.esm:098620",
+      "Skyrim.esm:0B9BCC"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound",
+    "stormhold-north"
+   ]
+  },
+  "brewer": {
+   "what": "jars of beer over a warm wall",
+   "pieces": [
+    {
+     "piece": "great urn",
+     "put": "against the warm wall"
+    },
+    {
+     "piece": "great urn",
+     "put": "beside it"
+    },
+    {
+     "piece": "store barrel",
+     "put": "by the counter"
+    },
+    {
+     "piece": "low shelf",
+     "put": "behind the counter"
+    }
+   ],
+   "goods": [
+    {
+     "on": "low shelf",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Skyrim.esm:0B9BD2",
+      "_ResourcePack.esl:000118",
+      "_ResourcePack.esl:000119",
+      "_ResourcePack.esl:00011A",
+      "King of the Murkmire.esp:01AAD6",
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0319E3",
+      "Skyrim.esm:098620"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ]
+  },
+  "guest": {
+   "what": "a clean mat, a peg and a chest with nothing in it",
+   "pieces": [
+    {
+     "piece": "sleeping pallet",
+     "put": "under a window"
+    },
+    {
+     "piece": "cloak pegs",
+     "put": "hung over it"
+    },
+    {
+     "piece": "small chest",
+     "put": "at its foot"
+    },
+    {
+     "piece": "rush rug",
+     "put": "before it"
+    }
+   ],
+   "goods": [
+    {
+     "on": "the sill",
+     "goods": "household",
+     "amount": "few",
+     "items": [
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0319E3",
+      "Skyrim.esm:098620",
+      "Skyrim.esm:0B9BE0",
+      "Skyrim.esm:0B9BD2"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound",
+    "stormhold-north"
+   ],
+   "vary": "a net and snare rail in a fisher's house"
+  },
+  "plaster-by-the-door": {
+   "what": "every guest is handed a trowel",
+   "pieces": [
+    {
+     "piece": "wide jar",
+     "put": "by the door"
+    },
+    {
+     "piece": "mason's tool board",
+     "put": "hung over it"
+    }
+   ],
+   "goods": [
+    {
+     "on": "the floor by it",
+     "goods": "stores",
+     "amount": "some",
+     "items": [
+      "Skyrim.esm:012FDF",
+      "Skyrim.esm:0747FB",
+      "HearthFires.esm:003043",
+      "Skyrim.esm:0F5D05"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ]
+  },
+  "kiln-ware": {
+   "what": "what stands in a chamber between firings",
+   "pieces": [
+    {
+     "piece": "stack of jars",
+     "put": "against the wall"
+    },
+    {
+     "piece": "open shelf",
+     "put": "beside it"
+    },
+    {
+     "piece": "stool",
+     "put": "where the fire can be seen"
+    }
+   ],
+   "goods": [
+    {
+     "on": "open shelf",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:03199A",
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0319E3",
+      "Skyrim.esm:098620",
+      "Skyrim.esm:0B9BCC",
+      "Skyrim.esm:0318FA",
+      "Skyrim.esm:0B9BD4"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ],
+   "made": "yard.kiln_shelf, one to a wall"
+  },
+  "eggs": {
+   "what": "the tree-minder's corner by the warm pit",
+   "pieces": [
+    {
+     "piece": "wide jar",
+     "put": "by the pit"
+    },
+    {
+     "piece": "rush rug",
+     "put": "before it"
+    },
+    {
+     "piece": "lidded basket",
+     "put": "beside the jar"
+    }
+   ],
+   "goods": [
+    {
+     "on": "a niche",
+     "goods": "offerings",
+     "amount": "few",
+     "items": [
+      "King of the Murkmire.esp:0B7A9B",
+      "HearthFires.esm:00C1DE"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ]
+  },
+  "diggings": {
+   "what": "left where the digger stood",
+   "pieces": [
+    {
+     "piece": "crate",
+     "put": "against a prop"
+    },
+    {
+     "piece": "deep basket",
+     "put": "beside it"
+    },
+    {
+     "piece": "rope coil",
+     "put": "at the head of a drop"
+    }
+   ],
+   "goods": [
+    {
+     "on": "a niche",
+     "goods": "offerings",
+     "amount": "few",
+     "items": [
+      "Skyrim.esm:0319E4",
+      "King of the Murkmire.esp:19DFC8",
+      "Skyrim.esm:0B9BE0"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ]
+  },
+  "left-to-the-silt": {
+   "what": "a room that water took",
+   "pieces": [
+    {
+     "piece": "small table",
+     "put": "half sunk, against a wall"
+    },
+    {
+     "piece": "stool",
+     "put": "pushed back from it"
+    },
+    {
+     "piece": "unfinished basket",
+     "put": "in a corner"
+    }
+   ],
+   "goods": [
+    {
+     "on": "small table",
+     "goods": "household",
+     "amount": "some",
+     "items": [
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:03199A",
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0319E3",
+      "Skyrim.esm:098620",
+      "King of the Murkmire.esp:19DFC9"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ],
+   "amount": "a third of a lived-in room; every piece leans or is part buried"
+  },
+  "seed-store": {
+   "what": "tall jars round a dry wall",
+   "pieces": [
+    {
+     "piece": "great urn",
+     "put": "against the wall"
+    },
+    {
+     "piece": "great urn",
+     "put": "beside it"
+    },
+    {
+     "piece": "painted urn",
+     "put": "beside that"
+    },
+    {
+     "piece": "great urn",
+     "put": "across from them"
+    }
+   ],
+   "goods": [],
+   "people": [
+    "clay-mound"
+   ]
+  },
+  "burrow-fire": {
+   "what": "round the mud hearth",
+   "pieces": [
+    {
+     "piece": "stool",
+     "put": "at its right"
+    },
+    {
+     "piece": "stool",
+     "put": "at its back"
+    },
+    {
+     "piece": "chopping block",
+     "put": "a stride from it"
+    },
+    {
+     "piece": "wide jar",
+     "put": "against the near wall"
+    }
+   ],
+   "goods": [
+    {
+     "on": "the mud ledge",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Skyrim.esm:0F2012",
+      "Skyrim.esm:0F2013",
+      "Skyrim.esm:0F2014",
+      "Skyrim.esm:0B9BD2",
+      "Dragonborn.esm:01FF75",
+      "Skyrim.esm:057F91",
+      "Here There Be Monsters - Curse of Cipactli.esp:440021",
+      "King of the Murkmire.esp:000A09",
+      "Here There Be Monsters - Curse of Cipactli.esp:0B8A86"
+     ]
+    }
+   ],
+   "people": [
+    "paatru"
+   ]
+  },
+  "burrow-hunt": {
+   "what": "what the hunters bring in",
+   "pieces": [
+    {
+     "piece": "hide frame",
+     "put": "near the mouth, for the light"
+    },
+    {
+     "piece": "fish basket",
+     "put": "beside it"
+    },
+    {
+     "piece": "net basket",
+     "put": "beside that"
+    },
+    {
+     "piece": "narrow herb drying frame",
+     "put": "against a dry wall"
+    }
+   ],
+   "goods": [
+    {
+     "on": "a niche",
+     "goods": "household",
+     "amount": "some",
+     "items": [
+      "Skyrim.esm:06BC04",
+      "Here There Be Monsters - Curse of Cipactli.esp:440043",
+      "Skyrim.esm:03AD68"
+     ]
+    },
+    {
+     "on": "a niche",
+     "goods": "tools",
+     "amount": "few",
+     "items": [
+      "Skyrim.esm:01397E",
+      "Skyrim.esm:06BC02"
+     ]
+    }
+   ],
+   "people": [
+    "paatru"
+   ]
+  },
+  "burrow-mud": {
+   "what": "gourds and jars by the red mud",
+   "pieces": [
+    {
+     "piece": "stack of jars",
+     "put": "at the edge of the mud"
+    },
+    {
+     "piece": "lidded basket",
+     "put": "beside it"
+    },
+    {
+     "piece": "tall jar",
+     "put": "beside that"
+    }
+   ],
+   "goods": [],
+   "people": [
+    "paatru"
+   ]
+  },
+  "gifts": {
+   "what": "what the figure is given",
+   "pieces": [],
+   "goods": [
+    {
+     "on": "a ledge near the water",
+     "goods": "offerings",
+     "amount": "some",
+     "items": [
+      "Skyrim.esm:0319E4",
+      "King of the Murkmire.esp:19DFC8",
+      "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+      "King of the Murkmire.esp:0F7AE7",
+      "King of the Murkmire.esp:0B7A9B"
+     ]
+    }
+   ],
+   "people": [
+    "paatru"
+   ],
+   "light": "a candle to every second gift"
+  },
+  "dunmer-trade": {
+   "what": "a counter that faces the door, accounts behind it",
+   "pieces": [
+    {
+     "piece": "dunmer table",
+     "put": "facing the door"
+    },
+    {
+     "piece": "dunmer mid shelf",
+     "put": "against the wall behind it"
+    },
+    {
+     "piece": "strongbox",
+     "put": "beside the shelf"
+    },
+    {
+     "piece": "armour stand",
+     "put": "where the hearth lights it"
+    }
+   ],
+   "goods": [
+    {
+     "on": "dunmer table",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Dragonborn.esm:02B04E",
+      "Skyrim.esm:00000A",
+      "Dragonborn.esm:01CD7C",
+      "Skyrim.esm:01D4EC",
+      "Journey to Baan Malur.esp:0DB1A8"
+     ]
+    },
+    {
+     "on": "dunmer mid shelf",
+     "goods": "household",
+     "amount": "full",
+     "items": [
+      "Skyrim.esm:01ACB9",
+      "Journey to Baan Malur.esp:0DB1A6",
+      "Skyrim.esm:0B9BE0",
+      "ArgonianLakeHouse.esl:000009"
+     ]
+    }
+   ],
+   "people": [
+    "stormhold-north"
+   ]
+  },
+  "dunmer-table": {
+   "what": "a long bargain before the fire",
+   "pieces": [
+    {
+     "piece": "dunmer square table",
+     "put": "before the hearth"
+    },
+    {
+     "piece": "dunmer chair",
+     "put": "at its left"
+    },
+    {
+     "piece": "dunmer chair",
+     "put": "at its right"
+    },
+    {
+     "piece": "large rug",
+     "put": "under them"
+    }
+   ],
+   "goods": [
+    {
+     "on": "dunmer square table",
+     "goods": "kitchen",
+     "amount": "some",
+     "items": [
+      "Journey to Baan Malur.esp:0F06D0",
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:03199A",
+      "Journey to Baan Malur.esp:19D459"
+     ]
+    }
+   ],
+   "people": [
+    "stormhold-north"
+   ]
+  },
+  "dunmer-bed": {
+   "what": "away from the door, a hanging over it",
+   "pieces": [
+    {
+     "piece": "dunmer bed",
+     "put": "in the far corner"
+    },
+    {
+     "piece": "woven rug",
+     "put": "beside it"
+    },
+    {
+     "piece": "small hanging",
+     "put": "hung over it"
+    },
+    {
+     "piece": "dunmer box",
+     "put": "at its foot"
+    }
+   ],
+   "goods": [],
+   "people": [
+    "stormhold-north"
+   ]
+  },
+  "dunmer-dead": {
+   "what": "urns by the door, a shrine in the wall",
+   "pieces": [
+    {
+     "piece": "dunmer urn",
+     "put": "left of the door"
+    },
+    {
+     "piece": "dunmer urn",
+     "put": "right of the door"
+    }
+   ],
+   "goods": [
+    {
+     "on": "the shrine",
+     "goods": "offerings",
+     "amount": "few",
+     "items": [
+      "Skyrim.esm:0B9BE0",
+      "Journey to Baan Malur.esp:0A9185",
+      "ArgonianLakeHouse.esl:000009"
+     ]
+    }
+   ],
+   "people": [
+    "stormhold-north"
+   ]
+  },
+  "yard-potters": {
+   "what": "before the kilns: a table of this firing, jars for the boat",
+   "pieces": [
+    {
+     "piece": "work table",
+     "put": "facing the road"
+    },
+    {
+     "piece": "stack of jars",
+     "put": "beside it"
+    },
+    {
+     "piece": "stack of jars",
+     "put": "beside that"
+    },
+    {
+     "piece": "great urn",
+     "put": "at the corner of the yard, as its sign"
+    },
+    {
+     "piece": "stool",
+     "put": "where two fires can be seen"
+    },
+    {
+     "piece": "firewood",
+     "put": "behind the kiln"
+    },
+    {
+     "piece": "handcart on its legs",
+     "put": "at the way in"
+    }
+   ],
+   "goods": [
+    {
+     "on": "work table",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Skyrim.esm:0B9BD2",
+      "Skyrim.esm:0B9BCC",
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0319E3",
+      "Skyrim.esm:098620",
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:03199A",
+      "Skyrim.esm:0F2012",
+      "Skyrim.esm:0F2013",
+      "Skyrim.esm:0F2014"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ],
+   "outdoors": true
+  },
+  "yard-dyers": {
+   "what": "at the pools: a table to fold on, jars and baskets round it",
+   "pieces": [
+    {
+     "piece": "work table",
+     "put": "beside a pool"
+    },
+    {
+     "piece": "wide basket",
+     "put": "beside it"
+    },
+    {
+     "piece": "tall jar",
+     "put": "by the next pool"
+    },
+    {
+     "piece": "rack of cloth bolts",
+     "put": "under cover"
+    }
+   ],
+   "goods": [
+    {
+     "on": "work table",
+     "goods": "tools",
+     "amount": "some",
+     "items": [
+      "Dwarfsphere.esp:501865",
+      "Dwarfsphere.esp:501866",
+      "Dwarfsphere.esp:50186A",
+      "King of the Murkmire.esp:0B7A9B",
+      "Skyrim.esm:10CFE4",
+      "Skyrim.esm:10CFEA"
+     ]
+    }
+   ],
+   "people": [
+    "clay-mound"
+   ],
+   "outdoors": true
+  },
+  "shore": {
+   "what": "nets, baskets and clay for the wall",
+   "pieces": [
+    {
+     "piece": "drying net",
+     "put": "across the wind"
+    },
+    {
+     "piece": "stool",
+     "put": "before it"
+    },
+    {
+     "piece": "fish basket",
+     "put": "beside it"
+    },
+    {
+     "piece": "deep basket",
+     "put": "against the wall"
+    },
+    {
+     "piece": "rope coil",
+     "put": "at the landing"
+    },
+    {
+     "piece": "fish frame",
+     "put": "clear of the way"
+    }
+   ],
+   "goods": [],
+   "people": [
+    "clay-mound"
+   ],
+   "outdoors": true
+  },
+  "mouth-yard": {
+   "what": "to one side of the mouth, never before it",
+   "pieces": [
+    {
+     "piece": "fish frame",
+     "put": "over the smoke pit"
+    },
+    {
+     "piece": "stool",
+     "put": "beside it"
+    },
+    {
+     "piece": "wide jar",
+     "put": "by the mouth, to wash from"
+    },
+    {
+     "piece": "deep basket",
+     "put": "beside it"
+    },
+    {
+     "piece": "chopping block",
+     "put": "a stride off"
+    }
+   ],
+   "goods": [],
+   "people": [
+    "paatru"
+   ],
+   "outdoors": true
+  },
+  "border-market": {
+   "what": "one stall for each people, back to back",
+   "pieces": [
+    {
+     "piece": "store barrel",
+     "put": "behind the counter"
+    },
+    {
+     "piece": "tied sack",
+     "put": "beside it"
+    },
+    {
+     "piece": "wide basket",
+     "put": "before the counter"
+    },
+    {
+     "piece": "stack of crates",
+     "put": "at the foot of the stair"
+    },
+    {
+     "piece": "handcart on its legs",
+     "put": "beside them"
+    }
+   ],
+   "goods": [
+    {
+     "on": "the counter",
+     "goods": "for sale",
+     "amount": "full",
+     "items": [
+      "Skyrim.esm:10D666",
+      "King of the Murkmire.esp:0FD88D",
+      "Skyrim.esm:0F2012",
+      "Skyrim.esm:0F2013",
+      "Skyrim.esm:0F2014",
+      "Dragonborn.esm:01FF75",
+      "Skyrim.esm:057F91",
+      "King of the Murkmire.esp:005C43"
+     ]
+    }
+   ],
+   "people": [
+    "stormhold-north"
+   ],
+   "outdoors": true
+  }
+ },
+ "rooms": {
+  "home of a potter": {
+   "people": [
+    "clay-mound"
+   ],
+   "must": [
+    "sleep-in-the-wall",
+    "meal",
+    "hearth-side",
+    "potter-at-work"
+   ],
+   "pick": [
+    "sleep-on-a-mat",
+    "ware-to-go",
+    "plaster-by-the-door"
+   ],
+   "of": 2,
+   "built": [
+    "bed",
+    "hearth",
+    "niche",
+    "niche",
+    "niche",
+    "bench",
+    "pole",
+    "wheel"
+   ],
+   "light": "the smoke hole, one or two round windows, the hearth"
+  },
+  "home": {
+   "people": [
+    "clay-mound",
+    "stormhold-north"
+   ],
+   "must": [
+    "sleep-in-the-wall",
+    "meal",
+    "hearth-side"
+   ],
+   "pick": [
+    "sleep-on-a-mat",
+    "ware-to-go",
+    "guest",
+    "plaster-by-the-door"
+   ],
+   "of": 2,
+   "built": [
+    "bed",
+    "hearth",
+    "niche",
+    "niche",
+    "bench",
+    "pole"
+   ],
+   "light": "the smoke hole, one round window, the hearth"
+  },
+  "dye shop": {
+   "people": [
+    "clay-mound"
+   ],
+   "must": [
+    "dyer-at-work",
+    "sleep-in-the-wall",
+    "hearth-side"
+   ],
+   "pick": [
+    "potion-seller",
+    "meal"
+   ],
+   "of": 1,
+   "built": [
+    "counter",
+    "hearth",
+    "bed",
+    "niche",
+    "niche",
+    "niche",
+    "pole",
+    "dye vat"
+   ],
+   "light": "the smoke hole and a lantern behind the counter"
+  },
+  "potion shop": {
+   "people": [
+    "clay-mound",
+    "stormhold-north"
+   ],
+   "must": [
+    "potion-seller",
+    "hearth-side"
+   ],
+   "pick": [
+    "sleep-in-the-wall",
+    "meal"
+   ],
+   "of": 1,
+   "built": [
+    "counter",
+    "hearth",
+    "niche",
+    "niche",
+    "pole",
+    "pole"
+   ],
+   "light": "the hole in the reed roof, the hearth"
+  },
+  "brewhouse": {
+   "people": [
+    "clay-mound"
+   ],
+   "must": [
+    "brewer"
+   ],
+   "pick": [
+    "meal",
+    "guest"
+   ],
+   "of": 1,
+   "built": [
+    "counter",
+    "niche",
+    "bench"
+   ],
+   "light": "a window and a lantern"
+  },
+  "guest room": {
+   "people": [
+    "clay-mound"
+   ],
+   "must": [
+    "guest",
+    "meal",
+    "plaster-by-the-door"
+   ],
+   "pick": [
+    "guest",
+    "hearth-side",
+    "sleep-in-the-wall"
+   ],
+   "of": 2,
+   "built": [
+    "bed",
+    "hearth",
+    "niche",
+    "niche"
+   ],
+   "light": "a deep window in each bay"
+  },
+  "kiln chamber": {
+   "people": [
+    "clay-mound"
+   ],
+   "must": [
+    "kiln-ware"
+   ],
+   "pick": [
+    "kiln-ware"
+   ],
+   "of": 1,
+   "built": [
+    "shelf of clay",
+    "bench"
+   ],
+   "light": "coals low in the wall, one lamp"
+  },
+  "root pool and egg pit": {
+   "people": [
+    "clay-mound"
+   ],
+   "must": [
+    "eggs"
+   ],
+   "pick": [],
+   "of": 0,
+   "built": [
+    "niche"
+   ],
+   "light": "the pool itself"
+  },
+  "diggings": {
+   "people": [
+    "clay-mound"
+   ],
+   "must": [
+    "diggings"
+   ],
+   "pick": [],
+   "of": 0,
+   "built": [
+    "niche"
+   ],
+   "light": "a lamp somebody left, at most one to a bend"
+  },
+  "buried street": {
+   "people": [
+    "clay-mound"
+   ],
+   "must": [
+    "left-to-the-silt"
+   ],
+   "pick": [
+    "seed-store"
+   ],
+   "of": 1,
+   "built": [
+    "niche"
+   ],
+   "light": "day through one hole, fungus"
+  },
+  "burrow": {
+   "people": [
+    "paatru"
+   ],
+   "must": [
+    "burrow-fire",
+    "burrow-hunt",
+    "sleep-on-a-mat"
+   ],
+   "pick": [
+    "burrow-mud",
+    "gifts"
+   ],
+   "of": 2,
+   "built": [
+    "bed",
+    "mud hearth and its pole",
+    "niche",
+    "niche"
+   ],
+   "light": "the mouth and the fire; below, fungus and what comes from the river"
+  },
+  "stone hall": {
+   "people": [
+    "stormhold-north"
+   ],
+   "must": [
+    "dunmer-trade",
+    "dunmer-table",
+    "dunmer-dead"
+   ],
+   "pick": [
+    "dunmer-bed"
+   ],
+   "of": 1,
+   "built": [
+    "shrine",
+    "lantern",
+    "lantern",
+    "lantern"
+   ],
+   "light": "the hearth, three to five silk lanterns, slits"
+  }
+ }
+}

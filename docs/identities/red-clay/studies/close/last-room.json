@@ -1,0 +1,185 @@
+{
+ "leave": "the cave of daylight behind the figure, whose light is an effect of the game; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "0256207a868ad3c5fa765df584cb47435433440b5ccd519cde7827700bbe7384",
+ "renders": [
+  "mud-mouth-8.jpg"
+ ],
+ "renders_sha": [
+  "36487b7da5ee2aaef1a0c9e00048021774bcb8e7ab23a6d79779719da97c36d5"
+ ],
+ "whole": {
+  "says": "study richer: fuller statue with carved mouth and eyes, offering ledges, dense roots; ours stick roots, flat grey water (not counted), pale washed wall",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "dark vault with hanging roots",
+   "ours": [
+    0,
+    0,
+    2.6,
+    2.8
+   ],
+   "render": 1,
+   "there": "left vault with roots",
+   "says": "ours roots are bare straight sticks and a plank-like branch, faceted vault patches",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "vault, dark cavity behind the figure's head, roots, one eye",
+   "ours": [
+    3.4,
+    0.8,
+    5.4,
+    3.2
+   ],
+   "render": 1,
+   "there": "vault and left eye",
+   "says": "ours eye is a glossy egg set in a rough socket, no cavity behind",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "vault, root-hung cavity, other eye",
+   "ours": [
+    5,
+    0.8,
+    7,
+    3.2
+   ],
+   "render": 1,
+   "there": "vault and right eye",
+   "says": "same egg eye; no root-hung cavity",
+   "score": 62
+  },
+  {
+   "square": "A4",
+   "shows": "lit scored vault",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3
+   ],
+   "render": 1,
+   "there": "lit scored vault",
+   "says": "near equal relief, softer and washed green, smeared patches",
+   "score": 85
+  },
+  {
+   "square": "B1",
+   "shows": "wall with cracks, ledge with gourds and jars, lamp",
+   "ours": [
+    0,
+    4,
+    2.8,
+    8
+   ],
+   "render": 1,
+   "there": "ledge with pots and lamp",
+   "says": "ours thin wire sticks, lamp a glow without a lamp, over-glossy pots and clay",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "statue's side, arm and clawed hand; daylight gap behind",
+   "ours": [
+    3.2,
+    3.8,
+    5.6,
+    8.2
+   ],
+   "render": 1,
+   "there": "statue side arm and hand",
+   "says": "ours blurred mottled skin, lumpy mitten hand, few cracks",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "statue chest, mouth, hand on lap with offerings; ledge goods",
+   "ours": [
+    4.6,
+    3.4,
+    7.2,
+    8
+   ],
+   "render": 1,
+   "there": "chest and hand with offerings",
+   "says": "ours smooth muddy form, no mouth depth, empty bowl, few offerings",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "lit wall with scoring and cracks, ledge goods",
+   "ours": [
+    7,
+    3.6,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "right wall and ledge",
+   "says": "near relief, but facet star artifact on ledge, pale green wash, few goods",
+   "score": 72
+  },
+  {
+   "square": "C1",
+   "shows": "ledge edge with jars and lamp at the water",
+   "ours": [
+    0,
+    6.6,
+    2.6,
+    10
+   ],
+   "render": 1,
+   "there": "ledge edge at water",
+   "says": "ours knife edge thin shelf, stretched texture, glossy pots",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "statue's left base in water with folds and moss",
+   "ours": [
+    3.2,
+    6.4,
+    5.2,
+    9
+   ],
+   "render": 1,
+   "there": "left base",
+   "says": "ours plain rounded boulder, black notch in seam, no folds or wet line",
+   "score": 48
+  },
+  {
+   "square": "C3",
+   "shows": "statue's right base and lap rim",
+   "ours": [
+    5.4,
+    6,
+    7.2,
+    8.4
+   ],
+   "render": 1,
+   "there": "right base",
+   "says": "ours faceted flat underside floating above water, no folds",
+   "score": 48
+  },
+  {
+   "square": "C4",
+   "shows": "water and reflections, a low rock lip",
+   "ours": [
+    7.6,
+    6.0,
+    10,
+    9.0
+   ],
+   "render": 1,
+   "there": "water",
+   "says": "not counted: water",
+   "score": null
+  }
+ ],
+ "whole_sha": "22a5e8698ba042bfb79dc2e91d10f4c8304229fd3aab5a397e3c1715ec24d02b"
+}

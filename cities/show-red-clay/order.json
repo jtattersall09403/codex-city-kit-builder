@@ -1,0 +1,67 @@
+[
+ {
+  "space": "Kiln",
+  "made_by": "insides.py:kiln",
+  "for": "stokers work; the way down to the diggings"
+ },
+ {
+  "space": "PotterHouse",
+  "made_by": "insides.py:potter_house",
+  "for": "a potter and a daughter live and work here"
+ },
+ {
+  "space": "DyeShop",
+  "made_by": "insides.py:shop",
+  "for": "the dyer sells ingredients here"
+ },
+ {
+  "space": "PottersYard",
+  "made_by": "outdoors.py:make",
+  "for": "ware is cooled and sold here"
+ },
+ {
+  "space": "DyeYard",
+  "made_by": "outdoors.py:make",
+  "for": "cloth is dyed and hung here"
+ },
+ {
+  "space": "WallRoom",
+  "made_by": "insides.py:wall_room",
+  "for": "guests sleep here"
+ },
+ {
+  "space": "BuriedStreet",
+  "made_by": "insides.py:buried_street",
+  "for": "the first street, for searching"
+ },
+ {
+  "space": "LakeLanding",
+  "made_by": "outdoors.py:make",
+  "for": "boats land and the wall is mended from here"
+ },
+ {
+  "space": "Burrow",
+  "made_by": "insides.py:burrow",
+  "for": "a Paatru family lives here"
+ },
+ {
+  "space": "MouthYard",
+  "made_by": "outdoors.py:make",
+  "for": "hides are scraped and gifts left here"
+ },
+ {
+  "space": "HerbHouse",
+  "made_by": "insides.py:mud_house",
+  "for": "the herbalist sells and sleeps here"
+ },
+ {
+  "space": "StoneHall",
+  "made_by": "insides.py:stone_hall",
+  "for": "the Dunmer merchant sells and sleeps here"
+ },
+ {
+  "space": "BorderMarket",
+  "made_by": "outdoors.py:make",
+  "for": "two peoples trade here"
+ }
+]

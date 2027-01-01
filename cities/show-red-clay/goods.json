@@ -1,0 +1,3252 @@
+{
+ "rooms": {
+  "PotterHouse": {
+   "title": "A potter's house",
+   "by": "Clay-Mound People",
+   "holder": "the potter",
+   "kind": "home",
+   "serves": [
+    "pottery",
+    "sleep",
+    "food"
+   ],
+   "about": "One round room under a clay dome, its bed, hearth and shelves all part of the wall, and a cool hollow behind it where pots dry.",
+   "for": "the potter",
+   "lives": [
+    {
+     "who": "the potter",
+     "use": "bed",
+     "at": "berth"
+    },
+    {
+     "who": "the potter's daughter",
+     "use": "mat",
+     "at": "x1-0"
+    }
+   ],
+   "gives": {
+    "who": "the potter",
+    "before": "the first terrace",
+    "use": "home and workshop",
+    "open": "day",
+    "lock": "none",
+    "gives": [
+     {
+      "kind": "service",
+      "what": "she sells clay jars and what is in them",
+      "new": false,
+      "at": [
+       "bench"
+      ]
+     },
+     {
+      "kind": "treasure",
+      "what": "a pot of silver behind the green ware",
+      "new": false,
+      "at": [
+       "niche-dry"
+      ]
+     }
+    ],
+    "why": "rooms every village of the mound has"
+   },
+   "people": [
+    {
+     "who": "the potter",
+     "at": "wheel",
+     "side": "back",
+     "does": "throws a pot"
+    }
+   ],
+   "things": [
+    {
+     "id": "bed",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "berth"
+     },
+     "user": "the potter",
+     "why": "in the wall, where the kiln next door keeps it warm",
+     "must": true,
+     "serves": [
+      "sleep"
+     ]
+    },
+    {
+     "id": "bench",
+     "piece": "work table",
+     "role": "table",
+     "put": {
+      "fills": "bench-spot"
+     },
+     "user": "the potter",
+     "why": "under the window, where the light is",
+     "must": true,
+     "serves": [
+      "pottery"
+     ]
+    },
+    {
+     "id": "bench-seat",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "bench",
+      "side": "front",
+      "gap": 0.02,
+      "slide": -0.5
+     },
+     "user": "the potter",
+     "why": "for slip painting"
+    },
+    {
+     "id": "table",
+     "piece": "small table",
+     "role": "table",
+     "put": {
+      "fills": "table-spot"
+     },
+     "user": "the potter",
+     "why": "they eat with their backs to the fire",
+     "must": true,
+     "serves": [
+      "food"
+     ]
+    },
+    {
+     "id": "seat-1",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "table",
+      "side": "left",
+      "gap": 0.02
+     },
+     "user": "the potter",
+     "why": "hers"
+    },
+    {
+     "id": "seat-2",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "table",
+      "side": "right",
+      "gap": 0.02
+     },
+     "user": "the potter's daughter",
+     "why": "the low one"
+    },
+    {
+     "id": "chest",
+     "piece": "saxhleel log chest",
+     "role": "container",
+     "put": {
+      "fills": "chest-spot"
+     },
+     "owner": "the potter",
+     "contents": "household",
+     "lock": 0,
+     "why": "clothes, and what the river traders paid with"
+    },
+    {
+     "id": "water",
+     "piece": "tall jar",
+     "role": "store",
+     "put": {
+      "fills": "water-spot"
+     },
+     "user": "the potter",
+     "why": "water for the clay, carried up each dawn"
+    },
+    {
+     "id": "slip",
+     "piece": "wide jar",
+     "role": "store",
+     "put": {
+      "fills": "slip-spot"
+     },
+     "user": "the potter",
+     "why": "white slip, kept wet"
+    },
+    {
+     "id": "shelf",
+     "piece": "open shelf",
+     "role": "store",
+     "put": {
+      "fills": "shelf-spot"
+     },
+     "user": "the potter",
+     "why": "ware that is dry enough to fire"
+    },
+    {
+     "id": "urn",
+     "piece": "painted urn",
+     "role": "store",
+     "put": {
+      "fills": "urn-spot"
+     },
+     "user": "the potter",
+     "why": "the best she has made; it is not for sale"
+    },
+    {
+     "id": "bench-top",
+     "role": "goods",
+     "put": {
+      "on": "bench"
+     },
+     "goods": "tools",
+     "owner": "the potter",
+     "amount": "some",
+     "why": "a bowl half painted, a chisel, a dish of ochre and a pen",
+     "items": [
+      "ArgonianLakeHouse.esl:00000C",
+      "Journey to Baan Malur.esp:04EF1F",
+      "Dwarfsphere.esp:501865",
+      "Skyrim.esm:04C3C8",
+      "King of the Murkmire.esp:0B7A9B"
+     ]
+    },
+    {
+     "id": "table-top",
+     "role": "goods",
+     "put": {
+      "on": "table"
+     },
+     "goods": "kitchen",
+     "owner": "the potter",
+     "amount": "some",
+     "why": "bread, a gourd and two bowls",
+     "items": [
+      "Skyrim.esm:065C97",
+      "Skyrim.esm:10D666",
+      "ArgonianLakeHouse.esl:00000C",
+      "Journey to Baan Malur.esp:1E4816"
+     ]
+    },
+    {
+     "id": "n3",
+     "role": "goods",
+     "put": {
+      "on": "niche-charm"
+     },
+     "goods": "offerings",
+     "owner": "the potter's daughter",
+     "amount": "few",
+     "why": "a turtle and a candle for the dead under the floor",
+     "items": [
+      "King of the Murkmire.esp:19DFC9",
+      "Skyrim.esm:0B9BE0",
+      "King of the Murkmire.esp:0B7A9B"
+     ]
+    },
+    {
+     "id": "shelf-goods",
+     "role": "goods",
+     "put": {
+      "on": "shelf"
+     },
+     "goods": "for sale",
+     "owner": "the potter",
+     "amount": "full",
+     "why": "bowls and bottles in the order they will be fired",
+     "items": [
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:0F2012",
+      "Skyrim.esm:0B9BCC",
+      "Skyrim.esm:0B9BD2",
+      "ArgonianLakeHouse.esl:00000B"
+     ]
+    }
+   ],
+   "left_free": [
+    {
+     "id": "throw",
+     "at": "zone:A",
+     "why": "she carries wet pots across it on a board"
+    }
+   ],
+   "start": 95,
+   "extra": {
+    "0": [
+     [
+      "tall jar",
+      "oil"
+     ],
+     [
+      "deep basket",
+      "clay for the week"
+     ],
+     [
+      "short firewood",
+      "driftwood: nothing grows on the hill"
+     ],
+     [
+      "murk jar",
+      "red slip"
+     ],
+     [
+      "wide basket",
+      "shells for burnishing"
+     ],
+     [
+      "lidded basket",
+      "rice"
+     ],
+     [
+      "small crate",
+      "tiles nobody has paid for"
+     ]
+    ],
+    "1": [
+     [
+      "sleeping pallet",
+      "the daughter sleeps in the cool, among the jars"
+     ],
+     [
+      "wide jar",
+      "white slip"
+     ],
+     [
+      "lidded basket",
+      "straw for packing"
+     ]
+    ]
+   }
+  },
+  "DyeShop": {
+   "title": "The dyers' shop",
+   "by": "Clay-Mound People",
+   "holder": "the dyer",
+   "kind": "shop",
+   "serves": [
+    "alchemy",
+    "sleep",
+    "food"
+   ],
+   "about": "A shop dug into the hill, where every niche has another earth or flower in it and the dyer can say what each one does.",
+   "for": "the dyer",
+   "lives": [
+    {
+     "who": "the dyer",
+     "use": "bed",
+     "at": "berth"
+    }
+   ],
+   "gives": {
+    "who": "the dyer",
+    "before": "the second terrace",
+    "use": "shop",
+    "open": "day",
+    "lock": "none",
+    "gives": [
+     {
+      "kind": "service",
+      "what": "buys and sells ingredients, and says what each one does",
+      "new": false,
+      "at": [
+       "counter"
+      ]
+     },
+     {
+      "kind": "service",
+      "what": "an alchemy table for whoever buys",
+      "new": false,
+      "at": [
+       "alchemy"
+      ]
+     }
+    ],
+    "why": "the market of the dyers at Aroxhu"
+   },
+   "people": [
+    {
+     "who": "the dyer",
+     "at": "stool",
+     "side": "front",
+     "does": "grinds madder"
+    }
+   ],
+   "things": [
+    {
+     "id": "alchemy",
+     "piece": "alchemy set",
+     "role": "station",
+     "put": {
+      "on": "table"
+     },
+     "user": "whoever buys",
+     "why": "before the counter, for customers",
+     "must": true,
+     "serves": [
+      "alchemy"
+     ]
+    },
+    {
+     "id": "table",
+     "piece": "work table",
+     "role": "table",
+     "put": {
+      "fills": "table-spot"
+     },
+     "user": "whoever buys",
+     "why": "under the alchemy set",
+     "must": true,
+     "serves": [
+      "alchemy"
+     ]
+    },
+    {
+     "id": "bed",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "berth"
+     },
+     "user": "the dyer",
+     "why": "behind the counter, by the fire",
+     "must": true,
+     "serves": [
+      "sleep"
+     ]
+    },
+    {
+     "id": "stool",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "fills": "stool-spot"
+     },
+     "user": "the dyer",
+     "why": "behind the counter",
+     "must": true
+    },
+    {
+     "id": "chest",
+     "piece": "small chest",
+     "role": "container",
+     "put": {
+      "fills": "chest-spot"
+     },
+     "owner": "the dyer",
+     "contents": "stock",
+     "lock": 3,
+     "why": "the dear powders; the key is on a cord round the dyer's neck"
+    },
+    {
+     "id": "e",
+     "role": "goods",
+     "put": {
+      "on": "niche-e"
+     },
+     "goods": "household",
+     "owner": "the dyer",
+     "amount": "some",
+     "why": "her cup and a candle",
+     "items": [
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0B9BE0",
+      "Skyrim.esm:0B9BCC"
+     ]
+    },
+    {
+     "id": "board",
+     "piece": "narrow night table",
+     "role": "table",
+     "put": {
+      "fills": "board-spot"
+     },
+     "user": "the dyer",
+     "why": "a supper of rice, eaten standing",
+     "must": true,
+     "serves": [
+      "food"
+     ]
+    },
+    {
+     "id": "board-top",
+     "role": "goods",
+     "put": {
+      "on": "board"
+     },
+     "goods": "kitchen",
+     "owner": "the dyer",
+     "amount": "some",
+     "why": "a bowl of rice and a cup",
+     "items": [
+      "Journey to Baan Malur.esp:1E4816",
+      "ArgonianLakeHouse.esl:00000B"
+     ]
+    }
+   ],
+   "left_free": [
+    {
+     "id": "buyers",
+     "at": "zone:A",
+     "why": "buyers stand here and point"
+    }
+   ],
+   "start": 200,
+   "extra": {
+    "0": [
+     [
+      "wide jar",
+      "madder, steeping"
+     ],
+     [
+      "tall jar",
+      "yellow, steeping"
+     ],
+     [
+      "rack of cloth bolts",
+      "cloth for sale"
+     ],
+     [
+      "spice stand",
+      "powders"
+     ],
+     [
+      "small lidded basket",
+      "petals"
+     ],
+     [
+      "small crate",
+      "packed shells"
+     ]
+    ],
+    "1": [
+     [
+      "narrow low cupboard",
+      "dishes"
+     ],
+     [
+      "wide basket",
+      "bark"
+     ],
+     [
+      "stack of jars",
+      "dyes for the river boat"
+     ],
+     [
+      "small lidded basket",
+      "thread"
+     ]
+    ]
+   }
+  },
+  "Kiln": {
+   "title": "Inside the climbing kiln",
+   "by": "Clay-Mound People",
+   "holder": "the stokers",
+   "kind": "works",
+   "serves": [
+    "pottery"
+   ],
+   "about": "Four chambers of one kiln, open to each other up the hill. Someone has broken through the wall of the third into the old diggings, where it is still warm.",
+   "for": "the stokers",
+   "lives": [],
+   "gives": {
+    "who": "nobody",
+    "before": "the kiln door",
+    "use": "work place, then a way down",
+    "open": "always",
+    "lock": "none",
+    "gives": [
+     {
+      "kind": "way",
+      "what": "the broken wall and the old diggings",
+      "new": false,
+      "at": [
+       "saggar"
+      ]
+     },
+     {
+      "kind": "treasure",
+      "what": "a stoker's chest at the foot of the diggings",
+      "new": false,
+      "at": [
+       "chest"
+      ]
+     },
+     {
+      "kind": "service",
+      "what": "the root pool: sap, for a price or a theft",
+      "new": false,
+      "at": [
+       "niche-lamp-2"
+      ]
+     }
+    ],
+    "why": "Marzai's seventh chamber, and the root pool of Aroxhu"
+   },
+   "things": [
+    {
+     "id": "wood",
+     "piece": "firewood",
+     "role": "store",
+     "put": {
+      "fills": "fuel"
+     },
+     "user": "the stokers",
+     "why": "for the mouth"
+    },
+    {
+     "id": "seat",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "fills": "watch"
+     },
+     "user": "the stokers",
+     "why": "where the stoker watches the colour of the fire"
+    },
+    {
+     "id": "bench",
+     "piece": "open shelf",
+     "role": "store",
+     "put": {
+      "fills": "ware-rack"
+     },
+     "user": "the stokers",
+     "why": "ware waiting for its turn",
+     "serves": [
+      "pottery"
+     ]
+    },
+    {
+     "id": "chest",
+     "piece": "household chest",
+     "role": "container",
+     "put": {
+      "fills": "chest-spot"
+     },
+     "owner": "the lost stoker",
+     "contents": "treasure",
+     "lock": 2,
+     "why": "he came down for clay and stayed for something else"
+    },
+    {
+     "id": "jar-e",
+     "piece": "wide jar",
+     "role": "store",
+     "put": {
+      "fills": "egg-jar"
+     },
+     "user": "the tree-minder",
+     "why": "water for the eggs"
+    },
+    {
+     "id": "jar-f",
+     "piece": "painted urn",
+     "role": "store",
+     "put": {
+      "fills": "sap-urn"
+     },
+     "user": "the tree-minder",
+     "why": "for drawing sap"
+    },
+    {
+     "id": "mat",
+     "piece": "rush rug",
+     "role": "dressing",
+     "put": {
+      "fills": "kneel"
+     },
+     "user": "the tree-minder",
+     "why": "where she kneels"
+    },
+    {
+     "id": "s1",
+     "role": "goods",
+     "put": {
+      "on": "saggar"
+     },
+     "goods": "for sale",
+     "owner": "the stokers",
+     "amount": "full",
+     "why": "jars and bowls still warm",
+     "items": [
+      "Skyrim.esm:0B9BD2",
+      "Skyrim.esm:0B9BCC",
+      "Skyrim.esm:0318FA",
+      "ArgonianLakeHouse.esl:00000C"
+     ]
+    },
+    {
+     "id": "s2",
+     "role": "goods",
+     "put": {
+      "on": "top-shelf"
+     },
+     "goods": "for sale",
+     "owner": "the stokers",
+     "amount": "some",
+     "why": "bottles, one of them split",
+     "items": [
+      "Skyrim.esm:0F2012",
+      "Skyrim.esm:0B9BD2",
+      "ArgonianLakeHouse.esl:00000B"
+     ]
+    },
+    {
+     "id": "s3",
+     "role": "goods",
+     "put": {
+      "on": "bench"
+     },
+     "goods": "for sale",
+     "owner": "the stokers",
+     "amount": "full",
+     "why": "bowls and cups",
+     "items": [
+      "ArgonianLakeHouse.esl:00000C",
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0B9BCC"
+     ]
+    },
+    {
+     "id": "l1",
+     "role": "goods",
+     "put": {
+      "on": "niche-lamp"
+     },
+     "goods": "offerings",
+     "owner": "the lost stoker",
+     "amount": "few",
+     "why": "a skull, a candle and a coin",
+     "items": [
+      "Skyrim.esm:0319E4",
+      "King of the Murkmire.esp:19DFC8"
+     ]
+    },
+    {
+     "id": "l2",
+     "role": "goods",
+     "put": {
+      "on": "niche-lamp-2"
+     },
+     "goods": "offerings",
+     "owner": "the tree-minder",
+     "amount": "few",
+     "why": "shells and a doll for the hatchlings",
+     "items": [
+      "King of the Murkmire.esp:0B7A9B",
+      "HearthFires.esm:00C1DE"
+     ]
+    }
+   ],
+   "left_free": [
+    {
+     "id": "fire",
+     "at": "zone:A",
+     "why": "too hot to keep anything in"
+    },
+    {
+     "id": "free-B",
+     "at": "zone:B",
+     "why": "a working way: the ware is carried through"
+    },
+    {
+     "id": "free-C",
+     "at": "zone:C",
+     "why": "a working way: the ware is carried through"
+    },
+    {
+     "id": "free-D",
+     "at": "zone:D",
+     "why": "a working way: the ware is carried through"
+    },
+    {
+     "id": "free-E",
+     "at": "zone:E",
+     "why": "a working way: the ware is carried through"
+    },
+    {
+     "id": "free-F",
+     "at": "zone:F",
+     "why": "a working way: the ware is carried through"
+    },
+    {
+     "id": "free-G",
+     "at": "zone:G",
+     "why": "a working way: the ware is carried through"
+    },
+    {
+     "id": "free-H",
+     "at": "zone:H",
+     "why": "the way in"
+    }
+   ],
+   "start": 100,
+   "extra": {
+    "3": [
+     [
+      "stack of jars",
+      "fired and cooling"
+     ],
+     [
+      "stack of jars",
+      "the last lot, never drawn"
+     ],
+     [
+      "tall jar",
+      "too fine to sell to boatmen"
+     ]
+    ],
+    "4": [
+     [
+      "crate",
+      "his tools"
+     ],
+     [
+      "deep basket",
+      "dug clay, dried hard"
+     ],
+     [
+      "rope coil",
+      "for the way down"
+     ],
+     [
+      "wide basket",
+      "more clay"
+     ]
+    ],
+    "5": [
+     [
+      "lidded basket",
+      "straw for the pits"
+     ],
+     [
+      "tall jar",
+      "warm water"
+     ]
+    ],
+    "6": [
+     [
+      "woven urn",
+      "offerings of rice"
+     ]
+    ]
+   }
+  },
+  "WallRoom": {
+   "title": "The guest room in the wall",
+   "by": "Clay-Mound People",
+   "holder": "the cook",
+   "kind": "inn",
+   "serves": [
+    "sleep",
+    "food"
+   ],
+   "about": "A long curved room on the first floor of the wall, five round windows on the lake, warmed by the cook's hearth at its end.",
+   "for": "travellers",
+   "lives": [
+    {
+     "who": "the cook",
+     "use": "bed",
+     "at": "berth"
+    }
+   ],
+   "gives": {
+    "who": "the cook",
+    "before": "the back stair, first landing",
+    "use": "lodging and food",
+    "open": "always",
+    "lock": "none",
+    "gives": [
+     {
+      "kind": "service",
+      "what": "a bed for the night on the mat under the window",
+      "new": false,
+      "at": [
+       "mat"
+      ]
+     },
+     {
+      "kind": "service",
+      "what": "eel-paste and rice, at the hearth",
+      "new": false,
+      "at": [
+       "table"
+      ]
+     }
+    ],
+    "why": "Gaweja's guest bed on the third floor"
+   },
+   "people": [
+    {
+     "who": "the cook",
+     "at": "table",
+     "side": "front",
+     "does": "cooks"
+    }
+   ],
+   "things": [
+    {
+     "id": "bed",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "berth"
+     },
+     "user": "the cook",
+     "why": "in the wall",
+     "must": true,
+     "serves": [
+      "sleep"
+     ]
+    },
+    {
+     "id": "mat",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "mat-spot"
+     },
+     "user": "a guest",
+     "why": "under the window, for whoever pays or plasters",
+     "must": true,
+     "serves": [
+      "sleep"
+     ]
+    },
+    {
+     "id": "table",
+     "piece": "work table",
+     "role": "table",
+     "put": {
+      "fills": "table-spot"
+     },
+     "user": "the cook",
+     "why": "under the window",
+     "must": true,
+     "serves": [
+      "food"
+     ]
+    },
+    {
+     "id": "seat-1",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "table",
+      "side": "front",
+      "slide": -0.6,
+      "gap": 0.02
+     },
+     "user": "a guest",
+     "why": "to eat at"
+    },
+    {
+     "id": "seat-2",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "table",
+      "side": "front",
+      "slide": 0.6,
+      "gap": 0.02
+     },
+     "user": "the cook",
+     "why": "hers"
+    },
+    {
+     "id": "chest",
+     "piece": "saxhleel log chest",
+     "role": "container",
+     "put": {
+      "fills": "chest-spot"
+     },
+     "owner": "the cook",
+     "contents": "household",
+     "lock": 0,
+     "why": "trowels for the guests, and her winter shawl"
+    },
+    {
+     "id": "shelf",
+     "piece": "open shelf",
+     "role": "store",
+     "put": {
+      "fills": "shelf-spot"
+     },
+     "user": "the cook",
+     "why": "jars to sell"
+    },
+    {
+     "id": "t",
+     "role": "goods",
+     "put": {
+      "on": "table"
+     },
+     "goods": "kitchen",
+     "owner": "the cook",
+     "amount": "full",
+     "why": "eels, a knife, flatbread and a bowl",
+     "items": [
+      "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+      "King of the Murkmire.esp:005C43",
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:0AEBF7",
+      "Here There Be Monsters - Curse of Cipactli.esp:85C5AB"
+     ]
+    },
+    {
+     "id": "b",
+     "role": "goods",
+     "put": {
+      "on": "niche-b"
+     },
+     "goods": "household",
+     "owner": "the cook",
+     "amount": "some",
+     "why": "a lute, broken-necked, and a candle",
+     "items": [
+      "Skyrim.esm:0B9BE0",
+      "Skyrim.esm:0B9BD2"
+     ]
+    },
+    {
+     "id": "s",
+     "role": "goods",
+     "put": {
+      "on": "shelf"
+     },
+     "goods": "for sale",
+     "owner": "the cook",
+     "amount": "full",
+     "why": "jars of paste and dried fish",
+     "items": [
+      "_ResourcePack.esl:000118",
+      "Skyrim.esm:0B9BD2",
+      "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+      "King of the Murkmire.esp:005C40"
+     ]
+    },
+    {
+     "id": "pegs",
+     "piece": "cloak pegs",
+     "role": "dressing",
+     "put": {
+      "hung": "n",
+      "height": 1.45,
+      "along": 0.98,
+      "in": "zone:A"
+     },
+     "user": "a guest",
+     "why": "for wet cloaks"
+    },
+    {
+     "id": "sill",
+     "role": "goods",
+     "put": {
+      "on": "sill-bench"
+     },
+     "goods": "household",
+     "owner": "the cook",
+     "amount": "some",
+     "why": "cushions and a bowl for whoever waits",
+     "items": [
+      "_ResourcePack.esl:0000EC",
+      "ArgonianLakeHouse.esl:00000C"
+     ]
+    },
+    {
+     "id": "bed-2",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "berth-2"
+     },
+     "user": "a guest",
+     "why": "in the wall, a guest's",
+     "must": true,
+     "serves": [
+      "sleep"
+     ]
+    }
+   ],
+   "left_free": [
+    {
+     "id": "walk",
+     "at": "zone:A",
+     "why": "a long room is a way through"
+    }
+   ],
+   "start": 40,
+   "extra": {
+    "0": [
+     [
+      "lidded basket",
+      "rice"
+     ],
+     [
+      "tied sack",
+      "rice"
+     ],
+     [
+      "tall jar",
+      "eel-paste"
+     ],
+     [
+      "wide jar",
+      "plaster, kept wet"
+     ]
+    ],
+    "1": [
+     [
+      "tall jar",
+      "eel-paste"
+     ],
+     [
+      "short firewood",
+      "drift off the shore"
+     ],
+     [
+      "murk jar",
+      "oil"
+     ]
+    ]
+   }
+  },
+  "BuriedStreet": {
+   "title": "The street under the wall",
+   "by": "Clay-Mound People",
+   "holder": "nobody",
+   "kind": "works",
+   "serves": [],
+   "about": "The first street of the village, roofed by the floors that were built on it. Its ovens are cold and its doorways half full of silt.",
+   "for": "nobody",
+   "lives": [],
+   "gives": {
+    "who": "nobody",
+    "before": "the door in the broken plaster",
+    "use": "a place to search",
+    "open": "always",
+    "lock": "none",
+    "gives": [
+     {
+      "kind": "treasure",
+      "what": "the first families' strong chest, behind the last oven",
+      "new": false,
+      "at": [
+       "chest"
+      ]
+     },
+     {
+      "kind": "treasure",
+      "what": "an amulet in the tallest jar of the seed store",
+      "new": false,
+      "at": [
+       "seed-3"
+      ]
+     }
+    ],
+    "why": "Gaweja's buried street"
+   },
+   "things": [
+    {
+     "id": "chest",
+     "piece": "household chest",
+     "role": "container",
+     "put": {
+      "fills": "chest-spot"
+     },
+     "owner": "nobody",
+     "contents": "treasure",
+     "lock": 4,
+     "why": "old arms and carved jade; nobody has the key"
+    },
+    {
+     "id": "seed-1",
+     "piece": "great urn",
+     "role": "store",
+     "put": {
+      "fills": "seed-1"
+     },
+     "user": "nobody",
+     "why": "seed rice"
+    },
+    {
+     "id": "seed-2",
+     "piece": "great urn",
+     "role": "store",
+     "put": {
+      "fills": "seed-2"
+     },
+     "user": "nobody",
+     "why": "seed rice, sprouted once and dead"
+    },
+    {
+     "id": "seed-3",
+     "piece": "painted urn",
+     "role": "store",
+     "put": {
+      "fills": "seed-3"
+     },
+     "user": "nobody",
+     "why": "the tallest: it rattles"
+    },
+    {
+     "id": "seed-4",
+     "piece": "great urn",
+     "role": "store",
+     "put": {
+      "fills": "seed-4"
+     },
+     "user": "nobody",
+     "why": "empty"
+    },
+    {
+     "id": "seed-5",
+     "piece": "painted urn",
+     "role": "store",
+     "put": {
+      "fills": "seed-5"
+     },
+     "user": "nobody",
+     "why": "madder seed"
+    },
+    {
+     "id": "table",
+     "piece": "small table",
+     "role": "table",
+     "put": {
+      "fills": "table-spot"
+     },
+     "user": "nobody",
+     "why": "laid for a meal nobody ate",
+     "serves": [
+      "none"
+     ]
+    },
+    {
+     "id": "stool",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "table",
+      "side": "front",
+      "gap": 0.05
+     },
+     "user": "nobody",
+     "why": "pushed back"
+    },
+    {
+     "id": "loom",
+     "piece": "unfinished basket",
+     "role": "store",
+     "put": {
+      "fills": "loom-spot"
+     },
+     "user": "nobody",
+     "why": "left where the water found it"
+    },
+    {
+     "id": "t",
+     "role": "goods",
+     "put": {
+      "on": "table"
+     },
+     "goods": "household",
+     "owner": "nobody",
+     "amount": "some",
+     "why": "bowls, a cup and a doll",
+     "items": [
+      "ArgonianLakeHouse.esl:00000C",
+      "ArgonianLakeHouse.esl:00000B",
+      "King of the Murkmire.esp:19DFC9"
+     ]
+    },
+    {
+     "id": "n1",
+     "role": "goods",
+     "put": {
+      "on": "niche-1"
+     },
+     "goods": "household",
+     "owner": "nobody",
+     "amount": "few",
+     "why": "a pot and a shell",
+     "items": [
+      "Skyrim.esm:0318FA",
+      "King of the Murkmire.esp:0B7A9B"
+     ]
+    },
+    {
+     "id": "n2",
+     "role": "goods",
+     "put": {
+      "on": "niche-2"
+     },
+     "goods": "household",
+     "owner": "nobody",
+     "amount": "few",
+     "why": "cups",
+     "items": [
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0B9BCC"
+     ]
+    },
+    {
+     "id": "n3",
+     "role": "goods",
+     "put": {
+      "on": "niche-3"
+     },
+     "goods": "household",
+     "owner": "nobody",
+     "amount": "few",
+     "why": "a flute and a candle end",
+     "items": [
+      "King of the Murkmire.esp:098ECC",
+      "Skyrim.esm:0B9BE0"
+     ]
+    }
+   ],
+   "left_free": [
+    {
+     "id": "free-A",
+     "at": "zone:A",
+     "why": "silt to the sills: what was here was carried upstairs long ago"
+    },
+    {
+     "id": "free-B",
+     "at": "zone:B",
+     "why": "silt to the sills: what was here was carried upstairs long ago"
+    },
+    {
+     "id": "free-C",
+     "at": "zone:C",
+     "why": "silt to the sills: what was here was carried upstairs long ago"
+    },
+    {
+     "id": "free-D",
+     "at": "zone:D",
+     "why": "silt to the sills: what was here was carried upstairs long ago"
+    },
+    {
+     "id": "free-E",
+     "at": "zone:E",
+     "why": "silt to the sills: what was here was carried upstairs long ago"
+    },
+    {
+     "id": "free-F",
+     "at": "zone:F",
+     "why": "the stair"
+    }
+   ]
+  },
+  "Burrow": {
+   "title": "The burrow",
+   "by": "Paatru",
+   "holder": "the old hunter",
+   "kind": "hall",
+   "serves": [
+    "sleep"
+   ],
+   "about": "A family of marsh hunters lives here, in rooms that go down the bank from dry to drowned. A guest washes in the red mud before sitting.",
+   "for": "the old hunter",
+   "lives": [
+    {
+     "who": "the old hunter",
+     "use": "bed",
+     "at": "berth"
+    },
+    {
+     "who": "his daughter",
+     "use": "mat",
+     "at": "mat-here"
+    }
+   ],
+   "gives": {
+    "who": "his daughter",
+    "before": "the mouth",
+    "use": "home",
+    "open": "day",
+    "lock": "none",
+    "gives": [
+     {
+      "kind": "service",
+      "what": "gourds of mud that hides a hunter's smell, venom and its cure",
+      "new": false,
+      "at": [
+       "ledge"
+      ]
+     },
+     {
+      "kind": "treasure",
+      "what": "bow-staves and an old bow at the bottom of the last room",
+      "new": false,
+      "at": [
+       "gap"
+      ]
+     },
+     {
+      "kind": "knowledge",
+      "what": "what the totem is given, and why",
+      "new": false,
+      "at": [
+       "dry-ledge"
+      ]
+     }
+    ],
+    "why": "Red Wallow"
+   },
+   "people": [
+    {
+     "who": "his daughter",
+     "at": "gourd-stool",
+     "side": "back",
+     "does": "fills gourds"
+    }
+   ],
+   "things": [
+    {
+     "id": "bed",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "berth"
+     },
+     "user": "the old hunter",
+     "why": "nearest the door: he hears who comes",
+     "must": true,
+     "serves": [
+      "sleep"
+     ]
+    },
+    {
+     "id": "gourd-stool",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "fire",
+      "side": "front",
+      "gap": 0.35
+     },
+     "user": "his daughter",
+     "why": "by the fire"
+    },
+    {
+     "id": "stool-2",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "fire",
+      "side": "left",
+      "gap": 0.35
+     },
+     "user": "the old hunter",
+     "why": "by the fire"
+    },
+    {
+     "id": "l",
+     "role": "goods",
+     "put": {
+      "on": "ledge"
+     },
+     "goods": "for sale",
+     "owner": "his daughter",
+     "amount": "full",
+     "why": "bottles of venom and its cure, herbs and hides",
+     "items": [
+      "Skyrim.esm:0F2012",
+      "Skyrim.esm:0B9BD2",
+      "Dragonborn.esm:01FF75",
+      "Here There Be Monsters - Curse of Cipactli.esp:440021",
+      "Here There Be Monsters - Curse of Cipactli.esp:0B8A86"
+     ]
+    },
+    {
+     "id": "c",
+     "role": "goods",
+     "put": {
+      "on": "niche-c"
+     },
+     "goods": "offerings",
+     "owner": "his daughter",
+     "amount": "few",
+     "why": "flowers for the mud",
+     "items": [
+      "Skyrim.esm:077E1E",
+      "King of the Murkmire.esp:0B7A9B"
+     ]
+    },
+    {
+     "id": "d",
+     "role": "goods",
+     "put": {
+      "on": "niche-d"
+     },
+     "goods": "tools",
+     "owner": "the old hunter",
+     "amount": "few",
+     "why": "hooks and a dagger",
+     "items": [
+      "Skyrim.esm:01397E",
+      "Skyrim.esm:06BC02"
+     ]
+    },
+    {
+     "id": "dl",
+     "role": "goods",
+     "put": {
+      "on": "dry-ledge"
+     },
+     "goods": "offerings",
+     "owner": "the old hunter",
+     "amount": "some",
+     "why": "what is given to the figure: a skull, coins, a turtle",
+     "items": [
+      "Skyrim.esm:0319E4",
+      "King of the Murkmire.esp:19DFC8",
+      "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+      "King of the Murkmire.esp:0F7AE7"
+     ]
+    },
+    {
+     "id": "mat",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "mat-here"
+     },
+     "user": "his daughter",
+     "why": "by the wall, on moss",
+     "must": true,
+     "serves": [
+      "sleep"
+     ]
+    }
+   ],
+   "left_free": [
+    {
+     "id": "mud",
+     "at": "zone:B",
+     "why": "the red mud: everyone washes here"
+    },
+    {
+     "id": "cool",
+     "at": "zone:C",
+     "why": "the cool mud, for sleeping in at noon"
+    },
+    {
+     "id": "water",
+     "at": "zone:D",
+     "why": "water"
+    },
+    {
+     "id": "deep",
+     "at": "zone:E",
+     "why": "water, and the figure"
+    },
+    {
+     "id": "bare",
+     "at": "zone:A",
+     "wall": "n",
+     "why": "the way down starts there"
+    },
+    {
+     "id": "free-F",
+     "at": "zone:F",
+     "why": "the way in"
+    },
+    {
+     "id": "x06-bare",
+     "at": "x0-6",
+     "why": "scraped clean: hides are laid over it"
+    }
+   ],
+   "start": 60,
+   "extra": {
+    "0": [
+     [
+      "chopping block",
+      "meat is cut on it"
+     ],
+     [
+      "fish basket",
+      "frogs"
+     ],
+     [
+      "murk jar",
+      "oil for scales"
+     ],
+     [
+      "small crate",
+      "hides, and the teeth of what nearly had him"
+     ],
+     [
+      "tied sack",
+      "smoked meat"
+     ],
+     [
+      "woven urn",
+      "dried frogs"
+     ],
+     [
+      "deep basket",
+      "marsh herbs"
+     ],
+     [
+      "lidded basket",
+      "feathers"
+     ]
+    ],
+    "1": [
+     [
+      "wide basket",
+      "moss to dry with"
+     ],
+     [
+      "wide jar",
+      "red mud, for selling"
+     ],
+     [
+      "stack of jars",
+      "red mud, for selling"
+     ],
+     [
+      "lidded basket",
+      "dry moss"
+     ]
+    ],
+    "2": [
+     [
+      "deep basket",
+      "gourds"
+     ],
+     [
+      "deep basket",
+      "gourds"
+     ],
+     [
+      "small crate",
+      "hooks and line"
+     ],
+     [
+      "rope coil",
+      "for the boat"
+     ],
+     [
+      "small lidded basket",
+      "feathers for arrows"
+     ]
+    ]
+   }
+  },
+  "HerbHouse": {
+   "title": "The herbalist's house",
+   "by": "Clay-Mound People",
+   "holder": "the herbalist",
+   "kind": "shop",
+   "serves": [
+    "alchemy",
+    "sleep"
+   ],
+   "about": "A round mud house at the foot of the Dunmer wall. Bunches hang so low that a tall visitor stoops.",
+   "for": "the herbalist",
+   "lives": [
+    {
+     "who": "the herbalist",
+     "use": "bed",
+     "at": "berth"
+    }
+   ],
+   "gives": {
+    "who": "the herbalist",
+    "before": "the clay stair",
+    "use": "shop",
+    "open": "day",
+    "lock": "none",
+    "gives": [
+     {
+      "kind": "service",
+      "what": "sells herbs, cures and potions, and buys what a player gathers",
+      "new": false,
+      "at": [
+       "counter"
+      ]
+     },
+     {
+      "kind": "service",
+      "what": "an alchemy table",
+      "new": false,
+      "at": [
+       "alchemy"
+      ]
+     }
+    ],
+    "why": "the herbalist of Stormhold's west quarter"
+   },
+   "people": [
+    {
+     "who": "the herbalist",
+     "at": "counter",
+     "side": "back",
+     "does": "sells"
+    }
+   ],
+   "things": [
+    {
+     "id": "table",
+     "piece": "work table",
+     "role": "table",
+     "put": {
+      "fills": "table-spot"
+     },
+     "user": "whoever buys",
+     "why": "under the window",
+     "must": true,
+     "serves": [
+      "alchemy"
+     ]
+    },
+    {
+     "id": "alchemy",
+     "piece": "alchemy set",
+     "role": "station",
+     "put": {
+      "on": "table"
+     },
+     "user": "whoever buys",
+     "why": "before the counter",
+     "must": true,
+     "serves": [
+      "alchemy"
+     ]
+    },
+    {
+     "id": "bed",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "berth"
+     },
+     "user": "the herbalist",
+     "why": "in the wall",
+     "must": true,
+     "serves": [
+      "sleep"
+     ]
+    },
+    {
+     "id": "chest",
+     "piece": "small chest",
+     "role": "container",
+     "put": {
+      "fills": "chest-spot"
+     },
+     "owner": "the herbalist",
+     "contents": "stock",
+     "lock": 2,
+     "why": "what the Dunmer pay with"
+    },
+    {
+     "id": "c",
+     "role": "goods",
+     "put": {
+      "on": "table"
+     },
+     "goods": "household",
+     "owner": "the herbalist",
+     "amount": "full",
+     "why": "bread, her copy of Cuisine of the Murkmire, and her pots",
+     "items": [
+      "Skyrim.esm:065C97",
+      "King of the Murkmire.esp:A98EB8",
+      "Skyrim.esm:0B9BD2",
+      "ArgonianLakeHouse.esl:00000C"
+     ]
+    }
+   ],
+   "left_free": [
+    {
+     "id": "buyers",
+     "at": "zone:A",
+     "why": "buyers wait here under the bunches"
+    }
+   ],
+   "start": 60,
+   "extra": {
+    "0": [
+     [
+      "tall jar",
+      "spirit"
+     ],
+     [
+      "wide jar",
+      "leeches"
+     ],
+     [
+      "wide basket",
+      "moss"
+     ],
+     [
+      "murk jar",
+      "salve"
+     ],
+     [
+      "lidded basket",
+      "bark"
+     ],
+     [
+      "narrow chest of drawers",
+      "seeds"
+     ],
+     [
+      "small crate",
+      "roots"
+     ],
+     [
+      "small lidded basket",
+      "pods"
+     ],
+     [
+      "tied sack",
+      "salt"
+     ]
+    ]
+   }
+  },
+  "StoneHall": {
+   "title": "The border merchant's hall",
+   "by": "Dunmer of Stormhold",
+   "holder": "the merchant",
+   "kind": "shop",
+   "serves": [
+    "trade",
+    "sleep",
+    "food"
+   ],
+   "about": "A square hall of dressed stone, two hundred years older than the family in it. The merchant sells armour from over the border, and the ashes of the family stand by the door.",
+   "for": "the merchant",
+   "lives": [
+    {
+     "who": "the merchant",
+     "use": "bed",
+     "at": "bed"
+    }
+   ],
+   "gives": {
+    "who": "the merchant",
+    "before": "the upper shelf",
+    "use": "shop",
+    "open": "day",
+    "lock": "none",
+    "gives": [
+     {
+      "kind": "service",
+      "what": "sells chitin and netch leather armour, lockpicks and torches",
+      "new": false,
+      "at": [
+       "counter"
+      ]
+     },
+     {
+      "kind": "treasure",
+      "what": "a strongbox behind the counter",
+      "new": false,
+      "at": [
+       "chest"
+      ]
+     }
+    ],
+    "why": "the Dunmer merchant of Stormhold"
+   },
+   "people": [
+    {
+     "who": "the merchant",
+     "at": "counter",
+     "side": "back",
+     "does": "sells"
+    }
+   ],
+   "things": [
+    {
+     "id": "bed",
+     "piece": "dunmer bed",
+     "role": "bed",
+     "put": {
+      "fills": "bed-spot"
+     },
+     "user": "the merchant",
+     "why": "away from the door",
+     "must": true,
+     "serves": [
+      "sleep"
+     ]
+    },
+    {
+     "id": "counter",
+     "piece": "counter",
+     "role": "table",
+     "put": {
+      "fills": "counter-spot"
+     },
+     "user": "the merchant",
+     "why": "facing the door",
+     "must": true,
+     "serves": [
+      "trade"
+     ]
+    },
+    {
+     "id": "table",
+     "piece": "dunmer square table",
+     "role": "table",
+     "put": {
+      "fills": "table-spot"
+     },
+     "user": "the merchant",
+     "why": "before the fire",
+     "must": true,
+     "serves": [
+      "food"
+     ]
+    },
+    {
+     "id": "chair-1",
+     "piece": "dunmer chair",
+     "role": "seat",
+     "put": {
+      "at": "table",
+      "side": "left",
+      "gap": 0.02
+     },
+     "user": "the merchant",
+     "why": "with its back to the bed"
+    },
+    {
+     "id": "chair-2",
+     "piece": "dunmer chair",
+     "role": "seat",
+     "put": {
+      "at": "table",
+      "side": "right",
+      "gap": 0.02
+     },
+     "user": "whoever bargains",
+     "why": "for a long bargain"
+    },
+    {
+     "id": "shelf",
+     "piece": "dunmer mid shelf",
+     "role": "store",
+     "put": {
+      "fills": "shelf-spot"
+     },
+     "user": "the merchant",
+     "why": "accounts of six masters"
+    },
+    {
+     "id": "chest",
+     "piece": "strongbox",
+     "role": "container",
+     "put": {
+      "fills": "chest-spot"
+     },
+     "owner": "the merchant",
+     "contents": "stock",
+     "lock": 4,
+     "why": "the week's takings"
+    },
+    {
+     "id": "urn-1",
+     "piece": "dunmer urn",
+     "role": "store",
+     "put": {
+      "fills": "urn-1"
+     },
+     "user": "the merchant",
+     "why": "his mother"
+    },
+    {
+     "id": "urn-2",
+     "piece": "dunmer urn",
+     "role": "store",
+     "put": {
+      "fills": "urn-2"
+     },
+     "user": "the merchant",
+     "why": "her mother"
+    },
+    {
+     "id": "stand",
+     "piece": "armour stand",
+     "role": "store",
+     "put": {
+      "fills": "stand"
+     },
+     "user": "the merchant",
+     "why": "netch leather, his best"
+    },
+    {
+     "id": "desk",
+     "piece": "small table",
+     "role": "table",
+     "put": {
+      "fills": "desk-spot"
+     },
+     "user": "the merchant",
+     "why": "where he writes to the Vicecanons",
+     "serves": [
+      "trade"
+     ]
+    },
+    {
+     "id": "c",
+     "role": "goods",
+     "put": {
+      "on": "counter"
+     },
+     "goods": "for sale",
+     "owner": "the merchant",
+     "amount": "full",
+     "why": "armour plates, lockpicks and torches",
+     "items": [
+      "Dragonborn.esm:02B04E",
+      "Skyrim.esm:00000A",
+      "Dragonborn.esm:01CD7C",
+      "Skyrim.esm:01D4EC",
+      "Journey to Baan Malur.esp:0DB1A8"
+     ]
+    },
+    {
+     "id": "t",
+     "role": "goods",
+     "put": {
+      "on": "table"
+     },
+     "goods": "kitchen",
+     "owner": "the merchant",
+     "amount": "some",
+     "why": "a bottle, two bowls and yams",
+     "items": [
+      "Journey to Baan Malur.esp:0F06D0",
+      "ArgonianLakeHouse.esl:00000C",
+      "Journey to Baan Malur.esp:19D459"
+     ]
+    },
+    {
+     "id": "s",
+     "role": "goods",
+     "put": {
+      "on": "shelf"
+     },
+     "goods": "household",
+     "owner": "the merchant",
+     "amount": "full",
+     "why": "Ancestors and the Dunmer, The House of Troubles, the first Emperor's Guide to Black Marsh, ingots and a candle",
+     "items": [
+      "Skyrim.esm:01B22D",
+      "King of the Murkmire.esp:332E47",
+      "Dragonborn.esm:028268",
+      "Journey to Baan Malur.esp:0DB1A6",
+      "Skyrim.esm:0B9BE0",
+      "ArgonianLakeHouse.esl:000009"
+     ]
+    },
+    {
+     "id": "d",
+     "role": "goods",
+     "put": {
+      "on": "desk"
+     },
+     "goods": "papers",
+     "owner": "the merchant",
+     "amount": "some",
+     "why": "letters, ink, a pen, and the second Emperor's Guide open at the prices",
+     "items": [
+      "Journey to Baan Malur.esp:0D0B68",
+      "Skyrim.esm:04C3C8",
+      "King of the Murkmire.esp:332E48",
+      "King of the Murkmire.esp:0F26BF"
+     ]
+    },
+    {
+     "id": "barrel",
+     "piece": "sack",
+     "role": "store",
+     "put": {
+      "fills": "s1"
+     },
+     "user": "the merchant",
+     "why": "saltrice"
+    },
+    {
+     "id": "crates",
+     "piece": "stack of crates",
+     "role": "store",
+     "put": {
+      "fills": "s3"
+     },
+     "user": "the merchant",
+     "why": "hides, unopened"
+    },
+    {
+     "id": "box-2",
+     "piece": "dunmer box",
+     "role": "store",
+     "put": {
+      "fills": "s4"
+     },
+     "user": "the merchant",
+     "why": "lockpicks, which he does not mention"
+    },
+    {
+     "id": "casks",
+     "piece": "stack of small casks",
+     "role": "store",
+     "put": {
+      "fills": "s5"
+     },
+     "user": "the merchant",
+     "why": "sujamma"
+    },
+    {
+     "id": "dummy",
+     "piece": "armour stand",
+     "role": "store",
+     "put": {
+      "fills": "stand-2"
+     },
+     "user": "the merchant",
+     "why": "chitin, a guard's"
+    },
+    {
+     "id": "chair-3",
+     "piece": "dunmer chair",
+     "role": "seat",
+     "put": {
+      "at": "desk",
+      "side": "front",
+      "gap": 0.03
+     },
+     "user": "the merchant",
+     "why": "at the desk"
+    },
+    {
+     "id": "hang-0",
+     "piece": "small hanging",
+     "role": "dressing",
+     "put": {
+      "hung": "e",
+      "height": 1.9,
+      "along": 0.62,
+      "in": "zone:A"
+     },
+     "user": "the merchant",
+     "why": "over the bed"
+    },
+    {
+     "id": "hang-1",
+     "piece": "small wall map",
+     "role": "dressing",
+     "put": {
+      "hung": "w",
+      "height": 1.75,
+      "along": 0.16,
+      "in": "zone:A"
+     },
+     "user": "the merchant",
+     "why": "the border as it was"
+    },
+    {
+     "id": "hang-3",
+     "piece": "small hanging",
+     "role": "dressing",
+     "put": {
+      "hung": "s",
+      "height": 1.9,
+      "along": 0.7,
+      "in": "zone:A"
+     },
+     "user": "the merchant",
+     "why": "grey, for the dead"
+    },
+    {
+     "id": "straw",
+     "piece": "small crate",
+     "role": "store",
+     "put": {
+      "fills": "s6"
+     },
+     "user": "the merchant",
+     "why": "chitin plates in straw"
+    },
+    {
+     "id": "rice",
+     "piece": "lidded basket",
+     "role": "store",
+     "put": {
+      "fills": "s7"
+     },
+     "user": "the merchant",
+     "why": "saltrice"
+    },
+    {
+     "id": "torches",
+     "piece": "wide basket",
+     "role": "store",
+     "put": {
+      "fills": "s8"
+     },
+     "user": "the merchant",
+     "why": "torches"
+    },
+    {
+     "id": "oil",
+     "piece": "tall jar",
+     "role": "store",
+     "put": {
+      "fills": "s9"
+     },
+     "user": "the merchant",
+     "why": "lamp oil"
+    }
+   ],
+   "left_free": [
+    {
+     "id": "floor",
+     "at": "zone:A",
+     "why": "buyers and their guards stand here"
+    }
+   ]
+  }
+ },
+ "yards": {
+  "PottersYard": {
+   "scene": "hill",
+   "at": [
+    6.5,
+    -20.5
+   ],
+   "half": [
+    7.5,
+    3.2
+   ],
+   "z": 0.0,
+   "name": "The potters' yard",
+   "use": "yard",
+   "whose": "the potter",
+   "about": "The open ground before the three kilns, where ware is set down, cooled and sold.",
+   "way": [
+    [
+     4.0,
+     -26.0
+    ],
+    [
+     4.0,
+     -19.0
+    ]
+   ],
+   "keep": [
+    [
+     5.6,
+     -17.0,
+     1.9
+    ],
+    [
+     9.4,
+     -16.2,
+     1.9
+    ],
+    [
+     13.0,
+     -14.4,
+     1.9
+    ]
+   ],
+   "people": [
+    [
+     "a stoker",
+     "seat-1",
+     "front",
+     "watches the fire"
+    ],
+    [
+     "the potter's daughter",
+     "ware",
+     "back",
+     "sells"
+    ]
+   ],
+   "put": [
+    [
+     "ware",
+     "work table",
+     "table",
+     "the potter's daughter",
+     "this firing, for sale to whoever comes up the road",
+     [
+      9.6,
+      -20.4,
+      180
+     ],
+     {}
+    ],
+    [
+     "stack",
+     "stack of jars",
+     "store",
+     "the potter's daughter",
+     "jars for the river boat",
+     [
+      11.4,
+      -20.7,
+      180
+     ],
+     {}
+    ],
+    [
+     "stack-2",
+     "stack of jars",
+     "store",
+     "the potter's daughter",
+     "more of the same",
+     [
+      12.7,
+      -20.5,
+      170
+     ],
+     {}
+    ],
+    [
+     "urn",
+     "great urn",
+     "store",
+     "the potter's daughter",
+     "too large to carry: it is the sign of the yard",
+     [
+      7.6,
+      -21.2,
+      180
+     ],
+     {}
+    ],
+    [
+     "seat-1",
+     "stool",
+     "seat",
+     "a stoker",
+     "where he can see two fires",
+     [
+      7.4,
+      -19.2,
+      20
+     ],
+     {}
+    ],
+    [
+     "seat-2",
+     "stool",
+     "seat",
+     "a stoker",
+     "for whoever has the next watch",
+     [
+      6.3,
+      -19.5,
+      0
+     ],
+     {}
+    ],
+    [
+     "wood",
+     "firewood",
+     "store",
+     "the stokers",
+     "driftwood and cut reed root",
+     [
+      2.2,
+      -18.4,
+      90
+     ],
+     {}
+    ],
+    [
+     "water",
+     "wide jar",
+     "store",
+     "the stokers",
+     "the stokers drink more than the clay does",
+     [
+      5.3,
+      -20.2,
+      0
+     ],
+     {}
+    ],
+    [
+     "cart",
+     "handcart on its legs",
+     "store",
+     "the stokers",
+     "clay up from the pits",
+     [
+      1.2,
+      -21.4,
+      60
+     ],
+     {}
+    ],
+    [
+     "clay",
+     "deep basket",
+     "store",
+     "the stokers",
+     "clay",
+     [
+      2.6,
+      -20.2,
+      0
+     ],
+     {}
+    ],
+    [
+     "crate",
+     "stack of crates",
+     "store",
+     "the potter's daughter",
+     "straw-packed, for Archon",
+     [
+      13.4,
+      -18.9,
+      120
+     ],
+     {}
+    ],
+    [
+     "ash",
+     "tied sack",
+     "store",
+     "the stokers",
+     "ash, kept for glaze",
+     [
+      3.4,
+      -18.0,
+      0
+     ],
+     {}
+    ],
+    [
+     "low",
+     "wide basket",
+     "store",
+     "the potter's daughter",
+     "cracked ware, cheap",
+     [
+      8.3,
+      -22.3,
+      0
+     ],
+     {}
+    ],
+    [
+     "jar-3",
+     "tall jar",
+     "store",
+     "the potter's daughter",
+     "glazed inside, for oil",
+     [
+      14.0,
+      -20.9,
+      0
+     ],
+     {}
+    ],
+    [
+     "jar-4",
+     "wide jar",
+     "store",
+     "the potter's daughter",
+     "for sale",
+     [
+      10.4,
+      -22.4,
+      0
+     ],
+     {}
+    ]
+   ],
+   "goods": [
+    {
+     "id": "ware-top",
+     "role": "goods",
+     "put": {
+      "on": "ware"
+     },
+     "goods": "for sale",
+     "owner": "the potter's daughter",
+     "amount": "full",
+     "why": "bowls, glazed pots and beakers",
+     "items": [
+      "Skyrim.esm:0B9BD2",
+      "Skyrim.esm:0B9BCC",
+      "ArgonianLakeHouse.esl:00000B",
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:0F2012"
+     ]
+    }
+   ]
+  },
+  "DyeYard": {
+   "scene": "hill",
+   "at": [
+    -18.5,
+    -6.8
+   ],
+   "half": [
+    5.5,
+    3.2
+   ],
+   "z": 0.0,
+   "name": "The dye pools",
+   "use": "yard",
+   "whose": "the dyer",
+   "about": "Three pools of colour at the foot of the drying tower, and the racks where long cloth drips.",
+   "way": [
+    [
+     -24.0,
+     -8.0
+    ],
+    [
+     -19.0,
+     -6.2
+    ]
+   ],
+   "keep": [
+    [
+     -19.4,
+     -3.2,
+     2.1
+    ],
+    [
+     -18.4,
+     -8.6,
+     1.5
+    ]
+   ],
+   "people": [
+    [
+     "the dyer",
+     "vat",
+     "back",
+     "wrings cloth"
+    ]
+   ],
+   "put": [
+    [
+     "vat",
+     "work table",
+     "table",
+     "the dyer",
+     "cloth is folded here before it goes in",
+     [
+      -15.6,
+      -5.8,
+      100
+     ],
+     {}
+    ],
+    [
+     "stool",
+     "stool",
+     "seat",
+     "the dyer",
+     "for the long soak",
+     [
+      -16.6,
+      -3.9,
+      40
+     ],
+     {}
+    ],
+    [
+     "bask",
+     "wide basket",
+     "store",
+     "the dyer",
+     "madder root, washed",
+     [
+      -21.4,
+      -6.3,
+      0
+     ],
+     {}
+    ],
+    [
+     "bask-2",
+     "deep basket",
+     "store",
+     "the dyer",
+     "weld, dry",
+     [
+      -20.4,
+      -5.6,
+      0
+     ],
+     {}
+    ],
+    [
+     "jar",
+     "tall jar",
+     "store",
+     "the dyer",
+     "stale water, to fix the red",
+     [
+      -22.0,
+      -5.3,
+      0
+     ],
+     {}
+    ],
+    [
+     "jar-2",
+     "wide jar",
+     "store",
+     "the dyer",
+     "alum from Vicrium",
+     [
+      -14.9,
+      -7.3,
+      0
+     ],
+     {}
+    ],
+    [
+     "bolts",
+     "rack of cloth bolts",
+     "store",
+     "the dyer",
+     "done, and for sale",
+     [
+      -13.7,
+      -6.4,
+      100
+     ],
+     {}
+    ],
+    [
+     "sack",
+     "tied sack",
+     "store",
+     "the dyer",
+     "salt",
+     [
+      -22.4,
+      -6.6,
+      0
+     ],
+     {}
+    ],
+    [
+     "jar-3",
+     "murk jar",
+     "store",
+     "the dyer",
+     "indigo, nearly gone",
+     [
+      -20.8,
+      -8.0,
+      0
+     ],
+     {}
+    ],
+    [
+     "bask-3",
+     "lidded basket",
+     "store",
+     "the dyer",
+     "thread",
+     [
+      -14.2,
+      -8.4,
+      0
+     ],
+     {}
+    ]
+   ],
+   "goods": [
+    {
+     "id": "vat-top",
+     "role": "goods",
+     "put": {
+      "on": "vat"
+     },
+     "goods": "tools",
+     "owner": "the dyer",
+     "amount": "some",
+     "why": "dishes of dye, a shell and wet cloth",
+     "items": [
+      "Dwarfsphere.esp:501865",
+      "Dwarfsphere.esp:501866",
+      "Dwarfsphere.esp:50186A",
+      "King of the Murkmire.esp:0B7A9B",
+      "Skyrim.esm:10CFE4"
+     ]
+    }
+   ]
+  },
+  "LakeLanding": {
+   "scene": "lakewall",
+   "at": [
+    1.5,
+    -4.0
+   ],
+   "half": [
+    8.5,
+    1.9
+   ],
+   "z": 0.1,
+   "name": "The landing under the wall",
+   "use": "quay",
+   "whose": "the netters",
+   "about": "The strip of shore between the wall and the water. The wall is mended from here, a basket of clay at a time.",
+   "way": [
+    [
+     -4.2,
+     -5.6
+    ],
+    [
+     -1.6,
+     -2.8
+    ]
+   ],
+   "keep": [
+    [
+     -4.2,
+     -6.4,
+     1.4
+    ],
+    [
+     -1.5,
+     -2.6,
+     1.3
+    ]
+   ],
+   "people": [
+    [
+     "a netter",
+     "net-stool",
+     "front",
+     "mends a net"
+    ]
+   ],
+   "put": [
+    [
+     "net-stool",
+     "stool",
+     "seat",
+     "the netters",
+     "by the net",
+     [
+      3.4,
+      -4.3,
+      160
+     ],
+     {}
+    ],
+    [
+     "fish",
+     "fish basket",
+     "store",
+     "the netters",
+     "perch and eel",
+     [
+      2.5,
+      -3.9,
+      0
+     ],
+     {}
+    ],
+    [
+     "clay",
+     "deep basket",
+     "store",
+     "every household",
+     "clay for the wall: a guest who refuses it gives offence",
+     [
+      0.4,
+      -3.6,
+      0
+     ],
+     {}
+    ],
+    [
+     "clay-2",
+     "deep basket",
+     "store",
+     "every household",
+     "more clay",
+     [
+      -0.6,
+      -3.3,
+      0
+     ],
+     {}
+    ],
+    [
+     "jar",
+     "wide jar",
+     "store",
+     "every household",
+     "plaster",
+     [
+      -0.3,
+      -4.3,
+      0
+     ],
+     {}
+    ],
+    [
+     "rope",
+     "rope coil",
+     "store",
+     "the netters",
+     "mooring line",
+     [
+      -6.1,
+      -3.4,
+      0
+     ],
+     {}
+    ],
+    [
+     "crate",
+     "crate",
+     "store",
+     "the cook",
+     "eel-paste, for the rowers",
+     [
+      -6.9,
+      -4.1,
+      10
+     ],
+     {}
+    ],
+    [
+     "barrel",
+     "store barrel",
+     "store",
+     "the cook",
+     "palm ale",
+     [
+      8.3,
+      -1.6,
+      180
+     ],
+     {}
+    ]
+   ],
+   "goods": []
+  },
+  "MouthYard": {
+   "scene": "wallow",
+   "at": [
+    0.6,
+    -10.6
+   ],
+   "half": [
+    6.2,
+    2.9
+   ],
+   "z": 0.0,
+   "name": "Before the mouth",
+   "use": "yard",
+   "whose": "the old hunter",
+   "about": "Trodden mud between the causeway and the mouth, with the smoke pit and the figure that is given something by everyone who comes.",
+   "way": [
+    [
+     -5.5,
+     -10.4
+    ],
+    [
+     0.0,
+     -8.2
+    ]
+   ],
+   "keep": [
+    [
+     3.0,
+     -9.4,
+     1.1
+    ],
+    [
+     5.9,
+     -7.6,
+     1.6
+    ]
+   ],
+   "people": [
+    [
+     "his son",
+     "stool",
+     "front",
+     "scrapes a hide"
+    ]
+   ],
+   "put": [
+    [
+     "stool",
+     "stool",
+     "seat",
+     "his son",
+     "beside the smoke",
+     [
+      1.5,
+      -9.4,
+      270
+     ],
+     {}
+    ],
+    [
+     "bask",
+     "fish basket",
+     "store",
+     "his son",
+     "frogs for the pot",
+     [
+      0.9,
+      -10.8,
+      0
+     ],
+     {}
+    ],
+    [
+     "jar",
+     "wide jar",
+     "store",
+     "the old hunter",
+     "mud for a hunter to wash in",
+     [
+      4.5,
+      -9.0,
+      0
+     ],
+     {}
+    ],
+    [
+     "net",
+     "net basket",
+     "store",
+     "the old hunter",
+     "floats of gourd",
+     [
+      -1.4,
+      -11.0,
+      0
+     ],
+     {}
+    ],
+    [
+     "stack",
+     "deep basket",
+     "store",
+     "the old hunter",
+     "gourds",
+     [
+      -0.3,
+      -12.6,
+      0
+     ],
+     {}
+    ],
+    [
+     "log",
+     "chopping block",
+     "store",
+     "his son",
+     "to cut on",
+     [
+      2.4,
+      -12.4,
+      0
+     ],
+     {}
+    ],
+    [
+     "sack",
+     "tied sack",
+     "store",
+     "the old hunter",
+     "salt, traded for hides",
+     [
+      4.9,
+      -10.3,
+      0
+     ],
+     {}
+    ],
+    [
+     "b2",
+     "wide basket",
+     "store",
+     "his son",
+     "reed for the screens",
+     [
+      -1.8,
+      -11.9,
+      0
+     ],
+     {}
+    ],
+    [
+     "j2",
+     "murk jar",
+     "store",
+     "the old hunter",
+     "venom, stoppered",
+     [
+      3.6,
+      -12.9,
+      0
+     ],
+     {}
+    ],
+    [
+     "b3",
+     "lidded basket",
+     "store",
+     "his son",
+     "live frogs",
+     [
+      5.4,
+      -11.9,
+      0
+     ],
+     {}
+    ]
+   ],
+   "goods": []
+  },
+  "BorderMarket": {
+   "scene": "border_foot",
+   "at": [
+    10.6,
+    -10.0
+   ],
+   "half": [
+    4.6,
+    4.2
+   ],
+   "z": 0.0,
+   "name": "The market at the foot",
+   "use": "market",
+   "whose": "both peoples",
+   "about": "Two stalls on the ground between the mud houses and the stone. The Dunmer pay in coin and the Argonians in herbs, and each thinks the other a fool.",
+   "way": [
+    [
+     7.2,
+     -11.2
+    ],
+    [
+     8.2,
+     -8.0
+    ]
+   ],
+   "keep": [
+    [
+     9.6,
+     -7.4,
+     1.6
+    ],
+    [
+     7.8,
+     -9.4,
+     0.7
+    ]
+   ],
+   "built": [
+    [
+     "counter",
+     [
+      10.6,
+      -12.2,
+      14.325
+     ],
+     [
+      2.4,
+      0.75,
+      0.92
+     ]
+    ]
+   ],
+   "people": [
+    [
+     "a stallholder",
+     "counter",
+     "back",
+     "sells"
+    ]
+   ],
+   "put": [
+    [
+     "stool",
+     "stool",
+     "seat",
+     "a stallholder",
+     "behind the counter",
+     [
+      10.5,
+      -11.0,
+      190
+     ],
+     {}
+    ],
+    [
+     "barrel",
+     "store barrel",
+     "store",
+     "a stallholder",
+     "smoked eel",
+     [
+      13.2,
+      -11.6,
+      200
+     ],
+     {}
+    ],
+    [
+     "sack",
+     "tied sack",
+     "store",
+     "a stallholder",
+     "saltrice",
+     [
+      8.9,
+      -11.5,
+      0
+     ],
+     {}
+    ],
+    [
+     "sack-2",
+     "sack",
+     "store",
+     "a stallholder",
+     "saltrice",
+     [
+      12.6,
+      -10.4,
+      0
+     ],
+     {}
+    ],
+    [
+     "bask",
+     "wide basket",
+     "store",
+     "a stallholder",
+     "reed mats",
+     [
+      12.0,
+      -13.6,
+      0
+     ],
+     {}
+    ],
+    [
+     "jar",
+     "tall jar",
+     "store",
+     "a stallholder",
+     "oil for scales",
+     [
+      14.4,
+      -13.4,
+      0
+     ],
+     {}
+    ],
+    [
+     "crate",
+     "stack of crates",
+     "store",
+     "a Dunmer porter",
+     "waiting for somebody to carry them up the stair",
+     [
+      12.6,
+      -7.0,
+      90
+     ],
+     {}
+    ],
+    [
+     "cart",
+     "handcart on its legs",
+     "store",
+     "a Dunmer porter",
+     "he has gone for a drink",
+     [
+      13.2,
+      -9.0,
+      80
+     ],
+     {}
+    ],
+    [
+     "bask-2",
+     "lidded basket",
+     "store",
+     "a stallholder",
+     "herbs from the clay house",
+     [
+      9.2,
+      -10.3,
+      0
+     ],
+     {}
+    ],
+    [
+     "jars",
+     "stack of jars",
+     "store",
+     "a stallholder",
+     "clay jars, up from the south",
+     [
+      13.9,
+      -7.6,
+      100
+     ],
+     {}
+    ],
+    [
+     "casks",
+     "stack of small casks",
+     "store",
+     "a Dunmer porter",
+     "sujamma for the hall",
+     [
+      10.9,
+      -5.9,
+      0
+     ],
+     {}
+    ]
+   ],
+   "goods": [
+    {
+     "id": "counter-top",
+     "role": "goods",
+     "put": {
+      "on": "counter"
+     },
+     "goods": "for sale",
+     "owner": "a stallholder",
+     "amount": "full",
+     "why": "gourds, fish, bottles and herbs",
+     "items": [
+      "Skyrim.esm:10D666",
+      "King of the Murkmire.esp:0FD88D",
+      "Skyrim.esm:0F2012",
+      "Dragonborn.esm:01FF75",
+      "Skyrim.esm:0B9BD2",
+      "King of the Murkmire.esp:005C43"
+     ]
+    }
+   ]
+  }
+ }
+}

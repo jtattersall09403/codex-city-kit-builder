@@ -1,0 +1,185 @@
+{
+ "leave": "the fur on the bed (no fur in a marsh house); the plaid blanket; the bed in this view: ours lies in an alcove at the left; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "bd809f4890c375ce32134730424eaf8b5cb9e4b0530a93722e03adad7896120e",
+ "renders": [
+  "potters-hill-5.jpg"
+ ],
+ "renders_sha": [
+  "e1b33d80a560fc1adb78d3b6005bdc6993604baea76472e37f51e1b380bc84f8"
+ ],
+ "whole": {
+  "says": "study richer: modelled vault and niches, fuller room; ours a flat two-tone orange dome with sparse floor",
+  "score": 80
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "cracked plaster vault laid in sweeps, patched and flaking, over the arched heads of two niches",
+   "ours": [
+    0,
+    0,
+    3,
+    2.6
+   ],
+   "render": 1,
+   "there": "cracked ochre vault",
+   "says": "study has deeper relief; ours flat",
+   "score": 88
+  },
+  {
+   "square": "A2",
+   "shows": "plaster vault with layered broken skin over the deep arch of the bed alcove, smoke hole lip",
+   "ours": [
+    0,
+    4.3,
+    2.4,
+    7.6
+   ],
+   "render": 1,
+   "there": "bed alcove arch, dark wall, stains",
+   "says": "arch lip has no broken layered skin; alcove a dark flat hole",
+   "score": 82
+  },
+  {
+   "square": "A3",
+   "shows": "smoke hole with a thick broken rim, light shaft with smoke, vault around it",
+   "ours": [
+    3.6,
+    0,
+    6.4,
+    2
+   ],
+   "render": 1,
+   "there": "smoke hole",
+   "says": "faceted rim, streaked inner, blank white sky",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "long curved sweeps of plaster laid by hand, with cracks; herb rail end",
+   "ours": [
+    7,
+    0,
+    10,
+    2.5
+   ],
+   "render": 1,
+   "there": "cracked vault",
+   "says": "no hand-laid sweeps; flat noisy texture",
+   "score": 85
+  },
+  {
+   "square": "B1",
+   "shows": "two deep stacked niches with rounded lips holding jugs and bowls, painted bands",
+   "ours": [
+    2.6,
+    4.7,
+    3.5,
+    5.9
+   ],
+   "render": 1,
+   "there": "arched niche, shelf, painted pots",
+   "says": "good lip; one niche, same pot repeated",
+   "score": 85
+  },
+  {
+   "square": "B2",
+   "shows": "clay bed bench with mat and cloth, small arched niches with jars, banded wall",
+   "ours": [
+    2.3,
+    5.6,
+    3.8,
+    7.6
+   ],
+   "render": 1,
+   "there": "clay bench, folded cloth, basket, jar",
+   "says": "lumpy bench, flat board-like cloth, no small niches or mat",
+   "score": 75
+  },
+  {
+   "square": "B3",
+   "shows": "domed clay oven with soot and live fire, wood store, niches with pots, herbs, sack, crate, bucket",
+   "ours": [
+    5.6,
+    3.8,
+    7.6,
+    7.9
+   ],
+   "render": 1,
+   "there": "clay oven with glow, wood store",
+   "says": "hacked rock surface, no soot; bench, niches and pots beside it missing",
+   "score": 75
+  },
+  {
+   "square": "B4",
+   "shows": "timber shelf on brackets with pots, knife rail, herbs, potter's wheel and ware",
+   "ours": [
+    7.7,
+    4.8,
+    9.9,
+    7.1
+   ],
+   "render": 1,
+   "there": "shelf, tools, table with white lump",
+   "says": "tools are floating flat planks with no rail; white lump reads as nothing",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "bench foot with plaster fallen to show earth, wicker basket of clay, crate, herb bunches",
+   "ours": [
+    1.7,
+    6.4,
+    3.3,
+    8.0
+   ],
+   "render": 1,
+   "there": "bench foot, box, jar, stool",
+   "says": "no fallen plaster showing earth at the foot",
+   "score": 75
+  },
+  {
+   "square": "C2",
+   "shows": "thick bench front with worn base, shallow basket, patterned reed mat with fringe",
+   "ours": [
+    2.0,
+    6.3,
+    4.0,
+    8.2
+   ],
+   "render": 1,
+   "there": "bench front, box, jar, basket",
+   "says": "bench front a rock lump, no worn base; no mat beside it",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "two woven reed mats with patterned bands, fringes and wear; firewood stack",
+   "ours": [
+    2,
+    8.3,
+    7,
+    10
+   ],
+   "render": 1,
+   "there": "two dark mats with chevron end",
+   "says": "flat cards, no fringe, wear or banding",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "heavy plank worktable with wheel, tools, pots, bowl and bucket beneath",
+   "ours": [
+    7.7,
+    6.5,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "table, stool, bowl",
+   "says": "plain table not counted; no wheel, tools or ware on or under it",
+   "score": 65
+  }
+ ],
+ "whole_sha": "4c432e753128981680030b88357c4afc5fee3f9b9d74128c11bf9f13674e4c80"
+}

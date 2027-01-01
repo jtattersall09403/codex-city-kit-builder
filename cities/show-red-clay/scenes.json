@@ -1,0 +1,738 @@
+{
+ "kit": "red-clay",
+ "anchor": [
+  0,
+  0
+ ],
+ "scenes": [
+  {
+   "id": "potters-hill",
+   "title": "The potters' hill",
+   "peoples": [
+    "clay-mound"
+   ],
+   "review": true,
+   "line": "A village of potters lives on one heaped mound. A visitor finds a potter at the wheel, a dyers' shop dug into the hill, and a kiln that can be walked through to old diggings and a pool of sap.",
+   "centre": [
+    0.0,
+    -2.0
+   ],
+   "radius": 30,
+   "rooms": [
+    "PotterHouse",
+    "DyeShop",
+    "Kiln"
+   ],
+   "start": [
+    3.0,
+    -27.0,
+    0.3,
+    8
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the road",
+     "eye": [
+      1.6,
+      -28.6,
+      4.3
+     ],
+     "look": [
+      -0.6,
+      -3.0,
+      2.9
+     ],
+     "lens": 22
+    },
+    {
+     "name": "from the pools",
+     "eye": [
+      -31.0,
+      -13.0,
+      1.8
+     ],
+     "look": [
+      -7.0,
+      3.0,
+      3.6
+     ],
+     "lens": 30
+    },
+    {
+     "name": "before the kilns",
+     "eye": [
+      3.0,
+      -23.5,
+      1.8
+     ],
+     "look": [
+      7.0,
+      -10,
+      2.1
+     ],
+     "lens": 24
+    },
+    {
+     "name": "at the potter's door",
+     "eye": [
+      -1.6,
+      -13.4,
+      3.7
+     ],
+     "look": [
+      -6.0,
+      -6.0,
+      3.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "inside, from the door",
+     "room": "PotterHouse",
+     "eye": [
+      -0.2,
+      -3.1,
+      1.6
+     ],
+     "look": [
+      0.4,
+      2.2,
+      1.72
+     ],
+     "lens": 14.5
+    },
+    {
+     "name": "inside, from the door of the dyers' shop",
+     "room": "DyeShop",
+     "eye": [
+      -0.35,
+      -2.85,
+      1.75
+     ],
+     "look": [
+      0.45,
+      2.2,
+      1.45
+     ],
+     "lens": 14.5
+    },
+    {
+     "name": "the broken wall in the kiln",
+     "room": "Kiln",
+     "eye": [
+      -1.55,
+      8.9,
+      3.75
+     ],
+     "look": [
+      2.2,
+      11.9,
+      3.05
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the root pool",
+     "room": "Kiln",
+     "eye": [
+      16.7,
+      4.0,
+      -3.3
+     ],
+     "look": [
+      14.8,
+      9.0,
+      -4.3
+     ],
+     "lens": 18
+    }
+   ],
+   "stands_for": [
+    "aroxhu",
+    "marzai",
+    "badal",
+    "armanias",
+    "renhu",
+    "vicrium"
+   ],
+   "covers": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    32,
+    35,
+    39,
+    43,
+    46,
+    47,
+    50
+   ],
+   "names": {
+    "PotterHouse": "The potter's house",
+    "DyeShop": "The dyers' shop",
+    "Kiln": "The kiln",
+    "WallRoom": "The guest room",
+    "BuriedStreet": "The buried street",
+    "Burrow": "The burrow",
+    "HerbHouse": "The herbalist's house",
+    "StoneHall": "The merchant's hall"
+   },
+   "props": "arg"
+  },
+  {
+   "id": "lake-wall",
+   "title": "The wall by the lake",
+   "peoples": [
+    "clay-mound"
+   ],
+   "review": true,
+   "line": "Each flood fills the lowest rooms with mud, so the people build another floor on top. A visitor can sleep on the second floor and search the street that is buried under the first.",
+   "centre": [
+    6.0,
+    200.0
+   ],
+   "radius": 34,
+   "rooms": [
+    "WallRoom",
+    "BuriedStreet"
+   ],
+   "start": [
+    34.8,
+    214.2,
+    2.8,
+    250
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "from the lake",
+     "eye": [
+      7,
+      174,
+      0.9
+     ],
+     "look": [
+      -0.5,
+      200,
+      4.9
+     ],
+     "lens": 24
+    },
+    {
+     "name": "on the shore",
+     "eye": [
+      -15.5,
+      188.5,
+      1.6
+     ],
+     "look": [
+      -1,
+      201,
+      4.6
+     ],
+     "lens": 18
+    },
+    {
+     "name": "under the bridge",
+     "eye": [
+      33.0,
+      187.0,
+      0.5
+     ],
+     "look": [
+      17.0,
+      203.0,
+      2.6
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the back stair",
+     "eye": [
+      -7.0,
+      219.0,
+      1.8
+     ],
+     "look": [
+      5.0,
+      202.0,
+      3.4
+     ],
+     "lens": 20
+    },
+    {
+     "name": "over the bridge",
+     "eye": [
+      30.5,
+      212.2,
+      5.0
+     ],
+     "look": [
+      12,
+      206,
+      4.8
+     ],
+     "lens": 22
+    },
+    {
+     "name": "the guest room",
+     "room": "WallRoom",
+     "eye": [
+      -2.2,
+      -0.15,
+      1.7
+     ],
+     "look": [
+      5.4,
+      -1.5,
+      1.15
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the buried street",
+     "room": "BuriedStreet",
+     "eye": [
+      -0.6,
+      0.6,
+      1.7
+     ],
+     "look": [
+      1.6,
+      9.6,
+      1.2
+     ],
+     "lens": 18
+    },
+    {
+     "name": "a drowned house",
+     "room": "BuriedStreet",
+     "eye": [
+      2.95,
+      5.3,
+      1.6
+     ],
+     "look": [
+      7.3,
+      4.95,
+      0.8
+     ],
+     "lens": 21
+    }
+   ],
+   "stands_for": [
+    "gaweja",
+    "inoja",
+    "joxhi",
+    "khiar",
+    "arorha",
+    "daubed-hall"
+   ],
+   "covers": [
+    5,
+    6,
+    7,
+    13,
+    16,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    32,
+    33,
+    34,
+    44,
+    45,
+    46
+   ],
+   "names": {
+    "PotterHouse": "The potter's house",
+    "DyeShop": "The dyers' shop",
+    "Kiln": "The kiln",
+    "WallRoom": "The guest room",
+    "BuriedStreet": "The buried street",
+    "Burrow": "The burrow",
+    "HerbHouse": "The herbalist's house",
+    "StoneHall": "The merchant's hall"
+   },
+   "props": "arg"
+  },
+  {
+   "id": "mud-mouth",
+   "title": "The mud mouth",
+   "peoples": [
+    "paatru"
+   ],
+   "review": true,
+   "line": "A family of marsh hunters lives in rooms dug down into the bank. The first is dry, the next is a bath of red mud, and the last is under water with an old clay figure in it.",
+   "centre": [
+    201.0,
+    0.0
+   ],
+   "radius": 30,
+   "rooms": [
+    "Burrow"
+   ],
+   "start": [
+    180.5,
+    -19.0,
+    0.4,
+    70
+   ],
+   "hour": "day",
+   "views": [
+    {
+     "name": "from the causeway",
+     "eye": [
+      180.5,
+      -21.0,
+      2.1
+     ],
+     "look": [
+      198.0,
+      -5.0,
+      0.6
+     ],
+     "lens": 28
+    },
+    {
+     "name": "before the mouth",
+     "eye": [
+      210.6,
+      -17.6,
+      2.9
+     ],
+     "look": [
+      201.4,
+      -3.0,
+      0.5
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the broken dome",
+     "eye": [
+      193.6,
+      -10.6,
+      1.7
+     ],
+     "look": [
+      188.4,
+      -2.0,
+      1.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from the river",
+     "eye": [
+      215,
+      21,
+      -0.9
+     ],
+     "look": [
+      203,
+      8,
+      -0.3
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from the side",
+     "eye": [
+      211,
+      -2.6,
+      1.0
+     ],
+     "look": [
+      202.6,
+      8.5,
+      -0.5
+     ],
+     "lens": 22
+    },
+    {
+     "name": "inside, from the door",
+     "room": "Burrow",
+     "eye": [
+      0.3,
+      -3.6,
+      1.9
+     ],
+     "look": [
+      -0.4,
+      2.2,
+      0.9
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the red mud",
+     "room": "Burrow",
+     "eye": [
+      0.2,
+      4.4,
+      0.7
+     ],
+     "look": [
+      -1.4,
+      7.6,
+      -0.5
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the last room",
+     "room": "Burrow",
+     "eye": [
+      9.0,
+      13.8,
+      -1.2
+     ],
+     "look": [
+      13.0,
+      16.5,
+      -1.6
+     ],
+     "lens": 20
+    }
+   ],
+   "stands_for": [
+    "tribal-camp-m13-m77",
+    "tribal-camp-m18-m91",
+    "delta-ferry",
+    "tei-kur"
+   ],
+   "covers": [
+    2,
+    9,
+    15,
+    17,
+    18,
+    20,
+    23,
+    24,
+    25,
+    34,
+    36,
+    37,
+    38,
+    39,
+    44,
+    49
+   ],
+   "names": {
+    "PotterHouse": "The potter's house",
+    "DyeShop": "The dyers' shop",
+    "Kiln": "The kiln",
+    "WallRoom": "The guest room",
+    "BuriedStreet": "The buried street",
+    "Burrow": "The burrow",
+    "HerbHouse": "The herbalist's house",
+    "StoneHall": "The merchant's hall"
+   },
+   "props": "arg"
+  },
+  {
+   "id": "stormhold-foot",
+   "title": "The foot of Stormhold",
+   "peoples": [
+    "stormhold-north"
+   ],
+   "review": true,
+   "line": "Three peoples built here in turn: elves in white, Dunmer in dark square stone, and Argonians in round mud houses below. A herbalist trades at the bottom of the stair and a Dunmer merchant at the top.",
+   "centre": [
+    200.0,
+    200.0
+   ],
+   "radius": 34,
+   "rooms": [
+    "HerbHouse",
+    "StoneHall"
+   ],
+   "start": [
+    208.5,
+    177.0,
+    0.2,
+    340
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "from the stream",
+     "eye": [
+      203.5,
+      169.0,
+      2.0
+     ],
+     "look": [
+      199.4,
+      206.0,
+      5.2
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the west",
+     "eye": [
+      171.0,
+      185.0,
+      1.9
+     ],
+     "look": [
+      194.0,
+      205.0,
+      4.6
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the east",
+     "eye": [
+      225.0,
+      182.0,
+      1.9
+     ],
+     "look": [
+      200.0,
+      204.0,
+      4.6
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the herbalist's door",
+     "eye": [
+      198.4,
+      183.2,
+      1.7
+     ],
+     "look": [
+      192.0,
+      196.0,
+      2.6
+     ],
+     "lens": 24
+    },
+    {
+     "name": "under the bridge",
+     "eye": [
+      201.0,
+      195.5,
+      1.7
+     ],
+     "look": [
+      202.8,
+      216.0,
+      4.6
+     ],
+     "lens": 22
+    },
+    {
+     "name": "inside, from the door",
+     "room": "HerbHouse",
+     "eye": [
+      -0.3,
+      -3.0,
+      1.7
+     ],
+     "look": [
+      0.4,
+      2.4,
+      1.15
+     ],
+     "lens": 17
+    },
+    {
+     "name": "inside, from the door",
+     "room": "StoneHall",
+     "eye": [
+      1.7,
+      -3.1,
+      1.7
+     ],
+     "look": [
+      -1.2,
+      2.8,
+      1.45
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the merchant's counter",
+     "room": "StoneHall",
+     "eye": [
+      3.6,
+      -1.4,
+      1.7
+     ],
+     "look": [
+      -3.6,
+      0.4,
+      1.2
+     ],
+     "lens": 20
+    }
+   ],
+   "stands_for": [
+    "stormhold",
+    "tenmal",
+    "julo",
+    "farm-m1-m64",
+    "turtle-gate"
+   ],
+   "covers": [
+    1,
+    4,
+    7,
+    13,
+    24,
+    25,
+    26,
+    27,
+    40,
+    41,
+    42,
+    43,
+    46
+   ],
+   "names": {
+    "PotterHouse": "The potter's house",
+    "DyeShop": "The dyers' shop",
+    "Kiln": "The kiln",
+    "WallRoom": "The guest room",
+    "BuriedStreet": "The buried street",
+    "Burrow": "The burrow",
+    "HerbHouse": "The herbalist's house",
+    "StoneHall": "The merchant's hall"
+   },
+   "props": "arg"
+  }
+ ]
+}

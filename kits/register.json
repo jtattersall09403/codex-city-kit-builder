@@ -191,8 +191,8 @@
    "id": "red-clay-mound",
    "name": "Red-clay mound",
    "kind": "family",
-   "state": "planned",
-   "look": "Red clay houses shaped out of terraced mounds, bright against the green marsh",
+   "state": "in work",
+   "look": "One mass of red clay, dug, heaped, coiled or fired: terraces with houses in them, a village stacked in one wall, humps that go down into the water; at the northern border round mud below square dark stone",
    "own": [
     "buildings made from the ground they stand on"
    ],
@@ -223,9 +223,28 @@
     "surkina",
     "vicrium"
    ],
-   "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3"
+   "by": "red-clay lane",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/kits-audit.md section 3",
+   "repo": "kits",
+   "branch": "kits/id-red-clay",
+   "folders": [
+    "kits/red-clay-mound",
+    "cities/show-red-clay"
+   ],
+   "models": [
+    "show-red-clay:ARGRc"
+   ],
+   "session": "cloud sessions, pull request 29",
+   "pieces": "one operator that adds, cuts and skins, and about 60 calls on it: terraces, stairs, ramps, bridges, walls of any height with fins, round houses, domes, fronts, towers, mud mouths, kilns, ovens, hearths, pools, racks, stores, balconies, a totem; rooms of any radius with beds, niches, benches and windows in their walls, reed roofs seen from inside, a street under the ground; Dunmer halls, piers, hoods, shrines and silk lanterns; 29 groups of furniture for 12 kinds of room; living.py for what makes a room lived in; 20 things a player can take",
+   "cost": "153 models with 54 far ones, 1.3 million triangles in all; the potters' hill from the road 1.27 million triangles in 112 draws with its trees and the plain stand-ins; a room 37,000 to 48,000 triangles with its furnishings, a hall 93,000 to 148,000",
+   "take": "kits/red-clay-mound/USE.md: call the pieces with your own sizes, colours and seed; cities/show-red-clay is four worked scenes with eight rooms; furnish.json says what stands in each kind of room",
+   "held": [
+    "every Hist and its pool",
+    "every loose thing a player can take",
+    "falling water",
+    "grass and wild trees"
+   ]
   },
   {
    "id": "xanmeer-stone",
