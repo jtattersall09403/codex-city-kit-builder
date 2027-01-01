@@ -1,0 +1,205 @@
+{
+ "leave": "Leave the extra right stair for a larger house, use just one yard fire.",
+ "study_sha": "d5ca07982b4bfa06a661670fbc1d789fe328fe4b1b9eb2493e121bc93cd6ed4a",
+ "renders": [
+  "from-the-yard.jpg",
+  "along-the-loft-eaves.jpg",
+  "through-the-creek-arch.jpg",
+  "at-the-spring.jpg",
+  "at-the-west-shutters.jpg",
+  "at-the-door.jpg",
+  "up-the-flight.jpg",
+  "beside-the-punt.jpg",
+  "from-the-creek.jpg",
+  "on-the-creek-bend.jpg",
+  "at-the-weighing-bench.jpg"
+ ],
+ "renders_sha": [
+  "8ac48e85c9872376a527d21b270d6618929cf7d51f1e50193ad6927199d7d1db",
+  "b6238ff3e686162b6e09e0c7b5a9831facbeb0ab4e84ce2f321178981b86d668",
+  "869e3dde9c5d689b9e90c77a451ace8111ef0d3347b6102bc6115ee43ff448f8",
+  "23717cf6b4ca33ccafa3ad11463209d6c38ffad7dbc5b329f0bcbd2b45532596",
+  "f9edc32cf029ff9b0417d61283d13cc428318ebdfea39142a5c3f7bda3d6349c",
+  "f0e53d27f9b3a102bea142e4668004fb9c3f2b92a2d4b403e637ed40c7573e57",
+  "286a8b8e2546724f74c4c9ecc670637543830d3964d50d1d82bce291e63f006c",
+  "2a437d296935222c10af1a8e9cdaa296e58ad21388336d59d5eb8e0d2e46085f",
+  "d1abcc6be3de69112b743c53576f72e324833d0ddb779c6ed6d69d33ae12c704",
+  "0eaff14ab7950089266bdc8c5a61ae293fea0a1178eb78921dc59f2d3e7a13cc",
+  "1c124b140ec55238b5852b65d8d2264b7046fc3f1110c463a981990b28414a5d"
+ ],
+ "whole": {
+  "score": 94,
+  "says": "Deep carved spans, layered roof and convincing baked brick hold up across the front. The main weakness is the transition to the yard. Straight cut grass borders, conspicuous rows of pointed rubble and uniform paving joints make the building feel less settled than the study."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Creek span crown with trailing growth, layered courses and deep soffit",
+   "ours": [
+    1,
+    0,
+    9,
+    7
+   ],
+   "render": 3,
+   "there": "Carved bands round a deep ribbed stone tunnel with hanging stems.",
+   "says": "Inner block divisions and streaks add depth comparable to the broken lip and tendrils in the study.",
+   "score": 99
+  },
+  {
+   "square": "A2",
+   "shows": "Loft with pegged eaves, lattice, diagonal framing and cracked plaster",
+   "ours": [
+    0,
+    0,
+    6,
+    9
+   ],
+   "render": 2,
+   "there": "Braced shutters, strap hinges and paired lattice under individual tiles.",
+   "says": "Plaster and grain are rich. The lattice has visibly loose ends inside a very shallow surround where the study has a strong inset frame.",
+   "score": 94
+  },
+  {
+   "square": "A3",
+   "shows": "Long roof of slipped mottled tiles, ridge and framed storey beneath",
+   "ours": [
+    3,
+    0,
+    8,
+    4
+   ],
+   "render": 1,
+   "there": "Rows of rounded tiles with slipped patches, lichen and separate ridge caps.",
+   "says": "The study has more variation in ridge height, course alignment and weathering across neighboring tiles. Raised patches here recur in conspicuous groups.",
+   "score": 92
+  },
+  {
+   "square": "A4",
+   "shows": "Roof end with deep overhang and shuttered bay",
+   "ours": [
+    6.4,
+    1,
+    9,
+    4
+   ],
+   "render": 1,
+   "there": "Overhanging tile ends, exposed timbers, hanging fronds and hinged shutters.",
+   "says": "The opening hardware and relief of the misaligned tile ends compensate for a straighter eave.",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "Clustered stone pier, ring capitals, carving and vines",
+   "ours": [
+    2,
+    0,
+    7,
+    10
+   ],
+   "render": 4,
+   "there": "Fluted uprights with stepped collars, braided ornament and branching vines.",
+   "says": "The study has more staining on shaft edges. The carved transitions and distinct layers of growth here balance that.",
+   "score": 97
+  },
+  {
+   "square": "B2",
+   "shows": "Shuttered lattice in ragged plaster over exposed brick",
+   "ours": [
+    2,
+    0,
+    9,
+    10
+   ],
+   "render": 5,
+   "there": "Stepped brick losses, cracked render, radial brick heads, shutter battens and lead strips.",
+   "says": "Comparable depth and unusually good variation in the exposed masonry, down to the broken edges around individual bricks.",
+   "score": 99
+  },
+  {
+   "square": "B3",
+   "shows": "Sheltered entrance with tiled canopy, braces, door hardware and lanterns",
+   "ours": [
+    2,
+    2,
+    8,
+    9
+   ],
+   "render": 6,
+   "there": "Rope bound fan braces, rafter ends, paired lanterns, strapped door and stepped threshold.",
+   "says": "Substantial joinery and metal fittings hold up well. Stone edges are a little cleaner and the porch has less built-in storage.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Climb alongside house with worn steps, green edges and parapet",
+   "ours": [
+    3,
+    2,
+    7,
+    10
+   ],
+   "render": 7,
+   "there": "A full flight is visible beside the outer arch.",
+   "says": "The study's extra right stair is expressly left out of the comparison.",
+   "score": null
+  },
+  {
+   "square": "C1",
+   "shows": "Tied wooden punt with shaped gunwales and landing piles",
+   "ours": [
+    0,
+    2,
+    10,
+    8
+   ],
+   "render": 8,
+   "there": "Ribbed hull with thwarts, floorboards, curved rim and slack mooring rope.",
+   "says": "The inner framing and rope attachment are at least as legible and finely worked as the study.",
+   "score": 99
+  },
+  {
+   "square": "C2",
+   "shows": "Landing edge and knotted posts next to paved apron",
+   "ours": [
+    3.5,
+    4,
+    9,
+    9
+   ],
+   "render": 9,
+   "there": "Separate deck planks, wound ties, timber braces and a sagging net.",
+   "says": "The mesh and bracing add depth comparable to the reference lashings. The landing meets a sharply cut bank.",
+   "score": 97
+  },
+  {
+   "square": "C3",
+   "shows": "Irregular worn flagstones broken by grit and vegetation",
+   "ours": [
+    2,
+    2,
+    9,
+    10
+   ],
+   "render": 10,
+   "there": "Chipped and shifted rectangular pavers, missing sections, small stones and weeds.",
+   "says": "The study embeds rounded slabs in uneven dirt and moss. Repeated angular chips along the border and dark straight gaps here make the road look laid out in strips.",
+   "score": 88
+  },
+  {
+   "square": "C4",
+   "shows": "Stone workbench with slab lip, heavy piers and stained edges",
+   "ours": [
+    1,
+    3,
+    9,
+    9
+   ],
+   "render": 11,
+   "there": "Inscribed apron over fluted supports with a fitted drawer unit and timber shelf.",
+   "says": "Lettering and pulls are finely made but the slab edge and bases are much less worn. The shelf ends appear to cut into both pedestal shafts without visible joints.",
+   "score": 93
+  }
+ ],
+ "whole_sha": "4aaf053d3a33dec5af13f4f39869f1db712e61463a5f126862dfb4261ba40f40"
+}

@@ -158,8 +158,9 @@
   "price": 0,
   "take": "Keep three fluted arches, scuffed brick, a sheltered stoop, creek landing and warm roof line.",
   "leave": "Leave the extra right stair for a larger house, use just one yard fire.",
-  "against": "cities/show-ayleid/progress/pairs/arches.jpg",
-  "verdict": "equal",
-  "says": "Chipped mouldings and plaster expose successive repairs on the old road. Timber walls fill the lower bays. A stair climbs past the yard hearth and washing to the lodging. At the creek the boat, landing and mooring occupy the sheltered side."
+  "against": "docs/identities/ayleid/studies/close/arches.jpg",
+  "verdict": "short",
+  "says": "C3 at 88: The study embeds rounded slabs in uneven dirt and moss. Repeated angular chips along the border and dark straight gaps here make the road look laid out in strips. A3 at 92: The study has more variation in ridge height, course alignment and weathering across neighboring tiles. Raised patches here recur in conspicuous groups. C4 at 93: Lettering and pulls are finely made but the slab edge and bases are much less worn. The shelf ends appear to cut into both pedestal shafts without visible joints. A2 at 94: Plaster and grain are rich. The lattice has visibly loose ends inside a very shallow surround where the study has a strong inset frame. the whole at 94: Deep carved spans, layered roof and convincing baked brick hold up across the front. The main weakness is the transition to the yard. Straight cut grass borders, conspicuous rows of pointed rubble and uniform paving joints make the building feel less settled than the study.",
+  "close": "close/arches.json"
  }
 ]
