@@ -65,6 +65,33 @@
  "SrEmber": {
   "by": "embers.embers"
  },
+ "SrCarved": {
+  "new": "a marble bust, a robed figure and a carved counter front, each with its own fine cut, shade and weed baked from its solid",
+  "tried": "mason's pressed grid with the library's plaster over it: faces and folds stayed smooth lumps",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of these three carvings, laid out on their own forms by the library's lite/carving.bake"
+ },
+ "SrFine": {
+  "new": "a knotted carpet, worn velvet, two figured curtains, a torn web, lime, damp, grit and straw, each cut out of one sheet",
+  "tried": "cloth.cloth and weave.weave: their repeats hold no medallion, border or torn edge, and coloured quads showed as blocks",
+  "since": "2027-01-01",
+  "only_here": "one-off cloths and stains at their true size; a repeat is the library's"
+ },
+ "SrNet": {
+  "new": "half a metre of knotted twine net, cut out",
+  "tried": "craft.rope cords in a grid: too many triangles for a heap, and it read as stiff wire",
+  "since": "2027-01-01",
+  "only_here": "finery.net lays it for the nets of these fishing people; a hung net with few cords stays craft.rope"
+ },
+ "SrFloat": {
+  "new": "a blown glass float laid out once round and up, its light gathered in its foot",
+  "tried": "glass.window and a tinted plaster: a flat pane wrapped on a ball showed bars, and the tint a painted ball",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of one ball, its lamps on its shoulder"
+ },
+ "SrOak": {
+  "by": "wood.timber"
+ },
  "strips": {
   "kits/argonian-stilt-reed/burnt.py": {
    "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
