@@ -1,6 +1,6 @@
 # The explorer: your review scenes, walked in a browser
 
-`tools/explore.py` turns each scene of `cities/<city>/scenes.json` marked `"review": true` into at most five files for the owner's page, with up to eight pictures. The page is `viewer/explorer/explorer.js`. You run it on your own export and look at the result; you change nothing in it.
+`tools/explore.py` turns each scene of `cities/<city>/scenes.json` marked `"review": true` into at most five files for the owner's page, with up to twelve pictures, in the order of its `views`. The page is `viewer/explorer/explorer.js`. You run it on your own export and look at the result; you change nothing in it. The owner's page has one copy of it, this repository's main, for every kit, so a pack made earlier must go on working with it. On his page each scene and room stands with its score, which is read from `docs/identities/<lane>/studies/` on your branch: the `close` file of each row of `studies.json`.
 
 ```
 python tools/explore.py show-<lane> --pictures --walk      # pack, draw, open every door both ways: about a minute a scene
@@ -9,7 +9,7 @@ python tools/explore.py show-<lane> --drawn --pictures     # draw again without 
 python -m http.server                                      # then open viewer/explorer/try.html?at=/work/explore/show-<lane>/weir-house/
 ```
 
-It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`, `sheets.bin`) and `work/explore/<city>/pictures/<scene>-<n>.jpg`. Open the pictures. Nothing it writes is committed.
+It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`, `sheets.bin`) and `work/explore/<city>/pictures/<scene>-<n>.jpg`. Open the pictures. Nothing it writes is committed. The first view is the scene's picture on the owner's page, so put the one that shows most of it first, and of the rest those he should see before the thirteenth. Pictures with the game's own furniture are drawn on our side from the views that have a `room`, three a room: give each room at least two.
 
 ## What it reads
 
@@ -57,3 +57,14 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 | `the view ... is ... black` | The eye stands in a wall, the room's models are not where its `bounds` say, or no fire, lamp or daylight row reaches it |
 | `the sheet ... is not in draft/Data` | Pack the sheets again |
 | `MB, over the 30` | Make the radius smaller, or show fewer rooms |
+
+## The walk on a phone, a tablet and a computer
+
+The owner walks these scenes on a folding Android phone and on a Mac, and the picture is the same on both: the same sheets, maps, shadows, mirror and distance. Nothing in `explorer.js` asks what machine it is on to draw less, and nothing lowers the picture by itself when frames come slowly. What it may do is let go of what is not needed: a sheet's unpacked copy as soon as the card has it, the models' copy in memory, and everything of a scene when he leaves it. A change that makes it faster is held against the old picture, view by view, at one moment of the water (`waterClock(12)`).
+
+- **Pixels**: one and a half for each of the page's, and on a small screen up to the screen's own, as long as the whole picture stays within 3.3 million.
+- **Hands**: the stick, the round buttons and `More` come with the first touch and go with the first key or mouse button, so a machine that has both works by both. Each target is 44 pixels or more. Every finger is followed by itself: one walks, another looks or jumps.
+- **A fold, a turn, a new window size** changes the canvas in the same frame, with nothing loaded again and the thumb still on the stick. An upright screen sees higher and lower, so that it is not a slit.
+- **The card lost** (the device has taken its graphics back): a message and a button that loads the scene again where he stood. The object that `open` gave goes on working.
+- **Left while loading**: `signal` ends the loading.
+- Pointer lock and full screen may be refused in the frame the page lives in: dragging always turns the view.

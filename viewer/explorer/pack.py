@@ -444,6 +444,13 @@ def room(city, shop, name, S):
     return R, n
 
 
+def clear_of(d):
+    """One who comes through a door has it behind him: a record that says no turn, or another's sign, is set right by where he comes to stand."""
+    v = np.array(d['arrive'][:2])-d['at'][:2]
+    if np.linalg.norm(v) > .3 and np.dot((-math.sin(d['face']), math.cos(d['face'])), v/np.linalg.norm(v)) < .2: d['face'] = round(math.atan2(-v[0], v[1]), 4)
+    return d
+
+
 def join(city, W, rooms, world, near, S):
     """Each way in, matched to its inside by slot or by partner, both ways. A door is where it stands, the way through, and where one comes to."""
     out = {}; W.extra['doors'] = []; ids = lambda r: {str(v) for v in (r.get('slot'), r.get('id')) if v}
@@ -465,6 +472,7 @@ def join(city, W, rooms, world, near, S):
                 W.extra['doors'].append(dict(at=p.round(3).tolist(), arrive=np.round(a, 3).tolist(), face=round(f, 4), wide=here['wide'], high=here['high'], slot=d['slot'], to=name, name=title)); R.extra['doors'].append(dict(here, to='world', name=S.get('title', 'outside')))
             elif other: R.extra['doors'].append(dict(here, to=other[0], name=S.get('names', {}).get(other[0]) or rooms[other[0]].extra['title'] or spaced(other[0]), theirs=other[1]['slot']))
             else: lone.append(f"{name}: {d['slot']}")
+    for q in [*W.extra['doors'], *(q for R in rooms.values() for q in R.extra['doors'])]: clear_of(q)
     for q in lone: say(f'leads out of the scene, so it stays shut: {q}')
     for n, R in rooms.items():
         if not R.extra['doors']: city.wrong.append(f"{S['id']}: no door of {n} is joined to the outside or to another room: its slot must be in draft/interactions.json, as `slot` or `partner`")

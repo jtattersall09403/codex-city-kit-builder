@@ -1,6 +1,6 @@
 # Studies: the pictures a place is modelled from
 
-Everything that is modelled follows from the first few pictures, so they are made before any modelling and judged hard. A study is a generated picture of how the thing should look in the game. They are made with Fal; Codex makes its own.
+Everything that is modelled follows from the first few pictures, so they are made before any modelling and judged hard. A study is a generated picture of how the thing should look in the game. They are made with Fal, within [an allowance](#credit); Codex makes its own.
 
 ## The owner's own art comes first
 
@@ -45,11 +45,11 @@ For a room, a space or a hard corner that already stands in any form, make the s
 
 The owner has ruled this several times, last on 30 December 2026: the judging is "done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two." It is done for every study, in every round, in this order:
 
-1. **Draw** your own render from the study's height and angle, 2560 pixels wide, with closer ones for what is far off in it. `QUICK=1` before your `look.py` draws it in seconds (`lite/quick.py`). Choose the eye by drawing it: a picture with a post before the lens, or taken inside the thing, is moved, and you open every picture before a reader does. Look at a shelf or a board from the side too.
+1. **Draw** your own render from the study's height and angle, 2560 pixels wide, with closer ones for what is far off in it. `QUICK=1` before your `look.py` draws it in seconds (`lite/quick.py`). Choose the eye by drawing it: a picture with a post before the lens, or taken inside the thing, is moved, and you open every picture before a reader does. What the picture is about is seen from in front: a carving in a side wall from the far side of the room, never past its own frame. Look at a shelf or a board from the side too.
 2. **A fresh reader** starts, a subagent that built nothing and is told nothing of what was hard. Its whole message (the row's "leave" is in the form it opens): "Hold RENDER against STUDY by `python tools/closeup.py --help`, steps 1 to 3, in the folder DIR, for the names NAME in STUDIES.json. Open every picture the tool makes. Return only what is short, worst first."
 3. The reader judges **the whole** first, then goes over **the study square by square**: it says what each of the twelve squares shows, finds the place in your picture that is meant to be that thing, wherever it is, and compares the two enlarged. The pair must show the same thing: a tree in the study is held against our tree, or not counted, never against an arch.
 4. The tool writes the verdict from the reader's scores: `equal` when the whole, and the mean of the squares that count, reach 95 per cent of the study's **quality and detail**. **You never write a verdict yourself.**
-5. **Cure** what is short, at the lowest level that owns it, and draw and read again. Start at the sheets that the most surface wears: in the ship kit, one change to the planks brought the pictures nearer than any model did. Crop your picture to each thing the reader points out before you cure it: the cause is mostly one plain thing that the whole picture hides. What the squares show is remembered, so a later round only looks at the pairs.
+5. **Cure** what is short, at the lowest level that owns it, and draw and read again. Start at the sheets that the most surface wears: in the ship kit, one change to the planks brought the pictures nearer than any model did. Lay the study and your render one over the other at one size: that shows whether the surface, the shade in the corners or the fullness is the lack. Crop your picture to each thing the reader points out before you cure it: the cause is mostly one plain thing that the whole picture hides, such as a piece drawn inside out. Then one room at a time: small things added to every room at once moved no score in five kits. Only where the surfaces are the study's equal and the room is emptier than it, fill it: goods on every board, something in every niche, a store in each corner. Two readers of one picture differ by up to ten points, so a smaller change says nothing. What the squares show is remembered, so a later round only looks at the pairs.
 
 `tools/studied.py check` refuses an `equal` that no reader's squares stand behind, and so do `tools/handover.py check` and with it every hand-over, of a kit or of a place.
 
@@ -59,6 +59,14 @@ The owner has ruled this several times, last on 30 December 2026: the judging is
 
 The kept pictures, and only those, go in `cities/<place>/studies/`, at most 1600 pixels wide, named for the view (`afar.jpg`, `approach.jpg`, `gate.jpg`, `inside.jpg`). The README beside them has for each: the prompt, the price, the judgement, what is taken from it and what is left out. The list beside them, `studies.json`, has a row for each ([its form](../tools/studied.py)).
 
+## Credit
+
+Nothing is generated, neither a picture nor a sculpt, unless the lane's `orders.md` has a line `Fal allowance: <n> pictures, <m> sculpts`, and never more than it says. On 30 December 20 dollars went in four hours: about 200 pictures, nearly all made once at the start, and 33 sculpts, which cost about eight times as much each. So:
+
+- a study is made **once** for a scene or room. It is never made again because a round was read, or because our build has changed: it is the bar, and a bar stays where it is;
+- a figure, a root or a hearth is carved in code (`kits/core/lite/carving.py`, `clay.py`, `hollow.py`). A sculpt is asked for only when a reader has called the carved one short twice, and it goes to the shared folder, so that no other kit buys the same thing;
+- each one made is a line in `docs/identities/<lane>/fal.jsonl`: the time, what it is, its price from `usage.cost`, and the sum so far.
+
 ## Who makes them
 
-The builder does, itself, when it needs them: in a Claude session with the Fal tools, in Codex with its own picture maker. Nobody asks the lead for a picture or waits for one. A lead who starts a session attaches the Fal connector to it.
+The lead gives the allowance and attaches the Fal tools to a session only with one. Codex makes its own studies with its own picture maker, by the same rule of once. Nobody waits for a picture: a scene without a study is read against the nearest existing one of its kind.
