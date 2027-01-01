@@ -643,8 +643,8 @@ def harbour(s, g):
         s.put("Y_CasesF", None, (x, y, g(x, y)-.02), a, f"cases off the boats {i}")
     for i, (x, y) in enumerate(((X0+15.9, -.60), (X0+22.9, -.62))):          # more of what a quay is for
         s.put("Y_BarrelQ", None, (x, y, QZ), i*1.4, f"a barrel against the wall {i}")
-    for i, (key, x, y, a) in enumerate((("Y_BarrelQ", -11.1, -2.1, .3), ("Y_BarrelQ", -10.45, -2.25, 2.), ("Y_CasesW2", -9.5, -2.1, .1), ("Y_JarsW", -7.5, -2.05, 2.6), ("Y_BarrelQ", -6.75, -2.15, 1.),
-                                        ("Y_CasesW", -6.1, -.62, 0.), ("Y_BarrelQ", -2.45, -.5, .5), ("Y_BarrelQ", -11.9, -.5, 3.), ("Y_BalesW", -5.6, -2.1, .05), ("Y_BarrelQ", -7.35, -.55, 2.2), ("Y_BarrelQ", -16.7, -3.5, 2.2), ("Y_BarrelQ", -17.35, -3.7, .2))):
+    for i, (key, x, y, a) in enumerate((("Y_CasesW2", -9.5, -2.1, .1), ("Y_JarsW", -7.5, -2.05, 2.6),
+                                        ("Y_CasesW", -6.1, -.62, 0.), ("Y_BarrelQ", -2.45, -.5, .5), ("Y_BarrelQ", -11.9, -.5, 3.), ("Y_BalesW", -5.6, -2.1, .05), ("Y_BarrelQ", -16.7, -3.5, 2.2), ("Y_BarrelQ", -17.35, -3.7, .2))):
         s.put(key, None, (x, y, QZ), a, f"cargo on the quay {i}")
     for i, (x, y) in enumerate(((X0+17.1, -.62), (X0+20.0, -.6))):
         s.put("Y_JarsW", None, (x, y, QZ), 1.+i, f"more oil jars {i}")

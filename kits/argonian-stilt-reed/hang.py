@@ -32,6 +32,7 @@ def bunch(kind, k=0):
     """One hung fish, bunch of herbs, string of onions or gourd, its zero at the hook."""
     m = Mesh()
     with weave.seen(True):          # one model serves the rooms and the street
+        k = k % HARVEST["herb"] if kind == "herb" else k
         if kind == "herb" and k > 2:          # a long trailing bunch, and a short full one in seed
             p, L = V(0, 0, 0), (.66, .25)[k-3]
             craft.rope(m, [p, p-Z*.06], .006, REED, sides=3, tail=False)

@@ -616,7 +616,7 @@ def RoseHouse(r):
 
     d("StringsB", lambda: finery.strings(1.1, 4, 3), (-.22, -.80, 2.285), 0, "shells on their strings, from the beam over the shop")
     d("Niche", lambda: mason.aedicule(.60, 1.12, 1.05, .27, 0, .12), (-1.98, -.28, 0), W, "a niche off a villa's wall")
-    d("Torso", lambda: carved.figure(base.Mesh(), tall=.80, col=(.86, .82, .70)), (1.46, -.52, 0), -.05, "a small god that lost its head")
+    d("Torso", lambda: carved.figure(base.Mesh(), tall=.80, col=(.86, .82, .70)), (2.15, -.55, 0), -.05, "a small god that lost its head")
     d("CarpetE", lambda: finery.leant(1.06, .105), (1.72, -1.06, 0), E, "a carpet, rolled, by the post")
 
     def frames():
