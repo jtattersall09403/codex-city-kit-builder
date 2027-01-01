@@ -290,8 +290,10 @@ def plinth(w=1.24, d=1.14, height=.78, colour=.91):
         (.29,h-.23,"flutes"),(.32,h-.16,"mould"),(.45,h-.09,"knots"),
         (.46,h-.035,"plain"),(.51,h+.01,"mould")],24,col=colour)
     _calyx(m,0,h-.27,.293,.46,.235,16,colour)
-    slab(m,WORN,-w/2,-d/2,w/2,d/2,h,height,.027,colour,under=True)
-    _runner(m,-.094,.416,d,height,.43)
+    # The measured bearing includes the three millimetres of woven cloth.
+    stone=height-.003
+    slab(m,WORN,-w/2,-d/2,w/2,d/2,h,stone,.027,colour,under=True)
+    _runner(m,-.094,.416,d,stone,.43)
     m.solid((0,0,h/2),(.68,.68,h))
     m.solid((0,0,h+.075),(w,d,.15))
     return m

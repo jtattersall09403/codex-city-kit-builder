@@ -1,28 +1,22 @@
-# Ayleid kit · PR 26 · work in progress
+# Ayleid kit · PR 26 · paused
 
-Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
+Follow the owner’s [pause order](orders.md) of 1 January, 18:45Z. Resume only on a newer lead order. Check [PR 26](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) for comments beginning with `[lead]`. The lead merges. The only work branch is `kits/id-ayleid`. Read [requirements](requirements.md), [places](places.md), [kit use](../../../kits/ayleid-white/USE.md) and the [work log](work.md).
 
-**Review handover, 1 January.** All six scenes and all six rooms are included. [Visit Loriasel](../../../cities/show-ayleid/progress/loriasel.md). [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md) and [Vanua Nen](../../../cities/show-ayleid/progress/vanua.md). [Visit Gandranen](../../../cities/show-ayleid/progress/gandranen.md). [Visit Gemin](../../../cities/show-ayleid/progress/gemin.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where independent scores are short. The register stays in work.
+## Explorer and source
 
-The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `7bdaa86fa47941eec20ca21c22ccc8eab6c9cdce` and export `cad2bcb666b55b0cd45e976fa253eb1a1715ad72`. Pin the export with the script. The ordinary take command only follows the current export head.
+The lead took source `f6b472207ca9ee97725b7e6d504e3ae83383acd8` and export `2bb711f608f8f463d6ba11550e81fe3180e044a4` into Explorer. That pair verified all 1,421 files by hash, six scenes, six rooms and 14 door directions. The Gemin browser walk passed in both directions. Keep it for rollback. Read the pause comment for the latest source and export pins. All the geometry and art here are original. Use the held measurements in `kits/core/furnish`. The pack draws plain substitutes for held assets and loose goods. The game plugin resolves the recorded IDs against the owned assets.
 
-**Verified for review on 1 January, 17:35 UTC.** Source `f6b472207ca9ee97725b7e6d504e3ae83383acd8` and export `2bb711f608f8f463d6ba11550e81fe3180e044a4` matched all 1,421 files by hash on download. The 330 MB build was sent to the lead on PR 26. The current branch adds the occupied porch and cellar, clay pan repairs, Gemin slate and deposits, library slope, silver vessels and theatre verge. Use the matching published source until the next export.
+The last successful joint build produced 1240 models, 116 distant versions and 65 texture maps from 31 sheets. The worst view used 410,040 triangles, 47 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,779 built triangles and 5,043 for furnishings. All 1,004 exterior and 3,084 interior placements match the model set. All seven door pairs have reciprocal slots.
 
-**Prior review on 1 January, 15:16 UTC.** Source `fd82e65782a94bf5e64a57168593353181197c20` and export `ba4f81ba3dbc9e46f55f177ee3ee74ad18eef7b5` matched all 1,417 hashes on download. The 330 MB build was sent to the lead on PR 26. The pinned refresh exited successfully with 24 packs, six scenes, six rooms, 60 cameras and 14 door directions.
+## Source ahead of the published build
 
-The latest joint build produced 1240 models, 116 distant versions and 65 texture maps from 31 sheets. The worst view used 410,040 triangles, 47 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,779 built triangles and 5,043 for furnishings. All 1,004 exterior and 3,084 interior placements match the model set. All seven door pairs, 9,892 outdoor and 8,187 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The export that was running when the pause arrived stopped before writing models. The long `AyLipFigT0` had no structural surface for its distant model. The fix in `15c6fc3b5` splits both roof colonies at bare stretches. The geometry test confirms that each span is below 7 m and their combined triangles, UVs, colours and normals are identical. The table runner now also sits at the measured bearing. Both changes are unread. No new build was started after the order.
 
-Earlier routes, furnishings, water and pickup checks passed. The updated shared material check now requires hewn wood, a bare fibre declaration, shared roots and a shared hearth. The combined source now passes this material check. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
+The current Python source includes the occupied porch, carved arches, creek kitchen, cellar fittings and ford changes. Generated room records and profiles were returned to the verified export in `ef98eab66` because mixing a new room with the old placement list failed the manifest check. All placements now match. The unexported room records are preserved at `15c6fc3b5`. Recreate them from source using the commands below before any future export. Do not publish the existing Data folder under the newer source hash.
 
-The clean build and full test suite passed at 612cf7b2f after the ledge name correction. All 14 browser door directions passed across serial walks. Both library directions passed in Chromium on 127a6880d. The final refresh of 7cef6a1c5 verified both Gemin directions in Chromium with zero faults and produced 24 pack files, six scenes, six rooms and 60 cameras. On the 13:51 pair the packer accepted the visitor’s lamp in VaultsOfGemin and exited successfully. Both Gemin door directions passed in Chromium. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. See the tables below for outstanding inspections. The latest independent inspection table below includes views from the ongoing trials.
+## Independent study readings
 
-**1 January 01:26 UTC.** Both Gandranen spaces passed the earlier study comparison at 2,560 px. The subsequent individual inspections below found further work. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The verified build is posted above.
-
-**14:01 UTC.** All 211 stock tests passed on the new source. The published pair has five physical findings addressed in this source, and two underwater reports now cleared by the shared diving check. On the updated checker the two inaccessible vault backs in BookTunnels no longer register as stair crossings.
-
-## Independent readings
-
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The nine dated passes stand under the 1 January order. Only Gemin, arches and ArchHouse still need study comparisons. Resolve physical faults across all spaces and inspect the spots that change.
+The whole and the mean of the counted squares must each reach 95. Nine spaces have dated passes. Leave them closed. The separate picture inspections further down are diagnostic and do not supersede those passes. The five earlier physical findings were addressed at their locations. Recheck the new layout report after the next export. The earlier page pictures are historical.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
@@ -34,16 +28,24 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
 | [BookTunnels](studies/close/BookTunnels.json) | 96 | 95.7 | All 18 views clear. Keep the vault grain, fallen blocks and bindings. The capitals, page tears and mushroom caps have minor regularities. |
-| [gemin](studies/close/gemin.json) | 93 | 91.82 | The shelf and wet ledges clear. Both returns show streaks in grazing light. Close the gap on the leaning bed. |
+| [gemin](studies/close/gemin.json) | 93 | 91.82 | The newer individual reading still finds streaks below the shelf and clipped roots. See the recovery notes below. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 95 | 95.83 | Passed both checks after the grip, rail and bed changes. The guide nicks and channel grain remain minor details. |
 | [arches](studies/close/arches.json) | 94 | 95.45 | All 24 individual pictures clear. The worn approach remains too regular. Improve the jointing of the bench shelf and the upper glazing. |
 | ArchHouse | — | — | 20 of 30 clear. Check the hearth, window hanging, cupboard racks, arch trim and sorting table against the current bearings. |
 
-The combined build includes the sixth crossing, new banks, revised pillar heads and seat roots, opened tomb footing, shared materials and ArchHouse hearth. The 22 bath views include two names for the same wide view. Keep one in the comparison. The latest joint build includes contact fixes, Gemin shelf, rain roots, new niche figures, silver work and coffer. The new rear column, shorter theatre roots and passage trials follow it. The last Gemin study reading preceded the trial shelf correction. Individual inspections below refer to the latest trials, which may run ahead of the published pair. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
+## Remaining work, worst first
 
-## Rebuild and draw
+The paused experiments are preserved in commit `82083514cad0cbd1abc840f6d6df582457f5e6e0` on this branch. Its immediate revert keeps these trials out of the production sources. When work is authorized again, inspect `git show 82083514c` and apply the desired changes with `git cherry-pick -n 82083514c` on a clean checkout. Rebuild the corresponding records before drawing. No scratch files are needed.
 
-From the repository root run `bash tools/codex_setup.sh` and use its final line in each shell. A bare paint command fills missing sheets. Explicit names repaint changed sheets in a reused cache.
+1. **Gemin outside**. The last whole comparison predates the recess and mineral changes. The later experiment has a separate own reading, 11 of 16 clear. The slope cuts through roots near the right shelf and exposes pegs. Seat each root on the exposed triangles, reproject the underside of the shelf, round the spur and break the flat face on the nearest cord. Merely adding chips and hanging branches left those defects. The trial narrows the horizontal foliage, limits stretched UVs and keeps the walk clear. It is unread against the whole study.
+2. **ArchHouse**. No complete study score yet. The source includes four cellar shelves with measured bearings. The 20 of 30 inspection used a preview missing the new sorting table entry. Its 0.50 m fallback suspended food under the 0.82 m board. Use the current made table for the render. The trial corrected this in a spot check, loaded the dish racks, shortened the skirting, shifted the window hanging and rail ends, changed the lime wash and added soot, split fire stones and tufted cushions. Unread as a full set. The trial furnishing check cleared 77 pieces and the route cleared 16 goods groups. Check the wall attachments and the seat wear first.
+3. **Arches outside**. The whole is one point short. C3 was 88. Extra chips made the straight pavement border more obvious. The unread trial staggers and bends the paving, rounds the gravel, beds silt into the real terrain, supports the shelf on bronze knees, varies roof repairs and seats the lattice. Tall ferns caused a 0.304 m step. Shortening only the new verge did not help. Reducing the older brake at the bend brought it to 0.287 m. The 74.7 m yard and 71.5 m home routes pass on both surfaces. Recheck the walk after any further planting.
+
+The last source also has targeted changes at the theatre verge, bath jar bearing and library slope. No fresh full reading is due on those accepted spaces. The Codex exemption in [codex.md](../codex.md) applies to cost reporting. The earlier builder’s recorded USD 11.12 remains unchanged. No shared component was outstanding at pause.
+
+## Reproduce after release from pause
+
+Run `bash tools/codex_setup.sh` at the repository root and run its last printed line in every new shell. Keep the original studies. Do not use Fal. Do not publish owned meshes, images or extracted shapes.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1
@@ -51,42 +53,27 @@ python kits/ayleid-white/sheets_ay.py
 python kits/ayleid-white/sheets_ay.py AyBark AyFlood AyWelk AyQuartz AyRain AyShed AyLocks AyWash AySlate AyChased
 python -m pytest -q tests/test_ayleid_stock.py
 cd cities/show-ayleid
-python plan.py
-python record.py theatre
-python route.py theatre
-python prove.py theatre --build
-export QUICK_OUT=/tmp/ayleid-review THREADS=3 SIZE=2560x1568 AO=1
-CLEAN=1 python quick_ay.py theatre outside in-the-fork at-the-bronze under-the-roots along-the-seats from-the-top-row at-the-broken-door from-the-stage at-the-socket inside-the-throat behind-the-quill at-the-crown at-the-pier-foot
-python quick_ay.py theatre inside among-the-keystones ascending-the-stair below-the-breach at-the-fallen-pier across-the-break at-the-vise before-the-witnesses hands-of-the-witness at-the-last-stone under-the-vault on-the-scree above-the-break the-split-yoke in-the-empty-ring
-```
-
-The drawer writes under `$QUICK_OUT/theatre`. CLEAN drops large held plant proxies for the architecture comparison. Use `python look.py theatre outside` and `python look.py theatre inside` for the regular views. Substitute another scene name and its own cameras for a different pair. At the root use `python tools/closeup.py --help` and the fresh-reader procedure in [studies](../../studies.md). Give the reader every relevant full render and the corresponding study. Open all six pairs, keep the tool's result in [studies.json](studies/studies.json) and use the same comparison folder for the next reading.
-
-## Earlier isolated builds and failures
-
-All 39 stock tests and the isolated theatre export passed. The trial produced 183 models, 16 distant versions, 16 sheets and 462 solids. The heaviest view had 411,464 triangles, 46 joined draws, 14 sheets and three lights. The theatre route is 57.9 m and the hall route 79.5 m. Their visible and solid clearances are 3.79 and 3.44 m outside, 2.35 and 2.95 m inside. All 3,705 outdoor and 1,845 indoor exported walk points passed. The checker still warns on subtracting two infinite ray distances where there is no ceiling. Furnishing checks passed for 41 hall pieces and five on stage. Moving the live stand inward failed the walk. Restoring it and widening the earlier gaps fixed that. The first root fan failed underfoot before fitting hulls along the runners. The export later counted palm fronds as stone. Giving the pure leaf cards the shared leaf shape name left all the solid wood and earth in the walk. The two ferns at the door are now 46 cm plant rows.
-
-The Aransel revision passed 50 stock tests, both furnishing checks (89 pieces inside and three outside), and 20 moving water rows. The first indoor furnishing run had twelve faults around stone fragments and accessory geometry. See the [work log](work.md). The first export stopped when the room placement record and the revised workshop differed. Run the same commands as for theatre with `sculptor` in its place, including `python record.py sculptor` before exporting. Omit camera names to render all the close views as well. The latest isolated export passed with 207 models, two distant versions, 18 sheets and 255 solids. The heaviest group of squares used 396,069 building and 5,037 furniture triangles, 31 joined draws, 14 sheets and two lights. All 1,934 outdoor and 2,378 indoor exported walk points passed. The 37.8 m outer route has 2.24 m drawn headroom and 8.36 m solid. The 107.8 m route below has 2.35 m drawn and 2.95 m solid. Two shifted stands hit the broken stones. Moved the loose fall and checked again. The knife was counted as building over the worktop. The goods check now verifies the visible pickup against the actual top. Keep its pickup reference linked to the goods row at intake, with the base weapon's handling and the place's soul trap effect.
-
-## Still owed
-
-The older review pictures predate this work. Do not use them as sign-off. Apply [water](../../water.md) to [the recorded basins](water.json), check movement and dry routes, and audit pickups using the measured stock in `kits/core/furnish`. Gandranen has 36 loose copies of 35 chosen titles. Eleven have individual measurements. Verify the other 24 against the owned assets because the viewer uses a generic book size. Review the yard and house volumes when reaching ArchHouse. Keep game files, their geometry and pictures private.
-
-When building the game plugin, resolve placed IDs against the owned assets. The silver garnet ring (`Skyrim.esm:0877AB`) hangs on the eye in BathHalls. The plugin still needs to give the Bather’s Ring its faster healing effect. Check that the knife can be picked up once, and test equipment, bodies, interactions, swimming and lighting in game. The browser walks cannot confirm these.
-
-After all six pairs pass, run from `cities/show-ayleid`:
-
-```bash
 names="theatre sculptor bath library gemin arches"
 python plan.py
-python profiles.py
 python record.py $names
+python profiles.py
 for scene in $names; do python route.py "$scene" || exit 1; done
 python export_ay.py $names
 python prove.py $names
+export QUICK_OUT=/tmp/ayleid-review THREADS=2 SIZE=2560x1568 AO=1 CLEAN=1 DRESSED=1
+python quick_ay.py gemin outside at-the-cleft under-the-slabs the-right-shelf root-hairs the-cords
+cd ../..
+python tools/register.py check ayleid-white --here
+python tools/loose.py check show-ayleid
+python tools/furnished.py check show-ayleid
+python tools/solved.py check show-ayleid
+python kits/core/lite/water.py check cities/show-ayleid/draft
+python tools/shared.py owed
+python tools/handover.py check show-ayleid
+python tools/main_check.py
 ```
 
-Refresh the register, proof counts, page pictures and [seen.json](../../../cities/show-ayleid/draft/seen.json) without erasing previous findings. At the root check `python tools/studied.py check show-ayleid`, `python tools/loose.py check show-ayleid`, `python tools/shared.py owed`, `python tools/explore.py show-ayleid --walk --pictures`, `python tools/handover.py check show-ayleid` and `python tools/main_check.py`. Verify the original model and texture manifest before `python tools/export.py push show-ayleid`. Record the matching source and export on PR 26 for each review delivery. Leave the lane open until cleared.
+Use [studies.md](../../studies.md) for independent readers. Use `tools/ownlook.py` for individual views and `tools/closeup.py` for paired sheets. Keep each verdict. Update the register, counts and camera evidence before publication. Pull before each push. Publish with `python tools/export.py push show-ayleid` on the clean pushed source, then verify with `python tools/export.py take show-ayleid "$(git rev-parse HEAD)" /tmp/ayleid-check/Data`. Send both pins to the lead.
 
 ## Separate inspections after 11:30 UTC
 
@@ -102,7 +89,7 @@ These are inspection records, including earlier results for spaces that have pas
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [arches](studies/own/arches.json) | 24 / 24 | 95 | Clear |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 11 / 16 | 89 | at the cleft, marks on the tread, the cords, the wash, leaning bed |
+| [gemin](studies/own/gemin.json) | 11 / 16 | 88 | the right shelf, root hairs, the crust, the cords, tilted courses |
 | [library](studies/own/library.json) | 19 / 25 | 85 | along the worn edge, from the split, over the key, the east return, the rib, where the rib fell |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
 | [theatre](studies/own/theatre.json) | 13 / 13 | 95 | Clear |
@@ -116,4 +103,4 @@ git fetch origin kits/id-ayleid:refs/remotes/origin/kits/id-ayleid
 git show origin/kits/id-ayleid:cities/show-ayleid/refresh.sh | bash
 ```
 
-To pin the 1 January delivery, use `bash -s -- 73c080bd929c6b5167682315469b641f4ed97096` at the end of the pipe. For packs without browser capture, use `PACK_ONLY=1 bash`. For files and hashes only, use `VERIFY_ONLY=1 bash`. The output includes the folder of the corresponding study scores and proofs. Read only the current close readings as scores.
+To pin the known Explorer build, replace the last command after the pipe with `PACK_ONLY=1 bash -s -- 2bb711f608f8f463d6ba11550e81fe3180e044a4`. Use `VERIFY_ONLY=1` for files and hashes alone.

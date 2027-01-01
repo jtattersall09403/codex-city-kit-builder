@@ -767,14 +767,14 @@
     "umpholo"
    ],
    "by": "Ayleid lane",
-   "updated": "2026-12-31",
+   "updated": "2027-01-01",
    "evidence": "docs/identities/ayleid/requirements.md",
    "branch": "kits/id-ayleid",
    "folders": [
     "kits/ayleid-white",
     "cities/show-ayleid"
    ],
-   "take": "Start with kits/ayleid-white/USE.md and the room groups in furnish.json. The six working plans are in cities/show-ayleid.",
+   "take": "Start with kits/ayleid-white/USE.md and the room groups in furnish.json. The six working plans are in cities/show-ayleid. See docs/identities/ayleid/handover.md for the verified export and newer source.",
    "pieces": "Three-metre wall bays, stairs, wells, curved seats, crystal fittings, ward stakes, paired rods, flower altars, book deposits, tactile galleries, frontier infill and household groups.",
    "models": 1240,
    "cost": "1240 models and 116 distant versions. Largest exterior view 410,040 triangles in 47 joined draws. 31 sheets."
