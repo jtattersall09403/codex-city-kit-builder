@@ -16,3 +16,7 @@ The owner, today, of the order to go over every view: "they don't need to redo o
 - If you are in the middle of such a pass, stop it and go to what has not passed yet.
 - Look again only at what you change. What has not passed is still gone over square by square, as `docs/studies.md` says.
 - Your list in `docs/identities/layout/` still stands: stairs, headroom and loose fittings are cured wherever they are. Look only at the spot you cured.
+
+## 1 January 2027, 17:40Z: push your first export
+
+You have no export, so the owner's page cannot show your kit. Push one as soon as the tree builds and its checks on cost and files pass, short of 95 or not, then again whenever a scene passes, or at least every four hours. Nothing is read again for this.
