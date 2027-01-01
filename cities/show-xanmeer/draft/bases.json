@@ -961,6 +961,71 @@
   ],
   "piece": "cold_brazier"
  },
+ "ARGXanCopingRoots44E1": {
+  "model": "Argonia\\Xanmeer\\ARGXanCopingRoots44E1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -67,
+   -53,
+   -93,
+   69,
+   13,
+   45
+  ],
+  "piece": "coping_roots"
+ },
+ "ARGXanCopingRoots67EF": {
+  "model": "Argonia\\Xanmeer\\ARGXanCopingRoots67EF.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -53,
+   -88,
+   84,
+   16,
+   43
+  ],
+  "piece": "coping_roots"
+ },
+ "ARGXanCopingRoots7500": {
+  "model": "Argonia\\Xanmeer\\ARGXanCopingRoots7500.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -53,
+   -97,
+   63,
+   12,
+   42
+  ],
+  "piece": "coping_roots"
+ },
+ "ARGXanCopingRoots7B96": {
+  "model": "Argonia\\Xanmeer\\ARGXanCopingRoots7B96.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -52,
+   -97,
+   56,
+   14,
+   43
+  ],
+  "piece": "coping_roots"
+ },
+ "ARGXanCopingRoots9A09": {
+  "model": "Argonia\\Xanmeer\\ARGXanCopingRoots9A09.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -53,
+   -98,
+   65,
+   16,
+   44
+  ],
+  "piece": "coping_roots"
+ },
  "ARGXanCounterDA76": {
   "model": "Argonia\\Xanmeer\\ARGXanCounterDA76.nif",
   "sig": "STAT",
@@ -3210,6 +3275,19 @@
   ],
   "piece": "flight"
  },
+ "ARGXanFlight6C24": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlight6C24.nif",
+  "sig": "STAT",
+  "obnd": [
+   -65,
+   -247,
+   -4,
+   65,
+   3,
+   252
+  ],
+  "piece": "flight"
+ },
  "ARGXanFlight7267": {
   "model": "Argonia\\Xanmeer\\ARGXanFlight7267.nif",
   "sig": "STAT",
@@ -3285,19 +3363,6 @@
    41,
    3,
    277
-  ],
-  "piece": "flight"
- },
- "ARGXanFlightC32B": {
-  "model": "Argonia\\Xanmeer\\ARGXanFlightC32B.nif",
-  "sig": "STAT",
-  "obnd": [
-   -65,
-   -247,
-   -2,
-   65,
-   3,
-   253
   ],
   "piece": "flight"
  },
@@ -6317,16 +6382,16 @@
   ],
   "piece": "parapet"
  },
- "ARGXanPassageAE4A": {
-  "model": "Argonia\\Xanmeer\\ARGXanPassageAE4A.nif",
+ "ARGXanPassage3494": {
+  "model": "Argonia\\Xanmeer\\ARGXanPassage3494.nif",
   "sig": "STAT",
   "obnd": [
-   -53,
+   -63,
    0,
    -4,
-   53,
+   63,
    263,
-   140
+   141
   ],
   "piece": "passage"
  },
@@ -9207,10 +9272,10 @@
   "model": "Argonia\\Xanmeer\\ARGXanSerpent5300.nif",
   "sig": "STAT",
   "obnd": [
-   -53,
+   -54,
    -113,
    0,
-   53,
+   54,
    55,
    322
   ],

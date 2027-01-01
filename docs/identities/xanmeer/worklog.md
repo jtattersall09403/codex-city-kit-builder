@@ -62,3 +62,4 @@
 - Seated each serpent tail in the plinth and shaft and mapped scales by shared vertices so adjacent triangles agree. Both pier variants produced finite data at 6860 triangles each.
 - The submerged passage scored 68 from below. Faced both corbels with worn overlapping stone, added a carved course and wore the stair by its tread centres. Two passage lengths built at 958 and 1408 triangles.
 - WaterHall records built with zero faults. Run the full writer as well because room records alone do not check packed models or their costs.
+- Full build wrote 1090 near models and 110 far models with 33 sheets, every space furnished without faults. The passage rose from 68 to 87, but the reverse faces of the jambs and floor joints are open. West ledge rose to 90. Three other views reached 95 or better. Hold closeup until ownlook clears.

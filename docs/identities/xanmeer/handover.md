@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall first repairs built with zero furnishing faults. Seven views in review. Full build in progress. No new pass yet.
+**In hand** — First full build passed. WaterHall ownlook still short. Next, close both passage reveals in halls.py and link the main root across the ledge in ruins.py and temple.py. Export remains at the inherited commit.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
