@@ -13,7 +13,7 @@ import numpy as np
 import shapely as sh
 
 STONES = np.array([(.70, .63, .52), (.56, .55, .52), (.45, .48, .50), (.62, .55, .43), (.40, .39, .37), (.52, .47, .40)])          # tan, grey, blue, brown, dark, earth
-EARTH, MOSS = (.20, .165, .115), np.array([.30, .36, .13])
+EARTH, MOSS = (.27, .225, .165), np.array([.30, .36, .13])
 
 
 def cells(region, size=.34, flat=1.15, unlike=.45, seed=0, wrap=None):
@@ -39,11 +39,11 @@ def _round(p, gap, corner):
     return max(sh.get_parts(q), key=lambda a: a.area) if not q.is_empty else None
 
 
-def over(m, region, f, mat, size=.34, flat=1.15, unlike=.45, gap=.035, deep=.075, proud=(.0, .045), dome=.5, lean=.06, worn=.5, colours=STONES, vary=.16, earth=EARTH, moss=.3, damp=None, tint=None, tile=2.6, seed=0, flip=False, wrap=None, edge=.012, bed=True, sides=9, pale=1.28):
+def over(m, region, f, mat, size=.34, flat=1.15, unlike=.45, gap=.035, deep=.075, proud=(.0, .045), dome=.5, lean=.06, worn=.5, colours=STONES, vary=.16, earth=EARTH, moss=.3, damp=None, tint=None, tile=2.6, seed=0, flip=False, wrap=None, edge=.012, bed=True, sides=9, pale=1.28, grit=0):
     """gap: the joint's width; deep: its depth. proud: how far the faces stand before the plan. dome: 0 a flat face, 1 a cobble. lean: how unevenly they lie. worn: how broken the corners are. moss: share of joints that are green; damp(P) -> 0 to 1 says where.
-    tint(P, s, v) -> shade over all of it. flip: seen from where they are looked at, s runs to the left (a wall seen from inside its ring). edge: how far stones keep from an opening's frame. bed: the earth behind them. sides: corners of a middling stone. pale: a shoulder rubbed bright."""
+    tint(P, s, v) -> shade over all of it. flip: seen from where they are looked at, s runs to the left (a wall seen from inside its ring). edge: how far stones keep from an opening's frame. bed: the earth behind them. sides: corners of a middling stone. pale: a shoulder rubbed bright. grit: pebbles and crumbs a square metre, lying in the earth between the stones."""
     g = np.random.default_rng([abs(int(seed)), 43]); way = -1. if flip else 1.; colours = np.asarray(colours, float); at = lambda s, v, d: np.asarray(f(s.ravel(), v.ravel(), d.ravel()), float).reshape(*s.shape, 3)
-    hold = region.buffer(-edge) if not wrap else region.buffer(0); sh.prepare(hold); A, B, UVs, Cs, Ns = [], [], [], [], []; region.bounds[0]
+    lie = []; hold = region.buffer(-edge) if not wrap else region.buffer(0); sh.prepare(hold); A, B, UVs, Cs, Ns = [], [], [], [], []; region.bounds[0]
     if wrap: hold = sh.union_all([sh.transform(hold, lambda X, o=o: X+[o*wrap, 0]) for o in (-1, 0, 1)]).buffer(.004)
     for p in cells(region, size, flat, unlike, seed, wrap):
         p = p if sh.contains_properly(hold, p) else max(sh.get_parts(p & hold), key=lambda a: a.area, default=None)
@@ -60,7 +60,7 @@ def over(m, region, f, mat, size=.34, flat=1.15, unlike=.45, gap=.035, deep=.075
         N = np.stack([outw*.9+nm*.25, outw*.62+nm*.75, outw*.22*dome+nm*1.]); nt = nm-(es*tip[0]+ev*tip[1]); N[2] += nt-nm; N = N+g.normal(0, .07, N.shape); N /= np.linalg.norm(N, axis=-1, keepdims=True); NM = nt/np.linalg.norm(nt)
         run = np.stack([O+D/far*(deep+h)*.8, S1, S2])-c; ca, sa = math.cos(turn), math.sin(turn); off = g.random(2)*7; rot = lambda Y: np.stack([Y[..., 0]*ca-Y[..., 1]*sa, Y[..., 0]*sa+Y[..., 1]*ca], -1)/tile+off; U = rot(run); UM = rot(mid-c)          # the sheet runs on down the side: nothing is drawn out
         col = colours[int(g.integers(len(colours)))]*(1+g.normal(0, vary))*(1+g.normal(0, .03, 3)); low = .5-.5*D[:, 1]/far[:, 0]
-        shade = np.stack([np.full(n, .16), .80*(pale-.28*low)*np.ones(n), 1.-.10*low]); C = shade[..., None]*col; C[0] = np.array(earth)*.8
+        shade = np.stack([np.full(n, .16), .80*(pale-.28*low)*np.ones(n), 1.-.10*low]); C = shade[..., None]*col; C[0] = np.array(earth)*.95
         nx = np.roll(np.arange(n), -1)
         for a, b in ((0, 1), (1, 2)):
             A.append(np.stack([X[a], X[a][nx], X[b][nx]], 1)); UVs.append(np.stack([U[a], U[a][nx], U[b][nx]], 1)); Cs.append(np.stack([C[a], C[a][nx], C[b][nx]], 1)); Ns.append(np.stack([N[a], N[a][nx], N[b][nx]], 1)); A.append(np.stack([X[a], X[b][nx], X[b]], 1)); UVs.append(np.stack([U[a], U[b][nx], U[b]], 1)); Cs.append(np.stack([C[a], C[b][nx], C[b]], 1)); Ns.append(np.stack([N[a], N[b][nx], N[b]], 1))
@@ -71,6 +71,7 @@ def over(m, region, f, mat, size=.34, flat=1.15, unlike=.45, gap=.035, deep=.075
     green = _green(X.reshape(-1, 3), moss, seed, damp)[:, None]*np.clip(1.15-C.reshape(-1, 3).mean(1, keepdims=True)*1.9, 0, 1); C = C.reshape(-1, 3); C = C*(1-green)+MOSS*green*.8
     if tint is not None: s, v = np.zeros(len(C)), X.reshape(-1, 3)[:, 2]; C = C*np.asarray(tint(X.reshape(-1, 3), s, v), float).reshape(len(C), -1)
     m.tris(mat, X, UV, np.clip(C.reshape(-1, 3, 3), 0, 1), N)
+    if grit: _grit(m, region, lie, f, mat, deep, grit, colours, tile, g)
     if bed: _bed(m, region, f, mat, -(deep-.012), earth, moss, damp, seed, flip, tile)
     return m
 
@@ -78,6 +79,17 @@ def over(m, region, f, mat, size=.34, flat=1.15, unlike=.45, gap=.035, deep=.075
 def _green(P, moss, seed, damp=None):
     w = np.sin(P @ [2.1, 1.3, .7]+seed)+np.sin(P @ [-1.1, 2.3, 1.9]+1.7*seed)+.8*np.sin(P @ [3.9, -2.7, 3.1]+.3*seed); k = np.clip(w*.30-.55+1.5*moss, 0, 1)*min(1., moss*3)
     return k if damp is None else np.clip(k*np.asarray(damp(P), float)*1.6, 0, 1)
+
+
+def _grit(m, region, lie, f, mat, deep, many, colours, tile, g):
+    """Pebbles and crumbs of stone in the joints, each five faces."""
+    x0, y0, x1, y1 = region.bounds; n = int(region.area*many*6); q = np.column_stack((g.uniform(x0, x1, n), g.uniform(y0, y1, n))); T = sh.STRtree(lie); on = np.zeros(n, bool); on[T.query(sh.points(q), predicate='intersects')[0]] = True; q = q[~on & sh.contains_xy(region, q[:, 0], q[:, 1])][:int(region.area*many)]; n = len(q)
+    if not n: return
+    r = .010+.030*g.beta(1.2, 3.5, n); A = np.arange(5)*math.tau/5+g.uniform(0, 6, (n, 1)); R = r[:, None]*g.uniform(.7, 1.25, (n, 5)); X = q[:, :1]+R*np.cos(A); Y = q[:, 1:]+R*np.sin(A); at = lambda s, v, d: np.asarray(f(s.ravel(), v.ravel(), d.ravel()), float).reshape(*s.shape, 3)
+    O, I, M = at(X, Y, np.full(X.shape, -deep)), at(q[:, :1]+.62*(X-q[:, :1]), q[:, 1:]+.62*(Y-q[:, 1:]), np.repeat((-deep+.014+r*.9)[:, None], 5, 1)), at(q[:, :1], q[:, 1:], (-deep+.014+r*1.1)[:, None]); c = colours[g.integers(len(colours), size=n)]*g.uniform(.75, 1.25, (n, 1)); j = [1, 2, 3, 4, 0]; W = np.concatenate([np.stack([O, O[:, j], I[:, j]], 2), np.stack([O, I[:, j], I], 2), np.stack([I, I[:, j], np.repeat(M, 5, 1)], 2)], 1).reshape(-1, 3, 3); C = np.repeat(c, 15, 0)[:, None]*np.ones((1, 3, 1))
+    N = np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0]); up = np.repeat((M[:, 0]-at(q[:, :1], q[:, 1:], np.full((n, 1), -deep))[:, 0]), 15, 0); back = np.einsum('ij,ij->i', N, up) < -1e-12
+    if back.mean() > .3: W = W[:, ::-1]; N = -N
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12); m.tris(mat, W, (W[..., :2]+W[..., 2:])/tile*2, np.clip(C, 0, 1), np.repeat(N[:, None], 3, 1))
 
 
 def _bed(m, region, f, mat, d, earth, moss, damp, seed, flip, tile):

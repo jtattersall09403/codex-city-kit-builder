@@ -44,3 +44,18 @@ The planted copper gutter (Myroleon), the cone of glazed shards (Shard Hills), t
 ## Who could borrow
 
 Any Black Marsh place with metal rope (`ko_metal.wire`, `tie`), hung decks (`deck`), fieldstone terraces, or roots and creepers on stone (`ko_green`). `ko_carve` gives a figure or a face for any people: change its head and its sheet.
+
+## The stone
+
+`skin(..., FIELD, near=...)`, `drum`, `wall`, `corbel` and `disc` lay it; `lite/fieldwall.py` makes it. Every stone within a player's reach is a body: nothing flat with a joint painted on it.
+
+| Where | `near` | What it is |
+|---|---|---|
+| a room's wall, a front beside a street | `True` | stones of .37 m, 11 corners, joints of 22 mm |
+| a narrow bent way | `"far"` | stones of .36 m, calmer: a tight bend shows their sides |
+| a vault over it | `"over"` | .44 m |
+| an outer wall, a tower | `"afar"` | .80 m, 7 corners |
+| one of many in a wide view | `False` | the painted sheet with single stones standing out |
+| a floor walked on | `disc(..., near="body")` | flags of .62 m sunk level in earth, moss and grit between |
+
+The lessons: stones unlike in size (`unlike=.4`), corners barely worn, joints narrow. Wide joints and round corners read as cobbles set in mud.

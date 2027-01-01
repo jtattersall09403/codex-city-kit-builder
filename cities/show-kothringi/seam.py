@@ -406,7 +406,7 @@ def rockroom():
     skin(m, ROCK, box(0, 0, L.length, V-.02), lambda s, v, d=0.: f(s, v, np.asarray(d)+.20*np.clip((4.9-np.asarray(v, float))/.7, 0, 1)), .62, flip=True, tint=shade, level=.75, near=False)          # behind the carved rock, for the slits at its edges
     rockwall.over(m, f, 0, L.length, ROCK, (0., 2.1), 12, col=.9, tint=lambda P_, s, v: np.clip(shade(P_, s, v)*1.25, 0, 1), inset=.11)
     K_ = Polygon(P)
-    skin(m, PAVE, K_.buffer(.35), lambda x, y: np.stack([x, y, 0*x], -1), 1.2, tint=lambda P_, s, z: .85+.12*wave(P_, 1.7, 3))
+    skin(m, PAVE, K_.buffer(.35), lambda x, y: np.stack([x, y, 0*x], -1), 1.2, tint=lambda P_, s, z: .85+.12*wave(P_, 1.7, 3), near="body", seed=4)
     m.hull([(x, y, z) for x, y in np.array(K_.buffer(.3).exterior.coords)[:-1] for z in (-.3, 0.)])
     n = 10
     for i in range(n):

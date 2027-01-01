@@ -531,7 +531,21 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/5-Hearth",
+   "id": "show-kothringi/HillHouse/5-WallFace",
+   "mesh": "ARGKoWallFace",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.939,
+    2.769,
+    1.05
+   ],
+   "yaw": -0.6109,
+   "scale": 1.0,
+   "section": "show-kothringi/HillHouse"
+  },
+  {
+   "id": "show-kothringi/HillHouse/6-Hearth",
    "mesh": "ARGKoHearth",
    "type": "STAT",
    "slot": null,
@@ -545,7 +559,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/6-DoorPlank",
+   "id": "show-kothringi/HillHouse/7-DoorPlank",
    "mesh": "ARGKoDoorPlank",
    "type": "DOOR",
    "slot": "show-kothringi/hill/house/in",
@@ -559,7 +573,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/7-ShelfC",
+   "id": "show-kothringi/HillHouse/8-ShelfC",
    "mesh": "ARGKoShelfC",
    "type": "STAT",
    "slot": null,
@@ -573,7 +587,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/8-Bunk",
+   "id": "show-kothringi/HillHouse/9-Bunk",
    "mesh": "ARGKoBunk",
    "type": "STAT",
    "slot": null,
@@ -587,7 +601,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/9-Bunk",
+   "id": "show-kothringi/HillHouse/10-Bunk",
    "mesh": "ARGKoBunk",
    "type": "STAT",
    "slot": null,
@@ -601,7 +615,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/10-HerbBunch0",
+   "id": "show-kothringi/HillHouse/11-HerbBunch0",
    "mesh": "ARGKoHerbBunch0",
    "type": "STAT",
    "slot": null,
@@ -615,7 +629,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/11-HerbBunch2",
+   "id": "show-kothringi/HillHouse/12-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -629,7 +643,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/12-HerbBunch0",
+   "id": "show-kothringi/HillHouse/13-HerbBunch0",
    "mesh": "ARGKoHerbBunch0",
    "type": "STAT",
    "slot": null,
@@ -643,7 +657,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/13-HerbBunch0",
+   "id": "show-kothringi/HillHouse/14-HerbBunch0",
    "mesh": "ARGKoHerbBunch0",
    "type": "STAT",
    "slot": null,
@@ -657,7 +671,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/14-HerbBunch1",
+   "id": "show-kothringi/HillHouse/15-HerbBunch1",
    "mesh": "ARGKoHerbBunch1",
    "type": "STAT",
    "slot": null,

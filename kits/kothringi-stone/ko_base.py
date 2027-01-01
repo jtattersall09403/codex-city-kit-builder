@@ -247,14 +247,14 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
                 S.append(w.reshape(-1, 2))
     if not S:
         return
-    if near == "body":                                       # where a player stands close: every stone a body of its own (lite/fieldwall.py)
+    if (mat == FIELD and near is not False or mat == PAVE and near in ("body", "far")) and RELIEF:          # every stone a body of its own (lite/fieldwall.py): smaller and finer where a player stands close, larger and plainer overhead and on outer walls
         def body(s, v, d=0.):
             s, v = np.asarray(s, float), np.asarray(v, float); e = .02; N = np.cross(np.asarray(f(s+e, v))-np.asarray(f(s-e, v)), np.asarray(f(s, v+e))-np.asarray(f(s, v-e))); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-12)
             return np.asarray(f(s, v))+N*(-1 if flip else 1)*np.asarray(d, float)[..., None]
-        k = dict(size=.62, flat=1., unlike=.34, gap=.040, deep=.062, proud=(-.026, -.014), dome=.06, lean=.010, moss=.5, earth=(.15, .125, .085), sides=10, pale=1.1) if mat == PAVE else dict(size=.37, flat=1.05, gap=.022, moss=.22, sides=11, unlike=.40)
-        fieldwall.over(m, region, body, STONE, seed=seed, flip=flip, wrap=wrap, tint=(lambda P, s, v: tint(P, s, v)*np.asarray(col)) if tint is not None else None, **k)
+        k = dict(size=.62 if near == "body" else .85, flat=1., unlike=.34, gap=.040, deep=.062, proud=(-.026, -.014), dome=.06, lean=.010, moss=.26, earth=(.17, .135, .095), sides=10 if near == "body" else 8, pale=1.1, grit=14 if near == "body" else 0) if mat == PAVE else dict(dict(flat=1.05, unlike=.40, moss=.22), **{"far": dict(size=.36, sides=8, gap=.020, deep=.045, proud=(.0, .022), lean=.030), "over": dict(size=.44, sides=7, gap=.024, deep=.045, proud=(.0, .020), lean=.025), "afar": dict(size=.80, sides=7, gap=.040, unlike=.45)}.get(near, dict(size=.37, sides=11, gap=.022)))
+        fieldwall.over(m, region, body, STONE, seed=seed, flip=flip, wrap=wrap, tint=(lambda P, s, v: np.asarray(tint(P, s, v), float).reshape(len(P), -1)*np.asarray(col, float)) if tint is not None else None, **k)
         return
-    if mat in (FIELD, ROCK) and near is not False and RELIEF:
+    if mat == ROCK and near is not False and RELIEF:
         x0, z0, x1, z1 = region.bounds
         up = near is True and z1 > HIGH+.5 and abs(float(np.asarray(f(np.array((x0+x1)/2), np.array(HIGH))).ravel()[2])-HIGH) < .05      # its second measure is height: what stands over a walker's head is laid coarser
         for near_, part, free in ((True, region & box(x0-1, z0-1, x1+1, HIGH+.05), (HIGH+.05,)), ("far", region & box(x0-1, HIGH-.05, x1+1, z1+1), (HIGH-.05,))) if up else ((near, region, ()),):

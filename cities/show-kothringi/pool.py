@@ -112,7 +112,7 @@ def quay():
     g = np.random.default_rng(4)
     f = lambda s, r: np.stack([r*np.cos(s/RQ), r*np.sin(s/RQ), 3.02+0*s], -1)
     from ko_base import box
-    skin(m, PAVE, box(0, RQ+.45, 15*D*RQ, RQ+3.2), f, 1.3, flip=True, tint=lambda P, s, z: .86+.12*wave(P, 1.8, 3))
+    skin(m, PAVE, box(0, RQ+.45, 15*D*RQ, RQ+3.2), f, 1.3, flip=True, tint=lambda P, s, z: .86+.12*wave(P, 1.8, 3), near="far")
     m.hull([(q*math.cos(a), q*math.sin(a), z) for a in (0, 7.5*D, 15*D) for q in (RQ, RQ+3.3) for z in (2.2, 3.02)])
     if True:
         craft.member(m, (RQ+.42, .3, 2.7), (RQ+.36, .3, 3.72), .20, .20, TIMBER, "beam0", arris=.03)
@@ -346,7 +346,7 @@ def yards(S):
 
 
 def inner(name, r, holes, seed, rise, glass=()):
-    piece(name+"In", lambda: K.drum(r, 2.6, holes=holes, side="in", seed=seed, moss=0, lime=1.95, glass=glass).add(K.disc(Mesh(), r+.12, 0, seed=seed)), big=True)
+    piece(name+"In", lambda: K.drum(r, 2.6, holes=holes, side="in", seed=seed, moss=0, lime=1.95, glass=glass).add(K.disc(Mesh(), r+.12, 0, seed=seed, near="body")), big=True)
     piece(name+"Roof", lambda: K.dome(r+1.05, 2.52, rise, seed=seed, stock=NEW, knot=False, beam=r+.02), big=True)
 
 

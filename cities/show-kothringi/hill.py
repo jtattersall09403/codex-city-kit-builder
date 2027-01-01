@@ -116,7 +116,7 @@ def models():
         piece(f"Wire{i}", lambda i=i: wires(i), big=True)
     G_ = lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0])
     arc = lambda r, a0, a1, n=9: [(r*math.cos(a*D), r*math.sin(a*D)) for a in np.linspace(a0, a1, n)]
-    piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 2.6, G_, 2, ragged=.5, size=(.48, .385)))
+    piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 2.6, G_, 2, ragged=.5, size=(.57, .47)))
     piece("WayStreet", lambda: K.way([(0, -25.4), (1.0, -22.6), (5.5, -19.6), (10, -16.8), (12.9, -13.6)], 2.5, G_, 3, size=(.56, .46)))
     piece("WayHouses", lambda: K.way(arc(17.1, -86, -196, 14), 1.9, G_, 4, ragged=.45, size=(.64, .53)))
     piece("WayTop", lambda: K.way([(9.6, -9.6), (6.2, -9.4), (2.2, -8.8), (0, -7.4)], 2.3, G_, 5))
@@ -135,7 +135,7 @@ def models():
         X.foot(m, [((RG+.62)*math.cos(a*D), (RG+.62)*math.sin(a*D)) for a in np.linspace(.6, 14.4, 7)], 31, z=lambda x, y: .42, big=.24)
         return m
     piece("GateRingG", ringgreen, big=True)
-    piece("GateRing", lambda: K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 1.9+.34*np.round(1.5*np.sin(np.asarray(a)*.9)), seed=5, moss=.6, cap=True))
+    piece("GateRing", lambda: K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 1.9+.34*np.round(1.5*np.sin(np.asarray(a)*.9)), seed=5, moss=.6, cap=True, near=(False, False)))
     piece("GateRingLow", lambda: K.drum(RG-.45, 1.6, .8, a0=0, a1=15, top=lambda a: np.maximum(.5, 1.5-.10*np.asarray(a)), seed=6, moss=.7, cap=True, near=(False, False)))
     for i, (h, c) in enumerate(((3.4, "tri0"), (2.9, None), (3.8, "ring1"), (2.5, "wave0"))):
         piece(f"Menhir{i}", lambda h=h, c=c, i=i: K.menhir(h, 1.05, .6, i+2, (.12*(i-1), .1), c))
@@ -285,12 +285,12 @@ def house(S):
     piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=[*HOUSE, dict(a=122, w=.40, h=.62, z=1.12)], side="in", seed=31, moss=.05, near=("afar", "body"), glass=[(-74, -42, 1.1, 2.1, 26, 8)]).add(K.disc(Mesh(), 3.45, 0, seed=8, near="body")), big=True)
     piece("HouseRoof", lambda: K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, knot=False, beam=3.34), big=True)
     piece("HouseDress", lambda: housedress(), big=True)
-    piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))
+    piece("WallFace", lambda: V.face_stone(.62, "long", .25, 6)); piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))
     R = Space(S, "HillHouse", "A house with its table laid", "one round room under a sound thatch, supper on the table and two of the family in their beds since the Flu", "home", "the dead family", ambient=.045)
     for k in ("HouseIn", "HouseRoof", "HouseDress"):
         R.put(k)
     R.put("BenchA"); R.put("Idol", 3.42*math.cos(122*D), 3.42*math.sin(122*D), 1.12, 122*D-math.pi/2, "a singer in her niche")
-    R.put("Hearth", 0, .55, 0, .3)
+    R.put("WallFace", 3.38*math.cos(55*D), 3.38*math.sin(55*D), 1.05, 55*D-math.pi/2, "a face of somebody's dead, let into the wall"); R.put("Hearth", 0, .55, 0, .3)
     R.door("house/in", 0, -3.55, 0, 90, 1.05, 2.1, "hill", "out to the street", leaf="DoorPlank", partner="hill/house/out")
     R.put("ShelfC", 0, 0, 0, 90*D, "stone shelves")
     R.round("Bunk", 2.86, 0, 0, "a stone bunk")
@@ -336,7 +336,11 @@ def idol():
 def housedress():
     """What five hundred years have hung in the house: roots through the hole, herbs gone to straw, a child's chimes; and the day over the hole."""
     m = Mesh()
-    L.hanging(m, [(.35, 2.0, 5.3), (-.5, 2.2, 5.2), (.9, 1.6, 5.4), (.1, 2.9, 4.5)], (.9, 2.3), .024, 5, 7)
+    L.hanging(m, [(.35, 2.0, 5.3), (-.5, 2.2, 5.2), (.9, 1.6, 5.4), (.1, 2.9, 4.5)], (.9, 2.3), .040, 5, 7)
+    for i, (a_, q_) in enumerate(((.3, .5), (1.5, .75), (2.6, .55), (3.8, .8), (5.1, .6))):          # the great ones fork as they come down through the hole
+        b_ = np.array([.15+q_*math.cos(a_), 2.05+q_*math.sin(a_)*.8, 5.25]); tip = [b_+[.10*math.sin(3*t+i), .10*math.cos(2*t+i), -1.9*t] for t in (0, .35, .7, 1.)]
+        L.limb(m, tip, .050, .008, i+5, 7, (1., .92, .76))
+        for k_, t in ((1, .55), (2, .50), (2, .34)): L.limb(m, [tip[k_], tip[k_]+[.16*math.cos(a_+k_*2.1+t*9), .16*math.sin(a_+k_*2.1+t*9), -.5*t], tip[k_]+[.22*math.cos(a_+k_*2.1+t*9), .22*math.sin(a_+k_*2.1+t*9), -1.15*t]], .020, .004, i*3+k_, 5, (1., .92, .76))
     f = lambda s, z: np.stack([s, 1.9+(z-1.2), 6.0-.25*(z-1.2)], -1)
     X.day(m, f, 3.4, 3.0, 0., 0.)
     X.litter(m, (.2, .6, .012), 3.6, 3.4, 110, 3); X.litter(m, (0, -2.2, .012), 2.0, 1.6, 40, 4)

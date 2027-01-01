@@ -120,7 +120,7 @@ def models():
     piece("Rack", lambda: G.rack(1.7))
     piece("HearthPot", lambda: G.hearth(.7, 3, True))
     def tombdome():
-        m = K.drum(2.9, 2.35, .5, holes=[dict(a=-90, w=1.2, h=2.05)], side="in", seed=9, moss=.03).add(K.corbel(2.9, 2.35, 1.85, 9, side="in", seed=3)).add(K.string(2.9, 2.36, 4)).add(K.disc(Mesh(), 3.1, 0, seed=4))
+        m = K.drum(2.9, 2.35, .5, holes=[dict(a=-90, w=1.2, h=2.05)], side="in", seed=9, moss=.03).add(K.corbel(2.9, 2.35, 1.85, 9, side="in", seed=3)).add(K.string(2.9, 2.36, 4)).add(K.disc(Mesh(), 3.1, 0, seed=4, near="body"))
         for z, n, dip in ((2.62, 10, .16), (3.22, 8, .14)):          # glass strung on cord from peg to peg round the rings, like a night sky
             q = 2.9*math.sqrt(max(0, 1-((z-2.35)/1.85*.985)**2.1))-.05; A = np.linspace(0, math.tau, n+1)
             for i, (a, b) in enumerate(zip(A, A[1:])):

@@ -113,9 +113,9 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
         return c
     run = max(1, round((hi-lo)/4.))*4./(hi-lo) if full else 1.      # the picture closes on itself: no seam where the ring does
     if side != "in":
-        skin(m, mat, region, fo, .8, tint=shade, proud=proud, seed=seed, grain=run, near=near[0])
+        skin(m, mat, region, fo, .8, tint=shade, proud=proud, seed=seed, grain=run, near=near[0], wrap=hi-lo if full and near[0] else None)
     if side != "out" and not lime:
-        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud, seed=seed+1, grain=run, near=near[1], wrap=hi-lo if full and near[1] == "body" else None)
+        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud, seed=seed+1, grain=run, near=near[1], wrap=hi-lo if full and near[1] else None)
     if side != "out" and lime:                               # lime to a man's height and over, its edge brushed by hand; the old stone bare above it
         X = np.linspace(lo, hi, 60)
         Y = np.minimum(lime+.09*np.sin(X*1.1+seed)+.05*np.sin(X*3.7), h-.05)
@@ -321,7 +321,7 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
             n_ = max(1, round(float(np.linalg.norm(np.diff(up_, axis=0), axis=1).sum())/.40))
             for q in np.array_split(np.arange(4), 4):        # a quarter at a time, so the bundles follow the round
                 u0, u1 = q[0]/4, (q[0]+1)/4
-                cover.soffit(m, lambda u, t, u0=u0: f(u0+(u-.0)*.25, t), lambda u, t, u0=u0: nn(u0+u*.25, t), UNDER, np.linspace(0, 1, n_+1), col=(.92, .88, .80) if st is NEW else (.62, .60, .56), seed=seed+k*4+int(q[0]), loose=1.6, sheaf=.27, hang=.055, belly=.062, lip=.075)
+                cover.soffit(m, lambda u, t, u0=u0: f(u0+(u-.0)*.25, t), lambda u, t, u0=u0: nn(u0+u*.25, t), UNDER, np.linspace(0, 1, n_+1), col=(.92, .88, .80) if st is NEW else (.62, .60, .56), seed=seed+k*4+int(q[0]), loose=.6, sheaf=.22, step=.055, hang=.012, belly=.055, rolls=.8, age=.35 if st is NEW else .9)
             return
         if not fine:                                         # a roof that nobody comes near
             from lite import reed

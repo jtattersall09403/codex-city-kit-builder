@@ -18,7 +18,14 @@ from lite.hand import smooth
 def hearth(r=.62, seed=0, pot=False, cold=False):
     """A round hearth of set stones in the middle of a floor, a bed of ash in it; pot: a copper crane over it with a chain's hook at (0, 0, 1.02). Its fire is at z = .10."""
     m, g = Mesh(), np.random.default_rng(seed)
-    fires.fire(m, (0, 0, 0), r*.74, COAL, TIMBER, seed=seed, lit=not cold, logs=3 if cold else 5)
+    if not cold: fires.fire(m, (0, 0, 0), r*.74, COAL, TIMBER, seed=seed, logs=5)
+    else:                                                    # five hundred years cold: a slumped heap of grey ash, charcoal in it, two ends of burnt logs
+        T_, A_ = np.linspace(0, 1, 7), np.linspace(0, math.tau, 25); X_ = np.array([[(t*r*.95*math.cos(a), t*r*.95*math.sin(a), 0) for a in A_] for t in T_]); X_[..., 2] = .012+.105*(1-T_[:, None]**2)**1.5+(.022*wave(X_, .16, seed)+.012*wave(X_, .06, seed+2))*(1-T_[:, None]**4)
+        m.grid(CLAY, X_, X_[..., :2]*2.3, (np.array([.40, .39, .37])*(1+.35*wave(X_, .13, seed+4))[..., None]).clip(.12, .62), True, back=True)
+        for i in range(34):
+            a, q, s = g.uniform(0, math.tau), r*.80*math.sqrt(g.random()), g.uniform(.018, .046); fires.lump(m, (q*math.cos(a), q*math.sin(a), .012+.105*max(0, 1-(q/(r*.95))**2)**1.5+s*.2), (s*1.4, s, s*.8), STONE, None, g, np.array([.11, .105, .10])*g.uniform(.6, 1.6), 5, .8)
+        for a, l in ((.5, .44), (2.9, .36), (4.4, .30)):
+            d_ = np.array([math.cos(a), math.sin(a), 0]); craft_root(m, smooth(np.array([d_*.07+[0, 0, .15], d_*(.07+l*.5)+[0, 0, .12], d_*(.07+l)+[0, 0, .085]]), 2), .030, .046, TIMBER, "beam0", None, .17, seed=seed+int(a*3), sides=8)
     k = round(math.tau*(r+.03)/.30); C, K_ = [], []          # a ring of fieldstones as big as a head, each against the next, blackened toward the fire
     for i in range(k):
         a, w = (i+g.uniform(-.10, .10))*math.tau/k, math.tau*(r+.03)/k; h_, q = g.uniform(.19, .27), r+.03+g.uniform(-.02, .03)

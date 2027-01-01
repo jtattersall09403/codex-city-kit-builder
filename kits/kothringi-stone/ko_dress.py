@@ -427,11 +427,10 @@ def litter(m, at, w, l, n=80, seed=0):
                 e = g.uniform(.012, .034)
                 stones(m, [cuboid(tuple(p-[0, 0, .012]), (e*1.6, e*1.1, e), a)], STONE, g.uniform(.5, .85), .01, .004, g)
             continue
-        u0, v0, u1, v1 = C_[i % 2]
-        d, e = np.array([math.cos(a), math.sin(a), 0])*k*1.25, np.array([-math.sin(a), math.cos(a), 0])*k*g.uniform(.55, .9)
-        cu, cv, q = u0+(u1-u0)*g.uniform(.34, .66), 1-(v0+(v1-v0)*g.uniform(.34, .66)), .022
-        P = np.array([[p-d, p-e*.9+[0, 0, g.uniform(.004, .02)]], [p+e*.9+[0, 0, g.uniform(.004, .02)], p+d+[0, 0, g.uniform(0, .03)]]])
-        m.grid(LEAF, P, np.array([[(cu-q, cv-q), (cu+q, cv-q)], [(cu-q, cv+q), (cu+q, cv+q)]]), np.array(((1., .40, .30), (.72, .26, .22), (1., .56, .30), (.85, .30, .24))[int(g.integers(4))])*g.uniform(.45, .95))
+        d, e = np.array([math.cos(a), math.sin(a), 0])*k*1.25, np.array([-math.sin(a), math.cos(a), 0])*k*g.uniform(.45, .75); up, curl = np.array([0, 0, 1.]), g.uniform(.15, .55)*k          # a dead leaf: pointed, its edges curled up from the rib, brown through and through
+        T_ = (-1., -.35, .35, 1.); W_ = (.0, .92, .80, .0); c = np.array(((.42, .22, .11), (.27, .15, .085), (.50, .32, .14), (.33, .16, .09))[int(g.integers(4))])*g.uniform(.7, 1.2)
+        rib = [p+d*t+up*curl*.5*t*t for t in T_]; L_, R_ = ([p+d*t+s_*e*w_+up*(curl*(.5*t*t+1.0*w_*g.uniform(.4, 1.2))) for t, w_ in zip(T_, W_)] for s_ in (-1, 1)); P = np.array([L_, rib, R_])
+        m.grid(CLAY, P, P[..., :2]*3, np.array([.8, 1.15, .8])[:, None, None]*c*np.ones((3, 4, 3)), True); m.grid(CLAY, P-[0, 0, .001], P[..., :2]*3, c*.7, True, back=True)
 
 
 def foot(m, line, seed=0, each=1.3, wide=.45, z=None, big=.26):
