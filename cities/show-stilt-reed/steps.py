@@ -82,7 +82,7 @@ def build():
     s.put("ColFallen", lambda: old.column(3.6, .30, fallen=True, tide=9), (-12., -10.5, g(-12, -10.5)), .4, "a fallen column")
     s.put("LampStone", lambda: old.lampstone(1.5), (3.9, -12.6, g(4, -12)), 0, "a drowned lamp of the old street")
     s.light("steps/drownlamp", (3.9, -12.6, g(4, -12)+1.2), (.45, .95, .85), 5., .9, "the drowned lamp")
-    s.put("TotemHist", lambda: bone.totem(3.0, .22, COAST, "stake", 3), (4.2, -9.2, ZH-1.2), 0, "a grave-stake at the square's corner")
+    s.put("TotemHist", lambda: bone.totem(ZH+1.8-g(4.2, -9.2)+.3, .22, COAST, "stake", 3), (4.2, -9.2, g(4.2, -9.2)-.3), 0, "a grave-stake at the square's corner")
     import extra
     extra.steps(s, g)
     base.jungle(s, ground, [(-14, -26, 18, 21)], 12, mid=(0, 14), near=12., trees=110, low=130)

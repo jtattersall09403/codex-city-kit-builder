@@ -158,7 +158,8 @@ def villa(w=7.2, l=9.6, foot=-3.6, heads=(1.6, 2.4, 1.0, .4), doors=(), wins=(),
         for k in range(int(min(h0, 7.)/.42)):          # the corner's own stones, long and short by turns
             z = foot+.42*k
             if z > -1.3 or k == 0:
-                mason.stone(m, (a[0], a[1], z), ((.74, .56)[(k+i) % 2], (.56, .74)[(k+i) % 2], .42 if z > -1.3 else 2.2), 0, 0, STONE, lambda P: _weather(P, tide+.1), seed*90+i*20+k, .025)
+                hi = .42 if z > -1.3 else 2.2
+                mason.dressed(m, (a[0], a[1], z+hi/2), (1, 0, 0), (0, 1, 0), Z, ((.74, .56)[(k+i) % 2], (.56, .74)[(k+i) % 2], hi-.008), col=lambda P: _weather(P, tide+.1), seed=seed*90+i*20+k, rough=.022, n=3)
         for z in (-.62,):          # a string course where the storeys met
             u = V(*(np.array(b)-a)/L, 0)
             n = V(u[1], -u[0], 0)
@@ -221,7 +222,8 @@ def column(high=3.6, r=.26, broken=False, fallen=False, foot=-.4, tide=None, see
             z += h
         if not broken:
             craft.turned(m, (0, 0, z), Z, [(0, r*.9), (.05, r*1.0), (.16, r*1.35), (.22, r*1.4)], st, "all", sides=14, col=1.)
-            m.box(WHITE, (0, 0, z+.22), (r*3, r*3, .14))
+            for k, (q, h, d) in enumerate(((2.86, .085, .215), (3.10, .075, .298))):          # its slab, in two beds
+                mason.dressed(m, (.008*k, -.01*k, z+d+h/2), (1, 0, 0), (0, 1, 0), Z, (r*q, r*q, h), col=(1.5, 1.42, 1.28), seed=seed*7+k, n=5, rough=.035, round_=16., back=True)
         m.hull([V(x, y, h) for x in (-r, r) for y in (-r, r) for h in (foot, z)])
     else:
         x = 0.
