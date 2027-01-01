@@ -223,7 +223,7 @@ def harbour(s, g):
     s.put("Y_CoilQ", lambda: hang.coil(.36, 6, .03, 5), (X0+8.4, -2.9, QZ), 0, "a mooring cable")
     for i in range(5):
         x = X0+BAYW*i
-        s.put(f"Y_Weed{i % 2}", lambda i=i: hang.roots(3.4, 22, 1.0, i+60), (x+2.4, -.12, QZ-.10 if i > 1 else RZ-.35), 0, f"weed and roots on the brick {i}")
+        s.put(f"Y_Weed{i % 2}", lambda i=i: shore.wallroots(3.4, 20, .9, i+60, lambda x: .15 if abs(x) < 1.35 else 0.), (x+2.4, 0, QZ-.12 if i > 1 else RZ-.35), 0, f"weed and roots on the brick {i}")
     s.put("Y_StepsV", lambda: old.waterstair(1.5, QZ-.02, -3.), (-12.6, -2.45, 0), 0, "steps from the landing down into the water")
 
     def rig(h, lean, yaw):          # the stays of a mast, with a net of ratlines on two of them
@@ -245,8 +245,8 @@ def harbour(s, g):
     s.put("Y_CasesW2", lambda: fittings.cases([(0, 0, 0, 0, (.95, .62, .60)), (.98, .02, 0, -.05, (.8, .58, .48))], 15), (-6.9, -.52, QZ), 0, "cases by the last door")
     s.put("Y_JarsW", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, ("ware0", "ware1")[k % 2], .74-.10*(k % 2), .25, lid=WOOD, seed=k+13), ((0, .55, .28)[k], (0, .05, -.45)[k], 0)) for k in range(3)]), (-3.9, -.55, QZ), 0, "oil jars, sealed")
     s.put("Y_NetW", lambda: shore.netpile(1.3, .8, .40, 6), (-8.2, -.85, QZ), .1, "a net on the landing")
-    s.put("Y_BarrelQ", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), (-14.9, -.75, QZ), 0, "a barrel on the landing")
-    s.put("Y_BarrelQ", None, (-14.2, -.60, QZ), 1.1, "a second barrel")
+    s.put("Y_BarrelQ", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), (-16.05, -.62, QZ), 0, "a barrel on the landing")
+    s.put("Y_BarrelQ", None, (-15.34, -.58, QZ), 1.1, "a second barrel, clear of the vault's door")
     s.put("Y_BalesW", lambda: base.many([lambda m, k=k: m.add(soiled(hang.bale(.8, .5, .44, k+11)), ((0, .88, .42)[k], 0, (0, 0, .45)[k]), .05*k) for k in range(3)]), (-9.4, -.62, QZ), 0, "bales for the hoist")
     for i in (2, 3, 4):
         s.plant("fern", (X0+BAYW*i+.55, -.16, RZ-.22), .7, "it has rooted in the brick", i*1.3)
@@ -333,7 +333,7 @@ def harbour(s, g):
         s.put("Y_Camp", lambda: shore.campfire(.55, 1), (x, y, g(x, y)), i*2., f"a fire on the shore {i}")
     for i, (x, y, a_) in enumerate(((12.0, 3.6, .2), (16.4, -3.6, 1.), (13.0, -2.0, 2.))):
         s.put("Y_CasesF", lambda: fittings.cases([(0, 0, 0, .1, (.9, .58, .44)), (.95, .12, 0, -.3, (.7, .5, .38)), (.35, .05, .52, .15, (.8, .55, .42))], 21), (x, y, g(x, y)-.02), a_, f"cases above the tide {i}")
-    for i, (x, y) in enumerate(((X0+10.3, -.62), (X0+12.9, -.75), (X0+15.9, -.60), (X0+22.9, -.62), (X0+1.0, -.7))):          # more of what a quay is for
+    for i, (x, y) in enumerate(((X0+15.9, -.60), (X0+22.9, -.62))):          # more of what a quay is for
         s.put("Y_BarrelQ", None, (x, y, QZ), i*1.4, f"a barrel against the wall {i}")
     for i, (x, y) in enumerate(((X0+17.1, -.62), (X0+20.0, -.6))):
         s.put("Y_JarsW", None, (x, y, QZ), 1.+i, f"more oil jars {i}")
@@ -351,13 +351,14 @@ def gallery(s, g):
         s.put("Y_GrowthB", lambda: shore.tideweed(.158, .34, 3), (x, y, 0), i*2., f"weed and shell on the landing's piles {i}")
     s.put("Y_WatchFire", lambda: burnt.firebasket(1.15, .40), (B*2.5+.75, -.35, F+3*U+2.62), 0, "the watch's fire, in a basket under the roof")
     for i, x in enumerate((B*1.2, B*2.5, B*3.8)):
+        s.put("Y_LampCord", lambda: hang.cords(.90), (x, .3, F+3*U-.47), 0, f"its cord, from the rafters {i}")
         s.put("Y_LampTop", lambda: gear.lamp(BURNER, "rope", drop=.35), (x, .3, F+3*U-.42), 0, f"a lamp in the third gallery {i}")
 
     # the water's edge: rushes that stand in clumps on their own mud, sticks the flood left, pads on the still water
     spots = ((-6.3, -16.4), (-4.4, -17.3), (-1.2, -16.8), (1.1, -17.9), (.9, -15.9), (6.6, -16.5), (8.2, -17.6), (10.6, -16.6), (12.9, -17.4), (15.2, -16.5), (17.3, -17.0))
     for i, (x, y) in enumerate(spots):
         s.put(f"Y_Tussock{i % 3}", lambda i=i: riverside.tussock((1.15, .9, 1.3)[i % 3], i), (x, y, max(g(x, y), -.12)), i*2.1, f"a tussock at the water {i}")
-        for k in range(1+i % 2):
+        for k in range(i % 2):
             a = i*1.9+k*2.1
             s.plant("reed", (x+.22*math.cos(a), y+.22*math.sin(a), max(g(x, y), -.12)+.03), (1.75, 1.35, 2.1)[(i+k) % 3], "rushes at the water's edge", a)
     for i, (x, y, h) in enumerate(((-3.0, -18.4, .30), (-5.6, -18.2, .26), (-.3, -19.0, .24), (9.6, -18.8, .30), (11.6, -18.6, .26), (7.4, -19.2, .22), (13.8, -19.0, .28))):
@@ -373,6 +374,23 @@ def gallery(s, g):
         s.put(f"Y_Snag{i % 2}", lambda i=i: shore.snag((3.4, 2.6)[i % 2], (.13, .10)[i % 2], i % 2), (x, y, .02), a, f"a drowned tree {i}")
     for i, (x0, x1) in enumerate(((-8., -3.), (-3., 2.), (4.6, 10.), (10., 16.))):
         s.put(f"Y_Wrack{i}", lambda x0=x0, x1=x1, i=i: shore.wrack([(x, -16.15+.25*math.sin(x)) for x in np.linspace(x0, x1, 7)], 1.5, i, 40, 46, 60, g), (0, 0, 0), 0, f"what the flood left under the stakes {i}")
+
+    def worn():          # the landing's tread: boards the fire never had, each its own length and colour, gaps that show the dark
+        m = Mesh()
+        q = np.random.default_rng(91)
+        y = -.05
+        while y > -5.62:
+            w = q.uniform(.17, .29)
+            z = .782+q.uniform(-.006, .012)
+            l, r = -.98-q.uniform(-.05, .13), .98+q.uniform(-.05, .13)
+            c = np.array([.66, .47, .33])*q.choice([.55, .8, 1., 1.2])*q.uniform(.9, 1.1)
+            craft.member(m, V(l, y-w/2, z), V(r, y-w/2+q.uniform(-.012, .012), z+q.uniform(-.008, .008)), w-.020, .045, WOOD, works.BOARDS[int(q.integers(4))], arris=.007, col=c, seed=int(q.integers(999)))
+            for x in (-.72, .72):
+                craft.turned(m, V(x+q.uniform(-.02, .02), y-w/2+q.uniform(-.03, .03), z+.021), Z, [(0, .013), (.005, .008)], IRON, "bar", sides=5, col=.6)
+            y -= w
+        m.solid((0, -2.8, .78), (1.9, 5.6, .06))
+        return m
+    s.put("Y_Tread", worn, (3.2, -14.6, 0), 0, "the landing's boards")
     s.put("Y_Chimney", lambda: burnt.chimney(6.6, 1.05), (B*5+.3+2.95, -4.2, g(15., -4.2)), .06, "the forge's chimney, of the mine's own brick", kind="building")
 
     def lit():          # a reed blind with a fire behind it: somebody is at home
@@ -392,10 +410,10 @@ def gallery(s, g):
     # the watch over the street: a roof on posts above the third gallery, its ladder, and ladders from floor to floor
     for i, (x, lv) in enumerate(((B*.75, 0), (B*1.9, 0), (B*2.9, 0), (B*1.2, 1), (B*2.3, 1), (B*3.0, 1))):          # what hangs in the street: food, tools, line
         s.put(f"Y_Street{i % 3}", lambda i=i: hang.line(1.5, (["herb", "gourd", "onion"], ["fish", "herb", "fish"], ["onion", "gourd", "herb", "joint"])[i % 3], 9, i+50), (x, -.55 if i % 2 else .55, F+lv*U+2.02), .1*i, f"food hung up in the street {i}")
-        s.put(f"Y_StreetCord{i % 3}", lambda: hang.cords(.34, 1.3), (x, -.55 if i % 2 else .55, F+lv*U+2.02), .1*i, f"its cords {i}")
+        s.put(f"Y_StreetCord{i % 3}", lambda: hang.cords(.56, 1.3), (x, -.55 if i % 2 else .55, F+lv*U+2.02), .1*i, f"its cords {i}")
     for i, x in enumerate((B*1.75, B*3.35)):
         s.put("Y_StreetTools", lambda: hang.tools(1.0, 9, ("tongs", "saw", "mallet", "adze", "tongs")), (x, 1.12, F+1.72), 0, f"tools on the street's wall {i}")
-        s.put("Y_StreetCoil", lambda: hang.hung_coil(.20, 6, .016, .8, 19), (x+.95, 1.12, F+1.62), 0, f"a line on its peg {i}")
+        s.put("Y_StreetCoil", lambda: hang.hung_coil(.20, 6, .016, .8, 19), (x+.95, (1.395, 1.17)[i], F+1.62), 0, f"a line on its peg {i}")
     for i, (x, y) in enumerate(((-2.5, -2.5), (2.5, -2.5), (2.5, 2.5), (-2.5, 2.5))):
         s.put("Y_Footing", lambda: base.many([lambda m: [m.box("SrBrick", (0, 0, -2.2), (.85, .85, 2.25), col=(.42, .38, .36)), m.box("SrWhite", (0, 0, .03), (.70, .70, .14), col=.55), m.solid((0, 0, -1.0), (.85, .85, 2.3))]]), (9.6+x, -9.0+y, g(9.6, -5.5)), i*math.pi/2, f"footing of the headframe {i}")
     s.put("Y_ShaftDeck", lambda: frame.ring(2.45, 4.0, BURNER, seed=61, edge=False), (9.6, -9.0, g(9.6, -5.5)+.10), 0, "boards laid round the shaft's mouth")
@@ -403,12 +421,15 @@ def gallery(s, g):
         s.put("Y_StreetBench", lambda: gear.seat(1.7, .34, .44, BURNER, "plank"), (x, .92, F), a_, f"a bench along the street {i}")
     s.put("Y_StreetBale", lambda: base.many([lambda m, k=k: m.add(hang.bale(.75, .5, .42, k+61), ((0, .82, .4)[k], 0, (0, 0, .43)[k]), .05*k) for k in range(3)]), (B*4.45, .85, F), 0, "bales at the street's end")
     s.put("Y_StreetCloth", lambda: hang.hanging(1.3, 1.6, "blood", 1.7, 63), (B*4.95, 0, F+2.05), -math.pi/2, "a cloth over the street's end")
-    s.put("Y_WatchDeck", lambda: frame.deck(4.8, 3.0, who=BURNER, edges="nesw", gaps=[("s", 3.4, 4.6)], seed=31), (B*2.5, .1, F+3*U+.80), 0, "the floor of the street's watch")
+    s.put("Y_WatchDeck", lambda: frame.deck(4.8, 3.0, hole=(-1.0, -1.32, .0, -.34), who=BURNER, edges="nesw", seed=31), (B*2.5, .1, F+3*U+.80), 0, "the floor of the street's watch")
     s.put("Y_WatchLegs", lambda: frame.piles([(B*2.5+x, .1+y) for x in (-2.2, 2.2) for y in (-1.3, 1.3)], F+3*U-.1, BURNER, -9., top=F+3*U+.55, brace=False, r=.10), (0, 0, 0), 0, "its legs")
     s.put("Y_Watch", lambda: house.shelter(4.0, 2.5, 2.1, BURNER, "flare", 33, 1.1), (B*2.5, .15, F+3*U+.80), 0, "the watch, under a roof of tarred reed", kind="building")
-    s.put("Y_WatchLamp", lambda: gear.lamp(BURNER, "rope", drop=.35), (B*2.5, .1, F+3*U+2.9), 0, "the watch's lamp")
-    s.put("Y_LadA", lambda: works.ladder(U, WOOD, REED, past=.8), (B*3.3, -1.75, F+U), 0, "a ladder up the street's face")
-    s.put("Y_LadB", lambda: works.ladder(U+.8, WOOD, REED, past=.8), (B*2.5+1.6, -1.75, F+2*U), 0, "the watch's ladder")
+    s.put("Y_WatchLamp", lambda: gear.lamp(BURNER, "rope", drop=.35), (B*2.5+.9, .1, F+3*U+3.5), 0, "the watch's lamp")
+    s.put("Y_WatchCord", lambda: hang.cords(1.25), (B*2.5+.9, .1, F+3*U+3.45), 0, "its cord, from the watch's ridge")
+    s.put("Y_LadA", lambda: works.ladder(U, WOOD, REED, past=.8), (B*1.5, -1.56, F+U), 0, "a ladder up the street's face")
+    s.put("Y_LadStage", lambda: frame.deck(1.8, 1.4, who=BURNER, edges="esw", seed=37), (B*1.5, -2.2, F+U-.01), 0, "the stage the ladder stands on")
+    s.put("Y_LadLegs", lambda: frame.piles([(B*1.5+x, -2.8) for x in (-.8, .8)], g, BURNER, -9., top=F+U-.26, r=.09), (0, 0, 0), 0, "its legs")
+    s.put("Y_LadB", lambda: works.ladder(U+.8, WOOD, REED, lean=.05, past=.8), (B*2.5-.5, -.19, F+2*U), 0, "the watch's ladder")
     s.put("Y_ClothA", lambda: hang.hanging(.9, 1.7, "blood", 1.9, 30), (B*1., -1.62, F+2*U+1.95), 0, "red cloth on the third gallery")
     s.put("Y_ClothB", lambda: hang.hanging(.9, 1.7, "blood", 1.6, 31), (B*4., -1.62, F+2*U+1.95), 0, "red cloth on the third gallery, east")
 

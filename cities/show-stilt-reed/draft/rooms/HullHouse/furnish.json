@@ -17,25 +17,28 @@
   "ARGSrdDHullHouseBagB": "dressing, part of the building: a bag of floats 5, tied, sewn or pegged where it is",
   "ARGSrdDHullHouseStove": "dressing, part of the building: the ship's galley hearth, bricked in again 6, tied, sewn or pegged where it is",
   "ARGSrdDHullHouseWash": "dressing, part of the building: washing over the stove's warmth 7, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseNetA": "dressing, part of the building: the long net, hauled up out of the way with its corks in it 8, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseOnions": "dressing, part of the building: onions and fish, out of the rats' reach 9, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseWashCords": "dressing, part of the building: the cords it hangs by, from her ribs 8, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseNetA": "dressing, part of the building: the long net, hauled up out of the way with its corks in it 9, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseOnions": "dressing, part of the building: onions and fish, out of the rats' reach 10, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 1, tied, sewn or pegged where it is",
   "ARGSrdHungGourd1": "dressing, part of the building: gourd 3, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCurtain": "dressing, part of the building: sailcloth between the berth and the bow 10, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCurtain2": "dressing, part of the building: the same 11, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseBlank": "dressing, part of the building: the hauler's blanket 12, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseMatA": "dressing, part of the building: a mat 13, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseMatCobbles": "dressing, part of the building: a floor of beach stones where sparks fall 14, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseMatCrumbs": "dressing, part of the building: what falls from a basket of kindling 15, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseMatB": "dressing, part of the building: a mat 16, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCoilA": "dressing, part of the building: hauling cable, by the chest 17, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCoilT": "dressing, part of the building: the line that is being spliced 18, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCoilU": "dressing, part of the building: cable under the table 19, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseHanks": "dressing, part of the building: small stuff, made up 20, tied, sewn or pegged where it is",
-  "ARGSrdDHullHousePort": "dressing, part of the building: a round light from her stern 21, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseBulkhead": "dressing, part of the building: her bow boarded off, with the shelves her master had 22, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseLady": "dressing, part of the building: her figurehead, brought in out of the rain 23, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseBoat": "dressing, part of the building: floats 24, tied, sewn or pegged where it is"
+  "ARGSrdDHullHouseOnionCords": "dressing, part of the building: its cords 11, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCurtain": "dressing, part of the building: sailcloth between the berth and the bow 12, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCurtain2": "dressing, part of the building: the same 13, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBlank": "dressing, part of the building: the hauler's blanket 14, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatA": "dressing, part of the building: a mat 15, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatCobbles": "dressing, part of the building: a floor of beach stones where sparks fall 16, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatCrumbs": "dressing, part of the building: what falls from a basket of kindling 17, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatB": "dressing, part of the building: a mat 18, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCoilA": "dressing, part of the building: hauling cable, by the chest 19, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCoilT": "dressing, part of the building: the line that is being spliced 20, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCoilU": "dressing, part of the building: cable under the table 21, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseHanks": "dressing, part of the building: small stuff, made up 22, tied, sewn or pegged where it is",
+  "ARGSrdDHullHousePort": "dressing, part of the building: a round light from her stern 23, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBulkhead": "dressing, part of the building: her bow boarded off, with the shelves her master had 24, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseLady": "dressing, part of the building: her figurehead, brought in out of the rain 25, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBoat": "dressing, part of the building: floats 26, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseFloatCords": "dressing, part of the building: their cords 27, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -157,16 +160,16 @@
    "piece": "rope coil",
    "role": "store",
    "put": {
-    "at": "chest",
+    "at": "net-bed",
     "side": "front",
     "gap": 0.1
    },
    "why": "hauling line",
    "pose": [
-    -0.75,
-    -1.151,
+    3.339,
+    -1.434,
     0.0,
-    3.142
+    0.05
    ],
    "form": "ware:RopeCoil"
   },
@@ -316,6 +319,34 @@
     "ArgonianLakeHouse.esl:00000C"
    ],
    "why": "what they eat from, kept warm"
+  },
+  {
+   "id": "stove-pots-goods",
+   "role": "goods",
+   "put": {
+    "on": "stove-pots"
+   },
+   "goods": "kitchen",
+   "owner": "the haulers' family",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:1AD5D1"
+   ],
+   "why": "the pot that is never quite empty"
+  },
+  {
+   "id": "stove-ledge-goods",
+   "role": "goods",
+   "put": {
+    "on": "stove-ledge"
+   },
+   "goods": "kitchen",
+   "owner": "the haulers' family",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0318FA"
+   ],
+   "why": "the fish pan"
   },
   {
    "id": "bow-low-goods",

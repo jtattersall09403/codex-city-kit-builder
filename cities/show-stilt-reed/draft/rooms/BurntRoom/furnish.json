@@ -123,25 +123,6 @@
    "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
-   "id": "board",
-   "piece": "smith's tool board",
-   "role": "dressing",
-   "put": {
-    "hung": "e",
-    "in": "zone:A",
-    "along": 0.52,
-    "height": 1.55
-   },
-   "why": "tongs and wedges",
-   "pose": [
-    2.26,
-    -0.938,
-    1.242,
-    4.712
-   ],
-   "form": "ArgoniaOwn.esp:0F70F2"
-  },
-  {
    "id": "wood",
    "piece": "short firewood",
    "role": "store",

@@ -55,7 +55,11 @@ def build():
         if i % 2 == 0: s.light(f"harbour/lampstone{i}", (X0+BAYW*i, -1.3, -2.1), (.50, .95, .85), 2.4, 1.1, "the lamp stone")
     s.put("BenchFloor", lambda: old.bench(1.9, 1, shrine=True), (-8.5, -5.8, -3.0), .3, "bench and shrine on the harbour floor")
     s.put("BenchFloor2", lambda: old.bench(1.9, 2), (-13.5, -6.6, -3.0), -.2, "a bench on the harbour floor")
-    s.put("StairRoof", lambda: frame.stair(3.2, 3.2, 1.2, ARCHON, "n"), (X0-3.4, -1.2, QZ), 0, "stair to the roof road")
+    s.put("StairRoof", lambda: frame.stair(4.0, 4.0, 1.2, ARCHON, "ns"), (X0-4.2, -1.2, QZ), 0, "stair to the roof road, as high as its parapet")
+    s.put("StairHead", lambda: frame.deck(1.3, 2.6, who=ARCHON, edges="es", seed=12), (X0+.45, -.5, QZ+4.0), 0, "the stair's head, over the parapet")
+    s.put("StairHeadRail", lambda: [m := Mesh(), frame.rail(m, [(-.56, -.55), (-.56, .75)], ARCHON, seed=4)][0], (X0+.45, 0, QZ+4.0), 0, "its rail to the west")
+    s.put("StairHeadLegs", lambda: frame.piles([(X0-.05, -1.65), (X0+.95, -1.65)], QZ-.1, ARCHON, -9., top=QZ+3.74, r=.09), (0, 0, 0), 0, "its legs on the quay")
+    s.put("StairDown", lambda: frame.stair(QZ+4.0-RZ, .9, 1.1, ARCHON, ""), (X0+.45, .8+.9, RZ), -math.pi/2, "steps down to the roof road")
     s.put("DeckStair", lambda: frame.deck(2.4, 2.4, who=ARCHON, edges="ws", seed=8), (X0-4.6, -1.2, QZ), 0, "landing of the roof stair")
     s.put("DeckStair2", lambda: frame.deck(2.4, 4.2, who=ARCHON, edges="", seed=9), (X0-4.6, -4.4, QZ), 0, "the quay's timber end")
     s.put("QuayEnd", lambda: handworn.rebrick(old.quay(4.8, 4.2, QZ, rings=False)), (X0-4.8+.0, 0, -.02), 0, "quay, its west end")
@@ -246,7 +250,7 @@ def east(s, g):
             ("PlinthRow", lambda: old.column(1.0, .34, True, seed=11), 20.0, -2.2, 0, 0, "the stump of a white column")):
         s.put(key, make, (px, py, g(px, py)+dz), a, what)
     for i, (px, py, r) in enumerate(((22.6, -1.4, 0), (30.6, .4, 1), (31.5, 12.0, 2))):
-        s.put(f"Embers{i}", lambda i=i: peat_bank(i), (px, py, g(px, py)-.05), r, f"a bank of peat on fire {i}")
+        s.put(f"Embers{i}", lambda i=i: peat_bank(i) if i else shore.campfire(.9, 3), (px, py, g(px, py)-.05), r, f"a bank of peat on fire {i}")
         if i % 2 == 0: s.light(f"harbour/embers{i}", (px, py, g(px, py)+.8), (1., .36, .12), 6., 1.3, "the burning peat")
     for i, (px, py, k) in enumerate(((24.4, 2.6, 1), (27.4, -3.4, 2), (31.0, 5.4, 1), (20.6, -4.4, 0))):
         s.put(f"ColH{k}", lambda k=k: old.column((3.0, 2.2, 4.4)[k], .32, k != 2, seed=k+5), (px, py, g(px, py)), i, f"a white column {i}")

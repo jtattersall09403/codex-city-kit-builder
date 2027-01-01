@@ -54,9 +54,10 @@ def panel(m, a, b, z0, high, seed=0, broken=0., gap=True):
     m.solid((*(a+b)/2, z0+high/2), (L, .12, high), math.atan2(u[1], u[0]))
 
 
-def gallery(levels=1, sides=("panel", "panel"), ends=(None, None), floor=True, roof=True, seed=0, doors=(None, None), last=True, inside=False):
+def gallery(levels=1, sides=("panel", "panel"), ends=(None, None), floor=True, roof=True, seed=0, doors=(None, None), last=True, inside=False, gates=()):
     """A bay of gallery along x from 0 to BAY, levels high. sides: what closes the south and north sides of each level: panel, rail, plank or None (open). ends: the same for the ends.
-    doors: a door's middle along the side, or None. roof: tarred reed over the top bay. last: with the timber set at its far end too."""
+    doors: a door's middle along the side, or None. roof: tarred reed over the top bay. last: with the timber set at its far end too.
+    gates: (level, middle) of each gap left in the south rail for a ladder. roof="eave": only the south edge of the thatch, where a floor above covers the rest and a ladder goes up through it."""
     m = Mesh()
     import house
     for k in range(levels):
@@ -73,7 +74,7 @@ def gallery(levels=1, sides=("panel", "panel"), ends=(None, None), floor=True, r
             a, b = ((.12, y), (BAY-.12, y)) if s < 0 else ((BAY-.12, y), (.12, y))
             if what == "rail":
                 import frame as f
-                f.rail(m, [(*a, z), (*b, z)], BURNER, seed=seed+k)
+                f.rail(m, [(*a, z), (*b, z)], BURNER, seed=seed+k, gaps=[(c-.12-.40, c-.12+.40) for q, c in gates if q == k] if s < 0 else ())
             elif what in ("panel", "plank"):
                 runs = [(a, b)]
                 if d is not None and k == 0:
@@ -104,7 +105,8 @@ def gallery(levels=1, sides=("panel", "panel"), ends=(None, None), floor=True, r
         for x in (0., BAY):
             prop(m, V(x, -DEEP/2-.45, z+.02), V(x, DEEP/2+.35, z+.62), .16, seed+int(x))
             prop(m, V(x, DEEP/2-.1, z-.2), V(x, DEEP/2-.1, z+.5), .16, seed+5)
-        S = lambda u, t: V(-.06+(BAY+.12)*u, -DEEP/2-.62+(DEEP+1.1)*t, z+.08+.62*t)
+        far = .17 if roof == "eave" else 1.
+        S = lambda u, t: V(-.06+(BAY+.12)*u, -DEEP/2-.62+(DEEP+1.1)*t*far, z+.08+.62*t*far)
         cover.thatch(m, S, REED, course=.95, sheaf=.8, thick=.12, col=np.asarray(BURNER.tint)*.72, seed=seed)
         m.hull([S(u, t)+Z*d for u in (0, 1) for t in (0, 1) for d in (-.02, .12)])
     else:
@@ -302,7 +304,7 @@ def headframe(high=6.0, w=2.6, seed=0):
         a = k*math.pi/3
         for y in (-.09, .09):
             craft.member(m, c+V(.10*math.cos(a), y, .10*math.sin(a)), c+V(.54*math.cos(a), y, .54*math.sin(a)), .07, .045, DARK, "beam1", arris=0, col=.75, up=(0, 1, 0))
-    craft.chain(m, [c+V(.54*math.cos(a), 0, .54*math.sin(a)) for a in np.linspace(math.pi, 0, 9)]+[c+V(.54, 0, -.5), V(.30, 0, high-.25)], RUSTY, "bar", .20, .034, col=(1., .84, .72))
+    craft.chain(m, [c+V(.54*math.cos(a), 0, .54*math.sin(a)) for a in np.linspace(math.pi, 0, 9)]+[c+V(.54, 0, -.5), V(.54, 0, high-.16)], RUSTY, "bar", .20, .034, col=(1., .84, .72))
     craft.pin(m, V(0, -.3, high+.62), V(0, .3, high+.62), .04, IRON, "bar")
     for s in (-1, 1):
         prop(m, V(-.3, s*.24, high+.1), V(0, s*.24, high+.68), .12, 3)

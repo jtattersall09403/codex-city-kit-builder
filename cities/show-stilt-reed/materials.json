@@ -80,6 +80,9 @@
  "SrEmber": {
   "by": "embers.embers"
  },
+ "SrCoals": {
+  "by": "embers.embers"
+ },
  "strips": {
   "kits/argonian-stilt-reed/burnt.py": {
    "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
@@ -91,5 +94,8 @@
  },
  "SrQuay": {
   "by": "masonry.stone"
+ },
+ "SrRiver": {
+  "by": "wild.river_stone"
  }
 }

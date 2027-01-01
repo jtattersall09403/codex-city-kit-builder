@@ -13,11 +13,11 @@ import weave
 from stock import *  # noqa: F403
 from stock import GOODS, REED, WOOD, YARN, Mesh, V, Z, chance, craft, math, mesh, np, unit, works
 from lite import drape
-from sheets import masonry, metal, net, weathered
+from sheets import embers, masonry, metal, net, weathered, wild
 
 # ------------------------------------------------------------------------------------------------- sheets
-OLD = masonry.Stone(base=(118, 62, 46), pale=(150, 104, 82), joint=(126, 112, 90), others=(((134, 74, 52), .30), ((98, 54, 44), .25), ((78, 50, 45), .10), ((146, 94, 70), .12)), grain="rock_01",
-                    high=(.146, .164), long=(.43, .51), chips=.75, pits=1., tool="none", vary=.5, deep=.020, corner=.022, gap=.030, crooked=.0055, belly=.005, rough=.006, flush=.18, stain=.55, seed=51)          # painted at twice its size: 2 metres of wall
+OLD = masonry.Stone(base=(112, 60, 45), pale=(132, 88, 70), joint=(146, 134, 114), others=(((122, 68, 50), .28), ((98, 54, 44), .22), ((80, 50, 44), .07)), grain="rock_01",
+                    high=(.146, .164), long=(.43, .51), chips=.75, pits=1., tool="none", vary=.35, deep=.020, corner=.022, gap=.044, crooked=.0055, belly=.005, rough=.006, flush=.18, stain=.55, seed=51)          # painted at twice its size: 2 metres of wall
 
 
 # the harbour's brick: one fire, one clay, its age in the joints and not in the colour of each brick
@@ -41,16 +41,19 @@ def dim(m, k, only=None):
 
 
 stock.PAINT.update({
+    "SrRiver": (wild.river_stone, 2.),
     "SrQuay": (lambda: masonry.stone(QUAY, 2048), 4.),
     "SrChar": (weathered.scorched, 2.),
     "SrBlind": (weathered.blind, 1.),
     "SrHearth": (lambda: masonry.stone(OLD, 2048), 2.),
     "SrRust": (lambda: metal.metal(metal.Metal(base=(58, 50, 47), bright=(112, 98, 90), skin=(40, 33, 31), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.58, gloss=.42, seed=33)), metal.METRES),
     "SrNet": (lambda: net.net(1024, twine=(150, 126, 86)), 1.),
-    "SrFlake": (weathered.flaked, 2.)})
+    "SrFlake": (weathered.flaked, 2.),
+    "SrCoals": (lambda: embers.embers(seed=8, heat=.56, ash=.35), 1.)})
+stock.LOOKS["SrCoals"] = dict(gloss=10, spec=.05, glow=.9)
 stock.SIZE.update(SrHearth=2048, SrBlind=2048, SrQuay=2048)
-stock.LOOKS.update({"SrQuay": dict(gloss=24, spec=.22), "SrBlind": dict(gloss=20, spec=.2, solid="wood"), "SrHearth": dict(gloss=22, spec=.16), "SrRust": dict(gloss=44, spec=.45), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrFlake": dict(gloss=18, spec=.15, solid="wood", cutout=True)})
-stock.mesh.TILE.update({"SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRust": .5, "SrNet": 1., "SrFlake": 2.})
+stock.LOOKS.update({"SrRiver": dict(gloss=30, spec=.25), "SrQuay": dict(gloss=24, spec=.22), "SrBlind": dict(gloss=20, spec=.2, solid="wood"), "SrHearth": dict(gloss=22, spec=.16), "SrRust": dict(gloss=44, spec=.45), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrFlake": dict(gloss=18, spec=.15, solid="wood", cutout=True)})
+stock.mesh.TILE.update({"SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRiver": 2., "SrRust": .5, "SrNet": 1., "SrFlake": 2.})
 RUSTY = craft.Stock("SrRust", {k: (a+.004, b-.004) for k, (a, b) in metal.ROWS.items()}, metal.METRES, "iron", whole=metal.EDGED)
 
 
@@ -137,7 +140,7 @@ def cobbles(w=1.2, d=.5, seed=0, size=.17, col=(.50, .46, .42), litter=True):
     box = shapely.box(-w/2, -d/2, w/2, d/2)
     edge = shapely.Polygon([(w/2*(1+.06*math.sin(5*a+seed))*max(-1, min(1, 1.25*math.cos(a))), d/2*(1+.08*math.sin(7*a+seed))*max(-1, min(1, 1.25*math.sin(a)))) for a in np.linspace(0, math.tau, 40, endpoint=False)]).buffer(0)
     lie = [V(x, y, .004) for x, y in np.array(shapely.orient_polygons(edge).exterior.coords)[:-1]]
-    m.poly("SrClay", lie, [(p[0]/4+.3, p[1]/4+.6) for p in lie], (.34, .29, .26))
+    m.poly("SrRiver", lie, [(p[0]/4+.3, p[1]/4+.6) for p in lie], (.30, .29, .27))
     for i, c in enumerate(shapely.get_parts(shapely.voronoi_polygons(shapely.MultiPoint(pts), extend_to=box))):
         c = c.intersection(edge).buffer(-.022).buffer(.012, quad_segs=2).simplify(.005)
         if c.is_empty or c.geom_type != "Polygon" or c.area < .0035:
@@ -223,7 +226,7 @@ def netsack(r=.2, h=.6, seed=0, full=.75, neck=.16, floats=4, col=(1., .94, .82)
             craft.turned(m, p, Z, [(0, .004), (.006, .030), (.030, .052), (.058, .050), (.084, .024), (.090, .004)], GOODS, "glaze" if "glaze" in GOODS.rows else "sack", 10, (.34, .56, .44))
         else:
             f = unit(g.normal(0, 1, 3))
-            craft.turned(m, p, f, [(0, .018), (.006, .042), (.050, .046), (.060, .020)], CORK, "all", 9, np.array([1., .82, .58])*g.uniform(.7, 1.))
+            craft.turned(m, p, f, [(0, .018), (.006, .042), (.050, .046), (.060, .020)], CORK, "all", 9, np.array([.62, .54, .42])*g.uniform(.5, 1.))
     if spread is None:
         craft.rope(m, [V(0, 0, .0), V(.004, 0, -neck*.5), V(0, 0, -neck-h*.05)], .009, REED, sides=5, tail=False, col=.9)
         craft.bind(m, (0, 0, -neck-h*.035), Z, r*.085, 4, REED, .008, sides=7)
@@ -234,7 +237,7 @@ def netsack(r=.2, h=.6, seed=0, full=.75, neck=.16, floats=4, col=(1., .94, .82)
     return m
 
 
-def onions(m, p, n=11, r=.036, seed=0, col=(1., .62, .36)):
+def onions(m, p, n=11, r=.036, seed=0, col=(.98, .78, .56)):
     """A plait of straw from p down with onions tied round it, each with its neck, its ribs and its root. 80 triangles an onion."""
     g = np.random.default_rng([68, seed])
     p = V(*p)
@@ -276,7 +279,7 @@ def curtain(w=1., h=1.75, cover=.55, seed=0, col=SAIL, patches=8, rail=True):
     dirt = 1-.42*np.clip((T-.62)/.38, 0, 1)[:, None]*(1+.35*np.sin(U*17+ph[0])*np.sin(U*7+ph[1]))[None]-.12*np.exp(-(T/.08)**2)[:, None]
     blot = 1-.20*np.clip(np.sin(U[None]*9+4*T[:, None]+ph[2])*np.sin(6*T[:, None]-3*U[None]+ph[3]), 0, 1)
     cloths = np.where((U*L/.34).astype(int) % 2, 1., .90)[None]
-    drape._lay(m, P, YARN, "linen", col, (0, -1, 0), two=True, shade=dirt*blot*cloths)
+    drape._lay(m, P, YARN, "linen", col, (0, -1, 0), two=True, shade=dirt*blot*cloths, fine=1.8)
     drape._fray(m, P[-1], -Z, YARN, col*.62, g, .06, out=(0, -1, 0))
     TONE = [np.array(c) for c in ((.66, .36, .20), (1., .92, .72), (.40, .36, .34), (.84, .60, .30), (.52, .28, .20))]
     done = []
@@ -381,6 +384,7 @@ def clothes(w=1.5, what=("shirt", "breeches", "rag", "shirt"), seed=0, sag=.06):
 
 
 # ------------------------------------------------------------------------------------------------- a smith's room
+GLEED = embers.stock("SrCoals")          # coals burnt low: red where SrEmber is yellow
 BLIND = craft.Stock("SrBlind", dict(cane=(0., 1.)), 1., "fibre")
 
 
@@ -406,7 +410,7 @@ def lining(m, a, b, z0, z1, out, col=1., seed=0, off=.0):
         craft.rope(m, [V(*a, z0+H*t)+u*x-o*(off+bow(x, t)+.002), V(*a, z0+H*t+g.uniform(-.008, .008))+u*(x+e)/2-o*(off+.022), V(*a, z0+H*t+g.uniform(-.025, .02))+u*e-o*(off+.018+g.uniform(0, .02))], .0034, REED, "bark", sides=3, tail=False, col=np.asarray(col, float)*g.uniform(.6, 1.)*np.array([1., .86, .66]))
 
 
-def stone(m, p, r, col=.6, seed=0, squash=.7, mat="SrClay"):
+def stone(m, p, r, col=.6, seed=0, squash=.7, mat="SrRiver"):
     """A river stone with no corner on it, sooty at its foot. About 110 triangles."""
     g = np.random.default_rng([72, abs(int(seed))])
     f = g.uniform(0, 6.3, 4)
@@ -416,19 +420,19 @@ def stone(m, p, r, col=.6, seed=0, squash=.7, mat="SrClay"):
     q = lambda a, b: r*(1+.07*math.sin(2*a+f[0]+b)+.05*math.sin(3*a+f[1])*math.cos(b)+.05*math.sin(3*b+f[2]))
     G = np.array([[q(a, b)*k*V(math.cos(a)*math.cos(b), math.sin(a)*math.cos(b), math.sin(b)) for a in A] for b in B])
     G = V(*p)+np.stack([G[..., 0]*c-G[..., 1]*s, G[..., 0]*s+G[..., 1]*c, G[..., 2]], -1)
-    uv = np.stack([np.broadcast_to(f[0]+A*r/4, G.shape[:2]), np.broadcast_to((.3+f[1]+B*r/4)[:, None], G.shape[:2])], -1)
-    m.grid(mat, G, uv, np.asarray(col, float)*np.ones(3)*np.interp(B, [-1.3, -.2, .6, 1.6], [.35, .7, 1., 1.05])[:, None, None]*np.ones((6, 11, 1)), True)
+    uv = np.stack([np.broadcast_to(f[0]+A*r/2, G.shape[:2]), np.broadcast_to((.3+f[1]+B*r/2)[:, None], G.shape[:2])], -1)
+    m.grid(mat, G, uv, np.minimum(1, 1.9*np.asarray(col, float))*np.ones(3)*np.interp(B, [-1.3, -.2, .6, 1.6], [.35, .7, 1., 1.05])[:, None, None]*np.ones((6, 11, 1)), True)
 
 
 def coalbed(m, w, d, z, seed=0, n=90, heat=.55):
     """A bed of broken charcoal alight from under: a bowl of embers, and over it pieces that lie every way, red where they touch, grey where they have gone out. 12 triangles a piece."""
-    from stock import COAL, DARK
+    from stock import DARK
     g = np.random.default_rng([73, seed])
     A, K = np.linspace(0, math.tau, 21), (1., .7, .35, .01)
     G = np.array([[V(w/2*k*math.cos(a), d/2*k*math.sin(a), z-.025+.022*(1-k*k)) for a in A] for k in K])
-    v = lambda y: np.asarray(COAL.v("coals", .05+.9*np.abs((y*2.1+.2) % 2-1)))
-    hot = np.array([.16, .45, .9, 1.])*heat
-    m.grid(COAL.mat, G, np.stack([G[..., 0]*1.6+.3, v(G[..., 1])], -1), hot[:, None, None]*np.array([1., .62, .50])*np.ones((4, 21, 1)), True)
+    v = lambda y: np.asarray(GLEED.v("coals", .05+.9*np.abs((y*2.1+.2) % 2-1)))
+    hot = np.array([.10, .30, .62, .8])*heat
+    m.grid(GLEED.mat, G, np.stack([G[..., 0]*1.6+.3, v(G[..., 1])], -1), hot[:, None, None]*np.array([1., .34, .22])*np.ones((4, 21, 1)), True)
     for i in range(n):
         a, q = g.uniform(0, math.tau), math.sqrt(g.random())*.97
         r = g.uniform(.014, .030)
@@ -447,11 +451,11 @@ def coalbed(m, w, d, z, seed=0, n=90, heat=.55):
             under = j != 2
             if lit > .22 and under:
                 e = g.random(2)
-                m.quad(COAL.mat, P[j], Q[j], Q[k], P[k], [(e[0], float(v(e[1]))), (e[0]+.06, float(v(e[1]))), (e[0]+.06, float(v(e[1]+.02))), (e[0], float(v(e[1]+.02)))], np.array([1., .52, .38])*heat*min(1.2, .4+lit))
+                m.quad(GLEED.mat, P[j], Q[j], Q[k], P[k], [(e[0], float(v(e[1]))), (e[0]+.06, float(v(e[1]))), (e[0]+.06, float(v(e[1]+.02))), (e[0], float(v(e[1]+.02)))], np.array([1., .32, .20])*heat*min(1., .25+lit))
             else:
-                m.quad(stock.CHAR.mat, P[j], Q[j], Q[k], P[k], None, np.array([.42, .40, .39])*g.uniform(.8, 1.1) if ash and j == 2 else np.array([.20, .18, .18])*g.uniform(.6, 1.5))
-        m.quad(stock.CHAR.mat, *P, None, .22)
-        m.quad(stock.CHAR.mat, *Q[::-1], None, .22)
+                m.quad(stock.CHAR.mat, P[j], Q[j], Q[k], P[k], None, np.array([.20, .18, .17])*g.uniform(.8, 1.1) if ash and j == 2 else np.array([.085, .07, .065])*g.uniform(.6, 1.5))
+        m.quad(stock.CHAR.mat, *P, None, .09)
+        m.quad(stock.CHAR.mat, *Q[::-1], None, .09)
 
 
 def smithfire(w=1.1, d=.85, seed=0):
@@ -467,8 +471,8 @@ def smithfire(w=1.1, d=.85, seed=0):
         riverside.boulder, riverside.coals = was
     g = np.random.default_rng([74, seed])
     for p, r, s, col in laid:
-        stone(m, np.asarray(p)+Z*.02, r*g.uniform(.85, 1.35), np.asarray(col)*(.62, .58, .54), s, .78)
-    coalbed(m, w*.66, d*.62, .125, seed)
+        stone(m, np.asarray(p)+Z*.02, r*g.uniform(.85, 1.35), np.asarray(col)*(.34, .29, .24), s, .78)
+    coalbed(m, w*.66, d*.62, .125, seed, 110, .40)
     return m
 
 

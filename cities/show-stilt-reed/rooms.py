@@ -519,7 +519,7 @@ def RoofHouse():
 
 def HullHouse():
     K = {**harbour.HULL}
-    r = Room("HullHouse", "harbour/hull", "Half a ship", "the haulers' family", kind="home", ambient=.95, air=(.62, .50, .38), about="The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
+    r = Room("HullHouse", "harbour/hull", "Half a ship", "the haulers' family", kind="home", ambient=1.25, air=(.62, .50, .38), about="The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
              people=[dict(who="the hauler", at="table", side="front", does="splices a cable"), dict(who="her mother", at="h-3", side="front", does="stirs")], gives=[dict(kind="trade", what="draughts for carrying more and tiring less"), dict(kind="treasure", what="the ship's own strongbox, in the bow, never opened")])
     l = K["l"]
     x0 = l*(K["cut"]-.5)
@@ -587,7 +587,6 @@ def BurntRoom():
     r.held("stool", "stool", "seat", A("table", "front", .06), "his", user="the glass-splitter")
     r.held("jar", "wide jar", "store", W("n", .90), "water: a hot flake goes in it")
     r.held("lamp", "hanging lantern", "light", O(.62, .5), "over the table")
-    r.held("board", "smith's tool board", "dressing", H("e", .52, 1.55), "tongs and wedges")
     r.held("wood", "short firewood", "store", W("w", .92), "mine props, the last of them")
     r.held("token", "narrow rail for tokens and cords", "dressing", H("s", .52, 1.6), "a cord for each who went down")
     r.goods("glass", dict(on="bench"), "for sale", ["obsidian", "hammer", "blade", "charcoal", "chisel", "leather strips"], "black glass, a hammer to split it, a blade and leather to bind it", amount="full")

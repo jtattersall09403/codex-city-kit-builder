@@ -198,7 +198,7 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
             else:
                 if inside:          # lined with stitched cane: it is looked at from two steps away
                     import handworn
-                    handworn.lining(m, p, q, z0, z0+high, o, col=np.asarray(who.tint)*wash*(1.15, 1.06, .96), seed=seed*9+k)
+                    handworn.lining(m, p, q, z0, z0+high, o, col=np.asarray(who.tint)*wash*(.96, .97, 1.02), seed=seed*9+k)
                 else:
                     cover.withy(m, p, q, z0, z0+high, WATTLE, col=np.asarray(who.tint)*wash*(1.12, .98, .84), seed=seed+k)
                 for z_ in (.10, .5, .92):          # the lath that holds it, tied at both ends
@@ -738,7 +738,7 @@ def inside(h, floor=True):
     roof(m, h, top, inside=True)
     if h.wall == "charred":          # everything of wood here has been through a fire, and the smoke still hangs under the roof
         top_ = top+.2
-        for k, f in (("SrDark", .52), ("SrWood", np.array([.24, .22, .22]))):
+        for k, f in (("SrDark", np.array([.66, .46, .34])), ("SrWood", np.array([.24, .22, .22]))):
             if k in m.parts:
                 m.parts[k] = [(P, U, C*f, N) for P, U, C, N in m.parts[k]]
         for k, lost in (("SrReed", .62), ("SrWattle", .50), ("SrBlind", .30)):

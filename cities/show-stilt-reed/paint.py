@@ -10,7 +10,7 @@ import leviathan  # noqa: E402,F401  (adds SrSkull and SrLit)
 import handworn  # noqa: E402,F401  (adds SrHearth, SrRust, SrNet and SrFlake)
 from sheets import field  # noqa: E402
 
-LIT = "SrGlass", "SrDay", "SrLit", "SrEmber"          # sheets that give light
+LIT = "SrGlass", "SrDay", "SrLit", "SrEmber", "SrCoals"          # sheets that give light
 OUT = HERE/"draft"/"maps"
 
 

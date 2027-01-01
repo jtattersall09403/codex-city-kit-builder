@@ -170,7 +170,7 @@ def stove(w=1.0, d=.62, h=.72, pipe_=2.4, bend=(0., .0), seed=0, brick="SrBrick"
     return m
 
 
-OXIDE = np.array([1., .94, .90])          # over handworn.RUSTY
+OXIDE = np.array([.50, .46, .44])          # over handworn.RUSTY
 SHEET = np.array([.62, .60, .60])          # a stove's pipe that has been blacked and has rusted through it since
 OLD_RED = [np.array(c) for c in ((.60, .42, .38), (.74, .54, .47), (.48, .34, .34), (.38, .31, .34), (.84, .66, .58), (.62, .47, .38))]          # bricks that a fire has aged
 

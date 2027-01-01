@@ -141,7 +141,7 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
                             if np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ o < 0:
                                 Q = Q[:, ::-1]
                             if span > .3:
-                                handworn.flakes(m, Q, R.randrange(4), R.uniform(.62, 1.), R.random())
+                                handworn.flakes(m, Q, R.randrange(4), R.uniform(.34, .62), R.random())
                         elif old_paint or R.random() < .06:          # what is left of her paint: long flakes that broke along the grain
                             for _ in range(max(2, round((ss[-1]-ss[0])*l*(2.6 if inside else 1.5)))):          # thin rags of it along the grain, many of them, none as wide as the plank
                                 a = R.uniform(ss[0], ss[-1])
@@ -195,7 +195,7 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
                     continue
                 q = [flip(at(s, t))*(1, side*.90, 1) for t in np.linspace(.03, 1, 10)]
                 q = [V(p[0], p[1], post+(p[2]-post)*.945) for p in q]
-                rib(m, q, .15, .16, wood, R.uniform(.84, 1.02), int(s*50))
+                rib(m, q, .20, .20, wood, np.array([1.5, 1.28, 1.0])*R.uniform(.86, 1.02), int(s*50))
     keel = [flip(at(s, 0))+Z*.08 for s in np.linspace(cut or 0, 1, 9)]
     if not inside:
         craft.bent(m, keel, .16, .30, wood, "beam0", up=(0, 0, 1), col=.75, seed=seed)

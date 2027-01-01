@@ -16,11 +16,11 @@ from lite import grown
 def flat(m, T, c):
     """Triangles in one colour over LEAF, mapped from above."""
     T = np.asarray(T, float).reshape(-1, 3, 3)
-    m.tris(LEAF, T, np.stack([T[..., 0]/4+.3, (T[..., 1]+T[..., 2])/4+.3], -1), np.minimum(c, 1))
+    m.tris(LEAF, T, np.stack([T[..., 0]/18+.3, (T[..., 1]+T[..., 2])/18+.3], -1), np.minimum(np.asarray(c)*2.6, 1))
 
 
-LEAF = "SrWhite"          # a plain skin that a leaf's own colour is laid over
-GREEN = np.array([(.20, .30, .07), (.27, .36, .09), (.15, .24, .07), (.36, .36, .10), (.33, .22, .09)])
+LEAF = "SrRiver"          # a plain skin, no joint and no pattern on it, that a leaf's own colour is laid over
+GREEN = 2.4*np.array([(.20, .30, .07), (.27, .36, .09), (.15, .24, .07), (.36, .36, .10), (.33, .22, .09)])
 
 
 def pads(w=1.6, n=14, seed=0, r=.15, flowers=1):
@@ -45,7 +45,7 @@ def pads(w=1.6, n=14, seed=0, r=.15, flowers=1):
         mid = p+V(.02*k, 0, .006)
         R1, R2 = ring(.55), ring(1.)
         rib = np.where(np.arange(23) % 2, 1., .70)[:, None]
-        uv = lambda P: np.stack([P[:, 0]/4+.3, P[:, 1]/4+.3], -1)
+        uv = lambda P: np.stack([P[:, 0]/18+.3, P[:, 1]/18+.3], -1)
         m.tris(LEAF, [[mid, R1[j], R1[j+1]] for j in range(22)], [uv(np.array([mid, R1[j], R1[j+1]])) for j in range(22)], c*1.1)
         G = np.stack([R2, R1])
         m.grid(LEAF, G, np.stack([uv(R2), uv(R1)]), np.stack([c*rib*.85, c*rib*1.05]), True)
@@ -144,7 +144,7 @@ def wrack(line, w=1.4, seed=0, stones=34, sticks=40, leaves=60, ground=None):
         s = (g.choice(6)+.5)/6*L[-1]+g.normal(0, L[-1]*.05) if i % 3 else g.uniform(0, L[-1])          # they lie in drifts
         r = g.choice([.025, .045, .08, .13], p=(.36, .34, .22, .08))*g.uniform(.8, 1.25)
         p, _ = spot(s, g.normal(0, w*.30))
-        handworn.stone(m, p+Z*r*.12, r, np.array([.52, .46, .39])*g.uniform(.45, 1.1), seed*99+i, .62, LEAF)
+        handworn.stone(m, p+Z*r*.12, r, np.array([.52, .46, .39])*g.uniform(.45, 1.1), seed*99+i, .62)
     for i in range(sticks):
         p, a = spot(g.uniform(0, L[-1]), g.normal(0, w*.24))
         a += g.normal(0, .5)
@@ -182,7 +182,23 @@ def tideweed(r=.15, h=.34, seed=0, n=42):
     return m
 
 
-def netpile(w=1.6, d=1.1, h=.5, seed=0, layers=3, corks=11, col=(.66, .56, .40)):
+def wallroots(w=3.4, n=22, long=1., seed=0, face=lambda x: 0.):
+    """Root hair and a few thick roots that come out of a wall at z = 0 and go down its face, which looks to -y. face(x): how far the wall stands out there, in metres; they start inside it, so none hangs in the air."""
+    m = Mesh()
+    g = np.random.default_rng([87, seed])
+    for i in range(n*2):
+        thick = i % 7 == 0
+        x, L = g.uniform(-w/2, w/2), long*g.uniform(.3, 1.2)*(1.1 if thick else 1.)
+        r = g.uniform(.016, .028) if thick else g.uniform(.005, .010)
+        y, k = -face(x), max(4, round(L/.16))
+        t = np.linspace(0, 1, k)
+        a, b = g.uniform(0, 6.3, 2)
+        P = [V(x, y+.07, .05), V(x, y-r*.6, .02)]+[V(x+.07*q*math.sin(5*q+a)*(2 if thick else 1), y-r*.7-.03*abs(math.sin(4*q+b))*q, -L*q) for q in t[1:]]
+        grown.root(m, P, r, r*.25, WOOD, "beam0", None, np.array([.95, .73, .53])*g.uniform(.6, 1.), seed=seed*99+i)
+    return m
+
+
+def netpile(w=1.6, d=1.1, h=.5, seed=0, layers=3, corks=11, col=(.80, .74, .62)):
     """A seine thrown down in folds: layers of fine net one over another, each fallen its own way over a dark heart, its edge trailing out, its cork line wound over it."""
     m = Mesh()
     g = np.random.default_rng([86, seed])
@@ -256,7 +272,7 @@ def campfire(r=.55, seed=0):
     n = 11
     for i in range(n):
         a = math.tau*i/n+g.uniform(-.12, .12)
-        handworn.stone(m, V(r*math.cos(a), r*math.sin(a), .05), g.uniform(.10, .15), np.array([.40, .36, .33])*g.uniform(.5, 1.1), seed*20+i, .8, LEAF)
+        handworn.stone(m, V(r*math.cos(a), r*math.sin(a), .05), g.uniform(.10, .15), np.array([.40, .36, .33])*g.uniform(.5, 1.1), seed*20+i, .8)
     handworn.coalbed(m, r*1.5, r*1.5, .07, seed, 80, .8)
     for i in range(8):
         a = math.tau*i/8+g.uniform(-.25, .25)

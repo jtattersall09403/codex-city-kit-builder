@@ -20,7 +20,7 @@ def build():
     F = .95
     for i in range(5):          # the long arm
         side = ("panel" if i in (0, 3) else "rail", "plank" if i != 2 else "panel")
-        s.put(f"Gal{i}", lambda i=i, side=side: burnt.gallery(3 if i in (1, 2, 3) else 2, side, ("rail" if i == 0 else None, None), seed=i, doors=(None, 1.2 if i == 1 else None), last=i == 4), (B*i, Y0, F), 0, f"gallery bay {i}", kind="building")
+        s.put(f"Gal{i}", lambda i=i, side=side: burnt.gallery(3 if i in (1, 2, 3) else 2, side, gates={1: [(1, 1.2), (2, 1.2)], 2: [(0, 1.2)]}.get(i, ()), roof="eave" if i == 2 else True, ends=("rail" if i == 0 else None, None), seed=i, doors=(None, 1.2 if i == 1 else None), last=i == 4), (B*i, Y0, F), 0, f"gallery bay {i}", kind="building")
     s.put("GalTurn", lambda: burnt.gallery(2, ("rail", "plank"), (None, "panel"), seed=9), (B*5+.3, Y0, F), 0, "gallery, its turn", kind="building")
     for i in range(3):          # the short arm, turned
         s.put(f"GalT{i}", lambda i=i: burnt.gallery(1 if i == 2 else 2, ("panel" if i == 1 else "rail", "panel" if i != 1 else "rail"), (None, None), seed=12+i, last=True), (B*5+.3+1.2, -1.8-B*i, F), -math.pi/2, f"gallery, the short arm {i}", kind="building")
@@ -34,7 +34,7 @@ def build():
     d = BURNT.doors()[0][1]
     s.door("gallery/room", "BurntRoom", "LeafBurnt", lambda: leaf(BURNER, 1.1), (hx-d[0], hy-d[1]-.12, F+.01), 0., "the door off the gallery", out=1.2)
     s.put("Headframe", lambda: burnt.headframe(7.4, 5.0), (9.6, -9.0, g(9.6, -5.5)), 0, "the headframe over the shaft", kind="building")
-    s.put("Basket", lambda: burnt.firebasket(2.6, .5), (9.6, -9.0, g(9.6, -5.5)+7.3), 0, "the basket of fire")
+    s.put("Basket", lambda: burnt.firebasket(2.6, .5), (9.6+.54, -9.0, g(9.6, -5.5)+7.3), 0, "the basket of fire")
     s.put("ShaftRim", rim, (9.6, -9.0, g(9.6, -5.5)), 0, "the rim of the shaft", kind="building")
     for i in range(9):          # the fence of burnt stakes along the water
         a, b = -8.+3.2*i, -8.+3.2*(i+1)

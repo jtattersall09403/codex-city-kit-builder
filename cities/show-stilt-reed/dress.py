@@ -597,27 +597,31 @@ def RoofHouse(r):
 def HullHouse(r):
     d = D(r)
     d("LineC", lambda: hang.line(1.35, ["onion", "fish", "herb", "onion", "fish"], 7, 21), (.10, -.92, 2.55), .34, "supper for a month")
-    d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 5, .016, .26, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
+    d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 5, .016, .20, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
     d("CoilK", lambda: hang.coil(.26, 4, .026, 4), (-1.95, -.35, 0), 0, "hauling cable")
     d("BagA", lambda: handworn.netsack(.20, .58, 6, .8), (.02, 1.02, 2.80), 0, "a bag of floats")
     d("BagB", lambda: handworn.netsack(.16, .48, 7, .7, .22), (1.75, .42, 2.98), 0, "a bag of floats")
     d.lay("splice", (-.25, .08, .76), 0, .7, .4, "tools", ["hammer", "King of the Murkmire.esp:03B71C", "leather strips", "chisel"], "what she is splicing with")
     d("Stove", lambda: fittings.hearth(1.28, .84, .80, .40, 2.66, (.0, -.42), 1, through=(0, -.66, -.75)), (-1.05, 1.72, 0), 0, "the ship's galley hearth, bricked in again")
     d.lay("stove-top", (-.62, 1.94, .83), 0, .36, .30, "household", ["beaker", "bowl"], "what they eat from, kept warm")
+    d.lay("stove-pots", (-1.40, 1.93, .83), 0, .46, .36, "kitchen", ["saxhleel metal pot"], "the pot that is never quite empty")
+    d.lay("stove-ledge", (-.60, 1.50, .43), 0, .40, .30, "kitchen", ["pot"], "the fish pan")
     d("Wash", lambda: handworn.clothes(2.1, ("shirt", "breeches", "rag", "shirt"), 0), (.42, 1.22, 2.02), .03, "washing over the stove's warmth")
+    d("WashCords", lambda: hang.cords(.89, 2.08), (.42, 1.22, 2.02), .03, "the cords it hangs by, from her ribs")
     d("NetA", lambda: handworn.netsack(.27, .95, 5, .7, floats=5, spread=[(-.30, .04), (.32, -.05)]), (.42, .48, 3.02), .3, "the long net, hauled up out of the way with its corks in it")
     d("Onions", lambda: hang.line(1.1, ["fish", "herb", "onion", "gourd"], 6, 3), (2.15, -.35, 2.72), .1, "onions and fish, out of the rats' reach")
-    d("Curtain", lambda: handworn.curtain(1.0, 1.75, .50, 5), (1.92, 1.32, 1.95), P2, "sailcloth between the berth and the bow")
+    d("OnionCords", lambda: hang.cords(.47, 1.0), (2.15, -.35, 2.72), .1, "its cords")
+    d("Curtain", lambda: handworn.curtain(1.0, 1.75, .50, 7), (1.92, 1.32, 1.95), P2, "sailcloth between the berth and the bow")
     d("Curtain2", lambda: handworn.curtain(1.0, 1.75, .46, 6), (1.92, -1.30, 1.95), -P2, "the same")
     d("Blank", lambda: hang.blanket(1.9, .84, "sail", .66, .16, (1.1, .80, .50), 12), (.6, 1.72, .44), 0, "the hauler's blanket")
     d("MatA", lambda: gear.matfloor(1.5, .8, 11, SOUL, row="cane"), (.75, .98, 0), 0, "a mat")
     d("MatCobbles", lambda: handworn.cobbles(1.45, .56, 3), (-.98, .99, .002), 0, "a floor of beach stones where sparks fall")
     d("MatCrumbs", lambda: base.many([lambda m: handworn.crumbs(m, 3.4, 1.5, 4, 150)]), (-1.1, .35, 0), .1, "what falls from a basket of kindling")
-    d("MatB", lambda: gear.matfloor(1.8, .75, 12, SOUL), (-.6, -.95, 0), .04, "a mat")
+    d("MatB", lambda: gear.matfloor(1.8, .75, 12, SOUL, row="cane", col=(.74, .62, .46)), (-.6, -.95, 0), .04, "a mat")
     d("CoilA", lambda: hang.coil(.33, 7, .027), (-1.66, -1.52, 0), 0, "hauling cable, by the chest")
     d("CoilT", lambda: hang.coil(.19, 5, .016, 7), (-.42, .02, .76), 0, "the line that is being spliced")
     d("CoilU", lambda: hang.coil(.24, 4, .022, 8), (-.62, -.02, 0), 0, "cable under the table")
-    d("Hanks", lambda: base.many([lambda m, k=k: fittings.rope_hank(m, (.30*k, 0, 0), .10, .46-.05*k, 3, .013, 1.-.12*k, k) for k in range(2)]), (.55, -1.90, 1.62), S, "small stuff, made up")
+    d("Hanks", lambda: base.many([lambda m, k=k: fittings.rope_hank(m, (.30*k, 0, 0), .10, .46-.05*k, 3, .013, .62-.1*k, k) for k in range(2)]+[lambda m, k=k: works.pole(m, (.30*k, -.03, .015), (.30*k, .34, -.02), .016, DARK, sides=6, col=.8) for k in range(2)]), (.55, -1.97, 1.62), S, "small stuff, made up")
 
     def lantern_window():          # the stern window
         m = Mesh()
@@ -670,6 +674,7 @@ def HullHouse(r):
         return m
     d("Lady", lady, (4.30, -.55, 0), math.pi-.5, "her figurehead, brought in out of the rain")
     d("Boat", lambda: hang.line(.9, ["float", "float", "shell"], 5, 8), (-2.1, -1.35, 2.0), .15, "floats")
+    d("FloatCords", lambda: hang.cords(.76, .8), (-2.1, -1.35, 2.0), .15, "their cords")
 
 
 def BurntRoom(r):
@@ -678,7 +683,7 @@ def BurntRoom(r):
     d.lay("knives", (-2.12, -.10, 0), W, .8, .4, "for sale", ["Skyrim.esm:0139A6", "obsidian"], "a knife of black glass, and the stone it came from")
     d.lay("offerings", (-1.05, 1.18, 0), 0., .7, .3, "household", ["beaker", "teeth"], "a cup and a tooth for the mine")
     d.lay("chest-top", (-.32, -1.42, .425), math.pi, .6, .3, "household", ["bowl", "beaker#2", "obsidian"], "a bowl, a cup and a piece of black glass")
-    d("Blanket", lambda: hang.blanket(1.95, .86, "blood", .62, .20, 2.0, 7), (1.15, -1.25, .50), math.pi, "a rust-red blanket")
+    d("Blanket", lambda: hang.blanket(1.95, .86, "blood", .70, .20, (.78, .46, .38), 7, plain=True), (1.15, -1.25, .50), math.pi, "a rust-red blanket")
     d.shelf("ShelfS", 1.05, 41, BURNER, (.62, -1.74, 1.50), S, "clay cups", ['beaker', 'King of the Murkmire.esp:A98EB6', 'King of the Murkmire.esp:9849B9', 'beaker#2', 'bottle#3'], 'household')
 
     def shrine():
@@ -734,7 +739,7 @@ def BurntRoom(r):
         m = Mesh()
         q = chance("glass")
         for k in range(7):
-            p = V(q.uniform(-.28, .28), q.uniform(-.18, .18), .24)
+            p = V(q.uniform(-.24, .24), q.uniform(-.15, .15), .13)
             craft.turned(m, p, (q.uniform(-.4, .4), q.uniform(-.4, .4), 1), [(0, .03), (.03, .065), (.08, .05), (.11, .008)], BEAST, "black", sides=5, col=(.8, .45, .35))
         return m
     d("Ore", ore, (-1.55, -1.15, 0), 0, "black glass warming in the coals")
