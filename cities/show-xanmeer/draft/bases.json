@@ -1676,6 +1676,19 @@
   ],
   "piece": "drying_line"
  },
+ "ARGXanDryingLine5C17": {
+  "model": "Argonia\\Xanmeer\\ARGXanDryingLine5C17.nif",
+  "sig": "STAT",
+  "obnd": [
+   -104,
+   -6,
+   -47,
+   104,
+   6,
+   3
+  ],
+  "piece": "drying_line"
+ },
  "ARGXanDryingLine698C": {
   "model": "Argonia\\Xanmeer\\ARGXanDryingLine698C.nif",
   "sig": "STAT",
@@ -6685,7 +6698,7 @@
   "model": "Argonia\\Xanmeer\\ARGXanOvenC645.nif",
   "sig": "STAT",
   "obnd": [
-   -50,
+   -51,
    -41,
    0,
    51,
@@ -10763,6 +10776,19 @@
   ],
   "piece": "stock"
  },
+ "ARGXanStock077B": {
+  "model": "Argonia\\Xanmeer\\ARGXanStock077B.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -23,
+   0,
+   49,
+   23,
+   59
+  ],
+  "piece": "stock"
+ },
  "ARGXanStock0923": {
   "model": "Argonia\\Xanmeer\\ARGXanStock0923.nif",
   "sig": "STAT",
@@ -10984,6 +11010,19 @@
   ],
   "piece": "stock"
  },
+ "ARGXanStock390E": {
+  "model": "Argonia\\Xanmeer\\ARGXanStock390E.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -19,
+   0,
+   54,
+   18,
+   51
+  ],
+  "piece": "stock"
+ },
  "ARGXanStock3942": {
   "model": "Argonia\\Xanmeer\\ARGXanStock3942.nif",
   "sig": "STAT",
@@ -11150,6 +11189,19 @@
    54,
    20,
    52
+  ],
+  "piece": "stock"
+ },
+ "ARGXanStock4ECF": {
+  "model": "Argonia\\Xanmeer\\ARGXanStock4ECF.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -20,
+   0,
+   39,
+   18,
+   41
   ],
   "piece": "stock"
  },
@@ -15005,12 +15057,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeeds0242.nif",
   "sig": "STAT",
   "obnd": [
-   -50,
-   -23,
+   -49,
+   -17,
    -1,
-   53,
-   22,
-   11
+   51,
+   14,
+   12
   ],
   "piece": "weeds"
  },
@@ -15018,12 +15070,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeeds1B93.nif",
   "sig": "STAT",
   "obnd": [
-   -149,
-   -25,
+   -135,
+   -32,
    -1,
-   117,
-   43,
-   11
+   112,
+   48,
+   12
   ],
   "piece": "weeds"
  },
@@ -15044,12 +15096,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeeds5102.nif",
   "sig": "STAT",
   "obnd": [
-   -44,
-   -23,
+   -42,
+   -19,
    -1,
-   27,
-   22,
-   10
+   25,
+   18,
+   11
   ],
   "piece": "weeds"
  },
@@ -15057,12 +15109,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeeds5994.nif",
   "sig": "STAT",
   "obnd": [
-   -61,
-   -20,
+   -79,
+   -24,
    -1,
-   90,
-   28,
-   11
+   82,
+   23,
+   12
   ],
   "piece": "weeds"
  },
@@ -15070,12 +15122,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeeds5B5D.nif",
   "sig": "STAT",
   "obnd": [
-   -73,
-   -53,
+   -105,
+   -39,
    -1,
-   116,
-   52,
-   11
+   120,
+   50,
+   12
   ],
   "piece": "weeds"
  },
@@ -15109,11 +15161,11 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeeds9026.nif",
   "sig": "STAT",
   "obnd": [
-   -32,
-   -63,
+   -38,
+   -61,
    -1,
-   27,
-   64,
+   37,
+   35,
    11
   ],
   "piece": "weeds"
@@ -15122,11 +15174,11 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeedsA3C2.nif",
   "sig": "STAT",
   "obnd": [
-   -19,
-   -66,
+   -23,
+   -22,
    -1,
-   36,
-   55,
+   34,
+   51,
    11
   ],
   "piece": "weeds"
@@ -15148,12 +15200,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeedsAC38.nif",
   "sig": "STAT",
   "obnd": [
-   -56,
-   -26,
+   -131,
+   -25,
    -1,
-   125,
-   25,
-   11
+   130,
+   15,
+   12
   ],
   "piece": "weeds"
  },
@@ -15200,11 +15252,11 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeedsD2E5.nif",
   "sig": "STAT",
   "obnd": [
-   -45,
-   -5,
+   -52,
+   -22,
    -1,
-   44,
-   23,
+   48,
+   17,
    11
   ],
   "piece": "weeds"
@@ -15213,12 +15265,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanWeedsF155.nif",
   "sig": "STAT",
   "obnd": [
-   -36,
-   -23,
+   -47,
+   -18,
    -1,
-   44,
-   15,
-   11
+   47,
+   22,
+   10
   ],
   "piece": "weeds"
  },

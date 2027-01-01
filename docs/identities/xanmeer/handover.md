@@ -43,17 +43,16 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 
 - **QuarryCave** passed both diagonals, lamp detail and study comparison. Tested both sizes of recess and both room edges.
 - **WaterHall** Roof sealed, roots carried over the coping, serpent tails seated and submerged passage faced. All seven views cleared ownlook and the ninth revision passed closeup.
-- **middle-street** Dress the mat, break up paving joints and mend the bare garden edge.
+- **middle-street** Both mats and the bed lip have goods. Staggered flags, dressed stalls and oven rebuilt. First revised walk cleared the hanging solids and invisible floor.
 - **Passed rows that the same shared parts touch**, looked at by the builder only in part: the lamp rooms (a hoist rope that reaches its load, a chain that meets its slab; looked at, no fault seen), the stair street (the flags, the oven and the moss lie in its views; its picture 1 was drawn and not studied), and any room with a `drying_line`, whose gourds, pods and feathers are fuller.
 
 ## What is left, worst first
 
-5. **middle-street.** In the new view a stone table stands close on the right and a lamp on the left: move them or the eye. Then fish and roots on the mats, gourds along a bed's rim as `goods`.
+5. **middle-street.** Check the new stall and its sightlines against the study.
 
 ## Other things owed
 
 - `tools/register.py check` names seven plants of the beds under the height of their kind: in `street.py`, `well-plant`, leafy and shrub need 0.65 m or more, and the range there starts at 0.45.
-- The export's walk has three faults outdoors on the street after the temple repair, two house overhangs and a tier floor.
 - The progress pictures in `cities/show-xanmeer/progress` are of an earlier build, `idol-pit-12` has been read by no stranger, and many pieces are in no picture: `tools/handover.py check` lists them.
 - The fourteen door passages were last walked before the hall was rebuilt (`tools/explore.py show-xanmeer --all --pictures --walk`).
 - The branch is not merged into main: that waits for the finish.
