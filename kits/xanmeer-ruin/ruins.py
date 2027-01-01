@@ -316,50 +316,40 @@ def strangler(height=4.6, reach=2.74, lip=.46, width=.64, drop=1.8, seed=1):
         path = np.vstack([path[:-1:2], path[-1]])
         grown.root(m, path, r, end, look.BARK, col=(.94, .9, .81),
                    moss=.46, seed=seed*73+index, flare=.25, sides=sides)
-    # Intertwined strands all enter the roof. Some sink back into the wall,
-    # others separate around the foot and bury in cracks across the path.
-    for i in range(9):
-        angle = i*math.tau/9
+    # The main bole comes through the wall head, arches above the path,
+    # then stands on the parapet itself. Its fibres run right over the lip.
+    for i in range(8):
+        angle = i*math.tau/8
         knots = []
         for t in np.linspace(0, 1, 10):
-            a = angle+t*2.6
-            x = reach-.29-.15*math.sin(t*7)+.21*math.cos(a)
-            y = .63+.16*math.sin(6*t+.2)+.24*math.sin(a)
-            knots.append((x, y, height*(1-t)+.32))
-        r = .195 if i % 3 == 0 else rng.uniform(.066, .125)
-        if i % 3 == 1:
-            side = (-1)**i
-            knots = knots[:4+i//3]
+            a = angle+t*3.3
+            x = (reach+.25)*(1-t)**2.8-width*.22+.16*math.cos(a)
+            y = .57*(1-t)+.16*math.sin(7*t)+.19*math.sin(a)
+            z = (height+.31)*(1-t)+t*(lip+.43)
+            knots.append((x, y, z))
+        r = .19 if i%3 == 0 else rng.uniform(.063, .12)
+        if i in (2, 5):
+            knots = knots[:4]
             x, y, z = knots[-1]
-            knots += [(x-.08, y+.34*side, z-.34), (reach-.04, y+.67*side, z-.71),
-                      (reach+.14, y+.82*side, z-.99)]
-        else:
-            u = rng.uniform(-.92, .85)
-            knots += [(reach-.63, .61+u*.35, .125), (reach-1., .55+u*.67, .03),
-                      (reach*.42, .29+u*.92, -.072), (reach*.20, .12+u, -.12)]
-        strand(knots, r, .024, i, 9 if r > .15 else 6)
-    # The buried strands re-emerge on the other side of the path and
-    # fork across the sill. No high roots cross the walking surface.
-    for i in range(5):
-        x = -width
-        r = .15 if i == 1 else rng.uniform(.035, .084)
-        start = rng.uniform(-.13, .36)
-        y = rng.uniform(-.81, .91)
-        drift = rng.uniform(-.46, .42)
-        nose = x-r*.58
-        fall = drop*rng.uniform(.41, 1.21)
-        path = [(.69, .25, -.17), (.37, start*.5, -.06), (.105, start, .06),
-                (.09, start-.08, lip-.085), (.025, start*.7+y*.3, lip+r*.35),
-                (x*.53, y*.68, lip+r*.24), (nose, y, lip+r*.24),
-                (nose-.07, y+drift*.55, lip*rng.uniform(.31, .82)),
-                (nose, y+drift, -.04), (x*.45, y+drift*.76, -.13),
-                (-.013, y+drift*.58, -.24), (-.035, y+.11, -fall*.61),
-                (.11, y-.21, -fall)]
-        strand(path, r, .007, 20+i, 7 if i == 1 else 5)
+            side = (-1)**i
+            knots.extend([(x+.18, y+.31*side, z-.17), (reach-.15, y+.54*side, z-.35),
+                          (reach+.22, y+.68*side, z-.51)])
+            strand(knots, r, .023, i, 7)
+            continue
+        y = .93*math.sin(angle+.7)
+        drift = rng.uniform(-.48, .54)
+        nose = -width-r*.31
+        fall = drop*rng.uniform(.52, 1.17)
+        knots += [(-width*.29, y*.51, lip+.108), (-width*.72, y*.91, lip+r*.25),
+                  (nose, y, lip+.047), (nose-.07, y+drift*.66, lip*.6),
+                  (nose, y+drift, -.055), (-width*.51, y+drift*.66, -.13),
+                  (-.021, y+drift*.45, -.27), (-.056, y+.12, -fall*.63),
+                  (.095, y-.24, -fall)]
+        strand(knots, r, .008, i, 9 if r > .15 else 6)
         for j in range(1+i%3):
-            u = rng.uniform(.18,.52)*(-1)**j
+            u = rng.uniform(.19,.59)*(-1)**j
             v = y+drift+u
-            tips = path[6:8]+[(nose, v-u*.62, -.02), (x*.92, v, -.12),
-                              (x*.45, v+u*.33, -.21), (.08, v+u, -fall*.63)]
-            strand(tips, r*.35, .002, 40+i*3+j, 4)
+            tips = knots[12:14]+[(nose, v-u*.62, -.02), (-width*.92, v, -.12),
+                                (-width*.45, v+u*.33, -.21), (.08, v+u, -fall*.63)]
+            strand(tips, r*.31, .002, 40+i*3+j, 4)
     return m
