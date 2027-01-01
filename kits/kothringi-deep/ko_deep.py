@@ -6,6 +6,7 @@ any place along it. The same call makes a run, a bend, a spiral and a ramp, whol
 import math
 
 import numpy as np
+from shapely import union_all as sh_union
 from shapely.geometry import Polygon, box
 
 from ko_base import (BEAD, CLAY, COPPER, FIELD, IRON, MOON, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, reveal, skin, stick, stones, surround, tone, wave)  # noqa: F401
@@ -120,7 +121,9 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
             c = c*(1-np.clip((wet+.12-P[:, 2])/.25, 0, 1)[:, None]*np.array([.5, .42, .45]))
         return c
     lo_, hi_ = box(-1, -1, path.L+1, wall+.45), box(-1, V-wall-.45, path.L+1, V+1)          # the two walls at arm's length, the vault over them coarser
-    for part, near in ((region & (lo_ | hi_), "far" if grain > 1.2 else True), (region-(lo_ | hi_), ("over" if mat == FIELD else "afar") if grain > 1.2 else "far")):
+    if mat == FIELD:                                         # no stone of the wall comes out through a frame
+        region = region.difference(sh_union([Polygon(o).buffer(.17) for q, _, o, _ in H if q.get("kind") == "window"]))
+    for part, near in ((region & (lo_ | hi_), "split" if grain > 1.2 and mat == FIELD else "far" if grain > 1.2 else True), (region-(lo_ | hi_), ("over" if mat == FIELD else "afar") if grain > 1.2 else "far")):
         skin(m, mat, part, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/min(cell, .5))+1)), [v for q, *_ in H for v in (q["s"]-q["w"]/2, q["s"], q["s"]+q["w"]/2) if 0 < v < path.L]]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], seed=seed, grain=grain, near=near)
     if mat == ROCK:                                          # a few blocks that hang out of the broken face
         stick(m, region & box(0, .1, path.L, V-.1), f, .22, False, shade, seed+5, ROCK, (.30, .8), (.05, .16))
@@ -210,7 +213,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
                     C.append([f(a, v(z), .10) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))]+[f(a, v(z), -k_) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))])
             stones(m, C, STONE, tone(g, len(C), .70, .98), .026, .010, g)
         if q.get("frame", kind in ("door", "window")):
-            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.25, .030, .20, .17) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g, jamb=.30, teeth=.03 if kind == "window" else .18)
+            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.27, .085, .20, .25) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g, jamb=.30, teeth=.03 if kind == "window" else .18)
         if q.get("day"):
             import ko_dress
             ko_dress.day(m, lambda s, v, side=side: fb(s, v if side == "l" else V-v), q["w"]*1.04, q["h"]*1.04, q["s"], q["z"])

@@ -116,9 +116,9 @@ def models():
         piece(f"Wire{i}", lambda i=i: wires(i), big=True)
     G_ = lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0])
     arc = lambda r, a0, a1, n=9: [(r*math.cos(a*D), r*math.sin(a*D)) for a in np.linspace(a0, a1, n)]
-    piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 2.6, G_, 2, ragged=.5, size=(.57, .47)))
+    piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 2.6, G_, 2, ragged=.5, size=(.62, .52)))
     piece("WayStreet", lambda: K.way([(0, -25.4), (1.0, -22.6), (5.5, -19.6), (10, -16.8), (12.9, -13.6)], 2.5, G_, 3, size=(.56, .46)))
-    piece("WayHouses", lambda: K.way(arc(17.1, -86, -196, 14), 1.9, G_, 4, ragged=.45, size=(.64, .53)))
+    piece("WayHouses", lambda: K.way(arc(17.1, -86, -196, 14), 1.9, G_, 4, ragged=.45, size=(.74, .62)))
     piece("WayTop", lambda: K.way([(9.6, -9.6), (6.2, -9.4), (2.2, -8.8), (0, -7.4)], 2.3, G_, 5))
     piece("StepsLow", lambda: K.steps(13, 3.0, (MID-LOW)/13, .36, curve=9, seed=2))
     piece("StepsHigh", lambda: K.steps(13, 2.6, (TOP-MID)/13, .36, curve=9, seed=3))

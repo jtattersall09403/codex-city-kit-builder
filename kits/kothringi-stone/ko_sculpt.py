@@ -145,8 +145,8 @@ def sheets(out=MADE, want=()):
                                   cv.Piece("reader", s, (-.46, -.78, 0.), (.46, .50, 1.95), tris=5200, fine=t, colour=granite(MOONY, .20, .14, .62), open_="foot", grid=.0095, most=.018, cell=(0, .54, 1, .46))])
     if not want or "KoFigures" in want:
         P = []
-        for i, (pose, r) in enumerate((("reaching", .55), ("singer", .47), ("drummer", .44), ("listening", .58))):
-            s, t = standing(pose, r, i); P.append(cv.Piece(pose, s, (-.84, -.80, 0.), (.84, .52, 2.0), tris=5600, fine=t, colour=granite(MOONY, .28, .17, .62), open_="foot", grid=.0105, most=.018))
+        for i, (pose, r) in enumerate((("reaching", 0), ("singer", 0), ("drummer", 0), ("listening", 0))):
+            s, t = standing(pose, r, i); P.append(cv.Piece(pose, s, (-.84, -.80, 0.), (.84, .52, 2.0), tris=4400, fine=t, colour=granite(MOONY, .28, .17, .62), open_="foot", grid=.0105, most=.018))
         cv.bake(out/"KoFigures", P)
     if not want or "KoGuard" in want:
         cv.bake(out/"KoGuard", [cv.Piece("guard", guard, (-1.34, -.60, 0.), (1.34, 0., 2.24), tris=2600, fine=guarded, colour=granite((.36, .355, .32), .55, .45, .66), open_="back", grid=.013, most=.035)])

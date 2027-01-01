@@ -14,7 +14,7 @@ S = masonry.Stone
 GREY = dict(base=(188, 185, 173), pale=(226, 222, 210), joint=(124, 115, 95), others=(((164, 162, 152), .24), ((200, 190, 168), .22), ((148, 148, 140), .12), ((178, 168, 154), .12)))
 FIELD = S(**{**GREY, "joint": (84, 73, 56)}, grain="rock_08", lay="slabs", slabs=225, flat=1.7, even=1, gap=.009, deep=.060, proud=.045, tilt=.055, rough=.008, corner=.016, crooked=.003, chips=.9, vary=.75, belly=.065, moss=.16, stain=.45, seed=61, depth=1.)
 CRAG = S(lay="slabs", slabs=44, flat=1.35, even=0, deep=.055, proud=.045, tilt=.038, rough=.007, crooked=.010, seed=67)          # where living rock breaks: shape alone, never painted (lite/relief.py, sheet=False)
-PLAIN = S(base=(176, 172, 160), pale=(216, 211, 198), joint=(176, 172, 160), grain="rock_08", lay="slabs", slabs=1, tool="peck", gap=.0, deep=.0, proud=.0, tilt=.0, rough=.0085, chips=.0, pits=1., vary=.1, belly=.0, moss=.14, stain=.55, seed=62, depth=.85)
+PLAIN = S(base=(176, 172, 160), pale=(216, 211, 198), joint=(176, 172, 160), grain="rock_08", lay="slabs", slabs=1, tool="peck", gap=.0, deep=.0, proud=.0, tilt=.0, rough=.0050, chips=.0, pits=.45, vary=.1, belly=.0, moss=.14, stain=.55, seed=62, depth=.85)
 PAVE = S(base=(164, 160, 147), pale=(206, 202, 188), joint=(62, 56, 44), others=(((144, 143, 136), .3), ((178, 168, 146), .2)), grain="rock_05", lay="slabs", slabs=46, gap=.014, deep=.016, proud=.008, rough=.0026, corner=.06, crooked=.012, chips=.45, vary=.7, moss=.42, belly=.012, seed=63, depth=.9)
 
 

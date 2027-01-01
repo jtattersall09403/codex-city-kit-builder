@@ -136,6 +136,12 @@ def carved(name, scale=1.25):
     import ko_sculpt
     m = Mesh()
     ko_sculpt.put(m, name, tall=None, col=np.array([.66, .68, .64]))
+    if name != "reader":                                     # the rock they are half freed from: living rock, carved as a solid, its picks' work about them
+        from lite import rock
+        q = rock.carve({"reaching": 401, "singer": 402, "drummer": 403}.get(name, 404), [((0, .52, .75), (.74, .40, 1.15)), ((.25, .60, .45), (.62, .36, .80)), ((-.28, .58, .30), (.55, .40, .62)), ((0, .22, .02), (.66, .56, .24))], 1500, worn=.12, beds=(.36, .06, (.22, .05)), joints=[((1, .2, .3), .25, .03, .12), ((1, -.1, -.4), -.3, .025, .10)], rough=.04, moss=0., depth=.15, grid=80)
+        for P, _, C_, N in (p for v in q.parts.values() for p in v):
+            n = np.abs(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])).argmax(1)[:, None, None]; uv = np.stack([np.take_along_axis(P, np.array(w)[n].repeat(3, 1), 2)[..., 0] for w in ([1, 0, 0], [2, 2, 1])], -1)/2.2; l = np.asarray(C_).mean(-1, keepdims=True)
+            m.tris(ROCK, P, uv, np.clip(.25+.75*l/max(float(np.percentile(l, 85)), 1e-6), .2, 1.)*np.array([.80, .84, .80]), np.nan_to_num(N))
     for k, L in m.parts.items():
         m.parts[k] = [(P*scale, U, C, N) for P, U, C, N in L]
     m.hull([(x*scale, y*scale, z*scale) for x in (-.32, .32) for y in (-.42, .3) for z in (0, 1.75)])
