@@ -4,19 +4,19 @@
   "stair-street-12.jpg"
  ],
  "renders_sha": [
-  "01d343c4a6018aee40247d56368e1cea4f36df1a7c09221a1de406c4c9614392",
-  "5672bc92451624d112967b119df4dbe1640a9c758559d1b5fe9cdbe874ecc5ef"
+  "ac4e2fe443092f3f3758a48e534e66f1e5afb80eb655155e0540c717217f0916",
+  "fa282834ec771ab96f15ddb83b23f96d57336c75e0da9dfa408ee653fefc6657"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 85,
-   "says": "Wall, frieze, counter and shelves are near the study; short in the tool wall (flat drawing), fewer and plainer carvings and tools on the shelves, thin ceiling hangings, no fine stone litter round the carving bench"
+   "score": 87,
+   "says": "walls, frieze, counter and shelves level with the study; short in the clutter of work: bare chips, no tools by the carving, thinner corner stores"
   },
   {
    "render": 2,
-   "score": 74,
-   "says": "Same good shell, but the far half of the room is bare floor with a flat disc on a trestle, few things on the counter and walls, little of the carver's work or litter"
+   "score": 76,
+   "says": "same surfaces, but broad bare floor, a sparse far corner and shelf niches thinly stocked against the study"
   }
  ],
  "squares": [
@@ -61,73 +61,79 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "window surround stones on coursed wall",
+   "shows": "stone window surround, coursed masonry wall, corner of tool board",
    "wrong": [],
    "small": [
-    "window jamb leans and does not sit square under its lintel"
+    "the surround jamb and sill are smooth plain blocks, jamb sits slightly askew on the sill"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "tool board, woven hanging, carved beast head, lanterns",
-   "wrong": [],
+   "shows": "tool board, woven hanging, half-carved serpent head, lanterns on counter",
+   "wrong": [
+    "the serpent head is two colours split on a hard straight vertical line: cream crest and face edge against flat grey block, reading as two pieces or a missing texture"
+   ],
    "small": [
-    "stand-in: tool board is white line drawings on a flat plank, no tools with any depth",
-    "carved head reads as a cube with a flat top and flat back"
+    "stand-in: tool board is white line drawings on a plank",
+    "stand-in: woven hanging is a flat card"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "stocked corner shelves and counter with pots and lanterns",
+   "shows": "wares on wall shelves and counter, carved figures, patterned jars",
    "wrong": [],
    "small": [
-    "stand-in: mugs and jars are the same smooth orange body repeated"
+    "stand-in: mugs and bowl are plain turned shapes",
+    "stand-in: lanterns are smooth octagons"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "two figure shelves, jars, barrels, two upright sticks with blocks on top",
-   "wrong": [
-    "two bare sticks with plain rectangular blocks on top stand upright on the floor with nothing holding them: they read as blank placeholder signposts"
-   ],
-   "small": []
+   "shows": "two stone shelves of carved figures, long mallets leaning, jars, barrels",
+   "wrong": [],
+   "small": [
+    "thin dark pole runs up into the lower shelf, its top not clearly resting",
+    "shelf figures repeat the same three carvings"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "hearth with pan over logs, standing stones, basket",
+   "shows": "hearth with stone posts, fire, pan on a post",
    "wrong": [],
    "small": [
-    "stand-in: pan is a smooth octagonal dish on one thin rod",
-    "hearth stones are plain chamfered blocks"
+    "stand-in: pan balances on one thin rod over the fire",
+    "hearth posts are plain square blocks"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "carved head on its bench, stone chips, mallet",
+   "shows": "carving bench, serpent head block, stone chips, reed mat",
    "wrong": [],
    "small": [
-    "stone chips are a few large smooth-faced lumps"
+    "stone chips are clean little cuboids, little grit or dust between them"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "painted stone counter front",
+   "shows": "painted stone counter front and end",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: chisels on the counter read as crossed sticks"
+   ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "reed mat, barrel, baskets of grain",
+   "shows": "reed mats, leaning mallets, barrel, baskets of goods, jar",
    "wrong": [],
    "small": [
-    "grain in the baskets is a smooth faceted dome"
+    "mats overlap as flat identical sheets"
    ]
   },
   {
@@ -187,20 +193,21 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "niche, tool board, woven hanging, lanterns on counter",
+   "shows": "wall niche, tool board, hanging, counter with lanterns and cups",
    "wrong": [],
    "small": [
-    "grey lump between the two lanterns reads as a shapeless rock",
-    "stand-in: tool board is line drawings on a plank"
+    "niche holds one tiny figure and is otherwise bare",
+    "counter top is two slabs that do not line up"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "shelves with candles, jars and a green figure",
+   "shows": "candle niches and three stone shelves of bottles and bowls",
    "wrong": [],
    "small": [
-    "stand-in: flat purple disc lies on the middle shelf"
+    "the green bottle on the lower shelf rises into the shelf above, its neck hidden in the stone",
+    "stand-in: bottles and bowls are smooth turned shapes"
    ]
   },
   {
@@ -222,21 +229,21 @@
   {
    "render": 2,
    "square": "C3",
-   "shows": "under-counter shelf with wares, flagged floor",
+   "shows": "counter lower shelf with bottle, jug and hammer over a flagged floor",
    "wrong": [],
    "small": [
-    "wide bare floor behind the counter"
+    "floor in front is broad and bare"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "low shelf of pots, stone plinth, mat, rounded chest",
+   "shows": "low shelf of pots, plinth, wooden chest corner, mat",
    "wrong": [],
    "small": [
-    "stand-in: chest at the right is a wood-grained hump with a black band"
+    "stand-in: chest corner stands half under the shelf, crowding it"
    ]
   }
  ],
- "enough": "Two views from opposite sides of the shop show all four walls, ceiling, counter both faces, hearth, carving bench and shelves large."
+ "enough": "The two views from opposite corners show all four walls, the counter, hearth, carving bench, shelves, ceiling and floor large."
 }

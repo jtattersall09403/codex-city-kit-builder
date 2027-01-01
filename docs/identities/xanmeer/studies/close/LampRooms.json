@@ -6,12 +6,12 @@
   "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "515c51de7fb913768f3acec5e380828171e8728266abcda48a42c5e4aed9f710",
-  "3079493f3aa0cd6bcadf1e77357bcdd858832541c91ed98023f48d40513a75bb"
+  "e92ceeaf4ffdeaa5be344e255991ad357008ca6b0d77b40175d789c655716856",
+  "fbdae41e625ab90b10675e8b77613af7a7a8f33f0144f1a6bc5b6de7fa3a1278"
  ],
  "whole": {
-  "says": "Close in stone, frieze and fire. Short in the fullness of the back wall and its corner, and the hoist reads as a lumpy ball with no pulley or shaft.",
-  "score": 91
+  "says": "ours as richly built or more in ceiling, beams and walls; short in layered small stores round the table corner and in the relief of the floor",
+  "score": 93
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.6
    ],
    "render": 2,
-   "there": "hanging lantern on a bracket, step-pattern frieze, beam, wall",
-   "says": "Level: frieze, moulding and blocks as well made; lantern is the game's own.",
-   "score": 96
+   "there": "lantern on its ring under beams, stepped frieze, mossed ashlar",
+   "says": "ours has more depth in beams; frieze paler but as well cut",
+   "score": 97
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.6
    ],
    "render": 1,
-   "there": "ceiling beams, frieze, hoist net with load, hung line",
-   "says": "Surfaces level; the net's load is faceted lumps that spoil the hoist.",
-   "score": 90
+   "there": "net of goods on a beam, carved frieze, niche lintel, hung lines",
+   "says": "ours richer in structure and things",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     2.8
    ],
    "render": 1,
-   "there": "hoist log with lashing and a net of load, beams, frieze",
-   "says": "Study has a pulley wheel, lashing and a framed ceiling shaft; ours a faceted log and lumpy load.",
-   "score": 86
+   "there": "beam with rope lashing, net of sacks, plank ceiling, frieze",
+   "says": "ours richer in ceiling form; no pulley wheel",
+   "score": 98
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "glyph frieze with colour, ceiling slabs, big blocks",
-   "says": "Level, with moss and relief.",
-   "score": 98
+   "there": "glyph frieze, ceiling slabs, big mossed blocks",
+   "says": "level; ours has jointed ceiling and moss",
+   "score": 100
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "niche, laid table, stool, two barrels, mat",
-   "says": "Study heaps a net, a straw crate and many bottles round the table; ours stands sparse against the wall.",
-   "score": 88
+   "there": "niche with table, stool, barrels, ashlar wall",
+   "says": "wall level; no net or straw in the corner, ledge barer than the study corner",
+   "score": 93
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.3
    ],
    "render": 1,
-   "there": "niche with hung line above, peg board, table, barrels, rope rail",
-   "says": "Niche is as well made; the corner the study fills to the floor is thinner in ours.",
-   "score": 89
+   "there": "niche, table, hung line of gourds, map board, barrels, rope rail",
+   "says": "study has more layers at floor and wall; ours leaves bare wall and floor under and beside the table",
+   "score": 90
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     8.2
    ],
    "render": 1,
-   "there": "stone ledge, stacked bales and sacks, fire bowl",
-   "says": "Level: sacks and bales well modelled; the draped cloth is bedding, not counted.",
-   "score": 96
+   "there": "bales and sacks along a stone ledge, fire bowl",
+   "says": "ledge bare of cloth, sacks repeat one shape with blocky tied necks",
+   "score": 90
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     9.6
    ],
    "render": 1,
-   "there": "fire bowl on a carved pedestal, ashlar wall",
-   "says": "Level, pedestal richer.",
+   "there": "fire bowl on a carved pedestal, ashlar wall, ledge",
+   "says": "wall level, pedestal richer",
    "score": 98
   },
   {
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "woven bales, grain crates, flagstones",
-   "says": "Level: as full and as worn.",
-   "score": 97
+   "there": "open grain crates, bales, flagstones",
+   "says": "no coil of rope or net; grain is a flat speckled dome",
+   "score": 92
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     10
    ],
    "render": 1,
-   "there": "shaft curb, mat, flagstones, room below",
-   "says": "Level in curb and floor.",
+   "there": "shaft curb with moss, lined shaft with things below, mat",
+   "says": "ours richer below; flags flatter than study",
    "score": 96
   },
   {
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "shaft curb, sacks, mossy flagstones",
-   "says": "Study's flags have more relief, broken edges and wet shine; ours are flat with printed moss.",
-   "score": 91
+   "there": "shaft curb, sacks, mossed flags",
+   "says": "study flags have deeper relief and broken joints; ours flat with moss speckle",
+   "score": 90
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "flagstones, curb corner, pedestal foot",
-   "says": "Study's floor has deeper broken joints and worn relief; ours flatter with green speckle.",
-   "score": 91
+   "there": "flat flags with a moss carpet, curb end, pedestal step",
+   "says": "study floor far deeper in relief and wear; ours flat and blotched",
+   "score": 88
   }
  ],
- "whole_sha": "9813a440358d7c6644543595c3206267c589794859efd5e07d415bc73acbd1c0"
+ "whole_sha": "a4da647e11a1c664f187d656fe9306b0711cab23f93e4021a42712bf3d18b345"
 }

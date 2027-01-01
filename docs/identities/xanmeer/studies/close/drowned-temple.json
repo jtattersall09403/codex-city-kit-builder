@@ -8,14 +8,14 @@
   "drowned-temple-12.jpg"
  ],
  "renders_sha": [
-  "2fbc7c0da15b93f446e5cb07624b22570e5efb83b3d5362a71116ea0909228cf",
-  "62bca7a714cf613a9d2458066f984e5d7682504f10b6bfc364dc09537ba12c40",
-  "09e34dc34f91f3070599947b4283e0b7dc2a3bb0890ad8237dbe740d089a2523",
-  "a58da81da3e8d31ab295292a19da2333b34017aacfe1657c958b909ac33d0b87"
+  "317d0050660b265291e0e3af145ac46f076dbdafa54c84d0aff1cf6eb89e83c8",
+  "1f494fc1e5ed3269eb69383330ff4641c449f4580ece008dc43749b70abc0b97",
+  "52b54f015c03f40095ad43bd524cb203e2c14625d991e431640d024b30c62602",
+  "323714f11033d695bfaadb7297adc1e7dc85cc399a1de5aa23e374778a5739b5"
  ],
  "whole": {
-  "says": "ours is a well built stepped temple with stair, serpent heads, shrine and breach; short in thick roots and hanging growth, fine relief, dark staining and tumbled blocks",
-  "score": 85
+  "score": 89,
+  "says": "pyramid, stair, heads, frets and shrine are as rich as the study; ours lacks the heavy gripping roots, hanging and wet growth and stain on the stone, and its boulders are plain"
  },
  "squares": [
   {
@@ -23,8 +23,8 @@
    "shows": "canopy of a great tree with hanging moss over misty jungle; nothing built",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "not counted: free-standing jungle tree and mist, the game's own",
+   "there": "nothing",
+   "says": "not counted: free-standing tree and mist, nothing built",
    "score": null
   },
   {
@@ -37,9 +37,9 @@
     5.4
    ],
    "render": 2,
-   "there": "top shrine with two fret friezes, doorway, windows, terraces and stair",
-   "says": "level in coursing and fret; study frieze has varied glyph carving and stepped cornered tiers, ours repeats one small fret and has a plain box under it",
-   "score": 90
+   "there": "top shrine with two fret bands, door, windows, bowls, stair and fret tiers",
+   "says": "level: ours is as crisp and as carved",
+   "score": 95
   },
   {
    "square": "A3",
@@ -52,7 +52,7 @@
    ],
    "render": 2,
    "there": "stair balustrade and fret terraces with creeper",
-   "says": "as much carved work and coursing as the study's corner",
+   "says": "ours is richer in built detail; jungle and mist are not counted",
    "score": 96
   },
   {
@@ -60,8 +60,8 @@
    "shows": "jungle and hanging moss; only the roof edge of the small house, which is left out on purpose",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "not counted: jungle; the small house is left out on purpose",
+   "there": "nothing",
+   "says": "not counted: trees and the left-out house roof",
    "score": null
   },
   {
@@ -74,8 +74,8 @@
     7.0
    ],
    "render": 1,
-   "there": "serpent head on a balustrade, broken base, roots over a fret wall",
-   "says": "study roots are a thick knotted mass gripping tumbled masonry; ours are thin smooth sticks with blunt ends",
+   "there": "side stair with balustrade, serpent head, fret block with roots, boulders",
+   "says": "the study is richer: thick gripping roots and a wet mossy ledge; ours has thin stick roots and plain faceted boulders",
    "score": 80
   },
   {
@@ -88,9 +88,9 @@
     7.2
    ],
    "render": 1,
-   "there": "broken fret terraces, rubble core, roots, stair and serpent head",
-   "says": "study has fine relief on every band, dark water stains and a torn overhang; ours has plain courses, a shallow rubble patch and even stone",
-   "score": 82
+   "there": "terraces with a rubble breach, roots, blocks and a serpent head",
+   "says": "the study is richer in the torn core, root mass, carved ledges and wet stain; ours is a shallow rubble patch with loose boxes",
+   "score": 86
   },
   {
    "square": "B3",
@@ -102,17 +102,17 @@
     8.6
    ],
    "render": 2,
-   "there": "long stair, two serpent heads, terraces",
-   "says": "ours heads are richer; treads are uniform with moss dabs and less worn",
-   "score": 93
+   "there": "long stair with balustrades, two serpent heads and fret terraces",
+   "says": "ours is as rich: feathered heads, mossed worn steps and deep frets",
+   "score": 96
   },
   {
    "square": "B4",
    "shows": "the small house with its own stair, red painted joints: left out on purpose, ours is a ruined camp",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "not counted: the small house is left out on purpose",
+   "there": "nothing",
+   "says": "not counted: the house is left out on purpose",
    "score": null
   },
   {
@@ -125,9 +125,9 @@
     8.0
    ],
    "render": 1,
-   "there": "ledge and fallen blocks at the waterline",
-   "says": "study has large tumbled blocks at angles with a bare root into the water; ours is a neat row of small blocks and no root",
-   "score": 75
+   "there": "fallen blocks and a ledge block at the waterline",
+   "says": "the study has a bare root, tilted mossy drowned blocks and a stepped stone ledge; ours has many-sided boulders and box blocks with thin growth",
+   "score": 81
   },
   {
    "square": "C2",
@@ -139,9 +139,9 @@
     7.6
    ],
    "render": 1,
-   "there": "quay ledge with fret face at the waterline",
-   "says": "ours is comparable in blocks; flat pale stone, little wet staining, and an odd slot with lines in the quay",
-   "score": 85
+   "there": "ledge walk of blocks along the wall foot",
+   "says": "the study's ledge is a long worn stained slab walk; ours is broken boxes with an open black slot and little wet staining",
+   "score": 84
   },
   {
    "square": "C3",
@@ -153,19 +153,19 @@
     9.8
    ],
    "render": 2,
-   "there": "stair and cheeks going into the water",
-   "says": "above water level in form; ours treads are smooth even bars with flat moss and no wet algae line; drowned part not counted",
-   "score": 88
+   "there": "stair and balustrades running into the water",
+   "says": "level: mossed steps and blocks; what lies under the water is not counted",
+   "score": 95
   },
   {
    "square": "C4",
    "shows": "open water with reflections and a sliver of muddy bank",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "not counted: open water only",
+   "there": "nothing",
+   "says": "not counted: open water and bank",
    "score": null
   }
  ],
- "whole_sha": "05ba6f100f0ef829c448f395c7abe23267a40b75ca5ffbda061ab8f106208815"
+ "whole_sha": "3344d33d5e27bbfe95b7cbe47247793272c2ddebe57085e8184281610a708136"
 }

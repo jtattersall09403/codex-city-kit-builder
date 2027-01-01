@@ -104,8 +104,8 @@ def main(argv):
     still = []                                                  # channels, basins and chutes: each a sheet at its own height, for whoever draws or lays the water
     for s in scenes.OUT:
         for q in P[s].waters:
-            if q['kind'] not in ('channel', 'pool', 'chute') or q['wide'] > 20: continue
-            (x0, y0, z0), (x1, y1, _) = q['top'], q['foot']; w = q['wide']/2; y0, y1 = (max(y0, y1), min(y0, y1)) if q['kind'] != 'pool' else (y0+w, y0-w); ox, oy = OFFSET[s]
+            if q['kind'] not in ('channel', 'pool') or q['wide'] > 20: continue
+            (x0, y0, z0), (x1, y1, _) = q['top'], q['foot']; w = q['wide']/2-(.035 if q['kind'] == 'channel' else .03); y0, y1 = (max(y0, y1), min(y0, y1)) if q['kind'] != 'pool' else (y0+w, y0-w); ox, oy = OFFSET[s]
             still.append(dict(outline=[[round((a+ox)*70, 2), round((b+oy)*70, 2)] for a, b in ((x0-w, y1), (x0+w, y1), (x0+w, y0), (x0-w, y0))], level=round((z0-(.03 if q['kind'] == 'chute' else 0))*70, 2), deep=q['deep'], kind='pool', type='still', what=q['why']))
     dump('water.json', still)
     maps = ROOT/'work/xanmeer/maps'; worn = sorted({m for k in used for m in MADE[k].parts}); print(dds.pack(maps, D/'Data/textures/Argonia/Xanmeer', worn, {k: 2048 if k in look.STONE or k in look.CARVED or k in ('XanTrim', 'XanPaint', 'XanSlab') else 1024 for k in worn}, 4) and len(worn), 'sheets;', len(N), 'models,', sum(v['triangles'] for v in N.values()), 'triangles;', len(refs), 'placed outside'); return n

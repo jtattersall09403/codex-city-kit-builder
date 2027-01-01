@@ -8,43 +8,43 @@
   "idol-pit-10.jpg"
  ],
  "renders_sha": [
-  "f0058cdf0238098b2db1685414052b7d7309a892211e1c05df661786c3e8c91b",
-  "90c84629b61a02ff17901431f1a4b2e7d0c53513f943cd2643411b7a15d52df9",
-  "5696a2a75d004ba7ccfd49b004e583d9c0b851fa57d922fa62db05601da704c6",
-  "a6af594827351975e114573fe20ea4b8634bccd42b65dc81eb4e52dfcb77f2c6",
-  "4e663d1d6941fd2264fdba7874a0a109e5335f6620118b0f6e0257b71ef9ad5b",
-  "edd889accf655c90a0db1c43ea87ae5f1cb066e76bd28230a03311a4f2a35fc9"
+  "6e740e6aa8538b06e48069e79370098538595e413ac98dc33e106f636c25db09",
+  "a5645ff79561b237a1ab9efad1aa2fe42490cf319d3ae0304b3d06f1506d4b5f",
+  "723e8e2e305fb3f8a400cbed2c8cd3f51c3dbb532d67f50a4049cf0009c0b2b4",
+  "ce961b600c86cc14edcd0d8dc2ac33b945d39207ccd6ca64ae5117a5e69e82ab",
+  "d8ab163fa7b1a0d01aa8c181e7d1b52039ded72c7eac03bb72af3e359927ad38",
+  "f4686fa2682626db6448c22a32a961302bcb8130bf17e1d8142cbc9cdd864368"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "idols, crane, stair and terraces are as built as the study; ledges a little barer"
+   "score": 89,
+   "says": "layout, idols, ledges and crane are near the study; walls are flatter and repetitive, idol carving softer, ledges barer"
   },
   {
    "render": 2,
-   "score": 91,
-   "says": "rich carving and growth; leaf cards and open wall slots read flat close up"
+   "score": 86,
+   "says": "carvings rich; wall facing is thin flat plates and smeared rock at close range"
   },
   {
    "render": 3,
-   "score": 91,
-   "says": "crane and idols are level; far walls plain"
+   "score": 88,
+   "says": "full view with rich crane and idols; walls are flat and uniform"
   },
   {
    "render": 4,
-   "score": 86,
-   "says": "fine fallen head and paving; the fallen hand is a knobbed lump and the creeper clumps jut as shelves"
+   "score": 85,
+   "says": "good fallen head and hoist; knobbed figure and plate-like wall facing fall short"
   },
   {
    "render": 5,
-   "score": 88,
-   "says": "idols and terraces rich; striped awning reads as a bare frame"
+   "score": 85,
+   "says": "strong skyline of idols; walls show patchwork plates and flat creeper shelves"
   },
   {
    "render": 6,
-   "score": 94,
-   "says": "a lived-in terrace with cloths, bench, hearth and awnings; short only in flat leaf cards"
+   "score": 88,
+   "says": "lived-in ledge with good goods; facing plates and stiff cloths"
   }
  ],
  "squares": [
@@ -81,87 +81,79 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "pit corner with an idol above and a brown root climbing the wall",
+   "shows": "pit corner, idol, lizard-like root on the wall, ledge",
    "wrong": [
-    "the root on the corner wall is broken into separate brown slivers that float off the stone"
+    "the brown root/lizard shape on the corner has loose broken-off strips floating below it on the wall"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "terrace with hung cloths, a bench and a door below",
+   "shows": "two idols, hanging cloths, striped awning, door",
    "wrong": [],
-   "small": [
-    "stand-in: work table is a plain frame"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "red and green awnings, a hearth and drying cloths",
+   "shows": "fire under red awning, green awning, stepped walls",
    "wrong": [],
-   "small": [
-    "the terraces have long bare stretches"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "crane on the rim, wall and stair",
+   "shows": "crane foot, wall, stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "terrace flags, divider wall, a block at the rim",
+   "shows": "west ledges, hanging creeper, block at the pit edge",
    "wrong": [
-    "the block at the rim juts out over the lower terrace with nothing under it"
+    "the block at the foot of the square juts over the drop with nothing under it"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "lower terrace wall, ladder, tripod and creepers",
+   "shows": "lower wall, ladder, small tripod, near paving",
    "wrong": [],
-   "small": [
-    "the ladder is very thin at this distance"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "pit floor with carved fallen blocks and the near rim paving",
+   "shows": "fallen carving in the pit, ladder, creepers, near paving",
    "wrong": [],
-   "small": [
-    "the rim's top edge is a smooth smeared strip"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "near rim paving and stair",
+   "shows": "near paving and stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "creeper from below over the wall",
-   "wrong": [
-    "the creeper is a streak of identical flat leaf cards stretched sideways through the air"
-   ],
-   "small": []
+   "shows": "rock wall top against trees, idol slab",
+   "wrong": [],
+   "small": [
+    "hard-edged overlapping rock planes show as seams"
+   ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "idol's hands and lap above creepers",
+   "shows": "idol lap and hands",
    "wrong": [],
    "small": [
-    "leaf cards read as separate flat chips close up"
+    "fingers are square-ended blocks"
    ]
   },
   {
@@ -183,72 +175,70 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "hanging creeper, wall blocks",
+   "shows": "wall facing close",
    "wrong": [
-    "wall blocks gape from each other and from the rock, showing deep black slots"
+    "facing blocks are thin flat plates laid on rough rock, with open black slots between them and hard offset edges"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "frieze ledge with creepers over the block wall",
-   "wrong": [],
-   "small": [
-    "dark open slots between the wall blocks"
-   ]
+   "shows": "glyph ledge under idol, wall",
+   "wrong": [
+    "facing blocks are thin flat plates laid on rough rock, with open black slots between them and hard offset edges"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "two idols with creepers and a ladder",
+   "shows": "idols above creeper",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "palms, crane frame, awning edge",
+   "shows": "trees and crane frame",
    "wrong": [],
    "small": [
-    "stand-in: trees and palms are plain game-plant stand-ins"
+    "stand-in: trees"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "hung cloth close up",
+   "shows": "hung sackcloth close",
    "wrong": [],
    "small": [
-    "cloth is a nearly flat sheet with no fold or hem"
+    "cloth hangs as a stiff flat sheet with a straight cut edge"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "hung cloth and tool board",
-   "wrong": [],
-   "small": [
-    "cloth is flat; stand-in: tool board is a plain board"
-   ]
+   "shows": "cloth, tool board, rail",
+   "wrong": [
+    "the rope rail runs straight across and through the tool board"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "wall with creeper stems, ladder, rack and basket",
+   "shows": "ladder, creeper, rack, basket",
    "wrong": [],
    "small": [
-    "bare creeper stems are thin black lines on the wall"
+    "creeper stems are bare black strips"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "red awning, hearth with pan and ferns",
+   "shows": "red awning, cooking fire, wall",
    "wrong": [],
-   "small": [
-    "stand-in: cooking pot and plants are plain bodies"
-   ]
+   "small": []
   },
   {
    "render": 3,
@@ -285,51 +275,47 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "stair flank at the pit corner and wall",
+   "shows": "sloped stone coping against the far wall",
    "wrong": [],
    "small": [
-    "the sloped stair flank is a bare coping over a recessed triangle"
+    "the slope reads as a stair side with no steps"
    ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "far pit wall with creepers and a striped awning",
+   "shows": "far wall and ledges",
    "wrong": [],
-   "small": [
-    "the far wall is very plain block coursing"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "row of idols over the terrace with cloths and a red awning",
+   "shows": "idols, cloths, red awning",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "crane treadwheel on its timbers",
+   "shows": "treadwheel of the crane",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "rim paving and kerb",
+   "shows": "paving, kerb, grass",
    "wrong": [],
-   "small": [
-    "stand-in: grass tufts are flat cards"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "rim paving, kerb and grass",
+   "shows": "paving, kerb, grass",
    "wrong": [],
    "small": [
-    "stand-in: grass tufts are flat cards on flat ground"
+    "stand-in: grass tufts sit on faceted patches"
    ]
   },
   {
@@ -353,110 +339,103 @@
   {
    "render": 4,
    "square": "A1",
-   "shows": "hoist tripod head and rope, door, creeper",
-   "wrong": [],
-   "small": [
-    "a brown ball sits on the pulley block"
-   ]
+   "shows": "hoist head, door, wall",
+   "wrong": [
+    "rough wall stone has stretched diagonal streaks and triangle-shaped shading patches"
+   ],
+   "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "drying cloths, green awning and the back of a fallen idol slab",
-   "wrong": [],
-   "small": [
-    "wall courses have open black slots"
-   ]
+   "shows": "cloths, creeper mat, carved slab",
+   "wrong": [
+    "the creeper lies as a flat leaf shelf jutting from the wall, with black strips on top"
+   ],
+   "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "wall with creeper clumps",
+   "shows": "wall facing and creeper",
    "wrong": [
-    "creeper clumps start mid-wall as flat leaf shelves with no stem or root",
-    "wall blocks are thin flat plates with open black slits, stuck over rough rock"
+    "facing blocks are thin flat plates laid on rough rock, with open black slots between them and hard offset edges"
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "stair and creeper clumps on the wall",
-   "wrong": [
-    "the creeper clumps stick out from the bare wall face as flat-topped shelves with nothing under them"
-   ],
+   "shows": "stair and wall",
+   "wrong": [],
    "small": [
-    "a thin slab sits stuck on the wall face below the stair"
+    "stair treads are thin uneven strips"
    ]
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "slung block on the hoist with rubble behind",
+   "shows": "slung block, rubble",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "stone feathers of the fallen head and loose rubble",
+   "shows": "rubble, fallen serpent head",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "fallen head, carved block and the fallen idol's knobbed hand above",
+   "shows": "serpent crest, carved blocks, door, fallen figure",
    "wrong": [
-    "the fallen idol's hand is a heap of round knobs like a bunch of grapes, not a carved hand"
+    "the fallen figure's limb above the head is a mass of round knobs that reads as nothing carved"
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "stair flank wall",
+   "shows": "sloped coping over a mossy block wall",
    "wrong": [
-    "the wall under the stair is a different, far larger, dark green stone from everything around it, cut off hard by the coping"
+    "the sloped coping cuts across the block wall, and the rock beside it shows flat triangular facets"
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "rope end lying on the paving",
+   "shows": "rope end on paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "hoist leg and the head's jaw on the paving",
+   "shows": "hoist leg and serpent jaw",
    "wrong": [],
-   "small": [
-    "the hoist leg ends in a plain cut disc with no footing"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "jaw and paving",
+   "shows": "serpent jaw on paving",
    "wrong": [],
-   "small": [
-    "the teeth are smooth soft cones"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "flagstone paving with moss in the joints",
+   "shows": "paving slabs with mossy joints",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "idol from below with palms",
+   "shows": "idol against palms",
    "wrong": [],
    "small": []
   },
@@ -486,94 +465,91 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "wall with a striped awning frame and a slat rack",
-   "wrong": [
-    "the striped awning has no roof seen from below: only a narrow strip of cloth along its front pole"
-   ],
-   "small": []
+   "shows": "striped awning and creepers",
+   "wrong": [],
+   "small": [
+    "creeper at left is a solid clump of leaves"
+   ]
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "idols, drying cloths and a netted bundle",
+   "shows": "idols above hung cloths",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "idols above a red awning and hoist head",
+   "shows": "idols, red awning, fire",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "crane and wall with creeper",
-   "wrong": [
-    "creeper clumps start mid-wall as flat leaf shelves with no stem or root"
-   ],
+   "shows": "crane above the wall",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "bare wall and ladder",
+   "shows": "lower wall and ladder",
    "wrong": [],
    "small": [
-    "a row of small dark pegs on a bare wall with no use"
+    "large bare rough patch with a row of small black pegs"
    ]
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "creeper over the lower wall",
+   "shows": "lower wall in palm shadow",
    "wrong": [
-    "a pale ring-shaped scrap shows in the creeper, plainly an error"
+    "facing blocks are thin flat plates laid on rough rock, with open black slots between them and hard offset edges"
    ],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "hoist with slung block and fallen idol slab",
+   "shows": "hoist with block, carved slab",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "fallen idol hand, wall and door with roots",
+   "shows": "creeper, fallen figure, door",
    "wrong": [
-    "the fallen idol's hand is a lumpy mass of knobs that reads as no shape"
+    "the fallen figure's limb is a mass of round knobs",
+    "the creeper lies as a flat leaf shelf over the doorway"
    ],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "hanging creepers over the wall",
-   "wrong": [],
-   "small": [
-    "the leaves are large flat cards close up"
-   ]
+   "shows": "wall facing under the glyph ledge",
+   "wrong": [
+    "facing blocks are thin flat plates laid on rough rock, with open black slots between them and hard offset edges"
+   ],
+   "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "idol with bowl above creeper clumps",
+   "shows": "idols and creeper",
    "wrong": [],
-   "small": [
-    "the clumps stand off the ledge in flat layers"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "palms and crane",
+   "shows": "crane and trees",
    "wrong": [],
    "small": [
-    "stand-in: plants and trees are plain bodies"
+    "stand-in: trees"
    ]
   },
   {
@@ -588,74 +564,67 @@
   {
    "render": 6,
    "square": "B1",
-   "shows": "hung cloths",
+   "shows": "orange and tan cloths",
    "wrong": [],
    "small": [
-    "cloths are stiff with the same weave"
+    "cloths hang as stiff flat sheets"
    ]
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "hung cloths, work bench, ladder and rack on the terrace",
+   "shows": "cloths, table, ladder, rack",
    "wrong": [],
-   "small": [
-    "stand-in: work table is a plain frame"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "hearth, green awning and the terrace wall",
+   "shows": "fire, awnings, far wall",
    "wrong": [],
-   "small": [
-    "the green awning is a flat stiff sheet"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "far wall with creeper",
+   "shows": "far wall facing",
    "wrong": [
-    "wall blocks are thin flat plates with open black slits, stuck over rough rock",
-    "creeper clumps start mid-wall as flat leaf shelves with no stem or root"
+    "facing blocks are thin flat plates laid on rough rock, with open black slots between them and hard offset edges"
    ],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "wall foot and cloth",
+   "shows": "wall foot under the orange cloth",
    "wrong": [
-    "a wall block plate stands proud of the rock with an open edge, reading as stuck on"
+    "facing blocks are thin flat plates laid on rough rock, with open black slots between them and hard offset edges"
    ],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "gallery flagstones with mossy joints",
+   "shows": "paving slabs with mossy joints",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "ledge edge, posts, grass tuft",
-   "wrong": [
-    "a grass tuft hangs in the air off the ledge edge"
-   ],
+   "shows": "ledge edge, cloth frame, blocks",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "lower wall, door, creeper",
-   "wrong": [],
-   "small": [
-    "rock face is one smooth stretched texture with faceted creases"
-   ]
+   "shows": "creeper over the lower door",
+   "wrong": [
+    "the creeper lies as a flat leaf shelf with a straight top over the door"
+   ],
+   "small": []
   }
  ],
- "enough": "Six views: the whole pit from its rim and its far end, the terrace walk, the idols from below, the far wall from the pit floor and the fallen head close, which between them show large every face of the pit and each made thing on it."
+ "enough": "Six views from the rim, both ledges and the pit floor show every wall, the idols, the crane, hoists, fallen carvings, awnings and paving large."
 }

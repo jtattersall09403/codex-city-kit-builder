@@ -7,37 +7,37 @@
   "crocodile-light-10.jpg"
  ],
  "renders_sha": [
-  "1d082904f46ef617a235d3fac4452732e985f2433eee203260cadf39287a8e54",
-  "ad29e698ece0207af55230248825654cd8335638de6693d0aed9143378d5b9a5",
-  "6ee322cef2725be9b6c05448c190c5d76041a09ad4e0c818d50c48d51933b8e1",
-  "b739433697b01ef676e0eb28d3176b2f2c24fd1cb53e88411f7b29b5917655b2",
-  "3b5bd588e40d3667ab922c9607395ae270ac0e7470ecb19e34b06e91f0376506"
+  "11e1edd89cef0d383696461cca5b43e513205156c64bf14b8eedbf00781f1666",
+  "80ce13ae3c0fbae5f51c443d0454124661cd80a4b72dd538b8aad8125e361183",
+  "8d482caf3f216706909215d7407e28f8e4086ab1ff630dc58222dcee5d11124c",
+  "38c6e3aff8dc6b68e20a828db76c4fbcc62fdcd138e4279f244e40d4dba916da",
+  "23847caa70e695e942cbbd4e9fc071ce4b51441e285a41741a4a021511b65edb"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "head and stairs strong; quay dressing sparse, moss one speckle, no lamps or moorings seen"
+   "score": 96,
+   "says": "rich and well modelled"
   },
   {
    "render": 2,
-   "score": 93,
-   "says": "close to the study; short in quay goods and boat fittings, fewer broken stones"
+   "score": 95,
+   "says": "as full as the study at this distance"
   },
   {
    "render": 3,
-   "score": 80,
-   "says": "mouth is flat repeated slabs, slotted joints, plain cone teeth, nothing in it"
+   "score": 82,
+   "says": "plain cone teeth, flat slab roof, crossing tooth roots"
   },
   {
    "render": 4,
-   "score": 90,
-   "says": "rich side view; quay thinly dressed, boat unmoored"
+   "score": 94,
+   "says": "rich side face; gum knobs repeat"
   },
   {
    "render": 5,
-   "score": 92,
-   "says": "rear tower and terrace well carved; terrace top sparse"
+   "score": 95,
+   "says": "carved back wall and quay band are rich"
   }
  ],
  "squares": [
@@ -81,14 +81,16 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "upper jaw with teeth, lower teeth, stone post",
+   "shows": "upper and lower teeth, stone post with cap, plants",
    "wrong": [],
-   "small": []
+   "small": [
+    "the post is a plain block"
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "mouth with brazier, stair, jars, round tower",
+   "shows": "stair into the mouth, brazier, teeth, jars, round tower",
    "wrong": [],
    "small": []
   },
@@ -173,14 +175,16 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "head, tower, ring terrace with plants",
+   "shows": "side of the head, teeth, planter ledge, back tower",
    "wrong": [],
-   "small": []
+   "small": [
+    "a stack of squared blocks sticks out at the jaw hinge"
+   ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "jaws, round turret, stairs, jars",
+   "shows": "snout, landing stairs, posts, jars, boats",
    "wrong": [],
    "small": []
   },
@@ -203,18 +207,16 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "reflection on water",
+   "shows": "water with the reflection",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "boat and stair foot, reflection",
+   "shows": "water with the reflection, stair foot",
    "wrong": [],
-   "small": [
-    "the boats have no mooring rope"
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -226,102 +228,104 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "roof of the mouth and upper tooth roots",
-   "wrong": [],
-   "small": [
-    "flat slabs with the same moss blotches"
-   ]
+   "shows": "roof of the mouth and tooth roots",
+   "wrong": [
+    "the roof of the mouth is broad flat slabs with smooth faces and moss as flat blotches"
+   ],
+   "small": []
   },
   {
    "render": 3,
    "square": "A2",
    "shows": "roof of the mouth slabs",
    "wrong": [
-    "the roof of the mouth has open slots at the slab joints with thin fins and paper edges standing in them"
+    "the roof of the mouth is broad flat slabs with smooth faces and moss as flat blotches"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "roof of the mouth slabs and tooth roots",
+   "shows": "roof slabs and tooth roots",
    "wrong": [
-    "the roof of the mouth has open slots at the slab joints with thin fins and paper edges standing in them"
+    "the roof of the mouth is broad flat slabs with smooth faces and moss as flat blotches"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "upper tooth roots from below",
+   "shows": "upper tooth roots close up",
    "wrong": [
-    "gaps between the gum pieces show sky and hollow edges behind the teeth"
+    "the upper tooth roots are faceted shells that cross one another and leave open gaps and ragged paper-thin edges"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "upper teeth and wall blocks, water beyond",
+   "shows": "hanging teeth, stacked wall blocks, water",
    "wrong": [],
    "small": [
-    "teeth are plain faceted cones"
+    "the teeth are faceted smooth cones"
    ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "block walls and a dark door",
+   "shows": "throat wall of blocks and the door",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "block walls and a dark door",
+   "shows": "door, throat wall, teeth",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "upper teeth, tower, water",
+   "shows": "hanging teeth, tower",
    "wrong": [],
    "small": [
-    "teeth are plain faceted cones"
+    "the teeth are faceted smooth cones"
    ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "lower teeth in ringed sockets, ferns",
-   "wrong": [],
-   "small": [
-    "lower teeth are plain smooth cones, all alike"
-   ]
+   "shows": "row of lower teeth, ferns",
+   "wrong": [
+    "the lower teeth are plain smooth cones each set on a thick ring, like traffic cones"
+   ],
+   "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "scaled floor with moss",
+   "shows": "scale-carved floor, tooth collars",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "scaled floor, door sill, teeth",
-   "wrong": [],
+   "shows": "scale-carved floor, teeth",
+   "wrong": [
+    "the lower teeth are plain smooth cones each set on a thick ring, like traffic cones"
+   ],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
    "shows": "lower teeth, paving, ferns",
-   "wrong": [],
-   "small": [
-    "lower teeth are plain smooth cones"
-   ]
+   "wrong": [
+    "the lower teeth are plain smooth cones each set on a thick ring, like traffic cones"
+   ],
+   "small": []
   },
   {
    "render": 4,
@@ -361,18 +365,20 @@
   {
    "render": 4,
    "square": "B2",
-   "shows": "jaws, glyph band, brazier, jars",
+   "shows": "jaws from the side, carved band, brazier, jars",
    "wrong": [],
    "small": [
-    "a thin pale line hangs above the flame"
+    "the round gum knobs repeat evenly in a row"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "scaled side wall, block pier, lower teeth",
+   "shows": "jaw hinge, block stack, scale wall, tower",
    "wrong": [],
-   "small": []
+   "small": [
+    "a stack of squared blocks juts out at the jaw hinge"
+   ]
   },
   {
    "render": 4,
@@ -393,7 +399,7 @@
   {
    "render": 4,
    "square": "C2",
-   "shows": "terrace wall, glyph band, creeper, boat end",
+   "shows": "carved quay band, boat, water",
    "wrong": [],
    "small": []
   },
@@ -456,9 +462,11 @@
   {
    "render": 5,
    "square": "B3",
-   "shows": "side of the head, terrace with plants and a cask",
+   "shows": "back corner, paving, plants, barrel",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: the plants are flat cards"
+   ]
   },
   {
    "render": 5,
@@ -484,7 +492,7 @@
   {
    "render": 5,
    "square": "C3",
-   "shows": "terrace wall with glyph band",
+   "shows": "carved quay band and reflection",
    "wrong": [],
    "small": []
   },
@@ -496,5 +504,5 @@
    "small": []
   }
  ],
- "enough": "Front stair, far quarter, inside the mouth, side and back show every face, the quay, boats and the mouth large."
+ "enough": "Five views show the front approach, both sides, the back wall and quay, and the inside of the mouth to the door, so each built face is seen large."
 }

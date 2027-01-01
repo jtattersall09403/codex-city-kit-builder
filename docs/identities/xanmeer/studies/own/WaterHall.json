@@ -8,43 +8,43 @@
   "drowned-temple-15.jpg"
  ],
  "renders_sha": [
-  "264d43a271165e16346aecef4da1ca7f8cc79fc058183358d342c5db8cda36b4",
-  "d66619e2e1ab135d2fbe299da4ff98a24dba2ab6ebc3e80757bc9b551a478387",
-  "917a8c383983daafe6e5c8f7814dc06ffb95b8846fafcbce6748c95adce33dfa",
-  "2ba989bdfc594f751ccd2e99c342fc44f1560e7184e1d7e3dfa7bf1babd8dc7d",
-  "295bdd90fa32587ee7ea98a332acec67a0f1989e05b4fe7f83d3be5a241a8d62",
-  "338b82f8c4dbbab888ea80e02bae42b364efe84af64a42ab6641f31c688e57be"
+  "fcad53cff8579e4b1ac45a2d51a3f9d3b7812fd759a7c784593247f62154370f",
+  "58c41c7147f767b05bd678c84661da36113a01098d7ad3c249d355a5139965f4",
+  "2dd0b08e2796bc7a29ab300b39a9b2826d475be3eec65111baf5e587cbdca561",
+  "503105235a6625b699fa18b5573addb9e1de08f9e25a4055b11e4f549b9c53bc",
+  "3483bf1ddd4ca844d8f8e616d484bdb161219633d2e761b822b4caa18b637841",
+  "6964b1b711d17d7825c57946c84c6385df11548aa298684157688d7b4225a75c"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "rich in carving, columns and ceiling; short in roots and growth breaking the masonry, depth of the wall bays and dressed ledges"
+   "score": 89,
+   "says": "the snake pillars, friezes, vault and sun wall are as rich as the study; short in a plain straight stair, thinner roots and wet growth, and bare ledges"
   },
   {
    "render": 2,
-   "score": 88,
-   "says": "serpent piers are strong; kerbs and aisle are plain, few goods and little growth"
+   "score": 86,
+   "says": "rich coils and stonework; the side walk is bare, with smooth urns and no goods on the sills"
   },
   {
    "render": 3,
-   "score": 89,
-   "says": "full colonnade and pool; near kerbs are plain blocks, moss is flat card"
+   "score": 88,
+   "says": "vault and pillars level with the study; the end wall is flat courses with two small niches, and the ledges are near empty"
   },
   {
    "render": 4,
    "score": 72,
-   "says": "bare ashlar and wide empty floor, niches empty, no growth or carved depth beside the study"
+   "says": "good ashlar and friezes, but a large bare room: empty niches, a plain square dais, flat faceted crystals and few things"
   },
   {
    "render": 5,
-   "score": 73,
-   "says": "one carved door on a broad plain wall, little relief or growth, two pots"
+   "score": 76,
+   "says": "good stone and a carved door, but one flat wall with nothing grown, hung or lying on it bar urns"
   },
   {
    "render": 6,
-   "score": 77,
-   "says": "shrine niches and slabs help; walls and floor stay plain and sparse"
+   "score": 76,
+   "says": "friezes and carved slabs are good; floor is wide and bare, goods few and small, crystals plain"
   }
  ],
  "squares": [
@@ -69,95 +69,82 @@
   {
    "render": 1,
    "square": "A3",
-   "shows": "stepped ceiling beams, frieze, capitals",
-   "wrong": [],
-   "small": [
-    "thin thread-like roots at the skylight"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A4",
-   "shows": "column capital, serpent head, frieze bands, hanging moss",
-   "wrong": [],
-   "small": [
-    "hanging moss is a flat card with a cut edge"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B1",
-   "shows": "serpent columns, niche, pot",
-   "wrong": [],
-   "small": [
-    "stand-in: pot is a plain ribbed body"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "serpent columns, sun disc, altar, stair, pool kerb",
-   "wrong": [],
-   "small": [
-    "stair treads are identical thin slabs",
-    "moss under the kerb is flat card"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B3",
-   "shows": "sun disc, stair, serpent columns",
-   "wrong": [],
-   "small": [
-    "stair treads are identical thin slabs"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B4",
-   "shows": "serpent column, niches, pot",
+   "shows": "corbelled vault, glyph frieze, snake pillar capitals and the roof opening",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "C1",
-   "shows": "near kerb stones and moulding under the gallery",
-   "wrong": [
-    "hanging moss is flat pale card with a cut lower edge, reads as torn paper or icicles"
-   ],
+   "square": "A4",
+   "shows": "snake pillar capital, frieze and wall courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "snake-wound pillars, a lit niche and an urn",
+   "wrong": [],
    "small": [
-    "kerb slabs are square plain blocks with blurred stone"
+    "stand-in: the great urns are one smooth orange body repeated, far brighter than the stone"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "snake pillars, niche, sun disc, altar and stair",
+   "wrong": [],
+   "small": [
+    "stand-in: the great urns are one smooth orange body repeated, far brighter than the stone"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "sun disc, niche, urns, snake pillars, stair and pool edge",
+   "wrong": [],
+   "small": [
+    "stand-in: the great urns are one smooth orange body repeated, far brighter than the stone"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "a snake pillar, doorframes, roots and an urn over the pool kerb",
+   "wrong": [],
+   "small": [
+    "stand-in: the great urns are one smooth orange body repeated, far brighter than the stone"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "kerb slabs and a carved post",
+   "wrong": [],
+   "small": [
+    "the kerb slabs sit askew with black gaps under their edges"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "near post and kerb over the pool",
+   "shows": "carved post, glyph border and the sunk stair under water",
    "wrong": [],
-   "small": [
-    "post and cap are plain blocks with blurred, stretched stone"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "near kerb over the pool",
+   "shows": "pool, sunk stair and glyph border",
    "wrong": [],
-   "small": [
-    "moss on the kerb looks printed on"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "near post block and pool wall",
-   "wrong": [
-    "hanging moss is flat pale card with a cut lower edge, reads as torn paper or icicles"
-   ],
-   "small": [
-    "post is two plain blocks with blurred stone"
-   ]
+   "shows": "carved post, glyph border and a sunk doorway",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
@@ -179,59 +166,50 @@
   {
    "render": 2,
    "square": "A3",
-   "shows": "ceiling beams, frieze, serpent columns",
+   "shows": "corbelled vault, frieze and snake capitals",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "frieze, columns with rearing serpents, roots, moss",
+   "shows": "capitals, glyph frieze, roots and snake heads",
    "wrong": [],
-   "small": [
-    "roots are stiff smooth tubes that start nowhere clear"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "side aisle, niche ledges, pots",
+   "shows": "a side walk with doorframes, paving, urns and snake coils",
    "wrong": [],
    "small": [
-    "a loose tilted slab lies under the ledge",
-    "stand-in: pots are plain bodies"
+    "stand-in: the great urns are one smooth orange body repeated, far brighter than the stone"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "serpent coils round square piers",
+   "shows": "great scaled coils round a square pillar",
    "wrong": [],
    "small": [
-    "coil passes into the pier corners"
+    "the coil's scale surface carries long dark crack lines that read as seams"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "stair, pool edge, serpent columns, pots",
-   "wrong": [
-    "hanging moss is flat pale card with a cut lower edge, reads as torn paper or icicles"
-   ],
+   "shows": "stair, kerb, niches, urns and snake pillars",
+   "wrong": [],
    "small": [
-    "stand-in: pots are plain bodies"
+    "stand-in: the great urns are one smooth orange body repeated, far brighter than the stone"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "serpent columns, roots over a shrine niche",
-   "wrong": [
-    "hanging moss is flat pale card with a cut lower edge, reads as torn paper or icicles"
-   ],
-   "small": [
-    "roots are stiff smooth tubes"
-   ]
+   "shows": "snake pillars, roots, a lit niche and the pool wall",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
@@ -262,19 +240,17 @@
   {
    "render": 2,
    "square": "C4",
-   "shows": "pool wall, doorway at the water, dark brown hump",
-   "wrong": [],
-   "small": [
-    "stand-in: the brown hump near the eye reads as no known thing"
-   ]
+   "shows": "pool water, sunk doorway and a brown lump on the near ledge",
+   "wrong": [
+    "a dark brown faceted lump with streaked stretched grain and a hooked strip standing off it lies on the pool ledge and reads as nothing"
+   ],
+   "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "serpent neck, capital, hanging moss",
-   "wrong": [
-    "hanging moss is flat pale card with a cut lower edge, reads as torn paper or icicles"
-   ],
+   "shows": "snake coil, neck and capitals seen from below",
+   "wrong": [],
    "small": []
   },
   {
@@ -303,73 +279,69 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "two serpent piers with a great pot between",
+   "shows": "two coiled pillars with an urn and a brown bundle behind",
    "wrong": [],
    "small": [
-    "stand-in: pot is a smooth glossy body close against the coils"
+    "stand-in: the great urns are one smooth orange body repeated, far brighter than the stone",
+    "the urn is crammed into the narrow gap between the two coiled pillars"
    ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "serpent columns, braziers, door, stair",
+   "shows": "snake pillars, niche, fire bowl, door and stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "brazier, stair, serpent columns, pool edge",
-   "wrong": [],
-   "small": [
-    "moss under the kerb is flat card"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "B4",
-   "shows": "serpent column, niche, pot",
+   "shows": "fire bowl, niche, snake pillars, stair and pool wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
-   "square": "C1",
-   "shows": "kerb stones, pier base, pot",
+   "square": "B4",
+   "shows": "a snake pillar, dressed wall, kerb and an urn",
    "wrong": [],
    "small": [
-    "kerb slabs are square plain blocks",
-    "stand-in: root lump on the kerb"
+    "stand-in: the great urns are one smooth orange body repeated, far brighter than the stone"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "kerb stones with an urn and a brown bundle on them",
+   "wrong": [
+    "a dark brown faceted lump with streaked stretched grain and a hooked strip standing off it lies on the pool ledge and reads as nothing"
+   ],
+   "small": [
+    "kerb stones overlap at different heights with black gaps between"
    ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "near post and kerb, pool wall",
+   "shows": "carved post, kerb and the pool",
    "wrong": [],
-   "small": [
-    "post and cap are plain blocks with blurred stone"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "near kerb and the sunk stair",
+   "shows": "glyph border, post and sunk stair",
    "wrong": [],
-   "small": [
-    "kerb slabs are plain square boards with gaps"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "pool wall, moss, loose kerb slabs",
-   "wrong": [
-    "hanging moss is flat pale card with a cut lower edge, reads as torn paper or icicles"
-   ],
+   "shows": "kerb slabs, glyph border and the pool wall",
+   "wrong": [],
    "small": [
-    "kerb slabs sit crooked with open gaps and do not meet",
-    "a sloped broken strip lies behind the slabs"
+    "the kerb slabs float a step off the paving with a black gap between",
+    "a hard jagged drip-shaped edge of light and moss on the pool wall"
    ]
   },
   {
@@ -416,24 +388,21 @@
   {
    "render": 4,
    "square": "B2",
-   "shows": "pots, niche, hearth platform",
+   "shows": "painted urns, niche, floor and the corner of the crystal dais",
    "wrong": [],
    "small": [
-    "stand-in: pots are plain bodies",
-    "the niche is empty"
+    "stand-in: the great urns are one smooth orange body repeated, far brighter than the stone",
+    "loose kerb pieces and a mat edge lie at odd angles beside the dais"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "hearth platform with fire, ledges with wares, chest, niches",
+   "shows": "niche, stepped shelf with goods, chest and the crystal dais",
    "wrong": [
-    "flat bright orange strips lie round the hearth fire like tape, no thickness or material"
+    "the crystal cluster in the middle of the dais is a few flat pale faceted spikes with a smeared grain, plainer than everything round it"
    ],
-   "small": [
-    "stand-in: the fire reads as a cluster of pale wooden crystals",
-    "niches are empty"
-   ]
+   "small": []
   },
   {
    "render": 4,
@@ -513,11 +482,11 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "serpent coil, niche sill",
-   "wrong": [],
-   "small": [
-    "a black slit shows under the niche sill"
-   ]
+   "shows": "a snake coil and a wall niche with its sill",
+   "wrong": [
+    "the niche sill stands out over a black slit on a thin stub, as if not bedded in the wall"
+   ],
+   "small": []
   },
   {
    "render": 5,
@@ -550,7 +519,7 @@
   {
    "render": 5,
    "square": "C1",
-   "shows": "pier base and flagged floor",
+   "shows": "paving and a carved plinth",
    "wrong": [],
    "small": []
   },
@@ -625,22 +594,18 @@
   {
    "render": 6,
    "square": "B2",
-   "shows": "ledges, niche, leaning carved slab, pot",
+   "shows": "stepped shelf, a leaning carved slab, niche and pot",
    "wrong": [],
-   "small": [
-    "the niche is empty"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "shrine niches with candles, pot, fire on the hearth",
+   "shows": "niches with candles, an urn and the crystal cluster on its dais",
    "wrong": [
-    "flat bright orange strips lie round the hearth fire like tape, no thickness or material"
+    "the crystal cluster in the middle of the dais is a few flat pale faceted spikes with a smeared grain, plainer than everything round it"
    ],
-   "small": [
-    "stand-in: the fire reads as a cluster of pale wooden crystals"
-   ]
+   "small": []
   },
   {
    "render": 6,
@@ -663,22 +628,17 @@
   {
    "render": 6,
    "square": "C2",
-   "shows": "reed mat and hearth step",
+   "shows": "reed mat, paving and the dais step",
    "wrong": [],
-   "small": [
-    "mat is a flat sheet with spiky fringe"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "hearth step, mat, strips on the top",
-   "wrong": [
-    "flat bright orange strips lie round the hearth fire like tape, no thickness or material"
-   ],
+   "shows": "reed mat and the dais with its carved side",
+   "wrong": [],
    "small": [
-    "stand-in: a blue stone sits on the very edge of the kerb",
-    "kerb bars do not meet at the corner"
+    "the dais step kerbs do not meet at the corner: a stub juts past and a gap is left"
    ]
   },
   {
@@ -691,5 +651,5 @@
    ]
   }
  ],
- "enough": "Six views: the pool hall from both ends and from a side aisle, and the inner rooms' hearth chamber from two corners and the sealed door, show large every wall, column, kerb, ceiling and fitting built."
+ "enough": "The two pool views from opposite ends, the side walk, the door wall and two views of the crystal room show large every wall, the pool, stair, pillars, vault, niches and the dais."
 }
