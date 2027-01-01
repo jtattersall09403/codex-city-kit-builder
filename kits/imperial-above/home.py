@@ -116,11 +116,22 @@ def banner(w=.95, drop=1.75, seed=0, col=(.42, .10, .08), band=(.66, .52, .26)):
     drape.curtain(m, (-w/2, y, -.03), (w/2, y, -.03), drop, WV, col=col, folds=2.6, deep=.03, seed=seed, band=band, rings=F, out=(0, -1, 0)); return m
 
 
+def strung(n=7, long=(.25, .62), wide=.55, seed=0):
+    """Cords from a beam with what somebody has threaded on them: net floats, shells with a hole in them, a bottle's neck, a bunch of dried weed at the foot. z = 0 is the beam's underside."""
+    m = Mesh(); g = rnd(seed, 653)
+    for i in range(n):
+        x, y = (i-(n-1)/2)*wide/max(1, n-1)+g.uniform(-.02, .02), g.uniform(-.05, .05); L = g.uniform(*long); craft.rope(m, [(x, y, .03), (x+.004, y, -L*.5), (x, y+.004, -L)], .005, F, sides=4, tail=False, col=.9); z = -.07
+        while z > -L+.05:
+            k = int(g.integers(3)); c = (np.array([1.5, 1.42, 1.25]), np.array([.86, .66, .44]), np.array([1.2, .86, .70]))[k]*g.uniform(.8, 1.1); pr = ([(0, .006), (.012, .030), (.020, .034), (.028, .012)], [(0, .014), (.012, .030), (.046, .030), (.058, .014)], [(0, .004), (.014, .020), (.034, .027), (.050, .010)])[k]; craft.turned(m, (x, y, z), (g.uniform(-.25, .25), g.uniform(-.25, .25), -1), pr, W if k == 1 else B if k == 2 else craft.Stock('iwdress', {q: (0., .5) for q in W.rows}, 4.2, 'stone'), 'beam0' if k != 2 else 'worn', 8, c); z -= g.uniform(.075, .15)
+        craft.turned(m, (x, y, -L), (0, 0, -1), [(0, .006), (.03, .022), (.10, .030), (.15, .008)], W, 'edge', 7, np.array([.62, .58, .36]))
+    return m
+
+
 def hungcage(r=.44, h=1.25, drop=.8, seed=0, tilt=.0):
     """A beast's travelling cage slung on a chain: hoops and ribs of flat iron, every crossing riveted, a domed head drawn into a ring, a plate for its floor. z = 0 is the hook it hangs from; it hangs `drop` lower."""
     from watch import strap, ironring
-    m = Mesh(); g = rnd(seed, 651); z1 = -drop-.30; z0 = z1-h; n = 10; rad = lambda q: np.array([q[0], q[1], .001]); craft.chain(m, [(0, 0, z) for z in np.linspace(.0, -drop, max(3, int(drop/.10)))], I, 'bar', .17, .026)
-    ironring(m, (0, 0, -drop-.06), (0, 1, 0), r=.11, bar=.024); craft.turned(m, (0, 0, -drop-.26), (0, 0, 1), [(0, .11), (.03, .13), (.07, .07), (.12, .03)], I, 'plate', 10)
+    m = Mesh(); g = rnd(seed, 651); z1 = -drop-.30; z0 = z1-h; n = 10; rad = lambda q: np.array([q[0], q[1], .001]); craft.chain(m, [(0, 0, z) for z in np.linspace(.0, -drop, max(3, int(drop/.10)))], I, 'bar', .19, .034)
+    [craft.bent(m, [(.115*math.cos(v), 0, -drop-.06+.115*math.sin(v)) for v in np.linspace(0, math.tau, 21)], .052, .052, I, 'bar', up=(0, 1, 0), arris=.016)]; craft.turned(m, (0, 0, -drop-.26), (0, 0, 1), [(0, .11), (.03, .13), (.07, .07), (.12, .03)], I, 'plate', 10)
     for i in range(n):
         a = math.tau*i/n; D = np.array([math.cos(a), math.sin(a), 0]); Q = [D*r+[0, 0, z0], D*r+[0, 0, z1-.28]]+[D*r*math.cos(v)+[0, 0, z1-.28+.28*math.sin(v)] for v in np.linspace(.3, 1.35, 4)]; strap(m, Q, .042, .014, lambda q: np.array([q[0], q[1], .001+max(0, q[2]-z1+.28)*1.6]), g.uniform(.75, 1.05))
         for z in (z0+.03, z0+h*.38, z1-.30): craft.turned(m, D*(r+.016)+[0, 0, z], D, [(0, .017), (.010, .013), (.014, .003)], I, 'worn', 6)

@@ -132,14 +132,14 @@ def barracks():
     d.put(vault.leaf_wood, (3.9-.59, .10, .02), 0, w=1.18, h=2.12, head=.2, name='DoorBarracksIn', section='door', id='GateBarracks/barracks') if False else d.put(vault.leaf_wood, (3.9+.59, .10, .02), math.pi, w=1.18, h=2.12, head=.2, name='DoorBarracksIn', section='door', id='GateBarracks/barracks'); d.door('barracks', (3.9, .06, 0), 0, 'outside', 'ARGIaDoorBarracksIn')
     d.put(home.mess, (4.1, 2.80, 0), 0, long=3.5, seed=1, section='fixed'); d.reserve('mess', 'top', (4.1, 2.80, 0), 0, (3.3, .76, .775)); d.goods('mess-on', {'on': 'mess'}, ['bowl', 'bread', 'bowl#2', 'beaker', 'candle', 'cheese', 'ale', 'food bread a', 'beaker#2', 'kettle', 'apple', 'coin', 'iron dagger'], 'bowls, bread, cheese and a game of coins left off', 'the garrison', 'kitchen', 'full')
     for i, x in enumerate((9.35, 13.1)): d.put(home.bunkbed, (x, dd-.03, 0), 0, seed=i, section='fixed')
-    d.put(home.bunkbed, (w-.03, 1.25, 0), -Q, seed=3, section='fixed')
+    d.put(home.bunkbed, (w-.24, 1.42, 0), -Q, seed=3, section='fixed')
     for i, x in enumerate((10.7, 13.08)): d.put(dress.pegrail, (x, dd-.02, 0), 0, seed=i, wide=.8, z=1.75, hang=(2, 3)[i], section='fixed') if False else None
     for i, (x, h_) in enumerate(((10.4, 1),)): d.put(dress.pegrail, (x, .02, 0), math.pi, seed=i, wide=1.4, z=1.9, hang=h_, section='fixed')
-    d.put(home.panrail, (.03, 4.86, 0), Q, wide=1.25, seed=1, z=2.15, section='fixed'); d.put(home.colours, (w-.02, 3.25, 2.72), -Q, seed=5, r=.36, long=2.1, section='fixed')
+    d.put(home.panrail, (.03, 4.86, 0), Q, wide=1.25, seed=1, z=2.15, section='fixed'); d.put(home.colours, (w-.06, 2.80, 3.06), -Q, seed=5, r=.30, long=1.25, section='fixed')
     d.put(dress.armsrack, (2.38, .03, 0), math.pi, wide=1.4, section='fixed'); d.put(home.shelf, (2.2, dd-.02, 0), 0, wide=1.9, high=1.22, boards=3, seed=1, section='fixed')
     for b in range(3): d.reserve(f'shelf{b}', 'top', (2.2, dd-.16, 0), 0, (1.8, .24, 1.22+.42*b)); d.goods(f'shelf{b}-on', {'on': f'shelf{b}'}, [['crock', 'bowl', 'ewer', 'pot', 'crock#2', 'bowl#2', 'glazed pot'], ['bottle', 'candle', 'salt', 'food wine bottle', 'glazed pot', 'beaker', 'bottle#2', 'crock'], ['pot', 'dish', 'bowl', 'crock', 'ewer', 'beaker#2']][b], ('crocks, a bowl and a ewer', 'bottles, a candle and the salt', 'what the cook saves for feast days')[b], 'the garrison', 'kitchen', 'full')
-    [d.put(home.banner, (w-.03, y_, 3.35), -Q, w=.8, drop=1.5, seed=i+30, col=c_, section='mending') for i, (y_, c_) in enumerate(((2.02, (.42, .10, .08)), (4.48, (.14, .22, .24))))]; d.put(home.shelf, (10.72, dd-.02, 0), 0, wide=.86, high=1.55, boards=1, seed=9, section='fixed') if False else None
-    for i, (at_, yaw) in enumerate((((7.0, dd-.05, 0), 0.), ((15.35, 3.9, 0), -Q))): d.put(growth.roots, at_, yaw, seed=i+1, wide=1.5, high=3.75, section='marsh')
+    d.put(stone.arcade, (w, dd, 0), -Q, long=dd, spring=1.95, bays=2, seed=3, rise=1.08); [d.put(home.banner, (w-.03, y_, 2.80), -Q, w=.8, drop=1.2, seed=i+30, col=c_, section='mending') for i, (y_, c_) in enumerate(((1.485, (.42, .10, .08)), (4.115, (.14, .22, .24))))]
+    for i, (at_, yaw) in enumerate((((7.0, dd-.05, 0), 0.),)): d.put(growth.roots, at_, yaw, seed=i+1, wide=1.5, high=3.75, section='marsh')
     for i, (x, y) in enumerate(((3.9, 1.0), (6.5, 1.5), (11.2, 2.4), (13.4, 1.6))): d.put(dress.litter, (x, y, .005), i, seed=i % 3, r=.8, n=36, section='mending')
     for id, at_, yaw in (('door', (2.5, .06, 2.5), math.pi), ('mess', (5.9, dd-.06, 2.5), 0.), ('arch', (ax+.62, 4.9, 2.5), Q), ('far', (13.0, .06, 2.55), math.pi)): d.lamp(id, at_, yaw)
     for x, s in ((1., 0), (6.5, 0), (9.1, 0), (14.3, 0), (4.4, 1), (11.2, 1)): d.glow((x, dd-.5 if s else .5, 1.9), (.74, .82, .86), 4.0, watts=18.)

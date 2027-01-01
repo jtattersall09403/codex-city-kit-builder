@@ -11,6 +11,7 @@ from lite.mesh import Mesh
 from vault import block, rnd
 from stone import brace, rod, voussoir
 from stone import WARM, weathered
+from drift import stone
 P = T.polar; TAU = math.tau; OFF = lambda a, b: abs((a-b+math.pi) % TAU-math.pi)
 RUST = np.array([1., .86, .74])
 
@@ -103,8 +104,8 @@ def drumfoot(r=6.1, high=2.4, seed=0, slits=5, arches=True):
     for j in range(slits if arches else 0):                                 # a stepped buttress halfway between two arches, and a slit on either hand of it
         a = TAU*(j+1.)/slits; m.add(stepped(min(4.1, high-.75), .92, j), P(a, r+.02, 0), a+math.pi/2)
         for q in (-1, 1): b = a+q*1.28/r; d = P(b, 1, 0); T.facing(m, 'iwearth', [P(b+s_*.085/r, r+.072, z_) for s_, z_ in ((-1, .95), (1, .95), (1, 1.72), (-1, 1.72))], d, None, .05); [block(m, P(b+s_*.17/r, r+.03, .84+.25*k_), (.20+.05*(k_ % 2), .30, .245), yaw=b+math.pi/2, arris=.03, jag=.006, seed=k_+j, skip='', col=g.uniform(.74, 1.)*WARM) for s_ in (-1, 1) for k_ in range(4)]; block(m, P(b, r+.03, 1.72), (.58, .32, .17), yaw=b+math.pi/2, arris=.03, seed=j, skip='', col=.92*WARM); block(m, P(b, r+.04, .76), (.56, .34, .13), yaw=b+math.pi/2, arris=.03, seed=j+3, skip='', col=.9*WARM)
-    nb = 40
-    for i in range(nb): a = TAU*(i+.5)/nb; block(m, P(a, r-.05, high-.58), (.25, .62, .20), yaw=a+math.pi/2, seed=i % 7, skip='', arris=.045, jag=.006, col=g.uniform(.78, 1.0)*WARM) or block(m, P(a, r-.02, high-.74), (.22, .40, .17), yaw=a+math.pi/2, seed=i % 5, skip='', arris=.05, jag=.006, col=g.uniform(.70, .92)*WARM)          # teeth under the rim
+    nb = 34
+    for i in range(nb): a = TAU*(i+.5)/nb; block(m, P(a, r-.02, high-.60), (.30, .78, .24), yaw=a+math.pi/2, seed=i % 7, skip='', arris=.045, jag=.006, col=g.uniform(.78, 1.0)*WARM) or block(m, P(a, r-.00, high-.80), (.27, .52, .20), yaw=a+math.pi/2, seed=i % 5, skip='', arris=.05, jag=.006, col=g.uniform(.70, .92)*WARM)          # teeth under the rim
     T.ringwall(m, r+.085, high-.96, high-.74, 'iwbrick', False, n=n, r1=r+.085); A_ = np.linspace(0, TAU, n+1); [m.grid('iwbrick', (lambda G_: G_[:, ::-1] if up_ else G_[:, ::-1])(np.array([[P(x_, q_, zz_) for x_ in A_] for q_ in (r-.02, r+.085)])), np.array([[(x_*r/BAY, q_) for x_ in A_] for q_ in (0, .03)]), .8, False, back=not up_) for zz_, up_ in ((high-.74, 1), (high-.96, 0))]
     for i in range(0):
         a, z = g.uniform(0, TAU), g.uniform(.3, high-.85); w, h = g.uniform(.35, .85), g.uniform(.22, .38)
@@ -155,6 +156,7 @@ def bench(a0, a1, r=5.0, tiers=2, rise=.44, deep=.62, seed=0):
             lip = np.array([[P(s, rr, zz) for s in S_] for rr, zz in ((q-.01, z+dz-.11), (q-.012, z+dz-.03), (q+.015, z+dz-.005))]); m.grid('iwdress', lip[:, ::-1], np.stack((np.broadcast_to(S_*q/BAY, (3, 5)), np.broadcast_to([[0], [.02], [.03]], (3, 5))), -1)[:, ::-1]+g.uniform(0, 1), c*.9, True); u = np.array([[P(s, rr, z+dz-.11) for s in S_] for rr in (q-.01, q+.10)]); m.grid('iwdress', u, u[..., :2]/BAY, c*.5, False)
         for a, f in ((a0, -1), (a1, 1)): d = np.array([-math.sin(a), math.cos(a), 0])*f; T.facing(m, 'iwstone', [P(a, q, 0), P(a, q+deep+.05, 0), P(a, q+deep+.05, z-.02), P(a, q, z-.02)], d, None, .8); [block(m, P(a, q+.18+.34*j_, z-rise+.0)+d*.03, (.33, .16, rise-.002), yaw=a, arris=.03, jag=.006, seed=j_+k*3+(f > 0), skip='b', col=g.uniform(.76, 1.)*WARM) for j_ in range(2)]
         h = max(2, round((a1-a0)*q/.45)); AA = np.linspace(a0-.12/q, a1+.12/q, h+1); [m.hull([P(a, rr, zz) for a in (p, s) for rr in (q, q+deep+.07) for zz in (0, z)]) for p, s in zip(AA, AA[1:])]
+    for k in range(2, int((a1-a0)*r/1.15), 3): a = a0+(a1-a0)*k/max(2, round((a1-a0)*r/1.15)); greatring(m, P(a, r+.02, rise-.17), -P(a, 1, 0), R=.11, bar=.021)
     return m
 
 
@@ -223,9 +225,9 @@ def parapet(r=4.9, high=.92, gaps=(), seed=0):
     for i in range(k):
         a = TAU*(i+.5)/k; w = TAU*r/k
         if not free(a, w*.45): continue
-        block(m, P(a, r, high-.23), (w-.012, .66, .24), yaw=a+math.pi/2, arris=.070, jag=.010, seed=i+70, skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.86, 1.10)*(np.array([.84, .96, .68]) if g.random() < .3 else 1))
+        block(m, P(a, r, high-.25), (w*1.004, .68, .27), yaw=a+math.pi/2, arris=.052, jag=.010, seed=i+70, skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.86, 1.10)*(np.array([.90, .97, .80]) if g.random() < .3 else 1))
         if i % 2 == 1:
-            for s in (1, -1): d = P(a, s, 0); c = P(a, r, 0)+d*.205+[0, 0, high-.36]; craft.turned(m, c, d, [(0, .085), (.012, .09), (.022, .07), (.03, .035), (.06, .03)], B, 'plate', 10, np.array([.8, 1., .92])); ironring(m, c+d*.05-[0, 0, .085], np.array([-d[1], d[0], 0]), r=.125, bar=.021, col=.9)
+            for s in (1, -1): d = P(a, s, 0); greatring(m, P(a, r, 0)+d*.185+[0, 0, high-.36], d, R=.14)
     for b, h in gaps:
         for s in (-1, 1): a = b+s*(h+.18)/r; block(m, P(a, r, -.16), (.42, .56, high+.20), yaw=a+math.pi/2, arris=.05, jag=.008, seed=int(b*9)+s, skip='b', col=.86*WARM); block(m, P(a, r, high+.03), (.50, .64, .13), yaw=a+math.pi/2, arris=.045, seed=int(b*9)+s+3, skip='', jag=.006, col=.96*WARM); m.solid(P(a, r, high/2), (.42, .56, high+.3), a+math.pi/2)
     return m
@@ -273,6 +275,27 @@ def ironring(m, c, axis, r=.075, bar=.012, col=1.):
     """A ring of round bar hanging or lying in the plane that `axis` stands on."""
     from lite.craft import frame
     _, x, y = frame(np.asarray(c, float), np.asarray(c, float)+np.asarray(axis, float)); craft.rope(m, [np.asarray(c, float)+x*r*math.cos(t)+y*r*math.sin(t) for t in np.linspace(0, TAU, 13)], bar, I, 'bar', sides=5, tail=False, col=col)
+
+
+def greatring(m, c, out, R=.15, bar=.026, col=1.):
+    """A mooring ring as it was cast for a harbour or a pit: a heavy bronze lug on a plate with four studs, the ring through it, hanging. c: on the face; out: the way the face looks."""
+    c, d = np.asarray(c, float), craft.unit(np.asarray(out, float)); s = np.array([-d[1], d[0], 0]); green = np.array([.72, 1., .84])*col
+    craft.member(m, c-d*.01+[0, 0, .02], c+d*.035+[0, 0, .02], .20, .24, B, 'plate', arris=.010, col=green); craft.bent(m, [c+d*.03+[0, 0, .085], c+d*.085+[0, 0, .075], c+d*.105+[0, 0, .02], c+d*.075+[0, 0, -.03], c+d*.03+[0, 0, -.035]], .085, .035, B, 'bar', up=s, arris=.008, col=green)
+    [craft.turned(m, c+d*.035+s*a+[0, 0, .02+b], d, [(0, .018), (.010, .015), (.016, .004)], B, 'worn', 7, green) for a in (-.075, .075) for b in (-.09, .09)]
+    o = c+d*.070+[0, 0, .020-R]; A = np.linspace(0, TAU, 21); craft.bent(m, [o+s*R*math.cos(a)+d*.05*(1-math.sin(a))*.5+[0, 0, R*math.sin(a)] for a in A], bar*2, bar*2, B, 'bar', up=d, arris=bar*.62, col=green*[1.05, .95, .85])
+
+
+def brazier(r=.26, high=.34, seed=0):
+    """An iron fire basket on three feet for a wall's head: hoops, bars that lean out, coals in it. It stands at z = 0."""
+    from looks import E
+    m = Mesh(); g = rnd(seed, 297)
+    for i in range(12): a = TAU*i/12; m.beam('iwmetal', P(a, r*.62, .10), P(a, r, .10+high), .026, .016, uvrow=(I.v('strap', 0), I.v('strap', 1)))
+    for z, q in ((.10, r*.64), (.10+high*.55, r*.86), (.10+high, r*1.01)): strap(m, [P(a, q, z) for a in np.linspace(0, TAU, 17)], .045, .014, lambda p: np.array([p[0], p[1], .001]), .9)
+    for i in range(3): a = TAU*i/3+.4; craft.bent(m, [P(a, r*.50, .12), P(a, r*.78, .06), P(a, r*.84, .0)], .034, .020, I, 'bar', up=(0, 0, 1), arris=.004)
+    craft.turned(m, (0, 0, .09), (0, 0, 1), [(0, r*.62), (.02, r*.64)], I, 'plate', 12, .7); A = np.linspace(0, TAU, 9); z = .10+high*.62
+    for a, b in zip(A, A[1:]): T.facing(m, 'iwember', [(0, 0, z+.05), P(a, r*.80, z-.02), P(b, r*.80, z-.02)], (0, 0, 1), [(.5, .5), (.5+.4*math.cos(a), .5+.4*math.sin(a)), (.5+.4*math.cos(b), .5+.4*math.sin(b))], .9)
+    for i in range(7): stone(m, (*(P(g.uniform(0, TAU), g.uniform(0, r*.62), 0)[:2]), z+.02), (.13, .10, .09), seed*9+i, 'iwdress', .22)
+    m.solid((0, 0, .2), (r*1.6, r*1.6, .4)); return m
 
 
 def roadchain(wide=5.0, seed=0):

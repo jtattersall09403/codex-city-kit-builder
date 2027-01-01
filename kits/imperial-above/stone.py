@@ -486,6 +486,13 @@ def range_(w=12.6, d=5.6, high=3.5, seed=0, doors=(3.2, 9.4), windows=(1.2, 5.2,
     for k, x in enumerate(np.linspace(-w/2+.5, w/2-.5, max(3, round(w/1.5)))): [craft.member(m, (x, s*(d/2-.3), high-.10), (x, s*(d/2+.55), high-.10), .16, .20, W, 'beam0', seed=k, col=.66) for s in (-1, 1)]
     if roof: m.add(covered(w+.2, d+.2, rise, fallen, seed, cover), (0, 0, high+.38))
     if chimney is not None: m.add(stack(rise+high+1.3, seed), (chimney-w/2, d*.22, 0))
+    if finish == 'brick':                                                   # a brick range stands on a plinth of stone, with a buttress between its windows
+        for k, (at, yaw, L, H_) in S.items():
+            q = Mesh(); free = lambda x, r_: all(abs(x-v['x']) > v['w']/2+r_ for v in H_ if v['z0'] < .6); n = max(2, round(L/.95)); [block(q, ((i+.5)*L/n, -.03, -.35), (L/n-.010, .30, .82), arris=.05, jag=.012, seed=i+seed, skip='b', col=np.array(TONES[i*7 % 5][0])*.96) for i in range(n) if free((i+.5)*L/n, L/n/2)]
+            wide_ = [x for x in np.arange(1., L-.9, .1) if all(abs(x-v['x']) > v['w']/2+.62 for v in H_)]; use = []
+            for x in sorted(wide_, key=lambda x: -min([abs(x-v['x']) for v in H_] or [9])):
+                if all(abs(x-u) > 1.7 for u in use) and len(use) < 2: use.append(x)
+            [q.add(stepped(high-.75, .46, i), (x, .02, 0), 0) for i, x in enumerate(use)]; m.add(q, (*at, 0), yaw)
     m.solid((0, 0, high+.9), (w*.8, d*.5, 1.2)); return weathered(m)
 
 
@@ -512,6 +519,24 @@ def slated(m, seed=0, size=(.36, .30), lost=.03, tone=(.60, .63, .68)):
     return m
 
 
+def arcade(long, spring=1.55, bays=2, seed=0, rise=None, pier=.34, deep=.16, foot=0., keep=lambda x0, x1: True):
+    """Blind arches on a wall at y = 0, along x: piers on a moulded plinth, a capital on each, a ring of single wedges from pier to pier. It gives any plain wall, in or out, its depth.
+    spring: where the arches begin; rise: how high they climb, half a bay when not given. keep(x0, x1): False for a bay that a door or a window needs."""
+    m = Mesh(); g = rnd(seed, 191); w = (long-pier)/bays; a = (w-pier)/2; rise = rise or a; done = set()
+    for i in range(bays):
+        x0 = i*w; x1 = x0+w
+        if not keep(x0, x1+pier): continue
+        for x in (x0+pier/2, x1+pier/2):
+            if round(x, 2) in done: continue
+            done.add(round(x, 2)); block(m, (x, -deep*.5, foot), (pier+.16, deep+.16, .30), arris=.05, jag=.008, seed=seed+i, skip='b', col=.94*WARM); block(m, (x, -deep*.5, foot+.30), (pier+.08, deep+.09, .09), arris=.035, seed=seed+i+3, skip='', col=WARM); z = foot+.39
+            while z < spring-.24: h = min(g.uniform(.26, .40), spring-.20-z); h = spring-.20-z if spring-.20-z-h < .14 else h; block(m, (x, -deep*.5+.02, z), (pier, deep+.04, h-.006), arris=.030, jag=.006, seed=int(g.integers(999)), skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.84, 1.08)); z += h
+            for d_, h_, z_ in ((.07, .08, .20), (.13, .12, .12)): block(m, (x, -deep*.5, spring-z_), (pier+2*d_*.8, deep+d_, h_-.004), arris=.03, seed=seed+i+7, skip='', jag=.005, col=WARM)
+            m.solid((x, -deep/2, spring/2), (pier, deep, spring))
+        c = (x0+x1)/2+pier/2; n = 2*round(a*3.3)+5; V = np.linspace(0, math.pi, n+1)
+        for j, (v0, v1) in enumerate(zip(V, V[1:])): voussoir(m, (c, spring), (a+.02, rise), v0+.006, v1-.006, .26+.08*(j == n//2)+g.uniform(-.008, .012), 0., 1, deep-.02+g.uniform(0, .018)+.03*(j == n//2), np.array(TONES[int(g.integers(5))][0])*g.uniform(.86, 1.08), g.uniform(0, 1), back=.02)
+    return m
+
+
 def drain(w=1.9, high=1.05, seed=0, deep=.55):
     """The mouth of a drain in a fort's wall, blocked when the garrison left: two rings of brick on stone jambs, the dark behind, and the stones and silt that were thrown in. On a wall at y = 0; its zero is the water."""
     m = Mesh(); g = rnd(seed, 181); a = w/2; rise = min(a, high*.8); s = high-rise; V = np.linspace(0, math.pi, 27)
@@ -535,7 +560,8 @@ def hoarding(long=4.2, high=1.35, seed=0, out=.62):
     cover.boards(m, (-.12, -out-.02), (1, 0), (0, 1), long+.24, out+.02, .0, W, wide=.21, thick=.045, seed=seed, over=.05)
     for i, (a, b) in enumerate(zip(X, X[1:])):
         if i == n-1 and n > 2: [craft.member(m, (a-.1, -out-.10, z), (b+.12, -out-.10, z+g.uniform(-.06, .1)), .035, .19, W, f'board{k}', seed=k, col=.74) for k, z in enumerate((.18, .46, .78))]; continue
-        cover.wattle(m, (a+.05, -out-.04), (b-.05, -out-.04), .06, high*g.uniform(.82, 1.0), F, W, gap=.36, seed=seed+i, ragged=.14, broken=.12)
+        hz = high*g.uniform(.84, 1.0); O_ = craft.Stock('iwosier', {'osier': (0, 1)}, 1.6, 'wood'); ns = 2*max(2, round((b-a-.1)/.46)); cover.osiers(m, lambda x, z, o: np.stack(np.broadcast_arrays(x, -out-.045-np.asarray(o), z), -1), np.linspace(a+.05, b-.05, ns+1), .05, hz, O_, lambda x: np.tile([0., -1., 0.], (len(x), 1)), high=.060, pitch=.040, col=g.uniform(.84, 1.), seed=seed+i, stakes=(F, (.60, .50, .38)), r=.017)
+        m.quad('iwearth', (a+.05, -out-.010, .05), (b-.05, -out-.010, .05), (b-.05, -out-.010, hz-.06), (a+.05, -out-.010, hz-.06), None, .10)          # the dark behind the withies
     m.solid((long/2, -out/2, -.05), (long, out, .1)); m.solid((long/2, -out-.04, high/2), (long, .1, high)); return m
 
 
@@ -593,12 +619,12 @@ def leanto(w=4.2, d=2.9, high=2.7, seed=0, cover='iwslate', posts=3, rise=1.3):
     for i, x in enumerate(np.linspace(-w/2, w/2, max(3, round(w/.75)))): craft.member(m, S_(x, 0)-nn*.07, S_(x, 1)-nn*.07, .11, .13, W, 'beam0', seed=i, col=.66, up=nn)
     n, q = max(3, round(w/.6)), 5; k = 2. if cover == 'iwslate' else 4.
     if cover == 'iwslate':                                                   # each slate by itself, in courses, a few slipped and a few gone
-        rows = max(5, round((d+.4)*1.1/.34)); cols = max(6, round((w+.4)/.42)); sl = np.linalg.norm(S_(0, 1)-S_(0, 0)); ax = np.array([1., 0, 0]); dn = craft.unit(S_(0, 1)-S_(0, 0)); m.quad('iwwood', *[S_(x_, t_)+nn*.005 for x_, t_ in ((-w/2-.2, 0), (-w/2-.2, 1), (w/2+.2, 1), (w/2+.2, 0))], None, .40); m.quad('iwwood', *[S_(x_, t_)+nn*.03 for x_, t_ in ((-w/2-.2, 1), (w/2+.2, 1), (w/2+.2, 0), (-w/2-.2, 0))], None, .34)
+        rows = max(4, round((d+.4)*1.1/.46)); cols = max(6, round((w+.4)/.50)); sl = np.linalg.norm(S_(0, 1)-S_(0, 0)); ax = np.array([1., 0, 0]); dn = craft.unit(S_(0, 1)-S_(0, 0)); m.quad('iwwood', *[S_(x_, t_)+nn*.005 for x_, t_ in ((-w/2-.2, 0), (-w/2-.2, 1), (w/2+.2, 1), (w/2+.2, 0))], None, .40); m.quad('iwwood', *[S_(x_, t_)+nn*.03 for x_, t_ in ((-w/2-.2, 1), (w/2+.2, 1), (w/2+.2, 0), (-w/2-.2, 0))], None, .34)
         for j in range(rows):
             for i in range(cols+1):
                 ww = (w+.4)/cols; x = -w/2-.2+(i+.5*(j % 2)-.0)*ww; x0_, x1_ = max(x, -w/2-.2), min(x+ww, w/2+.2)
                 if x1_-x0_ < .08 or g.random() < .035: continue
-                t0, t1 = j/rows, min(1.02, (j+1.55)/rows); sk = g.uniform(-.012, .012); dr = g.uniform(-.01, .02)+(.08 if g.random() < .05 else 0); l0, l1 = .035, .105+g.uniform(0, .045); e = .006; A_ = [S_(0, t0)+ax*(x0_+e)+nn*l0+dn*dr, S_(0, t0)+ax*(x1_-e)+nn*l0+dn*dr, S_(0, t1)+ax*(x1_-e+sk)+nn*l1+dn*dr, S_(0, t1)+ax*(x0_+e+sk)+nn*l1+dn*dr]; c = g.uniform(.62, 1.08); u0, v0 = g.uniform(0, 1, 2); T.facing(m, 'iwdress', A_, nn, [(u0, v0), (u0+ww/BAY, v0), (u0+ww/BAY, v0+.1), (u0, v0+.1)], c*np.array([.60, .63, .68])); T.facing(m, 'iwdress', [A_[3], A_[2], A_[2]-nn*.060, A_[3]-nn*.060], dn, None, c*.34)
+                t0, t1 = j/rows, min(1.02, (j+1.55)/rows); sk = g.uniform(-.012, .012); dr = g.uniform(-.01, .02)+(.08 if g.random() < .05 else 0); l0, l1 = .035, .130+g.uniform(0, .055); e = .006; A_ = [S_(0, t0)+ax*(x0_+e)+nn*l0+dn*dr, S_(0, t0)+ax*(x1_-e)+nn*l0+dn*dr, S_(0, t1)+ax*(x1_-e+sk)+nn*l1+dn*dr, S_(0, t1)+ax*(x0_+e+sk)+nn*l1+dn*dr]; c = g.uniform(.62, 1.08); u0, v0 = g.uniform(0, 1, 2); T.facing(m, 'iwdress', A_, nn, [(u0, v0), (u0+ww/BAY, v0), (u0+ww/BAY, v0+.1), (u0, v0+.1)], c*np.array([.60, .63, .68])); T.facing(m, 'iwdress', [A_[3], A_[2], A_[2]-nn*.045, A_[3]-nn*.045], dn, None, c*np.array([.60, .63, .68])*.85)
         n = 0
     for i in range(n):
         for j in range(q):
@@ -678,7 +704,7 @@ def beams(m, w, d, h, step=1.05, seed=0, tie=True, clear=()):
         if .5 < a < L-.5: craft.member(m, V(a, -.1, h-.36), V(a, D+.1, h-.36), .28, .32, W, 'beam0', seed=k+9, col=.60); [brace(m, V(a, b, h-1.42), V(0, o_, 0), .92, .96, .17, seed=k*2+(b > 1), col=.60) for b, o_ in ((.0, 1), (D, -1))]
     y = 0.
     while y < D-.02:
-        b = min(g.uniform(.24, .34), D-y); v0, v1 = W.v(f'board{int(g.integers(4))}', 0), 0; r = f'board{int(g.integers(4))}'; u = g.uniform(0, 1); Q = [V(0, y, h), V(L, y, h), V(L, y+b-.012, h), V(0, y+b-.012, h)]; T.facing(m, 'iwwood', Q, (0, 0, -1), [(u, W.v(r, 0)), (u+L/2, W.v(r, 0)), (u+L/2, W.v(r, 1)), (u, W.v(r, 1))], g.uniform(.40, .62)); y += b
+        b = min(g.uniform(.24, .34), D-y); v0, v1 = W.v(f'board{int(g.integers(4))}', 0), 0; r = f'board{int(g.integers(4))}'; u = g.uniform(0, 1); Q = [V(0, y, h), V(L, y, h), V(L, y+b-.012, h), V(0, y+b-.012, h)]; T.facing(m, 'iwwood', Q, (0, 0, -1), [(u, W.v(r, 0)), (u+L/2, W.v(r, 0)), (u+L/2, W.v(r, 1)), (u, W.v(r, 1))], g.uniform(.66, .98)); T.facing(m, 'iwearth', [V(0, y+b-.014, h-.001), V(L, y+b-.014, h-.001), V(L, y+b+.002, h-.001), V(0, y+b+.002, h-.001)], (0, 0, -1), None, .04); y += b          # boards one sees, and the dark line between two
     T.facing(m, 'iwearth', [(0, 0, h+.02), (w, 0, h+.02), (w, d, h+.02), (0, d, h+.02)], (0, 0, -1), None, .05); m.solid((w/2, d/2, h+.1), (w, d, .2))
 
 

@@ -48,17 +48,17 @@ def _embers(): C, h, s, m, _, g = embers.embers(); return C, h, s, m, g
 
 
 PAINT = dict(iwdress=lambda: cliff.face(DRESS), iwcloth=lambda: cloth.cloth(CLOTH), iwstone=lambda: masonry.stone(STONE), iwbrick=lambda: masonry.stone(BRICK), iwflag=lambda: masonry.stone(FLAG), iwearth=lambda: cliff.face(EARTH), iwsand=lambda: cliff.face(SAND), iwrock=lambda: cliff.face(ROCK), iwrose=lambda: plaster.plaster(ROSE), iwlime=lambda: plaster.plaster(LIME),
-             iwwood=lambda: wood.timber(OAK, n=2048), iwfibre=_fibre, iwmetal=lambda: metal.pair(IRON, BRONZE), iwslate=lambda: roof.roof(SLATE), iwtile=lambda: roof.roof(TILE), iwleaf=lambda: leaf.leaf(LEAF), iwmoss=lambda: moss.moss(), iwglass=lambda: glass.window(PANES), iwweave=lambda: weave.weave(WEAVE), iwbark=lambda: root.strand()[:4], iwember=_embers, iwnet=_net)
-SETTING = dict(iwdress=DRESS, iwcloth=CLOTH, iwstone=STONE, iwbrick=BRICK, iwflag=FLAG, iwearth=EARTH, iwsand=SAND, iwrock=ROCK, iwrose=ROSE, iwlime=LIME, iwwood=OAK, iwfibre=FIBRE, iwmetal=(IRON, BRONZE), iwslate=SLATE, iwtile=TILE, iwleaf=LEAF, iwmoss='', iwglass=PANES, iwweave=WEAVE, iwbark='', iwember='', iwnet='')
-GLOWS = ('iwglass', 'iwember'); BIG = ('iwdress', 'iwstone', 'iwbrick', 'iwflag', 'iwearth', 'iwrock', 'iwrose', 'iwlime', 'iwwood', 'iwfibre', 'iwbark')
+             iwwood=lambda: wood.timber(OAK, n=2048), iwfibre=_fibre, iwmetal=lambda: metal.pair(IRON, BRONZE), iwslate=lambda: roof.roof(SLATE), iwtile=lambda: roof.roof(TILE), iwleaf=lambda: leaf.leaf(LEAF), iwmoss=lambda: moss.moss(), iwglass=lambda: glass.window(PANES), iwweave=lambda: weave.weave(WEAVE), iwbark=lambda: root.strand()[:4], iwember=_embers, iwnet=_net, iwosier=lambda: root.osiers())
+SETTING = dict(iwdress=DRESS, iwcloth=CLOTH, iwstone=STONE, iwbrick=BRICK, iwflag=FLAG, iwearth=EARTH, iwsand=SAND, iwrock=ROCK, iwrose=ROSE, iwlime=LIME, iwwood=OAK, iwfibre=FIBRE, iwmetal=(IRON, BRONZE), iwslate=SLATE, iwtile=TILE, iwleaf=LEAF, iwmoss='', iwglass=PANES, iwweave=WEAVE, iwbark='', iwember='', iwnet='', iwosier='')
+GLOWS = ('iwglass', 'iwember'); BIG = ('iwdress', 'iwstone', 'iwbrick', 'iwflag', 'iwearth', 'iwrock', 'iwrose', 'iwlime', 'iwwood', 'iwfibre', 'iwbark', 'iwosier')
 mesh.TILE.update({k: BAY for k in ('iwdress', 'iwstone', 'iwbrick', 'iwflag', 'iwearth', 'iwsand', 'iwrock', 'iwchalk', 'iwtrod')}); mesh.TILE.update(iwwood=2., iwslate=2., iwtile=4., iwrose=4., iwlime=4., iwbark=2.4, water=4.)
 W = craft.Stock('iwwood', wood.rows(), wood.METRES, hewn=.8); WH = craft.Stock('iwwood', wood.rows(), wood.METRES, hewn=.5)              # frames and decks; furniture and joinery
 F = fibre.stock('iwfibre', coat=True); I = craft.Stock('iwmetal', metal.rows(0), metal.METRES, 'metal', metal.EDGED); B = craft.Stock('iwmetal', metal.rows(1), metal.METRES, 'metal', metal.EDGED)
 DYES = wares.dyes(CLOTH, 'iwcloth'); GLASS = craft.Stock('iwglass', {'pane': (.0, 1.)}, 1., 'glass'); WV = weave.stock('iwweave'); E = embers.stock('iwember'); R = craft.Stock('iwbark', grown.ROWS, 2.4)
 LOOKS = dict(iwbark=dict(gloss=18, spec=.18, solid='wood'), iwdress=dict(gloss=30, spec=.35), iwcloth=dict(gloss=12, spec=.1, solid='wood', cutout=True, two=True), iwstone=dict(gloss=30, spec=.35), iwbrick=dict(gloss=26, spec=.3), iwflag=dict(gloss=55, spec=.55), iwearth=dict(gloss=60, spec=.5, solid='dirt'), iwsand=dict(gloss=14, spec=.1, solid='dirt'), iwrock=dict(gloss=45, spec=.5, solid='stone'), iwrose=dict(gloss=20, spec=.16), iwlime=dict(gloss=20, spec=.16),
-             iwwood=dict(gloss=24, spec=.25, solid='wood'), iwfibre=dict(gloss=14, spec=.12, solid='wood', cutout=True, two=True), iwmetal=dict(**{**metal.LOOK, 'gloss': 26, 'spec': .28}, solid='metal'), iwslate=dict(gloss=34, spec=.4), iwtile=dict(gloss=28, spec=.3), iwleaf=dict(gloss=20, spec=.2, cutout=True, two=True), iwmoss=dict(gloss=12, spec=.1, cutout=True, two=True), iwglass=dict(gloss=60, spec=.4, glow=1.), iwweave=dict(gloss=10, spec=.06, solid='wood', cutout=True, two=True), iwember=dict(gloss=10, spec=.05, glow=1.6), iwnet=dict(gloss=10, spec=.06, solid='wood', cutout=True, two=True))
+             iwwood=dict(gloss=24, spec=.25, solid='wood'), iwfibre=dict(gloss=14, spec=.12, solid='wood', cutout=True, two=True), iwmetal=dict(**{**metal.LOOK, 'gloss': 26, 'spec': .28}, solid='metal'), iwslate=dict(gloss=34, spec=.4), iwtile=dict(gloss=28, spec=.3), iwleaf=dict(gloss=20, spec=.2, cutout=True, two=True), iwmoss=dict(gloss=12, spec=.1, cutout=True, two=True), iwglass=dict(gloss=60, spec=.4, glow=1.), iwweave=dict(gloss=10, spec=.06, solid='wood', cutout=True, two=True), iwember=dict(gloss=10, spec=.05, glow=1.6), iwnet=dict(gloss=10, spec=.06, solid='wood', cutout=True, two=True), iwosier=dict(gloss=14, spec=.1, solid='wood', cutout=True, two=True))
 [v.setdefault('sheet', f'ImperialAbove\\{k}') for k, v in LOOKS.items()]
-CUT = ('iwcloth', 'iwfibre', 'iwleaf', 'iwmoss', 'iwweave', 'iwnet')
+CUT = ('iwcloth', 'iwfibre', 'iwleaf', 'iwmoss', 'iwweave', 'iwnet', 'iwosier')
 
 
 def skins(): return {**{k: (1., (.4, .4, .4), v.get('gloss', 30), v.get('spec', .3)) for k, v in LOOKS.items()}, 'water': (1., (.030, .048, .030), 200, .6)}
@@ -70,7 +70,7 @@ def one(k):
     (MAPS/f'{k}.key').write_text(mark(k)); return f'{k} {time.time()-t:.0f}s'
 
 
-def mark(k): return hashlib.sha1((repr(SETTING[k])+''.join((ROOT/f'kits/core/sheets/{f}.py').read_text() for f in ('field', {'iwrose': 'plaster', 'iwlime': 'plaster', 'iwslate': 'roof', 'iwtile': 'roof', 'iwwood': 'wood', 'iwfibre': 'strand', 'iwmetal': 'metal', 'iwleaf': 'leaf', 'iwbark': 'root', 'iwember': 'embers', 'iwglass': 'glass', 'iwmoss': 'moss', 'iwcloth': 'cloth', 'iwweave': 'weave', 'iwnet': 'net'}.get(k, 'masonry')))).encode()).hexdigest()
+def mark(k): return hashlib.sha1((repr(SETTING[k])+''.join((ROOT/f'kits/core/sheets/{f}.py').read_text() for f in ('field', {'iwrose': 'plaster', 'iwlime': 'plaster', 'iwslate': 'roof', 'iwtile': 'roof', 'iwwood': 'wood', 'iwfibre': 'strand', 'iwmetal': 'metal', 'iwleaf': 'leaf', 'iwbark': 'root', 'iwember': 'embers', 'iwglass': 'glass', 'iwmoss': 'moss', 'iwcloth': 'cloth', 'iwweave': 'weave', 'iwnet': 'net', 'iwosier': 'root'}.get(k, 'masonry')))).encode()).hexdigest()
 
 
 def main():
