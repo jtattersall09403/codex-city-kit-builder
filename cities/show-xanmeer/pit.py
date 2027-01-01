@@ -184,7 +184,7 @@ def hall():
     P.put(halls.gable, (0, HD, h), 0., **v); P.put(halls.gable, (HW, 0, h), math.pi, **v)
     P.door('hall-in2', (HW/2, 0, 0), math.pi, 'out to the pit')
     # the largest sits at the far wall; the rest lie as they fell, with slabs laid over them for a way across
-    P.put(carved.idol, (HW/2, HD-1.7, .28), 0., h=5.4, pose='bowl'); P.put(outside.paving, (HW/2-1.8, HD-3.6, .28), 0., w=3.6, d=3.4, seed=2); P.put(outside.kerb, (HW/2-1.8, HD-3.9, 0), 0., L=3.6, h=.28, w=.4, seed=2); P.put(outside.kerb, (HW/2-1.8, HD-.05, 0), -math.pi/2, L=3.75, h=.285, w=.3, seed=3); P.put(outside.kerb, (HW/2+1.8, HD-3.8, 0), math.pi/2, L=3.75, h=.285, w=.3, seed=4)
+    P.put(carved.idol, (HW/2, HD-1.7, .28), 0., h=5.4, pose='votive', cut=True); P.put(outside.paving, (HW/2-1.8, HD-3.6, .28), 0., w=3.6, d=3.4, seed=2); P.put(outside.kerb, (HW/2-1.8, HD-3.9, 0), 0., L=3.6, h=.28, w=.4, seed=2); P.put(outside.kerb, (HW/2-1.8, HD-.05, 0), -math.pi/2, L=3.75, h=.285, w=.3, seed=3); P.put(outside.kerb, (HW/2+1.8, HD-3.8, 0), math.pi/2, L=3.75, h=.285, w=.3, seed=4)
     for x, y, a, h_, p, l, r_ in ((1.95, 7.3, 1.90, 4.3, 'bowl', .10, -1.47), (10.85, 7.6, -1.92, 4.3, 'knees', .08, 1.50), (3.75, 9.95, 3.02, 4.1, 'knees', -1.50, .06), (9.35, 10.35, 3.30, 3.9, 'bowl', -1.46, -.10), (1.45, 10.35, 1.0, 3.7, 'broken', .24, .10)): thrown(P, (x, y, 0), a, h=h_, pose=p, cut=True, lean=l, roll=r_)      # two on their sides with their faces to the way, two on their backs, one that broke as it stood
     for x, y, n, q in ((6.4, 6.4, 14, 1), (2.6, 7.4, 10, 2), (10.8, 8.0, 10, 3), (7.0, 9.6, 8, 4)): HEAPS.append((x, y, 4.2, 3.2, n, 1.05, q))
     way = [(6.4, 3.0, 0.), (6.2, 5.0, .85), (6.5, 7.0, 1.05), (6.3, 9.0, .8), (6.4, 10.7, 0.)]

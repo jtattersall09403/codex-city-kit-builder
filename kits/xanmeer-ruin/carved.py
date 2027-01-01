@@ -17,7 +17,7 @@ from lite.mesh import Mesh
 from stones import SLAB, block, hull, noise, rot, weather
 
 MADE = Path(__file__).resolve().parent/'made'
-SHEET = dict(god_bowl='gods', god_knees='kneeling', head='beasts', cobra='beasts', half='works', sun='works', torn='earth', **dict.fromkeys(('figure', 'turtle', 'lizard', 'headlet', 'mask_scale', 'mask_snake', 'mask_old'), 'small'))
+SHEET = dict(god_votive='votive', god_bowl='gods', god_knees='kneeling', head='beasts', cobra='beasts', half='works', sun='works', torn='earth', **dict.fromkeys(('figure', 'turtle', 'lizard', 'headlet', 'mask_scale', 'mask_snake', 'mask_old'), 'small'))
 
 
 def box(P, c, s, r=.05, A=None):
@@ -334,8 +334,8 @@ def relief(m, name, origin, across, up, step=1):
 
 
 def idol(h=5.2, pose='knees', lean=0., roll=0., cut=False):
-    """A seated god of the old country on its own block, crocodile-faced, in a crown of steps. Its middle is the origin, it looks towards -y. pose: 'knees', 'bowl' or 'broken'. lean: radians it has tipped forward, roll: over to its left; a thrown one lies at 1.4."""
-    m = Mesh(); k = h/4.02; laid(m, 'god_bowl' if pose == 'bowl' else 'god_knees', k, below=.640 if pose == 'broken' else None)
+    """A seated god of the old country on its own block, crocodile-faced, in a crown of steps. Its middle is the origin, it looks towards -y. pose: 'knees', 'bowl', 'votive' (with a pendant and folded kilt) or 'broken'. cut: carve the reverse and underside in relief. lean: radians it has tipped forward, roll: over to its left; a thrown one lies at 1.4."""
+    m = Mesh(); k = h/4.02; laid(m, 'god_'+pose if pose in ('bowl', 'votive') else 'god_knees', k, below=.640 if pose == 'broken' else None)
     if pose == 'broken': R = random.Random(int(h*10)); block(m, (0, .26*k, 2.36*k), (.92*k, .80*k, .30*k), None, .05, 'd', R=R, rough=.45); block(m, (.08*k, .22*k, 2.62*k), (.60*k, .52*k, .20*k), rot(.3, .12), .05, 'd', R=R, rough=.6)          # what is left of the neck
     # its crown, its block and the edges of its seat are flat dressed stone: laid on as such, with sheets of their own, so that they are crisp before the eye
     R_ = random.Random(f'crown{h}{pose}{roll}')

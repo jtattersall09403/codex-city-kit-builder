@@ -135,3 +135,4 @@
 - Use the existing four relief designs as height fields and retain their painted UVs. The same stone cutting can then serve an upright slab, a seat back or the underside of a fallen block.
 - Representative stele 5280 triangles and fallen figure 19596, finite geometry. A bed of stone joins the new carved edges to each face. Use these variants in the hall only.
 - The broken stones around the roof slot originally pointed away from the hole on all four sides. Reverse those courses to face the opening. Use worn risers, add a loose bed of packing straw under the sledge and keep the bed at 5184 triangles.
+- The first full hall mesh scan found no nonfinite merged arrays. Repeat after replacing the central figure. Document the four panel cuts and straw placement in USE.md.

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall roof and reeds in pit.py and relics.py. Votive bake running. Next register its sheet and check the room meshes for invalid UVs.
+**In hand** — IdolHall votive pose wired in pit.py, carved.py and xanlook.py. Unfinished until sculpts.py votive finishes and the three made/votive files land. Then paint XanVotive and rebuild IdolHall.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

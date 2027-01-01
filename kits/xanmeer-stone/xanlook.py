@@ -39,14 +39,14 @@ CLAY = goods.Goods()
 DYES = cloth.Cloth(cells=dict(red=((150, 52, 38), (40, 92, 80), 'fringe:step'), jade=((46, 96, 82), (178, 140, 78), 'dagged:band'), straw=((176, 150, 102), (120, 58, 40), 'fringe:stripe'), dun=((124, 104, 76), (70, 60, 46), 'scallop:plain')), fade=.4, dirt=.5, folds=.5, seed=39)
 
 LOOKS = {k: dict(v) for k, v in dict(
-    XanWall=dict(gloss=34, spec=.35), XanRed=dict(gloss=30, spec=.3), XanInner=dict(gloss=46, spec=.5), XanFlag=dict(gloss=44, spec=.40), XanSlab=dict(gloss=40, spec=.4), XanDry=dict(gloss=44, spec=.4), XanCarve=dict(gloss=36, spec=.35), XanRock=dict(gloss=30, spec=.3), XanGods=dict(gloss=34, spec=.3), XanBeasts=dict(gloss=38, spec=.35), XanEarth=dict(gloss=26, spec=.25, solid='stone'), XanSmall=dict(gloss=90, spec=.7), XanKneeling=dict(gloss=34, spec=.3), XanWorks=dict(gloss=44, spec=.45), XanSnake=dict(gloss=46, spec=.45),
+    XanWall=dict(gloss=34, spec=.35), XanRed=dict(gloss=30, spec=.3), XanInner=dict(gloss=46, spec=.5), XanFlag=dict(gloss=44, spec=.40), XanSlab=dict(gloss=40, spec=.4), XanDry=dict(gloss=44, spec=.4), XanCarve=dict(gloss=36, spec=.35), XanRock=dict(gloss=30, spec=.3), XanVotive=dict(gloss=34, spec=.3), XanGods=dict(gloss=34, spec=.3), XanBeasts=dict(gloss=38, spec=.35), XanEarth=dict(gloss=26, spec=.25, solid='stone'), XanSmall=dict(gloss=90, spec=.7), XanKneeling=dict(gloss=34, spec=.3), XanWorks=dict(gloss=44, spec=.45), XanSnake=dict(gloss=46, spec=.45),
     XanTrim=dict(gloss=34, spec=.35), XanPaint=dict(gloss=34, spec=.35), XanRelief=dict(gloss=36, spec=.4), XanMetal=dict(metal.LOOK, solid='metal'), XanWood=dict(gloss=26, spec=.3, solid='wood'),
     XanFibre=dict(gloss=20, spec=.2, cutout=True, solid='wood'), XanCloth=dict(gloss=14, spec=.12, cutout=True, solid='cloth'), XanLeaf=dict(gloss=24, spec=.25, cutout=True, solid='wood'), XanMoss=dict(gloss=12, spec=.1, cutout=True, solid='wood'), XanTurf=dict(gloss=8, spec=.06), XanFrond=dict(gloss=8, spec=.06, cutout=True, solid='stone'), XanCave=dict(gloss=18, spec=.15), XanTread=dict(gloss=40, spec=.35),
     XanGoods=dict(gloss=44, spec=.4), XanWeave=dict(gloss=10, spec=.1, solid='cloth'), XanRoot=dict(gloss=22, spec=.25, solid='wood'), XanEmber=dict(gloss=8, spec=.05, glow=1.6, solid='stone'), XanGlow=dict(gloss=60, spec=.5, glow=1.4)).items()}
 for k in ('XanWall', 'XanRed', 'XanInner', 'XanFlag', 'XanSlab', 'XanDry', 'XanSnake', 'XanCarve', 'XanRock', 'XanCave', 'XanTread'): mesh.TILE[k] = 4.
-mesh.TILE.update(XanTurf=1., XanFrond=1., XanGods=1., XanBeasts=1., XanEarth=1., XanSmall=1., XanKneeling=1., XanWorks=1., XanTrim=4., XanPaint=4., XanRelief=1., XanGlow=1.)
+mesh.TILE.update(XanTurf=1., XanFrond=1., XanVotive=1., XanGods=1., XanBeasts=1., XanEarth=1., XanSmall=1., XanKneeling=1., XanWorks=1., XanTrim=4., XanPaint=4., XanRelief=1., XanGlow=1.)
 SKINS = {k: (1, (.5, .45, .38), v.get('gloss', 30), v.get('spec', .3), *([v['env']] if v.get('env') else [])) for k, v in LOOKS.items()}
-CARVED = dict(XanGods='gods', XanBeasts='beasts', XanEarth='earth', XanSmall='small', XanKneeling='kneeling', XanWorks='works')      # sheets that were baked with their sculpts: kits/xanmeer-ruin/made
+CARVED = dict(XanVotive='votive', XanGods='gods', XanBeasts='beasts', XanEarth='earth', XanSmall='small', XanKneeling='kneeling', XanWorks='works')      # sheets that were baked with their sculpts: kits/xanmeer-ruin/made
 CUT = tuple(k for k, v in LOOKS.items() if v.get('cutout'))
 
 WOOD = craft.Stock('XanWood', wood.rows(), wood.METRES, hewn=.8)
