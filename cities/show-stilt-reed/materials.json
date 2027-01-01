@@ -53,6 +53,9 @@
  "SrWattle": {
   "by": "strand.wattle"
  },
+ "SrNet": {
+  "by": "net.fine"
+ },
  "SrChar": {
   "by": "strand.char"
  },
@@ -67,6 +70,15 @@
  },
  "SrEmber": {
   "by": "embers.embers"
+ },
+ "SrMud": {
+  "by": "soil.trodden"
+ },
+ "SrChart": {
+  "new": "a pilot's chart on old skin: coasts with bays within bays, hachures, soundings, courses from two roses, stains, folds and a torn edge",
+  "tried": "strips of ink as triangles over beast.beast's scraped hide: from a pace away a few drawn lines",
+  "since": "2027-01-01",
+  "only_here": "it is one drawing, hung once: sheets/chart.py paints others from another seed; the band of broad wicker under it is house.wicker's and may be used anywhere"
  },
  "strips": {
   "kits/argonian-stilt-reed/burnt.py": {

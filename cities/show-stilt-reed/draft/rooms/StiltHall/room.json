@@ -566,8 +566,8 @@
   ],
   "hi": [
    3.84,
-   5.02,
-   7.436
+   5.034,
+   7.438
   ]
  },
  "refs": [
@@ -788,10 +788,10 @@
    "slot": null,
    "position": [
     3.32,
-    2.3959,
-    -1.4645
+    2.4055,
+    -1.4627
    ],
-   "yaw": 2.459967,
+   "yaw": 3.510488,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: floats and shells 5: gourd 2"
@@ -803,10 +803,10 @@
    "slot": null,
    "position": [
     3.32,
-    1.7461,
-    -1.5056
+    1.7191,
+    -1.5039
    ],
-   "yaw": 4.302594,
+   "yaw": 2.99164,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: floats and shells 5: gourd 6"
@@ -818,10 +818,10 @@
    "slot": null,
    "position": [
     3.32,
-    1.0681,
-    -1.3818
+    1.1083,
+    -1.3939
    ],
-   "yaw": 2.142658,
+   "yaw": 2.430301,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: floats and shells 5: gourd 10"
@@ -933,7 +933,7 @@
   },
   {
    "id": "stilt-reed/2871549e900da604",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish4",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -963,7 +963,7 @@
   },
   {
    "id": "stilt-reed/2f731fcfc2a62843",
-   "mesh": "ARGSrdHungFish0",
+   "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1008,7 +1008,7 @@
   },
   {
    "id": "stilt-reed/2807a5860e662673",
-   "mesh": "ARGSrdHungFish0",
+   "mesh": "ARGSrdHungFish4",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1038,7 +1038,7 @@
   },
   {
    "id": "stilt-reed/0110657bd3260f47",
-   "mesh": "ARGSrdHungFish2",
+   "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1608,7 +1608,7 @@
   },
   {
    "id": "stilt-reed/b5a2d00bbecab2d6",
-   "mesh": "ARGSrdHungFish0",
+   "mesh": "ARGSrdHungFish3",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1623,7 +1623,7 @@
   },
   {
    "id": "stilt-reed/f632457a34404013",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish4",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1653,7 +1653,7 @@
   },
   {
    "id": "stilt-reed/cbd5bb35a689483f",
-   "mesh": "ARGSrdHungFish0",
+   "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1668,7 +1668,7 @@
   },
   {
    "id": "stilt-reed/b1321a97dfded331",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1938,7 +1938,7 @@
   },
   {
    "id": "stilt-reed/6f87dbf800f1b5db",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish4",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1968,7 +1968,7 @@
   },
   {
    "id": "stilt-reed/adc0c66c7f3f0350",
-   "mesh": "ARGSrdHungFish0",
+   "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1983,7 +1983,7 @@
   },
   {
    "id": "stilt-reed/05d24081b821c6cb",
-   "mesh": "ARGSrdHungFish2",
+   "mesh": "ARGSrdHungFish3",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -2013,7 +2013,7 @@
   },
   {
    "id": "stilt-reed/af63606eae0f2665",
-   "mesh": "ARGSrdHungFish1",
+   "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [

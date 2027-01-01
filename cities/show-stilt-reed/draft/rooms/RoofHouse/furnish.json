@@ -14,22 +14,26 @@
   "ARGSrdHungFish1": "dressing, part of the building: fish 1, tied, sewn or pegged where it is",
   "ARGSrdHungOnion0": "dressing, part of the building: onion 6, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 7, tied, sewn or pegged where it is",
-  "ARGSrdHungFish2": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 8, tied, sewn or pegged where it is",
   "ARGSrdDRoofHouseChart": "dressing, part of the building: soundings of the harbour, corrected every year 6, tied, sewn or pegged where it is",
   "ARGSrdDRoofHousePegRail": "dressing, part of the building: sounding lines, and the leads that take them down 7, tied, sewn or pegged where it is",
   "ARGSrdDRoofHouseShelfN": "dressing, part of the building: her jars 8, tied, sewn or pegged where it is",
   "ARGSrdDRoofHousePot": "dressing, part of the building: a pot of earth set into the sill, planted 9, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseBoat": "dressing, part of the building: the boat the hatchling is making 10, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseWood": "dressing, part of the building: split wood for the stove 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseIrons": "dressing, part of the building: her shovel and tongs 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseBlankR": "dressing, part of the building: her blanket, striped as her mother wove it 13, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseMatR": "dressing, part of the building: a mat plaited in the harbour's pattern 14, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseKettle": "dressing, part of the building: a kettle on the hob 15, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseEggBowl": "dressing, part of the building: a bowl by the nest 16, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 17, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 18, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 19, tied, sewn or pegged where it is"
+  "ARGSrdDRoofHousePotN0": "dressing, part of the building: a pot of earth on the sill over her bed, planted 10, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePotN1": "dressing, part of the building: a pot of earth on the sill over her bed, planted 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePotN2": "dressing, part of the building: a pot of earth on the sill over her bed, planted 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseBoat": "dressing, part of the building: the boat the hatchling is making 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseWood": "dressing, part of the building: split wood for the stove 14, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseKindling": "dressing, part of the building: kindling, dropped where it is wanted 15, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseIrons": "dressing, part of the building: her shovel and tongs 16, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseBlankR": "dressing, part of the building: her blanket, striped as her mother wove it 17, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseMatR": "dressing, part of the building: a mat plaited in the harbour's pattern 18, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseKettle": "dressing, part of the building: a kettle on the hob 19, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseEggBowl": "dressing, part of the building: a bowl by the nest 20, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 21, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 22, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 23, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -165,7 +169,10 @@
     "Skyrim.esm:10D666",
     "ArgonianLakeHouse.esl:00000C",
     "Skyrim.esm:0AEBF4",
-    "Skyrim.esm:05CAE1"
+    "Skyrim.esm:05CAE1",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:0800E4",
+    "Skyrim.esm:01397E"
    ],
    "why": "snapper, a gourd, one beaker, and what she was mending with"
   },
@@ -204,8 +211,7 @@
    "owner": "the pilot",
    "amount": "some",
    "items": [
-    "Skyrim.esm:0B9BD4",
-    "Skyrim.esm:0C5348"
+    "Skyrim.esm:0B9BD4"
    ],
    "why": "her pot, always warm"
   },
@@ -243,22 +249,6 @@
     "Skyrim.esm:0F2013"
    ],
    "why": "her jars"
-  },
-  {
-   "id": "sill-n-goods",
-   "role": "goods",
-   "put": {
-    "on": "sill-n"
-   },
-   "goods": "household",
-   "owner": "the pilot",
-   "amount": "full",
-   "items": [
-    "ArgonianLakeHouse.esl:00000C",
-    "Skyrim.esm:098620",
-    "Skyrim.esm:03199A"
-   ],
-   "why": "pots of earth on the sill over her bed"
   },
   {
    "id": "egg-goods",

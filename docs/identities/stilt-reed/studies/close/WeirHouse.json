@@ -7,18 +7,18 @@
   "WeirHouse-right.jpg"
  ],
  "renders_sha": [
-  "4d64843affa564645e20a02a590d959584b1360d24179d96971e4652c21c8e1f",
-  "9c989a2345ddca53b035978b2f91d00a4fdc5f5e1ab35f0f0fb808df478c617f",
-  "0f5c13781e2c9ff7ad9ba6292b33789d3554ec988ed1b1aeca095462e75b637a"
+  "0c8012b6dffd7997ebb354172861272be021810e32b2d0ceb2bdd7b490cc6ee5",
+  "b2d8d40e5760ac1fa9075723b139c405c0628a8ae133bf7f982b6c9664a913e7",
+  "14d69a0da54d730a20a11c9bf1856051c718dea4b13e0c210e5dbe8f0361da5c"
  ],
  "whole": {
-  "says": "Study is richer: layered thatch, wet mud ground into the boards, dressed table, floats and soft contact shadow; ours is full and well formed but flatter in thatch, mud and table.",
-  "score": 89
+  "says": "Our room is built as fully as the study in frame, walls, windows and furniture. Study richer in the roof thatch (ours flat and smeared across a third of the picture), the mud (ours a hard-edged tan decal), the nets (ours faint) and soft goods and baskets (ours flatter and sparser at the back).",
+  "score": 91
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "pole rafters with lashings, reed panels, wall plate",
+   "shows": "pole rafters and purlins with thick rope lashings, reed thatch, wall plate, hung cords",
    "ours": [
     0,
     0,
@@ -26,13 +26,13 @@
     3.2
    ],
    "render": 1,
-   "there": "pole rafters, rope lashings, thatch, wall plate, herb bunch",
-   "says": "Study richer in material: our thatch is a smooth printed sheet with little stem depth and the poles show facet seams at the bends; our lashings are as full.",
-   "score": 90
+   "there": "poles, purlins, thick rope lashings, reed thatch, wall plate and woven wall head",
+   "says": "Study richer in the thatch: separate reeds with depth between them; ours is a smeared flat sheet with blocky stepped patches between the poles. Ours is as good or better in poles and rope lashings; study has more pegged bracing at the wall head.",
+   "score": 86
   },
   {
    "square": "A2",
-   "shows": "rafters, hung reed tray, two bunches of smoked fish on cords",
+   "shows": "bent rafters, woven tray, fish bunches on cords, thatch",
    "ours": [
     2.5,
     0,
@@ -40,13 +40,13 @@
     3.8
    ],
    "render": 1,
-   "there": "rafters, herb bunch, hung screen, rack of fish",
-   "says": "Our thatch is a flat sheet with a hard crease and no courses, poles join in visible straight segments, and the fish are one copy repeated.",
+   "there": "bent rafters and lashings, woven tray with a fish bundle, fish on cords, thatch",
+   "says": "Rafters, cords, fish and tray are as rich as the study. Study richer in the thatch: ours is smooth streaked paint with no individual reeds or depth.",
    "score": 87
   },
   {
    "square": "A3",
-   "shows": "iron lantern on chain, fish, lashed rafters",
+   "shows": "iron lantern on chain, beam, lashed poles, reed thatch",
    "ours": [
     5.0,
     0,
@@ -54,13 +54,13 @@
     3.4
    ],
    "render": 1,
-   "there": "ridge pole, rafters, lashings, lantern on chain, one fish",
-   "says": "Rafter lattice as dense; thatch flatter with less stem relief, the fish string barely present.",
-   "score": 91
+   "there": "iron lantern on chain, round beam, lashed poles, reed thatch",
+   "says": "Beam, poles and lashings are equal. Study richer in the thatch: ours is a blurry flat surface where the study shows dense laid reeds. Lantern is a stand-in, not counted.",
+   "score": 86
   },
   {
    "square": "A4",
-   "shows": "lashed rafters over rough twig thatch",
+   "shows": "lashed poles over twig thatch, wall plate",
    "ours": [
     7.0,
     0,
@@ -68,13 +68,13 @@
     3.2
    ],
    "render": 1,
-   "there": "rafters with rope bows over thatch",
-   "says": "Study richer: loose twigs in depth and wrapped lashings; ours is one flat straw texture and the lashings read as stiff crossed tabs.",
-   "score": 85
+   "there": "lashed poles over thatch, rope knots, wall head",
+   "says": "Study clearly richer in the thatch: loose crossing twigs with relief and shadow against our flat printed strands and hard-edged patches. Our rope knots are richer.",
+   "score": 84
   },
   {
    "square": "B1",
-   "shows": "window with blind part up and weighted cords, hung lines on pegs, woven mat, net frame",
+   "shows": "window with blind and weights, hung cords on pegs, woven mat, net frame",
    "ours": [
     0,
     1.4,
@@ -82,13 +82,13 @@
     7.2
    ],
    "render": 2,
-   "there": "window with blind and pulls, pegs with wooden hoops and ropes, cloths, creels, net frame",
-   "says": "Study richer in the hung gear (dense hanks of cord); ours has a few thick hoops and the lower wall panel is smeared greenish stripes with soft texture.",
-   "score": 88
+   "there": "window with rolled blind and weights, rope coils on pegs, ropes, two woven cloths, net frame, fish traps, woven wall",
+   "says": "Equal or ours fuller: as much depth in the window frame and wall weave, more hung cords, cloths and traps. The study cords are a little more varied in kind.",
+   "score": 99
   },
   {
    "square": "B2",
-   "shows": "net on frame, shelf of pots, bed with throw, mats, stone fire ring with cauldron and smoke",
+   "shows": "net frame, shelf of pots, bed with cloth, stone fire ring with cauldron, floor mats",
    "ours": [
     3.6,
     2.4,
@@ -96,13 +96,13 @@
     8
    ],
    "render": 2,
-   "there": "net frame, bed with throw, shelf of pots, cauldron over stone fire ring, mats",
-   "says": "Our net is a flat regular lattice without sag or knots, the fire-ring stones are smooth lumps with weak ember bed, the bed legs and throw are stiffer.",
-   "score": 90
+   "there": "net on a pole frame, shelf of pots, bed with cloth, stone fire ring with cauldron, floor mats, fish traps",
+   "says": "Study richer: its net is a dense knotted mesh that sags, ours is faint thin threads that nearly vanish on the wall; its bedding has folds and drape, ours lies as flat slabs; its fire ring holds logs and embers, ours one stick in a pale glow.",
+   "score": 91
   },
   {
    "square": "B3",
-   "shows": "baskets, bed, shelf unit full of pots, laid table with food and cord, net screen",
+   "shows": "bed, baskets, pot shelves, laid table with food and cord, net screen",
    "ours": [
     0.6,
     2,
@@ -110,9 +110,9 @@
     8
    ],
    "render": 3,
-   "there": "bed, open shelf with pots, table with plates and cups, basket of sticks, creels, cauldron",
-   "says": "Study richer on the table and shelving: ours has flat empty terracotta discs, no food or cord coils, and plain untextured pots.",
-   "score": 87
+   "there": "bed with blanket, small window, open shelf rack with pots, laid table, basket of sticks, baskets on the wall",
+   "says": "Study richer: a filled shelf of woven baskets and tall stacked baskets, a solid boarded rack, a folded blanket that drapes, and a diamond net screen with floats. Ours has a thinner rack, two small open baskets, flat bedding and bare wall between.",
+   "score": 90
   },
   {
    "square": "B4",
@@ -124,13 +124,13 @@
     9.6
    ],
    "render": 3,
-   "there": "window with blind, basket of sticks, jar, barrel, net frame",
-   "says": "Near equal; the study's blind, sill and wall weave have more wear and depth, our pane is a flat blank card.",
-   "score": 93
+   "there": "window with blind and weights, sill, hung net, basket of sticks, jar, woven wall",
+   "says": "Window frame, blind, weights and basket are equal. Study a little richer in the net beside the window (bold diamond mesh with floats against our faint netting) and in the depth of the wall rods.",
+   "score": 95
   },
   {
    "square": "C1",
-   "shows": "lidded chest with handles, basket, mat, floor hatch, caked mud",
+   "shows": "chest with handles, basket rim, mat, floor hatch, caked mud",
    "ours": [
     0,
     6.3,
@@ -138,13 +138,13 @@
     10
    ],
    "render": 1,
-   "there": "chest with strap handles, basket, mud patch, hatch, boards",
-   "says": "Chest and basket equal; our mud is a smooth brown slab with a cut edge instead of caked mud, and the reed mat beside it is missing here.",
-   "score": 82
+   "there": "lidded chest with hoop handles, basket rim, mat, floor hatch edge, mud on the boards",
+   "says": "Chest, basket, mat and hatch timbers are equal. Study richer in the mud: dark wet clots thinning into the boards, against our even sandy sheet with torn pale flecks at its edge.",
+   "score": 93
   },
   {
    "square": "C2",
-   "shows": "wet mud on boards, reed mats, hatch with green water",
+   "shows": "wet mud on boards, two reed mats, hatch timbers",
    "ours": [
     1.6,
     6.2,
@@ -152,13 +152,13 @@
     10
    ],
    "render": 1,
-   "there": "mud patches, two reed mats, hatch opening, boards",
-   "says": "Study far richer: trodden wet mud with lumps and smears; ours is flat brown sheets with scalloped edges and mats that sit raised above them like cards.",
-   "score": 70
+   "there": "hatch edge and post, mud over boards, two reed mats",
+   "says": "Study richer in the mud: wet, ridged and smeared, fading along the board gaps. Ours is a flat tan patch of one grain with a hard jagged outline and white chips, reading as a decal. Mats and hatch are equal.",
+   "score": 85
   },
   {
    "square": "C3",
-   "shows": "benches and half-log table on worn boards",
+   "shows": "two benches, half-log table, worn boards",
    "ours": [
     4.6,
     6.0,
@@ -166,9 +166,9 @@
     9.2
    ],
    "render": 1,
-   "there": "benches, half-log table, plank floor",
-   "says": "Equal in form, grain and plank wear.",
-   "score": 95
+   "there": "two benches, half-log table, worn planks",
+   "says": "Equal in benches, legs and planks. Study only slightly richer in the split end grain of the table log.",
+   "score": 98
   },
   {
    "square": "C4",
@@ -177,13 +177,13 @@
     7.3,
     5.8,
     10,
-    9.3
+    10
    ],
    "render": 1,
-   "there": "bench, jar, barrel, basket of sticks",
-   "says": "Study richer: ours lacks the net floats and cord, the barrel staves are a stretched smeared texture with flat hoops, and the jar has no contact shadow so it seems to hover.",
-   "score": 85
+   "there": "bench end and net floats on a cord (jar and barrel are stand-ins; the creels are the left-out wicker heap)",
+   "says": "Bench is equal. Study richer in the floats: corks threaded on a twisted cord lying in a loose pile; ours are identical ribbed tops on stiff straight rods.",
+   "score": 90
   }
  ],
- "whole_sha": "57707af9e3261b13de9c8cf654113afc6b65de9775eba8c29101f2309e812e2f"
+ "whole_sha": "d618988a8834a17db591c8262848eba53c397319a6f7663a9f11c47d0558c505"
 }

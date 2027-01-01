@@ -32,3 +32,28 @@
 | A raft of small cards for reed at a yard's foot filled the heaviest squares | A tussock with a few stalks, and the game's reed rooted in it |
 | Shelves held as one piece with its goods could be neither emptied nor filled | `riverside.store` empty, goods rows at `store_levels` |
 | A held mat set at the water's own height showed only its flower | What floats lies 0.045 m over the water line |
+| One lining of straw from below, however well painted, read as a flat print from the floor | `cover.locks`: ragged tufts row on row over a shaded bed; what says straw is a torn edge against the next lock's shadow |
+| Locks laid straight under a round roof ran into it, and the bed showed through in patches like a jigsaw | Each lock follows the roof: its middle and its tips are measured on the surface |
+| A chart of ink strips modelled on a hide was a few lines from a pace away | Paint it (`sheets/chart.py`): a coast is where a noise goes through a level, so it has bays at every size |
+| The sheet's fine weave drawn twice its size on a wall was a grid of squares | A band of its own, splints a hand long (`house.wicker`), painted in the unused foot of a sheet the room has anyway |
+| A band painted at the foot of a sheet drew what stands at its head | v counts from the foot: what is measured from the top is 1 less it |
+| A binding with one ridge a turn is a saw against the light when it stands near | `craft.coils` near the eye, `craft.bind` farther off |
+| Hung fish from one cell were copies | Cells by kind, and each fish its own length, tone and girth (`hang.CATCH`) |
+| A ledge 1.7 m under a floor could be seen and not walked | `water.pool(lay=)`: 1.85 m from the ledge to the joists; a ladder wherever one can swim |
+| Small black squares in a wattle, triangular holes in a cloth | The two faces were cut on opposite diagonals and passed through each other: `cover.withy(true=)`, and a cloth of one face on a two-sided sheet |
+| Square dark patches of a finer weave on a plaited wall | Both faces lay in one plane and showed through each other: the back stands a splint's thickness behind (`house.wicker`, `house.plait`) |
+| A wall's stains ended in straight edges at each sewn piece | The picture runs on from piece to piece, only the tone changes |
+| Thatch from below was short tufts with pale torn patches | Long straws combed down the fall in courses (`cover.combed`), the coat behind them set well back and darker: where it pokes through is the pale patch |
+| Roof ties read as tabs | `craft.crossing`, square to both its poles; fewer turns high up, or a big roof goes over its limit |
+| A trunk's binding was a stack of discs | One wound rope (`house.lash`) |
+| Weed at a pile's foot was a cone standing off the wood | The pile's real radius is read by ray (`riverside.girth`) and the growth is a skin of 1 to 3 cm on it (`growth(pile=)`) |
+| Fish pens of one panel repeated | Stakes, and withies of a hand-laid length over and under them (`water.wattled`); inside a house `house.ribs` |
+| Moss strands drew black | The triangles were wound against their normals: check winding before colour |
+| A stove pipe shone like copper | A matt sheet darkened to soot, not the metal one |
+| A bed's foot posts grew through its blanket | `lodge.blanket(posts=)`: the foot of it hangs between them, cut no wider than the post or the held bed's own sheet shows |
+| Thatch from below read as twigs on a black board | The sheet lays its stems in packed layers, nearly parallel, the lowest already closed (`strand.Strand(packed=)`), and each course runs from lath to lath with its feet tucked behind the lower one (`cover.combed(bays=True)`): shade only under a lath |
+| A two-sided piece over the room was near black | It was wound away from the room with its normal toward it, so it was lit from behind: wind it to face the room, then give it the roof's normal |
+| Shells on a pile seen only at its edges | They were sunk in the moss: a shell stands on the skin at its own height (`tideline.pile`), in clusters spread round the whole pile |
+| Mud had a hard rim on the boards | Closed but at its edge, and there it dries pale toward the boards' own tone: a dark film draws an outline |
+| A net across a room thinned out to specks | Its twine is made (`netting.cords` on the knots `netting.slung` returns), the sheet kept for nets close by or heaped |
+| A round wrote no models and said so only in its log | A new painter is listed in kits/core/solved.json before the sheet is used |
