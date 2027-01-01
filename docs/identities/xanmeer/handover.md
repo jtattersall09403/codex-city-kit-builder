@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall 94 on two views. Stair growth in ruins.py follows dressed blocks and halls.py now covers the jamb backs. Next soften the foreground roots in ruins.py and redraw.
+**In hand** — WaterHall round three in temple.py and ruins.py builds with zero room faults. Redraw the pool and submerged route, then read.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

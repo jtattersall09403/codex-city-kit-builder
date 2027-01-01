@@ -226,6 +226,15 @@ def claw(h=3.7, lean=1.35, r=.46, seed=1):
 PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw, grit, ragged, fallen)}
 
 
+def _soft_bend(knots):
+    """Round each turn twice. Unlike interpolation, stay inside the control polygon."""
+    p = np.asarray(knots, float)
+    for _ in range(2):
+        d = np.diff(p, axis=0)*.25
+        p = np.vstack([p[0], np.stack([p[:-1]+d, p[1:]-d], 1).reshape(-1, 3), p[-1]])
+    return p
+
+
 def coping_roots(width=.58, height=.46, drop=1.4, spread=1.6, seed=0, colour=(.89, .88, .73)):
     """Roots in the seam behind a coping. Local y=0 is its back, -width its front.
     Follow its nose and soffit back to the retaining wall. Positive x runs along it."""
@@ -235,28 +244,28 @@ def coping_roots(width=.58, height=.46, drop=1.4, spread=1.6, seed=0, colour=(.8
     # A common crown splits before the lip. Keep the walk behind it clear.
     edge = -width-.06
     for i in range(3+seed % 4):
-        r = (.112 if not i else rng.uniform(.026, .066))*min(1., spread/1.4)
+        r = (.083 if not i else rng.uniform(.026, .066))*min(1., spread/1.4)
         x = spread*rng.uniform(-.55, .55) if i else spread*rng.uniform(-.18, .18)
         end = rng.uniform(.56, 1.)*drop
         bend = rng.uniform(-.28, .28)
         nose = edge-rng.uniform(.012, .085)
         knots = [(0, .01, -.04), (x*.15, .05, .14), (x*.22, .032, height-.063),
                  (x*.32, -.075, height+.022), (x*.57, edge*.49, height+r*.39),
-                 (x-.08, edge+.14, height+.028), (x, nose, height-.021),
-                 (x+.11, nose-.022, height*.62), (x+bend*.37, nose+.02, .063),
+                 (x-.035, edge+.21, height+.028), (x, nose, height-.021),
+                 (x+.045, nose-.022, height*.62), (x+bend*.37, nose+.02, .063),
                  (x+bend*.58, nose+.125, -.064), (x+bend*.91, edge*.44, -.055),
                  (x+bend, -.046, -.146), (x+bend*.86, -.026, -end*.45),
                  (x+bend+.09, -.02, -end*.72), (x+bend*1.7, .045, -end)]
-        path = grown.smooth(np.array(knots), 3)
+        path = _soft_bend(knots)
         grown.root(m, path, r, .006, bark, col=colour, moss=.55, seed=seed*21+i, flare=.45)
         for j in range(3):
-            start = path[(6+j)*3]
+            start = path[(6+j)*4+1]
             side = (-1)**(i+j)
             reach = rng.uniform(.09, .29)*side
             length = rng.uniform(.26, .95)*drop
             tips = [start, start+(.05*side, -.02, -.09), start+(reach, .015, -.23),
                     start+(reach*1.23, -.04, -length*.75), start+(reach*1.2, .004, -length)]
-            grown.root(m, grown.smooth(np.array(tips), 2), r*.26, .001, bark,
+            grown.root(m, _soft_bend(tips)[::2], r*.26, .001, bark,
                        col=np.array(colour)*.78, moss=.25, seed=seed+i*9+j)
     return m
 
