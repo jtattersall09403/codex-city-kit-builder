@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave third record clean. Full build and review next.
+**In hand** — QuarryCave third build written. Fresh three-view inspection under way. Compare with quarry-cave.jpg next if clear.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

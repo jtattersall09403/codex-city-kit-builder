@@ -5780,52 +5780,52 @@
 "radius": 51.7
 },
 "ARGXanNicheArch1CF3": {
-"triangles": 552,
+"triangles": 1352,
 "sheets": [
 "XanDry"
 ],
 "middle": [
 0.1,
--1.8,
-34.4
+-1.4,
+34.1
 ],
-"radius": 56.7
+"radius": 57.0
 },
 "ARGXanNicheArch4988": {
-"triangles": 456,
+"triangles": 1256,
 "sheets": [
 "XanDry"
 ],
 "middle": [
 0.0,
--1.8,
-25.2
+-1.4,
+24.8
 ],
-"radius": 36.3
+"radius": 36.6
 },
 "ARGXanNicheArch5313": {
-"triangles": 456,
+"triangles": 1256,
 "sheets": [
 "XanDry"
 ],
 "middle": [
 -0.0,
--1.6,
-25.2
+-1.4,
+24.8
 ],
-"radius": 36.2
+"radius": 36.6
 },
 "ARGXanNicheArchBFC5": {
-"triangles": 552,
+"triangles": 1352,
 "sheets": [
 "XanDry"
 ],
 "middle": [
 -0.0,
--1.8,
-34.4
+-1.4,
+34.1
 ],
-"radius": 57.1
+"radius": 57.4
 },
 "ARGXanNicheGod2449": {
 "triangles": 910,
@@ -12058,10 +12058,10 @@
 ],
 "middle": [
 204.8,
-8.6,
+11.8,
 98.7
 ],
-"radius": 230.4
+"radius": 230.8
 },
 "ARGXanWall2855": {
 "triangles": 606,
@@ -12253,10 +12253,10 @@
 ],
 "middle": [
 204.8,
-8.5,
+11.7,
 98.7
 ],
-"radius": 230.4
+"radius": 230.8
 },
 "ARGXanWall5B47": {
 "triangles": 885,
@@ -12433,10 +12433,10 @@
 ],
 "middle": [
 320.0,
-11.8,
+15.3,
 98.7
 ],
-"radius": 337.2
+"radius": 337.5
 },
 "ARGXanWall930A": {
 "triangles": 6,
