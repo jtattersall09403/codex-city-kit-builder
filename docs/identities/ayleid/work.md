@@ -921,3 +921,7 @@ The shorter seat roots and fluted fracture cleared two more views. A ray through
 ### 14:45 UTC · Passage and reading floor
 
 All Gemin bank views now clear. The jambs remain at 89 and 93 with pits streaking around the return. Test turning the beds across the split. During the library inspection Python resolved the Explorer’s library module to our scene of the same name. Load the scene by its own path under a distinct name, so Explorer can draw loose goods at their recorded poses. Exercised the two layouts in the same process and counted 19 loose stand-ins on ReadingFloor and 48 in BookTunnels. The 25 outside views cover the banks, paths, press, galleries, jamb, ribs and broken sections, with one close view per distinct finish.
+
+### 15:10 UTC · Combined build
+
+All 9,819 outdoor and 8,191 indoor walk points pass. The shared walker still warns on infinite distances. All references, door pairs, camera coverage, water, loose goods and furnishings passed. Keep the full kit available for review before the next set of repairs. The theatre trial leaves one sharp foot and pasted moss patch. The two passage views still show stretching after a change of grain direction. Derive grain from actual faces. On the two niche views, deepen the eyes into the face. The 22 BathHalls views cover both pools, crossing, ledges, hook, silver, jars and distinct stonework. Six views found faults in the hook, braid, stone finish or repeated pattern of jar leaves. Keep those findings open.

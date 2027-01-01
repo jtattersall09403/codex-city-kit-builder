@@ -254,9 +254,9 @@
 {"id":"ay-baa9106113acc048","key":"ARGAyColumn3.1","pos":[-735.0,-252.0,322.0],"turn":5.9831853,"scale":1.0,"cell":[-1,-1],"section":"theatre"}
 {"id":"ay-0912fe1d0cc271c0","key":"ARGAyColumn1.5","pos":[784.0,-266.0,322.0],"turn":4.2831853,"scale":1.0,"cell":[0,-1],"section":"theatre"}
 {"id":"ay-5bab396c9ed74fae","key":"ARGAyDrums3","pos":[-672.0,-364.0,322.0],"turn":5.9831853,"scale":1.0,"cell":[-1,-1],"section":"theatre"}
-{"id":"ay-d74b4e906bb01ef5","key":"ARGAyWetRubble1","pos":[924.0,-112.0,322.0],"turn":0.0,"scale":1.0,"cell":[0,-1],"section":"theatre"}
-{"id":"ay-187aaf975d2d49bd","key":"ARGAyWetRubble2","pos":[-938.0,-436.8,322.0],"turn":0.0,"scale":1.0,"cell":[-1,-1],"section":"theatre"}
-{"id":"ay-61f490ab27e3618e","key":"ARGAyWetRubble3","pos":[224.0,-436.8,322.0],"turn":0.0,"scale":1.0,"cell":[0,-1],"section":"theatre"}
+{"id":"ay-717b7663ad1dbbf5","key":"ARGAyWetRubble1","pos":[924.0,-112.0,319.9],"turn":0.0,"scale":1.0,"cell":[0,-1],"section":"theatre"}
+{"id":"ay-6e912866002c50b7","key":"ARGAyWetRubble2","pos":[-938.0,-436.8,319.9],"turn":0.0,"scale":1.0,"cell":[-1,-1],"section":"theatre"}
+{"id":"ay-4e357e2c654f8cb3","key":"ARGAyWetRubble3","pos":[224.0,-436.8,319.9],"turn":0.0,"scale":1.0,"cell":[0,-1],"section":"theatre"}
 {"id":"ay-f5cb1bc082cd8f3f","key":"ARGAyTusk0","pos":[1411.816,256.907,630.0],"turn":4.532389,"scale":1.0,"cell":[0,0],"section":"theatre"}
 {"id":"ay-02cb57e6127dded1","key":"ARGAyTusk1","pos":[-1416.671,228.622,630.0],"turn":1.7307963,"scale":1.0,"cell":[-1,0],"section":"theatre"}
 {"id":"ay-be26d0e660796759","key":"ARGAyClusterA","pos":[308.0,112.0,322.0],"turn":0.0,"scale":1.0,"cell":[0,0],"section":"theatre"}
@@ -843,9 +843,9 @@
 {"id":"ay-c2f6a56c9f8644bb","key":"ARGAyGeminLips14","pos":[15125.6,16142.0,11.2],"turn":0.37,"scale":1.0,"cell":[3,3],"section":"gemin"}
 {"id":"ay-b03958ab4a9bea2f","key":"ARGAyGeminScales14","pos":[15125.6,16142.0,11.2],"turn":0.37,"scale":1.0,"cell":[3,3],"section":"gemin"}
 {"id":"ay-cd563e7a7c99e443","key":"ARGAyGeminWash14","pos":[15125.6,16142.0,11.2],"turn":0.37,"scale":1.0,"cell":[3,3],"section":"gemin"}
-{"id":"ay-a40c029e30a70db9","key":"ARGAyGeminBeds15","pos":[15058.4,15780.8,150.5],"turn":0.17,"scale":1.0,"cell":[3,3],"section":"gemin"}
-{"id":"ay-84925da57b171380","key":"ARGAyGeminLips15","pos":[15058.4,15780.8,150.5],"turn":0.17,"scale":1.0,"cell":[3,3],"section":"gemin"}
-{"id":"ay-858c7618506fc5e9","key":"ARGAyGeminScales15","pos":[15058.4,15780.8,150.5],"turn":0.17,"scale":1.0,"cell":[3,3],"section":"gemin"}
+{"id":"ay-72206641fb5da351","key":"ARGAyGeminBeds15","pos":[15058.4,15780.8,117.6],"turn":0.17,"scale":1.0,"cell":[3,3],"section":"gemin"}
+{"id":"ay-40c5e87793ae5842","key":"ARGAyGeminLips15","pos":[15058.4,15780.8,117.6],"turn":0.17,"scale":1.0,"cell":[3,3],"section":"gemin"}
+{"id":"ay-991127ec4e2d7727","key":"ARGAyGeminScales15","pos":[15058.4,15780.8,117.6],"turn":0.17,"scale":1.0,"cell":[3,3],"section":"gemin"}
 {"id":"ay-dc8b1126ba183353","key":"ARGAyGeminBeds16","pos":[15095.5,15844.5,99.4],"turn":0.38,"scale":1.0,"cell":[3,3],"section":"gemin"}
 {"id":"ay-277e3361c6a217d5","key":"ARGAyGeminLips16","pos":[15095.5,15844.5,99.4],"turn":0.38,"scale":1.0,"cell":[3,3],"section":"gemin"}
 {"id":"ay-6ba38c08ffe3d587","key":"ARGAyGeminScales16","pos":[15095.5,15844.5,99.4],"turn":0.38,"scale":1.0,"cell":[3,3],"section":"gemin"}

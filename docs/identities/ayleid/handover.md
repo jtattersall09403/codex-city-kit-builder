@@ -8,7 +8,7 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 **Verified for review on 1 January, 13:51 UTC.** Source `7bdaa86fa47941eec20ca21c22ccc8eab6c9cdce` and export `cad2bcb666b55b0cd45e976fa253eb1a1715ad72` matched all 1,414 hashes on download. The 329 MB build includes the sixth crossing, revised theatre, tomb and banks. Sent the pair to the lead on PR 26. The layout repairs, new niche and coffer carving, hammered mounts, and the low west step now follow in source.
 
-The latest joint build produced 1235 models, 114 distant versions and 65 texture maps from 31 sheets. The worst view used 413,664 triangles, 47 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 406,511 built triangles and 13,286 for furnishings. All 1,004 exterior and 3,084 interior placements match the model set. All seven door pairs, 9,834 outdoor and 8,168 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The latest joint build produced 1236 models, 116 distant versions and 65 texture maps from 31 sheets. The worst view used 413,743 triangles, 47 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 406,639 built triangles and 13,285 for furnishings. All 1,004 exterior and 3,084 interior placements match the model set. All seven door pairs, 9,819 outdoor and 8,191 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 Earlier routes, furnishings, water and pickup checks passed. The updated shared material check now requires hewn wood, a bare fibre declaration, shared roots and a shared hearth. The combined source now passes this material check. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
@@ -24,7 +24,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Shorter roots cleared the seats. Check the sheen of the shafts and the loose tuft beside the foot in three views. |
+| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Shorter roots cleared the seats. 12 of 13 clear. Revise the sharp base and isolated moss in the rear view. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 96 | 96.00 | All 13 views passed. The weakest square is C4 at 89. Check the moss attachment on the fallen pier. |
 | [sculptor](studies/close/sculptor.json) | 97 | 96.80 | All 19 individual views clear. Fine pitting and angular chips in A2 and A3 reached 95. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
@@ -37,7 +37,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-The combined build includes the sixth crossing, new banks, revised pillar heads and seat roots, opened tomb footing, shared materials and ArchHouse hearth. The 22 bath views include two names for the same wide view. Keep one in the comparison. On the next build check the four contact fixes, Gemin shelf, theatre roots, silver work, carved niche figures, rain roots and coffer. The last Gemin study reading preceded the trial shelf correction. Individual inspections below refer to the latest trials, which may run ahead of the published pair. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
+The combined build includes the sixth crossing, new banks, revised pillar heads and seat roots, opened tomb footing, shared materials and ArchHouse hearth. The 22 bath views include two names for the same wide view. Keep one in the comparison. The latest joint build includes contact fixes, Gemin shelf, rain roots, new niche figures, silver work and coffer. The new rear column, shorter theatre roots and passage trials follow it. The last Gemin study reading preceded the trial shelf correction. Individual inspections below refer to the latest trials, which may run ahead of the published pair. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
 
 ## Rebuild and draw
 
@@ -92,13 +92,14 @@ Each new reading replaces the previous result in the table above. Each space mus
 
 | Space | Clear views | Lowest score | Revisit |
 | --- | ---: | ---: | --- |
+| [BathHalls](studies/own/BathHalls.json) | 16 / 22 | 87 | high on the eye, rolled silver, the arched dive, the cold bath, the sluice, worked silver |
 | [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
-| [SculptorsCourt](studies/own/SculptorsCourt.json) | 19 / 26 | 76 | at the ankle, at the runnel, in the niche, silver work, stone lock, the fallen, water jars |
+| [SculptorsCourt](studies/own/SculptorsCourt.json) | 24 / 26 | 88 | at the runnel, in the niche |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 14 / 16 | 89 | the way out, under the slabs |
+| [gemin](studies/own/gemin.json) | 14 / 16 | 90 | the way out, under the slabs |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
-| [theatre](studies/own/theatre.json) | 10 / 13 | 93 | from the stage, from behind, along the seats |
+| [theatre](studies/own/theatre.json) | 12 / 13 | 91 | from behind |
 
 ## Refreshing the owner's page
 

@@ -1,22 +1,22 @@
 {
  "ARGAyBankRoots0": {
+  "full": 5277,
+  "far": 650,
+  "shapes": 1
+ },
+ "ARGAyBankRoots1": {
   "full": 5280,
   "far": 651,
   "shapes": 1
  },
- "ARGAyBankRoots1": {
-  "full": 5284,
-  "far": 651,
-  "shapes": 1
- },
  "ARGAyBankRoots2": {
-  "full": 5279,
-  "far": 657,
+  "full": 5276,
+  "far": 656,
   "shapes": 1
  },
  "ARGAyBathCauseway0": {
   "full": 744,
-  "far": 91,
+  "far": 92,
   "shapes": 1
  },
  "ARGAyBathCauseway1": {
@@ -25,8 +25,8 @@
   "shapes": 1
  },
  "ARGAyBathCauseway2": {
-  "full": 723,
-  "far": 95,
+  "full": 724,
+  "far": 96,
   "shapes": 1
  },
  "ARGAyBathColumn0": {
@@ -35,33 +35,33 @@
   "shapes": 1
  },
  "ARGAyBathColumn2": {
-  "full": 3753,
+  "full": 3754,
   "far": 502,
   "shapes": 1
  },
  "ARGAyBathColumn3": {
-  "full": 4235,
+  "full": 4234,
   "far": 566,
   "shapes": 1
  },
  "ARGAyBathColumn5": {
-  "full": 4234,
-  "far": 566,
+  "full": 4235,
+  "far": 568,
   "shapes": 1
  },
  "ARGAyBathColumn6": {
-  "full": 3752,
+  "full": 3753,
   "far": 450,
   "shapes": 1
  },
  "ARGAyBathColumn7": {
-  "full": 4234,
-  "far": 566,
+  "full": 4235,
+  "far": 568,
   "shapes": 1
  },
  "ARGAyBrokenShoulder": {
-  "full": 3676,
-  "far": 492,
+  "full": 3677,
+  "far": 491,
   "shapes": 1
  },
  "ARGAyChased1": {
@@ -75,8 +75,8 @@
   "shapes": 1
  },
  "ARGAyChimney": {
-  "full": 258,
-  "far": 32,
+  "full": 259,
+  "far": 33,
   "shapes": 1
  },
  "ARGAyClayEast": {
@@ -90,33 +90,33 @@
   "shapes": 1
  },
  "ARGAyCleftRootsEast0": {
-  "full": 3617,
+  "full": 3616,
   "far": 457,
   "shapes": 1
  },
  "ARGAyCleftRootsEast1": {
-  "full": 3616,
+  "full": 3614,
   "far": 484,
   "shapes": 1
  },
  "ARGAyCleftRootsEast2": {
-  "full": 3619,
-  "far": 434,
+  "full": 3621,
+  "far": 436,
   "shapes": 1
  },
  "ARGAyCleftRootsWest0": {
-  "full": 3614,
-  "far": 460,
+  "full": 3615,
+  "far": 461,
   "shapes": 1
  },
  "ARGAyCleftRootsWest1": {
-  "full": 3615,
-  "far": 485,
+  "full": 3616,
+  "far": 484,
   "shapes": 1
  },
  "ARGAyCleftRootsWest2": {
-  "full": 3618,
-  "far": 414,
+  "full": 3614,
+  "far": 412,
   "shapes": 1
  },
  "ARGAyCreekWay": {
@@ -135,7 +135,7 @@
   "shapes": 1
  },
  "ARGAyFloodRoll1": {
-  "full": 3076,
+  "full": 3077,
   "far": 411,
   "shapes": 1
  },
@@ -150,43 +150,43 @@
   "shapes": 1
  },
  "ARGAyGeminBeds0": {
-  "full": 1568,
-  "far": 210,
+  "full": 1616,
+  "far": 216,
   "shapes": 1
  },
  "ARGAyGeminBeds1": {
-  "full": 1568,
-  "far": 210,
+  "full": 1616,
+  "far": 216,
   "shapes": 1
  },
  "ARGAyGeminBeds11": {
-  "full": 1568,
-  "far": 210,
+  "full": 1616,
+  "far": 216,
   "shapes": 1
  },
  "ARGAyGeminBeds2": {
-  "full": 1568,
-  "far": 210,
+  "full": 1616,
+  "far": 216,
   "shapes": 1
  },
  "ARGAyGeminBeds22": {
-  "full": 1568,
-  "far": 210,
+  "full": 1616,
+  "far": 216,
   "shapes": 1
  },
  "ARGAyGeminBeds3": {
-  "full": 1568,
-  "far": 210,
+  "full": 1616,
+  "far": 216,
   "shapes": 1
  },
  "ARGAyGeminBeds4": {
-  "full": 1568,
-  "far": 210,
+  "full": 1616,
+  "far": 216,
   "shapes": 1
  },
  "ARGAyGeminBeds5": {
-  "full": 1568,
-  "far": 210,
+  "full": 1616,
+  "far": 216,
   "shapes": 1
  },
  "ARGAyGeminBluff": {
@@ -195,23 +195,23 @@
   "shapes": 1
  },
  "ARGAyGeminFoldEast0": {
-  "full": 2924,
-  "far": 390,
-  "shapes": 1
- },
- "ARGAyGeminFoldEast1": {
-  "full": 3132,
-  "far": 419,
-  "shapes": 1
- },
- "ARGAyGeminFoldEast2": {
-  "full": 3132,
+  "full": 3129,
   "far": 420,
   "shapes": 1
  },
+ "ARGAyGeminFoldEast1": {
+  "full": 3336,
+  "far": 447,
+  "shapes": 1
+ },
+ "ARGAyGeminFoldEast2": {
+  "full": 3540,
+  "far": 473,
+  "shapes": 1
+ },
  "ARGAyGeminFoldWest0": {
-  "full": 2924,
-  "far": 391,
+  "full": 3134,
+  "far": 419,
   "shapes": 1
  },
  "ARGAyGeminFoldWest1": {
@@ -225,38 +225,43 @@
   "shapes": 1
  },
  "ARGAyGeminLeanA": {
-  "full": 4488,
-  "far": 601,
+  "full": 4518,
+  "far": 606,
   "shapes": 1
  },
  "ARGAyGeminLeanB": {
-  "full": 4471,
-  "far": 598,
+  "full": 4577,
+  "far": 612,
   "shapes": 1
  },
  "ARGAyGeminLips1": {
-  "full": 2942,
-  "far": 394,
+  "full": 3054,
+  "far": 409,
   "shapes": 1
  },
  "ARGAyGeminLips2": {
-  "full": 3202,
-  "far": 428,
+  "full": 3330,
+  "far": 445,
   "shapes": 1
  },
  "ARGAyGeminLips3": {
-  "full": 3152,
-  "far": 422,
+  "full": 3288,
+  "far": 439,
   "shapes": 1
  },
  "ARGAyGeminLips5": {
-  "full": 3200,
-  "far": 428,
+  "full": 3336,
+  "far": 447,
   "shapes": 1
  },
  "ARGAyGeminOverhangWest1": {
   "full": 2520,
   "far": 360,
+  "shapes": 1
+ },
+ "ARGAyGeminShingleWest": {
+  "full": 5698,
+  "far": 765,
   "shapes": 1
  },
  "ARGAyGeminSiltEast": {
@@ -280,8 +285,8 @@
   "shapes": 1
  },
  "ARGAyGeminTails5": {
-  "full": 2083,
-  "far": 219,
+  "full": 2082,
+  "far": 218,
   "shapes": 1
  },
  "ARGAyGeminThreadsEast0": {
@@ -320,23 +325,23 @@
   "shapes": 1
  },
  "ARGAyGore13": {
-  "full": 3043,
-  "far": 383,
+  "full": 3042,
+  "far": 382,
   "shapes": 1
  },
  "ARGAyGore14": {
-  "full": 2858,
-  "far": 359,
+  "full": 2859,
+  "far": 360,
   "shapes": 1
  },
  "ARGAyGore15": {
-  "full": 3883,
-  "far": 499,
+  "full": 3882,
+  "far": 500,
   "shapes": 1
  },
  "ARGAyGore3": {
-  "full": 4187,
-  "far": 535,
+  "full": 4188,
+  "far": 536,
   "shapes": 1
  },
  "ARGAyGore4": {
@@ -345,7 +350,7 @@
   "shapes": 1
  },
  "ARGAyGore5": {
-  "full": 1769,
+  "full": 1768,
   "far": 236,
   "shapes": 1
  },
@@ -365,7 +370,7 @@
   "shapes": 1
  },
  "ARGAyGore9": {
-  "full": 1768,
+  "full": 1769,
   "far": 236,
   "shapes": 1
  },
@@ -380,8 +385,8 @@
   "shapes": 1
  },
  "ARGAyLibraryVaultRib": {
-  "full": 4756,
-  "far": 637,
+  "full": 4758,
+  "far": 638,
   "shapes": 1
  },
  "ARGAyLitter0": {
@@ -405,33 +410,33 @@
   "shapes": 1
  },
  "ARGAyLoft": {
-  "full": 5923,
+  "full": 5924,
   "far": 794,
   "shapes": 1
  },
  "ARGAyLoftRoof": {
-  "full": 1319,
-  "far": 175,
+  "full": 1335,
+  "far": 178,
   "shapes": 1
  },
  "ARGAyLoftShutters": {
-  "full": 3606,
+  "full": 3605,
   "far": 275,
   "shapes": 1
  },
  "ARGAyLoftStair": {
   "full": 1729,
-  "far": 232,
+  "far": 231,
   "shapes": 1
  },
  "ARGAyLoftTiles0": {
-  "full": 2224,
+  "full": 2215,
   "far": 297,
   "shapes": 1
  },
  "ARGAyLoftTiles1": {
-  "full": 2004,
-  "far": 268,
+  "full": 1996,
+  "far": 267,
   "shapes": 1
  },
  "ARGAyRiverApron": {
@@ -530,18 +535,18 @@
   "shapes": 1
  },
  "ARGAyStairHood": {
-  "full": 4445,
-  "far": 596,
+  "full": 4443,
+  "far": 595,
   "shapes": 1
  },
  "ARGAyTornArch0": {
-  "full": 4590,
-  "far": 615,
+  "full": 4593,
+  "far": 616,
   "shapes": 1
  },
  "ARGAyTornArch4": {
-  "full": 4696,
-  "far": 628,
+  "full": 4698,
+  "far": 630,
   "shapes": 1
  },
  "ARGAyTornCourses": {
@@ -555,8 +560,13 @@
   "shapes": 1
  },
  "ARGAyTusk1": {
-  "full": 338,
-  "far": 44,
+  "full": 337,
+  "far": 45,
+  "shapes": 1
+ },
+ "ARGAyWingRoots0": {
+  "full": 5706,
+  "far": 766,
   "shapes": 1
  },
  "ARGAyYardWay2": {

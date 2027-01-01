@@ -2309,7 +2309,7 @@
    -84,
    -4,
    65,
-   81,
+   82,
    30
   ]
  },
@@ -2437,6 +2437,19 @@
   "obnd": [
    -11,
    -3,
+   -68,
+   11,
+   32,
+   8
+  ]
+ },
+ "ARGAyBathPegLily": {
+  "edid": "ARGAyBathPegLily",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyBathPegLily.nif",
+  "obnd": [
+   -11,
+   -17,
    -68,
    11,
    32,
@@ -2697,7 +2710,7 @@
   "obnd": [
    -105,
    -173,
-   -4,
+   -26,
    105,
    35,
    315
@@ -2790,7 +2803,7 @@
    -27,
    6,
    41,
-   34,
+   37,
    52
   ]
  },
@@ -5581,10 +5594,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainRoot0.nif",
   "obnd": [
-   -18,
+   -17,
    -17,
    -1,
-   19,
+   20,
    164,
    441
   ]
@@ -5594,10 +5607,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainRoot1.nif",
   "obnd": [
-   -15,
+   -18,
    -17,
    -1,
-   19,
+   21,
    157,
    441
   ]
@@ -5607,10 +5620,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainRoot2.nif",
   "obnd": [
-   -15,
    -17,
+   -16,
    -1,
-   17,
+   18,
    205,
    441
   ]
@@ -5620,7 +5633,7 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainRoot3.nif",
   "obnd": [
-   -15,
+   -20,
    -16,
    -1,
    20,
@@ -5633,10 +5646,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainRoot4.nif",
   "obnd": [
-   -15,
+   -22,
    -17,
    -1,
-   19,
+   18,
    170,
    441
   ]

@@ -1,0 +1,2053 @@
+{
+ "renders": [
+  "above-the-pin.jpg",
+  "across-the-ledge.jpg",
+  "across-the-warm-hall.jpg",
+  "at-the-tide.jpg",
+  "from-the-gallery.jpg",
+  "from-underwater.jpg",
+  "high-on-the-eye.jpg",
+  "look-down-the-arch.jpg",
+  "old-water.jpg",
+  "on-the-warm-ledge.jpg",
+  "over-the-third-step.jpg",
+  "rolled-silver.jpg",
+  "the-arched-dive.jpg",
+  "the-bathers-seat.jpg",
+  "the-blue-flower.jpg",
+  "the-cold-bath.jpg",
+  "the-pool-order.jpg",
+  "the-sluice.jpg",
+  "the-sunk-shelf.jpg",
+  "the-wheel.jpg",
+  "under-the-curl.jpg",
+  "worked-silver.jpg"
+ ],
+ "renders_sha": [
+  "83b8bc703d744011d07a17231539695eac021919d44eb4e11c37db616ee2f28d",
+  "85e1489024abd3d464e2fce1cef604a4811dc9995c2934088780f3ef84adb8be",
+  "6a195e1e51927b4db8ed322588f7b561402781ed7245f980b7a3384bb6cfb259",
+  "5f1efbdc507ae94fcf932dcef4fc6139e6b5778bf5dd8cee4ec434d32fd788cd",
+  "2a768e1fddc367a0fb5a61e34d48f04418b1363180ae15ac8d19f04bd3fbe75d",
+  "2996c6e9e7271d739b64d4139e5095486c963512e5fecbd1e744f9be18dccdf6",
+  "a2f5b1730c69e17524f2c053854077877aa1011c24325036dd97be6941d14c15",
+  "1279a6cc5777d26835b0bb19f714bed313634c021515d85cc50c2784f13cae85",
+  "c32baba87601a3cbd723c7ecd2dcde129d564cd23b0b73c5d449d4d6402363a5",
+  "c0725ec9c042f46ecc69a7cb660f9a05178536864e12cc0daf9e44ce35ba7701",
+  "cf5aa8b5a07f6465d194ce691d4315a2b139eda1ab1b863b623631958f1d03d7",
+  "7018c8508b2b3244e7e06752beb10a80ec7af4d94e7bf161ec7338de51a26bff",
+  "8e827e964be7d7c29707d691e2097cd05fd402c169aa1b8634cf8b0f3083aadd",
+  "64a162f79c5d3e1666f95cee3c6dd3259c430ff622b40943de47eb2fac44aa07",
+  "0773860980f636aba4132d3d17e26d3118d7901c057961d584b6b6937ae6fe01",
+  "8b52d24a285e0a492ae6c6367687a7214bd0c0b2e85e4c1c55c567c3efeba2b2",
+  "78cee1e75186d7c619171d0b8c63a02013c6593c54f144c11cc3153b5ca7a276",
+  "59fb42a4d16b7356cbac49287e5dbc1ca90779e1a686dd23dc25d84df76e84e8",
+  "29bf8affe455c5331a14e495c07012c995b8a945383a3935661bc2a0e6062b26",
+  "2de5d306e96c21fd1bd72b0da2d1faf4ca16d9040538d10e9d1f72b1337c9aaf",
+  "6ad62af6d05f0d6b3ffa4e71209a9da14b48bced0213e05e5193aaa547541abd",
+  "002ab03917e53f9a75e899a866fb445f49d13cce09c08318194b18a731d74379"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Overlapping curls, deep undercut leaves and fissured ribs reward close inspection."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "Carved recesses, weed at the edge and the furnished ledge carry detail from floor to grille."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "The roof recesses, lamp stand, seat and encrusted edge make a densely worked ensemble."
+  },
+  {
+   "render": 4,
+   "score": 98,
+   "says": "Wet stone, clusters in cracks and several layers of chipped trim hold up at the edge."
+  },
+  {
+   "render": 5,
+   "score": 95,
+   "says": "Strong paving texture and rich ceiling and post details offset the plain reveal."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "Battered irregular treads and scarred edges hold up despite smoother wall bands."
+  },
+  {
+   "render": 7,
+   "score": 87,
+   "says": "Blurry wall weave fills the view. The hook has a blocky junction and strands turn in abrupt angles."
+  },
+  {
+   "render": 8,
+   "score": 96,
+   "says": "Relief on the concentric ribs, the crest and growth at the springs give good depth."
+  },
+  {
+   "render": 9,
+   "score": 98,
+   "says": "The pitted ledge has deep undercuts and foliage in the gaps around the pillar."
+  },
+  {
+   "render": 10,
+   "score": 95,
+   "says": "Rich seat, lamp and framing pillars compensate for a soft wall band and plain base moulding."
+  },
+  {
+   "render": 11,
+   "score": 97,
+   "says": "Distinct canopy, gallery, pool rim and tunnel each hold detail at this distance."
+  },
+  {
+   "render": 12,
+   "score": 89,
+   "says": "Uniformly scaled jars have angular shoulders and soft surface motifs where the study has raised lobes and varied patina."
+  },
+  {
+   "render": 13,
+   "score": 93,
+   "says": "The wide blank bay and successive smooth collars have less relief and wear than the carved passage."
+  },
+  {
+   "render": 14,
+   "score": 95,
+   "says": "Openwork slats, rolled arms, cut front band and paired carved feet give sufficient depth."
+  },
+  {
+   "render": 15,
+   "score": 95,
+   "says": "Multiple petal layers and a chased base stand up closely, though the wall base is plain."
+  },
+  {
+   "render": 16,
+   "score": 93,
+   "says": "The smooth striped post below the capital and near bare wall have little of the study's mineral texture."
+  },
+  {
+   "render": 17,
+   "score": 97,
+   "says": "Layered coffers, carved ribs, hung fittings and pool edge work well together."
+  },
+  {
+   "render": 18,
+   "score": 94,
+   "says": "The ledge has useful furnishings and full capitals. Smooth pillar sections and the broad undecorated right wall fall a little short."
+  },
+  {
+   "render": 19,
+   "score": 95,
+   "says": "Deeply eroded tread edges and landing marks carry this view despite plainer courses behind."
+  },
+  {
+   "render": 20,
+   "score": 96,
+   "says": "Rim braid, pierced spokes, layered plants and corner reliefs sustain detail overhead."
+  },
+  {
+   "render": 21,
+   "score": 96,
+   "says": "Tight paired scrolls and shaded leaf pockets above the arch give convincing depth."
+  },
+  {
+   "render": 22,
+   "score": 87,
+   "says": "The close angle exposes identical soft flat leaf panels and streaked necks on every jar, with little of the study's raised chasing or mottling."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Pale cornice and shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Paired curls under beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Capital against ceiling ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Pendant stone leaf border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Nested arch mouldings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Ribs opening around leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Right hand fan of ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Bevelled wall cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Patchy carved wall inside arc",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Arch meets fluted column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Stained stone below inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Pointed arch below letters",
+   "wrong": [],
+   "small": [
+    "Arch border has a much smoother finish than the ribs opposite."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Pillar and dark ceiling panels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Vault ribs and light well",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Root trails under grille",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Carved ceiling and cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Fan relief above pool ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Blue light and backed bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Tall post against damp wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Pointed arch with crest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Dark ripples along ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Submerged stairs and weeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Post reflection over pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Blue glow inside drowned arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Dark coffers and crossbeam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Hanging vines and round grille",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Peaked column under roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Ringed shaft against cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Stained wall between shafts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Freestanding post beside shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Bench and pots behind post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Banded round jar on ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Steps entering dark pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Lit rim and submerged risers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Reflected post and tiled pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Weeds below jar ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Wall carving and column foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Small jar behind stone petals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Fluted vessel behind column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Shadowed letters and wall post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Sprigs and shells over edge",
+   "wrong": [],
+   "small": [
+    "Two sprigs seem to break straight through the uncracked coping."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Fern and pointed stone feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Fern in cracked encrusted stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Weeds below fluted shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Shells on submerged chevron",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Trailing weed by stone block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Green crust on footing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Refracted wall below ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Trailing plants above pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Massive ribbed shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Post and coffered roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Worn doorway head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Pool beside banded columns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Pillar blocking water view",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Lit shelf and side table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Deep doorway reveal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Submerged outlined wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Column foot and descending steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Pitted gallery paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Rounded baseboard beside door",
+   "wrong": [],
+   "small": [
+    "Base moulding ends abruptly against the jamb."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Waterline over submerged post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Distorted crystal above stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Floating reflections over top steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Refracted columns above margin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Moulded courses flanking post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Upper steps above landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Stair edge and pale side",
+   "wrong": [],
+   "small": [
+    "Light hairline visible where the upper flight meets the landing."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Projecting underwater wall course",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Rough front stair corners",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Encrusted stair nosings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Straight stair flank",
+   "wrong": [],
+   "small": [
+    "Stair side has long vertical streaks beside very granular tread ends."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Lower band of pale wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Wavy interlace on wall",
+   "wrong": [
+    "The whole wall braid behind the hook is enlarged and blurry. Its carved edges dissolve beside the sharper version wrapped round the column."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Hook curl and bindings",
+   "wrong": [],
+   "small": [
+    "Curl meets the rectangular end of the bracket at a very narrow corner."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Flower shaped hook mount",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Fluting above band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Cracked wall under interlace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Tangled hanging strands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Ring hanging below rosette",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Carved band and flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Shadows across broken stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Loose tips below twist",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Fracture beside column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Lower flutes and wall base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Fluted post by arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Pale strip inside arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Nested arch crowns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Right column by stained wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Weeds on left plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Arch ribs framing passage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Glowing point between arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Hanging vines over plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Dark pool under left footing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Reflection of tunnel wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Reflected glow and pool design",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Green submerged wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "Vertical ribs behind column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "Pointed polished stone leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "Fern by pointed spur",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "Overlapping decorated pots",
+   "wrong": [],
+   "small": [
+    "Matching vessels present the same pattern in precisely the same orientation."
+   ]
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "Shell and trailing frond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "Pitted footing below leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "Bright fern between stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "Shells across angular rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "Draping weed and moulding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "Encrusted stone hollow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "Dark recess and weed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "Submerged stone and reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "Layered leaf relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "Column and inset lancet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "Corner of dark hall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "Sunlit pointed shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "Hook below braided border",
+   "wrong": [],
+   "small": [
+    "Wall weave also softer than the column weave at walking distance."
+   ]
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "Wall post beside bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "Bench end and clustered jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "Pillar footing on ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "Skirting below stained stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "Blue lamp in petal cup",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "Large stone paving flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "Weedy edge beside dark pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A1",
+   "shows": "Coffer over leaf fan",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A2",
+   "shows": "Roof wheel behind vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A3",
+   "shows": "Roof ribs to right",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A4",
+   "shows": "Cornice over column end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B1",
+   "shows": "Hanging hook and blue lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B2",
+   "shows": "Backed seat against lancets",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B3",
+   "shows": "Wall flutes and shadows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B4",
+   "shows": "Arched passage by broad wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C1",
+   "shows": "Ripples over dark stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C2",
+   "shows": "Submerged rim and steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C3",
+   "shows": "Long reflections across water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C4",
+   "shows": "Pattern beneath tunnel water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A1",
+   "shows": "Bench arm before loop carving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A2",
+   "shows": "Interlace collar above jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A3",
+   "shows": "Dark wall ornament behind lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A4",
+   "shows": "Jar mouth below inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B1",
+   "shows": "Bench foot and small jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B2",
+   "shows": "Two banded jar mouths",
+   "wrong": [],
+   "small": [
+    "Three sizes repeat the same body, trim, proportion and surface ageing."
+   ]
+  },
+  {
+   "render": 12,
+   "square": "B3",
+   "shows": "Large jar shoulder and ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B4",
+   "shows": "Patterned side against wall",
+   "wrong": [],
+   "small": [
+    "Large vessel has a visibly faceted shoulder and a soft leaf print."
+   ]
+  },
+  {
+   "render": 12,
+   "square": "C1",
+   "shows": "Sunlit flagstones below pot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C2",
+   "shows": "Round foot of middle jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C3",
+   "shows": "Pot feet over dark slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C4",
+   "shows": "Shadows on paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A1",
+   "shows": "Leaf shadows on wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A2",
+   "shows": "Ringed flutes by arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A3",
+   "shows": "Upper wall post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A4",
+   "shows": "Patterned border in corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B1",
+   "shows": "Discoloured blocks by post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B2",
+   "shows": "Vines beside layered arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B3",
+   "shows": "Fan crest and right jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B4",
+   "shows": "Pillar in stained corner",
+   "wrong": [],
+   "small": [
+    "Collars look pristine beside the mottled corner."
+   ]
+  },
+  {
+   "render": 13,
+   "square": "C1",
+   "shows": "Green border reflected in pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C2",
+   "shows": "Light glancing down passage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C3",
+   "shows": "Arch foot entering water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C4",
+   "shows": "Ripple below corner post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A1",
+   "shows": "Wall ribbon beside arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A2",
+   "shows": "Peaked bench crest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A3",
+   "shows": "Column collar over arm",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A4",
+   "shows": "Carving tails in corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B1",
+   "shows": "Post and rolled arm",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B2",
+   "shows": "Slats beside leaf medallion",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B3",
+   "shows": "Curled armrest and seat",
+   "wrong": [],
+   "small": [
+    "Tight inside turn of right arm curls round in pronounced straight segments."
+   ]
+  },
+  {
+   "render": 14,
+   "square": "B4",
+   "shows": "Moulding at wall base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C1",
+   "shows": "Plinth in bench shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C2",
+   "shows": "Leaf on left bench foot",
+   "wrong": [],
+   "small": [
+    "End of seat slab is unusually plain beside the ornate front strip."
+   ]
+  },
+  {
+   "render": 14,
+   "square": "C3",
+   "shows": "Right support and joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C4",
+   "shows": "Shadow over tiled floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A1",
+   "shows": "Tendril ends on mottled wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A2",
+   "shows": "Crystal tip before post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A3",
+   "shows": "Left bench scroll",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A4",
+   "shows": "Chair back and stone leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B1",
+   "shows": "Pale rounded baseboard",
+   "wrong": [],
+   "small": [
+    "Large plain bevel on the wall base has very little grain."
+   ]
+  },
+  {
+   "render": 15,
+   "square": "B2",
+   "shows": "Crystal rising from petals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B3",
+   "shows": "Right petals and chair leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B4",
+   "shows": "Seat front and twin feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C1",
+   "shows": "Flagstones in blue cast",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C2",
+   "shows": "Lamp shadow and foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C3",
+   "shows": "Carved lower ring of lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C4",
+   "shows": "Lit paving joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A1",
+   "shows": "Near wall and distant flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A2",
+   "shows": "Petals beneath ceiling panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A3",
+   "shows": "Roots below coffers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A4",
+   "shows": "Scalloped wall band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B1",
+   "shows": "Opposite wall and railing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B2",
+   "shows": "Fluted central post and basin",
+   "wrong": [],
+   "small": [
+    "Central shaft turns much glossier below its crown with a sharp horizontal seam in the fluting."
+   ]
+  },
+  {
+   "render": 16,
+   "square": "B3",
+   "shows": "Shelf beside tall vessel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B4",
+   "shows": "Curved passage at water level",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C1",
+   "shows": "Underwater corner moulding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C2",
+   "shows": "Submerged pillar beside stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C3",
+   "shows": "Stairs and broad landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C4",
+   "shows": "Refracted ribs below arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A1",
+   "shows": "Deep floral ceiling panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A2",
+   "shows": "Beam against round window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A3",
+   "shows": "Golden grille beside relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A4",
+   "shows": "Right ceiling recesses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B1",
+   "shows": "Carved fan and curling stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B2",
+   "shows": "Vines over pointed capitals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B3",
+   "shows": "Cornice under ceiling rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B4",
+   "shows": "Leaf shadow and post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C1",
+   "shows": "Hook lamp and seat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C2",
+   "shows": "Weeds below post and pot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C3",
+   "shows": "Open wall above dark pool",
+   "wrong": [],
+   "small": [
+    "Broad patch between the posts carries only the block pattern and staining."
+   ]
+  },
+  {
+   "render": 17,
+   "square": "C4",
+   "shows": "Tapering arch around light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A1",
+   "shows": "Inscription over recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A2",
+   "shows": "Carved post and vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A3",
+   "shows": "Roof with inset flowers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A4",
+   "shows": "Tall post and lettering band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B1",
+   "shows": "Pedestal light by low rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B2",
+   "shows": "Pillar and furnished table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B3",
+   "shows": "Wall light above jar and box",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B4",
+   "shows": "Stained wall and foreground shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C1",
+   "shows": "Weeds above submerged courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C2",
+   "shows": "Post foot near ascending steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C3",
+   "shows": "Submerged stair under shadows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C4",
+   "shows": "Arch outline on pool wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A1",
+   "shows": "Dark cap beside steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A2",
+   "shows": "Crystal over high risers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A3",
+   "shows": "Waterline over pale wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A4",
+   "shows": "Crusted stone above green post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B1",
+   "shows": "Left landing by column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B2",
+   "shows": "Broad shelf among treads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B3",
+   "shows": "Landing end at right",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B4",
+   "shows": "Bright green fluted shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C1",
+   "shows": "Step ends and grey courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C2",
+   "shows": "Chipped stone treads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C3",
+   "shows": "Shadow patterns over stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C4",
+   "shows": "Low risers and pool floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A1",
+   "shows": "Leaf panel by roof ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A2",
+   "shows": "Braid above cut grille ends",
+   "wrong": [],
+   "small": [
+    "Two ends of the open top petal terminate in blunt cuts."
+   ]
+  },
+  {
+   "render": 20,
+   "square": "A3",
+   "shows": "Ferns on circular rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A4",
+   "shows": "Stone leaves in corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B1",
+   "shows": "Plain surround and trailing vine",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B2",
+   "shows": "Spokes and round metal hub",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B3",
+   "shows": "Roots across outer ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B4",
+   "shows": "Crown supporting crossbeam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C1",
+   "shows": "Long roots in front of relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C2",
+   "shows": "Green shoots under rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C3",
+   "shows": "Tendrils before carved flower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C4",
+   "shows": "Pointed stone capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A1",
+   "shows": "Ceiling moulding and scroll",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A2",
+   "shows": "Curled ribs against beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A3",
+   "shows": "Spiral tips under cornice",
+   "wrong": [],
+   "small": [
+    "Little angular creases are visible on the tightest spiral turns."
+   ]
+  },
+  {
+   "render": 21,
+   "square": "A4",
+   "shows": "Outer curls in light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B1",
+   "shows": "Border and capital edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B2",
+   "shows": "Fanned ribs around leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B3",
+   "shows": "Stone leaf in relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B4",
+   "shows": "Rib against inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C1",
+   "shows": "Triple pointed arch crest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C2",
+   "shows": "Arch near rib joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C3",
+   "shows": "Flutes merging into stems",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C4",
+   "shows": "Stained wall beneath letters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A1",
+   "shows": "Curved moulding over skirting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A2",
+   "shows": "Post beside dark blockwork",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A3",
+   "shows": "Two staggered vessel lips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A4",
+   "shows": "Wall and flutes behind jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B1",
+   "shows": "Open mouth with zigzag band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B2",
+   "shows": "Space between pots and base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B3",
+   "shows": "Printed leaf between ribs",
+   "wrong": [
+    "The leaf design across the pot bellies is flat and smeared up the shoulder between the crisp applied wires. This is evident on all three vessels."
+   ],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B4",
+   "shows": "Fern by jar and pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C1",
+   "shows": "Sunlit curved jar panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C2",
+   "shows": "Pavement in gap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C3",
+   "shows": "Lower rib ends and foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C4",
+   "shows": "Jar edge by shadows",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Cross-pool and gallery views cover both ledges, furnishings, the passage and ceiling. Close views isolate capitals, grille and roots, seat, hook, lamp, jars, tide deposits and the stairs from above and underwater."
+}
