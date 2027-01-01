@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall round three in temple.py and ruins.py builds with zero room faults. Redraw the pool and submerged route, then read.
+**In hand** — WaterHall round three built. Review changed squares with ownlook.py and then compare to drowned-hall-inside.jpg when clear.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -966,11 +966,11 @@
   "sig": "STAT",
   "obnd": [
    -57,
-   -56,
+   -54,
    -94,
    88,
-   13,
-   42
+   10,
+   39
   ],
   "piece": "coping_roots"
  },
@@ -979,11 +979,11 @@
   "sig": "STAT",
   "obnd": [
    -41,
-   -55,
+   -53,
    -98,
-   20,
-   8,
-   38
+   19,
+   6,
+   37
   ],
   "piece": "coping_roots"
  },
@@ -992,11 +992,11 @@
   "sig": "STAT",
   "obnd": [
    -16,
-   -56,
+   -54,
    -78,
    43,
-   9,
-   38
+   7,
+   37
   ],
   "piece": "coping_roots"
  },
@@ -1004,12 +1004,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCopingRoots6CC1.nif",
   "sig": "STAT",
   "obnd": [
-   -28,
-   -54,
-   -88,
-   77,
-   14,
-   42
+   -25,
+   -53,
+   -86,
+   71,
+   10,
+   39
   ],
   "piece": "coping_roots"
  },
@@ -6373,10 +6373,10 @@
   "model": "Argonia\\Xanmeer\\ARGXanPassage2C55.nif",
   "sig": "STAT",
   "obnd": [
-   -65,
+   -64,
    -9,
    -7,
-   65,
+   64,
    271,
    143
   ],
@@ -8800,42 +8800,16 @@
   ],
   "piece": "rock_roof"
  },
- "ARGXanRoots054E": {
-  "model": "Argonia\\Xanmeer\\ARGXanRoots054E.nif",
+ "ARGXanRoots5486": {
+  "model": "Argonia\\Xanmeer\\ARGXanRoots5486.nif",
   "sig": "STAT",
   "obnd": [
-   -72,
-   -28,
-   -6,
-   73,
-   28,
-   289
-  ],
-  "piece": "roots"
- },
- "ARGXanRoots06B5": {
-  "model": "Argonia\\Xanmeer\\ARGXanRoots06B5.nif",
-  "sig": "STAT",
-  "obnd": [
-   -57,
-   -24,
-   -3,
-   65,
-   22,
-   288
-  ],
-  "piece": "roots"
- },
- "ARGXanRoots24D9": {
-  "model": "Argonia\\Xanmeer\\ARGXanRoots24D9.nif",
-  "sig": "STAT",
-  "obnd": [
-   -83,
-   -31,
-   -14,
-   89,
-   26,
-   287
+   -79,
+   -20,
+   0,
+   77,
+   29,
+   270
   ],
   "piece": "roots"
  },
@@ -8852,6 +8826,19 @@
   ],
   "piece": "roots"
  },
+ "ARGXanRoots5D52": {
+  "model": "Argonia\\Xanmeer\\ARGXanRoots5D52.nif",
+  "sig": "STAT",
+  "obnd": [
+   -65,
+   -24,
+   -10,
+   64,
+   28,
+   269
+  ],
+  "piece": "roots"
+ },
  "ARGXanRoots5E56": {
   "model": "Argonia\\Xanmeer\\ARGXanRoots5E56.nif",
   "sig": "STAT",
@@ -8862,19 +8849,6 @@
    77,
    29,
    292
-  ],
-  "piece": "roots"
- },
- "ARGXanRoots5EC5": {
-  "model": "Argonia\\Xanmeer\\ARGXanRoots5EC5.nif",
-  "sig": "STAT",
-  "obnd": [
-   -73,
-   -29,
-   0,
-   78,
-   26,
-   287
   ],
   "piece": "roots"
  },
@@ -8891,6 +8865,45 @@
   ],
   "piece": "roots"
  },
+ "ARGXanRoots703C": {
+  "model": "Argonia\\Xanmeer\\ARGXanRoots703C.nif",
+  "sig": "STAT",
+  "obnd": [
+   -69,
+   -24,
+   -9,
+   63,
+   29,
+   271
+  ],
+  "piece": "roots"
+ },
+ "ARGXanRoots941E": {
+  "model": "Argonia\\Xanmeer\\ARGXanRoots941E.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -23,
+   -7,
+   65,
+   29,
+   269
+  ],
+  "piece": "roots"
+ },
+ "ARGXanRootsA7D1": {
+  "model": "Argonia\\Xanmeer\\ARGXanRootsA7D1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -21,
+   -3,
+   78,
+   28,
+   271
+  ],
+  "piece": "roots"
+ },
  "ARGXanRootsC3FF": {
   "model": "Argonia\\Xanmeer\\ARGXanRootsC3FF.nif",
   "sig": "STAT",
@@ -8901,19 +8914,6 @@
    80,
    52,
    383
-  ],
-  "piece": "roots"
- },
- "ARGXanRootsC445": {
-  "model": "Argonia\\Xanmeer\\ARGXanRootsC445.nif",
-  "sig": "STAT",
-  "obnd": [
-   -65,
-   -24,
-   -3,
-   70,
-   28,
-   282
   ],
   "piece": "roots"
  },
@@ -9658,29 +9658,29 @@
   ],
   "piece": "sledge"
  },
- "ARGXanStairMossAA78": {
-  "model": "Argonia\\Xanmeer\\ARGXanStairMossAA78.nif",
+ "ARGXanStairMoss0C45": {
+  "model": "Argonia\\Xanmeer\\ARGXanStairMoss0C45.nif",
   "sig": "STAT",
   "obnd": [
-   -150,
-   -386,
-   31,
-   164,
-   -8,
-   271
+   -155,
+   -388,
+   29,
+   165,
+   -5,
+   272
   ],
   "piece": "stair_moss"
  },
- "ARGXanStairMossE752": {
-  "model": "Argonia\\Xanmeer\\ARGXanStairMossE752.nif",
+ "ARGXanStairMossA2AC": {
+  "model": "Argonia\\Xanmeer\\ARGXanStairMossA2AC.nif",
   "sig": "STAT",
   "obnd": [
-   -150,
-   -385,
-   32,
-   164,
-   -15,
-   267
+   -151,
+   -381,
+   31,
+   165,
+   -6,
+   271
   ],
   "piece": "stair_moss"
  },
@@ -11738,19 +11738,6 @@
   ],
   "piece": "tier"
  },
- "ARGXanTrail4FE4": {
-  "model": "Argonia\\Xanmeer\\ARGXanTrail4FE4.nif",
-  "sig": "STAT",
-  "obnd": [
-   -107,
-   -74,
-   -86,
-   223,
-   71,
-   202
-  ],
-  "piece": "trail"
- },
  "ARGXanTrail7DF1": {
   "model": "Argonia\\Xanmeer\\ARGXanTrail7DF1.nif",
   "sig": "STAT",
@@ -11774,6 +11761,19 @@
    -24,
    -31,
    28
+  ],
+  "piece": "trail"
+ },
+ "ARGXanTrailF9B3": {
+  "model": "Argonia\\Xanmeer\\ARGXanTrailF9B3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -71,
+   -66,
+   -69,
+   218,
+   69,
+   201
   ],
   "piece": "trail"
  },
