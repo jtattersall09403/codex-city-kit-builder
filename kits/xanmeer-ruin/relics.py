@@ -117,8 +117,8 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     if load == 'face':
         A = rot(.3, .04); q = block(m, end-(0, 0, .95), (.95, .34, .72), A, .04, '', R=R, rough=.12); hull(m, q); v0, v1, tall = look.BAND['glyph']; f = lambda x, z_, y=-.178: end+(0, 0, -.95)+A @ np.array((x, y, z_)); m.quad('XanTrim', f(-.42, .40), f(.42, .40), f(.42, .62), f(-.42, .62), [(.2, v0), (.2+.84*tall/.22/4, v0), (.2+.84*tall/.22/4, v1), (.2, v1)], .95)
         for s in (-1, 1):                                       # two bronze eyes let into its head in lead, and a chain from each to the hook
-            x = s*.27; block(m, f(x, .712, 0), (.15, .13, .020), A, .006, '', 'XanMetal', .55, R); craft.rope(m, [f(x-.045, .70, 0), f(x-.050, .775, 0), f(x, .815, 0), f(x+.050, .775, 0), f(x+.045, .70, 0)], .014, look.BRONZE, 'bar', sides=6, tail=False); craft.chain(m, [f(x, .795, 0), end+(0, 0, .02)], look.BRONZE, 'bar', .085, .012)
-        craft.rope(m, [end+(0, .05, .05), end+(0, .055, -.02), end+(0, .0, -.06), end+(0, -.055, -.02), end+(0, -.045, .03)], .016, look.BRONZE, 'bar', sides=6, tail=False)
+            x = s*.27; block(m, f(x, .712, 0), (.15, .13, .020), A, .006, '', 'XanMetal', .55, R); craft.rope(m, [f(x-.045, .70, 0), f(x-.050, .775, 0), f(x, .815, 0), f(x+.050, .775, 0), f(x+.045, .70, 0)], .014, look.BRONZE, 'bar', sides=6, tail=False, col=.42); craft.chain(m, [f(x, .795, 0), end+(0, 0, .02)], look.BRONZE, 'bar', .085, .012, col=.42)
+        craft.rope(m, [end+(0, .05, .05), end+(0, .055, -.02), end+(0, .0, -.06), end+(0, -.055, -.02), end+(0, -.045, .03)], .016, look.BRONZE, 'bar', sides=6, tail=False, col=.42)
     if load == 'net':
         c = end-(0, 0, .78); a = np.linspace(0, math.tau, 14)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
         for i, (x, y, z, s) in enumerate(((-.17, -.12, -.44, .46), (.18, .12, -.42, .44), (.02, -.04, -.14, .46), (-.16, .17, -.16, .40), (.20, -.16, -.16, .40), (.0, .05, .12, .40))):      # full sacks, each tied at its neck
@@ -130,12 +130,13 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     return m
 
 
-def hoist(L=2.6, seed=1):
-    """A squared beam over a shaft with a sheave slung from it in a strop of rope: its middle at the origin, along x."""
+def hoist(L=2.6, seed=1, down=0.):
+    """A squared beam over a shaft with a sheave slung from it in a strop of rope: its middle at the origin, along x. down: how far under it the two parts of its rope meet at the load."""
     m = Mesh(); craft.member(m, (-L/2, 0, 0), (L/2, 0, 0), .17, .20, look.WOOD, 'beam0', seed=seed); craft.lashing(m, (0, 0, 0), (1, 0, 0), .185, .215, 6, .017, look.REED, col=.72); R = random.Random(seed)
     for g in (-1, 1): block(m, (g*.055, 0, -.56), (.034, .15, .42), None, .015, '', 'XanWood', .85, R); [block(m, (g*.075, 0, -.56+dz), (.012, .165, .035), None, .003, '', 'XanMetal', .7, R) for dz in (.06, .34)]; craft.rope(m, [(g*.03, g*.02, -.10), (g*.045, 0, -.22)], .018, look.REED, tail=False)
     craft.pin(m, (.10, 0, -.36), (-.10, 0, -.36), .020, look.BRONZE, 'bar'); q_ = Mesh(); q_.lathe('XanWood', (0, 0, -.034), [(.004, 0), (.045, 0), (.05, .008), (.185, .008), (.192, .016), (.160, .034), (.192, .052), (.185, .060), (.05, .060), (.045, .068), (.004, .068)], 18, [.5, .8, .5, .95, 1., .45, 1., .95, .5, .8, .5], wraps=1); q_ = {k: [(P @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])+(0, 0, -.36), UV, C, N @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])) for P, UV, C, N in v] for k, v in q_.parts.items()}; [m._put(k, *r) for k, v in q_.items() for r in v]
     for g in (-1, 1): craft.lashing(m, (g*(L/2-.22), 0, 0), (1, 0, 0), .185, .215, 3, .016, look.REED, col=.72)
+    if down: craft.rope(m, [(0, -.02, -down), (0, -.10, -down*.72), (0, -.182, -.50), (0, -.172, -.36), (0, -.12, -.235), (0, 0, -.185), (0, .12, -.235), (0, .172, -.36), (0, .182, -.50), (0, .10, -down*.72), (0, .02, -down)], .015, look.REED, sides=6)      # over the wheel and down to the load, twice
     return m
 
 
@@ -175,11 +176,11 @@ def rubble(w=3.4, d=2.4, h=.55, n=190, seed=1):
     hull(m, [(x*w/2, y*d/2, 0) for x in (-.8, .8) for y in (-.8, .8)]+[(x*w/2, y*d/2, h*.62) for x in (-.35, .35) for y in (-.35, .35)]); return weather(m, damp=.4, green=.06)
 
 
-def scree(w=3.4, d=2.4, h=.55, n=105, seed=1):
-    """The small stone over a `rubble` of the same numbers and out past its edge: sharp, of every size, thickest at the rim. No solid."""
-    m = Mesh(); R = random.Random(f'scree{w}{d}{h}{seed}'); z = _mound(w, d, h, seed, max(.12, math.sqrt(w*d/1000)))[3]
+def scree(w=3.4, d=2.4, h=.55, n=105, seed=1, lot=1, big=.13):
+    """The small stone over a `rubble` of the same numbers and out past its edge: sharp, of every size, thickest at the rim. lot: another throw of stones over the same bank; big: the largest. No solid."""
+    m = Mesh(); R = random.Random(f'scree{w}{d}{h}{seed}{lot}'); z = _mound(w, d, h, seed, max(.12, math.sqrt(w*d/1000)))[3]
     for i in range(n):
-        a, k = R.uniform(0, math.tau), R.random()**.45*1.16; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .03+.13*R.random()**1.7; broken(m, (x, y, max(z(x, y), 0)-s*.14), (s*R.uniform(.9, 2.), s*R.uniform(.6, 1.1), s*R.uniform(.3, .75)), rot(R.uniform(0, 6.3), R.uniform(-.4, .4), R.uniform(-.3, .3)), R, SLAB, R.uniform(.55, 1.05), snaps=R.randint(1, 3))
+        a, k = R.uniform(0, math.tau), R.random()**.45*1.16; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .03+big*R.random()**1.7; broken(m, (x, y, max(z(x, y), 0)-s*.14), (s*R.uniform(.9, 2.), s*R.uniform(.6, 1.1), s*R.uniform(.3, .75)), rot(R.uniform(0, 6.3), R.uniform(-.4, .4), R.uniform(-.3, .3)), R, SLAB, R.uniform(.55, 1.05), snaps=R.randint(1, 3))
     return weather(m, damp=.4, green=.05)
 
 

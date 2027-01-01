@@ -98,11 +98,11 @@ def laid(m, at, yaw, S, long=.74, r=.20, col=1., tie=None, seed=0, under=None, r
     if tie is not None: craft.bind(m, W[8].mean(0), np.array([c, s, 0]), .21*r, 3, tie, .008, 7)
 
 
-def stack(m, at, yaw, S, rows=3, wide=3, col=1., tie=None, seed=0, r=.20, long=.74):
-    """Full sacks in courses, each lying in the hollow of two and sagging into it."""
+def stack(m, at, yaw, S, rows=3, wide=3, col=1., tie=None, seed=0, r=.20, long=.74, flip=True):
+    """Full sacks in courses, each lying in the hollow of two and sagging into it. flip: some lie the other way about; without it every tied mouth is at the far end, to a wall."""
     g = np.random.default_rng([abs(int(seed)), 61]); c, s = math.cos(yaw), math.sin(yaw); at = np.asarray(at, float)
     for i in range(min(rows, wide)):
-        for j in range(wide-i): x, y = g.normal(0, .03), (j-(wide-i-1)/2)*2.12*r+g.normal(0, .012); laid(m, at+[c*x-s*y, s*x+c*y, i*1.20*r], yaw+g.normal(0, .07)+(math.pi if g.random() < .4 else 0), S, long*g.uniform(.94, 1.05), r*g.uniform(.95, 1.05), _rgb(col)*g.uniform(.84, 1.08), tie, seed*31+i*7+j)
+        for j in range(wide-i): x, y = g.normal(0, .03), (j-(wide-i-1)/2)*2.12*r+g.normal(0, .012); laid(m, at+[c*x-s*y, s*x+c*y, i*1.20*r], yaw+g.normal(0, .07)+(math.pi if g.random() < .4 and flip else 0), S, long*g.uniform(.94, 1.05), r*g.uniform(.95, 1.05), _rgb(col)*g.uniform(.84, 1.08), tie, seed*31+i*7+j)
 
 
 def cushion(m, at, w, d, h, S, yaw=0., col=1., seed=0, row='linen', dent=.3, n=10, hem=False, slump=0.):

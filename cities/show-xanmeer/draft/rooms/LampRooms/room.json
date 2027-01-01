@@ -47,7 +47,7 @@
 {"id":"xanmeer/4aeee8e7b4cd7e92","mesh":"ARGXanWall68B1","type":"STAT","slot":null,"position":[0.0,0.0,-7.9],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/314337f53d1c1158","mesh":"ARGXanPaving319E39A","type":"STAT","slot":null,"position":[0.0,0.0,-7.9],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/d0756d60f849dc03","mesh":"ARGXanTripod46C4","type":"STAT","slot":null,"position":[3.6576,3.6576,0.0],"yaw":0.55,"scale":1.0,"section":"show-xanmeer/LampRooms"},
-{"id":"xanmeer/2074fd4eb89592fd","mesh":"ARGXanHoist861F","type":"STAT","slot":null,"position":[3.6576,3.6576,2.98],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"},
+{"id":"xanmeer/ea334eaced94a701","mesh":"ARGXanHoistDCD7","type":"STAT","slot":null,"position":[3.6576,3.6576,2.98],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/7ca615d4bdaefa14","mesh":"ARGXanHoist56F2","type":"STAT","slot":null,"position":[3.6576,3.6776,-0.91],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/0e591ee8bde81803","mesh":"ARGXanLeafC9EB","type":"DOOR","slot":"LampRooms/throat-in","position":[4.2576,-0.3,0.02],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/65846f84871afcf9","mesh":"ARGXanPavingD8D6","type":"STAT","slot":null,"position":[4.4576,-0.55,-0.006],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/LampRooms"},
@@ -97,4 +97,4 @@
 {"id":"xanmeer/dc854f077c1ff26f","mesh":"ARGXanDryingLine72EB","type":"STAT","slot":null,"position":[3.66,0.85,3.37],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/fb7c76602f086fe3","mesh":"ARGXanBenchD0EA","type":"STAT","slot":null,"position":[5.5576,7.3152,-3.95],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/510938b24107c61c","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[4.0576,-0.22,-2.9],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/LampRooms"},
-{"id":"xanmeer/8f41f36ee7ec349c","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[1.2,7.5152,-2.9],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":105253,"draws":161,"placed":72,"models":69,"lights":7},"ref_frame":"metres-ccw"}
+{"id":"xanmeer/8f41f36ee7ec349c","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[1.2,7.5152,-2.9],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":105357,"draws":161,"placed":72,"models":69,"lights":7},"ref_frame":"metres-ccw"}

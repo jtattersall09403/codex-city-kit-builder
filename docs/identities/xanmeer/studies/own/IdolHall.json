@@ -7,159 +7,166 @@
   "idol-pit-13.jpg"
  ],
  "renders_sha": [
-  "1ef4ee4d2d8f46f232bac02daf4af5713c8c5b13763c4b6df16a6f7870de51f3",
-  "cdedd53efb40823db5ab4813571f23c9f74c405f7f7d2140bcc2b8c9053a6e07",
-  "d5a2f0c2fd19d66d0d17048b5ee6228c13be5a1f548aa8d8e3beb96067feb954",
-  "b991e8e52b80cdeccfb766e76dc58fdb2e64cebdb21f3d61ae926cf084619efe",
-  "5997873b7507a67ba30ba7ffbb7130734904af0ba025bd6caae141bffefd6ffe"
+  "0520a681cbbb57b7e311e8bc975e899acf77b356692e908972c168da19090e3a",
+  "db59184c4f180f68e3f28ef4c3d651e07c0c8dfda2fe001d5d65c2284cef3d8d",
+  "346400b9d6d60f60284a920742e9cd519cc608be88d1cf94c3ab195fadc8d47d",
+  "a1a9f28a52277223df203f782a50c594270cb55c05eb90cb846ac6506e60e3ae",
+  "b7f27b83d66485b7b89d815afec956428d8569d361e1a9abba279813b9446640"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 85,
-   "says": "heads and relief are rich; causeway slabs, fallen blocks and baskets are plain smooth shapes, and the heap has no ladder, ropes or clutter"
+   "score": 92,
+   "says": "rich heads and glyph work; the heads and slabs lack the study's cracks, deep relief and grime, and fewer tools and stores lie about"
   },
   {
    "render": 2,
-   "score": 88,
-   "says": "idol and wall are strong; fallen figure pieces are soft and smooth"
+   "score": 85,
+   "says": "the idol is plainer than the study's: smooth banded limbs, a bare post between the legs, no collar or chest ornament"
   },
   {
    "render": 3,
-   "score": 84,
-   "says": "close fallen slab has a smeared texture with no grain"
+   "score": 86,
+   "says": "same plain idol; soft blurred carving on the foreground hands and slabs"
   },
   {
    "render": 4,
-   "score": 86,
-   "says": "sledge, hoist and panels give work-in-progress detail; blocks and piers are plain"
+   "score": 93,
+   "says": "hoist, sledge and heads are full; stone edges are cleaner and slabs shallower than the study's"
   },
   {
    "render": 5,
-   "score": 83,
-   "says": "torn stone flaps on the near slab, repeated causeway painting, thin floor clutter"
+   "score": 91,
+   "says": "good relief and rubble; big flat blurred slab side in front and bare earth"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall, a fallen scaled arm below",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "A2",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall, idol headdress at right",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "A3",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall, hanging roots, idol head",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "A4",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B1",
-   "shows": "a fallen carved slab stack beside a crocodile head",
-   "wrong": [
-    "torn pale paper-like flaps of one stone mesh cut through the slab edge and its glyph border (under the slab stack)"
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "crocodile head and a leaning glyph frame",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B3",
-   "shows": "fallen idol arm on a relief slab, jar, candle",
+   "shows": "left corbel courses, glyph frieze, fallen stone",
    "wrong": [],
    "small": [
-    "stand-in: jar"
+    "corbel stones have plain square-cut arrises, the courses repeat evenly"
    ]
   },
   {
    "render": 1,
+   "square": "A2",
+   "shows": "vault slabs, back wall, idol head, root tips",
+   "wrong": [],
+   "small": [
+    "hanging roots are pale hairs whose tips break into dotted strands"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "vault slabs, hanging roots, idol head",
+   "wrong": [],
+   "small": [
+    "hanging roots are pale hairs whose tips break into dotted strands"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "right corbel courses over frieze",
+   "wrong": [],
+   "small": [
+    "corbel stones have plain square-cut arrises, the courses repeat evenly"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "tumbled carved block and feathered head's eye",
+   "wrong": [],
+   "small": [
+    "the block's front is a flat painted panel of concentric lines, shallow beside the heads"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "fallen head top and leaning glyph frame",
+   "wrong": [],
+   "small": [
+    "the horn on the head is a plain pointed lump"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "causeway, jar, fallen seated figure",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
    "square": "B4",
-   "shows": "crocodile head with glyph slabs behind",
+   "shows": "feathered head with glyph blocks heaped behind",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "earth under the head, feathers, grain baskets",
+   "shows": "heap of earth under the head's feathers, basket",
    "wrong": [
-    "the goods heaped in the basket are one smooth speckled dome, not grain or anything else"
+    "the mound under the head is a smooth brown sheet of earth with a few chips, reads as unfinished ground"
    ],
    "small": [
-    "feathers are flat slabs",
-    "pale flat oval pebbles read as coins pressed into the earth"
+    "the neck feathers are thick flat planks with scored lines"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "crocodile lower jaw over a grain basket and steps",
-   "wrong": [
-    "the basket goods are one smooth speckled dome"
-   ],
+   "shows": "basket of rods under the jaws, causeway edge",
+   "wrong": [],
    "small": [
-    "teeth are smooth cones"
+    "the rods in the basket are identical bare sticks"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "stepped causeway slabs with paint and moss",
-   "wrong": [
-    "a flat tilted earth disc with a cut polygonal edge under the crocodile head, chips stuck on its face"
-   ],
-   "small": []
+   "shows": "stepped causeway slabs",
+   "wrong": [],
+   "small": [
+    "slab ends are clean wedge cuts, little breakage"
+   ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "jaw, fallen block, timber and mat",
+   "shows": "jaw, lashed stones on the sledge",
    "wrong": [],
    "small": [
-    "the fallen blocks are smooth bevelled boxes"
+    "the rope over the stones ends without a knot"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall",
+   "shows": "corbel courses over frieze",
    "wrong": [],
-   "small": []
+   "small": [
+    "corbel stones have plain square-cut arrises"
+   ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall, idol headdress",
+   "shows": "vault, back wall and idol headdress",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall, idol jaw",
+   "shows": "vault, back wall and idol headdress",
    "wrong": [],
    "small": []
   },
@@ -175,89 +182,99 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "fallen statue pieces before the wall",
-   "wrong": [],
+   "shows": "headless fallen figure and slab against the wall",
+   "wrong": [
+    "a hair-thin straight line floats just above the top edge of the fallen carved slab and runs past its end"
+   ],
    "small": [
-    "soft smeared texture on the pale fallen stone"
+    "the broken neck is flat folded sheets, not a stone break"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "wall, frieze, seated idol holding a bowl",
-   "wrong": [],
+   "shows": "wall, idol arm and bowl, slab end",
+   "wrong": [
+    "a hair-thin straight line floats just above the top edge of the fallen carved slab and runs past its end"
+   ],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "idol bowl and arm, jar and lamp",
+   "shows": "wall, idol arm and bowl",
    "wrong": [],
    "small": [
-    "stand-in: jar and flame"
+    "the idol's upper arm and bowl are soft with little carving"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "wall corner and fallen carved pieces",
-   "wrong": [],
+   "shows": "wall corner, fallen slab with hands",
+   "wrong": [
+    "a hair-thin straight line floats just above the top edge of the fallen carved slab and runs past its end"
+   ],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "stone hands and scaled arms of a fallen figure",
+   "shows": "fallen statue's hands and arms",
    "wrong": [],
    "small": [
-    "fingers are smooth tubes"
+    "carved surface is soft and blurred close up"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "idol plinth and foot, painted slab",
+   "shows": "idol plinth, jar, lamp, broken tiles",
    "wrong": [],
-   "small": []
+   "small": [
+    "the broken chips on the tile are small identical cubes"
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "idol plinth and foot, jar, lamp",
+   "shows": "idol plinth, jar, lamp, broken tiles",
    "wrong": [],
    "small": [
-    "stand-in: jar"
+    "the broken chips on the tile are small identical cubes"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "scaled fallen arm with wrist bands",
+   "shows": "fallen statue's hands and arms",
    "wrong": [],
    "small": [
-    "wrist bands are plain rings standing off the arm"
+    "carved surface is soft and blurred close up"
    ]
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall",
+   "shows": "corbel courses over frieze",
    "wrong": [],
-   "small": []
+   "small": [
+    "corbel stones have plain square-cut arrises"
+   ]
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "wall, frieze, idol jaw",
+   "shows": "back wall and side of idol head",
    "wrong": [],
    "small": [
-    "hard-edged root shadows look like stains"
+    "the side of the idol's head and headcloth is smeared with pale streaks"
    ]
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall, idol jaw and headdress",
+   "shows": "vault, back wall and idol headdress",
    "wrong": [],
    "small": []
   },
@@ -271,80 +288,79 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "block wall and frieze",
+   "shows": "coursed wall behind a fallen slab",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "wall and idol with bowl",
+   "shows": "wall, idol arm and bowl",
    "wrong": [],
-   "small": []
+   "small": [
+    "the idol's upper arm and bowl are soft with little carving"
+   ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "idol bowl, jar and lit lamp",
+   "shows": "wall, idol arm and bowl",
    "wrong": [],
    "small": [
-    "stand-in: jar and flame"
+    "the idol's upper arm and bowl are soft with little carving"
    ]
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "wall corner, a doorway lintel, a fallen block with hands",
+   "shows": "wall corner, door post, fallen slab",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "stone hands and arms on a fallen relief slab, close",
+   "shows": "fallen statue's hands on its slab",
    "wrong": [
-    "the texture on the slab and hands is smeared and stretched into soft streaks, no stone grain or carving"
-   ],
-   "small": [
-    "fingers are smooth tubes"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "C2",
-   "shows": "fallen slab edge and idol foot",
-   "wrong": [
-    "the broad face of the fallen slab is a smeared stretched surface with no stone grain"
+    "the carved hands, arms and blocks are a blurred, smeared skin with faceted tube fingers, soft as clay"
    ],
    "small": []
   },
   {
    "render": 3,
-   "square": "C3",
-   "shows": "idol plinth, jar, lamp stand, floor flags",
+   "square": "C2",
+   "shows": "slab end and idol foot",
    "wrong": [],
    "small": [
-    "stand-in: jar"
+    "thin pale upright lines stand in the gap behind the slab",
+    "the slab's end face is a blurred smear"
    ]
   },
   {
    "render": 3,
+   "square": "C3",
+   "shows": "idol plinth, jar and stone lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
    "square": "C4",
-   "shows": "scaled arm against a glyph-edged slab",
+   "shows": "fallen statue's arm behind a glyph-edged slab",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall, wall corner",
+   "shows": "corner vault and frieze, fallen statue top",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall, fallen pieces",
+   "shows": "corbels, frieze, heaped carved blocks",
    "wrong": [],
    "small": []
   },
@@ -368,27 +384,24 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "fallen arm and slabs, causeway steps",
+   "shows": "fallen seated figure and causeway",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "crocodile head, glyph slabs, a pointed block",
+   "shows": "feathered head, stacked carved blocks, sledge load",
    "wrong": [],
-   "small": [
-    "the top block on the sledge is a smooth faceted wedge"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "hoist with a slung block, carved head, painted panels, urn",
+   "shows": "hoist with hung block, small head, panels, great jar",
    "wrong": [],
    "small": [
-    "the slung block is a plain smooth box",
-    "stand-in: urn is a faceted lathe shape"
+    "stand-in: the great jar is a smooth plain red body"
    ]
   },
   {
@@ -406,24 +419,24 @@
    "square": "C1",
    "shows": "causeway slabs",
    "wrong": [],
-   "small": []
+   "small": [
+    "slab ends are clean wedge cuts"
+   ]
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "sledge with a carved block on a mat",
-   "wrong": [
-    "a flat tilted earth disc with a cut polygonal edge under the crocodile head, chips stuck on its face (left of the sledge)"
-   ],
+   "shows": "timber sledge with woven mat and stones",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "cracked floor with chips",
+   "shows": "flagged floor with stone chips",
    "wrong": [],
    "small": [
-    "the chips are identical flat boxes"
+    "the chips are a handful of like-sized blocks sprinkled on bare flags"
    ]
   },
   {
@@ -454,87 +467,91 @@
   {
    "render": 5,
    "square": "A3",
-   "shows": "corbel courses of cut mossy slabs over a glyph frieze and block wall",
+   "shows": "corbels and frieze at the corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "frieze and the edge of a tall slab",
-   "wrong": [
-    "torn pale paper-like flaps of one stone mesh cut through the slab edge and its glyph border"
-   ],
-   "small": []
+   "shows": "top of an upright slab close by",
+   "wrong": [],
+   "small": [
+    "the slab's side face is a flat tan smear with no relief"
+   ]
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "fallen crocodile head and tripod",
-   "wrong": [],
+   "shows": "fallen head and hoist",
+   "wrong": [
+    "a hair-thin straight line floats just above the top edge of the fallen carved slab and runs past its end"
+   ],
    "small": [
-    "the feather collar reads as a row of stacked shells"
+    "the ruff behind the head is a row of like smooth lumps"
    ]
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "door with glyph lintel, causeway, leaning frame",
-   "wrong": [],
+   "shows": "door, lintel, causeway, leaning slab",
+   "wrong": [
+    "a hair-thin straight line floats just above the top edge of the fallen carved slab and runs past its end"
+   ],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "fallen idol body, arms, glyph frame",
+   "shows": "fallen figure, rolled bowl and glyph slab",
    "wrong": [],
    "small": [
-    "the body pieces overlap into one lumpy mass"
+    "the striped cloth between the arms is a flat texture"
    ]
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "scaled body behind a standing glyph slab",
-   "wrong": [
-    "torn pale paper-like flaps of one stone mesh cut through the slab edge and its glyph border"
-   ],
-   "small": []
+   "shows": "statue flank and upright slab edge",
+   "wrong": [],
+   "small": [
+    "the slab's side face is plain and blurred"
+   ]
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "earth, floor flags, causeway edge",
+   "shows": "rubble on earth beside causeway",
    "wrong": [],
-   "small": []
+   "small": [
+    "the earth under the rubble is a smooth sheet"
+   ]
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "painted causeway slabs",
+   "shows": "painted causeway slabs with chips",
    "wrong": [],
    "small": [
-    "the same bird painting repeats slab after slab"
+    "like-sized stone chips sit sprinkled on the slabs, some seeming not to touch"
    ]
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "causeway edge and a plinth",
+   "shows": "floor between causeway and statue plinth",
    "wrong": [],
-   "small": [
-    "the plinth is a plain smeared beam"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "corner of the standing painted slab",
-   "wrong": [
-    "torn pale paper-like flaps of one stone mesh cut through the slab edge and its glyph border"
-   ],
-   "small": []
+   "shows": "upright slab edge and painted side",
+   "wrong": [],
+   "small": [
+    "the slab's side face is plain and blurred"
+   ]
   }
  ],
- "enough": "Between them the five pictures show large the four walls and ceiling, the seated idol, the fallen heads and figures, the causeway, the door and the hoist and sledge."
+ "enough": "The five pictures show the whole hall from the entry, the idol front and at an angle, the hoist and sledge corner, and the back wall with its door and the fallen figure, so every wall and built thing is seen large."
 }

@@ -53,7 +53,7 @@ def grit(w=3., d=2., n=70, seed=1):
     m = Mesh(); R = random.Random(f'grit{w}{d}{n}{seed}')
     for i in range(n):
         r = R.random()**.75; a = R.uniform(0, 6.283); s = .022+.12*R.random()**3.4; x, y = r*w/2*math.cos(a), r*d/2*math.sin(a); M_ = SLAB; t = R.uniform(.82, 1.08)
-        broken(m, (x, y, -.10*s), (s*R.uniform(1., 2.1), s*R.uniform(.6, 1.1), s*R.uniform(.22, .62)), rot(R.uniform(0, 6.3), R.uniform(-.2, .2), R.uniform(-.2, .2)), R, M_, t, snaps=R.randint(1, 3))
+        broken(m, (x, y, -.10*s), (s*R.uniform(1., 1.9), s*R.uniform(.7, 1.1), s*R.uniform(.45, .85)), rot(R.uniform(0, 6.3), R.uniform(-.2, .2), R.uniform(-.2, .2)), R, M_, t, snaps=R.randint(1, 3))
     return m
 
 
@@ -114,24 +114,51 @@ def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10
     m = Mesh(); R = random.Random(f'roots{h}{wide}{trunk}{seed}'); S = look.BARK; F = grown.wall((0, -.05 if trunk else 0, 0), (1, 0, 0), (0, -1, 0)); col = (1., .97, .90)
     if trunk:
         grown.spread(m, (0, .7, h), S, r=.15*thick, n=10, long=.95, ground=lambda x, y: h, trunk=.03, seed=seed, col=col, moss=.2); n = max(4, round(wide/.85))
-        Gr = np.random.default_rng(seed+50); n += 1
-        for i in range(n):                                      # each leaves the bole at knee or breast height, swells over the step's edge and goes down the face to the ground it was looking for
-            x = wide*((i+.5)/n-.5)+R.uniform(-.14, .14); mid = 1-abs(x)/(wide/2)*.6; a = math.atan2(-.62, x*.8); up = R.uniform(.35, 1.15)*mid; r0 = (.105+.075*mid)*thick; e = R.uniform(-.25, .25); w = lambda z: .13*math.sin(3.1*z+i*2.3)+.05*math.sin(7.7*z+i); foot_ = R.uniform(.25, .75)
-            path = [(.17*math.cos(a), .7+.17*math.sin(a), h+up*.8), (.34*math.cos(a), .7+.34*math.sin(a), h+up*.40+.05), (x*.55, .42, h+.10), (x*.86, .08, h+.06), (x, -.20, h-.02), (x+w(h*.9), -.20, h*.86), (x+w(h*.7)+e*.2, -.13, h*.68), (x+w(h*.45)+e*.5, -.20, h*.44), (x+w(h*.25)+e*.8, -.33, h*.22), (x+w(0)+e, -.50, .05), (x+w(0)+e*1.4, -.50-foot_*.5, .01), (x+w(0)+e*1.5, -.50-foot_, -.07)]; last_ = X if i else None
-            X = grown.smooth(np.array(path), 2); grown.root(m, X, r0, r0*.34, S, 'bark', None, np.array(col)*R.uniform(.86, 1.06), .25, seed*19+i, .9)
-            for hh in (.74, .50, .30) if last_ is not None else ():                  # where two cross they have grown together
-                if Gr.random() < .28: continue
-                p0, p1 = (Q_[np.argmin(np.abs(Q_[:, 2]-h*(hh+d_))+9*(Q_[:, 1] > -.05))] for Q_, d_ in ((last_, .10*(-1)**i), (X, -.10*(-1)**i))); md = (p0+p1)/2+np.array((0, -.02, Gr.uniform(-.10, .10))); grown.root(m, grown.smooth(np.array([p0, (p0+md)/2+(0, .03, .03), md, (p1+md)/2+(0, .03, -.03), p1]), 2), r0*Gr.uniform(.30, .55), r0*.28, S, 'bark', None, np.array(col)*R.uniform(.8, 1.), .25, seed*31+i*3, .4)
-            for k_ in range(3):                                 # and its forks, each from its own side
-                q0 = X[int(len(X)*(.46+.13*k_))]; s_ = (-1)**(k_+i); l_ = h*R.uniform(.28, .5); F_ = [q0, q0+(s_*.16, .03, -.12*l_), q0+(s_*.30, .02, -.45*l_), q0+(s_*(.34+.1*R.random()), -.02, -.85*l_), q0+(s_*(.44+.2*R.random()), -.04, -1.25*l_)]; F_ = [np.array((v[0], min(v[1], -.28-.16*(1-v[2]/h)), max(v[2], -.05))) for v in F_]; grown.root(m, grown.smooth(np.array(F_), 2), r0*.50, .012, S, 'bark', None, np.array(col)*R.uniform(.8, 1.), .25, seed*23+i*5+k_, .5)
-        for i in range(n): x = wide*((i+.5)/n-.5)+R.uniform(-.2, .2); grown.grip(m, F, (x, h-.02), S, r=R.uniform(.026, .045)*thick, long=h*R.uniform(.55, 1.05), way=(R.uniform(-.6, .6), -1), pull=(R.uniform(-.3, .3), -1), seed=seed*29+i, forks=3, wander=.5, grip=.25, near=False, hair=False, col=col, moss=.3, bounds=(-wide/2-.3, wide/2+.3, -.3, h+.1), head=.35+.4*R.random())      # the thin ones that knit the thick ones to the stone
-        grown.hang(m, [(x, -.10, h-.04-R.uniform(0, .5)) for x in np.linspace(-wide*.42, wide*.42, 16)], S, long=.5, seed=seed, out=(0, -1, 0))
+        Gr = np.random.default_rng(seed+50); e_ = .34*h; face = lambda z: .24 if z > h-.25 else .19 if z > h-.45 else .10 if z > e_+.17 else .19 if z > e_ else .33 if z > .36 else .36+.34*(.36-z); n += 4
+        for i in range(16):                                     # the strands its bole is made of, grown together to above a man's head
+            a = math.tau*i/16+Gr.uniform(-.1, .1); tw = Gr.uniform(-.5, .5); hh = Gr.uniform(1.3, 2.9); q = lambda r_, t_, z_: np.array((r_*math.cos(a+t_), .7+r_*math.sin(a+t_), h+z_)); grown.root(m, grown.smooth(np.array([q(.20, tw, hh), q(.25, tw*.7, hh*.72), q(.29, tw*.4, hh*.42), q(.36, tw*.1, .28), q(.56, 0, .06), q(.84, -tw*.2, -.04)]), 2), Gr.uniform(.045, .085)*thick, .05*thick, S, 'bark', None, np.array(col)*Gr.uniform(.8, 1.05), .25, seed*41+i, .0)
+        made = []
+        for i in range(n):                                      # each leaves the bole, swells over the edge, and lies in every hollow of the face down to the ground
+            lead = i % 3 == 0; r0 = (Gr.uniform(.12, .17) if lead else Gr.uniform(.05, .085))*thick; x0 = wide*((i+.5)/n-.5)*.62; x = x0; drift = Gr.normal(0, .16)+.35*x0/wide; P_ = [(x0*.18, .62, h+.34*(1+lead)), (x0*.55, .36, h+.10), (x0*.86, .08, h+r0*.45)]; z = h; low_ = -.02 if lead or Gr.random() < .5 else h*Gr.uniform(.08, .45); walk = 0.
+            while z > low_:
+                P_.append((x, -(face(max(z, 0))+.42*r0), z)); dz = Gr.uniform(.13, .24); z -= dz; walk = .72*walk+Gr.normal(0, .55); x += dz*(drift+walk); x = float(np.clip(x, -wide*.62, wide*.62))
+            f_ = face(0)+.42*r0; L_ = Gr.uniform(.5, 1.5) if lead else .25
+            if low_ < 0: P_ += [(x+drift*.1, -f_-.10, .03), (x+drift*.4*L_, -f_-.5*L_, .035), (x+drift*.9*L_, -f_-L_, -.09)]
+            X = grown.smooth(np.array(P_), 2); grown.root(m, X, r0, r0*(.38 if low_ < 0 else .16), S, 'bark', None, np.array(col)*Gr.uniform(.82, 1.06), .28, seed*19+i, .6); made.append(X)
+            for k_ in range(3 if lead else 1):                  # forks that leave at a slant and lie on the stone as it does
+                at_ = int(len(X)*Gr.uniform(.34, .72)); q0 = X[at_]; s_ = (-1)**(k_+i); z, x_ = q0[2], q0[0]; Q_ = [q0]; stop = max(-.02, z-h*Gr.uniform(.25, .7)); sl = s_*Gr.uniform(.6, 1.5); rr = r0*Gr.uniform(.35, .6)
+                while z > stop: dz = Gr.uniform(.09, .16); z -= dz; x_ += dz*(sl+Gr.normal(0, .3)); sl *= .88; Q_.append((x_, -(face(max(z, 0))+.4*rr), z))
+                len(Q_) > 2 and grown.root(m, grown.smooth(np.array(Q_), 2), rr, rr*.22, S, 'bark', None, np.array(col)*Gr.uniform(.78, 1.), .28, seed*23+i*5+k_, .5)
         m.solid((0, .7, h+1.), (.7, .7, 2.1))
     else:
         for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick, long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.30, grip=.12, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=over, near=near, hair=near)
         if foot: grown.spread(m, (R.uniform(-.1, .1), -.10, .02), S, r=.11*thick, n=4, long=min(1.3, wide*.45), ground=lambda x, y: 0., trunk=.08, seed=seed+3, col=col, facing=(-math.pi/2, 1.25))
         grown.hang(m, [(x, -.06, h-.05-R.uniform(0, .3)) for x in np.linspace(-wide*.32, wide*.32, 9)], S, long=.55, seed=seed, out=(0, -1, 0))
     return m
+
+
+def beard(L=2.4, long=.55, n=34, seed=1):
+    """Root hair that hangs from under a coping where the wall behind never dries: along x from the origin, from z 0 down, its wall towards +y."""
+    m = Mesh(); R = random.Random(f'beard{L}{seed}'); grown.hang(m, [(L*(i+R.random())/n, -.02-R.uniform(0, .06), -.01) for i in range(n)], look.BARK, long=long, seed=seed, out=(0, -1, 0), each=3); return m
+
+
+def trail(path, r=.14, forks=5, seed=1):
+    """A great root that left its wall and went to look for water: along `path` (x, y, z), thinning, with forks to both sides that dip into the ground."""
+    m = Mesh(); g = np.random.default_rng(seed); X = grown.smooth(np.array(path, float), 3); col = np.array((1., .97, .90)); grown.root(m, X, r, r*.22, look.BARK, 'bark', None, col, .3, seed, .4)
+    for i in range(forks):
+        k = int(len(X)*(.25+.62*(i+g.random()*.6)/forks)); k = min(k, len(X)-2); t = X[k+1]-X[k]; t /= np.linalg.norm(t); o = np.array((-t[1], t[0], 0))*(-1)**i; l = g.uniform(.7, 1.6); q = X[k]; grown.root(m, grown.smooth(np.array([q, q+(t*.35+o*.18)*l+(0, 0, .05), q+(t*.70+o*.45)*l+(0, 0, -.05), q+(t*1.0+o*.62)*l+(0, 0, -.38)]), 2), r*(1-.6*k/len(X))*.55, .012, look.BARK, 'bark', None, col*g.uniform(.8, 1.), .3, seed*7+i, .4)
+    return m
+
+
+def cut_fall(w=1.9, d=1.0, h=.85, pitch=.3, roll=.2, n=2, seed=1):
+    """Cut stone that came down in one lump: `n` blocks of a course still held by their bed, tipped over, their arrises knocked and one corner gone. Its foot is the lowest corner, at z 0."""
+    m = Mesh(); R = random.Random(f'cutfall{w}{d}{h}{seed}'); A = rot(0, pitch, roll); x = -w/2; Q = []
+    for i in range(n):
+        l = w/n*R.uniform(.86, 1.14); c = A @ np.array((x+l/2, R.uniform(-.03, .03), R.uniform(-.02, .02))); Q.append(np.asarray(block(m, c, (l-.012, d*R.uniform(.96, 1.04), h), A, .055, '', R=R, rough=.22, tone=R.uniform(.86, 1.04)))); x += l
+    low = min(float(P[..., 2].min()) for rows in m.parts.values() for P, *_ in rows)
+    for rows in m.parts.values():
+        for i, (P, UV, C, N) in enumerate(rows): rows[i] = (P-(0, 0, low), UV, C, N)
+    [hull(m, q-(0, 0, low)) for q in Q]; return weather(m, damp=.9, green=.5)
 
 
 def curtain(L=2.4, drop=1.0, y=-.30, seed=1, tone=1.):

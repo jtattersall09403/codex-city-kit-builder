@@ -51,28 +51,27 @@ def hearth(w=1.35, seed=1, uprights=False, high=False):
     m = Mesh(); R = random.Random(f'hearth{w}{seed}'); s = .24
     for i in range(4):
         A = rot(i*math.pi/2); q = cuts(R, w-s, .46, .20)
-        for a, b in zip(q, q[1:]): block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2+R.uniform(-.015, .015), -.03)), (b-a-.012, s*R.uniform(.85, 1.02), .155*R.uniform(.90, 1.0)), A @ rot(R.uniform(-.05, .05), R.uniform(-.02, .02), R.uniform(-.02, .02)), .030, 'd', 'XanRock', np.array([1.0, .94, .86])*R.uniform(.75, 1.), R, .42)
+        for a, b in zip(q, q[1:]): block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2+R.uniform(-.015, .015), -.03)), (b-a-.012, s*R.uniform(.85, 1.02), .155*R.uniform(.90, 1.0)), A @ rot(R.uniform(-.05, .05), R.uniform(-.02, .02), R.uniform(-.02, .02)), .032, 'd', SLAB, np.array([.80, .74, .67])*R.uniform(.82, 1.), R, .12)
         m.solid(A @ np.array((0, -w/2+s/2, .07)), (w, s, .14), i*math.pi/2)
     if high:
-        for c_ in (1, 2):
-            for i in range(4):
-                if i == 0 and c_ == 2: continue                # lower in front, where one feeds it
-                A = rot(i*math.pi/2); q = cuts(R, w-s+.10, .34, .25)
-                for a, b in zip(q, q[1:]): block(m, A @ np.array(((a+b)/2-w/2-.05, -w/2+s/2+R.uniform(-.02, .02), .115*c_)), (b-a-.010, s*R.uniform(.85, 1.02), .13*R.uniform(.9, 1.05)), A @ rot(R.uniform(-.06, .06), R.uniform(-.03, .03)), .030, '', 'XanRock', np.array([.94, .88, .80])*R.uniform(.75, 1.), R, .40)
+        for c_ in (1,):
+            for i in range(1, 4):                              # open in front, where one feeds it
+                A = rot(i*math.pi/2); q = cuts(R, w-s+.10, .56, .22)
+                for a, b in zip(q, q[1:]): broken(m, A @ np.array(((a+b)/2-w/2-.05, -w/2+s/2, .10*c_)), (b-a+.03, s*R.uniform(1.0, 1.2), R.uniform(.26, .36)), A @ rot(R.uniform(-.05, .05), R.uniform(-.03, .03)), R, 'XanRock', R.uniform(.85, 1.05), worn=.10, snaps=R.randint(1, 2))
     for g in (-1, 1): block(m, (g*(w/2-s*.45), g*.05, .055), (s*1.0, .34, .09), rot(g*.12, .05*g), .04, 'd', R=R, rough=.25, tone=np.array([.62, .56, .52]))
     from lite import hearth as fire_
     r = w/2-s+.03; n_ = 7; X, Y = np.meshgrid(np.linspace(-r, r, n_), np.linspace(-r, r, n_)); m.grid('XanRock', np.stack([X, Y, .012+.010*np.random.default_rng(seed).random(X.shape)], -1), np.stack([X, Y], -1), .16)      # the bed under the ash, black
     G_ = np.random.default_rng(seed+9); q_ = r*(.74 if w > 1.2 else .90)
-    for i in range(34): t, k = G_.uniform(0, math.tau), G_.random()**.6*q_*1.02; fire_.lump(m, np.array((k*math.cos(t), k*math.sin(t), .016+.050*(1-k/q_/1.1))), (G_.uniform(.022, .050),)*3, look.EMBER, next(iter(look.EMBER.rows)), G_, G_.uniform(.7, 1.15), 5)      # the live bed
+    for i in range(74): t, k = G_.uniform(0, math.tau), G_.random()**.6*q_*1.02; fire_.lump(m, np.array((k*math.cos(t), k*math.sin(t), .016+.050*(1-k/q_/1.1))), (G_.uniform(.022, .050),)*3, look.EMBER, next(iter(look.EMBER.rows)), G_, G_.uniform(.9, 1.5)*np.array((1.15, .86, .72)), 5)      # the live bed
     fire_.fire(m, (0, 0, -.015), r*(.74 if w > 1.2 else .90), look.EMBER, look.WOOD, seed=seed, logs=5)
     fire_.trivet(m, (0, 0, .004), look.BRONZE, .235, .126)      # what the pot stands on over the coals: its foot is at .14
     if uprights:                # two standing stones sooted on the fire's side, for whatever hangs over it
-        for g in (-1, 1) if uprights != 'corner' else (-1,): broken(m, (g*(w/2-s*.42), .04, .02), (.27, .36, .62), rot(g*.10, .04*g), R, 'XanRock', .92, worn=.13, snaps=2); m.solid((g*(w/2-s*.42), .04, .33), (.24, .32, .62))
+        for g in (-1, 1) if uprights != 'corner' else (-1,): block(m, (g*(w/2-s*.42), .04, .04), (.25, .36, .58), rot(g*.06, .02*g), .042, 'd', SLAB, np.array([.74, .69, .63]), R, .08, .04); m.solid((g*(w/2-s*.42), .04, .33), (.24, .32, .62))
     if uprights == 'corner':    # one on its left and a reredos of three behind, where the light has to reach what stands on its right
-        for i, (x_, h_) in enumerate(((-.27, .52), (.0, .62), (.27, .46))): broken(m, (x_*w, w/2-s*.40, .02), (.31*w, .27, h_+.06), rot(R.uniform(-.06, .06), R.uniform(-.04, .04)), R, 'XanRock', R.uniform(.82, 1.), worn=.12, snaps=R.randint(1, 3))
+        for i, (x_, h_) in enumerate(((-.27, .52), (.0, .62), (.27, .46))): block(m, (x_*w, w/2-s*.40, .03), (.285*w, .25, h_), rot(R.uniform(-.03, .03), R.uniform(-.02, .02)), .040, 'd', SLAB, np.array([.76, .70, .64])*R.uniform(.9, 1.), R, .09, .03)
         m.solid((0, w/2-s*.40, .33), (.82*w, .24, .60))
     for k_, rows in m.parts.items():                            # soot: black where the flame licks the stones, brown above it
-        if k_ != 'XanRock': continue
+        if k_ not in ('XanRock', SLAB): continue
         for i_, (P_, U_, C_, N_) in enumerate(rows): c_ = np.zeros(3); d_ = np.hypot(P_[..., 0], P_[..., 1]); in_ = np.clip((w/2-s*.20-d_)/.20, 0, 1)*np.clip(1.25-P_[..., 2]/.75, .25, 1); face_ = np.clip(-(N_[..., 0]*P_[..., 0]+N_[..., 1]*P_[..., 1])/np.maximum(d_, 1e-3), 0, 1); dark = np.clip(.35*in_+.75*face_*np.clip(1.15-P_[..., 2]/.9, .3, 1), 0, .86)[..., None]; rows[i_] = (P_, U_, C_*(1-dark*np.array((.94, .97, 1.))), N_)
     m.fire = ('hearth', (0, 0, .08), max(.85, w-2*s-.02)); return m
 
@@ -122,8 +121,8 @@ def carvers_bench(L=.62, seed=1):
     m = Mesh(); R = random.Random(f'carve{L}{seed}'); top = .44
     for g in (-1, 1): block(m, (g*.44, .02, 0), (.24, .66, top-.13), None, .035, 'du', R=R, rough=.16, tone=.9)
     block(m, (0, 0, top-.14), (1.30, .96, .14), None, .032, '', R=R, rough=.10, tone=1.02); carved.laid(m, 'half', L, (.02, .14+L*.42, top+.105*L))
-    for i in range(44):
-        on = i < 18; x, y = (R.uniform(-.58, .58), R.uniform(-.44, .38)) if on else (R.gauss(0, .46), R.gauss(-.10, .42)); s = (.012+.035*R.random()**2.5) if on else .018+.07*R.random()**2.4
+    for i in range(60):
+        on = i < 40; x, y = (R.uniform(-.58, .58), R.uniform(-.44, .38)) if on else (R.gauss(0, .46), R.gauss(-.10, .42)); s = (.012+.035*R.random()**2.5) if on else .018+.07*R.random()**2.4
         if on and abs(x) < .34 and y > -.18: continue
         block(m, (x, y, top-.002 if on else -.004), (s*R.uniform(1., 1.9), s, s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.2, .2)), s*.16, 'd', R=R, rough=.45, tone=R.uniform(1.05, 1.3))
     m.solid((0, 0, top/2), (1.30, .96, top)); m.solid((0, .10, top+.22), (.62, .62, .44)); return m
@@ -192,7 +191,7 @@ def stock(kind='sacks', n=3, seed=1):
     from lite import wares
     m = Mesh(); R = random.Random(f'stock{kind}{n}{seed}'); G, W, F = look.GOODS, look.WOOD, look.REED; H = ['rice']
     from lite import basketry, drape
-    if kind == 'sacks': drape.stack(m, (0, 0, 0), math.pi/2, look.WEAVE, rows=min(n, 3), wide=n, tie=F, seed=seed); [m.solid((0, 0, i*.225+.13), (.40*(n-i)-.04, .72, .24)) for i in range(min(n, 3))]
+    if kind == 'sacks': drape.stack(m, (0, 0, 0), math.pi/2, look.WEAVE, rows=min(n, 3), wide=n, tie=F, seed=seed, flip=False); [m.solid((0, 0, i*.225+.13), (.40*(n-i)-.04, .72, .24)) for i in range(min(n, 3))]
     elif kind == 'bales':
         for i in range(n):
             up = i >= (n+1)//2 and n > 2; k = i-(n+1)//2 if up else i; m.add(bale(seed+i), ((k-((n+1)//2-1)/2+(.5 if up and n % 2 == 0 else .5 if up else 0))*.66 if n > 2 else (k-(n-1)/2)*.68, R.uniform(-.02, .02), .40 if up else 0), R.uniform(-.07, .07))
@@ -210,7 +209,7 @@ def stock(kind='sacks', n=3, seed=1):
                 g = np.random.default_rng(seed+i); X = np.array([-.475, -.405, -.375, -.20, 0, .20, .375, .405, .475]); Y = np.array([-.375, -.305, -.27, 0, .27, .305, .375]); hang = lambda v, e: np.clip(np.abs(v)-e, 0, 1); q = np.array([[(p*.97 if abs(p) > .4 else p, r_*.97 if abs(r_) > .3 else r_, .505+.055*(1-(p/.40)**2)*(1-(r_/.30)**2)*(abs(p) < .4)*(abs(r_) < .3)+g.uniform(-.006, .006)-(.17 if abs(p) > .45 else .012 if abs(p) > .39 else 0)-(.16 if abs(r_) > .35 else .012 if abs(r_) > .29 else 0)*(abs(p) < .45)) for p in X] for r_ in Y[::-1]]); q = q @ rot(a).T+(x, y, 0); cover.mat_over(m, q, F, 0., .05, True, .022, .88, (0, 0, 1), seed+i)
                 for p in (-.19, .20): craft.rope(m, [np.array((x, y, 0))+rot(a) @ np.array(v) for v in ((p, -.345, .30), (p, -.345, .40), (p, -.325, .52), (p, 0, .585), (p, .325, .52), (p, .345, .40), (p, .345, .30))], .011, F, tail=False)
             else:                                               # the other holds rope in coils
-                for q_, (dx, dz, t_) in enumerate(((-.17, 0, .0), (.17, .01, .0), (.02, .085, .1))): craft.turns(m, np.array((x, y, .405+dz))+rot(a) @ np.array((dx, .02*q_, 0)), (t_, .05, 1), .125, .125, 5, .019, F, 'rope', up=(1, 0, 0))
+                for q_, (dx, dz, t_) in enumerate(((-.17, 0, .0), (.17, .01, .0), (.02, .085, .1))): craft.turns(m, np.array((x, y, .505+dz))+rot(a) @ np.array((dx, .02*q_, 0)), (t_, .05, 1), .125, .125, 5, .019, F, 'rope', up=(1, 0, 0))
     elif kind == 'casks':
         for i in range(n): m.add(wares.barrel(H[(seed+i*3) % len(H)], W, G, look.BRONZE if 'strap' in look.BRONZE.rows else F, 'strap' if 'strap' in look.BRONZE.rows else 'bark', seed=seed+i), ((i-(n-1)/2)*.64, R.uniform(-.04, .04), 0), R.uniform(0, 6))
     elif kind == 'baskets':
@@ -279,7 +278,7 @@ def leaning(n=3, seed=1, what=('maul', 'pick', 'bar', 'hammer')):
 def reed_mat(w=2., d=1.1, seed=1):
     """A mat of plaited reed on a stone floor, its rim rolled and its two short ends left loose: worn pale where people sit, a corner lifting. Its middle is the origin. Held rugs were tried first: they are wool and dyed, and the bare reed mat of these houses is not among them."""
     from lite import cover
-    m = Mesh(); g = np.random.default_rng(seed); nx, ny = 7, 5; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx), np.linspace(d/2, -d/2, ny)); Z = .016+.002*g.uniform(-1, 1, X.shape); c = (int(g.integers(2))*-1, int(g.integers(2))*-1); Z[c] += .016; Z[c[0], 1 if c[1] == 0 else -2] += .005; X = X+.012*g.uniform(-1, 1, X.shape); Y = Y+.014*g.uniform(-1, 1, X.shape)
+    m = Mesh(); g = np.random.default_rng(seed); nx, ny = 7, 5; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx), np.linspace(d/2, -d/2, ny)); Z = .018+.008*np.abs(g.uniform(-1, 1, X.shape)); c = (int(g.integers(2))*-1, int(g.integers(2))*-1); Z[c] += .016; Z[c[0], 1 if c[1] == 0 else -2] += .005; X = X+.012*g.uniform(-1, 1, X.shape); Y = Y+.014*g.uniform(-1, 1, X.shape)
     P = np.stack([X, Y, Z], -1); cover.mat_over(m, np.swapaxes(P, 0, 1)[::-1], look.REED, 0., .09, True, .026, np.array(((1., 1., 1.), (.80, .74, .62), (.96, .84, .66), (.78, .82, .70))[seed % 4])*float(g.uniform(.86, 1.)), (0, 0, 1), seed)
     for s in (-1, 1):
         for i in range(int(d*34)): y = -d/2+.02+(d-.04)*(i+.5)/int(d*34); l = g.uniform(.05, .11); a = g.uniform(-.03, .03); craft.bent(m, [(s*(w/2-.01), y, .014), (s*(w/2+l*.6), y+a*.5, .012), (s*(w/2+l), y+a, .005)], .009, .006, look.REED, 'thatch', col=float(g.uniform(.7, 1.1)))      # its loose ends

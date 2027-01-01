@@ -43,7 +43,7 @@
 {"id":"xanmeer/c09790d8e83b44a4","mesh":"ARGXanStockB252","type":"STAT","slot":null,"position":[10.55,4.35,0.0],"yaw":-0.2,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
 {"id":"xanmeer/1d95ad3c8bc25ead","mesh":"ARGXanHearth2E79","type":"STAT","slot":null,"position":[6.55,1.9,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
 {"id":"xanmeer/dce18de0a65ac741","mesh":"ARGXanLampHook821C","type":"STAT","slot":null,"position":[3.5,2.437,3.025],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
-{"id":"xanmeer/70e897419f43bf26","mesh":"ARGXanStockF1AF","type":"STAT","slot":null,"position":[5.72,0.42,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
+{"id":"xanmeer/f535db86e7e4d116","mesh":"ARGXanLeaning1159","type":"STAT","slot":null,"position":[10.45,0.0,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
 {"id":"xanmeer/682b4d0da08a8034","mesh":"ARGXanShelf71CC","type":"STAT","slot":null,"position":[8.85,0.0,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
 {"id":"xanmeer/efba18acc16776a3","mesh":"ARGXanStock13B1","type":"STAT","slot":null,"position":[9.62,0.44,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
 {"id":"xanmeer/a02611d5915d53b8","mesh":"ARGXanLeaningBB18","type":"STAT","slot":null,"position":[7.35,0.0,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
@@ -52,4 +52,4 @@
 {"id":"xanmeer/67c164d50d63164c","mesh":"ARGXanStockB83E","type":"STAT","slot":null,"position":[10.5101,1.5,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
 {"id":"xanmeer/629965afbda71b69","mesh":"ARGXanStockCD9F","type":"STAT","slot":null,"position":[10.5201,0.62,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
 {"id":"xanmeer/cd1e308dc416f978","mesh":"ARGXanBench42AC","type":"STAT","slot":null,"position":[0.0,2.0,0.0],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
-{"id":"xanmeer/954f5c4badb1f1e3","mesh":"ARGXanShelf56A3","type":"STAT","slot":null,"position":[10.9701,2.75,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":29067,"draws":60,"placed":31,"models":31,"lights":3},"ref_frame":"metres-ccw"}
+{"id":"xanmeer/954f5c4badb1f1e3","mesh":"ARGXanShelf56A3","type":"STAT","slot":null,"position":[10.9701,2.75,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":27520,"draws":61,"placed":31,"models":31,"lights":3},"ref_frame":"metres-ccw"}

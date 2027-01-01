@@ -8,14 +8,14 @@
   "idol-pit-8.jpg"
  ],
  "renders_sha": [
-  "1ef4ee4d2d8f46f232bac02daf4af5713c8c5b13763c4b6df16a6f7870de51f3",
-  "cdedd53efb40823db5ab4813571f23c9f74c405f7f7d2140bcc2b8c9053a6e07",
-  "b991e8e52b80cdeccfb766e76dc58fdb2e64cebdb21f3d61ae926cf084619efe",
-  "d5a2f0c2fd19d66d0d17048b5ee6228c13be5a1f548aa8d8e3beb96067feb954"
+  "0520a681cbbb57b7e311e8bc975e899acf77b356692e908972c168da19090e3a",
+  "db59184c4f180f68e3f28ef4c3d651e07c0c8dfda2fe001d5d65c2284cef3d8d",
+  "a1a9f28a52277223df203f782a50c594270cb55c05eb90cb846ac6506e60e3ae",
+  "346400b9d6d60f60284a920742e9cd519cc608be88d1cf94c3ab195fadc8d47d"
  ],
  "whole": {
-  "says": "Ceiling, frieze, walls and idol are level or better; the fallen heap is a pair of heads and a neat causeway with soft stone, little rubble, rope or work clutter, and plain blocks.",
-  "score": 86
+  "score": 91,
+  "says": "close in kit and richness; study richer in deep cut carving, cracked and chipped stone, grime and grit in the corners and the idol's ornament"
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.4
    ],
    "render": 1,
-   "there": "corbel courses, frieze and wall blocks, mossed",
-   "says": "Level: same depth of courses and frieze, clear moss and edges.",
-   "score": 98
+   "there": "same corbel courses, glyph frieze, coursed wall",
+   "says": "level; ours has moss and worn edges, study slightly finer cracks",
+   "score": 97
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     3.4
    ],
    "render": 1,
-   "there": "corbel courses, roots, idol headdress and head",
-   "says": "Level in courses, wear and roots; ours lacks the moss trails and broken vault edge.",
-   "score": 95
+   "there": "corbel courses, vault, hanging pale roots, idol headdress",
+   "says": "study richer: trailing moss tufts off the course edges and a ragged broken edge; ours courses are bare-edged",
+   "score": 93
   },
   {
    "square": "A3",
@@ -56,9 +56,9 @@
     3.2
    ],
    "render": 1,
-   "there": "corbel courses, root tangle, idol head",
-   "says": "Study has a broken opening with rubble edges and mossy growth; ours vault end is plain dark slabs behind the roots.",
-   "score": 90
+   "there": "corbel courses, root hairs, vault end, idol head",
+   "says": "study richer: ragged rubble-edged break, thick root clump and trailing moss; ours break is not modelled and roots are thin hairs",
+   "score": 91
   },
   {
    "square": "A4",
@@ -70,8 +70,8 @@
     3.3
    ],
    "render": 1,
-   "there": "corbel courses, painted frieze, wall blocks",
-   "says": "Level; ours has as much edge wear and more moss.",
+   "there": "corbel courses, frieze, wall blocks",
+   "says": "level in form, depth, edges and growth; neither is richer to speak of",
    "score": 98
   },
   {
@@ -84,8 +84,8 @@
     6.8
    ],
    "render": 1,
-   "there": "fallen carved frame slabs and a scaled head by the wall",
-   "says": "Study slabs are deeply cut with glyph relief; ours are flat concentric rectangle panels and the head texture is soft.",
+   "there": "stacked framed slab blocks, feathered head, fallen coils",
+   "says": "study richer in deep continuous carving and stone cracks; ours slab faces are flat painted concentric lines, though the head is rich",
    "score": 91
   },
   {
@@ -98,9 +98,9 @@
     6.4
    ],
    "render": 1,
-   "there": "fallen head, glyph frame, seated idol, wall",
-   "says": "Study masses fallen scaled blocks with a hoist and saw; ours is rich but thinner here, no hoist or tools and softer scales.",
-   "score": 91
+   "there": "fallen heads, glyph slab, seated idol with bowl",
+   "says": "study richer: ornate collar and sleeve carving on the idol and tools among the heads; ours idol is smooth banded limbs",
+   "score": 88
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     6.8
    ],
    "render": 1,
-   "there": "fallen figure on slab, head, wall and frieze",
-   "says": "Study has saw, ladder and candles among the stones; ours has no tools or ladder and reads pale and soft.",
-   "score": 90
+   "there": "fallen seated figure on slab, head, wall and frieze",
+   "says": "nearly level sculpture; study has deeper carved slab bands and ladder and saw work among them",
+   "score": 94
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     5.5
    ],
    "render": 1,
-   "there": "coursed wall, frieze, fallen carved pieces",
-   "says": "Wall equal in blocks and joints; fallen pieces richer in count, less crisp.",
-   "score": 96
+   "there": "coursed wall, frieze, heaped carved blocks",
+   "says": "level or richer",
+   "score": 97
   },
   {
    "square": "C1",
@@ -140,9 +140,9 @@
     6.0
    ],
    "render": 3,
-   "there": "leaning carved panels, small head, slung block",
-   "says": "Study glyph slabs are deep relief; ours are flat painted decals and the block is a plain box.",
-   "score": 85
+   "there": "three painted relief panels, feathered head, hung block on hoist, great jar",
+   "says": "study's tall slabs are deeply cut glyphs in thick stone; ours are thin flat-looking painted panels",
+   "score": 89
   },
   {
    "square": "C2",
@@ -154,9 +154,9 @@
     10.0
    ],
    "render": 1,
-   "there": "earth under a crocodile head, feathers, grain baskets",
-   "says": "Study is a deep hollow full of rubble and cracked floor; ours is a smooth earth disc with flat oval pebbles and smooth basket domes.",
-   "score": 74
+   "there": "feathered head over a bare earth mound, baskets",
+   "says": "study richer: a dark hollow full of broken stone, cracked floor; ours is one smooth brown mound with a few chips",
+   "score": 80
   },
   {
    "square": "C3",
@@ -168,9 +168,9 @@
     10.0
    ],
    "render": 1,
-   "there": "causeway of stepped painted slabs",
-   "says": "Ours has moss and paint but crisp bevelled copies, with hardly any grit, rubble or tools.",
-   "score": 84
+   "there": "stepped causeway slabs with chips",
+   "says": "study richer: chipped rounded edges, cracks, heaped grit; ours are clean wedge-cut slabs with sparse like-sized chips",
+   "score": 88
   },
   {
    "square": "C4",
@@ -182,10 +182,10 @@
     9.6
    ],
    "render": 3,
-   "there": "sledge with two blocks on a mat",
-   "says": "Study load is carved, roped and bedded on straw; ours is two smooth faceted boxes, unlashed, no straw.",
-   "score": 82
+   "there": "loaded timber sledge with woven mat and rope, flagged floor",
+   "says": "study richer: carved lumpy stone, straw bedding, many lashings; ours two plain blocks and one or two ropes",
+   "score": 90
   }
  ],
- "whole_sha": "97e96c035a9659a1f172c65e07cf8ae46137f583c572e12fba51bfb9b1e0e16e"
+ "whole_sha": "8110c989af65bd5dc52032c177bc55868f1fe2e39a23732b720ee8a3b8c420f8"
 }

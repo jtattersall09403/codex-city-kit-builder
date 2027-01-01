@@ -65,13 +65,13 @@ def _rock(m, f, H, R):
     def deep(S, T):
         q = np.stack([S+o, T*1.15, 0*S+o], -1).reshape(-1, 3); g = noise(q, .55); h = .115*g+.045*noise(q, 1.7, 3.)+.016*noise(q, 5., 7.); u = S.ravel()*.55+T.ravel()*1.35+.45*noise(q, .9, 5.); h += .050*np.abs((u % 1.)-.5)*2*np.clip(.6+noise(q, .7, 9.), 0, 1); return h.reshape(S.shape)
     edge = np.minimum(np.minimum(S, f.L-S), np.minimum(T, f.H-T)); away = sh.distance(O, sh.points(S, T)) if H else np.full(S.shape, 9.); keep = np.clip(edge/.30, 0, 1)*np.clip(away/.30, 0, 1); D = (deep(S, T)-.02)*keep; gs, gt = np.gradient(D, t, s)[::-1]; C = np.clip(.90+1.5*(D-.03)+.05*noise(np.stack([S+o, T, 0*S], -1).reshape(-1, 3), 1.3).reshape(S.shape), .6, 1.08)
-    P = np.array([[f.at(S[i, j], T[i, j], D[i, j]) for j in range(n+1)] for i in range(k+1)]); ax, up, out = f.at(1., 0, 0)-f.at(0, 0, 0), f.at(0, 1., 0)-f.at(0, 0, 0), f.at(0, 0, 1.)-f.at(0, 0, 0); N = out-gs[..., None]*ax-gt[..., None]*up; N /= np.linalg.norm(N, axis=-1, keepdims=True); UV = np.stack([(S+o)/2.6, T/2.6], -1); tri, uv, col, nor = [], [], [], []
+    P = np.array([[f.at(S[i, j], T[i, j], D[i, j]) for j in range(n+1)] for i in range(k+1)]); ax, up, out = f.at(1., 0, 0)-f.at(0, 0, 0), f.at(0, 1., 0)-f.at(0, 0, 0), f.at(0, 0, 1.)-f.at(0, 0, 0); N = out-gs[..., None]*ax-gt[..., None]*up; N /= np.linalg.norm(N, axis=-1, keepdims=True); UV = np.stack([(S+o)/1.9, T/1.9], -1); tri, uv, col, nor = [], [], [], []
     for i in range(k):
         for j in range(n):
             c = sh.box(s[j], t[i], s[j+1], t[i+1])
             if H and O.intersects(c):
                 for q in sh.get_parts(c.difference(sh.union_all(holes))):
-                    if q.geom_type == 'Polygon' and q.area > 1e-5: p = np.array(sh.orient_polygons(q).exterior.coords)[:-1]; m.poly('XanRock', [f.at(a, b, 0.) for a, b in p], (p+[o, 0])/2.6, .88)
+                    if q.geom_type == 'Polygon' and q.area > 1e-5: p = np.array(sh.orient_polygons(q).exterior.coords)[:-1]; m.poly('XanRock', [f.at(a, b, 0.) for a, b in p], (p+[o, 0])/1.9, .88)
                 continue
             for a in (((i, j), (i, j+1), (i+1, j+1)), ((i, j), (i+1, j+1), (i+1, j))): tri.append([P[v] for v in a]); uv.append([UV[v] for v in a]); col.append([C[v] for v in a]); nor.append([N[v] for v in a])
     m.tris('XanRock', np.array(tri), np.array(uv), np.array(col)[..., None]*np.ones(3), np.array(nor))

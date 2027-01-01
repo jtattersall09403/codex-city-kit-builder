@@ -3,16 +3,14 @@
  "study_sha": "e7fc6861946afb21608d8ba21f6ee41c2ceecdac1a117b283d6ef2d7e2a88697",
  "renders": [
   "crocodile-light-6.jpg",
-  "crocodile-light-7.jpg",
-  "crocodile-light-5.jpg"
+  "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "dc8665c77c947b6dd9f41845bdf0aefdd6e0a97c6484a722e7e873ffd4816f65",
-  "11ebbb1d6d8534a109daf620a3443f19e6ec57efeaa6e76d620cad9b715ac898",
-  "8f1b7a17a1a0e0b2918a4e3accc729c0151386dfc824132e93d369c3f8e3da68"
+  "5ae94e30e7b321a3a89f77b126413de120cbe22fb296a333c08222efe4aa9d97",
+  "3f265c359e0f66bbb603a954ff92ec93d4c2a95759c1363974b7f346050fee29"
  ],
  "whole": {
-  "says": "stonework, frieze, beams and hoist are as good or richer; the study's room is more lived in along the back wall (cask rack, crate stack, cloaks, sleeping place) and our flags are flatter",
+  "says": "stonework and frieze are level; the study is fuller (netted load on the hoist, crowded table and corner, cloth on the bench) and its floor has more relief",
   "score": 91
  },
  "squares": [
@@ -20,15 +18,15 @@
    "square": "A1",
    "shows": "hanging lantern on a hook, painted glyph frieze with moulding, ashlar blocks",
    "ours": [
-    6,
-    1,
-    8.2,
-    3.6
+    5.9,
+    0.6,
+    8.4,
+    3.5
    ],
    "render": 2,
-   "there": "hanging lantern, stepped frieze, beams, ashlar",
-   "says": "level: ours has the moulding, beams and wall depth",
-   "score": 96
+   "there": "lantern on a bracket, carved step frieze, blocks",
+   "says": "the study frieze has deeper framed glyphs with colour; ours in this view is a pale shallow step band",
+   "score": 90
   },
   {
    "square": "A2",
@@ -40,9 +38,9 @@
     3.6
    ],
    "render": 1,
-   "there": "hanging lantern, pulley, glyph frieze, slab ceiling, beam, gourd line",
-   "says": "ours is richer",
-   "score": 98
+   "there": "hoist pulley and timber, glyph frieze, lantern, gourd line",
+   "says": "ours is richer: ceiling beams, lashing, gourds",
+   "score": 100
   },
   {
    "square": "A3",
@@ -54,9 +52,9 @@
     2.8
    ],
    "render": 1,
-   "there": "pulley with lashing on a log, stone beams, frieze",
-   "says": "ours richer in timber and rope; no dark shaft opening",
-   "score": 97
+   "there": "pulley on a lashed beam, slab ceiling, frieze",
+   "says": "beams and lashing are richer, but no rope runs through the pulley and there is no shaft above it",
+   "score": 90
   },
   {
    "square": "A4",
@@ -68,8 +66,8 @@
     3.4
    ],
    "render": 1,
-   "there": "painted glyph frieze, ceiling slabs, big ashlar",
-   "says": "level; a faint tile grid crosses our glyphs",
+   "there": "glyph frieze and large wall blocks",
+   "says": "level; ours has straight grout lines through the frieze",
    "score": 97
   },
   {
@@ -77,14 +75,14 @@
    "shows": "laid table with bottles and dishes, stool, net, barrel, crate of straw, pinned papers",
    "ours": [
     2.1,
-    3.9,
+    3.4,
     4.8,
     6.6
    ],
    "render": 1,
-   "there": "table with a few vessels, stool, two grain barrels, niche, mat",
-   "says": "study's corner is fuller: a long row of bottles and dishes, net and straw crate; our table holds few things",
-   "score": 90
+   "there": "niche, table, stool, casks, rope coils",
+   "says": "the study corner is heaped with a net and straw crate and a laid table; ours is thinly laid with bare floor under the table",
+   "score": 91
   },
   {
    "square": "B2",
@@ -96,23 +94,23 @@
     6.3
    ],
    "render": 1,
-   "there": "niche with three things, table, barrels, one board, rope rail, gourd line",
-   "says": "study is far fuller: cask rack, stacked crate, blades and cloaks, sleeping corner; ours is open wall and floor",
-   "score": 84
+   "there": "niche, table, tool board, hook rail, gourds",
+   "says": "the study corner is fuller in depth: racked casks, hanging cloth and blades, hammock; ours wall right of the niche is thin",
+   "score": 90
   },
   {
    "square": "B3",
    "shows": "cargo net on rope full of goods, bench with cloth, tied bundles, rolled matting, fire bowl",
    "ours": [
-    4.4,
+    5.1,
     4.6,
-    7.8,
-    9.2
+    8.2,
+    8.1
    ],
-   "render": 3,
-   "there": "net of goods on the hoist over the well, sacks on a ledge",
-   "says": "hoist and net are level; the stone ledge carries only one repeated sack shape and no small bundles",
-   "score": 92
+   "render": 1,
+   "there": "bales and sacks along the stone bench by the bowl",
+   "says": "no netted load hangs over the hatch in this room and no cloth lies on the bench; sack necks are paper fans",
+   "score": 86
   },
   {
    "square": "B4",
@@ -124,9 +122,9 @@
     9.6
    ],
    "render": 1,
-   "there": "fire bowl on carved stand, ashlar wall",
-   "says": "stand is richer than the study's; wall level",
-   "score": 96
+   "there": "fire bowl on a carved pedestal against blocks",
+   "says": "ours is as rich or richer in the pedestal",
+   "score": 100
   },
   {
    "square": "C1",
@@ -138,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "woven bales round an open grain crate on flags",
-   "says": "as full as the study",
-   "score": 96
+   "there": "woven bales, grain crate, flagstones",
+   "says": "as full and as well made",
+   "score": 97
   },
   {
    "square": "C2",
@@ -152,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "mossy kerb, lined well with a room below, mat, flags",
-   "says": "ours is richer",
-   "score": 98
+   "there": "hatch kerb, mat, flagstones, view below",
+   "says": "kerb and view below are rich; floor stones level",
+   "score": 97
   },
   {
    "square": "C3",
@@ -166,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "kerb, sacks, mossy flags",
-   "says": "kerb level; our flags are flatter, with less broken edge and wear than the study's",
-   "score": 93
+   "there": "hatch kerb, sacks, flagstones",
+   "says": "the study floor has worn relief and uneven stone faces; ours floor is flatter with a uniform moss speckle",
+   "score": 91
   },
   {
    "square": "C4",
@@ -180,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "flags, kerb end, bowl plinth",
-   "says": "study's flags have deeper cracks and relief; ours are smooth under moss and the corner has less in it",
+   "there": "flagstones beside the kerb and pedestal",
+   "says": "study stones have more relief and edge wear; ours are flat faces with even moss",
    "score": 91
   }
  ],
- "whole_sha": "65ebf15e05b7bdbd2bcd7299e377033cdc72722a8ff0fe0fe16fc170d81dfa9d"
+ "whole_sha": "a125295e82149d31f6b2b9fd53d095a4d55de7ed32a8bd0b26613434b1bbdd52"
 }

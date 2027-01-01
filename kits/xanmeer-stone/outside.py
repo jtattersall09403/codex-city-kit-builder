@@ -51,7 +51,7 @@ def frieze(L=5*U, H=.62, seed=1):
 def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed=1):
     """A length of a step's face. corner: 'out' or 'in', then L is the length of each of its two arms and the corner stands at (L, 0)."""
     m = Mesh(); R = random.Random(f'tier{L:.2f}{h}{corner}{who}{state}{seed}'); path = [(0, 0), (L, 0)]+({'out': [(L, L)], 'in': [(L, -L)]}[corner] if corner else []); loose, gone, rough = WORN[state]; b = batter(h)
-    rows, panel = profile(h, who, band); sweep(m, path, rows)
+    band = 'eye' if who == 'sleeper' and band == 'fret' and h > 2 else band; rows, panel = profile(h, who, band); sweep(m, path, rows)
     line = off(path, 0.)
     for i in range(len(path)-1):
         a, c = np.array(path[i], float), np.array(path[i+1], float); d = (c-a)/np.hypot(*(c-a)); n = np.array([d[1], -d[0]]); at = i and corner; ends = lambda o: (o if corner == 'out' else -o)
@@ -251,6 +251,7 @@ def pier(h=3.66, w=.92, who='old', panel='serpent', state='whole', seed=1):
     if panel:
         x0, y0, x1, y1 = look.PANEL[panel]; a, b = w*.33, min(top-z-.2, w*1.32)
         for i in range(4): A = rot(i*math.pi/2); m.quad('XanRelief', *[A @ np.array((s*a, -w/2-.012+.05*w*q*b/(top-z), z+.10+q*b)) for s, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.1)
+    if w < .35: block(m, (0, 0, top-.01), (w*.9, w*.9, h-top+.01), None, .03, 'd', R=R, rough=rough); m.solid((0, 0, h/2), (w+.05, w+.05, h)); return weather(m)      # a mere post has no head
     for k, (o, q) in enumerate(((.06, .16), (.24, .18), (.44, .26))): block(m, (0, 0, top+sum((.16, .18, .26)[:k])), (w+o, w+o, q+.012), None, .022, '', R=R, rough=rough*.6)
     v0, v1, tall = look.BAND['glyph']; wc, zc = (w+.44)/2+.004, h-.26; k_ = tall/.20/4; u = R.random()      # signs round the cap, as every cap of this people has
     for i in range(4): A = rot(i*math.pi/2); m.quad('XanTrim', *[A @ np.array((s*(wc-.03), -wc, zc+q)) for s, q in ((-1, .03), (1, .03), (1, .23), (-1, .23))], [(u, v0), (u+(2*wc-.06)*k_, v0), (u+(2*wc-.06)*k_, v1), (u, v1)], .95)
@@ -305,6 +306,7 @@ def loggia(L=4*U, d=3*U, crown='eye', who='sleeper', bays=3, parapet=.55, sides=
     for i, x in enumerate(xs):
         v0_, v1_, tall_ = look.BAND['glyph']; b_ = .22; k_ = tall_/b_/4; o_ = R.random()
         for A_ in (rot(0), rot(math.pi/2), rot(-math.pi/2)): hw = w*(1-.08*.55)/2-.004; m.quad('XanTrim', *[A_ @ np.array((sx_*hw, -hw, z_))+(x, .28, 0) for sx_, z_ in ((-1, 1.36), (1, 1.36), (1, 1.36+b_), (-1, 1.36+b_))], [(o_, v0_), (o_+2*hw*k_, v0_), (o_+2*hw*k_, v1_), (o_, v1_)], 1.)      # a belt of signs round it
+        for A_, n_ in ((rot(0), ('serpent', 'tree', 'keeper')[i % 3]), (rot(math.pi/2), 'tree'), (rot(-math.pi/2), 'keeper')): x0, y0, x1, y1 = look.PANEL[n_]; hp = w*.40; zp = 1.36+b_+.05; hh_ = min(low-.42-zp, hp*2*(y1-y0)/(x1-x0)*.5*(1 if n_ != 'serpent' else 1)); hw_ = min(hp, hh_/((y1-y0)/(x1-x0))*1.); yy = w*(1-.08*.70)/2+.002; m.quad('XanRelief', *[A_ @ np.array((s_*hp, -yy, z_))+(x, .28, 0) for s_, z_ in ((-1, zp), (1, zp), (1, zp+hh_), (-1, zp+hh_))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.)      # and a figure over it
         block(m, (x, .28, 0), (w+.22, w+.22, .26), None, .04, 'd', R=R); block(m, (x, .28, .26), (w, w, low-.62), None, .035, 'du', R=R, taper=.08); block(m, (x, .28, low-.36), (w+.06, w+.06, .14), None, .03, '', R=R); block(m, (x, .28, low-.22), (w+.34, w+.12, .24), None, .04, '', R=R); m.solid((x, .28, low/2), (w+.05, w+.05, low))
     course(m, (0, 0), (L, 0), low, h-.22-low+.02, .02, .62, R, 1.9, .04, '', .006); v = look.BAND[crown][2]*.92; z = h-.10
     sweep(m, [(0, 0), (L, 0), (L, d), (0, d)] if free else [(0, 0), (L, 0)], [(.0, z-.12, .10, z-.12, SLAB, .85), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, TRIM[who], crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)], free); z += v
@@ -391,7 +393,7 @@ def _sawn(m, P, x0, x1, z0, z1, o, t, R, i):
 def _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u):
     """A slab of the living rock as the wedge left it: it swells and breaks in facets, true only at its rim."""
     nx, nz = max(3, round((x1-x0)/.22)), max(3, round((z1-z0)/.22)); X, Z = np.meshgrid(np.linspace(x0, x1, nx+1), np.linspace(z0, z1, nz+1)); D = .62*g.uniform(-.09, .13, X.shape); D[1:-1, 1:-1] = .5*D[1:-1, 1:-1]+.125*(D[:-2, 1:-1]+D[2:, 1:-1]+D[1:-1, :-2]+D[1:-1, 2:]); D *= 1.5; D[[0, -1]] = 0; D[:, [0, -1]] = 0; X[1:-1, 1:-1] += g.uniform(-.05, .05, X[1:-1, 1:-1].shape); Z[1:-1, 1:-1] += g.uniform(-.05, .05, Z[1:-1, 1:-1].shape)
-    Q = np.array([[P(X[i, j], Z[i, j], o+D[i, j]) for j in range(nx+1)] for i in range(nz+1)]); C = t*(1+.7*D+g.uniform(-.025, .025, D.shape)); m.grid('XanRock', Q, np.stack([(run+X)/2.6+u, Z/2.6+u], -1), C[..., None]*np.ones(3), smooth=True)
+    Q = np.array([[P(X[i, j], Z[i, j], o+D[i, j]) for j in range(nx+1)] for i in range(nz+1)]); C = t*(1+.7*D+g.uniform(-.025, .025, D.shape)); m.grid('XanRock', Q, np.stack([(run+X)/1.9+u, Z/1.9+u], -1), C[..., None]*np.ones(3), smooth=True)
 
 
 def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
@@ -402,7 +404,7 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
         for j in range(k):
             for z in range(n):
                 o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, .37*seed) if z < n-1 else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
-                up = O[j, z+1] if z < n-1 else -.3
+                up = O[j, z+1] if z < n-1 else .0
                 if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .86)
                 if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .92)
         m.quad('XanRock', *[(*(a+d*x-nn*.05), zz) for x, zz in ((-.2, -.05), (Q+.2, -.05), (Q+.2, h), (-.2, h))], None, .78)      # what is behind the joints
@@ -434,6 +436,17 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]; run = np.interp(run[-1]-run, [0, .15, run[-1]], [1., .86, 0.]); n = max(14, round(w/.055)); X = np.linspace(-w/2, w/2, n); hang = np.clip((.2-line[:, 2])/front, 0, 1); inner = np.clip((line[:, 1]-t*.6)/t, 0, 1)*.5; f = np.maximum(hang, inner); ph = g.uniform(0, 6, 3)
     fold = lambda x, k: (.026*math.sin(17*x+ph[0]+1.1*math.sin(4*x+ph[1]))+.010*math.sin(41*x+ph[2]))*f[k]*(.6+.4*math.sin(5*x+ph[1]))
     P = np.array([[(x*(1-.07*hang[k]), y-.02*hang[k]-abs(fold(x, k))*(1 if y < .1 else -1)-.010, z+(.035*math.sin(4*x+ph[1])+.012*math.sin(11*x))*hang[k]) for x in X] for k, (_, y, z) in enumerate(line)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(line), n, 3))*np.array([[1+6*fold(x, k) for x in X] for k in range(len(line))])[..., None]; m.grid('XanCloth', P, UV, C); return m
+
+
+def weeds(w=3., d=1.6, n=16, seed=1):
+    """What comes up between flags that are walked on: low tufts of grass and rosettes, a hand high at most, in lines as the joints run. The origin is the middle. No solid."""
+    m = Mesh(); g = np.random.default_rng(seed); F = look.REED
+    for i in range(n):
+        x, y = g.uniform(-w/2, w/2), (round(g.uniform(-d/2, d/2)/.45)*.45+g.normal(0, .03)); flat = g.random() < .35; k = int(g.integers(6, 9)); tone = np.array((.42, .62, .20))*g.uniform(.65, 1.15)*(1, 1, g.uniform(.7, 1.4))
+        for j in range(k):
+            t = math.tau*j/k+g.normal(0, .3); l = g.uniform(.05, .10) if flat else g.uniform(.06, .17); o = np.array((math.cos(t), math.sin(t), 0)); c = np.array((x, y, 0))+o*.008
+            pts = [c, c+o*l*.55+(0, 0, l*.35), c+o*l+(0, 0, l*.12)] if flat else [c, c+o*l*.22+(0, 0, l*.62), c+o*l*(.45+.3*g.random())+(0, 0, l*g.uniform(.75, 1.))]; craft.bent(m, pts, .016 if flat else .008, .003, F, 'thatch', col=tone*g.uniform(.8, 1.2))
+    return m
 
 
 def washing(L=3.2, high=1.85, dyes=('red', 'straw', 'dun'), seed=1):

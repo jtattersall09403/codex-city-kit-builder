@@ -163,9 +163,9 @@ def fang(m, at, r, long, side, R):
     G, D = np.array(G), np.array(D); m.grid('XanRock', G, np.stack([np.tile(b/2, (5, 1)), np.tile(np.linspace(0, .4, 5)[:, None], (1, k))], -1), D[..., None]*np.array((1., .93, .82)), flip=up > 0)
 
 
-def rearing(k=1.):
+def rearing(k=1., col=1.):
     """A snake's neck and head that rears off a pier: it leaves the stone at the origin, rises over a metre in an S, spreads its hood and looks down along -y with its jaws open."""
-    m = Mesh(); laid(m, 'cobra', k); return m
+    m = Mesh(); laid(m, 'cobra', k, col=col); return m
 
 
 def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.62, low=1.75, rear=1.):
@@ -207,9 +207,9 @@ def idol(h=5.2, pose='knees', lean=0., roll=0.):
         for a_, b_ in (((x0, y0-o), (x1, y0-o)), ((x1+o, y0), (x1+o, y1)), ((x1, y1+o), (x0, y1+o)), ((x0-o, y1), (x0-o, y0))): l_ = math.hypot(b_[0]-a_[0], b_[1]-a_[1]); m.quad('XanTrim', (*a_, z0), (*b_, z0), (*b_, z1), (*a_, z1), [(u, v0), (u+l_*q, v0), (u+l_*q, v1), (u, v1)], .92); u += l_*q
     if pose != 'broken':
         for w_, d_, z_, h_, name in ((1.00, 1.04, 3.400, .180, 'fret'), (.82, .92, 3.578, .172, 'glyph'), (.60, .72, 3.748, .290, 'glyph')):
-            block(m, (0, .14*k, z_*k), (w_*k, d_*k, h_*k), None, .016*k, '', R=R_, rough=.05, tone=R_.uniform(.84, .98)); e_ = .022*k; ring_(name, -w_*k/2+e_, w_*k/2-e_, .14*k-d_*k/2+e_, .14*k+d_*k/2-e_, z_*k+e_, (z_+h_)*k-e_, .024*k)
+            block(m, (0, .14*k, z_*k), (w_*k, d_*k, h_*k), None, .016*k, '', R=R_, rough=.05, tone=R_.uniform(.84, .98)); e_ = .022*k; ring_(name, -w_*k/2+e_, w_*k/2-e_, .14*k-d_*k/2+e_, .14*k+d_*k/2-e_, z_*k+e_, (z_+h_)*k-e_, .0235*k)
         x0, y0, x1, y1 = look.PANEL['maze']; t_ = (3.748+.290)*k+.004; m.quad('XanRelief', (-.235*k, (.14-.29)*k, t_), (.235*k, (.14-.29)*k, t_), (.235*k, (.14+.29)*k, t_), (-.235*k, (.14+.29)*k, t_), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
-    block(m, (0, -.16*k, -.004*k), (2.15*k, 2.35*k, .285*k), None, .024*k, 'u', R=R_, rough=.04, tone=.94); ring_('glyph', -1.075*k+.02, 1.075*k-.02, (-.16-1.175)*k+.02, (-.16+1.175)*k-.02, .035*k, .240*k, .030)
+    block(m, (0, -.16*k, -.004*k), (2.15*k, 2.35*k, .285*k), None, .024*k, 'u', R=R_, rough=.04, tone=.94); ring_('glyph', -1.075*k+.02, 1.075*k-.02, (-.16-1.175)*k+.02, (-.16+1.175)*k-.02, .035*k, .240*k, .0225)
     # the slab at its back is dressed stone too, with a guardian on the side nobody was meant to see and signs down its edges
     block(m, (0, .825*k, .27*k), (2.12*k, .41*k, 2.585*k), None, .022*k, 'd', R=R_, rough=.04, tone=.96); yb = (.825+.205)*k+.010
     for q_, (n_, xa, xb, za, zb) in enumerate((('serpent', -.50, .50, .62, 2.56), ('keeper', -.96, -.54, 1.62, 2.56), ('tree', .54, .96, 1.62, 2.56), ('tree', -.96, -.54, .62, 1.56), ('keeper', .54, .96, .62, 1.56))): x0, y0, x1, y1 = look.PANEL[n_]; m.quad('XanRelief', (xb*k, yb, za*k), (xa*k, yb, za*k), (xa*k, yb, zb*k), (xb*k, yb, zb*k), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)

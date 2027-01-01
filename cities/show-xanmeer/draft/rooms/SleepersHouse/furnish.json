@@ -169,25 +169,6 @@
    "form": "ArgonianLakeHouse.esl:000016"
   },
   {
-   "id": "basket-2",
-   "piece": "flat basket",
-   "role": "dressing",
-   "put": {
-    "hung": "e",
-    "in": "zone:A",
-    "along": 0.12,
-    "height": 1.7
-   },
-   "why": "for winnowing",
-   "pose": [
-    10.91,
-    4.189,
-    1.315,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:0157E5"
-  },
-  {
    "id": "niche-1-goods",
    "role": "goods",
    "put": {

@@ -8,14 +8,14 @@
   "drowned-temple-12.jpg"
  ],
  "renders_sha": [
-  "910a57155088b5c06e12cd43d21e03af696bba0cd6bec5f42da7b2825ded449e",
-  "5df36edd29611ed4812a442163b95159be810847ec6a86bacb508db3349c58e5",
-  "3b4a976e52d685dd3ad08484079943c7867c7dd27bab558e0f5b37ecd6b3ac78",
-  "5e002e395446651c1c44a3e8f3442f673fcfb259fe3e4e4d90fc8f6861ae35ca"
+  "a33410c531150897e3a7aafda497c6e3cdbbcff3d5ad9806b2135a74ca68b40a",
+  "3b037fe8074c2f3a8c0c5a2650500cf3424f73254fdea727fc51774b3c4d751b",
+  "0784cf30ea65b03f58fe097dae9857ba9017d884e3d14eee42098129d4611d70",
+  "265ee7b99ee52b25b5dc2c40d7801809fa39a16089e984e6b414740ce17de789"
  ],
  "whole": {
-  "says": "pyramid, stair and serpent heads are close; short in varied carving, wear and broken edges, roots that grip the ruin and tumbled blocks in the water",
-  "score": 88
+  "says": "Ours has the outline, stair, heads, frets and broken corner; short in roots that grip the stone, moss streaking and age, growth layered over the tiers.",
+  "score": 87
  },
  "squares": [
   {
@@ -23,8 +23,8 @@
    "shows": "canopy of a great tree with hanging moss over misty jungle; nothing built",
    "ours": null,
    "render": 1,
-   "there": "nothing of ours; tree canopy only",
-   "says": "a free-standing jungle tree, not counted",
+   "there": "nothing built",
+   "says": "Only the game's tree and mist; not counted.",
    "score": null
   },
   {
@@ -37,9 +37,9 @@
     5.4
    ],
    "render": 2,
-   "there": "top shrine, upper tiers and stair",
-   "says": "theirs shrine has varied carved glyph friezes and carved upper tier blocks; ours has two identical small fret strips, plain walls below",
-   "score": 90
+   "there": "top shrine, fret cornice, upper stair and balustrades",
+   "says": "Ours cornice and stair are rich; study carves the upper tier faces and has more worn, broken edges.",
+   "score": 92
   },
   {
    "square": "A3",
@@ -51,8 +51,8 @@
     5.4
    ],
    "render": 2,
-   "there": "stair balustrade and fret tiers",
-   "says": "ours tier corner and stair are as crisp and richer in relief than the sliver in theirs",
+   "there": "stair, balustrade and fret terrace tiers",
+   "says": "Ours terraces and frets are deeper than the study corner; plainer in wear.",
    "score": 96
   },
   {
@@ -60,8 +60,8 @@
    "shows": "jungle and hanging moss; only the roof edge of the small house, which is left out on purpose",
    "ours": null,
    "render": 1,
-   "there": "nothing of ours; jungle only",
-   "says": "jungle and the edge of the house left out on purpose",
+   "there": "jungle and a left-out roof edge",
+   "says": "Not counted.",
    "score": null
   },
   {
@@ -74,9 +74,9 @@
     7.0
    ],
    "render": 1,
-   "there": "side stair, serpent head, root mass, fallen blocks",
-   "says": "theirs roots grip and wrap the broken masonry, ledge is worn and mossed; ours roots are a comb of poles hung before the wall, edges clean",
-   "score": 82
+   "there": "balustrade with serpent heads, broken base, tree roots",
+   "says": "Study roots grip and split masonry with dense fine roots and moss; ours roots are a smooth stiff lattice standing off the stone.",
+   "score": 78
   },
   {
    "square": "B2",
@@ -88,9 +88,9 @@
     7.0
    ],
    "render": 1,
-   "there": "breach in the tiers, fallen blocks, serpent head, stair",
-   "says": "theirs has overhanging broken cornices, torn core, roots in the gap and carved panels on every step; ours breach is a flat rubble patch with neat stacks and one repeated fret",
-   "score": 83
+   "there": "broken fret terraces, rubble core, serpent head",
+   "says": "Ours core and head are strong; broken courses step like stacked bricks, no roots in the break, less staining and fine carving.",
+   "score": 86
   },
   {
    "square": "B3",
@@ -102,8 +102,8 @@
     8.6
    ],
    "render": 2,
-   "there": "main stair, serpent heads, fret terraces",
-   "says": "stair and heads are as good or richer; theirs is more worn with jointed balustrade blocks and moss and stain",
+   "there": "great stair, serpent heads, terraces",
+   "says": "Level or richer in the heads and terraces; steps a little clean and even.",
    "score": 95
   },
   {
@@ -111,8 +111,8 @@
    "shows": "the small house with its own stair, red painted joints: left out on purpose, ours is a ruined camp",
    "ours": null,
    "render": 1,
-   "there": "nothing of ours",
-   "says": "not counted: the small house with its own stair is left out on purpose by the builder's notes",
+   "there": "left-out house",
+   "says": "Left out on purpose.",
    "score": null
   },
   {
@@ -125,9 +125,9 @@
     7.6
    ],
    "render": 1,
-   "there": "fallen blocks, ledge, roots at the water",
-   "says": "theirs blocks lie tumbled at angles into the water with a root trailing in; ours is a tidy ledge, a small heap and no root reaching the water",
-   "score": 85
+   "there": "fallen blocks, bare root, ledge at the water",
+   "says": "Ours has blocks and a fret plinth; no root on the blocks, blocks plain and alike, little algae staining.",
+   "score": 82
   },
   {
    "square": "C2",
@@ -139,9 +139,9 @@
     7.6
    ],
    "render": 1,
-   "there": "ledge walk at the waterline under the rubble",
-   "says": "theirs is a clean mossed walk with tumbled blocks; ours has ledge blocks and frames, as worked, slightly less mossy and with thin stray lines",
-   "score": 91
+   "there": "ledge walk at the wall foot with fallen blocks",
+   "says": "Ours ledge and blocks are as full; less slime and wear at the waterline.",
+   "score": 92
   },
   {
    "square": "C3",
@@ -153,19 +153,19 @@
     9.8
    ],
    "render": 2,
-   "there": "stair going down into water",
-   "says": "above water both are balustraded steps; ours balustrade is two smooth slabs, theirs is jointed, stained and algae green",
-   "score": 92
+   "there": "stair and balustrades into water",
+   "says": "Above water level with the study; underwater not counted.",
+   "score": 93
   },
   {
    "square": "C4",
    "shows": "open water with reflections and a sliver of muddy bank",
    "ours": null,
    "render": 1,
-   "there": "water only",
-   "says": "water and bank, not counted",
+   "there": "open water and bank",
+   "says": "Water; not counted.",
    "score": null
   }
  ],
- "whole_sha": "841b9fee52f5523bee9e0ccef6bee9cf9b3ed3bf8a367898749dd260a686d756"
+ "whole_sha": "4301ed2aba22b98d5efd3de1b301bd6fc227291e10310b52ed9b824af0399040"
 }

@@ -7,32 +7,32 @@
   "crocodile-light-10.jpg"
  ],
  "renders_sha": [
-  "e06721e270d1b1273949b0ba649ea85868a1f24dfc7ab1e855561ea34e741b8e",
-  "c9f0539eb56e7f50cfd51e4d9e28287130d10c43cb4266ad5db77bd428e17905",
-  "16d0aa0739aa70ce2886ce9f8bd60951729ef3f175195d3fca7c3ab6e9a5895c",
-  "6d1ab7193b51b7ff1621a0ea9a725cc0dacb4aae7f47d9871e5cb2701048d2af",
-  "4fa69268bce2eb8b5cbaebe1fd0319016b896ddd00909f317a157e017873e661"
+  "d5e397fe8e748d50f58b673c99cb14f56ddd632c1234a92647203d1aace0da6c",
+  "f4dfd2ef5e76a40f52cdad1320c4168ef15d679629fedc83eafc3decc1134307",
+  "32d2fc8da800b4c0763b607c136bf8019e2d540298b48091af7b5ac329054ec5",
+  "fd2627281008c33ce0f1f659070fc85235a2c75ffbd3e0f6eed14bec2bbd124a",
+  "fe79a12341918f91889342ec719e91380e89fc557df301b593ffe740a947d2d1"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 93,
-   "says": "head, jaws and stairs are as rich as the study; less goods on the quay and the teeth are plainer"
+   "score": 95,
+   "says": "carved head, teeth, stairs, moss and dock goods are as rich as the study"
   },
   {
    "render": 2,
-   "score": 93,
-   "says": "nearly the study; short of its mooring lines, crates and blocks on the quay and broken stones on the left ring"
+   "score": 96,
+   "says": "level with the study from the same water: head, ledges, boats and tower"
   },
   {
    "render": 3,
-   "score": 90,
-   "says": "carved lintels and scale floor are good; the teeth are plain cones and the throat is bare"
+   "score": 95,
+   "says": "carved soffit bands, teeth and scaled floor are rich; the teeth are plainer than the carving"
   },
   {
    "render": 4,
-   "score": 91,
-   "says": "rich head and tower; the quay is sparse and the teeth flatten from the side"
+   "score": 94,
+   "says": "head, friezes and planted quay level; the dock front and the turret are flatter and dimmer masonry"
   },
   {
    "render": 5,
@@ -81,18 +81,20 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "upper jaw, teeth, pillar, jaw plinth",
+   "shows": "stone post, upper and lower teeth, side wall of the jaw, barrel",
    "wrong": [],
    "small": [
-    "stone teeth are plain flat-faceted cones"
+    "lower teeth are identical smooth cones in a ruled row"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "mouth with fire bowl, stair, jars, round tower",
+   "shows": "stair up to the fire bowl in the mouth, round tower, jars",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: flame is a flat shape"
+   ]
   },
   {
    "render": 1,
@@ -106,37 +108,36 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "water, ringed platform edge with glyph band, boat rail",
+   "shows": "water, curved quay with glyph band and hanging plants",
    "wrong": [],
-   "small": [
-    "stand-in: hanging plants are flat cards"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "quay front with hanging moss, boat prow",
+   "shows": "quay corner with hanging moss, boat prow",
    "wrong": [],
    "small": [
-    "moss hangs as flat stiff curtains of strands"
+    "hanging moss is flat cut-out strips of even length"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "broad stair and left stringer",
+   "shows": "front stair with sloped cheek wall and moss",
    "wrong": [],
    "small": [
-    "stringer is two slabs that meet in a jog",
-    "steps are plain with square ends"
+    "the cheek wall's two pieces meet with a step and a gap"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "broad stair and right stringer",
+   "shows": "front stair treads and cheek wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "a thin cracked sliver stands proud of one tread"
+   ]
   },
   {
    "render": 2,
@@ -178,20 +179,16 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "head, jaws, back tower and planted ledge",
+   "shows": "jaw side, turret, curved planted ledge",
    "wrong": [],
-   "small": [
-    "stand-in: plants"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "head, stair, tower, quay posts and boats",
+   "shows": "mouth, tower, landing stair, boats",
    "wrong": [],
-   "small": [
-    "a smooth flat brown slab of bank on the far shore"
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -203,11 +200,9 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "round basin with creeper on the water",
+   "shows": "round stone ring with pattern band and creeper",
    "wrong": [],
-   "small": [
-    "the creeper is a flat leaf mat"
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -219,7 +214,7 @@
   {
    "render": 2,
    "square": "C3",
-   "shows": "reflection in the water",
+   "shows": "reflections in the water",
    "wrong": [],
    "small": []
   },
@@ -233,31 +228,36 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "carved frieze and beams of the palate",
+   "shows": "soffit of the upper jaw with glyph bands",
    "wrong": [],
-   "small": []
+   "small": [
+    "straight grout grid cuts across the glyph carving"
+   ]
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "carved frieze and beams",
+   "shows": "soffit with glyph and step friezes",
    "wrong": [],
-   "small": []
+   "small": [
+    "straight grout grid cuts across the glyph carving"
+   ]
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "carved frieze and beams",
+   "shows": "soffit with eye glyph and step frieze",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "frieze and upper teeth",
+   "shows": "glyph band and large teeth",
    "wrong": [],
    "small": [
-    "teeth are smooth faceted cones"
+    "teeth are smooth faceted cones",
+    "a rough lump sits at one tooth root like a separate pebble"
    ]
   },
   {
@@ -362,20 +362,18 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "quay posts and jar against the far shore",
+   "shows": "dock posts, jar, far shore",
    "wrong": [],
-   "small": [
-    "posts are two plain shapes repeated"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "open jaws from the side, fire bowl, jars",
+   "shows": "jaws, fire bowl, jars on the dock",
    "wrong": [],
    "small": [
-    "lower teeth read as thin flat triangles from the side",
-    "a smooth flat brown slab of bank on the far shore"
+    "a thin pale line floats just above the flame",
+    "a smooth flat brown bank seen through the mouth"
    ]
   },
   {
@@ -395,16 +393,16 @@
   {
    "render": 4,
    "square": "C1",
-   "shows": "boat moored against the quay wall",
+   "shows": "moored boat against the dock front",
    "wrong": [],
    "small": [
-    "the quay wall behind the boat is dim and plain"
+    "the dock front behind the boat is a flat dim panel"
    ]
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "boat, carved rim, plants",
+   "shows": "boat stern, curved quay band, creeper, water",
    "wrong": [],
    "small": []
   },
@@ -511,5 +509,5 @@
    "small": []
   }
  ],
- "enough": "Five views at 2560 wide: the front approach, the far view from the water, inside the mouth, the side over the quay and the back, so every face and the walked floor are shown large."
+ "enough": "Five pictures show the head from the front, both sides and behind, and the inside of the mouth, with the stairs, dock, quay and boats large."
 }

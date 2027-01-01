@@ -334,4 +334,4 @@ gone('SleepersHouse', 'pegs'); gone('ElderHouse', 'panel'); gone('CarverShop', '
 gone('DiversCamp', 'star', 'net', 'tools', 'basket')
 full('WaterHall', 'star', 'free', 'green stone and gold, one lot to a star', 'ingot gold', 'glazed bowl', 'obsidian', 'bowl:2', 'coin', kind='offerings')
 gone('DiversCamp', 'wood'); ROOMS['DiversCamp']['left_free'] = FREE('A', ('n', "the divers' cloths dry here on the kit's own rail"), ('e', "the kit's own rail of tools hangs over the bench"), ('s', 'broken stone: the wall leans, and nobody hangs a thing on it'))
-
+gone('SleepersHouse', 'basket-2')
