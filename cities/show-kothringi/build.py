@@ -15,8 +15,8 @@ from lite import shade
 from site_ import CITY, DRAFT, PRE, U
 
 FOLDER = "Kothringi"
-SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp", "KoEmber", "KoWeave", "KoRoot", "KoCaptain", "KoFigures", "KoGuard", "KoHung"]
-SMALL = {"KoLamp", "KoEmber", "KoDay", "KoLeaf", "KoMetal", "KoBead", "KoCloth", "KoGoods"}
+SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp", "KoEmber", "KoWeave", "KoRoot", "KoCaptain", "KoFigures", "KoGuard", "KoHung", "KoUnder"]
+SMALL = {"KoLamp", "KoEmber", "KoDay", "KoMetal", "KoBead", "KoCloth", "KoGoods"}
 
 
 def key_of(k):

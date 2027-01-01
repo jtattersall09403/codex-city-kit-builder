@@ -193,15 +193,16 @@ def lamplight(n=256):
     return c.clip(0, 1), z, z, 1., (c*.95).clip(0, 1)
 
 
+MAKE["KoUnder"] = lambda: strand.wattle(strand.Strand(straw=(168, 138, 86), seed=4))
 MAKE["KoHung"] = lambda: hung.hung(hung.Hung())
 MAKE["KoEmber"] = embers.embers
 MAKE["KoLamp"] = lamplight
 MAKE["KoDay"] = daylight
 MAKE["KoMoon"] = lambda: masonry.stone(masonry.of(PLAIN, base=(206, 212, 212), joint=(206, 212, 212), pale=(240, 244, 244), rough=.0014, pits=.2, stain=.16, moss=.03, grain="rock_05", depth=.2, seed=75))
-MAKE["KoLeaf"] = lambda: leaf.leaf(GREEN)
+MAKE["KoLeaf"] = lambda: leaf.leaf(GREEN, n=2048)
 CARVED = ("KoCaptain", "KoFigures", "KoGuard")
 MAKE.update({k: None for k in CARVED})
-METRES = {"KoEmber": 1., "KoLamp": 1., "KoMoon": 4., "KoDay": 1., "KoLeaf": 2., "KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2., "KoWeave": 2., "KoRoot": 2.}
+METRES = {"KoEmber": 1., "KoLamp": 1., "KoMoon": 4., "KoDay": 1., "KoLeaf": 2., "KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2., "KoWeave": 2., "KoRoot": 2., "KoUnder": 2.}
 
 
 def carved(out, k):
@@ -222,7 +223,7 @@ def one(out, k):
     r = MAKE[k]()
     r = r[0] if isinstance(r, tuple) and isinstance(r[0], tuple) else r
     a = g = None
-    if k in ("KoFibre", "KoReed", "KoCloth", "KoLeaf", "KoWeave", "KoHung"):
+    if k in ("KoFibre", "KoReed", "KoCloth", "KoLeaf", "KoWeave", "KoHung", "KoUnder"):
         a = next((x for x in r[3:] if isinstance(x, np.ndarray) and x.ndim == 2), None)
     if k in ("KoBead", "KoDay", "KoLamp", "KoEmber"):
         g = next(x for x in r[3:] if isinstance(x, np.ndarray) and x.ndim == 3)

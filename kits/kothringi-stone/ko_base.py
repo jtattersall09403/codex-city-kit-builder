@@ -18,22 +18,23 @@ for p in (ROOT/"kits/core", ROOT/"kits/kothringi-stone", ROOT/"kits/kothringi-de
 import mapbox_earcut as earcut  # noqa: E402
 from lite import craft, mesh, relief  # noqa: E402
 from lite.mesh import Mesh  # noqa: E402,F401
-from sheets import embers, fibre, metal, weave, wood  # noqa: E402
+from sheets import embers, fibre, metal, strand, weave, wood  # noqa: E402
 
 FIELD, STONE, PAVE, ROCK, MOON = "KoField", "KoStone", "KoPave", "KoRock", "KoMoon"      # fieldstone wall; one stone's own face; slabs underfoot; living rock; moonstone
 METAL, FIBRE, WOOD, BEAD, CARVE, CLOTH, GOODS, CLAY, REED, LEAF, DAY, LAMP, EMBER, WEAVE, ROOT_ = "KoMetal", "KoFibre", "KoWood", "KoBead", "KoCarve", "KoCloth", "KoGoods", "KoClay", "KoReed", "KoLeaf", "KoDay", "KoLamp", "KoEmber", "KoWeave", "KoRoot"
 HUNG = "KoHung"
 CAPTAIN, FIGURES, GUARD = "KoCaptain", "KoFigures", "KoGuard"          # what ko_sculpt.py has carved: each a sheet of its own
-TILES = {FIELD: 4., STONE: 2.6, PAVE: 4., ROCK: 2.8, MOON: 2.6, METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4., LEAF: 2., DAY: 1., LAMP: 1., EMBER: 1., WEAVE: 2., ROOT_: 2., CAPTAIN: 1., FIGURES: 1., GUARD: 1., HUNG: 1.}
+TILES = {FIELD: 4., STONE: 2.6, PAVE: 4., ROCK: 2.8, MOON: 2.6, METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4., LEAF: 2., DAY: 1., LAMP: 1., EMBER: 1., WEAVE: 2., ROOT_: 2., CAPTAIN: 1., FIGURES: 1., GUARD: 1., HUNG: 1., "KoUnder": 2.}
 mesh.TILE.update(TILES)
 LOOKS = {FIELD: dict(gloss=26, spec=.25), STONE: dict(gloss=28, spec=.28), PAVE: dict(gloss=40, spec=.4), ROCK: dict(gloss=30, spec=.3), MOON: dict(gloss=90, spec=.8, tint=(.95, 1., 1.05)),
          METAL: dict(metal.LOOK, solid="metal"), FIBRE: dict(gloss=16, spec=.18, solid="wood", cutout=True), REED: dict(gloss=20, spec=.22, solid="wood", cutout=True), WOOD: dict(gloss=28, spec=.25, solid="wood"),
-         DAY: dict(gloss=5, spec=.0, glow=1.), LAMP: dict(gloss=5, spec=.0, glow=1.), EMBER: dict(gloss=10, spec=.05, glow=1.6), WEAVE: dict(gloss=8, spec=.04, solid="cloth", cutout=True, two=True), ROOT_: dict(gloss=16, spec=.14, solid="wood"), HUNG: dict(gloss=30, spec=.2, solid="wood", cutout=True, two=True), GUARD: dict(gloss=28, spec=.25), CAPTAIN: dict(gloss=30, spec=.25), FIGURES: dict(gloss=60, spec=.45, tint=(.97, 1., 1.03)), LEAF: dict(gloss=18, spec=.16, solid="wood", cutout=True, two=True), BEAD: dict(gloss=160, spec=1., glow=.9), CARVE: dict(gloss=28, spec=.28), CLOTH: dict(gloss=6, spec=.02, solid="cloth", cutout=True, two=True), GOODS: dict(gloss=60, spec=.4), CLAY: dict(gloss=16, spec=.15)}
+         DAY: dict(gloss=5, spec=.0, glow=1.), LAMP: dict(gloss=5, spec=.0, glow=1.), EMBER: dict(gloss=10, spec=.05, glow=1.6), WEAVE: dict(gloss=8, spec=.04, solid="cloth", cutout=True, two=True), ROOT_: dict(gloss=16, spec=.14, solid="wood"), "KoUnder": dict(gloss=12, spec=.12, solid="wood", cutout=True), HUNG: dict(gloss=30, spec=.2, solid="wood", cutout=True, two=True), GUARD: dict(gloss=28, spec=.25), CAPTAIN: dict(gloss=30, spec=.25), FIGURES: dict(gloss=60, spec=.45, tint=(.97, 1., 1.03)), LEAF: dict(gloss=18, spec=.16, solid="wood", cutout=True, two=True), BEAD: dict(gloss=160, spec=1., glow=.9), CARVE: dict(gloss=28, spec=.28), CLOTH: dict(gloss=6, spec=.02, solid="cloth", cutout=True, two=True), GOODS: dict(gloss=60, spec=.4), CLAY: dict(gloss=16, spec=.15)}
 COPPER = craft.Stock(METAL, metal.rows(0), metal.METRES, "bronze", metal.EDGED)
 IRON = craft.Stock(METAL, metal.rows(1), metal.METRES, "iron", metal.EDGED)
 OLD = fibre.stock(FIBRE, coat=True)          # the Kothringi's thatch: grey, rotted
 NEW = fibre.stock(REED, coat=True)           # the Chime-Keepers' reed: straw-yellow, tight
 TIMBER = craft.Stock(WOOD, wood.rows(), wood.METRES, hewn=.8)      # split and hewn with a narrow iron, never sawn
+UNDER = craft.Stock("KoUnder", strand.rows(), strand.METRES, "fibre")      # thatch as it is seen from the room under it
 COAL = embers.stock(EMBER)
 WOOL = weave.stock(WEAVE)         # every cloth of the living and the last rags of the dead, dyed by the corner
 ROOTS = craft.Stock(ROOT_, {"bark": (0., 1.)}, 2.)

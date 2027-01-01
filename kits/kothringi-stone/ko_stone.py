@@ -9,7 +9,7 @@ import numpy as np
 import shapely as sh
 from shapely.geometry import box, Polygon
 
-from ko_base import (TILES, BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
+from ko_base import (TILES, UNDER, BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
                      stones, surround, tone, turn, wave)
 from lite import cover
 
@@ -291,6 +291,14 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
     way = lambda a, t: np.array([math.cos(a)*(1.05-t), math.sin(a)*(1.05-t), .35+t])
     def lay(a0, a1, t0, t1, st, k, out=0.):
         f = lambda u, t: S(a0+(a1-a0)*u, t0+(t1-t0)*t)+way(a0+(a1-a0)*u, t0+(t1-t0)*t)*out
+        if beam:                                             # from inside nobody sees the coat, only what hangs under it: thick bundles with a closed foot, one course over the head of the next
+            nn = lambda u, t: (lambda w: w/np.linalg.norm(w))(way(a0+(a1-a0)*u, t0+(t1-t0)*t))
+            up_ = np.array([S(0., t0+(t1-t0)*q) for q in np.linspace(0, 1, 12)])
+            n_ = max(1, round(float(np.linalg.norm(np.diff(up_, axis=0), axis=1).sum())/.40))
+            for q in np.array_split(np.arange(4), 4):        # a quarter at a time, so the bundles follow the round
+                u0, u1 = q[0]/4, (q[0]+1)/4
+                cover.soffit(m, lambda u, t, u0=u0: f(u0+(u-.0)*.25, t), lambda u, t, u0=u0: nn(u0+u*.25, t), UNDER, np.linspace(0, 1, n_+1), col=(.92, .88, .80) if st is NEW else (.62, .60, .56), seed=seed+k*4+int(q[0]), loose=1.2)
+            return
         cover.thatch(m, f, st, course=course, sheaf=.62, thick=thick, seed=seed+k, out=lambda u, t: way(a0+(a1-a0)*u, t0+(t1-t0)*t), under=under)
     L_ = np.array([S(0., t) for t in np.linspace(0, .97, 40)])
     N_ = max(2, round(float(np.linalg.norm(np.diff(L_, axis=0), axis=1).sum())/course))
@@ -325,14 +333,15 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
             for a, b in zip(P, P[1:]):
                 craft.member(m, a-(b-a)*.04, b+(b-a)*.04, .20, .17, TIMBER, "beam1", arris=.02, col=.95)
             wood_ = craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam1"]}, 2.)
-            for i in range(n):                               # two withies between each pair of poles, laid over the laths and tied: a roof of reed is woven before it is thatched
-                for q_ in (1/3, 2/3):
-                    a = (i+q_)*math.tau/n+.1
-                    craft.rope(m, [S(a, t)-way(a, t)*.095 for t in np.linspace(.02, .80 if q_ < .5 else .72, 7)], .019, wood_, sides=4, col=.80, tail=False)
-            reed_ = stock
             g_ = np.random.default_rng(seed+5)
-            for t in np.arange(.045, .90, .115/max(1., rise/3)):              # bundles of reed bound round the dome, one over another, each as thick as an arm: the relief under a thatch
-                craft.rope(m, [S(a, t+.004*math.sin(a*9+t*40))-way(a, t)*.035 for a in np.linspace(0, math.tau, max(18, n*2)+1)], .040*g_.uniform(.8, 1.15), reed_, sides=5, col=g_.uniform(.62, .95), tail=False)
+            for i in range(n):                               # two withies to a bay, crossing from pole to pole, tied in red where they meet: a cap of reed is woven before it is thatched
+                for s_ in (-1, 1):
+                    a = lambda t: (i+.5)*math.tau/n+.1+s_*math.tau/n*(t/.30-.5)*.98
+                    for lo_, hi_ in ((.03, .33), (.33, .63)):
+                        craft.rope(m, [S(a(t-lo_), t)-way(a(t-lo_), t)*(.095+.018*(s_ > 0)) for t in np.linspace(lo_, hi_, 5)], .017*g_.uniform(.85, 1.15), wood_, sides=4, col=g_.uniform(.7, .95), tail=False)
+                for t in (.18, .48):
+                    c_ = S((i+.5)*math.tau/n+.1, t)-way((i+.5)*math.tau/n+.1, t)*.105
+                    cord(m, c_, S((i+.5)*math.tau/n+.1, t+.02)-S((i+.5)*math.tau/n+.1, t-.02), .065, .065, 3, .009, **({} if stock is NEW else dict(col=(.62, .54, .40))))
             T_ = np.linspace(.13, .88, max(5, round(rise/.55)))
             for t0_, t1_ in zip(T_, T_[1:]):                 # and a thin lath between each two
                 t = (t0_+t1_)/2

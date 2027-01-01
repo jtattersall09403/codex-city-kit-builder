@@ -411,48 +411,48 @@
   "model": "Argonia\\Kothringi\\ARGKoWayGate.nif",
   "sig": "STAT",
   "obnd": [
-   -875,
-   -5046,
-   22,
-   126,
-   -2087,
-   143
+   -894,
+   -5072,
+   25,
+   124,
+   -2065,
+   139
   ]
  },
  "ARGKoWayStreet": {
   "model": "Argonia\\Kothringi\\ARGKoWayStreet.nif",
   "sig": "STAT",
   "obnd": [
-   -70,
-   -1797,
-   125,
-   968,
-   -903,
-   304
+   -93,
+   -1808,
+   127,
+   962,
+   -910,
+   301
   ]
  },
  "ARGKoWayHouses": {
   "model": "Argonia\\Kothringi\\ARGKoWayHouses.nif",
   "sig": "STAT",
   "obnd": [
-   -1275,
-   -1286,
-   285,
-   73,
-   327,
-   305
+   -1299,
+   -1304,
+   288,
+   94,
+   337,
+   300
   ]
  },
  "ARGKoWayTop": {
   "model": "Argonia\\Kothringi\\ARGKoWayTop.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
-   -766,
-   286,
-   674,
-   -443,
-   473
+   -56,
+   -771,
+   289,
+   684,
+   -454,
+   468
   ]
  },
  "ARGKoStepsLow": {
@@ -483,9 +483,9 @@
   "model": "Argonia\\Kothringi\\ARGKoGate.nif",
   "sig": "STAT",
   "obnd": [
-   -239,
-   -83,
-   -12,
+   -237,
+   -72,
+   -8,
    239,
    47,
    330
@@ -591,24 +591,24 @@
   "model": "Argonia\\Kothringi\\ARGKoTriskel.nif",
   "sig": "STAT",
   "obnd": [
-   -101,
-   -88,
-   -37,
-   105,
-   92,
-   68
+   -91,
+   -84,
+   -20,
+   86,
+   73,
+   67
   ]
  },
  "ARGKoTriskel2": {
   "model": "Argonia\\Kothringi\\ARGKoTriskel2.nif",
   "sig": "STAT",
   "obnd": [
-   -71,
-   -81,
-   -24,
-   58,
-   66,
-   49
+   -64,
+   -63,
+   -15,
+   69,
+   64,
+   51
   ]
  },
  "ARGKoChimeFrame": {
@@ -687,12 +687,12 @@
   "model": "Argonia\\Kothringi\\ARGKoHearth.nif",
   "sig": "STAT",
   "obnd": [
-   -55,
+   -59,
    -56,
    -4,
-   55,
+   59,
    54,
-   97
+   99
   ]
  },
  "ARGKoHearthCold": {
@@ -771,11 +771,11 @@
   "model": "Argonia\\Kothringi\\ARGKoHerbBunch0.nif",
   "sig": "STAT",
   "obnd": [
-   -7,
-   -7,
-   -25,
-   7,
-   7,
+   -10,
+   -10,
+   -34,
+   10,
+   9,
    4
   ]
  },
@@ -783,11 +783,11 @@
   "model": "Argonia\\Kothringi\\ARGKoHerbBunch2.nif",
   "sig": "STAT",
   "obnd": [
-   -7,
-   -7,
-   -34,
-   7,
-   7,
+   -11,
+   -11,
+   -42,
+   11,
+   10,
    4
   ]
  },
@@ -795,11 +795,11 @@
   "model": "Argonia\\Kothringi\\ARGKoHerbBunch1.nif",
   "sig": "STAT",
   "obnd": [
-   -7,
-   -6,
-   -32,
-   7,
-   7,
+   -11,
+   -9,
+   -38,
+   11,
+   10,
    4
   ]
  },
@@ -879,12 +879,12 @@
   "model": "Argonia\\Kothringi\\ARGKoShaftTop.nif",
   "sig": "STAT",
   "obnd": [
-   -262,
-   -260,
+   -270,
+   -267,
    931,
-   260,
-   261,
-   1155
+   268,
+   269,
+   1159
   ]
  },
  "ARGKoShaftFloor": {
@@ -1228,23 +1228,23 @@
   "sig": "STAT",
   "obnd": [
    -1138,
-   69,
-   29,
+   67,
+   59,
    1165,
    437,
-   452
+   450
   ]
  },
  "ARGKoPathMouth": {
   "model": "Argonia\\Kothringi\\ARGKoPathMouth.nif",
   "sig": "STAT",
   "obnd": [
-   -570,
-   -2381,
-   34,
-   106,
-   72,
-   67
+   -584,
+   -2404,
+   36,
+   115,
+   85,
+   64
   ]
  },
  "ARGKoHoist": {
@@ -1904,7 +1904,7 @@
    -2,
    240,
    258,
-   245
+   255
   ]
  },
  "ARGKoNicheBack": {
@@ -1995,12 +1995,12 @@
   "model": "Argonia\\Kothringi\\ARGKoHearthG.nif",
   "sig": "STAT",
   "obnd": [
-   -62,
+   -67,
    -60,
    -4,
-   62,
+   67,
    60,
-   97
+   99
   ]
  },
  "ARGKoBenchG": {
@@ -2082,9 +2082,9 @@
    -53,
    -44,
    -4,
-   47,
+   51,
    43,
-   97
+   99
   ]
  },
  "ARGKoShelfN": {
@@ -2115,7 +2115,7 @@
   "model": "Argonia\\Kothringi\\ARGKoBlade.nif",
   "sig": "STAT",
   "obnd": [
-   -144,
+   -86,
    -70,
    -36,
    408,
@@ -2127,7 +2127,7 @@
   "model": "Argonia\\Kothringi\\ARGKoBlade2.nif",
   "sig": "STAT",
   "obnd": [
-   -144,
+   -86,
    -69,
    -36,
    408,
@@ -2139,10 +2139,10 @@
   "model": "Argonia\\Kothringi\\ARGKoBladeBroken.nif",
   "sig": "STAT",
   "obnd": [
-   -144,
+   -86,
    -70,
    -36,
-   167,
+   142,
    62,
    510
   ]
@@ -2163,12 +2163,12 @@
   "model": "Argonia\\Kothringi\\ARGKoBladeTip.nif",
   "sig": "STAT",
   "obnd": [
-   -103,
+   -59,
    -36,
    -19,
-   109,
+   99,
    415,
-   39
+   38
   ]
  },
  "ARGKoKnightsFront": {
@@ -2298,9 +2298,9 @@
    -65,
    -60,
    -4,
-   62,
+   65,
    61,
-   97
+   99
   ]
  },
  "ARGKoTombDome": {
@@ -2312,7 +2312,7 @@
    -4,
    217,
    217,
-   294
+   302
   ]
  },
  "ARGKoTombDoor": {
@@ -2571,12 +2571,12 @@
   "model": "Argonia\\Kothringi\\ARGKoWayYard.nif",
   "sig": "STAT",
   "obnd": [
-   -674,
-   -2390,
+   -705,
+   -2394,
    53,
-   76,
-   -268,
-   84
+   119,
+   -210,
+   80
   ]
  },
  "ARGKoChimney5": {

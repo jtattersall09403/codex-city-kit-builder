@@ -136,7 +136,7 @@ def models():
             C += [cuboid(((x0+x1)/2, s*(w_/2-.045), z_-.02), (x1-x0-.006, .09, .075*g.uniform(.85, 1.1)), 0) for x0, x1 in zip(E, E[1:])]
             C += [cuboid((s*(L_/2-.045), y, z_-.02), (.09, .285, .075*g.uniform(.85, 1.1)), 0) for y in (-.29, 0, .29)]
         stones(m, C, STONE, tone(g, len(C), .84, 1.), .016, .004, g)
-        ko_sculpt.put(m, "captain", (.02, 0, z_-.005), col=.95)
+        ko_sculpt.put(m, "captain", (.02, 0, z_-.005), col=np.array([.74, .72, .66]))
         return m
     piece("CaptainBier", captain, big=True)
     piece("TombDress", tombdress, big=True); piece("BarracksDress", barracksdress, big=True)
