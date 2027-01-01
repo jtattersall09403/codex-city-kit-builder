@@ -132,3 +132,4 @@
 - Temple closeup whole scores 96, 94, 95. Middle reading 95 with 95.25 mean. All readers note room for more taper and finer growth at the hollow under the fig. Keep this passing build and advance in the specified order.
 - Verified export at b2e77a7a, 1232 models and 68 other files, 227 MB. Use the current hall and study to locate all surfaces that need physical carving.
 - Keep the seated and fallen gods outdoors intact. A separate offering pose replaces the plank with a folded kilt, shapes the breast and throat and gives the neck a pendant.
+- Use the existing four relief designs as height fields and retain their painted UVs. The same stone cutting can then serve an upright slab, a seat back or the underside of a fallen block.

@@ -299,8 +299,25 @@ def quarter(p, x, y, w=.5, h=.5): p.cell = (x, y, w, h); return p
 SHEETS = dict(earth=lambda: [quarter(torn(), 0, 0, 1., 1.)], votive=lambda: [god('votive')], gods=lambda: [god('bowl')], kneeling=lambda: [god('knees')], small=lambda: [quarter(q, .25*(i % 4), .5*(i//4), .25, .5) for i, q in enumerate((figure(), turtle(), lizard(), headlet(), mask('scale'), mask('snake'), mask('old')))], beasts=lambda: [quarter(head(), 0, 0, .5, 1.), quarter(cobra(), .5, 0, .5, 1.)], works=lambda: [quarter(head('half', True), 0, 0, .5, 1.), quarter(sun(), .5, 0, .5, 1.)])
 
 
+def panel_stones():
+    """Bake the actual chisel depths of the four designs at mesh resolution.
+    Keep the UV margin identical to xanlook.PANEL, rows from the foot up."""
+    from sheets import trim
+    from scipy.ndimage import gaussian_filter
+    cuts = {}
+    for name, (x, y, w, h) in trim.PANELS.items():
+        stone = trim.draw_relief()[0][y+4:y+h-4, x+4:x+w-4][::-1]
+        rows = np.linspace(0, len(stone)-1, 49).round().astype(int)
+        cols = np.linspace(0, stone.shape[1]-1, 25).round().astype(int)
+        profile = gaussian_filter(stone, 6)[np.ix_(rows, cols)]
+        cuts[name] = profile-profile.min()
+    np.savez_compressed(MADE/'panels.npz', **cuts)
+
+
 def main(want):
-    for s in want or SHEETS: cv.bake(MADE/s, SHEETS[s]())
+    if not want or "panels" in want: panel_stones()
+    for s in want or SHEETS:
+        if s != "panels": cv.bake(MADE/s, SHEETS[s]())
 
 
 if __name__ == '__main__': main(sys.argv[1:])
