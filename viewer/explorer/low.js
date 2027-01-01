@@ -6,10 +6,11 @@ const fs = require('fs'), path = require('path'), zlib = require('zlib'), src = 
 const { Solids, BODY, R, STEP } = new Function(`const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t; ${src.match(/^const EYE = .*$/m)[0]}\n${src.slice(src.indexOf('class Solids {'), src.indexOf('const CSS = '))}; return { Solids, BODY: typeof BODY === 'undefined' ? [.76, 1.15, 1.5] : BODY, R, STEP };`)();
 const [packs, list, to] = process.argv.slice(2), own = (process.env.BODY || '').split(',').filter(Boolean).map(Number), tall = own.length ? own.slice(1) : BODY, r = own.length ? own[0] : R, D = .25, GO = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const gz = (f, a, n) => { const b = zlib.gunzipSync(fs.readFileSync(f).subarray(a, a + n)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
+const MOST = 400000;      // spots: a room with a way out of its shell has no end
 function flood(S, seeds, body, wet, far) {                      // {cell: [x, y, z]} of where that body comes to stand
   const at = new Map(), under = (x, y, z) => { let b = -1e9; for (const [a, c] of [[0, 0], [.16, 0], [-.16, 0], [0, .16], [0, -.16]]) b = Math.max(b, S.floor(x + a, y + c, z)); return wet == null ? b : Math.max(b, wet - 1.15); }, key = p => `${Math.round(p[0] / D)},${Math.round(p[1] / D)},${Math.round(p[2] / .8)}`, todo = [], stops = [];
   for (const s of seeds) { const z = under(s[0], s[1], s[2] + .6); if (z > s[2] - 1.5) todo.push([s[0], s[1], z]); } for (const p of todo) at.set(key(p), p);
-  for (let n = 0; n < todo.length; n++) { const p = todo[n]; for (const [dx, dy] of GO) { const t = [(Math.round(p[0] / D) + dx) * D, (Math.round(p[1] / D) + dy) * D], q = { x: p[0], y: p[1] }; let z = p[2], ok = true;
+  for (let n = 0; n < todo.length && n < MOST; n++) { const p = todo[n]; for (const [dx, dy] of GO) { const t = [(Math.round(p[0] / D) + dx) * D, (Math.round(p[1] / D) + dy) * D], q = { x: p[0], y: p[1] }; let z = p[2], ok = true;
     for (let i = 1; i <= 5 && ok; i++) { q.x += (t[0] - p[0]) / 5; q.y += (t[1] - p[1]) / 5; for (let k = 0; k < 3; k++) { let hit = false; for (const h of body) hit = S.push(q, z + h, r) || hit; if (!hit) break; } const f = under(q.x, q.y, z + STEP); if (f < z - 3) ok = false; else z = f; }
     if (!ok || Math.hypot(q.x - t[0], q.y - t[1]) > D * .45) { stops.push([p, t]); continue; } const e = [q.x, q.y, z], k = key(e); if (Math.hypot(q.x, q.y) > far || at.has(k)) continue; at.set(k, e); todo.push(e); } }
   return { at, stops, key }; }
