@@ -503,7 +503,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/2bb90d8d42125f8c",
+   "id": "show-woven-floating/02018ef474c0cf77",
+   "mesh": "ARGWfDressHuntershutroomframe33",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.807,
+    1.586,
+    0.095
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/113a6d807733c5f2",
    "mesh": "ARGWfDressBaskets02",
    "type": "STAT",
    "slot": null,
@@ -518,7 +533,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/e274a676effbb5c5",
+   "id": "show-woven-floating/caa802594a746c67",
    "mesh": "ARGWfDressMats07",
    "type": "STAT",
    "slot": null,
@@ -533,7 +548,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/b69c80d94c2a8142",
+   "id": "show-woven-floating/64933d87a0d0a9da",
    "mesh": "ARGWfDressCoils10",
    "type": "STAT",
    "slot": null,
@@ -548,7 +563,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/fce60154103935ed",
+   "id": "show-woven-floating/d8f3b1e256e81b47",
    "mesh": "ARGWfDressRugs01",
    "type": "STAT",
    "slot": null,
@@ -563,7 +578,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/ea17bcd94149b90d",
+   "id": "show-woven-floating/17aa7c526a9acf1a",
    "mesh": "ARGWfDressHuntershutroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -579,10 +594,10 @@
   }
  ],
  "cost": {
-  "triangles": 40495,
+  "triangles": 38663,
   "draws": 11,
-  "placed": 20,
+  "placed": 21,
   "models": 2,
-  "solids": 40
+  "solids": 39
  }
 }

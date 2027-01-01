@@ -271,7 +271,7 @@ def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=Non
     seams = q
     lapped = [Polygon([bite(np.array(p)) for p in e.buffer(.030, join_style="mitre").segmentize(.30).exterior.coords]).buffer(0) & back for e in q]
     q = [n if n.geom_type == "Polygon" else e for n, e in zip(lapped, q)]
-    return sewn(m, P, at, way, q, c, seed, cell, stitch*.62, lap=.030, grow=1.75, thread=1.35, seams=seams, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
+    return sewn(m, P, at, way, q, c, seed, cell, stitch*.78, lap=.030, grow=1.75, thread=1.35, seams=seams, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
 
 
 def planks(m, S, out, P, seed=0, wide=.27, tone=.078, long=1.6, foot=0., slime=True, lift=.022):

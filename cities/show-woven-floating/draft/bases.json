@@ -135,10 +135,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfBenchLong.nif",
   "sig": "STAT",
   "obnd": [
-   -73,
+   -77,
    -19,
    -1,
-   74,
+   77,
    19,
    30
   ]
@@ -199,7 +199,7 @@
    -65,
    0,
    94,
-   63,
+   65,
    8
   ]
  },
@@ -207,11 +207,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfMatShell.nif",
   "sig": "STAT",
   "obnd": [
-   -79,
+   -81,
    -62,
    0,
    80,
-   62,
+   61,
    8
   ]
  },
@@ -339,10 +339,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfBenchShort.nif",
   "sig": "STAT",
   "obnd": [
-   -53,
+   -56,
    -20,
    -1,
-   53,
+   56,
    19,
    31
   ]
@@ -459,7 +459,7 @@
   "model": "Argonia\\WovenFloating\\ARGWfBedShort.nif",
   "sig": "STAT",
   "obnd": [
-   -164,
+   -165,
    -87,
    -11,
    164,
@@ -591,11 +591,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfReedsMoot.nif",
   "sig": "STAT",
   "obnd": [
-   -757,
-   -599,
+   -793,
+   -564,
    43,
-   754,
-   576,
+   721,
+   590,
    46
   ]
  },
@@ -603,11 +603,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfReedsHome.nif",
   "sig": "STAT",
   "obnd": [
-   -308,
-   -375,
+   -202,
+   -311,
    43,
-   315,
-   356,
+   277,
+   364,
    46
   ]
  },
@@ -615,11 +615,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfReedsCook.nif",
   "sig": "STAT",
   "obnd": [
-   -384,
-   -287,
+   -391,
+   -269,
    43,
-   389,
-   249,
+   338,
+   184,
    46
   ]
  },
@@ -856,9 +856,9 @@
   "sig": "STAT",
   "obnd": [
    -71,
-   -47,
+   -50,
    0,
-   62,
+   65,
    52,
    6
   ]
@@ -867,11 +867,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressRugs35.nif",
   "sig": "STAT",
   "obnd": [
-   -69,
-   -46,
+   -72,
+   -48,
    0,
-   63,
-   52,
+   64,
+   53,
    6
   ]
  },
@@ -879,11 +879,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressRugs00.nif",
   "sig": "STAT",
   "obnd": [
-   -69,
-   -43,
+   -68,
+   -45,
    0,
-   60,
-   46,
+   61,
+   45,
    6
   ]
  },
@@ -894,8 +894,8 @@
    -52,
    -71,
    0,
-   47,
-   62,
+   50,
+   65,
    6
   ]
  },
@@ -951,11 +951,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressMootroomstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -195,
+   -196,
    -399,
    0,
-   197,
-   386,
+   192,
+   398,
    2
   ]
  },
@@ -1059,11 +1059,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressRugs02.nif",
   "sig": "STAT",
   "obnd": [
-   -71,
-   -56,
+   -75,
+   -59,
    0,
-   64,
-   57,
+   68,
+   59,
    6
   ]
  },
@@ -1071,11 +1071,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressRugs13.nif",
   "sig": "STAT",
   "obnd": [
-   -65,
-   -71,
+   -69,
+   -76,
    0,
-   68,
-   64,
+   72,
+   69,
    6
   ]
  },
@@ -1107,11 +1107,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressHomeroomstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -180,
-   -186,
+   -197,
+   -161,
    0,
-   171,
-   151,
+   167,
+   190,
    2
   ]
  },
@@ -1719,11 +1719,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressTowerroomstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -110,
-   -118,
+   -112,
+   -122,
    0,
-   86,
-   144,
+   160,
+   103,
    2
   ]
  },
@@ -1779,11 +1779,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressRugs03.nif",
   "sig": "STAT",
   "obnd": [
-   -72,
-   -63,
+   -77,
+   -67,
    0,
+   70,
    65,
-   61,
    6
   ]
  },
@@ -1899,11 +1899,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressRiderroomstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -260,
-   -257,
+   -268,
+   -266,
    0,
-   265,
-   203,
+   283,
+   264,
    2
   ]
  },
@@ -2043,11 +2043,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfSmallHide.nif",
   "sig": "STAT",
   "obnd": [
-   -45,
-   -17,
+   -44,
+   -16,
    -1,
-   45,
-   2,
+   44,
+   1,
    118
   ]
  },
@@ -2235,10 +2235,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfBenchCamp.nif",
   "sig": "STAT",
   "obnd": [
-   -59,
+   -63,
    -19,
    -1,
-   60,
+   63,
    19,
    28
   ]
@@ -2265,6 +2265,18 @@
    75,
    100,
    65
+  ]
+ },
+ "ARGWfSillRoll": {
+  "model": "Argonia\\WovenFloating\\ARGWfSillRoll.nif",
+  "sig": "STAT",
+  "obnd": [
+   -744,
+   -273,
+   25,
+   -419,
+   227,
+   187
   ]
  },
  "ARGWfBoneStrings": {
@@ -2607,11 +2619,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressRibhallstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -603,
-   -213,
+   -605,
+   -214,
    0,
-   320,
-   137,
+   322,
+   177,
    2
   ]
  },
@@ -2675,6 +2687,18 @@
    42
   ]
  },
+ "ARGWfDressHuntershutroomframe33": {
+  "model": "Argonia\\WovenFloating\\ARGWfDressHuntershutroomframe33.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -25,
+   -1,
+   22,
+   11,
+   67
+  ]
+ },
  "ARGWfDressMats07": {
   "model": "Argonia\\WovenFloating\\ARGWfDressMats07.nif",
   "sig": "STAT",
@@ -2703,11 +2727,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressHuntershutroomstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -138,
-   -139,
+   -144,
+   -129,
    0,
-   124,
-   139,
+   146,
+   135,
    2
   ]
  },
@@ -2919,10 +2943,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfBenchRaft.nif",
   "sig": "STAT",
   "obnd": [
-   -66,
+   -70,
    -19,
    -1,
-   67,
+   70,
    19,
    30
   ]
@@ -3148,10 +3172,10 @@
   "sig": "STAT",
   "obnd": [
    -37,
-   -17,
+   -16,
    -1,
    37,
-   2,
+   1,
    101
   ]
  },
@@ -3363,11 +3387,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressLanternroomstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -273,
-   -225,
+   -291,
+   -240,
    0,
-   265,
-   299,
+   268,
+   282,
    2
   ]
  },
@@ -3531,11 +3555,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressHullstorestraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -248,
-   -148,
+   -266,
+   -150,
    0,
-   132,
-   141,
+   239,
+   131,
    2
   ]
  },
@@ -3988,7 +4012,7 @@
   "sig": "STAT",
   "obnd": [
    417,
-   -385,
+   -384,
    -161,
    537,
    -236,
@@ -4211,6 +4235,18 @@
    4
   ]
  },
+ "ARGWfDressTowerhallgalleryfringe00": {
+  "model": "Argonia\\WovenFloating\\ARGWfDressTowerhallgalleryfringe00.nif",
+  "sig": "STAT",
+  "obnd": [
+   -123,
+   -123,
+   130,
+   53,
+   123,
+   154
+  ]
+ },
  "ARGWfDressSacks03": {
   "model": "Argonia\\WovenFloating\\ARGWfDressSacks03.nif",
   "sig": "STAT",
@@ -4275,11 +4311,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressRugs08.nif",
   "sig": "STAT",
   "obnd": [
-   -52,
-   -69,
+   -53,
+   -72,
    0,
-   46,
-   63,
+   48,
+   64,
    6
   ]
  },
@@ -4287,11 +4323,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressTowerhallstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -126,
-   -266,
+   -247,
+   -196,
    0,
    253,
-   257,
+   254,
    2
   ]
  },
@@ -4355,6 +4391,18 @@
    47
   ]
  },
+ "ARGWfDressJars34": {
+  "model": "Argonia\\WovenFloating\\ARGWfDressJars34.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -59,
+   0,
+   31,
+   6,
+   58
+  ]
+ },
  "ARGWfDressBaskets33": {
   "model": "Argonia\\WovenFloating\\ARGWfDressBaskets33.nif",
   "sig": "STAT",
@@ -4371,11 +4419,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressBasketroomstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -199,
-   -211,
+   -196,
+   -152,
    0,
-   160,
-   183,
+   178,
+   190,
    2
   ]
  },
@@ -4385,10 +4433,46 @@
   "obnd": [
    -210,
    -209,
-   76,
+   73,
    210,
    211,
    103
+  ]
+ },
+ "ARGWfDressPearlBandB00": {
+  "model": "Argonia\\WovenFloating\\ARGWfDressPearlBandB00.nif",
+  "sig": "STAT",
+  "obnd": [
+   -205,
+   -205,
+   75,
+   205,
+   205,
+   102
+  ]
+ },
+ "ARGWfDressShellroompearls006": {
+  "model": "Argonia\\WovenFloating\\ARGWfDressShellroompearls006.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -31,
+   -28,
+   21,
+   31,
+   3
+  ]
+ },
+ "ARGWfDressShellroompearls131": {
+  "model": "Argonia\\WovenFloating\\ARGWfDressShellroompearls131.nif",
+  "sig": "STAT",
+  "obnd": [
+   -26,
+   -29,
+   -32,
+   25,
+   27,
+   3
   ]
  },
  "ARGWfDressClams03": {
@@ -4419,24 +4503,24 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressShells09.nif",
   "sig": "STAT",
   "obnd": [
-   0,
-   -37,
-   -1,
-   33,
-   37,
-   19
+   -3,
+   -53,
+   -4,
+   66,
+   53,
+   7
   ]
  },
  "ARGWfDressShells28": {
   "model": "Argonia\\WovenFloating\\ARGWfDressShells28.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
-   -40,
-   -1,
-   3,
-   36,
-   19
+   -71,
+   -56,
+   -4,
+   7,
+   50,
+   7
   ]
  },
  "ARGWfDressShellroompegs033": {

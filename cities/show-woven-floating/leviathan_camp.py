@@ -564,7 +564,7 @@ def hut_room():
         r.fur(f"bed{i+1}", P, ((.50, .34, .22), (.40, .24, .13))[i], i, .74, .92, h=.335, along=.46, over=.40)          # wool first, and a pelt across the feet
     for i, (a0, a1, k) in enumerate(((2.35, 1.75, "fish"), (1.55, .75, "herb"), (3.4, 2.6, "herb"))):
         L_.across(m, P, T, a0, a1, 2.12, k, 4+i, .34)
-    m.add(L_.scraped(P, .62, .86, 3), *L_.wall(T, 1.10, .1, .28))
+    r.apart("Frame", lambda: L_.scraped(P, .62, .86, 3), *L_.wall(T, 1.10, .1, .28))
     L_.on_wall(m, P, T, 2.42, 1.35, .55, .70, (.44, .30, .20), 3)
     r.smoke("pot-smoke", (0, .25, .42))
     r.stores(P, 1.98, 1.66, 2, 4)

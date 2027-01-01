@@ -357,7 +357,7 @@ def tower_hall():
     A_ = np.linspace(a1+.54, a1+4.2, 26)
     A.tufts(fr_, P, [W.spin(a_)*(T.radius(z1)-1.58)+Z*(z1-.10) for a_ in A_], [-W.spin(a_) for a_ in A_], .17, (.16, .34), 4, 14, (.74, .58, .36), .05)
     r.apart("GalleryFringe", lambda: fr_, (0, 0, 0))
-    for i, a_ in enumerate((a1+1.05, a1+1.85, a1+2.55, a1+3.45)):
+    for i, a_ in enumerate((a1+1.05, a1+1.85, a1+2.55)):
         m.add(F.strings(P, 4, .9, .6, 30+i, "shell" if i % 2 else "bone"), W.spin(a_)*(T.radius(z1)-1.50)+Z*(z1-.18), a_-TAU/4)
     boat_, p0 = A.boat(P, 2.5, .56, 5, age=.45), np.array([-1.15, 1.15, 3.95])
     m.add(boat_, p0, .55)
