@@ -251,7 +251,7 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
         def body(s, v, d=0.):
             s, v = np.asarray(s, float), np.asarray(v, float); e = .02; N = np.cross(np.asarray(f(s+e, v))-np.asarray(f(s-e, v)), np.asarray(f(s, v+e))-np.asarray(f(s, v-e))); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-12)
             return np.asarray(f(s, v))+N*(-1 if flip else 1)*np.asarray(d, float)[..., None]
-        k = dict(size=.62, flat=1., unlike=.34, gap=.040, deep=.045, proud=(-.026, -.014), dome=.06, lean=.010, moss=.5, earth=(.15, .125, .085), sides=10, pale=1.1) if mat == PAVE else dict(size=.37, flat=1.05, gap=.022, moss=.22, sides=11, unlike=.40)
+        k = dict(size=.62, flat=1., unlike=.34, gap=.040, deep=.062, proud=(-.026, -.014), dome=.06, lean=.010, moss=.5, earth=(.15, .125, .085), sides=10, pale=1.1) if mat == PAVE else dict(size=.37, flat=1.05, gap=.022, moss=.22, sides=11, unlike=.40)
         fieldwall.over(m, region, body, STONE, seed=seed, flip=flip, wrap=wrap, tint=(lambda P, s, v: tint(P, s, v)*np.asarray(col)) if tint is not None else None, **k)
         return
     if mat in (FIELD, ROCK) and near is not False and RELIEF:
