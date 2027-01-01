@@ -72,8 +72,8 @@ def cuts(R, L, long, jit=.18):
     n = max(1, round(L/long)); return [0.]+[L*(i+R.uniform(-jit, jit))/n for i in range(1, n)]+[L]
 
 
-def _blunt(S, T, n, turn=.62):
-    """Normals for a stone's faces that run round its small bevels, so that an edge reads as worn and a great face stays flat: each corner takes the faces within about fifty degrees of its own, each by its size."""
+def _blunt(S, T, n, turn=.48):
+    """Normals for a stone's faces that run round its small bevels, so that an edge reads as worn and a great face stays flat: each corner takes the faces within about sixty degrees of its own, each by its size."""
     a = np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1); N = np.empty((len(S), 3, 3))
     for i, c in enumerate(S):
         for j in range(3): v = T[i, j]; k = np.flatnonzero((np.abs(T-v).max(-1) < 1e-7).any(1) & (n @ n[i] > turn)); q = (n[k]*a[k, None]).sum(0); N[i, j] = q/np.linalg.norm(q)
@@ -88,7 +88,7 @@ def broken(m, at, size, A=None, R=None, mat=SLAB, tone=1., worn=.10, snaps=2):
         c = np.array(c, float); side = np.where([i >> k & 1 for k in range(3)], 1., -1.); p = c*(1-np.array([R.uniform(0, .26) for _ in range(3)]))
         for k in range(3): q = p.copy(); q[k] -= side[k]*(R.uniform(.30, .66) if i in gone_ else worn*R.uniform(.5, 1.5)); Q.append(q)
     Q = np.array(Q); Q[:, 2] -= Q[:, 2].min(); Q = Q*s; h = ConvexHull(Q); T = Q[h.simplices]; n = h.equations[:, :3]; turn = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*n).sum(1) < 0; T[turn] = T[turn][:, ::-1]; k = mesh.TILE.get(mat, 1.); o = np.array([R.random(), R.random()])
-    if max(s) > .42:                                            # a great one is seen close: its faces are broken again, and dip and swell
+    if max(s) > .34:                                            # a great one is seen close: its faces are broken again, and dip and swell
         A1, B1, C1 = T[:, 0], T[:, 1], T[:, 2]; big = np.linalg.norm(np.cross(B1-A1, C1-A1), axis=1) > .035*max(s)**2
         if big.any():
             o_ = R.uniform(0, 40); E = [np.stack([x[big] for x in q], 1) for a, b, c, in ((A1, B1, C1),) for q in ((a, (a+b)/2, (a+c)/2), ((a+b)/2, b, (b+c)/2), ((a+c)/2, (b+c)/2, c), ((a+b)/2, (b+c)/2, (a+c)/2))]; near_ = np.round(np.concatenate([(A1+B1)/2, (B1+C1)/2, (A1+C1)/2]), 5); own = {tuple(v) for v in np.round(np.concatenate([(A1[big]+B1[big])/2, (B1[big]+C1[big])/2, (A1[big]+C1[big])/2]), 5)}; cnt = {}

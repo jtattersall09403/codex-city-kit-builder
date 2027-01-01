@@ -25,18 +25,20 @@ def bleach(c, keep, seed):
     return field.mix(old, c*1.15, k)
 
 
-def mossed(q, much, seed):
-    """Moss in patches over a carved or dressed sheet: thickest in what lies deep, with a dark damp rim."""
-    c, h, s, m = q; n = c.shape[:2]; low = np.clip((np.median(h)-h)/(h.std()+1e-6)*.35+.5, 0, 1); k = field.ease(field.noise(seed, 3, 26, 1.3, shape=n)+.75*field.noise(seed+1, 24, 160, 1.1, shape=n)+.9*(low-.5), 1.5-2.*much, 2.5-2.*much)[..., None]; rim = np.clip(4*k*(1-k), 0, 1)
-    g = np.array([.215, .255, .085], 'f4')*np.clip(.7+.45*field.noise(seed+2, 60, 400, .8, shape=n), .35, 1.5)[..., None]; return (c*(1-.28*rim)*(1-k)+g*k).astype('f4'), (h+.004*k[..., 0]).astype('f4'), s, m
+def mossed(q, much, seed, runs=.0):
+    """Moss over a carved or dressed sheet: thickest in what lies deep, thin and broken at its edge, dull as old felt, with a damp stain round it. runs: how dark the rain has streaked it, down the sheet."""
+    c, h, s, m = q; n = c.shape[:2]; low = np.clip((np.median(h)-h)/(h.std()+1e-6)*.35+.5, 0, 1); f = field.noise(seed+2, 60, 400, .8, shape=n); soft = field.noise(seed, 3, 26, 1.3, shape=n)+.75*field.noise(seed+1, 24, 160, 1.1, shape=n)+.9*(low-.5)
+    k = (field.ease(soft+.55*f, 1.35-2.*much, 3.1-2.*much)*np.clip(.72+.45*f, .15, 1))[..., None]; damp = field.ease(soft, .6-2.*much, 2.4-2.*much)[..., None]
+    if runs: r = field.ease(field.noise(seed+5, 4, 90, 1.1, 9., n)+.5*field.noise(seed+6, 2, 12, 1.6, 2.5, n), -.1, 2.1)[..., None]; c = c*(1-runs*r*np.array([.80, .84, .92], 'f4'))
+    g = np.array([.118, .132, .060], 'f4')*np.clip(.85+.55*f+.25*soft, .35, 1.7)[..., None]; return (c*(1-.34*damp*np.array([.9, .8, 1.05], 'f4'))*(1-k)+g*k).astype('f4'), (h+.003*k[..., 0]).astype('f4'), s, m
 
 
 def own(name):
     """(colour, height, shine, metres[, alpha][, glow]) of one sheet."""
     if name in look.STONE: return masonry.stone(look.STONE[name])
-    if name == 'XanSlab': c, h, s, m = stone.slab(); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .28, 81)
+    if name == 'XanSlab': c, h, s, m = stone.slab(); return mossed((bleach(c, 0., 1)*1.03, h, s, m), .24, 81, .46)
     if name == 'XanDry': c, h, s, m = stone.slab(); return bleach(c, 0., 1)*np.array([1.06, 1.02, .96], 'f4'), h, s, m      # the same slab under a roof, where a fire is kept: no moss
-    if name == 'XanCarve': c, h, s, m = stone.hide(scale=(.1333, .1111), block=(1., .6667), worn=.6); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .50, 85)
+    if name == 'XanCarve': c, h, s, m = stone.hide(scale=(.1333, .1111), block=(1., .6667), worn=.6); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .46, 85, .35)
     if name == 'XanSnake': c, h, s, m = stone.hide(scale=(.1111, .0909), block=(1., 1.), worn=.12); return mossed((bleach(c, 0., 1)*.95, h*1.25, s, m), .20, 87)
     if name == 'XanRock': c, h, s, m = stone.rock(); return bleach(c, .5, 2), h, s, m
     if name == 'XanTrim': c, h, s, m = trim.trim(); return bleach(c, .75, 3), h*1.7, s, m

@@ -93,24 +93,6 @@
    "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
-   "id": "jar",
-   "piece": "tall jar",
-   "role": "store",
-   "put": {
-    "at": "chest",
-    "side": "left",
-    "gap": 0.15
-   },
-   "why": "lamp oil",
-   "pose": [
-    2.652,
-    -6.408,
-    1.29,
-    4.7124
-   ],
-   "form": "ware:OilJar"
-  },
-  {
    "id": "cargo-goods",
    "role": "goods",
    "put": {

@@ -6,12 +6,12 @@
   "idol-pit-11.jpg"
  ],
  "renders_sha": [
-  "56af908320964db944c3a1b4e3b268f004645e60be36fefc1f68d3dd8ab5950b",
-  "759e313f061218d92b752eaee45bcc727e95f7cd04d6850ed4d705f262326643"
+  "7956b669dfcd3edcaf6efe8c82b7120c3e04ae6799e0ba245773c53cf0a4f36c",
+  "b53463567e2b25c6317215710e36be352e6df82b2a091be33a020c0ed71b15a2"
  ],
  "whole": {
-  "says": "stone, beams and pillar are level or richer; the study room is much fuller: tools on the walls, stacked goods, a second bed, layered mats",
-  "score": 90
+  "says": "Pillar, ceiling, floor and niches are the equal of the study; the room reads emptier and barer, with wide blank wall and curtain where the study has a wall of gear, hung stores and a laden table",
+  "score": 91
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     4.5
    ],
    "render": 2,
-   "there": "beamed plank ceiling, rough wall, pillar head, tool board",
-   "says": "ours is richer in timber and wall relief",
+   "there": "Plank ceiling, timber joist, rough rock wall, tool board, pillar edge",
+   "says": "Ours is richer in ceiling and wall relief; tools are stand-ins",
    "score": 100
   },
   {
@@ -38,9 +38,9 @@
     3.9
    ],
    "render": 1,
-   "there": "beamed ceiling, rough wall, hung line of gourds and beads",
-   "says": "ours is richer in the ceiling",
-   "score": 100
+   "there": "Plank ceiling, round joists, rock wall, hung line",
+   "says": "Timber is richer; the ceiling has no soot or staining; hung goods are not counted",
+   "score": 98
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "stepped capital with glyph course, beams, curtain head, pillar binding",
-   "says": "capital is richer than the study; the binding under it is flat saw-edged plates where the study has thin real cord",
-   "score": 93
+   "there": "Stepped pillar capital with a carved glyph slab, rope binding, joists, curtain rail",
+   "says": "Ours carries more carving; the rope rings are stiffer than the tied cord",
+   "score": 100
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4.4
    ],
    "render": 2,
-   "there": "beamed ceiling, curtain rail, hung bundles, far capital",
-   "says": "level: ours is richer in the beams and the study is richer in nothing that is counted (the hung food is the game's own)",
-   "score": 100
+   "there": "Row of joists, curtain head, hung bundles, rock wall",
+   "says": "Joists and planks are as rich or richer; hung food not counted",
+   "score": 99
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "three stone shelves on corbels with pots and food, billets below",
-   "says": "shelves level; no peg rail beside them and the wall is emptier",
-   "score": 95
+   "there": "Three stone shelves on corbels full of vessels, over stacked dark blocks",
+   "says": "Shelves and corbels are level; goods are stand-ins; no pegged rail of gear beside them",
+   "score": 96
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.6
    ],
    "render": 1,
-   "there": "lamp niche, rope rail, table, stool, shelves",
-   "says": "the study wall is crowded edge to edge with tools, jars and stacked goods; ours has bare wall and floor between niche, table and shelves",
-   "score": 92
+   "there": "Shelves, stone-framed arched lamp niche, small table, rope hoops on a rail",
+   "says": "Niche is as well made; the corner is thinner, with no tool rail or tall jars",
+   "score": 95
   },
   {
    "square": "B3",
@@ -108,23 +108,23 @@
     6.6
    ],
    "render": 2,
-   "there": "far pillar, curtain, bed on a painted plinth, lamp niche",
-   "says": "pillar, niche and bed as rich; the binding reads as plates",
-   "score": 95
+   "there": "Pillar, curtain, painted bed platform, lit niche",
+   "says": "Pillar, niche and platform are level with the study",
+   "score": 98
   },
   {
    "square": "B4",
    "shows": "Arched lit niche with candles and lamp on rock wall (armour not counted)",
    "ours": [
-    8.6,
-    3,
-    10,
-    6.2
+    3.7,
+    3.3,
+    4.9,
+    5.2
    ],
    "render": 1,
-   "there": "framed niche with a dish on rough wall",
-   "says": "stone frame is solid work; the niche back is a flat bright patch of one texture with no rounded hollow like the study",
-   "score": 91
+   "there": "Arched lamp niche in a stone frame on the rock wall",
+   "says": "Depth and rock are level; the frame is plain blocks",
+   "score": 97
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     8.4
    ],
    "render": 1,
-   "there": "flagstones, patterned basket, sacks under the shelves",
-   "says": "the study has a fringed mat, pot and stacks here; ours floor is barer and the sack necks are paper fans",
-   "score": 90
+   "there": "Flagstones with mossed joints, basket, sacks by the wall",
+   "says": "Floor is level in joint and wear; mat and pots not counted",
+   "score": 96
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     7.8
    ],
    "render": 1,
-   "there": "table, stool, rush mat, billets, flagstones",
-   "says": "mat is a flat slab with a ruled edge; study mats are coarse and frayed and overlap",
-   "score": 92
+   "there": "Mat, small table, flagstones and a stack of dark square bars",
+   "says": "Flagstones are level; the stack of alike square-ended bars is far plainer than the dressed stone blocks of the study",
+   "score": 90
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "moulded pillar base, woven mats, flagstones",
-   "says": "base and floor level; mat flatter with no frayed fringe",
-   "score": 95
+   "there": "Moulded pillar base, flagstones, mats",
+   "says": "Base is level; flagstones have a little less broken edge and relief",
+   "score": 97
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     6.8
    ],
    "render": 2,
-   "there": "bed on painted plinth, curtain, mat",
-   "says": "plinth level; no rubble or timber post and the mat is flat",
-   "score": 93
+   "there": "Bed platform with painted band, mat, curtain foot",
+   "says": "Platform is as well made; no rubble or broken floor at its foot",
+   "score": 95
   }
  ],
- "whole_sha": "0b2c0a9524779032c6f66f121ab4dd1c9ec868b261aaee85a3af5ea50b28e58f"
+ "whole_sha": "dc5254bb89d3e98d98ee2cfd8ee55cda087f8a4a0eac38a3582668d97f693b38"
 }

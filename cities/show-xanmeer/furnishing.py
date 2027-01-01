@@ -335,3 +335,8 @@ gone('DiversCamp', 'star', 'net', 'tools', 'basket')
 full('WaterHall', 'star', 'free', 'green stone and gold, one lot to a star', 'ingot gold', 'glazed bowl', 'obsidian', 'bowl:2', 'coin', kind='offerings')
 gone('DiversCamp', 'wood'); ROOMS['DiversCamp']['left_free'] = FREE('A', ('n', "the divers' cloths dry here on the kit's own rail"), ('e', "the kit's own rail of tools hangs over the bench"), ('s', 'broken stone: the wall leans, and nobody hangs a thing on it'))
 gone('SleepersHouse', 'basket-2')
+full('CookEdge', 'dry-top', 'the cooks', 'roots, gourds and river fish laid out to dry', 'argonia mullet', 'food gourd', 'trama root', 'eelfin meat', 'garlic', 'argonia mullet', 'root', 'trogfish meat', 'food gourd', 'garlic', 'herb')
+full('CookEdge', 'sort-top', 'the cooks', 'mullet, split, and the knife that did it', 'argonia mullet', 'iron dagger', 'argonia mullet', 'eelfin meat', 'crab', 'argonia mullet', 'trogfish meat', 'food gourd')
+
+next(r for r in ROOMS['LampLanding']['things'] if r['id'] == 'jar')['put'].update(side='right')
+gone('LampLanding', 'jar')

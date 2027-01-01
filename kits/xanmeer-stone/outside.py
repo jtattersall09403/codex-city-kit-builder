@@ -282,7 +282,7 @@ def mooring(seed=1):
 
 def wall_creeper(L=3., h=2.4, seed=1, full=.8, long=False, stems=False, face=.24):
     """Green that hangs over a step's edge, on a run that starts at the origin and looks towards -y. A model of its own, laid on any tier. face: how far the wall stands out of the line at its head: .24 for a battered step, .10 for a quarry's."""
-    m = Mesh(); f = Face((0, -face, 0), (L, -face, 0), (0, -face, h), (L, -face, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1, deep=.5); climber.spill(m, f, .1, L-.1, c, drop=min(h*.92, 3.2) if long else min(h*.8, 1.9), back=.35 if face > .2 else .10, seed=seed)
+    m = Mesh(); f = Face((0, -face, 0), (L, -face, 0), (0, -face, h), (L, -face, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1, deep=.5); climber.spill(m, f, .1, L-.1, c, drop=min(h*.92, 3.2) if long else min(h*.8, 1.9), back=.35 if face > .2 else .10, seed=seed, cushion=face > .2)
     if stems:                                                   # and the old wood it hangs from, down the face
         from lite import grown
         G = grown.wall((0, -.10, 0), (1, 0, 0), (0, -1, 0)); g = np.random.default_rng(seed+3)
@@ -396,7 +396,7 @@ def _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u):
     Q = np.array([[P(X[i, j], Z[i, j], o+D[i, j]) for j in range(nx+1)] for i in range(nz+1)]); C = t*(1+.7*D+g.uniform(-.025, .025, D.shape)); m.grid('XanRock', Q, np.stack([(run+X)/1.9+u, Z/1.9+u], -1), C[..., None]*np.ones(3), smooth=True)
 
 
-def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
+def quarry(L=4*U, h=3.05, corner=None, wedges=False, seed=1):
     """A bench of a quarry: the living rock cut back in slabs, with the grooves of the picks, ledges where a block came away, and a row of wedge holes. Runs and corners as `tier`."""
     m = Mesh(); R = random.Random(f'quarry{L}{h}{corner}{seed}'); g = np.random.default_rng(seed*7+int(L*10)); path = [(0, 0), (L, 0)]+({'out': [(L, L)], 'in': [(L, -L)]}[corner] if corner else []); n = 4; Z = [0, h*.30, h*.62, h*.86, h]; run = 0.
     for i in range(len(path)-1):
@@ -442,7 +442,8 @@ def weeds(w=3., d=1.6, n=16, seed=1):
     """What comes up between flags that are walked on: low tufts of grass and rosettes, a hand high at most, in lines as the joints run. The origin is the middle. No solid."""
     m = Mesh(); g = np.random.default_rng(seed); F = look.REED
     for i in range(n):
-        x, y = g.uniform(-w/2, w/2), (round(g.uniform(-d/2, d/2)/.45)*.45+g.normal(0, .03)); flat = g.random() < .35; k = int(g.integers(6, 9)); tone = np.array((.42, .62, .20))*g.uniform(.65, 1.15)*(1, 1, g.uniform(.7, 1.4))
+        if i % 5 == 0: cx, cy = g.uniform(-w/2, w/2), g.uniform(-d/2, d/2)
+        x, y = cx+g.normal(0, .10), cy+g.normal(0, .035); flat = g.random() < .35; k = int(g.integers(5, 7)); tone = np.array((.34, .46, .18))*g.uniform(.65, 1.15)*(1, 1, g.uniform(.7, 1.4))
         for j in range(k):
             t = math.tau*j/k+g.normal(0, .3); l = g.uniform(.05, .10) if flat else g.uniform(.06, .17); o = np.array((math.cos(t), math.sin(t), 0)); c = np.array((x, y, 0))+o*.008
             pts = [c, c+o*l*.55+(0, 0, l*.35), c+o*l+(0, 0, l*.12)] if flat else [c, c+o*l*.22+(0, 0, l*.62), c+o*l*(.45+.3*g.random())+(0, 0, l*g.uniform(.75, 1.))]; craft.bent(m, pts, .016 if flat else .008, .003, F, 'thatch', col=tone*g.uniform(.8, 1.2))

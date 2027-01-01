@@ -88,7 +88,7 @@ def faces(w=1.24, h=1.0, n=5, seed=1, plate=True):
     """The faces of the old ones, green stone bedded in the back of a niche or in a wall, each on its own dark plate of slab with four bronze pins. Its foot is z 0, its back y 0. They are set in mortar: nobody takes one. plate=False: bedded in the stone itself, all of the old kind."""
     m = Mesh(); R = random.Random(f'faces{w}{n}{seed}'); K = ('old', 'scale', 'snake'); at = {1: [(0, .52, 1.25)], 3: [(-.33, .50, .95), (0, .58, 1.2), (.33, .50, .95)], 5: [(-.40, .28, .78), (-.40, .74, .84), (0, .54, 1.25), (.40, .28, .80), (.40, .74, .84)]}[n]
     for i, (x, z, k) in enumerate(at):
-        x, z = x*w, z*h; k *= min(w/1.24, h)*.98; e = .24*k; plate and block(m, (x, -.012, z-e), (1.84*e if K[((i+seed) % 3 if n > 1 else 0) if plate else 0] == 'old' else 1.5*e, .05, 2*e), None, .012, 'k', 'XanRock', .50, R, .03); laid(m, 'mask_'+K[((i+seed) % 3 if n > 1 else 0) if plate else 0], k, (x, -.034, z-.015*k), deep=1.45)
+        x, z = x*w, z*h; k *= min(w/1.24, h)*.98; e = .24*k; plate and block(m, (x, -.012, z-e), (1.84*e if K[(i*2+seed) % 3 if n > 1 else 0] == 'old' else 1.5*e, .05, 2*e), None, .012, 'k', 'XanRock', .50, R, .03); laid(m, 'mask_'+K[(i*2+seed) % 3 if n > 1 else 0], k, (x, -.034, z-.015*k), deep=1.45)
         for a in (-1, 1) if plate else ():
             for b in (-1, 1): block(m, (x+a*.64*e, -.045, z+b*.86*e-.012), (.024, .03, .024), None, .006, '', 'XanMetal', .7, R)
     return m
@@ -146,7 +146,8 @@ def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
             for g in (-1, 1):
                 X = lambda u: g*((w0+(w1-w0)*((u-(.36 if name == 'glyph' else -.02))/(.63 if name == 'glyph' else 1.02)))/2+o)*L; q = [(X(u0), -u0*L, z0*L), (X(u1), -u1*L, z0*L), (X(u1), -u1*L, z1*L), (X(u0), -u0*L, z1*L)]; b0, b1, t = look.BAND[name]; k = t/((z1-z0)*L)/4*(u1-u0)*L; uv = [(0, b0), (k, b0), (k, b1), (0, b1)]; q, uv = (q, uv) if g < 0 else ([q[1], q[0], q[3], q[2]], [uv[0], uv[1], uv[2], uv[3]]); n = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0])); q = q if n[0]*g > 0 else q[::-1]; m.quad('XanTrim', *q, uv if n[0]*g > 0 else uv[::-1], .95)
                 for zz, up in ((z0, -1), (z1, 1)): e = [(X(u0), -u0*L, zz*L), (X(u1), -u1*L, zz*L), (X(u1)-g*.03*L, -u1*L, zz*L), (X(u0)-g*.03*L, -u0*L, zz*L)]; n = np.cross(np.subtract(e[1], e[0]), np.subtract(e[2], e[0])); m.quad(SLAB, *(e if n[2]*up > 0 else e[::-1]), None, .9 if up > 0 else .5)
-    if way: w, z = way[0], .115*L; hull(m, [(x*(w/2+.1), -u*L, q*L) for x in (-1, 1) for u, t in ((0, .112), (1., .081)) for q in (0, t)]); m.solid((0, -.28*L, (z+way[1]+.62*L)/2), (.40*L, .56*L, .62*L-z-way[1])); [m.solid((s*(w/2+(.23*L-w/2)/2), -.33*L, .25*L), (.23*L-w/2, .5*L, .5*L)) for s in (-1, 1)]
+    if way: w, z = way[0], .115*L; hull(m, [(x*b*L, -u*L, q*L) for x in (-1, 1) for u, t, b in ((0, .110, .235), (.99, .080, .122)) for q in (0, t)]);      # the whole jaw bears, not its middle alone: one walks between the teeth
+    if way: m.solid((0, -.28*L, (z+way[1]+.62*L)/2), (.40*L, .56*L, .62*L-z-way[1])); [m.solid((s*(w/2+(.23*L-w/2)/2), -.33*L, .25*L), (.23*L-w/2, .5*L, .5*L)) for s in (-1, 1)]
     if not way: hull(m, [(x*L, -y*L, z*L) for x in (-.26, .26) for y, z in ((0, 0), (.95, 0), (0, .8), (.55, .8), (1., .6))])
     return weather(m, green=.40)
 
@@ -209,7 +210,7 @@ def idol(h=5.2, pose='knees', lean=0., roll=0.):
         for w_, d_, z_, h_, name in ((1.00, 1.04, 3.400, .180, 'fret'), (.82, .92, 3.578, .172, 'glyph'), (.60, .72, 3.748, .290, 'glyph')):
             block(m, (0, .14*k, z_*k), (w_*k, d_*k, h_*k), None, .016*k, '', R=R_, rough=.05, tone=R_.uniform(.84, .98)); e_ = .022*k; ring_(name, -w_*k/2+e_, w_*k/2-e_, .14*k-d_*k/2+e_, .14*k+d_*k/2-e_, z_*k+e_, (z_+h_)*k-e_, .0235*k)
         x0, y0, x1, y1 = look.PANEL['maze']; t_ = (3.748+.290)*k+.004; m.quad('XanRelief', (-.235*k, (.14-.29)*k, t_), (.235*k, (.14-.29)*k, t_), (.235*k, (.14+.29)*k, t_), (-.235*k, (.14+.29)*k, t_), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
-    block(m, (0, -.16*k, -.004*k), (2.15*k, 2.35*k, .285*k), None, .024*k, 'u', R=R_, rough=.04, tone=.94); ring_('glyph', -1.075*k+.02, 1.075*k-.02, (-.16-1.175)*k+.02, (-.16+1.175)*k-.02, .035*k, .240*k, .0225)
+    block(m, (0, -.16*k, -.004*k), (2.15*k, 2.35*k, .285*k), None, .024*k, '', R=R_, rough=.04, tone=.94); ring_('glyph', -1.075*k+.02, 1.075*k-.02, (-.16-1.175)*k+.02, (-.16+1.175)*k-.02, .035*k, .240*k, .0225)
     # the slab at its back is dressed stone too, with a guardian on the side nobody was meant to see and signs down its edges
     block(m, (0, .825*k, .27*k), (2.12*k, .41*k, 2.585*k), None, .022*k, 'd', R=R_, rough=.04, tone=.96); yb = (.825+.205)*k+.010
     for q_, (n_, xa, xb, za, zb) in enumerate((('serpent', -.50, .50, .62, 2.56), ('keeper', -.96, -.54, 1.62, 2.56), ('tree', .54, .96, 1.62, 2.56), ('tree', -.96, -.54, .62, 1.56), ('keeper', .54, .96, .62, 1.56))): x0, y0, x1, y1 = look.PANEL[n_]; m.quad('XanRelief', (xb*k, yb, za*k), (xa*k, yb, za*k), (xa*k, yb, zb*k), (xb*k, yb, zb*k), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)

@@ -7,22 +7,22 @@
   "crocodile-light-10.jpg"
  ],
  "renders_sha": [
-  "d5e397fe8e748d50f58b673c99cb14f56ddd632c1234a92647203d1aace0da6c",
-  "f4dfd2ef5e76a40f52cdad1320c4168ef15d679629fedc83eafc3decc1134307",
-  "32d2fc8da800b4c0763b607c136bf8019e2d540298b48091af7b5ac329054ec5",
-  "fd2627281008c33ce0f1f659070fc85235a2c75ffbd3e0f6eed14bec2bbd124a",
-  "fe79a12341918f91889342ec719e91380e89fc557df301b593ffe740a947d2d1"
+  "5c104af36462498bfa296fdb501ea1625546d1d9197351328fbc9c884d9110a8",
+  "edef3fa44e6157df4a4782b98d3c578c419ddeb5a54067a1daf271b8fc361eb6",
+  "8a7b3c5b78ce90efb187e936739cc811fd24632b2aa598da4b685a1fa6f99429",
+  "cb7656a9801adb59e13f22f1c528660b94a4dd090932d8fd2ece397216a46b0a",
+  "e90feab5999c1498511ac930e5b11642ab7576503eab0be45edcc546ba72f8f3"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 95,
-   "says": "carved head, teeth, stairs, moss and dock goods are as rich as the study"
+   "score": 91,
+   "says": "Great head with good scale and moss; teeth and mouth roof are smoother and more regular than the study"
   },
   {
    "render": 2,
-   "score": 96,
-   "says": "level with the study from the same water: head, ledges, boats and tower"
+   "score": 93,
+   "says": "Nearly level with the study; fewer goods and lanterns on the quay and a little less carved depth"
   },
   {
    "render": 3,
@@ -31,8 +31,8 @@
   },
   {
    "render": 4,
-   "score": 94,
-   "says": "head, friezes and planted quay level; the dock front and the turret are flatter and dimmer masonry"
+   "score": 89,
+   "says": "Strong outline and carved bands; the side is flatter, the teeth alike and the ledge sparse"
   },
   {
    "render": 5,
@@ -81,19 +81,22 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "stone post, upper and lower teeth, side wall of the jaw, barrel",
+   "shows": "Left of the open stone jaws: fangs, a post on the quay, goods behind",
    "wrong": [],
    "small": [
-    "lower teeth are identical smooth cones in a ruled row"
+    "the teeth are smooth cones with no root, chip or gum",
+    "the quay post is a plain square block with a cap"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "stair up to the fire bowl in the mouth, round tower, jars",
+   "shows": "Stair up into the mouth to the fire bowl, tower and jars to the right",
    "wrong": [],
    "small": [
-    "stand-in: flame is a flat shape"
+    "the roof of the mouth is a row of square bars with dark slits between them, their ends sticking out past the jaw",
+    "the teeth are alike smooth cones",
+    "stand-in: the jars are smooth"
    ]
   },
   {
@@ -179,16 +182,22 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "jaw side, turret, curved planted ledge",
+   "shows": "The head from the water: jaws, side tower, planted ledge and boat",
    "wrong": [],
-   "small": []
+   "small": [
+    "the block stack at the jaw hinge is plain boxes against the scaled stone",
+    "torn flat strips hang under the carved band on the snout"
+   ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "mouth, tower, landing stair, boats",
+   "shows": "Snout, stairs down to the water, tower, boats and quay goods",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: the boats are plain dark hulls",
+    "the quay has few goods and no lantern at the stair"
+   ]
   },
   {
    "render": 2,
@@ -207,14 +216,14 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "reflection in the water",
+   "shows": "Reflection of the head in the water",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "reflections in the water",
+   "shows": "Reflection of the stair and boat in the water",
    "wrong": [],
    "small": []
   },
@@ -369,11 +378,12 @@
   {
    "render": 4,
    "square": "B2",
-   "shows": "jaws, fire bowl, jars on the dock",
+   "shows": "Side view through the jaws to the fire, jars and stair rail at the left",
    "wrong": [],
    "small": [
-    "a thin pale line floats just above the flame",
-    "a smooth flat brown bank seen through the mouth"
+    "the teeth are flat alike blades",
+    "stand-in: the flame card shows a hard white line above it",
+    "the stair rail on the left reads as a loose beam leaning on nothing"
    ]
   },
   {
@@ -509,5 +519,5 @@
    "small": []
   }
  ],
- "enough": "Five pictures show the head from the front, both sides and behind, and the inside of the mouth, with the stairs, dock, quay and boats large."
+ "enough": "Five views show the crocodile light from the quay stair, the open water, inside the mouth, the side and behind, with its jaws, platform, towers, stairs and boats."
 }

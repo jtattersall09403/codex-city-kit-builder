@@ -46,9 +46,12 @@ def star_table(w=3.0, h=.34, basins=8, seed=1):
 
 
 def vakka(s=.30, seed=1):
-    """A vakka stone: a ball of clear stone that holds daylight, ground true, in a low carved cup that is part of what it stands on, fit to be guarded by four of `carved.rearing`. s: across the cup."""
+    """A vakka stone: a ball of clear stone that holds daylight, ground true, in a low carved cup that is part of what it stands on, the cup on a drum with a belt of signs. s: across the cup."""
     m = Mesh(); R = random.Random(f'vakka{s}{seed}'); m.lathe(SLAB, (0, 0, -.01), [(1.02*s, 0), (1.02*s, .07*s), (.90*s, .10*s), (.84*s, .22*s), (.90*s, .30*s), (.90*s, .38*s), (.76*s, .42*s), (.60*s, .36*s), (.50*s, .22*s)], 20, [.55, .85, .6, .9, .8, 1., 1., .7, .35], wraps=2); q = .60*s; c = np.array((0, 0, .36*s+q*.62))
     for i in range(12): t = math.tau*i/12; block(m, rot(t) @ np.array((.875*s, 0, .115*s)), (.05*s, .24*s, .10*s), rot(t), .012*s, '', R=R, tone=.95)      # a ring of beads round its waist
+    v0, v1, tall = look.BAND['glyph']; rr = 1.30*s; hh = .62*s; n_ = 20      # the drum under it, its foot at -hh
+    m.lathe(SLAB, (0, 0, -hh), [(1.42*s, 0), (1.42*s, .10*s), (1.32*s, .13*s), (1.28*s, .16*s), (1.28*s, .48*s), (1.34*s, .50*s), (1.34*s, .60*s), (1.24*s, .625*s), (.9*s, .63*s)], n_, [.5, .85, .8, .6, .6, .7, 1., 1., .8], wraps=3)
+    for i in range(n_): t0, t1 = math.tau*i/n_, math.tau*(i+1)/n_; k_ = tall/(.30*s)/4*math.tau*rr/n_; m.quad('XanTrim', *[(rr*math.cos(t), rr*math.sin(t), -hh+z_*s) for t, z_ in ((t0, .17), (t1, .17), (t1, .47), (t0, .47))], [(k_*i, v0), (k_*(i+1), v0), (k_*(i+1), v1), (k_*i, v1)], .95)
     V = np.linspace(-.9, math.pi/2, 13); T = np.linspace(0, math.tau, 25); D = lambda v: .52+.30*math.sin(v)+.10*math.cos(2*v); m.grid('XanGlow', [[c+q*np.array((math.cos(v)*math.cos(t), math.cos(v)*math.sin(t), math.sin(v))) for t in T] for v in V], [[(.30+.09*math.cos(v)*math.cos(t), .70+.09*math.cos(v)*math.sin(t)) for t in T] for v in V], np.array([[D(v)*np.array((1., .74, .40))*(1+.05*math.sin(3*t+4*v)) for t in T] for v in V]))
     m.solid((0, 0, c[2]), (1.2*q, 1.2*q, 1.9*q)); m.solid((0, 0, .18*s), (1.8*s, 1.8*s, .38*s)); return m
 
@@ -171,7 +174,7 @@ def rubble(w=3.4, d=2.4, h=.55, n=190, seed=1):
     from stones import noise
     m = Mesh(); R = random.Random(f'rubble{w}{d}{h}{seed}'); X, Y, Z, z = _mound(w, d, h, seed, max(.12, math.sqrt(w*d/1000)))
     q = np.stack([X, Y, 0*X+seed], -1); c = (.58+.20*noise(q, 2.).reshape(X.shape)+.24*noise(q, 11.).reshape(X.shape))[..., None]*np.array([.86, .82, .74]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X/1.1, Y/1.1], -1), np.clip(c, .1, 1), True)
-    for i in range(min(n, 64)):
+    for i in range(min(n, 40)):
         a, k = R.uniform(0, math.tau), R.random()**.6*.97; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .15+.42*R.random()**2.2*(1.1-.5*k); broken(m, (x, y, z(x, y)-s*.16), (s*R.uniform(.9, 1.7), s*R.uniform(.7, 1.1), s*R.uniform(.45, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), R, SLAB, R.uniform(.68, 1.08), snaps=R.randint(1, 3))
     hull(m, [(x*w/2, y*d/2, 0) for x in (-.8, .8) for y in (-.8, .8)]+[(x*w/2, y*d/2, h*.62) for x in (-.35, .35) for y in (-.35, .35)]); return weather(m, damp=.4, green=.06)
 
@@ -199,9 +202,24 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
         for g in (-1, 1): craft.member(m, (g*.385, -.52, .225), (g*.385, .60, .225), .055, .075, look.WOOD, 'beam0', seed=seed+g); [block(m, (g*.385, y, .255), (.05, .035, .09), None, .006, '', 'XanWood', .7, R) for y in (-.40, .05, .48)]      # the chocks it is wedged between
         from scipy.spatial import ConvexHull
         for y in (-.26, .22):                                   # two ropes over both stones, tight on every edge they cross, and down to the chocks
-            pp = np.concatenate([np.asarray(v) for v in pts_])[:, [0, 2]]; H_ = pp[ConvexHull(pp).vertices]; c_ = H_.mean(0); H_ = c_+(H_-c_)*(1+.006/np.linalg.norm(H_-c_, axis=1))[:, None]; H_ = H_[H_[:, 1] > .32]; H_ = H_[np.argsort(-np.arctan2(H_[:, 1]-.25, H_[:, 0]))]; craft.rope(m, [(-.395, y, .235), *[(x_, y, z_) for x_, z_ in H_], (.395, y, .235)], .013, look.REED, tail=False)
+            out = {1: [], -1: []}
+            for zz in np.linspace(.30, max(float(np.asarray(v)[:, 2].max()) for v in pts_)-.004, 15):
+                xs = [x_ for v in pts_ for P_ in (np.asarray(v)[:, [0, 2]],) for V_ in (P_[ConvexHull(P_).vertices],) for (xa, za), (xb, zb) in zip(V_, np.roll(V_, -1, 0)) if (za-zz)*(zb-zz) <= 0 and abs(zb-za) > 1e-6 for x_ in (xa+(xb-xa)*(zz-za)/(zb-za),)]
+                if xs: out[1].append((max(xs)+.008, zz)); out[-1].append((min(xs)-.008, zz))
+            top_ = out[1][-1][1]+.012; H_ = out[-1]+[(out[-1][-1][0]*.6, top_), (out[1][-1][0]*.6, top_)]+out[1][::-1]; craft.rope(m, [(-.395, y, .235), *[(x_, y+.012*math.sin(9*z_), z_) for x_, z_ in H_], (.395, y, .235)], .013, look.REED, sides=6, tail=False)
         g_ = np.random.default_rng(seed+3)
         for _ in range(70): x_, y_ = g_.uniform(-.46, .46), g_.uniform(-.72, .72); a_ = g_.uniform(0, 6.3); l_ = g_.uniform(.08, .2); craft.bent(m, [(x_, y_, .245), (x_+l_*.5*math.cos(a_), y_+l_*.5*math.sin(a_), .262), (x_+l_*math.cos(a_), y_+l_*math.sin(a_), .240)], .006, .004, look.REED, 'thatch', col=float(g_.uniform(.7, 1.15)))      # straw under the load
+    return m
+
+
+
+def saw_left(L=1.75, lean=.22, seed=1):
+    """The thieves' two-man saw, stood on its end against whatever they were cutting: its foot at the origin, it leans back towards +y."""
+    m = Mesh(); A = rot(0, 0, 0) @ np.array([[1, 0, 0], [0, math.cos(lean), math.sin(lean)], [0, -math.sin(lean), math.cos(lean)]]); q = lambda x, y, z: tuple(A @ np.array((x, y, z))); n = 26; Z = np.linspace(.12, L-.12, n+1)
+    for s in (-1, 1):
+        for a, b in zip(Z, Z[1:]):
+            w = lambda z: .085+.035*math.sin(math.pi*(z-.12)/(L-.24)); P = [q(-w(a), s*.004, a), q(w(a), s*.004, a), q(w(b), s*.004, b), q(-w(b), s*.004, b)]; m.quad('XanMetal', *(P if s < 0 else P[::-1]), None, .55); c = (a+b)/2; T = [q(w(a), s*.004, a), q(w(c)+.030, 0, c), q(w(b), s*.004, b)]; m.tris('XanMetal', [T if s < 0 else T[::-1]], [[(.1, .1), (.2, .15), (.1, .2)]], .8)
+    for z in (.06, L-.06): craft.member(m, q(-.19, 0, z), q(.19, 0, z), .042, .042, look.WOOD, 'beam0', seed=seed); craft.lashing(m, q(0, 0, z), (1, 0, 0), .05, .05, 3, .008, look.REED)
     return m
 
 
@@ -210,4 +228,4 @@ def saw(L=1.7, seed=1):
     m = Mesh(); block(m, (0, 0, 0), (L, .012, .16), None, .004, '', 'XanMetal', .8, random.Random(1)); [craft.member(m, (s*(L/2-.05), 0, .06), (s*(L/2-.05), 0, .52), .045, .045, look.WOOD, 'beam0') for s in (-1, 1)]; m.solid((0, 0, .1), (L, .05, .2)); return m
 
 
-PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, niche_god, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, saw, hoist, stele, rubble, scree)}
+PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, niche_god, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, saw, saw_left, hoist, stele, rubble, scree)}

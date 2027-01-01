@@ -9,59 +9,59 @@
   "drowned-temple-12.jpg"
  ],
  "renders_sha": [
-  "a33410c531150897e3a7aafda497c6e3cdbbcff3d5ad9806b2135a74ca68b40a",
-  "3b037fe8074c2f3a8c0c5a2650500cf3424f73254fdea727fc51774b3c4d751b",
-  "2bcbe2254cd8c5c593fb4ff374bc28f322d6a88b57efdb30aa221b8fc6571ebf",
-  "47019cb5a0f55f104072f3657e127fdb1f30416e17e9565b1f1f7b6b93c1b7ef",
-  "0784cf30ea65b03f58fe097dae9857ba9017d884e3d14eee42098129d4611d70",
-  "c6283765e508303b3f9e37bb31b959528440956e6335e59649bf3dcbe90b1fb8",
-  "265ee7b99ee52b25b5dc2c40d7801809fa39a16089e984e6b414740ce17de789"
+  "fb330bd5fcf7a39bda213122c98aea12dac3ed07ca9a1df115f2ff502c493c51",
+  "691c2fc2a40cd9b2ddaab0a8219dcfc04c997424c4d6ef07e3ff61563084dac3",
+  "fb9d8463a29a1c67a4264c7db0f028fe0460ce3a557e1fbdd195bb96de7bf03d",
+  "cf8ddc689bbcf4ff55b5b459268124360bee25f08344e2b2d7b8cffa28c6b1d3",
+  "3ce965fc11d293cae033f70cb99ecf05cd35c8dce5be5bb720e2b4157a5702d9",
+  "4e98c528e1b8af25dc55051671d6b1ded9caea9ae484bfb43c609d2712f03473",
+  "4fbf191701d47206bae45113d69ff5ae31fee2a5e60cf98ab46b915cf7a3d453"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 84,
-   "says": "stepped temple, fret terraces, serpent heads and broken core are strong; short in roots that grip, layered growth and age on the stone"
+   "score": 85,
+   "says": "massing and broken corner as rich; terraces carry one repeated fret, little staining, moss or hanging growth, roots thin and tidy"
   },
   {
    "render": 2,
-   "score": 86,
-   "says": "stair and heads rich; terraces repeat one fret, little moss streaking or growth in joints"
+   "score": 87,
+   "says": "fine stair and serpent heads; treads and tiers clean and even, few broken edges or stains"
   },
   {
    "render": 3,
-   "score": 80,
-   "says": "roots are a stiff lattice and the broken corner reads as stacked blocks"
+   "score": 85,
+   "says": "breach and roots good; roots stand off like tubes, carved detail one motif, little wear"
   },
   {
    "render": 4,
-   "score": 70,
-   "says": "bare even walls, plain hearth blocks and box lamps, blurred floor; little ruin or living layered on"
+   "score": 72,
+   "says": "camp is a box of large like blocks and a bare floor; walls carry only a few tools, little broken or grown"
   },
   {
    "render": 5,
-   "score": 80,
-   "says": "good stepped outline; one fret panel all round, stick roots, flat plant mats"
+   "score": 83,
+   "says": "rear is the same fret band repeated tier on tier; growth in flat tufts"
   },
   {
    "render": 6,
-   "score": 87,
-   "says": "gate with glyph lintel and reliefs is well made; ground round it is plain"
+   "score": 90,
+   "says": "gate and heads richly carved and mossed; pillar blocks plain with open slots"
   },
   {
    "render": 7,
-   "score": 85,
-   "says": "good cornice and frets; doorway and walls plain, no carving by the door, few signs of wear or growth beyond moss specks"
+   "score": 86,
+   "says": "frieze and door good; wall, roof crest and terrace are clean, little carving or growth"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "sky and a tree crown",
+   "shows": "tree branches and sky, palm tops",
    "wrong": [],
    "small": [
-    "stand-in: plant or tree looks flat and stiff"
+    "stand-in: tree trunks smooth cylinders, branches square-ended, leaves flat"
    ]
   },
   {
@@ -92,22 +92,21 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "stair slope with a serpent head, tree roots over broken blocks",
-   "wrong": [
-    "the great roots are a stiff lattice of smooth tubes standing off the stone, crossing like wire, tips ending in the air; nothing grips the masonry"
-   ],
-   "small": []
+   "shows": "jungle, stair slope, serpent head on a post, roots and fallen blocks",
+   "wrong": [],
+   "small": [
+    "stand-in: trees plain",
+    "roots stand off the masonry like pipes"
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "fret terraces, torn core with rubble, roots",
+   "shows": "fret terraces, torn core with rubble, roots, fallen blocks",
    "wrong": [
-    "the great roots are a stiff lattice of smooth tubes standing off the stone, crossing like wire, tips ending in the air; nothing grips the masonry"
+    "a double block hangs in the air over the rubble, resting only on a thin root"
    ],
-   "small": [
-    "broken courses step like stacked loose bricks"
-   ]
+   "small": []
   },
   {
    "render": 1,
@@ -128,14 +127,14 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "water and the foot of the platform",
+   "shows": "water with the foot of the ruin",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "water and broken blocks at the waterline",
+   "shows": "water and two half sunk blocks",
    "wrong": [],
    "small": []
   },
@@ -156,10 +155,10 @@
   {
    "render": 2,
    "square": "A1",
-   "shows": "sky and trees",
+   "shows": "tree crown",
    "wrong": [],
    "small": [
-    "stand-in: trees and plants"
+    "stand-in: tree trunks smooth cylinders, branches square-ended, leaves flat"
    ]
   },
   {
@@ -188,12 +187,11 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "tree on roots above rubble, fret terrace",
-   "wrong": [
-    "the great roots are a stiff lattice of smooth tubes standing off the stone, crossing like wire, tips ending in the air; nothing grips the masonry"
-   ],
+   "shows": "root trunk over broken courses, fret parapet, serpent head",
+   "wrong": [],
    "small": [
-    "stand-in: trunk is a smooth tapering pole"
+    "a loose pebble hangs among the roots",
+    "stand-in: trunk smooth"
    ]
   },
   {
@@ -222,10 +220,10 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "fallen blocks over the water",
+   "shows": "roots, fallen blocks and rubble at the waterline",
    "wrong": [],
    "small": [
-    "blocks at the water edge overhang dark gaps with little under them"
+    "a root lies as a sawn log across the blocks"
    ]
   },
   {
@@ -261,10 +259,10 @@
   {
    "render": 3,
    "square": "A2",
-   "shows": "top temple behind the tree",
+   "shows": "top shrine with fret frieze, stair, tree in front",
    "wrong": [],
    "small": [
-    "stand-in: trunk and branches are smooth poles"
+    "stand-in: tree trunks smooth cylinders, branches square-ended, leaves flat"
    ]
   },
   {
@@ -295,20 +293,20 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "tree and roots over broken terrace",
-   "wrong": [
-    "the great roots are a stiff lattice of smooth tubes standing off the stone, crossing like wire, tips ending in the air; nothing grips the masonry"
-   ],
-   "small": []
+   "shows": "strangler roots over fret panel and broken courses",
+   "wrong": [],
+   "small": [
+    "roots stand clear of the wall in even wavy tubes, one ends in a pale cut stub"
+   ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "broken terrace, rubble and stair flank",
-   "wrong": [],
-   "small": [
-    "free-standing stacks of offset blocks read as piled boxes"
-   ]
+   "shows": "stair with balustrades, broken corner, fallen double block on a root",
+   "wrong": [
+    "a double block hangs in the air over the rubble, resting only on a thin root"
+   ],
+   "small": []
   },
   {
    "render": 3,
@@ -327,23 +325,21 @@
   {
    "render": 3,
    "square": "C2",
-   "shows": "square quay block standing out in the water",
+   "shows": "sunk platform corner and root in water",
    "wrong": [],
-   "small": [
-    "quay block reads as a table on legs, thin slats over black slots"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "water and platform foot",
+   "shows": "fallen blocks in water",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "water and ledge foot",
+   "shows": "foot of a stair in water",
    "wrong": [],
    "small": []
   },
@@ -359,30 +355,30 @@
   {
    "render": 4,
    "square": "A2",
-   "shows": "wall top, carved wall lamp, ropes and tools on pegs",
-   "wrong": [
-    "the wall lamp is a small plain box on a stub stuck to the wall, unlit, reads as a bird box"
-   ],
-   "small": []
+   "shows": "camp back wall with rope coils and tools, broken wall head",
+   "wrong": [],
+   "small": [
+    "tools hang on tiny pegs with no rail and look stuck on",
+    "wall head stones are loose lumps on a ruled flat top"
+   ]
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "wall with broken coping above",
+   "shows": "plain coursed wall with broken top",
    "wrong": [],
    "small": [
-    "coping lumps sit on a ruler-straight wall top"
+    "one broad blank wall of like blocks",
+    "wall head stones sit loose on a ruled flat top"
    ]
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "corner of the camp walls with a second wall lamp",
-   "wrong": [
-    "the second wall lamp is a plain box jammed into the corner, passing close into the other wall, unlit"
-   ],
+   "shows": "corner where the side wall meets the back wall",
+   "wrong": [],
    "small": [
-    "side wall overlaps the back wall at the corner with a step at the top"
+    "side wall stands proud as a slab with courses that do not bond into the back wall"
    ]
   },
   {
@@ -433,23 +429,20 @@
   {
    "render": 4,
    "square": "C2",
-   "shows": "floor and hearth stones",
-   "wrong": [
-    "hearth curb is smooth chalk-white blocks like soap, unlike any stone round it, with gaps at the corners"
-   ],
+   "shows": "flagged floor, hearth kerb, pot over the fire",
+   "wrong": [],
    "small": [
-    "floor slabs are a soft smeared moss blur"
+    "stand-in: pot and rug plain, rug a flat pink sheet"
    ]
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "hearth with pot on a tripod over logs",
-   "wrong": [
-    "hearth curb is smooth chalk-white loose blocks like soap"
-   ],
+   "shows": "hearth with logs, pot, kerb stones",
+   "wrong": [],
    "small": [
-    "stand-in: pot is a faceted drum"
+    "stand-in: pot plain",
+    "kerb stones soft and featureless"
    ]
   },
   {
@@ -472,17 +465,19 @@
   {
    "render": 5,
    "square": "A2",
-   "shows": "top shrine behind a tree",
+   "shows": "top shrine and terrace behind a tree",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: leaves flat"
+   ]
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "top shrine and tree",
+   "shows": "top shrine with painted frieze, tree",
    "wrong": [],
    "small": [
-    "stand-in: tree leaves flat"
+    "stand-in: leaves flat"
    ]
   },
   {
@@ -504,21 +499,20 @@
   {
    "render": 5,
    "square": "B2",
-   "shows": "three fret terraces with trailing plants",
+   "shows": "rear terraces with fret panels and hanging green",
    "wrong": [],
    "small": [
-    "one fret panel repeats all round with little variation",
-    "stand-in: plant clumps lie as flat mats"
+    "the same fret panel repeats all round each tier"
    ]
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "dead root mass on the terraces, collapsed corner",
-   "wrong": [
-    "on this side the roots are black bare sticks dangling down the terrace face, standing on their tips like stilts, not grown into it"
-   ],
-   "small": []
+   "shows": "terraces, strangler root, broken corner",
+   "wrong": [],
+   "small": [
+    "fret panels repeat"
+   ]
   },
   {
    "render": 5,
@@ -614,9 +608,11 @@
   {
    "render": 6,
    "square": "B3",
-   "shows": "gate piers with serpent relief, temple beyond",
+   "shows": "gate pillar with serpent panel, view to the temple",
    "wrong": [],
-   "small": []
+   "small": [
+    "open slots between the pillar blocks"
+   ]
   },
   {
    "render": 6,
@@ -721,9 +717,11 @@
   {
    "render": 7,
    "square": "B4",
-   "shows": "temple corner and trees",
+   "shows": "shrine corner, terrace walk, trees",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: tree trunks smooth cylinders, branches square-ended, leaves flat"
+   ]
   },
   {
    "render": 7,
@@ -753,12 +751,12 @@
   {
    "render": 7,
    "square": "C4",
-   "shows": "coping and terrace flags",
+   "shows": "terrace floor and coping stones",
    "wrong": [],
    "small": [
-    "open wedge gap between coping blocks"
+    "a V shaped gap between two coping stones at the edge"
    ]
   }
  ],
- "enough": "Seven views show the temple from three sides and the rear, the divers' camp, the gate and the top shrine: strong stepped stonework, stiff roots, a bare camp."
+ "enough": "Front, both front corners, the back, the land gate, the top shrine and the divers' camp inside show every face of the temple and each built thing large."
 }

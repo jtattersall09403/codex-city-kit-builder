@@ -8,13 +8,13 @@
   "drowned-temple-12.jpg"
  ],
  "renders_sha": [
-  "a33410c531150897e3a7aafda497c6e3cdbbcff3d5ad9806b2135a74ca68b40a",
-  "3b037fe8074c2f3a8c0c5a2650500cf3424f73254fdea727fc51774b3c4d751b",
-  "0784cf30ea65b03f58fe097dae9857ba9017d884e3d14eee42098129d4611d70",
-  "265ee7b99ee52b25b5dc2c40d7801809fa39a16089e984e6b414740ce17de789"
+  "fb330bd5fcf7a39bda213122c98aea12dac3ed07ca9a1df115f2ff502c493c51",
+  "691c2fc2a40cd9b2ddaab0a8219dcfc04c997424c4d6ef07e3ff61563084dac3",
+  "3ce965fc11d293cae033f70cb99ecf05cd35c8dce5be5bb720e2b4157a5702d9",
+  "4fbf191701d47206bae45113d69ff5ae31fee2a5e60cf98ab46b915cf7a3d453"
  ],
  "whole": {
-  "says": "Ours has the outline, stair, heads, frets and broken corner; short in roots that grip the stone, moss streaking and age, growth layered over the tiers.",
+  "says": "massing, stair, heads and breach nearly the study; one fret repeated, roots thin, stone clean and dry with little stain, moss, vines or wear",
   "score": 87
  },
  "squares": [
@@ -23,8 +23,8 @@
    "shows": "canopy of a great tree with hanging moss over misty jungle; nothing built",
    "ours": null,
    "render": 1,
-   "there": "nothing built",
-   "says": "Only the game's tree and mist; not counted.",
+   "there": "none",
+   "says": "not counted: free-standing jungle tree and mist",
    "score": null
   },
   {
@@ -37,8 +37,8 @@
     5.4
    ],
    "render": 2,
-   "there": "top shrine, fret cornice, upper stair and balustrades",
-   "says": "Ours cornice and stair are rich; study carves the upper tier faces and has more worn, broken edges.",
+   "there": "top shrine with fret friezes, doorway, stair and balustrades",
+   "says": "frieze, cornice and stair as rich; carved band is small and one motif, upper tiers lack the moulded, glyph-carved blocks",
    "score": 92
   },
   {
@@ -51,8 +51,8 @@
     5.4
    ],
    "render": 2,
-   "there": "stair, balustrade and fret terrace tiers",
-   "says": "Ours terraces and frets are deeper than the study corner; plainer in wear.",
+   "there": "stair balustrade and fret terraces with hanging green",
+   "says": "built corner is at least as rich in depth and growth; jungle not counted",
    "score": 96
   },
   {
@@ -60,8 +60,8 @@
    "shows": "jungle and hanging moss; only the roof edge of the small house, which is left out on purpose",
    "ours": null,
    "render": 1,
-   "there": "jungle and a left-out roof edge",
-   "says": "Not counted.",
+   "there": "none",
+   "says": "not counted: jungle and moss; house roof edge left out on purpose",
    "score": null
   },
   {
@@ -74,9 +74,9 @@
     7.0
    ],
    "render": 1,
-   "there": "balustrade with serpent heads, broken base, tree roots",
-   "says": "Study roots grip and split masonry with dense fine roots and moss; ours roots are a smooth stiff lattice standing off the stone.",
-   "score": 78
+   "there": "stair slope, serpent head, roots over broken masonry, fallen blocks",
+   "says": "serpent and courses level; roots are thin bare tubes beside a thick matted mass, masonry break is shallow, little moss or wet stain",
+   "score": 87
   },
   {
    "square": "B2",
@@ -88,8 +88,8 @@
     7.0
    ],
    "render": 1,
-   "there": "broken fret terraces, rubble core, serpent head",
-   "says": "Ours core and head are strong; broken courses step like stacked bricks, no roots in the break, less staining and fine carving.",
+   "there": "broken fret terrace, rubble core, fallen blocks, serpent head, stair",
+   "says": "breach is full and head rich; one fret motif, no moulded ledges or carved panels below, stone evenly clean, a block hangs on a root",
    "score": 86
   },
   {
@@ -102,17 +102,17 @@
     8.6
    ],
    "render": 2,
-   "there": "great stair, serpent heads, terraces",
-   "says": "Level or richer in the heads and terraces; steps a little clean and even.",
-   "score": 95
+   "there": "long stair, two serpent heads, tiers",
+   "says": "stair and heads as rich; treads crisper with less wear and dark stain, side terraces repeat the fret",
+   "score": 93
   },
   {
    "square": "B4",
    "shows": "the small house with its own stair, red painted joints: left out on purpose, ours is a ruined camp",
    "ours": null,
    "render": 1,
-   "there": "left-out house",
-   "says": "Left out on purpose.",
+   "there": "none",
+   "says": "not counted: small house left out on purpose",
    "score": null
   },
   {
@@ -125,9 +125,9 @@
     7.6
    ],
    "render": 1,
-   "there": "fallen blocks, bare root, ledge at the water",
-   "says": "Ours has blocks and a fret plinth; no root on the blocks, blocks plain and alike, little algae staining.",
-   "score": 82
+   "there": "fallen blocks and root at the waterline",
+   "says": "blocks and roots as full; cubes are smooth and alike with soft edges, little breakage or wet line; underwater not counted",
+   "score": 89
   },
   {
    "square": "C2",
@@ -139,8 +139,8 @@
     7.6
    ],
    "render": 1,
-   "there": "ledge walk at the wall foot with fallen blocks",
-   "says": "Ours ledge and blocks are as full; less slime and wear at the waterline.",
+   "there": "broken courses, framed plinth and rubble at the water",
+   "says": "richer in parts than the study ledge; ledge has no worn slab edge or algae line",
    "score": 92
   },
   {
@@ -153,19 +153,19 @@
     9.8
    ],
    "render": 2,
-   "there": "stair and balustrades into water",
-   "says": "Above water level with the study; underwater not counted.",
-   "score": 93
+   "there": "stair and balustrades entering the water",
+   "says": "steps sound and mossed; balustrades are plain smooth slabs, no algae line or broken edge; underwater not counted",
+   "score": 90
   },
   {
    "square": "C4",
    "shows": "open water with reflections and a sliver of muddy bank",
    "ours": null,
    "render": 1,
-   "there": "open water and bank",
-   "says": "Water; not counted.",
+   "there": "none",
+   "says": "not counted: water and bank",
    "score": null
   }
  ],
- "whole_sha": "4301ed2aba22b98d5efd3de1b301bd6fc227291e10310b52ed9b824af0399040"
+ "whole_sha": "65c5465ce6d9ebdfdc39ad88ff31868d5e2993f39e10534cac9d2474da8c9d9d"
 }

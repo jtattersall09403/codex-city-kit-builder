@@ -6,12 +6,12 @@
   "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "5ae94e30e7b321a3a89f77b126413de120cbe22fb296a333c08222efe4aa9d97",
-  "3f265c359e0f66bbb603a954ff92ec93d4c2a95759c1363974b7f346050fee29"
+  "52e69231f5b54653ad8c390006fa47cf144682623a589aaca9b0c04fbcdf712d",
+  "850c414bbdad5d342ba2978709cb421852920babae16e392a8308d8d2dd1b00b"
  ],
  "whole": {
-  "says": "stonework and frieze are level; the study is fuller (netted load on the hoist, crowded table and corner, cloth on the bench) and its floor has more relief",
-  "score": 91
+  "says": "Ours is as rich in stone, frieze, timber and fire; the study is more crowded and irregular along the far wall and has the loaded net over the hatch at its centre, which this view shows only as a bare pulley",
+  "score": 92
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.5
    ],
    "render": 2,
-   "there": "lantern on a bracket, carved step frieze, blocks",
-   "says": "the study frieze has deeper framed glyphs with colour; ours in this view is a pale shallow step band",
-   "score": 90
+   "there": "Hanging lantern, carved stepped frieze, stone beams and ashlar",
+   "says": "Ours is deeper in the ceiling; the frieze is a repeated step with less colour than the painted glyphs; lantern is a stand-in",
+   "score": 96
   },
   {
    "square": "A2",
@@ -38,8 +38,8 @@
     3.6
    ],
    "render": 1,
-   "there": "hoist pulley and timber, glyph frieze, lantern, gourd line",
-   "says": "ours is richer: ceiling beams, lashing, gourds",
+   "there": "Glyph frieze, slab ceiling, beams, hoist block, niche lintel",
+   "says": "Ours is richer in beams and ceiling joints",
    "score": 100
   },
   {
@@ -52,9 +52,9 @@
     2.8
    ],
    "render": 1,
-   "there": "pulley on a lashed beam, slab ceiling, frieze",
-   "says": "beams and lashing are richer, but no rope runs through the pulley and there is no shaft above it",
-   "score": 90
+   "there": "Hoist block lashed to a timber beam, stone beams, frieze",
+   "says": "Timber and lashing are richer, but the pulley carries no rope and there is no opening above it",
+   "score": 92
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "glyph frieze and large wall blocks",
-   "says": "level; ours has straight grout lines through the frieze",
-   "score": 97
+   "there": "Glyph frieze with colour, slab ceiling, large blocks",
+   "says": "Level in depth, colour and wear",
+   "score": 100
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "niche, table, stool, casks, rope coils",
-   "says": "the study corner is heaped with a net and straw crate and a laid table; ours is thinly laid with bare floor under the table",
-   "score": 91
+   "there": "Ashlar wall, carved niche, table, barrels, stool, hoops",
+   "says": "Wall and niche are richer; table wares are stand-ins; the corner has no heaped net or straw crate and reads more orderly and thinner",
+   "score": 94
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.3
    ],
    "render": 1,
-   "there": "niche, table, tool board, hook rail, gourds",
-   "says": "the study corner is fuller in depth: racked casks, hanging cloth and blades, hammock; ours wall right of the niche is thin",
-   "score": 90
+   "there": "Carved niche with table, peg board, hung gourds, barrels and bales",
+   "says": "Niche and hung line are as rich; what stands in it and on the floor is not counted",
+   "score": 96
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     8.1
    ],
    "render": 1,
-   "there": "bales and sacks along the stone bench by the bowl",
-   "says": "no netted load hangs over the hatch in this room and no cloth lies on the bench; sack necks are paper fans",
-   "score": 86
+   "there": "Stone bench with sacks and tied bales against the ashlar wall, fire bowl",
+   "says": "Bench and wall are level; the goods are regular rows",
+   "score": 97
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     9.6
    ],
    "render": 1,
-   "there": "fire bowl on a carved pedestal against blocks",
-   "says": "ours is as rich or richer in the pedestal",
+   "there": "Fire bowl on a carved pedestal against wall and bench",
+   "says": "Ours pedestal is richer than the plain block",
    "score": 100
   },
   {
@@ -131,14 +131,14 @@
    "shows": "roped bale, coil of rope, crate, net, flagstones",
    "ours": [
     0,
-    6.4,
+    6.6,
     3,
     10
    ],
-   "render": 1,
-   "there": "woven bales, grain crate, flagstones",
-   "says": "as full and as well made",
-   "score": 97
+   "render": 2,
+   "there": "Mossed flagstones with deep joints below the stair (second render)",
+   "says": "Joints are level; the slab faces are flatter with less broken relief than the study",
+   "score": 94
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "hatch kerb, mat, flagstones, view below",
-   "says": "kerb and view below are rich; floor stones level",
-   "score": 97
+   "there": "Hatch curb with moss, flagstones, mat",
+   "says": "Curb is as well made and lined with stone below",
+   "score": 96
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "hatch kerb, sacks, flagstones",
-   "says": "the study floor has worn relief and uneven stone faces; ours floor is flatter with a uniform moss speckle",
-   "score": 91
+   "there": "Hatch curb, flagstones, sacks",
+   "says": "Curb is level; the flagstones are smoother, with soft speckled moss and less worn edge and relief",
+   "score": 93
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "flagstones beside the kerb and pedestal",
-   "says": "study stones have more relief and edge wear; ours are flat faces with even moss",
-   "score": 91
+   "there": "Flagstones, curb corner and pedestal steps",
+   "says": "Bed and cask are stand-ins; the floor is flatter and blurrier close up than the study",
+   "score": 93
   }
  ],
- "whole_sha": "a125295e82149d31f6b2b9fd53d095a4d55de7ed32a8bd0b26613434b1bbdd52"
+ "whole_sha": "ea0b0eda0a5c1085e771558e55e495f516cc82019bb74fc0b0fcc19e65c64b2a"
 }

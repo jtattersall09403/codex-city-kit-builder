@@ -178,12 +178,14 @@ def _hang(m, look, g, s, h, L, a, r, d, holes=(), n=4):
     t = np.linspace(0, 1, n+1); sway = r.normal(0, .10); _trail(m, look, g(s+sway*t**1.5, np.maximum(h-L*t, .12), d*(.35+1.5*t*(1-t)*1.6+.25*t)), r.uniform(.22, .30)*look.size**.5, a, r.uniform(.62, 1.), int(r.integers(2)), r.random() < .5)
 
 
-def spill(m, face, s0, s1, look, drop=1.6, back=.3, seed=1, rise=.16, holes=(), over=0.):
+def spill(m, face, s0, s1, look, drop=1.6, back=.3, seed=1, rise=.16, holes=(), over=0., cushion=True):
     """Green that grows behind a wall's top and falls over it: a cushion along the coping, then shoots of uneven length. `over` is how
-    far the coping stands out from the face and `back` how far behind it the plants root. The face's top is the coping's."""
+    far the coping stands out from the face and `back` how far behind it the plants root. The face's top is the coping's.
+    cushion=False: shoots alone, for an edge people walk along or one seen from above."""
     r = np.random.default_rng(seed); W = s1-s0; g = lambda s, h, d: face.at(np.clip(s, .03, face.L-.03), h, d); a = (face.at(1., 0)-face.at(0., 0)); a /= np.linalg.norm(a); n = face.out; H = face.H; k = look.size
     env = lambda s: .35+.65*math.sin(math.pi*np.clip((s-s0)/W, 0, 1))**.6; wave = [(r.uniform(s0, s1), r.uniform(.25, .6), r.uniform(.5, 1.)) for _ in range(2+int(W))]; long = lambda s: max(math.exp(-((s-x)/q)**2)*z for x, q, z in wave)*env(s)
     for s in np.arange(s0+.1, s1, .30*k):              # the cushion: one patch lying back over the coping, one standing, one falling
+        if not cushion: break
         s = s+r.normal(0, .06); e = env(s); w, t = r.uniform(.5, .7)*k, r.uniform(.6, .8)*k
         for d, h, tip, q, col in ((-back*.55, H+rise*.35*e, -72, 1., .75), (.02, H+rise*e, -28, .85, 1.), (over+.07, H-.18, 14, .95, .72), (over+.16*look.deep, H-.10, 40, .7, 1.)):
             if r.random() > .92*look.full: continue

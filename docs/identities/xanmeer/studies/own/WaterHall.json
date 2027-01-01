@@ -8,43 +8,43 @@
   "drowned-temple-15.jpg"
  ],
  "renders_sha": [
-  "b7a327d412fff6197dcc08de6b484cf4a14a1587b6c3447c3c3796d242e0f347",
-  "2db4aacb1a788b920877a7bdba6ca5157d8f02886c5997a83ea422d2b1511bb4",
-  "e8f923c0dfbd768ce4b92db16ee2194170454bc1877d33f18cf3bb5c0bb31d1f",
-  "2266b36f40584e8f0c680e46af0b607ce8ee9dafdf1919035e4e879cc5051fd2",
-  "22e07a06ab441505494fa6a5f6a35133b67bb898e8ad13307afc835f7ac3b422",
-  "c43b939c955c2a4fa36fa9bafb2a266673e64078743a54599b638a43cb2535d3"
+  "cbd304729c5f7953c119009ad734405d39cf94998fad7fa4d07cf5eda61790e3",
+  "92626b1dc608d9009edce1e954f200d9b56beca80fff307af188c1cf116e6ee2",
+  "dea064fd647e0a21f63cfa414122ad430ecb83691399599b001573b8614fc980",
+  "e9dbf1ede9af838fed413ec72bea607efd61e3293d769ca4201acfff349feb25",
+  "ed55dc707bc4ef4b1b5980dda6e519dba374edfc596f01e018b4ef0be759762f",
+  "86c2183c814eab5090728f45f256f36c86aa63d11dc551f71ea6d316329bd99b"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 87,
-   "says": "rich hall: serpent columns, disc, corbels, carved copings; short in roots and growth breaking the stone, one plain straight stair, thinner wear and depth than the study"
+   "score": 91,
+   "says": "carving, vault and parapet nearly level with the study; ledges barer, roots weak, wall bays above the columns plainer"
   },
   {
    "render": 2,
-   "score": 86,
-   "says": "strong scaled coils and relief; short in goods on the ledges and growth; hanging moss flat"
+   "score": 89,
+   "says": "coils and aisle rich; vault beams repeat, aisle floor and jambs plain, little laid about"
   },
   {
    "render": 3,
-   "score": 85,
-   "says": "as the hall view, but the end wall is flat coursed block with little relief between its two niches"
+   "score": 90,
+   "says": "rich columns and stair; end wall is a broad field of the same blocks with two small niches and a door"
   },
   {
    "render": 4,
-   "score": 77,
-   "says": "good floor and fret band but broad bare walls, sparse dressing, identical urns, plain lamp slab"
+   "score": 78,
+   "says": "inner room is large plain block walls and wide bare floor round one slab; niches small, few things"
   },
   {
    "render": 5,
-   "score": 79,
-   "says": "fine door slab and lintel; otherwise bare block wall and flags with little on them, no roots or damage"
+   "score": 82,
+   "says": "door and wall well made; long run of blank coursing and bare floor, nothing grown or laid there"
   },
   {
    "render": 6,
    "score": 81,
-   "says": "more in it: shelf, recesses, mat, candles; still shallow relief on walls, little layering or growth"
+   "says": "shelves and recesses help, but floor is wide and bare and the serpent necks and mat look placed, not built"
   }
  ],
  "squares": [
@@ -65,78 +65,83 @@
   {
    "render": 1,
    "square": "A3",
-   "shows": "corbel courses, glyph band and column capitals",
+   "shows": "corbel courses, glyph band, column capitals, serpent heads, end wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "courses are long plain square-ended beams repeated"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "column capital, serpent head, glyph band and wall",
+   "shows": "column capital, glyph and fret bands, rearing serpent, block wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "lit niche with candle, great urn, serpent column",
+   "shows": "coiled serpent columns, lit niche with lamp, urn",
    "wrong": [],
    "small": [
-    "stand-in: urn is a smooth banded red body"
+    "stand-in: urn is a smooth-sided plain body"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "serpent columns, side niche with idol, sun disc, altar and stair",
+   "shows": "coiled columns, niche with idol, sun disc, altar, stair, parapet",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: urn is a smooth-sided plain body"
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "sun disc, niche, urns, serpent columns, stair and parapet",
+   "shows": "sun disc, niche, serpent columns, stair, parapet over the pool",
    "wrong": [],
    "small": [
-    "stand-in: urns all one shape and colour"
+    "roots under the ledge are thin dark strands"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "serpent column, side doorway with roots, urn",
+   "shows": "serpent coil on square column, niches, wall blocks, urn, parapet",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: urn is a smooth-sided plain body"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "parapet copings, carved corner pedestal, net-like moss below",
+   "shows": "parapet slabs, carved serpent post, dark hollow under the ledge",
    "wrong": [],
    "small": [
-    "hanging moss or net below the coping reads as a thin flat sheet"
+    "hanging rootlets read as black wire scratches",
+    "coping slabs sit askew with wide gaps"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "pedestal, glyph coping, pool with sunk stair",
+   "shows": "carved post, glyph kerb, drowned stair and floor in the pool",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "pool, sunk stair and glyph coping",
+   "shows": "drowned stair, pool, glyph kerb",
    "wrong": [],
-   "small": [
-    "pale smear across the water surface"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "carved pedestal and coping over a low opening at the water",
+   "shows": "carved post, glyph kerb, low drowned doorway",
    "wrong": [],
    "small": []
   },
@@ -159,25 +164,29 @@
   {
    "render": 2,
    "square": "A3",
-   "shows": "corbel ceiling, glyph band, column capitals with cobras",
+   "shows": "corbel vault, glyph band, capitals, serpent heads, near coil",
    "wrong": [],
-   "small": []
+   "small": [
+    "vault beams plain and repeated"
+   ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "glyph band, cobra columns, root down the wall",
+   "shows": "capitals, glyph band, serpent heads, great root down the wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "root is a smooth bare loop, stiff as pipe"
+   ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "side aisle with door frames, jars, flags",
+   "shows": "side aisle with door frames, flagged floor, urns, coils",
    "wrong": [],
    "small": [
-    "stand-in: jar is a smooth banded lathe shape",
-    "aisle flags stretch into plank-like strips at this angle"
+    "stand-in: urns plain",
+    "near door jambs are broad flat slabs"
    ]
   },
   {
@@ -193,18 +202,20 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "stair into the pool, niches, urns, serpent columns",
+   "shows": "stair into pool, parapet, niches with idols, coiled columns, urns",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: urn is a smooth-sided plain body"
+   ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "root-filled niche between serpent columns, moss fringe under the parapet",
-   "wrong": [
-    "the moss hanging under the parapet is flat pale see-through cards with ragged cut edges, clearly stuck on the stone"
-   ],
-   "small": []
+   "shows": "two coiled columns, roots through parapet, niche with idol, lamp glow",
+   "wrong": [],
+   "small": [
+    "roots read as twisted brown cables, lamp half hidden behind them"
+   ]
   },
   {
    "render": 2,
@@ -234,10 +245,10 @@
   {
    "render": 2,
    "square": "C4",
-   "shows": "pool water and the drowned wall under a dark ledge",
+   "shows": "pool with drowned wall courses, mossy ledge, low doorway",
    "wrong": [],
    "small": [
-    "foreground ledge top is a smeared, blurred brown surface"
+    "near ledge is a smooth blurred slab"
    ]
   },
   {
@@ -273,67 +284,69 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "great urn wedged between two serpent columns",
+   "shows": "serpent coils close up on two columns, urn between",
    "wrong": [],
    "small": [
-    "urn is crammed into the gap, coil all but touching it; no one would stand a jar there"
+    "stand-in: urn is a smooth-sided plain body",
+    "coils cross with hard seams, body passes into the shaft"
    ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "serpent columns, niche, door and brazier above the stair",
+   "shows": "coiled columns, niche with idol, brazier, dark door, stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "stair, brazier, niche, serpent columns",
+   "shows": "brazier, niche, stair, coiled columns, parapet",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "serpent column, lit wall, urn on the walk",
+   "shows": "serpent coil on column, lit wall, niche frames, urn",
    "wrong": [],
    "small": [
-    "stand-in: urn smooth"
+    "tail of the coil ends in a blunt disc on the column face",
+    "stand-in: urn is a smooth-sided plain body"
    ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "parapet copings, pedestal base and urn below",
-   "wrong": [],
+   "shows": "parapet coping at the corner, urn, plinth",
+   "wrong": [
+    "coping slabs at the parapet corner do not meet: an open black slot in the walk with the pool seen through it"
+   ],
    "small": [
-    "copings sit with wide uneven gaps between them"
+    "stand-in: urn is a smooth-sided plain body"
    ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "pool edge and carved corner pedestal",
+   "shows": "parapet, carved post, drowned floor",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "drowned stair, glyph strip, water",
+   "shows": "drowned stair, glyph kerb, post",
    "wrong": [],
-   "small": [
-    "a pale round shape shows under the water at the right wall"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "roots and moss under the ledge, glyph strip",
+   "shows": "roots down the pool wall, glyph kerb, post",
    "wrong": [],
    "small": [
-    "the hanging moss under the ledge is flat see-through card"
+    "root texture is stretched in long streaks"
    ]
   },
   {
@@ -382,21 +395,22 @@
   {
    "render": 4,
    "square": "B2",
-   "shows": "urns, niche idol, snake bust and bowls on the altar slab",
+   "shows": "inner room: urns, niche with idol, corner of the offering slab with a serpent",
    "wrong": [],
    "small": [
-    "stand-in: urns identical in shape and colour"
+    "stand-in: urns plain",
+    "serpent neck rises straight out of the flat slab with no root to it"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "altar with lamp, snake busts and bowls, shelf with goods",
+   "shows": "offering slab with lamp, three serpent necks, bowls, stepped shelf",
    "wrong": [
-    "the cobra bust in front of the lamp shows from here as a plain flat grey disc on the slab, reads as an unfinished blank"
+    "the front serpent round the lamp is seen from behind as a flat dark disc stuck on a stalk"
    ],
    "small": [
-    "stand-in: bowls and ingots show no contact shadow"
+    "stand-in: bowls and ingots plain"
    ]
   },
   {
@@ -425,10 +439,10 @@
   {
    "render": 4,
    "square": "C3",
-   "shows": "corner of the altar step and flagged floor",
+   "shows": "flagged floor and stepped kerb of the slab",
    "wrong": [],
    "small": [
-    "floor has a lumpy wet gloss like mud"
+    "kerb bars are plain square-ended lengths that do not mitre at the corner"
    ]
   },
   {
@@ -473,7 +487,7 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "niche with green idol behind a serpent column",
+   "shows": "coil beside a niche with idol and wall blocks",
    "wrong": [],
    "small": []
   },
@@ -580,21 +594,21 @@
   {
    "render": 6,
    "square": "B2",
-   "shows": "shelf, niche idol, leaning serpent slab",
+   "shows": "stepped shelf, niche with idol, leaning carved slab, serpent and jar",
    "wrong": [],
    "small": [
-    "carved slab leans loose against the wall"
+    "carved slab leans with little contact shade"
    ]
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "lamp ringed by snake busts and bowls, two recesses",
+   "shows": "lamp globe, serpents, bowls, jar, two lit recesses, carved slab",
    "wrong": [
-    "the snake busts round the lamp are chalk-white blank stumps, from behind mere lumps with no carving to read"
+    "serpents round the lamp are headed necks standing loose on the slab, the near ones blank dark shapes"
    ],
    "small": [
-    "stand-in: front bowl has no contact shadow"
+    "stand-in: lamp globe and jar plain"
    ]
   },
   {
@@ -607,26 +621,29 @@
   {
    "render": 6,
    "square": "C1",
-   "shows": "log chest on the floor",
+   "shows": "chest and flagged floor",
    "wrong": [],
    "small": [
-    "stand-in: chest is a plain timber box"
+    "stand-in: chest is a plain box with wire hoops"
    ]
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "reed mat before the altar step",
+   "shows": "reed mat, slab kerb",
    "wrong": [],
-   "small": []
+   "small": [
+    "mat is dead flat with a hard ruled edge"
+   ]
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "mat, altar step, jar on the slab corner",
+   "shows": "slab edge with fret, mat fringe, small jar",
    "wrong": [],
    "small": [
-    "jar stands right at the slab edge"
+    "stand-in: jar and bowl plain",
+    "kerb ends at the corner do not meet cleanly"
    ]
   },
   {
@@ -637,5 +654,5 @@
    "small": []
   }
  ],
- "enough": "Six views show the drowned hall from the stair head, the aisle and the far side, and the side rooms with their altar, shelves, recesses and door: a rich serpent hall, barer small rooms, flat moss cards."
+ "enough": "The pool hall from its near end, side aisle and far end, plus the inner room from two sides and its sealed door, show the columns, vault, parapet, stairs, doors and furnishings large."
 }

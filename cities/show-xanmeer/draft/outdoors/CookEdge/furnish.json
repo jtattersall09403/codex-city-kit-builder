@@ -107,36 +107,48 @@
    "form": "ware:SplitLogsShort"
   },
   {
-   "id": "mat-goods",
+   "id": "dry-top-all",
    "role": "goods",
    "put": {
     "on": "dry-top"
    },
-   "goods": "kitchen",
-   "owner": "the hamlet",
+   "goods": "household",
+   "owner": "the cooks",
    "amount": "full",
-   "why": "roots, onions and gourds laid out to dry",
+   "why": "roots, gourds and river fish laid out to dry",
    "items": [
+    "King of the Murkmire.esp:0FD88D",
+    "Skyrim.esm:10D666",
+    "Dragonborn.esm:017008",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "Skyrim.esm:034D22",
+    "King of the Murkmire.esp:0FD88D",
+    "Skyrim.esm:01BCBC",
+    "Here There Be Monsters - Curse of Cipactli.esp:445196",
     "Skyrim.esm:10D666",
     "Skyrim.esm:034D22",
-    "Dragonborn.esm:017008",
-    "Skyrim.esm:01BCBC"
+    "Skyrim.esm:034D2C"
    ]
   },
   {
-   "id": "mat-2-goods",
+   "id": "sort-top-all",
    "role": "goods",
    "put": {
     "on": "sort-top"
    },
-   "goods": "kitchen",
-   "owner": "the hamlet",
-   "amount": "some",
-   "why": "mullet, split, and a knife",
+   "goods": "household",
+   "owner": "the cooks",
+   "amount": "full",
+   "why": "mullet, split, and the knife that did it",
    "items": [
     "King of the Murkmire.esp:0FD88D",
     "Skyrim.esm:01397E",
-    "King of the Murkmire.esp:0FD88D"
+    "King of the Murkmire.esp:0FD88D",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "ccBGSSSE001-Fish.esm:000EFE",
+    "King of the Murkmire.esp:0FD88D",
+    "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "Skyrim.esm:10D666"
    ]
   }
  ],

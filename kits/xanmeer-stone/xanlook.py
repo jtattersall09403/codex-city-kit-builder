@@ -15,7 +15,7 @@ from sheets.masonry import Stone, of                            # noqa: E402
 FOLDER = 'Argonia\\Xanmeer'
 # The great blocks of the first builders, Tsonac's quarry bleached by three thousand years: high courses, no mortar, broken arrises.
 PALE = Stone(base=(158, 148, 124), pale=(196, 187, 162), joint=(46, 44, 33), others=(((136, 126, 101), .26), ((178, 164, 132), .18), ((140, 132, 110), .12)), grain='rock_08', high=(.46, .82), long=(.70, 1.75), split=.22, gap=.013,
-             deep=.020, proud=.012, tilt=.007, rough=.0052, corner=.026, crooked=.0055, chips=.55, pits=.8, tool='peck', tooled=.5, vary=.62, belly=.005, moss=.66, mosscolour=(84, 100, 44), runs=1.1, stain=.7, seed=31)
+             deep=.020, proud=.012, tilt=.007, rough=.0052, corner=.026, crooked=.0055, chips=.55, pits=.8, tool='peck', tooled=.5, vary=.62, belly=.005, moss=.58, mosscolour=(66, 74, 38), runs=1.1, stain=.7, seed=31)
 BLACK = of(PALE, base=(74, 74, 70), pale=(112, 112, 104), joint=(24, 25, 21), others=(((60, 62, 60), .3), ((92, 90, 82), .15)), grain='dark_rock', seed=41)
 
 
@@ -26,7 +26,7 @@ def quarry(kind='pale'):
         XanWall=a,
         XanRed=of(a, high=(.30, .50), long=(.42, 1.05), base=tuple(min(255, v+10) for v in a.base), joint=(150, 56, 36), flush=.30, gap=.020, deep=.012, moss=.32, runs=.7, chips=.4, tool='comb', tooled=.6, stain=.35, seed=a.seed+1),
         XanInner=of(a, moss=.34, runs=.8, stain=.75, chips=.5, base=tuple(int(v*.93) for v in a.base), joint=(52, 46, 36), seed=a.seed+2),
-        XanFlag=of(a, high=(.85, 1.30), long=(.80, 1.75), base=tuple(int(v*.84) for v in a.base), pale=tuple(int(v*.86) for v in a.pale), joint=(66, 64, 42), split=.12, gap=.016, deep=.012, proud=.006, tilt=.004, corner=.05, crooked=.012, chips=.7, tool='none', moss=.62, runs=0, worn=.3, wet=.35, seed=a.seed+3))
+        XanFlag=of(a, high=(.85, 1.30), long=(.80, 1.75), base=tuple(int(v*.84) for v in a.base), pale=tuple(int(v*.86) for v in a.pale), joint=(66, 64, 42), split=.12, gap=.016, deep=.012, proud=.006, tilt=.004, corner=.05, crooked=.012, chips=.7, tool='none', moss=.54, mosscolour=(60, 68, 36), runs=0, worn=.3, wet=.35, seed=a.seed+3))
 
 
 STONE = quarry()

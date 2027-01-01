@@ -6,12 +6,12 @@
   "stair-street-1.jpg"
  ],
  "renders_sha": [
-  "6c224d2b236eb7b325edc8dfc9bebd7f0662becede41d2b70b491d9f475fc636",
-  "7dec00254379733a491d37514df28354b62121738da3c6067082bacc061b7e6b"
+  "f3a789a0094327cabb7bfc5863abf65c4ef11ea9d2238785f7d9f284eceada87",
+  "11deb2a9026ba2eb0bf5cb74b85195542b3fab97102165cfe68859d579e8aad2"
  ],
  "whole": {
-  "says": "The study is richer: carved pillars, ferns and ivy in the joints, fuller working bays with deep shade; ours has plain moss-blotched pillars, thin bays and moss that reads as flat paint.",
-  "score": 92
+  "score": 91,
+  "says": "Carved, painted, dressed arcade and terraced planters near the study's level; short in weathered depth of stone and paving, fullness of the farther bays, and plants that read as flat repeated cards."
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "Serpent frieze, coping, striped cloths and vines over the edge",
-   "says": "Level: frieze and cloths as rich; vines a little thinner at the near end",
-   "score": 97
+   "there": "Painted serpent frieze, mossed coping courses, draped striped cloths and trailing vine.",
+   "says": "Ours' frieze and coping are as rich; the study's thick vines hang across the frieze with more depth, ours' moss reads as flat green flecks on the coping.",
+   "score": 93
   },
   {
    "square": "A2",
@@ -38,17 +38,17 @@
     3.8
    ],
    "render": 1,
-   "there": "Frieze, coping, cloths, thick trailing vines",
-   "says": "Level: vines as full; cloths stand for the awning",
-   "score": 97
+   "there": "Parapet with painted frieze, draped cloth, heavy leaf cascade over the coping.",
+   "says": "As full; ours' vine mass is one repeated pale leaf card with no stems or shade, the study has a pole-railed awning and varied leaf.",
+   "score": 92
   },
   {
    "square": "A3",
    "shows": "Only sky and free-standing trees",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "Only sky and free trees: not counted",
+   "there": "nothing: sky and trees only",
+   "says": "Only sky and free trees: not counted.",
    "score": null
   },
   {
@@ -56,8 +56,8 @@
    "shows": "Only sky and far trees",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "Only sky and far trees: not counted",
+   "there": "nothing: sky and trees only",
+   "says": "Only sky and far trees: not counted.",
    "score": null
   },
   {
@@ -70,9 +70,9 @@
     7.5
    ],
    "render": 1,
-   "there": "Cooking bay: barrel, sacks, block hearth, baskets, hung pots, pillars",
-   "says": "Study richer: carved pillar face and deeper bay; ours pillars plain with moss blotches and hearth a crude stack of blocks",
-   "score": 87
+   "there": "Open bay with carved pillars, hung pots, barrel, sacks, baskets, split wood.",
+   "says": "Carving is richer than the study's; the bay wall is one even orange block surface and the hung things are thin wisps, less full along the back.",
+   "score": 92
   },
   {
    "square": "B2",
@@ -84,9 +84,9 @@
     7.2
    ],
    "render": 1,
-   "there": "Second bay seen edge-on, pillar, awning posts, cloths on wall, pots",
-   "says": "Study richer: two open pillared bays full of stores and a doorway; ours bay reads bare and the pillars are plain",
-   "score": 87
+   "there": "Arcade pillars, pole awning, cloths on the wall, crates, jars and basket along the street.",
+   "says": "Study's bay between pillars is full (hung things, stacked wood, loom); ours' second and third bays are bare wall behind the pillars.",
+   "score": 89
   },
   {
    "square": "B3",
@@ -98,9 +98,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Red awnings on poles, pots, paved way, stone planters with leaves",
-   "says": "Level: as full; the hanging cloth by the post is a stiff narrow strip",
-   "score": 95
+   "there": "Red awning on poles, hung cloth, stone planters heaped with leaf, jars.",
+   "says": "Built parts level; ours' hung cloth is a stiff narrow red slab and the planter growth is one repeated leaf that merges into a mat.",
+   "score": 91
   },
   {
    "square": "B4",
@@ -112,9 +112,9 @@
     7.0
    ],
    "render": 1,
-   "there": "Stone planter corner with dense leaves",
-   "says": "Level for the built part; river not counted",
-   "score": 95
+   "there": "Stone planter corner almost buried in leaf cards.",
+   "says": "Study's corner shows stepped blocks with leaves trailing down the stone; ours' corner is hidden behind flat leaf and nothing trails over the rim.",
+   "score": 89
   },
   {
    "square": "C1",
@@ -126,9 +126,9 @@
     9.4
    ],
    "render": 1,
-   "there": "Flags, woven mat, pillar base, logs, baskets, ferns",
-   "says": "Study richer: weeds and ferns in joints and at pillar foot, deeper joints; ours floor flatter with painted moss",
-   "score": 92
+   "there": "Large flags with joints and moss stain, a patterned mat, split wood, grass tufts.",
+   "says": "Study's flags are deeper, darker and varied with moss packed in joints; ours are flatter with identical grass tufts stuck singly, some through the mat.",
+   "score": 89
   },
   {
    "square": "C2",
@@ -140,9 +140,9 @@
     10
    ],
    "render": 1,
-   "there": "Flagstone way with mat, post, planter ends",
-   "says": "Study richer in small growth and worn edges; ours moss is a flat speckle, joints nearly bare",
-   "score": 91
+   "there": "Flagged street, awning post, fern, planter ends.",
+   "says": "Study has moss and weeds creeping along joints and wall foot; ours has evenly spaced lone tufts and a clean wall foot.",
+   "score": 89
   },
   {
    "square": "C3",
@@ -154,9 +154,9 @@
     9.0
    ],
    "render": 1,
-   "there": "Stepped stone planter walls with plants",
-   "says": "Study richer: ferns in the gaps, ivy, pitted stone; ours moss sits as flat green blotches",
-   "score": 91
+   "there": "Low planter walls with stepped block ends, plants behind.",
+   "says": "Study's blocks are pitted and weathered with ferns in the gaps; ours are smooth pale blocks with flat green splotches and bare gaps.",
+   "score": 87
   },
   {
    "square": "C4",
@@ -168,10 +168,10 @@
     10
    ],
    "render": 1,
-   "there": "Stone trough with soil and plants",
-   "says": "Near level; soil is a smooth lumpy surface and moss blotches flat",
-   "score": 93
+   "there": "Stone trough with lumpy soil, moss, palm fronds and shrub.",
+   "says": "Study's soil is fine litter and rim carries ivy; ours' soil is smooth brown lumps and the rim has only painted-on moss.",
+   "score": 87
   }
  ],
- "whole_sha": "f59af07f110ca6e7f61ca8c1bf4cef9b92f751e53edeafcb72f1fb8599b4a589"
+ "whole_sha": "f660e0fbef2977bd47a713776b540b9c8942074022b170b1108599ebb2e98b02"
 }

@@ -7,13 +7,13 @@
   "drowned-temple-7.jpg"
  ],
  "renders_sha": [
-  "b7a327d412fff6197dcc08de6b484cf4a14a1587b6c3447c3c3796d242e0f347",
-  "2db4aacb1a788b920877a7bdba6ca5157d8f02886c5997a83ea422d2b1511bb4",
-  "e8f923c0dfbd768ce4b92db16ee2194170454bc1877d33f18cf3bb5c0bb31d1f"
+  "cbd304729c5f7953c119009ad734405d39cf94998fad7fa4d07cf5eda61790e3",
+  "92626b1dc608d9009edce1e954f200d9b56beca80fff307af188c1cf116e6ee2",
+  "dea064fd647e0a21f63cfa414122ad430ecb83691399599b001573b8614fc980"
  ],
  "whole": {
-  "says": "Ours is a full, finished serpent hall with carved capitals and disc; short in roots, moss and broken wear, in scale detail on the serpents and in goods in niches; moss fringe reads as flat cards.",
-  "score": 89
+  "says": "rich carved hall, close to the study; short in hanging roots, stocked niches and ledges, broken worn edges and moss depth",
+  "score": 91
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     5.0
    ],
    "render": 1,
-   "there": "ribbed square columns, moulded fretted capitals, coiled serpents",
-   "says": "Study has a scaled belly, open fanged head and a carved band packed against a deep niche; ours has good capitals but smoother tube coils and small beak-like heads.",
-   "score": 88
+   "there": "coiled serpents on square shafts with fret capitals, vault behind, niche edge",
+   "says": "near level; ours has smoother, plainer shafts and no deep carved niche or capital band beside the head",
+   "score": 92
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.9
    ],
    "render": 1,
-   "there": "corbel beams, sky shaft with roots, coursed end wall, disc top",
-   "says": "Level: deep corbels, lined shaft with roots and chains.",
-   "score": 95
+   "there": "corbel vault, open shaft, sun disc top on the end wall",
+   "says": "vault steps are fewer and broader and the skylight is a ragged slot, not a cut stone lining",
+   "score": 90
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     3.6
    ],
    "render": 1,
-   "there": "corbel courses, glyph band, capitals, cobras",
-   "says": "Ours is as rich in carved band and capitals; edges less chipped, moss flatter.",
+   "there": "vault beams, glyph band, capitals, serpent heads",
+   "says": "as rich in bands and capitals; corbel courses smoother with little chipping or moss relief, no root",
    "score": 94
   },
   {
@@ -68,9 +68,9 @@
     4.8
    ],
    "render": 3,
-   "there": "capital, cobra, glyph band, niche wall",
-   "says": "Ours cobra is smooth and pale with little head or hood detail; wall rich enough.",
-   "score": 89
+   "there": "capital, rearing serpent, zig-zag band, block wall",
+   "says": "capital and fret level; serpent is smoother with no belly plates or hood, wall without a niche here",
+   "score": 90
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.0
    ],
    "render": 1,
-   "there": "coiled columns, lit niche, great urn, ledge and moss fringe",
-   "says": "Study ledge is thick with moss, roots and wear; ours has smooth coils, clean ledge, no roots.",
-   "score": 86
+   "there": "coiled columns, niche with lamp, urn, parapet",
+   "says": "coils and niche good; shafts bare and clean, ledge lacks moss depth and no roots over the edge",
+   "score": 88
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     6.7
    ],
    "render": 1,
-   "there": "sun disc in framed bay, altar, side niches with idols, stair",
-   "says": "Framing and niches are rich; disc is flatter with one colour, stair and wall plainer than the branching stairs, though that is left out.",
-   "score": 92
+   "there": "sun disc in framed bay, stair, altar, niches",
+   "says": "as well made and as rich; stair and framing crisp, disc slightly flatter",
+   "score": 95
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7.0
    ],
    "render": 2,
-   "there": "serpent columns, niches, root trunk, moss fringe, low doorway",
-   "says": "Ours has trunk and niches; moss hangs as flat pale cards and roots do not spread over the ledge.",
-   "score": 87
+   "there": "serpent columns, niches, great root, parapet and drowned doorways",
+   "says": "root and columns present; root is a smooth twisted bundle not gripping the wall, niches shallow and barely stocked",
+   "score": 90
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.6
    ],
    "render": 1,
-   "there": "column coil, niche frame, urn on the walk",
-   "says": "Study layers niche with pots, several jars and mossy ledge; ours is one urn and a plain wall panel.",
-   "score": 80
+   "there": "coiled column, pilaster niche frame, wall blocks, urn on the parapet walk",
+   "says": "no deep niche with goods facing the viewer, ledge bare but one urn, no root; shallow relief",
+   "score": 83
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     8.4
    ],
    "render": 2,
-   "there": "wall under the ledge with roots, doorway at the water",
-   "says": "Ours has glyph lintel, trunks and doorway; moss fringe flat and blocks evenly clean.",
-   "score": 86
+   "there": "pool wall with roots, lintelled low doorways",
+   "says": "richly broken and grown; doorway reveals flat, roots read as straps",
+   "score": 92
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     9.4
    ],
    "render": 1,
-   "there": "stair descending into the pool",
-   "says": "Above water the stair is clean and straight with little wear; underwater not counted.",
-   "score": 86
+   "there": "straight stair running into the pool with balustrades",
+   "says": "steps are sharp uniform slabs with little wear or moss and nothing broken",
+   "score": 89
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10.0
    ],
    "render": 1,
-   "there": "parapet with glyph coping, pool and far stair",
-   "says": "Carved coping is rich; broken edges and moss fewer.",
-   "score": 92
+   "there": "glyph kerb, post, pool wall with doorway",
+   "says": "kerb is a clean straight band; less cracked, broken edge than the parapet steps",
+   "score": 90
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 2,
-   "there": "flagged aisle, moulded bench, column bases",
-   "says": "Flags and mouldings are well made; study has deeper cracks, moss and heavier coursed wall.",
-   "score": 90
+   "there": "flagged aisle with kerbs and plinths",
+   "says": "flags and joints good but smoother, fewer cracks and little moss in the corners",
+   "score": 92
   }
  ],
- "whole_sha": "d0de32aeb6ad12a395661e6240b78a23f594ae7c0ed1cb62bd76822314e46f87"
+ "whole_sha": "c3474b420eb44db5bed5991ea90c369b1d0e37bdd67ca92c178b646b40ac28bd"
 }

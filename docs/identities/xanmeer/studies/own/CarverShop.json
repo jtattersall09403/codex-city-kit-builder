@@ -4,19 +4,19 @@
   "stair-street-12.jpg"
  ],
  "renders_sha": [
-  "45b709c5f5e7b5070560c5d1b34dfe841d316983f8a65b975fb991de9c3be1b8",
-  "ce6eaf12edbb32b51a579e2b91212785b4185991a6d1ae86553155359883b119"
+  "896e6cac3ede0cab1ad4e4048ee89d6b806a3bbf0803ec2a20673471b8d2bdee",
+  "038ff44f20dd76d2873ed0449fba8d433f7ae25dccfa8290d78561265fed4c07"
  ],
  "levels": [
   {
    "render": 1,
    "score": 88,
-   "says": "Surfaces level with the study; short in the hearth (flat pale lumps), a bare left wall where the tool wall and rope would be, plainer shelf wares and ceiling line."
+   "says": "walls, frieze, counter and carved head are level; short in carving shelves of repeated small figures, thin litter of chips round the work and a smooth hearth"
   },
   {
    "render": 2,
    "score": 82,
-   "says": "Walls, floor and counter are rich, but the left wall and back corner are long plain masonry with little on them and the floor between is empty."
+   "says": "same surfaces, but the grindstone corner and niche are bare, shelves thin, cloths flat and much open floor"
   }
  ],
  "squares": [
@@ -59,28 +59,28 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "window surround of loose stone blocks and coursed wall",
+   "shows": "door jamb blocks and coursed wall",
    "wrong": [],
    "small": [
-    "window surround blocks sit crooked with gaps between lintel, jamb and sill"
+    "jamb blocks are plain pale slabs, slightly out of true with each other"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "tool board, wall, carved serpent head on its block, lanterns",
+   "shows": "tool board, carved serpent head on a bench, coursed wall, counter end",
    "wrong": [],
    "small": [
-    "stand-in: tool board is a plank with thin outline drawings for tools"
+    "stand-in: tool board is a flat plank with line drawings of tools"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "wall shelves of pots and carvings, counter top, painted jars",
+   "shows": "shelves of jars and cups, counter top, painted pots, carvings",
    "wrong": [],
    "small": [
-    "stand-in: beakers and cups are plain stacked-ring cylinders, all one orange"
+    "stand-in: cups are plain ringed cylinders, chisels read as little crosses"
    ]
   },
   {
@@ -96,37 +96,36 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "hearth of pale stone blocks with a pan over coals",
-   "wrong": [
-    "hearth stones are flat-faceted pale lumps with smeared surface and no joints, reading as unworked placeholder rubble or folded paper"
-   ],
+   "shows": "sunken hearth ringed with pale blocks, pan on a stand over embers",
+   "wrong": [],
    "small": [
-    "stand-in: pan on a single stick stem"
+    "hearth stones are smooth rounded pale blocks with almost no wear or soot",
+    "stand-in: pan is a plain disc"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "carver's bench on two blocks, stone chips, basket, mallet, reed mat",
+   "shows": "carving bench, stone chips, basket, mat",
    "wrong": [],
    "small": [
-    "stone chips are flat small tiles, evenly scattered"
+    "stone chips are few smooth angular solids, no dust or shavings between them"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "painted stone counter, mat, cracked floor",
+   "shows": "painted counter front, plinth, mat edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "reed mats, painted jars, mauls against the wall, barrel, baskets",
+   "shows": "woven mat with fringe, two mallets against the wall, barrels, baskets",
    "wrong": [],
    "small": [
-    "mat is a flat sheet with a very regular weave"
+    "mallet handles are thin plain sticks"
    ]
   },
   {
@@ -175,30 +174,32 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "large pale round wheel on a wooden trestle, two shelves of carvings, hung cloths",
-   "wrong": [],
+   "shows": "grindstone on trestle, two carving shelves, two cloths on the wall, counter end",
+   "wrong": [
+    "the two cloths on the wall hang as flat one-colour rectangles, no fold, weave edge or rail to read"
+   ],
    "small": [
-    "stand-in: grindstone is a flat pale disc as big as a table, the trestle legs crossing in front of it with no axle",
-    "stand-in: hung cloths are flat cards"
+    "shelves in the far corner are thinly stocked",
+    "stand-in: grindstone is a flat pale disc with two planks across it"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "window niche, tool board, lanterns and cups on the counter",
+   "shows": "niche with a figure, tool board, lanterns, cups and bowl on the counter",
    "wrong": [],
    "small": [
-    "stand-in: lanterns and cups are plain bodies"
+    "niche holds one tiny figure and reads empty",
+    "stand-in: tool board is a plank with line drawings"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "candle niche with stone shelves of pots and a carving",
+   "shows": "two stone shelves with candles, jars, a green carving",
    "wrong": [],
    "small": [
-    "stone shelves run across the niche opening and into its jambs",
-    "stand-in: candle stands inside a block-like glass"
+    "stand-in: jars and cups are smooth plain bodies"
    ]
   },
   {
@@ -213,30 +214,26 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "flag floor, mat, counter leg",
+   "shows": "floor slabs, mat, counter leg, basket",
    "wrong": [],
-   "small": [
-    "floor joints are wide black grooves"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "counter under-shelf with jug and hammer, flagstone floor",
+   "shows": "counter's lower shelf, floor slabs, crate, mat corner",
    "wrong": [],
-   "small": [
-    "stand-in: jug and cup are plain bodies"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "low stone wall shelf of small pots, flagstones, mat, crate end",
+   "shows": "crate of fill, shelf of pots, chest under the shelf, floor",
    "wrong": [],
    "small": [
-    "stand-in: pots are plain ringed bodies"
+    "stand-in: chest under the shelf is a plain box with a thin hoop that runs up into the shelf"
    ]
   }
  ],
- "enough": "Two opposite views of the one room show all four walls, the ceiling, the floor, the hearth, bench, counter and shelves large."
+ "enough": "Two views from opposite corners show all four walls, the counter both sides, the carving bench, hearth, every shelf and the floor of the one room large."
 }

@@ -62,7 +62,7 @@ def outdoors():
     for x, y_, a, k in ((X+3.6, -4., .1, dict()), (X+4.0, -7.4, -.2, dict(nx=2, nz=1, seed=2)), (-6.2*U, -TOPS[0][1]/2*U-3.2, .05, dict(seed=3)), (-5.2*U, -B*0-TOPS[0][1]/2*U+0-6.4, .3, dict(nx=2, ny=1, seed=4))): P.put(outside.blocks, (x, y_, float(land(np.array(x), np.array(y_)))-.04), a, **k)
     P.put(outside.blocks, (5.6*U, -5.65*U, -B), 1.5, nx=2, ny=1, nz=2, seed=5)
     c = 5.55*U; P.put(fittings.hearth, (3.2*U, c-.3, -B), 0., w=1.35)
-    for x, y_, L_, q in ((-5.6, 6.5, 3.4, 1), (1.4, 6.5, 2.6, 2), (4.4, 6.5, 3.0, 3)): P.put(outside.wall_creeper, (x*U, y_*U, -B), 0., L=L_, h=B, seed=q, full=.7, face=.10, stems=True)
+    for x, y_, L_, q in ((-5.6, 6.5, 2.0, 1), (-4.2, 6.5, 1.3, 4), (1.4, 6.5, 1.7, 2), (4.4, 6.5, 2.1, 3)): P.put(outside.wall_creeper, (x*U, y_*U, -B), 0., L=L_, h=B, seed=q, full=.7, face=.10, stems=True)
     from street import shade
     P.put(shade, (2.9*U, c-.35, -B), 0., w=3.6, l=2.2, dye='red', seed=3); P.put(shade, (-4.3*U, 3.95*U, -2*B), 0., w=3.0, l=2.0, dye='straw', seed=2); P.put(outside.blocks, (-2.0*U, 4.0*U, -2*B), .1, nx=2, ny=1, nz=2, seed=9)
     P.put(outside.washing, (-1.75*U, 5.95*U, -B), .06, L=3.4, seed=2); P.put(outside.rack, (4.75*U, 6.42*U, -B), 0., seed=1); P.put(outside.rack, (-4.9*U, 4.70*U, -2*B), 0., L=2.0, seed=4); P.put(outside.washing, (2.6*U, 4.15*U, -2*B), -.05, L=3.0, dyes=('jade', 'straw'), seed=5); P.put(shade, (5.2*U, 3.9*U, -2*B), 0., w=2.6, l=1.7, dye='jade', seed=6); P.put(outside.blocks, (3.9*U, 3.45*U, -2*B), .4, nx=2, ny=1, nz=1, size=(.8, .5, .4), seed=11); P.put(relics.tripod, (-2.9*U, 3.6*U, -2*B), .3, h=2.8, spread=.8, drop=1.1, load='net', seed=5)
@@ -76,7 +76,7 @@ def outdoors():
         for s in range(4):
             a = s*math.pi/2; c, q = math.cos(a), math.sin(a); n, half = (w_, d_/2) if s % 2 == 0 else (d_, w_/2); G = lambda x, y, z_: ((c*x-q*y)*U, (q*x+c*y)*U, z_)
             for k in range(2):
-                x = r.uniform(-n/2+.6, n/2-2.4); L_ = 2.8+(r.uniform(2., 3.8)-2.)*.6
+                x = r.uniform(-n/2+.6, n/2-2.4); L_ = 1.25+(r.uniform(2., 3.8)-2.)*.5
                 if t == 0 and s > 1 or t == 1 and s == 0 and abs(x+1) < 2.4: continue
                 P.put(outside.wall_creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.85, long=True, stems=True, face=.10)
             p0, p1 = G(-n/2+.4, half-.60, zz), G(n/2-.4, half-.60, zz); seam(P, p0[:2], p1[:2], zz, 9, t*5+s, (.45, 1.0), ('fern', 'leafy', 'fern', 'shrub'))
@@ -100,6 +100,12 @@ def thrown(P, at, yaw, **kw):
 CW, CD = 5*U, 3.2*U
 
 
+def rope_coil(r=.24, n=5, seed=1):
+    """A hauling rope, thrown down in its coil."""
+    from lite.mesh import Mesh
+    m = Mesh(); fittings.coil(m, (0, 0, 0), r, n, .020, (0., 0.), seed); return m
+
+
 def pier_rope(w=.7, seed=1):
     """Rope wound about a pier, where things are tied to it."""
     from lite import craft
@@ -116,7 +122,8 @@ def cave():
     P.use('sleep', (1.8, 3.4, 0), (1., 1.2), 'sleep'); P.use('eat', (2.55, 4.35, 0), (2.0, 1.0), 'supper'); P.use('enter', (CW/2, 2.5, 0), (2.0, 1.0), 'way in'); P.info = dict(title="The quarry family's cave", about='A quarryman, his wife and his brother live in a room that the first quarrymen cut. They sell picks and hammers at the door.', kind='home', by='the Argonians before the Duskfall', holder='the quarry family', who='the quarryman', sleeps=3, gives=[dict(kind='training', what='heavy armour to Journeyman, from the quarryman', new=True, at=['table']), dict(kind='trade', what='picks, hammers, torches and cut stone', new=True, at=['shelf-1'])], people=[dict(who='the quarryman', at='table', side='front', does='rests')], lives=[dict(who='the quarryman and his wife', use='berth', at='ledge-1'), dict(who='his brother', use='berth', at='ledge-2')])
     P.lights = [dict(kind='daylight', at=[CW/2, .8, 1.7], radius=5., strength=1., colour=[1., .95, .85], shadow=False, fixture='the open door', watts=90, size=.5)]
     P.put(fittings.arch, (1.7, CD, 1.0), 0., w=1.0, h=.8); P.put(fittings.arch, (CW-1.7, CD, 1.0), 0., w=1.0, h=.8, seed=2); P.put(fittings.arch, (CW, 3.6, 1.0), -math.pi/2, w=.55, h=.60, seed=3); P.put(fittings.arch, (0, 3.6, 1.0), math.pi/2, w=.55, h=.60, seed=4); P.put(fittings.oil_lamp, (-.02, 3.6, 1.0), math.pi/2)
-    for k_, n_, x_, y_, a_, q_ in (('bales', 2, CW-.44, 1.15, -math.pi/2, 42), ('wood', 3, 3.9, CD-.34, 0., 44)): P.put(fittings.stock, (x_, y_, 0), a_, kind=k_, n=n_, seed=q_)
+    for k_, n_, x_, y_, a_, q_ in (('bales', 2, CW-.44, 1.15, -math.pi/2, 42),): P.put(fittings.stock, (x_, y_, 0), a_, kind=k_, n=n_, seed=q_)
+    P.put(outside.blocks, (3.85, CD-.36, 0), .05, nx=2, ny=1, nz=2, size=(.50, .40, .30), seed=8); P.put(fittings.hung_tools, (6.28, CD, 1.95), 0., L=.80, what=('rope', 'mallet', 'chisels'), seed=45)
     P.put(outside.blocks, (CW/2+2.55, 2.05, 0), .12, nx=1, ny=1, nz=2, size=(.66, .46, .34), seed=6)      # two blocks he squares of an evening
     for x_ in (CW/2-2.0, CW/2+2.5): P.put(fittings.hung_tools, (x_, 3.0-.37, 1.78), 0., L=.62, what=('rope', 'hammer') if x_ < CW/2 else ('chisels', 'rope'), seed=int(x_*3)); P.put(pier_rope, (x_, 3.0, 2.02), 0., w=.70)
     P.hook(4.572, 3.511, 2.858); P.put(fittings.leaning, (CW-.12, 1.55, 0), -math.pi/2, n=4, seed=5); P.put(fittings.leaning, (.12, 1.3, 0), math.pi/2, n=3, seed=6); P.put(fittings.garments, (.13, 2.0, 2.0), math.pi/2, L=1.1, what=(('dun', .9), ('straw', .75)), seed=36); P.put(fittings.oil_lamp, (CW+.02, 3.6, 1.0), -math.pi/2); P.put(fittings.oil_lamp, (1.38, CD-.02, 1.0), 0.); P.put(fittings.oil_lamp, (CW-1.38, CD-.02, 1.0), 0.); P.put(fittings.stock, (8.1, 5.35, 0), -math.pi/2, kind='crates', n=2, seed=12); P.put(fittings.stock, (.50, 5.40, 0), math.pi/2, kind='jars', n=2, seed=13); P.put(ruins.grit, (1.2, 1.2, 0), 0., w=1.8, d=1.4, n=50, seed=4); P.put(ruins.grit, (CW-1.4, 2.0, 0), 1., w=1.6, d=1.4, n=40, seed=5)
@@ -156,6 +163,8 @@ def hall():
     for k_, n_, x_, y_, a_, q_ in (('crates', 2, 2.02, .48, math.pi, 71), ('baskets', 2, 4.35, 2.95, .5, 72), ('sacks', 2, 3.2, .62, math.pi, 73), ('bales', 3, 11.9, 1.05, -math.pi/2, 74), ('wood', 4, 4.9, .55, math.pi, 75)): P.put(fittings.stock, (x_, y_, 0), a_, kind=k_, n=n_, seed=q_)      # the thieves' camp just inside the door
     P.put(fittings.reed_mat, (3.1, 1.75, .006), .15, w=2.0, d=1.0, seed=76); P.put(fittings.leaning, (HW, 2.6, 0), -math.pi/2, n=4, seed=7)
     P.put(relics.tripod, (9.75, 2.0, 0), .4, h=3.0, spread=.95, drop=1.0, load='face', seed=3); P.put(relics.sledge, (8.0, 2.75, 0), 1.25); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
+    for (x, y, zz), a_, k_ in (((5.15, 4.15, .0), 2.5, dict(lean=.30)), ((8.55, 4.75, .0), -2.2, dict(lean=.26, seed=2))): P.put(relics.saw_left, (x, y, zz), a_, **k_)
+    P.put(rope_coil, (7.3, 2.05, .004), .4); P.put(rope_coil, (4.05, 1.35, .004), 1.4, r=.17, seed=2); P.put(ladder, (11.15, 6.35, 0), .35, h=2.6)
     for x, y in ((3.1, 2.0), (10.9, 3.6), (12.2, 5.8)): P.put(fittings.oil_lamp, (x, y, 0), 0.)       # the thieves' lamps
     HEAPS += [(5.0, 3.75, 1.6, .9, 7, .38, 8), (8.3, 3.9, 1.8, .9, 7, .42, 9)]
     for x, y in ((1.0, 1.0), (HW-1.0, 1.0), (HW/2-3.3, HD-1.2), (HW/2+3.3, HD-1.2)): P.put(fittings.firebowl if y > 3 else fittings.cold_brazier, (x, y, 0), 0.)
@@ -187,7 +196,7 @@ def step_stone(seed=1):
         if seed % 2: v0, v1, tall = look.BAND[('glyph', 'fret')[seed % 4 // 2]]; u_ = R.random(); k_ = tall/(.68*W_[1])/4*.8*W_[0]; m.quad('XanTrim', *F_, [(u_, v0), (u_+k_, v0), (u_+k_, v1), (u_, v1)], .9)
         else: x0, y0, x1, y1 = look.PANEL[('serpent', 'tree', 'keeper')[seed % 3]]; m.quad('XanRelief', *F_, [(x1, y0), (x1, y1), (x0, y1), (x0, y0)], .9)
     [broken(m, (R.uniform(-.7, .7), R.uniform(-.25, .25), .30+.20*(i % 2)), (R.uniform(.35, .8), R.uniform(.3, .5), .34), rot(R.uniform(0, 3), .1), R, tone=.7) for i in range(4)]
-    for i in range(9): s_ = R.uniform(.025, .07); q_ = np.array(c_)+A_ @ np.array((R.uniform(-.46, .46)*W_[0], R.uniform(-.42, .42)*W_[1], W_[2]-.004)); broken(m, q_, (s_*R.uniform(1, 2), s_, s_*.5), A_ @ rot(R.uniform(0, 6.3)), R, tone=R.uniform(.8, 1.05), snaps=1)      # what fell on it since
+    for i in range(6): s_ = R.uniform(.03, .09); q_ = np.array(c_)+A_ @ np.array((R.uniform(-.44, .44)*W_[0], R.uniform(-.38, .38)*W_[1], W_[2]-.3*s_)); broken(m, q_, (s_*R.uniform(1, 2.2), s_, s_*.75), A_ @ rot(R.uniform(0, 6.3)), R, tone=R.uniform(.8, 1.05), snaps=1)      # what fell on it since
     w = R.uniform(.5, .8)
     if seed % 3 < 2: block(m, (R.uniform(-.1, .1), R.choice((-1, 1))*.30, .80), (w*1.5, .16, .22), rot(R.uniform(-.1, .1), 0), .03, '', R=R, rough=.3, tone=.9)
     m.solid((0, 0, .5), (1.2, .50, 1.0)); m.steps = [(0, 0, .5, 1.2, .5, 1., 0.)]; return weather(m, damp=.1, green=.1)

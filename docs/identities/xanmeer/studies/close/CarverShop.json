@@ -6,12 +6,12 @@
   "stair-street-12.jpg"
  ],
  "renders_sha": [
-  "45b709c5f5e7b5070560c5d1b34dfe841d316983f8a65b975fb991de9c3be1b8",
-  "ce6eaf12edbb32b51a579e2b91212785b4185991a6d1ae86553155359883b119"
+  "896e6cac3ede0cab1ad4e4048ee89d6b806a3bbf0803ec2a20673471b8d2bdee",
+  "038ff44f20dd76d2873ed0449fba8d433f7ae25dccfa8290d78561265fed4c07"
  ],
  "whole": {
-  "says": "Level in walls, frieze, ceiling, counter and carving; short in the hearth (pale faceted lumps) and in the built detail about it.",
-  "score": 93
+  "says": "Wall, frieze, counter, shelves and carved head match the study; short a little in the hearth stones and the litter of work round the bench",
+  "score": 95
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3.4
    ],
    "render": 1,
-   "there": "frieze, string course, coursed wall, jamb head",
-   "says": "level: same painted relief, moulding and coursing",
+   "there": "Same frieze, string course, coursed wall and jamb head; herb stand-in across it",
+   "says": "Level in frieze relief, tile grid, joints and wear",
    "score": 100
   },
   {
@@ -38,8 +38,8 @@
     3
    ],
    "render": 1,
-   "there": "frieze, beam end, ceiling rods, wall",
-   "says": "level: same frieze depth, beam and wear",
+   "there": "Frieze, ceiling with rods, beam end; herb stand-in",
+   "says": "Neither is richer: frieze, ceiling rods and beam end level in relief and wear",
    "score": 100
   },
   {
@@ -52,8 +52,8 @@
     3.4
    ],
    "render": 1,
-   "there": "same lantern, frieze, beam",
-   "says": "as rich; herbs not counted",
+   "there": "Ceiling lantern, frieze, beam and rods",
+   "says": "Level; herbs and fish are not counted",
    "score": 100
   },
   {
@@ -66,8 +66,8 @@
     3
    ],
    "render": 1,
-   "there": "frieze, ceiling, wall",
-   "says": "as rich; fish and herbs not counted",
+   "there": "Frieze, ceiling, wall; herb stand-in",
+   "says": "Level; fish are not counted",
    "score": 100
   },
   {
@@ -80,8 +80,8 @@
     6.4
    ],
    "render": 1,
-   "there": "stone window surround, coursed wall, plank tool board",
-   "says": "surround and wall as rich; board and tools not counted",
+   "there": "Window jamb stones, coursed wall, plank tool board stand-in",
+   "says": "Stonework level; board, tools, stump and fish not counted",
    "score": 98
   },
   {
@@ -94,8 +94,8 @@
     6.0
    ],
    "render": 1,
-   "there": "coursed wall, niche shelves with pots, lanterns",
-   "says": "wall and shelves as rich; tool board and rope not counted",
+   "there": "Coursed wall, shelf end with wares, lanterns",
+   "says": "Wall and shelf end as rich; rope and tools not counted",
    "score": 100
   },
   {
@@ -108,9 +108,9 @@
     6.8
    ],
    "render": 1,
-   "there": "niche shelves full of pots, counter top, jar",
-   "says": "shelves and counter as full; no crates behind the counter and a bare wall there",
-   "score": 94
+   "there": "Two stone shelves of jars and cups, counter top, lanterns, carvings",
+   "says": "Shelves and counter level; the study's second run of small carved figures is more varied",
+   "score": 96
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     7.4
    ],
    "render": 1,
-   "there": "two shelves of carved figures, three painted jars, mauls",
-   "says": "level in form, material and wear: as rich or richer",
+   "there": "Two stone shelves of carved figures and beasts, painted jars, mallets",
+   "says": "As rich or richer in carvings",
    "score": 100
   },
   {
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth of pale faceted stones round a pan and logs",
-   "says": "study stones are dressed, solid blocks with worn edges and a glowing bed; ours are flat angular lumps with a smeared surface that read as folded paper",
-   "score": 75
+   "there": "Hearth ringed by pale rounded blocks, pan over fire",
+   "says": "Study's hearth stones have pitted faces, chipped edges and a rough stone heap; ours are smooth pale blocks with little wear",
+   "score": 88
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.2
    ],
    "render": 1,
-   "there": "carved serpent head on a bench, chips, basket",
-   "says": "head richer; bench top nearly bare of tools and chips, chips are sparse flat tiles",
-   "score": 94
+   "there": "Carved serpent head on a stone bench, a few chips round it",
+   "says": "Head is richer than the study's; the litter of chips and dust round the bench is far thinner and the tools on it are few",
+   "score": 93
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     9.6
    ],
    "render": 1,
-   "there": "painted stone counter with moulded top and base",
-   "says": "level: same painted panel, mouldings and wear",
+   "there": "Painted serpent counter front with moulded top and plinth",
+   "says": "Neither is richer: paint, mouldings and stone wear are level",
    "score": 100
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "reed mat, painted jars, barrel, baskets",
-   "says": "ours is richer in the jars' painted pattern and barrel; baskets level",
-   "score": 100
+   "there": "Floor slabs under a woven mat, jars, baskets, barrel",
+   "says": "Mats, jars and baskets not counted; floor slabs and cracks level",
+   "score": 98
   }
  ],
- "whole_sha": "85497701983c297f13c2b93f52b80b3b9e4a0b205e37817a23ca4240bdd22513"
+ "whole_sha": "c9f128f03ba38049ce4365e6ac31d20644a70c6ca6ef3855eaf140c921331ab6"
 }
