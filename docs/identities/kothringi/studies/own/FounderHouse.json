@@ -1,0 +1,256 @@
+{
+ "renders": [
+  "seam-5.jpg",
+  "seam-7.jpg"
+ ],
+ "renders_sha": [
+  "3db41121ad15ecf0f5ed9434b5c6a8a709ec6c4041c6cf5e96c736399a797410",
+  "0c52538ed9ccfaef87a943fb6f36160c900c610d0eae8f7015bd66356dc9574e"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 86,
+   "says": "near the study in fittings; vault and wall texture smeared, fewer tools, rugs and bench wares, overbright fire"
+  },
+  {
+   "render": 2,
+   "score": 68,
+   "says": "toy-bright giant beads, plain smooth bells and pipes, tiled post bark, washed-out glare"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "chained copper bowl lamp, green-lit rock",
+   "wrong": [
+    "a loose brown slat floats by the chain"
+   ],
+   "small": [
+    "bowl lamp shows no flame",
+    "rock texture stretched"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "vault, timber beam, curtain head",
+   "wrong": [],
+   "small": [
+    "beam ends and lashings plain"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "herb bunches on a rod, vault",
+   "wrong": [],
+   "small": [
+    "leaves are flat cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "rock vault, rod on rope",
+   "wrong": [
+    "vault texture smeared into long brush streaks"
+   ],
+   "small": [
+    "rod hangs with nothing on it"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "wall shelf, workbench, pot, dish",
+   "wrong": [],
+   "small": [
+    "shelf pegs and tools too slight to read"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "tied red curtain, bell shelves, bed",
+   "wrong": [],
+   "small": [
+    "bells on shelves tiny and identical"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "copper pipes, beads, post, hamper, pot frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "bare rock wall",
+   "wrong": [
+    "wall is one flat sheet with zig-zag stretched cracks, empty"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "stone table leg, stool, flags",
+   "wrong": [],
+   "small": [
+    "table braces are thin slats, peg block crude"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "curtain foot, bed, floor",
+   "wrong": [
+    "thin sticks strewn on the floor read as dropped needles, floating lines"
+   ],
+   "small": [
+    "curtain hem is stiff flat folds"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "fire ring, cauldron",
+   "wrong": [],
+   "small": [
+    "fire glare washes out the embers"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "stone bench, mat, stones",
+   "wrong": [],
+   "small": [
+    "folded mats are flat green plates"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "post, beam, hung pipes",
+   "wrong": [],
+   "small": [
+    "post lashing is a flat mesh patch"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "pipes, herbs, beam",
+   "wrong": [
+    "a large pipe hangs by nothing at the eye, plain tube"
+   ],
+   "small": [
+    "herbs are flat cards"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "red hanging, beads, rods",
+   "wrong": [
+    "beads are huge bright faceted plastic gems on sticks"
+   ],
+   "small": [
+    "bells hang on straight green rods"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "beads and post",
+   "wrong": [
+    "beads are toy-bright identical solids"
+   ],
+   "small": [
+    "post bark smeared"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "posts, pipes, hamper",
+   "wrong": [],
+   "small": [
+    "post bark shows repeated tiles",
+    "pipes are plain tubes"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "bench, pot frame, jugs, wall",
+   "wrong": [],
+   "small": [
+    "folded mats are flat green plates"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "bells, beads, curtain",
+   "wrong": [
+    "bells are plain smooth cones on stiff rods",
+    "beads are toy gems"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "near post and beads",
+   "wrong": [
+    "post fills the view with smeared repeated bark"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "post feet, hamper",
+   "wrong": [],
+   "small": [
+    "posts sit on floor with no footing"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "fire ring",
+   "wrong": [],
+   "small": [
+    "ring stones are same rounded lump copied",
+    "fire washed out"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "stool, mat, curtain hem",
+   "wrong": [],
+   "small": [
+    "mat is a flat printed sheet",
+    "strewn sticks read as litter lines"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "near post with knots",
+   "wrong": [
+    "post has a printed cluster of identical round knots"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

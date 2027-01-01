@@ -1,0 +1,471 @@
+{
+ "renders": [
+  "deep-1.jpg",
+  "deep-2.jpg",
+  "deep-3.jpg",
+  "deep-4.jpg"
+ ],
+ "renders_sha": [
+  "7868537a539bb8f3c9ff2f055bcb8b5981b3e951eace879e4789ae26880f286e",
+  "f362c33e57f4a47585133e7320121bae00c6f1fe2665adbbe1edb9399920160c",
+  "999d7a4e113261f60b314d4ee7f929e23ffe1a7bdbab90265d6f44d7e1487320",
+  "7e74ae59b7adcef31936282d205e43c94551978dd03a93cce73966c4fa62de15"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 82,
+   "says": "Doorway, medallions, standing stones and hoist are there; the bank is bare smooth earth where the study has great roots over the arch and mossy boulders; beads are loose dots."
+  },
+  {
+   "render": 2,
+   "score": 81,
+   "says": "Facade and door are rich; walling is a flat repeated polygon surface, stones float in the bank above, bead dots have no cord."
+  },
+  {
+   "render": 3,
+   "score": 72,
+   "says": "From above the bank is bare flat soil with a row of floating stones, rocks are creased flat shells and the facade steps read as stacked blocks."
+  },
+  {
+   "render": 4,
+   "score": 79,
+   "says": "Standing stones and cairn are solid; cairn beads are coloured pellets stuck on, boulders are flat-textured domes."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Tall trees and undergrowth on the bank top.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Trees and ferns on the bank top, a low stone kerb.",
+   "wrong": [],
+   "small": [
+    "Trunks are smooth and plain."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Timber shear-legs with pulley, hook and bead lines among trees.",
+   "wrong": [],
+   "small": [
+    "Hoist frame is two bare poles and one crossbar, thin joints."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Trees, a palm and a small stone pile on the bank.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Standing stones with carved signs before the bank, shrine edge.",
+   "wrong": [
+    "The earth bank behind is smooth bare brown soil, one flat speckled surface, with little root or rock in it."
+   ],
+   "small": [
+    "Shrine beads are isolated dots."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Standing stone, rubble wall with carved disc, door, jar, sack, candles.",
+   "wrong": [
+    "Bead strings are loose dots on the stone with no cord: they float or look stuck on."
+   ],
+   "small": [
+    "Medallions are flat discs laid on the wall."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Doorway arch, medallion, ivy and beads on the wall, stones in the bank.",
+   "wrong": [
+    "Small squared stones stick out of the bare bank with nothing holding them; they read as floating.",
+    "Bead strings are loose dots on the stone with no cord: they float or look stuck on."
+   ],
+   "small": [
+    "The earth bank behind is smooth bare brown soil, one flat speckled surface, with little root or rock in it."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Carved standing stone and a niche shrine with beads against the bank.",
+   "wrong": [
+    "Bead strings are loose dots on the stone with no cord: they float or look stuck on."
+   ],
+   "small": [
+    "Shrine is a stack of near-identical blocks."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Dirt ground, grass tufts, a palm frond.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Cobbled path to the door over dirt.",
+   "wrong": [],
+   "small": [
+    "Cobbles end hard on the dirt."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Cobbled path, dirt and grass.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Grass tufts on dirt.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Trees and ferns on the bank.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Stepped top of the gate wall with medallion, roots and ferns.",
+   "wrong": [],
+   "small": [
+    "Coping is a stair of plain square blocks."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Wall top, ivy, bead loops.",
+   "wrong": [
+    "Bead strings are loose dots on the stone with no cord: they float or look stuck on."
+   ],
+   "small": [
+    "Coping blocks are plain boxes."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Bare bank with loose stone blocks and vines.",
+   "wrong": [
+    "Small squared stones stick out of the bare bank with nothing holding them; they read as floating.",
+    "The earth bank behind is smooth bare brown soil, one flat speckled surface, with little root or rock in it."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Standing stones, rocks and vines left of the gate, jar.",
+   "wrong": [],
+   "small": [
+    "Bank rocks are soft lumps with flat texture."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Rubble wall, carved disc, arch and door.",
+   "wrong": [
+    "Bead strings are loose dots on the stone with no cord: they float or look stuck on."
+   ],
+   "small": [
+    "Wall stones are painted flat, with little depth."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Door with iron scroll, disc, bead string above.",
+   "wrong": [
+    "Bead strings are loose dots on the stone with no cord: they float or look stuck on."
+   ],
+   "small": [
+    "Wall stones are flat polygons."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Right end of the wall with ivy against earth.",
+   "wrong": [],
+   "small": [
+    "Wall ends in a thin edge against the soil.",
+    "Flat repeated polygon walling."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Dirt, jar, crate, cobble edge.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Cobbled threshold, sack, crate, candles.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Lidded basket, loose stones, bowl.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Loose dressed stones and plants on the dirt.",
+   "wrong": [],
+   "small": [
+    "One small block seems to hover just off the ground."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Near leaves in front of trees.",
+   "wrong": [],
+   "small": [
+    "Near leaves are flat glossy ovals."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Trees and bushes on the bank top.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Bushes on the bank, hoist legs.",
+   "wrong": [],
+   "small": [
+    "Bushes stand on thin stalks above bare soil."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Hoist leg, bead line, plants, stone stack.",
+   "wrong": [],
+   "small": [
+    "Bead line ends in the bushes."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Shrine niche and standing stones on the low ground.",
+   "wrong": [],
+   "small": [
+    "Shrine beads are specks."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "The gate seen obliquely: discs, door, ivy, stepped wall.",
+   "wrong": [
+    "Bead strings are loose dots on the stone with no cord: they float or look stuck on."
+   ],
+   "small": [
+    "Discs stand proud like plates hung on the wall."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Steps of the wall top, bank ledges and stones.",
+   "wrong": [
+    "Small squared stones stick out of the bare bank with nothing holding them; they read as floating.",
+    "The earth bank behind is smooth bare brown soil, one flat speckled surface, with little root or rock in it."
+   ],
+   "small": [
+    "Mossy ledges are thin shelves with flat creased texture."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Bank with ledge rock, root and plants.",
+   "wrong": [
+    "The earth bank behind is smooth bare brown soil, one flat speckled surface, with little root or rock in it."
+   ],
+   "small": [
+    "Plants stand on the slope on thin stalks."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Path and grass on dirt.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Standing stones, basket, chest, plants.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Cairn with beads, bank rocks.",
+   "wrong": [
+    "Bead strings are loose dots on the stone with no cord: they float or look stuck on."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Large mossy rock of the bank.",
+   "wrong": [
+    "The big rock is a faceted shell with smeared creased texture, plainly not stone up close."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Plants and root on the bank.",
+   "wrong": [],
+   "small": [
+    "Large fronds are flat card."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Bank with rocks, plants, bead lines, hoist leg.",
+   "wrong": [],
+   "small": [
+    "Loose stones sit on the slope without bedding."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Hoist hook on its rope, tree, wall top.",
+   "wrong": [],
+   "small": [
+    "Hook rope is a bare stick-thin line."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Sky and foliage.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Mossy boulder in the bank.",
+   "wrong": [
+    "Boulder is a smooth dome with drawn-on crack lines and stretched moss."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Standing stone, rocks, wall steps.",
+   "wrong": [],
+   "small": [
+    "Bank boulder texture is flat."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Gate disc, standing stone, cairn with beads, trees.",
+   "wrong": [
+    "Bead strings are loose dots on the stone with no cord: they float or look stuck on."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Cairn top and palms.",
+   "wrong": [
+    "Cairn beads are big glossy pellets stuck singly on the stones."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Bare bank foot with a fern.",
+   "wrong": [
+    "The earth bank behind is smooth bare brown soil, one flat speckled surface, with little root or rock in it."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Foot of a standing stone on dirt.",
+   "wrong": [],
+   "small": [
+    "Stone meets the ground with a hard straight line."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Cairn side, ground, candles.",
+   "wrong": [
+    "Cairn beads are single pellets with no string, stuck on the stones."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Cairn courses close up.",
+   "wrong": [
+    "Coloured pellets float on the stone faces with nothing holding them."
+   ],
+   "small": [
+    "Cairn stones are near-identical rounded boxes."
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

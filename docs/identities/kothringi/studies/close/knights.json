@@ -7,13 +7,13 @@
   "knights-3.jpg"
  ],
  "renders_sha": [
-  "53c20008ff37be8a0eae70cdddaf1af0bb28f503acbe3adb3159b3489f95ac92",
-  "159e5175268f3f467d0fa4ffdf3c44097b405e64c22e03078134167c0c2f1608",
-  "02f1a55be2590076e27ba68a0d8bf0b3eb6ed8b0a060ca563fe968fc6498fd88"
+  "db86e8f54b2967f1604c1a675dd5585ec4429dff90be8d91d2f725969bfc1b53",
+  "0d804a80d3df3c3e10234ea96504244da4ab30234f1b770a5e330cf3bf702431",
+  "192970538ad47086934cb58b0075226d134ac230bf42101eaca38d9a6f6c2931"
  ],
  "whole": {
-  "says": "Ribs, path and hall are rich; poorer: pillar capitals are pale smooth plates with faint shallow spirals, loose from the shaft; rib mouldings flat; stone pale without moss; fallen blocks small.",
-  "score": 89
+  "says": "close in layout and rib masonry; brackets flat, mouldings and moss missing, ground bare and clean",
+  "score": 85
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "rib blocks",
-   "says": "Study's blocks are rounded at the edges with deep joints, crisp mouldings and moss; ours flatter, mouldings read as flat strips.",
-   "score": 90
+   "there": "same great rib of pitted blocks, seen close",
+   "says": "study richer: raised mouldings, deep joints, moss; ours shallow ruled grooves, sliver blocks, no green",
+   "score": 85
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.6
    ],
    "render": 1,
-   "there": "ribs, stump",
-   "says": "Nearly equal; mouldings shallower.",
-   "score": 94
+   "there": "curved banded ribs and broken stump",
+   "says": "blocks and bands near; no raised mouldings, no moss, stump break flat",
+   "score": 88
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "three ribs",
-   "says": "Nearly equal; grooves finer and fainter.",
-   "score": 94
+   "there": "three banded ribs with hanging strips",
+   "says": "near level; mouldings replaced by shallow grooves, bands flat strips",
+   "score": 88
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rib close",
-   "says": "Mouldings barely read, no moss or dark weathering; blocks flatter.",
-   "score": 89
+   "there": "close rib of pitted blocks",
+   "says": "study has proud fluted mouldings and chamfers; ours flat faced slivers, no moss or stain",
+   "score": 83
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     6.8
    ],
    "render": 1,
-   "there": "capital, shaft, creeper",
-   "says": "Capital is a pale smooth plate, spiral shallow and faint, shelf breaks off in separate flat pieces; no ringed neck.",
-   "score": 70
+   "there": "pier with carved spiral bracket, ivy",
+   "says": "study bracket grows out of pier; ours a flat plate with thin shelf stuck on, ivy is leaf sheet",
+   "score": 80
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.2
    ],
    "render": 1,
-   "there": "pillar row",
-   "says": "Capitals plain and pale, carving faint; creeper is a pasted leaf clump.",
-   "score": 80
+   "there": "row of piers with brackets and ivy",
+   "says": "ours ledges thin and colliding, no neck banding, ivy sheets bury carving",
+   "score": 77
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8.4
    ],
    "render": 3,
-   "there": "stepped hall with discs",
-   "says": "As rich or richer than the study's hall.",
-   "score": 100
+   "there": "gabled stone hall with arched plank door, roundels",
+   "says": "ours as rich or richer in gable and rubble; roundels stuck on, little depth of roof",
+   "score": 93
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.0
    ],
    "render": 1,
-   "there": "capital close",
-   "says": "Study's capital is deeply moulded with a crisp triple spiral and rings, wrapping the shaft; ours a thin smooth plate with faint scratches that floats off the shaft.",
-   "score": 66
+   "there": "close pier bracket with ivy",
+   "says": "study crisp triskele, moulded ledge, banded colonnette; ours faint carving, plank-thin ledge",
+   "score": 74
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     9.8
    ],
    "render": 1,
-   "there": "pillar foot, kerb",
-   "says": "Kerb and paving equal; pillar foot plain, no ringed moulding or creeping ivy at the base.",
-   "score": 91
+   "there": "kerb, grass, pier foot, ferns",
+   "says": "kerb and paving good; pier foot a plain block on bare earth, thin planting, no rubble or moss",
+   "score": 80
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "paving, kerb",
-   "says": "Equal; puddle and stool not counted.",
-   "score": 100
+   "there": "broken flag paving and kerb",
+   "says": "paving near level; even and clean, no moss, water or broken flags",
+   "score": 91
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "wall, paving, frame",
-   "says": "Wall and paving as rich; frame thin bright rod.",
-   "score": 94
+   "there": "frame, cauldron, fire, mossed low wall",
+   "says": "low wall of like blocks and thin tube frame against squared timber and deeper stone",
+   "score": 86
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "fallen blocks, chest",
-   "says": "Blocks smaller, sparser and flatter than the study's tumbled heap.",
-   "score": 85
+   "there": "fallen blocks by pier foot",
+   "says": "ours fewer, smaller, duller fallen blocks, no lichen or settling into earth",
+   "score": 78
   }
  ],
- "whole_sha": "0eae72dcef04b0e50f604fd13ca0cbcf0605ba9f6a27236f680641e692bc6a93"
+ "whole_sha": "098149f3ed7d0ef21b017d494d8909f9bad792b49626db1467c211142b0eb92c"
 }

@@ -5,11 +5,11 @@
   "pool-6.jpg"
  ],
  "renders_sha": [
-  "8cd1b55447d1317fccb763204f29a50a1677a8cc6484430ae592ecb521aa5c3d"
+  "f752b3a9b3bf3b9fc1f4dd83e651dc5a7b32631e07e2d11a76cfa24eea734330"
  ],
  "whole": {
-  "says": "Same round cellar, well built. Ours is poorer in the roots and moss, the torn-looking stone edges, the bare dry planks, the pen without hatch or floats and the empty niches.",
-  "score": 80
+  "says": "pen, basket, lamp, planks good; plate stones, card weed, decal moss, no water arch or nets",
+  "score": 79
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "fieldstone wall with two heavy ledge courses",
-   "says": "no hanging roots or moss; stone edges are jagged and crinkled like torn sheets",
-   "score": 75
+   "there": "wall stones and ledge courses",
+   "says": "study stones set in mortar with depth; ours thin warped plates; no roots",
+   "score": 82
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     3.7
    ],
    "render": 1,
-   "there": "wall, ledges, hung traps, lamp chain",
-   "says": "traps present; no root and moss fall",
+   "there": "wall, lamp chains, weed cards, traps",
+   "says": "stones plate-like, weed flat cards; chain good",
    "score": 82
   },
   {
@@ -50,9 +50,9 @@
     3.8
    ],
    "render": 1,
-   "there": "wall, ledges, chains and bowl, traps",
-   "says": "bowl and chain good; no salt drip or roots",
-   "score": 83
+   "there": "wall, lamp, chain, weed cards",
+   "says": "no salt drip; flat strip weed poorer than roots",
+   "score": 80
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.3
    ],
    "render": 1,
-   "there": "wall, ledge, twig bundle, green pole, hung trap",
-   "says": "roots are flat brown twig cards with a pale rag, no thick roots or moss",
-   "score": 76
+   "there": "vault stones, weed tuft, trap, stick",
+   "says": "study thick rounded roots and moss; ours card tuft and wire twigs",
+   "score": 75
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     5.8
    ],
    "render": 1,
-   "there": "tall eel trap and hung net against the wall",
-   "says": "trap and net as rich; wall edges jagged",
-   "score": 88
+   "there": "hung trap and net on wall",
+   "says": "trap near level; net flat grid; no second woven trap or dip nets",
+   "score": 83
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.7
    ],
    "render": 1,
-   "there": "woven pen in water, niche, kerb",
-   "says": "pen has no hatch or floats, niche empty and shallow, kerb thinner",
-   "score": 74
+   "there": "pool, woven pen with ghost far wall, deck",
+   "says": "no arch niche, trap or floats; water flat, far pen see-through",
+   "score": 72
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.5
    ],
    "render": 1,
-   "there": "pen, patterned lidded basket, barred opening",
-   "says": "basket and pen equal; no arched niche with jars",
-   "score": 88
+   "there": "pen, basket, white window",
+   "says": "study water arch and clear water; ours flat white window card",
+   "score": 75
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.6
    ],
    "render": 1,
-   "there": "wall stones and planks behind the jars (jars not counted)",
-   "says": "no slime or standing water at the wall foot",
-   "score": 86
+   "there": "pots before wall stones",
+   "says": "wall stones behind: plates, no slime or depth",
+   "score": 82
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     8.7
    ],
    "render": 1,
-   "there": "coiled rope on planks",
-   "says": "rope is a stiff ring with stepped segment joints and no loose end; planks lack moss",
+   "there": "rope coil, planks, leaf decals",
+   "says": "study moss in joints; ours rows of flat leaf decals",
    "score": 80
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor",
-   "says": "dry flat planks with hairline joints; no moss or sheen",
-   "score": 74
+   "there": "planks with leaf decals",
+   "says": "study wet sheen, mossy joints; ours decal rows, dry",
+   "score": 77
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor",
-   "says": "same: no moss in joints, no wet shine",
-   "score": 73
+   "there": "planks, drawn seams",
+   "says": "planks near; no wet shine or joint moss; seams drawn lines",
+   "score": 83
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "plank floor under pots",
-   "says": "joints plain, no moss",
-   "score": 76
+   "there": "planks under pots",
+   "says": "planks near level, little moss in joints",
+   "score": 90
   }
  ],
- "whole_sha": "24e4f251ee2cec7ded2a5d27787ff20d75930ef7d5c47966539df20b96bbee59"
+ "whole_sha": "a44ac76b816aae1fcd21f607eca42d026d574a567cf726ff9b84030b857866c1"
 }

@@ -172,7 +172,8 @@ def chips(m, C, K, mat=STONE, g=None):
         q = C[:, f]
         N = q-mid
         N = N/np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9)
-        uv = q[..., [a, b]]/k+off
+        u, v = (np.linalg.norm(q[:, i]-q[:, 0], axis=-1)[:, None] for i in (1, 3))          # by the face's own sides: a stone in a wall looks outward with its head
+        uv = np.stack([u*[[0, 1, 1, 0]], v*[[0, 0, 1, 1]]], -1)/k+off
         shade = np.asarray(K, float)[:, None]*(1. if a+b == 1 else .72)*np.ones((1, 4, 1))
         for t in ((0, 1, 2), (0, 2, 3)):
             m.tris(mat, q[:, t], uv[:, t], np.clip(shade[:, t], 0, 1), N[:, t])
@@ -250,7 +251,7 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
         up = near is True and z1 > HIGH+.5 and abs(float(np.asarray(f(np.array((x0+x1)/2), np.array(HIGH))).ravel()[2])-HIGH) < .05      # its second measure is height: what stands over a walker's head is laid coarser
         for near_, part, free in ((True, region & box(x0-1, z0-1, x1+1, HIGH+.05), (HIGH+.05,)), ("far", region & box(x0-1, HIGH-.05, x1+1, z1+1), (HIGH-.05,))) if up else ((near, region, ()),):
             k = mesh.TILE.get(mat, 1.)/(grain or 1.)
-            for q in relief.lay(tile_(near_, mat), part, f, *((k, uv0, flip, tint, col, .22) if mat == FIELD else (slabs, uv0, flip, tint, col, .5, .42)), free=free, wears=k, **(dict(scale=.47*k/4., sink=.004) if mat == FIELD else dict(scale=.75*slabs/5.6))):
+            for q in relief.lay(tile_(near_, mat), part, f, *((k, uv0, flip, tint, col, .22) if mat == FIELD else (slabs, uv0, flip, tint, col, .5, .42)), free=free, **(dict(scale=.25*k/4., sink=.002) if mat == FIELD else dict(scale=.75*slabs/5.6))):
                 m.tris(mat, *q)
         return
     S = np.concatenate(S)

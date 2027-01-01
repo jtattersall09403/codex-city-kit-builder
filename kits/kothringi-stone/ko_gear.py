@@ -168,6 +168,7 @@ def forge(seed=0, top=3.5):
     ends = [cuboid((.80*math.cos(a), .10*0+.80*math.sin(a), -.05), (.50, .24, .97), a, top=.96) for a in (math.radians(-40), math.radians(220))]
     stones(m, ends, STONE, .84, .035, .015, g)               # a dressed stone closes each end of the ring
     K.disc(m, .66, .76, CLAY, seed=seed, tint=lambda P, s, v: .10+.05*wave(P, .3, seed))
+    fires.fire(m, (0, 0, .77), .36, COAL, None, seed=seed)
     stones(m, [cuboid((0, -.62, -.05), (1.15, .42, .74), 0)], STONE, .72, .045, .02, g)
     A = np.linspace(-.15, math.pi+.15, 10)
     P = np.array([[(q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a))) for a in A] for q, z in ((1.02, 1.72), (.70, 2.05), (.30, 2.62), (.24, top))])
@@ -189,27 +190,21 @@ def forge(seed=0, top=3.5):
 
 
 def moulds(n=9, wide=3.2, seed=0):
-    """A casting floor's clay moulds, whole and broken open, in two rows: half cylinders for tubes, one round for a small bell."""
-    m, g = Mesh(), np.random.default_rng(seed)
+    """A founder's casting bed: a kerb of stones filled with sand, and the clay moulds of his bells and tubes bedded in it to their shoulders, each bound with cord, a pouring cup in its head."""
+    m, g = Mesh(), np.random.default_rng(seed); d = 1.15; k = round(wide/.42)
+    C = [cuboid((-wide/2+wide*(i+.5)/k, s*d/2, -.06), (wide/k*.97, .20, g.uniform(.24, .31)), 0, top=.93) for i in range(k) for s in (-1, 1)]+[cuboid((s*(wide/2+.02), y, -.06), (.20, .36, g.uniform(.24, .31)), 0, top=.93) for s in (-1, 1) for y in (-.36, 0, .36)]
+    stones(m, C, STONE, tone(g, len(C), .6, .9), .04, .015, g)
+    X, Y = np.meshgrid(np.linspace(-wide/2+.05, wide/2-.05, 15), np.linspace(-d/2+.06, d/2-.06, 8)); Z = .15+.05*wave(np.stack([X, Y, 0*X], -1), .5, seed)
+    m.grid(CLAY, np.stack([X, Y, Z], -1), np.stack([X, Y], -1)*1.4, np.array([.50, .40, .30])*np.ones((8, 15, 3)), True)
+    A = np.linspace(0, math.tau, 15)
     for i in range(n):
-        x, y = -wide/2+wide*(i % 5+.5)/5+g.uniform(-.08, .08), (i//5)*1.0+g.uniform(-.1, .1)
-        L, r, yaw = g.uniform(.6, 1.), g.uniform(.10, .15), math.pi/2+g.uniform(-.2, .2)
-        op = False                                           # each is bound shut on its casting: a bar lying in an open one would look like a thing to take
-        A = np.linspace(-.35, math.pi+.35, 9)
-        d, q = np.array([math.cos(yaw), math.sin(yaw), 0]), np.array([-math.sin(yaw), math.cos(yaw), 0])
-        c = np.array([x, y, 0.])
-        c0 = np.array([.80, .60, .46])*g.uniform(.7, 1.)
-        P = np.array([[c+d*s*L/2+q*r*math.cos(a)+[0, 0, r*(.35+math.sin(a)*(.35 if op else 1.))] for a in A] for s in (-1, -.94, .94, 1)])
-        P[[0, 3]] = P[[0, 3]]*.0+(c+d*np.array([-1, 1])[:, None]*L/2)[:, None]+(P[[0, 3]]-(c+d*np.array([-1, 1])[:, None]*L/2)[:, None])*.82
-        m.grid(CLAY, P, np.stack(np.broadcast_arrays(np.arange(9)*.02, np.arange(4)[:, None]*.08), -1)[..., ::-1], c0)
-        for s, k in ((-1, 0), (1, 3)):
-            pts = list(P[k])
-            m.poly(CLAY, pts, None, c0*.6)
-            m.poly(CLAY, pts[::-1], None, c0*.6)
-        for s in (-1, 1):
-            m.quad(CLAY, *([c+q*s*r-d*L/2, c+q*s*r+d*L/2, c+q*s*r+d*L/2+[0, 0, r*.36], c+q*s*r-d*L/2+[0, 0, r*.36]] if s < 0 else [c+q*s*r+d*L/2, c+q*s*r-d*L/2, c+q*s*r-d*L/2+[0, 0, r*.36], c+q*s*r+d*L/2+[0, 0, r*.36]]), None, c0*.8)
-        if op:
-            craft.member(m, c-d*L*.42+[0, 0, r*.72], c+d*L*.42+[0, 0, r*.72], r*.7, r*.35, COPPER, "strap", arris=.006)
+        x, y = -wide/2+.30+(wide-.6)*(i % ((n+1)//2)+.25*(i % 2))/max(1, (n+1)//2-.6), (-.26, .24)[i*2//max(n, 1) % 2]+g.uniform(-.05, .05); r, h = g.uniform(.11, .19), g.uniform(.20, .34)
+        if i % 3 == 2: r, h = .085, h*1.35          # a tube's mould stands tall
+        prof = ((1.06, -.3), (1.05, 0.), (1.0, .35), (.90, .62), (.70, .80), (.50, .88), (.46, 1.0), (.36, 1.02), (.26, .90), (.0, .88)) if i % 3 != 2 else ((1.04, -.3), (1.02, 0.), (1., .5), (.98, .85), (.8, .96), (.72, 1.0), (.5, 1.0), (.42, .92), (.0, .90))
+        P = np.array([[(x+q*r*(1+.05*math.sin(a*3+i+z*4))*math.cos(a), y+q*r*math.sin(a), .15+h*z) for a in A] for q, z in prof]); t = np.linspace(.55, 1., len(prof)); t[-3:] = .6, .25, .12
+        m.grid(CLAY, P, P[..., :2]*1.7+P[..., 2:]*1.7, t[:, None, None]*np.array([.80, .50, .34])*g.uniform(.75, 1.05)*np.ones((len(prof), 15, 3)), True)
+        for z in (.22, .55): craft.rope(m, [(x+1.05*r*(1. if z < .5 or i % 3 == 2 else .94)*math.cos(a), y+1.05*r*(1. if z < .5 or i % 3 == 2 else .94)*math.sin(a), .15+h*z+.006*math.sin(a*2)) for a in A], .008, NEW, sides=4, tail=False)
+    m.solid((0, 0, .1), (wide+.2, d+.2, .34))
     return m
 
 

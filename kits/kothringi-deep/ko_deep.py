@@ -212,7 +212,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
                     C.append([f(a, v(z), .10) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))]+[f(a, v(z), -k_) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))])
             stones(m, C, STONE, tone(g, len(C), .70, .98), .026, .010, g)
         if q.get("frame", kind in ("door", "window")):
-            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.27, .015, .20, .30) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g, teeth=.09 if kind == "window" else .18)
+            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.25, .030, .20, .27) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g, teeth=.03 if kind == "window" else .18)
         if q.get("day"):
             import ko_dress
             ko_dress.day(m, lambda s, v, side=side: fb(s, v if side == "l" else V-v), q["w"]*1.04, q["h"]*1.04, q["s"], q["z"])
@@ -274,7 +274,7 @@ def beds(m, path, w, wall, s0, s1, seed=0, dip=.30, keep=(), mat=ROCK, col=.66, 
                     f = lambda q, v, d: at(s+e+q, z+v+q*sl, d)
                     C.append([f(-e+j[0], -h/2, out+.02), f(e+j[1], -h/2, out-.01), f(e, -h/2, -.34), f(-e, -h/2, -.34), f(-e+j[2], h/2, out-.02-.05*g.random()), f(e+j[3], h/2, out-.03), f(e, h/2, -.34), f(-e, h/2, -.34)]); K_.append(g.uniform(.72, 1.15))
                 s += L+g.uniform(.0, .10)
-    stones(m, C, mat, np.array(K_)[:, None]*col*np.array([1., .95, .88]), .022, .018, g)
+    stones(m, C, mat, np.array(K_)[:, None]*col*np.array([1., .95, .88]), .045, .030, g)
     return m
 
 

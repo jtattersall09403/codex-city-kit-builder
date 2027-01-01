@@ -6,12 +6,12 @@
   "seam-7.jpg"
  ],
  "renders_sha": [
-  "478fc67d34e73f6a8325670d64b6d3b53f0f707e7d93249bc81a2d437247cc28",
-  "ab5231ad5094103142f04fb9a14969d56e2fa9c25314e2946f25b7a436f037b7"
+  "3db41121ad15ecf0f5ed9434b5c6a8a709ec6c4041c6cf5e96c736399a797410",
+  "0c52538ed9ccfaef87a943fb6f36160c900c610d0eae8f7015bd66356dc9574e"
  ],
  "whole": {
-  "says": "The same cave room with beam frame, curtain, shelves, chimes, hearth and bench, nearly as full; poorer in the small hung and cast work (bells, bead strings), flat curtain folds, faceted metal and smeared patches of rock.",
-  "score": 83
+  "says": "close in layout and richness; short in vault crispness, bench wares, lamp flame, fire embers",
+  "score": 86
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.2
    ],
    "render": 1,
-   "there": "chained copper dish against green cracked rock, beam end",
-   "says": "rock good; chain is coarse octagon links, dish visibly faceted, no flame showing, a stray flat plank on the rock",
-   "score": 80
+   "there": "chained copper bowl lamp, green rock",
+   "says": "study richer: flame, hammered metal, herb bunch; ours faceted bowl, loose slat, no flame",
+   "score": 82
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rock vault, timber beam with rope lashings, curtain on a rod",
-   "says": "beam and lashings as rich; no bead strings, iron straps or small bells, curtain top is a flat sheet",
-   "score": 78
+   "there": "vault, timber beam, lashings, curtain rod",
+   "says": "study richer in bead strings and hung bells; ours beam and lashings sound, fewer hangings",
+   "score": 84
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "herb bunches on a hung batten before beam and rock",
-   "says": "full, but the leaves are flat cut-out cards and the hung bells are gone",
-   "score": 85
+   "there": "herb rod, beam, vault",
+   "says": "ours level or fuller: five herb bunches, rope; vault a little softer",
+   "score": 93
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rock vault with a hanging batten, rope and leaf bunch",
-   "says": "rock texture drawn out into long smears, flat leaf blades; batten reads as a loose stick",
-   "score": 68
+   "there": "vault with rope-hung rod",
+   "says": "study richer: deep crisp crack beds; ours smeared stretched streaks",
+   "score": 74
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7.0
    ],
    "render": 1,
-   "there": "rock wall, peg shelf, table with jar, dish, candle",
-   "says": "no bells on the shelf or table and no clay bell mould; wall good",
-   "score": 74
+   "there": "wall shelf, bench, pot, dish",
+   "says": "study richer: bells, clay mould, lit lamp, tools; ours pot and dish, bare shelf pegs",
+   "score": 72
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.2
    ],
    "render": 1,
-   "there": "orange curtain, two stone shelves, a bell, bedding",
-   "says": "curtain is folded flat strips with a hard kink, shelves thin of bells and small work, no bead strings, post hidden",
-   "score": 68
+   "there": "tied curtain, bell shelves, bed",
+   "says": "close; study post with bead strings; ours rich curtain, shelves full, small bells tiny",
+   "score": 90
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.2
    ],
    "render": 1,
-   "there": "green tube rack, post, pot frame and pot, woven hamper, grey curtain",
-   "says": "rack and frame nearly as rich; frame is thin rod, small bells gone",
-   "score": 88
+   "there": "pipe rack, post, pot frame, hamper, cloth",
+   "says": "ours level: pipes, beads, cloth, hamper, iron frame",
+   "score": 96
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     6.6
    ],
    "render": 1,
-   "there": "cracked rock wall",
-   "says": "depth present but texture is pinched and stretched into folds",
+   "there": "rock wall",
+   "says": "study richer: clean layered beds; ours zig-zag stretched creases",
    "score": 78
   },
   {
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "stone table on braced legs, stool, flags",
-   "says": "equal in form, material and wear",
-   "score": 97
+   "there": "stone table, braced leg, stool, flags",
+   "says": "level, same parts and wear; tools lacking on top not counted",
+   "score": 96
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "bed frame, curtain foot, stool, flags, loose straw",
-   "says": "floor as rich; post on its stone foot is buried in curtain, straw reads as stray needles (rugs not counted)",
-   "score": 83
+   "there": "curtain foot, bed frame, flags, strewn straws",
+   "says": "post and stone foot hidden; straws read as needles; floor and frame good",
+   "score": 86
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "fire of logs, hanging pot, loose stones",
-   "says": "pot is a faceted small bowl, stone ring is broken and sparse, logs have a lumpy repeated skin, no ember bed",
-   "score": 70
+   "there": "fire ring, logs, cauldron",
+   "says": "study richer: red embers, round stones, iron pot; ours white glare, faceted pot",
+   "score": 80
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stone bench with woven top, folded mats, stones",
-   "says": "bench as good; folded mats are three flat green slabs, fewer stones",
-   "score": 88
+   "there": "stone bench with mat and folded mats",
+   "says": "near level: bench and stones rich; folded mats flat green plates",
+   "score": 90
   }
  ],
- "whole_sha": "6b6dadc6d45b591a31ec4ab5a62983195de06de87d06fb990fb6cffda530581a"
+ "whole_sha": "7f7a98434ccacbd023486858c6e7829423c722566cb3ad1caa8be65f38790f78"
 }

@@ -1025,7 +1025,7 @@ def cairn(h, shape="hive", seed=0, glass=26, opened=False, size=.42, r=None):
 
 def kiln(r=1.25, seed=0, lit=False):
     """A domed kiln with a stoke hole toward -y and a vent: for pots, beads or bread by its size."""
-    m = drum(r-.1, .75, .45, holes=[dict(a=-90, w=.62, h=.66)], seed=seed, side="both", cap=False, moss=.1, batter=.02)
+    m = drum(r-.1, .75, .45, holes=[dict(a=-90, w=min(.80, .62*r), h=.70)], seed=seed, side="both", cap=False, moss=.1, batter=.02)
     m.add(corbel(r-.1, .75, r*1.05, 12, eye=.16, thick=.45, seed=seed, seg=32, mat=CLAY))
     A = np.linspace(0, math.tau, 33)                         # a lip of clay laid over the joint of drum and dome, thumbed unevenly
     L_ = np.array([[((r+q)*math.cos(a), (r+q)*math.sin(a), .75+z+.025*math.sin(a*7+seed)) for a in A] for q, z in ((.33, -.10), (.42, -.05), (.42, .05), (.34, .13), (.27, .17))])

@@ -1,0 +1,648 @@
+{
+ "renders": [
+  "hill-1.jpg",
+  "hill-2.jpg",
+  "hill-3.jpg",
+  "hill-4.jpg",
+  "hill-7.jpg"
+ ],
+ "renders_sha": [
+  "9ad25b3c9494f627530df7d02a8977c658c0239290466caee650d259f66b6cdd",
+  "bc7a022e5689cad4bffa1e3ea92f3f197169ab205d23bfcddabb58ccf4b5a657",
+  "3104f85cea5d51d84853d05ebb98f2b3a1e6148850c72cda1410aab4f9d503d8",
+  "8098d9dae09e2a046e743bc358420626a712ff0dd3cf3fb1b57222a19ac0a7ee",
+  "b9a8b981284376df72cb7fa1e730a2b5ba33615b945b08b030179328d2d80691"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 68,
+   "says": "built shapes and thatch good; walls flat and clean, little ivy, wear or breakage, ground edges bare"
+  },
+  {
+   "render": 2,
+   "score": 67,
+   "says": "discs and arch well cut; flat outlined wall, card moss, loose slab edges, no ivy drape"
+  },
+  {
+   "render": 3,
+   "score": 52,
+   "says": "flat crazy-paved wall with stray tabs, blind window, loose footing; study wall is deeper and weathered"
+  },
+  {
+   "render": 4,
+   "score": 70,
+   "says": "rich layout and dome ribs; walls smooth, growth and rubble thin, paving loose"
+  },
+  {
+   "render": 5,
+   "score": 64,
+   "says": "good stair and dome; flat seamed walls, card ivy, little wear or overgrowth"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "tree crown against sky",
+   "wrong": [],
+   "small": [
+    "tree leaves are separate flat blades, many floating free of twigs"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "pillar head with chimes, line",
+   "wrong": [],
+   "small": [
+    "iron arms are thin flat angular sticks",
+    "pale smooth pillar stones"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "two pillar heads, chimes on line",
+   "wrong": [],
+   "small": [
+    "iron arms angular sticks",
+    "chime tubes identical"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "palm and leaves against sky",
+   "wrong": [],
+   "small": [
+    "palm trunk a smooth straight pole"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "tree, ruined roof ribs, pillar foot, thatched house",
+   "wrong": [
+    "a bare curved pole leans through air beside the pillar, holding nothing"
+   ],
+   "small": [
+    "tree leaves are separate flat blades, many floating free of twigs"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "two thatched domes, pillar, walls",
+   "wrong": [
+    "skylight lattice is a flat dark panel laid on the thatch",
+    "ivy on the tall pillar reads as a flat black slit"
+   ],
+   "small": [
+    "thatch hem thin and cut"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "gate arch with carved discs, stair, pillar",
+   "wrong": [
+    "moss clump on the gate is a flat leaf card stuck to the face"
+   ],
+   "small": [
+    "the same three discs repeated"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "boundary wall, trees, trunk",
+   "wrong": [],
+   "small": [
+    "wall ends and top are ragged uniform rubble",
+    "trunk a smooth striped pole"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "ferns, grass, wall foot",
+   "wrong": [],
+   "small": [
+    "fern fronds flat cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "fallen disc, jars, bush, ground",
+   "wrong": [],
+   "small": [
+    "fallen stone is a smooth moss-painted lump",
+    "bare smooth ground"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "paved path to gate stair",
+   "wrong": [],
+   "small": [
+    "path stones lie as separate pebbles on sand, no bedding"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "grass, flowering bushes, wall foot",
+   "wrong": [],
+   "small": [
+    "grass tufts with star-shaped flat bases"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "sky, leaves, gate top corner",
+   "wrong": [],
+   "small": [
+    "gate crown blocks stand apart, square, overhanging, unmortared"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "gate crown, top disc",
+   "wrong": [
+    "wall stones are a flat painted surface with drawn black joints on the gate face, cartoon outlines"
+   ],
+   "small": [
+    "gate crown blocks stand apart, square, overhanging, unmortared"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "gate crown steps",
+   "wrong": [
+    "gate crown blocks are separate squares jutting past the wall with open gaps"
+   ],
+   "small": [
+    "wall stones are a flat painted surface with drawn black joints"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "two pillars with chimes",
+   "wrong": [],
+   "small": [
+    "pillar stonework smooth and tiled",
+    "iron arms angular sticks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "gate side edge, discs, pillar behind",
+   "wrong": [
+    "a thin bent cord runs from the pillar into empty air",
+    "gate ends in a loose edge of blocks, joined to no wall"
+   ],
+   "small": [
+    "discs identical"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "arch reveal, moss clump, stair through",
+   "wrong": [
+    "moss clump floats off the gate face as flat leaves",
+    "arch underside is flat black-lined slate, stretched"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "arch ring, two discs",
+   "wrong": [
+    "discs sit on the face like stickers, overlapping blocks, no socket"
+   ],
+   "small": [
+    "wall stones are a flat painted surface with drawn black joints"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "gate edge, ivy-hung pillar",
+   "wrong": [
+    "ivy on pillar and wall top is flat ribbons of leaf card"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "gate foot, lowest disc, jar",
+   "wrong": [
+    "gate side is ragged stacked blocks with a loose pale wedge"
+   ],
+   "small": [
+    "disc stands on sand unseated"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "gate inner jamb, stair, paving",
+   "wrong": [
+    "inner jamb is flat black-lined plates, unlike the quoins beside it"
+   ],
+   "small": [
+    "stair blocks identical"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "gate jamb blocks, disc",
+   "wrong": [],
+   "small": [
+    "notches between quoin blocks and wall show gaps",
+    "wall stones are a flat painted surface with drawn black joints"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "gate side, fallen disc, crate, barrel",
+   "wrong": [
+    "gate side edge is broken-toothed with nothing meeting it"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "sky and thatch edge",
+   "wrong": [],
+   "small": [
+    "thatch edge pixel-jagged"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "thatch courses",
+   "wrong": [],
+   "small": [
+    "thatch hems break into square pixels"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "thatch courses and eave",
+   "wrong": [
+    "thatch hem breaks into blocky square pixels up close"
+   ],
+   "small": [
+    "courses repeat"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "thatch edge, chimes",
+   "wrong": [],
+   "small": [
+    "course edges show as thin flat plates",
+    "pixel fringe"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "doorway edge, standing stone, ruins",
+   "wrong": [],
+   "small": [
+    "standing stone a plain lump",
+    "distant kerbs plain"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "door curtain, arch, wall",
+   "wrong": [
+    "house wall is flat crazy paving, no stone stands proud",
+    "small grey striped tabs stick out of the wall"
+   ],
+   "small": [
+    "curtain stiff"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "wall and small window",
+   "wrong": [
+    "window is a blind niche painted with wall stones",
+    "striped grey tabs stick out of the wall",
+    "wall pattern flat, with a straight seam under the window"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "curving wall under eave",
+   "wrong": [
+    "flat painted wall with striped grey tabs sticking out"
+   ],
+   "small": [
+    "same stone pattern repeats"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "stone table with lump and ladle",
+   "wrong": [],
+   "small": [
+    "table slab a plain box on two blocks",
+    "ladle thin"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "table corner, jar, wall foot",
+   "wrong": [],
+   "small": [
+    "flat wall behind"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "wall foot blocks, jar",
+   "wrong": [
+    "wall-foot blocks are separate cubes set against the flat wall, gapped"
+   ],
+   "small": [
+    "tabs on wall"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "wall foot curving, grass",
+   "wrong": [
+    "footing is a row of loose square blocks, gaps between, tabs above"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "pillar head, trees, hills",
+   "wrong": [],
+   "small": [
+    "iron arms flat angular sticks"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "pillar heads, chimes, open dome",
+   "wrong": [],
+   "small": [
+    "chime tubes identical"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "far pillar, rib dome",
+   "wrong": [],
+   "small": [
+    "ribs perfectly regular, uncharred, unbroken"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "tall pillar, lines",
+   "wrong": [],
+   "small": [
+    "pillar kinks crookedly near the head",
+    "lines pass into the pillar with no tie"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "small thatched house from above",
+   "wrong": [
+    "flat dark planks and debris lie pasted on the thatch"
+   ],
+   "small": [
+    "tree leaves are separate flat blades, many floating free of twigs"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "pillars, standing stones, table, big house",
+   "wrong": [
+    "a black flat ivy cutout hangs on the terrace pillar"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "big dome part thatched, stones",
+   "wrong": [],
+   "small": [
+    "thatch torn edge is a straight rectangle",
+    "stones plain"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "pillar behind tree",
+   "wrong": [],
+   "small": [
+    "tree leaves are separate flat blades, many floating free of twigs"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "terrace walls, stair, paving",
+   "wrong": [
+    "outer stair crosses the wall as a jumble of overlapping slabs"
+   ],
+   "small": [
+    "paving strip ends ragged on sand"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "pillar foot, paving, stair",
+   "wrong": [],
+   "small": [
+    "paving is loose slabs with sand between",
+    "stair a plain block flight"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "stair, ruined round tower",
+   "wrong": [],
+   "small": [
+    "rubble scattered as identical chips",
+    "ruin top a ring of equal stones"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "ruined tower with tree, walls",
+   "wrong": [],
+   "small": [
+    "tree stands in the tower floor without breaking paving"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "tall pillar, line, beads",
+   "wrong": [],
+   "small": [
+    "pillar stones flat painted"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "dome top, open ribs",
+   "wrong": [
+    "a round-edged square hole of sky cut crisply through the thatch"
+   ],
+   "small": [
+    "thatch edge plates"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "dome ribs and thatch",
+   "wrong": [],
+   "small": [
+    "torn thatch ends in straight strips"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "sky, leaves, pillar top",
+   "wrong": [],
+   "small": [
+    "tree leaves are separate flat blades, many floating free of twigs"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "pillar, standing stone, bush on wall",
+   "wrong": [
+    "ivy by the pillar is a flat black silhouette",
+    "bush on wall top hangs over the face, rooted in nothing"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "house door, stone table, jar",
+   "wrong": [],
+   "small": [
+    "house wall flat paving",
+    "doorway dim and shallow"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "house window, standing stone",
+   "wrong": [],
+   "small": [
+    "wall flat painted",
+    "window tiny"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "standing stone, far pillar, trees",
+   "wrong": [],
+   "small": [
+    "far stones plain"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "terrace wall foot, ferns, ivy",
+   "wrong": [
+    "ivy on the terrace wall is flat leaf cards stuck on"
+   ],
+   "small": [
+    "wall stones are a flat painted surface with drawn black joints"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "terrace wall, rubble, stair side",
+   "wrong": [
+    "terrace wall has a hard vertical seam where two panels meet"
+   ],
+   "small": [
+    "rubble lumps identical"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "stair and wall",
+   "wrong": [
+    "hard vertical seam and a striped grey tab on the terrace wall"
+   ],
+   "small": [
+    "steps identical blocks"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "wall foot, ferns, bushes",
+   "wrong": [
+    "striped grey tabs stick out of the terrace wall"
+   ],
+   "small": [
+    "flat wall"
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

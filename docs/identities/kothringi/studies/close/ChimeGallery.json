@@ -6,11 +6,11 @@
   "deep-5.jpg"
  ],
  "renders_sha": [
-  "cd55a5e1f76c9a041dce7359ddcb0dfc604e191a8915dc3111417e4e0858185f",
-  "3ccc272e3c591cab5b46d9f91357f8d4cfc9758b36d21382e8a6a04d681aace9"
+  "206b62175c2ac4369dc3de5d975730c36dd8e9b093dec0a30399f30d4da7831a",
+  "666fdb828b1c927cb4b407849fc6bcee6d2292122819a7737f72e46bb986571b"
  ],
  "whole": {
-  "says": "Layout, arches, chimes, grave shelves and flag floor are there; masonry is flat cobble with smeared low-grain texture and thin dark joints, carved slabs are muddy, the window arch is ill fitted, little grit or roots. In the second view the near chimes are flat untextured open shells.",
+  "says": "Passage, arches, niches, chimes and floor all stand; study's dressed deep masonry is replaced by one flat cell pattern and a broken window.",
   "score": 73
  },
  "squares": [
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "upper left wall of large flat cobbles, a sliver stone edge",
-   "says": "Faces flat and stretched, soft smeared grain, no grit or moss; thin torn slivers where stones meet at the right.",
-   "score": 55
+   "there": "Close flat wall stones with a ragged overlapping shard edge.",
+   "says": "Study richer: deep rough blocks with grit; ours painted flat cells, smeared, torn shard edges.",
+   "score": 60
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4.2
    ],
    "render": 2,
-   "there": "rib arch of wedge stones, cobbled vault, far chime row",
-   "says": "Arch stones sound but smooth; vault behind is flat paving-like cobble; no hanging roots.",
-   "score": 72
+   "there": "Dressed arch ring, cell vault, far chime rack.",
+   "says": "Study richer: deep layered ribs, coursed wall, roots; ours flat cell vault and no roots.",
+   "score": 74
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "chime row on rusted bar and rings with bead strings",
-   "says": "Tubes are smooth gradient with little verdigris mottling; rings small, beads uniform bright balls.",
-   "score": 83
+   "there": "Rack, ringed tubes, strung beads.",
+   "says": "Nearly level: ours tubes smoother, less pitted; chain links simpler rings.",
+   "score": 90
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "near chime tubes, beads, bar",
-   "says": "Same: clean smooth tubes, plastic-looking beads, less worn metal.",
-   "score": 83
+   "there": "Rack, tubes, beads.",
+   "says": "Near level; study has heavier chain, worn tubes, fuller bead strings.",
+   "score": 90
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.5
    ],
    "render": 1,
-   "there": "window of large faceted blocks with deep sill, dark wall beyond",
-   "says": "Arch blocks are tilted facets that overlap and gap, not fitted wedges; smeared faces; beyond is only a flat wall, no second window.",
-   "score": 62
+   "there": "Pointed window of shard-like blocks and dark passage.",
+   "says": "Study far richer: crisp dressed voussoirs; ours overlapping paper-cornered slabs, ragged head.",
+   "score": 55
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     8.2
    ],
    "render": 2,
-   "there": "pier and arch stones, passage with chimes",
-   "says": "Pier blocks have soft stretched texture and plain edges; no moulded narrow window.",
-   "score": 72
+   "there": "Jamb, arch stones, passage with chimes and niche.",
+   "says": "Study richer: moulded pier and arched slit; ours plain slabs, cell strip between with gaps.",
+   "score": 70
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.8
    ],
    "render": 2,
-   "there": "shelved grave niches with carved discs, lamp glows, flags",
-   "says": "Carvings shallow and muddy, shelves uniform bars; no arched lamp niche or bracket; floor lamp is a bare glow.",
-   "score": 70
+   "there": "Shelf niches with carved discs, candles, cell wall.",
+   "says": "Study richer: framed slabs in stone uprights, arched lamp niche, skulls; ours long plain ledges.",
+   "score": 78
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "carved disc slab in stone frame with shelf, candle below",
-   "says": "Harsh black-and-white blotched texture buries the carving; frame is thin uniform bars; nothing laid in the niche shelf.",
-   "score": 60
+   "there": "Carved disc slab in block frame with shelf.",
+   "says": "Study richer: crisp carving, individual frame stones; ours noisy blotched surface, blurred carving.",
+   "score": 74
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9
    ],
    "render": 1,
-   "there": "jamb blocks and deep sill slab over cobbled wall",
-   "says": "Sill is one soft slab, jamb blocks rounded and smooth, no worn joints; no column drum.",
-   "score": 75
+   "there": "Sill slab, stacked jamb plates, cell wall.",
+   "says": "Study richer: fitted deep sill and jamb; ours jamb blocks skewed plates, single slab sill.",
+   "score": 62
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "sill, wall foot, flags, fern",
-   "says": "Wall stones flat, an open black slit in the wall below the sill, little grit at the foot.",
-   "score": 70
+   "there": "Sill, cell base wall, floor, fern.",
+   "says": "Study richer: coursed pier with grit at foot; ours flat cells, thin gaps, little rubble.",
+   "score": 72
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     10
    ],
    "render": 1,
-   "there": "flagged floor with joints, few leaf chips and pebbles",
-   "says": "Flags good; joints plain, grit and pebbles very sparse, litter reads as paper chips.",
+   "there": "Flag floor, pebbles, leaf bits, kerb.",
+   "says": "Study richer: sunk joints with gravel; ours flatter flags, painted joints, flat leaf chips.",
    "score": 85
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "low niche under shelf, block bench, candle (basket not counted)",
-   "says": "Niche is a dark gap with few framing blocks; piers and coursing much thinner than the study's, bench block smeared.",
+   "there": "Crate on block, niche post, cell wall.",
+   "says": "Study richer: coursed shelf and niche blocks with bones; ours dim niche, plain block, ragged plates.",
    "score": 70
   }
  ],
- "whole_sha": "2ed92d4f7c3ff3de46b1aea53143e84d31d3c3b3c7f98069cb47f500010319f2"
+ "whole_sha": "f51688bf272f502df2cef9c61d8ccf675246fd267613f174b888f34ecdb2b075"
 }

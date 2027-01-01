@@ -6,12 +6,12 @@
   "seam-8.jpg"
  ],
  "renders_sha": [
-  "ee0bb02432b6a6ca7bfcd1042b8d0c94dfe2dbf2fcbf6947845cd4ee90c7a11f",
-  "aa32c7438ed3c1c3df4bf3f84cb79c10604ed533ec549d727c001ca9e9af172f"
+  "29459cd930bd3f2a4cfe4ee31c26885153f8ae17b224f152fb4507fdff935583",
+  "103148ee4ebd8f84ce361fd35b85c93bc034a88c623c03cb2a5d222ee089cacb"
  ],
  "whole": {
-  "says": "The same timbered rock drift with lashed props; the hanging tubes are thin smooth green rods with no patina, the near walls are flatter and smeared, and the lamp on its ledge, ore stain and web at the far fork are gone.",
-  "score": 78
+  "says": "same tunnel, props and tubes; rock is flatter slab plates, no lamp, fewer tools, plainer floor and tubes",
+  "score": 74
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3.3
    ],
    "render": 1,
-   "there": "rock vault with creased folds, beam end and lashing",
-   "says": "rock nearly as layered but has smeared, pinched creases; no near tube here",
+   "there": "layered rock vault, beam end, rope lashing",
+   "says": "study richer: fine broken beds; ours larger smoother plates, chevron lashing",
    "score": 82
   },
   {
@@ -38,8 +38,8 @@
     4.6
    ],
    "render": 1,
-   "there": "great beam, rope lashing, two thin green tubes, vault",
-   "says": "timber as rich; tubes are narrow smooth rods with a colour gradient, no verdigris or pitting",
+   "there": "cap beam, two hung tubes, dark vault",
+   "says": "study richer: fractured lit vault, pitted verdigris tube; ours smooth gradient tubes",
    "score": 80
   },
   {
@@ -52,9 +52,9 @@
     4.8
    ],
    "render": 1,
-   "there": "vault, second frame, thin green tubes",
-   "says": "vault depth good; tubes plain",
-   "score": 83
+   "there": "tubes under top beam, far beams, web, vault",
+   "says": "study richer: deep sculpted ledges; ours dim flat vault, ruled web lines, plain tubes",
+   "score": 76
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.3
    ],
    "render": 1,
-   "there": "right upper rock, soft and pale",
-   "says": "flat soft surface with faint cracks against blocky deep beds",
-   "score": 62
+   "there": "upper right rock wall",
+   "says": "study richer: blocky jointed beds; ours smeared face with knife-edged plates",
+   "score": 66
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     9.8
    ],
    "render": 1,
-   "there": "pale rock, glare at left edge, post",
-   "says": "no clay lamp on a ledge, no green ore stain; ledge weak",
-   "score": 62
+   "there": "glowing slabs on ledges, post",
+   "says": "study far richer: clay lamp with flame, ore stain, cracked face; ours glowing pale blocks",
+   "score": 55
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.5
    ],
    "render": 1,
-   "there": "lashed post, thin tubes, rock wall, second post",
-   "says": "post fully as good; near tube slight and plain; no pick or ingot stack (loose items)",
-   "score": 85
+   "there": "post, two tubes, ledged wall, crate",
+   "says": "study richer: pick, ingot stacks, smoother arch; ours post good but no stone pad at near post",
+   "score": 78
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     8.2
    ],
    "render": 1,
-   "there": "barrel, second props, far passage",
-   "says": "props and wall as rich; no web or blue-green light at the fork",
-   "score": 84
+   "there": "barrel, post, web, far tubes",
+   "says": "near level; study has dark rounded side opening and web; ours post bark tiled, fork cluttered",
+   "score": 86
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "right wall rock with a long ledge crack",
-   "says": "fewer deep cracks, soft low-resolution patches",
-   "score": 73
+   "there": "right wall of overlapping slabs",
+   "says": "study richer: one fractured face; ours floating flat slabs with paper edges",
+   "score": 52
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.8
    ],
    "render": 1,
-   "there": "lower left rock with one slanting crack, glare",
-   "says": "beds and ledges much shallower, surface washed and smooth",
-   "score": 68
+   "there": "ledge slabs with glowing blocks, post foot",
+   "says": "study richer: continuous slanting cracked beds; ours boxy slabs and white glare",
+   "score": 65
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "rock floor, post foot, rope coil, crate",
-   "says": "floor broken and gritty but dry, no puddles or rubble; equal post pad only at the far post",
-   "score": 85
+   "there": "post, rope coil, crate, floor, ledges",
+   "says": "study richer: stone pad, rubble, puddles, wet wear; ours drier plainer floor",
+   "score": 76
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "woven lidded basket",
-   "says": "a stand-in for the game's own basket: not counted",
-   "score": null
+   "there": "lidded hamper (stand-in), barrel, post foot, slab wall",
+   "says": "basket not counted; rest poorer: post without pad, ruled slab edge",
+   "score": 70
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "right lower rock, smooth",
-   "says": "smeared flat surface, no sharp sloping beds or edges",
-   "score": 60
+   "there": "flat ramp-like slab wall",
+   "says": "study far richer: sharp broken beds; ours two smooth ruled planks of rock",
+   "score": 48
   }
  ],
- "whole_sha": "f43b122f475fe6d213ec2bdf7cfee27b29f9c7eaab6bda5972783b1cabd95eb6"
+ "whole_sha": "cdc63438010f638e17c9a261b81ca1af8ea2e4dfe48144df347376fa463c8c53"
 }

@@ -383,7 +383,7 @@ def straw(m, at, w, l, n=70, seed=0, yaw=0.):
     for i in range(n):
         x, y, a, k = g.uniform(-w/2, w/2), g.uniform(-l/2, l/2), g.uniform(0, math.pi), g.uniform(.05, .13)
         p, d = np.array([at[0]+c*x-s_*y, at[1]+s_*x+c*y, at[2]+g.uniform(.006, .028)]), np.array([math.cos(a)*k, math.sin(a)*k, g.uniform(0, .012)])
-        craft.rope(m, [p-d, p+d], .0032, NEW, sides=3, col=g.uniform(.8, 1.2), tail=False)
+        craft.rope(m, [p-d, p+[0, 0, .004], p+d], .0042, NEW, sides=3, col=np.array([1.5, 1.3, .9])*g.uniform(.75, 1.1), tail=False)
 
 
 def web(m, at, a, b, r=.45, seed=0):

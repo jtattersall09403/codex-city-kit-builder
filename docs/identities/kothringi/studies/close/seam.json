@@ -8,14 +8,14 @@
   "seam-4.jpg"
  ],
  "renders_sha": [
-  "648d1e69f35cbef3922e0081d3a34d53619bfc234d61de22de3d75539fdc009e",
-  "81a68cccb83067a83080a59ae5237465d0dc391c26c354255e7b06197bdb5c6b",
-  "568d47c4023886886845f4f33fd320beb93f957e02ac5b0985ccdfddb388732f",
-  "421d3caeb1a27eeb7df42cd3d9a14eb431ba90ebc092c13bd4739b9dbf52a06c"
+  "f7c2a709326823d2a6d83ea7d354478ae265f396150f84bbb8e234340f7d5b0a",
+  "80f8bf17af8504c641f6cf42d4be44d3fe9f95cfcafb2e846e4f3a1d15f0b585",
+  "0954683510eacde31f6cb988730a1f7445b663c4f3eb5cce9fb2c35b35813c03",
+  "d854b86fbdfb8c413a98157b0d3d2c53a7003e194b319b7c81f5e23a60255aba"
  ],
  "whole": {
-  "says": "The same cliff street with stair, forge, pillars and bell frame, well made; poorer in hanging growth, ground-level working clutter (no woodpile or arched kiln mouth) and small lit pieces.",
-  "score": 88
+  "says": "same composition and rich stone; short in kiln mouths and fire, forge interior, ivy mass, awnings, yard clutter",
+  "score": 74
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.4
    ],
    "render": 1,
-   "there": "cracked rock face, strand ivy, dark roots, tree",
-   "says": "rock as rich; ivy hangs as thin sparse strings rather than a leafy mass, roots read as dark cables",
-   "score": 88
+   "there": "cliff corner with roots, vines and trees",
+   "says": "near level: rock fine; ivy in study is dense leaf mass, ours thin straight strips",
+   "score": 78
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     3.4
    ],
    "render": 1,
-   "there": "layered rock with strand ivy, root cluster, moss patches",
-   "says": "rock equal or richer; ivy curtain thin and stringy, no bare pale root mass, no ferns on the lip",
-   "score": 83
+   "there": "cliff top, vine curtains, root mass, rust-stained rock",
+   "says": "study richer: thick clumped ivy, ferns, pale root fan; ours combed flat ribbons and a shelf patch",
+   "score": 70
   },
   {
    "square": "A3",
@@ -56,17 +56,17 @@
     3.8
    ],
    "render": 1,
-   "there": "rock face top with roots and ivy, red awning, timber screen",
-   "says": "rock and screen about equal; one awning only, ferns on top lacking, plank screen flat",
-   "score": 88
+   "there": "cliff crown, ferns, plank screen with red awning",
+   "says": "study richer: both awnings, ferns, root curtain; ours bare plank panel, one awning",
+   "score": 74
   },
   {
    "square": "A4",
    "shows": "sky and free-standing trees",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "only sky and free-standing trees",
+   "there": "sky and trees",
+   "says": "free-standing trees and sky, not counted",
    "score": null
   },
   {
@@ -79,9 +79,9 @@
     7.2
    ],
    "render": 1,
-   "there": "cliff, timber mine mouth with hanging pieces, pillar, lit wall",
-   "says": "frame and pillar equal; mouth is a featureless dark hole with no visible depth, no blue awning",
-   "score": 88
+   "there": "cliff flank, plank mine door, lamp niche, pillar",
+   "says": "study richer: framed arched mouth with hangings, deep ledge, ivy; ours flat plank frame, black hole",
+   "score": 72
   },
   {
    "square": "B2",
@@ -93,9 +93,9 @@
     6.8
    ],
    "render": 1,
-   "there": "forge recess with hood and fire, blue and red awnings, block parapet stair with rail",
-   "says": "about as rich; hood is a plain smooth cone without rivets, no hanging lantern or steam",
-   "score": 88
+   "there": "forge recess, hood, awnings, block stair and rail",
+   "says": "study richer: fitted shelves in recess, riveted hood, roped posts, lantern; ours smooth box, paper-shade hood",
+   "score": 70
   },
   {
    "square": "B3",
@@ -107,9 +107,9 @@
     7.2
    ],
    "render": 1,
-   "there": "pillar, green bell on A-frames, rubble wall, arched door with lamp and rail",
-   "says": "equally built; door is a dark slot with a weak stone surround",
-   "score": 93
+   "there": "pillar, upper door, rail, bell on frame, wall",
+   "says": "close; study has carved lit stone arch, rope lashing, banded bell; ours smoother bell, dim door",
+   "score": 85
   },
   {
    "square": "B4",
@@ -121,9 +121,9 @@
     7.4
    ],
    "render": 1,
-   "there": "timber racks with hung chimes in haze",
-   "says": "posts and lashings as rich; chimes are fewer and hard to read",
-   "score": 90
+   "there": "chime racks in trees",
+   "says": "ours level: posts, lashings and hung chimes as full",
+   "score": 92
   },
   {
    "square": "C1",
@@ -135,23 +135,23 @@
     8
    ],
    "render": 1,
-   "there": "mine door base, stone step, pillar foot, grass and shrubs",
-   "says": "wall foot as good; no woodpile, door base bare and hazy",
-   "score": 80
+   "there": "mine door foot, wall, pillar, grass",
+   "says": "study richer: stacked woodpile, ferns, layered ground; ours plank door and bare floor",
+   "score": 70
   },
   {
    "square": "C2",
    "shows": "domed earth kiln with dressed stone mouth and fire, firewood, hand cart, sacks and pots",
    "ours": [
-    4.6,
-    6.8,
-    7.2,
-    9.2
+    2.5,
+    5.8,
+    5.4,
+    8.4
    ],
-   "render": 4,
-   "there": "woven handcart with rope coil, ring stones",
-   "says": "cart well patterned but wheels are faceted lopsided discs; no firewood stack or sacks beside it (kilns not counted)",
-   "score": 72
+   "render": 1,
+   "there": "two kilns on stone drums, no fire",
+   "says": "study far richer: arched stone stoke mouth with fire, woodpile, cart; ours lidded lumps, stray jambs",
+   "score": 40
   },
   {
    "square": "C3",
@@ -163,9 +163,9 @@
     8.4
    ],
    "render": 1,
-   "there": "jar, pillar foot, stone ring, cobbles, bell frame feet",
-   "says": "as rich or richer in stone and paving",
-   "score": 96
+   "there": "pot, pillar, stone ring, frame feet, paving",
+   "says": "near level: ring and paving good; fewer tools and clutter at kiln foot",
+   "score": 88
   },
   {
    "square": "C4",
@@ -177,10 +177,10 @@
     8.4
    ],
    "render": 1,
-   "there": "stone ring, posts, cart rack, grass",
-   "says": "comparable; ferns fewer (plants not counted)",
-   "score": 93
+   "there": "ring, frame post, woven screen, hand cart, grass",
+   "says": "near level: same cart, screen and posts; ground flatter, fewer rocks",
+   "score": 86
   }
  ],
- "whole_sha": "3f7f33f81d5ab22ed3777ad7a57b7e152d0adf07cff00fa627a5d9b1859e9502"
+ "whole_sha": "94791cbf7b54341fd143c5dba351bfd40afe39a64e7c05cb8e60496e147f4153"
 }

@@ -1,0 +1,128 @@
+{
+ "renders": [
+  "pool-5.jpg"
+ ],
+ "renders_sha": [
+  "3d6db73d073145e926a5e47b204659ed16f875ae90a1f81ae679373df9d6a555"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 80,
+   "says": "frame, roof, bench good; thin stick rack, no front woven screen or grindstone, sparse work fittings"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "roof frame, chime, lamp",
+   "wrong": [],
+   "small": [
+    "chime tubes flat-coloured, no cord seen above"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "roof frame, hung herbs",
+   "wrong": [],
+   "small": [
+    "herb rack hangs on threads; herb tufts flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "roof, two lamps, chime",
+   "wrong": [],
+   "small": [
+    "lamp cords very thin"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "roof frame and wall plate",
+   "wrong": [],
+   "small": [
+    "thatch repeats in even rows"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "niche window, plaster, screen frame",
+   "wrong": [
+    "niche window holds a dark boulder-like lump, cannot be understood"
+   ],
+   "small": [
+    "crack decals repeat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "wicker screen, hoops, bench",
+   "wrong": [],
+   "small": [
+    "screen weave is blurred flat strips; hoops are bare rings"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "shelf unit, shuttered window, ledges",
+   "wrong": [],
+   "small": [
+    "ledge shelves sparse for a relic smith",
+    "window flat white"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "ledges, spear rack",
+   "wrong": [
+    "spear rack is thin sticks with flat blades and nothing else hung"
+   ],
+   "small": [
+    "spearheads flat as card"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "basket, sleeping bench, flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "bed end, bench leg, mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "bench with woven front, stone leg",
+   "wrong": [],
+   "small": [
+    "thin bristle lines under weave panel hang oddly"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "flag floor, rack foot",
+   "wrong": [],
+   "small": [
+    "flags a flat painted cell pattern, grooves uniform",
+    "this side of the room has nothing built"
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

@@ -1,0 +1,137 @@
+{
+ "renders": [
+  "pool-6.jpg"
+ ],
+ "renders_sha": [
+  "f752b3a9b3bf3b9fc1f4dd83e651dc5a7b32631e07e2d11a76cfa24eea734330"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 76,
+   "says": "pen, lamp, planks close; card weed, plate-like stones, decal floor weed, no water arch, fewer goods"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "vault stones and ledges",
+   "wrong": [],
+   "small": [
+    "wall stones are thin wavy-edged plates with black gaps"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "wall, weed tufts, lamp chains",
+   "wrong": [
+    "wall weed tufts are flat green card strips with straight cut ends"
+   ],
+   "small": [
+    "wall stones look like warped paper plates"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "wall, weed, lamp",
+   "wrong": [
+    "wall weed tufts are flat green card strips with straight cut ends",
+    "lower weed and roots hang in front of wall with nothing holding them"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "eel trap hung, weed, roots",
+   "wrong": [
+    "wall weed tufts are flat green card strips with straight cut ends"
+   ],
+   "small": [
+    "thin bare stick runs up through the ledge"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "barrel, basket, rope coils",
+   "wrong": [],
+   "small": [
+    "rope coils on wall hang without peg"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "pool with wicker pen",
+   "wrong": [
+    "pen reflection and far wall of pen render as a pale see-through ghost"
+   ],
+   "small": [
+    "water dead flat; rope ties on rim stiff"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "pen, window, basket",
+   "wrong": [
+    "window is a flat white cut-out where water should run through"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "eel trap, net, pots",
+   "wrong": [],
+   "small": [
+    "net is a faint flat grid"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "planks, rope, floor weed",
+   "wrong": [
+    "floor weed is rows of flat leaf decals in dead straight lines along planks"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "planks, rope, floor weed",
+   "wrong": [
+    "floor weed is rows of flat leaf decals in dead straight lines along planks"
+   ],
+   "small": [
+    "plank seams are drawn black lines"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "planks, basket foot",
+   "wrong": [
+    "floor weed is rows of flat leaf decals in dead straight lines along planks"
+   ],
+   "small": [
+    "end joints are thin drawn lines"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "planks, pots",
+   "wrong": [
+    "floor weed is rows of flat leaf decals in dead straight lines along planks"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

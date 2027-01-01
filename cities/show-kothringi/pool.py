@@ -226,11 +226,12 @@ def build():
     models()
     S = Scene("pool", (0, 200), ground, title="The Chime-Keepers' pool", hour="late afternoon")
     S.water = 0.
-    for a in range(15, 180, 15):
+    for a in range(0, 195, 15):
         if a == 90:
             continue
         S.put("Quay", 0, 0, LEVEL-3.02, a*D, "the round quay")
     S.put("Quay", 0, 0, LEVEL-3.02, 90*D, "the round quay")
+    for a in (-2, 197): S.put("Rubble", (RQ+1.)*math.cos(a*D), (RQ+1.)*math.sin(a*D), -1.9, a, "the quay's broken end")
     S.put("Rubble", 4.6, 13.1, -1.95, .4, "stones fallen from the quay, under water"); S.put("QuaySteps", (RQ-3.1)*math.cos(80*D), (RQ-3.1)*math.sin(80*D), LEVEL-9*.22+.01, 80*D-math.pi/2, "steps into the pool")
     for (n, r, a, q), key, leaf in zip(HOMES, ("ShopHouse", "GuestHouse", "SmallHouse", "SmallHouse", "SmallHouse"), ("DoorFlap", "DoorFlap", "DoorFlapS", "DoorFlapS", "DoorFlapS")):
         x, y, yaw = q*math.cos(a*D), q*math.sin(a*D), a*D-math.pi/2+(.0 if n != "Small" else .15)
@@ -268,7 +269,7 @@ def build():
         return T.deck(span_-2.5, 2.0, .55, 3, hung=1.9).add(q)
     piece("StreetDeck", streetdeck, big=True)
     S.put("StreetDeck", *(mid+[0, 0, .03]), yaw, "the hung street")
-    for i, t in enumerate((.155, .845)):                                     # houses hung under the street, each by its own cable from the deck's
+    for i, t in enumerate((.27, .745)):                                     # houses hung under the street, each by its own cable from the deck's
         q, r = ta+(tb-ta)*t, (1.35, 1.55, 1.25)[i]
         z = q[2]-4*.55*t*(1-t)-.42-1.9*r
         S.put(f"Hung{i}", q[0], q[1], z, (.25, -.2, .1)[i], "a hung house of reed")
@@ -285,7 +286,7 @@ def build():
         S.fire(f"lamp{i}", "candle", (x+.6*math.cos(a), y+.6*math.sin(a), LEVEL+2.77-.50), None, "LampPost", what="an oil lamp")
     for i, t in enumerate((ta, tb)):
         S.fire(f"top{i}", "candle", (t[0], t[1], t[2]+1.9), None, "PillarTop", what="a lamp under the sunshade")
-    piece("SunkRing", lambda: K.drum(2.5, 2.25, .72, top=K.broken(4, 2.25, .8, 30, 170), seed=14, moss=.7, wet=1.7)); S.put("SunkRing", -3.4, -6.6, -1.62, 1.1, "the ring of a drowned house")
+    piece("SunkRing", lambda: K.drum(2.5, 2.25, .72, top=K.broken(4, 2.25, .8, 30, 170), seed=14, moss=.7, wet=1.7)); S.put("SunkRing", -3.9, -8.9, -1.62, 1.1, "the ring of a drowned house")
     piece("Mooring", mooring, big=True); S.put("Mooring", 0, 0, 0, 0, "mooring posts and what is tied to them")
     S.put("Boat", 5.6, 12.0, 0, .55, "a boat"); S.put("Boat", -12.2, .8, 0, 1.9, "a boat")
     S.put("Shrine", 4.6, 27.6, None, 0, "the smiths' shrine"); S.put("Menhir0", -13.8, 26, None, .5, "a standing stone")

@@ -87,7 +87,7 @@ def standing(pose, rock, seed):
         return d
     def fine(P, k):
         x, y, z = P.T; n = k['n']; robe = (z < 1.28) & (V._body(P, q, pose == "reader", pose == "drummer", pose == "reader", False) < .012); a = np.arctan2(x, -y)
-        f = np.where(robe, .0135*np.sin(a*17+2.5*np.sin(z*5)+2.5*N1(P))*np.clip((1.3-z)/.4, .25, 1)*np.clip(1-np.abs(n[:, 2])*1.3, 0, 1)+.0014*N2(P), 0)
+        f = np.where(robe, .0100*np.sin(a*12+1.6*np.sin(z*4)+5*N1(P*.8))*(.45+.55*np.clip(N1(P*1.3)+.5, 0, 1))*np.clip((1.3-z)/.4, .25, 1)*np.clip(1-np.abs(n[:, 2])*1.3, 0, 1)+.0014*N2(P), 0)
         f += np.where((pose != "reader") & robe & (np.abs(z-.11) < .035), .004*(np.abs(np.hypot((a*.24) % .07-.035, z-.11)-.019) < .005), 0)+np.where(robe, .005*(np.abs(z-.86) < .018)*(pose != "reader"), 0)          # a hem of rings, a girdle
         hair = (z > 1.60) & (y > -.075); f += np.where(hair, .0026*np.sin(np.arctan2(x, z-1.55)*46+5*np.sin(y*14)), 0)
         pick = ~robe & (z < 1.45); f += np.where(pick, .0045*np.sin((x*.7+z)*95+4*N1(P))*(N1(P*1.9) > -.1)+.003*N2(P), 0)
@@ -136,11 +136,11 @@ def sheets(out=MADE, want=()):
     if not want or "KoCaptain" in want:
         s, t = standing("reader", 0, 3)
         cv.bake(out/"KoCaptain", [cv.Piece("captain", captain, (-1.04, -.36, 0.), (1.0, .36, .40), tris=7000, fine=knight, colour=granite((.33, .325, .30), .30, .16, .80), open_="foot", grid=.0075, most=.020, cell=(0, 0, 1, .52)),
-                                  cv.Piece("reader", s, (-.46, -.78, 0.), (.46, .50, 1.95), tris=5200, fine=t, colour=granite(MOONY, .20, .14, .74), open_="foot", grid=.0095, most=.018, cell=(0, .54, 1, .46))])
+                                  cv.Piece("reader", s, (-.46, -.78, 0.), (.46, .50, 1.95), tris=5200, fine=t, colour=granite(MOONY, .20, .14, .62), open_="foot", grid=.0095, most=.018, cell=(0, .54, 1, .46))])
     if not want or "KoFigures" in want:
         P = []
         for i, (pose, r) in enumerate((("reaching", .55), ("singer", .47), ("drummer", .44), ("listening", .58))):
-            s, t = standing(pose, r, i); P.append(cv.Piece(pose, s, (-.84, -.80, 0.), (.84, .52, 2.0), tris=5600, fine=t, colour=granite(MOONY, .28, .17, .74), open_="foot", grid=.0105, most=.018))
+            s, t = standing(pose, r, i); P.append(cv.Piece(pose, s, (-.84, -.80, 0.), (.84, .52, 2.0), tris=5600, fine=t, colour=granite(MOONY, .28, .17, .62), open_="foot", grid=.0105, most=.018))
         cv.bake(out/"KoFigures", P)
     if not want or "KoGuard" in want:
         cv.bake(out/"KoGuard", [cv.Piece("guard", guard, (-1.34, -.60, 0.), (1.34, 0., 2.24), tris=2600, fine=guarded, colour=granite((.36, .355, .32), .55, .45, .66), open_="back", grid=.013, most=.035)])

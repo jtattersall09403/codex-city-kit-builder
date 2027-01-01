@@ -1,0 +1,122 @@
+{
+ "renders": [
+  "pool-7.jpg"
+ ],
+ "renders_sha": [
+  "b3d44e33f2ffa4a8cebb463f2282dda6746eca1c30a53d13ee315aa9856101c6"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 87,
+   "says": "roof flatter than study's reed bundles, herbs flat cards, bare hearth and window; mats and left-out screens not counted"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "roof, hung herbs, painted band",
+   "wrong": [],
+   "small": [
+    "herb bunches are flat leaf cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "roof, chimes",
+   "wrong": [],
+   "small": [
+    "chime tubes plain; lump behind"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "roof, herb racks, chime",
+   "wrong": [],
+   "small": [
+    "herb racks hang on long threads from nothing visible"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "roof, lamp dish",
+   "wrong": [],
+   "small": [
+    "lamp dish smooth and blown out on one side"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "wall hanging, plaster, chest",
+   "wrong": [],
+   "small": [
+    "crack decals repeat; large bare wall"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "bench, table, hanging",
+   "wrong": [],
+   "small": [
+    "chest handles are thin loops"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "window, cauldron, beds",
+   "wrong": [],
+   "small": [
+    "window is flat white"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "shelves, jars, herbs",
+   "wrong": [],
+   "small": [
+    "herbs hang in front of jars; shelf sparse"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "bed, mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "two mats, hearth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "hearth, stool, mat",
+   "wrong": [],
+   "small": [
+    "hearth is a bare stone ring with logs, no grill"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "floor, bed corner",
+   "wrong": [],
+   "small": [
+    "bare flag floor; flags flat cell pattern"
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

@@ -86,6 +86,11 @@ def cliff():
             o = np.array([p for a_, b_ in zip(o, np.roll(o, -1, 0)) for p in (a_, (a_+b_)/2)]) if len(o) < 48 else o
         reveal(m, ROCK, o, lambda s, z: face(s, z, .16), deep, np.array(.62), foot=True, inner=.35)
         skin(m, ROCK, h, deep, 1.2, col=.4)
+        dim = lambda P, s, z: np.full(len(P), .74)          # the beds stand out of the back and of both sides as the picks left them
+        stick(m, h.buffer(-.05), deep, 1.0, False, dim, int(x0*7)+90, ROCK, (.5, 1.7), (.10, .36)); stick(m, h.buffer(-.05), deep, 1.6, False, dim, int(x0*7)+91, ROCK, (.25, .7), (.06, .20))
+        for sd, xw in ((False, x0+.06), (True, x1-.16)):
+            side_ = lambda s, z, xw=xw: np.stack(np.broadcast_arrays(np.asarray(xw, float), np.asarray(s, float), np.asarray(z, float)), -1)
+            stick(m, box(.5, z0+.05, 5.0, z0+GAP*.86), side_, 1.3, sd, dim, int(x0*7)+92+sd, ROCK, (.4, 1.5), (.06, .30))
         m.hull([(x, y, z) for x in (x0-.2, x1+.2) for y in (-.3, 5.4) for z in (z0-.6, z0+.02)])
         for a in (x0-.5, x1+.5):
             m.hull([(a+d, y, z) for d in (-.4, .4) for y in (-.6, 5.4) for z in (z0, z0+GAP)])
@@ -324,8 +329,8 @@ def build():
     piece("WoodPile", lambda: DR.woodpile(1.7, .85, 3)); S.put("WoodPile", -16.0, -1.3, BASE, .10, "wood for the kilns"); S.put("WoodPile", -2.9, -8.3, BASE, .5, "wood for the kilns")
     S.doors.append(dict(id="mine", slot="seam/mine/out", building="Cliff", key="Dark", to="Mine", at=[-13., .4, BASE], turn=0., arrival=[-13., -2., BASE], w=1.7, h=2.3))
     S.put("Pit", 3.4, -9.6, BASE+.02, .3, "the casting pit"); S.put("BellFrame", 3.4, -9.6, BASE, .3, "the frame over the pit"); S.put("Bell", 3.4, -9.6, BASE+3.55, .3, "the last bell the Kothringi cast, never fetched")
-    S.put("Kiln", -3.4, -10.6, BASE, .7, "a kiln"); S.put("KilnCold", -6.0, -12.0, BASE, .2, "a bead oven"); S.put("Chimney5", -1.4, -12.6, BASE-.1, 0, "a chimney"); S.put("Chimney3", -7.9, -10.2, BASE-.1, 0, "a chimney")
-    S.fire("kiln", "cook", (-3.4+.9*math.sin(.7), -10.6-.9*math.cos(.7), BASE+.12), .6, "Kiln", what="the kiln's stoke hole")
+    S.put("Kiln", -3.4, -10.6, BASE, -.25, "a kiln"); S.put("KilnCold", -6.0, -12.0, BASE, .2, "a bead oven"); S.put("Chimney5", -1.4, -12.6, BASE-.1, 0, "a chimney"); S.put("Chimney3", -7.9, -10.2, BASE-.1, 0, "a chimney")
+    S.fire("kiln", "cook", (-3.4-.9*math.sin(.25), -10.6-.9*math.cos(.25), BASE+.12), .6, "Kiln", what="the kiln's stoke hole")
     for i, q in enumerate(((-1.4, -12.6, 5.3), (-7.9, -10.2, 3.5))):
         S.fire(f"smoke{i}", "smoke", (q[0], q[1], BASE+q[2]), None, ("Chimney5", "Chimney3")[i], what="the kilns' smoke")
     S.put("Props", 12.2, -8.2, BASE, 0, "old pit props hung with new chimes"); S.put("Slag", 14.6, -3.2, BASE-.1, 0, "blue slag"); S.put("RockHeap", -16.6, -3.2, BASE-.1, 0, "waste from the mine"); S.put("RockHeap", 16.8, -.6, BASE-.1, 2, "fallen rock")

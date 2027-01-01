@@ -1,0 +1,256 @@
+{
+ "renders": [
+  "knights-6.jpg",
+  "knights-8.jpg"
+ ],
+ "renders_sha": [
+  "d3095e20b270442b824fa3e5300ae3f042ecc4013f537d8852f6eff81dfddaa9",
+  "edc1384248cb02f2f24b2d977edad164012c2bbf82b3827f32abac1fa2027ae4"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 82,
+   "says": "rich carved chest and glow; effigy crude, shelves bare, beads float, no mask or helmet"
+  },
+  {
+   "render": 2,
+   "score": 74,
+   "says": "effigy close is a lumpy doll, bare slab bench, smeared rubble, floating beads"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "wall rubble, ledges, beads",
+   "wrong": [
+    "coloured beads float on the wall with no wire or cord"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "wall, lamp on chains, beads",
+   "wrong": [
+    "coloured beads float on the wall with no wire or cord"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "wall, shield, lamp, beads",
+   "wrong": [
+    "stone ledge cuts through the top of the shield",
+    "coloured beads float on the wall with no wire or cord"
+   ],
+   "small": [
+    "shield is a glossy lathed disc"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "wall, ledge, lamp",
+   "wrong": [
+    "rubble stones smeared and torn into streaks",
+    "coloured beads float on the wall with no wire or cord"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "wall and big jar",
+   "wrong": [
+    "rubble stones smeared and torn into streaks"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "effigy on tomb, candles",
+   "wrong": [
+    "effigy is a smooth lumpy clay doll: no face, no hands, blotched legs",
+    "sword on the effigy is knobbed sticks"
+   ],
+   "small": [
+    "tomb frieze is one repeated disc"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "effigy legs, shelves, candles",
+   "wrong": [
+    "effigy is a smooth lumpy clay doll: no face, no hands, blotched legs",
+    "shelves stand nearly empty: candles only"
+   ],
+   "small": [
+    "effigy legs are ringed tubes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "wall and plain block bench",
+   "wrong": [
+    "bench of big plain slabs with nothing on it reads as grey boxes"
+   ],
+   "small": [
+    "rubble stones smeared and torn into streaks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "floor, jar, clay lamp",
+   "wrong": [],
+   "small": [
+    "kerb ring is broken flat strips"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "tomb front, candles, leaves",
+   "wrong": [],
+   "small": [
+    "debris is flat leaf chips and straight needles"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "tomb front, step, candles",
+   "wrong": [],
+   "small": [
+    "straight sticks crossed on the floor"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "chest and floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "wall, lamp, beads",
+   "wrong": [
+    "coloured beads float on the wall with no wire or cord"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "wall, ledges, beads",
+   "wrong": [
+    "coloured beads float on the wall with no wire or cord"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "wall, ledges, door head",
+   "wrong": [
+    "coloured beads float on the wall with no wire or cord"
+   ],
+   "small": [
+    "ledge blocks step and gap at joints"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "wall and ledge",
+   "wrong": [
+    "rubble stones smeared and torn into streaks",
+    "coloured beads float on the wall with no wire or cord"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "wall and block bench",
+   "wrong": [
+    "plain slab bench, a black box in shade"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "bench, effigy legs, jar",
+   "wrong": [
+    "effigy is a smooth lumpy clay doll: no face, no hands, blotched legs",
+    "sword on the effigy is knobbed sticks"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "stone door in arch",
+   "wrong": [],
+   "small": [
+    "door ornament is a flat stain, weak carving",
+    "ring pull is a thin hoop"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "wall and jar rim",
+   "wrong": [
+    "rubble stones smeared and torn into streaks"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "floor beside tomb, chest",
+   "wrong": [],
+   "small": [
+    "small object on floor is an unreadable yellow lump"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "tomb side and effigy",
+   "wrong": [
+    "effigy is a smooth lumpy clay doll: no face, no hands, blotched legs"
+   ],
+   "small": [
+    "frieze discs dark and flat"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "effigy head on pillow",
+   "wrong": [
+    "head is a featureless ball on a padded cushion"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "floor, weeds, jar",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

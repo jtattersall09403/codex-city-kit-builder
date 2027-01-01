@@ -1,0 +1,124 @@
+{
+ "renders": [
+  "pool-8.jpg"
+ ],
+ "renders_sha": [
+  "0fcb742e883160a09653accfaf3278b0a24a1925a41d424e9a454b7cca0faaa8"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 79,
+   "says": "hanks, coils, hearth good; no fibre baskets, fewer tools, bare loom, plain wall"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "wall plate, stone band, hanging on rod",
+   "wrong": [],
+   "small": [
+    "rope on beam is a thin straight strip"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "herb rack, rope hanks",
+   "wrong": [],
+   "small": [
+    "hanks identical, evenly spaced"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "chime, rope hanks",
+   "wrong": [],
+   "small": [
+    "a pale lump floats among chime tubes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "beam, hanks, herbs",
+   "wrong": [],
+   "small": [
+    "hanks are stiff flat strands"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "red hanging, loom frame with coils",
+   "wrong": [
+    "rope rings are stuck across the loom frame, no peg; frame is a bare grid"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "loom frame, jars, cauldron",
+   "wrong": [
+    "loom frame is bare rods with no warp or work on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "shelves, jars, table",
+   "wrong": [],
+   "small": [
+    "fleece bundle on table is a smooth white lump"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "coils, table, bare wall",
+   "wrong": [
+    "a big frame-shaped shadow falls on the bare wall"
+   ],
+   "small": [
+    "pink and purple flat discs on the table"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "bed, floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "bed, mat, hearth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "hearth, table legs",
+   "wrong": [
+    "dry straw lines float as thin scratches above the floor"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "crates, chest, rope",
+   "wrong": [],
+   "small": [
+    "rope coil clipped by frame edge; floor bare"
+   ]
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

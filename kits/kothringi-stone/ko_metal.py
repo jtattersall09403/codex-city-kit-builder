@@ -3,7 +3,7 @@ import math
 
 import numpy as np
 
-from ko_base import BEAD, COPPER, IRON, METAL, NEW, STONE, TIMBER, Mesh, craft, cuboid, stones, turn  # noqa: F401
+from ko_base import BEAD, COPPER, IRON, METAL, NEW, OLD, STONE, TIMBER, Mesh, craft, cuboid, stones, turn  # noqa: F401
 from lite import cover
 
 LENGTHS = (.35, .55, .8, 1.15, 1.6, 2.2)            # a chime's six lengths
@@ -32,6 +32,11 @@ def wire(m, path, r=.02, col=(.86, .92, .84), sides=5, strands=False):
         y = np.cross(T, x)
         w = s/(r*20)*math.tau
         craft.rope(m, Q+(x*np.cos(w)[:, None]+y*np.sin(w)[:, None])*r*.7, r*.62, WIRE, sides=4, col=(1., .98, .84), tail=False)
+
+
+def hawser(m, path, r=.02, col=(.96, .88, .72), sides=6):
+    """A rope of twisted fibre along a path, its lay to be seen: what carries the streets in the air."""
+    craft.rope(m, np.asarray(path, float), r, OLD, sides=sides, col=col, tail=False)
 
 
 def tie(m, at, axis, r, n=4, rope=.02):
@@ -184,19 +189,19 @@ def deck(L, w, sag=.25, seed=0, rails=True, gone=(), hung=0.):
         craft.member(m, (x, y0, z(x)-.03), (x, y1, z(x)-.03), L/n-.02, .055, TIMBER, f"board{int(g.integers(4))}", up=(-t, 0, 1), col=g.uniform(.74, 1.), seed=i, arris=.006)
     X = np.linspace(-L/2, L/2, 9)
     for y in (-w/2+.12, w/2-.12):
-        wire(m, [(x, y, z(x)-.09) for x in X], .032)
+        hawser(m, [(x, y, z(x)-.09) for x in X], .036)
     if rails:
         for y in (-w/2-.02, w/2+.02):
-            wire(m, [(x, y, z(x)+.95-.10*math.sin((x/L+.5)*math.pi*3)**2) for x in np.linspace(-L/2, L/2, 13)], .018)
-            wire(m, [(x, y, z(x)+.50) for x in X], .012, sides=4)
+            hawser(m, [(x, y, z(x)+.95-.10*math.sin((x/L+.5)*math.pi*3)**2) for x in np.linspace(-L/2, L/2, 13)], .022, sides=5)
+            hawser(m, [(x, y, z(x)+.50) for x in X], .014, sides=4)
             for x in np.linspace(-L/2, L/2, max(3, round(L/1.5)+1)):
-                wire(m, [(x, y*.97, z(x)-.09), (x, y, z(x)+.95)], .013, sides=4)
+                hawser(m, [(x, y*.97, z(x)-.09), (x, y, z(x)+.95)], .015, sides=4)
     if hung:
         c = lambda x: z(x)+1.05+hung*(2*x/L)**2
         for y in (-w/2-.10, w/2+.10):
-            wire(m, [(x, y, c(x)) for x in np.linspace(-L/2, L/2, 17)], .045, strands=True)
+            hawser(m, [(x, y, c(x)) for x in np.linspace(-L/2, L/2, 25)], .050, sides=8)
             for x in np.linspace(-L/2, L/2, max(3, round(L/1.1)+1))[1:-1]:
-                wire(m, [(x, y, c(x)), (x, y*.97, z(x)-.10)], .014, sides=4)
+                hawser(m, [(x, y, c(x)), (x, y*.97, z(x)-.10)], .017, sides=4); tie(m, (x, y, c(x)), (1, 0, 0), .052, 3, .011)
     k = max(2, round(L/1.6))
     for a, b in zip(np.linspace(-L/2, L/2, k+1), np.linspace(-L/2, L/2, k+1)[1:]):
         m.hull([(x, y, z(x)+o) for x in (a, b) for y in (-w/2, w/2) for o in (-.12, 0.)])

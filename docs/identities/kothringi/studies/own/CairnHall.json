@@ -1,0 +1,258 @@
+{
+ "renders": [
+  "deep-6.jpg",
+  "deep-8.jpg"
+ ],
+ "renders_sha": [
+  "729817ed53a5c4737c92306784d8c33bd1318bdec51b604079118dbeb2f1f11f",
+  "d66bf971350c4495db2bd36a220e13195d1674fc2735c69381d8ad50d0cea503"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 64,
+   "says": "Gate and door frame are fair, but the statue is a rippled shell, beads and blocks float and the rock is smeared texture."
+  },
+  {
+   "render": 2,
+   "score": 83,
+   "says": "Hall, cairns, altar and pool hold up; the breach is a flat blue panel, beads float as specks and the pool floor edge is slab cut-outs."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Iron gate, arch stones, hanging bead strings.",
+   "wrong": [],
+   "small": [
+    "Beads are big faceted solids on sticks."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Rock wall, projecting block, statue top.",
+   "wrong": [
+    "A squared stone block sticks out of the rock face unsupported, reading as floating.",
+    "The statue is a lumpy rippled shell with striped noise, crude head and hands; not carved stone."
+   ],
+   "small": [
+    "Rock wall is a stretched, criss-crossed cracked texture, smeared up close."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Projecting block, statue hand and hood, beads.",
+   "wrong": [
+    "A squared stone block sticks out of the rock face unsupported, reading as floating.",
+    "Single beads hang in mid air against the rock with no cord.",
+    "The statue is a lumpy rippled shell with striped noise, crude head and hands; not carved stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Rock wall with two beads.",
+   "wrong": [
+    "Single beads hang in mid air against the rock with no cord."
+   ],
+   "small": [
+    "Rock wall is a stretched, criss-crossed cracked texture, smeared up close."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Gate bars with scrolls, beads and hung tubes, jamb stones.",
+   "wrong": [],
+   "small": [
+    "Bead strings run across the gate as straight rods."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Rock and statue arm.",
+   "wrong": [
+    "The statue is a lumpy rippled shell with striped noise, crude head and hands; not carved stone.",
+    "A thin pale shard hangs by the statue's hand."
+   ],
+   "small": [
+    "Rock wall is a stretched, criss-crossed cracked texture, smeared up close."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Statue back slab.",
+   "wrong": [
+    "The statue is a lumpy rippled shell with striped noise, crude head and hands; not carved stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Rock ledge, small knob, loose gems.",
+   "wrong": [
+    "Single beads hang in mid air against the rock with no cord.",
+    "A squared stone block sticks out of the rock face unsupported, reading as floating."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Gate foot and floor.",
+   "wrong": [],
+   "small": [
+    "Floor is the same smeared rock texture."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Floor, statue base, jar.",
+   "wrong": [
+    "The statue is a lumpy rippled shell with striped noise, crude head and hands; not carved stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Statue base, jar, dark floor.",
+   "wrong": [
+    "The statue is a lumpy rippled shell with striped noise, crude head and hands; not carved stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Dim floor and wall.",
+   "wrong": [],
+   "small": [
+    "Rock wall is a stretched, criss-crossed cracked texture, smeared up close."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Vault rock and stalactites.",
+   "wrong": [],
+   "small": [
+    "Rock wall is a stretched, criss-crossed cracked texture, smeared up close."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Vault with stalactites and hanging roots.",
+   "wrong": [],
+   "small": [
+    "Stalactites are plain thin spikes, stuck on."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Smoke hole, roots, stalactites, cord.",
+   "wrong": [],
+   "small": [
+    "Root leaves are flat pale cards."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Vault rock.",
+   "wrong": [],
+   "small": [
+    "Rock wall is a stretched, criss-crossed cracked texture, smeared up close."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Broken wall opening with a blue light behind.",
+   "wrong": [
+    "The breach shows a flat blue panel with ruled seam lines, like an unfinished placeholder."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Jar, cairn, bells on a cord, lamp.",
+   "wrong": [],
+   "small": [
+    "Beads on the cairn read as specks."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Gate, hanging bowl, statue, cairn, bells.",
+   "wrong": [
+    "Single beads hang in mid air against the rock with no cord."
+   ],
+   "small": [
+    "Statue is a pale rippled lump."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Wall with beads, cairn, seated statue.",
+   "wrong": [
+    "Single beads hang in mid air against the rock with no cord."
+   ],
+   "small": [
+    "Statue surface has striped noise."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Near cairn side, slab floor, water.",
+   "wrong": [],
+   "small": [
+    "Floor slabs end over the water as thin plates."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Cairn in the pool and slab floor.",
+   "wrong": [
+    "The pool edge is jagged flat slabs with square gaps, not a made or natural rim."
+   ],
+   "small": [
+    "Cairn courses are near-identical rounded boxes."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Carved altar, pool edge, slab floor.",
+   "wrong": [
+    "The pool edge is jagged flat slabs with square gaps, not a made or natural rim."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Bedding, jar, seated statue, cairn edge.",
+   "wrong": [
+    "The seated statue's lower half is a smooth white lump with no folds or base."
+   ],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

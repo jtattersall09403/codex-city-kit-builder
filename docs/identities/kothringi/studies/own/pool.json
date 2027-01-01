@@ -1,0 +1,500 @@
+{
+ "renders": [
+  "pool-1.jpg",
+  "pool-2.jpg",
+  "pool-3.jpg",
+  "pool-4.jpg"
+ ],
+ "renders_sha": [
+  "279e19b00a17b8e10516107d3d9d9554ce5f9e34d4e3b1d89befe7231ce7d1cb",
+  "ef2df4010d21990552c962316e421093826729a7eb83348d8119363235cdc3e6",
+  "0b6fa70583bf895f206c7da6783cd12db2cc5fa28b6ee9e4d07acd9fb78b8b08",
+  "43bf1015a91384231c2b7232edbc2cbb017d5f31bdbe51a17e466a8921169163"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 72,
+   "says": "towers, bridge and huts read well; flat thatch tiers, flat cloth, bare water, few hung goods"
+  },
+  {
+   "render": 2,
+   "score": 68,
+   "says": "pixel-cut eaves, flat painted stone walls, leaf-card clump"
+  },
+  {
+   "render": 3,
+   "score": 62,
+   "says": "pipe-like handropes, thin rails, plain deck, flat cloth"
+  },
+  {
+   "render": 4,
+   "score": 66,
+   "says": "floating stair slabs, glitched ruin wall, holed quay, card washing"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "lookout kiosk thatch, trees",
+   "wrong": [],
+   "small": [
+    "kiosk lamp is a bare glow with no visible holder"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "sky, bridge handropes",
+   "wrong": [],
+   "small": [
+    "thin handropes read as bare rods"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "sky, bridge rail, kiosk edge",
+   "wrong": [],
+   "small": [
+    "rail wire-thin"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "right lookout kiosk on tower",
+   "wrong": [],
+   "small": [
+    "lamp a bare glow"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "left hut, fire, left tower, stair",
+   "wrong": [
+    "tower stair blocks jut with nothing under them"
+   ],
+   "small": [
+    "rope lines end without fixing"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "bridge, small stilt hut, washing line, far huts",
+   "wrong": [
+    "bridge towels are flat stiff rectangles",
+    "long poles stab through the small hut's thatch"
+   ],
+   "small": [
+    "washing hangs as flat cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "bridge, hung basket, stilt hut, huts",
+   "wrong": [
+    "long poles pass into stilt hut thatch, no bracket"
+   ],
+   "small": [
+    "basket hangs on an unseen thread"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "right tower stair, right hut",
+   "wrong": [
+    "stair is separate slabs cantilevered in air, no support or rail at top"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "ring of stones in water, posts, boat",
+   "wrong": [
+    "ring wall is a flat painted stone pattern with black seams; capping rocks sit apart on it"
+   ],
+   "small": [
+    "posts are plain cylinders"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "stone ring and water",
+   "wrong": [
+    "ring wall top is a cut straight seam; faces flat"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "water with reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "water, posts, hung creels, steps",
+   "wrong": [],
+   "small": [
+    "posts identical"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "wind chime, kiosk, bridge",
+   "wrong": [
+    "chime rod spans the sky with no visible support"
+   ],
+   "small": [
+    "chime tubes are plain flat brown pieces"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "wind chime on rod",
+   "wrong": [
+    "rod hangs in sky with no support"
+   ],
+   "small": [
+    "a lump floats behind the tubes"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "hut thatch with red rope",
+   "wrong": [
+    "thatch edges break into square pixel blocks"
+   ],
+   "small": [
+    "rope bends in stiff straight segments"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "thatch eave close",
+   "wrong": [
+    "eave fringe is cut into square pixel stair-steps"
+   ],
+   "small": [
+    "thatch is flat crossed straw texture"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "stilt hut, washing, tower",
+   "wrong": [
+    "bridge towels are flat stiff rectangles"
+   ],
+   "small": [
+    "poles prop the stilt hut through thatch"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "far huts, quay, stall",
+   "wrong": [],
+   "small": [
+    "far huts look alike"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "eave, hanging herbs, stone wall",
+   "wrong": [
+    "eave fringe is square pixel blocks",
+    "stone wall is a flat crazy-paving picture with black joints"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "hut wall close",
+   "wrong": [
+    "wall stones are flat painted cells, stretched, no depth"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "woven fish pen, boat, rubble",
+   "wrong": [
+    "woven pen hovers on the water, not sunk into it"
+   ],
+   "small": [
+    "pen weave is flat straps"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "boat, quay edge, fallen blocks",
+   "wrong": [],
+   "small": [
+    "quay blocks are boxy, fallen blocks look dropped at random"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "paving, wall base",
+   "wrong": [
+    "wall and paving read as the same flat cell pattern"
+   ],
+   "small": [
+    "base blocks sit separately against wall"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "leaf mass before hut wall",
+   "wrong": [
+    "ivy clump stands free of the wall as a hollow leaf-card shape like a topiary animal"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "bridge handrope near",
+   "wrong": [
+    "handrope is a faceted smooth brown tube with twisted mesh glitch, not rope"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "sky and ferns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "sky, kiosk cap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "handrope near",
+   "wrong": [
+    "handrope reads as rusty pipe, no strand"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "hut thatch dome, handrope",
+   "wrong": [
+    "handrope a smooth faceted tube"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "handrope, hut beyond",
+   "wrong": [
+    "handrope faceted and kinked like pipe"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "bridge to kiosk",
+   "wrong": [
+    "handrope reads as pipe"
+   ],
+   "small": [
+    "a loose stick lies on the deck end"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "handrope and post",
+   "wrong": [
+    "handrope is lumpy smooth tube; rail posts have no lashings"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "doorway with awning",
+   "wrong": [
+    "door is a flat lattice panel"
+   ],
+   "small": [
+    "awning is a flat card on two sticks"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "deck, hung sackcloth",
+   "wrong": [
+    "sackcloth is a flat stiff card folded through the rail"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "deck planks, red cloth",
+   "wrong": [
+    "rail posts stand beside the plank ends, joined to nothing"
+   ],
+   "small": [
+    "plank ends jagged, no stringer"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "rail over water, creel frame",
+   "wrong": [
+    "a rail post stops short as a sawn stub"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "kiosk edge, trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "kiosk underside, bridge end, tower",
+   "wrong": [],
+   "small": [
+    "bridge deck meets tower with no bearing beam"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "bridge underside, hung gourds",
+   "wrong": [],
+   "small": [
+    "gourds and basket hang on hair-thin lines"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "bridge underside",
+   "wrong": [],
+   "small": [
+    "no cross bearers under planks"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "hut dome, bead string",
+   "wrong": [],
+   "small": [
+    "pole and bead string end in air"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "tower, stilt hut, stair slabs",
+   "wrong": [
+    "stair slabs float against the stilt hut, nothing holds them",
+    "long poles pierce the stilt hut roof"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "washing line, huts",
+   "wrong": [
+    "washing is flat square cards with no fold"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "washing line, trees",
+   "wrong": [
+    "washing line ends in the leaves, tied to nothing",
+    "washing is flat cards"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "boat, reeds, stair slabs",
+   "wrong": [
+    "stair is a stack of loose floating slabs"
+   ],
+   "small": [
+    "reeds are thin straight straws"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "stilt hut on stone drum",
+   "wrong": [
+    "stair slabs hang beside drum unsupported"
+   ],
+   "small": [
+    "grey flat quads stuck in drum wall"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "low ruin wall in water",
+   "wrong": [
+    "ruin wall is cut by dark flat blocks and quads passing through the stones"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "ruin wall, quay gap, steps",
+   "wrong": [
+    "quay wall has a hole showing a flat sand sheet",
+    "boulders intersect the ruin wall as dark glitched patches"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}
