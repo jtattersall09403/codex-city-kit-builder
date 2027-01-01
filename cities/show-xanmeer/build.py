@@ -85,6 +85,10 @@ def main(argv):
     if 'records' in argv or only: return n
     from see import shaded
     P = {s: scenes.get(s)[0] for s in [*scenes.OUT, *scenes.ROOM]}; [shaded(q) for q in P.values()]; used = {k for q in P.values() for k in q.pieces}; mesh = D/'Data/meshes/Argonia/Xanmeer'
+    from alternates import stock
+    spares = stock()
+    used.update(spares.values())
+    (D/"alternates.json").write_text(json.dumps({name: PRE+k for name,k in spares.items()},indent=1)+"\n")
     big = lambda k: MADE[k].said.startswith(('house', 'head', 'vault', 'idol', 'flight', 'crane', 'loggia', 'breach', 'serpent', 'roots')); rows = [dict(path=mesh/f'{PRE}{k}.nif', parts=MADE[k].merged(), boxes=MADE[k].boxes, hulls=MADE[k].hulls, **(dict(big=True) if big(k) else {})) for k in sorted(used)]; N = written(rows, 'near'); B, L = {}, []
     for k in sorted(used): lo, hi = MADE[k].bounds(); B[PRE+k] = dict(model=f'{look.FOLDER}\\{PRE}{k}.nif', sig='DOOR' if MADE[k].said.startswith(('leaf', 'slab_door')) else 'STAT', obnd=[*(math.floor(v*G) for v in lo), *(math.ceil(v*G) for v in hi)], piece=MADE[k].said.split('[')[0])
     out = {k for s in scenes.OUT for k in P[s].pieces if np.ptp(MADE[k].bounds(), 0).max() > 7.31}; F = {k: far(MADE[k]) for k in sorted(out)}; written([dict(path=D/'Data/LOD/meshes/Argonia/Xanmeer'/f'{PRE}{k}_lod_0.nif', name=f'{PRE}{k}_lod_0', far=True, parts=m.merged()) for k, m in F.items()], 'far')

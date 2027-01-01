@@ -1,0 +1,50 @@
+"""Spare models for changes of state. No extra references in the still scene."""
+from place import piece
+import engines
+import hydraulics
+import pictures
+
+
+def stock():
+    result = {}
+    def add(label, make, **kw):
+        key, mesh = piece(make,kw)
+        if mesh.count > 6000: raise ValueError((label,mesh.count))
+        result[label] = key
+        return mesh
+
+    for sign in pictures.SUBJECTS:
+        plain, painted = [add(sign+suffix,pictures.tablet,subject=sign,wet=wet)
+                          for wet,suffix in ((False,'-dry'),(True,'-painted'))]
+        # Interchangeable without changing either collision or silhouette.
+        assert plain.boxes == painted.boxes and plain.count == painted.count
+        for k,parts in plain.parts.items():
+            for a,b in zip(parts,painted.parts[k],strict=True):
+                assert (a[0] == b[0]).all()
+    for name in ('vessel','collar','nest','print_mark'):
+        add(name,getattr(hydraulics,name))
+    add('swing',engines.spikes)
+    add('fall',engines.plate,w=1.68,d=.78,h=.86,subject=None)
+    add('pull',engines.chain_run,length=1.36)
+    add('raised-chain',engines.chain_run,length=.31)
+    add('reflected',pictures.tablet,subject='bird',invert=True)
+    for i,label in enumerate(('straight','fork','elbow')):
+        lines = [('rust',7,((0,61),(48,61),(100,61))),
+                 ('jade',7,((0,39),(48,39),(100,39)))]
+        if i: lines[0] = ('rust',7,((0,61),(48,61),(100,91)))
+        if i==2: lines[1] = ('jade',7,((0,39),(48,39),(100,69)))
+        add(label,pictures.tablet,w=3.,h=1.2,subject=lines)
+    for i in range(3):
+        row = [(c,w/3,tuple(((x+100*j)/3,y) for x,y in pts))
+               for j in range(3) if j!=i for c,w,pts in pictures.drawing('bearer')]
+        add('gap-'+str(i),pictures.tablet,w=4.5,h=1.5,subject=row)
+    return result
+
+
+if __name__ == '__main__':
+    from lite import nif
+    from place import MADE
+    for label,key in stock().items():
+        m = MADE[key]
+        nif.standing(dict(path='ARGXan'+key,parts=m.merged(),boxes=m.boxes,hulls=m.hulls))
+        print(label,key,m.count)

@@ -1,0 +1,308 @@
+{
+ "renders": [
+  "reservoir-by-the-boat.jpg",
+  "reservoir-through-the-eye.jpg",
+  "reservoir-up-the-steps.jpg"
+ ],
+ "renders_sha": [
+  "11cb2a483e1795182aa70de6a28dabd1e79014c0f4075631159e0b26541fe114",
+  "b2b5888968747dc133946e00922fe3983f824d05a512382e235c2619b8218a39",
+  "ca9d1d503333da1366cb431efe827196d86f5824d0eff4f4b8612eee0823358b"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 88,
+   "says": "The landing loses the study’s convincing mooring and broken paving. The long banks have fewer recesses and less irregular growth and erosion along the base. The layered gate remains rich."
+  },
+  {
+   "render": 2,
+   "score": 90,
+   "says": "Deep individual wedges and worn signs surround a much plainer plank barrier. The bare framing, smooth reveals and clean floor junctions lack the study’s layered trim, hardware and edge wear."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "Deep relief, ring pulls, teeth, layered capitals, worn glyphs and planted ledges hold the same density at walking distance. The repeated serpent panels show slightly less depth."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Sky with treetop at lower left",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Striped projecting cornice and planted ledge over left eye curve",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Rooftop bowl rim above painted bands and right eye curve",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Stepped garden walls with serpent piers and horizontal glyph panels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Left stair, masonry flank, trailing plants and far door jamb",
+   "wrong": [
+    "A long strip of hanging greenery has sky beneath it and no visible bed or support above the rear wall."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Double gate with bird reliefs, twin fires, worn stairs and planted tiers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "End of quay with repeating recessed blocks and leafy pier",
+   "wrong": [],
+   "small": [
+    "Quay repeats the same recess and clean sill uninterrupted to its end."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Water between block quay and near landing corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Narrow second flight entering basin with paired curbs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Near landing lip between stairs opposite and boat",
+   "wrong": [
+    "A black slot separates the pale sloping curb from the paving and leaves a sharp triangular fin exposed."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Stone post wound with rope beside empty timber boat",
+   "wrong": [
+    "The rope makes square turns in identical stiff layers and never runs to the boat."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Inner faces of the upper left arch wedges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Stepped painted lintel and glyphs above planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Right end of lintel behind heavy ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Pitted arch faces with painted ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Dark joints between large wedge stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Vertical boards and crossbars between jamb stones",
+   "wrong": [
+    "The bare crossbars end at the jambs without any visible fasteners, catch or grip."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Right jamb and deep plain stone reveal",
+   "wrong": [],
+   "small": [
+    "A large uninterrupted face with little wear at its exposed corner."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Pitted green stone with narrow orange returns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Lower left curve of ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Left foot of ring meeting threshold",
+   "wrong": [],
+   "small": [
+    "The lowest wedge disappears into the floor along a sharp straight line."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Stone panel underfoot against right curve",
+   "wrong": [],
+   "small": [
+    "Little indication of foot wear down the passage."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Projecting ring ends above the lower painted molding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Top of railing and planted corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Painted arch segments and draping leaves below eaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Rim of bowl, overhang and arch crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Sky with a few leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Stair rail atop irregular blocks against stepped capital",
+   "wrong": [],
+   "small": [
+    "Dark open seam on right side of front pier."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Recessed balcony underside and raised red bird head beside serpent panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Matching bird and painted capital below angled trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Planted pier beyond gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Stepped pillar bases and fine serpent pictures",
+   "wrong": [],
+   "small": [
+    "Panel border runs over a course joint without a break."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Brazier, ring pull, waves and flagstones",
+   "wrong": [],
+   "small": [
+    "Vertical grain stretches around the bowl."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Second brazier and right gate leaf with bronze fittings",
+   "wrong": [],
+   "small": [
+    "Lower hinge has a thin flared edge."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Layered wall, floor slabs and growth behind stair post",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The three overlapping walks cover the mooring, submerged steps, lower doors, lintel, upper passage and inner door."
+}

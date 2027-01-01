@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Tree carving and returning paint bands in pictures.py and reservoir.py. Walks clear. Review reservoir, WellStair and GateRoom against the triptych and check the machinery. Camp and quarry repairs remain.
+**In hand** — Reservoir first square readings 88, 90, 96. Repair the quay stair returns, line and inner door in reservoir.py. Spare models tested with alternates.py. Interior pictures in progress. Camp and quarry repairs remain.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
