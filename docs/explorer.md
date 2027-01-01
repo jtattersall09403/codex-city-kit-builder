@@ -32,9 +32,17 @@ World turns are clockwise, as the game keeps them, and so are those of `interact
 
 ## Held things
 
-No file or picture of the game is on the page. Each held piece stands as our own model of its kind (`viewer/explorer/props.py`) at its measured size. So judge a room's arrangement and light here, never the look of a held piece. A thing nobody drew yet is listed as `no prop of its own` with what stands for it: that is no fault of yours.
+No file or picture of the game is in this repository, and none on a page made with this command alone: each held piece stands as our own model of its kind (`viewer/explorer/props.py`) at its measured size. So judge a room's arrangement and light here, never the look of a held piece. A thing nobody drew yet is listed as `no prop of its own` with what stands for it: that is no fault of yours.
+
+`--library DIR` takes the models of the held things from a folder outside this repository, for one who owns them and shows them to nobody else (`viewer/explorer/library.py` says its form). Each thing then stands as the library's model, at the pose the room gives it. What the library has no model of is a plain grey block of the measured size, and the packer counts both. Nothing of such a folder, nor a picture drawn with it, may be committed here.
 
 Goods with `items` lie as those things. Without `items`, the words of `why` choose them.
+
+## The visitor
+
+He is the game's own player, in metres of 70 units: eyes 1.72 m above the feet, 1.707 m tall, 0.59 m wide, and he steps up 0.45 m. So a way he cannot pass here is one the player cannot pass in the game, and the cure is a higher lintel. `node viewer/explorer/low.js work/explore/show-<name> <scene>,<scene>` floods every space of a packed scene with that body and with one of chest height, and tells each way that only the low one gets through: where, how much is clear under the solids, and how much floor is shut off.
+
+In water deeper than 1.15 m he swims where he looks. Space and Q, or the buttons `Up` and `Down`, take him up and down, and a door under water opens like any other.
 
 ## What a complaint means
 
@@ -51,9 +59,9 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 | `one falls through` | A gap in the floor's solids near that door |
 | `one is shut in` | Something solid stands in the doorway: a leaf's own box, a wall, a piece of furniture |
 | `it is not offered to one who stands before it` | The arrival is over 2.8 m from the door or on another level |
-| `one comes to stand ... m from where the door says` | The arrival's height is not the floor's. At a door under water it is no fault, nor is `not offered`: the walker here floats 1.15 m under the surface and cannot dive. Say so at the hand-over |
+| `one comes to stand ... m from where the door says` | The arrival's height is not the floor's. Under water one stays at the depth the door gives |
 | `goods ... gives no place here` | `on` names a piece or a reserve that is not in this room |
-| `has no light of any kind` | Give the room its `fires`, `lights` or `windows`: nowhere a player walks is black |
+| `has no light of any kind` | Give the room its `fires`, `lights` or `windows`: nowhere a player walks is black. Where the dark is meant and the visitor brings his own torch, write `"visitor_light": true` in the room |
 | `the view ... is ... black` | The eye stands in a wall, the room's models are not where its `bounds` say, or no fire, lamp or daylight row reaches it |
 | `the sheet ... is not in draft/Data` | Pack the sheets again |
 | `MB, over the 30` | Make the radius smaller, or show fewer rooms |
