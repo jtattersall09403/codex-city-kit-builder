@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. 22 of 25 have passed, with the lake exterior, ReedHouse and PearlHouse still short.
 
-In hand, All 26 inherited crossings pass the browser walk. Outside lake-table has six views and two zooms in work/wide. The last two shops are rebuilding. Next read the new exterior and check the latest loft details.
+In hand, The browser passed all 26 older crossings. It found one fall in 14 lake crossings. A new HatchGuard in lake.py and lakerooms.py blocks the approach. Placement passes. The two lofts are built. Next check loft mounts and pictures, build the guard and repeat the lake walk.
 
 ## For the lead
 

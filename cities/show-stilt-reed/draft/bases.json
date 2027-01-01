@@ -15287,6 +15287,30 @@
    370
   ]
  },
+ "ARGSrdStepTrim3": {
+  "model": "Argonia\\StiltReed\\ARGSrdStepTrim3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -31,
+   12,
+   120,
+   48,
+   263
+  ]
+ },
+ "ARGSrdPins3": {
+  "model": "Argonia\\StiltReed\\ARGSrdPins3.nif",
+  "sig": "STAT",
+  "obnd": [
+   134,
+   -108,
+   283,
+   145,
+   75,
+   294
+  ]
+ },
  "ARGSrdLakeBar3": {
   "model": "Argonia\\StiltReed\\ARGSrdLakeBar3.nif",
   "sig": "STAT",
@@ -15383,6 +15407,42 @@
    6
   ]
  },
+ "ARGSrdDReedHouseWallFan": {
+  "model": "Argonia\\StiltReed\\ARGSrdDReedHouseWallFan.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -7,
+   -2,
+   68,
+   3,
+   28
+  ]
+ },
+ "ARGSrdDReedHouseWeave": {
+  "model": "Argonia\\StiltReed\\ARGSrdDReedHouseWeave.nif",
+  "sig": "STAT",
+  "obnd": [
+   -41,
+   -6,
+   -90,
+   41,
+   1,
+   15
+  ]
+ },
+ "ARGSrdDReedHouseDry": {
+  "model": "Argonia\\StiltReed\\ARGSrdDReedHouseDry.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -2,
+   -2,
+   45,
+   2,
+   2
+  ]
+ },
  "ARGSrdDReedHouseShelf": {
   "model": "Argonia\\StiltReed\\ARGSrdDReedHouseShelf.nif",
   "sig": "STAT",
@@ -15429,6 +15489,30 @@
    160,
    201,
    370
+  ]
+ },
+ "ARGSrdStepTrim4": {
+  "model": "Argonia\\StiltReed\\ARGSrdStepTrim4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -30,
+   12,
+   120,
+   48,
+   263
+  ]
+ },
+ "ARGSrdPins4": {
+  "model": "Argonia\\StiltReed\\ARGSrdPins4.nif",
+  "sig": "STAT",
+  "obnd": [
+   134,
+   -108,
+   284,
+   145,
+   75,
+   294
   ]
  },
  "ARGSrdLakeBar4": {
@@ -15525,6 +15609,42 @@
    46,
    72,
    5
+  ]
+ },
+ "ARGSrdDPearlHouseWallFan": {
+  "model": "Argonia\\StiltReed\\ARGSrdDPearlHouseWallFan.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -7,
+   -2,
+   68,
+   3,
+   27
+  ]
+ },
+ "ARGSrdDPearlHouseWeave": {
+  "model": "Argonia\\StiltReed\\ARGSrdDPearlHouseWeave.nif",
+  "sig": "STAT",
+  "obnd": [
+   -41,
+   -6,
+   -90,
+   41,
+   1,
+   15
+  ]
+ },
+ "ARGSrdDPearlHouseBeads": {
+  "model": "Argonia\\StiltReed\\ARGSrdDPearlHouseBeads.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -9,
+   -57,
+   44,
+   0,
+   3
   ]
  },
  "ARGSrdDPearlHouseShelf": {

@@ -355,7 +355,22 @@
    "what": "CraneHouse: HatchFrame"
   },
   {
-   "id": "stilt-reed/62189a6506844e26",
+   "id": "stilt-reed/e051617e4ef156a3",
+   "mesh": "ARGSrdHatchGuard",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: HatchGuard"
+  },
+  {
+   "id": "stilt-reed/fb21073c2dc53711",
    "mesh": "ARGSrdBumpers",
    "type": "STAT",
    "slot": null,
@@ -370,7 +385,7 @@
    "what": "CraneHouse: Bumpers"
   },
   {
-   "id": "stilt-reed/8dd5df0316c3a04c",
+   "id": "stilt-reed/12865262cfcc81c3",
    "mesh": "ARGSrdLakeTackle",
    "type": "STAT",
    "slot": null,
@@ -385,7 +400,7 @@
    "what": "CraneHouse: LakeTackle"
   },
   {
-   "id": "stilt-reed/65db09df9c839926",
+   "id": "stilt-reed/7c99af85b6b8aef9",
    "mesh": "ARGSrdLakeBar5",
    "type": "STAT",
    "slot": null,
@@ -400,7 +415,7 @@
    "what": "CraneHouse: counter"
   },
   {
-   "id": "stilt-reed/0ca9ef4e9b604e54",
+   "id": "stilt-reed/a9b8ed8b3f779159",
    "mesh": "ARGSrdDCraneHouseClerk",
    "type": "STAT",
    "slot": null,
@@ -415,7 +430,7 @@
    "what": "CraneHouse: a lamp 1"
   },
   {
-   "id": "stilt-reed/3fd446a376ce6d79",
+   "id": "stilt-reed/959e3ec631f1363e",
    "mesh": "ARGSrdDCraneHouseTools",
    "type": "STAT",
    "slot": null,
@@ -430,7 +445,7 @@
    "what": "CraneHouse: tools 2"
   },
   {
-   "id": "stilt-reed/85da841581363900",
+   "id": "stilt-reed/cab0cb1d54fc0a28",
    "mesh": "ARGSrdDCraneHouseFan",
    "type": "STAT",
    "slot": null,
@@ -445,7 +460,7 @@
    "what": "CraneHouse: fan 3"
   },
   {
-   "id": "stilt-reed/4bb88caaf424c224",
+   "id": "stilt-reed/34661b597e9c11cd",
    "mesh": "ARGSrdDCraneHousePanel",
    "type": "STAT",
    "slot": null,
@@ -460,7 +475,7 @@
    "what": "CraneHouse: panel 4"
   },
   {
-   "id": "stilt-reed/d578d3a899795dbe",
+   "id": "stilt-reed/5d34e8bc01cd6c25",
    "mesh": "ARGSrdDCraneHouseNet",
    "type": "STAT",
    "slot": null,
@@ -475,7 +490,7 @@
    "what": "CraneHouse: net 5"
   },
   {
-   "id": "stilt-reed/ac8d40d976efcd13",
+   "id": "stilt-reed/b761c6856d0d1641",
    "mesh": "ARGSrdDCraneHouseMat",
    "type": "STAT",
    "slot": null,
@@ -490,7 +505,7 @@
    "what": "CraneHouse: mat 6"
   },
   {
-   "id": "stilt-reed/d93dbcecad737993",
+   "id": "stilt-reed/38c53a95b58421e7",
    "mesh": "ARGSrdDCraneHouseCords",
    "type": "STAT",
    "slot": null,
@@ -505,7 +520,7 @@
    "what": "CraneHouse: cords 7"
   },
   {
-   "id": "stilt-reed/c2711f6ebdd76243",
+   "id": "stilt-reed/4f34b01fda5c4fb6",
    "mesh": "ARGSrdDCraneHouseCurtain",
    "type": "STAT",
    "slot": null,
@@ -520,7 +535,7 @@
    "what": "CraneHouse: curtain 8"
   },
   {
-   "id": "stilt-reed/92dccc87497a6857",
+   "id": "stilt-reed/fbcf5e0d8d719802",
    "mesh": "ARGSrdDCraneHouseTally",
    "type": "STAT",
    "slot": null,
@@ -535,7 +550,7 @@
    "what": "CraneHouse: tally 9"
   },
   {
-   "id": "stilt-reed/d608d302fa825efa",
+   "id": "stilt-reed/80d3545ddfe4f16b",
    "mesh": "ARGSrdDCraneHouseChart",
    "type": "STAT",
    "slot": null,

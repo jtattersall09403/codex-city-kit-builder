@@ -91,6 +91,7 @@ def make(k):
         r.rec["water"] = -6.
         r.free("sling","zone:A","the door and clear swing for loads through the hatch",wall="s")
         r.shell("HatchFrame",lambda:lake.hatch_frame(h.hatch))
+        r.shell("HatchGuard",lambda:lake.hatch_guard(h.hatch))
         r.shell("Bumpers",lake.lifting_room_trim)
         r.shell("LakeTackle",lambda:finery.beamhoist(4.2,2.,belay=(-1.93,1.1,-1.42)),(0,.64,2.86))
         r.held("safe","small chest","container",W("n",.88),"uncalled pledges",contents="valuables",lock=3,owner=owner)

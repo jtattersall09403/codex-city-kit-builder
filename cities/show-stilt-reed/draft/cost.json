@@ -3482,6 +3482,20 @@
 ],
 "radius": 35.3
 },
+"ARGSrdDPearlHouseBeads": {
+"triangles": 5312,
+"sheets": [
+"SrMetal",
+"SrReed",
+"SrWood"
+],
+"middle": [
+0.0,
+-4.2,
+-26.7
+],
+"radius": 52.4
+},
 "ARGSrdDPearlHouseChart": {
 "triangles": 1374,
 "sheets": [
@@ -3604,6 +3618,31 @@
 -31.0
 ],
 "radius": 35.3
+},
+"ARGSrdDPearlHouseWallFan": {
+"triangles": 1100,
+"sheets": [
+"SrWood"
+],
+"middle": [
+0.1,
+-2.2,
+12.3
+],
+"radius": 68.7
+},
+"ARGSrdDPearlHouseWeave": {
+"triangles": 1956,
+"sheets": [
+"SrReed",
+"SrWood"
+],
+"middle": [
+0.0,
+-2.7,
+-37.6
+],
+"radius": 66.1
 },
 "ARGSrdDPostHouseBag": {
 "triangles": 1354,
@@ -3949,6 +3988,18 @@
 ],
 "radius": 80.0
 },
+"ARGSrdDReedHouseDry": {
+"triangles": 36,
+"sheets": [
+"SrWood"
+],
+"middle": [
+0.0,
+-0.2,
+0.1
+],
+"radius": 44.5
+},
 "ARGSrdDReedHouseHanks": {
 "triangles": 5288,
 "sheets": [
@@ -4042,6 +4093,31 @@
 -31.0
 ],
 "radius": 35.3
+},
+"ARGSrdDReedHouseWallFan": {
+"triangles": 1100,
+"sheets": [
+"SrWood"
+],
+"middle": [
+0.1,
+-1.9,
+13.0
+],
+"radius": 68.9
+},
+"ARGSrdDReedHouseWeave": {
+"triangles": 1956,
+"sheets": [
+"SrReed",
+"SrWood"
+],
+"middle": [
+0.0,
+-2.5,
+-37.6
+],
+"radius": 66.1
 },
 "ARGSrdDRoofHouseBagR": {
 "triangles": 1458,
@@ -11645,6 +11721,32 @@
 "radius": 364.5,
 "big": true
 },
+"ARGSrdPins3": {
+"triangles": 208,
+"sheets": [
+"SrDark"
+],
+"middle": [
+139.6,
+-16.7,
+288.6
+],
+"radius": 91.2,
+"kind": "room"
+},
+"ARGSrdPins4": {
+"triangles": 208,
+"sheets": [
+"SrDark"
+],
+"middle": [
+139.6,
+-16.7,
+289.3
+],
+"radius": 91.2,
+"kind": "room"
+},
 "ARGSrdPitchFire": {
 "triangles": 2888,
 "sheets": [
@@ -13169,6 +13271,36 @@
 -1.4
 ],
 "radius": 68.9
+},
+"ARGSrdStepTrim3": {
+"triangles": 3662,
+"sheets": [
+"SrDark",
+"SrMetal",
+"SrReed"
+],
+"middle": [
+54.7,
+8.6,
+137.5
+],
+"radius": 146.3,
+"kind": "room"
+},
+"ARGSrdStepTrim4": {
+"triangles": 3662,
+"sheets": [
+"SrDark",
+"SrMetal",
+"SrReed"
+],
+"middle": [
+54.7,
+8.6,
+137.5
+],
+"radius": 146.2,
+"kind": "room"
 },
 "ARGSrdStiltHall": {
 "triangles": 28898,

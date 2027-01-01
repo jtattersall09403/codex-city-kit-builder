@@ -446,3 +446,14 @@ def loft_pins(plant):
     for y,z in ((.12,4.18),(1.03,4.18),(-1.51,4.09 if plant else 4.11),(-.47,4.09 if plant else 4.11)):
         craft.turned(m,V(2.065,y,z-.012),(-1,0,0),[(0,.022),(.12,.018),(.13,.031),(.14,.022)],DARK,"beam1",sides=7)
     return m
+
+
+def hatch_guard(hole):
+    """Catch a forward step from the threshold without closing the loading sides."""
+    x,y,X,_ = hole
+    m=Mesh()
+    frame.rail(m,[(x,y-.068),(X,y-.068)],COAST,high=.96,seed=46)
+    for u in (x,X):
+        weave.lash(m,(u,y-.068,.92),Z,.062,n=4,rope=.011,per=12)
+        craft.turned(m,(u,y-.068,1.02),Z,[(0,.057),(.058,.063),(.12,.015)],DARK,"beam0",sides=8)
+    return m
