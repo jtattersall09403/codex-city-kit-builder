@@ -1,0 +1,234 @@
+{
+ "shell": "DyeYard",
+ "title": "The dye pools",
+ "outdoors": true,
+ "about": "Three pools of colour at the foot of the drying tower, and the racks where long cloth drips.",
+ "world": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "turn": 0,
+ "operator": "the dyer",
+ "arrival": [
+  -22.25,
+  -7.37,
+  0.0,
+  -1.2252
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -22.25,
+    -7.37,
+    0.0,
+    -1.2252
+   ],
+   "arrival": [
+    -22.25,
+    -7.37,
+    0.0,
+    -1.2252
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "table",
+   "id": "vat-spot",
+   "position": [
+    -15.6,
+    -5.8,
+    0.0,
+    1.7453
+   ],
+   "extent": [
+    1.455,
+    0.917,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "stool-spot",
+   "position": [
+    -16.6,
+    -3.9,
+    0.0,
+    0.6981
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bask-spot",
+   "position": [
+    -21.2,
+    -5.954,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.472,
+    0.268
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bask-2-spot",
+   "position": [
+    -20.4,
+    -5.6,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.515,
+    0.517,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-spot",
+   "position": [
+    -22.0,
+    -5.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-2-spot",
+   "position": [
+    -14.9,
+    -7.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bolts-spot",
+   "position": [
+    -13.7,
+    -6.4,
+    0.0,
+    1.7453
+   ],
+   "extent": [
+    0.95,
+    0.488,
+    1.48
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "sack-spot",
+   "position": [
+    -22.5,
+    -6.427,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-3-spot",
+   "position": [
+    -20.8,
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.342,
+    0.342,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bask-3-spot",
+   "position": [
+    -14.2,
+    -8.4,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -24.0,
+    -10.0,
+    0.0
+   ],
+   "hi": [
+    -13.0,
+    -3.5999999999999996,
+    3.6
+   ],
+   "floor": 70.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "built": {
+  "by": "Argonian"
+ },
+ "people": [
+  {
+   "who": "the dyer",
+   "at": "vat",
+   "side": "back",
+   "does": "wrings cloth"
+  }
+ ]
+}

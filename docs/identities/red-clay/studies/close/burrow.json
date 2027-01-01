@@ -1,0 +1,185 @@
+{
+ "leave": "the facets of the vault, which it took from our own fault; the bearskin; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "2be2c3839d1866184ffa603b42565a09f6f0f36bc3156a0c472254853e35d492",
+ "renders": [
+  "mud-mouth-6.jpg"
+ ],
+ "renders_sha": [
+  "e85d14b8372f938b2d828b4b508ca8693f1641d58193559576e83098ada0e889"
+ ],
+ "whole": {
+  "says": "complete room with hearth, crane, niches, rack; wall scoring and floor cracks faint, clay greyer and glossy, hearth smooth and blown out, pole ribs angular and clean",
+  "score": 79
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "earth vault with cracks and claw scoring",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3
+   ],
+   "render": 1,
+   "there": "vault with scoring, poles",
+   "says": "relief near; flat facet patches, scoring fainter",
+   "score": 83
+  },
+  {
+   "square": "A2",
+   "shows": "earth vault relief and scoring",
+   "ours": [
+    2.8,
+    0,
+    5,
+    2.8
+   ],
+   "render": 1,
+   "there": "vault, poles",
+   "says": "scoring much fainter, grey glossy clay",
+   "score": 80
+  },
+  {
+   "square": "A3",
+   "shows": "lit crown of the vault",
+   "ours": [
+    4.6,
+    0,
+    6.8,
+    2.5
+   ],
+   "render": 1,
+   "there": "lit crown, poles",
+   "says": "scoring nearly lost under a wet white glare, facets",
+   "score": 72
+  },
+  {
+   "square": "A4",
+   "shows": "dark lumpy vault edge",
+   "ours": [
+    7.2,
+    0,
+    9.8,
+    2.8
+   ],
+   "render": 1,
+   "there": "vault edge, poles",
+   "says": "near equal form; overhanging lump a blurred smear, little scoring",
+   "score": 80
+  },
+  {
+   "square": "B1",
+   "shows": "rough wall with a bed recess, pillow, frame bed",
+   "ours": [
+    1.1,
+    4,
+    3.4,
+    7
+   ],
+   "render": 1,
+   "there": "bed recess, bed, poles",
+   "says": "recess good, bed well made; wall smoother, few scratches",
+   "score": 88
+  },
+  {
+   "square": "B2",
+   "shows": "tall woven basket beside recess, bed end",
+   "ours": [
+    3,
+    4.4,
+    5.2,
+    6.4
+   ],
+   "render": 1,
+   "there": "patterned basket, pots, niche",
+   "says": "basket and pots as good; niche ledge a folded faceted slab; wall faint",
+   "score": 88
+  },
+  {
+   "square": "B3",
+   "shows": "pot crane, steaming pot, niche with gourds, lashed stake rack",
+   "ours": [
+    5,
+    3.4,
+    7.4,
+    7
+   ],
+   "render": 1,
+   "there": "pot crane, pot, niche, rack",
+   "says": "as full; no steam, niche ledge flat",
+   "score": 90
+  },
+  {
+   "square": "B4",
+   "shows": "pegs with gourds, herbs, skins; shelf with jars, bones, bowl",
+   "ours": [
+    7.3,
+    4,
+    10,
+    7.4
+   ],
+   "render": 1,
+   "there": "hung bunches, ledge with bottle and bones",
+   "says": "study richer: skins, gourds, pots; ours one repeated bunch, white shapeless lumps",
+   "score": 74
+  },
+  {
+   "square": "C1",
+   "shows": "fur on reed mat by wall",
+   "ours": [
+    0,
+    6.6,
+    2.6,
+    10
+   ],
+   "render": 1,
+   "there": "mat lower left, crate, wall foot",
+   "says": "fur left out; the mat is a smooth featureless tan slab with no weave or edge",
+   "score": 62
+  },
+  {
+   "square": "C2",
+   "shows": "earth floor with scoring and cracks",
+   "ours": [
+    2,
+    6.8,
+    4.4,
+    9.2
+   ],
+   "render": 1,
+   "there": "earth floor, stool",
+   "says": "study richer: deep grooves and crack net; ours faint, loose orange chips and a flat square scrap",
+   "score": 70
+  },
+  {
+   "square": "C3",
+   "shows": "clay hearth with embers and flame, crane post",
+   "ours": [
+    4,
+    6,
+    7,
+    9.6
+   ],
+   "render": 1,
+   "there": "clay hearth with sticks and pot",
+   "says": "study richer: cracked apron, embers, flame; ours glossy smooth ring, white blowout, pale dowel logs, no flame",
+   "score": 62
+  },
+  {
+   "square": "C4",
+   "shows": "ledge edge with bowl and earth slope",
+   "ours": [
+    7.2,
+    5.6,
+    9.4,
+    8
+   ],
+   "render": 1,
+   "there": "ledge edge with bones, bottle, floor",
+   "says": "relief comparable; scoring fainter, lumpy glossy ledge, orange chips",
+   "score": 76
+  }
+ ],
+ "whole_sha": "9f37f6eaf8087730f5aa49d8d4e2430a5b8569eadc97e94e58f167a9043056d3"
+}

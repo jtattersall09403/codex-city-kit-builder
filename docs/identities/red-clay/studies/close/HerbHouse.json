@@ -1,0 +1,185 @@
+{
+ "leave": "the string of one-size bunches; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "449bd69110b48246a3c4f0067207b15152a1ad5c6b5d693528248655c714e874",
+ "renders": [
+  "stormhold-foot-6.jpg"
+ ],
+ "renders_sha": [
+  "97c9bc69bc459ca245f3f3045f0a16ad749a1f30555063144b6f129fb015f62d"
+ ],
+ "whole": {
+  "says": "full round house, all built parts and stock; short in thatch (painted stripes, black slits, no lashings), flat leaf-card and bare-string bunches, soft counter, weak fire, hard even light",
+  "score": 78
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "thatch underside with strand detail, poles and rafters lashed with rope, two large leafy bunches, small bunches on a lower pole",
+   "ours": [
+    0,
+    0,
+    2.5,
+    4
+   ],
+   "render": 1,
+   "there": "thatch, beam, seed strings, leaf bunches",
+   "says": "study richer: individual straw, rope lashings, leafy bunches; ours streaked painted thatch with black slits, pale collar wraps only",
+   "score": 64
+  },
+  {
+   "square": "A2",
+   "shows": "thatch, lashed rings, smoke eye with a bound reed rim, mushroom bunch, small herb bunches",
+   "ours": [
+    2.5,
+    0,
+    5,
+    4
+   ],
+   "render": 1,
+   "there": "thatch, smoke eye, bunches",
+   "says": "study richer: straw relief, bound reed rim on the eye, lashed rings; ours thin flat rim with sticks, striped thatch",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "thatch, lashed poles, large dried bunches and small bunches tied on",
+   "ours": [
+    5,
+    0,
+    7.5,
+    3.8
+   ],
+   "render": 1,
+   "there": "thatch, poles, bunches",
+   "says": "study richer: lashings and straw; ours black gaps in the thatch, flat card bunches",
+   "score": 63
+  },
+  {
+   "square": "A4",
+   "shows": "beam with hanging mushrooms, leaves, seed heads, red berries, painted band",
+   "ours": [
+    7.5,
+    0,
+    10,
+    4.2
+   ],
+   "render": 1,
+   "there": "beam, bunches, strings of seed balls",
+   "says": "study richer: mushrooms, seed heads, berries, rope; ours bare straight strings with beads repeated",
+   "score": 65
+  },
+  {
+   "square": "B1",
+   "shows": "sleeping alcove arch in cracked plaster with fallen patches, painted band, drying tray",
+   "ours": [
+    0,
+    3,
+    2.8,
+    7
+   ],
+   "render": 1,
+   "there": "sleeping alcove arch, band, bed shelf",
+   "says": "near equal: broken-edged arch and cracks; rim reads grey and applied, band paler",
+   "score": 88
+  },
+  {
+   "square": "B2",
+   "shows": "niche with two shelves of ten bottles, chest, baskets, jar, cracked wall",
+   "ours": [
+    3,
+    3.5,
+    5.5,
+    6.8
+   ],
+   "render": 1,
+   "there": "arched niche with two shelves of pots, chest, basket, cracked wall",
+   "says": "near equal: good niche and patches; lower pots are tiny cones",
+   "score": 90
+  },
+  {
+   "square": "B3",
+   "shows": "hearth with tapering hood, fire under a cauldron on a stand, great jar, bowls of herbs, mortar",
+   "ours": [
+    5,
+    3,
+    7.3,
+    7
+   ],
+   "render": 1,
+   "there": "hooded hearth, pot, ledge with logs",
+   "says": "hood good; fire a flat glow with no flame, small pot on sticks, white torn flecks round the mouth",
+   "score": 72
+  },
+  {
+   "square": "B4",
+   "shows": "cracked wall, hung bunches on a stick, niche with shelf and two jars",
+   "ours": [
+    7.6,
+    3.3,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "cracked wall, niche with shelf and pots",
+   "says": "near equal wall; niche base ragged paper-like plaster, cracks a uniform net",
+   "score": 86
+  },
+  {
+   "square": "C1",
+   "shows": "bed with blanket and pillow, woven fringed mats, rack with tray, basket of roots",
+   "ours": [
+    0,
+    5.8,
+    2.8,
+    9.5
+   ],
+   "render": 1,
+   "there": "rack, basket, bed pallet, floor",
+   "says": "floor cracked and littered; bed and rack are stand-ins; good floor",
+   "score": 88
+  },
+  {
+   "square": "C2",
+   "shows": "cracked earth floor with stains and litter, mats, stool, baskets",
+   "ours": [
+    2.2,
+    6,
+    6.2,
+    10
+   ],
+   "render": 1,
+   "there": "cracked floor, mats, chest, basket",
+   "says": "floor cracked but even, fewer stains and litter; mats flat with no fringe or lay",
+   "score": 82
+  },
+  {
+   "square": "C3",
+   "shows": "split wood under the hearth ledge, floor, curved counter set with ribbed shells",
+   "ours": [
+    5.4,
+    6,
+    8,
+    10
+   ],
+   "render": 1,
+   "there": "firewood under hearth ledge, floor, shell counter",
+   "says": "study richer: thick rounded lip and ribbed shells; ours shells are smooth pebble lumps, floor seam by the counter foot",
+   "score": 64
+  },
+  {
+   "square": "C4",
+   "shows": "counter top with scales, stone bowl of roots, two bottles; thick rounded lip, cracks",
+   "ours": [
+    7,
+    5.8,
+    10,
+    9
+   ],
+   "render": 1,
+   "there": "counter top with pots and bowls",
+   "says": "study richer: cracked rounded clay lip; ours soft ridged folds, faint cracks, hard shadow bands on wall, torn flakes under niche",
+   "score": 70
+  }
+ ],
+ "whole_sha": "1e79e3714f79b4946fc51d3960d27c1ff3556473bd7768c577afb1ea1275e4de"
+}

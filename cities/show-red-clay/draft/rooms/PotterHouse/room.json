@@ -1,0 +1,1603 @@
+{
+ "ref_frame": "metres-ccw",
+ "shell": "PotterHouse",
+ "slot": "red-clay/potter/in",
+ "title": "A potter's house",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "about": "One round room under a clay dome, its bed, hearth and shelves all part of the wall, and a cool hollow behind it where pots dry.",
+ "ambient": {
+  "up": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "down": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "sides": [
+   0.04,
+   0.04,
+   0.04
+  ]
+ },
+ "built": {
+  "by": "Clay-Mound People",
+  "for": "the potter",
+  "holder": "the potter",
+  "sleeps": 2
+ },
+ "gives": {
+  "who": "the potter",
+  "before": "the first terrace",
+  "use": "home and workshop",
+  "open": "day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "service",
+    "what": "she sells clay jars and what is in them",
+    "new": false,
+    "at": [
+     "bench"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "a pot of silver behind the green ware",
+    "new": false,
+    "at": [
+     "niche-dry"
+    ]
+   }
+  ],
+  "why": "rooms every village of the mound has"
+ },
+ "lives": [
+  {
+   "who": "the potter",
+   "use": "bed",
+   "at": "berth"
+  },
+  {
+   "who": "the potter's daughter",
+   "use": "mat",
+   "at": "x1-0"
+  }
+ ],
+ "operator": "the potter",
+ "arrival": [
+  0.0,
+  -2.83,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "red-clay/potter/in",
+   "base": "ARGRcLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "red-clay/potter/out",
+   "position": [
+    0.0,
+    -4.58,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -2.83,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.5,
+    2.3
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.033,
+   -4.763,
+   -0.2
+  ],
+  "hi": [
+   4.129,
+   7.4,
+   4.166
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.7,
+    -3.7,
+    0.0
+   ],
+   "hi": [
+    3.7,
+    3.7,
+    2.6
+   ],
+   "floor": 39.6,
+   "headroom": 2.6
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -1.9,
+    2.4,
+    0.0
+   ],
+   "hi": [
+    2.5,
+    6.8,
+    2.6
+   ],
+   "floor": 14.0,
+   "headroom": 2.6
+  },
+  {
+   "zone": "C",
+   "lo": [
+    -0.8,
+    -3.705,
+    0.0
+   ],
+   "hi": [
+    0.8,
+    -2.03,
+    2.6
+   ],
+   "floor": 2.5,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {
+  "zone A": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "zone B": [
+   0.3,
+   4.6,
+   0.0
+  ],
+  "zone C": [
+   0.0,
+   -2.867,
+   0.0
+  ]
+ },
+ "routes": {},
+ "views": {
+  "in": [
+   [
+    -0.2,
+    -3.1,
+    1.6
+   ],
+   [
+    0.4,
+    2.2,
+    1.65
+   ],
+   14
+  ],
+  "back": [
+   [
+    -0.1,
+    2.3,
+    1.7
+   ],
+   [
+    -0.4,
+    -3.0,
+    1.2
+   ],
+   15
+  ],
+  "hearth": [
+   [
+    -2.0,
+    -1.2,
+    1.6
+   ],
+   [
+    2.4,
+    1.6,
+    1.2
+   ],
+   18
+  ],
+  "store": [
+   [
+    -0.1,
+    1.6,
+    1.65
+   ],
+   [
+    0.5,
+    6.0,
+    1.1
+   ],
+   16
+  ]
+ },
+ "uses": [],
+ "serves": [
+  "pottery",
+  "sleep",
+  "food"
+ ],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "berth",
+   "position": [
+    -4.001,
+    0.562,
+    0.0,
+    4.5728
+   ],
+   "extent": [
+    2.12,
+    0.98,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "hearth",
+   "id": "hearth",
+   "position": [
+    2.285,
+    1.66,
+    0.0,
+    2.1991
+   ],
+   "extent": [
+    1.76,
+    1.76,
+    1.6
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-pots",
+   "position": [
+    -2.444,
+    3.128,
+    1.02,
+    3.8048
+   ],
+   "extent": [
+    0.82,
+    0.38,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-cups",
+   "position": [
+    3.627,
+    -1.615,
+    1.55,
+    1.1519
+   ],
+   "extent": [
+    0.52,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-charm",
+   "position": [
+    -2.95,
+    -2.656,
+    1.38,
+    -0.8378
+   ],
+   "extent": [
+    0.46,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-low",
+   "position": [
+    -2.961,
+    -2.398,
+    0.52,
+    -0.8901
+   ],
+   "extent": [
+    0.64,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "bench-low",
+   "position": [
+    -1.921,
+    2.77,
+    0,
+    -2.5307
+   ],
+   "extent": [
+    1.489,
+    0.54,
+    0.46
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-green",
+   "position": [
+    1.575,
+    6.808,
+    1.0,
+    2.618
+   ],
+   "extent": [
+    0.95,
+    0.34,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-dry",
+   "position": [
+    -1.071,
+    6.558,
+    0.9,
+    3.7525
+   ],
+   "extent": [
+    0.95,
+    0.34,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-r1",
+   "position": [
+    3.758,
+    1.149,
+    1.0,
+    1.8675
+   ],
+   "extent": [
+    0.52,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-r2",
+   "position": [
+    2.465,
+    4.27,
+    1.62,
+    2.618
+   ],
+   "extent": [
+    0.4,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "station",
+   "id": "wheel",
+   "position": [
+    1.471,
+    -2.18,
+    0.0,
+    0.5934
+   ],
+   "extent": [
+    1.0,
+    1.36,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "role": "table",
+   "id": "table-spot",
+   "position": [
+    -0.55,
+    0.55,
+    0.0,
+    0
+   ],
+   "extent": [
+    0.977,
+    0.917,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "slip-bucket",
+   "position": [
+    0.62,
+    -2.2,
+    0,
+    0.4
+   ],
+   "extent": [
+    0.34,
+    0.34,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "table",
+   "id": "bench-spot",
+   "position": [
+    2.971,
+    -0.471,
+    0.0,
+    1.4137
+   ],
+   "extent": [
+    1.455,
+    0.917,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "chest-spot",
+   "position": [
+    -1.728,
+    -2.562,
+    0.0,
+    5.6898
+   ],
+   "extent": [
+    1.258,
+    0.668,
+    0.569
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "water-spot",
+   "position": [
+    1.08,
+    6.124,
+    0.0,
+    2.9671
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "slip-spot",
+   "position": [
+    2.656,
+    -1.93,
+    0.0,
+    0.9425
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "shelf-spot",
+   "position": [
+    -1.315,
+    5.188,
+    0.0,
+    4.3633
+   ],
+   "extent": [
+    0.996,
+    0.602,
+    1.618
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "urn-spot",
+   "position": [
+    0.246,
+    6.159,
+    0.0,
+    3.1765
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-0",
+   "position": [
+    -2.962,
+    -1.078,
+    0,
+    5.0615
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-1",
+   "position": [
+    -1.638,
+    2.096,
+    0,
+    3.8048
+   ],
+   "extent": [
+    0.515,
+    0.517,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-2",
+   "position": [
+    -0.922,
+    2.533,
+    0,
+    3.4907
+   ],
+   "extent": [
+    0.67,
+    0.432,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-3",
+   "position": [
+    -2.14,
+    1.796,
+    0,
+    4.0143
+   ],
+   "extent": [
+    0.342,
+    0.342,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-6",
+   "position": [
+    -2.939,
+    1.766,
+    0,
+    4.1713
+   ],
+   "extent": [
+    0.44,
+    0.343,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "x1-0",
+   "position": [
+    1.689,
+    4.202,
+    0,
+    7.5747
+   ],
+   "extent": [
+    2.054,
+    0.899,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x1-1",
+   "position": [
+    -1.531,
+    4.343,
+    0,
+    4.852
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x1-2",
+   "position": [
+    1.398,
+    2.62,
+    0,
+    6.7893
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "candle",
+   "at": [
+    -4.754,
+    0.087,
+    0.63
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "potterhouse-0",
+   "light_at": [
+    -4.418,
+    0.039,
+    0.78
+   ]
+  },
+  {
+   "kind": "cook",
+   "at": [
+    2.019,
+    1.467,
+    0.53
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    1.251,
+    0.909,
+    0.95
+   ],
+   "id": "potterhouse-1",
+   "width": 0.62
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -0.5,
+    4.3,
+    2.243
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "cool-lamp",
+   "shadow": false
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "day-0",
+   "at": [
+    -1.606,
+    -3.02,
+    1.7
+   ],
+   "radius": 3.4,
+   "strength": 0.6,
+   "colour": [
+    0.7,
+    0.78,
+    0.84
+   ],
+   "shadow": false,
+   "fixture": "the round window"
+  },
+  {
+   "kind": "daylight",
+   "id": "day-1",
+   "at": [
+    0.3,
+    0.2,
+    3.38
+   ],
+   "radius": 5.2,
+   "strength": 1.0,
+   "colour": [
+    0.62,
+    0.74,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the hole in the roof"
+  }
+ ],
+ "waters": [],
+ "people": [
+  {
+   "who": "the potter",
+   "at": "wheel",
+   "side": "back",
+   "does": "throws a pot"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "red-clay/PotterHouse/PotterHouse",
+   "mesh": "ARGRcPotterHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/PotterHouse"
+  },
+  {
+   "id": "red-clay/PotterHouse/PotterHouseThings",
+   "mesh": "ARGRcPotterHouseThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/PotterHouse"
+  },
+  {
+   "id": "red-clay/potter/in",
+   "mesh": "ARGRcLeaf",
+   "type": "DOOR",
+   "slot": "red-clay/potter/in",
+   "position": [
+    0.0,
+    -4.58,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/PotterHouse"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-0",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.267,
+    3.305,
+    1.454
+   ],
+   "yaw": 5.6168,
+   "scale": 0.949,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-1",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.463,
+    3.152,
+    1.454
+   ],
+   "yaw": 0.2177,
+   "scale": 0.996,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-2",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.658,
+    2.999,
+    1.454
+   ],
+   "yaw": 4.4204,
+   "scale": 0.917,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-3",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.836,
+    6.693,
+    1.479
+   ],
+   "yaw": 2.6522,
+   "scale": 0.77,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-4",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.59,
+    6.834,
+    1.479
+   ],
+   "yaw": 5.0867,
+   "scale": 0.778,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-5",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.856,
+    6.745,
+    1.404
+   ],
+   "yaw": 4.2841,
+   "scale": 0.868,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-6",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.32,
+    6.42,
+    1.404
+   ],
+   "yaw": 2.8699,
+   "scale": 0.931,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-7",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.662,
+    -0.289,
+    1.504
+   ],
+   "yaw": 1.4009,
+   "scale": 0.72,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-8",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.654,
+    -0.057,
+    1.504
+   ],
+   "yaw": 2.285,
+   "scale": 0.72,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-9",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.646,
+    0.176,
+    1.504
+   ],
+   "yaw": 6.1336,
+   "scale": 0.847,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-10",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.637,
+    0.443,
+    1.504
+   ],
+   "yaw": 4.3522,
+   "scale": 0.889,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-11",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.627,
+    0.719,
+    1.504
+   ],
+   "yaw": 1.9858,
+   "scale": 0.72,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-12",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -2.723,
+    1.222,
+    2.709
+   ],
+   "yaw": 3.6936,
+   "scale": 0.882,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-13",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -2.391,
+    1.223,
+    2.744
+   ],
+   "yaw": 5.5884,
+   "scale": 1.233,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-14",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -2.162,
+    1.223,
+    2.711
+   ],
+   "yaw": 5.3579,
+   "scale": 1.082,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-15",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -1.859,
+    1.224,
+    2.75
+   ],
+   "yaw": 1.9045,
+   "scale": 1.132,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-16",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -1.518,
+    1.225,
+    2.742
+   ],
+   "yaw": 3.0437,
+   "scale": 0.86,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-17",
+   "mesh": "ARGRcBunchBush",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -1.073,
+    1.226,
+    2.73
+   ],
+   "yaw": 2.1926,
+   "scale": 1.006,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-bush"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-18",
+   "mesh": "ARGRcBunchBeard",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -0.697,
+    1.227,
+    2.739
+   ],
+   "yaw": 2.8142,
+   "scale": 0.873,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-beard"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-19",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -0.246,
+    1.228,
+    2.705
+   ],
+   "yaw": 4.2705,
+   "scale": 1.065,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-20",
+   "mesh": "ARGRcBunchMat",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    0.042,
+    1.229,
+    2.734
+   ],
+   "yaw": 2.2765,
+   "scale": 1.203,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-mat"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-21",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    0.426,
+    1.23,
+    2.747
+   ],
+   "yaw": 5.1884,
+   "scale": 0.994,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-22",
+   "mesh": "ARGRcBunchMat",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    0.767,
+    1.231,
+    2.704
+   ],
+   "yaw": 4.3465,
+   "scale": 1.195,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-mat"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-23",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    0.98,
+    1.231,
+    2.734
+   ],
+   "yaw": 4.6574,
+   "scale": 0.982,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-24",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    1.329,
+    1.232,
+    2.71
+   ],
+   "yaw": 0.5734,
+   "scale": 1.046,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-25",
+   "mesh": "ARGRcBunchBush",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    1.539,
+    1.232,
+    2.711
+   ],
+   "yaw": 4.543,
+   "scale": 0.933,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-bush"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-26",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    1.826,
+    1.233,
+    2.705
+   ],
+   "yaw": 0.8837,
+   "scale": 1.18,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-27",
+   "mesh": "ARGRcBunchFern",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    2.031,
+    1.234,
+    2.735
+   ],
+   "yaw": 0.3634,
+   "scale": 0.995,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-fern"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-28",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    2.518,
+    1.235,
+    2.737
+   ],
+   "yaw": 4.981,
+   "scale": 1.248,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-29",
+   "mesh": "ARGRcBunchMat",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    2.742,
+    1.235,
+    2.748
+   ],
+   "yaw": 4.7139,
+   "scale": 1.057,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-mat"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-30",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    1.905,
+    6.365,
+    1.6
+   ],
+   "yaw": 4.3045,
+   "scale": 0.626,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-31",
+   "mesh": "ARGRcBunchBush",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    1.771,
+    6.55,
+    1.6
+   ],
+   "yaw": 5.8186,
+   "scale": 0.702,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-bush"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-32",
+   "mesh": "ARGRcBunchBeard",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    1.583,
+    6.809,
+    1.6
+   ],
+   "yaw": 3.4612,
+   "scale": 0.678,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-beard"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-33",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    1.461,
+    6.976,
+    1.6
+   ],
+   "yaw": 1.8816,
+   "scale": 0.749,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-34",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.653,
+    2.971,
+    1.023
+   ],
+   "yaw": 5.6919,
+   "scale": 1.062,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-35",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.43,
+    3.146,
+    1.023
+   ],
+   "yaw": 2.4552,
+   "scale": 0.872,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-36",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.218,
+    3.287,
+    1.023
+   ],
+   "yaw": 1.9784,
+   "scale": 0.991,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-37",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.696,
+    -1.447,
+    1.553
+   ],
+   "yaw": 0.5515,
+   "scale": 0.827,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-38",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.629,
+    -1.67,
+    1.553
+   ],
+   "yaw": 0.3309,
+   "scale": 0.982,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-39",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.827,
+    -2.585,
+    0.523
+   ],
+   "yaw": 0.485,
+   "scale": 0.904,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-40",
+   "mesh": "ARGRcRawPot",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.965,
+    -2.423,
+    0.523
+   ],
+   "yaw": 1.0472,
+   "scale": 0.856,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:raw-pot"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-41",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.246,
+    6.985,
+    1.003
+   ],
+   "yaw": 1.7148,
+   "scale": 1.011,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-42",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.397,
+    6.871,
+    1.003
+   ],
+   "yaw": 0.2717,
+   "scale": 0.858,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-43",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.577,
+    6.791,
+    1.003
+   ],
+   "yaw": 2.6097,
+   "scale": 0.955,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-44",
+   "mesh": "ARGRcRawPot",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.826,
+    6.693,
+    1.003
+   ],
+   "yaw": 2.3544,
+   "scale": 1.043,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:raw-pot"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-45",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.363,
+    6.353,
+    0.903
+   ],
+   "yaw": 2.247,
+   "scale": 0.844,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-46",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.149,
+    6.536,
+    0.903
+   ],
+   "yaw": 1.9798,
+   "scale": 0.948,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-47",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.925,
+    6.666,
+    0.903
+   ],
+   "yaw": 0.0534,
+   "scale": 0.739,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-48",
+   "mesh": "ARGRcRawPot",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.757,
+    1.29,
+    1.003
+   ],
+   "yaw": 1.3512,
+   "scale": 1.043,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:raw-pot"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-49",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.803,
+    1.031,
+    1.003
+   ],
+   "yaw": 4.9274,
+   "scale": 1.034,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-50",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    2.387,
+    4.32,
+    1.623
+   ],
+   "yaw": 4.7313,
+   "scale": 1.075,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:jar-green"
+  }
+ ],
+ "cost": {
+  "triangles": 42482,
+  "draws": 24,
+  "solids": 889
+ }
+}

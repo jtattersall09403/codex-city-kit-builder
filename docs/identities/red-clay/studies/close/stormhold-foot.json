@@ -1,0 +1,182 @@
+{
+ "leave": "the falling water as a model: the game has its own; trees, grass, ferns and reeds, the bare land between the yards, and racks and jars that are the game's own and stand here as plain shapes",
+ "study_sha": "1085f39a26bcfb933c0198444105985a392c3d73949f789b8edd10819ce172e5",
+ "renders": [
+  "stormhold-foot-1.jpg",
+  "stormhold-foot-4.jpg"
+ ],
+ "renders_sha": [
+  "eb5c39388e9364149834a283a468c7b6703f79b9976c639b4109f3cb9780b708",
+  "73800acd9960bdd9de81636e27ef9991a09ba8a6a451fd60dc004c213d1575e6"
+ ],
+ "whole": {
+  "says": "layout and build close and cliff rich; ours paler and flatter lit, ground sandy and bare, stream banks smooth, thatch plank-like, tower slits unlit, gorge arch hazy",
+  "score": 87
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tree boughs and sky",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "free-standing tree and sky: not counted",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "tall tower with horns, finial dome, two lit slit windows; lower domed block",
+   "ours": [
+    2.1,
+    1.1,
+    5.1,
+    4.4
+   ],
+   "render": 1,
+   "there": "tower with horns, dome, striped slits, domed block",
+   "says": "stonework and horns equal; slits are flat striped brown shutters with no glow or deep reveal against lit slits",
+   "score": 92
+  },
+  {
+   "square": "A3",
+   "shows": "pale mossy stone arches, trees, mist, corner of right tower",
+   "ours": [
+    5.0,
+    1.8,
+    6.1,
+    4.0
+   ],
+   "render": 1,
+   "there": "tall pointed arch, pillar, broken horn",
+   "says": "ours as crisp and well cut; study has moss and arches repeated in depth, ours one bare grey arch with a stub column",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "right tower top: dome, horns, lit window",
+   "ours": [
+    7.1,
+    2.2,
+    8.8,
+    4.3
+   ],
+   "render": 1,
+   "there": "right tower top, dome, horns, two slits, cliff",
+   "says": "equal in form and stone; slits flat striped, unlit, no growth on the stone",
+   "score": 93
+  },
+  {
+   "square": "B1",
+   "shows": "thatched round house with banded ochre wall, stone stair ramp, granary, painted jar",
+   "ours": [
+    0.0,
+    3.7,
+    3.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "round thatched house, painted band, granary, stair, jar",
+   "says": "study richer in ragged straw and flaked plaster; ours thatch is even rows of flat plank-like strips with hard edges",
+   "score": 86
+  },
+  {
+   "square": "B2",
+   "shows": "house wall, lamp post with lantern, jars, ashlar terrace with ivy, lit windows",
+   "ours": [
+    2.6,
+    3.2,
+    5.0,
+    6.8
+   ],
+   "render": 1,
+   "there": "house wall, lamp post, jars, terrace with ivy, tower",
+   "says": "ashlar, post and jars equal; ours ivy a flat leaf mat and stuck-on bush without stems, slits unlit, thatch board-like",
+   "score": 90
+  },
+  {
+   "square": "B3",
+   "shows": "red rock cliff with waterfall, rope bridge, stone arch, terrace with ivy",
+   "ours": [
+    4.4,
+    3.2,
+    7.0,
+    6.8
+   ],
+   "render": 1,
+   "there": "rope bridge, pointed arches in gorge, red-brown cliff, ivy",
+   "says": "rock and bridge now rich; study gorge arch is solid masonry in depth, ours reads as a flat hazy translucent-looking shell, bush mats pasted on the walls (water not counted)",
+   "score": 84
+  },
+  {
+   "square": "B4",
+   "shows": "red granary on stilts, striped awning, ashlar tower, cliff, mossy tree",
+   "ours": [
+    7.0,
+    3.0,
+    9.8,
+    7.6
+   ],
+   "render": 1,
+   "there": "granary, awning stall, tower, cliff, trees",
+   "says": "nearly as rich; thatch board-like, awning flatter with little sag, slit unlit",
+   "score": 92
+  },
+  {
+   "square": "C1",
+   "shows": "red clay plinth and steps, ferns and grass tufts",
+   "ours": [
+    0.2,
+    5.8,
+    4.8,
+    10.0
+   ],
+   "render": 2,
+   "there": "plinth, log-edged steps, jar",
+   "says": "steps rich; plinth face smooth brown with stretched streaks and soft facets, no rock breaks, a dark slot-like seam at the stair head",
+   "score": 80
+  },
+  {
+   "square": "C2",
+   "shows": "plinth end, bridge end, stream bank, reeds, tufts",
+   "ours": [
+    2.4,
+    6.3,
+    5.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "sand bank, faceted stones, bridge end, boat, reeds",
+   "says": "study dark earth bank with pebbles; ours smooth pale sand, a few faceted brown rocks sitting on top, reeds thin and dark",
+   "score": 76
+  },
+  {
+   "square": "C3",
+   "shows": "plank footbridge with rope rails, clinker rowing boat, reeds, water",
+   "ours": [
+    4.0,
+    6.4,
+    7.2,
+    9.4
+   ],
+   "render": 1,
+   "there": "footbridge, boat, reeds, water",
+   "says": "bridge and boat equal; banks smooth pale with little grit, reeds thin wires with few heads",
+   "score": 86
+  },
+  {
+   "square": "C4",
+   "shows": "market stall counter with jars, barrel, basket, rock outcrop, tufts",
+   "ours": [
+    7.6,
+    6.6,
+    9.9,
+    9.6
+   ],
+   "render": 1,
+   "there": "stall counter, jars, barrel, basket, grass",
+   "says": "stall equal; study rock outcrop absent, ground pale bare sand (plants not counted)",
+   "score": 86
+  }
+ ],
+ "whole_sha": "ee6b12eb7dac37e504082fbcde9d418d6d3ce2d79548f864354fef408ad86cf7"
+}

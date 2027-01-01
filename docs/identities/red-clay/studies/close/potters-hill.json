@@ -1,0 +1,169 @@
+{
+ "leave": "a door too low to walk through; the thatch of one house lying on the ground; the way its houses pile into one high mass: ours is a broad low hill by its plan; grass and wild plants on the ground, which the place lays; trees, grass, ferns and reeds, the bare land between the yards, and racks and jars that are the game's own and stand here as plain shapes",
+ "study_sha": "843a093a1214b2e4b3a8db86dffb54e0f80ba79f78427a71fd1f625ab19a99d4",
+ "renders": [
+  "potters-hill-1.jpg",
+  "potters-hill-3.jpg",
+  "potters-hill-4.jpg"
+ ],
+ "renders_sha": [
+  "eb2b8ed76d87059a4ecd7306755d0cf93cefff0442b6cc8993c61c7d0b25b4b9",
+  "9ab036b04db3c747645c12b275b1eb5a8397d86cc5065cb3b4785b89fad40a7d",
+  "63bbc045e9ea9bef9576b560c6c13514d7e35947cca5ed2dd516380d0034b255"
+ ],
+ "whole": {
+  "says": "study is one terraced mass with long kerbed stairs, smoke and deep shade; ours is separate houses on blocky clay ledges among blank domes, little smoke, two flat red slabs behind the main house",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tree with hanging vines, sky",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "free-standing tree: not counted",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "thatched domed roofs with red clay vents and smoke, small thatched turret",
+   "ours": [
+    3.8,
+    2.0,
+    5.6,
+    4.2
+   ],
+   "render": 1,
+   "there": "two layered thatch roofs, red vent, post-borne roof, painted house",
+   "says": "ours thatch is as detailed; the vent gives no smoke, which the study has",
+   "score": 90
+  },
+  {
+   "square": "A3",
+   "shows": "top round house: thatch, round windows, arched door, red terrace parapet with posts and jars",
+   "ours": [
+    0,
+    0,
+    2.7,
+    4.3
+   ],
+   "render": 2,
+   "there": "upper house with thatch, plank door, round window, jars, painted band, parapet",
+   "says": "near equal; study has a clearer terrace edge with posts and jars",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "tree, sky, tip of a turret",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "tree and sky: not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "kerbed stair beside a banded house with round window, stacked jars",
+   "ours": [
+    2.1,
+    4.7,
+    4.7,
+    7.9
+   ],
+   "render": 2,
+   "there": "log-tread stair squeezed between bulging cracked clay, shelf of pots standing across it",
+   "says": "study richer: deep kerbed stair and banded house; ours bare logs, no kerbs, blocked foot",
+   "score": 68
+  },
+  {
+   "square": "B2",
+   "shows": "main house: sagging thatch, arched door, round window, painted bands, cracked clay, stairs, jars on terrace",
+   "ours": [
+    0,
+    0,
+    8.6,
+    8.6
+   ],
+   "render": 3,
+   "there": "round house with layered thatch, stone door frame, painted frieze, two jars",
+   "says": "ours good thatch and paint; study has openings, stairs and terrace parapet round it; ours stands on a lumpy rock-like ledge",
+   "score": 84
+  },
+  {
+   "square": "B3",
+   "shows": "house with granary on stilts before it, kerbed stairs, ribbed clay bank",
+   "ours": [
+    0.1,
+    2.6,
+    4.6,
+    8.7
+   ],
+   "render": 1,
+   "there": "stilt granary, round house, three hooped niches, flat bare bank, haze",
+   "says": "study far richer: kerbed stairs, ribbed bank, smoking kilns in depth; ours flat front, no stair",
+   "score": 70
+  },
+  {
+   "square": "B4",
+   "shows": "row of sooted kilns with smoke, house behind, turret, stair",
+   "ours": [
+    4.0,
+    3.4,
+    10,
+    9.2
+   ],
+   "render": 2,
+   "there": "cracked clay kilns with brick mouths and chimneys, plain domes behind",
+   "says": "kilns good; no smoke or soot at the mouths and tops, domes behind blank and faceted, no house behind",
+   "score": 80
+  },
+  {
+   "square": "C1",
+   "shows": "mud, water, grass, a stack of jars at the house foot",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "ground, water, grass and game jars: not counted",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "terrace foot: trodden clay, stair end, two pots",
+   "ours": [
+    2.3,
+    5.7,
+    4.5,
+    7.8
+   ],
+   "render": 1,
+   "there": "three pale hoop arches stuck on a faceted clay bank, pots inside",
+   "says": "study richer: trodden textured clay and stair end; ours grey polygonal hoops on blocky bank",
+   "score": 64
+  },
+  {
+   "square": "C3",
+   "shows": "kilns with brick-arched mouths and glowing coals, stacked wood, pots",
+   "ours": [
+    3.8,
+    4.3,
+    7.4,
+    9.4
+   ],
+   "render": 2,
+   "there": "large kiln with brick mouth, flat orange glow, straight logs",
+   "says": "study richer: coals, soot, stacked wood; ours flat fire and clean clay",
+   "score": 80
+  },
+  {
+   "square": "C4",
+   "shows": "water and ferns, a sliver of kiln",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "water and ferns: not counted",
+   "score": null
+  }
+ ],
+ "whole_sha": "e4357416016024c073587e073cf36be57f5ee5e5e332c5269305da7fc7b25aac"
+}

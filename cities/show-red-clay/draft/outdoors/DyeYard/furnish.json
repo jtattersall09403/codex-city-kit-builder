@@ -1,0 +1,15 @@
+{"room": "DyeYard", "kind": "works", "whose": "the dyer", "about": "Three pools of colour at the foot of the drying tower, and the racks where long cloth drips.", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "vat", "piece": "work table", "role": "table", "put": {"fills": "vat-spot"}, "user": "the dyer", "why": "cloth is folded here before it goes in", "serves": ["food"], "pose": [-15.6, -5.8, 0.0, 4.8869], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "stool-spot"}, "user": "the dyer", "why": "for the long soak", "pose": [-16.6, -3.9, 0.0, 0.6981], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "bask", "piece": "wide basket", "role": "store", "put": {"fills": "bask-spot"}, "user": "the dyer", "why": "madder root, washed", "pose": [-21.2, -5.954, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "bask-2", "piece": "deep basket", "role": "store", "put": {"fills": "bask-2-spot"}, "user": "the dyer", "why": "weld, dry", "pose": [-20.4, -5.6, 0.0, 3.1416], "form": "ware:DeepBasket"},
+  {"id": "jar", "piece": "tall jar", "role": "store", "put": {"fills": "jar-spot"}, "user": "the dyer", "why": "stale water, to fix the red", "pose": [-22.0, -5.3, 0.0, 3.1416], "form": "ware:OilJar"},
+  {"id": "jar-2", "piece": "wide jar", "role": "store", "put": {"fills": "jar-2-spot"}, "user": "the dyer", "why": "alum from Vicrium", "pose": [-14.9, -7.3, 0.0, 3.1416], "form": "ware:StoreJar"},
+  {"id": "bolts", "piece": "rack of cloth bolts", "role": "store", "put": {"fills": "bolts-spot"}, "user": "the dyer", "why": "done, and for sale", "pose": [-13.7, -6.4, 0.0, 4.8869], "form": "ArgoniaOwn.esp:0F70AA"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"fills": "sack-spot"}, "user": "the dyer", "why": "salt", "pose": [-22.5, -6.427, 0.0, 3.1416], "form": "ware:TiedSack"},
+  {"id": "jar-3", "piece": "murk jar", "role": "store", "put": {"fills": "jar-3-spot"}, "user": "the dyer", "why": "indigo, nearly gone", "pose": [-20.8, -8.0, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "bask-3", "piece": "lidded basket", "role": "store", "put": {"fills": "bask-3-spot"}, "user": "the dyer", "why": "thread", "pose": [-14.2, -8.4, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "vat-top", "role": "goods", "put": {"on": "vat"}, "goods": "tools", "owner": "the dyer", "amount": "some", "why": "dishes of dye, a shell and wet cloth", "items": ["Dwarfsphere.esp:501865", "Dwarfsphere.esp:501866", "Dwarfsphere.esp:50186A", "King of the Murkmire.esp:0B7A9B", "Skyrim.esm:10CFE4"]}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "people and carts cross it"}]}

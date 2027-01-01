@@ -1,0 +1,400 @@
+{
+ "spaces": [
+  {
+   "id": "PottersYard",
+   "name": "The potters' yard",
+   "use": "yard",
+   "for": "The open ground before the three kilns, where ware is set down, cooled and sold.",
+   "holder": "the potter",
+   "ground": 0.0,
+   "outline": [
+    [
+     -70.0,
+     -1659.0
+    ],
+    [
+     980.0,
+     -1659.0
+    ],
+    [
+     980.0,
+     -1211.0
+    ],
+    [
+     -70.0,
+     -1211.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      280.0,
+      -1820.0,
+      0.0
+     ],
+     "from": "the road",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       280.0,
+       -1820.0,
+       0.0
+      ],
+      [
+       280.0,
+       -1330.0,
+       0.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      280.0,
+      -1820.0,
+      119.0
+     ],
+     "target": [
+      455.0,
+      -1435.0,
+      70.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DyeYard",
+   "name": "The dye pools",
+   "use": "yard",
+   "for": "Three pools of colour at the foot of the drying tower, and the racks where long cloth drips.",
+   "holder": "the dyer",
+   "ground": 0.0,
+   "outline": [
+    [
+     -1680.0,
+     -700.0
+    ],
+    [
+     -910.0,
+     -700.0
+    ],
+    [
+     -910.0,
+     -252.0
+    ],
+    [
+     -1680.0,
+     -252.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -1680.0,
+      -560.0,
+      0.0
+     ],
+     "from": "the road",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -1680.0,
+       -560.0,
+       0.0
+      ],
+      [
+       -1330.0,
+       -434.0,
+       0.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -1680.0,
+      -560.0,
+      119.0
+     ],
+     "target": [
+      -1295.0,
+      -476.0,
+      70.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LakeLanding",
+   "name": "The landing under the wall",
+   "use": "quay",
+   "for": "The strip of shore between the wall and the water. The wall is mended from here, a basket of clay at a time.",
+   "holder": "the netters",
+   "ground": 7.0,
+   "outline": [
+    [
+     -490.0,
+     13587.0
+    ],
+    [
+     700.0,
+     13587.0
+    ],
+    [
+     700.0,
+     13853.0
+    ],
+    [
+     -490.0,
+     13853.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -294.0,
+      13608.0,
+      7.0
+     ],
+     "from": "the road",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -294.0,
+       13608.0,
+       7.0
+      ],
+      [
+       -112.0,
+       13804.0,
+       7.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -294.0,
+      13608.0,
+      126.0
+     ],
+     "target": [
+      105.0,
+      13720.0,
+      77.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MouthYard",
+   "name": "Before the mouth",
+   "use": "yard",
+   "for": "Trodden mud between the causeway and the mouth, with the smoke pit and the figure that is given something by everyone who comes.",
+   "holder": "the old hunter",
+   "ground": 0.0,
+   "outline": [
+    [
+     13608.0,
+     -945.0
+    ],
+    [
+     14476.0,
+     -945.0
+    ],
+    [
+     14476.0,
+     -539.0
+    ],
+    [
+     13608.0,
+     -539.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      13615.0,
+      -728.0,
+      0.0
+     ],
+     "from": "the road",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       13615.0,
+       -728.0,
+       0.0
+      ],
+      [
+       14000.0,
+       -574.0,
+       0.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      13615.0,
+      -728.0,
+      119.0
+     ],
+     "target": [
+      14042.0,
+      -742.0,
+      70.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BorderMarket",
+   "name": "The market at the foot",
+   "use": "market",
+   "for": "Two stalls on the ground between the mud houses and the stone. The Dunmer pay in coin and the Argonians in herbs, and each thinks the other a fool.",
+   "holder": "both peoples",
+   "ground": 0.0,
+   "outline": [
+    [
+     14420.0,
+     13006.0
+    ],
+    [
+     15064.0,
+     13006.0
+    ],
+    [
+     15064.0,
+     13594.0
+    ],
+    [
+     14420.0,
+     13594.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      14504.0,
+      13216.0,
+      0.0
+     ],
+     "from": "the road",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       14504.0,
+       13216.0,
+       0.0
+      ],
+      [
+       14574.0,
+       13440.0,
+       0.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [
+    {
+     "role": "stall",
+     "at": [
+      14742.0,
+      13146.0,
+      0.0
+     ],
+     "turn": -0.25,
+     "size": [
+      2.6,
+      1.8
+     ],
+     "trade": "mixed",
+     "built": true
+    }
+   ],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      14504.0,
+      13216.0,
+      119.0
+     ],
+     "target": [
+      14742.0,
+      13300.0,
+      70.0
+     ]
+    }
+   ]
+  }
+ ]
+}

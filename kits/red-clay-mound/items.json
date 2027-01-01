@@ -1,0 +1,328 @@
+[
+ {
+  "id": "pot-small",
+  "name": "Painted clay pot",
+  "kind": "misc",
+  "model": "ARGRcPotSmall",
+  "size": [
+   0.26,
+   0.26,
+   0.19
+  ],
+  "weight": 1.5,
+  "value": 5,
+  "like": [
+   "Skyrim.esm:0B9BD2",
+   "_ResourcePack.esl:000118",
+   "Skyrim.esm:05421B"
+  ],
+  "why": "the held pots and bowls are plain brown Nordic ware, or Dwemer and Daedric; pots are this people's trade, each family's with its own band"
+ },
+ {
+  "id": "pot-tall",
+  "name": "Tall painted clay pot",
+  "kind": "misc",
+  "model": "ARGRcPotTall",
+  "size": [
+   0.26,
+   0.26,
+   0.3
+  ],
+  "weight": 3,
+  "value": 5,
+  "like": [
+   "Skyrim.esm:0B9BD2",
+   "_ResourcePack.esl:000118"
+  ],
+  "why": "the held pots and bowls are plain brown Nordic ware, or Dwemer and Daedric; pots are this people's trade, each family's with its own band"
+ },
+ {
+  "id": "bowl",
+  "name": "Painted clay bowl",
+  "kind": "misc",
+  "model": "ARGRcBowl",
+  "size": [
+   0.3,
+   0.3,
+   0.13
+  ],
+  "weight": 0.5,
+  "value": 8,
+  "like": [
+   "Skyrim.esm:098626",
+   "Skyrim.esm:0B9BD8"
+  ],
+  "why": "the held pots and bowls are plain brown Nordic ware, or Dwemer and Daedric; pots are this people's trade, each family's with its own band"
+ },
+ {
+  "id": "raw-pot",
+  "name": "Unfired clay pot",
+  "kind": "misc",
+  "model": "ARGRcRawPot",
+  "size": [
+   0.27,
+   0.27,
+   0.24
+  ],
+  "weight": 2,
+  "value": 1,
+  "like": [
+   "Skyrim.esm:0B9BD2",
+   "Skyrim.esm:05421B"
+  ],
+  "why": "no held pot is unfired; these stand on the racks to dry, and a thief gets little for one"
+ },
+ {
+  "id": "raw-bowl",
+  "name": "Unfired clay bowl",
+  "kind": "misc",
+  "model": "ARGRcRawBowl",
+  "size": [
+   0.29,
+   0.29,
+   0.12
+  ],
+  "weight": 0.5,
+  "value": 3,
+  "like": [
+   "Skyrim.esm:098626",
+   "Skyrim.esm:0669A3"
+  ],
+  "why": "no held pot is unfired; these stand on the racks to dry, and a thief gets little for one"
+ },
+ {
+  "id": "bunch-mat",
+  "name": "Hanging hackle-lo",
+  "kind": "harvest",
+  "model": "ARGRcBunchMat",
+  "size": [
+   0.26,
+   0.26,
+   0.52
+  ],
+  "gives": "ccBGSSSE037-Curios.esl:00082E",
+  "why": "the held bunches (elves ear, frost mirriam, garlic) are herbs of the cold north; this grows at the foot of the clay"
+ },
+ {
+  "id": "bunch-fern",
+  "name": "Hanging swamp leaf",
+  "kind": "harvest",
+  "model": "ARGRcBunchFern",
+  "size": [
+   0.26,
+   0.26,
+   0.52
+  ],
+  "gives": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+  "why": "the held bunches (elves ear, frost mirriam, garlic) are herbs of the cold north; this is what grows on the mounds themselves"
+ },
+ {
+  "id": "bunch-bush",
+  "name": "Hanging marshmerrow",
+  "kind": "harvest",
+  "model": "ARGRcBunchBush",
+  "size": [
+   0.26,
+   0.26,
+   0.52
+  ],
+  "gives": "ccBGSSSE037-Curios.esl:000814",
+  "why": "the held bunches (elves ear, frost mirriam, garlic) are herbs of the cold north; the herbalist sells it for burns from the kiln"
+ },
+ {
+  "id": "bunch-beard",
+  "name": "Hanging moss",
+  "kind": "harvest",
+  "model": "ARGRcBunchBeard",
+  "size": [
+   0.26,
+   0.26,
+   0.52
+  ],
+  "gives": "Skyrim.esm:057F91",
+  "why": "the held bunches (elves ear, frost mirriam, garlic) are herbs of the cold north; held hanging moss is a wall plant with no cord"
+ },
+ {
+  "id": "bunch-reed",
+  "name": "Drying wickwheat",
+  "kind": "harvest",
+  "model": "ARGRcBunchReed",
+  "size": [
+   0.26,
+   0.26,
+   0.62
+  ],
+  "gives": "Journey to Baan Malur.esp:1EEA4A",
+  "why": "the held bunches (elves ear, frost mirriam, garlic) are herbs of the cold north; it yields what the ovens bake"
+ },
+ {
+  "id": "bunch-madder",
+  "name": "Drying dye root",
+  "kind": "harvest",
+  "model": "ARGRcBunchMadder",
+  "size": [
+   0.26,
+   0.26,
+   0.62
+  ],
+  "gives": "Dragonborn.esm:017008",
+  "why": "the held bunches (elves ear, frost mirriam, garlic) are herbs of the cold north; the dyers' red comes from a root, and no held root hangs in a bunch"
+ },
+ {
+  "id": "hung-eel",
+  "name": "Smoked eel",
+  "kind": "harvest",
+  "model": "ARGRcHungEel",
+  "size": [
+   0.08,
+   0.08,
+   0.82
+  ],
+  "gives": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+  "why": "the held things that hang to be harvested are rabbit and pheasant; the shore and the Paatru eat eel"
+ },
+ {
+  "id": "pot-plain",
+  "name": "Coiled clay pot",
+  "kind": "misc",
+  "model": "ARGRcPotPlain",
+  "size": [
+   0.27,
+   0.27,
+   0.21
+  ],
+  "weight": 1.5,
+  "value": 3,
+  "like": [
+   "Skyrim.esm:0B9BD2",
+   "Skyrim.esm:05421B"
+  ],
+  "why": "the held pots are plain brown Nordic ware, or Dwemer and Daedric; pots are this people's trade, and a shelf of one kind of pot is no potter's shelf"
+ },
+ {
+  "id": "bowl-plain",
+  "name": "Coiled clay bowl",
+  "kind": "misc",
+  "model": "ARGRcBowlPlain",
+  "size": [
+   0.29,
+   0.29,
+   0.09
+  ],
+  "weight": 0.5,
+  "value": 2,
+  "like": [
+   "Skyrim.esm:03199A",
+   "Skyrim.esm:098626"
+  ],
+  "why": "the held pots are plain brown Nordic ware, or Dwemer and Daedric; pots are this people's trade, and a shelf of one kind of pot is no potter's shelf"
+ },
+ {
+  "id": "jug",
+  "name": "Glazed clay jug",
+  "kind": "misc",
+  "model": "ARGRcJug",
+  "size": [
+   0.27,
+   0.25,
+   0.29
+  ],
+  "weight": 1.5,
+  "value": 8,
+  "like": [
+   "Skyrim.esm:098623",
+   "Skyrim.esm:0B9BD6"
+  ],
+  "why": "the held jugs are Dunmer, Daedric or silver; the kiln's own glaze is the hill's best ware"
+ },
+ {
+  "id": "jar-green",
+  "name": "Green glazed jar",
+  "kind": "misc",
+  "model": "ARGRcJarGreen",
+  "size": [
+   0.21,
+   0.21,
+   0.24
+  ],
+  "weight": 1,
+  "value": 8,
+  "like": [
+   "Skyrim.esm:0F2013",
+   "ArgonianLakeHouse.esl:00000B"
+  ],
+  "why": "the held jars are glass or Nordic; the green glaze is what the lake wall and the herbalist buy"
+ },
+ {
+  "id": "gourd",
+  "name": "Corded gourd",
+  "kind": "misc",
+  "model": "ARGRcGourd",
+  "size": [
+   0.2,
+   0.2,
+   0.25
+  ],
+  "weight": 0.1,
+  "value": 2,
+  "like": [
+   "Skyrim.esm:10D666",
+   "Journey to Baan Malur.esp:086891"
+  ],
+  "why": "the held gourds are a food and a painted Dunmer one; this is dried and corded, and carries a marsh dweller's water"
+ },
+ {
+  "id": "dye-red",
+  "name": "Bowl of madder",
+  "kind": "misc",
+  "model": "ARGRcDyeRed",
+  "size": [
+   0.29,
+   0.29,
+   0.14
+  ],
+  "weight": 0.3,
+  "value": 15,
+  "like": [
+   "Dwarfsphere.esp:501865",
+   "Dwarfsphere.esp:501866"
+  ],
+  "why": "the held dye is a small closed pot; the dyers sell ground colour by the bowl, and it is what one sees on their counter"
+ },
+ {
+  "id": "dye-yellow",
+  "name": "Bowl of ochre",
+  "kind": "misc",
+  "model": "ARGRcDyeYellow",
+  "size": [
+   0.29,
+   0.29,
+   0.14
+  ],
+  "weight": 0.3,
+  "value": 15,
+  "like": [
+   "Dwarfsphere.esp:501866",
+   "Dwarfsphere.esp:501865"
+  ],
+  "why": "the held dye is a small closed pot; the dyers sell ground colour by the bowl, and it is what one sees on their counter"
+ },
+ {
+  "id": "dye-blue",
+  "name": "Bowl of blue clay",
+  "kind": "misc",
+  "model": "ARGRcDyeBlue",
+  "size": [
+   0.29,
+   0.29,
+   0.14
+  ],
+  "weight": 0.3,
+  "value": 15,
+  "like": [
+   "Dwarfsphere.esp:50186A",
+   "Dwarfsphere.esp:50186B"
+  ],
+  "why": "the held dye is a small closed pot; the dyers sell ground colour by the bowl, and it is what one sees on their counter"
+ }
+]

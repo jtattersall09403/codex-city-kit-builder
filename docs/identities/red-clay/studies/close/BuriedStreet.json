@@ -1,0 +1,185 @@
+{
+ "leave": "its height of two floors: ours has one and a half; the puddle, which is the game's own water; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "783fcaa6cb96d37f35c2b6259d8dc10dbb8fa1707a9b736702f546be9943adc7",
+ "renders": [
+  "lake-wall-7.jpg"
+ ],
+ "renders_sha": [
+  "f3af3d9790a7596400fc0abd96c3f6de9f900264c5b210900d9bb07892eb103f"
+ ],
+ "whole": {
+  "says": "study richer: arched moulded doors, house fronts, drifted sand, roof break; ours has torn paint layers, faceted walls, flat clay crack floor, brick patch at end",
+  "score": 68
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "near left wall: cracked clay over ochre plaster, hole, beam ends with cobwebs",
+   "ours": [
+    0.0,
+    0.6,
+    2.6,
+    3.8
+   ],
+   "render": 1,
+   "there": "left wall beam ends",
+   "says": "ours good timber, plainer wall, no cobweb; loose slat shutter",
+   "score": 72
+  },
+  {
+   "square": "A2",
+   "shows": "clay vault with wattle showing, roof break with daylight, hanging roots, fallen log, house with beam row",
+   "ours": [
+    3.0,
+    0.0,
+    6.0,
+    2.9
+   ],
+   "render": 1,
+   "there": "vault, hanging sticks, logs",
+   "says": "study roots and daylight; ours bare bent rods like wires, logs floating unsupported, no roof break",
+   "score": 45
+  },
+  {
+   "square": "A3",
+   "shows": "vault with wattle patches beside whitewashed house with round hole, beam end, cracks",
+   "ours": [
+    6.0,
+    0.0,
+    8.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "upper right house",
+   "says": "ours torn jagged plaster edge, shutter slats floating off the wall, smeared texture",
+   "score": 48
+  },
+  {
+   "square": "A4",
+   "shows": "broken plank shutter in moulded clay frame, cracked peeling plaster",
+   "ours": [
+    7.8,
+    0,
+    9.6,
+    2.2
+   ],
+   "render": 1,
+   "there": "shutter and beams",
+   "says": "study shutter set in moulded frame; ours slats stuck on flat wall with no opening, smooth plaster",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "ochre cracked buttress, beam ends with cobwebs, rounded door surround",
+   "ours": [
+    1.7,
+    1.7,
+    3.8,
+    6.0
+   ],
+   "render": 1,
+   "there": "left house front with doors",
+   "says": "ours doors are ragged lumpy holes, no moulded arch",
+   "score": 65
+  },
+  {
+   "square": "B2",
+   "shows": "house row: painted fronts, arched doors, round windows, niche, beam rows, bench and jars in sand",
+   "ours": [
+    2.6,
+    2.2,
+    4.3,
+    6.6
+   ],
+   "render": 1,
+   "there": "left row",
+   "says": "study reads as houses with fronts; ours lumpy, dim, no house row in depth",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "lit tunnel with torch, arched door, house edge, beam ends, cobweb",
+   "ours": [
+    4.6,
+    2.8,
+    7.0,
+    6.6
+   ],
+   "render": 1,
+   "there": "tunnel end, door, pots",
+   "says": "ours flat brick panel pasted at end, beams float; study arch and torch",
+   "score": 60
+  },
+  {
+   "square": "B4",
+   "shows": "red plaster wall with relief and cracks, beam ends, arch heads",
+   "ours": [
+    6.2,
+    2.6,
+    8.0,
+    6.0
+   ],
+   "render": 1,
+   "there": "right red and cream wall",
+   "says": "ours sawtooth torn patches and faceted slabs",
+   "score": 45
+  },
+  {
+   "square": "C1",
+   "shows": "corner buttress with painted bands, handprints, spalled patch, door jamb, jar",
+   "ours": [
+    0.0,
+    4.8,
+    2.8,
+    8.3
+   ],
+   "render": 1,
+   "there": "left painted dado",
+   "says": "rich paint but hard jagged edges and smeared stripes",
+   "score": 68
+  },
+  {
+   "square": "C2",
+   "shows": "sand floor with drifts, puddle, bench, fallen jars",
+   "ours": [
+    2.6,
+    6.0,
+    5.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "floor, board, shards",
+   "says": "study drifts and bench; ours flat cracked sheet, lone floating plank",
+   "score": 60
+  },
+  {
+   "square": "C3",
+   "shows": "whole and broken pots in sand at a moulded door jamb, cracked floor",
+   "ours": [
+    5.0,
+    5.2,
+    7.2,
+    8.0
+   ],
+   "render": 1,
+   "there": "pots at door foot",
+   "says": "ours door foot melts into floor, shard fragments stuck, pots oversized gloss",
+   "score": 60
+  },
+  {
+   "square": "C4",
+   "shows": "moulded door surround, white handprints, painted stripes, cracked broken plaster, niche",
+   "ours": [
+    6.0,
+    3.6,
+    7.8,
+    7.4
+   ],
+   "render": 1,
+   "there": "right door surround",
+   "says": "study clean moulding and handprints; ours broken faceted surround, triangular shreds of paint",
+   "score": 42
+  }
+ ],
+ "whole_sha": "c0fad4a5c897ff430a2cc1b1a61b83f4eee996f653e1f9cf992b0fc90710c81e"
+}

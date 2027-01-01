@@ -1,0 +1,1841 @@
+{
+ "ref_frame": "metres-ccw",
+ "shell": "Kiln",
+ "slot": "red-clay/kiln/in",
+ "title": "Inside the climbing kiln",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "about": "Four chambers of one kiln, open to each other up the hill. Someone has broken through the wall of the third into the old diggings, where it is still warm.",
+ "ambient": {
+  "up": [
+   0.04166666666666667,
+   0.04166666666666667,
+   0.04166666666666667
+  ],
+  "down": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "sides": [
+   0.04,
+   0.04,
+   0.04
+  ]
+ },
+ "built": {
+  "by": "Clay-Mound People",
+  "for": "the stokers",
+  "holder": "the stokers",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "nobody",
+  "before": "the kiln door",
+  "use": "work place, then a way down",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "way",
+    "what": "the broken wall and the old diggings",
+    "new": false,
+    "at": [
+     "saggar"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "a stoker's chest at the foot of the diggings",
+    "new": false,
+    "at": [
+     "chest"
+    ]
+   },
+   {
+    "kind": "service",
+    "what": "the root pool: sap, for a price or a theft",
+    "new": false,
+    "at": [
+     "niche-lamp-2"
+    ]
+   }
+  ],
+  "why": "Marzai's seventh chamber, and the root pool of Aroxhu"
+ },
+ "lives": [],
+ "operator": "the stokers",
+ "arrival": [
+  1.227,
+  4.347,
+  1.0,
+  1.0821
+ ],
+ "doors": [
+  {
+   "slot": "red-clay/kiln/in",
+   "base": "ARGRcLeafLow",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "red-clay/kiln/out",
+   "position": [
+    2.772,
+    3.526,
+    1.0,
+    1.0821
+   ],
+   "arrival": [
+    1.227,
+    4.347,
+    1.0,
+    1.0821
+   ],
+   "clear": [
+    1.3,
+    2.05
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.665,
+   -6.992,
+   -6.621
+  ],
+  "hi": [
+   21.875,
+   18.221,
+   6.879
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.1,
+    -2.1,
+    0.0
+   ],
+   "hi": [
+    2.1,
+    2.1,
+    2.6
+   ],
+   "floor": 12.7,
+   "headroom": 2.6
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -2.25,
+    2.75,
+    1.0
+   ],
+   "hi": [
+    2.25,
+    7.25,
+    3.6
+   ],
+   "floor": 14.6,
+   "headroom": 2.6
+  },
+  {
+   "zone": "C",
+   "lo": [
+    -2.35,
+    7.85,
+    2.0
+   ],
+   "hi": [
+    2.35,
+    12.55,
+    4.6
+   ],
+   "floor": 16.0,
+   "headroom": 2.6
+  },
+  {
+   "zone": "D",
+   "lo": [
+    -2.45,
+    13.15,
+    3.0
+   ],
+   "hi": [
+    2.45,
+    18.05,
+    5.6
+   ],
+   "floor": 17.3,
+   "headroom": 2.6
+  },
+  {
+   "zone": "E",
+   "lo": [
+    4.3,
+    -5.3,
+    -2.8
+   ],
+   "hi": [
+    10.1,
+    0.5,
+    -0.2
+   ],
+   "floor": 24.3,
+   "headroom": 2.6
+  },
+  {
+   "zone": "F",
+   "lo": [
+    14.0,
+    -6.8,
+    -3.6
+   ],
+   "hi": [
+    20.0,
+    -0.8,
+    -1.0
+   ],
+   "floor": 26.0,
+   "headroom": 2.6
+  },
+  {
+   "zone": "G",
+   "lo": [
+    11.2,
+    3.6,
+    -5.0
+   ],
+   "hi": [
+    19.2,
+    11.6,
+    -2.4
+   ],
+   "floor": 46.2,
+   "headroom": 2.6
+  },
+  {
+   "zone": "H",
+   "lo": [
+    0.427,
+    3.547,
+    1.0
+   ],
+   "hi": [
+    2.027,
+    5.147,
+    3.6
+   ],
+   "floor": 2.5,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {
+  "zone A": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "zone B": [
+   0.0,
+   5.0,
+   1.0
+  ],
+  "zone C": [
+   0.0,
+   10.2,
+   2.0
+  ],
+  "zone D": [
+   0.0,
+   15.6,
+   3.0
+  ],
+  "zone E": [
+   7.2,
+   -2.4,
+   -2.8
+  ],
+  "zone F": [
+   17.0,
+   -3.8,
+   -3.6
+  ],
+  "zone G": [
+   15.2,
+   7.6,
+   -5.0
+  ],
+  "zone H": [
+   1.227,
+   4.347,
+   1.0
+  ]
+ },
+ "routes": {},
+ "views": {
+  "fire": [
+   [
+    0.4,
+    4.2,
+    2.6
+   ],
+   [
+    0.0,
+    -2.0,
+    0.7
+   ],
+   17
+  ],
+  "up": [
+   [
+    -0.7,
+    3.6,
+    2.7
+   ],
+   [
+    0.2,
+    10.2,
+    3.3
+   ],
+   17
+  ],
+  "break": [
+   [
+    -1.6,
+    9.0,
+    3.7
+   ],
+   [
+    3.6,
+    10.8,
+    3.0
+   ],
+   17
+  ],
+  "dig": [
+   [
+    5.6,
+    10.2,
+    2.9
+   ],
+   [
+    8.9,
+    6.4,
+    0.4
+   ],
+   16
+  ],
+  "room": [
+   [
+    7.6,
+    0.4,
+    -1.1
+   ],
+   [
+    7.2,
+    -5.0,
+    -2.0
+   ],
+   15
+  ],
+  "eggs": [
+   [
+    14.9,
+    -3.6,
+    -1.9
+   ],
+   [
+    18.0,
+    -4.6,
+    -3.0
+   ],
+   16
+  ],
+  "pool": [
+   [
+    16.7,
+    4.0,
+    -3.3
+   ],
+   [
+    14.8,
+    9.0,
+    -4.3
+   ],
+   15
+  ]
+ },
+ "uses": [],
+ "serves": [
+  "pottery"
+ ],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "saggar",
+   "position": [
+    -1.817,
+    10.233,
+    2.0,
+    4.7124
+   ],
+   "extent": [
+    1.85,
+    0.42,
+    0.42
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "ware-5",
+   "position": [
+    -1.62,
+    15.2,
+    3.0,
+    1.5708
+   ],
+   "extent": [
+    1.55,
+    0.5,
+    1.3
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "ware-6",
+   "position": [
+    1.72,
+    15.4,
+    3.0,
+    -1.5708
+   ],
+   "extent": [
+    1.35,
+    0.5,
+    1.3
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "ware-7",
+   "position": [
+    0.92,
+    11.72,
+    2.0,
+    -0.5236
+   ],
+   "extent": [
+    1.0,
+    0.5,
+    1.3
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "ware-9",
+   "position": [
+    1.86,
+    9.35,
+    2.0,
+    -1.85
+   ],
+   "extent": [
+    1.1,
+    0.5,
+    1.3
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "ware-8",
+   "position": [
+    -1.62,
+    4.6,
+    1.0,
+    1.5708
+   ],
+   "extent": [
+    1.35,
+    0.5,
+    1.3
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "top-shelf",
+   "position": [
+    0.617,
+    17.35,
+    3.0,
+    2.7969
+   ],
+   "extent": [
+    2.022,
+    0.42,
+    0.42
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-lamp",
+   "position": [
+    4.231,
+    -3.481,
+    -1.9,
+    5.0615
+   ],
+   "extent": [
+    0.6,
+    0.28,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-lamp-2",
+   "position": [
+    20.082,
+    -2.678,
+    -2.6,
+    1.9199
+   ],
+   "extent": [
+    0.6,
+    0.28,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "floor",
+   "id": "kneel",
+   "position": [
+    16.4,
+    5.3,
+    -5.0,
+    0.6981
+   ],
+   "extent": [
+    2.02,
+    1.061,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "fuel",
+   "position": [
+    -1.411,
+    -0.599,
+    0.0,
+    5.1138
+   ],
+   "extent": [
+    1.048,
+    0.493,
+    0.533
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "watch",
+   "position": [
+    1.529,
+    0.557,
+    0.0,
+    1.9199
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "ware-rack",
+   "position": [
+    -1.474,
+    5.957,
+    1.0,
+    4.1364
+   ],
+   "extent": [
+    0.996,
+    0.602,
+    1.618
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "chest-spot",
+   "position": [
+    7.2,
+    -4.751,
+    -2.8,
+    0.0
+   ],
+   "extent": [
+    1.155,
+    0.654,
+    0.625
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "egg-jar",
+   "position": [
+    18.323,
+    -1.509,
+    -3.6,
+    2.618
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "sap-urn",
+   "position": [
+    11.815,
+    6.693,
+    -5.0,
+    4.9742
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x3-0",
+   "position": [
+    -1.224,
+    17.225,
+    3.0,
+    3.7874
+   ],
+   "extent": [
+    0.998,
+    0.366,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x3-1",
+   "position": [
+    -1.302,
+    13.934,
+    3.0,
+    5.62
+   ],
+   "extent": [
+    0.998,
+    0.366,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x3-2",
+   "position": [
+    -1.795,
+    16.476,
+    3.0,
+    4.2586
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x4-0",
+   "position": [
+    6.628,
+    0.077,
+    -2.8,
+    3.3685
+   ],
+   "extent": [
+    0.699,
+    0.496,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x4-1",
+   "position": [
+    5.974,
+    -0.359,
+    -2.8,
+    3.6826
+   ],
+   "extent": [
+    0.515,
+    0.517,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x4-2",
+   "position": [
+    5.538,
+    -0.795,
+    -2.8,
+    3.9444
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x4-3",
+   "position": [
+    5.096,
+    -1.234,
+    -2.8,
+    4.2062
+   ],
+   "extent": [
+    0.46,
+    0.472,
+    0.268
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x5-0",
+   "position": [
+    16.299,
+    -1.355,
+    -3.6,
+    3.4208
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x5-1",
+   "position": [
+    15.725,
+    -1.678,
+    -3.6,
+    3.6826
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x6-0",
+   "position": [
+    11.799,
+    8.448,
+    -5.0,
+    4.468
+   ],
+   "extent": [
+    0.91,
+    0.759,
+    0.952
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "coals",
+   "at": [
+    1.153,
+    7.836,
+    2.08
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    0.846,
+    8.465,
+    2.39
+   ],
+   "id": "kiln-0",
+   "width": 0.5
+  },
+  {
+   "kind": "coals",
+   "at": [
+    0.0,
+    -1.95,
+    0.07
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    0,
+    -1.2,
+    0.7
+   ],
+   "id": "kiln-1",
+   "width": 0.9
+  },
+  {
+   "kind": "candle",
+   "at": [
+    4.334,
+    -3.443,
+    -1.82
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "kiln-2"
+  },
+  {
+   "kind": "candle",
+   "at": [
+    19.913,
+    -2.74,
+    -2.52
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "kiln-3"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    8.75,
+    6.1,
+    0.993
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "lamp-3",
+   "shadow": false
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -0.1,
+    10.7,
+    4.343
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "lamp-4",
+   "shadow": false
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -1.3,
+    5.9,
+    2.993
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "lamp-5",
+   "shadow": false
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    0.5,
+    15.9,
+    5.293
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "lamp-6",
+   "shadow": false
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "day-0",
+   "at": [
+    0.3,
+    0.2,
+    2.58
+   ],
+   "radius": 5.2,
+   "strength": 0.55,
+   "colour": [
+    0.62,
+    0.74,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the hole in the roof"
+  },
+  {
+   "kind": "daylight",
+   "id": "day-1",
+   "at": [
+    0.3,
+    10.4,
+    4.92
+   ],
+   "radius": 5.2,
+   "strength": 0.55,
+   "colour": [
+    0.62,
+    0.74,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the hole in the roof"
+  },
+  {
+   "kind": "daylight",
+   "id": "day-2",
+   "at": [
+    0.3,
+    15.8,
+    6.12
+   ],
+   "radius": 5.2,
+   "strength": 0.55,
+   "colour": [
+    0.62,
+    0.74,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the hole in the roof"
+  },
+  {
+   "kind": "glow",
+   "id": "sap",
+   "at": [
+    14.8,
+    8.7,
+    -4.6
+   ],
+   "radius": 6.0,
+   "strength": 1.3,
+   "colour": [
+    1.0,
+    0.56,
+    0.16
+   ],
+   "shadow": false,
+   "fixture": "the pool of sap"
+  },
+  {
+   "kind": "glow",
+   "id": "warm-wall",
+   "at": [
+    18.6,
+    -4.9,
+    -2.6
+   ],
+   "radius": 3.2,
+   "strength": 0.5,
+   "colour": [
+    1.0,
+    0.45,
+    0.2
+   ],
+   "shadow": false,
+   "fixture": "the back of the kiln, warm through"
+  }
+ ],
+ "waters": [],
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "red-clay/Kiln/Kiln",
+   "mesh": "ARGRcKiln",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/Kiln"
+  },
+  {
+   "id": "red-clay/Kiln/KilnThings",
+   "mesh": "ARGRcKilnThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/Kiln"
+  },
+  {
+   "id": "red-clay/kiln/in",
+   "mesh": "ARGRcLeafLow",
+   "type": "DOOR",
+   "slot": "red-clay/kiln/in",
+   "position": [
+    2.772,
+    3.526,
+    1.0
+   ],
+   "yaw": 1.0821,
+   "scale": 1.0,
+   "section": "red-clay/Kiln"
+  },
+  {
+   "id": "red-clay/Kiln/take-0",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.645,
+    14.712,
+    3.16
+   ],
+   "yaw": 5.1071,
+   "scale": 1.185,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-1",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.657,
+    15.002,
+    3.16
+   ],
+   "yaw": 1.5708,
+   "scale": 0.937,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-2",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.656,
+    15.225,
+    3.16
+   ],
+   "yaw": 3.9239,
+   "scale": 0.72,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-3",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.588,
+    15.476,
+    3.16
+   ],
+   "yaw": 2.9717,
+   "scale": 1.25,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-4",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.604,
+    15.766,
+    3.16
+   ],
+   "yaw": 3.108,
+   "scale": 1.074,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/Kiln/take-5",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.675,
+    14.675,
+    3.58
+   ],
+   "yaw": 2.5912,
+   "scale": 0.876,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-6",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.636,
+    14.914,
+    3.58
+   ],
+   "yaw": 7.1062,
+   "scale": 0.751,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-7",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.659,
+    15.185,
+    3.58
+   ],
+   "yaw": 7.1743,
+   "scale": 0.866,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/Kiln/take-8",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.659,
+    15.409,
+    3.58
+   ],
+   "yaw": 2.523,
+   "scale": 0.781,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/Kiln/take-9",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.573,
+    15.65,
+    3.58
+   ],
+   "yaw": 4.8212,
+   "scale": 0.821,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-10",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.642,
+    14.671,
+    4.0
+   ],
+   "yaw": 4.8212,
+   "scale": 1.012,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-11",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.659,
+    14.942,
+    4.0
+   ],
+   "yaw": 6.8071,
+   "scale": 0.86,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-12",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.624,
+    15.209,
+    4.0
+   ],
+   "yaw": 1.7071,
+   "scale": 1.079,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-13",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.617,
+    15.468,
+    4.0
+   ],
+   "yaw": 4.0053,
+   "scale": 0.72,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-14",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.632,
+    15.683,
+    4.0
+   ],
+   "yaw": 7.7726,
+   "scale": 0.72,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-15",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.73,
+    15.79,
+    3.16
+   ],
+   "yaw": 2.5637,
+   "scale": 1.037,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/Kiln/take-16",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.776,
+    15.473,
+    3.16
+   ],
+   "yaw": 0.8637,
+   "scale": 1.089,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-17",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.766,
+    15.163,
+    3.16
+   ],
+   "yaw": 0.1974,
+   "scale": 1.053,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/Kiln/take-18",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.684,
+    15.808,
+    3.58
+   ],
+   "yaw": 1.0133,
+   "scale": 1.223,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-19",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.779,
+    15.542,
+    3.58
+   ],
+   "yaw": -0.9858,
+   "scale": 0.758,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-20",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.719,
+    15.301,
+    3.58
+   ],
+   "yaw": -0.4009,
+   "scale": 1.125,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-21",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.778,
+    15.018,
+    3.58
+   ],
+   "yaw": 3.5292,
+   "scale": 0.998,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-22",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.754,
+    15.836,
+    4.0
+   ],
+   "yaw": 1.0814,
+   "scale": 0.821,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/Kiln/take-23",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.669,
+    15.605,
+    4.0
+   ],
+   "yaw": 4.2637,
+   "scale": 0.72,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-24",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.756,
+    15.358,
+    4.0
+   ],
+   "yaw": 2.7814,
+   "scale": 0.846,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-25",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.67,
+    15.057,
+    4.0
+   ],
+   "yaw": 3.3796,
+   "scale": 1.25,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-26",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.712,
+    11.801,
+    2.16
+   ],
+   "yaw": 2.3463,
+   "scale": 1.034,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-27",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.952,
+    11.697,
+    2.16
+   ],
+   "yaw": -0.1563,
+   "scale": 0.72,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-28",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.169,
+    11.542,
+    2.16
+   ],
+   "yaw": 2.7136,
+   "scale": 1.018,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-29",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.706,
+    11.819,
+    2.58
+   ],
+   "yaw": 1.6118,
+   "scale": 0.856,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-30",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.96,
+    11.709,
+    2.58
+   ],
+   "yaw": 3.4614,
+   "scale": 1.25,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-31",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.761,
+    11.865,
+    3.0
+   ],
+   "yaw": -0.02,
+   "scale": 1.205,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-32",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.991,
+    11.643,
+    3.0
+   ],
+   "yaw": 5.3791,
+   "scale": 1.177,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-33",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.925,
+    9.632,
+    2.16
+   ],
+   "yaw": 2.8694,
+   "scale": 0.972,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-34",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.817,
+    9.361,
+    2.16
+   ],
+   "yaw": 4.2022,
+   "scale": 1.034,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-35",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.795,
+    9.069,
+    2.16
+   ],
+   "yaw": 1.9854,
+   "scale": 0.72,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-36",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.969,
+    9.6,
+    2.58
+   ],
+   "yaw": -0.5306,
+   "scale": 1.168,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-37",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.835,
+    9.332,
+    2.58
+   ],
+   "yaw": 2.7199,
+   "scale": 0.985,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-38",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.801,
+    9.059,
+    2.58
+   ],
+   "yaw": 3.5358,
+   "scale": 0.955,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-39",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.993,
+    9.617,
+    3.0
+   ],
+   "yaw": -1.1155,
+   "scale": 0.932,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-40",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.846,
+    9.358,
+    3.0
+   ],
+   "yaw": -0.2315,
+   "scale": 1.156,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-41",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.737,
+    9.071,
+    3.0
+   ],
+   "yaw": -0.8978,
+   "scale": 0.951,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-42",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.633,
+    4.174,
+    1.16
+   ],
+   "yaw": 5.0389,
+   "scale": 0.804,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-43",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.615,
+    4.397,
+    1.16
+   ],
+   "yaw": 7.5549,
+   "scale": 0.867,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-44",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.646,
+    4.69,
+    1.16
+   ],
+   "yaw": 7.2558,
+   "scale": 1.037,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/Kiln/take-45",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.597,
+    4.95,
+    1.16
+   ],
+   "yaw": 3.108,
+   "scale": 0.897,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-46",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.597,
+    4.181,
+    1.58
+   ],
+   "yaw": 4.2912,
+   "scale": 1.108,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-47",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.614,
+    4.497,
+    1.58
+   ],
+   "yaw": 2.3053,
+   "scale": 1.25,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-48",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.613,
+    4.772,
+    1.58
+   ],
+   "yaw": 4.8212,
+   "scale": 0.935,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/Kiln/take-49",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.595,
+    5.068,
+    1.58
+   ],
+   "yaw": 6.4398,
+   "scale": 1.222,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-50",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.45,
+    11.75,
+    2.02
+   ],
+   "yaw": 0.0,
+   "scale": 1.25,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-51",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.15,
+    11.95,
+    2.02
+   ],
+   "yaw": 1.7,
+   "scale": 0.815,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/Kiln/take-52",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.85,
+    12.1,
+    2.02
+   ],
+   "yaw": 3.4,
+   "scale": 1.25,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  }
+ ],
+ "cost": {
+  "triangles": 93138,
+  "draws": 16,
+  "solids": 1592
+ }
+}

@@ -1,0 +1,74 @@
+# Orders from the lead
+
+Read this, then go on with your work. Nothing here asks you to stop or to begin again.
+
+- **30 December 2026: more studies can be made.** Where a picture would settle something the words do not, write one line a picture in `docs/identities/red-clay/studies/wanted.md` (a file name, then the whole prompt), push it and carry on. The lead makes them with Fal and pushes them to this branch in the same folder. Up to six more for this lane.
+- **30 December 2026, about 13:35: hand over to a new session of your own kind.** Your session was started without the Fal tools, so it cannot make its own studies, which the owner wants it to. They cannot be added while it runs. Finish the piece in your hands, no more than about ten minutes of it, and begin nothing after it. Then: pull, commit and push everything that stands, unfinished files too; write `docs/identities/red-clay/handover.md` (done; half done and in which file; not begun, in the order you would do it; how to build and draw it; what you learned; which rooms and scenes a study would help most); run `python tools/spent.py red-clay` and push that; comment `Handed over at <sha>` on the pull request; end. Do not write `Finished`, and do not merge into main. An earlier line here about `wanted.md` no longer holds.
+
+## 30 December, 16:15Z: merge main now, three rules of the owner's
+
+Merge main, then read again in `docs/identities/README.md` the sections named here. Nothing you have built is thrown away.
+
+1. **"What a player can take".** What lies loose and looks as if one could take it is an item laid by a `goods` row, never part of a model. Hung herbs, garlic, fish and game are harvested where they hang. Tools, rope and nets that hang may stay part of the room. New items are allowed now and then, with weight and value inside their kin's (`python tools/loose.py like WORD`); a new weapon only on purpose, working as a held one; no armour. Go once through what you have already modelled, put right what lies loose in it, and pass `python tools/loose.py check show-<lane>`.
+2. **"What the study is held against".** The explorer's light, haze, sky and water are not part of the bar and never a reason for `short`. Judge form, detail, depth, material, wear, growth and fullness. Take the verdicts again by that.
+3. **"Water, and anything that moves".** Build only what holds the water, and write each fall, pool or run as a row in `docs/identities/<lane>/water.json`. A lane of its own makes the water and its recipe.
+
+## 30 December 2026, 18:00 UTC: how a render is judged, from now on
+
+The owner, today: the judging "should be done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two." He asks that it always happens. So:
+
+1. `git fetch && git merge origin/main`. It brings `tools/closeup.py` and "Hold your render against it" in `docs/studies.md`: read that section.
+2. For every scene and room, a fresh reader holds your newest render (2560 pixels wide, closer ones for what is far off) against its study with that tool: the whole, then each of the study's twelve squares beside the same thing in yours. Start several readers at once.
+3. The tool writes the verdict. A row you or an earlier reader wrote as `equal` without it no longer counts, and `handover.py check` says so. What stands is not made again: only what a square shows to be poorer is cured.
+4. Cure by what comes up most often across the squares, in the shared parts first, so one cure lifts many. Then read those pairs again.
+
+**Books**, where any of your rooms or scenes has them. The owner: "it will be impractical for them *all* to be loose items, but we should definitely have some proper loose books (appropriate specific books intentionally chosen, a variety) scattered throughout." Choose real ones by title from `kits/core/furnish/books.jsonl` for that room and its people, and lay them by `goods` rows. The README's "What a player can take" has the rule. Books are never a building material: no wall, hill or ceiling of them.
+
+## The bar against a study is quality and detail, not likeness (changes the order above)
+
+The owner: "our images don't have to end up looking *exactly* like the reference images. The references are generated so they may have visual oddities or illogical/impossible things in them, and we may want to intentionally author our things to look a bit different anyway ... So they can be *slightly* different, as long as the overall *quality* and *detail* bar is met to like 95%".
+
+1. Merge `origin/main` again: `tools/closeup.py` now takes a score for each square, not a word. It passes at 95 per cent of the study's quality and detail, for the whole and for the mean of the squares that count. One weaker square no longer fails a picture.
+2. Another shape, colour or design that is as well made and as rich scores full. What is odd or impossible in the study, or that you leave out on purpose, goes under "leave" in its row and to the reader, and is not counted.
+3. A pair must show the same thing. A square of trees is held against our trees or not counted, never against a wall.
+4. Do not change a design to look more like its study. Raise what is poorer made.
+
+## What you find is everyone's, the hour it works
+
+The owner, today: "Keep getting the skills and reusable codebase stuff updated throughout ... having agents proactively update the stuff that is shareable and reusable (at the various levels of 'shareable' that are defined somewhere) within and between lanes". Eight branches each hold their own cure of the same fault in `tools/solved.py`, and two have each written a `hollow.py`. So:
+
+1. **What you hold now** in `kits/core`, `tools` and the shared pages is being joined onto main by the lesson keeper, together with the other lanes'. Do not send that yourself. When a `[lead]` comment says it is there, merge main, take main's copy and call it.
+2. **What you make from now on**: decide its level by `docs/kits.md`. Levels a, b and c (code, painters and coverings, methods, checks) go to main the hour they work: `python tools/shared.py send "what it is" FILE...`. Family parts (d) stay in `kits/<kit>` with their use page. A session that cannot push to main opens a pull request titled `[shared] ...`.
+3. **Before you write a method, a painter or a check, look**: merge main before each scene, then `python tools/register.py uptake <kit>` and the other lanes' use pages. Ready to borrow soon: beasts and hides, bundled reed, roots and strands, hulls and nets, caves, stains, fieldstone.
+4. **Better ways of working too**: where a step of a page or a skill led you wrong, rewrite that step and send it.
+5. Keep `cities/show-<lane>/lessons.md`: a row when something works after it first failed. No lane has one yet: write yours now from what you remember, ten rows at most.
+
+`tools/handover.py check` now fails while `tools/shared.py owed` lists anything. The recipe: the last section of `docs/materials-and-methods.md`.
+
+## Push after every round
+
+Nothing of yours has been pushed for about an hour. Commit and push what stands now, faults and all, then after each round of cures: a session that ends takes unpushed work with it. Merge main in the same step (the joined shared code, and new: `lite/sculpt.py`, `lite/winding.py`), and build only the scenes a cure touches.
+
+## No more generating: your existing studies are the bar (the owner, 30 Dec, evening)
+
+His words: "Looks like we're out of Fal credit so no more generating for this session, agents should just use their various existing studies for their quality bars (95% of it)".
+
+- Make no more pictures, sculpts or anything else by Fal or any other generator, and do not retry a call that failed for credit. This replaces every earlier order here to make a study.
+- The bar stays 95 per cent of the overall quality and detail of the studies you already have, read whole and then square by square with `tools/closeup.py`.
+- A scene or room without a study of its own is held against the existing study of yours nearest to it in kind (a room against a room, a street against a street). Say in its row of `studies.json` which one it was. Never pass it without a reading.
+- Sculpts and pictures already made stay in use. What still needs a sculpt is built from the shared code (`lite/clay.py`, `hollow.py`, `hull.py`, `strand.py`, `beasts.py`), or uses one you already have again.
+- Commit every study and sculpt source of your own making that is not pushed yet, so none is lost.
+
+## Wrap up now (20:32 UTC, 30 December). This replaces every earlier order here
+
+The budget the owner set is nearly used. Start no new round and no new reading. Be done by 21:05 UTC.
+
+1. Finish the one cure in your hands if it takes under ten minutes, else take it out. Leave a tree that builds: one last build, checks run, everything committed and pushed.
+2. Send what others can use: `python3 tools/shared.py send "what" FILE...`. Lessons in `cities/show-<lane>/lessons.md`.
+3. Write `docs/identities/<lane>/handover.md` whole, for somebody who starts cold: how far it is (say plainly that it is not finished, and never call it so); a table of every scene and room with its first and last score, whole and mean of squares; what was changed after the last reading; the commands to build, draw and read it; what is left, worst first, by scene and square, with the cure you would try and what already failed; what another lane or the intake owes. The one root-canopy wrote is a good pattern: `git show origin/kits/id-root-canopy:docs/identities/root-canopy/handover.md`.
+4. Every study and sculpt source of your own making pushed. Your rows in the register of kits true (`in work`, with what they hold). `spent.json` up to date.
+5. Last comment on the pull request, starting with `Handed over at <time>`, then the commit and one line on how far it is. Then stop: wait for nothing, merge nothing of your branch into main.
+
+## Hand over now (20:58 UTC): the 21:30 of the last order is withdrawn
+
+The spend came in higher than recorded. No more cures or readings, by you or by any helper of yours: stop your helpers. Push what stands, the export if it is older than the last build, then the handover page, register rows, `spent.json`, and the last comment `Handed over at <time>`, by 21:10 UTC.

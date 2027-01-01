@@ -1,0 +1,278 @@
+{
+ "shell": "BorderMarket",
+ "title": "The market at the foot",
+ "outdoors": true,
+ "about": "Two stalls on the ground between the mud houses and the stone. The Dunmer pay in coin and the Argonians in herbs, and each thinks the other a fool.",
+ "world": [
+  14000.0,
+  14000.0,
+  0.0
+ ],
+ "turn": 0,
+ "operator": "both peoples",
+ "arrival": [
+  7.55,
+  -10.08,
+  0.0,
+  -0.3029
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    7.55,
+    -10.08,
+    0.0,
+    -0.3029
+   ],
+   "arrival": [
+    7.55,
+    -10.08,
+    0.0,
+    -0.3029
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    8.027,
+    -9.047,
+    2.135
+   ],
+   "light": true,
+   "id": "border-lamp-1-0",
+   "fixture": "LampPost"
+  }
+ ],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "counter",
+   "position": [
+    10.6,
+    -12.2,
+    0.0,
+    0.25
+   ],
+   "extent": [
+    2.3,
+    0.65,
+    0.92
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "stool-spot",
+   "position": [
+    10.5,
+    -10.6,
+    0.0,
+    3.3161
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "barrel-spot",
+   "position": [
+    13.2,
+    -11.6,
+    0.0,
+    3.4907
+   ],
+   "extent": [
+    0.743,
+    0.732,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "sack-spot",
+   "position": [
+    8.9,
+    -11.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "sack-2-spot",
+   "position": [
+    12.6,
+    -10.4,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.584,
+    0.848,
+    1.002
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bask-spot",
+   "position": [
+    12.0,
+    -13.6,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.472,
+    0.268
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-spot",
+   "position": [
+    14.4,
+    -13.4,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "crate-spot",
+   "position": [
+    12.6,
+    -7.0,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.995,
+    0.45,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "cart-spot",
+   "position": [
+    13.2,
+    -9.0,
+    0.0,
+    1.3963
+   ],
+   "extent": [
+    1.442,
+    0.44,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bask-2-spot",
+   "position": [
+    9.2,
+    -10.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jars-spot",
+   "position": [
+    13.9,
+    -7.6,
+    0.0,
+    1.7453
+   ],
+   "extent": [
+    0.998,
+    0.366,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "casks-spot",
+   "position": [
+    11.073,
+    -5.8,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.163,
+    0.41,
+    0.71
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    6.0,
+    -14.2,
+    0.0
+   ],
+   "hi": [
+    15.2,
+    -5.8,
+    3.6
+   ],
+   "floor": 77.3,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "built": {
+  "by": "Argonian"
+ },
+ "people": [
+  {
+   "who": "a stallholder",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ]
+}

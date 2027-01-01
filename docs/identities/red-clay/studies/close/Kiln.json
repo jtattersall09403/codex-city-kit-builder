@@ -1,0 +1,185 @@
+{
+ "leave": "the triangular patch in the vault, which it took from our own fault; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "101f6a7e1fe50960a321aa4c2de6bc3ff2d8684f8b3ba43132f9cd9249fa508b",
+ "renders": [
+  "potters-hill-7.jpg"
+ ],
+ "renders_sha": [
+  "442211e6eaa502e018bfbcb6717f485d0d7f751e4d37801cf7bf0a28388da55e"
+ ],
+ "whole": {
+  "says": "study richer: run glaze, soot, crowded ware, grit; ours uniform orange and sparse",
+  "score": 76
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "sooted vault with coil ridges, scorched patches, cracks, over the arch to the next chamber",
+   "ours": [
+    0.6,
+    0,
+    3.3,
+    3.4
+   ],
+   "render": 1,
+   "there": "vault over arch",
+   "says": "little soot or scorched patch; faceted arch",
+   "score": 80
+  },
+  {
+   "square": "A2",
+   "shows": "vault with strong coil ridges, cracks, broken slag patches",
+   "ours": [
+    3.0,
+    0,
+    5.6,
+    2.8
+   ],
+   "render": 1,
+   "there": "ridged vault, hanging lamp",
+   "says": "good ridges; flat scorch patches",
+   "score": 85
+  },
+  {
+   "square": "A3",
+   "shows": "vault over the bricked hole, soot, cracks",
+   "ours": [
+    5.3,
+    0.6,
+    7.8,
+    4.0
+   ],
+   "render": 1,
+   "there": "vault over brick arch",
+   "says": "a dark stick-like streak runs down it; smeared texture at arch crown",
+   "score": 85
+  },
+  {
+   "square": "A4",
+   "shows": "cracked, relieved clay wall, lamp glow",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "ridged cracked wall",
+   "says": "nearly equal",
+   "score": 88
+  },
+  {
+   "square": "B1",
+   "shows": "arch to stairs up to next chamber, run glaze on the jamb, ledge, pots",
+   "ours": [
+    1.4,
+    2,
+    3.5,
+    8
+   ],
+   "render": 1,
+   "there": "arch to upper room, steps",
+   "says": "no run glaze on jamb; faceted arch",
+   "score": 75
+  },
+  {
+   "square": "B2",
+   "shows": "run glaze wall, clay shelf with pots on stub props",
+   "ours": [
+    3.2,
+    3.4,
+    5.8,
+    7.7
+   ],
+   "render": 1,
+   "there": "shelf stand with glossy pots",
+   "says": "no run glaze on wall, fewer pots",
+   "score": 70
+  },
+  {
+   "square": "B3",
+   "shows": "broken brick wall round the hole, rubble, dripping glaze",
+   "ours": [
+    5.6,
+    3.2,
+    7.7,
+    7.1
+   ],
+   "render": 1,
+   "there": "broken brick arch, rubble",
+   "says": "break steps in square blocks; no glaze",
+   "score": 85
+  },
+  {
+   "square": "B4",
+   "shows": "clay lamp on a ledge, run glaze, cracks, pots",
+   "ours": [
+    7.7,
+    1.8,
+    10,
+    6.2
+   ],
+   "render": 1,
+   "there": "bare cracked wall, pots at edge",
+   "says": "no run glaze, no ledge lamp; blank",
+   "score": 50
+  },
+  {
+   "square": "C1",
+   "shows": "shelves of pots and bowls on stub props, stone steps, shards",
+   "ours": [
+    1.7,
+    4.9,
+    4.9,
+    8.6
+   ],
+   "render": 1,
+   "there": "log-nosed steps, stand, shards",
+   "says": "stand half empty",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "earth floor with grit and shards, step, foot of shelves",
+   "ours": [
+    1.0,
+    6.4,
+    4.0,
+    10
+   ],
+   "render": 1,
+   "there": "steps, floor, jar",
+   "says": "floor lacks grit",
+   "score": 80
+  },
+  {
+   "square": "C3",
+   "shows": "floor with grit, shards, bricks fallen from the wall, coals in a low hole",
+   "ours": [
+    3.6,
+    6.7,
+    7,
+    10
+   ],
+   "render": 1,
+   "there": "flat shards on cracked floor",
+   "says": "shards are same-thickness chips evenly scattered; no grit, brick fall or coals",
+   "score": 70
+  },
+  {
+   "square": "C4",
+   "shows": "shelves crowded with varied pots and bowls, coals",
+   "ours": [
+    6.6,
+    5.0,
+    8.7,
+    9.1
+   ],
+   "render": 1,
+   "there": "stand with a few clean pots",
+   "says": "sparse; clean glossy ware and pale stand",
+   "score": 70
+  }
+ ],
+ "whole_sha": "d7dee37113e13d93a692a13244c5b45ccdfa34bf8fd8a41976289c7f6664adb5"
+}

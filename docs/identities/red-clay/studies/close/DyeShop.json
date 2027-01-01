@@ -1,0 +1,185 @@
+{
+ "leave": "the size of the splashes: ours are fewer and lower; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "e18b27662dd70288648a50fb0d42a81b0b39f1c14bec2a45af8dcf9216586f81",
+ "renders": [
+  "potters-hill-6.jpg"
+ ],
+ "renders_sha": [
+  "f536ea9216230c4fd66f703fc720785cb770cd1aa97ea2d95f1e8301933a94f3"
+ ],
+ "whole": {
+  "says": "close; ours has thinner stains and hard-edged patches, niche trims like torn paper",
+  "score": 83
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "cracked plaster vault, patches showing earth, dye splashes, rail end",
+   "ours": [
+    0,
+    0,
+    2.5,
+    2.6
+   ],
+   "render": 1,
+   "there": "cracked vault with patches",
+   "says": "nearly equal; dye splashes fewer",
+   "score": 92
+  },
+  {
+   "square": "A2",
+   "shows": "vault and smoke hole lip over the pole with varied root and straw bundles and hanks of yarn",
+   "ours": [
+    2.4,
+    0.8,
+    5,
+    4.4
+   ],
+   "render": 1,
+   "there": "vault, pole, bundles, hanks",
+   "says": "bundles thinner and alike",
+   "score": 88
+  },
+  {
+   "square": "A3",
+   "shows": "smoke hole, vault, pole with bundles and hanks of cloth",
+   "ours": [
+    5,
+    0.8,
+    7.6,
+    4.4
+   ],
+   "render": 1,
+   "there": "vault, pole, lantern, hanks",
+   "says": "good; fewer root bundles",
+   "score": 88
+  },
+  {
+   "square": "A4",
+   "shows": "cracked patched vault, pole end, blue splash",
+   "ours": [
+    7.6,
+    0,
+    10,
+    3
+   ],
+   "render": 1,
+   "there": "vault with brown patches",
+   "says": "patches are flat decals",
+   "score": 88
+  },
+  {
+   "square": "B1",
+   "shows": "two niches with plank shelves and glazed ware, rolled cloth, blue drip, hand prints",
+   "ours": [
+    0,
+    3.8,
+    2.7,
+    6.2
+   ],
+   "render": 1,
+   "there": "niches, painted band, red splash",
+   "says": "ragged pale paper edges on plaster, niches near empty",
+   "score": 75
+  },
+  {
+   "square": "B2",
+   "shows": "deep alcove with mat, herb rail, lamp niche, bowls of powder dye on counter",
+   "ours": [
+    2.5,
+    4.2,
+    4.6,
+    6.5
+   ],
+   "render": 1,
+   "there": "alcove, herb rail, lamp niche, dye bowls",
+   "says": "equal in richness",
+   "score": 90
+  },
+  {
+   "square": "B3",
+   "shows": "domed oven with cauldron on fire, mortar, jars, wicker stand",
+   "ours": [
+    4.4,
+    4,
+    6,
+    6.4
+   ],
+   "render": 1,
+   "there": "oven, pot, dye bowls",
+   "says": "mouth edge ragged like cardboard, weak fire, no mortar",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "arched niche with two shelves of pots, dye splashes and drips, hand prints",
+   "ours": [
+    7.6,
+    3.9,
+    9.6,
+    6.6
+   ],
+   "render": 1,
+   "there": "arched niche with ware",
+   "says": "rich; torn pale edges round it",
+   "score": 88
+  },
+  {
+   "square": "C1",
+   "shows": "split reed mat with fringe, hand prints on wall, stained floor",
+   "ours": [
+    0.8,
+    6,
+    3.2,
+    10
+   ],
+   "render": 1,
+   "there": "plain benches, mat end",
+   "says": "handprinted wall hidden; mat a chevron strip, no stains",
+   "score": 65
+  },
+  {
+   "square": "C2",
+   "shows": "plaster counter front with dye runs and broken patch, stained reed mat",
+   "ours": [
+    2.7,
+    6,
+    4.7,
+    9
+   ],
+   "render": 1,
+   "there": "counter with drips and patch",
+   "says": "drips are hard flat stickers; patch has a cream cut-out border",
+   "score": 80
+  },
+  {
+   "square": "C3",
+   "shows": "counter end, mats, baskets, splashed floor",
+   "ours": [
+    4.3,
+    6.2,
+    6.5,
+    10
+   ],
+   "render": 1,
+   "there": "counter foot, basket, floor",
+   "says": "floor bare of mats and splash clusters",
+   "score": 80
+  },
+  {
+   "square": "C4",
+   "shows": "sunk vat with stained rim and splashes, basket of stones, bamboo rack, bucket",
+   "ours": [
+    6.8,
+    6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "cane rack and red vat",
+   "says": "vat rim faceted polygons, dye a flat red plastic sheet",
+   "score": 72
+  }
+ ],
+ "whole_sha": "c322cab9eb3cad2baee753d8c860d63642d4062788c2685606a526eb62b6a304"
+}
