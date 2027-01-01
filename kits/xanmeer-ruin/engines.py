@@ -41,7 +41,7 @@ def wheel(r=1.32, spokes=8, handles=True):
         axle(m,u*r*.91,.031*r,.102*r)
         if handles and not j%2: axle(m,u*r+(0,-.104*r,0),.032*r,.25*r)
     axle(m,np.zeros(3),r*.14,r*.24)
-    ring(m,(0,-.135*r,0),r*.21,.022*r)
+    ring(m,(0,-.061*r,0),r*.21,.022*r)
     axle(m,np.array((0,-.17*r,0)),r*.071,r*.12)
     # A wheel's rim blocks the body, but leaves gaps for missiles.
     for j in range(8):

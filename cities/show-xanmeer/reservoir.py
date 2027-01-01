@@ -157,6 +157,14 @@ def well():
         P.put(wells.stair,(x,y,z),yaw,w=2.76,h=H)
         for side in (-1,1):
             P.put(wells.rail,(x+side*1.32,y,z),PI/2+yaw,L=5.4,rise=H)
+    # Close the two wedges. The lower flight is bedded on the pool floor.
+    P.put(apron,(-6,5.,.01),w=2.76,d=5.4,h=1.86)
+    P.put(wells.deck,(4.62,5.,H+.01),w=2.76,d=5.4)
+    # Four eyes, each led directly to the underside of the stair.
+    P.put(engines.load,(6,7.7,.51),paired=False,w=1.84,d=1.84,h=1.12)
+    for x in (-.7544,.7544):
+        for y in (-.7544,.7544):
+            P.put(engines.chain_run,(6+x,7.7+y,H-.45),length=1.51)
     for x in (-3.7,3.7):
         for y in (4.5,10.95):
             low = 0 if y<6 else -1.84
@@ -179,11 +187,11 @@ def well():
         P.put(fittings.firebowl,(s*4.41,14.07,H),seed=6+s)
         P.put(fittings.firebowl,(s*2.7,.8,0),seed=3+s)
         P.put(fittings.bench,(s*5.21,.17,2*H),PI,L=2.24,who='old')
-        P.put(engines.gate_leaf,(s*1.57,15.02,H),w=1.57,h=2.95,
-              subject='tree',right=s>0,wet=False)
+        # Two independently sliding lids, parked on the roof.
+        P.put(engines.plate,(s*8,7.7,3*H+.28),s*PI/2,w=6.58,d=4.,h=.28,subject=None)
     # A dry route across the top of a short service shaft. Beneath the
     # counterweight, an inside lever releases the barred passage.
-    P.put(water.grille,(0,.095,1.99),w=1.48,h=1.54)
+    P.put(water.grille,(0,.095,2.42),w=1.48,h=1.54)
     P.put(engines.socket,(1.43,.62,.68))
     P.put(engines.lever,(1.43,.62,.68))
     for j,x in enumerate((-6.,6.)):
@@ -257,6 +265,8 @@ def gate():
     P.put(outside.flags,(-1.55,3.2,-depth),w=3.1,d=10.8)
     # Service gallery reached at the third mark. Five tests of the door die.
     landing(P,-7,0,3.31,14.,2.1)
+    from lamp import works_ladder
+    P.put(works_ladder,(2.,2.22,0.),PI,h=3.31)
     for x in (-5.73,-2.77,2.77,5.73):
         P.put(outside.pier,(x,1.8,0),h=2.89,w=.53,core=True)
     for j in range(5):
@@ -298,16 +308,16 @@ def gate():
     P.put(engines.socket,(-4.52,5.42,.68))
     P.put(engines.lever,(-4.52,5.42,.68))
     for x in (-1.52,1.52):
-        P.put(apron,(x,4.81,-.027),w=.17,d=2.65,h=.27)
+        P.put(apron,(x,8.05,-.027),w=.17,d=2.65,h=.27)
     for i in range(3):
-        y = 4.86+i*.83
+        y = 8.1+i*.83
         P.put(engines.plate,(0,y,.011),w=2.86,d=.823,h=.2,subject=pictures.SUBJECTS[i])
     for j in range(5):
         P.put(pictures.tablet,(6.81,10.46-j*1.79,1.07),-PI/2,subject=pictures.SUBJECTS[j],w=1.43,h=1.84)
     for i,s in enumerate((-1,1)):
         P.put(fittings.low_table,(s*4.2,.82,0),PI,L=2.22,w=.77,h=.66,as_='gifts-'+str(i+1))
     vessels(P,[(s*x,y,0.) for s in (-1,1) for x,y in
-               ((6.23,.89),(2.18,.92),(5.4,8.88),(6.37,12.53),(4.74,1.93),(2.41,7.86))])
+               ((6.23,.89),(2.18,.92),(5.4,8.88),(6.37,12.53),(4.74,1.93),(3.85,7.47))])
     P.zone('entry',(-6.96,.04,0),(6.96,3.18),7.85)
     P.zone('east',(1.55,3.2,0),(6.95,13.94),7.85)
     P.zone('west',(-6.95,3.2,0),(-1.55,13.94),7.85)

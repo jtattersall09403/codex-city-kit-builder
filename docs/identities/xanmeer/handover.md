@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Cistern and high gallery connected to GateRoom in reservoir.py. Rebuild all meshes now that order.json lists both rooms, then walk and lay out. Camp and quarry repairs still owed.
+**In hand** — Testing the stair bedding, roof shutters and gallery access in reservoir.py. Next check the walks and match the masonry and relief to the study. Camp and quarry repairs remain.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
