@@ -54,7 +54,8 @@ def test_a_tie_at_a_crossing_is_as_small_as_the_joint():
 
 def test_a_lining_without_age_is_the_lining_it_was():
     from lite import cover
-    f = lambda **k: made(cover.soffit, lambda u, t: np.array([u*3, 2*t, 1+t]), lambda u, t: np.array([0, -.45, .89]), craft.Stock('s', dict(under=(0, .5)), 2.), [0, .5, 1.], **k)[0].parts['s'][0]; a, b, c = f(), f(age=0.), f(age=.8); assert np.array_equal(a[2], b[2]) and np.array_equal(a[0], c[0]) and c[2].mean() < .8*a[2].mean()
+    f = lambda **k: made(cover.soffit, lambda u, t: np.array([u*3, 2*t, 1+t]), lambda u, t: np.array([0, -.45, .89]), craft.Stock('s', dict(under=(0, .5), tuft=(.5, .7)), 2.), [0, .5, 1.], **k)[0].parts['s'][0]; a, b, c = f(), f(age=0.), f(age=.8); assert np.array_equal(a[2], b[2]) and np.array_equal(a[0], c[0]) and c[2].mean() < .8*a[2].mean()
+    made_ = lambda **k: made(cover.soffit, lambda u, t: np.array([u*3, 2*t, 1+t]), lambda u, t: np.array([0, -.45, .89]), craft.Stock('s', dict(under=(0, .5), tuft=(.5, .7)), 2.), [0, .5, 1.], **k)[0]; assert len(tris(made_(shag=1., loose=.2))) < 1.1*len(tris(made_(loose=2.2)))          # the depth costs no more than the stalks did
 
 
 def test_roots_keep_to_their_wall_and_start_behind_its_top():
