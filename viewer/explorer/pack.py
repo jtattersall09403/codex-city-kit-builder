@@ -98,7 +98,7 @@ def pack(space, mats):
     """The space's bytes and its rows. mats: {what a shape is drawn with: its number}, shared by the whole scene."""
     buf = io.BytesIO(); rows = []; tris = 0
     def put(a): o = buf.tell(); a = np.ascontiguousarray(a); buf.write(a.tobytes()); buf.write(b'\0'*(-buf.tell() % 4)); return o
-    def mat(s): k = (s['sheet'], s['cut'] is not None, bool(s['two'] or s['cut'] is not None), bool(s['glow'] and s.get('glowing')), round(s['gloss']), round(s['spec'], 2)); return mats.setdefault(k, len(mats))
+    def mat(s): k = (s['sheet'], s['cut'] is not None, bool(s['two'] or s['cut'] is not None), bool(s['glow'] and s.get('glowing')), round(s['gloss']), round(s['spec'], 2), bool(s.get('clear'))); return mats.setdefault(k, len(mats))
     def mesh(m, P, UV, N, C, I, inst=None):
         nonlocal tris
         lo, hi = P.min(0), P.max(0); c = (lo+hi)/2; s = float(max((hi-lo).max()/2, 1e-3)); n = len(P)
@@ -280,9 +280,10 @@ def scatter(shop, space, L, centre, radius, seed=11):
 
 
 # ---- the scene -----------------------------------------------------------------------------------------------------------------
-def wicks(space, n0):
+def wicks(shop, space, n0):
     """A candle laid as a loose thing burns, with no light of its own beyond its glow."""
-    for key, _, M in space.parts[n0:]:
+    for key, S, M in space.parts[n0:]:
+        if key.startswith('held:') and shop.library.candle(key): lo, hi = props.box(S); space.fires.append(dict(kind='candle', at=(M@[*(lo+hi)[:2]/2, hi[2]-.012, 1])[:3].round(3).tolist(), width=.06, high=.16, out=None))
         if key.startswith('prop:candle:'): space.fires.append(dict(kind='candle', at=(M@[0, 0, .112, 1])[:3].round(3).tolist(), width=.06, high=round(.16*float(np.linalg.norm(M[:3, 2])), 3), out=None))
 
 
@@ -307,7 +308,7 @@ def furnish(city, shop, space, folder, record, M0, metres):
     for h in record.get('held') or []:
         p = h.get('at') or h.get('position'); 
         if p: n += goods.one(shop, space, h.get('want') or h.get('thing') or h.get('id'), h.get('item') or h.get('form'), M0@turn(float(h.get('turn') or 0.), p[:3]))
-    wicks(space, n0); return n
+    wicks(shop, space, n0); return n
 
 
 def logs(shop, space, fires, metres):
@@ -378,15 +379,16 @@ def scene(city, S, out, shop=None):
         if len(buf)+len(b) > MOST: (out/f'rooms{n or ""}.bin').write_bytes(buf); n += 1; buf = b''
         r.update(file=f'rooms{n or ""}.bin', at=len(buf), bytes=len(b)); buf += b; R.append(r)
     if buf: (out/f'rooms{n or ""}.bin').write_bytes(buf)
-    used = sum(p.stat().st_size for p in out.glob('*.bin')); files = len(list(out.glob('*.bin')))+1; pics = sheets(city, mats, out, 29_000_000-used, 5-files, make)
+    used = sum(p.stat().st_size for p in out.glob('*.bin')); files = len(list(out.glob('*.bin')))+1; pics = sheets(city, mats, out, 29_000_000-used, 5-files, make, shop.library)
     views = [dict(name=v.get('name') or f'view {i+1}', room=v.get('room'), eye=(v['eye'] if v.get('room') else local(v['eye'])), look=(v['look'] if v.get('room') else local(v['look'])), lens=v.get('lens', 28), hour=v.get('hour')) for i, v in enumerate(S.get('views') or [])]
     for v in views:
         if v['room'] and v['room'] not in taken: city.wrong.append(f"{S['id']}: the view `{v['name']}` is in {v['room']}, which is not in `rooms`")
     views = [v for v in views if not v['room'] or v['room'] in taken]
-    st = S.get('start') or [0, 0, 0, 0]; J = dict(id=S['id'], city=city.name, title=S.get('title', S['id']), line=S.get('line', ''), hour=S.get('hour', 'day'), radius=radius, start=[*local([*st[:2], st[2] if len(st) > 3 else 0.]), st[-1]], origin=O.tolist(), materials=[dict(sheet=k[0], cut=k[1], two=k[2], glow=k[3], gloss=k[4], spec=k[5]) for k in mats], sheets=pics, world=head, rooms={r['name']: r for r in R}, views=views)
+    st = S.get('start') or [0, 0, 0, 0]; J = dict(id=S['id'], city=city.name, title=S.get('title', S['id']), line=S.get('line', ''), hour=S.get('hour', 'day'), radius=radius, start=[*local([*st[:2], st[2] if len(st) > 3 else 0.]), st[-1]], origin=O.tolist(), materials=[dict(sheet=k[0], cut=k[1], two=k[2], glow=k[3], gloss=k[4], spec=k[5], **({'clear': True} if k[6] else {})) for k in mats], held=dict(real=shop.real, plain=shop.plain) if shop.library else None, sheets=pics, world=head, rooms={r['name']: r for r in R}, views=views)
     (out/'scene.json').write_text(json.dumps(J, separators=(',', ':'))); size = sum(p.stat().st_size for p in out.iterdir())
     say(f"{S['id']}: {len(list(out.iterdir()))} files, {size/1e6:.1f} MB; outside {head['triangles']:,} triangles in {len(head['meshes'])} draws, {len(W.lights)} lights; rooms {', '.join(f'{r['name']} {r['triangles']:,}/{len(r['meshes'])}' for r in R) or 'none'}; {things} loose things, {len(W.extra['doors'])} doors outside")
-    if size > 30e6: city.wrong.append(f"{S['id']}: {size/1e6:.0f} MB, over the 30 a scene may hold")
+    if size > 30e6 and not shop.library: city.wrong.append(f"{S['id']}: {size/1e6:.0f} MB, over the 30 a scene may hold")
+    if shop.library: say(f"{S['id']}: {sum(shop.real.values())} held things as their own models, {sum(shop.plain.values())} as plain blocks" + ''.join(f'\n      a plain block: {k} x{v}: {shop.library.missing.get(k) or "not in the library"}' for k, v in sorted(shop.plain.items())))
     for k, v in sorted(shop.unknown.items()): say(f'no prop of its own: {k}: drawn as {v}')
     return J
 
@@ -429,7 +431,7 @@ def room(city, shop, name, S):
     if not any(q['kind'] == 'day' for q in R.lights):
         for w in (rec.get('windows') or [])[:6]: y = float(w.get('yaw') or 0.); n = np.array([math.sin(y), -math.cos(y)]); m = np.mean([rec['bounds']['lo'][:2], rec['bounds']['hi'][:2]], 0)-w['at'][:2]; n = n if n@m > 0 else -n; R.lights.append(dict(at=same([*(np.array(w['at'][:2])+n*.45), w['at'][2]]), colour=[.80, .90, 1.], reach=6., strength=6., flicker=0., kind='day', shadow=False))
     logs(shop, R, rec.get('fires') or [], same)
-    if not R.lights: city.wrong.append(f"{S['id']}: {name} has no light of any kind (`fires`, `lights`, `windows`): a visitor sees it by a lamp in the hand")
+    if not R.lights and not rec.get('visitor_light'): city.wrong.append(f"{S['id']}: {name} has no light of any kind (`fires`, `lights`, `windows`): a visitor sees it by a lamp in the hand; where that is meant, `visitor_light` in its room.json")
     for q in rec.get('plants') or []: k, M = shop.plant(q); R.add(k, shop.made[k], turn(float(q.get('turn') or 0.), q['at'])@M)
     n = furnish(city, shop, R, f, rec, np.eye(4), same)
     if not R.parts: city.wrong.append(f'rooms/{name}: no model is placed in it (`refs` of room.json is empty)'); return None, 0
@@ -442,6 +444,13 @@ def room(city, shop, name, S):
     for q in [q for q in rec.get('still_water') or [] if q.get('type') != 'sap' and 'low' not in q and q.get('kind') not in ('puddle', 'basin')]: R.extra['water'] = (R.extra.get('water') or [])+[water(dict(outline=q['outline'], z=float(q['level']), kind='cave' if q['deep'] > 1.2 else 'pool', what='', colour=q.get('tint') or [.08, .12, .12]))] if q.get('how') != 'cell' or rec.get('water') is None else R.extra['water']
     if rec.get('moving_water') or rec.get('still_water'): R.extra['moving'] = falling.drawn(rec.get('moving_water') or [], rec.get('still_water') or [])
     return R, n
+
+
+def clear_of(d):
+    """One who comes through a door has it behind him: a record that says no turn, or another's sign, is set right by where he comes to stand."""
+    v = np.array(d['arrive'][:2])-d['at'][:2]
+    if np.linalg.norm(v) > .3 and np.dot((-math.sin(d['face']), math.cos(d['face'])), v/np.linalg.norm(v)) < .2: d['face'] = round(math.atan2(-v[0], v[1]), 4)
+    return d
 
 
 def join(city, W, rooms, world, near, S):
@@ -465,6 +474,7 @@ def join(city, W, rooms, world, near, S):
                 W.extra['doors'].append(dict(at=p.round(3).tolist(), arrive=np.round(a, 3).tolist(), face=round(f, 4), wide=here['wide'], high=here['high'], slot=d['slot'], to=name, name=title)); R.extra['doors'].append(dict(here, to='world', name=S.get('title', 'outside')))
             elif other: R.extra['doors'].append(dict(here, to=other[0], name=S.get('names', {}).get(other[0]) or rooms[other[0]].extra['title'] or spaced(other[0]), theirs=other[1]['slot']))
             else: lone.append(f"{name}: {d['slot']}")
+    for q in [*W.extra['doors'], *(q for R in rooms.values() for q in R.extra['doors'])]: clear_of(q)
     for q in lone: say(f'leads out of the scene, so it stays shut: {q}')
     for n, R in rooms.items():
         if not R.extra['doors']: city.wrong.append(f"{S['id']}: no door of {n} is joined to the outside or to another room: its slot must be in draft/interactions.json, as `slot` or `partner`")
@@ -482,21 +492,23 @@ def dds(p, least=1024):
     return np.asarray(im)
 
 
-def sheets(city, mats, out, room_, files, make):
+def sheets(city, mats, out, room_, files, make, lib=None):
     """Every sheet the scene wears, colour and normal, in one or two packs: as large as the room left allows. The normal's blue is how
     rough the face is; the page works the third direction out."""
     from PIL import Image
-    own = props.sheets(make); names = sorted({k[0] for k in mats}); glow = {k[0] for k in mats if k[3]}; cut = {k[0] for k in mats if k[1]}; lost = [n for n in names if n not in own and n not in city.pictures]
+    own = props.sheets(make); own['explorer\\plain'] = (np.full((4, 4, 4), (150, 146, 138, 255), 'u1'), np.full((4, 4, 4), (128, 128, 255, 60), 'u1')); held = lib.sheets if lib else {}; names = sorted({k[0] for k in mats}); glow = {k[0] for k in mats if k[3]}; cut = {k[0] for k in mats if k[1] or k[6]}; lost = [n for n in names if n not in own and n not in held and n not in city.pictures]
     for n in lost: city.wrong.append(f'the sheet {n}.dds is not in draft/Data/textures: drawn plain')
     def one(a):
         n, size, q = a; got = {}
         if n in own: c, m = own[n]; c, m = (np.asarray(Image.fromarray(x).resize((min(size, x.shape[1]), min(size, x.shape[1])*x.shape[0]//x.shape[1]), Image.BOX)) for x in (c, m))
+        elif n in held: c = lib.picture(n, 'c', size); m = lib.picture(n, 'n', size); m = np.full((4, 4, 4), (128, 128, 255, 60), 'u1') if m is None else m
         else: c = dds(city.pictures[n], size); p = city.pictures.get(n+'_n'); m = dds(p, size) if p else np.full((4, 4, 4), (128, 128, 255, 60), 'u1')
         b = io.BytesIO(); Image.fromarray(c if n in cut else c[..., :3]).save(b, 'WEBP', quality=q, method=4, alpha_quality=80); got['c'] = b.getvalue()
         rough = 255-m[..., 3]*.62; b = io.BytesIO(); Image.fromarray(np.dstack((m[..., :2], rough.astype('u1')))).save(b, 'JPEG', quality=q, subsampling=0); got['n'] = b.getvalue()
         if n in glow and n+'_g' in city.pictures: b = io.BytesIO(); Image.fromarray(dds(city.pictures[n+'_g'], 512)[..., :3]).save(b, 'WEBP', quality=80); got['g'] = b.getvalue()
+        if n in glow and n in held and (g := lib.picture(n, 'g', 512)) is not None: b = io.BytesIO(); Image.fromarray(g[..., :3]).save(b, 'WEBP', quality=80); got['g'] = b.getvalue()
         return n, got
-    for size, q in ((1024, 84), (1024, 74), (1024, 62), (512, 82), (512, 66)):
+    for size, q in ((2048, 84),) if lib else ((2048, 84), (1024, 84), (1024, 74), (1024, 62), (512, 82), (512, 66)):      # with the real pieces a scene takes more files and no lower quality
         with ThreadPoolExecutor(4) as ex: P = dict(ex.map(one, [(n, size, q) for n in names if n not in lost]))
         if sum(len(b) for g in P.values() for b in g.values()) < min(room_, MOST*max(1, files)): break
     rows = {}; k = 0; buf = b''; name = lambda: f'sheets{k or ""}.bin'

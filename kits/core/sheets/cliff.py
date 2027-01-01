@@ -5,21 +5,19 @@ sunlit edge, and lay over it what the country does to it: beds, water that runs 
 `lay` cuts a sheet into rows for a country whose bank needs more than one ground.
 """
 from dataclasses import dataclass
-import functools, subprocess
+import functools
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from .field import CC0, HERE, N, blur, develop, ease, mix, noise
+from .field import CC0, HERE, N, blur, develop, ease, fetched, mix, noise
 
 
 @functools.lru_cache(16)
 def scan(name, wide=420, turned=False):
     """(light, height) of a scanned surface, level only at sizes over `wide` pixels, so its cracks and blocks stay. Light has mean 1, height deviation 1."""
-    root = HERE.parents[3] / 'work/cc0'; root.mkdir(parents=True, exist_ok=True); out = []
+    root = HERE.parents[3] / 'work/cc0'; out = []
     for k in 'dh':
-        p = root / f'{name}_{k}.jpg'
-        if not p.exists():
-            subprocess.run(['curl', '-sfL', '-m', '120', '-o', str(p), CC0[name][k]], check=True)
+        p = fetched(root / f'{name}_{k}.jpg', CC0[name][k])
         a = np.asarray(Image.open(p).convert('L').resize((N, N), Image.LANCZOS), 'f4') / 255; out.append(a.T if turned else a)
     d, h = out; d = d ** 2.2; d = d / np.maximum(blur(d, wide), .01); h = h - blur(h, wide); return d / d.mean(), h / max(float(h.std()), 1e-4)
 

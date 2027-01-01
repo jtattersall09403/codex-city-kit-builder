@@ -24,11 +24,11 @@ FACES = 5
 class Painted:
     red: tuple = (168, 58, 38)
     ochre: tuple = (206, 154, 68)
-    white: tuple = (224, 208, 170)
+    white: tuple = (204, 184, 140)
     blue: tuple = (48, 74, 112)
     green: tuple = (52, 110, 82)
     dark: tuple = (44, 32, 30)
-    flaked: float = .3
+    flaked: float = .22
     seed: int = 1
 
 
@@ -241,7 +241,7 @@ def painted(look=Painted(), n=2048):
     c = lin(C.clip(0, 255)); c = mix(c, (c @ np.array([.3, .55, .15], "f4"))[..., None]*np.array([1.06, 1., .88], "f4"), np.full((n, n), .22, "f4"))          # years of smoke and hands
     brush, wash, fine = N(1, 30, 500, .5, stretch=5.), N(2, 2, 24, 1.3), N(3, 80, 700, .4)
     walls = np.zeros((n, n), "f4"); walls[:round(2*BAND*k)] = 1.
-    flake = ease(N(4, 5, 120, 1.0)+.45*N(5, 40, 400, .6), 1.75-1.4*look.flaked, 1.95-1.4*look.flaked)
+    flake = ease(N(4, 5, 120, 1.0)+.16*N(5, 40, 400, .6), 1.75-1.4*look.flaked, 1.95-1.4*look.flaked)
     crack = np.exp(-(N(6, 3, 40, 1.3)/.035)**2)*ease(N(7, 1, 9, 1.2), .0, .8)
     soot = ease(N(8, 1, 7, 1.4), .3, 1.8)
     c = c*(1+.09*brush+.13*wash+.05*fine)[..., None]

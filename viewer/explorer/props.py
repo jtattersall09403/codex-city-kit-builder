@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for p in (ROOT/'kits/core', ROOT/'cities/dressing'):
     if str(p) not in sys.path: sys.path.insert(0, str(p))
 from make import K, Z, chance                                         # noqa: E402
-import paint, shapes                                                  # noqa: E402
+import library, paint, shapes                                                  # noqa: E402
 from lite import shade                                                # noqa: E402
 
 import importlib.util                                                  # noqa: E402
@@ -419,18 +419,43 @@ FINE = {'roundtable', 'cupboard', 'hanging', 'rug', 'book'}       # what a Dunme
 def sheet_of(make): return 'explorer\\'+paint.MAKES[make].lower()
 
 
+BOOK = [0.26, 0.32, 0.06]
+
+
+SYNONYM = dict(swords='sword', helm='helmet', gloves='gauntlets', gauntlets='gloves', arrows='arrow', ledger='book', ledgers='book', papers='paper', keys='key', nails='ingot', belts='belt')
+
+
 class Shop:
     def __init__(self, make='imp'):
         self.make, self.sheet, self.made, self.unknown, self.used = make, 'explorer\\'+paint.MAKES[make].lower(), {}, {}, {}
         self.table = json.loads((FURNISH/'table.json').read_text())['pieces']
         for p in sorted((FURNISH/'made').glob('*.json')): self.table.update(json.loads(p.read_text())['pieces'])
         self.held = json.loads((FURNISH/'held.json').read_text())['things']; self._all = None
+        self.library = library.given(); self.real, self.plain = {}, {}              # {what stands as its own model, or as a plain block: how often}
+
+    def own(self, kind, name, size, middle=(0, 0), foot=0.):
+        """The thing itself from the library, as it is: no fit but its place. What the library lacks stands as a plain block of its size."""
+        k = self.library.key(kind, name)
+        if k: self.made.setdefault(k, self.library.shapes(k)); self.real[name] = self.real.get(name, 0)+1; return k, np.eye(4)
+        k = 'plain:'+':'.join(f'{v:.3f}' for v in size); self.made.setdefault(k, library.block(size)); self.plain[name] = self.plain.get(name, 0)+1; M = np.eye(4); M[:3, 3] = (*middle, foot); return k, M
+
+    def find(self, words):
+        """The held thing that words speak of, by its id: the last of them that one goes by."""
+        for w in reversed(words):
+            for v in (w, w[:-1] if w.endswith('s') else w, SYNONYM.get(w)):
+                got = v and next((i for i, h in self.held.items() if (h['name'].split()[-1] == v or v in h.get('words', [])) and self.library.key('item', i)), None)
+                if got: return got
+        return None
 
     def measure(self, id_):
         """The name, the kind and the size of a loose thing, by its id."""
         if id_ in self.held: return self.held[id_]
         if self._all is None: self._all = {r['id']: r for r in map(json.loads, (FURNISH/'measures.jsonl').read_text().splitlines())}
-        r = self._all.get(id_); return r and dict(name=r['name'], kind=r['kind'], size=[max(.01, b-a) for a, b in zip(r['lo'], r['hi'])], words=[])
+        r = self._all.get(id_)
+        if not r:                                                                  # a title of books.jsonl, whose model was not measured by itself: a book's middling size
+            self._books = getattr(self, '_books', None) or {q['id'] for q in map(json.loads, (FURNISH/'books.jsonl').read_text().splitlines())}
+            return dict(name='book', kind='book', size=BOOK, words=[]) if id_ in self._books else None
+        return dict(name=r['name'], kind=r['kind'], size=[max(.01, b-a) for a, b in zip(r['lo'], r['hi'])], words=[])
 
     def draw(self, name, i=0):
         """A prop by its kind, drawn once; three of each kind, so that no shelf is a row of one."""
@@ -456,6 +481,7 @@ class Shop:
     def loose(self, id_, i=0):
         r = self.measure(id_)
         if not r: self.unknown[id_] = 'nothing'; return None, None
+        if self.library: return self.own('item', id_, r['size'])
         W = tokens(r['name']); size = r['size']; weapon = r.get('kind') in ('weapon', 'armour', 'book', 'food or potion')
         flat = min(size) < .05 and max(size) > .2; n = self.name(W, size, dict(weapon='sword', armour='cuirass', book='book').get(r.get('kind'), 'bottle' if r.get('kind') == 'food or potion' else 'hide' if flat else 'purse'))
         if r.get('kind') == 'armour' and n not in ('helmet', 'boots', 'gloves', 'shield', 'cuirass', 'hide', 'cloth'): n = 'cuirass'
@@ -470,6 +496,7 @@ class Shop:
         r = self.table.get(word)
         if not r: self.unknown[str(word)] = 'left out: not in the table'; return None, None
         s = np.array(r['size'], float); mid = r.get('middle', (0, 0)); foot = min([q['z'][0] for q in r.get('layers', [])] or [0.]); bare = re.sub(r'^(fort|dunmer|saxhleel|fine|narrow|wide|small|coldbrine) ', '', word)
+        if self.library: return self.own('piece', word, s, mid, foot)
         if word in shapes.load():
             key = f'shape:{word}'
             if key not in self.made: self.made[key] = _shape(shapes.build(word, self.make).m, self.sheet)
