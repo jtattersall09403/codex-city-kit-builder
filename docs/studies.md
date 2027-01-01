@@ -59,9 +59,13 @@ The owner has ruled this several times, last on 30 December 2026: the judging is
 
 The owner, 1 January 2027: "Should also do grid zooming on their own stills to closely examine the look of everything they create, get that into the standard workflow going forward". The study only judges what it shows. So in every round, for every view of the scene or room and with no study beside it, a fresh reader goes over your own pictures square by square:
 
-1. Draw each view 2560 pixels wide, and a closer one of whatever is small or far off in all of them, until everything you made has been seen large once.
-2. Start a fresh reader with this alone: "Go over RENDERS by `python tools/ownlook.py --help`, in the folder DIR, for NAME in STUDIES.json. Open every sheet. You are told nothing of what it should be. Return only what is wrong, worst first."
-3. Cure all that is wrong, in the shared code where others could have the same fault, draw again and look again. Do this before the reading against the study: a fault found here costs less than a round there.
+1. **Choose enough pictures, and no more.** Between them they show, large, everything that was built there: each face of a building a player walks past, each wall of a room, each thing with a shape of its own. A piece that stands in ten places is looked at closely once. What one picture already shows well needs no second. You judge how many that is, by the scene, and say in a line why they are enough; there is no set number. 2560 pixels wide each.
+2. **Start a fresh reader** with this alone: "Go over RENDERS by `python tools/ownlook.py --help`, in the folder DIR, for NAME in STUDIES.json. Open every sheet. You are told nothing of what it should be. Return only what is short, worst first." It names what is wrong in each square, and then scores each picture against the study's level of detail, where 95 is the bar. So the sides that the study does not show are held to it too.
+3. **Cure what is wrong**, in the shared code where others could have the same fault, draw again, and `cut` into the same folder: only the squares that changed are looked at again. Do this before the reading against the study: a fault found here costs less than a round there.
+
+**It must end.** What a player who walks by would see is wrong is cured. What is found only by looking for it is written as small, and waits. Where a round finds as much as the one before, the cause is in a shared surface or piece: cure that once, and not the squares one by one. Do not draw more pictures of what has passed.
+
+**Stand-ins.** Our renderer draws the game's own furniture, loose things, trees and plants as plain bodies of the right size, and the owner sees the real ones. Give the reader the list of them ("these are plain stand-ins for the game's own things: judge where they stand, lie and lean, their size and their reach, never how they look"). What it still says of their looks goes under `small`, beginning `stand-in:`. A wrong pose, a thing that floats or cannot be reached is `wrong` like any other. What the kit itself makes is never a stand-in.
 
 It holds for whatever is made, a kit, a place, a room, a shared piece or a surface. `tools/studied.py check`, and with it every hand-over, refuses a scene or room that was not gone over so, or in which something is still wrong.
 

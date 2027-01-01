@@ -28,14 +28,11 @@ def check(city, root=ROOT):
     if city in BEFORE: return []
     import closeup
     import ownlook
-    views = {}
     if city.startswith('show-'):
         d = root/'docs/identities'/city.removeprefix('show-')/'studies'; f = root/'cities'/city/'scenes.json'
         if not f.exists(): return ['no scenes.json']
         scenes = json.loads(f.read_text(encoding='utf-8'))['scenes']
         need = {s['id']: 'the outside of a scene' for s in scenes} | {r: 'a room' for s in scenes for r in s.get('rooms', ())}
-        for s in scenes:
-            for v in s.get('views', ()): k = v.get('room') or s['id']; views[k] = views.get(k, 0)+1
     else:
         d = root/'cities'/city/'studies'; need = {p.stem: 'a kept study' for p in sorted(d.glob('*.jpg'))}
         if not need: return ['it has no study: docs/studies.md']
@@ -48,7 +45,7 @@ def check(city, root=ROOT):
         if not r.get('against') or not (root/r['against']).exists(): out.append(f'{name}: never set side by side with your own render')
         elif r.get('verdict') != 'equal': out.append(f"{name}: still short of its study: {r.get('says', '')}")
         else: out += [f'{name}: {w}' for w in closeup.faults(r, d, root)]
-        out += [f'{o}: {w}' for o in r['of'] if o in need for w in ownlook.faults(o, d, r, views.get(o, 1))]
+        out += [f'{o}: {w}' for o in r['of'] if o in need for w in ownlook.faults(o, d, r)]
     return [f'{n}: {k} without a study in the list' for n, k in need.items() if n not in had] + out
 
 

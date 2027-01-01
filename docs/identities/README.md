@@ -32,6 +32,7 @@ What he said after walking the kits on 1 January 2027 is in [owner-2027-01-01.md
 | `ayleid` | ayleid-white | Barsaebic Ayleids, Orma, Gideon's frontier (what stands on Ayleid stone) |
 | `wild-deep` | wild-deep | caves, caverns, sinkholes and cliff dwellings of every country; Mine-Burners, Spray-Folk, Sarpa |
 | `imperial-workings` | imperial-workings | the Empire and its garrisons, below ground and in ruin |
+| `imperial-above` | imperial-frontier: its fort, ruin and drowned sets | the Empire and its garrisons, above ground ([its brief](imperial-above/brief.md)) |
 | `wreck-timber` | wreck-timber | pirates, smugglers, and everyone who lives in a ship |
 | `water` | the water of every kit: what falls, runs, drips, fills and rises | for all of them ([its brief](water/brief.md)) |
 
@@ -57,7 +58,7 @@ A people is made by its **set**: a handful of its own pieces, a colour, a patter
 2. **Read it as a benchmark.** Write down what it has that you would not have thought of: how deep the relief is, where the edges are worn, how many layers of things lie on a shelf, how the light falls, what hangs, what is mended. It sets the level of detail, the finish and the composition. It is no list of what must be there, and where it differs from the place's words, the words win.
 3. **Build, furnish and dress** to that level at the first go.
 4. **Have it held against the study, whole and square by square**, by a fresh reader with `tools/closeup.py`, as [studies.md](../studies.md#hold-your-render-against-it) says. The reader takes each of the study's twelve squares, says what it shows, finds that thing in your picture and compares the two enlarged. It scores quality and detail, never likeness; 95 per cent over all is the bar. The tool writes the verdict; you never do.
-5. **Have your own pictures gone over square by square too**, every view, with no study beside them, by a fresh reader with `tools/ownlook.py`, as [studies.md](../studies.md#look-closely-at-your-own) says. It finds what is badly made or placed wherever the study shows nothing of it: what floats, sinks or passes through another, a plain or blocky thing, a stretched surface, stiff cloth, nonsense. Do it before step 4 in each round, and go on only when nothing is wrong.
+5. **Have your own pictures gone over square by square too**, enough of them to show everything you built and no more, by a fresh reader with `tools/ownlook.py`, as [studies.md](../studies.md#look-closely-at-your-own) says. It finds what is badly made or placed wherever the study shows nothing of it: what floats, sinks or passes through another, a plain or blocky thing, a stretched surface, stiff cloth, nonsense. Do it before step 4 in each round, and go on only when nothing is wrong.
 6. **Cure at the lowest level that owns it and go back to 4**, until yours is the study's equal. If two rounds bring it no nearer, change the method and not the numbers.
 
 Each study is a row of `docs/identities/<lane>/studies/studies.json`; `python tools/studied.py check show-<lane>` names every scene and room without a study or still short of it, and `tools/handover.py check` fails on them. Something already built without a study gets one now, and goes through steps 4 to 6.

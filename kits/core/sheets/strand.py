@@ -180,8 +180,12 @@ def wattle(look=Strand(), n=2048):
     return c, h, s, METRES, A
 
 
-def shag(c, h, s, al, straw, seed=1, whole=.60, tall=.62, cells=5):
-    """Straw laid stem by stem over the thatch row at the head of a fibre.sheet, and five tufts of it over the loose ends below. Same places, same uses."""
+FINE = (420, 1.1, 2.7)
+
+
+def shag(c, h, s, al, straw, seed=1, whole=.60, tall=.62, cells=5, hem=(170, 2.0, 4.2)):
+    """Straw laid stem by stem over the thatch row at the head of a fibre.sheet, and five tufts of it over the loose ends below. Same places, same uses.
+    hem: how many stems a tuft has, and how thick at the least and the most, in pixels of a sheet of 2048. FINE is as thin as the coat above it: for lite/reed.py."""
     n = c.shape[0]
     ppm = n/METRES
     look, g = Strand(straw=straw), np.random.default_rng(seed+77)
@@ -193,7 +197,7 @@ def shag(c, h, s, al, straw, seed=1, whole=.60, tall=.62, cells=5):
             _straw(q, g, look, n, 2400, (.18, .6), (1.3, 3.2), .06)
         else:
             for k in range(cells):
-                _straw(q, g, look, n, 170, (.09, .345), (2.0, 4.2), .10, tips=k*n//cells+int(.004*n))
+                _straw(q, g, look, n, hem[0], (.09, .345), hem[1:], .10, tips=k*n//cells+int(.004*n))
         cc, hh = _finish(q, n, look)
         if loose:
             cc = np.where(q.A[..., None] > 0, cc, ndi.maximum_filter(q.C, (3, 3, 1))*.7)
