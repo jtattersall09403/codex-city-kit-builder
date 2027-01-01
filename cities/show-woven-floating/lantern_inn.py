@@ -299,6 +299,7 @@ def lantern_room():
         m.add(L_.drum(P, .20, .36, i), W.spin(q)*d, q)
     m.add(L_.rolls(P, 3, 1.1, .09, 3, "mat"), W.spin(-.52)*3.75, -.52-TAU/4)
     r.stores(P, .02, 4.02, 3, 5)
+    r.dress("Coils", *L_.wall(T, -.42, 1.45, .14)), r.dress("Coils", *L_.wall(T, -.66, 1.05, .14))
     r.stores(P, 4.80, 3.95, 6, 5)
     r.stores(P, 1.12, 4.05, 8, 4)
     for i, (q, d, t, w_, d_) in enumerate(((.95, 2.6, .4, 1.5, 1.0), (2.2, 2.7, 2.3, 1.4, .9))):
@@ -342,9 +343,8 @@ def great_lamp(P):
     for a in (.4, .4+TAU/3, .4+2*TAU/3):
         craft.turned(m, W.spin(a)*.42, Z, [(0, .16), (.10, .12), (.24, .13), (.30, .10)], craft.Stock(P.earth, dict(all=(0, 1)), 3.), "all", sides=8)
     craft.turned(m, (0, 0, .28), Z, [(0, .22), (.05, .48), (.16, .60), (.24, .64), (.26, .60), (.20, .54), (.16, .02)], P.metal, row, sides=16)
-    for i in range(6):                                      # what burns in it
-        a = i*TAU/6+.3
-        works.pole(m, W.spin(a)*.50+Z*.50, W.spin(a+2.6)*.16+Z*.66, .045, P.wood, sides=6, seed=i, col=.10)
+    from lite import hearth
+    hearth.fire(m, (0, 0, .455), .43, P.ember, P.wood, logs=6, seed=3)          # what burns in it
     for i in range(8):
         a = i*TAU/8
         craft.bent(m, [W.spin(a)*.62+Z*.42, W.spin(a)*.80+Z*1.05, W.spin(a)*.58+Z*1.75, W.spin(a)*.30+Z*2.05], .035, .035, P.wood, "beam1", up=(-math.sin(a), math.cos(a), 0), arris=.008, seed=i)
@@ -383,6 +383,8 @@ def hull_store():
     S_, out_ = path_.skin("loaf")
     for i, (u, s_, w_, h_) in enumerate(((.20, .80, .085, .10), (.44, .86, .075, .08), (.30, .17, .09, .11), (.62, .24, .07, .09), (.72, .78, .08, .10))):          # sacking tarred over the leaks
         cover.skin(m, lambda a, b, u=u, s_=s_, w_=w_, h_=h_: S_(u+(a-.5)*w_*(1-.12*math.sin(b*9+i)**2), s_+(b-.5)*h_*(1-.10*math.sin(a*11)**2)), P.fibre, "mat", lambda a, b, u=u, s_=s_: -np.asarray(out_(u, s_)), wide=.22, high=.2, col=lambda a, b: P.age(.7)*(.50+.22*math.sin(a*7+b*5)), off=.034, seed=i)
+    for i, (u, s_, w_, h_) in enumerate(((.33, .70, .10, .09), (.56, .80, .08, .12), (.14, .26, .08, .10), (.50, .20, .10, .08), (.86, .72, .07, .10))):          # and rags of sack nailed over others
+        L_.rag(m, P, lambda a, b, u=u, s_=s_, w_=w_, h_=h_: S_(u+(a-.5)*w_, s_+(b-.5)*h_), lambda a, b, u=u, s_=s_: -np.asarray(out_(u, s_)), 60+i, .5, off=.045)
     m.add(wares.crate("roots", P.wood, P.goods, .92, .64, .56, 3), (-2.75, -1.50, 0), .05, tint=.55)
     m.add(wares.barrel("rice", P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .29, 2), (-3.52, -1.38, 0), .4, tint=.55)
     L_.swag(m, P, (-3.2, -1.16, .72), (-2.3, -1.16, .72), .5, .3, 9, floats=False)

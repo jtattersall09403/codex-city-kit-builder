@@ -504,6 +504,8 @@ def hut_room():
     m, ends = W.round_inside(P, 2.3, 2.9, "hump", doors=(-TAU/4,), age=.62, seed=5, windows=((2.5-TAU/4, 1.35),), ribs="pole", floor="earth", bays=8, hoops=2)
     for i, (x, y, a, w_, d_) in enumerate(((-.05, .10, .12, 1.4, .9), (.30, -.85, 1.35, 1.0, .75), (-.70, -.45, -.5, .9, .7))):
         W.torn_mat(m, P, (x, y), a, w_, d_, .012+.006*i, 3+i, (.8, .62, .72)[i])
+    for i, (x, y, a, w_, d_) in enumerate(((-.35, -.30, .5, 1.1, .8), (.55, .05, 1.9, .9, .7), (.15, .85, .2, 1.2, .6))):
+        L_.floor_rag(m, P, (x, y), a, w_, d_, .014+.002*i, 31+i, (.50, .62, .42)[i])
     W.rafters(m, P, W.Turn(2.06, 2.66, "hump"), 1.72, 2.50, 9, 4)
     r = Room("HuntersHutRoom", "Two hunters' hut", m, (1.6, 1.6), 2.6, "two hunters", "home", "two brothers sleep here with their bows and what they killed this week", "leviathan-camp")
     r.door("hunters-hut", *ends[0], "LeafSkin", "out to the camp")

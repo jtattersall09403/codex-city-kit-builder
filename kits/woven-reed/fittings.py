@@ -149,11 +149,18 @@ def low_table(P, l=1.5, w=.80, h=.34, seed=0, round=False):
     if round:
         cover.bundle(m, [V(0, 0, 0), V(0, 0, h-.04)], w*.30, P.fibre, tie=.22, sides=14, seed=seed, col=P.age(.2), rope=.014)
         ring = [spin(a)*w/2+Z*(h-.035) for a in np.linspace(0, TAU, 25)]
-        cover.bundle(m, ring, .035, P.fibre, tie=.4, sides=5, seed=seed, col=P.age(.1), rope=.008)
+        cover.bundle(m, ring, .035, P.fibre, tie=.34, sides=6, seed=seed, col=P.age(.1), rope=.0085, turns=5)
         for z, s in ((h, 1), (h-.05, -1)):
             q = [spin(a)*w/2*.97+Z*z for a in np.linspace(0, TAU, 24, endpoint=False)]
             q = q if s > 0 else q[::-1]
-            m.poly(P.fibre.mat, q, [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/w*.9)) for p in q], P.age(.1)*(.95 if s > 0 else .4))
+            m.poly(P.fibre.mat, q, [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/w*.9)) for p in q], P.age(.3)*(.30 if s > 0 else .4))
+        R_, y, g = w/2-.02, -w/2+.02, np.random.default_rng(seed+3)                # split cane side by side over it, each of its own length and tone, and a lashed rim
+        while y < R_:
+            b = g.uniform(.030, .044)
+            x = math.sqrt(max(0, R_*R_-max(abs(y), abs(min(R_, y+b)))**2))-.005
+            if x > .05:
+                craft.member(m, (-x, y+b/2, h+.006+g.uniform(0, .004)), (x, y+b/2+g.normal(0, .003), h+.006+g.uniform(0, .004)), b*.90, .016, P.fibre, "bark", end="bark", arris=.004, col=P.age(.1)*g.uniform(.55, 1.05))
+            y += b
         m.solid((0, 0, h/2), (w*.75, w*.75, h))
         return m, [dict(role="top", size=[w*.70, w*.70, .6], z=h)]
     for x in (-l/2+.18, l/2-.18):
@@ -305,17 +312,21 @@ def round_stair(P, r0, wide=.95, h=2.8, a0=0., turn=2.0, seed=0, radius=None, ra
     return m, A[-1]+turn/n*.5
 
 
-def ledge(P, R, r, z=0., seed=0, gap=None):
+def ledge(P, R, r, z=0., seed=0, gap=None, boards=True):
     """The dry floor round open water in a round room: canes on a ring of short piles, a bound lip, its underside dark. R the wall, r the water's edge."""
     m = Mesh()
     n = max(10, round(TAU*R/1.0))
     A = np.linspace(0, TAU, n+1)
     F = P.fibre
     for s, c in ((1, .50), (-1, .28)):
+        if s > 0 and boards:                                # split planks laid round the water, each worn, wet and lifted a little of its own
+            import skins as K
+            K.planks(m, lambda u, t: spin(u*TAU)*(r+.05+(R-.02-r)*t)+Z*(z-.030), lambda u, t: Z, P, seed, .21, .20, 1.15, slime=False)
+            continue
         k = max(1, round((R-r)/F.tall("reed")))
         G = np.array([[spin(a)*(r+(R+.05-r)*j/k)+Z*(z-(0 if s > 0 else .10)) for a in A] for j in range(k+1)])
         m.grid(F.mat, G, np.array([[(a*R/2, F.v("reed", .06 if j % 2 else .94)) for a in A] for j in range(k+1)]), P.age(.3)*c, True, flip=s > 0)
-    cover.bundle(m, [spin(a)*(r+.02)+Z*(z-.03) for a in A], .12, F, tie=.6, sides=7, seed=seed, col=P.age(.2), rope=.018)
+    cover.bundle(m, [spin(a)*(r+.02)+Z*(z-.03) for a in A], .12, F, tie=.72, sides=8, seed=seed, col=P.age(.2), rope=.017, turns=6)
     for i in range(0, n, 2):
         _pole(m, P, spin(A[i])*(r+.10)+Z*(z-2.6), spin(A[i])*(r+.08)+Z*(z-.10), .075, seed+i, tide=z-.35)
     for a, b in zip(A, A[1:]):

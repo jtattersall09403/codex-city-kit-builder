@@ -125,7 +125,7 @@ def pearled(m, P, T, z0=.98, z1=1.26, seed=0, off=-.05, n=150):
     m.grid(P.earth, G, np.array([[(a*T.r/3, i*.05) for a in A] for i in range(5)]), c, True, flip=True)
     from things import valve
     for i in range(n):                                        # whole valves bedded in it, belly out, their rims in the clay
-        a, z, r = TAU*(i+g.uniform(0, .7))/n, g.uniform(z0+.08, z1-.10), g.uniform(.042, .066)
+        a, z, r = TAU*(i+g.uniform(0, .7))/n, g.uniform(z0+.06, z1-.07), g.uniform(.030, .062)
         o = -T.out(a, T.height(z))
         valve(m, P, T.at(a, T.height(z), off-.040)-Z*r*.8, o, Z+V(*g.normal(0, .5, 3)), r, seed*7+i, (V(.80, 1.0, .98), V(1., .84, .86), V(1., .95, .80), V(.80, .84, 1.))[i % 4]*g.uniform(.72, 1.05))
     return m
@@ -485,6 +485,34 @@ def clams(P, depth=1.2, n=3, seed=0):
         for a in np.arange(3)*TAU/3:
             craft.rope(m, [V(0, 0, z+.42), spin(a)*.16+Z*(z+.17)], .013, P.fibre, sides=3, col=1.0, tail=False)
     return m
+
+
+def rag(m, P, surface, out, seed=0, tone=.6, off=.012, n=9, deep=1.):
+    """A torn piece of sacking over anything: a floor, a wall, the edge of a bed. surface(a, b) for 0 to 1 both ways; wrinkled, its corners pulled, all four edges frayed. 260 triangles."""
+    g = np.random.default_rng(seed)
+    q = g.uniform(0, TAU, 6)
+    U = np.linspace(0, 1, n+1)
+    bite = lambda t, k: .055*abs(math.sin(t*7+q[k]))**3+.030*math.sin(t*17+q[k])
+    P_, N_ = [], []
+    for b in U:
+        r, o = [], []
+        for a in U:
+            x, y = a+(.5-a)*2*bite(b, 0)*abs(2*a-1)**3, b+(.5-b)*2*bite(a, 1)*abs(2*b-1)**3
+            w = unit(np.asarray(out(a, b), float))
+            r.append(np.asarray(surface(x, y), float)+w*(off+deep*.016*max(0, math.sin(a*9+4*b+q[2]))**3+deep*.012*max(0, math.sin(b*11-5*a+q[3]))**3))
+            o.append(w)
+        P_.append(r), N_.append(o)
+    G, N = np.array(P_), np.array(N_)
+    col = V(.80, .68, .50)*tone
+    drape._lay(m, G, P.weave, "sacking", col, N.mean((0, 1)), deep=1.2, shade=.78+.22*np.sin(np.add.outer(U*5+q[4], U*7)))
+    for e, d in ((G[0], G[0]-G[1]), (G[-1], G[-1]-G[-2]), (G[:, 0], G[:, 0]-G[:, 1]), (G[:, -1], G[:, -1]-G[:, -2])):
+        drape._fray(m, e, d/np.linalg.norm(d, axis=1)[:, None], P.weave, col*.9, g, .07, out=N[0, 0])
+    return m
+
+
+def floor_rag(m, P, at, yaw, w, d, z=.016, seed=0, tone=.6):
+    x, y, c = spin(yaw)*w, spin(yaw+TAU/4)*d, V(*at, z)
+    return rag(m, P, lambda a, b: c+x*(a-.5)+y*(b-.5), lambda a, b: Z, seed, tone, 0., deep=.35)
 
 
 def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36), size=.85, held=None):

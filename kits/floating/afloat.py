@@ -216,7 +216,7 @@ def well(P, r=WELL, deep=DEEP, seed=0, age=.25, ladder=True, lid=False, collar=.
     """A round hole through the floor, its floor on z = 0: a bound collar, reed sides that go dark, two poles with rungs to climb by, a lid beside it."""
     m = Mesh()
     A = np.linspace(0, TAU, 17)
-    cover.bundle(m, [spin(a)*(r+.10)+Z*.07 for a in A], collar, P.fibre, tie=.42, sides=7, seed=seed, col=P.age(max(0, age-.15)), rope=.016)
+    cover.bundle(m, [spin(a)*(r+.10)+Z*.07 for a in A], collar, P.fibre, tie=.62, sides=8, seed=seed, col=P.age(max(0, age-.15)), rope=.017, turns=6)
     T = [0., .35, .8, 1.]
     G = np.array([[spin(a)*r*(1+.04*math.sin(3*a+4*t))-Z*(DECK+deep)*t for a in A] for t in T])
     UV = np.array([[((DECK+deep)*t/2, P.fibre.v("reed", .05+.9*abs((i*.5) % 2-1))) for i in range(17)] for t in T])
