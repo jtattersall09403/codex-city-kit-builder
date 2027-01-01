@@ -125,7 +125,7 @@ def hall():
     P.put(halls.gable, (-W2, 12*U, FL+h), 0., **v); P.put(halls.gable, (W2, 0, FL+h), math.pi, **v)
     P.put(relics.sun_bay, (0, 12*U, FL+3.5), 0., r=1.75); P.put(relics.sun_disc, (0, 12*U-.02, FL+3.5), 0., r=1.75); P.put(relics.altar, (0, 11.1*U, FL), 0., w=2.2, as_='altar')
     for g in (-1, 1): P.put(fittings.firebowl, (g*2.15, .75, FL), 0.)
-    P.put(ruins.roots, (e, 7.6*U, DEEP), -math.pi/2, h=round(low-.02, 4), wide=2.2, trunk=False, over=.05, thick=1.1, bole=2.0, seed=6)
+    P.put(ruins.roots, (e, 7.6*U, DEEP), -math.pi/2, h=round(low-.02, 4), wide=2.2, trunk=False, over=.40, thick=.88, bole=1.32, seed=6)
     P.put(ruins.roots, (-e, 3.5*U, DEEP), math.pi/2, h=round(low-.02, 4), wide=2.6, trunk=False, over=.05, thick=1.1, bole=2.1, seed=4)
     for g, y, w_, q in ((-1, 2.55, 1.8, 13), (1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 14), (-1, 7.25, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), -g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=.82, bole=1.06, over=.34, seed=q)
     P.put(ruins.strangler, (e, 8.62*U, FL), height=h, reach=round(W2-e, 4), seed=5)

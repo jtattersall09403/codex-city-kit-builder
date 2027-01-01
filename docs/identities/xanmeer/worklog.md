@@ -83,3 +83,4 @@
 - The thin roof edges were largely buried behind the backing. Ten taller courses with 18 cm noses show their chipped faces. No gaps outside the well in 100000 test rays per vault across three configurations.
 - WaterHall furnishing returned no faults with the branching trunk. Updated its placement instructions. The passage and two enclosed star chamber views are unchanged.
 - The fifth complete build exported 1080 near models locally with 1486616 triangles. Four changed views cover the hall sides, both ends and the seal.
+- The ledge showed five equally spaced strands making the same turn. Let the branches share a base and part in different directions over the lip. Vary radius, drop and forks. 5364 triangles and finite attributes.

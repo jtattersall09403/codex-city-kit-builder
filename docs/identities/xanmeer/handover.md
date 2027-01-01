@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall round five build complete. Check renders and fresh reviews next. Layout running.
+**In hand** — WaterHall fifth build layout clear. Revised roots again in ruins.py after inspecting the crop. Rebuild the record and redraw the pool before review.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -341,20 +341,25 @@ def strangler(height=4.6, reach=2.74, lip=.46, width=.64, drop=1.8, seed=1):
     # The buried strands re-emerge on the other side of the path and
     # fork across the sill. No high roots cross the walking surface.
     for i in range(5):
-        y = (i-2)*.29
         x = -width
-        r = rng.uniform(.046, .11)
-        path = [(.69, y+.25, -.17), (.37, y+.08, -.06), (.105, y, .06),
-                (.09, y-.08, lip-.085), (.025, y-.12, lip+.047),
-                (x*.53, y-.05, lip+.043), (x-.047, y+.13, lip+.05),
-                (x-.102, y+.17, lip*.48), (x-.09, y+.21, -.08),
-                (x*.45, y+.18, -.16), (-.013, y+.09, -.24),
-                (-.035, y-.03, -drop*.51), (.11, y+.18, -drop)]
-        strand(path, r, .012, 20+i, 6)
-        for j in range(2):
-            side = (-1)**j
-            u = rng.uniform(.14,.36)*side
-            tips = path[6:8]+[(x-.08, y+.2+u*.38, -.02), (x*.92, y+.21+u, -.21),
-                              (x*.45, y+.19+u, -.29), (.08, y+.17+u*1.4, -.54)]
-            strand(tips, r*.39, .003, 40+i*2+j, 4)
+        r = .15 if i == 1 else rng.uniform(.035, .084)
+        start = rng.uniform(-.13, .36)
+        y = rng.uniform(-.81, .91)
+        drift = rng.uniform(-.46, .42)
+        nose = x-r*.58
+        fall = drop*rng.uniform(.41, 1.21)
+        path = [(.69, .25, -.17), (.37, start*.5, -.06), (.105, start, .06),
+                (.09, start-.08, lip-.085), (.025, start*.7+y*.3, lip+r*.35),
+                (x*.53, y*.68, lip+r*.24), (nose, y, lip+r*.24),
+                (nose-.07, y+drift*.55, lip*rng.uniform(.31, .82)),
+                (nose, y+drift, -.04), (x*.45, y+drift*.76, -.13),
+                (-.013, y+drift*.58, -.24), (-.035, y+.11, -fall*.61),
+                (.11, y-.21, -fall)]
+        strand(path, r, .007, 20+i, 7 if i == 1 else 5)
+        for j in range(1+i%3):
+            u = rng.uniform(.18,.52)*(-1)**j
+            v = y+drift+u
+            tips = path[6:8]+[(nose, v-u*.62, -.02), (x*.92, v, -.12),
+                              (x*.45, v+u*.33, -.21), (.08, v+u, -fall*.63)]
+            strand(tips, r*.35, .002, 40+i*3+j, 4)
     return m
