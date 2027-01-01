@@ -384,3 +384,4 @@ def reservoir_vessels(room,zones,n):
 
 
 reservoir_vessels('WellStair',('upper','lower','turn'),18)
+reservoir_vessels('GateRoom',('entry','east','west'),12)

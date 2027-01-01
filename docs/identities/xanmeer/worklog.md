@@ -175,3 +175,4 @@
 - The pupil needs a through opening, so each radiating section has its own convex hull. Return stairs retain individual step records and the shared flight collision.
 - The pier, stairs and entrance are joined by a submerged stone back. Tested 169 references against writer rules. Named the double gate model gate_leaf so the exporter distinguishes it from a travelling door.
 - Use the same well on three landings, exchanging the stair sides at half height. Checked the three levels, 18 storage places and two offering boards with build.py records WellStair, zero faults.
+- The checker read the tilting floor plates as dishes. Recorded the real hinge in the fixed list. Relocated two urns to keep the control path open. Both room records now give zero faults.

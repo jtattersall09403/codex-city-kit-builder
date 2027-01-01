@@ -15,6 +15,11 @@ ROWS = [
          stands_for=['sunken-ruin-31-m110', 'sunken-ruin-24-m109', 'sunken-ruin-30-m108', 'hixinoag', 'sunken-ruin-27-m111'], covers=['stair', 'ruin', 'gate', 'head', 'band', 'room', 'way', 'shaft', 'niche', 'lamp', 'bar', 'paving', 'drum', 'heap', 'jars'], names={'LampRooms': 'The rooms under the light'}),
     dict(id='idol-pit', of='pit', title='A quarry where the old gods were buried', peoples=['xanmeer-age'], review=False, line='The old Argonians cut this pit to bury their gods in, and five of the figures still lean over its edge. A quarry family lives on one ledge. Under the floor is a hall heaped with the gods that were thrown down.', radius=44, rooms=['QuarryCave', 'IdolHall'], start=[-8.4, -12.9, .2, 20], water=-60., first=['from the south lip', 'under the gods', 'from the yard', 'the thrown god', 'in the cave', 'from the hall door', 'over the fallen', 'the largest god'],
          stands_for=['quarry-m14-m107', 'mine-16-m69', 'farm-6-m97', 'bucalos', 'tselan', 'oxayo'], covers=['tier', 'stair', 'ruin', 'figure', 'band', 'hall', 'altar', 'niche', 'lamp', 'quarry', 'cave', 'heap', 'green', 'daylight', 'sleeper', 'hollow'], names={'QuarryCave': "The quarry family's cave", 'IdolHall': 'The hall under the pit'}),
+    dict(id='reservoir', of='reservoir', title='The measuring gate', peoples=['xanmeer-age'], review=True,
+         line='A flight by the mooring reaches the open eye. The well stair turns round a tree in four courses and the sluice has an air well behind it.',
+         radius=52, rooms=['WellStair','GateRoom'], start=[-5.45,-32.85,.59,0], water=0.,
+         stands_for=['ayiin','sunken-ruin-23-m112'], covers=['tier','stair','gate','way','shaft','flood','band','quay','pool','bronze','daylight'],
+         names={'WellStair':'The well stair','GateRoom':'The measuring gate'}),
 ]
 
 

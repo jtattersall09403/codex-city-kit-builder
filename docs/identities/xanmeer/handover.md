@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WellStair in reservoir.py solves. Draw it and build GateRoom. The side stair and landing need more support and the new approach needs wear. Camp and quarry repairs outstanding.
+**In hand** — Both new rooms solve. Full reservoir build, first gate views and layout in hand. Check the upper rail eye, fit the remaining mechanisms and mend the handover pictures.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

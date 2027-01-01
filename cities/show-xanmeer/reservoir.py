@@ -196,7 +196,7 @@ def well():
     P.lights = [light((0,8,11.6),'the opening at the head of the well',3300,17),
                 light((0,8,4.5),'light returned from the pool',670,13),
                 light((0,6,1.5),'the flooded foot',210,9)]
-    P.views = {'from the upper rail':((3.16,4.13,8.99),(-1.8,11.7,4.71),16),
+    P.views = {'from the upper rail':((1.75,4.63,9.01),(-1.69,10.67,3.92),15),
                'from the foot':((.7,4.26,1.65),(-1.,12.2,5.26),16),
                'from the middle landing':((-1.9,11.95,H+1.64),(.6,1.4,4.35),16)}
     return P
@@ -205,3 +205,83 @@ def well():
 def vessels(P,bays):
     for i,at in enumerate(bays):
         P.reserve('jar-'+str(i+1),at,0.,role='urn',extent=[1.2,1.2,1.7])
+
+
+def gate():
+    import inside
+    P = Place('GateRoom',water=-.42)
+    depth = 3.25
+    P.wall((7,0),(-7,0),0,8.,doors=((7.,),))
+    P.door('well-in',(0,0,0),PI,'to the well stair')
+    P.wall((-7,14),(7,14),0,8.,seed=6)
+    for x,a,b in ((-7,0,14),(7,14,0)):
+        P.wall((x,a),(x,b),0,8.,seed=11,band='wave')
+    P.put(inside.ceiling,(-7,0,8.),w=14.,d=14.,beams=4)
+    landing(P,-7,0,0,14.,3.2)
+    for s in (-1,1):
+        for j in range(2):
+            x = -7 if s<0 else 1.55
+            landing(P,x,3.2+j*5.4,0,5.45,5.4)
+        P.wall((s*1.55,3.2 if s<0 else 14),(s*1.55,14 if s<0 else 3.2),-depth,depth,band=None)
+    P.put(outside.flight,(0,3.2,-depth),PI,h=depth,w=2.58,cheeks=.24,dish=.024)
+    P.put(outside.flags,(-1.55,3.2,-depth),w=3.1,d=10.8)
+    # A swimmer can go below the gate even when the upper path is shut.
+    P.put(halls.passage,(0,14.,-depth),L=5.,w=3.1,h=2.46,worn=True)
+    P.chamber('Bell',6.,6.,5.72,at=(-3,19),z=-depth,s=dict(doors=((3.,2.62,2.45),)))
+    P.put(outside.flight,(0,24.25,-depth),h=2.98,w=2.08,cheeks=.28,going=.27)
+    P.put(wells.deck,(-2.98,24.25,-.27),w=5.96,d=.75)
+    P.put(pictures.tablet,(0,24.77,-.22),w=2.67,h=2.43,subject='bird',invert=True)
+    P.put(water.grille,(2.7,21.7,-depth),-PI/2,w=1.35,h=2.)
+    # Height signs, gate, answer wheel and a choice of two weights.
+    P.put(water.sluice,(0,12.82,-.58),w=3.18,h=3.55)
+    P.put(engines.bearing,(0,12.28,3.28),reach=1.65)
+    P.put(engines.wheel,(0,12.28,3.28),r=1.62)
+    P.put(pictures.tablet,(0,13.76,4.48),w=6.94,h=3.22,subject='serpent')
+    for i,s in enumerate((-1,1)):
+        P.put(outside.pier,(s*1.95,12.79,0),h=3.42,w=.75,core=True)
+        P.put(outside.newel,(s*1.95,12.79,3.42),w=.47,h=.7)
+        P.put(engines.gauge,(s*5.39,13.76,0),h=5.8,marks=10,seed=2*i)
+        x = 4.04*s
+        P.put(engines.bearing,(x,12.79,6.39),reach=1.23)
+        P.put(engines.pulley,(x,12.79,6.39))
+        P.put(engines.tackle,(x,12.79,6.39),length=2.6+i*1.16)
+        P.put(engines.load,(x,12.79,2.37-i*1.16))
+        P.put(fittings.firebowl,(s*3.15,9.22,0),r=.51,h=1.35)
+        for y in (3.01,7.59,11.25):
+            P.put(outside.pier,(s*6.17,y,0),w=.85,h=7.93,core=True)
+        P.put(halls.architrave,(s*6.17,0,7.37),PI/2,L=14.,h=.66)
+        P.put(outside.wall_creeper,(s*3.54-1.6,13.99,5.88),L=3.2,h=2.16,seed=14+s)
+    # The tipping trough can be reset from the dry control ledge.
+    P.put(water.trough,(-5.84,5.32,1.34),PI/2,L=2.)
+    for y in (4.14,6.5):
+        P.put(apron,(-5.84,y-.15,1.39),w=.64,h=1.39,d=.3)
+    for j in range(3): P.put(water.gutter,(-6.,5.32,8.-2*j),L=2.)
+    P.put(engines.socket,(-4.52,5.42,.68))
+    P.put(engines.lever,(-4.52,5.42,.68))
+    for i in range(3):
+        y = 4.86+i*.83
+        P.put(engines.plate,(0,y,.011),w=2.86,d=.823,h=.2,subject=pictures.SUBJECTS[i])
+    for j in range(5):
+        P.put(pictures.tablet,(6.81,10.46-j*1.79,1.07),-PI/2,subject=pictures.SUBJECTS[j],w=1.43,h=1.84)
+    for i,s in enumerate((-1,1)):
+        P.put(fittings.low_table,(s*4.2,.82,0),PI,L=2.22,w=.77,h=.66,as_='gifts-'+str(i+1))
+    vessels(P,[(s*x,y,0.) for s in (-1,1) for x,y in
+               ((6.23,.89),(2.18,.92),(5.4,8.88),(6.31,12.83),(4.74,1.93),(2.41,7.86))])
+    P.zone('entry',(-6.96,.04,0),(6.96,3.18),7.85)
+    P.zone('east',(1.55,3.2,0),(6.95,13.94),7.85)
+    P.zone('west',(-6.95,3.2,0),(-1.55,13.94),7.85)
+    P.use('start',(0,1.98,0),(2.,1.),'the return stair')
+    P.use('set',(-3.56,5.6,0),(1.,1.),'the lever')
+    P.use('see',(3.81,11.23,0),(1.,1.),'read the weight')
+    P.use('air',(0,19.98,-depth),(1.,1.),'air above the pool')
+    P.info = info('The measuring gate','A wheel and marked weights control the flow. A channel passes under the gate to a breathing well.',
+                  [[0,1.85,0],[3.82,2,0],[3.82,7.86,0],[4.35,10.62,0]])
+    P.lights = [light((0,6.82,7.36),'a slit in the ceiling',2050,15.),
+                light((0,10.4,4.71),'light from the gate',630,10.,True),
+                light((0,14,-1.8),'light through the tunnel',110,8.),
+                light((0,22,1.8),'the breathing well',380,7.)]
+    P.views = {'the measuring gate':((1.33,4.25,1.46),(0,12.9,3.28),18),
+               'from the scales':((-3.43,11.53,1.63),(.8,4.39,1.25),17),
+               'the throat':((0,11.,-1.64),(0,19.9,-2.05),18),
+               'at the air well':((.58,20.06,.46),(-.19,24.29,.26),16)}
+    return P
