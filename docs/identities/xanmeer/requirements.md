@@ -63,3 +63,20 @@ Read from all 23 places of `places.md` that are still to be built. Loose things,
 ## Left for the place
 
 Soulrest's Palace dome, avenue plinths and ministries (Imperial frontier's stone) and the wraxu cut in its sides; the hill lid and the four legs of Undercut Hill; Oxayo's pointed tie-stones and horn; Turtle Gate's turtle as large as a house; Teku-Sul's stone roots (root-canopy); Va-Seeth's anchor chains and salvage; Tarak Shan's siege ramp and mines; the eleven open floors and onyx bath of Bucalos; the seven poses of The Open Hands; Tumbled Xanmeer's underside with its drains; Broken Spear's fence and mask pegs; Tselan's Velothi street; the root cups of Thtithil-Gah; the bird skeletons and nest of Ninth Shaft; Hixinoag's raft; the sun stone on its four chains (one glowing stone of the kit, at another size, hung on `craft.chain`).
+
+## Missing from the three kits before the deep ruin
+
+The existing pieces make flat quays, a single opening through a floor, ordinary rooms and a still water line. A hoist has its load fixed. A stele has a choice of four subjects. Reuse the masonry, flights, ropes, bronze and paint. Add the following parts to the common stock.
+
+| Need | What the builder must be able to vary |
+|---|---|
+| Water approach | Mooring and boat steps, tiered lake front, two high leaves with rings, a pierced ornament wide enough to enter, roof catch bowl and rain pipe |
+| Deep well | Square opening, return flights and landings on at least three levels, views both ways, barred gallery, two retracting floor halves, a shortcut unlatched from below |
+| Water store | Stepped ledges and doors at several heights, marked gauge, sluice and wheel, a round cistern with drain and outlet, water planes at selectable heights |
+| Swim | Submerged throat with a breathing well, inverted panel with a clear opening beneath, jointed ridge with projecting humps and a continuous submerged tread |
+| Lifting gear | Fluted weights with carved height signs, pulleys, fixed and moving chain, pull stations, four-point suspended stone, tipping trough, push and pull lever, turning marker and linked gate |
+| Traps | Replaceable or falling slab, chipped lintel block, smooth and worn steps, masked ports for darts and spears, spike arm. Engines, harm and triggers stay with the game |
+| Pictures | A relief wall and a tablet that accept arbitrary outlines, dry and coloured versions in register, six examples, a mirrored subject, a continuous multi-part picture, repeated figures with gaps, branching stripes, five door faces with interchangeable marks, wet print |
+| Fittings | Rotatable seat, nest, stoppered pouring vessel and ceremonial collar. Use the shared bench and lamps |
+
+Each moving part needs its own origin, axis, limits, collision and two poses. Scripted changes, characters, plants, water surfaces, script timing and takeable records remain on the game side. The model test uses unrelated subjects and a working reservoir.

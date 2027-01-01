@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Street passed at 95 but first export refused for cost. Rebuild with lighter weeds in outside.py, push export and read private design found on first refresh.
+**In hand** — Deep ruin parts listed in requirements.py. Generate the single study for the lake front, shaft and reservoir. Finish the lighter street export when the build lands.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
