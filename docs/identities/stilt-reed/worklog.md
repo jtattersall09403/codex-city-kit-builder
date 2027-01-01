@@ -35,3 +35,4 @@ Decisions, each with its reason.
 - **Read again, all seventeen**: the clay cellar is equal (96 / 96.4); then weir house 93, stilt hall 92, post house 91; the lowest are the hull house 72 and the rose house 76. Two fell only because a stricter reader saw them, four to six points.
 - **Four lanes from about 13:00 UTC** (bone, house, stone, ship), each in a worktree with its own files and branch.
 - Took over stilt-reed solo. Checking branch write access before reading the final orders.
+- A full clone fetched 4.33 GB of packed export history alone. Keep ancestry for comparisons but fetch only lane and main with tools/clone_lane.sh. Ignore generated draft maps across lanes because old floating draft history alone accounted for 423 MB. Preserve published commits and export intake.

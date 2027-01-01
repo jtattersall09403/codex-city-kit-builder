@@ -1,4 +1,10 @@
-# Stilt-reed: paused, 1 January 2027
+# Stilt-reed in progress
+
+Branch push confirmed at 595d859a8. In hand is the lighter checkout in tools/clone_lane.sh.
+Next finish the ordered reading from rulings.md and follow the last order in orders.md.
+No new scene verdicts yet.
+
+## Previous handover, superseded pause
 
 The kit is **paused by the owner's order of 18:45Z and not finished**. Eight of its 17 pictures are equal to their studies and are done. Nine are short, all between 88 and 94. Take nothing up again before a newer order stands in [orders.md](orders.md). The register's row stays `in work`, and the show is not merged into main.
 

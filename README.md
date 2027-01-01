@@ -1,5 +1,17 @@
 # City Kit Builder
 
+For a kit lane, download [clone_lane.sh](tools/clone_lane.sh) first and run
+`bash clone_lane.sh stilt-reed` with your lane name. This keeps the full commit
+ancestry of the lane and main, downloads file contents on demand and leaves
+other branches out of routine fetches. The first checkout still needs the
+current files. Add a second lane with
+`git remote set-branches --add origin kits/id-woven-floating` and `git fetch origin`.
+`tools/export.py take` fetches its own snapshot separately.
+
+In an existing all-branch clone, run
+`git config --add remote.origin.fetch '^refs/heads/export/*'` once to skip future
+export downloads on ordinary fetches. This leaves existing objects on disk.
+
 [Tsonac](cities/tsonac/) · [Illustrated diary](https://github.com/jtattersall09403/codex-city-kit-builder/issues/2) · [Connected plan](cities/tsonac/blocks/) · [Current reviews](cities/tsonac/progress/)
 
 [Thorn and Fort Thornmoth](cities/thorn/STATUS.md) · [Plan](cities/thorn/study.png) · [Game brief](cities/thorn/game.md) · [Regional architecture](cities/thorn/evidence.md) · [Image prompts](cities/thorn/reference.md)
