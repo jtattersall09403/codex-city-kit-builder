@@ -75,8 +75,8 @@ def _chance(seed, p):
 
 def member(m, a, b, w, h, stock, row, end='end', arris=None, up=(0, 0, 1), col=1., seed=0, taper=1., ends=(True, True)):
     """A squared timber or a dressed stone bar. w across, h along `up`. arris=0 for what is never seen close: 12 triangles.
-    A stock that says `hewn` has its timbers of more than 4.5 cm by half a metre hewn: joinery.beam."""
-    if stock.hewn and arris != 0 and min(w, h) >= .045 and math.dist(a, b) >= .5 and row not in stock.whole:
+    A stock that says `hewn` has its timbers of more than 6 cm by half a metre hewn: joinery.beam."""
+    if stock.hewn and arris != 0 and min(w, h) >= .06 and math.dist(a, b) >= .5 and row not in stock.whole:
         from . import joinery
         return joinery.beam(m, a, b, w, h, stock, row, end, up, col, seed, taper, ends, stock.hewn)
     a, b = np.asarray(a, float), np.asarray(b, float)
@@ -396,15 +396,16 @@ def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
 def stock_coat(s): return getattr(s, 'coat', False)
 
 
-def tied(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
-    """`bind` as hands do it: each turn slants against the last and bites or rides up, one crosses them all, and it ends in a knot with two cut ends. 60 to 90 triangles more."""
-    at = np.asarray(at, float); f, x, y = frame(at, at+np.asarray(axis, float)); g = _chance(7, at); sides = max(sides, 7); A = np.linspace(0, math.tau, sides+1); k = 3*n+1; o = 1/math.cos(math.pi/sides); rows, dark = [], []; high = g.uniform(1.05, 1.55, n); ph = g.uniform(0, math.tau)
+def tied(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1., knot=None):
+    """`bind` as hands do it, for what `bind` costs: each turn slants against the last and bites or rides up, and one tie in three shows its knot, with two cut ends and a turn that crosses
+    the rest. knot: True or False for a tie before the eye; 90 triangles more."""
+    at = np.asarray(at, float); f, x, y = frame(at, at+np.asarray(axis, float)); g = _chance(7, at); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); rows, dark = [], []; ph = g.uniform(0, math.tau); knot = r > .018 and rope > .007 and g.random() < .34 if knot is None else knot
     for i in range(k):
-        top = i % 3; q = (r-.003 if i in (0, k-1) else r*o+rope*(high[i//3] if top else .35))*np.ones(sides+1); s = (2*(i//3)+(0, .55, 1.45)[top]-n)*rope*.98+rope*(.55*np.cos(A+ph)+g.uniform(-.22, .22)*np.cos(2*A+ph*2)); rows.append(at+f*s[:, None]+q[:, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y)); dark.append(1.05*g.uniform(.88, 1.06) if top else .42)
-    P = np.array(rows); P[:, -1] = P[:, 0]; u = np.broadcast_to(A*r/fibre.metres, (k, sides+1))+.13*(np.arange(k)//3)[:, None]; v = np.broadcast_to(np.asarray([float(fibre.v('rope', (.03, .28, .72)[i % 3])) for i in range(k)])[:, None], u.shape); c = np.broadcast_to(np.asarray(col, float), 3)
+        top = i % 2; q = (r-.003 if i in (0, k-1) else r*o+rope*(g.uniform(1.15, 1.70) if top else .34))*np.ones(sides+1); s = (i-n)*rope+rope*(.55*np.cos(A+ph)+g.uniform(-.25, .25)*np.cos(2*A+ph*2)); rows.append(at+f*s[:, None]+q[:, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y)); dark.append(g.uniform(.86, 1.08) if top else .42)
+    P = np.array(rows); P[:, -1] = P[:, 0]; u = np.broadcast_to(A*r/fibre.metres, (k, sides+1))+.13*(np.arange(k)//2)[:, None]; v = np.broadcast_to(np.asarray([float(fibre.v('rope', .5 if i % 2 else .02)) for i in range(k)])[:, None], u.shape); c = np.broadcast_to(np.asarray(col, float), 3)
     m.grid(fibre.mat, P, np.stack([u, v], -1), np.asarray(dark)[:, None, None]*c*np.ones((k, sides+1, 3)), True, flip=True)
-    if r < .018 or rope < .007: return
-    a = ph+math.pi*.5; w = lambda t, e: at+(x*math.cos(a+t)+y*math.sin(a+t))*(r*o+rope*e); h = n*rope; _rope(m, [w(-.34, 1.2)-f*h, w(-.10, 2.3)-f*h*.25, w(.10, 2.3)+f*h*.25, w(.34, 1.2)+f*h], rope*.9, fibre, c*.98)
+    if not knot: return
+    a = ph+math.pi*.5; w = lambda t, e: at+(x*math.cos(a+t)+y*math.sin(a+t))*(r*o+rope*e); h = n*rope; _rope(m, [w(-.34, 1.2)-f*h, w(0, 2.5), w(.34, 1.2)+f*h], rope*.9, fibre, c*.98)
     for sg in (-1, 1): d = x*math.cos(a)+y*math.sin(a); t = -math.sin(a)*x+math.cos(a)*y; e = w(0, 2.5); L = rope*g.uniform(4., 7.); z = np.array([0, 0, -1.]); _rope(m, [e, e+(t*sg*.5+d*.25+f*g.uniform(-.2, .2))*L*.5+z*L*.15, e+(t*sg*.6+d*.15)*L*.8+z*L*.7], rope*.72, fibre, c*.92)
 
 
