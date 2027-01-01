@@ -5,213 +5,217 @@
   "the-listening-room.jpg",
   "at-the-turn.jpg",
   "from-the-drop.jpg",
+  "the-guide.jpg",
+  "thumb-groove.jpg",
+  "the-bend.jpg",
+  "grooved.jpg",
+  "turning.jpg",
+  "listening.jpg",
+  "the-rest.jpg",
+  "the-hollows.jpg",
+  "the-pipes.jpg",
+  "the-foot-rings.jpg",
+  "the-cup.jpg",
+  "the-warning.jpg",
   "falling-water.jpg",
   "the-low-hum.jpg",
   "the-cistern.jpg",
-  "the-vault-at-the-foot.jpg",
-  "the-guide.jpg",
-  "listening.jpg",
-  "the-pipes.jpg",
-  "the-rest.jpg",
-  "the-hollows.jpg",
-  "grooved.jpg",
-  "the-foot-rings.jpg",
-  "turning.jpg",
-  "the-cup.jpg",
-  "the-warning.jpg"
+  "the-vault-at-the-foot.jpg"
  ],
  "renders_sha": [
-  "58ca6f8d1d1f184cdcf578de8c875df7054762f485043079eb147d85174b1594",
-  "1b6792dcd0067e13bdc76f72347dc46b350b6c690868bd89346c6eae9ef9ef7a",
-  "f83edd176fca65ed96811324dd2c1a93c7941a64d8136106fcce394dc7b03b74",
-  "2415977762d2a5d2c4f7dd0980f08216d251305630ff0470736b08c6be882bcd",
-  "e17fece57deea209426227ad8ca4073cbc0ff6b7efcf0820e7a09ada77e64bc3",
-  "8267eff73ef4ff75a15acb31108cea98205457fe2a42266d68afb63160b0c347",
-  "a4469e21d1f8fa7a7d908b86610a15723015f2485c5524235a95dd4c2394d8e2",
-  "374cda32151570c697028d170f57178fb58d8e7671b924431bce17ed89576851",
-  "63b2736961d501d3d060ce0cfa19177e8b5d5405b5dd8ae55d6cccea6d333893",
-  "99e43174b7fdbafcfd20d3370164ffe5f35ff38028c64c7b85bcb77193e48fb9",
-  "01a674f88a80a2c01bf14c262da005c244a3d72c6dc3f1cf3d013a6f8c0ed402",
-  "fdb2efabeb2e9fa48a3433b9fd2058bcf813f4dfd74fa4146f9f6d5bfe7352d1",
-  "b27a853f58979e01d366ff63c4779061a1f771cf988b04f4d38697964dfdabfc",
-  "afe304dc1736c114b8c79e28cf48599ecae16ed8482a0a5340e44314014335db",
-  "f745d56d8f1d6a3ac7418426848af114675db5b575b9088a5e3d5f16a0bbc41e",
-  "ba83e6c90d9f92990107efc89bf97af21d9db09e25f417b75f7ba70af6547468",
-  "0edb18edfbfa15dfe8553b23b2c9dbd4d44aee9b9e25361933911679e086dee9"
+  "a7c566b4255892cb9259c016e3611a791e2d80d1b3a20de518aeb2b8864d125d",
+  "848a543e394832fdc9039d19cff9a387f1ac2d220b8ee62bc95464d7babfc593",
+  "a13c9234c43513662b989626bb2cccc08e31f53c4ee04a7611221b27ea3e481a",
+  "8a047de023b37ae9d035d89448279ef9b6c9147233e58cc6b4b0bfa6f5e3ae73",
+  "3e18425c5daaa02f88b17c1a407e24f5187bb7cbffcc807d1540fb3768b9b56e",
+  "bc0e6641d36a309da6cb5e53bcfc39091d2d8dd8f62d4165542dda65776ba42a",
+  "2b0bd9131879d8b95a6ecbc59a581a8df8f3006bb4811dc76c2a1016253f7ee4",
+  "3bd46e718c245fc858191f87ef286739cd13fa1bc5313bdac1dc8ab178f1b0c4",
+  "405d8111ed2595ec8a890b5b6863a15d64d30963d108024fb49c30c64ad53b25",
+  "d4ab06f8946906ee5b2c50c82fecda98cf4ef1404d1786c396fdb6fc472ef1d2",
+  "325e3b362bf300f1b3c2bbdb99c1860c4e24e1444afcc98bd1dfa26147c7e14d",
+  "6893a7e18d71fdb85b8a5a19363f7ea41503dcd59a32b0858e30b98dd9995aec",
+  "3f89304626f7ef0865243bb7a41ba61548653d2f8a317b05eb45db5225a1a30c",
+  "517e4b6d462e5a6dd15fa4502c78672e9e1ecf5ad2b0956394aecf90f1cde95d",
+  "3be4e3a365af5e44ac8ad2170c9005332fb2f5fbfd070826662805bc2dd55c1c",
+  "a0a7607bf48d45366647752adf1291a5ab99d33301e8480bfe74ee62e9978e44",
+  "f5a51660ede6d7ab6915ccf323b505e8bde6c97830e2ec4cca4ba93f71bc74ec",
+  "2063e70f8ecc548663af4971439542bb7335d9bfa1cbeec7c1e07c9272bfa896",
+  "905039ca9be2b956c2ca3a792d9522f8fa7ee73d2c4911d1d8cc6cf3186b7257"
  ],
  "whole": {
-  "says": "The vaulted shell, deep varied hollows, collared pipes, seat and carved paths form a complete room. The study shows richer local wear on the guide and seat and more resolved joins in the floor carving. Light, water, atmosphere and free plants excluded.",
-  "score": 92
+  "score": 96,
+  "says": "The guided approach, ribbed turning circle and graduated pipes make a coherent room. The extra carved border, collars and uneven hollow rims equal the study in depth. A few hard joins interrupt the continuous wall carving."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Broken lip and rough face above the long recess",
+   "shows": "Deep groove cut across a rough wall with torn and rounded lips",
    "ours": [
-    7,
-    1,
+    6.8,
+    2.3,
     10,
-    5
+    5.5
    ],
-   "render": 4,
-   "there": "The niche has a wavering brow beneath a pocked and streaked face.",
-   "says": "The study has more chipped relief along the lip and directional erosion down the face.",
-   "score": 87
+   "render": 16,
+   "there": "Undulating cut with mottled stone and a deep return.",
+   "says": "The profile varies convincingly. The study has finer fractures at the edge.",
+   "score": 94
   },
   {
    "square": "A2",
-   "shows": "Wall turning up into the vault above an arched opening",
+   "shows": "Vault curling over a narrow arched opening, with worn stone at the throat",
    "ours": [
-    2,
+    7.8,
     0,
-    6,
-    5
+    10,
+    6.4
    ],
-   "render": 3,
-   "there": "A rolling ceiling blends into the arched pipe recess and adjoining hollows.",
-   "says": "Comparable sculpting and depth, with fine branching seams across our crown.",
-   "score": 96
+   "render": 17,
+   "there": "Vault spring curving down over the side approach.",
+   "says": "Comparable mass and surface relief, with a straighter seam at the change in direction.",
+   "score": 95
   },
   {
    "square": "A3",
-   "shows": "Uneven vault over pipe heads and circular hollow",
+   "shows": "Low rough crown above the pipes with scooped recesses",
    "ours": [
+    1.1,
     0,
-    0,
-    5,
-    5
+    5.3,
+    4.9
    ],
    "render": 9,
-   "there": "A low uneven roof folds down over thick rims and staggered pipe tops.",
-   "says": "Comparable surface variation and depth, with a stronger distinction between the rims and roof in ours.",
+   "there": "Pocked ceiling rolling into the deep pipe arch.",
+   "says": "Strongly modeled opening and an equally rich grain, slightly less variation in the crown.",
    "score": 96
   },
   {
    "square": "A4",
-   "shows": "Varied deep round hollows pierced through a curved face",
+   "shows": "Hollow mouths of several sizes with rounded edges at the vault spring",
    "ours": [
-    2,
+    1.7,
     0,
     10,
-    8
+    7.4
    ],
-   "render": 12,
-   "there": "Deep bowls of different diameters with rough throats and battered surrounds.",
-   "says": "Ours resolves even the backs and lower lips of the hollows with distinct erosion.",
-   "score": 99
+   "render": 11,
+   "there": "Nested deep scoops with varied diameters and broken rims.",
+   "says": "The pits carry the stone grain deep inside and match the worn study rims.",
+   "score": 100
   },
   {
    "square": "B1",
-   "shows": "Pitted wall with mineral trails meeting a rounded rail",
+   "shows": "Rounded hand guide against pitted wall beneath horizontal channel",
    "ours": [
     0,
-    2,
-    3.5,
-    6
+    1.9,
+    5.4,
+    8.9
    ],
-   "render": 4,
-   "there": "A broad recessed channel has a pitted face and a gently rippling lower rail.",
-   "says": "The study has more local variation from vertical mineral build-up to scuffed rail.",
-   "score": 88
+   "render": 5,
+   "there": "Rounded projecting rail and streaked inner wall.",
+   "says": "Convincing change in surface across the lip, though the grain stretches at the root and a triangular mark interrupts the edge.",
+   "score": 92
   },
   {
    "square": "B2",
-   "shows": "Guide turning toward the recessed opening along a curved wall",
+   "shows": "Wall rail leading through bend beside ribbed path",
    "ours": [
-    0,
-    3,
-    5.5,
-    6
+    3.5,
+    3.2,
+    9.3,
+    8.8
    ],
-   "render": 7,
-   "there": "A recessed guide follows the curve and ends beside a deep niche.",
-   "says": "The study carries the projecting guide more fully around the bend. Our channel has depth but a simpler cut end.",
-   "score": 90
+   "render": 5,
+   "there": "Guide wrapping the jamb with another run across the path.",
+   "says": "The path has finely framed ribs. The rail changes section abruptly at the corner where the study has a continuous sweep.",
+   "score": 91
   },
   {
    "square": "B3",
-   "shows": "Nested narrow raised rings around a flat centre",
+   "shows": "Concentric low ribs rising out of the floor below the pipes",
    "ours": [
-    0,
-    3,
-    10,
-    10
+    0.2,
+    1.1,
+    9.4,
+    8.2
    ],
-   "render": 14,
-   "there": "Nested convex bands rise around a worn central stone with a ribbed outer border.",
-   "says": "Comparable depth and material contrast. Our border adds another scale of carving.",
-   "score": 97
+   "render": 7,
+   "there": "Broad nested stone rings with a fully ribbed outer band.",
+   "says": "The border adds relief and the rubbed crowns stand clear of the darker channels.",
+   "score": 100
   },
   {
    "square": "B4",
-   "shows": "Curved seat with rolled front and a raised return",
+   "shows": "Continuous curved seat with sloping back and softened lip",
    "ours": [
-    1,
+    0.7,
     4,
-    9,
+    9.4,
     10
    ],
-   "render": 11,
-   "there": "A rounded back sweeps into a thick seat on a curved stone foot.",
-   "says": "Study has richer wear along the front lip and a more fully sculpted end. Ours has a convincing hollow in the seat.",
-   "score": 90
+   "render": 10,
+   "there": "Bowed bench with rounded back and irregular front roll.",
+   "says": "Equally sculptural seat and worn edge, with a slightly sharper transition to the plinth.",
+   "score": 97
   },
   {
    "square": "C1",
-   "shows": "Battered round guide edge and undercut",
+   "shows": "Close view of smoothed handrail merging with rock below",
    "ours": [
-    0,
-    0,
-    8,
-    4
+    4.2,
+    4.4,
+    10,
+    10
    ],
-   "render": 16,
-   "there": "The pale round moulding changes thickness along the wall.",
-   "says": "Study shows finer scratches, pits and wear across its crown. Our grain is more uniform.",
-   "score": 86
+   "render": 4,
+   "there": "Sweeping smooth lip above a coarse wall face.",
+   "says": "The rounded section is well defined but small angular flecks and smeared grain weaken the close surface.",
+   "score": 92
   },
   {
    "square": "C2",
-   "shows": "Closely spaced ridges worn down into the walking surface",
+   "shows": "Rows of close raised floor ribs with rubbed tops",
    "ours": [
-    3,
-    5,
-    7,
+    3.1,
+    5.4,
+    6.7,
     10
    ],
-   "render": 17,
-   "there": "Bowed bars between raised borders meet the field of warning studs.",
-   "says": "Ours has more distinct profiles, similarly worn crests and a well defined transition to studs.",
+   "render": 15,
+   "there": "Crowned cross ribs held between two edging strips.",
+   "says": "The raised edges give depth comparable to the study. Rib wear is more uniform.",
    "score": 96
   },
   {
    "square": "C3",
-   "shows": "Two grooved runs meeting across a smooth narrow wedge",
+   "shows": "Two sets of direction ribs parting along a curved junction",
    "ours": [
-    0,
     3,
-    6,
+    4.4,
+    8.6,
     10
    ],
-   "render": 13,
-   "there": "Two straight tracks enter the radial strip. At the near entry transverse bars pass through the radial ribs and leave short stubs.",
-   "says": "Study keeps each groove distinct. Our crossing has a visible step in the border and crowded partial ridges.",
-   "score": 78
+   "render": 7,
+   "there": "Straight ribs meeting a radial band across a narrow plain strip.",
+   "says": "The individual rounded ends and curved edging resolve the change of direction with comparable care.",
+   "score": 98
   },
   {
    "square": "C4",
-   "shows": "Plain worn floor between grooved strip, bench and wall",
+   "shows": "Worn floor apron bounded by ribs and stonework",
    "ours": [
-    0.8,
-    3,
-    5,
-    6
+    5.8,
+    2.4,
+    9.8,
+    6.6
    ],
-   "render": 15,
-   "there": "Scuffed stone extends from the bench foot to the carved track.",
-   "says": "Comparable subtle mottling, curved boundary and clean contact at the foot.",
-   "score": 95
+   "render": 8,
+   "there": "Open stone apron between the radial border and wall.",
+   "says": "The apron has fine grain and a clearly articulated boundary, with less local scuffing.",
+   "score": 96
   }
  ],
- "whole_sha": "e3874d58a6eef5ecce23bfc7182ab31d98fa592eca7592738d11198077652a6e"
+ "whole_sha": "5851755f0f2c2ff4d1de920c6a5d8edae10f724b7efae2b0ad7f4f4655e13721"
 }
