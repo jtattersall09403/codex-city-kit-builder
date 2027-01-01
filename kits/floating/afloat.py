@@ -402,7 +402,7 @@ def bed(P, l=4.8, w=2.0, seed=0, age=.3, greens=False):
     if greens:                                              # young rice set out in rows, a hand of blades to a plant, the black mud seen between them
         vr = P.fibre.v("reed", .0565)
         for y_ in (-.36, -.12, .12, .36):
-            for x_ in np.arange(-l/2+.42, l/2-.32, .36):
+            for x_ in np.arange(-l/2+.42, l/2-.32, .42):
                 if g.random() < .07: continue
                 q, h = V(x_+g.uniform(-.05, .05), y_*w*.86+g.uniform(-.04, .04), .17), g.uniform(.30, .58)
                 for _ in range(int(g.integers(5, 9))):
