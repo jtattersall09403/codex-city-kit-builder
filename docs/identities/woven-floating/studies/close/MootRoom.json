@@ -6,182 +6,182 @@
   "reed-island-7.jpg"
  ],
  "renders_sha": [
-  "5357a7cce2c54c887d7ca93aa60b71921e3c10459d59241f1c1ae5fb594bbdd1",
-  "7a45d494e45ecff66b16d9956365b9cc8cd175f95d4aecf1fd98ae9ef0a2ae6e"
+  "8598c3071ea57addf2048553b725ad29a87206b6fce4c8d1213cf2fd592845b4",
+  "dca5cd95c9eac3527574dbe35637d3b8e3a03499420b97048ea9fc2a53d55738"
  ],
  "whole": {
-  "says": "ours is a full, warm, coherent reed hall; the study has rounder ribs with real rope, relief in the floor and worn material; ours shows flat strap ties, faceted striped vault and repeating mats",
-  "score": 82
+  "says": "Both full and deep. Study richer: wound rope lashings, lattice end wall with diamonds and round panes, herringbone weave, coiled bench ends. Ours has flat strap lashings, plain square lattice, torn-looking straw on the benches.",
+  "score": 80
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "woven herringbone roof mat, thick reed-bundle arch rib with twisted rope lashings, purlin, hanging net",
+   "shows": "herringbone woven wall, thick reed-bundle rib with rope lashings, pole, hanging net",
    "ours": [
-    0,
-    0,
-    2.5,
-    3.0
+    0.0,
+    0.0,
+    3.0,
+    3.2
    ],
    "render": 1,
-   "there": "diamond woven roof mat, two poles, bundle reed panels and an arch rib with flat lashings",
-   "says": "study richer: deeper herringbone weave, round rib with twisted rope lashings standing proud, a hanging net; ours lashings are flat dark straps and the panels read as striped boards",
-   "score": 80
+   "there": "diamond-weave wall, reed rib with strap bands, poles",
+   "says": "study richer: thick wound rope and net; ours flat spindle-shaped straps, weave oversized",
+   "score": 75
   },
   {
    "square": "A2",
-   "shows": "row of bundle arches with rope lashings, purlins, lantern, top of lattice window",
+   "shows": "nested reed-bundle arches with rope lashings over the lattice window",
    "ours": [
-    2.6,
-    0,
-    5.4,
-    3.0
+    3.0,
+    0.0,
+    6.2,
+    2.8
    ],
    "render": 1,
-   "there": "row of reed arches with strap lashings, purlins, lantern, top of lattice wall",
-   "says": "study richer in round bundle ribs with coiled rope and depth between bays; ours arches are faceted with stripe texture and flat tab lashings",
-   "score": 80
+   "there": "ribbed arches, purlins, big lamp",
+   "says": "study richer: each arch separate and deep with rope wraps; ours arches merge into one striped vault with flat straps",
+   "score": 75
   },
   {
    "square": "A3",
-   "shows": "bundle arches, woven roof mat, round purlins with lashings",
+   "shows": "arched ribs, purlin poles, woven ceiling",
    "ours": [
-    4.8,
-    0,
-    7.6,
-    3.0
+    5.6,
+    0.0,
+    8.4,
+    3.2
    ],
    "render": 1,
-   "there": "reed arches, mat panel, poles, shell strings",
-   "says": "study richer: round distinct ribs, wound rope, crisp weave; ours ribs merge with the striped vault and the ties are flat tabs",
-   "score": 80
+   "there": "ribs, woven panel, hung shell basket",
+   "says": "study richer: crisp herringbone and rope; ours smeared stripe texture and flat ties",
+   "score": 75
   },
   {
    "square": "A4",
-   "shows": "big bundle arch with rope lashings, crossing purlin poles, woven mat, net",
+   "shows": "thick rib with rope lashings, purlins, woven panels",
    "ours": [
-    7.2,
-    0,
+    7.4,
+    0.0,
     10,
-    3.0
+    3.5
    ],
    "render": 1,
-   "there": "faceted reed-striped vault panels crossed by two poles, flat ties",
-   "says": "study richer: one massive round bundle rib, rope lashings at the crossing, woven mat behind, net; ours is flat striped facets with stretched texture",
-   "score": 70
+   "there": "striped reed ceiling with two poles and strap ties",
+   "says": "study richer: one strong rib, wound rope, herringbone; ours a stretched stripe texture with no clear rib",
+   "score": 65
   },
   {
    "square": "B1",
-   "shows": "bundle post with rope lashings, wall pole, herringbone mat, hanging cord bundle, net of floats",
+   "shows": "lashed rib columns with rail, rope wraps, hanging net bag of floats",
    "ours": [
-    0,
-    2.6,
-    2.8,
-    6.6
+    0.8,
+    2.2,
+    3.4,
+    6.8
    ],
    "render": 1,
-   "there": "reed post with strap lashings, woven wall, big patterned basket, arched window, rolled mat on pegs, fish",
-   "says": "study richer in rope wraps with body and shaded wear; ours has as much furnishing but flat strap bands and a clean repeating wall",
-   "score": 85
+   "there": "bound ribs, small window, rolled mat, hung cloth and basket",
+   "says": "study richer in rope lashing and relief; ours fuller in objects but straps flat",
+   "score": 82
   },
   {
    "square": "B2",
-   "shows": "tall lattice window wall with round panes, two-tier lanterns, hanging pots, table with stools and bowls, mat floor",
+   "shows": "openwork lattice end wall with round panes, paper lamps, table and stools, casks",
    "ours": [
     3.8,
     2.6,
-    6.4,
-    6.6
+    6.3,
+    6.2
    ],
    "render": 1,
-   "there": "full lattice end wall, two lanterns, hanging shelves with pots, bench, hearth tripod before it",
-   "says": "study richer: layered lattice with round panes, table with stools and bowls, barrels; ours lattice is one plain grid and the far end is sparser",
-   "score": 85
-  },
-  {
-   "square": "B3",
-   "shows": "standing cross post with shell strings and herbs, lantern, arches, pole drying rack, bundle bench",
-   "ours": [
-    5.8,
-    2.6,
-    8.0,
-    7.5
-   ],
-   "render": 1,
-   "there": "arches with hanging shell frames, herbs, cord rack, shelf, rolled bolsters",
-   "says": "study richer in a lashed standing post and leaning pole rack with rope detail; ours is as busy but flatter in lashing and wear",
-   "score": 87
-  },
-  {
-   "square": "B4",
-   "shows": "woven wall with spear rack on pegs, hanging net and basket, bundle arch, bench",
-   "ours": [
-    8.0,
-    3.0,
-    10,
-    7.6
-   ],
-   "render": 1,
-   "there": "rope coils on a pegged rail before an arched window on a woven wall",
-   "says": "close to the study: thick twisted coils and good depth; study a little richer in wear and in the roped post",
-   "score": 92
-  },
-  {
-   "square": "C1",
-   "shows": "bundle post foot with rope lashing, rolled reed bench with spiral end, rough layered floor litter",
-   "ours": [
-    0,
-    6.6,
-    3.0,
-    10
-   ],
-   "render": 1,
-   "there": "long lashed reed bolster with straw ends along the woven wall, post foot",
-   "says": "study richer: coiled spiral bolster end, coiled rope at the post foot, deep layered litter; ours bolster is faceted with flat bands on a flat mat",
-   "score": 76
-  },
-  {
-   "square": "C2",
-   "shows": "floor of layered reed litter and boards, ferns at the pool rim",
-   "ours": [
-    2.2,
-    7.6,
-    5.0,
-    10
-   ],
-   "render": 1,
-   "there": "overlaid woven floor mats with a small straw tuft and hearth edge",
-   "says": "study richer in a thick, broken, layered reed floor with relief; ours is flat mats with one thin tuft",
+   "there": "square lattice end wall, two small lamps, shelves, bench",
+   "says": "study richer: diamond lattice with round panes, table, stools and casks; ours one repeated square grid, sparse floor at the back",
    "score": 68
   },
   {
+   "square": "B3",
+   "shows": "shell-hung cross post, receding ribs, rolled benches, leaning rack",
+   "ours": [
+    6.0,
+    3.0,
+    8.4,
+    7.5
+   ],
+   "render": 1,
+   "there": "ribs with hung herbs and baskets, rolled bench",
+   "says": "study richer: cross post with shells as a centrepiece, rope wraps; ours rich in hung things, flat ties, ragged bench",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "rib column, wall weapon rack, hanging net and basket, rolled bench",
+   "ours": [
+    7.6,
+    2.8,
+    10,
+    8.0
+   ],
+   "render": 1,
+   "there": "rib, rail with rope coils over a window",
+   "says": "nearly level: ours coils are full; study richer in woven wall and rope wraps",
+   "score": 85
+  },
+  {
+   "square": "C1",
+   "shows": "rib foot with rope wraps, rolled reed bench with coiled end, strewn reed floor",
+   "ours": [
+    0.0,
+    6.4,
+    3.2,
+    10
+   ],
+   "render": 1,
+   "there": "rolled reed bench with straw cards, rib foot, diamond mats",
+   "says": "study richer: coiled bench end and rope; ours straw cards look torn and see-through, as a defect",
+   "score": 62
+  },
+  {
+   "square": "C2",
+   "shows": "strewn reed floor and the lashed reed curb of the pool",
+   "ours": [
+    3.4,
+    6.6,
+    6.2,
+    9.2
+   ],
+   "render": 1,
+   "there": "clay fire hearth with logs and pot",
+   "says": "study curb of lashed reeds richer in texture; ours clay ring smooth and faceted (bare floor and ferns left out)",
+   "score": 80
+  },
+  {
    "square": "C3",
-   "shows": "round pool ringed by a lashed reed bundle, dark water, roots, steam, ferns",
+   "shows": "round pool with thick lashed reed-bundle curb",
    "ours": [
     3.6,
-    6.6,
+    6.5,
     6.0,
     9.0
    ],
    "render": 1,
-   "there": "round clay hearth with logs, fire and tripod pot",
-   "says": "study richer in a lashed reed rim of many canes and wet, varied edge; ours clay is smooth and plain and the logs are simple faceted sticks",
-   "score": 78
+   "there": "clay hearth, fire, logs, cauldron tripod",
+   "says": "study richer: lashed reed curb with rope; ours smooth faceted clay, otherwise a strong centrepiece",
+   "score": 82
   },
   {
    "square": "C4",
-   "shows": "bundle bench with spiral end, post foot, broken reed floor litter",
+   "shows": "rolled reed bench with coiled end, rib foot, plank and reed floor",
    "ours": [
     6.6,
-    6.8,
-    10,
+    6.4,
+    9.6,
     10
    ],
    "render": 1,
-   "there": "lashed reed bolsters, post, woven wall, basket and pot",
-   "says": "study richer in spiral-wound ends and rough floor litter; ours bolsters are faceted polygons with stuck-on straw spikes",
-   "score": 80
+   "there": "rolled bench, basket, pot, rib foot",
+   "says": "study richer in clean coiled roll and rope; ours torn straw cards and faceted roll",
+   "score": 65
   }
  ],
- "whole_sha": "75ce5e0856fd1a394293c65c2b517bcb3eb99babe0ef57425a708493d424771c"
+ "whole_sha": "7bc58747b12ae6b3f110e1d5fa5ac9698282169e8a264f81fe358e7536256d7a"
 }

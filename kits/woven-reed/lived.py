@@ -43,12 +43,40 @@ DYES = dict(red=((.30, .085, .06), (.52, .38, .20)), teal=((.075, .125, .165), (
 
 
 def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.30, tone=None):
-    """A wool blanket as its sleeper left it (drape.blanket): turned back at its head, pushed into wrinkles, falling over the front of the berth to its fringe. The berth's head is at -x, its front at -y."""
-    q, m = Mesh(), Mesh()
-    a, b = (np.asarray(c)*(1. if tone is None else .72) for c in DYES[row])
-    drape.blanket(q, (0, 0, h+.062), l-.06, w-.04, P.weave, col=a, part=long+.06*math.sin(seed*2.3), over=over, seed=seed, stripes=[(.10, .16, b), (.19, .22, b), (.27, .33, b)], both=False)
-    for mat, rows in q.parts.items():                        # its head is at +x there: turned about, and the berth's front stays its front
-        m.parts.setdefault(mat, []).extend((p[:, ::-1]*(-1, 1, 1), uv[:, ::-1], c[:, ::-1], n[:, ::-1]*(-1, 1, 1)) for p, uv, c, n in rows)
+    """A wool blanket as its sleeper left it: shoved into ridges that run slantwise over the berth, bunched at its head, one corner trailing, its fringe hanging down the front.
+    The berth's head is at -x, its front at -y. 1,700 triangles."""
+    m, g = Mesh(), np.random.default_rng(seed+19)
+    dye, band = (np.asarray(c)*(1. if tone is None else .72) for c in DYES[row])
+    L_, run, top = l*(long+.05), w-.08+over, h+.056
+    n, k = 38, 20                                           # along the berth from its head end, and from the wall to the fringe
+    stripes = ((.10, .15), (.18, .20), (.24, .29))
+    A, B = np.linspace(0, 1, n+1), np.linspace(0, 1, k+1)
+    X, S_ = np.meshgrid(A*L_, B*run)
+    H = np.zeros_like(X)
+    for i in range(13):                                     # each ridge starts, runs and dies; the tight ones are at its head
+        a = g.normal(.95, .42)*(1 if g.random() < .7 else -1)
+        f = g.random()**1.7
+        px, py, r_, wide = f*L_, g.uniform(.1, .95)*run, g.uniform(.22, .60), g.uniform(.030, .060)
+        t, d = (X-px)*math.cos(a)+(S_-py)*math.sin(a), -(X-px)*math.sin(a)+(S_-py)*math.cos(a)
+        d = d+.05*np.sin(t*7+i)
+        H += g.uniform(.030, .066)*(1.15-.6*f)*np.exp(-(t/r_)**4)*np.where(d > 0, np.exp(-(d/wide)**2), np.exp(-(d/(wide*2.1))**2))
+    H += .020*np.exp(-((X/L_)/.10)**2)*(1+np.sin(S_*19+seed))+.006*np.sin(X*11+S_*7+seed)
+    H = np.minimum(H, .105)
+    edge = .15*np.sin(S_/run*2.6+g.uniform(0, 6))+.05*np.sin(S_/run*8+g.uniform(0, 6))
+    x = l/2-.03-L_+X+edge*(1-X/L_)**1.5+.035*np.sin(S_*9+seed)*(X/L_)**3
+    bend = w-.08
+    over_ = np.maximum(S_-bend, 0)
+    y = np.where(S_ < bend, w/2-.05-S_, -w/2+.03-.055*(1-np.exp(-over_/.03))-.35*H*np.minimum(1, over_/.06)-.020*np.sin(x*13+seed)*np.minimum(1, over_/.12))
+    z = np.where(S_ < bend, top+H, top+H*np.exp(-over_/.05)-np.maximum(0, over_-.012)*(1+.10*np.sin(x*4+seed)))
+    G = np.stack([x, y, z], -1)
+    tint = np.broadcast_to(dye, (n+1, 3)).copy()
+    for a, b in stripes:
+        tint[(A*L_ > L_-b) & (A*L_ < L_-a)] = band
+    worn = 1+.14*np.sin(X*5+1.3*np.sin(S_*6+seed))*np.sin(S_*8+seed)
+    drape._paint(m, G, P.weave, "wool", np.clip(tint[None]*worn[..., None], 0, 1), Z, np.where(S_ < bend, 1., .84))
+    drape._fray(m, G[-1], -Z, P.weave, dye*.95, g, .06, out=V(0, -1, 0))
+    d0 = (G[:, 0]-G[:, 1])/np.linalg.norm(G[:, 0]-G[:, 1], axis=1)[:, None]
+    drape._fray(m, G[:, 0], d0, P.weave, dye*.9, g, .05, out=Z)
     return m
 
 
@@ -66,7 +94,7 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     way = way or (lambda x, y: Z)
     if shaggy:                                               # long hair, for what lies where one sleeps or sits (drape.fur)
         t = np.asarray(tone, float)
-        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.62), rim=tuple(t*.55+V(.20, .17, .12)), seed=seed, long=.085, n=36, lift=.008)
+        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.30), rim=tuple(t*.34+V(.07, .06, .045)), seed=seed, long=.085, n=36, lift=.008)
         return m
     at_ = _cell("skin")
     t = np.asarray(tone, float)
@@ -271,7 +299,7 @@ def _leaf(m, P, p, yaw, seed):
     w, h = g.uniform(.24, .32), g.uniform(.34, .46)
     f = g.uniform(0, TAU, 4)
     S = lambda u, t: p+x*((u-.5)*w*(1+.05*math.sin(9*t+f[0])*(1 if u > .5 else -1))+.012*math.sin(17*t+f[1])*abs(2*u-1))-Z*(h*t*(1+.06*math.sin(7*u+f[2])))+y*(.045*math.sin(t*3+seed)+.022*math.sin(u*6)+.05*max(0, t-.75)*math.sin(4*u+f[3]))
-    n, rag = 10, g.normal(0, 1, (2, 12))                    # its edge was torn, never cut
+    n, rag = 10, g.normal(0, 1, (2, 12))*V(*[1.6]*12)                    # its edge was torn, never cut
     edge = lambda u, t, i, j: S(min(1, max(0, u))+(.022*rag[0, j % 12]*(1 if u in (0, 1) else 0)), t+(.020*rag[1, i % 12]*(1 if t in (0, 1) else 0)))
     G = np.array([[edge(u, t, i, j) for i, u in enumerate(np.linspace(0, 1, n+1))] for j, t in enumerate(np.linspace(0, 1, 9))])
     v = P.skin.v
@@ -279,7 +307,8 @@ def _leaf(m, P, p, yaw, seed):
     c = V(.72, .60, .42)*g.uniform(.8, 1.05)
     for d in (1, -1):
         m.grid(P.skin.mat, G+y*.003*d, UV, np.array([[c*(1 if d > 0 else .8)*(.62+.42*min(1, 5*min(u, 1-u, t, 1-t)))*(1-.35*max(0, math.sin(5*u+f[1])*math.sin(6*t+f[2]))) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 9)]), True, flip=d > 0)
-    paint = P.paints and seed % 3 == 0
+    paint = P.paints and seed % 2 == 0
+    size = g.uniform(.5, .8)
     for d in (1, -1):
         if paint:
             for i, (b_, s_, ox, oy) in enumerate((("fish", .60, .50, .30), ("boat", .52, .46, .66), ("reader", .34, .80, .72))[:2+seed % 2]):          # a study for a raft: beasts in the people's colours
@@ -289,16 +318,18 @@ def _leaf(m, P, p, yaw, seed):
                     e = e if (np.cross(e[1]-e[0], e[2]-e[1]) @ y)*d > 0 else e[::-1]
                     m.poly(P.skin.mat, e, [(.02*j_, v("hide", .2+.02*j_)) for j_ in range(len(e))], np.asarray(P.paints[(seed+i*2) % 5])*.6)
         else:
-            for t in np.arange(.14, .88, .066):
-                u, u1 = .12, g.uniform(.6, .9)               # words: runs of unlike length, some with a tall stroke or a tail
+            for t in np.arange(.14, g.uniform(.55, .9), .050):
+                if g.random() < .12:
+                    continue
+                u, u1 = .12+.05*(g.random() < .2), g.uniform(.45, .9)               # words: runs of unlike length, some with a tall stroke or a tail
                 while u < u1:
-                    w_, r_ = g.uniform(.030, .095), g.random()
-                    a_, b_ = (t-.015 if r_ < .35 else t-.003), (t+.016 if r_ > .75 else t+.005)
+                    w_, r_ = g.uniform(.018, .085)*size, g.random()
+                    a_, b_ = (t-.013 if r_ < .35 else t-.002), (t+.014 if r_ > .75 else t+.003)
                     e = [S(u, t+g.uniform(-.004, .004)), S(u+w_*.45, a_), S(u+w_, t+.002), S(u+w_*.55, b_)]
                     e = [q+y*.007*d for q in e]
                     e = e if (np.cross(e[1]-e[0], e[2]-e[0]) @ y)*d > 0 else e[::-1]
                     m.quad(P.skin.mat, *e, [(0, v("horn", .3)), (.1, v("horn", .3)), (.1, v("horn", .4)), (0, v("horn", .4))], .9)
-                    u += w_+g.uniform(.018, .045)
+                    u += w_+g.uniform(.012, .040)
     for u in (.12, .88):                                      # split pegs
         works.pole(m, S(u, 0)+Z*.035, S(u, 0)-Z*.045, .010, P.wood, sides=4)
 

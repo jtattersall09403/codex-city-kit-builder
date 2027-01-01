@@ -158,3 +158,53 @@ def moss_on(m, P, line, n=30, seed=0, long=(.10, .34), wide=(.16, .34), col=.95)
             for n in (o, -o):                               # it begins at the lip, and is seen from the water and from the boards
                 cover.fringe(m, e-u*w-Z*k*.32, e+u*w-Z*k*.32, -Z, k, n, P.fibre, V(.46, .54, .26)*col*g.uniform(.6, 1.4), g, lift=.004)
     return m
+
+
+def weed_post(m, P, at, r=.15, z=.22, seed=0, rope=None, n=11):
+    """What a season in the water leaves on a pile: a skirt of weed from its tide line down, a second thinner one over it, and where it stands above a deck, a few turns of old rope. rope: the height of those."""
+    g = np.random.default_rng(seed)
+    x, y = at[:2]
+    for k, (up, f) in enumerate(((0., 1.), (.16, .55))):
+        for i in range(round(n*f)):
+            a = TAU*(i+g.uniform(-.35, .35))/round(n*f)
+            o, t, w = spin(a), spin(a+TAU/4), g.uniform(.05, .09)
+            p = V(x, y, z+up+g.uniform(-.05, .06))+o*(r+.006)
+            cover.fringe(m, p-t*w, p+t*w, -Z+o*.10, g.uniform(.24, .62)*(1-.35*k), o, P.fibre, V(.30, .40, .14)*g.uniform(.45, 1.25), g, lift=.010)
+    if rope is not None:
+        craft.bind(m, V(x, y, rope), Z, r*.99, int(g.integers(5, 9)), P.fibre, .018, sides=9, col=.8)
+    return m
+
+
+def weed_piles(m, P, built, seed=0, deck=.6):
+    """weed_post on every pile of a works.jetty (they are its solids of .28 by .28), and rope on those that stand over its deck."""
+    for i, b in enumerate(built.boxes):
+        if abs(b[3]-.28) < 1e-3 and abs(b[4]-.28) < 1e-3:
+            top = b[2]+b[5]/2
+            weed_post(m, P, b[:2], .152, .20, seed+i, top-.22 if top > deck+.3 else None)
+    return m
+
+
+def grass(m, P, surface, out, n, seed=0, long=(.22, .60), keep=None):
+    """Tufts of marsh grass standing on turf, in drifts, older ones straw: surface(u, t), out(u, t) as in lite/cover.py. 48 triangles a tuft."""
+    g = np.random.default_rng(seed)
+    C = g.uniform(0, 1, (max(3, n//9), 2))
+    for i in range(n):
+        u, t = np.clip(C[int(g.integers(len(C)))]+g.normal(0, (.022, .12)), .005, .97)
+        if keep is not None and not keep(u, t):
+            continue
+        p, o = np.asarray(surface(u, t), float), unit(np.asarray(out(u, t), float))
+        h = g.uniform(*long)
+        tone = V(.26, .33, .10)*g.uniform(.55, 1.25) if g.random() < .75 else V(.52, .44, .24)*g.uniform(.5, .95)
+        up = unit(Z+o*.35+V(*g.normal(0, .15, 2), 0))
+        for k in range(8):                                   # single blades that arch, seen from both sides
+            a = g.uniform(0, TAU)
+            d, w, l = spin(a), spin(a+TAU/4)*g.uniform(.006, .013), h*g.uniform(.55, 1.15)
+            q = p+d*g.uniform(0, .05)
+            e, f = q+up*l*.6+d*l*.16, q+up*l*.88+d*l*.46
+            c = tone*g.uniform(.75, 1.3)
+            b = P.fibre.v("reed", .5)
+            for x in (w, -w):
+                m.quad(P.fibre.mat, q-x, q+x, e+x*.8, e-x*.8, [(0, b), (.01, b), (.01, b), (0, b)], c*.8)
+                m.tris(P.fibre.mat, [e-x*.8, e+x*.8, f], [(0, b), (.01, b), (.005, b)], c)
+    return m
+

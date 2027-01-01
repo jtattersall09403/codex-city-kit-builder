@@ -216,7 +216,9 @@ def well(P, r=WELL, deep=DEEP, seed=0, age=.25, ladder=True, lid=False, collar=.
     """A round hole through the floor, its floor on z = 0: a bound collar, reed sides that go dark, two poles with rungs to climb by, a lid beside it."""
     m = Mesh()
     A = np.linspace(0, TAU, 17)
-    cover.bundle(m, [spin(a)*(r+.10)+Z*.07 for a in A], collar, P.fibre, tie=.62, sides=8, seed=seed, col=P.age(max(0, age-.15)), rope=.017, turns=6)
+    cover.bundle(m, [spin(a)*(r+.10)+Z*.07 for a in A], collar, P.fibre, tie=.62, sides=8, seed=seed, col=P.age(max(0, age-.15)), rope=0)
+    from fittings import ring_ties
+    ring_ties(m, P, r+.10, .07, collar*1.02, 7, seed, turns=5)
     T = [0., .35, .8, 1.]
     G = np.array([[spin(a)*r*(1+.04*math.sin(3*a+4*t))-Z*(DECK+deep)*t for a in A] for t in T])
     UV = np.array([[((DECK+deep)*t/2, P.fibre.v("reed", .05+.9*abs((i*.5) % 2-1))) for i in range(17)] for t in T])
@@ -260,6 +262,7 @@ def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17,
         for k in range(depth+1):
             cover.bundle(m, [spin(a)*(l/2+.12-.10*k)+Z*(RAFT-.14-.30*k) for a in A], .21, P.fibre, tie=.8, sides=7, seed=seed+k, col=P.age(age+.16*k)*(1-.22*k), rope=.018)
         fray(m, P, [spin(a)*(l/2+.02) for a in A], [spin(a) for a in A], .14, seed, .40)
+        fray(m, P, [spin(a)*(l/2+.10) for a in A], [spin(a) for a in A], .16, seed+5, .85, .78, weed=False)          # and this year's ends, still gold
         low = [spin(a)*(l/2-.05)-Z*.42 for a in A[:-1]]
         m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]))) for p in low[::-1]], .2)
         for b0, b1 in zip(A, A[1:]):                        # the roll round its edge bears a foot
@@ -382,7 +385,7 @@ def tide(m, P, z=.24, k=(.40, .46, .30)):
     return m
 
 
-def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True):
+def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True, age=(.2, .8)):
     """Loose ends of old reed that trail from an edge into the water, and weed in them. ring: points along the edge; out: the way it looks at each."""
     g = np.random.default_rng(seed+71)
     R, O = np.asarray(ring, float), np.asarray(out, float)
@@ -509,7 +512,9 @@ def moor(P, depth=3., h=1.3, seed=0, to=None, lamp=False):
     m, g = Mesh(), np.random.default_rng(seed)
     d = g.uniform(-.05, .05, 2)*(depth+h)
     works.pole(m, V(-d[0], -d[1], -depth), V(d[0]*.4, d[1]*.4, h), .095, P.wood, seed=seed, sides=7, tide=.15)
-    craft.bind(m, V(d[0]*.2, d[1]*.2, h*.62), Z, .092, 5, P.fibre, .020)
+    craft.bind(m, V(d[0]*.2, d[1]*.2, h*.62), Z, .092, 7, P.fibre, .020)
+    from things import weed_post
+    weed_post(m, P, (0, 0), .100, .16, seed, n=8)
     if to is not None:
         craft.rope(m, craft.sag(V(d[0]*.2, d[1]*.2, h*.60), np.asarray(to, float), .30, 8), .020, P.fibre, sides=5)
     m.solid((0, 0, 0), (.2, .2, 2*h))

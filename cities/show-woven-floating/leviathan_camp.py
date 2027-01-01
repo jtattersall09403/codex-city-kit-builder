@@ -167,6 +167,11 @@ def build():
         foot_.grid(P.earth, np.array(K), np.array([[(b_/8*e_*3+i*.3, h_*e_*.7) for b_ in range(9)] for h_ in range(5)]), np.array([[np.array((.50, .54, .56))*g.uniform(.55, .95)*(.55+.12*h_)*(np.array((.7, 1., .55)) if h_ > 2 and i % 3 else 1) for _ in range(9)] for h_ in range(5)]), True)
     sc.put("BankFoot", foot_, (0, 0, 0), 0., "stones at the bank's foot", big=True)
     sc.put("FalseBank", bank, (0, -.4, .34), 0., "a river bank of turf over wattle, with a gallery behind it and slits to shoot by", big=True)
+    path_b = W.Path([(*p, 0) for p in np.array(B[::-1], float)], 4.6, 2.35, bays=8)
+    Sb, ob = path_b.skin("slope")
+    blades = mesh.Mesh()
+    TH.grass(blades, P, lambda u, t: Sb(u, .06+.90*t)+np.asarray(ob(u, .06+.90*t))*.10, lambda u, t: ob(u, .06+.90*t), 330, 3, keep=lambda u, t: all(abs(u-q) > .03 or abs(t-.62) > .12 for q in (.20, .44, .68, .86)))
+    sc.put("BankGrass", blades, (0, -.4, .34), 0., "the grass that has grown on it", big=True)
     # ---- the hunters' huts
     h = np.array([10.6, 2.9, .48])
     ha = 3.5
@@ -505,7 +510,7 @@ def hut_room():
     for i, (x, y, a, w_, d_) in enumerate(((-.05, .10, .12, 1.4, .9), (.30, -.85, 1.35, 1.0, .75), (-.70, -.45, -.5, .9, .7))):
         W.torn_mat(m, P, (x, y), a, w_, d_, .012+.006*i, 3+i, (.8, .62, .72)[i])
     for i, (x, y, a, w_, d_) in enumerate(((-.35, -.30, .5, 1.1, .8), (.55, .05, 1.9, .9, .7), (.15, .85, .2, 1.2, .6))):
-        L_.floor_rag(m, P, (x, y), a, w_, d_, .014+.002*i, 31+i, (.50, .62, .42)[i])
+        L_.floor_rag(m, P, (x, y), a, w_, d_, .014+.002*i, 31+i, (.30, .38, .25)[i])
     W.rafters(m, P, W.Turn(2.06, 2.66, "hump"), 1.72, 2.50, 9, 4)
     r = Room("HuntersHutRoom", "Two hunters' hut", m, (1.6, 1.6), 2.6, "two hunters", "home", "two brothers sleep here with their bows and what they killed this week", "leviathan-camp")
     r.door("hunters-hut", *ends[0], "LeafSkin", "out to the camp")

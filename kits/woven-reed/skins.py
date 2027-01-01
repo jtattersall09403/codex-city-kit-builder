@@ -39,8 +39,8 @@ def smoked(z, top, k=.5):
     return 1-k*min(1., max(0., z/top-.45)/.55)**1.3
 
 
-def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=True, soot=.5, foot=0., mirror=False, flood=0., row="reed"):
-    """flood: how high the river comes each year; below it the reed is grey with dried mud, and a brown line is left along it.
+def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=True, soot=.5, foot=0., mirror=False, flood=0., row="reed", ragged=.10):
+    """ragged: how many of its ties have loose ends hanging over them, 0 to 1. flood: how high the river comes each year; below it the reed is grey with dried mud, and a brown line is left along it.
     mirror: the surface runs from foot to foot over a roof, so both its ends are damp."""
     F, g = P.fibre, np.random.default_rng(seed+5)
     U, a, T, b = _measure(S)
@@ -65,7 +65,7 @@ def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=
         q = us[i]+(us[i+1]-us[i])*X
         k = proud*g.uniform(.75, 1.25)
         r = g.random()
-        tone = P.age(max(0, age-.3) if r < .10 else min(1, age+.28) if r > .84 else age)*g.uniform(.62, .98)*(V(.94, .86, .78) if row == "reed" else V(.82, .60, .40))
+        tone = P.age(max(0, age-.3) if r < .10 else min(1, age+.28) if r > .84 else age)*g.uniform(.62, .98)*(V(.90, .86, .82) if row == "reed" else V(.82, .60, .40))
         W = [[np.asarray(S(u, t), float)+np.asarray(out(us[i]*.5+us[i+1]*.5, t), float)*(k*d*(1-.16*(j % 2))) for u, d in zip(q, D)] for j, t in enumerate(ts)]
         c = [[tone*e*((wet(p[2]-foot, p[0], p[1]) if damp else 1.)*smoked(p[2]-foot, H, soot)) for p, e in zip(row, C)] for row in W]
         if flood:
@@ -75,6 +75,12 @@ def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=
         W = np.array(W)
         o = np.asarray(out((us[i]+us[i+1])/2, ts[1]), float)
         m.grid(F.mat, W, np.array(UV), np.array(c), True, flip=bool(np.cross(W[1, 2]-W[1, 1], W[2, 1]-W[1, 1]) @ o < 0))
+        for j in range(1, len(ts)-1):                        # where its straw was cut and tied in again the ends hang out over the tie
+            if g.random() < ragged:
+                e = W[j, 1]*.5+W[j, 2]*.5+o*.006
+                x_, d = unit(W[j, 2]-W[j, 1]), unit(W[j-1, 1]-W[j, 1])
+                w_ = wide*g.uniform(.45, .75)
+                cover.fringe(m, e-x_*w_, e+x_*w_, d+o*g.uniform(.02, .16)+x_*g.uniform(-.18, .18), g.uniform(.24, .52), o, F, np.asarray(c[j][1])*g.uniform(.75, 1.35), g, lift=.008)
         if g.random() < .5:                                 # a stalk or two that has sprung from the wall, still held at one end
             for _ in range(int(g.integers(1, 3))):
                 j = int(g.integers(1, len(ts)-1))
@@ -169,7 +175,7 @@ def _hides(L, H, size, seed, shape=None):
     return out
 
 
-def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pucker=.016, mat=None, col=None, thread=.62, lap=.018):
+def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pucker=.016, mat=None, col=None, thread=.62, lap=.018, grow=1.):
     """Pieces of hide, each a shapely polygon in metres, sewn along their edges. at(x, y): the point; way(x, y): the way it looks. col(x, y, p): a further shade."""
     from shapely import box, constrained_delaunay_triangles, get_parts, points as pts, distance, contains
     g = np.random.default_rng(seed+61)
@@ -215,12 +221,12 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
             key = (round(p[0]/pitch*1.1), round(p[1]/pitch*1.1))
             if key in done or np.linalg.norm(r-p) < 1e-4 or g.random() < .05:
                 continue
-            if len(near.query(Point(p), 'dwithin', .02)) < 2:          # an outer edge is sewn to nothing
+            if len(near.query(Point(p), 'dwithin', .02 if grow == 1 else .11)) < 2:          # an outer edge is sewn to nothing
                 continue
             done.add(key)
             f = (r-p)/np.linalg.norm(r-p)
-            c = V(-f[1], f[0])*g.uniform(.020, .031)+f*g.uniform(.006, .016)          # every stitch leans the same way, as a hand sews
-            a, b, w = p-c, p+c, f*.0052
+            c = V(-f[1], f[0])*g.uniform(.020, .031)*grow+f*g.uniform(.006, .016)*grow          # every stitch leans the same way, as a hand sews
+            a, b, w = p-c, p+c, f*.0052*grow
             n = unit(np.asarray(way(*p), float))
             E = [np.asarray(at(*v), float)+n*(lap+h) for v, h in ((a-w, .001), (a+w, .001), (b+w, .001), (b-w, .001))]
             M = [np.asarray(at(*(p+k*w*1.1)), float)+n*(lap+.016) for k in (-1, 1)]

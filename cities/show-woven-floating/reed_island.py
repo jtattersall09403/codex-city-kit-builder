@@ -98,7 +98,7 @@ def build():
     link(sc, "BridgeEast", cook, co[:2], home, ho[:2], 23)
     for i, (x, y, a, k) in enumerate(((-15.6, -4.2, 1.42, 0), (-13.0, 7.4, .95, 1), (-18.4, 1.6, 1.36, 0), (24.6, 2.4, .5, 1), (-1.6, -18.4, .12, 0), (-11.4, -16.6, .42, 1))):
         l = (5.0, 3.8)[k]
-        sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k, greens=k == 1) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed")
+        sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k, greens=True) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed")
         for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=.42, kind="rice", high=.72, z=.16):
             if k == 1:
                 break
@@ -187,7 +187,7 @@ def link(sc, name, a, ca, b, cb, seed):
 # ---------------------------------------------------------------------------------------------- the moot hall
 def moot_room():
     w = (0, 2.7)
-    m = W.run_inside(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "lattice"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.4167, age=.16, seed=4, wells=[w])
+    m = W.run_inside(P, HALL["points"], HALL["w"], HALL["h"], skin="woven", ends=("door", "lattice"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.4167, age=.16, seed=4, wells=[w])
     r = Room("MootRoom", "The moot hall", m, (2.70, 5.9), 4.3, "the raft-masters", "hall", "the tribe meets here round one hearth and one well; the oldest raft-master sits at the far end", "reed-island")
     r.door("moot-hall", (0, -5.90), -TAU/4, "LeafMat", "out to the island")
     hy = -12*(.5-.4167)

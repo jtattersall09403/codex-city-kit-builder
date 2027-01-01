@@ -22,7 +22,7 @@ DYED = cloth.Cloth(cells=dict(red=((132, 44, 34), (206, 164, 92), "fringe:stripe
 
 
 def _straw():                                  # the straw of the thatch laid stem by stem over its row, its loose ends as thin (docs/solved-materials.md)
-    L = fibre.Fibre(straw=(252, 212, 128), cane=(214, 174, 106), rope=(142, 114, 74), dark=(58, 44, 28), dye=(150, 108, 58), age=.10, weave="twill", strand=.019, seed=4)
+    L = fibre.Fibre(straw=(232, 202, 144), cane=(190, 160, 114), rope=(134, 112, 80), dark=(50, 40, 28), dye=(168, 130, 84), age=.16, weave="twill", strand=.019, seed=4)
     c, h, s, m, a = fibre.sheet(L, 2048)
     strand.shag(c, h, s, a, L.straw, hem=strand.FINE)
     strand.reeds(c, h, s, L.cane, seed=4, stain=.8)
@@ -41,15 +41,15 @@ PAINT = {
     WOOD: lambda: _five(wood.timber(wood.Wood(base=(112, 86, 60), grey=.42, tool="hewn", rings=95, checks=.8, joints=False, seed=4), 2048)),
     SKIN: lambda: _five(hide.hide(hide.Hide(seed=2), 2048)),
     LIT: lambda: hide.panels(hide.Hide(base=(196, 142, 84), smoke=.75, seed=3, sewn=5., tall=2.5, lamp=(240, 140, 40), power=.33)),
-    EARTH: lambda: _five(plaster.plaster(plaster.Plaster(base=(150, 112, 78), under=(118, 86, 58), beneath="mud", beneathcolour=(112, 84, 58), joint=(84, 62, 42), grain="clay_plaster", trowel=.2, relief=.003, flaked=.04, fallen=.0, cracks=.6, runs=0, damp=0, drift=.10, seed=4), 1024)),
+    EARTH: lambda: _five(plaster.plaster(plaster.Plaster(base=(150, 112, 78), under=(118, 86, 58), beneath="mud", beneathcolour=(112, 84, 58), joint=(84, 62, 42), grain="clay_plaster", trowel=.2, relief=.003, flaked=.05, fallen=.0, cracks=1.1, runs=0, damp=0, drift=.10, seed=4), 1024)),
     TURF: lambda: cliff.cover(4),
     METAL: lambda: _five(metal.pair(metal.BRONZE, metal.IRON)),
     PANE: lambda: _lit(glass.window(glass.Window(pattern="slat", panes=(7, 3), tints=(((214, 158, 84), 1.),), lead=(74, 56, 36), clear=.3, tilt=.1, even=.7, dirt=.35, seed=4))),
     CLOTH: lambda: cloth.cloth(DYED),
     GOODS: lambda: _five(goods.goods(WARES)),
     SOFT: lambda: soft.soft(soft.Soft(wool=(158, 138, 104), a=((128, 48, 34), (44, 88, 92), (70, 48, 36)), b=((38, 82, 92), (176, 122, 52), (118, 46, 34)), skin=((120, 92, 66), (56, 40, 30), (200, 178, 144)), seed=6)),
-    STRAW: lambda: strewn.strewn(strewn.Strewn(seed=3)),
-    PAINTED: lambda: painted.painted(painted.Painted(seed=4)),
+    STRAW: lambda: strewn.strewn(strewn.Strewn(straw=((168, 142, 94), (140, 114, 74), (110, 88, 56), (84, 66, 44), (186, 164, 116)), long=2.6, stem=(4.2, 10.), many=.55, seed=3)),
+    PAINTED: lambda: painted.painted(painted.Painted(flaked=.13, seed=4)),
     HUNG: lambda: hung.hung(hung.Hung(seed=4)),
     WICKER: lambda: _five(root.wicker(seed=144)),
     MUD: lambda: soil.trodden(base=(92, 74, 55), dark=(56, 44, 33), pale=(116, 96, 70))[:4]+(None,),

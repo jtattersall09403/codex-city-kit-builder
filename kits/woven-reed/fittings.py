@@ -119,7 +119,11 @@ def bench(P, l=2.0, w=.46, h=.42, seed=0, age=.15):
 def log_seat(P, l=1.9, r=.21, seed=0, age=.1):
     """The seat of a hall: one great bundle of reed, as thick as a thigh is long, bound hand by hand and laid on two chocks. Along x; sit at 2r."""
     m = Mesh()
-    cover.bundle(m, [V(-l/2, 0, r+.03), V(0, 0, r+.025), V(l/2, 0, r+.03)], r, P.fibre, tie=.40, sides=14, seed=seed, col=P.age(age), rope=.022, brush=(True, True), pinch=.90, row="reed")
+    cover.bundle(m, [V(-l/2, 0, r+.03), V(0, 0, r+.025), V(l/2, 0, r+.03)], r, P.fibre, tie=.46, sides=14, seed=seed, col=P.age(age), rope=.022, turns=4, pinch=.92, row="reed")
+    for s in (-1, 1):                                       # its cut ends: reed wound in on itself
+        c_ = V(s*(l/2+.012), 0, r+.03)
+        m.poly(P.fibre.mat, [c_+V(0, math.cos(a)*s, math.sin(a))*r*.97 for a in np.linspace(0, TAU, 15)[:-1]], [(.3+.1*math.cos(a), P.fibre.v("cane", .5+.3*math.sin(a))) for a in np.linspace(0, TAU, 15)[:-1]], P.age(.4)*.30)
+        craft.rope(m, [c_+V(s*.008, math.cos(a)*s, math.sin(a))*V(1, r*.95*a/(4*TAU), r*.95*a/(4*TAU)) for a in np.linspace(1.2, 4*TAU, 54)], .024, P.fibre, "braid", sides=4, col=P.age(.2)*.9, tail=False)
     g = np.random.default_rng(seed+3)
     for i in range(round(l*9)):                             # stalks that have sprung from it
         a, x = g.uniform(.2, math.pi-.2), g.uniform(-l*.46, l*.46)
@@ -149,15 +153,17 @@ def low_table(P, l=1.5, w=.80, h=.34, seed=0, round=False):
     if round:
         cover.bundle(m, [V(0, 0, 0), V(0, 0, h-.04)], w*.30, P.fibre, tie=.22, sides=14, seed=seed, col=P.age(.2), rope=.014)
         ring = [spin(a)*w/2+Z*(h-.035) for a in np.linspace(0, TAU, 25)]
-        cover.bundle(m, ring, .035, P.fibre, tie=.34, sides=6, seed=seed, col=P.age(.1), rope=.0085, turns=5)
+        cover.bundle(m, ring, .040, P.fibre, tie=.34, sides=7, seed=seed, col=P.age(.1), rope=0)
+        for a in np.arange(7)*TAU/7+.3:                     # lashed down hand by hand
+            craft.bind(m, spin(a)*w/2+Z*(h-.035), spin(a+TAU/4), .043, 4, P.fibre, .0085, 8)
         for z, s in ((h, 1), (h-.05, -1)):
             q = [spin(a)*w/2*.97+Z*z for a in np.linspace(0, TAU, 24, endpoint=False)]
             q = q if s > 0 else q[::-1]
             m.poly(P.fibre.mat, q, [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/w*.9)) for p in q], P.age(.3)*(.30 if s > 0 else .4))
-        R_, y, g = w/2-.02, -w/2+.02, np.random.default_rng(seed+3)                # split cane side by side over it, each of its own length and tone, and a lashed rim
+        R_, y, g = w/2-.004, -w/2+.010, np.random.default_rng(seed+3)                # split cane side by side over it, each of its own length and tone, and a lashed rim
         while y < R_:
             b = g.uniform(.030, .044)
-            x = math.sqrt(max(0, R_*R_-max(abs(y), abs(min(R_, y+b)))**2))-.005
+            x = math.sqrt(max(0, R_*R_-min(abs(y), abs(min(R_, y+b)))**2))-.012
             if x > .05:
                 craft.member(m, (-x, y+b/2, h+.006+g.uniform(0, .004)), (x, y+b/2+g.normal(0, .003), h+.006+g.uniform(0, .004)), b*.90, .016, P.fibre, "bark", end="bark", arris=.004, col=P.age(.1)*g.uniform(.55, 1.05))
             y += b
@@ -312,6 +318,13 @@ def round_stair(P, r0, wide=.95, h=2.8, a0=0., turn=2.0, seed=0, radius=None, ra
     return m, A[-1]+turn/n*.5
 
 
+def ring_ties(m, P, r, z, thick, n, seed=0, rope=.016, turns=6):
+    """Lashings round a bundle that runs in a ring of radius r at height z: cover.bundle ties none where its path has more bends than ties."""
+    for i in range(n):
+        a = (i+.15*math.sin(i*2.3+seed))*TAU/n
+        craft.bind(m, spin(a)*r+Z*z, spin(a+TAU/4), thick, turns, P.fibre, rope, 9, col=.9)
+
+
 def ledge(P, R, r, z=0., seed=0, gap=None, boards=True):
     """The dry floor round open water in a round room: canes on a ring of short piles, a bound lip, its underside dark. R the wall, r the water's edge."""
     m = Mesh()
@@ -326,7 +339,8 @@ def ledge(P, R, r, z=0., seed=0, gap=None, boards=True):
         k = max(1, round((R-r)/F.tall("reed")))
         G = np.array([[spin(a)*(r+(R+.05-r)*j/k)+Z*(z-(0 if s > 0 else .10)) for a in A] for j in range(k+1)])
         m.grid(F.mat, G, np.array([[(a*R/2, F.v("reed", .06 if j % 2 else .94)) for a in A] for j in range(k+1)]), P.age(.3)*c, True, flip=s > 0)
-    cover.bundle(m, [spin(a)*(r+.02)+Z*(z-.03) for a in A], .12, F, tie=.72, sides=8, seed=seed, col=P.age(.2), rope=.017, turns=6)
+    cover.bundle(m, [spin(a)*(r+.02)+Z*(z-.03) for a in A], .12, F, tie=.72, sides=8, seed=seed, col=P.age(.2), rope=0)
+    ring_ties(m, P, r+.02, z-.03, .122, max(7, round(TAU*r/.75)), seed)
     for i in range(0, n, 2):
         _pole(m, P, spin(A[i])*(r+.10)+Z*(z-2.6), spin(A[i])*(r+.08)+Z*(z-.10), .075, seed+i, tide=z-.35)
     for a, b in zip(A, A[1:]):
@@ -468,8 +482,14 @@ def lamp(P, hang="rope", drop=.5, seed=0, s=.8):
 def float_lamp(P, seed=0):
     """A lamp on a raft a hand wide, moored low on the water: z = 0 is the water."""
     m = Mesh()
-    for y in (-.19, 0, .19):
-        cover.bundle(m, [V(-.42, y, .04), V(.42, y, .04)], .105, P.fibre, tie=.35, sides=6, seed=seed+int(y*10), col=P.age(.6)*.42, rope=.012, brush=(True, True))
+    for r_, z_, t_ in ((.40, .05, .105), (.23, .07, .085)):   # a ring of bound reed, another in it
+        cover.bundle(m, [spin(a)*r_+Z*z_ for a in np.linspace(0, TAU, 13)], t_, P.fibre, tie=.35, sides=7, seed=seed, col=P.age(.45)*.72, rope=0)
+        ring_ties(m, P, r_, z_, t_*1.03, 7, seed, .011, 3)
+    m.poly(P.fibre.mat, [spin(a)*.20+Z*.10 for a in np.linspace(0, TAU, 9)[:-1]], None, P.age(.5)*.3)
+    for i in range(14):                                     # its loose ends trail
+        a, g_ = i*TAU/14, .10+.05*(i % 3)
+        o, t = spin(a), spin(a+TAU/4)*.07
+        cover.fringe(m, o*.47-t+Z*.07, o*.47+t+Z*.07, unit(o*.6-Z), g_+.12, o+Z*.3, P.fibre, P.age(.3)*.7)
     for a in range(4):
         q = spin(a*TAU/4+TAU/8)
         _pole(m, P, q*.21+Z*.06, q*.05+Z*.92, .018, a, sides=5)

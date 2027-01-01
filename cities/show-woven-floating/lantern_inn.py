@@ -65,10 +65,12 @@ def build():
     sc.put("NetDry", F.net(P, 2.6, 1.7, 5), (4.6, -15.35, .60), .0, "a net hung to dry")
     g_m = mesh.Mesh()
     for x_ in (-1.12, 1.12):
-        TH.moss_on(g_m, P, [(x_, -21.0, .57), (x_, -7.2, .57)], 54, 9+int(x_*3))
+        TH.moss_on(g_m, P, [(x_, -21.0, .57), (x_, -7.2, .57)], 78, 9+int(x_*3))
     for y_ in (-15.7, -12.7):
         TH.moss_on(g_m, P, [(1.3, y_, .57), (7.3, y_, .57)], 24, 30+int(y_))
     TH.moss_on(g_m, P, [np.array([7.22*math.cos(q), 7.22*math.sin(q), .30]) for q in np.linspace(0, TAU, 40)], 110, 5, (.12, .30))
+    for k_ in ("Landing", "LandingWide"):
+        TH.weed_piles(g_m, P, sc.models[k_], 70)
     sc.put("Moss", g_m, (0, 0, 0), 0., "weed that hangs along the landing and the raft")
     sc.put("InnSign", inn_sign(P), spin(look) @ np.array([L["r"]+1.30, -1.72, 0])+[0, 0, RAFT], look, "the sign of an inn: a bush of straw and a great cup")
     for i, (x, y, a) in enumerate(((-2.3, -6.1, .2), (3.6, -5.1, 1.3))):          # where guests drink of an evening
@@ -384,7 +386,7 @@ def hull_store():
     for i, (u, s_, w_, h_) in enumerate(((.20, .80, .085, .10), (.44, .86, .075, .08), (.30, .17, .09, .11), (.62, .24, .07, .09), (.72, .78, .08, .10))):          # sacking tarred over the leaks
         cover.skin(m, lambda a, b, u=u, s_=s_, w_=w_, h_=h_: S_(u+(a-.5)*w_*(1-.12*math.sin(b*9+i)**2), s_+(b-.5)*h_*(1-.10*math.sin(a*11)**2)), P.fibre, "mat", lambda a, b, u=u, s_=s_: -np.asarray(out_(u, s_)), wide=.22, high=.2, col=lambda a, b: P.age(.7)*(.50+.22*math.sin(a*7+b*5)), off=.034, seed=i)
     for i, (u, s_, w_, h_) in enumerate(((.33, .70, .10, .09), (.56, .80, .08, .12), (.14, .26, .08, .10), (.50, .20, .10, .08), (.86, .72, .07, .10))):          # and rags of sack nailed over others
-        L_.rag(m, P, lambda a, b, u=u, s_=s_, w_=w_, h_=h_: S_(u+(a-.5)*w_, s_+(b-.5)*h_), lambda a, b, u=u, s_=s_: -np.asarray(out_(u, s_)), 60+i, .5, off=.045)
+        L_.rag(m, P, lambda a, b, u=u, s_=s_, w_=w_, h_=h_: S_(u+(a-.5)*w_, s_+(b-.5)*h_), lambda a, b, u=u, s_=s_: -np.asarray(out_(u, s_)), 60+i, .26, off=.045)
     m.add(wares.crate("roots", P.wood, P.goods, .92, .64, .56, 3), (-2.75, -1.50, 0), .05, tint=.55)
     m.add(wares.barrel("rice", P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .29, 2), (-3.52, -1.38, 0), .4, tint=.55)
     L_.swag(m, P, (-3.2, -1.16, .72), (-2.3, -1.16, .72), .5, .3, 9, floats=False)

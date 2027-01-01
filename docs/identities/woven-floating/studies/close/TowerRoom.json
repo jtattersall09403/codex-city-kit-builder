@@ -5,181 +5,181 @@
   "book-bells-5.jpg"
  ],
  "renders_sha": [
-  "26eaddc601a112f8fabd90361e3c60d053bb149361be6360656bd03d9822e000"
+  "0d96a87076095bf1f05a31abb2087acf69ea311ce5299a90ab836da0fdbe8214"
  ],
  "whole": {
-  "says": "The same room in equal light: oval windows, painted screen, bench, diamond mat, hung shelf, pegged line. The study's reed walls are finer, with nodes, stains and a patch; ours are fat smooth rods and a little barer.",
-  "score": 93
+  "says": "equally furnished and coherent; ours reed wall is coarser and smeared, post lashings are weaker, hides flatter",
+  "score": 92
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Reed-bound window on the left wall with bars, the screen's top rail with ties, a lashed post",
+   "shows": "oval window with lashed reed-bundle frame, lattice, screen rail, lashed post",
    "ours": [
-    0.4,
-    0.4,
-    3.2,
+    0,
+    0,
+    2.9,
     3.3
    ],
    "render": 1,
-   "there": "Oval bound window, screen rail with ties, hanging herb bunches, post",
-   "says": "Window, rail and ties are equal; the herbs add fullness. The post's rope lashing is weaker.",
-   "score": 96
+   "there": "oval lashed window, lattice, screen rail, hanging herb bunches",
+   "says": "as rich; herbs add fullness though they hide much of the window",
+   "score": 97
   },
   {
    "square": "A2",
-   "shows": "Rope-hung shelf with books, scrolls, herbs and pots; reed wall with a cane rail",
+   "shows": "rope-hung shelf with books, scrolls, pots, herbs, horizontal batten",
    "ours": [
-    2.9,
+    3,
     1,
-    5.3,
+    5.2,
     3.2
    ],
    "render": 1,
-   "there": "Rope-hung cane shelf with a candle and a white spool-shaped thing, rail, reed wall",
-   "says": "Books and pots not counted. Ours has a smooth blank white scroll that reads untextured, and coarser, evener reeds than the study's.",
+   "there": "rope-hung shelf with candle and white scroll, battens",
+   "says": "loose books and pots not counted; ours shelf is a thin cane rail, not a worn plank, ropes plain with no knots at the top",
    "score": 90
   },
   {
    "square": "A3",
-   "shows": "Oval lattice window in a bound reed frame, post and rail",
+   "shows": "oval window with lashed frame and lattice, post, batten",
    "ours": [
     5.6,
     0.6,
-    8,
+    7.9,
     3.4
    ],
    "render": 1,
-   "there": "Oval lattice window in a bound frame, rail, reed wall",
-   "says": "Frame, ties and lattice are equal.",
-   "score": 97
+   "there": "oval lashed window with lattice and battens",
+   "says": "equal in form, lashing, lattice and depth",
+   "score": 98
   },
   {
    "square": "A4",
-   "shows": "Line with wooden pegs holding painted and blank sheets, lashed post and rails",
+   "shows": "lashed post and battens, line with pegged painted hide and parchments",
    "ours": [
     7.6,
-    0.6,
+    0.8,
     10,
-    3.8
+    4
    ],
    "render": 1,
-   "there": "Line with pegs holding three hides, post behind",
-   "says": "Line and pegs are as good. The hides are flat with straight polygon edges, and the post's lashing is mostly hidden. Reeds coarser.",
-   "score": 91
+   "there": "three hides pegged on a line, reed wall",
+   "says": "study richer: painted coloured piece and torn worn edges, lashed post; ours hides are flat straight-edged polygons with one repeated dash pattern",
+   "score": 80
   },
   {
    "square": "B1",
-   "shows": "Painted triangle screen and a lashed post with a pegged block",
+   "shows": "painted triangle screen on frame, lashed post",
    "ours": [
-    1.6,
-    3.1,
-    3.5,
-    6.7
+    0,
+    2.8,
+    3.2,
+    6
    ],
    "render": 1,
-   "there": "Painted triangle screen, lashed post, bench end with a rolled mat",
-   "says": "Screen is equal; the post joint is a little plainer.",
-   "score": 96
+   "there": "painted triangle screen on pole frame",
+   "says": "equal in colour, seams, material and frame",
+   "score": 98
   },
   {
    "square": "B2",
-   "shows": "Woven-topped bench under the shelf, a sewn sacking patch on the reed wall",
+   "shows": "reed wall, patch of woven cloth lashed on, bench with diamond mat",
    "ours": [
     2.9,
-    3.2,
-    5.4,
-    6.8
+    3,
+    5.5,
+    6.6
    ],
    "render": 1,
-   "there": "Bench with a woven top and a striped blanket, rolled mat, post, rail, reed wall",
-   "says": "Bench and blanket are rich. The sewn sacking patch is gone and the wall has no stains or nodes; its rods are fat and even.",
-   "score": 91
+   "there": "reed wall, bench with diamond mat, folded striped blanket",
+   "says": "study has the lashed woven patch on the wall; ours blanket adds, wall canes coarser",
+   "score": 94
   },
   {
    "square": "B3",
-   "shows": "Slanted scribe's desk with open book, lit oil lamp, pot, quill; reed wall",
+   "shows": "writing desk with open book, lamp, scroll",
    "ours": [
-    7,
-    4.6,
-    9.7,
-    7.9
+    7.1,
+    5.6,
+    9.6,
+    8.6
    ],
    "render": 1,
-   "there": "Trestle table with mugs and a book against the reed wall",
-   "says": "Loose things not counted. The table is well worn but is a plain trestle, without the desk's slanted top and framed joinery; wall coarser.",
-   "score": 93
+   "there": "cross-legged plank table with cups and a mat",
+   "says": "table as well made and worn; loose things not counted",
+   "score": 96
   },
   {
    "square": "B4",
-   "shows": "Reed wall with a lashed post and cane rails",
+   "shows": "reed wall, lashed post, battens",
    "ours": [
-    7.9,
-    3.2,
+    7.5,
+    2.5,
     10,
-    6.2
+    6
    ],
    "render": 1,
-   "there": "Reed wall, lashed post, cane rail, hides above",
-   "says": "The study's thin reeds have nodes and uneven lines; ours are thick half-round rods, repeated, with a smeared post texture.",
-   "score": 88
+   "there": "reed wall, post, battens, knot",
+   "says": "study richer: crisp fine canes and rope lashing with pegs; ours canes are blurred streaks and the lashing is a lumpy blob",
+   "score": 84
   },
   {
    "square": "C1",
-   "shows": "Foot of the painted screen and the end of the bench with its legs",
+   "shows": "screen foot and bench leg, floor mat",
    "ours": [
-    1.8,
-    5.6,
-    3.8,
-    9.3
+    0,
+    6,
+    3.4,
+    9.6
    ],
    "render": 1,
-   "there": "Foot of the painted screen, bench end, mat, straw",
-   "says": "As rich as the study.",
-   "score": 97
+   "there": "screen foot, pole, mat edge, straw",
+   "says": "equal in material, frame ties and wear",
+   "score": 98
   },
   {
    "square": "C2",
-   "shows": "Bench front, patterned floor mat, bound rim of the hatch with a lantern below",
+   "shows": "bench with diamond mat, hatch rim of lashed reed with ladder and lantern below, floor mat",
    "ours": [
-    3,
-    5.6,
-    7,
-    8.3
+    5,
+    5.8,
+    7.2,
+    8.2
    ],
    "render": 1,
-   "there": "Bench front, diamond mat, bound round hatch lid with a bar",
-   "says": "Mat and bench are equal. The lid's rim is faceted; the way down is shut on purpose.",
+   "there": "closed lashed reed hatch lid on the mat",
+   "says": "as rich reed work and lashing; ladder and way down left out on purpose",
    "score": 96
   },
   {
    "square": "C3",
-   "shows": "Floor mat with its diamond weave, hatch rim, scroll basket, paint spots",
+   "shows": "woven diamond floor mat, basket of scrolls, desk legs",
    "ours": [
-    3.6,
-    7,
-    6.8,
-    10
+    3,
+    6.6,
+    6,
+    9.6
    ],
    "render": 1,
-   "there": "Diamond mat, edge of the hatch lid, coloured spots",
-   "says": "Weave is equal. The paint spots read as scattered flat petals.",
-   "score": 95
+   "there": "diamond woven mat, coloured paint spots",
+   "says": "near equal; study mat has a bound rounded border, ours spots are flat faceted chips",
+   "score": 94
   },
   {
    "square": "C4",
-   "shows": "Lidded woven basket, paint pots, brushes, rag on the cane floor edge; wall foot",
+   "shows": "pots, brushes, cloth, lidded basket on reed floor by wall",
    "ours": [
-    6.9,
     6.8,
-    9.2,
-    9.8
+    7,
+    9.4,
+    10
    ],
    "render": 1,
-   "there": "Lidded woven basket on the mat, table legs, straw, wall foot",
-   "says": "The basket is equal; pots, brushes and rag not counted.",
-   "score": 97
+   "there": "lidded basket, table legs, mat and plank floor, straw",
+   "says": "pots and brushes not counted; ours straw is thin scratch lines and the mat edge fades without a border",
+   "score": 92
   }
  ],
- "whole_sha": "df69563bc5a73f916a7b263c8aa94b5127e4aeaacfbc7376d08e3e7f46bd68f2"
+ "whole_sha": "e6ee8ccfe57587e2703554e5a487cceb0dc35c8df29eb2383aaa62c6b166dd76"
 }

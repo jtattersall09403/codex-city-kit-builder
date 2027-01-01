@@ -92,7 +92,7 @@ def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0, wall=False):
         for poly, k in _pattern(pattern, max(3, bays), g):
             e = np.array([(np.interp(u, U, a), np.interp(t, T, b)) for u, t in poly])
             e = [p+(q-p)*f for p, q in zip(e, np.roll(e, -1, 0)) for f in np.linspace(0, 1, max(2, round(np.linalg.norm(q-p)/.45)+1))[:-1]]
-            q = Polygon([(p[0]+.03*math.sin(p[1]*5+seed), p[1]) for p in e]).buffer(-.022, join_style="mitre")
+            q = Polygon([(p[0]+.03*math.sin(p[1]*5+seed), p[1]) for p in e]).buffer(-.034, join_style="mitre")
             if q.geom_type != "Polygon" or q.is_empty:
                 continue
             c_, r_ = np.array(q.centroid.coords[0]), g.uniform(.35, 1.2)*(1 if (k+len(Q)) % 2 else -1)          # and most are two hides, joined on a slant
@@ -108,7 +108,7 @@ def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0, wall=False):
             w = Polygon([(x+r*k_*math.cos(q), y+1.2*r*k_*math.sin(q)) for q, k_ in zip(np.linspace(0, TAU, 9)[:-1], g.uniform(.65, 1.15, 8))]).buffer(0)
             Q, tones = [*[q-w for q in Q], w], [*tones, V(.80, .66, .48)*g.uniform(.8, 1.1)]
         flat = [(p, c) for q, c in zip(Q, tones) for p in getattr(q, "geoms", [q]) if p.geom_type == "Polygon" and p.area > .01]
-        K.sewn(m, P, lambda x, y: S(u_(x), t_(y)), lambda x, y: out(u_(x), t_(y)), [p for p, _ in flat], [c for _, c in flat], seed, .42, .16, .60, .022, thread=.85,
+        K.sewn(m, P, lambda x, y: S(u_(x), t_(y)), lambda x, y: out(u_(x), t_(y)), [p for p, _ in flat], [c for _, c in flat], seed, .42, .24, .60, .022, thread=.34, grow=2.1,
                col=lambda x, y, p: _worn(u_(x), y/H, seed, .22), lap=.030)
         return
     for i, (poly, k) in enumerate(_pattern(pattern, max(3, bays), g)):

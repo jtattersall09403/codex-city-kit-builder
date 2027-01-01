@@ -201,7 +201,10 @@ def rib(m, P, line, r=.07, kind=None, seed=0, age=.2, feet=.25, dim=1.):
     """What holds a skin up or down, along a line: a bundle of reed, a bent pole, a bone."""
     kind, L = kind or P.rib, np.asarray(line, float)
     if kind == "reed":
-        cover.bundle(m, L, r, P.fibre, tie=.62 if r < .14 else .46, sides=6 if r < .14 else 10, seed=seed, col=P.age(age)*.92*dim, rope=.012 if r < .14 else .020, row="reed", pinch=.90 if r < .14 else .95)
+        cover.bundle(m, L, r, P.fibre, tie=.62 if r < .14 else .66, sides=6 if r < .14 else 12, seed=seed, col=P.age(age)*.92*dim, rope=.012 if r < .14 else .026, row="reed", pinch=.90 if r < .14 else .985, turns=2 if r < .14 else 4)
+    elif kind == "pole" and r >= .07:                       # a post near the eye: a trunk used as it grew, with its rope
+        from lite import hand
+        hand.log(m, L, r*1.15*np.linspace(1.12, .78, len(L)), P.wood, "beam0", seed, .74*dim, sides=8, knots=2)
     elif kind == "pole":
         craft.bent(m, L, r*1.5, r*1.5, P.wood, "beam0", up=unit(np.cross(L[-1]-L[0], L[len(L)//2]-L[0])+1e-9), arris=r*.4, col=.80*dim, seed=seed)
     elif kind == "bone":
@@ -845,7 +848,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     elif skin == "shell":
         cover.skin(m, S, P.fibre, "mat", inn, wide=.62, col=lambda u, t: np.array((.90, .88, .82))*(.95-.42*t)*(1-.5*max(0, 1-t/.16)), seed=seed)
     else:
-        K.bundled(m, S, inn, P, age, seed, *((.17, .045) if h > 6 else ()), flood=flood, row="thatch" if h > 6 else "reed")          # a tower's is its own straw, tied as it came
+        K.bundled(m, S, inn, P, age, seed, *((.17, .045) if h > 6 else ()), flood=flood, row="thatch" if h > 6 else "reed", ragged=.55 if h > 6 else .12)          # a tower's is its own straw, tied as it came
     kindr = ribs or P.rib
     big = .10 if kindr == "reed" else .075 if kindr == "pole" else .13
     for i in range(bays):

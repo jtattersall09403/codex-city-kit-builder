@@ -215,6 +215,15 @@ class Room:
             w, d, h = dress.FLOOR[what]
             self.mesh.solid(at+spin(turn) @ np.array([0, -d/2, h/2]), (w, d*.92, h), turn)
 
+    def apart(self, name, made, at, turn=0.):
+        """A thing of this one room as a model of its own, so that the room's shell stays light: made() gives its mesh. It stands at its exact turn, though models are turned by steps of ten degrees."""
+        import dress
+        import things
+        key = "".join(c for c in f"{self.id}{name}".title() if c.isalnum())
+        rest = turn-math.radians(round(math.degrees(turn)/10)*10)
+        dress.DRESS[key] = lambda P_, rest=rest: mesh.Mesh().add(made(), (0, 0, 0), rest)
+        things.hang(self.mesh, "Dress"+key, np.asarray(at, float), turn-rest)
+
     def litter(self, *a):
         """Loose reed underfoot (lived.litter), strewn when the room is whole, so that none lies under what stands there."""
         self.loose = getattr(self, "loose", [])+[a]
@@ -249,7 +258,7 @@ class Room:
         """A blanket over the berth that is called id."""
         import lived
         x, y, z_, a = next(q for q in self.reserves if q["id"] == id)["position"]
-        self.mesh.add(lived.blanket(P, l, w, h, row, seed, **k), (x, y, z_ if z == 0 else z), a)
+        self.apart("Bed"+id, lambda: lived.blanket(P, l, w, h, row, seed, **k), (x, y, z_ if z == 0 else z), a)
 
     def fur(self, id, P, tone=(.46, .30, .19), seed=0, w=.95, l=1.30, z=None, h=.36, along=.22, over=.62):
         """A pelt thrown over the berth that is called id: it lies in ridges where it was pushed, and hangs over the edge."""

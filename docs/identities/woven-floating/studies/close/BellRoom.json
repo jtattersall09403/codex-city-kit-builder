@@ -5,181 +5,181 @@
   "book-bells-6.jpg"
  ],
  "renders_sha": [
-  "dcd3c3ff37bd7f4d96b78e98b8c78ce43df12e41e31cd9b23745ee5753144937"
+  "f195a1d08e4388853bf930363db0882cfbf1dce96f7c5c315b32bb9175dd46a6"
  ],
  "whole": {
-  "says": "As full and as warm: painted frieze, faceted lanterns, lashed shelving, desk and chair, diamond rug, a lashed round mouth. Ours falls a little short in surface age: flaked paint reads as stamped brown spots, the vault is less cracked, the straw reads as loose wire.",
-  "score": 94
+  "says": "equally full and coherent; ours lacks dome cracking, flaking frieze flat, mat litter scratchy",
+  "score": 93
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Painted frieze with red and blue bands, small figures and fish, cracks and flaked patches; a plaster roll moulding and cracked wall",
+   "shows": "painted frieze with figures, fish and triangles, cracked plaster, beetles, cornice roll",
    "ours": [
     0,
     0,
-    2.5,
-    3.3
+    2.6,
+    2.6
    ],
    "render": 1,
-   "there": "Frieze of figures, birds, boats and fish between patterned bands, wooden roll moulding, cracked wall",
-   "says": "The drawing is richer than the study's. Its wear is weaker: hard-edged flat brown spots, where the study has cracks running through faded plaster.",
-   "score": 93
+   "there": "frieze of boats, birds, fish and figures, cornice rolls",
+   "says": "ours figures richer; flaking is hard-edged brown cut-outs reading as stains stuck on, not broken plaster; no raised damage",
+   "score": 90
   },
   {
    "square": "A2",
-   "shows": "Frieze with figures, fish and triangles, cracked dark ceiling, faceted bone-ribbed lantern",
+   "shows": "frieze, cracked plaster, faceted hide lantern, cornice",
    "ours": [
-    2.8,
+    2.6,
     0,
     5.4,
-    2.9
+    2.8
    ],
    "render": 1,
-   "there": "Frieze, faceted lantern, two wooden hoops, cracked ceiling",
-   "says": "Lantern and frieze are as rich. The vault has few cracks and the flaking repeats as dark flat blotches.",
-   "score": 92
+   "there": "frieze, dome, lantern",
+   "says": "study dome and wall have deep crack networks; ours dome nearly plain, flaking blotches flat and pixel-edged",
+   "score": 88
   },
   {
    "square": "A3",
-   "shows": "Frieze with fish, figures and a triangle, two lanterns, cracked vault, shelf post tops",
+   "shows": "two lanterns, frieze, cracks, cornice, rack post tops",
    "ours": [
-    5,
+    4.8,
     0,
-    7.8,
-    3
+    8,
+    2.8
    ],
    "render": 1,
-   "there": "Frieze between two lanterns, hoops, shelf post tops",
-   "says": "Figures are lively and fine. Paint loss is speckle with hard edges and the dome above is nearly plain.",
-   "score": 92
+   "there": "two lanterns, frieze, cornice",
+   "says": "ours dome lacks the cracks and soot; flaking flat; lantern panels plainer than the banded ones",
+   "score": 88
   },
   {
    "square": "A4",
-   "shows": "Frieze with fish and figures and a painted beetle, hanging lantern on its cord",
+   "shows": "lantern on knotted cord, frieze, cornice, rack posts",
    "ours": [
     7.4,
     0,
     10,
-    3
+    2.8
    ],
    "render": 1,
-   "there": "Frieze with a figure, boat and bird, lantern on its cord, shelf tops",
-   "says": "As detailed in drawing and lantern; no crack work through the painted band.",
-   "score": 93
+   "there": "lantern, frieze, cornice, rack tops",
+   "says": "as rich frieze; flaking reads as flat brown patches",
+   "score": 90
   },
   {
    "square": "B1",
-   "shows": "The round mouth in the wall: thick glossy rim, wicker-lined throat, stair (the open stair is left out; ours is lashed shut)",
+   "shows": "round wicker-lined mouth with glossy rim and stair",
    "ours": [
     1,
     2.8,
-    3.7,
+    3.6,
     7.4
    ],
    "render": 1,
-   "there": "Round mouth lashed shut: wooden ring, crossed ropes, woven mat, pegs",
-   "says": "The ropes and pegs are rich. The ring is faceted with a striped grain that repeats, against the study's thick pitted glossy rim and wicker throat.",
-   "score": 91
+   "there": "lashed reed wheel shutting the mouth, rope spokes",
+   "says": "very rich; the red-brown spikes hanging under the ring read as odd loose shards (stair left out on purpose)",
+   "score": 94
   },
   {
    "square": "B2",
-   "shows": "Pole shelving full of books, pots and scrolls, cracked wall",
-   "ours": [
-    0,
-    2,
-    1.9,
-    6.7
-   ],
-   "render": 1,
-   "there": "Pole shelving with book stacks, cracked wall, edge of the round mouth",
-   "says": "Poles, slats and lashings are equal; books and pots not counted.",
-   "score": 96
-  },
-  {
-   "square": "B3",
-   "shows": "Back shelf unit, writing table with book, lamp and ink, chair back",
+   "shows": "lashed pole rack with books, pots, scrolls, cracked clay wall, desk edge",
    "ours": [
     4.2,
-    3,
-    6.6,
+    2.8,
+    6,
     7
    ],
    "render": 1,
-   "there": "Back shelf unit, writing table with candle, chair",
-   "says": "As rich as the study.",
+   "there": "rear rack with book stacks, desk and candle",
+   "says": "rack and wall equally made; loose pots and scrolls not counted",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "rear rack, writing desk with book and lamp, chair, wall cracks",
+   "ours": [
+    4.4,
+    4.4,
+    7,
+    7.6
+   ],
+   "render": 1,
+   "there": "desk, chair, rack, cracked wall",
+   "says": "as well made in joinery, wear and cracks",
    "score": 97
   },
   {
    "square": "B4",
-   "shows": "Right shelving: lashed poles and slats with books, scrolls, a pot",
+   "shows": "tall lashed rack packed with books, scrolls, pots",
    "ours": [
     6.9,
     2,
-    9.8,
-    6.8
+    10,
+    7
    ],
    "render": 1,
-   "there": "Right shelving of lashed poles and cane slats with books",
-   "says": "As rich as the study.",
-   "score": 97
+   "there": "tall lashed rack full of books",
+   "says": "as rich in poles, lashings and split-cane shelves",
+   "score": 96
   },
   {
    "square": "C1",
-   "shows": "Cracked earth floor and wall foot, fringed edge of the woven rug",
+   "shows": "cracked clay floor step and fringed woven mat, foot of mouth",
    "ours": [
-    1,
-    6.6,
-    3.6,
+    0.5,
+    7,
+    3.5,
     10
    ],
    "render": 1,
-   "there": "Cracked earth floor, wall foot, rug edge with straw tufts",
-   "says": "Floor and weave are equal. The rug edge is a plain cord with sparse fringe, and the straw tuft reads as a wire clump.",
-   "score": 91
+   "there": "woven mat with straw-like fringe, clay floor, straw litter",
+   "says": "study fringe is neat woven tassel; ours fringe is grassy tufts and litter is pale wire-like lines",
+   "score": 88
   },
   {
    "square": "C2",
-   "shows": "Woven rug with diamond pattern, chair and table legs",
+   "shows": "round woven mat with fringe, chair leg, rack foot",
    "ours": [
-    2.5,
-    6.5,
-    5.2,
+    2.8,
+    6.8,
+    5.6,
     10
    ],
    "render": 1,
-   "there": "Diamond rug, chair leg, straw at the rug's edge",
-   "says": "Weave is equal; the fringe is mostly missing and the straw sits on top as thin wire.",
-   "score": 92
+   "there": "mat, chair leg, straw at edge",
+   "says": "mat as rich; fringe reads as dry grass",
+   "score": 93
   },
   {
    "square": "C3",
-   "shows": "Rug, chair leg, floor edge and shelf foot",
+   "shows": "mat with fringe under chair and desk, floor",
    "ours": [
-    5,
-    6.5,
-    7.6,
+    4.8,
+    6.8,
+    7.4,
     10
    ],
    "render": 1,
-   "there": "Diamond rug, chair legs, shelf foot, a heap of straw",
-   "says": "Weave and chair are equal. The straw heap reads as scattered thin sticks without bulk.",
-   "score": 92
+   "there": "mat, chair, straw heap",
+   "says": "mat as rich; straw heap reads as white scratches over the floor",
+   "score": 86
   },
   {
    "square": "C4",
-   "shows": "Lower shelves with a sealed box, papers, caged books; rug edge and floor",
+   "shows": "rack foot with chest, papers and books, mat fringe",
    "ours": [
     7,
-    6.3,
+    6.4,
     10,
     10
    ],
    "render": 1,
-   "there": "Lower shelves with books, floor, fringed rug edge, straw",
-   "says": "Shelves and fringe are as good; box and papers are loose things, not counted.",
-   "score": 96
+   "there": "rack foot, mat fringe, straw",
+   "says": "study rack foot and mat edge cleaner with floor cracks; ours straw scratchy; loose chest and papers not counted",
+   "score": 89
   }
  ],
- "whole_sha": "5a413f57a9bb9119719c289d2083a9d24e2693e44e3ca0754c91b69e77aa686c"
+ "whole_sha": "a3653db01095bb2da1d27706b51a7e46e84e844c8a43e8e9154055f19489bacf"
 }
