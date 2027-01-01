@@ -137,3 +137,4 @@
 - The broken stones around the roof slot originally pointed away from the hole on all four sides. Reverse those courses to face the opening. Use worn risers, add a loose bed of packing straw under the sledge and keep the bed at 5184 triangles.
 - The first full hall mesh scan found no nonfinite merged arrays. Repeat after replacing the central figure. Document the four panel cuts and straw placement in USE.md.
 - Votive bake succeeded at 11000 triangles and 2334252 texels. The original two sheets are unchanged.
+- The west packing crate had no straight backing against the newly carved slab. Move it to the straight part of that wall near the door. IdolHall now solves with zero faults and every merged array was finite.
