@@ -79,3 +79,22 @@ This order comes before every older one that says to wrap up or hand over. Merge
 4. **Furnish and dress every room and outdoor space completely.**
 5. You have no export: push one as soon as the surfaces are in. The captain's effigy may be carved with `lite/carving.py`; stones near the eye want faces of their own.
 6. Finish what is nearest to 95 first, one scene or room at a time. Push a new export whenever a scene passes, or twice a day, so that the owner's page shows it. He sees the game's real furniture there, at your poses.
+
+## 1 January 2027, 17:25Z: what has passed is not done again
+
+The owner, today, of the order to go over every view: "they don't need to redo ones that have already passed".
+
+- A scene or room that has already reached 95 against its study is done. Do not go over its pictures again, and do not score its other views. Write `"passed": "<the date it passed>"` in its row of `studies.json`; once you have merged main, `tools/studied.py check` then asks nothing more of it.
+- If you are in the middle of such a pass, stop it and go to what has not passed yet.
+- Look again only at what you change. What has not passed is still gone over square by square, as `docs/studies.md` says.
+- Your list in `docs/identities/layout/` still stands: stairs, headroom and loose fittings are cured wherever they are. Look only at the spot you cured.
+
+## 1 January 2027, 17:35Z: the stone first, in one room, then one scene at a time
+
+The mean has stood at 80 since 14:00Z while all sixteen scenes were worked at once. The readings of eleven of them give one cause: your stone. "Flat, painted joints", "plate stones", "painted face cut flat", "paper collage", "smeared". The studies have rounded stones of unlike sizes with deep, mossed joints, arches of real wedges, and floors whose setts sit in earth, with kerb rocks, litter and growth where wall meets ground.
+
+1. **Take one room, `HillHouse`,** and make its walls, niche, arch and floor right up to the study: each stone a body of its own where a player stands close, joints deep enough to be dark, edges broken, moss and earth in the joints, the foot of the wall grown over. Use what exists first: `lite/rockwall.py`, the library's fieldstone, `root.cushion`. Nothing flat with a painted joint within a player's reach. Stay inside the limit for triangles by making far walls from the sheet.
+2. Read that room alone until its stone squares pass, the middle of three fresh readings near the bar. Write the recipe in `USE.md` and send the code to main: other kits have stone too, so size, colour, wear and seed are arguments.
+3. Then carry it to `ChimeGallery`, `pool`, `hill`, `CairnHall`, and the rock beds to `Mine` and `FounderHouse`, whose walls read as shards and paper: whole beds with true cracks, no loose flaps.
+4. After the stone, one scene at a time, nearest to 95 first. The rooms are also emptier than their studies (`RelicSmith`, `Barracks`, `CaptainsTomb`, `NeighbourHouse`): fill racks, shelves and walls with what the study shows, from the game's own things where they exist. What has not changed is not read again.
+5. Every reader gets the list of stand-ins. Push at least every half hour.
