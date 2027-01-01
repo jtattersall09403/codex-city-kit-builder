@@ -817,16 +817,14 @@ def HullHouse(r):
     d("BagA", lambda: galley.netload(.20, .58, 6), (.02, 1.02, 2.80), 0, "gourds and onions in a net")
     d("BagB", lambda: galley.netload(.17, .48, 7, neck=.22, n=12, rows=12, stuff=6, big=.075), (1.75, .42, 3.024), 0, "a net of what keeps")
     d.lay("splice", (-.25, .08, .76), 0, .7, .4, "tools", ["hammer", "King of the Murkmire.esp:03B71C", "leather strips", "chisel"], "what she is splicing with")
-    def stove(part):          # the coals are a model of their own: a hundred and ninety of them cost as much as the hearth
-        m = fittings.hearth(1.28, .84, .80, .40, 2.66, (.34, -.42), 1, through=(0, -.66, -.75), coals=190)
-        m.parts = {k: v for k, v in m.parts.items() if ("coals" if k in ("SrRiver", "SrCoals") else "bricks" if k in ("SrBrick", "SrHearth") else "pipe" if k == "SrFlue" else "gear") == part}
-        if part != "bricks":
-            m.boxes, m.hulls, m.fires = [], [], m.fires if part == "coals" else []
-        return m
-    d("Stove", lambda: stove("bricks"), (-1.05, 1.72, 0), 0, "the ship's galley hearth, bricked in again")
-    d("StoveIron", lambda: stove("gear"), (-1.05, 1.72, 0), 0, "its kerb, its irons and its wood")
-    d("StovePipe", lambda: stove("pipe"), (-1.05, 1.72, 0), 0, "its pipe, out through her planks")
-    d("StoveCoals", lambda: stove("coals"), (-1.05, 1.72, 0), 0, "its coals")
+    stove = fittings.hearth_parts(fittings.hearth(1.28, .84, .80, .40, 2.66, (.34, -.42), 1, through=(0, -.66, -.75), coals=190))
+    for group, suffix, what in (("bricks", "", "the ship's galley hearth, bricked in again"),
+                               ("gear", "Iron", "its kerb, its irons and its wood"),
+                               ("pipe", "Pipe", "its pipe, out through her planks"),
+                               ("coals", "Coals", "its coals")):
+        for key, part in stove.items():
+            if key.startswith(group):
+                d("Stove"+suffix+key[len(group):], lambda part=part: part, (-1.05, 1.72, 0), 0, what)
     d.lay("stove-top", (-1.42, 1.94, .83), 0, .36, .30, "household", ["beaker", "bowl"], "what they eat from, kept warm")
     d.lay("stove-pots", (-.66, 1.93, .83), 0, .48, .46, "kitchen", ["saxhleel metal pot"], "the pot that is never quite empty")
     d.lay("stove-ledge", (-.60, 1.50, .43), 0, .40, .30, "kitchen", ["bowl"], "what the fish is turned in")

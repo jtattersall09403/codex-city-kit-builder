@@ -334,6 +334,34 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
     return m
 
 
+def hearth_parts(m):
+    """Separate a finished hearth by trade, splitting oversized courses in draw order.
+    Keep collision once on the masonry and the light once on the coals."""
+    parts, sizes = {}, {}
+    for sheet, rows in m.parts.items():
+        group = ("coals" if sheet in ("SrRiver", "SrCoals") else
+                 "bricks" if sheet in ("SrBrick", "SrHearth") else
+                 "pipe" if sheet == "SrFlue" else "gear")
+        i = 0
+        for P, U, C, N in rows:
+            while True:
+                key = group if not i else group+str(i)
+                if key not in parts:
+                    parts[key] = Mesh()
+                    parts[key].fires = []
+                    sizes[key] = 0
+                if sizes[key]+len(P) < 6000:
+                    break
+                if len(P) >= 6000:
+                    raise ValueError("one hearth surface exceeds a model")
+                i += 1
+            parts[key]._put(sheet, P, U, np.clip(C, 0., 1.14), N)
+            sizes[key] += len(P)
+    parts["bricks"].boxes, parts["bricks"].hulls = m.boxes, m.hulls
+    parts["coals"].fires = m.fires
+    return parts
+
+
 def trunk(w=.95, d=.52, h=.50, seed=0, wood=WOOD, col=.86):
     """A plank chest that has been about: a flat lid of three boards standing over its body, iron bands that go round both, corner plates, a hasp with its ring, and a rope becket at each end. Faces -y."""
     m = Mesh()
@@ -355,12 +383,12 @@ def trunk(w=.95, d=.52, h=.50, seed=0, wood=WOOD, col=.86):
         a, b, o = V(*a), V(*b), unit(up)
         x = np.cross(o, unit(b-a))
         for s_ in (-1, 1):
-            k = np.linspace(0, 1, 5)
+            k = np.linspace(0, 1, 2)
             w_ = [.0035+.0035*abs(math.sin(q*9+a[0]*31+s_)) for q in k]
-            for i_ in range(4):
+            for i_ in range(len(k)-1):
                 P = [a+(b-a)*k[i_+e]+x*s_*(wd/2-.0022-v*w_[i_+e])+o*(t/2+.0006) for e, v in ((0, 0), (1, 0), (1, 1), (0, 1))]
-                m.quad(IRON.mat, *(P if np.cross(P[1]-P[0], P[2]-P[0]) @ o > 0 else P[::-1]), [(.3+q_ @ unit(b-a)/2, float(IRON.v("worn", .5))) for q_ in P], np.array([1.9, 1.75, 1.5]))
-        craft.member(m, a, b, wd, t, IRON, "worn" if t < .014 else "plate", arris=.0025, up=up, col=.95 if t >= .014 else .62)
+                m.quad(IRON.mat, *(P if np.cross(P[1]-P[0], P[2]-P[0]) @ o > 0 else P[::-1]), [(.3+q_ @ unit(b-a)/2, float(IRON.v("worn", .5))) for q_ in P], np.array([1.14, 1.10, 1.04]))
+        craft.member(m, a, b, wd, t, IRON, "worn" if t < .014 else "plate", arris=.0025 if np.linalg.norm(b-a) > .24 else 0, up=up, col=.95 if t >= .014 else .62)
 
     for x in (-w*.30, w*.30):
         f, b = -d/2-.016, d/2+.016
@@ -369,10 +397,10 @@ def trunk(w=.95, d=.52, h=.50, seed=0, wood=WOOD, col=.86):
         iron((x, f, h+.003), (x, b, h+.003), (0, 0, 1))
         for z in np.linspace(.05, lid-.04, 4):          # two rivets abreast, all the way
             for e in (-.016, .016):
-                rivet(m, V(x+e, f+.006, z), (0, -1, 0), .0105, 1.15)
+                rivet(m, V(x+e, f+.006, z), (0, -1, 0), .0105, 1.12)
         for y in np.linspace(f+.04, b-.04, 5):
             for e in (-.016, .016):
-                rivet(m, V(x+e, y, h+.010), Z, .0105, 1.15)
+                rivet(m, V(x+e, y, h+.010), Z, .0105, 1.12)
     for s in (-1, 1):          # corners
         iron((s*(w/2-.024), -d/2-.004, .004), (s*(w/2-.024), -d/2-.004, lid-.002), (0, -1, 0), .056)          # an angle up each corner, and a foot to it
         iron((s*(w/2+.004), -d/2+.024, .004), (s*(w/2+.004), -d/2+.024, lid-.002), (s, 0, 0), .056)
@@ -382,18 +410,18 @@ def trunk(w=.95, d=.52, h=.50, seed=0, wood=WOOD, col=.86):
         iron((s*(w/2-.10), -d/2-.016, h-.055), (s*(w/2+.024), -d/2-.016, h-.055), (0, -1, 0), .070, .0139)          # and one on the lid's own corner
         iron((s*(w/2+.020), -d/2-.018, h-.055), (s*(w/2+.020), -d/2+.09, h-.055), (s, 0, 0), .070, .0139)
         for e, z in ((.024, .30), (.024, .18), (.024, .032), (.066, .060), (.105, .034)):
-            rivet(m, V(s*(w/2-e), -d/2-(.013 if z < .08 else .010), z), (0, -1, 0), .0100, 1.15)
-            rivet(m, V(s*(w/2+(.013 if z < .08 else .010)), -d/2+e, z), (s, 0, 0), .0100, 1.15)
+            rivet(m, V(s*(w/2-e), -d/2-(.013 if z < .08 else .010), z), (0, -1, 0), .0100, 1.12)
+            rivet(m, V(s*(w/2+(.013 if z < .08 else .010)), -d/2+e, z), (s, 0, 0), .0100, 1.12)
         for e in (.016, .075):
-            rivet(m, V(s*(w/2-e), -d/2-.022, h-.055), (0, -1, 0), .0095, 1.15)
+            rivet(m, V(s*(w/2-e), -d/2-.022, h-.055), (0, -1, 0), .0095, 1.12)
         craft.rope(m, [V(s*(w/2+o), y, h*z) for y, z, o in ((-.10, .62, .0), (-.09, .56, .035), (0, .47, .055), (.09, .56, .035), (.10, .62, .0))], .013, REED, sides=6, col=.9)
-    nail_plate(m, (0, -d/2-.002, lid-.085), (0, -1, 0), Z, .185, .170, .010, 0, 1.)          # the lock's plate, its keyhole, the hasp that comes down over it, staple and ring
+    nail_plate(m, (0, -d/2-.002, lid-.085), (0, -1, 0), Z, .185, .170, .010, 0, .8)          # the lock's plate, its keyhole, the hasp that comes down over it, staple and ring
     for x in (-.066, .066):
         for z in (-.062, .062):
-            rivet(m, V(x, -d/2-.012, lid-.085+z), (0, -1, 0), .0095, 1.15)
+            rivet(m, V(x, -d/2-.012, lid-.085+z), (0, -1, 0), .0095, 1.12)
     iron((0, -d/2-.019, h+.006), (0, -d/2-.020, h-.075), (0, -1, 0), .092)          # the hasp's own plate on the lid, then the hasp
     for x in (-.032, .032):
-        rivet(m, V(x, -d/2-.027, h-.050), (0, -1, 0), .0095, 1.15)
+        rivet(m, V(x, -d/2-.027, h-.050), (0, -1, 0), .0095, 1.12)
     iron((0, -d/2-.033, h-.03), (0, -d/2-.022, lid-.110), (0, -1, 0), .054)
     craft.turned(m, (0, -d/2-.020, lid-.100), (0, -1, 0), [(0, .030), (.008, .030), (.009, .004)], IRON, "plate", 12, .8)
     for z in (h-.035, lid+.012):

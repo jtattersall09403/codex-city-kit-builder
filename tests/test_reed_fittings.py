@@ -98,8 +98,13 @@ def test_stone_is_cut_from_the_even_part_of_its_sheet():
 def test_hearth_and_trunk_at_other_sizes():
     fittings = importlib.import_module("fittings")
     m = fittings.hearth(1.7, 1.0, .95, .45, 2.2, seed=43)
-    sound(m, 6000)
-    f = m.fires[0]["at"]
+    parts = fittings.hearth_parts(m)
+    for piece in parts.values():
+        sound(piece, 6000)
+    assert sum(piece.count for piece in parts.values()) == m.count
+    assert sum(len(piece.boxes) for piece in parts.values()) == len(m.boxes)
+    assert [fire for piece in parts.values() for fire in piece.fires] == m.fires
+    f = parts["coals"].fires[0]["at"]
     assert abs(f[0]) < .85 and -.5 < f[1] < .1 and .35 < f[2] < .5          # the coals lie in the bed, in front of the ledge
     t = fittings.trunk(1.2, .6, .6, 43)
     sound(t, 2000)
@@ -140,10 +145,11 @@ def test_nothing_comes_through_a_hull_seen_from_within():
     ship = importlib.import_module("ship")
     m = ship.hull(8.6, 5.2, 2.9, inside=True, seed=43, strakes=11, skirt=False)
     dark, planks = [], []
-    for fs in m.parts.values():
+    for sheet, fs in m.parts.items():
         for f in fs:
             P, C = np.asarray(f[0]).reshape(-1, 3), np.asarray(f[2]).reshape(-1, 3)
-            back = np.ptp(C) < 1e-6 and abs(C.mean()-.22) < 1e-6
+            # The iron nail heads have the same tint as the wooden backing.
+            back = sheet == ship.SOUL.wood.mat and np.ptp(C) < 1e-6 and abs(C.mean()-.22) < 1e-6
             (dark if back else planks).append(P)
     dark, planks = np.concatenate(dark).reshape(-1, 3, 3).mean(1), np.concatenate(planks).reshape(-1, 3, 3)
     a, u, v = planks[:, 0], planks[:, 1]-planks[:, 0], planks[:, 2]-planks[:, 0]
