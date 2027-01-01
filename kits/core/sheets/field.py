@@ -1,5 +1,5 @@
 """Tileable fields for painting stone, plaster, timber and carved trim. All arrays are float32, row zero at the top."""
-import functools, json, subprocess
+import functools, json, os, subprocess
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -46,15 +46,25 @@ CC0 = json.loads((HERE / 'sources.json').read_text())
 
 
 @functools.lru_cache(8)
+def fetched(p, url):
+    """The file p, fetched once from url. It comes under a name of this process's own and is opened whole before it takes its place, since several painters want the same scan at once and one that reads another's half file paints checkers."""
+    p = Path(p)
+    if not p.exists():
+        p.parent.mkdir(parents=True, exist_ok=True); t = p.with_name(f'.{os.getpid()}-{p.name}')
+        try:
+            subprocess.run(['curl', '-sfL', '-m', '120', '-o', str(t), url], check=True)
+            with Image.open(t) as im: im.load()
+            t.replace(p)
+        finally: t.unlink(missing_ok=True)
+    return p
+
+
 def grain(name, folder=None):
     """Detail of one CC0 surface: (luminance ratio, height deviation), flat at large scale."""
     root = Path(folder or HERE.parents[3] / 'work/cc0')
     out = []
     for kind in 'dh':
-        p = root / f'{name}_{kind}.jpg'
-        if not p.exists():
-            root.mkdir(parents=True, exist_ok=True)
-            subprocess.run(['curl', '-sfL', '-m', '120', '-o', str(p), CC0[name][kind]], check=True)
+        p = fetched(root / f'{name}_{kind}.jpg', CC0[name][kind])
         a = np.asarray(Image.open(p).convert('L').resize((N, N), Image.LANCZOS), 'f4') / 255
         out.append(a)
     d, h = out
