@@ -12,7 +12,7 @@ The latest joint build produced 1236 models, 116 distant versions and 65 texture
 
 Earlier routes, furnishings, water and pickup checks passed. The updated shared material check now requires hewn wood, a bare fibre declaration, shared roots and a shared hearth. The combined source now passes this material check. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
-The clean build and full test suite passed at 612cf7b2f after the ledge name correction. All 14 browser door directions passed across serial walks. Both library directions passed in Chromium on 127a6880d. The final refresh of 7cef6a1c5 verified both Gemin directions in Chromium with zero faults and produced 24 pack files, six scenes, six rooms and 60 cameras. On the 13:51 pair the packer accepted the visitor’s lamp in VaultsOfGemin and exited successfully. Both Gemin door directions passed in Chromium. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. See the tables below for outstanding inspections. Resume at the theatre roots and Gemin bank.
+The clean build and full test suite passed at 612cf7b2f after the ledge name correction. All 14 browser door directions passed across serial walks. Both library directions passed in Chromium on 127a6880d. The final refresh of 7cef6a1c5 verified both Gemin directions in Chromium with zero faults and produced 24 pack files, six scenes, six rooms and 60 cameras. On the 13:51 pair the packer accepted the visitor’s lamp in VaultsOfGemin and exited successfully. Both Gemin door directions passed in Chromium. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. See the tables below for outstanding inspections. The latest independent inspection table below includes views from the ongoing trials.
 
 **1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The verified build is posted above.
 
@@ -24,7 +24,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Shorter roots cleared the seats. 12 of 13 clear. Revise the sharp base and isolated moss in the rear view. |
+| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Shorter roots cleared the seats. 12 of 13 clear. Remove rectangular hanging moss at the rear curb and collar. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 96 | 96.00 | All 13 views passed. The weakest square is C4 at 89. Check the moss attachment on the fallen pier. |
 | [sculptor](studies/close/sculptor.json) | 97 | 96.80 | All 19 individual views clear. Fine pitting and angular chips in A2 and A3 reached 95. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 97 | 96.92 | Recessed sockets clear. All 26 views pass. A3 at 92 for the angular underside of the well rim, A1 at 94 for a green tip at the collar. |
@@ -32,9 +32,9 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
 | [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
-| [gemin](studies/close/gemin.json) | 93 | 91.82 | The shelf and wet ledges now clear. The two entrance views still show stretched grain. 14 of 16 passed. |
+| [gemin](studies/close/gemin.json) | 93 | 91.82 | The shelf and wet ledges clear. Both returns show streaks in grazing light. Close the gap on the leaning bed. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 95 | 95.83 | Passed both checks after the grip, rail and bed changes. The guide nicks and channel grain remain minor details. |
-| arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
+| arches | — | — | First inspection 58–90. Repair the broken road, chimney, tile seats, paving, washing, hanging growth, arch backs, stair and yard. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
 The combined build includes the sixth crossing, new banks, revised pillar heads and seat roots, opened tomb footing, shared materials and ArchHouse hearth. The 22 bath views include two names for the same wide view. Keep one in the comparison. The latest joint build includes contact fixes, Gemin shelf, rain roots, new niche figures, silver work and coffer. The new rear column, shorter theatre roots and passage trials follow it. The last Gemin study reading preceded the trial shelf correction. Individual inspections below refer to the latest trials, which may run ahead of the published pair. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
@@ -97,11 +97,12 @@ Each new reading replaces the previous result in the table above. Each space mus
 | [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
 | [SculptorsCourt](studies/own/SculptorsCourt.json) | 26 / 26 | 95 | Clear |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
+| [arches](studies/own/arches.json) | 0 / 24 | 58 | above the chimney, along the loft eaves, at the broken road end, at the door, at the loft landing, at the pot hook, at the spring, at the washing line, at the weighing bench, at the west shutters, at the yard fire, behind the loft, beside the punt, from the creek, from the stair, from the yard, on the creek bend, over the porch tiles, the rear infill, through the creek arch, under the mat, under the porch, up the flight, west gable |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 14 / 16 | 90 | the way out, under the slabs |
+| [gemin](studies/own/gemin.json) | 13 / 16 | 89 | the way out, under the slabs, leaning bed |
 | [library](studies/own/library.json) | 10 / 25 | 83 | across the press, along the worn edge, at the arch, at the sill, crossing ribs, from the split, in the drift, over the buttress, over the key, the earthen path, the east return, the galleries, the rib, under the vault, upper press |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
-| [theatre](studies/own/theatre.json) | 12 / 13 | 91 | from behind |
+| [theatre](studies/own/theatre.json) | 12 / 13 | 92 | from behind |
 
 ## Refreshing the owner's page
 

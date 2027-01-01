@@ -939,3 +939,9 @@ The new house cameras retain the ten public views. Outside, inspect the remainin
 ### 15:45 UTC · BookTunnels and verified crossings
 
 Chromium crossed the two Gemin doors in the published pack with zero faults. The revised library passed 27 focused tests, all 57 m of outside route and 110.7 m in the tunnels, both drawn and solid. Four fronds had pierced the fallen rib. Move them into silt pockets and remap the sharp lip without stretching. The 18 tunnel views cover the throne, shelves and papers, crystal stands, entrance, stairs, rubble and each vault finish. Two failed. Join the gold offshoots to their flared stems. Carry grain through adjacent ceiling bays in room coordinates, and split rubble along the original hulls. Reread these changes on the next joint build.
+
+### 16:02 UTC · Bath eye and occupied causeway
+
+All 228 stock tests passed. The joint record then found the top of the ring 10 mm behind the wire after the wall was dressed. The wire projected 97 mm. Use 87 mm on this wall so its lower edge goes through the 40 mm ring again. Repeating the record passed the physical check within 2 mm. Keep the measured goods pose. In the current readings one theatre view still shows folded strips at the curb, and three Gemin views show either grazing streaks or a gap at the high return. Test growth which follows the stone faces and a duller slate within the cleft.
+
+All 288 squares of the first 24 exterior house views have been seen. The weakest was the road cut at 58. No view reached 95. Rebuild the two exposed ends as weathered courses carrying the broken springers. Return the arch and cluster shafts round the rear bays, add the stair retaining wall, repair the floating roof and growth, and fold each length of washing over the actual cord. The existing verified export remains available throughout.

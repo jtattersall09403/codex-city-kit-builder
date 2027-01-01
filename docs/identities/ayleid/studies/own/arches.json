@@ -1,0 +1,2291 @@
+{
+ "renders": [
+  "above-the-chimney.jpg",
+  "along-the-loft-eaves.jpg",
+  "at-the-broken-road-end.jpg",
+  "at-the-door.jpg",
+  "at-the-loft-landing.jpg",
+  "at-the-pot-hook.jpg",
+  "at-the-spring.jpg",
+  "at-the-washing-line.jpg",
+  "at-the-weighing-bench.jpg",
+  "at-the-west-shutters.jpg",
+  "at-the-yard-fire.jpg",
+  "behind-the-loft.jpg",
+  "beside-the-punt.jpg",
+  "from-the-creek.jpg",
+  "from-the-stair.jpg",
+  "from-the-yard.jpg",
+  "on-the-creek-bend.jpg",
+  "over-the-porch-tiles.jpg",
+  "the-rear-infill.jpg",
+  "through-the-creek-arch.jpg",
+  "under-the-mat.jpg",
+  "under-the-porch.jpg",
+  "up-the-flight.jpg",
+  "west-gable.jpg"
+ ],
+ "renders_sha": [
+  "95bc272a05df412f5ca451f864028ce94f34a9cb4666bc54baf71e8ab331e89d",
+  "ba40b66eba1d9cbf6edef52e4aeb84c93d70f1eff962e9255182bda54416dd56",
+  "553b34368c9abb19cd029d36ea6b77071f994e857cec148365d3e38de3c181e8",
+  "400fa9979069f7fbef418d54696492e76bbe39f486ea41ddaa94c0cd9b0fb379",
+  "37399a1b7f97a21e2be96ff8b4a70f650733a9a2970ed396e3ccd03d087b7b61",
+  "a7bc9101939d29e17e6d056c02a91fe393fe02ebd4fb828389eb2335a1f93cc8",
+  "ca37aa07fbde76fd58473b01d03fd364b52aa4ef32ba904533028d93b459f575",
+  "5a5747c0e9c1ff11eb7a3642487d565291c7ea9e8d43e87aa5cbaa9ea00f02a6",
+  "49859f8c72b35f500840303c48d6546c63407f455842f19bf4e1f899724d1f64",
+  "6fb48f217e807051fd0111f23421357fd5403644ae3359de04cf2ca34a8e1ebd",
+  "2cf0fec9a1bf44d4c9ebacb0ab9295fd7f70993e21e840f244cb5c4e28d26c88",
+  "43f576861040cfe32a51c9243bfe170534489178650c5c5d7e19c0296e813888",
+  "98c6ea18cb2428b6a1bc83d445fdea5ecbe6a82287ba09d2e870ed3b6913cf93",
+  "c0fd1918d3f29e5e42af9d6a364a054d7817d5ebf382f31615c6974cc394796d",
+  "c3cbb9a5b16be0890c9dba7a544a1861f8f851ef949829af7fd5b4466c923c49",
+  "26435146d3ea587ad7d239218a78edc892e1463a1ec97b50c4622ca2c2f0bca7",
+  "4bedbd1715f1f3a16a0186488794bdcbceb1c9dae8615f27cd4245b049e2ed7e",
+  "c94dc28000f364e5361206c0f2f811f380fc3112540f75c3fbd49e28cd742642",
+  "5673b5c43fb0467da68ee22aba468d33cfa60a999dc997fa97f0b52e8e5c05ed",
+  "6b298b678a20043925885b886ce9158c4f68435889d1daf5d2d9f2bf29ed6632",
+  "86c3a92800174c9ad0eba2959f44ed53a8b42a661eee83887634998a8807448d",
+  "b5d6d8297d7ea9aa4fea91dc2003ddffe02a630dffd124fa99470765e6f02449",
+  "019a0914ea8b18ce98b56167bff8d354e273a2293d6b10e0c774513d3571fac9",
+  "9e88dad9d07757d6121b3ca511a027e03baae6110568c1de7e09bbb97124698f"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 90,
+   "says": "Varied moss and tile colours, but long straight channels and little variation in tile pitch or edge wear compared with the study."
+  },
+  {
+   "render": 2,
+   "score": 86,
+   "says": "Convincing wood grain and hinges. The repeated ledge foliage and sharply kinked roots lack fine branching."
+  },
+  {
+   "render": 3,
+   "score": 58,
+   "says": "The broad end wall has very little modelling, no broken courses and few signs of decay among the fallen blocks."
+  },
+  {
+   "render": 4,
+   "score": 85,
+   "says": "Fine lanterns, carved piers and door hardware. The porch and lower bay have much less furnishing and wear around the steps."
+  },
+  {
+   "render": 5,
+   "score": 78,
+   "says": "Good plaster grain and hinge detail. The verge separates and the landing is bare with a sharp edge."
+  },
+  {
+   "render": 6,
+   "score": 81,
+   "says": "Convincing bindings and coping. The wall beside the hearth is bare and the fire surround lacks the study's depth and irregularity."
+  },
+  {
+   "render": 7,
+   "score": 85,
+   "says": "Fine flutes and interlace, but smoother stone edges and stiff roots. Plaster breaks into large sharp triangles."
+  },
+  {
+   "render": 8,
+   "score": 66,
+   "says": "The patterned washing has little drape or attachment detail. Plain stone and sparse detailing at the wall foot."
+  },
+  {
+   "render": 9,
+   "score": 84,
+   "says": "Strong table carving and shutter hardware. The work surface and space beneath are much less full, and shelf joints are crude."
+  },
+  {
+   "render": 10,
+   "score": 88,
+   "says": "Shutter planks and hinge wear are convincing. Brick exposure follows sharp straight cuts and the stone is uniformly clean."
+  },
+  {
+   "render": 11,
+   "score": 75,
+   "says": "Good tripod and canopy lashings, but the stark stair wall dominates the hearth and the paving lacks edge wear."
+  },
+  {
+   "render": 12,
+   "score": 76,
+   "says": "Varied timber and plaster, but chimney courses are disconnected and the arch wall lacks moulding and weathering."
+  },
+  {
+   "render": 13,
+   "score": 88,
+   "says": "Good planks, ties and ribs. The mooring and boat are sparsely equipped and the path crosses the plants."
+  },
+  {
+   "render": 14,
+   "score": 79,
+   "says": "Fine hull and post work. The foliage is detached above the arch and very even along the rim, with little trailing growth."
+  },
+  {
+   "render": 15,
+   "score": 83,
+   "says": "Woven mat, porch boards and roofing read clearly. Little wear or growth breaks up the stair, paving or seat."
+  },
+  {
+   "render": 16,
+   "score": 78,
+   "says": "The larger forms are clear. Hovering foliage, repeated eaves and a comparatively empty yard reduce the depth of the facade."
+  },
+  {
+   "render": 17,
+   "score": 69,
+   "says": "The approach dominates. Printed seams conflict with the cut edges, and square gaps lack the study's broken stone and growth."
+  },
+  {
+   "render": 18,
+   "score": 79,
+   "says": "Clay surfaces have good variation but the porch tiles run in rigid tracks. Blocky leaves and angular roots stand out above them."
+  },
+  {
+   "render": 19,
+   "score": 74,
+   "says": "Plaster and framing are varied. The broad rear arches have smooth unarticulated surfaces down to the grass line."
+  },
+  {
+   "render": 20,
+   "score": 80,
+   "says": "Flutes and carved borders are clear. The arch underside is almost featureless, with squared strips of ivy overhead."
+  },
+  {
+   "render": 21,
+   "score": 83,
+   "says": "Strong carpentry, lantern and flutes. The yard lacks the study's concentration of detail at working height and in the paving joints."
+  },
+  {
+   "render": 22,
+   "score": 89,
+   "says": "Distinct hardware, lanterns and brick texture. Sharp plaster loss and lightly worn threshold are less convincing up close."
+  },
+  {
+   "render": 23,
+   "score": 80,
+   "says": "Good loft framing and shutters. The stair repeats riser seams and has very clean, regular edges with little surface wear."
+  },
+  {
+   "render": 24,
+   "score": 76,
+   "says": "Weathered plaster and framing read well, but detached tile strips, hovering leaves and plain ledge edges hurt the silhouette."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "water and ridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "bank over crest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "islet above tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "sloped tile ridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "mossy tile joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "brick flue and crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "tapering chimney",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "staggered red tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "worn clay pans",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "chipped overlapping rows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "courses at flue foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "projecting eave timbers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "cracked tile ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "rafters over plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "curved tile lips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "moss between pans",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "open left shutter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "diamond grille and hinge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "paired window plank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "shadowed right shutter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "timbers and hanging roots",
+   "wrong": [
+    "The dark roots kink sharply in straight segments under the eaves."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "ferns and root bends",
+   "wrong": [
+    "Heavy roots look like angular sticks with no taper along the bends."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "beam end over hanging greens",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "leading shoot and bracket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "open sky only",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "spire and smooth wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "wall meets arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "roof in profile",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "distant shrubs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "pier beside blank face",
+   "wrong": [
+    "An uninterrupted pale slab rises through both rows, with a ruler-straight top and no masonry joints or fracture."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "plain wall at corner",
+   "wrong": [
+    "The broad unbroken stone face looks unfinished beside the detailed arch."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "trees past arcades",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "shrub by verge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "fallen pale blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "ledge and debris",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "broad leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "carved arch edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "vines over porch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "shutter and tiled hood",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "upper foliage and arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "flutes and exposed bricks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "lantern by door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "door ring and frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "table under lattice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "plants off pavement",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "porch support foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "shallow entrance steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "jar beside table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "left gable edge",
+   "wrong": [
+    "An isolated thin red sliver floats above the verge with daylight under its entire length."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "weathered gable plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "exposed brick patches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "right gable edge",
+   "wrong": [
+    "A second detached red sliver projects past the timber."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "corner upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "hinged plank door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "ring and door frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "island past corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "block at landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "flagstones and threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "landing at jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "open landing edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "fluted pier and plaster",
+   "wrong": [],
+   "small": [
+    "The triangular plaster cuts are unusually sharp."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "lattice and bound poles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "rope and columns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "close pale wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "bench and jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "chain beside brickwork",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "hearth and coping",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "unbroken wall texture",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "stone seat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "tripod foot at fire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "embers and brick ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "grass at wall base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "interlace under ivy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "pier in shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "projecting thin roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "creepers over arch",
+   "wrong": [
+    "The thick dangling roots bend like jointed rods."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "water through arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "carved border and spire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "paired arch outlines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "plaster at window",
+   "wrong": [],
+   "small": [
+    "A few chips have extremely straight edges."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "reed bank and water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "stone diamonds and loops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "capitals beside infill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "open shutters and grille",
+   "wrong": [],
+   "small": [
+    "Several lattice tips end just short of the reveal."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "back of pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "timber and shutter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "paired boarded window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "edge of rear arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "left pole and linen",
+   "wrong": [
+    "Daylight between the cloth and rope, without pins or a fold attaching them."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "yellow and blue washing",
+   "wrong": [
+    "The cloths hang like stiff flat signs with little weight or gather at the line."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "second pair of cloths",
+   "wrong": [
+    "Same rigid outlines and repeat prints, with no visible folds over the line."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "right pole at brickwork",
+   "wrong": [],
+   "small": [
+    "The line ends against the pole without a visible tie."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "hem above grasses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "blue hem and reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "low plant below washing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "pole planted by fern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "arch band in shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "shutter brace and bricks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "lattice near sill",
+   "wrong": [],
+   "small": [
+    "Right lattice ends look clipped short."
+   ]
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "shadow on plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "tall jar beside stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "mugs and stacked books",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "ingot and green stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "tied sack by bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "jar base on joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "wood shelf at left base",
+   "wrong": [],
+   "small": [
+    "Square edge of board runs into the flutes."
+   ]
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "board at right foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "sack on flagstones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "spire in sunlight",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "worn plaster and rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "brick under arch",
+   "wrong": [],
+   "small": [
+    "Large straight cuts in the plaster look drawn."
+   ]
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "column tip and shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "three banded columns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "brace and shutter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "hinged shutter at right",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "shadowed capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "palm at pier foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "fronds below grille",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "exposed masonry and sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "leaves and flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A1",
+   "shows": "canopy rail at arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A2",
+   "shows": "lashed canopy corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A3",
+   "shows": "mat edge and stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A4",
+   "shows": "stair silhouette",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B1",
+   "shows": "pot beside post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B2",
+   "shows": "tables and goods",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B3",
+   "shows": "tripod beyond bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B4",
+   "shows": "side of stairs",
+   "wrong": [
+    "Large featureless triangular expanse with no coursing or support detail, even at ground level."
+   ],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C1",
+   "shows": "paving beside bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C2",
+   "shows": "bench and wooden pole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C3",
+   "shows": "broad yard flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C4",
+   "shows": "steps down to path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A1",
+   "shows": "chimney over eaves",
+   "wrong": [
+    "Sky shows between the brick shaft and two loose strips above it. The upper course appears suspended."
+   ],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A2",
+   "shows": "window and rafter tails",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A3",
+   "shows": "beam at cracked wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A4",
+   "shows": "timber above brick patch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B1",
+   "shows": "framing at sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B2",
+   "shows": "diagonal brace and glass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B3",
+   "shows": "post and worn plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B4",
+   "shows": "crossbeam joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C1",
+   "shows": "rear arch spring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C2",
+   "shows": "joists over pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C3",
+   "shows": "arch apex and beams",
+   "wrong": [],
+   "small": [
+    "Visible facets in the inner curve."
+   ]
+  },
+  {
+   "render": 12,
+   "square": "C4",
+   "shows": "projecting timber end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A1",
+   "shows": "dock and fluted base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A2",
+   "shows": "path at dock head",
+   "wrong": [
+    "A large plant emerges through the paving just beyond the post."
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A3",
+   "shows": "plants across path",
+   "wrong": [
+    "Several plants sprout in the middle of intact flagstones."
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A4",
+   "shows": "bank beyond slabs",
+   "wrong": [
+    "A plant grows straight out of the last paving slab."
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B1",
+   "shows": "mooring at post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B2",
+   "shows": "bow and thwarts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B3",
+   "shows": "boat poles and seats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B4",
+   "shows": "pointed hull end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C1",
+   "shows": "braces and rope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C2",
+   "shows": "reflection below hull",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C3",
+   "shows": "hull shadow on water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C4",
+   "shows": "ripples at stern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A1",
+   "shows": "clear sky only",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A2",
+   "shows": "foliage atop corner",
+   "wrong": [
+    "An entire clump is hanging in empty sky above the rim."
+   ],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A3",
+   "shows": "top of creek span",
+   "wrong": [
+    "Several separate tufts above the arch have sky beneath them."
+   ],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A4",
+   "shows": "roots above brickwork",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B1",
+   "shows": "scrub across channel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B2",
+   "shows": "landing and mooring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B3",
+   "shows": "open water under span",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B4",
+   "shows": "palms and shutter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C1",
+   "shows": "bow at waterline",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C2",
+   "shows": "hull planking",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C3",
+   "shows": "bank and post reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C4",
+   "shows": "path by fronds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A1",
+   "shows": "islets and reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A2",
+   "shows": "distant path at bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A3",
+   "shows": "dock below porch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A4",
+   "shows": "joists against sill",
+   "wrong": [],
+   "small": [
+    "White trim is very flat beside the timber."
+   ]
+  },
+  {
+   "render": 15,
+   "square": "B1",
+   "shows": "grass by approach",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B2",
+   "shows": "woven canopy roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B3",
+   "shows": "porch post and tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B4",
+   "shows": "root and beam end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C1",
+   "shows": "path margin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C2",
+   "shows": "tripod behind seat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C3",
+   "shows": "goods under window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C4",
+   "shows": "uppermost treads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A1",
+   "shows": "tufts above arch",
+   "wrong": [
+    "Two substantial green clumps float above the cornice with clear sky beneath."
+   ],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A2",
+   "shows": "loft lights and tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A3",
+   "shows": "shutters under roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A4",
+   "shows": "outer window and verge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B1",
+   "shows": "creek arch opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B2",
+   "shows": "plastered bay and arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B3",
+   "shows": "door and porch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B4",
+   "shows": "work area by stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C1",
+   "shows": "broad leaves on path",
+   "wrong": [
+    "A large plant comes through the surface of a paving stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C2",
+   "shows": "grasses by path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C3",
+   "shows": "irregular approach stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C4",
+   "shows": "benches across yard",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A1",
+   "shows": "shutters and palms",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A2",
+   "shows": "lit entry and stoop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A3",
+   "shows": "seats under awning",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A4",
+   "shows": "fire at stair side",
+   "wrong": [
+    "The whole stair flank is one flat plane with no joints."
+   ],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B1",
+   "shows": "clumps in verge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B2",
+   "shows": "ragged path edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B3",
+   "shows": "gaps at path junction",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B4",
+   "shows": "two paths meeting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C1",
+   "shows": "grass and reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C2",
+   "shows": "edge of pale flags",
+   "wrong": [],
+   "small": [
+    "False joints run to the edge of each slab."
+   ]
+  },
+  {
+   "render": 17,
+   "square": "C3",
+   "shows": "close path stones",
+   "wrong": [
+    "Dark seams printed across the paving cut off against the actual block edges and create thin strips of stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C4",
+   "shows": "gaps between slabs",
+   "wrong": [
+    "The false bevels and seams on the upper faces conflict with actual joints."
+   ],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A1",
+   "shows": "hanging root by shaft",
+   "wrong": [
+    "Thick polygonal root has hard elbows like a bent bar."
+   ],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A2",
+   "shows": "root pair over arch",
+   "wrong": [
+    "Both have angular turns and begin abruptly on a bare white strip."
+   ],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A3",
+   "shows": "sheet of moss and ivy",
+   "wrong": [],
+   "small": [
+    "The greenery stops in a nearly straight line at the rim."
+   ]
+  },
+  {
+   "render": 18,
+   "square": "A4",
+   "shows": "foliage on column",
+   "wrong": [
+    "A square strip of leaves cuts across the white shaft and ends abruptly."
+   ],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B1",
+   "shows": "root tip above tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B2",
+   "shows": "shutter behind porch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B3",
+   "shows": "arched window and pans",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B4",
+   "shows": "pier and roof edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C1",
+   "shows": "arch beside red roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C2",
+   "shows": "overlapping clay courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C3",
+   "shows": "tile ends on timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C4",
+   "shows": "pot and cups below",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A1",
+   "shows": "stone ledge and joist",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A2",
+   "shows": "rear arch point",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A3",
+   "shows": "crossbeams above arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A4",
+   "shows": "long white cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B1",
+   "shows": "shadow under span",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B2",
+   "shows": "braced timber panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B3",
+   "shows": "cracked plaster infill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B4",
+   "shows": "edge of boarded window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C1",
+   "shows": "plain shaft base",
+   "wrong": [],
+   "small": [
+    "Pier ends abruptly at the ground."
+   ]
+  },
+  {
+   "render": 19,
+   "square": "C2",
+   "shows": "brick foundation course",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C3",
+   "shows": "brick wall and base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C4",
+   "shows": "washing by rear pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A1",
+   "shows": "shaft against sky",
+   "wrong": [],
+   "small": [
+    "Sky is visible along the side of the tall spindle."
+   ]
+  },
+  {
+   "render": 20,
+   "square": "A2",
+   "shows": "ivy and roots",
+   "wrong": [
+    "Both ivy trails have square bottoms and straight sides, as if cut from the same sheet."
+   ],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A3",
+   "shows": "arch apex and greenery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A4",
+   "shows": "flutes in shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B1",
+   "shows": "posts and pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B2",
+   "shows": "bare arch intrados",
+   "wrong": [],
+   "small": [
+    "The broad soffit has little relief or variation."
+   ]
+  },
+  {
+   "render": 20,
+   "square": "B3",
+   "shows": "far opening in shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B4",
+   "shows": "carved column group",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C1",
+   "shows": "mooring post and base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C2",
+   "shows": "water at arch foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C3",
+   "shows": "dock piling under arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C4",
+   "shows": "palm against moulding",
+   "wrong": [],
+   "small": [
+    "A thin frond appears to pass into the column."
+   ]
+  },
+  {
+   "render": 21,
+   "square": "A1",
+   "shows": "lantern on door frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A2",
+   "shows": "bench against plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A3",
+   "shows": "shutter above goods",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A4",
+   "shows": "chain and arch gap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B1",
+   "shows": "bench and porch edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B2",
+   "shows": "cups and canopy pole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B3",
+   "shows": "plate and little bowls",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B4",
+   "shows": "bench by fire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C1",
+   "shows": "carved seat leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C2",
+   "shows": "paving below pedestal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C3",
+   "shows": "table shadow on slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C4",
+   "shows": "bench foot and paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A1",
+   "shows": "rafters over carvings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A2",
+   "shows": "lantern bracket and bricks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A3",
+   "shows": "lantern beside arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A4",
+   "shows": "arch at rafter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B1",
+   "shows": "angular plaster and brick",
+   "wrong": [],
+   "small": [
+    "Sharp straight plaster cuts contrast with chipped texture."
+   ]
+  },
+  {
+   "render": 22,
+   "square": "B2",
+   "shows": "hinge pins and lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B3",
+   "shows": "ring pull and bolts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B4",
+   "shows": "trim beside brick patch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C1",
+   "shows": "post base and sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C2",
+   "shows": "lower hinge and paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C3",
+   "shows": "door at threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C4",
+   "shows": "brickwork meets flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A1",
+   "shows": "loft and eave plants",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A2",
+   "shows": "corner by landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A3",
+   "shows": "parapet against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A4",
+   "shows": "clear sky only",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B1",
+   "shows": "porch and canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B2",
+   "shows": "tripod at stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B3",
+   "shows": "steps beside arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B4",
+   "shows": "low shrubs beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C1",
+   "shows": "grass at stair foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C2",
+   "shows": "lower flight and fire",
+   "wrong": [],
+   "small": [
+    "The same dark vertical seams recur on almost every riser."
+   ]
+  },
+  {
+   "render": 23,
+   "square": "C3",
+   "shows": "stair curb and verge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C4",
+   "shows": "reeds by stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A1",
+   "shows": "open sky only",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A2",
+   "shows": "gable peak left",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A3",
+   "shows": "plaster below verge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A4",
+   "shows": "open sky above",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B1",
+   "shows": "left eave tip",
+   "wrong": [
+    "Daylight shows under a detached ribbon above the eaves."
+   ],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B2",
+   "shows": "gable beam and glass",
+   "wrong": [
+    "A section of tile hangs clear above the verge."
+   ],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B3",
+   "shows": "plaster near eave",
+   "wrong": [
+    "The red edge is visibly separate from the wood beneath."
+   ],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B4",
+   "shows": "right overhang",
+   "wrong": [
+    "The tile lip reads as a floating strip."
+   ],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C1",
+   "shows": "bank below ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C2",
+   "shows": "brace and paved top",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C3",
+   "shows": "window by landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C4",
+   "shows": "plants beyond edge",
+   "wrong": [
+    "Foliage outside the ledge appears suspended beside the timber end."
+   ],
+   "small": []
+  }
+ ],
+ "enough": "The yard, stair, creek and dock views locate each bay. Opposite gables, roof, eaves and rear views cover the loft, broken road, infill and washing. Close views isolate the porch, door, carved piers, windows, work surfaces, canopy, seating, fire, path and punt."
+}

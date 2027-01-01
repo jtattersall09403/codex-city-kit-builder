@@ -334,7 +334,7 @@ def cup(live=True):
     return m
 
 
-EYE_PROJECTION = .097
+EYE_PROJECTION = .087
 EYE_DROP = .117
 EYE_RADIUS = .045
 

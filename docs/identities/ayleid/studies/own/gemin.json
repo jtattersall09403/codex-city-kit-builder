@@ -18,43 +18,43 @@
   "below-the-bank.jpg"
  ],
  "renders_sha": [
-  "295310e6eed21884499fd186ac4e6420cc4c8123191529f4cc2660e9fb5b3aa0",
-  "426ceb581738e3524cd8313d962c3191a4bf5274bb5ee76f26e7e2727c4b3ec7",
-  "315344e801594141091fcfad9ad8a2f28be3db0021b1f5f3a688ac5747252ad5",
-  "aa259b316e8a031b102df7ef09787ecd9925f751e512d085ae16f22c5ec8df57",
-  "dcde57a58e224e959e8241ca7d558ea99a271da9ff044f8a6369b2b393ebf74f",
-  "8b64f0f15ea3f8e593b8384c1858adccbd41a690488d9cccb0512c8a0defb331",
-  "26f9f86b304de15ac40c4889fe5de75ebc3a89b242abbdcd317d1238be09ebe2",
-  "971c6ead3ff8c16e58f11e6aca48e7f1491b3b18fa3a2a1c4bf93a56cca18a0e",
-  "e57defc4fa5029519f4343dc29dd679c58a07db0f4c9d5e96c806c51711dbe0a",
-  "87b1873ffc650420b137a0556b0f53d41a8c64fed8513fca2e4ae8a09187524c",
-  "2f3474d65e65e0d70a738b00dad4388fc199694d6d875f0e69573c06cf388570",
-  "59ff223899d2b420b1689688e7e3d52cc4dd7ecc5b1c2c767f0d04f278cb7098",
-  "56d38b815a6c338dcec7e7020212c73f747b35e307bb75d2d64af047a2d274d4",
-  "a2127dbee3a733f292c513b4176cbc2b706101cfe1723545ed8dceae68977a5b",
-  "771db294810f1cdf32e2c92d8d2193137f20249205c277c346a75a5f5f60ee24",
-  "cd80de30402c6597774210cf7931bf5e4e4baa97f01d32b60440d5fd2d61368e"
+  "fdbacdec1863545dcd3231499ec1dc7732527de0fec61733622753a9332a8183",
+  "a3002e962af6133a78b661ff77817f55d145c7eee76ad19335f13988c41439bd",
+  "b62346617c9fcd6d2d5560632b726b1e270363c51d6461170f133d951d024432",
+  "18ccde8141aeb7fc8faae46ff306f46af8d9c8df2e87a5308d525f7eeedaef3b",
+  "9cf834249fbece2c49ab9a48fe66717ec1bd1e343ffceec6d19df676ccdb7fcb",
+  "516a84e91ae5efa866a6567757eae92047a486455b44f6136aa28eab59b030db",
+  "776f70f816c890aa71decf7bab614ca9bbc9c18ffc90475873bd20c4d90e59b3",
+  "0d784ba30de416d23497a847084b46916fc7d53f1bcfac11a1af811bcef56262",
+  "88adddc2d0912af747782cd5884476f54d9b59ea89e5160f1670e25ddc39f9cb",
+  "8f462ba983177102e1c7f51591e0a86ca0b3c8163e0536b4154247841a4a6528",
+  "0b3841c2dc73bed96ecbb730249065446bb937cab32f69fe680f8cbbe8a90f45",
+  "c9bf71ec0d35174d22775a4137d3b789942bf0da89ff6c4623f20efbcf4f8e0a",
+  "d73f6238f93d9bb6b57ed5ef087d3f9137ec09dd2e798e1dc16d943c1e0857fa",
+  "f28ae8b47f37b0b43c4e968141488d03eab451b4256ba95ae8ebe5ccab20e800",
+  "17689fc06b7f4a67097f5dd50d2a0e6e736e359c7ad2979671af3a7c164971f1",
+  "2378dbca8bc087afbe38957879b16083c8dd0b11f57df0dc82e243a234e3e6cc"
  ],
  "levels": [
   {
    "render": 1,
    "score": 95,
-   "says": "Deeply recessed ribs, scattered pits and eroded mossy steps retain fine detail along the approach."
+   "says": "Individual pits, broken flutes, moss tucked into deep cuts and rubble caught between ridges carry the detail from the opening to the foreground."
   },
   {
    "render": 2,
-   "score": 95,
-   "says": "Individual ledge breaks and roots remain legible even across the entire bank."
+   "score": 96,
+   "says": "The worn ribs and differing depths of broken ledges remain distinct across the bank. The cup and roll both sit within reach."
   },
   {
    "render": 3,
    "score": 93,
-   "says": "The grain blurs into long diagonal streaks low on both inside edges, losing the fine stone pits."
+   "says": "The outer walk is richly broken up, but the two near walls lose their fine grain in elongated streaks near the bottom."
   },
   {
    "render": 4,
-   "score": 90,
-   "says": "The stone grain stretches around both inner lips and the broad face behind the final tread has little relief."
+   "score": 89,
+   "says": "Both cheeks of the passage show severe stretching where the stone turns inward. The broad wall beyond the steps has little depth compared with the study."
   },
   {
    "render": 5,
@@ -89,12 +89,12 @@
   {
    "render": 11,
    "score": 95,
-   "says": "Scuffs cross the pitting and leaf clusters fill individual notches in the rim."
+   "says": "Fine scratches overlap patches of pitting, and the undercut rims carry different depths of moss and chips."
   },
   {
    "render": 12,
    "score": 95,
-   "says": "The worn crests vary in section and smaller stones lodge between the ribs."
+   "says": "Uneven stone crests hold individual fragments of rock and small tufts in their channels. The lengths vary in width and wear."
   },
   {
    "render": 13,
@@ -104,12 +104,12 @@
   {
    "render": 14,
    "score": 95,
-   "says": "Broken ledges overlap at several depths with varied roots and hanging shoots."
+   "says": "The tiered stone breaks at different depths, with roots and trailing stems crossing the joints."
   },
   {
    "render": 15,
-   "score": 95,
-   "says": "The undercuts, hollow rims and trailing vines keep the angled face rich in relief."
+   "score": 92,
+   "says": "The hooked hollows give the face real depth. Seen from below, sharp square ends and stretched grain stand out along the right ribs."
   },
   {
    "render": 16,
@@ -128,14 +128,14 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "Pitted ribs rising up the left slab",
+   "shows": "Pitted outer ribs with narrow trailing stems",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Narrow gaps and sprigs in the right slab",
+   "shows": "Opposite broken ribs below the shelves",
    "wrong": [],
    "small": []
   },
@@ -156,14 +156,14 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Slanted lower ribs beside the dark opening",
+   "shows": "Roots beside the deeply recessed stone flutes",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Dark slit and pocked right jamb",
+   "shows": "Small tufts among hollows at the foot of the wall",
    "wrong": [],
    "small": []
   },
@@ -184,17 +184,17 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "Mossy treads and three ridges along the left bank",
+   "shows": "Rubble trapped between the curved stone crests",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Treads beside the right ridges and a green slope",
+   "shows": "Moss-lined treads and three bordering ridges",
    "wrong": [],
    "small": [
-    "A patch of green slope at the right ends in an unusually straight diagonal."
+    "The bare bank patch beside the cleft has a very straight lower edge."
    ]
   },
   {
@@ -221,7 +221,7 @@
   {
    "render": 2,
    "square": "A3",
-   "shows": "Split crest against the sky",
+   "shows": "Broken crown and tufts against sky",
    "wrong": [],
    "small": []
   },
@@ -249,7 +249,7 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "Chiseled flank rising against broken ledges",
+   "shows": "Fluted flank blending into root-covered ledges",
    "wrong": [],
    "small": []
   },
@@ -277,7 +277,7 @@
   {
    "render": 2,
    "square": "C3",
-   "shows": "Cup and roll on stone before a row of ferns",
+   "shows": "Cup upright and roll lying across a low rock near the bank",
    "wrong": [],
    "small": []
   },
@@ -291,191 +291,185 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Shadowed pocket with a pale angled floor",
+   "shows": "Dark overhang and pale stone return",
    "wrong": [],
-   "small": [
-    "The inner pocket has a particularly sharp straight edge at the top."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "High tapering lip against sky",
+   "shows": "Pitted left side against sky",
    "wrong": [],
-   "small": [
-    "Some of the pale grain lengthens towards the upper lip."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Dark shoulder of the opposite slab",
+   "shows": "Dark rib at the right of the opening",
    "wrong": [],
-   "small": [
-    "A narrow streak survives along the inside silhouette."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Pocked underside of a jutting corner",
+   "shows": "Underside of recessed rock",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Pits and sloped folds inside the left slab",
+   "shows": "Pale inner face beside dark stone",
    "wrong": [],
-   "small": []
+   "small": [
+    "A few horizontal bands cut across the pale return."
+   ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Left wall framing a flooded walk and reeds",
+   "shows": "Ridges and stepping stones towards the reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Branch tread leaving the path to the right",
+   "shows": "Branching tread and opposite wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Dark stone with a diagonal crease",
+   "shows": "Recess in the dark right wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Pale ridged inner edge near the water",
+   "shows": "Diagonal fold at the foot of the left wall",
    "wrong": [
-    "The mottled stone pulls into a diagonal smear up the narrow fold."
+    "The stone texture pulls into long diagonal streaks below the overhang."
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Three winding ribs beside mossy treads",
+   "shows": "Three curved crests and chipped steps",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Broken pack stones between the right ribs",
+   "shows": "Rubble between ribs beside the right jamb",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Lower dark fold in the right wall",
+   "shows": "Dark inward fold of the right wall",
    "wrong": [
-    "The grain converges in long streaks towards a point at the bottom of the fold."
+    "The pitted grain turns into smooth streaks along the lower fold."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Shadowed projecting wall flecked with pale patches",
+   "shows": "Mottled overhanging stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Raised zigzag edge against the back wall",
+   "shows": "Sharp bends in left inner lip",
    "wrong": [
-    "The pits stretch into several parallel lines along the raised inner edge."
+    "The surface pulls into thin white stripes around the pointed bends."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Opposite stepped edge above the path",
+   "shows": "Opposite series of folded projections",
    "wrong": [
-    "Slivers of the surface pattern stretch across the sharp turns of the lip."
+    "The facets of the folded edge have stretched triangular streaks."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Pale rough wall with a broken seam",
+   "shows": "Pitted pale face on the right",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Deep shadow beneath a rock lip",
+   "shows": "Dark fluted face with small inset stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Lower left ridge with a recessed face behind",
+   "shows": "Left ridge against the end wall",
    "wrong": [
-    "The lower return loses the stone grain in broad diagonal smears."
+    "Long smooth bands run down the left return where pits should still be visible."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Right ridge turning sharply inward",
+   "shows": "Right ridge flanking the last step",
    "wrong": [
-    "The texture bends in repeated sharp chevrons around the return."
+    "The grain pinches into a twisting bundle of lines at the edge of the right wall."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Small pits on the paler outer band",
+   "shows": "Broad pale wall with recessed pits",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Foot of the left wall in shadow",
+   "shows": "Lower left seam in shadow",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Water between treads and the left wall",
+   "shows": "Stone at the waterline beside the steps",
    "wrong": [],
-   "small": [
-    "A square patch of green shows above the water at the end of the left channel."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Right water channel below folded stone",
+   "shows": "Chipped tread and base of right wall",
    "wrong": [],
-   "small": [
-    "A matching square patch shows at the end of the right channel."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Brown grey face at the base of the wall",
-   "wrong": [],
+   "shows": "Right return near the water",
+   "wrong": [
+    "The right face blurs into a broad sweep of colour beside the narrow pitted strip."
+   ],
    "small": []
   },
   {
@@ -993,16 +987,18 @@
   {
    "render": 11,
    "square": "A1",
-   "shows": "Scoured face above clumps of moss between two treads",
+   "shows": "Scratched tread above clumps of moss",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "A2",
-   "shows": "broken double rim",
+   "shows": "Broken edge of a step above the channel",
    "wrong": [],
-   "small": []
+   "small": [
+    "One chip at the upper rim has an almost rectangular corner."
+   ]
   },
   {
    "render": 11,
@@ -1021,7 +1017,7 @@
   {
    "render": 11,
    "square": "B1",
-   "shows": "worn top plane",
+   "shows": "Fine parallel scuffs over a pitted surface",
    "wrong": [],
    "small": []
   },
@@ -1091,17 +1087,17 @@
   {
    "render": 12,
    "square": "A3",
-   "shows": "low shelf and pool",
+   "shows": "Layered stones above water beside the ridges",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "A4",
-   "shows": "Three stone ribs turning at the base of the slab",
+   "shows": "Three ridges entering the cleft",
    "wrong": [],
    "small": [
-    "A few short sections of the ridges show transverse stripes."
+    "The lightest ridge carries a few close parallel stripes across the crest."
    ]
   },
   {
@@ -1121,16 +1117,14 @@
   {
    "render": 12,
    "square": "B3",
-   "shows": "gravel in groove",
+   "shows": "Pebbles wedged between the stone strips",
    "wrong": [],
-   "small": [
-    "Short straight facets along the outer crest."
-   ]
+   "small": []
   },
   {
    "render": 12,
    "square": "B4",
-   "shows": "Water and reflections against the wall",
+   "shows": "Channel alongside a step edge",
    "wrong": [],
    "small": []
   },
@@ -1158,7 +1152,7 @@
   {
    "render": 12,
    "square": "C4",
-   "shows": "Pale notched tread and trailing growth",
+   "shows": "Moss over the lip of a pale tread",
    "wrong": [],
    "small": []
   },
@@ -1305,7 +1299,7 @@
   {
    "render": 14,
    "square": "C1",
-   "shows": "hollows in rib",
+   "shows": "Hollowed ribs meeting a ledge with fine hanging stems",
    "wrong": [],
    "small": []
   },
@@ -1347,15 +1341,17 @@
   {
    "render": 15,
    "square": "A3",
-   "shows": "Two plants on the crest above ledges",
+   "shows": "Ferns on the crest above projections",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "A4",
-   "shows": "Overhanging top edge of the slab",
-   "wrong": [],
+   "shows": "Dark folded return below a pitted crown",
+   "wrong": [
+    "The grain stretches into lines that turn sharply under the projection."
+   ],
    "small": []
   },
   {
@@ -1375,15 +1371,17 @@
   {
    "render": 15,
    "square": "B3",
-   "shows": "Hollows and trailing vines in stone channels",
+   "shows": "Strands growing from deep hollows",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "B4",
-   "shows": "Protruding stone ribs on the right",
-   "wrong": [],
+   "shows": "Protruding rib below the overhang",
+   "wrong": [
+    "A rib ends in a sharp flat cut with a black triangular gap behind it."
+   ],
    "small": []
   },
   {
@@ -1403,18 +1401,18 @@
   {
    "render": 15,
    "square": "C3",
-   "shows": "hooked projection",
+   "shows": "Tall grooves and hooked stone lip",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "C4",
-   "shows": "Pitted vertical ridge beside a paler facet",
-   "wrong": [],
-   "small": [
-    "A triangular change in grain shows near the right edge."
-   ]
+   "shows": "Pitted pale faces with transverse striations",
+   "wrong": [
+    "A straight cut across the right rib abruptly breaks the grain and leaves a square lip."
+   ],
+   "small": []
   },
   {
    "render": 16,
@@ -1501,5 +1499,5 @@
    "small": []
   }
  ],
- "enough": "The approach and reverse views cover both sides of the cleft. Close views show the tread rims, water channels, stone ridges, shelf roots, the bank and its furniture, with low angles under the ledges and slab."
+ "enough": "Approach and reverse views show both walls of the cleft. Close and low views cover tread edges, stone ridges, sheltered joints, roots, bank furniture and the undersides of the slabs."
 }
