@@ -124,3 +124,4 @@
 - Scores 95, 96, 95 with no wrong squares. The earlier layout run read the new room record before its new shelf model was written. Discard that mixed run and check the full rebuild.
 - Whole readings 96, 97, 97. Kept the middle 97 with lower tied mean 97.92. Minor B4 sill shadow and wall texture change and B2 bare strip recorded in the form. All three own views passed, complete matching layout zero findings.
 - Export of 1472f341 verified with 1208 models and 68 other files, 226 MB. The inherited outdoor reading predates the new roots and camp poses. Inspect them before edits.
+- The log chest overlaps its neighbouring pallet by 8 cm. A small lockable chest keeps the finds in the same place with zero faults. Set the two pegged rails on the inside wall plane, back the gate piers, raise the stair heads and vary the terraces to follow the study.

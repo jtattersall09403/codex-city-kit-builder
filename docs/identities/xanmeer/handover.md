@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave export pushed at 1472f341. Drowned temple in temple.py next. Draw the current outdoor scene to locate the remaining inherited faults.
+**In hand** — Drowned temple, temple.py and furnishing.py. DiversCamp now solves. Build the terraces, check the new rails, wet coping, tree and gate in eight views.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

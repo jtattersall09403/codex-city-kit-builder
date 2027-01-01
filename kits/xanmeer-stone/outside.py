@@ -281,9 +281,10 @@ def leaf():
     m.solid((w/2, 0, h/2), (w, t, h)); return m
 
 
-def pier(h=3.66, w=.92, who='old', panel='serpent', state='whole', seed=1):
+def pier(h=3.66, w=.92, who='old', panel='serpent', state='whole', seed=1, core=False):
     """A square pier of single stones, wider at the foot, with a carved face and a stepped head."""
     m = Mesh(); R = random.Random(f'pier{h}{w}{who}{panel}{seed}'); loose, _, rough = WORN[state]; block(m, (0, 0, 0), (w+.30, w+.30, .30), None, .045, 'd', R=R, rough=rough); block(m, (0, 0, .30), (w+.14, w+.14, .22), None, .04, 'd', R=R, rough=rough); z = .52; top = h-.60; n = max(2, round((top-z)/.72))
+    if core: block(m, (0, 0, .20), (.76*w, .76*w, h-.35), None, .012, "", "XanRock", .42, R)
     for i in range(n): t = 1-.10*i/n; block(m, (R.uniform(-1, 1)*loose, R.uniform(-1, 1)*loose, z+(top-z)*i/n), (w*t, w*t, (top-z)/n-.005), None, .035, 'd', R=R, rough=rough)
     if panel:
         x0, y0, x1, y1 = look.PANEL[panel]; a, b = w*.33, min(top-z-.2, w*1.32)

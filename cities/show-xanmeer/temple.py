@@ -26,19 +26,25 @@ def land(x, y):
 
 
 # what the divers keep along the priests' walls: (piece, x, y, z, yaw, its row), from the middle of the house
-CAMPS = [(fittings.hung_tools, 2.66, 1.25, 1.75, -math.pi/2, dict(L=1.5, what=('rope', 'hammer', 'rope', 'pick', 'chisels'), seed=21)), (fittings.garments, -1.2, 2.84, 1.80, 0., dict(L=1.7, what=(('dun', .85), ('straw', .7), ('jade', .6)), seed=22)), (fittings.stock, 2.15, 2.35, 0, 0., dict(kind='baskets', n=1, seed=3)), (fittings.stock, 1.25, 2.42, 0, 0., dict(kind='crates', n=1, seed=5))]
+CAMPS = [(fittings.hung_tools, 2.555, 1.25, 1.94, -math.pi/2, dict(L=1.5, what=('rope', 'hammer', 'rope', 'pick', 'chisels'), seed=21)), (fittings.garments, -1.2, 2.737, 1.80, 0., dict(L=1.7, what=(('dun', .85), ('straw', .7), ('jade', .6)), seed=22)), (fittings.stock, 2.15, 2.35, 0, 0., dict(kind='baskets', n=1, seed=3)), (fittings.stock, 1.25, 2.42, 0, 0., dict(kind='crates', n=1, seed=5))]
 
 
 def outdoors():
     P = Place('DrownedTemple', water=0.)
-    z = pyramid(P, STEPS, .9-2*H, H, broken={(0, 0, 0), (0, 3, 2), (1, 3, 2), (1, 0, 0), (2, 0, 0), (2, 3, 2), (1, 1, 1), (2, 2, 0), (3, 2, 1)}, band=(None, 'keys', 'keys', 'keys', 'keys'))
-    HEAPS = []; w = round(2*U, 4); front = -2.5*U; P.put(outside.flight, (0, front, 0), 0., w=w, h=round(z, 4), cheeks=.62, state='worn', down=3.0)
+    z = pyramid(P, STEPS, .9-2*H, H, broken={(0, 0, 0), (0, 3, 2), (1, 3, 2), (1, 0, 0), (2, 0, 0), (2, 3, 2), (1, 1, 1), (2, 2, 0), (3, 2, 1)}, band=(None, 'glyph', 'keys', 'eye', 'keys'))
+    HEAPS = []; w = round(2*U, 4); front = -2.5*U; P.put(outside.flight, (0, front, 0), 0., w=w, h=round(z, 4), cheeks=.62, state='worn', dish=.035, down=3.0)
     n = 41; s = .2/.30
     P.put(outside.paving, (-U, front-.16, z-.014), 0., w=w, d=.7, seed=8)      # under the joint of stair and terrace
-    for g in (-1, 1): x = g*(U+.31); y = front-.30*(z-.95)/.203; P.put(outside.newel, (x, y, .72), 0., w=.86, h=.95, seed=2+g); P.put(carved.head, (x, y+.42, 1.565), 0., L=1.55, seed=1); P.put(fittings.cold_brazier, (g*(U+1.1), front+.85, z), 0.)
-    P.put(outside.house, (0, .55*U, z), 0., w=round(5*U, 4), d=round(3*U, 4), h=2.9, doors=((0, .5),), blind=((0, .14), (0, .86), (1, .5), (3, .5)), who='old', state='worn', crown='eye', parapet=.42)
-    for x_, y_, a_, L_ in ((-2.5*U, .55*U-1.5*U-.13, 0., 5*U), (2.5*U+.13, .55*U-1.5*U, math.pi/2, 3*U), (-2.5*U-.13, .55*U+1.5*U, -math.pi/2, 3*U)): (P.put(outside.frieze, (x_, y_, z+2.36), a_, L=round(L_, 4), H=.50), P.put(outside.frieze, (x_, y_, z+2.94), a_, L=round(L_, 4), H=.44, seed=2))
-    fw = round(1.3*U, 4); P.put(outside.flight, (-3.5*U, .9*U, 0), -math.pi/2, w=fw, h=round(z, 4), cheeks=.55, state='worn', down=3.0, seed=3)       # the priests' own stair, on the west flank
+    for g in (-1, 1): x = g*(U+.31); y = front-.30*(z-3.75)/.203; P.put(outside.newel, (x, y, 3.46), 0., w=.86, h=.95, seed=2+g); P.put(carved.head, (x, y+.42, 4.305), 0., L=1.72, seed=1); P.put(fittings.cold_brazier, (g*(U+1.1), front+.85, z), 0.)
+    P.put(outside.house, (0, .55*U, z), 0., w=round(5*U, 4), d=round(3*U, 4), h=2.9, doors=((0, .5),), blind=((0, .14), (0, .86), (1, .5), (2, .18), (2, .82), (3, .5)), who='old', state='worn', crown='eye', parapet=.42)
+    # The rear sun looks over the older sun at the waterline.
+    for f in (relics.sun_bay, relics.sun_disc):
+        P.put(f, (0, 2.05*U+(.11 if f is relics.sun_bay else .16), z+1.32), math.pi, r=.48)
+    for g in (-1, 1):
+        P.put(relics.stele, (g*1.19, -.95*U-.36, z-.06), g*.03,
+              w=.68, h=2.42, panel=('serpent', 'keeper')[g > 0], seed=4+g)
+    for x_, y_, a_, L_ in ((2.5*U, 2.05*U+.13, math.pi, 5*U), (-2.5*U, .55*U-1.5*U-.13, 0., 5*U), (2.5*U+.13, .55*U-1.5*U, math.pi/2, 3*U), (-2.5*U-.13, .55*U+1.5*U, -math.pi/2, 3*U)): (P.put(outside.frieze, (x_, y_, z+2.36), a_, L=round(L_, 4), H=.50), P.put(outside.frieze, (x_, y_, z+2.94), a_, L=round(L_, 4), H=.44, seed=2))
+    fw = round(1.3*U, 4); P.put(outside.flight, (-3.5*U, .9*U, 0), -math.pi/2, w=fw, h=round(z, 4), cheeks=.55, state='worn', dish=.035, down=3.0, seed=3)       # the priests' own stair, on the west flank
     for g in (-1, 1): y_ = .9*U+g*(.65*U+.27); x_ = -3.5*U-.30*(z-3.6)/.203; P.put(outside.newel, (x_, y_, 3.35), -math.pi/2, w=.80, h=.95, seed=5+g); P.put(carved.head, (x_+.55, y_, 4.205), -math.pi/2, L=1.35, seed=2)
     for i_ in (-1, 1):
         for j_ in (-1, 1): P.put(outside.newel, (i_*(2.5*U+.10), .55*U+j_*(1.5*U+.10), z+2.28), 0., w=.34, h=1.20, seed=6+i_+j_)      # the corner stones its friezes run into
@@ -59,7 +65,7 @@ def outdoors():
     [P.put(f_, (X+.3+x_, Y+.35+y_, base+.03+z_), a_, tag='DiversCamp', **k_) for f_, x_, y_, z_, a_, k_ in CAMPS]
     for i in range(6): P.put(outside.paving, (X+4.7+i*1.86, Y-1.0+.42*i, float(land(np.array(X+5.6+i*1.86), np.array(Y+.42*i)))-.03+.06), .22, w=1.8, d=1.8, seed=1+i % 3)
     gx, gy = X+10.4, Y+.55; gz = float(land(np.array(gx), np.array(gy))); P.put(ruins.portal, (gx, gy, gz-.10), math.pi/2+.22, w=2.1, h=3.1, lintel='glyph', teeth=0, seed=2)       # the old gate of the way to the bank
-    for q, (dx, dy) in enumerate(((-1.6, -3.3), (-1.2, 3.9))): P.put(outside.pier, (gx+dx, gy+dy, float(land(np.array(gx+dx), np.array(gy+dy)))-.15), math.pi/2+.22+(.35 if q else -.35), h=2.9, w=.84, panel=('serpent', 'keeper')[q], state='worn', seed=1+q); P.put(carved.head, (gx+dx, gy+dy, float(land(np.array(gx+dx), np.array(gy+dy)))+2.66), math.pi/2+.22+(.35 if q else -.35), L=1.15, seed=1+q)
+    for q, (dx, dy) in enumerate(((-1.6, -3.3), (-1.2, 3.9))): P.put(outside.pier, (gx+dx, gy+dy, float(land(np.array(gx+dx), np.array(gy+dy)))-.15), math.pi/2+.22+(.35 if q else -.35), h=2.9, w=.84, core=True, panel=('serpent', 'keeper')[q], state='worn', seed=1+q); P.put(carved.head, (gx+dx, gy+dy, float(land(np.array(gx+dx), np.array(gy+dy)))+2.66), math.pi/2+.22+(.35 if q else -.35), L=1.15, seed=1+q)
     P.open = [dict(id='DiversCamp', name="The divers' camp", use='yard', **{'for': 'the divers sort and sell what they bring up'}, holder='the divers', outline=[(X+.3+i*2.55, Y+.35+j*2.73) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], ground=base+.03, ways_in=[{'at': (X-3.2, Y+.35, base), 'from': 'the lake stair', 'main': True}], ways=[dict(line=[(X-4.2, Y+.2, base), (X-1.2, Y+.35, base)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(X-3.4, Y+.3, base+1.6), target=(X+1., Y+.3, base+.8))])]
     yb = STEPS[1][1]/2*U; zb = .9-2*H+H; P.put(relics.sun_bay, (0, yb+.10, zb+1.22+.25), math.pi, r=.62, seed=3); P.put(relics.sun_disc, (0, yb+.14, zb+1.22+.25), math.pi, r=.62); [P.put(relics.stele, (g*3.4, yb+.62, zb-.05), math.pi+g*.05, w=1.3, h=2.5, panel=('serpent', 'tree')[g > 0], lean=.08, seed=7+g) for g in (-1, 1)]
     HEAPS += [(-4.6, STEPS[2][1]/2*U+.9, 3.6, 1.8, 9, .95, 7), (5.6, yb+.9, 4., 1.8, 9, .9, 8)]
@@ -71,7 +77,24 @@ def outdoors():
     P.put(ruins.roots, (4.6*U, STEPS[3][1]/2*U, b+3*H), math.pi, h=H, wide=3.8, seed=3); P.plants.append(dict(id='temple-fig', kind='tree', at=[round(4.6*U, 2), round(STEPS[3][1]/2*U-.7, 2), round(b+4*H-.1, 2)], tall=8.5, wide=6., fixture='joint', why='a second fig, on the far side'))
     # what came out of the broken corner: lumps of its courses, down on the step below and out in the lake, and a root that followed them to the water
     for x, y, zz, a_, k_ in ((-9.3, -14.3, b+H-.10, .5, dict(w=2.7, d=1.35, h=1.25, pitch=.42, roll=.30, seed=1)), (-6.7, -14.9, b+H-.12, -.35, dict(w=2.3, d=1.25, h=1.15, pitch=-.30, roll=.34, seed=2)), (-12.2, -14.6, b+H-.10, 1.1, dict(w=2.0, d=1.2, h=1.1, pitch=.36, roll=-.28, seed=3)), (-7.7, -12.3, b+2*H-1.15, .25, dict(w=2.1, d=1.05, h=.95, pitch=.30, roll=.18, seed=4)), (-10.0, -17.1, b-.3, -.6, dict(w=3.1, d=1.8, h=1.9, pitch=.9, roll=.25, seed=5)), (-4.6, -17.3, b-.3, .4, dict(w=3.0, d=1.8, h=1.9, pitch=.86, roll=-.2, seed=6))): P.put(ruins.cut_fall, (x, y, zz), a_, **k_)
+    # Follow the projecting lip down its front. Leave the fresh fracture bare.
+    way = ((.34, -.015), (.06, .01), (-.17, .02), (-.225, -.04),
+           (-.225, -.21), (-.18, -.26), (-.17, -.37))
+    for t, side, along, length, seed in (
+            (1, 0, 3.0, 4., 4), (1, 2, -6., 3., 5), (1, 3, -3., 4., 2),
+            (2, 0, -11.8, 1.7, 7), (2, 0, 6.4, 4., 5), (2, 1, -9., 4., 3),
+            (2, 2, 2., 4., 4), (2, 3, 5., 3., 5), (3, 0, -8.9, 4., 2),
+            (3, 0, 2.8, 3., 4), (3, 1, -4., 3., 3), (3, 2, -9., 4., 2),
+            (4, 0, -6., 3., 5), (4, 2, -4., 3., 3), (4, 1, 1., 3., 4)):
+        a = side*math.pi/2
+        half = STEPS[t][1-side%2]*U/2
+        p = (along*math.cos(a)+half*math.sin(a), along*math.sin(a)-half*math.cos(a), b+(t+1)*H)
+        P.put(ruins.moss_skin, p, a, way=way, L=length, much=.47, thick=.06,
+              fringe=.46, seed=seed, ragged=True)
     R0 = (-6.2*U, -STEPS[2][1]/2*U, b+2*H)
+    for dx, height, roll in ((.62, 1.1, .16), (.42, 2.08, -.14)):
+        P.put(ruins.cut_fall, (R0[0]+dx, R0[1]+.44, R0[2]+height-.98),
+              -.12, w=1.35, d=.98, h=1.06, pitch=.19, roll=roll, seed=6)
     P.put(ruins.trail, R0, 0., path=((-.5, -.55, .16), (-1.0, -1.25, .10), (-1.45, -2.15, .12), (-1.75, -2.85, .08), (-1.95, -3.15, -.35), (-2.25, -3.45, -.95), (-3.0, -4.2, -1.45), (-4.1, -5.0, -2.35)), r=.17, seed=3); P.put(ruins.trail, R0, 0., path=((.9, -.5, .12), (1.7, -1.1, .09), (2.6, -1.9, .10), (3.1, -2.75, .07), (3.2, -3.1, -.4), (3.5, -3.5, -1.3), (4.0, -4.4, -2.5)), r=.13, seed=5)
     for t in (2, 3, 4):
         w_, d_ = STEPS[t-1]; w1, d1 = STEPS[t]; zz = b+t*H
