@@ -7,183 +7,183 @@
   "reef-light-8.jpg"
  ],
  "renders_sha": [
-  "273cbc578a9d855e3ef1d255e0a82c6d39701dec2ae1fb0cb73760854c5c845d",
-  "012c8c0addd3cf1c58ad386e7879e757e97ff7878b5520adba79b105047dcd4c",
-  "7a5ffaeb7b344262b75fb0e2720b1cda588c65d3144422e8180a67b27435c7a3"
+  "93ac6b7ae1d28de47bf231a3c519d5653017f2d02fa0ddea8196229cd97ca818",
+  "06f268866c2efbeffd656cfc03e898801aacc66104a624ce2d7d5468def1fd07",
+  "991c7e258aea6341a4ad0e452d6931cf3cd827e043017c9f0298f3ad2600d679"
  ],
  "whole": {
-  "says": "About as rich overall: beams, net, hearth, brick and stone dado, stair and flag floor. The study keeps more depth through the arch into the well and more massive weathered stone.",
-  "score": 93
+  "says": "Near equal: ceiling, brick, dado, flagged floor, stair and carved fireplace are as rich; ours stone is paler and cleaner with less moss, grime and depth than the study, most at the door arch.",
+  "score": 95
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "big dressed stones with pitted faces and moss, voussoirs of an arch with deep joints",
+   "shows": "big pitted, mossy dressed stones with deep joints over a voussoir arch",
    "ours": [
-    1.0,
+    1.2,
     2.8,
-    3.3,
-    5.0
+    3.1,
+    4.8
    ],
    "render": 1,
-   "there": "Voussoir arch and quoins round an iron-strapped plank door in brick, moss above",
-   "says": "Study richer in massive pitted stones with mossed depth. Our voussoirs are cleanly cut and flatter.",
-   "score": 87
+   "there": "door arch: ring of bevelled voussoirs, stone jambs, plank door with iron straps, brick around",
+   "says": "Study richer: huge deeply pitted, mossy ashlar and deep reveal. Ours has smooth flat-faced blocks with little pitting, grime or moss, a shallow arch with thin paper-flat jamb pieces and door nearly flush.",
+   "score": 85
   },
   {
    "square": "A2",
-   "shows": "plank ceiling on squared beams, laundry line with hanging cloths, net, narrow brick window",
+   "shows": "plank ceiling on squared beams, laundry line with cloths, net, brick window",
    "ours": [
     2.6,
     0,
-    6.2,
-    4.2
+    7,
+    3.2
    ],
-   "render": 1,
-   "there": "Beamed plank ceiling, slung net, drying cloth, brick, chimney top",
-   "says": "Nearly equal: our net and beams are rich; the study's line of varied cloths and window add a little.",
-   "score": 94
+   "render": 2,
+   "there": "plank ceiling on squared beams, large knotted net with floats, brick wall",
+   "says": "Equal: beams and boards have the same depth and grain, the net is as fine and fuller; the laundry is a loose thing.",
+   "score": 100
   },
   {
    "square": "A3",
-   "shows": "brick wall with window niche and brick jambs, corbel, hanging net and fish",
+   "shows": "brick wall with a narrow window, brick jambs and sill, corbel, hanging net and fish",
    "ours": [
-    6.2,
-    0.5,
-    8.8,
-    6.0
+    3.3,
+    1.4,
+    5.4,
+    4.9
    ],
-   "render": 2,
-   "there": "Stone-framed lattice window in brick, twisting root, beams",
-   "says": "As rich: stone surround, reveal and root. The study adds hung fish and net.",
-   "score": 97
+   "render": 3,
+   "there": "stone-framed barred leaded window, corbels, beams, plank ceiling, brick",
+   "says": "Ours as rich or richer: dressed surround, bars, leading and carved corbels against a plainer slit.",
+   "score": 100
   },
   {
    "square": "A4",
-   "shows": "plain brick wall, uneven courses, colour variation, a tuft of moss",
+   "shows": "plain brick wall with uneven courses, colour variation and a tuft of moss",
    "ours": [
-    6.2,
-    1.5,
-    9.2,
-    4.5
+    7.4,
+    1.8,
+    9.4,
+    3.9
    ],
-   "render": 3,
-   "there": "Brick wall with uneven courses, moss tufts, ship's wheel",
-   "says": "Equal relief and colour variation; some courses are thin and streaked.",
-   "score": 98
+   "render": 2,
+   "there": "brick wall with individual bricks in relief and colour variation, a corbel",
+   "says": "Near equal: bricks stand out with wear and colour; ours a little speckled with shallower mortar shadow; moss tuft lacking is minor.",
+   "score": 95
   },
   {
    "square": "B1",
-   "shows": "dressed stone jambs of the arch and well stonework, rope and bucket",
+   "shows": "dressed stone arch jambs, mossy stonework, rope and bucket in the well",
    "ours": [
-    1.1,
-    3.5,
-    3.4,
-    7.2
+    1.2,
+    2.9,
+    3.2,
+    7.1
    ],
    "render": 1,
-   "there": "Quoined stone door surround, plank door with iron straps, ring, curved dado",
-   "says": "Good built door; the study's moulded arch gives a deeper reveal with well and rope beyond (left out on purpose).",
-   "score": 92
+   "there": "arched doorway of voussoirs and rough jambs with plank door in brick",
+   "says": "Study richer: massive mossy pitted stones and a deep arch. Ours jambs are cleaner, flatter, little moss or wear and almost no reveal depth (well shaft arch left out).",
+   "score": 85
   },
   {
    "square": "B2",
-   "shows": "roots over brick, candle niche, shield, table with bread, barrel, sacks, stool",
+   "shows": "brick wall with roots growing over it, candle niche, shield; table, barrel, sacks, stool",
    "ours": [
-    4.7,
-    1.4,
-    9.3,
-    8.8
+    5.2,
+    2.6,
+    7.4,
+    5.3
    ],
-   "render": 2,
-   "there": "Root on brick, stone window, map board, table, barrels",
-   "says": "As rich in wall work; the study's dim candle niche adds depth.",
-   "score": 94
+   "render": 3,
+   "there": "brick wall with voussoired candle niche, shelves with pots and candles, vine",
+   "says": "Ours richer in the built work: a full dressed-stone niche and fitted shelves against a small plain recess; small vine stands for the roots.",
+   "score": 100
   },
   {
    "square": "B3",
-   "shows": "stone fireplace with voussoir arch over brick firebox, cauldron, fire irons, logs, swords",
+   "shows": "stone fireplace with lintel and voussoir arch, brick firebox, cauldron, fire, irons, logs",
    "ours": [
-    4.0,
-    3.2,
-    7.1,
+    3.9,
+    2.6,
+    6.3,
     7.2
    ],
    "render": 1,
-   "there": "Carved-arch stone hearth with corbelled mantel, pot, fire, log stacks",
-   "says": "Ours is richer in carving and layering than the study's plain lintel hearth.",
+   "there": "fireplace: carved arch, corbelled hood, brick firebox, cauldron, crane, irons, logs",
+   "says": "Ours as rich or richer: carved knotwork arch and stone hood against a plain lintel; fire and firebox equal.",
    "score": 100
   },
   {
    "square": "B4",
-   "shows": "brick wall with banner, shield, sword, candle bracket and ivy",
+   "shows": "brick wall hung with banner, shield, sword, candle bracket and ivy",
    "ours": [
-    6.4,
-    2.4,
-    9.9,
-    5.6
+    0,
+    1.6,
+    3.4,
+    4.8
    ],
-   "render": 1,
-   "there": "Brick wall with a rail of hung pans and rope, lantern, corbels",
-   "says": "Wall equal; the study's banner, shield and ivy give more depth than our small hung things. Some brick smeared into long streaks.",
-   "score": 94
+   "render": 3,
+   "there": "brick wall with ship wheel, lantern on iron bracket, peg rack",
+   "says": "Wall hangings are loose things; the brick behind is near equal in relief, a little grainy and washed out close to the lantern.",
+   "score": 95
   },
   {
    "square": "C1",
-   "shows": "stone jambs, stair going down, iron rail with scrolls",
+   "shows": "stone jambs and a stair going down with an iron scroll rail",
    "ours": [
     0,
-    1.8,
-    5,
-    7.8
+    1.5,
+    4.8,
+    7.4
    ],
    "render": 2,
-   "there": "Stone block stair with thin iron rail climbing the curved wall",
-   "says": "Study richer: scrolled ironwork and worn nosed treads. Our rail is bare rods and the stair blocks are jagged square boxes with repeated faces.",
-   "score": 83
+   "there": "stone stair on coursed rubble base with iron scroll rail and wood handrail",
+   "says": "Equal or richer: each step and block modelled, scroll ironwork; the direction (up, not down) is likeness.",
+   "score": 100
   },
   {
    "square": "C2",
-   "shows": "crates and barrels on large flagstones, rush mat",
+   "shows": "crates and barrels on large flagstones with deep joints, rush mat",
    "ours": [
     0,
-    6.8,
-    3.5,
+    6.6,
+    4,
     10
    ],
    "render": 2,
-   "there": "Flags and ashlar wall foot behind stacked casks",
-   "says": "Floor and wall equal in joints and relief. Casks are stand-ins.",
-   "score": 96
+   "there": "large irregular flagstones with deep joints, barrels, coursed wall",
+   "says": "Equal: flags have the same size, edges and joint depth; barrels are stand-ins.",
+   "score": 100
   },
   {
    "square": "C3",
    "shows": "straw pallets with cloth, stool, logs, rush mat on flagstones",
    "ours": [
     2.6,
-    5.8,
-    7.2,
-    9.9
+    6.6,
+    6.4,
+    9.8
    ],
    "render": 1,
-   "there": "Flag floor, hearth slab, striped rug",
-   "says": "Equal or richer flags and a fine hearth slab. Pallets and rug are furniture.",
+   "there": "irregular flagstone floor with deep joints, woven rug, hearth slab",
+   "says": "Equal floor: flags are varied and worn; pallets are furniture and the rug a loose thing.",
    "score": 100
   },
   {
    "square": "C4",
-   "shows": "stone dado course with capping below brick wall, pallet ends",
+   "shows": "stone dado course with capping below the brick wall, pallet ends",
    "ours": [
-    2.9,
-    4.4,
-    6.1,
-    6.4
+    3.6,
+    4.5,
+    5.8,
+    6.1
    ],
    "render": 3,
-   "there": "Curved ashlar dado under brick, above a plank floor",
-   "says": "Study richer by a projecting capping course on the dado; ours meets the brick with no cap.",
-   "score": 92
+   "there": "coursed stone dado with top course under brick, window sill",
+   "says": "Near equal: ours has more courses and relief; capping is a weak uneven course without the study clear projecting coping.",
+   "score": 95
   }
  ],
- "whole_sha": "a81567273043dd2010c70fa9e68583adb11bf35a9629ebc0ac02e768146220c6"
+ "whole_sha": "2cc5781ccabd5f3eb10716d207c7f88a2084fe820da134723c1e76e8fdf1a4af"
 }

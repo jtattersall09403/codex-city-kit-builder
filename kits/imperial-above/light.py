@@ -56,7 +56,7 @@ def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, wel
     """A round room from inside, its floor at z = 0. holes: (angle, kind) with kind door, window or slit. stair: (angle at its foot, angle at its head): treads let into the wall up to the next floor at `high`+.3. well: (a0, a1) of floor that is open for the stair below. last: its ceiling is whole."""
     from stone import TONES, corbel
     m = Mesh(); g = rnd(seed, 411); K = dict(niche=(.36, 1.15, 2.02), door=(.60, 0., 2.12), window=(.42, 1.05, 2.15), slit=(.14, 1.1, 2.3), hearth=(.72, 0., 1.35)); ho = [(a, *K[k]) for a, k in holes]; n = 48; wide = 1.02
-    T.ringwall(m, r, .9, high+.3, mat, True, holes=[h for h in ho if h[3] > .9], n=n, rows=2, col=.96); T.ringwall(m, r-.06, 0, .9, 'iwstone', True, holes=[(a, w, z, min(h, .91)) for a, w, z, h in ho if z < .9], n=n, col=.92)
+    T.ringwall(m, r, .9, high+.3, mat, True, holes=[h for h in ho if h[3] > .9], n=84, rows=2, col=.96); T.ringwall(m, r-.06, 0, .9, 'iwstone', True, holes=[(a, w, z, min(h, .91)) for a, w, z, h in ho if z < .9], n=84, col=.92)
     from stone import faced_round; faced_round(m, r-.06, -1, seed+5, tol=.03); mat == 'iwbrick' and faced_round(m, r, -1, seed+6, tol=.03, brick=True)
     for i in range(30):
         a = TAU*(i+.5)/30

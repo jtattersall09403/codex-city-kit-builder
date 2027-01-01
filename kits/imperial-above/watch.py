@@ -162,7 +162,7 @@ def bench(a0, a1, r=5.0, tiers=2, rise=.44, deep=.62, seed=0):
 
 def ringpit(r=7.0, high=4.05, pens=((math.pi*.5, 1.9, 2.3), (math.pi*.02, 1.9, 2.3), (math.pi*.98, 1.9, 2.3), (math.pi*.26, 2.5, 3.15)), stair=-math.pi/2, sand=4.9, seed=0, scorched=3, lit=()):
     """The room of the pit: a ring of stone with brick over it, arches for the pens and for the stair, sand in the middle with a worn kerb, flags round it. pens: (angle, width, height); scorched: the one that burnt."""
-    m = Mesh(); g = rnd(seed, 251); ho = [(a, w/2+.06, 0., h+.05) for a, w, h in pens]+[(stair, .78, 0., 2.3)]; T.ringwall(m, r, 1.75, high, 'iwbrick', True, holes=[h for h in ho if h[3] > 1.75]+[(a_, .36, 1.98, 2.78) for a_ in lit], n=52, rows=3); T.ringwall(m, r-.10, 0, 1.75, 'iwstone', True, holes=[(a, w, z, min(h, 1.76)) for a, w, z, h in ho], n=52, rows=2, col=.95); from stone import faced_round; faced_round(m, r-.10, -1, seed+5, tol=.03, high=(.28, .46)); faced_round(m, r, -1, seed+6, tol=.03, brick=True)
+    m = Mesh(); g = rnd(seed, 251); ho = [(a, w/2+.06, 0., h+.05) for a, w, h in pens]+[(stair, .78, 0., 2.3)]; T.ringwall(m, r, 1.75, high, 'iwbrick', True, holes=[h for h in ho if h[3] > 1.75]+[(a_, .36, 1.98, 2.78) for a_ in lit], n=120, rows=3); T.ringwall(m, r-.10, 0, 1.75, 'iwstone', True, holes=[(a, w, z, min(h, 1.76)) for a, w, z, h in ho], n=120, rows=2, col=.95); from stone import faced_round; faced_round(m, r-.10, -1, seed+5, tol=.03, high=(.28, .46)); faced_round(m, r, -1, seed+6, tol=.03, brick=True)
     k = 34
     for i in range(k):                                                      # the string course between them, of single stones
         a = TAU*(i+.5)/k
@@ -209,7 +209,7 @@ def pen(w=1.9, h=2.3, deep=3.3, seed=0, scorched=False, step=0.):
 def pier(m, high, p=.5, seed=0):
     """A square pier of single stones, each course its own height, on a stepped foot, with a moulded head."""
     g = rnd(seed, 281); m.box('iwstone', (0, 0, 0), (p-.08, p-.08, high-.05), 0, .5); block(m, (0, 0, -.02), (p+.26, p+.26, .20), arris=.05, seed=seed, skip='b', jag=.008, col=.9*WARM); block(m, (0, 0, .175), (p+.12, p+.12, .13), arris=.045, seed=seed+1, skip='', jag=.006, col=.96*WARM); z = .30; j = 0
-    while z < high-.42: h = min(g.uniform(.34, .50), high-.40-z); h = high-.40-z if high-.40-z-h < .2 else h; block(m, (*g.uniform(-.006, .006, 2), z), (p+g.uniform(-.014, .014), p+g.uniform(-.014, .014), h-.004), yaw=g.uniform(-.015, .015), arris=.034, seed=int(g.integers(999)), skip='', jag=.004, col=g.uniform(.72, 1.08)*WARM*(np.array([.86, .93, .72]) if z < .8 and g.random() < .6 else 1)); z += h; j += 1
+    while z < high-.42: h = min(g.uniform(.34, .50), high-.40-z); h = high-.40-z if high-.40-z-h < .2 else h; block(m, (*g.uniform(-.006, .006, 2), z), (p+g.uniform(-.014, .014), p+g.uniform(-.014, .014), h-.004), yaw=g.uniform(-.015, .015), arris=.034, seed=int(g.integers(999)), skip='', jag=.004, col=g.uniform(.72, 1.08)*WARM*(np.array([.94, .97, .88]) if z < .8 and g.random() < .6 else 1)); z += h; j += 1
     for w_, h_, o_ in ((p+.06, .09, .40), (p+.16, .13, .31), (p+.28, .18, .18)): block(m, (0, 0, high-o_), (w_, w_, h_), arris=.035, seed=seed+int(w_*9), skip='', jag=.005, col=g.uniform(.86, 1.02)*WARM)
 
 
@@ -220,12 +220,12 @@ def parapet(r=4.9, high=.92, gaps=(), seed=0):
     for j, (z, h, t) in enumerate(((-.16, .36, .40), (.20, high-.38, .36))):
         for i in range(n+4*j):
             k = n+4*j; a = TAU*(i+.5*(j % 2)+.25)/k; w = TAU*r/k
-            if free(a, w*.45): block(m, P(a, r, z), (w-.010, t, h-.006), yaw=a+math.pi/2, arris=.035, jag=.007, seed=i*2+j, skip='b', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.78, 1.02)*(np.array([.86, .95, .70]) if g.random() < .35 else 1)); j == 0 and m.solid(P(a, r, high/2), (w, .44, high), a+math.pi/2)
+            if free(a, w*.45): block(m, P(a, r, z), (w-.010, t, h-.006), yaw=a+math.pi/2, arris=.035, jag=.007, seed=i*2+j, skip='b', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.78, 1.02)*(np.array([.94, .97, .88]) if g.random() < .35 else 1)); j == 0 and m.solid(P(a, r, high/2), (w, .44, high), a+math.pi/2)
     k = 22
     for i in range(k):
         a = TAU*(i+.5)/k; w = TAU*r/k
         if not free(a, w*.45): continue
-        block(m, P(a, r, high-.25), (w*1.004, .68, .27), yaw=a+math.pi/2, arris=.052, jag=.010, seed=i+70, skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.86, 1.10)*(np.array([.90, .97, .80]) if g.random() < .3 else 1))
+        block(m, P(a, r, high-.25), (w*1.004, .68, .27), yaw=a+math.pi/2, arris=.052, jag=.010, seed=i+70, skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.86, 1.10)*(np.array([.94, .97, .88]) if g.random() < .3 else 1))
         if i % 2 == 1:
             for s in (1, -1): d = P(a, s, 0); greatring(m, P(a, r, 0)+d*.185+[0, 0, high-.36], d, R=.14)
     for b, h in gaps:
@@ -319,8 +319,8 @@ def scaffold(w=3.0, d=2.4, high=4.6, seed=0, tent=True, penned=True):
     m.add(works.ladder(high, W, F), (-w/2-.35, .0, 0), -math.pi/2)
     if tent:
         z = high+1.75; [works.pole(m, (x, 0, high), (x, 0, z), .04, W, seed=7) for x in (-w/2+.35, w/2-.2)]; works.pole(m, (-w/2+.1, 0, z), (w/2+.1, 0, z), .04, W, seed=8)
-        for f in (-1, 1): cover.skin(m, lambda u, t, f=f: np.array([-w/2+.12+(w-.10)*u, f*(.02+(d/2+.26)*t), z+.06-1.02*t**1.08-.15*math.sin(math.pi*t)*(.55+.45*math.sin(u*math.pi*3+1)**2)+.05*math.sin(u*17+f*3)*t]), WV, 'sacking', out=(0, f, .8), both=True, wide=.6, col=np.array([.50, .41, .28]))
-        for f in (-1, 1): E_ = [np.array([-w/2+.12+(w-.10)*u, f*(d/2+.28), z-.96+.05*math.sin(u*17+f*3)]) for u in np.linspace(0, 1, 13)]; drape._fray(m, np.array(E_), np.array([0, .25*f, -1.]), WV, np.array([.42, .34, .22]), g, .09, out=np.array([0, f, 0.])); [craft.rope(m, [E_[k_], (E_[k_][0], f*(d/2+.20), high+.06)], .011, F) for k_ in (1, 4, 8, 11)]; [craft.turned(m, (E_[k_][0], f*(d/2+.20), high-.02), (0, -.25*f, 1), [(0, .022), (.13, .020), (.15, .030), (.18, .02)], W, 'beam0', 7, .8) for k_ in (1, 4, 8, 11)]
+        for f in (-1, 1): cover.skin(m, lambda u, t, f=f: np.array([-w/2+.12+(w-.10)*u, f*(.02+(d/2-.42)*t), z+.06-1.02*t**1.08-.15*math.sin(math.pi*t)*(.55+.45*math.sin(u*math.pi*3+1)**2)+.05*math.sin(u*17+f*3)*t]), WV, 'sacking', out=(0, f, .8), both=True, wide=.6, col=np.array([.50, .41, .28]))
+        for f in (-1, 1): E_ = [np.array([-w/2+.12+(w-.10)*u, f*(d/2-.40), z-.96+.05*math.sin(u*17+f*3)]) for u in np.linspace(0, 1, 13)]; drape._fray(m, np.array(E_), np.array([0, .25*f, -1.]), WV, np.array([.42, .34, .22]), g, .09, out=np.array([0, f, 0.])); [craft.rope(m, [E_[k_], (E_[k_][0], f*(d/2-.30), high+.06)], .011, F) for k_ in (1, 4, 8, 11)]; [craft.turned(m, (E_[k_][0], f*(d/2-.30), high-.02), (0, -.25*f, 1), [(0, .022), (.13, .020), (.15, .030), (.18, .02)], W, 'beam0', 7, .8) for k_ in (1, 4, 8, 11)]
     if penned:
         for x_, y_ in C: craft.member(m, (x_*.82, y_*.82, -.1), (x_*.82, y_*.82, 1.50), .11, .11, W, 'beam0', seed=int(x_*9), col=.62); joinery.finial(m, (x_*.82, y_*.82, 1.50), (0, 0, 1), W, 'knob', r=.06, h=.13)
         for z_ in (.34, 1.08): craft.member(m, (-.42, -d*.41-.03, z_), (.46, -d*.41-.03, z_), .018, .085, I, 'strap', arris=.003); [craft.turned(m, (x_, -d*.41-.035, z_), (0, -1, 0), [(0, .022), (.012, .016), (.018, .003)], I, 'worn', 6) for x_ in (-.34, -.1, .14, .38)]; craft.turned(m, (-.44, -d*.41-.03, z_-.06), (0, 0, 1), [(0, .03), (.12, .03)], I, 'worn', 8)

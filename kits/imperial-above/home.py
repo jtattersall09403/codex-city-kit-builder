@@ -62,7 +62,7 @@ def gatewinch(w=2.7, high=3.1, seed=0):
     for i in range(9): x = -w/2+.15+(w-.3)*i/8; m.beam('iwmetal', (x, 0, .0), (x, 0, .62), .07, .024, uvrow=v, up=(0, 1, 0))
     for z in (.30, .58): m.beam('iwmetal', (-w/2+.1, -.02, z), (w/2-.1, -.02, z), .08, .026, uvrow=v, up=(0, 1, 0), ends=True)
     [craft.turned(m, (-w/2+.15+(w-.3)*i/8, -.034, z), (0, -1, 0), [(0, .022), (.012, .018), (.018, .004)], I, 'worn', 7) for i in range(9) for z in (.30, .58)]; [craft.turned(m, (-w/2+.15+(w-.3)*i/8, 0, .61), (0, 0, 1), [(0, .046), (.016, .050), (.034, .046), (.045, .02)], I, 'plate', 8, .9) for i in range(9)]
-    for s in (-1, 1): x = s*w*.32; wheel(m, (x, 0, high-.28), .215); [craft.member(m, (x+q*.09, 0, high-.30), (x+q*.09, 0, high+.02), .03, .12, I, 'strap', arris=.004) for q in (-1, 1)]; craft.chain(m, [*[(x, .19, z) for z in np.linspace(.60, high-.28, 14)], *[(x, .19*math.cos(v), high-.28+.19*math.sin(v)) for v in np.linspace(.4, math.pi-.4, 5)], *[(x, -.19, z) for z in np.linspace(high-.28, 1.20, 11)]], I, 'bar', .12, .015); craft.turned(m, (x-.10, -.06, 1.08), (1, 0, 0), [(0, .150), (.20, .150)], W, 'beam0', 12, .6); craft.turns(m, (x, -.06, 1.06), (1, 0, 0), .31, .31, 7, .019, F)
+    for s in (-1, 1): x = s*w*.32; wheel(m, (x, 0, high-.28), .215); [craft.member(m, (x+q*.09, 0, high-.30), (x+q*.09, 0, high+.02), .03, .12, I, 'strap', arris=.004) for q in (-1, 1)]; craft.chain(m, [*[(x, .19, z) for z in np.linspace(.60, high-.28, 14)], *[(x, .19*math.cos(v), high-.28+.19*math.sin(v)) for v in np.linspace(.4, math.pi-.4, 5)], *[(x, -.19, z) for z in np.linspace(high-.28, 1.20, 11)]], I, 'bar', .12, .015); craft.turned(m, (x-.10, -.06, 1.08), (1, 0, 0), [(0, .150), (.20, .150)], W, 'beam0', 12, .6); craft.rope(m, [(x-.095+.19*t, -.06+.163*math.cos(t*14*math.pi), 1.08+.163*math.sin(t*14*math.pi)) for t in np.linspace(0, 1, 85)], .0165, F, sides=5, tail=False, col=.8)
     craft.turned(m, (-w/2-.05, -.06, 1.06), (1, 0, 0), [(0, .13), (.10, .15), (.14, .13), (w-.04, .13), (w, .15), (w+.1, .13)], W, 'beam1', 12, .8)
     for s in (-1, 1):
         for k in range(4): a = k*math.pi/2+.35; x = s*(w/2-.22); craft.turned(m, (x, -.06+.12*math.cos(a), 1.06+.12*math.sin(a)), (0, math.cos(a), math.sin(a)), [(0, .030), (.24, .026), (.36, .034), (.40, .02)], W, 'edge', 7)
@@ -99,12 +99,14 @@ def washing(m, a, b, n=5, seed=0, sag=.22, long=(.5, .95), wide=(.45, .85), ends
 
 def rug(w=1.3, l=2.1, seed=0, col=(.46, .17, .12), stripes=((.05, .10, (.70, .58, .36)), (.13, .18, (.14, .20, .22)), (.21, .25, (.70, .58, .36)), (.28, .38, (.58, .30, .14)), (.41, .45, (.70, .58, .36)), (.48, .53, (.14, .20, .22)), (.72, .76, (.70, .58, .36)), (.80, .90, (.14, .20, .22)), (.95, 1.01, (.70, .58, .36)))):
     """A woven rug on a floor, its stripes at both ends, its warp knotted in a fringe, rucked here and there. Long in y; its middle is the origin."""
-    m = Mesh(); g = rnd(seed, 631); nr = max(12, round(l/.040)); nc = max(8, round(w/.062)); k = g.uniform(-.3, .3)*l          # thick weft beaten down row on row: every row a ridge, every stitch its own colour
+    m = Mesh(); g = rnd(seed, 631); nr = max(12, round(l/.030)); nc = max(8, round(w/.044)); k = g.uniform(-.3, .3)*l          # thick weft beaten down row on row: every row a ridge, every stitch its own colour
     def at(x, y, up): return np.stack((x+.012*np.sin(5*y+seed), y, .022+.006*np.sin(3.1*y+1.3*x+seed)+.005*np.sin(7*x+2*y+seed*2)+.026*np.exp(-((y-k-.25*x)/.08)**2)*np.clip(x/w+.5, 0, 1)+up), -1)
     Y_ = np.linspace(-l/2, l/2, nr+1); X_ = np.linspace(-w/2, w/2, nc+1); xm, ym = (X_[1:]+X_[:-1])/2, (Y_[1:]+Y_[:-1])/2; CX, CY = np.meshgrid(xm, ym); d = (l/2-np.abs(CY))/(l*.5); tint = np.broadcast_to(np.array(col), CX.shape+(3,)).copy()
     for a, b, c in stripes: tint[(d >= a) & (d <= b)] = c
     bx = np.abs(((CX/w+.5)*4 % 1)-.5)*2
     for y0 in np.linspace(-l*.27, l*.27, 3): v_ = np.round(np.abs(CY-y0)/.04)*.04/.15; tint[(v_+bx < 1.05) & (np.abs(CY-y0) < .15)] = np.array(stripes[0][2])*.96; tint[(v_+bx < .55) & (np.abs(CY-y0) < .15)] = np.array(stripes[1][2])
+    sd = w/2-np.abs(CX); bd = min(.15, w*.13); T_2 = np.array(stripes[0][2]); D_2 = np.array(stripes[1][2]); in_ = (sd < bd) & (np.abs(CY) < l/2-.10)          # a border up each side: a dark band between two pale lines, lozenges in it
+    tint[in_] = D_2; tint[in_ & ((np.abs(sd-bd) < .024) | (sd < .024))] = T_2*.95; tint[in_ & (np.abs(sd-bd*.52)/(bd*.30)+np.abs(((CY/.17+.5) % 1)-.5)*2 < .95)] = np.array(col)*1.15
     tint[:, (0, -1)] = np.array(stripes[1][2])*.9; tint = tint*g.uniform(.84, 1.10, (nr, 1, 1))*g.uniform(.92, 1.06, (nr, nc, 1))*(1-.14*np.exp(-(CX/(.3*w))**2))[..., None]
     PX, PY = np.meshgrid(X_, Y_); LOW = at(PX, PY, -.004); HIGH = at(PX[:-1], (PY[:-1]+PY[1:])/2, .007); T_, U_, C_ = [], [], []; v0, v1 = WV.v('wool', .08), WV.v('wool', .92)
     for a_, b_, sh_ in ((LOW[:-1], HIGH, .80), (HIGH, LOW[1:], 1.)):
