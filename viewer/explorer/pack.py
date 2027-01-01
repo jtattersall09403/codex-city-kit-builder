@@ -314,6 +314,7 @@ def furnish(city, shop, space, folder, record, M0, metres):
 def logs(shop, space, fires, metres):
     """The wood on a hearth: the game's own flame brings its logs, so here ours lie under it."""
     for n, f in enumerate(fires):
+        if f.get('kind') == 'hearth' and not f.get('own_logs') and shop.library and (k := shop.library.key('piece', 'hearth logs')): s = float(f.get('width') or 1.37)/1.37; shop.made.setdefault(k, shop.library.shapes(k)); space.add(k, shop.made[k], turn(f.get('yaw') or 0., metres(f['at']))@np.diag((s, s, s, 1.))); continue          # the bed of the flame's own model is 1.37 m wide
         if f.get('kind') == 'hearth' and not f.get('own_logs'): k = shop.draw('charred', n); w = float(f.get('width') or 1.)*.72; space.add(k, shop.made[k], turn(n*1.3, metres(f['at']))@shop.fit(k, (w, w*.7, w*.26)))
 
 
