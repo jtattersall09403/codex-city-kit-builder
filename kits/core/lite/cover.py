@@ -483,7 +483,7 @@ def mat_over(m, outline, stock, sag=0., fringe=.14, hem=True, thick=.034, col=.9
         for _ in range(int(w[-1, -1]/.085)): t = g.uniform(0, c-.001); j = int(t); a = P[-1, j]+(P[-1, j+1]-P[-1, j])*(t-j); q = down[j]+[g.uniform(-.3, .3), g.uniform(-.3, .3), -.35 if abs(down[j][2]) > .2 else 0]; _spike(m, a-down[j]*.03, a+craft.unit(q)*fringe*g.uniform(.35, 1.3), .008, stock, g, g.uniform(.6, 1.))
 
 
-def osiers(m, at, X, z0, z1, stock, out, pitch=.030, deep=.019, high=.044, col=1., seed=0, skip=None, stakes=None, closed=False, r=.015):
+def osiers(m, at, X, z0, z1, stock, out, pitch=.030, deep=.015, high=.044, col=1., seed=0, skip=None, stakes=None, closed=False, r=.015):
     """A wall of withies seen from a step away: each strip carries two or three round rods cut out of the gaps between them (sheets.root.osiers), bulges over one stake and dives behind the next, so the stakes show as short pieces between the rods and the dark behind them.
 
     at(x, z, o): points of the wall, o metres towards the eye; x and z arrays. X: where the stakes stand, .18 to .3 m apart, in whatever `at` takes; an even number of spaces where closed (a ring).
