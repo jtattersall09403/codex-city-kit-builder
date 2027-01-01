@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall round seven detailed review clear. Study readings next.
+**In hand** — WaterHall 93. Replace helix with stacked coils and spread the root base. Start in carved.py, ruins.py, then landing in temple.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -33,7 +33,7 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | drowned-temple | 89 / 89.6 | **short** |
 | IdolHall | 89 / 90.1 | **short** |
 | QuarryCave | 89 / 91.2 | **short**, fresh baseline |
-| WaterHall | 94 / 94.08 | **short**, readings 94, 95, 94 |
+| WaterHall | 93 / 93.67 | **short**, readings 96, 92, 93 |
 
 `tools/scores.py` counts 7 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 84 is missing from the register's `short`.
 

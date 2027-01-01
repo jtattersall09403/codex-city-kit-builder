@@ -93,3 +93,4 @@
 - Recorded the two changes of method in lessons.md. The new tree leaves all furnishing checks clear.
 - The west view shows the continuous flare and the door crop has no cut masonry lines across the scales. Geometry changed on one model. Inspect the throat transition in review.
 - All seven views scored 95 to 97. Small issues recorded include root stiffness, even stair staining and scale stretch at the tail. Both new scale textures reached the local export.
+- Whole scores 96, 92, 93. Kept 93. Three comparisons at 94, 94, 93 require new construction. See lessons.md. All three readers singled out the uniform body.
