@@ -1,0 +1,1236 @@
+{
+ "renders": [
+  "among-the-keystones.jpg",
+  "before-the-witnesses.jpg",
+  "down-the-stair.jpg",
+  "in-the-guard-hall.jpg",
+  "at-the-tomb.jpg",
+  "ascending-the-stair.jpg",
+  "below-the-breach.jpg",
+  "at-the-last-stone.jpg",
+  "at-the-vise.jpg",
+  "hands-of-the-witness.jpg",
+  "under-the-vault.jpg",
+  "at-the-fallen-pier.jpg",
+  "the-split-yoke.jpg"
+ ],
+ "renders_sha": [
+  "6c64f024f73889fa47c6017173c98591c69ec91ba58515aca068fa57e83a4888",
+  "8aaa6c831afa52505aaf90c2d11410347f95d547c999e44851e41f2eff5dc618",
+  "45b25ab683f499492da531b1cc995c968ed3626fb53124a1d25105aa57022cc0",
+  "a14b60f0b03e18a7bc8057c2d525e010160cd3a67bd7152f1a0a79d7907e9372",
+  "30542fe775ef8d4c9e7c78fa37018625196ae68666e153ddf8d411bb84a990dd",
+  "1e7da69ac7deab21691b514e725d215fefb41897b7c4d5b4f79fd111f2d3bd92",
+  "861f69bdedbf4170b3eecab46975936f43e3b42c83cfef21673ddbad58ad683c",
+  "ca5db4fa60595aa236a63ff2c209ca9530e288a3a4b56ee33025c3f61cadc894",
+  "a3d7fbefe116d9579698c4e5d993887a462284cbc98cc2229412882ddd5dc6db",
+  "3682f2e246ccad53ba4baa25ab84f5a6d9532e9b9c9ed53011042b1cab4688b5",
+  "00fe68de1ef10b2687ced66877d5e65eaa9c3f3292ead091fb1099550af68352",
+  "82d47f4de0c40c1027a2ed253b42d0b9490be976463a199ccacdc678dd49fbd3",
+  "23b835ea01990608903114d87facf2d3f842cfec3fbfa4129bfdcf2d9be1ee7e"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Deep coffers, fluted supports, chains, worn steps and inlay carry the view."
+  },
+  {
+   "render": 2,
+   "score": 95,
+   "says": "Layered figures and jewels balance simpler grain on the press."
+  },
+  {
+   "render": 3,
+   "score": 74,
+   "says": "Broad uninterrupted wall texture, flat braid, smooth shafts and sharp kerbs lack carved depth and weathering."
+  },
+  {
+   "render": 4,
+   "score": 70,
+   "says": "Blank wall spans, thin shelving, uniformly fluted fallen drums and a flat breach lack material depth and breakup."
+  },
+  {
+   "render": 5,
+   "score": 68,
+   "says": "The tomb and recesses rely on repeated surface patterns. The stone figure, corners and lid lack sculpted detail."
+  },
+  {
+   "render": 6,
+   "score": 96,
+   "says": "Chipped stair noses, joint variation, fragments and worked paving are convincing up close."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "Deep petal relief and rib joints carry the ceiling despite a clean rim around the roots."
+  },
+  {
+   "render": 8,
+   "score": 88,
+   "says": "Angular metalwork and a broad patterned wall band lack fine tooling and age beside the bright stone."
+  },
+  {
+   "render": 9,
+   "score": 91,
+   "says": "Strong construction and debris but smooth hardware, dark uniform grain and plain wall lose fine wear."
+  },
+  {
+   "render": 10,
+   "score": 95,
+   "says": "Hands, cuffs, carved folds, sconce and vault ribs resolve well together."
+  },
+  {
+   "render": 11,
+   "score": 97,
+   "says": "Successive fans, coffer borders, deep canopy and chain links sustain detail."
+  },
+  {
+   "render": 12,
+   "score": 95,
+   "says": "Rich pier carving, ring hardware, plated floor and drapery offset an abrupt fissure."
+  },
+  {
+   "render": 13,
+   "score": 82,
+   "says": "At this range wood grain blurs and kinks, the handle lacks end treatment and the fittings have broad faceted edges."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Blue sconce against the inscribed band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Floral coffers and hooded face",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Roots entering through broken coffers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Leaf capital over lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Screw beam and arched shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Chain and suspended jewel beside figure",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Row of hoops and crystal bearers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Shattered pier across barred opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Splintered timber foot and bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Inlaid wet path beyond steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Worn steps between side walks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Moss and fragments against shaft",
+   "wrong": [],
+   "small": [
+    "Moss is distributed in isolated similar tufts."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Pointed recessed arch and pendant",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Lamp before carved inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Hood and chain bolt",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Fanned ribs meeting ceiling bosses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Veined stone within shallow niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Turn handle above braced wooden screw frame",
+   "wrong": [],
+   "small": [
+    "Bolt heads have conspicuous facets."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Stone hands and suspended shard",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Rings before blue lit stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Low moulding beside timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Screw seated on split stone stack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Bars on bench behind plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Hoop feet on relief base and wet tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Dark cracked wall below lettering",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Fluted pillars down left of stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Stepped cornice and upper shafts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Stone panel below lettering",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Near shaft edging worn stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Roots behind lamp and rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Braid rail at column collar",
+   "wrong": [
+    "The looping band reads as a flat print and abruptly changes scale at the column."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Mottled wall above border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Braid disappearing behind rising kerb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Left treads meeting landing",
+   "wrong": [
+    "The straight sharp kerb and nearly flush looking tread edges lack the worn profiling of the main stairs."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Right tread blocks and column foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Right kerb obscuring loop pattern",
+   "wrong": [],
+   "small": [
+    "The rising kerb hides the lower loops."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Shaft partially buried by projecting wall",
+   "wrong": [
+    "The projecting wall slices away a side of the shaft and its collars."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Stepped script and broken pillar",
+   "wrong": [],
+   "small": [
+    "The inscription steps abruptly at the wall return."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Tall banded columns at corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Fluting against text strip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Sparse shelves by door to jewels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Double blind arch behind standing shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Shelves holding cup and bars",
+   "wrong": [
+    "The shelving is thin and bare across both upper tiers, with the same repeated supports and no visible joints."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Roots trailing across brown wall breach",
+   "wrong": [
+    "The breach looks like a flat patch of brown stone with two wiry roots pasted across it."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Wet paving through doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Square grate beside scattered blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Separated lengths of fallen shaft",
+   "wrong": [
+    "The toppled lengths have identical clean stripes and little fractured material around the breaks."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Cup on rubble behind broken column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Braided wall top above stone figure",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Script framed by capitals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Pendant in shallow pointed arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Flutes beside niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Stone arms around blue shard",
+   "wrong": [
+    "The arms around the crystal are angular blocks without discernible fingers."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Bronze cornered coffer under niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Braid across raised lid of long tomb",
+   "wrong": [
+    "The braid stretches into a jagged scallop across the lid, with a flat repeated pattern below."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Tomb end below relief panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Light falling on figure base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Bordered paving by tomb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Decorated tomb side on moulded base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Square corner of tomb footing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Braced hoop feet and flower plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Hanging jewel between buttresses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Last bright crystal beyond dark ones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Stone robe folds by ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Gold line and top step",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Worn nosing and curling inlay",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Wet walkway over stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Chips at right stair margin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Pooled water on dark tread",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Stone spalls on pale step",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Joints between wet stair slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Broken edges near right cheek",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Five raised petals in stone frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Flower and adjacent coffer seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Pair of panels at crossing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Coffer rim beside curving ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Grid of veined relief flowers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Roots and leaves through broken stone",
+   "wrong": [],
+   "small": [
+    "The fracture lip shows stretched stone grain."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Fractured rim beside petal panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Pointed hanging boss and collar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Arch sweeping below corner coffers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Flower bases at arch crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Coffer edge at rib junction",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Fan ribs gathering at support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Columns and lettering above tomb",
+   "wrong": [],
+   "small": [
+    "A thin triangular stone sliver projects across the shaft above the capital."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Chain anchor inside green hoop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Leaf capital beyond crystal tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Joint of sconce and stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Raised tomb above stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Green socket and faceted jewel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Rim bolt and distant crystal basin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Braid behind pale shaft",
+   "wrong": [
+    "The oversized loop band is visibly pixelated beside the column collar."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Dark stair risers and wet treads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Green feet on stone top",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Brace and base beside wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Leaf blades wrapped around shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "Pale veined niche backing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "Split timber and bolt beneath handle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "Handle end and strapped joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "Robe folds beside hoop bolt",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "Edge of stone dish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "Left brace and screw thread",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "Right post before decorated vessel",
+   "wrong": [],
+   "small": [
+    "The vessel leaves have relatively plain faces."
+   ]
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "Statue base and pedestal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "Bar within raised dish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "Bound timber shoe and chips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "Split discs against right leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "Gold line at pedestal base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "Successive flower bosses under ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "Gilt hood border beside branching stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "Brow beside rolled leaf capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "Cornice meeting curled leaf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "Crystal sconces on spreading piers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "Carved face and gold edging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "Lamp prongs around blue point",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "Inscribed band above arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "Inlaid paving and mossy feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "Gold cuff and suspended pendant",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "Carved fingers cradling shard",
+   "wrong": [],
+   "small": [
+    "The fingers have very similar rounded ends."
+   ]
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "Bar inside arch at column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A1",
+   "shows": "Curving ribs beside radiating flower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A2",
+   "shows": "Corner coffers above vault spring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A3",
+   "shows": "Coffer behind transverse arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A4",
+   "shows": "Petal tips against arch ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B1",
+   "shows": "Letter band below stone fan",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B2",
+   "shows": "Hooded profile within canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B3",
+   "shows": "Capitals spreading into vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B4",
+   "shows": "Row of deep flower pendants",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C1",
+   "shows": "Chain links and stone arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C2",
+   "shows": "Sleeve beside hanging stone bud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C3",
+   "shows": "Grille and unlit jewel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C4",
+   "shows": "Far ring and tomb stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A1",
+   "shows": "Chain in front of hooded figure",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A2",
+   "shows": "Fans springing from leaf pillars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A3",
+   "shows": "Hooded bearer beside ceiling flowers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A4",
+   "shows": "Lamp beyond fractured pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B1",
+   "shows": "Hoop and pointed jewel by shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B2",
+   "shows": "Barred niche beside mossy bases",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B3",
+   "shows": "Hoops lining route to stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B4",
+   "shows": "Jagged shaft by robe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C1",
+   "shows": "Paired relief faces of pedestal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C2",
+   "shows": "Branching gold ornament on wet slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C3",
+   "shows": "Side paving and statue foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C4",
+   "shows": "Branching fissure in broken shaft",
+   "wrong": [],
+   "small": [
+    "The dark crack has a particularly sharp zigzag contour."
+   ]
+  },
+  {
+   "render": 13,
+   "square": "A1",
+   "shows": "Strapped beam end at arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A2",
+   "shows": "Handle and warped beam edge",
+   "wrong": [
+    "The grain pinches into sharp V shapes and the cut handle has a blunt featureless end."
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A3",
+   "shows": "Screw head behind handle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A4",
+   "shows": "Right strap and splintered timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B1",
+   "shows": "Large bolt and pin at left",
+   "wrong": [],
+   "small": [
+    "Bronze collar edges are unusually crisp."
+   ]
+  },
+  {
+   "render": 13,
+   "square": "B2",
+   "shows": "Split beam and diagonal brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B3",
+   "shows": "Right diagonal below open split",
+   "wrong": [
+    "The right brace appears to stop just short of the underside of the beam."
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B4",
+   "shows": "Right strap against square post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C1",
+   "shows": "Timber grain by arch foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C2",
+   "shows": "Screw ridges and fluted stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C3",
+   "shows": "Decorated vessel behind threads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C4",
+   "shows": "Right post beside statue base",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Both stair directions and the adjoining hall and tomb show the side rooms and floor joins. Views up into the coffers and vault and beside the statues, broken pier, suspended jewels and screw press cover their high and low joints, with the beam seen at hand distance."
+}

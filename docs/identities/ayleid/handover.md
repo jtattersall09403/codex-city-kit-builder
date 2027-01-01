@@ -10,7 +10,7 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 The latest joint build produced 1178 models, 120 distant versions and 62 texture maps from 30 sheets. The worst view used 412,388 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 1,001 exterior and 3,080 interior placements match the model set. All seven door pairs, 10,184 outdoor and 8,199 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
-The 136 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
+Earlier routes, furnishings, water and pickup checks passed. The updated shared material check now requires hewn wood, a bare fibre declaration, shared roots and a shared hearth. They are being tested separately from this build. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
 The clean build and full test suite passed at 612cf7b2f after the ledge name correction. All 14 browser door directions passed across serial walks. Both library directions passed in Chromium on 127a6880d. The final refresh of 7cef6a1c5 verified both Gemin directions in Chromium with zero faults and produced 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check reports three outstanding comparisons and the new separate visual checks for all twelve spaces. Resume at Gemin.
 
@@ -35,7 +35,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-The owner resumed work on 1 January at 11:05 UTC. New waterline flaking, treads and gravel passed 136 tests and both routes. The sixth Gemin exterior has revised tread rims, rounded stone guides, hanging mats and fern crowns. It awaits independent inspection. The new order at 11:30Z requires a separate ownlook reading for every space including the nine past the study threshold. The first two ownlook inspections found cropped strands and stretched stone in the vaults and a stepped breach, angular roots and a knee gap in the court. Repairs to both are in source and await new inspection. The theatre roots, stone grain and Gemin overgrowth have been revised and need new inspections with scores per view. The theatre kerb and the lamp sockets in the halls have changed. Rebuild all six scenes before republishing. The sixth crossing passed 141 stock tests. Preserve the nine cleared spaces. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
+The sixth Gemin exterior has revised tread rims, rounded stone guides, hanging mats and fern crowns. Two close views still fall short. The theatre kerb, the hall lamp sockets and the junction of the crossing and bank have changed. The sixth crossing passed 141 stock tests. The 11:30Z order calls for a separate inspection of every space. Track that in the second table below. The primary faults found there are the next work. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
 
 ## Rebuild and draw
 
@@ -90,6 +90,7 @@ The nine earlier passes in the table are study comparisons only. The separate ch
 
 | Space | Clear views | Lowest score | Revisit |
 | --- | ---: | ---: | --- |
+| [KeystoneHall](studies/own/KeystoneHall.json) | 7 / 13 | 68 | down the stair, in the guard hall, at the tomb, at the last stone, at the vise, the split yoke |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 9 / 15 | 90 | the listening room, falling water, the low hum, the guide, thumb groove, the hollows |
 | [bath](studies/own/bath.json) | 20 / 22 | 90 | over the scales, the rising ribs |
 | [gemin](studies/own/gemin.json) | 14 / 16 | 89 | root hairs, the crust |

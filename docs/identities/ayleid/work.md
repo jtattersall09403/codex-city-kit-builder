@@ -835,3 +835,9 @@ The full route checks for the first five pairs passed. In the first scored inspe
 The outside readings found moss crossing a ledge and scales breaking the bank at Gemin, six faults in views around the sculptor's courtyard, and eight theatre views short. Reworked the bank in preview, splitting broad cushions into different lengths, keeping fine strands above the lower bed and shifting the scale hinge onto the slope. In the vault a new reading follows repairs to the rail, grip, seam and bed.
 
 The shared material check now calls for four changes to this branch. Tried hewing at house scale, bare fibre stock, branching roots and the live coal bed in scratch while the six-scene build runs. The hewing took the two presses over budget. Slimming the bronze stud tessellation kept the timber and brought both back under. The four failed tests passed on rerun. Keep this separate from the current export until the full set is rebuilt.
+
+### 12:18 UTC · Keystone Hall
+
+Seven of thirteen pictures are clear in the first independent inspection of the hall. The new reading calls out the shaft against the wall, shallow shelving, repeated breach, lid and hands on the tomb, the join of brace and beam, and metal and grain at the vise. The wall braid in the descending stair view looms much larger than the collar it runs into. A new version weaves two stone cords over a recessed strip at the same height as the pier carving. Worn stair nosings and four lengths of coping replace the sharp arris. Compare both with the current hall before keeping them. Preserve the width of the route and the original collision.
+
+The joint test copy of the four material repairs and the exterior and vault changes passed 173 tests. Three added tests of the theatre rim passed separately after correcting the broken drum diameter. Keep the tested copy separate while the current export is written and verified.
