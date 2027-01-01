@@ -174,6 +174,8 @@ class Room:
         """A fitting and its spots: each spot becomes a reserve called id, or id.<its own>."""
         m, S = made if isinstance(made, tuple) else (made, [])
         self.mesh.add(m, at, yaw, scale)
+        for p, d in m.__dict__.pop("ends", []):             # what it hangs by goes on to the roof (lived.tether)
+            self.hold(spin(yaw) @ p*scale+np.asarray(at, float), way=spin(yaw) @ d)
         for s in S:
             p = spin(yaw) @ np.array([*s.get("at", (0, 0)), 0.])+at
             name = (f"{id}.{s['id']}" if s.get("id") else id)
@@ -185,6 +187,7 @@ class Room:
     def lamp(self, made, at, yaw=0., id="lamp", light=True, why=None):
         m, F = made
         self.mesh.add(m, at, yaw)
+        self.hold((at[0], at[1], np.asarray(at, float)[2]+float(m.bounds()[1][2])))
         for i, f in enumerate(F):
             p = spin(yaw) @ np.array(f["at"])+at
             self.fires.append(dict(f, id=f"{id}-{i+1}" if len(F) > 1 else id, at=r3(p), light=light, fixture="built in", **({} if light else dict(why=why or "five lights reach the spot already"))))
@@ -214,6 +217,12 @@ class Room:
         if what in dress.FLOOR:
             w, d, h = dress.FLOOR[what]
             self.mesh.solid(at+spin(turn) @ np.array([0, -d/2, h/2]), (w, d*.92, h), turn)
+
+    def hold(self, *points, way=(0, 0, 1)):
+        """What hangs at these points is carried up (or along `way`) to whatever is over it, when the room is whole (lived.tether)."""
+        import lived
+        for p in points:
+            lived.loose_end(self.mesh, p, way)
 
     def apart(self, name, made, at, turn=0.):
         """A thing of this one room as a model of its own, so that the room's shell stays light: made() gives its mesh. It stands at its exact turn, though models are turned by steps of ten degrees."""
@@ -381,7 +390,10 @@ def made(id):
             return sc
     from lite import shade
     sc = importlib.import_module(SCENES[id]).build()
+    import lived
+    from stock import THREE as own
     for r in sc.rooms:
+        lived.tether(r.mesh, own)
         r.strew()
     take_down(sc)
     X, Y = np.meshgrid(np.arange(-60, 61, 3.), np.arange(-60, 61, 3.))

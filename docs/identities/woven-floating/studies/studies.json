@@ -27,19 +27,6 @@
  },
  {
   "of": [
-   "RibHall"
-  ],
-  "picture": "woven-hall-inside.jpg",
-  "price": 0,
-  "take": "how full a lived hall is: goods hung from the roof, shelves on ropes, jars and baskets in groups, light through the wall in patches",
-  "leave": "its square trapdoor and its painted board, which belong to other peoples; its wattle walls and thatch: these hunters roof with hides over the beast's own ribs; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
-  "against": "docs/identities/woven-floating/studies/close/RibHall.jpg",
-  "verdict": "short",
-  "says": "B4 at 42: Study far richer: woven wall with openings, lashed bundled post, rails, herbs; ours almost bare flat hide and one smooth post A1 at 45: Study far richer (wall head and roof, not its thatch): many-rod rib, rope lashings, layered roof with depth; ours flat hide sheet, smooth rib, thin poles with no lashing A4 at 45: Study richer: thick shaggy cover, bundled rib wound with rope, many rails; ours plain hide with blurred grain, smooth rib, two poles A2 at 55: Study's roof has purlins, lashed arches, a deep textured cover and a smoke hole; ours hide patches are flat painted shapes with no edge or depth, arches unlashed, vertebrae faceted and repeated A3 at 55: Same: study's rafters and lashings give depth everywhere; ours a smooth shell with few thin poles B1 at 60: Study's wall and post have deep weave, bindings and light through; ours good hung gear on a flat hide wall and a plain trunk-like post the whole at 66: Ours is warm and well furnished, but the shell is much poorer: flat painted hide on wall and roof and smooth unlashed bone tubes, against a study where every part of wall and roof is layered, bound and deep B3 at 68: Study richer in sheer count and depth: hammocks, nets, rows of pots, stacked mats on a woven wall; ours well furnished below but the wall is flat C4 at 68: Study richer: stacked mats, two large baskets, incised jar, layered mats; ours sparser, flat floor, plain jar C3 at 70: Study's layered mats, hurdle weave and stacked mats have relief; ours a flat repeated pattern C2 at 72: Study's floor has separate fringed mats with thickness on cracked clay; ours one flat tiled weave texture with flat straw cards B2 at 75: Hearth and pot well made; study has charred logs and embers and a lashed pole frame behind, ours pale uniform sticks, a blown-out glow and a plain ribbed curtain C1 at 88: Baskets and jar as fine and as full; the post foot is plain and unbound",
-  "close": "close/RibHall.json"
- },
- {
-  "of": [
    "book-bells"
   ],
   "picture": "book-bells.jpg",
@@ -219,5 +206,17 @@
   "verdict": "short",
   "says": "C4 at 62: study far richer: rumpled folds over the frame, frayed edge; ours a smooth box shape with a loose strap-like flap C3 at 70: study richer: frayed layered mats; ours flat polygon mats with pasted straw strips C2 at 75: study richer: woven table top, layered mats with frayed edges; ours bare slats and flat mats with cut edges (plate stand-in not counted) A1 at 78: study richer in structure: heavy post and pole with lashings; ours hangings crowd and hide window and timber A2 at 80: lamp level; study richer: thick posts, bindings, herbs, net, shell charm A3 at 80: study richer: thick post and roof pole with rope, rope-hung lines; ours thin rails C1 at 80: study richer: draped frayed cloth, scattered reeds; ours blanket stiff, straw one clump, roll end polygonal the whole at 82: Both full and warm. Study richer: heavy timber posts with rope bindings, rumpled cloth, frayed layered mats, grime on the wall foot. Ours has thin structure, slab-like blankets, hard-edged floor mats. A4 at 85: window level; study has a heavy lashed roof pole; ours herbs break up into ragged pixels B3 at 85: ours as full; study richer in the big bound posts and rope-hung shelf B1 at 86: ours as full; study richer in post, wall grime and rumpled cloth B2 at 88: level in fullness; study richer in posts, net and weathering B4 at 92: level; ours fringed mat is rich, wall less weathered",
   "close": "close/HomeRoom.json"
+ },
+ {
+  "of": [
+   "RibHall"
+  ],
+  "picture": "rib-hall.jpg",
+  "price": 0,
+  "take": "how a hunters' room is finished: furs that fall over their beds, hides in frames, gear on pegs, herbs under the roof, a lamp that lights it all",
+  "leave": "its walls and roof of reed: here hides are stretched over the beast's own ribs, and a wall of sewn hide is held against a wall of reed for quality alone; its size: ours is a long hall; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "cities/show-woven-floating/progress/pairs/rib-hall.jpg",
+  "verdict": "short",
+  "says": "not yet held square by square"
  }
 ]

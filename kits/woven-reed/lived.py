@@ -217,6 +217,8 @@ def pegs(P, l=1.8, what=("coil", "bag", "teeth"), seed=0):
     """A rail of split pole with pegs in it, and what hangs there. Along x at z = 0, the wall behind it at +y."""
     m = Mesh()
     craft.member(m, (-l/2, .02, 0), (l/2, .02, 0), .035, .085, P.wood, "board1", arris=.008, seed=seed, col=.8)
+    for x in (-l*.40, l*.40):                                # its two arms run back into the wall behind it
+        works.pole(m, (x, .0, .0), (x, .36, .03), .016, P.wood, sides=5, seed=seed)
     n = len(what)
     for i, k in enumerate(what):
         x = -l/2+l*(i+.5)/n
@@ -251,6 +253,40 @@ def _small_net(P, seed=0):
 
 
 
+def loose_end(m, p, way):
+    """Remembers where a cord of a room ends and which way it runs, so that `tether` can carry it on to what is there."""
+    m.__dict__.setdefault("ends", []).append((np.asarray(p, float), unit(np.asarray(way, float))))
+
+
+def tether(m, P, far=1.5):
+    """Every loose end of a finished room run on, a little upward, until it meets a wall, a rib or a beam, and made fast there on a peg. What an end already touches is no matter: its knot is hidden in it."""
+    E = m.__dict__.pop("ends", [])
+    if not E:
+        return m
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    S = EmbreeScene()
+    def stands(mat, t):                                      # what may be tied to: walls, ribs, posts and poles, never another cord or what hangs on it
+        e = np.ptp(t.reshape(-1, 3), axis=0)
+        return e.max() > .9 and (mat == P.wood.mat or e[2] > .9)
+    TriangleMesh(S, np.concatenate([q[0] for k, rows in m.parts.items() for q in rows if len(q[0]) and stands(k, np.asarray(q[0]))]).astype("f4"))
+    for p, d in E:
+        d = np.asarray(d, float)
+        best = None
+        for tilt in ((0., .25, .6, 1.2, 3.) if d[2] < .9 else (0.,)):          # the nearest hold, level first, else higher up
+            for turn in (0., .35, -.35, .8, -.8, 1.57, -1.57) if d[2] < .9 else (0.,):
+                e = unit(V(d[0]*math.cos(turn)-d[1]*math.sin(turn), d[0]*math.sin(turn)+d[1]*math.cos(turn), d[2]+tilt))
+                t = float(S.run((p+e*.06)[None].astype("f4"), e[None].astype("f4"), query="DISTANCE")[0])+.06
+                if t < far and (best is None or t*(1+.25*tilt+.2*abs(turn)) < best[0]):
+                    best = (t*(1+.25*tilt+.2*abs(turn)), t, e)
+        if best is None:
+            continue
+        q = p+best[2]*(best[1]+.02)
+        craft.rope(m, [p-best[2]*.01, p+(q-p)*.5-Z*.012*(best[2][2] < .9), q], .010, P.fibre, sides=4, tail=False)
+        craft.bind(m, q-best[2]*.05, best[2], .016, 3, P.fibre, .009, sides=5)
+    return m
+
+
 def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
     """A cord from a to b with a catch, herbs or both on it; 'leaves' hangs written or painted sheets, 'cloth' washing, 'bell' little bells of clay.
     on: metres the cord runs on past each end, straight out, into the wall it is tied to; 0 ends it in a knot."""
@@ -260,6 +296,7 @@ def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
     craft.rope(m, X, .009, P.fibre, sides=3, tail=False)
     for p, q in ((X[0], X[1]), (X[-1], X[-2])):
         o = unit((np.asarray(p, float)-q)*[1, 1, 0])
+        loose_end(m, np.asarray(p, float)+(o*on+Z*.16*on if on else 0), o)
         if on:
             craft.rope(m, [p, np.asarray(p)+o*on+Z*.16*on], .010, P.fibre, sides=3, tail=False)
         else:
@@ -343,6 +380,9 @@ def swag(m, P, a, b, drop=.55, wide=.7, seed=0, floats=True, on=.0):
             craft.rope(m, [p, p+o*on+Z*.18*on], .012, P.fibre, sides=4, tail=False)
     a, b, g = np.asarray(a, float), np.asarray(b, float), np.random.default_rng(seed)
     f = unit(b-a)
+    for p, d in ((a, -f), (b, f)):
+        o = unit(((a+b)/2)*[1, 1, 0]) if on else d
+        loose_end(m, p+(o*on+Z*.18*on if on else 0), o)
     n_ = unit(np.cross(f, Z))
     L = np.linalg.norm(b-a)
     X = lambda u, t: a+(b-a)*u-Z*(drop*(.22+.78*t)*math.sin(math.pi*u)**.8)+n_*(wide*.25*math.sin(math.pi*u)*math.sin(math.pi*t))+f*.0

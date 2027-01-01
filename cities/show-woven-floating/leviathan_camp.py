@@ -477,7 +477,11 @@ def rib_hall():
     q, a = at(.555, -1, .55)
     r.add(F.hung_shelf(P, 1.2, .32, 1.0, 2, .42, 3), q+Z*2.35, a, id="shelf")
     m.add(F.strings(P, 6, .8, 1.5, 5, "bone"), path.at(.12)[0]+Z*2.62, .5)
+    r.hold(*[path.at(.12)[0]+Z*2.64+spin(.5) @ np.array([x, 0, 0]) for x in (-.7, .7)])
     m.add(O.skull(P, 1.0, 7, .3), path.at(.985)[0]-path.at(.985)[1]*.72+Z*1.30, math.atan2(path.at(.985)[1][1], path.at(.985)[1][0])+TAU/4)
+    e_ = (path.at(.985)[0]-path.at(.985)[1]*.72)*[1, 1, 0]          # it stands on a post, lashed
+    works.pole(m, e_, e_+Z*1.52, .065, P.wood, seed=3)
+    craft.bind(m, e_+Z*1.34, Z, .066, 5, P.fibre, .014)
     for i, u in enumerate((.15, .36, .82)):
         r.lamp(F.lamp(P, "rope", .55, i), path.at(u)[0]+Z*(path.at(u)[4]-.25), i*1., f"lamp{i+1}")
     g = np.random.default_rng(8)

@@ -270,21 +270,20 @@ def broken(P):
 # ---------------------------------------------------------------------------------------------- rooms
 def tower_hall():
     R, H = TOWER["r"], TOWER["h"]
-    m, ends = W.round_inside(P, **TOWER, doors=(-TAU/4,), windows=((2.4-TAU/4, 2.4), (-1.6-TAU/4, 4.3), (1.2-TAU/4, 5.4)), age=.95, seed=5, hoops=6, bays=12, floor="mat", flood=1.25)
+    m, ends = W.round_inside(P, **TOWER, doors=(-TAU/4,), windows=((2.4-TAU/4, 2.4), (-1.6-TAU/4, 4.3), (1.2-TAU/4, 5.4)), age=.95, seed=5, hoops=5, bays=12, floor="mat", flood=1.25)
     T = W.Turn(R-.24, H-.24, "cone")
     r = Room("TowerHall", "The straw tower", m, (2.7, 2.7), 8.0, "the five families of the rice fields", "hall", "five families keep their seed rice here, and live on its shelves when the river is up", "tower-and-shell")
     r.door("straw-tower", *ends[0], "LeafMat", "out to the silt")
     r.add(F.hearth(P, .70, 5), (0, 0, 0), .4)
     r.fires.append(dict(id="hearth", kind="hearth", at=[0, 0, .22], width=.88, light=True, fixture="built in"))
-    z1, z2 = 2.75, 5.1
-    s1, a1 = F.round_stair(P, 3.7, .84, z1, -1.02, 1.75, 2, radius=lambda z: T.radius(z)-.12)
+    z1, z2 = 2.30, 5.1
+    s1, a1 = F.round_stair(P, 3.7, .98, z1, -1.02, 1.75, 2, radius=lambda z: T.radius(z+1.25)-.06)          # a pace clear of the wall, which leans in over whoever climbs
     m.add(s1)
-    m.add(F.ring_shelf(P, T.radius(z1), z1, 1.10, a1+.02, a1+4.25, 5, posts=True, rail=.9, bays=8))
-    s2, a2 = F.round_stair(P, 2.6, .78, z2-z1, a1+2.7, 1.55, 6, radius=lambda z: T.radius(z+z1)-.10)
-    m.add(s2, (0, 0, z1))
-    m.add(F.ring_shelf(P, T.radius(z2), z2, .95, a2+.02, a2+4.3, 7, posts=False, rail=.9, bays=7))
+    m.add(F.ring_shelf(P, T.radius(z1), z1, 1.55, a1+.02, a1+4.25, 5, posts=True, rail=.9, bays=8))
+    a2 = a1+4.25                                            # the high ring holds seed rice alone: under this roof nobody could stand on it, so no stair goes up
+    m.add(F.ring_shelf(P, T.radius(z2), z2, .95, a2+.02, a2+4.3, 7, posts=False, rail=.45, bays=7, brace=.42))
     for i in range(5):                                      # one shelf's length to each family
-        a = a1+.45+i*.50 if i < 4 else a1+3.95
+        a = a1+.86+i*.58 if i < 4 else a1+3.72
         r.add(F.berth(P, 1.45, .70, .16, i), W.spin(a)*(T.radius(z1)-.62)+Z*z1, a-TAU/4, id=f"shelf-bed{i+1}")
     for i in range(5):
         r.bed(f"shelf-bed{i+1}", P, ("red", "teal", "bark", "ochre", "teal")[i], 1.45, .70, .16, 3+i, long=.62, over=.15)
@@ -295,22 +294,23 @@ def tower_hall():
         if abs(math.remainder(a+TAU/4+.2, TAU)) < 1.0:      # not in the face of whoever comes in
             continue
         m.add(L_.pegs(P, .9, (("shell", "coil"), ("bag", "shell"), ("shell", "gourd"), ("net", "shell"), ("shell", "red"), ("teal", "shell"))[i], i), under(a, z1-.55, 1.02), a-TAU/4)
-        L_.line(m, P, under(a-.24, z1+1.55, .55), under(a+.26, z1+1.55, .55), ("herb", "fish", "herb", "both", "herb", "fish")[i], 7+i)
+        L_.line(m, P, under(a-.24, z1+2.02, .50), under(a+.26, z1+2.02, .50), ("herb", "fish", "herb", "both", "herb", "fish")[i], 7+i)
     for i, (a_, z) in enumerate(((.9, 4.7), (2.0, 5.0), (3.1, 4.7), (4.3, 5.0), (5.4, 4.7))):          # seed rice in the ear, by the sheaf
         p = under(a_, z, .75)
         craft.rope(m, [p+Z*.5, p], .010, P.fibre, sides=4)
+        r.hold(p+Z*.5)
         TH.hang(m, "HungRice", p, float(i))
-    L_.swag(m, P, under(1.25, 4.6, .8), under(2.15, 4.6, .8), .9, .7, 5, on=.9)
-    L_.swag(m, P, under(4.5, 4.4, .8), under(5.3, 4.4, .8), .9, .7, 6, on=.9)
+    L_.swag(m, P, under(1.75, 4.95, .55), under(2.45, 4.95, .55), .45, .5, 5, on=.5)          # over the beds, never over a stair's head
     boat_, p0 = A.boat(P, 2.5, .56, 5, age=.45), np.array([-1.15, 1.15, 3.95])
     m.add(boat_, p0, .55)
     for e in (-.95, .95):
         q0 = p0+W.spin(.55)*e
         for s in (-1, 1):
             craft.rope(m, [q0+W.spin(.55+TAU/4)*s*.30+Z*.12, q0+W.spin(.55+TAU/4)*s*.12+Z*1.35], .014, P.fibre, sides=4)
+            r.hold(q0+W.spin(.55+TAU/4)*s*.12+Z*1.35)
         craft.rope(m, [q0+W.spin(.55+TAU/4)*.34-Z*.02, q0-Z*.14, q0-W.spin(.55+TAU/4)*.34-Z*.02], .014, P.fibre, sides=4)
     for i, (a_, z0_) in enumerate(((a1+1.35, 0), (a1+3.0, 0))):          # ladders from the floor to a family's part
-        m.add(works.ladder(z1, P.wood, P.fibre, w=.40, lean=.10, past=.45), W.spin(a_)*(T.radius(z1)-1.14)+Z*z0_, a_-TAU/4)
+        m.add(works.ladder(z1, P.wood, P.fibre, w=.40, lean=.10, past=.45), W.spin(a_)*(T.radius(z1)-1.60)+Z*z0_, a_-TAU/4)
     for i, (a_, z) in enumerate(((.15, 4.3), (.45, 5.2), (.80, 4.5), (2.35, 4.4), (2.9, 5.3), (3.5, 4.5), (4.9, 5.3), (5.7, 4.6), (6.1, 5.4))):          # what the marsh gives, drying in armfuls where the smoke goes by
         p = under(a_, z, .62)
         craft.rope(m, [p+W.spin(a_)*.40+Z*.12, p], .009, P.fibre, sides=3, tail=False)
@@ -321,13 +321,13 @@ def tower_hall():
     for i, k in enumerate(lots_):
         r.goods("on-"+k.replace(".", "-"), dict(on=k), "stores", ITEMS[("stores", "bowls", "dry", "stores")[i % 4]], "crocks, bowls and dry food, a shelf to a family", "full")
     r.smoke("hearth-smoke", (0, 0, .9))
-    for i, (a, n_) in enumerate(((2.10, 5), (2.62, 4), (3.35, 6), (4.0, 4), (5.75, 4))):
+    for i, (a, n_) in enumerate(((2.10, 5), (2.62, 4), (3.35, 6), (4.0, 4))):
         r.stores(P, a, 3.45, 3+i, n_)
-    for i, a in enumerate((a1+.72, a1+1.75, a1+2.45, a1+3.2)):
+    for i, a in enumerate((a1+1.16, a1+1.75, a1+2.33, a1+3.2)):
         r.stores(P, a, T.radius(z1)-.42, 9+i, 3, z1)
     for i, (q, d, t, w_, d_) in enumerate(((.9, 2.2, .4, 1.5, 1.0), (1.75, 1.5, 2.3, 1.2, .8), (4.4, 2.1, 1.4, 1.5, 1.0))):
         W.torn_mat(m, P, (d*math.cos(q), d*math.sin(q)), t, w_, d_, .020+.004*i, 33+i, (.7, .55, .62)[i])
-    for i, (q, n_) in enumerate(((.12, 6), (.50, 5))):       # sacks and baskets against the mud under the stair
+    for i, (q, n_) in enumerate(()):       # sacks and baskets against the mud under the stair
         r.stores(P, q, 3.45, 21+i*4, n_)
     m.add(L_.rolls(P, 5, 1.5, .11, 6, "mat"), W.spin(.30)*2.75, .30-TAU/4)
     for q, d, a_ in ((1.0, 1.9, .3), (4.1, 1.7, 1.4)):
@@ -429,14 +429,15 @@ def shell_room():
     for i, (q, t_, w_, d_) in enumerate(((2.95, .5, 1.1, .7), (.35, 1.9, 1.0, .7))):
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .016, 51+i, (.8, .6)[i])
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
-        r.dress("Clams", W.spin(a)*(w-.42)+Z*-.12, a)
+        r.dress("Clams", W.spin(a)*(w-.14)+Z*-.16, a)
     r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))
     for z_, n_, s_ in ((-.16, 26, 3), (-.55, 34, 5), (-1.15, 26, 8)):          # what grows on the wall of the pool
-        TH.moss_on(m, P, [W.spin(q)*R*.975+Z*z_ for q in np.linspace(0, TAU, 30)], n_, s_, (.25, .70), (.30, .70), 1.3)
+        TH.moss_on(m, P, [W.spin(q)*R*1.005+Z*z_ for q in np.linspace(0, TAU, 30)], n_, s_, (.25, .70), (.30, .70), 1.3)
     for i, (a, what) in enumerate(((1.06, ("shell", "shell", "shell")), (2.32, ("shell", "bag", "coil")), (.15, ("shell", "net")))):
         m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))
     for i, (a, z) in enumerate(((1.18, 2.7),)):
         m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
+        r.hold(T.at(a, T.height(z), -.42))
     r.stores(P, 3.62, 2.62, 2, 3)
     r.dress("Netting", *L_.wall(T, 1.72, 2.25, .16)), r.dress("Coils", *L_.wall(T, 3.05, 1.72, .16)), r.dress("Baskets", *L_.wall(T, 1.02, .02, .10))
     m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
@@ -453,6 +454,7 @@ def shell_room():
     r.add(F.berth(P, 1.8, .74, .34, 6), W.spin(1.68)*(R-.62), 1.68-TAU/4, id="bed")
     r.bed("bed", P, "teal", 1.8, .74, .34, 6, long=.55)
     m.add(F.strings(P, 7, 1.4, 1.8, 6, "shell"), (0, .2, 3.35), .4)
+    r.hold(*[np.array([0, .2, 3.37])+spin(.4) @ np.array([x, 0, 0]) for x in (-.8, .8)])
     r.lamp(F.lamp(P, "rope", 1.2, 3), (0, 0, 3.9), 0., "lamp1")
     r.lamp(F.lamp(P, "rope", .4, 4), W.spin(2.75)*1.9+Z*2.55, 0., "lamp2")
     r.day("window-a", (2.0, 1.2, 1.7), 4.5, .7)

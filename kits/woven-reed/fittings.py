@@ -217,6 +217,7 @@ def hung_shelf(P, l=1.3, w=.34, drop=1.3, tiers=2, gap=.44, seed=0):
     for x in (-l/2-.32, l/2+.32):
         craft.rope(m, [V(x, 0, .03), V(x*1.03, -.03, .62)], .016, P.fibre, sides=4, tail=False)
         craft.bind(m, V(x, 0, .03), V(1, 0, 0), .040, 3, P.fibre, .012)
+        m.__dict__.setdefault("ends", []).append((V(x*1.03, -.03, .62), Z))
     return m, spots
 
 
@@ -252,7 +253,7 @@ def round_shelf(P, R, a0, a1, zs=(.45, .95, 1.45, 1.95), deep=.30, seed=0, radiu
     return m, spots
 
 
-def ring_shelf(P, R, z, wide=.95, a0=0., a1=TAU, seed=0, posts=True, rail=.0, tread=True, bays=None):
+def ring_shelf(P, R, z, wide=.95, a0=0., a1=TAU, seed=0, posts=True, rail=.0, tread=True, bays=None, brace=.85):
     """A ledge round the inside of a round wall, at any height: where a family sleeps, or the gallery under a roof. Walked on. z is its top."""
     m = Mesh()
     n = bays or max(5, round((a1-a0)*R/1.5))
@@ -272,7 +273,7 @@ def ring_shelf(P, R, z, wide=.95, a0=0., a1=TAU, seed=0, posts=True, rail=.0, tr
             _tie(m, P, spin(a)*(r0+.05)+Z*(z-.13), Z, .15, .17, 4, .013)
             m.solid(spin(a)*(r0+.05)+Z*z/2, (.13, .13, z))
         else:
-            _pole(m, P, spin(a)*(r1+.02)+Z*(z-.85), spin(a)*(r0+.18)+Z*(z-.16), .040, seed+i)
+            _pole(m, P, spin(a)*(r1+.02)+Z*(z-brace), spin(a)*(r0+.18)+Z*(z-.16), .040, seed+i)
         if rail:
             _pole(m, P, spin(a)*(r0+.01)+Z*(z-.05), spin(a)*(r0-.01)+Z*(z+rail+.06), .032, seed+i)
     if rail:

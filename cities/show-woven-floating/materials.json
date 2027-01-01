@@ -73,7 +73,8 @@
    "thatch": "single stems let fall on a floor among the strewn straw, never a roof"
   },
   "kits/woven-reed/skins.py": {
-   "rope and lashing": "the thread of a seam in hides: thousands of stitches of four triangles each, where one lashing costs forty"
+   "rope and lashing": "the thread of a seam in hides: thousands of stitches of four triangles each, where one lashing costs forty",
+   "thatch": "the free ends of one tuft hung over a tie in a wall of bundles: two triangles each, no roof"
   },
   "kits/woven-reed/woven.py": {
    "reed wall": "the two corners between a round-headed door and its square frame, and the depth of the doorway: pieces cut to an arch, which a straight panel cannot fill",
@@ -87,6 +88,9 @@
    "reed wall": "the reed seen from above or below on a floor, a raft's underside or the shaft of a well: pieces cut to any outline, no wall stands",
    "thatch": "armfuls of cut reed laid flat for a floor to walk on, each its own way, never a roof",
    "woven mat": "the mat over a humped bridge, which follows its arch step by step"
+  },
+  "kits/woven-reed/things.py": {
+   "reed wall": "single blades of grass on a turf bank: eight thin triangles a tuft, no wall"
   }
  },
  "WrWeave": {

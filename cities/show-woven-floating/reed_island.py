@@ -202,6 +202,7 @@ def moot_room():
     r.spots.pop()
     for i, (x, y) in enumerate(((-1.95, -3.6), (1.95, -1.2), (-1.95, 1.2), (1.95, 3.6))):
         m.add(F.catch(P, .55, 3+i), (x, y+.1, 3.05), i*1.9)
+        r.hold((x, y+.1, 3.05))
     for i, (x, y) in enumerate(((-2.12, 4.55), (2.12, 4.0))):
         r.fill(5+i, 4, (x, y-(.25 if i < 2 else 0), 0), -TAU/4 if x > 0 else TAU/4)
     r.litter(P, 420, lambda g: (lambda x, y: None if math.hypot(x, y-hy) < .95 or math.hypot(x-w[0], y-w[1]) < .9 else (x, y))(float(g.uniform(-2.6, 2.6)), float(g.uniform(-5.6, 5.4))), 3, .42)
@@ -226,12 +227,13 @@ def moot_room():
     for i, (x, y, a) in enumerate(((-1.9, 3.3, TAU/4), (1.9, 3.3, TAU/4))):
         r.add(F.hung_shelf(P, 1.5, .34, 1.15, 2, .46, i), (x*.94, y, 2.35), a, id=f"shelf{i+1}")
     r.add(F.strings(P, 9, 1.0, 1.9, 6), (0, 1.0, 3.50), .0)
+    r.hold((-.9, 1.0, 3.52), (.9, 1.0, 3.52))
     r.add(F.creel(P, 1.0, .32, 9), (2.0, -5.35, 0))
     for i, (x, y, z) in enumerate(((0, -2.7, 3.72), (-1.1, 3.5, 3.45), (1.1, 3.5, 3.45))):
         r.lamp(F.lamp(P, "rope", 1.05, i), (x, y, z), i*.7, f"lamp{i+1}")
     r.day("smoke-hole", (0, hy, 3.7), 5., .8, what="the day in the smoke hole")
     r.waters.append(dict(id="well", at=[w[0], w[1], -DECK], radius=A.WELL, what="the lake, dark green, still, seen down the well"))
-    r.fur("high-seat", P, (.42, .31, .21), 7, h=.30)
+    r.fur("high-seat", P, (.42, .31, .21), 7, h=.16)
     r.goods("fish", dict(on="fish-table"), "kitchen", ITEMS["fish"], "a trodh and a red snapper on their sides, a knife, a bowl of clams", "full")
     r.goods("dais", dict(on="high-seat"), "household", ITEMS["elder"], "the oldest raft-master's drum, her shell cup and a turtle shell she keeps darts in", "few")
     r.goods("cords", dict(on="shelf1.tier0"), "for sale", ITEMS["darts"], "darts tied in bundles and the poison to dip them in", "full")
@@ -281,6 +283,7 @@ def home_room():
     r.litter(P, 130, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.6*math.sqrt(g.uniform(.12, 1))), 6)
     r.lamp(F.lamp(P, "rope", .95, 3), (0, .1, 3.15), 0., "lamp1")
     r.add(F.strings(P, 5, .7, .9, 8, "shell"), (.9, -.9, 2.45), .8)
+    r.hold(*[np.array([.9, -.9, 2.47])+spin(.8) @ np.array([x, 0, 0]) for x in (-.4, .4)])
     r.day("window-a", (1.7, .9, 1.6), 4., .6)
     r.day("window-b", (-1.7, 1.0, 1.6), 4., .6)
     r.fur("bed3", P, (.46, .33, .22), 5, .85, 1.1)

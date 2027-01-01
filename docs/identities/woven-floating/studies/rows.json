@@ -21,17 +21,6 @@
   "leave": "the bare floor boards; ferns and standing water on the floor: this hall is lived in and dry; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
   "rounds": ""
  },
- "woven-hall-inside": {
-  "of": [
-   "RibHall"
-  ],
-  "price": 0,
-  "asked": "",
-  "judged": "Given with the brief.",
-  "take": "how full a lived hall is: goods hung from the roof, shelves on ropes, jars and baskets in groups, light through the wall in patches",
-  "leave": "its square trapdoor and its painted board, which belong to other peoples; its wattle walls and thatch: these hunters roof with hides over the beast's own ribs; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
-  "rounds": ""
- },
  "book-bells": {
   "of": [
    "book-bells"
@@ -184,6 +173,17 @@
   "judged": "Great: a family lives here.",
   "take": "bedding, shelf, lines, pegs, the new sheaf, litter",
   "leave": "pillows of cloth: they lay their heads on rolled mats; two-coloured rags for bedding: these people weave a bordered blanket; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "rounds": ""
+ },
+ "rib-hall": {
+  "of": [
+   "RibHall"
+  ],
+  "price": 0,
+  "asked": "",
+  "judged": "The same picture as hunters-hut.jpg: the nearest study of this people's own rooms. The hall had been held against woven-hall-inside.jpg, which shows another people's building (order of 1 January 2027).",
+  "take": "how a hunters' room is finished: furs that fall over their beds, hides in frames, gear on pegs, herbs under the roof, a lamp that lights it all",
+  "leave": "its walls and roof of reed: here hides are stretched over the beast's own ribs, and a wall of sewn hide is held against a wall of reed for quality alone; its size: ours is a long hall; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
   "rounds": ""
  }
 }

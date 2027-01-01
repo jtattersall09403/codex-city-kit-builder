@@ -333,8 +333,8 @@ def lantern_room():
     r.left = [dict(id="walls", at="zone:A", why="nobody hangs anything on the walls, because Archon's pilots steer by them")]
     r.gives = [dict(kind="service", what="a bunk on the shaded side of the lamp, soup and rice wine", new=True), dict(kind="service", what="boots cut from the lantern's own hide, which turn lightning", new=True)]
     r.people = [dict(who="the pilot's widow", at="counter", side="back", does="serves")]
-    r.door("inn-hatch", (-1.55, -2.35, .06), .9, "LeafStore", "down to the store in the hull", partner="store-ladder", kind="trap")
-    m.add(A.well(P, seed=3, ladder=False, deep=.01, collar=.09), (-1.55, -2.35, 0), 0., .84)
+    r.door("inn-hatch", (1.50, -1.80, .06), .62, "LeafStore", "down to the store in the hull", partner="store-ladder", kind="trap")
+    m.add(A.well(P, seed=3, ladder=False, deep=.01, collar=.09), (1.50, -1.80, 0), 0., .84)
     return r
 
 

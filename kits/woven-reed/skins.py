@@ -39,8 +39,8 @@ def smoked(z, top, k=.5):
     return 1-k*min(1., max(0., z/top-.45)/.55)**1.3
 
 
-def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=True, soot=.5, foot=0., mirror=False, flood=0., row="reed", ragged=.10):
-    """ragged: how many of its ties have loose ends hanging over them, 0 to 1. flood: how high the river comes each year; below it the reed is grey with dried mud, and a brown line is left along it.
+def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=True, soot=.5, foot=0., mirror=False, flood=0., row="reed", ragged=.10, bare=(9, 9)):
+    """bare: heights between which no end hangs, where a head passes. ragged: how many of its ties have loose ends hanging over them, 0 to 1. flood: how high the river comes each year; below it the reed is grey with dried mud, and a brown line is left along it.
     mirror: the surface runs from foot to foot over a roof, so both its ends are damp."""
     F, g = P.fibre, np.random.default_rng(seed+5)
     U, a, T, b = _measure(S)
@@ -76,11 +76,16 @@ def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=
         o = np.asarray(out((us[i]+us[i+1])/2, ts[1]), float)
         m.grid(F.mat, W, np.array(UV), np.array(c), True, flip=bool(np.cross(W[1, 2]-W[1, 1], W[2, 1]-W[1, 1]) @ o < 0))
         for j in range(1, len(ts)-1):                        # where its straw was cut and tied in again the ends hang out over the tie
-            if g.random() < ragged:
+            if g.random() < ragged and not bare[0] < float(W[j, 1][2]) < bare[1]:
                 e = W[j, 1]*.5+W[j, 2]*.5+o*.006
                 x_, d = unit(W[j, 2]-W[j, 1]), unit(W[j-1, 1]-W[j, 1])
                 w_ = wide*g.uniform(.45, .75)
-                cover.fringe(m, e-x_*w_, e+x_*w_, d+o*g.uniform(.02, .16)+x_*g.uniform(-.18, .18), g.uniform(.24, .52), o, F, np.asarray(c[j][1])*g.uniform(.75, 1.35), g, lift=.008)
+                d = unit(d+o*g.uniform(.02, .12)+x_*g.uniform(-.18, .18))*g.uniform(.13, .30)
+                k_, t_ = .2*int(g.integers(5))+.004, g.uniform(0, .6)          # the free half of a tuft alone: its root is under the tie
+                E_ = [e-x_*w_, e+x_*w_, e+x_*w_+d, e-x_*w_+d]
+                E_ = E_ if np.cross(E_[1]-E_[0], E_[2]-E_[1]) @ o > 0 else [E_[1], E_[0], E_[3], E_[2]]
+                f0, f1 = F.v("fringe", t_), F.v("fringe", t_+.38)
+                m.quad(F.mat, *E_, [(k_+.070, f0), (k_+.070, f1), (k_+.168, f1), (k_+.168, f0)], np.asarray(c[j][1])*g.uniform(.55, .95))
         if g.random() < .5:                                 # a stalk or two that has sprung from the wall, still held at one end
             for _ in range(int(g.integers(1, 3))):
                 j = int(g.integers(1, len(ts)-1))

@@ -848,7 +848,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     elif skin == "shell":
         cover.skin(m, S, P.fibre, "mat", inn, wide=.62, col=lambda u, t: np.array((.90, .88, .82))*(.95-.42*t)*(1-.5*max(0, 1-t/.16)), seed=seed)
     else:
-        K.bundled(m, S, inn, P, age, seed, *((.17, .045) if h > 6 else ()), flood=flood, row="thatch" if h > 6 else "reed", ragged=.55 if h > 6 else .12)          # a tower's is its own straw, tied as it came
+        K.bundled(m, S, inn, P, age, seed, *((.17, .045) if h > 6 else ()), flood=flood, row="thatch" if h > 6 else "reed", ragged=.45 if h > 6 else .12, bare=(2.9, 5.2) if h > 6 else (9, 9))          # a tower's is its own straw, tied as it came
     kindr = ribs or P.rib
     big = .10 if kindr == "reed" else .075 if kindr == "pole" else .13
     for i in range(bays):
