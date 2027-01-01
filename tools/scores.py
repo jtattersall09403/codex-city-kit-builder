@@ -67,7 +67,7 @@ def words(score):
     """One line for whoever comes to use the kit."""
     if not score: return 'NEVER SCORED: read it first, then bring it to 95'
     n = f", {score['passed']} of {score['of']} scenes and rooms passed" if 'of' in score else f" ({score['from']})"
-    return f"{score['is']:g} of 100{n}, {score['at']}: "+('at the bar' if at_bar(score) else 'UNDER 95, bring it up')
+    return f"{score['is']:g} of 100{n}, {score['at']}: "+('at the bar' if at_bar(score) else 'UNDER 95, bring it up' if score['is'] < BAR else f"{score['of']-score['passed']} not passed yet, bring them to 95")
 
 
 def write(city, root=ROOT, today=None):
