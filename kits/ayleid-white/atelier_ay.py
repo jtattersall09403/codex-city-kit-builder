@@ -172,12 +172,23 @@ def lockplate():
         a = j*tau/14
         B.folio(m,(0,.348,.354),(.235*cos(a),.312,.36+.23*sin(a)),FRONT,.041,.042,
                 .022,M if j%2 else WHITE,1.4,6)
-    craft.member(m,(0,.376,.281),(0,.376,.632),.112,.076,SILVER,"strap",arris=.012)
-    craft.member(m,(0,.25,.59),(0,.392,.59),.112,.076,SILVER,"strap",arris=.012)
-    a = np.linspace(0,tau,17)
-    B.bead(m,np.stack((.083*np.sin(a),.449-.02*np.cos(a),.318+.087*np.cos(a)),1),
-           .016,M,tone=1.73)
-    craft.member(m,(0,.378,.413),(0,.464,.413),.058,.06,BRONZE,"bar",arris=.006)
+    # Three knuckles on a transverse hinge, the middle one belonging
+    # to the drop plate. The draw ring bears on a second bronze eye.
+    craft.member(m,(0,.379,.328),(0,.379,.552),.098,.051,SILVER,"strap",arris=.012)
+    craft.member(m,(0,.235,.588),(0,.394,.588),.128,.049,SILVER,"strap",arris=.009)
+    for x0,x1 in ((-.079,-.037),(-.033,.033),(.037,.079)):
+        craft.turned(m,(x0,.411,.56),(1,0,0),[(0.,.022),(.004,.029),
+                   (x1-x0-.004,.029),(x1-x0,.022)],BRONZE,"bar",sides=12)
+    craft.pin(m,(-.082,.411,.56),(.082,.411,.56),.012,SILVER,"worn")
+    for z in (.49,.452,.348):
+        craft.pin(m,(0,.377,z),(0,.408,z),.008,BRONZE,"bar",heads=(False,True))
+    # The staple bends back into the plate on either side of the grip.
+    t=np.linspace(0.,pi,13)
+    B.bead(m,np.stack([0*t,.393+.079*np.sin(t),.409+.041*np.cos(t)],1),
+           .012,M,normal=(1,0,0),tone=1.49,n=8)
+    a = np.linspace(0,tau,29)
+    B.bead(m,np.stack((.082*np.sin(a),.469-.031*np.cos(a),.343+.087*np.cos(a)),1),
+           .014,M,tone=1.61,taper=1.-.22*np.cos(a),n=8)
     return m
 
 

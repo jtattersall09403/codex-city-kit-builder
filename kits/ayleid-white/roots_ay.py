@@ -190,15 +190,18 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
                     lengths = np.linalg.norm(np.diff(bank[0],axis=0),axis=1)
                     run = lengths.sum()
                     if run>.21 and (not m.seat_aisle or np.min(abs(bank[...,1]))>m.seat_aisle):
-                        u = scatter.choice([.507,.757])
-                        across = np.array([u,u+.236])
+                        # Loose reed fragments lie at different angles.
+                        # A full standing spray here reads as black wires
+                        # when the player looks down the length of a row.
+                        u = scatter.choice([.007,.507])
+                        across = np.array([u,u+.486])
                         if scatter.random()<.5:
                             across = across[::-1]
                         along = np.r_[0.,lengths.cumsum()]/run
                         if scatter.random()<.5:
                             along = 1.-along
-                        uv = np.stack(np.meshgrid(across,.006+.488*along,indexing='ij'),axis=-1)
-                        m.grid(SHED,bank+.005*up,uv,scatter.uniform(.83,1.46),back=True)
+                        uv = np.stack(np.meshgrid(across,.506+.488*along,indexing='ij'),axis=-1)
+                        m.grid(SHED,bank+.005*up,uv,scatter.uniform(.66,1.08),back=True)
                 # A few reed tips lie out beyond the damp line.
                 if scatter.random()<.23:
                     trace(SHED,stone[5:7,j:j+2],(.007,.994,.493,.506),.005*up,.93)
@@ -486,7 +489,7 @@ def _runner(seed, i, deep, rise, rows, width, hand, height):
     return p
 
 
-def _fronds(cover,g,at,scale):
+def _fronds(cover,g,at,scale,*,trailing=False):
     """Arched epiphytes. A young upright spear, then progressively older
     spreading blades whose weight brings their tips below the crotch."""
     look=climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF)
@@ -498,8 +501,13 @@ def _fronds(cover,g,at,scale):
         a=start+k*2.4+g.uniform(-.23,.23)
         d=direction(a)
         size=scale*g.uniform(.74,1.21)
-        mid=at+size*(d*((.34+.099*k)*t**1.34)
-                     +[0.,0.,1.]*((.96-.194*k)*t+.33*np.sin(math.pi*t)))
+        if trailing:
+            run=(.43+.117*k)*t**1.24
+            lift=(.79-.194*k)*t+.33*np.sin(math.pi*t)-.19*t**2
+        else:
+            run=(.34+.099*k)*t**1.34
+            lift=(.96-.194*k)*t+.33*np.sin(math.pi*t)
+        mid=at+size*(d*run+[0.,0.,1.]*lift)
         roll=g.uniform(-.58,.58)*t
         edge=size*.223*(direction(a+math.pi/2)*np.cos(roll)+[0.,0.,1.]*np.sin(roll))
         tint=g.uniform(1.32,2.06)*np.array([[.44,.49],[.87,.81],[1.,.96],[.96,1.],[.89,.94]])
@@ -519,7 +527,7 @@ def drift(seed=0,hand=1,height=5.85):
             r=_girth(i,j/(len(path)-1))
             at=_heartwood(path)[j]+r*np.array([-.41,-.29*hand,.68])
             scale=green.uniform(.74,1.22) if j>40 else green.uniform(.39,.76)
-            _fronds(cover,green,at,scale)
+            _fronds(cover,green,at,scale,trailing=True)
     x=np.linspace(-6.24,.81,45)
     # A longitudinal rib follows each runner. Earth sits below the bark
     # across the daylight side and returns into the tread on either edge.
@@ -607,14 +615,16 @@ def skirt(seed=0, hand=1, height=5.85):
         r = g.uniform(.18,.33)*(1-.98*t)**(.65+.27*math.cos(phase))
         r *= 1.+.16*np.sin(t*13+phase)+.11*np.cos(t*18-phase)
         path[:,0]+=.079*np.sin(24*t+phase)*np.sin(math.pi*t)
+        path[:,0]+=.34*np.sin(8*t+phase)*np.exp(-((t-.67)/.14)**2)
+        path[:,1]-=.19*hand*np.sin(10*t+phase)**2*np.exp(-((t-.64)/.14)**2)
         path[:,1]+=hand*.071*np.sin(t*32+phase)*np.sin(math.pi*t)
         r[:3] *= [.28,.63,.87]
         _root(cover,_ease(path),r,7,phase,.94,weathered=True)
         green=bays.rng(f"rind-{seed}-{i}")
         if i%2==0:
-            _fronds(cover,bays.rng(f"crest-{seed}-{i}"),path[9]-(0.,hand*r[9]*.7,0.),.94)
+            _fronds(cover,bays.rng(f"crest-{seed}-{i}"),path[9]-(0.,hand*r[9]*.7,0.),.94,trailing=True)
         for k in (7,13,19,25):
-            _canopy(cover,green,path[k]-(0.,hand*r[k]*.61,0.),green.uniform(.21,.47))
+            _canopy(cover,green,path[k]-(0.,hand*r[k]*.61,0.),green.uniform(.21,.47),droop=.38*math.sin(phase+k)**2)
         # A mat of epiphytes anchors the last forks in the damp crack.
         for k in (29,32):
             at=path[k].copy()
@@ -721,8 +731,8 @@ def fall(seed=0,hand=1):
                 feeder[:,1]+=.08*hand*grip*np.sin(feeder[:,2]*6.)
             _root(cover,feeder,np.linspace(.081,.005,16),5,phase+.12,.79)
         # Crooks collect leaf mould where they hook over the coping.
-        _fronds(cover,ivy,path[4]+[0.,0.,.71*girth],ivy.uniform(.71,1.12))
-        _fronds(cover,ivy,path[29]-[.06,0.,0.],ivy.uniform(.61,1.03))
+        _fronds(cover,ivy,path[4]+[0.,0.,.71*girth],ivy.uniform(.71,1.12),trailing=True)
+        _fronds(cover,ivy,path[29]-[.06,0.,0.],ivy.uniform(.61,1.03),trailing=True)
         # Preserve the measured routing of the next limb.
         g.uniform(size=10)
     return m
@@ -806,7 +816,7 @@ def fibres(seed=0,hand=1,height=5.85):
             path[1:-1]+=.23*(path[2:]+path[:-2]-2*path[1:-1])
             _root(cover,_ease(path),(1-t*.89)*g.uniform(.035,.082),5,i+j,.96)
             if k%2==0:
-                _canopy(cover,g,path[2],g.uniform(.27,.63))
+                _canopy(cover,g,path[2],g.uniform(.27,.63),droop=.44*math.sin(i+2*k)**2)
                 _ivy(m,g,main[j],direction(-2.6*hand),g.uniform(.22,.57),g.uniform(.29,.63))
             else:
                 fork=_curve([path[2],path[3]+(-.04,.08*hand,.06),
@@ -833,6 +843,8 @@ def suckers(seed=0,hand=1,height=5.85):
             p+=v*((reach*1.09+.073)*np.sin(math.pi*t)**.45)[:,None]
             p[1:-1]+=.25*(p[:-2]+p[2:]-2*p[1:-1])
             r=g.uniform(.025,.056)*(.96-.81*t+.11*np.sin(t*13))
+            for _ in range(3):
+                p[1:-1]+=.26*np.diff(p,2,axis=0)
             _root(cover,_ease(p),r,4,i+2*k,.74)
             for l in (3,5,9,12):
                 d=unit(p[l+1]-p[l-1])*g.uniform(.07,.17)
@@ -856,7 +868,8 @@ def suckers(seed=0,hand=1,height=5.85):
                      main[5]+[-.32,.18*hand,.15],
                      main[9]+[-.13,-.18*hand,.29],foot],len(t))
         path[:,1]+=.12*np.sin(6*t+i)*np.sin(math.pi*t)
-        path[1:-1]+=.32*np.diff(path,2,axis=0)
+        for _ in range(5):
+            path[1:-1]+=.32*np.diff(path,2,axis=0)
         r=.097*(1.-.83*t**1.55)
         _root(cover,_ease(path),r,5,i+seed,.94)
         # Dip a finer fork along the opposite face of the buttress.

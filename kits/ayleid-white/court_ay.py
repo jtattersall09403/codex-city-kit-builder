@@ -1,4 +1,5 @@
 """Silver mounts, pierced ceiling and catch drain for the square courts."""
+from dataclasses import replace
 import math
 
 import numpy as np
@@ -9,7 +10,7 @@ import works_ay as W
 from lite import craft
 from lite.mesh import Mesh
 from sheets import stains
-from stock import RAIN, DARK, FLOOD, QUARTZ, SILVER, TRIM, WASH, WELK, WHITE, WORN, sweep, unit
+from stock import RAIN, DARK, FLOOD, CHASED, SILVER, TRIM, WASH, WELK, WHITE, WORN, sweep, unit
 
 
 def _base(h, state):
@@ -62,35 +63,42 @@ def _base(h, state):
     return m
 
 
-def _silver(m, center, profile, n=12, band=None):
+def _silver(m, center, profile, n=12, band=None, chase=None):
     """Turn the shaft and rolled edges. Each stop gives radius, level and tarnish."""
     r,z,c = np.array(profile).T
     t = np.linspace(0, math.tau, n+1)
     p = np.stack([r[:,None]*np.cos(t), r[:,None]*np.sin(t),
                   np.broadcast_to(z[:,None],(len(r),len(t)))],2)
-    # The dull pins and links keep the forge sheet. For the bright turned
-    # surfaces use the polished, steel-reflecting part of the unlit atlas.
-    uv = np.stack(np.broadcast_arrays(.724+.02*z[:,None]+.06*r[:,None],
-                                      -.044+.088*t/math.tau),2)
-    tone = c[:,None,None]*np.broadcast_to([1.,.64,.53],p.shape)
-    # Rotate wear about the axis as the metal was turned. Let the
-    # environment make the sharp glints. The broad values are tarnish.
-    phase=.46+3.13*center[0]+.52*center[2]
-    flat=.5+.5*np.cos(3*t+phase+z[:,None]*.63)
-    speck=.5+.5*np.sin(7*t[None,:]+9*z[:,None]+phase)
-    tone*= (.09+.43*flat+.13*speck+.71*flat**7)[...,None]
-    tone*=np.clip(.76+4.7*(c-.77),.15,1.45)[:,None,None]
+    # Unroll by distance over the moulding so even a flat ledge has grain.
+    run = np.r_[0., np.cumsum(np.hypot(np.diff(r), np.diff(z)))]
+    phase = 3.13*center[0]+.52*center[2]+.46
+    # Tarnish survives in the necks and in patches between rubbed arrises.
+    wear = np.cos(3*t+phase+z[:,None]*1.7)+.48*np.sin(5*t+9*z[:,None]-phase)
+    rub = np.clip(.73*c[:,None]**1.5+.22*wear+.15*c[:,None],.14,1.)
+    tone = rub[...,None]*[.95,.99,1.]
+    if run[-1] > .5:
+        # The shaft runs lengthwise down the silver plate. Keep the UV seam
+        # clear of the narrower edge rows of the atlas.
+        uv = np.stack(np.broadcast_arrays(phase+run[:,None]*1.6,
+                                          SILVER.v("plate",.97-.94*t/math.tau)),2)
+        m.grid(SILVER.mat,p+center,uv,tone)
+        return
+    # Lay the paired chased leaves between the two rolls of each shoe.
+    # Smaller knuckles use just the hammered field of the silver plate.
+    if chase is not None:
+        uv = np.stack(np.meshgrid(2*t/math.tau+phase, chase),2)
+        m.grid(CHASED,p+center,uv,tone*[.92,.97,1.])
+        return
+    uv = np.stack(np.meshgrid(phase+t*max(r)*2.2,
+                               SILVER.v("plate",.97-.94*run/run[-1])),2)
     if band is None:
-        m.grid(QUARTZ,p+center,uv,tone,smooth=True)
+        m.grid(SILVER.mat,p+center,uv,tone)
         return
     # Abrasion brightens the two rolls but leaves the inset strap dark.
     for part in (slice(None,band+1),slice(band+1,None)):
         for j in np.arange(len(r))[part][:-1]:
             sl = slice(j,j+2)
-            if min(c[sl]) < .68:
-                m.grid(DARK,p[sl]+center,uv[sl],(.12,.18,.23))
-            else:
-                m.grid(QUARTZ,p[sl]+center,uv[sl],tone[sl])
+            m.grid(SILVER.mat,p[sl]+center,uv[sl],tone[sl])
     strap = np.stack(np.meshgrid(t*r[band],SILVER.v("bar",[.02,.98])),2)
     m.grid(SILVER.mat,p[band:band+2]+center,strap,(.29,.36,.43))
 
@@ -125,15 +133,18 @@ def mount(height=.72, reach=1.72, state="standing"):
     m = _base(height,state)
     fallen = state=="fallen"
     pins = Mesh()
+    # Twice the sampling density on rivet heads, within the plain plate row.
+    rivet = replace(SILVER,metres=.5)
     for x in (-.135,.135):
         _silver(pins,(x,-.06,0),[(.092,-.045 if fallen else -.008,.35),(.092,.013,.98),(.087,.017,.32),(.08,.019,.93),(.078,.029,.96),
-                (.069,.058,.29),(.068,.065,.55),(.074,.074,.96),(.067,.083,1),(.026,.083,.72),(.026,.006,.22)],n=18)
+                (.069,.058,.29),(.068,.065,.55),(.074,.074,.96),(.067,.083,1),(.026,.083,.72),(.026,.006,.22)],n=18,
+                chase=[.007,.07,.1,.14,.21,.79,.84,.9,.94,.975,.995])
         if state=="empty":
             pins.poly(DARK,[(x+.03*math.cos(a),-.06+.03*math.sin(a),.01)
                             for a in np.arange(12)*math.tau/12],col=.21)
             continue
         _silver(pins,(x,-.06,0),[(.027,.06,.58),(.027,.093,1),(.022,.106,.98),
-                (.022,.15,.7),(.022,reach*.52,.91),(.022,reach-.29,.76),(.022,reach-.08,1),(.018,reach-.035,.98),(0,reach,.97)],n=14)
+                (.022,.15,.7),(.022,reach*.52,.91),(.022,reach-.29,.76),(.022,reach-.08,1),(.018,reach-.035,.98),(0,reach,.97)],n=12)
         for z in (reach*.52,reach-.24):
             _silver(pins,(x,-.06,z),[(.022,-.046,.38),(.048,-.027,.74),(.052,-.02,1),
                     (.048,.018,.39),(.047,.021,.89),(.05,.026,.98),(.022,.036,.97)],band=2)
@@ -145,11 +156,11 @@ def mount(height=.72, reach=1.72, state="standing"):
         # The eye for the ankle pin is riveted through the rolled front lip.
         _silver(pins,(x,.113,.14),[(.009,-.049,.33),(.017,-.04,.97),
                  (.012,-.032,.73),(.012,.032,.78),(.018,.041,1.),(.011,.047,.91),(0,.048,.51)],8)
-        craft.pin(pins,(x-.026,.11,.14),(x+.026,.11,.14),.019,SILVER,"bar",sides=8)
+        craft.pin(pins,(x-.026,.11,.14),(x+.026,.11,.14),.019,rivet,"plate",sides=8)
     if not fallen:
         if state!="empty":
             _cuff(pins,(0,-.06,reach-.24),.117,22)
-            craft.pin(pins,(0,.04,reach-.24),(0,.097,reach-.24),.02,SILVER,"bar",sides=8)
+            craft.pin(pins,(0,.04,reach-.24),(0,.097,reach-.24),.02,rivet,"plate",sides=8)
             m.solid((0,-.06,height+reach/2),(.31,.08,reach))
         return m.add(pins,(0,0,height))
     m = Mesh().add(W.tilt(m,"x",-math.pi/2),(0,-.32,.45))

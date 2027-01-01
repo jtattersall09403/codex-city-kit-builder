@@ -1432,7 +1432,7 @@ def rubble(r=1.8, n=14, seed=0, mat=WHITE, big=.55):
     for i in range(n):
         a, q = g.uniform(0, math.tau), r*math.sqrt(g.uniform(0, 1))
         s = big*g.uniform(.4, 1.)*(1.1-.6*q/r)
-        block(m, (q*math.cos(a), q*math.sin(a), max(0., .25*(1-q/r)*g.uniform(0, 1))), g, s, mat, g.uniform(.75, .95), solid=s > .3)
+        block(m, (q*math.cos(a), q*math.sin(a), .25*(1-q/r)*g.uniform(0, 1)), g, s, mat, g.uniform(.75, .95), solid=s > .3, bed=0.)
     return m
 
 
@@ -1891,24 +1891,24 @@ def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21, *, host=N
             # only where the wood enters the seam. Keep the toe fixed.
             t = np.linspace(0.,1.,len(arm))
             arm[:-4,1] += side*.25*np.sin(np.linspace(0.,math.pi,len(arm)-4))**2
-            heel = min(.119,girth*1.16)*(1.-.92*t**2)
+            heel = min(.119,girth*1.41)*(1.-.84*t**4)
             _root(cover,arm,heel,5,i,.99)
             if i%2:
-                _canopy(cover,g,arm[5],g.uniform(.49,.78))
+                _canopy(cover,g,arm[5],g.uniform(.49,.78),droop=.29)
             if not i%2:
                 fork = _curve([arm[4],(r-.53*deep,y+.43*reach,z-.32*rise),
                                (r-1.11*deep,y+.24*reach,z-.82*rise),
                                (r-1.56*deep,y+.31*reach,z-2.19*rise)],9)
                 grip(fork,i-2,.93)
                 fork[:-3,1] -= side*.19*np.sin(np.linspace(0.,math.pi,len(fork)-3))**2
-                _root(cover,fork,girth*np.linspace(.58,.033,len(fork)),4,i+.42,.91)
+                _root(cover,fork,min(.164,girth)*(.72-.61*np.linspace(0.,1.,len(fork))**3),4,i+.42,.91)
     spine.append((r0-.41*deep,y-.11,-.11))
     path = _curve(spine,round(6.5*rows))
     radius = thickness*np.linspace(1.,.15,len(path))
     radius[:5] *= [.11,.26,.52,.76,.94]
     if host is not None:
         grip(path,-1,.54)
-        radius[-3:] *= [.96,.82,.62]
+        radius[-5:] *= [1.18,1.26,1.46,1.68,1.32]
     _root(cover,path,radius,7,seed,1.04)
     return m
 
@@ -1928,9 +1928,13 @@ def laid(m):
 def cave_mouth():
     """Where the white hall ends and the lamias' caverns begin: a wide bone broken through to green rock, shut by its own fall. The cavern is another kit's."""
     m = bays.wall("wide")
+    slab(m, "AyDark", -1.5, -2.2, 1.5, 0., -.36, 0., .01, .45, under=True)
+    m.solid((0., -1.1, -.18), (3., 2.2, .36))
+    m.solid((0., -2.28, 2.1), (3., .16, 4.2))
     m.add(rubble(1.5, 18, 9, big=.8), (0, -1.0, 0))
     m.poly("AyDark", [(1.5, -2.2, 0), (-1.5, -2.2, 0), (-1.5, -2.2, 4.2), (1.5, -2.2, 4.2)], None, .35)
     for q in (-1, 1):
+        m.solid((q*1.58, -1.35, 2.1), (.16, 1.7, 4.2))
         P = [(q*1.5, -2.2, 0), (q*1.5, -.5, 0), (q*1.5, -.5, 4.2), (q*1.5, -2.2, 4.2)]
         m.poly("AyDark", P if q > 0 else P[::-1], None, .4)
     return m

@@ -117,16 +117,30 @@ def column(height,seed):
             part=g.uniform(.21,.83)
             k=int(g.integers(2))
             band[k]+=part*(band[1-k]-band[k])
+            # Alternate long iron runs beneath broken drums with short
+            # damp patches protected by the cups of the standing capitals.
+            if height:
+                cell=("run-red","slick","run-blue","moss-2")[(seed+j+i)%4]
             _mark(m,band,cell,g.uniform(.52,.94))
+        # Fine streaks follow individual flutes from the collar down.
+        if hi[2]=="flutes" and z-lo[1]>.39:
+            for j in range(4):
+                a=(j*3+seed+i+np.arange(2))*math.pi/6
+                direction=np.stack((np.cos(a),np.sin(a),0*a),1)
+                lower=(lo[0]+.003)*direction+lo[1]*UP
+                upper=(r+.003)*direction+z*UP
+                h=.19+.76*(.5+.5*math.sin(seed+4*j+height+i))
+                _mark(m,np.stack((lower*h+upper*(1-h),upper)),
+                      "run-blue" if (j+seed)%2 else "run-red",.73)
     for z,r in ((.34,.36),(1.52,.35)):
-        a=g.uniform(-.76,.28)
+        a=g.uniform(-.76,.28)+(.87 if height else -.19)*seed
         for j in range(4 if height else 3):
             d=roots.direction(a+g.uniform(-.58,.55))
             w=np.cross(UP,d)*g.uniform(.039,.123)
             p=d*r+UP*z
             roots.lock(bays.m_cover(m),p-w,p+w,-UP*g.uniform(.17,.39)+d*(.16 if z<1 else -.018),
                        'moss',col=g.uniform(1.04,1.78),bow=-.043,N=d)
-        _fronds(m,g,roots.direction(a)*r+UP*(z-.015),.24 if z>1 else .36,4 if height else 3)
+        _fronds(m,g,roots.direction(a)*r+UP*(z-.015),(.19+.075*seed) if z>1 else .36,4 if height else 3)
     return m
 
 

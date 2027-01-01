@@ -305,6 +305,7 @@ def gemin(w, outside):
     if outside:
         w.path("round stones to cleft", [(0, 13.2, .14), (0, 10.56, .14), (0, 1, .14)])
         w.path("ruin warden", [(0, 10.56, .14), (4, 10.56, .46), (6, 10.56, .46), (6, 8, .46)])
+        w.leg("west rock shelf", (-4.1, 7.05, 1.84), (-4.1, 6.18, 2.19), width=.9)
         return
 
     w.path("first level", [(0, .9, 0), (0, -7, 0), (4, -7, 0)])

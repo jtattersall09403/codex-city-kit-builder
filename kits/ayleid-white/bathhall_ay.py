@@ -312,7 +312,7 @@ EYE_DROP = .117
 EYE_RADIUS = .045
 
 
-def hook(eye=True, seed=1, projection=.34):
+def hook(eye=True, seed=1, projection=.34, *, recess=0.):
     """Wall fitting includes the bronze loop. Adjustable projection, 6 mm section for the 40 × 40 × 10 mm ring (Skyrim.esm 0877AB). The loose ring is recorded separately."""
     m = Mesh()
     if eye:
@@ -365,8 +365,8 @@ def hook(eye=True, seed=1, projection=.34):
                           -.18*np.sin(164*p[...,1])+1.6*(.04-p[...,1]),0.,1.)
             c*=1.-oxide[...,None]*[.62,.43,.55]
         return m
-    craft.bent(m, [(0, -.03, 0), (0, .185, 0), (0, .30, -.076), (0, .397, -.066), (0, .435, .02)], .046, .044, BRONZE, "bar", up=(1, 0, 0), arris=.006)
-    craft.bent(m, [(.084*math.cos(a), .02, .084*math.sin(a)) for a in np.linspace(0, math.tau, 15)], .028, .028, BRONZE, "bar", up=(0, 1, 0), arris=.004)
+    craft.bent(m, [(0, -.03-recess, 0), (0, .185, 0), (0, .30, -.076), (0, .397, -.066), (0, .435, .02)], .046, .044, BRONZE, "bar", up=(1, 0, 0), arris=.006)
+    craft.bent(m, [(.084*math.cos(a), .009-recess, .084*math.sin(a)) for a in np.linspace(0, math.tau, 15)], .028, .028, BRONZE, "bar", up=(0, 1, 0), arris=.004)
     m.add(W.drape(8, seed, (.47, 1.01), .052), (0, .235, .02))
     for rows in m.parts.values():
         for p,_,_,normals in rows:

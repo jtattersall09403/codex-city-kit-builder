@@ -115,7 +115,7 @@ def outside():
         P.put(f"AyColumn{h}", lambda h=h: W.column(4.5, .32, h), x, y, Z, t)
     P.put("AyDrums3", lambda: W.drums(3, .33), -9.6, -5.2, Z, .3)
     for x, y, s in ((13.2, -1.6, 1), (-13.4, -6.24, 2), (3.2, -6.24, 3)):
-        P.put(f"AyWetRubble{s}",lambda s=s:verge_ay.spill(s), x, y, Z)
+        P.put(f"AyWetRubble{s}",lambda s=s:verge_ay.spill(s), x, y, Z-.03)
     for a, k in ((.18, 0), (math.pi-.16, 1)):                # two tall arches on the hill's shoulders, one fallen: the sign from the fens
         P.put(f"AyTusk{k}", lambda k=k: W.tusk_arch(3.4, 7.4, .8, .9, (1., 1.) if k == 0 else (1., .45)), 20.5*math.cos(a), 20.5*math.sin(a), 9.0, a+math.pi/2)
     for x, y in ((4.4, 1.6), (-4.3, 2.2)):

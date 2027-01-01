@@ -546,8 +546,19 @@ def test_mount_positions_and_clear_drain(kit):
     import court_ay
     from lite import water
     up,open_,down=[court_ay.mount(state=s) for s in ("standing","empty","fallen")]
+    stock,_=kit
     for part in (up,open_,down):
-        assert part.count <= 4932 and len(part.parts)<=7
+        parts=part.merged()
+        cost=sum(len(data[0])*(2 if stock.LOOKS[mat].get("two") else 1)
+                 for mat,data in parts.items())
+        assert cost <= 4932 and len(parts)<=7
+        assert stock.QUARTZ not in parts
+        _,uv,tone,_=parts[stock.CHASED]
+        assert np.ptp(uv[...,1])>.9 and np.ptp(tone[...,0])>.65
+    for part in (up,down):
+        _,uv,_,_=part.merged()[stock.METAL]
+        assert np.all((uv[...,1]>0) & (uv[...,1]<.5))
+        assert np.max(np.ptp(uv[...,0],axis=1))>.7
     assert np.isclose(up.bounds()[1][2],2.44)
     assert open_.bounds()[1][2]<.82
     assert down.bounds()[1][1]>1.94 and down.bounds()[1][2]<.94
@@ -1388,6 +1399,27 @@ def test_broken_bays_keep_their_joints_and_chip_the_inner_edge(kit,seed):
 
 
 @pytest.mark.parametrize("pose",[0,1,2])
+def test_carved_orbits_recede_into_the_niche(kit,pose):
+    import well_ay
+    stock,_ = kit
+    part=well_ay.memory(pose)
+    assert part.count < 5200
+    np.testing.assert_allclose(part.bounds(),
+        [[-.69833,-.12529,-.00168],[.69833,.17615,2.29833]],atol=.0001)
+    surfaces=part.merged()
+    assert all(np.isfinite(field).all() for fields in surfaces.values() for field in fields)
+    dark=surfaces[stock.DARK][0].reshape(-1,3)
+    white=surfaces[stock.WHITE][0].reshape(-1,3)
+    for side in (-1,1):
+        def orbit(p):
+            x,y,z=p.T
+            return y[(side*x>0)&(side*x<.1)&(z>1.67)&(z<1.74)&(y>0)]
+        bowl=orbit(dark)
+        assert np.ptp(bowl)>.018
+        assert bowl.max()+.01 < orbit(white).max()
+
+
+@pytest.mark.parametrize("pose",[0,1,2])
 def test_carved_knees_have_continuous_stone(kit,pose):
     import well_ay
     stock,_ = kit
@@ -1535,6 +1567,32 @@ def test_weathering_keeps_theatre_collision(kit, seed):
             np.testing.assert_allclose(hull, old)
         assert model.count <= 6000
         assert all(np.isfinite(a).all() for part in model.merged().values() for a in part)
+
+
+def test_spill_feet_and_peg_mounts(kit):
+    """Every member reaches a bonded group on the receiving surface."""
+    pytest.importorskip("embreex")
+    import bathhall_ay
+    import bays
+    import verge_ay
+    from lite import layout
+    _, works = kit
+
+    def joined(m, hosts):
+        rows = [layout.piece("piece", m)] + [layout.piece("host", host, at) for host, at in hosts]
+        fixed = layout.Fixed(layout.space("bearing", rows, start=(0, 0, 0)))
+        a, b = fixed.touch()
+        groups = fixed.groups([a], [b])
+        assert set(groups[fixed.own == 0]) <= set(groups[fixed.own != 0])
+        assert m.count <= 6000
+
+    joined(verge_ay.spill(2), [(bays.floor("crack"), (-.1, -.66, 0.)),
+                               (bays.floor("slab", 1), (-.1, 2.34, 0.))])
+    joined(works.cave_mouth(), [(bays.floor(), (0., 1.5, 0.))])
+    joined(works.rubble(1.8, 20, 12, big=.7),
+           [(bays.floor(), (x-.4, y+.4, 0.)) for x in (-3, 0, 3) for y in (-3, 0, 3)])
+    joined(bathhall_ay.hook(False, recess=.2), [(bathhall_ay.lily_wall(), (.17, 0., -1.69))])
+    joined(bathhall_ay.hook(False), [(bays.wall(), (0., 0., -1.69))])
 
 
 def test_funeral_carving_and_grain(kit):

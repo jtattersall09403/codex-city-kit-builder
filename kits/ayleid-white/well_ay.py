@@ -435,25 +435,47 @@ def memory(pose=0):
     points=np.vstack((outline,[[-.6,-.123,0],[.6,-.123,0]]))
     m.poly(DARK,points[::-1],points[::-1,::2]/3.2,.57)
     bloom.lancet(m,1.22,2.21,-.106,r=.037)
-    def bone(p,r=.021,sc=None,mat=WHITE):
-        bloom.bead(m,np.array([(x,-.074+y,z) for x,z,y in p]),r,mat,
-                   taper=sc,n=6,tone=np.tile([.97,.84,.59],(len(p),1)))
+    def bone(p,r=.021,sc=None,n=6):
+        bloom.bead(m,np.array([(x,-.074+y,z) for x,z,y in p]),r,WHITE,
+                   taper=sc,n=n,tone=np.tile([.97,.84,.59],(len(p),1)))
     # Twenty-one vertebrae, enlarged where the tail meets the hip.
     for j in range(21):
         z=.902+j*.035
         x=.026*math.sin(j*.31)
         m.lathe(WHITE,(x,-.069,0),[(.041,z),(.031,z+.016),(.04,z+.032)],7,.78)
     for q in (-1,1):
+        # Half hoops sweep away from the spine, then turn forward to
+        # the sternum. The lower three fall short of the breastbone.
         for j in range(10):
             h=1.505-.031*j
-            r=.129+.065*math.sin(j*.39)
-            bone([(0,h,.003),(.64*q*r,h+.019,.009),(q*r,h-.027,.028),
-                  (.86*q*r,h-.074,.061),(.19*q*r,h-.095,.073)],.013,
-                 [1.,1.27,1.1,.91,.64])
-        for i in range(2):
-            bone([(0,.985,.008),(q*.145,1.049,.012),(q*.155,.976,.031),
-                  (.084*q,.873,.043),(0,.891,.066)] if i==0 else
-                 [(0,.927,.023),(.125*q,.989,.007),(.126*q,.893,.041),(.063*q,.85,.051)],.032)
+            r=.125+.069*math.sin(j*.36)
+            end=math.pi-.04-.19*max(0,j-6)
+            a=np.linspace(0,end,10)
+            fall=(1-np.cos(a))*.5
+            path=list(zip(q*r*np.sin(a), h+.018*np.sin(2*a)-(.092+.003*j)*fall,
+                          .004+.079*fall))
+            bone(path,.0135,1+.16*np.sin(a)-.36*fall,n=4)
+
+        # From acetabulum to iliac crest, a cupped fan with a rolled
+        # lip. Each horizontal section has a front and a return.
+        wings=[]
+        for x,z,width,depth,thick in (
+                (.103,.883,.015,.037,.012),(.099,.918,.048,.044,.039),
+                (.078,.950,.061,.037,.029),(.082,.987,.078,.032,.016),
+                (.092,1.016,.078,.036,.024),(.099,1.024,.069,.037,.012),
+                (.101,1.026,.062,.036,0.)):
+            t=np.linspace(0,2*math.pi,13)
+            u=np.cos(t)
+            wings.append(np.column_stack((q*(x+width*u),
+                depth-.074+thick*np.sin(t)+.025*u*u,
+                z+width*u*.46+.013*(1-u*u))))
+        wing=np.array(wings)
+        m.grid(WHITE,wing,wing[:,:,[0,2]]/3.2,.86,back=q<0)
+        bone([(q*.114,.93,.048),(q*.111,.884,.053),(q*.087,.849,.057),
+              (q*.054,.837,.067),(q*.024,.858,.078),(0,.882,.08)],
+             .019,[1.6,1.2,1.,.79,.91,1.19])
+        bone([(q*.106,.926,.054),(q*.071,.913,.076),(q*.032,.895,.084),
+              (0,.88,.08)],.018,[1.42,.82,.91,1.23])
         toe=q*(.18+.047*pose)
         knee=q*(.143-.025*pose)
         bone([(.098*q,.905,.051),(.113*q,.854,.046),(knee,.538,.074),(knee,.481,.076)],
@@ -469,22 +491,52 @@ def memory(pose=0):
         hand,high=((.06*q,1.37) if pose==0 else
                    (.46*q,1.588) if pose==1 or q>0 else (.23*q,.87))
         bone([(0,1.52,.01),(.13*q,1.56,.036),(shoulder,1.525,.059)])
-        bone([(shoulder,1.52,.052),(.24*q,1.469,.061),(elbow,1.236,.061),
-              (elbow,1.19,.064)],.024,[1.59,1.,.88,1.34])
+        bone([(shoulder,1.52,.052),(.236*q,1.469,.061),
+              (.76*shoulder+.24*elbow,1.393,.074),
+              (.29*shoulder+.71*elbow,1.305,.069),(elbow,1.236,.061),
+              (elbow,1.19,.064)],.024,[1.59,1.,1.04,.75,.88,1.34])
         for i in (0,1):
             bone([(elbow,1.19,.07),(.88*elbow+.12*hand+.033*q*i,1.17+.15*(high-1.17),.088),
                   (hand+.017*q*i,high,.127)],.014,[1.55,.92,1.14])
-        for i in range(4):
-            bone([(hand,high,.128),(hand+.017*(i-2),high+.044,.14),
-                  (hand+.023*(i-2),high+.09,.125)],.009)
+        # Splay from the wrist, swelling at each knuckle. Fold the
+        # lowered hand down and bring the opposed thumb to the front.
+        sign=1 if high>1 else -1
+        def digit(rows,taper):
+            bone([(hand+q*x,high+sign*z,y) for x,z,y in rows],.009,taper,n=4)
+        for i,length in enumerate((.072,.083,.076,.053)):
+            x=(i-1.5)*.021
+            curl=.009*i
+            digit([(.25*x,.0,.127),(.71*x,.028,.142),(x,.051,.148),
+                   (1.22*x,.051+.24*length,.152),(1.47*x,.051+.48*length,.154-curl*.32),
+                   (1.69*x,.051+.77*length,.144-curl*.67),
+                   (1.78*x,.051+length,.128-curl)],
+                  [1.21,.68,1.13,.67,.94,.78,.18])
+        digit([(0,0,.127),(.026,.015,.154),(.046,.036,.163),
+               (.057,.055,.158),(.058,.068,.141)],[1.45,.91,1.19,.81,.18])
     bone([(0,1.49,.085),(0,1.38,.087),(0,1.209,.089)],.019,[1.66,1.,.71])
     # Long jaw and paired brow ridges. The recesses are shadowed stone.
-    m.lathe(WHITE,(0,-.02,0),[(.03,1.585),(.082,1.62),(.108,1.745),(.084,1.81),
-                              (.036,1.839),(.002,1.844)],14,.88)
+    # Keep the rearmost point of the fourteen-sided skull bedded
+    # against the niche when flattening the forehead under the orbits.
+    squash=.82
+    bed=-.02-.108*math.cos(math.pi/14)*(1-squash)
+    m.lathe(WHITE,(0,bed,0),[(.03,1.585),(.082,1.62),(.108,1.745),(.084,1.81),
+                              (.036,1.839),(.002,1.844)],14,.88,squash=squash)
     for q in (-1,1):
         bone([(q*.088,1.68,.102),(q*.062,1.737,.068),(q*.137,1.84,.013),
               (q*.171,1.952,.008)],.04,[.87,1.33,.67,.05])
-        bone([(q*.096,1.708,.135),(q*.061,1.716,.156),(q*.02,1.693,.146)],.029,mat=DARK)
+        # Sloping cheek and brow turn in under the orbit. The dark
+        # stone only lines the innermost bowl, behind the white rim.
+        ring=np.array([(.011,.012),(.025,.033),(.064,.041),(.092,.027),
+                       (.09,-.007),(.068,-.031),(.034,-.026),(.014,-.012),(.011,.012)])
+        orbit=[]
+        for scale,depth in ((1.29,-.018),(1.14,.073),(1.,.099),(.91,.095),
+                            (.81,.079),(.57,.064),(0.,.058)):
+            x=.052+(ring[:,0]-.052)*scale
+            z=ring[:,1]*scale
+            orbit.append(np.column_stack((q*x,depth+.18*z-.16*(x-.052),1.699+z)))
+        orbit=np.array(orbit)
+        for mat,face,tone in ((WHITE,orbit[:5],.9),(DARK,orbit[4:],.45)):
+            m.grid(mat,face,face[:,:,[0,2]]/3.2,tone,back=q<0)
         bone([(q*.076,1.657,.116),(q*.061,1.628,.212),(0,1.611,.221)],.034)
         bone([(q*.087,1.637,.072),(q*.042,1.561,.192),(0,1.562,.219)],.016)
         for i in range(4):
@@ -635,15 +687,26 @@ def rain_root(reach=2.,height=6.24,seed=0):
     drop point at the origin. Bow inwards clear of the turning stair."""
     m=Mesh()
     g=bays.rng(f"drip-{seed}")
-    t=np.linspace(0,1,31)
+    # The last feeder comes to a point over the mouth of its jar.
+    t=np.linspace(0,1,49)**1.42
     x=.14*np.sin(9*t)*np.sin(t*math.pi)
+    x+=.047*np.sin(t*31+seed)*np.sin(math.pi*t**.61)**2
     y=reach*t**6-.16*np.sin(t*math.pi)**2
     p=np.stack([x,y,height*t],axis=1)
     for j in range(3):
         a=13*t+j*math.tau/3
         d=(.008+.069*t)[:,None]*np.stack([np.cos(a),np.sin(a),0*t],axis=1)
-        bloom.bead(m,p+d,.061,DARK,normal=(1,0,0),n=6,taper=.12+.88*t,tone=.54)
-    for i in (7,13,21,26):
+        strand=p+d
+        strand[:,2]+=j*.094*(1.-t)**5
+        strand[:,0]+=.069*math.sin(seed+j*2.4)*np.sin(23*t)*np.exp(-7*t)
+        bloom.bead(m,strand,.061,DARK,normal=(1,0,0),n=6,taper=.012+.988*t**.67,tone=.64)
+        for i in (11+j,17+2*j):
+            u=np.linspace(0.,1.,11)
+            fall=strand[i]+np.outer(.093*np.sin(u*4.8+j)*u,roots.direction(i))
+            fall[:,2]-=u*(.27+.18*math.sin(seed+i))
+            bloom.bead(m,fall,.016,DARK,normal=(1,0,0),n=5,taper=1.-.97*u,tone=.73)
+        roots._ivy(m,g,strand[14+j],roots.direction(j*2.2),.118,.21+.078*j)
+    for i in (18,27,36,43):
         roots._ivy(m,g,p[i],np.array([0.,-1.,0.]),.14+.17*t[i],g.uniform(.22,.87))
     return m
 

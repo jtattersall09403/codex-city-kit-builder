@@ -411,7 +411,7 @@ class m_cover:
         return f
 
 
-def block(m, at, g, s=.4, mat=WHITE, col=.9, solid=False):
+def block(m, at, g, s=.4, mat=WHITE, col=.9, solid=False, *, bed=None):
     """A fallen dressed block, its corners knocked off, lying as it fell."""
     w, d, h = s*g.uniform(.8, 1.5), s*g.uniform(.6, 1.), s*g.uniform(.5, .9)
     X = np.array([(i, j, k) for k in (-.5, .5) for i, j in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))])*(w, d, h)*g.uniform(.86, 1.06, (8, 3))
@@ -420,6 +420,9 @@ def block(m, at, g, s=.4, mat=WHITE, col=.9, solid=False):
     Rx = np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]])
     X = X @ Rx.T @ Rz.T
     X = X+np.asarray(at, float)-(0, 0, X[:, 2].min()+s*.10)
+    if bed is not None:
+        # Keep the tumbled crown and footprint, extending the foot into its bed.
+        X[:4, 2] = np.minimum(X[:4, 2], bed-.04*s)
     for q in ((3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
         P = X[list(q)]
         n = unit(np.cross(P[1]-P[0], P[2]-P[0]))

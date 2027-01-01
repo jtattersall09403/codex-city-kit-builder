@@ -286,8 +286,10 @@ def inside():
     place("robes", "table", 3., 8.23, "unrolled linen and a basin for pins", (sets.LINEN, sets.BOWL, sets.GARNET), 0.)
     place("entry-jar", "urn", 5.63, 8.21, "fresh water for rinsing the feet", turn=0.)
     place("entry-lamp", "lamp", 5.76, 9.89, "the last light before the water", turn=0.)
-    for x in (-6., -5.45, -3.17):
-        h.put("AyBathPeg", lambda:B.hook(False), x, 7.52, -1.31)
+    for x in (-6., -5.45):
+        h.put("AyBathPeg", lambda:B.hook(False), x, 7.5, -1.31)
+    # Reach through the blind arch to its recessed stone, keeping the cords clear of the lily.
+    h.put("AyBathPegLily", lambda: B.hook(False, recess=.20), -3.17, 7.5, -1.31)
 
     place("slab", "table", -5.93, 36.7, "slab for rubbing down with linen, oil and soap", (sets.LINEN, sets.BOWL, soap))
     place("warm-press", "press", -3., 37.34, "the perfumer's shelf of shells, oil cups and wax", (sets.BEAKER, shell, wax))
