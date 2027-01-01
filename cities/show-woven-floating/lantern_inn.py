@@ -371,7 +371,7 @@ def hull_store():
         def pair(i=i, x=x):
           q_ = mesh.Mesh()
           for s in (1, -1):
-            f = lambda px, py, s=s, i=i, x=x: np.array([x+px+.03*math.sin(py*5+i), -.80+s*(.028+.05*(.55-py)+.030*math.sin(px*9+i)*(.55-py)), 2.05-(.55-py)])
+            f = lambda px, py, s=s, i=i, x=x: np.array([x+px+.03*math.sin(py*5+i), -.80+s*(.050+.05*max(0, .55-py)+.030*math.sin(px*9+i)*max(0, .55-py)-.9*max(0, py-.53)), 2.095-max(0, .55-py)-.02*max(0, py-.53)])
             L_.pelt(q_, P, f, .92, 1.16, ((.80, .44, .18), (.62, .30, .12), (.88, .54, .26), (.52, .28, .14), (.76, .40, .16))[i], i*2+(s > 0), lambda px, py, s=s: np.array([0, s, .1]), fur=(i+(s > 0)) % 3 > 0)
           return q_
         r.apart(f"HungHide{i}", pair, (0, 0, 0))
@@ -407,8 +407,7 @@ def hull_store():
     m.add(wares.barrel("rice", P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .29, 2), (-3.52, -1.38, 0), .4, tint=.55)
     for i, (x, y) in enumerate(((-.62, -1.52), (.05, -1.62), (-.30, -1.12))):
         m.add(wares.barrel(("rice", "roots", "rice")[i], P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .28, 5+i), (x-1.0, y, 0), i*1.3, tint=.5)
-    for i, (s_, n_) in enumerate(((.07, 30), (.13, 18), (.93, 30), (.87, 18))):          # the bilge grows its own garden along the seams
-        TH.moss_on(m, P, [np.asarray(S_(u, s_), float)-np.asarray(out_(u, s_), float)*.06 for u in np.linspace(.03, .97, 24)], n_//2, 60+i, (.03, .09), (.05, .12), .20)
+    TH.grime(m, lambda x, y: 0. if abs(y) > 1.75 else -9., .95, (.44, .50, .30))          # green and wet along the strakes
     r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):

@@ -308,7 +308,22 @@
    "section": "leviathan-camp/HuntersHutRoom"
   },
   {
-   "id": "show-woven-floating/6374069e5c7a8d0d",
+   "id": "show-woven-floating/0d6c3f5ba489aa79",
+   "mesh": "ARGWfDressHuntershutroombattens00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/a7e780b7f33ed1da",
    "mesh": "ARGWfDressHuntershutroombedbed129",
    "type": "STAT",
    "slot": null,
@@ -323,7 +338,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/52d62859e74c13c3",
+   "id": "show-woven-floating/b5935acb3e3fa4fd",
    "mesh": "ARGWfDressHuntershutroomfurbed100",
    "type": "STAT",
    "slot": null,
@@ -338,7 +353,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/eee5c97d9895c405",
+   "id": "show-woven-floating/abdcfa495b807ec4",
    "mesh": "ARGWfDressHuntershutroombedbed207",
    "type": "STAT",
    "slot": null,
@@ -353,7 +368,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/4adaf10db6553805",
+   "id": "show-woven-floating/fcd9fdb33843e559",
    "mesh": "ARGWfDressHuntershutroomfurbed200",
    "type": "STAT",
    "slot": null,
@@ -368,7 +383,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/ed166418fc230ccc",
+   "id": "show-woven-floating/c289e2f8df101a7c",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -383,7 +398,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/503d15e5305eef9b",
+   "id": "show-woven-floating/1c0002b265ef1818",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -398,7 +413,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/7bbf5f5dca05054f",
+   "id": "show-woven-floating/be4bc5e6e0cdc62b",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -413,7 +428,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/be4bc5e6e0cdc62b",
+   "id": "show-woven-floating/042e5642bd4ec991",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -428,7 +443,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/dbb38d04500b0f29",
+   "id": "show-woven-floating/9d1d56c42134ad80",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -443,7 +458,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/9d1d56c42134ad80",
+   "id": "show-woven-floating/a5bee67ea0ea5870",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -458,7 +473,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/65155c3306a26f24",
+   "id": "show-woven-floating/447a10a09c4b1600",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -473,7 +488,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/447a10a09c4b1600",
+   "id": "show-woven-floating/732d4af9cf6990be",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -488,7 +503,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/e84451070bccde06",
+   "id": "show-woven-floating/2bb90d8d42125f8c",
    "mesh": "ARGWfDressBaskets02",
    "type": "STAT",
    "slot": null,
@@ -503,7 +518,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/f9003f1bde83e278",
+   "id": "show-woven-floating/e274a676effbb5c5",
    "mesh": "ARGWfDressMats07",
    "type": "STAT",
    "slot": null,
@@ -518,7 +533,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/c4c45edf109d9d84",
+   "id": "show-woven-floating/b69c80d94c2a8142",
    "mesh": "ARGWfDressCoils10",
    "type": "STAT",
    "slot": null,
@@ -533,7 +548,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/072d10f2e0dcd247",
+   "id": "show-woven-floating/fce60154103935ed",
    "mesh": "ARGWfDressRugs01",
    "type": "STAT",
    "slot": null,
@@ -548,7 +563,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/b6e6f469fe78d8f7",
+   "id": "show-woven-floating/ea17bcd94149b90d",
    "mesh": "ARGWfDressHuntershutroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -564,9 +579,9 @@
   }
  ],
  "cost": {
-  "triangles": 38266,
+  "triangles": 38626,
   "draws": 12,
-  "placed": 19,
+  "placed": 20,
   "models": 2,
   "solids": 40
  }

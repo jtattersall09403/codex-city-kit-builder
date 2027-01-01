@@ -29,7 +29,17 @@ def spin(a): return V(math.cos(a), math.sin(a), 0)
 def _pole(m, P, a, b, r=.035, seed=0, **k): works.pole(m, a, b, r, P.wood, seed=seed, sides=k.pop("sides", 6), **k)
 
 
-def _tie(m, P, at, axis, w=.10, h=.10, n=2, r=.015): craft.wrap(m, at, axis, w, h, n, P.fibre, r)
+def _tie(m, P, at, axis, w=.10, h=.10, n=2, r=.015):
+    """Rope wound round poles that cross or lie together, turn by turn, each a round of its own, and two that go the other way over them. 64 triangles a turn."""
+    at, f = np.asarray(at, float), unit(np.asarray(axis, float))
+    x = unit(np.cross(f, Z if abs(f[2]) < .9 else V(1, 0, 0)))
+    y, r = np.cross(f, x), min(r, .013)*.85
+    if abs(f[2]) < .9: w, h = w, h
+    g = np.random.default_rng(int(abs(at @ V(131, 71, 37))*100) % 99991)
+    n = max(2, min(n, 3))-1
+    for i in range(n+1):
+        d, k, q = (i-n/2)*r*2.05, g.uniform(.97, 1.05), g.uniform(-.02, .02)
+        craft.rope(m, [at+f*(d+q*math.cos(a))+(x*math.copysign(abs(math.cos(a))**.7, math.cos(a))*(w/2+r*.5)+y*math.copysign(abs(math.sin(a))**.7, math.sin(a))*(h/2+r*.5))*k for a in np.linspace(0, TAU, 8)], r, P.fibre, sides=3, tail=False, col=g.uniform(.72, 1.))
 
 
 def reed_top(m, P, x0, x1, y0, y1, z, seed=0, r=.030, age=.15, along="x"):
@@ -72,12 +82,24 @@ def hearth(P, r=.62, seed=0, stones=0, pot=True):
         top = Z*1.52
         for a in (.3, .3+TAU/3, .3+2*TAU/3):
             _pole(m, P, spin(a)*(r*1.16+.14), top-spin(a)*.06+Z*.12, .030, int(a*9))
-        craft.bind(m, top, Z, .075, 5, P.fibre, .011, 12)
+        _tie(m, P, top, Z, .135, .135, 5, .014)
         craft.rope(m, [top-Z*.05, Z*1.02], .011, P.fibre, sides=4)
         craft.bent(m, [Z*1.04, Z*.95+V(.03, 0, 0), Z*.90, Z*.93-V(.04, 0, 0)], .016, .016, P.wood, "beam1", up=(0, 1, 0), arris=.003)
         from things import cauldron
         m.add(cauldron(P, .20, seed), (0, 0, .52), .6)
     m.solid((0, 0, .12), (r*1.9, r*1.9, .24))
+    return m
+
+
+def ladder(P, h, w=.40, lean=.10, past=.45, seed=0):
+    """works.ladder with its rungs bound by hand: each pole wound three times over and under the rung."""
+    m = works.ladder(h, P.wood, None, w=w, lean=lean, past=past, seed=seed)
+    H, n = h+past, max(2, round(h/.30))
+    at = lambda x, z: V(x*(1-.10*z/H), -.05-lean*(h-z), z)
+    for i in range(1, n+1):
+        z = h*i/n-.02
+        for s in (-1, 1):
+            _tie(m, P, at(s*w/2, z), at(0, h)-at(0, 0), .084, .084, 2, .010)
     return m
 
 
@@ -296,8 +318,6 @@ def round_stair(P, r0, wide=.95, h=2.8, a0=0., turn=2.0, seed=0, radius=None, ra
         w = rad(z)
         lo, hi = (w-wide, w+.03) if inside else (w-.05, w+wide)
         d = abs(turn)/n*(lo+hi)/2*1.28
-        for e_ in (lo+.05, hi-.13) if inside else ():             # each tread is tied down to its string
-            craft.wrap(m, spin(a)*e_+Z*(z-.06), spin(a), max(.26, d)+.012, .135, 2, P.fibre, .010, seed=i)
         craft.member(m, spin(a)*lo+Z*(z-.035), spin(a)*hi+Z*(z-.035), max(.26, d), .07, P.wood, f"board{i % 4}", arris=.010, seed=seed+i, col=.84+.1*(i % 3 == 0))
         c = spin(a)*(lo+hi)/2
         m.solid(c+Z*(z-.10), (max(.26, d)+.04, wide, .20), a+math.pi/2)
@@ -442,7 +462,8 @@ def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
                 z += .20
             else:
                 from things import valve
-                valve(m, P, p, spin(a), -Z+spin(a+1.6)*g.uniform(-.25, .25), .052*g.uniform(.75, 1.35), int(g.integers(999)), V(.80, .72, .62)*g.uniform(.75, 1.15))
+                valve(m, P, p, spin(a), -Z+spin(a+1.6)*g.uniform(-.25, .25), (r_ := .038*g.uniform(.75, 1.25)), (k_ := int(g.integers(999))), (c_ := V(.80, .72, .62)*g.uniform(.6, 1.1)))
+                valve(m, P, p, -spin(a), -Z+spin(a+1.6)*.1, r_, k_, c_*.92)          # both halves, shut
                 z += .24
     return m
 
@@ -542,13 +563,15 @@ def creel(P, h=1.0, r=.32, seed=0, lie=False):
 def drying_mat(P, l=2.4, w=1.6, what="rice", seed=0):
     """A mat on the ground with something spread to dry on it, raked into ridges, a bare corner where somebody has begun to gather it."""
     m, g = Mesh(), np.random.default_rng(seed)
-    cover.mat_over(m, [(-l/2, w/2, .02), (l/2, w/2, .02), (l/2, -w/2, .02), (-l/2, -w/2, .02)], P.fibre, fringe=.10, seed=seed)
+    from woven import torn_mat
+    torn_mat(m, P, (0, 0), 0., l, w, .006, seed, 1.)
     st = P.goods
     n, k = max(6, round(l/.22)), max(5, round(w/.16))
     X = np.linspace(-l/2+.14, l/2-.14, n+1)
     Y = np.linspace(-w/2+.12, w/2-.12, k+1)
     H = np.array([[max(-.02, (.045+.022*math.cos(j*math.pi)+.012*g.normal())*min(1, 6*min((x+l/2-.14)/l, (l/2-.14-x)/l)+.0)*min(1, 5*min(j/k, 1-j/k))*(0 if x > l*.22 and Y[j] > w*.12 else 1)-.004) for x in X] for j in range(k+1)])
-    G = np.array([[V(x, Y[j], .045+H[j, i]) for i, x in enumerate(X)] for j in range(k+1)])
+    f_ = lambda x, y: np.clip(3.2*(1-math.hypot(x/(l*.46), y/(w*.44))**2+.13*math.sin(x*7+seed)+.11*math.sin(y*9+2*seed)+.06*math.sin(x*17-y*13)), 0, 1)          # it lies as it was poured and raked, thin at its edge
+    G = np.array([[V(x, Y[j], .002+(H[j, i]+.020)*f_(x, Y[j])) for i, x in enumerate(X)] for j in range(k+1)])
     q = wares.heap(st, what, .3, .1, n=5, most=1, seed=seed).parts[st.mat][0][1].reshape(-1, 2)          # where its heap is painted
     u0, u1, v0, v1 = q[:, 0].min(), q[:, 0].max(), q[:, 1].min(), q[:, 1].max()
     UV = np.array([[(u0+(u1-u0)*(.06+.88*abs((i*.45) % 2-1)), v0+(v1-v0)*(.06+.88*abs((j*.45) % 2-1))) for i in range(n+1)] for j in range(k+1)])

@@ -345,7 +345,7 @@ def false_bank(P, line):
         m.add(L_.cluster(P, 30+i*7, (5, 3, 4, 6)[i]), (*q[:2], shore_at(q[0], q[1]-.4)-.34), a+(0, 1.9, .5, 2.6)[i])
         if i % 2:
             m.add(F.creel(P, 1.0, .32, i, lie=i > 1), (*(p-l*(w-1.6)+f*.4)[:2], shore_at(*(p-l*(w-1.6)+f*.4)[:2])-.34), a+.7)
-            m.add(L_.pegs(P, 1.5, ("coil", "net", "bag"), i), (*(p-l*(w+1.80)+f*1.4)[:2], 1.62), a+TAU/2)
+            m.add(L_.pegs(P, 1.5, ("coil", "net", "bag"), i), (*(p-l*(w+1.93)+f*1.4)[:2], 1.62), a+TAU/2)
         q = p-l*(w+1.85)+f*.30
         for j in range(4):
             works.pole(m, (*(q+f*.10*j)[:2], shore_at(q[0], q[1]-.4)-.36), q*[1, 1, 0]-l*.12+f*(.10*j-.08)+Z*(2.12+.2*(j % 2)), .017, P.wood, seed=j, sides=5)
@@ -536,7 +536,9 @@ def hut_room():
     for i, (x, y, a, w_, d_) in enumerate(((-.35, -.30, .5, 1.1, .8), (.55, .05, 1.9, .9, .7), (.15, .85, .2, 1.2, .6))):
         L_.floor_rag(m, P, (x, y), a, w_, d_, .014+.002*i, 31+i, (.30, .38, .25)[i])
     W.rafters(m, P, W.Turn(2.06, 2.66, "hump"), 1.72, 2.50, 9, 4)
+
     r = Room("HuntersHutRoom", "Two hunters' hut", m, (1.6, 1.6), 2.6, "two hunters", "home", "two brothers sleep here with their bows and what they killed this week", "leviathan-camp")
+    r.apart("Battens", lambda: W.battens(mesh.Mesh(), P, W.Turn(2.06, 2.66, "hump"), 1.75, 2.48, 7, .06, 4), (0, 0, 0))
     r.door("hunters-hut", *ends[0], "LeafSkin", "out to the camp")
     for i, q in enumerate((.42, 2.72)):
         r.add(F.berth(P, 1.75, .74, .28, 5+i), spin(q) @ np.array([1.50, 0, 0]), q-TAU/4, id=f"bed{i+1}")

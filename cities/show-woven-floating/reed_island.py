@@ -72,8 +72,8 @@ def build():
     sc.put("CreelLying", F.creel(P, 1.05, .34, 2, lie=True), (7.9, -6.2, DECK), .9, "an eel trap on its side")
     sc.put("Paddles", F.paddles(P, 3, 2), spin(ha) @ np.array([1.75, -6.25, 0])+hall, ha, "paddles against the hall's end")
     sc.put("WellLid", A.cap(P, seed=2), (7.05, -4.55, DECK+.02), .4, "a well's woven lid")
-    sc.put("MatRice", F.drying_mat(P, 2.6, 1.7, "rice", 1), (2.9, 1.0, DECK+.02), .5, "saltrice spread on a mat to dry")
-    sc.put("MatShell", F.drying_mat(P, 2.2, 1.6, "rice", 2), (6.4, -2.6, DECK+.02), 1.2, "saltrice spread on a mat to dry")
+    sc.put("MatRice", F.drying_mat(P, 2.6, 1.7, "rice", 1), (2.9, 1.0, DECK+.004), .5, "saltrice spread on a mat to dry")
+    sc.put("MatShell", F.drying_mat(P, 2.2, 1.6, "rice", 2), (6.4, -2.6, DECK+.004), 1.2, "saltrice spread on a mat to dry")
     sc.put("BoatNew", A.boat(P, 4.2, 1.05, 9, age=0., mat=False), (-6.6, 6.3, DECK+.24), -.95, "a boat being bound, up on the reed")
     sc.put("SheavesSmall", D.sheaves(P, 3, 2.0, 5), (-9.0, 4.3, DECK), .9, "reed for the boat")
     k, S = F.counter(P, 2.2, .62, .90, 6)
@@ -133,14 +133,14 @@ def build():
     for i, (x, y, a, k) in enumerate(((-15.6, -4.2, 1.42, 0), (-13.0, 7.4, .95, 1), (-18.4, 1.6, 1.36, 0), (24.6, 2.4, .5, 1), (-1.6, -18.4, .12, 0), (-11.4, -16.6, .42, 1))):
         l = (5.0, 3.8)[k]
         sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k, greens=True) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed", big=True)
-        for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=.85, kind="rice", high=.72, z=.16):
+        for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=1.15, kind="rice", high=.55, z=.16):
             if k == 1:
                 break
             sc.plants.append(dict(id=r["id"], kind="rice" if k == 0 or i == 1 else "fern", at=r["at"], tall=max(.5, r["high"]) if k == 0 or i == 1 else .5, turn=r["turn"]))
     # ---- boats and their stakes
-    for i, (x, y, a) in enumerate(((-3.4, -13.0, .18), (1.9, -12.9, -.22), (10.6, -11.2, .95))):
+    for i, (x, y, a) in enumerate(((-3.4, -13.8, .10), (2.1, -13.7, -.16), (11.3, -12.0, .95))):
         sc.put("BoatNew" if i != 1 else "BoatOld", A.boat(P, 5.4, 1.2, 2) if i == 0 else A.boat(P, 4.6, 1.1, 6, age=.6) if i == 1 else None, (x, y, 0), a, "a boat of bundled reed")
-    sc.put("PoleRest", A.pole_rest(P), (-3.4, -13.0, 0), .18, "a pole and a paddle laid in a boat")
+    sc.put("PoleRest", A.pole_rest(P), (-3.4, -13.8, 0), .10, "a pole and a paddle laid in a boat")
     for i, (x, y, tx, ty) in enumerate(((-5.9, -12.0, 2.0, .3), (4.4, -11.8, -1.6, -.6), (12.2, -8.6, -.8, -1.6), (-14.4, 11.2, 1.4, -3), (27.6, -9.6, -2.6, .6), (17.2, 17.6, -.8, -2.4))):
         sc.put(f"Moor{i}", A.moor(P, 4.6, 1.3, i, to=(tx, ty, .5)), (x, y, 0), 0., "a mooring stake and its line")
     lamps = [F.float_lamp(P, 1), F.lamp(P, "post", seed=2)]
@@ -209,7 +209,7 @@ def yard(sc):
     for i, (piece, x, y_, why) in enumerate((("wide basket", 1.6, -2.9, "floats of bark, bored"), ("small wide basket", 2.3, -2.5, "stone sinkers"), ("tall jar", 8.0, -3.0, "tar for the ropes"), ("wicker basket", 6.9, .7, "fish that has dried"), ("tied sack", 5.0, -2.4, "salt"), ("tied sack", 5.4, .2, "salt"), ("wide basket", 7.6, -1.9, "split fish, ready for the rack"), ("tall jar", 7.4, -4.6, "oil pressed from the fish"), ("deep basket", 1.7, -8.3, "cane tubes, not yet bored"), ("murk jar", 5.7, -7.9, "lake water for the poison"), ("net basket", 5.0, -5.0, "this morning's shellfish"), ("wicker basket", 4.6, -.6, "rice, gathered off the mat"),
                                              ("wide basket", 3.9, -1.3, "rice, gathered off the mat"), ("fish basket", 6.6, -1.3, "the next lot for the rack"), ("rope coil", 8.0, -4.0, "a mooring line, dry"), ("tied sack", 6.0, .3, "salt for the fish"), ("deep basket", 4.1, .0, "fish that has dried"),
                                              ("rope and net on a post", 7.8, -5.6, "a net in the middle of its mending"), ("small wide basket", 4.6, .2, "net floats"), ("murk jar", .9, -5.6, "drinking water by the hall's door"), ("lidded basket", 3.0, -3.6, "empty jars that go down under the island to cool"))):
-        y.store(f"store{i+1}", piece, (x, y_, DECK), i*1.3, why)
+        y.store(f"store{i+1}", piece, (x, y_, DECK-.018), i*1.3, why)
     y.left = [dict(id="open", at="zone:A", why="nets are laid out here and boats are carried over it")]
     y.people = [dict(who="the dart-maker", at="counter", side="back", does="sells")]
     y.gives = [dict(kind="service", what="blowguns, darts and three poisons for them", new=True)]
@@ -233,7 +233,7 @@ def moot_room():
     r = Room("MootRoom", "The moot hall", m, (2.70, 5.9), 4.3, "the raft-masters", "hall", "the tribe meets here round one hearth and one well; the oldest raft-master sits at the far end", "reed-island")
     r.door("moot-hall", (0, -5.90), -TAU/4, "LeafMat", "out to the island")
     hy = -12*(.5-.4167)
-    r.add(F.hearth(P, .74, 5), (0, hy, 0), .5)
+    r.add(F.hearth(P, .74, 5, stones=15), (0, hy, 0), .5)
     r.fires.append(dict(id="hearth", kind="cook", at=[0, r3([hy])[0], .22], width=.90, light=True, fixture="built in"))
     for i, (x, y, l) in enumerate(((-1.86, -2.4, 2.2), (-1.86, .5, 2.2), (1.86, -2.4, 2.2), (1.86, .5, 2.2))):
         r.add(F.log_seat(P, l, .21, 11+i), (x, y, 0), TAU/4 if x > 0 else -TAU/4, id=f"bench{i+1}")
@@ -333,6 +333,7 @@ def home_room():
         return q
     r.apart("Beam", beam, (0, 0, 0))
     TH.grime(m, lambda x, y: 0. if math.hypot(x, y) > 2.38 else -9., .75, (.34, .27, .20))          # soot and wet drawn up the wall's foot
+    r.apart("Battens", lambda: W.battens(mesh.Mesh(), P, W.Turn(HOME["r"]-.24, HOME["h"]-.24, "dome"), 2.25, 3.25, 6, .10, 4), (0, 0, 0))
     r.stores(P, 2.18, 2.22, 1, 4)
     r.stores(P, .96, 2.24, 4, 3)
     r.litter(P, 130, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.6*math.sqrt(g.uniform(.12, 1))), 6)

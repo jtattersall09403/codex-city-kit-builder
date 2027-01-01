@@ -133,7 +133,7 @@ def valve(m, P, at, out, up, r=.07, seed=0, tone=(1., .93, .84)):
     o, u = unit(out), np.asarray(up, float)
     u = unit(u-o*(u @ o))
     s = np.cross(u, o)
-    A, c = np.linspace(-1.30, 1.30, 8 if r < .10 else 10), int(g.integers(5))          # its outline is round and comes back to the hinge: a fan with straight sides reads as folded paper
+    A, c = np.linspace(-1.30, 1.30, 6 if r < .050 else 8 if r < .10 else 10), int(g.integers(5))          # its outline is round and comes back to the hinge: a fan with straight sides reads as folded paper
     k = g.uniform(.88, 1.12)
     def ring(q, d):
         return [np.asarray(at, float)+(u*math.cos(a)*1.02+s*math.sin(a)*k)*r*2*q*(.30+.72*math.cos(a)**.8)*(1+(.026*(-1)**i if q > .9 else 0))+o*r*(d*math.cos(a*.9)+(.040*(-1)**i if q > .5 else 0)) for i, a in enumerate(A)]
@@ -141,7 +141,7 @@ def valve(m, P, at, out, up, r=.07, seed=0, tone=(1., .93, .84)):
     st = P.skin
     UV = np.array([[((c+.5+a/1.30*.44*q)/5, st.v("shell", v)) for a in A] for q, v in ((.12, .05), (.45, .30), (.80, .60), (1., .86))])
     C = np.array([[np.asarray(tone)*w*g.uniform(.85, 1.08) for _ in A] for w in (.34, .66, .86, .70)])
-    f = np.cross(G[1, 4]-G[1, 3], G[2, 3]-G[1, 3]) @ o > 0
+    f = np.cross(G[1, 3]-G[1, 2], G[2, 2]-G[1, 2]) @ o > 0
     m.grid(st.mat, G, UV, C, True, flip=not f)
     m.grid(st.mat, G-o*r*.05, UV, C*V(.62, .60, .60), True, flip=bool(f))
 

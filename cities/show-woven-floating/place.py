@@ -434,7 +434,7 @@ def record(sc, r):
     zones = r.zones or [dict(zone="A", lo=[-r.half[0], -r.half[1], 0.], hi=[r.half[0], r.half[1], r.high], floor=round(3.4*r.half[0]*r.half[1], 1), headroom=min(r.high, 3.))]
     room = dict(shell=r.id, slot=f"{sc.id}/{r.id}", title=r.title, turn=0, about=r.about, turns="places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise", ambient=dict(up=[.085, .076, .064], down=[.065, .058, .050], sides=[.078, .069, .058]),
                 built={"for": r.whose, "by": r.folk, "holder": r.whose, "sleeps": sum(s["kind"] == "bed" for s in r.spots)}, gives=r.gives, operator=r.whose, arrival=doors[0]["arrival"], doors=doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=zones, checks={}, routes={},
-                views=r.views, uses=[], serves=r.serves, reserves=r.reserves, spots=r.spots, walls=[], windows=[], plants=r.plants, fires=r.fires, lights=r.lights, waters=r.waters, people=r.people, faults=[], refs=refs,
+                views=r.views, uses=[], serves=r.serves, reserves=r.reserves, spots=r.spots, walls=[], windows=[], plants=r.plants, fires=r.fires, lights=r.lights, waters=[dict(w, level=w["at"][2], outline=[r3([w["at"][0]+w["radius"]*math.cos(a), w["at"][1]+w["radius"]*math.sin(a), w["at"][2]]) for a in np.linspace(0, math.tau, 24, endpoint=False)]) for w in r.waters], people=r.people, faults=[], refs=refs,
                 cost=dict(triangles=r.mesh.count, draws=len(r.mesh.parts), placed=len(refs), models=2, solids=len(r.mesh.boxes)+len(r.mesh.hulls)))
     (f/"room.json").write_text(json.dumps(room, indent=1)+"\n")
     check.write_solids(f/"solids.json", boxed(r.mesh))

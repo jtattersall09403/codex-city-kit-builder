@@ -15,8 +15,8 @@
 {"id": "show-woven-floating/e22791c08beb9787", "key": "ARGWfCreelLying", "section": "reed-island", "pos": [553.0, -434.0, 43.4], "turn": -0.9, "scale": 1.0, "what": "an eel trap on its side"}
 {"id": "show-woven-floating/8223db1aac5706ce", "key": "ARGWfPaddles", "section": "reed-island", "pos": [98.6, -274.6, 43.4], "turn": -0.28, "scale": 1.0, "what": "paddles against the hall's end"}
 {"id": "show-woven-floating/3b2c07eaaf1e78fc", "key": "ARGWfWellLid", "section": "reed-island", "pos": [493.5, -318.5, 44.8], "turn": -0.4, "scale": 1.0, "what": "a well's woven lid"}
-{"id": "show-woven-floating/10017a633c3e29e9", "key": "ARGWfMatRice", "section": "reed-island", "pos": [203.0, 70.0, 44.8], "turn": -0.5, "scale": 1.0, "what": "saltrice spread on a mat to dry"}
-{"id": "show-woven-floating/4065baab3966fc31", "key": "ARGWfMatShell", "section": "reed-island", "pos": [448.0, -182.0, 44.8], "turn": -1.2, "scale": 1.0, "what": "saltrice spread on a mat to dry"}
+{"id": "show-woven-floating/fec26e34ea699cc4", "key": "ARGWfMatRice", "section": "reed-island", "pos": [203.0, 70.0, 43.7], "turn": -0.5, "scale": 1.0, "what": "saltrice spread on a mat to dry"}
+{"id": "show-woven-floating/331d270ce5ed6be1", "key": "ARGWfMatShell", "section": "reed-island", "pos": [448.0, -182.0, 43.7], "turn": -1.2, "scale": 1.0, "what": "saltrice spread on a mat to dry"}
 {"id": "show-woven-floating/dd971ebf261a1a11", "key": "ARGWfBoatNew", "section": "reed-island", "pos": [-462.0, 441.0, 60.2], "turn": 0.95, "scale": 1.0, "what": "a boat of bundled reed"}
 {"id": "show-woven-floating/d661d3524bc06f30", "key": "ARGWfSheavesSmall", "section": "reed-island", "pos": [-630.0, 301.0, 43.4], "turn": -0.9, "scale": 1.0, "what": "reed for the boat"}
 {"id": "show-woven-floating/8b036485da82920e", "key": "ARGWfDartStall", "section": "reed-island", "pos": [266.0, -560.0, 43.4], "turn": -2.75, "scale": 1.0, "what": "the dart-maker's counter"}
@@ -45,10 +45,10 @@
 {"id": "show-woven-floating/f007570240970ed9", "key": "ARGWfBedShort", "section": "reed-island", "pos": [1722.0, 168.0, 0.0], "turn": -0.5, "scale": 1.0, "what": "a garden afloat: lake mud in a frame of reed"}
 {"id": "show-woven-floating/5f8b305f072d5964", "key": "ARGWfBedLong", "section": "reed-island", "pos": [-112.0, -1288.0, 0.0], "turn": -0.12, "scale": 1.0, "what": "a garden afloat: lake mud in a frame of reed"}
 {"id": "show-woven-floating/0a5f5d37c9f592d3", "key": "ARGWfBedShort", "section": "reed-island", "pos": [-798.0, -1162.0, 0.0], "turn": -0.42, "scale": 1.0, "what": "a garden afloat: lake mud in a frame of reed"}
-{"id": "show-woven-floating/0efd68462a6c0233", "key": "ARGWfBoatNew", "section": "reed-island", "pos": [-238.0, -910.0, 0.0], "turn": -0.18, "scale": 1.0, "what": "a boat of bundled reed"}
-{"id": "show-woven-floating/771e8ac8fdc8c4cb", "key": "ARGWfBoatOld", "section": "reed-island", "pos": [133.0, -903.0, 0.0], "turn": 0.22, "scale": 1.0, "what": "a boat of bundled reed"}
-{"id": "show-woven-floating/db0df60e8368e751", "key": "ARGWfBoatNew", "section": "reed-island", "pos": [742.0, -784.0, 0.0], "turn": -0.95, "scale": 1.0, "what": "a boat of bundled reed"}
-{"id": "show-woven-floating/aeb676e0c705951e", "key": "ARGWfPoleRest", "section": "reed-island", "pos": [-238.0, -910.0, 0.0], "turn": -0.18, "scale": 1.0, "what": "a pole and a paddle laid in a boat"}
+{"id": "show-woven-floating/749f1ae36511a18d", "key": "ARGWfBoatNew", "section": "reed-island", "pos": [-238.0, -966.0, 0.0], "turn": -0.1, "scale": 1.0, "what": "a boat of bundled reed"}
+{"id": "show-woven-floating/a050314a53d66978", "key": "ARGWfBoatOld", "section": "reed-island", "pos": [147.0, -959.0, 0.0], "turn": 0.16, "scale": 1.0, "what": "a boat of bundled reed"}
+{"id": "show-woven-floating/d50fb880b9844c62", "key": "ARGWfBoatNew", "section": "reed-island", "pos": [791.0, -840.0, 0.0], "turn": -0.95, "scale": 1.0, "what": "a boat of bundled reed"}
+{"id": "show-woven-floating/caa2ea16528db4c2", "key": "ARGWfPoleRest", "section": "reed-island", "pos": [-238.0, -966.0, 0.0], "turn": -0.1, "scale": 1.0, "what": "a pole and a paddle laid in a boat"}
 {"id": "show-woven-floating/b815b068db11967f", "key": "ARGWfMoor0", "section": "reed-island", "pos": [-413.0, -840.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake and its line"}
 {"id": "show-woven-floating/37ee36c75fe9b3f1", "key": "ARGWfMoor1", "section": "reed-island", "pos": [308.0, -826.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake and its line"}
 {"id": "show-woven-floating/b361ba0a6a50e072", "key": "ARGWfMoor2", "section": "reed-island", "pos": [854.0, -602.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake and its line"}

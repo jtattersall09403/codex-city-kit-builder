@@ -715,7 +715,22 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/aa8083d754ce91db",
+   "id": "show-woven-floating/347e3f9c7537bd20",
+   "mesh": "ARGWfDressHomeroombattens00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/04ee42f3eaf349f1",
    "mesh": "ARGWfDressCrate03",
    "type": "STAT",
    "slot": null,
@@ -730,7 +745,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/3417bba3673ec757",
+   "id": "show-woven-floating/d1bc0f9517c58c3a",
    "mesh": "ARGWfDressJars33",
    "type": "STAT",
    "slot": null,
@@ -745,7 +760,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/a235da802cf94ee2",
+   "id": "show-woven-floating/7a8d111aeb9d11f6",
    "mesh": "ARGWfDressHomeroomfurbed300",
    "type": "STAT",
    "slot": null,
@@ -760,7 +775,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/0ebddc35bdd41aca",
+   "id": "show-woven-floating/9c0644ca3d52a957",
    "mesh": "ARGWfDressRugs02",
    "type": "STAT",
    "slot": null,
@@ -775,7 +790,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/be210c043b3de7b4",
+   "id": "show-woven-floating/f5a595f59cf1e733",
    "mesh": "ARGWfDressRugs13",
    "type": "STAT",
    "slot": null,
@@ -790,7 +805,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/6d078c8bc4bc7f81",
+   "id": "show-woven-floating/43af25b0c75819f1",
    "mesh": "ARGWfDressMats30",
    "type": "STAT",
    "slot": null,
@@ -805,7 +820,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/0b393734dd91b7fc",
+   "id": "show-woven-floating/fbe6642097443cfe",
    "mesh": "ARGWfDressMats04",
    "type": "STAT",
    "slot": null,
@@ -820,7 +835,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/f52674bd9384741d",
+   "id": "show-woven-floating/d63faf4932233f7e",
    "mesh": "ARGWfDressHomeroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -836,9 +851,9 @@
   }
  ],
  "cost": {
-  "triangles": 38678,
+  "triangles": 39434,
   "draws": 8,
-  "placed": 33,
+  "placed": 34,
   "models": 2,
   "solids": 46
  }

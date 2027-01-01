@@ -76,8 +76,17 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.30, tone
     worn = 1+.14*np.sin(X*5+1.3*np.sin(S_*6+seed))*np.sin(S_*8+seed)
     drape._paint(m, G, P.weave, "wool", np.clip(tint[None]*worn[..., None], 0, 1), Z, np.where(S_ < bend, 1., .84))
     drape._fray(m, G[-1], -Z, P.weave, dye*.95, g, .06, out=V(0, -1, 0))
-    d0 = (G[:, 0]-G[:, 1])/np.linalg.norm(G[:, 0]-G[:, 1], axis=1)[:, None]
-    drape._fray(m, G[:, 0], d0, P.weave, dye*.9, g, .05, out=Z)
+    # its head end turned back on itself by a hand and a half: the paler underside, a thick rolled fold, the fringe lying on the wool
+    s_ = np.array([0, .25, .55, .85, 1.])*.24/L_*n
+    U_ = np.array([[[np.interp(min(q, n), np.arange(n+1), G[i, :, c]) for c in range(3)] for q in s_*(1+.18*math.sin(i*.9+seed))] for i in range(k+1)])
+    up_ = np.cross(np.gradient(U_, axis=1), np.gradient(U_, axis=0))
+    up_ = up_/np.maximum(np.linalg.norm(up_, axis=-1, keepdims=True), 1e-9)
+    up_ = up_*np.where(up_[..., 2:] + .35*-up_[..., 1:2] < 0, -1, 1)
+    U_ = U_+up_*(np.array([.022, .034, .026, .018, .012])[None, :, None]+.006*np.sin(np.arange(k+1)*1.7+seed)[:, None, None])
+    U_[:, 0] = G[:, 0]+(U_[:, 0]-G[:, 0])*.4-(G[:, 1]-G[:, 0])*.4
+    drape._paint(m, U_, P.weave, "wool", np.clip(np.broadcast_to(dye*.45+np.asarray(band)*.55, U_.shape)*(1+.12*np.sin(np.arange(k+1)*.8)[:, None, None]), 0, 1), Z, np.array([.55, 1., 1.05, 1., .9]))
+    e_ = U_[:, -1]-U_[:, -2]
+    drape._fray(m, U_[:, -1], e_/np.linalg.norm(e_, axis=1)[:, None], P.weave, dye*.9, g, .05, out=Z)
     return m
 
 
@@ -323,7 +332,7 @@ def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]
     at = lambda t: V(*[np.interp(t*s[-1], s, np.asarray(X)[:, k]) for k in range(3)])
     yaw = math.atan2(b[1]-a[1], b[0]-a[0])
-    d, t = .10, .08
+    d, t = (.10, .08) if what != "cloth" else (.9, .9/L)
     i = 0
     while t*L < L-d:
         p = at(t)
@@ -575,30 +584,31 @@ def floor_rag(m, P, at, yaw, w, d, z=.016, seed=0, tone=.6):
 
 
 def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36), size=.85, held=None, z=None):
-    """Loose reed underfoot: cards of strewn straw and dust, with a few modelled stems among them. where(g): (x, y), or None to leave it out.
-    z(x, y): the ground's height, out of doors. held(x, y): is there floor there? A card is laid only where its whole square is borne."""
+    """Loose reed underfoot. It lies as it fell, a handful at a time and nearly one way, broken short and trodden into the floor, with a few stems by themselves; never a cross of straight sticks.
+    where(g): (x, y), or None to leave it out. z(x, y): the ground's height, out of doors. held(x, y): is there floor there? 4 triangles a stem."""
     g = np.random.default_rng(seed)
-    if P.straw:                                              # dust and short chaff, thin and dark, lying in the weave
-        from sheets import strewn
-        q = [p for p in (where(g) for _ in range(round(n*.16))) if p is not None and (held is None or all(held(p[0]+a*size*.5, p[1]+b*size*.5) for a in (-1, 1) for b in (-1, 1)))]
-        strewn.lay(m, P.straw, [(*p, z(*p) if z else .0) for p in q], size, .020, seed, col=np.clip(P.age(.35)*(tone*1.10), 0, 1.))
-    v0, heaps = float(P.fibre.v("reed", CANE)), [q for q in (where(g) for _ in range(max(2, n//22))) if q is not None]
-    n = round(n*1.25)
-    for i in range(n):                                        # and the reeds themselves, one by one: long ones dropped singly, more of them where somebody sat and split them
-        near = heaps and g.random() < .55
-        q = where(g) if not near else tuple(np.asarray(heaps[int(g.integers(len(heaps)))])+g.normal(0, .20, 2))
-        if q is None or held is not None and not held(*q):
-            continue
-        l, r, a = g.uniform(.16, .70)**1.15, g.uniform(.0022, .0052), g.uniform(0, TAU)
-        d, s_ = spin(a), spin(a+TAU/4)
-        if held is not None and not (held(q[0]+d[0]*l/2, q[1]+d[1]*l/2) and held(q[0]-d[0]*l/2, q[1]-d[1]*l/2)):
-            continue
-        bow, lift, t = g.normal(0, .05)*l, .016+.016*g.random()+.010*near, P.age(g.uniform(.05, .7))*tone*g.uniform(1.1, 2.3)
-        X = [V(*q, lift)+d*l*(e-.5)+s_*bow*4*e*(1-e)+Z*(.010*near*math.sin(e*3+i)) for e in (0, .5, 1)]
-        if z: X = [x+Z*z(x[0], x[1]) for x in X]
-        for sd in (-1, 1):                                    # two sides to a round stem
-            G = np.array([[x+s_*sd*r*1.25-Z*r*.10, x+Z*r*.30] for x in X])          # nearly flat: a steep side faces the wall and reads as wire
-            m.grid(P.fibre.mat, G, np.array([[(e*l/2, v0+.0012*sd), (e*l/2, v0)] for e in (0, .5, 1)]), np.array([[t*.62, t]]*3), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
+    v0, n = float(P.fibre.v("reed", CANE)), round(n*1.5)
+    left = n
+    for _ in range(n):
+        if left <= 0: break
+        c = where(g)
+        if c is None: continue
+        k, a0, wide = (int(g.integers(9, 24)), g.uniform(0, TAU), g.uniform(.05, .13)) if g.random() < .7 else (int(g.integers(1, 4)), g.uniform(0, TAU), .10)
+        k = min(k, left)
+        old = g.uniform(.05, .7)
+        for i in range(k):
+            left -= 1
+            a = a0+g.normal(0, .26)
+            d, s_ = spin(a), spin(a+TAU/4)
+            q = np.asarray(c, float)+(d*g.normal(0, .09)+s_*g.normal(0, wide))[:2]
+            l, r = g.uniform(.05, .26)*(1.5 if k < 4 else 1.), g.uniform(.0016, .0036)
+            if held is not None and not (held(*q) and held(q[0]+d[0]*l/2, q[1]+d[1]*l/2) and held(q[0]-d[0]*l/2, q[1]-d[1]*l/2)): continue
+            bow, t = g.normal(0, .10)*l, P.age(np.clip(old+g.normal(0, .12), 0, 1))*tone*g.uniform(1.0, 2.3)
+            e0 = .007+.012*g.random()*(k > 6)
+            X = [V(*q, e0+.004*math.sin(3*e+i))+d*l*(e-.5)+s_*bow*4*e*(1-e) for e in (0, .5, 1)]
+            if z: X = [x+Z*z(x[0], x[1]) for x in X]
+            G = np.array([[x-s_*r, x+s_*r+Z*r*.6] for x in X])
+            m.grid(P.fibre.mat, G, np.array([[(e*l/2, v0-.0012), (e*l/2, v0+.0012)] for e in (0, .5, 1)]), np.array([[t*.75, t]]*3), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
     return m
 
 
@@ -681,7 +691,9 @@ def smoker(P, seed=0):
     """Split fish on two sticks over a small clay pot of embers. The smoke is a row of kind smoke at z = .30."""
     m, g = Mesh(), np.random.default_rng(seed)
     m.lathe(P.earth, (0, 0, 0), [(.11, 0), (.17, .10), (.16, .20), (.18, .24), (.14, .23), (.12, .12), (.0, .12)], n=11, col=np.array([.9, .8, .7, .75, .4, .15, .10])[:, None]*V(1., .74, .58))
-    for i in range(4):
+    from lite import hearth
+    hearth.fire(m, (0, 0, .13), .12, P.ember, P.wood, logs=3, seed=seed)          # it glows still
+    for i in range(2):
         _pole(m, P, spin(i*1.6)*.10+Z*.12, spin(i*1.6+2)*.06+Z*.18, .018, i, sides=5, col=.12)
     for x in (-.42, .42):
         for s in (-1, 1):
@@ -690,6 +702,6 @@ def smoker(P, seed=0):
     for y in (-.05, .06):
         _pole(m, P, (-.50, y, .74), (.50, y, .74), .013, 5)
         for x in np.arange(-.33, .35, .22):
-            hang(m, "HungFish1", V(x+y*.4, y, .735), g.uniform(-.3, .3))
+            hang(m, ("HungFish0", "HungFish1", "HungMeat2", "HungFish3")[round((x+.33)/.22+(y > 0)) % 4], V(x+y*.4, y, .735), g.uniform(-.3, .3))
     m.solid((0, 0, .4), (.95, .40, .8))
     return m

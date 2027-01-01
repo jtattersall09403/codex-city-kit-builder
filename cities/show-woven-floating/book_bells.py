@@ -44,7 +44,11 @@ def build():
         T_ = W.Turn(TOWER["r"], TOWER["h"], "quill", .7, 1.2)
         R_ = T_.radius(z_)
         L_.pelt(torn, P, lambda x, y, a_=a_, z_=z_, R_=R_: T_.at(a_+x/R_, T_.height(z_+y), .045+.02*math.sin(x*9+y*7)), w_*1.35, l_*1.2, (1.25, 1.08, .86), 5+i, lambda x, y, a_=a_, z_=z_, R_=R_: T_.out(a_+x/R_, T_.height(z_+y)), fur=False)
-    sc.put("TowerPatch", torn, t+[0, 0, RAFT], look, "pale hides tied over the tower's tears")
+    for z_ in (1.9, 4.1, 6.3):                              # hoops of cane that hold the hides down to the poles
+        T_ = W.Turn(TOWER["r"], TOWER["h"], "quill", .7, 1.2)
+        A_ = np.linspace(.42, TAU-.42, 28) if z_ < 2.5 else np.linspace(0, TAU, 31)
+        cover.bundle(torn, [T_.at(a_, T_.height(z_+.04*math.sin(a_*4)), .075) for a_ in A_], .030, P.fibre, tie=.5, sides=6, seed=int(z_*3), row="reed", col=P.age(.3)*.95, rope=.009)
+    sc.put("TowerPatch", torn, t+[0, 0, RAFT], look, "pale hides tied over the tower's tears", big=True)
     at, _ = W.door_at(TOWER["r"], TOWER["h"], "quill", 0.)
     sc.door("read-tower", type("q", (), dict(id="TowerRoom")), spin(look) @ at+t+[0, 0, RAFT], look, "LeafPaint", "TowerRead", "the reader's door")
     sc.put("BellRead", B.bell(P, **BELL, seed=1), t+[.3, .3, -1.9], 0., "a clay bell full of air, hung under the raft", big=True)
@@ -256,7 +260,7 @@ def riders(P):
             up = up/np.linalg.norm(up)
             W.tilt(m, V[int(g.integers(9))], p+up*1.76, up, np.cross(out(a/TAU, .3), up)*1.)
     for z in (.10, .27, .46, .63, .80):
-        cover.bundle(m, [T.at(a, T.height(z*CONE["h"]), .46-.05*(z < .3)) for a in np.linspace(.24 if z < .2 else 0, TAU-.24 if z < .2 else TAU, 25)], .045, P.fibre, tie=.6, sides=5, col=P.age(.4), rope=.012)
+        cover.bundle(m, [T.at(a, T.height(z*CONE["h"]), .46-.05*(z < .3)) for a in np.linspace(.17 if z < .2 else 0, TAU-.17 if z < .2 else TAU, 25)], .045, P.fibre, tie=.6, sides=5, col=P.age(.4), rope=.012)
     for i in range(7):                                      # the frame's poles cross above it
         a = i*TAU/7
         craft.bent(m, [T.at(a, .90), T.at(0, 1)*[0, 0, 1]+[0, 0, .3], T.at(0, 1)*[0, 0, 1]-W.spin(a)*.55+[0, 0, 1.6]], .08, .08, P.wood, "beam0", up=(0, 0, 1), arris=.02, taper=.6, seed=i, col=.85)

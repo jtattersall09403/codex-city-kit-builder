@@ -513,7 +513,7 @@ def _hide_end(m, P, at, line, w, h, look, kind, d, age, seed):
     K.pelts(m, lambda u, t: at(w*(2*u-1), h*t, d), lambda u, t: look, P, seed, age, (.72, .62), shape=lambda L, H: q)
 
 
-def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80), cane=.016, dim=False):
+def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80), cane=.019, dim=False):
     """An end wall that lets the day in: bound columns, rails, and between them canes crossed open, with the light behind. at(across, up, out): a point of the wall.
     The same call makes its two faces, one for the outside and one for the room."""
     from shapely import LineString, Polygon, get_parts
@@ -534,7 +534,7 @@ def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80), cane=.0
             for k in get_parts(a & q.buffer(-.04)):
                 if k.geom_type == "LineString" and k.length > .25:
                     (a0, b0), (a1, b1) = k.coords[0], k.coords[-1]
-                    works._cane(m, P.fibre, at(a0, b0, .012*s), at(a1, b1, .012*s), cane, P.age(age)*g.uniform(.62, .9), (g.random(), g.uniform(.05, .9)))
+                    works._cane(m, P.fibre, at(a0, b0, .012*s if dim else .022+.030*s), at(a1, b1, .012*s if dim else .022+.030*s), cane, P.age(age)*g.uniform(.62, .9), (g.random(), g.uniform(.05, .9)))
     if not dim:                                             # round panes of split cane tied into the crossing, one to a bay and a greater one in the gable
         rings = [((X[i]+X[i+1])/2, .52*top, .27) for i in range(n) if float(np.interp((X[i]+X[i+1])/2, e[:, 0], e[:, 1])) > .52*top+.34]+[((x0+x1)/2, .82*top, .25)]
         for j, (x, z, r_) in enumerate(rings):
@@ -771,8 +771,8 @@ def ground(m, P, path, floor, seed=0, age=.2, wells=()):
         g = np.random.default_rng(seed)
         for i in range(path.bays):
             u0, u1 = (i+.04)/path.bays, (i+.96)/path.bays
-            k = g.uniform(.50, .62)
-            cover.skin(m, lambda u, t, u0=u0, u1=u1, k=k: X(u0+(u1-u0)*u, .5+(t-.5)*k), P.fibre, "mat", (0, 0, 1), wide=.5, col=P.age(.45)*g.uniform(.50, .72), seed=seed+i, off=.012+.003*(i % 2))
+            c = path.at((u0+u1)/2)                           # each bay's own mat, hemmed, its ends let out, laid a little askew over the last
+            torn_mat(m, P, (c[0]+c[2]*g.uniform(-.08, .08))[:2], math.atan2(c[1][1], c[1][0])+g.uniform(-.05, .05), path.L/path.bays*g.uniform(1.0, 1.10), 2*c[3]*g.uniform(.50, .60), .012+.006*(i % 2), seed+i, g.uniform(.58, .80))
 
 
 def _end_inside(m, P, path, u, kind, look, sec, age, seed, skin="thatch"):
@@ -983,6 +983,16 @@ def torn_mat(m, P, at, yaw, w, d, z=.012, seed=0, row_tone=.8):
                flip=bool(np.cross(H[0, 1]-H[0, 0], H[1, 0]-H[0, 0])[2] < 0))
     for j in (0, k):                                         # its warp let out at both ends
         fringe(m, P, G[j]+Z*.006, lambda p, j=j: y*(1 if j else -1), g.uniform(.05, .08), seed+j, P.age(.3)*row_tone, every=.021)
+
+
+def battens(m, P, T, z0, z1, n=6, off=.10, seed=0, step=.0, tone=.55):
+    """Withies that run round under a round roof, course by course, bound to what holds it up: what its skin is sewn to. T: the Turn; off: how far in from it."""
+    g = np.random.default_rng(seed)
+    for i, z in enumerate(np.linspace(z0, z1, n)):
+        t, A = T.height(z), np.linspace(0, TAU, max(9, round(T.radius(z)*9)))
+        L = [T.at(a, t, -off-.012*math.sin(a*3+i)) for a in A]
+        cover.bundle(m, L, .020*g.uniform(.85, 1.15), P.fibre, tie=9, sides=4, row="bark", col=P.age(.5)*tone*g.uniform(.8, 1.15), rope=0, seed=seed+i, pinch=1.)
+    return m
 
 
 def rafters(m, P, T, z, top, n=9, seed=0, age=.6):

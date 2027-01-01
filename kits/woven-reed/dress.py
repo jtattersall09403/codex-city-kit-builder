@@ -168,7 +168,7 @@ def shells(P):
     m, g = Mesh(), np.random.default_rng(31)
     A_, Q_ = np.linspace(math.pi, TAU, 13), (0., .35, .7, 1.)          # broken shell and meal under them, so that the heap is a heap
     G = np.array([[V(.56*q*math.cos(a)*(1+.10*math.sin(a*7+q*3)), .52*q*math.sin(a)*(1+.10*math.sin(a*5))-.04, .005+.25*(1-q*q)*(1+.12*math.sin(a*9))) for a in A_] for q in Q_])
-    m.grid(P.skin.mat, G, np.array([[((a-math.pi)/math.pi, P.skin.v("shell", .1+.8*((q*2) % 1))) for a in A_] for q in Q_]), np.array([[V(.50, .46, .40)*g.uniform(.5, 1.) for _ in A_] for _ in Q_]), True, flip=True)
+    m.grid(P.skin.mat, G, np.array([[((a-math.pi)/math.pi, P.skin.v("bone", .2+.6*((q*2) % 1))) for a in A_] for q in Q_]), np.array([[V(.30, .26, .21)*g.uniform(.5, 1.) for _ in A_] for _ in Q_]), True, flip=True)
     for i in range(62):
         t = (i/62)**1.3
         q, a = math.sqrt(1-t)*g.uniform(.45, 1.1), g.uniform(math.pi, TAU)
