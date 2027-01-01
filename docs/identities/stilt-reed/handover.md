@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, order.json now lists the room and yard producers that the export check could not find. Next write the preview and check its layout.
+In hand, 41 inherited pictures are in progress/views and draft/seen.json, including the submerged street. Next a fresh inventory of things a player would pick up and the lake pictures.
 
 ## For the lead
 
