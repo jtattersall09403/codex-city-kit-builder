@@ -190,3 +190,4 @@
 - Lead the roots out of the coping instead of stopping them at an unbroken ceiling. Stagger the tank masonry and rivet three bands to the feed pipe. Five bands were too expensive at 8840 triangles. Three bring it to 4496.
 - Taper did not recover the tree. The flat language works at tablet scale, but this relief occupies a whole wall. Rebuild in actual depth and bring all four courses above the bridge.
 - Measure relief directly on a continuous surface with panel backs for collision. The default four courses take twelve separate faces at 5512 triangles each and share a seamless depth function.
+- Moss in long strips read as turf. Return both side walls into the bird panel with paired serpents instead and cut the bird over a field of reeds and distant birds.

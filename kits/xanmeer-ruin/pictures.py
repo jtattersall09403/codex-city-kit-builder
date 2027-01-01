@@ -186,7 +186,7 @@ def cut(m, subject, w, h, y, wet=True, course=0, count=1, invert=False, mirror=F
 
 
 def tablet(subject='fish', w=1.24, h=1.52, t=.18, wet=True, course=0, count=1,
-           invert=False, mirror=False, seed=1):
+           invert=False, mirror=False, seed=1, carving=None):
     """h includes every course. Stand at z = course*h/count for a complete picture."""
     m = Mesh()
     rng = random.Random(seed+course)
@@ -198,6 +198,16 @@ def tablet(subject='fish', w=1.24, h=1.52, t=.18, wet=True, course=0, count=1,
         block(m,(s*(w/2-2*d),0,0),(d*2,.064,H-.008),ch=.008,R=rng)
     for z in (d,H-3*d):
         block(m,(0,0,z),(w-6*d,.058,1.6*d),ch=.007,R=rng)
-    cut(m,subject,w-7*d,h,0.,wet,course,count,invert,mirror,min(.095,w*.048))
+    cut(m,subject,w-7*d,h,0.,wet,course,count,invert,mirror,carving or min(.095,w*.048))
+    if carving:
+        # A paired surround of rushes and a second line of flight.
+        paths = []
+        for i in range(2):
+            paths.append(('ochre',1.6,[(u,8+5*i+2*math.sin(u*.35)) for u in range(6,58,2)]))
+        for u in (67,72,77,82,87,92):
+            paths.append(('rust',0,((u-2,9),(u+1,28+(u%4)*4),(u+2,13))))
+        for i in (0,1,2):
+            paths.append(('bone',2,((51+13*i,91),(56+13*i,84),(63+13*i,92))))
+        cut(m,paths,w-7*d,h,0.,wet,course,count,invert,mirror,carving*.58)
     m.solid((0,t/2,H/2),(w,t,H))
     return weather(m,damp=.21,green=.17)

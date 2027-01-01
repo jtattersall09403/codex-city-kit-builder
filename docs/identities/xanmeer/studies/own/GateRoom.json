@@ -7,17 +7,17 @@
   "GateRoom-the-throat.jpg"
  ],
  "renders_sha": [
-  "b5750f19e0ec54cf71f19b22fdf878c67ad49a7a771cf28804406802daf71788",
+  "bd396653a085a9fd48213fad773c22daaa1540fea5f176e7569d8c9645e09db5",
   "3159649977cf2d6b78deb1af47e5284f952a4d45e63ccdc6a156c9b21eca6e79",
-  "b5a86c6de381a1cccba64f52e53e570ec1bbc8d643e1099a0b2efe8c2714908b",
+  "23e45aae1b47b8410a769dcc4a936ab634a9fca6ac7da661b1ca23443c90b68b",
   "a7afea25559ae10069a6e30f80921ad1a0b145b63dd127b901c9549d556ee26e",
   "99f45be4747a4bcfb459b44baa07b0754032e89b1cf9cafa191abee913dfd80f"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "The gauge pair and decorated lintel frame a clear focal point. Blunt root starts, wiry tips and exceptionally clean edges across the bird and side bands fall short of the aged relief and layered stonework in the study."
+   "score": 93,
+   "says": "The gauges, roots and inscribed lintel frame the bird well. Both long moss strips look cut and smeared. The bird has less edge wear and fewer layers of carving than the study relief."
   },
   {
    "render": 2,
@@ -26,8 +26,8 @@
   },
   {
    "render": 3,
-   "score": 94,
-   "says": "The linked weight, scale, serpent piers and carved waterline give the shaft purpose. Broad regular blocks and the faceted striped shaft show less variation and wear than the study around the machinery."
+   "score": 95,
+   "says": "The pipe collars and suspended weight flank a clear gauge. Stepped serpent piers, recessed courses, painted bands and a carved rim fill the curved wall at several depths. Some chain bends are angular and the upper blocks are more uniform than the study."
   },
   {
    "render": 4,
@@ -44,63 +44,65 @@
   {
    "render": 1,
    "square": "A1",
-   "shows": "Pitted wall and faded stepped border",
+   "shows": "Stepped painted cornice and pitted left wall above a green ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Roots across left capital and lintel",
-   "wrong": [
-    "Thick roots end bluntly on the ceiling face without a crack or socket and split into angular wire strands."
-   ],
+   "shows": "Layered inscribed lintel, hanging roots and left gauge head",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Right capital, inscribed beam and roots",
+   "shows": "Centre joint of the lintel, branching roots above right hand mark",
    "wrong": [],
    "small": [
-    "The unbroken strip of writing crosses a wide break between the beam stones."
+    "Some root tips break into dots against the pale pier."
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Large right wall stones and upper border",
+   "shows": "Right cornice, irregular joints and top of green ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Two coloured courses on left wall over rough blocks",
-   "wrong": [],
+   "shows": "Turquoise and orange courses with moss on the left wall",
+   "wrong": [
+    "The moss has a ruler-straight top and bright square patches trailing into horizontal streaks over the orange band. It reads as a strip of turf stuck to the wall."
+   ],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Left scale with little fish and foot, sloping stone and lower wing",
+   "shows": "Fish and foot gauge beside the bird wing and sloping stone foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Bird head over grate and right gauge",
+   "shows": "Bird head and eye, right gauge, low grille and stone foot",
    "wrong": [],
    "small": [
-    "The bird tip has a very sharp unweathered outline."
+    "The bird has very clean pointed edges and little wear compared with the surround."
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Pocked blocks below two coloured courses",
-   "wrong": [],
+   "shows": "Moss over two painted courses and scarred right wall",
+   "wrong": [
+    "The moss has a ruler-straight top and bright square patches trailing into horizontal streaks over the orange band. It reads as a strip of turf stuck to the wall."
+   ],
    "small": []
   },
   {
@@ -220,88 +222,90 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Striped shaft beside block wall",
+   "shows": "Pipe with bolted collar against recessed masonry",
    "wrong": [],
-   "small": [
-    "Hard vertical facet visible down shaft."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Hand on tall scale and pier with trailing root tips",
+   "shows": "Jointed left pier beside the hand mark and fine roots",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Right pier, gauge edge and wall courses",
+   "shows": "Right pier, scale, projecting stone course and chain edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Chain against curved wall",
+   "shows": "Interlocked chain in front of the curved upper wall",
    "wrong": [],
    "small": [
-    "Angular bends visible in individual links."
+    "The bends in the links look angular up close."
    ]
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Striped shaft crossing wall bands",
+   "shows": "Lower pipe collar beside two projecting wall bands",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Serpent relief above carved pool border",
+   "shows": "Serpent plaque on stepped base, fish gauge and low wave carving",
    "wrong": [],
-   "small": []
+   "small": [
+    "A diagonal patch interrupts the wave carving beneath the left pier."
+   ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Fish mark, relief and chain attachment",
+   "shows": "Matching plaque beside the gauge, chain and top of the weight",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Stepped courses with orange and green trim",
+   "shows": "Painted bands and narrow stone ledge turning the corner",
    "wrong": [],
-   "small": []
+   "small": [
+    "The grain stretches across the narrow return of one block."
+   ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Shaft entering pool beside wave trim",
+   "shows": "Stained lower wall, carved border and descending pipe",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Water and shaft edge",
+   "shows": "Pipe and carved rim at the pool edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Suspended ball and carved pool edge",
+   "shows": "Suspended round weight and low carved border",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Darkened base course and wave frieze",
+   "shows": "Lower wall blocks behind a patterned stone border",
    "wrong": [],
    "small": []
   },

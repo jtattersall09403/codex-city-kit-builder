@@ -346,16 +346,18 @@ def gate():
     P.chamber('Bell',4.26,6.,5.72,at=(-2.13,19),z=-depth,s=dict(doors=((2.13,2.62,2.45),)))
     P.put(outside.flight,(0,24.25,-depth),h=2.98,w=2.08,cheeks=.28,going=.27,dish=.023,cracked=True)
     P.put(wells.deck,(-2.11,24.25,-.27),w=4.22,d=.75)
-    P.put(pictures.tablet,(0,24.77,-.22),w=2.67,h=2.43,subject='bird',invert=True)
+    P.put(pictures.tablet,(0,24.77,-.22),w=2.67,h=2.43,subject='bird',invert=True,carving=.15)
     for s in (-1,1):
         P.put(outside.pier,(s*1.66,24.57,-depth),w=.45,h=5.71,core=True)
         P.put(wells.ribbon,(s*2.05,21.01 if s<0 else 24.99,.64),-s*PI/2,L=3.98)
         P.put(ruins.coping_roots,(s*1.17,24.74,2.065),width=.53,height=.37,drop=1.55,spread=1.04,seed=5+s)
         P.put(ruins.moss_skin,(s*1.29-.78,24.37,2.44),L=1.56,
               way=((.36,0),(0,0),(-.04,-.49),(.16,-.52)),much=.38,seed=7+s,ragged=True)
-        for z in (.39,.94):
-            P.put(ruins.moss_skin,(s*2.05,21.17 if s<0 else 24.83,z),-s*PI/2,L=3.66,
-                  way=((0,0),(-.06,0),(-.07,-.31)),ragged=True,seed=12+s+round(z*4))
+        for y in (21.26,23.42):
+            P.put(outside.pier,(s*2.03,y,-depth),w=.42,h=5.72,core=True,seed=3)
+        P.put(halls.architrave,(s*2.,21.03 if s<0 else 24.91,1.92),-s*PI/2,L=3.88,h=.49,w=.57)
+        P.put(pictures.tablet,(s*1.98,22.34,-.29),-s*PI/2,w=1.52,h=2.08,
+              subject='serpent',mirror=s<0,wet=False)
         P.put(engines.gauge,(s*1.69,24.26,-.28),h=1.85,marks=5)
     P.put(halls.architrave,(-2.13,24.6,2.06),L=4.26,h=.42)
     P.put(outside.frieze,(-1.39,24.63,-.48),L=2.78,H=.41)

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — New sculpted wall in mural.py and jointed rails in wells.py pass the model writer. Full build R6 records the preceding wall. Read the new pictures and rebuild before export. Camp and quarry repairs remain.
+**In hand** — Cistern at 95. Read the replacement breathing well with deeper tablet and stone returns in reservoir.py. Stair mural in review. R6 cleared every room walk but exposed a fall at the round lamp floor in lamp.py. Repair that, the camp and the quarry.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
