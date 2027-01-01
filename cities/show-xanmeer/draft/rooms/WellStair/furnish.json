@@ -1,0 +1,404 @@
+{
+ "room": "WellStair",
+ "kind": "temple",
+ "things": [
+  {
+   "id": "urn-1",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-1"
+   },
+   "why": "lamp oil",
+   "pose": [
+    -7.31,
+    1.0,
+    -0.001,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "urn-2",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-2"
+   },
+   "why": "rain water",
+   "pose": [
+    -7.31,
+    1.0,
+    7.319,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "urn-3",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-3"
+   },
+   "why": "seed for offerings",
+   "pose": [
+    -7.31,
+    2.36,
+    -0.01,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "urn-4",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-4"
+   },
+   "why": "salt for the dead",
+   "pose": [
+    -7.31,
+    2.36,
+    7.31,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "urn-5",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-5"
+   },
+   "why": "lamp oil",
+   "pose": [
+    -7.31,
+    3.72,
+    -0.012,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+  },
+  {
+   "id": "urn-6",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-6"
+   },
+   "why": "rain water",
+   "pose": [
+    -7.31,
+    3.72,
+    7.306,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "urn-7",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-7"
+   },
+   "why": "seed for offerings",
+   "pose": [
+    7.31,
+    1.0,
+    -0.005,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "urn-8",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-8"
+   },
+   "why": "salt for the dead",
+   "pose": [
+    7.31,
+    1.0,
+    7.315,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "urn-9",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-9"
+   },
+   "why": "lamp oil",
+   "pose": [
+    7.31,
+    2.36,
+    -0.002,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "urn-10",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-10"
+   },
+   "why": "rain water",
+   "pose": [
+    7.31,
+    2.36,
+    7.318,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+  },
+  {
+   "id": "urn-11",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-11"
+   },
+   "why": "seed for offerings",
+   "pose": [
+    7.31,
+    3.72,
+    -0.005,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "urn-12",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-12"
+   },
+   "why": "salt for the dead",
+   "pose": [
+    7.31,
+    3.72,
+    7.315,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "urn-13",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-13"
+   },
+   "why": "lamp oil",
+   "pose": [
+    -7.34,
+    11.62,
+    3.655,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "urn-14",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-14"
+   },
+   "why": "rain water",
+   "pose": [
+    -7.34,
+    12.91,
+    3.648,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "urn-15",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-15"
+   },
+   "why": "seed for offerings",
+   "pose": [
+    -7.34,
+    14.21,
+    3.649,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+  },
+  {
+   "id": "urn-16",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-16"
+   },
+   "why": "salt for the dead",
+   "pose": [
+    7.34,
+    11.62,
+    3.655,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "urn-17",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "fills": "jar-17"
+   },
+   "why": "lamp oil",
+   "pose": [
+    7.34,
+    12.91,
+    3.657,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "urn-18",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-18"
+   },
+   "why": "rain water",
+   "pose": [
+    7.34,
+    14.21,
+    3.655,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "gifts-1-all",
+   "role": "goods",
+   "put": {
+    "on": "gifts-1"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "offerings left by the last keepers",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:098620",
+    "ArgonianLakeHouse.esl:000009"
+   ]
+  },
+  {
+   "id": "gifts-2-all",
+   "role": "goods",
+   "put": {
+    "on": "gifts-2"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "offerings left by the last keepers",
+   "items": [
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0319E4"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-upperw",
+   "at": "zone:upper",
+   "wall": "w",
+   "why": "the service run along the wall"
+  },
+  {
+   "id": "wall-uppere",
+   "at": "zone:upper",
+   "wall": "e",
+   "why": "access to the works"
+  },
+  {
+   "id": "wall-uppern",
+   "at": "zone:upper",
+   "wall": "n",
+   "why": "the moving gate or the open edge"
+  },
+  {
+   "id": "wall-uppers",
+   "at": "zone:upper",
+   "wall": "s",
+   "why": "keep the way in clear"
+  },
+  {
+   "id": "wall-lowerw",
+   "at": "zone:lower",
+   "wall": "w",
+   "why": "the service run along the wall"
+  },
+  {
+   "id": "wall-lowere",
+   "at": "zone:lower",
+   "wall": "e",
+   "why": "access to the works"
+  },
+  {
+   "id": "wall-lowern",
+   "at": "zone:lower",
+   "wall": "n",
+   "why": "the moving gate or the open edge"
+  },
+  {
+   "id": "wall-lowers",
+   "at": "zone:lower",
+   "wall": "s",
+   "why": "keep the way in clear"
+  },
+  {
+   "id": "wall-turnw",
+   "at": "zone:turn",
+   "wall": "w",
+   "why": "the service run along the wall"
+  },
+  {
+   "id": "wall-turne",
+   "at": "zone:turn",
+   "wall": "e",
+   "why": "access to the works"
+  },
+  {
+   "id": "wall-turnn",
+   "at": "zone:turn",
+   "wall": "n",
+   "why": "the moving gate or the open edge"
+  },
+  {
+   "id": "wall-turns",
+   "at": "zone:turn",
+   "wall": "s",
+   "why": "keep the way in clear"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

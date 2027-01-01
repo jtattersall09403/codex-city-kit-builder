@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — First landing and pierced gate in reservoir.py. Inspect the exterior, add WellStair and GateRoom, connect room records. The outdoor door pair is declared and waits on its rooms.
+**In hand** — WellStair in reservoir.py solves. Draw it and build GateRoom. The side stair and landing need more support and the new approach needs wear. Camp and quarry repairs outstanding.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

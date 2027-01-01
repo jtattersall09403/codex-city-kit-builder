@@ -367,3 +367,20 @@ add('QuarryCave', *[over('zone:A', a, .90, f'dry-{i}', p, w, 'dressing')
                          (.415, 'long-stemmed herb bunch', 'for fevers')))])
 next(r for r in ROOMS['WaterHall']['things'] if r['id'] == 'ledge-urn-5')['piece'] = 'painted urn'
 add('RoofEdge', t('brine','murk jar','store',{'at':'mat','side':'left','gap':.14},'brine to put down the cut roots'))
+
+
+def reservoir_vessels(room,zones,n):
+    """Groups at the landing ends. Keep the middle clear for the stair and wheel."""
+    caps = ('painted urn','woven urn','wide jar','tall jar','great urn')
+    rows = [t('urn-'+str(j+1),caps[j%len(caps)],'store',{'fills':'jar-'+str(j+1)},
+              ('lamp oil','rain water','seed for offerings','salt for the dead')[j%4])
+            for j in range(n)]
+    sides = (('w','the service run along the wall'),('e','access to the works'),
+             ('n','the moving gate or the open edge'),('s','keep the way in clear'))
+    ROOMS[room] = dict(kind='temple',things=rows,left_free=sum((FREE(z,*sides) for z in zones),[]))
+    for i in (1,2):
+        full(room,'gifts-'+str(i),'free','offerings left by the last keepers',
+             *VOTIVE[i],kind='offerings')
+
+
+reservoir_vessels('WellStair',('upper','lower','turn'),18)
