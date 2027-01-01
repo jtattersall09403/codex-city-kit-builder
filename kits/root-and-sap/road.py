@@ -134,7 +134,7 @@ class Throat:
         x = np.asarray(x, float)
         return unit(s.at0+s.d*x[..., None]+np.array([0, 0, 1.25])+np.array([0, 0, 1.])*s.floor(x)[..., None]-s.skin(x, f))
 
-    def build(s, M, moss=.5):
+    def build(s, M, moss=.5, feet=True):
         X = np.linspace(0, s.L, round(s.L/s.fine)+1)
         F = np.linspace(-.05, math.pi+.05, 95)
         x, f = np.meshgrid(X, F, indexing="ij")
@@ -151,7 +151,7 @@ class Throat:
         col = col*(1-q[..., None])+np.clip(k*1.05, .25, 1)[..., None]*np.array([.52, .66, .22])*q[..., None]
         q_ = (x+1.1*b*.30+.5*(H-b*.25))/1.35          # measured up the face of each ring as well as along the way, or the steep faces are smeared
         sheet(M, rk.BARK, P, np.stack([f*2.6/1.5+.04*np.sin(x*2), q_], -1), N, col)
-        for c, w, h, lean, wan, p0, p1, p2 in s.R:          # every ridge goes to ground as a root: out over the floor, forked, and under
+        for c, w, h, lean, wan, p0, p1, p2 in s.R if feet else ():          # every ridge goes to ground as a root: out over the floor, forked, and under
             for side in (0, 1):
                 if s.g.random() < .4:
                     continue

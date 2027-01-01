@@ -492,7 +492,7 @@ def tube(M, P, R, sides=4, mat=SKIN, col=1., tip=True, up=None, flat=1., turn=0.
         w_ = np.ones((len(P), sides+1))
     X = P[:, None]+d*(R*k)[:, None, None]*w_[..., None]
     o = np.asarray(off if off is not None else (P[0, 0]*3.1+P[-1, 2]*1.7, P[0, 1]*2.3+P[-1, 0]), float)
-    tile = mesh.TILE[mat]
+    tile = mesh.TILE[mat]/float(np.clip(.055/max(float(R.max()), 1e-4), 1., 5.))          # a thin root wears finer grain: a narrow slice of the sheet, drawn long, reads as bands across it
     UV = np.stack(np.broadcast_arrays((s+o[0])[:, None], th[None]*R.max()+o[1]), -1)/tile
     if mat in UPRIGHT:
         UV = UV[..., ::-1]

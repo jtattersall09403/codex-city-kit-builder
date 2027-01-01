@@ -7,6 +7,7 @@ import numpy as np
 import place
 from place import D, HELD, PRE, Place, check, held, rid, rk  # noqa: F401
 import cell
+import cords
 import decks
 import dress
 import fungus
@@ -434,53 +435,92 @@ def root_road():
     TA = -1.15+math.pi
     TD = np.array([math.cos(TA), math.sin(TA), 0])
     TO = (hk-TD*4.0)*(1, 1, 0)
-    th_ = road.Throat(TO, TA, 5.75, 7, rk.LIVE*np.array([.98, .86, .70]), 27, fine=.067, floor=lambda x: np.interp(x, [0, 1, 2, 3, 3.8, 4.0], [q.at(q.L-4.0+e_)[2] for e_ in (0, 1, 2, 3, 3.8, 4.)]))
-    TM = r.deco["KnotThroat"] = mesh.Mesh()
-    th_.build(TM, .8)
-    hang.mossy(TM, .9, low=float(hk[2]), seed=8, foot=1.1, sides=.22)
-    BU = r.deco['KnotButtress'] = mesh.Mesh()          # great roots that come over the mouth, down its walls and out over the floor: what one walks between
+    th_ = road.Throat(TO, TA, 5.75, 7, rk.LIVE*np.array([.34, .28, .22]), 14, fine=.14, floor=lambda x: np.interp(x, [0, 1, 2, 3, 3.8, 4.0], [q.at(q.L-4.0+e_)[2] for e_ in (0, 1, 2, 3, 3.8, 4.)]))
+    TM = r.deco["KnotThroat"] = mesh.Mesh()          # the dark behind: no more than what shows between the roots
+    th_.build(TM, .8, False)
     fl_ = lambda x_: float(th_.at0[2]+th_.floor(np.array(x_)))
-    for i, (x0, lean_, sd, rr_, out_, run_) in enumerate(((2.55, .55, 1, .27, .62, 1.5), (4.15, .35, 1, .23, .75, 1.3), (2.35, .60, -1, .28, .58, 1.6), (3.95, .30, -1, .24, .70, 1.4), (5.15, .15, 1, .20, .55, 1.2), (5.05, .10, -1, .21, .55, 1.2))):
-        W_2 = lambda x_, h_: (h_ if sd > 0 else math.pi-h_)
-        L_ = []
-        for h_, k_ in ((1.80, -2.2), (1.62, -.7), (1.42, .0), (1.15, .10), (.80, .10), (.50, .06), (.28, .08)):
-            a_ = x0-lean_*(h_-.3)/1.3
-            L_.append(th_.skin(a_, W_2(a_, h_))+th_.inward(a_, W_2(a_, h_))*(rr_*k_))
-        p_ = L_[-1]
-        o_ = -th_.s_*sd          # from the wall towards the middle of the way
-        L_ += [np.array([*(p_+o_*.20+TD*.10)[:2], fl_(x0)+rr_*.85]), np.array([*(p_+o_*out_*.55+TD*run_*.35)[:2], fl_(x0+.4)+rr_*.42]), np.array([*(p_+o_*out_*.85+TD*run_*.72)[:2], fl_(x0+.9)+rr_*.16]), np.array([*(p_+o_*out_+TD*run_)[:2], fl_(x0+1.2)-rr_*.5])]
-        C_, R_2 = roots.great(BU, L_, [rr_*.7, rr_*.8, rr_*.9, rr_, rr_*1.1, rr_*1.25, rr_*1.35, rr_*1.3, rr_*.9, rr_*.6, rr_*.25], rk.LIVE*np.array([.80, .70, .56]), sides=48, n=36, plies=3, strands=2, seed=120+i, moss=.9, solid=False, mat=rk.BARK)
-        g_b = rk.rng(140+i)
-        for j_ in (22, 25, 28, 31):          # its foot divides
-            e_ = rk.unit((C_[min(j_+2, len(C_)-1)]-C_[j_-2])*(1, 1, 0)+o_*g_b.uniform(-1.1, .9))
-            w_ = float(R_2[j_])*g_b.uniform(.35, .5)
-            q_ = C_[j_]
-            zf = fl_(x0+.6)
-            l_ = g_b.uniform(.5, .95)
-            rk.tube(BU, rk.spline([q_, q_+e_*l_*.3+(0, 0, -.25*(q_[2]-zf)), np.array([*(q_+e_*l_*.65)[:2], zf+w_*.35]), np.array([*(q_+e_*l_)[:2], zf-w_])], 13), [w_*1.2, w_, w_*.7, w_*.25], 9, rk.BARK, rk.LIVE*np.array([.76, .68, .54])*g_b.uniform(.8, 1.1), tip=True)
-    MP = r.deco['KnotMossPads'] = mesh.Mesh()          # moss that stands off the wood, thick at the feet and on every ledge
+    g_c = rk.rng(2027)
+    CD = [r.deco.setdefault(f"KnotCords{k}", mesh.Mesh()) for k in range(4)]          # the mouth itself: roots that come down one wall, or go over and down the other, side by side, and run out over the floor
+    FEET = []
+    n_c = 11
+    for i in range(n_c):
+        x0 = 2.45+3.25*i/(n_c-1)+g_c.uniform(-.06, .06)
+        rr_ = g_c.uniform(.17, .25)*(1.35 if i % 3 == 1 else 1.)
+        lean_ = (.95-.07*i)*g_c.uniform(.8, 1.15), (.95-.07*i)*g_c.uniform(.8, 1.15)
+        w0, w1 = g_c.uniform(0, 6), g_c.uniform(0, 6)
+        up_ = []
+        for h_ in np.linspace(.30, math.pi-.30, 17):
+            e_ = abs(h_-math.pi/2)/(math.pi/2-.3)          # 0 overhead, 1 at the floor
+            sd = 0 if h_ < math.pi/2 else 1
+            a_ = np.array(x0+lean_[sd]*(e_**1.6-.45)+.09*math.sin(h_*3+w0))
+            b_ = th_._wall(a_[None], np.array([h_]), np.array([0.]))[0]
+            up_.append(b_+th_.inward(a_, np.array(h_))*(rr_*.42+.05*math.sin(h_*4+w1)))
+        ends_ = []
+        for sd, p_ in ((1, up_[0]), (-1, up_[-1])):
+            o_ = -th_.s_*sd
+            out_, run_ = g_c.uniform(.30, .62), g_c.uniform(1.0, 2.0)
+            a_ = x0+lean_[0 if sd > 0 else 1]*.55
+            pt = lambda u_, v_, k_, da: np.array([*(p_+o_*out_*u_+TD*run_*v_)[:2], fl_(min(5.7, a_+da))+rr_*k_])
+            ends_.append([pt(.16, .10, 1.5, .1), pt(.45, .30, .72, .4), pt(.75, .58, .34, .8), pt(.95, .84, .10, 1.2), pt(1.05, 1.0, -.7, 1.4)])
+        L_ = np.array(ends_[0][::-1]+up_+ends_[1])
+        R_ = np.interp(np.linspace(0, 1, len(L_)), [0, .07, .16, .24, .5, .76, .84, .93, 1.], [rr_*.3, rr_*.8, rr_*1.25, rr_*1.1, rr_*.92, rr_*1.1, rr_*1.25, rr_*.8, rr_*.3])
+        O_ = np.array([th_.at0+TD*(float((v-th_.at0) @ TD)-1.1)+(0, 0, 1.35+fl_(x0)-th_.at0[2])-v for v in rk.spline(L_, 400)])          # seen from the way, by one who comes along it
+        n_ = max(8, round(np.linalg.norm(np.diff(L_, axis=0), axis=1).sum()/.065))
+        cords.cord(CD[i % 4], L_, R_, 300+i, rk.unit(O_[np.linspace(0, 399, n_).astype(int)]), 24, .065, low=fl_(x0), moss=.9)
+        FEET.append(L_)
+        for sd in (0, 1):          # each foot gives off roots of its own
+            Y_ = rk.spline(L_ if sd == 0 else L_[::-1], 60)
+            for k_ in range(2):
+                j_ = int(g_c.integers(3, 11))
+                e_ = rk.unit((Y_[max(0, j_-3)]-Y_[j_+2])*(1, 1, 0)+(-th_.s_ if sd == 0 else th_.s_)*g_c.uniform(-.7, .9))
+                w_, l_ = rr_*g_c.uniform(.26, .42), g_c.uniform(.5, 1.1)
+                z_ = fl_(min(5.7, x0+1.))
+                v_ = Y_[j_]
+                cords.cord(CD[i % 4], [v_, np.array([*(v_+e_*l_*.3)[:2], z_+max(w_, .6*(v_[2]-z_))]), np.array([*(v_+e_*l_*.65)[:2], z_+w_*.5]), np.array([*(v_+e_*l_)[:2], z_-w_*.7])], [w_*1.2, w_, w_*.75, w_*.3], 400+i*10+sd*5+k_, None, 11, .08, low=z_, moss=.9)
+    HB = r.deco["KnotHairs"] = mesh.Mesh()          # hair roots in quantity: from every arch, and out of the clefts
+    for i in range(52):
+        Y_ = rk.spline(FEET[i % n_c], 200)
+        j_ = int(g_c.uniform(.30, .70)*200)
+        v_ = Y_[j_]
+        cords.hair(HB, v_-(0, 0, .10), g_c.uniform(.35, 1.1)*(1. if abs(j_-100) > 22 else .55), 900+i, th_.inward(np.array(float((v_-th_.at0) @ TD)), np.array(math.pi*.5))*(.6, .6, 0), g_c.uniform(.004, .012), depth=3 if i % 2 else 2)
     BM = r.deco['KnotMossButtress'] = mesh.Mesh()
-    hang.cushions(BU, 230, (.05, .17), up=.22, low=float(hk[2]), foot=.5, seed=5, into=BM, fine=True, drift_=.30, high=.22, col=(1.15, 1.1, .95))
-    hang.cushions(TM, 120, (.05, .20), up=.10, fine=True, low=float(hk[2]), foot=.9, seed=3, into=MP, col=(1.25, 1.2, 1.))
-    RW = r.deco["RoadDownWall"] = mesh.Mesh()          # what the eye meets on the walls one stands beside where the hall opens
-    road.near_wall(RW, th_.skin, th_.inward, (((1.5, 5.0), (.10, 1.25)), ((1.5, 5.0), (math.pi-1.25, math.pi-.10))), 71, rk.LIVE*np.array([.70, .64, .54]), 6, 0, 0)
-    g9 = rk.rng(91)
-    for x_, f_, l_ in ((1.3, 1.02, .9), (2.1, .88, .8), (3.0, 1.15, .7), (3.9, 1.0, .6), (1.5, 2.15, .9), (2.4, 2.3, .8), (3.3, 2.0, .6), (4.1, 2.2, .55), (2.0, 1.45, .35), (3.6, 1.75, .35)):
-        road.dangle(RW, th_.skin(x_+1., f_), l_, rk.LIVE*np.array([.62, .56, .46]), g9, g9.uniform(.016, .030), th_.inward(x_+1., f_)*(1, 1, 0), True)
+    for k, m_ in enumerate(CD):
+        hang.cushions(m_, 75, (.03, .15), (cords.WET,), up=-.05, low=float(hk[2]), foot=.35, seed=5+k, into=BM, fine=True, drift_=.40, high=.20, col=(1.05, 1.0, .85))
+    MP = r.deco['KnotMossPads'] = mesh.Mesh()
     sap.drips(TM, [th_.skin(x_, f_)-(0, 0, .3) for x_, f_ in ((4.75, 1.25), (4.6, 1.95), (4.3, 1.58), (3.1, 1.42))], 6, .70, .050)
     Q.append(("RoadDown", q.M, (0, 0, 0)))
     M = H.M
     COL = [(1.46, -1.43, .44, 1), (-1.63, -.50, .40, 2), (.37, 2.35, .38, 3)]          # the three that braid, each wound of its own roots
     hall_floor = lambda x, y: .018*math.sin(x*2.7)*math.sin(y*2.2)
-    BR = r.deco["KnotBraid"] = mesh.Mesh()
+    BR = mesh.Mesh()
     for x, y, w_, i in COL:
         cm = mesh.Mesh()
-        road.column(cm, (x, y, 0), (x*.8, y*.8, 5.22), H.skin, 7, w_, 1.45, i, rk.LIVE*np.array([1.12, 1.0, .84]), .25, (1.0, 2.2), floor=hall_floor)
-        hang.mossy(cm, .9, low=0., seed=6+i, foot=1.0, sides=.1)
+        cords.braid(cm, (x, y, 0), (x*.8, y*.8, 5.15), w_*.66, 1.55, 3, 60+i, (1.5, 2.3), hall_floor, (.70, .68, .62), low=0., moss=.9)
+        T_ = np.arange(8)*math.pi/4
+        cm.hull(np.array([(x+w_*1.5*math.cos(t_), y+w_*1.5*math.sin(t_), z_) for t_ in T_ for z_ in (-.1, 3.2)]))
+        r.deco[f"KnotBraid{i}"] = mesh.Mesh().add(cm, tuple(kn), 0.)
         BR.add(cm, tuple(kn), 0.)
+    CR = r.deco["KnotFloorRoots"] = mesh.Mesh()          # and what runs through the floor between them
+    g_f = rk.rng(515)
+    for i in range(26):
+        b_, r0_ = g_f.uniform(-3.1, 3.1), g_f.uniform(1.6, 5.6)
+        h_, l_, w_ = g_f.uniform(0, 6.28), g_f.uniform(1.2, 3.0), g_f.uniform(.022, .075)
+        t_ = np.linspace(0, 1, 9)
+        hh = h_+g_f.uniform(-.8, .8)*t_+.4*np.sin(t_*5+i)
+        xy = np.array([r0_*math.cos(b_), r0_*math.sin(b_)])+np.cumsum(np.stack([np.cos(hh), np.sin(hh)], 1)*l_/9, 0)
+        if np.hypot(*xy.T).max() > 6.1 or min(math.hypot(x_-3.6, y_+2.2) for x_, y_ in xy) < 1.5:
+            continue
+        z_ = np.array([hall_floor(*q_) for q_ in xy])+w_*(.25+.45*np.sin(t_*8+i))
+        z_[[0, -1]] -= w_*1.6
+        cords.cord(CR, np.column_stack([xy, z_])+kn, [w_*.6, w_, w_*.9, w_*.6, w_*.3], 800+i, None, 10, .09, low=float(kn[2]), moss=1.)
     r.sol += solids_of(BR)
     MB = r.deco['KnotMossFeet'] = mesh.Mesh()
-    hang.cushions(BR, 110, (.05, .18), up=.40, low=float(kn[2]), foot=.6, seed=4, into=MB, col=(1.2, 1.15, 1.))
+    for i in range(120):          # a carpet of it along both walls where the road opens, and out between the roots
+        x_ = g_f.uniform(2.6, 6.6)
+        sd = 1 if i % 2 else -1
+        v_ = th_.at0+TD*x_+th_.s_*sd*(g_f.uniform(.75, 1.55))
+        hang.pad_(MB, (v_[0], v_[1], fl_(min(5.7, x_))-.01), g_f.uniform(.06, .22), g_f, (1.0, 1.0, .85), .2)
+    hang.cushions(BR, 190, (.04, .17), (cords.WET,), up=.30, low=float(kn[2]), foot=.6, seed=4, into=MB, col=(1.2, 1.15, 1.))
     SM = mesh.Mesh()          # the sap, and what creeps over the wall: a model of their own
     sap.pool(SM, sap.blob(3.6, -2.2, 1.5, 3, 1.3, .4), .035)
     sap.pool(SM, sap.blob(-2.6, 3.7, .9, 5), .035)
@@ -499,7 +539,7 @@ def root_road():
     HR = r.deco["KnotHair"] = mesh.Mesh()
     hr = mesh.Mesh()
     g7 = rk.rng(77)
-    hang.rootlets(hr, lambda u, v: (H.skin(W_(u), .03+v*.7), H.inward(W_(u), .03+v*.7)), 52, 24, (.014, .040), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
+    hang.rootlets(hr, lambda u, v: (H.skin(W_(u), .03+v*.7), H.inward(W_(u), .03+v*.7)), 30, 24, (.014, .040), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
     rk.gripping.hang(hr, [H.skin(a_, v_)+H.inward(a_, v_)*.05 for a_, v_ in zip(np.linspace(-3.1, 3.1, 70), .45+.5*abs(np.sin(np.arange(70)*2.4)))], rk.ROOT_, .9, .011, 3, col=(.7, .58, .44), each=2, sway=.16)
     J = H.ends[0][0]*.93+road.ring((0, 0, 0), ka[0])          # and round the arch one comes in by
     hang.green(hr, J, np.full(len(J), .24), 70, 25, .5, ("mat", "trails", "trails", "fern"), 1.3, (.46, .50, .27))
@@ -522,7 +562,7 @@ def root_road():
         for k in range(2):
             hang.tuft(MS, (x_+g8.normal(0, .12), y_+g8.normal(0, .12), .012), g8.uniform(.035, .075), 6, g8, (.27, .31, .13), spread=1.9, w=.026)
     FM = mesh.Mesh()
-    for i in range(70):          # cushions between the feet of the braid and along the wall
+    for i in range(150):          # cushions between the feet of the braid and along the wall
         q_, b_ = (g8.uniform(.9, 2.3), g8.uniform(0, 6.28)) if i % 3 else (g8.uniform(4.9, 5.9), g8.uniform(0, 6.28))
         o_ = COL[i % 3] if i % 3 else (0, 0)
         x_, y_ = o_[0]+q_*math.cos(b_), o_[1]+q_*math.sin(b_)
@@ -533,7 +573,7 @@ def root_road():
     MP.add(FM, tuple(kn), 0.)
     r.deco["KnotMoss"] = mesh.Mesh().add(MS, tuple(kn), 0.)
     HR.add(hr, tuple(kn), 0.)
-    hang.creepers(G_, lambda u, v: (H.skin(W_(u), .06+v*.86), H.inward(W_(u), .06+v*.86)), 80, 23, (.006, .022), rk.LIVE*np.array([.80, .66, .50]), 1., .8, .2)
+    hang.creepers(G_, lambda u, v: (H.skin(W_(u), .06+v*.86), H.inward(W_(u), .06+v*.86)), 44, 23, (.006, .022), rk.LIVE*np.array([.80, .66, .50]), 1., .8, .2)
     for i, (t, w_, side_) in enumerate(((3.42, 1.35, 1), (-.02, 1.35, -1))):          # the gatherers' bays still stand against the wall: a hurdle, a hide drawn aside, a bed of moss behind
         q_, e_ = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0])*side_
         bm = mesh.Mesh()

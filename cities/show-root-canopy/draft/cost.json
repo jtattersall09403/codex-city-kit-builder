@@ -1949,6 +1949,45 @@
 "radius": 556.1,
 "big": true
 },
+"ARGRcnKnotBraid1": {
+"triangles": 28290,
+"sheets": [
+"RooWet"
+],
+"middle": [
+-330.5,
+2106.1,
+-68.1
+],
+"radius": 310.3,
+"big": true
+},
+"ARGRcnKnotBraid2": {
+"triangles": 27070,
+"sheets": [
+"RooWet"
+],
+"middle": [
+-573.0,
+2242.0,
+-68.9
+],
+"radius": 300.0,
+"big": true
+},
+"ARGRcnKnotBraid3": {
+"triangles": 26770,
+"sheets": [
+"RooWet"
+],
+"middle": [
+-427.8,
+2440.3,
+-68.3
+],
+"radius": 300.0,
+"big": true
+},
 "ARGRcnKnotButtress": {
 "triangles": 39000,
 "sheets": [
@@ -1962,8 +2001,60 @@
 "radius": 320.1,
 "big": true
 },
+"ARGRcnKnotCords0": {
+"triangles": 26522,
+"sheets": [
+"RooWet"
+],
+"middle": [
+-204.0,
+1781.2,
+-119.0
+],
+"radius": 292.1,
+"big": true
+},
+"ARGRcnKnotCords1": {
+"triangles": 26868,
+"sheets": [
+"RooWet"
+],
+"middle": [
+-235.8,
+1822.1,
+-122.8
+],
+"radius": 312.4,
+"big": true
+},
+"ARGRcnKnotCords2": {
+"triangles": 29500,
+"sheets": [
+"RooWet"
+],
+"middle": [
+-290.9,
+1845.2,
+-127.0
+],
+"radius": 340.5,
+"big": true
+},
+"ARGRcnKnotCords3": {
+"triangles": 17358,
+"sheets": [
+"RooWet"
+],
+"middle": [
+-221.5,
+1812.6,
+-130.7
+],
+"radius": 253.3,
+"big": true
+},
 "ARGRcnKnotFit": {
-"triangles": 36399,
+"triangles": 32132,
 "sheets": [
 "RooFibre",
 "RooLeaf",
@@ -1974,14 +2065,27 @@
 ],
 "middle": [
 -426.8,
-2250.9,
+2256.9,
 -77.1
 ],
-"radius": 651.6,
+"radius": 647.4,
+"big": true
+},
+"ARGRcnKnotFloorRoots": {
+"triangles": 9156,
+"sheets": [
+"RooWet"
+],
+"middle": [
+-391.2,
+2288.0,
+-252.9
+],
+"radius": 476.4,
 "big": true
 },
 "ARGRcnKnotHair": {
-"triangles": 27472,
+"triangles": 18592,
 "sheets": [
 "RooFibre",
 "RooLeaf",
@@ -1989,10 +2093,23 @@
 ],
 "middle": [
 -443.2,
-2219.6,
+2210.0,
 -72.8
 ],
-"radius": 711.1,
+"radius": 704.3,
+"big": true
+},
+"ARGRcnKnotHairs": {
+"triangles": 37492,
+"sheets": [
+"RooStrand"
+],
+"middle": [
+-248.3,
+1760.3,
+-100.9
+],
+"radius": 278.4,
 "big": true
 },
 "ARGRcnKnotMoss": {
@@ -2009,42 +2126,42 @@
 "big": true
 },
 "ARGRcnKnotMossButtress": {
-"triangles": 10206,
+"triangles": 29322,
 "sheets": [
 "RooCushion"
 ],
 "middle": [
--203.2,
-1773.5,
--95.9
+-232.2,
+1812.6,
+-117.0
 ],
-"radius": 285.0,
+"radius": 324.7,
 "big": true
 },
 "ARGRcnKnotMossFeet": {
-"triangles": 1400,
+"triangles": 14980,
 "sheets": [
 "RooCushion"
 ],
 "middle": [
--359.0,
-2305.2,
--73.5
+-391.4,
+2105.4,
+-73.0
 ],
-"radius": 320.6,
+"radius": 600.1,
 "big": true
 },
 "ARGRcnKnotMossPads": {
-"triangles": 16746,
+"triangles": 27510,
 "sheets": [
 "RooCushion"
 ],
 "middle": [
--388.8,
-2069.6,
--187.3
+-430.4,
+2259.1,
+-249.2
 ],
-"radius": 756.7,
+"radius": 586.2,
 "big": true
 },
 "ARGRcnKnotSap": {
@@ -2063,17 +2180,17 @@
 "big": true
 },
 "ARGRcnKnotThroat": {
-"triangles": 39360,
+"triangles": 12710,
 "sheets": [
 "RooBark",
 "RooSap"
 ],
 "middle": [
--187.5,
-1692.9,
--62.4
+-176.2,
+1691.7,
+-61.9
 ],
-"radius": 431.9,
+"radius": 429.4,
 "big": true
 },
 "ARGRcnLamp": {

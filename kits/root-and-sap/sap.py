@@ -49,7 +49,7 @@ def pool(M, ring, z=0., seed=1, lip=True):
     N[0, :, :2] = 1.6*unit(P-c)
     N[1, :, :2] = .9*unit(P-c)
     N[2, :, :2] = .35*unit(P-c)
-    c_ = np.repeat(np.repeat(1.6*np.array([.12, .15, .17, .14, .115, .10, .095])[:, None], n, 1)[..., None], 3, -1)
+    c_ = np.repeat(np.repeat(np.array([1.25, 1.1, .85, .60, .42, .34, .30])[:, None], n, 1)[..., None], 3, -1)
     sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
 
 
@@ -79,7 +79,24 @@ def drips(M, pts, seed=1, long=.8, r=.05, find=True, skin=None):
     g = rk.rng(seed)
     for p in pts:
         p = np.asarray(p, float)
-        over = lambda q: above(M, q-np.array([0, 0, .5])) if find else q[2]
+        near = []          # the faces about it, taken once: every string and the wound's own edge ask what is over them
+        for rows in M.parts.values() if find else ():
+            for P_, *_ in rows:
+                P_ = np.asarray(P_, float).reshape(-1, 3, 3)
+                lo, hi = P_.min(1), P_.max(1)
+                near.append(P_[(lo[:, 0] < p[0]+12*r) & (hi[:, 0] > p[0]-12*r) & (lo[:, 1] < p[1]+12*r) & (hi[:, 1] > p[1]-12*r)])
+        near = np.concatenate(near) if near else np.zeros((0, 3, 3))
+
+        def over(q):
+            if not find:
+                return q[2]
+            a, e1, e2, d = near[:, 0], near[:, 1]-near[:, 0], near[:, 2]-near[:, 0], q-near[:, 0]
+            det = e1[:, 0]*e2[:, 1]-e1[:, 1]*e2[:, 0]
+            k = np.where(abs(det) > 1e-9, det, 1)
+            u, v = (d[:, 0]*e2[:, 1]-d[:, 1]*e2[:, 0])/k, (e1[:, 0]*d[:, 1]-e1[:, 1]*d[:, 0])/k
+            z = a[:, 2]+u*e1[:, 2]+v*e2[:, 2]
+            ok = (abs(det) > 1e-9) & (u >= -1e-6) & (v >= -1e-6) & (u+v <= 1+1e-6) & (z > q[2]-.48) & (z < q[2]+5.5)
+            return float(z[ok].min()) if ok.any() else None
         first, n = None, int(g.integers(3, 6))
         tops = []
         for i in range(n):
@@ -96,7 +113,7 @@ def drips(M, pts, seed=1, long=.8, r=.05, find=True, skin=None):
             z = -t*l
             z[0] = .07
             e = .02*min(1, l)
-            c = np.interp(t, [0, .15, .7, 1.], [.26, .40, .62, .95])[:, None]*np.array([1., .92, .8])
+            c = np.interp(t, [0, .15, .7, 1.], [.34, .55, .85, 1.3])[:, None]*np.array([1.15, 1., .8])
             tube(M, np.stack([o[0]+e*np.sin(t*4+i)*t, o[1]+e*np.cos(t*3+i)*t, o[2]+z], 1), k*q, 11, AMBER, c, tip=True)
         if first is None:
             continue
@@ -114,7 +131,7 @@ def drips(M, pts, seed=1, long=.8, r=.05, find=True, skin=None):
             X[i, -1] = X[i, 0]
         N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+np.array([0, 0, -1e-7]))
         N = np.where(N[..., 2:] > 0, -N, N)
-        sheet(M, AMBER, X, X[..., :2]/1.2, N, (np.array([.16, .22, .28, .30, .30, .30])[:, None, None]*np.array([1., .90, .78]))*np.ones((1, 33, 1)))
+        sheet(M, AMBER, X, X[..., :2]/1.2, N, (np.array([.34, .5, .7, .75, .75, .75])[:, None, None]*np.array([1., .90, .78]))*np.ones((1, 33, 1)))
 
 
 def run(M, line, r=.10, seed=1):

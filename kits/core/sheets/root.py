@@ -351,10 +351,10 @@ def sap(N=1024, metres=1.2, seed=95):
             B[w] = np.maximum(B[w], np.exp(-((d-.8)/.20)**2)*.8+np.clip(1-d, 0, 1)*.25)
         else:
             D[w] = np.maximum(D[w], np.clip(1.4-d*1.4, 0, 1))
-    C = mix(lin(26, 9, 2), lin(86, 42, 6), k**1.6)
-    C = mix(mix(C, lin(168, 98, 18), B*.45), lin(44, 26, 14), D*.8)
-    G = mix(lin(40, 12, 0), lin(186, 108, 8), k**2.2)*(.05+.26*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
-    h = (.0004*swirl+.0012*B+.0005*veil).astype("f4")
+    C = mix(lin(30, 11, 3), lin(112, 54, 9), k**1.6)
+    C = mix(mix(C, lin(190, 116, 26), B*.35), lin(30, 17, 9), D*.8)
+    G = mix(lin(70, 32, 2), lin(206, 136, 26), k**1.6)*(.020+.110*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
+    h = (.0010*swirl+.0012*B+.0010*veil).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .93, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
 
 
