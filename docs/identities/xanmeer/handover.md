@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**Paused on the owner's word, 1 January 2027, 18:45Z. Not finished: 8 of 12 rows pass.** Start again only on a newer order in `orders.md`.
+**In hand** — Drawing the inherited WaterHall, QuarryCave and middle-street in cities/show-xanmeer/{temple,pit,street}.py for fresh readings before edits. Seven of twelve rows have passed. Next, cure WaterHall first.
 
 The last build holds cures that no reader has seen (see "Unread"). It builds, every model is within its cost, the layout check has 0 findings and every room walks with 0 faults.
 
@@ -9,7 +9,7 @@ The last build holds cures that no reader has seen (see "Unread"). It builds, ev
 - **Three kits on one set of parts**: `kits/xanmeer-stone` (towns that are lived in), `kits/xanmeer-ruin` (wild and broken), `kits/drowned-xanmeer` (halls under water). Each has a `USE.md` and a `furnish.json`.
 - **Four scenes** in `cities/show-xanmeer` with seven rooms and thirteen furnished open spaces.
 - **The sculpts** are written in code: `kits/xanmeer-ruin/sculpts.py`, baked into `made/` by `kits/core/lite/carving.py`.
-- **A study for every scene and room**: `studies/README.md`. No more may be generated.
+- **A study for every scene and room**: `studies/README.md`. The new deep ruin gets one original study.
 - **Water**: `water.json`, 16 spots.
 
 ## Every scene and room
@@ -103,3 +103,7 @@ python tools/handover.py check show-xanmeer
 - **Goods fall if a solid does not end within 2.5 cm of the drawn top.**
 - **Land that dips under 0 is flooded by the explorer** unless the scene gives `water`.
 - **A piece that stands has no underside.** One that is thrown down needs it closed.
+
+## For the lead
+
+Merge is reserved for the lead. The seven passed rows in the table agree with the five outstanding rows in the restart order. The previous headline counted one extra pass.

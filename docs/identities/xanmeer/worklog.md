@@ -50,3 +50,4 @@
 - **A bug in the new flags cost a reading of each**: two stones did not share the slant of their common edge, so wedges of olive earth lay open between them. It is cured, with the joints half as wide and nearly black; the cave's old slab roof, which still hung through the new one, is out. Nobody has read that build.
 - **Paused by the owner at 18:45Z**, before the cured build was read.
 - Resumed after the pause. Keeping the inherited build intact for review so its last stonework changes can be judged.
+- Took main into the lane for the updated review rules. Counted seven passes from the table and will leave those alone. Fresh agents only read pictures, as required for independent scores.
