@@ -78,6 +78,10 @@ def test_a_ladder_joins_two_floors():
     loft = row('loft', block(5.1, 0, 2.5, 12, 6, 2.8)); assert kinds(place(row('floor', FLOOR), loft, r)) == [] and 'no way' not in kinds(place(row('floor', FLOOR), loft, r))
 
 
+def test_a_louvred_shutter_is_no_ladder():
+    slats = [block(5, 2.8, z, 5.05, 3.3, z+.015) for z in np.arange(.3, 2., .085)]; r = row('a shutter', *slats); assert not layout.rungs(r['drawn'][0][1], r['members'])
+
+
 def test_a_way_is_cut_out_of_coarse_solids():
     m = Mesh(); m.solid((3, 0, 1.6), (.3, 3, 1.), 0.); m.solid((3, 0, 3.3), (.3, 3, 1.), 0.); assert ways.clear(m, [(0, 0, 0), (6, 0, 1.2)], .9, 1.9) == 1 and len(m.boxes) == 1 and m.hulls
     assert all(ways.common(P, ways.prism((0, 0, 0), (6, 0, 1.2), .88, .08, 1.88)) is None for P in ways.bodies(m))
@@ -130,3 +134,21 @@ def test_a_flight_is_no_shelf():
     """`Flight` holds the word `light`: a stair kept its wedge only once it was no longer taken for a lamp that goods lie on."""
     from lite import shelved
     assert not shelved.carries(dict(path='a/ARGXanFlightB1DA.nif')) and shelved.carries(dict(path='a/ARGThoLight01.nif')) and shelved.carries(dict(path='a/ARGXanSkylight.nif'))
+
+
+def test_a_door_case_goes_straight_down_through_a_heap():
+    wall = np.array([[(0, -2, 0), (0, 2, 0), (0, 2, 3)], [(0, -2, 0), (0, 2, 3), (0, -2, 3)], [(.4, -2, 0), (.4, 2, 0), (0, 2, .5)], [(.4, -2, 0), (0, 2, .5), (0, -2, .5)]], float); leg = Mesh(); leg.box('wood', (.05, 0, 0.), (.1, .2, 2.)); end = lambda **k: seat.frame(Mesh(), leg, wall, (1, 0, 0), **k).bounds()[1][0]
+    assert end(foot=.7) < .1 and end() > .3
+
+
+def test_a_dive_of_nine_metres_joins_two_halls():
+    """A well in each hall goes down to a passage far under the water."""
+    hall = lambda a, b: [block(a, 0, -9, b, 6, -1.0)]; rock = [*hall(0, 3), *hall(9, 12), block(3, 0, -9, 9, 2, .5), block(3, 4, -9, 9, 6, .5), block(4.5, 2, -7, 7.5, 4, .5)]; s = place(row('rock', block(0, 0, -9.3, 12, 6, -9), *rock), start=(1, 3, -1)); s['lo'][2] = -12; s['water'] = lambda x, y: np.zeros(len(x))
+    w = layout.ways(s); assert (w.W.P[w.main][:, 0] > 10).any()
+
+
+def test_the_stepped_back_of_a_wall_is_no_stair_and_a_stair_cut_off_at_both_ends_is_one():
+    """Two runs of the same ledges three metres over the floor: one is the top of an archive's wall, one its maker calls a stair."""
+    ledges = [block(4+.3*i, 2, 3, 4.3+.3*i, 3.2, 3.3+.2*i) for i in range(10)]; said = lambda name: kinds(place(row('floor', FLOOR), row(name, *ledges)))
+    assert said('ArchiveLWall') == [] and said('ArchiveStair') == ['flight cut off']
+    d = dict(name='up', also=['up'], partner=None, at=np.array([7.2, 2.6, 5.1]), arrival=None, key=None); assert kinds(place(row('floor', FLOOR), row('ArchiveLWall', *ledges), doors=[d])) == ['flight cut off']

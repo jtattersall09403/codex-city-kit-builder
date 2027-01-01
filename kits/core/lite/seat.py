@@ -40,9 +40,10 @@ def _field(V, wall, o, before, behind, broad):
     flat = V-np.outer(V@o, o); q, i = np.unique(np.round(flat[ok], 3), axis=0, return_index=True); dq = d[ok][i]; t = cKDTree(q); e, k = t.query(flat, k=min(24, len(q))); e, k = e.reshape(len(V), -1), k.reshape(len(V), -1); w = np.exp(-(e-e[:, :1])**2/broad**2); return (w*dq[k]).sum(1)/w.sum(1)
 
 
-def frame(m, made, wall, out, sink=.02, before=.6, behind=.5, broad=.06):
-    """Bends `made` to the wall: each line through it along `out` moves as one, so that its back lies `sink` under the wall's face everywhere and its thickness stays."""
-    o = unit(out); rows = [(k, r) for k, R in made.parts.items() for r in R if len(r[0])]; V = np.concatenate([np.asarray(r[0], float).reshape(-1, 3) for _, r in rows]); back = (V@o).min(); base = V-np.outer(V@o-back, o); by = _field(base, wall, o, before, behind, broad)-sink; n = 0
+def frame(m, made, wall, out, sink=.02, before=.6, behind=.5, broad=.06, foot=None):
+    """Bends `made` to the wall: each line through it along `out` moves as one, so that its back lies `sink` under the wall's face everywhere and its thickness stays.
+    foot: for a door case, a height over what may lie heaped against the wall: below it the legs go straight down."""
+    o = unit(out); rows = [(k, r) for k, R in made.parts.items() for r in R if len(r[0])]; V = np.concatenate([np.asarray(r[0], float).reshape(-1, 3) for _, r in rows]); back = (V@o).min(); base = V-np.outer(V@o-back, o); base[:, 2] = base[:, 2] if foot is None else np.maximum(base[:, 2], foot); by = _field(base, wall, o, before, behind, broad)-sink; n = 0
     for k, (P, UV, C, N) in rows: P = np.asarray(P, float); c = P.shape[0]*3; m.parts.setdefault(k, []).append((P+by[n:n+c].reshape(-1, 3)[..., None]*o, UV, C, N)); n += c
     for h in getattr(made, 'hulls', ()): h = np.asarray(h, float); m.hulls.append(h+o*float(np.median(by)))
     for b in getattr(made, 'boxes', ()): b = list(b); b[:3] = (np.asarray(b[:3], float)+o*float(np.median(by))).tolist(); m.boxes.append(tuple(b))
