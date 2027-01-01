@@ -7,13 +7,13 @@
   "harbour-right.jpg"
  ],
  "renders_sha": [
-  "56552ed21ff42009ea0024ca9721dc88b8d7585a5c922826b5ec5a6ac8af09d0",
-  "8b9ecfff36cf5197805eb3474b91e5a0c280ce2b76524ab0d56aab56b1549719",
-  "cded39cadab30da366ec9b635252577970048a8b8ae73fceecc8e8c3c80d79e4"
+  "f60510df802a898acdbcd7abf7f0d570062232dcad02670717f96c341603cbaf",
+  "860570119082d598f12c9e1c259d8cd6f25bc18c2a9662f425bc1877fdebdeed",
+  "ee36c797c43646e8659aa0826e6a5e15ad1b28e0b79cebf4f0500a5edd238aaa"
  ],
  "whole": {
-  "says": "ours as full: quay, crane, huts, hull houses, masts, racks, fires, boats. Poorer in the brick quay (busy grain, soft buttresses and low arches) and the waterside ground (repeating gravel, little broken mud)",
-  "score": 93
+  "says": "built things are close in form and detail; short in the ground (smooth bare sand, hard water edge), the quay's broken lower wall and stair, and the flat noisy brick",
+  "score": 92
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     3.7
    ],
    "render": 2,
-   "there": "thatch hip roof with finial over woven walls, lit shutters, door, hung cloths",
-   "says": "ours is richer: deeper thatch courses, finial, woven panels, washing",
+   "there": "thatch hip roof with finial over the quay, woven walls, lit shutters, washing",
+   "says": "ours as rich or richer: layered thatch, finial, woven walls; study shows only the roof",
    "score": 100
   },
   {
@@ -35,8 +35,8 @@
    "shows": "free-standing tree crowns and sky; only a sliver of roof",
    "ours": null,
    "render": 1,
-   "there": "no pair",
-   "says": "not counted: sky and free-standing tree crowns",
+   "there": "(no counterpart)",
+   "says": "only sky and free-standing trees; not counted",
    "score": null
   },
   {
@@ -49,8 +49,8 @@
     3.5
    ],
    "render": 3,
-   "there": "mast with yard, furled sail, stays, lashings, net",
-   "says": "as well made: stays, lashed yard, banded mast, net",
+   "there": "tall mast with yard, furled sail, stays, lashings, net",
+   "says": "equal or richer: lashed sail, stays, rope bands",
    "score": 100
   },
   {
@@ -63,9 +63,9 @@
     3.6
    ],
    "render": 3,
-   "there": "two banded mast tops, net and stay",
-   "says": "equal: lashing bands and poles (tree not counted)",
-   "score": 100
+   "there": "two banded mast tops with rope lashings",
+   "says": "equal: same plain poles and lashings; small crop (153 px)",
+   "score": 98
   },
   {
    "square": "B1",
@@ -77,8 +77,8 @@
     7.2
    ],
    "render": 2,
-   "there": "brick arches with stone rings, doors, grille, lanterns, crane with hoisted crate, huts, cargo, deck and stair, boat",
-   "says": "study richer in the quay face: crisp stone-capped buttresses and clear low arches with depth; ours has grainy busy brick, weak flat buttress caps, low arches lost behind weeds and posts, flat thin deck rail",
+   "there": "brick quay arches, barred gate, plank doors, crane with hoist, lanterns, awnings, jetty with barrels, stilt huts",
+   "says": "arches, brick, huts as rich; study's quay edge has continuous stone coping and solid lower wall with iron rings, ours lower wall is broken up behind a thin timber jetty, arch rings stand loose at the water; cargo on deck thinner",
    "score": 92
   },
   {
@@ -91,9 +91,9 @@
     7.2
    ],
    "render": 2,
-   "there": "brick quay end, two arches, grille, plank door, awning, jars, barrel, washing, lamp post, roots",
-   "says": "study richer: sagging folded awning, stone steps into water, clear mossy low arch and capped pilasters; ours awning is a thin flat slab, brick grain busy and tiled, low arches half hidden by weed cards",
-   "score": 90
+   "there": "quay right end: awning, arched doors, painted jars, barrel, washing, lamp post, mangrove roots, lower arches",
+   "says": "study richer below: solid mossy base and broad stone stair into the water; ours lower arches are thin detached rings over gappy brick, deck goods sparser",
+   "score": 92
   },
   {
    "square": "B3",
@@ -105,8 +105,8 @@
     7.1
    ],
    "render": 3,
-   "there": "hull house with strakes, lit windows, stove pipe, hung cloths, mast, slipway, crates, bank",
-   "says": "as rich: strakes, windows, clutter, nets; only the roof skin has a little less broken texture",
+   "there": "upturned-hull house with strakes, lit windows, chimney pipes, mast, ladder slipway, crates, washing",
+   "says": "equal: as much planking, fittings and clutter",
    "score": 96
   },
   {
@@ -119,17 +119,17 @@
     8.0
    ],
    "render": 3,
-   "there": "second hull house, fish rack, fires, carved post, stone stumps, net heaps, awning, boat",
-   "says": "study richer in the ground and yard goods: mud, path and stacked baskets and wood; ours bank is a repeating glittery scale texture over bare flat sand, stone columns plain, second hull blurred behind netting",
-   "score": 93
+   "there": "second hull house, fish drying rack, carved post, fire, broken columns, awning, rowboat, net heap",
+   "says": "ours sparser: ground is bare smooth sand, fish are identical pale flat shapes in rows, few net heaps, baskets or woodpiles beside the study's",
+   "score": 91
   },
   {
    "square": "C1",
    "shows": "water only",
    "ours": null,
    "render": 1,
-   "there": "no pair",
-   "says": "not counted: water only",
+   "there": "(no counterpart)",
+   "says": "water only; not counted",
    "score": null
   },
   {
@@ -137,8 +137,8 @@
    "shows": "water only",
    "ours": null,
    "render": 1,
-   "there": "no pair",
-   "says": "not counted: water only",
+   "there": "(no counterpart)",
+   "says": "water only; not counted",
    "score": null
   },
   {
@@ -146,8 +146,8 @@
    "shows": "water only, a few lily pads",
    "ours": null,
    "render": 1,
-   "there": "no pair",
-   "says": "not counted: water only",
+   "there": "(no counterpart)",
+   "says": "water only; not counted",
    "score": null
   },
   {
@@ -160,10 +160,10 @@
     9.4
    ],
    "render": 3,
-   "there": "plank rowboat with ribs and thwarts at the bank, reeds, roots",
-   "says": "boat as good or better; study bank of stony broken mud is richer than ours, a strip of one repeating pebbled tile with a hard edge",
-   "score": 93
+   "there": "rowboat drawn up at a sand bank, reeds, roots",
+   "says": "boat richer than study's; bank is a smooth flat sand with a hard straight water edge, against the study's stony, wet, textured mud",
+   "score": 91
   }
  ],
- "whole_sha": "37ee840a3b6791b9cd3b4499b34ef179ad3e0f1d241e9d7b585973ba2ebfa3cd"
+ "whole_sha": "42878807cf847c70818e57263247e223dbc660886629667674dabe83a7157cba"
 }

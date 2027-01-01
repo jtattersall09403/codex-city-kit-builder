@@ -7,13 +7,13 @@
   "BurntRoom-right.jpg"
  ],
  "renders_sha": [
-  "d39c30bba4d6e9aa5b35fcaaf9cf6e8bd427257c48181489997bd7e7b6b886d2",
-  "72435a263d0ea9537d1dddf24e17f6368bc9e4795cbd8a9770c4f4f64ce73492",
-  "d7c3c5c389ab2992417606eeb59220b51abf43f5f5555f21db1fd42bd7bb8c16"
+  "f8170b349fb4eda395e5751a65324d251c922938be56570e02926b101ab4183f",
+  "076c4a2498f9e698049cc3a3ee5343250d189e2a036df5802b37f6f68938f3f3",
+  "527ab0a9505465b4d372affe1c3ad67844a9326d1dcb25d79e68fd7654c82905"
  ],
  "whole": {
-  "says": "Same fullness and floor as good; study richer overhead and on the walls: charred cracked timber and layered roof against ours glossy streaked boards, plain roof, faceted chain.",
-  "score": 91
+  "says": "close to equal in form, fitting and fullness; short in the roof wood's char and beam seams, striped reed screens, and flat hung food and fish",
+  "score": 96
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3
    ],
    "render": 1,
-   "there": "Beams and roof boards, strings of dried food, two hung fish, a herb bunch, head of the shutter.",
-   "says": "Study richer: cracked, deeply charred boards and layered rafters; ours timber is glossy streaked board, the food strings are smooth flat discs and the fish smooth shapes with drawn-on lines.",
-   "score": 86
+   "there": "hung rail of fish, herb bunch and food discs before rafters and window head",
+   "says": "ours busier; but the hung discs are flat identical orange coins and the fish smooth flat bodies, and the roof behind lacks the study's deeply cracked scorched boards",
+   "score": 91
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3
    ],
    "render": 1,
-   "there": "Beams, chains, hanging lantern (stand-in), reed panel.",
-   "says": "Near; study has more layers above (rafters, then close-set roof boards), ours a few broad boards.",
-   "score": 90
+   "there": "hanging lantern (stand-in), chain, rafters, posts",
+   "says": "lantern not counted; rafters and chain comparable, beams less cracked",
+   "score": 96
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Chains on one broad beam, board roof, shutter head, boards, reed.",
-   "says": "Study richer: fine rusty chain wrapped round a round beam, rafters crossing over roof boards, charred cracks; ours links are big flat-sided hexagons ending on a stub block, roof plain.",
-   "score": 86
+   "there": "slung chain, round beams with lashings, boards, window head",
+   "says": "chain and beams as full; beams show regular block-like seams and smooth boards where the study has deep char and fine planking; reed screen reads as wavy stripes",
+   "score": 93
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Big beam, chain, post with rope binding, boards, reed panels.",
-   "says": "Study richer: rafters meeting at the post with boarding between; ours wall boards stop in open air short of the beams, thin black slivers stick out over the reed.",
-   "score": 86
+   "there": "beams, lashed post, chain, reed screen, charred planks",
+   "says": "same parts; beam seams like bricks, reed screen flatter than the study's separate reeds, roof underside plainer",
+   "score": 93
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     8
    ],
    "render": 2,
-   "there": "Shutter with ropes, work bench, pots, dark drum block, mallet.",
-   "says": "Shutter and bench equal; ours drum block is a plain dark cylinder with no end grain or bark beside the study's stump; tools not counted.",
-   "score": 93
+   "there": "slatted shutter with ropes, bench, pots, dark drum block, mallet",
+   "says": "shutter and bench equal; the work block is a plain striped drum against a barked, cut stump; loose tools not counted",
+   "score": 94
   },
   {
    "square": "B2",
@@ -92,13 +92,13 @@
    "ours": [
     3,
     0.2,
-    8.6,
+    9.6,
     8.8
    ],
    "render": 2,
-   "there": "Bed with pillow, sheet and blanket, shelf with cups and bottle, token rail.",
-   "says": "Near; ours blanket is a thin flat slab with little fold or drape and the pillow flat; lamp left out on purpose.",
-   "score": 91
+   "there": "bed with pillow and wool blanket, shelf, cups, bottle, apron, token rail",
+   "says": "as full; blanket a thinner sheet with little bulk, pallet itself a stand-in",
+   "score": 96
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8.8
    ],
    "render": 3,
-   "there": "Apron, pots on a chest, tied stick bundle, shutter, crane posts, fire basin.",
-   "says": "Close; ours apron is a smooth moulded shape with pimpled skin, not creased tied leather; the bundle and shutter are as good.",
-   "score": 93
+   "there": "apron, stick bundle, banded chest with pots, shutter, crane posts, fire basin",
+   "says": "equal: apron, bundle, chest and window as rich in form and wear",
+   "score": 98
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.3
    ],
    "render": 1,
-   "there": "Crane posts and bar, hooks, leaning boards, reed, fire basin edge.",
-   "says": "Near; study's boards are split, charred and marked in relief, ours have shallow printed grain; reed flatter.",
-   "score": 90
+   "there": "crane bar with hooks, forked post, charred split planks, reed panels",
+   "says": "as rich in form; char ridges repeat more regularly than the study's",
+   "score": 96
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "Bench legs and stretcher over dark planks.",
-   "says": "Equal in form, grain and wear of bench legs, stretcher and floor planks.",
-   "score": 97
+   "there": "bench legs, stretcher, dark planks",
+   "says": "equal: legs, stretcher and plank grain as rich",
+   "score": 98
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "Plank floor with gaps and grain, bed foot.",
-   "says": "Equal, ours plank edges well rounded.",
-   "score": 98
+   "there": "plank floor with gaps and grain, bed foot",
+   "says": "equal: planks with rounded edges and grain",
+   "score": 99
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "Fire basin with coals and stones, stool (stand-in), plank floor.",
-   "says": "Equal in floor and basin; coals a little lumpy and faceted (glow not counted).",
-   "score": 96
+   "there": "fire basin with coals and stones, stool, planks",
+   "says": "equal in form and wear",
+   "score": 99
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "Table (stand-in), stave tub, fire basin, leaning sticks, bowls (loose, not counted).",
-   "says": "Near equal: tub has staves and hoops; its water is a dull flat disc.",
-   "score": 95
+   "there": "slat table with pots, stave tub with water, stool, sticks",
+   "says": "equal; loose tools not counted",
+   "score": 98
   }
  ],
- "whole_sha": "42f72d71c8e4663ea6f924ab861d3adccf5cba60799ed2e262615cf19c68fbe4"
+ "whole_sha": "bcec3a456ac0536343eecd7be31779c59dd4efca5dd9fceb610e92905349fc77"
 }
