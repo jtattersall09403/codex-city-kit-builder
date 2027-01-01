@@ -16,6 +16,7 @@ AMBER, TAR, CHALK = np.array([.98, .60, .22]), np.array([.30, .27, .25]), np.arr
 STONE = craft.Stock(WHITE, dict(all=(.01, .115)), 4., "stone")
 POT = craft.Stock(CLAY, dict(all=(.05, .30)), 4., "stone")
 GLOW = craft.Stock("SrGlass", dict(all=(.02, .98)), 1., "glass")
+SPARK = craft.Stock("SrDay", dict(all=(.93, .97)), 2., "glass")          # the bright sky at the head of its sheet: tint it blue for lightning
 Y_ = V(0, 1, 0)
 CHARGE = craft.Stock("SrDay", dict(all=(.06, .18)), 2., "glass")          # the bright of the sky: what a struck bone gives
 CLOTHS = ("rose", "indigo", "sail", "blood", "sack")          # what a cloth can be called: weave.DYE
@@ -1513,5 +1514,5 @@ def sparks(r=.24, high=1.9, n=4, seed=0):
             P.append(V((r+R.uniform(0, .035))*math.cos(a), (r+R.uniform(0, .035))*math.sin(a), z))
             a += R.uniform(-.5, .6)
             z += R.uniform(.04, .13)
-        craft.rope(m, P, .0045, GLOW, "all", sides=3, tail=False, col=np.array([.55, .85, 1.5]))
+        craft.rope(m, P, .0045, SPARK, "all", sides=4, tail=False, col=np.array([.26, .56, 1.]))
     return m

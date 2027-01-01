@@ -170,7 +170,7 @@ def cellar(r=2.7, high=2.3):
     gone = lambda a, w: abs(((a+math.pi/2+math.pi) % (2*math.pi))-math.pi) < w
     for i in range(len(prof)-1):          # what stops a walker: broad plates behind the clay
         for j in range(20):
-            if not (i < 5 and gone((A0[j]+A0[j+1])/2, .22)):
+            if not (i < 6 and gone((A0[j]+A0[j+1])/2, .22)):
                 q = [P[i, j+1], P[i, j], P[i+1, j], P[i+1, j+1]]
                 m.hull(q+[p*(1.12, 1.12, 1)+V(0, 0, .02*(i > 5)) for p in q])
     n = 60          # the wall: pressed on by hand, so it swells and dips between its coils
@@ -187,10 +187,11 @@ def cellar(r=2.7, high=2.3):
     N[:, 0] = N[:, -1] = N[:, 0]
     for i in range(len(zs)-1):
         for j in range(n):
-            if zs[i+1] < 1.42 and gone((Al[j]+Al[j+1])/2, .30):
+            if gone((Al[j]+Al[j+1])/2, .30):
                 continue
             q = [(i, j+1), (i, j), (i+1, j), (i+1, j+1)]
             m.quad("SrClay", *(G[e] for e in q), [UV[e] for e in q], np.array([C[e] for e in q]), [N[e] for e in q])
+    G_wall = G
     Q = bone.DOME_Q*r          # the roof: dragged by hand towards its middle, damp in long streaks, smoked over the bench
     drag = lambda a, q: (.012*math.sin(17*a+2*math.sin(5*a))+.007*math.sin(29*a+q))*min(1, q/.9)+.030*math.sin(3*a+q*2.2)*math.sin(q*3+a)*min(1, q/.8)
     G = np.array([[V(q*math.cos(a), q*math.sin(a), bone.claydome(q*math.cos(a), q*math.sin(a), r)) for a in Al] for q in Q])
@@ -202,7 +203,26 @@ def cellar(r=2.7, high=2.3):
             w += max(0, math.sin(n2*a+p2+.7*math.sin(3*a+k)))**3*max(0, math.sin(q*(2.1+k*.6)+4*math.sin(2*a+k)+k))
         return min(1, w)
     C = np.array([[np.clip((.52+5.*drag(a, q))*(1-.45*math.exp(-(math.hypot(q*math.cos(a)+1.5, q*math.sin(a)-.6)/.65)**2)), .10, .8)*(1-.62*streak(a, q)*min(1, q/.35+.25))*np.array([1., .88, .79]) for a in Al] for q in Q])
-    m.grid("SrClay", G, np.array([[(q/9.+.11, a/(2*math.pi)*3) for a in Al] for q in Q]), C, True, flip=True)
+    CUT = 3          # how many of its rings stop at the way in
+    uv_ = np.array([[(q*math.cos(a)/4+.31, q*math.sin(a)/4+.17) for a in Al] for q in Q])          # flat over the dome: drawn round, its grain ran to a point
+    whole = mesh.Mesh()
+    whole.grid("SrClay", G, uv_, C, True, flip=True)
+    P_, U_, C_, N_ = [np.concatenate([q[i] for q in whole.parts["SrClay"]]) for i in range(4)]
+    c_ = P_.mean(1)
+    on = ~((np.abs(np.arctan2(c_[:, 0], -c_[:, 1])) < .31) & (np.hypot(c_[:, 0], c_[:, 1]) > Q[CUT]))
+    m.tris("SrClay", P_[on], U_[on], C_[on], N_[on])
+    W_, D_ = G_wall, G          # the way in, high enough to stand in: cheeks of clay from the cut in the wall to a straight passage, its roof and its floor
+    for j, x, f in ((42, -.52, 1), (48, .52, -1)):
+        E = [W_[i, j] for i in range(len(zs))]+[D_[i, j] for i in range(1, CUT+1)]
+        I = [V(x, min(p[1]+.06, -1.80), p[2]) for p in E]
+        g_ = np.array([E, I])
+        c_ = np.clip(.62-.10*np.cos(2*math.pi*g_[..., 2]/.355), .2, .9)[..., None]*np.array([1., .90, .82])*np.array([1., .8])[:, None, None]
+        m.grid("SrClay", g_, np.stack([g_[..., 0]/4+.3, g_[..., 2]/4], -1), c_, True, flip=f < 0)
+        m.poly("SrClay", [V(x, p[1], p[2]) for p in I][::f]+[V(x, -r-.9, 2.02), V(x, -r-.9, 0)][::f] if f > 0 else [V(x, -r-.9, 0), V(x, -r-.9, 2.02)]+[V(x, p[1], p[2]) for p in I][::-1], None, np.array([.46, .41, .37]))
+        m.solid((x*1.2, -r-.35, 1.), (.2, 1.3, 2.))
+    m.solid((0, -r+.0, 2.13), (1.3, 1.9, .2))
+    m.quad("SrClay", V(-.55, -1.80, 2.06), V(.55, -1.80, 2.06), V(.55, -r-.9, 2.02), V(-.55, -r-.9, 2.02), None, np.array([.42, .38, .34]))
+    m.quad("SrClay", V(-.55, -r-.9, .002), V(.55, -r-.9, .002), V(.55, -2.3, .002), V(-.55, -2.3, .002), None, np.array([.40, .36, .31]))
     coil = craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone")
     for z, q in ((.02, .98), (.36, 1.0), (.72, .985), (1.07, 1.0), (1.42, .955), (1.76, .87), (2.09, .65)):          # the coils it was built of, thumbed together
         for a0, a1 in (((-math.pi/2+.24, 1.5*math.pi-.24),) if z < 1.8 else ((0, 2*math.pi),)):
@@ -216,14 +236,9 @@ def cellar(r=2.7, high=2.3):
     C = np.array([[np.array([.52, .48, .42])*np.clip((1-.72*wet(p[0], p[1])-.38*min(1, math.hypot(p[0], p[1])/r)**5)*(1+.20*lump(p[0], p[1]))*(1-.68*min(1, pool(p[0], p[1]))), .12, 1.1) for p in g] for g in G])
     m.grid("SrClay", G, G[..., :2]/4+.5, C, True, flip=True)
     m.solid((0, 0, -.1), (2*r, 2*r, .2))
-    for x in (-.5, .5):          # the way in
-        for f in (1, -1):
-            q = [V(x, -r*.95, 0), V(x*1.1, -r-.9, 0), V(x*1.1, -r-.9, 1.75), V(x, -r*.86, 1.75)]
-            m.poly("SrClay", q[::f], None, .42)
-        beasts.bone(m, [V(x*1.08, -r*.93, -.1), V(x*1.05, -r*.90, 1.8)], [.11, .10], BEAST, "black", 8, knob=(None, 1.3))
-    for f in (1, -1):
-        m.poly("SrClay", [V(-.55, -r-.9, 1.75), V(.55, -r-.9, 1.75), V(.55, -r*.85, 1.8), V(-.55, -r*.85, 1.8)][::f], None, .35)
-    beasts.bone(m, [V(-.7, -r*.90, 1.80), V(.7, -r*.90, 1.82)], [.10, .10], BEAST, "black", 8, knob=(1.3, 1.3))
+    for x in (-.5, .5):          # its posts of black bone, and the one across their heads
+        beasts.bone(m, [V(x*1.24, -2.43, -.1), V(x*1.20, -2.37, .9), V(x*1.20, -2.24, 1.42), V(x*1.20, -1.98, 2.0)], [.115, .095, .095, .105], BEAST, "black", 10, knob=(None, 1.3))
+    beasts.bone(m, [V(-.84, -1.90, 1.98), V(0, -1.90, 2.01), V(.84, -1.90, 1.99)], [.10, .085, .10], BEAST, "black", 10, knob=(1.35, 1.35))
     for a, q in ((.5, 1.7), (2.5, 1.6), (1.5, 1.9)):          # where the posts end, the clay burnt black about each
         x, y = q*math.cos(a), q*math.sin(a)
         for k2 in range(3):
@@ -235,7 +250,7 @@ def cellar(r=2.7, high=2.3):
         for k2 in range(3):          # where each comes through the roof the clay is burnt, and rootlets have found the way
             t = a+k2*2.1
             bone.rootmat(m, (x*.90+.07*math.cos(t), y*.90+.07*math.sin(t)), bone.claydome, .30, 22, int(a*10)+k2, .11, (.42, .33, .26))
-        craft.rope(m, [V(x+.22*math.cos(z*5+a), y+.22*math.sin(z*5+a), z) for z in np.linspace(.15, 1.9, 12)], .007, craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass"), "all", sides=3, tail=False, col=np.array([.45, .70, 1.]))
+        craft.rope(m, [V(x+.22*math.cos(z*5+a), y+.22*math.sin(z*5+a), z) for z in np.linspace(.15, 1.9, 12)], .006, hang.SPARK, "all", sides=4, tail=False, col=np.array([.26, .56, 1.]))
         craft.turned(m, (x, y, 0), Z, [(0, .42), (.05, .36), (.09, .20)], craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone"), "all", sides=20, col=.16)
         m.solid((x, y, 1.), (.4, .4, 2.))
     return m
@@ -245,7 +260,7 @@ def ClayCellar():
     r = Room("ClayCellar", "spike/cellar", "The clay cellar", "the Hutan-Tzel", kind="store", about="A round room of baked clay where the bone posts end. The tribe cured rubber in its warmth. Nobody stays long.", air=(.46, .50, .56), ambient=.36,
              gives=[dict(kind="treasure", what="a box of silver rings and river coins behind the post"), dict(kind="ingredient", what="resin on the trays, and what grows in the wet")])
     r.shell("InCellar", lambda: cellar())
-    r.door("spike/cellar", (0, -3.5, 0), 0., "LeafCellar", lambda: leaf(SPIKE, 1.0, 1.7, "plank", 3))
+    r.door("spike/cellar", (0, -3.5, 0), 0., "LeafCellar", lambda: leaf(SPIKE, 1.0, 1.92, "plank", 3))
     r.zone("A", (-2.3, -2.3, 0), (2.3, 2.3, 2.3))
     for i, (x, y, a, w, d) in enumerate(((2.15, -.35, math.pi/2, .55, .55), (2.05, -1.0, 1.2, .55, .55), (1.75, -1.55, .8, .55, .55), (.92, 1.72, math.pi-.45, .8, .6), (-1.75, 1.2, -2.0, .9, .7))):
         r.reserve(f"c-{i+1}", "store", (x, y, 0), a, (w, d, 1.2))

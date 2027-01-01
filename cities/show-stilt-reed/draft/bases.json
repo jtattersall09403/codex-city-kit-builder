@@ -1748,7 +1748,7 @@
    -21,
    142,
    136,
-   140
+   159
   ]
  },
  "ARGSrdLeafCellar": {
@@ -1760,7 +1760,7 @@
    1,
    34,
    8,
-   117
+   132
   ]
  },
  "ARGSrdLandWest": {
@@ -3399,48 +3399,48 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_Footing0.nif",
   "sig": "STAT",
   "obnd": [
-   -27,
-   -27,
-   -30,
+   -20,
+   -21,
+   -34,
    518,
-   343,
-   55
+   341,
+   26
   ]
  },
  "ARGSrdY_Footing1": {
   "model": "Argonia\\StiltReed\\ARGSrdY_Footing1.nif",
   "sig": "STAT",
   "obnd": [
-   -21,
-   -27,
-   -30,
-   250,
-   168,
-   34
+   -19,
+   -28,
+   -34,
+   244,
+   169,
+   7
   ]
  },
  "ARGSrdY_Footing2": {
   "model": "Argonia\\StiltReed\\ARGSrdY_Footing2.nif",
   "sig": "STAT",
   "obnd": [
-   -28,
-   -28,
-   -30,
-   254,
-   203,
-   34
+   -27,
+   -27,
+   -34,
+   252,
+   201,
+   26
   ]
  },
  "ARGSrdY_Boulders": {
   "model": "Argonia\\StiltReed\\ARGSrdY_Boulders.nif",
   "sig": "STAT",
   "obnd": [
-   -108,
-   -114,
-   -30,
-   146,
-   83,
-   22
+   -100,
+   -98,
+   -42,
+   133,
+   71,
+   13
   ]
  },
  "ARGSrdY_SunkRoof": {
@@ -7889,7 +7889,7 @@
   "obnd": [
    -18,
    -12,
-   13,
+   12,
    17,
    14,
    97

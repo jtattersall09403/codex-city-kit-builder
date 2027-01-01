@@ -544,9 +544,9 @@
 "middle": [
 0.0,
 4.5,
-59.5
+68.6
 ],
-"radius": 208.9
+"radius": 212.5
 },
 "ARGSrdChimes1": {
 "triangles": 278,
@@ -1132,21 +1132,21 @@
 "radius": 22.3
 },
 "ARGSrdDClayCellarSparks0": {
-"triangles": 144,
+"triangles": 192,
 "sheets": [
-"SrGlass"
+"SrDay"
 ],
 "middle": [
 -5.3,
 2.1,
-78.6
+78.5
 ],
-"radius": 47.0
+"radius": 47.1
 },
 "ARGSrdDClayCellarSparks1": {
-"triangles": 144,
+"triangles": 192,
 "sheets": [
-"SrGlass"
+"SrDay"
 ],
 "middle": [
 -0.6,
@@ -1156,9 +1156,9 @@
 "radius": 48.7
 },
 "ARGSrdDClayCellarSparks2": {
-"triangles": 144,
+"triangles": 192,
 "sheets": [
-"SrGlass"
+"SrDay"
 ],
 "middle": [
 -0.5,
@@ -6571,11 +6571,11 @@
 "kind": "room"
 },
 "ARGSrdInCellar": {
-"triangles": 24686,
+"triangles": 24958,
 "sheets": [
 "SrBeast",
 "SrClay",
-"SrGlass",
+"SrDay",
 "SrReed",
 "SrWood"
 ],
@@ -6703,7 +6703,7 @@
 "kind": "room"
 },
 "ARGSrdInRoof": {
-"triangles": 27162,
+"triangles": 27154,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -7075,9 +7075,9 @@
 "middle": [
 -0.0,
 0.0,
-58.7
+66.4
 ],
-"radius": 67.1
+"radius": 73.8
 },
 "ARGSrdLeafHall": {
 "triangles": 260,
@@ -8339,7 +8339,7 @@
 "radius": 95.6
 },
 "ARGSrdRoofHouse": {
-"triangles": 16404,
+"triangles": 16448,
 "sheets": [
 "SrGlass",
 "SrReed",
@@ -9861,16 +9861,16 @@
 "radius": 70.5
 },
 "ARGSrdY_Boulders": {
-"triangles": 710,
+"triangles": 1440,
 "sheets": [
 "SrWhite"
 ],
 "middle": [
-19.1,
--15.4,
--3.8
+16.2,
+-13.6,
+-14.7
 ],
-"radius": 162.0
+"radius": 145.6
 },
 "ARGSrdY_BridgeN": {
 "triangles": 1608,
@@ -10270,43 +10270,40 @@
 "radius": 93.0
 },
 "ARGSrdY_Footing0": {
-"triangles": 5310,
+"triangles": 4410,
 "sheets": [
-"SrWhite",
-"SrWood"
+"SrWhite"
 ],
 "middle": [
-245.8,
-158.1,
-12.7
+249.0,
+160.3,
+-4.1
 ],
-"radius": 331.4
+"radius": 325.3
 },
 "ARGSrdY_Footing1": {
-"triangles": 2442,
+"triangles": 1800,
 "sheets": [
-"SrWhite",
-"SrWood"
+"SrWhite"
 ],
 "middle": [
-114.8,
-70.8,
-2.3
+112.4,
+70.4,
+-13.5
 ],
-"radius": 169.4
+"radius": 164.6
 },
 "ARGSrdY_Footing2": {
-"triangles": 2538,
+"triangles": 2520,
 "sheets": [
-"SrWhite",
-"SrWood"
+"SrWhite"
 ],
 "middle": [
-113.1,
-87.4,
-2.3
+112.8,
+87.1,
+-4.0
 ],
-"radius": 184.2
+"radius": 182.0
 },
 "ARGSrdY_Furled": {
 "triangles": 2444,
