@@ -53,3 +53,11 @@
 
 - The mat's lozenge is still on many walls inside; outside, `wicker` has taken its place on the basket hall.
 - The bank's slits cannot be seen from the river, which the place asks for, and hardly from near.
+
+## 1 January 2027
+
+- **Two shared surfaces for everybody:** walls of wicker and the herringbone mat, each ranked first by a blind reader, are on main.
+- **Rounds three to ten.** Seven of seventeen passed: three rooms in round five, the moot hall in seven, the book rafts in eight, the hunters' home and the rib hall in ten.
+- **Readers anchor on old scores.** From round ten the forms were emptied before a reader opened them. Scores then moved both ways: the hunters' rooms rose 2 to 15 points, the lantern room fell 3 to 6.
+- **Reed island was moved from dusk to morning**, where its reed can be judged.
+- **Paused** on the owner's order at about 18:45Z, with one build after the last reading that nobody has looked at. The [handover](handover.md) lists it.

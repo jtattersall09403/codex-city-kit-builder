@@ -210,7 +210,7 @@
 "big": true
 },
 "ARGWfBedLong": {
-"triangles": 9220,
+"triangles": 8026,
 "sheets": [
 "WrFibre",
 "WrMud",
@@ -219,9 +219,9 @@
 "middle": [
 0.0,
 1.7,
-21.2
+20.7
 ],
-"radius": 228.4,
+"radius": 228.3,
 "big": true
 },
 "ARGWfBedLongTAS": {
@@ -253,7 +253,7 @@
 "radius": 79.2
 },
 "ARGWfBedShort": {
-"triangles": 7510,
+"triangles": 6826,
 "sheets": [
 "WrFibre",
 "WrMud",
@@ -262,9 +262,9 @@
 "middle": [
 -0.4,
 1.7,
-21.6
+20.8
 ],
-"radius": 191.2,
+"radius": 191.1,
 "big": true
 },
 "ARGWfBellPosts": {

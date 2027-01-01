@@ -405,7 +405,7 @@ def bed(P, l=4.8, w=2.0, seed=0, age=.3, greens=False):
             for x_ in np.arange(-l/2+.42, l/2-.32, .36):
                 if g.random() < .07: continue
                 q, h = V(x_+g.uniform(-.05, .05), y_*w*.86+g.uniform(-.04, .04), .17), g.uniform(.30, .58)
-                for _ in range(int(g.integers(8, 13))):
+                for _ in range(int(g.integers(5, 9))):
                     a = g.uniform(0, TAU)
                     o, t, k_ = spin(a), spin(a+TAU/4)*g.uniform(.006, .011), h*g.uniform(.6, 1.1)
                     b, e = q+o*(.03+.10*k_)+Z*k_*.62, q+o*(.05+g.uniform(.18, .55)*k_)+Z*k_*g.uniform(.78, 1.)

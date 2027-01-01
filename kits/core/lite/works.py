@@ -195,7 +195,7 @@ def ladder(h, wood, fibre=None, w=.46, lean=.13, past=.35, kind='pole', seed=0):
     for i in range(1, n+1):
         z = h*i/n-.02; p, q = at(-w/2-.065, z), at(w/2+.065, z+g.uniform(-.012, .012)); pole(m, p, q, .019, wood, col=1.02, sides=5, taper=1., seed=seed+i)
         if fibre is not None:
-            for s in (-1, 1): craft.bind(m, at(s*w/2, z), at(0, h)-at(0, 0), .037, 2, fibre, .009, 9)
+            for s in (-1, 1): craft.bind(m, at(s*w/2, z), at(0, h)-at(0, 0), .037, 2, fibre, .010, 5)
     m.hull([at(x, z)+[0, y, 0] for x in (-w/2, w/2) for z in (0, h) for y in (-.05, .05)]); return m
 
 

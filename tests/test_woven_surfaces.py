@@ -46,3 +46,14 @@ class WovenSurfaces(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_a_laced_hide_can_be_sewn_smaller():
+    """Hide.stitch draws the same seams with a smaller cord and lips: for a panel wider than an arm. At 1 it changes nothing."""
+    from dataclasses import replace
+    from sheets import hide
+    look = hide.Hide(base=(196, 142, 84), smoke=.8, seed=3, sewn=4., laced=True)
+    assert look.stitch == 1.
+    wide, fine = (hide.panels(replace(look, stitch=s), (None,)*4, n=512, across=4) for s in (1., .4))
+    rough = [np.abs(np.diff(q[1], axis=0)).mean() for q in (wide, fine)]
+    assert wide[0].shape == fine[0].shape and rough[1] < rough[0]

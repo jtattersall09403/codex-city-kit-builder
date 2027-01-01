@@ -58,7 +58,11 @@ So the first work is to draw all pictures, look, take out what went wrong, then 
 
 ## Checks at the pause
 
-CHECKS
+- **Pass:** `solved.py check`, `register.py check`, and the tests of sheets, surfaces, solved materials and the register (63).
+- **Layout:** one finding. A rail two metres long in the camp's false bank hangs 11 cm from the nearest thing. Two shifts of it did not cure it: find the part with its bounds first.
+- **Walk:** nine lines outdoors and four rooms to look at. A foot falls through at the false bank, the lean-to and one spot of the inn's raft. Solids hang lower than what is drawn at the trunk racks, the hunters' hut and the riders' hall. Floors nobody can see: two islands at their edge, and the basket room, lantern room, moot hall and rib hall.
+- **`handover.py check` does not pass.** Besides the above it names ten pictures short of their study, new models that no picture shows, and nine cold readings marked basic. Those readings, in `draft/seen.json`, are of 30 December's pictures: the cold reading was not taken again.
+- **Cost:** the heaviest view is the reed island's and stands close to its limit of 404,000. Anything added there has to be paid for.
 
 ## Where things are
 
