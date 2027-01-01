@@ -70,7 +70,7 @@ def coat(m, surface, stock, course=.56, bundle=.40, thick=.15, col=1., seed=0, o
         x = U*wide; low = _wander(g, x, .055*rag, .9)+(g.uniform(-.05, .09, N+1)*rag)[own]+np.where(crown, .025, -.030)*rag; slip = np.where(g.random(N+1) < .12*rag, g.uniform(.07, .16, N+1), 0)+np.where(g.random(N+1) < .07*rag, -.10, 0); low = np.maximum(low*(.55 if c % 2 else 1.1)+slip[own], -.15)+(.02 if c else .05)
         th = thick*(eave if c == 0 else 1.)*(g.uniform(.84, 1.20, N+1))[own]*np.where(crown, 1.12, .80 if fine else 1.); rows = [[] for _ in range(5)]; lit = [[] for _ in range(5)]
         for i, u in enumerate(U):
-            nn = normal(min(max(u, .004), .996), (d0+d1)/2); fall = unit(S(u, d0)-S(u, min(1, d0+.03))); A, E = S(u, d0), S(u, d1); body = A+(E-A)*.56
+            nn = normal(min(max(u, .004), .996), (d0+d1)/2); fall = unit(S(u, d0)-S(u, min(1, d0+.03))); A, E = S(u, d0), S(u, d1); body = A+(E-A)*.46
             for k, p in enumerate((E+(E-A)*(.10 if c < K-1 else 0)+nn*.02, body+nn*(th[i]*.80), A+fall*(low[i]-.05)+nn*th[i], A+fall*(low[i]+.012)+nn*(th[i]*.66), A+fall*(low[i]-.05 if c else low[i]-.09)-nn*.03)): rows[k].append(p)
             w = C0[own[i]]*np.broadcast_to(np.asarray(shade(body), float), 3); v = 1. if crown[i] else .70
             for k, a in enumerate((.10 if c < K-1 else .85, .74*v if c < K-1 else .92*v, 1.14*v, .66*v, .16)): lit[k].append(w*a)
@@ -78,7 +78,7 @@ def coat(m, surface, stock, course=.56, bundle=.40, thick=.15, col=1., seed=0, o
         m.grid(stock.mat, P, uv, np.array(lit).clip(0, 1.2), True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ normal(.5, (d0+d1)/2) < 0))
         for i in range(0, n-1, q):                                   # the loose ends: over every lip, and now and then on the coat itself
             j = min(n-1, i+q); a, b = P[2, i], P[2, j]; nn = normal(min(.99, (U[i]+U[j])/2), (d0+d1)/2); fall = unit((a+b)/2-(P[1, i]+P[1, j])/2); s = (b-a)*.14; t = np.array(lit[2][min(i+1, n-1)])
-            _card(m, stock, a-s, b+s, unit(fall-np.array([0, 0, .34])), nn, g.uniform(.30, .50)*(.75+.25*rag), .030, t*g.uniform(1.0, 1.24), g, .2)
+            _card(m, stock, a-s, b+s, unit(fall-np.array([0, 0, .34])), nn, (g.uniform(.30, .50) if c == 0 else g.uniform(.19, .32))*(.75+.25*rag), .030, t*g.uniform(1.0, 1.24), g, .2)
             if c == 0: _card(m, stock, P[3, i]-s, P[3, j]+s, unit(fall-np.array([0, 0, 1.1])), unit(nn*.3+fall), g.uniform(.30, .50), .016, t*.62, g, .2)
             if fine and g.random() < .5*rag: f = g.uniform(.30, .75); e = (P[1, i]*(1-f)+P[2, i]*f, P[1, j]*(1-f)+P[2, j]*f); o = (b-a)*g.normal(0, .10); _card(m, stock, e[0], e[1]+o, unit(fall+unit(b-a)*g.normal(0, .22)), nn, g.uniform(.20, .32), .026, t*g.uniform(.95, 1.16), g)
         if under:
