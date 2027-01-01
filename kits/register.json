@@ -543,7 +543,23 @@
     "every tree: likenesses here, the held trees in the mod",
     "every loose thing a player can take",
     "anvil, grindstone and the game's own furniture"
-   ]
+   ],
+   "score": {
+    "is": 91.6,
+    "passed": 3,
+    "of": 9,
+    "unread": [],
+    "short": {
+     "BeastPit": 85.3,
+     "cage-watch": 87,
+     "flooded-fort": 90.5,
+     "GateRoom": 90.8,
+     "reef-light": 91,
+     "VillaRooms": 92.8
+    },
+    "from": "cities/show-imperial-above",
+    "at": "2027-01-01"
+   }
   },
   {
    "id": "wild-deep",
