@@ -28,8 +28,16 @@ def loose(folder):
     import os
     if os.getenv('EXPLORER_LIBRARY'):
         raise ValueError('Public reviews use workshop props only')
-    sys.path.insert(0, str(ROOT/'viewer/explorer'))
-    import pack
+    # The lane and cities/dressing each have a paint.py.
+    paths = sys.path[:]
+    lane_paint = sys.modules.pop('paint', None)
+    try:
+        sys.path[:0] = [str(ROOT/'viewer/explorer'), str(ROOT/'cities/dressing')]
+        import pack
+    finally:
+        sys.path[:] = paths
+        if lane_paint is not None:
+            sys.modules['paint'] = lane_paint
     things = json.loads((folder/'furnish.json').read_text())['things']
     record = json.loads((folder/'room.json').read_text())
     stood = {r['id']: (r, pack.turn(r['pose'][3], r['pose'][:3])) for r in things
