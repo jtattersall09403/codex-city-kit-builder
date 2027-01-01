@@ -4,19 +4,19 @@
   "SkullRoom-room-front.jpg"
  ],
  "renders_sha": [
-  "e6146dc48fb92d75e55bc51df4cfd3b9abd88ff439838d23352cd3220d0f6bc6",
-  "38a1109e013590a60788d2630e02cf065277f369d84b9255597fb198c7ed315f"
+  "75e89c7dc9a5910d06f679c6f25b4597a82d18af68f1de925e8dddd8ba9d2300",
+  "cffe691b7e4d9788323c8d1bb6b63724fa1e74854cd0888f4448dafccaad0cf2"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 93,
-   "says": "Cracks in the crown, hanging trophies, woven mats and detailed lashings carry well. The hides lack fine grain and gathers under tension, the repairs repeat across the aisle and the cloak crosses the bed rail."
+   "score": 97,
+   "says": "The cracked vault, individually strung trophies, twisted ties and fraying mats sustain the study’s detail. The hides show less local staining and the hem has fewer loose fibres."
   },
   {
    "render": 2,
-   "score": 91,
-   "says": "The reverse angle shows convincing ribs, deep side folds and a carefully hollowed seat. The end wall has much less relief and fastening detail than the study hides. The cot rail breaks through the drape."
+   "score": 95,
+   "says": "The doorway surround is plainer than the side seams, but the gathered skins, corded ridge, woven mats, carved stool and trestle joints hold up from this end."
   }
  ],
  "squares": [
@@ -53,21 +53,21 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Cloudy red-brown hide and a loose row of cord loops down to the log.",
+   "shows": "Twisted stitches draw rippled hide down onto the timber beside the cot.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Rolled headrest and lashed cot below a snapped spur, dangling bones and a low hearth.",
+   "shows": "Bolster and red blanket beside a bound bedpost, with tooth strings over the fire.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Split shield, green face and helmet hanging over a chest, dish and candlelit supper.",
+   "shows": "Suspended mask and shield beside the table, with chest tucked behind the end.",
    "wrong": [],
    "small": []
   },
@@ -81,19 +81,17 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "Lashed foot of the cot, taut skin under the lifted end of a red cover.",
+   "shows": "Lashed cot corners and a taut skin under a curling red hem.",
    "wrong": [],
    "small": [
-    "The foot edge of the cloak holds an unusually high arch above the hide."
+    "The hem holds a rather stiff arch over the middle of the bed."
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Red cloak hanging over the pale cot rail beside a gappy woven mat.",
-   "wrong": [
-    "The pale bed rail breaks through the middle of the red fold. The cloth continues below the exposed wood on the outside of the rail."
-   ],
+   "shows": "Heavy folded cloth hanging by the broken weave of a long mat.",
+   "wrong": [],
    "small": []
   },
   {
@@ -187,19 +185,19 @@
   {
    "render": 2,
    "square": "C3",
-   "shows": "Two mats and the cot rail showing through the draped red cloth.",
-   "wrong": [
-    "The same pale rail cuts out through the cloak in several places along the aisle side of the cot."
-   ],
-   "small": []
+   "shows": "Punctured blanket over the bed rail, two mats with split ends.",
+   "wrong": [],
+   "small": [
+    "Several holes along the fold look like clean triangular cuts at close range."
+   ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Blanket folds across a skin bed with a bound corner close to the log.",
+   "shows": "Wool folds against the wall and the crossed lashings on the foot post.",
    "wrong": [],
    "small": []
   }
  ],
- "enough": "The two views cover the room from opposite ends. One shows the trophy rack, fire and head of the bed, the other the entrance, foot of the bed and back of the table. Together they show both walls, crown, floor and furnishings at close range."
+ "enough": "opposite ends of the room"
 }
