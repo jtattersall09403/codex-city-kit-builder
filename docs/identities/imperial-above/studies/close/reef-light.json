@@ -9,15 +9,15 @@
   "reef-light-5.jpg"
  ],
  "renders_sha": [
-  "578d46f318fc2d8c9651a2e3ad46b786537b4534243fa37016830f88c3f6ed9d",
-  "a0a56a534f6e8503e271f9a47e745a0b797a091cdfdc93aaeca3589b2f86db75",
-  "ec0d588154472d4a98f94390d5ae05b11acba3de5bf8de3497e75d2a00998159",
-  "a7bd3da156002d7142af49629b3cf55cfba5532bc4bd818369ee9b3a8d8c26f8",
-  "10521774f968142c8018191759bf93446fe4e0373f49089b4fcda5ef3163782c"
+  "03f51d4b9b45c82d3df669d5ddb04e4aac35fe0ff7d23040c88683cad3a04e11",
+  "5ea0bed390a1ed1d9b488440a8e13334fcb82164580a4c6d8118b1241a6a33d8",
+  "513d79067c2f5c4e7259c710dcf4ced0de942ab81b06e7dd42d5d25c749bca1e",
+  "1064188ec8871b2783ef2008576a9382a9b645537fa372ad805d9ffde531678d",
+  "0181ab33871dfbf5eb7448d37d2b851f79da82b7da978bd4e16fcbd9146cf393"
  ],
  "whole": {
-  "says": "The study is richer in broken silhouette, ledges, ruin, growth and joinery; ours has a well coursed drum, a fine outer stair, hull roof and a good house, but the drum is one smooth cylinder with almost no moss, the pier deck ends as a paper-thin sheet and water shows inside the boat.",
-  "score": 74
+  "says": "Study richer: stepped drum with cracked ledges, moss and plants, broken crown, slated gatehouse with portcullis. Ours has two drums, a fine open stair and a holed house, but the drums are near-uniform cylinders in flat course paint and the ruin is closed with flat plank panels.",
+  "score": 78
  },
  "squares": [
   {
@@ -25,23 +25,23 @@
    "shows": "tall conifers with hanging moss against sky",
    "ours": null,
    "render": 1,
-   "there": "no such thing",
-   "says": "Free-standing trees are the game own; not counted.",
+   "there": "",
+   "says": "Free-standing trees; not counted",
    "score": null
   },
   {
    "square": "A2",
    "shows": "broken drum crown of squared blocks with a band, slits, fallen floor boards, a cloth awning, smoke",
    "ours": [
-    5.3,
-    0.6,
-    8.4,
-    3.8
+    0.4,
+    1.9,
+    3.4,
+    4.9
    ],
    "render": 2,
-   "there": "drum parapet of blocks, ribbed hull roof, beacon lantern, stair head with rail",
-   "says": "Study a little richer: broken masonry, fallen boards, awning and smoke; ours roof and parapet are well made and rich but clean and even, the rail very thin.",
-   "score": 80
+   "there": "Broken tower closed with plank walls and a flat lean-to roof, crane and lantern",
+   "says": "Study richer: a jagged broken crown of single blocks, floor boards, awning; ours edges are smooth curved black slabs and the roof is flat sheets",
+   "score": 66
   },
   {
    "square": "A3",
@@ -53,8 +53,8 @@
     4.6
    ],
    "render": 5,
-   "there": "drum parapet and coursed wall under the roof",
-   "says": "As well coursed with varied stone; study has more depth at the coping and moss. Trees and sky not counted.",
+   "there": "Drum crown with corbelled coping under a boarded dome",
+   "says": "Near: ours has a deeper coping and dome; study keeps band and slit crisper, ours shows pale slivers at the coping joints",
    "score": 86
   },
   {
@@ -62,8 +62,8 @@
    "shows": "conifer with moss against sky",
    "ours": null,
    "render": 1,
-   "there": "no such thing",
-   "says": "Free-standing trees are the game own; not counted.",
+   "there": "",
+   "says": "Free-standing tree; not counted",
    "score": null
   },
   {
@@ -76,9 +76,9 @@
     9.4
    ],
    "render": 3,
-   "there": "drum wall base with a framed slit, bracket lantern and brick band",
-   "says": "Wall and slit as well made as the study drum, with a plinth and lantern; trees not counted.",
-   "score": 92
+   "there": "Drum wall with framed slit, brick band, bracket lantern, shrub",
+   "says": "As rich or richer than the study wall edge (trees not counted)",
+   "score": 95
   },
   {
    "square": "B2",
@@ -90,9 +90,9 @@
     9.6
    ],
    "render": 3,
-   "there": "drum with outer stair, brick band, two framed slits",
-   "says": "Study richer: setbacks, cracks, growth, rubble, door; ours stair is a strong feature but its treads read as loose bars with no bearing or stringer, and the wall has no moss or damage.",
-   "score": 68
+   "there": "Drum with open stone stair, brick band, framed slits, shrub",
+   "says": "Study richer: setbacks, cracked courses, grass ledge, rubble; ours wall is one smooth cylinder with shallow joints and the treads hang as thin blades with no stringer",
+   "score": 78
   },
   {
    "square": "B3",
@@ -104,8 +104,8 @@
     7.8
    ],
    "render": 2,
-   "there": "ruined stub tower mended in planks, props, ladder, crane lantern",
-   "says": "Comparable ruin; study has stepped broken stubs and a portcullis arch; ours planking is good but big black bent slabs read as flat unshaded pieces and the broken stone edge is barely shown.",
+   "there": "Broken tower with plank infill, props, ladder, crane",
+   "says": "Study richer: stepped wall stubs, gatehouse with slate roof and portcullis; ours break is outlined by flat dark cut-outs and the props are plain rods",
    "score": 68
   },
   {
@@ -118,17 +118,17 @@
     9.8
    ],
    "render": 5,
-   "there": "brick house with arched leaded windows, quoins and a half stripped slate roof",
-   "says": "Study a little richer: buttresses, blind arches, thick overlapping slates; ours rafters, quoins and windows are good but the slates are a flat sheet and the wall one plane.",
-   "score": 82
+   "there": "Brick house with two arched windows, quoins, holed slate roof and rafters",
+   "says": "Near: windows and rafters are very good; study adds buttresses and brick-ringed arches, ours wall is flat between openings and the quoins stick out like loose blocks",
+   "score": 86
   },
   {
    "square": "C1",
    "shows": "campfire in a ring of stones, a log, reeds",
    "ours": null,
    "render": 1,
-   "there": "no such thing",
-   "says": "Campfire, log and reeds are plain loose things and plants; not counted.",
+   "there": "",
+   "says": "Campfire, log and reeds: the game's own loose things and plants; not counted",
    "score": null
   },
   {
@@ -141,9 +141,9 @@
     10
    ],
    "render": 1,
-   "there": "stone pier deck of irregular flags on two side walls, mooring posts",
-   "says": "Study richer in separate planks, posts and depth; ours flags are flat and the near end is a zero-thickness sheet overhanging a black gap.",
-   "score": 58
+   "there": "Stone jetty with painted flags, posts, cut timber",
+   "says": "Study richer: single warped planks, posts, rubble at the shore; ours is one slab with smeared flag paint and a thin straight edge",
+   "score": 68
   },
   {
    "square": "C3",
@@ -155,19 +155,19 @@
     10
    ],
    "render": 1,
-   "there": "open boat with ribs and thwarts tied to the pier",
-   "says": "Ribs and rope are good, but the water surface shows inside the hull as if it has no bottom, and the thwarts and sticks cross loosely.",
-   "score": 55
+   "there": "Clinker boat with ribs and thwarts, roped to a post",
+   "says": "Near: ribs and rope as rich; planks are flatter with streaked paint",
+   "score": 90
   },
   {
    "square": "C4",
    "shows": "reeds, ferns and duckweed on the water",
    "ours": null,
    "render": 1,
-   "there": "no such thing",
-   "says": "Reeds, ferns and water are not counted.",
+   "there": "",
+   "says": "Reeds and water plants; not counted",
    "score": null
   }
  ],
- "whole_sha": "cecf3641862649798f45f8978d658a9a5597cc5e3340e8b07b9f6ec923d72ad2"
+ "whole_sha": "95c8fe786346972ed5593e456e7a7ae794e3177d7b7f365f0d45891b8eea2607"
 }

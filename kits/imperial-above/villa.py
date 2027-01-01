@@ -49,6 +49,7 @@ def shutters(m, x, z, w, h, seed=0, spread=(3.25, 3.23), paint=(.44, .58, .54)):
         r = g.random()
         if r < .16: continue
         lf = shutter(w/2+.06, h, seed+s, paint); a += g.uniform(-.05, .03)
+        for t_, zz in ((.5, .12), (.5, .86), (.94, .10), (.94, .36), (.94, .62), (.94, .88)): xs = x+s*(q-.24+(w/2+.06)*t_); craft.member(m, (xs, .03, z+h*zz), (xs, -.10+.05*t_+.03, z+h*zz), .05, .035, I, 'bar', arris=.004)          # iron dogs the leaf lies back on
         if s < 0: m.add(lf, (x-q+.24, -.10, z), -a)
         else: m.add(lf, (x+q-.24, -.10, z), a-math.pi) if False else m.add(lf, (x+q-.24, -.10, z), math.pi+a)
 

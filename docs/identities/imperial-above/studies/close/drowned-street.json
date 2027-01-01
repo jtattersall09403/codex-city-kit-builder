@@ -10,16 +10,16 @@
   "drowned-street-6.jpg"
  ],
  "renders_sha": [
-  "0d4f3cf612587bc9a3fcb8b3dcfd5d7b62bb21921c403f0829abec157965174e",
-  "3c9a9cb16f6b2ae578342df73dac43841b5790132e69092e08c7b4defef30eac",
-  "f230176e7057b595e286a8243bf674a17576c5e847cf54669c4e713f9262489c",
-  "6c5f687bf57c33dfe403507d4ea326115482caebcc80e931127cf0fb6b2440d6",
-  "c84664db71a4c6e76f0f339f4f5b98b27e51b29f85b8e697c37125cfa03a8d0e",
-  "1f80d541065184d0872f07bbecf89dc680b60ef4bd9e8f49c75d6dba971438e1"
+  "a08ba23c5696e6e17c0e6c6994c42293d485d828d57f4ef2590050a0fc2ea2f1",
+  "8c98aff1d464dfaf75aeb9be9daa9a839035ad0ba61179ed14d7fa5baa8e8950",
+  "5983496a0bef4d220bb30372fd80e834d0dcd3dd77d1ed18cc9859e972861211",
+  "aac4ae28de5915a4430169d817abae56739bc6d830bf7c2d86161768f6ab2906",
+  "1c88fd0d9d29213449d0afbe1bdebbef032de54be01ff985e3daf350e8a8a39b",
+  "e1d7cce44ac58676840983cef4225602739c10d69285d7b778e10eda52558142"
  ],
  "whole": {
-  "score": 90,
-  "says": "Near house fronts are as rich as the study's quay: columns, balusters, shutters, tile roofs. Weaker: laundry is flat rigid rectangles, under-deck supports are stubs, farther houses are plain."
+  "score": 96,
+  "says": "Ours colonnaded house with tiled roof, balusters, shutters, boardwalks and boats is as made and as rich as the study's quay. Weaker spots: laundry is flat identical sheets, boardwalk and posts are plain."
  },
  "squares": [
   {
@@ -27,8 +27,8 @@
    "shows": "free-standing tree and thatched hall roof",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: sky, free-standing trees, and the thatched hall or ship masts of another kit",
+   "there": "",
+   "says": "free-standing tree and another kit's thatched hall: not counted",
    "score": null
   },
   {
@@ -36,8 +36,8 @@
    "shows": "tree tops and sky",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: sky, free-standing trees, and the thatched hall or ship masts of another kit",
+   "there": "",
+   "says": "trees and sky: not counted",
    "score": null
   },
   {
@@ -45,8 +45,8 @@
    "shows": "sky, trees, a ship mast",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: sky, free-standing trees, and the thatched hall or ship masts of another kit",
+   "there": "",
+   "says": "sky, trees and ship mast: not counted (ships are another kit's)",
    "score": null
   },
   {
@@ -54,8 +54,8 @@
    "shows": "big tree, masts",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: sky, free-standing trees, and the thatched hall or ship masts of another kit",
+   "there": "",
+   "says": "free-standing tree and masts: not counted",
    "score": null
   },
   {
@@ -63,36 +63,36 @@
    "shows": "brick quay front with stone voussoir arches, pilasters, iron grate and plank door, crane, water arches",
    "ours": [
     0,
-    2.5,
-    4,
-    8.2
+    2,
+    4.6,
+    8.3
    ],
    "render": 1,
-   "there": "colonnaded house front with balusters, shutters, lantern, on a deck over water",
-   "says": "As rich above the deck. Below it, short stub piers and plain posts fall well short of the arched water wall.",
-   "score": 90
+   "there": "colonnade with tiled roof, balustrade, shutters, arched door, lantern, deck on piers",
+   "says": "As rich or richer than the arched quay front. Only the piers under the deck are squat plain drums beside the study's arched footing.",
+   "score": 98
   },
   {
    "square": "B2",
    "shows": "brick quay with arched door, awning, laundry on posts, lamp post, stone steps to the water",
    "ours": [
-    5.5,
-    1.8,
+    4.4,
+    2.4,
     10,
-    8
+    9
    ],
-   "render": 2,
-   "there": "house fronts on a boardwalk with awning frame, ladder, windows",
-   "says": "As rich in walls and openings. No steps to the water; the awning is a thin flat sheet and the walk is bare of goods.",
-   "score": 90
+   "render": 3,
+   "there": "two houses with stone surrounds, shutters, ivy, boardwalk, lantern post",
+   "says": "About equal. Study has awning, steps into water and roof-deck goods; ours boardwalk and posts are plainer and repetitive.",
+   "score": 95
   },
   {
    "square": "B3",
    "shows": "far bank, hull hut and slipway",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: the far bank and ships, left out",
+   "there": "",
+   "says": "far bank: left out on purpose",
    "score": null
   },
   {
@@ -100,8 +100,8 @@
    "shows": "far bank camp, hull hut, racks, pillars, wheel",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: the far bank and ships, left out",
+   "there": "",
+   "says": "far bank camp: left out on purpose",
    "score": null
   },
   {
@@ -109,8 +109,8 @@
    "shows": "water and reflections",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: water, plants and the far bank",
+   "there": "",
+   "says": "water and reflections: not counted",
    "score": null
   },
   {
@@ -118,8 +118,8 @@
    "shows": "water and reflections",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: water, plants and the far bank",
+   "there": "",
+   "says": "water and reflections: not counted",
    "score": null
   },
   {
@@ -127,8 +127,8 @@
    "shows": "water surface, lily pad edge, shallow bed",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: water, plants and the far bank",
+   "there": "",
+   "says": "water surface: not counted",
    "score": null
   },
   {
@@ -136,10 +136,10 @@
    "shows": "water, lily pads, far bank mud and roots",
    "ours": null,
    "render": 1,
-   "there": "nothing held",
-   "says": "not counted: water, plants and the far bank",
+   "there": "",
+   "says": "water, lily pads and far bank: not counted",
    "score": null
   }
  ],
- "whole_sha": "c0aee45be0f38b66d5abc052599b5903cdf2f450996155869fb9d0e8f73f54e5"
+ "whole_sha": "6047595dc9ef4b929dcdf8b0c731e44ba69202cae217177079dc40ebcd836b38"
 }

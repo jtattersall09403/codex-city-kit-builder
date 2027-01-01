@@ -9,15 +9,15 @@
   "cage-watch-5.jpg"
  ],
  "renders_sha": [
-  "5905f54a91100b02614686191176cdc8a53940220e7818c37d064d2959bbc6fa",
-  "1e1e08128754cdbcdc41ec95d86fc4070aacdc872f1c9401e1ab97635e8b85b9",
-  "0943e5ae807fb3f2cc308cf53d2e67704273d661146f9b346cc31071dfbd918e",
-  "eb7f86e1abdb3b4fae69f4e9d83eaecf54a709bd28c00bcf9aee3f908fb722dd",
-  "a043a5c909d5326d62ecc30889081ebdf5332e781fe1b355b9740f5a24527c8f"
+  "a80b8236c332b2444f8d2f9b694d85e19c51a838c362535643b063e27a6938d5",
+  "82da431ed0833ef0f9b1112ef42be888d1c04b2b2043f9684a8b59bb5cd0e9da",
+  "c8ef5197ff2531309af14d5e0c095475a38ec3559c5cc4121bd7224e5342f2f4",
+  "aa9f586c447e04bfd6ae59a7f81bc4f70099ac8ff7a313aa89eb2589f38780c5",
+  "af91d866a3c641cb92128c7168e44d33d54675a6f662b3b5b946989062f00a98"
  ],
  "whole": {
-  "says": "The study is richer: merlons and corbels on two drums, red brick bands, buttresses, timber galleries and a crane, moss-dark varied stone. Our iron dome is a strong silhouette, but the drum under it is one plain brown wall with a single coping, and the cage iron is flat strip with mottled rust.",
-  "score": 65
+  "says": "The study is richer: two stone drums with merlons, corbels, red brick bands, buttresses, timber galleries and a crane in dark varied stone. Our iron cage dome is a strong silhouette with a brick-banded drum, arches and stair, but the drum is one squat brown wall with smeared large blocks and the cage is flat strip iron with blotchy rust.",
+  "score": 68
  },
  "squares": [
   {
@@ -25,14 +25,14 @@
    "shows": "Crown of the near drum: merlons, projecting corbel stones under the parapet, iron braziers, a red brick band in coursed stone",
    "ours": [
     2.2,
-    5.4,
-    5.8,
-    7.6
+    5,
+    7.6,
+    7.4
    ],
    "render": 3,
-   "there": "Top of the drum base: one course of coping slabs over coursed stone, ivy, cage bars above",
-   "says": "Study richer in form and depth: merlons, corbels, braziers and a brick band against one flat coping course",
-   "score": 55
+   "there": "Top of the drum: stepped merlon blocks, coping course, small corbel nubs, red brick band, a hanging ivy",
+   "says": "Study richer in depth: corbels stand far out on two courses, braziers burn on the parapet and the coursing varies block by block; ours has shallow nubs and a flatter face",
+   "score": 76
   },
   {
    "square": "A2",
@@ -45,8 +45,8 @@
    ],
    "render": 5,
    "there": "Timber watch platform on posts with ladder, lashings, plank deck, rail and pitched roof",
-   "says": "Close: ours has posts, ladder and lashings; the roof is one flat woven sheet and the raking struts and boarding of the study are richer",
-   "score": 82
+   "says": "Near: ours has posts, ladder, lashed joints and deck; the roof is one flat sheet with a printed weave and no bare rafters or raked struts",
+   "score": 84
   },
   {
    "square": "A3",
@@ -58,9 +58,9 @@
     4
    ],
    "render": 5,
-   "there": "Iron dome of ribs and rings with a hung lantern on a chain",
-   "says": "Study richer in material and depth: the dome is a fine form but its members are thin flat strips with one blotchy rust paint, no bolted straps' relief, and nothing juts from it",
-   "score": 65
+   "there": "Iron dome of ribs and rings with a lantern hung on a chain",
+   "says": "Study richer in material: the dome is a fine form but its members are flat thin strips with one blotchy rust paint, few rivets and no thickness at the joints",
+   "score": 68
   },
   {
    "square": "A4",
@@ -81,23 +81,23 @@
     9.4
    ],
    "render": 5,
-   "there": "Curved drum wall of coursed blocks with a bricked arched niche, dressed stone arch and plinth",
-   "says": "Study a little richer: block colour and size vary more, with a brick band and a deep slit; our arch adds form but the stone is one murky brown",
-   "score": 75
+   "there": "Curved drum wall with brick band, corbel nubs and an arched grated opening with dressed stone ring",
+   "says": "Study richer: block colour and size vary, edges are crisp and there is a deep slit; our large blocks carry smeared horizontal streaks and read as one brown mass",
+   "score": 74
   },
   {
    "square": "B2",
    "shows": "Curtain wall with stepped buttresses, brick band, crenel course, slits and a lantern",
    "ours": [
-    5,
-    5.8,
-    8,
-    9
+    2.6,
+    5.4,
+    6.2,
+    8.8
    ],
-   "render": 3,
-   "there": "Curved drum wall under a coping with a few proud blocks and ivy",
-   "says": "Study much richer: stepped buttresses, brick band, crenel course, slits and lamps against a smooth repeating wall with two stuck-on slabs",
-   "score": 50
+   "render": 1,
+   "there": "Drum wall under merlons with a pier of stacked blocks, brick band, lantern post and grated arch",
+   "says": "Study richer: stepped capped buttresses, a crenel course and slits give deep relief; our pier is a plain stack barely proud of the wall and the face between is flat",
+   "score": 70
   },
   {
    "square": "B3",
@@ -109,9 +109,9 @@
     9.5
    ],
    "render": 5,
-   "there": "Drum wall with coping, a shrub and proud blocks, edge of an arch",
-   "says": "Study much richer in depth and colour: pilaster, corbelled top course, brick band and framed door against one flat run of blocks",
-   "score": 50
+   "there": "Curved wall with brick band and block pilaster, half covered by a bush",
+   "says": "Study richer: corbelled top, brick arch, hoarding and crisp stone; ours has one pilaster and the bush of leaf cards hides much of a plain wall",
+   "score": 68
   },
   {
    "square": "B4",
@@ -123,9 +123,9 @@
     10
    ],
    "render": 2,
-   "there": "Stone stair with worn treads, iron handrails and coursed flank wall",
-   "says": "Near in material: our treads are well worn and rails add depth; the study's stepped pier, deck and rail posts give more layers",
-   "score": 82
+   "there": "Stone stair with worn treads and iron handrails climbing the drum",
+   "says": "Near: treads have good edges and the rails are fine; the study adds a brazier pier, lantern post, plank deck and a worked side wall",
+   "score": 85
   },
   {
    "square": "C1",
@@ -133,7 +133,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Not counted: a jetty, boats and cattails belong to the water that the builder's note leaves out",
+   "says": "Not counted: the jetty, boats and reeds belong to the water, which the builder's notes leave out on purpose",
    "score": null
   },
   {
@@ -146,9 +146,9 @@
     10
    ],
    "render": 1,
-   "there": "Road flags and kerb stones laid loose on sand beside the foot of the stair",
-   "says": "Study much richer: fitted irregular flags with a raised kerb and broken edge; ours is thin slabs strewn on bare sand with wide gaps and no bed or edge",
-   "score": 45
+   "there": "Kerbed road of rough paving with broken kerb stones at the stair foot",
+   "says": "Study richer: large fitted flags with deep joints, a raised kerb, a broken edge and planks; ours is a printed rubble surface with a few dark kerb blocks",
+   "score": 68
   },
   {
    "square": "C3",
@@ -160,24 +160,24 @@
     9.5
    ],
    "render": 5,
-   "there": "Arched niche with dressed stone surround and brick reveal, filled with flat blocks",
-   "says": "Study richer: a boarded door with ironwork in a deep brick and stone surround; our arch is blind and its infill is dim and flat",
-   "score": 60
+   "there": "Arched opening with voussoirs and jambs closed by an iron grate",
+   "says": "Study richer: boarded door with straps inside a double brick and stone surround; our stone ring is sound but the bars are thin over a flat dim wall with no depth",
+   "score": 72
   },
   {
    "square": "C4",
    "shows": "Wall foot with a brick relieving arch, roots growing on the stone, fallen rubble and reeds",
    "ours": [
     2.4,
-    6,
+    6.4,
     4.6,
     9.6
    ],
    "render": 3,
-   "there": "Drum wall with a stone arch overgrown by a climbing plant",
-   "says": "Near: arch and growth are good; the study adds brick relieving arch, roots gripping the stone and fallen rubble. The plant reads as a leaf card curtain",
-   "score": 75
+   "there": "Wall foot with grated arch, brick band and hanging ivy",
+   "says": "Study richer: brick relieving arch, thick roots gripping the stone, fallen blocks and reeds at the foot; our ivy is a flat hang of leaf cards and the foot is bare",
+   "score": 65
   }
  ],
- "whole_sha": "1ae8a9dc1928a36d48264b744c02ad6b0b4e9411caec4faebc278beea283e65d"
+ "whole_sha": "5a0fff934a652c89b3cfd32b62646becf6775cf204cc74d2ecbb9c0c995dadba"
 }

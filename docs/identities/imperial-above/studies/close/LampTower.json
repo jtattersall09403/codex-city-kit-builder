@@ -7,13 +7,13 @@
   "reef-light-8.jpg"
  ],
  "renders_sha": [
-  "ca13bf25163c7f5f2ed44dc00e22e248923196462522dec2d85c975586830a86",
-  "5a9de517a12c13814898bfdfcf3d560f1a9780ff97f7eef9c9a251eec695e4b0",
-  "92e0794b6dfc98fd64ed4be7cdb2937328b521521175ae6c38fbeb19a19c3b7e"
+  "bdcdec0a879dc4989afb2f945b3a582e98cc07799287af68ee8d285c10542964",
+  "788230b9831b3eca379e245e4d5f55cd7042e2699951cfb3a58f5314467aeabb",
+  "21dafb016b3fe71dde661ecd9ecd800a7f2bbecdfcc036b477f1913ae9279309"
  ],
  "whole": {
-  "score": 82,
-  "says": "Brick, flagstones and beams are as good as the study's. The study is richer in form and depth: voussoired arches, roots, deeper stone relief, nets and hanging goods. Ours has flat rigid cloths, boxy door stones and thin stair slabs."
+  "score": 85,
+  "says": "Brick, flagstones, beams and net equal the study. Study is richer in depth: deep voussoirs and jambs, stair well, folded hangings, roots. Ours has flat cloths, a thin stick-frame chimney hood and a smeared slab stair."
  },
  "squares": [
   {
@@ -22,13 +22,13 @@
    "ours": [
     1.0,
     2.8,
-    3.2,
+    3.3,
     5.0
    ],
    "render": 1,
-   "there": "door surround: flat box stones, one slab lintel, boarded door with rounded head",
-   "says": "Study richer: curved voussoirs, deep pitted relief, moss. Ours is boxy, and a black gap shows between the rounded door head and the flat lintel.",
-   "score": 68
+   "there": "door arch of voussoirs, boarded door, cloth",
+   "says": "Study richer: deep pitted relief, moss, heavy joints. Ours voussoirs are thin flat-faced slabs standing barely proud, pale and evenly speckled; cloth hangs over the keystone.",
+   "score": 72
   },
   {
    "square": "A2",
@@ -40,36 +40,36 @@
     3.8
    ],
    "render": 1,
-   "there": "plank ceiling on beams, brick wall, rope line with cloths",
-   "says": "Ceiling is its equal. The cloths are stiff flat sheets with no folds or pegs, overlapping the door lintel; no net.",
-   "score": 75
+   "there": "beamed plank ceiling, net, rope line with cloths, brick",
+   "says": "Ceiling and net are its equal. Cloths are flat stiff rectangles with no folds or pegs.",
+   "score": 85
   },
   {
    "square": "A3",
    "shows": "brick wall with window niche and brick jambs, corbel, hanging net and fish",
    "ours": [
     6.4,
-    2.4,
+    0,
     10,
     5.8
    ],
    "render": 2,
-   "there": "brick wall, stone-framed leaded window, lantern, net, hung cloth",
-   "says": "Near as rich. Net passes flat behind the lantern, and the blue cloth above is a crumpled faceted sheet.",
+   "there": "stone framed leaded window, arched opening, hung sacking, brick, beams",
+   "says": "Near as rich. The hung cloths read as stiff cones on a cord, less full than net and catch.",
    "score": 86
   },
   {
    "square": "A4",
    "shows": "plain brick wall, uneven courses, colour variation, a tuft of moss",
    "ours": [
-    2.8,
-    2.2,
-    5.6,
-    5.2
+    6.2,
+    1.5,
+    9.2,
+    4.5
    ],
-   "render": 2,
-   "there": "brick wall with moss patches and rope handrail",
-   "says": "Same richness; ours bricks are a little shallower and the moss is a flat stain with no tuft.",
+   "render": 3,
+   "there": "brick wall with moss patches under beams",
+   "says": "Same richness; ours brick a little shallower and the moss is a flat speckle with no tuft.",
    "score": 92
   },
   {
@@ -82,108 +82,108 @@
     7.2
    ],
    "render": 1,
-   "there": "stone jambs around the plank door, stone dado",
-   "says": "Study richer in depth and wear. Ours jamb stones are separate flat boxes with gaps, standing like stickers on the wall.",
+   "there": "stone jambs and arch round a plank door, dado",
+   "says": "Study richer in depth and wear. Ours jambs are separate flat boxes with gaps, stuck on the wall with no reveal.",
    "score": 70
   },
   {
    "square": "B2",
    "shows": "roots over brick, candle niche, shield, table with bread, barrel, sacks, stool",
    "ours": [
-    3.2,
-    3.8,
-    4.4,
-    6.8
+    4.5,
+    3,
+    9.5,
+    8.8
    ],
-   "render": 1,
-   "there": "wall with rope coils and tools on a rail over a stone dado",
-   "says": "Study has a lit niche and roots breaking the wall; ours is a plain wall with hung tools.",
-   "score": 68
+   "render": 2,
+   "there": "wall with banner, window and arch surrounds, table, barrels",
+   "says": "Brick and window surround are rich; no roots, niche or anything breaking the wall, which reads plain behind stand-ins.",
+   "score": 82
   },
   {
    "square": "B3",
    "shows": "stone fireplace with voussoir arch over brick firebox, cauldron, fire irons, logs, swords",
    "ours": [
     3.9,
-    3.7,
+    3.4,
     6.3,
     7.2
    ],
    "render": 1,
-   "there": "stone fireplace with square opening, chimney frame, fire",
-   "says": "Study richer: voussoir arch, deeper coursed jambs, cauldron. Ours blocks are plain and blocky; chimney hood is an open thin frame.",
-   "score": 80
+   "there": "stone fireplace with voussoir arch, fire, hearth slab, hood struts",
+   "says": "Arch and hearth are near equal. Firebox is shallow and bare, and the hood above is two thin stone sticks and a bar on flat brick, where the study has a built breast.",
+   "score": 82
   },
   {
    "square": "B4",
    "shows": "brick wall with banner, shield, sword, candle bracket and ivy",
    "ours": [
-    6.5,
-    3.6,
-    8.4,
-    5.6
+    4.9,
+    2.8,
+    7.0,
+    6.8
    ],
-   "render": 1,
-   "there": "brick wall with rope coils on a peg rail",
-   "says": "Well made, but one small thing on the wall against banner, shield, sword, candle bracket and ivy.",
-   "score": 85
+   "render": 2,
+   "there": "banner on a rod, small wall shelf, brick wall",
+   "says": "Study richer: torn folded banner, candle bracket, ivy. Ours banner is a flat sheet and the shelf a thin plank.",
+   "score": 70
   },
   {
    "square": "C1",
    "shows": "stone jambs, stair going down, iron rail with scrolls",
    "ours": [
     0,
-    3,
-    4.5,
-    7.8
+    1.8,
+    4.7,
+    7.9
    ],
    "render": 2,
-   "there": "stone stair climbing the wall, rope handrail",
-   "says": "Study richer. Ours cantilever treads are thin flat slabs, upper ones with no visible bearing, lower steps plain boxes with stretched texture, thin rail posts.",
-   "score": 62
+   "there": "stone stair rising along the wall with rope rail",
+   "says": "Far poorer: steps are flat upright slabs with no treads, nosing or depth; texture runs in smeared bands across them and they look half see-through. Rail posts are thin rods.",
+   "score": 45
   },
   {
    "square": "C2",
    "shows": "crates and barrels on large flagstones, rush mat",
    "ours": [
-    2.8,
-    6.5,
-    6.5,
+    0,
+    6.8,
+    3.5,
     10
    ],
-   "render": 1,
-   "there": "large irregular flagstones, mat edge, straw",
-   "says": "Equal: deep joints, varied stone.",
-   "score": 95
+   "render": 2,
+   "there": "stacked casks against the dado on flagstones",
+   "says": "Flagstones equal. The wall behind the casks is smeared and flat, with a hard seam between blocks and bands.",
+   "score": 86
   },
   {
    "square": "C3",
    "shows": "straw pallets with cloth, stool, logs, rush mat on flagstones",
    "ours": [
-    1.8,
-    7.2,
-    5,
-    10
+    2.7,
+    6.2,
+    6.7,
+    9.9
    ],
-   "render": 2,
-   "there": "flagstones with a flat mat",
-   "says": "Floor is equal; the mat is a flat printed sheet with no canes or thickness, and a flagstone pokes through it.",
-   "score": 72
+   "render": 1,
+   "there": "flagstone floor, woven rug, straw, hearth",
+   "says": "Flagstones are as rich or richer; rug is flatter than the rush mat. Pallets are furniture.",
+   "score": 92
   },
   {
    "square": "C4",
    "shows": "stone dado course with capping below brick wall, pallet ends",
    "ours": [
-    0,
-    5.6,
-    2.6,
-    7.8
+    2.9,
+    4.4,
+    6.1,
+    6.4
    ],
-   "render": 2,
-   "there": "stone dado course with capping under brick",
-   "says": "Nearly equal; capping blocks a little smooth and straight.",
-   "score": 90
+   "render": 3,
+   "there": "coursed stone dado with capping below brick, chest",
+   "says": "Study capping has a clear bevelled edge and depth. Ours capping is a thin strip with a slot beneath and flat dado faces.",
+   "score": 84
   }
  ],
- "whole_sha": "66d8541727164a57c30428f7d4d376c44ee2aa8b1f61de984590db8efde30a92"
+ "whole_sha": "13ef6c90b293ad0280b0559c8f454013a8d7b140fd77d78a6f907a1836d051a1"
 }

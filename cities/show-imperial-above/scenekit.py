@@ -19,6 +19,15 @@ from lite.mesh import Mesh                                                      
 D = HERE/'draft'; TABLE_ = json.loads((ROOT/'kits/core/furnish/table.json').read_text())['pieces']; HELD = json.loads((ROOT/'kits/core/furnish/held.json').read_text())['things']
 
 
+def finer(m):
+    """Dressed stone, earth and sand carry their sheet twice as fine as it is painted: a stone at arm's length is sharp."""
+    if m is not None and not getattr(m, 'fine_', False):
+        for n in ('iwdress', 'iwearth', 'iwsand'):
+            if n in m.parts: m.parts[n] = [(P, np.asarray(U)*2., C, N) for P, U, C, N in m.parts[n]]
+        m.fine_ = True
+    return m
+
+
 class Space(Dig):
     """A room, or a yard: a Dig that also says what its parts are called and who is there."""
     def __init__(self, name, title, kind, whose, gives, outside=False): super().__init__(name); self.title, self.kind, self.whose, self.gives, self.outside = title, kind, whose, gives, outside; self.zones = []; self.things = []; self.free = []; self.people = []; self.world = None; self.ambient = (.078, .072, .060); self.fog = None; self.bounds = None
@@ -26,7 +35,8 @@ class Space(Dig):
         m = super().put(maker, *a, **k)
         for old, new in (('iwchalk', 'iwdress'), ('iwtrod', 'iwflag')):                # the workings' chalk is their own: here it is our cut stone
             if old in m.parts: m.parts[new] = [*m.parts.get(new, []), *m.parts.pop(old)]
-        return m
+        return finer(m)
+    def own(self, name, m, *a, **k): return super().own(name, finer(m), *a, **k)
     def zone(self, letter, lo, hi, use='', way='s', slab=3.5):
         """way: the side it is come into from."""
         self.zones.append(dict(zone=letter, way=way, lo=[round(float(v), 3) for v in lo], hi=[round(float(v), 3) for v in hi], use=use)); self.slabs = {**getattr(self, 'slabs', {}), letter: slab}          # slab: how far the land runs on past the zone; None: it stands on something built

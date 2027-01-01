@@ -73,12 +73,10 @@ def deckring(r0=1.55, r1=5.75, seed=0, well=None, grate=True):
     """A plank floor laid round a grate, in bays from beam to beam; its top is z = 0. well: (angle, half width in radians, inner radius, outer radius) left open for a stair. The grate is flat bars crossed, in an iron kerb, one bar bent."""
     m = Mesh(); g = rnd(seed, 211); n = 12; A = np.linspace(0, TAU, n+1)+.13
     for i, a in enumerate(A[:-1]): craft.member(m, P(a, r0-.05, -.20), P(a, r1, -.20), .22, .26, W, f'beam{i % 2}', seed=i, col=.66)
-    for i, (a, b) in enumerate(zip(A, A[1:])):
-        q = r0+.10
-        while q < r1-.05:
-            wd = min(g.uniform(.24, .31), r1-q); x0, x1 = P(a-.006, q+wd/2, -.035), P(b+.006, q+wd/2, -.035); mid = (a+b)/2
-            if not well or not (OFF(mid, well[0]) < well[1]+.01 and well[2]-.15 < q+wd/2 < well[3]+.15): craft.member(m, x0, x1, wd-.012, .06, W, f'board{int(g.integers(4))}', seed=int(g.integers(999)), col=g.uniform(.66, 1.02), up=(0, 0, 1))
-            q += wd
+    import shapely as sh; from lite import cover
+    floor = sh.Point(0, 0).buffer(r1, 24).difference(sh.Point(0, 0).buffer(r0+.06, 20))          # boards laid one way right across, cut to the kerb and to the stair
+    if well: w_ = [P(well[0]+s*well[1], q, 0)[:2] for s, q in ((-1, well[2]), (1, well[2]), (1, well[3]), (-1, well[3]))]; floor = floor.difference(sh.Polygon(w_).buffer(.02, join_style='mitre'))
+    cover.boards_over(m, floor, (1, 0), 0., W, w=.27, thick=.06, col=.84, seed=seed)
     for i in range(24):
         a0, a1 = TAU*i/24+.13, TAU*(i+1)/24+.13
         if not well or OFF((a0+a1)/2, well[0]) > well[1]+.06: m.hull([P(a, q, z) for a in (a0, a1) for q in (r0-.1, r1) for z in (-.3, 0)])
@@ -95,7 +93,7 @@ def deckring(r0=1.55, r1=5.75, seed=0, well=None, grate=True):
 
 def drumfoot(r=6.1, high=2.4, seed=0, slits=5, arches=True):
     """The low drum the cage stands on: battered stone, a brick band, a moulded rim, and round its foot blind arches where the beasts were brought in, bricked up since. Its zero is the ground."""
-    m = Mesh(); g = rnd(seed, 221); n = 60; T.ringwall(m, r+.22, -1.6, .25, 'iwstone', False, n=n, r1=r+.10); T.ringwall(m, r+.06, .25, high-.34, 'iwstone', False, n=n, r1=r); N = 26
+    m = Mesh(); g = rnd(seed, 221); n = 60; T.ringwall(m, r+.22, -1.6, .25, 'iwstone', False, n=n, r1=r+.10); T.ringwall(m, r+.06, .25, high-.34, 'iwstone', False, n=n, r1=r); N = 26; from stone import faced_round; faced_round(m, r+.06, 1, seed+5, taper=r/(r+.06), top=high, tol=.05)
     for z, out, hh in ((-.25, .24, .52), (high-.36, .10, .17), (high-.19, .24, .19)):
         k = N if z < 0 else N+6
         for i in range(k): a = TAU*i/k+g.uniform(-.01, .01); rr = r+out; block(m, P(a, rr-.24, z), (TAU*rr/k*g.uniform(.94, .99), .5, hh), yaw=a+math.pi/2, seed=int(g.integers(999)), skip='b' if z < 0 else '', arris=.05, jag=.014, col=g.uniform(.78, 1.1)*WARM)
@@ -105,7 +103,7 @@ def drumfoot(r=6.1, high=2.4, seed=0, slits=5, arches=True):
     nb = 40
     for i in range(nb): a = TAU*(i+.5)/nb; block(m, P(a, r-.05, high-.58), (.22, .46, .22), yaw=a+math.pi/2, seed=i % 7, skip='', arris=.045, jag=.006, col=g.uniform(.78, 1.0)*WARM)          # teeth under the rim
     T.ringwall(m, r+.085, high-.96, high-.74, 'iwbrick', False, n=n, r1=r+.085); A_ = np.linspace(0, TAU, n+1); [m.grid('iwbrick', (lambda G_: G_ if up_ else G_[:, ::-1])(np.array([[P(x_, q_, zz_) for x_ in A_] for q_ in (r-.02, r+.085)])), np.array([[(x_*r/BAY, q_) for x_ in A_] for q_ in (0, .03)]), .8, False, back=not up_) for zz_, up_ in ((high-.74, 1), (high-.96, 0))]
-    for i in range(18):
+    for i in range(0):
         a, z = g.uniform(0, TAU), g.uniform(.3, high-.85); w, h = g.uniform(.35, .85), g.uniform(.22, .38)
         if all(OFF(a, TAU*(j+.5)/slits)*r > .95+w/2 for j in range(slits) if arches): block(m, P(a, r-.08+g.uniform(0, .05), z), (w, .30, h), yaw=a+math.pi/2, seed=i, skip='', jag=.02, arris=.045, col=g.uniform(.52, .80)*np.array([1., .94, .84]))
     for j in range(slits if arches else 0):
@@ -153,7 +151,7 @@ def bench(a0, a1, r=5.0, tiers=2, rise=.44, deep=.62, seed=0):
 
 def ringpit(r=7.0, high=4.05, pens=((math.pi*.5, 1.9, 2.3), (math.pi*.02, 1.9, 2.3), (math.pi*.98, 1.9, 2.3), (math.pi*.26, 2.5, 3.15)), stair=-math.pi/2, sand=4.9, seed=0, scorched=3, lit=()):
     """The room of the pit: a ring of stone with brick over it, arches for the pens and for the stair, sand in the middle with a worn kerb, flags round it. pens: (angle, width, height); scorched: the one that burnt."""
-    m = Mesh(); g = rnd(seed, 251); ho = [(a, w/2+.06, 0., h+.05) for a, w, h in pens]+[(stair, .78, 0., 2.3)]; T.ringwall(m, r, 1.75, high, 'iwbrick', True, holes=[h for h in ho if h[3] > 1.75]+[(a_, .36, 1.98, 2.78) for a_ in lit], n=52, rows=3); T.ringwall(m, r-.10, 0, 1.75, 'iwstone', True, holes=[(a, w, z, min(h, 1.76)) for a, w, z, h in ho], n=52, rows=2, col=.95)
+    m = Mesh(); g = rnd(seed, 251); ho = [(a, w/2+.06, 0., h+.05) for a, w, h in pens]+[(stair, .78, 0., 2.3)]; T.ringwall(m, r, 1.75, high, 'iwbrick', True, holes=[h for h in ho if h[3] > 1.75]+[(a_, .36, 1.98, 2.78) for a_ in lit], n=52, rows=3); T.ringwall(m, r-.10, 0, 1.75, 'iwstone', True, holes=[(a, w, z, min(h, 1.76)) for a, w, z, h in ho], n=52, rows=2, col=.95); from stone import faced_round; faced_round(m, r-.10, -1, seed+5, tol=.03, high=(.28, .46)); faced_round(m, r, -1, seed+6, tol=.03, brick=True)
     k = 34
     for i in range(k):                                                      # the string course between them, of single stones
         a = TAU*(i+.5)/k
@@ -164,7 +162,7 @@ def ringpit(r=7.0, high=4.05, pens=((math.pi*.5, 1.9, 2.3), (math.pi*.02, 1.9, 2
         n = 7; lean_ = .06
         for i in range(n): x = (i-(n-1)/2)/n*(w+.62); ww = (w+.62)/n-.01; block(m, d*(rr+.02)+t*x+[0, 0, h+.01], (ww, .38+.04*(i == n//2), .42+(.10 if i == n//2 else 0)), yaw=y, seed=i, arris=.035, jag=.012, skip='', col=g.uniform(.8, 1.1)*WARM)
     for a_ in lit:                                                          # niches for a light, each under its own low arch
-        from stone import seghead; T.reveal(m, a_, .36, 1.98, 2.78, r-.02, r+.34, 'iwstone', 0., .8, 'iwbrick'); q_ = Mesh(); seghead(q_, 0, 2.78, .36, 0., 1, g, rise=.32, over=.26); [block(q_, (s_*(.36+.11), -.02, 1.98+.20*j_), (.24+.05*(j_ % 2), .24, .194), arris=.03, seed=j_+5*(s_ > 0), skip='', jag=.006, col=g.uniform(.8, 1.06)*WARM) for s_ in (-1, 1) for j_ in range(3)]; block(q_, (0, -.05, 1.86), (1.14, .34, .125), arris=.035, seed=4, skip='', jag=.008); m.add(q_, P(a_, r-.02, 0), a_-math.pi/2)
+        from stone import seghead; T.reveal(m, a_, .36, 1.98, 2.78, r-.02, r+.34, 'iwstone', 0., .8); d_ = P(a_, 1, 0); t_ = np.array([-d_[1], d_[0], 0]); T.facing(m, 'iwbrick', [d_*(r+.34)+t_*q+[0, 0, z] for q, z in ((-.36, 1.98), (.36, 1.98), (.36, 2.78), (-.36, 2.78))], -d_, [(q/BAY, z/BAY) for q, z in ((-.36, 1.98), (.36, 1.98), (.36, 2.78), (-.36, 2.78))], .8); q_ = Mesh(); seghead(q_, 0, 2.78, .36, 0., 1, g, rise=.32, over=.26); [block(q_, (s_*(.36+.11), -.02, 1.98+.20*j_), (.24+.05*(j_ % 2), .24, .194), arris=.03, seed=j_+5*(s_ > 0), skip='', jag=.006, col=g.uniform(.8, 1.06)*WARM) for s_ in (-1, 1) for j_ in range(3)]; block(q_, (0, -.05, 1.86), (1.14, .34, .125), arris=.035, seed=4, skip='', jag=.008); m.add(q_, P(a_, r-.02, 0), a_-math.pi/2)
     A = np.linspace(0, TAU, 53); import shapely as sh; from stone import flagged; flagged(m, sh.Point(0, 0).buffer(r+.08, 24).difference(sh.Point(0, 0).buffer(sand+.22, 24)), 0., lambda P_, a_, b_: .66+.32*np.clip((r-np.hypot(a_, b_))/.8, 0, 1))
     Q = np.array([[P(a, q, -.10+.035*math.sin(3*a+q*2.2)*math.sin(2.1*q)+.03*math.sin(7*a+q)) for a in A] for q in (.05, 1.1, 2.2, 3.3, 4.2, sand)]); rub = .84+.16*np.sin(3*A[None]+np.arange(6)[:, None]*1.7); m.grid('iwsand', Q[:, ::-1], Q[:, ::-1][..., :2]/2.1, (np.array([1.06, .96, .80])*rub[..., None])[:, ::-1], True)
     n = 21
@@ -263,7 +261,8 @@ def scaffold(w=3.0, d=2.4, high=4.6, seed=0, tent=True, penned=True):
     m.add(works.ladder(high, W, F), (-w/2-.35, .0, 0), -math.pi/2)
     if tent:
         z = high+1.75; [works.pole(m, (x, 0, high), (x, 0, z), .04, W, seed=7) for x in (-w/2+.35, w/2-.2)]; works.pole(m, (-w/2+.1, 0, z), (w/2+.1, 0, z), .04, W, seed=8)
-        for f in (-1, 1): cover.skin(m, lambda u, t, f=f: np.array([-w/2+.25+(w-.35)*u, f*(.02+(d/2-.1)*t), z+.05-1.38*t-.16*math.sin(math.pi*t)*(.6+.4*math.sin(u*9+f))]), WV, 'sacking', out=(0, f, .8), both=True, wide=.6, col=np.array([.50, .43, .32]))
+        for f in (-1, 1): cover.skin(m, lambda u, t, f=f: np.array([-w/2+.12+(w-.10)*u, f*(.02+(d/2+.26)*t), z+.06-1.02*t**1.08-.15*math.sin(math.pi*t)*(.55+.45*math.sin(u*math.pi*3+1)**2)+.05*math.sin(u*17+f*3)*t]), WV, 'sacking', out=(0, f, .8), both=True, wide=.6, col=np.array([.50, .41, .28]))
+        for f in (-1, 1): E_ = [np.array([-w/2+.12+(w-.10)*u, f*(d/2+.28), z-.96+.05*math.sin(u*17+f*3)]) for u in np.linspace(0, 1, 13)]; drape._fray(m, np.array(E_), np.array([0, .25*f, -1.]), WV, np.array([.42, .34, .22]), g, .09, out=np.array([0, f, 0.])); [craft.rope(m, [E_[k_], (E_[k_][0], f*(d/2+.20), high+.06)], .011, F) for k_ in (1, 4, 8, 11)]
     if penned:
         for i in range(4):
             a, b = np.array(C[i])*.82, np.array(C[(i+1) % 4])*.82; n = 9; [m.beam('iwmetal', (*(a+(b-a)*k/n), 0), (*(a+(b-a)*k/n), 1.35), .028, .028, uvrow=(I.v('bar', 0), I.v('bar', 1)), col=.85) for k in range(n)]; [m.beam('iwmetal', (*a, z), (*b, z), .05, .025, uvrow=(I.v('strap', 0), I.v('strap', 1))) for z in (.12, .74, 1.33)]; c = (a+b)/2; m.solid((*c, .7), (float(np.linalg.norm(b-a)), .08, 1.4), math.atan2(b[1]-a[1], b[0]-a[0]))

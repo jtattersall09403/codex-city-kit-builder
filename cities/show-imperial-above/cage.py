@@ -27,10 +27,10 @@ def pit():
         A_ = np.linspace(0, math.tau, 15); q = P(a, r, -.055); rag = [w_*g.uniform(.55, 1.1) for _ in A_[:-1]]; [m.tris('iwsand', [[q, q+P(A_[i], rag[i], -.004), q+P(A_[(i+1) % 14], rag[(i+1) % 14], -.004)]], [[tuple(v_[:2]/2.1) for v_ in (q, q+P(A_[i], rag[i], 0), q+P(A_[(i+1) % 14], rag[(i+1) % 14], 0))]], np.array([[[.34, .22, .16], [.80, .68, .55], [.80, .68, .55]]])) for i in range(14)]
     d.own('PitFloorLitter', m, section='mending')
     # what hangs and lies about
-    for i, a in enumerate((math.radians(-112), math.radians(-67.5), math.radians(157.5), math.radians(22.5))): d.lamp(f'post{i}', P(a if i else math.radians(-112.5), 4.76, 2.35), a+Q if i else math.radians(-112.5)+Q)
+    for i, a in enumerate((math.radians(-112), math.radians(-67.5), math.radians(157.5), math.radians(22.5))): d.lamp(f'post{i}', P(a if i else math.radians(-112.5), 4.74, 1.95), a+Q if i else math.radians(-112.5)+Q)
     for i, a in enumerate((math.radians(134),)): d.put(dress.pegrail, P(a, R_-.14, 0), a-Q, seed=i, wide=1.5, z=2.3, hang=(2, 7, 1)[i], section='fixed')
     m = Mesh(); g = np.random.default_rng(3)
-    for a0, a1, k in ((-1.15, -.42, 0), (2.02, 2.68, 1)): home.washing(m, P(a0, 5.2, 3.25), P(a1, 5.2, 3.2), 5, 30+k, sag=.2, long=(.35, .6), wide=(.3, .5))
+    for a0, a1, k in ((-1.09, -.48, 0), (2.06, 2.64, 1)): home.washing(m, P(a0, 5.2, 3.25), P(a1, 5.2, 3.2), 5, 30+k, ends=False, sag=.2, long=(.35, .6), wide=(.3, .5))
     d.own('PitLines', m, section='mending')
     for i, (a, r) in enumerate(((-1.25, 5.9), (2.9, 6.3), (1.2, 6.2), (-.1, 5.9), (3.5, 6.0))): d.put(dress.litter, P(a, r, .0), a, seed=i % 3, r=.9, n=120, section='mending')
     for i, a in enumerate((math.radians(67), math.radians(112), math.radians(-157))): d.put(growth.roots, P(a, R_-.06, 0), a-Q, seed=i, wide=1.7, high=3.75, round_=R_, section='marsh')
