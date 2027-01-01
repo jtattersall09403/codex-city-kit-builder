@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street revision three in street.py. Draw, then rebuild records and check the walk.
+**In hand** — Middle street fourth revision in street.py. Check the angle from beside the beds. Progress redraws in cities/show-xanmeer/progress are in hand.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

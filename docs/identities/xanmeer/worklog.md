@@ -161,3 +161,4 @@
 - The pot hole was covered by a solid. Match it to separate cheeks, lintels and ash. Declare the existing water patina and furnishing check adapter as shared because the sibling kits and water already call them.
 - Whole 93, 92, 92. Kept 92 with the lower square mean. Separate the beds, expose the soil and move the flue back from the drying strip because it reads as one blank coping.
 - Split the inner bed, moved the smoke collar to clear the shoots and exposed the soil. Used worn flagstones without extra fissures and hung five cloths on the low rail. Register check now gives zero faults.
+- Third sweep 89. An extra seam of standalone plants grew through a basket. Removed that strip, rooted the creepers on the bed, stocked the far canopy, and turned to look across the stall from beside the garden.

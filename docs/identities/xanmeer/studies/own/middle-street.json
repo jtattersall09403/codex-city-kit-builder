@@ -3,106 +3,116 @@
   "street-the-middle-street.jpg"
  ],
  "renders_sha": [
-  "db67385bd7c64fd1efbc31e853e247a4d7571c494110dc6e750a2a5386f0f47e"
+  "f200ac46b7dcb0d7572ec8586593310ec46d5666ca363ae0fe1bd9688b749ce8"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 95,
-   "says": "The gallery, woven goods, layered stonework, painted vessels and plants in broken paving meet the study in detail and the stalls are well stocked. The stretch under the awning loses some of that variety through regularly gridded paving and repeated wares. The hanging herbs are less leafy than in the study."
+   "score": 89,
+   "says": "The arcade carving, rope work, baskets and painted masonry carry considerable detail. The far stalls and foreground planting bed are sparse compared with the study. The ledge display and paving have much more regular spacing, and the close roots look angular and detached."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Trailing vines over a worn red wave band, layered stone capital, twisted cords with gourds and herb bundles.",
-   "wrong": [],
-   "small": [
-    "The tied herbs have very angular outer stalks and sparse tips."
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A2",
-   "shows": "Dense growth tumbles over the painted gallery edge between striped textiles.",
+   "shows": "Trailing stems over a painted snake band, stepped capital, gourds and pale bundles on braided line.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
+   "square": "A2",
+   "shows": "Dense roof growth, striped fabric and painted frieze along the arcade.",
+   "wrong": [],
+   "small": [
+    "The striped fabric lies very close to the fascia with little fold or visible thickness."
+   ]
+  },
+  {
+   "render": 1,
    "square": "A3",
-   "shows": "Open sky above a few treetops.",
+   "shows": "Sky with tips of trees.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Open sky.",
+   "shows": "Open pale sky above the river.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Hanging goods above a table set with dishes, benches and a tool rack against coursed masonry. Carved figure on the pillar.",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "Carved gallery pillars, baskets, painted pots, mat of wares and stacked wood along a walk shaded by a red canopy.",
+   "shows": "Paired figure carvings above a long stone shaft, tool rail and table with cup and plate behind it.",
    "wrong": [],
    "small": [
-    "The same kneeling figure repeats on three successive pillar fronts. Paving changes abruptly to a regular grid beneath the canopy."
+    "The same seated figure repeats on adjacent faces."
    ]
   },
   {
    "render": 1,
+   "square": "B2",
+   "shows": "Pots, a rug with goods, baskets and a partly hidden fire along the colonnade. Two cloth roofs extend down the street.",
+   "wrong": [
+    "The far canopy frames surround mostly bare paving, with little stock or work equipment between the posts. The front cloth has a very straight thin edge."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
    "square": "B3",
-   "shows": "Lashed posts beside the path, stone lamps, planted beds and the hollow top of a thick stone fixture.",
-   "wrong": [],
+   "shows": "Square masonry opening, raised planting beds and produce on the coping.",
+   "wrong": [
+    "The produce repeats in evenly spaced groups along a single narrow ledge. The beds beyond lack visible harvest or work surfaces between the bushes."
+   ],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Small goods along a garden wall behind the near capstone, then water and sky.",
+   "shows": "Leafy canopy beyond the wall and the end of the row of produce.",
    "wrong": [],
-   "small": [
-    "Several groups on the wall line up with identical orientation."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Reeds splayed from a handled basket beside a bench and a mottled column foot.",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C2",
-   "shows": "Coil of rope in a striped basket, painted jar on uneven slabs and weeds rooted in the seams.",
+   "shows": "Sticks, a woven handled basket and pillar foot by a planted seam.",
    "wrong": [],
    "small": [
-    "A few paving cracks taper in very straight zigzags."
+    "The sticks have very straight, uniformly cut ends."
    ]
   },
   {
    "render": 1,
-   "square": "C3",
-   "shows": "Carved wave band across the stone base, mat and goods beside the bed, tufts in paving joints.",
-   "wrong": [],
+   "square": "C2",
+   "shows": "Red vessels beside long flagstones with small plants in joints.",
+   "wrong": [
+    "Large rectangular flags have nearly continuous straight seams and very similar pale mottling. Identical tufts recur at regular intervals."
+   ],
    "small": []
   },
   {
    "render": 1,
+   "square": "C3",
+   "shows": "Carved base of the square opening, plants and a round object beside the paving.",
+   "wrong": [
+    "Leaves visibly pass through the side and top of the round object."
+   ],
+   "small": [
+    "A small pitch-black rectangular patch interrupts the paving beside the base."
+   ]
+  },
+  {
+   "render": 1,
    "square": "C4",
-   "shows": "Projecting worn slab over short supports, a slot and a lower stone wall beside the paving.",
-   "wrong": [],
+   "shows": "Stepped bed corners and bare earth with stones. Two roots cross the coping.",
+   "wrong": [
+    "The near bed has a conspicuous stretch of bare soil. Roots bend at sharp angles over the wall and end suspended away from its face."
+   ],
    "small": []
   }
  ],
