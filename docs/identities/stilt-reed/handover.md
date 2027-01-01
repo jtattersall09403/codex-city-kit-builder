@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, place.py is building the first lake-table preview with all nine furnishing checks clear. Next check geometry and inspect the lake study angles.
+In hand, four lake regression tests pass and USE.md describes the sizing rules. The first preview is building in place.py. Next layout and all camera renders, then fresh comparisons.
 
 ## For the lead
 

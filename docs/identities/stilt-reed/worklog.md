@@ -95,3 +95,4 @@ two-harbours passed at 96 / 97.4. All five angles passed. The hanging net still 
 - Fit the seven rooms, dock and daylight market. lakerooms.py and yards.py contain the first furnishing pass with clearances being adjusted. Next check the new settings and attach the cameras.
 - Register the lake table, six outside cameras and seven rooms. scenes.py, lakefront.py and lakerooms.py have the new views and fixes for a pile under the gallery and a desk seat. Next recheck LakeQuay and SaltHouse and build place.py.
 - Clear all furnishing faults across the seven rooms and both yards. place.py is building the first lake-table preview with all nine furnishing checks clear. Next check geometry and inspect the lake study angles.
+- Test scaled houses, lift openings and pile collisions. four lake regression tests pass and USE.md describes the sizing rules. The first preview is building in place.py. Next layout and all camera renders, then fresh comparisons.

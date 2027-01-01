@@ -13,6 +13,7 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 
 | File | What it gives |
 |---|---|
+| `lake.py` | whole trees in three states, a braced floor bay, tiled hips, five shopfronts, shell rail, crane and drinking house |
 | `frame.py` | piles, rails, decks, ring decks, walks, stairs, rope walks, a spiral stair, mooring posts |
 | `house.py` | the house: square, round or chamfered plan; reed, plank, plaster, hide walls; flared, backed, cone, tent or flat roof; leaves, smoke caps, open shelters |
 | `bone.py` | storm mast, bone post, stakes, totems, gate, ribs, backbone joints, skull house (outside and as a room), jaw, lean-to, hide wall, hide frame, spears, trophies, small skulls, bone pile, cloak, stool, logs, rush mat, dipped hands, roots through a roof, wound rope, living willow |
@@ -74,3 +75,9 @@ Nets, growth at the water line, thatch from below and hung fish and herbs are in
 ## Left for a place to make
 
 The parts marked "left for the place" in [requirements](../../docs/identities/stilt-reed/requirements.md), every Hist tree (the held one is used), every loose thing (held ones are chosen by id), and the puzzles, which are not settled.
+
+## A floor over a harbour
+
+Set out centres on the 4.8 m grid. Each `lake.bay()` has a walking plane at zero and bearers on the two edges parallel to X. Put `lake.trunk(top=street-.55, foot=bed)` at the corners in metres above water. Use `state="wormed"` for a pitted bole. A fallen one starts at the cut end and lies along +X. Leave a bay out for the turning stair. A smaller lifting well uses `opening=(west,south,east,north)` in local coordinates.
+
+Use `lake.narrow(0)` through `lake.narrow(4)` at 4.8 m intervals. Keep the stair to the right. Use `lake.taproom()` at a mid-landing and `lake.crane_house()` with its hatch cut in the deck too. Each returns a House for both `outside` and `inside`. Turn the hatch with its house. `lake.jib()` projects along X. See `lakefront.py` for the bearings and `lakerooms.py` for the fitted rooms.

@@ -179,3 +179,22 @@ def jib(reach=3.2, high=3.8, drop=3., seed=0):
     craft.rope(m,line,.025,REED)
     weave.lash(m,tip,Z,.037,n=4,rope=.012)
     return m
+
+
+def crane_house(w=4.2, depth=4.2, seed=100, hatch=(-.78,-.18,.78,1.44)):
+    """The hoist well sits behind the entry. Cut the supporting deck to the same hatch."""
+    from house import House, Door, Win, square
+    x,y,X,Y = hatch
+    if not (-w/2+.6 < x < X < w/2-.6 and -depth/2+1.7 < y < Y < depth/2-.3):
+        raise ValueError("leave a working ledge and a clear entry")
+    return House(COAST,square(w,depth),[Door(0,w/2),Win(1,depth/4.2),
+                 Win(2,w/2,wide=1.6),Win(3,depth*2/4.2)], high=2.85,roof="striped",
+                 wall="plank",over=.42,hatch=hatch,seed=seed)
+
+
+def taproom(w=7.2, depth=5.4, seed=102):
+    """Two wide lights over the water and a side entry from a landing."""
+    from house import House, Door, Win, square
+    return House(COAST,square(w,depth),[Door(1,depth/2),Win(0,w/4,wide=w*2.1/7.2,high=1.1),
+                 Win(0,3*w/4,wide=w*2.1/7.2,high=1.1),Win(3,depth/2,wide=1.4),Win(2,w*1.6/7.2)],
+                 roof="tile",pitch=.58,high=2.75,over=.48,wall="plaster",seed=seed)

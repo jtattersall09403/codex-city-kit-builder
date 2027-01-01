@@ -1,6 +1,6 @@
 """One block of a town on a table, looked at from the ferry."""
 import base
-from base import (COAST, WOOD, House, Door, Win, Site, square, leaf, outside, frame,
+from base import (COAST, WOOD, Site, leaf, outside, frame,
                   gear, water, works, DYES, REED, math, np)
 import lake
 import finery
@@ -11,11 +11,8 @@ import hang
 STREET, TURN, PIER = 6., 3.3, .6
 SHOPS = ["SaltHouse","InkHouse","SailHouse","ReedHouse","PearlHouse"]
 HOUSES = {k:lake.narrow(i,seed=84+i) for i,k in enumerate(SHOPS)}
-HOUSES["CraneHouse"] = House(COAST,square(4.2,4.2),[Door(0,2.1),Win(1,1.),Win(2,2.1,wide=1.6),Win(3,2.)],
-                             high=2.85,roof="striped",wall="plank",over=.42,hatch=(-.78,-.18,.78,1.44),seed=100)
-HOUSES["AleHouse"] = House(COAST,square(7.2,5.4),[Door(1,2.7),Win(0,1.8,wide=2.1,high=1.1),
-                            Win(0,5.4,wide=2.1,high=1.1),Win(3,2.7,wide=1.4),Win(2,1.6)],
-                           roof="tile",pitch=.58,high=2.75,over=.48,wall="plaster",seed=102)
+HOUSES["CraneHouse"] = lake.crane_house()
+HOUSES["AleHouse"] = lake.taproom()
 AT = {k:((i-2)*4.8,10.2,STREET,0) for i,k in enumerate(SHOPS)}
 AT.update(CraneHouse=(12.,-2.4,STREET,math.pi),AleHouse=(-9.6,-3.6,TURN,0))
 
@@ -57,7 +54,7 @@ def build():
     deck("Turn",-2.4,1.2,2.4,2.4,TURN)
     deck("Gallery",-4.8,-1.2,2.4,7.2,TURN)
     deck("TapDeck",-9.6,-3.6,7.2,5.4,TURN)
-    deck("CraneDeck",12,-2.4,4.8,4.8,STREET,hole=(-.78,-1.44,.78,.18))
+    deck("CraneDeck",12,-2.4,4.8,4.8,STREET,hole=tuple(-v for v in HOUSES["CraneHouse"].hatch[2:]+HOUSES["CraneHouse"].hatch[:2]))
     for x in (-12.9,-6.35):
         for y in (-6.03,-1.18):
             tree(x,y,TURN,0)

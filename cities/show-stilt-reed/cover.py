@@ -7,29 +7,32 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 D = ROOT/"docs/identities/stilt-reed"
-# id | how | scenes | places | what. Scenes: W weir, B bone post and ribs, C the coast's steps, H harbour corner, G burnt gallery.
+# id | how | scenes | places | what. Scenes: W weir, B bone post and ribs, C the coast's steps, H harbour corner, G burnt gallery, L lake table.
 ROWS = """
 round pile, single, leaning, rotted, with its tide line|make|WCHBG|lilmoth blackrose truowa archon soulrest yulca inoja umpholo delta-ferry karketa olvani nundi julo outpost-m18-m84 outpost-m14-m89 outpost-m25-m90 lujei lujei-ferry mine-5-m64 farm-6-m97 outpost-m2-m79 naxan salaxul xi-inou estate-16-m108 farm-15-m111 oju|posts of any length under anything, with braces
 pile cluster and braced bent under a house|make|WC|lilmoth blackrose truowa yulca inoja nundi delta-ferry umpholo olvani farm-6-m97 mine-5-m64|four to nine posts tied with rails and braces
-whole trunk post with bark|make|HC|truowa tribal-camp-4-m91 outpost-6-m65 logging-camp-m20-m107|thick as a person, the legs of a floor or a rack
+whole trunk post with bark, sound, wormed or fallen|make|HCL|truowa tribal-camp-4-m91 outpost-6-m65 logging-camp-m20-m107|thick as a person, the legs of a floor or a rack
 carved post: grave-stake, house post, totem, oar|make|CB|nundi lujei-ferry outpost-m2-m79 outpost-6-m65 outpost-m7-m77 outpost-m21-m74 tribal-camp-28-m76 abandoned-village-m10-m100 abandoned-village-9-m97 abandoned-village-m4-m109 lilmoth jarecai|one post, its carving in bands down its length, in four lengths
-deck, square and half, with an edge and joists|make|WCHBG|lilmoth blackrose truowa archon yulca korydon gul-tej lujei outpost-m14-m89 outpost-m25-m90 outpost-m20-m77 karketa olvani nundi umpholo farm-6-m97 kharaxos salaxul abandoned-village-2-m104 inoja tribal-camp-m12-m74 naxan|boards on joists on a 2.4 m grid
+deck, square and half, with an edge and joists|make|WCHBGL|lilmoth blackrose truowa archon yulca korydon gul-tej lujei outpost-m14-m89 outpost-m25-m90 outpost-m20-m77 karketa olvani nundi umpholo farm-6-m97 kharaxos salaxul abandoned-village-2-m104 inoja tribal-camp-m12-m74 naxan|boards on joists on a 2.4 m grid
 deck round a post or a trunk, round deck|make|WB|korydon oju outpost-m13-m79 outpost-m15-m73 outpost-m15-m112 outpost-m21-m74 farm-15-m111 truowa|a ring of boards round a hole
-deck with a hole: a hatch, a stair, a hoist|make|WCH|truowa nundi lilmoth blackrose inoja outpost-m13-m79 tribal-camp-9-m83 lujei outpost-m25-m90 umpholo archon|the same deck with one square left out and trimmed
+deck with a hole: a hatch, a stair, a hoist|make|WCHL|truowa nundi lilmoth blackrose inoja outpost-m13-m79 tribal-camp-9-m83 lujei outpost-m25-m90 umpholo archon|the same deck with one square left out and trimmed
 plank walk, straight and rising, with and without a rail|make|WCHBG|lilmoth blackrose yulca lujei umpholo nundi outpost-m14-m89 outpost-1-m67 sal-axan delta-ferry olvani karketa abandoned-village-m10-m100 outpost-m13-m96 farm-15-m111 farm-6-m97 lujei-ferry abandoned-village-2-m104 xi-inou fort-silvermoth korydon truowa|1.8 or 1.2 wide in lengths of 2.4 and 4.8
 rope bridge, whole and cut|make|WB|fort-silvermoth oju tribal-camp-12-m71 lighthouse-9-m114 korydon lilmoth blackrose|a sagging walk hung on four ropes
 broken and tipped deck and walk|make|C|lilmoth abandoned-village-m10-m100 abandoned-village-2-m104 korydon abandoned-village-m4-m109|the same pieces with boards gone, laid at a tilt
-stair of planks between decks|make|WCHBG|lilmoth truowa outpost-m13-m79 outpost-m15-m73 outpost-m21-m74 archon blackrose farm-6-m97 naxan korydon tribal-camp-9-m83 outpost-m15-m112 oju abandoned-village-2-m104 kharaxos|rises of 1.2 and 2.4
+stair of planks between decks|make|WCHBGL|lilmoth truowa outpost-m13-m79 outpost-m15-m73 outpost-m21-m74 archon blackrose farm-6-m97 naxan korydon tribal-camp-9-m83 outpost-m15-m112 oju abandoned-village-2-m104 kharaxos|rises of 1.2 and 2.4
 stair wound round a post or a mast|make|B|outpost-m13-m79 outpost-m15-m73 outpost-m15-m112 korydon oju outpost-m13-m96 oeneas|treads pinned into the post
 ladder, and pegs up a post|library|WCB|lilmoth blackrose tribal-camp-9-m83 outpost-m16-m87 truowa outpost-m14-m89 yulca|works.ladder
 landing and jetty with mooring posts|library|WCHB|karketa olvani salaxul naxan nundi xi-inou delta-ferry lujei-ferry outpost-1-m67 lighthouse-9-m114 farm-6-m97 fort-willowmoth inoja outpost-m15-m112 outpost-m11-m102 outpost-m18-m84 outpost-m25-m90 tribal-camp-9-m83 jarecai soulrest archon blackrose tei-kur oju myroleon kharaxos|works.jetty with our own mooring post
 house shell with reed walls, square, with a hipped roof|make|C|lilmoth blackrose yulca karketa olvani umpholo nundi delta-ferry xi-inou naxan outpost-m21-m74 farm-6-m97 farm-22-m104 farm-14-m112 julo abandoned-village-9-m97 abandoned-village-m4-m109 abandoned-village-2-m104 estate-16-m108 mine-5-m64 outpost-m2-m79 logging-camp-m20-m107 yalugo hirecan|4.8 or 7.2 wide by 4.8 to 12 long
 house shell, low and round-backed, roof nearly to the water|make|W|outpost-m18-m84 outpost-m14-m89 outpost-m25-m90 julo outpost-m16-m87 yalugo outpost-1-m67|an oval plan and a hull of thatch
 round house shell of reed or wattle|make|WB|korydon oju farm-15-m111 oeneas outpost-m15-m112 umpholo tribal-camp-4-m91 abandoned-village-2-m104 blackrose|6.0 and 7.2 across
-narrow tall house, a room to a floor|make|WC|truowa outpost-m14-m89 blackrose lilmoth archon hirecan|3.6 by 4.8, two or three floors
-house shell with plaster, rose, white and ochre|make|C|lilmoth truowa farm-15-m111 archon soulrest|the square shell with plastered walls and a shell band
+narrow tall house, a room to a floor|make|WCL|truowa outpost-m14-m89 blackrose lilmoth archon hirecan|five fronts with a shared stair, from 4.2 by 5.4
+house shell with plaster, rose, white and ochre|make|CL|lilmoth truowa farm-15-m111 archon soulrest|the square shell with plastered walls and a shell band
 round hut of hide on a frame|make|B|outpost-m13-m79 outpost-m15-m73 outpost-m13-m96 outpost-m15-m112 tribal-camp-9-m83|a drum, 5.4 across, set on a post or the ground
 eel-skin, split bamboo and shell facings for the same frames|make|WB|lujei gul-tej sal-axan|the wall's facing is one setting of the shell
+tiled hip roof with curling finial|make|L|truowa|lake.tiles, plain or striped, over matching rooms
+crane house over the water|make|L|truowa|lake.crane_house with open trapdoor, working ledge and hoist
+drinking house over a landing|make|L|truowa|lake.taproom with a counter, keg stands and a pair of benches
 thatch roof: hipped, cone, hull, long and bent, with holes|library|WC|lilmoth naxan karketa outpost-m18-m84 toklea oeneas myroleon umpholo nundi olvani estate-16-m108 outpost-1-m67 farm-14-m112 tei-kur yalugo abandoned-village-m10-m100 abandoned-village-9-m97 delta-ferry|cover.thatch on our own shapes
 smoke cap, smoke hole and stove pipe|make|WB|outpost-m18-m84 naxan outpost-m15-m73 outpost-m13-m96 toklea karketa|a small roof over a gap in the ridge
 reed door, hide door flap, shutter, window with a reed blind|make|WCBHG|lilmoth blackrose outpost-m19-m103 karketa umpholo olvani nundi outpost-m15-m73 truowa yulca archon delta-ferry gul-tej naxan outpost-m2-m79 abandoned-village-m10-m100|one leaf, one opening size
@@ -42,7 +45,7 @@ fish rack, net rack, smoke rack|make|WCB|karketa sal-axan salaxul outpost-m25-m9
 eel trap, float, basket on a line|make|WC|abandoned-village-m4-m109 outpost-m20-m77 yulca outpost-m14-m89 outpost-m18-m84 lilmoth|a woven cone
 net tent slung between masts|make|H|olvani soulrest yulca abandoned-village-9-m97 tribal-camp-19-m79|a net over any four corners
 salt pan, dye line and long wet cloth|make||karketa|the coast's trade yard
-rowing boat, canoe, reed boat|library|WCHB|lilmoth blackrose truowa yulca archon oju lujei xi-inou delta-ferry estate-16-m108 lujei-ferry outpost-m15-m112 outpost-m7-m77 salaxul nundi|works.boat
+rowing boat, canoe, reed boat|library|WCHBL|lilmoth blackrose truowa yulca archon oju lujei xi-inou delta-ferry estate-16-m108 lujei-ferry outpost-m15-m112 outpost-m7-m77 salaxul nundi|works.boat
 hedge of sharpened stakes, burnt or bare|make|BG|outpost-m2-m79 outpost-m7-m77 jarecai kharaxos outpost-m15-m73 farm-15-m111 outpost-1-m67 tribal-camp-m7-m80 outpost-1-m75|straight, curved and leaning runs, with a gap that has to be stepped round
 fence of spears, wicker and hide|make|B|tribal-camp-m9-m70 outpost-28-m86 tribal-camp-m12-m74 tribal-camp-m22-m83|spears in the mud with cloth and shields tied on
 storm mast of black bone, five sizes of joint|make|B|outpost-m15-m73 outpost-m13-m79 outpost-m7-m77|tail bones pinned end to end, curled at the tip
@@ -67,22 +70,22 @@ upturned hull as a house|make|H|soulrest mir-xal salaxul yulca olvani|a boat of 
 hull side as a wall, ship's timber house|make|H|mir-xal soulrest yulca outpost-m20-m77|ribs and strakes in runs
 mast with a yard, leaning|make|H|olvani outpost-m20-m77 soulrest yulca mir-xal|a tarred mast in three lengths
 slipway of logs and winding-wheel|make|H|mir-xal soulrest estate-16-m108|logs on sleepers, a capstan with a walk
-crane, hoist and hanging hook|library|H|truowa inoja archon soulrest karketa|hoist.py and craft
+crane, hoist and hanging hook|library|HL|truowa inoja archon soulrest karketa|hoist.py and craft
 white ruined column and plinth|make|HC|soulrest archon lilmoth umpholo mir-xal|drums, standing and fallen
 burnt ground with fire in it|make|H|soulrest outpost-m11-m102 jarecai outpost-m19-m103|a bank of glowing peat
-lamp post, lamp line, cage of torchbugs|make|WCHB|outpost-m2-m79 truowa delta-ferry xi-inou outpost-m16-m87 lilmoth archon lujei-ferry oju|wares.lantern on our own pole
+lamp post, lamp line, cage of torchbugs|make|WCHBL|outpost-m2-m79 truowa delta-ferry xi-inou outpost-m16-m87 lilmoth archon lujei-ferry oju|wares.lantern on our own pole
 chimes, copper gutter, metal rope|make|W|korydon toklea oeneas myroleon outpost-m25-m90 outpost-m14-m89|copper tubes on a ring; the kothringi lane has the stone
 fence across an opening, with a door from elsewhere|make|C|tribal-camp-m2-m71 tribal-camp-m7-m80 lighthouse-9-m114 abandoned-village-m10-m100 outpost-m11-m102|squatters' boards over a gap
 cellar of baked clay, clay shaft|make|B|outpost-m13-m79 delta-ferry outpost-m15-m73 lujei outpost-m16-m87 tribal-camp-4-m91 korydon yalugo|a round room of ringed clay with a hatch in its roof
-market stall and shop counter|library|WCH|lilmoth blackrose truowa archon soulrest gul-tej karketa salaxul sal-axan naxan tribal-camp-9-m83 kharaxos mir-xal korydon inoja|works.canopy over a counter of ours
+market stall and shop counter|library|WCHL|lilmoth blackrose truowa archon soulrest gul-tej karketa salaxul sal-axan naxan tribal-camp-9-m83 kharaxos mir-xal korydon inoja|works.canopy over a counter of ours
 smithy: forge, anvil, benches|held|H|lilmoth truowa archon soulrest blackrose fort-silvermoth fort-willowmoth kharaxos korydon toklea jarecai mir-xal outpost-m7-m77|the held stations under any roof
 hearth of clay and smoke hood|make|WCBG|delta-ferry tei-kur outpost-m15-m73 outpost-m13-m96 xi-inou farm-6-m97 naxan umpholo tribal-camp-9-m83 salaxul lujei|a clay tray on a floor of boards
 hammock and hide sling bed|make|WBCH|tribal-camp-9-m83 oju naxan farm-14-m112 outpost-m15-m112 outpost-1-m67 blackrose|two posts and a net
 bunk in a frame, berth|make|CBH|outpost-m2-m79 yulca xi-inou lujei-ferry fort-willowmoth logging-camp-m20-m107 lilmoth|a built ledge that takes the pallet
 spear rack, bridle pegs, net wall|make|WB|outpost-m14-m89 outpost-28-m86 tribal-camp-m9-m70 outpost-m18-m84 outpost-m13-m79 delta-ferry|pegs in a rail; the arms are held
 bench, seat and table of a people's own make|make|WCBHG|lilmoth blackrose outpost-m13-m79 tribal-camp-9-m83 outpost-m18-m84 archon soulrest jarecai|cut from the same boards, bone and hull timber
-beds, tables, shelves, jars, baskets, lamps|held|WCBHG|lilmoth blackrose archon soulrest truowa yulca umpholo delta-ferry nundi karketa naxan oju olvani outpost-m18-m84 outpost-m14-m89 outpost-m25-m90 outpost-m13-m79 outpost-m15-m73 tribal-camp-9-m83|kits/core/furnish/table.json
-loose things on every top|held|WCBHG|lilmoth blackrose archon soulrest truowa yulca umpholo delta-ferry nundi karketa naxan oju olvani outpost-m18-m84 outpost-m14-m89 outpost-m25-m90 outpost-m13-m79 outpost-m15-m73 tribal-camp-9-m83|kits/core/furnish/held.json
+beds, tables, shelves, jars, baskets, lamps|held|WCBHGL|lilmoth blackrose archon soulrest truowa yulca umpholo delta-ferry nundi karketa naxan oju olvani outpost-m18-m84 outpost-m14-m89 outpost-m25-m90 outpost-m13-m79 outpost-m15-m73 tribal-camp-9-m83|kits/core/furnish/table.json
+loose things on every top|held|WCBHGL|lilmoth blackrose archon soulrest truowa yulca umpholo delta-ferry nundi karketa naxan oju olvani outpost-m18-m84 outpost-m14-m89 outpost-m25-m90 outpost-m13-m79 outpost-m15-m73 tribal-camp-9-m83|kits/core/furnish/held.json
 haj mota shell wall|place||abandoned-village-2-m104|left for Broken Shell
 bell of shed skin|place||outpost-m16-m87|left for Standing Skins
 hide lantern as large as a barn|place||xi-inou|left for Xi-Inou
@@ -93,7 +96,7 @@ giant cypress foot with a sawn notch|place||logging-camp-25-m63|the spore-tree l
 leaning giant trunk with huts|place||outpost-6-m65|the root lane has the trunk; our huts stand on it
 sail of crocodile hides|make|B|outpost-m20-m77|the hide cloth between two masts
 """.strip().splitlines()
-NAMES = dict(W="the weir", B="the bone post and the ribs", C="the steps over the drowned town", H="the harbour corner", G="the burnt gallery")
+NAMES = dict(W="the weir", B="the bone post and the ribs", C="the steps over the drowned town", H="the harbour corner", G="the burnt gallery", L="the lake table")
 ROOMS = [
     ("living room of a house", "a family of three to six: sleep, eat, mend, keep the door", "hearth or lamp, berths, one table, stores, the thing they are proud of"),
     ("workroom over or under water", "whoever cuts, nets, tans or rears", "pool or trap, bench, pegs, racks, wet floor"),
@@ -125,7 +128,7 @@ def main():
     a, b = sum(bool(r[2]) for r in rows), sum(len(r[3]) for r in rows if r[2])
     n, m = len(rows), sum(len(r[3]) for r in rows)
     T = ["# What the stilt-reed places ask for", "", "*Written by `python cities/show-stilt-reed/cover.py`. Change its rows, not this page.*", "",
-         f"{len(P)} places were read whole (two more are already built). They ask for {n} kinds of part. The five scenes use {a} of them: **{100*a/n:.0f} in 100** of the kinds, and **{100*b/m:.0f} in 100** when each kind is counted once for every place that asks for it. {n-len(asked)} belong to one place alone and are left for it.", "",
+         f"{len(P)} places were read whole (two more are already built). They ask for {n} kinds of part. The six scenes use {a} of them: **{100*a/n:.0f} in 100** of the kinds, and **{100*b/m:.0f} in 100** when each kind is counted once for every place that asks for it. {n-len(asked)} belong to one place alone and are left for it.", "",
          f"Places that no row here serves: {', '.join(sorted(P-seen)) or 'none'}.", "", "## Parts", "", "| Part | Places | Met by | Scenes | What it is | Which places |", "| --- | --- | --- | --- | --- | --- |"]
     W = dict(make="we make it", held="held already", library="the shared library", place="left for the place")
     for name, how, sc, ids, what in sorted(rows, key=lambda r: -len(r[3])):

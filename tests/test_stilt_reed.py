@@ -203,3 +203,53 @@ p.main(['--quick'])
 assert len(writes) == 3
 """
     subprocess.run([sys.executable, "-c", code, str(tmp_path)], cwd=ROOT/"cities/show-stilt-reed", check=True)
+
+
+def test_lake_piles_damage_and_collision():
+    import lake
+    from stock import DARK
+    sound, wormed, fallen = (lake.trunk(4.2, -2.5, .47, kind, seed=8)
+                             for kind in ("sound", "wormed", "fallen"))
+    for m in (sound, wormed, fallen):
+        assert all(h.ndim == 2 and h.shape[1] == 3 for h in m.hulls)
+        assert all(np.isfinite(a).all() for arrays in m.merged().values() for a in arrays)
+    assert np.allclose(np.ptp(sound.hulls[0][:, 2]), 6.7)
+    assert np.ptp(fallen.hulls[0][:, 0]) > 6
+    assert not np.allclose(sound.merged()[DARK.mat][0], wormed.merged()[DARK.mat][0])
+
+
+def test_lake_bay_leaves_the_lift_clear():
+    import lake
+    import shapely
+    import pytest
+    hole = (-.74, -.92, .74, .92)
+    m = lake.bay(7.2, 4.8, hole, seed=19)
+    supports = shapely.union_all([shapely.MultiPoint(h[:, :2]).convex_hull for h in m.hulls])
+    assert supports.intersection(shapely.box(*hole)).area < .001
+    assert abs(supports.area - (7.2*4.8 - 1.48*1.84)) < .01
+    with pytest.raises(ValueError):
+        lake.bay(opening=(-1., -2.4, 1., 1.))
+
+
+def test_lake_row_distinct_and_fits_another_plan():
+    import lake
+    import house
+    fronts = [lake.narrow(i, 4.6, 6.2) for i in range(5)]
+    assert len({tuple(h.openings) for h in fronts}) == 5
+    for h in fronts:
+        assert house.under(h, 0, 0) > house.under(h, 2.2, 0) > 2*h.high-.2
+        assert h.up[2] < 2.3
+        assert len(h.doors()) == 1
+
+
+def test_lake_hoist_and_drinking_house_expand_without_changing_entry_side():
+    import lake
+    import pytest
+    for w,d in ((4.2,4.2),(5.4,7.2)):
+        h = lake.crane_house(w,d)
+        assert h.doors()[0][1][:2] == pytest.approx((0., -d/2))
+        assert h.hatch[1]+d/2 > 1.7
+        tap = lake.taproom(w+3,d+1.2)
+        assert tap.doors()[0][1][:2] == pytest.approx(((w+3)/2,0.))
+    with pytest.raises(ValueError):
+        lake.crane_house(hatch=(-1.,-1.,1.,1.))
