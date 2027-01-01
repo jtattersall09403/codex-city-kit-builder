@@ -6105,19 +6105,6 @@
 ],
 "radius": 70.6
 },
-"ARGXanParapet4120": {
-"triangles": 160,
-"sheets": [
-"XanSlab",
-"XanWall"
-],
-"middle": [
-78.5,
-18.0,
-15.1
-],
-"radius": 86.4
-},
 "ARGXanParapet612D": {
 "triangles": 160,
 "sheets": [
@@ -6182,6 +6169,19 @@
 16.2
 ],
 "radius": 451.6
+},
+"ARGXanParapetDampAF2A": {
+"triangles": 664,
+"sheets": [
+"XanSlab",
+"XanWall"
+],
+"middle": [
+78.5,
+18.0,
+15.1
+],
+"radius": 86.4
 },
 "ARGXanPassage2C55": {
 "triangles": 1606,
@@ -8894,34 +8894,64 @@
 ],
 "radius": 229.8
 },
-"ARGXanSerpentStack068F": {
-"triangles": 10336,
+"ARGXanSerpentStack79C3": {
+"triangles": 9916,
 "sheets": [
 "XanBeasts",
 "XanSlab",
 "XanSnake"
 ],
 "middle": [
--0.3,
--29.0,
+-0.1,
+-30.9,
+160.9
+],
+"radius": 187.2,
+"big": true
+},
+"ARGXanSerpentStackD370": {
+"triangles": 10056,
+"sheets": [
+"XanBeasts",
+"XanSlab",
+"XanSnake"
+],
+"middle": [
+-0.6,
+-28.4,
 161.0
 ],
 "radius": 189.3,
 "big": true
 },
-"ARGXanSerpentStackCBAB": {
-"triangles": 10336,
+"ARGXanSerpentStackF587": {
+"triangles": 10504,
 "sheets": [
 "XanBeasts",
 "XanSlab",
 "XanSnake"
 ],
 "middle": [
-0.4,
--29.1,
-160.9
+0.6,
+-29.9,
+161.0
 ],
-"radius": 189.1,
+"radius": 188.3,
+"big": true
+},
+"ARGXanSerpentStackF633": {
+"triangles": 10280,
+"sheets": [
+"XanBeasts",
+"XanSlab",
+"XanSnake"
+],
+"middle": [
+-1.0,
+-30.8,
+161.0
+],
+"radius": 187.7,
 "big": true
 },
 "ARGXanShade0273": {
@@ -9306,7 +9336,7 @@
 "radius": 79.0
 },
 "ARGXanSplitFlags363E": {
-"triangles": 3418,
+"triangles": 3888,
 "sheets": [
 "XanSlab",
 "XanTread"
@@ -9319,7 +9349,7 @@
 "radius": 323.0
 },
 "ARGXanSplitFlagsC422": {
-"triangles": 3259,
+"triangles": 3699,
 "sheets": [
 "XanSlab",
 "XanTread"
@@ -10814,16 +10844,16 @@
 "radius": 56.8
 },
 "ARGXanStrangler5E56": {
-"triangles": 5488,
+"triangles": 5920,
 "sheets": [
 "XanRoot"
 ],
 "middle": [
-78.0,
-25.9,
-111.9
+85.9,
+-11.7,
+103.2
 ],
-"radius": 304.3
+"radius": 316.0
 },
 "ARGXanSunBay2ACF": {
 "triangles": 1088,

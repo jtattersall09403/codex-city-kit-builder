@@ -6161,19 +6161,6 @@
   ],
   "piece": "oven"
  },
- "ARGXanParapet4120": {
-  "model": "Argonia\\Xanmeer\\ARGXanParapet4120.nif",
-  "sig": "STAT",
-  "obnd": [
-   -3,
-   -8,
-   0,
-   160,
-   44,
-   31
-  ],
-  "piece": "parapet"
- },
  "ARGXanParapet612D": {
   "model": "Argonia\\Xanmeer\\ARGXanParapet612D.nif",
   "sig": "STAT",
@@ -6236,6 +6223,19 @@
    899,
    45,
    33
+  ],
+  "piece": "parapet_damp"
+ },
+ "ARGXanParapetDampAF2A": {
+  "model": "Argonia\\Xanmeer\\ARGXanParapetDampAF2A.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -8,
+   0,
+   160,
+   44,
+   31
   ],
   "piece": "parapet_damp"
  },
@@ -9112,28 +9112,54 @@
   ],
   "piece": "scree"
  },
- "ARGXanSerpentStack068F": {
-  "model": "Argonia\\Xanmeer\\ARGXanSerpentStack068F.nif",
+ "ARGXanSerpentStack79C3": {
+  "model": "Argonia\\Xanmeer\\ARGXanSerpentStack79C3.nif",
   "sig": "STAT",
   "obnd": [
-   -55,
+   -50,
    -113,
    0,
-   54,
-   55,
+   50,
+   51,
    322
   ],
   "piece": "serpent_stack"
  },
- "ARGXanSerpentStackCBAB": {
-  "model": "Argonia\\Xanmeer\\ARGXanSerpentStackCBAB.nif",
+ "ARGXanSerpentStackD370": {
+  "model": "Argonia\\Xanmeer\\ARGXanSerpentStackD370.nif",
   "sig": "STAT",
   "obnd": [
    -54,
    -113,
    0,
-   55,
-   55,
+   53,
+   57,
+   322
+  ],
+  "piece": "serpent_stack"
+ },
+ "ARGXanSerpentStackF587": {
+  "model": "Argonia\\Xanmeer\\ARGXanSerpentStackF587.nif",
+  "sig": "STAT",
+  "obnd": [
+   -51,
+   -113,
+   0,
+   53,
+   54,
+   322
+  ],
+  "piece": "serpent_stack"
+ },
+ "ARGXanSerpentStackF633": {
+  "model": "Argonia\\Xanmeer\\ARGXanSerpentStackF633.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -113,
+   0,
+   51,
+   52,
    322
   ],
   "piece": "serpent_stack"
@@ -11028,11 +11054,11 @@
   "sig": "STAT",
   "obnd": [
    -63,
-   -74,
+   -150,
    -140,
-   219,
-   126,
-   364
+   235,
+   127,
+   346
   ],
   "piece": "strangler"
  },
