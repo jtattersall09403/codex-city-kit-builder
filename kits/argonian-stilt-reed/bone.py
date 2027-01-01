@@ -1,6 +1,7 @@
 """What two peoples make of dead beasts: the Hutan-Tzel's masts, posts, hedges and totems, and the Naga's ribs, hides, spears and trophies. z = 0 is the ground."""
 import leviathan
 from scipy.interpolate import PchipInterpolator
+from lite import grown  # noqa: E402
 from stock import *  # noqa: F403
 from stock import BEAST, COPPER, DARK, DYES, IRON, NAGA, REED, SPIKE, WOOD, Mesh, V, Z, beasts, chance, cover, craft, math, np, unit, works
 
@@ -1041,9 +1042,28 @@ def rootmat(m, c, roof, r=.24, n=26, seed=0, hole=.05, col=(.50, .38, .28)):
         beasts.bone(m, P, [w, w*.9, w*.7, w*.45, .0008], WOOD, "beam0", 4, step=L, seed=i, col=np.array(col)*R.uniform(.6, 1.5))
 
 
+def collar(m, c, r, roof, seed=0, col=.52):
+    """Baked clay pushed up and cracked round what comes through a roof at c (x, y): a ring of lumps drawn down from it, r the hole. roof(x, y): its height."""
+    R = chance(("collar", seed))
+    n, k = 20, 5
+    A = np.linspace(0, math.tau, n+1)
+    w = [1+.16*math.sin(3*a+seed)+.11*math.sin(7*a+2*seed)+R.uniform(-.06, .06) for a in A[:-1]]
+    w = np.array([*w, w[0]])
+    G = []
+    for q, d in ((2.3, -.012), (1.75, .020), (1.35, .050), (1.05, .062), (.80, .020)):
+        row = []
+        for a, e in zip(A, w):
+            x, y = c[0]+r*q*e*math.cos(a), c[1]+r*q*e*math.sin(a)
+            row.append(V(x, y, roof(x, y)-d*(.7+.6*(e-.8))*(r/.12)**.5))
+        G.append(row)
+    G = np.array(G)
+    t = np.array([.95, .90, .72, .42, .18])[:, None, None]*col*np.array([1., .88, .79])*np.ones((k, n+1, 3))
+    m.grid(CLAY, G, G[..., :2]/4+V(.31, .17, 0)[:2]+G[..., 2:]/4, t, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] > 0))
+
+
 def rootfall(at, n=9, w=.5, long=.75, seed=0, roof=None):
-    """Roots that have broken through a baked roof: at each breach a mat of rootlets holds to the clay, and out of it hang crooked roots, thin, kinked where they met a stone, with hair. roof: its height by
-    distance from the middle, else claydome. at: where in the room (x, y); the mesh hangs from that point of the roof, its axes the room's."""
+    """Roots that have broken through a baked roof: at each breach the clay is pushed down in a ring, and out of it hang a few living roots that swell, fork and thin to hair (lite/grown.py). roof: its height
+    by distance from the middle, else claydome. at: where in the room (x, y); the mesh hangs from that point of the roof, its axes the room's."""
     m = Mesh()
     R = chance(("rootfall", seed))
     top = (lambda x, y: float(roof(math.hypot(x, y)))) if roof else claydome
@@ -1051,38 +1071,27 @@ def rootfall(at, n=9, w=.5, long=.75, seed=0, roof=None):
     while k < n:
         a, q = R.uniform(0, 6.3), w*R.random()**.6
         c = V(at[0]+q*math.cos(a), at[1]+q*math.sin(a), 0)
-        c[2] = top(c[0], c[1])
-        big = R.uniform(.035, .06)
-        rootmat(m, c, top, R.uniform(.17, .32), 30, seed*17+spot, big)
+        big = R.uniform(.05, .085)
+        collar(m, c, big, top, seed*17+spot)
+        rootmat(m, c, top, big*3.4, 9, seed*17+spot, big)
         spot += 1
-        for _ in range(min(n-k, R.choice((1, 2, 3)))):
-            b0, L, r0 = R.uniform(0, 6.3), long*R.uniform(.45, 1.15), R.uniform(.0065, .0125)
-            p = V(c[0]+big*.5*math.cos(b0), c[1]+big*.5*math.sin(b0), 0)
-            p[2] = top(p[0], p[1])+.03
-            P, b, out = [p], b0, R.uniform(.25, .75)
-            m_ = R.choice((5, 6, 7))
-            for j in range(m_):          # each length its own way: it turns, and turns down again
-                b += R.uniform(-1.9, 1.9)
-                out = R.uniform(.05, .85) if j else out
-                d = unit(V(out*math.cos(b), out*math.sin(b), -1))
-                P.append(P[-1]+d*(L/m_*R.uniform(.7, 1.3)))
-            tone = np.array([.95, .76, .60])*R.uniform(.32, .60)
-            fat = lambda t, r0=r0: r0*(1.25-.95*t**.8)
-            line = []          # a kink is a kink: two rings close by each, so the bend is short and the root round
-            for j, p in enumerate(P):
-                if 0 < j < m_:
-                    line += [p+(P[j-1]-p)*.14, p+(P[j+1]-p)*.14]
-                else:
-                    line.append(p)
-            S = np.linspace(0, 1, len(line))
-            beasts.bone(m, line, [fat(t) for t in S], WOOD, "beam0", 6, step=L/(2*m_), seed=k, col=tone)
-            for _ in range(R.choice((3, 4, 5))):          # hair off the kinks
-                j = R.randrange(1, m_)
-                h, e = R.uniform(0, 6.3), L*R.uniform(.12, .34)
+        for h in range(min(n-k, R.choice((2, 3, 3)))):
+            b0, L, r0 = R.uniform(0, 6.3), long*R.uniform(.55, 1.15), R.uniform(.016, .030) if not h else R.uniform(.009, .016)
+            p = V(c[0]+big*.45*math.cos(b0), c[1]+big*.45*math.sin(b0), 0)
+            p[2] = top(p[0], p[1])+.05
+            g = np.random.default_rng([seed, k])
+            N = 9
+            d = np.cumsum(g.normal(0, .030, (N, 2)), 0)*np.linspace(.5, 1.5, N)[:, None]
+            P = [p+V(*(d[j]-d[0]), 0)-Z*(L*(j/(N-1))**.92) for j in range(N)]
+            tone = np.array([.95, .78, .62])*R.uniform(.40, .72)
+            grown.root(m, P, r0, .003, WOOD, "beam0", None, tone, seed=seed*40+k, flare=.5, sides=7 if r0 > .016 else 5)
+            for j in (2, 4, 5)[:2+(h == 0)]:          # its forks, and hair at their ends
+                f, e = R.uniform(0, 6.3), L*R.uniform(.22, .46)
                 q0 = P[j]
-                Q = [q0, q0+V(.45*math.cos(h), .45*math.sin(h), -.45)*e, q0+V(.60*math.cos(h+.6), .60*math.sin(h+.6), -1.)*e]
-                beasts.bone(m, Q, [fat(j/m_)*.42, .0022, .0007], WOOD, "beam0", 4, step=e, col=tone*.85)
+                Q = [q0, q0+V(.22*math.cos(f), .22*math.sin(f), -.30)*e, q0+V(.34*math.cos(f+.3), .34*math.sin(f+.3), -.66)*e, q0+V(.36*math.cos(f+.5), .36*math.sin(f+.5), -1.05)*e]
+                grown.root(m, Q, r0*(1-j/N)*.62, .0015, WOOD, "beam0", None, tone*.9, seed=seed*40+k+j*7, sides=4)
             k += 1
+        grown.hang(m, [V(c[0]+big*.6*math.cos(b), c[1]+big*.6*math.sin(b), top(c[0], c[1])) for b in (.5, 2.6, 4.7)], WOOD, long*.42, .0032, seed*11+spot, "beam0", (.60, .48, .38), each=2)
     o = V(at[0], at[1], top(*at))
     for rows in m.parts.values():
         rows[:] = [(p-o, a, c, n) for p, a, c, n in rows]

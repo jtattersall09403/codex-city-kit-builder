@@ -666,7 +666,7 @@ def scorch(r=.7, n=7, seed=0, up=False):
             p, a, L, w = q, a+R.uniform(-.5, .5), L-.12, w*.78
     for k in range(n):
         a = 2*math.pi*k/n+R.uniform(-.3, .3)
-        fork(V(math.cos(a), math.sin(a), 0)*.22, a, r*R.uniform(.5, 1.1), .024)
+        fork(V(math.cos(a), math.sin(a), 0)*.30, a, r*R.uniform(.5, 1.1)*.8, .010)
     return m
 
 
@@ -1514,5 +1514,5 @@ def sparks(r=.24, high=1.9, n=4, seed=0):
             P.append(V((r+R.uniform(0, .035))*math.cos(a), (r+R.uniform(0, .035))*math.sin(a), z))
             a += R.uniform(-.5, .6)
             z += R.uniform(.04, .13)
-        craft.rope(m, P, .0045, SPARK, "all", sides=4, tail=False, col=np.array([.26, .56, 1.]))
+        craft.rope(m, P, .0030, SPARK, "all", sides=3, tail=False, col=np.array([.26, .56, 1.]))
     return m

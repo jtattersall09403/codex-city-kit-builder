@@ -309,7 +309,7 @@ def ClayCellar(r):
     for i, (a, q) in enumerate(((.5, 1.7), (2.5, 1.6), (1.5, 1.9))):
         x, y = q*math.cos(a), q*math.sin(a)
         d(f"Scorch{i}", lambda i=i: hang.scorch(.75, 8, i), (x, y, .0), i, "where the lightning went into the clay")
-        d(f"Sparks{i}", lambda i=i: hang.sparks(.21, 1.9, 4, i), (x*.95, y*.95, 0), i*2., "blue fire on the bone")
+        d(f"Sparks{i}", lambda i=i: hang.sparks(.175, 1.7, 4, i), (x*.95, y*.95, 0), i*2., "blue fire on the bone")
     for i, (x, y, n, w) in enumerate(((-.7, .35, 9, .45), (.95, -.35, 11, .50), (.1, 1.25, 5, .30))):
         d(f"Roots{i}", lambda x=x, y=y, n=n, w=w, i=i: bone.rootfall((x, y), n, w, .78, i+3), (x, y, bone.claydome(x, y)), 0, "roots through the roof")
     d("Moulds", lambda: bone.dipped(1.25, 3, 1.62, 2, 1), (-2.10, -.25, 0), W, "hands and feet of wood, dipped and hung to dry")
@@ -326,11 +326,24 @@ def ClayCellar(r):
     def broken():
         m = Mesh()
         craft.turned(m, (0, 0, .16), (1, .2, .1), [(0, .12), (.12, .20), (.24, .19)], hang.GOODS, "ware0", sides=26, col=.9, cap=False)
-        craft.turned(m, (0, 0, .16), (1, .2, .1), [(.24, .175), (.12, .185), (0, .10)], hang.GOODS, "ware0", sides=26, col=.45, cap=False)
-        for k in range(4):
-            a = k*1.4
-            p = V(.36+.12*math.cos(a), .16*math.sin(a), .012)
-            beasts.cutout(m, [p, p+V(.09, .02, .02), p+V(.05, .08, 0)], [0, 1, .5], BEAST, "horn", (1.1, .62, .42), .012)
+        craft.turned(m, (0, 0, .16), (1, .2, .1), [(.24, .175), (.12, .185), (.02, .10), (.016, .004)], hang.GOODS, "ware0", sides=26, col=.45, cap=False)
+        craft.turned(m, (0, 0, .16), (-1, -.2, -.1), [(-.02, .118), (.006, .112), (.010, .09), (.004, .004)], hang.GOODS, "ware0", sides=26, col=.72, cap=False)
+        R = chance("sherds")
+        for k in range(7):          # its sherds: pieces of the same round wall, thick, lying on their backs or their faces
+            a, q, t, up = R.uniform(-.9, 1.1), R.uniform(.28, .52), R.uniform(0, 6.3), R.choice((-1, 1))
+            r, w = R.uniform(.15, .19), R.uniform(.05, .11)/.17
+            c, e = V(q*math.cos(a), q*math.sin(a), 0), R.uniform(.035, .075)
+            ring = [(w*math.cos(b)*R.uniform(.72, 1.1), e*math.sin(b)*R.uniform(.72, 1.1)) for b in np.linspace(0, math.tau, 7)[:-1]]
+            at = lambda s, l, d: c+V(*((spin(t) @ V((r+d)*math.sin(s), l, 0))[:2]), .008+(r*(1-math.cos(s)) if up > 0 else (r*(1-math.cos(w))-r*(1-math.cos(s))))+d*.9)
+            for side, d in ((1, .009), (-1, 0.)):
+                T = [(at(*ring[i], d), at(*ring[(i+1) % 6], d), at(0, 0, d)) for i in range(6)]
+                T = [x if (np.cross(x[1]-x[0], x[2]-x[0])[2] > 0) == (side > 0) else (x[1], x[0], x[2]) for x in T]
+                m.tris("SrClay", T, [[(p[0]/2, p[1]/2) for p in x] for x in T], np.array([1., .66, .50])*(.85 if side > 0 else .5))
+            for i in range(6):
+                x = [at(*ring[i], 0.), at(*ring[(i+1) % 6], 0.), at(*ring[(i+1) % 6], .009), at(*ring[i], .009)]
+                o = (x[0]+x[1])/2-c
+                x = x if np.cross(x[1]-x[0], x[2]-x[0]) @ o > 0 else x[::-1]
+                m.quad("SrClay", *x, None, np.array([1., .58, .42]))
         return m
     d("Broken", broken, (1.15, -.30, 0), .7, "a jar that nobody swept up")
 
