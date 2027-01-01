@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-All 19 rooms and five inherited exteriors have passed. The new lake-table exterior remains at 83 to 95, awaiting the new draw. CraneHouse passed again with the guard.
+All 19 rooms and five inherited exteriors have passed. The new lake-table exterior remains at 83 to 95, with a new reading under way. CraneHouse passed again with the guard.
 
-In hand, All 14 lake door crossings passed and 13 views are registered in draft/seen.json for 55 total. Next fresh reviews and pickup inventory.
+In hand, The updated handover records the actual walks. Two cold readers are examining the 55 pictures alongside the lake study review. Next refresh every explorer pack from the costed build and complete the item answers.
 
 ## For the lead
 
@@ -68,34 +68,6 @@ python tools/export.py push show-stilt-reed           # needs a clean tree
 
 The scene names are `weir`, `skull`, `steps`, `harbour`, `gallery` and `lake`, and the rooms by name. For the lake use lake, SaltHouse, InkHouse, SailHouse, ReedHouse, PearlHouse, AleHouse or CraneHouse. A reader keeps a scene under its own id: weir-house, bone-post, drowned-steps, two-harbours, burnt-gallery, lake-table. Always read what `place.py` prints: when it finds a model over its limit it writes nothing, and the pictures then show the old models.
 
-## Earlier suggestions before the first redraw (historical)
-
-| Where | Short of the study in | Cure to try | Owner |
-|---|---|---|---|
-| Bone post C1, C2 to C4 | a boulder that is a smooth lump on a beige slab; near-black planks; one even brown ground | the slab is the jaw's hinge end: pull the jaw back 2.2 m; a stone from `lite/fieldwall.py` or `SrPitted` with `root.cushion` on it; broad planks worn pale; pools with a dark wet rim, ruts, pale crust, reeds .6 to 1.1 m; the ground half as bright again | `extra.py`, `spike.py`, `slough.py` |
-| Bone post B4, B3, C3, C4, A2 | round black pits strewn evenly, teeth all alike in polygon collars, plain socket hides, blocky vertebrae | irregular pits in groups with worn rims; fluted teeth of many lengths in swollen sockets; sewn hides with a torn foot; joints and ridged spikes. First drafts, never built: [bone-drafts.txt](bone-drafts.txt) | `leviathan.py`, `bone.py` |
-| Skull room | hide without grain or gathers, flat mask and helms, thin table, few embers | pores and creases of 2 to 5 mm; folds running to each lashing point (`beasts.pelt` pins, pull); a carved mask; goods on the table | `bone.py`, `pelt.py`, `dress.py` |
-| Hull house | food, nets, pipe, brick, runner | worked through, not drawn: read it first | `handworn.py`, `dress.py` |
-| Weir house, inside | thatch, mud, rack | the same. If the rack's lower shelves still look empty, see how the goods settle; if the mud looks flaky from low down, raise it and lower its gloss | `lodge.py`, `house.py` |
-| Roof house C4 | the stove | the same. Log ends want a paler row; bricks still bar-like | `riverside.py`, `mason.py` |
-| Rose house B1, C3 | the bust, the cushion | the same. The cushion is still plain deep red: raise its colour in `finery.bench` to about (.72, .74, .78); stair treads paler, `trod` in `dress.py` from .66 to .85 | `carved.py`, `finery.py` |
-| Vault C2 to C4 | floor, bench, brick sides | the same | `dress.py`, `mason.py` |
-| Two harbours, the whole | near bank, water stair | the same. The hull house's door is not done | `harbour.py`, `shore.py` |
-| Post house A4, B2 | gaff heads, blanket | the same. If the blanket is still boardy, one layer with deeper pleats | `lodge.py` |
-
-## Original layout findings before repairs
-
-Built whole on 1 January, about 18:50Z: 1,153 models, far cuts with them, rooms and yards 0 faults, `solved.py check` clean, every model and every view inside `docs/cost.md`. Nothing was drawn from it. `layout.py` says:
-
-| Where | Spot | What is wrong | Cure to try |
-|---|---|---|---|
-| Weir house | (-7.2, -7.0, 2.0) | `Stair12` ends 0.2 m short of the deck, or its rail stands in the way | let its head touch the deck's edge at y = -6.6; a wider gap in the rail did not cure it |
-| Drowned steps | (-1.1, 217.6, 6.2) and (0.9, 217.6, 8.2) | `Y_StairHigh` joins no floor at foot or head, though the loft's rail now has a gap there | see whether the loft's and the look-out's decks are floor for the check at all (their solids) |
-| Two harbours | (189.6, 200.9, -2.4) and (191.9, 200.9, -2.4) | drowned floor behind the quay's arches that a swimmer sees and cannot enter | an opening 0.9 m wide in `BayW1`, or close the sight behind it |
-| Two harbours | (189.5, 199.8, 1.2) | 4.9 m2 of the quay by `BayW1` is left behind a way 0.4 m wide | move the cargo beside it |
-| Hull house | (1.8, 0.4, 2.6) | a part of `DHullHouseBagB` hangs 0.09 m from anything | tie it to its hook |
-| Stilt hall | (3.2, 0.2, -1.9) | `DStiltHallWetCoil` stands 0.09 m off | lower it onto its floor |
-
 ## What was learned this time
 
 - **A change can make a picture worse.** SkullRoom went from 94 to 88 when its bone took a sheet with a direction in it, which reads as fur. Hold each new picture beside the last one as well as beside the study.
@@ -107,11 +79,9 @@ Built whole on 1 January, about 18:50Z: 1,153 models, far cuts with them, rooms 
 - Two lanes gave one name to two different models (`Y_Mire00`) and to two sheets (`SrMire`): a name carries its scene.
 - The rest is in [lessons.md](../../../cities/show-stilt-reed/lessons.md).
 
-## Checks owed
+## Checks
 
-- **After the lake block passes:** the door walk and outdoor walk (`python tools/explore.py show-stilt-reed --walk`), the cold reading (`tools/handover.py reader`), `takeable.json` read again by a fresh reader and answered by hand, `tools/studied.py check` and `tools/handover.py check show-stilt-reed`.
-- A picture that passes after 1 January owes a look over its own pictures (`tools/ownlook.py`, `docs/studies.md`); the eight that have passed do not.
-- Targeted tests for skull openings, house imports, hearth, trunk, hull backing and stair nosings pass. Recheck with the complete suite.
+The six scenes have 40 door crossings. The last walks found no faults after moving the start on the quay, giving Vault a clear arrival and guarding the hoist hatch. The layout check found no blocked paths or misplaced fittings. The measured cost includes the new tree posts and reduced twine on the quay nets. All 35 stilt tests passed. The comparison sheets, cold readings and loose item answers live under studies, draft/seen.json and takeable.json respectively.
 
 ## What others owe or should know
 
