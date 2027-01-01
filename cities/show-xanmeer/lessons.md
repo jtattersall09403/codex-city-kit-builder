@@ -21,3 +21,8 @@
 | 2027-01-01 | Roots on a wall were missing, and the readers called them flat | Thicker roots, four rounds | A piece that is meant to be seen and is not has been turned into the wall: look from its other side before making it again |
 | 2027-01-01 | The walk of the rooms gave faults at places that do not exist | Reading the faults one by one | `room.json` names its frame (`ref_frame: metres-ccw`), or the walk takes metres for game units |
 | 2027-01-01 | A cure in `kits/core` did not reach our models | Building again | The stamp of a stored piece counts the shared files it is made with (`place.stamp`) |
+| 2027-01-01 | The niches of the cave scored lower after they were rounded (93, then 80) | More relief, more goods | A sheet wrapped round a hollow is laid out from the foot of its back by arc length. Laid by the outline it pinches to a fan in the middle |
+| 2027-01-01 | A wall of rock read as one brush stroke repeated | Other lights, other seeds | The stroke was in the sheet's height (`stone.rock`), not in the shape: `picks=.1` for walls that people live against |
+| 2027-01-01 | Broken coping and fanned blocks were called faults | More breakage | Wear that is turned or tilted reads as badly laid. Keep the stones on their line; chip, split and sink them, and turn none by more than half a degree |
+| 2027-01-01 | Moss read as a cut-out mat | Thicker moss, beads at its rim | The rim of a patch takes a sheet that thins to single shoots (`XanFrond`), set by how much moss stands there |
+| 2027-01-01 | Pictures were looked at three times that showed the build before | Waiting longer | `build.py` writes nothing when one model is over its cost, and the drawing then shows the old build. Read the end of the build's log before any picture |

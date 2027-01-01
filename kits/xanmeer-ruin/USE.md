@@ -6,11 +6,11 @@ What the Argonians built before the Duskfall, as it stands now: bleached stone w
 
 | File | Pieces |
 | --- | --- |
-| `ruins.py` | breach (a run of tier that has fallen in), tumble, portal, drum, claw, roots (over a step with `trunk=True`, down a wall without), lianas, curtain of moss, grit (chips on a floor), ragged (the torn edge of an opening in a roof), fallen (one block: lay a heap of them each on what lies under it, as `Place.heap` in `cities/show-xanmeer/place.py` does) |
-| `halls.py` | vault (closed, or open as a light well), gable, passage (level or in steps), shaft_floor (shut, fallen, ragged, hung) |
+| `ruins.py` | breach (a run of tier that has fallen in), tumble, portal, drum, claw, roots (over a step with `trunk=True`, down a wall without, `bole` for one great trunk), lianas, curtain of moss, moss_skin (moss grown over an edge, a step, a wall or a floor: give it the line of the stone), beard, trail (a root that went to look for water), cut_fall, grit (chips on a floor), ragged (the torn edge of an opening in a roof), fallen (one block: lay a heap of them each on what lies under it, as `Place.heap` in `cities/show-xanmeer/place.py` does) |
+| `halls.py` | vault (closed, or open as a light well, `lined` if it is walled up to the day; `worn`: how far its stones have crept), architrave, gable, passage (level or in steps), shaft_floor (shut, fallen, ragged, hung) |
 | `carved.py` | head (feathered reptile, or a crocodile as long as a house with a way in), serpent pier, rearing (the cobra alone), idol in three poses, leaning at any angle (thrown down, the underside of its block is carved), little (a figure, a head, a turtle or a lizard to stand on a shelf, each an item), faces (jade masks on the back of a niche) |
 | `sculpts.py` | the sculpts those are laid from, written in code: `python kits/xanmeer-ruin/sculpts.py [gods beasts earth]` carves them into `made/` (sheets XanGods, XanBeasts, XanEarth); needed only when a shape changes |
-| `relics.py` | altar, offering_shelf, star_table, vakka (a ball of light in a carved cup; stand four `rearing` round it), niche_god (a green-stone god set in a niche for good), bier, great_lamp, sun_disc, slab_door, jaw_bar; the thieves' tripod, sledge, saw, hoist; sun_bay (the stepped frame a sun hangs in), stele (a carved slab, standing, leaning or lying), rubble (a mound of earth and broken stone) |
+| `relics.py` | altar, offering_shelf, star_table, vakka (a ball of light in a carved cup; stand four `rearing` round it), niche_god (a green-stone god set in a niche for good), bier, great_lamp, sun_disc, slab_door, jaw_bar; the thieves' tripod, sledge, saw, saw_left, hoist (`down`: to its load), cargo; sun_bay (the stepped frame a sun hangs in), stele (a carved slab, standing, leaning or lying), rubble (a mound of earth and broken stone; lay `scree` over it) |
 | `furnish.json` | what the priests left in rows, and what smugglers and robbers bring |
 
 ## How it joins

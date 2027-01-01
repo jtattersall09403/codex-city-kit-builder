@@ -14,9 +14,9 @@ For places where the Stone-Sleepers keep house. Pale or black squared stone, red
 
 | File | Pieces |
 | --- | --- |
-| `outside.py` | tier, frieze, flight, newel, paving, kerb, house, leaf, pier, loggia, quay, mooring, crane, channel, crossing, flue, lamp, bed, wall_creeper, drape, ramp, blocks, quarry, washing, rack |
-| `inside.py` | wall (doors, niches, windows, bays, cut rock), ceiling, chamber |
-| `fittings.py` | firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch, low_table, drying_line, board (a long table), stock (sacks, bales, jars, crates, casks, baskets or wood, n together), hung_tools, garments, drawn_curtain (`up`: cords to the ceiling), shutter, reed_mat, lamp_hook (plate and chain for a hanging lamp) |
+| `outside.py` | tier, frieze, flight (`dish`: steps trodden hollow), newel, paving (one painted skin, for far floors), flags (flagstones laid one by one, for floors seen from close by: size, wear, joint and sheet are arguments), parapet (`gone`: how much of its coping is split or fallen), sill, kerb, house, leaf, pier, loggia, quay, mooring, crane, channel, crossing, flue, lamp, bed, wall_creeper, drape, ramp, blocks, quarry, washing, rack, weeds (tufts in the joints) |
+| `inside.py` | wall (doors, niches, windows, bays; `lean` in a niche's numbers leans its jambs in; `kind='rock'` is a wall cut in the hill, its niches rounded hollows with a thick sill), ceiling, rock_roof (the underside of the hill, sooted where fires stand), chamber |
+| `fittings.py` | firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, oven, coil, shelf, basin, joists (`lines`: where each lies, when piers carry them), boarded, peg_rail, workpiece, arch, low_table, drying_line, board (a long table), stock (sacks, bales, jars, crates, casks, baskets or wood, n together), hung_tools, garments, drawn_curtain (`up`: cords to the ceiling), shutter, reed_mat (`press` under furniture), leaning, lamp_hook (plate and chain for a hanging lamp) |
 | `groups.py`, `furnish.json` | the people's furnishing set: `group('xanmeer-stone', 'dried food', over='zone:A', x=.4, y=.5)` |
 | `stones.py`, `xanlook.py` | the blocks, courses and mouldings all three kits are laid from, and their sheets |
 
