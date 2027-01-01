@@ -18,11 +18,10 @@
   "ARGSrdDVaultLampA": "dressing, part of the building: a ship's lantern in its cage 11, tied, sewn or pegged where it is",
   "ARGSrdDVaultLampB": "dressing, part of the building: a ship's lantern in its cage 12, tied, sewn or pegged where it is",
   "ARGSrdDVaultRail": "dressing, part of the building: a rail for lamps and slings 13, tied, sewn or pegged where it is",
-  "ARGSrdDVaultLime": "dressing, part of the building: two coats of lime plaster, most of it fallen 14, tied, sewn or pegged where it is",
-  "ARGSrdDVaultWetGrime": "dressing, part of the building: damp up the wall's foot, lime that lifts 15, tied, sewn or pegged where it is",
-  "ARGSrdDVaultShelfDesk": "dressing, part of the building: what the factor writes with 16, tied, sewn or pegged where it is",
-  "ARGSrdDVaultScales": "dressing, part of the building: the Company's scales, screwed to her shelf 17, tied, sewn or pegged where it is",
-  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 18, tied, sewn or pegged where it is"
+  "ARGSrdDVaultWetGrime": "dressing, part of the building: damp up the wall's foot, lime that lifts 14, tied, sewn or pegged where it is",
+  "ARGSrdDVaultShelfDesk": "dressing, part of the building: what the factor writes with 15, tied, sewn or pegged where it is",
+  "ARGSrdDVaultScales": "dressing, part of the building: the Company's scales, screwed to her shelf 16, tied, sewn or pegged where it is",
+  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 17, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -91,7 +90,7 @@
    },
    "why": "sealed for Stormhold",
    "pose": [
-    -1.852,
+    -1.844,
     -1.73,
     0.0,
     1.571
@@ -109,10 +108,10 @@
    },
    "why": "oil",
    "pose": [
-    -1.894,
-    -0.31,
+    -1.885,
+    -0.363,
     0.0,
-    1.536
+    1.571
    ],
    "form": "ArgoniaOwn.esp:0F70CF"
   },
@@ -166,7 +165,7 @@
    },
    "why": "for the hoist",
    "pose": [
-    1.998,
+    1.966,
     1.571,
     1.299,
     4.712

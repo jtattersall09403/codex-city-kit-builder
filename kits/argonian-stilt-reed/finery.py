@@ -15,6 +15,7 @@ from lite import joinery, netting  # noqa: E402
 from sheets import field, net, wood  # noqa: E402
 
 FINE, NET = "SrFine", "SrNet"
+PLAIN = craft.Stock("SrWhite", dict(plain=(.050, .054)), 60., "stone")          # wax: the plain of the lime sheet
 N = 2048
 CELL = dict(carpet=(0, 0, 1024, 1536), velvet=(1024, 0, 512, 512), web=(1536, 0, 512, 512), lime=(1024, 512, 512, 512), damp=(1536, 512, 512, 512), grit=(1024, 1024, 512, 256), glass=(1024, 1280, 512, 256), straw=(1536, 1024, 512, 512),
             teal=(0, 1536, 1024, 512), coral=(1024, 1536, 1024, 512))
@@ -452,16 +453,32 @@ def leant(l=1.4, r=.09, tip=.10, seed=0):
 
 def cushion(m, at, w, d, h=.10, col=1., yaw=0., seed=0, sag=0.):
     """A stuffed velvet pad, full and worn, piped at its seam, its foot at `at`. sag: how far down it has been sat, a share of its height."""
-    U, T = np.meshgrid(np.sin(np.linspace(-1, 1, 25)*math.pi/2), np.sin(np.linspace(-1, 1, 11)*math.pi/2))
+    U, T = np.meshgrid(np.sin(np.linspace(-1, 1, 25 if not sag else 53)*math.pi/2), np.sin(np.linspace(-1, 1, 11 if not sag else 21)*math.pi/2))
     f = (np.maximum(0, 1-np.abs(U)**9)*np.maximum(0, 1-np.abs(T)**4))**.45
     p = chance(("velvet", seed)).uniform(0, 6)
     zz = h*(.34+f*(.62+.05*np.sin(5*U+p)*np.sin(3*T+p*.7)+.03*np.sin(11*U+2*T+p)))
     zz = zz*(1-sag*(np.exp(-((U+.42)/.30)**2)+.8*np.exp(-((U-.40)/.26)**2))*(1-T**2)**.6)+h*.10*sag*np.sin(21*U+3*np.sin(4*T+p))*np.exp(-((np.abs(T)-.80)/.16)**2)
+    tone_ = np.ones(U.shape+(3,))
+    if sag:          # creases run from where they sat to the seam, each with a rubbed ridge beside it; the plush is bald on its edges
+        R, deep, ridge = chance(("crease", seed)), np.zeros(U.shape), np.zeros(U.shape)
+        for k in range(15):
+            cu, e = R.choice((-.42, .40)), (1 if k % 2 else -1)
+            a, b = np.array([cu+R.uniform(-.16, .16), e*R.uniform(.05, .3)]), np.array([cu+R.uniform(-.42, .42), e*R.uniform(.75, .96)])
+            g = (b-a)/np.array([1., 1.])
+            q = np.clip(((U-a[0])*g[0]+(T-a[1])*g[1])/(g @ g), 0, 1)
+            off = (U-a[0]-g[0]*q-.035*np.sin(q*5+k))
+            deep = np.maximum(deep, np.exp(-(off/.020)**2-((T-a[1]-g[1]*q)/.07)**2)*np.sin(np.pi*np.clip(q*.9+.08, 0, 1)))
+            ridge = np.maximum(ridge, np.exp(-((off-.040)/.022)**2-((T-a[1]-g[1]*q)/.07)**2)*np.sin(np.pi*np.clip(q*.9+.08, 0, 1)))
+        zz = zz-h*.20*deep*f+h*.07*ridge*f
+        seat = np.exp(-((U+.42)/.24)**2-(T/.6)**2)+np.exp(-((U-.40)/.22)**2-(T/.6)**2)
+        worn = np.clip(np.exp(-((np.abs(T)-.86)/.09)**2)+np.exp(-((np.abs(U)-.965)/.025)**2), 0, 1)*(.6+.4*np.sin(17*U+5*T+p))
+        bare = np.clip(.75*worn+.40*ridge+.30*seat, 0, 1)[..., None]
+        tone_ = (1-.72*deep-.20*seat)[..., None]*(1-bare)+bare*np.array([2.9, 3.0, 2.6])
     c, s = math.cos(yaw), math.sin(yaw)
     put = lambda x, y, z: np.stack(np.broadcast_arrays(at[0]+x*c-y*s, at[1]+x*s+y*c, at[2]+z), -1)
     G = put(U*w/2, T*d/2, zz)
     k = max(w, d)
-    m.grid(FINE, G, uv("velvet", .5+U*w/2/k*.98, .5+T*d/2/k*.98), np.clip((.62+.42*f), 0, 1.05)[..., None]*np.ones(3)*col, True, flip=_up(G))
+    m.grid(FINE, G, uv("velvet", .5+U*w/2/k*.98, .5+T*d/2/k*.98), np.clip((.62+.42*f), 0, 1.05)[..., None]*np.ones(3)*col*tone_, True, flip=_up(G))
     ring = lambda A: np.concatenate([A[0], A[1:, -1], A[-1, :-1][::-1], A[1:-1, 0][::-1], A[:1, 0]])
     x, y = ring(U)*w/2, ring(T)*d/2
     S = np.stack([put(x*.985, y*.97, 0*x), put(x, y, 0*x+h*.34)])
@@ -490,7 +507,7 @@ def bench(l=1.25, d=.42, h=.46, seed=0, W=WOOD):
             joinery.peg(m, V(x*(l/2-.035), y*(d/2-.004), top-.03), (0, y, 0), .008, W)
     joinery.beam(m, V(-l/2+.03, 0, .13), V(l/2-.03, 0, .13), .036, .044, W, "beam1", col=.70, seed=seed+40, hewn=.7)
     joinery.plank(m, V(-l/2+.04, 0, top+.008), V(l/2-.04, 0, top+.008), d-.07, .02, W, col=.5, seed=seed, nails=0, split=0)
-    cushion(m, V(0, 0, top+.008), l-.135, d-.045, .125, (.34, .44, .46), seed=seed, sag=.34)
+    cushion(m, V(0, 0, top+.008), l-.135, d-.045, .125, (.25, .37, .39), seed=seed, sag=.34)
     m.solid((0, 0, h/2), (l, d, h))
     return m
 
@@ -569,7 +586,7 @@ def ring(m, at, r, t, col=.8, n=14):
 
 
 def cage(high=.52, r=.165, drop=.5, seed=0, bars=12, rings=4):
-    """A ship's lantern in an iron cage, on a chain from a ring driven in at z = 0: riveted hoops and upright bars, thin sooty glass behind them, three candles on its pan and their flames. 2,600 triangles. Its `fires` are set."""
+    """A ship's lantern in an iron cage, on a chain from a ring driven in at z = 0: riveted hoops and upright bars, thin sooty glass behind them, two candles on its pan and their flames. 2,600 triangles. Its `fires` are set."""
     from stock import BEAST
     m = Mesh()
     top = -drop
@@ -584,13 +601,13 @@ def cage(high=.52, r=.165, drop=.5, seed=0, bars=12, rings=4):
     for k in range(3):          # three straps from its crown to the top hoop
         a = k*math.tau/3+.3
         craft.rope(m, [V(0, 0, top+.004), V(.06*math.cos(a), .06*math.sin(a), top-.022), V((r+.02)*math.cos(a), (r+.02)*math.sin(a), top-.080)], .007, IRON, "bar", sides=5, tail=False, col=.75)
-    for z, t, h in [(foot+high*(i/(rings+1)), .006, .020) for i in range(1, rings+1)]:
+    for z, t, h in [(foot+high*(i/(rings+1)), .009, .026) for i in range(1, rings+1)]:
         I((0, 0, z-h/2), Z, [(0, r-.001), (0, r+t), (h, r+t), (h, r-.001)], 24, .78, cap=False)
     for k in range(bars):
         a = k*math.tau/bars
         c, s_ = math.cos(a), math.sin(a)
         p = V((r+.007)*c, (r+.007)*s_, 0)
-        craft.member(m, p+Z*(foot+.01), p+Z*(foot+high), .012, .008, IRON, "bar", arris=.002, up=(c, s_, 0), col=.72, seed=seed+k)
+        craft.member(m, p+Z*(foot+.01), p+Z*(foot+high), .030 if k % 4 == 0 else .016, .011, IRON, "bar", arris=.002, up=(c, s_, 0), col=.60, seed=seed+k)
         for i in range(1, rings+1):          # a rivet at each crossing
             if (i+k) % 2:
                 I(p*1.03+Z*(foot+high*i/(rings+1)), V(c, s_, 0), [(0, .0062), (.004, .0045), (.006, .0005)], 5, .95, "worn")
@@ -598,13 +615,16 @@ def cage(high=.52, r=.165, drop=.5, seed=0, bars=12, rings=4):
     for k in range(6):
         a, b = k*math.tau/6, (k+1)*math.tau/6
         A, B = V(math.cos(a), math.sin(a), 0)*(r-.010), V(math.cos(b), math.sin(b), 0)*(r-.010)
-        m.quad(FINE, A+Z*(foot+.006), B+Z*(foot+.006), B+Z*(foot+high-.002), A+Z*(foot+high-.002), uv("glass", [0, 1, 1, 0], [0, 0, 1, 1]) if k % 2 else uv("glass", [1, 0, 0, 1], [0, 0, 1, 1]), .42)
+        m.quad(FINE, A+Z*(foot+.006), B+Z*(foot+.006), B+Z*(foot+high-.002), A+Z*(foot+high-.002), uv("glass", [0, 1, 1, 0], [0, 0, 1, 1]) if k % 2 else uv("glass", [1, 0, 0, 1], [0, 0, 1, 1]), .025)
     m.fires = []
-    for k, (x, y, q) in enumerate(((.050, -.022, .21), (-.045, -.035, .15), (-.004, .055, .25))):
+    for k, (x, y, q) in enumerate(((.046, -.014, .20), (-.050, .018, .27))):
         q *= high/.52
-        craft.turned(m, (x, y, foot+.004), Z, [(0, .030), (.010, .026), (q*.55, .024), (q-.012, .025), (q, .020), (q-.006, .002)], BEAST, "bone", 10, (1., .80, .52))
-        m.fires.append(dict(kind="candle", at=[x, y, foot+q+.002], light=False, why="the lantern's own light stands for its three candles", fixture="built in"))
-    m.fires.append(dict(kind="lantern", at=[0, 0, foot+high*.5], light=True, fixture="built in"))
+        craft.turned(m, (x, y, foot+.004), Z, [(0, .044), (.006, .040), (.012, .030), (q*.30, .026), (q*.62, .0245), (q-.016, .027), (q-.002, .024), (q, .017), (q-.008, .002)], PLAIN, "plain", 12, np.array([.62, .50, .34]))
+        craft.rope(m, [V(x, y, foot+q-.006), V(x+.002, y, foot+q+.014)], .0022, IRON, "bar", sides=4, tail=False, col=.10)          # its wick
+        for j in range(3):          # wax run down and set
+            b, e = k*2.1+j*2.2, q*(.38+.17*j)
+            craft.rope(m, [V(x+.0265*math.cos(b), y+.0265*math.sin(b), foot+q-.006), V(x+.0285*math.cos(b+.1), y+.0285*math.sin(b+.1), foot+q-e*.6), V(x+.0275*math.cos(b+.05), y+.0275*math.sin(b+.05), foot+q-e)], .0052, PLAIN, "plain", sides=5, tail=False, col=(.66, .54, .38))
+        m.fires.append(dict(kind="candle", at=[x, y, foot+q+.002], light=k == 0, fixture="built in"))
     return m
 
 
@@ -715,6 +735,72 @@ def strings(w=1.6, n=5, seed=0, W=WOOD, z=0.):
     return m
 
 
+def netted(w=1.05, d=.86, high=.34, seed=0, corks=WOOD, lean=(.22, .10)):
+    """A wet net let down in a heap: a peak where the hand left it, folds running down from it to a skirt on the boards, its meshes open and plain to read; two close dark folds of the same net lie under it.
+    lean: where its peak stands off its middle, of its width and depth. 4,500 triangles."""
+    m = Mesh()
+    from scipy.ndimage import gaussian_filter
+    from lite import works
+
+    def drop(k, size, top, turn, n):
+        g = np.random.default_rng([seed, k, 7])
+        u, v = np.meshgrid(np.linspace(-1, 1, n+1), np.linspace(-1, 1, n+1))
+        q = np.maximum(np.abs(u), np.abs(v))*.45+np.hypot(u, v)*.55      # a square of net, its corners pulled round
+        a = np.arctan2(v, u)+turn
+        ph = g.uniform(0, 6.3, 3)
+        fold = .55*np.sin(5*a+ph[0]+1.3*q)+.30*np.sin(9*a+ph[1]-q)+.15*np.sin(14*a+ph[2])
+        r = q**.9*(1+.13*fold*np.clip(q*1.6, 0, 1))
+        x, y = r*np.cos(a)*w/2*size+lean[0]*w*(1-np.clip(q, 0, 1))**1.3, r*np.sin(a)*d/2*size+lean[1]*d*(1-np.clip(q, 0, 1))**1.3
+        z = top*np.exp(-(q/.46)**1.7)*(1+.10*fold)+.055*np.clip(fold, 0, 1)*np.clip(q*2, 0, 1)*np.clip(1.25-q, 0, 1)+.010*gaussian_filter(g.standard_normal(u.shape), 1.5)
+        return np.stack([x, y, np.maximum(z, 0)+.008+.006*(2-k)], -1)
+    for k, (size, top, turn, c) in enumerate(((.80, high*.66, .5, .42), (.90, high*.84, .2, .62), (1., high, 0., 1.))):
+        n = 26 if k == 2 else 20
+        P = drop(k, size, top, turn, n)
+        if k == 0:                # the wet bulk of it: what the open meshes are read against, in the top fold's own shape
+            P = drop(2, .84, high, 0., n)-V(0, 0, .030)
+            s_ = np.linspace(0, 1, n+1)
+            m.grid(TWINE.mat, P, np.stack(np.broadcast_arrays(s_[None]*.3+.3, s_[:, None]*.3+.2), -1)*9, .10, True)
+        netting.lay(m, P, TWINE, np.array([2.0, 1.85, 1.5])*c, 1.0 if k == 2 else 1.5, False, (w*1.35, d*1.45))
+    e = [P[0, j]+V(0, 0, .012) for j in range(0, n+1, 2)]
+    craft.rope(m, e, .010, REED, sides=5, tail=True, col=(.95, .80, .56))
+    for i in range(1, len(e)-1, 2):
+        works.pole(m, (e[i]+e[i+1])/2-(e[i+1]-e[i])*.28+V(0, 0, .008), (e[i]+e[i+1])/2+(e[i+1]-e[i])*.28+V(0, 0, .008), .024, corks, sides=7, seed=seed+i, col=.8)
+    m.solid((lean[0]*w*.6, lean[1]*d*.6, .13), (w*.5, d*.45, .26))
+    return m
+
+
+def corded(w=1.5, what=("gourd", "skull", "joint"), n=6, seed=0, W=WOOD):
+    """Hung goods, each as somebody tied it: its two tones (weathered below, pale where the cord kept it), a cord twice round its waist and a sling down its sides to the pole."""
+    import hang
+    from lite import works
+    m = Mesh()
+    R = chance(("corded", seed))
+    works.pole(m, V(-w/2, 0, 0), V(w/2, 0, 0), .020, W, sides=6, seed=seed)
+    for i in range(n):
+        p = V(((i+.5+R.uniform(-.2, .2))/n-.5)*w, 0, -.01)
+        o = Mesh()
+        hang._one(o, what[i % len(what)], p, R, 1.)
+        Q = np.concatenate([np.asarray(v[0], float).reshape(-1, 3) for g, L in o.parts.items() if g != REED.mat for v in L])
+        lo, hi = Q[:, 2].min(), Q[:, 2].max()
+        at = R.uniform(.34, .52)
+        zb = lo+(hi-lo)*at
+        for g, L in o.parts.items():
+            for P, U, C, N_ in L:
+                P, C = np.asarray(P, float), np.asarray(C, float)
+                if g != REED.mat:
+                    t = sm(zb-P[..., 2]+.012*np.sin(P[..., 0]*90+i), -.02, .03)[..., None]
+                    C = np.broadcast_to(C, P.shape)*((1-t)*np.array([1.05, 1.0, .92])+t*np.array([.60, .46, .34]))
+                m.tris(g, P, U, np.clip(C, 0, 1), N_)
+        near = Q[np.abs(Q[:, 2]-zb) < (hi-lo)*.14]
+        near = near if len(near) > 3 else Q
+        c, r = (near.max(0)+near.min(0))/2, np.ptp(near, axis=0)[:2]/2+.004
+        ring_ = [V(c[0]+r[0]*math.cos(a), c[1]+r[1]*math.sin(a), zb+.008*(a/math.tau-1)+.004*math.sin(3*a)) for a in np.linspace(0, 2*math.tau, 25)]
+        craft.rope(m, ring_, .0042, REED, sides=4, tail=True, col=(.86, .72, .50))
+        for a in (.6, .6+math.pi):
+            craft.rope(m, [V(c[0]+r[0]*math.cos(a), c[1]+r[1]*math.sin(a), zb), V(c[0]+r[0]*.9*math.cos(a), c[1]+r[1]*.9*math.sin(a), zb+(hi-zb)*.6), V((c[0]+p[0])/2, c[1]/2, hi+.01), p], .0034, REED, sides=3, tail=False, col=(.80, .66, .46))
+    return m
+
+
 def leaf(m, at, along, out, l, w, S=IRON, col=1., row="worn"):
     """A carved leaf lying on a face: its midrib cut, its sides rising and falling away. 16 triangles."""
     a, n = unit(along), unit(out)
@@ -793,7 +879,7 @@ def catch(l=1.9, d=.50, h=.56, seed=0, n=34, W=WOOD):
     m = Mesh()
     R = chance(("finery catch", seed))
     for k in range(3):
-        joinery.plank(m, V(-l/2+R.uniform(0, .02), (k-1)*d/3, h), V(l/2-R.uniform(0, .02), (k-1)*d/3, h), d/3-.006, .045, W, col=R.uniform(.72, .92), seed=seed+k, nails=2, hewn=1.2)
+        joinery.plank(m, V(-l/2+R.uniform(0, .02), (k-1)*d/3, h), V(l/2-R.uniform(0, .02), (k-1)*d/3, h), d/3-.006, .045, W, col=R.uniform(.72, .92), seed=seed+k, nails=2, hewn=1.2, bevel=1.)
     for x in (-1, 1):
         for y in (-1, 1):
             joinery.beam(m, V(x*(l/2-.12), y*(d/2-.02), 0), V(x*(l/2-.19), y*(d/2-.085), h-.04), .075, .060, W, "beam0", up=(1, 0, 0), col=.72, seed=seed+x+3*y)
@@ -820,7 +906,7 @@ def catch(l=1.9, d=.50, h=.56, seed=0, n=34, W=WOOD):
             z = np.maximum(z, np.where((x-cx)**2+(y-cy)**2 < rr*rr, cz+.030*np.sqrt(np.clip(1-((x-cx)**2+(y-cy)**2)/rr**2, 0, 1)), -9.))
         return z
     at = V((a0+a1)/2+.02, -.17, 0)
-    netting.thrown(m, at, l*.50, d*1.55, TWINE, over=lambda x, y: under(x+at[0], y+at[1]), yaw=.06, rope=REED, seed=seed, cell=.042, slack=1.16, two=False, dense=1.5)
+    netting.thrown(m, at, l*.50, d*1.55, TWINE, over=lambda x, y: under(x+at[0], y+at[1]), yaw=.06, rope=REED, seed=seed, cell=.042, slack=1.16, two=False, dense=1.15, col=(1.9, 1.8, 1.5))
     m.add(hang.coil(.20, 5, .017, seed+3), V(-l*.28, 0, h))
     m.solid((0, 0, h/2), (l, d, h))
     return m

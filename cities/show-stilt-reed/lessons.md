@@ -98,3 +98,7 @@
 | Chain links of eight sides read as hexagons | `handworn.links`: straight sides, half-round ends, thin bar |
 | A line of washing across the room was seen edge-on | Turned across the eye at the room's first view, each piece hung from two pegs |
 | A shaft with the marsh's own water in it read as a pale plate | Peat-black water of its own just over the water line, split props afloat in it |
+| Brick read as wallpaper: one sheet on a flat face, no joint a hand could go in | `mason.proud`: each brick cut out of the sheet along its own joint, dense by the eye and thinning away, 16 triangles a brick |
+| Stone columns wore smeared bands: the sheet turns back at each quarter and 18 sides put no corner there | Sides in fours |
+| A dropped net was a faint mat at two metres | `finery.netted`: one peak with folds running to a skirt, open pale meshes over two close dark folds |
+| A board's rubbed edge was a smeared band: a hair of the sheet drawn over three centimetres | `joinery.plank(bevel=1.)`: the edge takes its own width of the grain |

@@ -5,6 +5,7 @@ so a face of them has joints that are deep and an outline that is broken.
     mason.laid(m, a, b, z0, z1)                               # courses of real bricks from a to b, standing out of the wall on the right of a to b
     mason.coat(m, a, b, shape)                                # what is left of a wall's plaster, with its thickness, as a shapely shape in metres along and up
 All metres. `col` is a colour or a function of points [n, 3]."""
+import functools
 import shapely
 from shapely.geometry import Polygon
 
@@ -184,6 +185,89 @@ def coat(m, a, b, shape, z0=0., thick=.035, mat=PLASTER, col=1., core=.62):
                 m.quad(COAT.mat, *q, uv(np.array([c[i]+w[i]*.05, c[j]+w[j]*.05, c[j], c[i]])), tone(col, q)*np.array([[core], [core], [1.], [1.]])*np.array([1., .97, .90]))
 
 
+@functools.lru_cache(4)
+def _outlines(look, n=1024):
+    """Where each brick of a coursed sheet lies: (bricks, 6, 2) in metres across and up its tile, counter-clockwise from the lower left, the long sides with a point at their middle."""
+    from sheets import field, masonry
+    k = n/masonry.METRES
+    ident = field.courses(look.seed*1000, [v*2048/masonry.METRES for v in look.high], [v*2048/masonry.METRES for v in look.long], warp=look.crooked*2048/masonry.METRES, round_=look.corner*2048/masonry.METRES, shape=(2048, 2048))[0][::2, ::2]
+    o = np.argsort(ident.ravel(), kind="stable")
+    cuts = np.flatnonzero(np.diff(ident.ravel()[o]))+1
+    out = []
+    for q in np.split(o, cuts):
+        y, x = (q//n).astype(float), (q % n).astype(float)
+        x, y = (x-x[0]+n/2) % n-n/2+x[0], (y-y[0]+n/2) % n-n/2+y[0]          # a brick over the tile's edge is one brick
+        x, y = x/k, masonry.METRES-y/k
+        cx, cy = (x.min()+x.max())/2, (y.min()+y.max())/2
+        a, b = (x-cx)/max(np.ptp(x)/2, .01), (y-cy)/max(np.ptp(y)/2, .01)
+        c = [np.argmax(s*a+t*b) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        near = np.abs(a) < .12
+        lo, hi = y[near].min(), y[near].max()
+        out.append([(x[c[0]], y[c[0]]), (cx, lo), (x[c[1]], y[c[1]]), (x[c[2]], y[c[2]]), (cx, hi), (x[c[3]], y[c[3]])])
+    return np.array(out)
+
+
+def proud(m, at, box, share, look=None, mat=BRICK, metres=4., col=1., seed=0, out=(.010, .030), inset=.006, washed=None):
+    """The bricks of a coursed sheet given the shape they are painted with: each stands out of its joint by its own measure, its sides falling dark into the mortar, one in four with a corner gone.
+    at(s, h) -> (points, unit normals) of the face, s and h in metres as the sheet is laid (uv = s/4, h/4); box (s0, h0, s1, h1); share(s, h) -> 0 to 1, how many are built there; washed(s, h) -> bool: it
+    still wears limewash. 16 triangles a brick."""
+    import stock as sheets_
+    R = chance(("proud", seed))
+    B = _outlines(look or sheets_.BRICKS)
+    s0, h0, s1, h1 = box
+    F, S = [], []
+    for i in range(math.floor(s0/metres)-1, math.ceil(s1/metres)+1):
+        for j in range(math.floor(h0/metres)-1, math.ceil(h1/metres)+1):
+            Q = B+[i*metres, j*metres]
+            for q in Q[(Q[..., 0].min(1) > s0) & (Q[..., 0].max(1) < s1) & (Q[..., 1].min(1) > h0) & (Q[..., 1].max(1) < h1)]:
+                c = q.mean(0)
+                if R.random() > share(*c):
+                    continue
+                q = q+np.sign(c-q)*inset*np.array([R.uniform(.6, 1.5), R.uniform(.5, 1.1)])
+                if R.random() < .25:          # a corner knocked off
+                    k = R.choice((0, 2, 3, 5))
+                    q[k] += (c-q[k])*np.array([R.uniform(.12, .34), R.uniform(.25, .7)])
+                F.append((q, R.uniform(*out), R.uniform(.80, 1.06), R.uniform(-.006, .006), bool(washed and washed(*c))))
+    if not F:
+        return
+    q = np.array([f[0] for f in F])
+    P, N = at(q[..., 0].ravel(), q[..., 1].ravel())
+    P, N = P.reshape(*q.shape[:2], 3), N.reshape(*q.shape[:2], 3)
+    lean = np.linspace(-1, 1, 6)[[0, 2, 5, 5, 2, 0]]
+    d = np.array([f[1] for f in F])[:, None]+np.array([f[3] for f in F])[:, None]*lean
+    T = P+N*d[..., None]
+    shade = np.array([f[2] for f in F])
+    wash = np.array([f[4] for f in F])
+    uv_ = q/metres
+    e = (q-q.mean(1, keepdims=True))/metres*.06          # the sides draw a strip of the brick's own edge
+    flip = np.cross(P[0, 2]-P[0, 0], P[0, 5]-P[0, 0]) @ N[0, 0] < 0
+    for on, M, tint in ((~wash, mat, np.ones(3)), (wash, WHITE, np.array([.80, .70, .60]))):
+        if not on.any():
+            continue
+        a, n, t, u, x, g = P[on], N[on], T[on], uv_[on], e[on], shade[on]
+        if on is wash:          # from the middle of a block of the white stone: never over its joints
+            k = np.array([(.835, .17), (.44, .17), (.29, .79), (.85, .94), (.45, .94), (.22, .06)])[np.arange(len(u)) % 6]
+            u = u-u.mean(1, keepdims=True)+k[:, None]
+        tri, UV, C, NN = [], [], [], []
+        for f in ((0, 1, 5), (1, 4, 5), (1, 2, 3), (1, 3, 4)):
+            f = list(f)
+            tri.append(t[:, f]); UV.append(u[:, f]); NN.append(n[:, f]); C.append(np.broadcast_to(g[:, None], (len(t), 3)))
+        for k in range(6):
+            l = (k+1) % 6
+            o = t[:, [k, l]]-t.mean(1, keepdims=True)
+            o = (o/np.maximum(np.linalg.norm(o, axis=-1, keepdims=True), 1e-9)*.8+n[:, [k, l]]*.6)
+            lo = a[:, [k, l]]
+            for v, w, c_, z in (((lo[:, 0], lo[:, 1], t[:, l]), (u[:, k]-x[:, k], u[:, l]-x[:, l], u[:, l]), (.28, .28, .92), (0, 1, 1)), ((lo[:, 0], t[:, l], t[:, k]), (u[:, k]-x[:, k], u[:, l], u[:, k]), (.28, .92, .92), (0, 1, 0))):
+                tri.append(np.stack(v, 1)); UV.append(np.stack(w, 1)); C.append(g[:, None]*np.array(c_)); NN.append(np.stack([o[:, i] for i in z], 1))
+        tri, UV, C, NN = (np.concatenate(k) for k in (tri, UV, C, NN))
+        NN = NN/np.maximum(np.linalg.norm(NN, axis=-1, keepdims=True), 1e-9)
+        C = C[..., None]*tint
+        C = np.clip(C*(col(tri.reshape(-1, 3)).reshape(tri.shape) if callable(col) else col), 0, 1)
+        if flip:
+            tri, UV, C, NN = tri[:, ::-1], UV[:, ::-1], C[:, ::-1], NN[:, ::-1]
+        m.tris(M, tri, UV, C, NN)
+
+
 def stone(m, at, size, yaw=0., tilt=0., stock=STONE, col=1., seed=0, rough=.16):
     """A tumbled stone: a box whose corners have all gone their own way, its top and flanks worn. 26 triangles."""
     R = chance(("stone", seed))
@@ -332,8 +416,8 @@ def stain(m, mat, tone, below=1e9, step=.32, where=None):
     return m
 
 
-def drum(m, at, r0, r1, h, col=1., seed=0, chips=5, stock=STONE, k=18):
-    """A drum of a stone column, standing: its skin dressed stone at its own grain all the way round, its two arrises bruised, bites out of them, shallow hollows where the face has scaled. 36 k triangles."""
+def drum(m, at, r0, r1, h, col=1., seed=0, chips=5, stock=STONE, k=20):
+    """A drum of a stone column, standing: its skin dressed stone at its own grain all the way round, its two arrises bruised, bites out of them, shallow hollows where the face has scaled. 36 k triangles. k in fours: the sheet turns back at each quarter, and a turn between two corners is a smear."""
     R = chance(("drum", seed))
     T = np.array([0, .018, .05, .5*h, h-.05, h-.018, h]) if h > .3 else np.array([0, .018, h/2, h-.018, h])
     a, z = np.meshgrid(np.linspace(0, math.tau, k+1), T)

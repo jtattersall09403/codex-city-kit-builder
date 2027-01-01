@@ -52,6 +52,8 @@ CLOTHS = cloth.Cloth(cells=dict(rose=((158, 84, 74), (206, 178, 132), "fringe:st
                                 sail=((158, 142, 110), (110, 92, 66), "straight:plain"), blood=((96, 34, 28), (44, 34, 30), "tongue:plain")), fade=.45, dirt=.55, folds=.6, seed=11)
 WARES = goods.Goods(wares=(goods.Ware((150, 82, 54), (92, 58, 44), (206, 184, 140), (128, 84, 58), "step", .35), goods.Ware((74, 84, 70), (110, 112, 84), (186, 168, 124), (112, 90, 66), "comb", .5)),
                     sack=(150, 128, 90), mark=(84, 50, 38), heaps=("roots", "shell", "salt"), age=.25, seed=8)
+BRICKS = masonry.Stone(base=(118, 76, 60), pale=(148, 104, 82), joint=(134, 124, 104), others=(((92, 62, 54), .3), ((132, 100, 82), .22), ((126, 82, 58), .15)), grain="rock_01", high=(.075, .085), long=(.21, .25), chips=.6, tool="none", moss=.25, runs=.5, vary=.8,
+                       deep=.012, corner=.008, gap=.010, crooked=.004, belly=.003, stain=.7, seed=15)
 PAINT = {
     "SrWood": (lambda: wood.timber(wood.Wood(base=(112, 90, 66), grey=.55, wear=.6, checks=.85, moss=.16, tool="hewn", rings=110, joints=False, seed=5), 2048), 2.),
     "SrDark": (lambda: wood.timber(wood.Wood(base=(54, 42, 34), grey=.12, smoke=.55, wear=.35, checks=1., tool="hewn", rings=120, joints=False, seed=9), 2048), 2.),
@@ -63,8 +65,7 @@ PAINT = {
                                                        flaked=.12, fallen=.03, cracks=.6, runs=.7, damp=.9, moss=.55, mosscolour=(74, 92, 50), seed=12)), 4.),
     "SrClay": (lambda: plaster.plaster(plaster.Plaster(base=(150, 108, 76), under=(122, 88, 62), beneath="mud", beneathcolour=(112, 80, 56), grain="clay_plaster", trowel=.9, flaked=.05, fallen=.01, cracks=.9, damp=.5, moss=.15, seed=13)), 4.),
     "SrWhite": (white, 4.),
-    "SrBrick": (lambda: masonry.stone(masonry.Stone(base=(118, 76, 60), pale=(148, 104, 82), joint=(134, 124, 104), others=(((92, 62, 54), .3), ((132, 100, 82), .22), ((126, 82, 58), .15)), grain="rock_01", high=(.075, .085), long=(.21, .25), chips=.6, tool="none", moss=.25, runs=.5, vary=.8,
-                                                    deep=.012, corner=.008, gap=.010, crooked=.004, belly=.003, stain=.7, seed=15)), 4.),
+    "SrBrick": (lambda: masonry.stone(BRICKS), 4.),
     "SrTile": (lambda: roof.roof(roof.Roof(base=(156, 82, 56), others=(((126, 66, 50), .35), ((176, 116, 84), .18)), moss=.5, broken=.25, askew=.6, grime=.7, seed=16)), None),
     "SrMetal": (lambda: metal.pair(metal.Metal(rust=.45, seed=17), metal.Metal(base=(74, 50, 34), bright=(168, 120, 84), skin=(48, 38, 30), green=.75, dents=.4, seed=18)), None),
     "SrGoods": (lambda: goods.goods(WARES), 1.),

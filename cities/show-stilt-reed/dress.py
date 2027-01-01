@@ -533,8 +533,12 @@ def RoseHouse(r):
     d("Bust", lambda: carved.bust(base.Mesh(), tall=.80, col=(.80, .74, .62)), (-1.80, -.28, 1.052), W*.62, "a small god of the old town, mortared in")
     d.shelf("ShelfW2", 1.05, 22, COAST, (-1.98, -1.86, 1.66), W, "vases with the weed still on", ["ewer", "beaker#3", "bottle#3", "ewer"], "for sale")
     d("Rack", lambda: trove.case(1.30, .42, 1.84, 5, 6), (-.60, 2.60, 0), N, "a dealer's bookcase: what the water gave back, for sale")
-    SHELVES = ((("crock",), ("glazed bowl", "beaker#3"), ("crock#3",)), (("book", "ink"), ("doll turtle", "beaker#2"), ("bottle#2", "beaker")), (("bottle", "dye"), ("candle", "beaker#3", "dye#2"), ("book", "beaker")),
-               (("book", "ink"), ("bottle#3", "beaker#2"), ("shell", "dye", "gem garnet")), (("ewer", "beaker#3"), ("ewer", "bottle#3"), ("crock#2",)))          # each shelf in three reaches, so that none stands bare behind one big jar
+    JUG, FLASK, JAR, SLIM, SQUAT = "bottle", "potent shein", "King of the Murkmire.esp:9849BD", "mead", "sujamma poisoned"          # five shapes; none taller than a shelf is high
+    SHELVES = (((JUG, "beaker", "dye#2", "ink"), ("book", "dye", "candle"), ("shell", "beaker#2", SLIM, "dye")),
+               (("book", "ink", "beaker"), (FLASK, SLIM+"#2", "beaker", "mortar", "dye"), ("doll turtle", "dye#2", "beaker")),
+               ((SQUAT, SLIM, "dye#2", "beaker", "gem garnet"), ("amber bee", "candle", "dye", "beaker"), ("book", "beaker", "ink")),
+               (("shell", "beaker", "dye#2"), (JUG, "ink", "mortar", "beaker", SLIM), (FLASK, "amber spriggan doll", "dye", "beaker")),
+               (("ewer", "beaker#2", "dye"), ("ewer", "bottle#3", "mortar"), ("crock#2",)))          # each shelf in three reaches, so that none stands bare behind one big jar
     for i, (z, row) in enumerate(zip(trove.levels(1.84, 5), SHELVES)):
         for k, items in enumerate(row):
             d.lay(f"on-rack-{i+1}{'abc'[k]}", (-.60+(k-1)*.41, 2.60-.205, z), N, .44, .42, "for sale", list(items), "what the water gave back, for sale", "full")
@@ -556,9 +560,9 @@ def RoseHouse(r):
                 hang.frieze(m, V(*a, 0)+off, V(*b, 0)+off, 2.6+1.98, .20, cols=((.72, .40, .36), (1., .94, .60)), mat="SrRose", wall=(P, U), piece=.4)
         return m
     d("Frets", frets, (0, 0, 0), 0, "a painted band of stepped frets")
-    d("Hooks", lambda: hang.line(1.5, ["gourd", "skull", "joint"], 6, 4), (-.75, 1.45, 2.36), 0, "what is not for sale yet")
+    d("Hooks", lambda: finery.corded(1.5, ["gourd", "skull", "joint"], 6, 3), (-.75, 1.45, 2.36), 0, "what is not for sale yet")
 
-    d("StringsB", lambda: finery.strings(1.3, 4, 3), (-.60, -.80, 2.285), 0, "shells on their strings, from the beam over the shop")
+    d("StringsB", lambda: finery.strings(1.1, 4, 3), (-.22, -.80, 2.285), 0, "shells on their strings, from the beam over the shop")
     d("Niche", lambda: mason.aedicule(.60, 1.12, 1.05, .27, 0, .12), (-1.98, -.28, 0), W, "a niche off a villa's wall")
     d("Torso", lambda: carved.figure(base.Mesh(), tall=.80, col=(.86, .82, .70)), (1.46, -.52, 0), -.05, "a small god that lost its head")
     d("CarpetE", lambda: finery.leant(1.45, .095), (1.72, -1.06, 0), E, "a carpet, rolled, by the post")
@@ -622,7 +626,7 @@ def Vault(r):
     d("BaleB", lambda: hang.bale(.75, .52, .42, 2), (-1.68, -3.50, .47), -.10, "raw cloth")
 
     d("Catch", lambda: finery.catch(1.9, .50, .56, 5), (1.72, -2.10, 0), E, "this morning's shell under its net")
-    d("NetHeap", lambda: base.many([lambda m: finery.netting.heap(m, (0, 0, .006), 1.0, .80, finery.TWINE, high=.28, rope=REED, corks=WOOD, seed=5), lambda m: m.solid((0, 0, .15), (.8, .6, .3))]), (1.30, -.92, 0), .9, "a wet net where it was dropped")
+    d("NetHeap", lambda: finery.netted(1.10, .90, .36, 5), (1.24, -.93, 0), .9, "a wet net where it was dropped")
     d("CoilF", lambda: hang.coil(.30, 5, .024), (1.05, -3.35, 0), 0, "a cable")
     d.light("LampA", lambda: finery.cage(.54, .172, .58), (-.28, -1.95, 2.93), 0, "a ship's lantern in its cage", below=.66)
     d.light("LampB", lambda: finery.cage(.46, .150, .16), (.55, .84, 2.44), 0, "a ship's lantern in its cage", below=.62)
@@ -640,15 +644,6 @@ def Vault(r):
         return m
     d("Rail", rail, (0, .84, 0), 0, "a rail for lamps and slings")
 
-    def lime():          # what is left of a wash that was to keep the damp out
-        m = Mesh()
-        import shapely
-        for k, (a, b_) in enumerate((((-2.1, -4.1), (-2.1, 4.1)), ((2.1, 4.1), (2.1, -4.1)))):
-            g = shapely.unary_union([mason.blob(x, z, w_, h_, 7*k+i, .3) for i, (x, z, w_, h_) in enumerate(((1.4, 1.15, .22, .16), (2.9, .62, .30, .10), (4.4, .30, .5, .10)))])
-            mason.coat(m, a, b_, g, .0, .024, WHITE, (.70, .62, .50), .34)
-        return m
-    d("Lime", lime, (0, 0, 0), 0, "two coats of lime plaster, most of it fallen")
-
     def grime():          # what a store's wall feet gather
         m = Mesh()
         R = chance("grime")
@@ -657,6 +652,11 @@ def Vault(r):
                 y, w = -3.8+1.22*k+R.uniform(-.35, .35), R.uniform(.16, .30)
                 finery.patch(m, (s*2.1, y, w*.30), (-s, 0, 0), (w, w*.62), "damp", col=np.array([.62, .66, .58])*R.uniform(.45, .75), off=.006)
         finery.patch(m, (-1.35, -2.9, 0), Z, .9, "straw", up=(0, 1, 0), turn=1., off=.008, col=.55)
+        for k in range(12):          # what boots bring in, lodged along the joints and the walls' feet
+            x, y = R.uniform(-1.9, 1.9), -4.0+4.6*R.random()**1.3
+            finery.patch(m, (x, y, 0), Z, (R.uniform(.3, .6), R.uniform(.10, .20)), "grit", up=(0, 1, 0), turn=R.uniform(-.25, .25), off=.009+k*.0004, col=np.array([.50, .42, .32])*R.uniform(.7, 1.2))
+        for s in (-1, 1):          # low moss where the brick meets the boards
+            m.add(trove.moss((s*2.075, -4.0, .02), (s*2.075, .6, .02), (-s, 0, 0), 150, 31+s, (.025, .07), (.20, .27, .10), (.012, .026), 2))
         return m
 
     def damp(P):          # wet climbs the brick from its foot, in tongues, and greens where it stays
@@ -665,7 +665,7 @@ def Vault(r):
         t = np.clip(1.15-P[:, 2]/np.maximum(up, .12), 0, 1)[:, None]**.8
         g = np.clip(1.-P[:, 2]/np.maximum(up*.55, .1), 0, 1)[:, None]
         g = g*(.55+.45*np.sin(x*3.1+P[:, 2]*5))[:, None].clip(0, 1)
-        return (1-t)+t*np.array([.44, .42, .36])*(1-g*.45)+g*t*np.array([-.05, .13, -.07])
+        return (1-t)+t*np.array([.27, .27, .21])*(1-g*.45)+g*t*np.array([-.03, .11, -.05])
     mason.stain(r.site.made["InVault"], "SrBrick", damp, below=.95, step=.34, where=lambda P: (P[:, 2] > -.3) & (np.abs(P[:, 0]) > 2.0))
     d("WetGrime", grime, (0, 0, 0), 0, "damp up the wall's foot, lime that lifts")
     d.shelf("ShelfDesk", .95, 41, ARCHON, (2.05, 0, 1.36), E, "what the factor writes with", ["ink", "book"], "papers", .26)

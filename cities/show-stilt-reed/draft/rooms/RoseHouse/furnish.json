@@ -10,7 +10,7 @@
   "ARGSrdDRoseHouseRack": "dressing, part of the building: what the water gave back, for sale 3, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseHooksB": "dressing, part of the building: what hangs from her beams 4, tied, sewn or pegged where it is",
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 0, tied, sewn or pegged where it is",
-  "ARGSrdHungGourd1": "dressing, part of the building: gourd 3, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd1": "dressing, part of the building: gourd 5, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseFrets": "dressing, part of the building: a painted band of stepped frets 5, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseHooks": "dressing, part of the building: what is not for sale yet 6, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseStringsB": "dressing, part of the building: shells on their strings, from the beam over the shop 7, tied, sewn or pegged where it is",
@@ -338,7 +338,13 @@
     "Skyrim.esm:00000A",
     "Skyrim.esm:01ACB9",
     "Skyrim.esm:0B9BE0",
-    "Skyrim.esm:063B44"
+    "Skyrim.esm:063B44",
+    "Journey to Baan Malur.esp:0D0B68",
+    "Journey to Baan Malur.esp:0A91A4",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:06BC02",
+    "ArgonianLakeHouse.esl:00000B",
+    "HearthFires.esm:00C1DE"
    ],
    "why": "sapphires, a coin, picks and the book where she writes down what each of them was"
   },
@@ -401,7 +407,10 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "_ResourcePack.esl:000118"
+    "Skyrim.esm:0F2012",
+    "ArgonianLakeHouse.esl:00000B",
+    "Dwarfsphere.esp:501866",
+    "Journey to Baan Malur.esp:0D0B68"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -415,8 +424,9 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "Skyrim.esm:0B9BCC",
-    "Skyrim.esm:098620"
+    "Skyrim.esm:01ACB9",
+    "Dwarfsphere.esp:501865",
+    "Skyrim.esm:0B9BE0"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -430,7 +440,10 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "_ResourcePack.esl:00011A"
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:02C35A",
+    "Dwarfsphere.esp:501865"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -445,7 +458,8 @@
    "amount": "full",
    "items": [
     "Skyrim.esm:01ACB9",
-    "Journey to Baan Malur.esp:0D0B68"
+    "Journey to Baan Malur.esp:0D0B68",
+    "ArgonianLakeHouse.esl:00000B"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -459,8 +473,11 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "King of the Murkmire.esp:19DFC9",
-    "Skyrim.esm:0319E3"
+    "Journey to Baan Malur.esp:23631B",
+    "Skyrim.esm:02C35A",
+    "ArgonianLakeHouse.esl:00000B",
+    "Journey to Baan Malur.esp:0A91A4",
+    "Dwarfsphere.esp:501865"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -474,7 +491,8 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "Skyrim.esm:0F2013",
+    "King of the Murkmire.esp:19DFC9",
+    "Dwarfsphere.esp:501866",
     "ArgonianLakeHouse.esl:00000B"
    ],
    "why": "what the water gave back, for sale"
@@ -489,8 +507,11 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "Skyrim.esm:0F2012",
-    "Dwarfsphere.esp:501865"
+    "Journey to Baan Malur.esp:0F06D0",
+    "Skyrim.esm:02C35A",
+    "Dwarfsphere.esp:501866",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:063B45"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -504,9 +525,10 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
+    "King of the Murkmire.esp:0F7AE7",
     "Skyrim.esm:0B9BE0",
-    "Skyrim.esm:098620",
-    "Dwarfsphere.esp:501866"
+    "Dwarfsphere.esp:501865",
+    "ArgonianLakeHouse.esl:00000B"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -521,7 +543,8 @@
    "amount": "full",
    "items": [
     "Skyrim.esm:01ACB9",
-    "ArgonianLakeHouse.esl:00000B"
+    "ArgonianLakeHouse.esl:00000B",
+    "Journey to Baan Malur.esp:0D0B68"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -535,8 +558,9 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "Skyrim.esm:01ACB9",
-    "Journey to Baan Malur.esp:0D0B68"
+    "King of the Murkmire.esp:0B7A9B",
+    "ArgonianLakeHouse.esl:00000B",
+    "Dwarfsphere.esp:501866"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -550,8 +574,11 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "Skyrim.esm:0F2014",
-    "Skyrim.esm:0319E3"
+    "Skyrim.esm:0F2012",
+    "Journey to Baan Malur.esp:0D0B68",
+    "Journey to Baan Malur.esp:0A91A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:02C35A"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -565,9 +592,10 @@
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "King of the Murkmire.esp:0B7A9B",
+    "Journey to Baan Malur.esp:23631B",
+    "King of the Murkmire.esp:0F7AE8",
     "Dwarfsphere.esp:501865",
-    "Skyrim.esm:063B45"
+    "ArgonianLakeHouse.esl:00000B"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -582,7 +610,8 @@
    "amount": "full",
    "items": [
     "Skyrim.esm:0C5348",
-    "Skyrim.esm:098620"
+    "Skyrim.esm:0319E3",
+    "Dwarfsphere.esp:501865"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -597,7 +626,8 @@
    "amount": "full",
    "items": [
     "Skyrim.esm:0C5348",
-    "Skyrim.esm:0F2014"
+    "Skyrim.esm:0F2014",
+    "Journey to Baan Malur.esp:0A91A4"
    ],
    "why": "what the water gave back, for sale"
   },
