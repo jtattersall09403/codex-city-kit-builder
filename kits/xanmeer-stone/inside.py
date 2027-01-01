@@ -77,8 +77,8 @@ def _rock(m, f, H, R):
 def ceiling(w, d, kind='old', beams=0, seed=1):
     """A flat roof of long slabs, a corner at the origin, seen from below. beams: stone beams across it."""
     m = Mesh(); R = random.Random(f'ceiling{w}{d}{seed}'); c = cuts(R, w+.5, 1.1); c = [v-.25 for v in c]; e0, e1 = -.25, d+.25
-    for a, b in zip(c, c[1:]): z = -R.uniform(0, .016); o = R.random(); t = R.uniform(.62, .80); m.quad(SLAB, (a, e0, z), (a, e1, z), (b, e1, z), (b, e0, z), [(0, a/4+o), (d/4, a/4+o), (d/4, b/4+o), (0, b/4+o)], t); [m.quad(SLAB, *(q if g else q[::-1]), None, .3) for g in (0, 1) for q in ([(b, e0, -.04), (b, e0, .06), (b, e1, .06), (b, e1, -.04)],)]
-    m.quad(SLAB, (-.25, e0, .05), (-.25, e1, .05), (w+.25, e1, .05), (w+.25, e0, .05), None, .34)      # dim over the joints: no day comes through them
+    for a, b in zip(c, c[1:]): z = -R.uniform(0, .016); o = R.random(); t = R.uniform(.62, .80); m.quad(SLAB, (a, e0, z), (a, e1, z), (b, e1, z), (b, e0, z), [(0, a/4+o), (d/4, a/4+o), (d/4, b/4+o), (0, b/4+o)], t); [m.quad(SLAB, *(q if g else q[::-1]), None, .62) for g in (0, 1) for q in ([(b, e0, -.04), (b, e0, .06), (b, e1, .06), (b, e1, -.04)],)]
+    m.quad(SLAB, (-.25, e0, .05), (-.25, e1, .05), (w+.25, e1, .05), (w+.25, e0, .05), None, .50)      # dim over the joints: no day comes through them
     for i in range(beams): x = w*(i+1)/(beams+1); block(m, (x, d/2, -.30), (.42, d, .32), None, .035, 'uk', R=R, tone=.8)
     m.solid((w/2, d/2, .2), (w, d, .4)); return m
 

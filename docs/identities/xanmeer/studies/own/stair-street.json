@@ -1,0 +1,712 @@
+{
+ "renders": [
+  "stair-street-2.jpg",
+  "stair-street-4.jpg",
+  "stair-street-3.jpg",
+  "stair-street-5.jpg",
+  "stair-street-9.jpg",
+  "stair-street-10.jpg",
+  "stair-street-11.jpg"
+ ],
+ "renders_sha": [
+  "fd65aee64c40084e7516db2e5da2c306789bb9388ee4fafb305a2971edf6e687",
+  "f7c911da384bb6035277d3107757488cf952f1ea5507232de78a62a410d480c5",
+  "dea950a28c95f413ffcbb77786e90f55a8103649a9938d8b66c6a0bb0aae499f",
+  "b8fec072c476a74f6d7e1f8f182b0ca9fb4bda673a94da6a9d93be7c1965c936",
+  "6784fe64258f98b28ce12d282d4079e6fc0f6ee54eed454f3f3f1972e6585ed1",
+  "dcc0d5ad4b4bc3bcf602ed9ab04921c4df294afa524efaf3fc314cb9e5694bf1",
+  "0e058385c8e5e2f2904564ed5a0343cb36aa8a378b3d45f1a07f64cb22a151b3"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 86,
+   "says": "near the study; bays emptier, forest lower and plainer, fewer pots and nets"
+  },
+  {
+   "render": 2,
+   "score": 83,
+   "says": "strong wall and paving; quay thinly used"
+  },
+  {
+   "render": 3,
+   "score": 88,
+   "says": "rich; spout is loose slabs"
+  },
+  {
+   "render": 4,
+   "score": 86,
+   "says": "rich walk; bays thin, awning and creeper flat"
+  },
+  {
+   "render": 5,
+   "score": 85,
+   "says": "pavilion well cut; flat cloth and bare paving"
+  },
+  {
+   "render": 6,
+   "score": 65,
+   "says": "back yard is a blank house, bare bank, empty paving"
+  },
+  {
+   "render": 7,
+   "score": 70,
+   "says": "upper terrace is broad bare paving, dry flat channel, floating creeper"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "crane head, trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "trees and palms against the sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "palms and pavilion roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "trees and palms against the sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "treadwheel crane and blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "central stair, door, washing",
+   "wrong": [],
+   "small": [
+    "washing hangs across the doorway"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "two falls, windows, baskets",
+   "wrong": [],
+   "small": [
+    "water starts from a ledge with no channel or mouth to be seen"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "colonnade and terrace",
+   "wrong": [],
+   "small": [
+    "bays behind the columns are dark and empty"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "quay wall and water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "moored boat",
+   "wrong": [],
+   "small": [
+    "no mooring line"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "water stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "water stair and fall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "frieze and hanging creeper",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "cloths over parapet",
+   "wrong": [],
+   "small": [
+    "cloths are flat strips with square steps"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "ashlar wall and door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "frontage, jars, fall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "end of the quay, lantern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "washing line on posts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "plinth course and paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "worn paving slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "worn paving slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "line post feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "frieze and coping",
+   "wrong": [],
+   "small": [
+    "coping stones overhang crooked"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "creeper over coping",
+   "wrong": [
+    "creeper is a flat shelf of leaf cards standing off the wall top"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "spout top and trees",
+   "wrong": [
+    "spout for the fall is stacked loose slabs jutting into the air, with a gap through which a window behind shows"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "ashlar wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "wall, window frame, spout slabs",
+   "wrong": [
+    "spout for the fall is stacked loose slabs jutting into the air, with a gap through which a window behind shows"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "fall and colonnade with lamp",
+   "wrong": [
+    "spout for the fall is stacked loose slabs jutting into the air, with a gap through which a window behind shows"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "colonnade end and forest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "wall and stone lantern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "basket, firewood, ferns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "fall basin",
+   "wrong": [],
+   "small": [
+    "basin rim blocks do not meet at the corner"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "kerb stones and blocks",
+   "wrong": [],
+   "small": [
+    "kerb blocks are repeated smooth boxes with gaps"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "lintel, frieze, creeper",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "cloths and creeper on parapet",
+   "wrong": [
+    "creeper is a flat shelf of leaf cards standing off the wall top"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "open bay with barrel and hung gourds",
+   "wrong": [],
+   "small": [
+    "bay is thinly furnished"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "columns and awning",
+   "wrong": [],
+   "small": [
+    "awning is a thin flat red strip"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "lanterns and low walls",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "lake and wall end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "column relief and bay floor",
+   "wrong": [],
+   "small": [
+    "relief is a flat plate stuck on the column"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "mat with fish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "lantern foot and kerb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "planter with shrubs",
+   "wrong": [
+    "creeper shows as flat black leaf planes crossing in the air over the planter"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "trees and palms against the sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "pavilion roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "pavilion roof corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "rail with cloth",
+   "wrong": [],
+   "small": [
+    "cloth is a flat card with flat tassels"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "pavilion plinth and fire bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "pavilion stair side",
+   "wrong": [],
+   "small": [
+    "stair flank is loose offset slabs"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "trees and low wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "post and paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "plinth foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "plinth corner with fern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "paving and stair foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "awning and house roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "house corner frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "trees and palms against the sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "trees and palms against the sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "house wall behind awning",
+   "wrong": [
+    "long back wall of the house is blank: no door, goods or growth"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "house wall with small windows",
+   "wrong": [
+    "windows are shallow blind recesses backed with stone, nothing can be seen or used"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "paved yard end",
+   "wrong": [
+    "a row of loose stones ends the yard as if dropped there"
+   ],
+   "small": [
+    "yard is empty"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "bank with grass tufts",
+   "wrong": [
+    "bank is bare smooth sand-coloured ground with separate flat grass tufts"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "worn paving slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "worn paving slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "worn paving slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "paving edge against bank",
+   "wrong": [
+    "paving meets the bank in a dead straight seam with no kerb or growth"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "lake, sky and far shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "lake, sky and far shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "lake and far headland",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "trees and palms against the sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "creeper canopy over the lower court",
+   "wrong": [
+    "creeper mat stands in the air over the court with nothing holding it"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "channel and planters",
+   "wrong": [
+    "channel is a flat green strip with no water in it though it ends at a spout"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "planters and stone table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "awning frame and planters",
+   "wrong": [],
+   "small": [
+    "upper terrace is bare"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "lower court with lantern",
+   "wrong": [],
+   "small": [
+    "paving slabs overlap with hard square edges"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "channel and carved beast",
+   "wrong": [
+    "channel bed is a smooth flat green plane, dry"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "stair from above",
+   "wrong": [
+    "dark open void under the stair balustrade, which rests on nothing"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "stair flight",
+   "wrong": [],
+   "small": [
+    "steps meet the side wall with black slits"
+   ]
+  }
+ ],
+ "enough": "Water front, quay, fall corner, upper walk, pavilion, back of the house and the top terrace show every face of the stepped street a player passes."
+}

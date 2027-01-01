@@ -6,11 +6,11 @@
   "stair-street-14.jpg"
  ],
  "renders_sha": [
-  "e87b6a708c0d5b13d8266be0995f03fb421be280f554bb4195785634cf51e726",
-  "724bc146e2cd91e7d21c6008af1f2d39fb8b358fcd02999b7886d6f7bb150f59"
+  "49caf779473d986384e2cf200d7f8b832344578594eeadc2962729fa48fad91c",
+  "b4eb333a92e306d9bcbe8815228cfb287f3054aba84ea6b21400a6631cde1468"
  ],
  "whole": {
-  "says": "room, niche, trough and masonry are the study quality; study has fuller shelves, rows of jars and plants, and hung bunches that read as real things",
+  "says": "stone, paint and joinery equal the study; ours has fewer figures, hung things, stores and growth",
   "score": 91
  },
  "squares": [
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "frieze, wall, hung bundles on a cord",
-   "says": "frieze and wall level in relief and wear; hung herbs not counted",
-   "score": 97
+   "there": "frieze, ashlar, hung line with gourd and jar",
+   "says": "neither is richer in wall or frieze; hung herbs not counted",
+   "score": 99
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3
    ],
    "render": 1,
-   "there": "serpent frieze, cornice, ceiling, cord line of hung things",
-   "says": "frieze and ceiling level; ours hung flat slats are cards, study has little here",
-   "score": 90
+   "there": "frieze, ceiling slats, beam, hung line",
+   "says": "equal in relief, edges and wear",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "serpent frieze, cornice, ceiling, cord with gourds, feathers, baskets",
-   "says": "study line is a sagging rope with tied, textured things; ours straight cord with faceted lumps and a slat frame, poorer in form",
-   "score": 82
+   "there": "beam, ceiling, frieze, line of gourds and bunches",
+   "says": "ceiling equal; study line carries more and more varied things (feathers, net gourds, doubled lines), ours is sparse",
+   "score": 91
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "serpent frieze, cornice, ceiling, wall, cord end",
-   "says": "level in masonry and frieze; hung herbs and net gourd not counted",
-   "score": 98
+   "there": "frieze, cornice, big ashlar, line end",
+   "says": "wall equal; study has a net-hung gourd here, ours little",
+   "score": 95
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6
    ],
    "render": 1,
-   "there": "ashlar wall and niche jamb",
-   "says": "level in stone and jamb; neither is richer",
-   "score": 99
+   "there": "ashlar and niche jamb",
+   "says": "neither is richer: same stone, joints and jamb",
+   "score": 100
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.8
    ],
    "render": 1,
-   "there": "mask niche, woven hanging, shelves, jar",
-   "says": "niche and hanging level; study niche has more masks in deeper relief and cloth on the sill, ours three on flat plates",
-   "score": 91
+   "there": "niche with plaques and turtle, woven hanging, shelves",
+   "says": "study niche holds many more carved figures and a draped cloth; ours three square plaques and a turtle (chair, spear not counted)",
+   "score": 89
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     6.2
    ],
    "render": 1,
-   "there": "shelves, carved trough, window, hanging, plants",
-   "says": "study shelves are crowded with stones and figures, jars stacked and several planters; ours thinner stocked and corner barer",
+   "there": "tub, window, hanging, stepped shelves, plant box",
+   "says": "tub and window equal; study shelves and floor are much fuller of stones, figures, pots and growth",
    "score": 88
   },
   {
@@ -122,9 +122,9 @@
     7.4
    ],
    "render": 1,
-   "there": "side wall, window reveal, cloth, jar",
-   "says": "level in wall and reveal; jars not counted",
-   "score": 97
+   "there": "side wall, window reveal, cloth, jars",
+   "says": "neither is richer in wall or reveal",
+   "score": 99
   },
   {
    "square": "C1",
@@ -136,8 +136,8 @@
     9.6
    ],
    "render": 1,
-   "there": "banded chest and rush mat",
-   "says": "chest not counted by the notes; mat level in weave, study has a fringe",
+   "there": "wall foot and mat beside the chest",
+   "says": "mat and floor equal, study mat has a fringe; chest not counted",
    "score": 96
   },
   {
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "hearth kerb, upright stone, fire, mat",
-   "says": "kerb and stone level, ours carved to a point; study has a red ember bed, ours little",
-   "score": 94
+   "there": "hearth kerb, posts, logs, mat",
+   "says": "kerb and floor equal; study fire sits in a glowing ember bed, ours has none and a loose pole crosses it",
+   "score": 90
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.4
    ],
    "render": 1,
-   "there": "hearth blocks, mat, bench, bed foot",
-   "says": "level in kerb and mat; neither is richer",
-   "score": 97
+   "there": "hearth kerb, mat, low table, bed foot",
+   "says": "neither is richer: kerb, mat weave and flags match",
+   "score": 98
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "kerb along wall foot, ashlar, mat",
-   "says": "level; neither is richer",
-   "score": 99
+   "there": "kerb along the wall, ashlar, mat, bed foot",
+   "says": "neither is richer",
+   "score": 100
   }
  ],
- "whole_sha": "17309e4520c16275729a777f1ece34daed09aa98e48831ff594e01aea56121e9"
+ "whole_sha": "60208fcf9f5f10e849eb6848f242a521f85a973574d57a7456014e03b5c77a08"
 }

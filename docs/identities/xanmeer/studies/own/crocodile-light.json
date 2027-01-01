@@ -1,0 +1,533 @@
+{
+ "renders": [
+  "crocodile-light-1.jpg",
+  "crocodile-light-2.jpg",
+  "crocodile-light-3.jpg",
+  "crocodile-light-9.jpg",
+  "crocodile-light-10.jpg"
+ ],
+ "renders_sha": [
+  "b452dfa8fb6f4537708e3062f618e1212e46c6435cfda3bf468f489f0c8d2f16",
+  "6ff28c9be2469447b33987b49348a52c607d4237e59a8f6167ca82d362b823bd",
+  "8c4c9347175b1650a395d8110eddd2b9c1a85bb49b3843cd69e60893877289a7",
+  "fd44e23b8c4c8c3588caf2d9b2a3bcfaa55951e6a64f5537485796f286c8622d",
+  "f24a857f7020e656ddb03008a463a4738fa64706d71ee01b8eceae2f2d81068e"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 82,
+   "says": "rich head and stairs; flat-card teeth and weed, plain balustrades, floating post caps"
+  },
+  {
+   "render": 2,
+   "score": 85,
+   "says": "near the study; fewer goods and boats at the stair, head blocks less strongly jointed"
+  },
+  {
+   "render": 3,
+   "score": 55,
+   "says": "inside the mouth is bare: smeared scale texture, card teeth, flat door"
+  },
+  {
+   "render": 4,
+   "score": 80,
+   "says": "carved bands and teeth good at distance; undercroft flat, little dressing"
+  },
+  {
+   "render": 5,
+   "score": 62,
+   "says": "the back is a blank ashlar box"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "left eye mound and brow of the stone head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "snout top with scale carving",
+   "wrong": [],
+   "small": [
+    "smooth lumpy outline, scales are a printed pattern"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "far shore, ferns and a fallen block",
+   "wrong": [
+    "fallen slab sits tilted on fern leaves with nothing under it"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "pillar, lower teeth, jaw side",
+   "wrong": [
+    "stone cap floats over its post: a strip of sky shows between cap and shaft"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "upper jaw, brazier, stair into mouth, turret, jars",
+   "wrong": [
+    "hanging weed under the upper jaw is a flat ragged card, cut like paper"
+   ],
+   "small": [
+    "bright white patch on the mouth ceiling with no visible lamp"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "turret, two posts with caps",
+   "wrong": [
+    "stone cap floats over its post: a strip of sky shows between cap and shaft (right-hand block)"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "carved quay edge, creepers, boat timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "landing with hanging moss and a boat below",
+   "wrong": [
+    "boat prow runs into the stonework under the landing"
+   ],
+   "small": [
+    "moss is thin wiry strings in flat sheets"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "front stair and balustrade",
+   "wrong": [],
+   "small": [
+    "balustrade is a plain smooth plank of stone, its lower block offset with a gap"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "front stair and balustrade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "top of the head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "snout tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "ruined pier and fallen blocks",
+   "wrong": [
+    "loose block at the top of the ruined tower hangs off the coping with nothing under it",
+    "fallen blocks jut out over the water with no support"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "head, jaws, tower behind, planted quay",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "snout, brazier, stair, turret, landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "boat, far bank, low ruin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "ruin edge with creeper",
+   "wrong": [],
+   "small": [
+    "creeper is identical leaf cards"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "water and reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "water and reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "water and reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "roof of the mouth, corner",
+   "wrong": [
+    "scale texture smeared and stretched on the roof of the mouth, with hard straight seams between planes"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "roof of the mouth",
+   "wrong": [
+    "scale texture smeared and stretched on the roof of the mouth, with hard straight seams between planes"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "roof of the mouth, corner",
+   "wrong": [
+    "scale texture smeared and stretched on the roof of the mouth, with hard straight seams between planes"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "roof of the mouth and tooth roots",
+   "wrong": [
+    "scale texture smeared and stretched on the roof of the mouth, with hard straight seams between planes",
+    "tooth roots are bare overlapping flat planes poking through each other"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "upper teeth from inside",
+   "wrong": [
+    "teeth are faceted flat slabs, like folded card, with knife edges and no root in the gum"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "jaw hinge wall and door",
+   "wrong": [
+    "door is a flat dark brown panel, no planks, frame ironwork or handle to be read"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "door and jaw hinge wall",
+   "wrong": [
+    "door is a flat dark brown panel, no planks or handle",
+    "the mouth is bare: no goods, seats, offerings or lamps where people would go in"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "upper teeth from inside",
+   "wrong": [
+    "teeth are faceted flat slabs, like folded card, with knife edges and no root in the gum"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "lower teeth, fern, paving",
+   "wrong": [
+    "lower teeth are flat-faced shards standing on the paving, one with an open sliver at its foot"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "scaled tongue floor",
+   "wrong": [
+    "tongue and floor are a flat repeated scale print"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "scaled floor and wall",
+   "wrong": [
+    "floor and wall are the same flat repeated scale print"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "lower teeth, ferns, paving edge",
+   "wrong": [
+    "lower teeth are plain faceted cones with blunt cut tips"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "snout tip and brow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "crown of the head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "posts on the landing",
+   "wrong": [],
+   "small": [
+    "posts stand alone with nothing between them"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "jaws, brazier, jars",
+   "wrong": [],
+   "small": [
+    "teeth read as flat triangles in profile"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "jaw hinge and rear tower",
+   "wrong": [
+    "plants at the foot of the wall are flat dark triangles"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "tower and far cliff",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "boat against the undercroft",
+   "wrong": [
+    "carved wall under the landing reads as a flat painted picture"
+   ],
+   "small": [
+    "boat has no mooring line"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "boat and carved quay band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "carved quay band",
+   "wrong": [],
+   "small": [
+    "glyph band is a repeated flat print"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "quay end and creeper",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "tower top and head crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "head crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "far bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "back of the head: a square ashlar tower",
+   "wrong": [
+    "the whole back is one blank stone block wall, no relief, opening or growth: reads as a box, not a crocodile head"
+   ],
+   "small": [
+    "stone texture is strongly blotched and repeats"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "side of jaws, landing with ferns and cask",
+   "wrong": [],
+   "small": [
+    "stand-in: ferns sit on paving"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "boat tip and low ruin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "water and reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "quay band and reflection",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "quay band and reflection",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "water and reflections",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Approach stair, water view from the study side, inside the mouth, the far side and the back show every face of the head and its landing."
+}

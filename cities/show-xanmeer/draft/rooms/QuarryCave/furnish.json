@@ -145,8 +145,8 @@
    },
    "why": "meal",
    "pose": [
-    8.639,
-    1.133,
+    8.701,
+    1.093,
     0.0,
     4.7124
    ],
@@ -182,26 +182,6 @@
     "King of the Murkmire.esp:19DFC9",
     "Skyrim.esm:07EBC2"
    ]
-  },
-  {
-   "id": "hang-2",
-   "piece": "drying frost mirriam",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.52,
-     0.7
-    ]
-   },
-   "why": "frost mirriam for the pot and for fevers, taken from the bunch",
-   "pose": [
-    4.755,
-    4.096,
-    2.061,
-    0.0
-   ],
-   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "night",
@@ -417,46 +397,6 @@
    "form": "King of the Murkmire.esp:08EADD"
   },
   {
-   "id": "herb-1",
-   "piece": "broad-leaved herb bunch",
-   "role": "dressing",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.3,
-     0.8
-    ]
-   },
-   "why": "for the pot",
-   "pose": [
-    2.842,
-    4.681,
-    2.399,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70CA"
-  },
-  {
-   "id": "herb-2",
-   "piece": "seed-head bunch",
-   "role": "dressing",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.36,
-     0.84
-    ]
-   },
-   "why": "next year's seed",
-   "pose": [
-    3.292,
-    4.916,
-    2.394,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70CB"
-  },
-  {
    "id": "mend-all",
    "role": "goods",
    "put": {
@@ -481,6 +421,42 @@
     "Skyrim.esm:0F2014",
     "Skyrim.esm:074A19"
    ]
+  },
+  {
+   "id": "lid",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.96
+   },
+   "why": "cloth scraps",
+   "pose": [
+    0.389,
+    0.267,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "stool-m",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.8
+   },
+   "why": "pulled up to the bench when a tool is mended",
+   "pose": [
+    8.124,
+    5.598,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
   }
  ],
  "left_free": [

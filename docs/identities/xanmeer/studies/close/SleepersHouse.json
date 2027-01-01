@@ -6,11 +6,11 @@
   "stair-street-13.jpg"
  ],
  "renders_sha": [
-  "8c4d51d250c8605b00c70733e017c6f3bc3bb5331fa834ff550cd5650124ebab",
-  "4570811f6debcce478c81b3c6747716da233a354af1e9581b971fba961558682"
+  "73eae84e327b34688f5eb18dde3de9bb70207fa301700689d5266264ae904a28",
+  "94976fe18ca8303ee90972e417dca8ea227e056ade2b235cfaa083f46eaa9b12"
  ],
  "whole": {
-  "says": "same room, frieze, beds and masonry at the same quality; study corners are fuller (chest, leaning tools, rows of jars) and its hanging things read as things",
+  "says": "stone, paint, ceiling and joinery equal the study; ours is emptier in the shelf corner, by the window wall and at the far end",
   "score": 93
  },
  "squares": [
@@ -24,9 +24,9 @@
     2.6
    ],
    "render": 1,
-   "there": "serpent frieze, cornice, coursed wall",
-   "says": "level in relief, tile and joints; neither is richer",
-   "score": 99
+   "there": "frieze, cornice, ashlar",
+   "says": "neither is richer: relief, joints and wear are the same",
+   "score": 100
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.2
    ],
    "render": 1,
-   "there": "hanging lantern, frieze, beam",
-   "says": "level in lantern and frieze; neither is richer",
-   "score": 99
+   "there": "lantern, frieze, beam",
+   "says": "neither is richer: frieze and beam match; lantern is a stand-in",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.2
    ],
    "render": 1,
-   "there": "plank ceiling, beam, frieze, hung bundles and basket",
-   "says": "ceiling and frieze level; hung food not counted",
-   "score": 97
+   "there": "plank ceiling, beam, frieze, hung bunches",
+   "says": "ceiling and frieze equal; hung food not counted",
+   "score": 98
   },
   {
    "square": "A4",
@@ -66,8 +66,8 @@
     3.2
    ],
    "render": 1,
-   "there": "ceiling, frieze corner, hung basket",
-   "says": "level in ceiling and frieze",
+   "there": "ceiling, frieze at the corner",
+   "says": "ceiling and frieze equal; hung fish and garlic not counted",
    "score": 98
   },
   {
@@ -80,9 +80,9 @@
     5.2
    ],
    "render": 1,
-   "there": "ashlar wall with a wooden rail running into a woven basket",
-   "says": "wall level; study has a fixed peg rail, ours a rail that ends in the side of a basket",
-   "score": 88
+   "there": "wooden rail with three cloths on ashlar",
+   "says": "wall and rail equal; cloaks and rope not counted",
+   "score": 96
   },
   {
    "square": "B2",
@@ -94,8 +94,8 @@
     7
    ],
    "render": 1,
-   "there": "lamp niche, rope and tool rail, bed on plinth",
-   "says": "level: niche, plinth and bed frame as well made",
+   "there": "lamp niche, tool rail, pallet on plinth",
+   "says": "niche and plinth equal; bedding and tool board not counted",
    "score": 98
   },
   {
@@ -108,9 +108,9 @@
     7.1
    ],
    "render": 1,
-   "there": "niches, bed, barrel, shelves with pots, hearth",
-   "says": "study shelves are packed in close rows and baskets and jars stand below; ours are sparse with an empty wall foot",
-   "score": 91
+   "there": "niches, shelves with pots, jar, hearth",
+   "says": "study is fuller: a barrel and stores stand in the corner by the shelves where ours has one jar; stonework equal",
+   "score": 90
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.2
    ],
    "render": 1,
-   "there": "woven hanging, basket, window and shutter on side wall",
-   "says": "study corner has a banded chest, leaning hammers and a solid deep shutter; ours shutter is a thin jumble and the corner emptier",
-   "score": 85
+   "there": "woven panel, shutters, apple crate, poles",
+   "says": "study has hammers leaning at the wall and a fuller corner; ours is a crate and loose poles",
+   "score": 89
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.8
    ],
    "render": 1,
-   "there": "bed on timber frame on an inlaid plinth",
-   "says": "level; bedding not counted",
-   "score": 98
+   "there": "inlaid plinth and timber bed frame",
+   "says": "plinth and frame equal; blanket and mat not counted",
+   "score": 97
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.3
    ],
    "render": 1,
-   "there": "plinth with inlay band, mat, flagstones",
-   "says": "level in stone and inlay; study mats have a fringe",
-   "score": 98
+   "there": "plinth end, mat, broken flags",
+   "says": "neither is richer: inlay and flag joints match",
+   "score": 99
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.3
    ],
    "render": 1,
-   "there": "stool, hearth kerb, table legs, flagstones",
-   "says": "level in stone and timber; neither is richer",
-   "score": 98
+   "there": "stool, table legs, kerb, flags",
+   "says": "neither is richer: same joinery and floor",
+   "score": 100
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "table against the wall with wares",
-   "says": "level; table and wares not counted",
-   "score": 98
+   "there": "slatted table with turned legs and wares",
+   "says": "table equal; wares not counted",
+   "score": 99
   }
  ],
- "whole_sha": "32c233fcb489c102df21cb6ae1c279cfd45b96334d5b6f2472128f8a7c387307"
+ "whole_sha": "e14787a639b5e7584c4b9ba215463b10e8c33ea1551f666fde8f07c63a5fdcd4"
 }

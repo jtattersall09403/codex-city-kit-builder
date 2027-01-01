@@ -37,20 +37,28 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
     for i in range(int(11*spill*L/7)):                          # what came out of it
         far = R.random()**1.3; s = R.uniform(.45, 1.15)*(1-.35*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.16*s, (.62-far*1.7)*h*.30) if y > -b else -.18*s
         A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.7, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.42, .72)), A, .05, '', R=R, rough=.30); hull(m, q)
+    for s, e in ((0, mid-edge(-1, h)+.10), (mid+edge(1, h)-.10, L)):
+        if e-s > .15: m.quad('XanFlag', (s, .25, h-.030), (e, .25, h-.030), (e, 2.05, h-.030), (s, 2.05, h-.030), None, .9)
+    x = mid-half*1.02
+    while x < mid+half:                                         # the bed that was under the next step, hanging where its stones have not gone yet
+        w = R.uniform(.35, .85); D = R.uniform(.55, 1.05); block(m, (x+w/2, 2.05-D/2+.12, h-.46-.10*R.random()), (w*1.02, D, .50), rot(R.uniform(-.1, .1), R.uniform(-.10, .03), R.uniform(-.05, .05)), .05, 'k', SLAB if R.random() < .6 else 'XanRock', R.uniform(.55, .85), R, .34); x += w
     for s, e in ((0, mid-edge(-1, h/2)), (mid+edge(1, h/2), L)):
         if e-s > .3: hull(m, [(x, y, z) for x in (s, e) for y, z in ((-b, 0), (.9, 0), (-.05, h), (.9, h))])
     hull(m, [(mid-half, .25, 0), (mid+half, .25, 0), (mid-half, deep*.9, h*.95), (mid+half, deep*.9, h*.95), (mid-half, deep+.6, 0), (mid+half, deep+.6, 0)]); return weather(m)
 
 
 def grit(w=3., d=2., n=70, seed=1):
-    """What the fall of great stones leaves on a floor: chips from a thumb's to a fist's size, thick near the middle, a few larger. No solid: a foot does not feel it."""
-    m = Mesh(); R = random.Random(f'grit{w}{d}{n}{seed}')
+    """What the fall of great stones leaves on a floor: chips from a thumb's to a fist's size, thick near the middle, a few larger, their edges blunt with age. No solid: a foot does not feel it."""
+    from lite.hearth import lump
+    m = Mesh(); g = np.random.default_rng([seed, int(w*10), n]); R = random.Random(f'grit{w}{d}{n}{seed}')
     for i in range(n):
-        r = R.random()**.75; a = R.uniform(0, 6.283); s = .035+.13*R.random()**3; p = np.array((r*w/2*math.cos(a), r*d/2*math.sin(a), 0)); k = R.choice((4, 5, 6)); T = [R.uniform(-.35, .35)+j*math.tau/k for j in range(k)]; Q = [p+(s*R.uniform(.7, 1.2)*math.cos(t), s*R.uniform(.7, 1.2)*math.sin(t), -.005) for t in T]; U_ = [p+(q-p)*R.uniform(.55, 1.05)+(0, 0, s*R.uniform(.22, .85)) for q in Q]; c = R.uniform(.55, 1.1); mat = SLAB if R.random() < .7 else 'XanRock'
-        for j in range(k): m.quad(mat, Q[j], Q[(j+1) % k], U_[(j+1) % k], U_[j], None, c*.8)
-        o = sum(U_)/k+np.array((R.uniform(-.3, .3)*s, R.uniform(-.3, .3)*s, -.04*s))
-        for j in range(k): m.tris(mat, [U_[j], U_[(j+1) % k], o], [(v[0]/4, v[1]/4) for v in (U_[j], U_[(j+1) % k], o)], c)
+        r = R.random()**.75; a = R.uniform(0, 6.283); s = .022+.085*R.random()**3; lump(m, np.array((r*w/2*math.cos(a), r*d/2*math.sin(a), s*.22)), (s*R.uniform(.9, 1.5), s*R.uniform(.7, 1.), s*R.uniform(.5, .8)), SLAB if R.random() < .7 else 'XanRock', None, g, R.uniform(.50, 1.), 5 if s < .05 else 7)
     return m
+
+
+def fallen(size=.9, seed=1):
+    """One block that fell: laid by `Place.heap`, each on what lies under it."""
+    m = Mesh(); R = random.Random(f'fallen{size}{seed}'); s = size*R.uniform(.75, 1.05); hull(m, block(m, (0, 0, -.16*s), (s*R.uniform(.9, 1.7), s*R.uniform(.6, 1.), s*R.uniform(.42, .70)), rot(0, R.uniform(-.28, .28), R.uniform(-.22, .22)), .045*s, '', R=R, rough=.34, tone=R.uniform(.78, 1.04))); return weather(m)
 
 
 def tumble(w=2.6, d=2., n=9, seed=1, big=.9):
@@ -58,7 +66,7 @@ def tumble(w=2.6, d=2., n=9, seed=1, big=.9):
     m = Mesh(); R = random.Random(f'tumble{w}{d}{n}{seed}')
     for i in range(n):
         s = big*R.uniform(.45, 1.); r = R.random()**.7; a = R.uniform(0, 6.28); z = max(-.15*s, (.55-r)*big*1.0) if i > n//3 else -.12*s
-        hull(m, block(m, (r*w/2*math.cos(a), r*d/2*math.sin(a), z), (s*R.uniform(.65, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.38, .75)), rot(R.uniform(0, 6.3), R.uniform(-.45, .45), R.uniform(-.35, .35)), .085*s, '', R=R, rough=.38, tone=R.uniform(.78, 1.05)))
+        hull(m, block(m, (r*w/2*math.cos(a), r*d/2*math.sin(a), z), (s*R.uniform(.65, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.38, .75)), rot(R.uniform(0, 6.3), R.uniform(-.45, .45), R.uniform(-.35, .35)), .038*s, '', R=R, rough=.46, tone=R.uniform(.78, 1.05)))
     return weather(m)
 
 
@@ -99,17 +107,16 @@ def tube(m, path, r0, r1, col=(.62, .50, .36), sides=6, mat='XanRock', seed=0):
     q = V[1, 1]-V[0, 0]; flip = np.dot(np.cross(V[0, 1]-V[0, 0], V[1, 0]-V[0, 0]), V[0, 0]-P[0]) < 0; m.grid(mat, V, UV, np.broadcast_to(shade, V.shape), flip=flip)
 
 
-def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, seed=1):
+def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10, seed=1):
     """trunk: the roots of a fig that has taken hold on a step: buttresses leave its bole, run to the step's edge, come over it and go down the face with all their forks, into the joints and into the ground at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there.
-    Without it: a great root that came through a roof and grips a wall `h` high at y 0 all the way down, its foot run out over the floor towards -y. thick: how stout it is; seed: another way it took. foot=False: it ends in the wall, where people need the floor."""
+    Without it: a great root that came through a roof and grips a wall `h` high at y 0 all the way down, its foot run out over the floor towards -y. thick: how stout it is; seed: another way it took. foot=False: it ends in the wall, where people need the floor. near=False: for what is only seen from across a pool, at half the cost. over: how far it comes across the wall's head first."""
     m = Mesh(); R = random.Random(f'roots{h}{wide}{trunk}{seed}'); S = look.BARK; F = grown.wall((0, 0, 0), (1, 0, 0), (0, -1, 0)); col = (1., .97, .90)
     if trunk:
-        land = lambda x, y: h if y > .02 else max(0., h+(y-.02)*h/.16)
-        grown.spread(m, (0, .7, h), S, r=.30*thick, n=9, long=1.5, ground=land, trunk=.24, seed=seed, col=col, moss=.2); n = max(4, round(wide/.72))
+        grown.spread(m, (0, .7, h), S, r=.20*thick, n=10, long=.95, ground=lambda x, y: h, trunk=.17, seed=seed, col=col, moss=.2); n = max(4, round(wide/.72))
         for i in range(n): x = wide*((i+.5)/n-.5)+R.uniform(-.12, .12); near = 1-abs(x)/(wide/2)*.6; grown.grip(m, F, (x, h-.02), S, r=(.055+.075*near)*thick, long=h*R.uniform(.95, 1.25), way=(.5*x/wide, -1), pull=(.15*x/wide, -1), seed=seed*17+i, forks=3, wander=.34, grip=.62, col=col, moss=.25, bounds=(-wide/2-.3, wide/2+.3, -.05, h+.1), head=.55+.25*near)
         m.solid((0, .7, h+1.), (.7, .7, 2.1))
     else:
-        for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick, long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.42, grip=.45, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=.10)
+        for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick, long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.42, grip=.45, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=over, near=near, hair=near)
         if foot: grown.spread(m, (R.uniform(-.1, .1), -.10, .02), S, r=.11*thick, n=4, long=min(1.3, wide*.45), ground=lambda x, y: 0., trunk=.08, seed=seed+3, col=col, facing=(-math.pi/2, 1.25))
         grown.hang(m, [(x, -.06, h-.05-R.uniform(0, .3)) for x in np.linspace(-wide*.32, wide*.32, 9)], S, long=.55, seed=seed, out=(0, -1, 0))
     return m
@@ -151,4 +158,4 @@ def claw(h=3.7, lean=1.35, r=.46, seed=1):
     return weather(m, damp=.8, green=.35)
 
 
-PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw, grit, ragged)}
+PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw, grit, ragged, fallen)}

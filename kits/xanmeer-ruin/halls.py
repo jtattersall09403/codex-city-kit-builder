@@ -19,7 +19,7 @@ def vault(L=4*U, span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', 
             n = max(1, round(L/1.9))
             for j in range(n):
                 x0, x1 = L*j/n, L*(j+1)/n; o = R.random(); q = [(x0, Y(a), z), (x1, Y(a), z), (x1, Y(b), z), (x0, Y(b), z)]; q = q if side else q[::-1]; q = q if np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[2] < 0 else q[::-1]; m.quad(mat, *q, None, t*.72)
-            course(m, *(((L, b), (0, b)) if side == 0 else ((0, Y(b)), (L, Y(b)))), z-.02, min(.46, up*.68), .05, .42, R, 1.05, .06, 'k', .045, gone=.0, rough=.42, tone=t*np.array((1., .97, .88)))
+            course(m, *(((L, b), (0, b)) if side == 0 else ((0, Y(b)), (L, Y(b)))), z-.02, min(.46, up*.68), .05, .42, R, 1.05, .055, 'k', .020, gone=.0, rough=.20, tone=t*np.array((1., .97, .88)))
             f0 = z-.02; e = .03; q = [(0, Y(b-e), f0), (L, Y(b-e), f0), (L, Y(b-e), z+up+.02), (0, Y(b-e), z+up+.02)]; g = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[1]; m.quad(mat, *(q if g*(1 if side == 0 else -1) > 0 else q[::-1]), None, t*.84)
     z = spring+rise; c = cuts(R, L, 1.4)
     if open_:                                  # the edge of the hole, broken: stones that still hang on, and what is left of the slab that shut it
@@ -87,7 +87,9 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
         for i in range(4): A = i*math.pi/2; e = (hole/2+.16); v = np.array([math.cos(A), math.sin(A)])*e; block(m, (*(c+v), -.05), (.30, hole+(.62 if i % 2 == 0 else .02), .14), rot(A), .02, 'd', R=R)       # the raised rim
     if state == 'hung':                                        # by two bronze straps on the edge it was hinged to, and a chain that caught it
         from lite import craft
-        for s in (-1, 1): block(m, (w/2+hole/2-.02, d/2+s*hole*.30, -thick-.42), (.26, .07, thick+.52), None, .012, '', 'XanMetal', .30, R); craft.chain(m, craft.sag((w/2-hole/2-.255, d/2+s*hole*.42, -thick-.20), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014); craft.lashing(m, (w/2+hole/2-.16, d/2+s*hole*.30, -thick-.30), (0, 0, 1), .30, .16, 4, .018, look.REED, col=.7)
+        for s in (-1, 1): block(m, (w/2+hole/2-.02, d/2+s*hole*.30, -thick-.42), (.26, .07, thick+.52), None, .012, '', 'XanMetal', .30, R); craft.chain(m, craft.sag((w/2-hole/2-.255, d/2+s*hole*.42, -thick-.20), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014)
+        for s in (-1, 1):                                       # what bears it: a chain at each strap, from a ring under the floor to a ring in the slab's face
+            for g in (-1, 1): X = w/2+hole/2-.12+g*.19; craft.chain(m, [(X, d/2+s*hole*.30, -thick+.02), (X, d/2+s*hole*.30+.01, -thick-.55)], look.BRONZE, 'bar', .17, .026); block(m, (X, d/2+s*hole*.30, -thick-.62), (.07, .15, .15), None, .012, '', 'XanMetal', .5, R); block(m, (X, d/2+s*hole*.30, -thick-.05), (.16, .16, .05), None, .010, '', 'XanMetal', .5, R)
     if state == 'hung':
         for s in (-1, 1): block(m, (w/2-hole/2-.245, d/2+s*hole*.42, -thick-.27), (.03, .16, .15), None, .008, '', 'XanMetal', .42, R)      # the plate on the beam that the chain is made fast to
         for s in (-1, 1):

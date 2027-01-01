@@ -122,7 +122,7 @@ def outdoors():
     for x, y, zz, q in ((-10.4*U, RIVER+2.2, Q, 1), (-7.0*U, RIVER+2.0, Q, 3), (9.7*U, Y1-1.6, Q, 2)): P.put(outside.blocks, (x, y, zz), .15*q, nx=2, ny=1, nz=2, seed=q+4)
     for x, y, a_, q in ((-5.0*U, RIVER+3.4, .5, 1), (-8.3*U, RIVER+4.6, 1.2, 2)): P.put(relics.sledge, (x, y, Q), a_, load=q == 1, seed=q)
     for x, y, q in ((-8.6*U, RIVER+3.4, 1), (-6.0*U, RIVER+2.6, 2)): P.put(ruins.grit, (x, y, Q), q, w=3.4, d=2.2, n=60, seed=q)
-    for x, y, zz in ((-18.5, Y1-.62, Q), (-6.0, RIVER+.62, Q), (3.7, Y1-.62, Q), (15.2, RIVER+.62, Q), (-11.55, Y1+4.7, z), (-1.9, Y1+5.75, z), (13.6, Y1+5.75, z), (14.9, Y3+.6, z3)):
+    for x, y, zz in ((-18.5, Y1-.62, Q), (-6.0, RIVER+.62, Q), (3.7, Y1-.62, Q), (15.2, RIVER+.62, Q), (-1.9, Y1+5.75, z), (13.6, Y1+5.75, z), (14.9, Y3+.6, z3)):
         P.put(outside.lamp, (x, y, zz), 0.)
     P.open = [dict(id=i, name=t, use=k, **{'for': f}, holder='the hamlet', outline=[(a, b), (c, b), (c, d), (a, d)], ground=zz, ways_in=[{'at': (a+1, b, zz), 'from': 'the street', 'main': True}], ways=[dict(line=[(a+1, b-1.2, zz), (c-1, b-1.2, zz)], wide=1.6, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(a, b-2, zz+1.6), target=((a+c)/2, d, zz+1.))]) for i, t, k, f, a, b, c, d, zz in (('BoatStore', 'The boat store', 'market', 'river fish, herbs and passage', WF[1]+.5, Y1+.65, W-.5, Y1+4.9, Q), ('CookRow', "The cooks' row", 'court', 'the hamlet cooks and eats here', -11*U+.5, Y2+.65, -3.6*U-.5, Y2+4.9, z), ('Quay', 'The quay', 'quay', 'boats and cut stone', -W, RIVER+.5, W, Y1-.4, Q), ('MiddleStreet', 'The middle street', 'street', 'the way between the rows', -W, Y1+5.5, W, Y2-.3, z), ('ShrineCourt', "The spring's court", 'shrine', 'the spring, and the fire over it', -W, Y3, W, Y3+12, z3))]
     for i, (x, y, zz, w_, dye) in enumerate(((-8.3*U, Y1, Q, 1.3, 'jade'), (-7.2*U, Y1, Q, 1.1, 'red'), (-.2*U, Y1, Q, 1.2, 'straw'), (.7*U, Y1, Q, 1.0, 'red'), (8.6*U, Y1, Q, 1.3, 'jade'), (-6.8*U, Y2, z, 1.2, 'red'), (-5.9*U, Y2, z, 1.1, 'straw'), (.2*U, Y2, z, 1.2, 'jade'), (-8.4*U, Y3, z3, 1.3, 'red'))): P.put(outside.drape, (x, y, zz+S-.22), 0., w=w_, dye=dye, seed=1+i % 3, front=(.62, .8, .5)[i % 3])
@@ -148,7 +148,6 @@ def room(name, mods, doors, windows=(), east=(), seed=1, **walls):
     P.chamber(name, L, d, h, 'sleeper', at=(0, 0), seed=seed, band='wave', beams=2, s=dict(doors=tuple((f(t),) for t in doors), windows=tuple((f(t), z, w, hh) for t, z, w, hh in windows)), e=dict(windows=tuple((round(d-(t*3*U-.4), 3), z, w, hh) for t, z, w, hh in east)), **walls)
     P.zone('A', (0, 0, 0), (L, d), h); P.L, P.d, P.h = L, d, h
     P.info = dict(by='the Stone-Sleepers', kind='home', dark='', windows=[dict(at=[round(L-f(t), 3), 0., z+hh/2], yaw=0., size=[w, hh]) for t, z, w, hh in windows]+[dict(at=[L, round(t*3*U-.4, 3), z+hh/2], yaw=round(math.pi/2, 4), size=[w, hh]) for t, z, w, hh in east])
-    for v in doors: P.put(outside.paving, (L-f(v)-.80, -.52, -.004), 0., w=1.6, d=.56, seed=3)      # the sill a door stands over
     for w in P.info['windows']: a = w['yaw']; P.lights.append(dict(kind='daylight', at=[round(w['at'][0]-(.5 if a else 0), 3), round(w['at'][1]+(0 if a else .5), 3), w['at'][2]], radius=5.5, strength=1.3, colour=[1., .82, .56], shadow=False, fixture='a window of horn', watts=110, size=.35))
     return P, L-f(doors[0])
 

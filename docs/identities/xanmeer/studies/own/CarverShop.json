@@ -4,122 +4,109 @@
   "stair-street-12.jpg"
  ],
  "renders_sha": [
-  "351231bdc3fdf16971f3eea957077d9461796e21fd5349b12056e33f95f85f85",
-  "f6802f1e64bc73c955ddcfc0cf2c7a5a28b66d8d073777609d0ddd90b5c8b046"
+  "5ca84dedc5501101ba86dd8a573678fb9d1fb26bffe754bc079bc4bbd04f37c7",
+  "59b0cf26f79688c299a64fe5022d9abfde3e3da8a140eaa8bf7c24bb1b4baffb"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "rich counter, carving and shelves; tools are thin sticks, hearth has no fire bed, serpent stone is striped, goods by the right wall are faceted"
+   "score": 92,
+   "says": "carving, frieze, ashlar and counter equal; bench without tools, hearth floor bare, right wall emptier than the study"
   },
   {
    "render": 2,
-   "score": 76,
-   "says": "counter back and left end are bare, few goods, a pale disc on sticks fills the corner; thinner than the study"
+   "score": 85,
+   "says": "same surfaces; the back corner is thin: bare blocks, flat cloths, open floor"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "frieze, string course, wall, hung bundle, tool rail end",
+   "shows": "serpent frieze, hung bunch, top of tool rail",
    "wrong": [],
    "small": [
-    "stand-in: hung herbs are stiff flat olive slats",
-    "bare pointed cord ends hang below the bundle"
+    "stand-in: hung bunches are flat yellow blades standing off their cords, cords end in square loops"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "frieze, ceiling, beam, cord with a knot, tool rail",
+   "shows": "frieze, ceiling, hung bunch on a cord",
    "wrong": [],
    "small": [
-    "stand-in: hung herbs are stiff flat olive slats",
-    "a long cord hangs down with nothing on it"
+    "stand-in: hung bunches are flat yellow blades standing off their cords, cords end in square loops"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "hanging lantern from a rope block, frieze, beam",
+   "shows": "hanging lantern on rope and hook, frieze",
    "wrong": [],
-   "small": [
-    "stand-in: lantern rope is a flat striped loop that barely meets the hook"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "frieze, ceiling, wall, hung bundle",
+   "shows": "frieze, ceiling rods, hung bunch",
    "wrong": [],
    "small": [
-    "stand-in: hung herbs are stiff flat olive slats"
+    "stand-in: hung bunches are flat yellow blades standing off their cords, cords end in square loops"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "window stone surround and wall with tool ends",
+   "shows": "stone window surround and ashlar, tool handles",
    "wrong": [],
    "small": [
-    "tools on the rail end in thin plain sticks",
-    "jamb stands visibly out of true"
+    "surround jamb leans and does not sit square on lintel and sill"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "carved serpent head, woven hanging, rope, shelf end",
-   "wrong": [
-    "tools on the pegged rail are thin flat sticks with no heads or grips a player can tell apart",
-    "a pale double-knobbed white lump on the counter end reads as nothing"
-   ],
+   "shows": "tool rail, woven hanging, carved serpent head, shelves",
+   "wrong": [],
    "small": [
-    "serpent stone carries a striped corrugated grain"
+    "saw on the rail reads as a flat strip of bark",
+    "stand-in: cream bone-shaped things on counter and shelf read as dog bones"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "counter with lanterns and cups, two shelf stacks",
+   "shows": "shelves of pots, counter with lanterns and wares, crates",
    "wrong": [],
-   "small": [
-    "stand-in: wares are plain smooth bodies"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "two stone shelves with carved figures on a coursed wall",
+   "shows": "two stone shelves of figurines, crates of grain",
    "wrong": [],
-   "small": [
-    "carved turtles and heads are small and chalk white"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "hearth blocks, pan, rail, lidded basket",
+   "shows": "hearth between stone posts, pan, basket, wooden pole across",
    "wrong": [
-    "the hearth has no logs, ash or embers, only a glow on a bare floor",
-    "the pan hangs over the hearth with nothing holding it"
+    "the pole across the hearth hangs over the fire with no visible seat at either end"
    ],
    "small": [
-    "a long pole runs across the hearth front with no clear use",
-    "stand-in: pan is a flat faceted dish"
+    "hearth floor is bare and smooth: no ash, ember bed or fuel under the pan",
+    "stand-in: pan is a plain tilted disc"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "carved block on a bench with stone chips and mat",
-   "wrong": [
-    "the bench top and carved block are covered in regular stripes, like corrugated sheet, not stone"
-   ],
+   "shows": "carved head on stone bench, stone chips, mat",
+   "wrong": [],
    "small": [
-    "chips are large flat shards"
+    "no chisel or mallet on the bench",
+    "stand-in: chips are large smooth grey polyhedra"
    ]
   },
   {
@@ -132,38 +119,35 @@
   {
    "render": 1,
    "square": "C4",
-   "shows": "floor, mat, crate, baskets of leaves and fruit",
-   "wrong": [
-    "goods in the baskets are flat triangle leaves and faceted lumps",
-    "the big woven case at the right has a smeared stretched surface"
-   ],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A1",
-   "shows": "corner of frieze, cornice and ceiling beams by the doorway",
+   "shows": "flagged floor, mat, grain baskets",
    "wrong": [],
    "small": [
-    "pale blank stone block by the window reads smooth"
+    "basket handles pass into the neighbouring baskets",
+    "wide open floor"
    ]
   },
   {
    "render": 2,
+   "square": "A1",
+   "shows": "side wall, stepped cornice and frieze over the door, beams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
    "square": "A2",
-   "shows": "hung bundles below the ceiling, frieze",
+   "shows": "ceiling beams, hung bunches, frieze",
    "wrong": [],
    "small": [
-    "stand-in: hung herbs are stiff flat olive slats",
-    "stand-in: hung bundles: slats float apart from their cords, and the cords are stiff rectangular loops"
+    "stand-in: hung bunches are flat yellow blades standing off their cords, cords end in square loops"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "hanging lantern, frieze",
+   "shows": "lantern under the ceiling, frieze",
    "wrong": [
-    "the big lantern hangs in the air with nothing above its ring"
+    "the lantern hangs from nothing: its ring ends in the air below the ceiling, no cord or hook (seen in render 2)"
    ],
    "small": []
   },
@@ -177,81 +161,72 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "doorway jamb and side wall",
+   "shows": "side wall and door jamb",
    "wrong": [],
-   "small": [
-    "near wall stone looks stretched with wavy painted-looking joints"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "disc on a stick frame, tool rail with rings, stacked blocks, counter end",
-   "wrong": [],
+   "shows": "round grinding disc, tool rail with cloths, two stacked stone blocks",
+   "wrong": [
+    "two bare square stone blocks stacked in the corner, plain placeholder cubes with no use"
+   ],
    "small": [
-    "stand-in: grindstone is a flat pale disc on two sticks that run into the floor",
-    "two bare stacked blocks"
+    "hung cloths are flat stiff rectangles",
+    "stand-in: grindstone is a thin pale disc like a table top"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "counter back, wall niche, tool rail, hanging",
-   "wrong": [
-    "a pale bone-shaped white lump on the counter reads as nothing"
-   ],
+   "shows": "niche, tool rail, counter wares, weaving",
+   "wrong": [],
    "small": [
-    "niche holds one tiny figure"
+    "stand-in: cream bone-shaped thing on the counter"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "stone shelves with jars",
-   "wrong": [
-    "another pale bone-shaped lump on the middle shelf reads as nothing"
-   ],
-   "small": [
-    "stand-in: jars are plain bodies",
-    "shelves thinly stocked"
-   ]
+   "shows": "stone shelves with jars and pots",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "wall foot, basket of fruit, doorway floor",
-   "wrong": [
-    "a black slot gapes in the floor at the foot of the door jamb"
-   ],
+   "shows": "wall foot and grain baskets",
+   "wrong": [],
    "small": [
-    "fruit are faceted lumps"
+    "basket handles run into the next basket"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "mat, counter leg, floor",
+   "shows": "mat, flags, counter leg",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "back of the counter with an empty shelf",
-   "wrong": [
-    "the counter back shelf is wholly empty where a carver would keep tools and stock"
-   ],
+   "shows": "under-counter shelf with wares, floor",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "basket, low shelf with cup and tray, mat",
-   "wrong": [],
+   "shows": "banded chest under a wall shelf with candle",
+   "wrong": [
+    "the lowest wall shelf and its corbel pass through the chest lid; the lid could not open"
+   ],
    "small": [
-    "shelf carries only a cup and a tray"
+    "stand-in: chest hoops stand above the lid"
    ]
   }
  ],
- "enough": "Two views from opposite corners show all four walls, the counter both sides, hearth, bench, shelves and ceiling large."
+ "enough": "Two opposite views of the one room show all four walls, ceiling, floor, counter both sides, hearth and shelves large."
 }

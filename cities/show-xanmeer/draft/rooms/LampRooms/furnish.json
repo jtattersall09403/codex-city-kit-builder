@@ -303,21 +303,6 @@
    "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
-   "id": "bench-goods",
-   "role": "goods",
-   "put": {
-    "on": "seat-1"
-   },
-   "goods": "household",
-   "owner": "the smugglers",
-   "amount": "few",
-   "why": "a boot and a flute",
-   "items": [
-    "Skyrim.esm:016FFF",
-    "King of the Murkmire.esp:098ECC"
-   ]
-  },
-  {
    "id": "niche-1-goods",
    "role": "goods",
    "put": {
@@ -336,36 +321,6 @@
    ]
   },
   {
-   "id": "niche-2-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-2"
-   },
-   "goods": "for sale",
-   "owner": "the smugglers",
-   "amount": "some",
-   "why": "a turtle of amber and a skull",
-   "items": [
-    "King of the Murkmire.esp:19DFC9",
-    "Skyrim.esm:0319E4"
-   ]
-  },
-  {
-   "id": "niche-4-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-4"
-   },
-   "goods": "household",
-   "owner": "the smugglers",
-   "amount": "few",
-   "why": "candles of resin",
-   "items": [
-    "King of the Murkmire.esp:080CB0",
-    "ArgonianLakeHouse.esl:000009"
-   ]
-  },
-  {
    "id": "niche-5-goods",
    "role": "goods",
    "put": {
@@ -379,21 +334,6 @@
     "ArgonianLakeHouse.esl:00000B",
     "ArgonianLakeHouse.esl:00000C",
     "Skyrim.esm:0B9BE0"
-   ]
-  },
-  {
-   "id": "niche-8-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-8"
-   },
-   "goods": "stores",
-   "owner": "the smugglers",
-   "amount": "some",
-   "why": "dye for silk",
-   "items": [
-    "Dwarfsphere.esp:501865",
-    "Dwarfsphere.esp:501866"
    ]
   },
   {
@@ -651,58 +591,6 @@
    ]
   },
   {
-   "id": "niche-3-all",
-   "role": "goods",
-   "put": {
-    "on": "niche-3"
-   },
-   "goods": "stores",
-   "owner": "the smugglers",
-   "amount": "full",
-   "why": "lamp oil and a wick",
-   "items": [
-    "Skyrim.esm:0F2014",
-    "_ResourcePack.esl:000118",
-    "Skyrim.esm:098620",
-    "Skyrim.esm:0B9BE0"
-   ]
-  },
-  {
-   "id": "niche-6-all",
-   "role": "goods",
-   "put": {
-    "on": "niche-6"
-   },
-   "goods": "stores",
-   "owner": "the smugglers",
-   "amount": "full",
-   "why": "whose bed it is: a flute, a cup, a shell",
-   "items": [
-    "King of the Murkmire.esp:098ECC",
-    "Skyrim.esm:098620",
-    "King of the Murkmire.esp:0B7A9B",
-    "Skyrim.esm:0F2012"
-   ]
-  },
-  {
-   "id": "niche-9-all",
-   "role": "goods",
-   "put": {
-    "on": "niche-9"
-   },
-   "goods": "stores",
-   "owner": "the smugglers",
-   "amount": "full",
-   "why": "dye and resin",
-   "items": [
-    "King of the Murkmire.esp:0A3261",
-    "Dwarfsphere.esp:501865",
-    "Dwarfsphere.esp:501866",
-    "Skyrim.esm:098620",
-    "_ResourcePack.esl:000118"
-   ]
-  },
-  {
    "id": "niche-10-all",
    "role": "goods",
    "put": {
@@ -723,6 +611,60 @@
    ]
   },
   {
+   "id": "niche-3-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-3"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "lamp oil and a wick",
+   "items": [
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0",
+    "ArgonianLakeHouse.esl:00000B",
+    "Dwarfsphere.esp:501865"
+   ]
+  },
+  {
+   "id": "niche-6-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-6"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "whose bed it is: a cup, a shell, a light",
+   "items": [
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0F2014"
+   ]
+  },
+  {
+   "id": "niche-9-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-9"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "dye and lamp oil",
+   "items": [
+    "Dwarfsphere.esp:501865",
+    "Dwarfsphere.esp:501866",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0F2014",
+    "Dwarfsphere.esp:50186A",
+    "King of the Murkmire.esp:0F7A99"
+   ]
+  },
+  {
    "id": "niche-11-all",
    "role": "goods",
    "put": {
@@ -734,9 +676,80 @@
    "why": "candles and string",
    "items": [
     "Skyrim.esm:0B9BE0",
-    "_ResourcePack.esl:000118",
-    "Skyrim.esm:0318FA",
+    "Skyrim.esm:0B9BDC",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0F2014",
+    "Journey to Baan Malur.esp:0A91A4"
+   ]
+  },
+  {
+   "id": "niche-2-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-2"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "a turtle of amber and a skull cup",
+   "items": [
+    "King of the Murkmire.esp:0F7AE7",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0B7A9B",
     "Skyrim.esm:0B9BE0"
+   ]
+  },
+  {
+   "id": "niche-4-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-4"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "candles of resin",
+   "items": [
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0F2014",
+    "King of the Murkmire.esp:0A3262",
+    "ArgonianLakeHouse.esl:00000B"
+   ]
+  },
+  {
+   "id": "niche-8-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-8"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "dye for silk",
+   "items": [
+    "Dwarfsphere.esp:501865",
+    "Dwarfsphere.esp:501866",
+    "Dwarfsphere.esp:50186A",
+    "Dwarfsphere.esp:50186B",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "seat-1-all",
+   "role": "goods",
+   "put": {
+    "on": "seat-1"
+   },
+   "goods": "household",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "a boot, a flute and a folded shirt",
+   "items": [
+    "Skyrim.esm:016FFF",
+    "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:03C9FE",
+    "Skyrim.esm:098620"
    ]
   }
  ],

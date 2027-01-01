@@ -57,7 +57,7 @@ def piece(f, kw, wet=None, tide=.35, dry=False):
 
 class Place:
     def __init__(self, name, water=None, sky=False):
-        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.waters = [], [], [], [], [], []; self.moving, self.falling = [], []; self.zones, self.uses, self.reserves, self.info, self.spots = [], [], [], {}, []; self.lived = False      # lived: a room with a fire kept in it, whose stone is dry
+        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.waters = [], [], [], [], [], []; self.moving, self.falling = [], []; self.zones, self.uses, self.reserves, self.info, self.spots = [], [], [], {}, []; self.sill = True; self.lived = False      # lived: a room with a fire kept in it, whose stone is dry
 
     def put(self, f, at=(0, 0, 0), yaw=0., fire=True, tag=None, dry=False, as_=None, role='top', **kw):
         """Stands a piece. Where the water of the place reaches it, it is the drowned one."""
@@ -101,7 +101,7 @@ class Place:
         """A door in a wall that looks along yaw (its front, -y, is the side it is seen from). Its leaf hangs in the wall."""
         c, s = math.cos(yaw), math.sin(yaw); out = np.array([s, -c]); w = outside.LEAF[0]; h = np.array(at[:2])-np.array([c, s])*w/2-out*.30
         self.doors.append(dict(slot=slot, base=base, kind=kind, leaves=1, at=[float(v) for v in at], yaw=yaw, says=says, clear=list(clear), hinge=[*np.round(h, 4).tolist(), at[2]+.02], arrival=[*np.round(np.array(at[:2])+out*arrival, 3).tolist(), at[2]], opens=opens))
-        k, _ = piece(outside.leaf, {}); self.refs.append((k, (*np.round(h, 4).tolist(), at[2]+.02), yaw+opens, 1., 'door:'+slot))
+        k, _ = piece(outside.leaf, {}); self.refs.append((k, (*np.round(h, 4).tolist(), at[2]+.02), yaw+opens, 1., 'door:'+slot)); self.put(outside.paving, (*(np.array(at[:2])-np.array([c, s])*.80-out*.55), at[2]-.006), yaw, w=1.6, d=.62, seed=3) if at[2] > -50 and self.sill else None
 
     @property
     def pieces(self): return {k: MADE[k] for k in {r[0] for r in self.refs}}
@@ -121,6 +121,16 @@ class Place:
         """How high the highest stone under (x, y) is: where a thing laid there comes to rest."""
         T = self.triangles(('XanLeaf', 'XanMoss', 'XanFibre')); a, b, c = T[:, 0], T[:, 1], T[:, 2]; d = (b[:, 1]-c[:, 1])*(a[:, 0]-c[:, 0])+(c[:, 0]-b[:, 0])*(a[:, 1]-c[:, 1]); ok = abs(d) > 1e-9; a, b, c, d = a[ok], b[ok], c[ok], d[ok]
         u = ((b[:, 1]-c[:, 1])*(x-c[:, 0])+(c[:, 0]-b[:, 0])*(y-c[:, 1]))/d; v = ((c[:, 1]-a[:, 1])*(x-c[:, 0])+(a[:, 0]-c[:, 0])*(y-c[:, 1]))/d; k = (u >= 0) & (v >= 0) & (u+v <= 1); z = u*a[:, 2]+v*b[:, 2]+(1-u-v)*c[:, 2]; z = z[k & (z < below)]; return float(z.max()) if len(z) else 0.
+
+    def heap(self, x, y, w, d, n, big=.9, seed=1, below=99.):
+        """Fallen blocks, each laid on what lies under it at that spot, the largest first: none hangs."""
+        r = np.random.default_rng(seed); under = self.triangles(('XanLeaf', 'XanMoss', 'XanFibre', 'XanRoot'))
+        def drop(px, py, T):
+            a, b, c = T[:, 0], T[:, 1], T[:, 2]; e = (b[:, 1]-c[:, 1])*(a[:, 0]-c[:, 0])+(c[:, 0]-b[:, 0])*(a[:, 1]-c[:, 1]); k = abs(e) > 1e-9; a, b, c, e = a[k], b[k], c[k], e[k]; u = ((b[:, 1]-c[:, 1])*(px-c[:, 0])+(c[:, 0]-b[:, 0])*(py-c[:, 1]))/e; v = ((c[:, 1]-a[:, 1])*(px-c[:, 0])+(a[:, 0]-c[:, 0])*(py-c[:, 1]))/e; k = (u >= 0) & (v >= 0) & (u+v <= 1); z = (u*a[:, 2]+v*b[:, 2]+(1-u-v)*c[:, 2])[k]; z = z[z < below]; return float(z.max()) if len(z) else None
+        for i in range(n):
+            s = big*(1.05-.6*i/max(n-1, 1)); a, q = r.uniform(0, math.tau), r.random()**.6; px, py = x+q*w/2*math.cos(a), y+q*d/2*math.sin(a); Z = [z for z in (drop(px+ox*s, py+oy*s, under) for ox, oy in ((0, 0), (.3, 0), (-.3, 0), (0, .25), (0, -.25))) if z is not None]
+            if len(Z) < 4: continue
+            self.put(ruins.fallen, (px, py, round(float(np.median(Z)), 3)), float(r.uniform(0, math.tau)), size=round(s, 2), seed=int(r.integers(1, 7))); k, at, yaw = self.refs[-1][:3]; c, s_ = math.cos(yaw), math.sin(yaw); M = np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1.]]); under = np.concatenate([under, *[row[0].reshape(-1, 3, 3) @ M.T+at for rows in MADE[k].parts.values() for row in rows]])
 
     def triangles(self, skip=()):
         T = []

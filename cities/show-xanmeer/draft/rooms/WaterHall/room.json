@@ -118,10 +118,10 @@
 {"id":"xanmeer/82a3834d7f92c876","mesh":"ARGXanRoots6D84","type":"STAT","slot":null,"position":[7.3152,11.7043,1.4],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/3c43011ca6f3b13b","mesh":"ARGXanRootsB520","type":"STAT","slot":null,"position":[-7.3152,4.7549,1.4],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/0e0337f17e9ac4ea","mesh":"ARGXanRoots6ECE","type":"STAT","slot":null,"position":[-4.572,7.4981,-2.2],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
-{"id":"xanmeer/bf6ff18878568948","mesh":"ARGXanRoots733F","type":"STAT","slot":null,"position":[4.572,6.1265,-2.2],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
-{"id":"xanmeer/8cd0ffa9286e0ab6","mesh":"ARGXanRoots5307","type":"STAT","slot":null,"position":[-4.572,11.9786,-2.2],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
-{"id":"xanmeer/91c6fa4d1b07216e","mesh":"ARGXanRoots3EDC","type":"STAT","slot":null,"position":[4.572,9.7841,-2.2],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
-{"id":"xanmeer/16c248500356b666","mesh":"ARGXanRoots4743","type":"STAT","slot":null,"position":[-4.572,14.8133,-2.2],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
+{"id":"xanmeer/22254b4fcb97ef91","mesh":"ARGXanRootsF24A","type":"STAT","slot":null,"position":[4.572,6.1265,-2.2],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
+{"id":"xanmeer/d97b6d1e87f3aa74","mesh":"ARGXanRoots4442","type":"STAT","slot":null,"position":[-4.572,11.9786,-2.2],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
+{"id":"xanmeer/3464d0e5edeb753a","mesh":"ARGXanRoots501A","type":"STAT","slot":null,"position":[4.572,9.7841,-2.2],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
+{"id":"xanmeer/3ab7a668dfcc88b3","mesh":"ARGXanRoots6077","type":"STAT","slot":null,"position":[-4.572,14.8133,-2.2],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/7bf9c2f8dc2041e0","mesh":"ARGXanRagged6B7F","type":"STAT","slot":null,"position":[-0.95,16.4592,10.5],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/9e42997cbaf739c7","mesh":"ARGXanRagged9E98","type":"STAT","slot":null,"position":[0.95,12.8016,10.5],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/771bc9fb3f666ffe","mesh":"ARGXanSiltD250","type":"STAT","slot":null,"position":[-4.572,4.9576,-2.2],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
@@ -159,4 +159,4 @@
 {"id":"xanmeer/aab007747c09ce26","mesh":"ARGXanVakkaE924","type":"STAT","slot":null,"position":[-7.5652,9.967,2.45],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/ab93197f71c2d69b","mesh":"ARGXanVakkaE924","type":"STAT","slot":null,"position":[7.5652,11.9786,2.45],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/d7f415c73b82f833","mesh":"ARGXanVakka4CE5","type":"STAT","slot":null,"position":[4.822,12.8016,-1.7],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WaterHall"},
-{"id":"xanmeer/544e4904d153d1cb","mesh":"ARGXanVakka4CE5","type":"STAT","slot":null,"position":[4.822,7.3152,-1.7],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WaterHall"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":190473,"draws":185,"placed":106,"models":87,"lights":9}}
+{"id":"xanmeer/544e4904d153d1cb","mesh":"ARGXanVakka4CE5","type":"STAT","slot":null,"position":[4.822,7.3152,-1.7],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WaterHall"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":161863,"draws":185,"placed":106,"models":87,"lights":9}}

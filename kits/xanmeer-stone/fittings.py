@@ -54,9 +54,8 @@ def hearth(w=1.35, seed=1, uprights=False):
     from lite import hearth as fire_
     r = w/2-s+.03; n_ = 7; X, Y = np.meshgrid(np.linspace(-r, r, n_), np.linspace(-r, r, n_)); m.grid('XanRock', np.stack([X, Y, .012+.010*np.random.default_rng(seed).random(X.shape)], -1), np.stack([X, Y], -1), .16)      # the bed under the ash, black
     fire_.fire(m, (0, 0, -.015), r*(.74 if w > 1.2 else .90), look.EMBER, look.WOOD, seed=seed, logs=5)
-    if uprights:                # two standing stones with a bar across them, sooted on the fire's side, for whatever hangs over it
+    if uprights:                # two standing stones sooted on the fire's side, for whatever hangs over it
         for g in (-1, 1): block(m, (g*(w/2-s*.42), .04, .05), (.22, .30, .58), rot(g*.10, .02*g), .045, 'd', R=R, rough=.22, tone=np.array([.66, .62, .58])*(1.05 if g > 0 else .95), taper=.12); m.solid((g*(w/2-s*.42), .04, .33), (.24, .32, .62))
-        craft.member(m, (-w/2-.02, .04, .665), (w/2+.02, .04, .665), .035, .035, look.BRONZE, 'bar')
     m.fire = ('hearth', (0, 0, .08), max(.85, w-2*s-.02)); return m
 
 

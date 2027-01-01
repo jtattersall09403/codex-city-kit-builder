@@ -6,12 +6,12 @@
   "idol-pit-11.jpg"
  ],
  "renders_sha": [
-  "0e6c06d07756bc5149e9f6dc0d1e8c22f7cd285f471fe9d17b2a7ff155dc3dff",
-  "9fb1324b24417b7fe9a24c02f0b8ffaa2d7619e847894704bc9c3c407cc237ae"
+  "be880cd009922fbdf01eb245cc9e9f484979dba9770369039f6f43dbb4fe9951",
+  "d3a93761941f76f933fec725b50f4856844237639859b179b4511208029ade0f"
  ],
  "whole": {
-  "says": "pillar, ceiling, wall and floor are as good or better; the study is far fuller and more lived in round every wall, ours has broad bare rock and thin shelves",
-  "score": 83
+  "score": 86,
+  "says": "pillar, floor, rock and plank ceiling are as good; the walls carry far less: thin shelves, wide bare rock, no carved figures, plain niches, less hung"
  },
  "squares": [
   {
@@ -20,27 +20,27 @@
    "ours": [
     0,
     0,
-    2.1,
+    2.8,
     5
    ],
-   "render": 1,
-   "there": "plank ceiling, joists, rough wall, a tool board",
-   "says": "ours richer in plank grain and rock relief; board not counted",
-   "score": 100
+   "render": 2,
+   "there": "plank ceiling, joists, rock wall, tool rail",
+   "says": "as deep or deeper in wood and rock; but a saw blade, rod and mallet hang on bare wall with no peg",
+   "score": 94
   },
   {
    "square": "A2",
    "shows": "Sooted ceiling with joists, rock wall, hanging garlic and onions, tools on rail",
    "ours": [
-    3.8,
+    3.6,
     0,
     7,
-    3.4
+    3.6
    ],
    "render": 1,
-   "there": "plank ceiling, joists, capital, wall, lantern",
-   "says": "joists and grain as rich; ours has pale square patches and slits where study has a soft soot stain",
-   "score": 95
+   "there": "planks, joists, rock, hung bunches, lantern",
+   "says": "level in wood and rock; soot patch absent and bunches are thin tufts (hung food not counted)",
+   "score": 96
   },
   {
    "square": "A3",
@@ -52,23 +52,23 @@
     3.6
    ],
    "render": 2,
-   "there": "stepped capital, joists, rock wall",
-   "says": "level in depth, edges and stone surface",
-   "score": 100
+   "there": "stacked stone capital and shaft",
+   "says": "level capital; no lantern bracket or rope lashing on the pillar here",
+   "score": 95
   },
   {
    "square": "A4",
    "shows": "Joists, curtain head, two herb bunches and strings of onions and garlic",
    "ours": [
     6,
-    0,
+    0.8,
     9.2,
     4.4
    ],
-   "render": 1,
-   "there": "joists, plank ceiling, rough wall",
-   "says": "level in joist depth and rock; hung food not counted; ceiling patches a little crude",
-   "score": 95
+   "render": 2,
+   "there": "joists, curtain head and rail, hung bunches, stick rack",
+   "says": "joists good; the hung stick rack reads as broken slats and the wall under the beams is sparse (hung food not counted)",
+   "score": 90
   },
   {
    "square": "B1",
@@ -76,41 +76,41 @@
    "ours": [
     5.3,
     3.4,
-    9.1,
+    9.4,
     6.6
    ],
    "render": 1,
-   "there": "three stone shelves on corbels against rock",
-   "says": "level in shelf and corbel depth; wares not counted",
-   "score": 100
+   "there": "three stone shelves on corbels with wares",
+   "says": "shelves level; no pegs with hung rope and tools beside them, rail of tools sits apart",
+   "score": 94
   },
   {
    "square": "B2",
    "shows": "Shelves with figurines, laid table with bread and candles, saws and knives, rope, niche, tall jars",
    "ours": [
     3.8,
-    3.5,
-    6,
-    6.8
+    3.2,
+    6.2,
+    6.6
    ],
    "render": 1,
-   "there": "lit niche in a stone frame, shelves, table, rock wall",
-   "says": "level in niche and shelf stonework; wares and table not counted",
-   "score": 97
+   "there": "niche, pick rail, table, shelf ends",
+   "says": "study has carved figurines, a saw and knife rail and hung coil; ours has bare rock between and no carved things on the shelves",
+   "score": 84
   },
   {
    "square": "B3",
    "shows": "Stone pillar with tools hung on it, arched lit niche, bed with blanket and pillow, curtain",
    "ours": [
-    1.3,
-    2.5,
+    1.1,
+    2.3,
     4,
-    8.5
+    8.4
    ],
    "render": 1,
-   "there": "moulded pillar with tools, lit niche, bed plinth",
-   "says": "level in pillar moulding and moss; study's curtain and hanging things not counted",
-   "score": 100
+   "there": "pillar with a tool bracket, curtain",
+   "says": "pillar equal; only one small bracket of tools, no lit niche or bed seen behind it from here",
+   "score": 88
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     5.2
    ],
    "render": 1,
-   "there": "arched stone niche with a lamp on rock wall",
-   "says": "study's niche reads deeper and cut from the rock; ours is a level, crisp framed arch",
-   "score": 95
+   "there": "arched stone-framed niche with a lamp",
+   "says": "study niche is a soft hand-cut arch with candles and a lamp; ours is a flat slab frame with one block and a blank recess",
+   "score": 82
   },
   {
    "square": "C1",
@@ -133,26 +133,26 @@
     7.4,
     5.8,
     9.6,
-    8.2
+    8.4
    ],
    "render": 1,
-   "there": "sacks on flagstones by the pillar",
-   "says": "level in flagstone depth and moss; stool, pot and mat not counted",
-   "score": 100
+   "there": "flagstones, basket, sacks, table leg",
+   "says": "floor and clutter level",
+   "score": 96
   },
   {
    "square": "C2",
    "shows": "Stool with rungs, table, stacked stone blocks, fringed mats, flagstones",
    "ours": [
-    3.6,
-    4.9,
-    5.6,
-    7.4
+    3.9,
+    5,
+    5.8,
+    7.8
    ],
    "render": 1,
-   "there": "table, chair, four blocks on two timbers, mat",
-   "says": "study richer: a tall stack of dressed blocks with worn edges; ours is four soft plain boxes",
-   "score": 88
+   "there": "table, two-high stone blocks, mat, floor",
+   "says": "only three plain blocks on log ends against a stacked pile of dressed stones; the blocks are smooth",
+   "score": 86
   },
   {
    "square": "C3",
@@ -160,28 +160,28 @@
    "ours": [
     2,
     6.2,
-    4.8,
-    9.8
+    5,
+    10
    ],
    "render": 1,
    "there": "moulded pillar base, mats, flagstones",
-   "says": "level in moulding, moss and joints",
+   "says": "level with the study in form, mouldings, moss and floor joints; neither is richer in what is built (mats not counted)",
    "score": 100
   },
   {
    "square": "C4",
    "shows": "Bed with woven blanket and pillow on painted plinth, rubble, timber post, mat",
    "ours": [
-    0.6,
-    5.5,
-    3.4,
-    8.2
+    6.2,
+    4.9,
+    8.2,
+    6.6
    ],
-   "render": 1,
-   "there": "bed plinth with painted band, end block, pillar base",
-   "says": "ours painted plinth and timbers are as rich; study has grit and rubble at its foot where ours floor is clean",
-   "score": 97
+   "render": 2,
+   "there": "pallet on painted plinth behind curtain",
+   "says": "plinth and band match; no rubble or timber post, plinth edge plain (bedding not counted)",
+   "score": 91
   }
  ],
- "whole_sha": "c613435008a76202ffe5a7b7ec7bcf6ca65fa4996305cdbb09bf28dddcd37203"
+ "whole_sha": "0833aef7d9c0139068836a8556442d0a30ad0609ac5d91ccd64c62d4dab920be"
 }

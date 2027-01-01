@@ -1,0 +1,649 @@
+{
+ "renders": [
+  "idol-pit-1.jpg",
+  "idol-pit-2.jpg",
+  "idol-pit-3.jpg",
+  "idol-pit-4.jpg",
+  "idol-pit-9.jpg",
+  "idol-pit-10.jpg"
+ ],
+ "renders_sha": [
+  "dd6975d9ad2919676f30f9bb80ea69a47284bcc3120d2ad848149dab54ac75e4",
+  "af76843b91608714eac1f0e9295b2417b69bf5e1049a780c47c8fe7c0409c200",
+  "83f46ecdd29ea8578e31601e7b1726b5e80f4014afc761ce2f260ea12159f1a9",
+  "b2cbecdbd839c54ed0167e09f4f3b76c0c214958af24e1a7f4843a48f16704e2",
+  "606b6c3f7fe0c8a8438aeb39b60d14299976f3183852a9a0ce4d5683ed601489",
+  "16f684491d037410ea570488808a1f73fb819ba05b41bc0bac0b7047011a8c49"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 83,
+   "says": "near the study; goods on the ledges sparser in craft things, creeper stiffer, walls more regular"
+  },
+  {
+   "render": 2,
+   "score": 74,
+   "says": "close up: creeper is card mats, cloth flat, idols good"
+  },
+  {
+   "render": 3,
+   "score": 78,
+   "says": "far walls plain and repeated, near blocks are plain boxes, paving edge broken"
+  },
+  {
+   "render": 4,
+   "score": 82,
+   "says": "the fallen god is rich; creeper shelves and rope sling let it down"
+  },
+  {
+   "render": 5,
+   "score": 82,
+   "says": "good from below; creeper shelves and thin awnings"
+  },
+  {
+   "render": 6,
+   "score": 68,
+   "says": "the wall beside the walk is broken into big flat triangles"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "idol and forest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "two idols and forest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "idols, forest, crane hook",
+   "wrong": [],
+   "small": [
+    "one idol has no head and a fern grows where it was"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "forest trees and palms behind the pit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "idol, pit corner, ladder, awning",
+   "wrong": [
+    "carving of a lizard on the wall reads as loose dead sticks stuck to the stone"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "idols, cloth line, table, door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "fire shelter, awnings, ledges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "crane foot, wall, stair",
+   "wrong": [],
+   "small": [
+    "ashlar courses repeat in flat rectangles"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "ledge corner and lower walk",
+   "wrong": [
+    "a stone slab sticks out over the pit corner with nothing under it"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "lower wall, ladder, rope frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "fallen god pieces and ladder",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "near paving and stair",
+   "wrong": [],
+   "small": [
+    "near paving joints are flat"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "creeper from below",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "idol hands and creeper",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": [
+    "fingers are separate blunt blocks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "sky, palm, crane",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "hanging creeper on ashlar",
+   "wrong": [],
+   "small": [
+    "joints between wall blocks are open black slots"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "creeper over the idol plinth",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "headless idol and idol with bowl",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "palms and crane tower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "striped cloth on rope",
+   "wrong": [
+    "cloths are stiff flat sheets with no folds, not draped over the rope"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "plain cloth, tool board",
+   "wrong": [
+    "cloths are stiff flat sheets with no folds, not draped over the rope"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "ladder, racks, wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "awning, fire, wall",
+   "wrong": [],
+   "small": [
+    "awning cloth is a flat plane"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "forest trees and palms behind the pit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "forest trees and palms behind the pit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "trees and crane arm",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "crane frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "far wall and stair",
+   "wrong": [],
+   "small": [
+    "far wall is bare uniform ashlar"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "far wall with creeper",
+   "wrong": [],
+   "small": [
+    "creeper patches are identical and evenly set"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "idols over the shelters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "crane wheel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "paving edge and grass",
+   "wrong": [
+    "paving edge is a thin smeared strip you can seem to see through, and the slab hovers over the earth"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "paving edge and grass",
+   "wrong": [
+    "paving edge is a thin smeared strip you can seem to see through, and the slab hovers over the earth"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "stacked blocks, paving edge",
+   "wrong": [
+    "paving edge is a thin smeared strip you can seem to see through, and the slab hovers over the earth"
+   ],
+   "small": [
+    "blocks are smooth identical boxes"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "stacked blocks",
+   "wrong": [],
+   "small": [
+    "blocks are identical boxes with striped texture"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "lifting tripod, door, creeper",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "cloth line, ladder, god hands",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "wall with creeper mats",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "creeper and stair",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "hanging block in sling",
+   "wrong": [
+    "hanging stone: the rope sling is two square rope frames that do not touch or hold the block"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "fallen god head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "fallen head and door",
+   "wrong": [],
+   "small": [
+    "carved throat block texture is smeared"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "stair side",
+   "wrong": [],
+   "small": [
+    "stair side blocks are flat with a stretched texture"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "post and rope end",
+   "wrong": [
+    "rope from the tripod runs to the ground in stiff straight kinked segments, like bent wire"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "tripod leg and dragon jaw",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "dragon jaw and fallen chip",
+   "wrong": [],
+   "small": [
+    "inner mouth is flat bright green"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "worn paving slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "idol and palm",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "idol heads and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "crane arm and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "awning frame on wall",
+   "wrong": [
+    "awning over the frame is only a narrow rolled strip: no cover at all"
+   ],
+   "small": [
+    "loose plank rungs at lower left read as floating boards"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "idols, cloth line, net bag",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "idols, red awning",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "crane on the rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "wall and ladder",
+   "wrong": [],
+   "small": [
+    "ladder is very thin; small square pegs in the wall mean nothing"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "wall with creeper",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "tripod and fallen god",
+   "wrong": [
+    "hanging stone: the rope sling is two square rope frames that do not touch or hold the block"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "fallen god and wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "wall face close up",
+   "wrong": [
+    "wall face breaks into huge flat triangles with smeared texture, like torn geometry"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "creeper and idol",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "crane and hanging block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "forest trees and palms behind the pit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "wall face close up",
+   "wrong": [
+    "wall face breaks into huge flat triangles with smeared texture, like torn geometry"
+   ],
+   "small": [
+    "wooden pegs stick out of the wall with no use"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "cloth line, table, ladder",
+   "wrong": [
+    "cloths are stiff flat sheets with no folds, not draped over the rope"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "fire, awnings, far wall",
+   "wrong": [],
+   "small": [
+    "green awning is a flat tilted sheet with no frame hold"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "far wall and stair",
+   "wrong": [
+    "wall face breaks into huge flat triangles with smeared texture, like torn geometry"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "wall base close up",
+   "wrong": [
+    "wall blocks are flat slabs with a black open slit and a stretched moss strip between them"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "paving and post",
+   "wrong": [],
+   "small": [
+    "post stands on paving with no socket"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "ledge edge, blocks, cloth",
+   "wrong": [
+    "ledge coping is thin smooth strips laid crooked over the paving edge"
+   ],
+   "small": [
+    "block on the edge rests on a small chock"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "lower door with creeper",
+   "wrong": [
+    "creeper is a flat mat of leaf cards standing out from the wall like a shelf, not hanging on it"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "Study view, upper walk under the idols, the rim with the crane, the pit floor with the fallen god, the wall from below and the shelter ledge show all that was built in and round the pit."
+}

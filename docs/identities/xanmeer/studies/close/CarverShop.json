@@ -6,12 +6,12 @@
   "stair-street-12.jpg"
  ],
  "renders_sha": [
-  "351231bdc3fdf16971f3eea957077d9461796e21fd5349b12056e33f95f85f85",
-  "f6802f1e64bc73c955ddcfc0cf2c7a5a28b66d8d073777609d0ddd90b5c8b046"
+  "5ca84dedc5501101ba86dd8a573678fb9d1fb26bffe754bc079bc4bbd04f37c7",
+  "59b0cf26f79688c299a64fe5022d9abfde3e3da8a140eaa8bf7c24bb1b4baffb"
  ],
  "whole": {
-  "says": "ours matches frieze, masonry and counter and has a bigger carved head; study is fuller: goods along the right wall, fire bed, tools on the bench",
-  "score": 89
+  "says": "as rich in stone, paint and carving; ours is a little emptier on the tool wall, shelves, hearth and right corner",
+  "score": 92
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "serpent frieze, cornice, ceiling and coursed wall",
-   "says": "level: same tile, moulding and red-jointed stone",
-   "score": 97
+   "there": "frieze, string course, coursed wall, hung bunch",
+   "says": "equal in relief, wear and joints; hung thing is a stand-in",
+   "score": 100
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3
    ],
    "render": 1,
-   "there": "serpent frieze, cornice, ceiling and coursed wall, beam",
-   "says": "level; herbs not counted",
-   "score": 98
+   "there": "frieze, ceiling rods, beam, hung bunch",
+   "says": "neither is richer: frieze relief, ceiling rods and beam edges match in depth and wear",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "serpent frieze, cornice, ceiling and coursed wall, lantern",
-   "says": "level; lantern and hung food are stand-ins",
-   "score": 98
+   "there": "lantern on rope, beam, frieze",
+   "says": "equal; hung herbs and fish are stand-ins",
+   "score": 100
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3
    ],
    "render": 1,
-   "there": "serpent frieze, cornice, ceiling and coursed wall",
-   "says": "level; fish not counted",
-   "score": 98
+   "there": "frieze, ceiling, hung bunch",
+   "says": "equal; the fish are left out of the count",
+   "score": 100
   },
   {
    "square": "B1",
@@ -80,8 +80,8 @@
     6.3
    ],
    "render": 1,
-   "there": "window surround, wall, tool rail",
-   "says": "surround and wall level; daylight opening cut off at the frame edge; tools not counted",
+   "there": "stone window surround, ashlar, tool rail",
+   "says": "wall and surround equal; tool board not counted",
    "score": 95
   },
   {
@@ -94,9 +94,9 @@
     6
    ],
    "render": 1,
-   "there": "wall, rail, rope, hanging, shelf end",
-   "says": "wall and shelf level; tools and rope not counted",
-   "score": 96
+   "there": "ashlar, tool rail, weaving, shelf end",
+   "says": "wall and shelf equal; board and rope not counted",
+   "score": 95
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.8
    ],
    "render": 1,
-   "there": "shelf stacks, hanging, counter with lanterns",
-   "says": "study shelves are far fuller with rows of small things and it has crates beside the counter",
-   "score": 88
+   "there": "shelves, counter, lanterns, weaving",
+   "says": "stonework equal; study shelves are much more densely filled with small figures, cups and shells",
+   "score": 86
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.4
    ],
    "render": 1,
-   "there": "two stone shelves with carved figures over a bare wall foot",
-   "says": "shelves level but thinner stocked; study has pot of arrows, picks, jug and baskets below, ours nothing",
-   "score": 80
+   "there": "two shelves of figurines, crates",
+   "says": "shelves and figures equal or richer in colour; the wall foot under them lacks the study clutter of tools and pots",
+   "score": 90
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth blocks, pan, basket, pole over bare floor",
-   "says": "study has a bed of coals, stump with carving and a stone lump; ours a flat empty floor in the hearth",
-   "score": 80
+   "there": "hearth posts and kerb, pan, basket, pole",
+   "says": "stone equal; hearth floor is a bare lit slab with no ember bed, ash or stone lump, and a stray pole crosses it",
+   "score": 83
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "carved serpent block on a bench, rubble",
-   "says": "head is large and toothed but bench and stone are striped corrugation; study bench has chisels, mallet and a fine litter of chips",
-   "score": 83
+   "there": "carved serpent head on bench, chips",
+   "says": "head is as richly carved or more; bench is empty of chisels and mallet, chips are big smooth solids",
+   "score": 90
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "painted counter",
-   "says": "level in form, paint wear and mouldings; neither is richer",
-   "score": 98
+   "there": "painted counter with mouldings",
+   "says": "neither is richer: painted panel, mouldings and plinth match in form, depth and wear",
+   "score": 100
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "floor, one mat, small crate, baskets at right edge",
-   "says": "study wall foot is lined with jars and baskets; ours mostly bare floor, heaped goods faceted",
-   "score": 78
+   "there": "grain baskets, crates, thin mat, flags",
+   "says": "floor and wall foot equal in wear; the corner is barer, one small mat and much open floor (pots and baskets themselves not counted)",
+   "score": 83
   }
  ],
- "whole_sha": "0adac1dc24d92eecc860dce8f9b2085800644afcf347c5b746a02e33f52dddb0"
+ "whole_sha": "320e95ad70588b4a3bc469fc33904894c1b4ea3b359df42739bc04f5291fc35d"
 }

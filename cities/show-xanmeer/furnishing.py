@@ -275,3 +275,7 @@ gone('IdolHall', 'urn-5')
 full('QuarryCave', 'mend', 'the quarry family', 'where tools are put right: a pick head, wedges, a pot of grease and what is left of his drink', 'hammer', 'chisel', 'nail', 'hinge', 'beaker:3', 'chisel', 'leather strips', 'bowl:2', 'nail', 'candle', 'saw', 'bottle:3', 'salt', kind='tools')
 next(r for r in ROOMS['QuarryYard']['things'] if r['id'] == 'wood')['put']['along'] = .80
 gone('QuarryYard', 'jar')
+gone('QuarryCave', 'herb-1', 'herb-2', 'hang-2')
+for n_, w_, *g_ in ((3, 'lamp oil and a wick', 'bottle:3', 'beaker:3', 'candle', 'beaker', 'dye'), (6, 'whose bed it is: a cup, a shell, a light', 'beaker:3', 'shell', 'candle', 'bottle:3'), (9, 'dye and lamp oil', 'dye', 'dye:2', 'beaker:3', 'bottle:3', 'dye:3', 'jeel sa'), (11, 'candles and string', 'candle', 'beaker:4', 'candle', 'bottle:3', 'mortar'), (2, 'a turtle of amber and a skull cup', 'amber bee', 'beaker:3', 'shell', 'candle'), (4, 'candles of resin', 'candle', 'bottle:3', 'resin:3', 'beaker'), (8, 'dye for silk', 'dye', 'dye:2', 'dye:3', 'dye:4', 'bottle:3', 'beaker:3')): full('LampRooms', f'niche-{n_}', 'the smugglers', w_, *g_, kind='stores')
+full('LampRooms', 'seat-1', 'the smugglers', 'a boot, a flute and a folded shirt', 'boot', 'saxhleel bone flute', 'clothes', 'beaker:3')
+add('QuarryCave', t('lid', 'lidded basket', 'store', {'against': 's', 'in': 'zone:A', 'along': .96}, 'cloth scraps'), t('stool-m', 'stool', 'seat', {'against': 'n', 'in': 'zone:A', 'along': .80}, 'pulled up to the bench when a tool is mended'))

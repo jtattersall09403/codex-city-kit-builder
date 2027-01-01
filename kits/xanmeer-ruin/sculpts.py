@@ -60,45 +60,50 @@ class God:
         body = join(egg(X, (0, .34, 1.20), (.66, .44, .72)), egg(X, (.18, .20, 2.02), (.58, .40, .46)), egg(X, (.76, .24, 2.22), (.30, .30, .27)), egg(X, (0, .18, 2.62), (.40, .36, .40)), k=.16)
         thigh = join(rod(X, (.40, .30, .92), (.50, -.62, .98), .32, .27), egg(X, (.50, -.70, 1.00), (.27, .24, .25)), rod(X, (.50, -.72, .90), (.50, -.66, .40), .235, .175), k=.10); foot = join(box(X, (.50, -.80, .35), (.40, .62, .24), .08), *[rod(X, (.50+i*.125, -.98, .37), (.50+i*.145, -1.17, .30), .078, .05) for i in (-1, 0, 1)], k=.04)
         if self.pose == 'bowl':
-            arm = join(rod(X, (.88, .20, 2.18), (1.00, -.10, 1.58), .215, .20), rod(X, (1.00, -.10, 1.56), (.50, -.72, 1.60), .19, .13), k=.08); hand = join(egg(X, (.40, -.80, 1.62), (.17, .15, .10)), *[line(X, np.array([(.46-.02*i, -.70-.085*i, 1.64), (.31-.02*i, -.74-.085*i, 1.585), (.17, -.76-.075*i, 1.60)], 'f4'), (.048, .046, .036)) for i in range(4)], rod(X, (.44, -.72, 1.70), (.47, -.92, 1.86), .055, .04), k=.022)
+            arm = join(rod(X, (.88, .20, 2.18), (1.00, -.10, 1.58), .215, .20), rod(X, (1.00, -.10, 1.56), (.50, -.72, 1.60), .19, .13), k=.08); hand = join(egg(X, (.40, -.80, 1.62), (.17, .15, .10)), *[line(X, np.array([(.46-.02*i, -.70-.100*i, 1.64), (.31-.02*i, -.74-.100*i, 1.575), (.17, -.76-.092*i, 1.60)], 'f4'), (.046, .044, .034)) for i in range(4)], rod(X, (.44, -.72, 1.70), (.47, -.92, 1.86), .055, .04), k=.010)
             r = np.hypot(P[..., 0], P[..., 1]+.90); z = P[..., 2]; out = np.interp(z, [1.60, 1.63, 1.74, 1.90, 2.06, 2.13], [.17, .24, .42, .545, .60, .61]); inn = np.interp(z, [1.70, 1.78, 1.92, 2.13], [.02, .28, .45, .54]); bowl = np.maximum(np.maximum((r-out)*.75, np.abs(z-1.865)-.265), -np.maximum((inn-r)*-1.*-.75, 1.72-z)*0-9); bowl = np.maximum(np.maximum((r-out)*.75, np.abs(z-1.865)-.265), np.minimum((inn-r)*.75, z-1.72)*1.); bowl = np.minimum(bowl, np.maximum(np.abs(r-.585)-.050, np.abs(z-2.09)-.045)); D['bowl'] = bowl
         else:
             arm = join(rod(X, (.88, .20, 2.18), (.98, .02, 1.52), .215, .19), rod(X, (.98, .02, 1.50), (.60, -.60, 1.32), .185, .13), k=.08); hand = join(egg(X, (.54, -.70, 1.285), (.17, .17, .075)), *[line(X, np.array([(.40+.095*i, -.76, 1.31), (.40+.10*i, -.92, 1.25), (.40+.10*i, -.985, 1.10)], 'f4'), (.050, .046, .034)) for i in range(4)], k=.022)
         D['skin'] = join(body, thigh, arm, k=.05); D['skin'] = join(D['skin'], foot, hand, k=.03)
         D['kilt'] = join(box(P, (0, -.70, .74), (.40, .10, 1.0), .02), box(P, (0, .02, 1.22), (1.30, .86, .20), .05), k=.02); r = np.hypot(P[..., 0], P[..., 1]*1.35-.20); D['collar'] = np.maximum(np.abs(length(np.stack([P[..., 0]*.88, (P[..., 1]-.22)*1.25, (P[..., 2]-2.62)*1.05], -1))-.60)-.045, P[..., 2]-2.52)
+        def ring(a, b, t, w, r):
+            a, b = np.asarray(a, 'f4'), np.asarray(b, 'f4'); d = b-a; l = float(np.linalg.norm(d)); d = d/l; q = X-a-d*t*l; h = q @ d; return np.maximum(np.abs(h)-w/2, length(q-h[..., None]*d)-r)
+        A1, A2 = ((.88, .20, 2.18), (1.00, -.10, 1.58)) if self.pose == 'bowl' else ((.88, .20, 2.18), (.98, .02, 1.52)); B1, B2 = ((1.00, -.10, 1.56), (.50, -.72, 1.60)) if self.pose == 'bowl' else ((.98, .02, 1.50), (.60, -.60, 1.32))
+        D['rings'] = np.min([ring(A1, A2, .34, .17, .255), ring(A1, A2, .34, .06, .285), ring(B1, B2, .66, .16, .195), ring(B1, B2, .84, .05, .185), ring((.50, -.72, .90), (.50, -.66, .40), .62, .17, .245), ring((.50, -.72, .90), (.50, -.66, .40), .62, .06, .272)], 0)
         # its head: a crocodile's, broad in the snout, eyes high and to the side
         T = turn(.06); skull = egg(X, (0, .02, 3.02), (.45, .48, .33)); q = -P[..., 1]; w = np.interp(q, [.05, .45, .85, 1.05, 1.15], [.40, .325, .27, .255, .20]); top = np.interp(q, [.1, .45, .8, 1.02, 1.12], [3.24, 3.13, 3.075, 3.12, 3.06]); foot_ = 2.90; S = np.stack([np.abs(P[..., 0])-w+.09, np.abs(q-.60)-.56+.09, np.abs(P[..., 2]-(top+foot_)/2)-(top-foot_)/2+.09], -1); snout = (length(np.maximum(S, 0))+np.minimum(S.max(-1), 0)-.09)*.85
         jaw = join(box(X, (0, -.52, 2.665), (.54, 1.02, .15), .055, turn(-.13)), egg(X, (.20, -.02, 2.72), (.22, .32, .18)), k=.08); brow = join(egg(X, (.27, -.20, 3.24), (.135, .22, .115)), rod(X, (.24, -.36, 3.20), (.16, -.80, 3.11), .055, .03), k=.06)
         head = join(join(skull, snout, k=.10), jaw, brow, egg(X, (.115, -1.02, 3.10), (.085, .085, .075)), k=.045); head = cut(head, box(X, (0, -.62, 2.845), (.50, .98, .065), .02, turn(-.06)), egg(X, (.12, -1.075, 3.135), (.030, .045, .026)), k=.015)
         for u, l in ((.98, .16), (.86, .10), (.76, .13), (.65, .10), (.55, .13), (.45, .09), (.35, .11)): x = np.interp(u, [.05, .45, .85, 1.05], [.36, .285, .232, .205]); head = np.minimum(head, rod(X, (x, -u, 2.925), (x+.008, -u, 2.925-l), .036, .007)); head = np.minimum(head, rod(X, (x-.014, -u+.05, 2.70+.12*(u-.5)*0+.02), (x-.006, -u+.05, 2.80+.02), .028, .006))
+        for i in range(7): head = np.minimum(head, egg(X, (.085-.004*i, -.30-.105*i, float(np.interp(.30+.105*i, [.1, .45, .8, 1.02], [3.255, 3.145, 3.09, 3.135]))+.018), (.040, .050, .034)))
         for x in (.045, .135): head = np.minimum(head, rod(X, (x, -1.095, 2.93), (x, -1.10, 2.84), .028, .006))
         D['head'] = head; D['eye'] = egg(X, (.335, -.235, 3.245), (.075, .105, .080))
         cap = join(box(X, (0, .20, 3.20), (1.02, .60, .48), .10), box(X, (.485, .10, 2.80), (.24, .42, .98), .05, turn(0, .10)), k=.05); D['cloth'] = cut(cap, egg(X, (0, -.20, 3.02), (.40, .36, .28)), k=.02); D['crown'] = join(box(P, (0, .14, 3.495), (.94, .98, .17), .02), box(P, (0, .14, 3.66), (.76, .86, .17), .02), box(P, (0, .14, 3.87), (.54, .66, .26), .025), k=.008)
         return D
 
     def solid(self, P):
-        D = self.parts(P); f = join(D['skin'], D['collar'], k=.015); f = join(f, D['head'], k=.05); f = np.minimum(f, D['eye']); f = join(f, D['cloth'], D['crown'], D['kilt'], D['seat'], k=.018)
+        D = self.parts(P); f = join(D['skin'], D['collar'], k=.015); f = join(f, D['head'], k=.05); f = np.minimum(f, D['eye']); f = join(f, D['cloth'], D['crown'], D['kilt'], D['seat'], k=.018); f = join(f, D['rings'], k=.008)
         if 'bowl' in D: f = join(f, D['bowl'], k=.012)
         return f+.010*BIG(P*2.2)+.0075*MID(P*1.6)
 
     def fine(self, P, k):
         D = self.parts(P); N = list(D); near = np.stack([D[n] for n in N]).argmin(0); on = {n: near == i for i, n in enumerate(N)}; k['on'] = on; n = k['n']; out = np.zeros(len(P), 'f4'); X = fold(P); z = P[..., 2]
-        s = on['skin']; belly = ease(-n[:, 1], .35, .7)*(np.abs(P[..., 0]) < .52)*(z > 1.32)*(z < 2.45)*s; c, _ = k['hide']; out += np.where(s, scaled(c, .013)*(1-belly), 0)+belly*(.014*np.abs(np.sin(z*np.pi/.135))**.6-.006)
-        c2, _ = k['snout']; h = on['head']; eye = length(X-np.array([.335, -.235, 3.245], 'f4')); lid = ease(.17-eye, 0, .03)*ease(eye-.09, 0, .02); lip = np.abs(z-(2.905 if True else 0)); out += np.where(h, scaled(c2, .010)*(1-lid)+.012*lid*np.sin((eye-.09)*np.pi/.028)-.014*(1-ease(lip, .0, .014))*(P[..., 1] < -.05)*(np.abs(n[:, 2]) < .8), 0)
+        s = on['skin']; belly = ease(-n[:, 1], .35, .7)*(np.abs(P[..., 0]) < .52)*(z > 1.32)*(z < 2.45)*s; c, _ = k['hide']; out += np.where(s, scaled(c, .027)*(1-belly), 0)+belly*(.026*np.abs(np.sin(z*np.pi/.135))**.6-.012); rg = on['rings']; ang = np.arctan2(P[..., 1]+.3, X[..., 0]-.7)+z*2.; out += np.where(rg, .012*np.sign(np.sin(ang*14)), 0)
+        c2, _ = k['snout']; h = on['head']; eye = length(X-np.array([.335, -.235, 3.245], 'f4')); lid = ease(.17-eye, 0, .03)*ease(eye-.09, 0, .02); lip = np.abs(z-(2.905 if True else 0)); out += np.where(h, scaled(c2, .020)*(1-lid)+.018*lid*np.sin((eye-.09)*np.pi/.028)-.014*(1-ease(lip, .0, .014))*(P[..., 1] < -.05)*(np.abs(n[:, 2]) < .8), 0)
         e = on['eye']; ex = X-np.array([.41, -.255, 3.25], 'f4'); r = np.hypot(ex[..., 1], ex[..., 2]); out += np.where(e, -.022*(1-ease(r, .030, .040))+.006*(1-ease(np.abs(r-.055), 0, .010)), 0)
-        cl = on['cloth']; w = np.where(z > 3.05, np.abs(X[..., 0])*1.+z*.6, z); out += np.where(cl, .013*np.sign(np.sin(w*np.pi*2/.115))*ease(np.abs(np.sin(w*np.pi*2/.115)), .0, .35), 0)
-        co = on['collar']; rr = length(np.stack([P[..., 0], (P[..., 1]-.22)*1.3, P[..., 2]-2.75], -1)); out += np.where(co, .012*np.sign(np.sin(rr*np.pi*2/.12)), 0)
+        cl = on['cloth']; w = np.where(z > 3.05, np.abs(X[..., 0])*1.+z*.6, z); out += np.where(cl, .022*np.sign(np.sin(w*np.pi*2/.115))*ease(np.abs(np.sin(w*np.pi*2/.115)), .0, .35), 0)
+        co = on['collar']; rr = length(np.stack([P[..., 0], (P[..., 1]-.22)*1.3, P[..., 2]-2.75], -1)); ca = np.arctan2(P[..., 0], -(P[..., 1]-.22)); out += np.where(co, np.where(np.abs(rr*np.pi*2/.19 % (2*np.pi)-np.pi) < 1.7, .024*np.abs(np.sin(ca*13))**.6, -.014), 0)
         cr = on['crown']; a = np.where(np.abs(n[:, 0]) > .7, P[..., 1], P[..., 0]); out += np.where(cr & (np.abs(n[:, 2]) < .6) & (z > 9.), .010*np.sign(np.sin(a*np.pi*2/.10)), 0)
-        if 'bowl' in on: b = on['bowl']; a = np.arctan2(P[..., 0], -(P[..., 1]+.9)); out += np.where(b & (z > 1.80) & (z < 2.03), .020*np.abs(np.sin(a*11))**.7-.010, 0)+np.where(b, -.012*((np.abs(z-1.79) < .010) | (np.abs(z-2.035) < .009)), 0)
+        if 'bowl' in on: b = on['bowl']; a = np.arctan2(P[..., 0], -(P[..., 1]+.9)); out += np.where(b & (z > 1.74) & (z < 2.03), .034*np.abs(np.sin(a*9+(z-1.74)*6))**.7-.016, 0)+np.where(b, -.012*((np.abs(z-1.79) < .010) | (np.abs(z-2.035) < .009)), 0)
         kl = on['kilt']; out += np.where(kl & (n[:, 1] < -.6) & (np.abs(P[..., 0]) < .19), .016*np.abs(np.sin(P[..., 0]*np.pi/.076))**.6-.010-.010*(np.abs(np.abs(z-.74)-.40) < .012), 0)+np.where(kl & (z > 1.13), .010*np.sign(np.sin(np.arctan2(P[..., 0], P[..., 1])*22)), 0)
         r = np.zeros(len(P), 'f4')
         for q in self.R: r = np.maximum(r, q(P, n))
-        out += r*(on['seat'] | on['crown']); seam = np.minimum(np.abs(z-1.335-.02*np.sign(P[..., 0])), np.minimum(np.abs(z-2.44), np.where(z < 1.335, np.abs(P[..., 0]-.30), np.where(z < 2.44, np.abs(P[..., 0]+.36), 1.)))); out -= .016*(1-ease(seam, .002, .013))*(s | cl)
+        out += 1.7*r*(on['seat'] | on['crown']); seam = np.minimum(np.abs(z-1.335-.02*np.sign(P[..., 0])), np.minimum(np.abs(z-2.44), np.where(z < 1.335, np.abs(P[..., 0]-.30), np.where(z < 2.44, np.abs(P[..., 0]+.36), 1.)))); out -= .016*(1-ease(seam, .002, .013))*(s | cl)
         return out+cracks(P)+.0030*FINE(P)+.0014*FINE(P*3.1)
 
 
 def god(pose):
-    g = God(pose); return cv.Piece(f'god_{pose}', g.solid, (-1.35, -1.50, 0), (1.35, 1.03, 4.02), tris=7600, fine=g.fine, colour=lambda P, k: old(P, k, moss=.42), cells=dict(hide=lambda P: .085+.05*np.clip((2.4-P[:, 2])/2.4, 0, 1), snout=.062), grid=.0165, cell=(0, 0, 1., 1.))
+    g = God(pose); return cv.Piece(f'god_{pose}', g.solid, (-1.35, -1.50, 0), (1.35, 1.03, 4.02), tris=11000, most=.09, fine=g.fine, colour=lambda P, k: old(P, k, moss=.36), cells=dict(hide=lambda P: .125+.05*np.clip((2.4-P[:, 2])/2.4, 0, 1), snout=.090), grid=.0165, cell=(0, 0, 1., 1.))
 
 
 # ---- a feathered snake's head with its jaws open, a metre from neck to snout

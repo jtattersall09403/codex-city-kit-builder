@@ -106,7 +106,7 @@ def hall():
         for y, s in ((2.3, 5), (3.2, 1), (4.7, 4), (6.4, 2), (7.3, 6), (8.0, 3)): P.put(ruins.curtain, (g*e, (y if g > 0 else y+1.1)*U, FL+.02), g*-math.pi/2, L=1.9, drop=.95, y=-.06, seed=s+(g > 0)*3)
     P.put(ruins.roots, (e, 7.6*U, DEEP), math.pi/2, h=round(low, 4), wide=2.2, trunk=False, seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=2.8, thick=1.15, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.9, trunk=False, seed=7)
     P.put(ruins.roots, (-e, 4.1*U, DEEP), -math.pi/2, h=round(low, 4), wide=2.4, trunk=False, seed=4)
-    for g, y, w_, q in ((1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 11), (-1, 8.1, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=.85, seed=q)
+    for g, y, w_, q in ((1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 11), (-1, 8.1, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=.85, near=False, seed=q)
     for x_, y_, a_, L__, q in ((-.95, 9*U, -math.pi/2, 2*U, 1), (.95, 7*U, math.pi/2, 2*U, 2)): P.put(ruins.ragged, (x_, y_, FL+h+4.5), a_, L=round(L__, 3), seed=q)
     import drowned
     for x, y, a, w_, d_, h_, c_, q in ((-e, 2*U, math.pi/2, 2.6, 1.7, .7, True, 1), (e, 9*U, -math.pi/2, 2.8, 1.8, .8, True, 2), (e, 2.9*U, -math.pi/2, 2.2, 1.2, .45, False, 3)): P.put(drowned.silt, (x+(0 if c_ is False else 0), y+(1.3 if a > 0 else -1.4)*(1 if c_ else 0), DEEP), a, w=w_, d=d_, h=h_, corner=c_, seed=q)
