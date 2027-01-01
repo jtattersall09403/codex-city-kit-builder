@@ -56,14 +56,14 @@ def knight(P, k):
     face = (x < -.66) & (z > .215) & (np.hypot((x+.785)/.108, a/.085) < 1.02)
     pillow = (x < -.64) & (z < .09) & ((a > .125) | (x < -.96))
     arm = (a > .185) & (x < -.10) & (x > -.60) | (z > .16) & (x > -.28) & (x < -.12) & (a > .05)
-    mail = (arm & ~((z > .262) & (a < .11)) | (x < -.50+.06*np.sin(a*9)) & ~face & ~pillow | (x > .50) & (x < .80) & (z > .02)) & ~sword
-    f += np.where(mail, .0030*_rings(x, side), 0)
+    mail = (arm & ~((z > .262) & (a < .11)) | (x < -.50+.06*np.sin(a*9)) & ~face & ~pillow | (x > .50) & (x < .60) & (z > .02)) & ~sword
+    f += np.where(mail, .0062*_rings(x, side, .0205), 0)
     coat = ~mail & ~sword & ~face & ~pillow & (x > -.56) & (x < .50) & ~((z > .25) & (a < .1))
     fold = np.sin(y*58*(1-.45*np.clip(x, 0, .5))+2.2*np.sin(x*7)+3*N1(P)); deep = cv.ease(x, -.02, .30)
-    f += np.where(coat, .0075*fold*deep*(1+.5*N1(P*1.7))+.0022*np.sin(y*90+6*x)*(1-deep)+.0016*N2(P), 0)
-    f += np.where(coat, .0060*np.exp(-((x-.488)/.012)**2)+.0035*(np.abs(((x-.455)**2+((y*1. % .05)-.025)**2)**.5-.014) < .0032), 0)
+    f += np.where(coat, .0125*fold*deep*(1+.5*N1(P*1.7))+.0022*np.sin(y*90+6*x)*(1-deep)+.0016*N2(P), 0)
+    f += np.where(coat, .0095*np.exp(-((x-.488)/.014)**2)+.0035*(np.abs(((x-.455)**2+((y*1. % .05)-.025)**2)**.5-.014) < .0032), 0)
     belt = np.exp(-((x+.045)/.020)**4)*coat; f = f*(1-belt)+belt*(.0075+.003*((y*1 % .034) < .012))
-    greave = (x > .80) & (x < .90); f += np.where(greave, .004*(((x*1) % .034) < .006), 0)
+    greave = (x > .60) & (x < .90); w = ((x+.35*a) % .050)/.050; f += np.where(greave, .0085*(1-w)**.7*(z > .02)-.004, 0)          # shins bound in cloth, each turn over the last
     f += np.where(face, .0004*N3(P), 0); f += np.where(pillow, .0024*np.sin((x+y)*150)*np.sin((x-y)*150), 0)
     f += np.where(sword & (a < .006) & (x > -.05), -.0026, 0)+np.where((a < .03) & (z > .262) & (x > -.34) & (x < -.08), .0016*np.sin(x*420), 0)
     return f+.0011*N2(P)+.0006*N3(P)-.0035*np.clip(N2(P*.55)-.75, 0, 1)
@@ -87,7 +87,7 @@ def standing(pose, rock, seed):
         return d
     def fine(P, k):
         x, y, z = P.T; n = k['n']; robe = (z < 1.28) & (V._body(P, q, pose == "reader", pose == "drummer", pose == "reader", False) < .012); a = np.arctan2(x, -y)
-        f = np.where(robe, .0080*np.sin(a*23+2.5*np.sin(z*5)+2.5*N1(P))*np.clip((1.3-z)/.4, .25, 1)*np.clip(1-np.abs(n[:, 2])*1.3, 0, 1)+.0014*N2(P), 0)
+        f = np.where(robe, .0135*np.sin(a*17+2.5*np.sin(z*5)+2.5*N1(P))*np.clip((1.3-z)/.4, .25, 1)*np.clip(1-np.abs(n[:, 2])*1.3, 0, 1)+.0014*N2(P), 0)
         f += np.where((pose != "reader") & robe & (np.abs(z-.11) < .035), .004*(np.abs(np.hypot((a*.24) % .07-.035, z-.11)-.019) < .005), 0)+np.where(robe, .005*(np.abs(z-.86) < .018)*(pose != "reader"), 0)          # a hem of rings, a girdle
         hair = (z > 1.60) & (y > -.075); f += np.where(hair, .0026*np.sin(np.arctan2(x, z-1.55)*46+5*np.sin(y*14)), 0)
         pick = ~robe & (z < 1.45); f += np.where(pick, .0045*np.sin((x*.7+z)*95+4*N1(P))*(N1(P*1.9) > -.1)+.003*N2(P), 0)
@@ -124,26 +124,26 @@ SIGN = []
 def guarded(P, k):
     if not SIGN: SIGN.append(cv.Relief(_sign("tri0"), (-.33, -.44, 1.145), (1, 0, 0), (0, 0, 1), .66, .66, 1., reach=.2))
     X, z = np.abs(P[:, 0]), P[:, 2]-1.10; f = np.zeros(len(P), "f4"); front = k["n"][:, 1] < -.6
-    e1, e2 = _up(z)-X, _dn(z)-X; rim = np.where(z > .10, np.exp(-((e1-.035)/.022)**4), np.where(z < -.07, np.exp(-((e2-.035)/.022)**4), 0)); f += np.where(front, .014*rim, 0)
-    f += np.where(front & (z > .10) & (e1 > .075), .024*SIGN[0](P)-.007, 0)
+    e1, e2 = _up(z)-X, _dn(z)-X; rim = np.where(z > .10, np.exp(-((e1-.035)/.022)**4), np.where(z < -.07, np.exp(-((e2-.035)/.022)**4), 0)); f += np.where(front, .024*rim, 0)
+    f += np.where(front & (z > .10) & (e1 > .075), .040*SIGN[0](P)-.012, 0)
     r = np.hypot(X, z+.175); f += np.where(front, .012*np.exp(-((r-.105)/.016)**2)+.010*np.exp(-(r/.045)**4), 0)
     f += np.where(front & (np.abs(z-.015-.05*X*X) < .07), .010*np.exp(-((np.abs(z-.015-.05*X*X)-.052)/.010)**2), 0)
     return f*(1-.45*np.clip(N1(P*1.4)+.2, 0, 1))+.0035*N2(P*.7)+.0012*N2(P)+.0008*N3(P)-.007*np.clip(N2(P*.45)-.7, 0, 1)
 
 
 def sheets(out=MADE, want=()):
-    MOONY, STONY = (.50, .52, .51), (.40, .385, .335)
+    MOONY, STONY = (.43, .445, .43), (.40, .385, .335)
     if not want or "KoCaptain" in want:
         s, t = standing("reader", 0, 3)
-        cv.bake(out/"KoCaptain", [cv.Piece("captain", captain, (-1.04, -.36, 0.), (1.0, .36, .40), tris=7000, fine=knight, colour=granite(STONY, .30, .25), open_="foot", grid=.0075, most=.012, cell=(0, 0, 1, .52)),
-                                  cv.Piece("reader", s, (-.46, -.78, 0.), (.46, .50, 1.95), tris=5200, fine=t, colour=granite(MOONY, .16, .12, .58), open_="foot", grid=.0095, most=.012, cell=(0, .54, 1, .46))])
+        cv.bake(out/"KoCaptain", [cv.Piece("captain", captain, (-1.04, -.36, 0.), (1.0, .36, .40), tris=7000, fine=knight, colour=granite((.33, .325, .30), .30, .16, .80), open_="foot", grid=.0075, most=.020, cell=(0, 0, 1, .52)),
+                                  cv.Piece("reader", s, (-.46, -.78, 0.), (.46, .50, 1.95), tris=5200, fine=t, colour=granite(MOONY, .20, .14, .74), open_="foot", grid=.0095, most=.018, cell=(0, .54, 1, .46))])
     if not want or "KoFigures" in want:
         P = []
         for i, (pose, r) in enumerate((("reaching", .55), ("singer", .47), ("drummer", .44), ("listening", .58))):
-            s, t = standing(pose, r, i); P.append(cv.Piece(pose, s, (-.84, -.80, 0.), (.84, .52, 2.0), tris=5600, fine=t, colour=granite(MOONY, .22, .15, .58), open_="foot", grid=.0105, most=.012))
+            s, t = standing(pose, r, i); P.append(cv.Piece(pose, s, (-.84, -.80, 0.), (.84, .52, 2.0), tris=5600, fine=t, colour=granite(MOONY, .28, .17, .74), open_="foot", grid=.0105, most=.018))
         cv.bake(out/"KoFigures", P)
     if not want or "KoGuard" in want:
-        cv.bake(out/"KoGuard", [cv.Piece("guard", guard, (-1.34, -.60, 0.), (1.34, 0., 2.24), tris=2600, fine=guarded, colour=granite((.36, .355, .32), .55, .45, .66), open_="back", grid=.013, most=.02)])
+        cv.bake(out/"KoGuard", [cv.Piece("guard", guard, (-1.34, -.60, 0.), (1.34, 0., 2.24), tris=2600, fine=guarded, colour=granite((.36, .355, .32), .55, .45, .66), open_="back", grid=.013, most=.035)])
 
 
 def put(m, name, at=(0, 0, 0), yaw=0., tall=None, col=1.):

@@ -6,12 +6,12 @@
   "hill-6.jpg"
  ],
  "renders_sha": [
-  "84a22aaab75b257f3b68a6c73a33b2082870c150dd537c2d659bc88f3b21bbf4",
-  "453bd645861d3f26763a7e600bb8da7a72ebb1b4937e20ed91ca982900d5201a"
+  "d60669c9a0756693dc30ef883c027beac54a7ac2422bb543e58d0950de30f8f7",
+  "1145eb8174e098c630b17c006796f772f80ed75e5ffbb1e5cc797d2d16446a98"
  ],
  "whole": {
-  "says": "Ours is flatter and cleaner: thinner roof of smooth strips with no stray fibre, no root-hung skylight, little moss or litter on the floor, plain table and fire bed. Wall paving not counted.",
-  "score": 65
+  "says": "Round stone room with lashed reed roof, shelves, niche, hearth and benches all present and well made; poorer in the wall stones (flat faces, shallow thin joints), no moss in the floor joints, thin flat litter, a crude three-strip chime and a few missing fine pieces.",
+  "score": 88
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed roof, wall-plate beam, wall",
-   "says": "Roof poorer: thin separate flat strips and a sparse lattice with saw-tooth bands, against a dense packed stick layer with stray fibre on thick lashed poles.",
-   "score": 55
+   "there": "thatch, lashed poles and braces, timber wall plate, stone wall",
+   "says": "Roof as rich or richer; wall stones flatter with painted faces and shallow joints.",
+   "score": 92
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed roof, herb rack, beam, wall",
-   "says": "Same thin flat roof; lashings are small blocks; herb rack is good but the roof lacks depth and fibre.",
-   "score": 55
+   "there": "roof lattice, rack of hung herb bunches, wall plate, stone wall",
+   "says": "Herbs add richness over the study; wall stones shallower.",
+   "score": 95
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed roof with hanging roots, beam, wall",
-   "says": "Roots are stiff straight sticks, not fine pale roots; no lit smoke hole, black gaps at the top; roof thin.",
-   "score": 45
+   "there": "reed roof with braces, a few hanging strands, wall plate, stone wall",
+   "says": "Roof good; hanging roots are a few flat strips against the study's fine pale tangle.",
+   "score": 91
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "green tube chime, roof, beam, wall",
-   "says": "Chime is a few plain smooth tubes on a ring against many small cast bells on knotted cords; roof thin.",
-   "score": 45
+   "there": "hung chime of three green strips on a ring, roof, wall",
+   "says": "Chime is three flat torn-edged strips with painted gradient against many cast bells on knotted cords.",
+   "score": 74
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7
    ],
    "render": 1,
-   "there": "carved stone seat end with candle; wall",
-   "says": "Seat end is a clean squared block with a shallow carving, less worn and mossed; no beads set in the wall here (those elsewhere read as loose glossy balls). Wall not counted.",
-   "score": 70
+   "there": "stone wall, carved stone seat end with candle, bench",
+   "says": "Wall faces flat and some stones sheared into thin wedges; seat end carving well made. Beads are in render 2.",
+   "score": 89
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "niche with pale figure, stone shelves, frame",
-   "says": "Figure is a thin flat pale doll, poorer in modelling than the carved idol; niche and shelves well made.",
-   "score": 75
+   "there": "niche with idol, stone shelves on corbels, hearth crane, jar",
+   "says": "Niche and shelves good; the idol is a thin smooth grey figure with little carving or age.",
+   "score": 88
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stone shelves, fire frame and cauldron, chest",
-   "says": "No carved mask; frame is a smooth orange rusted bar; shelves fine.",
-   "score": 70
+   "there": "shelves, crane with chain and pot, wall, small plants",
+   "says": "Shelves and crane good; no carved mask or anything like it on the shelves, wall flat.",
+   "score": 88
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.4
    ],
    "render": 1,
-   "there": "wall and stand-ins only",
-   "says": "Only the wall paving, stand-ins and one bead: not counted.",
-   "score": null
+   "there": "stone wall above chest and bench",
+   "says": "Wall stones flat and evenly grey, joints shallow, less bevel and grain (stand-ins not counted).",
+   "score": 90
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.6
    ],
    "render": 1,
-   "there": "bench with mat behind the table",
-   "says": "Stone bench mostly hidden under a flat mat; no worn slab face or wear. Table, cups, bowls not counted.",
-   "score": 70
+   "there": "stone bench under woven mat (table goods are stand-ins)",
+   "says": "Bench edge and block sound; softer and thinner than the study's heavy slab.",
+   "score": 90
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "table edge, hearth stones, flag floor",
-   "says": "Floor has wide flat dark joints, almost no moss, leaves are uniform bright flecks, no twigs or grit.",
-   "score": 65
+   "there": "hearth stones and charred logs, flag floor, green leaf chips",
+   "says": "Ring stones small and loose, floor joints without moss, litter is sparse flat green chips.",
+   "score": 82
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "hearth ring, grey disc with logs, flag floor",
-   "says": "Stones good; no ash heap, only a flat grey disc with smooth sticks; floor short of moss and litter.",
-   "score": 70
+   "there": "hearth ring with crossed logs and embers, flags",
+   "says": "Embers and logs good; stones low-facet and uneven ring, no moss in joints, leaf litter reads as paper chips.",
+   "score": 85
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stone bench on legs with mat",
-   "says": "Slab and legs well made but less weathered, slab covered by a flat mat.",
-   "score": 80
+   "there": "stone slab bench on stone legs with woven mat (pale lumps not counted)",
+   "says": "Bench sound; edges soft and stone surface plainer, no leaves gathered beneath.",
+   "score": 91
   }
  ],
- "whole_sha": "5a9395f3622214721186fe6d870eefcf9f98d8832419c15a5642d2357f291c9a"
+ "whole_sha": "8b3507f813153ef911258459f0a34b8594c35980ac25b61cefdee9a8ddf80d1b"
 }

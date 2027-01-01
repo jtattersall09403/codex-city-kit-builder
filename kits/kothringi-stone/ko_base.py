@@ -367,6 +367,6 @@ def surround(m, f, o, wide=.30, out=.07, back=.10, size=.34, mat=STONE, g=None, 
         if Q[1][1] < cz: Q[1][1] = cz
         if Q[2][1] < cz: Q[2][1] = cz
         lo = [np.asarray(f(x, z, -back)).reshape(3) for x, z in Q]
-        hi = [np.asarray(f(x, z, d)).reshape(3) for x, z in Q]
+        hi = [np.asarray(f(x, z, d if out > .03 or k_ in (0, 3) else d-.025)).reshape(3) for k_, (x, z) in enumerate(Q)]          # a frame flush with its wall falls away to it, so that no stone shows a dark side
         C.append(lo+hi)
     stones(m, C, mat, col, .022, .008, g, skip=(0,))

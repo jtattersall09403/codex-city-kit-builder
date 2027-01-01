@@ -174,6 +174,10 @@ def ends():
     return m
 
 
+WAX = ((-1.02, -.02, .17), (.92, -.02, .17), (-1.5, .9, .03), (1.42, 1.2, .03), (.1, -.03, .17))
+DISHES = ((-.55, -.06, .17, -110), (1.16, -.42, .03, 200), (-1.35, -.35, .03, -40), (.48, 2.64, 1.325, -100), (-.72, 2.56, .825, -80))
+
+
 def tombdress():
     """Glass in the rings of the dome like a night sky, the kings' black stone low on one side, a ring cut in the floor, wax on the step."""
     m, g = Mesh(), np.random.default_rng(8)
@@ -191,9 +195,14 @@ def tombdress():
     k = 26
     R_ = [cuboid((1.62*math.cos(q), .55+1.62*math.sin(q), -.17), (.26, math.tau*1.62/k*.97, .20), q) for q in np.linspace(0, math.tau, k+1)[:-1]]
     stones(m, R_, STONE, tone(g, k, .8, 1.), .02, .006, g)
-    for i, (x, y, z) in enumerate(((-1.0, -.02, .17), (.95, -.02, .17), (-1.5, .9, .03), (1.42, 1.2, .03), (.1, -.03, .17))):
-        X.wax(m, (x, y, z), 6, i+20, .18)
-    K.disc_cut(m, (0, 2.78, 2.05), (0, -1, 0), .9, "ring1")
+    for i, (x, y, z) in enumerate(WAX):
+        X.wax(m, (x, y, z), 6, i+20, .10)
+    for x, y, z, a in DISHES: X.claylamp(m, (x, y, z), a*D)
+    T.targe(m, (0, 2.79, 1.98), (0, -1, 0), .44)
+    for s in (-1, 1):                                        # two copper dishes on their chains beside the coffin
+        m.add(T.lamp(5+s, .9)[0], (s*1.55, .9, 3.0)); T.wire(m, [(s*1.55, .9, 3.0), (s*1.55, .9, 3.72)], .009, sides=3)
+    X.litter(m, (0, -.55, .012), 2.2, .7, 60, 12); X.litter(m, (0, -.05, .17), 1.9, .25, 40, 13)
+    for i in range(7): X.bunch(m, (-.62+.2*i+.03*math.sin(i*5), -.04, .30), .16, .07, i, .9) if i % 3 == 1 else None
     return m
 
 
@@ -338,9 +347,12 @@ def tomb(S):
     R.put("TombDome"); R.put("TombDress"); R.put("CaptainBier", 0, .55, 0, 0, "the captain's coffin"); R.put("ShelfC2", 0, 0, 0, math.pi/2, "shelves for what he owned")
     piece("LampWire2", lambda: (lambda m: (T.wire(m, [(0, 0, 0), (0, 0, .62)], .010, sides=4), m)[1])(Mesh())); R.put("LampWire2", 0, .1, 3.55, 0, "the lamp's wire"); R.put("Lamp2", 0, .1, 3.55)
     R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLamp2", at=[0, .1, 2.80], light=True, why="lit again by those who opened the door"))
-    for i, q in enumerate(((-1.0, -.02, .17), (.95, -.02, .17), (-1.5, .9, .03), (1.42, 1.2, .03), (.1, -.03, .17))):
+    for i, q in enumerate(WAX):
         if q[1] < 0:                                         # the two behind the coffin have burnt out
-            R.flames(q, 6, i+20, .18, few=2)
+            R.flames(q, 6, i+20, .10, few=2)
+    for i, (x, y, z, a) in enumerate(DISHES):
+        if i != 2: R.fires.append(dict(id=f"dish{i}", kind="candle", fixture="built in", at=[round(x+.109*math.cos(a*D), 3), round(y+.109*math.sin(a*D), 3), z+.056], light=False, width=.03, height=.06, why="somebody has been here since"))
+    for s in (-1, 1): R.fires.append(dict(id=f"bowl{s}", kind="candle", fixture="built in", at=[s*1.55, .9, 2.14], light=False, width=.06, height=.10, why="lit again by those who opened the door"))
     R.lights.append(dict(id="wax", kind="glow", at=[0, -.6, .55], radius=3.2, strength=.7, colour=[1., .66, .34], shadow=False, fixture="the candles on the coffin's step"))
     R.door("tomb/in", 0, -3.15, 0, 90, 1.2, 2.05, "Barracks", "back to the barracks", leaf="TombDoor", partner="knights/tomb/door")
     R.spot("lid", "top", 0, .55, .88, 0, (1.7, .7, .6), True); R.spot("shelf", "top", 0, 2.70, .80, math.pi, (2.2, .28, .44), True); R.spot("shelf2", "top", 0, 2.70, 1.30, math.pi, (2.2, .28, .44), True)

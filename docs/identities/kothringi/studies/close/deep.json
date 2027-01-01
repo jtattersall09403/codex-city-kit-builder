@@ -6,58 +6,58 @@
   "deep-2.jpg"
  ],
  "renders_sha": [
-  "bc3ed7f2097cea072f7bc00a39d71130d02f00cf85472539e7e4e3a54e63a079",
-  "c6f872b1b59df475c2738222b9e768b757d38e755a67435193a15e57626b04fd"
+  "410236a695a508cb66e08776de1c11219a47af8ef2423c260ac9aeb1911f87ba",
+  "bf9490cdf2fdb7c0f2813b491e53b949fc35afbe4e35b874073a2f07637b25e1"
  ],
  "whole": {
-  "says": "Tomb front is as good as the study's; the bank around it is smooth bare brown earth with repeated striped stems and smooth boulders, the great roots are absent, and two tall pillars stand in front of the gate.",
-  "score": 78
+  "says": "The tomb front (deep-jointed stone, arch, carved discs, gate, creeper, beads) holds up well; the setting is poorer: bare smooth earth bank with flat block rocks, no great roots or mossed ledges over the wall, hoist half buried in fronds, and two plain tall pillars standing in the front of the view.",
+  "score": 83
  },
  "squares": [
   {
    "square": "A1",
    "shows": "free tree, far woods, mossed boulders, ferns, the top of a tapered standing stone",
    "ours": [
-    2.3,
-    3.8,
-    3.0,
-    5.2
+    0.3,
+    4.3,
+    1.4,
+    6.2
    ],
    "render": 1,
-   "there": "top of a weathered standing stone against leaves",
-   "says": "Only the stone top is built; its surface and chamfer are as rich. Crop is only 179 px wide.",
-   "score": 95
+   "there": "carved standing stone top before a bank",
+   "says": "The stone is as well made as the study's and carved; free trees not counted.",
+   "score": 100
   },
   {
    "square": "A2",
    "shows": "free-standing great trees hung with creeper, far rocks",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "Not counted: free-standing trees and far rocks.",
+   "there": "",
+   "says": "Free-standing trees and far rocks: nothing built, not counted.",
    "score": null
   },
   {
    "square": "A3",
    "shows": "leaning timber hoist with pulley wheel, rope, hook, bead-strung wire; small stone cairn top",
    "ours": [
-    5.2,
-    1.0,
-    6.5,
+    5.8,
+    0.8,
+    6.8,
     3.0
    ],
    "render": 1,
-   "there": "timber hoist legs, lumpy dark wheel, green lashing, beaded line, rope; foot hidden in ferns",
-   "says": "Study richer: clear pulley wheel, iron hook and cross-brace; ours wheel is a shapeless knob and no hook or brace shows.",
-   "score": 80
+   "there": "hoist legs and pulley head with bead string and rope, behind fronds",
+   "says": "Fronds cover the lower half; no hook or cross brace visible, no cairn top beside it.",
+   "score": 76
   },
   {
    "square": "A4",
    "shows": "free-standing tree and hanging moss against sky",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "Not counted: free-standing tree and sky.",
+   "there": "",
+   "says": "Free-standing tree and moss against sky: not counted.",
    "score": null
   },
   {
@@ -70,9 +70,9 @@
     6.3
    ],
    "render": 1,
-   "there": "standing stones, stone stumps, smooth boulders, broad leaf cards on a flat brown earth wall",
-   "says": "Study much richer: dense ground creeper, fern clumps and a mossed shelf; ours is smooth bare earth, striped stems and lichen-smooth rocks.",
-   "score": 60
+   "there": "cairn steps, standing stones, carved block, bank with shrubs and a flat rock face",
+   "says": "Stones good; the rock shelf is a flat stretched-texture block with no rounded form or moss cap, bank growth thinner.",
+   "score": 82
   },
   {
    "square": "B2",
@@ -84,9 +84,9 @@
     8.0
    ],
    "render": 2,
-   "there": "tomb wall with fieldstone, two discs, arch, gate, ivy",
-   "says": "Masonry and discs equal or richer; the great roots over the top are missing and the bank beside the wall is flat earth.",
-   "score": 87
+   "there": "left half of tomb wall with discs, arch, gate, creeper, beads",
+   "says": "Wall, discs and arch as rich; no great roots gripping the top, bank behind is plain.",
+   "score": 89
   },
   {
    "square": "B3",
@@ -98,23 +98,23 @@
     8.0
    ],
    "render": 2,
-   "there": "right half of tomb wall, disc, arch, ivy, beads, basket, rubble",
-   "says": "Wall equal; no roots gripping the coping and no mossed rock ledge; ivy lies as flat leaf-card mats over the stones.",
-   "score": 83
+   "there": "right half of tomb wall with disc, gate, creeper, beads, stepped coping",
+   "says": "Wall good and creeper full; no roots over the coping, no mossed rock ledge, bare smooth earth with loose blocks stuck on it.",
+   "score": 85
   },
   {
    "square": "B4",
    "shows": "carved standing stone, beaded cairn with dark mouth, fern bank, mossed ledge, rooted tree",
    "ours": [
-    7.4,
-    4.7,
-    8.3,
+    7.8,
+    4.4,
+    9.5,
     7.4
    ],
    "render": 1,
-   "there": "wave-carved standing stone with a cairn mostly hidden behind a pillar, smooth boulder bank",
-   "says": "Stone equal; study richer behind: mossed ledge with hanging rootlets and a thick fern bank; ours smooth rounded rocks and bare earth.",
-   "score": 68
+   "there": "beaded cairn with dark mouth, standing stones, block cliff behind",
+   "says": "Cairn good; cliff is flat facets with smeared texture, no mossed ledge, roots or fern bank around it.",
+   "score": 80
   },
   {
    "square": "C1",
@@ -126,9 +126,9 @@
     8.5
    ],
    "render": 1,
-   "there": "beaded cairn with stacked stones and tumbled foot",
-   "says": "Cairn as rich or richer; bare ground not counted.",
-   "score": 95
+   "there": "beaded cairn foot, fronds, earth and grass",
+   "says": "Cairn sound; no tumbled stones spread at its foot.",
+   "score": 86
   },
   {
    "square": "C2",
@@ -140,9 +140,9 @@
     9.6
    ],
    "render": 2,
-   "there": "large flag paving with edge stones; jars and box",
-   "says": "Paving has good relief; study has broken flags with grass in the joints, ours ends in a hard edge on flat dirt. Jars not counted.",
-   "score": 92
+   "there": "set paving before the gate with offerings",
+   "says": "Paving stones rounded, deep and richer than the study's broken ones (jars and box are stand-ins).",
+   "score": 96
   },
   {
    "square": "C3",
@@ -154,9 +154,9 @@
     10
    ],
    "render": 2,
-   "there": "rubble blocks, paving edge, basket, candle",
-   "says": "Rubble has good texture but the blocks are near-identical rounded boxes set on flat dirt.",
-   "score": 88
+   "there": "tumbled rubble blocks, shrubs, earth (basket and vessel are stand-ins)",
+   "says": "Rubble good in form; blocks lie as clean separate pieces with smeared faces and little grit or moss between.",
+   "score": 90
   },
   {
    "square": "C4",
@@ -168,10 +168,10 @@
     8.8
    ],
    "render": 1,
-   "there": "pillar foot on smooth bare dirt",
-   "says": "Stone surface as rich; no rubble or broken base where it meets the ground.",
-   "score": 83
+   "there": "foot of a tall plain pillar, cairn behind, grass",
+   "says": "Pillar shaft is a plain cylinder with one grain texture, no rubble or earth heaped at its foot.",
+   "score": 76
   }
  ],
- "whole_sha": "5ecc196de6c893b8b1f79e68b0d6939a4ca1d0441eda12f9fe44fc8489fe034f"
+ "whole_sha": "6cb736f56fb32d872b4f5d1dee0754eac037b805cb4b6a38d709f1a81a50a95d"
 }

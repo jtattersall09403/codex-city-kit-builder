@@ -143,7 +143,7 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
     if cap if cap is not None else side == "both":
         C, s = [], lo
         while s < hi-.12:
-            L = min(g.uniform(.34, .62), hi-s)
+            L = min(g.uniform(.34, .62)*(1.35 if r > 6 and not near[0] else 1.), hi-s)
             c = s+L/2
             z = float(min(np.interp(v, A, Z) for v in (s+.03, c, s+L-.03)))
             up = float(max(np.interp(v, A, Z) for v in (s-.12, c, s+L+.12)))-z
@@ -156,7 +156,7 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
             s += L
         C, K = np.array(C), tone(g, len(C), .62 if ruin else .70, .98)*(1-moss*.25*np.array([.5, .3, .9]))
         if not near[0]:                                      # of a wall that is one of many: every third stone keeps its arris, the rest slope a little more
-            q = np.arange(len(C)) % 3 > 0
+            q = np.arange(len(C)) % (3 if r < 6 else 5) > 0
             D_ = C[q]
             mid = D_[:, 4:].mean(1, keepdims=True)
             D_[:, 4:] = mid+(D_[:, 4:]-mid)*.86
@@ -234,7 +234,7 @@ def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
     A = np.linspace(0, math.tau, k+1)[:-1]+g.uniform(0, 1, (n, 1))
     R = g.uniform(.93, 1.05, (n, k))
     sq = lambda v: np.sign(v)*np.abs(v)**.42                        # a worn block, never an egg
-    u, v = sq(np.cos(A))*R*T[:, :1]/2, sq(np.sin(A))*R*T[:, 1:2]/2
+    u, v = sq(np.cos(A))*R*T[:, :1]*.555, sq(np.sin(A))*R*T[:, 1:2]*.56
     c, s = np.cos(T[:, 2:]), np.sin(T[:, 2:])
     z0 = gz(X[:, 0], X[:, 1])+lift+g.normal(0, .010, n)
     lean = g.normal(0, .05, (n, 2))
@@ -264,12 +264,18 @@ def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
         m.tris(mat, np.stack(P, 2).reshape(-1, 3, 3), np.stack([uv(q) for q in P], 2).reshape(-1, 3, 2), np.clip(np.stack([full(q) for q in C], 2), 0, 1).reshape(-1, 3, 3), np.stack(N, 2).reshape(-1, 3, 3))
 
 
-def way(line, wide, ground, seed=0, lift=.018, ragged=.35):
+def way(line, wide, ground, seed=0, lift=.026, ragged=.35, size=(.43, .34)):
     """A cobbled way laid on the land along points (x, y): it follows ground(x, y), and its edges run out among the grass stone by stone. Foot: the scene's own height."""
     m, g = Mesh(), np.random.default_rng(seed)
     c = sh.LineString(np.asarray(line, float))
     gz = np.vectorize(lambda x, y: float(ground(x, y)))
-    X_, T_ = cobbled(c, wide, ragged, g)
+    X_, T_ = cobbled(c, wide, ragged, g, size)
+    n = max(2, round(c.length/1.1)); S_ = np.linspace(0, c.length, n+1); rows = []          # what lies between the stones: trodden earth, broken flags and moss, its edge lost among the cobbles
+    for i, s in enumerate(S_):
+        p, q = (np.array(c.interpolate(v).coords[0]) for v in (max(0, s-.1), min(c.length, s+.1))); d = (q-p)/max(np.linalg.norm(q-p), 1e-9); o = np.array([-d[1], d[0]]); w = wide*(.46+.07*math.sin(s*2.3+seed))
+        rows.append([(p+q)/2+o*v for v in (-w, -w*.4, w*.4, w*(.94+.1*math.sin(s*3.1)))])
+    B = np.array(rows); Z = gz(B[..., 0], B[..., 1])+np.array([-.05, lift-.008, lift-.008, -.05])
+    m.grid(PAVE, np.concatenate([B, Z[..., None]], -1), B/2.2, np.array([.46, .50, .36])*np.array([.8, 1., 1., .8])[None, :, None]*np.ones((n+1, 4, 3)), True)
     cobbles(m, X_, T_, gz, g, lift)
     return m
 
@@ -628,10 +634,10 @@ def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
     import ko_sculpt
     for s in (0., math.pi):
         q = Mesh()
-        ko_sculpt.put(q, "guard", (0, 0, 0), s, col=np.array([.62, .64, .55]))
+        ko_sculpt.put(q, "guard", (0, 0, 0), s, col=np.array([.56, .57, .48]))
         for k_, L_ in q.parts.items():
             for P_, U_, C_, N_ in L_:
-                P_ = (P_-[0, 0, 1.10])*[wide/1.7, thick/.75, wide/1.7]
+                P_ = (P_-[0, 0, 1.10])*[wide/1.7, thick/.75*.80, wide/1.7]
                 m.tris(k_, P_ @ M.T+p, U_, C_, N_ @ M.T)
     m.hull([M @ np.array([x*wide*.74, y*thick*.55, z])+p for x in (-1, 1) for y in (-1, 1) for z in (-.14, .16)])
     fil = []

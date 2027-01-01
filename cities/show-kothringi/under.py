@@ -11,7 +11,7 @@ import ko_gear as G
 import ko_green as L
 import ko_metal as T
 import ko_stone as K
-from ko_base import CLAY, MOON, ROCK, STONE, Mesh, cuboid, heap, stones, wave
+from ko_base import CLAY, MOON, ROCK, STONE, Mesh, cuboid, heap, stones, tone, wave
 import site_
 from site_ import D, FOOT, LOW, Scene, Space, piece
 
@@ -75,9 +75,9 @@ def models():
     piece("ChimeDoor", lambda: T.gate(1.7, 2.55)); piece("Behind", behind)
     for i, (h, s, o) in enumerate(((3.1, "hive", False), (2.5, "cone", False), (2.7, "tower", False), (1.9, "boat", True), (1.7, "hive", True))):
         piece(f"Cairn{i}", lambda h=h, s=s, o=o, i=i: K.cairn(h, s, i, 110 if h > 2 else 60, o, .42), big=True)
-    piece("Cavern", lambda: Q.cavern(10., 8.8, [dict(a=90, w=1.7, h=2.6), dict(a=-80, w=1.7, h=2.6), dict(a=180, w=3.4, h=3.1, square=True)], 5, wild=1.0, beads=190, eye=1.0), big=True)
+    piece("Cavern", lambda: Q.cavern(10., 8.8, [dict(a=90, w=1.7, h=2.6), dict(a=-80, w=1.7, h=2.6), dict(a=180, w=3.4, h=3.1, square=True)], 5, wild=1.0, beads=190, eye=1.8), big=True)
     piece("CavernDress", caverndress, big=True)
-    piece("CavernFloor", lambda: Q.cavefloor(10., 2, (-2.0, -.6, 3.3, .8)), big=True)
+    piece("CavernFloor", lambda: Q.cavefloor(10., 2, (-2.0, -.6, 3.3, .8), slabs=1.35), big=True)
     piece("Joint", lambda: Q.joint(4.6, 3.6, 4)[0])
     piece("OldWall", oldwall)
     for i, (p, r) in enumerate((("reaching", 1.0), ("singer", .85), ("drummer", .8), ("listening", 1.05))):
@@ -241,6 +241,8 @@ def bank():
         x = -4.6+.62*i
         y = 3.0+.5*(i % 3)
         stones(m, [cuboid((x, y, h(x, y)-.18), (g.uniform(.4, .8), .5, g.uniform(.3, .5)), g.uniform(-.4, .4))], ROCK, .8*np.array([.9, 1., .75]), .08, .04, g)
+    for i, (x0, s, L_, r) in enumerate(((-5.0, 1.1, 3.6, .17), (-3.2, .9, 2.9, .11), (2.4, 1.0, 3.3, .15), (3.6, 1.2, 3.9, .18))):      # roots of the trees above come over the wall's shoulders and grip it
+        L.over(m, Brow(x0, 2.4), s, L_, r, i*5+40, back=.5, fork=3, moss=.5, bounds=(-1.2, 3.4, .0, 4.4))
     for i, (x0, w) in enumerate(((-4.8, 3.4), (-1.7, 3.4), (1.5, 3.5))):
         L.climber.spill(m, Brow(x0, w), .1, w-.1, L.LOOK, drop=2.4, seed=i+90, back=.6)
     return m
@@ -249,9 +251,14 @@ def bank():
 def caverndress():
     """Roots through the crown, the day over it, a wire of small bells across the roof, wax on the ledges and slabs to step on through the pool."""
     m, g = Mesh(), np.random.default_rng(6)
-    X.day(m, lambda s, z: np.stack([s, z-1.6, 10.0+0*s], -1), 3.4, 3.2)
+    X.day(m, lambda s, z: np.stack([s, z-1.6, 10.0+0*s], -1), 5.4, 5.2)
     A = np.linspace(0, math.tau, 8)[:-1]
-    L.hanging(m, [(1.1*math.cos(a), 1.1*math.sin(a), 9.5) for a in A], (1.2, 3.4), .05, 3, 3)
+    R_ = []                                                  # the crown has broken: beds of rock stick out round the hole, and roots and moss come over them
+    for i in range(26):
+        a, q, z = i*math.tau/26+g.uniform(-.1, .1), g.uniform(1.55, 2.25), g.uniform(8.3, 9.1)
+        R_.append(cuboid((q*math.cos(a), q*math.sin(a), z), (g.uniform(.7, 1.5), g.uniform(.5, 1.0), g.uniform(.18, .42)), a, lean=(g.uniform(-.2, .2), g.uniform(-.2, .2)), top=g.uniform(.7, 1.)))
+    stones(m, R_, ROCK, tone(g, 26, .55, .95), .05, .05, g)
+    L.hanging(m, [(1.5*math.cos(a), 1.5*math.sin(a), 8.9) for a in np.linspace(0, math.tau, 13)[:-1]], (1.2, 3.6), .07, 3, 4)
     g2 = np.random.default_rng(31)
     for i in range(26):                                      # stone that has grown down from the roof, in families
         a, q = g2.uniform(0, math.tau), g2.uniform(1.8, 7.6)
@@ -267,9 +274,10 @@ def caverndress():
     T.wire(m, W_, .02)
     for i in range(2, 21, 2):
         T.wire(m, [W_[i], W_[i]-[0, 0, .22+.1*(i % 3)]], .008, sides=3)
-        m.add(T.bell(.085+.02*(i % 3), clapper=False), W_[i]-[0, 0, .22+.1*(i % 3)])
+        m.add(T.bell(.13+.03*(i % 3), clapper=False, new=i % 4 > 0), W_[i]-[0, 0, .22+.1*(i % 3)])
     C = [cuboid((x, y, -.24), (g.uniform(.7, 1.05), g.uniform(.6, .85), .22), g.uniform(0, 3), top=.92) for x, y in ((1.35, -1.6), (.55, -2.5), (-.5, -3.2), (-1.7, -3.7), (-3.1, -3.6), (-4.3, -2.9), (-5.1, -1.9))]
-    stones(m, C, STONE, .72, .05, .03, g)
+    C = [np.asarray(c)+np.repeat(g.uniform(-.14, .14, (4, 3))*[1, 1, .25], 2, 0).reshape(4, 2, 3).transpose(1, 0, 2).reshape(8, 3) for c in C]
+    stones(m, C, ROCK, tone(g, len(C), .55, .85), .06, .03, g)
     for q in C:
         m.hull(q)
     for i, (x, y, z) in enumerate(((3.0, .95, .84), (2.4, -.25, .84), (6.35, -.75, .06), (-3.4, 6.7, .92), (6.3, 1.2, .05))):
@@ -283,10 +291,10 @@ def build():
     S.put("Front", 0, 2.4, .6, 0, "the gate in the hill")
     S.put("ChimeDoor", 0, 2.1, .66, 0, "the gate of the cairn hall", door="deep/mouth/out")
     S.doors.append(dict(id="mouth", slot="deep/mouth/out", building="Front", key="ChimeDoor", to="CairnHall", at=[0, 2.1, .66], turn=0., arrival=[0, .4, .7], w=1.7, h=2.6))
-    S.put("Hoist", 4.6, 11.6, None, .5, "the hoist that let the dead down")
+    S.put("Hoist", 3.6, 7.6, None, .5, "the hoist that let the dead down")
     S.put("Menhir0", -4.8, -1.4, None, .4, "a standing stone"); S.put("Menhir3", 5.2, -2.2, None, -.5, "a standing stone"); S.put("Menhir3", -8.4, -1.2, None, 1.2, "a standing stone")
     S.put("Cairn3", -8.4, -4.4, None, .8, "an opened cairn"); S.put("Cairn4", 8.6, .6, None, -.6, "an opened cairn"); S.put("Cairn1", 9.6, 7.6, None, 0, "a cairn on the slope")
-    S.put("Column", -2.5, -7.4, None, .3, "a column for a cable"); S.put("ColumnBroken", 2.1, -8.6, None, 1.1, "a column, snapped")
+    S.put("Column", -6.9, -7.6, None, .3, "a column for a cable"); S.put("ColumnBroken", 6.6, -8.2, None, 1.1, "a column, snapped")
     S.put("FaceStone", -6.6, .1, None, .35, "a face cut in a standing block"); S.put("FaceStone2", 7.2, -2.6, None, -.55, "a face cut in a standing block")
     S.put("Rubble", 3.9, 1.0, None, .3, "fallen stones")
     S.views = {"from the path": ((-.3, -14.6, 2.4), (.1, 3, 3.1), 24), "at the gate": ((2.6, -5.2, 2.4), (-.4, 2.4, 2.4), 22), "from the slope": ((15, -6, 6.4), (0, 4, 3), 28), "from the west": ((-13.5, -5.5, 2.6), (0, 3.4, 2.9), 26)}
@@ -297,10 +305,10 @@ def build():
         for j, p in enumerate(X.wax(Mesh(), (x, y, S.g(x, y)+.02), 7, i+60, .16)[:3]):
             S.fires.append(dict(id=f"deep/wax{i}{j}", kind="candle", fixture="built in", at=[round(float(v), 3) for v in p], width=.035, high=.085, what="a light left for the dead"))
     S.grow(FOOT, [(x+.4*(i % 3), y) for i, (x, y) in enumerate([(s*(2.2+.55*j), 1.35-.10*j) for s in (-1, 1) for j in range(6)]+[(-4.8, -2.1), (5.2, -2.9), (-6.4, 2.6), (8.4, -.4), (-8.4, -5.2), (-7.3, -3.7), (4.3, .1)])], 5, clear)
-    S.grow(LOW, [(x, y) for x in np.arange(-15, 16, 1.7) for y in np.arange(4.2, 20, 2.1) if abs(x-4.6) > 2.6 or abs(y-11) > 3], 6, clear)
-    S.grow((("fern", .5, 1.2), ("leafy", .7, 1.4), ("fern", .6, 1.1), ("shrub", .8, 1.5)), [(x+.35*math.sin(x*7+y*3), y) for x in np.arange(-15, 15.5, .74) for y in np.arange(1.7, 6.6, .8) if abs(x) > 4.7 or y > 4.6], 16, clear[:-4])
+    S.grow(LOW, [(x, y) for x in np.arange(-15, 16, 1.7) for y in np.arange(4.2, 20, 2.1) if abs(x-3.6) > 2.8 or abs(y-7.4) > 3], 6, clear)
+    S.grow((("fern", .5, 1.2), ("leafy", .7, 1.4), ("fern", .6, 1.1), ("shrub", .8, 1.5)), [(x+.35*math.sin(x*7+y*3), y) for x in np.arange(-15, 15.5, .74) for y in np.arange(1.7, 6.6, .8) if (abs(x) > 4.7 or y > 4.6) and (abs(x-3.6) > 1.5 or y < 5.2)], 16, clear[:-4])
     S.put("Bank", 0, 0, 0, 0, "rock and roots in the bank")
-    S.forest(12, 52, 80, 31, gaps=[(248, 284)], clear=clear+[(4.6, 9.5, 5.5), (0, 0, 9)])
+    S.forest(12, 52, 80, 31, gaps=[(248, 284)], clear=clear+[(3.6, 8.2, 5.5), (0, 0, 9)])
     S.grow((("tree", 10., 13.),), [(-6.5, 8.6), (9.4, 13.5), (-1.6, 12.4), (-12.6, 7.5)], 8)
     for i, (k, x, y, h) in enumerate((("fern", -3.2, .9, .8), ("fern", 5.9, -.6, .7), ("shrub", 7.4, 4.4, 1.3), ("shrub", -8.6, 5.2, 1.4), ("leafy", -5.4, 1.6, 1.1), ("tree", -14, 12, 10), ("tree", 15, 16, 12), ("fern", 2.6, -2.9, .5))):
         S.plants.append(dict(id=f"deep/p{i}", kind=k, at=[x, y, S.g(x, y)], tall=h))
@@ -459,4 +467,4 @@ def cairns(S):
     for i, a in enumerate((73, 128, -122, -36)):
         R.fires.append(dict(id=f"f{i}", kind="candle", fixture="held", at=[7.3*math.cos((a+9)*D), 7.3*math.sin((a+9)*D), .05], light=True, why="set down before the carved singer"))
     R.view("a singer in the rock", (1.5, 4.6, 1.7), (8.4*math.cos(73*D), 8.4*math.sin(73*D), 1.4), 26)
-    R.view("from the way out", (1.4, -8.4, 1.8), (-.8, 1.5, 1.7), 17); R.view("across the pool", (3.2, 5.6, 1.8), (-6, -1.6, 1.4), 18); R.view("the older wall", (-6.2, .8, 1.7), (-9.6, -.2, 1.6), 20); R.view("the finished statue", (4.6, 1.7, 1.7), (7.3, .1, 1.1), 24); R.view("from the way up", (.2, 8.2, 1.9), (.4, -3, 1.3), 16)
+    R.view("from the way out", (1.4, -8.6, 1.8), (-.8, 1.5, 3.0), 16); R.view("across the pool", (3.2, 5.6, 1.8), (-6, -1.6, 1.4), 18); R.view("the older wall", (-6.2, .8, 1.7), (-9.6, -.2, 1.6), 20); R.view("the finished statue", (4.6, 1.7, 1.7), (7.3, .1, 1.1), 24); R.view("from the way up", (.2, 8.2, 1.9), (.4, -3, 1.3), 16)

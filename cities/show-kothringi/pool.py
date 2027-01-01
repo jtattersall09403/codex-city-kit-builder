@@ -10,7 +10,7 @@ import ko_green as L_
 import ko_gear as G
 import ko_metal as T
 import ko_stone as K
-from ko_base import (BEAD, CLOTH, COPPER, FIELD, GOODS, IRON, METAL, NEW, OLD, PAVE, REED, STONE, TIMBER, WOOD, Mesh, cord, craft, cuboid, heap, skin, stones, tone, wave)
+from ko_base import (BEAD, CLAY, CLOTH, COPPER, FIELD, GOODS, IRON, METAL, NEW, OLD, PAVE, REED, STONE, TIMBER, WOOD, Mesh, cord, craft, cuboid, heap, skin, stones, tone, wave)
 from lite import cover, wares, works
 from site_ import D, FOOT, LOW, Scene, Space, piece
 
@@ -77,7 +77,7 @@ def models():
     piece("SmallHouse", lambda: keepers(3.3, 2.4, [dict(a=-90, w=1.05, h=2.05), dict(a=-10, w=.45, h=.62, z=1.25), dict(a=190, w=.45, h=.62, z=1.25)], 53, None, 2.9), big=True)
     def openhouse():                                    # a mended house with no leaf in its doorway: a net store, open to whoever passes
         h = [dict(a=-90, w=1.5, h=2.05), dict(a=-10, w=.45, h=.62, z=1.25), dict(a=190, w=.45, h=.62, z=1.25)]
-        m = K.drum(3.3, 2.4, holes=h, side="both", seed=57, moss=.12, cap=False).add(K.mend(4.35, 2.32, 2.9, 57)).add(K.disc(Mesh(), 3.42, .03, seed=5))
+        m = K.drum(3.3, 2.4, holes=h, side="both", seed=57, moss=.12, cap=False, near=(False, False)).add(K.mend(4.35, 2.32, 2.9, 57)).add(K.disc(Mesh(), 3.42, .03, seed=5))
         m.shade(lambda P, N: np.where(np.hypot(P[:, 0], P[:, 1]) < 3.36, .40, 1.))          # under its roof it is dim
         return K.bench(m, 3.27, 30, 150, seed=4)
     piece("OpenHouse", openhouse, big=True)
@@ -87,7 +87,7 @@ def models():
     piece("Quay", lambda: quay())
     piece("QuaySteps", lambda: K.steps(9, 2.4, .22, .34, seed=9, moss=.6))
     l0, l1 = (3.0, 0.), (3.0, 0.)
-    piece("PillarStair", lambda: K.pillar(8.6, 1.55, (2.6, 0), True, 200, 1.25, 3)[0], big=True)          # its head comes out a quarter turn from where the street leaves, so that nobody climbs into the deck
+    piece("PillarStair", lambda: K.pillar(8.6, 1.55, (2.6, 0), True, 200, 1.4, 3)[0], big=True)          # its head comes out a quarter turn from where the street leaves, so that nobody climbs into the deck
     piece("PillarPlain", lambda: K.pillar(8.6, 1.55, (2.6, 0), False, seed=5)[0])
     piece("PillarTop", pillartop)
     piece("Stall", lambda: stall())
@@ -180,6 +180,16 @@ def eelpen():
     return m
 
 
+def fishpen():
+    """A round pen of woven withies standing in the pool, its stakes of unlike height, bound with cord; a landing net leans in it."""
+    m, n = Mesh(), 11
+    A = np.linspace(0, math.tau, n+1)
+    for i in range(n):
+        cover.wattle(m, (1.15*math.cos(A[i]), 1.15*math.sin(A[i])), (1.15*math.cos(A[i+1]), 1.15*math.sin(A[i+1])), -1.3, .40+.05*math.sin(i*2.1), NEW, TIMBER, gap=.32, seed=i)
+        craft.rope(m, [(1.17*math.cos(a), 1.17*math.sin(a), .41+.05*math.sin(i*2.1)) for a in np.linspace(A[i], A[i+1], 4)], .022, NEW, sides=5, tail=False)
+    return m
+
+
 def mooring():
     """Posts in the pool, bound with wire, and fish traps hung over the water from a rail between two of them."""
     m = Mesh()
@@ -240,7 +250,7 @@ def build():
                 store(S, x, y, yaw, a)
             if mine:
                 S.doors.append(dict(id="neighbour", slot="pool/neighbour/out", building=key, key=leaf, to="NeighbourHouse", at=[*(p+c*w/2), LEVEL], turn=yaw, arrival=[*(p+c*w/2+d*1.3), LEVEL], w=w, h=2.03))
-    S.put("Drowned", -3.8, 9.6, -2.0, 2.4, "a drowned house, now a cellar"); S.put("EelPen", 3.4, 9.2, -.0, .3, "a pen of eels")
+    S.put("Drowned", -3.8, 9.6, -2.0, 2.4, "a drowned house, now a cellar"); piece("FishPen", fishpen); S.put("FishPen", 3.4, 9.2, -.0, .3, "a pen of eels")
     for (x, y, z), k, lean in ((PA, "PillarStair", math.pi), (PB, "PillarStair", 0.)):
         S.put(k, x, y, z-.6, lean+(.25 if lean else -.2), "an old leaning pillar")
     top = lambda P, a: np.array([P[0]+2.6*math.cos(a), P[1]+2.6*math.sin(a), P[2]-.6+8.6])
@@ -416,7 +426,7 @@ def cellar(S):
     for i, a in enumerate((40, 100, 160)):
         R.spot(f"n{i}", "top", 3.55*math.cos(a*D), 3.55*math.sin(a*D), (.45, .45, .3)[i], a*D+math.pi/2, (.75, .4, .8), True)
     R.spot("shelf", "top", 3.12*math.cos(-20*D), 3.12*math.sin(-20*D), .95, -20*D+math.pi/2, (2.2, .28, .40), True); R.spot("shelf2", "top", 3.12*math.cos(-20*D), 3.12*math.sin(-20*D), 1.4, -20*D+math.pi/2, (2.2, .28, .40), True)
-    R.goods("n0", "n0", "stores", "glazed pots, sealed", "glazed pot|crock|crock", "some"); R.goods("n1", "n1", "stores", "a skull the finders put back, with a candle", "skull|candle", "few"); R.goods("jars", "shelf", "stores", "crocks and bottles in a row", "crock|bottle|glazed pot|crock|bottle|glazed pot|crock|bottle", "full"); R.goods("jars2", "shelf2", "stores", "honey, wine and salt", "honey|bottle|crock|honey|bottle|crock", "full")
+    R.goods("n0", "n0", "stores", "glazed pots, sealed", "glazed pot|crock|crock", "some"); R.goods("n1", "n1", "stores", "a skull the finders put back, with a candle", "skull|candle", "few"); R.goods("n2", "n2", "stores", "salt jars, the lids tied down", "crock|glazed pot|crock", "some"); R.goods("jars", "shelf", "stores", "crocks and bottles in a row", "crock|bottle|glazed pot|crock|bottle|glazed pot|crock|bottle", "full"); R.goods("jars2", "shelf2", "stores", "honey, wine and salt", "honey|bottle|crock|honey|bottle|crock", "full")
     R.fires.append(dict(id="l", kind="candle", fixture="ARGKoLampR", at=[.4, -.6, 2.15], light=True, why="a copper bowl of oil")); R.put("LampR", .4, -.6, 3.0)
     R.lights += [dict(id="door", kind="glow", at=[-.45, 2.6, .8], radius=3.6, strength=.7, colour=[.50, .92, .80], shadow=False, fixture="day through the drowned door"), dict(id="hatch", kind="daylight", at=[1.5, -1.9, 2.9], radius=4., strength=.8, colour=[1., .85, .62], shadow=True, fixture="the open hatch"), dict(id="water", kind="glow", at=[-1.4, 1.2, .5], radius=3., strength=.4, colour=[.3, .75, .7], shadow=False, fixture="the water")]
     R.gives = [dict(kind="treasure", what="the hidden strongbox"), dict(kind="goods", what="eels and wine")]
@@ -557,7 +567,27 @@ def cellardress():
     for z0, r0 in ((1.60, 3.12), (2.32, 2.92), (2.92, 2.28)):      # roots that have found the joints under each course, and hang there
         for i in range(6 if z0 > 1.7 else 7):
             a = i*(60 if z0 > 1.7 else 51)+z0*50
-            L_.mass(m, L_.Round(r0+.06, z0-.08, a, 2., batter=-.10 if z0 > 1.7 else 0., inner=True), 1., (.55, .8, .45)[i % 3], i+int(z0*9), (.032, .018, .024)[i % 3])
+            L_.mass(m, L_.Round(r0+.06, z0-.08, a, 2., batter=-.10 if z0 > 1.7 else 0., inner=True), 1., (.7, 1.0, .55)[i % 3], i+int(z0*9), (.050, .026, .036)[i % 3])
+    o, t = np.array([math.cos(.5), math.sin(.5)]), np.array([-math.sin(.5), math.cos(.5)])          # moss in the joints of the boards, where the wet stands
+    for i in range(26):
+        y, x, l = g.integers(-11, 9)*.26+.13, g.uniform(-2.6, 1.6), g.uniform(.3, 1.5)
+        q = [o*(x+l*v)+t*y for v in (0, .5, 1)]
+        if all(math.hypot(*p) < 3.05 and (math.hypot(p[0]+1.75, p[1]-1.45) > 2.05) and not (p[0] < -1.6 and p[1] > .6) for p in q):
+            X.mossy(m, [(*p, .782) for p in q], i, round(26*l), .035, .030)
+    for a0, z0 in ((72, 1.55), (131, 1.5), (22, 1.5)):       # salt that the wet has drawn out of a joint and let run down the stone
+        for j in range(9):
+            a, L0, q = (a0+g.normal(0, 2.2))*D, g.uniform(.15, .75), g.uniform(.007, .017)
+            p = lambda t: np.array([3.235*math.cos(a+.006*math.sin(t*7+j)), 3.235*math.sin(a+.006*math.sin(t*7+j)), z0-L0*t])
+            craft.rope(m, [p(t) for t in (0, .3, .65, 1.)], q, X.CLAY_, sides=5, tail=False, col=np.array([1.05, 1.08, 1.0])*g.uniform(.62, .95))
+    for i in range(3):                                       # slime and moss where the water stands against the stone
+        b = np.linspace(95+i*40, 130+i*40, 9)*D
+        X.mossy(m, np.column_stack((3.22*np.cos(b), 3.22*np.sin(b), np.full(9, .66))), i+50, 46, .05, .06, (.34, .48, .22))
+    for x, y, a in ((-1.5, 1.35, .4), (-1.1, 1.0, 1.1), (-1.75, .85, 2.)):          # the pen's hatch of split cane, and gourd floats on its lines
+        m.lathe(CLAY, (x, y, .60), [(.0, 0), (.055, .015), (.070, .055), (.045, .10), (.016, .125), (.020, .15), (.0, .152)], 9, (.86, .52, .26))
+    for i in range(9):
+        craft.member(m, (-1.75+.065*i, 1.45, .74), (-1.60+.065*i, 1.95, .76), .045, .018, TIMBER, f"board{i % 4}", arris=0, seed=i)
+    for v in (.1, .4):
+        craft.member(m, (-1.78+.1*v, 1.45+v, .722), (-1.17+.1*v, 1.45+v, .728), .05, .03, TIMBER, "beam1", arris=.004)
     X.lattice(m, lambda s, z: f(s, z)*[.93, .93, 1], .92, 1.0, 0., .42, 3)
     X.day(m, f, .92, 1.05, 0., .42)                         # the old house's own door, drowned to its lintel: the day comes in under water
     for i, (x, y, z) in enumerate(((2.95, -.7, .98), (-2.75, 1.15, .33))):

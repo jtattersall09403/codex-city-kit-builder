@@ -146,7 +146,7 @@ def moonclay():
     return plaster.plaster(plaster.Plaster(base=(226, 218, 200), under=(196, 180, 152), beneath='mud', flaked=.03, fallen=.0, runs=0., damp=0., seed=66))
 
 
-CU = metal.Metal(base=(82, 98, 76), bright=(146, 128, 88), skin=(70, 96, 78), blows=0., dents=.3, drawn=.2, chased=.4, pits=.5, skinned=.5, rub=.40, green=.95, greencolour=(92, 142, 118), gloss=.7, seed=7)
+CU = metal.Metal(base=(142, 92, 62), bright=(206, 148, 98), skin=(96, 78, 58), blows=0., dents=.4, drawn=.2, chased=.4, pits=.8, skinned=.45, rub=.45, green=.62, greencolour=(84, 150, 122), gloss=.7, seed=7)
 FE = metal.Metal(base=(58, 48, 42), bright=(120, 104, 90), skin=(40, 30, 24), rust=.55, seed=8)
 CLOTH_LOOK = cloth.Cloth(cells=dict(red=((158, 44, 34), (214, 168, 84), "dagged:band"), blue=((44, 74, 122), (206, 178, 120), "fringe:step"), yellow=((206, 156, 58), (138, 48, 36), "scallop:stripe"), hide=((122, 96, 68), (84, 62, 44), "hide")), fade=.35, dirt=.4, folds=.6, seed=74)
 MAKE = {

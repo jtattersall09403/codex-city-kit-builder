@@ -6,12 +6,12 @@
   "deep-5.jpg"
  ],
  "renders_sha": [
-  "fda9c17ac5254cebed39da8ad1b2f1620877c82f1cab0e511f5e63d41cda384e",
-  "dc543fed71241532cdef4dda48686d36d317e734edb489bed3357134778b1bf7"
+  "cd55a5e1f76c9a041dce7359ddcb0dfc604e191a8915dc3111417e4e0858185f",
+  "3ccc272e3c591cab5b46d9f91357f8d4cfc9758b36d21382e8a6a04d681aace9"
  ],
  "whole": {
-  "says": "Study is richer: coursed stones with real relief, stacked grave wall with framed slabs, niches and remains, round windows, grit. Ours is mostly one flat polygon-paving texture on walls and vault, with smooth plain tubes and sparse niches.",
-  "score": 52
+  "says": "Layout, arches, chimes, grave shelves and flag floor are there; masonry is flat cobble with smeared low-grain texture and thin dark joints, carved slabs are muddy, the window arch is ill fitted, little grit or roots. In the second view the near chimes are flat untextured open shells.",
+  "score": 73
  },
  "squares": [
   {
@@ -24,23 +24,23 @@
     3
    ],
    "render": 1,
-   "there": "Vault of flat polygon-paving texture with two thin arch-stone edges",
-   "says": "Study richer: individual fieldstones in courses with depth, broken faces and grit; ours is a flat decal with even black joints.",
-   "score": 40
+   "there": "upper left wall of large flat cobbles, a sliver stone edge",
+   "says": "Faces flat and stretched, soft smeared grain, no grit or moss; thin torn slivers where stones meet at the right.",
+   "score": 55
   },
   {
    "square": "A2",
    "shows": "Rib arch of dressed wedge stones over coursed wall, hanging roots, second arch and far chimes",
    "ours": [
-    4.6,
-    0,
-    8,
-    3.2
+    5.2,
+    1.2,
+    9.4,
+    4.2
    ],
    "render": 2,
-   "there": "Rib arch of large wedge blocks over polygon-texture vault",
-   "says": "Study richer: wedge stones with chipped edges, coursed wall behind, roots; ours arch blocks smooth and flat-faced, wall flat texture, no roots.",
-   "score": 45
+   "there": "rib arch of wedge stones, cobbled vault, far chime row",
+   "says": "Arch stones sound but smooth; vault behind is flat paving-like cobble; no hanging roots.",
+   "score": 72
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "Plain tubes with two collar rings on thin rods under a rusty bar, a few bare root sticks",
-   "says": "Study richer: forged chain links, bead strings, patchy verdigris; ours tubes are uniform, rods bare, nothing between.",
-   "score": 40
+   "there": "chime row on rusted bar and rings with bead strings",
+   "says": "Tubes are smooth gradient with little verdigris mottling; rings small, beads uniform bright balls.",
+   "score": 83
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "Same plain tubes on thin rods",
-   "says": "Study richer: chain links, beads of uneven size, mottled verdigris; ours smooth single-tone cylinders.",
-   "score": 38
+   "there": "near chime tubes, beads, bar",
+   "says": "Same: clean smooth tubes, plastic-looking beads, less worn metal.",
+   "score": 83
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.5
    ],
    "render": 1,
-   "there": "Window of chunky dressed blocks set askew round a dark opening",
-   "says": "Study richer: close-fitted voussoirs, deep reveal and a second window beyond; ours blocks are separate slabs with sharp gaps, not seated in the wall, smooth reveal face, little behind.",
-   "score": 48
+   "there": "window of large faceted blocks with deep sill, dark wall beyond",
+   "says": "Arch blocks are tilted facets that overlap and gap, not fitted wedges; smeared faces; beyond is only a flat wall, no second window.",
+   "score": 62
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     8.2
    ],
    "render": 2,
-   "there": "Pier and arch of dressed blocks, passage with chimes and grave shelves",
-   "says": "Study richer: moulded narrow window with sill, tighter courses and varied stone; ours pier blocks plain, no small window.",
-   "score": 62
+   "there": "pier and arch stones, passage with chimes",
+   "says": "Pier blocks have soft stretched texture and plain edges; no moulded narrow window.",
+   "score": 72
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.8
    ],
    "render": 2,
-   "there": "Grave shelves as long bars with round emblem slabs, a lamp, pale stone floor",
-   "says": "Study richer: framed hand slabs built of small jamb stones, arched lamp niche, bracket and skulls; ours is long extruded ledges and discs with one noisy rock texture.",
-   "score": 52
+   "there": "shelved grave niches with carved discs, lamp glows, flags",
+   "says": "Carvings shallow and muddy, shelves uniform bars; no arched lamp niche or bracket; floor lamp is a bare glow.",
+   "score": 70
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "One emblem slab between two long ledges, blown out by a flame",
-   "says": "Study richer: two carved slabs in block frames with clear incisions and crisp stone; ours is a monolithic trough shape with a noisy blotched surface and muddy carving.",
-   "score": 45
+   "there": "carved disc slab in stone frame with shelf, candle below",
+   "says": "Harsh black-and-white blotched texture buries the carving; frame is thin uniform bars; nothing laid in the niche shelf.",
+   "score": 60
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9
    ],
    "render": 1,
-   "there": "Sill slab and jamb blocks over a polygon-texture wall",
-   "says": "Study richer: worn jointed sill stones, column drum, grime in joints; ours sill one plain slab, jambs loosely stacked.",
-   "score": 60
+   "there": "jamb blocks and deep sill slab over cobbled wall",
+   "says": "Sill is one soft slab, jamb blocks rounded and smooth, no worn joints; no column drum.",
+   "score": 75
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "Sill and flat textured wall meeting floor, a fern",
-   "says": "Study richer: coursed blocks with relief and a foot of grit and pebbles; ours wall flat, hard clean join to the floor.",
-   "score": 48
+   "there": "sill, wall foot, flags, fern",
+   "says": "Wall stones flat, an open black slit in the wall below the sill, little grit at the foot.",
+   "score": 70
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "Flagged floor with moss joints and a few leaves",
-   "says": "Study somewhat richer: chipped flags, loose grit and pebbles, wall foot and bench; ours flags smoother and clean.",
-   "score": 66
+   "there": "flagged floor with joints, few leaf chips and pebbles",
+   "says": "Flags good; joints plain, grit and pebbles very sparse, litter reads as paper chips.",
+   "score": 85
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Two ledges on a thin post, a block plinth, dark recess",
-   "says": "Study richer: niches between block piers with courses, remains and rubble; ours is bare bars and posts with no piers or contents built.",
-   "score": 40
+   "there": "low niche under shelf, block bench, candle (basket not counted)",
+   "says": "Niche is a dark gap with few framing blocks; piers and coursing much thinner than the study's, bench block smeared.",
+   "score": 70
   }
  ],
- "whole_sha": "27c64bd1c074bdcb9e5f6f723dd275cf037352464e5b7add20a17f6a0c39f611"
+ "whole_sha": "2ed92d4f7c3ff3de46b1aea53143e84d31d3c3b3c7f98069cb47f500010319f2"
 }

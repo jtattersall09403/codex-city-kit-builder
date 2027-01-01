@@ -76,7 +76,7 @@ def hanging(m, points, long=(.6, 1.8), r=.03, seed=0, each=3):
             k = g.uniform(.05, .22)
             limb(m, [p+[k*t*math.cos(a)+.07*math.sin(t*9+a), k*t*math.sin(a)+.07*math.cos(t*7+a), .15-L*t] for t in np.linspace(0, 1, 6)], r*g.uniform(.6, 1.2), .004, int(g.integers(9999)), None, (.90, .80, .66))
     grown.hang(m, P, ROOTS, long[1]*.75, max(.005, r*.22), seed, col=(.92, .80, .64), each=each+2, sway=.14)
-    cover.moss(m, P+g.normal(0, .06, P.shape)*[1, 1, 0], "KoMoss", seed, long=(long[1]*.25, long[1]*.7), wide=(.14, .34), col=.8)
+    cover.moss(m, P+g.normal(0, .06, P.shape)*[1, 1, 0], "KoMoss", seed, long=(long[1]*.25, long[1]*.7), wide=(.14, .34), col=np.array([.55, .66, .42]))
 
 
 def mass(m, face, s, drop, seed=0, r=.035):
@@ -86,4 +86,4 @@ def mass(m, face, s, drop, seed=0, r=.035):
     g = np.random.default_rng(seed+9)
     Q = np.array([np.asarray(face.at(s+x, face.H-.02-abs(x)*.3, .05)).reshape(3) for x in g.normal(0, .16, 5)])
     grown.hang(m, Q, ROOTS, drop*.7, .007, seed, col=(.92, .80, .64), each=5, sway=.12, out=p-np.asarray(face.at(s, face.H-.02, 0.)).reshape(3))
-    cover.moss(m, Q[:3], "KoMoss", seed, long=(drop*.25, drop*.6), wide=(.14, .30), col=.8)
+    cover.moss(m, Q[:3], "KoMoss", seed, long=(drop*.3, drop*.75), wide=(.16, .34), col=np.array([.50, .62, .36]))

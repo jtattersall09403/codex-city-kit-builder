@@ -419,8 +419,8 @@ def house(S):
     R.door("house/in", -.9, -.12, 0, 90, 1.05, 2.05, "seam", "out to the street", leaf="DoorFlapS", partner="seam/house/out")
     R.put("HearthG", .75, 2.35, 0, .4); R.put("PropIn", .1, 3.55, 0, 0, "old props"); R.put("ShelfS2", -.2, 4.90, 0, 0, "shelves")
     R.put("Bunk1", 2.62, 1.6, 0, -math.pi/2, "a bunk"); R.put("WorkBench", -2.55, 3.45, 0, math.pi/2, "his bench")
-    piece("ChimeFrame", lambda: T.frame()); R.put("ChimeFrame", 1.75, 4.0, 0, -.5, "a frame of chimes")
-    R.spot("shelfA", "top", -.2, 4.55, .90, math.pi, (1.7, .30, .44), True); R.spot("shelfB", "top", -.2, 4.55, 1.38, math.pi, (1.7, .30, .44), True); R.spot("bench", "top", -2.18, 3.45, .88, -math.pi/2, (1.7, .6, .8), True)
+    piece("ChimeFrame", lambda: T.frame(new=True)); R.put("ChimeFrame", 1.75, 4.0, 0, -.5, "a frame of chimes")
+    R.spot("shelfA", "top", -.2, 4.55, .90, math.pi, (1.7, .30, .44), True); R.spot("shelfB", "top", -.2, 4.55, 1.38, math.pi, (1.7, .30, .44), True); R.spot("bench", "top", -2.18, 3.22, .88, -math.pi/2, (1.2, .6, .8), True)
     R.fires.append(dict(id="hearth", kind="hearth", own_logs=True, fixture="ARGKoHearthG", at=[.75, 2.35, .12], width=.62, light=True, why="supper"))
     R.put("LampArm", -1.5, 2.5, 2.95); R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLampR", at=[-1.5, 2.5, 2.10], light=True, why="over the bench"))
     R.lights.append(dict(id="win", kind="daylight", at=[1.5, .35, 1.6], radius=4.5, strength=.8, colour=[1., .72, .48], shadow=True, fixture="the window"))
@@ -445,22 +445,33 @@ def founderdress():
         craft.rope(m, [(x, y, 2.12), (x+.01, y, 2.6), (x, y+.01, 3.3)], .010, NEW, sides=4, tail=False)
     for i in range(6):
         T.wire(m, [(.55+.13*i, 3.50, 2.35), (.55+.13*i, 3.50, 2.16-.0*i)], .005, sides=3)
-        T.tube(m, (.55+.13*i, 3.50, 2.18), .34+.09*i, .022, i+3)
+        T.tube(m, (.55+.13*i, 3.50, 2.18), .34+.09*i, .024, i+3, new=True)
     DR.straw(m, (-.6, 2.4, .02), 1.4, .8, 60, 3)
     for i in range(7):                                       # and a row of small ones over the bench
         x, y, z = -2.55, .2+.24*i, 2.0-.06*(i % 3)
         T.wire(m, [(x, y, 2.42), (x, y, z)], .006, sides=3)
-        m.add(T.bell(.055+.008*i, clapper=False), (x, y, z))
+        m.add(T.bell(.055+.008*i, clapper=False, new=i % 3 > 0), (x, y, z))
     craft.member(m, (-2.55, .05, 2.43), (-2.55, 1.8, 2.43), .05, .05, TIMBER, "beam0", arris=.008)
     for y in (.2, .78, 1.3, 1.7):                            # let into the rock on four sticks
         craft.member(m, (-2.50, y, 2.42), (-3.3, y+.03, 2.44), .045, .045, TIMBER, "beam1", arris=.006)
     for i in range(5):                                       # bells he has cast this month, hung by their crowns from the prop's lintel to be heard
         x, z = -1.35+.24*i, 1.86-.05*(i % 2)
         T.wire(m, [(x, 3.42, 2.36), (x, 3.42, z)], .007, sides=3)
-        m.add(T.bell(.070+.016*i, clapper=False), (x, 3.42, z))
+        m.add(T.bell(.070+.016*i, clapper=False, new=True), (x, 3.42, z))
     DR.hang(m, DR.herbs(1.1, 5, 4, .4), (.4, 2.75, 2.45), .1)
-    DR.hang(m, DR.herbs(.9, 4, 9, .36), (1.2, 1.2, 2.45), -.4)
     m.add(T.curtain(.9, .55, 6, 4, .1), (-1.9, 1.05, 2.3), 1.2)
+    for i, (x, y, L0) in enumerate(((-.98, 3.40, .9), (-.90, 3.38, .62), (-1.02, 3.44, .5), (1.14, 3.40, .8), (1.06, 3.38, .55))):      # strings of beads on the props
+        T.string(m, (x, y, 2.05), (x+.02, y-.01, 2.05-L0), 0, .05, 40+i, (.011, .019), .003)
+    for z, n, x0 in ((1.30, 7, -.95), (.82, 6, -.88)):       # the small work of the month, hung along the shelves' edges to sound when one goes by
+        for i in range(n):
+            x, zz = x0+.235*i, z-.05*(i % 2)
+            T.wire(m, [(x, 4.535, z+.05), (x, 4.535, zz)], .004, sides=3)
+            m.add(T.bell(.040+.006*(i*3 % 4), clapper=False, new=i % 3 > 0), (x, 4.535, zz))
+    A_ = np.linspace(0, math.tau, 17)                        # a bell's mould of clay and straw, stuck down to the bench with its own slip
+    prof = ((1.25, .0), (1.12, .015), (1.05, .05), (1.02, .12), (.97, .19), (.90, .25), (.74, .285), (.46, .295), (.42, .33), (.30, .34), (.26, .30), (.0, .29))
+    P = np.array([[(-2.22+.165*q*math.cos(a)*(1+.03*math.sin(a*3+z*20)), 4.05+.165*q*math.sin(a), .875+z) for a in A_] for q, z in prof])
+    m.grid(CLAY, P, P[..., :2]*1.6+P[..., 2:]*1.6, np.array([.50, .6, .8, .95, 1., .95, .9, .85, .8, .7, .4, .25])[:, None, None]*np.array([.70, .46, .32])*np.ones((12, 17, 3)), True)
+    for z in (.10, .20): craft.rope(m, [(-2.22+.175*math.cos(a), 4.05+.175*math.sin(a), .875+z) for a in A_], .007, NEW, sides=4, tail=False)
     return m
 
 
@@ -478,9 +489,10 @@ def mine(S):
     piece("MineEnd", lambda: Q.cavern(2.6, 3.3, [dict(a=180, w=2.1, h=2.2)], 6, wild=.5, low=1.6, seg=16).add(Q.cavefloor(2.6, 4)), big=True)
     [site_dark(k) for k in ("MineA", "MineB", "MineEnd")]; piece("MineFace", mineface); piece("ClayWall", lambda: Q.claywall(2.7, 2.75, 3)); piece("OreVein", vein); piece("Grave", lambda: K.cairn(1.1, "boat", 7, 14, False, .36))
     piece("PropM", lambda: G.prop(2.12, 1.9, 2, True)); piece("PropM2", lambda: G.prop(2.12, 1.95, 7, True))
+    piece("MineBeds", lambda: Q.beds(Q.beds(Q.beds(Mesh(), A, 2.7, 1.35, .25, 10.4, 3, keep=((1, 4.3, 6.1),), wall_seed=5), A, 2.7, 1.35, 13.4, 21.2, 5, keep=((-1, 19.2, 21.2),), wall_seed=5), B2, 2.5, 1.35, 1.2, B2.L-.5, 7, keep=((1, 3.5, 5.3),), wall_seed=9), big=True)
     piece("MineMouth", lambda: K.wall(3.4, 3.2, .5, [dict(x=0, w=1.7, h=2.3)], seed=3, moss=.05, cap=False, side="out", ends=False))
     R = Space(S, "Mine", "The old mine", "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it", "store", "the dead miners", by="Kothringi", ambient=.055, tone=(.86, .95, 1.), tall=2.6, exposure=.7, zone=(-7.5, .5, 14, 22))
-    piece("MineRoof", mineroof); R.put("MineRoof"); R.put("MineA"); R.put("MineB"); R.put("MineMouth", 0, .05, 0, math.pi)
+    piece("MineRoof", mineroof); R.put("MineRoof"); R.put("MineA"); R.put("MineB"); R.put("MineBeds"); R.put("MineMouth", 0, .05, 0, math.pi)
     p, a = A.frame(A.L)
     R.put("MineEnd", float(p[0])+2.35, float(p[1]), 0, 0); R.put("ClayWall", float(p[0])-.25, float(p[1]), 0, a-math.pi/2, "the clay wall with its prints")
     p2, a2 = B2.frame(B2.L)
@@ -525,7 +537,11 @@ def mine(S):
             n = np.array([-math.sin(y), math.cos(y)])*sd*g_.uniform(1.02, 1.34)
             r = g_.uniform(.10, .30)
             stones(w, [cuboid((*(q[:2]+n), -.06), (r*1.4, r, r*.8), g_.uniform(0, 3), lean=(g_.uniform(-.05, .05), 0), top=.8)], ROCK, g_.uniform(.55, .85), .05, .03, g_)
-    q, y = A.frame(6.0)
+    for i, (P, s, sd) in enumerate(((A, 2.9, 1), (A, 8.4, -1), (B2, 5.2, 1), (A, 19.4, -1), (A, 15.2, 1), (B2, 1.8, -1))):      # the ore's green has run down the rock about each lamp, where the wet comes out
+        q, y = P.frame(s); n = np.array([-math.sin(y), math.cos(y)])*sd; d = np.array([math.cos(y), math.sin(y)])
+        for j in range(7):
+            o = (-.55+.18*j); zz = 1.02+.30*math.sin(j*2.1+i); c = q[:2]+d*o+n*(1.20-.02*(j % 3))
+            stones(w, [cuboid((*c, zz-.07), (.17+.05*(j % 3), .22, .10+.05*(j % 2)), y, lean=(g_.uniform(-.03, .03), g_.uniform(-.03, .03)))], ROCK, np.array([.34, .78, .58])*g_.uniform(.75, 1.05), .025, .02, g_)
     piece("MineDress", w, big=True); R.put("MineDress")
     R.lights += [dict(id="day", kind="daylight", at=[0, .9, 1.7], radius=5., strength=.8, colour=[1., .75, .52], shadow=True, fixture="the mine's mouth"), dict(id="behind", kind="glow", at=[float(p[0])+2.6, float(p[1]), 2.2], radius=4., strength=.6, colour=[.55, .85, .75], shadow=False, fixture="fungus on the graves")]
     R.gives = [dict(kind="goods", what="copper and tin to dig"), dict(kind="treasure", what="the miners' chest behind the clay wall")]

@@ -118,7 +118,9 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         if wet is not None:
             c = c*(1-np.clip((wet+.12-P[:, 2])/.25, 0, 1)[:, None]*np.array([.5, .42, .45]))
         return c
-    skin(m, mat, region, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/min(cell, .5))+1)), [v for q, *_ in H for v in (q["s"]-q["w"]/2, q["s"], q["s"]+q["w"]/2) if 0 < v < path.L]]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], seed=seed, grain=grain)
+    lo_, hi_ = box(-1, -1, path.L+1, wall+.45), box(-1, V-wall-.45, path.L+1, V+1)          # the two walls at arm's length, the vault over them coarser
+    for part, near in ((region & (lo_ | hi_), "far" if grain > 1.2 else True), (region-(lo_ | hi_), "afar" if grain > 1.2 else "far")):
+        skin(m, mat, part, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/min(cell, .5))+1)), [v for q, *_ in H for v in (q["s"]-q["w"]/2, q["s"], q["s"]+q["w"]/2) if 0 < v < path.L]]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], seed=seed, grain=grain, near=near)
     if mat == FIELD:                                         # stones stand proud of the two walls; none out of the vault, where it would seem to fall
         for v0, v1 in ((0., wall), (V-wall, V)):
             stick(m, region & box(0, v0, path.L, v1), f, 1.5, False, shade, seed, STONE, (.18, .52), (.025, .085))
@@ -210,7 +212,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
                     C.append([f(a, v(z), .10) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))]+[f(a, v(z), -k_) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))])
             stones(m, C, STONE, tone(g, len(C), .70, .98), .026, .010, g)
         if q.get("frame", kind in ("door", "window")):
-            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.27, .05, .20, .30) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g, teeth=.09 if kind == "window" else .18)
+            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.27, .015, .20, .30) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g, teeth=.09 if kind == "window" else .18)
         if q.get("day"):
             import ko_dress
             ko_dress.day(m, lambda s, v, side=side: fb(s, v if side == "l" else V-v), q["w"]*1.04, q["h"]*1.04, q["s"], q["z"])
@@ -248,6 +250,31 @@ def shaft(r, h, holes=(), seed=0, ledge=0., mat=FIELD, wet=None, rings=4.5, moss
         k = round(math.tau*r/.6)
         C = [cuboid(((r-.03)*math.cos(a), (r-.03)*math.sin(a), z-.12), (.30, math.tau*r/k*.99, .22), a) for a in np.linspace(0, math.tau, k+1)[:-1] if not any(abs((math.degrees(a)-q["a"]+180) % 360-180) < math.degrees(q["w"]/2/r)+6 and q.get("z", 0)-.3 < z < q.get("z", 0)+q["h"]+.3 for q in holes)]
         stones(m, C, STONE, tone(g, len(C), .7, .95), .03, .012, g, skip=(4,))
+    return m
+
+
+def beds(m, path, w, wall, s0, s1, seed=0, dip=.30, keep=(), mat=ROCK, col=.66, tall=2.1, top=.30, rough=.24, wall_seed=0):
+    """Broken beds of rock along both sides of a cut gallery: slabs that dip with the strata, each with its own face, edges sharp, steps and hollows between them. keep: (side, s0, s1) left bare for a niche or a mouth. 44 triangles a slab.
+    rough, wall_seed: the gallery's own `rough` and `seed`, so that a slab stands out from the wall where the wall really is."""
+    g, C, K_ = np.random.default_rng([abs(int(seed)), 5]), [], []
+    R = w/2
+    for side in (-1, 1):
+        for k in range(-int((s1-s0)*dip/top)-2, int(tall/top)+int((s1-s0)*dip/top)+3):
+            s, out = s0+g.uniform(-.4, 0), 0.
+            while s < s1:
+                L, h = g.uniform(.45, 1.25), top*g.uniform(.72, 1.02)
+                z = k*top+(s+L/2-s0)*dip*side
+                if g.random() < .80 and -.15 < z < tall and s+L < s1+.1 and not any(q == side and a-.1 < s+L and s < b+.1 for q, a, b in keep):
+                    out = g.uniform(.07, .27)*(1. if z < wall else .7)
+                    def at(q, v, d):
+                        p, t = path.at(np.array(np.clip(q, 0, path.L))); x = R if v < wall else math.sqrt(max(R*R-(v-wall)**2, .05)); n = np.array([t[1], -t[0]])*side; x = x+rough*float(wave(np.array([[p[0]-n[0]*R, p[1]-n[1]*R, p[2]+v]], float), 1.7, wall_seed)[0])
+                        return [*(np.asarray(p)[:2]+n*(x-d)), float(p[2])+v]
+                    e, sl = L/2, dip*side
+                    j = g.uniform(-.06, .06, 4)
+                    f = lambda q, v, d: at(s+e+q, z+v+q*sl, d)
+                    C.append([f(-e+j[0], -h/2, out+.02), f(e+j[1], -h/2, out-.01), f(e, -h/2, -.34), f(-e, -h/2, -.34), f(-e+j[2], h/2, out-.02-.05*g.random()), f(e+j[3], h/2, out-.03), f(e, h/2, -.34), f(-e, h/2, -.34)]); K_.append(g.uniform(.72, 1.15))
+                s += L+g.uniform(.0, .10)
+    stones(m, C, mat, np.array(K_)[:, None]*col*np.array([1., .95, .88]), .022, .018, g)
     return m
 
 
@@ -305,8 +332,9 @@ def cavern(r, h, holes=(), seed=0, wild=.9, beads=0, low=2.6, mat=ROCK, floor=RO
     return m
 
 
-def cavefloor(r, seed=0, pool=None, mat=ROCK, high=.0, rough=.015):
-    """A cave's floor: uneven, rising a little to the wall. pool: (x, y, r, depth), a hollow that holds water at z = -.12."""
+def cavefloor(r, seed=0, pool=None, mat=ROCK, high=.0, rough=.015, slabs=0.):
+    """A cave's floor: uneven, rising a little to the wall. pool: (x, y, r, depth), a hollow that holds water at z = -.12.
+    slabs: the size of the beds the floor has split into, each with its own level and deep cracks between; they end in a broken edge at the pool."""
     m = Mesh()
     n = 16
     X, Y = np.meshgrid(np.linspace(-r*1.24, r*1.24, 2*n+1), np.linspace(-r*1.24, r*1.24, 2*n+1))
@@ -314,7 +342,20 @@ def cavefloor(r, seed=0, pool=None, mat=ROCK, high=.0, rough=.015):
     if pool:
         Z = Z-pool[3]*np.clip(1.25-(np.hypot(X-pool[0], Y-pool[1])/pool[2])**2, 0, 1)
     ok = np.hypot(X, Y) < r*1.25
-    P = np.stack([X, Y, Z], -1)
+    if slabs:
+        g, k = np.random.default_rng([abs(int(seed)), 9]), int(r*1.06/slabs)+1
+        q = np.stack(np.meshgrid(np.arange(-k, k+1)*slabs, np.arange(-k, k+1)*slabs*.74, indexing="ij"), -1); q = q+g.uniform(-.27, .27, q.shape)*[slabs, slabs*.74]; q[..., 0] += .5*q[..., 1]*.35
+        lip = lambda v: v if not pool or np.hypot(*(v-pool[:2])) > pool[2]*1.03 else np.array(pool[:2])+(v-pool[:2])/max(np.hypot(*(v-pool[:2])), .01)*pool[2]*(1.03+.05*math.sin(7*math.atan2(v[1]-pool[1], v[0]-pool[0])))
+        C = []
+        for i in range(2*k):
+            for j in range(2*k):
+                c4 = np.array([q[i, j], q[i+1, j], q[i+1, j+1], q[i, j+1]]); c0 = c4.mean(0)
+                if np.hypot(*c0) > r*1.05 or pool and np.hypot(*(c0-pool[:2])) < pool[2]*1.0: continue
+                c4 = np.array([lip(v) for v in c4]); c0 = c4.mean(0); e = c4-c0; c4 = c0+e*(1-.030/np.maximum(np.hypot(*e.T), .1))[:, None]
+                t, w = g.uniform(-.015, .035), g.uniform(-.014, .014, 2)
+                C.append([[*v, -.36] for v in c4]+[[*v, t+float(w @ np.sign(v-c0))] for v in c4])
+        stones(m, C, mat, .66*g.uniform(.80, 1.16, len(C))[:, None]*np.array([1., .97, .92]), .030, .010, g)
+    P = np.stack([X, Y, Z-.085*bool(slabs)], -1)
     c = np.clip(.62+.12*wave(P, 2., seed+1)+.2*(Z > -.1), .2, .9)
     m.grid(mat, P, P[..., :2]/4., c)
     for i in range(0, 2*n, 4):

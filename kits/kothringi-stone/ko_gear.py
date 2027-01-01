@@ -18,7 +18,10 @@ from lite.hand import smooth
 def hearth(r=.62, seed=0, pot=False, cold=False):
     """A round hearth of set stones in the middle of a floor, a bed of ash in it; pot: a copper crane over it with a chain's hook at (0, 0, 1.02). Its fire is at z = .10."""
     m, g = Mesh(), np.random.default_rng(seed)
-    fires.ring(m, (0, 0, 0), r, COAL, TIMBER, STONE, size=.155, seed=seed, stone_col=(.84, .81, .75), lit=not cold, logs=3 if cold else 5)
+    fires.ring(m, (0, 0, 0), r, COAL, TIMBER, STONE, size=.205, seed=seed, stone_col=(.84, .81, .75), lit=not cold, logs=3 if cold else 5)
+    for i in range(26):                                      # small stones wedged between the great ones, inside and out, where ash has been raked over them
+        a, q, s = i*math.tau/26+g.uniform(-.08, .08), r+(.155 if i % 2 else -.135)+g.uniform(-.03, .03), g.uniform(.055, .095)
+        fires.lump(m, (q*math.cos(a), q*math.sin(a), s*.22), (s*g.uniform(.9, 1.3), s, s*g.uniform(.55, .8)), STONE, None, g, (.36 if i % 2 == 0 else .74)*g.uniform(.8, 1.2)*np.array([1., .96, .90]), 7, .8)
     A = np.linspace(0, math.tau, 13)
     if pot:                                                  # nobody holds a pot of the Kothringi's copper; the station that cooks is the game's, put here at the intake
         q = [(.0, 0), (.10, .010), (.155, .055), (.178, .12), (.163, .185), (.140, .208), (.155, .226)]
@@ -112,15 +115,22 @@ def bier(L=2.2, w=.95, seed=0, lid=None):
 def rack(w=1.8, h=1.75, seed=0):
     """Pegs of copper in two carved boards on a wall (y = 0): takes held swords, axes and shields hung flat, a spear upright in its foot."""
     m = Mesh()
+    for s in (-1, 1):                                        # two posts a hand and a half thick, each tenoned into a foot that runs out before it
+        x = s*(w/2-.10)
+        craft.member(m, (x, -.085, .10), (x, -.085, h+.10), .145, .135, TIMBER, "beam1", arris=.02, seed=seed+s)
+        craft.member(m, (x, -.01, .065), (x, -.47, .055), .17, .13, TIMBER, "beam0", arris=.02, seed=seed+s+4)
+        craft.member(m, (x, -.40, .12), (x, -.14, .52), .07, .06, TIMBER, "beam1", arris=.01, seed=seed+7)
+        for z in (.62, h-.18):
+            craft.lashing(m, (x, -.105, z), (0, 0, 1), .20, .24, 4, .012, NEW, up=(0, 1, 0))
+        craft.hoop(m, (x, -.085, h+.02), (0, 0, 1), .155, .145, .05, COPPER, "strap")
     for z in (.62, h-.18):
-        craft.member(m, (-w/2, -.04, z), (w/2, -.04, z), .07, .16, TIMBER, "beam0", up=(0, 0, 1), arris=.01)
-        for i in range(max(3, round(w/.42))):
-            x = -w/2+.18+(w-.36)*i/max(1, round(w/.42)-1)
-            craft.member(m, (x, -.06, z), (x, -.24, z+.05), .028, .028, COPPER, "bar", arris=.003)
-    craft.member(m, (-w/2, -.17, .05), (w/2, -.17, .05), .30, .10, TIMBER, "beam1", arris=.012)
-    for s in (-1, 1):
-        craft.member(m, (s*(w/2-.10), -.045, 0), (s*(w/2-.10), -.045, h), .10, .09, TIMBER, "beam1", arris=.01)
-        craft.hoop(m, (s*(w/2-.10), -.045, h-.05), (0, 0, 1), .11, .10, .05, COPPER, "strap")
+        craft.member(m, (-w/2-.05, -.175, z), (w/2+.05, -.175, z), .085, .15, TIMBER, "beam0", up=(0, 0, 1), arris=.014, seed=int(z*9))
+        n = max(3, round(w/.42))
+        for i in range(n):
+            x = -w/2+.24+(w-.48)*i/max(1, n-1)
+            craft.member(m, (x, -.20, z), (x, -.37, z+.07), .040, .040, TIMBER, "beam1", arris=.008, seed=i)
+            T.wire(m, [(x+.030*math.cos(a), -.225-.003*math.sin(a), z+.012+.030*math.sin(a)) for a in np.linspace(0, math.tau, 8)], .008, sides=3)
+    craft.member(m, (-w/2, -.30, .15), (w/2, -.30, .15), .26, .07, TIMBER, "board1", up=(0, 0, 1), arris=.012)
     m.solid((0, -.05, h/2), (w, .1, h))
     m.solid((0, -.17, .05), (w, .3, .1))
     return m
@@ -213,7 +223,7 @@ def prop(h, w, seed=0, chimes=True):
         craft.lashing(m, (s*w/2, 0, h-.11), (0, 0, 1), .222, .202, 5, .012, OLD, up=(0, 1, 0))
     if chimes:
         for i in range(3):
-            T.tube(m, (w*(-.22+.22*i), -.04, h+.03), .42+.13*((i*2+seed) % 3), .026, seed+i)
+            T.tube(m, (w*(-.22+.22*i), -.04, h+.03), .46+.16*((i*2+seed) % 3), .042, seed+i)
     return m
 
 

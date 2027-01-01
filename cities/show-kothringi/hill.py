@@ -116,20 +116,21 @@ def models():
         piece(f"Wire{i}", lambda i=i: wires(i), big=True)
     G_ = lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0])
     arc = lambda r, a0, a1, n=9: [(r*math.cos(a*D), r*math.sin(a*D)) for a in np.linspace(a0, a1, n)]
-    piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 2.6, G_, 2, ragged=.5))
-    piece("WayStreet", lambda: K.way([(0, -25.4), (1.0, -22.6), (5.5, -19.6), (10, -16.8), (12.9, -13.6)], 2.5, G_, 3))
-    piece("WayHouses", lambda: K.way(arc(17.1, -86, -196, 14), 1.9, G_, 4, ragged=.45))
+    piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 2.6, G_, 2, ragged=.5, size=(.48, .385)))
+    piece("WayStreet", lambda: K.way([(0, -25.4), (1.0, -22.6), (5.5, -19.6), (10, -16.8), (12.9, -13.6)], 2.5, G_, 3, size=(.56, .46)))
+    piece("WayHouses", lambda: K.way(arc(17.1, -86, -196, 14), 1.9, G_, 4, ragged=.45, size=(.60, .50)))
     piece("WayTop", lambda: K.way([(9.6, -9.6), (6.2, -9.4), (2.2, -8.8), (0, -7.4)], 2.3, G_, 5))
     piece("StepsLow", lambda: K.steps(13, 3.0, (MID-LOW)/13, .36, curve=9, seed=2))
     piece("StepsHigh", lambda: K.steps(13, 2.6, (TOP-MID)/13, .36, curve=9, seed=3))
     piece("Gate", lambda: gate(), big=True)
     def ringgreen():
-        m = K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 2.0+.5*np.sin(np.asarray(a)*.9+1.), seed=15, moss=.7, cap=True)
+        m = K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 1.9+.34*np.round(1.5*np.sin(np.asarray(a)*.9+1.)), seed=15, moss=.7, cap=True)
         L.climb(m, RG+.38, 1.9, 4.5, 1.8, 2.2, 21)
         L.climb(m, RG+.38, 1.9, 11.5, 1.5, 2.0, 22)
+        X.foot(m, [((RG+.62)*math.cos(a*D), (RG+.62)*math.sin(a*D)) for a in np.linspace(.6, 14.4, 7)], 31, z=lambda x, y: .42, big=.24)
         return m
     piece("GateRingG", ringgreen, big=True)
-    piece("GateRing", lambda: K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 2.0+.5*np.sin(np.asarray(a)*.9), seed=5, moss=.6, cap=True))
+    piece("GateRing", lambda: K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 1.9+.34*np.round(1.5*np.sin(np.asarray(a)*.9)), seed=5, moss=.6, cap=True))
     piece("GateRingLow", lambda: K.drum(RG-.45, 1.6, .8, a0=0, a1=15, top=lambda a: np.maximum(.5, 1.5-.10*np.asarray(a)), seed=6, moss=.7, cap=True, near=(False, False)))
     for i, (h, c) in enumerate(((3.4, "tri0"), (2.9, None), (3.8, "ring1"), (2.5, "wave0"))):
         piece(f"Menhir{i}", lambda h=h, c=c, i=i: K.menhir(h, 1.05, .6, i+2, (.12*(i-1), .1), c))
@@ -150,7 +151,7 @@ def models():
 def wires(only):
     """Metal rope from tower to tower and up to the hall, with chimes and beads on it: the town is one instrument. One span of it, in the scene's own metres."""
     m = Mesh()
-    top = {k: np.array([r*math.cos(a*D), r*math.sin(a*D), z]) for k, a, r, z in (("a", -68, 23.2, MID+15.3), ("b", 14, 23., MID+19.2), ("c", -104, 12.6, TOP+11.3), ("d", 128, 22.5, MID+15.3), ("e", 60, 24., MID+11.3), ("f", -166, 24., MID+5.6))}
+    top = {k: np.array([r*math.cos(a*D), r*math.sin(a*D), z]) for k, a, r, z in (("a", -68, 23.2, MID+15.3), ("b", 14, 23., MID+19.2), ("c", -104, 12.6, TOP+11.3), ("d", 128, 22.5, MID+15.3), ("e", 60, 24., MID+11.3), ("f", -143, 24.4, MID+5.6))}
     for i, (p, q, sag) in enumerate((("a", "c", .9), ("a", "b", 2.6), ("c", "f", 1.6), ("b", "e", 1.4), ("e", "d", 2.2), ("d", "f", 2.0))):
         if i != only:
             continue
@@ -219,7 +220,7 @@ def build():
         if k != "House":
             S.put("RuinIn"+k[-1], x, y, MID+.03, yaw+.4, "its floor, bench and hearth")
             S.put("Rubble", x+3.6*math.cos(yaw+1.3), y+3.6*math.sin(yaw+1.3), MID, yaw, "its fallen wall")
-    for k, a, r, z in (("Tower12", -68, 23.2, MID), ("Tower15", 14, 23., MID), ("Tower9", -104, 12.6, TOP), ("TowerSnapped", -166, 24., MID), ("Tower12", 128, 22.5, MID), ("Tower9", 60, 24., MID)):
+    for k, a, r, z in (("Tower12", -68, 23.2, MID), ("Tower15", 14, 23., MID), ("Tower9", -104, 12.6, TOP), ("TowerSnapped", -143, 24.4, MID), ("Tower12", 128, 22.5, MID), ("Tower9", 60, 24., MID)):
         S.put(k, r*math.cos(a*D), r*math.sin(a*D), z-.1, a*D, "a chime-tower")
     S.put("TowerFallen", -26., -23., None, 2.3, "a chime-tower that fell down the hill")
     for i in range(6):

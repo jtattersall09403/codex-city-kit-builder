@@ -16,6 +16,7 @@ from sheets import leaf
 
 D = math.pi/180
 TIMBER_ = craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam1"]}, 2.)
+CLAY_ = craft.Stock(CLAY, {"rope": (.1, .3)}, 2.)
 CELL = leaf.cells(GREEN)
 
 
@@ -70,6 +71,9 @@ def coil(m, at, r=.2, turns=4, wire=True, seed=0, lie=False):
     if not lie and not wire:                                 # its end, left hanging
         e = P[-1]
         P += [e+[.03, -.012, -.05], e+[.045, -.01, -.16], e+[.04, .0, -.16-r*g.uniform(.6, 1.6)]]
+    if lie:                                                  # the loose end, thrown off it
+        e, d = P[-1], np.array([math.cos(seed*1.7), math.sin(seed*1.7), 0])
+        P += [e*[1, 1, 0]+[0, 0, at[2]+.016]+d*.5*r, e*[1, 1, 0]+[0, 0, at[2]+.016]+d*1.1*r+[-d[1]*.3*r, d[0]*.3*r, 0], e*[1, 1, 0]+[0, 0, at[2]+.016]+d*1.5*r+[d[1]*.3*r, -d[0]*.3*r, 0]]
     if wire:
         T.wire(m, P, .012, sides=5)
     else:
@@ -98,9 +102,10 @@ def drape(w=1.3, h=1.9, colour="red", seed=0, folds=7, drawn=.72):
     """A curtain drawn along a rail (x, z = 0) to `drawn` of its width, tied back by a cord. Hides a bed in an alcove or a store."""
     m = Mesh()
     craft.member(m, (-w/2-.12, 0, .03), (w/2+.12, 0, .03), .045, .045, TIMBER, "beam0", arris=.008)
-    cloth.curtain(m, (-w/2, 0, .005), (w/2, 0, .005), h, WOOL, DYE[colour], folds=folds*.52/w, deep=.085, open_=1-drawn, seed=seed, rings=NEW, gather=.60, out=(0, -1, 0), band=DYE[BAND[colour]])
-    z = -h*.60
-    craft.rope(m, [(-w/2+w*drawn*(q*.42), -.13*math.sin(q*math.pi)-.02, z+.02*math.sin(q*5)) for q in np.linspace(0, 1, 7)], .014, NEW, sides=5, col=(.8, .62, .3), tail=False)
+    cloth.curtain(m, (-w/2, 0, .005), (w/2, 0, .005), h, WOOL, DYE[colour], folds=folds*.52/w, deep=.085, open_=1-drawn, seed=seed, rings=NEW, out=(0, -1, 0), band=DYE[BAND[colour]], gather=.60, per=8)
+    x, z = -w/2+.13*w*drawn, -h*.60                         # the cord that ties it back
+    for j in range(3): craft.rope(m, [(x+(.14*w*drawn+.035)*math.cos(a), .095*math.sin(a), z+.018*(j-1)+.006*math.sin(a*3+j)) for a in np.linspace(0, math.tau, 13)], .009, NEW, sides=4, tail=False)
+    for j in range(2): craft.rope(m, [(x+.05+.03*j, -.10, z), (x+.06+.04*j, -.115, z-.10), (x+.05+.05*j, -.11, z-.22)], .008, NEW, sides=4, tail=False)
     return m
 
 
@@ -266,17 +271,22 @@ def wax(m, at, n=5, seed=0, spread=.22):
     g, out = np.random.default_rng(seed), []
     for i in range(n):
         x, y = g.normal(0, spread, 2)*[1, .4]
-        h, r = g.uniform(.03, .13), g.uniform(.018, .030)
+        h, r = g.uniform(.05, .17), g.uniform(.019, .028)
         p = np.asarray(at, float)+[x, y, 0]
         n_, A = 11, np.linspace(0, math.tau, 12)
         run = np.r_[g.uniform(0, 1, n_), 0]                   # how far the wax came down on each side
         run[-1] = run[0]
         rows = []
-        for z, q in ((0, 1.9), (.10, 1.45), (.28, 1.12), (.62, 1.03), (.90, 1.0), (1., .90), (.93, .62), (.88, .0)):
+        for z, q in ((0, 2.1), (.05, 1.45), (.14, 1.10), (.55, 1.0), (.90, 1.0), (1., .90), (.93, .62), (.88, .0)):
             k = q*r*(1+(.55*run**2*(1-z)*(z < .9)+.10*np.sin(A*3+i))*(z < .95))
             rows.append(np.stack([p[0]+k*np.cos(A), p[1]+k*np.sin(A), p[2]+h*z-.010*run*(z > .88)*(z < 1.01)], -1))
         P = np.array(rows)
-        m.grid(CLAY, P, P[..., :2]/3+P[..., 2:]/3, np.array([.80, .86, .92, .98, 1.06, 1.12, .80, .45])[:, None, None]*np.array([1., .93, .76])*np.ones((8, 12, 3)), True)
+        m.grid(CLAY, P, P[..., :2]/3+P[..., 2:]/3, np.array([.60, .66, .70, .72, .80, .86, .62, .30])[:, None, None]*np.array([1., .88, .64])*(1-.22*run[None, :, None])*np.ones((8, 12, 3)), True)
+        for j in range(4):                                    # drips stood off its side, and the wick
+            a, q = g.uniform(0, 6.3), g.uniform(.25, .8)
+            d = p+[1.02*r*math.cos(a), 1.02*r*math.sin(a), 0]
+            craft.rope(m, [d+[0, 0, h*.93], d+[.002, 0, h*(1-q*.5)], d+[0, 0, h*(1-q)]], .0042, CLAY_, sides=4, tail=False, col=(.82, .72, .52))
+        craft.rope(m, [p+[0, 0, h*.86], p+[.002, 0, h+.010]], .0022, CLAY_, sides=3, tail=False, col=.06)
         out.append(p+[0, 0, h+.004])
     return out
 
@@ -295,6 +305,21 @@ def hanks(a, b, n=6, seed=0, L=.62):
             craft.rope(m, [c+d*u*.4+[0, 0, .012], c+d*u*.5+e*v*.6-[0, 0, .16], c+d*u*1.4+e*v*1.4-[0, 0, k*.6], c+d*u*1.1+e*v-[0, 0, k*g.uniform(.9, 1.05)]], .013, OLD if i % 3 == 0 else NEW, sides=4, col=(.92, .82, .62) if i % 2 else .9, tail=False)
         cord(m, c-[0, 0, .15], (0, 0, 1), .085, .07, 4, .008)
     return m
+
+
+def mossy(m, line, seed=0, n=40, wide=.05, size=.045, col=(.42, .56, .26)):
+    """Moss that has grown along a joint, a kerb or a wall's foot: small close tufts, never a strip. line: points [x, y, z]."""
+    g, L = np.random.default_rng(seed+5), np.asarray(line, float)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
+    u0, v0, u1, v1 = CELL["mat"]
+    for q in np.sort(g.beta(.8, .8, n))*s[-1]:
+        p = np.array([np.interp(q, s, L[:, k]) for k in range(3)])+[g.normal(0, wide/2), g.normal(0, wide/2), .004]
+        a, r = g.uniform(0, 6.3), size*g.uniform(.5, 1.5)
+        d, e = np.array([math.cos(a), math.sin(a), 0])*r*1.5, np.array([-math.sin(a), math.cos(a), 0])*r
+        cu, cv = u0+(u1-u0)*g.uniform(.3, .7), 1-(v0+(v1-v0)*g.uniform(.3, .7))
+        P = np.array([[p-d-e, p-e+[0, 0, r*.35], p+d-e], [p-d+[0, 0, r*.3], p+[0, 0, r*.7], p+d+[0, 0, r*.3]], [p-d+e, p+e+[0, 0, r*.35], p+d+e]])
+        k = .055
+        m.grid(LEAF, P, np.array([[(cu+x*k, cv+y*k) for x in (-1, 0, 1)] for y in (-1, 0, 1)]), np.array(col)*g.uniform(.6, 1.15))
 
 
 def woodpile(w=1.6, h=.8, seed=0, L=.62):
@@ -358,6 +383,16 @@ def straw(m, at, w, l, n=70, seed=0, yaw=0.):
         x, y, a, k = g.uniform(-w/2, w/2), g.uniform(-l/2, l/2), g.uniform(0, math.pi), g.uniform(.05, .13)
         p, d = np.array([at[0]+c*x-s_*y, at[1]+s_*x+c*y, at[2]+g.uniform(.006, .028)]), np.array([math.cos(a)*k, math.sin(a)*k, g.uniform(0, .012)])
         craft.rope(m, [p-d, p+d], .0032, NEW, sides=3, col=g.uniform(.8, 1.2), tail=False)
+
+
+def claylamp(m, at, yaw=0., r=.085):
+    """A dish of red clay pinched to a spout, oil in it. Gives where its flame stands."""
+    at, d = np.asarray(at, float), np.array([math.cos(yaw), math.sin(yaw), 0])
+    A = np.linspace(0, math.tau, 17); pinch = np.exp(-(((A-yaw+math.pi) % math.tau-math.pi)/.42)**2)
+    rows = [np.stack([at[0]+q*r*(1+k*pinch)*np.cos(A), at[1]+q*r*(1+k*pinch)*np.sin(A), at[2]+np.full(17, z*r)+k*.18*r*pinch], -1) for q, z, k in ((.0, .0, 0), (.58, .0, 0), (.62, .07, .05), (.96, .42, .45), (1.02, .52, .55), (.95, .54, .52), (.84, .44, .42), (.0, .36, 0))]
+    P = np.array(rows); C = np.array([.5, .5, .6, .85, 1., .95, .30, .12])[:, None, None]*np.array([.72, .36, .22])*np.ones((8, 17, 3))
+    C[3:6] *= (1-.55*pinch)[None, :, None]; m.grid(CLAY, P, P[..., :2]*2+P[..., 2:]*2, C)
+    return at+d*r*1.28+[0, 0, .66*r]
 
 
 def litter(m, at, w, l, n=80, seed=0):
@@ -437,6 +472,20 @@ def hanging_cloth(w=1.3, h=1.15, colour="red", seed=0):
     tint = np.array([DYE[BAND[colour]] if any(a <= t <= b for a, b in cuts) else DYE[colour] for t in T_])[:, None]
     cloth._paint(m, P, WOOL, "wool", tint, np.array([0, -1., 0]), np.ones(P.shape[:2]))
     cloth._fray(m, P[-1], -np.array([0, 0, 1.]), WOOL, np.array(DYE[colour])*.95, g, .07, out=np.array([0, -1., 0]))
+    F = lambda a, b: np.array([[np.interp(b, T_, [np.interp(a, u, P[r, :, c]) for r in range(len(T_))]) for c in range(3)]])[0]
+    V = lambda t: float(np.asarray(WOOL.v("wool", .03+.94*min(t*h/(WOOL.tall("wool")*.94), .98))))
+    n_ = max(3, round(w/.17))
+    for row, (t0, hh) in enumerate(((.27, .075), (.45, .10), (.63, .075))):       # lozenges woven in, each with its heart in a third colour
+        for i in range(n_-(row % 2)):
+            a = (i+.5+(row % 2)*.5)/n_
+            for z_, c in ((1., BAND[colour]), (.48, "pale" if colour != "pale" else "red")):
+                du, dv = .40/n_*z_, hh*z_
+                q = [F(a+x*du, t0+y*dv)-[0, .007 if z_ == 1. else .010, 0] for x, y in ((-1, 0), (0, 1), (1, 0), (0, -1))]
+                uv = [((a+x*du)*w/WOOL.metres, V(t0+y*dv)) for x, y in ((-1, 0), (0, 1), (1, 0), (0, -1))]
+                m.quad(WOOL.mat, *q, uv, np.array(DYE[c])*(.80+.2*((i+row) % 2)))
+    for i in range(round(w/.11)):                            # the warp's ends, knotted in tassels
+        p = F((i+.5)/round(w/.11), 1.)
+        craft.rope(m, [p+[0, 0, .01], p-[g.normal(0, .004), 0, .055], p-[g.normal(0, .008), .004, .13*g.uniform(.85, 1.15)]], .0085, NEW, sides=4, col=np.array(DYE[BAND[colour] if i % 3 else colour])*1.1, tail=True)
     for i in range(k+1):
         x = -w/2+w*i/k
         craft.rope(m, [(x, -.05, .0), (x, -.10, .03), (x, -.07, .072), (x, -.04, .03), (x, -.05, .0)], .008, NEW, sides=3, col=(.8, .7, .5), tail=False)

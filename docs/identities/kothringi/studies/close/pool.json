@@ -7,13 +7,13 @@
   "pool-4.jpg"
  ],
  "renders_sha": [
-  "fa848d02b3b80e1b8541fb2a780880f2c607fea6760e8cb3a51f0b15b7d94525",
-  "67f5e309f58baf7035f84b3388889437b2effc355d1f7f61ed91e37be80242ba",
-  "034b9dddc4eca2fe786b14af8a101a861e9ae472fa611ab9c86c2f5a14fbbf72"
+  "fc395881397c3c54cd8c77e751174886fc37dc8e9e9985639901ff2fa4dfefa7",
+  "6dfebbbac1923436d10a593376d3640b1fc7fb66df1ce3c179de5fcbbc76b206",
+  "2cbbf78f521d2bf439a60b9b2b8fc59723f4f189714b36ac4c5a10ca63eb9561"
  ],
  "whole": {
-  "says": "Kiosks, towers, stairs and thatch hold up. Bridge is bare of hung cloths and pots, hung huts are flat and repeated, waterside goods thinner, sunk ring cruder.",
-  "score": 78
+  "says": "Towers, bridge and thatch are well made. Ours is poorer in the ruined ring walls, the water-side traps, hung goods and house fronts, which hang huts largely hide.",
+  "score": 82
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.6
    ],
    "render": 1,
-   "there": "lookout kiosk on posts with lamp",
-   "says": "Close to the study; thatch tiers a little more plank-like.",
-   "score": 85
+   "there": "thatched kiosk on posts with lamp",
+   "says": "shaggy thatch is as rich; red binding bands and clear layering are missing",
+   "score": 92
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4
    ],
    "render": 1,
-   "there": "bridge railing and kiosk edge",
-   "says": "Railing sound but no hung cloth on it. Trees not counted.",
-   "score": 80
+   "there": "bridge rails, hung cloths, kiosk edge",
+   "says": "equal or richer (tree not counted)",
+   "score": 95
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4.1
    ],
    "render": 1,
-   "there": "bridge railing and deck",
-   "says": "Bare: no hung pot or cloth.",
-   "score": 82
+   "there": "rope bridge rails, deck, cloths",
+   "says": "rails and deck rich; no hung pot, cloths flat",
+   "score": 92
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.8
    ],
    "render": 1,
-   "there": "lookout kiosk on tower cap",
-   "says": "Nearly equal; thatch slightly flatter.",
-   "score": 88
+   "there": "kiosk on stone tower top",
+   "says": "as rich; fewer bands on the thatch",
+   "score": 92
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "round house, quay, boat, stairs",
-   "says": "No coloured cloth line, house door a plain dark hole, fewer waterside things.",
-   "score": 80
+   "there": "round house, quay, boat, tower stair, cord",
+   "says": "study has more goods at the door, coloured cloth line and lamp; ours door arch is a plain dark hole with few things",
+   "score": 82
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     6.8
    ],
    "render": 1,
-   "there": "bridge, two hanging wicker huts, houses behind",
-   "says": "Huts are flat slatted drums with box windows, repeated alike, hiding the houses; no hung pots, lit doors or stall seen.",
-   "score": 70
+   "there": "bridge underside, two hung wicker huts, cloth line, tower stair",
+   "says": "huts are well made but the study has house fronts with doors, lamps, stall and hung pots; ours hung goods are few",
+   "score": 82
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     6.9
    ],
    "render": 1,
-   "there": "bridge, hanging hut, steps, boat, trap",
-   "says": "No lantern basket; flat hut; fish trap is a crude woven box.",
-   "score": 72
+   "there": "bridge, hung huts before a round house, boat, square wicker crate, steps",
+   "says": "lattice door and lit front lost behind the hut; the fish trap is a crude square block",
+   "score": 80
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.1
    ],
    "render": 1,
-   "there": "tower, stair, arched porch house",
-   "says": "Porch arch is an empty dark hole; fewer hung cloths and charms.",
-   "score": 85
+   "there": "tower with stair, house with arched porch",
+   "says": "masonry equal; green tower bands weak, porch a plain dark hole, top stair blocks stick out raggedly",
+   "score": 86
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     8.8
    ],
    "render": 1,
-   "there": "stone ring, posts, trap, boat",
-   "says": "Ring: squared blocks over black gaps and drawn-on cracks, reads broken and unseated; posts are plain square timber; trap a flat grid; no growth.",
-   "score": 60
+   "there": "a single curved row of slabs, two post frames with a flat trap, boat",
+   "says": "study has a thick stacked mossy ring and a round woven trap; ours wall is one thin course with black gaps, trap a flat grille",
+   "score": 68
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     8.2
    ],
    "render": 2,
-   "there": "sunk stone ring",
-   "says": "Thin even wall with cube blocks on top, less varied and mossed than the stacked stones.",
-   "score": 70
+   "there": "ruined ring of stones in the water (render 2)",
+   "says": "built, but lumpy separate blocks and loose pieces, less laid coursing and moss",
+   "score": 80
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     7
    ],
    "render": 1,
-   "there": "steps, boat, woven trap",
-   "says": "Trap is a low-detail rectangle of flat weave; boat plain.",
-   "score": 70
+   "there": "boat and square wicker crate by the quay",
+   "says": "the trap is a box of flat blurred strips, poorer than the round open weave",
+   "score": 65
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     7.6
    ],
    "render": 1,
-   "there": "steps, quay wall, posts, traps",
-   "says": "Steps good; the bank beside them is a smooth bare slope and the quay foot has no growth.",
-   "score": 85
+   "there": "stone steps, quay wall, posts with traps",
+   "says": "steps and wall equal; less wear at the water line (plants not counted)",
+   "score": 92
   }
  ],
- "whole_sha": "34fdeca59285319b988922f6e75cbdcf838f9f362bf821ee706f2460bf38ffd8"
+ "whole_sha": "aec343eac29d1088edc083205927a5dcae48175799f6facf28cc77b23d0b1dff"
 }

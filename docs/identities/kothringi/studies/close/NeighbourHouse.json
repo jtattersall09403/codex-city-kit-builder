@@ -5,11 +5,11 @@
   "pool-8.jpg"
  ],
  "renders_sha": [
-  "d3742d2960c9c1a710a20c290c1c37e914fa2c7e853bc4c31111aee5b9e2d78c"
+  "f9f92e8c960d6d568b728cbaa6ef0fb226a1ce4772b000947fdcefbe959c3e84"
  ],
  "whole": {
-  "says": "Plaster is equal. Roof thin, no window or wall lamp, ropes repeated, work table and shelves sparse.",
-  "score": 70
+  "says": "Roof, stone, coils and floor are rich; poorer: no window, flat fringeless hanging, no lamp bracket, workbench dressed with crude white spool and flat discs, no herbs or canes by the shelves, faceted hearth stones.",
+  "score": 89
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed roof, beam, stone band, top of red cloth",
-   "says": "Roof thin smooth strips without fibre; stone band flat; no window jamb, no rope coil here.",
-   "score": 60
+   "there": "thatch, beam, cloth rail",
+   "says": "Study has a fat twisted coil and a window jamb; ours has no window and only a coil edge here.",
+   "score": 91
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "roof, herb rack, row of hanks on a rail",
-   "says": "Hanks are identical flat tassels evenly spaced; no sagging line or deep shuttered window; roof flat.",
-   "score": 60
+   "there": "thatch, herbs, hanks",
+   "says": "Study's hanks are varied loops and bound sheaves on a sagging line; ours thin identical flat tassels; no window.",
+   "score": 90
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "roof, chime, hanks on rail",
-   "says": "No fibre sheaves; same repeated hank; roof flat.",
-   "score": 60
+   "there": "thatch, chime, hanks",
+   "says": "Study's fibre sheaves are fuller; ours hanks slight and repeated.",
+   "score": 92
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4
    ],
    "render": 1,
-   "there": "hanks and coils",
-   "says": "Coils are rigid smooth rings, hanks straight; no knots or sag; roof flat.",
-   "score": 65
+   "there": "beam, hanks, coils",
+   "says": "As rich; hanks more uniform.",
+   "score": 97
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "red hanging, cracked plaster",
-   "says": "Cloth smooth with no weave; no stone lamp bracket, no window corner; plaster good.",
-   "score": 70
+   "there": "hanging cloth, plaster, frame",
+   "says": "Study has a corded fringed weave, lamp on stone bracket, window corner and deeper broken plaster; ours a flat sheet without fringe, no lamp, no window.",
+   "score": 80
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "loom frame with coils, plaster",
-   "says": "Loom has thin bare rails and few pegs, coils hung across it; no window.",
-   "score": 70
+   "there": "cord frame, coils, pots",
+   "says": "Frame as rich; no shuttered window beside it.",
+   "score": 94
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "shelves, fire frame, work table edge",
-   "says": "Shelves nearly bare, no herbs, canes, spools or tools: much emptier.",
-   "score": 55
+   "there": "shelves, pot frame, bench",
+   "says": "Study has full shelves, dried bunches, cane baskets and a dressed workbench; ours wall is mostly bare with few small things.",
+   "score": 76
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.4
    ],
    "render": 1,
-   "there": "coils, work table, plaster",
-   "says": "Coils are stiff tori; table top carries little.",
-   "score": 70
+   "there": "coils, bench, crates",
+   "says": "Coils richer; bench top holds a crude white bone-like spool and flat pink and purple discs, bench wood streaked.",
+   "score": 85
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.8
    ],
    "render": 1,
-   "there": "floor and plaster (bed, rugs not counted)",
-   "says": "Floor flags and wall foot nearly as good.",
-   "score": 90
+   "there": "bed on logs, flags",
+   "says": "Cot and bedding not counted; floor and wall equal.",
+   "score": 100
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.4
    ],
    "render": 1,
-   "there": "fire ring, floor",
-   "says": "Small pale stones, clean bright sticks, even gravel, no dark stone or ember glow.",
-   "score": 80
+   "there": "fire ring, bed end",
+   "says": "Floor equal; stones faceted and grey, flame blown white.",
+   "score": 95
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "fire ring, table legs, floor",
-   "says": "Stones smaller and looser; table legs are glossy with stretched grain.",
-   "score": 75
+   "there": "fire ring, bench legs",
+   "says": "Study's ring is rounded dark stones with red embers; ours angular low-poly stones, white glare, stretched wood on bench legs.",
+   "score": 88
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.2
    ],
    "render": 1,
-   "there": "floor and wall (stool, chests not counted)",
-   "says": "Floor nearly equal.",
-   "score": 90
+   "there": "wooden chests, flags",
+   "says": "Stool and chests not counted; floor equal.",
+   "score": 100
   }
  ],
- "whole_sha": "e47f82e5d406c8dd7231864c7b7d464abfc6b75cc8b6597651a37209185c188d"
+ "whole_sha": "636643090abd3f21f6fbe7dbae8487c8b0ed8b1af045a74196fe8e877e20ac8e"
 }

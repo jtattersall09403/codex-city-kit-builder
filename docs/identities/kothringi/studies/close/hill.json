@@ -7,13 +7,13 @@
   "hill-7.jpg"
  ],
  "renders_sha": [
-  "902bfb2e9090bbed1c18cd0c81f9bf669b3346e882d01d2df3a5ae57a0630e62",
-  "b7f5fc6264835e747a9e6d0ebd25dd11a6180f62dbdb02c717267a5acba43ba2",
-  "fde58652c616dadd8813015003b93a83b22875c3c7aa1b233b4be921b8f2ed17"
+  "c81dbb8762d808854be720b3335945120837f71680b0b606a3b246385e23a050",
+  "875421777d9fc1fe83ce277a39e46c5eabf89a03e33c17470cc349170a77b100",
+  "0acd445bb82710304aa2731a99cd93ffdaa9a9ba38e6cb74ee3f85674d2f92ae"
  ],
  "whole": {
-  "says": "Stonework, towers, chimes and gate are rich; thatch reads as flat slats, the ground round the buildings is flat bare sand with a paving sheet laid on it, and the wall feet have no rubble, moss or litter.",
-  "score": 79
+  "says": "Same elements, sound masonry, thatch, arch and chime posts; ours is poorer on the ground (a thin strip of separate stones on bare sand, no litter, moss or low growth at wall feet), in ivy on walls and arch, in broken-wall edges, and the broken tower stump is not seen.",
+  "score": 80
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     4.5
    ],
    "render": 1,
-   "there": "a garden tree",
-   "says": "Only a free-standing tree: not counted.",
+   "there": "near leaf tree",
+   "says": "Free-standing tree, nothing built: not counted.",
    "score": null
   },
   {
@@ -40,9 +40,9 @@
     3.2
    ],
    "render": 1,
-   "there": "tower crown with arms, chimes, cord",
-   "says": "As rich as the study; arms a little stiff.",
-   "score": 97
+   "there": "chime tower head with arms, tube bundles, wire and bead string",
+   "says": "As full as the study: more tubes, rings, bead string, coursed shaft.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     2.4
    ],
    "render": 1,
-   "there": "tower capital, arms, cord with chimes and beads",
-   "says": "Study's arms are smooth curves and its cap crisper; ours are flat angular strips.",
+   "there": "tall chime tower head, wire with tubes and beads",
+   "says": "Equal in content; arms are flat square bent bars and the shaft stones read soft and shallow beside the study's crisp small stones.",
    "score": 94
   },
   {
@@ -68,8 +68,8 @@
     1.6
    ],
    "render": 1,
-   "there": "tower head with chimes",
-   "says": "Same: angular flat arms.",
+   "there": "tower head with chimes (tree behind absent, not counted)",
+   "says": "Chimes as rich; cap is a stack of rough blocks and arms are angular flat bars, shaft stones smeared.",
    "score": 93
   },
   {
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stepped ruined walls, dome ribs, round house",
-   "says": "Study's thatch is thick fibre, ivy trails over the front wall and a mossed tower stump stands behind; ours has slat-like thatch, a bare front wall and no stump in view.",
-   "score": 81
+   "there": "ribbed dome, thatch, stepped walls, front wall",
+   "says": "The tall mossed tower stump is not there; front broken wall top is rounded lumps, not stepped cut blocks; no ivy curtain on it.",
+   "score": 78
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.1
    ],
    "render": 1,
-   "there": "round house, chimney, great dome, walls",
-   "says": "Study's thatch is deep and rounded with shaggy eaves; ours is thin flat courses like boards, and a jagged black slit is cut in the great dome.",
-   "score": 83
+   "there": "two thatched round houses, chimney, coursed and front walls",
+   "says": "Thatch is smooth with painted strokes, without the study's thick stepped layers; wall stones flatter; front wall lacks its broken stepped edge and hanging ivy.",
+   "score": 85
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     9.0
    ],
    "render": 3,
-   "there": "great dome, standing stones, terrace and stair",
-   "says": "Stair and walls well made; thatch thinner and more regular, ribs barely open, little moss or growth on terrace and dome.",
-   "score": 88
+   "there": "great thatched dome house, standing stones, terrace wall, stair",
+   "says": "Well built and deep; poorer only in growth: little ivy or moss on terrace and stair, no planted earth bank.",
+   "score": 92
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     9.7
    ],
    "render": 2,
-   "there": "gate arch with carved discs and ivy",
-   "says": "Arch and masonry as good; ivy is big uniform leaf clumps smothering the discs, discs are flatter and look stuck on.",
-   "score": 87
+   "there": "gate arch with wedge stones and carved discs, shaft behind",
+   "says": "Arch and discs as rich or richer; ivy is one stiff clump at upper left, none trailing down the right side.",
+   "score": 93
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     8.8
    ],
    "render": 1,
-   "there": "front wall foot over ground",
-   "says": "Study's wall foot is bedded in stones, litter and growth; ours meets flat ground in a clean line with no stone or debris.",
-   "score": 62
+   "there": "front wall foot, grass tufts and fronds on bare sand",
+   "says": "Free plants not counted; the built wall foot meets flat ground with no loose stones, ground creeper or leaf litter.",
+   "score": 70
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "paved way",
-   "says": "Study has separate raised cobbles, mossed joints and litter edges; ours is a flat sheet of pale slabs with bare holes, square cut end and rows of identical lumps as kerb.",
-   "score": 55
+   "there": "narrow way of small separate stones on sand",
+   "says": "Sparse low stones with wide bare gaps, not a set cobbled way: no moss in joints, no litter at edges, small relief.",
+   "score": 58
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     8.6
    ],
    "render": 1,
-   "there": "cairn with carved disc, plants",
-   "says": "Study's cairn is a mossed rounded mound with loose kerb stones and litter; ours is a faceted smooth hump like draped cloth, no moss, no stones round it.",
-   "score": 60
+   "there": "mossed mound with carved disc against it, plants",
+   "says": "Mound and disc well made; no loose kerb stones or wet litter around it.",
+   "score": 84
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.0
    ],
    "render": 1,
-   "there": "carved disc on cairn, paving",
-   "says": "Disc is shallower; no litter or broken stones; paving edge is a flat slab with repeated lumps.",
-   "score": 68
+   "there": "carved disc on mound, edge of stone way",
+   "says": "Disc as good; the paving beside it is scattered small stones without the broad flags and litter.",
+   "score": 80
   }
  ],
- "whole_sha": "07e5fc34aab9b7e5658a75ed3197db056e790ed431f1ce71bd8ac72b88d69571"
+ "whole_sha": "d2f2e2c02630d69d6f3445dba32a0f8f4e34182d0d10f9f3c81e6acc45430709"
 }
