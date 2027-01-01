@@ -93,7 +93,7 @@ def footing(p,z):
     verge=[]
     for j in (1,2,4,8,9,11,13):
         d=j*.55
-        verge.append((.26*math.sin(.77*d),d+.19,.012,.18+.063*(j%3)))
+        verge.append((.26*math.sin(.77*d),d+.19,.012,.24+.12*(j%3)))
         if j%2:
             verge.append((.26*math.sin(.77*d)+.54+.36*(j%2),d,.019,.15))
     p.put("AyBendBrake",lambda:greens(verge),-6.19,-15.91,z,-.47)
@@ -158,39 +158,4 @@ def shade(hand, width=1.12, drop=1.63, draw=.51, seed=7):
         craft.rope(m,[(x,y-.044,z),(x+.048,y-.09,z-.07),
                       (x+.026,y-.112,z-.16-i*.15)],.013,F,sides=6)
         craft.bind(m,(x+.026,y-.112,z-.16-i*.15),(0,0,1),.019,3,F,.009,6)
-    return m
-
-
-def wayside(start,end,soil,seed,*,width=.31,rush=.34,density=3.8):
-    """Flood wrack along the left of a flagstone run, in local metres."""
-    import arches_ay as stone
-    import roots_ay as roots
-    m=Mesh()
-    c=bays.m_cover(m)
-    g=bays.rng(f"wrack {seed}")
-    a,b=np.asarray(start),np.asarray(end)
-    length=np.linalg.norm(b-a)
-    along=(b-a)/length
-    normal=along[::-1]*[-1.,1.]
-    for t in np.linspace(.04,.96,round(length*density)):
-        if g.random()<.14:
-            continue
-        u=t*length
-        size=g.uniform(.62,1.51)
-        x,y=a+along*(u+g.uniform(-.098,.098))+normal*width*(.43+.5*math.sin(u*2.4)+g.uniform(-.45,.67))
-        z=soil(x,y)
-        # The outermost plants follow the actual terrain. Tilt the
-        # washing stain and grit across the irregular line of paving.
-        mat=Mesh()
-        stone._wash(mat,g,0,0,.26*size,width*size,3)
-        for rows in mat.parts.values():
-            for p,_,col,_ in rows:
-                p[:,:,2]*=1.57
-                col*=[.64,.68,.43]
-        m.add(mat,at=(x,y,z),yaw=math.atan2(*along[::-1]))
-        foot=np.array([x,y,z+.019])
-        if g.random()<.8:
-            roots._wash(c,g,foot,np.r_[along,0.],np.r_[normal,0.],size*.63,.105)
-        if g.random()<.58:
-            roots._rosette(c,g,foot,rush*size*g.uniform(.43,1.04))
     return m

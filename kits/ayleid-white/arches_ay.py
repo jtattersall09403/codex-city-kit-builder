@@ -89,26 +89,20 @@ def roof():
     A = np.linspace(0, math.pi, 6)
     h = -.09+.16*np.sin(A)
     h[[0,-1]] = _rise(LOFT_RUN-.17)-_rise(LOFT_RUN)-.006
-    # Neighbours share a skew joint. Roll each lip down into the next
-    # cap, leaving the skirt and the ends of the run on their bearings.
-    seams = np.arange(-LX-.3, LX+.42, .42)
-    seams[1:-1] += g.uniform(-.062,.062,len(seams)-2)
-    skew = g.uniform(-.042,.042,len(seams))
-    roll = g.uniform(.018,.1135,len(seams))
-    for k,(start,end) in enumerate(zip(seams,seams[1:])):
-        lip = end+.043+skew[k+1]*np.cos(A)
-        if g.random()<.31:
-            lip[g.integers(1,5)] -= g.uniform(.022,.076)
-        high = roll[k]
-        P = np.array([np.column_stack((x,.17*np.cos(A),z+h+rise*np.sin(A)))
-                      for x,rise in ((start+skew[k]*np.cos(A)-.035,.002 if k else -.055),
-                                     (start+skew[k]*np.cos(A)+.065,high),
-                                     (lip,high*.72),(lip+.006,-.055))])
-        # Distances along the clay, including the turned edge.
-        along = np.r_[0,np.cumsum(np.linalg.norm(np.diff(P[:,2],axis=0),axis=1))]
-        uv = np.stack(np.broadcast_arrays(A*.17/4+g.random(),along[:,None]/4+g.random()),2)
-        shade = g.uniform(.67,1.08)*np.array([.63,.97,1.,.56])[:,None]
-        m.grid(TILE,P,uv,np.broadcast_to(shade,P.shape[:2]))
+    for k, x in enumerate(np.arange(-LX-.3, LX+.0, .42)):    # ridge tiles
+        # Set the skirt in the roof, but allow the cover to tilt and
+        # spall. The next cap beds beneath the wider leading lip.
+        lift=g.uniform(.024,.114)
+        skew=g.uniform(-.056,.056)
+        P = np.array([[(x+e+skew*math.cos(a), .17*math.cos(a),
+                        z+b+(lift-.052*e)*math.sin(a)) for a,b in zip(A,h)] for e in (0, .46)])
+        if k%6==3:
+            P[1,2:4,0]-=.108
+            P[1,2:4,2]-=.073
+        m.grid(TILE, P, np.stack([P[..., 1]*.8+.1*k, P[..., 0]/4], -1), g.uniform(.8, 1.05), True)
+        if m.parts[TILE][-1][3][..., 2].mean() < 0:
+            m.parts[TILE].pop()
+            m.grid(TILE, P, np.stack([P[..., 1]*.8+.1*k, P[..., 0]/4], -1), g.uniform(.8, 1.05), True, back=True)
 
     for q in (-1, 1):
         m.hull([(x, y, h) for x in (-LX-.4, LX+.4) for y, h in ((q*(LY+.5), LH-.5), (q*(LY+.5), LH-.4), (0, z-.1), (0, z))])
@@ -118,42 +112,32 @@ def roof():
 def repairs(side):
     """Raised replacement pans over the cracked courses near the ridge.
     The edges turn under the original roof. Each patch follows its slope."""
-    m,g=Mesh(),bays.rng(f"kiln ends{side}")
-    section=np.linspace(-1,1,6)
-    # Scattered losses and longer downhill slips follow the old water
-    # channels. Leave sound pans within a run of replacement clay.
-    previous=g.uniform(.84,2.87)
-    for i in range(86):
-        x=(i-42.5)*.222
-        if side>0 and abs(x-5.)<.8:
-            continue
-        if g.random()<.24:
-            continue
-        low=g.uniform(.84,2.87)
-        if g.random()<.44:
-            low=np.clip(previous+g.uniform(-.29,.25),.84,2.87)
-        previous=low
-        for k in range(g.choice((1,1,1,2,2,3,4))):
-            if low<.81:
-                break
-            run=g.uniform(.285,.356)
-            shift=g.uniform(-.027,.027)
-            height=g.uniform(.034,.096)
-            chip=np.zeros_like(section)
-            if g.random()<.38:
-                chip[g.integers(1,5)]=g.uniform(.024,.079)
-            rows=[]
-            for t,h in ((0.,-.042),(.009,height),(run-.047,.015),(run,-.045)):
-                d=low+t+chip*(1-t/run)
-                rows.append(np.column_stack((x+.118*section+shift*t/run,side*(LOFT_RUN-d),
-                            LH+1.02*d-.011+(h+.011)*np.sqrt(1-section**2))))
-            # V follows the turned lip. Each crown samples a different
-            # stretch of the sheet, with more soot under the overlap.
-            uv=np.stack(np.broadcast_arrays((section+1)/36+g.integers(18)/18,
-                             np.array([-.10,0.,run*1.3,run*1.5])[:,None]/4+g.random()),2)
-            tone=g.uniform(.64,1.06)*np.array([.53,1.,.88,.61])[:,None]
-            m.grid(TILE,rows,uv,np.broadcast_to(tone,(4,6)),back=side>0)
-            low-=g.uniform(.207,.258)
+    m,g=Mesh(),bays.rng("kiln ends")
+    for u,v,n in ((-8,1.36,3),(-6.3,2.86,7),(-3.,2.,4),(-.8,1.19,2),
+                  (.43,2.85,10),(3.15,2.35,7),(6.5,1.39,5),(8.1,2.84,5)):
+        for j in range(n):
+            x=u+.222*j
+            for k in range(g.integers(1,4)):
+                low=v-.235*k+g.uniform(-.064,.019)
+                run=g.uniform(.29,.36)
+                shift=g.uniform(-.024,.024)
+                tone=g.uniform(.59,1.07)
+                section=np.linspace(-1,1,6)
+                # Turn the outer lip back through the bearing plane.
+                rows=[]
+                for t,h in ((0.,-.018),(.009,.083),(run-.047,.022),(run,-.018)):
+                    d=low+t
+                    rows.append([[x+.118*a+shift*t/run,side*(LOFT_RUN-d),
+                                  _rise(d)+LH-.011+(h+.011)*(1-a*a)**.5]
+                                 for a in section])
+                q=np.array(rows)
+                q[0,:,2]-=.024
+                q[-1,:,2]-=.027
+                # Use distance over the lip, preserving the broken
+                # grain on its brow even when the clay turns vertical.
+                uv=np.stack(np.broadcast_arrays((section+1)/36+j/18,
+                                  np.array([-.19,-.10,.24,.31])[:,None]/4+k/12),2)
+                m.grid(TILE,q,uv,tone,back=side>0)
     return m
 
 
@@ -409,15 +393,6 @@ def _flag(m,g,a,b,lo,hi,base,verge=False):
         if dx==s:
             points.append((x+dx*w*g.uniform(.4,.6),y+s*g.uniform(.002,.048)))
     outline = np.asarray(points)
-    # A settling bed moves adjoining stones by much the same amount.
-    # Broken margins wander farther than the centre of the walk.
-    u,v=outline.T.copy()
-    outline[:,0]+=.066*np.sin(v*3.2+u*.74)+.021*np.cos(u*5-v)
-    outline[:,1]+=.078*np.sin(u*2.09-v*1.46)+.024*np.cos(6*u+v)
-    outline+=g.uniform(-.011,.011,outline.shape)
-    if verge:
-        outline+=g.uniform(-.038,.038,2)
-    center=outline.mean(0)
     n = len(points)
     edge = outline-center
     # Pull individual chips into the face, preserving the order around the crown.
@@ -444,41 +419,28 @@ def _wash(m,g,x,y,rx,ry,count):
     """A lens of silt and the gravel left when the water recedes."""
     from stock import TRACK, FLOOD
     def mound(mat,x,y,w,d,z,col):
-        # An off-centre crown on a blunt, flood-rounded shoulder.
-        a=np.arange(6)*math.pi/3+g.uniform(-.24,.24,6)
-        r=g.uniform(.79,1.17,6)
-        dx,dy=w*r*np.cos(a),d*r*np.sin(a)
-        rim=np.c_[x+dx,y+dy,np.full(6,-.025)]
-        shell=np.c_[x+.78*dx,y+.8*dy,z*g.uniform(.46,.87,6)]
-        pts=np.vstack([rim,shell,[x+w*.17,y-d*.22,z]])
-        i=np.arange(6)
-        j=(i+1)%6
-        idx=np.vstack([np.stack((i,j,j+6),1),np.stack((i,j+6,i+6),1),
-                       np.stack((i+6,j+6,i*0+12),1)])
-        normals=pts-[x,y,-.019]
-        normals[:6,2]=-.007
-        normals=unit(normals/[w,d,.018+z])
-        m.tris(mat,pts[idx],pts[idx,:2]/2.8,
-               col*np.repeat([.43,.89,1.],(6,6,1))[idx,None]*[1.,.96,.86],normals[idx])
-    mound(TRACK,x,y,rx,ry,.039,.69)
-    for _ in range((count+1)//2):
-        r = g.uniform(.021,.085)
+        angle = np.arange(8)*math.pi/4+g.uniform(-.18,.18,8)
+        rim = np.c_[x+w*np.cos(angle),y+d*np.sin(angle),np.full(8,-.012)]
+        pts = np.vstack([rim,[x,y,z]])
+        idx = np.array([np.arange(8),np.roll(np.arange(8),-1),np.full(8,8)]).T
+        m.tris(mat,pts[idx],pts[idx,:2]/2.8,col)
+    mound(TRACK,x,y,rx,ry,.023,.69)
+    for _ in range(count):
+        r = g.uniform(.019,.076)
         mound(FLOOD,x+rx*g.uniform(-.85,.85),y+ry*g.uniform(-.85,.85),
-              r,r*g.uniform(.46,1.),.011+.4*r,g.uniform(.35,.82))
+              r,r*g.uniform(.46,1.),.016+.52*r,g.uniform(.35,.82))
 
 
 def lane(w=2.1,d=5.,seed=0):
     m,g = Mesh(),bays.rng(f"path{seed}")
     n = max(2,round(d/.55))
-    cuts=np.linspace(0.,d,n+1)
-    cuts[1:-1]+=g.uniform(-.103,.103,n-1)
     for i in range(n):
-        lo,hi = cuts[i:i+2]
+        lo,hi = i*d/n,(i+1)*d/n
         joints = np.r_[0,np.arange(.36+.36*(i%2),w-.25,.78),w]
         joints[1:-1] += g.uniform(-.067,.067,len(joints)-2)
         for a,b in zip(joints[:-1],joints[1:]):
             _flag(m,g,a+.007,b-.007,lo+.008,hi-.006,-.11,a==0 or b==w)
-            if g.random()<.44:
+            if g.random()<.52:
                 _wash(m,g,a,lo,.17,.13,4)
         _wash(m,g,g.choice([0.,w]),(lo+hi)/2,.24,.41,6)
     m.solid((w/2,d/2,-.032),(w,d,.15))
@@ -608,22 +570,14 @@ def upper():
     """Windows in the frame over the road have a diagonal lattice under their shutters."""
     m = Mesh()
     for j,x in enumerate((-7.2,-4.,0.,3.8,7.2)):
-        # Rebate the lattice between the outer jambs and the pane at
-        # 100 mm depth. Sink both cut ends of every bar into the stops.
-        def stop(a,b,width):
-            craft.member(m,(x+a[0],.039,a[1]),(x+b[0],.039,b[1]),width,.114,
-                         OAK,"edge",up=(0,-1,0),arris=.006,col=.77,seed=j)
-        for z in (.884,1.866):
-            stop((-.462,z),(.462,z),.072)
         for sign in (-1,1):
-            stop((sign*.429,.916),(sign*.429,1.834),.066)
             shutter(m,x+.56*sign,.86,.455,1.04,sign,.22+.32*((j+sign)%3),.125)
             for i in range(-3,4):
                 y = i*.315
-                a,b = max(-.43,(-.49-y)/1.33),min(.43,(.49-y)/1.33)
+                a,b = max(-.457,(-.51-y)/1.33),min(.457,(.51-y)/1.33)
                 if b-a<.06:
                     continue
-                craft.member(m,(x+sign*a,.066,1.375+y+1.33*a),(x+sign*b,.066,1.375+y+1.33*b),
+                craft.member(m,(x+sign*a,.066,1.38+y+1.33*a),(x+sign*b,.066,1.38+y+1.33*b),
                              .022,.021,BRONZE,"bar",up=(0,-1,0),arris=0.,col=.44)
     return m
 
@@ -631,7 +585,6 @@ def upper():
 def edge(seed=0):
     """Split pan tiles project beyond the fascia in two uneven courses."""
     m,g = Mesh(),bays.rng(f"eaves{seed}")
-    wear = bays.rng(f"drip{seed}")
     pitch = (_rise(FIRST_BAND)-_rise(0))/FIRST_BAND
     for j in range(2):
         for i in range(67):
@@ -645,13 +598,6 @@ def edge(seed=0):
             a = np.array([[x+.149*math.cos(k),y+t,
                            _rise(0)-.004+pitch*(y+t)+.067*math.sin(k)-.016*t/.44]
                           for t in (0.,.44) for k in p]).reshape(2,6,3)
-            # Spalls retreat up the slope, keeping the eave inside
-            # its old profile where the hanging figs turn the edge.
-            if wear.random()<.32:
-                notch=wear.integers(1,5)
-                loss=wear.uniform(.013,.052)
-                a[0,notch]+=[0.,loss,pitch*loss-.018]
-            a[:,:,2]-=wear.uniform(0.,.024)*np.sin(p)
             m.grid(TILE,a,np.stack((a[...,0],a[...,1]),axis=2)/4,cols,back=True)
             if not j:
                 b = np.stack((a[0]-[0,.006,.042],a[0]),axis=0)
@@ -733,13 +679,13 @@ def bend(seed=1):
         for k,(a,b) in enumerate(zip(joints[:-1],joints[1:])):
             verge = a==0 or b==stop
             if verge and g.random()<.24:
-                _wash(m,g,x+(a+b)/2,d+.27,(b-a)*.71,.47,8)
+                _wash(m,g,x+(a+b)/2,d+.27,(b-a)*.71,.47,14)
                 continue
             _flag(m,g,x+a+.011,x+b-.009,d+.012,d+.54,-.36,verge)
             if verge:
-                _wash(m,g,x+(a if k==0 else b),d+.27,.31,.46,4)
+                _wash(m,g,x+(a if k==0 else b),d+.27,.31,.46,8)
             elif g.random()<.64:
-                _wash(m,g,x+a,d,.18,.17,2)
+                _wash(m,g,x+a,d,.18,.17,4)
         m.solid((x+1.74,d+.275,-.16),(3.,.54,.37))
     return m
 

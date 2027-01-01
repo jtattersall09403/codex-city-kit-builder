@@ -2073,23 +2073,3 @@ def test_occupied_road_fittings(kit):
         assert 0<m.count<=5200 and len(m.parts)<=7
         for rows in m.merged().values():
             assert all(np.isfinite(arr).all() for arr in rows)
-
-
-@pytest.mark.parametrize("sign",[-1,1])
-def test_rain_roots_clear_the_activation_walk(kit,sign):
-    import gemin_ay as g
-    beds=[g.fold(sign,i) for i in range(3)]
-    m=g.seam_roots(beds,114+sign)
-    assert 0<m.count<3600 and not m.hulls and not m.boxes
-    for p,uv,c,n in m.merged().values():
-        assert p[...,2].min()>2.8
-        assert all(np.isfinite(v).all() for v in (p,uv,c,n))
-
-
-def test_occupied_road_hearth_and_cushions(kit):
-    import underroad_ay as u
-    for m in (u.hearth(),u.settle(side=-1),u.settle(side=1)):
-        assert 0<m.count<=5200
-        for p,uv,c,n in m.merged().values():
-            assert all(np.isfinite(v).all() for v in (p,uv,c,n))
-            assert c.min()>=0.

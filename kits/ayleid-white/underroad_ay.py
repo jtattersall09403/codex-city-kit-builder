@@ -77,11 +77,6 @@ def panel(w=6.3,t=3.65,windows=(),door=None,arch=None,weather=1,loft=False):
                      for a in np.arange(0,6.27,.37)])
     parts.walled(m,f,PLASTER,holes,cuts=(.24,.88,1.97,t-.27),bare=bare,under=BRICK,
                  tint=lambda p: np.interp(p[:,2],[0,.55,t-.55,t],[.49,.91,.98,.65])[:,None]*[1.,.98,.90])
-    # Adjacent infills were patched in different winters. Offset the
-    # lime wash within the tile without disturbing the brick courses.
-    patch=g.random(2)
-    for _,uv,_,_ in m.parts[PLASTER]:
-        uv+=patch
     for x in (-w/2+.115,w/2-.115):
         timber(m,(x,-.05,0),(x,-.05,t),.18,.18)
         if not loft:
@@ -91,10 +86,8 @@ def panel(w=6.3,t=3.65,windows=(),door=None,arch=None,weather=1,loft=False):
     for b,c,z in gaps+[(w/2,w/2,t)]:
         # Bridge the foot of the exposed brick reveals. Return the
         # skirting into the posts without crossing a door or arch.
-        left=a+(.227 if arch is not None and a>-w/2 else 0.)
-        right=b-(.227 if arch is not None and b<w/2 else 0.)
-        if right-left>.08:
-            timber(m,(left,-.026,.064),(right,-.026,.064),.152,.082,"edge",.58)
+        if b-a>.08:
+            timber(m,(a,-.026,.064),(b,-.026,.064),.152,.082,"edge",.58)
         m.solid(((a+b)/2,.075,t/2),(b-a,.15,t))
         if c>b:
             m.solid(((c+b)/2,.075,(t+z)/2),(c-b,.15,t-z))
@@ -215,7 +208,7 @@ def loft(h,z=5.55):
         (-6.25,-2.53,p,6.26,(.95,-2.25),None),(0,-2.53,p,6.24,(0,),None),(6.25,-2.53,p,6.26,(-.95,2.45),None),
         (-6.25,2.53,0,6.26,(2.05,),None),(0,2.53,0,6.24,(2.2,),None),(6.25,2.53,0,6.26,(-.05,),None),
         (-9.38,0,p/2,5.06,(0,),None),(9.38,0,-p/2,5.06,(),0))):
-        h.put(f"AyHomeGable{i}",lambda:panel(w,2.35,windows,door,weather=113+i,loft=True),x,y,z,t)
+        h.put(f"AyHomeGable{i}",lambda:panel(w,2.35,windows,door,weather=i,loft=True),x,y,z,t)
     for i,(a,b,c,d) in enumerate(((-9.38,-3.12,-2.53,2.53),(-3.12,4.27,-2.53,2.53),
                                    (4.27,7.17,-2.53,-1.21),(7.17,9.38,-2.53,2.53))):
         h.put(f"AyHomeDeck{i}",lambda:boards(b-a,d-c),(a+b)/2,(c+d)/2,z)
@@ -244,27 +237,6 @@ def rooms(h):
     loft(h)
 
 
-def _smoke(m,material,passes=2):
-    """Split broad masonry faces so soot can gather over the centre of the fire."""
-    for i,(p,uv,c,n) in enumerate(m.parts[material]):
-        for _ in range(passes):
-            long=np.ptp(p[:,:,0],axis=1)>.36
-            if not long.any():
-                break
-            def refine(a):
-                v=a[long]
-                mid=(v+np.roll(v,-1,axis=1))*.5
-                return np.concatenate([a[~long],mid]+[
-                    np.stack([v[:,j],mid[:,j],mid[:,j-1]],1) for j in range(3)])
-            p,uv,c,n=map(refine,(p,uv,c,n))
-        x,y,z=p.transpose(2,0,1)
-        plume=x+.12*np.cos(7*z)+.032*np.sin(37*x-11*z)
-        fire=np.exp(-(plume/.64)**2-((z-1.42)/.94)**2)
-        ash=np.clip((1.76*fire+.35)*(1.+.18*np.sin(x*18+z*6)),0.,.962)
-        c*=1.-ash[...,None]*[.984,.991,1.]
-        m.parts[material][i]=(p,uv,c,n)
-
-
 def hearth(flames=None):
     """A pointed hood over a shallow brick firebox with hanging trammel."""
     m=Mesh()
@@ -284,14 +256,7 @@ def hearth(flames=None):
         bays.toward(m,WHITE,[(x,0,.31),(x,-.81,.31),(x,-.81,3.65),(x,0,3.65)],(x*2,0,1))
         slab(m,TRIM,s*.94-.245,-1.,s*.94+.245,-.76,.29,.95,.044,row=bays.band("flutes"))
         m.solid((s*.94,-.43,1.06),(.47,.86,1.5))
-    # Replaceable fire stones bedded on the old, keyed plinth.
-    from stock import FLOOD
-    slab(m,FLOOD,-1.2,-1.02,1.2,0,0,.214,.017,.52)
-    for j in range(7):
-        x=(j-3)*.344
-        slab(m,WHITE,x-.171,-1.037+.01*math.sin(j),x+.171,0,.199,.32,.011,
-             .15+.47*(abs(j-3)/3)**1.65)
-        slab(m,TRIM,x-.168,-1.034,x+.168,-.94,.045,.18,.009,.64,row=bays.band("knots"))
+    slab(m,WHITE,-1.2,-1.02,1.2,0,0,.32,.03)
     m.solid((0,-.51,.16),(2.4,1.02,.32))
     m.solid((0,-.4,2.7),(2.32,.8,1.86))
     craft.member(m,(-.75,-.39,1.41),(.75,-.39,1.41),.045,.041,BRONZE,"bar",arris=0.)
@@ -310,6 +275,7 @@ def hearth(flames=None):
                     kind="hearth",fixture="AyHomeHearth",id="road-fire")
     hearth.trivet(m,(.39,-.49,.312),BRONZE,r=.132,high=.21)
     # Short, darkened courses catch the rising soot under the pointed hood.
+    from stock import FLOOD
     for sign in (-1,1):
         x=sign*.943
         for i in range(3):
@@ -319,8 +285,6 @@ def hearth(flames=None):
     for i in range(3):
         z=3.22+i*.126
         slab(m,FLOOD,-1.165,-.872,1.165,-.783,z,z+.123,.018,.51+.12*i)
-    _smoke(m,BRICK,3)
-    _smoke(m,PLASTER)
     for mat in (PLASTER,BRICK,WHITE,TRIM,FLOOD):
         for pts,_,c,_ in m.parts.get(mat,()):
             x,y,h=pts.transpose(2,0,1)
@@ -338,31 +302,19 @@ def settle(w=1.22, side=1):
     m=Mesh()
     for x in (w/2-.12,.12-w/2):
         slab(m,TRIM,x-.104,-.245,x+.104,.245,0,.38,.02,row=bays.band("flutes"))
-        for z,span in ((.008,.131),(.273,.119),(.32,.141)):
-            slab(m,WHITE,x-span,-.263,x+span,.263,z,z+.058,.011,.61+z*.78)
-        for hand in (-1,1):
-            craft.pin(m,(x,hand*.237,.176),(x,hand*.269,.176),.035,BRONZE,"bar")
-    slab(m,WHITE,-w/2,-.29,w/2,.29,.35,.46,.028,.74,under=True)
+    slab(m,WHITE,-w/2,-.29,w/2,.29,.35,.46,.028,under=True)
     # The two end blocks pin a padded strip over the slab.
     for x in (-w/2+.063,w/2-.063):
         slab(m,TRIM,x-.052,-.24,x+.052,.24,.46,.55,.014,row=bays.band("plain"))
-    X,Y=np.meshgrid(np.linspace(-w/2+.103,w/2-.103,41),np.linspace(-.22,.22,19))
+    X,Y=np.meshgrid(np.linspace(-w/2+.103,w/2-.103,21),np.linspace(-.22,.22,10))
     Z=.466+.09*(1-(X/(w/2-.103))**6)*(1-(Y/.22)**4)+.004*np.cos(39*X+side)
-    buttons=np.zeros_like(Z)
-    for x in (-.292,0.,.292):
-        for y in (-.096,.096):
-            r=(X-x)**2+(Y-y)**2
-            buttons+=np.exp(-r/.0018)
-            craft.pin(m,(x,y,.494),(x,y,.536+.004*math.cos(39*x+side)),.016,BRONZE,"bar")
-    Z-=.029*buttons
-    Z+=.006*np.sin(65*X+12*Y+side)*np.sin(36*Y+2*X)
     shade = (.95,.71,.54) if side<0 else (.48,.67,.82)
     m.grid(CLOTH,np.stack([X,Y,Z],-1),np.stack([X/2+.45,.877+Y*.39],-1),
-           np.array(shade)*(.91+.062*np.cos(X*16+Y*11)-.47*buttons)[...,None],True)
+           np.broadcast_to(shade,(*X.shape,3)).copy(),True)
     for j in (0,-1):
         # Piped hems and leather ties under the end stones.
         craft.bent(m,np.stack([X[j],Y[j],Z[j]],-1),.027,.027,W,"board1",arris=.005,col=.57)
-        for i in (1,-2):
+        for i in (1,18):
             craft.member(m,(X[j,i],Y[j,i],.407),(X[j,i],Y[j,i],.484),.049,.031,
                          BRONZE,"strap",up=(0,1,0),arris=.004)
     m.solid((0,0,.248),(w,.56,.496))
@@ -536,14 +488,12 @@ def furnish(h,room,x,y,z=0,*,seed=None):
     elif room=="kitchen":
         hang("cups","cup rack","s",.25,"Clay cups.")
         hang("plates","plate rail","s",.78,"Dry dishes.")
-        goods("cups",[S.CUP,S.BEAKER,S.CUP],"Fresh cups on the upper board.")
-        goods("plates",[S.CUP,S.CUP,S.CUP],"Spare cups drying on the narrow boards.")
         hang("twine","spools of twine on a rail","n",.18,"Lengths for bundling roots.")
         hang("pan","short cloak pegs","s",.93,"A pair of hooks for aprons.")
         along("herbs","flat basket","store","n",.15,"Herbs awaiting sorting.")
         hang("drying","short cloak pegs","n",.83,"For the cook’s wet apron.")
-        hang("cord","rope coils on a rail","e",.024,"Ties for smoked meat.")
-        hang("hooks","net and snare rail","e",.976,"The creek nets.")
+        hang("cord","rope coils on a rail","e",.13,"Ties for smoked meat.")
+        hang("hooks","net and snare rail","e",.79,"The creek nets.")
         along("butter","small lidded basket","store","s",.12,"Cool butter.")
         along("scoop","wide basket","store","s",.96,"For carrying water jars.")
 
@@ -598,7 +548,7 @@ def furnish(h,room,x,y,z=0,*,seed=None):
         along("blankets","small chest","container","s",.57,"Spare bedding.",contents="household",lock=0)
     elif room=="lodgers":
         hang("traveller","short cloak pegs","s",.18,"For a guest's coat.")
-        hang("sleep","feather hanging","n",.16,"A charm for light sleep.")
+        hang("sleep","feather hanging","n",.38,"A charm for light sleep.")
         hang("guest-star","woven star","s",.68,"Woven by a lodger.")
 
         for i in range(2):
