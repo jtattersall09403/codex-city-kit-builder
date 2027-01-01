@@ -670,13 +670,14 @@ def frames(F, say):
         if np.ptp(z) > max(.3, .5*min(w, h)) or min(w, h) < .24: continue
         a = np.arctan2((y-cy)/h, (x-cx)/w); r = np.hypot((x-cx)/w, (y-cy)/h); arm = ((a+np.pi)/(2*np.pi)*32).astype(int) % 32; rim = np.full(32, -1.); np.maximum.at(rim, arm, r)
         mid = (np.abs(x-cx) < .5*w) & (np.abs(y-cy) < .5*h); cell = np.unique(np.column_stack(((x-cx)[mid]/w*10, (y-cy)[mid]/h*10)).astype(int)+20, axis=0) if mid.any() else ()
-        if (rim > .62).mean() < .9 or len(cell) > .5*81: continue           # no ring, or a filled sheet
+        foot = np.abs(np.arange(32)+.5-8) < 4.1; whole = rim > .62          # a door case has no fourth side: its foot is the floor
+        if (whole[~foot].mean() < .9 if 2*h > 1.5 else whole.mean() < .9) or len(cell) > .5*81: continue          # no ring, or a filled sheet
         O = (m+u*cx+v*cy)+np.array([(a, b) for a in (-.3, 0, .3) for b in (-.3, 0, .3)])@np.array([u*w, v*h]); deep = []
         for e in (1, -1):                                                    # a frame goes round an opening; a coil or a hoop hangs on a plain wall
             r_, g_, t_ = F.hits(O, np.tile(n*e, (9, 1)), np.full(9, 1.), np.full(9, -1), 4); d_ = np.full(9, 1.); on = ~np.isin(g_, k); np.minimum.at(d_, r_[on], t_[on]); deep.append(np.median(d_))
         if min(deep) < .14 or not F.seen(k, t, m): continue
-        O = (m+u*cx+v*cy)+1.22*np.array([(math.cos(q), math.sin(q)) for q in np.linspace(0, 2*math.pi, 13)[:-1]])@np.array([u*w, v*h]); wall = np.zeros(12, bool)
-        for e in (1, -1): r_, g_, _ = F.hits(O-n*e*.05, np.tile(n*e, (12, 1)), np.full(12, BACK), np.full(12, -1), 4); wall[r_[~np.isin(g_, k)]] = True
+        O = (m+u*cx+v*cy)+1.22*np.array([(math.cos(q), math.sin(q)) for q in np.linspace(0, 2*math.pi, 13)[:-1]])@np.array([u*w, v*h]); wall = np.zeros(12, bool); plane = np.full(12, np.inf)
+        for e in (1, -1): r_, g_, t_ = F.hits(O-n*e*.05, np.tile(n*e, (12, 1)), np.full(12, BACK), np.full(12, -1), 4); on = ~np.isin(g_, k); wall[r_[on]] = True; np.minimum.at(plane, r_[on], np.maximum(t_[on]-.05, 0))
         if wall.mean() < .5: continue                                        # a hoop round a pipe or a sleeve: no wall goes on beyond it
         # round its outer edge, in 32 arms: how near is anything that it could sit on, behind it or beside it
         mine = np.zeros(F.n, bool); mine[k] = True; near = np.flatnonzero(((F.lo < hi+BACK) & (F.hi > lo-BACK)).all(1) & ~mine & ~F.soft)
@@ -685,11 +686,12 @@ def frames(F, say):
         if not len(T): continue
         gap = np.full(32, np.nan)
         for g in range(32):
-            e = np.flatnonzero((arm == g) & (r > .84*rim[g]))
+            e = np.flatnonzero((arm == g) & (r > .84*rim[g]) & (r > .6))
             if len(e): gap[g] = off(P[e[::max(1, len(e)//12)]], T)
+        let = plane[np.rint(((np.arange(32)+.5)/32*2*math.pi-math.pi)/(2*math.pi)*12).astype(int) % 12] < np.ptp(z)/2+OFF; gap = np.where(let & np.isfinite(gap), np.minimum(gap, OFF), gap)          # where the wall's face meets the frame's own thickness, it is let in
         gap = gap[np.isfinite(gap)]; seen = len(gap); bad = (gap > OFF) & (gap < BACK)
         if any(k[0] in q[3] for q in getattr(F, 'shown', ())): continue      # told already: it touches nothing
-        if seen < 20 or (gap >= BACK).any() or not .2 <= bad.mean() < .92: continue     # it stands free of any wall, or sits on it
+        if seen < (18 if 2*h > 1.5 else 20) or (gap >= BACK).any() or not .2 <= bad.mean() < (.92 if whole.all() else .8): continue     # it stands free of any wall, or sits on it
         name = F.s['rows'][F.own[k[0]]]['name']; by.setdefault(name, []).append((bad.sum()/seen, gap.max(), m, 2*w, 2*h, k))
     for name, R in by.items():
         R.sort(key=lambda r: -r[0]*r[1]); share, far, at, w, h, k = R[0]; F.off = getattr(F, 'off', [])+[(name, at, max(w, h), k)]; say('off its wall', at, f"{len(R)} frame{'s' if len(R) > 1 else ''} of {name} stand{'' if len(R) > 1 else 's'} off the wall behind: one {w:.1f} by {h:.1f} m, along {100*share:.0f} in 100 of its edge, by up to {100*far:.0f} cm", 'bend the frame to the wall or cut a flat seat for it: `seat.frame` does either', share*w*h)

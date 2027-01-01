@@ -22,7 +22,7 @@ def opening(s, at, a, w=1.5, h=2.3, deep=.62, frame=.24, trim=SLIP, tint=1., lea
     if frame:
         ring = clay.door(at+o*.02, yaw, w+2*frame, h+frame, .34, low=.3); s.b.put(ring, k=.10); edge = clay.door(at-o*.2, yaw, w+2*frame+.10, h+frame+.05, .95, low=.3); s.b.rule(lambda C, n: (edge(C.astype('f4')) < .0) & (n[:, 2] < .6) & (C[:, 2] > at[2]-.12), trim, tint, edge)
     s.b.dig(clay.door(at+o*(1.-deep/2), yaw, w, h, 2.+deep, low=.0), k=k)
-    if frame: rim(s.m, at+o*.16, a, w+.10, h+.05, .10, trim if isinstance(trim, str) else SLIP, seed=int(abs(at[0]*7)) % 90)
+    if frame: rim(s.framed(o), at+o*.16, a, w+.10, h+.05, .10, trim if isinstance(trim, str) else SLIP, seed=int(abs(at[0]*7)) % 90)
     if leaf is None: return None
     p = at-o*(deep-.10); r = dict(id=id or f'{s.name.lower()}-door-{len(s.doors)}', key=leaf, at=p.round(3).tolist(), yaw=yaw, out=(at+o*1.1).round(3).tolist()); s.doors.append(r)
     v = np.array([-o[1], o[0], 0]); s.m.quad(DARK, *[at-o*(deep+.03)+v*x+[0, 0, z] for x, z in ((-w*.62, -.1), (w*.62, -.1), (w*.62, h+.1), (-w*.62, h+.1))], None, .12); return r
