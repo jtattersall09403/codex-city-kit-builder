@@ -438,9 +438,9 @@
    -4.421
   ],
   "hi": [
-   2.218,
+   2.129,
    4.203,
-   2.997
+   2.998
   ]
  },
  "refs": [
@@ -730,7 +730,7 @@
    "what": "Vault: a rail for lamps and slings 13"
   },
   {
-   "id": "stilt-reed/774f646f3b6635c1",
+   "id": "stilt-reed/7ce7191b1c360f8b",
    "mesh": "ARGSrdDVaultLime",
    "type": "STAT",
    "slot": null,
@@ -742,10 +742,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: lime wash, most of it fallen 14"
+   "what": "Vault: two coats of lime plaster, most of it fallen 14"
   },
   {
-   "id": "stilt-reed/ff159d56412a14ae",
+   "id": "stilt-reed/c7f1247ee55e6746",
    "mesh": "ARGSrdDVaultWetGrime",
    "type": "STAT",
    "slot": null,
@@ -757,7 +757,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: damp up the wall's foot, lime that lifts, grit on the boards 15"
+   "what": "Vault: damp up the wall's foot, lime that lifts 15"
   },
   {
    "id": "stilt-reed/e30533574696ac88",

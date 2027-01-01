@@ -6,6 +6,7 @@ from base import *  # noqa: F403
 import hang
 import fittings
 import mason
+import trove
 import carved
 from lite import joinery  # noqa: E402
 
@@ -155,9 +156,22 @@ def steps(s, g):
         wet = np.array([.50, .52, .46])*(1-np.array([.30, .12, .34])*np.clip(-P[:, 2]/2.2, 0, 1)[:, None])*(.80+.25*n)[:, None]
         skin = 1-.45*np.exp(-((P[:, 2]-.02)/.09)**2)[:, None]
         return (wet*(1-dry)+np.array([.86, .82, .74])*(.85+.2*n)[:, None]*dry)*skin
+    ftone_ = lambda P: ftone(np.asarray(P, float).reshape(-1, 3)-V(0, 0, 3.))          # on the bed, whatever its own zero
     for i, (line, x, y, a, rise) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04, (0, .36, 0)), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10, (0, .30, 0)), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.6, -.12, (0, .34, 0)))):
         b_ = min(g(x, y), g(x+3, y))
-        s.put(f"Y_Sunken{i}", lambda i=i, line=line, b_=b_, rise=rise: mason.sunken(line, (-.20, -.26, -.22)[i], b_, .60, i+2, ftone, rise=rise), (x, y, 0), a, f"the walls of a drowned house {i}")
+        s.put(f"Y_Sunken{i}", lambda i=i, line=line, b_=b_, rise=rise: mason.sunken(line, (-.20, -.26, -.22)[i], b_, .60, i+2, ftone, rise=rise, weeds=False, body=False, stock=trove.PITTED, chips=2), (x, y, 0), a, f"the walls of a drowned house {i}")
+        for k in (0, 1):
+            s.put(f"Y_SunkLeg{i}{k}", lambda i=i, k=k, line=line, b_=b_: mason.sunkleg(line, k, (-.20, -.26, -.22)[i], b_, .60, i+2, ftone, stock=trove.PITTED), (x, y, 0), a, f"the wall under it, down to the bed {i} {k}")
+            p, q = (np.array([*v, 0.]) for v in line[k:k+2])
+            u = unit(q-p)
+            o = V(u[1], -u[0], 0)
+            top = (-.20, -.26, -.22)[i]-.64
+            def mossy(p=p, q=q, o=o, top=top, i=i, k=k):
+                m = Mesh()
+                for e in (-1, 1):
+                    m.add(trove.moss(p+o*e*.30+Z*top, q+o*e*.30+Z*top, o*e, 44, i*9+k*3+e), (0, 0, 0))
+                return m
+            s.put(f"Y_Moss{i}{k}", mossy, (x, y, 0), a, f"weed on its ledges {i} {k}")
 
     def boulders(seed, floor, n=3):          # squared blocks that rolled: two or three stand out of the water, the rest lie on the bed
         m = Mesh()
@@ -167,33 +181,22 @@ def steps(s, g):
             x, y = ((-.15, .0), (.95, .35), (-.90, .48))[k]
             high = w*.95
             top = (.34, .18, .08)[k]
-            mason.rock(m, (x, y, top-high), (w, w*R.uniform(.66, .84), high), R.uniform(0, 3), (R.uniform(-.24, .24), R.uniform(-.24, .24)), ftone, seed*10+k, 7, 15., .075)
+            mason.rock(m, (x, y, top-high), (w, w*R.uniform(.66, .84), high), R.uniform(0, 3), (R.uniform(-.24, .24), R.uniform(-.24, .24)), ftone, seed*10+k, 7, 15., .075, trove.PITTED)
             z = top-high+.10
             while z > floor:          # what it lies on, down to the bed
                 w = w*R.uniform(1.05, 1.2)
-                mason.rock(m, (x+R.uniform(-.28, .28), y+R.uniform(-.22, .22), z-.8), (w, w*.8, .92), R.uniform(0, 3), (R.uniform(-.06, .06), R.uniform(-.06, .06)), ftone, seed*70+k+int(z*9), 4, 13., .07)
+                mason.rock(m, (x+R.uniform(-.28, .28), y+R.uniform(-.22, .22), z-.8), (w, w*.8, .92), R.uniform(0, 3), (R.uniform(-.06, .06), R.uniform(-.06, .06)), ftone, seed*70+k+int(z*9), 4, 13., .07, trove.PITTED)
                 z -= .80
         for k in range(7):
             w = R.uniform(.35, .9)
-            mason.rock(m, (R.gauss(0, 1.3), R.gauss(0, .8), floor-.12), (w, w*R.uniform(.6, .9), w*R.uniform(.5, .8)), R.uniform(0, 3), (R.uniform(-.3, .3), R.uniform(-.3, .3)), ftone, seed*30+k, 3, 9., .10)
+            mason.rock(m, (R.gauss(0, 1.3), R.gauss(0, .8), floor-.12), (w, w*R.uniform(.6, .9), w*R.uniform(.5, .8)), R.uniform(0, 3), (R.uniform(-.3, .3), R.uniform(-.3, .3)), ftone, seed*30+k, 3, 9., .10, trove.PITTED)
         return m
     for i, (x, y, a) in enumerate(((-6.2, -19.3, .4), (6.9, -19.4, 1.1))):
         s.put(f"Y_Blocks{i}", lambda i=i, x=x, y=y: boulders(i+1, g(x, y)), (x, y, 0), a, f"fallen blocks {i}")
-    def kelp():          # weed that stands up from the bed between the walls
-        m = Mesh()
-        R = chance("kelp")
-        for k in range(110):
-            x, y, h, a = R.gauss(0, 1.3), R.gauss(0, .7), R.uniform(.5, 1.9), R.uniform(0, 6.3)
-            c, o, t = V(x, y, -.3), V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
-            for j in range(3):
-                b = a+j*2.1+R.uniform(-.4, .4)
-                e, q = V(math.cos(b), math.sin(b), 0), V(-math.sin(b), math.cos(b), 0)*R.uniform(.014, .034)
-                T = np.linspace(0, 1, 7)
-                L = np.array([[c+e*(.12*u+.20*math.sin(u*4.5+k))+q*s_*math.sin(math.pi*min(1, u*.9+.12))+Z*h*u for s_ in (-1, 1)] for u in T])
-                m.grid("SrReed", L, np.array([[(u*.5+.1*j, .03), (u*.5+.1*j, .05)] for u in T]), np.array([.26, .40, .16])*R.uniform(.6, 1.2), True)
-        return m
     for i, (x, y) in enumerate(((-2.2, -15.9), (-7.6, -13.2), (9.0, -14.9), (2.6, -15.4), (-7.4, -20.4))):
-        s.put("Y_Kelp", kelp, (x, y, g(x, y)), i*2., f"weed on the drowned floors {i}")
+        s.put(f"Y_Kelp{i % 2}", lambda i=i: trove.weedbed(1.5, (.5, 1.5), 72, i), (x, y, g(x, y)), i*2., f"weed on the drowned floors {i}")
+    for i, (x, y, a) in enumerate(((-7.25, -14.55, .10+math.pi/2+math.pi), (-4.6, -14.9, -math.pi/2), (-9.0, -15.35, .10), (-1.4, -17.75, .04), (8.9, -16.95, -.12))):
+        s.put(f"Y_Tumble{i % 3}", lambda i=i: mason.tumble(2.8, 1.5, .8, i, ftone_, trove.PITTED), (x, y, g(x, y)), a, f"what came down off the drowned walls {i}")
     def sunkroof():          # what makes a drowned roof a roof: its ridge, a hole with the rafters bare, tiles that slid, weed
         m = Mesh()
         R = chance("sunk")
@@ -240,7 +243,7 @@ def steps(s, g):
         return m
     s.put("Y_StepsW", watersteps, (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
     # statues to the waist in the water
-    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .12), (-8.4, -13.8, -1.10, .62))):
+    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .12), (-10.0, -10.6, -1.10, .62))):
         s.put(f"Y_Statue{i}", lambda i=i: carved.figure(Mesh(), tall=2.9, col=(.62, .70, .52)) if i else carved.figure(Mesh(), tall=2.9, col=(.72, .74, .60)), (x, y, z), a, f"a statue of the drowned street {i}")
         s.put("Y_Plinth", lambda: base.many([lambda m: [m.box("SrWhite", (0, 0, -1.9), (1.2, 1.2, 1.95), col=(.55, .66, .52)), m.solid((0, 0, -.95), (1.2, 1.2, 1.9))]]), (x, y, z), a, f"its plinth {i}")
 

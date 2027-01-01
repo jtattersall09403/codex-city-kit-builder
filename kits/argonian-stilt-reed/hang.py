@@ -21,7 +21,8 @@ CHARGE = craft.Stock("SrDay", dict(all=(.06, .18)), 2., "glass")          # the 
 CLOTHS = ("rose", "indigo", "sail", "blood", "sack")          # what a cloth can be called: weave.DYE
 
 
-HARVEST = dict(fish=3, herb=5, onion=2, gourd=2)          # what is hung to be eaten or brewed, and how many shapes each has
+HARVEST = dict(fish=3, herb=5, onion=2, gourd=2, poppy=2, rush=2, garlic=2)          # what is hung to be eaten or brewed, and how many shapes each has
+AS = dict(poppy="herb", rush="herb", garlic="onion")          # the item that a shape of trove.DRY is harvested as
 
 
 def bunch(kind, k=0):
@@ -43,6 +44,10 @@ def _one(m, kind, p, R, s=1.):
     """One thing on its cord, its top at p."""
     drop = R.uniform(.03, .12)
     q = p-Z*drop
+    if kind in AS:
+        import trove
+        craft.rope(m, [p, q], .006, REED, sides=3, tail=False)
+        return trove.DRY[kind][0](m, q, R, s)
     if kind != "teeth":
         craft.rope(m, [p, q], .006, REED, sides=3, tail=False)
     a = R.uniform(0, 6.28)

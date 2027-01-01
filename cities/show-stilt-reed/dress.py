@@ -5,6 +5,7 @@ import base  # noqa: F401
 from base import *  # noqa: F403
 import carved
 import finery
+import trove
 import fittings
 import hang
 import weave
@@ -395,7 +396,7 @@ def StiltHall(r):
         return m
     d("RopeRail", roperail, (-1.62, 2.66, 0), P2, "a rope rail at the stair")
     d("RopeEnd", lambda: roperail((-.42, .42)), (-1.72, .28, 0), 0, "the rail's end, before the stair's head")
-    d.over("Herb3", lambda: hang.line(1.6, ["herb", "fish", "onion", "herb", "fish"], 14, 27), .9, -.5, 2.85, .4, 1.4, "herbs and fish")
+    d.over("Herb3", lambda: hang.line(1.6, ["herb", "fish", "onion", "poppy", "fish", "rush"], 13, 27), .9, -.5, 2.85, .4, 1.4, "herbs and fish")
     d.over("BagA", lambda: hang.netbag(.20, .55, 1., 4), -.9, -.9, 2.9, 0, .1, "floats in a bag")
     d.over("BagB", lambda: hang.netbag(.17, .50, .8, 5), 2.2, -.6, 2.8, 0, .1, "floats in a bag")
 
@@ -410,20 +411,29 @@ def StiltHall(r):
     d.over("NetB", lambda: hang.netdrape(2.0, 1.4, .66, 2, 0, .14), -1.75, 1.0, 3.25, 1.2, 1.8, "a net with its glass floats")
     for i, (x, y, z, n) in enumerate(((-1.05, -1.75, 2.95, 1), (1.55, -2.35, 2.95, 1), (-1.25, .55, 2.95, 1), (1.35, .55, 2.9, 2))):
         d.over(f"Globe{i}", lambda i=i, n=n: hang.globes(n, .155 if i < 2 else .13, .28, i), x, y, z, .4*i, .1 if n == 1 else .5, "a net-maker's float")
-    d.over("Herb4", lambda: hang.line(1.5, "herb", 8, 31), 2.45, -1.3, 2.75, P2, 1.3, "herbs drying over the food")
-    d.over("Fish", lambda: hang.line(1.4, ["herb", "float", "onion", "herb"], 9, 6), -1.35, -1.55, 3.0, P2, 1.2, "herbs, floats and onions")
-    d.over("Herbs", lambda: hang.line(1.5, "herb", 9, 7), 1.9, .9, 2.9, 0, 1.3, "herbs over the counter")
-    d.over("Fish2", lambda: hang.line(1.6, ["fish", "herb", "fish", "float"], 12, 16), .3, -.75, 2.95, .1, 1.4, "fish over the long table")
-    d.over("Herb2", lambda: hang.line(1.4, ["herb", "onion", "herb"], 9, 17), -.6, 2.2, 2.9, .3, 1.2, "herbs and onions")
+    d.over("Herb4", lambda: hang.line(1.5, ["rush", "herb", "garlic", "poppy"], 8, 31), 2.45, -1.3, 2.75, P2, 1.3, "herbs drying over the food")
+    d.over("Fish", lambda: hang.line(1.4, ["herb", "garlic", "rush", "poppy"], 8, 6), -1.35, -1.55, 3.0, P2, 1.2, "herbs, floats and onions")
+    d.over("Herbs", lambda: hang.line(1.5, ["poppy", "herb", "rush", "garlic", "herb"], 9, 7), 1.9, .9, 2.9, 0, 1.3, "herbs over the counter")
+    d.over("Fish2", lambda: hang.line(1.6, ["fish", "poppy", "fish", "garlic", "herb"], 11, 16), .3, -.75, 2.95, .1, 1.4, "fish over the long table")
+    d.over("Herb2", lambda: hang.line(1.4, ["rush", "onion", "herb"], 8, 17), -.6, 2.2, 2.9, .3, 1.2, "herbs and onions")
     d("Pot", lambda: hang.cauldron(.27, .30), (.2, .7, 1.14), .4, "the stew")
     for i, y in enumerate((-.95, -3.25)):
         d(f"CurtainL{i}", lambda i=i: finery.curtain(2.05, 1.12, "teal" if i else "coral", .36, i), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
         d(f"CurtainR{i}", lambda i=i: finery.curtain(2.05, 1.12, "coral" if i else "teal", (.33, .22)[i], i+3, rod=False, face=1), (-2.50, y, 1.40), -P2, "the curtain's other half")
-        d(f"BlankL{i}", lambda i=i: hang.blanket(1.90, .82, "rose" if i else "indigo", .62, .16, .95, i+9), (-3.0, y, .44), W, "a blanket")
-        d(f"BlankQ{i}", lambda i=i: hang.cushion(.38, .64, .14, "sail", 1., seed=i+8, full=.34), (-3.0, y+.72, .31), P2, "a pillow in the lower berth")
-        d(f"BlankM{i}", lambda i=i: hang.cushion(1.96, .84, .105, "sail", .85, seed=i, full=.15), (-3.0, y, 1.53), P2, "a mattress stuffed with reed")
-        d(f"BlankU{i}", lambda i=i: hang.blanket(1.90, .80, "rose" if i == 0 else "indigo", .66, .13, .95, i+13), (-3.0, y, 1.662), W, "a blanket on the upper berth")
-        d(f"BlankP{i}", lambda i=i: hang.cushion(.36, .62, .12, "sail", .95, seed=i+4, full=.30), (-3.0, y+.74, 1.65), P2, "a pillow")
+        d(f"BlankT{i}", lambda i=i: trove.mattress(2.0, .90, .185, i), (-3.0, y, .282), P2, "a mattress of ticking, slept flat")
+        d(f"BlankL{i}", lambda i=i: trove.throw(.98, .84, (.17, .12)[i], i+1, "rose" if i else "indigo", .95), (-3.0, y-.34, .462), P2, "a blanket, kicked down")
+        d(f"BlankQ{i}", lambda i=i: hang.cushion(.44, .70, .17, "all", .95, trove.TICK, seed=i+8, full=.34), (-3.0, y+.70, .455), P2, "a pillow in the lower berth")
+        d(f"BlankM{i}", lambda i=i: trove.mattress(1.96, .86, .125, i+5), (-3.0, y, 1.53), P2, "a mattress stuffed with reed")
+        d(f"BlankU{i}", lambda i=i: trove.throw(1.05, .82, .14, i+3, "rose" if i == 0 else "indigo", .95), (-3.0, y-.26, 1.648), P2, "a blanket on the upper berth")
+        d(f"BlankP{i}", lambda i=i: hang.cushion(.42, .68, .15, "all", .95, trove.TICK, seed=i+4, full=.30), (-3.0, y+.70, 1.645), P2, "a pillow")
+    d("WellSide", lambda: trove.lining(1.16, 4.06, .74, .33), (-2.8, 2.25, -.05), 0, "boards round the stair hole, and how high the flood came")
+
+    def smoke(P):          # thirty years of stew: black at the hood's mouth, in tongues up its faces, brown to the roof
+        q = np.clip((P[:, 2]-1.85)/1.7, 0, 1)
+        t = np.sin(P[:, 0]*6.1+P[:, 1]*5.3)*.5+np.sin(P[:, 0]*13+P[:, 2]*3.1+P[:, 1]*9)*.3
+        k = np.clip(.20+.52*q**.7+.13*t*(1-q*.5), .10, .80)[:, None]
+        return k*np.array([.80, .62, .52])
+    mason.stain(r.site.made["HearthHall"], hang.CLAY, smoke, step=.46, where=lambda P: P[:, 2] > 1.7)
     for k in range(4):
         d("Carving", lambda: carved.front(Mesh(), (0, 0, 0), 0., .735, .84, (.86, .80, .68)), (.375+.75*k, 2.7-.35-.055, .03), 0, "a carved stone off a villa's court, set into the counter's front")
     def chains():          # what carries the hood, and the two nets
@@ -436,7 +446,7 @@ def StiltHall(r):
     for i, (x, y) in enumerate(((-2.44, -2.10), (3.28, -2.02))):
         d("CarvedPost", lambda: finery.bandpost(2.84, .115, .0, 4), (x, y, 0), 0, f"a carved post of the hall {i}")
     for i, (x, y, z) in enumerate(((-2.0, -2.35, 3.05), (.55, -1.05, 3.55), (.9, 1.95, 3.1))):
-        d.light(f"Hide{i}", lambda: finery.hidelamp(.46, .175, .42), (x, y, z), .2*i, "a lantern of hide in the hall", below=.95)
+        d.light(f"Hide{i}", lambda: trove.hidelamp(.46, .175, .42), (x, y, z), .2*i, "a lantern of hide in the hall", below=.95)
         up = under(h, x, y)-z+.06
         d(f"HideCord{i}", lambda up=up: base.many([lambda m: craft.rope(m, [V(0, 0, -.045), V(.006, 0, up/2), V(0, 0, up)], .012, REED, "bark", sides=6, tail=False, col=.8)]), (x, y, z), 0, "the cord it hangs by")
     d.lay("under-trestle", (2.35, -2.75, .03), 0., .8, .6, "household", ["basket"], "a basket of the cook's under the trestle")
@@ -538,7 +548,7 @@ def Vault(r):
     d("BaleB", lambda: hang.bale(.75, .52, .42, 2), (-1.68, -3.50, .47), -.10, "raw cloth")
 
     d("Catch", lambda: finery.catch(1.9, .50, .56, 5), (1.72, -2.10, 0), E, "this morning's shell under its net")
-    d("NetHeap", lambda: finery.netpile(.92, .74, .44, 5), (1.30, -.92, 0), .9, "a wet net where it was dropped")
+    d("NetHeap", lambda: trove.netheap(.92, .74, .36, 5), (1.30, -.92, 0), .9, "a wet net where it was dropped")
     d("CoilF", lambda: hang.coil(.30, 5, .024), (1.05, -3.35, 0), 0, "a cable")
     d.light("LampA", lambda: finery.cage(.54, .172, .58), (-.28, -1.95, 2.93), 0, "a ship's lantern in its cage", below=.66)
     d.light("LampB", lambda: finery.cage(.46, .150, .16), (.55, .84, 2.44), 0, "a ship's lantern in its cage", below=.62)
@@ -561,23 +571,17 @@ def Vault(r):
         import shapely
         for k, (a, b_) in enumerate((((-2.1, -4.1), (-2.1, 4.1)), ((2.1, 4.1), (2.1, -4.1)))):
             g = shapely.unary_union([mason.blob(x, z, w_, h_, 7*k+i, .3) for i, (x, z, w_, h_) in enumerate(((1.4, 1.15, .22, .16), (2.9, .62, .30, .10), (4.4, .30, .5, .10)))])
-            mason.coat(m, a, b_, g, .0, .005, WHITE, (.62, .54, .44))
+            mason.coat(m, a, b_, g, .0, .024, WHITE, (.70, .62, .50), .34)
         return m
-    d("Lime", lime, (0, 0, 0), 0, "lime wash, most of it fallen")
+    d("Lime", lime, (0, 0, 0), 0, "two coats of lime plaster, most of it fallen")
 
-    def grime():          # what a store's floor and wall feet gather
+    def grime():          # what a store's wall feet gather
         m = Mesh()
         R = chance("grime")
         for s in (-1, 1):          # a few low tufts where a joint of the brick holds water; the damp itself is in the brick's own colour, below
             for k in range(7):
                 y, w = -3.8+1.22*k+R.uniform(-.35, .35), R.uniform(.16, .30)
                 finery.patch(m, (s*2.1, y, w*.30), (-s, 0, 0), (w, w*.62), "damp", col=np.array([.62, .66, .58])*R.uniform(.45, .75), off=.006)
-            for k in range(3):
-                finery.patch(m, (s*2.1, -2.9+2.6*k+R.uniform(-.5, .5), R.uniform(.95, 1.40)), (-s, 0, 0), R.uniform(.45, .80), "lime", turn=R.uniform(0, 3), off=.010, col=R.uniform(.62, .85))
-        for k in range(26):          # dust and crumbs along the joints of her boards
-            x, y, l_ = R.uniform(-1.3, 1.5), -4.0+.305*k+R.uniform(-.04, .04), R.uniform(.9, 1.9)
-            if not (-2.1 < x-l_/2 < .3 and -1.0 < y < 4.1):
-                finery.patch(m, (x, y, 0), Z, (l_, R.uniform(.16, .34)), "grit", up=(0, 1, 0), turn=R.choice((0, math.pi))+R.uniform(-.02, .02), off=.005, col=R.uniform(.7, 1.))
         finery.patch(m, (-1.35, -2.9, 0), Z, .9, "straw", up=(0, 1, 0), turn=1., off=.008, col=.55)
         return m
 
@@ -587,9 +591,9 @@ def Vault(r):
         t = np.clip(1.15-P[:, 2]/np.maximum(up, .12), 0, 1)[:, None]**.8
         g = np.clip(1.-P[:, 2]/np.maximum(up*.55, .1), 0, 1)[:, None]
         g = g*(.55+.45*np.sin(x*3.1+P[:, 2]*5))[:, None].clip(0, 1)
-        return (1-t)+t*np.array([.50, .46, .42])*(1-g*.35)+g*t*np.array([-.02, .10, -.06])
+        return (1-t)+t*np.array([.44, .42, .36])*(1-g*.45)+g*t*np.array([-.05, .13, -.07])
     mason.stain(r.site.made["InVault"], "SrBrick", damp, below=.95, step=.34, where=lambda P: (P[:, 2] > -.3) & (np.abs(P[:, 0]) > 2.0))
-    d("WetGrime", grime, (0, 0, 0), 0, "damp up the wall's foot, lime that lifts, grit on the boards")
+    d("WetGrime", grime, (0, 0, 0), 0, "damp up the wall's foot, lime that lifts")
     d.shelf("ShelfDesk", .95, 41, ARCHON, (2.05, 0, 1.36), E, "what the factor writes with", ["ink", "book"], "papers", .26)
     d("Scales", lambda: finery.scales(high=.52, wide=.42, stout=1.5), (1.90, -.34, 1.385), E, "the Company's scales, screwed to her shelf")
     r.glow("hatchlight", (-1.4, 2.1, -.45), (.34, .86, .86), 3.4, 1.9, "the harbour's light, up through the hatch")

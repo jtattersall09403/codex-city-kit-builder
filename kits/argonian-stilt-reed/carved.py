@@ -29,6 +29,13 @@ def pleats(s, sharp=.55):
     return np.abs(np.sin(math.pi*s))**sharp
 
 
+def lapped(s, edge=.24, soft=.75):
+    """Heavy cloth across its folds: each is a broad slope that ends in a sharp turned edge, and a deep cut under that edge. s counts folds, no two of one width; 0 in the cut, 1 on the edge."""
+    s = s+.20*np.sin(s*2.3+.7)+.10*np.sin(s*5.1)
+    f = s-np.floor(s)
+    return np.where(f < edge, ease(f, 0, edge), np.clip(1-(f-edge)/(1-edge), 0, 1)**soft)
+
+
 def worn(P, k):
     """Stone the water had: pits, a rough skin, a chip here and there."""
     a = N1(P)
@@ -53,6 +60,33 @@ def marble(base, green=.0, foot=0., deep=0.):
     return paint
 
 
+def antique(base, dark=None):
+    """Marble that lay in mud: warm grey, grey veins, brown stain in clouds, dirt black in each crease and pale on every ridge. dark(P): what else is in shadow, 0 to 1."""
+    def paint(P, k):
+        sh, b = np.clip(k["shade"], 0, 1), np.array(base)
+        c = mix(b*.66, b*1.16, .5+.5*N2(P*1.7)+.22*N1(P*.8))
+        c = mix(c, (.27, .20, .115), .62*ease(N2(P*(2.6, 2.6, 1.1)+9.)+.45*N1(P*1.4), .10, .95))
+        for o, w in ((0., .030), (11., .018)):          # veins
+            v = np.abs(N2(P*1.5+o+.30*N1(P*1.1)[:, None]))
+            c = mix(c, (.17, .165, .155), .62*(1-ease(v, 0, w))*ease(N2(P*1.1+o+3), -.3, .4))
+        q = 1-ease(sh, .46, .90)
+        if dark:
+            q = np.maximum(q, dark(P))
+        c = mix(c, (.060, .046, .030), .86*q)
+        c = mix(c, b*1.50, .50*ease(k["edge"], .80, 1.3)*(1-q))
+        c = c*(1-.55*ease(-k["fine"], .0008, .0028))[:, None]
+        c = mix(c, (.16, .135, .075), .55*ease(N1(P*.62+5), .42, .95))          # lichen in patches
+        return c*(.90+.16*N3(P))[:, None]
+    return paint
+
+
+def weedy(paint, foot=.20):
+    """A paint with weed on it from `foot` metres down."""
+    def f(P, k):
+        return mix(paint(P, k), (.085, .100, .045), .72*ease(foot+.16*N2(P*3)-P[:, 2], -.05, .12)+.10*ease(N2(P*2.3+2), .2, 1.))
+    return f
+
+
 # ------------------------------------------------------------------ the bust
 TURN = cv.turn(z=.30) @ cv.turn(x=-.04)
 NECK = np.array([0, -.004, .405], "f4")          # the head's own zero
@@ -70,23 +104,23 @@ def _skull(Q):
     d = cv.join(d, B(Q, (0, -.0610, .074), (.037, .0335, .034)), k=.028)                                     # the mouth's own swell
     d = cv.join(d, B(Q, (0, -.0785, .0405), (.0200, .0150, .0135)), k=.018)                                # chin
     d = cv.join(d, cv.line(s, [(.0545, .010, .088), (.0490, -.012, .062), (.0180, -.066, .0390)], [.0120, .0115, .0120]), k=.022)          # jaw
-    d = cv.join(d, B(s, (.0435, -.060, .1180), (.0175, .0170, .0110)), k=.026)                            # cheekbone
-    d = cv.cut(d, B(s, (.0470, -.070, .0900), (.0070, .0110, .0150)), k=.022)                             # and the hollow under it
-    d = cv.cut(d, B(s, (.0300, -.105, .1385), (.0215, .0290, .0160)), k=.012)                             # the eye's hollow
-    d = cv.join(d, cv.line(s, [(.0050, -.0940, .1560), (.0260, -.0925, .1615), (.0520, -.0700, .1540)], [.0080, .0086, .0060]), k=.011)          # brow
-    d = cv.join(d, B(s, (.0300, -.0755, .1385), (.0148, .0140, .0140)), k=.002)                            # eyeball
-    d = cv.join(d, cv.line(s, [(.0150, -.0865, .1378), (.0225, -.0920, .1450), (.0340, -.0900, .1453), (.0460, -.0765, .1380)], [.0028, .0042, .0042, .0028]), k=.0015)
-    d = cv.join(d, cv.line(s, [(.0150, -.0860, .1372), (.0250, -.0893, .1322), (.0355, -.0858, .1325), (.0460, -.0760, .1375)], [.0022, .0032, .0032, .0022]), k=.002)
-    d = cv.join(d, R(Q, (0, -.0830, .158), (0, -.0900, .106), .0100, .0165), k=.016)
-    d = cv.join(d, cv.line(Q, [(0, -.0930, .157), (0, -.1030, .134), (0, -.1130, .1095)], [.0070, .0074, .0088]), k=.012)          # nose, a little hooked
+    d = cv.join(d, B(s, (.0440, -.058, .1150), (.0165, .0170, .0120)), k=.030)                            # cheekbone
+    d = cv.cut(d, B(s, (.0470, -.070, .0900), (.0035, .0090, .0150)), k=.030)                             # and the hollow under it
+    d = cv.cut(d, B(s, (.0300, -.106, .1395), (.0210, .0275, .0135)), k=.019)                             # the eye's hollow
+    d = cv.join(d, cv.line(s, [(.0050, -.0930, .1565), (.0270, -.0915, .1605), (.0520, -.0690, .1540)], [.0076, .0078, .0056]), k=.014)          # brow
+    d = cv.join(d, B(s, (.0300, -.0745, .1380), (.0142, .0135, .0130)), k=.002)                            # eyeball
+    d = cv.join(d, cv.line(s, [(.0150, -.0860, .1372), (.0225, -.0905, .1432), (.0340, -.0890, .1435), (.0465, -.0755, .1365)], [.0026, .0046, .0046, .0028]), k=.0012)
+    d = cv.join(d, cv.line(s, [(.0155, -.0850, .1362), (.0250, -.0875, .1318), (.0355, -.0845, .1320), (.0455, -.0755, .1360)], [.0018, .0027, .0027, .0018]), k=.002)
+    d = cv.join(d, R(Q, (0, -.0830, .158), (0, -.0900, .106), .0090, .0145), k=.012)
+    d = cv.join(d, cv.line(Q, [(0, -.0950, .157), (0, -.1070, .135), (0, -.1165, .1090)], [.0062, .0066, .0080]), k=.009)          # nose, a little hooked
     d = cv.join(d, B(s, (.0112, -.0985, .1035), (.0076, .0125, .0074)), k=.006)
     d = cv.cut(d, B(s, (.0058, -.1050, .0965), (.0032, .0058, .0032)), k=.003)                             # nostrils
     d = cv.cut(d, R(Q, (0, -.0985, .0940), (0, -.0970, .0865), .0024), k=.006)
-    d = cv.join(d, cv.line(s, [(0, -.0965, .0812), (.0085, -.0960, .0828), (.0270, -.0780, .0765)], [.0064, .0070, .0022]), k=.005)          # lips
-    d = cv.join(d, cv.line(s, [(0, -.0950, .0680), (.0110, -.0920, .0686), (.0255, -.0775, .0745)], [.0084, .0078, .0022]), k=.005)
-    d = cv.cut(d, cv.line(s, [(0, -.1030, .0750), (.0120, -.0998, .0756), (.0285, -.0800, .0752)], [.0034, .0031, .0024]), k=.002)
+    d = cv.join(d, cv.line(s, [(0, -.0965, .0812), (.0085, -.0960, .0828), (.0270, -.0780, .0765)], [.0066, .0074, .0026]), k=.006)          # lips
+    d = cv.join(d, cv.line(s, [(0, -.0950, .0680), (.0110, -.0920, .0686), (.0255, -.0775, .0745)], [.0088, .0080, .0026]), k=.006)
+    d = cv.cut(d, cv.line(s, [(0, -.1020, .0748), (.0120, -.0990, .0757), (.0265, -.0812, .0752)], [.0024, .0022, .0014]), k=.002)
     d = cv.cut(d, R(Q, (-.012, -.0960, .0560), (.012, -.0960, .0560), .0070), k=.010)                       # under the lip
-    d = cv.cut(d, cv.line(s, [(.0175, -.0985, .1020), (.0300, -.0890, .0860), (.0365, -.0770, .0690)], [.0030, .0032, .0020]), k=.008)          # from nose to mouth
+    d = cv.cut(d, cv.line(s, [(.0175, -.0985, .1020), (.0300, -.0890, .0860), (.0365, -.0770, .0690)], [.0024, .0026, .0016]), k=.009)          # from nose to mouth
     e = cv.cut(B(s, (.0785, .014, .128), (.0095, .0185, .0300)), B(s, (.0900, .009, .131), (.0085, .0115, .0200)), k=.006)          # ear
     e = cv.join(e, cv.line(s, [(.0800, .006, .140), (.0830, .016, .134), (.0810, .012, .118)], [.0028, .0030, .0036]), k=.004)
     return cv.join(d, e, k=.008)
@@ -95,7 +129,7 @@ def _skull(Q):
 def _line(a):
     """How low his hair comes at each way he could be looked at from: straight over the brow, before the ear, and down the nape."""
     a = np.abs(a)
-    return .194+.006*np.cos(a*7)-ease(a, 1.02, 1.22)*.058+ease(a, 1.45, 1.60)*.028-ease(a, 1.75, 2.2)*.090
+    return .188+.006*np.cos(a*7)-ease(a, 1.02, 1.22)*.058+ease(a, 1.45, 1.60)*.028-ease(a, 1.75, 2.2)*.090
 
 
 def _locks(Q):
@@ -121,27 +155,29 @@ def _locks(Q):
             wide = .74*np.sqrt(np.clip(1-u, 0, 1))*(.55+.45*np.clip(u*5, 0, 1))+1e-3
             e = np.clip(1-(w/wide)**2, 0, 1)*(u > 0)*(u < 1)
             strand = np.abs(np.sin((w/wide*1.9+.3*u)*math.pi+h(3, m)*3))**.6
-            z = np.where(e > 0, -.0045+.0016*(2-back)*.5+.0125*np.sqrt(e)*(.50+.50*np.sin(math.pi*np.clip(u*.9+.1, 0, 1)))+.0024*strand*np.sqrt(e)+.0022*h(4, m), -1)
+            z = np.where(e > 0, -.0045+.0016*(2-back)*.5+.0125*np.sqrt(e)*(.50+.50*np.sin(math.pi*np.clip(u*.9+.1, 0, 1)))+.0044*strand*np.sqrt(e)+.0022*h(4, m), -1)
             out = np.maximum(out, z)
     return out
 
 
-def _drapery(P):
-    """The cloak's folds: hung round his neck like a collar over collars, drawn together at his left shoulder."""
-    x, z = P[:, 0], P[:, 2]-.338
-    q = np.stack([x*1.0-.030-z*.22, z*1.0], 1)
-    r = np.hypot(q[:, 0]*.92, q[:, 1])+.006*N2(P*3.1)
-    a = np.arctan2(q[:, 0], -q[:, 1])
-    s = np.maximum(r-.070, -.03)/.0285+.42*np.sin(a*1.5)+.30*np.sin(a*3.1+r*22)+.34*N2(P*2.4+4)
-    return s, a, r
-
-
-def _sash(P):
-    """The toga's roll: metres across it, and along it, from his left shoulder down over the breast to his right side."""
-    c, s = math.cos(.80), math.sin(.80)
-    x, z = P[:, 0]-.050, P[:, 2]-.262
-    along = x*c+z*s
-    return -x*s+z*c+.9*along*along, along
+def _toga(P):
+    """The cloth on him: (metres it stands out, 0 to 1 where there is cloth, its count of folds). Gathers of a tunic about his neck; over them the toga, a few broad folds that fan out from his left shoulder and hang
+    across the breast; a bundle of straight ones down from that shoulder."""
+    x, z = P[:, 0], P[:, 2]
+    wob = N2(P*1.5+4)
+    r = np.hypot((x-.004)*.95, z-.372)
+    a = np.arctan2(x-.004, .372-z)
+    on = ease(r, .074, .080)*(1-ease(z, .352, .376))
+    tunic = .006+.0085*lapped(a*4.6+.8*wob+r*9, .40)
+    dx, dz = .150-x, .372-z          # from the shoulder where it is thrown over
+    far = np.hypot(dx, dz)
+    t = np.arctan2(dz, dx)-1.5*np.maximum(0, far-.05)*np.clip(1-far*1.2, 0, 1)          # each fold sags as it goes
+    s = t*4.15+.30*wob+.15
+    lip = ease(t, .24, .40)          # its upper edge: over this the tunic shows
+    toga = .018+(.010+.034*ease(far, .03, .16))*lapped(s, .20)+.004*lapped(s*2.3+1.2*wob, .5)*ease(far, .05, .15)
+    roll = .014*np.exp(-((t-.46)/.14)**2)*ease(far, .02, .10)          # and that edge is rolled
+    h = np.where(x > .158, .030+.022*lapped((x-.158)*36+(z-.30)*3+.5*wob, .3), tunic*(1-lip)+(toga+roll)*lip)
+    return h*on, on, s
 
 
 def _bust(P):
@@ -155,12 +191,8 @@ def _bust(P):
     d = cv.join(d, neck, k=.03)
     c = cv.join(B(P, (0, .022, .288), (.192, .085, .066)), B(P, (0, .000, .212), (.142, .100, .140)), k=.10)
     c = cv.join(c, R(P, (0, .022, .36), (0, .020, .29), .060, .085), k=.06)
-    s, a, r = _drapery(P)
-    front = ease(-P[:, 1], -.045, -.01)*.6+.4
-    on = ease(r, .070, .082)*front*(1-ease(P[:, 2], .345, .375))
-    c = c-on*(.0030+.0250*pleats(s*.80, .8)*(1-.45*ease(np.abs(P[:, 0]), .12, .185)))
-    u, along = _sash(P)
-    c = cv.join(c, c-on*np.exp(-(u/.030)**4)*(.012+.022*pleats(u*34+.30*np.sin(along*9)+.3, .75)), k=.012)
+    h, on, _ = _toga(P)
+    c = c-h*(ease(-P[:, 1], -.060, -.01)*.7+.3)
     c = np.maximum(c, .118+.42*np.maximum(0, np.abs(P[:, 0])-.02)**1.5*2.2-P[:, 2])          # cut round below
     d = cv.join(d, c, k=.010)
     f = np.hypot(P[:, 0], P[:, 1]-.012)          # the turned foot
@@ -168,14 +200,21 @@ def _bust(P):
     return cv.join(d, np.maximum((f-prof)*.75, np.maximum(-P[:, 2], P[:, 2]-.150)), k=.006)
 
 
+def _bustdark(P):
+    """Where dirt lies thick on him: between his locks, under each fold."""
+    Q = _own(P)
+    hair = ease(Q[:, 2]-_line(np.arctan2(Q[:, 0], -Q[:, 1])), -.004, .003)*ease(Q[:, 2], .050, .075)
+    _, on, s = _toga(P)
+    return np.maximum(hair*(1-ease(_locks(Q), -.002, .0085))*.92, on*(1-hair)*(1-ease(lapped(s, .20), .0, .30))*.75)
+
+
 def _bustfine(P, k):
     Q = _own(P)
     a = np.arctan2(Q[:, 0], -Q[:, 1])
     hair = ease(Q[:, 2]-_line(a), -.004, .003)*ease(Q[:, 2], .050, .075)
     f = hair*.45*_locks(Q)
-    s, _, r = _drapery(P)
-    cloak = ease(r, .078, .086)*(P[:, 2] < .350)*(P[:, 2] > .125)*(1-hair)
-    f = f+cloak*(.0011*np.sin(s*math.pi*2+2.2*N2(P*3))+.0006*N1(P*(1, 1, 1)*.7))
+    _, on, s = _toga(P)
+    f = f+on*(1-hair)*(P[:, 2] > .125)*(.0010*np.sin(s*math.pi*5+2.6*N2(P*3))+.0006*N1(P*.7))
     s_ = Q.copy()
     s_[:, 0] = np.abs(s_[:, 0])
     eye = np.hypot(s_[:, 0]-.0300, Q[:, 2]-.1385)*(Q[:, 1] < -.06)+(Q[:, 1] >= -.06)
@@ -188,43 +227,59 @@ def _bustfine(P, k):
 
 # ------------------------------------------------------------------ the figure, 1.52 m without its head
 def _figbody(P):
-    B, R = cv.egg, cv.rod
-    hip = .028*np.sin(P[:, 2]*2.1+.4)
+    """A young man's body and his legs under the cloth, his weight on one of them."""
+    B, R, L = cv.egg, cv.rod, cv.line
+    hip = .030*np.sin(P[:, 2]*2.1+.4)
     Q = P-np.stack([hip, 0*hip, 0*hip], 1)
-    d = cv.join(B(Q, (0, .010, 1.20), (.170, .112, .190)), B(Q, (0, .010, .97), (.150, .112, .200)), B(Q, (0, .015, .84), (.178, .135, .150)), k=.08)
-    d = cv.join(d, B(Q, (0, .012, 1.345), (.205, .085, .060)), k=.07)
-    d = cv.join(d, B(Q, (-.070, -.070, 1.215), (.066, .048, .062)), B(Q, (.070, -.070, 1.215), (.066, .048, .062)), k=.05)
-    d = cv.join(d, R(Q, (0, .014, 1.34), (.004, .006, 1.500), .066, .050), k=.06)
-    d = cv.join(d, R(Q, (-.075, .012, .86), (-.085, .012, .05), .112, .092), R(Q, (.070, -.012, .86), (.088, -.075, .50), .108, .084), R(Q, (.088, -.075, .50), (.095, .018, .05), .084, .080), k=.09)
-    d = cv.join(d, R(Q, (.205, .012, 1.335), (.258, .000, 1.150), .056, .047), k=.05)          # an arm gone below the shoulder
-    d = cv.join(d, R(Q, (-.205, .012, 1.335), (-.252, .005, 1.060), .056, .046), R(Q, (-.252, .005, 1.060), (-.205, -.150, 1.000), .045, .040), k=.04)
+    s = Q.copy()
+    s[:, 0] = np.abs(s[:, 0])
+    d = cv.join(B(Q, (0, .010, 1.235), (.158, .100, .160)), B(Q, (0, .006, 1.04), (.122, .090, .170)), B(Q, (0, .012, .86), (.160, .118, .150)), k=.07)
+    d = cv.join(d, B(s, (.105, .030, 1.215), (.064, .070, .125)), k=.05)                 # the back's wings
+    d = cv.join(d, B(Q, (0, .016, 1.350), (.185, .070, .050)), k=.06)
+    d = cv.join(d, B(s, (.196, .012, 1.318), (.060, .062, .076)), k=.030)                 # shoulders
+    d = cv.join(d, B(s, (.073, -.066, 1.272), (.084, .046, .056)), k=.016)                 # breast, its lower edge plain
+    d = cv.join(d, L(s, [(.012, -.068, 1.372), (.085, -.056, 1.378), (.165, -.010, 1.396)], [.010, .009, .010]), k=.018)
+    d = cv.join(d, *[B(s, (.034, -.082, z), (.034, .016, .032)) for z in (1.170, 1.108, 1.046)], k=.024)          # the belly's three pairs
+    d = cv.join(d, B(s, (.118, -.012, 1.005), (.040, .070, .055)), k=.022)
+    d = cv.cut(d, R(Q, (0, -.112, 1.315), (0, -.112, .955), .0065), k=.020)
+    d = cv.cut(d, L(s, [(.012, -.118, 1.205), (.055, -.110, 1.165), (.098, -.085, 1.090)], [.006, .007, .006]), k=.018)          # the arch of his ribs
+    d = cv.cut(d, B(Q, (0, -.100, 1.018), (.007, .014, .009)), k=.006)
+    d = cv.join(d, B(s, (.078, -.112, 1.258), (.0060, .0050, .0060)), k=.004)
+    d = cv.cut(d, R(Q, (0, .118, 1.340), (0, .108, .960), .010), k=.040)                  # his spine
+    d = cv.join(d, B(s, (.080, .088, 1.290), (.050, .022, .065)), k=.030)
+    d = cv.join(d, R(Q, (0, .014, 1.34), (.004, .006, 1.500), .064, .050), k=.045)
+    d = cv.join(d, R(Q, (-.075, .012, .86), (-.085, .012, .05), .108, .090), R(Q, (.070, -.012, .86), (.088, -.075, .50), .106, .082), R(Q, (.088, -.075, .50), (.095, .018, .05), .082, .078), k=.09)
+    d = cv.join(d, R(Q, (.212, .012, 1.320), (.262, .004, 1.165), .050, .044), k=.03)          # an arm gone below the shoulder
+    d = cv.join(d, R(Q, (-.212, .012, 1.320), (-.256, .010, 1.070), .050, .042), R(Q, (-.256, .010, 1.070), (-.208, -.150, 1.000), .043, .036), k=.03)
     return d, Q
 
 
-def _figfolds(Q):
-    """(what is added in metres, for the solid) of the dress below, the dress above and the mantle that crosses them."""
+def _figcloth(Q):
+    """(metres the cloth stands out from him, where it is, its count of folds, its roll): a mantle round his hips in one heavy roll, broad folds swung across from the far hip to the knee, and straight ones to the ground."""
     x, y, z = Q.T
     a = np.arctan2(x, -y)
-    wob = N2(Q*1.3)
-    low = (1-ease(z, .78, .98))
-    s = a*3.9+.45*np.sin(z*3.2+a*2)+.55*wob+1.1*np.maximum(0, .55-z)*np.sin(a*3+1)
-    skirt = low*(.018+.046*ease(1-z, .0, .8))*pleats(s*.86, .72)
-    knee = np.exp(-((x-.085)**2+(z-.56)**2)/.085**2)*(y < 0)          # drawn smooth over the knee
-    skirt = skirt*(1-.75*knee)
-    t = (z-1.05)+x*.10
-    top = ease(z, .98, 1.05)*(1-ease(z, 1.36, 1.40))*.0200*pleats(x*14+2.2*np.abs(x)*np.sign(x)*(z-1.2)*9+.5*wob+a*.3, .7)
-    u = (z-.90)-x*.62+.05*np.sin(a*1.3)          # the mantle: a heavy roll round the hips, rising to the left shoulder behind
-    roll = np.exp(-(u/.060)**4)*(.034+.030*pleats(u*22+.9*x*3+.6*wob, .7))
-    under = ease(-u, .05, .08)*ease(-u+.02, 0, .05)*(1-ease(-u, .30+.16*np.sin(a*1.1+.5), .34+.16*np.sin(a*1.1+.5)))
-    mantle = under*(.014+.038*pleats(u*9.5+.35*np.sin(a*3)+1.6*(a*.55)+.5*wob, .6))
-    return skirt*(1-.6*under)+top*(1-np.exp(-(u/.08)**4))+roll+mantle
+    wob = N2(Q*.9)
+    u = z-.905+x*.30-.030*np.cos(a)          # the roll's middle
+    roll = np.exp(-np.abs(u/.052)**3)
+    s1 = u*19+a*1.1+.5*wob
+    below = ease(-u, .015, .045)
+    c, e = x+.19, 1.02-z          # from where the roll is held at his right hip
+    far = np.hypot(c, e)
+    s2 = (np.arctan2(e, c)+.55*np.clip(far, 0, .6))*4.3+.45*wob
+    swing = ease(z+.40*x+.05*wob, .40, .43)*(1-ease(np.abs(a), 1.7, 2.2))
+    s3 = a*2.35+.35*np.sin(z*2.6+a*2)+.35*wob
+    knee = np.exp(-((x-.085)**2+(z-.54)**2)/.085**2)*(y < 0)
+    low = (.022+.050*ease(1-z, .1, .8))*lapped(s3, .26)
+    across = .030+(.012+.040*ease(far, .05, .30))*lapped(s2, .22)
+    h = np.maximum(roll*(.040+.030*lapped(s1, .35)), below*((across*swing+low*(1-swing))*(1-.70*knee)+.010))
+    return h, np.maximum(roll, below), np.where(roll > .5, s1, np.where(swing > .5, s2, s3)), roll
 
 
 def _figure(P):
     d, Q = _figbody(P)
-    d = d-_figfolds(Q)*(1-ease(np.abs(Q[:, 0]), .215, .235)*ease(Q[:, 2], .98, 1.02))
+    d = d-_figcloth(Q)[0]*(1-ease(np.abs(Q[:, 0]), .215, .235)*ease(Q[:, 2], .98, 1.02))
     x, y, z = Q.T
-    d = cv.join(d, cv.line(Q, [(-.190, -.145, 1.00), (-.198, -.150, .80), (-.190, -.140, .62), (-.205, -.120, .47)], [.036, .034, .040, .030])-.010*pleats(Q[:, 0]*34+Q[:, 1]*22, .6), k=.02)          # the mantle's end over his arm
+    d = cv.join(d, cv.line(Q, [(-.190, -.145, 1.00), (-.198, -.150, .80), (-.190, -.140, .62), (-.205, -.120, .47)], [.036, .036, .044, .034])-.018*lapped(Q[:, 0]*26+Q[:, 1]*18, .3), k=.012)          # the mantle's end over his arm
     top = 1.470+.030*N2(P*2.6)+.16*x          # where the neck broke
     d = np.maximum(d, (z-top)*.85)
     d = np.maximum(d, -cv.egg(Q, (.285, -.02, 1.110), (.060, .080, .060))+.008*N1(P*.6))
@@ -234,17 +289,15 @@ def _figure(P):
 
 
 def _figfine(P, k):
-    d, Q = _figbody(P)
-    x, y, z = Q.T
-    a = np.arctan2(x, -y)
-    wob = N2(Q*2.6)
-    arm = ease(np.abs(x), .205, .225)*(z > .98)
-    low = 1-ease(z, .84, .92)
-    f = low*.0032*np.sin(a*25+3*wob+4*np.sin(z*5+a*2))*(z > .10)
-    f = f+ease(z, 1.02, 1.06)*(1-ease(z, 1.37, 1.40))*(1-arm)*.0016*np.sin(x*260+5*wob+70*x*(z-1.2))          # thin stuff over the breast
-    u = (z-.90)-x*.62
-    f = f+np.exp(-(u/.07)**4)*.0030*np.sin(u*230+5*wob+5*x)
-    return f+worn(P, k)*1.9
+    _, Q = _figbody(P)
+    _, on, s, roll = _figcloth(Q)
+    return on*(.0022*np.sin(s*math.pi*5+2.4*N2(Q*3))+.0010*N1(P*.8))+worn(P, k)*1.9
+
+
+def _figdark(P):
+    _, Q = _figbody(P)
+    _, on, s, roll = _figcloth(Q)
+    return on*(1-ease(lapped(s, .24), 0, .30))*.80
 
 
 # ------------------------------------------------------------------ the stone front: .80 wide, .84 high, its back at y = .06
@@ -301,8 +354,8 @@ def _front(P):
     return np.maximum(cv.box(P, (0, .035, .42), (.80, .05, .84), .004), -1)*0+np.maximum(np.maximum(np.abs(P[:, 0])-.398, np.maximum(-P[:, 2], P[:, 2]-.84)), np.maximum(.010-h*.9-P[:, 1]-.0, P[:, 1]-.06)*.55)
 
 
-PIECES = [cv.Piece("bust", _bust, (-.24, -.16, 0), (.24, .17, .70), tris=5900, fine=_bustfine, colour=marble((.50, .48, .42), deep=1.), cell=(0, 0, .5, .56)),
-          cv.Piece("figure", _figure, (-.34, -.30, 0), (.34, .24, 1.56), tris=5600, fine=_figfine, colour=marble((.44, .42, .33), .10, .20, .8), cell=(.5, 0, .5, 1.)),
+PIECES = [cv.Piece("bust", _bust, (-.24, -.16, 0), (.24, .17, .70), tris=5900, grid=.0021, calm=3, fine=_bustfine, colour=antique((.42, .38, .31), _bustdark), cell=(0, 0, .5, .56)),
+          cv.Piece("figure", _figure, (-.34, -.30, 0), (.34, .24, 1.56), tris=5600, grid=.0052, calm=3, fine=_figfine, colour=weedy(antique((.42, .39, .31), _figdark)), cell=(.5, 0, .5, 1.)),
           cv.Piece("front", _front, (-.41, -.05, -.005), (.41, .065, .845), tris=2200, fine=lambda P, k: worn(P, k)*1.3, colour=marble((.46, .42, .33), .0, .12), open_="back", grid=.0042, cell=(0, .56, .5, .44))]
 
 

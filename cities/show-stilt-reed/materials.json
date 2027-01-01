@@ -98,6 +98,24 @@
  "SrOak": {
   "by": "wood.timber"
  },
+ "SrAmber": {
+  "new": "one round of oiled hide with a lamp behind it, three laced seams, smoked at its ends",
+  "tried": "SrLit (sheets/hide.panels): its many pieces, veins and creases read as painted squiggles at a lantern's size",
+  "since": "2027-01-01",
+  "only_here": "it is laid out as one round of trove.hidelamp"
+ },
+ "SrPitted": {
+  "new": "a metre of soft limestone eaten into pits and hollows, one stone all over",
+  "tried": "SrWhite's fine-grained places (mason.calm): flat and clean at two metres",
+  "since": "2027-01-01",
+  "only_here": "the old town's stone; a stock for mason.dressed and mason.stones"
+ },
+ "SrTick": {
+  "new": "half a metre of coarse striped ticking",
+  "tried": "weave.cloth in one colour: an orange slab; stripes as coloured cells of a grid were stepped",
+  "since": "2027-01-01",
+  "only_here": "bedding and bolsters"
+ },
  "strips": {
   "kits/argonian-stilt-reed/burnt.py": {
    "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"

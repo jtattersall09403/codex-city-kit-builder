@@ -5,6 +5,7 @@ from stock import BRICK, IRON, PLASTER, TILE, WHITE, WOOD, Mesh, V, Z, chance, c
 from shapely.geometry import Polygon
 
 import mason
+import trove
 
 TONE = {PLASTER: (.95, .95, .92), BRICK: (.95, .92, .90), WHITE: (1., .99, .94)}
 
@@ -517,7 +518,7 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
                 craft.member(m, V(a*.985, y, b-.03 if b > spr else b), V(c*.985, y, e-.03 if e > spr else e), .30, .12, STONE, "all", up=(0, 1, 0) if False else unit(V(-(a+c)/2, 0, spr-(b+e)/2+.01)), arris=0, col=np.clip(green(np.array([[0, 0, (b+e)/2]]), tide)[0], 0, 1)*.95, ends=(False, False))
             if not well:          # the upper ones are seen from a step away: stone by stone, up the wall and over
                 path = [V(-w/2, y, z0), V(-w/2, y, spr), *[V(-w/2*math.cos(a), y, spr+ris*math.sin(a)) for a in np.linspace(0, math.pi, 41)[1:-1]], V(w/2, y, spr), V(w/2, y, z0)]
-                mason.stones(m, path, lambda p: V(-p[0], 0, max(0., spr-p[2])*(p[2] > spr)+min(0., spr-p[2])*2.) if abs(p[0]) > .01 else V(0, 0, -1), .31, .115, .40, lambda P: np.clip(green(P, tide), 0, 1)*np.array([.80, .75, .66]), seed=int(y*9)+50, n=3)
+                mason.stones(m, path, lambda p: V(-p[0], 0, max(0., spr-p[2])*(p[2] > spr)+min(0., spr-p[2])*2.) if abs(p[0]) > .01 else V(0, 0, -1), .31, .115, .40, lambda P: np.clip(green(P, tide), 0, 1)*np.array([.84, .81, .76]), seed=int(y*9)+50, n=5, gap=.014, rough=.042, round_=18., stock=trove.PITTED)
         return ring
     top = shell_(floor, floor+spring, rise, -9)
     for s in (-1, 1):

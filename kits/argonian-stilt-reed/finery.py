@@ -282,11 +282,8 @@ def _stain(kind):
             k = (k*k+((y-b)*s/2*g.uniform(1., 1.7))**2) < e*e
             D[k], C[k], H[k] = 1, lin([(86, 64, 44), (62, 48, 36), (44, 34, 26), (98, 80, 58)][g.integers(4)])*g.uniform(.6, 1.1), .0016
         return C[::2], H[::2], D[::2]
-    if kind == "glass":                           # old thin glass is seen by what is on it: soot creeping in from the leads, a bent light down it, scratches
-        edge = np.minimum(1-np.abs(x), 1-np.abs(y))
+    if kind == "glass":                           # old thin glass is seen by what is on it: a bent light down it, scratches; its soot is on the iron, for a cut-out picture can only tear it
         grain = nz(95, 50, 250, .2)
-        D[(.34-edge*1.9+.10*nz(94, 2, 12)+.16*grain) > .12] = 1
-        C[D > 0] = lin((58, 40, 22))
         gl = np.abs(x-.38+.10*np.sin(y*3+.4)+.03*nz(96, 1, 6)) < .050*(1-.5*y)
         gl |= np.abs(x+.52+.06*y) < .018
         gl &= (np.abs(y) < .86) & (grain > -.9)
@@ -580,7 +577,7 @@ def ease01(a, lo, hi):
     return t*t*(3-2*t)
 
 
-def shroud(m, H, xs, ys, drop=0., lip=None, col=1., dense=1.55, seed=0, layers=2, step=.047):
+def shroud(m, H, xs, ys, drop=0., lip=None, col=1., dense=1.55, seed=0, layers=2, step=.047, close=4, soft=.7):
     """A net thrown over things: it lies on them as cloth does, up over each, down into the gaps as far as its own weight takes it, puckered where it has slack. H(x, y): the height of what is under it, for arrays; xs, ys
     its ends; drop: how far it falls over the edge at y = lip (towards -y), in folds of different widths."""
     from scipy.ndimage import gaussian_filter, grey_closing
@@ -592,7 +589,7 @@ def shroud(m, H, xs, ys, drop=0., lip=None, col=1., dense=1.55, seed=0, layers=2
         X = X+.022*np.sin(Y*13+q)+.012*np.sin(X*21+Y*9+s)
         Y = Y+.020*np.sin(X*11+s)*(Y > ys[0]+.05)
         B = np.asarray(H(X, Y), float)
-        Zc = gaussian_filter(np.maximum(grey_closing(B, 4), B), .7)
+        Zc = gaussian_filter(np.maximum(grey_closing(B, close), B), soft)
         pucker = np.maximum(0, np.sin(X*34+6*np.sin(Y*7+q)+s))**3*.018*(.4+.6*np.sin(Y*9+X*4+q)**2)
         Zc = np.maximum(Zc, B)+.004+.004*k+pucker
         slack = gaussian_filter(Zc, 2)
@@ -657,6 +654,7 @@ def cage(high=.52, r=.165, drop=.5, seed=0, bars=12, rings=4):
     craft.chain(m, [V(0, 0, -.065), V(0, 0, top+.055)], IRON, "bar", link=.075, bar=.0095, col=.85)
     ring(m, (0, 0, top+.034), .038, .0075, .8)
     I((0, 0, top+.004), -Z, [(0, .010), (.006, .022), (.022, .026), (.032, .055), (.056, .11), (.078, r+.012), (.082, r+.022), (.100, r+.022), (.100, r-.004)], 24, .62)
+    I((0, 0, top-.094), -Z, [(0, r+.004), (.001, .004)], 24, .06)          # soot inside its crown
     for k in range(3):          # three straps from its crown to the top hoop
         a = k*math.tau/3+.3
         craft.rope(m, [V(0, 0, top+.004), V(.06*math.cos(a), .06*math.sin(a), top-.022), V((r+.02)*math.cos(a), (r+.02)*math.sin(a), top-.080)], .007, IRON, "bar", sides=5, tail=False, col=.75)
@@ -674,7 +672,7 @@ def cage(high=.52, r=.165, drop=.5, seed=0, bars=12, rings=4):
     for k in range(6):
         a, b = k*math.tau/6, (k+1)*math.tau/6
         A, B = V(math.cos(a), math.sin(a), 0)*(r-.010), V(math.cos(b), math.sin(b), 0)*(r-.010)
-        m.quad(FINE, A+Z*(foot+.006), B+Z*(foot+.006), B+Z*(foot+high-.002), A+Z*(foot+high-.002), uv("glass", [0, 1, 1, 0], [0, 0, 1, 1]) if k % 2 else uv("glass", [1, 0, 0, 1], [0, 0, 1, 1]), .9)
+        m.quad(FINE, A+Z*(foot+.006), B+Z*(foot+.006), B+Z*(foot+high-.002), A+Z*(foot+high-.002), uv("glass", [0, 1, 1, 0], [0, 0, 1, 1]) if k % 2 else uv("glass", [1, 0, 0, 1], [0, 0, 1, 1]), .42)
     m.fires = []
     for k, (x, y, q) in enumerate(((.050, -.022, .21), (-.045, -.035, .15), (-.004, .055, .25))):
         q *= high/.52
@@ -912,7 +910,7 @@ def catch(l=1.9, d=.50, h=.56, seed=0, n=34, W=WOOD):
         for cx, cy, cz, rr in Q:
             z = np.maximum(z, np.where((x-cx)**2+(y-cy)**2 < rr*rr, cz+.030*np.sqrt(np.clip(1-((x-cx)**2+(y-cy)**2)/rr**2, 0, 1)), 0))
         return z
-    shroud(m, under, (a0-.10, l/2+.01), (-d/2-.004, d/2-.01), .36, -d/2, .95, seed=seed)
+    shroud(m, under, (a0-.10, l/2+.01), (-d/2-.004, d/2-.01), .36, -d/2, 1., .72, seed, 1, .032, 2, .45)
     m.add(hang.coil(.20, 5, .017, seed+3), V(-l*.28, 0, h))
     m.solid((0, 0, h/2), (l, d, h))
     return m
@@ -948,39 +946,6 @@ def beamhoist(l=2.6, drop=.9, seed=0, W=WOOD, straps=.8):
     for i, (a, b) in enumerate(zip(H, H[1:])):
         craft.rope(m, [a, b], .019-.008*max(0, i-9)/4, IRON, "bar", sides=8, tail=False, col=c*1.05)
     craft.turned(m, H[-1], H[-1]-H[-2]+V(-.01, 0, .02), [(0, .012), (.02, .009), (.045, .001)], IRON, "bar", 7, c*1.05)
-    return m
-
-
-def hidelamp(high=.44, r=.17, drop=.5, seed=0, wood=WOOD):
-    """A hall's lantern: six posts between a flat foot and a low roof, scraped hide stretched in them with the flame behind it, hung on a chain from a ring at z = 0. 1,500 triangles. Its `fires` are set."""
-    m = Mesh()
-    top, n = -drop, 6
-    foot = top-.15-high
-    craft.turned(m, (0, 0, .004), -Z, [(0, .03), (.004, .055), (.014, .052), (.020, .02)], IRON, "plate", 10, .7)
-    ring(m, (0, 0, -.036), .030, .007, .8)
-    craft.chain(m, [V(0, 0, -.062), V(0, 0, top+.055)], IRON, "bar", link=.072, bar=.009, col=.85)
-    ring(m, (0, 0, top+.032), .036, .007, .8)
-    craft.turned(m, (0, 0, top+.002), -Z, [(0, .008), (.006, .020), (.018, .022)], IRON, "plate", 8, .7)
-    K = [V(math.cos(k*math.tau/n+.26), math.sin(k*math.tau/n+.26), 0) for k in range(n)]
-    for k in range(n):
-        a, b = K[k], K[(k+1) % n]
-        o = unit(a+b)
-        for z, q, h, w, c in ((foot, r+.045, .026, .05, .30), (foot+high+.026, r+.055, .026, .05, .62), (foot+.028, r+.004, .022, .022, .8), (foot+high-.002, r+.004, .022, .022, .8)):
-            craft.member(m, a*q+Z*(z+h/2), b*q+Z*(z+h/2), w, h, wood, "beam1", arris=.004, col=c*np.array([1., .72, .55]), seed=seed+k)
-        craft.member(m, a*(r+.010)+Z*(foot+.01), a*(r+.010)+Z*(foot+high+.03), .026, .026, wood, "beam0", arris=.005, up=a, col=np.array([1., .72, .55])*.66, seed=seed+k+9)
-        craft.turned(m, a*(r+.026)+Z*(foot+high*.5), a, [(0, .008), (.004, .008), (.006, .001)], IRON, "worn", 6, .9)
-        P = [a*(r+.058)+Z*(foot+high+.050), b*(r+.058)+Z*(foot+high+.050), b*.030+Z*(top-.016), a*.030+Z*(top-.016)]          # its roof, of sheet iron
-        u = lambda p: ((p @ unit(b-a))/IRON.metres+.3, float(IRON.v("plate", .15+.7*min(1, math.hypot(p[0], p[1])/(r+.06)))))
-        m.quad(IRON.mat, *P, [u(p) for p in P], .8)
-        X, Y = np.meshgrid(np.linspace(0, 1, 5), np.linspace(0, 1, 6))          # the hide, drawn in between its thongs
-        G = (a*(1-X[..., None])+b*X[..., None])*(r-.002)+Z*(foot+.03+(high-.02)*Y)[..., None]-o*(.016*np.sin(math.pi*X)*np.sin(math.pi*Y))[..., None]
-        i, j = k % 3, k//3
-        U = np.stack([(i+.10+.80*X)/3, (j+.10+.80*Y)/2], -1)
-        C = (.62+.55*np.exp(-((X-.5)/.45)**2-((Y-.36)/.42)**2))[..., None]*np.array([1., .86, .66])
-        m.grid("SrLit", G, U, C, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ o < 0))
-        q = [a*(r+.02)+Z*(foot+.002), b*(r+.02)+Z*(foot+.002)]
-        m.tris(WOOD.mat, np.array([q[1], q[0], V(0, 0, foot+.002)]), np.array([(.1, .5), (.2, .5), (.15, .52)])*1., .16)
-    m.fires = [dict(kind="lantern", at=[0, 0, foot+high*.45], light=True, fixture="built in")]
     return m
 
 

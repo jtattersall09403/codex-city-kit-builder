@@ -18,8 +18,8 @@
   "ARGSrdDVaultLampA": "dressing, part of the building: a ship's lantern in its cage 11, tied, sewn or pegged where it is",
   "ARGSrdDVaultLampB": "dressing, part of the building: a ship's lantern in its cage 12, tied, sewn or pegged where it is",
   "ARGSrdDVaultRail": "dressing, part of the building: a rail for lamps and slings 13, tied, sewn or pegged where it is",
-  "ARGSrdDVaultLime": "dressing, part of the building: lime wash, most of it fallen 14, tied, sewn or pegged where it is",
-  "ARGSrdDVaultWetGrime": "dressing, part of the building: damp up the wall's foot, lime that lifts, grit on the boards 15, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLime": "dressing, part of the building: two coats of lime plaster, most of it fallen 14, tied, sewn or pegged where it is",
+  "ARGSrdDVaultWetGrime": "dressing, part of the building: damp up the wall's foot, lime that lifts 15, tied, sewn or pegged where it is",
   "ARGSrdDVaultShelfDesk": "dressing, part of the building: what the factor writes with 16, tied, sewn or pegged where it is",
   "ARGSrdDVaultScales": "dressing, part of the building: the Company's scales, screwed to her shelf 17, tied, sewn or pegged where it is",
   "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 18, tied, sewn or pegged where it is"
@@ -36,8 +36,8 @@
    },
    "why": "where it is all written down",
    "pose": [
-    1.513,
-    0.261,
+    1.515,
+    0.141,
     0.0,
     4.712
    ],
@@ -55,8 +55,8 @@
    "why": "the factor's",
    "user": "the factor",
    "pose": [
-    0.782,
-    0.261,
+    0.784,
+    0.141,
     0.0,
     4.712
    ],
@@ -69,12 +69,12 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.14
+    "along": 0.12
    },
    "why": "blades, in straw",
    "pose": [
-    -1.756,
-    -2.595,
+    -1.755,
+    -2.705,
     0.0,
     1.571
    ],
@@ -87,12 +87,12 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.3
+    "along": 0.26
    },
    "why": "sealed for Stormhold",
    "pose": [
-    -1.871,
-    -1.442,
+    -1.852,
+    -1.73,
     0.0,
     1.571
    ],
@@ -105,14 +105,14 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.44
+    "along": 0.45
    },
    "why": "oil",
    "pose": [
-    -1.913,
-    -0.435,
+    -1.894,
+    -0.31,
     0.0,
-    1.571
+    1.536
    ],
    "form": "ArgoniaOwn.esp:0F70CF"
   },

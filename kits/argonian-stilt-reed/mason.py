@@ -233,7 +233,7 @@ def rock(m, at, size, yaw=0., tilt=(0., 0.), col=1., seed=0, n=3, round_=5., rou
             g = np.sign(r_)*np.abs(r_)**(round_-1)/h          # the solid's own normal, so that no seam shows where two faces of the net meet
             g = g @ M.T
             g /= np.maximum(np.linalg.norm(g, axis=-1), 1e-9)[..., None]
-            u0, v0, k_ = calm(R, 2*h[i]*1.1, 2*h[j]*1.1, stock.metres)
+            u0, v0, k_ = calm(R, 2*h[i]*1.1, 2*h[j]*1.1, stock.metres) if tuple(stock.rows["all"]) != (0., 1.) else (R.random(), R.random(), 1.)          # a sheet that is one stone all over
             uv = np.stack([u0+Q[..., 0 if i == 0 else 1]*h[i]*k_/stock.metres, v0+Q[..., 2 if j == 2 else 1]*h[j]*k_/stock.metres], -1)
             C = tone(col, P.reshape(-1, 3)).reshape(P.shape)*shade*(.78+.22*np.clip(g[..., 2:]+.6, 0, 1))
             for a in range(n):
@@ -361,9 +361,9 @@ def drum(m, at, r0, r1, h, col=1., seed=0, chips=5, stock=STONE, k=18):
     return m
 
 
-def sunken(line, top=-.20, bed=-3.4, wide=.60, seed=0, col=1., courses=3, course=.32, long=(.62, 1.15), rise=(), weeds=True):
+def sunken(line, top=-.20, bed=-3.4, wide=.60, seed=0, col=1., courses=3, course=.32, long=(.62, 1.15), rise=(), weeds=True, body=True, stock=STONE, chips=0):
     """What is left of a house under the water: along `line` of (x, y) a wall from the bed up to `top` of coursed stone, its last courses stones of their own with a ragged head, each corner bonded long and short, rubble
-    at its foot and weed on its ledges. rise: for a corner of the line, how much higher it still stands. 5,500 triangles."""
+    at its foot and weed on its ledges. rise: for a corner of the line, how much higher it still stands. body: False leaves what is below its last courses to `sunkleg`. 5,500 triangles."""
     m = Mesh()
     R = chance(("sunken", seed))
     P = [V(*p, 0) for p in line]
@@ -373,7 +373,7 @@ def sunken(line, top=-.20, bed=-3.4, wide=.60, seed=0, col=1., courses=3, course
         u = (b-a)/L
         o = V(u[1], -u[0], 0)
         a_, b_ = a-u*wide/2*(i > 0), b+u*wide/2*(i < len(P)-2)
-        for s in (1, -1):          # its body, the sheet's own blocks; a footing course stands out below
+        for s in (1, -1) if body else ():          # its body, the sheet's own blocks; a footing course stands out below
             for w0, w1, z0, z1 in ((wide/2+.16, wide/2+.13, bed-.3, bed+.42), (wide/2+.02, wide/2, bed+.42, low+.03)):
                 n = max(2, round(L/.9))
                 X, Y = np.meshgrid(np.linspace(0, 1, n+1), np.linspace(0, 1, 4))
@@ -382,7 +382,7 @@ def sunken(line, top=-.20, bed=-3.4, wide=.60, seed=0, col=1., courses=3, course
             G = np.array([[a_+o*s*(wide/2+.13)+Z*(bed+.42), b_+o*s*(wide/2+.13)+Z*(bed+.42)], [a_+o*s*wide*.3+Z*(bed+.43), b_+o*s*wide*.3+Z*(bed+.43)]])
             m.grid(WHITE, G, np.array([[(0, .03), (L/4, .03)], [(0, .07), (L/4, .07)]]), tone(col, G.reshape(-1, 3)).reshape(G.shape)*.55, False, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
         for p, e, there in ((a_, -1, i == 0), (b_, 1, i == len(P)-2)):          # the broken ends of its body
-            if there:
+            if there and body:
                 for w0, w1, z0, z1 in ((wide/2+.16, wide/2+.13, bed-.3, bed+.42), (wide/2+.02, wide/2, bed+.42, low)):
                     G = np.array([[p-o*w0+Z*z0, p+o*w0+Z*z0], [p-o*w1+Z*z1, p+o*w1+Z*z1]])
                     m.grid(WHITE, G, np.array([[(.1, .22+z0/4), (.1+wide/4, .22+z0/4)], [(.1, .22+z1/4), (.1+wide/4, .22+z1/4)]]), tone(col, G.reshape(-1, 3)).reshape(G.shape)*.8, False, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (u*e) < 0))
@@ -398,14 +398,14 @@ def sunken(line, top=-.20, bed=-3.4, wide=.60, seed=0, col=1., courses=3, course
                 loose = j == courses-1 and R.random() < .25
                 t = R.uniform(-.10, .10) if loose else R.uniform(-.01, .01)
                 X = u*math.cos(t)+o*math.sin(t)
-                dressed(m, a+u*(p+q)/2+o*(R.uniform(-.07, .07) if loose else R.uniform(-.015, .015))+Z*(low+course*(j+.5)-.012*j), X, np.cross(Z, X), Z, (q-p-.014, wide*R.uniform(.94, 1.03), course+(.022 if j < courses-1 else R.uniform(-.03, .01))), col=col, seed=seed*97+i*31+j*7+int(p*9), rough=.022, round_=18., n=3)
+                dressed(m, a+u*(p+q)/2+o*(R.uniform(-.07, .07) if loose else R.uniform(-.015, .015))+Z*(low+course*(j+.5)-.012*j), X, np.cross(Z, X), Z, (q-p-.014, wide*R.uniform(.94, 1.03), course+(.022 if j < courses-1 else R.uniform(-.03, .01))), col=col, seed=seed*97+i*31+j*7+int(p*9), rough=.022, round_=18., n=4 if chips else 3, stock=stock, chips=chips)
     for i, e in enumerate(rise):          # a corner that stands higher, long and short by turns
         for k in range(math.ceil(e/course)):
             a = P[i] if i < len(P)-1 else P[i-1]
             b = P[i+1] if i < len(P)-1 else P[i]
             u = unit(b-a) if (k % 2 or i == 0) else unit(P[i]-P[i-1])*-1.
-            dressed(m, P[i]+u*.17+V(R.uniform(-.03, .03), R.uniform(-.03, .03), 0)+Z*(top+course*(k+.5)-.055), u, np.cross(Z, u), Z, (R.uniform(.82, 1.), wide*.98, course+.02), col=col, seed=seed*131+i*9+k, rough=.040, round_=14., n=4)
-    for k in range(9):          # what fell off it, on the bed
+            dressed(m, P[i]+u*.17+V(R.uniform(-.03, .03), R.uniform(-.03, .03), 0)+Z*(top+course*(k+.5)-.055), u, np.cross(Z, u), Z, (R.uniform(.82, 1.), wide*.98, course+.02), col=col, seed=seed*131+i*9+k, rough=.040, round_=14., n=4, stock=stock, chips=chips)
+    for k in range(9 if body else 0):          # what fell off it, on the bed
         i = R.randrange(len(P)-1)
         t, o = R.random(), unit(np.cross(P[i+1]-P[i], Z))*R.choice((-1, 1))*R.uniform(.55, 1.5)
         w = R.uniform(.35, .75)
@@ -420,9 +420,105 @@ def sunken(line, top=-.20, bed=-3.4, wide=.60, seed=0, col=1., courses=3, course
     return m
 
 
-def dressed(m, c, X, Y, N, size, wedge=0., col=1., seed=0, n=3, round_=12., rough=.030, back=False, stock=STONE):
+def facing(m, a, b, z0, z1, out, course=.40, long=(.55, 1.05), stock=STONE, col=1., seed=0, deep=.07, n=(5, 4), gone=.04, proud=.022):
+    """A wall's face of stones laid one by one from a to b and z0 to z1: each has its own hollows, its own tilt and place in the wall, its edges gone round and a corner or two broken off; where one has fallen out it is dark.
+    Its joints are as deep as the stones are round. 2 n n triangles a stone."""
+    R = chance(("facing", seed))
+    a, b, o = V(*a[:2], 0), V(*b[:2], 0), unit(V(*out[:2], 0))
+    L = np.linalg.norm(b-a)
+    u = (b-a)/L
+    rows = max(1, round((z1-z0)/course))
+    hs = np.array([R.uniform(.82, 1.18) for _ in range(rows)])
+    zs = z0+np.r_[0, np.cumsum(hs)]/hs.sum()*(z1-z0)
+    G = np.array([[a-o*deep*.55+Z*z0, b-o*deep*.55+Z*z0], [a-o*deep*.55+Z*z1, b-o*deep*.55+Z*z1]])          # what is behind: the dark of the wall
+    m.grid(stock.mat, G, np.array([[(0, 0), (L, 0)], [(0, z1-z0), (L, z1-z0)]])/stock.metres, tone(col, G.reshape(-1, 3)).reshape(G.shape)*.20, False, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ o < 0))
+    su, sv = np.linspace(-1, 1, n[0]+1), np.linspace(-1, 1, n[1]+1)
+    su, sv = (np.sign(v)*np.abs(v)**.62 for v in (su, sv))
+    for j in range(rows):
+        s = -R.uniform(0, long[0])
+        while s < L-.02:
+            w = R.uniform(*long)
+            p, q = max(0., s), min(L, s+w)
+            s += w
+            if L-q < .16:
+                q, s = L, L+1
+            if q-p < .05 or R.random() < gone:
+                continue
+            h = zs[j+1]-zs[j]
+            X, Y = np.meshgrid(su, sv)
+            e = (np.abs(X)**9+np.abs(Y)**7)
+            k = [R.uniform(0, 6.3) for _ in range(5)]
+            d = deep*(1-.95*np.clip(e, 0, 1)**1.3)-deep+R.uniform(-proud, proud)+.011*np.sin(X*2.1+k[0]+Y*1.3)+.008*np.sin(Y*3.3+k[1]-X*1.7)+X*R.uniform(-.014, .014)+Y*R.uniform(-.010, .010)
+            tone_ = np.full(X.shape, R.uniform(.74, 1.10))*(1-.42*np.clip(e, 0, 1))
+            for _ in range(R.choice((0, 1, 1, 2))):          # a corner broken off
+                cx, cy, r_ = R.choice((-1, 1)), R.choice((-1, 1)), R.uniform(.45, .95)
+                f = np.clip(1-((1-X*cx)*(q-p)/.42+(1-Y*cy)*h/.42)/r_, 0, 1)
+                d = d-deep*.95*f
+                tone_ = tone_*(1+.25*(f > .02)*(f < .7))
+            d = np.maximum(d, -deep)
+            jt = .010
+            P = a+u*((p+q)/2+X*((q-p)/2-jt)*(1+.02*np.sin(Y*3+k[2])))[..., None]+Z*((zs[j]+zs[j+1])/2+Y*(h/2-jt*.8)*(1+.03*np.sin(X*3+k[3])))[..., None]+o*(d+deep*.45)[..., None]
+            run = lambda ax: np.insert(np.cumsum(np.linalg.norm(np.diff(P, axis=ax), axis=2), axis=ax), 0, 0., axis=ax)          # round its edges the picture runs on
+            U = np.stack([R.random()+run(1)/stock.metres, R.random()+run(0)/stock.metres], -1)
+            m.grid(stock.mat, P, U, tone(col, P.reshape(-1, 3)).reshape(P.shape)*tone_[..., None], True, flip=bool(np.cross(P[1, 2]-P[1, 1], P[2, 1]-P[1, 1]) @ o < 0))
+
+
+def sunkleg(line, i, top=-.20, bed=-3.4, wide=.60, seed=0, col=1., courses=3, course=.32, stock=STONE, **k):
+    """One leg of the walls that `sunken(body=False)` crowns, from its footing to where that begins: both faces and its broken end stone by stone, a footing course that stands out, a ledge. 5,000 triangles."""
+    m = Mesh()
+    P = [V(*p, 0) for p in line]
+    a, b = P[i], P[i+1]
+    u = unit(b-a)
+    o = V(u[1], -u[0], 0)
+    low = top-courses*course
+    a_, b_ = a-u*wide/2*(i > 0), b+u*wide/2*(i < len(P)-2)
+    for s in (1, -1):
+        for w, z0, z1, c in ((wide/2+.15, bed-.15, bed+.40, .55), (wide/2, bed+.40, low+.02, course*1.22)):
+            facing(m, a_+o*s*w, b_+o*s*w, z0, z1, o*s, c, stock=stock, col=col, seed=seed*13+i*5+s+int(z0*7), **k)
+        q = [a_+o*s*(wide/2+.17)+Z*(bed+.39), b_+o*s*(wide/2+.17)+Z*(bed+.39), b_+o*s*wide*.3+Z*(bed+.43), a_+o*s*wide*.3+Z*(bed+.43)]
+        q = q if np.cross(q[1]-q[0], q[2]-q[0])[2] > 0 else q[::-1]
+        L_ = np.linalg.norm(b_-a_)/stock.metres
+        m.quad(stock.mat, *q, [(0, 0), (L_, 0), (L_, wide*.25/stock.metres), (0, wide*.25/stock.metres)], tone(col, q)*.55)
+    for p, e, there in ((a_, -1, i == 0), (b_, 1, i == len(P)-2)):
+        if there:
+            for w, z0, z1, c in ((wide/2+.15, bed-.15, bed+.40, .55), (wide/2, bed+.40, low+.02, course*1.22)):
+                facing(m, p-o*w, p+o*w, z0, z1, u*e, c, (.28, .55), stock, col, seed*17+i+int(z0*3)+5, **k)
+    return m
+
+
+def tumble(l=3.0, out=1.5, high=.75, seed=0, col=1., stock=STONE, big=2, silt=(.30, .52, .78)):
+    """What came down off a wall and lies against its foot: y = 0 is the wall, it runs out to -y over l of x. Blocks with their corners gone, leaning on each other, smaller the further they rolled; `big` boulders among them;
+    silt drifted over the lowest of it. 4,500 triangles."""
+    m = Mesh()
+    R = chance(("tumble", seed))
+    got = []
+    for k in range(260):
+        boulder = len(got) < big
+        t = R.random()**1.5
+        w = R.uniform(.72, .95) if boulder else R.uniform(.46, .66)*(1-.55*t)+.08
+        x, y = (R.choice((-1, 1))*R.uniform(.15, .36)*l, -R.uniform(.55, .8)*out) if boulder else (R.gauss(0, .30)*l, -w*.5-t*out)
+        if abs(x) > l*.55 or any(math.hypot(x-a, y-b) < (w+c)*.36 for a, b, c in got):
+            continue
+        got.append((x, y, w))
+        h = high*max(0., 1+y/out*1.25)*max(0, 1-(x/l*1.9)**2)
+        r = R.uniform(0, 3.1)
+        T = np.array([math.cos(r), math.sin(r), R.uniform(-.28, .28)])
+        size = (w, w*R.uniform(.55, .85), w*R.uniform(.45, .8))
+        dressed(m, (x, y, h*.72+size[2]*.34), T, np.cross(Z, T), np.cross(T, np.cross(Z, T))+V(0, -.25*(h > .2), 0), size, col=col, seed=seed*50+k, n=5 if boulder else 3, round_=7. if boulder else 15., rough=.07 if boulder else .05, stock=stock, chips=3, bite=(.60, .86))
+        if len(got) > 30:
+            break
+    X, Y = np.meshgrid(np.linspace(-l*.75, l*.75, 21), np.linspace(.05, -out*1.5, 11))
+    f = (1-np.clip(np.abs(X)/(l*.75), 0, 1)**2.5)*np.clip(1+Y/(out*1.5), 0, 1)**1.3
+    H = .30*f*(1+.35*np.sin(X*3.1+seed)+.25*np.sin(Y*4.7+X*2))-.05
+    G = np.stack([X, Y, H], -1)
+    m.grid("SrClay", G, np.stack([X/4+.3, Y/4*.4+.45], -1), np.array(silt)*(1+.25*np.sin(X*7+Y*5))[..., None], True, flip=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] < 0))
+    return m
+
+
+def dressed(m, c, X, Y, N, size, wedge=0., col=1., seed=0, n=3, round_=12., rough=.030, back=False, stock=STONE, chips=0, bite=(.72, .90)):
     """One cut stone that has stood for an age, free to lie as an arch needs it: its middle c, its axes X (wide), Y (long) and N (out of the wall), size along them, its edges gone round and small
-    hollows in its faces, its light smooth over them. wedge: how much wider it is at the far end of Y and narrower at the near one: a voussoir is .1 to .4. back: make the face that lies in the wall too. 12 n^2 triangles."""
+    hollows in its faces, its light smooth over them. wedge: how much wider it is at the far end of Y and narrower at the near one: a voussoir is .1 to .4. back: make the face that lies in the wall too. chips: how many of its corners
+    and edges are knocked off to a flat break, bite: how near its middle a break comes. 12 n^2 triangles."""
     R = chance(("dressed", seed))
     A = np.array([unit(X), unit(Y), unit(N)])
     h = np.asarray(size, float)/2
@@ -430,6 +526,12 @@ def dressed(m, c, X, Y, N, size, wedge=0., col=1., seed=0, n=3, round_=12., roug
     S = np.sin(np.linspace(-1, 1, n+1)*math.pi/2)
     S = np.sign(S)*np.abs(S)**.72          # the net is closer at the edges, where it turns
     shade = R.uniform(.84, 1.06)
+    Ch = []
+    for _ in range(chips):
+        d = np.array([R.choice((-1, 1))*R.uniform(.7, 1.1), R.choice((-1, 1))*R.uniform(.7, 1.1), R.uniform(.7, 1.1)*R.choice((1, 1, -1))])
+        if R.random() < .45:
+            d[R.randrange(3)] *= .12
+        Ch.append((d, np.abs(d).sum()*R.uniform(*bite)))
     for ax in range(3):
         for s in (-1, 1):
             if ax == 2 and s < 0 and not back:
@@ -440,15 +542,22 @@ def dressed(m, c, X, Y, N, size, wedge=0., col=1., seed=0, n=3, round_=12., roug
             Q[..., i], Q[..., j] = np.meshgrid(S, S)
             r_ = Q/(np.abs(Q)**round_).sum(-1, keepdims=True)**(1/round_)
             k = 1+rough*sum(a*np.sin(r_ @ f+p) for f, p, a in K)/2.2
-            L = r_*k[..., None]*h
+            r0, broke = r_, np.zeros(r_.shape[:2], bool)
+            g = np.sign(r_)*np.abs(r_)**(round_-1)/h
+            for d, lim in Ch:          # what is past a break comes back to its plane, and looks the way the break does
+                over = np.maximum(0, r0 @ d-lim)
+                r0 = r0-(over/(d @ d))[..., None]*d
+                g = np.where((over > 0)[..., None], d/h, g)
+                broke |= over > 0
+            L = r0*k[..., None]*h
             L[..., 0] *= 1+wedge*r_[..., 1]
             P = np.asarray(c, float)+L @ A
-            g = np.sign(r_)*np.abs(r_)**(round_-1)/h
             g = (g/np.maximum(np.linalg.norm(g, axis=-1), 1e-9)[..., None]) @ A
-            u0, v0, k_ = calm(R, 2*h[i]*1.1, 2*h[j]*1.1, stock.metres)
+            u0, v0, k_ = calm(R, 2*h[i]*1.1, 2*h[j]*1.1, stock.metres) if tuple(stock.rows["all"]) != (0., 1.) else (R.random(), R.random(), 1.)          # a sheet that is one stone all over
             uv = np.stack([u0+Q[..., i]*h[i]*k_/stock.metres, v0+Q[..., j]*h[j]*k_/stock.metres], -1)
             edge = np.abs(Q[..., i])**6+np.abs(Q[..., j])**6
             C = tone(col, P.reshape(-1, 3)).reshape(P.shape)*(shade*(1.-.24*np.clip(edge, 0, 1)*(ax == 2)-(.22 if ax != 2 else 0)*np.clip(-Q[..., 2], 0, 1)))[..., None]
+            C = np.where(broke[..., None], C*1.16, C)
             f = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ A[ax]*s < 0
             _faces(m, stock.mat, P, uv, C, g, f)
 
