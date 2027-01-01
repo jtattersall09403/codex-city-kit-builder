@@ -1561,78 +1561,78 @@
 "big": true
 },
 "ARGRcnHallCaps0": {
-"triangles": 23186,
+"triangles": 28063,
 "sheets": [
 "SpoFlesh",
 "SpoGlow",
 "SpoVein"
 ],
 "middle": [
-73.8,
-779.9,
--19.6
+75.0,
+777.8,
+-20.7
 ],
-"radius": 187.2,
+"radius": 201.4,
 "big": true
 },
 "ARGRcnHallCaps1": {
-"triangles": 23323,
+"triangles": 28200,
 "sheets": [
 "SpoFlesh",
 "SpoGlow",
 "SpoVein"
 ],
 "middle": [
--92.0,
-801.8,
--18.9
+-93.1,
+804.0,
+-19.6
 ],
-"radius": 210.3,
+"radius": 226.4,
 "big": true
 },
 "ARGRcnHallCaps2": {
-"triangles": 24975,
+"triangles": 30256,
 "sheets": [
 "SpoFlesh",
 "SpoGlow",
 "SpoVein"
 ],
 "middle": [
--104.5,
-609.0,
--18.6
+-107.5,
+610.6,
+-19.4
 ],
-"radius": 212.7,
+"radius": 233.7,
 "big": true
 },
 "ARGRcnHallCaps3": {
-"triangles": 27284,
+"triangles": 33820,
 "sheets": [
 "SpoFlesh",
 "SpoGlow",
 "SpoVein"
 ],
 "middle": [
-69.8,
-730.8,
--19.5
+68.6,
+732.4,
+-19.7
 ],
-"radius": 384.6,
+"radius": 407.0,
 "big": true
 },
 "ARGRcnHallCaps4": {
-"triangles": 21094,
+"triangles": 25841,
 "sheets": [
 "SpoFlesh",
 "SpoGlow",
 "SpoVein"
 ],
 "middle": [
-50.8,
-622.1,
--19.1
+48.0,
+620.4,
+-20.7
 ],
-"radius": 281.9,
+"radius": 299.1,
 "big": true
 },
 "ARGRcnHallCapsFar": {
@@ -1724,11 +1724,11 @@
 "SpoFlesh"
 ],
 "middle": [
-5.5,
-730.0,
-136.1
+5.6,
+731.2,
+136.2
 ],
-"radius": 361.0,
+"radius": 360.4,
 "big": true
 },
 "ARGRcnHallPillars1": {
@@ -1737,11 +1737,11 @@
 "SpoFlesh"
 ],
 "middle": [
-4.9,
-724.4,
-135.1
+4.7,
+724.3,
+135.3
 ],
-"radius": 364.9,
+"radius": 364.1,
 "big": true
 },
 "ARGRcnHallRuffs": {
@@ -2130,17 +2130,30 @@
 "radius": 300.1,
 "big": true
 },
+"ARGRcnKnotBraidMoss": {
+"triangles": 24234,
+"sheets": [
+"RooCushion"
+],
+"middle": [
+-454.2,
+2261.3,
+-68.1
+],
+"radius": 467.8,
+"big": true
+},
 "ARGRcnKnotBundle0": {
 "triangles": 29384,
 "sheets": [
 "RooWet"
 ],
 "middle": [
--276.1,
-1870.8,
--129.2
+-276.0,
+1870.6,
+-129.6
 ],
-"radius": 272.2,
+"radius": 272.1,
 "big": true
 },
 "ARGRcnKnotBundle1": {
@@ -2149,11 +2162,11 @@
 "RooWet"
 ],
 "middle": [
--274.0,
-1886.1,
--128.3
+-274.3,
+1885.7,
+-127.8
 ],
-"radius": 260.3,
+"radius": 261.6,
 "big": true
 },
 "ARGRcnKnotBundle2": {
@@ -2162,11 +2175,11 @@
 "RooWet"
 ],
 "middle": [
--266.5,
-1897.4,
--142.5
+-266.0,
+1897.8,
+-142.1
 ],
-"radius": 264.5,
+"radius": 264.4,
 "big": true
 },
 "ARGRcnKnotButtress": {
@@ -2196,42 +2209,42 @@
 "big": true
 },
 "ARGRcnKnotCoat0": {
-"triangles": 15117,
+"triangles": 19577,
 "sheets": [
 "RooCushion"
 ],
 "middle": [
--257.0,
-1803.7,
--117.8
+-256.5,
+1803.1,
+-117.5
 ],
-"radius": 332.5,
+"radius": 333.1,
 "big": true
 },
 "ARGRcnKnotCoat1": {
-"triangles": 13912,
+"triangles": 17827,
 "sheets": [
 "RooCushion"
 ],
 "middle": [
--253.8,
-1816.9,
--121.9
+-253.3,
+1814.2,
+-122.4
 ],
-"radius": 323.4,
+"radius": 325.2,
 "big": true
 },
 "ARGRcnKnotCoat2": {
-"triangles": 12602,
+"triangles": 15878,
 "sheets": [
 "RooCushion"
 ],
 "middle": [
--250.3,
-1852.2,
--126.1
+-250.7,
+1851.3,
+-125.6
 ],
-"radius": 311.4,
+"radius": 312.4,
 "big": true
 },
 "ARGRcnKnotCords0": {
@@ -2240,11 +2253,11 @@
 "RooWet"
 ],
 "middle": [
--227.8,
-1812.7,
--118.1
+-227.7,
+1813.0,
+-118.8
 ],
-"radius": 328.1,
+"radius": 327.7,
 "big": true
 },
 "ARGRcnKnotCords1": {
@@ -2254,10 +2267,10 @@
 ],
 "middle": [
 -248.0,
-1807.5,
--122.0
+1806.5,
+-122.5
 ],
-"radius": 321.2,
+"radius": 321.6,
 "big": true
 },
 "ARGRcnKnotCords2": {
@@ -2266,9 +2279,9 @@
 "RooWet"
 ],
 "middle": [
--259.3,
-1837.0,
--127.2
+-259.2,
+1836.6,
+-127.7
 ],
 "radius": 317.2,
 "big": true
@@ -2279,11 +2292,11 @@
 "RooWet"
 ],
 "middle": [
--253.6,
-1806.6,
--129.0
+-253.4,
+1806.7,
+-129.1
 ],
-"radius": 282.7,
+"radius": 282.9,
 "big": true
 },
 "ARGRcnKnotFit": {
@@ -2413,16 +2426,16 @@
 "big": true
 },
 "ARGRcnKnotSapCurtain": {
-"triangles": 7203,
+"triangles": 8232,
 "sheets": [
 "RooSap"
 ],
 "middle": [
--270.1,
-1852.1,
--65.0
+-259.0,
+1804.8,
+-107.3
 ],
-"radius": 143.9,
+"radius": 82.4,
 "big": true
 },
 "ARGRcnKnotThroat": {
@@ -2444,11 +2457,11 @@
 "RooStrand"
 ],
 "middle": [
--240.9,
-1803.8,
--119.5
+-239.7,
+1804.5,
+-119.7
 ],
-"radius": 320.8,
+"radius": 321.3,
 "big": true
 },
 "ARGRcnLamp": {

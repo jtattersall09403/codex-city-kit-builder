@@ -484,7 +484,7 @@ def root_road():
                 v_ = Y_[j_]
                 cords.cord(CD[i % 4], [v_, np.array([*(v_+e_*l_*.3)[:2], z_+max(w_, .6*(v_[2]-z_))]), np.array([*(v_+e_*l_*.65)[:2], z_+w_*.5]), np.array([*(v_+e_*l_)[:2], z_-w_*.7])], [w_*1.2, w_, w_*.75, w_*.3], 400+i*10+sd*5+k_, None, 1.2, 11, .08, low=z_, moss=.9)
     HB = r.deco["KnotHairs"] = mesh.Mesh()          # hair roots in quantity: from every arch, and out of the clefts
-    for i in range(52):
+    for i in range(46):
         Y_ = rk.spline(FEET[i % len(FEET)], 200)
         j_ = int(g_c.uniform(.30, .70)*200)
         v_ = Y_[j_]
@@ -1272,7 +1272,7 @@ def gill_hall():
     for i, (x, y) in enumerate(((-2.7, -1.2), (.6, -3.0), (3.1, 1.6), (-1.0, 3.1), (-3.2, 1.5), (2.7, -1.9))):          # the ones that can be picked stand among those that are part of the floor
         r.stand(f"pick-{i}", held("jungle bog beacon ing")[0], "a glowing cap ripe for picking", np.array([x, y, .02])+c, i*1.1, "an ingredient, free to whoever dares the hall")
     U_ = mesh.Mesh()
-    fungus.threads(U_, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 4, 11, 1.5)
+    fungus.threads(U_, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 3, 11, 1.5)
     fungus.twigs(U_, [(x+.5*math.cos(i*1.9), y+.5*math.sin(i*1.9), .02) for i, (x, y, *_) in enumerate(beds)], 9, 11, .85)
     TW = mesh.Mesh()
     gt_ = rk.rng(431)
