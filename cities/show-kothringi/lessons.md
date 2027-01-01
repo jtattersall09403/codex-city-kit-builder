@@ -20,3 +20,8 @@
 | 2027-01-01 | A carved figure stayed a mannequin in the dark | More triangles; a deeper fold | Hollows of the fine work darkened in the sheet itself, as candle soot does | `ko_sculpt.granite` |
 | 2027-01-01 | An edit during a build broke the build | Waiting | The build runs in a worktree of the last commit | `bench/full.sh` |
 | 2027-01-01 | One picture of one room took two minutes | More processes, until the memory ran out | A model is made when it is first asked for: 24 seconds | `site_.Made` |
+| 2027-01-01 | Walls read as smeared and torn in every room, in three readings | Half the depth; more corners to a stone | Sides of 50 degrees at most (a quarter of the painted depth), and no sliding of a picture whose joints are painted on it | `ko_base.skin` |
+| 2027-01-01 | Rock in the mine: first a smeared sheet, then a stack of boards | Relief of a rock scan; slabs laid in beds | Lengths of wall carved as solids with beds and joints (`lite/rock.carve`), five of them, bent to the gallery: half the triangles of the slabs | `ko_deep.rockface`, `rocky` |
+| 2027-01-01 | New pieces never showed in the rooms' pictures | Looking for a fault in the pieces | `rec.py` writes the rooms' records, `build.py` does not: both in every build | `bench/full.sh` |
+| 2027-01-01 | Small striped tabs on far walls | Blaming the relief | A stone in a wall looks outward with its head: its picture is laid by the face's own sides, not by x and y | `ko_base.chips` |
+| 2027-01-01 | Chimes hung at head height across the gallery | | The bar at 2.74 m, the longest tube .58: nothing under 1.9 m in a way | `under.gallery` |

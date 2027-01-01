@@ -10,8 +10,10 @@ For what the Kothringi dug: galleries, tombs, cairn halls, mines. It stands on `
 |---|---|
 | `arc(r, a0, a1, z0, z1)`, `line(points)` | the way a gallery follows: a bend, a spiral, a run |
 | `gallery(path, w, wall, holes, ...)` | a round-vaulted run in fieldstone, with ribs, or in raw rock (`mat=ROCK, ribs=False`). `holes` are windows, doors, niches and graves, `closed` or broken open; `fallen` is a stretch of vault that came down, with its heap |
+| `rockface(path, ...)` | the sides of a cut gallery as carved rock, bedded and jointed, bent to the way; lay it over `gallery(mat=ROCK)` and leave niches out with `keep` |
+| `rocky(f, s0, s1, rows)` | the same carved lengths on any face: a cavern, the cave behind a house. `inset` sets it back where furniture stands |
 | `shaft` | a round shaft with openings and a ledge |
-| `cavern(r, h, holes)` | a round hall under a rough roof, with beads in the rock and an eye for day; `cavefloor` is its floor, with a pool if wanted |
+| `cavern(r, h, holes)` | a round hall under a rough roof, its lower wall carved rock, with an eye for day; `cavefloor` is its floor, split into slabs with `slabs=1.35`, with a pool if wanted |
 | `joint(w, h)` | the broken edge where this stone meets an older wall. The older wall itself is held |
 | `claywall` | a wall of clay printed with palms, whole or broken through |
 
