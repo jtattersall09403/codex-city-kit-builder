@@ -192,9 +192,9 @@ def calm_bone(shape, px, seed=3, base=(176, 158, 124)):
     pore = ease(N(7, 90, 260, .2), 1.3, 2.2)*(.25+.75*eaten)
     z = .006*broad+.0032*mid+.0007*fine-.007*pit-.0025*pore-.010*crack+.0016*lip
     b = (np.array(base, 'f4')/255)**2.2
-    c = b*(1+.13*broad+.13*mid+.07*fine+.05*dust)[..., None]
-    c = mix(c, b*np.array([.50, .37, .24], 'f4'), .72*ease(-broad*.9-mid*.7+.35*fine, .25, 2.0))
-    c = mix(c, b*np.array([1.30, 1.32, 1.34], 'f4'), .5*ease(mid+.5*broad+.3*fine, .7, 2.2))
+    c = b*(1+.13*broad+.07*mid+.07*fine+.05*dust)[..., None]
+    c = mix(c, b*np.array([.50, .37, .24], 'f4'), .46*ease(-broad*.9-mid*.7+.35*fine, .25, 2.0))
+    c = mix(c, b*np.array([1.30, 1.32, 1.34], 'f4'), .30*ease(mid+.5*broad+.3*fine, .7, 2.2))
     c = c*(1-.78*crack-.66*pit-.42*pore-.14*lip)[..., None]
     return c, z, .17+.16*ease(mid-.4*fine, 0, 1.8)
 

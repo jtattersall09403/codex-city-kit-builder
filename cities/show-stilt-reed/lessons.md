@@ -32,3 +32,13 @@
 | A raft of small cards for reed at a yard's foot filled the heaviest squares | A tussock with a few stalks, and the game's reed rooted in it |
 | Shelves held as one piece with its goods could be neither emptied nor filled | `riverside.store` empty, goods rows at `store_levels` |
 | A held mat set at the water's own height showed only its flower | What floats lies 0.045 m over the water line |
+| A model over 6,000 triangles, or a sheet whose painter is not listed in `solved.json`, stopped the whole export with no word, and the old pictures were shown | Count the triangles and run the solved check before every round |
+| Hides stretched over a bumpy inside read as lumps of fat | Stretch them over the smoothed form, edges shared, and let `drape.seam` pull folds to each tie |
+| A cloth laid on a closed tube was drawn from its back | Close the cloth itself into a tube |
+| Teeth sunk in the jaw looked blunt, and a collar round each read as a block | Swell the jaw itself round the root and darken it there |
+| Noise stretched along one way made bone look like fur, in the tint as much as in the sheet | Noise as wide as it is long for broad bone, grain only on shafts |
+| Skins laid with the mean spacing of their points drew the picture out where the points were far apart | `beasts.skin(even=True)`: lengths measured on the blurred form |
+| A tint on a glowing sheet did nothing | Put the dark in the sheet, or a piece in front of it |
+| A rolled mat drawn as a spiral showed its backs | A solid end with the groove in colour |
+| A mat as a picture on a board read as printed | `bone.rushmat`: strands woven as shape, ends left ragged |
+| Supper on a table of separate boards was offered one narrow board | `d.lay` a top reserved over the boards, at the boards' highest point |
