@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, hand.py has recorded all inherited rooms and large pieces including drowned-steps-10. The new lake build is running from 51ea0bc7d. Next verify model costs, export both passes and redraw lake-table.
+In hand, draft/cost.json counts 1318 models and the new build includes 129 far models. kits/register.json records pieces and use. HullHouse and AleHouse pass. Next send HullHouse then AleHouse, redraw six rooms and the outside.
 
 ## For the lead
 

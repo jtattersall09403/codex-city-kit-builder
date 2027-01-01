@@ -749,7 +749,7 @@
   "obnd": [
    -281,
    -11,
-   -136,
+   -135,
    281,
    11,
    10
@@ -15515,6 +15515,18 @@
    206
   ]
  },
+ "ARGSrdHatchFrame": {
+  "model": "Argonia\\StiltReed\\ARGSrdHatchFrame.nif",
+  "sig": "STAT",
+  "obnd": [
+   -63,
+   -21,
+   -115,
+   63,
+   109,
+   4
+  ]
+ },
  "ARGSrdLakeTackle": {
   "model": "Argonia\\StiltReed\\ARGSrdLakeTackle.nif",
   "sig": "STAT",
@@ -15563,16 +15575,76 @@
    4
   ]
  },
- "ARGSrdDCraneHouseHanks": {
-  "model": "Argonia\\StiltReed\\ARGSrdDCraneHouseHanks.nif",
+ "ARGSrdDCraneHouseFan": {
+  "model": "Argonia\\StiltReed\\ARGSrdDCraneHouseFan.nif",
   "sig": "STAT",
   "obnd": [
-   -47,
+   -63,
+   -7,
+   -2,
+   63,
+   3,
+   27
+  ]
+ },
+ "ARGSrdDCraneHousePanel": {
+  "model": "Argonia\\StiltReed\\ARGSrdDCraneHousePanel.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -6,
+   -104,
+   45,
+   1,
+   15
+  ]
+ },
+ "ARGSrdDCraneHouseMat": {
+  "model": "Argonia\\StiltReed\\ARGSrdDCraneHouseMat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -71,
+   0,
+   39,
+   71,
+   5
+  ]
+ },
+ "ARGSrdDCraneHouseCords": {
+  "model": "Argonia\\StiltReed\\ARGSrdDCraneHouseCords.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
    -9,
-   -54,
-   47,
+   -60,
+   40,
    0,
    3
+  ]
+ },
+ "ARGSrdDCraneHouseCurtain": {
+  "model": "Argonia\\StiltReed\\ARGSrdDCraneHouseCurtain.nif",
+  "sig": "STAT",
+  "obnd": [
+   -71,
+   -5,
+   -95,
+   71,
+   6,
+   2
+  ]
+ },
+ "ARGSrdDCraneHouseTally": {
+  "model": "Argonia\\StiltReed\\ARGSrdDCraneHouseTally.nif",
+  "sig": "STAT",
+  "obnd": [
+   -31,
+   -17,
+   -17,
+   31,
+   1,
+   13
   ]
  },
  "ARGSrdDCraneHouseChart": {

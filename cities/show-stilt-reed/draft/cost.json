@@ -1475,6 +1475,47 @@
 ],
 "radius": 35.9
 },
+"ARGSrdDCraneHouseCords": {
+"triangles": 3620,
+"sheets": [
+"SrMetal",
+"SrReed",
+"SrWood"
+],
+"middle": [
+0.0,
+-4.2,
+-28.2
+],
+"radius": 50.8
+},
+"ARGSrdDCraneHouseCurtain": {
+"triangles": 3430,
+"sheets": [
+"SrFine",
+"SrMetal",
+"SrReed",
+"SrWood"
+],
+"middle": [
+0.0,
+0.8,
+-46.6
+],
+"radius": 85.3
+},
+"ARGSrdDCraneHouseFan": {
+"triangles": 1100,
+"sheets": [
+"SrWood"
+],
+"middle": [
+0.1,
+-2.1,
+12.5
+],
+"radius": 64.2
+},
 "ARGSrdDCraneHouseHanks": {
 "triangles": 5992,
 "sheets": [
@@ -1488,11 +1529,50 @@
 ],
 "radius": 54.3
 },
+"ARGSrdDCraneHouseMat": {
+"triangles": 3612,
+"sheets": [
+"SrYarn"
+],
+"middle": [
+-0.0,
+0.0,
+2.2
+],
+"radius": 80.2
+},
+"ARGSrdDCraneHousePanel": {
+"triangles": 2004,
+"sheets": [
+"SrReed",
+"SrWood"
+],
+"middle": [
+0.0,
+-2.4,
+-44.3
+],
+"radius": 73.5
+},
+"ARGSrdDCraneHouseTally": {
+"triangles": 1340,
+"sheets": [
+"SrGoods",
+"SrWood"
+],
+"middle": [
+0.0,
+-8.2,
+-2.2
+],
+"radius": 35.2
+},
 "ARGSrdDCraneHouseTools": {
-"triangles": 430,
+"triangles": 994,
 "sheets": [
 "SrBeast",
 "SrMetal",
+"SrReed",
 "SrWood"
 ],
 "middle": [
@@ -3346,10 +3426,11 @@
 "radius": 46.0
 },
 "ARGSrdDInkHouseTools": {
-"triangles": 430,
+"triangles": 994,
 "sheets": [
 "SrBeast",
 "SrMetal",
+"SrReed",
 "SrWood"
 ],
 "middle": [
@@ -3467,10 +3548,11 @@
 "radius": 48.2
 },
 "ARGSrdDPearlHouseTools": {
-"triangles": 430,
+"triangles": 994,
 "sheets": [
 "SrBeast",
 "SrMetal",
+"SrReed",
 "SrWood"
 ],
 "middle": [
@@ -3903,10 +3985,11 @@
 "radius": 46.1
 },
 "ARGSrdDReedHouseTools": {
-"triangles": 430,
+"triangles": 994,
 "sheets": [
 "SrBeast",
 "SrMetal",
+"SrReed",
 "SrWood"
 ],
 "middle": [
@@ -4816,10 +4899,11 @@
 "radius": 45.9
 },
 "ARGSrdDSailHouseTools": {
-"triangles": 430,
+"triangles": 994,
 "sheets": [
 "SrBeast",
 "SrMetal",
+"SrReed",
 "SrWood"
 ],
 "middle": [
@@ -4937,10 +5021,11 @@
 "radius": 46.4
 },
 "ARGSrdDSaltHouseTools": {
-"triangles": 430,
+"triangles": 994,
 "sheets": [
 "SrBeast",
 "SrMetal",
+"SrReed",
 "SrWood"
 ],
 "middle": [
@@ -6289,9 +6374,9 @@
 "middle": [
 -0.0,
 0.0,
--48.4
+-48.1
 ],
-"radius": 108.8
+"radius": 108.7
 },
 "ARGSrdDVaultHoistB": {
 "triangles": 3532,
@@ -6302,9 +6387,9 @@
 "middle": [
 0.2,
 0.0,
--43.1
+-42.9
 ],
-"radius": 131.0
+"radius": 130.9
 },
 "ARGSrdDVaultLampA": {
 "triangles": 3826,
@@ -7783,6 +7868,21 @@
 ],
 "radius": 119.7,
 "kind": "ware"
+},
+"ARGSrdHatchFrame": {
+"triangles": 5216,
+"sheets": [
+"SrDark",
+"SrReed",
+"SrWood"
+],
+"middle": [
+0.0,
+44.2,
+-55.7
+],
+"radius": 107.0,
+"kind": "room"
 },
 "ARGSrdHaulRope": {
 "triangles": 268,
@@ -9651,7 +9751,7 @@
 "middle": [
 0.1,
 0.0,
--63.1
+-62.8
 ],
 "radius": 289.7
 },
@@ -10241,9 +10341,9 @@
 "middle": [
 0.2,
 0.0,
--86.9
+-86.6
 ],
-"radius": 176.4,
+"radius": 176.3,
 "kind": "room"
 },
 "ARGSrdLakeTalk": {
