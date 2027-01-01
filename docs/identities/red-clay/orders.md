@@ -83,3 +83,14 @@ The session in Codex that finished Velothi takes this kit next. Everything older
 4. Furnish and dress every room and outdoor space completely, from `kits/core/furnish`.
 5. No kit is made for one place alone: each part in its general case, and `USE.md` and the register say who else can use it.
 6. Push an export as soon as the surfaces are in, then whenever a scene passes: the owner walks it in the explorer.
+
+## 1 January 2027, 18:45Z: PAUSE. Wrap up now and stop. This comes before every other order here
+
+The owner, today: "cleanly pause all the kits work for now (wrap up all current work on it and get it pushed cleanly then stop it)".
+
+1. Start no new round, build or reading. Finish the one cure or reading in your hands if it takes under ten minutes; else take it out.
+2. Bring every sub-branch and worktree of yours into `kits/id-<lane>`. Leave a tree that builds, with its checks run. Nothing is left only on your machine.
+3. Keep every reading you have (`closeup.py keep`), so that `studies.json` and `close/` say the latest score of each scene and room. What was changed after its last reading is listed in the handover as unread.
+4. Send to main what others can use and is tested (`tools/shared.py send`). Push an export of the tree as it stands if your last one is older than your last build.
+5. Write `docs/identities/<lane>/handover.md` whole, for somebody who starts cold: each scene and room with its latest score; what is left, worst first, with the cure you would try and what has failed; the commands. Bring your register rows, `USE.md` and `spent.json` up to date.
+6. Push all of it, comment `Paused at <time>` with the commit and the export on your pull request, stop your helpers, and end. Be done within 40 minutes. Take no older order up again, and start again only on a newer order from the lead.
