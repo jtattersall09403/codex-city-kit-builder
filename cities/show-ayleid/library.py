@@ -178,9 +178,13 @@ def outside():
 
     # Ferns root between wet courses on the low banks. Use the actual
     # facet height, between fallen ribs and clear of the path.
+    # Two silt pockets either side of the fallen rib. Leave room for the
+    # full arch of the fronds on both sides of the coping.
+    pockets={60:(1.30,-4.10),68:(1.76,-4.19),90:(2.02,-7.38),64:(3.81,-7.98)}
     for i in range(115):
         y = g.uniform(-15.6,-.65)
         x = L.trail(y)+(-1 if i%2 else 1)*g.uniform(1.7,7.78)
+        x,y=pockets.get(i,(x,y))
         side,out = L.passage(x,y)
         if abs(side)<2.45 and out> -1.9:
             continue
@@ -342,7 +346,7 @@ def inside():
     for i, (x, y, t) in enumerate(((-3.6, 25., -math.pi/2), (3.6, 25.4, math.pi/2))):
         h.thing(f"seat-{i}", "AyBench", W.bench, x, y, 0, t, role="seat", size=(1.6, .46, .44), why="a place for a court that never came", tried="held benches are timber", top=(1.4, .4, .44) if i else None)
     h.goods("seat-1", ["Skyrim.esm:0319E3", "Skyrim.esm:063B45"], "a cup and one garnet, set out for a guest", "offerings", "few")
-    h.put("AyRubble12", lambda: W.rubble(1.8, 20, 12, big=.7), 15.4, 14.6), h.put("AyRubble13", lambda: W.rubble(1.3, 12, 13, "AyDark", .6), 14.2, 10.)
+    h.put("AyRubble12", lambda: W.rubble(1.8, 20, 12, big=.7, offcuts=True), 15.4, 14.6), h.put("AyRubble13", lambda: W.rubble(1.3, 12, 13, "AyDark", .6, offcuts=True), 14.2, 10.)
     h.thing("block", "AyMasonBlock", D.mason_block, 11.4, 10.6, 0, .3, top=(1.1, .7, .8), size=(1.3, .85, .8), why="the block they are working: the drafted edge is half done", tried="held half-carved block is wood")
     h.goods("block", ["Journey to Baan Malur.esp:04EF1F", "Skyrim.esm:034CDD"], "a chisel, and the dust of the one who held it", "tools", "few")
     h.light((14.4, 12, 2.6), (.9, .95, 1.), 160, 7, "a crystal the masons work by"), h.put("AyClusterB", lambda: W.cluster(2, 1.2), 14.6, 12.6)

@@ -1142,6 +1142,26 @@ def test_broken_brow_stays_above_the_three_packs(kit):
     assert 0<m.count<5400
 
 
+def test_archive_reed_sprigs_bed_in_flared_stems(kit,monkeypatch):
+    import aisles_ay as aisle
+    import bloom_ay as bloom
+    paths=[]
+    bead=bloom.bead
+    def trace(m,path,r,*args,**kwargs):
+        paths.append((path,r))
+        return bead(m,path,r,*args,**kwargs)
+    monkeypatch.setattr(bloom,"bead",trace)
+    assert aisle.reed_panel().count<=6000
+    assert len(paths)==10
+    for i in (0,5):
+        stem,radius=paths[i]
+        for branch,r in paths[i+1:i+5]:
+            x,y,z=branch[0]
+            centre=[np.interp(z,stem[:,2],a) for a in stem.T[:2]]
+            # Entire root fits inside the hexagonal stem's inscribed circle.
+            assert np.linalg.norm([x,y]-np.array(centre))+r < radius*np.cos(np.pi/6)
+
+
 def test_archive_niche_inset_faces_reader(kit):
     import aisles_ay as aisle
     from stock import FLOOD
@@ -1592,6 +1612,41 @@ def test_weathering_keeps_theatre_collision(kit, seed):
             np.testing.assert_allclose(hull, old)
         assert model.count <= 6000
         assert all(np.isfinite(a).all() for part in model.merged().values() for a in part)
+
+
+def test_rough_ceiling_runs_across_turned_bays(kit, monkeypatch):
+    import halls
+    stock, _ = kit
+    monkeypatch.setattr(halls.Place, "PIECES", {})
+    room = halls.Halls("check").room(-1, 4, 2, 3, ceil="raw")
+    room.finish()
+    raw = [r for r in room.refs if r[0].startswith("AyCeilRaw")]
+    assert len(raw) == 6
+    assert len({r[-1] for r in raw}) > 1
+    for key, x, y, z, turn in raw:
+        piece = room.PIECES[key]
+        assert piece.count == 72 and piece.boxes == [[0, 0, .25, 3, 3, .5, 0]]
+        p, uv, _, normals = piece.merged()[stock.DARK]
+        c, t = np.cos(turn), np.sin(turn)
+        world = p[..., :2] @ [[c, t], [-t, c]] + [x, y]
+        offset = world/3.2 - uv
+        np.testing.assert_allclose(offset, np.broadcast_to(offset[0, 0].round(), offset.shape), atol=1e-6)
+        edge = (abs(p[..., :2]) == 1.5).any(axis=-1)
+        np.testing.assert_allclose(normals[edge, 2], -1.)
+
+
+def test_quarry_offcuts_keep_bearing_and_collision(kit):
+    stock, works = kit
+    for args in [(1.8, 20, 12, stock.WHITE, .7), (1.3, 12, 13, stock.DARK, .6)]:
+        intact = works.rubble(*args)
+        split = works.rubble(*args, offcuts=True)
+        np.testing.assert_array_equal(split.hulls, intact.hulls)
+        assert split.count < intact.count and set(split.parts) == {args[3]}
+        assert len(split.parts[args[3]]) == args[1]
+        for points, uv, _, normals in split.parts[args[3]]:
+            assert points[..., 2].min() < 0 < points[..., 2].max()
+            assert np.isfinite(uv).all()
+            assert ((points - points.mean((0, 1)))*normals).sum(2).min() > 0
 
 
 def test_spill_feet_and_peg_mounts(kit):

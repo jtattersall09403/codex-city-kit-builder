@@ -169,7 +169,18 @@ class Halls(Place):
             k = c["ceil"] or cn[g.choice(len(cn), p=cw)]
             if k != "none":
                 n = int(g.integers(3)) if k in ("broken", "raw") else 0
-                self.put(f"AyCeil{k.title()}{n}", lambda k=k, n=n: bays.ceiling(k, n), x, y, top, math.pi/2*int(g.integers(4)))
+                quarter = int(g.integers(4))
+                turn = math.pi/2*quarter
+                if k == "raw":
+                    # Only the texture is continuous across the uncut rock.
+                    # Reuse pieces a whole number of sheet repeats apart.
+                    tile = round(bays.TILE[bays.DARK]*1000)
+                    u, v = round(x*1000) % tile, round(y*1000) % tile
+                    frame = (u/1000, v/1000, turn)
+                    self.put(f"AyCeilRaw{n}Q{quarter}U{u}V{v}",
+                             lambda n=n, frame=frame: bays.ceiling("raw", n, frame=frame), x, y, top, turn)
+                else:
+                    self.put(f"AyCeil{k.title()}{n}", lambda k=k, n=n: bays.ceiling(k, n), x, y, top, turn)
             for s, (dx, dy) in SIDES.items():
                 o = (i+dx, j+dy, f)
                 ex, ey, t = x+dx*B/2, y+dy*B/2, TURN[s]

@@ -411,7 +411,7 @@ class m_cover:
         return f
 
 
-def block(m, at, g, s=.4, mat=WHITE, col=.9, solid=False, *, bed=None):
+def block(m, at, g, s=.4, mat=WHITE, col=.9, solid=False, *, bed=None, fracture=None):
     """A fallen dressed block, its corners knocked off, lying as it fell."""
     w, d, h = s*g.uniform(.8, 1.5), s*g.uniform(.6, 1.), s*g.uniform(.5, .9)
     X = np.array([(i, j, k) for k in (-.5, .5) for i, j in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))])*(w, d, h)*g.uniform(.86, 1.06, (8, 3))
@@ -423,6 +423,13 @@ def block(m, at, g, s=.4, mat=WHITE, col=.9, solid=False, *, bed=None):
     if bed is not None:
         # Keep the tumbled crown and footprint, extending the foot into its bed.
         X[:4, 2] = np.minimum(X[:4, 2], bed-.04*s)
+    if solid:
+        m.hull(X)
+    if fracture is not None:
+        # Consume the six original face tints so the next block and its
+        # collision land exactly as before, regardless of the fracture.
+        _spall(m, X, mat, col*g.uniform(.85, 1.06, 6).mean(), fracture)
+        return
     for q in ((3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
         P = X[list(q)]
         n = unit(np.cross(P[1]-P[0], P[2]-P[0]))
@@ -432,8 +439,30 @@ def block(m, at, g, s=.4, mat=WHITE, col=.9, solid=False, *, bed=None):
         for i in range(4):
             j = (i+1) % 4
             m.quad(mat, P[i], P[j], I[j], I[i], None, col*.95)
-    if solid:
-        m.hull(X)
+
+
+def _spall(m, corners, mat, col, g):
+    """Split a quarry offcut along its shoulders, keeping a buried foot."""
+    from scipy.spatial import ConvexHull
+    foot, head = corners[:4], corners[4:]
+    shoulder = foot + (head-foot)*g.uniform(.32, .94, (4, 1))
+    # A single heavy blow takes one corner down to the shoulder.
+    head = head + (head.mean(0)-head)*g.uniform(.08, .48, (4, 1))
+    head[g.integers(4)] = shoulder.mean(0)
+    points = []
+    for ring in (foot, shoulder, head):
+        cuts = g.uniform(.045, .42, (4, 1))
+        for step in (-1, 1):
+            points.extend(ring + (np.roll(ring, step, axis=0)-ring)*cuts)
+    hull = ConvexHull(points)
+    faces = hull.points[hull.simplices]
+    normals = hull.equations[:, :3]
+    inside = (np.cross(faces[:, 1]-faces[:, 0], faces[:, 2]-faces[:, 0])*normals).sum(1) < 0
+    faces[inside] = faces[inside, ::-1]
+    axes = (abs(normals).argmax(1)[:, None] + [1, 2]) % 3
+    uv = np.take_along_axis(faces, axes[:, None, :], axis=2)/TILE[mat]
+    height = np.clip(faces[..., 2]/corners[:, 2].max(), 0., 1.)
+    m.tris(mat, faces, uv, col*(.61+.39*height[..., None])*np.ones_like(faces))
 
 
 def strip(kind="mid", both=False):
@@ -503,7 +532,7 @@ def floor(kind="slab", seed=0):
     return m
 
 
-def ceiling(kind="coffer", seed=0):
+def ceiling(kind="coffer", seed=0, *, frame=(0., 0., 0.)):
     """A ceiling bay, its under face at z = 0: coffer (a well turned upside down), plain, broken (to the earth, with roots), open (a way for the day)."""
     m, g = Mesh(), rng(f"ceil{kind}{seed}")
     s, k = B/2, TILE[TRIM]
@@ -549,10 +578,13 @@ def ceiling(kind="coffer", seed=0):
         n = 7
         X = np.linspace(-s, s, n)
         E = np.array([[(x, y, -(1-max(abs(x), abs(y))/s)**.5*g.uniform(.05, .32)) for y in X] for x in X])
-        m.grid(DARK, E, E[..., :2]/3.2+seed*.3, .62, True, back=True)
-        if m.parts[DARK][-1][3][..., 2].mean() > 0:
-            x = m.parts[DARK].pop()
-            m._put(DARK, *[u[:, ::-1] for u in x[:3]], -x[3][:, ::-1])
+        u, v, turn = frame
+        c, t = math.cos(turn), math.sin(turn)
+        uv = (E[..., :2] @ [[c, t], [-t, c]] + [u, v])/TILE[DARK]
+        m.grid(DARK, E, uv, .62)
+        # Adjacent bays have independent relief. Meet with a common normal.
+        points, _, _, normals = m.parts[DARK][-1]
+        normals[(abs(points[..., :2]) == s).any(axis=-1)] = (0., 0., -1.)
     m.quad(TRIM, (-s, s, 0), (s, s, 0), (s, -s, 0), (-s, -s, 0), [(0, .01), (.75, .01), (.75, .12), (0, .12)], .8) if kind == "plain" else None
     if kind == "coffer":
         lv = [(s, 0.), (1.22, 0.), (1.22, .16), (.84, .16), (.84, .32), (.46, .32), (.46, .46), (.0, .46)]

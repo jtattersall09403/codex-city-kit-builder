@@ -1601,6 +1601,7 @@ def fractured_lip(hand,seed=103):
     """Chipped stone beneath the torn crown. Vary gaps along the sloping seam."""
     import roots_ay as roots
     from stock import FLOOD
+    from lite.mesh import planar
     m=Mesh()
     g=bays.rng(f"split lip {hand} {seed}")
     cover=bays.m_cover(m)
@@ -1623,37 +1624,40 @@ def fractured_lip(hand,seed=103):
         jag(m,FLOOD,edge,side,g,.123,.68)
         for k in range(len(q)):
             b=(k+1)%len(q)
-            bays.toward(m,FLOOD,[inner[k],inner[b],edge[b],edge[k]],p+2*q[k],g.uniform(.46,.86))
+            shade=g.uniform(.46,.86)
+            for tri in ((inner[k],inner[b],edge[b]),(edge[b],edge[k],inner[k])):
+                m.tris(FLOOD,tri[::hand],planar(tri[::hand],FLOOD),shade)
         # The outer beds peel up over the roll in uneven flights. Each
         # shares a buried heel with the rib, even where its cap is gone.
         chip=bays.rng(f"torn beds {hand} {j}")
         rise=(.31,.95,.41,.23,.57,.98,.73,.27) if hand==1 else (.24,.13,.92,.64,.22,.33,.27,.98)
         lift=rise[j]
-        rake=chip.uniform(-.52,.52)
+        rake=chip.uniform(-.21,.21)
+        # Parallel bedding planes keep a full section even where the
+        # fracture rises steeply. Clip the nose before breaking its face.
+        across=unit(along+rake*n)
+        normal=unit(n-rake*along)
         for layer in range(5):
             f=layer/4
-            heel=axis+(.085+.13*f)*n+.04*side
-            reach=(.36+.43*lift)*chip.uniform(.65,1.06)
             height=.08+f*(.29+lift*.67)
+            reach=(.36+.43*lift)*chip.uniform(.65,1.06)
             half=chip.uniform(.25,.49)*(1.-.14*f)
             thick=chip.uniform(.076,.125)
-            # Clipped corners leave a broad lit plane and a thin shadow
-            # between beds. The break cuts diagonally through each nose.
-            profile=((-1,-.6),(-.78,1),(.67,1),(1,.42),(.85,-1),(-.62,-1))
-            root=[]
-            tip=[]
-            shear=chip.uniform(-.31,.31)
-            for u,v in profile:
-                root.append(heel+.89*half*u*along+thick*v*n)
-                tip.append(axis+(reach+shear*u*.54+chip.uniform(-.06,.06))*side
-                           +(rake*height*.81+u*half*chip.uniform(.74,1.))*along
-                           +(height+thick*v+u*half*rake)*n)
-            mid=(np.mean(root,0)+np.mean(tip,0))*.5
-            for k in range(len(profile)):
-                face=[root[k-1],root[k],tip[k],tip[k-1]]
-                bays.toward(m,FLOOD,face,2*np.mean(face,0)-mid,chip.uniform(.53,.94))
-            jag(m,FLOOD,tip,side,chip,.12,.75)
-            jag(m,FLOOD,root,-side,chip,.026,.55)
+            heel=axis+(.08+.34*height)*n-.065*side
+            nose=axis+height*n+reach*side+rake*height*along
+            profile=((-1,-.54),(-.78,1),(.67,1),(1,.42),(.85,-1),(-.62,-1))
+            offsets=np.array([half*u*across+thick*v*normal for u,v in profile[::-hand]])
+            shear=chip.uniform(-.22,.22)
+            root=heel+offsets
+            shoulder=nose+offsets+((offsets@across)*shear)[:,None]*side
+            tip=nose+.057*side+.76*(shoulder-nose)+chip.uniform(-.014,.014,(6,1))*side
+            for front,back in ((root,shoulder),(shoulder,tip)):
+                for k in range(len(profile)):
+                    shade=chip.uniform(.58,.93)
+                    for tri in ((front[k-1],front[k],back[k]),(back[k],back[k-1],front[k-1])):
+                        m.tris(FLOOD,tri,planar(tri,FLOOD),shade)
+            jag(m,FLOOD,tip,side,chip,.033,.75)
+            m.poly(FLOOD,root[::-1],col=.55)
         if j%3==1:
             continue
         # Narrow woody runners lodge along the projecting spalls.

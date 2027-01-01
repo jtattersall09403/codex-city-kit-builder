@@ -1060,7 +1060,12 @@ def reed_panel():
             base=np.array([.04*hand,.044,.53+.32*j])
             tip=np.array([(1.08-.049*j*j)*hand,.049,1.44+.293*j])
             p=base+np.stack([(tip[0]-base[0])*np.sin(t*math.pi/2)**1.6,.02*t,(tip[2]-base[2])*t],1)
-            B.bead(m,p,.029,BRONZE.mat,n=6,taper=1.-.66*t)
+            # Trim each sprig back to the flared stem. Bury the open ring
+            # on its centreline without moving the outer leaves.
+            stem_x=np.interp(p[:,2],path[:,2],path[:,0])
+            start=np.argmin(abs(p[:,0]-stem_x))
+            p[start,:2]=stem_x[start],np.interp(p[start,2],path[:,2],path[:,1])
+            B.bead(m,p[start:],.029,BRONZE.mat,n=6,taper=1.-.66*t[start:])
             for n in (6,9):
                 at=p[n]
                 B.folio(m,at,at+[.31*hand,.012,.041],(0,1,0),.07,.048,.022,WHITE,n=6)

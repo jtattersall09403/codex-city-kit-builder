@@ -1433,13 +1433,14 @@ def stage_bay(kind="grate", seed=0):
 bays_B = 3.
 
 
-def rubble(r=1.8, n=14, seed=0, mat=WHITE, big=.55):
+def rubble(r=1.8, n=14, seed=0, mat=WHITE, big=.55, *, offcuts=False):
     """A spill of fallen blocks, the large ones in the middle."""
     m, g = Mesh(), rng(f"rubble{seed}")
+    fracture = rng(f"offcuts{seed}") if offcuts else None
     for i in range(n):
         a, q = g.uniform(0, math.tau), r*math.sqrt(g.uniform(0, 1))
         s = big*g.uniform(.4, 1.)*(1.1-.6*q/r)
-        block(m, (q*math.cos(a), q*math.sin(a), .25*(1-q/r)*g.uniform(0, 1)), g, s, mat, g.uniform(.75, .95), solid=s > .3, bed=0.)
+        block(m, (q*math.cos(a), q*math.sin(a), .25*(1-q/r)*g.uniform(0, 1)), g, s, mat, g.uniform(.75, .95), solid=s > .3, bed=0., fracture=fracture)
     return m
 
 

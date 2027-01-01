@@ -93,6 +93,7 @@ Each new reading replaces the previous result in the table above. Each space mus
 | Space | Clear views | Lowest score | Revisit |
 | --- | ---: | ---: | --- |
 | [BathHalls](studies/own/BathHalls.json) | 16 / 22 | 87 | high on the eye, rolled silver, the arched dive, the cold bath, the sluice, worked silver |
+| [BookTunnels](studies/own/BookTunnels.json) | 16 / 18 | 92 | the half cut hall, the reading stand |
 | [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
 | [SculptorsCourt](studies/own/SculptorsCourt.json) | 26 / 26 | 95 | Clear |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
