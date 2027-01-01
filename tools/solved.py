@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIST = json.loads((ROOT / 'kits/core/solved.json').read_text())
 OWED = ROOT / 'kits/core/solved_owed.json'
 ROWS = {r: k for k, v in LIST['materials'].items() for r in v['rows']}
+OLD = 'blackwood', 'arnesian', 'thornmarsh'          # the finished cities' kits, which a show may borrow from and does not answer for
 LOOKED = '/research/', '/tests/'
 STANDING = {'dressing', 'shared-pieces', 'coldbrine', 'marshgate', 'water', 'show-water', *(json.loads(OWED.read_text()) if OWED.is_file() else {})}          # made before 1 January 2027: they stay as they are
 
@@ -132,7 +133,12 @@ def folders(city, ref=None):
     d, reg = f'cities/{city}', ROOT / 'kits/register.json'
     said = git('show', f'{ref}:kits/register.json') if ref else reg.read_text(encoding='utf-8') if reg.is_file() else ''
     rows = [[f.rstrip('/') for f in k.get('folders', ())] for k in json.loads(said or '{}').get('kits', ())]
-    return [d, *sorted({f for r in rows if d in r for f in r if f.startswith('kits/') and not f.startswith('kits/core')})]
+    named = {f for r in rows if d in r for f in r if f.startswith('kits/') and not f.startswith('kits/core')}
+    held = {q.split('/')[1] for q in (git('ls-tree', '-r', '--name-only', ref, 'kits').splitlines() if ref else [f'kits/{p.name}/' for p in (ROOT / 'kits').glob('*') if p.is_dir()]) if q.count('/')}-{'core', 'materials', *(OLD if city.startswith('show-') else ())}
+    code = git('grep', '-h', '-E', 'kits|sys.path', ref, '--', d) if ref else '\n'.join(p.read_text(encoding='utf-8') for p in (ROOT / d).glob('*.py')) if (ROOT / d).is_dir() else ''
+    if city.startswith('show-'):          # a show answers for every kit folder its code names, whether the register's row does or not
+        named |= {f'kits/{k}' for k in held if re.search(rf'[\'"/]{re.escape(k)}[\'"/]', code)}
+    return [d, *sorted(named)]
 
 
 def files(city, ref=None):
