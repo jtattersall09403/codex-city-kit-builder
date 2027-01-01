@@ -199,7 +199,7 @@ def boat(l, b, d, *a, **k):
     """`works.boat` with its bottom boards laid, so that no water shows in it: a floor a hand over the keel."""
     from lite import cover, works
     m = works.boat(l, b, d, *a, **k); cover.boards(m, (-l*.34, -b*.30), (1, 0), (0, 1), l*.68, b*.60, .345, W, wide=.19, thick=.03, col=.62, over=.0); X = np.linspace(-.47, .47, 13); w_ = lambda t: b*.44*(1-abs(2*t)**2.6)
-    for p, q in zip(X, X[1:]): m.quad('iwwood', (p*l, -w_(p), .335), (q*l, -w_(q), .335), (q*l, w_(q), .335), (p*l, w_(p), .335), [(p*l/2, W.v('board1', 0)), (q*l/2, W.v('board1', 0)), (q*l/2, W.v('board1', 1)), (p*l/2, W.v('board1', 1))], .42)          # and the bilge beside them closed to the planking
+    for p, q in zip(X, X[1:]): m.quad('iwearth', (p*l, -w_(p), .335), (q*l, -w_(q), .335), (q*l, w_(q), .335), (p*l, w_(p), .335), None, .30)          # and beside them the silt of the bilge, up to the planking
     return m
 
 
