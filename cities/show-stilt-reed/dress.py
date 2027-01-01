@@ -126,7 +126,7 @@ def WeirHouse(r):
 
 def PostHouse(r):
     d = D(r, weir.POST)
-    d("MatFloor", lambda: lodge.rug(1.75, 1.15, 9), (-.30, -.72, 0), .10, "a rug for cold feet")
+    d("MatFloor", lambda: lodge.rug(1.75, 1.15, 9), (-.18, -.34, 0), .10, "a rug for cold feet")
     d.over("Bag", lambda: hang.netbag(.15, .42, .7, 3), 1.05, 1.1, 2.15, 0, .1, "a bag of floats")
     d("TrapsB", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.56, .52)[k], (.17, .20)[k], k+4), ((0, .02)[k], (0, -.42)[k], 0)) for k in range(2)]), (1.48, 1.30, 0), 0, "two eel creels")
     d("Fish", lambda: hang.line(1.05, "fish", 5, 3, False, .10), (1.10, 1.96, 2.12), 0, "a string of fish")

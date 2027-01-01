@@ -425,7 +425,7 @@ def mossnest(r=.37, h=.24, seed=0):
     F = lambda x, y: h*(.70+.34*(math.hypot(x, y)/r)**2.5)+.020*math.sin(13*x+p[0])*math.cos(11*y+p[1])+.012*math.sin(29*x+p[2])*math.sin(27*y+p[3])
     A, Q = np.linspace(0, math.tau, 27), np.linspace(0, .97, 8)
     G = np.array([[V(q*r*math.cos(a), q*r*math.sin(a), F(q*r*math.cos(a), q*r*math.sin(a))) for a in A] for q in Q])
-    m.grid(REED.mat, G, np.stack([G[..., 0]*.6, float(np.mean([REED.v("bark", .1), REED.v("bark", .9)]))+G[..., 1]*.06], -1), np.array([.17, .18, .08])*np.ones(3), True, flip=True)
+    m.grid(REED.mat, G, np.stack([G[..., 0]*.6, float(np.mean([REED.v("bark", .1), REED.v("bark", .9)]))+G[..., 1]*.06], -1), np.array([.24, .26, .11])*np.ones(3), True, flip=True)
     v = [float(REED.v("bark", t)) for t in (.3, .5)]
     for i in range(560):          # threads of it, arched, each lying over others
         a, q = g.uniform(0, 6.3), r*.97*math.sqrt(g.random())
@@ -435,7 +435,7 @@ def mossnest(r=.37, h=.24, seed=0):
         o = V(x, y, F(x, y))
         mid, end = o+e*L*.5+Z*g.uniform(.008, .030), o+e*L
         end[2] = F(*(end[:2]*min(1, .96*r/max(np.hypot(*end[:2]), 1e-6))))+g.uniform(-.004, .012)
-        c = np.array([(.50, .52, .20), (.36, .40, .16), (.66, .60, .30), (.28, .32, .13), (.56, .42, .22)][int(g.integers(5))])*g.uniform(.65, 1.25)
+        c = np.array([(.50, .52, .20), (.36, .40, .16), (.66, .60, .30), (.28, .32, .13), (.56, .42, .22)][int(g.integers(5))])*g.uniform(1.0, 1.75)
         m.tris(REED.mat, [o-s, o+s, mid+s, o-s, mid+s, mid-s, mid-s, mid+s, end], [(0, v[0]), (0, v[1]), (.03, v[1]), (0, v[0]), (.03, v[1]), (.03, v[0]), (.03, v[0]), (.03, v[1]), (.06, v[0])], np.array([c*.55]*2+[c]+[c*.55]+[c]*2+[c]*2+[c*1.15]), np.array([Z]*9))
     L = 11          # shells on their cord along its front
     for i in range(L):

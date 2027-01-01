@@ -21,34 +21,34 @@ class Chart:
     ink: tuple = (52, 36, 26)
     red: tuple = (134, 48, 34)
     land: float = .40             # share of it that is land
-    splint: tuple = (200, 160, 106)
+    splint: tuple = (198, 170, 124)
     seed: int = 5
 
 
 TALL = .70                        # the share of the sheet, from its top, that the chart takes
-BAND, LOW = .276, .988            # under it: a band of broad wicker that runs round the sheet, its height and where its foot is, in metres from the top
+BAND, LOW = .268, .988            # under it: a band of broad wicker that runs round the sheet, its height and where its foot is, in metres from the top
 
 
 def wicker(look, n, N):
-    """Colour and height of splints over and under, .125 m long and .017 deep, each course half a splint on from the last, two thin withies standing where they go under. Repeats along x and up each BAND."""
+    """Colour and height of splints over and under, .167 m long and .022 deep, each course half a splint on from the last, two thin withies standing where they go under. Repeats along x and up each BAND."""
     y, x = (np.mgrid[0:n, 0:n]+.5)/n
-    long, deep = 1/8, BAND/16
+    long, deep = 1/6, BAND/12
     row = np.floor((LOW-y)/deep).astype(int)
     v = (LOW-y)/deep-row
     s = x/long+.5*(row % 2)
-    k = np.floor(s).astype(int) % 8
+    k = np.floor(s).astype(int) % 6
     u = s-np.floor(s)
     g = np.random.default_rng(look.seed+40)
-    T = g.normal(0, 1, (16, 8, 2))[row % 16, k]
+    T = g.normal(0, 1, (12, 6, 2))[row % 12, k]
     over = np.clip(np.minimum(u, 1-u)/.24, 0, 1)
     body = ease(np.minimum(v, 1-v), .02, .16)
     bow = np.sqrt(np.clip(1-(2*v-1)**2*.75, 0, 1))
     stake = np.maximum(np.exp(-((u-.045)/.022)**4), np.exp(-((u-.955)/.022)**4))
     grain = N(31, 90, 420, .5)*.5+.5*np.sin(((LOW-y)/deep*7+.5*N(32, 2, 30))*math.tau)*.35
-    tone = 1+.15*T[..., 0]+.16*grain
+    tone = 1+.19*T[..., 0]+.16*grain
     C = np.broadcast_to(lin(look.splint), (n, n, 3))*(tone*(.40+.60*over**.7)*(.16+.84*body)*(.55+.45*bow))[..., None]
-    C = mix(C, lin((150, 112, 66)), .30*ease(T[..., 1]+.5*N(33, 2, 20), .6, 1.9))
-    C = mix(C, lin((216, 180, 124))*(.30+.62*body+.08*grain)[..., None], .85*stake)
+    C = mix(C, lin((146, 116, 76)), .30*ease(T[..., 1]+.5*N(33, 2, 20), .6, 1.9))
+    C = mix(C, lin((206, 180, 134))*(.30+.62*body+.08*grain)[..., None], .85*stake)
     C = C*(1+.06*N(34, 2, 9, 1.2)-.22*ease(N(35, 2, 30, 1.2), 1.1, 2.2))[..., None]
     return C, .0042*over*body*bow+.0036*stake+.0002*grain
 

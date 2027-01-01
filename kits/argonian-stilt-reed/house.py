@@ -124,7 +124,7 @@ def wicker(m, a, b, z0, high, col=1., seed=0):
         f, c = R.random(), np.asarray(col, float)*R.uniform(.90, 1.04)
         for j in range(k):
             lo, hi = z0+chart.BAND*j, z0+min(high, chart.BAND*(j+1))
-            P = [V(*(a+u*L*s), z) for s, z in ((i/n, lo), ((i+1)/n, lo), ((i+1)/n, hi), (i/n, hi))]
+            P = [V(*(a+u*L*s), z) for s, z in ((i/n, lo), (min(1, (i+1)/n+.003), lo), (min(1, (i+1)/n+.003), hi), (i/n, hi))]
             v0, v1 = 1-chart.LOW+.0005, 1-chart.LOW+(hi-lo)
             q = [(f, v0), (f+L/n, v0), (f+L/n, v1), (f, v1)]
             m.quad("SrChart", *P, q, c)
