@@ -231,7 +231,62 @@
    "fixture": "the window"
   }
  ],
- "fires": [],
+ "fires": [
+  {
+   "id": "lower-1",
+   "kind": "candle",
+   "at": [
+    -0.6639999999999999,
+    1.228,
+    1.7635384615384613
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    -0.6639999999999999,
+    1.228,
+    1.2735384615384613
+   ]
+  },
+  {
+   "id": "lower-2",
+   "kind": "candle",
+   "at": [
+    -0.76,
+    1.26,
+    1.820076923076923
+   ],
+   "light": false,
+   "fixture": "built in"
+  },
+  {
+   "id": "upper-1",
+   "kind": "candle",
+   "at": [
+    0.066,
+    -1.256,
+    4.283538461538462
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    0.066,
+    -1.256,
+    3.7935384615384615
+   ]
+  },
+  {
+   "id": "upper-2",
+   "kind": "candle",
+   "at": [
+    -0.030000000000000002,
+    -1.224,
+    4.340076923076923
+   ],
+   "light": false,
+   "fixture": "built in"
+  }
+ ],
  "plants": [],
  "checks": {},
  "views": {
@@ -344,7 +399,22 @@
    "what": "SaltHouse: InSaltHouse"
   },
   {
-   "id": "stilt-reed/a175d644d7f7ca3b",
+   "id": "stilt-reed/523c17425c1c5c33",
+   "mesh": "ARGSrdPlatesSaltHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SaltHouse",
+   "what": "SaltHouse: PlatesSaltHouse"
+  },
+  {
+   "id": "stilt-reed/df83f6a1f80dbd51",
    "mesh": "ARGSrdLeafLake",
    "type": "DOOR",
    "slot": "lake/SaltHouse",
@@ -359,7 +429,7 @@
    "what": "SaltHouse: the leaf of lake/SaltHouse"
   },
   {
-   "id": "stilt-reed/973301b97ddfde10",
+   "id": "stilt-reed/18ae8469c77cd904",
    "mesh": "ARGSrdLakeTread",
    "type": "STAT",
    "slot": null,
@@ -374,7 +444,7 @@
    "what": "SaltHouse: LakeTread"
   },
   {
-   "id": "stilt-reed/19e33d94f6c03a6b",
+   "id": "stilt-reed/4280276e93c540ef",
    "mesh": "ARGSrdLakeBar0",
    "type": "STAT",
    "slot": null,
@@ -389,7 +459,37 @@
    "what": "SaltHouse: counter"
   },
   {
-   "id": "stilt-reed/faad5237ba586c00",
+   "id": "stilt-reed/19188333edb88070",
+   "mesh": "ARGSrdDSaltHouseLower",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.71,
+    1.242,
+    2.38
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SaltHouse",
+   "what": "SaltHouse: a lamp 1"
+  },
+  {
+   "id": "stilt-reed/a1170cbeb9c63289",
+   "mesh": "ARGSrdDSaltHouseUpper",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    -1.242,
+    4.98
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SaltHouse",
+   "what": "SaltHouse: a lamp 2"
+  },
+  {
+   "id": "stilt-reed/a4ca62613689b918",
    "mesh": "ARGSrdDSaltHouseMat",
    "type": "STAT",
    "slot": null,
@@ -401,10 +501,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SaltHouse",
-   "what": "SaltHouse: mat 1"
+   "what": "SaltHouse: mat 3"
   },
   {
-   "id": "stilt-reed/8ce480c4fa29cb83",
+   "id": "stilt-reed/df87dfcc09119e0b",
    "mesh": "ARGSrdDSaltHouseChart",
    "type": "STAT",
    "slot": null,
@@ -416,10 +516,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SaltHouse",
-   "what": "SaltHouse: chart 2"
+   "what": "SaltHouse: chart 4"
   },
   {
-   "id": "stilt-reed/a0504012e7fffe0c",
+   "id": "stilt-reed/8b2d15304566cd82",
    "mesh": "ARGSrdDSaltHouseTools",
    "type": "STAT",
    "slot": null,
@@ -431,10 +531,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SaltHouse",
-   "what": "SaltHouse: tools 3"
+   "what": "SaltHouse: tools 5"
   },
   {
-   "id": "stilt-reed/a7813b17f1c0e01a",
+   "id": "stilt-reed/1e9984cbb8a45d73",
    "mesh": "ARGSrdDSaltHouseCurtain",
    "type": "STAT",
    "slot": null,
@@ -446,10 +546,10 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/SaltHouse",
-   "what": "SaltHouse: curtain 4"
+   "what": "SaltHouse: curtain 6"
   },
   {
-   "id": "stilt-reed/b3d5d4eff1cef0c0",
+   "id": "stilt-reed/7649a5cec1523402",
    "mesh": "ARGSrdDSaltHouseMatTop",
    "type": "STAT",
    "slot": null,
@@ -461,10 +561,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SaltHouse",
-   "what": "SaltHouse: mattop 5"
+   "what": "SaltHouse: mattop 7"
   },
   {
-   "id": "stilt-reed/e6ea37cdb8843fa2",
+   "id": "stilt-reed/851ce1e7e18b0a12",
    "mesh": "ARGSrdDSaltHouseShelf",
    "type": "STAT",
    "slot": null,
@@ -476,10 +576,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SaltHouse",
-   "what": "SaltHouse: shelf 6"
+   "what": "SaltHouse: shelf 8"
   },
   {
-   "id": "stilt-reed/41a759e380901bde",
+   "id": "stilt-reed/d4bb369738593735",
    "mesh": "ARGSrdDSaltHouseHanks",
    "type": "STAT",
    "slot": null,
@@ -491,7 +591,7 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SaltHouse",
-   "what": "SaltHouse: hanks 7"
+   "what": "SaltHouse: hanks 9"
   }
  ]
 }

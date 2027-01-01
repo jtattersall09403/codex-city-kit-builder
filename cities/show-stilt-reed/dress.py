@@ -845,7 +845,7 @@ def HullHouse(r):
     d("MatB", lambda: galley.runner(1.8, .75, 12), (-.6, -.95, 0), .04, "a mat")
     d("Cask", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), (2.47, -1.53, 0), .4, "salt fish, behind the post")
     d("CoilA", lambda: hang.coil(.33, 7, .027), (-1.66, -1.52, 0), 0, "hauling cable, by the chest")
-    d("CoilT", lambda: hang.coil(.19, 5, .016, 7), (-.42, .02, .76), 0, "the line that is being spliced")
+    d("CoilT", lambda: hang.coil(.19, 5, .016, 7), (-1.12, -.005, .76), 0, "the line that is being spliced")
     d("CoilU", lambda: hang.coil(.24, 4, .022, 8), (-.62, -.02, 0), 0, "cable under the table")
     d("Hanks", lambda: base.many([lambda m, k=k: fittings.rope_hank(m, (.30*k, 0, 0), .10, .46-.05*k, 3, .013, .62-.1*k, k) for k in range(2)]+[lambda m, k=k: works.pole(m, (.30*k, -.03, .015), (.30*k, .34, -.02), .016, DARK, sides=6, col=.8) for k in range(2)]), (.55, -1.97, 1.62), S, "small stuff, made up")
 

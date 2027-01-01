@@ -4,14 +4,18 @@
   "harbour-yard-two-harbours-2.jpg",
   "harbour-yard-two-harbours-3.jpg",
   "harbour-yard-two-harbours-4.jpg",
-  "harbour-yard-two-harbours-5.jpg"
+  "harbour-yard-two-harbours-5.jpg",
+  "harbour-left.jpg",
+  "harbour-right.jpg"
  ],
  "renders_sha": [
   "3890c617a4d3f4e61e90003b9c627ba6e94b48937a71d59eadeef6b663ba7503",
   "0c6431e3f967640946c9db96fbb3aca7fc2847cd86845be3c25430902f59cfe5",
   "1f4e17241b8c0e9fd9e9c784e522236a65a9b726cc25eb3da988231d4809c9ca",
   "19bdbc1b0ad3fb5676506cb3144bc6eecea41e8957a0136deabcec093dd224ae",
-  "00a9b32d026d26de5381bd35b6e691129bc5501fbe7fded225c8a29135e7ae75"
+  "00a9b32d026d26de5381bd35b6e691129bc5501fbe7fded225c8a29135e7ae75",
+  "1d854756f20b9121681c8283137b61f2200cde99051914eb85087dd910cf9251",
+  "e5abc5278090dc61fc9bdd03d25a5e4cb58fe2306911e6e551440c3455082e04"
  ],
  "levels": [
   {
@@ -38,6 +42,16 @@
    "render": 5,
    "score": 95,
    "says": "The shelter shows staggered seams, broken ends, ribs following the hull and individual wraps around braced posts. Gaps and repairs break up the screen. The ground around the spaced smithing stations shows little wear. Game stations judged for placement only."
+  },
+  {
+   "render": 6,
+   "score": 97,
+   "says": "The stepped arches and recessed doorways have distinct stone dressings, hardware, hanging lights and loads. The thatch, blinds and laundry add another layer. Slight repetition among the little wall ferns."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "The rigging, strapped poles, drying catch and plank seams read even across the inlet. The net is very fine against the trees, and the bare bank has little ground litter."
   }
  ],
  "squares": [
@@ -480,7 +494,181 @@
    "shows": "Open dirt with grass and pillar foot",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Layered thatch above braced timber staging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Thatched house with bright slatted windows and washing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Canopy edge and lamp on projecting arm under trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Tree crowns against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Barrels, cart and lamps below fabric awning by quay gap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Stacked crates and painted jars under brick arches by steps",
+   "wrong": [],
+   "small": [
+    "Similar little fern tufts recur over the openings."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Shut plank door behind barrels beside root bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Tree trunks and channel bend",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Boat nose beside quay ring and stone arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Reflected lamp below ring and stair base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Lower treads in water beside mossy arch and roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Root tips and floating leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Timber lamp post beneath tree crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Leaf canopy above channel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Rigged mast with lashed spar and dipping mesh",
+   "wrong": [],
+   "small": [
+    "Only the mesh silhouetted against the sky reads clearly."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Paired poles with rope bands against leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Quay corner with casks by roots and reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Waterline trees leading to log pile and platform",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Planked hulls behind bound mast, ramp and fish racks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Fire between carved uprights near lantern and dock",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Green stone at waterline next to roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Floating pads between reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Ramp end, open boat, reed clumps and fallen branch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Boat alongside steps, trap and exposed roots",
+   "wrong": [],
+   "small": [
+    "The patch of bare bank below the trap shows little loose debris."
+   ]
   }
  ],
- "enough": "The main approach shows both waterfronts. Four closer views cover the steps and arcade, the crane and loading lane, the fishing slips and the smithy under the hull."
+ "enough": "The approach and four yard views cover the arcade and stairs, crane lane, fishing slips and hull smithy. Left zoom connects roof structures to the entire quay face and water steps. Right zoom shows both hulls, rigging, rack, fire and boat landing together."
 }

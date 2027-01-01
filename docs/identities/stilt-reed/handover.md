@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, lake.py and lakerooms.py now use forged door hardware, wall plates, tie beams and suspended light cages. These fixes follow the running first full build. Next regenerate all seven rooms and recheck visual evidence.
+In hand, dress.py moves the line off the meal. The lake hoist has 4732 triangles. Packed records are intermediate and the upstairs chest and wall hanging still need a clearance check. Next run rooms.py and the full build and inspect changed views.
 
 ## For the lead
 

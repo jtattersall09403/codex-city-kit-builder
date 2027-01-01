@@ -5,9 +5,10 @@
  "whose": "winch keeper",
  "narrow": [],
  "fixed": {
-  "ARGSrdDCraneHouseTools": "dressing, part of the building: tools 1, tied, sewn or pegged where it is",
-  "ARGSrdDCraneHouseHanks": "dressing, part of the building: hanks 2, tied, sewn or pegged where it is",
-  "ARGSrdDCraneHouseChart": "dressing, part of the building: chart 3, tied, sewn or pegged where it is"
+  "ARGSrdDCraneHouseClerk": "dressing, part of the building: a lamp 1, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseTools": "dressing, part of the building: tools 2, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseHanks": "dressing, part of the building: hanks 3, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseChart": "dressing, part of the building: chart 4, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -85,27 +86,6 @@
     4.712
    ],
    "form": "ware:RopeCoil"
-  },
-  {
-   "id": "lamp",
-   "piece": "hanging lantern",
-   "role": "light",
-   "put": {
-    "over": "counter",
-    "where": [
-     0.43,
-     0.5
-    ],
-    "foot": 1.76
-   },
-   "why": "to count change by",
-   "pose": [
-    -1.711,
-    -0.34,
-    1.76,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
    "id": "wares",

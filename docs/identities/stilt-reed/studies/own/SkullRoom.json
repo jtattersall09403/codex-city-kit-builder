@@ -1,11 +1,15 @@
 {
  "renders": [
   "SkullRoom.jpg",
-  "SkullRoom-room-front.jpg"
+  "SkullRoom-room-front.jpg",
+  "SkullRoom-left.jpg",
+  "SkullRoom-right.jpg"
  ],
  "renders_sha": [
   "75e89c7dc9a5910d06f679c6f25b4597a82d18af68f1de925e8dddd8ba9d2300",
-  "cffe691b7e4d9788323c8d1bb6b63724fa1e74854cd0888f4448dafccaad0cf2"
+  "cffe691b7e4d9788323c8d1bb6b63724fa1e74854cd0888f4448dafccaad0cf2",
+  "27c5f35b524b0fa43695df28c7abc63368120d4ceda6ee8520933073a6efd076",
+  "ffa4da14de72518bb489d8ff16d1a0bb4630fcefc9873c94b5807d653a70c088"
  ],
  "levels": [
   {
@@ -17,6 +21,16 @@
    "render": 2,
    "score": 95,
    "says": "The doorway surround is plainer than the side seams, but the gathered skins, corded ridge, woven mats, carved stool and trestle joints hold up from this end."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "Irregular lacing, ridged hide, the woven cover, tied cot and cracked socket surround hold up. The seam opening tapers more evenly and the hide has fewer stains."
+  },
+  {
+   "render": 4,
+   "score": 96,
+   "says": "Cord loops, dangling bones, hollow seat, crossed table legs and individual patch stitches hold up. The opposing repairs are quite similar and the logs lack the darker streaks of the study."
   }
  ],
  "squares": [
@@ -197,7 +211,181 @@
    "shows": "Wool folds against the wall and the crossed lashings on the foot post.",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Raised stitches joining three panels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Patch above a laced diagonal slit",
+   "wrong": [],
+   "small": [
+    "The long gap has a nearly straight lower edge."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Broken spur and trophy rack binding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Tied lines and suspended point",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Vertical stitches down a creased skin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Lower stitches over log and bolster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Cot corner below hanging teeth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Shield drops beside green mask",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Bound bed rails and hide ties",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Red woven cover over cot edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Embers in stone surround beside mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Dish below right rack foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Rack end under cracked bone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Hanging shard and helmet cords",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Wall spur below square hide patch",
+   "wrong": [],
+   "small": [
+    "Patch shape and location echo the opposite wall closely."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Zigzag lacing and vertical join",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Tooth strings clear of rack pole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Shield pendants and green face",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Candle and vessels beside chest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Puckered seam beside bottle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Hearth stones at mat edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Hollow stool by floor dish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Food on boards above bound trestle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Table ends before stacked wall logs",
+   "wrong": [],
+   "small": [
+    "The logs have similar streaks of grain."
+   ]
   }
  ],
- "enough": "opposite ends of the room"
+ "enough": "opposite ends of the room Close views from either side follow the patched hides to the base logs and overlap on the suspended trophies and hearth. They show the bed corners at left and trestle joints and stool at right."
 }

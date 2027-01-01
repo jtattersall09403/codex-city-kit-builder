@@ -231,7 +231,62 @@
    "fixture": "the window"
   }
  ],
- "fires": [],
+ "fires": [
+  {
+   "id": "lower-1",
+   "kind": "candle",
+   "at": [
+    -0.6639999999999999,
+    1.228,
+    1.7635384615384613
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    -0.6639999999999999,
+    1.228,
+    1.2735384615384613
+   ]
+  },
+  {
+   "id": "lower-2",
+   "kind": "candle",
+   "at": [
+    -0.76,
+    1.26,
+    1.820076923076923
+   ],
+   "light": false,
+   "fixture": "built in"
+  },
+  {
+   "id": "upper-1",
+   "kind": "candle",
+   "at": [
+    0.066,
+    -1.256,
+    4.283538461538462
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    0.066,
+    -1.256,
+    3.7935384615384615
+   ]
+  },
+  {
+   "id": "upper-2",
+   "kind": "candle",
+   "at": [
+    -0.030000000000000002,
+    -1.224,
+    4.340076923076923
+   ],
+   "light": false,
+   "fixture": "built in"
+  }
+ ],
  "plants": [],
  "checks": {},
  "views": {
@@ -344,7 +399,22 @@
    "what": "SailHouse: InSailHouse"
   },
   {
-   "id": "stilt-reed/94a05f00a30cd165",
+   "id": "stilt-reed/f41f9a8e7791b865",
+   "mesh": "ARGSrdPlatesSailHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: PlatesSailHouse"
+  },
+  {
+   "id": "stilt-reed/e600f1d65ad99614",
    "mesh": "ARGSrdLeafLake",
    "type": "DOOR",
    "slot": "lake/SailHouse",
@@ -359,7 +429,7 @@
    "what": "SailHouse: the leaf of lake/SailHouse"
   },
   {
-   "id": "stilt-reed/01de052f16762f36",
+   "id": "stilt-reed/46dd932d44069d7a",
    "mesh": "ARGSrdLakeTread",
    "type": "STAT",
    "slot": null,
@@ -374,7 +444,7 @@
    "what": "SailHouse: LakeTread"
   },
   {
-   "id": "stilt-reed/a29ae154041e1538",
+   "id": "stilt-reed/44663c72d378926f",
    "mesh": "ARGSrdLakeBar2",
    "type": "STAT",
    "slot": null,
@@ -389,7 +459,37 @@
    "what": "SailHouse: counter"
   },
   {
-   "id": "stilt-reed/2215b7bb468cf24d",
+   "id": "stilt-reed/83913766fd85ba80",
+   "mesh": "ARGSrdDSailHouseLower",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.71,
+    1.242,
+    2.38
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: a lamp 1"
+  },
+  {
+   "id": "stilt-reed/410dcfce73340676",
+   "mesh": "ARGSrdDSailHouseUpper",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    -1.242,
+    4.98
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: a lamp 2"
+  },
+  {
+   "id": "stilt-reed/4263d3f9a9f718f9",
    "mesh": "ARGSrdDSailHouseMat",
    "type": "STAT",
    "slot": null,
@@ -401,10 +501,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: mat 1"
+   "what": "SailHouse: mat 3"
   },
   {
-   "id": "stilt-reed/c81cc763785f19c5",
+   "id": "stilt-reed/aee26aca85a59bdd",
    "mesh": "ARGSrdDSailHouseChart",
    "type": "STAT",
    "slot": null,
@@ -416,10 +516,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: chart 2"
+   "what": "SailHouse: chart 4"
   },
   {
-   "id": "stilt-reed/fb5c1c1934c089c1",
+   "id": "stilt-reed/f888eff38cdfda2a",
    "mesh": "ARGSrdDSailHouseTools",
    "type": "STAT",
    "slot": null,
@@ -431,10 +531,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: tools 3"
+   "what": "SailHouse: tools 5"
   },
   {
-   "id": "stilt-reed/85d3d1ae032e1267",
+   "id": "stilt-reed/151b3d936362b031",
    "mesh": "ARGSrdDSailHouseCurtain",
    "type": "STAT",
    "slot": null,
@@ -446,10 +546,10 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: curtain 4"
+   "what": "SailHouse: curtain 6"
   },
   {
-   "id": "stilt-reed/041d6fd534fdd0f4",
+   "id": "stilt-reed/9a753300a9d4bfd8",
    "mesh": "ARGSrdDSailHouseMatTop",
    "type": "STAT",
    "slot": null,
@@ -461,10 +561,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: mattop 5"
+   "what": "SailHouse: mattop 7"
   },
   {
-   "id": "stilt-reed/5a9c1e9ad3806422",
+   "id": "stilt-reed/ec73b6b1c6440e81",
    "mesh": "ARGSrdDSailHouseShelf",
    "type": "STAT",
    "slot": null,
@@ -476,10 +576,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: shelf 6"
+   "what": "SailHouse: shelf 8"
   },
   {
-   "id": "stilt-reed/b89fd1b9d4bf283d",
+   "id": "stilt-reed/02df83d1e78cac75",
    "mesh": "ARGSrdDSailHouseHanks",
    "type": "STAT",
    "slot": null,
@@ -491,7 +591,7 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SailHouse",
-   "what": "SailHouse: hanks 7"
+   "what": "SailHouse: hanks 9"
   }
  ]
 }

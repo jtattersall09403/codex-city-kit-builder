@@ -1,11 +1,15 @@
 {
  "renders": [
   "HullHouse.jpg",
-  "HullHouse-room-bow.jpg"
+  "HullHouse-room-bow.jpg",
+  "HullHouse-left.jpg",
+  "HullHouse-right.jpg"
  ],
  "renders_sha": [
   "00c1673ccadf0667d6a495888169a5a66fc3956d8e76a2439327bb6570b907e4",
-  "cf7a67373da94850ab58b0b28d63b17bb6072665d43171c4d1880c8dca1816db"
+  "cf7a67373da94850ab58b0b28d63b17bb6072665d43171c4d1880c8dca1816db",
+  "13c01c8ebf2b79f98b6ace69afa9de0967d6144676a5b77f6c452281868ca1ae",
+  "ede904378b9875b36279297dbeb5ff19cd6e05e5e635c198f995b350aa07fbb2"
  ],
  "levels": [
   {
@@ -17,6 +21,16 @@
    "render": 2,
    "score": 95,
    "says": "The timber joints, weave, iron hoops, lashings and loaded lines hold up from behind. Reverse faces of the curtains have less varied folds and wear than the study."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "The jointed pipe, sewn bedclothes, loaded nets and hammock bindings hold their detail. The flue has less grime. The rope and meal need separating."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "The line rack and chipped planks carry the detail across the ribs. The curtains have less variation in their folds. The food intersects the splicing line."
   }
  ],
  "squares": [
@@ -199,7 +213,183 @@
    "shows": "Curtain edge, lashing behind, timber feet and floor",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Curving rib beside banded flue and shutter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Laundry pegs on line between pipe and fruit bag",
+   "wrong": [],
+   "small": [
+    "The shirt sleeve ends look angular."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Two filled nets and drying clothes above porthole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Hanging fish, lamp rim and loops of mended curtain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Pipe elbow by worn painted planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Bed under exposed hull ribs and hanging clothes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Crockery by gridded round window, bench and crate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Bound hammock end beside patched curtain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Flue foot on brick and metal kettle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Hearth tools beside stitched mattress and blanket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Rug fringe, stool and bottles beside cable",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Table coil amid food and dish beside bunk",
+   "wrong": [
+    "The working line overlaps the meal on the table, clearest from the right."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Netted fruit, two lamps and porthole shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Drying fish and bulbs above patched screen",
+   "wrong": [],
+   "small": [
+    "Bulb outlines show a few hard corners."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Slatted shutter below fish and pegged rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Suspended block and lashed lines beside rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Bow shelf goods behind small bench and crate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Woven sling behind post and darned bed screen",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Short and long rope loops across ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Dark planking with turquoise remnants behind rope tails",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Bottles and iron strap beside fringed runner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Rope crossing meal at center of table beside dish",
+   "wrong": [
+    "The coil of splicing line passes through the food. Move the coil clear of the meal."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Chest hoop and latch by bunk foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Rounded chest end under projecting rib",
+   "wrong": [],
+   "small": []
   }
  ],
- "enough": "Bow and stern views show the hearth and bed fronts, table and rope racks from one end and the hammock, barrel, door and backs of the curtains from the other, with the ribs and hanging goods clear in both."
+ "enough": "The bow and stern views cover the door, storage, hammock and beds from both directions. Left zoom shows pipe joints, hearth, laundry and berth. Right zoom exposes the wall ropes, chest and meal beside the working line."
 }

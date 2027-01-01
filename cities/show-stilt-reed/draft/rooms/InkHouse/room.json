@@ -266,7 +266,62 @@
    "fixture": "the window"
   }
  ],
- "fires": [],
+ "fires": [
+  {
+   "id": "lower-1",
+   "kind": "candle",
+   "at": [
+    -0.6639999999999999,
+    1.228,
+    1.7635384615384613
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    -0.6639999999999999,
+    1.228,
+    1.2735384615384613
+   ]
+  },
+  {
+   "id": "lower-2",
+   "kind": "candle",
+   "at": [
+    -0.76,
+    1.26,
+    1.820076923076923
+   ],
+   "light": false,
+   "fixture": "built in"
+  },
+  {
+   "id": "upper-1",
+   "kind": "candle",
+   "at": [
+    0.066,
+    -1.256,
+    4.283538461538462
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    0.066,
+    -1.256,
+    3.7935384615384615
+   ]
+  },
+  {
+   "id": "upper-2",
+   "kind": "candle",
+   "at": [
+    -0.030000000000000002,
+    -1.224,
+    4.340076923076923
+   ],
+   "light": false,
+   "fixture": "built in"
+  }
+ ],
  "plants": [],
  "checks": {},
  "views": {
@@ -379,7 +434,22 @@
    "what": "InkHouse: InInkHouse"
   },
   {
-   "id": "stilt-reed/08ea637731cf6edb",
+   "id": "stilt-reed/577e8b92036d2118",
+   "mesh": "ARGSrdPlatesInkHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/InkHouse",
+   "what": "InkHouse: PlatesInkHouse"
+  },
+  {
+   "id": "stilt-reed/235a10c650ef5df6",
    "mesh": "ARGSrdLeafLake",
    "type": "DOOR",
    "slot": "lake/InkHouse",
@@ -394,7 +464,7 @@
    "what": "InkHouse: the leaf of lake/InkHouse"
   },
   {
-   "id": "stilt-reed/8a6fadd95ef0363a",
+   "id": "stilt-reed/ddb61e3f794f67e3",
    "mesh": "ARGSrdLakeTread",
    "type": "STAT",
    "slot": null,
@@ -409,7 +479,7 @@
    "what": "InkHouse: LakeTread"
   },
   {
-   "id": "stilt-reed/c69c7b316149ebd5",
+   "id": "stilt-reed/8b10518fc4058775",
    "mesh": "ARGSrdLakeBar1",
    "type": "STAT",
    "slot": null,
@@ -424,7 +494,37 @@
    "what": "InkHouse: counter"
   },
   {
-   "id": "stilt-reed/505ea921addaa70c",
+   "id": "stilt-reed/cdbdf31122840d3f",
+   "mesh": "ARGSrdDInkHouseLower",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.71,
+    1.242,
+    2.38
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/InkHouse",
+   "what": "InkHouse: a lamp 1"
+  },
+  {
+   "id": "stilt-reed/3d926cc572f3ca02",
+   "mesh": "ARGSrdDInkHouseUpper",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    -1.242,
+    4.98
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/InkHouse",
+   "what": "InkHouse: a lamp 2"
+  },
+  {
+   "id": "stilt-reed/3113e6fc422533cd",
    "mesh": "ARGSrdDInkHouseMat",
    "type": "STAT",
    "slot": null,
@@ -436,10 +536,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/InkHouse",
-   "what": "InkHouse: mat 1"
+   "what": "InkHouse: mat 3"
   },
   {
-   "id": "stilt-reed/9dae19ae9cc6c54f",
+   "id": "stilt-reed/281020ea6b7b9cac",
    "mesh": "ARGSrdDInkHouseChart",
    "type": "STAT",
    "slot": null,
@@ -451,10 +551,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/InkHouse",
-   "what": "InkHouse: chart 2"
+   "what": "InkHouse: chart 4"
   },
   {
-   "id": "stilt-reed/be795d2946cd6e44",
+   "id": "stilt-reed/58e25ff98fbefe7a",
    "mesh": "ARGSrdDInkHouseTools",
    "type": "STAT",
    "slot": null,
@@ -466,10 +566,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/InkHouse",
-   "what": "InkHouse: tools 3"
+   "what": "InkHouse: tools 5"
   },
   {
-   "id": "stilt-reed/54a780c56cba2439",
+   "id": "stilt-reed/e6c0f583f2fb6be0",
    "mesh": "ARGSrdDInkHouseCurtain",
    "type": "STAT",
    "slot": null,
@@ -481,10 +581,10 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/InkHouse",
-   "what": "InkHouse: curtain 4"
+   "what": "InkHouse: curtain 6"
   },
   {
-   "id": "stilt-reed/38521fcd1e433f86",
+   "id": "stilt-reed/25757a077736a160",
    "mesh": "ARGSrdDInkHouseMatTop",
    "type": "STAT",
    "slot": null,
@@ -496,10 +596,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/InkHouse",
-   "what": "InkHouse: mattop 5"
+   "what": "InkHouse: mattop 7"
   },
   {
-   "id": "stilt-reed/e601fa1b186750a8",
+   "id": "stilt-reed/3fd93fa8c957ceba",
    "mesh": "ARGSrdDInkHouseShelf",
    "type": "STAT",
    "slot": null,
@@ -511,10 +611,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/InkHouse",
-   "what": "InkHouse: shelf 6"
+   "what": "InkHouse: shelf 8"
   },
   {
-   "id": "stilt-reed/5d50ab1c6fdc5de4",
+   "id": "stilt-reed/6d4f1a04051197ab",
    "mesh": "ARGSrdDInkHouseHanks",
    "type": "STAT",
    "slot": null,
@@ -526,7 +626,7 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/InkHouse",
-   "what": "InkHouse: hanks 7"
+   "what": "InkHouse: hanks 9"
   }
  ]
 }

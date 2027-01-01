@@ -181,7 +181,35 @@
    "fixture": "the window"
   }
  ],
- "fires": [],
+ "fires": [
+  {
+   "id": "clerk-1",
+   "kind": "candle",
+   "at": [
+    -1.3639999999999999,
+    -0.98,
+    1.9135384615384616
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    -1.3639999999999999,
+    -0.98,
+    1.4235384615384616
+   ]
+  },
+  {
+   "id": "clerk-2",
+   "kind": "candle",
+   "at": [
+    -1.46,
+    -0.948,
+    1.970076923076923
+   ],
+   "light": false,
+   "fixture": "built in"
+  }
+ ],
  "plants": [],
  "checks": {},
  "views": {
@@ -281,7 +309,22 @@
    "what": "CraneHouse: InCraneHouse"
   },
   {
-   "id": "stilt-reed/7475aa7294b6ca14",
+   "id": "stilt-reed/fe34ee6d5e93eadd",
+   "mesh": "ARGSrdPlatesCraneHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: PlatesCraneHouse"
+  },
+  {
+   "id": "stilt-reed/bb751923e845584a",
    "mesh": "ARGSrdLeafLake",
    "type": "DOOR",
    "slot": "lake/CraneHouse",
@@ -296,7 +339,7 @@
    "what": "CraneHouse: the leaf of lake/CraneHouse"
   },
   {
-   "id": "stilt-reed/e7cf0fe04a934b61",
+   "id": "stilt-reed/447409449da8216f",
    "mesh": "ARGSrdLakeTackle",
    "type": "STAT",
    "slot": null,
@@ -311,7 +354,7 @@
    "what": "CraneHouse: LakeTackle"
   },
   {
-   "id": "stilt-reed/2cc3610cd8698b08",
+   "id": "stilt-reed/5a050c020b760bdc",
    "mesh": "ARGSrdLakeBar5",
    "type": "STAT",
    "slot": null,
@@ -326,7 +369,22 @@
    "what": "CraneHouse: counter"
   },
   {
-   "id": "stilt-reed/6f55b6145c917440",
+   "id": "stilt-reed/fb0a62a42260afbf",
+   "mesh": "ARGSrdDCraneHouseClerk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.41,
+    -0.966,
+    2.63
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: a lamp 1"
+  },
+  {
+   "id": "stilt-reed/f857500ebb1e24cd",
    "mesh": "ARGSrdDCraneHouseTools",
    "type": "STAT",
    "slot": null,
@@ -338,10 +396,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/CraneHouse",
-   "what": "CraneHouse: tools 1"
+   "what": "CraneHouse: tools 2"
   },
   {
-   "id": "stilt-reed/a80249be3c86fcbd",
+   "id": "stilt-reed/32ffbf02576046fb",
    "mesh": "ARGSrdDCraneHouseHanks",
    "type": "STAT",
    "slot": null,
@@ -353,10 +411,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/CraneHouse",
-   "what": "CraneHouse: hanks 2"
+   "what": "CraneHouse: hanks 3"
   },
   {
-   "id": "stilt-reed/98700aaae27a1e06",
+   "id": "stilt-reed/bdc05fe51ecdac5c",
    "mesh": "ARGSrdDCraneHouseChart",
    "type": "STAT",
    "slot": null,
@@ -368,7 +426,7 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/CraneHouse",
-   "what": "CraneHouse: chart 3"
+   "what": "CraneHouse: chart 4"
   }
  ]
 }

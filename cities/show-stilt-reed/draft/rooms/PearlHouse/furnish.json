@@ -5,13 +5,15 @@
  "whose": "pearl buyer",
  "narrow": [],
  "fixed": {
-  "ARGSrdDPearlHouseMat": "dressing, part of the building: mat 1, tied, sewn or pegged where it is",
-  "ARGSrdDPearlHouseChart": "dressing, part of the building: chart 2, tied, sewn or pegged where it is",
-  "ARGSrdDPearlHouseTools": "dressing, part of the building: tools 3, tied, sewn or pegged where it is",
-  "ARGSrdDPearlHouseCurtain": "dressing, part of the building: curtain 4, tied, sewn or pegged where it is",
-  "ARGSrdDPearlHouseMatTop": "dressing, part of the building: mattop 5, tied, sewn or pegged where it is",
-  "ARGSrdDPearlHouseShelf": "dressing, part of the building: shelf 6, tied, sewn or pegged where it is",
-  "ARGSrdDPearlHouseHanks": "dressing, part of the building: hanks 7, tied, sewn or pegged where it is"
+  "ARGSrdDPearlHouseLower": "dressing, part of the building: a lamp 1, tied, sewn or pegged where it is",
+  "ARGSrdDPearlHouseUpper": "dressing, part of the building: a lamp 2, tied, sewn or pegged where it is",
+  "ARGSrdDPearlHouseMat": "dressing, part of the building: mat 3, tied, sewn or pegged where it is",
+  "ARGSrdDPearlHouseChart": "dressing, part of the building: chart 4, tied, sewn or pegged where it is",
+  "ARGSrdDPearlHouseTools": "dressing, part of the building: tools 5, tied, sewn or pegged where it is",
+  "ARGSrdDPearlHouseCurtain": "dressing, part of the building: curtain 6, tied, sewn or pegged where it is",
+  "ARGSrdDPearlHouseMatTop": "dressing, part of the building: mattop 7, tied, sewn or pegged where it is",
+  "ARGSrdDPearlHouseShelf": "dressing, part of the building: shelf 8, tied, sewn or pegged where it is",
+  "ARGSrdDPearlHouseHanks": "dressing, part of the building: hanks 9, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -27,7 +29,7 @@
    "user": "pearl buyer",
    "must": true,
    "pose": [
-    -1.252,
+    -1.234,
     0.442,
     2.6,
     0.0
@@ -69,7 +71,7 @@
    "owner": "pearl buyer",
    "pose": [
     0.753,
-    2.344,
+    2.291,
     2.6,
     0.0
    ],
@@ -111,27 +113,6 @@
     3.142
    ],
    "form": "King of the Murkmire.esp:0259E4"
-  },
-  {
-   "id": "lamp-b",
-   "piece": "hanging lantern",
-   "role": "light",
-   "put": {
-    "over": "zone:B",
-    "where": [
-     0.45,
-     0.35
-    ],
-    "foot": 1.95
-   },
-   "why": "for the evening accounts",
-   "pose": [
-    -0.263,
-    -1.02,
-    4.55,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
    "id": "cloth",
@@ -216,8 +197,8 @@
    },
    "why": "the old bills",
    "pose": [
-    -1.724,
-    1.562,
+    -1.776,
+    2.282,
     0.0,
     1.571
    ],
@@ -279,27 +260,6 @@
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000004"
-  },
-  {
-   "id": "lamp",
-   "piece": "hanging lantern",
-   "role": "light",
-   "put": {
-    "over": "counter",
-    "where": [
-     0.43,
-     0.5
-    ],
-    "foot": 1.76
-   },
-   "why": "to count change by",
-   "pose": [
-    -0.869,
-    0.55,
-    1.76,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
    "id": "wares",

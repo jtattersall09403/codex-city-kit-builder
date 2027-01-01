@@ -1,11 +1,15 @@
 {
  "renders": [
   "RoofHouse.jpg",
-  "RoofHouse-room-back.jpg"
+  "RoofHouse-room-back.jpg",
+  "RoofHouse-left.jpg",
+  "RoofHouse-right.jpg"
  ],
  "renders_sha": [
   "c6b8e3c4e41b36b4648a38e4d4396d057330d05c08fa3f834b444c8fb10efd6a",
-  "ea93651636b1eb14260de350a8e8b757eb8a4a9c1e507fabc343d62bda28c941"
+  "ea93651636b1eb14260de350a8e8b757eb8a4a9c1e507fabc343d62bda28c941",
+  "f8315c7b698a314d10e114e4f4408ab464880d619c43040aa041f3886a8d841d",
+  "8df1c2f75a8f1546877e3cb149682636b713000b68d034d22eaee17f13cb8229"
  ],
  "levels": [
   {
@@ -17,6 +21,16 @@
    "render": 2,
    "score": 97,
    "says": "Tied frame and feathered thatch extend around the room. The loaded float net, drying line, segmented flue, blind pulls and hung tools give this face comparable depth. The weave varies less with wear along the chest wall."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "The blind fittings, broken reed ends, hem threads and straw basket repay a close look. The patterned bands show less fading than the study."
+  },
+  {
+   "render": 4,
+   "score": 96,
+   "says": "Little details run from the chart tacks and boat rigging to the hearth tools, door bolts and dropped coals. The brickwork has less soot around the fire door."
   }
  ],
  "squares": [
@@ -195,7 +209,179 @@
    "small": [
     "A short dark slit shows along a stripe at the far right edge of the cover."
    ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Blind rings and tied corner post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Reed ends sticking out above shell string",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Lantern base above a bound blind and timber lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Braced jar shelf and chart by tied post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Two hanging pulls under slatted blind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Shell strand above striped bed end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Three sill plants over folded blanket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Pillows against diamond weave and weighted lines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Window weight, sill and chest hoop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Straw in shell basket beside bowl at bed foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Stray threads along undulating blanket hem",
+   "wrong": [],
+   "small": [
+    "The loose threads follow a fairly regular spacing."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Stool legs over mat by bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Shelf bracket, jug and slatted blind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Tacked chart curling off wall under roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Net of round floats beside shelf over blind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Leaf tips in front of jointed chimney pipe",
+   "wrong": [],
+   "small": [
+    "Pointed leaf tips look thin at this angle."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Plant pots over striped blanket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Weighted rope rack between headboard and table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Cup and plate in front of rigged boat on sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Loop handled kettle on stove next to flue collar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Dark floorboards under fringed striped hem",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Three stool legs on woven rug",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Table base, stacked split wood and loose kindling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Vented stove door, ash hatch, tools and fallen coals",
+   "wrong": [],
+   "small": []
   }
  ],
- "enough": "opposite ends of the room"
+ "enough": "The two ends show the thatch frame, sleeping and stove walls, drying gear and chest wall. Left zoom brings the blind ties, shell basket and bedding close. Right zoom covers the chart, hanging net, meal, sill boat and stove fittings."
 }

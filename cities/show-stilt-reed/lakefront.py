@@ -95,7 +95,7 @@ def build():
     put("MarketNet",lambda:fittings.netheap(1.47,.78,.35,seed=23),2.07,.73,STREET+.86)
     put("Barter",lambda:finery.scales(laden=True),-7.93,.8,STREET+.86)
     put("Line",lambda:handworn.clothes(3.1,seed=6),2.4,13.01,STREET+1.94,math.pi)
-    put("Hook",lambda:finery.beamhoist(8.,2.62),-1.02,.85,STREET-.26)
+    put("Hook",lambda:finery.beamhoist(8.,1.32,straps=1.5),-1.02,.85,STREET-.26)
     def rails():
         m = base.Mesh()
         for a,b in [((-14.26,.11),(-4.84,.11)),((.05,.11),(9.44,.11)),

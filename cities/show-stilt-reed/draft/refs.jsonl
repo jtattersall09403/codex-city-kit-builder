@@ -70,62 +70,95 @@
 {"id": "stilt-reed/d0be1cf4661f9197", "key": "ARGSrdLakeGallery", "section": "show-stilt-reed/lake", "pos": [167664.0, 153916.0, 231.0], "turn": -0.0, "scale": 1.0, "what": "Gallery"}
 {"id": "stilt-reed/22c096197513bffa", "key": "ARGSrdLakeTapDeck", "section": "show-stilt-reed/lake", "pos": [167328.0, 153748.0, 231.0], "turn": -0.0, "scale": 1.0, "what": "TapDeck"}
 {"id": "stilt-reed/598feb8b96618352", "key": "ARGSrdLakeCraneDeck", "section": "show-stilt-reed/lake", "pos": [168840.0, 153832.0, 420.0], "turn": -0.0, "scale": 1.0, "what": "CraneDeck"}
-{"id": "stilt-reed/c53d63230e102a5b", "key": "ARGSrdLakeLeg33x0", "section": "show-stilt-reed/lake", "pos": [167097.0, 153577.9, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg33x0"}
-{"id": "stilt-reed/754c533954e2381f", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [167097.0, 153545.0, 144.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
-{"id": "stilt-reed/dc8346c3582c30ac", "key": "ARGSrdLakeLeg33x0", "section": "show-stilt-reed/lake", "pos": [167097.0, 153917.4, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg33x0"}
-{"id": "stilt-reed/66bdc9885e990947", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [167097.0, 153884.5, 144.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
-{"id": "stilt-reed/c96bcec055c39438", "key": "ARGSrdLakeLeg33x0", "section": "show-stilt-reed/lake", "pos": [167555.5, 153577.9, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg33x0"}
-{"id": "stilt-reed/8ccd22cbe73f0b46", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [167555.5, 153545.0, 144.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
-{"id": "stilt-reed/6fc0bfe798d1f708", "key": "ARGSrdLakeLeg33x0", "section": "show-stilt-reed/lake", "pos": [167555.5, 153917.4, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg33x0"}
-{"id": "stilt-reed/f397471f22af8c2f", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [167555.5, 153884.5, 144.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
-{"id": "stilt-reed/53867921b41124ad", "key": "ARGSrdLakeLeg60x1", "section": "show-stilt-reed/lake", "pos": [168672.0, 153664.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg60x1"}
-{"id": "stilt-reed/a8e76517c2688049", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [168672.0, 153631.1, 333.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
-{"id": "stilt-reed/39b1f8590de671a8", "key": "ARGSrdLakeLeg60x1", "section": "show-stilt-reed/lake", "pos": [169008.0, 153664.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg60x1"}
-{"id": "stilt-reed/616fa6d2b09b558c", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [169008.0, 153631.1, 333.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
-{"id": "stilt-reed/06152ee67fbb9d11", "key": "ARGSrdLakeDock", "section": "show-stilt-reed/lake", "pos": [168000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "Dock"}
-{"id": "stilt-reed/0f1ca21067236747", "key": "ARGSrdLakeMid", "section": "show-stilt-reed/lake", "pos": [168000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "Mid"}
-{"id": "stilt-reed/135f1f6b6a84f68e", "key": "ARGSrdLakeFromBoat", "section": "show-stilt-reed/lake", "pos": [167832.0, 153748.0, 42.0], "turn": -1.570796, "scale": 1.0, "what": "FromBoat"}
-{"id": "stilt-reed/a5f88e102379e272", "key": "ARGSrdLakeToStreet", "section": "show-stilt-reed/lake", "pos": [167832.0, 154168.0, 231.0], "turn": -1.570796, "scale": 1.0, "what": "ToStreet"}
-{"id": "stilt-reed/b853f4b210cc2734", "key": "ARGSrdLakeSaltHouse", "section": "show-stilt-reed/lake", "pos": [167328.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SaltHouse"}
-{"id": "stilt-reed/f2abb48a5cab3d90", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167272.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SaltHouse door", "slot": "lake/SaltHouse"}
-{"id": "stilt-reed/db69a9df3d93fc96", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [167328.0, 154514.5, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
-{"id": "stilt-reed/8508a3d245eca36f", "key": "ARGSrdLakeInkHouse", "section": "show-stilt-reed/lake", "pos": [167664.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "InkHouse"}
-{"id": "stilt-reed/6eb8afd7c0739ae7", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167720.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "InkHouse door", "slot": "lake/InkHouse"}
-{"id": "stilt-reed/a2eadfb163d1449b", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [167664.0, 154514.5, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
-{"id": "stilt-reed/111f22592d93125f", "key": "ARGSrdLakeAwning", "section": "show-stilt-reed/lake", "pos": [167664.0, 154467.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Awning"}
-{"id": "stilt-reed/3e023d7b52723a72", "key": "ARGSrdLakeSailHouse", "section": "show-stilt-reed/lake", "pos": [168000.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SailHouse"}
-{"id": "stilt-reed/d1f1dac3b10e1e28", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167944.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SailHouse door", "slot": "lake/SailHouse"}
-{"id": "stilt-reed/7e58f87c58e557fb", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [168000.0, 154514.5, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
-{"id": "stilt-reed/8e8edff9bef9b469", "key": "ARGSrdLakeReedHouse", "section": "show-stilt-reed/lake", "pos": [168336.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "ReedHouse"}
-{"id": "stilt-reed/2c3324851de4512f", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [168392.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "ReedHouse door", "slot": "lake/ReedHouse"}
-{"id": "stilt-reed/ca940a998854edea", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [168336.0, 154514.5, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
-{"id": "stilt-reed/3fa426a1658be8d7", "key": "ARGSrdLakeAwning", "section": "show-stilt-reed/lake", "pos": [168336.0, 154467.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Awning"}
-{"id": "stilt-reed/11c96caea0273412", "key": "ARGSrdLakePearlHouse", "section": "show-stilt-reed/lake", "pos": [168672.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "PearlHouse"}
-{"id": "stilt-reed/7c85868d723e4491", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [168616.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "PearlHouse door", "slot": "lake/PearlHouse"}
-{"id": "stilt-reed/67351d8dba91d3ff", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [168672.0, 154514.5, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
-{"id": "stilt-reed/3a110f71b9010faf", "key": "ARGSrdLakeCraneHouse", "section": "show-stilt-reed/lake", "pos": [168840.0, 153832.0, 420.7], "turn": -3.141593, "scale": 1.0, "what": "CraneHouse"}
-{"id": "stilt-reed/2fdbe7154b8c152a", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [168840.0, 153979.0, 420.7], "turn": -3.141593, "scale": 1.0, "what": "CraneHouse door", "slot": "lake/CraneHouse"}
-{"id": "stilt-reed/bd105920b5a8bb7a", "key": "ARGSrdLakeAleHouse", "section": "show-stilt-reed/lake", "pos": [167328.0, 153748.0, 231.7], "turn": -0.0, "scale": 1.0, "what": "AleHouse"}
-{"id": "stilt-reed/10595276a08203c5", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167580.0, 153748.0, 231.7], "turn": -1.570796, "scale": 1.0, "what": "AleHouse door", "slot": "lake/AleHouse"}
-{"id": "stilt-reed/c7707240f9d699d2", "key": "ARGSrdLakeLift", "section": "show-stilt-reed/lake", "pos": [168994.0, 153686.4, 420.0], "turn": 1.0, "scale": 1.0, "what": "Lift"}
-{"id": "stilt-reed/d43323e01e324cab", "key": "ARGSrdLakeHook", "section": "show-stilt-reed/lake", "pos": [167832.0, 154059.5, 401.8], "turn": -0.0, "scale": 1.0, "what": "Hook"}
-{"id": "stilt-reed/55cdcd62cb499040", "key": "ARGSrdLakeSkiff", "section": "show-stilt-reed/lake", "pos": [168085.4, 153643.0, 0.0], "turn": -1.570796, "scale": 1.0, "what": "Skiff"}
-{"id": "stilt-reed/c8ed6ace3756e98f", "key": "ARGSrdLakeBollard", "section": "show-stilt-reed/lake", "pos": [167687.8, 153599.6, 42.0], "turn": -0.0, "scale": 1.0, "what": "Bollard"}
-{"id": "stilt-reed/4fac6b83568c99b1", "key": "ARGSrdLakeBollard", "section": "show-stilt-reed/lake", "pos": [167977.6, 153599.6, 42.0], "turn": -0.0, "scale": 1.0, "what": "Bollard"}
-{"id": "stilt-reed/f11ade50054ffedd", "key": "ARGSrdLakeBollard", "section": "show-stilt-reed/lake", "pos": [167977.6, 153728.4, 42.0], "turn": -0.0, "scale": 1.0, "what": "Bollard"}
-{"id": "stilt-reed/4084c7b33072ac54", "key": "ARGSrdLakeLily0", "section": "show-stilt-reed/lake", "pos": [167440.0, 153440.0, 1.0], "turn": -0.0, "scale": 1.0, "what": "Lily0"}
-{"id": "stilt-reed/466fada9cfcdb8b5", "key": "ARGSrdLakeLily1", "section": "show-stilt-reed/lake", "pos": [167160.0, 153230.0, 1.0], "turn": -1.0, "scale": 1.0, "what": "Lily1"}
-{"id": "stilt-reed/d5b5a52c8cbacfde", "key": "ARGSrdLakeLily0", "section": "show-stilt-reed/lake", "pos": [168280.0, 153510.0, 1.0], "turn": -2.0, "scale": 1.0, "what": "Lily0"}
-{"id": "stilt-reed/6ddb723a798f837e", "key": "ARGSrdLakeLily1", "section": "show-stilt-reed/lake", "pos": [168700.0, 153370.0, 1.0], "turn": -3.0, "scale": 1.0, "what": "Lily1"}
-{"id": "stilt-reed/937c51660f369766", "key": "ARGSrdLakeLily0", "section": "show-stilt-reed/lake", "pos": [168420.0, 154140.0, 1.0], "turn": -4.0, "scale": 1.0, "what": "Lily0"}
-{"id": "stilt-reed/2d8af30e14abf79b", "key": "ARGSrdLakeLily1", "section": "show-stilt-reed/lake", "pos": [167020.0, 153650.0, 1.0], "turn": -5.0, "scale": 1.0, "what": "Lily1"}
-{"id": "stilt-reed/744e88a04e2414c4", "key": "ARGSrdLakeStall", "section": "show-stilt-reed/lake", "pos": [167412.0, 154047.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Stall"}
-{"id": "stilt-reed/4765b76c5ebee4be", "key": "ARGSrdLakeBale", "section": "show-stilt-reed/lake", "pos": [167370.0, 154049.0, 480.2], "turn": -0.0, "scale": 1.0, "what": "Bale"}
-{"id": "stilt-reed/52f6751108db702e", "key": "ARGSrdLakeStall", "section": "show-stilt-reed/lake", "pos": [168112.0, 154047.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Stall"}
-{"id": "stilt-reed/c0ca8bcfd32512ca", "key": "ARGSrdLakeBale", "section": "show-stilt-reed/lake", "pos": [168070.0, 154049.0, 480.2], "turn": -0.08, "scale": 1.0, "what": "Bale"}
-{"id": "stilt-reed/f1aa8432cf2ebd27", "key": "ARGSrdLakeStall", "section": "show-stilt-reed/lake", "pos": [168406.0, 154047.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Stall"}
-{"id": "stilt-reed/96d1e64ad7c16645", "key": "ARGSrdLakeBale", "section": "show-stilt-reed/lake", "pos": [168364.0, 154049.0, 480.2], "turn": -0.16, "scale": 1.0, "what": "Bale"}
-{"id": "stilt-reed/33ead5daa1ba724e", "key": "ARGSrdLakeCraneCoil", "section": "show-stilt-reed/lake", "pos": [168784.0, 153674.5, 514.5], "turn": -0.0, "scale": 1.0, "what": "CraneCoil"}
+{"id": "stilt-reed/0881f239b4e8db04", "key": "ARGSrdLakeTapBearer", "section": "show-stilt-reed/lake", "pos": [167326.2, 153577.9, 231.0], "turn": -0.0, "scale": 1.0, "what": "TapBearer"}
+{"id": "stilt-reed/507cd058c66e5074", "key": "ARGSrdLakeTapBearer", "section": "show-stilt-reed/lake", "pos": [167326.2, 153917.4, 231.0], "turn": -0.0, "scale": 1.0, "what": "TapBearer"}
+{"id": "stilt-reed/0c5e4525ce8a57ab", "key": "ARGSrdLakeLiftBearer", "section": "show-stilt-reed/lake", "pos": [168840.0, 153668.9, 420.0], "turn": -0.0, "scale": 1.0, "what": "LiftBearer"}
+{"id": "stilt-reed/976c8f05742775a9", "key": "ARGSrdLakeLeg33x0", "section": "show-stilt-reed/lake", "pos": [167097.0, 153577.9, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg33x0"}
+{"id": "stilt-reed/90612c78ece83bbc", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [167097.0, 153545.0, 144.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
+{"id": "stilt-reed/440f8a920f3e3d4d", "key": "ARGSrdLakeLeg33x0", "section": "show-stilt-reed/lake", "pos": [167097.0, 153917.4, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg33x0"}
+{"id": "stilt-reed/c3629e420070978b", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [167097.0, 153884.5, 144.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
+{"id": "stilt-reed/4b860d3395a32187", "key": "ARGSrdLakeLeg33x0", "section": "show-stilt-reed/lake", "pos": [167555.5, 153577.9, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg33x0"}
+{"id": "stilt-reed/e975042ea628fb97", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [167555.5, 153545.0, 144.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
+{"id": "stilt-reed/215617df418571c9", "key": "ARGSrdLakeLeg33x0", "section": "show-stilt-reed/lake", "pos": [167555.5, 153917.4, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg33x0"}
+{"id": "stilt-reed/42f7901bf4b608bd", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [167555.5, 153884.5, 144.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
+{"id": "stilt-reed/7fa151b05e45e51b", "key": "ARGSrdLakeLeg60x1", "section": "show-stilt-reed/lake", "pos": [168672.0, 153664.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg60x1"}
+{"id": "stilt-reed/b777c1f142a4f5f5", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [168672.0, 153631.1, 333.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
+{"id": "stilt-reed/ca4bba10d0cd6c21", "key": "ARGSrdLakeLeg60x1", "section": "show-stilt-reed/lake", "pos": [169008.0, 153664.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "Leg60x1"}
+{"id": "stilt-reed/cb9495c002cab974", "key": "ARGSrdLakeLantern", "section": "show-stilt-reed/lake", "pos": [169008.0, 153631.1, 333.2], "turn": -0.0, "scale": 1.0, "what": "Lantern"}
+{"id": "stilt-reed/725afbaed35c9df1", "key": "ARGSrdLakeDock", "section": "show-stilt-reed/lake", "pos": [168000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "Dock"}
+{"id": "stilt-reed/ca151f7c7dbd6598", "key": "ARGSrdLakeMid", "section": "show-stilt-reed/lake", "pos": [168000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "Mid"}
+{"id": "stilt-reed/cdb96307a577670f", "key": "ARGSrdLakeFromBoat", "section": "show-stilt-reed/lake", "pos": [167832.0, 153748.0, 42.0], "turn": -1.570796, "scale": 1.0, "what": "FromBoat"}
+{"id": "stilt-reed/5e27ddffe6004976", "key": "ARGSrdLakeToStreet", "section": "show-stilt-reed/lake", "pos": [167832.0, 154168.0, 231.0], "turn": -1.570796, "scale": 1.0, "what": "ToStreet"}
+{"id": "stilt-reed/22d931ff55914aac", "key": "ARGSrdLakeSaltHouse", "section": "show-stilt-reed/lake", "pos": [167328.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SaltHouse"}
+{"id": "stilt-reed/799d7a4f69460e02", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167272.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SaltHouse door", "slot": "lake/SaltHouse"}
+{"id": "stilt-reed/a2eadfb163d1449b", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [167328.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/060a346dfc6f945b", "key": "ARGSrdLakeShutterSaltHouse1", "section": "show-stilt-reed/lake", "pos": [167328.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterSaltHouse1"}
+{"id": "stilt-reed/182c0b4a77f445d4", "key": "ARGSrdLakeShutterSaltHouse3", "section": "show-stilt-reed/lake", "pos": [167328.0, 154525.0, 663.6], "turn": -0.0, "scale": 1.0, "what": "ShutterSaltHouse3"}
+{"id": "stilt-reed/9744f06c28b2f75b", "key": "ARGSrdLakeRack", "section": "show-stilt-reed/lake", "pos": [167409.9, 154910.7, 545.3], "turn": -3.141593, "scale": 1.0, "what": "Rack"}
+{"id": "stilt-reed/a189e09e61adfd0b", "key": "ARGSrdLakeInkHouse", "section": "show-stilt-reed/lake", "pos": [167664.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "InkHouse"}
+{"id": "stilt-reed/08a750c3f9c33357", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167720.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "InkHouse door", "slot": "lake/InkHouse"}
+{"id": "stilt-reed/1a8f13123365b651", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [167664.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/4e1f7ec5c11e53ef", "key": "ARGSrdLakeShutterInkHouse1", "section": "show-stilt-reed/lake", "pos": [167664.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterInkHouse1"}
+{"id": "stilt-reed/9d5f09dffca90de1", "key": "ARGSrdLakeShutterInkHouse3", "section": "show-stilt-reed/lake", "pos": [167599.6, 154525.0, 658.7], "turn": -0.0, "scale": 1.0, "what": "ShutterInkHouse3"}
+{"id": "stilt-reed/ba9f01d4cd9107e5", "key": "ARGSrdLakeShutterInkHouse4", "section": "show-stilt-reed/lake", "pos": [167728.4, 154525.0, 658.7], "turn": -0.0, "scale": 1.0, "what": "ShutterInkHouse4"}
+{"id": "stilt-reed/08f9552b5141c8bc", "key": "ARGSrdLakeAwning", "section": "show-stilt-reed/lake", "pos": [167664.0, 154467.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Awning"}
+{"id": "stilt-reed/d6b205d153a0fb28", "key": "ARGSrdLakeSailHouse", "section": "show-stilt-reed/lake", "pos": [168000.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SailHouse"}
+{"id": "stilt-reed/4014232587a46c4e", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167944.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "SailHouse door", "slot": "lake/SailHouse"}
+{"id": "stilt-reed/bc5113a098d08a7a", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [168000.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/c79e35e99c555a81", "key": "ARGSrdLakeShutterSailHouse1", "section": "show-stilt-reed/lake", "pos": [168000.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterSailHouse1"}
+{"id": "stilt-reed/d8e09948fdcd77f8", "key": "ARGSrdLakeShutterSailHouse3", "section": "show-stilt-reed/lake", "pos": [167981.8, 154525.0, 663.6], "turn": -0.0, "scale": 1.0, "what": "ShutterSailHouse3"}
+{"id": "stilt-reed/422bcec9f0fa1295", "key": "ARGSrdLakeReedHouse", "section": "show-stilt-reed/lake", "pos": [168336.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "ReedHouse"}
+{"id": "stilt-reed/0d08ca0f56073aef", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [168392.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "ReedHouse door", "slot": "lake/ReedHouse"}
+{"id": "stilt-reed/276408ed7e595d02", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [168336.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/735d16357a6c9c11", "key": "ARGSrdLakeShutterReedHouse1", "section": "show-stilt-reed/lake", "pos": [168336.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterReedHouse1"}
+{"id": "stilt-reed/47e4853a3d42dac2", "key": "ARGSrdLakeShutterReedHouse3", "section": "show-stilt-reed/lake", "pos": [168355.6, 154525.0, 663.6], "turn": -0.0, "scale": 1.0, "what": "ShutterReedHouse3"}
+{"id": "stilt-reed/3bcfd3fdbc922894", "key": "ARGSrdLakeAwning", "section": "show-stilt-reed/lake", "pos": [168336.0, 154467.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Awning"}
+{"id": "stilt-reed/24c575de56e48842", "key": "ARGSrdLakePearlHouse", "section": "show-stilt-reed/lake", "pos": [168672.0, 154714.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "PearlHouse"}
+{"id": "stilt-reed/e3d10e516fdd7b81", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [168616.0, 154525.0, 420.7], "turn": -0.0, "scale": 1.0, "what": "PearlHouse door", "slot": "lake/PearlHouse"}
+{"id": "stilt-reed/0d8e8de4e6c1cef8", "key": "ARGSrdLakeShell", "section": "show-stilt-reed/lake", "pos": [168672.0, 154518.7, 585.9], "turn": -0.0, "scale": 1.0, "what": "Shell"}
+{"id": "stilt-reed/0ecd320800bc455b", "key": "ARGSrdLakeShutterPearlHouse1", "section": "show-stilt-reed/lake", "pos": [168672.0, 154903.0, 672.0], "turn": -3.141593, "scale": 1.0, "what": "ShutterPearlHouse1"}
+{"id": "stilt-reed/e176a7958eae71a2", "key": "ARGSrdLakeShutterPearlHouse3", "section": "show-stilt-reed/lake", "pos": [168607.6, 154525.0, 658.7], "turn": -0.0, "scale": 1.0, "what": "ShutterPearlHouse3"}
+{"id": "stilt-reed/1790936c2ace5be6", "key": "ARGSrdLakeShutterPearlHouse4", "section": "show-stilt-reed/lake", "pos": [168736.4, 154525.0, 658.7], "turn": -0.0, "scale": 1.0, "what": "ShutterPearlHouse4"}
+{"id": "stilt-reed/5406af84a47b96f9", "key": "ARGSrdLakeRack", "section": "show-stilt-reed/lake", "pos": [168753.9, 154910.7, 545.3], "turn": -3.141593, "scale": 1.0, "what": "Rack"}
+{"id": "stilt-reed/56340dc726dfd433", "key": "ARGSrdLakeCraneHouse", "section": "show-stilt-reed/lake", "pos": [168840.0, 153832.0, 420.7], "turn": -3.141593, "scale": 1.0, "what": "CraneHouse"}
+{"id": "stilt-reed/52b53da476bb010b", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [168840.0, 153979.0, 420.7], "turn": -3.141593, "scale": 1.0, "what": "CraneHouse door", "slot": "lake/CraneHouse"}
+{"id": "stilt-reed/8f0135cde95f0845", "key": "ARGSrdLakeAleHouse", "section": "show-stilt-reed/lake", "pos": [167328.0, 153748.0, 231.7], "turn": -0.0, "scale": 1.0, "what": "AleHouse"}
+{"id": "stilt-reed/1c84fbe7f2492439", "key": "ARGSrdLeafLake", "section": "show-stilt-reed/lake", "pos": [167580.0, 153748.0, 231.7], "turn": -1.570796, "scale": 1.0, "what": "AleHouse door", "slot": "lake/AleHouse"}
+{"id": "stilt-reed/883c012ad258ff94", "key": "ARGSrdLakeLift", "section": "show-stilt-reed/lake", "pos": [168994.0, 153686.4, 420.0], "turn": 0.68, "scale": 1.0, "what": "Lift"}
+{"id": "stilt-reed/602503719c273d51", "key": "ARGSrdLakeTapFan", "section": "show-stilt-reed/lake", "pos": [167202.0, 153552.7, 258.3], "turn": -0.0, "scale": 1.0, "what": "TapFan"}
+{"id": "stilt-reed/a633a343766423c4", "key": "ARGSrdLakeTapLeaf", "section": "show-stilt-reed/lake", "pos": [167202.0, 153559.0, 301.0], "turn": -0.0, "scale": 1.0, "what": "TapLeaf"}
+{"id": "stilt-reed/c00f8d4567a7b112", "key": "ARGSrdLakeTapFan", "section": "show-stilt-reed/lake", "pos": [167454.0, 153552.7, 258.3], "turn": -0.0, "scale": 1.0, "what": "TapFan"}
+{"id": "stilt-reed/7026232390f03284", "key": "ARGSrdLakeTapLeaf", "section": "show-stilt-reed/lake", "pos": [167454.0, 153559.0, 301.0], "turn": -0.0, "scale": 1.0, "what": "TapLeaf"}
+{"id": "stilt-reed/53e5e91ab43d801a", "key": "ARGSrdLakeTapLamp", "section": "show-stilt-reed/lake", "pos": [167328.0, 153550.6, 360.5], "turn": -0.0, "scale": 1.0, "what": "TapLamp"}
+{"id": "stilt-reed/1e30fe72a886a949", "key": "ARGSrdLakeMarketShade", "section": "show-stilt-reed/lake", "pos": [168334.6, 154096.6, 420.0], "turn": -3.141593, "scale": 1.0, "what": "MarketShade"}
+{"id": "stilt-reed/c300100c20477fe5", "key": "ARGSrdLakeMarketPots", "section": "show-stilt-reed/lake", "pos": [168435.4, 154053.9, 480.2], "turn": -0.0, "scale": 1.0, "what": "MarketPots"}
+{"id": "stilt-reed/5920ce1ddb526547", "key": "ARGSrdLakeMarketNet", "section": "show-stilt-reed/lake", "pos": [168144.9, 154051.1, 480.2], "turn": -0.0, "scale": 1.0, "what": "MarketNet"}
+{"id": "stilt-reed/6f84a2092f985986", "key": "ARGSrdLakeBarter", "section": "show-stilt-reed/lake", "pos": [167444.9, 154056.0, 480.2], "turn": -0.0, "scale": 1.0, "what": "Barter"}
+{"id": "stilt-reed/7cb61595886b7ed2", "key": "ARGSrdLakeLine", "section": "show-stilt-reed/lake", "pos": [168168.0, 154910.7, 555.8], "turn": -3.141593, "scale": 1.0, "what": "Line"}
+{"id": "stilt-reed/26832b7b5676151a", "key": "ARGSrdLakeHook", "section": "show-stilt-reed/lake", "pos": [167928.6, 154059.5, 401.8], "turn": -0.0, "scale": 1.0, "what": "Hook"}
+{"id": "stilt-reed/a1b592eaa9401dd3", "key": "ARGSrdLakeFrontRail", "section": "show-stilt-reed/lake", "pos": [168000.0, 154000.0, 420.0], "turn": -0.0, "scale": 1.0, "what": "FrontRail"}
+{"id": "stilt-reed/0bf79ea3294b02cd", "key": "ARGSrdLakePierRail", "section": "show-stilt-reed/lake", "pos": [168168.0, 154420.0, 42.0], "turn": -0.0, "scale": 1.0, "what": "PierRail"}
+{"id": "stilt-reed/e4659a26945e642b", "key": "ARGSrdLakePierFeet", "section": "show-stilt-reed/lake", "pos": [168000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "PierFeet"}
+{"id": "stilt-reed/717578bd9d10057b", "key": "ARGSrdLakeCatch", "section": "show-stilt-reed/lake", "pos": [168188.3, 154532.7, 42.0], "turn": -0.0, "scale": 1.0, "what": "Catch"}
+{"id": "stilt-reed/c502496bda8055c5", "key": "ARGSrdLakeMoor", "section": "show-stilt-reed/lake", "pos": [168102.9, 154284.9, 42.0], "turn": -0.0, "scale": 1.0, "what": "Moor"}
+{"id": "stilt-reed/65bec971178c31a3", "key": "ARGSrdLakeSkiff", "section": "show-stilt-reed/lake", "pos": [168170.8, 153663.3, 0.0], "turn": -0.12, "scale": 1.0, "what": "Skiff"}
+{"id": "stilt-reed/06e8f59a1a7a8277", "key": "ARGSrdLakePainter", "section": "show-stilt-reed/lake", "pos": [168000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "Painter"}
+{"id": "stilt-reed/309dc0a858c84eb5", "key": "ARGSrdLakeBollard", "section": "show-stilt-reed/lake", "pos": [167687.8, 153599.6, 42.0], "turn": -0.0, "scale": 1.0, "what": "Bollard"}
+{"id": "stilt-reed/cece7a78c639b65e", "key": "ARGSrdLakeBollard", "section": "show-stilt-reed/lake", "pos": [167977.6, 153599.6, 42.0], "turn": -0.0, "scale": 1.0, "what": "Bollard"}
+{"id": "stilt-reed/bb8a58c66c38e6bd", "key": "ARGSrdLakeBollard", "section": "show-stilt-reed/lake", "pos": [167977.6, 153728.4, 42.0], "turn": -0.0, "scale": 1.0, "what": "Bollard"}
+{"id": "stilt-reed/e777cf287c221fb8", "key": "ARGSrdLakeLily0", "section": "show-stilt-reed/lake", "pos": [167440.0, 153440.0, 1.0], "turn": -0.0, "scale": 1.0, "what": "Lily0"}
+{"id": "stilt-reed/832348111cd5335f", "key": "ARGSrdLakeLily1", "section": "show-stilt-reed/lake", "pos": [167160.0, 153230.0, 1.0], "turn": -1.0, "scale": 1.0, "what": "Lily1"}
+{"id": "stilt-reed/c4b86f05efb25ed4", "key": "ARGSrdLakeLily0", "section": "show-stilt-reed/lake", "pos": [168280.0, 153510.0, 1.0], "turn": -2.0, "scale": 1.0, "what": "Lily0"}
+{"id": "stilt-reed/dd50ac081d446ef9", "key": "ARGSrdLakeLily1", "section": "show-stilt-reed/lake", "pos": [168700.0, 153370.0, 1.0], "turn": -3.0, "scale": 1.0, "what": "Lily1"}
+{"id": "stilt-reed/a9b6d389df84e743", "key": "ARGSrdLakeLily0", "section": "show-stilt-reed/lake", "pos": [168420.0, 154140.0, 1.0], "turn": -4.0, "scale": 1.0, "what": "Lily0"}
+{"id": "stilt-reed/d42c1395c3dccfea", "key": "ARGSrdLakeLily1", "section": "show-stilt-reed/lake", "pos": [167020.0, 153650.0, 1.0], "turn": -5.0, "scale": 1.0, "what": "Lily1"}
+{"id": "stilt-reed/15ea147d20e37bde", "key": "ARGSrdLakeStall", "section": "show-stilt-reed/lake", "pos": [167412.0, 154047.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Stall"}
+{"id": "stilt-reed/67714f0ef0d690e8", "key": "ARGSrdLakeBale", "section": "show-stilt-reed/lake", "pos": [167370.0, 154049.0, 480.2], "turn": -0.0, "scale": 1.0, "what": "Bale"}
+{"id": "stilt-reed/79f8eccb2cefc50c", "key": "ARGSrdLakeStall", "section": "show-stilt-reed/lake", "pos": [168112.0, 154047.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Stall"}
+{"id": "stilt-reed/47f94e10ba2a4c24", "key": "ARGSrdLakeBale", "section": "show-stilt-reed/lake", "pos": [168070.0, 154049.0, 480.2], "turn": -0.08, "scale": 1.0, "what": "Bale"}
+{"id": "stilt-reed/aa35113974c6e7f7", "key": "ARGSrdLakeStall", "section": "show-stilt-reed/lake", "pos": [168406.0, 154047.6, 420.0], "turn": -0.0, "scale": 1.0, "what": "Stall"}
+{"id": "stilt-reed/92953ac5bf2e28c5", "key": "ARGSrdLakeBale", "section": "show-stilt-reed/lake", "pos": [168364.0, 154049.0, 480.2], "turn": -0.16, "scale": 1.0, "what": "Bale"}
+{"id": "stilt-reed/af02fb0bc4241215", "key": "ARGSrdLakeCraneCoil", "section": "show-stilt-reed/lake", "pos": [168784.0, 153674.5, 514.5], "turn": -0.0, "scale": 1.0, "what": "CraneCoil"}
 {"id": "stilt-reed/f800a807d181f216", "key": "ARGSrdWeirHouse", "section": "show-stilt-reed/weir", "pos": [139510.0, 140210.0, 154.0], "turn": -0.0, "scale": 1.0, "what": "the weir-keepers' house"}
 {"id": "stilt-reed/0e53b79348b3433f", "key": "ARGSrdWeirPool", "section": "show-stilt-reed/weir", "pos": [139510.0, 140210.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the pool under the house"}
 {"id": "stilt-reed/3a212e610079b333", "key": "ARGSrdSmokeCap", "section": "show-stilt-reed/weir", "pos": [139510.0, 140308.0, 435.4], "turn": -0.0, "scale": 1.0, "what": "smoke cap"}

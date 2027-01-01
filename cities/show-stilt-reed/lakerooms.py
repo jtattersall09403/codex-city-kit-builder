@@ -42,10 +42,10 @@ def make(k):
         r.shell("LakeTread",lambda:frame.stair(2.6,2.06,.9,COAST,"",seed=9),(1.42,-.14,0),math.pi/2)
         r.zone("B",(-2.,-2.6,2.6),(2.,2.6,5.3))
         r.held("bed","saxhleel bed","bed",W("w",.68,"B"),"above the stock",user=owner,must=True)
-        r.held("strong","small chest","container",W("s",.97,"B"),"the day's takings",contents="valuables",lock=3,owner=owner)
+        r.held("strong","small chest","container",W("e",.81,"B"),"the day's takings",contents="valuables",lock=3,owner=owner)
         r.held("drawers","chest of drawers","container",W("n",.78,"B"),"ceremonial clothes",contents="clothes",owner=owner)
         r.held("desk","square table","table",W("s",.45 if i==0 else .32,"B"),"private workbench")
-        r.held("chair","stool" if i==0 else "saxhleel chair","seat",A("desk","front",.06),"for writing",user=owner)
+        r.held("chair","stool" if i==0 else "saxhleel chair","seat",A("desk","front",.06,slide=.18),"for writing",user=owner)
         r.held("cloth","small hanging","dressing",H("n",.18,1.78,"B"),"the family weave")
         r.held("sign","small hanging","dressing",H("e",.78,1.78),"a pledge from the boat guild")
         r.goods("private",dict(on="desk"),"household",["ink","pen","book","candle",items[0]],"a tally of the trade")
@@ -66,7 +66,7 @@ def make(k):
         length,pos,yaw = 3.2,(.86,.93,0),0.
         for side,reason in (("n","fixed chart and shelf above the kegs"),("s","two wide openings over the water")):
             r.free(side,"zone:A",reason,wall=side)
-        r.held("poster","small hanging","dressing",H("e",.22,1.67),"colours of the ferry")
+        r.held("poster","small hanging","dressing",H("e",.11,1.75),"colours of the ferry")
         r.held("bills","small wall map","dressing",H("e",.82,1.66),"a route to the back landings")
         r.held("ale","wide barrel stand","store",W("n",.51),"first tapping")
         r.held("reserve","narrow barrel stand","store",W("n",.85),"dark ale")

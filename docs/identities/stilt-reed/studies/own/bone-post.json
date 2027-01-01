@@ -4,14 +4,18 @@
   "skull-yard-bone-post-1.jpg",
   "skull-yard-bone-post-2.jpg",
   "skull-yard-bone-post-3.jpg",
-  "skull-yard-bone-post-4.jpg"
+  "skull-yard-bone-post-4.jpg",
+  "skull-left.jpg",
+  "skull-right.jpg"
  ],
  "renders_sha": [
   "0405d248077c76e2d1e70c69cfed8240d34b7819e5d7a0ba21b76116764b19f1",
   "8f4da9aa3380f7b141f5a9a0f9b8fabe7260ee0c8dfb2e8b9e0c4687620a137e",
   "dfa71896fa904365bab8667ecc8c377ea247b5bf8b63036a2831ec49a1672856",
   "d022a7bfcdbb1d1600def8f3f1d4acb6870ef2bceada0877598426cfd1f50730",
-  "d44844a9f2b49656be853498fb8c4341ddd5c7896ed137042fae219825016fb2"
+  "d44844a9f2b49656be853498fb8c4341ddd5c7896ed137042fae219825016fb2",
+  "17341ee06aaa73b53f5e72cb92a009392520d3653782682bea9fa38c9f351c15",
+  "c52e81f8a93d1c5aff994d4b8c138df7ebf2808f7c767bde90a68e9070782a04"
  ],
  "levels": [
   {
@@ -38,6 +42,16 @@
    "render": 5,
    "score": 96,
    "says": "Detailed bindings, staggered bone charms, pegged skins and busy work areas. Less surface wear on the screens and decking."
+  },
+  {
+   "render": 6,
+   "score": 96,
+   "says": "Fractured arches, suspended teeth, the lashed lamp arm and stretched hides sustain the level of the study. The walkway and lamp foot are more evenly finished."
+  },
+  {
+   "render": 7,
+   "score": 97,
+   "says": "Pitted bone, hairline fissures merging into deep splits, visible hide lacing and chipped teeth give comparable detail. The dark runs at tooth roots are more evenly spaced."
   }
  ],
  "squares": [
@@ -468,7 +482,179 @@
    "shows": "Sack and woodpile alongside rib foot",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Bound arch against canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Spine joints lashed to cracked ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Tooth garland between ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Tied rib behind raised skull rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Hides on narrow drying frames",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Hoop and suspended lamp on braced post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Mask and bones before hide screens",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Stitched skin inside thick socket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Frame feet and rope near planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Post foot and scattered bones beside boards",
+   "wrong": [],
+   "small": [
+    "The straight plank edges show little wear beside the bone pile."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Stacked parcels at rib foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Lower jaw spur over grass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Cracked brow and raised ridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Shallow fissures down crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Trees over tapering crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Leaf shadows on trees beyond muzzle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Laced hide behind socket rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Open stitches and small bone aperture",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Pitted ridge across deep nostril",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Rounded nose against leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Rear teeth over grass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Broken tip among long teeth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Dark streaks down to tooth roots",
+   "wrong": [],
+   "small": [
+    "Dark streaks recur at fairly regular intervals."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Front fangs clear of ground",
+   "wrong": [],
+   "small": []
   }
  ],
- "enough": "Main approach plus four other yard cameras cover skull profile, waterside huts, stilt bases, gate and the inside of the rib shelter."
+ "enough": "Main approach plus four other yard cameras cover skull profile, waterside huts, stilt bases, gate and the inside of the rib shelter. The left enlargement covers the drying frames, lamp, rib lashings and hanging ornaments up to the jaw hinge. The right follows the brow and hide stitches across to the nostril and the whole front tooth row."
 }
