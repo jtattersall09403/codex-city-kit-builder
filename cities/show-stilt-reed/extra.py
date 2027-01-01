@@ -108,7 +108,7 @@ def weir(s, g):
     for i, (x, y, h) in enumerate(((13.9, -5.4, 2.0), (14.6, -4.2, 2.4), (15.0, -5.6, 1.8), (-13.2, -6.6, 2.2), (-13.9, -7.4, 1.8), (-12.9, -7.8, 2.0))):
         s.plant("reed", (x, y, g(x, y)-.05), h, "the river's edge", i*1.3)
     s.put("Y_CreelA", lambda: riverside.creel(.62, .22, 1), (-6.45, -2.25, 2.2), 0, "a creel on the deck")
-    s.put("Y_CreelB", lambda: base.many([lambda m, k=k: m.add(water.trap(.8, .19, k+3, 0), ((0, .06, .03)[k], (0, .40, .20)[k], (0, 0, .33)[k]), .1*k) for k in range(3)]), (-8.0, -6.15, 2.2), .1, "eel traps in a heap")
+    s.put("Y_CreelB", lambda: base.many([lambda m, k=k: m.add(water.trap(.8, .19, k+3, 0), ((0, .06, .03)[k], (0, .40, .20)[k], (0, 0, .33)[k]), .1*k) for k in range(3)]), (-9.03, -2.98, 2.2), .1, "eel traps in a heap")
     s.put("Y_CreelA", None, (-5.05, -6.2, 2.2), 1.7, "another by it")
     s.put("Y_FloatHeap", lambda: riverside.floatheap(12, 5), (-7.55, -9.6, 1.0), .4, "net floats on the landing")
     s.put("Y_Tray", lambda: riverside.tray(.7, .8, 3, .06), (-8.7, -1.98, 2.2+1.55), 0, "a reed tray hung on the house")

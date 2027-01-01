@@ -4171,7 +4171,7 @@
 "radius": 16.4
 },
 "ARGSrdDRoseHouseTrunk": {
-"triangles": 2326,
+"triangles": 1990,
 "sheets": [
 "SrMetal",
 "SrOak",
@@ -4198,16 +4198,16 @@
 "radius": 29.2
 },
 "ARGSrdDSkullRoomBlanket": {
-"triangles": 3696,
+"triangles": 3952,
 "sheets": [
 "SrYarn"
 ],
 "middle": [
 2.2,
--4.5,
--9.6
+-4.0,
+-10.0
 ],
-"radius": 59.2
+"radius": 61.2
 },
 "ARGSrdDSkullRoomCaptured": {
 "triangles": 2546,
@@ -5602,9 +5602,9 @@
 "middle": [
 0.0,
 0.5,
-12.5
+4.4
 ],
-"radius": 55.6
+"radius": 54.1
 },
 "ARGSrdDVaultRail": {
 "triangles": 708,
@@ -5641,6 +5641,19 @@
 -7.7
 ],
 "radius": 35.7
+},
+"ARGSrdDVaultSwimmerGate": {
+"triangles": 1002,
+"sheets": [
+"SrBrick",
+"SrWhite"
+],
+"middle": [
+0.0,
+170.5,
+106.4
+],
+"radius": 270.9
 },
 "ARGSrdDVaultTally": {
 "triangles": 561,
