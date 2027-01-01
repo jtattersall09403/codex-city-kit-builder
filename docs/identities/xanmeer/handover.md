@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street oven and fruit shelf in street.py, fittings.py and furnishing.py. Recheck four spaces and render the walk.
+**In hand** — Middle street first revision. All four records solve. Draw and check the new walk from the exported street.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

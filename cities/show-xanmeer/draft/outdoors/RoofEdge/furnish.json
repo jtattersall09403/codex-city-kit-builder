@@ -23,16 +23,16 @@
    "piece": "wide basket",
    "role": "store",
    "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.54
+    "at": "mat",
+    "side": "right",
+    "gap": 0.4
    },
    "why": "gourds, just cut",
    "pose": [
-    -13.65,
-    -3.691,
+    -15.095,
+    -2.4,
     4.928,
-    3.1416
+    0.0
    ],
    "form": "King of the Murkmire.esp:08EADD"
   },
@@ -51,6 +51,25 @@
     "Skyrim.esm:034D22",
     "Dragonborn.esm:017008",
     "Skyrim.esm:01BCBC"
+   ]
+  },
+  {
+   "id": "garden-rim-all",
+   "role": "goods",
+   "put": {
+    "on": "garden-rim"
+   },
+   "goods": "kitchen",
+   "owner": "the cooks",
+   "amount": "full",
+   "why": "gourds and onions on the sunny coping",
+   "items": [
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:034D22"
    ]
   }
  ],
