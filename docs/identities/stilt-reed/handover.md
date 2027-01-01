@@ -1,7 +1,7 @@
 # Stilt-reed in progress
 
 Eight prior passes stand. Full inherited build complete in cities/show-stilt-reed/draft.
-Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Next pack
+Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. Next repack
 with tools/explore.py and draw harbour, PostHouse, RoofHouse, RoseHouse, Vault,
 WeirHouse, HullHouse, skull and SkullRoom in wide.py. First review is two-harbours.
 No new verdicts yet.

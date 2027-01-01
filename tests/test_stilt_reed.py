@@ -138,3 +138,18 @@ def test_a_row_of_pales_stands_in_the_ground_and_follows_its_line():
         for t in (.2, .5, .8):
             q = np.array(a)*(1-t)+np.array(b)*t
             assert np.linalg.norm(P[:, :2]-q, axis=1).min() < .3
+
+
+def test_cold_painter_registers_every_exported_sheet():
+    """A scene import can hide omissions in the standalone painter."""
+    import subprocess
+    code = """
+import json
+import paint
+costs = json.loads((paint.OUT.parent / 'cost.json').read_text())
+required = {sheet for row in costs.values() for sheet in row['sheets']}
+missing = required - paint.PAINT.keys()
+assert not missing, missing
+assert 'SrAmber' in paint.LIT
+"""
+    subprocess.run([sys.executable, "-c", code], cwd=ROOT/"cities/show-stilt-reed", check=True)

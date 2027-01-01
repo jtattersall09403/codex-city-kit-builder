@@ -11,9 +11,10 @@ import finery  # noqa: E402,F401  (adds SrFine, SrNet and SrOak)
 import carved  # noqa: E402  (adds SrCarved and SrBust)
 import handworn  # noqa: E402,F401  (adds SrHearth, SrRust, SrNet and SrFlake)
 import mire, slough, pelt  # noqa: E401,E402,F401  (add SrMire, SrSlough and SrPelt)
+import trove  # noqa: E402,F401  (registers the hide lantern, limestone, ticking and gilding)
 from sheets import field  # noqa: E402
 
-LIT = "SrGlass", "SrDay", "SrLit", "SrEmber", "SrAshes", "SrCoals"          # sheets that give light
+LIT = "SrAmber", "SrGlass", "SrDay", "SrLit", "SrEmber", "SrAshes", "SrCoals"          # sheets that give light
 OUT = HERE/"draft"/"maps"
 
 
@@ -37,6 +38,8 @@ def main(want):
     OUT.mkdir(parents=True, exist_ok=True)
     def complete(k):
         suffixes = [".png", "_d.png", "_n.png"]
+        if k in LIT:
+            suffixes.append("_g.png")
         if k in (carved.SHEET, carved.HEAD):
             suffixes.append(".npz")
         return all((OUT/f"{k}{suffix}").is_file() for suffix in suffixes)
