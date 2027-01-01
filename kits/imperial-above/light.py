@@ -103,7 +103,7 @@ def sealamp(r=.62, high=1.55, seed=0):
     for i in range(n):
         a, b = TAU*i/n, TAU*(i+1)/n; p, q = P(a, r, z0), P(b, r, z0); e = [0, 0, high]; m.quad('iwglass', p, q, q+e, p+e, [(0, 0), (1, 0), (1, 1), (0, 1)], 1.); m.quad('iwglass', q, p, p+e, q+e, [(0, 0), (1, 0), (1, 1), (0, 1)], .8); m.beam('iwmetal', p-[0, 0, .03], p+e, .05, .05, uvrow=(B.v('bar', 0), B.v('bar', 1)))
         for z in (z0, z0+high*.5, z1): m.beam('iwmetal', P(a, r, z), P(b, r, z), .06, .05, uvrow=(B.v('strap', 0), B.v('strap', 1)))
-    craft.turned(m, (0, 0, z1), (0, 0, 1), [(0, r*1.16), (.05, r*1.18), (.12, r*1.0), (.30, r*.62), (.42, r*.34), (.48, r*.36), (.56, r*.30), (.60, r*.12), (.74, .07), (.84, .11), (.94, .07), (1.06, .01)], B, 'plate', 16); m.solid((0, 0, 1.2), (r*2, r*2, 2.4)); m.flame = (0, 0, z0+.05); return m
+    craft.turned(m, (0, 0, z1), (0, 0, 1), [(0, r*1.16), (.05, r*1.18), (.12, r*1.0), (.30, r*.62), (.42, r*.34), (.48, r*.36), (.56, r*.30), (.60, r*.12), (.74, .07), (.84, .11), (.94, .07), (1.06, .01)], B, 'plate', 16); m.parts['iwmetal'] = [(P_, U_, C_*np.array([.60, .82, .72]), N_) for P_, U_, C_, N_ in m.parts['iwmetal']]; m.solid((0, 0, 1.2), (r*2, r*2, 2.4)); m.flame = (0, 0, z0+.05); return m
 
 
 def sailhood(r=4.3, high=4.2, mouth=-.6, seed=0, spars=7, span=2.15, col=(.20, .18, .17)):

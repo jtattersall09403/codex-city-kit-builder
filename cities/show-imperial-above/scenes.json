@@ -1,0 +1,154 @@
+{
+ "kit": "imperial-above",
+ "scenes": [
+  {
+   "id": "cage-watch",
+   "title": "The cage on the Thorn road",
+   "peoples": [
+    "empire"
+   ],
+   "review": true,
+   "line": "Giant snakes hunt this road after dark, so the soldiers who watch it sleep in an iron cage that the Legion built for beasts, and the beasts are in the pit below.",
+   "centre": [
+    0,
+    0
+   ],
+   "radius": 38,
+   "rooms": [
+    "BeastPit"
+   ],
+   "start": [
+    -7,
+    -19,
+    -0.11,
+    15
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the road",
+     "eye": [
+      -10.5,
+      -17.0,
+      1.75
+     ],
+     "look": [
+      0.6,
+      0,
+      5.4
+     ],
+     "lens": 24
+    },
+    {
+     "name": "at the foot of the steps",
+     "eye": [
+      4.6,
+      -14.4,
+      1.75
+     ],
+     "look": [
+      -0.8,
+      -1,
+      5.0
+     ],
+     "lens": 21
+    },
+    {
+     "name": "from the well",
+     "eye": [
+      15.0,
+      -4.0,
+      1.7
+     ],
+     "look": [
+      0,
+      0.5,
+      5.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "inside the cage",
+     "eye": [
+      -0.6,
+      -4.5,
+      4.55
+     ],
+     "look": [
+      0.6,
+      4,
+      3.9
+     ],
+     "lens": 17
+    },
+    {
+     "name": "by the scaffold",
+     "eye": [
+      -15.6,
+      -4.2,
+      1.75
+     ],
+     "look": [
+      -4,
+      2,
+      4.6
+     ],
+     "lens": 24
+    },
+    {
+     "name": "on the sand",
+     "room": "BeastPit",
+     "eye": [
+      -2.6,
+      -4.3,
+      1.55
+     ],
+     "look": [
+      1.8,
+      5.2,
+      1.35
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the burst pen",
+     "room": "BeastPit",
+     "eye": [
+      -0.8,
+      0.6,
+      1.5
+     ],
+     "look": [
+      5.4,
+      5.8,
+      1.35
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the benches",
+     "room": "BeastPit",
+     "eye": [
+      1.6,
+      3.6,
+      1.55
+     ],
+     "look": [
+      -2.0,
+      -6,
+      1.1
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "outpost-23-m64",
+    "blackrose-prison",
+    "fort-reedmoth",
+    "imperial-ruin-22-m105"
+   ],
+   "covers": [],
+   "props": "imp"
+  }
+ ]
+}

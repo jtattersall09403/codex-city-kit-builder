@@ -237,12 +237,12 @@ def curtain(long=8.4, high=5.2, state='whole', seed=0, holes=(), thick=1.7, tear
     return weathered(m)
 
 
-def steps(high, wide=1.3, run=.30, seed=0, side='l', wall_=True, rail=False, foot=0.):
+def steps(high, wide=1.3, run=.30, seed=0, side='l', wall_=True, rail=False, foot=0., both=False):
     """A flight of stone up along a wall behind it: climbs to +x from the origin at its foot, its back (y = 0) on the wall, `wide` toward -y. Treads are single worn stones on a solid block."""
     m = Mesh(); g = rnd(seed, 101); n = max(1, round((high-foot)/.20)); r = (high-foot)/n
     for i in range(n):
         x, z = i*run, foot+(i+1)*r; c = g.uniform(.84, 1.10)*WARM; block(m, (x+run/2+.02, -wide/2-g.uniform(0, .02), z-r-.02), (run+.06, wide+g.uniform(0, .05), r+.02), arris=.03, jag=.010, seed=int(g.integers(999)), skip='', col=c); m.solid((x+run/2, -wide/2, (z+foot-.4)/2), (run, wide, z-foot+.4))
-        if wall_ and z-r > foot+.02: P = [(x, -wide+.03, foot-.4), (x+run, -wide+.03, foot-.4), (x+run, -wide+.03, z-r), (x, -wide+.03, z-r)]; m.quad('iwstone', *P)
+        if wall_ and z-r > foot+.02: P = [(x, -wide+.03, foot-.4), (x+run, -wide+.03, foot-.4), (x+run, -wide+.03, z-r), (x, -wide+.03, z-r)]; m.quad('iwstone', *P); both and m.quad('iwstone', (x+run, -.03, foot-.4), (x, -.03, foot-.4), (x, -.03, z-r), (x+run, -.03, z-r))
     L = n*run; m.quad('iwstone', (L, -wide+.03, foot-.4), (L, 0, foot-.4), (L, 0, high-.02), (L, -wide+.03, high-.02))
     if rail: [craft.pin(m, (i*run+.1, -wide+.10, foot+(i+1)*r), (i*run+.1, -wide+.10, foot+(i+1)*r+.95), .016, I, 'bar', sides=5, heads=(False, False)) for i in range(0, n, 3)]; m.beam('iwmetal', (.1, -wide+.10, foot+r+.95), (((n-1)//3*3)*run+.1, -wide+.10, foot+((n-1)//3*3+1)*r+.95), .04, .03, uvrow=(I.v('bar', 0), I.v('bar', 1)))
     return m
@@ -287,19 +287,21 @@ def covered(w, d, rise, fallen=0., seed=0, cover='iwslate'):
     """The workings' hipped roof in slate or round tile, with a ridge of half-round tiles and, in tile, a row of them along each eave."""
     m = T.roof(w, d, rise, fallen, seed)
     if cover != 'iwslate' and 'iwslate' in m.parts: m.parts[cover] = [(P, U*.5, C, N) for P, U, C, N in m.parts.pop('iwslate')]
+    if not fallen and 'iwwood' in m.parts:                                  # nobody sees a whole roof's frame but for the tails of its rafters
+        m.parts['iwwood'] = [tuple(a[k] for a in q) for q in m.parts['iwwood'] for k in (((np.abs(q[0][..., 0]) > w/2-.35) | (np.abs(q[0][..., 1]) > d/2-.35)).any(1),) if k.any()]
     g = rnd(seed, 121); h, e = w/2, d/2; rl = max(.4, h-e*.8); ov = .45; clay = np.array([.95, .58, .46]) if cover == 'iwtile' else np.array([.62, .64, .68])
     def half(a, b, r=.115, n=5, c=1.):                                      # one round tile from a down to b, its hollow under it
         a, b = np.array(a, float), np.array(b, float); u = craft.unit(b-a); s = craft.unit(np.cross(u, (0, 0, 1))); v = np.cross(s, u); v = v if v[2] > 0 else -v; A = np.linspace(-.1, math.pi+.1, n+1); R = [[p+s*q*r*math.cos(x)+v*r*q*math.sin(x) for x in A] for p, q in ((a, .88), (b, 1.06))]
         for i in range(n): T.facing(m, 'iwdress', [R[0][i], R[0][i+1], R[1][i+1], R[1][i]], s*math.cos((A[i]+A[i+1])/2)+v*math.sin((A[i]+A[i+1])/2), None, clay*c)
         c_ = b+v*.0; [T.facing(m, 'iwdress', [c_, R[1][i], R[1][i+1]], u, None, clay*c*.35) for i in range(n)]
     gone = lambda x: (x/h*.5+.5) > 1-fallen-.12 if fallen else False
-    run = [(-rl, 0, rise+.08), (rl, 0, rise+.08)]; hips = [[(sx*rl, 0, rise+.08), (sx*(h+ov), sy*(e+ov), -.25)] for sx in (-1, 1) for sy in (-1, 1)]
+    run = [(-rl, 0, rise-.03), (rl, 0, rise-.03)]; hips = [[(sx*rl, 0, rise-.03), (sx*(h+ov), sy*(e+ov), -.38)] for sx in (-1, 1) for sy in (-1, 1)]
     for a, b in (run, *hips):
         a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b-a); n = max(2, round(L/.36))
         for i in range(n):
             p, q = a+(b-a)*i/n, a+(b-a)*(i+1.16)/n
             if gone((p[0]+q[0])/2) or g.random() < .06: continue
-            half(p+[0, 0, .03], q+[0, 0, .045], .125, c=g.uniform(.7, 1.15))
+            half(p+[0, 0, .0], q+[0, 0, .018], .15, c=g.uniform(.7, 1.15))
     if cover == 'iwtile':
         for sy in (-1, 1):
             sl = (rise+.35)/(e+ov)
@@ -406,7 +408,7 @@ def fireplace(w=1.5, high=3.4, seed=0, hood='brick', kettle=True, id='hearth', g
     for q in (-1, 1):
         z = 0.; j = 0
         while z < lin-.05: hh = min(g.uniform(.28, .40), lin-z); hh = lin-z if lin-z-hh < .16 else hh; block(m, (q*(a+.17), -o/2, z), (.36+.05*(j % 2), o+.06*(j % 2), hh-.008), arris=.035, jag=.01, seed=int(g.integers(99)), skip='', col=g.uniform(.78, 1.06)*WARM); z += hh; j += 1
-        m.solid((q*(a+.17), -o/2, .7), (.38, o, 1.4)); joinery.bracket(m, (q*(a+.17), -o+.02, lin+.02), (0, -1, 0), craft.Stock('iwdress', {k: (0., .5) for k in ('board0', 'edge', 'end')}, BAY, 'stone'), .26, .46, thick=.20, kind='scroll')
+        m.solid((q*(a+.17), -o/2, .7), (.38, o, 1.4)); joinery.bracket(m, (q*(a+.17), -o+.02, lin+.02), (0, -1, 0), craft.Stock('iwdress', {k: (0., .5) for k in W.rows}, BAY, 'stone'), .26, .46, thick=.20, kind='scroll')
     n = 5
     for i in range(n): x = (i-(n-1)/2)*(w+.72)/n; block(m, (x, -o/2, lin), ((w+.72)/n-.008, o+.08, .34+(.05 if i == n//2 else 0)), arris=.035, jag=.01, seed=i, skip='', col=g.uniform(.80, 1.06)*WARM)
     block(m, (0, -o/2-.10, lin+.38), (w+1.06, o+.30, .10), arris=.035, seed=7, skip=''); block(m, (0, -.62, -.06), (w+1.3, 1.2, .12), arris=.04, seed=8, skip='b', jag=.01, col=.9)
@@ -421,3 +423,30 @@ def fireplace(w=1.5, high=3.4, seed=0, hood='brick', kettle=True, id='hearth', g
     row = hearth.fire(m, (0, -.34, .06), min(.52, a*.62), E, W, id=id, logs=4, seed=seed); [m.beam('iwmetal', (x, -.62, .0), (x, -.62, .26), .05, .05, uvrow=(I.v('bar', 0), I.v('bar', 1)), ends=True) for x in (-.42, .42)]; m.beam('iwmetal', (-.55, -.62, .20), (.55, -.62, .20), .035, .035, uvrow=(I.v('bar', 0), I.v('bar', 1)))
     if kettle: hearth.crane(m, (-a+.10, -.10, .05), I, high=1.05, reach=min(.62, a*.8)); m.solid((0, -.3, .1), (w, .6, .2))
     return m, row
+
+
+def paving(line, wide=2.6, seed=0, height=lambda x, y: 0., lost=.16, kerb=True, sunk=.05):
+    """An old paved road along a line of points: set stones of unlike size in rough rows with a kerb, some tipped, some gone to mud. height(x, y): the ground."""
+    m = Mesh(); g = rnd(seed, 341); L_ = [np.array(p, float) for p in line]
+    for a, b in zip(L_, L_[1:]):
+        L = float(np.linalg.norm(b-a)); u = (b-a)/L; o = np.array([-u[1], u[0]]); y0 = math.atan2(u[1], u[0]); s = 0.
+        while s < L:
+            r = g.uniform(.46, .78); q = -wide/2
+            while q < wide/2-.1:
+                w = min(g.uniform(.45, .95), wide/2-q); w = wide/2-q if wide/2-q-w < .2 else w; p = a+u*(s+r/2)+o*(q+w/2); z = height(*p); edge = abs(q+w/2)/(wide/2)
+                if g.random() > lost*(1+edge): h = g.uniform(.02, .07); block(m, (*p, z-.16-sunk+h), (r-.03-g.uniform(0, .03), w-.03-g.uniform(0, .03), .20), yaw=y0+g.uniform(-.05, .05), arris=.05, jag=.03, seed=int(g.integers(999)), skip='b', col=g.uniform(.66, 1.02)*WARM)
+                q += w
+            if kerb:
+                for f in (-1, 1): p = a+u*(s+r/2)+o*f*(wide/2+.13); g.random() > .14 and block(m, (*p, height(*p)-.18), (r-.02, .22, .30+g.uniform(-.02, .03)), yaw=y0+g.uniform(-.03, .03), arris=.045, jag=.02, seed=int(g.integers(999)), skip='b', col=g.uniform(.72, 1.0)*WARM)
+            s += r
+    return m
+
+
+def rail(pts, high=.98, seed=0, every=1.0):
+    """An iron rail round an edge: bars with knobs, a flat rail and a middle bar."""
+    m = Mesh(); v = (I.v('bar', 0), I.v('bar', 1))
+    for a, b in zip(pts, pts[1:]):
+        a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b-a); n = max(1, round(L/every))
+        for i in range(n+1): p = a+(b-a)*i/n; m.beam('iwmetal', p, p+[0, 0, high], .036, .036, uvrow=v); craft.turned(m, p+[0, 0, high], (0, 0, 1), [(0, .024), (.03, .042), (.07, .030), (.10, .008)], I, 'worn', 6)
+        m.beam('iwmetal', a+[0, 0, high-.02], b+[0, 0, high-.02], .05, .025, uvrow=v); m.beam('iwmetal', a+[0, 0, high*.5], b+[0, 0, high*.5], .024, .024, uvrow=v); m.solid((a+b)/2+[0, 0, high/2], (L, .08, high), math.atan2(b[1]-a[1], b[0]-a[0]))
+    return m

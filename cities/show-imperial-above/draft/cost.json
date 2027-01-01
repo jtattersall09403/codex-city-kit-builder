@@ -1,0 +1,855 @@
+{
+"ARGImpBenchA01p92A12p758R5p42Se2": {
+"triangles": 348,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+-282.7,
+291.7,
+31.0
+],
+"radius": 216.2
+},
+"ARGImpBenchA03p421A14p328R5p42Se1": {
+"triangles": 392,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+-296.9,
+-270.0,
+30.8
+],
+"radius": 228.5
+},
+"ARGImpBenchA0m1p187A1m0p279R5p42Se0": {
+"triangles": 392,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+296.8,
+-270.0,
+31.0
+],
+"radius": 228.7
+},
+"ARGImpBlanketSe0": {
+"triangles": 4253,
+"sheets": [
+"ImperialAbove\\iwweave",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+-0.4,
+0.0,
+23.1
+],
+"radius": 99.7
+},
+"ARGImpBlanketSe1": {
+"triangles": 4244,
+"sheets": [
+"ImperialAbove\\iwweave",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+-0.4,
+0.0,
+23.1
+],
+"radius": 99.7
+},
+"ARGImpBlanketSe2": {
+"triangles": 4247,
+"sheets": [
+"ImperialAbove\\iwweave",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+-0.4,
+0.0,
+23.1
+],
+"radius": 99.7
+},
+"ARGImpBlanketSe3": {
+"triangles": 4251,
+"sheets": [
+"ImperialAbove\\iwweave",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+-0.4,
+0.0,
+23.1
+],
+"radius": 99.7
+},
+"ARGImpCageBlocks": {
+"triangles": 114,
+"sheets": [
+"ImperialAbove\\iwdress"
+],
+"middle": [
+36.1,
+23.1,
+31.2
+],
+"radius": 104.5
+},
+"ARGImpCageCreeper0": {
+"triangles": 988,
+"sheets": [
+"ImperialAbove\\iwleaf",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+345.7,
+281.7,
+101.6
+],
+"radius": 128.8
+},
+"ARGImpCageCreeper1": {
+"triangles": 688,
+"sheets": [
+"ImperialAbove\\iwleaf",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+-70.8,
+443.6,
+98.8
+],
+"radius": 118.4
+},
+"ARGImpCageCreeper2": {
+"triangles": 992,
+"sheets": [
+"ImperialAbove\\iwleaf",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+-413.8,
+-138.3,
+108.6
+],
+"radius": 126.4
+},
+"ARGImpCageCreeper3": {
+"triangles": 692,
+"sheets": [
+"ImperialAbove\\iwleaf",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+359.1,
+-253.2,
+105.5
+],
+"radius": 115.8
+},
+"ARGImpCageHearth": {
+"triangles": 2552,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwember",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+0.7,
+-0.0,
+48.8
+],
+"radius": 98.6
+},
+"ARGImpCageLamp": {
+"triangles": 949,
+"sheets": [
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwglass",
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+0.0,
+0.0,
+-47.5
+],
+"radius": 68.0
+},
+"ARGImpCageLeaf": {
+"triangles": 416,
+"sheets": [
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+42.7,
+-0.6,
+80.1
+],
+"radius": 89.0
+},
+"ARGImpCageR5p45To9p0": {
+"triangles": 14006,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+0.0,
+0.0,
+354.5
+],
+"radius": 658.9,
+"big": true,
+"kind": "building"
+},
+"ARGImpCageRoad": {
+"triangles": 22342,
+"sheets": [
+"ImperialAbove\\iwdress"
+],
+"middle": [
+15.7,
+-875.0,
+11.7
+],
+"radius": 2415.1,
+"big": true,
+"kind": "building"
+},
+"ARGImpCageUnder": {
+"triangles": 70,
+"sheets": [
+"ImperialAbove\\iwsand",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+0.0,
+0.0,
+122.5
+],
+"radius": 197.3
+},
+"ARGImpCageWash": {
+"triangles": 476,
+"sheets": [
+"ImperialAbove\\iwcloth",
+"ImperialAbove\\iwfibre"
+],
+"middle": [
+-11.4,
+326.7,
+310.3
+],
+"radius": 180.0
+},
+"ARGImpCageWell": {
+"triangles": 582,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwearth",
+"ImperialAbove\\iwflag",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+129.4,
+0.0,
+96.2
+],
+"radius": 174.5
+},
+"ARGImpCageWellhead": {
+"triangles": 574,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+-0.0,
+-0.3,
+85.8
+],
+"radius": 152.4
+},
+"ARGImpDeckringR15p0We3p7951914291880920p52p724p15": {
+"triangles": 4500,
+"sheets": [
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+-0.1,
+0.1,
+-9.8
+],
+"radius": 492.7
+},
+"ARGImpDoorCageWellH2p02He0p2W1p0": {
+"triangles": 950,
+"sheets": [
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+34.9,
+0.0,
+70.7
+],
+"radius": 79.0
+},
+"ARGImpDoorPitH2p1He0p2W1p12": {
+"triangles": 1059,
+"sheets": [
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+39.1,
+0.0,
+73.5
+],
+"radius": 83.4
+},
+"ARGImpDrumfootHi2p9R6p1": {
+"triangles": 7611,
+"sheets": [
+"ImperialAbove\\iwbrick",
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwflag",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+-0.2,
+-0.1,
+45.5
+],
+"radius": 650.4,
+"big": true,
+"kind": "building"
+},
+"ARGImpLanternCageBracket": {
+"triangles": 1020,
+"sheets": [
+"ImperialAbove\\iwglass",
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+0.0,
+-22.1,
+-15.8
+],
+"radius": 39.4
+},
+"ARGImpLanternCagePost2p7": {
+"triangles": 1169,
+"sheets": [
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwglass",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+16.8,
+0.0,
+84.6
+],
+"radius": 114.0
+},
+"ARGImpLitterN120R0p9Se0": {
+"triangles": 360,
+"sheets": [
+"ImperialAbove\\iwfibre"
+],
+"middle": [
+-1.1,
+3.3,
+1.2
+],
+"radius": 105.3
+},
+"ARGImpLitterN120R0p9Se1": {
+"triangles": 360,
+"sheets": [
+"ImperialAbove\\iwfibre"
+],
+"middle": [
+0.1,
+-8.5,
+1.3
+],
+"radius": 113.4
+},
+"ARGImpLitterN120R0p9Se2": {
+"triangles": 360,
+"sheets": [
+"ImperialAbove\\iwfibre"
+],
+"middle": [
+6.8,
+-6.5,
+1.3
+],
+"radius": 106.5
+},
+"ARGImpMilestone": {
+"triangles": 84,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwearth"
+],
+"middle": [
+1.4,
+1.1,
+28.8
+],
+"radius": 59.9
+},
+"ARGImpPegrailHa1Se2Wi1p5Z2p3": {
+"triangles": 3106,
+"sheets": [
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+0.0,
+-9.9,
+139.6
+],
+"radius": 60.8
+},
+"ARGImpPegrailHa2Se0Wi1p5Z2p3": {
+"triangles": 2349,
+"sheets": [
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+0.0,
+-6.9,
+135.3
+],
+"radius": 62.9
+},
+"ARGImpPegrailHa7Se1Wi1p5Z2p3": {
+"triangles": 2330,
+"sheets": [
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+0.0,
+-9.9,
+147.1
+],
+"radius": 57.4
+},
+"ARGImpPenDe3p3H2p3ScFalseSe0W1p9": {
+"triangles": 1239,
+"sheets": [
+"ImperialAbove\\iwbrick",
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwearth",
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwflag",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+0.4,
+97.6,
+90.6
+],
+"radius": 191.1
+},
+"ARGImpPenDe3p3H2p3ScFalseSe1W1p9": {
+"triangles": 1273,
+"sheets": [
+"ImperialAbove\\iwbrick",
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwearth",
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwflag",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+-5.2,
+116.8,
+90.6
+],
+"radius": 189.7
+},
+"ARGImpPenDe3p3H2p3ScFalseSe2W1p9": {
+"triangles": 1258,
+"sheets": [
+"ImperialAbove\\iwbrick",
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwearth",
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwflag",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+-12.5,
+124.1,
+90.4
+],
+"radius": 195.4
+},
+"ARGImpPenDe4p0H3p15ScTrueSe3W2p5": {
+"triangles": 473,
+"sheets": [
+"ImperialAbove\\iwbrick",
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwearth",
+"ImperialAbove\\iwflag",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+1.2,
+140.0,
+120.7
+],
+"radius": 216.8
+},
+"ARGImpPengateH2p3Se0StShutW1p9": {
+"triangles": 560,
+"sheets": [
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+0.0,
+0.0,
+84.7
+],
+"radius": 112.5
+},
+"ARGImpPengateH2p3Se1StShutW1p9": {
+"triangles": 560,
+"sheets": [
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+0.0,
+0.0,
+84.7
+],
+"radius": 112.5
+},
+"ARGImpPengateH2p3Se2StShutW1p9": {
+"triangles": 560,
+"sheets": [
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+0.0,
+0.0,
+84.7
+],
+"radius": 112.5
+},
+"ARGImpPengateH3p15Se3StBurstW2p5": {
+"triangles": 888,
+"sheets": [
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+0.0,
+-35.5,
+114.4
+],
+"radius": 154.3
+},
+"ARGImpPitLines": {
+"triangles": 632,
+"sheets": [
+"ImperialAbove\\iwcloth",
+"ImperialAbove\\iwfibre"
+],
+"middle": [
+3.2,
+-2.2,
+200.5
+],
+"radius": 467.6
+},
+"ARGImpPitWay": {
+"triangles": 1099,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwflag",
+"ImperialAbove\\iwstone",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+0.0,
+-88.5,
+94.5
+],
+"radius": 183.0
+},
+"ARGImpRingpitPe1p57079632679489661p92p30p071p92p33p07159265358979331p92p30p822p53p15R7p0": {
+"triangles": 7402,
+"sheets": [
+"ImperialAbove\\iwbrick",
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwflag",
+"ImperialAbove\\iwsand",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+-0.0,
+-2.4,
+136.0
+],
+"radius": 723.7,
+"big": true,
+"kind": "building"
+},
+"ARGImpRoadchainWi4p6": {
+"triangles": 1650,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+-0.4,
+0.0,
+28.0
+],
+"radius": 194.2
+},
+"ARGImpRoofbeamsPo8R7p0Rp5p05": {
+"triangles": 9327,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwearth",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwstone",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+0.0,
+0.0,
+143.5
+],
+"radius": 748.0,
+"big": true,
+"kind": "building"
+},
+"ARGImpScaffoldHi4p9": {
+"triangles": 5233,
+"sheets": [
+"ImperialAbove\\iwfibre",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwweave",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+-24.7,
+0.0,
+216.9
+],
+"radius": 315.6
+},
+"ARGImpShacklesSe0": {
+"triangles": 1661,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+0.0,
+-3.9,
+81.3
+],
+"radius": 53.8
+},
+"ARGImpShacklesSe1": {
+"triangles": 2250,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+0.0,
+-3.9,
+81.3
+],
+"radius": 53.8
+},
+"ARGImpShowTreeH12p0KiBroadSe0": {
+"triangles": 1376,
+"sheets": [
+"ImperialAbove\\iwbark",
+"ImperialAbove\\iwleaf",
+"ImperialAbove\\iwmoss"
+],
+"middle": [
+17.2,
+-34.6,
+450.5
+],
+"radius": 715.2
+},
+"ARGImpShowTreeH12p0KiBroadSe1": {
+"triangles": 1392,
+"sheets": [
+"ImperialAbove\\iwbark",
+"ImperialAbove\\iwleaf",
+"ImperialAbove\\iwmoss"
+],
+"middle": [
+9.2,
+1.0,
+422.0
+],
+"radius": 688.9
+},
+"ARGImpShowTreeH15p0KiCypressSe0": {
+"triangles": 1942,
+"sheets": [
+"ImperialAbove\\iwbark",
+"ImperialAbove\\iwleaf",
+"ImperialAbove\\iwmoss"
+],
+"middle": [
+14.1,
+-23.0,
+541.1
+],
+"radius": 758.1
+},
+"ARGImpShowTreeH15p0KiCypressSe1": {
+"triangles": 1942,
+"sheets": [
+"ImperialAbove\\iwbark",
+"ImperialAbove\\iwleaf",
+"ImperialAbove\\iwmoss"
+],
+"middle": [
+8.0,
+6.9,
+540.2
+],
+"radius": 747.9
+},
+"ARGImpShowTreeH15p0KiCypressSe2": {
+"triangles": 1950,
+"sheets": [
+"ImperialAbove\\iwbark",
+"ImperialAbove\\iwleaf",
+"ImperialAbove\\iwmoss"
+],
+"middle": [
+-11.1,
+-33.7,
+549.7
+],
+"radius": 787.0
+},
+"ARGImpStepRailLPtm1p0499999999999998m10p30p35m1p0499999999999998m6p52p9": {
+"triangles": 328,
+"sheets": [
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+-73.5,
+-588.0,
+151.6
+],
+"radius": 186.1
+},
+"ARGImpStepRailRPt1p0499999999999998m10p30p351p0499999999999998m6p52p9": {
+"triangles": 328,
+"sheets": [
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+73.5,
+-588.0,
+151.6
+],
+"radius": 186.1
+},
+"ARGImpStepsBoTrueHi2p9Ru0p3Wi2p3": {
+"triangles": 669,
+"sheets": [
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+148.6,
+-81.0,
+87.5
+],
+"radius": 206.5
+},
+"ARGImpWallrootsHi3p6N7Se0": {
+"triangles": 6263,
+"sheets": [
+"ImperialAbove\\iwbark"
+],
+"middle": [
+-4.9,
+-9.2,
+126.6
+],
+"radius": 229.1,
+"big": true,
+"kind": "building"
+},
+"ARGImpWallrootsHi3p6N7Se1": {
+"triangles": 6792,
+"sheets": [
+"ImperialAbove\\iwbark"
+],
+"middle": [
+8.9,
+-9.7,
+126.5
+],
+"radius": 197.0,
+"big": true,
+"kind": "building"
+},
+"ARGImpWallrootsHi3p6N7Se2": {
+"triangles": 6412,
+"sheets": [
+"ImperialAbove\\iwbark"
+],
+"middle": [
+23.1,
+-8.2,
+126.2
+],
+"radius": 206.8,
+"big": true,
+"kind": "building"
+},
+"ARGImpWellRailPtm2p949m0p5582p9m1p124m2p942p9m2p268m3p8152p9m4p092m1p4332p9": {
+"triangles": 556,
+"sheets": [
+"ImperialAbove\\iwmetal"
+],
+"middle": [
+-182.6,
+-153.1,
+240.8
+],
+"radius": 162.6
+}
+}

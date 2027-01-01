@@ -1,7 +1,7 @@
 """The ground of a scene, for the show alone: a sheet of mud and turf over a height, with water where it is low. A real place has its own land."""
 import math
 import numpy as np
-from scenekit import Mesh
+from lite.mesh import Mesh
 from lite.rock import _noise
 
 

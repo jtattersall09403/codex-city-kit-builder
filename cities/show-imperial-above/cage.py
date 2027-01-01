@@ -1,0 +1,109 @@
+"""The cage watch: an iron dome on a drum beside the road, where soldiers sleep behind bars; under its floor the ring where the beasts were set to fight."""
+import math
+import numpy as np
+from scenekit import Mesh, Space, held
+from lite import cover, craft, drape, hearth, wares, works
+import dress, land, sets, stone, tower, vault, watch                                      # noqa: F401
+from looks import BAY, DYES, E, F, I, W, WV
+P = tower.polar; UP = 2.9; Q = math.pi/2; SPIN = -Q; BED = [-.98+k*.62 for k in range(8)]
+WA = math.radians(210)+.13; WU = np.array([-math.sin(WA), math.cos(WA), 0]); WC = P(WA, 3.40, 0)          # the well of the stair: its middle line, and the way it falls
+
+
+def blanket(seed=0, col=(.34, .33, .30), stripe=(.52, .20, .14)):
+    """A made-up cot: a frame of hewn rails on turned feet, its tick, sheet and army blanket with a red stripe."""
+    from lite import joinery
+    m = Mesh(); w, l = .92, 2.02
+    for x in (-w/2+.05, w/2-.05):
+        craft.member(m, (x, -l/2+.05, .30), (x, l/2-.05, .30), .07, .13, W, 'beam1', seed=seed, col=.8)
+        for y in (-l/2+.06, l/2-.06): joinery.turn(m, (x, y, 0), (0, 0, 1), joinery.FINIALS['stack'], W, r=.055, h=.26, sides=8); joinery.finial(m, (x, y, .36), (0, 0, 1), W, 'knob', r=.05, h=.30 if y > 0 else .12)
+    for y in (-l/2+.06, l/2-.06): craft.member(m, (-w/2, y, .31), (w/2, y, .31), .06, .12, W, 'beam0', seed=seed+1, col=.8)
+    for z in (.50, .62): craft.member(m, (-w/2+.05, l/2-.06, z), (w/2-.05, l/2-.06, z), .03, .08, W, 'board1', seed=seed+2, col=.85)
+    drape.bed(m, (0, 0, .34), l-.16, w-.14, WV, col=col, seed=seed, stripes=[(.12, .17, stripe), (.20, .22, stripe)]); m.solid((0, 0, .26), (w, l, .52)); return m
+
+
+def pit():
+    d = Space('BeastPit', 'The pit under the cage', 'ring', 'the garrison', 'a purse for whoever goes down onto the sand and wins; bets on the beasts; an iron goad on the back wall of the burst pen')
+    pens = ((Q, 1.9, 2.3), (.07, 1.9, 2.3), (math.pi-.07, 1.9, 2.3), (.82, 2.5, 3.15)); R_ = 7.0
+    d.put(watch.ringpit, pens=pens, r=R_); d.put(watch.roofbeams, r=R_, posts=8, rp=5.05)
+    for i, (a, w, h) in enumerate(pens):
+        at = P(a, R_-.0, 0); d.put(watch.pen, at+P(a, .10, 0), a-Q, w=w, h=h, deep=3.3 if i < 3 else 4.0, seed=i, scorched=i == 3); d.put(watch.pengate, at, a-Q+math.pi, w=w, h=h, state=('shut', 'shut', 'shut', 'burst')[i], seed=i, section='iron')
+    for k, (a, b) in enumerate(((math.radians(-68), math.radians(-16)), (math.radians(196), math.radians(248)), (math.radians(110), math.radians(158)))): d.put(watch.bench, (0, 0, 0), a0=round(a, 3), a1=round(b, 3), r=5.42, seed=k, section='fixed')
+    # the way in, at the south
+    at = P(-Q, R_, 0); m = Mesh(); q = stone.wall(3.0, 3.0, .5, [stone.hole(1.5, 'door', glass=False)], 'stone', foot=-.3, proud=0, inner=False, clip=False); m.add(q, (1.5, -2.0, 0), math.pi); [m.quad('iwstone', *V, None, .7) for V in ([(-.78, 0, 0), (-.78, -2., 0), (-.78, -2., 2.6), (-.78, 0, 2.6)], [(.78, -2., 0), (.78, 0, 0), (.78, 0, 2.6), (.78, -2., 2.6)])]; m.quad('iwflag', (-.78, -2.3, 0), (.78, -2.3, 0), (.78, .1, 0), (-.78, .1, 0), None, .8); m.quad('iwwood', (-.78, .1, 2.5), (.78, .1, 2.5), (.78, -2., 2.5), (-.78, -2., 2.5), None, .5); m.solid((0, -1.1, -.15), (1.6, 2.6, .3)); [m.solid((x, -1., 1.3), (.3, 2.2, 2.8)) for x in (-.94, .94)]; d.own('PitWay', m, at)
+    d.put(vault.leaf_wood, at+[-.56, -2.16, .02], 0, w=1.12, h=2.10, head=.2, name='DoorPit', section='door', id='BeastPit/pit'); d.door('pit', at+[0, -2.0, 0], 0, 'outside', 'ARGImpDoorPit')
+    # what hangs and lies about
+    for i, a in enumerate((math.radians(-112), math.radians(-67.5), math.radians(157.5), math.radians(22.5))): d.lamp(f'post{i}', P(a if i else math.radians(-112.5), 4.76, 2.35), a+Q if i else math.radians(-112.5)+Q)
+    for i, a in enumerate((math.radians(-42), math.radians(222), math.radians(134))): d.put(dress.pegrail, P(a, R_-.14, 0), a-Q, seed=i, wide=1.5, z=2.3, hang=(2, 7, 1)[i], section='fixed')
+    m = Mesh(); g = np.random.default_rng(3)
+    for a0, a1, k in ((-1.15, -.42, 0), (2.02, 2.68, 1)): dress.line(m, P(a0, 5.2, 3.25), P(a1, 5.2, 3.2), 5, 30+k, sag=.2, long=(.35, .6), wide=(.3, .5))
+    d.own('PitLines', m, section='mending')
+    for i, (a, r) in enumerate(((-1.25, 5.9), (2.9, 6.3), (1.2, 6.2), (-.1, 5.9), (3.5, 6.0))): d.put(dress.litter, P(a, r, .0), a, seed=i % 3, r=.9, n=120, section='mending')
+    for i, a in enumerate((math.radians(67), math.radians(112), math.radians(-157))): d.put(dress.wallroots, P(a, R_-.06, 0), a-Q, seed=i, n=7, high=3.6, section='marsh')
+    for i, a in enumerate((math.radians(25), math.radians(160))): d.put(dress.shackles, P(a, R_-.14, 0), a-Q, seed=i, section='fixed')
+    d.glow((0, 0, 3.6), (.78, .88, .92), 9., watts=330.); d.glow((0, 0, 1.5), (.72, .84, .86), 7., watts=90.); [d.glow(P(a, 5.3, 2.2), (1., .74, .44), 5., kind='lamp glow', watts=34.) for a in (-.75, 2.35, 3.9)]; d.glow(P(.82, 8.6, 1.6), (.9, .5, .3), 3.5, kind='ember glow', watts=6.); d.ambient = (.080, .074, .064)
+    d.bounds = ((-R_, -R_, -.1), (R_, R_, 4.05))
+    d.zone('S', (-4.0, -6.9, 0), (4.0, -5.1, 3.5), 'where the bets are taken', 's'); d.zone('M', (-3.3, -3.3, -.1), (3.3, 3.3, 3.8), 'the sand', 's'); d.zone('D', (-.7, -8.9, 0), (.7, -6.95, 2.4), 'the way in', 's')
+    st = lambda id, pc, deg, r, *a, turn=None, **k: d.stand(id, pc, P(math.radians(deg), r, 0), math.radians(deg)-Q if turn is None else turn, *a, **k)
+    st('bets', 'small table', -103.5, 6.15, 'table', 'the runner\'s table: bets, dye samples, a cup', items=['coin', 'coin#1', 'ink', 'book:The Pig Children', 'beaker', 'dye', 'dye#2', 'candle'], user='the dye runner', turn=.25); st('bets-seat', 'stool', -104, 5.3, 'seat', 'the runner\'s own', user='the dye runner', turn=.4)
+    st('beer', 'stack of small casks', -76, 6.5, 'store', 'beer, at twice the price'); st('water', 'store barrel', 192, 6.45, 'container', 'water for the sand and the wounded', owner='the garrison', contents='food'); st('feed', 'store barrel', 163, 6.5, 'container', 'meat for the pens', owner='the garrison', contents='food'); st('sand', 'tied sack', -11, 6.4, 'store', 'clean sand'); st('crates', 'stack of crates', 65, 6.5, 'store', 'collars and chain'); st('arms', 'weapon rack', 27, 6.5, 'store', 'lent to those who go down', items=['iron dagger', 'axe', 'blade'])
+    d.reserve('purse', 'top', P(math.radians(-82), 6.5, 0), 0, (.6, .5, .02)); d.goods('purse-on', {'on': 'purse'}, ['bucket', 'meat', 'broom'], 'a bucket of meat and a broom', 'the garrison', 'stores', 'some')
+    for i, (deg, its, why) in enumerate(((-42, ['bottle', 'beaker#2', 'bread', 'cloak'], 'a bottle, a crust and somebody\'s cloak'), (222, ['beaker', 'apple', 'boot', 'coin'], 'a beaker, an apple and a boot'), (134, ['bottle#2', 'bowl', 'candle', 'bun'], 'left from last night'))): d.reserve(f'seat{i}', 'top', P(math.radians(deg), 6.3, 0), math.radians(deg)-Q, (1.3, .40, .88)); d.goods(f'seat{i}-on', {'on': f'seat{i}'}, its, why, 'those who came to bet', 'household', 'some')
+    d.leave('sand-free', 'zone:M', 'the ring is kept clear: this is where they fight')
+    for s in 'nesw': [d.leave(f'bare-{z}{s}', f'zone:{z}', 'the round wall behind has its pegs, lamps and benches', wall=s) for z in 'SMD']
+    return d
+
+
+def shape(X, Y):
+    r = np.hypot(X, Y); z = .12*np.sin(X*.31+1)*np.sin(Y*.27)+.10*np.sin(X*.11)*np.cos(Y*.13+2); t = Y+12.5+1.6*np.sin(X*.07); z = np.where(r < 8, z*np.clip((r-6)/2, 0, 1), z); z = z-.10*np.exp(-(t/2.2)**2)-.55*np.exp(-((t+4.6)/1.1)**2); z = z+1.9*np.clip((Y-15)/16, 0, 1)**1.3+1.0*np.clip((np.abs(X)-22)/20, 0, 1); z = z-1.5*np.exp(-(((X-22)/6.)**2+((Y-5)/5.)**2)); f = np.clip(1.6-np.hypot(np.maximum(np.abs(X-9.9)-4.2, 0), np.maximum(np.abs(Y+6.6)-2.9, 0))/1.5, 0, 1); return z*(1-f)          # level ground round the well
+
+
+def outside():
+    d = Space('cage-yard', 'The cage by the road', 'works', 'the garrison', 'a bunk behind bars for the night, soup and dried fish, and a bet on the beasts below', outside=True); d.shape = shape; h = lambda x, y: float(shape(np.array([[x]]), np.array([[y]]))[0, 0]); road = lambda x: -12.5-1.6*math.sin(x*.07)
+    d.put(watch.drumfoot, (0, 0, 0), high=UP, r=6.1); d.put(watch.deckring, (0, 0, UP), r1=5.0, well=(WA, .50, 2.72, 4.15)); d.put(watch.cage, (0, 0, UP), r=5.45, top=9.0, section='iron')
+    m = Mesh(); A = np.linspace(0, math.tau, 25); m.poly('iwsand', [P(a, 1.9, .9) for a in A[:-1]], None, .42); tower.ringwall(m, 1.75, .9, UP-.3, 'iwstone', True, n=24, col=.30); d.own('CageUnder', m)          # what one sees through the grate: the sand far down
+    half = .62/5.45; a = SPIN-half; d.put(watch.cagegate, P(a, 5.45, UP+.03), SPIN+Q+1.9, name='CageLeaf', section='swing')
+    w = 2.3; d.put(stone.steps, (w/2*-1, -6.25-15*.30, 0), Q, high=UP, wide=w, run=.30, both=True)
+    for s in (-1, 1): d.put(stone.rail, (0, 0, 0), pts=((s*(w/2-.1), -10.3, .35), (s*(w/2-.1), -6.5, UP)), name=f'StepRail{"LR"[s > 0]}', section='iron')
+    # the well of the stair: four walls of stone, a flight, an oak door at its foot
+    m = Mesh(); L = 3.3; c0 = WC-WU*L/2; out = WC/np.linalg.norm(WC); ya = math.atan2(WU[1], WU[0]); q = Mesh(); q.add(stone.steps(2.4, 1.26, .262, seed=3), (0, 0, 0), 0)
+    n = 12
+    for i in range(n): x = .05+i*.245; z = UP-(i+1)*.2; vault.block(m, (x+.13, 0, z-.22), (.28, 1.22, .22), arris=.03, jag=.008, seed=i, skip='', col=.9); m.solid((x+.13, 0, z-.3), (.26, 1.22, .6))
+    for y, f in ((-.66, 1), (.66, -1)): tower.facing(m, 'iwstone', [(-.05, y, -.1), (L+.1, y, -.1), (L+.1, y, UP-.06), (-.05, y, UP-.06)], (0, f, 0), None, .8); m.solid((L/2, y*1.1, 1.3), (L, .12, 2.7))
+    z0 = UP-2.4; m.add(stone.wall(1.32, UP-z0-.06, .3, [stone.hole(.66, 'door', 0., 1.02, 2.06, glass=False, dark=True)], 'stone', foot=-.2, proud=0, inner=False, dress=False), (L+.02, .66, z0), -Q); tower.facing(m, 'iwflag', [(n*.245, -.66, z0), (L+.1, -.66, z0), (L+.1, .66, z0), (n*.245, .66, z0)], (0, 0, 1)); m.solid((L-.1, 0, z0-.2), (.7, 1.3, .4))
+    tower.facing(m, 'iwstone', [(-.05, -.66, UP-.5), (-.05, .66, UP-.5), (-.05, .66, UP-.05), (-.05, -.66, UP-.05)], (1, 0, 0), None, .8); d.own('CageWell', m, c0, ya)
+    e = c0+WU*(L+.10)+[0, 0, z0]; d.put(vault.leaf_wood, e+out*.0+np.array([math.cos(ya-Q), math.sin(ya-Q), 0])*.50+[0, 0, .02], ya+Q, w=1.0, h=2.02, head=.2, name='DoorCageWell', section='door', id='cage-yard/pit'); d.door('pit', e-WU*.12, math.degrees(math.atan2(-WU[0], -WU[1])), 'BeastPit', 'ARGImpDoorCageWell')
+    R = lambda s, t: tuple(float(v) for v in np.round(c0+WU*s+out*t+[0, 0, UP], 3)); d.put(stone.rail, (0, 0, 0), pts=(R(.3, -.72), R(L, -.72), R(L, .72), R(.3, .72)), name='WellRail', section='iron')
+    # seven bunks by the bars, heads out; the hearth on its slab, with the kettle
+    beds = [math.radians(v) for v in (-48, -20, 8, 36, 64, 92, 120)]
+    for i, a in enumerate(beds): d.put(blanket, P(a, 3.95, UP), a-Q, seed=i % 4, section='fixed'); d.reserve(f'bunk{i}', 'bed', P(a, 3.95, UP), a-Q, (.94, 2.04, .55))
+    m = Mesh(); vault.block(m, (0, 0, 0), (1.9, 1.5, .10), arris=.03, skip='b', jag=.02); f = hearth.ring(m, (0, 0, .10), .58, E, W, 'iwdress', id='cage-hearth', seed=4); hearth.crane(m, (-.78, .1, .1), I, high=1.25, reach=.76); m.solid((0, 0, .2), (1.3, 1.3, .4)); ha = math.radians(168); at = P(ha, 3.5, UP); d.own('CageHearth', m, at, .3); d.fires.append(dict(f, at=[float(at[0]), float(at[1]), float(UP+.16)]))
+    d.fires += [dict(id='great-lamp', kind='lantern', at=[0., 0., UP+6.25], width=.3, light=True, fixture='built in', high_up=True)]; m, b = wares.lantern('cage', 'rope', I, __import__('looks').GLASS, F, s=1.7, drop=.3); d.own('CageLamp', m, (0, 0, UP+6.9), section='lamp')
+    # the scaffold beside it, its pen and its tent
+    d.put(watch.scaffold, (-10.2, 2.4, h(-10.2, 2.4)), .35, high=4.9, section='timber')
+    d.own('CageWalk', dress.gangway((-8.9, 1.9, 4.9), P(math.radians(165), 6.0, 4.9), .9, seed=5, rail=True, foot=3.9), section='timber') if False else None
+    # the road with its chain, the milestone, the well
+    X = np.arange(-34, 35, 3.4); d.own('CageRoad', stone.paving(line=tuple((float(x), float(road(x))) for x in X), wide=3.0, height=h), section='ground')
+    d.put(watch.roadchain, (4.6, road(4.6), h(4.6, road(4.6))), Q-.09, wide=4.6, section='ground'); d.put(stone.milestone, (-5.2, -10.1, h(-5.2, -10.1)), .2, section='ground'); m = tower.wellhead(1); d.own('CageWellhead', stone.weathered(m), (10.6, -6.2, h(10.6, -6.2)), .4)
+    m = Mesh(); [m.add(vault.block(Mesh(), (0, 0, 0), (1.1, .8, .55), arris=.06, jag=.03, seed=i), p, y) for i, (p, y) in enumerate((((0, 0, -.1), .2), ((1.0, .5, -.1), .9), ((.3, .1, .44), .5)))]; d.own('CageBlocks', stone.weathered(m), (8.4, 3.2, h(8.4, 3.2)))
+    for i, (x, y) in enumerate(((-7.2, -6.6), (7.0, -7.4))): d.lamp(f'yard{i}', (x, y, h(x, y)-.05), .5-i*1.3, hang='post', high=2.7)
+    S = d.shell(); [d.own(f'CageCreeper{i}', dress.creeper(S, P(a, 6.3, .1), P(a, 1, 0), w_, 2.9, seed=i+2), section='green') for i, (a, w_) in enumerate(((math.radians(38), 2.6), (math.radians(100), 2.2), (math.radians(200), 2.8), (math.radians(-35), 2.0)))]
+    d.own('CageWash', (lambda m: (dress.line(m, P(math.radians(64), 5.3, UP+2.15), P(math.radians(120), 5.3, UP+2.1), 6, 4, sag=.25), m)[1])(Mesh()), section='mending')
+    # furniture
+    d.zone('A', (-4.3, -4.9, UP), (4.3, 4.3, UP+3.0), 'the sleeping floor behind the bars', 's', slab=None); d.zone('Y', (6.4, -9.2, 0), (13.4, -4.2, 3.4), 'the well', 's', slab=1.)
+    st = lambda id, pc, deg, r, *a, turn=None, **k: d.stand(id, pc, P(math.radians(deg), r, UP), math.radians(deg)-Q if turn is None else turn, *a, **k); O = 'the garrison'
+    st('table', 'small table', 196, 1.95+.35, 'table', 'soup, cards, and the log of who passed', items=['bowl', 'bread', 'bowl#2', 'beaker', 'book', 'candle', 'cheese'], user=O) if False else None
+    st('stool-1', 'stool', 150, 2.55, 'seat', 'drawn up to the soup', user=O, turn=-.4); st('wood', 'small firewood stack', 184, 4.6, 'store', 'cypress, split small'); st('chest-1', 'small chest', -62, 4.5, 'container', 'the sergeant\'s', owner='the sergeant', contents='household', lock=2); st('cask', 'store barrel', 142, 4.5, 'container', 'water, carried up each dusk', owner=O, contents='food'); st('arms', 'weapon rack', -76, 4.75, 'store', 'spears for what comes up to the bars', items=['axe', 'iron dagger'])
+    st('soup', 'stool', 196, 2.35, 'seat', 'the cook\'s', user=O, turn=.8); st('jar', 'tall jar', 156, 4.7, 'store', 'oil for the great lamp'); st('sack', 'tied sack', 178, 4.75, 'store', 'rice'); st('basket', 'lidded basket', 171, 4.75, 'store', 'dried fish, sold by the piece')
+    for i, a in enumerate(beds[:-1]): r = a+math.radians(14); d.reserve(f'by{i}', 'top', P(r, 4.55, UP), r-Q, (.42, .42, .02)); d.goods(f'by{i}-on', {'on': f'by{i}'}, [['boot', 'candle'], ['lantern', 'apple'], ['boot#2', 'beaker'], ['book', 'candle'], ['bottle', 'boot'], ['bowl', 'lantern']][i], ('boots and a candle', 'a lantern and an apple', 'boots and a cup', 'a book and a candle', 'a bottle and one boot', 'a bowl and a lantern')[i], O, 'household', 'some')
+    d.stand('well-bucket', 'short street bench', (8.55, -4.75, h(8.6, -5.0)), .1, 'seat', 'where carters wait for the chain', user='carters'); d.stand('cart', 'handcart on its legs', (12.2, -7.8, h(12.2, -7.8)), 1.1, 'store', 'left by a stone-carver'); d.stand('crate', 'stack of crates', (12.6, -5.4, h(12.6, -5.4)), 1.5, 'store', 'amber for Thorn, the lid still nailed')
+    for id, pc, x, y, t, why in (('planks', 'stack of crates', 7.0, -4.9, .2, 'hides and dye, waiting for the morning'), ('jars', 'stack of jars', 12.9, -6.8, 1.5, 'left to fill at the well'), ('sack-y', 'tied sack', 7.1, -5.9, .6, 'feed for the cart\'s ox'), ('basket-y', 'deep basket', 7.0, -6.6, .1, 'somebody\'s washing'), ('wood-y', 'firewood', 9.9, -4.55, .05, 'for whoever camps by the chain'), ('net-y', 'rope and net on a post', 13.0, -8.9, 1.2, 'snares for small snakes'), ('block-y', 'chopping block', 11.9, -4.9, .3, 'cypress, split here'), ('cask-y', 'stack of small casks', 8.2, -8.7, 3.2, 'beer for the watch, paid for with passage'), ('tall-y', 'tall jar', 9.0, -8.8, 1., 'dye, sealed')): d.stand(id, pc, (x, y, h(x, y)), t, 'store', why)
+    for s in 'nesw': [d.leave(f'bare-{z}{s}', f'zone:{z}', 'bars and open air', wall=s) for z in 'AY']
+    land.green(d, shape, 130, 40, 7, views=SCENE['views'], wet=(-2., 3.), min_r=8.5, tall=(.5, 1.5), clear=((-36, -14.6, 36, -10.4, .3), (-2, -11, 2, -6, .5)), kinds=('fern', 'leafy', 'reed', 'leafy', 'shrub', 'fern'))
+    land.wood(d, shape, [(-15, 12), (-8, 15), (4, 16), (12, 14), (18, 9), (-19, 4), (-17, -4), (19, -5), (-25, -20), (-11, -21), (8, -22), (22, -19), *land.ring_of_trees(64, 20, 70, 5, lambda x, y: abs(y+12.5) > 6, 4.2)], 9, (13, 21), .8, SCENE['views'])
+    return d
+
+
+SCENE = dict(id='cage-watch', title='The cage on the Thorn road', outside=outside, rooms=[pit], hour='dusk', review=True, start=(-7, -19, 15), radius=38,
+             line='Giant snakes hunt this road after dark, so the soldiers who watch it sleep in an iron cage that the Legion built for beasts, and the beasts are in the pit below.',
+             views=[('from the road', None, (-10.5, -17.0, 1.75), (0.6, 0, 5.4), 24), ('at the foot of the steps', None, (4.6, -14.4, 1.75), (-.8, -1, 5.0), 21), ('from the well', None, (15.0, -4.0, 1.7), (0, .5, 5.0), 24), ('inside the cage', None, (-.6, -4.5, UP+1.65), (.6, 4, UP+1.0), 17), ('by the scaffold', None, (-15.6, -4.2, 1.75), (-4, 2, 4.6), 24), ('on the sand', 'BeastPit', (-2.6, -4.3, 1.55), (1.8, 5.2, 1.35), 17), ('the burst pen', 'BeastPit', (-.8, .6, 1.5), (5.4, 5.8, 1.35), 20), ('the benches', 'BeastPit', (1.6, 3.6, 1.55), (-2.0, -6, 1.1), 17)],
+             stands_for=['outpost-23-m64', 'blackrose-prison', 'fort-reedmoth', 'imperial-ruin-22-m105'])
