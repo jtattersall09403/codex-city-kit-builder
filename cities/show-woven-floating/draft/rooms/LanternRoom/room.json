@@ -136,8 +136,8 @@
    "role": "berth",
    "id": "bunk1",
    "position": [
-    0.465,
-    3.832,
+    0.469,
+    3.862,
     0.0,
     -0.121
    ],
@@ -168,8 +168,8 @@
    "role": "berth",
    "id": "bunk2",
    "position": [
-    -2.015,
-    3.292,
+    -2.031,
+    3.318,
     0.0,
     0.549
    ],
@@ -200,8 +200,8 @@
    "role": "berth",
    "id": "bunk3",
    "position": [
-    -3.637,
-    1.293,
+    -3.665,
+    1.303,
     0.0,
     1.229
    ],
@@ -232,8 +232,8 @@
    "role": "berth",
    "id": "bunk4",
    "position": [
-    -3.641,
-    -1.281,
+    -3.669,
+    -1.291,
     0.0,
     1.909
    ],
@@ -446,10 +446,10 @@
    "role": "store",
    "id": "store7-spot",
    "position": [
-    3.111,
-    2.221,
+    2.426,
+    2.876,
     0.0,
-    2.191
+    2.441
    ],
    "extent": [
     0.52,
@@ -496,8 +496,8 @@
    "id": "bunk1",
    "kind": "bed",
    "at": [
-    0.465,
-    3.832,
+    0.469,
+    3.862,
     0.45
    ],
    "turn": 1.45,
@@ -518,8 +518,8 @@
    "id": "bunk2",
    "kind": "bed",
    "at": [
-    -2.015,
-    3.292,
+    -2.031,
+    3.318,
     0.45
    ],
    "turn": 2.12,
@@ -540,8 +540,8 @@
    "id": "bunk3",
    "kind": "bed",
    "at": [
-    -3.637,
-    1.293,
+    -3.665,
+    1.303,
     0.45
    ],
    "turn": 2.8,
@@ -562,8 +562,8 @@
    "id": "bunk4",
    "kind": "bed",
    "at": [
-    -3.641,
-    -1.281,
+    -3.669,
+    -1.291,
     0.45
    ],
    "turn": 3.48,
@@ -664,8 +664,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.465,
-    3.832,
+    0.469,
+    3.862,
     0.0
    ],
    "yaw": -0.0,
@@ -694,8 +694,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.015,
-    3.292,
+    -2.031,
+    3.318,
     0.0
    ],
    "yaw": -0.0,
@@ -724,8 +724,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -3.637,
-    1.293,
+    -3.665,
+    1.303,
     0.0
    ],
    "yaw": -0.0,
@@ -754,8 +754,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -3.641,
-    -1.281,
+    -3.669,
+    -1.291,
     0.0
    ],
    "yaw": -0.0,
@@ -784,8 +784,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.96,
-    -1.772,
+    -2.832,
+    -1.696,
     2.551
    ],
    "yaw": 1.20674,
@@ -799,9 +799,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.406,
-    -3.091,
-    2.505
+    -1.331,
+    -2.963,
+    2.507
    ],
    "yaw": -2.07322,
    "scale": 1.0,
@@ -814,9 +814,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.778,
-    -1.985,
-    2.515
+    -2.65,
+    -1.908,
+    2.516
    ],
    "yaw": -0.33886,
    "scale": 1.0,
@@ -829,9 +829,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.258,
-    -2.592,
-    2.538
+    -2.13,
+    -2.515,
+    2.546
    ],
    "yaw": -2.73286,
    "scale": 1.0,
@@ -844,9 +844,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.125,
-    -3.19,
-    2.494
+    -1.05,
+    -3.061,
+    2.497
    ],
    "yaw": -0.32502,
    "scale": 1.0,
@@ -854,29 +854,14 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/4399acb5dc255938",
-   "mesh": "ARGWfHungHerb1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -0.499,
-    -3.41,
-    2.549
-   ],
-   "yaw": -2.71745,
-   "scale": 1.0,
-   "section": "lantern-inn/LanternRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/3067dfd4c91357e8",
+   "id": "show-woven-floating/27f629c595ea4d9b",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.603,
-    -2.189,
-    2.502
+    -2.475,
+    -2.112,
+    2.505
    ],
    "yaw": -0.28447,
    "scale": 1.0,
@@ -884,16 +869,31 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/068e954cf8570f17",
+   "id": "show-woven-floating/e50fe218eb18eb5c",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.734,
-    -2.976,
-    2.548
+    -1.659,
+    -2.848,
+    2.549
    ],
    "yaw": -1.10802,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/d6eab0cb35bc2981",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.503,
+    -2.902,
+    2.525
+   ],
+   "yaw": -1.62336,
    "scale": 1.0,
    "section": "lantern-inn/LanternRoom",
    "taken": true
@@ -904,24 +904,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.578,
-    -3.031,
-    2.524
-   ],
-   "yaw": -1.62336,
-   "scale": 1.0,
-   "section": "lantern-inn/LanternRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/911eec2b83f8c120",
-   "mesh": "ARGWfHungFish3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -0.829,
-    -3.294,
-    2.506
+    -0.754,
+    -3.165,
+    2.512
    ],
    "yaw": -1.61642,
    "scale": 1.0,
@@ -929,14 +914,14 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/9fd77716b372caab",
+   "id": "show-woven-floating/59b0ad31a04c71c9",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.646,
-    -3.358,
-    2.526
+    -0.571,
+    -3.229,
+    2.535
    ],
    "yaw": 0.69892,
    "scale": 1.0,
@@ -944,7 +929,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/2f790ebc705fc974",
+   "id": "show-woven-floating/9fef43c8cc73af37",
    "mesh": "ARGWfDressSacks27",
    "type": "STAT",
    "slot": null,
@@ -959,7 +944,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/379e4187a806ffde",
+   "id": "show-woven-floating/bab376e3d134478c",
    "mesh": "ARGWfDressJars27",
    "type": "STAT",
    "slot": null,
@@ -974,7 +959,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/32469ccc35eb07f6",
+   "id": "show-woven-floating/6e066624f942f3be",
    "mesh": "ARGWfDressJars33",
    "type": "STAT",
    "slot": null,
@@ -989,7 +974,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/f92c64ac0dea99d2",
+   "id": "show-woven-floating/b454096e6de982fc",
    "mesh": "ARGWfDressCoils25",
    "type": "STAT",
    "slot": null,
@@ -1004,7 +989,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/d1bed3f7a03ca262",
+   "id": "show-woven-floating/598f975d22a60c81",
    "mesh": "ARGWfDressCoils23",
    "type": "STAT",
    "slot": null,
@@ -1019,7 +1004,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/f5776f17c8777fa5",
+   "id": "show-woven-floating/c32ffec1f6021b94",
    "mesh": "ARGWfDressLanternroomfurbunk100",
    "type": "STAT",
    "slot": null,
@@ -1034,7 +1019,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/5c32f55ad2b34f18",
+   "id": "show-woven-floating/d7cb39a65d6186d9",
    "mesh": "ARGWfDressLanternroomfurbunk300",
    "type": "STAT",
    "slot": null,
@@ -1049,7 +1034,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/455daa4ae7d1ea62",
+   "id": "show-woven-floating/7eb289e5e92fb323",
    "mesh": "ARGWfDressLanternroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -1065,9 +1050,9 @@
   }
  ],
  "cost": {
-  "triangles": 104025,
+  "triangles": 105451,
   "draws": 12,
-  "placed": 30,
+  "placed": 29,
   "models": 2,
   "solids": 141
  }

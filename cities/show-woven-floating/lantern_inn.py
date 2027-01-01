@@ -33,7 +33,7 @@ def g_(sc, x, y): return float(sc.ground(x, y))
 
 def build():
     sc = Scene("lantern-inn", (400, 0), shore=shore)
-    sc.put("LeafAmber", W.leaf(P, seed=4), (0, 0, -99), 0., "a door of oiled hide", sig="DOOR")
+    sc.put("LeafAmber", W.leaf(P, seed=4), (0, 0, -99), 0., "a door of split boards under straps of old brass", sig="DOOR")
     sc.put("LeafStore", A.cap(P, seed=5), (0, 0, -99), 0., "a hatch of woven cane", sig="DOOR")
     sc.refs.clear()
     # ---- the lantern on its raft
@@ -41,6 +41,12 @@ def build():
     sc.put("RaftGreat", A.raft(P, 14.4, 14.4, round=True, floor="boards", seed=3, depth=2), (0, 0, 0), 0., "the great round raft", big=True)
     sc.put("Lantern", lantern(P), (0, 0, RAFT), look, "one lantern of oiled hide as large as a barn, lit from within", big=True)
     at = W.door_at(L["r"], L["h"], "lantern", 0.)[0]
+    dark = mesh.Mesh()                                      # the dark behind the leaf, so that no light shows round it
+    V_ = [np.array([0, a*1.22, b*1.05+.01]) for a, b in W.arch(W.DOOR_W+.10, W.DOOR_H, 13)]
+    dark.poly(P.fibre.mat, V_, [(q[1]/2, P.fibre.v("reed", .4)) for q in V_], .05)
+    if np.cross(V_[1]-V_[0], V_[6]-V_[1])[0] < 0:
+        dark = mesh.Mesh(); dark.poly(P.fibre.mat, V_[::-1], [(q[1]/2, P.fibre.v("reed", .4)) for q in V_[::-1]], .05)
+    sc.put("DoorDark", dark, spin(look) @ (at-np.array([.11, 0, 0]))+[0, 0, RAFT], look, "the dark in the inn's doorway")
     sc.door("lantern", type("q", (), dict(id="LanternRoom")), spin(look) @ at+[0, 0, RAFT], look, "LeafAmber", "Lantern", "the inn's door")
     # ---- the landing, from the bank to the raft
     sc.put("Landing", works.jetty([(0, -21.5), (0, -7.0)], 2.2, P.wood, P.fibre, z=.60, water=0., foot=-3.4, start=True, end=False, seed=3), (0, 0, 0), 0., "a plank landing", big=True)
@@ -278,24 +284,24 @@ def lantern_room():
     zg = 2.75
     st, a1 = F.round_stair(P, 3.9, .90, zg, -.95, 1.75, 2, radius=lambda z: T.radius(z)-.12)
     m.add(st)
-    m.add(F.ring_shelf(P, T.radius(zg)-.05, zg, 1.05, a1+.02, a1+TAU-1.75-.30, 5, posts=True, rail=.95, bays=9))
+    m.add(F.ring_shelf(P, T.radius(zg)-.05, zg, 1.20, a1+.02, a1+TAU-1.75-.30, 5, posts=True, rail=.95, bays=9))
     for i, q in enumerate((1.45, 2.12, 2.80, 3.48)):
-        r.add(F.berth(P, 1.95, .82, .40, i), spin(q) @ np.array([3.86, 0, 0]), q-TAU/4, id=f"bunk{i+1}")
+        r.add(F.berth(P, 1.95, .82, .40, i), spin(q) @ np.array([3.89, 0, 0]), q-TAU/4, id=f"bunk{i+1}")
         r.add(F.berth(P, 1.8, .74, .26, i+7), spin(q+.1) @ np.array([3.94, 0, 0])+[0, 0, zg], q+.1-TAU/4, id=f"loft-bunk{i+1}")
     for i, k in enumerate(("teal", "red", "bark", "teal")):
         r.bed(f"bunk{i+1}", P, k, 1.95, .82, .40, i, long=.55)
         r.bed(f"loft-bunk{i+1}", P, ("bark", "teal", "red", "bark")[i], 1.8, .74, .26, i+4, long=.6)
-    hang = lambda q, z, d=1.13: W.spin(q)*(T.radius(zg)-d)+Z*z
+    hang = lambda q, z, d=1.28: W.spin(q)*(T.radius(zg)-d)+Z*z
     for i, (q0, q1, k) in enumerate(((1.55, 2.05, "cloth"), (2.55, 3.0, "cloth"), (3.65, 4.05, "herb"), (4.15, 4.6, "both"))):
         L_.line(m, P, hang(q0, zg+.90) if k == "cloth" else hang(q0, zg-.18), hang(q1, zg+.90) if k == "cloth" else hang(q1, zg-.18), k, 3+i)
     for i, (q, what) in enumerate(((1.12, ("gourd", "gourd", "coil", "gourd")), (1.78, ("bag", "gourd", "gourd")), (2.46, ("gourd", "coil", "bag", "gourd")), (3.14, ("net", "gourd", "gourd")))):          # rails of gourds, flasks and guests' gear under the gallery's edge
-        m.add(L_.pegs(P, 1.45, what, 11+i), hang(q, zg-.42, 1.10), q-TAU/4)
+        m.add(L_.pegs(P, 1.45, what, 11+i), hang(q, zg-.42, 1.25), q-TAU/4)
     for i, (q, k) in enumerate(((.75, "red"), (1.30, "teal"), (2.05, "bark"), (2.62, "red"), (3.35, "ochre"))):          # and blankets airing over the rail above
-        c_, x_ = W.spin(q)*(T.radius(zg)-1.10)+Z*(zg+.90), W.spin(q+TAU/4)
+        c_, x_ = W.spin(q)*(T.radius(zg)-1.25)+Z*(zg+.90), W.spin(q+TAU/4)
         wool, band = L_.DYES[k]
         drape.over(m, c_-x_*.42, c_+x_*.42, .62, P.weave, col=wool, seed=i, stripes=[(.44, .48, band), (.51, .54, band)])
     L_.swag(m, P, hang(3.12, zg+.86), hang(3.55, zg+.86), .7, .5, 3)
-    m.add(L_.pegs(P, 1.5, ("gourd", "gourd", "bag", "coil"), 4), hang(4.36, zg-.55, 1.02), 4.36-TAU/4)
+    m.add(L_.pegs(P, 1.5, ("gourd", "gourd", "bag", "coil"), 4), hang(4.36, zg-.55, 1.17), 4.36-TAU/4)
     for i, (q, d) in enumerate(((.12, 2.55), (.30, 3.05), (.62, 3.15), (2.30, 1.62), (2.80, 1.55))):
         m.add(L_.drum(P, .20, .36, i), W.spin(q)*d, q)
     m.add(L_.rolls(P, 3, 1.1, .09, 3, "mat"), W.spin(-.52)*3.75, -.52-TAU/4)
@@ -325,7 +331,7 @@ def lantern_room():
         r.stand(f"store{i+2}", n, q, why, 4.6, z=zg, inner=3.6)
     for i, (x, y, t_, w_, d_) in enumerate(((.1, -2.35, .1, 1.9, 1.1), (-2.55, -.75, 1.4, 1.7, 1.0))):          # wet feet stop at the one; guests sit on the other with their backs to the light
         W.torn_mat(m, P, (x, y), t_, w_, d_, .026+.005*i, 41+i, (.95, .8)[i])
-    for i, (n, q, why) in enumerate((("tied sack", 1.22, "rice for the pot"), ("small wide basket", 5.62, "a guest's catch, left by the stair"))):
+    for i, (n, q, why) in enumerate((("tied sack", 1.36, "rice for the pot"), ("small wide basket", 5.62, "a guest's catch, left by the stair"))):
         r.stand(f"store{i+7}", n, q, why, 4.4, keep=[(0, 0, 1.4)], inner=2.2)
     r.stand("store6", "wicker basket", -.02, "a guest's wet boots and nets", 4.4, keep=[(0, 0, 1.4)], inner=2.4)
     r.left = [dict(id="walls", at="zone:A", why="nobody hangs anything on the walls, because Archon's pilots steer by them")]

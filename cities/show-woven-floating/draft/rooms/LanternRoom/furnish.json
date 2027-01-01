@@ -11,7 +11,7 @@
   {"id": "store3", "piece": "wide jar", "role": "store", "put": {"fills": "store3-spot"}, "why": "rice wine", "pose": [-1.973, -3.678, 2.75, 2.6494], "form": "ware:StoreJar"},
   {"id": "store4", "piece": "tied sack", "role": "store", "put": {"fills": "store4-spot"}, "why": "rice", "pose": [-1.211, -4.025, 2.75, 2.8494], "form": "ware:TiedSack"},
   {"id": "store5", "piece": "small lidded basket", "role": "store", "put": {"fills": "store5-spot"}, "why": "blankets", "pose": [-0.764, -4.144, 2.75, 2.9594], "form": "ArgoniaOwn.esp:0F70D1"},
-  {"id": "store7", "piece": "tied sack", "role": "store", "put": {"fills": "store7-spot"}, "why": "rice for the pot", "pose": [3.111, 2.221, 0.0, 5.3326], "form": "ware:TiedSack"},
+  {"id": "store7", "piece": "tied sack", "role": "store", "put": {"fills": "store7-spot"}, "why": "rice for the pot", "pose": [2.426, 2.876, 0.0, 5.5826], "form": "ware:TiedSack"},
   {"id": "store8", "piece": "small wide basket", "role": "store", "put": {"fills": "store8-spot"}, "why": "a guest's catch, left by the stair", "pose": [1.722, -3.496, 0.0, 3.5994], "form": "ArgoniaOwn.esp:0F70F7"},
   {"id": "store6", "piece": "wicker basket", "role": "store", "put": {"fills": "store6-spot"}, "why": "a guest's wet boots and nets", "pose": [2.822, -0.484, 0.0, 4.5426], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"}
  ],

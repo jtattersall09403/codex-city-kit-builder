@@ -80,4 +80,4 @@ def tumnatu(**k):
 
 def lantern_keepers(**k):
     """The pilots' people of the Topal waters: bent cane, amber hide, salvaged brass."""
-    return Folk("lantern-keepers", **k, new=(.92, .90, .84), old=(.60, .62, .66), finial="cap", rib="pole", door="hide")
+    return Folk("lantern-keepers", **k, new=(.92, .90, .84), old=(.60, .62, .66), finial="cap", rib="pole", door="boards")

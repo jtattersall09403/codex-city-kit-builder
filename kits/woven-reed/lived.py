@@ -170,7 +170,7 @@ def _coil(m, P, at, r=.17, seed=0, n=4):
     for i in range(n):
         k, d = r*g.uniform(.86, 1.10), g.uniform(-.02, .02)
         craft.rope(m, [at+V(k*math.sin(a)*.72+d, -.035-.016*i+.01*math.sin(3*a), -k*1.25+k*1.25*math.cos(a)) for a in np.linspace(0, TAU, 21)], .011, P.fibre, sides=5, col=g.uniform(.7, 1.), tail=False)
-    craft.bind(m, at-Z*r*.55+V(0, -.05, 0), V(1, .1, 0), .045, 4, P.fibre, .011)
+    craft.bind(m, at-Z*r*.55+V(0, -.05, 0), V(1, .1, 0), .032, 4, P.fibre, .008, 9)
 
 
 def _bag(m, P, at, seed=0, tone=(.40, .27, .17)):
@@ -180,9 +180,9 @@ def _bag(m, P, at, seed=0, tone=(.40, .27, .17)):
     for x in (-.115, .115):
         craft.rope(m, [at+V(0, -.02, 0), at+V(x*s*.9, -.05, -.18*s), at+V(x*s, -.085, -.33*s)], .010, P.fibre, sides=4, tail=False)
     A = np.linspace(0, TAU, 17)
-    prof = [(.02, .30, -.655, 0), (.110, .62, -.650, .3), (.152, .78, -.60, .5), (.163, .82, -.52, .6), (.150, .70, -.43, .9), (.128, .52, -.35, 1.2), (.122, .42, -.30, 1.3), (.132, .46, -.27, 1.)]
+    prof = [(.02, .30, -.672, 0), (.085, .62, -.660, .3), (.136, .80, -.615, .5), (.160, .86, -.53, .6), (.150, .70, -.43, .9), (.128, .52, -.35, 1.2), (.122, .42, -.30, 1.3), (.132, .46, -.27, 1.)]
     fold = lambda a, k, z: 1+k*(.045*math.sin(7*a+q[0]+z*6)+.035*math.sin(11*a+q[1]))
-    G = np.array([[at+V(math.copysign(abs(math.cos(a))**.8, math.cos(a))*r*s*fold(a, k, z), -.095+math.sin(a)*r*d*s*fold(a, k, z), z*s-.012*math.cos(2*a)*(z < -.5)) for a in A] for r, d, z, k in prof])
+    G = np.array([[at+V(math.copysign(abs(math.cos(a))**.95, math.cos(a))*r*s*fold(a, k, z), -.095+math.sin(a)*r*d*s*fold(a, k, z), z*s-.012*math.cos(2*a)*(z < -.5)) for a in A] for r, d, z, k in prof])
     C = np.array([[t*e*(.80+.30*(fold(a, 1, z)-1)/.08)*(.86+.14*math.sin(3*a+q[2])) for a in A] for (r, d, z, k), e in zip(prof, (.35, .55, .85, 1., .95, .72, .48, .6))])
     m.grid(P.skin.mat, G, np.array([[(.1*seed % 1+a/TAU*.5, P.skin.v("hide", .15+.04*i)) for a in A] for i in range(len(prof))]), C, True, flip=bool(np.cross(G[3, 1]-G[3, 0], G[4, 0]-G[3, 0]) @ (G[3, 0]-G[3, 8]) < 0))
     U, T = np.linspace(-1, 1, 9), np.linspace(0, 1, 7)          # the flap: over the mouth from behind, its foot cut round

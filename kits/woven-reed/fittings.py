@@ -72,7 +72,7 @@ def hearth(P, r=.62, seed=0, stones=0, pot=True):
         top = Z*1.52
         for a in (.3, .3+TAU/3, .3+2*TAU/3):
             _pole(m, P, spin(a)*(r*1.16+.14), top-spin(a)*.06+Z*.12, .030, int(a*9))
-        craft.bind(m, top, Z, .075, 4, P.fibre, .014)
+        craft.bind(m, top, Z, .075, 5, P.fibre, .011, 12)
         craft.rope(m, [top-Z*.05, Z*1.02], .011, P.fibre, sides=4)
         craft.bent(m, [Z*1.04, Z*.95+V(.03, 0, 0), Z*.90, Z*.93-V(.04, 0, 0)], .016, .016, P.wood, "beam1", up=(0, 1, 0), arris=.003)
         from things import cauldron
@@ -296,6 +296,8 @@ def round_stair(P, r0, wide=.95, h=2.8, a0=0., turn=2.0, seed=0, radius=None, ra
         w = rad(z)
         lo, hi = (w-wide, w+.03) if inside else (w-.05, w+wide)
         d = abs(turn)/n*(lo+hi)/2*1.28
+        for e_ in (lo+.05, hi-.13) if inside else ():             # each tread is tied down to its string
+            craft.wrap(m, spin(a)*e_+Z*(z-.06), spin(a), max(.26, d)+.012, .135, 2, P.fibre, .010, seed=i)
         craft.member(m, spin(a)*lo+Z*(z-.035), spin(a)*hi+Z*(z-.035), max(.26, d), .07, P.wood, f"board{i % 4}", arris=.010, seed=seed+i, col=.84+.1*(i % 3 == 0))
         c = spin(a)*(lo+hi)/2
         m.solid(c+Z*(z-.10), (max(.26, d)+.04, wide, .20), a+math.pi/2)
