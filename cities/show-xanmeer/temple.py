@@ -100,7 +100,7 @@ POOL = 4.1                       # how long its pool is, from its east wall
 
 def hall():
     P = Place('WaterHall', water=0.); h = 4.6; low = FL-DEEP; e = 2.5*U
-    P.put(outside.flags, (-W2, 0, FL), 0., w=round(8*U, 4), d=round(2*U, 4), size=1.3); P.put(outside.flags, (-W2, 9*U, FL), 0., w=round(8*U, 4), d=round(3*U, 4), size=1.45, seed=2)
+    P.put(outside.flags, (-W2, 0, FL), 0., w=round(8*U, 4), d=round(2*U, 4), size=1.3); P.put(outside.flags, (-W2, 9*U, FL), 0., w=round(8*U, 4), d=round(3*U, 4), size=1.19, seed=2, worn=1.45, joint=.016)
     for y_ in (1.55*U, 9*U-.08): P.put(outside.paving, (-e-.3, y_, FL-.07), 0., w=round(5*U+.6, 4), d=round(.45*U+.08, 4), seed=7)      # under the joint of kerb, stair and floor
     for g in (-1, 1): P.put(outside.flags, (-W2 if g < 0 else e, 2*U, FL), 0., w=round(1.5*U, 4), d=round(7*U, 4), seed=3+g)
     P.put(outside.paving, (-e, 2*U, DEEP), 0., w=round(5*U, 4), d=round(7*U, 4), seed=5)
@@ -111,7 +111,7 @@ def hall():
     for g in (-1, 1):
         P.put(ruins.parapet_damp, (g*e, 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.46, w=.58, who='old', seed=2+g, gone=.12); P.put(halls.architrave, (g*(W2-.66), 1.95*U, FL+4.59), math.pi/2, L=round(7.1*U, 3), h=.66, seed=5+g)
         for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.parapet, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.44, w=.56, who='old', seed=3, gone=.12)
-        for i in range(4): P.put(carved.serpent, (g*(W2-.66), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=4.60, w=.85, coils=2.25, seed=1+i % 2, rear=1.15, thick=1.68, low=1.30)
+        for i in range(4): P.put(carved.serpent, (g*(W2-.66), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=4.60, w=.85, coils=2.14, seed=1+i % 2, rear=1.15, thick=1.68, low=1.30)
     for g in (-1, 1):
         for y_ in (2*U, 9*U):
             for x_ in (U+.25, e-.02): P.put(outside.newel, (g*x_, y_+(-.02 if y_ > 3*U else .02), FL), 0., w=.56, h=.84, seed=3+(x_ > 3), panel=('serpent', 'maze')[x_ > 3])      # posts where the kerb turns and where the stairs go down

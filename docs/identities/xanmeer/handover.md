@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall new branching trunk in ruins.py and temple.py. Next lower coil visibility and stone wear, then redraw.
+**In hand** — WaterHall piers in carved.py and paving in temple.py revised. Next deepen the vault faces, then redraw.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

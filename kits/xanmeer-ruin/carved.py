@@ -172,9 +172,21 @@ def rearing(k=1., col=1.):
 def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.62, low=1.75, rear=1.):
     """A pier with a serpent round it that rears its head off the stone. It bears weight as a pier of the same height does. thick: the body's; low: how far under the capital it leaves the pier; rear: the size of its neck and head."""
     from scipy.spatial import cKDTree
-    t = np.linspace(0, 1, 420); a = -math.pi/2-math.tau*coils*(1-t); r = w*(.34+.28*np.clip(t*6, 0, 1)); z = .525+(h-1.355-low)*(t+.022*np.sin(t*17+seed*2.)*np.minimum(1,t*10)); C = np.column_stack((r*np.cos(a), r*np.sin(a), z)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; T = cKDTree(C); top = C[-1]
+    t = np.linspace(0, 1, 420)
+    # Stay seated even where the tail rounds a corner of the square shaft.
+    # Slow the final turn and swing out into the rising neck.
+    turn = np.maximum(0., t-.93)/.07
+    a = -math.pi/2-math.tau*coils*(1-t-.035*(1-turn**2))
+    face = .42*w/(np.cos(a)**8+np.sin(a)**8)**.125
+    r = face + (.095*thick)*np.clip(t*3, 0, 1)**.7 - .035*np.exp(-t*22)
+    r += turn**2*(.62*w-r)
+    z = .525+(h-1.355-low)*(t+.022*np.sin(t*17+seed*2.)*np.minimum(1,t*10))
+    C = np.column_stack((r*np.cos(a), r*np.sin(a), z))
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
+    T = cKDTree(C)
+    top = C[-1]
     def f(P):
-        d, i = T.query(P.reshape(-1, 3), workers=4); q = t[i]; R = thick*(.012+.128*np.clip(q*2.4, 0, 1)**.7)*(1+.07*np.sin(q*31+seed)); body = (d-R).reshape(P.shape[:3]); n = np.max(np.abs(P[..., :2]), -1); core = np.maximum(n-w*.42+.006*np.cos(P[..., 2]*9), np.abs(P[..., 2]-h/2)-h/2+.55); return np.minimum(body, core)
+        d, i = T.query(P.reshape(-1, 3), workers=4); q = t[i]; R = thick*(.012+.128*np.clip(q*2.4, 0, 1)**.7)*(1+.07*np.sin(q*31+seed))*(1-.18*turn[i]); body = (d-R).reshape(P.shape[:3]); n = np.max(np.abs(P[..., :2]), -1); core = np.maximum(n-w*.42+.006*np.cos(P[..., 2]*9), np.abs(P[..., 2]-h/2)-h/2+.55); return np.minimum(body, core)
     o = .15*(thick-1); m = sculpt(f, (-w*.95-o, -w*.95-o, .5), (w*.95+o, w*.95+o, h-.42), .036, tris, rough=.002, seed=seed)
     P, UV, C_, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < thick*(.016+.136*np.clip(t[i]*2.4, 0, 1)**.7)
     # Use a single scale coordinate for each shared vertex, including across
@@ -193,15 +205,26 @@ def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.62, low=1.75, r
     m.parts[SLAB][0] = (P[~g], UV[~g], C_[~g], N[~g])
     m._put('XanSnake', P[g], np.stack([along*.66, angle/math.tau], -1), C_[g]*1.06, N[g])
     m.add(rearing(rear), tuple(top+(0, .02, .02))); R = random.Random(seed)
-    for z0, o, q in ((0, .42, .30), (.30, .24, .26), (h-.62, .10, .18), (h-.44, .28, .18), (h-.26, .48, .26)): block(m, (0, 0, z0), (w+o, w+o, q), None, .045, 'd' if z0 < h/2 else '', R=R, rough=.16)
+    # Joint the lower plinth across the grain, with a continuous dark bed.
+    block(m, (0, 0, .015), (w+.32, w+.32, .268), None, .026, 'd', R=R, tone=.48)
+    for g in (-1, 1):
+        block(m, (g*(w+.42)/4, 0, 0), ((w+.42)/2-.007, w+.42, .30),
+              None, .038, 'd', R=R, rough=.20, tone=.87)
+    for z0, o, q in ((.30, .24, .26), (h-.62, .10, .18), (h-.44, .28, .18), (h-.26, .48, .26)): block(m, (0, 0, z0), (w+o, w+o, q), None, .045, 'd' if z0 < h/2 else '', R=R, rough=.16)
     G4 = [np.array([[c_, -s_, 0], [s_, c_, 0], [0, 0, 1.]]) for c_, s_ in ((1, 0), (0, 1), (-1, 0), (0, -1))]; b = w*.42+.012
     for A in G4:                # signs cut in relief under the capital, a key over the foot
-        for z0, hh, name in ((h-.99, .34, 'glyph'), (.60, .22, 'fret'))[:1]:
+        for z0, hh, name in ((h-.99, .34, 'glyph'), (.60, .22, 'fret')):
             v0, v1, t_ = look.BAND[name]; kk = t_/(hh-.10)/4; m.quad(SLAB, *[A @ np.array(q) for q in ((-b, -b, z0), (b, -b, z0), (b, -b, z0+hh), (-b, -b, z0+hh))], None, .78); at = lambda x, z, o_, A=A, z0=z0: A @ np.array((x-b, -b-o_, z0+z)); k_ = 1. if name == 'glyph' else .38; raised(m, at, [(0, 2*b, 0, .05), (0, 2*b, hh-.05, hh)], .045*k_); n_ = 2 if name == 'glyph' else 3
             for i in range(n_):
                 x0, x1 = 2*b*i/n_+.012, 2*b*(i+1)/n_-.012; e = .022; raised(m, at, [(x0, x1, .058, .058+e), (x0, x1, hh-.058-e, hh-.058), (x0, x0+e, .058+e, hh-.058-e), (x1-e, x1, .058+e, hh-.058-e)], .034*k_); c0, c1 = x0+2*e, x1-2*e; q0, q1 = .058+2*e, hh-.058-2*e
                 if c1-c0 > .05 and q1-q0 > .03: raised(m, at, [(c0, c1, q0, (q0+q1)/2-.008), (c0+(c1-c0)*.35*(i % 2), c1-(c1-c0)*.35*((i+1) % 2), (q0+q1)/2+.008, q1)], .030)
-    m.solid((0, 0, h/2), (w*1.3, w*1.3, h)); return weather(m)
+    for points, _, colour, _ in m.parts[SLAB]:
+        p = points.reshape(-1, 3)
+        stain = np.clip(.55+noise(p, 5, seed)+.6*noise(p, 22, seed), 0, 1)
+        stain *= np.clip(1.4-p[:, 2], 0, 1)
+        colour *= 1-stain.reshape(points.shape[:2])[..., None]*(.50, .24, .62)
+    m.solid((0, 0, h/2), (w*1.3, w*1.3, h))
+    return weather(m)
 
 
 def raised(m, at, rects, out, mat=SLAB, col=1.):
