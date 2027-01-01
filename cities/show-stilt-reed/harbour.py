@@ -67,16 +67,17 @@ def build():
     # the town on the roof
     hx, hz = X0+BAYW*2.3, RZ+1.2
     s.put("RoofHouse", lambda: outside(ROOF), (hx, 3.3+.9, hz), 0, "the stilt house on the roof", kind="building")
-    s.put("RoofPorch", lambda: frame.deck(4.8, 1.2, who=ARCHON, edges="e", seed=3), (hx, 1.2, hz), 0, "its porch")
+    s.put("RoofPorch", lambda: frame.deck(4.8, 1.2, who=ARCHON, edges="", seed=3), (hx, 1.2, hz), 0, "its porch")
     s.put("RoofLegs", lambda: frame.piles([(hx+x, y) for x in (-2.2, 0, 2.2) for y in (.8, 1.9, 4.1, 5.6)], RZ, ARCHON, -9, top=hz-.2, brace=False, r=.10), (0, 0, 0), 0, "its short legs")
     s.put("RoofStair", lambda: frame.stair(1.2, 1.2, 1.1, ARCHON, "s"), (hx-2.4-1.2, 1.2, RZ), 0, "its stair")
+    s.put("RoofStair", None, (hx+2.4+1.2, 1.2, RZ), math.pi, "its stair to the east, for the roof road goes over the porch")
     d = ROOF.doors()[0][1]
     s.door("harbour/roof", "RoofHouse", "LeafMat", lambda: leaf(ARCHON, 1.1), (hx+d[0], 4.2+d[1], hz+.01), d[3], "the roof house's door", out=.75)
     s.put("RoofShade", lambda: works.canopy(3.2, 2.4, DYES, "indigo", WOOD, REED, high=2.5, bury=.02), (X0+BAYW*3.9, 2.4, RZ), 0, "an awning on the roof road")
     s.put("RoofCounter", lambda: gear.counter(2.2, .7, ARCHON, 2, "mat"), (X0+BAYW*3.9, 1.9, RZ), 0, "the pearl-seller's counter")
     s.put("RoofLamp", lambda: gear.lamp(ARCHON, "post"), (X0+BAYW*.6, .55, RZ), 0, "lamp on the roof road")
     s.put("RoofLamp", None, (X0+BAYW*4.7, .55, RZ), 0, "lamp on the roof road, east")
-    s.put("Hoist", hoist, (X0+BAYW*1.72, .75, RZ), -.95, "the jib crane over the quay")
+    s.put("Hoist", hoist, (X0+BAYW*1.18, .75, RZ), -.95, "the jib crane over the quay")
     s.put("QuayLamp", lambda: gear.lamp(ARCHON, "post"), (X0+7.0, -3.4, QZ), math.pi/2, "lamp on the quay")
     for i, x in enumerate((X0+.8, X0+5.2, X0+9.2)):
         s.put("Bollard", bollard, (x, -3.75, QZ), i, f"a bollard {i}")

@@ -351,7 +351,7 @@ def gallery(s, g):
         s.put("Y_GrowthB", lambda: shore.tideweed(.158, .34, 3), (x, y, 0), i*2., f"weed and shell on the landing's piles {i}")
     s.put("Y_WatchFire", lambda: burnt.firebasket(1.15, .40), (B*2.5+.75, -.35, F+3*U+2.62), 0, "the watch's fire, in a basket under the roof")
     for i, x in enumerate((B*1.2, B*2.5, B*3.8)):
-        s.put("Y_LampCord", lambda: hang.cords(.90), (x, .3, F+3*U-.47), 0, f"its cord, from the rafters {i}")
+        s.put("Y_LampCord", lambda: hang.cords(.90), (x, .3, F+3*U-.47), 0, f"its cord, from the rafters {i}") if i != 1 else s.put("Y_LampCordW", lambda: hang.cords(1.18), (x, .3, F+3*U-.47), 0, "its cord, from under the watch's floor")
         s.put("Y_LampTop", lambda: gear.lamp(BURNER, "rope", drop=.35), (x, .3, F+3*U-.42), 0, f"a lamp in the third gallery {i}")
 
     # the water's edge: rushes that stand in clumps on their own mud, sticks the flood left, pads on the still water

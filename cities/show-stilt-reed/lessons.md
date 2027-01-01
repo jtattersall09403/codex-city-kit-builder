@@ -32,3 +32,8 @@
 | A raft of small cards for reed at a yard's foot filled the heaviest squares | A tussock with a few stalks, and the game's reed rooted in it |
 | Shelves held as one piece with its goods could be neither emptied nor filled | `riverside.store` empty, goods rows at `store_levels` |
 | A held mat set at the water's own height showed only its flower | What floats lies 0.045 m over the water line |
+| A bed of coals stayed yellow-white however dark its vertex tint was set | The glow sheet does not take the tint: a sheet of its own painted at a lower heat (`SrCoals`, `embers.embers(heat=.56)`) for a fire burnt low |
+| Lines of food, lamps and washing hung a hand's breadth under the roof and touched nothing | Measure from the line's ends up to what is over them, then `hang.cords` of that height, as a row beside the thing |
+| Roots scattered in depth before a wall hung in the air | `shore.wallroots`: each starts inside the wall and follows `face(x)`, how far the wall stands out there |
+| A stair to a roof ended in front of a parapet 0.75 m high | It goes as high as the parapet, a small deck lies over it, and steps go down behind |
+| A ladder on a gallery's face had its foot over the edge and its head under the eaves | A stage on legs for the foot and a gap in the rail at both floors (`burnt.gallery(gates=)`); the last one goes up inside, where only the eave of the thatch is kept (`roof="eave"`), through a hole in the watch's floor |
