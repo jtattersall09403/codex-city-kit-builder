@@ -1,6 +1,6 @@
 """What two peoples make of dead beasts: the Hutan-Tzel's masts, posts, hedges and totems, and the Naga's ribs, hides, spears and trophies. z = 0 is the ground."""
 import leviathan
-from scipy.interpolate import PchipInterpolator
+from scipy.interpolate import CubicSpline, PchipInterpolator
 from lite import grown  # noqa: E402
 from stock import *  # noqa: F403
 from stock import BEAST, COPPER, DARK, DYES, IRON, NAGA, REED, SPIKE, WOOD, Mesh, V, Z, beasts, chance, cover, craft, math, np, unit, works
@@ -239,18 +239,49 @@ SINEW = np.array([.62, .50, .38])          # what they lace with
 EMBER = craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass")          # lamplight behind a skin
 
 
-def wound(m, c, axis, r, turns=4, rope=.020, col=.7, seed=0, flat=1., side=(0, 1, 0), sides=5, step=20, loose=.35):
-    """One rope really wound round something: a helix whose turns lie on each other, its end tucked under and left hanging. flat: how thick the thing is square to `side`."""
+def girdle(m, z, c, deep=.07):
+    """Where the edges of a mesh cross the heights about z: points (x, y) from c, for `wound(hull=)`."""
+    out = []
+    for rows in m.parts.values():
+        for P, *_ in rows:
+            P = np.asarray(P, float).reshape(-1, 3, 3)
+            for h in (z-deep, z, z+deep):
+                for i in range(3):
+                    a, b = P[:, i], P[:, (i+1) % 3]
+                    on = (a[:, 2]-h)*(b[:, 2]-h) < 0
+                    if on.any():
+                        a, b = a[on], b[on]
+                        t = ((h-a[:, 2])/(b[:, 2]-a[:, 2]))[:, None]
+                        out.append((a+(b-a)*t)[:, :2])
+    return np.concatenate(out)-np.asarray(c, float)[:2]
+
+
+def reach(points):
+    """reach(points)(a): how far the outline drawn tight about the points lies from the origin, towards a; rounded a little, as a rope takes a corner."""
+    import shapely
+    q = shapely.MultiPoint(np.asarray(points)).convex_hull.buffer(.012).buffer(-.012)
+    return lambda a: float(shapely.length(q.intersection(shapely.LineString([(0, 0), (3*math.cos(a), 3*math.sin(a))]))))
+
+
+def wound(m, c, axis, r, turns=4, rope=.020, col=.7, seed=0, flat=1., side=(0, 1, 0), sides=5, step=20, loose=.35, hull=None):
+    """One rope really wound round something: a helix whose turns lie on each other, its end tucked under and left hanging. flat: how thick the thing is square to `side`.
+    hull: points of what it binds, from c, along x and y (`girdle`); the rope lies on their outline, whatever r is. Its axis is then straight up."""
     R = chance(("wound", seed))
     f = unit(axis)
     x = unit(np.asarray(side, float)-f*(np.asarray(side, float) @ f))
     y = np.cross(f, x)
     wob = [R.uniform(-.25, .25)*rope for _ in range(turns+2)]
     P = []
+    far = reach(hull) if hull is not None else None
     for i in range(turns*step+1):
         a = i*2*math.pi/step
         k = i/step
-        P.append(np.asarray(c, float)+f*((k-turns/2)*rope*1.86+wob[int(k)]*(1-k % 1)+wob[int(k)+1]*(k % 1))+x*math.cos(a)*(r*flat+rope*.8)+y*math.sin(a)*(r+rope*.8))
+        h = f*((k-turns/2)*rope*1.86+wob[int(k)]*(1-k % 1)+wob[int(k)+1]*(k % 1))
+        if far:
+            tuck = rope*(.86-1.5*max(0, 1-min(i, turns*step-i)/3))          # its two ends go in under the turns
+            P.append(np.asarray(c, float)+h+V(math.cos(a), math.sin(a), 0)*(far(a)+tuck))
+        else:
+            P.append(np.asarray(c, float)+h+x*math.cos(a)*(r*flat+rope*.8)+y*math.sin(a)*(r+rope*.8))
     if loose:
         P += [P[-1]-Z*loose*.5+x*.02+y*.01, P[-1]-Z*loose+x*.01]
     craft.rope(m, P, rope, REED, sides=sides, tail=False, col=col)
@@ -1042,23 +1073,74 @@ def rootmat(m, c, roof, r=.24, n=26, seed=0, hole=.05, col=(.50, .38, .28)):
         beasts.bone(m, P, [w, w*.9, w*.7, w*.45, .0008], WOOD, "beam0", 4, step=L, seed=i, col=np.array(col)*R.uniform(.6, 1.5))
 
 
-def collar(m, c, r, roof, seed=0, col=.52):
-    """Baked clay pushed up and cracked round what comes through a roof at c (x, y): a ring of lumps drawn down from it, r the hole. roof(x, y): its height."""
+def domestroke(a, q):
+    """How far the hand has dragged the clay in or out at angle a, q from the middle."""
+    return (.012*math.sin(17*a+2*math.sin(5*a))+.007*math.sin(29*a+q))*min(1, q/.9)+.030*math.sin(3*a+q*2.2)*math.sin(q*3+a)*min(1, q/.8)
+
+
+def dometone(x, y):
+    """The clay roof's colour: dark in the strokes, damp in long streaks that start and end where they like, smoked over the bench."""
+    a, q = math.atan2(y, x) % math.tau, math.hypot(x, y)
+    w = sum(max(0, math.sin(n2*a+p2+.7*math.sin(3*a+k)))**3*max(0, math.sin(q*(2.1+k*.6)+4*math.sin(2*a+k)+k)) for k, (n2, p2) in enumerate(((7, .4), (11, 2.1), (19, 4.4), (30, 1.))))
+    return np.clip((.52+5.*domestroke(a, q))*(1-.45*math.exp(-(math.hypot(x+1.5, y-.6)/.65)**2)), .10, .8)*(1-.62*min(1, w)*min(1, q/.35+.25))*np.array([1., .88, .79])
+
+
+DOME_UV = lambda x, y: (x/4+.31, y/4+.17)          # the clay laid flat over the dome: drawn round it, its grain would run to a point
+
+
+def collar(m, c, r, roof, seed=0, tone=dometone):
+    """Baked clay drawn down about what comes through a roof at c (x, y): a soft swelling with crumbled lips at the hole, its grain and colour the roof's own. r: the hole. roof(x, y): its height."""
     R = chance(("collar", seed))
-    n, k = 26, 7
+    n = 32
     A = np.linspace(0, math.tau, n+1)
-    w = [1+.15*math.sin(2*a+seed)+.09*math.sin(5*a+2*seed)+.04*math.sin(9*a+3*seed) for a in A[:-1]]
-    w = np.array([*w, w[0]])
-    G = []
-    for q, d in ((2.7, -.006), (2.2, .006), (1.8, .022), (1.45, .042), (1.18, .056), (1.0, .052), (.82, .015)):
-        row = []
-        for a, e in zip(A, w):
-            x, y = c[0]+r*q*e*math.cos(a), c[1]+r*q*e*math.sin(a)
-            row.append(V(x, y, roof(x, y)-d*(.7+.6*(e-.8))*(r/.12)**.5))
+    w = [1+.13*math.sin(2*a+seed)+.07*math.sin(5*a+2*seed)+.035*math.sin(9*a+3*seed) for a in A[:-1]]
+    b = [R.uniform(-1, 1) for _ in A[:-1]]
+    w, b = np.array([*w, w[0]]), np.array([*b, b[0]])
+    k = min(1.4, (r/.12)**.5)
+    G, C = [], []
+    for q, d, rough, dark in ((3.0, -.008, 0, 1.), (2.55, .001, 0, 1.), (2.15, .007, .1, 1.), (1.8, .015, .2, .97), (1.5, .023, .4, .90), (1.26, .030, .8, .80), (1.08, .032, 1.2, .66), (.94, .022, .8, .46), (.80, -.03, 0, .22)):
+        row, tint = [], []
+        for a, e, h in zip(A, w, b):
+            x, y = c[0]+r*q*e*(1+.05*rough*h)*math.cos(a), c[1]+r*q*e*(1+.05*rough*h)*math.sin(a)
+            row.append(V(x, y, roof(x, y)-d*k-.005*rough*h*k))
+            tint.append(np.asarray(tone(x, y))*dark)
         G.append(row)
+        C.append(tint)
     G = np.array(G)
-    t = np.array([1., .98, .90, .78, .60, .36, .16])[:, None, None]*col*np.array([1., .88, .79])*np.ones((k, n+1, 3))
-    m.grid(CLAY, G, G[..., :2]/4+V(.31, .17, 0)[:2]+G[..., 2:]/4, t, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] > 0))
+    m.grid(CLAY, G, np.stack(DOME_UV(G[..., 0], G[..., 1]), -1), np.array(C), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] > 0))
+
+
+def strayroot(m, P, r0, tone, seed=0, sides=5, flare=0., steps=14):
+    """A thin root through a few points: no kink in it, and it ends in a hair."""
+    P = np.asarray(P, float)
+    k = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    X = CubicSpline(k/k[-1], P)(np.linspace(0, 1, steps))
+    grown.root(m, X, r0, .0005, WOOD, "beam0", None, tone, seed=seed, flare=flare, sides=sides)
+
+
+def footing(r=.40, n=7, seed=0, mud="SrMud", tile=3.1):
+    """Earth heaped and trodden about a post's foot, with roots that come out of it, run half sunk over the floor, fork and go down. Its floor at z = 0."""
+    m = Mesh()
+    R = chance(("footing", seed))
+    A = np.linspace(0, math.tau, 33)
+    w = lambda a: 1+.13*math.sin(2*a+seed)+.08*math.sin(3*a+2*seed)+.05*math.sin(7*a+seed)
+    G = np.array([[V(r*q*w(a)*math.cos(a), r*q*w(a)*math.sin(a), h*(1+.35*math.sin(5*a+9*q+seed)*math.sin(3*a+seed))) for a in A] for q, h in ((1.12, -.012), (.98, .006), (.84, .022), (.68, .042), (.54, .066), (.42, .088), (.30, .10))])
+    C = np.array([[np.array([.92, .70, .50])*k*(1+.18*math.sin(6*a+seed+k*9)) for a in A] for k in (.86, .84, .78, .70, .58, .44, .30)])
+    m.grid(mud, G, G[..., :2]/tile+V(.5+.13*seed, .5, 0)[:2], C, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
+    for i in range(n):
+        a, L, r0 = math.tau*i/n+R.uniform(-.3, .3), R.uniform(.45, .95), R.uniform(.010, .019)
+        turn = [R.uniform(-.4, .4) for _ in range(5)]
+        P, q, b = [], V(r*.45*math.cos(a), r*.45*math.sin(a), .075), a
+        for k in range(6):
+            P.append(q.copy())
+            b += turn[min(k, 4)]
+            q = q+V(math.cos(b), math.sin(b), 0)*L/5
+            q[2] = (.034, .012, .008, .004, -.012)[min(k, 4)]
+        tone = np.array([1., .78, .58])*R.uniform(.62, .95)
+        strayroot(m, P, r0, tone, seed*31+i, 6, .5, 15)
+        o, f = P[2]*.5+P[3]*.5, b+R.choice((-1, 1))*R.uniform(.5, .9)
+        strayroot(m, [o, o+V(math.cos(f), math.sin(f), 0)*.10+Z*.002, o+V(math.cos(f+.25), math.sin(f+.25), 0)*.20-Z*.002, o+V(math.cos(f+.1), math.sin(f+.1), 0)*.31-Z*.014], r0*.55, tone*.9, seed*31+i+9, 4, 0., 9)
+    return m
 
 
 def rootfall(at, n=9, w=.5, long=.75, seed=0, roof=None):
@@ -1076,23 +1158,26 @@ def rootfall(at, n=9, w=.5, long=.75, seed=0, roof=None):
         rootmat(m, c, top, big*3.4, 9, seed*17+spot, big)
         spot += 1
         for h in range(min(n-k, R.choice((2, 3, 3)))):
-            b0, L, r0 = R.uniform(0, 6.3), long*R.uniform(.55, 1.15), R.uniform(.016, .030) if not h else R.uniform(.009, .016)
+            b0, L, r0 = R.uniform(0, 6.3), long*R.uniform(.55, 1.15), R.uniform(.015, .026) if not h else R.uniform(.008, .014)
             p = V(c[0]+big*.45*math.cos(b0), c[1]+big*.45*math.sin(b0), 0)
             p[2] = top(p[0], p[1])+.05
             g = np.random.default_rng([seed, k])
-            N = 14
-            d = PchipInterpolator(np.linspace(0, 1, 5), np.cumsum(g.normal(0, .055, (5, 2)), 0)*np.array([.3, .7, 1., 1.25, 1.5])[:, None])(np.linspace(0, 1, N))          # it wanders, it does not kink
-            P = [p+V(*(d[j]-d[0]), 0)-Z*(L*(j/(N-1))**.92) for j in range(N)]
-            tone = np.array([.95, .78, .62])*R.uniform(.40, .72)
-            grown.root(m, P, r0, .003, WOOD, "beam0", None, tone, seed=seed*40+k, flare=.5, sides=6 if r0 > .016 else 4)
-            for j in (3, 6, 8)[:2+(h == 0)]:          # its forks, and hair at their ends
-                f, e = R.uniform(0, 6.3), L*R.uniform(.22, .46)
-                q0 = P[j]
-                Q = [q0, q0+V(.22*math.cos(f), .22*math.sin(f), -.30)*e, q0+V(.34*math.cos(f+.3), .34*math.sin(f+.3), -.66)*e, q0+V(.36*math.cos(f+.5), .36*math.sin(f+.5), -1.05)*e]
-                Q = list(PchipInterpolator([0, .33, .66, 1], np.array(Q))(np.linspace(0, 1, 8)))
-                grown.root(m, Q, r0*(1-j/N)*.62, .0015, WOOD, "beam0", None, tone*.9, seed=seed*40+k+j*7, sides=4)
+            d = np.cumsum(g.normal(0, .060, (6, 2)), 0)*np.array([.3, .6, .85, 1.05, 1.2, 1.3])[:, None]
+            K = [p+V(*(d[j]-d[0]), 0)-Z*(L*j/5) for j in range(6)]
+            tone = np.array([1., .80, .60])*R.uniform(.72, 1.08)
+            strayroot(m, K, r0, tone, seed*40+k, 6 if r0 > .014 else 4, .6, 15)
+            on = CubicSpline(np.linspace(0, 1, 6), np.array(K))
+            for j in range(3+(h == 0)):          # its forks leave along it and turn down
+                q, f, e = .22+.17*j+R.uniform(-.04, .04), R.uniform(0, 6.3), L*R.uniform(.20, .42)
+                o, along = on(q), unit(on(q+.02)-on(q))
+                out = V(math.cos(f), math.sin(f), 0)
+                strayroot(m, [o, o+(along*.24+out*.10)*e, o+(along*.30+out*.24-Z*.20)*e, o+(out*.34-Z*.72)*e, o+(out*R.uniform(.28, .46)-Z*1.05)*e], r0*(1-q)*.66, tone*.92, seed*40+k+j*7, 4 if r0 > .014 else 3, 0., 9)
             k += 1
-        grown.hang(m, [V(c[0]+big*.6*math.cos(b), c[1]+big*.6*math.sin(b), top(c[0], c[1])) for b in (.5, 3.6)], WOOD, long*.42, .0032, seed*11+spot, "beam0", (.60, .48, .38), each=2)
+        for h in range(7):          # the hair about them
+            b, L = R.uniform(0, 6.3), long*R.uniform(.12, .46)
+            x, y = c[0]+big*.7*math.cos(b), c[1]+big*.7*math.sin(b)
+            f, u = R.uniform(0, 6.3), R.uniform(.05, .28)
+            strayroot(m, [V(x, y, top(x, y)+.02), V(x+.10*L*math.cos(b), y+.10*L*math.sin(b), top(x, y)-.3*L), V(x+u*L*math.cos(f), y+u*L*math.sin(f), top(x, y)-.68*L), V(x+u*1.3*L*math.cos(f+.6), y+u*1.3*L*math.sin(f+.6), top(x, y)-L)], .0028, np.array([1., .82, .62])*R.uniform(.7, 1.), seed*11+spot*9+h, 3, 0., 7)
     o = V(at[0], at[1], top(*at))
     for rows in m.parts.values():
         rows[:] = [(p-o, a, c, n) for p, a, c, n in rows]

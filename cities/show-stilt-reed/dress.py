@@ -308,9 +308,9 @@ def ClayCellar(r):
         d("RawRubber", lambda: hang.slabs(.34, .26, 1, 1), (x, y, z), P2+t, "a sheet of raw rubber", item="argonian-stilt-reed:raw-rubber")
     for i, (a, q) in enumerate(((.5, 1.7), (2.5, 1.6), (1.5, 1.9))):
         x, y = q*math.cos(a), q*math.sin(a)
-        d(f"Scorch{i}", lambda i=i: hang.scorch(.75, 8, i), (x, y, .0), i, "where the lightning went into the clay")
-    for i, (x, y, n, w) in enumerate(((-.7, .35, 9, .45), (.95, -.35, 9, .50), (.1, 1.25, 5, .30))):
-        d(f"Roots{i}", lambda x=x, y=y, n=n, w=w, i=i: bone.rootfall((x, y), n, w, .62, i+3), (x, y, bone.claydome(x, y)), 0, "roots through the roof")
+        d(f"Foot{i}", lambda i=i: bone.footing(.40, 7, i), (x, y, .0), i, "earth heaped about the post, and the roots in it")
+    for i, (x, y, n, w, long) in enumerate(((-.7, .35, 9, .45, .52), (.95, -.35, 8, .50, .54), (.1, 1.25, 5, .30, .34))):
+        d(f"Roots{i}", lambda x=x, y=y, n=n, w=w, long=long, i=i: bone.rootfall((x, y), n, w, long, i+3), (x, y, bone.claydome(x, y)), 0, "roots through the roof")
     d("Moulds", lambda: bone.dipped(1.25, 3, 1.62, 2, 1), (-2.10, -.25, 0), W, "hands and feet of wood, dipped and hung to dry")
 
     def dish():          # what the flame stands on

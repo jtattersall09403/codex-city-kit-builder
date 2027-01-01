@@ -193,18 +193,12 @@ def cellar(r=2.7, high=2.3):
             m.quad("SrClay", *(G[e] for e in q), [UV[e] for e in q], np.array([C[e] for e in q]), [N[e] for e in q])
     G_wall = G
     Q = bone.DOME_Q*r          # the roof: dragged by hand towards its middle, damp in long streaks, smoked over the bench
-    drag = lambda a, q: (.012*math.sin(17*a+2*math.sin(5*a))+.007*math.sin(29*a+q))*min(1, q/.9)+.030*math.sin(3*a+q*2.2)*math.sin(q*3+a)*min(1, q/.8)
     G = np.array([[V(q*math.cos(a), q*math.sin(a), bone.claydome(q*math.cos(a), q*math.sin(a), r)) for a in Al] for q in Q])
     G[0] = [V(wall(a, 1.76)*math.cos(a), wall(a, 1.76)*math.sin(a), 1.76) for a in Al]
 
-    def streak(a, q):          # wet that has drawn along the strokes: each starts and ends where it likes
-        w = 0.
-        for k, (n2, p2) in enumerate(((7, .4), (11, 2.1), (19, 4.4), (30, 1.))):
-            w += max(0, math.sin(n2*a+p2+.7*math.sin(3*a+k)))**3*max(0, math.sin(q*(2.1+k*.6)+4*math.sin(2*a+k)+k))
-        return min(1, w)
-    C = np.array([[np.clip((.52+5.*drag(a, q))*(1-.45*math.exp(-(math.hypot(q*math.cos(a)+1.5, q*math.sin(a)-.6)/.65)**2)), .10, .8)*(1-.62*streak(a, q)*min(1, q/.35+.25))*np.array([1., .88, .79]) for a in Al] for q in Q])
+    C = np.array([[bone.dometone(q*math.cos(a), q*math.sin(a)) for a in Al] for q in Q])
     CUT = 3          # how many of its rings stop at the way in
-    uv_ = np.array([[(q*math.cos(a)/4+.31, q*math.sin(a)/4+.17) for a in Al] for q in Q])          # flat over the dome: drawn round, its grain ran to a point
+    uv_ = np.array([[bone.DOME_UV(q*math.cos(a), q*math.sin(a)) for a in Al] for q in Q])          # flat over the dome: drawn round, its grain ran to a point
     whole = mesh.Mesh()
     whole.grid("SrClay", G, uv_, C, True, flip=True)
     P_, U_, C_, N_ = [np.concatenate([q[i] for q in whole.parts["SrClay"]]) for i in range(4)]
@@ -241,17 +235,19 @@ def cellar(r=2.7, high=2.3):
     beasts.bone(m, [V(-.84, -1.90, 1.98), V(0, -1.90, 2.01), V(.84, -1.90, 1.99)], [.10, .085, .10], BEAST, "black", 10, knob=(1.35, 1.35))
     for a, q in ((.5, 1.7), (2.5, 1.6), (1.5, 1.9)):          # where the posts end, the clay burnt black about each
         x, y = q*math.cos(a), q*math.sin(a)
+        posts = Mesh()
         for k2 in range(3):
             t = a+k2*2.1
             d = V(math.cos(t), math.sin(t), 0)*.10
-            beasts.bone(m, [V(x*.88, y*.88, high+.1)+d*.6, V(x*.95, y*.95, 1.15)+d*1.3, V(x, y, -.1)+d*1.1], [.10, .075, .11], BEAST, "black", 7, knob=(1.3, 1.5), seed=k2)
+            beasts.bone(posts, [V(x*.88, y*.88, high+.1)+d*.6, V(x*.95, y*.95, 1.15)+d*1.3, V(x, y, -.1)+d*1.1], [.10, .075, .11], BEAST, "black", 7, knob=(1.3, 1.5), seed=k2)
+        m.add(posts)
         for z in (.45, 1.0, 1.6):
-            bone.wound(m, (x*(1-.05*z), y*(1-.05*z), z), Z, .195, 5, .021, .66, seed=int(z*20)+int(a*9), loose=0, sides=6)
+            c = V(x*(1-.05*z), y*(1-.05*z), z)
+            bone.wound(m, c, Z, 0, 4, .021, .66, seed=int(z*20)+int(a*9), loose=0, sides=8, step=26, hull=bone.girdle(posts, z, c))
         for k2 in range(3):          # where each comes through the roof the clay is burnt, and rootlets have found the way
             t = a+k2*2.1
             bone.rootmat(m, (x*.90+.07*math.cos(t), y*.90+.07*math.sin(t)), bone.claydome, .30, 7, int(a*10)+k2, .17, (.42, .33, .26))
-        bone.collar(m, (x*.895, y*.895), .20, bone.claydome, int(a*10), .40)
-        craft.turned(m, (x, y, 0), Z, [(0, .42), (.05, .36), (.09, .20)], craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone"), "all", sides=20, col=.16)
+        bone.collar(m, (x*.895, y*.895), .20, bone.claydome, int(a*10), lambda x, y: bone.dometone(x, y)*.75)
         m.solid((x, y, 1.), (.4, .4, 2.))
     return m
 
