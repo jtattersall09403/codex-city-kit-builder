@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Drowned temple second round in temple.py, outside.py and ruins.py. Rebuild, draw and inspect the changed squares.
+**In hand** — Temple second round in studies/own cleared all seven views. Next compare lake, stair, bank and door against half-drowned.jpg.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
