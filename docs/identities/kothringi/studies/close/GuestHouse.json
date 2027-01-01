@@ -5,11 +5,11 @@
   "pool-7.jpg"
  ],
  "renders_sha": [
-  "1751e25e6b72603203b588f7617c9e83d98a772ddc9cf434cae4cf73e6072999"
+  "78d2d745d045ced92fe3ce06c39820cdd481c787a7c64dccb8b9307d80dbf820"
  ],
  "whole": {
-  "says": "Room, shelves and hearth rich; flat card mats, flat thatch and barer walls lag study.",
-  "score": 85
+  "says": "Dome, herbs, shelves, floor level; rugs flat plain slabs, screens simpler, hearth and wall dressing thinner",
+  "score": 87
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, poles with red ties, hung herb bunches, patterned frieze band",
-   "says": "Study reed-bundle dome deeper; ours flat straw print behind thin rods, herbs good.",
-   "score": 90
+   "there": "thatch dome, poles, lashings, herb bunches, painted band",
+   "says": "Ours as rich with hung herbs; study reed bundles crisper, ours thatch a repeated tuft tile",
+   "score": 97
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, chimes, lamp chain",
-   "says": "Study ribbed reed relief; ours flat sheet.",
-   "score": 88
+   "there": "dome, chimes, herbs, lamp chain",
+   "says": "Chimes and lashings as rich or richer",
+   "score": 98
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "thatch, herb rails, chime",
-   "says": "Flat thatch print against layered reeds; hung things rich.",
-   "score": 88
+   "there": "dome, chime, herb bars",
+   "says": "Level or richer",
+   "score": 98
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "thatch, lashings, wall plate, lamp dish, band",
-   "says": "Lamp and band as rich; roof flatter, dish blown white.",
-   "score": 90
+   "there": "dome, brazier on chains, herbs, wall plate",
+   "says": "Chain and dish level",
+   "score": 97
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.0
    ],
    "render": 1,
-   "there": "blue woven hanging, chest, plaster wall (screens left out)",
-   "says": "Hanging has no rod or peg; wall bare, no baskets.",
-   "score": 82
+   "there": "blue woven hanging and open cane screen",
+   "says": "Hanging good; canes a picket row, simpler than woven panels; no baskets",
+   "score": 86
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     7.0
    ],
    "render": 1,
-   "there": "stone bench, table, stools, orange hanging, chest",
-   "says": "Bench lacks cushions and mat; hanging rodless.",
+   "there": "cane screen, red hanging, stone bench, round table, stools",
+   "says": "Bench bare of cushions, no mat under table, no wicker chest",
    "score": 85
   },
   {
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "window with shutter, cauldron frame, bed, jars",
-   "says": "Study window deeply lit, herbs, screen area busy; ours wall bare, cauldron empty.",
-   "score": 85
+   "there": "window with shutter, cauldron crane, jar, bed, hearth",
+   "says": "Ours nearly level; study screen and herbs add depth",
+   "score": 92
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     6.4
    ],
    "render": 1,
-   "there": "herb rail, stone shelves with jugs, tall jar",
-   "says": "Herbs as rich; study has garlic, chillies, baskets filling shelves; ours sparser.",
+   "there": "herb rail, shelves with glazed jars and jugs, big jar",
+   "says": "Herbs and jars level; shelves lack baskets and bowls, no floor basket",
    "score": 90
   },
   {
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "pole bed and flat plain mat on flags",
-   "says": "Mat is a flat coloured card against woven fringed reed.",
-   "score": 68
+   "there": "bed on logs, two flat coloured rugs, flagstones",
+   "says": "Study reed mat with fringe and strands; ours flat plain slab, no basket",
+   "score": 80
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "two flat plain mats, fire stones",
-   "says": "Flat card mats, no weave or fringe.",
-   "score": 60
+   "there": "two flat plain rugs, hearth stones, flagstones",
+   "says": "Rugs flat, unwoven, unfringed; study woven patterned rugs; no grille",
+   "score": 68
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "fire ring with logs, stool, patterned mat, plain mat",
-   "says": "Fire ring rich, no flame or grate; big mat a flat card.",
+   "there": "hearth ring with logs and ash, flat rug, stool, patterned mat",
+   "says": "Stones and stool level; no grille, ash flat white, rug a flat slab",
    "score": 80
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "flags, bed end, patterned mat",
-   "says": "No reed mat here; floor equal, corner barer.",
-   "score": 84
+   "there": "flagstones, patterned mat, bed ends",
+   "says": "Floor level; no baskets along wall",
+   "score": 92
   }
  ],
- "whole_sha": "5533dd360ec0373b9c0b71cafdf4cb0258834197b5fbf5f606c212c3cc07f3ae"
+ "whole_sha": "0fbdca0f0a698d4c1aa3aa111d09611c6a7937019cbafd5b75c2c30cf0790d50"
 }

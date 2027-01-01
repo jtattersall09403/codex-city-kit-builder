@@ -13,6 +13,7 @@ from lite import cover
 from lite import hearth as fires
 from lite.grown import root as craft_root
 from lite.hand import smooth
+TIMBER_ = craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam1"]}, 2.)
 
 
 def hearth(r=.62, seed=0, pot=False, cold=False):
@@ -20,10 +21,10 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
     m, g = Mesh(), np.random.default_rng(seed)
     if not cold: fires.fire(m, (0, 0, 0), r*.74, COAL, TIMBER, seed=seed, logs=5)
     else:                                                    # five hundred years cold: a slumped heap of grey ash, charcoal in it, two ends of burnt logs
-        T_, A_ = np.linspace(0, 1, 7), np.linspace(0, math.tau, 25); X_ = np.array([[(t*r*.95*math.cos(a), t*r*.95*math.sin(a), 0) for a in A_] for t in T_]); X_[..., 2] = .012+.105*(1-T_[:, None]**2)**1.5+(.022*wave(X_, .16, seed)+.012*wave(X_, .06, seed+2))*(1-T_[:, None]**4)
-        m.grid(CLAY, X_, X_[..., :2]*2.3, (np.array([.40, .39, .37])*(1+.35*wave(X_, .13, seed+4))[..., None]).clip(.12, .62), True, back=True)
-        for i in range(34):
-            a, q, s = g.uniform(0, math.tau), r*.80*math.sqrt(g.random()), g.uniform(.018, .046); fires.lump(m, (q*math.cos(a), q*math.sin(a), .012+.105*max(0, 1-(q/(r*.95))**2)**1.5+s*.2), (s*1.4, s, s*.8), STONE, None, g, np.array([.11, .105, .10])*g.uniform(.6, 1.6), 5, .8)
+        T_, A_ = np.linspace(0, 1, 13), np.linspace(0, math.tau, 41); X_ = np.array([[(t*r*.95*math.cos(a), t*r*.95*math.sin(a), 0) for a in A_] for t in T_]); X_[..., 2] = .012+.105*(1-T_[:, None]**2)**1.5+(.022*wave(X_, .16, seed)+.012*wave(X_, .06, seed+2))*(1-T_[:, None]**4)
+        m.grid(STONE, X_, X_[..., :2]*1.1, (np.array([.66, .64, .61])*(1+.34*wave(X_, .13, seed+4)+.30*wave(X_, .05, seed+9))[..., None]*(.45+.55*T_[:, None, None]**.7)).clip(.10, .9), True, back=True)
+        for i in range(60):
+            a, q, s = g.uniform(0, math.tau), r*.70*math.sqrt(g.random()), g.uniform(.018, .046); fires.lump(m, (q*math.cos(a), q*math.sin(a), .012+.105*max(0, 1-(q/(r*.95))**2)**1.5+s*.2), (s*1.4, s, s*.8), STONE, None, g, np.array([.11, .105, .10])*g.uniform(.6, 1.6), 5, .8)
         for a, l in ((.5, .44), (2.9, .36), (4.4, .30)):
             d_ = np.array([math.cos(a), math.sin(a), 0]); craft_root(m, smooth(np.array([d_*.07+[0, 0, .15], d_*(.07+l*.5)+[0, 0, .12], d_*(.07+l)+[0, 0, .085]]), 2), .030, .046, TIMBER, "beam0", None, .17, seed=seed+int(a*3), sides=8)
     k = round(math.tau*(r+.03)/.30); C, K_ = [], []          # a ring of fieldstones as big as a head, each against the next, blackened toward the fire
@@ -125,7 +126,7 @@ def bier(L=2.2, w=.95, seed=0, lid=None):
     return m
 
 
-def rack(w=1.8, h=1.75, seed=0):
+def rack(w=1.8, h=1.75, seed=0, hung=True):
     """Pegs of copper in two carved boards on a wall (y = 0): takes held swords, axes and shields hung flat, a spear upright in its foot."""
     m = Mesh()
     for s in (-1, 1):                                        # two posts a hand and a half thick, each tenoned into a foot that runs out before it
@@ -144,6 +145,12 @@ def rack(w=1.8, h=1.75, seed=0):
             craft.member(m, (x, -.20, z), (x, -.37, z+.07), .040, .040, TIMBER, "beam1", arris=.008, seed=i)
             T.wire(m, [(x+.030*math.cos(a), -.225-.003*math.sin(a), z+.012+.030*math.sin(a)) for a in np.linspace(0, math.tau, 8)], .008, sides=3)
     craft.member(m, (-w/2, -.30, .15), (w/2, -.30, .15), .26, .07, TIMBER, "board1", up=(0, 0, 1), arris=.012)
+    if hung:                                                 # what nobody takes: a shirt of old mail over the upper bar, straps, and rags to oil it
+        from ko_base import DYE, WOOL
+        from lite import drape
+        drape.over(m, (-w/2+.20, -.175, h-.13), (-w/2+.58, -.175, h-.13), .62, WOOL, np.array([.30, .29, .27]), seed+3, r=.075, folds=9., uneven=.10, fringe=0)
+        drape.over(m, (w/2-.50, -.175, .685), (w/2-.26, -.175, .685), .30, WOOL, np.array(DYE["hide"])*.6, seed+5, r=.075, folds=8., uneven=.5)
+        for x in (.05, .16): craft.rope(m, [(x, -.26, h-.10), (x+.01, -.30, h-.35), (x+.05, -.28, h-.62), (x+.07, -.30, h-.55)], .014, TIMBER_, sides=4, col=(.55, .36, .24), tail=False)
     m.solid((0, -.05, h/2), (w, .1, h))
     m.solid((0, -.17, .05), (w, .3, .1))
     return m

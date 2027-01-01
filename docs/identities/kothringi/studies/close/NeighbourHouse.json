@@ -5,11 +5,11 @@
   "pool-8.jpg"
  ],
  "renders_sha": [
-  "f08549ca726685f495a6b1eaeb41ddd7b87a85d5870b3a2d1f9bdf4019f73361"
+  "63aecffab51c1efeea6d107adc2782c24aeeac7bcaf866a344210f473fc80bdc"
  ],
  "whole": {
-  "says": "roof, shelves, rope hanks and hearth good; study richer in window, bench work, baskets, mats, plank chests",
-  "score": 83
+  "says": "Rope work, roof, walls and hearth as rich; worktable, shelves and baskets much barer, mats flat",
+  "score": 90
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, ribs, wall plate, cloth rod",
-   "says": "study layered reed roof deeper, big coil with wear",
-   "score": 85
+   "there": "thatch dome, lashings, wall plate, stone band, top of red hanging",
+   "says": "Roof and stone level; the thick hung rope coil is not there",
+   "score": 92
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, herb rod, bound rope hanks on beam",
-   "says": "ropes rich; study roof relief and window exceed",
-   "score": 92
+   "there": "lashed roof, herb bar, rope hanks on the beam",
+   "says": "Ours as full and as rich; no window in view",
+   "score": 98
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, bell chime, rope hanks on beam",
-   "says": "chime fine; study reed sheaves and roof richer",
-   "score": 91
+   "there": "lashed roof, bell chime, rope hanks on beam",
+   "says": "Level or richer; study fibre sheaves have finer strands",
+   "score": 96
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4
    ],
    "render": 1,
-   "there": "beam with rope hanks, hoop coils, thatch",
-   "says": "ropes as rich; study roof deeper",
-   "score": 94
+   "there": "roof, beam, tied rope hanks, rope coils on rail",
+   "says": "Rope twist and bindings as good",
+   "score": 98
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "diamond cloth on rod, hoop frame, plaster",
-   "says": "study has lamp bracket and window; ours cloth flatter",
-   "score": 87
+   "there": "red diamond hanging with cord fringe, plaster, loom frame with coils",
+   "says": "Hanging rich; no lamp bracket; fringe loose sticks; plaster level",
+   "score": 93
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     6.6
    ],
    "render": 1,
-   "there": "large loom frame with rods and coils, plaster, pots",
-   "says": "frame level or richer; study window deeper",
+   "there": "rod loom frame with coils, two jars, plaster",
+   "says": "Frame and plaster level; coils hang without pegs",
    "score": 92
   },
   {
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "shelves with jugs, reeds, pot, thin table",
-   "says": "study baskets, spools, tools and shelf goods far richer",
-   "score": 77
+   "there": "shelves with jars, pot crane, fire, canes, work table",
+   "says": "Study richer: baskets, many bowls, spools, tools; ours thin canes and bare top",
+   "score": 75
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.4
    ],
    "render": 1,
-   "there": "coil rack, slatted table with smooth white bone-like lump and two flat chips",
-   "says": "study bench crowded with worked goods; ours lumps crude",
-   "score": 66
+   "there": "rope coil rail, table with white lump and two chips, boxes, plaster",
+   "says": "Coils and wall level; table dressing poor: unreadable lump and flat chips",
+   "score": 78
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     8.8
    ],
    "render": 1,
-   "there": "log bed with smooth slab bedding, flag floor",
-   "says": "frame good; study rope-strung turned cot richer",
+   "there": "log pallet bed, patterned deck, flagstones",
+   "says": "Study roped turned-post cot and fringed jute rug richer; ours bed on logs, no rug here",
    "score": 82
   },
   {
@@ -148,9 +148,9 @@
     9.4
    ],
    "render": 1,
-   "there": "stone hearth with logs and fire, flags",
-   "says": "hearth level; rug not counted",
-   "score": 96
+   "there": "bed end, hearth stones, fire, patterned mat",
+   "says": "Fire and stones level; mat flat, unfringed",
+   "score": 92
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "hearth ring, table legs, straw scraps",
-   "says": "study embers richer; ours logs similar and faceted",
-   "score": 93
+   "there": "fire ring with logs, mat, table legs, straw",
+   "says": "Hearth as rich; mat flat; no basket; straw drawn strands",
+   "score": 90
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.2
    ],
    "render": 1,
-   "there": "flag floor and plaster beside plain chests",
-   "says": "floor and wall level; chests and stool not counted",
-   "score": 96
+   "there": "two plank boxes, table leg, flagstones",
+   "says": "Floor level; stool and chests not counted",
+   "score": 95
   }
  ],
- "whole_sha": "988ba986d841efbd91037fa74906c4ad2613ce1098657e9fdf514b918d035367"
+ "whole_sha": "a00d29d389e7bd034cd83411b9c36390162fd7bd64173c27b8b2907a48f50988"
 }

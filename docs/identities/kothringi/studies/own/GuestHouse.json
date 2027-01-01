@@ -3,121 +3,118 @@
   "pool-7.jpg"
  ],
  "renders_sha": [
-  "3bd7888b58f75f43354f1b6b6b7a48e0631cfe86ff6562899c4a7218d3a4c38d"
+  "78d2d745d045ced92fe3ce06c39820cdd481c787a7c64dccb8b9307d80dbf820"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 82,
-   "says": "dome, hearth and shelves near level; study richer in woven screens, fringed mats, bedding folds and painted frieze"
+   "score": 86,
+   "says": "Dome, herbs, shelves and floor as rich; two big rugs are flat plain slabs, screens are bare canes, hearth has no grate, no baskets"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "herb bunches on rod under thatch dome",
+   "shows": "Hung herb bunches on poles under the thatch dome",
    "wrong": [],
    "small": [
-    "leaf bunches are flat cards"
+    "herbs are leaf cards"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "chimes, thatch ribs and ties",
+   "shows": "Two copper chimes and dome lattice",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "herb rods and chime",
+   "shows": "Herb bars, chime and dome lattice",
    "wrong": [],
-   "small": [
-    "rods hang on hair-thin cords"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "hanging bowl lamp, chain, herbs",
+   "shows": "Dome, herbs and large hanging brazier",
    "wrong": [],
-   "small": []
+   "small": [
+    "big brazier bowl is a smooth plain dish"
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "wall hanging, plaster, chest",
+   "shows": "Blue woven hanging and reed screen against plaster",
    "wrong": [],
-   "small": []
+   "small": [
+    "plaster top edge is a hard zigzag cut"
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "bench, table, stools, hanging cloth",
+   "shows": "Reed screen, red hanging, round table, stone bench, stools",
    "wrong": [],
-   "small": []
+   "small": [
+    "stone bench is bare, no cushions",
+    "fruit are plain balls"
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "window with shutter, pot crane",
+   "shows": "Barred window with shutter, pot crane, jars, pallet",
    "wrong": [],
    "small": [
-    "shutter is a flat board beside the window, no hinge",
-    "frieze band is a blurred smear"
+    "shutter hangs beside the window with no hinge"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "shelves, jars, hanging herbs",
-   "wrong": [],
-   "small": [
-    "jars are smooth and plain"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C1",
-   "shows": "bed mat on log frame, rug",
+   "shows": "Stone shelves with jars and hung herbs",
    "wrong": [
-    "bed pad is a smooth flat slab, no folds or stitching"
-   ],
-   "small": [
-    "rug corner floats as a thin card"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C2",
-   "shows": "two rugs, hearth stones",
-   "wrong": [
-    "floor rugs are flat painted cards, hard edges, no weave, fringe or thickness"
+    "hung herbs pass into the jars on the top shelf"
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "C3",
-   "shows": "hearth, stool, mats",
+   "square": "C1",
+   "shows": "Log-framed pallet bed and flagstones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Two flat mats, screen foot, hearth stones",
    "wrong": [
-    "front green rug is a blank flat sheet with one stripe"
+    "both rugs are flat plain coloured slabs with no weave edge, reading as painted boards"
    ],
    "small": [
-    "logs share one bumpy texture"
+    "screen foot stands on the rug"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Hearth ring with logs, stool, patterned mat",
+   "wrong": [],
+   "small": [
+    "logs are stubby cylinders; one stands upright in the fire"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "flag floor, bed corner",
+   "shows": "Flagstones, wall foot and bed corner",
    "wrong": [],
-   "small": [
-    "floor joints are flat black lines",
-    "bed pads at corner are smooth lumps"
-   ]
+   "small": []
   }
  ],
  "enough": "every wall, roof and fitting of it stands large in one of these views"

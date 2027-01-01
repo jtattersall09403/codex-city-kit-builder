@@ -6,12 +6,12 @@
   "deep-6.jpg"
  ],
  "renders_sha": [
-  "9f65e2b6b4d07f6b4ead42bee1a87a349082e395ebc9b4c8d7a4fcafa917dbe0",
-  "4be2c50e0f9a14f49808d3a14983e923acee1d81f6a18c0f52fe001febcf48a0"
+  "89592582d1408b4880a560fc8bbd12665573efab86f8d40d50c0f52221b3b19e",
+  "f617bf600fee460e35851c26a89bba98b65865693a72fde57f895631fb154017"
  ],
  "whole": {
-  "says": "very close; lacks solid statue carving, dark water, strewn rubble; cairn hovers",
-  "score": 87
+  "says": "ours reads as the same hall with good cairns, gate and chest; rock vault, stalactites, pool rim and statues are flatter and less deep",
+  "score": 80
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.2
    ],
    "render": 1,
-   "there": "fractured rock vault, flat spikes",
-   "says": "study heavy stalactites, layered ledges; ours shard cards, thin spikes",
-   "score": 86
+   "there": "faceted rock vault with painted crack lines, one stalactite edge",
+   "says": "study richer: thick modelled stalactites, deeper bedding breaks, wet sheen; ours crumpled sheet",
+   "score": 65
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.0
    ],
    "render": 1,
-   "there": "skylight, roots, stalactites",
-   "says": "roots denser than study; ours rim loose blocks, thin cone stalactites, no moss",
-   "score": 85
+   "there": "open skylight ringed by blocks, many hanging roots, thin stalactites",
+   "says": "study richer in moss and solid stalactites; ours spikes are thin blades, rim blocks box-like",
+   "score": 72
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     5.4
    ],
    "render": 1,
-   "there": "rock wall, cord of bells",
-   "says": "bells and cord as good, rock as dense; no hanging roots at cord end",
-   "score": 92
+   "there": "sagging cord with bells, rock wall, stalactite tips",
+   "says": "cord and bells as good; study rock deeper, roots drape onto cord",
+   "score": 75
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     5.4
    ],
    "render": 1,
-   "there": "rock vault, bell cord, thin stalactite",
-   "says": "study one thick ridged stalactite; ours a thin spike, rock equal",
-   "score": 88
+   "there": "cord with two bells over rock wall, thin stalactite",
+   "says": "study has a heavy stalactite and deep strata; ours rock shallow and busy",
+   "score": 68
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.8
    ],
    "render": 1,
-   "there": "breach in fieldstone wall, blue sheet",
-   "says": "wall stones equal; study has fallen blocks strewn and pale dressed depth; ours floor bare",
-   "score": 84
+   "there": "breach in fieldstone wall, jutting blocks, pale dressed panel",
+   "says": "study has clearer stones and thick fallen blocks; ours jutting stones sit like flat slats, panel plain",
+   "score": 80
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.4
    ],
    "render": 1,
-   "there": "beaded cairn, jar, torch glare, bell cord",
-   "says": "cairn equal in blocks; ours beads larger and sparser",
-   "score": 94
+   "there": "laid-block cairn with beads, banded jar, torch glow, rock",
+   "says": "nearly level; ours beads are larger plain balls, study finer glitter and wear",
+   "score": 90
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.9
    ],
    "render": 1,
-   "there": "gate, statue stone, hung lamp, cairn, chest",
-   "says": "gate and lamp richer in ours; chest offerings fewer",
-   "score": 94
+   "there": "barred arched gate, statue, hanging bowl on chains, second cairn, bells",
+   "says": "near level; gate with scrolls and chains good; statue and rock softer",
+   "score": 90
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.2
    ],
    "render": 1,
-   "there": "seated figure, jar, cairn",
-   "says": "study figure granite with carved folds; ours smeared white plaster",
-   "score": 82
+   "there": "seated white figure, jar, stepped cairn, rock wall",
+   "says": "study figure has grainy carved stone; ours smooth, smeared and striped; ours lacks fieldstone patch",
+   "score": 72
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "near cairn blocks, slab floor, pool",
-   "says": "blocks equal; floor slabs flat-edged with gaps",
-   "score": 91
+   "there": "near cairn of rounded blocks, cracked slab floor, pool edge",
+   "says": "blocks level; ours beads read as blue blobs pushed into stone, slab edges thin and ragged",
+   "score": 85
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "cairn in pool, floor slabs",
-   "says": "study cairn stands in black water, continuous floor; ours hovers, plate slabs over grey sheet",
-   "score": 78
+   "there": "block cairn in pool, separate slabs around it",
+   "says": "study floor is one massive rock lip; ours loose thin slabs with gaps, cairn foot meets water sharply",
+   "score": 75
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "altar chest, slab floor, pool, bed",
-   "says": "chest carved richer; floor separate plates, pool grey, offerings absent",
-   "score": 85
+   "there": "pool edge of broken slabs, carved tomb chest, bed head",
+   "says": "study floor continuous and worn; ours jigsaw of plates with stepped, overlapping edges; chest carving good",
+   "score": 78
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "bed on timber frame, floor, candles",
-   "says": "floor and frame near equal; offerings fewer, blanket stand-in",
-   "score": 90
+   "there": "bed on timber frame, plain blanket, floor slabs",
+   "says": "frame level with study; blanket not counted; floor plates flatter",
+   "score": 88
   }
  ],
- "whole_sha": "2a19fced1b7af60d31973cd3c477b3b5411e5758c12641232c77e1fa9624d544"
+ "whole_sha": "33189a269b796560ff24dab54119116517e89af9b8c8830366868d810ea4c010"
 }

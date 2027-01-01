@@ -7,12 +7,12 @@
   "hill-7.jpg"
  ],
  "renders_sha": [
-  "4eb67fe1aa412e1c6a6d93cfb325ad0cc252472ffc14b389730ab14c2e0d97e2",
-  "da7d2e0f904042b6f45756d43e05da8deae9405b0f1d8ef72b8906739dbea046",
-  "53076711db59fc315462827c029c76ce5ad00b2f7cf5aa87be1be81093009155"
+  "dce532b4cae5c3c84ca5c5686983f098b334b8613eaada2f0dd518ae84c0d7f7",
+  "54ff397b7bf4920aaf3cdcee805d3dd37543317c5e05242bf3d4ffa044f365f7",
+  "db4ccce8a1668c9fc69edbe6dec6cd7811642ecf8a96a71c8ad20e8485c40ba1"
  ],
  "whole": {
-  "says": "study richer in vine, moss, wear, litter and thick thatch; gate, pillars and chimes are close",
+  "says": "same layout and pieces, well built; study walls broken, ivied and mossed, paving set, more wear; ours clean and even",
   "score": 77
  },
  "squares": [
@@ -26,8 +26,8 @@
     4.5
    ],
    "render": 1,
-   "there": "a free-standing tree with flat leaf blades",
-   "says": "not counted: only a free-standing tree and sky",
+   "there": "free tree leaves and branches",
+   "says": "not counted: free-standing tree",
    "score": null
   },
   {
@@ -40,8 +40,8 @@
     3.2
    ],
    "render": 1,
-   "there": "tower cap, iron arms, tube chimes on rings, cord and bead string",
-   "says": "ours has more chimes, level with study; arms are square bars, cap a little blocky",
+   "there": "stone tower cap, flat iron arms, many tube bundles, cord and bead strings",
+   "says": "study cap is rounder and finer; ours has as many chimes; arms are flat bars",
    "score": 92
   },
   {
@@ -54,9 +54,9 @@
     2.4
    ],
    "render": 1,
-   "there": "tower head with arms, chimes, cord and beads",
-   "says": "as rich: rings, beads, mossed fieldstone shaft; arms angular, stones flat",
-   "score": 90
+   "there": "fieldstone tower with cap, iron arms, cord with tubes and beads",
+   "says": "near level; study cap and collar more moulded, its arms curved",
+   "score": 92
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     1.6
    ],
    "render": 1,
-   "there": "tower head with arms and chimes",
-   "says": "crisp and full; capital and cap stepped and blocky, arms plain bars",
-   "score": 88
+   "there": "tower cap with arms and chime bundles",
+   "says": "near level; ours arms straight-jointed flat bars, cap faceted lumps",
+   "score": 92
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "tower stub, ribbed dome and thatch behind broken wall, tree in front",
-   "says": "study richer: stepped coursed break, ivy curtains, moss; ours lumpy crest, little ivy, ribs hidden",
-   "score": 70
+   "there": "tower stump behind trees, little roof frame, hut edge, outer wall with uneven top",
+   "says": "study richer: stepped broken wall, bold copings, ivy, clear bare dome; ours low, flat, muddled",
+   "score": 74
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.1
    ],
    "render": 1,
-   "there": "thatched house with chimney, great dome, terrace and wall",
-   "says": "study thatch is thick, rounded and deep; ours ragged flat bands, crown frame a dark patch, wall lacks broken steps and ivy",
-   "score": 74
+   "there": "thatched small house with stone lump chimney, great dome, front wall",
+   "says": "study richer: built chimney, crisp broken wall with ivy; ours wall plain, chimney a rock lump",
+   "score": 76
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     9.0
    ],
    "render": 3,
-   "there": "thatched dome, standing stones with discs, terrace and stair",
-   "says": "stones and stair as rich; thatch banded with torn pixel edges, little ivy or earth bank, frame thin",
-   "score": 82
+   "there": "great thatched house, standing stones, terrace wall, stair",
+   "says": "study has more terrace layers, ivy, moss and broken edges; ours stair and stones good, buttresses flat",
+   "score": 83
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     9.7
    ],
    "render": 2,
-   "there": "gate arch of wedge stones with carved discs, stair beyond",
-   "says": "discs and stonework as good or richer; growth only one leaf clump, coping is spaced boxes, no vines",
-   "score": 87
+   "there": "gate arch with carved discs, deep stones, stair through",
+   "says": "ours carving and stone relief as good or better; no ivy or moss trails, coping repeats",
+   "score": 91
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     8.8
    ],
    "render": 1,
-   "there": "wall foot behind tufts on bare ground",
-   "says": "study foot has kerb rocks, litter and growth at the join; ours meets sand with almost nothing",
-   "score": 68
+   "there": "grass, ferns and foot of the outer wall",
+   "says": "not counted: free plants and ground; the wall is judged in B1",
+   "score": null
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "paving of set stones running to the gate",
-   "says": "study setts are tight, mossed, worn into earth; ours pale lumpy slabs loose on sand",
-   "score": 66
+   "there": "flat stones laid as a path on sand",
+   "says": "study richer: set cobbles with mossy joints and litter; ours loose even pads on bare dirt",
+   "score": 68
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     8.6
    ],
    "render": 1,
-   "there": "mossed fallen stone with carved disc, vessels by wall",
-   "says": "boulder is soft and smooth, no loose kerb stones or litter round it",
-   "score": 68
+   "there": "fallen carved stone with smooth green back, pots, plants",
+   "says": "study cairn is mossed and cracked with kerb stones round; ours smooth skin, nothing loose",
+   "score": 76
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.0
    ],
    "render": 1,
-   "there": "leaning carved disc on mound, paving beside",
-   "says": "disc well carved; no litter or broken pieces, mound smooth, paving edge ragged",
-   "score": 70
+   "there": "fallen carved stone, paving, plants",
+   "says": "study has disc, cairn, set paving and litter; ours disc good, ground work sparse",
+   "score": 78
   }
  ],
- "whole_sha": "04868829e88b717f3e9f05c841b9f3823170ed06fe46fc6104cb20527a7ad602"
+ "whole_sha": "2b1af3f41991a016228273ee70c092e7cde1c13a7c7c0a084d1a3b6fc7d8df69"
 }

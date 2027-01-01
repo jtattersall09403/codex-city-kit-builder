@@ -4,49 +4,52 @@
   "deep-8.jpg"
  ],
  "renders_sha": [
-  "4be2c50e0f9a14f49808d3a14983e923acee1d81f6a18c0f52fe001febcf48a0",
-  "9f65e2b6b4d07f6b4ead42bee1a87a349082e395ebc9b4c8d7a4fcafa917dbe0"
+  "f617bf600fee460e35851c26a89bba98b65865693a72fde57f895631fb154017",
+  "89592582d1408b4880a560fc8bbd12665573efab86f8d40d50c0f52221b3b19e"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 58,
-   "says": "seated figure is smeared plaster; wall torn card shards"
+   "score": 52,
+   "says": "close view: statue is smooth smeared lumps with saw-cut slab; rock shallow shards; study statues grainy and shaped"
   },
   {
    "render": 2,
-   "score": 83,
-   "says": "rich hall; breach flat sheet, hovering cairn, dotted beads"
+   "score": 80,
+   "says": "cairns, chest, gate level; vault flat, stalactites blades, pool rim plates, statues smooth"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "gate arch top, bead strings",
-   "wrong": [],
+   "shows": "gate arch of dressed stones, bead strings, rusty bars",
+   "wrong": [
+    "outer arch stones jut as sharp triangles with black gaps against the rock"
+   ],
    "small": [
-    "bead strings pass in front of arch from above frame, unhung"
+    "bead strings start out of view"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "rock wall, statue's slab, hand",
+   "shows": "rock wall, top of statue slab, statue hand and head",
    "wrong": [
-    "rock wall is overlapping card shards with paper-cut edges"
+    "rock wall is sharp flat shards with lines painted on"
    ],
    "small": [
-    "statue slab striped like corrugated card"
+    "statue slab surface striped"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "rock wall, statue head and hand",
+   "shows": "rock wall, statue slab top",
    "wrong": [
-    "rock wall is overlapping card shards with paper-cut edges",
-    "statue hand is a mangled stump, fingers fused"
+    "slab top edge is a saw-tooth cut like paper",
+    "slab face is striped, not stone",
+    "thin spiky shards stick out of wall"
    ],
    "small": []
   },
@@ -54,38 +57,40 @@
    "render": 1,
    "square": "A4",
    "shows": "rock wall",
-   "wrong": [
-    "rock wall is overlapping card shards with paper-cut edges"
-   ],
+   "wrong": [],
    "small": [
-    "texture smeared where shards meet"
+    "same scratch pattern repeats; shallow"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "barred gate, scrolls, chimes",
-   "wrong": [],
+   "shows": "iron grille with scrolls and hanging tubes, jamb blocks",
+   "wrong": [
+    "behind the gate is flat pure black"
+   ],
    "small": [
-    "gate scroll is bent tube, ends loose"
+    "scrolls are kinked straight rods"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "statue torso, arm, rock",
+   "shows": "wall, statue arm and slab",
    "wrong": [
-    "rock wall is overlapping card shards with paper-cut edges",
-    "statue is a smeared white lump, arms stuck-on tubes"
+    "statue surface is smooth blotched smear with no carving"
    ],
-   "small": []
+   "small": [
+    "jamb stones stand off the rock"
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "statue arm and back slab",
+   "shows": "statue arm and backing rock",
    "wrong": [
-    "statue back slab is blurred, formless, texture smeared"
+    "arm is a lumpy tube",
+    "backing slab is blurred noise, reads as plaster"
    ],
    "small": []
   },
@@ -93,47 +98,48 @@
    "render": 1,
    "square": "B4",
    "shows": "rock wall",
-   "wrong": [
-    "rock wall is overlapping card shards with paper-cut edges"
-   ],
+   "wrong": [],
    "small": [
-    "flat patches with blurred texture"
+    "flat crack pattern"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "gate foot, floor",
+   "shows": "gate foot and floor",
    "wrong": [],
    "small": [
-    "floor is a flat painted rock sheet"
+    "floor relief is mostly painted cracks",
+    "black void behind bars"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "statue base, floor, pot",
+   "shows": "floor, statue plinth, jar",
    "wrong": [
-    "statue base is a ribbed white sheet, reads as plaster cloth"
+    "plinth is a smooth ridged white mass, stretched surface"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "statue base, pot, floor, dark wall",
-   "wrong": [],
+   "shows": "jar, statue skirt, wall foot",
+   "wrong": [
+    "skirt folds are dark smears, not carved"
+   ],
    "small": [
-    "stand-in: pot stands against statue hiding base"
+    "jar rim faceted"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "dark floor and wall",
+   "shows": "dark floor meeting rock wall",
    "wrong": [],
    "small": [
-    "floor and wall meet with no rubble, dark flat"
+    "very dark and featureless"
    ]
   },
   {
@@ -142,28 +148,29 @@
    "shows": "rock vault",
    "wrong": [],
    "small": [
-    "rock texture streaked, grid-like cracks"
+    "rock is a crumpled sheet with repeated crack lines"
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "vault, stalactites, roots",
+   "shows": "vault with stalactites and roots",
    "wrong": [
-    "stalactites are thin flat spikes stuck on the rock"
+    "stalactites are thin flat blades stuck on the vault"
    ],
-   "small": []
+   "small": [
+    "roots are thin strings"
+   ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "skylight, roots, stalactites, cord",
+   "shows": "skylight, boulders, roots, stalactites, hanging cord",
    "wrong": [
-    "skylight rim is loose blocks floating against sky",
-    "stalactites are flat cones, no root into vault"
+    "rim boulders are sharp boxes that look stacked in air"
    ],
    "small": [
-    "lamp cord is one straight line"
+    "stalactite blades flat"
    ]
   },
   {
@@ -172,89 +179,90 @@
    "shows": "rock vault",
    "wrong": [],
    "small": [
-    "texture stretched and blurred in patches"
+    "repeated pattern"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "breach in fieldstone wall",
+   "shows": "breached fieldstone wall with pale panel behind",
    "wrong": [
-    "breach shows a flat blue sheet with ruled lines, no depth"
+    "pale panel is a flat smooth blue sheet"
    ],
    "small": [
-    "breach edge blocks stick out like shelves, no rubble"
+    "jutting stones look like stuck slats"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "cairn, jar, bell cord, torch glare",
-   "wrong": [
-    "beads are unstrung dots stuck on stones"
-   ],
+   "shows": "block cairn, jar, bell cord, torch glow",
+   "wrong": [],
    "small": [
-    "bells hang a little under their cord, plain cones"
+    "beads are identical bright balls"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "gate, statue, hung lamp, cairn",
-   "wrong": [
-    "beads are unstrung dots stuck on stones"
-   ],
-   "small": []
+   "shows": "gate, statue, hanging bowl, cairn, bells",
+   "wrong": [],
+   "small": [
+    "bell cord a ruled line",
+    "torch glows show no torch"
+   ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "wall, seated statue, cairn",
-   "wrong": [],
+   "shows": "seated white statue, cairn, jar, wall",
+   "wrong": [
+    "seated figure is smeared white, reads as plaster"
+   ],
    "small": [
-    "statue is smooth blurred white, no carving"
+    "head ridges stripy"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "near cairn, floor, pool edge",
+   "shows": "near cairn, slab floor, pool edge",
    "wrong": [
-    "beads are unstrung dots stuck on stones"
+    "blue beads are big blobs half sunk in the stones"
    ],
    "small": [
-    "floor slabs end in thin flat edges"
+    "slab edges thin and jagged over water"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "cairn in pool, floor slabs",
+   "shows": "cairn in pool, slabs",
    "wrong": [
-    "central cairn hovers over the water, ragged base clear of it",
-    "beads are unstrung dots stuck on stones"
+    "floor round the pool is loose thin plates with straight gaps, not rock"
    ],
    "small": [
-    "pool is flat grey sheet"
+    "water flat grey"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "pool, altar chest, floor, bed",
-   "wrong": [],
+   "shows": "tomb chest, slabs, pool, bed head",
+   "wrong": [
+    "floor plates overlap in steps at the pool edge"
+   ],
    "small": [
-    "floor slabs are repeated plates with gaps"
+    "candle glows without candles visible"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "bed, jar, statue, candles",
+   "shows": "bed on timber frame, jar, statue, cairn",
    "wrong": [],
    "small": [
-    "seated statue base a smeared white lump",
-    "stand-in: bedding"
+    "white statue glows flat"
    ]
   }
  ],

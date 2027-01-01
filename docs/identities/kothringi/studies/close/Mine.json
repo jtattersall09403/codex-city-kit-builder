@@ -6,12 +6,12 @@
   "seam-8.jpg"
  ],
  "renders_sha": [
-  "6f339cfa5f29f1eda73b0ff76ca260a9aca5a06d547a786ac0f96a719518fdd3",
-  "74ea2b55568463834e4c047fab0a716b48feee2bbb16b64cc6bb45ffc38fde0e"
+  "d05be8be3aac59c8dd0c98a318ba718bd55e0803b89ca6ea717498de5e725886",
+  "fe8e42dba3930ff05424fb8319f0089c597fcfa534c57799bcf5a0de8ea12faa"
  ],
  "whole": {
-  "says": "Study richer in rock relief, lamp light, patina, tools and a far focus; ours paper edges.",
-  "score": 72
+  "says": "Timber, tubes and rock close in richness; rock blurs and shards, lamp glows without flame, floor and goods are sparser.",
+  "score": 80
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "blocky rock, flat shard edges, lashed post head",
-   "says": "Study richer: finely bedded vault, patinated tube; ours thin paper edges.",
-   "score": 62
+   "there": "Rock vault beside the left lintel end and rope lashing",
+   "says": "Study rock is continuous beds; ours crossing shards, and lashing is flat chevron pads.",
+   "score": 81
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4.6
    ],
    "render": 1,
-   "there": "lintel with two hung tubes, vault behind",
-   "says": "Study richer rock relief and verdigris; ours tubes smooth two-tone.",
-   "score": 74
+   "there": "Lintel beam, post head, hanging tubes and vault beyond",
+   "says": "Beam is solid and rich; tubes smoother, lashing flat, rock level.",
+   "score": 88
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     4.8
    ],
    "render": 1,
-   "there": "lintel, tubes, ruled web, layered vault",
-   "says": "Study richer: deep ledge shadow, patina; ours web straight wires.",
-   "score": 68
+   "there": "Beam, tubes, cobweb, far beams and vault",
+   "says": "Study ledges are deeper and tubes more weathered; ours smooth tubes, wire web.",
+   "score": 86
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.3
    ],
    "render": 1,
-   "there": "near rock, overlapping flat sheet",
-   "says": "Study richer: crisp blocky beds, timber; ours blurred with pasted flap.",
-   "score": 50
+   "there": "Upper right rock surface",
+   "says": "Study has crisp blocky beds; ours a soft blurred surface with a stray sliver.",
+   "score": 70
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     9.8
    ],
    "render": 1,
-   "there": "glowing pale stone ledges, wall, post",
-   "says": "Study richer: clay lamp on ledge, green ore stain; ours no lamp, blown stones.",
-   "score": 42
+   "there": "Left wall rock with glowing faceted blocks and prop",
+   "says": "Study has a clay lamp with flame and ore stain; ours glowing lumps, shard rock.",
+   "score": 68
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.5
    ],
    "render": 1,
-   "there": "post, two tubes, second post, crate, wall",
-   "says": "Study richer: pick, stacked ingots; ours bare floor behind prop.",
-   "score": 76
+   "there": "First prop, hanging tubes, far prop and crate",
+   "says": "Posts are good; no footing, pick or ingot stacks, tubes smoother.",
+   "score": 83
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     8.2
    ],
    "render": 1,
-   "there": "barrel, props, web, far tunnel",
-   "says": "Study richer: squared timbers, blue-lit arch with web; ours no far focus.",
-   "score": 76
+   "there": "Second prop, web, barrel, far tubes and right wall",
+   "says": "Study fork is framed by thick planks with blue depth; ours thinner, cluttered by a shard wall.",
+   "score": 84
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "stretched painted rock beds",
-   "says": "Study richer: fractured relief; ours smooth, blurred.",
-   "score": 60
+   "there": "Right wall rock in overlapping plates",
+   "says": "Study cracks are deep and layered; ours soft with razor straight plate edges.",
+   "score": 79
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.8
    ],
    "render": 1,
-   "there": "glowing blocks, crumpled wall, post",
-   "says": "Study richer: clean slanting ledges meeting floor; ours shards and glare.",
-   "score": 50
+   "there": "Lower left wall with glowing blocks and prop",
+   "says": "Study beds run cleanly to the floor; ours broken shards and glowing blocks.",
+   "score": 70
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "post, cracked floor, coiled rope, crate",
-   "says": "Study richer: stone pad, puddles, rubble, pick, ingots; ours dry plain.",
-   "score": 68
+   "there": "Prop foot, rope coil, crate and flag floor",
+   "says": "Study has footed post, grit, puddles, pick and ingots; ours flat crazed floor, sparse.",
+   "score": 74
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     10
    ],
    "render": 1,
-   "there": "lidded basket, barrel, post foot",
-   "says": "Square is basket and barrel, game stand-ins; not counted.",
+   "there": "A lidded woven basket stands here",
+   "says": "Not counted: plain stand in for a lidded basket and loose tools.",
    "score": null
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "smooth pale rock beside basket",
-   "says": "Study richer: sharp sloping beds; ours smeared, flat facet laid on.",
-   "score": 52
+   "there": "Lower right wall rock",
+   "says": "Study rock has crisp sloping edges and grain; ours blurred broad faces.",
+   "score": 76
   }
  ],
- "whole_sha": "2ceab929e713d2f25907e2cc8f183c82b678226e0b35e31f31c25ff5406ad738"
+ "whole_sha": "6dd27a7338462e2982c2d3b25882e0d9cec1af15fe79abe1d2cbb902146b8a25"
 }

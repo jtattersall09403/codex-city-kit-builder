@@ -141,22 +141,23 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
             ko_dress.day(m, lambda s, z: np.asarray(fo(s, z, -.04)), q["w"]*1.02, q["h"]*1.02, (o[:, 0].min()+o[:, 0].max())/2, q["z"])
             if not q.get("square"):
                 ko_dress.lattice(m, lambda s, z: (np.asarray(fo(s, z))+np.asarray(fi(s, z)))/2, q["w"], q["h"], (o[:, 0].min()+o[:, 0].max())/2, q["z"], 1 if q["w"] < .5 else 2)
+    fine_ = near[0] and r < 6                                # a great ring is never seen whole from near: its head and foot are plainer
     if cap if cap is not None else side == "both":
         C, s = [], lo
         while s < hi-.12:
-            L = min(g.uniform(.34, .62)*(1.35 if r > 6 and not near[0] else 1.), hi-s)
+            L = min(g.uniform(.34, .62)*(1.35 if r > 6 and not fine_ else 1.), hi-s)
             c = s+L/2
             z = float(min(np.interp(v, A, Z) for v in (s+.03, c, s+L-.03)))
             up = float(max(np.interp(v, A, Z) for v in (s-.12, c, s+L+.12)))-z
-            for k in range(2 if t < .8 or not near[0] else 3):
-                n = 2 if t < .8 or not near[0] else 3
+            for k in range(2 if t < .8 or not fine_ else 3):
+                n = 2 if t < .8 or not fine_ else 3
                 q = r+(k+.5)*t/n+(batter*(h-z)*.6)*k/n
                 if ruin and g.random() < .14:
                     continue
                 C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), z-(.34 if ruin else .22)-g.uniform(0, .10)), (t/n*(g.uniform(.84, .98) if ruin else g.uniform(1., 1.25)), L*g.uniform(.98, 1.08)*q/R, (g.uniform(.36, .52) if ruin else g.uniform(.30, .46))+up), c/R+(g.normal(0, .22) if ruin else 0), lean=tuple(g.normal(0, .035, 2)) if ruin else (0, 0), top=g.uniform(.70, .9) if ruin else .9))
             s += L
         C, K = np.array(C), tone(g, len(C), .62 if ruin else .70, .98)*(1-moss*.25*np.array([.5, .3, .9]))
-        if not near[0]:                                      # of a wall that is one of many: every third stone keeps its arris, the rest slope a little more
+        if not fine_:                                      # of a wall that is one of many: every third stone keeps its arris, the rest slope a little more
             q = np.arange(len(C)) % (3 if r < 6 else 5) > 0
             D_ = C[q]
             mid = D_[:, 4:].mean(1, keepdims=True)
@@ -175,7 +176,7 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
             q = r+t+batter*h*.6+.02
             C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), -.2), (.24, L*.96, g.uniform(.34, .58)), c/R, top=.88))
         K = tone(g, len(C), .62, .9)*(1-moss*.3*np.array([.5, .3, .9]))
-        if near[0]:
+        if fine_:
             stones(m, C, STONE, K, .05, .02, g, skip=(0,))
         else:
             chips(m, C, K, g=g)
@@ -1027,6 +1028,10 @@ def kiln(r=1.25, seed=0, lit=False):
     """A domed kiln with a stoke hole toward -y and a vent: for pots, beads or bread by its size."""
     m = drum(r-.1, .75, .45, holes=[dict(a=-90, w=min(.80, .62*r), h=.70)], seed=seed, side="both", cap=False, moss=.1, batter=.02)
     m.add(corbel(r-.1, .75, r*1.05, 12, eye=.16, thick=.45, seed=seed, seg=32, mat=CLAY))
+    g_ = np.random.default_rng(seed+6); C_, K_ = [], []      # stones of the vault show where the clay has fallen
+    for _ in range(46):
+        a, t = g_.uniform(0, math.tau), g_.beta(1.4, 1.6); w_ = math.radians(t*78); q = (r+.34)*math.cos(w_)+.02; z_ = .78+r*1.10*math.sin(w_); C_.append(cuboid((q*math.cos(a), q*math.sin(a), z_), (.16, g_.uniform(.16, .34), g_.uniform(.12, .22)), a, lean=(-math.tan(w_)*.06*math.cos(a), -math.tan(w_)*.06*math.sin(a)), top=.88)); K_.append(g_.uniform(.5, .8))
+    stones(m, C_, STONE, np.array(K_)[:, None]*np.array([1., .86, .70]), .04, .02, g_)
     A = np.linspace(0, math.tau, 33)                         # a lip of clay laid over the joint of drum and dome, thumbed unevenly
     L_ = np.array([[((r+q)*math.cos(a), (r+q)*math.sin(a), .75+z+.025*math.sin(a*7+seed)) for a in A] for q, z in ((.33, -.10), (.42, -.05), (.42, .05), (.34, .13), (.27, .17))])
     m.grid(CLAY, L_, np.stack(np.broadcast_arrays(np.linspace(0, 2., 33)[None], np.linspace(0, .1, 5)[:, None]), -1), .95)

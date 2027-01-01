@@ -64,3 +64,26 @@ The rest is in [handover.md](handover.md).
 - Two readings a round from now on: our own pictures (`tools/ownlook.py`), then the studies (`tools/closeup.py`), one reader a scene with its rooms (`bench/ask.txt`, `bench/ownready.py`, `bench/ready.py`).
 - The third house hung under the street is gone: it hid every house front on the quay.
 - First export pushed at 15:05Z from 44a4eb99.
+
+### Readings of 1 January, whole / mean of squares
+
+| | 15:00Z | 15:50Z | 16:35Z | 18:10Z, with stones that are bodies |
+|---|---|---|---|---|
+| hill | 68 / 76.9 | 73 / 80.3 | 77 / 77.7 | 77 / 82 |
+| HillHouse | 78 / 75.2 | 80 / 79.4 | 73 / 73.7 | 89 / 91 |
+| deep | 82 / 86.0 | 76 / 83.0 | 80 / 82.7 | 78 / 82.1 |
+| ChimeGallery | 73 / 73.3 | 66 / 61.4 | 73 / 72.9 | 66 / 65.9 |
+| CairnHall | 88 / 88.2 | 86 / 85.2 | 87 / 87.4 | 80 / 78.2 |
+| pool | 76 / 76.9 | 82 / 83.2 | 85 / 86.8 | 85 / 88.4 |
+| RelicSmith | 78 / 76.2 | 80 / 74.2 | 82 / 82.8 | 86 / 88.8 |
+| WetCellar | 79 / 80.1 | 82 / 80.1 | 87 / 88.0 | 87 / 88.0 |
+| GuestHouse | 88 / 88.3 | 85 / 82.5 | 87 / 90.6 | 87 / 88.6 |
+| NeighbourHouse | 81 / 83.8 | 86 / 84.9 | 83 / 87.6 | 90 / 90.1 |
+| knights | 85 / 83.6 | 85 / 84.6 | 86 / 86.5 | 82 / 83.9 |
+| Barracks | 87 / 86.4 | 76 / 83.3 | 86 / 87.1 | 85 / 86.4 |
+| CaptainsTomb | 83 / 82.3 | 76 / 82.6 | 84 / 86.1 | 87 / 89.4 |
+| seam | 74 / 75.0 | 86 / 85.0 | 78 / 78.4 | 81 / 83.3 |
+| FounderHouse | 86 / 85.1 | 88 / 88.8 | 80 / 74.6 | 86 / 85.7 |
+| Mine | 74 / 69.5 | 72 / 68.7 | 72 / 61.6 | 80 / 78.1 |
+
+Three readers of one picture of the hill house gave 89, 86 and 83: take the middle of three. Exports were pushed at 15:05Z, 16:25Z and 18:06Z.

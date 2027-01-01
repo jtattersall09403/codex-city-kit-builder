@@ -8,14 +8,14 @@
   "seam-4.jpg"
  ],
  "renders_sha": [
-  "a698f4191022d1fb843d5aeaadfb90d793122316624499d252386152071041ec",
-  "4fb5e46096dd2717e09f1428841e5b976d864f1851f4c363b5ace962940da657",
-  "bec6488a4707f9826e9fccf672188762a436aaf6d71ca4c25728bc327aeb2b1c",
-  "935fbcd2825f3fa1728332c366ed703ca6f9e1caf6c6ef15fd00ea2f379ac290"
+  "3530379d44222c443b29ae4d16f6a6ebc7ffd3b88ae4453ad9c8e05fd64e28a7",
+  "36bf73b392322d75d3481d63c04a593809651760a4e460d2fc5b1d12d78f2b57",
+  "6a6b0c40080f774d4bd705034ea272da5b38652ba4671f5ad75c593a39ed7122",
+  "1227fee54f97d96776a2169f52a3816b55078b894900699997af1e038e4048d1"
  ],
  "whole": {
-  "says": "Study richer in cliff ivy, kiln surface, cloth, yard clutter and mine mouth; our masonry and bell frame hold.",
-  "score": 78
+  "says": "Cliff, forge, stair, ovens and bell all read richly; ovens, pillars, upper house and lit detail are plainer than the study.",
+  "score": 81
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.4
    ],
    "render": 1,
-   "there": "layered rock face, vine strands, twisted roots",
-   "says": "Study richer: deeper ledges, leafy ivy masses; ours streaked, vines ruled strings.",
-   "score": 76
+   "there": "Cracked rock face with hanging vines and root mass under trees",
+   "says": "Rock is as rich; study ivy is dense leaved, ours thin flat strings.",
+   "score": 86
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rock face, vine curtains, root mass, flat vine patch",
-   "says": "Study richer: leafy ivy sheets, ferns; ours bead strings and stuck-on patch.",
-   "score": 75
+   "there": "Cliff top with vine curtains, root knot and plants",
+   "says": "Study ivy masses and ferned ledge are fuller with deeper ledges.",
+   "score": 85
   },
   {
    "square": "A3",
@@ -56,17 +56,17 @@
     3.8
    ],
    "render": 1,
-   "there": "rock top with greenery, reed screens, red awning, upper door",
-   "says": "Study richer: draped cloth awnings, root fall; ours screens flat pasted panels.",
-   "score": 75
+   "there": "Cliff top plants above the slat screen and one red awning",
+   "says": "Study screen is lit and layered with two awnings; ours a flat dim slat wall, one awning hidden.",
+   "score": 80
   },
   {
    "square": "A4",
    "shows": "sky and free-standing trees",
    "ours": null,
    "render": 1,
-   "there": "no pair: sky and free trees",
-   "says": "Only sky and free-standing trees; not counted.",
+   "there": "Nothing built",
+   "says": "Not counted: sky and free standing trees.",
    "score": null
   },
   {
@@ -79,9 +79,9 @@
     7.2
    ],
    "render": 1,
-   "there": "cliff, plank mine frame, lamp, bright vine, pillar",
-   "says": "Study richer: arched timbered mouth with hanging pieces; ours flat planks, black hole.",
-   "score": 70
+   "there": "Cliff end, timber mine doorway, lit nook and rough pillar",
+   "says": "Study has a framed arched mouth, awning and coursed pillar; ours a plank door and piled boulders.",
+   "score": 79
   },
   {
    "square": "B2",
@@ -93,9 +93,9 @@
     6.8
    ],
    "render": 1,
-   "there": "forge recess, hood, awnings, block parapet, kiln tops",
-   "says": "Study richer: rope rails, shelf, lantern, steam; ours awnings stiff, hood smooth.",
-   "score": 78
+   "there": "Forge recess with hood, blue awning, red cloth, block stair and oven tops",
+   "says": "Near level; study has lantern, rack, roped rail and finer stone, ours thin rod rail and plainer recess.",
+   "score": 84
   },
   {
    "square": "B3",
@@ -107,9 +107,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stone pillar, copper bell on A-frames, wall, upper door",
-   "says": "Near level; study door and wall reveals slightly crisper, bell equally plain.",
-   "score": 90
+   "there": "Rough pillar, upper door with lamp, retaining wall, bell on A frame",
+   "says": "Bell and frame are level; ours pillar is crude boulders and the upper door small and flat.",
+   "score": 80
   },
   {
    "square": "B4",
@@ -121,9 +121,9 @@
     7.4
    ],
    "render": 1,
-   "there": "chime racks of rough posts with hung strips",
-   "says": "Study crisper chimes; ours hung strips thin and barely read.",
-   "score": 80
+   "there": "Timber rack with hung chimes among trunks",
+   "says": "Rack and chimes are about as rich; posts a little rougher, chimes dull.",
+   "score": 89
   },
   {
    "square": "C1",
@@ -135,9 +135,9 @@
     8
    ],
    "render": 1,
-   "there": "plank door frame, ledge, pillar foot, grass",
-   "says": "Study richer: woodpile, jar, stonework at door; ours wall foot bare.",
-   "score": 72
+   "there": "Mine door base, wall foot, pillar foot, bushes and grass",
+   "says": "Study has a stacked woodpile and deeper wall foot; ours is barer, no woodpile.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -149,9 +149,9 @@
     8.4
    ],
    "render": 1,
-   "there": "two mud-domed kilns, stone drums, one lit mouth",
-   "says": "Study richer: textured domes, dressed arch, firewood, cart; ours smooth mushroom caps.",
-   "score": 68
+   "there": "Two clay ovens on rock bases, one lit, grass",
+   "says": "Study oven is rounded with a dressed mouth, firewood and cart; ours smooth flat caps on loose rocks.",
+   "score": 70
   },
   {
    "square": "C3",
@@ -163,9 +163,9 @@
     8.4
    ],
    "render": 1,
-   "there": "jar, pillar foot, flag path, bell ring, frame feet",
-   "says": "Level in stonework; study adds tools and clutter against wall.",
-   "score": 88
+   "there": "Pillar foot, flag path, bell ring, frame feet and woven stall",
+   "says": "Ring, feet, wall and path are as well made; the jars are not counted.",
+   "score": 92
   },
   {
    "square": "C4",
@@ -177,10 +177,10 @@
     8.4
    ],
    "render": 1,
-   "there": "bell ring, posts, woven stall, jar, cart",
-   "says": "Near level: woven panel and cart hold; study rocks and clutter fuller.",
-   "score": 90
+   "there": "Ring edge, bell leg, woven stall, handcart, posts and grass",
+   "says": "Cart, posts and stall are about level; study has more ferns and rocks behind.",
+   "score": 91
   }
  ],
- "whole_sha": "df82424ac45c04ab5daf2c19bc038d17190adca49eedff31645af026723c119c"
+ "whole_sha": "8355a588beeeae235aec00628c9bceabfbe2aba373f78b58a33a0f94b80c4f31"
 }

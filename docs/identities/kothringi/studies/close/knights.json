@@ -7,13 +7,13 @@
   "knights-3.jpg"
  ],
  "renders_sha": [
-  "f2c2ef61e6274ff4035846b137f354fca55a05952410985b62071c8475226969",
-  "0eab8694c87e8f878cb87cef86c1b3c3db87c16c61464e010b677062fd187143",
-  "17e5e9eed54d69da8d0a54998b412b05acc00317e8a1dd8a83ba2dde06fbd2f4"
+  "2e66eaa3403086208eb03ff50f1c9cceedc3342224198781b7c21dd3f9b12f29",
+  "c8bc7f66bd8075b291fe2914bab984d8e871699db5c4c18056eb2e95f61e906c",
+  "3c22db636a9fe02b98fc1870267cf3eed4eef557ab7c4ad67d0a10a50b8f12e4"
  ],
  "whole": {
-  "says": "study richer in carved collars, moss, creeper, fallen stone; hall equal",
-  "score": 86
+  "says": "ribs, gate and paving read well; springer collars shallow, creeper clumped, bands flat, less moss and weathering",
+  "score": 82
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     3.2
    ],
    "render": 1,
-   "there": "big rib of coursed pitted blocks, deep joints",
-   "says": "study's block edges rounder, moss staining deeper; ours crisp, even",
+   "there": "great curved rib of dressed pitted blocks with raised runs, close",
+   "says": "near level: pitted blocks and deep joints; flatter wear, no moss",
    "score": 92
   },
   {
@@ -40,9 +40,9 @@
     3.6
    ],
    "render": 1,
-   "there": "banded ribs, broken stump, apex chime block",
-   "says": "stone near equal; ours bands flat strips, no moss",
-   "score": 91
+   "there": "curved banded ribs with a broken stump and the hanging chime",
+   "says": "study richer in depth and moss; our bands flat striped tape, stump clean cut",
+   "score": 86
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "three banded ribs and chime block",
-   "says": "near equal; chime bundle thinner, plainer in ours",
-   "score": 91
+   "there": "three banded ribs and the hanging strips",
+   "says": "ribs nearly as good; bands and strips flat and painted-looking, no moss",
+   "score": 87
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "great rib close, pitted blocks",
-   "says": "study greener, deeper worn; ours blocks flatter, one tone",
-   "score": 92
+   "there": "great rib close, pitted blocks and raised runs",
+   "says": "near level in relief and wear; ours dry, even and without moss",
+   "score": 91
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     6.8
    ],
    "render": 1,
-   "there": "pillar with spiral collar, ivy sheet, neighbour",
-   "says": "study carving deeper, neck rings; ours flat plate collar, jutting tip",
-   "score": 79
+   "there": "pillar with swept springer, spirals, plank ledge and creeper",
+   "says": "study deeper carving with roundel and moulded collar; ours shallow applique, plank ledge, leaf mats",
+   "score": 70
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.2
    ],
    "render": 1,
-   "there": "row of collared pillars with pasted ivy",
-   "says": "study richer: crisp relief, neck rings, trailing creeper; ivy sheets",
-   "score": 79
+   "there": "row of pillars with springers, ledges and clumped creeper",
+   "says": "study collars carved and continuous; ours plank ledges, creeper in blobs, no fallen kerb",
+   "score": 74
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8.4
    ],
    "render": 3,
-   "there": "stepped gable hall, carved discs, plank door",
-   "says": "ours as rich or richer in rubble and discs; door plain",
-   "score": 97
+   "there": "stepped stone gate hall with medallions, plank door and greenery",
+   "says": "cobble, medallions and arch are rich and match; gable steps boxy, no broken roof edge",
+   "score": 95
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.0
    ],
    "render": 1,
-   "there": "collar close: flat board, shallow spirals, ivy bush",
-   "says": "study far deeper moulding, ring neck, moss; ours thin, flat",
-   "score": 72
+   "there": "pillar close with springer plate, ledge and creeper",
+   "says": "study moulded capital in deep relief with roundel; ours thin plate and split plank, little moss",
+   "score": 66
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     9.8
    ],
    "render": 1,
-   "there": "pillar foot, kerb, paving, tufts",
-   "says": "study foot has neck rings, creeper, root litter; ours bare block",
-   "score": 83
+   "there": "kerb, grass tufts, plain pillar foot on sand",
+   "says": "kerb good; pillar foot a bare block without moulding or ivy, study richer",
+   "score": 80
   },
   {
    "square": "C2",
@@ -152,8 +152,8 @@
     10
    ],
    "render": 1,
-   "there": "paving and kerb, frame post",
-   "says": "paving as rich; less grass in joints",
+   "there": "flagged path with kerb, stool and frame post",
+   "says": "flags and kerb as rich, joints and wear good; puddle not counted",
    "score": 95
   },
   {
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "pot frame, hearth stones, mossed low wall",
-   "says": "wall near equal; ours frame bright smooth rod, no fire logs",
-   "score": 87
+   "there": "pot on a thin copper frame, fire stones, mossed low wall, chest",
+   "says": "wall good; frame a bent tube without timber grain, fire stones smooth lumps",
+   "score": 82
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "fallen blocks behind chest",
-   "says": "study blocks bigger, heaped, sharp broken; ours small, sparse, soft",
-   "score": 80
+   "there": "tumbled blocks behind the chest, with plants",
+   "says": "blocks well formed and textured; less moss and fewer small pieces than study",
+   "score": 89
   }
  ],
- "whole_sha": "f54e74cc80ee1aa380dc5cfcca7fb6a853610fc42e581a6b3dc281243723bd28"
+ "whole_sha": "1688a597e8acbaf1d668769a7b39a04888882f4d6f83ff59eacf4aa69af40d25"
 }

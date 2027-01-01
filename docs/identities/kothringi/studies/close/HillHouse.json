@@ -6,12 +6,12 @@
   "hill-6.jpg"
  ],
  "renders_sha": [
-  "11d7e2ff895c478ade41b4a0bc8da650b290b4981e686ceeefac56001f9f9c2a",
-  "24470ffb762cd1f38096178c4d9e5b3e8b9aa6ea9b968656e822977ea764f9fe"
+  "ccfcef5a25b745c8187c6361b7587d8e09b1e0599a63404e74d0ac57dcf3078b",
+  "439311ceb95f665ccd46e26c9055190fcaa391a856a807cc3a3cd1e6f9ce5cf4"
  ],
  "whole": {
-  "says": "study wall, roof and table have more depth and wear, roots and lit smoke hole; ours flatter and cleaner",
-  "score": 73
+  "says": "room, wall, roof, shelves and hearth close to study; fewer things on shelves, flat fire bed, smeared table, less wear and moss",
+  "score": 89
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed lining on lashed poles, timber ring beam, stone wall",
-   "says": "study roof has deep stick relief, wall rounded stones with recessed joints; ours lining flat, stones flat with black lines",
-   "score": 74
+   "there": "lashed pole roof over reed, timber wall plate, cobble wall",
+   "says": "level: ours cross-braced lattice and plate as rich; stones deep enough",
+   "score": 98
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed lining, poles, hanging herb rack, wall",
-   "says": "herbs add detail; no roots or lit smoke hole, lining flat, black hole",
-   "score": 74
+   "there": "lattice roof, herb rack, plate, cobble wall",
+   "says": "ours at least as rich: lashings and herb bunches; lacks hanging roots",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "lining with cross poles and lashings, wall",
-   "says": "study has pale roots and lit smoke hole; ours black gap, flat lining, flat stones",
-   "score": 66
+   "there": "lattice roof with hanging straws, plate, wall, stone shelf",
+   "says": "near level; study roots finer, ours are flat straw blades",
+   "score": 95
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "ring of many clay bells on cords, roof, wall",
-   "says": "chime as rich as study; lining and wall flatter",
-   "score": 84
+   "there": "clay bell chime on ring, roof lattice, plate, wall",
+   "says": "near level; study bells hang from bridle and rope, ours cones repeat",
+   "score": 95
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7
    ],
    "render": 1,
-   "there": "stone wall, carved stone seat end with candle",
-   "says": "study wall is deeply domed with set beads; ours flat polygons, seat carving faint, no beads",
-   "score": 68
+   "there": "cobble wall, carved stone seat end, stacked flat slabs, candle",
+   "says": "study has set beads and deeper joints; ours no beads here, wall calmer",
+   "score": 90
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "niche with figure, stone shelves, pots, hearth bar",
-   "says": "niche and shelves well made; wall flatter, fern a small tuft, shelves sparser",
-   "score": 80
+   "there": "niche with figure, stone shelves, red jar, fern, crane",
+   "says": "study shelves fuller, niche deeper; ours niche surround and corbels good",
+   "score": 91
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.2
    ],
    "render": 1,
-   "there": "shelves, hanging pot on bar, wooden chest stand-in",
-   "says": "study has carved mask and more on shelves, thicker boards; ours wall flat, shelves thin in goods",
-   "score": 72
+   "there": "stone shelves with few bottles, copper crane and pot, plank chest, fern",
+   "says": "study shelves crowded, carved mask, beads; ours sparse, evenly spaced",
+   "score": 83
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.4
    ],
    "render": 1,
-   "there": "stone wall over bench and chest stand-in",
-   "says": "study stones rounded with deep joints and coloured beads; ours flat, painted joints, no beads",
-   "score": 66
+   "there": "cobble wall, chest stand-in, pale roll on bench",
+   "says": "wall near level; study beads add interest; ours none here",
+   "score": 93
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.6
    ],
    "render": 1,
-   "there": "round plank table with bowl and mugs, bench",
-   "says": "study table has planks, grain, wear; ours smeared blurred top, faceted rim; cloth and cushion not counted",
-   "score": 66
+   "there": "stone bench with grid mat beside table (table not counted)",
+   "says": "study bench thick with fringed cloth; ours mat flat grid print, slab plainer",
+   "score": 84
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "table edge with plate, hearth ring, floor",
-   "says": "study has loaf, crumbs, mossy joints; ours blurred table, faceted plate, flat leaf shards",
-   "score": 68
+   "there": "hearth ring stones, flag floor, dry leaves (table not counted)",
+   "says": "stones near level; ours floor lacks moss and twig litter, leaves flat",
+   "score": 88
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "ring of hearth stones with logs and embers, flag floor",
-   "says": "hearth as rich with logs; flags flat, no moss, leaves flat paper shards",
-   "score": 82
+   "there": "ring of hearth stones, flag floor, pale fire disc with logs",
+   "says": "study has ash heap, mossy joints; ours fire bed a flat blank disc",
+   "score": 80
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stone slab bench on stone legs with mat",
-   "says": "slab bench well made, thinner relief and wear; pale lumps not counted; no litter below",
-   "score": 84
+   "there": "stone slab bench on stone legs with mat, pale roll stand-in",
+   "says": "bench near level: ribbed edge, cut legs; study stone more worn",
+   "score": 93
   }
  ],
- "whole_sha": "157da7f465c7ba6a5be0c396cb06fce5c3352453007ec79f2f6002e13cd47df4"
+ "whole_sha": "e3c28c209b37a494363005ed4626159bcf97bc33720c1d02df572ef5ac3545ba"
 }

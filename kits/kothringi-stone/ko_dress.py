@@ -428,7 +428,7 @@ def litter(m, at, w, l, n=80, seed=0):
                 stones(m, [cuboid(tuple(p-[0, 0, .012]), (e*1.6, e*1.1, e), a)], STONE, g.uniform(.5, .85), .01, .004, g)
             continue
         d, e = np.array([math.cos(a), math.sin(a), 0])*k*1.25, np.array([-math.sin(a), math.cos(a), 0])*k*g.uniform(.45, .75); up, curl = np.array([0, 0, 1.]), g.uniform(.15, .55)*k          # a dead leaf: pointed, its edges curled up from the rib, brown through and through
-        T_ = (-1., -.35, .35, 1.); W_ = (.0, .92, .80, .0); c = np.array(((.42, .22, .11), (.27, .15, .085), (.50, .32, .14), (.33, .16, .09))[int(g.integers(4))])*g.uniform(.7, 1.2)
+        T_ = (-1., -.35, .35, 1.); W_ = (.0, .92, .80, .0); c = np.array(((.27, .17, .11), (.18, .12, .085), (.34, .25, .15), (.22, .13, .09))[int(g.integers(4))])*g.uniform(.7, 1.2)
         rib = [p+d*t+up*curl*.5*t*t for t in T_]; L_, R_ = ([p+d*t+s_*e*w_+up*(curl*(.5*t*t+1.0*w_*g.uniform(.4, 1.2))) for t, w_ in zip(T_, W_)] for s_ in (-1, 1)); P = np.array([L_, rib, R_])
         m.grid(CLAY, P, P[..., :2]*3, np.array([.8, 1.15, .8])[:, None, None]*c*np.ones((3, 4, 3)), True); m.grid(CLAY, P-[0, 0, .001], P[..., :2]*3, c*.7, True, back=True)
 

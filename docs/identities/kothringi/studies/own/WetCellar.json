@@ -3,124 +3,129 @@
   "pool-6.jpg"
  ],
  "renders_sha": [
-  "486899739fed988714d44ffe842b3f2e0e135f7c16bacd2f91294a562d9c4775"
+  "c333957f49d27f9ac46ad780d4e60b55c5f89435ad46554660e4d744b20c679f"
  ],
  "levels": [
   {
    "render": 1,
    "score": 86,
-   "says": "stonework, basket, barrel and pen near level; moss lumps, stick roots, thinner stores and flat window fall short"
+   "says": "Wall, basket, rope and brazier as rich; moss is faceted chips, floor dry and flat, roots wiry tufts, fewer nets, traps and pots in the water"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "stone courses and ledge",
+   "shows": "Boulder wall with stone string courses, coil on a board",
    "wrong": [],
-   "small": [
-    "stone joints are flat black outlines"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "wall, hanging root tufts, lamp chain",
+   "shows": "Wall, hanging dead roots, brazier chains",
    "wrong": [
-    "root tufts are bare stick bundles stuck to the wall, no stem from any crack"
+    "hanging roots are black wiry tufts stuck on the wall, no root they grow from"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "wall, root tufts, lamp",
+   "shows": "Wall, root tufts, brazier and trap",
    "wrong": [
-    "root tufts read as pasted-on brooms"
+    "root tufts sprout from bare stone like stuck-on brushwood"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "roots, hung trap on rope",
+   "shows": "Wall, root tuft, rod holding a trap",
    "wrong": [],
    "small": [
-    "trap cord runs up a straight green rod to nowhere"
+    "trap rod runs up to nothing clear on the ledge"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "barrel, woven basket, rope coils on wall",
+   "shows": "Barrel, patterned basket, wall coils",
    "wrong": [],
    "small": [
-    "barrel staves are a smeared stripe texture"
+    "barrel hoops are flat bands"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "pool, basket, wicker pen",
+   "shows": "Pool with wattle pen, rope coil, rim logs, arch",
    "wrong": [],
    "small": [
-    "pool water is flat and opaque",
-    "wicker pen has no floor or posts into water"
+    "wattle pen is flat crossed strips",
+    "pool rim logs are thin"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "pen, basket, barred window",
+   "shows": "Wattle pen, water gate arch, big lidded basket",
    "wrong": [
-    "barred window is a flat white panel where a water arch would be"
+    "water gate shows a flat blurred green backdrop behind its bars"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "hung trap, net, pot, rubble block",
+   "shows": "Fish trap, net on wall, clay pots",
    "wrong": [],
    "small": [
-    "net is a thin flat sheet"
+    "net is a flat sheet",
+    "pots are smooth and plain"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "plank floor, rope, moss bits",
+   "shows": "Plank floor, rope coil, green bits",
    "wrong": [
-    "moss is scattered faceted green lumps in rows, reads as dropped pebbles"
+    "moss is faceted green chips in rows, like scattered pebbles"
    ],
-   "small": []
+   "small": [
+    "rope tail bends in hard straight kinks"
+   ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "plank floor, rope, moss bits",
+   "shows": "Planks, rope coil, green bits",
    "wrong": [
-    "green faceted lumps float in lines on the planks"
+    "moss is faceted green chips in rows, like scattered pebbles"
    ],
-   "small": []
+   "small": [
+    "plank joints are drawn black lines"
+   ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "planks and basket foot",
-   "wrong": [],
+   "shows": "Planks and basket foot",
+   "wrong": [
+    "moss is faceted green chips in rows, like scattered pebbles"
+   ],
    "small": [
-    "plank end joints are thin drawn black lines"
+    "floor is dry and clean of damp for a wet cellar"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "planks and pots",
-   "wrong": [],
-   "small": [
-    "pots are smooth with no cord or lid"
-   ]
+   "shows": "Planks and clay pots",
+   "wrong": [
+    "moss is faceted green chips in rows, like scattered pebbles"
+   ],
+   "small": []
   }
  ],
  "enough": "every wall, roof and fitting of it stands large in one of these views"

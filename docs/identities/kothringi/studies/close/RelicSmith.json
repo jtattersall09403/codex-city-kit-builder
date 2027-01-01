@@ -5,11 +5,11 @@
   "pool-5.jpg"
  ],
  "renders_sha": [
-  "d3608eff710cf9665f2cab078f91d2b75c6be0e2b93adaff5415efdbe81ae491"
+  "10d2e57144e91e1963b875fa3b769f7c84cfb5ab246348b1ad6380804de2d03e"
  ],
  "whole": {
-  "says": "Shell and bench rich; study far fuller in arms, shelf goods, mats, baskets, screen and grindstone.",
-  "score": 80
+  "says": "Dome, walls, floor and bench level; benchtop, shelves and arms corner far barer of relics and tools",
+  "score": 86
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.7
    ],
    "render": 1,
-   "there": "thatch, crossed poles with red ties, wall plate, chain lamp, chimes",
-   "says": "Study cane lattice denser and rounder; ours thatch flat print with thin poles, a dark seam.",
-   "score": 88
+   "there": "dome ribs, laths, red lashings, wall plate, chain lamp, chime",
+   "says": "Ours as rich: thatch, ribs, lashings, real chain links",
+   "score": 98
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "thatch, crossed poles, red ties, herb rail",
-   "says": "Study layered cane weave deeper; ours flat thatch sheet behind straight rods.",
-   "score": 88
+   "there": "thatch, ribs, lashings, herb bar",
+   "says": "Level; study has finer dense laths, ours deeper ribs; bead string absent",
+   "score": 96
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "thatch, poles, two chain lamps, chime",
-   "says": "Lamps and chime equal; roof behind flatter.",
-   "score": 90
+   "there": "thatch, ribs, chain lamp, chime",
+   "says": "Level; lamp chains richer, chime shorter",
+   "score": 98
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.5
    ],
    "render": 1,
-   "there": "thatch, thick poles, lashings, wall plate, stone",
-   "says": "Study roof has relief of many canes; ours flat straw print.",
-   "score": 88
+   "there": "thatch, ribs, lashings, wall plate, stone top",
+   "says": "Ours level; crooked poles and stones well formed",
+   "score": 98
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "round-headed niche window, damaged plaster, post of woven screen",
-   "says": "Niche filled with crude dark lumps, no shutter; study adds basket of tools.",
-   "score": 83
+   "there": "niche window, plaster with damage, stone course, lamp, screen posts",
+   "says": "Stone and plaster level or richer; niche opens to black without shutter; no tool basket",
+   "score": 90
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.3
    ],
    "render": 1,
-   "there": "woven screen, rope coils, jar, bench end with helmet",
-   "says": "Screen weave smeared and softer; table goods sparse.",
-   "score": 85
+   "there": "woven screen, stone course, plaster, rings, worktable items",
+   "says": "Screen weave blurred and flatter; bench goods barer than beads, bowl, helmet",
+   "score": 88
   },
   {
    "square": "B3",
@@ -106,8 +106,8 @@
     6.4
    ],
    "render": 1,
-   "there": "shelf frame with window, stone shelves with jars, basket, bench top",
-   "says": "Study shelves crowded with worked goods, scales, cloth; ours sparse, plain blocks.",
+   "there": "shelf frame, window, shelves with jars, hamper, table with wood pieces",
+   "says": "Study much richer: helmets, scales, sword, cloth, many tools; ours sparse plain blocks",
    "score": 70
   },
   {
@@ -120,9 +120,9 @@
     7.2
    ],
    "render": 1,
-   "there": "spear rack frame against wall",
-   "says": "Study rack carries shields, armour, tags, chest; ours bare poles, flat blades.",
-   "score": 50
+   "there": "spear rack behind a red woven hanging on a frame",
+   "says": "Spears are flat blades; no shields, armour, tags or chest; hanging is good but replaces little",
+   "score": 70
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.8
    ],
    "render": 1,
-   "there": "low bed on logs with cover, lidded basket, flagged floor",
-   "says": "Study has folded blankets, reed mat, scrap baskets; ours smooth cover, bare floor.",
-   "score": 68
+   "there": "bed with pallet and smooth covers on log frame, flagstones, basket",
+   "says": "Bedding not counted; floor well built; study mat and two baskets of broken metal, ours none",
+   "score": 82
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "flags, carved bench stone, patterned mat",
-   "says": "Carving and flags as rich; mat lacks fringe and fibre relief.",
-   "score": 90
+   "there": "flagstones, mat, carved bench leg, bed end",
+   "says": "Carving and floor level; mat flat without fringed edge",
+   "score": 93
   },
   {
    "square": "C3",
@@ -162,19 +162,24 @@
     9.0
    ],
    "render": 1,
-   "there": "woven bench front, carved hand stone, flagged floor",
-   "says": "Bench equal; no grindstone beside it.",
-   "score": 90
+   "there": "woven bench front, carved stone leg, flags",
+   "says": "Bench level; grindstone on frame absent",
+   "score": 88
   },
   {
    "square": "C4",
    "shows": "woven red frame screen, grindstone, mat, shields",
-   "ours": null,
+   "ours": [
+    8.2,
+    5.0,
+    10,
+    9.4
+   ],
    "render": 1,
-   "there": " nothing: no woven screen, shields or grindstone here",
-   "says": "Study's red woven frame screen and shields have no counterpart in ours.",
-   "score": 0
+   "there": "red woven hanging with fringe on wattle frame",
+   "says": "Weave, frame and fringe as well made as the study screen",
+   "score": 95
   }
  ],
- "whole_sha": "cacc685752af5fb69fb020e93ee86c4911d9af4eb7dfbc5112468f3bb6f4bddd"
+ "whole_sha": "a4e74d6c6a841e29edbd6a468fd5c371149771812adbacc56104b2c12e415bcd"
 }

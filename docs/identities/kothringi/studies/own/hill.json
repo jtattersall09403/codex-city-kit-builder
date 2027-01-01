@@ -7,551 +7,561 @@
   "hill-7.jpg"
  ],
  "renders_sha": [
-  "4eb67fe1aa412e1c6a6d93cfb325ad0cc252472ffc14b389730ab14c2e0d97e2",
-  "da7d2e0f904042b6f45756d43e05da8deae9405b0f1d8ef72b8906739dbea046",
-  "9aefc21efba7454d74b99eb07d848e6cfb44621f9ead8b75d6dc54bd856f0ec9",
-  "fcca3f0a5f0ee8eddd2b76dc8047888efc53b3c2a5e82727a283d1748a116514",
-  "53076711db59fc315462827c029c76ce5ad00b2f7cf5aa87be1be81093009155"
+  "dce532b4cae5c3c84ca5c5686983f098b334b8613eaada2f0dd518ae84c0d7f7",
+  "54ff397b7bf4920aaf3cdcee805d3dd37543317c5e05242bf3d4ffa044f365f7",
+  "f6d22e963e259de02506d434d09024338207789a43f9d536f04e0feb562d6178",
+  "e3bccf4832e55ac5698baed0ad8d3d825c57f847ba01858cde019e8e739520ae",
+  "db4ccce8a1668c9fc69edbe6dec6cd7811642ecf8a96a71c8ad20e8485c40ba1"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 76,
-   "says": "gate, pillars and thatch are near the study; walls flatter, far less vine, moss, ground litter and broken coping"
+   "score": 80,
+   "says": "built forms all there and sound; outer walls and roofs cleaner, less broken, overgrown and weathered than the study"
   },
   {
    "render": 2,
-   "score": 82,
-   "says": "carved gate is rich and solid; infill stones flat with outlined joints, growth only two stuck clumps"
+   "score": 86,
+   "says": "gate carving and stone relief match; passage and arch underside flat print, ivy thin, one floating clump"
   },
   {
    "render": 3,
-   "score": 68,
-   "says": "thatch is full but edged in pixels and evenly banded; wall is one flat repeating stone skin with no moss or wear"
+   "score": 64,
+   "says": "bare flat-printed drum wall, blind window, boxed plinth; study walls have deep stones, mortar and growth"
   },
   {
    "render": 4,
-   "score": 74,
-   "says": "town reads well; paving strips, outer stair and black ivy cards are crude, little undergrowth or ruin"
+   "score": 79,
+   "says": "rich layout and frames; walls, paving and roofs even and clean, little wear or growth"
   },
   {
    "render": 5,
    "score": 78,
-   "says": "stair and standing stones are good; walls flat, growth stuck on, seam in terrace wall"
+   "says": "stair and standing stones good; flat oversized buttress print, even walls, little growth or wear"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "near tree crown and branch",
+   "shows": "free tree leaves and branches",
    "wrong": [],
    "small": [
-    "leaves read as separate flat blades with no twigs"
+    "leaves are flat cards"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "tall chime pillar, cord, hanging chimes",
+   "shows": "sky, pillar top with iron arms and chimes on a cord",
    "wrong": [],
-   "small": []
+   "small": [
+    "bead strings hang thin and sparse off the cord"
+   ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "two chime pillars and strung cord with chimes",
+   "shows": "two pillars with arms, chimes and cord",
    "wrong": [],
    "small": [
-    "iron arms are thin square bars"
+    "iron arms are thin flat sticks",
+    "bead strings hang thin and sparse off the cord"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "palm and tree crown",
+   "shows": "palm crown",
+   "wrong": [],
+   "small": [
+    "palm trunk is a plain smooth pole"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "trees, ring wall, pillar, hut and bare roof frame",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "B1",
-   "shows": "trees, ruined hut frame, tower and outer wall",
-   "wrong": [],
-   "small": [
-    "long bare pole slants from the tower into the tree with no visible purpose"
-   ]
-  },
-  {
-   "render": 1,
    "square": "B2",
-   "shows": "two thatched round houses, tower, wall",
+   "shows": "small and great thatched houses, pillar, wall and gate edge",
    "wrong": [
-    "black ragged ivy card on the tall tower reads as a hole or stain"
+    "lumpy stone stump perched on the small roof, reading as a loose block"
    ],
    "small": [
-    "roof openings are a flat square grid"
+    "ivy on the pillar is a dark flat strip"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "carved gate arch, stair, thatch dome, tower",
-   "wrong": [
-    "bright leaf clumps sit on the arch and wall tops with no stem or root"
-   ],
+   "shows": "gate with roundels, dome and pillars",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "trees and ruined outer wall",
+   "shows": "trees and broken outer wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "ferns, grass and wall foot",
+   "shows": "ferns, grass, foot of outer wall",
    "wrong": [],
-   "small": [
-    "grass tufts are identical cards on bare flat ground"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "shrub, ferns, fallen carved stone, pots",
+   "shows": "flower bush, ferns, fallen carved stone, pots",
    "wrong": [],
    "small": [
-    "mossed fallen boulder is smooth and soft-shaded"
+    "moss on the fallen stone is a smooth green skin"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "flagged path to the gate",
+   "shows": "stone path to the gate",
    "wrong": [],
    "small": [
-    "path slabs lie as separate flat tiles on the sand with clean edges"
+    "paving stones sit on top of the dirt like scattered pads"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "ground plants and wall foot",
+   "shows": "grass and flowers before the wall",
    "wrong": [],
-   "small": [
-    "wide bare sand between repeated tufts"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "sky, tree tops, gate coping blocks",
+   "shows": "sky, leaves, gate coping",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "gate top, carved disc, coping blocks",
+   "shows": "gate top with roundel and coping blocks",
    "wrong": [],
    "small": [
-    "coping blocks are similar squared boxes stood apart",
-    "carved disc sits proud on the face as if glued"
+    "coping blocks are near-identical cubes stepped evenly",
+    "brown backing shows between the face stones"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "gate coping, chimes",
+   "shows": "stepped coping blocks, chimes behind",
    "wrong": [],
    "small": [
-    "infill stones are flat polygons with uniform dark outlines"
+    "coping blocks repeat as plain cubes"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "two chime pillars",
+   "shows": "two tall stone pillars with chime arms",
    "wrong": [],
-   "small": []
+   "small": [
+    "iron arms are thin flat sticks"
+   ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "gate left side with carved discs",
-   "wrong": [],
-   "small": [
-    "thin rope runs from the tower down into the tree, ending in nothing"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B2",
-   "shows": "arch soffit, leaf clump, stair beyond",
-   "wrong": [
-    "leaf clump hangs off the arch face with no vine, floating"
-   ],
-   "small": [
-    "soffit stones are flat painted shapes"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B3",
-   "shows": "arch ring and carved discs",
+   "shows": "left roundels and pillar behind",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
-   "square": "B4",
-   "shows": "gate edge, mossy tower, wall",
+   "square": "B2",
+   "shows": "arch, leaf clump, stair beyond",
+   "wrong": [
+    "leaf clump floats on the arch face with no stem or root",
+    "underside of the arch is a flat dark printed cobble, no relief"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "arch stones and right roundels",
    "wrong": [],
    "small": [
-    "hanging vine strips are thin flat cards"
+    "two roundel designs repeat identically each side"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "gate edge, pillar with ivy, wall",
+   "wrong": [],
+   "small": [
+    "ivy hangs as flat ribbons",
+    "thin pale line crosses the pillar ring"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "gate foot, carved disc, pot",
+   "shows": "lower left roundel and gate foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "gate passage, paving, stair",
-   "wrong": [],
+   "shows": "passage jamb, paving, stair",
+   "wrong": [
+    "inner face of the gate passage is a flat printed cobble, unlike the deep stones outside"
+   ],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "gate right foot and disc",
+   "shows": "gate foot and right roundel",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "behind gate: fallen disc, crate, barrel",
+   "shows": "fallen roundel, barrel, crate, broken stones",
    "wrong": [],
-   "small": []
+   "small": [
+    "fallen stones are smooth pale lumps"
+   ]
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "dome thatch against sky",
-   "wrong": [
-    "thatch eave and tier edges break into square pixel blocks, like a cut-out mask"
-   ],
-   "small": []
+   "shows": "sky and roof edge",
+   "wrong": [],
+   "small": [
+    "thatch courses read as stacked rings"
+   ]
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "thatch tiers",
+   "shows": "thatch courses",
    "wrong": [
-    "thatch eave and tier edges break into square pixel blocks, like a cut-out mask"
+    "thatch fringe cut in square pixel steps"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "thatch tiers and eave",
+   "shows": "thatch and eave",
    "wrong": [
-    "thatch eave and tier edges break into square pixel blocks, like a cut-out mask"
-   ],
-   "small": [
-    "tiers are even level bands, repeated"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "A4",
-   "shows": "thatch tiers and chimes",
-   "wrong": [
-    "thatch eave and tier edges break into square pixel blocks, like a cut-out mask"
+    "thatch fringe cut in square pixel steps"
    ],
    "small": []
   },
   {
    "render": 3,
-   "square": "B1",
-   "shows": "distant huts, standing stone, doorway edge",
-   "wrong": [],
+   "square": "A4",
+   "shows": "thatch courses and chimes",
+   "wrong": [
+    "thatch fringe cut in square pixel steps"
+   ],
    "small": [
-    "far huts show the same even banded thatch"
+    "upper courses end as thin flat slabs"
    ]
   },
   {
    "render": 3,
+   "square": "B1",
+   "shows": "distant huts, standing stone, door edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
    "square": "B2",
-   "shows": "house wall and curtained door",
+   "shows": "door arch, tied curtain, wall",
    "wrong": [
-    "wall stones are flat faceted polygons with black painted gaps; little relief or overhang"
+    "round-house wall is a flat printed stone pattern, no stones standing out",
+    "little square tabs stick out of the wall here and there"
    ],
    "small": [
-    "small square dark blocks stick out of the wall"
+    "doorway behind the curtain shows more flat stone, reads walled up"
    ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "house wall and small window",
+   "shows": "wall with small arched window",
    "wrong": [
-    "wall stones are flat faceted polygons with black painted gaps; little relief or overhang",
-    "wall texture steps in a sharp rectangle below the window, a visible patch"
+    "round-house wall is a flat printed stone pattern, no stones standing out",
+    "window is filled with the same flat stone print, a blind hole",
+    "window surround stops short with no sill",
+    "small square tabs stick out of the wall"
    ],
-   "small": [
-    "square dark blocks poke from the wall"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "curved house wall",
+   "shows": "curving wall under the eave",
    "wrong": [
-    "wall stones are flat faceted polygons with black painted gaps; little relief or overhang"
+    "round-house wall is a flat printed stone pattern, no stones standing out"
    ],
    "small": [
-    "no moss, stain or growth anywhere on the wall"
+    "square tabs on the wall"
    ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "stone table with roll and dish",
+   "shows": "stone table with loose things",
    "wrong": [],
-   "small": []
+   "small": [
+    "table legs and top are plain slabs"
+   ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "table end, pot, wall",
+   "shows": "table, red pot, paving, wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "wall foot, pot, ground",
+   "shows": "wall foot plinth, pot, grass",
    "wrong": [
-    "footing stones are plain separate boxes set along the wall"
+    "plinth is a row of separate square boxes of uneven height, gaps between, stuck against the wall"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "wall foot and grass",
+   "shows": "wall foot plinth curving away",
    "wrong": [
-    "footing stones are plain separate boxes, gaps between them"
+    "plinth is loose square boxes stuck on the wall foot"
    ],
-   "small": [
-    "ground is flat and bare to the wall"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "pillar cap above the treetops",
+   "shows": "hills, treetops, pillar cap",
    "wrong": [],
-   "small": [
-    "iron arms are bent square bars"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "pillars, chimes, open dome",
+   "shows": "pillar chimes and open roof frame",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "far pillar and dome frame",
+   "shows": "far pillar, roof frame, cords",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "leaning pillar and cords",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "B1",
-   "shows": "small thatched house and court",
+   "shows": "near pillar, cords and chimes",
    "wrong": [],
    "small": [
-    "chimney and roof frame sit on the thatch as a dark tacked-on patch"
+    "bead strings hang thin and sparse off the cord"
    ]
   },
   {
    "render": 4,
-   "square": "B2",
-   "shows": "court, standing stones, dome",
+   "square": "B1",
+   "shows": "small hut, trees, pillar",
    "wrong": [
-    "black ivy cut-out on the pillar reads as a hole"
+    "loose stone lumps and a stub rest on the hut thatch with nothing under them"
    ],
    "small": []
   },
   {
    "render": 4,
-   "square": "B3",
-   "shows": "half-thatched dome and court",
+   "square": "B2",
+   "shows": "pillars, ring court, great house door, table",
    "wrong": [],
    "small": [
-    "bare frame is a perfectly even grid, no broken ends or sagging thatch"
+    "thatch courses lie as flat skirts"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "great house with open frame, standing stones",
+   "wrong": [],
+   "small": [
+    "bare frame is thin even wire-like rods"
    ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "tree before a pillar",
+   "shows": "tree before pillar, hut behind",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "outer stair and ring wall",
-   "wrong": [
-    "outer stair is laid over the ring wall as loose stepped blocks with a black void under it"
-   ],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C2",
-   "shows": "pillar foot, paving, inner stair",
-   "wrong": [
-    "paving is separate tiles laid on sand, ragged strip starting and stopping nowhere"
-   ],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C3",
-   "shows": "court, stair, ruined round tower",
+   "shows": "ring wall and outer stair",
    "wrong": [],
    "small": [
-    "ruin top is lumpy blobs rather than broken courses"
+    "stair crosses the wall top, dark void under it",
+    "coping and paving are one flat crazy pattern"
    ]
   },
   {
    "render": 4,
+   "square": "C2",
+   "shows": "pillar, paving arc, stair",
+   "wrong": [],
+   "small": [
+    "paving edge is ragged tiles laid on dirt"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "stair, court, round ruin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
    "square": "C4",
-   "shows": "ruined tower, wall walk, tree",
+   "shows": "round ruin, walk, near tree",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "pillar shaft with cord, beads, chimes",
+   "shows": "leaning pillar, chimes, bead string",
    "wrong": [],
    "small": [
-    "shaft stones flat polygons"
+    "bead strings hang thin and sparse off the cord"
    ]
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "dome top with open frame",
+   "shows": "great roof top with torn thatch",
    "wrong": [],
    "small": [
-    "thatch tiers read as stacked flat plates at the top"
+    "torn patch has straight slab-like ends sticking up"
    ]
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "dome frame and thatch",
+   "shows": "open frame over the thatch",
    "wrong": [],
-   "small": []
+   "small": [
+    "hole edges in the thatch are straight cuts"
+   ]
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "leaves, pillar top, chimes",
+   "shows": "sky, leaves, pillar cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "pillar, carved standing stone, wall",
+   "shows": "pillar base, standing stone, wall top",
    "wrong": [
-    "leaf clump sits on the wall edge as a stuck-on mat",
-    "black ivy card beside the pillar reads as a flat silhouette"
+    "leaf clump sits over the coping, floating in front of the wall"
    ],
-   "small": []
+   "small": [
+    "ivy on the pillar base is a flat dark card"
+   ]
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "house door, stone table, pot",
+   "shows": "great house door, table, pot",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "house window and standing stone",
+   "shows": "house wall, small window, carved standing stone",
    "wrong": [],
-   "small": []
+   "small": [
+    "house wall stones read flat beside the standing stone"
+   ]
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "standing stone, pillar, hut",
+   "shows": "far pillar, standing stone, hut roof",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "terrace wall, ferns, climbing leaves",
+   "shows": "terrace wall, ferns, shrubs",
    "wrong": [],
    "small": [
-    "climbing growth is a loose column of leaf cards"
+    "wall face is shallow and even, no moss or broken coping"
    ]
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "terrace wall, rubble, stair side",
+   "shows": "buttress and stair side",
    "wrong": [
-    "straight vertical seam where two wall sections meet, colour jumps"
+    "buttress is huge flat polygons like a printed tile, clashing in scale with the wall beside it"
    ],
    "small": [
-    "rubble is a few identical grey blocks strewn evenly"
+    "rubble stones are identical flat pads"
    ]
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "stair and wall",
-   "wrong": [],
-   "small": []
+   "shows": "stair and buttress",
+   "wrong": [
+    "buttress face is flat oversized polygon print"
+   ],
+   "small": [
+    "thin straight seam where buttress meets wall"
+   ]
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "curved wall, ferns, grass",
+   "shows": "terrace wall and planting",
    "wrong": [],
    "small": [
-    "wall stones repeat in one size"
+    "wall stones read as flat outlined print in shade"
    ]
   }
  ],

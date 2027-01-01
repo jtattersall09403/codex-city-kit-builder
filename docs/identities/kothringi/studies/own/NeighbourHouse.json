@@ -3,117 +3,121 @@
   "pool-8.jpg"
  ],
  "renders_sha": [
-  "f08549ca726685f495a6b1eaeb41ddd7b87a85d5870b3a2d1f9bdf4019f73361"
+  "63aecffab51c1efeea6d107adc2782c24aeeac7bcaf866a344210f473fc80bdc"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 83,
-   "says": "ropes, hearth and shelves rich; bench work, mats, bedding and loom thinner than study"
+   "score": 92,
+   "says": "Rope hanks, dome, hearth and walls as rich; worktable poorer (no spools or tools, an unreadable white lump), few baskets of fibre"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "wall plate, thatch, hanging top",
+   "shows": "Wall plate, stone course and the top of a red hanging",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "herb rack and rope hanks on beam",
+   "shows": "Herb bar and rope hanks tied on the wall plate",
    "wrong": [],
    "small": [
-    "rope hanks are straight flat strands"
+    "herbs are flat leaf cards"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "bell chime, rope hanks",
+   "shows": "Bell chime, rope hanks, herbs",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "rope hanks on beam, leaves",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B1",
-   "shows": "fringed hanging, hoop rack",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "loom frame, jars, shelf",
+   "shows": "Rope hanks on the beam, herbs",
    "wrong": [],
    "small": [
-    "loom frame carries bare rods, no work on it"
+    "a rope lies along the beam top ending short"
    ]
   },
   {
    "render": 1,
-   "square": "B3",
-   "shows": "shelves, reeds, table with white bundle",
+   "square": "B1",
+   "shows": "Red hanging with tassels, plaster, frame edge",
+   "wrong": [],
+   "small": [
+    "tassels are separate short sticks, not joined to the hem"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Rod frame with rope coils, two jars, shelves",
    "wrong": [
-    "white bundle on table is a lumpy smooth shape that reads as a bone, not fibre"
+    "rope coils hang over the frame top with no peg holding them"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Shelves, herbs, canes, big jar, work table",
+   "wrong": [
+    "a white bone-like lump on the table reads as no known thing"
    ],
    "small": [
-    "table is nearly bare of tools"
+    "canes are thin straight sticks"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "coils on wall, table end",
-   "wrong": [
-    "two flat pink and purple chips on the table read as paper cut-outs"
-   ],
-   "small": []
+   "shows": "Rope coil rail, bare plaster, table end with two coloured chips",
+   "wrong": [],
+   "small": [
+    "right wall is bare",
+    "pink and purple chips are flat shapes"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed on log frame",
+   "shows": "Pallet bed on logs, flagstones",
    "wrong": [],
    "small": [
-    "bed cover is a smooth slab, no folds"
+    "bedding is smooth flat slabs"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "bed end, mat, hearth",
+   "shows": "Bed end, hearth stones, patterned mat",
    "wrong": [],
    "small": [
-    "mat has no thickness or fringe"
+    "mat is a flat sheet with no fringe"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "hearth, mat, table legs with straw",
+   "shows": "Fire, table legs, straw, mat",
    "wrong": [],
    "small": [
-    "straw scraps are thin lines on floor"
+    "straw is single drawn strands"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "chests and rope on floor",
+   "shows": "Two plank boxes, rope coil, floor",
    "wrong": [],
    "small": [
-    "chests are plain plank boxes",
-    "floor joints flat black"
+    "boxes are plain blocks with a square tab"
    ]
   }
  ],

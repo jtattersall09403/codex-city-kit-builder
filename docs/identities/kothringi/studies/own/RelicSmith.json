@@ -3,119 +3,122 @@
   "pool-5.jpg"
  ],
  "renders_sha": [
-  "08eee0ea4d5e4d745c1bda049875513c802b0ba11d7873f1a257ee73156a504a"
+  "10d2e57144e91e1963b875fa3b769f7c84cfb5ab246348b1ad6380804de2d03e"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 80,
-   "says": "roof, table, screen and shelves well made; study far richer in relics, bench tools, scales, grindstone, mats and rack fittings"
+   "score": 86,
+   "says": "Dome, screen, bench and hanging are as well made; bench top and shelves are bare of relics and tools, floor beside them empty, mat flat"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "thatched dome, ribs and ties, chimes, lamp chain",
+   "shows": "Chimes, brazier chain and lashed thatch dome",
    "wrong": [],
-   "small": []
+   "small": [
+    "chime tubes are flat-shaded pipes"
+   ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "dome ribs, herb bundles on stick",
+   "shows": "Dome ribs and lattice with a hung herb bar",
    "wrong": [],
    "small": [
-    "herb bundles are flat cards"
+    "herb bunches are flat cards"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "hanging bowl lamp and chimes",
+   "shows": "Hanging brazier, second chime, thatch lattice",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "dome ribs, wall plate",
+   "shows": "Dome ribs, lashings and wall plate",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "arched niche window, plaster wall, screen post",
-   "wrong": [
-    "window opening is filled with smooth dark lumps, reads as broken"
-   ],
-   "small": []
+   "shows": "Arched niche window, plaster wall, wattle screen post",
+   "wrong": [],
+   "small": [
+    "niche opens onto flat black",
+    "plaster meets stone in a hard cut edge"
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "woven screen, rings on pegs, work top",
+   "shows": "Wattle screen, hung rings, bench end with pot and helmet",
    "wrong": [],
    "small": [
-    "weave strands are smeared flat bands",
-    "dark box hole behind screen is unreadable"
+    "screen weave is one repeated strip"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "stone shelves, table, window, basket, jars",
-   "wrong": [],
+   "shows": "Back bench, small window, wall shelves with jars, basket",
+   "wrong": [
+    "relic bench top and shelves are nearly empty, a few plain flat blocks where relics and tools would lie"
+   ],
    "small": [
-    "tools on table are flat blocks",
-    "bench is sparse"
+    "shelves sparsely stocked",
+    "goods on the worktop are flat slabs"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "shelves and spear rack",
+   "shows": "Shelf ends, spear rack, red hanging on a frame",
    "wrong": [
-    "spear rack is nearly bare: flat paper-thin blades, no hung relics or metalwork where a smith would have them"
+    "spear blades are flat cut-out shapes"
    ],
-   "small": []
+   "small": [
+    "plaster top edge is a zigzag cut"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed frame, basket, flag floor",
+   "shows": "Big basket, pallet bed on logs, flagstones",
    "wrong": [],
    "small": [
-    "mattress is a smooth plain slab with no folds"
+    "bedding is smooth flat slabs"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "floor flags, mat, table leg",
+   "shows": "Floor flags, carved bench leg, mat",
    "wrong": [],
    "small": [
-    "floor rug is a flat card with no edge thickness",
-    "floor joints painted black and flat"
+    "mat is a flat square with no fringe"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "table front with woven panel and carved post",
+   "shows": "Woven bench front, carved hand stone, mat",
    "wrong": [],
    "small": [
-    "floor joints flat and painted"
+    "mat lies as a flat printed sheet"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "flag floor, rack foot",
-   "wrong": [
-    "floor to the right of the bench is bare, no work gear or stores"
-   ],
+   "shows": "Red hanging with tassels on a wattle rail, floor",
+   "wrong": [],
    "small": []
   }
  ],

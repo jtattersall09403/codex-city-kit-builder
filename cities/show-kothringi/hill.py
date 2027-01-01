@@ -95,7 +95,7 @@ def models():
     piece("TowerSnapped", lambda: K.tower(12.5, 1., state="snapped", seed=3))
     piece("TowerFallen", lambda: K.fallen_tower(13., 1., seed=3))
     def hallwall():
-        m = K.drum(7.5, 3.6, .9, holes=HALL, top=K.broken(9, 3.6, 2.2, 10, 95), side="both", seed=40, moss=.35, near=(False, False))
+        m = K.drum(7.5, 3.6, .9, holes=HALL, top=K.broken(9, 3.6, 2.2, 10, 95), side="both", seed=40, moss=.35, near=("afar", False))
         m.shade(lambda P, N: np.where((np.hypot(P[:, 0], P[:, 1]) < 7.62) & (P[:, 2] < 3.6), .40, 1.))          # under a roof it is dim, so its door reads as a way in
         return m
     piece("HallWall", hallwall, big=True)
@@ -129,7 +129,7 @@ def models():
     piece("LandingLow", lambda: landing(3.2)); piece("LandingHigh", lambda: landing(2.8))
     piece("Gate", lambda: gate(), big=True)
     def ringgreen():
-        m = K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 1.9+.34*np.round(1.5*np.sin(np.asarray(a)*.9+1.)), seed=15, moss=.7, cap=True)
+        m = K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 1.9+.34*np.round(1.5*np.sin(np.asarray(a)*.9+1.)), seed=15, moss=.7, cap=True, near=(False, False))
         L.climb(m, RG+.38, 1.9, 4.5, 1.8, 2.2, 21)
         L.climb(m, RG+.38, 1.9, 11.5, 1.5, 2.0, 22)
         X.foot(m, [((RG+.62)*math.cos(a*D), (RG+.62)*math.sin(a*D)) for a in np.linspace(.6, 14.4, 7)], 31, z=lambda x, y: .42, big=.24)
@@ -282,7 +282,7 @@ def hall(S):
 
 def house(S):
     piece("Idol", idol)
-    piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=[*HOUSE, dict(a=122, w=.40, h=.62, z=1.12)], side="in", seed=31, moss=.05, near=("afar", "body"), glass=[(-74, -42, 1.1, 2.1, 26, 8)]).add(K.disc(Mesh(), 3.45, 0, seed=8, near="body")), big=True)
+    piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=[*HOUSE, dict(a=122, w=.40, h=.62, z=1.12)], side="in", seed=31, moss=.05, near=("afar", "body")).add(K.disc(Mesh(), 3.45, 0, seed=8, near="body")), big=True)
     piece("HouseRoof", lambda: K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, knot=False, beam=3.34), big=True)
     piece("HouseDress", lambda: housedress(), big=True)
     piece("WallFace", lambda: V.face_stone(.62, "long", .25, 6)); piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))
@@ -290,7 +290,7 @@ def house(S):
     for k in ("HouseIn", "HouseRoof", "HouseDress"):
         R.put(k)
     R.put("BenchA"); R.put("Idol", 3.42*math.cos(122*D), 3.42*math.sin(122*D), 1.12, 122*D-math.pi/2, "a singer in her niche")
-    R.put("WallFace", 3.38*math.cos(55*D), 3.38*math.sin(55*D), 1.05, 55*D-math.pi/2, "a face of somebody's dead, let into the wall"); R.put("Hearth", 0, .55, 0, .3)
+    R.put("WallFace", 3.10*math.cos(55*D), 3.10*math.sin(55*D), 1.18, 55*D-math.pi/2, "a face of somebody's dead, let into the wall"); R.put("Hearth", 0, .55, 0, .3)
     R.door("house/in", 0, -3.55, 0, 90, 1.05, 2.1, "hill", "out to the street", leaf="DoorPlank", partner="hill/house/out")
     R.put("ShelfC", 0, 0, 0, 90*D, "stone shelves")
     R.round("Bunk", 2.86, 0, 0, "a stone bunk")
@@ -347,6 +347,8 @@ def housedress():
     for i, a in enumerate((48, 62, 116, 128, 152, 24, -8)):
         X.sprout(m, (3.12*math.cos(a*D), 3.12*math.sin(a*D), 0), .34+.05*(i % 3), i, (-math.cos(a*D), -math.sin(a*D)), ("fern", "broad")[i % 3 == 2])
     X.hang(m, X.herbs(1.2, 5, 3, .4, K.under(4.35, 2.62, 3.1, -1.5, 1.9)-2.95), (-1.5, 1.9, 2.95), .7)
+    T.string(m, (3.16*math.cos(49*D), 3.16*math.sin(49*D), 2.1), (3.16*math.cos(30*D), 3.16*math.sin(30*D), 2.02), .16, .09, 5, (.012, .020), .004, dull=True)
+    for a in (49, 30): craft.member(m, (3.13*math.cos(a*D), 3.13*math.sin(a*D), 2.06), (3.42*math.cos(a*D), 3.42*math.sin(a*D), 2.06), .03, .03, TIMBER, "beam0", arris=.004)
     X.hung(m, T.belltree(seed=8, new=True), (1.75, 1.15, 3.5), K.under(4.35, 2.62, 3.1, 1.75, 1.15))
     return m
 

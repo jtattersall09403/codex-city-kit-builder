@@ -5,10 +5,10 @@
   "pool-6.jpg"
  ],
  "renders_sha": [
-  "486899739fed988714d44ffe842b3f2e0e135f7c16bacd2f91294a562d9c4775"
+  "c333957f49d27f9ac46ad780d4e60b55c5f89435ad46554660e4d744b20c679f"
  ],
  "whole": {
-  "says": "round stone cellar, pool, pen and lamp near level; study richer in roots, moss, water arch, wet planks and stores",
+  "says": "Walls and furnishings rich; floor dry with chip moss, water flat, fewer drowned jars and fishing gear",
   "score": 87
  },
  "squares": [
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "fieldstone wall with two projecting ledges",
-   "says": "ours as rich or richer in depth; study adds thin roots",
-   "score": 96
+   "there": "big boulder wall with two stone ledges, coil",
+   "says": "Ours deeper in form than the painted study wall; hanging roots weaker",
+   "score": 100
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     3.7
    ],
    "render": 1,
-   "there": "wall, ledges, lamp chains, hung traps, root tufts",
-   "says": "lamp and chain good; ours root tufts cruder",
+   "there": "wall, ledges, chain brazier, hung traps, root tufts",
+   "says": "Wall, chain, bowl level or richer; traps dim, roots black tufts",
    "score": 93
   },
   {
@@ -50,9 +50,9 @@
     3.8
    ],
    "render": 1,
-   "there": "wall, lamp bowl and chains, traps, root tufts",
-   "says": "study has salt drip and arch variation; ours tufts broom-like",
-   "score": 91
+   "there": "wall, ledges, brazier chain, root tufts, traps",
+   "says": "Level wall; no salt drip streak; roots wiry",
+   "score": 95
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.3
    ],
    "render": 1,
-   "there": "wall with stick bundles on a hung trap and rod",
-   "says": "study gnarled roots and moss richer than flat stick brooms",
-   "score": 84
+   "there": "upper wall, ledges, hanging trap on rod, root tufts",
+   "says": "Stone richer; roots stiff dry twigs, no moss or thick root",
+   "score": 90
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     5.8
    ],
    "render": 1,
-   "there": "hung eel trap and net against wall",
-   "says": "trap well woven, level; net thinner",
+   "there": "long fish trap, hanging net, wall ledge, pot",
+   "says": "Trap and net well made; net flat; barrel and basket not counted",
    "score": 94
   },
   {
@@ -92,9 +92,9 @@
     6.7
    ],
    "render": 1,
-   "there": "wicker pen, plank kerb, dull flat pool, wall arch",
-   "says": "pen near level; study arch niche and hatch are deeper",
-   "score": 90
+   "there": "pool, rim logs, wattle pen with hatch, arch, rope coil",
+   "says": "Pen level; jars in the niche and floats missing, water dull and flat, rim thinner",
+   "score": 88
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.5
    ],
    "render": 1,
-   "there": "pen, patterned basket, flat white barred window",
-   "says": "study stone arches and passage far richer than blank window",
-   "score": 80
+   "there": "wattle pen, water gate arch, lidded basket",
+   "says": "Gate backdrop a flat pale card; arch has no jars; water flatter",
+   "score": 88
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.6
    ],
    "render": 1,
-   "there": "stone wall, rubble block behind plain pots",
-   "says": "wall level; pots are stand-ins, not counted",
-   "score": 94
+   "there": "two pots on planks against boulder wall",
+   "says": "Pots not counted; wall and planks level; drowned jar niche absent",
+   "score": 93
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     8.7
    ],
    "render": 1,
-   "there": "planks, bound rope coil, faceted green lumps",
-   "says": "rope good; study moss sits in joints, ours is pebbles",
+   "there": "rope coil with red bindings, plank floor, green chips",
+   "says": "Rope level; moss is faceted loose chips, floor dry",
    "score": 82
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "planks with lines of floating green lumps",
-   "says": "study richer: moss in seams, wet sheen, broken plank ends",
-   "score": 76
+   "there": "planks with thin joints and green chips",
+   "says": "Study has wet sheen and moss grown in joints; ours flat, chips sit on top",
+   "score": 75
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "planks with drawn black joints, a few lumps",
-   "says": "study plank edges and mossy gaps richer",
-   "score": 86
+   "there": "dry plank floor, basket foot, green chips",
+   "says": "Floor smooth and dry, joints drawn lines, no moss in them or sheen",
+   "score": 76
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "plank floor beside plain pots",
-   "says": "study planks have moss and relief; ours close",
-   "score": 90
+   "there": "plank floor and pots",
+   "says": "Planks well grained but plain of moss and wet; pots not counted",
+   "score": 82
   }
  ],
- "whole_sha": "7d4cba3f5abf0efd479cc152aa6f4ae08af3e357f81405029ffff91c3a2b88cf"
+ "whole_sha": "6a3133d167ed7186f3ce2d2577cc0e98a36cec1153f5c07047e76be6a6971317"
 }

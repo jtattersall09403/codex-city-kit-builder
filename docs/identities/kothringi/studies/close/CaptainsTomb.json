@@ -6,12 +6,12 @@
   "knights-8.jpg"
  ],
  "renders_sha": [
-  "29c6b8e2f1dd052720c88610547688787086aaf5071471441eccfeb9b2d1d08d",
-  "98f3ed26a02ebd57635d9accb2bd20946d3506e1a4287a30c545b56344cf664a"
+  "279f2b19f6083ed1b5ce01384df33f6a0df31668017499b17a00e311999762d8",
+  "77b10428a387ec862f01d9407c4e92df4d130ac6962245fd65e9ed79f7e43267"
  ],
  "whole": {
-  "says": "tomb front good; study richer effigy, grave goods, shield; ours lamps glare",
-  "score": 84
+  "says": "wall, ledges, lamps and tomb as rich; effigy far cruder, shelf goods thin, kerb ragged",
+  "score": 87
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3.4
    ],
    "render": 1,
-   "there": "fieldstone wall, ledge, bead string, no lamp in crop",
-   "says": "stone equal or crisper; study rounded joints slightly deeper",
+   "there": "fieldstone wall with two dressed ledges and a beaded string",
+   "says": "ours richer: rounded stones and real ledges; beads look festive",
    "score": 96
   },
   {
@@ -38,9 +38,9 @@
     3.4
    ],
    "render": 1,
-   "there": "wall, ledges, chain dish lamp, beads",
-   "says": "near equal; chains good, dish smooth shell",
-   "score": 95
+   "there": "wall, ledges, bead strings and a chained copper lamp",
+   "says": "wall and chains rich; bright coloured beads cheapen it",
+   "score": 93
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.8
    ],
    "render": 1,
-   "there": "glossy disc shield cut by ledge, fieldstone",
-   "says": "study shield rim, boss, crossed spears; ours smooth disc, clipped",
-   "score": 76
+   "there": "bronze-red shield on the fieldstone under a ledge",
+   "says": "wall as rich; ledge cuts off shield top; shield itself not counted",
+   "score": 94
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "chain dish lamp, wall, ledge, beads",
-   "says": "lamp equal richness; dish plainer than beaten copper",
-   "score": 94
+   "there": "chained copper lamp before wall and ledges",
+   "says": "ours as rich or richer: chain links, stone depth",
+   "score": 98
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7.6
    ],
    "render": 1,
-   "there": "fieldstone wall behind jar",
-   "says": "wall near equal; study pits and relief slightly richer",
-   "score": 93
+   "there": "wall behind a large banded jar",
+   "says": "fieldstone richer than study; jar is a stand-in, not counted",
+   "score": 97
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.6
    ],
    "render": 1,
-   "there": "effigy head end on lid, spiral roundels, candles",
-   "says": "study mailed figure crisp, bowls on shelf; ours lumpy, shelf bare",
-   "score": 75
+   "there": "effigy on pillow atop roundel tomb, shelf candles behind",
+   "says": "study mail and armour crisper; ours face a lump, shelf goods sparse",
+   "score": 80
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.2
    ],
    "render": 1,
-   "there": "effigy legs, shelves, candles",
-   "says": "study mask, helm, sword, bowls; ours tube legs, bare",
-   "score": 68
+   "there": "two stone shelves with candles and dish, effigy legs on lid",
+   "says": "study shelves fuller, greaves defined; ours legs smooth ribbed tubes, shelves bare",
+   "score": 76
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stone bench courses under fieldstone",
-   "says": "study wall depth richer; ours big plain dim blocks",
-   "score": 87
+   "there": "dressed block course under fieldstone, above chest",
+   "says": "blocks and cobble as rich as study; chest not counted",
+   "score": 96
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "floor flags, broken kerb pieces, empty dish",
-   "says": "flags equal; study kerb one clean ring, ours askew slabs",
-   "score": 88
+   "there": "floor flags, dish, broken line of kerb stones by the jar",
+   "says": "study raised curved kerb ring reads clearly; ours flags overlap, ring ragged",
+   "score": 83
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     9.2
    ],
    "render": 1,
-   "there": "tomb front, hand roundel, spirals, candles, leaves",
-   "says": "carving near; study crisp hand, dried flowers, trinkets; glare hides ours",
+   "there": "carved tomb front with spirals and roundel, step, candles, leaves",
+   "says": "carving shallower and washed by glare; leaves flat diamonds, no trinkets",
    "score": 86
   },
   {
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "tomb front, step, candles, leaves",
-   "says": "study richer offerings and wax drips; ours flat leaves",
-   "score": 85
+   "there": "carved panel, step, candles and pale leaves",
+   "says": "stone good; leaves flat cut-outs, study richer dried flowers and wax drips",
+   "score": 86
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "chest (not counted) on flags and kerb",
-   "says": "floor near equal; study kerb ring clean, ours faint",
-   "score": 90
+   "there": "floor flags around the chest",
+   "says": "flags textured but jumbled; no clean kerb ring; chest not counted",
+   "score": 88
   }
  ],
- "whole_sha": "7cbe0af57812d48f95aa8104067a0fbefec3a36183d55985a80795cbec7bee03"
+ "whole_sha": "26302be0660278c098bc593a9d3b61a18834e56c75c1b53474d6af0bc68b966b"
 }

@@ -6,12 +6,12 @@
   "seam-7.jpg"
  ],
  "renders_sha": [
-  "e9f5a21b54b24ae081686a9e6d093fea46325336b8ededd11f2678dd9c67ce50",
-  "13d551559c1e09bf0d607898cd498c72538dfe62db1eb830e9ad941248088b2d"
+  "85d76c6d709f4db0bcb42b72e3de7c284a304114b1885d97472ff2c10a6320a6",
+  "18903f0322f56c9bbe0b5904629dd3078f7902a6d72d5b01eb777f728bc982ee"
  ],
  "whole": {
-  "says": "Close in furnishing; study far cleaner rock, real flames, post and bead detail.",
-  "score": 80
+  "says": "Very close in density and colour; left alcove post, shelf bells, fire and bedding are the poorer parts.",
+  "score": 86
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.2
    ],
    "render": 1,
-   "there": "copper bowl lamp on chains, shard rock, loose plank",
-   "says": "Study richer: hammered bowl, flame, herb bunch, clean strata; ours faceted, plank floating.",
-   "score": 72
+   "there": "Chained copper bowl lamp under green rock, beam end",
+   "says": "Study bowl is hammered with fine chain and flame; ours faceted, no flame.",
+   "score": 86
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.4
    ],
    "render": 1,
-   "there": "shard vault, great beam, rope lashings, curtain on pegs",
-   "says": "Study richer: bead strings, hung bells, iron straps; ours rock shattered flakes.",
-   "score": 74
+   "there": "Rock vault, roped beam, curtain rod and red curtain top",
+   "says": "Study has a carved post, bead strings and bells; ours beam and plain curtain.",
+   "score": 86
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "shard vault, herb bar, beam, chimes",
-   "says": "Study vault cleaner with deep seams; ours flaked, herbs flat but full.",
-   "score": 78
+   "there": "Vault, beam, and a rail of hung herb bunches",
+   "says": "Beam and rock are level; herbs add fill but are flat cards; no bells here.",
+   "score": 87
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "crumpled flake vault with hung bar",
-   "says": "Study richer: continuous cracked strata; ours torn-paper flakes.",
-   "score": 58
+   "there": "Rock vault with a hung rod on one rope",
+   "says": "Rock is as deep, more broken and smeared; the rod hangs oddly.",
+   "score": 86
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7.0
    ],
    "render": 1,
-   "there": "flake wall, thin shelf, table with big jar and dish",
-   "says": "Study richer: bells, mould, lamp, layered wall; ours wall crumpled, shelf bare.",
-   "score": 60
+   "there": "Rock wall, peg board, stone bench with pot and dish",
+   "says": "Study shelf carries cast bells and a lit lamp; ours peg board is bare and bench thinner.",
+   "score": 79
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.2
    ],
    "render": 1,
-   "there": "red curtain, bells, two shelves of jugs, bed",
-   "says": "Curtain and shelves near level; study post with beads and denser goods.",
-   "score": 84
+   "there": "Tied curtain, stone shelves with jugs and bells, bed",
+   "says": "Shelves are full and curtain good; study post with beads is missing, bells are copies.",
+   "score": 86
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.2
    ],
    "render": 1,
-   "there": "copper pipes, post, curtain, pot crane, woven hamper",
-   "says": "Level in fittings; study iron crane crisper, ours pipes smoother.",
-   "score": 92
+   "there": "Copper tube rack, post, spit frame, woven hamper, grey curtain",
+   "says": "About level in material and fullness; frame a little thinner.",
+   "score": 95
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.6
    ],
    "render": 1,
-   "there": "wall of overlapping torn flakes",
-   "says": "Study richer: solid beds with true cracks; ours reads as paper collage.",
-   "score": 52
+   "there": "Layered rock wall beside the hamper",
+   "says": "Ours is nearly as layered, with blurrier facets and shard overlaps.",
+   "score": 90
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "stone table, braced post, stool, flags",
-   "says": "Same quality in table, stool and floor.",
-   "score": 97
+   "there": "Stone topped bench on braced legs, stool, flags",
+   "says": "Table, legs, stool and floor are level; tools not counted.",
+   "score": 95
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "curtain foot, bed, flags, scattered stick straw",
-   "says": "Study richer: post on stone foot; ours stiff wire straw, fan-blade hem.",
-   "score": 68
+   "there": "Curtain hem, bed frame and mattress, floor stones",
+   "says": "Study has a timber post on a stone foot and woven bedding; ours stiff hem and slab bed.",
+   "score": 73
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "stone ring, spiky logs, white ember sheet, cauldron",
-   "says": "Study richer: flames, red embers, crisp logs, round stones; ours bed flat blown.",
-   "score": 70
+   "there": "Stone ring fire with logs and pot on a chain",
+   "says": "Study has bark logs, glowing coals and flames; ours patterned logs on a flat painted ember sheet.",
+   "score": 74
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stone bench with woven top, green slabs, stones",
-   "says": "Bench level; folded mats flat green slabs, stones faceted.",
-   "score": 90
+   "there": "Stone bench with a woven mat, green folded stack, stones",
+   "says": "Bench and stones are level; mat is flat and stack plate like.",
+   "score": 91
   }
  ],
- "whole_sha": "112591d808d3c69951a101bfcc1948de208aa3da78c0ea9839769161d57bbaf2"
+ "whole_sha": "3b8c46e1d27837a56b5b40a3cc435482d68322f81db541e001c5c65a8143c7d6"
 }

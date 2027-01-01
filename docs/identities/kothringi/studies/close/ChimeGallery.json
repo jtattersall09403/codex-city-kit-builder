@@ -6,12 +6,12 @@
   "deep-5.jpg"
  ],
  "renders_sha": [
-  "f81fca8d376f46e7638bbaeb6a565257fc75609adfec781c649a03ce9b491821",
-  "735489a5d7e0f913dcd6ec5621a47d597758aabab7f123f7112b1c8dbd273772"
+  "48fec626a88cefa322fca2d84c151b8e4c0d2639c6f0da757395ed4cd8a6c3c7",
+  "7cf1e8110fb93d9e48541bcc3073f22945453e72a7d8b96da791a6a4e9ae9879"
  ],
  "whole": {
-  "says": "same plan and chimes; walls are flat cell paint, arches thin plates, niches shallow and bare",
-  "score": 73
+  "says": "ours has the layout, chimes, window and grave wall; masonry is lumpy rubble with smeared surfaces and lacks dressed courses, roots and grit",
+  "score": 66
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "near wall of stones and plate arch stones",
-   "says": "study stones broken, deep joints; ours flat cells, smeared",
-   "score": 66
+   "there": "big polygonal stones set in smooth mortar, faceted flat faces",
+   "says": "study coursed rough stones with deep joints and grit; ours crystal-like lumps with smeared texture",
+   "score": 52
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4.2
    ],
    "render": 2,
-   "there": "rib arch, flat cell vault, chimes, far arch",
-   "says": "study arch bonded, rough, rooted; ours plain slabs over painted cells, no roots",
-   "score": 70
+   "there": "ring of large wedge stones, rubble vault, chime frame",
+   "says": "study tight dressed arch over coursed wall with roots and second arch; ours uneven blobs, no roots",
+   "score": 60
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "chime row, beads, arch behind",
-   "says": "study chained verdigris pipes, dense beads; ours close, beads sparser toys",
-   "score": 86
+   "there": "copper tubes on small rings, bright beads, dark rock",
+   "says": "tubes sound; study has forged chain links, stone beads and verdigris wear; ours toy-bright balls, striped metal",
+   "score": 72
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "near chimes, beads, wall",
-   "says": "study bead strings of uneven stones; ours round bright balls on threads",
-   "score": 83
+   "there": "tubes with ring hangers, coloured beads",
+   "says": "as A3: ring hangers thin, metal smooth banded, beads uniform plastic spheres",
+   "score": 72
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.5
    ],
    "render": 1,
-   "there": "window of voussoirs, dim second wall",
-   "says": "study has dressed rounded arch and a window beyond; ours plate stones, blank recess",
-   "score": 68
+   "there": "pointed opening, irregular stones and one huge slab jamb, dark beyond",
+   "says": "study neat voussoir arch, jambs, second window behind; ours crude lumps, blank dark void",
+   "score": 48
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     8.2
    ],
    "render": 2,
-   "there": "pier, arch, passage with niches and chimes",
-   "says": "study pier bonded, second window; ours smeared slab pier, ragged seam",
-   "score": 73
+   "there": "pier with pointed arch, passage with chimes and grave wall",
+   "says": "study clean dressed pier and narrow round window; ours pier faces large, blank and blurred",
+   "score": 68
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.8
    ],
    "render": 2,
-   "there": "grave niches, carved rounds, candle lamps",
-   "says": "study deeper niches, dressed frames, lamp niche, bone; ours long shelf beams, thinner",
-   "score": 76
+   "there": "framed grave slabs with carved discs, ledges, candles, debris",
+   "says": "study has crisp framed hands, arched lamp niche, bracket; ours lower gaps filled with jumbled flat pieces",
+   "score": 72
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "carved slab with shelf and candle",
-   "says": "study crisp cut hands in bonded frames; ours speckled blurry slab, soft carving",
-   "score": 72
+   "there": "slab with carved disc in ledged frame, lamp niche",
+   "says": "study hands are clean cut into smooth slabs; ours disc mark unclear as a hand, surface noisy speckle",
+   "score": 68
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9
    ],
    "render": 1,
-   "there": "window jamb and sill",
-   "says": "study jamb blocks seated; ours tilted jamb blocks, open gaps, one slab sill",
-   "score": 70
+   "there": "window jamb stones and thick sill slab over rubble",
+   "says": "study dressed blocks and drum; ours jamb of tipped lumps with a stray knob, sill slab decent",
+   "score": 65
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "sill, pier foot, floor edge",
-   "says": "study bonded pier with grit; ours one slab, flat wall, little grit",
-   "score": 70
+   "there": "sill slab over rounded rubble, flag floor",
+   "says": "study coursed pier foot with grit; ours rounded cobbles with gaps, little grit",
+   "score": 72
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "flagged floor, litter, wall foot",
-   "says": "study deep joints, gritty spill; ours flat slabs, painted joints, gold flakes",
-   "score": 75
+   "there": "flagged floor with dark joints, flat leaves, few pebbles",
+   "says": "study richer in grit, chipped flags, wear; ours leaves are flat cut-outs",
+   "score": 82
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "niche pier, basket, candle, dish",
-   "says": "study deep framed niches with skull and urn; ours dim gap, crooked pier",
-   "score": 66
+   "there": "low niche with candle, dishes, ledge slabs, rough stones",
+   "says": "study tiered coursed niches between piers; ours loose slabs and lumps, one stone plinth jutting",
+   "score": 60
   }
  ],
- "whole_sha": "e1de3549b4a86c380c9829b97250330c7b613cee880b09127cd93749c4ff025a"
+ "whole_sha": "e3818d19c7499dec9c519e7010e813864106bb7953c00c9ac1246853dad1c82d"
 }

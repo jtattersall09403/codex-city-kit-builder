@@ -4,255 +4,260 @@
   "deep-7.jpg"
  ],
  "renders_sha": [
-  "735489a5d7e0f913dcd6ec5621a47d597758aabab7f123f7112b1c8dbd273772",
-  "f81fca8d376f46e7638bbaeb6a565257fc75609adfec781c649a03ce9b491821"
+  "7cf1e8110fb93d9e48541bcc3073f22945453e72a7d8b96da791a6a4e9ae9879",
+  "48fec626a88cefa322fca2d84c151b8e4c0d2639c6f0da757395ed4cd8a6c3c7"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 74,
-   "says": "flat painted walls, ragged jambs, plate voussoirs, thin bare niches"
+   "score": 66,
+   "says": "floor and grave ledges near level; walls, jambs and vault are flat polygon stones, smeared, with straight sharp edges"
   },
   {
    "render": 2,
-   "score": 76,
-   "says": "open vault seams, card-like arch stones, unhung chimes, confetti litter"
+   "score": 66,
+   "says": "layout and chimes sound; walls and vault lumpy polygon stones with smeared surface, no dressed courses, roots or grit"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "near jamb blocks and wall close up",
+   "shows": "near jamb blocks and polygon wall",
    "wrong": [
-    "walls are one flat cell pattern, stones have no relief"
+    "wall stones are flat cut polygons in smooth brown mortar, like crazy paving"
    ],
    "small": [
-    "near stone textures smeared"
+    "texture blurred and streaked up close"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "arch, wall, small arch stones",
+   "shows": "blocks and rubble behind",
    "wrong": [
-    "arch stones are thin overlapping plates with paper edges"
+    "stone edges knife-straight with stretched texture on sides"
    ],
-   "small": [
-    "jamb block texture stretched"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "rib arch over chime rack",
-   "wrong": [
-    "chime bar hangs on nothing, no chain to the vault"
-   ],
+   "shows": "arch stones, chimes, rubble",
+   "wrong": [],
    "small": [
-    "thin straight sticks hang from vault as roots",
-    "arch stones smooth, same-sized"
+    "thin stray lines cross the arch stones",
+    "chime bar has no visible fixing"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "rib arch and wall",
-   "wrong": [],
-   "small": [
-    "wall cells stretch round the vault"
-   ]
+   "shows": "arch and vault stones",
+   "wrong": [
+    "vault is big plates with dark gaps, reads as loose crystals"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "near jamb blocks against wall",
+   "shows": "jamb block joint",
    "wrong": [
-    "jamb blocks sit askew, ragged open joints, ledges jut"
+    "jamb blocks offset with a jagged cardboard-like lip between them"
    ],
    "small": [
-    "stone texture streaked"
+    "polygon wall flat"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "jamb and inner arch",
-   "wrong": [],
-   "small": [
-    "stone blocks are plain boxes, smeared texture"
-   ]
+   "shows": "jamb blocks and pier",
+   "wrong": [
+    "blank broad faces with smeared texture, slivered gap at right joint"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "grave niches with round carvings, candles, chimes",
+   "shows": "grave wall with carved discs, ledges, candle, chimes",
    "wrong": [],
    "small": [
-    "niches mostly empty, carvings soft"
+    "candle flame a glare ball",
+    "discs faint"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "niche shelves and arch pier",
+   "shows": "grave wall end and pier",
    "wrong": [],
    "small": [
-    "blocks pass into one another roughly"
+    "ledge ends jut through pier"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "wall foot and jamb blocks",
-   "wrong": [],
-   "small": [
-    "near blocks have open bevel gaps between them"
-   ]
+   "shows": "wall and jamb foot",
+   "wrong": [
+    "polygon stones with flat mortar and jagged jamb lips"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "window sill and wall foot, fern",
+   "shows": "sill ledge, block, fern",
    "wrong": [],
    "small": [
-    "sill is one slab, sharp thin edges"
+    "block faces plain",
+    "lone fern indoors"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "flagged floor, loose stones, litter",
-   "wrong": [
-    "floor litter is flat gold squares, reads as confetti"
-   ],
+   "shows": "flagged floor, leaves, pebbles, slab",
+   "wrong": [],
    "small": [
-    "floor joints painted, slabs dead flat"
+    "leaves flat cut-outs",
+    "small pebbles are dark pegs"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "niche pier, pot",
+   "shows": "niche wall and pier foot",
    "wrong": [],
    "small": [
-    "stand-in: pot fills near corner"
+    "very dark lumps",
+    "blocks offset crudely"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "wall and window arch stones",
+   "shows": "vault of big polygon stones",
    "wrong": [
-    "arch stones are thin overlapping plates with paper edges"
+    "stones are flat-faced crystal lumps with sharp edges, not masonry"
    ],
-   "small": []
+   "small": [
+    "texture smeared on sides"
+   ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "window arch and curved wall",
+   "shows": "arch stones and vault",
    "wrong": [
-    "arch stones are thin overlapping plates with paper edges",
-    "open black seam splits the vaulted wall"
+    "overlapping plate-like stones with streaked stretched texture"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "chime rack with pipes and beads",
+   "shows": "chime row on iron bar with beads",
    "wrong": [
-    "chime bar hangs on nothing, no chain to the vault"
+    "chime bar hangs against the vault with no visible fixing"
    ],
    "small": [
-    "pipes flat-shaded, beads plain balls on threads"
+    "beads bright plastic balls",
+    "tube metal smooth striped"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "vault wall",
+   "shows": "vault stones",
    "wrong": [
-    "open black crack runs down the vault, edge showing"
+    "polygon stones with stretched streaked texture set flat in mortar"
    ],
-   "small": [
-    "stone cells stretched"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "window jamb and wall",
+   "shows": "window jamb of stones",
    "wrong": [
-    "walls are one flat cell pattern, stones have no relief"
+    "stones tipped irregularly, sharp facets, stretched texture"
    ],
    "small": [
-    "jamb blocks have ragged gaps"
+    "round knob carved on lowest jamb"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "window pier",
-   "wrong": [],
+   "shows": "window jamb slab and passage",
+   "wrong": [
+    "one huge blank slab forms the jamb, crude"
+   ],
    "small": [
-    "dressed pier face is one smeared slab, plate edges"
+    "void beyond window nearly black"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "passage, niches, candle",
+   "shows": "arch pier, grave wall, candle",
    "wrong": [],
    "small": [
-    "passage reads dark and bare"
+    "lower carved disc barely reads"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "hand slab niche with candle",
-   "wrong": [],
+   "shows": "grave slab with carved disc, shelf, vault stones",
+   "wrong": [
+    "stone texture is harsh black and white speckle"
+   ],
    "small": [
-    "slab speckle harsh, shelf stones wobble",
-    "hand carving reads as a scratched disc"
+    "disc mark does not read as a hand"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "wall below sill",
+   "shows": "wall under sill",
    "wrong": [],
    "small": [
-    "wall is flat cells, sill block tipped over face"
+    "polygon stones in flat mortar"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "sill ledge, wall foot, fern",
-   "wrong": [],
-   "small": []
+   "shows": "sill slab, wall foot, fern, floor",
+   "wrong": [
+    "a lone fern grows from the flags indoors, looks dropped"
+   ],
+   "small": [
+    "sill slab smooth-edged"
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "floor, litter, stones, box",
-   "wrong": [
-    "floor litter is flat gold squares, reads as confetti"
-   ],
-   "small": []
+   "shows": "flagged floor with leaves and pebbles",
+   "wrong": [],
+   "small": [
+    "leaves are flat orange cut-outs"
+   ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "niche pier, basket on block",
-   "wrong": [],
-   "small": [
-    "pier blocks twisted, gaps between",
-    "stand-in: basket on block corner"
-   ]
+   "shows": "box on a block, candle, dishes, rough wall",
+   "wrong": [
+    "square block juts out carrying the box, reads as a loose lump",
+    "niche floor is jumbled thin plates"
+   ],
+   "small": []
   }
  ],
  "enough": "every wall, roof and fitting of it stands large in one of these views"
