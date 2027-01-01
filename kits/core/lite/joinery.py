@@ -72,16 +72,16 @@ def _sheet(m, mat, P, UV, C, N):
     bad = np.einsum('ij,ij->i', np.cross(X[t[:, 1]]-X[t[:, 0]], X[t[:, 2]]-X[t[:, 0]]), n[t].sum(1)) < 0; t[bad] = t[bad][:, ::-1]; m.tris(mat, X[t], UV.reshape(-1, 2)[t], np.broadcast_to(C, P.shape).reshape(-1, 3)[t], n[t])
 
 
-def plank(m, a, b, wide, thick, stock, up=(0, 0, 1), col=.9, seed=0, hewn=1., under=True, nails=2, row=None, split=.35, close=0.):
+def plank(m, a, b, wide, thick, stock, up=(0, 0, 1), col=.9, seed=0, hewn=1., under=True, nails=2, row=None, split=.35, bevel=None, close=0.):
     """One split board from a to b, the middle of its top between them: its edges wander and are rubbed round, it is cupped, one end may be split, and nails or pegs hold it.
-    About 24 triangles, 2 more a nail.
-    close: 0 to 1, how little its edges are worn, and worn in their own grain: where a floor is seen from standing height the wide worn edge (0) blurs to a pale lip."""
+    About 24 triangles, 2 more a nail. bevel: how much of the board's grain its rubbed edge shows, by its true width (1.); None a hair of it, which smears where the edge is broad or near the eye.
+    close: 0 to 1, how little the edges are worn away: .5 with bevel=1. for a floor near the eye."""
     a, b = np.asarray(a, float), np.asarray(b, float); f, r, q = craft.frame(a, b, up); g = craft._chance(seed, a*1.7+b); L = np.linalg.norm(b-a); k = max(1, round(L/2.4)); s = np.linspace(0, 1, k+1); n = k+1; M = stock.metres; row = row or f'board{int(g.integers(4))}'; u0 = g.random()
     edge = [g.normal(0, .020*hewn*wide, n)+sg*wide/2 for sg in (-1, 1)]; worn = (min(.36*thick, .015)*min(hewn, 1.4)+.002)*(1-.66*close); lift = g.normal(0, .0025*hewn, n); cup = g.choice([-1, 1])*g.uniform(0, .010)*wide*hewn*2; at = lambda i, x, z: a+(b-a)*s[i]+r*x+q*z
     rows = [[at(i, x, z) for i in range(n)] for x, z in ()]; X = [(0, 0, -thick), (0, 0, -worn), (0, worn*1.6, 0), (1, -worn*1.6, 0), (1, 0, -worn), (1, 0, -thick)]; P = np.array([[at(i, edge[c][i]+d, z+(lift[i]+(cup if z == 0 else cup*.6) if z > -thick else 0)) for c, d, z in X] for i in range(n)])
     if split and g.random() < split*hewn: i = g.choice([0, n-1]); d = (b-a)/L*(1 if i == 0 else -1); e = int(g.integers(2)); P[i, 3*e:3*e+3] += d*g.uniform(.015, .06)
-    va = [float(stock.v(row, t)) for t in (.06+.02*close, .94-.02*close)]; rub = .004 if not close else 1.9*worn/M*np.sign(va[1]-va[0]); ed = [float(stock.v('edge' if 'edge' in stock.rows else row, t)) for t in (.1, .5)]; c = _rgb(col)*g.uniform(.84, 1.14); uu = (u0+s*L/M)[:, None]; lay = lambda cols, v, N, K: _sheet(m, stock.mat, P[:, cols], np.stack(np.broadcast_arrays(uu, np.array(v)[None]), -1), np.array(K)[None, :, None]*c, np.broadcast_to(np.array(N), (n, len(cols), 3)))
-    lay([2, 3], va, [q, q], [1., 1.]); lay([0, 1], ed, [-r, -r], [.40, .75]); lay([1, 2], [va[0]+.004 if not close else va[0]-rub, va[0]], [unit(q-r), q], [.58, 1.05]); lay([3, 4], [va[1], va[1]-.004 if not close else va[1]+rub], [q, unit(q+r)], [1.05, .58]); lay([4, 5], ed[::-1], [r, r], [.75, .40])
+    va = [float(stock.v(row, t)) for t in (.06, .94)]; ed = [float(stock.v('edge' if 'edge' in stock.rows else row, t)) for t in (.1, .5)]; c = _rgb(col)*g.uniform(.84, 1.14); uu = (u0+s*L/M)[:, None]; lay = lambda cols, v, N, K: _sheet(m, stock.mat, P[:, cols], np.stack(np.broadcast_arrays(uu, np.array(v)[None]), -1), np.array(K)[None, :, None]*c, np.broadcast_to(np.array(N), (n, len(cols), 3)))
+    dv = .004 if bevel is None else float(bevel)*(va[1]-va[0])*worn*1.9/wide; lay([2, 3], va, [q, q], [1., 1.]); lay([0, 1], ed, [-r, -r], [.40, .75]); lay([1, 2], [va[0]+dv, va[0]], [unit(q-r), q], [.58, 1.05]); lay([3, 4], [va[1], va[1]-dv], [q, unit(q+r)], [1.05, .58]); lay([4, 5], ed[::-1], [r, r], [.75, .40])
     e0, e1 = (float(stock.v('end' if 'end' in stock.rows else row, t)) for t in (.34, .62))
     for i, o in ((0, -f), (-1, f)): R = P[i]; _quad = lambda p, v: craft._quad(m, stock.mat, p, [(u0, v[0]), (u0+wide/M, v[0]), (u0+wide/M, v[1]), (u0, v[1])], c*.82, [o]*4); _quad([R[0], R[5], R[4], R[1]], (e0, e1)); _quad([R[1], R[4], R[3], R[2]], (e1, e1+.004))
     if under: craft._quad(m, stock.mat, [P[0, 0], P[-1, 0], P[-1, 5], P[0, 5]], [(u0, va[0]), (u0+L/M, va[0]), (u0+L/M, va[1]), (u0, va[1])], c*.42, [-q]*4)
