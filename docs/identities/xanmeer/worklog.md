@@ -86,3 +86,4 @@
 - The ledge showed five equally spaced strands making the same turn. Let the branches share a base and part in different directions over the lip. Vary radius, drop and forks. 5364 triangles and finite attributes.
 - Rebuilt the revised room with zero faults. Only the pool fan and wall root changed since the previous draw.
 - Only two near models changed in this build. Cost and bounds recorded. The four reviewed views include the sealed door because the pier beside it changed.
+- The four changed views scored 96, 95, 96 and 97. All seven remain at or above 95 and the detailed check found no wrong square.

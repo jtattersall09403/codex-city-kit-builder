@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall round six full build written. Four changed views under fresh inspection. Compare against the study next if clear.
+**In hand** — WaterHall sixth detailed read clear. Fresh study comparison next.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

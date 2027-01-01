@@ -9,11 +9,11 @@
   "WaterHall-the-way-under-the-ledge.jpg"
  ],
  "renders_sha": [
-  "d90f6ea6adf7427c452e51ee45b9d2983967968ab7d3a00cd2c7347557e1d82c",
-  "ba483af3d0ac8bd10b269ebda0b3c8e812893d7dbf41d2b1e1cf1c67f2de6315",
-  "280383b082e77863125721f9dfa1f6c0cb0ff76416d9e79229e7145374b6179b",
+  "ea675ca64314c9f190ed1e66c977fce00194b8d1863bf537ec4239be3e4cff0b",
+  "cd6afa796c9b46bf9982b5088961eaee75a24145d8b0dd3e8992dc2f5c48d112",
+  "07c5fb8d2ca20045dbdf771a08e3f50f80796faf52d62e2fa5373b0bfc2b6924",
   "7d8c37b1fb4152efe1f7c62d8491a741cecc2d213060e528e18d9e78d644981f",
-  "4dcf59a702188f1848782e9adc44336c9e99d5ab39c76fa2a5892d93dcff8c2d",
+  "5cdb71433ad55ecff37db99d9cdd370d4a0ee61480cc0781d4c60ba52f6991d2",
   "d36879b2619f7a929c90caabab5b2a14503fdd5e147c96afd3ae7cc6e39ba2fb",
   "acca998764a761b43026ea99bcbd060ab938db9fd2e195458a2a517b7cc00bbc"
  ],
@@ -21,17 +21,17 @@
   {
    "render": 1,
    "score": 96,
-   "says": "Scaled columns, hanging roots, carved stair posts and occupied niches carry detail from the near edge to the sun. The large jars are more symmetrically paired than in the study."
+   "says": "Layered vault, sculpted shafts, stocked niches and raised sun surround carry detail from the first posts to the far wall."
   },
   {
    "render": 2,
    "score": 95,
-   "says": "The clustered goods leave a clear approach to the door. Deep relief, layered coping and root strands match the study overall, though the nearest coils and roots show some regular seams and grooves."
+   "says": "Paired shrines and braziers frame a clear approach. Rich coils, carved bands and hanging roots fill both ledges, though the near roots bend stiffly."
   },
   {
    "render": 3,
-   "score": 97,
-   "says": "The inlaid sun, filled shelves, cracked ledge and branching trunk hold detail at close range. The open platform gives access to the offerings."
+   "score": 96,
+   "says": "Deep relief on the sun, offerings at several heights and broken mossy ledges give comparable fullness. Growth on the stair is more even."
   },
   {
    "render": 4,
@@ -40,8 +40,8 @@
   },
   {
    "render": 5,
-   "score": 95,
-   "says": "Layered and scaled pillar, colored seal, varied masonry and clear approach meet the bar despite shallow socket rims."
+   "score": 97,
+   "says": "The carved coil, painted lintel and inset serpent fill the approach with detail while the jars leave the threshold clear."
   },
   {
    "render": 6,
@@ -58,65 +58,63 @@
   {
    "render": 1,
    "square": "A1",
-   "shows": "Corbel courses over stepped capital and fanged head",
+   "shows": "Layered capitals and serpent head below carved beam",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Roof slot and layered left vault",
+   "shows": "Corbel courses flanking roof opening and gable",
    "wrong": [],
-   "small": [
-    "Long parallel courses show little edge erosion"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Right vault joining gable and slot",
+   "shows": "Opposite roof slope and stepped frame over sun",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Inscribed beam over flared serpent hood",
+   "shows": "Projecting roof blocks over glyph strip and serpent",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Serpents coiled around two pillars behind a jar and a root",
+   "shows": "Coiled snakes above mossy bases and vessel",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Left niche with idol and bowls, jars along walk, roots over coping and sun above steps",
+   "shows": "Stocked niche, left ledge, stairs and half sun",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Sun frame and stair, jars around right shrine, root tendrils down the wall",
+   "shows": "Right offering niches and ledge beside stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Two coils framing a recessed shelf behind the near jar",
+   "shows": "Coils above vessels by right parapet",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Near carved stair post, offset coping and a root over the edge",
+   "shows": "Root across coping beside carved corner post",
    "wrong": [],
    "small": []
   },
@@ -130,196 +128,188 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "Split ledge stones across the pool lip",
+   "shows": "Pool and uneven foreground coping",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Carved corner post above the opening in the side wall",
+   "shows": "Snake relief on two sides of capped post",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Fanged head below stepped beam",
+   "shows": "Open jaws beside stepped capital",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Left corbels and gable masonry",
+   "shows": "Staggered vault over left gable",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Upper wall and projecting stone courses",
+   "shows": "Right vault courses meeting ridge",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Glyph beam above open jaw",
+   "shows": "Roof edge above serpent and patterned capital",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Pair of scaled pillars above a jar by the ledge",
+   "shows": "Scaled coils around shaft by vessels",
    "wrong": [],
-   "small": [
-    "The dark seam down the nearest coil cuts across several scales."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Idol shelf beside the door, brazier and stair, jars along left walk",
+   "shows": "Left niche and brazier beside plank door and stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Pottery arranged by height inside a niche above the stair, roots along right walk",
+   "shows": "Right niche, brazier and end of ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Lit offering on recessed shelf between pillars with roots spilling over the wall",
+   "shows": "Offering shelf behind coils and trailing roots",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Cluster of heavy roots curving over staggered coping",
+   "shows": "Woody roots bending over mossy curb",
    "wrong": [],
    "small": [
-    "The thick roots have very even parallel ridges around the bends."
+    "Thick root bends at a sharp elbow over the ledge."
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Carved stair post next to separated capstones",
+   "shows": "Serpent post beside broken line of coping",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Basin edge and two weathered curb slabs",
+   "shows": "Slabs around pool edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Worn slabs and fine roots against masonry across pool",
+   "shows": "Rootlets below right ledge and foreground paving",
    "wrong": [],
-   "small": [
-    "A short sliver of bark appears isolated on the face of the opposite pier."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Mottled wall courses beside projecting frame",
+   "shows": "Staggered wall courses beside projecting frame",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Sun face, raised rays and glyph borders",
+   "shows": "Sun face with raised rays and glyph rings",
    "wrong": [],
-   "small": [
-    "Center face is smoother and less worn than its ring"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Root at end of beam below deep corbels",
+   "shows": "Corbels above root trunk and serpent",
    "wrong": [],
    "small": [
-    "Top of trunk ends in a blunt diagonal"
+    "Thick trunk narrows very little where it meets the beam."
    ]
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Fanged serpent under cornice",
+   "shows": "Carved band and fanged head below vault",
    "wrong": [],
-   "small": [
-    "Small pale triangle under beam"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Statue, bowl and jar by the stepped frame and patterned post",
+   "shows": "Left shrine and jar by stepped surround",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Inscribed sun over offerings, carved altar and stair head",
+   "shows": "Altar with offerings under sun and stair post",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Root descending between the stocked corner niches and serpent pillar",
+   "shows": "Niches and vessels by trunk spreading over curb",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Votive shelf between coils above a recessed lintel",
+   "shows": "Lit recess between serpent shafts",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Jar beside green broken stone edging",
+   "shows": "Large vessel beside descending mossy blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Root curling over chipped ledge alongside the sloping stair rail",
+   "shows": "Root arch and joint below stair cheek",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Broad damp steps with staggered joints",
+   "shows": "Green worn stair treads and sloping stone border",
    "wrong": [],
    "small": [
-    "Green coating changes little between successive risers."
+    "Moss coverage is very even across successive treads."
    ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Foot of the recessed opening and root ends by the pool",
+   "shows": "Lower wall with inset opening and root tips",
    "wrong": [],
    "small": []
   },
@@ -416,29 +406,23 @@
   {
    "render": 5,
    "square": "A1",
-   "shows": "Snake hood and patterned capital",
+   "shows": "Scaled neck on patterned pier",
    "wrong": [],
-   "small": [
-    "Scales bunch at the neck turn"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Wall above left jamb",
+   "shows": "Mottled masonry and first lintel glyphs",
    "wrong": [],
-   "small": [
-    "End glyph cropped by lintel edge."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Colored glyphs across header",
+   "shows": "Pitted wall and painted end of lintel",
    "wrong": [],
-   "small": [
-    "Last glyph cut in half."
-   ]
+   "small": []
   },
   {
    "render": 5,
@@ -450,16 +434,14 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "Lower coils of snake above stepped base",
+   "shows": "Coil with fissure above stepped base",
    "wrong": [],
-   "small": [
-    "Straight dark seam runs through the scales"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "Stained blocks and edge of door frame",
+   "shows": "Uneven wall courses and foot blocks beside jamb",
    "wrong": [],
    "small": []
   },
@@ -482,34 +464,30 @@
   {
    "render": 5,
    "square": "C1",
-   "shows": "Post beside pillar foot and green paving",
+   "shows": "Post base by open paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Mottled paving and wall foot",
+   "shows": "Broad slabs at left threshold",
    "wrong": [],
-   "small": [
-    "Matching dark scratch pattern on adjacent slabs"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Threshold at right post",
+   "shows": "Chipped slab edge at right jamb",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Two jars at shelf corner",
+   "shows": "Pair of vessels tucked against shelf",
    "wrong": [],
-   "small": [
-    "Large jar looks very tight against shelf lip."
-   ]
+   "small": []
   },
   {
    "render": 6,
