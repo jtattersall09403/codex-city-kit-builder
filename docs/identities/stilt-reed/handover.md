@@ -1,6 +1,6 @@
 # Stilt-reed in progress
 
-16 of 17 passed. All eight new passes exported and logged. The full build has 1,154 models, 116 far cuts and 54 sheets. Zero layout findings. The isolated build and tests passed at c2bd85e0d with the CC0 download available. Run them again at completion.
+17 of 17 passed. two-harbours passed at 96 / 97.4. Export queued after place.py finishes.
 
 In hand, two-harbours from wide.py --both harbour. The changed quay, sledge, haul rope and arcade in harbour.py, extra.py and old.py are packed. Fresh comparison is in progress. Inventory read in USE.md. Next the lake study.
 
@@ -27,7 +27,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Burnt gallery | gallery | **96 / 95.9, passed** | ramp and headframe ties; hung fish and herbs |
 | Burnt room | BurntRoom | **96 / 95.9, passed** | hung fish and herbs |
 | Drowned steps | steps | **95 / 97.7, passed** | a door under water into the villa; the loft's rail |
-| Two harbours | harbour | 92 / 96.1 | quay stair, crane, casks, awnings, bank, nets, columns, hull strakes |
+| Two harbours | harbour | **96 / 97.4, passed** | none |
 | Post house, inside | PostHouse | **97 / 96.9, passed** | none |
 | Vault | Vault | **97 / 95.9, passed** | none |
 | Rose house | RoseHouse | **97 / 96.8, passed** | none |

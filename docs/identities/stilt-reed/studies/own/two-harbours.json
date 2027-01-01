@@ -7,37 +7,37 @@
   "harbour-yard-two-harbours-5.jpg"
  ],
  "renders_sha": [
-  "eba96e0c3044cadf6c8c9a3dd0e974f571fdcd8615ee6246bcbb656560bd0599",
-  "cd289dba40c33f0955d4b08a9524a54e7797bdfeb6485cc1824c06f9ffaacfb4",
-  "dbac82c55253f99d5b1800e41920f0106e20ce441574699d06312f540f820d59",
-  "87a04e68a428e7bf9774049c9d27270471b4711397ade7921a184763b263c087",
-  "0f690e1d5de97183c4ef98dafabf0bbbd9d8d2b1eeb931046ace147e54988f4f"
+  "3890c617a4d3f4e61e90003b9c627ba6e94b48937a71d59eadeef6b663ba7503",
+  "0c6431e3f967640946c9db96fbb3aca7fc2847cd86845be3c25430902f59cfe5",
+  "1f4e17241b8c0e9fd9e9c784e522236a65a9b726cc25eb3da988231d4809c9ca",
+  "19bdbc1b0ad3fb5676506cb3144bc6eecea41e8957a0136deabcec093dd224ae",
+  "00a9b32d026d26de5381bd35b6e691129bc5501fbe7fded225c8a29135e7ae75"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
-   "says": "Rich layered thatch, weathered arch stones, hanging cargo, rigging, working fires and nets give both shores comparable depth. The foreground soil and bank are smoother."
+   "says": "Deep quay arches, broken stair edges, varied stores and the crowded timber slips carry the approach. The hanging mesh is harder to read and the bank has fewer small surface changes."
   },
   {
    "render": 2,
    "score": 98,
-   "says": "The crane, frayed shade, recessed arches, worn stair edges and tidal growth carry as much structure and surface variation as the study."
+   "says": "The projecting jib, layered stone trim, rope barriers and worn steps down past the tide mark reward a close view. The little ferns look evenly spaced."
   },
   {
    "render": 3,
-   "score": 92,
-   "says": "Good timber joints, tackle and recessed brickwork. The open strip across the quay breaks the paving and its repeated flat courses show little wear beyond the joints."
+   "score": 96,
+   "says": "The slung load, ironwork, braced stairs and tied lines hold up close. The paving could show more traffic across the joints."
   },
   {
    "render": 4,
-   "score": 89,
-   "says": "The rack, chimney, rigging and log stacks are full. The broken line and buried walkway are conspicuous, and the bank and net heaps are smoother than the study."
+   "score": 96,
+   "says": "Open traps, floats, rope turns, split timbers and fish racks make the yard convincingly busy. The hanging net is thin and the log pile regular."
   },
   {
    "render": 5,
-   "score": 94,
-   "says": "Layered strakes, internal ribs, knotted posts and broken stone carry the shelter well. The open working floor and plank screen are more uniform and show little wear or scattered material."
+   "score": 95,
+   "says": "The shelter shows staggered seams, broken ends, ribs following the hull and individual wraps around braced posts. Gaps and repairs break up the screen. The ground around the spaced smithing stations shows little wear. Game stations judged for placement only."
   }
  ],
  "squares": [
@@ -51,80 +51,84 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "Canopy over a roof edge",
+   "shows": "Leaf crowns and a corner of thatch",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Stayed mast and slanting yard",
+   "shows": "Rigged mast and yard above the trees",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Pair of rope-bound spars beside leaves",
+   "shows": "Paired mast tips with lashings against sky",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Braced hoist above lamps, wicker walls, barrel stacks and stone arches",
+   "shows": "Huts above deep archways, lanterns, shaded cargo and low water arches",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Clothesline and lit store doors above the water stairs and roots",
+   "shows": "Laundry, patched shade, varied goods, stairs and roots",
    "wrong": [],
-   "small": []
+   "small": [
+    "Ferns sprout at fairly regular intervals on the parapet."
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Channel and hull dwelling behind slip rails and mast",
+   "shows": "Rigging above a hull house and timber slip",
    "wrong": [],
-   "small": []
+   "small": [
+    "The net against the trees almost disappears at this distance."
+   ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Fish drying rack, net bundles, boat and fires at the pillars",
+   "shows": "Drying rack, hearths, sacks of netting and skiff beneath the spars",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Water with a sliver of bow",
+   "shows": "Ripples and lantern reflections",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Reflections of quay",
+   "shows": "Water with reflected trees",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Floating leaves and a branch by the boat",
+   "shows": "Pads and a fallen forked branch in shallows",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Rounded stones, wet soil, trap and skiff",
+   "shows": "Stone and soil under the near boat with a trap on shore",
    "wrong": [],
    "small": [
-    "Soil stretches into stripes on the steepest part of the bank."
+    "The large bank rock has a soft streak along its right slope."
    ]
   },
   {
@@ -176,9 +180,11 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "Hanging lamps in recessed arches above cargo behind ropes",
+   "shows": "Crates, striped jars and a rope rail below two recessed arches",
    "wrong": [],
-   "small": []
+   "small": [
+    "The two large red jars touch along a narrow seam."
+   ]
   },
   {
    "render": 2,
@@ -260,7 +266,7 @@
   {
    "render": 3,
    "square": "B3",
-   "shows": "Hook with slung cargo platform and lamp above boat",
+   "shows": "Hoisted pallet with crate and jar, lantern, barrel and skiff",
    "wrong": [],
    "small": []
   },
@@ -274,32 +280,30 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "Woven handcart and brick corner",
+   "shows": "Woven side of a cart and hanging fabric by the brick return",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Cases beside crane feet on flagstones",
-   "wrong": [
-    "A straight open slit cuts across the flagstones by the crane foot. The courses stop abruptly and the opposite side is offset."
-   ],
+   "shows": "Box stacks under tied supports along stone paving",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Coil, stone bollard, cups and steps at quay edge",
-   "wrong": [
-    "The same gap extends to the curb below the cups. Light from below shows through the paving."
-   ],
-   "small": []
+   "shows": "Coil, vessels, mooring stone and boat beside stairs",
+   "wrong": [],
+   "small": [
+    "The dark paving joints are quite even in width."
+   ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Skiff and step ends in water",
+   "shows": "Boat end and water alongside the lower stone steps",
    "wrong": [],
    "small": []
   },
@@ -334,30 +338,32 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "Chimney and windows in planked hull above slip",
+   "shows": "Patched hull, windows, flue, mast and rope beside the slip",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Two ranks of drying fish, roof and fires",
+   "shows": "Two rows of hung fish between bound poles with fires beyond",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Broken pillars, shed and banded carving",
+   "shows": "Carved post, broken pillar and work shelter behind a slip",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Log stack, baskets and timber screen",
+   "shows": "Fence behind stacked timber and woven traps",
    "wrong": [],
-   "small": []
+   "small": [
+    "The cut logs have similar bark bands."
+   ]
   },
   {
    "render": 4,
@@ -369,28 +375,22 @@
   {
    "render": 4,
    "square": "C2",
-   "shows": "Cases on bank with bundled nets and floats",
+   "shows": "Lashings over crates and heaped nets with floats",
    "wrong": [],
-   "small": [
-    "The net bundles are similarly shaped dark domes beneath the cords."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Skiff bow, thick line on slope, stacked boards and post",
-   "wrong": [
-    "The heavy line ends in midair short of the skiff stem. Its far end runs into the lumber stack with no visible fastening."
-   ],
+   "shows": "Lines secured at a skiff bow, slip rails and banded post",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Lashed plank walk, posts and rope below logs",
-   "wrong": [
-    "Mud comes up through several walkway boards and hides a broad patch of the walking surface between the posts."
-   ],
+   "shows": "Landing planks with tied rails and the mouths of traps",
+   "wrong": [],
    "small": []
   },
   {
@@ -482,5 +482,5 @@
    "small": []
   }
  ],
- "enough": "The channel view shows both shores together. Two closer views along the arcade and quay show its arches, water stairs, crane, cargo and paving. Views from the boat and inside the working yard show the slip, masts, drying racks, stores and hull shelter up close."
+ "enough": "The main approach shows both waterfronts. Four closer views cover the steps and arcade, the crane and loading lane, the fishing slips and the smithy under the hull."
 }
