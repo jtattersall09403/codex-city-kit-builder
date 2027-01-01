@@ -136,7 +136,7 @@ def plait(m, a, b, z0, high, col=1., seed=0, big=2.3):
 def _sewn(m, seed):
     """The seams of a hide wall as they are seen from within: short stitches of cord over each, on the inner side."""
     import pelt
-    return lambda A, B, N: pelt.seam(m, A-N*.022, B-N*.022, -N, .0066, .088, .034, np.array([.60, .50, .38]), seed+round(float(A[0, 2])*50))
+    return lambda A, B, N: pelt.seam(m, A-N*.022, B-N*.022, -N, .0074, .068, .037, np.array([.50, .40, .30]), seed+round(float(A[0, 2])*50), plain=True)
 
 
 def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, ragged=.0, back_=True, foot=True, crest=True):
@@ -220,7 +220,7 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
             import pelt
             for s in (.012, .988):
                 E = np.array([S(s, t)-o*.020 for t in np.linspace(.02, .98, 9)])
-                pelt.seam(m, E-V(*u, 0)*.004, E+V(*u, 0)*.004, -o, .0060, .175, .036, np.array([.60, .50, .38]), seed+int(s*9))
+                pelt.seam(m, E-V(*u, 0)*.004, E+V(*u, 0)*.004, -o, .0068, .075, .036, np.array([.50, .40, .30]), seed+int(s*9), plain=True)
     else:
         mat = FLAT[wall]
         A, B = V(*a, z0), V(*b, z0)

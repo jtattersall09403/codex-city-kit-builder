@@ -38,7 +38,7 @@ def paint(n=2048):
 
 stock.PAINT["SrMire"] = (paint, METRES)
 stock.SIZE["SrMire"] = 2048
-stock.LOOKS["SrMire"] = dict(gloss=70, spec=.55, solid="dirt")
+stock.LOOKS["SrMire"] = dict(gloss=90, spec=1.1, solid="dirt")
 stock.mesh.TILE["SrMire"] = METRES
 MUD = craft.Stock("SrMire", ROWS, METRES, "dirt")
 FIELD = craft.Stock("SrWhite", dict(all=(.008, .118)), 4., "stone")
@@ -110,7 +110,7 @@ def tile(height, x0, y0, x1, y1, trails=(), seed=0, whole=None, cell=.115):
     P = np.stack([G[0], G[1], base+z], -1)
     under = deep > 0
     c = np.clip(1.0+5.5*(z-.03)-.55*press, .22, 1.3)*np.where(under, 1., np.clip(1-.55*np.exp(-np.maximum(-deep, 0)/.016), .3, 1))
-    c = c[..., None]*np.array([1., .95, .86])
+    c = c[..., None]*np.array([.60, .57, .53])          # wet earth is dark
     tall = (ROWS["mud"][1]-ROWS["mud"][0])*METRES
     fold = lambda y: 1-np.abs((y/tall) % 2-1)
     I, J = np.meshgrid(np.arange(len(X)-1), np.arange(len(Y)-1), indexing="ij")

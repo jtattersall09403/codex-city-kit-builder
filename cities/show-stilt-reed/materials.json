@@ -77,6 +77,15 @@
  "strips": {
   "kits/argonian-stilt-reed/burnt.py": {
    "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
+  },
+  "kits/argonian-stilt-reed/bone.py": {
+   "boards": "no boards: the grey, split top of a round of a log and the side of it, where the plank's grain and cracks are the nearest the sheet has"
+  },
+  "kits/argonian-stilt-reed/hang.py": {
+   "boards": "no boards: the furrowed bark of a hollow stump that a drum is made of, taken from the plank's grain"
+  },
+  "kits/argonian-stilt-reed/weave.py": {
+   "hearth with embers": "hearth.fire lays it: the strip is only asked for, to tell its dead coals from its live ones and darken them"
   }
  }
 }

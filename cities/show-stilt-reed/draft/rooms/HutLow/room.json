@@ -536,7 +536,7 @@
   },
   {
    "id": "stilt-reed/8f368f87fb21d390",
-   "mesh": "ARGSrdStoolBone",
+   "mesh": "ARGSrdSeatBlock",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -810,8 +810,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.4006,
-    0.3374,
+    2.4029,
+    0.3377,
     1.75
    ],
    "yaw": -1.43117,
@@ -825,8 +825,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.3478,
-    0.7129,
+    2.3501,
+    0.7132,
     1.74
    ],
    "yaw": 2.871681,
@@ -840,8 +840,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.3886,
-    0.4228,
+    2.3909,
+    0.4231,
     1.74
    ],
    "yaw": 3.755137,
@@ -855,8 +855,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.4276,
-    0.1453,
+    2.4299,
+    0.1456,
     1.74
    ],
    "yaw": 0.411117,
@@ -870,8 +870,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.4006,
-    0.3374,
+    2.4029,
+    0.3377,
     1.75
    ],
    "yaw": -1.43117,
@@ -930,8 +930,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.5193,
-    2.0911,
+    -1.527,
+    2.1017,
     1.78
    ],
    "yaw": 0.628319,
@@ -1105,7 +1105,22 @@
    "what": "HutLow: hides rolled and tied, her awls and her scraps 32"
   },
   {
-   "id": "stilt-reed/032ca8ed565d80e1",
+   "id": "stilt-reed/5df0878c38f2a802",
+   "mesh": "ARGSrdDHutLowScatter",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.42,
+    0.55,
+    0.706
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: scales, chips and parings, where they fell 33"
+  },
+  {
+   "id": "stilt-reed/7df98b7dbc007e11",
    "mesh": "ARGSrdDHutLowBench2",
    "type": "STAT",
    "slot": null,
@@ -1117,25 +1132,25 @@
    "yaw": 1.470796,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: more of the same: scales to be sewn and bones to sew with 33"
+   "what": "HutLow: more of the same: scales to be sewn and bones to sew with 34"
   },
   {
-   "id": "stilt-reed/f78cd575f3b50849",
+   "id": "stilt-reed/76dde50f30d4458e",
    "mesh": "ARGSrdDHutLowMend0",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.2049,
-    1.3777,
+    2.2043,
+    1.3774,
     0.98
    ],
    "yaw": -1.012291,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a mend in the wall 34"
+   "what": "HutLow: a mend in the wall 35"
   },
   {
-   "id": "stilt-reed/76dde50f30d4458e",
+   "id": "stilt-reed/39d39b2213d7e1ea",
    "mesh": "ARGSrdDHutLowMend1",
    "type": "STAT",
    "slot": null,
@@ -1147,22 +1162,22 @@
    "yaw": 1.012291,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a mend in the wall 35"
+   "what": "HutLow: a mend in the wall 36"
   },
   {
-   "id": "stilt-reed/39d39b2213d7e1ea",
+   "id": "stilt-reed/bca02c0cffc584d4",
    "mesh": "ARGSrdDHutLowMend2",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.2208,
-    -1.3877,
+    2.2213,
+    -1.388,
     1.2
    ],
    "yaw": 4.153884,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a mend in the wall 36"
+   "what": "HutLow: a mend in the wall 37"
   }
  ]
 }

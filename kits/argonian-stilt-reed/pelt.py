@@ -30,18 +30,18 @@ def paint(n=1024):
     c = mix(c, lin((196, 158, 112)), .8*ease(.30-t+.09*broad+.05*tuft, 0, .22))
     from scipy.spatial import cKDTree
     g = np.random.default_rng(9)
-    k = 250
+    k = 120
     P = np.column_stack((g.random(k)*n, g.random(k)*h))
-    R = g.uniform(.009, .021, k)*px
+    R = g.uniform(.013, .027, k)*px
     Q = np.vstack([P, P+[n, 0], P-[n, 0]])
     y, x = np.mgrid[0:h, 0:n].astype('f4')
-    d, e = cKDTree(Q).query(np.column_stack(((x+2.0*hair+3*tuft).ravel(), ((y+1.2*tuft)).ravel())))
+    d, e = cKDTree(Q).query(np.column_stack(((x+.9*hair+1.2*tuft).ravel(), ((y+.8*tuft)).ravel())))
     d, e = d.reshape(h, n), e.reshape(h, n) % k
     spot = ease(d/R[e], 1.12, .78)*(g.random(k) < .86)[e]
     halo = ease(d/R[e], 2.1, 1.2)*(1-spot)
     c = mix(c, c*.55, .55*halo)
     c = mix(c, lin((222, 200, 160)), .88*spot)
-    c = c*np.clip(1+.09*hair+.15*tuft, .35, 1.6)[..., None]
+    c = c*np.clip(1+.05*hair+.10*tuft, .35, 1.6)[..., None]
     C[i:j], H[i:j], S[i:j] = c, .0004*hair+.0013*tuft+.002*broad, .10
     for name, base, blood, seed in (("tan", (140, 104, 72), (82, 46, 30), 31), ("dark", (88, 66, 50), (42, 29, 23), 44)):
         i, j = (round(q*n) for q in ROWS[name])
@@ -55,9 +55,9 @@ stock.mesh.TILE["SrPelt"] = METRES
 PELT = craft.Stock("SrPelt", ROWS, METRES, "cloth")
 
 
-def seam(m, A, B, N, r=.006, every=.055, across=.030, col=.62, seed=0, sides=3, stock=REED, row="rope"):
+def seam(m, A, B, N, r=.006, every=.055, across=.030, col=.62, seed=0, sides=3, stock=REED, row="rope", plain=False):
     """Two edges that touch, or one line given twice, sewn over: short stitches set square to the seam, each a raised bar that goes down into the skin at both ends, no two alike.
-    A, B: points along each edge, in the same order; N: which way is out, one vector or one a point."""
+    A, B: points along each edge, in the same order; N: which way is out, one vector or one a point. plain: an arch of three points, for a long seam seen from across a room."""
     A, B = np.asarray(A, float), np.asarray(B, float)
     M = (A+B)/2
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(M, axis=0), axis=1))]
@@ -80,7 +80,7 @@ def seam(m, A, B, N, r=.006, every=.055, across=.030, col=.62, seed=0, sides=3, 
         k = w*L*g.uniform(-.30, .45)
         p, q = p-x*L-k, q+x*L+k
         t = r*g.uniform(.85, 1.15)
-        craft.rope(m, [p-f*t*1.2, p*.72+q*.28+f*t*1.9, p*.28+q*.72+f*t*1.9, q-f*t*1.2], t, stock, row, sides=sides, tail=False, col=np.asarray(col)*g.uniform(.75, 1.15))
+        craft.rope(m, [p-f*t*1.1, (p+q)/2+f*t*2.1, q-f*t*1.1] if plain else [p-f*t*1.2, p*.72+q*.28+f*t*1.9, p*.28+q*.72+f*t*1.9, q-f*t*1.2], t, stock, row, sides=sides, tail=False, col=np.asarray(col)*g.uniform(.75, 1.15))
 
 
 def skullet(m, p, r, turn=0., k=0, col=1., tris=300):

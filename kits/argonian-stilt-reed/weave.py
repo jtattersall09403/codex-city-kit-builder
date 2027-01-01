@@ -99,12 +99,12 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
     at, f = np.asarray(at, float), unit(axis)
     tint = np.asarray(col, float)*np.array(PLAIN.get(name, (1., 1., 1.)))
     p = R.uniform(0, 6.3)
-    k, fine_ = (17, 14) if NEAR[0] else (11, 6)
+    k, fine_ = ((22, 14) if r > .055 else (19, 14)) if NEAR[0] else (11, 6)          # what is looked at close is round
     A = np.linspace(0, 2*math.pi, k)
     a0 = -.9
-    S = np.linspace(-.5, .5, 9 if NEAR[0] else 5)
+    S = np.array([-.5, -.33, -.27, -.21, 0., .21, .27, .33, .5]) if NEAR[0] else np.linspace(-.5, .5, 5)          # a line of it at each tie, and one on either side: it is drawn in there
     t = r/turns*.92
-    lump = lambda s, a: 1+.035*math.sin(3*a+p)+.03*math.sin(9*s+2*a+p)-.10*sum(math.exp(-((s-q)/.045)**2) for q in ((-.27, .27) if ties else ()))
+    lump = lambda s, a: 1+.035*math.sin(3*a+p)+.03*math.sin(9*s+2*a+p)-.13*sum(math.exp(-((s-q)/.045)**2) for q in ((-.27, .27) if ties else ()))
     ring = lambda s, a, q: at+f*(s*w+.012*math.sin(4*a+p)*(abs(s) > .45))+(x*math.cos(a+a0)+y*math.sin(a+a0)*.92)*q
     G = np.array([[ring(s, a, (r-t*(1-a/(2*math.pi)))*lump(s, a)) for a in A] for s in S])
     cloth(m, G.transpose(1, 0, 2), tint, row, fine, 0., hem=False, under=None, out=G[len(S)//2, k//2]-at, stock=stock)
@@ -123,8 +123,10 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
         D = [ring(s, a, r*.94)-f*e*.022 for a in A[:-1]]
         m.poly(stock.mat, D if np.cross(D[1]-D[0], D[2]-D[1]) @ f*e > 0 else D[::-1], [(.1, v)]*len(D), tint*.16)
     for q in ((-.27, .27) if ties else ()):
-        for d in (-.010, .010):
-            craft.rope(m, [ring(q, a, r*.93)+f*d for a in A[::2]], .007, REED, sides=3, tail=False, col=.8)
+        for d in (0,):          # drawn down into it: it lies on the skin at every point round
+            cord = .0082 if r > .055 else .0048
+            craft.rope(m, [ring(q, a, (r-t*(1-a/(2*math.pi)))*lump(q, a)+cord*.55)+f*d for a in A], cord, REED, sides=3, tail=False, col=.62)
+        craft.rope(m, [ring(q, 2.2, r*lump(q, 2.2)+.004), ring(q, 2.35, r*1.10)+f*.02, ring(q, 2.0, r*1.02)+f*.05], .0055 if r > .055 else .004, REED, sides=3, tail=False, col=.62)
 
 
 def lash(m, at, axis, r, n=4, rope=.011, across=2, turn=0., col=1., per=8, sides=4):
@@ -233,6 +235,9 @@ def embers(m, w, d, z, seed=0, logs=0, stock=None, lit=True, at=(0., 0.)):
     from lite import hearth
     f, k = Mesh(), min(w, d)
     hearth.fire(f, (0, 0, 0), k/2/1.08, COAL, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
+    lo, hi = sorted(float(COAL.v("coals", q)) for q in (0, 1))
+    for rows in f.parts.values():
+        rows[:] = [(P, uv, np.asarray(c, float)*np.where((np.asarray(uv)[..., 1:] >= lo) & (np.asarray(uv)[..., 1:] <= hi), np.array([.62, .30, .13]), .26), N) for P, uv, c, N in rows]
     m.add(f, (*at, z), 0., (w/k, d/k, 1.), tint=.34)          # its own light falls on it from a hand away: ash as pale as ash reads as snow
 
 

@@ -218,9 +218,9 @@ def _paint(h):
 
     def ink(P, w, off):
         n = len(P)
-        e = np.sin(np.linspace(.35, 2.79, n))**.55
+        e = np.sin(np.linspace(.25, 2.89, n))**.30
         W_ = w*e*np.array([q_.uniform(.80, 1.12) for _ in range(n)])
-        t = np.array([[[q_.uniform(.58, 1.)]*3 for _ in (0, 1)] for _ in range(n)])*np.array([.86, .80, .68])
+        t = np.array([[[q_.uniform(.58, 1.)]*3 for _ in (0, 1)] for _ in range(n)])*np.array([.78, .72, .60])
         weave.ink(m, P, W_, hang.STONE, "all", t, off)
     for i in range(len(p)):
         q, w = V(*p[i], 0), V(*c, 0)
@@ -231,13 +231,13 @@ def _paint(h):
             for lo, hi in ((-1.15, 0.), (0., 1.15)):
                 P = [q+Z*(z+up*.055*(1-abs(a)/1.15)+q_.uniform(-.002, .002))+(f*math.cos(a)+s_*math.sin(a))*.0935 for a in np.linspace(lo, hi, 7)]
                 a = (lo+hi)/2
-                ink(P, .021, (f*math.cos(a)+s_*math.sin(a))*.0022)
+                ink(P, .021, (f*math.cos(a)+s_*math.sin(a))*.0012)
         for k in range(3):          # a row of finger ends between them
             a = (k-1)*.55
             u = f*math.cos(a)+s_*math.sin(a)
             o = q+Z*1.055+u*.0935
             t = np.cross(Z, u)
-            ink([o-t*.011, o-t*.004, o+t*.004, o+t*.011], .022, u*.0025)
+            ink([o-t*.011, o-t*.004, o+t*.004, o+t*.011], .022, u*.0014)
         r = V(*p[(i+1) % len(p)], 0)
         L = np.linalg.norm(r-V(*p[i], 0))
         u = (r-V(*p[i], 0))/L
@@ -287,6 +287,7 @@ def HutLow(r):
     d("PaintedPot", lambda: hang.paintedpot(.17, .39, 1), (.40, 1.98, 0), 0, "water from the hedge")
     d("Spark", lambda: hang.sparkjar(.12, .25, 1), (.66, 1.72, 0), 0, "splinters of a struck bone in a jar: they hold the charge for years")
     d("Bench", lambda: hang.benchwork(.62, .60, 3), (-1.45, .24, .705), P2, "hides rolled and tied, her awls and her scraps")
+    d("Scatter", lambda: hang.scatter(.66, 1.15, 210, 4), (-1.42, .55, .706), 0, "scales, chips and parings, where they fell")
     d("Bench2", lambda: hang.benchwork(.60, .58, 8), (-1.45, .86, .705), P2-.1, "more of the same: scales to be sewn and bones to sew with")
     _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (328, 1.2, .36, .30)), (.60, .54, .48))
     r.glow("spark", (.66, 1.55, .42), (.45, .68, 1.), 1.7, .8, "struck bone in a jar")
@@ -299,7 +300,7 @@ def HutHigh(r):
     d("Gaffs", lambda: hang.gaffs(5, 1.15, 1.9, 4), (0, R-.10, 0), N, "eel rakes and hooked poles, tied in the rail")
     d("SnailBowl", lambda: gear.bowl(.15, .11, None, 6), (-.66, 1.22, 0), 0, "a bowl")
     d.lay("snails", (-.66, 1.22, .06), 0., .22, .22, "kitchen", ["snail meat", "snail meat#2"], "snails for the watch", amount="full")
-    d("BoxB", lambda: fittings.case(.52, .34, .27, 8, False, .85), (1.66, -.02, 0), P2, "a box under his bed")
+    d("BoxB", lambda: fittings.case(.52, .34, .27, 8, True, .48), (1.66, -.02, 0), P2, "a box under his bed")
     d("Drum", lambda: hang.drum(.23, .60, 2), (1.02, 1.66, 0), .3, "the drum that wakes the lower hut")
     d.lay("spears", (0., 1.98, 0), 0., 1.25, .42, "tools", ["King of the Murkmire.esp:1C1C5F", "King of the Murkmire.esp:1AD5D1"], "a guard's bone spear, and a pot")
     for i, (a, z, row) in enumerate(((62, 1.72, "scraped"), (63, .98, "scale"), (118, 1.66, "croc"))):
@@ -311,10 +312,10 @@ def HutHigh(r):
     d("Game", lambda: hang.game(2), (-.88, -.18, 0), P2+.06, "a game of bone men, left in the middle")
     for i, a in enumerate((8, 172)):
         d.pegged(f"Bags{i}", lambda i=i: hang.line(1.0, ["pouch", "herb", "pouch", "skull", "pouch"], 5, i+7, s=1.2), a, 1.78, 1.0, .17, "each guard's own things over his bed")
-    d("BlankA", lambda: hang.blanket(1.7, .74, "blood", .44, .16, .80, 4, plain=True), (1.75, .42, .435), E, "a blanket")
-    d("ThrownA", lambda: hang.thrown(.62, .92, .13, "sack", (.36, .29, .25), 4), (1.72, .78, .47), .2, "a cloth thrown over it")
-    d("BlankB", lambda: hang.thrown(.74, .80, .10, "sack", (.33, .27, .23), 9), (-1.74, .80, .445), -.3, "a cloth thrown over his bed")
-    d("BlankF", lambda: hang.fold(.50, .42, .15, "sack", (.36, .29, .25), 3, 6, 1.6), (-1.72, -.12, .425), -1.25, "a blanket folded")
+    d("BlankA", lambda: hang.blanket(1.7, .74, "sack", .44, .16, (.30, .27, .25), 4, plain=True), (1.75, .42, .435), E, "a blanket")
+    d("ThrownA", lambda: hang.thrown(.62, .92, .13, "sack", (.20, .19, .185), 4), (1.72, .78, .47), .2, "a cloth thrown over it")
+    d("BlankB", lambda: hang.thrown(.74, .80, .10, "sack", (.20, .185, .18), 9), (-1.74, .80, .445), -.3, "a cloth thrown over his bed")
+    d("BlankF", lambda: hang.fold(.50, .42, .15, "sack", (.21, .195, .19), 3, 6, 1.6), (-1.72, -.12, .425), -1.25, "a blanket folded")
     d("Skin", lambda: hang.pouch(.095, .34, 7, (.90, .74, .60)), (1.29, .02, .44), .4, "a water skin, slung from the bed")
 
     def stake():
@@ -378,6 +379,7 @@ def SkullRoom(r):
     d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")
     d("TrophyMask", lambda: base.many([lambda m: [m.add(hang.mask(.19, .29, "plain", "black", 5), tint=np.array([.42, .80, .56])), m.add(hang.cords(.62, 0), (0, -.02, .14))]]), (.90, -.34, 1.22), E, "a face of green stone, taken from somebody's wall")
     d("TrophyShield", lambda: base.many([lambda m: [m.add(hang.shield(.21, "scraped", True, 4, col=(.44, .36, .30))), m.add(hang.cords(.60, 0), (0, -.03, .20))]]), (.90, .05, 1.30), E, "a beaten people's shield")
+    d("TrophyCords", lambda: hang.line(1.35, ["teeth", "skull", "joint", "teeth", "feather", "joint", "skull"], 9, 5, False, .05, None, 1.1), (1.05, 0, 1.92), E, "what was too small for the bar")
     d("MatC", lambda: bone.rushmat(1.35, .84, 10), (-.62, -.72, 0), .10, "a mat under the table and the seat")
 
 

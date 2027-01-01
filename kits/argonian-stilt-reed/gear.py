@@ -71,7 +71,7 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
             y0, y1 = (V(s*(l/2-.085), (w-.10)*(t-.5), .462) for t in (k/4, (k+1)/4))
             lace(y0, y1, (s, 0, 0))
     if head:
-        weave.roll(m, V(l/2-.25, 0, .462-.018+.085), w*.60, .088, (.86, .74, .62) if woven else (.62, .52, .44), "", seed=seed+3, stock=pelt.PELT, row="tan", fine=1.)
+        weave.roll(m, V(l/2-.25, 0, .462-.018+.096), w*.64, .100, (.95, .92, .88) if woven else (.80, .76, .72), "", seed=seed+3, stock=pelt.PELT, row="dark", fine=1.)
     m.solid((0, 0, .24), (l, w, .48))
     return m
 
@@ -110,16 +110,16 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
     """A clay tray on a boarded floor with its fire, stones round the bed, a pot hook over it. hood: the height of a smoke hood of wattle and clay above it, up to the roof."""
     m = Mesh()
     R = chance(("hearth", seed))
-    n = 40
+    n = 56
     A = np.linspace(0, 2*math.pi, n+1)
     p_ = R.uniform(0, 6)
     sq = lambda a, k: V(math.copysign(abs(math.cos(a))**.52, math.cos(a))*w/2*k, math.copysign(abs(math.sin(a))**.52, math.sin(a))*d/2*k, 0)
-    hand = lambda a, z: 1+(.012*math.sin(3*a+p_)+.009*math.sin(7*a+2*p_)+.006*math.sin(13*a+30*z))          # pressed up by hand
+    hand = lambda a, z: 1+(.014*math.sin(3*a+p_)+.011*math.sin(7*a+2*p_)+.009*math.sin(13*a+30*z)+.007*math.sin(19*a-41*z+p_))          # pressed up by hand
     prof = ((.97, 0), (1.01, .02), (1.03, .07), (1.03, .14), (1.015, .185), (.975, .212), (.92, .216), (.86, .198), (.81, .15), (.77, .115), (.0, .11))
     G = np.array([[sq(a, k*hand(a, z))+Z*(z+(.008*math.sin(4*a+p_)+.005*math.sin(9*a) if z > .18 else 0)) for a in A] for k, z in prof])
     soot = np.array([.26, .36, .46, .54, .60, .58, .44, .30, .18, .10, .05])[:, None]*(1-.45*np.clip(np.sin(3*A+p_)+.5*np.sin(7*A+2*p_), 0, 1)[None]*np.array([.3, .5, .6, .7, .9, 1, 1, 1, .5, 0, 0])[:, None])
     run_ = np.r_[0, np.cumsum([math.dist(p, q) for p, q in zip([(k*(w+d)/4, z) for k, z in prof], [(k*(w+d)/4, z) for k, z in prof][1:])])]
-    m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+.02, run_[:, None]/4+.455), -1), np.clip(soot[..., None]*np.array([.82, .76, .70]), 0, 1), True)
+    m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+.02, run_[:, None]/4+.455), -1), np.clip((soot*(1+.16*np.sin(11*A+2*p_)*np.sin(5*A+p_))[None])[..., None]*np.array([.66, .66, .66]), 0, 1), True)
     k_ = max(9, round((w+d)*4.6))
     for i in range(k_):          # field stones set round the bed, black where the fire licks them
         a = i*2*math.pi/k_+R.uniform(-.12, .12)
@@ -383,13 +383,19 @@ def hiderug(l=1.5, w=1.05, row="fur", col=(1., 1., 1.), spots=None, seed=0):
         q *= 1+.035*math.sin(11*a+p)+.02*math.sin(23*a+2*p)
         return V(x*q*l*.56, y*q*w*.72, 0)
     E = [rim(a) for a in A]
-    Q = (0., .2, .4, .58, .72, .83, .92, .98, 1.)
+    Q = (0., .2, .4, .58, .72, .83, .92, .97, 1.)
     at = lambda i, q: E[i]*q+Z*(.012+.009*math.sin(5*A[i]+6*q+p)*q+.006*math.sin(13*A[i]-9*q)*q+.034*max(0, q-.78)*4.5*(.5+.5*math.sin(4*A[i]+p))**2)
     G = np.array([[at(i, q) for i in range(n+1)] for q in Q])
     uv = np.stack([.3+G[..., 0]/pelt.METRES, np.asarray(pelt.PELT.v(row, np.clip(.98-.98*np.abs(G[..., 1])/(w*.70), .02, .98)))], -1)          # its back lies along x: the row's dark edge there, its pale one at the flanks
     T = np.array([[np.asarray(col, float)*(1-.28*(Q[j] > .97)) for i in range(n+1)] for j in range(len(Q))])
     m.grid(pelt.PELT.mat, G, uv, np.clip(T, 0, 1), True, flip=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] < 0))
-    m.grid(pelt.PELT.mat, G-Z*.007, uv, np.clip(T*.4, 0, 1), True, flip=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] > 0))
+    for a, b, c0, c1 in ((0., -.011, .95, .40),):          # a winter coat is as thick as a finger: the cut edge of the skin under the hair
+        E2 = np.array([G[-1]+Z*a, G[-1]*(1.012, 1.012, 1)+Z*(a+b)*.5, G[-1]*(.995, .995, 1)+Z*b])
+        uv2 = np.stack([uv[-1], uv[-1]+(.004, 0), uv[-1]+(.008, 0)])
+        c2 = np.array([c0, (c0+c1)/2, c1])[:, None, None]*np.asarray(col, float)*np.array([.95, .80, .62])*np.ones((3, n+1, 1))
+        o = np.cross(E2[0, 1]-E2[0, 0], E2[1, 0]-E2[0, 0])
+        m.grid(pelt.PELT.mat, E2, uv2, np.clip(c2, 0, 1), True, flip=bool(o @ (E2[0, 0]*(1, 1, 0)) < 0))
+    m.grid(pelt.PELT.mat, G-Z*.011, uv, np.clip(T*.4, 0, 1), True, flip=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] > 0))
     for k in range(520 if weave.NEAR[0] else 0):          # hair that stands over its edge
         i = R.randrange(n)
         t = R.random()

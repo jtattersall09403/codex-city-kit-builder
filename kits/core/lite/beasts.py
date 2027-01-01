@@ -212,13 +212,14 @@ def lace(m, A, B, N, stock, r=.010, row='rope', zigzag=True, high=None, col=.7, 
             stitch(B[i], A[i+1], N[i], high*g.uniform(.7, 1.))
 
 
-def pelt(m, surface, corners, out, stock, row='scraped', pins=(5, 5, 5, 5), sag=.05, pull=.05, fold=.020, thick=.014, cell=.06, col=1., tone=None, seed=0, back=None, hem=True, eyes=True, down=None, span=(.03, .97), fans=()):
+def pelt(m, surface, corners, out, stock, row='scraped', pins=(5, 5, 5, 5), sag=.05, pull=.05, fold=.020, thick=.014, cell=.06, col=1., tone=None, seed=0, back=None, hem=True, eyes=True, down=None, span=(.03, .97), fans=(), calm=0.):
     """One skin made fast at its edge and hanging of its own weight: between two holes the edge draws back in a bow, folds run from each hole into the skin, the middle bellies, and the
     edge is a cut edge with its thickness showing.
 
     surface(a, b): a point; corners: four (a, b) in order round it; pins: how many holes on each side, corner 0 to 1 first; out: which way the seen face looks, a vector or a function
     of a point. sag, pull, fold, thick: metres. tone(P): a colour for each point. down: which way it bellies, else inward. pull may be four, one a side. hem: the edge rolls up a little. span: how much of the row's height it may show (a cloth's
     row ends in its fringe). fans: gathers, each (u, t, the way it runs in radians across the skin, how high): long folds that spread from where it was hauled tight.
+    calm: metres in from its edge over which every fold dies out, so that two skins that share an edge lie close along it.
     Gives for each of the four sides its holes [n, 3], and for each hole the way out [n, 3]: hand them to `lace`."""
     g = np.random.default_rng(abs(int(seed)))
     K = np.asarray(corners, float)
@@ -269,6 +270,9 @@ def pelt(m, surface, corners, out, stock, row='scraped', pins=(5, 5, 5, 5), sag=
         dx, dy = (U-a)*w, (T-b)*h
         r, th = np.hypot(dx, dy), (np.arctan2(dy, dx)-way+np.pi) % (2*np.pi)-np.pi
         z += tall*np.cos(th*13+1.1*np.sin(r*4+a+b)+g.uniform(0, 6))*np.exp(-(r/(.62*min(w, h)+.10))**2)*np.exp(-(th/1.0)**4)*(1-np.exp(-(r/.16)**2))
+    if calm:
+        q = np.clip(np.min([T*h, (1-U)*w, (1-T)*h, U*w], axis=0)/calm, 0, 1)
+        z = z*q*q*(3-2*q)
     belly = sag*(16*U*(1-U)*T*(1-T))**.7
     P = P+N*z[..., None]+(N*-belly[..., None] if down is None else np.asarray(down, float)*belly[..., None])+N*thick
     N = normals(P)

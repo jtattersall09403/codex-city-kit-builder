@@ -572,7 +572,22 @@
    "what": "SkullRoom: a beaten people's shield 5"
   },
   {
-   "id": "stilt-reed/82161d2d6b151b7e",
+   "id": "stilt-reed/42973414f2c975fd",
+   "mesh": "ARGSrdDSkullRoomTrophyCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.05,
+    0.0,
+    1.92
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SkullRoom",
+   "what": "SkullRoom: what was too small for the bar 6"
+  },
+  {
+   "id": "stilt-reed/7c15dfb6bb50817d",
    "mesh": "ARGSrdDSkullRoomMatC",
    "type": "STAT",
    "slot": null,
@@ -584,7 +599,7 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: a mat under the table and the seat 6"
+   "what": "SkullRoom: a mat under the table and the seat 7"
   }
  ]
 }
