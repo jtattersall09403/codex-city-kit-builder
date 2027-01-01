@@ -4,30 +4,29 @@
   "idol-pit-11.jpg"
  ],
  "renders_sha": [
-  "8569e5e1d23ac7d687c4c979f0143d7e338f48fd78cc224cbfa8002e45f160ce",
-  "254059a708c189a3cfcd49d0c29fa5a5a8203fb0a087bb210fdd926bd4a13382"
+  "c17ce735ee8d3d6a1e917b86ecb6e99442d06a7e579516c53c5e613b0ed26d96",
+  "4ffecf12d35112b4d3435b68d156b1ac37221a9ddc9e34a0add0ea2d33fec778"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 82,
-   "says": "short in fullness and depth: few tools or hung food, bare walls and floor, one niche; the study crowds shelves, walls and corners"
+   "score": 89,
+   "says": "well built stone, timber and rock; floor and right wall thinly filled, loose chip rubble, mallet through sacks"
   },
   {
    "render": 2,
-   "score": 83,
-   "says": "short in fullness: large bare rock walls and a blank panel, a sparse left side; pillars, beams and stone are level"
+   "score": 90,
+   "says": "good depth and pillars; left wall and floor bare next to the study's heaped goods"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "plank ceiling and beams, curtain rail, string of coloured beads, capital of the pillar",
+   "shows": "beams, curtain on its rail, hung lines, stone capital",
    "wrong": [],
    "small": [
-    "the coloured pieces sit loose around their cord",
-    "the straw bundle on the line is a few thin rods"
+    "hung bunch is stiff straight rods"
    ]
   },
   {
@@ -63,10 +62,10 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "red curtain on rings beside a hung woven cloth",
+   "shows": "red curtain and sacking cloth",
    "wrong": [],
    "small": [
-    "the woven cloth is a flat rectangle on the wall"
+    "the curtain hangs as stiff even ridges"
    ]
   },
   {
@@ -81,30 +80,31 @@
   {
    "render": 1,
    "square": "B3",
-   "shows": "three stone shelves on corbels with bottles, cups and fruit; rope coils",
+   "shows": "three stone shelves with jars, cups and food",
    "wrong": [],
    "small": [
-    "stand-in: bottles, cups and fruit are plain smooth solids in rows"
+    "stand-in: wares are smooth plain shapes"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "rough wall with projecting dressed stones beside a pillar",
-   "wrong": [],
+   "shows": "rock wall, two mallets, sacks, stone blocks",
+   "wrong": [
+    "a mallet handle passes straight through the sacks"
+   ],
    "small": [
-    "the dressed stones stick out of the rough wall with no door or opening to belong to",
-    "a wide bare patch of wall"
+    "stone blocks at the corner look stuck on the rock"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "fallen stone chips by the curtain and pillar foot on flagstones",
-   "wrong": [],
-   "small": [
-    "the stone chips are a scatter of little identical boxes"
-   ]
+   "shows": "flagstones, rubble, curtain foot and pillar base",
+   "wrong": [
+    "the rubble is a scatter of small flat pale chips, like torn card"
+   ],
+   "small": []
   },
   {
    "render": 1,
@@ -118,17 +118,19 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "flagstone floor, mat and basket",
+   "shows": "flagstones, mat, basket",
    "wrong": [],
    "small": [
-    "stretch of bare floor"
+    "the mat is one repeated weave"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "stacked sacks and stool legs behind a pillar foot",
-   "wrong": [],
+   "shows": "sacks behind the pillar",
+   "wrong": [
+    "a mallet handle passes straight through the sacks"
+   ],
    "small": []
   },
   {
@@ -143,11 +145,9 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "stepped pillar capital under the ceiling",
+   "shows": "stone pillar capital and plank ceiling",
    "wrong": [],
-   "small": [
-    "the stone grain mirrors itself down the pillar corner"
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -170,57 +170,53 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "rough rock wall with a tool board, a pale sack and baskets",
+   "shows": "rock wall, tool board, jar and basket",
    "wrong": [],
    "small": [
-    "stand-in: the tool board shows tools as thin drawn outlines",
-    "the pale sack is a smooth unwoven shape"
+    "stand-in: the tool board shows only scratched outlines",
+    "this stretch of wall is bare"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "pillar shaft, hung towels and a chest",
+   "shows": "pillar shaft, cloths on a rail, chest",
    "wrong": [],
-   "small": [
-    "the stone grain mirrors itself down the pillar corner"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "pillar, curtain, bed on a ledge, lit niche",
-   "wrong": [
-    "the wall to the left of the pillar is a smooth flat grey panel that meets the rough rock in a straight edge, like an unfinished blank"
-   ],
-   "small": [
-    "stand-in: the bedding is flat pads"
-   ]
+   "shows": "far pillar, curtain, bed on its plinth, lit niche",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "stone shelves with bottles and a turtle figure, table behind",
+   "shows": "shelves with jars and a turtle, table behind",
    "wrong": [],
    "small": [
-    "stand-in: the bottles and pots are plain smooth solids"
+    "stand-in: wares are smooth plain shapes"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "floor with stone chips, sack and baskets",
-   "wrong": [],
-   "small": [
-    "the stone chips are little identical boxes"
-   ]
+   "shows": "floor, sack, basket, rubble",
+   "wrong": [
+    "the rubble is a scatter of small flat pale chips, like torn card"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "candle on a plank bench against the pillar foot",
+   "shows": "work bench with a candle, pillar base",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: the things on the bench are flat brown shapes"
+   ]
   },
   {
    "render": 2,
@@ -235,12 +231,12 @@
   {
    "render": 2,
    "square": "C4",
-   "shows": "low stool and basket tucked under the shelves, fruit above",
+   "shows": "mallets and a pick leaning on the shelves",
    "wrong": [],
    "small": [
-    "the stool crowds into the basket behind it"
+    "the leaning handles crowd through the shelf fronts"
    ]
   }
  ],
- "enough": "Two views from opposite sides cover the room's walls, both pillars, ceiling, shelves, table, bed corner, bench and floor."
+ "enough": "Two views from opposite ends show every wall, both pillars, the ceiling, floor, curtain bed, shelves, niches and bench large."
 }

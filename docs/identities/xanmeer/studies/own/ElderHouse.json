@@ -4,19 +4,19 @@
   "stair-street-14.jpg"
  ],
  "renders_sha": [
-  "b65c55bfc9f076889194becd052c37c61ebe4b5a7f1da166f8aafa7a1ce1c9c8",
-  "ab4d44ac7f82aadc752b89c348b653737b9d8e07b91b359fd03b0d6504c90f15"
+  "17ebb2c7255b7e436167ace5c87fb09e0290f17af87d0c2f4bf677a991bee011",
+  "ad3ae9f57e2428af92952f72211f58b58959aa627c827215a64352237204aab9"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 87,
-   "says": "walls, frieze, mask niche and hearth hold up; short in layered small goods on shelves, carved furniture and hung things, so less rich than an elder's house in the study"
+   "score": 88,
+   "says": "Masks niche, trough, hearth, frieze and walls are near the study; short in fullness at the end wall (fewer carved stones, plants and small pots), a plain plank chest, thin hangings overhead and no cloth on the niche sill"
   },
   {
    "render": 2,
-   "score": 82,
-   "says": "same build; long bare wall lengths, thin far end and empty floor"
+   "score": 80,
+   "says": "Shell and jars are rich, but the long walls have bare stretches, the far end is sparse dim clutter without figures or plants, and the bedding is smooth slabs"
   }
  ],
  "squares": [
@@ -60,36 +60,36 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "ashlar and niche jamb",
+   "shows": "ashlar wall and niche jamb",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "mask niche with candles, hanging, chair, jars",
+   "shows": "mask niche with lamp, small hanging, chair, jars, low table",
    "wrong": [],
    "small": [
-    "stand-in: chair is square sticks"
+    "stand-in: the chair is a plain slatted plank seat"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "stepped shelves, tub, fern planter, window, hanging",
+   "shows": "end wall with hanging, window, stone trough, fern planter, shelves, table",
    "wrong": [],
    "small": [
-    "the white knobbed pieces on the step shelf read as bones or nothing known",
-    "window is a flat checker of pale squares"
+    "window jambs lean so the opening is a trapezoid"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "jars and basket, right wall, window edge",
+   "shows": "window wall seen edge-on with hanging, jars",
    "wrong": [],
    "small": [
-    "stand-in: the hanging by the window is a flat sheet"
+    "hanging lies across the window surround",
+    "long stretch of side wall with nothing on it"
    ]
   },
   {
@@ -104,20 +104,19 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "hearth, bench, mat",
+   "shows": "chest, chair legs, hearth stones and fire pot, mat",
    "wrong": [],
    "small": [
-    "a tall pointed stone stands in the hearth kerb in front of the fire like a grave marker",
-    "stand-in: bench is square sticks"
+    "hearth stones are plain bevelled blocks"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "hearth kerb, mats, bed end",
+   "shows": "hearth stones, rush mats, bed end",
    "wrong": [],
    "small": [
-    "hearth kerb is loose smooth bevelled bricks"
+    "mats are hard flat rectangles"
    ]
   },
   {
@@ -171,17 +170,19 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "hanging, doorway, baskets, red jar",
+   "shows": "large hanging, doorway with door, baskets",
    "wrong": [],
-   "small": []
+   "small": [
+    "stretch of wall between hanging and doorway is bare"
+   ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "far end: shelf with candles, low bed, stool frames, jar",
+   "shows": "far end with shelf of lamps, bed, table, chairs, big jar",
    "wrong": [],
    "small": [
-    "far end is sparse and dim, a thin shelf of small pots over a bare bed"
+    "far end is a jumble: the table stands hard against the bed plinth and chair frames overlap them"
    ]
   },
   {
@@ -228,5 +229,5 @@
    ]
   }
  ],
- "enough": "Two views from opposite ends show all four walls, niche, hearth, beds, shelves, window wall and ceiling of the one room large."
+ "enough": "Two views from opposite ends of the house show all four walls, ceiling, hearth, mask niche, trough, beds and shelves large."
 }

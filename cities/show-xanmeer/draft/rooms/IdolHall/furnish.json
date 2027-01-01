@@ -51,8 +51,8 @@
    },
    "why": "sap for the gods",
    "pose": [
-    1.832,
-    0.491,
+    5.753,
+    0.451,
     0.0,
     3.1416
    ],
@@ -111,24 +111,6 @@
     1.5708
    ],
    "form": "ArgoniaOwn.esp:0F70BF"
-  },
-  {
-   "id": "rope",
-   "piece": "small wide basket",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.3
-   },
-   "why": "to lower the faces",
-   "pose": [
-    12.539,
-    2.058,
-    0.0,
-    4.7124
-   ],
-   "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
    "id": "crate-goods",
@@ -226,7 +208,7 @@
    },
    "why": "a face is in it already",
    "pose": [
-    8.227,
+    8.228,
     0.268,
     0.0,
     3.1416
@@ -244,7 +226,7 @@
    },
    "why": "their lantern stands on it at night",
    "pose": [
-    4.452,
+    4.149,
     0.272,
     0.0,
     3.1416
@@ -262,30 +244,12 @@
    },
    "why": "bread and wedges",
    "pose": [
-    12.462,
-    0.988,
+    12.465,
+    0.714,
     0.0,
     4.7124
    ],
    "form": "ware:TiedSack"
-  },
-  {
-   "id": "chips",
-   "piece": "heap of offcuts",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.74
-   },
-   "why": "pieces of a face that split",
-   "pose": [
-    3.507,
-    0.291,
-    0.0,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70D7"
   }
  ],
  "left_free": [

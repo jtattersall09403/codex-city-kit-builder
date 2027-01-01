@@ -41,7 +41,7 @@ def star_table(w=3.0, h=.34, basins=8, seed=1):
         for i in range(n): j = (i+1) % n; m.quad(SLAB, o[j], o[i], low[i], low[j], None, .55) if np.cross(np.subtract(o[i], o[j]), np.subtract(low[i], o[j]))[:2] @ (c[:2]-np.array(o[i][:2])) > 0 else m.quad(SLAB, o[i], o[j], low[j], low[i], None, .55)
         m.poly(SLAB, low, None, .62)
     for i, b in enumerate(a):                      # inlaid bronze lines from the middle to each basin, and the ring they stand on
-        A = rot(b); m.quad('XanMetal', *[A @ np.array(p) for p in ((e*1.45, -.022, top+.004), (r-q-.02, -.022, top+.004), (r-q-.02, .022, top+.004), (e*1.45, .022, top+.004))], [(0, .27), (.8, .27), (.8, .30), (0, .30)], .42); c = a[(i+1) % basins]; P = [(k*math.cos(t), k*math.sin(t), top+.004) for k, t in ((r-.02, b+q/r+.03), (r+.02, b+q/r+.03), (r+.02, c-q/r-.03 if c > b else c+math.tau-q/r-.03), (r-.02, c-q/r-.03 if c > b else c+math.tau-q/r-.03))]; m.quad('XanMetal', *P, [(0, .27), (0, .30), (.5, .30), (.5, .27)], 1.)
+        A = rot(b); m.quad(SLAB, *[A @ np.array(p) for p in ((e*1.45, -.022, top+.004), (r-q-.02, -.022, top+.004), (r-q-.02, .022, top+.004), (e*1.45, .022, top+.004))], [(0, .27), (.8, .27), (.8, .30), (0, .30)], .34); c = a[(i+1) % basins]; P = [(k*math.cos(t), k*math.sin(t), top+.004) for k, t in ((r-.02, b+q/r+.03), (r+.02, b+q/r+.03), (r+.02, c-q/r-.03 if c > b else c+math.tau-q/r-.03), (r-.02, c-q/r-.03 if c > b else c+math.tau-q/r-.03))]; m.quad(SLAB, *P, [(0, .27), (0, .30), (.5, .30), (.5, .27)], 1.)
     m.solid((0, 0, h/2), (w, w, h)); m.top = top; return weather(m, damp=.1, green=.05)
 
 
@@ -121,7 +121,8 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
         craft.lashing(m, end-(0, 0, .01), (0, 0, 1), .05, .05, 3, .013, look.REED)
     if load == 'net':
         c = end-(0, 0, .78); a = np.linspace(0, math.tau, 14)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
-        for i, (x, y, z, s) in enumerate(((-.16, -.12, -.44, .5), (.18, .12, -.42, .46), (.02, -.02, -.10, .52), (-.18, .16, -.16, .40), (.20, -.17, -.14, .42), (.0, .05, .16, .40))): block(m, c+(x, y, z), (s, s*.72, s*.62), rot(i*1.1, .12), .09, '', 'XanFibre' if False else 'XanWood', .85, R)
+        for i, (x, y, z, s) in enumerate(((-.17, -.12, -.44, .46), (.18, .12, -.42, .44), (.02, -.04, -.14, .46), (-.16, .17, -.16, .40), (.20, -.16, -.16, .40), (.0, .05, .12, .40))):      # full sacks, each tied at its neck
+            q_ = Mesh(); q_.lathe('XanWeave', (0, 0, 0), [(.02, 0), (s*.34, .01), (s*.50, s*.16), (s*.52, s*.36), (s*.42, s*.58), (s*.20, s*.72), (s*.09, s*.78), (s*.15, s*.88), (.02, s*.86)], 10, [.5, .62, .8, .92, 1., .9, .6, .9, .6], wraps=1); A_ = rot(i*1.1, .35*(-1)**i, .3*(i % 3-1)); [m._put(k_, P_ @ A_.T+c+(x, y, z), U_, C_*np.array((1.25, 1.08, .80)), N_ @ A_.T) for k_, v_ in q_.parts.items() for P_, U_, C_, N_ in v_]
         rad = lambda z: .50*math.sqrt(max(0, 1-((z+.06)/.62)**2))+.03
         for t in a: [craft.rope(m, [c+(rad(z)*math.cos(t+g*(z+.6)*1.1), rad(z)*math.sin(t+g*(z+.6)*1.1), z) for z in np.linspace(-.62, .44, 7)]+[end], .011, look.REED, sides=4, tail=False) for g in (-1, 1)]
         for z in np.linspace(-.42, .30, 4):          # a knot where two cords cross
@@ -166,9 +167,9 @@ def rubble(w=3.4, d=2.4, h=.55, n=190, seed=1):
     for i in range(n):
         a, k = R.uniform(0, math.tau), R.random()**.6*.97; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .07+.42*R.random()**3.2*(1.1-.5*k)
         if s < .17: lump(m, np.array((x, y, z(x, y)+s*.15)), (s*R.uniform(.5, .8), s*R.uniform(.4, .6), s*.36), SLAB, None, G_, R.uniform(.55, 1.), 6); continue
-        broken(m, (x, y, z(x, y)-s*.16), (s*R.uniform(.9, 1.7), s*R.uniform(.7, 1.1), s*R.uniform(.45, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), R, SLAB if R.random() < .75 else 'XanRock', R.uniform(.68, 1.08), snaps=R.randint(1, 3))
+        broken(m, (x, y, z(x, y)-s*.16), (s*R.uniform(.9, 1.7), s*R.uniform(.7, 1.1), s*R.uniform(.45, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), R, SLAB, R.uniform(.68, 1.08), snaps=R.randint(1, 3))
     for i in range(int(w*d*7)):                                # the small stuff, sharp and of every size, over all of it and out past its edge
-        a, k = R.uniform(0, math.tau), R.random()**.5*1.06; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = R.uniform(.03, .11); block(m, (x, y, max(z(x, y), 0)-s*.2), (s*R.uniform(.8, 1.9), s*R.uniform(.6, 1.1), s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), s*.16, 'kd', SLAB if R.random() < .5 else 'XanRock', R.uniform(.5, 1.05), None, .0)
+        a, k = R.uniform(0, math.tau), R.random()**.5*1.06; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = R.uniform(.03, .11); block(m, (x, y, max(z(x, y), 0)-s*.2), (s*R.uniform(.8, 1.9), s*R.uniform(.6, 1.1), s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), s*.16, 'kd', SLAB, R.uniform(.6, 1.05), None, .0)
     hull(m, [(x*w/2, y*d/2, 0) for x in (-.8, .8) for y in (-.8, .8)]+[(x*w/2, y*d/2, h*.62) for x in (-.35, .35) for y in (-.35, .35)]); return weather(m, damp=.4, green=.06)
 
 
@@ -179,12 +180,14 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
     for i in range(6): y = L*.44-i*L*.155; craft.member(m, (-w/2, y, .16), (w/2, y, .16), .15, .05, look.WOOD, f'board{i % 4}', seed=i)
     craft.member(m, (-w/2, -L*.50, .27), (w/2, -L*.50, .27), .07, .07, look.WOOD, 'beam0'); m.solid((0, 0, .1), (w, L, .2))
     if load:
-        q = block(m, (.01, .04, .28), (.66, 1.04, .38), rot(.03), .035, '', R=R, rough=.14, tone=.92); hull(m, q); hull(m, broken(m, (-.02, .0, .655), (.62, .84, .30), rot(-.05), R, tone=1.02, worn=.07, snaps=2)); v0, v1, tall = look.BAND['glyph']
+        q = block(m, (.01, .04, .28), (.66, 1.04, .38), rot(.03), .035, '', R=R, rough=.14, tone=.92); hull(m, q); pts_ = [np.asarray(q)]; pts_.append(broken(m, (-.02, .0, .655), (.62, .84, .30), rot(-.05), R, tone=1.02, worn=.07, snaps=2)); hull(m, pts_[1]); v0, v1, tall = look.BAND['glyph']
         for g in (-1, 1): k = tall/.26/4; m.quad('XanTrim', *[(.01+g*.338, .04-g*(-y_)*.44, z_) for y_, z_ in ((-1, .35), (1, .35), (1, .61), (-1, .61))], [(.1, v0), (.1+.88*k, v0), (.1+.88*k, v1), (.1, v1)], .95)
         k = tall/.24/4; m.quad('XanTrim', (-.27, -.487, .36), (.29, -.487, .36), (.29, -.487, .60), (-.27, -.487, .60), [(.4, v0), (.4+.56*k, v0), (.4+.56*k, v1), (.4, v1)], .95)
         from lite import cover
         X, Y = np.meshgrid(np.linspace(-.47, .47, 7), np.linspace(.70, -.66, 9)); Z = .215+.035*np.random.default_rng(seed).random(X.shape)-.16*np.clip(np.abs(X)-.40, 0, 1)*3; cover.mat_over(m, np.swapaxes(np.stack([X, Y, Z], -1), 0, 1)[::-1], look.REED, 0., .09, True, .03, .9, (0, 0, 1), seed)      # the reed mat it is bedded on
-        for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.43, y, .17), (-.342, y, .315), (-.338, y, .645), (-.322, y, .675), (-.328, y, .915), (-.300, y, .948), (.255, y, .948), (.284, y, .915), (.292, y, .675), (.348, y, .645), (.358, y, .315), (.43, y, .17)], .12), .017, look.REED, tail=False)
+        from scipy.spatial import ConvexHull
+        for y in (-.28, .02, .28):                              # each rope drawn taut over both stones, as it must lie
+            pp = np.concatenate(pts_)[:, [0, 2]]; H_ = pp[ConvexHull(pp).vertices]; c_ = H_.mean(0); H_ = c_+(H_-c_)*(1+.018/np.linalg.norm(H_-c_, axis=1))[:, None]; H_ = H_[H_[:, 1] > .33]; H_ = H_[np.argsort(-np.arctan2(H_[:, 1]-.25, H_[:, 0]))]; path = [(-.42, y, .17), *[(x_, y, z_) for x_, z_ in H_], (.42, y, .17)]; craft.rope(m, craft.smooth_path(path, .14), .016, look.REED, tail=False)
     return m
 
 

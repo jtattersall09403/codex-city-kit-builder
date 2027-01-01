@@ -706,6 +706,25 @@
     3.1416
    ],
    "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "ropes-n",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.84,
+    "height": 1.9
+   },
+   "why": "the long rope, when it is not at the crane",
+   "pose": [
+    8.868,
+    4.496,
+    1.699,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
   }
  ],
  "left_free": [

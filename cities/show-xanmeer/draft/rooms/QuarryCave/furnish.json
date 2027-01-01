@@ -135,24 +135,6 @@
    "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
-   "id": "sack",
-   "piece": "sack",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.84
-   },
-   "why": "meal",
-   "pose": [
-    8.701,
-    1.093,
-    0.0,
-    4.7124
-   ],
-   "form": "Skyrim.esm:10E886"
-  },
-  {
    "id": "niche-1-goods",
    "role": "goods",
    "put": {
@@ -194,8 +176,8 @@
    },
    "why": "what he takes off at night",
    "pose": [
-    8.986,
-    1.715,
+    8.975,
+    0.849,
     0.0,
     4.7124
    ],

@@ -302,24 +302,6 @@
    "form": "ArgoniaOwn.esp:0F70D5"
   },
   {
-   "id": "coil-b",
-   "piece": "small wide basket",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:B",
-    "along": 0.96
-   },
-   "why": "for the shaft",
-   "pose": [
-    0.544,
-    0.267,
-    -3.95,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70F7"
-  },
-  {
    "id": "net-a",
    "piece": "net and snare rail",
    "role": "dressing",

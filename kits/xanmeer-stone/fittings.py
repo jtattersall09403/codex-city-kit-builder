@@ -46,13 +46,19 @@ def counter(L=2.4, d=.62, h=.94, who='sleeper', seed=1):
     block(m, (0, .08, .40), (L-.46, d-.30, .07), None, .015, '', R=R, tone=.8); m.solid((0, 0, h-.06), (L, d, .12)); m.solid((0, -d/2+.12, (h-.12)/2), (L-.04, .30, h-.12)); m.solid((0, .08, .435), (L-.46, d-.3, .07)); m.top = h; return weather(m, damp=.2, green=0)
 
 
-def hearth(w=1.35, seed=1, uprights=False):
-    """A square hearth of field stones set on edge, blackened within, a bank of ash, and two flat stones to stand a pot's feet on."""
+def hearth(w=1.35, seed=1, uprights=False, high=False):
+    """A square hearth of field stones set on edge, blackened within, a bank of ash, and two flat stones to stand a pot's feet on. high: its ring is laid up in three courses, as where many are cooked for."""
     m = Mesh(); R = random.Random(f'hearth{w}{seed}'); s = .24
     for i in range(4):
         A = rot(i*math.pi/2); q = cuts(R, w-s, .46, .20)
         for a, b in zip(q, q[1:]): block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2+R.uniform(-.015, .015), -.03)), (b-a-.012, s*R.uniform(.85, 1.02), .155*R.uniform(.90, 1.0)), A @ rot(R.uniform(-.05, .05), R.uniform(-.02, .02), R.uniform(-.02, .02)), .026, 'd', R=R, rough=.20, tone=np.array([.86, .80, .74])*R.uniform(.8, 1.))
         m.solid(A @ np.array((0, -w/2+s/2, .07)), (w, s, .14), i*math.pi/2)
+    if high:
+        for c_ in (1, 2):
+            for i in range(4):
+                if i == 0 and c_ == 2: continue                # lower in front, where one feeds it
+                A = rot(i*math.pi/2); q = cuts(R, w-s+.10, .34, .25)
+                for a, b in zip(q, q[1:]): block(m, A @ np.array(((a+b)/2-w/2-.05, -w/2+s/2+R.uniform(-.02, .02), .115*c_)), (b-a-.010, s*R.uniform(.85, 1.02), .13*R.uniform(.9, 1.05)), A @ rot(R.uniform(-.06, .06), R.uniform(-.03, .03)), .030, '', R=R, rough=.24, tone=np.array([.80, .74, .68])*R.uniform(.75, 1.))
     for g in (-1, 1): block(m, (g*(w/2-s*.45), g*.05, .055), (s*1.0, .34, .09), rot(g*.12, .05*g), .04, 'd', R=R, rough=.25, tone=np.array([.62, .56, .52]))
     from lite import hearth as fire_
     r = w/2-s+.03; n_ = 7; X, Y = np.meshgrid(np.linspace(-r, r, n_), np.linspace(-r, r, n_)); m.grid('XanRock', np.stack([X, Y, .012+.010*np.random.default_rng(seed).random(X.shape)], -1), np.stack([X, Y], -1), .16)      # the bed under the ash, black
@@ -101,6 +107,19 @@ def workpiece(L=.78, seed=1):
     craft.member(m, (-.34*L, y-.20, z_+.045), (-.10*L, y-.13, z_+.035), .034, .030, W, 'beam0', seed=seed, col=1.); block(m, (-.37*L, y-.21, z_), (.11, .19, .10), rot(.28), .014, '', 'XanWood', .8, R)      # a mallet
     for i, (x, l, a) in enumerate(((.08, .24, .5), (.18, .20, .35), (.30, .26, .75))): c, s_ = math.cos(a), math.sin(a); craft.member(m, (x*L, y-.20, z_+.018), (x*L+c*.10, y-.20+s_*.10, z_+.018), .026, .026, W, 'beam1', seed=seed+i, col=1.1); _iron(m, (x*L+c*.10, y-.20+s_*.10, z_+.016), (x*L+c*l, y-.20+s_*l, z_+.012), .018, .012, .026 if i % 2 else .010)
     m.solid((0, 0, .45), (.80, 1.0, .90)); m.solid((0, y-.16, .1), (.98*L, .30, .20)); return m
+
+
+def carvers_bench(L=.62, seed=1):
+    """The carver's work: a head half out of its block on a bench of one slab, waist low, with chips on it and heaped under it. Its front is -y; the strip before the head (.44 high) is kept for his tools."""
+    import carved
+    m = Mesh(); R = random.Random(f'carve{L}{seed}'); top = .44
+    for g in (-1, 1): block(m, (g*.44, .02, 0), (.24, .66, top-.13), None, .035, 'du', R=R, rough=.16, tone=.9)
+    block(m, (0, 0, top-.14), (1.30, .96, .14), None, .032, '', R=R, rough=.10, tone=1.02); carved.laid(m, 'half', L, (.02, .14+L*.42, top+.105*L))
+    for i in range(44):
+        on = i < 18; x, y = (R.uniform(-.58, .58), R.uniform(-.44, .38)) if on else (R.gauss(0, .46), R.gauss(-.10, .42)); s = (.012+.035*R.random()**2.5) if on else .018+.07*R.random()**2.4
+        if on and abs(x) < .34 and y > -.18: continue
+        block(m, (x, y, top-.002 if on else -.004), (s*R.uniform(1., 1.9), s, s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.2, .2)), s*.16, 'd', R=R, rough=.45, tone=R.uniform(1.05, 1.3))
+    m.solid((0, 0, top/2), (1.30, .96, top)); m.solid((0, .10, top+.22), (.62, .62, .44)); return m
 
 
 def low_table(L=1.3, w=.62, h=.42, seed=1):
@@ -224,15 +243,15 @@ def lamp_hook(L=.36, seed=1):
 
 
 def leaning(n=3, seed=1, what=('maul', 'pick', 'bar', 'hammer')):
-    """Long-handled tools stood against a wall at y 0, heads up, as they are put down at night."""
+    """Long-handled tools stood against a wall at y 0, each on its iron head, its haft against the stone, as they are put down at night."""
     m = Mesh(); R = random.Random(f'leaning{n}{seed}'); W = look.WOOD
     for i in range(n):
-        k = what[(i+seed) % len(what)]; x = (i-(n-1)/2)*.24+R.uniform(-.03, .03); h = R.uniform(.92, 1.18); a = np.array((x+R.uniform(-.08, .08), -.36+R.uniform(-.05, .05), .01)); b = np.array((x, -.055, h)); u = (b-a)/np.linalg.norm(b-a)
-        if k == 'bar': _iron(m, tuple(a), tuple(b), .030, .030, .018); continue
-        craft.member(m, tuple(a), tuple(b), .038, .032, W, 'beam0', seed=seed*5+i, col=R.uniform(.85, 1.05), up=(0, 1, 0)); c = b-u*.07
+        k = what[(i+seed) % len(what)]; x = (i-(n-1)/2)*.27+R.uniform(-.03, .03); h = R.uniform(.88, 1.12); a = np.array((x+R.uniform(-.05, .05), -.30+R.uniform(-.04, .04), .05)); b = np.array((x+R.uniform(-.07, .07), -.030, h))
+        if k == 'bar': _iron(m, tuple(a-(0, 0, .04)), tuple(b), .032, .032, .018); continue
+        craft.bent(m, [tuple(a), tuple((a+b)/2+(R.uniform(-.012, .012), .004, 0)), tuple(b)], .036, .030, W, 'beam0', col=R.uniform(.85, 1.05)); y = R.uniform(-.25, .25)
         if k == 'pick':
-            for g in (-1, 1): _iron(m, tuple(c+(g*.02, 0, 0)), tuple(c+(g*.17, 0, -.015)), .050, .040, .040); _iron(m, tuple(c+(g*.17, 0, -.015)), tuple(c+(g*.32, 0, -.075)), .040, .034, .008)
-        else: w_, h_ = (.26, .12) if k == 'maul' else (.18, .08); block(m, tuple(c-(0, 0, h_/2)), (w_, .10 if k == 'maul' else .07, h_), rot(R.uniform(-.1, .1)), .014, '', 'XanMetal', .72, R)
+            for g in (-1, 1): d = np.array((math.cos(y), math.sin(y), 0))*g; _iron(m, tuple(a+d*.02+(0, 0, .03)), tuple(a+d*.18+(0, 0, .015)), .048, .042, .036); _iron(m, tuple(a+d*.18+(0, 0, .015)), tuple(a+d*.33-(0, 0, .035)), .036, .032, .008)
+        else: w_, h_ = (.25, .11) if k == 'maul' else (.17, .075); block(m, (a[0], a[1], .004), (w_, h_, h_), rot(y), .016, '', 'XanMetal', .80, R); block(m, (a[0], a[1], h_-.002), (.050, .044, .020), rot(y), .006, '', 'XanWood', .8, R)
     m.solid((0, -.2, .5), (n*.24, .34, 1.0)); return m
 
 
@@ -305,4 +324,4 @@ def shutter(w=.66, h=.9, open_=1.9, seed=1):
     return m
 
 
-PIECES = {f.__name__: f for f in (leaning, stock, garments, drawn_curtain, board, reed_mat, bale, hung_tools, boarded, shutter, firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch, low_table, drying_line)}
+PIECES = {f.__name__: f for f in (carvers_bench, leaning, stock, garments, drawn_curtain, board, reed_mat, bale, hung_tools, boarded, shutter, firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch, low_table, drying_line)}

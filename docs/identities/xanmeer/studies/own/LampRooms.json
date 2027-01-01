@@ -6,162 +6,164 @@
   "crocodile-light-8.jpg"
  ],
  "renders_sha": [
-  "ade095747281067c0747e9f8127a387632ccce6d431e53b68baf80c187f317ec",
-  "1d2e94686f0fe78a73c704a6129a0c659d0bbbc1c6109856a5d5f69126831e84",
-  "3db0244e69aea92cc73fc62eaf59456a26f6a96d16b574e22fe32590a1b5b357",
-  "7894b8e118490f2d976266f352301baeff8e69582c3f2e7489403e8331dbfdfe"
+  "515c51de7fb913768f3acec5e380828171e8728266abcda48a42c5e4aed9f710",
+  "08082323d4bbc671fa25e06c97442ae57a3443089c1c8ed9464ed1f0b7c25a34",
+  "3079493f3aa0cd6bcadf1e77357bcdd858832541c91ed98023f48d40513a75bb",
+  "04ac76a63d89c9a453317cb89d71d981eefa1bed73c3f731f930e0bd78e67954"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "near level: full and built in depth; left bare are stretches of the side walls, and the bench and floor carry less small clutter"
+   "score": 91,
+   "says": "full and well built; short by the lumpy hoist load and the bare dark back wall"
   },
   {
    "render": 2,
-   "score": 82,
-   "says": "short in fullness: wide bare floor and walls, a ceiling of a few flat sheets with ruled seams, few goods"
+   "score": 87,
+   "says": "ceiling is huge plain slabs and the floor and right wall are thinly dressed"
   },
   {
    "render": 3,
    "score": 80,
-   "says": "short: fallen blocks are plain faceted boxes, crate leaves are flat triangles, the floor is mostly bare"
+   "says": "mostly bare floor and walls, fallen stones are plain boxes, stair treads thin plates"
   },
   {
    "render": 4,
-   "score": 90,
-   "says": "near level: deep ceiling, carved slab, jars and stair; walls under the stair are bare"
+   "score": 84,
+   "says": "walls and ceiling repeat the same block and band, stair treads thin, little dressing"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "stone ceiling beams, painted symbol frieze and ashlar corner",
+   "shows": "stone beams, glyph frieze, ashlar wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "hoist net with a timber load, hanging lantern, frieze and gourd line",
-   "wrong": [],
+   "shows": "stone beam, frieze, hoist net with its load, lantern, hung line",
+   "wrong": [
+    "the load in the hoist net is a few faceted wood-grain lumps that read as no known thing"
+   ],
    "small": [
-    "the gourd line runs across the foot of the hanging lantern",
-    "the load in the net is a lump of faceted wooden blocks"
+    "the lantern's hanger is lost behind the net"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "lashed hoist beam, ceiling slabs and frieze",
-   "wrong": [],
-   "small": []
+   "shows": "timber hoist beam with lashing, net, stone beams, frieze",
+   "wrong": [
+    "the load in the hoist net is a few faceted wood-grain lumps that read as no known thing"
+   ],
+   "small": [
+    "the beam is a faceted log"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "painted frieze over big ashlar blocks",
+   "shows": "glyph frieze and big wall blocks",
    "wrong": [],
    "small": [
-    "frieze symbols are flat stamped tiles with little depth"
+    "tile grid lines run through the carved glyphs"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "stepped stone stair in the corner beside a grain barrel",
+   "shows": "stepped stone stair side, barrel, rope coils",
    "wrong": [],
-   "small": [
-    "stair blocks are bare square steps"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "lit wall niche, table with wares, stool, barrels, mat and map board",
+   "shows": "niche, laid table, stool, barrels, mat",
    "wrong": [],
    "small": [
-    "stand-in: the table wares are smooth plain shapes"
+    "stand-in: table wares are smooth plain shapes"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "bales and sacks against a stone bench, two barrels in the corner",
+   "shows": "barrels, bales, sacks, stone ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "bare ashlar wall behind the fire bowl",
+   "shows": "wall blocks and the fire bowl",
    "wrong": [],
    "small": [
-    "a wide stretch of wall with nothing hung or stood on it"
+    "stand-in: the flame is a flat white shape"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "grain crates and woven bales along the left wall",
+   "shows": "crates of grain and woven bales",
    "wrong": [],
    "small": [
-    "the nearest woven bales are square cushion shapes with one repeated weave"
+    "the grain is a smooth domed top with a printed texture"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "open floor hatch with a stone kerb, looking down to the room below",
+   "shows": "mat and the shaft curb with the room below",
    "wrong": [],
    "small": [
-    "a pale post with a small block on top stands up in the hatch and reads as no known thing",
-    "reed mat lies flat as a printed sheet"
+    "a post below ends in a small loose-looking block"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "hatch kerb, stacked sacks and a chain below",
+   "shows": "shaft curb, chain, sacks",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "stone fire bowl on a carved pedestal",
+   "shows": "fire bowl on a carved pedestal",
    "wrong": [],
    "small": [
-    "the dark slab under the bowl sits askew and reads as a loose piece pushed into it",
-    "the bowl and pedestal crowd into the stone bench behind"
+    "the bowl rests on a thin cross-piece beside a second bare post"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "upper room ceiling, painted frieze, niche lintel",
-   "wrong": [
-    "the ceiling is a few huge flat panels with thin ruled black seams, a smooth sheet next to the built ceilings below"
-   ],
-   "small": []
+   "shows": "painted frieze, flat ceiling, niche lintel",
+   "wrong": [],
+   "small": [
+    "ceiling is a few huge smooth slabs with ruled black seams",
+    "tile grid lines cut the painted frieze"
+   ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "ceiling, frieze, hoist tripod leg",
-   "wrong": [
-    "the same flat sheet ceiling with a ruled black line across it"
-   ],
-   "small": []
+   "shows": "ceiling, frieze, hoist leg",
+   "wrong": [],
+   "small": [
+    "ceiling is huge smooth slabs"
+   ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "head of the timber tripod with its block, ropes, frieze",
+   "shows": "head of the timber tripod, pulley lashing, frieze",
    "wrong": [],
    "small": [
-    "tripod block is a plain bundle of sticks"
+    "the pulley block is a plain lashed bundle"
    ]
   },
   {
@@ -174,98 +176,97 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "niche with a candle, stool and fire bowl",
+   "shows": "niche with candle, stool, fire bowl",
+   "wrong": [],
+   "small": [
+    "stand-in: candle and stool are plain"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "niche, fire bowl, patterned jars, hoist leg",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
-   "square": "B2",
-   "shows": "niche, patterned jars, pale jug and a tripod leg",
-   "wrong": [],
-   "small": [
-    "the pale jug is smooth and unpatterned beside the painted jars"
-   ]
-  },
-  {
-   "render": 2,
    "square": "B3",
-   "shows": "tripod legs and ropes, planters of greens, sacks and a niche",
+   "shows": "tripod legs, ropes, crates, sacks",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "dark ashlar wall over a stone bench with sacks and a bale",
+   "shows": "dark ashlar wall, ledge, bales",
    "wrong": [],
    "small": [
-    "a large bare wall"
+    "this stretch of wall is bare"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "woven reed mat, stone floor and a wooden chest",
+   "shows": "mat, chest, flagstones",
    "wrong": [],
    "small": [
-    "stand-in: the chest handle is a thin bent dark strap"
+    "stand-in: the chest handle is a thin bent bar"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "hatch kerb with hung cloths seen below and a tripod foot",
+   "shows": "shaft curb, tripod foot, mat",
    "wrong": [],
-   "small": [
-    "the cloths below hang as flat stiff strips"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "hoist rope and net in the hatch, candle niche below",
+   "shows": "shaft with rope and net, cloths seen below",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "stacked woven bales on the stone floor",
+   "shows": "stacked woven bales",
    "wrong": [],
    "small": [
-    "every bale wears the same large weave at the same scale"
+    "every bale carries the same weave at the same scale"
    ]
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "ceiling beams and stepped frieze",
+   "shows": "beams, step-pattern frieze, wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "chain to a wall bracket, stair, carved slab edge",
+   "shows": "stair, chain, edge of the hung slab",
    "wrong": [],
    "small": [
-    "chain ends in a plain square plate"
+    "stair treads are thin bare plates",
+    "the chain runs down across the stair to nothing clear"
    ]
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "carved crocodile slab hung on chains beside a hanging lantern",
+   "shows": "carved hung slab, chain blocks, lantern",
    "wrong": [],
    "small": [
-    "each chain ends in a plain square block on the slab"
+    "the chain weights are plain cubes"
    ]
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "beams and stepped frieze over ashlar",
+   "shows": "beams, frieze, wall",
    "wrong": [],
    "small": []
   },
@@ -281,125 +282,123 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "stair side wall, patterned jars",
+   "shows": "stair against the wall, jars",
    "wrong": [
-    "the stair treads are thin slabs jutting from the wall with flat dark undersides and no bearing, like cut card steps"
+    "stair treads are thin flat-bottomed slabs stuck on the wall"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "two tall painted jars, a small basket and a fire bowl",
+   "shows": "great patterned jars, basket, fire bowl, mat",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "wall niche with a bottle and two small pots above grain barrels",
+   "shows": "niche with bottle and pots, grain barrels",
    "wrong": [],
    "small": [
-    "stand-in: the bottle and pots are plain smooth shapes"
+    "the niche holds only three small things"
    ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "stair foot and floor flags",
+   "shows": "floor slabs and the stair foot",
    "wrong": [],
-   "small": []
+   "small": [
+    "joints are very wide black cracks"
+   ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "fallen stone blocks and chips on the floor",
+   "shows": "fallen stones and chips on the floor",
    "wrong": [
-    "the fallen blocks are clean faceted boxes with flat smooth faces and knife edges, not broken masonry"
+    "the fallen stones are plain faceted boxes and the chips are tiny cubes, like dropped dice"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "broken blocks beside two crates of green leaves",
+   "shows": "fallen stones beside grain crates",
    "wrong": [
-    "the leaves in the crates are flat pointed triangles, like cut card",
-    "the rubble is plain angular boxes, one perched on the edge of another"
+    "the fallen stones are plain faceted boxes"
    ],
    "small": [
-    "the chips are tiny identical cubes"
+    "grain is a printed dome"
    ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "floor paving, a barrel, a crate corner and woven bales",
+   "shows": "floor, barrel, bales, crate",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "dark ceiling slabs and a beam",
-   "wrong": [],
-   "small": [
-    "very dark, little form"
-   ]
-  },
-  {
-   "render": 4,
-   "square": "A2",
-   "shows": "ceiling slabs and beams with the top of the hung slab",
+   "shows": "ceiling slabs and a beam",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
+   "square": "A2",
+   "shows": "ceiling with the stair opening",
+   "wrong": [],
+   "small": [
+    "a blue-grey patch on the ceiling slabs reads as a different stone"
+   ]
+  },
+  {
+   "render": 4,
    "square": "A3",
-   "shows": "ceiling beam and slabs with a chain bracket",
+   "shows": "ceiling slabs and beam",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "beam and ceiling slabs",
+   "shows": "ceiling slabs and beam",
    "wrong": [],
-   "small": [
-    "beams are plain square bars"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "beams and stepped frieze",
+   "shows": "beams, frieze, wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "chain from a beam plate down to the hung slab, stair and frieze",
+   "shows": "stair, chain, edge of the hung slab",
    "wrong": [],
    "small": [
-    "the chain ends in a plain square plate on the beam",
-    "stair treads are thin bare plates with no rail"
+    "stair treads are thin bare plates"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "carved slab on two chains and a hanging lantern",
+   "shows": "carved hung slab, chains, lantern",
    "wrong": [],
    "small": [
-    "the chains end in plain square blocks"
+    "the chain weights are plain cubes"
    ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "beams and stepped frieze",
+   "shows": "beams, frieze, wall",
    "wrong": [],
    "small": []
   },
@@ -424,19 +423,19 @@
   {
    "render": 4,
    "square": "C3",
-   "shows": "three tall painted jars and a basket beside the fire bowl",
+   "shows": "great patterned jars, basket, fire bowl",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "fire bowl and a wall niche with a bottle and small pots",
+   "shows": "niche with bottle and pots, fire bowl",
    "wrong": [],
    "small": [
-    "stand-in: the niche wares are plain smooth shapes"
+    "the niche holds only three small things"
    ]
   }
  ],
- "enough": "Four views cover the upper store with its hoist and fire bowl, the hatch from both sides, and the lower room with its stair, hung slab, jars, niche and rubble."
+ "enough": "The four views show the store room both ways and the lower room level and looking up, so every wall, the floor, both ceilings, stair, hoist and goods are seen large."
 }

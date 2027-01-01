@@ -109,9 +109,13 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
     return weather(m, foot=min(0, h-H))
 
 
-def newel(w=.72, h=.95, who='old', seed=1):
-    """The block that ends a stair's side, and carries a head or a bowl."""
-    m = Mesh(); R = random.Random(f'newel{w}{h}{seed}'); block(m, (0, 0, 0), (w+.14, w+.14, .20), None, .035, 'd', R=R); block(m, (0, 0, .17), (w, w, h-.33), None, .03, 'du', R=R, taper=.04); block(m, (0, 0, h-.20), (w+.10, w+.10, .20), None, .035, 'd', R=R); m.solid((0, 0, h/2), (w+.08, w+.08, h)); return weather(m)
+def newel(w=.72, h=.95, who='old', seed=1, panel=None):
+    """The block that ends a stair's side, and carries a head or a bowl. panel: a figure cut on its four faces."""
+    m = Mesh(); R = random.Random(f'newel{w}{h}{seed}'); block(m, (0, 0, 0), (w+.14, w+.14, .20), None, .035, 'd', R=R); block(m, (0, 0, .17), (w, w, h-.33), None, .03, 'du', R=R, taper=.04); block(m, (0, 0, h-.20), (w+.10, w+.10, .20), None, .035, 'd', R=R); m.solid((0, 0, h/2), (w+.08, w+.08, h))
+    if panel:
+        x0, y0, x1, y1 = look.PANEL[panel]; t0, t1 = .23, h-.22
+        for i in range(4): A = rot(i*math.pi/2); m.quad('XanRelief', *[A @ np.array((g*w*.40, -w/2*(1-.04*q)-.004, t0+(t1-t0)*q)) for g, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(x0, y0), (x1, y0), (x1, y0+(y1-y0)*min(1, (t1-t0)/(w*.8)*.5)), (x0, y0+(y1-y0)*min(1, (t1-t0)/(w*.8)*.5))], .95)
+    return weather(m)
 
 
 def paving(w=2*U, d=2*U, seed=1, lie=.010):
@@ -129,6 +133,14 @@ def parapet(L=2*U, h=.62, w=.34, who='sleeper', seed=1):
     q = cuts(R, L+.08, 1.25)
     for s, e in zip(q, q[1:]): block(m, ((s+e)/2-.04, w/2, z1), (e-s-.005, w+.12+R.uniform(-.008, .008), h-z1+R.uniform(-.004, .004)), None, .035, 'd', R=R, rough=.07)
     m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m)
+
+
+def sill(L=2*U, w=.46, h=.12, seed=1):
+    """The threshold of a great stair: long stones a foot steps over, with a run of signs cut in their tops and a worn front."""
+    m = Mesh(); R = random.Random(f'sill{L}{seed}'); q = cuts(R, L, 1.3); v0, v1, tall = look.BAND['glyph']; b = w*.52; k = tall/b/4; o = R.random()
+    for s, e in zip(q, q[1:]): block(m, ((s+e)/2, w/2, 0), (e-s-.005, w, h), None, .028, 'd', R=R, rough=.05, tone=R.uniform(.85, 1.))
+    for z, y0, y1 in ((h+.003, w*.24, w*.76),): m.quad('XanTrim', (.05, y0, z), (L-.05, y0, z), (L-.05, y1, z), (.05, y1, z), [(o, v0), (o+(L-.1)*k, v0), (o+(L-.1)*k, v1), (o, v1)], .90)
+    m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m, damp=.2, green=.15)
 
 
 def kerb(L=2*U, h=.24, seed=1, w=.5):
@@ -204,7 +216,7 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
         else: course(m, a-u*.02*(shut or i > 0), a+u*(L-(.44 if shut or i < k-1 else 0)), z+.215, parapet+.005, .02, .42, R, 1.25, .030, 'd', loose*.3, 0., rough=rough*.5, gap=.002)
         n = max(1, round(L/(2.4*U)))
         for j in range(n+(0 if shut else 1)): q = a+u*(.20+(L-.4)*j/n)+np.array([-u[1], u[0]])*.20; block(m, (*q, z+.24), (.52, .52, parapet+.12), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough); block(m, (*q, z+.24+parapet+.12), (.34, .34, .16), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough)       # stepped posts
-    for i in range(k): a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); nn = np.array([u[1], -u[0]]); q = [(*(a-nn*.09), z-.12), (*(e-nn*.09), z-.12), (*(e-nn*.09), z+.34), (*(a-nn*.09), z+.34)]; m.quad('XanRock', *q, None, .34); m.quad('XanRock', (*(a-nn*.30), z+.235), (*(e-nn*.30), z+.235), (*(e+nn*.20), z+.235), (*(a+nn*.20), z+.235), None, .30); m.quad('XanRock', (*(a+nn*.20), z+.012), (*(e+nn*.20), z+.012), (*(e-nn*.30), z+.012), (*(a-nn*.30), z+.012), None, .30)
+    for i in range(k if roof else 0): a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); nn = np.array([u[1], -u[0]]); q = [(*(a-nn*.09), z-.12), (*(e-nn*.09), z-.12), (*(e-nn*.09), z+.34), (*(a-nn*.09), z+.34)]; m.quad('XanRock', *q, None, .34); m.quad('XanRock', (*(a-nn*.30), z+.235), (*(e-nn*.30), z+.235), (*(e+nn*.20), z+.235), (*(a+nn*.20), z+.235), None, .30); m.quad('XanRock', (*(a+nn*.20), z+.012), (*(e+nn*.20), z+.012), (*(e-nn*.30), z+.012), (*(a-nn*.30), z+.012), None, .30)
     flat, roof = roof, z+.22
     if flat: m.poly('XanFlag', [(x*(1-.3/w), y*(1-.3/d), roof) for x, y in c], None, .95)
     else:
@@ -446,4 +458,4 @@ def rack(L=1.7, h=1.75, seed=1):
     m.solid((0, -.24, h/2), (L, .50, h)); return m
 
 
-PIECES = {f.__name__: f for f in (parapet, tier, frieze, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, bed, crossing, flue, ramp, blocks, quarry, lamp, drape, washing, rack)}
+PIECES = {f.__name__: f for f in (sill, parapet, tier, frieze, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, bed, crossing, flue, ramp, blocks, quarry, lamp, drape, washing, rack)}

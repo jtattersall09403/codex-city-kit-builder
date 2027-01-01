@@ -32,7 +32,7 @@
    "why": "for a traveller, or somebody who must not be seen",
    "must": true,
    "pose": [
-    8.102,
+    7.892,
     0.57,
     0.0,
     4.7124
@@ -674,28 +674,6 @@
    "form": "ArgoniaOwn.esp:0F70CB"
   },
   {
-   "id": "niche-2-all",
-   "role": "goods",
-   "put": {
-    "on": "niche-2"
-   },
-   "goods": "offerings",
-   "owner": "the elder",
-   "amount": "full",
-   "why": "lights, shells and herbs before the old faces",
-   "items": [
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
-    "Skyrim.esm:0B9BE0",
-    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
-    "ArgonianLakeHouse.esl:00000B",
-    "King of the Murkmire.esp:0B7A9B",
-    "King of the Murkmire.esp:19DFC9",
-    "Skyrim.esm:0F2014",
-    "Skyrim.esm:0B9BE0",
-    "King of the Murkmire.esp:0F7AE7"
-   ]
-  },
-  {
    "id": "niche-1-all",
    "role": "goods",
    "put": {
@@ -740,6 +718,11 @@
    "at": "zone:A",
    "wall": "w",
    "why": "her ledge stands along it"
+  },
+  {
+   "id": "own-niche-2",
+   "at": "niche-2",
+   "why": "the small gods of her family stand here before the old faces, each one an item"
   }
  ],
  "table": "7f5db1dcb1d9",

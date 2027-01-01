@@ -43,9 +43,10 @@
 {"id":"xanmeer/1d95ad3c8bc25ead","mesh":"ARGXanHearth2E79","type":"STAT","slot":null,"position":[6.55,1.9,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
 {"id":"xanmeer/dce18de0a65ac741","mesh":"ARGXanLampHook821C","type":"STAT","slot":null,"position":[3.5,2.437,3.025],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
 {"id":"xanmeer/bca39dd88c76e47f","mesh":"ARGXanStock13B1","type":"STAT","slot":null,"position":[9.62,0.44,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
-{"id":"xanmeer/28ee549c2d828158","mesh":"ARGXanLeaningBB18","type":"STAT","slot":null,"position":[8.75,0.0,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
-{"id":"xanmeer/ecd7e8b5013ffac8","mesh":"ARGXanReedMatD462","type":"STAT","slot":null,"position":[1.35,2.35,0.004],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
-{"id":"xanmeer/4df62d030f8e294b","mesh":"ARGXanStockB83E","type":"STAT","slot":null,"position":[10.5101,1.5,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
-{"id":"xanmeer/250386cbcdc17bc9","mesh":"ARGXanStockCD9F","type":"STAT","slot":null,"position":[10.5201,0.62,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
-{"id":"xanmeer/c3574213fb40c133","mesh":"ARGXanBench42AC","type":"STAT","slot":null,"position":[0.0,2.0,0.0],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
-{"id":"xanmeer/0723026c863ac12e","mesh":"ARGXanShelf56A3","type":"STAT","slot":null,"position":[10.9701,2.75,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":23844,"draws":55,"placed":28,"models":28,"lights":3}}
+{"id":"xanmeer/28ee549c2d828158","mesh":"ARGXanLeaningBB18","type":"STAT","slot":null,"position":[7.35,0.0,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
+{"id":"xanmeer/ae0e417aecf62dea","mesh":"ARGXanShutter34B2","type":"STAT","slot":null,"position":[7.36,0.06,1.13],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
+{"id":"xanmeer/0456e8bc5592ffc6","mesh":"ARGXanReedMatD462","type":"STAT","slot":null,"position":[1.35,2.35,0.004],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
+{"id":"xanmeer/58a2e9aa8cd68197","mesh":"ARGXanStockB83E","type":"STAT","slot":null,"position":[10.5101,1.5,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
+{"id":"xanmeer/836c2a03ee33e12a","mesh":"ARGXanStockCD9F","type":"STAT","slot":null,"position":[10.5201,0.62,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
+{"id":"xanmeer/63d9c311649665c7","mesh":"ARGXanBench42AC","type":"STAT","slot":null,"position":[0.0,2.0,0.0],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"},
+{"id":"xanmeer/4f8a68f7d1cc6f75","mesh":"ARGXanShelf56A3","type":"STAT","slot":null,"position":[10.9701,2.75,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/SleepersHouse"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":24308,"draws":57,"placed":29,"models":29,"lights":3}}

@@ -3,7 +3,7 @@
 {"use":"buy","at":[3.7,2.0,0.0],"size":[1.0,1.2],"serves":["the counter"]},
 {"use":"carve","at":[1.2,2.4,0.0],"size":[1.0,1.0],"serves":["the carver"]}],"serves":[],"reserves":[{"id":"niche-1","role":"top","position":[1.5,4.866,0.95,3.1416],"extent":[1.02,0.3,0.1],"built":true},
 {"id":"niche-2","role":"top","position":[6.4,4.866,0.95,3.1416],"extent":[0.72,0.3,0.1],"built":true},
-{"id":"bench","role":"top","position":[4.23,3.046,0.0,0.45],"extent":[0.84,0.26,0.205],"built":true},
+{"id":"bench","role":"top","position":[4.043,3.447,0.0,0.42],"extent":[1.14,0.2,0.44],"built":true},
 {"id":"counter","role":"top","position":[4.835,2.55,0.0,1.5708],"extent":[2.293,0.75,0.94],"built":true},
 {"id":"shelf-1-low0","role":"top","position":[6.694,4.561,0.0,3.1416],"extent":[2.0,0.24,0.59],"built":true},
 {"id":"shelf-1-low0f","role":"top","position":[6.694,4.341,0.0,3.1416],"extent":[2.0,0.18,0.59],"built":true},
@@ -50,8 +50,8 @@
 {"id":"xanmeer/ef0711840b95c2a7","mesh":"ARGXanLittle3A00","type":"STAT","slot":null,"position":[6.15,4.7464,1.07],"yaw":-0.2,"scale":1.0,"section":"show-xanmeer/CarverShop","item":"xanmeer-ruin:turtle"},
 {"id":"xanmeer/c8f531f66088c56b","mesh":"ARGXanLittleE2C1","type":"STAT","slot":null,"position":[6.43,4.7464,1.07],"yaw":0.3,"scale":1.0,"section":"show-xanmeer/CarverShop","item":"xanmeer-ruin:figure"},
 {"id":"xanmeer/a7569b943dd959f3","mesh":"ARGXanLittle0203","type":"STAT","slot":null,"position":[6.71,4.7464,1.07],"yaw":0.1,"scale":1.0,"section":"show-xanmeer/CarverShop","item":"xanmeer-ruin:headlet"},
-{"id":"xanmeer/ac8f8cb31cb9280f","mesh":"ARGXanWorkpiece0F69","type":"STAT","slot":null,"position":[3.95,3.7064,0.0],"yaw":0.45,"scale":1.0,"section":"show-xanmeer/CarverShop"},
+{"id":"xanmeer/cb4c55cbfb16c1c0","mesh":"ARGXanCarversBenchF022","type":"STAT","slot":null,"position":[3.9,3.7664,0.0],"yaw":0.42,"scale":1.0,"section":"show-xanmeer/CarverShop"},
 {"id":"xanmeer/e7a04f16400b9ea8","mesh":"ARGXanGritDB28","type":"STAT","slot":null,"position":[3.9,3.3364,0.0],"yaw":0.3,"scale":1.0,"section":"show-xanmeer/CarverShop"},
 {"id":"xanmeer/2abcb2427462332b","mesh":"ARGXanTumble4F75","type":"STAT","slot":null,"position":[1.15,3.9364,0.0],"yaw":0.2,"scale":1.0,"section":"show-xanmeer/CarverShop"},
 {"id":"xanmeer/0a511128f6683473","mesh":"ARGXanStock7EF8","type":"STAT","slot":null,"position":[0.5,4.0664,0.0],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/CarverShop"},
-{"id":"xanmeer/a6059bc245d5255a","mesh":"ARGXanHearth7355","type":"STAT","slot":null,"position":[2.6,3.3364,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/CarverShop"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":42359,"draws":66,"placed":40,"models":36,"lights":3}}
+{"id":"xanmeer/a6059bc245d5255a","mesh":"ARGXanHearth7355","type":"STAT","slot":null,"position":[2.6,3.3364,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/CarverShop"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":42549,"draws":64,"placed":40,"models":36,"lights":3}}

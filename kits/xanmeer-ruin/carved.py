@@ -137,7 +137,7 @@ def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
         P, UV, C, N = m.parts['XanCarve'][0]; q = P.mean(1)/L; nz = N.mean(1)[:, 2]; ny = N.mean(1)[:, 1]; g = (nz < -.35) & (q[:, 2] > .20) & (q[:, 2] < .48) & (np.abs(q[:, 0]) < .24) | (ny < -.6) & (q[:, 2] > .09) & (q[:, 2] < .42) & (np.abs(q[:, 0]) < .25) & (q[:, 1] > -.40) | (np.abs(N.mean(1)[:, 0]) > .6) & (np.abs(q[:, 0]) < way[0]/L/2+.02 if way else False) & (q[:, 2] > .10)
         m.parts['XanCarve'][0] = (P[~g], UV[~g], C[~g], N[~g]); k_ = np.abs(N[g].mean(1)).argmax(1); W = P[g]; uv_ = np.where((k_ == 0)[:, None, None], W[..., [1, 2]], np.where((k_ == 1)[:, None, None], W[..., [0, 2]], W[..., [0, 1]]))/4; m.tris('XanInner', W, uv_, C[g]*.95, N[g])
         for i in range(17):                                      # its palate: ribs of cut stone side by side, each a little lower than the roof between them
-            u = .352+.0362*i; w_ = .42-.17*(u-.36)/.63; zz = (.290 if u > .40 else .285)*L; w1_ = w_*L*.98; n_ = 3 if i % 2 else 2
+            u = .352+.0362*i; w_ = .42-.17*(u-.36)/.63; zz = (.290 if u > .40 else .285)*L; w1_ = w_*L*.98; n_ = 1; w1_ += .5
             for j in range(n_): block(m, (w1_*((j+.5)/n_-.5), -u*L, zz-.085-.035*(i % 2)), (w1_/n_-.004, .0361*L, .16), None, .009, 'u', SLAB, R_.uniform(.60, .86), R_, .12)
     if croc:                       # the corners of its jaws, where the two meet
         for g_ in (-1, 1):

@@ -315,3 +315,9 @@ add('CookRow', t('plates', 'plate rail', 'dressing', {'hung': 'n', 'in': 'zone:A
 full('CarverShop', 'counter', 'the carver', 'beads of stone, two lamps, chisels and what he was weighing', 'lantern', 'lantern', 'chisel', 'hammer', 'ingot malachite', 'bowl:2', 'coin', 'gem emerald', 'chisel', 'beaker:3', 'beaker:4', kind='for sale')
 full('ElderHouse', 'niche-2', 'the elder', 'lights, shells and herbs before the old faces', 'turtle shell', 'candle', 'serpent feathers', 'beaker', 'shell', 'doll turtle', 'bottle:3', 'candle', 'amber bee', kind='offerings'); full('ElderHouse', 'niche-1', 'the elder', 'her book, feathers and a light', TITLES['Songs of the Stone-Nest People'], 'serpent feathers', 'candle', 'doll turtle', 'beaker:3', 'shell', 'bottle:3', kind='offerings')
 gone('QuarryCave', 'stool-m')
+
+ROOMS['ElderHouse']['things'] = [r for r in ROOMS['ElderHouse']['things'] if r.get('put', {}).get('on') != 'niche-2']; ROOMS['ElderHouse'].setdefault('left_free', []); ROOMS['ElderHouse']['left_free'] += [dict(id='own-niche-2', at='niche-2', why='the small gods of her family stand here before the old faces, each one an item')]
+add('SleepersHouse', t('ropes-n', 'rope coils on a rail', 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .84, 'height': 1.9}, 'the long rope, when it is not at the crane'))
+gone('IdolHall', 'rope', 'chips')
+gone('LampRooms', 'coil-b')
+gone('QuarryCave', 'sack')
