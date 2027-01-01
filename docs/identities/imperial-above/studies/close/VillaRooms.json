@@ -1,0 +1,189 @@
+{
+ "leave": "the ladder stair, the patterned counter, the busts: figures are not loose things of ours",
+ "study_sha": "c824aed175cd234361e27159b0cfa623253d17d43255cf732d39cfa89c803851",
+ "renders": [
+  "drowned-street-7.jpg",
+  "drowned-street-8.jpg",
+  "drowned-street-9.jpg"
+ ],
+ "renders_sha": [
+  "74e891a1707ec5c83ae42126d17b42c1e6a1230a54d83dab272214541a84c3d3",
+  "2457b371d4101b55a41f08911be932adf676888706ab420fd5d68ab7283c8916",
+  "066fd6a4e886bd0f5b42d2a877cc8d7c0919d7d66bcb93e1234d71d7085430a2"
+ ],
+ "whole": {
+  "says": "ours matches the study in quality: carved fireplace, stone window surrounds, beams, worn plaster, net; the study is a little fuller of fine small goods and ours stone blocks and floats are coarser up close",
+  "score": 95
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plaster wall with painted frieze, stone arch head, timber post and curved braces",
+   "ours": [
+    1.3,
+    0,
+    4.6,
+    4.2
+   ],
+   "render": 3,
+   "there": "stone arch of rough voussoirs, frieze, hung lantern on a bracket, cloth line and curtain (render 3)",
+   "says": "ours has more things and deeper stone; the study's arch stones are cleanly cut and joined, ours show thin slits and jutting slivers between the voussoirs, and the bracket plate is flat",
+   "score": 88
+  },
+  {
+   "square": "A2",
+   "shows": "beamed plank ceiling with braces, iron hooks with hanging strings, lantern, cobweb",
+   "ours": [
+    2.2,
+    0,
+    5.8,
+    3
+   ],
+   "render": 1,
+   "there": "plank ceiling on beams, hung chain and cage lantern, strings of beads and floats",
+   "says": "near equal: depth and hung detail; the study has curved braces, iron hooks, cobweb and worn beam edges, ours beams are plain straight bars and the chain and cage are coarse",
+   "score": 90
+  },
+  {
+   "square": "A3",
+   "shows": "beamed plank ceiling, hooks, hung helmet, stair head",
+   "ours": [
+    4.4,
+    0,
+    8.2,
+    2.8
+   ],
+   "render": 1,
+   "there": "ceiling beams and stone cornice under a sagging net with floats, bead strings",
+   "says": "the net and strings are as full as the helmet and hooks; the floats are faceted lumps and the ceiling behind is very dark",
+   "score": 92
+  },
+  {
+   "square": "A4",
+   "shows": "beams and planks, post with curved brace and iron strap, cracked plaster",
+   "ours": [
+    7.6,
+    0,
+    10,
+    4.2
+   ],
+   "render": 1,
+   "there": "timber post with iron straps on a stone corbel, net, frieze, cracked plaster",
+   "says": "near equal; ours post head is a coarse faceted wedge, straps are thin flat bands, and the floats in the net are low in polygons",
+   "score": 90
+  },
+  {
+   "square": "B1",
+   "shows": "stone arched niche with a bust, painted meander frieze",
+   "ours": [
+    2.7,
+    2.0,
+    5.0,
+    7.6
+   ],
+   "render": 1,
+   "there": "carved stone fireplace hood and arch with pot, irons and lit logs",
+   "says": "ours is richer in form, depth and carving than the niche",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "painted frieze wall, shelves of goods, counter with scales and book",
+   "ours": [
+    6.2,
+    0.6,
+    8.4,
+    7.4
+   ],
+   "render": 3,
+   "there": "scroll-bracket timber shelves with jars and candle (render 3)",
+   "says": "the brackets and boards are well made, but the study is fuller: back panel of woven work, three packed shelves and a counter; ours is a few large plain vessels with bare wall behind",
+   "score": 85
+  },
+  {
+   "square": "B3",
+   "shows": "ladder stair, window with slatted blind in timber frame, frieze",
+   "ours": [
+    6.8,
+    2.2,
+    8.9,
+    5.8
+   ],
+   "render": 1,
+   "there": "leaded window in a dressed stone surround with moulded head",
+   "says": "ours is richer than the timber window with blind; ladder stair is left out",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "painted meander frieze, timber post, cracked plaster",
+   "ours": [
+    8.3,
+    1.2,
+    10,
+    6.2
+   ],
+   "render": 1,
+   "there": "post on stone corbel, painted frieze, cracked plaster with bare patches, hung rug",
+   "says": "equal in wear and depth; frieze is a little faded and blotched against the study's crisp band",
+   "score": 95
+  },
+  {
+   "square": "C1",
+   "shows": "niche sill on a plaster wall with cracks and stains",
+   "ours": [
+    4.8,
+    1.4,
+    8.2,
+    5.6
+   ],
+   "render": 2,
+   "there": "stone window sill and jambs, cracked plaster with exposed brick, plinth course (render 2)",
+   "says": "ours is richer in wear and relief than the sill on plain plaster",
+   "score": 100
+  },
+  {
+   "square": "C2",
+   "shows": "carved cabinet side, patterned counter foot, rug on board floor",
+   "ours": [
+    2.8,
+    6.6,
+    6.4,
+    10
+   ],
+   "render": 3,
+   "there": "board floor, runner rug, stone wall foot, frieze, bed legs (render 3)",
+   "says": "boards and stone are good, but pale flat slabs lie along the wall foot like sheets of paper on the boards, and the boards have little wear or edge relief against the study's",
+   "score": 86
+  },
+  {
+   "square": "C3",
+   "shows": "bench, rug, board floor",
+   "ours": [
+    0.6,
+    7.0,
+    4.8,
+    10
+   ],
+   "render": 1,
+   "there": "board floor, striped rug, stool, log rack, hearth slab",
+   "says": "boards have good grain and joints; the study's floor, bench and patterned rug have more wear and finer weave, ours rug is flat broad stripes",
+   "score": 92
+  },
+  {
+   "square": "C4",
+   "shows": "crate, amphora, iron-bound chest on board floor",
+   "ours": [
+    0.8,
+    5.4,
+    3.8,
+    8.8
+   ],
+   "render": 1,
+   "there": "board floor, stone plinth and sill, log rack, amphora, hearth",
+   "says": "the built floor and stone wall foot are as rich as the study's; crate and chest are loose things",
+   "score": 95
+  }
+ ],
+ "whole_sha": "537040a478de5f4eacc67d68fc5d41ea3d80c850487191eada37b66664ac3cf0"
+}

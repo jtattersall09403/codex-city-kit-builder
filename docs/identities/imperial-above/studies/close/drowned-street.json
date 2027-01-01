@@ -1,0 +1,145 @@
+{
+ "leave": "its thatched hall and its ships, which are another kit's; the far bank",
+ "study_sha": "88afebd00928bd97ba2736863614208ba99439954b847ab2004782122d4203e3",
+ "renders": [
+  "drowned-street-2.jpg",
+  "drowned-street-1.jpg",
+  "drowned-street-3.jpg",
+  "drowned-street-4.jpg",
+  "drowned-street-5.jpg",
+  "drowned-street-6.jpg"
+ ],
+ "renders_sha": [
+  "7523e8267aff68928acab7b2e47ae23b83bcd28fb9a22226a5c698639e8c3ac8",
+  "bdc62d9dd71253d137324ded291956bb77c21df452593095b25352d35fc307be",
+  "8bad0b593579fbfecf46584570bd97b7a6a9b79f2ce82138ee2432be278e4cd7",
+  "09b4cc4958e4b26d9ccf1aafbbef252a2ad9ff438b1e9f820fb17e77c74342d0",
+  "b4c2ef1d3f009195c42d7bc41d009ea62ff5f1b4ebeb368401fa708ffb62ea61",
+  "d8f5dab2fedba12049c442d94a59acaaa3bb715b12ada5ae00e36d8806822d28"
+ ],
+ "whole": {
+  "says": "Ours is as rich in what is built: tiled roofs, stone colonnades, balustrades, shutters, leaded windows, arched doors, stone piers, plank walks, rope-tied posts, boats and laundry lines, in deep rows down the street. The study has a little more wear at the waterline and more gear on its landing; ours is sharper and as dense.",
+  "score": 97
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "free-standing tree and thatched hall roof",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: free-standing tree, and the thatched hall roof which the leave note gives to another kit",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "tree tops and sky",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: sky and free-standing tree tops (the roof corner is the left-out thatched hall)",
+   "score": null
+  },
+  {
+   "square": "A3",
+   "shows": "sky, trees, a ship mast",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: sky, free-standing trees and a ship mast, left out as another kit's",
+   "score": null
+  },
+  {
+   "square": "A4",
+   "shows": "big tree, masts",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: free-standing tree and ship masts, left out as another kit's",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "brick quay front with stone voussoir arches, pilasters, iron grate and plank door, crane, water arches",
+   "ours": [
+    0,
+    2.2,
+    5.4,
+    8.3
+   ],
+   "render": 1,
+   "there": "Stone colonnade house front over the water: columns with capitals, balustrade, leaded windows with louvred shutters, voussoir arched plank door, wall lantern, tiled eaves on timber, plank deck on stone piers, rope-tied mooring post, goods and candles behind the rail.",
+   "says": "Ours matches or beats it in depth, edges, material and wear: three planes (rail, veranda, wall), flaking plaster over brick, mossed stone. The study has a crane and more gear on the quay; our deck is barer but the rail, roof and piers carry as much detail.",
+   "score": 98
+  },
+  {
+   "square": "B2",
+   "shows": "brick quay with arched door, awning, laundry on posts, lamp post, stone steps to the water",
+   "ours": [
+    2.4,
+    2.2,
+    8,
+    8.2
+   ],
+   "render": 3,
+   "there": "Waterside house with hipped tiled roof and finial, dentilled cornice, colonnade and balustrade, arched plank door, shutters, ivy, laundry line, lantern post, plank landing with roped posts, a boat, a jar.",
+   "says": "About equal. Ours has more roof form and more timber structure; the study has an awning, stone steps into the water and a fuller threshold, ours has only one jar by the door and its gable wall drops plain into the water.",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "far bank, hull hut and slipway",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: far bank with a hull hut and slipway, left out by the leave note",
+   "score": null
+  },
+  {
+   "square": "B4",
+   "shows": "far bank camp, hull hut, racks, pillars, wheel",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: far bank camp, hull hut, ship mast and gear, left out by the leave note",
+   "score": null
+  },
+  {
+   "square": "C1",
+   "shows": "water and reflections",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: water and reflections",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "water and reflections",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: water and reflections",
+   "score": null
+  },
+  {
+   "square": "C3",
+   "shows": "water surface, lily pad edge, shallow bed",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: water, lily pad edge and shallow bed (bare ground)",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "water, lily pads, far bank mud and roots",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "Not counted: water, lily pads and the far bank with its mud, roots and boat, left out by the leave note",
+   "score": null
+  }
+ ],
+ "whole_sha": "ffcf827fb76e077718b2fa0b554ade137d438a0377f9e04967a97f56119750c5"
+}

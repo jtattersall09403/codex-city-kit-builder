@@ -1,0 +1,173 @@
+{
+ "leave": "the lean, the swamp and its trees: this tower stands straight on a bare reef",
+ "study_sha": "2a65e1e1c9eda0146208a0a06ccea218962448f0132fd1766ca4b2505fb346f9",
+ "renders": [
+  "reef-light-1.jpg",
+  "reef-light-3.jpg",
+  "reef-light-2.jpg",
+  "reef-light-4.jpg",
+  "reef-light-5.jpg"
+ ],
+ "renders_sha": [
+  "9b2681e54804e432251e68fc742b77073640c04a3073c99ba7e400289ea40d6e",
+  "86ebf567c7d46812aa2616f59a1051c99306f5fd89dc66d35f2abcf67a57f21a",
+  "b7910031ec07987da412ec56e9962eef78036779aeb1bc2d9a9aa5cbf1e39d87",
+  "2b36efd44eecfb66df0322cba0a493c61b7909a1e555fbd5640c75f2e9634c91",
+  "5c7bc57995b84d468a18958df5811c2b2227924b407a5864be646aee47eee58c"
+ ],
+ "whole": {
+  "says": "Ours has rich coursed stone, a wound stair, holed roofs and rigging; the study is richer in moss and growth on ledges and footings, broken masonry with rubble, and in the worn planks of its landing",
+  "score": 91
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tall conifers with hanging moss against sky",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "Free-standing conifers and sky: not counted",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "broken drum crown of squared blocks with a band, slits, fallen floor boards, a cloth awning, smoke",
+   "ours": [
+    0.4,
+    1.9,
+    3.4,
+    4.9
+   ],
+   "render": 2,
+   "there": "broken turret with stacked plank floors, lean roof, ladder, crane arm and lantern",
+   "says": "Study richer in the jagged broken coursing, moss and cloth awning; our timber infill reads as flat stacked boards with little wear or end grain",
+   "score": 91
+  },
+  {
+   "square": "A3",
+   "shows": "the crown edge of the drum with a slit, distant conifers and sky",
+   "ours": [
+    1.3,
+    0,
+    5.4,
+    3.6
+   ],
+   "render": 5,
+   "there": "drum crown with corbelled cornice and patched plank dome",
+   "says": "Ours is near as rich in courses and dome; thin white slivers show between some crown stones where the study reads solid",
+   "score": 94
+  },
+  {
+   "square": "A4",
+   "shows": "conifer with moss against sky",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "Free-standing conifer and sky: not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "great cypress trunks and marsh; at the edge the drum wall with a slit",
+   "ours": [
+    6,
+    4.6,
+    8.2,
+    9.4
+   ],
+   "render": 3,
+   "there": "drum wall with brick band, framed slit, wall lantern, creeper",
+   "says": "Ours is richer in relief, band and fittings (the trees are not counted)",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "stepped drum with cracked courses, string bands, slits, plank door, grass and ferns on the ledge, rubble slope",
+   "ours": [
+    2.2,
+    0.6,
+    8.4,
+    9.8
+   ],
+   "render": 3,
+   "there": "drum with wound stone stair, rail, brick band, slits, creeper, paved ledge",
+   "says": "Stair and brick band match the study in form and depth; the study is richer in cracked and fallen courses, ledge grass and rubble; our blocks repeat evenly",
+   "score": 93
+  },
+  {
+   "square": "B3",
+   "shows": "ruined wall stubs, ladder, lantern on a post, crates, gatehouse with slate roof and portcullis arch",
+   "ours": [
+    0.4,
+    2,
+    3.6,
+    7.8
+   ],
+   "render": 2,
+   "there": "ruined turret, broken wall with brick courses, ladder, prop, hanging lantern, rubble",
+   "says": "Study richer in stepped broken wall tops, moss and clutter at the foot; ours foot is a few blocks and the shaded wall reads flat",
+   "score": 91
+  },
+  {
+   "square": "B4",
+   "shows": "stone range with a holed slate roof, bare rafters, brick-ringed blind arches and buttresses",
+   "ours": [
+    5.4,
+    2.6,
+    10,
+    9.8
+   ],
+   "render": 5,
+   "there": "brick range with holed slate roof, bare rafters, voussoir arched windows, quoins",
+   "says": "Rafters and slates are as rich; the study wall has more depth in its blind arches and buttresses, ours long brick face is flat with no plinth",
+   "score": 92
+  },
+  {
+   "square": "C1",
+   "shows": "campfire in a ring of stones, a log, reeds",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "Campfire, log and reeds: loose things and plants, not counted",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "a plank landing on posts with rope, crate, rubble, muddy shore",
+   "ours": [
+    3.2,
+    7.3,
+    7.8,
+    10
+   ],
+   "render": 1,
+   "there": "paved stone landing with mooring posts and rope, net rack",
+   "says": "Study richer in separate worn planks, gaps and shore debris; our paving is smeared mossy slabs with stretched streaks on the sides",
+   "score": 84
+  },
+  {
+   "square": "C3",
+   "shows": "a clinker-built boat with thwarts moored at the plank landing",
+   "ours": [
+    1.3,
+    8.2,
+    3.8,
+    10
+   ],
+   "render": 1,
+   "there": "clinker boat with ribs, floor boards and a rope at the landing",
+   "says": "Ours has good ribs and boards but one even orange brown with little wear, waterline stain or trim; only part of it is in view",
+   "score": 90
+  },
+  {
+   "square": "C4",
+   "shows": "reeds, ferns and duckweed on the water",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "Reeds, ferns and duckweed on water: plants and water, not counted",
+   "score": null
+  }
+ ],
+ "whole_sha": "42b160a288bad6fa63576c1547ff73bb12686b03285253aa6d08a2aa13e32431"
+}

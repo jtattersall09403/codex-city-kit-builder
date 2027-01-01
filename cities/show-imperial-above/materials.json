@@ -1,0 +1,86 @@
+{
+ "iwdress": {
+  "by": "cliff.face"
+ },
+ "iwcloth": {
+  "by": "cloth.cloth"
+ },
+ "iwstone": {
+  "by": "masonry.stone"
+ },
+ "iwbrick": {
+  "by": "masonry.stone"
+ },
+ "iwflag": {
+  "by": "masonry.stone"
+ },
+ "iwearth": {
+  "by": "cliff.face"
+ },
+ "iwsand": {
+  "by": "cliff.face"
+ },
+ "iwrose": {
+  "by": "plaster.plaster"
+ },
+ "iwlime": {
+  "by": "plaster.plaster"
+ },
+ "iwwood": {
+  "by": "wood.timber"
+ },
+ "iwfibre": {
+  "by": "fibre.sheet"
+ },
+ "iwmetal": {
+  "by": "metal.pair"
+ },
+ "iwslate": {
+  "by": "roof.roof"
+ },
+ "iwtile": {
+  "by": "roof.roof"
+ },
+ "iwleaf": {
+  "by": "leaf.leaf"
+ },
+ "iwmoss": {
+  "by": "moss.moss"
+ },
+ "iwglass": {
+  "by": "glass.window"
+ },
+ "iwweave": {
+  "by": "weave.weave"
+ },
+ "iwbark": {
+  "by": "root.strand"
+ },
+ "iwember": {
+  "by": "embers.embers"
+ },
+ "plain": {
+  "kits/imperial-workings/looks.py": "never read here: this kit's own looks.py stands before it on the path, and gives the workings' pieces hewn timber and coated thatch"
+ },
+ "strips": {
+  "kits/imperial-above/stone.py": {
+   "boards": "the ceiling overhead, seen from three metres under it: one face a board with its gap, on hewn joists that are laid as timber"
+  },
+  "kits/imperial-above/watch.py": {
+   "boards": "the ceiling overhead, seen from three metres under it: one face a board with its gap, on hewn joists that are laid as timber"
+  },
+  "kits/imperial-above/light.py": {
+   "boards": "the ceiling overhead, seen from three metres under it: one face a board with its gap, on hewn joists that are laid as timber",
+   "sacking": "patches of coarse cloth sewn on a sail, flat on its curve: no sack"
+  }
+ },
+ "iwrock": {
+  "by": "cliff.face"
+ },
+ "iwnet": {
+  "by": "net.fine"
+ },
+ "iwosier": {
+  "by": "root.osiers"
+ }
+}

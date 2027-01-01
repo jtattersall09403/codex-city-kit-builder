@@ -1,0 +1,187 @@
+{
+ "leave": "its pointed arches, the stair and the flowers, which are Gideon's frontier; ours is a soldier's room",
+ "study_sha": "fe01d841070d22d3e3561c25ca2968bc73db0158c054dda77cc7e34efe8d8015",
+ "renders": [
+  "flooded-fort-6.jpg",
+  "flooded-fort-7.jpg"
+ ],
+ "renders_sha": [
+  "1ff3ade530ca36d31bc8138d54291d12115c2d21580d2c97f480e46d23ab63a9",
+  "636d28110a7629ddb360d6398ca71063d37dcba2de86ec21c9c3f5db7592a2c1"
+ ],
+ "whole": {
+  "says": "Ours is strong in carved arches, masonry and the windlass; short in the flat plank ceiling, the evenly repeated floor and the rough fireplace details; the study layers more depth and wear.",
+  "score": 91
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "dark adzed joists and a brace over a carved pointed stone arch with knotwork, a hanging lantern",
+   "ours": [
+    1.8,
+    0,
+    7.0,
+    5.0
+   ],
+   "render": 2,
+   "there": "carved round arch in orders with interlace and voussoirs, corbel stops, inner arches, timber brace (render 2)",
+   "says": "Ours is as rich or richer in carving, depth and stone jointing; no joists in this crop, the arch carries it.",
+   "score": 98
+  },
+  {
+   "square": "A2",
+   "shows": "closely spaced dark beams, a post and brace, broken plaster over brick, a shelf niche with pots",
+   "ours": [
+    3.0,
+    0,
+    7.7,
+    4.5
+   ],
+   "render": 1,
+   "there": "plank ceiling with two broad beams, thin braces, brick wall with carved arches",
+   "says": "Study richer overhead: closely spaced joists, posts and deep braces; ours is broad flat boards with stretched grain and a blotchy dark patch, little depth.",
+   "score": 80
+  },
+  {
+   "square": "A3",
+   "shows": "tall carved pointed stone hood in two orders with knotwork, jointed ashlar, beams",
+   "ours": [
+    0.3,
+    0,
+    4.0,
+    5.6
+   ],
+   "render": 1,
+   "there": "tall tapered stone chimney hood with cornices, dentils, roundel, lantern, beams",
+   "says": "Study richer in carving and moulded depth; ours has flat slabs split by dark slot-like gaps, a wedge-shaped slab at the foot and smeared grain on the corner ribs.",
+   "score": 89
+  },
+  {
+   "square": "A4",
+   "shows": "arched lattice window in a deep reveal, timber stair and brace, candle bracket",
+   "ours": [
+    7.5,
+    0,
+    10,
+    6.0
+   ],
+   "render": 1,
+   "there": "barred lattice window in a stone surround, timber arch brace, pulleys, chains",
+   "says": "Comparable richness: stone surround, grille, brace and iron wheels against the study's window, stair and bracket; wheels and stone a bit rougher.",
+   "score": 95
+  },
+  {
+   "square": "B1",
+   "shows": "arch into a long kitchen passage: shelves, copper pans, lanterns, work tables, flagged floor",
+   "ours": [
+    2.2,
+    0.7,
+    6.8,
+    9.7
+   ],
+   "render": 2,
+   "there": "three carved arches in depth down a passage to a small window, plank and flag floor",
+   "says": "Arches richer than the study's; but past them the passage is bare blank wall with nothing fitted, where the study is full and layered.",
+   "score": 92
+  },
+  {
+   "square": "B2",
+   "shows": "plastered wall with bracketed shelves, trailing plant, stone seat with cushions, laid table",
+   "ours": [
+    0,
+    0,
+    3.0,
+    10
+   ],
+   "render": 2,
+   "there": "bracketed shelves with pots, timber post and brace, stone seat with cushion, carved arch springing",
+   "says": "Equal in form, material and joinery; pots and cushion are stand-ins.",
+   "score": 96
+  },
+  {
+   "square": "B3",
+   "shows": "deep arched hearth with fire, hung copper pot on a chain, iron firedogs and tools, stone kerb",
+   "ours": [
+    0.6,
+    4.2,
+    4.1,
+    8.8
+   ],
+   "render": 1,
+   "there": "stone fireplace with carved arch, pot on a bail, firedogs, logs, stone kerb",
+   "says": "Study richer: ours has a carved ring that sits loosely and jagged on the jambs, pale paddle-shaped firedogs like wooden spoons, a washed-out firebox without soot and no fire irons.",
+   "score": 87
+  },
+  {
+   "square": "B4",
+   "shows": "window sill with jug, cushioned stone seat, heavy newel post and balustrade, steps",
+   "ours": [
+    7.2,
+    3.8,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "portcullis in a kerbed slot with rope windlass, chains, post, barred window",
+   "says": "Nearly as rich: a working mechanism against the study's seat and balustrade; the iron bars are plain square sticks with flat rust.",
+   "score": 93
+  },
+  {
+   "square": "C1",
+   "shows": "large woven basket, fringed woven rug on irregular flags, bench",
+   "ours": [
+    0,
+    6.6,
+    4,
+    10
+   ],
+   "render": 1,
+   "there": "log rack, stone hearth slab, wall-foot ashlar, plank floor, rug edge",
+   "says": "Log stack and stonework good; hearth slab and boards smoother and more uniform than the study's worn flags.",
+   "score": 92
+  },
+  {
+   "square": "C2",
+   "shows": "pegged plank table and bench with runner, woven rug",
+   "ours": [
+    2.9,
+    6.6,
+    7.5,
+    10
+   ],
+   "render": 1,
+   "there": "plank floor and striped rug; chair and table are stand-ins and not counted",
+   "says": "Study's floor and weave have more relief and wear; ours is evenly repeated boards and a flat printed-looking rug.",
+   "score": 88
+  },
+  {
+   "square": "C3",
+   "shows": "worn irregular stone flags, mossy carved plinths at the wall foot, fringed rug, bench",
+   "ours": [
+    5.2,
+    5.8,
+    8.4,
+    9.8
+   ],
+   "render": 1,
+   "there": "plank floor, stone kerb, ashlar wall foot, post base, rug corner",
+   "says": "Study richer: worn irregular flags and mossy carved plinths against uniform boards and a plain wall foot.",
+   "score": 90
+  },
+  {
+   "square": "C4",
+   "shows": "flagged floor, woven basket of wood, jointed newel post and worn timber steps",
+   "ours": [
+    6.8,
+    6.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "stone kerb round the slot, iron portcullis bars, post, plank floor",
+   "says": "Kerb has good relief; bars are plain boxes and the floor uniform next to the study's jointed newel, steps and broken flags.",
+   "score": 90
+  }
+ ],
+ "whole_sha": "d03b0feac6eeb0512a3d84abda26da003b15739e814016ec2c12800d4258a229"
+}

@@ -1,0 +1,748 @@
+{
+ "about": "How those who hold the Empire's forts, lights and villas now furnish them. A group is called by sets.lay(space, zone, group, seed), and differs by its seed. Colours: army grey, oak gone black, brick, one red stripe on a blanket; in the villas rose, sea green and tarnished silver. Habits: a garrison hangs everything and numbers it; a keeper saves everything the sea brings; a salvager sorts by what it will fetch.",
+ "walls": {
+  "garrison": [
+   [
+    "rope coils on a rail",
+    "coiled by hand, the same way each"
+   ],
+   [
+    "narrow rail for tokens and cords",
+    "a token for each man outside the walls"
+   ]
+  ],
+  "captain": [
+   [
+    "narrow wall shelf",
+    "seals and wax"
+   ]
+  ],
+  "keeper": [
+   [
+    "net and snare rail",
+    "lines for the evening"
+   ],
+   [
+    "narrow wall shelf",
+    "wicks, trimmed"
+   ],
+   [
+    "plate rail",
+    "plates off seven ships"
+   ],
+   [
+    "cup rack",
+    "two cups, and room for more"
+   ],
+   [
+    "rope coils on a rail",
+    "rope for throwing"
+   ]
+  ],
+  "salvage": [
+   [
+    "rope coils on a rail",
+    "knotted every fathom"
+   ],
+   [
+    "net and snare rail",
+    "to lift what hands cannot"
+   ]
+  ],
+  "salon": [
+   [
+    "painting",
+    "a governor, his face gone to mould"
+   ],
+   [
+    "mirror",
+    "it shows the water moving on the ceiling"
+   ]
+  ]
+ },
+ "groups": {
+  "garrison-mess": {
+   "must": [],
+   "may": [
+    {
+     "pieces": [
+      "cupboard",
+      "dresser"
+     ],
+     "role": "container",
+     "owner": true,
+     "contents": "household",
+     "lock": 0,
+     "why": [
+      "tin plates, one to a man",
+      "what the cook locks at night"
+     ]
+    },
+    {
+     "pieces": [
+      "store barrel"
+     ],
+     "role": "container",
+     "owner": true,
+     "contents": "food",
+     "lock": 0,
+     "why": [
+      "small beer",
+      "water drawn this morning"
+     ]
+    },
+    {
+     "pieces": [
+      "stack of small casks",
+      "stack of crates"
+     ],
+     "role": "store",
+     "why": [
+      "a month of biscuit",
+      "salt fish, by the smell"
+     ]
+    },
+    {
+     "goods": "kitchen",
+     "floor": 1.3,
+     "items": [
+      "food cabbage",
+      "basket",
+      "pot",
+      "crock",
+      "food gourd",
+      "bucket"
+     ],
+     "why": [
+      "cabbages, a crock and a pot",
+      "gourds in a basket and a bucket"
+     ],
+     "amount": "full"
+    },
+    {
+     "pieces": [
+      "low crockery shelf",
+      "narrow low cupboard"
+     ],
+     "role": "store",
+     "why": [
+      "bowls that do not match"
+     ],
+     "top": [
+      "bowl",
+      "crock",
+      "ewer",
+      "food wine bottle"
+     ],
+     "amount": "some"
+    },
+    {
+     "pieces": [
+      "tied sack",
+      "stack of jars"
+     ],
+     "role": "store",
+     "why": [
+      "rice",
+      "lamp oil"
+     ]
+    }
+   ],
+   "wall": "garrison"
+  },
+  "garrison-sleep": {
+   "must": [],
+   "may": [
+    {
+     "pieces": [
+      "household chest",
+      "small chest"
+     ],
+     "role": "container",
+     "owner": true,
+     "contents": "clothes",
+     "lock": 0,
+     "why": [
+      "a soldier's whole goods",
+      "two share this one"
+     ]
+    },
+    {
+     "pieces": [
+      "stool"
+     ],
+     "role": "seat",
+     "why": [
+      "to pull boots off"
+     ]
+    },
+    {
+     "goods": "household",
+     "floor": 1.0,
+     "items": [
+      "boot",
+      "basket",
+      "lantern",
+      "bucket",
+      "cloak"
+     ],
+     "why": [
+      "boots and a lantern",
+      "a cloak and a basket"
+     ],
+     "amount": "some"
+    },
+    {
+     "pieces": [
+      "straw post",
+      "armour stand"
+     ],
+     "role": "store",
+     "why": [
+      "hacked at every morning",
+      "mail waits for its owner"
+     ]
+    },
+    {
+     "pieces": [
+      "washstand"
+     ],
+     "role": "station",
+     "why": [
+      "one basin for the row"
+     ]
+    },
+    {
+     "pieces": [
+      "rope coil",
+      "lidded basket"
+     ],
+     "role": "store",
+     "why": [
+      "put away as the sergeant likes it"
+     ]
+    }
+   ],
+   "wall": "garrison"
+  },
+  "captain": {
+   "must": [],
+   "may": [
+    {
+     "pieces": [
+      "chest of drawers",
+      "wardrobe"
+     ],
+     "role": "container",
+     "owner": true,
+     "contents": "household",
+     "lock": 0,
+     "why": [
+      "a dress coat nobody has asked for",
+      "maps, letters, one good shirt"
+     ]
+    },
+    {
+     "pieces": [
+      "map case",
+      "scroll rack"
+     ],
+     "role": "store",
+     "why": [
+      "patrols, by year"
+     ],
+     "top": [
+      "book",
+      "ink",
+      "candle"
+     ],
+     "amount": "some"
+    },
+    {
+     "pieces": [
+      "armour stand",
+      "shield stand"
+     ],
+     "role": "store",
+     "why": [
+      "his own, kept oiled"
+     ]
+    },
+    {
+     "pieces": [
+      "candle stand"
+     ],
+     "role": "light",
+     "why": [
+      "for reading late"
+     ]
+    },
+    {
+     "pieces": [
+      "chair"
+     ],
+     "role": "seat",
+     "why": [
+      "for whoever is sent for"
+     ]
+    },
+    {
+     "goods": "household",
+     "floor": 0.9,
+     "items": [
+      "book",
+      "ewer",
+      "boot",
+      "basket"
+     ],
+     "why": [
+      "a ewer and two books",
+      "boots set straight"
+     ],
+     "amount": "some"
+    }
+   ],
+   "wall": "captain"
+  },
+  "keeper-kitchen": {
+   "must": [],
+   "may": [
+    {
+     "pieces": [
+      "store barrel"
+     ],
+     "role": "container",
+     "owner": true,
+     "contents": "food",
+     "lock": 0,
+     "why": [
+      "rain off the roof",
+      "lamp oil"
+     ]
+    },
+    {
+     "pieces": [
+      "stack of jars",
+      "tied sack",
+      "net basket"
+     ],
+     "role": "store",
+     "why": [
+      "mussels in brine",
+      "meal",
+      "what the pots brought up"
+     ]
+    },
+    {
+     "goods": "kitchen",
+     "floor": 1.1,
+     "items": [
+      "argonia mullet",
+      "basket",
+      "pot",
+      "crab",
+      "crock"
+     ],
+     "why": [
+      "a mullet, a crab and a pot",
+      "crocks and a basket"
+     ],
+     "amount": "full"
+    },
+    {
+     "pieces": [
+      "low crockery shelf",
+      "narrow low cupboard"
+     ],
+     "role": "store",
+     "why": [
+      "wedding plates, minus two"
+     ],
+     "top": [
+      "bowl",
+      "glazed bowl",
+      "ewer",
+      "bottle"
+     ],
+     "amount": "some"
+    },
+    {
+     "pieces": [
+      "firewood",
+      "small firewood stack"
+     ],
+     "role": "store",
+     "why": [
+      "wreck timber, sawn short"
+     ]
+    },
+    {
+     "pieces": [
+      "stool"
+     ],
+     "role": "seat",
+     "why": [
+      "the apprentice's"
+     ]
+    }
+   ],
+   "wall": "keeper"
+  },
+  "keeper-sleep": {
+   "must": [],
+   "may": [
+    {
+     "pieces": [
+      "household chest"
+     ],
+     "role": "container",
+     "owner": true,
+     "contents": "clothes",
+     "lock": 0,
+     "why": [
+      "a mother's things"
+     ]
+    },
+    {
+     "pieces": [
+      "narrow night table"
+     ],
+     "role": "table",
+     "why": [
+      "within reach of the bed"
+     ],
+     "top": [
+      "candle",
+      "book",
+      "ink"
+     ],
+     "amount": "some"
+    },
+    {
+     "pieces": [
+      "scroll rack",
+      "narrow low book shelves"
+     ],
+     "role": "store",
+     "why": [
+      "the book of wrecks, year by year"
+     ],
+     "top": [
+      "book",
+      "ink",
+      "candle"
+     ],
+     "amount": "some"
+    },
+    {
+     "goods": "household",
+     "floor": 0.9,
+     "items": [
+      "boot",
+      "basket",
+      "lantern",
+      "chart"
+     ],
+     "why": [
+      "a lantern and a chart",
+      "boots and a basket"
+     ],
+     "amount": "some"
+    }
+   ],
+   "wall": "keeper"
+  },
+  "salvage": {
+   "must": [],
+   "may": [
+    {
+     "pieces": [
+      "stack of crates",
+      "stack of small casks"
+     ],
+     "role": "store",
+     "why": [
+      "marked for a dealer upstairs",
+      "sorted, not yet sold"
+     ]
+    },
+    {
+     "goods": "for sale",
+     "floor": 1.5,
+     "items": [
+      "ewer",
+      "glazed bowl",
+      "candle",
+      "boot",
+      "bottle",
+      "dish"
+     ],
+     "why": [
+      "ewers, a bowl and a boot, drying",
+      "dishes and bottles with the mud still in them"
+     ],
+     "amount": "full"
+    },
+    {
+     "pieces": [
+      "fine chest",
+      "small chest"
+     ],
+     "role": "container",
+     "owner": true,
+     "contents": "treasure",
+     "lock": 3,
+     "why": [
+      "what will never be told to the council"
+     ]
+    },
+    {
+     "pieces": [
+      "net and snare rail"
+     ],
+     "role": "dressing",
+     "why": [
+      "hooks and lines"
+     ]
+    },
+    {
+     "goods": "stores",
+     "floor": 1.3,
+     "items": [
+      "bucket",
+      "basket",
+      "lantern",
+      "tong",
+      "hammer"
+     ],
+     "why": [
+      "a lantern, tongs and a hammer",
+      "buckets and a basket"
+     ],
+     "amount": "full"
+    },
+    {
+     "pieces": [
+      "fine chair",
+      "chair with no seat"
+     ],
+     "role": "seat",
+     "why": [
+      "brought up last week"
+     ]
+    }
+   ],
+   "wall": "salvage"
+  },
+  "salon": {
+   "must": [],
+   "may": [
+    {
+     "pieces": [
+      "fine bookcase"
+     ],
+     "role": "container",
+     "why": [
+      "too big for the stair, so it stayed"
+     ],
+     "owner": true,
+     "contents": "household",
+     "lock": 1
+    },
+    {
+     "pieces": [
+      "armchair",
+      "fine chair"
+     ],
+     "role": "seat",
+     "why": [
+      "recovered in sailcloth"
+     ]
+    },
+    {
+     "pieces": [
+      "end table",
+      "narrow night table"
+     ],
+     "role": "table",
+     "why": [
+      "for a lamp and a glass"
+     ],
+     "top": [
+      "candle",
+      "glazed bowl",
+      "book"
+     ],
+     "amount": "some"
+    },
+    {
+     "goods": "household",
+     "floor": 1.0,
+     "items": [
+      "ewer",
+      "glazed pot",
+      "basket",
+      "book"
+     ],
+     "why": [
+      "a ewer and a glazed pot",
+      "two books on a basket"
+     ],
+     "amount": "some"
+    },
+    {
+     "pieces": [
+      "tall jar on a foot",
+      "tall jar"
+     ],
+     "role": "store",
+     "why": [
+      "one of a pair"
+     ]
+    }
+   ],
+   "wall": "salon"
+  },
+  "betting": {
+   "must": [],
+   "may": [
+    {
+     "pieces": [
+      "stack of small casks",
+      "stack of crates"
+     ],
+     "role": "store",
+     "why": [
+      "beer, at twice the price"
+     ]
+    },
+    {
+     "pieces": [
+      "store barrel"
+     ],
+     "role": "container",
+     "why": [
+      "water for the sand and the wounded"
+     ],
+     "owner": true,
+     "contents": "food",
+     "lock": 0
+    },
+    {
+     "goods": "stores",
+     "floor": 1.2,
+     "items": [
+      "bucket",
+      "basket",
+      "meat",
+      "crocodile meat",
+      "broom"
+     ],
+     "why": [
+      "a bucket of meat and a broom",
+      "baskets and a bucket"
+     ],
+     "amount": "full"
+    },
+    {
+     "pieces": [
+      "tied sack"
+     ],
+     "role": "store",
+     "why": [
+      "clean sand"
+     ]
+    },
+    {
+     "pieces": [
+      "stool"
+     ],
+     "role": "seat",
+     "why": [
+      "the runner's, out of reach of the bars"
+     ]
+    }
+   ],
+   "wall": "garrison"
+  },
+  "forge": {
+   "must": [],
+   "may": [
+    {
+     "pieces": [
+      "anvil"
+     ],
+     "role": "station",
+     "why": [
+      "a Legion anvil, its stamp still on it"
+     ]
+    },
+    {
+     "pieces": [
+      "grindstone"
+     ],
+     "role": "station",
+     "why": [
+      "turned by whoever is in trouble"
+     ]
+    },
+    {
+     "pieces": [
+      "armour bench"
+     ],
+     "role": "station",
+     "why": [
+      "straps and rivets"
+     ]
+    },
+    {
+     "goods": "tools",
+     "floor": 1.2,
+     "items": [
+      "tong",
+      "hammer",
+      "ingot iron",
+      "charcoal",
+      "bucket"
+     ],
+     "why": [
+      "tongs, a hammer and two ingots",
+      "charcoal in a bucket"
+     ],
+     "amount": "full"
+    },
+    {
+     "pieces": [
+      "firewood"
+     ],
+     "role": "store",
+     "why": [
+      "to start it"
+     ]
+    },
+    {
+     "pieces": [
+      "store barrel"
+     ],
+     "role": "container",
+     "why": [
+      "to quench in"
+     ],
+     "owner": true,
+     "contents": "food",
+     "lock": 0
+    },
+    {
+     "pieces": [
+      "weapon rack"
+     ],
+     "role": "store",
+     "why": [
+      "not yet paid for"
+     ]
+    }
+   ],
+   "wall": "garrison"
+  }
+ }
+}

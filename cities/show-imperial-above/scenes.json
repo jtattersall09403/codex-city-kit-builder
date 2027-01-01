@@ -1,0 +1,645 @@
+{
+ "kit": "imperial-above",
+ "scenes": [
+  {
+   "id": "cage-watch",
+   "title": "The cage on the Thorn road",
+   "peoples": [
+    "empire"
+   ],
+   "review": true,
+   "line": "Giant snakes hunt this road after dark, so the soldiers who watch it sleep in an iron cage that the Legion built for beasts, and the beasts are in the pit below.",
+   "centre": [
+    0,
+    0
+   ],
+   "radius": 38,
+   "rooms": [
+    "BeastPit"
+   ],
+   "start": [
+    -7,
+    -19,
+    -0.11,
+    15
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "from the road",
+     "eye": [
+      -10.5,
+      -17.0,
+      1.75
+     ],
+     "look": [
+      0.6,
+      0,
+      5.4
+     ],
+     "lens": 24
+    },
+    {
+     "name": "at the foot of the steps",
+     "eye": [
+      2.3,
+      -18.6,
+      1.8
+     ],
+     "look": [
+      -0.35,
+      -4,
+      4.1
+     ],
+     "lens": 21
+    },
+    {
+     "name": "from the well",
+     "eye": [
+      15.0,
+      -4.0,
+      1.7
+     ],
+     "look": [
+      0,
+      0.5,
+      5.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "inside the cage",
+     "eye": [
+      -0.6,
+      -4.5,
+      4.55
+     ],
+     "look": [
+      0.6,
+      4,
+      3.9
+     ],
+     "lens": 17
+    },
+    {
+     "name": "by the scaffold",
+     "eye": [
+      -15.6,
+      -4.2,
+      1.75
+     ],
+     "look": [
+      -4,
+      2,
+      4.6
+     ],
+     "lens": 24
+    },
+    {
+     "name": "on the sand",
+     "room": "BeastPit",
+     "eye": [
+      -0.5,
+      -4.75,
+      1.68
+     ],
+     "look": [
+      1.6,
+      4.2,
+      1.15
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the burst pen",
+     "room": "BeastPit",
+     "eye": [
+      -0.8,
+      0.6,
+      1.5
+     ],
+     "look": [
+      5.4,
+      5.8,
+      1.35
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the benches",
+     "room": "BeastPit",
+     "eye": [
+      0.9,
+      -1.5,
+      1.6
+     ],
+     "look": [
+      -5.0,
+      -4.2,
+      0.7
+     ],
+     "lens": 18
+    }
+   ],
+   "stands_for": [
+    "outpost-23-m64",
+    "blackrose-prison",
+    "fort-reedmoth",
+    "imperial-ruin-22-m105"
+   ],
+   "covers": [],
+   "props": "imp"
+  },
+  {
+   "id": "flooded-fort",
+   "title": "The fort that became a lake",
+   "peoples": [
+    "empire"
+   ],
+   "review": true,
+   "line": "The drains of this Legion fort were blocked when the Legion marched out, and its yard filled; whoever holds it now goes in by plank or by boat, and sleeps on the one dry bank.",
+   "centre": [
+    200,
+    0
+   ],
+   "radius": 40,
+   "rooms": [
+    "GateRoom",
+    "GateBarracks"
+   ],
+   "start": [
+    200,
+    -31,
+    0.22999999999999998,
+    0
+   ],
+   "hour": "day",
+   "views": [
+    {
+     "name": "from the track",
+     "eye": [
+      192.5,
+      -33.5,
+      1.9
+     ],
+     "look": [
+      200.8,
+      -14,
+      5.0
+     ],
+     "lens": 22
+    },
+    {
+     "name": "at the gate",
+     "eye": [
+      203.6,
+      -27.4,
+      1.65
+     ],
+     "look": [
+      199.2,
+      -15,
+      4.0
+     ],
+     "lens": 21
+    },
+    {
+     "name": "the yard from the planks",
+     "eye": [
+      204.5,
+      -8.6,
+      1.6
+     ],
+     "look": [
+      195.4,
+      9,
+      2.3
+     ],
+     "lens": 20
+    },
+    {
+     "name": "back from the bank",
+     "eye": [
+      201.5,
+      9.6,
+      1.72
+     ],
+     "look": [
+      195.4,
+      -11,
+      4.0
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the torn tower",
+     "eye": [
+      201.2,
+      3.2,
+      1.55
+     ],
+     "look": [
+      217,
+      -11,
+      4.6
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the captain's room",
+     "room": "GateRoom",
+     "eye": [
+      0.62,
+      3.25,
+      1.64
+     ],
+     "look": [
+      7.2,
+      3.75,
+      1.28
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the strongroom",
+     "room": "GateRoom",
+     "eye": [
+      4.85,
+      4.42,
+      1.62
+     ],
+     "look": [
+      9.6,
+      4.32,
+      1.26
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the long table",
+     "room": "GateBarracks",
+     "eye": [
+      7.45,
+      1.25,
+      1.65
+     ],
+     "look": [
+      0.5,
+      3.7,
+      1.15
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the bunks",
+     "room": "GateBarracks",
+     "eye": [
+      8.75,
+      2.15,
+      1.62
+     ],
+     "look": [
+      15,
+      3.35,
+      1.12
+     ],
+     "lens": 16
+    }
+   ],
+   "stands_for": [
+    "imperial-ruin-m23-m103",
+    "fort-rustmoth",
+    "fort-willowmoth",
+    "fort-silvermoth",
+    "fort-gysilla",
+    "rainbreaker-keep",
+    "southwatch-keep",
+    "fort-shellmoth",
+    "imperial-ruin-2-m109",
+    "imperial-ruin-22-m105",
+    "imperial-ruin-14-m109",
+    "fort-swiftmoth",
+    "fort-reedmoth"
+   ],
+   "covers": [],
+   "props": "imp"
+  },
+  {
+   "id": "reef-light",
+   "title": "The light on the reef",
+   "peoples": [
+    "empire"
+   ],
+   "review": true,
+   "line": "The Company left this lighthouse two floors high, so its keeper roofed the top with a tarred sail; on the next rock somebody has put a second lamp where no light ought to be.",
+   "centre": [
+    400,
+    0
+   ],
+   "radius": 36,
+   "rooms": [
+    "LampTower"
+   ],
+   "start": [
+    395.4,
+    -13.2,
+    0.6100000000000001,
+    10
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the landing",
+     "eye": [
+      393.4,
+      -19.5,
+      1.6
+     ],
+     "look": [
+      399.4,
+      0,
+      5.2
+     ],
+     "lens": 22
+    },
+    {
+     "name": "up the stair",
+     "eye": [
+      389.4,
+      -6.4,
+      1.5
+     ],
+     "look": [
+      399.4,
+      0.6,
+      4.5
+     ],
+     "lens": 21,
+     "hour": "dusk"
+    },
+    {
+     "name": "from the water",
+     "eye": [
+      375,
+      -11.5,
+      1.2
+     ],
+     "look": [
+      395,
+      4,
+      4.4
+     ],
+     "lens": 26
+    },
+    {
+     "name": "under the sail",
+     "eye": [
+      399.1,
+      -3.05,
+      9.38
+     ],
+     "look": [
+      401.35,
+      1.7,
+      8.55
+     ],
+     "lens": 15
+    },
+    {
+     "name": "the shed and the sea side",
+     "eye": [
+      417.5,
+      -3.5,
+      1.5
+     ],
+     "look": [
+      403,
+      3.5,
+      4.2
+     ],
+     "lens": 24,
+     "hour": "morning"
+    },
+    {
+     "name": "the kitchen",
+     "room": "LampTower",
+     "eye": [
+      1.35,
+      1.75,
+      1.68
+     ],
+     "look": [
+      -2.7,
+      -2.0,
+      1.2
+     ],
+     "lens": 15
+    },
+    {
+     "name": "by the stair",
+     "room": "LampTower",
+     "eye": [
+      -2.3,
+      -1.3,
+      1.65
+     ],
+     "look": [
+      3.4,
+      1.6,
+      1.5
+     ],
+     "lens": 16
+    },
+    {
+     "name": "where they sleep",
+     "room": "LampTower",
+     "eye": [
+      -2.2,
+      1.9,
+      5.25
+     ],
+     "look": [
+      1.9,
+      -2.2,
+      4.5
+     ],
+     "lens": 16
+    }
+   ],
+   "stands_for": [
+    "seafalls-lighthouse",
+    "imperial-ruin-m34-m96",
+    "lighthouse-9-m114",
+    "imperial-ruin-m17-m113",
+    "imperial-ruin-18-m112",
+    "imperial-ruin-m19-m74",
+    "aphon-belvedere",
+    "agia-nero",
+    "rainbreaker-keep"
+   ],
+   "covers": [],
+   "props": "imp"
+  },
+  {
+   "id": "drowned-street",
+   "title": "The drowned street",
+   "peoples": [
+    "empire"
+   ],
+   "review": true,
+   "line": "The governors' street went under when the sea came in, and salvagers live in its upper rooms, walking from gallery to gallery and selling what they bring up from the floors below.",
+   "centre": [
+    600,
+    0
+   ],
+   "radius": 40,
+   "rooms": [
+    "VillaRooms"
+   ],
+   "start": [
+    601.3,
+    6.0,
+    0.8400000000000001,
+    250
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "down the canal",
+     "eye": [
+      622.5,
+      -1.6,
+      1.9
+     ],
+     "look": [
+      592,
+      3.2,
+      3.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from a boat",
+     "eye": [
+      580,
+      -4.2,
+      1.1
+     ],
+     "look": [
+      596,
+      7.5,
+      3.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "on the crossing",
+     "eye": [
+      603.4,
+      -4.0,
+      2.41
+     ],
+     "look": [
+      590.5,
+      9,
+      3.0
+     ],
+     "lens": 21
+    },
+    {
+     "name": "the gallery",
+     "eye": [
+      583.4,
+      4.7,
+      2.4
+     ],
+     "look": [
+      594.5,
+      6.2,
+      1.95
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the pipes",
+     "eye": [
+      562.5,
+      -9.5,
+      1.7
+     ],
+     "look": [
+      572.5,
+      1.0,
+      3.9
+     ],
+     "lens": 22
+    },
+    {
+     "name": "across to the ruin",
+     "eye": [
+      596.6,
+      4.6,
+      2.41
+     ],
+     "look": [
+      592,
+      -11,
+      2.4
+     ],
+     "lens": 22
+    },
+    {
+     "name": "the salon",
+     "room": "VillaRooms",
+     "eye": [
+      5.2,
+      0.75,
+      1.66
+     ],
+     "look": [
+      0.7,
+      5.4,
+      1.15
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the stair into the water",
+     "room": "VillaRooms",
+     "eye": [
+      6.15,
+      5.15,
+      1.76
+     ],
+     "look": [
+      3.1,
+      6.75,
+      -0.45
+     ],
+     "lens": 15
+    },
+    {
+     "name": "the back room",
+     "room": "VillaRooms",
+     "eye": [
+      9.25,
+      0.8,
+      1.65
+     ],
+     "look": [
+      8.35,
+      6.6,
+      1.05
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "lilmoth",
+    "aphon-belvedere"
+   ],
+   "covers": [],
+   "props": "imp"
+  }
+ ]
+}

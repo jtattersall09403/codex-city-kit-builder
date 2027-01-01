@@ -1,0 +1,47 @@
+[
+ {
+  "space": "cage-yard",
+  "made_by": "cage.py:outside",
+  "for": "the sergeant and four soldiers sleep behind bars; travellers wait at the chain"
+ },
+ {
+  "space": "BeastPit",
+  "made_by": "cage.py:pit",
+  "for": "beasts fight on the sand; a runner takes bets"
+ },
+ {
+  "space": "fort-yard",
+  "made_by": "fort.py:outside",
+  "for": "a flooded yard between a green gate and the barracks"
+ },
+ {
+  "space": "GateRoom",
+  "made_by": "fort.py:gateroom",
+  "for": "the captain's room over the gate, with the strongroom behind its grille"
+ },
+ {
+  "space": "GateBarracks",
+  "made_by": "fort.py:barracks",
+  "for": "the mess at one end, bunks at the other"
+ },
+ {
+  "space": "reef",
+  "made_by": "light_.py:outside",
+  "for": "the landing, the stair round the tower and the lamp under its sail"
+ },
+ {
+  "space": "LampTower",
+  "made_by": "light_.py:tower_room",
+  "for": "the keeper's kitchen and the sleeping room over it"
+ },
+ {
+  "space": "drowned-street",
+  "made_by": "street.py:outside",
+  "for": "the canal between the villas and the walks over their roofs"
+ },
+ {
+  "space": "VillaRooms",
+  "made_by": "street.py:rooms",
+  "for": "salvagers live over the water in a governor's salon"
+ }
+]

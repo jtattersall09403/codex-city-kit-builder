@@ -495,6 +495,92 @@
    "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md"
   },
   {
+   "id": "imperial-above",
+   "name": "Imperial above ground",
+   "kind": "family",
+   "state": "in work",
+   "look": "Grey squared stone with bands of dark brick, gatehouses and towers whole or torn open to their floors, a great iron cage, a lighthouse under a tarred sail, rose villas in the tide; green with damp from the foot up",
+   "own": [
+    "the iron cage over a beast pit",
+    "the gatehouse that is one sheet of creeper, its yard a lake",
+    "the sail hood on spars over a tower that was never finished",
+    "the street of drowned villas with the bronze pipes at its sea end"
+   ],
+   "picture": "images/kits/imperial-frontier.jpg",
+   "styles": [
+    "kind.imperial-ruin"
+   ],
+   "family": [
+    "imperial-frontier"
+   ],
+   "must_contain": "the fort set, ruin set and drowned set that the Gideon kit still lacked",
+   "first_place": "outpost-23-m64",
+   "places": [
+    "agia-nero",
+    "aphon-belvedere",
+    "blackrose-prison",
+    "fort-chalkmoth",
+    "fort-gysilla",
+    "fort-reedmoth",
+    "fort-rustmoth",
+    "fort-shellmoth",
+    "fort-silvermoth",
+    "fort-swiftmoth",
+    "fort-willowmoth",
+    "imperial-ruin-14-m109",
+    "imperial-ruin-18-m112",
+    "imperial-ruin-2-m109",
+    "imperial-ruin-22-m105",
+    "imperial-ruin-m17-m113",
+    "imperial-ruin-m19-m74",
+    "imperial-ruin-m19-m82",
+    "imperial-ruin-m23-m103",
+    "imperial-ruin-m34-m96",
+    "lighthouse-9-m114",
+    "lilmoth",
+    "outpost-23-m64",
+    "rainbreaker-keep",
+    "seafalls-lighthouse",
+    "southwatch-keep"
+   ],
+   "by": "kit lane imperial-above",
+   "updated": "2027-01-01",
+   "evidence": "docs/identities/imperial-above/requirements.md",
+   "folders": [
+    "cities/show-imperial-above",
+    "kits/imperial-above"
+   ],
+   "branch": "kits/id-imperial-above",
+   "session": "paused 1 January 2027, pull request 38: 3 of 9 scenes and rooms have passed; docs/identities/imperial-above/handover.md on the branch",
+   "borrows": [
+    {
+     "file": "kits/imperial-workings",
+     "why": "the same family: its drum, vaults, doors, growth and gear are called as they are"
+    }
+   ],
+   "held": [
+    "every tree: likenesses here, the held trees in the mod",
+    "every loose thing a player can take",
+    "anvil, grindstone and the game's own furniture"
+   ],
+   "score": {
+    "is": 91.6,
+    "passed": 3,
+    "of": 9,
+    "unread": [],
+    "short": {
+     "BeastPit": 85.3,
+     "cage-watch": 87,
+     "flooded-fort": 90.5,
+     "GateRoom": 90.8,
+     "reef-light": 91,
+     "VillaRooms": 92.8
+    },
+    "from": "cities/show-imperial-above",
+    "at": "2027-01-01"
+   }
+  },
+  {
    "id": "wild-deep",
    "name": "Wild Deep",
    "kind": "family",

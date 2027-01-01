@@ -1,0 +1,189 @@
+{
+ "leave": "its ramp, webs, red lanterns and round niches, which are Velothi; ours is brick over stone, with benches and pens",
+ "study_sha": "4cdfc80b3b59e76a2ec8d4ee99e2dfbb2826421095bcbf257cc3c68c0b507ceb",
+ "renders": [
+  "cage-watch-6.jpg",
+  "cage-watch-7.jpg",
+  "cage-watch-8.jpg"
+ ],
+ "renders_sha": [
+  "1caf1c75254446e91f39b16707cf32063fad989085ed2459f233085313e90917",
+  "365710852835c80fa055fbd717e60d862c07a00a8a966cbf59a497d55e423456",
+  "23e521ca4ae3eba72f72e9570aa11a6d01b540d032795200b75ab1a43e03f0d8"
+ ],
+ "whole": {
+  "says": "Study is richer in wear and growth: moss, ivy, webs, ringed deep niches, ring backplates. Ours is full (roof, grille, cages, corbelled piers) but its ironwork is faceted and flat and the stone repeats the same dents, with no growth.",
+  "score": 88
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Round niche with a thick dressed voussoir ring, deep reveal, red lantern on a chain and vessels, mossed ashlar, trailing plant",
+   "ours": [
+    4.2,
+    1.6,
+    5.3,
+    3.5
+   ],
+   "render": 3,
+   "there": "Arched niche with cut voussoir ring, sill and candle in brick wall",
+   "says": "Study richer: deep round reveal and dished back, mossed joints, trailing plant. Ours has good voussoirs but a shallow flat-backed niche and no growth.",
+   "score": 80
+  },
+  {
+   "square": "A2",
+   "shows": "Heavy forged chain and ring before a niche in curved ashlar wall, cobwebs and light shaft",
+   "ours": [
+    7.5,
+    0,
+    9,
+    2
+   ],
+   "render": 1,
+   "there": "Chain links, large ring and cap of a hanging cage under timber roof",
+   "says": "Study richer: evenly forged links, pitted iron. Ours ring and links are visibly faceted, smooth and flat.",
+   "score": 80
+  },
+  {
+   "square": "A3",
+   "shows": "Verdigris pulley wheel with forked iron bracket on a stepped stone corbel, chain, cobwebs",
+   "ours": [
+    2.5,
+    0,
+    4.6,
+    3.8
+   ],
+   "render": 2,
+   "there": "Corbelled stone capital with curved timber braces and iron straps",
+   "says": "Ours is as layered in stone and timber; study richer in worked metal (spoked wheel, riveted bracket) where ours has plain flat straps, and no growth.",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "Round niche with dressed ring, lantern and urn, angled ashlar and a stone buttress",
+   "ours": [
+    4.1,
+    0,
+    7.6,
+    5.2
+   ],
+   "render": 3,
+   "there": "Niche, brick over ashlar, red banner, vine and corbelled pier",
+   "says": "Near equal in variety; study's niche is deeper and its ashlar less repetitive; our brick and banner are flat.",
+   "score": 92
+  },
+  {
+   "square": "B1",
+   "shows": "Curved ledge courses of dark stone with moss, niche sill with vessels and a cloth",
+   "ours": [
+    3.2,
+    3.2,
+    6.6,
+    6.8
+   ],
+   "render": 3,
+   "there": "Ashlar courses and stone bench ledge with an iron ring",
+   "says": "Study richer: mossed ledges, varied joints and wear. Ours repeats the same stamped dents on block after block, no moss.",
+   "score": 85
+  },
+  {
+   "square": "B2",
+   "shows": "Hanging iron cage of strap hoops, rivets and domed top",
+   "ours": [
+    4.3,
+    0,
+    6.3,
+    4.3
+   ],
+   "render": 2,
+   "there": "Hanging strap-iron cage with riveted hoops and domed top",
+   "says": "Study richer: round hoops, bold rivets, pitting, fitted base. Ours hoops are polygonal, rivets flat dots, base a plain disc.",
+   "score": 85
+  },
+  {
+   "square": "B3",
+   "shows": "Smaller hanging cage on a chain before tiered curved stone courses",
+   "ours": [
+    7.3,
+    0.8,
+    9.0,
+    4.1
+   ],
+   "render": 1,
+   "there": "Hanging cage with ring hanger before brick and timber",
+   "says": "Near the study's make; ours hoops and ring are faceted and the iron has less relief.",
+   "score": 88
+  },
+  {
+   "square": "B4",
+   "shows": "Curving ramp of wet flags with a heavy coped parapet and iron ring mounts",
+   "ours": [
+    0.8,
+    4.6,
+    8.3,
+    8.2
+   ],
+   "render": 3,
+   "there": "Curved stone ledge with posts, coping and one ring",
+   "says": "Study richer: jointed coping, ring mounts with backplates, wet flagged ramp. Ours has a bare ring with no plate and repeated dents.",
+   "score": 84
+  },
+  {
+   "square": "C1",
+   "shows": "Tall curved ashlar wall with mossed ledges, arched recess and a curved low wall",
+   "ours": [
+    0,
+    0,
+    3.4,
+    7.2
+   ],
+   "render": 3,
+   "there": "Tall wall of brick over ashlar with corbelled pier, post and lantern",
+   "says": "Near equal; study has deeper relief, arched recess and moss on the ledges; ours courses are flat and clean.",
+   "score": 90
+  },
+  {
+   "square": "C2",
+   "shows": "Flagged sunken floor with a stone altar slab, lamps on stands and wall discs",
+   "ours": [
+    2.4,
+    5.4,
+    6.8,
+    9.2
+   ],
+   "render": 1,
+   "there": "Two-step round stone dais with carved band, post and chain",
+   "says": "Dais is well made; study's floor and altar have more varied stone and relief, ours carved band is a visibly repeated strip.",
+   "score": 88
+  },
+  {
+   "square": "C3",
+   "shows": "Massive coping blocks with grain, moss and a verdigris ring mount; bedding below",
+   "ours": [
+    3.1,
+    4.6,
+    6.3,
+    6.9
+   ],
+   "render": 3,
+   "there": "Stone coping slabs over a curved bench wall with a ring",
+   "says": "Study much richer: heavy rounded grained blocks, moss, riveted ring mount. Ours slabs repeat identical pock dents and overlap as thin plates; ring has no mount.",
+   "score": 78
+  },
+  {
+   "square": "C4",
+   "shows": "Large irregular wet flagstones with pooled water and a ring",
+   "ours": [
+    0,
+    7.0,
+    2.6,
+    9.2
+   ],
+   "render": 2,
+   "there": "Irregular flagstones and kerb blocks before a barred cell",
+   "says": "Study richer: thick fitted flags with worn edges and fine grain. Ours flags are thin plates with wide black gaps and soft texture.",
+   "score": 84
+  }
+ ],
+ "whole_sha": "524a3f16f780aad17596819bd52c804e1ec6d1777103f40c6254648d6b000e46"
+}
