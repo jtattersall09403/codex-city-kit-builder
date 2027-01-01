@@ -1,0 +1,133 @@
+{
+ "room": "LakeMarket",
+ "kind": "works",
+ "about": "samples brought to the doors",
+ "whose": "the quay merchant",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "sample0",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "spot-sample0"
+   },
+   "why": "salt",
+   "pose": [
+    -9.1,
+    7.0,
+    0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "sample1",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-sample1"
+   },
+   "why": "writing reeds",
+   "pose": [
+    -4.4,
+    7.0,
+    -0.002,
+    0.0
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "sample2",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "spot-sample2"
+   },
+   "why": "a bolt rope",
+   "pose": [
+    0.75,
+    7.0,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "sample3",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-sample3"
+   },
+   "why": "roots",
+   "pose": [
+    4.92,
+    7.0,
+    0.0,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "sample4",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "fills": "spot-sample4"
+   },
+   "why": "oysters",
+   "pose": [
+    9.1,
+    7.0,
+    -0.003,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "tools",
+   "role": "goods",
+   "put": {
+    "on": "floor-tools"
+   },
+   "goods": "stores",
+   "owner": "the quay merchant",
+   "amount": "some",
+   "items": [
+    "HearthFires.esm:003011",
+    "HearthFires.esm:00300F",
+    "King of the Murkmire.esp:03611A",
+    "Skyrim.esm:0AEBF7"
+   ],
+   "why": "hardware and its bill"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

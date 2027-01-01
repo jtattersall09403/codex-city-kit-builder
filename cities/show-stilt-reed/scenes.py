@@ -1,9 +1,9 @@
-"""python cities/show-stilt-reed/scenes.py     Writes scenes.json: the five scenes for the owner's page, in the show's own metres."""
+"""python cities/show-stilt-reed/scenes.py     Writes scenes.json: the six scenes for the owner's page, in the show's own metres."""
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-AT = dict(weir=(0, 0), spike=(200, 0), steps=(0, 200), harbour=(200, 200), gallery=(400, 0))
+AT = dict(lake=(400, 200), weir=(0, 0), spike=(200, 0), steps=(0, 200), harbour=(200, 200), gallery=(400, 0))
 
 
 def o(name, x, y, *r):
@@ -46,6 +46,22 @@ S = [
           [("From the water", (2, -26, 1.8), (6, 0, 3.6), 22), ("The yard", (-3, -11, 2.3), (8, -2, 3.4), 18), ("The lower street", (2.3, .2, 2.6), (12, -.2, 2.2), 16), ("The upper street", (11.0, -.6, 5.2), (0, .1, 4.8), 16), ("Over the shaft", (16.5, -14, 2.4), (8, -6, 3), 20), ("In the glass-splitter's room", "BurntRoom", (-.3, 1.5, 1.7), (.3, -1.4, .8), 13)],
           ["jarecai", "kharaxos", "outpost-m15-m112", "outpost-m16-m87", "outpost-m19-m103", "outpost-m11-m102", "outpost-m13-m96", "abandoned-village-m10-m100"], ["gallery bays", "reed panels", "casing with a stair", "headframe and fire basket"], review=False, names=dict(BurntRoom="The glass-splitter's room")),
 ]
+SHOPS = ["SaltHouse","InkHouse","SailHouse","ReedHouse","PearlHouse"]
+LAKE = dict(zip(SHOPS+["CraneHouse","AleHouse"],["The salt factor","The copyist","The sailmaker","The herbalist","The pearl buyer","The council winch","The lantern taproom"]))
+S.append(scene("lake","lake-table","The town on one floor",["murkmire-coast"],
+               "Merchants live above a wood of lamps. Porters carry rice up the front stair and stop at the taproom on the turn.",42,
+               list(LAKE),(-2.4,-5.4,.65,0),"day",
+               [("From the ferry",(0,-28,2.),(0,2,6.25),26),
+                ("Through the piles",(5.95,-6.8,1.44),(.2,8,2.7),21),
+                ("The turning stair",(-2.54,-5.51,2.23),(-2.93,1.18,4.18),17),
+                ("The five shops",(-11.84,3.63,7.63),(1.8,7.76,8.52),18),
+                ("The hoist from the east",(20.8,-12.6,7.5),(9.6,-.8,7.7),20),
+                ("From the back channel",(13.3,23.8,3.6),(-4.2,8.2,6.1),19)]
+               +[(LAKE[k],k,(.15,-2.33,1.66),(-.32,1.27,1.18),14) for k in SHOPS]
+               +[(LAKE["CraneHouse"],"CraneHouse",(.02,-1.83,1.65),(-.1,.86,1.15),13),
+                 (LAKE["AleHouse"],"AleHouse",(3.03,.06,1.65),(-1.32,.12,1.16),16)],
+               ["truowa"],["whole trees and fallen timber","braced street","hoist and light well","five tiled fronts","drinking house on the stair"],names=LAKE))
+
 if __name__ == "__main__":
     (HERE/"scenes.json").write_text(json.dumps(dict(kit="stilt-reed", scenes=S), indent=1)+"\n")
     print(len(S), "scenes,", sum(s["review"] for s in S), "for review")

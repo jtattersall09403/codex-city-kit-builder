@@ -852,6 +852,247 @@
    "names": {
     "BurntRoom": "The glass-splitter's room"
    }
+  },
+  {
+   "id": "lake-table",
+   "title": "The town on one floor",
+   "peoples": [
+    "murkmire-coast"
+   ],
+   "review": true,
+   "line": "Merchants live above a wood of lamps. Porters carry rice up the front stair and stop at the taproom on the turn.",
+   "centre": [
+    400,
+    200
+   ],
+   "radius": 42,
+   "rooms": [
+    "SaltHouse",
+    "InkHouse",
+    "SailHouse",
+    "ReedHouse",
+    "PearlHouse",
+    "CraneHouse",
+    "AleHouse"
+   ],
+   "start": [
+    397.6,
+    194.6,
+    0.65,
+    0
+   ],
+   "hour": "day",
+   "water": 0.0,
+   "views": [
+    {
+     "name": "From the ferry",
+     "eye": [
+      400,
+      172,
+      2.0
+     ],
+     "look": [
+      400,
+      202,
+      6.25
+     ],
+     "lens": 26
+    },
+    {
+     "name": "Through the piles",
+     "eye": [
+      405.95,
+      193.2,
+      1.44
+     ],
+     "look": [
+      400.2,
+      208,
+      2.7
+     ],
+     "lens": 21
+    },
+    {
+     "name": "The turning stair",
+     "eye": [
+      397.46,
+      194.49,
+      2.23
+     ],
+     "look": [
+      397.07,
+      201.18,
+      4.18
+     ],
+     "lens": 17
+    },
+    {
+     "name": "The five shops",
+     "eye": [
+      388.16,
+      203.63,
+      7.63
+     ],
+     "look": [
+      401.8,
+      207.76,
+      8.52
+     ],
+     "lens": 18
+    },
+    {
+     "name": "The hoist from the east",
+     "eye": [
+      420.8,
+      187.4,
+      7.5
+     ],
+     "look": [
+      409.6,
+      199.2,
+      7.7
+     ],
+     "lens": 20
+    },
+    {
+     "name": "From the back channel",
+     "eye": [
+      413.3,
+      223.8,
+      3.6
+     ],
+     "look": [
+      395.8,
+      208.2,
+      6.1
+     ],
+     "lens": 19
+    },
+    {
+     "name": "The salt factor",
+     "room": "SaltHouse",
+     "eye": [
+      0.15,
+      -2.33,
+      1.66
+     ],
+     "look": [
+      -0.32,
+      1.27,
+      1.18
+     ],
+     "lens": 14
+    },
+    {
+     "name": "The copyist",
+     "room": "InkHouse",
+     "eye": [
+      0.15,
+      -2.33,
+      1.66
+     ],
+     "look": [
+      -0.32,
+      1.27,
+      1.18
+     ],
+     "lens": 14
+    },
+    {
+     "name": "The sailmaker",
+     "room": "SailHouse",
+     "eye": [
+      0.15,
+      -2.33,
+      1.66
+     ],
+     "look": [
+      -0.32,
+      1.27,
+      1.18
+     ],
+     "lens": 14
+    },
+    {
+     "name": "The herbalist",
+     "room": "ReedHouse",
+     "eye": [
+      0.15,
+      -2.33,
+      1.66
+     ],
+     "look": [
+      -0.32,
+      1.27,
+      1.18
+     ],
+     "lens": 14
+    },
+    {
+     "name": "The pearl buyer",
+     "room": "PearlHouse",
+     "eye": [
+      0.15,
+      -2.33,
+      1.66
+     ],
+     "look": [
+      -0.32,
+      1.27,
+      1.18
+     ],
+     "lens": 14
+    },
+    {
+     "name": "The council winch",
+     "room": "CraneHouse",
+     "eye": [
+      0.02,
+      -1.83,
+      1.65
+     ],
+     "look": [
+      -0.1,
+      0.86,
+      1.15
+     ],
+     "lens": 13
+    },
+    {
+     "name": "The lantern taproom",
+     "room": "AleHouse",
+     "eye": [
+      3.03,
+      0.06,
+      1.65
+     ],
+     "look": [
+      -1.32,
+      0.12,
+      1.16
+     ],
+     "lens": 16
+    }
+   ],
+   "stands_for": [
+    "truowa"
+   ],
+   "covers": [
+    "whole trees and fallen timber",
+    "braced street",
+    "hoist and light well",
+    "five tiled fronts",
+    "drinking house on the stair"
+   ],
+   "names": {
+    "SaltHouse": "The salt factor",
+    "InkHouse": "The copyist",
+    "SailHouse": "The sailmaker",
+    "ReedHouse": "The herbalist",
+    "PearlHouse": "The pearl buyer",
+    "CraneHouse": "The council winch",
+    "AleHouse": "The lantern taproom"
+   }
   }
  ]
 }

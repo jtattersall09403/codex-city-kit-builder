@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, lakerooms.py and yards.py contain the first furnishing pass with clearances being adjusted. Next check the new settings and attach the cameras.
+In hand, scenes.py, lakefront.py and lakerooms.py have the new views and fixes for a pile under the gallery and a desk seat. Next recheck LakeQuay and SaltHouse and build place.py.
 
 ## For the lead
 

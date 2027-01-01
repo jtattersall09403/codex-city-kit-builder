@@ -15,19 +15,19 @@
    "piece": "small chest",
    "role": "container",
    "put": {
-    "against": "e",
+    "against": "n",
     "in": "zone:A",
-    "along": 0.76
+    "along": 0.88
    },
    "why": "uncalled pledges",
    "contents": "valuables",
    "lock": 3,
    "owner": "winch keeper",
    "pose": [
-    1.783,
-    -0.927,
+    1.329,
+    1.782,
     0.0,
-    4.672
+    6.244
    ],
    "form": "ware:OakChestSmallStore"
   },
@@ -96,13 +96,13 @@
      0.43,
      0.5
     ],
-    "foot": 1.86
+    "foot": 1.76
    },
    "why": "to count change by",
    "pose": [
-    -1.792,
+    -1.711,
     -0.34,
-    1.86,
+    1.76,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"

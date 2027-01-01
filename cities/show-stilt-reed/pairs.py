@@ -9,6 +9,8 @@ STUDY, DRAWN, OUT = ROOT/"docs/identities/stilt-reed/studies", ROOT/"work/draw",
 OF = dict(weir="weir-house-1", WeirHouse="weir-house-6", PostHouse="weir-house-8", skull="bone-post-5", HutLow="bone-post-6", HutHigh="bone-post-7", ClayCellar="bone-post-8", SkullRoom="bone-post-9",
           steps="drowned-steps-1", StiltHall="drowned-steps-6", RoseHouse="drowned-steps-8", harbour="two-harbours-1", Vault="two-harbours-6", RoofHouse="two-harbours-8", HullHouse="two-harbours-9", gallery="burnt-gallery-1", BurntRoom="burnt-gallery-6")
 
+OF.update(lake="lake-table-1", SaltHouse="lake-table-7", InkHouse="lake-table-8", SailHouse="lake-table-9", ReedHouse="lake-table-10", PearlHouse="lake-table-11", CraneHouse="lake-table-12", AleHouse="lake-table-13")
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for k in sys.argv[1:] or OF:

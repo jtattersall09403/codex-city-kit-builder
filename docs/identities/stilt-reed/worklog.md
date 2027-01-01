@@ -93,3 +93,4 @@ two-harbours passed at 96 / 97.4. All five angles passed. The hanging net still 
 - Build tiled hip roofs and five shopfronts with shared room measurements. lake.py and house.py generate matching tiled roofs and carved shell rails. Next lay the street, crane and split stair in lakefront.py.
 - Assemble the lake block and lifting arm. lakefront.py builds 128 placements with seven doors and two stair flights. Next room, yard and camera records.
 - Fit the seven rooms, dock and daylight market. lakerooms.py and yards.py contain the first furnishing pass with clearances being adjusted. Next check the new settings and attach the cameras.
+- Register the lake table, six outside cameras and seven rooms. scenes.py, lakefront.py and lakerooms.py have the new views and fixes for a pile under the gallery and a desk seat. Next recheck LakeQuay and SaltHouse and build place.py.

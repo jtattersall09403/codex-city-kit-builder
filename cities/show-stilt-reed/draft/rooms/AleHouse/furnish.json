@@ -12,6 +12,44 @@
  },
  "things": [
   {
+   "id": "poster",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.22,
+    "height": 1.67
+   },
+   "why": "colours of the ferry",
+   "pose": [
+    3.458,
+    1.224,
+    1.119,
+    4.712
+   ],
+   "form": "ware:WallCloth"
+  },
+  {
+   "id": "bills",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.82,
+    "height": 1.66
+   },
+   "why": "a route to the back landings",
+   "pose": [
+    3.493,
+    -1.365,
+    1.321,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70F5"
+  },
+  {
    "id": "ale",
    "piece": "wide barrel stand",
    "role": "store",
@@ -192,13 +230,13 @@
      0.43,
      0.5
     ],
-    "foot": 1.86
+    "foot": 1.76
    },
    "why": "to count change by",
    "pose": [
     0.636,
     1.17,
-    1.86,
+    1.76,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
@@ -224,5 +262,18 @@
    "why": "rice, fish stew and ale"
   }
  ],
- "left_free": []
+ "left_free": [
+  {
+   "id": "n",
+   "at": "zone:A",
+   "why": "fixed chart and shelf above the kegs",
+   "wall": "n"
+  },
+  {
+   "id": "s",
+   "at": "zone:A",
+   "why": "two wide openings over the water",
+   "wall": "s"
+  }
+ ]
 }

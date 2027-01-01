@@ -77,14 +77,21 @@
   },
   {
    "id": "desk",
-   "piece": "narrow table",
+   "piece": "square table",
    "role": "table",
    "put": {
     "against": "s",
     "in": "zone:B",
-    "along": 0.32
+    "along": 0.45
    },
-   "why": "private workbench"
+   "why": "private workbench",
+   "pose": [
+    -0.387,
+    -1.833,
+    2.6,
+    3.142
+   ],
+   "form": "Skyrim.esm:02F239"
   },
   {
    "id": "chair",
@@ -96,7 +103,14 @@
     "gap": 0.06
    },
    "why": "for writing",
-   "user": "salt factor"
+   "user": "salt factor",
+   "pose": [
+    -0.387,
+    -0.823,
+    2.6,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:0259E4"
   },
   {
    "id": "lamp-b",
@@ -118,6 +132,44 @@
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "cloth",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.18,
+    "height": 1.78
+   },
+   "why": "the family weave",
+   "pose": [
+    -1.014,
+    2.558,
+    3.83,
+    0.0
+   ],
+   "form": "ware:WallCloth"
+  },
+  {
+   "id": "sign",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.78,
+    "height": 1.78
+   },
+   "why": "a pledge from the boat guild",
+   "pose": [
+    1.958,
+    -2.075,
+    1.23,
+    4.712
+   ],
+   "form": "ware:WallCloth"
   },
   {
    "id": "private",
@@ -238,9 +290,16 @@
      0.43,
      0.5
     ],
-    "foot": 1.86
+    "foot": 1.76
    },
-   "why": "to count change by"
+   "why": "to count change by",
+   "pose": [
+    -0.869,
+    0.55,
+    1.76,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
    "id": "wares",
@@ -274,6 +333,18 @@
    "at": "zone:B",
    "why": "the stair head",
    "wall": "e"
+  },
+  {
+   "id": "chart",
+   "at": "zone:A",
+   "why": "a fixed lake chart and the tools on their lath",
+   "wall": "w"
+  },
+  {
+   "id": "shelf",
+   "at": "zone:B",
+   "why": "a fixed shelf above the washstand",
+   "wall": "w"
   }
  ]
 }

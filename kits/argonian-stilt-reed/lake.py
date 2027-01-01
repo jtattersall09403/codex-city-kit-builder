@@ -42,7 +42,7 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
         for p,q in zip(P[j],P[j,1:]):
             m.tris(WOOD.mat,[hub,p,q] if j else [hub,q,p],
                    [[0,WOOD.v("end",.5)],[.18,WOOD.v("end",.15)],[.18,WOOD.v("end",.85)]],.69)
-    m.hull(P[[0,-1],:-1:6]*( (1.,.94,.94) if down else (.94,.94,1.)))
+    m.hull(P[[0,-1],:-1:6].reshape(-1,3)*( (1.,.94,.94) if down else (.94,.94,1.)))
     if not down:
         for i in range(7):
             theta = (i*math.tau-seed)/7

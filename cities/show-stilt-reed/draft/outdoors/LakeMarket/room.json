@@ -1,0 +1,200 @@
+{
+ "shell": "LakeMarket",
+ "slot": "outdoors/LakeMarket",
+ "title": "The daylight market",
+ "turn": 0,
+ "about": "samples brought to the doors",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the quay merchant"
+ },
+ "operator": "the quay merchant",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -11.0,
+    5.76,
+    0.0,
+    -1.5707963267948966
+   ],
+   "arrival": [
+    -11.0,
+    5.76,
+    0.0,
+    -1.5707963267948966
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -11.6,
+    4.8,
+    0.0
+   ],
+   "hi": [
+    11.6,
+    7.45,
+    3.6
+   ],
+   "floor": 61.480000000000004,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "spot-sample0",
+   "role": "store",
+   "position": [
+    -9.1,
+    7.0,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-sample1",
+   "role": "store",
+   "position": [
+    -4.4,
+    7.0,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-sample2",
+   "role": "store",
+   "position": [
+    0.75,
+    7.0,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-sample3",
+   "role": "store",
+   "position": [
+    4.92,
+    7.0,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-sample4",
+   "role": "store",
+   "position": [
+    9.1,
+    7.0,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-tools",
+   "role": "store",
+   "position": [
+    2.37,
+    7.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [],
+ "gives": [],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  168000.0,
+  154000.0,
+  420.0
+ ],
+ "arrival": [
+  -11.0,
+  5.76,
+  0.0,
+  -1.5707963267948966
+ ],
+ "bounds": {
+  "lo": [
+   -12.6,
+   3.8,
+   -0.2
+  ],
+  "hi": [
+   12.6,
+   8.45,
+   5.0
+  ]
+ }
+}

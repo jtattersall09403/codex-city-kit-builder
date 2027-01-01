@@ -1,0 +1,100 @@
+{
+ "room": "LakeQuay",
+ "kind": "works",
+ "about": "rice and tackle wait for a porter",
+ "whose": "the ferryman",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "spot-sack"
+   },
+   "why": "rice for the taproom",
+   "pose": [
+    -4.01,
+    -4.24,
+    0.0,
+    3.142
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "basket",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket"
+   },
+   "why": "fresh crabs",
+   "pose": [
+    -3.88,
+    -5.16,
+    -0.003,
+    3.142
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "line",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "spot-line"
+   },
+   "why": "a spare painter",
+   "pose": [
+    -0.81,
+    -4.91,
+    -0.003,
+    3.142
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "meal",
+   "role": "goods",
+   "put": {
+    "on": "floor-meal"
+   },
+   "goods": "household",
+   "owner": "the ferryman",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:065C98",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:034C5E"
+   ],
+   "why": "the ferryman's breakfast"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

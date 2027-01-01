@@ -334,7 +334,7 @@ def BurntYard():
 def LakeQuay():
     r = Yard("LakeQuay","lake","Where the ferry ties up","the ferryman",(-4.8,-6.,0.,-3.6),.6,
              "quay","rice and tackle wait for a porter",way=[(-2.4,-5.72),(-2.4,-3.84)],wide=1.35)
-    r.at("sack","tied sack","store",-4.01,-4.24,0,"rice for the taproom")
+    r.at("sack","tied sack","store",-4.32,-4.10,0,"rice for the taproom")
     r.at("basket","net basket","store",-3.88,-5.16,0,"fresh crabs")
     r.at("line","rope coil","store",-.81,-4.91,0,"a spare painter")
     r.lay("meal",-1.,-4.12,"household",["bread","beaker","ale"],"the ferryman's breakfast")
