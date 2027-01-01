@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street ownlook 95. Close readings under way. Rebuild the pot opening in fittings.py and check the walk.
+**In hand** — Middle street 92 after close comparison. Rebuild the foreground planting bed in street.py, hang cloth and soften the paving.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -29,13 +29,13 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | SleepersHouse | 96 / 97.8 | passed 1 January (97, 96) |
 | ElderHouse | 95 / 97.2 | passed 1 January (96, 95). Two readings, no third: one under 95 would leave it at 95 |
 | LampRooms | 97 / 96.5 | passed 1 January (97, 97), cured after two readings of 94 |
-| middle-street | 84 / 86.2 | **short**, fresh baseline |
+| middle-street | 92 / 92.2 | **short**, middle of three (93, 92, 92) |
 | drowned-temple | 95 / 95.25 | passed 1 January, middle of three (96, 94, 95) |
 | IdolHall | 95 / 95 | passed 1 January, middle of three (95, 95, 94) |
 | QuarryCave | 97 / 97.92 | passed 1 January, middle of three (96, 97, 97) |
 | WaterHall | 97 / 97.25 | passed 1 January, middle of three (96, 98, 97) |
 
-`tools/scores.py` counts 11 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 84 is missing from the register's `short`.
+`tools/scores.py` counts 11 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 92 is missing from the register's `short`.
 
 Two fresh readers of one unchanged picture differ by up to 5 points. So within three points of the bar take three readings and keep the middle one.
 

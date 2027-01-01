@@ -5,171 +5,171 @@
   "street-the-middle-street.jpg"
  ],
  "renders_sha": [
-  "6ecf3ab988c3d1e01e9657a826202133b5e12b61a36a410197d6c7e3b3851a19"
+  "db67385bd7c64fd1efbc31e853e247a4d7571c494110dc6e750a2a5386f0f47e"
  ],
  "whole": {
-  "says": "The carved arcade and roof fringe carry much of the detail. The street below looks sparse. A foreground frame blocks the table bay, the selling mats lack visible piles, the flags run in straight strips with repeated grass, and the garden corners lack layered wear and creeping growth.",
-  "score": 84
+  "says": "The carved arcade, painted trim and occupied stalls are strong. Across the street the planting obscures the construction of the beds, and the repeated seam plants and open canopy give less variation in depth.",
+  "score": 92
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Piled parapet stones above a faded wave frieze, overrun by long leaf chains.",
+   "shows": "Trailing leaf tips across a weathered painted wave, narrow stone lip and stepped coping.",
    "ours": [
+    1,
     0,
-    0,
-    3,
-    3
+    3.2,
+    2.4
    ],
    "render": 1,
-   "there": "Leaf chains over chipped wave paint and a projecting stone band.",
-   "says": "Paint and leaves hold up well. A bright slit appears between parapet and frieze and the lower trim lacks block joints.",
-   "score": 92
+   "there": "Long strands over flaked painted scrolls, framed by stone bands.",
+   "says": "Both rich in layers and surface wear. Ours has finer paint marks.",
+   "score": 99
   },
   {
    "square": "A2",
-   "shows": "Receding stepped parapet with trailing foliage and pole-supported cloth peeking above.",
+   "shows": "Upper parapet courses interrupted by ivy and a cloth shade with pole and sawtooth trim.",
    "ours": [
     2.7,
-    1.4,
-    4.8,
-    4
+    0,
+    4.3,
+    3.4
    ],
    "render": 1,
-   "there": "Stepped wall, dense vines and striped fringed hangings.",
-   "says": "Ours has equally layered stonework and richer textile edges.",
+   "there": "Striped and fringed cloth between masses of foliage over the parapet.",
+   "says": "Cloth detailing and overlapping shoots give comparable depth.",
    "score": 98
   },
   {
    "square": "A3",
-   "shows": "Sky over far trees.",
+   "shows": "Sky and distant crowns.",
    "ours": null,
    "render": 1,
-   "there": "Excluded.",
-   "says": "Only sky and distant plants.",
+   "there": "Excluded sky.",
+   "says": "Only distant trees and sky.",
    "score": null
   },
   {
    "square": "A4",
-   "shows": "Sky and distant crowns.",
+   "shows": "Sky and distant hillside trees.",
    "ours": null,
    "render": 1,
-   "there": "Excluded.",
-   "says": "Only sky and distant plants.",
+   "there": "Excluded sky.",
+   "says": "Only distant trees and sky.",
    "score": null
   },
   {
    "square": "B1",
-   "shows": "Deep arcade, two tiers of capital over a carved shaft, irregular brick courses behind and a hung rail above a furnished table.",
+   "shows": "Deep stall with coursed back wall, marked square pier, two-stage capital, table and hanging goods.",
    "ours": [
     0,
-    2.5,
+    1.7,
     2.9,
-    7.5
+    6.8
    ],
    "render": 1,
-   "there": "Relief on two faces, layered capital, mixed brick sizes, suspended bundles and hearth. A foreground stone frame cuts across the table bay.",
-   "says": "Richer carving and comparable masonry. The frame hides most of the furnished depth.",
-   "score": 94
+   "there": "Relief panels on weathered shafts below stepped capitals, irregular backing blocks and a filled stall.",
+   "says": "The relief, rope and deep courses are especially rich. Goods fill the space.",
+   "score": 100
   },
   {
    "square": "B2",
-   "shows": "Arcade ending at stone door surround. Relief on shafts, wood and pots against masonry, loom beside entry and piled goods on mat.",
+   "shows": "Arcade receding to framed opening and exposed blockwork, goods gathered at pier feet.",
    "ours": [
     2.6,
-    3.2,
-    4.8,
-    6.9
+    2.2,
+    4.65,
+    6.6
    ],
    "render": 1,
-   "there": "Carved pillars and stone shop wall, crates, baskets, mat and one isolated pot in front.",
-   "says": "Strong relief. The low band of goods thins sharply between columns and the mat appears empty.",
-   "score": 86
+   "there": "Carved piers step back to a stone doorway, with goods on mats, baskets and jars along the edge.",
+   "says": "Equally full, with more figured stonework.",
+   "score": 98
   },
   {
    "square": "B3",
-   "shows": "Sagging, hemmed street awning on paired poles above a line of cloth, repeated farther down.",
+   "shows": "Slung canopy on poles, a second stall, suspended cloth and goods below.",
    "ours": [
     4,
-    3.8,
-    6,
-    6
+    3.2,
+    5.8,
+    5.7
    ],
    "render": 1,
-   "there": "Dipped cloth on lashed poles, wall hangings, storage and another canopy.",
-   "says": "Strong joinery. The canopy edge reads thin and the space beneath lacks a second hanging layer.",
-   "score": 90
-  },
-  {
-   "square": "B4",
-   "shows": "Outer garden wall with stepped capstones and trailing vine at river edge.",
-   "ours": [
-    6.4,
-    4.9,
-    8.1,
-    5.9
-   ],
-   "render": 1,
-   "there": "Stepped post with low rails largely behind planted beds.",
-   "says": "Comparable stepped outline, less wear at corners and no clear growth over the face.",
+   "there": "Sagging cover with lashed timber poles, second frame and goods against the building.",
+   "says": "The ropes have depth but the canopy has a stiff straight hem and the space below lacks a second layer of hanging cloth.",
    "score": 89
   },
   {
-   "square": "C1",
-   "shows": "Broken-edged flags around a long mat with several piles of food, weeds around column foot.",
+   "square": "B4",
+   "shows": "Low river wall with raised caps and ivy coming over its edge.",
    "ours": [
-    1.3,
-    5.9,
-    4.5,
-    8.6
+    6.5,
+    4.7,
+    8.1,
+    6.9
    ],
    "render": 1,
-   "there": "Flags and isolated grass beside column base. One mat farther along, no goods visible on it.",
-   "says": "Near selling space looks vacant. Straight joints and scattered tufts lack the broken edges and spreading growth.",
-   "score": 73
+   "there": "Capped stones rise behind low edging with a few small trailing leaves.",
+   "says": "The study has broader patches of ivy spilling down the joints and clearer separation of the capstones.",
+   "score": 88
+  },
+  {
+   "square": "C1",
+   "shows": "Long broken-edged pavement alongside pier base, plants in cracks and mat of wares.",
+   "ours": [
+    1.5,
+    5.7,
+    4.45,
+    8.1
+   ],
+   "render": 1,
+   "there": "Pitted plinth and mottled stone, deeply jointed with leaf clusters and a well occupied margin.",
+   "says": "Comparable surface depth and placement of wares.",
+   "score": 96
   },
   {
    "square": "C2",
-   "shows": "Worn paving slabs in alternating tones, meandering seams and creeping vegetation at margin.",
+   "shows": "Fitted street slabs with fine irregular seams, stains and tufts beside the excluded cube.",
    "ours": [
-    1.7,
-    7,
-    5,
-    10
+    3.6,
+    6,
+    5.6,
+    9.9
    ],
    "render": 1,
-   "there": "Mottled flags with raised edges, deep straight gaps and repeated tufts.",
-   "says": "Study has more irregular splits, varied individual stones and low growth filling seams. Ours repeats broad straight strips.",
-   "score": 76
+   "there": "Irregular mossy slabs with cut cracks and repeated clumps in seams.",
+   "says": "The study has more varied joint widths and subtler breaks. A conspicuous black patch appears beside the cube and the foreground crack zigzags sharply.",
+   "score": 90
   },
   {
    "square": "C3",
-   "shows": "Thick stepped garden corner, porous rounded blocks with thin projecting trim beside paved aisle and vegetable mat.",
+   "shows": "Layered corner pier on bed wall, rounded and pitted faces, slim inset joining pieces.",
    "ours": [
-    5.9,
-    5.6,
-    7.7,
-    7.4
+    5.25,
+    5,
+    6.5,
+    5.8
    ],
    "render": 1,
-   "there": "Small double cap, long low curb with joints and narrow clear path.",
-   "says": "Study has heavier returns, more distinct trim, pitting, growth at the foot and a stocked mat behind.",
-   "score": 81
+   "there": "Two tiers of pocked stone with angular bevels behind the cube.",
+   "says": "Study shows more corner wear and finer steps where the pier meets the wall. The foreground rim hides the lower junction here.",
+   "score": 86
   },
   {
    "square": "C4",
-   "shows": "Raised soil bed, unequal courses of thick worn blocks, vine spilling over at far end and spaced plantings.",
+   "shows": "Open planting bed, visible earth, thin stone divider meeting deep weathered edging and creeping leaves.",
    "ours": [
-    6.6,
-    5.5,
-    9.9,
-    8.4
+    6.8,
+    4.85,
+    9.3,
+    6.95
    ],
    "render": 1,
-   "there": "Low segmented stone side, exposed soil strip, dense planting and a broad slab in front.",
-   "says": "Front slab masks the bed junction. The study shows more variation in course heights, rounded wear and growth draped over stone.",
-   "score": 83
+   "there": "A low stone course almost buried by a continuous mass of planting.",
+   "says": "The bed is full but the inner edge, soil and changes in thickness at the divider are almost entirely obscured. Little growth runs down the masonry.",
+   "score": 78
   }
  ],
- "whole_sha": "ea224962e4443080e84404228ef0af91d3550524f17f45fbb5cc15dca5185e66"
+ "whole_sha": "c993293fa130b608689ba751dfe505be20fdca67868143575c6a47e6b7f2e587"
 }
