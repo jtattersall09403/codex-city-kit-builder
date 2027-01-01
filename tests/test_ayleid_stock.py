@@ -1174,3 +1174,19 @@ def test_warden_stone_chimes_fit_the_measured_stand(kit,notes):
     lo,hi=m.bounds()
     assert np.allclose(lo,[-1.1,-.49,0.],atol=.004)
     assert np.allclose(hi,[1.1,.49,.7725],atol=.004)
+
+
+@pytest.mark.parametrize("seed,w,d,h,slope",[(7,2.27,1.75,.53,-.08),(14,1.83,1.35,.41,-.064),
+                                             (17,1.29,1.34,.44,-.052),(18,2.95,1.46,.39,-.047)])
+def test_gemin_exposed_lips_have_a_stone_bearing(kit,seed,w,d,h,slope):
+    import gemin_ay as g
+    from scipy.spatial import cKDTree
+    args=seed,w,d,h,slope
+    bank=g.strata(*args)
+    lip=g.strata(*args,lip="wash")
+    assert 0<lip.count<5200 and not lip.hulls and not lip.boxes
+    bed=cKDTree(bank.merged()[g.ORT][0].reshape(-1,3))
+    for p,uv,col,n in lip.merged().values():
+        assert all(np.isfinite(x).all() for x in (p,uv,col,n))
+        # Reject the repeat of a broken plate stranded above the water.
+        assert bed.query(p.reshape(-1,3))[0].max()<.78

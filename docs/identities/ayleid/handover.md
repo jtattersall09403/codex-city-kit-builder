@@ -35,7 +35,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-Next, fix the low ledge and tread wear at Gemin. Leave the 205 mm maximum step on the warden approach intact. Review the outside at full width again before proceeding to the Arches. Preserve the nine cleared spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+The owner resumed work on 1 January at 11:05 UTC. New waterline flaking, treads and gravel passed 136 tests and both routes. The Gemin exterior is awaiting a fresh comparison. Preserve the nine cleared spaces. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
 
 ## Rebuild and draw
 

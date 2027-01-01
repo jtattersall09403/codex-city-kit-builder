@@ -40,8 +40,16 @@ def outside():
         (-8.52,.52,5.27,2.68,3.24,2.34,.26,-.44),(7.69,1.22,1.07,3.32,2.84,1.47,-.28,.07),
         (7.05,-1.08,2.01,2.97,2.48,1.69,-.32,-.23))):
         P.put(f"AyGeminBeds{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t),x,y,z,a)
-        P.put(f"AyGeminLips{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="edge"),x,y,z,a)
-        P.put(f"AyGeminScales{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="top"),x,y,z,a)
+        # Submerged faces keep their bearing stone and collision. No
+        # detached flakes or root fans inside the neighbouring bank.
+        if i in (6,20):
+            continue
+        if i!=7:
+            P.put(f"AyGeminLips{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="edge"),x,y,z,a)
+        if i!=19:
+            P.put(f"AyGeminScales{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="top"),x,y,z,a)
+        if i in (7,14,17,18):
+            P.put(f"AyGeminWash{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="wash"),x,y,z,a)
         if h>.67:
             if i not in (3,4,9,10,19,20,21,22,23):  # exposed crests dry first
                 P.put(f"AyGeminLedgeFringe{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="fringe"),x,y,z,a)
@@ -162,6 +170,9 @@ EXPOSURE = dict(outside=.66, inside=2.05)
 
 
 CLOSE=dict(outside={
+    "the-crust": ((-1.42,8.41,1.07),(-2.58,7.33,.59),33),
+    "the-loose-stones": ((-1.32,10.55,.92),(-2.04,10.25,.14),34),
+    "the-rims": ((-.38,8.76,.44),(.26,7.69,.073),31),
     "below-the-bank": ((1.64,7.41,1.23),(4.89,4.21,1.08),35),
     "the-right-shelf": ((-1.09,8.89,1.19),(-4.15,6.33,2.89),33),
     "above-the-guides": ((-1.44,10.35,1.61),(-1.91,9.66,.048),30),
