@@ -96,7 +96,8 @@ def oven(w=1.25, d=1.0, h=.86, seed=1, courses=False):
                 width = d+.055 if j != 1 else d-.04
                 course(m,A[:2,:2] @ (-width/2,-w/2), A[:2,:2] @ (width/2,-w/2),
                        low,.225,.055 if j else .092,.21,R,.48,.029,'k',.008,rough=.055)
-            _band(m,'wave',-.42,.42,.235,.172,-w/2-.071,A=A)
+            block(m,(g*(w/2+.03),0,.215),(.116,d-.045,.238),None,.016,'',R=R,rough=.025,tone=.85)
+            _band(m,'wave',-.42,.42,.246,.172,-w/2-.092,A=A)
             for face in (-1,1):
                 for j in range(3):
                     block(m,(g*(w/2-.134),face*(d/2-.09),.216*j),(.27,.232,.218),

@@ -157,3 +157,4 @@
 - Give the oven sides three courses and painted binding stones. A broad coping on the bed gives gourds a support of their own. Lay the garden goods through the normal loose goods system, with growth over the outside edge.
 - The new shelf occupied the old gourd basket position. Placing that basket 40 cm beyond the mat puts it on a level flag and keeps the drying space clear. Sixteen loose shapes now show on the roof edge, including the ledge goods.
 - Recorded the weed blade strip in materials.json because the folded leaves use a narrow cut from the reed sheet.
+- First street sweep 91. Set filled baskets, stored jars and split wood between the drying mats, tied a line between piers, varied growth and bedded the oven frieze on a through stone.

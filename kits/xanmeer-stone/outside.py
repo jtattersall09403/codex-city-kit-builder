@@ -497,13 +497,15 @@ def weeds(w=3., d=1.6, n=16, seed=1, broad=False):
             t = math.tau*j/k+g.normal(0, .3); l = g.uniform(.05, .10) if flat else g.uniform(.06, .17); o = np.array((math.cos(t), math.sin(t), 0)); c = np.array((x, y, 0))+o*.008
             if broad:
                 t_ = np.linspace(0.,1.,6)
+                l *= g.uniform(.48,1.16)
                 side = np.array((-o[1],o[0],0.))
                 mid = c+o*l*t_[:,None]+side*g.uniform(-.026,.026)*t_[:,None]**2
                 mid[:,2] += l*(np.sin(t_*2.55)*(.36 if flat else .78)+.18*t_)-.009
-                r = (.001+.17*l*np.sin(math.pi*t_)**.72)[:,None]*side
+                r = (.001+g.uniform(.06,.21)*l*np.sin(math.pi*t_)**g.uniform(.5,1.6))[:,None]*side
                 face = np.stack((mid-r,mid+(0,0,.006),mid+r),axis=1)
-                uv = np.stack(np.meshgrid([.2,.21,.22],F.v('thatch',.15+.62*t_)),axis=-1)
-                m.grid(F.mat,face,uv,tone*1.7,back=True)
+                uv = np.stack(np.meshgrid(g.uniform(.07,.92)+np.array([-.004,0,.004]),
+                                F.v('thatch',g.uniform(.1,.76)+l*.48*t_)),axis=-1)
+                m.grid(F.mat,face,uv,tone*(g.uniform(.78,1.8),1.5,1.38),back=True)
                 continue
             pts = [c, c+o*l*.55+(0, 0, l*.35), c+o*l+(0, 0, l*.12)] if flat else [c, c+o*l*.22+(0, 0, l*.62), c+o*l*(.45+.3*g.random())+(0, 0, l*g.uniform(.75, 1.))]; craft.bent(m, pts, .016 if flat else .008, .003, F, 'thatch', col=tone*g.uniform(.8, 1.2))
     return m

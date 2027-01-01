@@ -3,38 +3,36 @@
   "street-the-middle-street.jpg"
  ],
  "renders_sha": [
-  "6ecf3ab988c3d1e01e9657a826202133b5e12b61a36a410197d6c7e3b3851a19"
+  "540572a9f7fadbd44b6c80830de353a9b9fe991bd2aa78ed1fce5b93b3cf2464"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 89,
-   "says": "The carved piers, painted roof edge, trailing vines and stocked fire bay hold up well. The near paving falls furthest short. Its straight open seams and isolated angular tufts lack the worn edges and varied growth around joints and bases in the study. The square shaft and low walls have simpler masonry and little growth down their faces. The bare mat also leaves the near bay less occupied."
+   "score": 91,
+   "says": "Rich carved stone, rope joints, baskets and woven work. The shaded market frontage has fewer layered groups of supplies and working surfaces in use than the study. Repeated identical seam plants and a thin panel bridging a masonry gap stand out at walking distance."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Trailing vines over a painted red serpent band and the top of a stepped pier.",
+   "shows": "Stepped stone capital, paired figure panels, painted wave border and suspended cords.",
    "wrong": [],
    "small": [
-    "Daylight shows in a thin slit between the upper stone course and the painted band."
+    "The identical figure repeats around the corner and down the arcade."
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Long roof edge hung with greenery and two striped lengths of cloth.",
+   "shows": "Striped hangings, roof-edge growth and a painted band above the arcade.",
    "wrong": [],
-   "small": [
-    "The hanging vines end at much the same height along most of the middle stretch."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Open sky and the tip of a distant tree.",
+   "shows": "Open sky with treetops at the bottom.",
    "wrong": [],
    "small": []
   },
@@ -48,79 +46,71 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Stone frame in front of a carved pier, a brick recess with hanging bundles, part of a table and baskets.",
+   "shows": "Carved pier beside a round hearth, piled grain, basket of sticks and hanging supplies.",
    "wrong": [],
    "small": [
-    "The same seated figure appears twice on adjacent faces of the nearest pier."
+    "The grain and stick baskets crowd the open fire."
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Fire and baskets behind decorated piers, a mat, vessels and an awning beside the lane.",
+   "shows": "Arcade with woven mat, larger goods, shaded benches, red jars and a red canopy over the lane.",
    "wrong": [
-    "The large mat beside the fire is bare across its full length. The objects are all pushed to either end or beside it, so it reads as unused."
+    "The long stretch beneath the awning has little on display between the near mat and the distant jars. The bare bench tops and unoccupied stretch by the wall make the stall feel only partly set up."
    ],
-   "small": [
-    "The far wall under the awning has a fairly empty stretch above the jars."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Awnings on poles beside a line of low stone beds, with a square opening in stone at the near end.",
+   "shows": "Roped canopy supports, lamps, stepped low walls and planted enclosures.",
    "wrong": [],
-   "small": [
-    "The row of small raised end stones looks very evenly spaced and shaped."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Tops of planted beds, a few stone ends and the horizon.",
+   "shows": "Outer edge of the garden and the start of a row of goods on the wall.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Near stone upright, pier foot and grassy seams in the paving.",
+   "shows": "Rounded plinth, striped fronds at its foot and worn flagstones.",
    "wrong": [
-    "The paving has a wide straight dark trench across it. Along the pier foot the grass looks like short angular wire loops with flat dark patches between them."
-   ],
-   "small": [
-    "The surface on the close upright is blurry beside the finer pitting on the pier."
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C2",
-   "shows": "Broad flagstones with clumps of grass and the near end of the mat.",
-   "wrong": [
-    "The exposed slab edges look very thin and ruler straight. The grass repeats in isolated spiky tufts with little rooted growth connecting them."
-   ],
-   "small": [
-    "The mat edge seems to disappear into the raised flags in places."
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C3",
-   "shows": "Square stone shaft with a projecting rim, weeds and the narrow passage beside the beds.",
-   "wrong": [
-    "The shaft has an uninterrupted box face and an abrupt bare join with the ground. There is a conspicuous black rectangle and a ragged dark strip on the paving just right of its foot."
+    "The same striped, folded frond repeats in a straight strip at the base and in conspicuous matching tufts across the walk."
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "C4",
-   "shows": "Projecting stone cap in front of a planted bed and the side of a low wall.",
+   "square": "C2",
+   "shows": "Fringed mat with loose items, broken paving with dark fissures and growth in the joints.",
    "wrong": [],
    "small": [
-    "A sharp triangular change in the edge of the cap looks like two bevels meeting unevenly."
+    "Several small cracks have sharp uniform zigzags."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Open square masonry fixture, cap and part of a tiled wave panel beside the path.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Front of the stone fixture and a row of goods on the garden wall.",
+   "wrong": [
+    "The thin wave panel spans a deep open joint and overhangs the course below like a pasted strip."
+   ],
+   "small": [
+    "The wall display repeats the same grouping at almost the same angle along the entire ledge."
    ]
   }
  ],
- "enough": "The one longitudinal view shows the whole cook frontage, hearth, awning, garden, kerb and paved walk at eye level."
+ "enough": "One walk along the open row shows the frontages, cooking bay, goods, garden beds, oven and paving at player height. Other street views belong to stair-street."
 }
