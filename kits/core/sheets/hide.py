@@ -278,6 +278,6 @@ def laced(N=1024, seed=81, seams=True, stain=0.):
         k = k*(1-stain)+stain*np.clip(.70+.085*wide+.075*mid-.12*halo-.40*np.maximum(thick, .7*thin)-.42*seam, .03, 1)
     C = mix(lin_(74, 48, 26), lin_(186, 128, 66), k)*(1+.07*fine)[..., None]
     C = mix(C, lin_(52, 38, 26), stitch*.85)
-    G = mix(lin_(64, 22, 5)*(1-stain)+lin_(104, 36, 10)*stain, lin_(246, 158, 58)*(1-stain)+lin_(248, 158, 84)*stain, k**1.4)*(.25+.85*k)[..., None]*(1-.8*stitch)[..., None]
+    G = mix(lin_(64, 22, 5)*(1-stain)+lin_(108, 40, 6)*stain, lin_(246, 158, 58)*(1-stain)+lin_(250, 158, 62)*stain, k**1.4)*(.25+.85*k)[..., None]*(1-.8*stitch)[..., None]
     h = (.0016*v+.0040*stitch+.0016*seam+.0002*fine+.0011*cloud).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full((N, N), .24, "f4"), 1., None, G.astype("f4")

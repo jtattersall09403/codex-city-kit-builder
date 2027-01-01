@@ -132,12 +132,12 @@ def blanket(m, at, long, wide, S, col=(.62, .24, .18), part=.72, over=.24, yaw=0
     -y alone, and is turned back at its head, showing `sheet` (or its own other side). 1,200 triangles."""
     g = np.random.default_rng([abs(int(seed)), 71]); c, s = math.cos(yaw), math.sin(yaw); at = np.asarray(at, float); put = lambda X, Y, H: np.stack([X*c-Y*s, X*s+Y*c, H], -1)+at; head = -long/2+long*part; far = over if both else .02
     ys = np.r_[[-wide/2-.030-a*.02 for a in (1, .6, .2)], np.linspace(-wide/2+.015, wide/2-.015, 9), [wide/2+(.030+a*.02)*both+.006*a for a in (.2, .6, 1)]]; fall = np.r_[[over, over*.52, .035], np.zeros(9), [.035*(far > .03)+.004, far*.52, far]]; xs = np.linspace(-long/2-.03, head, 17); cuts = [xs[0]+e for q in stripes or () for e in q[:2]]; xs = np.sort(np.r_[xs, *[(e-.002, e+.002) for e in cuts]]); nx = len(xs); X, Y = np.meshgrid(xs, ys)
-    F = fall[:, None]*(1+.16*np.sin(X*3.1+seed)+.10*np.sin(X*7.3+seed*2)); flat = fall[:, None] == 0; body = (.045*np.exp(-(Y/(.24*wide))**2)*(.6+.4*np.sin(X*2.2+1)) if slept else 0)+_bump(X, Y, g, 7 if slept else 4, .55, .030); wave = .024*np.sin(X*17+1.7*np.sin(X*5+seed)+seed)*np.clip(F/max(over, .01), 0, 1)
+    F = fall[:, None]*(1+.16*np.sin(X*3.1+seed)+.10*np.sin(X*7.3+seed*2)); flat = fall[:, None] == 0; body = (.045*np.exp(-(Y/(.24*wide))**2)*(.6+.4*np.sin(X*2.2+1)) if slept else 0)+_bump(X, Y, g, 9 if slept else 5, .55, .044); wave = .036*np.sin(X*17+1.7*np.sin(X*5+seed)+seed)*np.clip(F/max(over, .01), 0, 1)
     Y2 = Y+np.sign(Y)*(wave+.012*np.clip(F, 0, 1))*(~flat); foot = np.clip((xs-xs[0])/.10, 0, 1)[None]; H = body*flat*foot-F-(1-foot)*.05*flat; tint = np.broadcast_to(_rgb(col), (nx, 3)).copy()
     for a, b, k in stripes or (): tint[(xs-xs[0] >= a) & (xs-xs[0] <= b)] = k
     P = put(X, Y2, H); _paint(m, P, S, row, tint[None], Z, np.where(flat, 1., .84)*np.ones_like(H))
     for side, o in ((0, -1), (-1, 1)) if both else ((0, -1),): _fray(m, P[side], -Z, S, np.mean(tint, 0)*.92, g, .05, out=np.array([-s*o, c*o, 0]))
-    t = np.array([-.03, .09, .16, .19, .15]); hh = np.array([.060, .076, .072, .056, .032]); X3, Y3 = np.meshgrid(head-.02-t, ys*1.004); F3 = fall[:, None]*.97*(1+.16*np.sin(head*3.1+seed)); H3 = hh[None]-F3+.006*np.sin(Y3*23+seed); wv = .024*np.sin(head*17+1.7*np.sin(head*5+seed)+seed)*np.clip(F3/max(over, .01), 0, 1)
+    t = np.array([-.03, .09, .16, .19, .15]); hh = np.array([.060, .076, .072, .056, .032]); X3, Y3 = np.meshgrid(head-.02-t, ys*1.004); F3 = fall[:, None]*.97*(1+.16*np.sin(head*3.1+seed)); H3 = hh[None]-F3+.006*np.sin(Y3*23+seed); wv = .036*np.sin(head*17+1.7*np.sin(head*5+seed)+seed)*np.clip(F3/max(over, .01), 0, 1)
     _paint(m, put(X3, Y3+np.sign(Y3)*(wv+.010)*(fall[:, None] > 0), H3), S, row if sheet is None else 'linen', (_rgb(tint[-1])*.86 if sheet is None else _rgb(sheet))[None, None], Z, np.array([.8, 1., 1., .85, .5])[None]*np.ones_like(H3))
 
 

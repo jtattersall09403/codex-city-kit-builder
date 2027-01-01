@@ -165,7 +165,7 @@ def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., 
         C = np.array([[np.asarray(col, float)*np.broadcast_to(np.asarray(shade(P[1, i]), float), 3)*a*(.70+.34*min(1., round_[i]))*g.uniform(.93, 1.05) for i in range(n+1)] for a in (.34, .86, 1., .82, .22)])
         if age:          # its own numbers, so that age 0 lays what it always laid
             h = np.random.default_rng([abs(int(seed)), k, 7]); own = h.uniform(0, 1, len(at))[j]**1.3; up = (d0+d1)/2; brown = np.array([.40, .33, .27])
-            C *= (1-age*(.18+.72*own+h.uniform(-.14, .14, n+1)).clip(0, 1)[None, :, None]*(1-brown))*(1-age*.34*up)*(1-age*np.array([.55, .10, 0., .10, .4])[:, None, None])
+            C *= (1-age*(.30+.34*own+h.uniform(-.10, .10, n+1)).clip(0, 1)[None, :, None]*(1-brown))*(1-age*.34*up)*(1-age*np.array([.86, .34, 0., -.08, .6])[:, None, None])
         out = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ N[0] > 0
         m.grid(stock.mat, P, uv, C, True, flip=not out)
         if shag:
