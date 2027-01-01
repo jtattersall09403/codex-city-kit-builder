@@ -1,6 +1,6 @@
 # Stilt-reed in progress
 
-Eight prior passes stand. Read all lane requirements. In hand are paint.py
+Eight prior passes stand. Read all lane requirements. In hand are paint.py (retry with network for Poly Haven textures)
 and round.sh in cities/show-stilt-reed for the nine unread changes below.
 First review is two-harbours. No new verdicts yet.
 

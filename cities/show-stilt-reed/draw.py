@@ -21,11 +21,13 @@ def main():
     S = json.loads((ROOT/"cities"/CITY/"scenes.json").read_text())["scenes"]
     S = [s for s in S if not a.scenes or s["id"] in a.scenes]
     if a.pack:
-        run = lambda s: subprocess.run([sys.executable, str(ROOT/"tools/explore.py"), CITY, "--scenes", s["id"]], capture_output=True, text=True).stdout
+        run = lambda s: subprocess.run([sys.executable, str(ROOT/"tools/explore.py"), CITY, "--scenes", s["id"]], stdout=subprocess.PIPE, text=True, check=True).stdout
         for o in ThreadPoolExecutor(3).map(run, S):
             print("\n".join(q for q in o.splitlines() if "WRONG" in q or "MB" in q))
     only = {int(i) for i in a.only.split(",") if i}
     R = [dict(v, scene=s["id"], to=str(Path(a.to)/f"{s['id']}-{i}.jpg")) for s in S for i, v in enumerate(s["views"], 1) if (not only or i in only) and (not a.room or v.get("room") in a.room)]
+    if not R:
+        return
     sys.exit(subprocess.run(["node", str(Path(__file__).with_name("shots.js")), str(ROOT/"work/explore"/CITY), json.dumps(R)]).returncode)
 
 
