@@ -18,7 +18,7 @@ def pit():
     for k, (a, b) in enumerate(((math.radians(-68), math.radians(-16)), (math.radians(196), math.radians(248)), (math.radians(110), math.radians(158)))): d.put(watch.bench, (0, 0, 0), a0=round(a, 3), a1=round(b, 3), r=5.42, seed=k, section='fixed')
     # the way in, at the south
     at = P(-Q, R_, 0); m = Mesh(); q = stone.wall(3.0, 3.0, .5, [stone.hole(1.5, 'door', glass=False)], 'stone', foot=-.3, proud=0, inner=False, clip=False); m.add(q, (1.5, -2.0, 0), math.pi); [m.quad('iwstone', *V, None, .7) for V in ([(-.78, 0, 0), (-.78, -2., 0), (-.78, -2., 2.6), (-.78, 0, 2.6)], [(.78, -2., 0), (.78, 0, 0), (.78, 0, 2.6), (.78, -2., 2.6)])]; m.quad('iwflag', (-.78, -2.3, 0), (.78, -2.3, 0), (.78, .1, 0), (-.78, .1, 0), None, .8); m.quad('iwwood', (-.78, .1, 2.5), (.78, .1, 2.5), (.78, -2., 2.5), (-.78, -2., 2.5), None, .5); m.solid((0, -1.1, -.15), (1.6, 2.6, .3)); [m.solid((x, -1., 1.3), (.3, 2.2, 2.8)) for x in (-.94, .94)]; d.own('PitWay', m, at)
-    d.put(vault.leaf_wood, at+[-.56, -2.16, .02], 0, w=1.12, h=2.10, head=.2, name='DoorPit', section='door', id='BeastPit/pit'); d.door('pit', at+[0, -2.0, 0], 0, 'outside', 'ARGImpDoorPit')
+    d.put(vault.leaf_wood, at+[-.56, -2.16, .02], 0, w=1.12, h=2.10, head=.2, name='DoorPit', section='door', id='BeastPit/pit'); d.door('pit', at+[0, -2.0, 0], 0, 'outside', 'ARGIaDoorPit')
     # what hangs and lies about
     for i, a in enumerate((math.radians(-112), math.radians(-67.5), math.radians(157.5), math.radians(22.5))): d.lamp(f'post{i}', P(a if i else math.radians(-112.5), 4.76, 2.35), a+Q if i else math.radians(-112.5)+Q)
     for i, a in enumerate((math.radians(-42), math.radians(222), math.radians(134))): d.put(dress.pegrail, P(a, R_-.14, 0), a-Q, seed=i, wide=1.5, z=2.3, hang=(2, 7, 1)[i], section='fixed')
@@ -59,7 +59,7 @@ def outside():
     for y, f in ((-.66, 1), (.66, -1)): tower.facing(m, 'iwstone', [(-.05, y, -.1), (L+.1, y, -.1), (L+.1, y, UP-.06), (-.05, y, UP-.06)], (0, f, 0), None, .8); m.solid((L/2, y*1.1, 1.3), (L, .12, 2.7))
     z0 = UP-2.4; m.add(stone.wall(1.32, UP-z0-.06, .3, [stone.hole(.66, 'door', 0., 1.02, 2.06, glass=False, dark=True)], 'stone', foot=-.2, proud=0, inner=False, dress=False), (L+.02, .66, z0), -Q); tower.facing(m, 'iwflag', [(n*.245, -.66, z0), (L+.1, -.66, z0), (L+.1, .66, z0), (n*.245, .66, z0)], (0, 0, 1)); m.solid((L-.1, 0, z0-.2), (.7, 1.3, .4))
     tower.facing(m, 'iwstone', [(-.05, -.66, UP-.5), (-.05, .66, UP-.5), (-.05, .66, UP-.05), (-.05, -.66, UP-.05)], (1, 0, 0), None, .8); d.own('CageWell', m, c0, ya)
-    e = c0+WU*(L+.10)+[0, 0, z0]; d.put(vault.leaf_wood, e+out*.0+np.array([math.cos(ya-Q), math.sin(ya-Q), 0])*.50+[0, 0, .02], ya+Q, w=1.0, h=2.02, head=.2, name='DoorCageWell', section='door', id='cage-yard/pit'); d.door('pit', e-WU*.12, math.degrees(math.atan2(-WU[0], -WU[1])), 'BeastPit', 'ARGImpDoorCageWell')
+    e = c0+WU*(L+.10)+[0, 0, z0]; d.put(vault.leaf_wood, e+out*.0+np.array([math.cos(ya-Q), math.sin(ya-Q), 0])*.50+[0, 0, .02], ya+Q, w=1.0, h=2.02, head=.2, name='DoorCageWell', section='door', id='cage-yard/pit'); d.door('pit', e-WU*.12, math.degrees(math.atan2(-WU[0], -WU[1])), 'BeastPit', 'ARGIaDoorCageWell')
     R = lambda s, t: tuple(float(v) for v in np.round(c0+WU*s+out*t+[0, 0, UP], 3)); d.put(stone.rail, (0, 0, 0), pts=(R(.3, -.72), R(L, -.72), R(L, .72), R(.3, .72)), name='WellRail', section='iron')
     # seven bunks by the bars, heads out; the hearth on its slab, with the kettle
     beds = [math.radians(v) for v in (-48, -20, 8, 36, 64, 92, 120)]
@@ -74,7 +74,7 @@ def outside():
     d.put(watch.roadchain, (4.6, road(4.6), h(4.6, road(4.6))), Q-.09, wide=4.6, section='ground'); d.put(stone.milestone, (-5.2, -10.1, h(-5.2, -10.1)), .2, section='ground'); m = tower.wellhead(1); d.own('CageWellhead', stone.weathered(m), (10.6, -6.2, h(10.6, -6.2)), .4)
     m = Mesh(); [m.add(vault.block(Mesh(), (0, 0, 0), (1.1, .8, .55), arris=.06, jag=.03, seed=i), p, y) for i, (p, y) in enumerate((((0, 0, -.1), .2), ((1.0, .5, -.1), .9), ((.3, .1, .44), .5)))]; d.own('CageBlocks', stone.weathered(m), (8.4, 3.2, h(8.4, 3.2)))
     for i, (x, y) in enumerate(((-7.2, -6.6), (7.0, -7.4))): d.lamp(f'yard{i}', (x, y, h(x, y)-.05), .5-i*1.3, hang='post', high=2.7)
-    S = d.shell(); [d.own(f'CageCreeper{i}', dress.creeper(S, P(a, 6.3, .1), P(a, 1, 0), w_, 2.9, seed=i+2), section='green') for i, (a, w_) in enumerate(((math.radians(38), 2.6), (math.radians(100), 2.2), (math.radians(200), 2.8), (math.radians(-35), 2.0)))]
+    S = d.shell(); [d.own(f'CageClimber{i}', dress.creeper(S, P(a, 6.3, .1), P(a, 1, 0), w_, 2.9, seed=i+2), section='green') for i, (a, w_) in enumerate(((math.radians(38), 2.6), (math.radians(100), 2.2), (math.radians(200), 2.8), (math.radians(-35), 2.0)))]
     d.own('CageWash', (lambda m: (dress.line(m, P(math.radians(64), 5.3, UP+2.15), P(math.radians(120), 5.3, UP+2.1), 6, 4, sag=.25), m)[1])(Mesh()), section='mending')
     # furniture
     d.zone('A', (-4.3, -4.9, UP), (4.3, 4.3, UP+3.0), 'the sleeping floor behind the bars', 's', slab=None); d.zone('Y', (6.4, -9.2, 0), (13.4, -4.2, 3.4), 'the well', 's', slab=1.)

@@ -8,7 +8,7 @@ for p in (ROOT/'tools', ROOT/'kits/core', ROOT/'kits/imperial-workings', ROOT/'k
     sys.path.insert(0, str(p))
 import looks, view                                                             # noqa: E402,F401
 import types                                                                            # noqa: E402
-dig = types.ModuleType('dig'); dig.__file__ = str(ROOT/'kits/imperial-workings/dig.py'); sys.modules['dig'] = dig; exec(compile((ROOT/'kits/imperial-workings/dig.py').read_text().replace("'ARGWrk", "'ARGImp"), dig.__file__, 'exec'), dig.__dict__)          # the workings' space, with this kit's own names on its models: one name is one model in the game
+dig = types.ModuleType('dig'); dig.__file__ = str(ROOT/'kits/imperial-workings/dig.py'); sys.modules['dig'] = dig; exec(compile((ROOT/'kits/imperial-workings/dig.py').read_text().replace("'ARGWrk", "'ARGIa"), dig.__file__, 'exec'), dig.__dict__)          # the workings' space, with this kit's own names on its models: one name is one model in the game
 from dig import Dig                                                                     # noqa: E402
 from furnish import check as fc                                                         # noqa: E402
 from lite import craft, fire                                                            # noqa: E402,F401

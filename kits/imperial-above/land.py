@@ -91,7 +91,7 @@ def wood(d, f, spots, seed=3, tall=(13, 20), mix=.7, views=()):
     g = np.random.default_rng(seed)
     for i, (x, y) in enumerate(spots):
         if seen(views, x, y, 2.0, 1.1, 5.): continue
-        z = float(f(np.array([[x]]), np.array([[y]]))[0, 0]); cy = g.random() < mix; k = int(g.integers(3)) if cy else int(g.integers(2)); h = float(g.uniform(*tall))*(1. if cy else .8); base = 15. if cy else 12.; d.trees.append((x, y, z, h)); d.put(swamp_tree, (x, y, z-.05), float(g.uniform(0, 6.3)), name='ShowTree', section=SHOW, scale=round(h/base, 3), seed=k, h=base, kind='cypress' if cy else 'broad')
+        z = float(f(np.array([[x]]), np.array([[y]]))[0, 0]); cy = g.random() < mix; k = int(g.integers(3)) if cy else int(g.integers(2)); h = float(g.uniform(*tall))*(1. if cy else .8); base = 15. if cy else 12.; d.trees.append((x, y, z, h)); d.put(swamp_tree, (x, y, z-.05), float(g.uniform(0, 6.3)), name='TreeStandIn', section=SHOW, scale=round(h/base, 3), seed=k, h=base, kind='cypress' if cy else 'broad')
 
 
 def ring_of_trees(n, r0, r1, seed, keep=lambda x, y: True, near=4.):

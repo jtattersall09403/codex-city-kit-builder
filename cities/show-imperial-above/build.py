@@ -19,7 +19,7 @@ def lean(P, outdoors):
     import hashlib as h_
     d = KEEP.parent/'lean'; d.mkdir(parents=True, exist_ok=True)
     for k, m in P.items():
-        if m.count < 300 or 'Creeper' in k: continue
+        if m.count < 300 or 'Climber' in k: continue
         h = h_.sha1(); [h.update(a.encode()+b''.join(np.asarray(v).astype('f4').tobytes() for q in r for v in q)) for a, r in sorted(m.parts.items())]; f = d/f'{h.hexdigest()[:20]}.pkl'
         if f.exists(): m.parts = pickle.loads(f.read_bytes()); continue
         unseen.drop({k: m}, [(k, (0, 0, 0), 0., 1.)], lambda x, y: np.full(np.shape(x), -9.), skip=looks.CUT, clear=looks.CUT, n=40); f.write_bytes(pickle.dumps(m.parts))
@@ -34,7 +34,7 @@ def spaces(name):
     keys = {r['key'] for q in (out, *rooms) for r in q.refs}; K = {k: dig.KEEP[k] for k in sorted(keys)}; s = {}
     for q in (out, *rooms):                                              # the dark in corners, once a piece: where it stands first
         seen = {}; [seen.setdefault(r['key'], r) for r in q.refs]; s.update({k: 1 for k in seen})
-    P = {k: m for k, m in K.items() if 'ShowTree' not in k}; lean(P, {r['key'] for r in out.refs})
+    P = {k: m for k, m in K.items() if 'TreeStandIn' not in k}; lean(P, {r['key'] for r in out.refs})
     shade.place(P, [(k, ((int(hashlib.sha1(k.encode()).hexdigest()[:6], 16) % 4096)*60., (int(hashlib.sha1(k.encode()).hexdigest()[6:12], 16) % 4096)*60., 0), 0., 1., k) for k in P], low=.42, reach=1.6, skip=('iwleaf', 'iwmoss', 'iwfibre'))
     out.scene = {k: v for k, v in S.items() if k not in ('outside', 'rooms', 'land')}; X = np.arange(-HALF, HALF+1, 1.5); Z = S['land'] if 'land' in S else out.shape; Gx, Gy = np.meshgrid(X, X); z = Z(Gx, Gy)
     KEEP.mkdir(parents=True, exist_ok=True); rec = lambda q: dict(name=q.name, refs=q.refs, fires=q.fires, lights=q.lights, plants=q.plants, water=q.water, doors=q.doors, trees=q.trees, outside=q.outside)

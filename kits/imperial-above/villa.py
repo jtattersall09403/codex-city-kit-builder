@@ -136,12 +136,19 @@ def _pent(w, d, z, fall, cover, seed=0):
     return m
 
 
+def tube(m, r, z0, z1, n=16, col=lambda z: 1., seed=0, step=.9):
+    """A tube of beaten bronze in lengths: the plate runs round it and up it, folded back and forth so that no join shows, darker under each collar and streaked below it."""
+    g = rnd(seed, 571); A = np.linspace(0, math.tau, n+1); Z = np.array(sorted({z0, z1, *np.arange(z0, z1, step)})); v0, v1 = B.v('plate', .03), B.v('plate', .97); k = max(2, 2*round(math.tau*r/(2*.45))); f = np.abs(((A/math.tau*k) % 2)-1); V = v0+(v1-v0)*f; u0 = g.uniform(0, 1)
+    P = np.array([[T.polar(a, r*(1+.006*math.sin(3*a+z)), z) for a in A] for z in Z]); C = np.array([[np.asarray(col(z), float)*(.86+.16*math.sin(2*a+1.3*z+seed)*math.sin(5*a+seed)+.10*math.sin(z*3.1+a)) for a in A] for z in Z]); m.grid('iwmetal', P, np.stack((np.broadcast_to((u0+Z/2.)[:, None], P.shape[:2]), np.broadcast_to(V[None], P.shape[:2])), -1), C, True)
+    for z in np.arange(z0+1.6, z1-.6, 2.1): craft.hoop(m, (0, 0, z), (0, 0, 1), 2*r*.94, 2*r*.94, .12, B, 'strap') if False else m.lathe('iwmetal', (0, 0, z), [(r, 0), (r*1.09, .025), (r*1.11, .07), (r*1.09, .115), (r, .14)], n, .95*np.array([.62, .84, .76]), vscale=8., wraps=2)
+
+
 def pipes(n=11, r=(.20, .34), high=(6.5, 11.5), seed=0, foot=-3.4):
     """The rank of the sunken shrine: tall bronze pipes out of the water in two rows, the longest in the middle, each with its cut mouth and lip, held by two bowed bars; green with age, one fallen against its neighbour."""
     m = Mesh(); g = rnd(seed, 551); gap = .92; X = [(i-(n-1)/2)*gap for i in range(n)]; v = (B.v('plate', 0), B.v('plate', 1)) if 'plate' in B.rows else (0, .3)
     for i, x in enumerate(X):
         k = 1-abs(x)/(X[-1]+.01); h = high[0]+(high[1]-high[0])*k**.8+g.uniform(-.25, .25); q = r[0]+(r[1]-r[0])*k; y = .42*math.cos(i*math.pi)+.0; p = Mesh(); green = lambda z: np.array([.42, .78, .74]) if z < 1.2 else np.array([.56, .84, .76])*g.uniform(.9, 1.1); L = h-foot
-        craft.turned(p, (0, 0, 0), (0, 0, 1), [(0, q*.55), (.5, q*.62), (1.1, q*1.0), (1.18, q*1.14), (1.26, q*1.0)], B, 'plate', 14, green(0)); craft.turned(p, (0, 0, 1.26), (0, 0, 1), [(z, q*(1.+.0*z)) for z in np.linspace(0, L-1.26-.5, 6)], B, 'plate', 14, green(3)); craft.turned(p, (0, 0, L-.5), (0, 0, 1), [(0, q), (.06, q*1.12), (.12, q), (.34, q*1.02), (.44, q*1.16), (.5, q*1.14)], B, 'plate', 14, green(5))
+        tube(p, q, 0, L-.45, seed=i, col=lambda zz: np.array([.40, .74, .66]) if zz+foot < 1.0 else np.array([.60, .86, .76]) if (zz+foot) % 3.1 < 1.3 else np.array([.78, .84, .66])); craft.turned(p, (0, 0, L-.5), (0, 0, 1), [(0, q*1.02), (.06, q*1.14), (.12, q*1.03), (.34, q*1.05), (.44, q*1.20), (.5, q*1.18)], B, 'plate', 16, np.array([.66, .84, .72]))
         A = np.linspace(0, math.tau, 15); [T.facing(p, 'iwearth', [(q*1.05*math.cos(a), q*1.05*math.sin(a), L-.02), (q*1.05*math.cos(b), q*1.05*math.sin(b), L-.02), (0, 0, L-.3)], (0, 0, 1), None, .08) for a, b in zip(A, A[1:])]
         zm = 3.4-foot*.0+1.2; w = q*.95                                     # its mouth: a cut with a lip over it, turned to the sea
         T.facing(p, 'iwearth', [(-w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.42), (0, -q*1.005, -foot+1.75), (-w*.8, -q*1.005, -foot+1.42)], (0, -1, 0), None, .05); craft.bent(p, [(-w*.85, -q*.92, -foot+1.42), (0, -q*1.20, -foot+1.80), (w*.85, -q*.92, -foot+1.42)], .06, .05, B, 'bar', col=green(2)); craft.bent(p, [(-w*.85, -q*.92, -foot+.98), (0, -q*1.18, -foot+.95), (w*.85, -q*.92, -foot+.98)], .07, .06, B, 'bar', col=green(1))
@@ -170,3 +177,20 @@ def wetroom(w, d, deep=3.2, water=-.9, seed=0, well=None, finish='rose'):
     if well:
         for a, b, o in (((well[0], well[1]), (well[2], well[1]), (0, 1, 0)), ((well[2], well[1]), (well[2], well[3]), (-1, 0, 0)), ((well[2], well[3]), (well[0], well[3]), (0, -1, 0)), ((well[0], well[3]), (well[0], well[1]), (1, 0, 0))): T.facing(m, 'iwdress', [(*a, -.32), (*b, -.32), (*b, 0), (*a, 0)], o, None, .8)
     _tide(m, 0, water+.25); return m
+
+
+def fret(m, a, b, z, out, seed=0, high=.34, col=(.34, .46, .33), line=(.62, .50, .30), lost=.16, mat='iwlime'):
+    """A painted border along an inside wall from a to b (2D) at height z: a key pattern between two lines, in green gone pale, flaked away where the wall has sweated. It lies two millimetres off the coat. out: the way the wall looks."""
+    g = rnd(seed, 581); a, b, o = np.array(a, float), np.array(b, float), np.array(out, float); L = float(np.linalg.norm(b-a)); u = (b-a)/L; n = max(1, round(L/(high*1.28))); w = L/n; e = high/9; k = w/8; P = lambda s, h: (*(a+u*s+o*.004), z+h); bare = [(g.uniform(0, L), g.uniform(.25, .8)) for _ in range(max(1, round(L*lost)))]
+    def bar(s0, h0, s1, h1, c):
+        m_ = (s0+s1)/2
+        if any(abs(m_-q) < r*(.6+.4*math.sin(9*h0+q)) for q, r in bare) or g.random() < .03: return
+        t = np.array(c)*g.uniform(.80, 1.15); T.facing(m, mat, [P(s0, h0), P(s1, h0), P(s1, h1), P(s0, h1)], (*o, 0), [(s0/4, h0/4), (s1/4, h0/4), (s1/4, h1/4), (s0/4, h1/4)], t)
+    for i in range(n*2): s = i*w/2; [bar(s, h, s+w/2, h+q, line) for h, q in ((-.055, .020), (high+.035, .020))]; [bar(s, h, s+w/2, h+q, col) for h, q in ((-.025, .012), (high+.012, .012))]
+    for i in range(n):                                                      # the key: up, over, down, back and in
+        s = i*w; [bar(s+p*k, q*e, s+(p+dp)*k, (q+dq)*e, col) for p, q, dp, dq in ((0, 0, 1, 9), (1, 8, 6, 1), (6, 2, 1, 6), (3, 2, 3, 1), (3, 3, 1, 3), (4, 5, 1, 1), (1, 0, 7, 1))]
+
+
+def bust_niche(w=.9, h=1.45, seed=0):
+    """What stands in a villa's wall niche now that the bust has been sold: its turned foot of stone, a bracket for a lamp, a shelf. Its zero is the niche's sill, on the wall's face."""
+    m = Mesh(); block(m, (0, .16, 0), (.34, .30, .10), arris=.025, seed=seed, skip='b'); craft.turned(m, (0, .16, .10), (0, 0, 1), [(0, .13), (.03, .14), (.06, .09), (.16, .075), (.20, .11), (.24, .12)], STONE, 'a', 12, .98); m.solid((0, .16, .17), (.3, .3, .34)); return m
