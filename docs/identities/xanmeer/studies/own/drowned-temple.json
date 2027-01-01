@@ -9,49 +9,49 @@
   "drowned-temple-12.jpg"
  ],
  "renders_sha": [
-  "fb330bd5fcf7a39bda213122c98aea12dac3ed07ca9a1df115f2ff502c493c51",
-  "691c2fc2a40cd9b2ddaab0a8219dcfc04c997424c4d6ef07e3ff61563084dac3",
-  "fb9d8463a29a1c67a4264c7db0f028fe0460ce3a557e1fbdd195bb96de7bf03d",
-  "cf8ddc689bbcf4ff55b5b459268124360bee25f08344e2b2d7b8cffa28c6b1d3",
-  "3ce965fc11d293cae033f70cb99ecf05cd35c8dce5be5bb720e2b4157a5702d9",
-  "4e98c528e1b8af25dc55051671d6b1ded9caea9ae484bfb43c609d2712f03473",
-  "4fbf191701d47206bae45113d69ff5ae31fee2a5e60cf98ab46b915cf7a3d453"
+  "9b7a3422394bc84fc2bd3b6e25eec58f523953f9bc4b3fb8b19650932f46eff9",
+  "b592a51c6c97b9232cea4fd7f4994e27523bb92b6c72ccf3776674c07d7e75ea",
+  "1492984459e2b888b47a2ff028a8e5f6089e02c0637852cb216a512bdc9839d4",
+  "5ab32bc6923e6c8d33f54b017a9bbc4910facdbb8f7c093f2dd101d20976cfec",
+  "40a75e4a74fafc53f9481768fffd19c2d0dc0abb487aba1f85fa8430c5d288e6",
+  "7487db7f79495694bda9bf6247f03bbf3a0eb90487489eb007c59cb7f0010caa",
+  "e96fa658e8527025a856c627d2391cebb174c3a9a31d959a85cc6da6154ed07b"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 85,
-   "says": "massing and broken corner as rich; terraces carry one repeated fret, little staining, moss or hanging growth, roots thin and tidy"
+   "score": 88,
+   "says": "stepped pyramid, frieze, heads and collapse are rich; flatter relief, less moss and broken edge than the study, roots are bare tubes"
   },
   {
    "render": 2,
-   "score": 87,
-   "says": "fine stair and serpent heads; treads and tiers clean and even, few broken edges or stains"
+   "score": 88,
+   "says": "strong front; terraces repeat one panel, little staining or growth"
   },
   {
    "render": 3,
-   "score": 85,
-   "says": "breach and roots good; roots stand off like tubes, carved detail one motif, little wear"
+   "score": 86,
+   "says": "good collapse and roots; blocks are clean cubes, side faces plain coursing"
   },
   {
    "render": 4,
-   "score": 72,
-   "says": "camp is a box of large like blocks and a bare floor; walls carry only a few tools, little broken or grown"
+   "score": 68,
+   "says": "bare block box with a few things on the floor; no relief, niches, growth or rubble of a ruin"
   },
   {
    "render": 5,
-   "score": 83,
-   "says": "rear is the same fret band repeated tier on tier; growth in flat tufts"
+   "score": 76,
+   "says": "one panel stamped round every tier, blank shrine back"
   },
   {
    "render": 6,
-   "score": 90,
-   "says": "gate and heads richly carved and mossed; pillar blocks plain with open slots"
+   "score": 84,
+   "says": "carved gate and head posts good; gate blocks gape, ground flat"
   },
   {
    "render": 7,
-   "score": 86,
-   "says": "frieze and door good; wall, roof crest and terrace are clean, little carving or growth"
+   "score": 82,
+   "says": "shrine has frieze and window frames; walls plain, little carving, wear or growth"
   }
  ],
  "squares": [
@@ -67,16 +67,16 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "tree crown and top shrine",
+   "shows": "tree and the shrine on top",
    "wrong": [],
    "small": [
-    "stand-in: tree leaves flat"
+    "stand-in: tree"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "shrine corner and sky",
+   "shows": "shrine roof and sky",
    "wrong": [],
    "small": []
   },
@@ -92,63 +92,61 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "jungle, stair slope, serpent head on a post, roots and fallen blocks",
-   "wrong": [],
-   "small": [
-    "stand-in: trees plain",
-    "roots stand off the masonry like pipes"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "fret terraces, torn core with rubble, roots, fallen blocks",
+   "shows": "serpent head on the stair ramp, jungle, roots",
    "wrong": [
-    "a double block hangs in the air over the rubble, resting only on a thin root"
+    "tree roots hang off the pyramid as smooth bare tubes that stand clear of the stone instead of gripping it"
    ],
    "small": []
   },
   {
    "render": 1,
+   "square": "B2",
+   "shows": "carved fret terraces, torn core, fallen blocks",
+   "wrong": [],
+   "small": [
+    "fallen blocks are clean cubes",
+    "the fret panel repeats unchanged"
+   ]
+  },
+  {
+   "render": 1,
    "square": "B3",
-   "shows": "great stair with two serpent heads and balustrades",
+   "shows": "stair with two serpent heads, terraces",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "low terrace and a roofless house behind",
+   "shows": "low terrace and roofless camp ruin",
    "wrong": [],
-   "small": [
-    "stand-in: trees"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "water with the foot of the ruin",
+   "shows": "water with reflections",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "water and two half sunk blocks",
+   "shows": "water with reflections",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "open water and reflections",
+   "shows": "water with reflections",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "water and the drowned terrace edge",
+   "shows": "water with reflections",
    "wrong": [],
    "small": []
   },
@@ -164,14 +162,14 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "shrine frieze and sky",
+   "shows": "shrine roofline",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "shrine corner and sky",
+   "shows": "shrine roofline end",
    "wrong": [],
    "small": []
   },
@@ -187,11 +185,11 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "root trunk over broken courses, fret parapet, serpent head",
+   "shows": "tree base, roots, broken courses",
    "wrong": [],
    "small": [
-    "a loose pebble hangs among the roots",
-    "stand-in: trunk smooth"
+    "stand-in: tree trunk",
+    "splintered stumps at the root crown are flat cut stakes"
    ]
   },
   {
@@ -200,75 +198,83 @@
    "shows": "fret terraces, serpent head, stair",
    "wrong": [],
    "small": [
-    "fallen blocks sit in a neat row"
+    "one fret panel repeated on every tier"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "stair, balustrade, serpent head",
+   "shows": "stair, serpent head, terraces",
    "wrong": [],
-   "small": []
+   "small": [
+    "a small dark cube sits proud on the stair treads"
+   ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "fret wall and trees",
+   "shows": "terrace wall and trees",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: trees"
+   ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "roots, fallen blocks and rubble at the waterline",
-   "wrong": [],
+   "shows": "fallen blocks and a root at the water",
+   "wrong": [
+    "a root lies across the blocks as a plain pipe with sawn-off ends"
+   ],
    "small": [
-    "a root lies as a sawn log across the blocks"
+    "fallen blocks are smooth identical cubes"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "quay front and stair foot at the water",
+   "shows": "drowned plinth and stair ramp",
    "wrong": [],
-   "small": []
+   "small": [
+    "ramp end is a plain square slab"
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "stair going into water",
+   "shows": "stair running into water",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "drowned terrace edge with shrubs",
+   "shows": "drowned plinth with plants",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "sky and trees",
+   "shows": "sky and tree tops",
    "wrong": [],
    "small": [
-    "stand-in: trees and plants"
+    "stand-in: trees"
    ]
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "top shrine with fret frieze, stair, tree in front",
+   "shows": "tree before the shrine and tiers",
    "wrong": [],
    "small": [
-    "stand-in: tree trunks smooth cylinders, branches square-ended, leaves flat"
+    "stand-in: tree"
    ]
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "top shrine, upper stair and sky",
+   "shows": "shrine and stair top",
    "wrong": [],
    "small": []
   },
@@ -284,175 +290,181 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "stair flank with a pair of serpent heads and a fret fragment",
+   "shows": "paired serpent heads on the side stair",
    "wrong": [],
    "small": [
-    "the two heads stand crowded side by side, one half hiding the other"
+    "stand-in: hanging plant tuft stuck flat on the wall"
    ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "strangler roots over fret panel and broken courses",
-   "wrong": [],
-   "small": [
-    "roots stand clear of the wall in even wavy tubes, one ends in a pale cut stub"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "B3",
-   "shows": "stair with balustrades, broken corner, fallen double block on a root",
+   "shows": "great root mass over broken terrace",
    "wrong": [
-    "a double block hangs in the air over the rubble, resting only on a thin root"
+    "roots are an open cage of smooth tubes standing off the masonry, holding nothing"
    ],
    "small": []
   },
   {
    "render": 3,
-   "square": "B4",
-   "shows": "paired serpent heads over a narrow stair, building beyond",
+   "square": "B3",
+   "shows": "side stair, broken courses, fallen blocks",
    "wrong": [],
-   "small": []
+   "small": [
+    "a straight root bar lies across the blocks"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "paired serpent heads and camp ruin",
+   "wrong": [],
+   "small": [
+    "the two heads are identical copies side by side"
+   ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "water and platform foot",
+   "shows": "water with reflections",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "sunk platform corner and root in water",
+   "shows": "drowned plinth with a hanging root",
    "wrong": [],
-   "small": []
+   "small": [
+    "root ends at the water as a cut stump"
+   ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "fallen blocks in water",
+   "shows": "fallen blocks in the water",
    "wrong": [],
-   "small": []
+   "small": [
+    "blocks are plain cubes"
+   ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "foot of a stair in water",
+   "shows": "water with reflections",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "camp wall of large blocks",
+   "shows": "camp wall of big blocks",
    "wrong": [],
-   "small": [
-    "wall is one bare even face, no ruin or growth in it"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "camp back wall with rope coils and tools, broken wall head",
-   "wrong": [],
+   "shows": "wall head, tools and rope coils hung on the wall",
+   "wrong": [
+    "tools and rope coils hang on the bare wall with no rail to hold them"
+   ],
    "small": [
-    "tools hang on tiny pegs with no rail and look stuck on",
-    "wall head stones are loose lumps on a ruled flat top"
+    "loose stubs sit on a dead level wall top"
    ]
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "plain coursed wall with broken top",
-   "wrong": [],
-   "small": [
-    "one broad blank wall of like blocks",
-    "wall head stones sit loose on a ruled flat top"
-   ]
+   "shows": "wall head and broken stubs",
+   "wrong": [
+    "the broken top is a level wall with separate lumps set on it, not a ruined edge"
+   ],
+   "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "corner where the side wall meets the back wall",
+   "shows": "wall corner",
    "wrong": [],
    "small": [
-    "side wall stands proud as a slab with courses that do not bond into the back wall"
+    "corner blocks meet in a flat slanted face"
    ]
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "wall, chest and covered pallet",
+   "shows": "wall, chest and bed box",
    "wrong": [],
    "small": [
-    "stand-in: chest and covered box are plain"
+    "stand-in: chest"
    ]
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "corner with covered box, basket, table of goods, rug",
+   "shows": "bed box, basket, table with pots, rug",
    "wrong": [],
    "small": [
-    "stand-in: rug is a flat bright pink sheet"
+    "stand-in: rug is a clean bright pink strip in a ruin",
+    "stand-in: furniture"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "table, patterned basket, bowl, sleeping pallet",
+   "shows": "basket, bowl, pallet",
    "wrong": [],
    "small": [
-    "stand-in: pallet plain"
+    "stand-in: furniture"
    ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "bare side wall over the pallet",
+   "shows": "wall and pallet",
    "wrong": [],
    "small": [
-    "broad bare wall with nothing on it"
+    "stand-in: pallet"
    ]
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "pallet end and log chest",
-   "wrong": [],
+   "shows": "pallet head against the log chest",
+   "wrong": [
+    "stand-in pose: the pallet and the log chest pass through each other"
+   ],
    "small": [
-    "stand-in: pallet and chest plain, blocky ends"
+    "stand-in: pallet and chest"
    ]
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "flagged floor, hearth kerb, pot over the fire",
+   "shows": "floor and hearth stones",
    "wrong": [],
    "small": [
-    "stand-in: pot and rug plain, rug a flat pink sheet"
+    "hearth stones are plain pale blocks with gaps"
    ]
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "hearth with logs, pot, kerb stones",
+   "shows": "hearth fire with pot",
    "wrong": [],
    "small": [
-    "stand-in: pot plain",
-    "kerb stones soft and featureless"
+    "stand-in: pot",
+    "hearth kerb stones are smooth identical bars"
    ]
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "floor, pallet foot and stool",
+   "shows": "stool and pallet legs",
    "wrong": [],
    "small": [
-    "floor texture stretched and blurred in large soft blotches",
-    "stand-in: stool plain"
+    "stand-in: stool"
    ]
   },
   {
@@ -465,19 +477,21 @@
   {
    "render": 5,
    "square": "A2",
-   "shows": "top shrine and terrace behind a tree",
+   "shows": "shrine back corner",
    "wrong": [],
    "small": [
-    "stand-in: leaves flat"
+    "stand-in: tree"
    ]
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "top shrine with painted frieze, tree",
-   "wrong": [],
+   "shows": "shrine back wall behind the tree",
+   "wrong": [
+    "the shrine back is a blank block wall with no opening or carving below the frieze"
+   ],
    "small": [
-    "stand-in: leaves flat"
+    "stand-in: tree"
    ]
   },
   {
@@ -492,58 +506,56 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "far water, ruined pier and terrace corner",
+   "shows": "distant post, terrace end, water",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "rear terraces with fret panels and hanging green",
-   "wrong": [],
-   "small": [
-    "the same fret panel repeats all round each tier"
-   ]
+   "shows": "three tiers of fret panels with creepers",
+   "wrong": [
+    "the back is one fret panel stamped in unbroken rows on every tier"
+   ],
+   "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "terraces, strangler root, broken corner",
+   "shows": "back corner, roots, collapsed section",
    "wrong": [],
    "small": [
-    "fret panels repeat"
+    "same fret panel repeated"
    ]
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "terrace end and quay in the water",
+   "shows": "terrace end and water",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "sandy bank, ruins and water",
+   "shows": "sand spit and water",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "quay with slotted edge",
+   "shows": "drowned plinth walk",
    "wrong": [],
-   "small": [
-    "slotted quay edge repeats like a pallet"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "quay corner with a hanging plant",
+   "shows": "plinth corner at the water",
    "wrong": [],
    "small": [
-    "quay edge repeats like a pallet"
+    "plinth openings are one repeated notch"
    ]
   },
   {
@@ -565,16 +577,16 @@
   {
    "render": 6,
    "square": "A2",
-   "shows": "feathered serpent head on a pillar, gate lintel corner",
+   "shows": "serpent head post and gate lintel",
    "wrong": [],
    "small": [
-    "stand-in: foliage"
+    "stand-in: leaves"
    ]
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "glyph lintel of the gate on two piers",
+   "shows": "gate lintel with glyphs",
    "wrong": [],
    "small": []
   },
@@ -583,9 +595,7 @@
    "square": "A4",
    "shows": "lintel end, serpent head, trees",
    "wrong": [],
-   "small": [
-    "stand-in: plant or tree looks flat and stiff"
-   ]
+   "small": []
   },
   {
    "render": 6,
@@ -599,7 +609,7 @@
   {
    "render": 6,
    "square": "B2",
-   "shows": "side pillar, wall and fern",
+   "shows": "post behind ferns",
    "wrong": [],
    "small": [
     "stand-in: fern"
@@ -608,53 +618,55 @@
   {
    "render": 6,
    "square": "B3",
-   "shows": "gate pillar with serpent panel, view to the temple",
-   "wrong": [],
-   "small": [
-    "open slots between the pillar blocks"
-   ]
+   "shows": "gate pillars with serpent relief",
+   "wrong": [
+    "the gate pillar courses do not touch: open dark slits run right across between the blocks"
+   ],
+   "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "pillar with relief and serpent head, bank beyond",
+   "shows": "post with serpent head and relief",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "grass and a tree foot",
+   "shows": "ground, grass, ferns",
    "wrong": [],
    "small": [
-    "stand-in: grass in separate tufts on a smooth ground"
+    "stand-in: plants and tree"
    ]
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "fern and grass on shaded ground",
+   "shows": "ground, grass, ferns",
    "wrong": [],
    "small": [
-    "stand-in: grass and fern flat"
+    "stand-in: plants and tree"
    ]
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "grass before the gate paving",
+   "shows": "shaded ground and grass by the gate",
    "wrong": [],
    "small": [
-    "paving starts abruptly at the grass"
+    "stand-in: grass",
+    "ground is a flat smooth surface"
    ]
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "grass and flags",
+   "shows": "shaded ground and grass by the gate",
    "wrong": [],
    "small": [
-    "stand-in: plant or tree looks flat and stiff"
+    "stand-in: grass",
+    "ground is a flat smooth surface"
    ]
   },
   {
@@ -667,96 +679,103 @@
   {
    "render": 7,
    "square": "A2",
-   "shows": "roof crown and frieze",
+   "shows": "roof crest stones",
    "wrong": [],
    "small": [
-    "dark slits between crown stones"
+    "crest courses have dark slots under them"
    ]
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "roof crown and frieze",
+   "shows": "roof crest and frieze",
    "wrong": [],
    "small": [
-    "dark slits between crown stones"
+    "open slot under the top course"
    ]
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "roof corner",
+   "shows": "roof corner stub",
    "wrong": [],
    "small": [
-    "top stone sits with a gap over the corner post"
+    "top stub stone is set off its seat with a slot under it"
    ]
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "stone bowl on a pedestal at the terrace end",
+   "shows": "fire bowl on a pedestal, far hill",
    "wrong": [],
-   "small": []
+   "small": [
+    "fire bowl is empty"
+   ]
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "temple front, window, door",
+   "shows": "window, door, frieze",
    "wrong": [],
    "small": [
-    "slabs lean loose along the wall foot"
+    "slabs at the wall foot lean loosely like set-down blocks"
    ]
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "window surround and bowl",
+   "shows": "window and fire bowl",
    "wrong": [],
-   "small": []
+   "small": [
+    "window frame is four bars with a black void behind",
+    "fire bowl is empty and plain"
+   ]
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "shrine corner, terrace walk, trees",
+   "shows": "wall corner and trees",
    "wrong": [],
    "small": [
-    "stand-in: tree trunks smooth cylinders, branches square-ended, leaves flat"
+    "stand-in: trees"
    ]
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "balustrade, stair and fret panel",
+   "shows": "stair ramp and plinth",
    "wrong": [],
-   "small": []
+   "small": [
+    "ramp is two plain bars that meet crookedly"
+   ]
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "stair head and landing flags",
+   "shows": "stair and terrace paving",
    "wrong": [],
    "small": [
-    "two landing slabs sit proud over the top step as if laid loose"
+    "steps are sharp uniform bars"
    ]
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "balustrade top, coping and bowl pedestal",
+   "shows": "pedestal and coping",
    "wrong": [],
    "small": [
-    "coping blocks have open wedge cracks"
+    "coping slabs are plain with open joints"
    ]
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "terrace floor and coping stones",
+   "shows": "terrace edge coping",
    "wrong": [],
    "small": [
-    "a V shaped gap between two coping stones at the edge"
+    "coping joint gapes"
    ]
   }
  ],
- "enough": "Front, both front corners, the back, the land gate, the top shrine and the divers' camp inside show every face of the temple and each built thing large."
+ "enough": "Between them the seven pictures show the pyramid from the front, the side and the back, the divers' camp inside, the gate and the top shrine: a rich front, weaker back and camp, bare roots, repeated panels and gaps in the gate."
 }

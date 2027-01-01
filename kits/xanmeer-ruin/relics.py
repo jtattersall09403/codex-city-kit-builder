@@ -110,6 +110,23 @@ def jaw_bar(seed=1):
     m = Mesh(); block(m, (0, -.05, .72), (.86, .16, .98), None, .03, 'k', R=random.Random(1)); h = carved.head('reptile', .62); m.add(h, (0, -.10, .86)); m.hulls = []; craft.member(m, (0, -.36, 1.12), (0, -.92, 1.16), .05, .05, look.BRONZE, 'bar', col=1.2); block(m, (0, -.92, 1.08), (.24, .06, .06), None, .01, '', 'XanMetal', 1.2); m.solid((0, -.35, 1.1), (.5, .6, .6)); return m
 
 
+def cargo_net(m, end, R):
+    """Six full sacks in a net of cord, slung from `end`, .78 under it and about a metre across: what any hoist or derrick lifts."""
+    c = end-(0, 0, .78); a = np.linspace(0, math.tau, 14)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
+    for i, (x, y, z, s) in enumerate(((-.17, -.12, -.44, .46), (.18, .12, -.42, .44), (.02, -.04, -.14, .46), (-.16, .17, -.16, .40), (.20, -.16, -.16, .40), (.0, .05, .12, .40))):      # full sacks, each tied at its neck
+        q_ = Mesh(); q_.lathe('XanWeave', (0, 0, 0), [(.02, 0), (s*.34, .01), (s*.50, s*.16), (s*.52, s*.36), (s*.42, s*.58), (s*.20, s*.72), (s*.09, s*.78), (s*.15, s*.88), (.02, s*.86)], 10, [.5, .62, .8, .92, 1., .9, .6, .9, .6], wraps=1); A_ = rot(i*1.1, .35*(-1)**i, .3*(i % 3-1)); [m._put(k_, P_ @ A_.T+c+(x, y, z), U_, C_*np.array((1.25, 1.08, .80)), N_ @ A_.T) for k_, v_ in q_.parts.items() for P_, U_, C_, N_ in v_]
+    rad = lambda z: .50*math.sqrt(max(0, 1-((z+.06)/.62)**2))+.03
+    for t in a: [craft.rope(m, [c+(rad(z)*math.cos(t+g*(z+.6)*1.1), rad(z)*math.sin(t+g*(z+.6)*1.1), z) for z in np.linspace(-.62, .44, 7)]+[end], .011, look.REED, sides=4, tail=False) for g in (-1, 1)]
+    for z in np.linspace(-.42, .30, 4):          # a knot where two cords cross
+        for t in a: u = t+(z+.6)*1.1; block(m, c+(rad(z)*math.cos(u), rad(z)*math.sin(u), z-.028), (.040, .040, .036), rot(u), .02, '', 'XanFibre', .9, R)
+
+
+
+def cargo(seed=1):
+    """A `cargo_net` by itself, to hang where any rope ends: its knot is the origin."""
+    m = Mesh(); cargo_net(m, np.zeros(3), random.Random(seed)); return m
+
+
 def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     """Three poles lashed at the head with a rope and a block, to lift what is too heavy for two. `drop`: how far the load hangs under the head. load: 'face' (a slab in a sling), 'net' (bales in a net), None (the hook)."""
     from lite import works
@@ -123,13 +140,7 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
             x = s*.27; block(m, f(x, .712, 0), (.15, .13, .020), A, .006, '', 'XanMetal', .55, R); craft.rope(m, [f(x-.045, .70, 0), f(x-.050, .775, 0), f(x, .815, 0), f(x+.050, .775, 0), f(x+.045, .70, 0)], .014, look.BRONZE, 'bar', sides=6, tail=False, col=.42); craft.chain(m, [f(x, .795, 0), end+(0, 0, .02)], look.BRONZE, 'bar', .085, .012, col=.42)
         craft.rope(m, [end+(0, .05, .05), end+(0, .055, -.02), end+(0, .0, -.06), end+(0, -.055, -.02), end+(0, -.045, .03)], .016, look.BRONZE, 'bar', sides=6, tail=False, col=.42)
     if load == 'net':
-        c = end-(0, 0, .78); a = np.linspace(0, math.tau, 14)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
-        for i, (x, y, z, s) in enumerate(((-.17, -.12, -.44, .46), (.18, .12, -.42, .44), (.02, -.04, -.14, .46), (-.16, .17, -.16, .40), (.20, -.16, -.16, .40), (.0, .05, .12, .40))):      # full sacks, each tied at its neck
-            q_ = Mesh(); q_.lathe('XanWeave', (0, 0, 0), [(.02, 0), (s*.34, .01), (s*.50, s*.16), (s*.52, s*.36), (s*.42, s*.58), (s*.20, s*.72), (s*.09, s*.78), (s*.15, s*.88), (.02, s*.86)], 10, [.5, .62, .8, .92, 1., .9, .6, .9, .6], wraps=1); A_ = rot(i*1.1, .35*(-1)**i, .3*(i % 3-1)); [m._put(k_, P_ @ A_.T+c+(x, y, z), U_, C_*np.array((1.25, 1.08, .80)), N_ @ A_.T) for k_, v_ in q_.parts.items() for P_, U_, C_, N_ in v_]
-        rad = lambda z: .50*math.sqrt(max(0, 1-((z+.06)/.62)**2))+.03
-        for t in a: [craft.rope(m, [c+(rad(z)*math.cos(t+g*(z+.6)*1.1), rad(z)*math.sin(t+g*(z+.6)*1.1), z) for z in np.linspace(-.62, .44, 7)]+[end], .011, look.REED, sides=4, tail=False) for g in (-1, 1)]
-        for z in np.linspace(-.42, .30, 4):          # a knot where two cords cross
-            for t in a: u = t+(z+.6)*1.1; block(m, c+(rad(z)*math.cos(u), rad(z)*math.sin(u), z-.028), (.040, .040, .036), rot(u), .02, '', 'XanFibre', .9, R)
+        cargo_net(m, end, R)
     return m
 
 
@@ -228,4 +239,4 @@ def saw(L=1.7, seed=1):
     m = Mesh(); block(m, (0, 0, 0), (L, .012, .16), None, .004, '', 'XanMetal', .8, random.Random(1)); [craft.member(m, (s*(L/2-.05), 0, .06), (s*(L/2-.05), 0, .52), .045, .045, look.WOOD, 'beam0') for s in (-1, 1)]; m.solid((0, 0, .1), (L, .05, .2)); return m
 
 
-PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, niche_god, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, saw, saw_left, hoist, stele, rubble, scree)}
+PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, niche_god, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, cargo, saw, saw_left, hoist, stele, rubble, scree)}

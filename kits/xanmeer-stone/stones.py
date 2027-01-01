@@ -99,13 +99,14 @@ def broken(m, at, size, A=None, R=None, mat=SLAB, tone=1., worn=.10, snaps=2):
     return Q @ A.T+np.asarray(at, float)
 
 
-def course(m, a, b, z, high, out, deep, R, long=1.3, ch=.035, hide='kd', loose=.012, gone=0., mat=SLAB, tone=1., rough=0., pitch=0., gap=.006):
-    """A run of stones from a to b (xy), their face `out` metres in front of the line and `deep` thick. gone: the share that has fallen."""
+def course(m, a, b, z, high, out, deep, R, long=1.3, ch=.035, hide='kd', loose=.012, gone=0., mat=SLAB, tone=1., rough=0., pitch=0., gap=.006, signs=None):
+    """A run of stones from a to b (xy), their face `out` metres in front of the line and `deep` thick. gone: the share that has fallen. signs: a band of the trim sheet cut into the face of each, its own piece of it."""
     a, b = np.asarray(a, float), np.asarray(b, float); d = b-a; L = np.hypot(*d); d = d/L; n = np.array([d[1], -d[0]]); y = math.atan2(d[1], d[0]); q = cuts(R, L, long); left = []
     for i, (s, e) in enumerate(zip(q, q[1:])):
         if gone and R.random() < gone: left.append((s, e)); continue
         w = e-s-gap; c = a+d*(s+e)/2+n*(out-deep/2+R.uniform(-1, 1)*loose)
-        block(m, (*c, z+R.uniform(-.4, .2)*loose), (w, deep, high+R.uniform(-1, 1)*loose), rot(y+R.uniform(-1, 1)*loose*.8), ch, hide, mat, tone, R, rough)
+        zz = z+R.uniform(-.4, .2)*loose; A = rot(y+R.uniform(-1, 1)*loose*.8); block(m, (*c, zz), (w, deep, high+R.uniform(-1, 1)*loose), A, ch, hide, mat, tone, R, rough)
+        if signs: import xanlook as look; v0, v1, t = look.BAND[signs]; o = ch+.006; hh = high-2*o; k = t/hh/4; u = R.random(); m.quad('XanTrim', *[np.array((*c, zz))+A @ np.array((g*(w/2-o), -deep/2-.004, o+hh*t_)) for g, t_ in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(u, v0), (u+(w-2*o)*k, v0), (u+(w-2*o)*k, v1), (u, v1)], .95)
     return left
 
 

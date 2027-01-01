@@ -340,3 +340,9 @@ full('CookEdge', 'sort-top', 'the cooks', 'mullet, split, and the knife that did
 
 next(r for r in ROOMS['LampLanding']['things'] if r['id'] == 'jar')['put'].update(side='right')
 gone('LampLanding', 'jar')
+# the quarry family eats in the middle of its cave, on a mat, as the study has it
+q_ = ROOMS['QuarryCave']['things']; next(r for r in q_ if r['id'] == 'table').update(piece='table' if False else 'small table', put={'fills': 'dine'}); next(r for r in q_ if r['id'] == 'chair-1')['put'] = {'at': 'table', 'side': 'front'}
+add('QuarryCave', t('stool-2', 'stool', 'seat', {'at': 'table', 'side': 'right'}, 'hers'), t('stool-3', 'stool', 'seat', {'at': 'table', 'side': 'back'}, "the brother's"), t('jar-n', 'tall jar', 'store', {'against': 'n', 'in': 'zone:A', 'along': .18}, 'water from the ledge'), t('jar-n2', 'wide jar', 'store', {'against': 'n', 'in': 'zone:A', 'along': .36}, 'meal'))
+
+gone('QuarryCave', 'basket-3')
+gone('QuarryCave', 'jar-n2', 'stool-3')

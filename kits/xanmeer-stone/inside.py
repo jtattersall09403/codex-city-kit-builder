@@ -34,6 +34,7 @@ def wall(L=4*U, h=3.66, kind='old', doors=(), niches=(), windows=(), bays=(), ba
     for q in holes: x, z, w, hh = q; H.append(_hole(m, f, x, z, w, hh, .0, thick, R, who, lintel=None)); open_.append((x-w/2, x+w/2, z, z+hh))
     for x, z, w, hh in windows: H.append(_hole(m, f, x, z, w, hh, .012, .34, R, who, 'XanGlow', False))
     for x, z, w, hh, deep in niches:
+        if kind == 'rock': H.append(_hollow(m, f, x, z, w, hh, deep, R)); open_.append((x-w/2, x+w/2, z, z+hh)); m.solid((x, deep+.06, z+hh/2), (w+.2, .12, hh+.2)); continue
         lean = .03; H.append(_hole(m, f, x, z, w, hh, lean, deep, R, who, None, False)); t = w/2-lean*hh; B = [f.at(x-w/2, z, -deep), f.at(x+w/2, z, -deep), f.at(x+t, z+hh, -deep), f.at(x-t, z+hh, -deep)]; m.quad(WALL[kind], *B, None, .62); open_.append((x-w/2, x+w/2, z, z+hh)); m.solid((x, deep+.06, z+hh/2), (w+.2, .12, hh+.2))
     if kind == 'rock': _rock(m, f, H, R)
     else: parts.walled(m, f, WALL[kind], H, cuts=(.8, h*.55), tint=lambda P: (1+.06*noise(P, .9))[:, None]*np.ones(3))
@@ -57,6 +58,18 @@ def wall(L=4*U, h=3.66, kind='old', doors=(), niches=(), windows=(), bays=(), ba
     return soot(m)
 
 
+def _hollow(m, f, x, z, w, high, deep, R):
+    """A niche picked out of the living rock: an arched mouth with a worn lip, a back that rounds into its sides and its head, a flat sill, and smoke above where a light stands. Gives its outline for the wall."""
+    g = np.random.default_rng(R.randrange(9999)); r = min(w/2, high*.62); n = 17; side = [(-w/2, v) for v in np.linspace(0, high-r, 5)[:-1]]; top = [(-w/2*math.cos(a), high-r+r*math.sin(a)) for a in np.linspace(0, math.pi, n)]; out = np.array(side+top+[(-q[0], q[1]) for q in side[::-1]]); k = len(out); wob = 1+g.normal(0, .012, k); wob[[0, -1]] = 1; out = out*wob[:, None]
+    T = np.linspace(0, 1, 8); P, C = [], []
+    for i, t in enumerate(T):
+        a = t*math.pi/2; fx, d = math.cos(a)**.62 if t < 1 else .0, deep*math.sin(a)**.9; lip = 0.; row = [f.at(x+u*fx, z+(high*.46+(v-high*.46)*fx if v > high*.46 else v*(1-t)+min(v, high*.46)*t), -d-(.022*g.standard_normal() if 0 < i < 7 else 0)+lip) for u, v in out]; P.append(row); C.append([(.92-.50*t)*(1-.34*min(1., max(0., v/high-.45)*2)*(.3+t))*g.uniform(.95, 1.05) for u, v in out])
+    P, C = np.array(P), np.array(C); m.grid('XanRock', P, np.stack([np.tile(np.linspace(0, (2*high+w)/1.9, k), (8, 1))+g.random(), np.tile(T[:, None]*deep*1.6/1.9, (1, k))], -1), C[..., None]*np.array((1., .97, .93)), flip=np.dot(np.cross(P[0, k//2+1]-P[0, k//2], P[3, k//2]-P[0, k//2]), f.at(x, z, 0)-f.at(x, z+1., 0)) < 0)
+    L, Q = P[:, 0], P[:, -1]
+    for a, b, c, d in zip(L, L[1:], Q, Q[1:]): m.quad('XanRock', a+(0, 0, .004), c+(0, 0, .004), d+(0, 0, .004), b+(0, 0, .004), None, .62)
+    return [(x+u, z+v) for u, v in out]
+
+
 def _rock(m, f, H, R):
     """A face cut with picks: it swells and dips in one skin, with the steps where slabs came away and the grooves of the picks, but is true at its ends, its foot, its head and round its openings."""
     import shapely as sh
@@ -64,7 +77,7 @@ def _rock(m, f, H, R):
     n, k = max(2, round(f.L/.17)), max(2, round(f.H/.17)); s, t = np.linspace(0, f.L, n+1), np.linspace(0, f.H, k+1); S, T = np.meshgrid(s, t); o = R.uniform(0, 50); holes = [Polygon(q) for q in H]; O = sh.union_all([q.buffer(.10, join_style='mitre') for q in holes]) if H else None
     def deep(S, T):
         q = np.stack([S+o, T*1.15, 0*S+o], -1).reshape(-1, 3); g = noise(q, .55); h = .115*g+.045*noise(q, 1.7, 3.)+.016*noise(q, 5., 7.); u = S.ravel()*.55+T.ravel()*1.35+.45*noise(q, .9, 5.); h += .050*np.abs((u % 1.)-.5)*2*np.clip(.6+noise(q, .7, 9.), 0, 1); return h.reshape(S.shape)
-    edge = np.minimum(np.minimum(S, f.L-S), np.minimum(T, f.H-T)); away = sh.distance(O, sh.points(S, T)) if H else np.full(S.shape, 9.); keep = np.clip(edge/.30, 0, 1)*np.clip(away/.30, 0, 1); D = (deep(S, T)-.02)*keep; gs, gt = np.gradient(D, t, s)[::-1]; C = np.clip(.90+1.5*(D-.03)+.05*noise(np.stack([S+o, T, 0*S], -1).reshape(-1, 3), 1.3).reshape(S.shape), .6, 1.08)
+    edge = np.minimum(np.minimum(S, f.L-S), np.minimum(T, f.H-T)); away = sh.distance(O, sh.points(S, T)) if H else np.full(S.shape, 9.); keep = np.clip(edge/.30, 0, 1)*np.clip((away-.25)/.32, 0, 1); D = (deep(S, T)-.02)*keep; gs, gt = np.gradient(D, t, s)[::-1]; C = np.clip(.90+1.5*(D-.03)+.05*noise(np.stack([S+o, T, 0*S], -1).reshape(-1, 3), 1.3).reshape(S.shape), .6, 1.08)
     P = np.array([[f.at(S[i, j], T[i, j], D[i, j]) for j in range(n+1)] for i in range(k+1)]); ax, up, out = f.at(1., 0, 0)-f.at(0, 0, 0), f.at(0, 1., 0)-f.at(0, 0, 0), f.at(0, 0, 1.)-f.at(0, 0, 0); N = out-gs[..., None]*ax-gt[..., None]*up; N /= np.linalg.norm(N, axis=-1, keepdims=True); UV = np.stack([(S+o)/1.9, T/1.9], -1); tri, uv, col, nor = [], [], [], []
     for i in range(k):
         for j in range(n):

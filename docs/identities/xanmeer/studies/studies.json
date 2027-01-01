@@ -9,7 +9,7 @@
   "leave": "The small house on the right with its own stair: ours is the divers' camp, a roofless ruin on a low step. The far left wing of the pyramid that runs out of the picture. What lies under the water: the preview's water hides it.",
   "against": "docs/identities/xanmeer/studies/close/drowned-temple.jpg",
   "verdict": "short",
-  "says": "B2 at 86: breach is full and head rich; one fret motif, no moulded ledges or carved panels below, stone evenly clean, a block hangs on a root B1 at 87: serpent and courses level; roots are thin bare tubes beside a thick matted mass, masonry break is shallow, little moss or wet stain the whole at 87: massing, stair, heads and breach nearly the study; one fret repeated, roots thin, stone clean and dry with little stain, moss, vines or wear C1 at 89: blocks and roots as full; cubes are smooth and alike with soft edges, little breakage or wet line; underwater not counted C3 at 90: steps sound and mossed; balustrades are plain smooth slabs, no algae line or broken edge; underwater not counted A2 at 92: frieze, cornice and stair as rich; carved band is small and one motif, upper tiers lack the moulded, glyph-carved blocks C2 at 92: richer in parts than the study ledge; ledge has no worn slab edge or algae line B3 at 93: stair and heads as rich; treads crisper with less wear and dark stain, side terraces repeat the fret",
+  "says": "C1 at 85: ours has blocks and root; blocks are clean cubes, root a plain pipe, little moss. under water not counted B1 at 86: ramp and head good; roots are smooth bare tubes standing off the stone, no moss or fine rootlets B2 at 87: ours has core and rubble; study has layered cornices, varied carving, damp staining; ours one panel and clean blocks C2 at 89: ours plinth and rubble; edges sharp, less wet staining and algae the whole at 89: same rich pyramid with stair, heads, collapse and tree; study has deeper varied carving, moss, hanging growth and organic roots, ours repeats one fret and is cleaner C3 at 91: dry stair and ramps sound; ramps are plain slabs with less wear. under water not counted A2 at 92: ours as big and well framed; frieze is a small repeated fret against varied deep glyph panels, no mossed tier corner below A3 at 93: ours tiers richer than the little shown; fret repeats, less staining. jungle not counted B3 at 94: close to equal: long stair, balustrades, two heads; steps more uniform, less moss",
   "close": "close/drowned-temple.json"
  },
  {
@@ -22,7 +22,7 @@
   "leave": "The branching side stairs and the platform in the pool: ours has one straight stair at each end so that the pool can be swum. The dark: ours is lit so that a player sees the way. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: jars, urns, offerings. What lies under the water: the preview's water hides it.",
   "against": "docs/identities/xanmeer/studies/close/WaterHall.jpg",
   "verdict": "short",
-  "says": "B4 at 83: no deep niche with goods facing the viewer, ledge bare but one urn, no root; shallow relief B1 at 88: coils and niche good; shafts bare and clean, ledge lacks moss depth and no roots over the edge C2 at 89: steps are sharp uniform slabs with little wear or moss and nothing broken A2 at 90: vault steps are fewer and broader and the skylight is a ragged slot, not a cut stone lining A4 at 90: capital and fret level; serpent is smoother with no belly plates or hood, wall without a niche here B3 at 90: root and columns present; root is a smooth twisted bundle not gripping the wall, niches shallow and barely stocked C3 at 90: kerb is a clean straight band; less cracked, broken edge than the parapet steps the whole at 91: rich carved hall, close to the study; short in hanging roots, stocked niches and ledges, broken worn edges and moss depth A1 at 92: near level; ours has smoother, plainer shafts and no deep carved niche or capital band beside the head C1 at 92: richly broken and grown; doorway reveals flat, roots read as straps C4 at 92: flags and joints good but smoother, fewer cracks and little moss in the corners A3 at 94: as rich in bands and capitals; corbel courses smoother with little chipping or moss relief, no root",
+  "says": "B4 at 78: study has a deep canted niche and pots grouped on a mossed corbelled ledge; ours a shallow frame, one jar, flat wall A4 at 83: study cobra has hood, belly plates and fangs and the niche is deep; ours smooth pale snake, flat wall behind B1 at 83: study has mossed broken ledges, moulded bases and roots over the edge; ours clean ledge, even hoops, little growth C3 at 83: study parapet is cracked, stepped and mossed; ours two smooth slabs with a painted glyph strip. water not counted C1 at 84: ours has doorways and roots; wall is clean and shallow, no moss or broken blocks. water not counted A1 at 86: study richer: deeper stepped capital, scales cut in relief, pitted and mossed stone; ours is a smoother snake hoop on a plain shaft A3 at 86: ours has good carved bands and capitals; study courses are chipped, jointed and mossed, ours straight and even B3 at 86: ours has root and niches; roots read as flat straps, moss and broken courses missing C4 at 86: ours flags and curbs are good; fewer cracks, no moss, blocks more even the whole at 86: same hall with columns, vault, disc and pool; the study is deeper in wear, moss, broken edges, roots and niche goods, ours is cleaner and more repetitive A2 at 87: study has more, finer corbel steps and a lined square shaft; ours broad repeated bars and a plainer open slot C2 at 88: ours stair is sound; steps are sharp and uniform, less worn, no broken parapet B2 at 92: ours is nearly as rich: framed disc, altar, niches; disc and masonry a little flatter",
   "close": "close/WaterHall.json"
  },
  {
@@ -36,7 +36,8 @@
   "against": "docs/identities/xanmeer/studies/close/stair-street.jpg",
   "verdict": "equal",
   "says": "Stone, friezes, stairs, quay and crane are as rich as the study's; the planting is poorer: repeated pale leaf mats and short creepers where the study hangs long dense curtains.",
-  "close": "close/stair-street.json"
+  "close": "close/stair-street.json",
+  "passed": "2026-12-30"
  },
  {
   "of": [
@@ -63,8 +64,10 @@
   "leave": "The tree stump. The tool board's exact tools are the game's own. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs and fish, tool board, rope, wares on shelves and counter, cooking pan and flames, chest, jars, baskets, mats, the woven hanging, wall hangings, hooks and cords overhead.",
   "against": "docs/identities/xanmeer/studies/close/CarverShop.jpg",
   "verdict": "equal",
-  "says": "Wall, frieze, counter, shelves and carved head match the study; short a little in the hearth stones and the litter of work round the bench",
-  "close": "close/CarverShop.json"
+  "says": "Walls, frieze, ceiling and counter are the study's equal; the carver's corner has thinner working litter and plainer hearth stones",
+  "close": "close/CarverShop.json",
+  "passed": "2027-01-01",
+  "readings": "fresh readers on 1 January, whole and mean: 95 and 97.8; 94 and 96.5; 95 and 97.7"
  },
  {
   "of": [
@@ -76,8 +79,10 @@
   "leave": "The iron tripod: our pot stands on the hearth stones. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: bedding, cloaks, tool board, hung food, wares on shelves, pot and flames, table and stools, jars, baskets, mats, wall hangings, hooks and cords overhead.",
   "against": "docs/identities/xanmeer/studies/close/SleepersHouse.jpg",
   "verdict": "equal",
-  "says": "Walls, frieze, ceiling, niches, bed platforms, shelves and floor are as rich as the study's; only stand-ins and the left-out tripod make the study look fuller",
-  "close": "close/SleepersHouse.json"
+  "says": "Walls, frieze, beds, niches and ledges are as well made and as full as the study; the window corner is a little thinner",
+  "close": "close/SleepersHouse.json",
+  "passed": "2027-01-01",
+  "readings": "fresh readers on 1 January, whole and mean: 97 and 99.3; 96 and 97.8"
  },
  {
   "of": [
@@ -89,8 +94,10 @@
   "leave": "The banded chest with a dragon's look. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs, chest, chairs, spear, bedding, wares, pot and flames, jars, baskets, mats, hangings, wall hangings, hooks and cords overhead.",
   "against": "docs/identities/xanmeer/studies/close/ElderHouse.jpg",
   "verdict": "equal",
-  "says": "Walls, frieze, ceiling, niche, trough, hearth and floor match the study; short a little in variety of the masks and shelf carvings",
-  "close": "close/ElderHouse.json"
+  "says": "Walls, frieze, niche, trough and hearth are as well made as the study; ours is a little barer in carved goods and weathering on the ledges",
+  "close": "close/ElderHouse.json",
+  "passed": "2027-01-01",
+  "readings": "fresh readers on 1 January, whole and mean: 96 and 98.7; 95 and 97.2"
  },
  {
   "of": [
@@ -103,7 +110,8 @@
   "against": "docs/identities/xanmeer/studies/close/crocodile-light.jpg",
   "verdict": "equal",
   "says": "The head, teeth, tower, stair, platform and near ruin are as rich as the study's, the growth richer; the stair side lacks the rubble mound and painted corner panel and the boats are plainer.",
-  "close": "close/crocodile-light.json"
+  "close": "close/crocodile-light.json",
+  "passed": "2026-12-30"
  },
  {
   "of": [
@@ -115,7 +123,7 @@
   "leave": "The hammocks: nobody holds one that a person can lie in. Papers pinned to the wall are the game's own maps. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: table, wares, casks, crates, bales, baskets, maps, cloaks, bedding, rugs, lanterns, flames, barrel racks, peg boards, what stands in the niche.",
   "against": "docs/identities/xanmeer/studies/close/LampRooms.jpg",
   "verdict": "short",
-  "says": "A3 at 92: Timber and lashing are richer, but the pulley carries no rope and there is no opening above it the whole at 92: Ours is as rich in stone, frieze, timber and fire; the study is more crowded and irregular along the far wall and has the loaded net over the hatch at its centre, which this view shows only as a bare pulley C3 at 93: Curb is level; the flagstones are smoother, with soft speckled moss and less worn edge and relief C4 at 93: Bed and cask are stand-ins; the floor is flatter and blurrier close up than the study B1 at 94: Wall and niche are richer; table wares are stand-ins; the corner has no heaped net or straw crate and reads more orderly and thinner C1 at 94: Joints are level; the slab faces are flatter with less broken relief than the study",
+  "says": "B3 at 85: Bench and wall even; the study has a loaded net in this place and ours has none A4 at 92: Study glyphs are cleaner and more coloured; ours are crossed by a small brick grid and stretched B2 at 92: Ours niche is shallow and flat-backed where the study has a deep shadowed recess the whole at 92: Masonry, frieze, beams and shaft match or beat the study; ours lacks the loaded net on the rope, has a shallow niche and a barer far and right wall C3 at 93: Study joints have more moss, relief and broken edges",
   "close": "close/LampRooms.json"
  },
  {
@@ -129,7 +137,8 @@
   "against": "docs/identities/xanmeer/studies/close/idol-pit.jpg",
   "verdict": "equal",
   "says": "Idols, crane, pit tiers, stairs and paving are as rich as the study's or richer; only the flatter, banded ashlar on some pit walls is a little poorer.",
-  "close": "close/idol-pit.json"
+  "close": "close/idol-pit.json",
+  "passed": "2026-12-30"
  },
  {
   "of": [
@@ -141,7 +150,7 @@
   "leave": "The knight's armour: his is the game's own steel, on a held stand. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung food, tools and tool boards, wares, table, stools, bedding, curtain, jars, lanterns, armour, mats, the lantern close to the eye.",
   "against": "docs/identities/xanmeer/studies/close/QuarryCave.jpg",
   "verdict": "short",
-  "says": "C2 at 90: Flagstones are level; the stack of alike square-ended bars is far plainer than the dressed stone blocks of the study the whole at 91: Pillar, ceiling, floor and niches are the equal of the study; the room reads emptier and barer, with wide blank wall and curtain where the study has a wall of gear, hung stores and a laden table",
+  "says": "C2 at 90: Our blocks are big plain cubes; study stack has many bevelled, uneven stones; study floor joints are deeper B4 at 92: Study niche has depth and a worn hewn rim; our arch is a smooth flat cut-out with a blank washed back C4 at 92: Plinth even; ours has no rubble or timber post by the bed and a flatter floor there B2 at 93: Niche and shelves even; our stacked blocks are four large alike cubes against many small worn ones the whole at 93: Pillars, ceiling, floor and shelves are the study equal; ours has emptier walls and floor stretches, plainer blocks and smoother niches",
   "close": "close/QuarryCave.json"
  },
  {
@@ -154,7 +163,7 @@
   "leave": "Spears and crates are the game's own. The stepped block in the middle foreground: ours has a causeway of slabs over the heap, so that the hall can be crossed. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: crates, tool boxes, lanterns, rope, flames.",
   "against": "docs/identities/xanmeer/studies/close/IdolHall.jpg",
   "verdict": "short",
-  "says": "C2 at 83: study hollow is deep, layered rubble and broken stone; ours is smooth earth with flat blade feathers and few stones C3 at 84: study blocks are broken, cracked and worn with grit in drifts; ours are alike chamfered bars with single chips C1 at 89: study relief is deep cut; ours is shallow, near painted C4 at 90: study load is carved, crossed with many ropes, on straw; ours plainer blocks, two stiff ropes the whole at 91: ours as rich in carving and masonry; study is fuller of the marks of work (ladder, saw, grit, rope), its carving cut deeper; ours idol small and soft, heap reads as even chips and bars B1 at 92: study bands are deep cut glyphs on massive slabs; ours rings are flat paint on thin stacked leaves B3 at 92: study head and slabs are crisper cut stone; ours limbs are soft and smeared, no ladder or saw A3 at 93: study roots and moss are fuller and grow on the courses; ours roots are thin pale hairs",
+  "says": "C2 at 84: study has a deep shadowed hollow under crisp scales with broken stone; ours smooth jaw, card-like feathers, flat shards B1 at 85: study has deeply cut glyph bands and relief; ours soft smooth stone, painted flat fret, a smooth pale wedge under the slab A2 at 86: study has a broken vault with rubble-edged stones and moss; ours closes with plain slab courses and white thread roots, beam ends bare C1 at 86: study slabs are deeply carved; ours are flat painted panels, little relief C3 at 86: study blocks are pitted, cracked, with grit; ours smooth extruded blocks with box chips A3 at 87: study richer: broken opening with rubble edges and mossy corbels; ours plain square ends the whole at 89: ours is as full, with larger serpent heads; study richer in deep crisp carving, rough broken stone, the broken vault and a finer idol; ours idol is soft with a dark hollow chest B3 at 90: study richer in crisp carved relief on the stone; ours soft and smeared, mass is level C4 at 91: sledge level; ours load is two plain cushions, no straw B2 at 92: hoist is level; study heads have crisper scale and edges, ours stack is boxy and floats",
   "close": "close/IdolHall.json"
  }
 ]

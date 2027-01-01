@@ -51,7 +51,7 @@ def outdoors():
         g = float(land(np.array(float(x)), np.array(float(y))))-.6
         for i in range(n): P.put(ruins.drum, (x, y, g+i*h_), k*.7, r=r_-.22*i, h=h_, taper=.12, band='fret' if i == n-1 else None, cope=i == n-1, n=20, seed=k)
         HEAPS.append((x+.5, y-.3, r_*1.2, r_, 6, .8, k)); P.put(outside.wall_creeper, (x-.7, y-r_+.30, g+(n-1)*h_), 0., L=1.4, h=round(h_, 3), seed=k, full=.5)
-    P.put(boat, (4*U+.2, y0+2.6, .02), 1.45, dry=True); P.put(boat, (-2.7*U, y0-.9, .02), .35, dry=True)
+    P.put(boat, (4*U+.2, y0+2.6, -.16), 1.45, dry=True); P.put(boat, (-2.7*U, y0-.9, -.16), .35, dry=True)
     for g in (-1, 1):
         for k, (u_, d) in enumerate(((.30, .8), (.52, .6), (.70, .5))): P.put(ruins.curtain, (g*(.245-.09*u_)*L, NECK-(u_ if g < 0 else u_+.11)*L, F+.355*L), -g*-math.pi/2 if g > 0 else -math.pi/2, L=1.2, drop=d, y=-.10, seed=3+k)
     for q, (a0, a1) in enumerate(((.2, 1.1), (1.9, 2.9), (3.4, 4.2))): seam(P, (7.4*math.cos(a0), 7.4*math.sin(a0)), (7.4*math.cos(a1), 7.4*math.sin(a1)), F, 6, 20+q, (.45, .9))
@@ -115,7 +115,7 @@ def rooms():
         else: P.put(outside.paving, (0, 0, z), 0., w=W, d=W, seed=4)
         P.zone('ABC'[i], (0, 0, z), (W, W), H)
     z2, z3 = -STEP, -2*STEP
-    P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=2.55, load='net', seed=2); P.put(relics.hoist, (W/2, W/2, H-.42), 0., L=round(W+.30, 3), down=2.30); P.put(relics.hoist, (W/2, W/2+.02, -.91), 0., L=3.0, seed=2, down=3.3)
+    P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=2.55, load=None, seed=2); P.put(relics.hoist, (W/2, W/2, H-.42), 0., L=round(W+.30, 3), down=2.30); P.put(relics.hoist, (W/2, W/2+.02, -.91), 0., L=3.0, seed=2, down=1.35); P.put(relics.cargo, (W/2, W/2+.02, -.91-1.35), .3, seed=2)
     P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(relics.jaw_bar, (1.9, 0, 0), math.pi); P.put(relics.rubble, (4.35, 3.35, z3), .3, w=2.6, d=2.2, h=.34, n=46, seed=4); P.put(relics.scree, (4.35, 3.35, z3), .3, w=2.6, d=2.2, h=.34, n=90, seed=4); P.put(relics.stele, (4.5, 3.2, z3+.20), .7, w=.95, h=1.5, t=.30, panel='keeper', lean=1.42, roll=.08, seed=5); P.put(fittings.reed_mat, (3.1, 5.9, z3+.004), .1, w=2.2, d=1.2, seed=18); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
     for x, y, h, q in ((.7, W-.7, 1.6, 1), (1.75, W-.62, 1.45, 2), (.62, W-1.75, 1.5, 3), (2.75, W-.6, 1.6, 4)): P.put(oil, (x+3.6*0, y, z3), q, h=h, seed=q)
     P.put(fittings.firebowl, (1.95, 5.3, z2), 0., h=.9); P.put(fittings.firebowl, (4.6, 6.6, z3), 0., h=.9)

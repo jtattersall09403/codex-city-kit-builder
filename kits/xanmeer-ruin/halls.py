@@ -96,6 +96,8 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
             [block(m, (w/2+hole/2-.250, d/2+s*hole*.40, -thick-hole+.20), (.034, .15, .15), None, .008, '', 'XanMetal', .42, R), craft.rope(m, [(w/2+hole/2-.25-o_, d/2+s*hole*.40, -thick-hole+.275+q_) for o_, q_ in ((0, .035), (.05, .04), (.075, 0), (.05, -.04), (0, -.035))], .013, look.BRONZE, 'bar', sides=6, tail=False), *[block(m, (w/2+hole/2-.27, d/2+s*hole*.40+a_*.052, -thick-hole+.215+b_*.10), (.02, .022, .022), None, .006, '', 'XanMetal', .7, R) for a_ in (-1, 1) for b_ in (0, 1)]]      # and its fellow on the slab
         A = rot(0, .10); o = np.array((w/2+hole/2-.12, d/2, -thick-hole+.1)); e = hole-.1; block(m, o, (.24, e, e), A, .05, '', R=R, rough=.14); x0, y0, x1, y1 = look.PANEL['keeper']
         for g, back in ((-1, 0), (1, 1)): q = [o+A @ np.array((g*.128, s*e*.36, e*(.10 if t == 0 else .90))) for s, t in ((1, 0), (-1, 0), (-1, 1), (1, 1))]; uv = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; m.quad('XanRelief', *(q if not back else [q[1], q[0], q[3], q[2]]), uv, .95)      # a guardian cut on both faces
+    if stair and state != 'none':                              # the trimmer along the stair's well: the short beams end on it
+        xt = stair[2]+.13 if stair[0] < w-stair[2] else stair[0]-.13; block(m, (xt, (stair[1]+stair[3])/2, -thick-.24), (.24, stair[3]-stair[1]+.5, .25), None, .03, 'uk', R=R, tone=.8, rough=.06)
     if state != 'none':
         for g in (-1, 1): block(m, (w/2+g*(hole/2+.42), d/2, -thick-.25), (.34, d, .27), None, .035, 'uk', R=R, tone=.8, rough=.06)
         for y_ in (d*.13, d/2-hole/2-.30, d/2+hole/2+.30, d*.87):        # and the smaller ones that lie across between them and the walls

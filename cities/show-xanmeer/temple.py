@@ -120,7 +120,7 @@ def hall():
     P.wall((-W2, 0), (-W2, 4*U), FL, h, niches=niche(3.6)); P.wall((-W2, 4*U), (-W2, 8*U), FL, h, niches=niche(1.45, 3.35), seed=2); P.wall((-W2, 8*U), (-W2, 12*U), FL, h, doors=((round(2.5*U, 3), 1.5, 2.5),), seed=3)
     P.wall((W2, 12*U), (W2, 8*U), FL, h, niches=niche(1.5, 3.4), seed=4); P.wall((W2, 8*U), (W2, 4*U), FL, h, niches=niche(1.45, 2.5), seed=5); P.wall((W2, 4*U), (W2, 0), FL, h, niches=niche(.4, 2.6), seed=6)
     P.wall((-W2, 12*U), (W2, 12*U), FL, h, band=None, seed=7, niches=niche(1.1, 6.9), bays=(round(2.2*U, 3), round(5.8*U, 3))); P.wall((W2, 0), (-W2, 0), FL, h, seed=8, doors=((round(4*U, 3),),), niches=niche(1.6, 6.4))
-    v = dict(span=round(8*U, 4), spring=0, rise=4.5, steps=6, gap=1.8)
+    v = dict(span=round(8*U, 4), spring=0, rise=4.5, steps=13, gap=1.8)
     for y, n, o in ((0, 4, False), (4, 3, False), (7, 2, True), (9, 3, False)): P.put(halls.vault, (W2, y*U, FL+h), math.pi/2, L=round(n*U, 4), open_=o, seed=1+y, **v)
     P.put(halls.gable, (-W2, 12*U, FL+h), 0., **v); P.put(halls.gable, (W2, 0, FL+h), math.pi, **v)
     P.put(relics.sun_bay, (0, 12*U, FL+3.5), 0., r=1.75); P.put(relics.sun_disc, (0, 12*U-.02, FL+3.5), 0., r=1.75); P.put(relics.altar, (0, 11.1*U, FL), 0., w=2.2, as_='altar')

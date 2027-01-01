@@ -56,7 +56,7 @@ def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed
     for i in range(len(path)-1):
         a, c = np.array(path[i], float), np.array(path[i+1], float); d = (c-a)/np.hypot(*(c-a)); n = np.array([d[1], -d[0]]); at = i and corner; ends = lambda o: (o if corner == 'out' else -o)
         s, e = (0 if not i else (ends(.22)-DEEP if corner == 'out' else ends(.22))), (np.hypot(*(c-a))+(ends(.22) if corner and i == 0 else 0))
-        course(m, a+d*s, a+d*e, h-COPE, COPE, .22, DEEP, R, 1.25, .035, 'd' if state != 'whole' else 'kd', loose, gone, rough=rough)
+        course(m, a+d*s, a+d*e, h-COPE, COPE, .22, DEEP, R, 1.25, .035, 'd' if state != 'whole' else 'kd', loose, gone, rough=rough*(.5 if band == 'keys' else 1), signs='glyph' if band == 'keys' else None)
         if state != 'whole': m.quad('XanRock', *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-.345, 1), (-.345, 0))], None, .62); state != 'whole' and m.quad('XanRock', *[(*(a+n*(-.345)+d*(np.hypot(*(c-a)) if t else 0)), z_) for t, z_ in ((0, h-COPE), (1, h-COPE), (1, h+.01), (0, h+.01))], None, .5)      # it looks up        # the bed the fallen stones have left
         s, e = (0 if not i else (ends(b+.14)-.3 if corner == 'out' else ends(b+.14))), np.hypot(*(c-a))+(ends(b+.14) if corner and i == 0 else 0)
         course(m, a+d*s, a+d*e, 0, .30, b+.14, .34, R, 1.5, .04, 'kd', loose, 0, rough=rough)
@@ -396,14 +396,14 @@ def _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u):
     Q = np.array([[P(X[i, j], Z[i, j], o+D[i, j]) for j in range(nx+1)] for i in range(nz+1)]); C = t*(1+.7*D+g.uniform(-.025, .025, D.shape)); m.grid('XanRock', Q, np.stack([(run+X)/1.9+u, Z/1.9+u], -1), C[..., None]*np.ones(3), smooth=True)
 
 
-def quarry(L=4*U, h=3.05, corner=None, wedges=False, seed=1):
-    """A bench of a quarry: the living rock cut back in slabs, with the grooves of the picks, ledges where a block came away, and a row of wedge holes. Runs and corners as `tier`."""
+def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
+    """A bench of a quarry: the living rock cut back in slabs, with the grooves of the picks, ledges where a block came away, and a row of the holes its wedges stood in. Runs and corners as `tier`."""
     m = Mesh(); R = random.Random(f'quarry{L}{h}{corner}{seed}'); g = np.random.default_rng(seed*7+int(L*10)); path = [(0, 0), (L, 0)]+({'out': [(L, L)], 'in': [(L, -L)]}[corner] if corner else []); n = 4; Z = [0, h*.30, h*.62, h*.86, h]; run = 0.
     for i in range(len(path)-1):
         a, c = np.array(path[i], float), np.array(path[i+1], float); Q = np.hypot(*(c-a)); d = (c-a)/Q; nn = np.array([d[1], -d[0]]); k = max(2, round(Q/1.25)); xs = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))*Q/k), Q]; O = np.zeros((k, n)); O = .06+g.uniform(0, .034, (k, n)); O[0] = O[-1] = .06
         for j in range(k):
             for z in range(n):
-                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, .37*seed) if z < n-1 else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
+                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, .37*seed) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
                 up = O[j, z+1] if z < n-1 else .0
                 if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .86)
                 if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .92)
@@ -411,7 +411,7 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=False, seed=1):
         if wedges:
             x0 = R.uniform(.3, .5)*Q
             for w in range(6):
-                X = x0+w*.24; X < Q-.3 and block(m, (*(a+d*X+nn*(O[min(np.searchsorted(xs, X)-1, k-1), 1]+.0)), Z[1]+.44), (.055, .16, .055), rot(math.atan2(d[1], d[0]), 0, R.uniform(-.1, .1)), .012, '', 'XanWood', R.uniform(.7, 1.), R)       # the wedges, left in their holes
+                X = x0+w*.24
                 q = O[min(np.searchsorted(xs, X)-1, k-1), 1]+.004; zz = Z[1]+.42; X < Q-.3 and m.quad(SLAB, *[(*(a+d*(X+s*.045)+nn*q), zz+t*.10) for s, t in ((-1, 0), (1, 0), (1, 1), (-1, 1))], None, .16)
         hull(m, [(*(p+nn*o), z) for p in (a, c) for o in (-.8, .12) for z in (0, h)]); run += Q
     return weather(m, green=.3)
