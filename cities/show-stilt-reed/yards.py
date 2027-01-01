@@ -49,9 +49,10 @@ class Yard(Room):
     def top(self, id, x, y, a, size, z=0.):
         self.rec["reserves"].append(dict(id=id, role="top", position=[x, y, z, a], extent=list(size), built=True))
 
-    def lay(self, id, x, y, kind, items, why, amount="some", w=.8, dz=0., **more):
+    def lay(self, id, x, y, kind, items, why, amount="some", w=.8, dz=None, **more):
         """Goods on a stretch of floor."""
-        dz = self.g(x, y)-self.z if self.ground else dz
+        if dz is None:
+            dz = self.g(x, y)-self.z if self.ground else 0.
         self.reserve(f"floor-{id}", "store", (x, y, dz), 0., (w, .6, .02))
         self.goods(id, dict(on=f"floor-{id}"), kind, items, why, amount, **more)
 
@@ -190,7 +191,7 @@ def RibStreet():
     r.at("cask-2", "stack of small casks", "store", 21.5, -5.6, -90, "wine, from a boat that was not asked")
     r.at("sack-2", "tied sack", "store", 21.4, -3.85, -90, "meal")
     r.at("jar-2", "wide jar", "store", 21.7, -2.98, -90, "oil")
-    r.lay("meal", 22.9, 3.3, "kitchen", ["crocodile meat cooked", "ale", "bowl"], "crocodile and stolen ale")
+    r.lay("meal", 23.35, 3.3, "kitchen", ["crocodile meat cooked", "ale", "bowl"], "crocodile and stolen ale", dz=.76-r.z-.02)
     r.lay("loot", 25.7, -1.2, "stores", ["boot", "horn", "cloak", "chitin plate"], "boots, a horn, a cloak, a plate", w=1.2, amount="full")
     return r
 
