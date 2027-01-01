@@ -54,3 +54,4 @@ Decisions, each with its reason.
 - Opened both shores in close-up and the arcade from the water. Full-size reverse PostHouse frame verified at 2560 by 1440 after small startup. Begin independent reads as rooms become available, with two-harbours still first for cures.
 - PostHouse passed the independent grid check at 97 and 96 and the comparison at 97 / 96.9. Leave the minor reed stitching difference and blade wear because the reader found no visible placement fault. Exporting full snapshot.
 - WeirHouse passed five own views and the comparison at 97 / 96.9. The minor abrupt mud edge and shelf density difference do not justify reopening a passed room.
+Harbour and RoofHouse need repairs even before study comparison. The reverse views exposed a loose haul rope, mud and a quay gap, and a roof timber crossing the flue.

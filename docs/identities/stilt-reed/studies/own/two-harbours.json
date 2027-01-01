@@ -1,0 +1,486 @@
+{
+ "renders": [
+  "harbour.jpg",
+  "harbour-yard-two-harbours-2.jpg",
+  "harbour-yard-two-harbours-3.jpg",
+  "harbour-yard-two-harbours-4.jpg",
+  "harbour-yard-two-harbours-5.jpg"
+ ],
+ "renders_sha": [
+  "eba96e0c3044cadf6c8c9a3dd0e974f571fdcd8615ee6246bcbb656560bd0599",
+  "cd289dba40c33f0955d4b08a9524a54e7797bdfeb6485cc1824c06f9ffaacfb4",
+  "dbac82c55253f99d5b1800e41920f0106e20ce441574699d06312f540f820d59",
+  "87a04e68a428e7bf9774049c9d27270471b4711397ade7921a184763b263c087",
+  "0f690e1d5de97183c4ef98dafabf0bbbd9d8d2b1eeb931046ace147e54988f4f"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Rich layered thatch, weathered arch stones, hanging cargo, rigging, working fires and nets give both shores comparable depth. The foreground soil and bank are smoother."
+  },
+  {
+   "render": 2,
+   "score": 98,
+   "says": "The crane, frayed shade, recessed arches, worn stair edges and tidal growth carry as much structure and surface variation as the study."
+  },
+  {
+   "render": 3,
+   "score": 92,
+   "says": "Good timber joints, tackle and recessed brickwork. The open strip across the quay breaks the paving and its repeated flat courses show little wear beyond the joints."
+  },
+  {
+   "render": 4,
+   "score": 89,
+   "says": "The rack, chimney, rigging and log stacks are full. The broken line and buried walkway are conspicuous, and the bank and net heaps are smoother than the study."
+  },
+  {
+   "render": 5,
+   "score": 94,
+   "says": "Layered strakes, internal ribs, knotted posts and broken stone carry the shelter well. The open working floor and plank screen are more uniform and show little wear or scattered material."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Two stepped thatch caps among trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Canopy over a roof edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Stayed mast and slanting yard",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Pair of rope-bound spars beside leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Braced hoist above lamps, wicker walls, barrel stacks and stone arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Clothesline and lit store doors above the water stairs and roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Channel and hull dwelling behind slip rails and mast",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Fish drying rack, net bundles, boat and fires at the pillars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Water with a sliver of bow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Reflections of quay",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Floating leaves and a branch by the boat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Rounded stones, wet soil, trap and skiff",
+   "wrong": [],
+   "small": [
+    "Soil stretches into stripes on the steepest part of the bank."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Jib, pulley, rope and pointed thatch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Woven hut with glowing slats and laundry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Cloth shade above red parapet and pale arch crown",
+   "wrong": [],
+   "small": [
+    "The wall fern reads as a single stiff fan."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Distant shore and pier end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Boat below stair landing, casks by break in quay, cart and awning",
+   "wrong": [],
+   "small": [
+    "The casks sit close to the lip over the water gap. Their footing is hard to see."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Hanging lamps in recessed arches above cargo behind ropes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Iron-strapped door, lantern, pots and rope rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Open water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Bow and reflected trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Chipped stone treads with dark wet sides and green tide marks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Low stone opening, clinging crabs and lower submerged stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Timber stair treads and stringer",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Lashed support and brick parapet under eave",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Twin hoist lines to pulley",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Tree crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Iron ring on shaded brick below stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Lantern over arched door behind timber braces",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Hook with slung cargo platform and lamp above boat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Wooded shore and water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Woven handcart and brick corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Cases beside crane feet on flagstones",
+   "wrong": [
+    "A straight open slit cuts across the flagstones by the crane foot. The courses stop abruptly and the opposite side is offset."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Coil, stone bollard, cups and steps at quay edge",
+   "wrong": [
+    "The same gap extends to the curb below the cups. Light from below shows through the paving."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Skiff and step ends in water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Lashed mast with rope ladder and floated net",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Mesh across spars with bands of rope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Tree tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Leaves and branches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Chimney and windows in planked hull above slip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Two ranks of drying fish, roof and fires",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Broken pillars, shed and banded carving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Log stack, baskets and timber screen",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Rope-tied rails and two traps on mud slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Cases on bank with bundled nets and floats",
+   "wrong": [],
+   "small": [
+    "The net bundles are similarly shaped dark domes beneath the cords."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Skiff bow, thick line on slope, stacked boards and post",
+   "wrong": [
+    "The heavy line ends in midair short of the skiff stem. Its far end runs into the lumber stack with no visible fastening."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Lashed plank walk, posts and rope below logs",
+   "wrong": [
+    "Mud comes up through several walkway boards and hides a broad patch of the walking surface between the posts."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Trunks above palisade ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Overlapping curved hull planks with grey patch",
+   "wrong": [],
+   "small": [
+    "The narrow grey strip in one strake looks flush and has no visible fixings."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Open end of hull shelter with thick curved ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Palm tops and canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Railed wood platform against patched fence",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Lashed uprights around wheeled stone, bench and coal pan",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Braced shelter, barrel, sack and glowing heap beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Worn broken pillar on stepped base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Split wood beside bench and platform edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Speckled earth below work shelter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Foot of post and tufts in earth",
+   "wrong": [],
+   "small": [
+    "The yard floor has an even speckle with little trace of traffic."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Open dirt with grass and pillar foot",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The channel view shows both shores together. Two closer views along the arcade and quay show its arches, water stairs, crane, cargo and paving. Views from the boat and inside the working yard show the slip, masts, drying racks, stores and hull shelter up close."
+}
