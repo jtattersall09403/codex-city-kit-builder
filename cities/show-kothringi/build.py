@@ -128,7 +128,7 @@ def main():
         shutil.rmtree(DRAFT/"Data/LOD", ignore_errors=True)
         (DRAFT/"cost.json").unlink(missing_ok=True)
     def row(k, m):
-        big = dict(big=True) if site_.META[k].get("big") else {}
+        big = {q: site_.META[k][q] for q in ("big", "kind") if site_.META[k].get(q)}
         return dict(path=DRAFT/"Data/meshes/Argonia"/FOLDER/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, **big, **({"goods": False} if k in NOGOODS else {}))
     n = nif.write([row(k, m) for k, m in P.items()], f"Argonia\\{FOLDER}", LOOKS)
     L = {}

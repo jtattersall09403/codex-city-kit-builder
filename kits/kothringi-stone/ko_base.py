@@ -183,19 +183,19 @@ MAPS = ROOT/"cities/show-kothringi/draft/maps"
 _TILES = {}
 
 
-def tile_(near=True):
-    """One repeat of the fieldstone sheet as a mesh, made once and kept beside the sheets."""
-    k = "far" if near == "far" else "near"
+def tile_(near=True, mat=FIELD):
+    """One repeat of the fieldstone sheet as a mesh, or of how living rock breaks; made once and kept beside the sheets."""
+    k = mat, "far" if near == "far" else "near"
     if k not in _TILES:
         import ko_paint
-        _TILES[k] = relief.tile(ko_paint.FIELD, MAPS/f"KoField_{k}.npz", k == "near")
+        _TILES[k] = relief.tile(ko_paint.FIELD if mat == FIELD else ko_paint.CRAG, MAPS/f"{mat}_{k[1]}.npz", k[1] == "near", sheet=mat == FIELD)
     return _TILES[k]
 
 
-def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0., proud=0., seed=0, near=True):
+def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0., proud=0., seed=0, near=True, slabs=5.6):
     """A flat outline (shapely, metres s and z, holes allowed) laid over the face f(s, z) -> points. It looks the way ds x dz points; flip turns it about.
     tint(P, s, z) -> shade. grain: multiply the picture's scale. xs, zs: where it is cut, in place of cells of `cell` metres. level: faces flatter than this take the picture from above, so a dome's crown is not drawn to a point.
-    near: a wall of fieldstone has its stones in relief (lite/relief.py); "far" has them coarser, for what stands over 5 m up; False leaves it one sheet."""
+    near: a wall of fieldstone has its stones in relief (lite/relief.py); "far" has them coarser, for what stands over 5 m up; False leaves it one sheet. slabs: of living rock, metres one repeat of its breaks covers: 5.6 at arm's length, 9 for a cliff or a cavern."""
     region = sh.orient_polygons(region.buffer(0)) if region.geom_type != "MultiPolygon" else region
     x0, z0, x1, z1 = region.bounds
     xs = np.linspace(x0, x1, max(1, math.ceil((x1-x0)/cell))+1) if xs is None else np.asarray(xs, float)
@@ -221,11 +221,12 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
                 S.append(w.reshape(-1, 2))
     if not S:
         return
-    if mat == FIELD and near is not False and RELIEF:
+    if mat in (FIELD, ROCK) and near is not False and RELIEF:
         x0, z0, x1, z1 = region.bounds
         up = near is True and z1 > HIGH+.5 and abs(float(np.asarray(f(np.array((x0+x1)/2), np.array(HIGH))).ravel()[2])-HIGH) < .05      # its second measure is height: what stands over a walker's head is laid coarser
         for near_, part, free in ((True, region & box(x0-1, z0-1, x1+1, HIGH+.05), (HIGH+.05,)), ("far", region & box(x0-1, HIGH-.05, x1+1, z1+1), (HIGH-.05,))) if up else ((near, region, ()),):
-            for q in relief.lay(tile_(near_), part, f, mesh.TILE.get(mat, 1.)/(grain or 1.), uv0, flip, tint, col, free=free):
+            k = mesh.TILE.get(mat, 1.)/(grain or 1.)
+            for q in relief.lay(tile_(near_, mat), part, f, *((k, uv0, flip, tint, col) if mat == FIELD else (slabs, uv0, flip, tint, col, .6, .30)), free=free, wears=k):
                 m.tris(mat, *q)
         return
     S = np.concatenate(S)

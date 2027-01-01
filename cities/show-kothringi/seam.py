@@ -73,7 +73,7 @@ def cliff():
         g = np.exp(-((z-seamline(s)-GAP*.45)/1.5)**2)*(.75+.35*wave(P, 1.3, 9))          # the stain of the copper, along the seam and running down from it
         g = np.clip(np.maximum(g, .7*np.exp(-np.clip(seamline(s)-z, 0, 9)/2.4)*(z < seamline(s))*np.clip(wave(P*[2.4, 1, .25], 1.4, 6)+.25, 0, 1)), 0, 1)[:, None]
         return np.stack([c, c, c*.97], 1)*(1-g*np.array([.62, .12, .34]))
-    skin(m, ROCK, region, face, .62, tint=shade, grain=.5)
+    skin(m, ROCK, region, face, .62, tint=shade, grain=.5, near="far", slabs=10.)
     stick(m, region.buffer(-.2), face, .30, False, shade, 7, ROCK, (.6, 2.2), (.10, .42))         # ledges and split blocks, large and small
     stick(m, region.buffer(-.2), face, .55, False, shade, 8, ROCK, (.22, .7), (.05, .20))
     for h in holes:
@@ -98,7 +98,7 @@ def cliff():
         skin(m, ROCK, h, deep, 1.2, col=.05)
     # the turf over the top
     f = lambda x, y: np.stack([x, y+face(x, topz(x))[..., 1]-.12*(y < .2), topz(x)-.03+.35*wave(np.stack([x, y, 0*x], -1), 3., 2)*np.clip(y/1.5, 0, 1)+.10*y], -1)
-    skin(m, ROCK, box(-CL/2, 0, CL/2, 9), f, 1.6, tint=lambda P, s, z: np.outer(.55+.12*wave(P, 2., 1), (.62, .85, .36)))
+    skin(m, ROCK, box(-CL/2, 0, CL/2, 9), f, 1.6, tint=lambda P, s, z: np.outer(.55+.12*wave(P, 2., 1), (.62, .85, .36)), near=False)
     for a in np.arange(-CL/2, CL/2, 2.):
         m.hull([(a+d, y, z) for d in (0, 2.) for y in (.8, 3.) for z in (8., 9.)])
         if not any(abs(a+1-q[0]) < q[2]/2+1.2 for q in LEDGES) and abs(a+1+13) > 1.6:

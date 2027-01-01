@@ -122,12 +122,11 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
     if mat == FIELD:                                         # stones stand proud of the two walls; none out of the vault, where it would seem to fall
         for v0, v1 in ((0., wall), (V-wall, V)):
             stick(m, region & box(0, v0, path.L, v1), f, 1.5, False, shade, seed, STONE, (.18, .52), (.025, .085))
-    if mat == ROCK:                                          # broken rock: blocks and ledges that stand out of the cut face, so it is never one smooth sheet
-        stick(m, region & box(0, .1, path.L, V-.1), f, .95, False, shade, seed+5, ROCK, (.30, 1.0), (.05, .19))
-        stick(m, region & box(0, .1, path.L, V-.1), f, .8, False, shade, seed+6, ROCK, (.14, .34), (.03, .11))
+    if mat == ROCK:                                          # a few blocks that hang out of the broken face
+        stick(m, region & box(0, .1, path.L, V-.1), f, .22, False, shade, seed+5, ROCK, (.30, .8), (.05, .16))
     # the floor
     fl = lambda s, x: (lambda p, t: np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], (p[..., 2]+.022*wave(np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], p[..., 2:]*0], -1), .9 if rough < .1 else 1.5, seed+9)*(1 if rough < .1 else 1.2))[..., None]], -1))(*path.at(s))
-    skin(m, floor, box(0, -R-.12-rough, path.L, R+.12+rough), fl, 1.1, tint=lambda P, s, x: (.94-.22*np.clip((np.abs(x)-R*.45)/(R*.5), 0, 1))*(1+.07*wave(P, 1.6, seed+6)))
+    skin(m, floor, box(0, -R-.12-rough, path.L, R+.12+rough), fl, 1.1, tint=lambda P, s, x: (.94-.22*np.clip((np.abs(x)-R*.45)/(R*.5), 0, 1))*(1+.07*wave(P, 1.6, seed+6)), near=False)
     n = max(1, math.ceil(path.L/1.5))
     E = np.linspace(0, path.L, n+1)
     for a, b in zip(E, E[1:]):
@@ -277,7 +276,7 @@ def cavern(r, h, holes=(), seed=0, wild=.9, beads=0, low=2.6, mat=ROCK, floor=RO
         c = .62+.30*np.clip(P[:, 2]/1.5, 0, 1)*np.clip(1.3-P[:, 2]/h, 0, 1)
         c = c*(1+.22*wave(P, 1.6, seed+2))
         return np.stack([c*.98, c, c*.97], 1)
-    skin(m, mat, region, f, flip=True, tint=shade, xs=np.linspace(0, math.tau*r, max(seg, round(math.tau*r/1.5))+1), zs=np.r_[-.15, np.linspace(.6, top, max(6, round(top/1.5)))], level=.72, grain=.55)
+    skin(m, mat, region, f, flip=True, tint=shade, xs=np.linspace(0, math.tau*r, max(seg, round(math.tau*r/1.5))+1), zs=np.r_[-.15, np.linspace(.6, top, max(6, round(top/1.5)))], level=.72, grain=.55, near="far", slabs=math.tau*r/max(1, round(math.tau*r/9.)))
     for q_, o in O:
         reveal(m, mat, o, f, lambda s, v: f(s, v, q_.get("depth", .7)), .8, inner=.5)
         surround(m, lambda s, v, d=0.: f(s, v, -d), o, .34, .10, .16, .42, g=g)

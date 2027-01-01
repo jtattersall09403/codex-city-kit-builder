@@ -11,6 +11,8 @@ import ko_metal as T
 import ko_stone as K
 from lite import cover
 from lite import hearth as fires
+from lite.grown import root as craft_root
+from lite.hand import smooth
 
 
 def hearth(r=.62, seed=0, pot=False, cold=False):
@@ -195,8 +197,8 @@ def prop(h, w, seed=0, chimes=True):
     m, g = Mesh(), np.random.default_rng(seed)
     for s in (-1, 1):
         P = [np.array([s*w/2+g.uniform(-.08, .08)*(0 < t < 1), g.uniform(-.06, .06), h*t-.05*(t == 0)]) for t in (0, .35, .7, 1.)]
-        for a, b in zip(P, P[1:]):
-            craft.member(m, a-(b-a)*.06, b+(b-a)*.06*(b[2] < h-.1), .21, .19, TIMBER, "beam0", arris=.03, seed=seed)
+        P[0][2], P[-1][2] = -.08, h+.02                       # one crooked trunk with its bark off, set on a stone
+        craft_root(m, smooth(np.array(P), 2), .118, .100, TIMBER, "beam0", None, .95, seed=seed*2+s, sides=9)
         stones(m, [cuboid((s*w/2, 0, -.06), (.5, .46, .14), g.uniform(0, 1))], STONE, .8, .035, .015, g)
         m.solid((s*w/2, 0, h/2), (.24, .22, h))
     craft.member(m, (-w/2-.35, 0, h+.09), (w/2+.3, .03, h+.09+g.uniform(-.06, .06)), .24, .20, TIMBER, "beam1", arris=.03, seed=seed)
