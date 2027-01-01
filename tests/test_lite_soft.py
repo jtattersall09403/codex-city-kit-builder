@@ -79,3 +79,7 @@ def test_a_basket_is_woven_closed_below_and_open_above(form):
 
 def test_a_tie_is_a_sleeve_until_its_rope_says_by_hand():
     a, b = (made(craft.bind, (0, 0, 1), (0, 0, 1), .05, 3, fibre.stock('f', c), .012)[0] for c in (False, True)); A, B = tris(a), tris(b); assert len(A) == 72 == len(B) and not np.allclose(A, B) and len(tris(made(craft.tied, (0, 0, 1), (0, 0, 1), .05, 3, F, .012, knot=True)[0])) < 190 and np.hypot(B[..., 0], B[..., 1]).max() < .16 and abs(np.hypot(A[..., 0], A[..., 1]).max()-.0757) < .004
+
+
+def test_a_figured_basket_is_a_ware():
+    m, top = made(K.figured, (0, 0, 0), F, .24, .3, lid=True); T = tris(m); assert len(T) <= 2228 and T[..., 2].max() < .5 and abs(top-.3) < 1e-9
