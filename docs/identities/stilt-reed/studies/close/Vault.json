@@ -7,13 +7,13 @@
   "Vault-right.jpg"
  ],
  "renders_sha": [
-  "f00f231ddc8fef23018d1a0369ece6d114bd89081480a6751f49803b22f06d4d",
-  "b7bb9d1dbf73053019e06166aa3c66ab76ce11661b06ccd5176150e29072462e",
-  "20ceeeb4ebf352c252306dadf8e79611afe5c709b812bdacae03ece41723ef27"
+  "58dedb5db254372807b7ab24c191a663f19157791f16f36aedc6692557222684",
+  "ce03f79f2c0f8f9f23ac31c23f20508a3f3f818884f0c770205b321f5f57d819",
+  "f6e77d4f7dba8d4ba001d12f81c028b3fba6fe1495c44b69095bb722005ea5a4"
  ],
  "whole": {
-  "says": "ours as well built and furnished; floor is flatter and cleaner, net flat, wall foot without damp grime, brick joints shallower",
-  "score": 92
+  "says": "Ours is close in form and fullness, with more ironwork, moss and stone blocks. The study is richer in age: grime, damp and lime on the brick, worn split floor boards with grit. Ours surfaces are cleaner and more even, with notched plank ends and streaked brick sides.",
+  "score": 93
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "stone outer arch and brick vault",
-   "says": "theirs deeper mortar joints, rougher bricks and darker pitted arch stone; ours bricks sit nearly flush and no beam end in the crop",
-   "score": 90
+   "there": "pitted dressed-stone arch blocks and a brick vault with raised bricks and mortar",
+   "says": "Study richer in wear: its arch stone is stained and mottled and its bricks have soft broken edges. Ours has equal depth and pitted stone, but bricks jut as crisp boxes with smeared side faces and the mortar and grime vary less.",
+   "score": 93
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4.3
    ],
    "render": 1,
-   "there": "iron-strapped beam, chain, barred lantern, brick vault",
-   "says": "ours as full: strapped beam, chain, pulley; lantern light is a flat bright block with a plain candle, bars thinner",
-   "score": 93
+   "there": "strapped timber beam with pulley and chains, barred lantern on a chain, mossed brick vault",
+   "says": "About equal; ours has more ironwork and moss. The study's lantern has a finer hanging ring, heavier riveted bands and a better read of glass.",
+   "score": 98
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4.4
    ],
    "render": 1,
-   "there": "brick vault, inner arch rib, rod rail, far lantern, strapped beam",
-   "says": "equal or richer",
-   "score": 95
+   "there": "brick vault, strapped beam, stone arch rib, iron rod, far lantern",
+   "says": "Ours as rich or richer: beam and straps as well as the rib, rod and lantern.",
+   "score": 99
   },
   {
    "square": "A4",
@@ -68,8 +68,8 @@
     3.3
    ],
    "render": 1,
-   "there": "brick vault meeting dressed outer arch",
-   "says": "theirs has deeper joints, chipped brick edges and a patch; ours bricks softer and flatter",
+   "there": "brick vault meeting pitted dressed-stone arch blocks",
+   "says": "Study richer: worn rounded bricks and a crusted lime patch. Ours shows several wedge slivers and juts whose side faces carry streaked, stretched texture, and brick faces are flatter and more even.",
    "score": 90
   },
   {
@@ -82,9 +82,9 @@
     7.4
    ],
    "render": 1,
-   "there": "brick wall, stone jamb blocks, mossed bricks, crate and basket",
-   "says": "equal wall with jamb and moss; the lime patch is cured in C1",
-   "score": 95
+   "there": "brick wall with moss, stone block jamb, crate top and stick basket",
+   "says": "Near equal: ours has relief, moss and a coursed block jamb. Study has a little more dirt and colour depth in the mortar.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -96,8 +96,8 @@
     8.8
    ],
    "render": 2,
-   "there": "pilaster, pots on shelf, hatch with ladder, hooks and chains",
-   "says": "equal: pots, frame, ladder, mossed wall",
+   "there": "brick shaft and walls, block pilaster, timber hatch frame and ladder, iron hooks on chains, jars",
+   "says": "Near equal in structure. Ours hook is visibly made of separate faceted segments, and the pilaster is plain stacked blocks where the study's is a stained arched rib.",
    "score": 95
   },
   {
@@ -110,9 +110,9 @@
     9.4
    ],
    "render": 3,
-   "there": "lantern, barrel, kegs, stool, table with scales and goods, coils on pegs",
-   "says": "equal: shelf, scales, coils, table",
-   "score": 95
+   "there": "brick end wall and vault, arch rib, lantern, plank floor, scales on a shelf; desk, stool, casks as stand-ins",
+   "says": "Near equal in the built shell. Study's arch rib and scales have a little more worn detail.",
+   "score": 96
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     9.8
    ],
    "render": 3,
-   "there": "chalk tally board, coils, brick wall, stone jamb",
-   "says": "board richer than theirs; wall lacks their lime efflorescence and pitting and is flatter",
+   "there": "framed tally board with chalk marks on a raised brick wall, block jamb, rope coils",
+   "says": "Board frame in ours is as good or better. Study wall is richer: lime crust and efflorescence patches and more broken brick faces; ours wall is cleaner and shows stretched brick sides.",
    "score": 93
   },
   {
@@ -138,9 +138,9 @@
     10
    ],
    "render": 2,
-   "there": "crates, baskets (stand-ins), stone jamb, brick wall foot, lime patch",
-   "says": "counting the built wall only: lime patch is a flat torn-edged slab stuck on the bricks, not broken render",
-   "score": 88
+   "there": "block jamb, brick wall foot, plank floor behind stand-in crates and baskets",
+   "says": "Built parts near equal. Study has more grime and damp at the wall foot and worn edges on the floor.",
+   "score": 95
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, pots, hatch edge",
-   "says": "theirs has split worn plank ends, gaps, nails, grit and dirt along joints; ours uniform streaked boards",
-   "score": 88
+   "there": "plank floor with butt joints, gaps and nail dots",
+   "says": "Study richer in wear: splits, knots, uneven and cupped boards, grit and dirt in the joints. Ours boards are flat and alike with one streaky grain, and many plank ends show odd triangular notches.",
+   "score": 85
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, net on floor, bench with rope coil and netted shellfish (stand-ins)",
-   "says": "ours net is a flat faint thread mat with no heap or folds; floor has no grit or litter; rope coil equal",
-   "score": 83
+   "there": "plank floor, plank bench with coiled rope and netted shellfish, heaped net",
+   "says": "Study richer: grit and debris on the floor, thick weathered bench timber with end grain and joints. Ours floor is clean with notched ends and the bench is smooth streaked slabs on thin legs.",
+   "score": 85
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "bench end with net, brick wall, stone jamb",
-   "says": "theirs has a damp green-black foot to the wall with grime; ours wall meets bench and floor clean",
-   "score": 88
+   "there": "bench end, framed board foot, raised brick wall, block jamb",
+   "says": "Study richer: damp green staining and growth up the wall foot and a weathered bench end. Ours shows no damp foot, brick sides are streaked and the bench planks are plain.",
+   "score": 87
   }
  ],
- "whole_sha": "6d132a41a33b61c87b9761c1e75a6bcf2e9212a67bdd27f1d910108a651da46a"
+ "whole_sha": "4ff8f22b19a82a1c19426d7c72f8d780579ddf1e8a1d5d2a455828aa533a3f9f"
 }
