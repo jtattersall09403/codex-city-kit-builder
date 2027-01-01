@@ -785,3 +785,7 @@ The clean checkout at f0fee3bd8 passed its build and project suite. The full exp
 ### 02:43 UTC · Six scenes ready for the final download
 
 Clean build and full suite passed at 612cf7b2f. The new joint export passed its plant, cost, light and reference checks. Checked the sight line from the same bank camera against the new placement IDs. The walk counted 10,047 outdoor and 8,199 indoor points, zero faults. Rechecked the 1,183 models, 120 distant versions and 62 texture maps against all references. All seven doors matched. The study bar remains open.
+
+### 02:48 UTC · Budget handover
+
+Downloaded export 7cef6a1c50538d230f67027d6f23d3568ca9d164 made from 7a1d02ab52db263ddd48158af5bedd925bfef55f. All 1,365 hashes matched. The 315 MB build made 24 Explorer pack files for six scenes and six rooms with 60 cameras and 14 door directions. Walked both Gemin directions in Chromium with zero faults. The pack command retained its one no-fixed-light finding for the hand lamp. The handover check reports only the Gemin exterior score and the two missing Arches comparisons. No new lead orders. After about 121 minutes the earlier spend rate suggests 6.8 of the reported 9 percentage points used. Stopped here under the owner's budget instruction, with a reserve because the live meter is unavailable. No merge to main.
