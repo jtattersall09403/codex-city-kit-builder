@@ -301,7 +301,7 @@ def slag():
     m, g = Mesh(), np.random.default_rng(9)
     heap(m, (0, 0, 0), 2.1, 1.1, 60, g, (.16, .5), mat=ROCK, bevel=.05, col=(.36, .52, .58))
     A = np.linspace(0, math.tau, 15)
-    P = np.array([[(q*2.0*math.cos(a), q*2.0*math.sin(a), 1.0*(1-q)**.8+.06*math.sin(a*5)) for a in A] for q in (1.05, .7, .35, 0)])
+    P = np.array([[(q*2.0*math.cos(a), q*2.0*math.sin(a), 1.0*max(0., 1-q)**.8+.06*math.sin(a*5)) for a in A] for q in (1.05, .7, .35, 0)])
     m.grid(ROCK, P, P[..., :2]/6, .30)
     return m
 
