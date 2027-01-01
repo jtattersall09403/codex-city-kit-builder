@@ -97,3 +97,4 @@
 - Built four turns as a continuous loft with variable pitch and flattened bearing faces over four shaft stones. Eyes and throat shields on the head are separate carving. Both seeds checked finite at 10336 triangles.
 - Added a single lobed surface between the strands with a flared skirt seated inside the coping. Forks descend past the soffit. Mesh finite at 5488 triangles.
 - Fitted fractures to individual flag faces with joint staining. Two landing sections checked finite at 3418 and 3259 triangles.
+- Added placement and clearance notes for serpent_stack and split_flags. Room record returned zero faults.

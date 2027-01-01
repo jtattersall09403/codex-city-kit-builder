@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall round eight in carved.py, ruins.py and temple.py. Rebuild records and redraw the hall. Review changed squares then compare.
+**In hand** — WaterHall eighth room record clear with two landing solids. Build, inspect changed pictures, then compare.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
