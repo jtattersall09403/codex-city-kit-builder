@@ -2,7 +2,7 @@
 
 All 19 rooms and five inherited exteriors have passed. The new lake-table exterior remains at 83 to 95, awaiting the new draw. CraneHouse passed again with the guard.
 
-In hand, Both exports succeeded at 23f8de58 and 41593e4e. All 35 regression tests pass and layout has no findings. Six new lake views are drawn in work/wide. Next register the lake views and check both closeups and the browser walk.
+In hand, All 14 lake door crossings passed and 13 views are registered in draft/seen.json for 55 total. Next fresh reviews and pickup inventory.
 
 ## For the lead
 
