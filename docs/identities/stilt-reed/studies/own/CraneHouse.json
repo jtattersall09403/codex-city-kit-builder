@@ -6,38 +6,38 @@
   "CraneHouse-right.jpg"
  ],
  "renders_sha": [
-  "02d06633559e0456f7661deae45488ca96e543d7417be3334319aafccd64ed9e",
-  "a9b39de5ff2e5e5c10211d81e37fda4f49603e2bfa3782577d11e0215d1f073b",
-  "e2bf5168d994ff91d7aaa4be213121be7151184ac1b29d7dfa3718bfdbbc6b52",
-  "f56b960d287c569439cd1fca99ca75a8491c8e1a693951380af173aea33ecc0a"
+  "740fb37b3e302d5928670517e8fa7fa8d73af19ccd67841a4da46f38b5c9a0e5",
+  "029c010238465bc7ba88e97d39ff47a004fac5df6a638043b6cd79d6f7ee4497",
+  "33d1b7ed96782d3f63ee5c36e75dfa19bb87c26917d44c4eb06f0d8dc943c1f3",
+  "f866703123250261c6bb84556cd37bafda13e520fb4091d96cf18d9eb14af55a"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 95,
-   "says": "Sheave, anchored chain, contrasting fabric and raised carving carry the detail across the room. The hatch edge is plainer."
+   "score": 96,
+   "says": "The chain, pulley, shell carving and bound guard give the hatch convincing depth. Its rim plates are comparatively plain."
   },
   {
    "render": 2,
    "score": 96,
-   "says": "Woven hanging, door fittings, chart and lantern enrich the entry. Grain could vary more."
+   "says": "The door straps, chart, woven hanging and lantern fittings carry the same density as the study. The lower rail rope ends abruptly."
   },
   {
    "render": 3,
-   "score": 97,
-   "says": "Tools have distinct shapes and lashings, and the pleated fabric has a fine rim, loops and hanging hardware."
+   "score": 95,
+   "says": "Blind cords, hung tools and the layered rail binding hold up close. The counter face shows less wear than the study timbers."
   },
   {
    "render": 4,
    "score": 95,
-   "says": "Coils, pegged rack and blind have comparable depth. The net header shows less surface detail."
+   "says": "Curtain trim, hook, shelf braces and tied rail are carefully formed. The net knots and rolled edge have softer detail."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Lantern edge against upright wall planks over bound tool rail",
+   "shows": "Lantern edge by the wall planks and tied rail",
    "wrong": [],
    "small": []
   },
@@ -65,60 +65,60 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Roll and green frame on counter in front of tied blind.",
+   "shows": "Goods on the counter beneath a slatted blind",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Chain ends on a wall fitting alongside the pleated drape and counter",
+   "shows": "Chain anchor and hanging tools beside the curtain",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Blind pull over the strapped chest beside a shelf of pots",
+   "shows": "Chain before the blind, shelf and chest",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Several hanks on pale pegs against open diamond netting.",
+   "shows": "Coils on pegs over a hanging net",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Two little pots sit on the counter in front of roll and stand.",
+   "shows": "Pots set back on the planked counter",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Orange runner with loose fringe fits the narrow strip by the framed well.",
+   "shows": "Mat fringe beside the left post and sagging safety line",
    "wrong": [],
-   "small": []
+   "small": [
+    "A few mat strands meet the post foot."
+   ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Hook clears lip of opening with rope-bound posts below and coil to side.",
+   "shows": "Bound right rail post, metal hatch straps and floor coil",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Pale retaining upright in front of darker base boards.",
+   "shows": "Low boards set behind a pale upright",
    "wrong": [],
-   "small": [
-    "Tiny wedge of pale timber shows between dark boards."
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -132,16 +132,14 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Deep roof timbers over framed door and chart",
+   "shows": "Door head under roof timbers next to chart",
    "wrong": [],
-   "small": [
-    "Similar grain runs along several adjacent upright boards."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Lamp hangs beside lashed brace and chains above blind",
+   "shows": "Lantern on a short chain beside pegged support",
    "wrong": [],
    "small": []
   },
@@ -155,23 +153,21 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Diamond weave and striped hem with rows of tassels clear door pull.",
+   "shows": "Diamond weave with tasselled lower edge",
    "wrong": [],
-   "small": [
-    "Tassels drop in a very regular row."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Cross-braced door with ring pull, iron straps and curled chart beside it.",
+   "shows": "Clear door pull behind capped and lashed rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Pots flank a roll in a stand on counter below blind",
+   "shows": "Counter under blind with goods either side of the roll",
    "wrong": [],
    "small": []
   },
@@ -185,37 +181,37 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "Floorboards leave turning space by the door below hanging.",
+   "shows": "Free floor by the entry",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Clear boards reach the strapped edge of the cargo opening.",
+   "shows": "Guard upright and lower rope along hatch",
    "wrong": [],
-   "small": []
+   "small": [
+    "The lower rope terminates flush at the post with little sign of a fastening."
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Curved hook dangles off the corner in front of woven mat.",
+   "shows": "Hook clear of hatch rim beside fringed runner",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Crate is tucked along edge of runner beside the curtain.",
+   "shows": "Crate on mat by curtain edge",
    "wrong": [],
-   "small": [
-    "A few bits of cord trim poke through the hem."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Cage bars and bound rolled reeds meet a broad wooden header.",
+   "shows": "Lamp cage over blind header and slats",
    "wrong": [],
    "small": []
   },
@@ -250,7 +246,7 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "Pot just visible beyond roll on counter beside wall lining",
+   "shows": "Counter end by chain anchor and rail",
    "wrong": [],
    "small": []
   },
@@ -271,30 +267,32 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "Two small containers stand near front of counter below the paper roll.",
+   "shows": "Pots within reach on the rounded board edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Vertical boards enclose the counter base beside a crate and rug.",
+   "shows": "Rope wraps around left post and rail",
    "wrong": [],
    "small": [
-    "Counter front has very little trim or wear."
+    "A short blunt rope end shows in the wrapping."
    ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Fringe follows corner of opening with straps across frame.",
+   "shows": "Mat ending at strapped hatch corner",
    "wrong": [],
-   "small": []
+   "small": [
+    "The hatch plates lack clear fastener heads."
+   ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Hook narrows to a point below a swelling socket clear of plank rim.",
+   "shows": "Hook visible behind the rail",
    "wrong": [],
    "small": []
   },
@@ -345,48 +343,46 @@
   {
    "render": 4,
    "square": "B3",
-   "shows": "Striped pitcher and stacked bowls fit on short shelf over chest.",
+   "shows": "Bracketed shelf and vessels over chest",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Open rope mesh terminates at a thicker wrapped border below hanks.",
+   "shows": "Diamond net under rope coils",
    "wrong": [],
    "small": [
-    "Net crossings have little visible knot detail."
+    "Net crossings have little knot relief."
    ]
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Orange fringe beside frame plates and worn boards under window.",
+   "shows": "Guard crosses view of runner and dark wall boards",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Curved iron hook hangs over the shaft away from chest.",
+   "shows": "Hook behind rail and strapped hatch",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Coil rests close to wall with chest latch accessible.",
+   "shows": "Tied guard post in front of floor coil and chest",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Pale post holds two dark lower rails below net corner.",
+   "shows": "Lower net over wall boards and pale post",
    "wrong": [],
-   "small": [
-    "Small light triangle between rails."
-   ]
+   "small": []
   }
  ],
  "enough": "The entry shows the hoist and open hatch. Looking back covers the door, lantern, chart, hanging and counter. The two closer views resolve the tools, blind, curtain, chain fixings, pots and rope storage."
