@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave second review 96, 96 and 90. Sill fixed in inside.py with new cave_check.py tests. Next close the arch joints with a continuous inner moulding in ruins.py.
+**In hand** — QuarryCave return closed in ruins.py. Draw both diagonals and the niche for round three, then fresh inspection.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

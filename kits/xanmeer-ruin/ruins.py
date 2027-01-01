@@ -470,4 +470,17 @@ def niche_arch(w=1., high=.8, seed=1):
         for i in range(2):
             block(m,(g*(w+width)/2,-.02,i*spring/2),(width,.13,spring/2-.003),
                   None,.018,'k','XanDry',.9,R,.11)
+    # Continue a single carved roll around the intrados. The radial joints
+    # stop against this continuous inner lip, clear of the lamp recess.
+    angles = np.linspace(0.,math.pi,49)
+    path = [(.029,.065),(-.012,.038),(-.021,-.036),(-.020,-.082),
+            (-.012,-.096),(.005,-.104),(.019,-.097),(.029,-.071),(.032,.04)]
+    arc = np.array([[point(a,x,y) for x,y in path] for a in angles])
+    lower = arc[[0,-1]].copy()
+    lower[...,2] = -.009
+    grid = np.concatenate([lower[:1],arc,lower[1:]])
+    u = np.r_[0,np.cumsum(np.linalg.norm(np.diff(grid[:,0],axis=0),axis=1))]
+    v = np.r_[0,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
+    uv = np.stack(np.broadcast_arrays(u[:,None],v[None,:]),-1)/4
+    m.grid('XanDry',grid,uv,.82,flip=True)
     return m

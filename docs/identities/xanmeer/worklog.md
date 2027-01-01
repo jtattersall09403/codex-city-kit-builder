@@ -117,3 +117,4 @@
 - Built jointed arch stones with eased edges matching the cut openings. The close view looks into the west recess. Each outer rail has seven drying bundles. Zero furnishing faults.
 - The first close view shows the individual arch stones. There may be a gap between the sill back and the hollow. Check this before keeping the review.
 - The close view caught a hairline at the sill and dark projections at the joints. Extended the sill into the wall. Rays through the two sample openings fell from 1079 and 1020 to zero of 50000 each. No edge leaks in 160000 rays.
+- The two revised arch sizes build at 1256 and 1352 triangles. A continuous inner lip now receives the radial joints before the opening. Previous layout zero findings.
