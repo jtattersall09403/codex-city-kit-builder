@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Relief layers in pictures.py clear the field below and have chipped paint and extra cuts. Redraw both rooms. Exterior now 92, 97, 96. Rebuild the mooring turns and finish the boat end in reservoir.py. Camp and quarry repairs remain.
+**In hand** — Reservoir post, stone bed and stern lashing rebuilt in wells.py and reservoir.py. GateRoom pictures in hand. WellStair at 92, 96, 90 needs a different tree design. Camp and quarry repairs remain.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

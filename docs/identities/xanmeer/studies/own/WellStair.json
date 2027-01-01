@@ -5,25 +5,25 @@
   "WellStair-from-the-upper-rail.jpg"
  ],
  "renders_sha": [
-  "307aef2c5183804e0d4d89a8102731cfa9a97f53b131995e7b65a4db49b59538",
-  "2a754a4eb10a9f87a9b98baed60a79a9692af803c8bd6fda6fdad99e81582f8a",
-  "fe3119596d54bff8fa95f363375cf430ea9886e5e8c9c436870f4b13e0b21c66"
+  "c169c102e3abe70e22a3877a7334efe056f5b1720fd4e066dcf0db3b4c87c8c9",
+  "1a967b6544ffd876252c82fba751af318d5340f9b7c5f329e8c320dbaecc5843",
+  "49c4f163a351c1c0abb33b863a99c90a79612272315064cfac18e0cb673af285"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "The crown and exposed roots together occupy much of the far wall. They have fewer layers, forks and worked surfaces than the study. The stepped capitals and serpent panels carry much finer detail."
+   "score": 92,
+   "says": "The gallery and carved piers are well layered. The tree has less fine branching and surface detail than the study, with thin crossing strips and a sparse root fan below."
   },
   {
    "render": 2,
-   "score": 94,
-   "says": "Storage fits the wall edges and leaves the door and fire bowls clear. The large painted panels above the door have less surface variation and depth than the surrounding carved work."
+   "score": 96,
+   "says": "The painted panels, carved pier faces, gate controls, fire bowls and stores give the landing comparable detail and leave a usable path. The near coping has less varied wear."
   },
   {
    "render": 3,
-   "score": 91,
-   "says": "The open landing and stairs read clearly and have room for passage. The dominant tree is sparse inside its silhouette. The repeated wear on paving and tread edges is more uniform than in the study."
+   "score": 90,
+   "says": "The repeated forks and visibly disjointed twigs dominate the view. Regular tread edges and repeating stains on the paving lack the local wear of the study. The open landing is credible as a crossing."
   }
  ],
  "squares": [
@@ -37,18 +37,16 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "Stepped capital at the skylight with a clump of trailing growth",
+   "shows": "Stepped pier top beside trailing growth at the open roof",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Right pillar and roof lip above the crown of the tree",
+   "shows": "Slab soffit between roof opening and tree crown",
    "wrong": [],
-   "small": [
-    "Two hanging stems have the same abrupt hook at the top."
-   ]
+   "small": []
   },
   {
    "render": 1,
@@ -67,16 +65,16 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Paired serpent plaques above a glyph border at the gallery corner",
+   "shows": "Snake carving, coloured ledges and a stair meeting the gallery",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Tree crown spanning a slab joint behind the balusters",
+   "shows": "Forked tree relief behind the balcony rail",
    "wrong": [
-    "Broad straight branches end in blank paddle shapes. The entire crown has very little inner carving for a relief that fills this wall."
+    "Several narrow twigs cross the broader carved limbs like loose sticks laid on top."
    ],
    "small": []
   },
@@ -99,23 +97,23 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "Pale stacked pier below the striped gallery lip",
+   "shows": "Striped capital, block shaft and edge of the root panel",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Root panel below the crossing",
-   "wrong": [
-    "The roots become a row of straight parallel bars with identical tips and no smaller divisions. A thin bright vertical line splits the panel."
-   ],
-   "small": []
+   "shows": "Paired angular roots across the lower stone panel",
+   "wrong": [],
+   "small": [
+    "A fine bright seam runs through the middle of the root fan."
+   ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Mottled pier in front of a banded wall",
+   "shows": "Courses of pale speckled stone supporting the gallery",
    "wrong": [],
    "small": []
   },
@@ -159,23 +157,23 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Serpent relief, earthen coloured footprint and teal sprig above a zigzag border",
+   "shows": "Snake panels and a flared base in front of painted wall signs",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Fish and bird over a framed plank door",
-   "wrong": [
-    "The wide uninterrupted colour fields and uniform outlines look very flat at this size beside the modelled snakes. A fine vertical line runs through the fish and the band below it."
-   ],
-   "small": []
+   "shows": "Fish and bird panels above the raised grille and plank door",
+   "wrong": [],
+   "small": [
+    "The grille has no obvious side guides above the lintel."
+   ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Hand panel near the corner and returning wave frieze",
+   "shows": "Edge of hand emblem and striped side wall",
    "wrong": [],
    "small": []
   },
@@ -191,9 +189,11 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "Two-tier post cap overlooking a fire bowl, vessels and a stone fixture",
+   "shows": "Double cap close to the eye with a lever and flame beyond",
    "wrong": [],
-   "small": []
+   "small": [
+    "A dotted line of white shows along the dark joint below the top block."
+   ]
   },
   {
    "render": 2,
@@ -221,25 +221,27 @@
   {
    "render": 3,
    "square": "A2",
-   "shows": "Slab pier with a brazier tucked behind it and containers beside the wall",
+   "shows": "Tall shaft in front of wall bands, hanging roots and a fire bowl",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Two courses of the branching tree",
+   "shows": "Two tiers of branching relief on large split slabs",
    "wrong": [
-    "The same few polygonal buds and flat stems recur across large bare slabs. The tree lacks secondary cuts or texture that would give it detail at this distance."
+    "The thin rods cross the thick limbs and some end in midair against the backing. Repeated identical angular forks with sparse tips make the centrepiece look unfinished."
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Edge of tree panel, hanging strands and column",
+   "shows": "Pointed ends of the relief beside the right pier",
    "wrong": [],
-   "small": []
+   "small": [
+    "Several tips show a sharp change in thickness at the slab joint."
+   ]
   },
   {
    "render": 3,
@@ -260,16 +262,16 @@
   {
    "render": 3,
    "square": "B3",
-   "shows": "Paved gallery beneath the tree with a low rail",
+   "shows": "Open paved crossing between the relief and railing",
    "wrong": [],
    "small": [
-    "Several adjacent flags show the same dark streaks in the same direction."
+    "The same dark streak repeats across several adjacent paving blocks."
    ]
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Serpent plaque with a footprint block set back behind the pier",
+   "shows": "Snake plaque on the near face of the shaft and a hand sign behind",
    "wrong": [],
    "small": []
   },

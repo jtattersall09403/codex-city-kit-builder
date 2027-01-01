@@ -36,11 +36,15 @@ def apron(w=8.,h=2.,d=3.):
 
 def painter(L=1.57):
     m = Mesh()
-    path = [(.21*math.cos(a),.21*math.sin(a),.031*a) for a in np.linspace(-4.,0.,18)]
-    for v in np.linspace(0,1,18):
-        path.append((.21+(L-.21)*v,v,-.55*v-.24*math.sin(math.pi*v)))
-    path.extend([(L+.064,1.04,-.68),(L-.036,1.018,-.72),(L-.045,.98,-.48)])
-    craft.rope(m,path,.036,look.REED,tail=False)
+    path = [(.186*math.cos(a),.186*math.sin(a),.017+.009*a)
+            for a in np.linspace(-6*PI-.88,-.88,74)]
+    for v in np.linspace(.03,1,20):
+        path.append((.12+(L-.19)*v,-.143+1.098*v,-.525*v-.22*math.sin(math.pi*v)))
+    for a in np.linspace(-2.38,3*PI,50):
+        path.append((L+.084*math.cos(a),1.01+.076*math.sin(a),-.568+.006*a))
+    path.extend([(L-.154,.98,-.47),(L-.19,.91,-.53),(L-.24,.94,-.61)])
+    craft.rope(m,path,.03,look.REED,sides=10,tail=True)
+    craft.bind(m,(L-.189,.874,-.535),(.84,.53,-.08),.06,4,look.REED,.014)
     return m
 
 
@@ -92,6 +96,8 @@ def outdoors():
         P.put(wells.revetment,(x,-16.41,-.71),L=L,h=1.48)
     for s in (-1,1):
         P.put(wells.revetment,(-5.16+s*1.2,-18.96-s*2.58,-.94),s*PI/2,L=5.16,h=2.16)
+        for j in range(2):
+            P.put(outside.wall_creeper,(s*(11.5+j*5.24)-1.99,-10.81,-.27),L=4.,h=1.54,full=1.,long=True,stems=True,seed=140+s*2+j)
     P.put(water.collector,(0,-12.4,8.86),r=1.74)
     # From a stone walk beside the stairs, turn onto the upper shelf.
     P.put(apron,(-5.16,-21.54,1.22),w=2.4,h=4.,d=5.16)
@@ -116,13 +122,18 @@ def outdoors():
         P.put(fittings.firebowl,(s*1.7,-15.58,1.22))
     # A separate landing and submerged causeway lead up to the island.
     P.put(apron,(-5.8,-35,.56),w=7.,d=6.,h=5.)
-    P.put(wells.deck,(-9.3,-35,.59),w=7.,d=6.)
+    P.put(wells.deck,(-9.3,-35,.56),w=7.,d=6.)
+    for j in range(2):
+        P.put(outside.flags,(-9.3+3.5*j,-35,.61),w=3.5,d=6.,worn=1.52,seed=18+j,size=.91)
+    P.put(outside.weeds,(-3.16,-30.17,.605),w=1.38,d=.68,n=13,broad=True,seed=23)
+    P.put(ruins.moss_skin,(-2.32,-29.02,.604),PI,L=1.82,way=((.54,0),(.04,0),(0,-.45)),much=.49,ragged=True)
+    P.put(ruins.grit,(-3.49,-30.16,.607),w=1.91,d=.87,n=26)
     P.put(outside.flight,(-5.2,-29.01,-.61),PI,w=2.05,h=1.2,down=.63,cheeks=0)
     for x in (-6.47,-3.93):
         P.put(outside.newel,(x,-29.31,.54),w=.47,h=.58,panel="maze")
     P.put(water.ridge,(-5.2,-27.24,-.54),L=4.02)
     for x in (-8.48,-3.03):
-        P.put(outside.mooring,(x,-29.44,.59))
+        P.put(wells.bollard,(x,-29.44,.59))
     P.put(boat,(1.12,-28.12,-.05),.12,dry=True)
     P.put(painter,(-3.03,-29.44,1.1),0.,L=1.57)
     P.put(outside.kerb,(-8.97,-34.69,.59),PI/2,L=5.07,h=.45)

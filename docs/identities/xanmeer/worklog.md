@@ -185,3 +185,4 @@
 - A pin only draws two heads because it assumes the shank is buried. The layout check found all four wheel grips free. Added exposed bronze shafts throughout. Replace the cut end of the quay cheek with full newels and lead the painter visibly from a turn about the post to the stern.
 - The first tank reading found open mitres. A chord only meets its neighbour at one edge. Bed the whole corner behind it, return the corbels through the swim entrance and support the wheel in front of the moving gate.
 - Narrow strokes had only a bevel and were buried in the underlying field. Step each pigment forward by more than one bevel and use the extra depth for scales, feathers, leaf veins and side roots.
+- Rope looked like flat ledges around the square post. Replace it with a round grooved stone, wind one continuous line around the neck, bind the returned end at the stern and bed worn flags and moss underfoot.

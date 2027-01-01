@@ -121,3 +121,13 @@ def revetment(L=4.,h=2.,seed=1):
         course(m,(0,0),(L,0),j*h/n,h/n,.13,.22,rng,1.25,.026,'k',.009,
                rough=.049, tone=.75+.18*rng.random())
     return weather(m,damp=.36,green=.27)
+
+
+def bollard(r=.24,h=.84):
+    """Grooved tying stone. Centre the line .57*h up the post."""
+    m = Mesh()
+    profile = [(0,-.25),(1.02,-.25),(1.02,.06),(.93,.13),(.86,.36),
+               (.68,.42),(.66,.69),(1.,.75),(1.,.94),(.83,1.),(0,1.)]
+    m.lathe(SLAB,(0,0,0),[(a*r,b*h) for a,b in profile],12,.87,smooth=False)
+    m.solid((0,0,h*.5),(r*1.66,r*1.66,h))
+    return weather(m,damp=.52,green=.29)
