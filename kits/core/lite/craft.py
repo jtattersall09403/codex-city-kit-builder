@@ -385,6 +385,22 @@ def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0):
     m.grid(fibre.mat, P, uv, np.broadcast_to(dark, (k, 9, 3)), True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]-at) < 0))
 
 
+def crossing(m, at, a, b, see, ra, rb, fibre, turns=(2, 1), rope=.009, col=1., seed=0):
+    """Two poles that cross, tied cornerwise both ways: each turn lies on the pole in front, is drawn in where the two meet and goes round the one behind, so that it is as small as the joint.
+    at: where the two touch. a, b: how the front pole and the back one run; see: the side it is seen from; ra, rb: their radii; turns: how many each way. 32 triangles a turn. `wrap` is for
+    two that lie side by side."""
+    at = np.asarray(at, float); a, b, see = (unit(np.asarray(q, float)) for q in (a, b, see)); g = np.random.default_rng(abs(int(seed))+5); n_ = np.cross(a, b)
+    if np.linalg.norm(n_) > .25: see = unit(n_)*(1 if n_ @ see > 0 else -1)          # square to both, whichever side was named
+    for way, n in zip((1, -1), turns):
+        if not n: continue
+        d = unit(a+b*way*(1 if abs(a @ b) < .99 else 0)); d = unit(d-see*(d @ see)); f = np.cross(see, d); wa, wb = (min(r/max(np.linalg.norm(np.cross(d, x)), .5), 1.5*r) for r, x in ((ra, a), (rb, b))); waist = .74*min(wa, wb)
+        ring = [(wa*math.cos(x), ra+ra*math.sin(x)) for x in np.radians((12, 62, 118, 168))]+[(-waist, 0.)]+[(-wb*.80, -rb*1.62), (wb*.80, -rb*1.62)]+[(waist, 0.)]; ring = np.array(ring+ring[:1]); out = ring.copy(); out[:4, 1] -= ra; out[8, 1] -= ra; out[5:7, 1] += rb; out /= np.maximum(np.linalg.norm(out, axis=1), 1e-6)[:, None]
+        run = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))]/fibre.metres; k = 2*n+1; skew = g.uniform(-.16, .16); lift = rope*.5*(way < 0); e = [-.001 if i in (0, k-1) else rope*(1.45 if i % 2 else .45)+lift for i in range(k)]; squeeze = np.array([1, 1, 1, 1, .55, 1, 1, .55, 1])
+        P = np.array([[at+d*(x+ox*h)+see*(y+oy*h)+f*((i-n)*rope*s+skew*x) for (x, y), (ox, oy), s in zip(ring, out, squeeze)] for i, h in enumerate(e)]); v = [float(fibre.v('rope', z)) for z in (.03, .5, .97)]
+        dark = np.array([g.uniform(.82, 1.06) if i % 2 else .40 for i in range(k)])[:, None, None]*np.array([1, 1.05, 1.05, 1, .5, .7, .7, .5, 1])[None, :, None]*np.broadcast_to(np.asarray(col, float), 3); fl = bool(np.cross(P[0, 2]-P[0, 1], P[1, 1]-P[0, 1]) @ see < 0)
+        for i in range(0, k-1, 2): m.grid(fibre.mat, P[i:i+3], [[(w+.13*i, z) for w in run] for z in v], dark[i:i+3], True, flip=fl)
+
+
 def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
     """n turns of rope round something round, a pole or a pile of radius r: `turns` with its two ends down on the wood, so nothing shows between. A fibre stock with `coat` ties it by hand: `tied`."""
     if stock_coat(fibre) and n > 1: return tied(m, at, axis, r, n, fibre, rope, sides, col)
@@ -400,10 +416,11 @@ def tied(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1., knot=None):
     """`bind` as hands do it, for what `bind` costs: each turn slants against the last and bites or rides up, and one tie in five shows its knot, with two cut ends and a turn that crosses
     the rest. knot: True or False for a tie before the eye; 50 triangles more."""
     at = np.asarray(at, float); f, x, y = frame(at, at+np.asarray(axis, float)); g = _chance(7, at); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); rows, dark = [], []; ph = g.uniform(0, math.tau); knot = r > .018 and rope > .007 and g.random() < .22 if knot is None else knot
+    big = r > .09; lean = g.uniform(-.5, .5)*rope*(2.2 if big else 1.); gaps = np.r_[0, np.cumsum(g.uniform(.92, 1.5, n) if big else np.ones(n))]; gaps = (gaps/gaps[-1]*2-1)*n*(1.15 if big else 1.)
     for i in range(k):
-        top = i % 2; q = (r-.003 if i in (0, k-1) else r*o+rope*(g.uniform(1.15, 1.70) if top else .34))*np.ones(sides+1); s = (i-n)*rope+rope*(.55*np.cos(A+ph)+g.uniform(-.25, .25)*np.cos(2*A+ph*2)); rows.append(at+f*s[:, None]+q[:, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y)); dark.append(g.uniform(.86, 1.08) if top else .42)
-    P = np.array(rows); P[:, -1] = P[:, 0]; u = np.broadcast_to(A*r/fibre.metres, (k, sides+1))+.13*(np.arange(k)//2)[:, None]; v = np.broadcast_to(np.asarray([float(fibre.v('rope', .5 if i % 2 else .02)) for i in range(k)])[:, None], u.shape); c = np.broadcast_to(np.asarray(col, float), 3)
-    m.grid(fibre.mat, P, np.stack([u, v], -1), np.asarray(dark)[:, None, None]*c*np.ones((k, sides+1, 3)), True, flip=True)
+        top = i % 2; q = (r-.003 if i in (0, k-1) else r*o+rope*(g.uniform(1.05, 1.45) if top else .20))*np.ones(sides+1); s = (gaps[i//2]+(gaps[i//2+1]-gaps[i//2])*.5*top if i < k-1 else gaps[-1])*rope+rope*(.55*np.cos(A+ph)+g.uniform(-.25, .25)*np.cos(2*A+ph*2))+lean*np.cos(A+ph*1.7)*(.6+.8*i/k); rows.append(at+f*s[:, None]+q[:, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y)); dark.append(g.uniform(.66, 1.06) if top else .34)
+    P = np.array(rows); P[:, -1] = P[:, 0]; u = A*max(1, round(math.tau*r/fibre.metres*2))/2/math.tau; c = np.broadcast_to(np.asarray(col, float), 3); dark = np.asarray(dark)[:, None, None]*c*np.ones((k, sides+1, 3)); v = [float(fibre.v('rope', z)) for z in (.03, .5, .97)]
+    for i in range(0, k-1, 2): m.grid(fibre.mat, P[i:i+3], np.stack(np.broadcast_arrays(u[None]+.13*(i//2), np.array(v)[:, None]), -1), dark[i:i+3], True, flip=True)          # a strip for each turn: one over all would mirror its twist at every dip, and a tie would read as matting
     if not knot: return
     a = ph+math.pi*.5; w = lambda t, e: at+(x*math.cos(a+t)+y*math.sin(a+t))*(r*o+rope*e); h = n*rope; _rope(m, [w(-.34, 1.2)-f*h, w(0, 2.5), w(.34, 1.2)+f*h], rope*.9, fibre, c*.98)
     for sg in (-1, 1): d = x*math.cos(a)+y*math.sin(a); t = -math.sin(a)*x+math.cos(a)*y; e = w(0, 2.5); L = rope*g.uniform(4., 7.); z = np.array([0, 0, -1.]); _rope(m, [e, e+(t*sg*.5+d*.25+f*g.uniform(-.2, .2))*L*.5+z*L*.15, e+(t*sg*.6+d*.15)*L*.8+z*L*.7], rope*.72, fibre, c*.92)
