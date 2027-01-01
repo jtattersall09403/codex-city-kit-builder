@@ -85,13 +85,13 @@
    "put": {
     "against": "s",
     "in": "zone:A",
-    "along": 0.62
+    "along": 0.6
    },
    "why": "they eat in turn",
    "must": true,
    "pose": [
-    4.288,
-    0.565,
+    4.488,
+    0.566,
     0.0,
     3.1416
    ],
@@ -107,27 +107,10 @@
    },
    "why": "one of three",
    "pose": [
-    5.07,
-    0.565,
+    5.27,
+    0.566,
     0.0,
     1.5708
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
-   "id": "stool-2",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "table",
-    "side": "front"
-   },
-   "why": "one of three",
-   "pose": [
-    4.288,
-    1.247,
-    0.0,
-    3.1416
    ],
    "form": "King of the Murkmire.esp:08EAD4"
   },
@@ -180,7 +163,7 @@
    "pose": [
     3.5,
     2.437,
-    1.999,
+    2.007,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
@@ -618,6 +601,73 @@
     "Skyrim.esm:05CAE1",
     "Journey to Baan Malur.esp:04EF1F"
    ]
+  },
+  {
+   "id": "shelf-1f-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1f"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "cups and a comb",
+   "items": [
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0",
+    "Dwarfsphere.esp:501865",
+    "Skyrim.esm:0B9BDC",
+    "Journey to Baan Malur.esp:0A91A4",
+    "King of the Murkmire.esp:0B7A9B",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:023D77"
+   ]
+  },
+  {
+   "id": "shelf-1-low1f-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low1f"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "whetstones, cups and salt",
+   "items": [
+    "Skyrim.esm:074A19",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2014",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0B9BDC",
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "shelf-1-low0f-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low0f"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "eggs, garlic and fruit",
+   "items": [
+    "Skyrim.esm:023D77",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:064B2E",
+    "Skyrim.esm:064B42",
+    "Skyrim.esm:023D77",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:064B2E",
+    "Skyrim.esm:074A19",
+    "Skyrim.esm:064B41"
+   ]
   }
  ],
  "left_free": [
@@ -637,7 +687,8 @@
  "table": "7f5db1dcb1d9",
  "fixed": {
   "ARGXanHungToolsDBCE": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungToolsFF65": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+  "ARGXanHungToolsFF65": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungToolsFE75": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
  },
  "narrow": []
 }

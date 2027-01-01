@@ -7,151 +7,148 @@
   "idol-pit-13.jpg"
  ],
  "renders_sha": [
-  "44edddaf30290201b089387581836a0138b00b32dc572bae2b14aeb98243bd95",
-  "b8e9841dcec3c9a007895f205db6b20f51d70da08da74a497f60abcadd4aea41",
-  "3345ff8ea48d8a40f97565fbab2d887891538aa0e1ca879015b71be2fa38f311",
-  "a992ba9ee0c0b92be7ddc2b194e5556d29ce2226acbfcde61ae177d9bd3d20d1",
-  "8f24e71c20a70e5e4b2e0be8bc9d71f2b9d1ef0a4352b85a9636a766a8c56999"
+  "d31ec743d565c299f4090b44c75e669017527a4771cf7201e287a212624eaede",
+  "76d14e10431fdb89eebd750a4cb865f41ef4ab83e0a4176aa25e788b37f7f3aa",
+  "a5d45ac0938c06a6e98b63033b4aa71b073fd3b1be6873b4269de759a01852ac",
+  "ede14b6a371a65018e642445c98d79308fe5ec85c09f8c830bd546b93b720281",
+  "3dd8d1f865b189d0e54bf4d9aa677f173db13f51d631498069278c21b89edb1d"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 84,
-   "says": "rich carved heads and frames; ceiling corbels alike, causeway slabs plain bars, no hoist, ladder or working goods in view; flat sheet under right head"
+   "score": 83,
+   "says": "carving and masonry level with the study; short in clutter: no tools, ladder, crates, lamp, ropes, and the foreground heaps are less built up"
   },
   {
    "render": 2,
-   "score": 78,
-   "says": "idol well carved but crown blank, walls bare, little wear or goods"
+   "score": 72,
+   "says": "clean symmetrical idol wall: plain big stones, simpler idol, few things, no offerings or wear on the floor"
   },
   {
    "render": 3,
-   "score": 75,
-   "says": "idol soft and smooth at close range, big bare walls"
+   "score": 70,
+   "says": "close up the idol is soft and plain (boulder knees, box jaw) against the study's carved idol; room bare"
   },
   {
    "render": 4,
-   "score": 85,
-   "says": "well filled with hoist and sledge; stiff straw and wire-like ropes, flat cut roots, long bare side wall"
+   "score": 86,
+   "says": "head, sled and hoist are well made; flat urns, sprinkled chips, thin small goods"
   },
   {
    "render": 5,
-   "score": 84,
-   "says": "rich painted steles; a block through one, tipped floor sheet, soft idol surfaces"
+   "score": 85,
+   "says": "painted stelae and fallen statue are rich; little lived-in matter, soft stone on the idol side"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "corbel courses over a painted frieze, wall, a carved coil below",
-   "wrong": [
-    "flat black root/claw shapes painted flat on the wall and frieze, cut off with no thickness or source"
-   ],
+   "shows": "corbelled ceiling, frieze, coursed wall, idol slab below",
+   "wrong": [],
    "small": [
-    "corbel slabs are alike, straight bars with little wear"
+    "corbel beam ends are repeated straight square bars",
+    "flat brown leaf shapes on the wall under the frieze look painted on"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "corbels, back wall, idol head at the edge",
+   "shows": "ceiling beams, back wall, hanging roots, idol crown",
    "wrong": [],
    "small": [
-    "corbel slabs are alike, straight bars with little wear",
-    "dark vertical smears on the wall read as stains without a cause"
+    "hanging roots are thin pale straw-like strands, read as dry grass on cards",
+    "crown is blank stacked flat slabs"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "corbels, back wall, hanging roots, idol crown",
+   "shows": "ceiling beams, roots, back wall, idol head",
    "wrong": [],
    "small": [
-    "hanging roots are hair-thin strands",
-    "crown tiers are blank stacked slabs"
+    "hanging roots are thin pale straw-like strands, read as dry grass on cards"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "corbels over frieze and coursed wall",
+   "shows": "corbel beams and painted frieze over coursed wall",
    "wrong": [],
    "small": [
-    "corbel slabs are alike, straight bars with little wear"
+    "corbel beam ends are repeated straight square bars"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "stacked square plates of a fallen serpent head, eye",
+   "shows": "serpent head side plates and eye",
    "wrong": [],
    "small": [
-    "plate faces are smeared and blurred close up, soft edges"
+    "stacked ear plates are plain square slabs with smeared, stretched key pattern"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "scaled head and a fallen glyph frame",
+   "shows": "serpent head, fallen glyph slab, back wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "glyph slab leans with little to carry it"
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "idol bowl and knee, red pot, fallen coils and slabs",
+   "shows": "idol base, red urn, fallen statue limbs and slabs",
    "wrong": [],
    "small": [
-    "stand-in: the red urn is a bright plain body"
+    "stand-in: urn is a plain smooth orange body"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "scaled head, glyph frame, stacked plates",
+   "shows": "second serpent head, glyph slab, ear plates",
    "wrong": [],
    "small": [
-    "plates soft and blurred"
+    "ear plates are plain stacked blocks"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "mud floor, pale feather collar of the head, loose blocks",
-   "wrong": [],
-   "small": [
-    "feather collar reads as split pale logs with wood grain",
-    "pebbles are alike lumps on a smooth mud sheet"
-   ]
+   "shows": "feather ruff under the left head, packed dirt",
+   "wrong": [
+    "feather ruff under the serpent head reads as flat pale boards with ruled stripes, blunt and faceted"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "serpent jaw and teeth, broken flags, blocks",
+   "shows": "lower jaw and teeth over paving",
    "wrong": [],
    "small": [
-    "teeth are smooth plain cones"
+    "lower jaw is a smooth block, teeth plain cones"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "causeway slabs, jaw, floor",
-   "wrong": [
-    "a flat featureless olive polygon sheet lies under the jaw, straight-edged like cut paper"
-   ],
+   "shows": "stacked stair slabs and paving",
+   "wrong": [],
    "small": [
-    "causeway slabs are alike plain bars"
+    "stair slabs pass into one another and look heaped, not laid"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "jaw, rubble, a leaning carved slab",
+   "shows": "jaw and rubble blocks",
    "wrong": [],
    "small": [
-    "rubble blocks are plain cuboids"
+    "rubble is flat-faceted blocks"
    ]
   },
   {
@@ -176,29 +173,27 @@
   {
    "render": 2,
    "square": "A3",
-   "shows": "idol head, wall",
+   "shows": "back wall, idol head, ceiling",
    "wrong": [],
    "small": [
-    "stripes smeared on headdress"
+    "dark root-shaped smears on the wall read as stains"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "corbels and frieze",
+   "shows": "corbels and frieze corner",
    "wrong": [],
    "small": [
-    "corbel slabs are alike, straight bars with little wear"
+    "corbel beam ends are repeated straight square bars"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "wall corner, pier, frieze, fallen slab below",
+   "shows": "coursed wall and frieze, slab top",
    "wrong": [],
-   "small": [
-    "bare wall, no niche, growth or goods"
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -210,53 +205,52 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "idol bowl and arm, wall, pier",
+   "shows": "idol arm, bowl, wall, brazier glow",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "wall corner, pier, frieze, fallen slab below",
+   "shows": "wall corner, frieze, carved slab",
    "wrong": [],
-   "small": [
-    "bare wall, no niche, growth or goods"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "coiled arm on a carved slab",
+   "shows": "carved fist and forearm on a slab",
    "wrong": [],
    "small": [
-    "slab back face is smooth and smeared"
+    "forearm and fist stone texture is smeared"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "lamp bowl on stand, woven urn, idol foot and plinth",
-   "wrong": [],
-   "small": [
-    "floor slab strips round the plinth have thin sawtooth edges like laid paper",
-    "stand-in: woven urn is a plain body"
-   ]
+   "shows": "brazier on plinth, idol foot and base",
+   "wrong": [
+    "idol's legs are round boulders set on ankle rings, no shin or thigh; reads as stacked balls"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "idol foot, red urn, lamp stand",
+   "shows": "idol base, urn, brazier",
    "wrong": [],
    "small": [
-    "stand-in: urn is a plain striped body"
+    "stand-in: urn is a plain smooth orange body"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "carved slab and coiled arm, lamp stand",
+   "shows": "slab with fist, carved piece in the gap",
    "wrong": [],
-   "small": []
+   "small": [
+    "stone stretched on the slab edge"
+   ]
   },
   {
    "render": 3,
@@ -279,114 +273,118 @@
   {
    "render": 3,
    "square": "A3",
-   "shows": "idol jaw and teeth, wall",
-   "wrong": [],
-   "small": [
-    "jaw is a smooth block with plain cone teeth"
-   ]
+   "shows": "idol head and wall",
+   "wrong": [
+    "idol's lower jaw is a smooth plain box with no mouth inside it"
+   ],
+   "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "wall, corbels, frieze",
+   "shows": "corbels and frieze corner",
    "wrong": [],
    "small": [
-    "corbel slabs are alike, straight bars with little wear"
+    "corbel beam ends are repeated straight square bars"
    ]
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "pier and coursed wall",
+   "shows": "wall and pilaster with moss specks",
    "wrong": [],
    "small": [
-    "bare wall, nothing on it"
+    "moss on pilaster is a flat speckle repeated block to block"
    ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "idol arm, wall",
+   "shows": "idol arm and bowl",
    "wrong": [],
-   "small": []
+   "small": [
+    "arm stone is blurred and streaked"
+   ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "idol bowl, wall, pier",
+   "shows": "underside of offering bowl, wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "hands under the bowl end as twisted coils, not fingers"
+   ]
   },
   {
    "render": 3,
    "square": "B4",
    "shows": "wall corner",
    "wrong": [],
-   "small": [
-    "bare wall, nothing on it"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "fallen carved block, lamp, woven urn",
+   "shows": "near carved slab, brazier",
    "wrong": [],
    "small": [
-    "block face texture blurred and blocky close up",
-    "stand-in: woven urn is a plain body"
+    "carving on the near slab is blurred and stretched"
    ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "idol knee and plinth, floor",
+   "shows": "idol knee and base",
    "wrong": [],
-   "small": []
+   "small": [
+    "knee is a plain faceted ball (as 2 C2)"
+   ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "idol knee, red urn, lamp stand",
+   "shows": "idol leg, urn, brazier",
    "wrong": [],
    "small": [
-    "stand-in: urn plain body"
+    "stand-in: urn is a plain smooth orange body",
+    "fluted slab between the legs is a plain plank"
    ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "lamp stand, floor, rubble on a sand patch",
+   "shows": "brazier, rubble in a broken floor patch",
    "wrong": [],
    "small": [
-    "rubble is small alike cuboids on a flat sand sheet"
+    "rubble is flat-shaded faceted stones"
    ]
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "corbels, pier, frieze",
+   "shows": "ceiling corner, frieze, pilaster",
    "wrong": [],
    "small": [
-    "corbel slabs are alike, straight bars with little wear"
+    "corbel beam ends are repeated straight square bars"
    ]
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "corbels, frieze, fallen glyph slabs",
+   "shows": "corbels, frieze, slab tops",
    "wrong": [],
-   "small": []
+   "small": [
+    "corbel beam ends are repeated straight square bars"
+   ]
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "hoist tripod, roots and a doorway frame",
+   "shows": "tripod lashing, frieze, roots by small door",
    "wrong": [
-    "roots round the doorway are short flat cut stumps stuck on the wall, broken apart with gaps, growing from nothing"
+    "brown roots on the wall by the small door are stiff flat antler-like cut-outs that start and stop on bare wall"
    ],
-   "small": [
-    "tripod head lashing is a square box of coils"
-   ]
+   "small": []
   },
   {
    "render": 4,
@@ -400,187 +398,181 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "fallen coils, slabs, red pot",
+   "shows": "fallen statue, slabs, urn",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: urn is a plain smooth orange body"
+   ]
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "serpent head, stacked plates, glyph slab",
+   "shows": "serpent head, carved slabs, spoil",
    "wrong": [],
    "small": [
-    "plates soft and blurred"
+    "ear plates are plain stacked squares"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "hoist with a hung block, sledge load, great urn",
-   "wrong": [
-    "the hung block sits in a stiff square wire frame that stands off it, not a rope sling holding it"
-   ],
+   "shows": "hoist, slung blocks, bowl, jar",
+   "wrong": [],
    "small": [
-    "stand-in: great urn is a plain faceted body"
+    "stand-in: great urn is a plain body",
+    "stand-in: bowl is plain"
    ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "great urn and side wall",
+   "shows": "great urn against long wall courses",
    "wrong": [],
    "small": [
-    "long bare stretch of wall",
-    "stand-in: urn plain body"
+    "stand-in: great urn is a plain dark body",
+    "long wall stones are very large and flat beside the rest"
    ]
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "causeway slabs, floor",
-   "wrong": [
-    "a flat featureless olive polygon sheet lies under the jaw, straight-edged like cut paper"
-   ],
+   "shows": "stair slabs",
+   "wrong": [],
    "small": [
-    "slabs are alike plain bars"
+    "stair slabs are skewed and overlap"
    ]
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "floor, pebbles, sledge end",
-   "wrong": [
-    "a flat featureless olive polygon sheet lies under the jaw, straight-edged like cut paper"
-   ],
+   "shows": "paving, sled runners, rubble",
+   "wrong": [],
    "small": [
-    "pebbles are alike faceted lumps"
+    "loose stones are small identical chips"
    ]
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "sledge with straw and rope, pebbles",
-   "wrong": [
-    "the straw under the load is a lattice of stiff kinked sticks",
-    "the lashing ropes arch stiffly off the stone with air under them, like wire hoops"
-   ],
+   "shows": "sled and chips on paving",
+   "wrong": [],
    "small": [
-    "pebbles alike faceted lumps"
+    "chips look evenly sprinkled"
    ]
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "two lanterns, basket, kerb and wall",
+   "shows": "two lanterns and a wicker crate by the wall kerb",
    "wrong": [],
    "small": [
-    "stand-in: lanterns and basket are plain bodies"
+    "stand-in: lanterns and crate are plain bodies; the two lanterns stand crowded into each other"
    ]
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "ceiling slabs, frieze, wall, hanging roots",
+   "shows": "ceiling beams, crack, frieze",
    "wrong": [],
    "small": [
-    "corbel slabs are alike, straight bars with little wear",
-    "roots are hair-thin strands"
+    "corbel beam ends are repeated straight square bars"
    ]
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "ceiling slabs, frieze, wall, hanging roots",
+   "shows": "roots from the roof opening, root shadows",
    "wrong": [],
    "small": [
-    "corbel slabs are alike, straight bars with little wear",
-    "roots are hair-thin strands"
+    "hanging roots are thin pale straw-like strands, read as dry grass on cards"
    ]
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "corbel courses, idol bowl",
+   "shows": "long rows of corbels",
    "wrong": [],
    "small": [
-    "corbel slabs are alike, straight bars with little wear"
+    "four corbel rows repeat the same block over and over"
    ]
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "idol bowl and arm close",
+   "shows": "idol arm and bowl from the side",
    "wrong": [],
    "small": [
-    "idol skin soft and smooth, scales stretched"
+    "arm scales are a soft net pattern, little depth"
    ]
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "leaning glyph slab, stele with a tree, coils",
+   "shows": "painted stelae and fallen body",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: pot on the fallen statue is plain"
+   ]
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "painted stele with a block in front of it",
+   "shows": "fallen body, painted stela, broken blocks",
    "wrong": [
-    "a carved block juts out through the face of the painted stele, passing through it"
+    "a broken stone block sticks to the face of the painted stela with nothing under it: it floats"
    ],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "fallen coils, steps of slabs, tree stele",
+   "shows": "steps between stelae, fallen statue",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "idol side: leg, seat block",
+   "shows": "seated idol's thigh and knee from the side",
    "wrong": [],
    "small": [
-    "idol legs smooth and soft, seat a plain box"
+    "thigh is a fat tube with a square end"
    ]
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "mud floor, slab and rubble",
+   "shows": "rubble on dirt",
    "wrong": [],
    "small": [
-    "mud is a smooth sheet with alike pebbles"
+    "big rubble stone is a plain faceted polygon"
    ]
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "stele foot, rubble, flags",
+   "shows": "stela foot, rubble, paving",
    "wrong": [],
-   "small": [
-    "floor flags end in a cut straight-edged sheet over the mud"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "wet floor, plinth, a tilted flagstone",
+   "shows": "paving, raised slab, idol base",
    "wrong": [
-    "a floor slab is tipped up with a black wedge hollow under a paper-thin sheet: a hole in the floor"
+    "a floor slab stands up off the paving with a black triangular hole under its edge: looks broken geometry"
    ],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "idol plinth, lamp bowl, wet floor",
+   "shows": "idol base and lamp bowl",
    "wrong": [],
-   "small": []
+   "small": [
+    "lamp bowl burns out to flat white"
+   ]
   }
  ],
- "enough": "The five views show the fallen idol heap from the door side, the seated idol from front and near, the hoist and sledge corner, and the far side with its painted slabs: every wall, the roof and each built thing large."
+ "enough": "Five pictures show the fallen heads and stair, the idol wall head on and close, the hoist and sled corner, and the painted stelae with the idol's side: every wall, the ceiling and each built thing is large in one of them."
 }

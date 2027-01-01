@@ -119,11 +119,13 @@ def drying_line(L=2.6, drop=.16, n=7, seed=1):
     m = Mesh(); R = random.Random(f'line{L}{seed}'); z = lambda x: -drop*(1-(2*x/L)**2); craft.rope(m, [(x, 0, z(x)) for x in np.linspace(-L/2, L/2, 11)], .010, look.REED, tail=False); [block(m, (s*L/2, 0, -.03), (.05, .07, .06), None, .01, '', 'XanWood', .8, R) for s in (-1, 1)]
     for i in range(n):
         x = L*((i+.5)/n-.5)+R.uniform(-.05, .05); q = z(x); d = R.uniform(.08, .20); craft.rope(m, [(x, 0, q), (x, 0, q-d)], .005, look.REED, sides=4, tail=False); q -= d; k = (0, 1, 2, 1, 2, 1, 2)[i % 7]
-        if k == 0:                       # a gourd in a net
-            r = R.uniform(.055, .085); m.lathe('XanGoods', (x, 0, q-2.5*r), [(.003, 0), (r*.48, r*.07), (r*.82, r*.30), (r*.99, r*.72), (r*.97, r*1.10), (r*.76, r*1.50), (r*.46, r*1.84), (r*.29, r*2.15), (r*.22, r*2.55)], 15, [.5, .6, .75, .88, .95, .95, .88, .78, .6], wraps=1); [craft.rope(m, [(x+r*1.03*math.cos(a+j*.5)*v, r*1.03*math.sin(a+j*.5)*v, q-2.5*r+zz*r) for j, (zz, v) in enumerate(((0., .15), (.9, 1.), (1.75, .60), (2.5, .22)))], .0045, look.REED, sides=4, tail=False) for a in np.linspace(0, math.tau, 6)[:-1]]
+        if k == 0:                       # seed pods plaited on a cord, as onions are
+            G_ = np.random.default_rng([seed, i]); from lite.hearth import lump
+            for j in range(9): t = j*2.4; zz = q-.02-.028*j; r = G_.uniform(.024, .034)*(1.1-.03*j); lump(m, np.array((x+.030*math.cos(t), .030*math.sin(t), zz-r)), (r, r, r*1.25), 'XanGoods', None, G_, np.array((1.0, .72, .42))*G_.uniform(.7, 1.1), 5)
+            craft.rope(m, [(x, 0, q), (x, 0, q-.34)], .007, look.REED, sides=4)
         elif k == 1:                     # tail feathers bound with thread
             l_ = R.uniform(.22, .38); spread = R.uniform(.05, .09); warm = np.array((1.1, .96, .62) if i % 2 else (.82, .92, .50))
-            for j in range(15): t = R.uniform(0, math.tau); k_ = R.random()**.5; f_ = R.uniform(.8, 1.1); craft.bent(m, [(x, 0, q+.012), (x+.25*spread*k_*math.cos(t), .25*spread*k_*math.sin(t), q-.35*l_*f_), (x+spread*k_*math.cos(t), spread*k_*math.sin(t), q-l_*f_)], .009, .006, look.REED, 'thatch', col=warm*R.uniform(.7, 1.1))
+            for j in range(13): t = R.uniform(0, math.tau); k_ = R.random()**.5; f_ = R.uniform(.8, 1.1); craft.bent(m, [(x, 0, q+.012), (x+.25*spread*k_*math.cos(t), .25*spread*k_*math.sin(t), q-.35*l_*f_), (x+spread*k_*math.cos(t), spread*k_*math.sin(t), q-l_*f_)], .007, .005, look.REED, 'thatch', col=warm*R.uniform(.6, 1.1))
             craft.turns(m, (x, 0, q-.02), (0, 0, 1), .022, .022, 4, .004, look.REED, 'rope', up=(1, 0, 0))
         else:                            # a small bag of matting
             m.lathe('XanFibre', (x, 0, q-.21), [(.004, 0), (.055, .02), (.075, .08), (.05, .15), (.018, .19), (.03, .22)], 8, [.6, .75, .95, .9, .7, .95], wraps=1)
@@ -201,7 +203,7 @@ def hung_tools(L=1.6, what=('pick', 'hammer', 'rope', 'maul', 'chisels', 'saw', 
             l, t = dict(pick=(.74, .034), hammer=(.44, .030), maul=(.82, .036), mallet=(.36, .030))[k]; craft.member(m, at(.0), at(l), t, t*.8, W, 'beam0', seed=seed+i, col=.95, up=(0, 1, 0))
             if k == 'pick':
                 for g in (-1, 1): _iron(m, at(.05, g*.015), at(.065, g*.15), .050, .034, .040); _iron(m, at(.065, g*.15), at(.13, g*.30), .040, .030, .008)
-            else: w, h_, d_ = dict(hammer=(.15, .055, .050), maul=(.24, .095, .09), mallet=(.19, .11, .10))[k]; block(m, at(.055, 0, 0), (w, d_, h_), np.array([[math.cos(a), 0, -math.sin(a)*-1], [0, 1, 0], [math.sin(a), 0, math.cos(a)]]), .010, 'd' if False else '', 'XanMetal' if k != 'mallet' else 'XanWood', .62 if k != 'mallet' else .8, R)
+            else: w, h_, d_ = dict(hammer=(.20, .075, .070), maul=(.28, .115, .11), mallet=(.22, .13, .12))[k]; block(m, at(.055, 0, 0), (w, d_, h_), np.array([[math.cos(a), 0, -math.sin(a)*-1], [0, 1, 0], [math.sin(a), 0, math.cos(a)]]), .010, 'd' if False else '', 'XanMetal' if k != 'mallet' else 'XanWood', .62 if k != 'mallet' else .8, R)
         elif k == 'chisels':
             craft.member(m, (x-.14, y+.02, -.10), (x+.14, y+.02, -.10), .05, .030, W, 'board1', seed=seed, col=.8)
             for j in range(5): u = x-.11+.055*j; l = R.uniform(.20, .30); craft.member(m, (u, y-.015, -.02), (u, y-.015, -.13), .026, .026, W, 'beam1', seed=seed+j, col=1.); _iron(m, (u, y-.015, -.13), (u, y-.015, -.13-l*.6), .016, .012, .024 if j % 2 else .008)
@@ -218,14 +220,17 @@ def hung_tools(L=1.6, what=('pick', 'hammer', 'rope', 'maul', 'chisels', 'saw', 
 def lamp_hook(L=.36, seed=1):
     """What a hanging lamp hangs from: a bronze plate and ring in the ceiling and a chain down to the lamp's own ring. The origin is the lamp's top; the ceiling is L above it."""
     from lite import craft
-    m = Mesh(); R = random.Random(f'hook{L}{seed}'); block(m, (0, 0, L-.012), (.17, .17, .024), None, .006, '', 'XanMetal', .5, R); craft.chain(m, [(0, 0, L), (0, 0, -.03)], look.BRONZE, 'bar', .075, .009); return m
+    m = Mesh(); R = random.Random(f'hook{L}{seed}'); block(m, (0, 0, L-.012), (.17, .17, .024), None, .006, '', 'XanMetal', .5, R); craft.chain(m, [(0, 0, L), (0, 0, .03)], look.BRONZE, 'bar', .075, .009); craft.bent(m, [(.034*math.cos(t), 0, .012+.050*math.sin(t)) for t in np.linspace(0, math.tau, 13)], .013, .013, look.BRONZE, 'bar'); return m      # the last ring takes the lamp's own
 
 
 def reed_mat(w=2., d=1.1, seed=1):
     """A mat of plaited reed on a stone floor, its rim rolled and its two short ends left loose: worn pale where people sit, a corner lifting. Its middle is the origin. Held rugs were tried first: they are wool and dyed, and the bare reed mat of these houses is not among them."""
     from lite import cover
     m = Mesh(); g = np.random.default_rng(seed); nx, ny = 7, 5; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx), np.linspace(d/2, -d/2, ny)); Z = .016+.002*g.uniform(-1, 1, X.shape); c = (int(g.integers(2))*-1, int(g.integers(2))*-1); Z[c] += .016; Z[c[0], 1 if c[1] == 0 else -2] += .005; X = X+.012*g.uniform(-1, 1, X.shape); Y = Y+.014*g.uniform(-1, 1, X.shape)
-    P = np.stack([X, Y, Z], -1); cover.mat_over(m, np.swapaxes(P, 0, 1)[::-1], look.REED, 0., .09, True, .026, float(g.uniform(.86, 1.)), (0, 0, 1), seed); return m
+    P = np.stack([X, Y, Z], -1); cover.mat_over(m, np.swapaxes(P, 0, 1)[::-1], look.REED, 0., .09, True, .026, float(g.uniform(.86, 1.)), (0, 0, 1), seed)
+    for s in (-1, 1):
+        for i in range(int(d*34)): y = -d/2+.02+(d-.04)*(i+.5)/int(d*34); l = g.uniform(.05, .11); a = g.uniform(-.03, .03); craft.bent(m, [(s*(w/2-.01), y, .014), (s*(w/2+l*.6), y+a*.5, .012), (s*(w/2+l), y+a, .005)], .009, .006, look.REED, 'thatch', col=float(g.uniform(.7, 1.1)))      # its loose ends
+    return m
 
 
 def garments(L=1.5, what=(('red', .95), ('dun', .75), ('jade', .6)), seed=1):

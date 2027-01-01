@@ -94,7 +94,7 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
     for i in range(k):
         z = h-i*r; y = -i*going; q = cuts(R, w, 1.35, .2) if k <= 40 else [0, w]
         for s, e in zip(q, q[1:]):
-            t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*.7; o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random()+(.13*R.random() if R.random() < .24 else 0) if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
+            t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*(.7 if state == 'whole' else 1.5); o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random()+(.13*R.random() if R.random() < .24 else 0) if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
             f = [(a, y+.03, z+dz), (a, y-going+c, z+dz), (a, y-going, z-c+dz), (a, y-going, z-r-.02)]; F = [(b, *v[1:]) for v in f]; run = [0, going-c, going-c+c*1.4, going+r]
             for j in range(3): m.quad(SLAB, f[j+1], F[j+1], F[j], f[j], [g(a, -run[j+1]), g(b, -run[j+1]), g(b, -run[j]), g(a, -run[j])], t*(1. if j < 2 else np.array([.42, .42, .86, .86])))
     m.steps = [(0, -(i+.5)*going, h-i*r-.3, w, going, .6, 0.) for i in range(k)]+[(g*(w/2+cheeks/2), -(i+1)*going, h-i*r+.0-.5, cheeks, 2*going, 1.5, 0.) for i in range(0, k, 2) for g in ((-1, 1) if cheeks else ())]       # for a check that reads boxes only
@@ -124,7 +124,7 @@ def parapet(L=2*U, h=.62, w=.34, who='sleeper', seed=1):
     """A low wall round a stair's well or a drop: the people's own masonry on both faces, a plinth, and a coping of long stones that fits. It runs from the origin along x and is w deep."""
     m = Mesh(); R = random.Random(f'parapet{L}{h}{seed}'); z0, z1 = .10, h-.15; M = WALL[who]; o = R.random()
     for q, a in (([(0, .03, z0), (L, .03, z0), (L, .03, z1), (0, .03, z1)], L), ([(L, w-.03, z0), (0, w-.03, z0), (0, w-.03, z1), (L, w-.03, z1)], L), ([(0, w-.03, z0), (0, .03, z0), (0, .03, z1), (0, w-.03, z1)], w), ([(L, .03, z0), (L, w-.03, z0), (L, w-.03, z1), (L, .03, z1)], w)): m.quad(M, *q, [(o, z0/4), (o+a/4, z0/4), (o+a/4, z1/4), (o, z1/4)], .95)
-    for y0, y1 in ((-.03, .05), (w-.05, w+.03)): block(m, (L/2, (y0+y1)/2, 0), (L+.05, y1-y0, z0+.03), None, .022, 'd', R=R)
+    block(m, (L/2, w/2, 0), (L+.05, w+.06, z0+.03), None, .022, 'd', R=R)
     q = cuts(R, L+.08, 1.25)
     for s, e in zip(q, q[1:]): block(m, ((s+e)/2-.04, w/2, z1), (e-s-.005, w+.12+R.uniform(-.008, .008), h-z1+R.uniform(-.004, .004)), None, .035, 'd', R=R, rough=.07)
     m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m)
@@ -195,12 +195,12 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
     for i in range(k):
         a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); L = np.hypot(*(e-a)); course(m, a-u*.26*(shut or i > 0), a+u*(L-(.40 if shut or i < k-1 else 0)), z, .26, .26, .66, R, 1.5, .045, 'd', loose, 0, rough=rough)
         if state == 'broken':                                   # what weather and hands left of it: torn stones of every size, no two level
-            t_ = .05
-            while t_ < L-.3:
+            t_ = .34
+            while t_ < L-.75:
                 w_ = R.uniform(.35, .95); hh_ = parapet*R.choice((.35, .6, .85, 1.1)); nn_ = np.array([u[1], -u[0]]); c_ = a+u*(t_+w_/2)-nn_*.18
                 if R.random() > .18: broken(m, (*c_, z+.20), (w_, R.uniform(.34, .48), hh_), rot(math.atan2(u[1], u[0])+R.uniform(-.06, .06)), R, tone=R.uniform(.66, .88), snaps=R.randint(1, 3))
                 t_ += w_*R.uniform(.96, 1.12)
-        else: course(m, a-u*.02*(shut or i > 0), a+u*(L-(.44 if shut or i < k-1 else 0)), z+.24, parapet-.02, .02, .42, R, 1.4, .045, 'd', loose*1.5, gone, rough=rough+.05)
+        else: course(m, a-u*.02*(shut or i > 0), a+u*(L-(.44 if shut or i < k-1 else 0)), z+.24, parapet-.02, .02, .42, R, 1.25, .030, 'd', loose*(.3 if state == 'whole' else 1.5), gone, rough=rough+.05*(state != 'whole'), gap=.002)
         n = max(1, round(L/(2.4*U)))
         for j in range(n+(0 if shut else 1)): q = a+u*(.20+(L-.4)*j/n)+np.array([-u[1], u[0]])*.20; block(m, (*q, z+.24), (.52, .52, parapet+.12), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough); block(m, (*q, z+.24+parapet+.12), (.34, .34, .16), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough)       # stepped posts
     for i in range(k): a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); nn = np.array([u[1], -u[0]]); q = [(*(a-nn*.09), z-.12), (*(e-nn*.09), z-.12), (*(e-nn*.09), z+.34), (*(a-nn*.09), z+.34)]; m.quad('XanRock', *q, None, .34); m.quad('XanRock', (*(a-nn*.30), z+.235), (*(e-nn*.30), z+.235), (*(e+nn*.20), z+.235), (*(a+nn*.20), z+.235), None, .30); m.quad('XanRock', (*(a+nn*.20), z+.012), (*(e+nn*.20), z+.012), (*(e-nn*.30), z+.012), (*(a-nn*.30), z+.012), None, .30)
@@ -380,8 +380,8 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
             for z in range(n):
                 o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
                 up = O[j, z+1] if z < n-1 else -.3
-                if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .5)
-                if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .74)
+                if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .86)
+                if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .92)
         m.quad('XanRock', *[(*(a+d*x-nn*.05), zz) for x, zz in ((-.2, -.05), (Q+.2, -.05), (Q+.2, h), (-.2, h))], None, .78)      # what is behind the joints
         if wedges:
             x0 = R.uniform(.3, .5)*Q
@@ -405,9 +405,12 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     """A cloth hung over the parapet of a roof to air: its foot line is the front of the wall, z 0 is the under edge of the coping, as `storey` puts it (.22 under the roof). over: the parapet's thickness, its height and how far the coping stands out."""
     import paint
     from lite import wares
-    st = wares.dyes(paint.CLOTHS, 'XanCloth'); m = Mesh(); g = np.random.default_rng(seed); t, h, o = over; top = .26+h; path = craft.smooth_path([(t+.05, top-back), (t+.04, top-.05), (t-.04, top+.025), (.03, top+.025), (-.05, top-.05), (-.055, .33), (-.10, .285), (-o-.04, .275), (-o-.075, .18), (-o-.07, .22-front)], .14) if False else np.array([(t+.05, top-back), (t+.045, top-.10), (t, top+.02), (.02, top+.022), (-.05, top-.03), (-.06, .40), (-.09, .30), (-o-.03, .282), (-o-.075, .20), (-o-.075, .20-front*.5), (-o-.07, .20-front)])
-    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]; run /= run[-1]; n = 7; X = np.linspace(-w/2, w/2, n); hang = np.clip((.2-path[:, 1])/front, 0, 1)
-    P = np.array([[(x*(1-.05*hang[k]), y-.035*hang[k]*math.sin(9*x+seed)-.012, z+.02*g.uniform(-1, 1)*hang[k]) for x in X] for k, (y, z) in enumerate(path)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(path), n, 3)); m.grid('XanCloth', P, UV, C); return m
+    from lite import hollow
+    st = wares.dyes(paint.CLOTHS, 'XanCloth'); m = Mesh(); g = np.random.default_rng(seed); t, h, o = over; top = .26+h
+    line = hollow.curve([(0, t+.06, top-back), (0, t+.05, top-.08), (0, t-.02, top+.022), (0, .04, top+.026), (0, -.045, top-.05), (0, -.06, .38), (0, -o-.01, .290), (0, -o-.075, .20), (0, -o-.085, .22-front*.55), (0, -o-.07, .22-front)], .075)[0]
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]; run /= run[-1]; n = max(10, round(w/.085)); X = np.linspace(-w/2, w/2, n); hang = np.clip((.2-line[:, 2])/front, 0, 1); inner = np.clip((line[:, 1]-t*.6)/t, 0, 1)*.5; f = np.maximum(hang, inner); ph = g.uniform(0, 6, 3)
+    fold = lambda x, k: (.030*math.sin(13*x+ph[0]+.8*math.sin(3*x+ph[1]))+.014*math.sin(29*x+ph[2]))*f[k]
+    P = np.array([[(x*(1-.07*hang[k]), y-.02*hang[k]-abs(fold(x, k))*(1 if y < .1 else -1)-.010, z+(.035*math.sin(4*x+ph[1])+.012*math.sin(11*x))*hang[k]) for x in X] for k, (_, y, z) in enumerate(line)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(line), n, 3))*np.array([[1+6*fold(x, k) for x in X] for k in range(len(line))])[..., None]; m.grid('XanCloth', P, UV, C); return m
 
 
 def washing(L=3.2, high=1.85, dyes=('red', 'straw', 'dun'), seed=1):
@@ -420,7 +423,7 @@ def washing(L=3.2, high=1.85, dyes=('red', 'straw', 'dun'), seed=1):
     from lite import drape as drape_
     T = dict(red=(.92, .26, .15), jade=(.24, .68, .54), straw=(1.15, 1.0, .66), dun=(.80, .70, .52))
     for i, d in enumerate(dyes):
-        w = (L-.5)/len(dyes)*g.uniform(.72, .90); drape_.over(m, (x, 0, sag(x)+.006), (x+w, 0, sag(x+w)+.006), g.uniform(.62, .95), look.WEAVE, col=T[d], seed=seed*7+i, uneven=.35, r=.018, stripes=[(.08, .13, T['straw']), (.17, .19, T['straw'])] if i % 2 == 0 else None); x += w+(L-.5)/len(dyes)*.12
+        w = (L-.5)/len(dyes)*g.uniform(.72, .90); drape_.over(m, (x, 0, sag(x)+.006), (x+w, 0, sag(x+w)+.006), g.uniform(.62, .95), look.WEAVE, col=T[d], seed=seed*7+i, uneven=.35, r=.018, stripes=[(.08, .13, T['straw']), (.17, .19, T['straw'])] if i % 2 == 0 else None, fringe=0); x += w+(L-.5)/len(dyes)*.12
     return m
 
 

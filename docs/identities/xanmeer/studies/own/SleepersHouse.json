@@ -4,19 +4,19 @@
   "stair-street-13.jpg"
  ],
  "renders_sha": [
-  "76c16b852863c1e530b9ab2a4f1f87af226252fc8081494246c0f5527f09d1eb",
-  "3adb09a13175a9b65732f87286c1abce7c47a58b47f581816772ae4bc2dcfda4"
+  "128d449a8c4f8a7c02e7ee78a6bc5aaacba44b5efe2ee27110324cd77bd96237",
+  "cc91b5334bfffc5428689b13dbb54755400ba60ce6d590752cde3ce632698ddb"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 82,
-   "says": "walls, frieze, beds and niches rich; fewer pots, stores and hung food than the study, no cloth rumple"
+   "score": 89,
+   "says": "wall, frieze, ceiling, plinths and table at the study's level; short in flat bedding, fewer goods on shelves and by the far wall"
   },
   {
    "render": 2,
-   "score": 77,
-   "says": "good shell; flat shutter, crate of pellets, thin far end and sparse goods"
+   "score": 84,
+   "says": "same surfaces; long bare floor, thin far-end shelves, little by the left wall"
   }
  ],
  "squares": [
@@ -30,28 +30,29 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "hanging lantern and frieze",
+   "shows": "hanging lantern, beam, frieze",
    "wrong": [],
    "small": [
-    "stand-in: lantern is a plain prism"
+    "stand-in: lantern is flat dark plates with a blank pane"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "hung bunches from the ceiling",
+   "shows": "hung bunches on long cords from the ceiling",
    "wrong": [],
    "small": [
-    "stand-in: hanging bunches are flat blades on rectangular string loops, some blades hang clear of the cord",
-    "stand-in: a flat brown slab hangs at the ceiling"
+    "stand-in: hanging bunches are flat cards on stiff rectangular frames, blades hanging clear of them"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "ceiling, frieze, right wall head",
+   "shows": "ceiling boards, beam, frieze round the corner, right wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "wall stone smears into streaks at this angle"
+   ]
   },
   {
    "render": 1,
@@ -74,62 +75,59 @@
   {
    "render": 1,
    "square": "B3",
-   "shows": "niches, basket, shelves of pots and food, jar, hearth",
+   "shows": "niches, bed, patterned jar, three shelves of pots, barrel, hearth",
    "wrong": [],
    "small": [
-    "upper shelves thinly stocked"
+    "stand-in: jars are smooth shapes",
+    "shelf goods thin and evenly spaced"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "window wall, shutter, woven hanging, crate of fruit",
-   "wrong": [
-    "on the window wall a cloth strip hangs down across the window and shutter, with a stub of wood sticking out beside it"
-   ],
+   "shows": "woven hanging, window surrounds with cloth, crate of apples, table end",
+   "wrong": [],
    "small": [
-    "wall texture smears into vertical streaks seen along it"
+    "a dark red slab juts from the foot of the window cloth and reads as a loose brick in the air",
+    "stand-in: apples are faceted"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed on plinth with painted trim",
+   "shows": "bed on a log frame over a stone plinth with tile band",
    "wrong": [],
    "small": [
-    "stand-in: sleeping pallets are smooth flat pads, no folds or blanket"
+    "stand-in: bedding and pillow are smooth flat pads"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "plinth end, reed mat, floor",
+   "shows": "plinth end, reed mat, flagstones",
    "wrong": [],
    "small": [
-    "mat is a dead-flat rigid slab",
-    "a loose dark stick lies on the floor"
+    "mat is a flat slab with ruled edges and no fringe"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "mat, stool, table leg, floor",
+   "shows": "mat, stool, table legs, hearth kerb",
    "wrong": [],
-   "small": [
-    "floor by the table looks wet and lumpy"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "under the table, wall foot",
+   "shows": "slat table with knife and food, wall foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "frieze and beam",
+   "shows": "frieze, beam end, wall, window lintel",
    "wrong": [],
    "small": []
   },
@@ -145,10 +143,10 @@
   {
    "render": 2,
    "square": "A3",
-   "shows": "hung bunches, ceiling, lantern top",
+   "shows": "hung bunches under the ceiling, lantern",
    "wrong": [],
    "small": [
-    "stand-in: hanging bunches are flat blades on rectangular string loops, some blades hang clear of the cord"
+    "stand-in: hanging bunches are flat cards on rectangular string frames"
    ]
   },
   {
@@ -161,31 +159,26 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "plank shutter beside window",
-   "wrong": [
-    "shutter straps are flat bright orange bars that read as parcel tape, not iron or hide"
-   ],
-   "small": [
-    "shutter is a flat plank card"
-   ]
+   "shows": "left wall and window jamb with lattice",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "window, woven hanging, doorway, table and stools",
-   "wrong": [],
-   "small": [
-    "woven hanging is flat as card"
-   ]
+   "shows": "window, woven hanging, doorway with a table and two stools before it",
+   "wrong": [
+    "the table and stools stand across the open doorway, so one cannot walk through it"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "far end shelves, beds, cloths",
+   "shows": "far end: shelves, lamps, beds along the wall",
    "wrong": [],
    "small": [
-    "far wall goods few and small; corner reads empty",
-    "stand-in: sleeping pallets are smooth flat pads, no folds or blanket"
+    "far-end shelves hold little"
    ]
   },
   {
@@ -200,27 +193,30 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "crate of fruit at the wall",
-   "wrong": [
-    "crate goods are identical faceted pellets laid in rows, reading as plastic beads, not fruit"
-   ],
-   "small": []
+   "shows": "crate heaped with fruit at the wall foot, mat",
+   "wrong": [],
+   "small": [
+    "stand-in: fruit are faceted hexagonal lumps"
+   ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "mat, hearth kerb stones, floor",
+   "shows": "hearth blocks, mat, flagstones",
    "wrong": [],
    "small": [
-    "kerb stones lie loose with gaps, plain boxes"
+    "hearth kerb is loose plain blocks",
+    "mat is a flat slab with ruled edges"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "floor, hearth, mats, bed edge",
+   "shows": "hearth, flagstones, bed plinth",
    "wrong": [],
-   "small": []
+   "small": [
+    "bare floor"
+   ]
   },
   {
    "render": 2,
@@ -232,5 +228,5 @@
    ]
   }
  ],
- "enough": "The two views from opposite ends show all four walls, ceiling, beds, hearth, table, shelves and floor large; the shell holds, shutter, crate goods and one window fall short."
+ "enough": "The two views from opposite ends show large all four walls, the three beds, the shelves, table, hearth, window, doorway, ceiling and floor of the house."
 }

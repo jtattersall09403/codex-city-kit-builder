@@ -112,7 +112,7 @@ def tube(m, path, r0, r1, col=(.62, .50, .36), sides=6, mat='XanRock', seed=0):
 def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10, seed=1):
     """trunk: the roots of a fig that has taken hold on a step: buttresses leave its bole, run to the step's edge, come over it and go down the face with all their forks, into the joints and into the ground at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there.
     Without it: a great root that came through a roof and grips a wall `h` high at y 0 all the way down, its foot run out over the floor towards -y. thick: how stout it is; seed: another way it took. foot=False: it ends in the wall, where people need the floor. near=False: for what is only seen from across a pool, at half the cost. over: how far it comes across the wall's head first."""
-    m = Mesh(); R = random.Random(f'roots{h}{wide}{trunk}{seed}'); S = look.BARK; F = grown.wall((0, 0, 0), (1, 0, 0), (0, -1, 0)); col = (1., .97, .90)
+    m = Mesh(); R = random.Random(f'roots{h}{wide}{trunk}{seed}'); S = look.BARK; F = grown.wall((0, -.05 if trunk else 0, 0), (1, 0, 0), (0, -1, 0)); col = (1., .97, .90)
     if trunk:
         grown.spread(m, (0, .7, h), S, r=.20*thick, n=10, long=.95, ground=lambda x, y: h, trunk=.17, seed=seed, col=col, moss=.2); n = max(4, round(wide/.85))
         for i in range(n): x = wide*((i+.5)/n-.5)+R.uniform(-.12, .12); near = 1-abs(x)/(wide/2)*.6; grown.grip(m, F, (x, h-.02), S, r=(.095+.085*near)*thick, long=h*R.uniform(.95, 1.25), way=(.5*x/wide, -1), pull=(.15*x/wide, -1), seed=seed*17+i, forks=3, wander=.24, grip=.55, col=col, moss=.25, bounds=(-wide/2-.3, wide/2+.3, -.05, h+.1), head=.55+.25*near)

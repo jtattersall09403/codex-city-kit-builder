@@ -168,7 +168,7 @@
    "pose": [
     3.537,
     0.607,
-    -1.68,
+    -1.677,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
@@ -225,7 +225,7 @@
    "pose": [
     5.026,
     5.115,
-    -5.791,
+    -5.783,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
@@ -704,8 +704,9 @@
  ],
  "table": "7f5db1dcb1d9",
  "fixed": {
-  "ARGXanHungTools9B8C": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungTools0DC8": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+  "ARGXanHungToolsC600": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungTools7747": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungTools5AF4": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
  },
  "narrow": []
 }

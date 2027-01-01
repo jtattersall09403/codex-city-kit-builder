@@ -132,7 +132,7 @@ def hoist(L=2.6, seed=1):
     """A squared beam over a shaft with a sheave slung from it in a strop of rope: its middle at the origin, along x."""
     m = Mesh(); craft.member(m, (-L/2, 0, 0), (L/2, 0, 0), .17, .20, look.WOOD, 'beam0', seed=seed); craft.lashing(m, (0, 0, 0), (1, 0, 0), .185, .215, 6, .017, look.REED, col=.72); R = random.Random(seed)
     for g in (-1, 1): block(m, (g*.055, 0, -.56), (.034, .15, .42), None, .015, '', 'XanWood', .85, R); [block(m, (g*.075, 0, -.56+dz), (.012, .165, .035), None, .003, '', 'XanMetal', .7, R) for dz in (.06, .34)]; craft.rope(m, [(g*.03, g*.02, -.10), (g*.045, 0, -.22)], .018, look.REED, tail=False)
-    craft.pin(m, (.10, 0, -.36), (-.10, 0, -.36), .020, look.BRONZE, 'bar'); q_ = Mesh(); q_.lathe('XanWood', (0, 0, -.034), [(.004, 0), (.045, 0), (.05, .008), (.115, .008), (.120, .016), (.098, .034), (.120, .052), (.115, .060), (.05, .060), (.045, .068), (.004, .068)], 18, [.5, .8, .5, .95, 1., .45, 1., .95, .5, .8, .5], wraps=1); q_ = {k: [(P @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])+(0, 0, -.36), UV, C, N @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])) for P, UV, C, N in v] for k, v in q_.parts.items()}; [m._put(k, *r) for k, v in q_.items() for r in v]
+    craft.pin(m, (.10, 0, -.36), (-.10, 0, -.36), .020, look.BRONZE, 'bar'); q_ = Mesh(); q_.lathe('XanWood', (0, 0, -.034), [(.004, 0), (.045, 0), (.05, .008), (.185, .008), (.192, .016), (.160, .034), (.192, .052), (.185, .060), (.05, .060), (.045, .068), (.004, .068)], 18, [.5, .8, .5, .95, 1., .45, 1., .95, .5, .8, .5], wraps=1); q_ = {k: [(P @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])+(0, 0, -.36), UV, C, N @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])) for P, UV, C, N in v] for k, v in q_.parts.items()}; [m._put(k, *r) for k, v in q_.items() for r in v]
     for g in (-1, 1): craft.lashing(m, (g*(L/2-.22), 0, 0), (1, 0, 0), .185, .215, 3, .016, look.REED, col=.72)
     return m
 
@@ -178,10 +178,11 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
     for i in range(6): y = L*.44-i*L*.155; craft.member(m, (-w/2, y, .16), (w/2, y, .16), .15, .05, look.WOOD, f'board{i % 4}', seed=i)
     craft.member(m, (-w/2, -L*.50, .27), (w/2, -L*.50, .27), .07, .07, look.WOOD, 'beam0'); m.solid((0, 0, .1), (w, L, .2))
     if load:
-        q = block(m, (.01, .04, .30), (.66, 1.04, .36), rot(.03), .035, '', R=R, rough=.14, tone=.92); hull(m, q); q = block(m, (-.02, .0, .655), (.58, .76, .28), rot(-.05), .045, '', R=R, rough=.24, tone=1.02); hull(m, q); v0, v1, tall = look.BAND['glyph']
+        q = block(m, (.01, .04, .28), (.66, 1.04, .38), rot(.03), .035, '', R=R, rough=.14, tone=.92); hull(m, q); hull(m, broken(m, (-.02, .0, .655), (.62, .84, .30), rot(-.05), R, tone=1.02, worn=.07, snaps=2)); v0, v1, tall = look.BAND['glyph']
         for g in (-1, 1): k = tall/.26/4; m.quad('XanTrim', *[(.01+g*.338, .04-g*(-y_)*.44, z_) for y_, z_ in ((-1, .35), (1, .35), (1, .61), (-1, .61))], [(.1, v0), (.1+.88*k, v0), (.1+.88*k, v1), (.1, v1)], .95)
         k = tall/.24/4; m.quad('XanTrim', (-.27, -.487, .36), (.29, -.487, .36), (.29, -.487, .60), (-.27, -.487, .60), [(.4, v0), (.4+.56*k, v0), (.4+.56*k, v1), (.4, v1)], .95)
-        for i in range(105): x, y = R.uniform(-.44, .44), R.uniform(-.62, .66); a = R.uniform(-.5, .5)+(math.pi/2 if R.random() < .5 else 0); l = R.uniform(.07, .16); z_ = .205+.07*R.random()*(1-abs(x)); craft.bent(m, [(x-l*math.cos(a), y-l*math.sin(a), z_-.02), (x, y, z_+.025), (x+l*math.cos(a), y+l*math.sin(a), z_-.03-.05*R.random())], .011, .007, look.REED, 'thatch', col=np.array((1.15, 1.0, .62))*R.uniform(.75, 1.15))      # the straw it is bedded in
+        from lite import cover
+        X, Y = np.meshgrid(np.linspace(-.47, .47, 7), np.linspace(.70, -.66, 9)); Z = .215+.035*np.random.default_rng(seed).random(X.shape)-.16*np.clip(np.abs(X)-.40, 0, 1)*3; cover.mat_over(m, np.swapaxes(np.stack([X, Y, Z], -1), 0, 1)[::-1], look.REED, 0., .09, True, .03, .9, (0, 0, 1), seed)      # the reed mat it is bedded on
         for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.43, y, .17), (-.342, y, .315), (-.338, y, .645), (-.322, y, .675), (-.328, y, .915), (-.300, y, .948), (.255, y, .948), (.284, y, .915), (.292, y, .675), (.348, y, .645), (.358, y, .315), (.43, y, .17)], .12), .017, look.REED, tail=False)
     return m
 

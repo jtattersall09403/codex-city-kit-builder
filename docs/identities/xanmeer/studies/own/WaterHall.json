@@ -8,354 +8,359 @@
   "drowned-temple-15.jpg"
  ],
  "renders_sha": [
-  "fd51ec1a1fbb376aa75a3f570ff67e9c72fdf9fdc1f57c03e360085d3de4ff46",
-  "225ebe3325c164bf338edae090f56b72b1676e85dc75114be0e8a90d9e5e4a01",
-  "ec069e571713a5a73721a785ba96e865123b135e27b29044016e5d9c265fd8fb",
-  "e259e87037b625ebae0f4556ae0bf7c56e49fce32dcab322c70212877c878715",
-  "fddad68349fb2f65f62a5e0a7b3c5a5fa880be98ec6a3a51f1dc782448c1c37a",
-  "4012687ec0e254d12bab593ffefe707ff95bcf14fc976e62e62218baa6e2ebf9"
+  "2fda9e84088a6f6f9d02375c3f5f820bfa670533378b685b3c1b11a02befa784",
+  "22ad6021a3cc067997d5396a0d7297d763cb3e8a11ad4ad898ddf2f36d28c5d8",
+  "514aa44d04c967968d049a3ca45c66a2088ba911354dc22e9399d7bb196d1c05",
+  "11df951ceeacb98459ba917affba20d24b60fa28697319e834174814c9569baf",
+  "119415e1d068e21a2160be86876a067809d5b24a59ae2acef96d5f5717345668",
+  "f2215c606a0af98d468fc4a0b3dc1956634301f0c90db9a513aebb5983235065"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "pool, snake piers, sun and vault are close to the study; short in roots, broken stone, wet growth on ledges, and plain square foreground posts"
+   "score": 84,
+   "says": "side wings lack the study's hanging roots, deep ledges with jars and branched stairs of detail; kerbs plain boxes"
   },
   {
    "render": 2,
-   "score": 86,
-   "says": "snakes and flags are rich; column bases muddle, pebbles are blobs, ledges bare and roots thin"
+   "score": 80,
+   "says": "aisle is plain flags and repeated jars; little on the side wall"
   },
   {
    "render": 3,
-   "score": 87,
-   "says": "good hall; big bare end wall, plain posts and kerb, board ends in the kerb, little root or ruin"
+   "score": 82,
+   "says": "end wall is flat ashlar with a door and two bowls; few roots or ledges"
   },
   {
    "render": 4,
-   "score": 72,
-   "says": "bare square chamber: plain ashlar, empty niches, faceted rubble, a prism block for a lamp, beams ending in air"
+   "score": 64,
+   "says": "a square ashlar room, three empty niches and jars round a hearth: far less depth and fullness than the study"
   },
   {
    "render": 5,
-   "score": 76,
-   "says": "good ashlar and door carving but an empty corner, a slot under the door, glowing joints and little fitting"
+   "score": 70,
+   "says": "one door on a bare wall, two jars"
   },
   {
    "render": 6,
-   "score": 74,
-   "says": "sparse chamber with empty niches, placeholder lamp, flat mat, a huge smeared green ledge and hollow-looking rubble"
+   "score": 73,
+   "says": "stelae, niches and bench add detail but walls stay flat and the fire is a bare cone"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "carved serpent head, fret capital on a column, corbel ceiling, fret frieze",
+   "shows": "snake-wound column with fret capital, frieze, stone wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "capital meets the corbel courses weakly; snake head at right is thin"
+   ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "corbelled ceiling beams, skylight shaft, coursed end wall",
+   "shows": "corbelled vault, roof shaft with roots, columns, end wall",
    "wrong": [],
    "small": [
-    "roots at the skylight are thin dark strands"
+    "roots at the shaft are thin bare strings"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "corbel courses, skylight, two capitals with serpents",
-   "wrong": [
-    "a bright sliver of light shows through a gap in the corbel courses right of the skylight"
-   ],
+   "shows": "corbelled vault and right-hand columns, shaft edge",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "column capital, serpent head, fret frieze, ashlar wall",
+   "shows": "snake column, frieze, hanging moss",
    "wrong": [],
-   "small": []
+   "small": [
+    "hanging moss is a flat straight-cut curtain"
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "niche with a pot, serpent-wound column, great urn",
+   "shows": "niche with urn, snake coils on a column",
    "wrong": [],
    "small": [
-    "stand-in: great urn is a smooth ribbed solid"
+    "stand-in: urn is a smooth flat-red body"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "serpent columns, niche, sun disc, altar, stair, pool kerb",
+   "shows": "snake columns, niche, sun disc, altar, stair",
    "wrong": [],
    "small": [
-    "stair side walls are plain slabs"
+    "stand-in: jars are identical red bodies"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "sun disc, stair, niche, jars, serpent columns",
+   "shows": "sun disc edge, stair, niche, snake columns",
    "wrong": [],
    "small": [
-    "stand-in: jars are plain ribbed bodies"
+    "stand-in: identical red jars"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "serpent column, niche, urn, dry roots on the ledge",
+   "shows": "snake column, niche with roots, wall, urn",
    "wrong": [],
    "small": [
-    "the roots on the ledge read as a flat heap of loose sticks"
+    "stand-in: urn"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "kerb stones, carved fascia, corner post",
+   "shows": "pool kerb, cap block, slats",
    "wrong": [
-    "foreground parapet posts and kerb are plain square-ended blocks with blurred, stretched stone and moss dabbed on flat"
+    "a bunch of flat brown slats sticks out level from under the pool kerb over the water, held by nothing"
    ],
    "small": [
-    "dark stubs poke out of the kerb face and read as broken bits"
+    "kerb cap blocks are plain rounded boxes with smeared moss"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "corner post, pool and drowned stair",
-   "wrong": [
-    "foreground parapet posts and kerb are plain square-ended blocks with blurred, stretched stone and moss dabbed on flat"
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C3",
-   "shows": "drowned stair and floor under water, near kerb",
+   "shows": "cap block, kerb slabs, drowned stair",
    "wrong": [],
    "small": [
-    "near kerb is a flat thin strip with a square step in its edge"
+    "moss on the near kerb is a blurred painted spatter"
    ]
   },
   {
    "render": 1,
-   "square": "C4",
-   "shows": "corner post, carved fascia over the water, kerb",
-   "wrong": [
-    "foreground parapet posts and kerb are plain square-ended blocks with blurred, stretched stone and moss dabbed on flat"
-   ],
+   "square": "C3",
+   "shows": "kerb slabs, pool, drowned stair",
+   "wrong": [],
    "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "cap block, kerb, carved band of the pool wall",
+   "wrong": [],
+   "small": [
+    "cap block is a plain box with smeared moss"
+   ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "carved lintels, wall piers, corbel ceiling",
+   "shows": "door lintels on the side wall, corbels",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "serpent coil round square column, close",
+   "shows": "snake coil round a square column",
    "wrong": [],
    "small": [
-    "capital and shafts are plain square slabs under the coils"
+    "coil reads as a hoop threaded on the post; the post corners pass into the body"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "corbel courses and two far capitals",
-   "wrong": [],
-   "small": [
-    "the far capitals stop under the corbels without plainly carrying them"
-   ]
+   "shows": "corbel courses and two column capitals",
+   "wrong": [
+    "the column capital ends in open air under the corbel courses: the pillar carries nothing"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "serpent columns, frieze, hanging root",
-   "wrong": [],
+   "shows": "two snake columns, root, hanging moss",
+   "wrong": [
+    "the column capital ends in open air under the corbel courses: the pillar carries nothing"
+   ],
    "small": [
-    "root is thin brown cords against the wall"
+    "hanging moss is flat card"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "side aisle, niches, jars, sill ledges",
+   "shows": "side aisle with lintelled doorways and jars",
    "wrong": [],
    "small": [
-    "stand-in: jars are plain ribbed bodies"
+    "stand-in: great jars crowd the aisle"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "serpent coils on two columns",
+   "shows": "snake coils on two columns",
    "wrong": [],
-   "small": []
+   "small": [
+    "coils pass into the square posts"
+   ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "stair down into pool, niches, jars, kerb",
+   "shows": "stair, pool wall, columns, jars",
    "wrong": [],
    "small": [
-    "thin pale blade at the stair balustrade edge by the water"
+    "stand-in: jars"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "serpent columns, niche with roots, kerb",
+   "shows": "columns, hanging root, niche, pool kerb",
    "wrong": [],
-   "small": [
-    "black flat strips hang on the fascia like ribbons",
-    "a small hard bright patch in the niche behind the roots"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "flagged aisle floor with pebbles, wall plinth",
-   "wrong": [
-    "floor pebbles are smooth featureless grey blobs lying like dough, seen close on the walk"
-   ],
-   "small": []
+   "shows": "flagged aisle floor with chips and wall sill",
+   "wrong": [],
+   "small": [
+    "loose rubble is small plain boxes strewn like dice"
+   ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "column base and floor pebbles",
-   "wrong": [
-    "floor pebbles are smooth featureless grey blobs lying like dough, seen close on the walk",
-    "the serpent column base has a notched comb of little square blocks jutting out that reads as a broken grating, the tail running into it"
-   ],
-   "small": []
+   "shows": "column base on plinth",
+   "wrong": [],
+   "small": [
+    "the carved base band is a jagged comb of teeth standing off the stone",
+    "loose rubble is small plain boxes strewn like dice"
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "great pot at the kerb, drowned stair",
+   "shows": "great jar at the pool edge, drowned stair",
    "wrong": [],
    "small": [
-    "stand-in: pot has a faceted paper-thin rim"
+    "stand-in: jar rim is faceted"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "pool, fascia with doorway, drowned wall",
+   "shows": "pool, drowned doorway, mound at the kerb",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "serpent neck round a column, capital, frieze",
+   "shows": "snake coil and column capital, hanging moss",
    "wrong": [],
-   "small": []
+   "small": [
+    "hanging moss is a flat straw curtain"
+   ]
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "corbel ceiling, serpent heads, end wall",
+   "shows": "corbel vault, snake heads, end wall",
    "wrong": [],
-   "small": [
-    "end wall high up is bare ashlar"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "corbel courses and two capitals",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A4",
-   "shows": "capital under corbels, serpent, fret frieze",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B1",
-   "shows": "serpent coils and great urn, close",
-   "wrong": [],
-   "small": [
-    "stand-in: urn rim is faceted"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "B2",
-   "shows": "serpent columns, niche with lamp, brazier on post, door, stair",
-   "wrong": [],
-   "small": [
-    "the door leaf is a flat dark board"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "B3",
-   "shows": "stair, brazier, niche, serpent columns, kerb",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B4",
-   "shows": "serpent column, niche, urn",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C1",
-   "shows": "kerb stones, column base, board ends in the kerb face",
+   "shows": "corbel vault and columns",
    "wrong": [
-    "the serpent column base has a notched comb of little square blocks that reads as a broken grating jammed under the shaft",
-    "a bundle of dark board ends sticks straight out of the kerb face from nothing, reading as broken pieces stuck in the stone"
+    "the column capital ends in open air under the corbel courses: the pillar carries nothing"
    ],
    "small": []
   },
   {
    "render": 3,
-   "square": "C2",
-   "shows": "kerb, board ends, corner post, drowned floor",
+   "square": "A4",
+   "shows": "snake column with capital and frieze",
    "wrong": [
-    "a bundle of dark board ends sticks straight out of the kerb face from nothing, reading as broken pieces stuck in the stone",
-    "parapet posts and kerb are plain square-ended blocks with blurred stretched stone and moss dabbed on flat"
+    "the column capital ends in open air under the corbel courses: the pillar carries nothing"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "snake coils, huge jar between columns",
+   "wrong": [],
+   "small": [
+    "stand-in: the jar fills the gap between the columns"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "snake columns, niche, fire bowl, stair, door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "fire bowl, stair, snake columns",
+   "wrong": [],
+   "small": [
+    "stand-in: jar"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "snake column, lit wall, jar",
+   "wrong": [],
+   "small": [
+    "stand-in: jar"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "kerb slabs and column base",
+   "wrong": [],
+   "small": [
+    "kerb slabs lie askew with open gaps"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "kerb, cap post, slats over the water",
+   "wrong": [
+    "a bunch of flat brown slats sticks out level from under the pool kerb over the water, held by nothing"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "post, drowned stair, near kerb",
+   "shows": "kerb slabs, drowned stair",
    "wrong": [],
    "small": [
-    "near kerb is a thin flat strip"
+    "kerb slabs are thin plain boards of stone"
    ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "drowned side wall with hanging moss, near kerb",
+   "shows": "tilted kerb slabs and pool wall",
    "wrong": [],
    "small": [
-    "hanging moss and cracks on the wall read as flat painted shapes"
+    "kerb slabs overhang with nothing under them"
    ]
   },
   {
@@ -363,14 +368,18 @@
    "square": "A1",
    "shows": "corbel courses, fret frieze, ashlar",
    "wrong": [],
-   "small": []
+   "small": [
+    "corbel stones look stuck on, with gaps behind"
+   ]
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "corbel courses into the corner, frieze",
+   "shows": "corner of corbelled ceiling and frieze",
    "wrong": [],
-   "small": []
+   "small": [
+    "corbel stones look stuck on"
+   ]
   },
   {
    "render": 4,
@@ -393,32 +402,31 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "ashlar wall and a great pot",
+   "shows": "ashlar wall and one great jar",
    "wrong": [],
    "small": [
-    "stand-in: pot is a plain ribbed body"
+    "stand-in: jar",
+    "a long stretch of wall with nothing on it"
    ]
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "pots, niche, dais edge",
+   "shows": "jars, small empty niche, hearth platform edge",
    "wrong": [],
    "small": [
-    "the niches are empty"
+    "niche is empty",
+    "stand-in: jars all one shape"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "dais with glowing prism lamp, ingots, pots, stepped altar, chest",
+   "shows": "hearth platform, bench shelf with goods, chest",
    "wrong": [
-    "the glowing lamp on the dais is a plain hard-edged prism that reads as a placeholder block"
+    "the hearth fire is a bare pale cone with four flat brown straps and flat painted orange strips for logs: no fire bed, ash or wood"
    ],
-   "small": [
-    "stand-in: ingots and pots are plain solids",
-    "a flat slab lies on the floor beside the dais"
-   ]
+   "small": []
   },
   {
    "render": 4,
@@ -432,26 +440,26 @@
   {
    "render": 4,
    "square": "C1",
-   "shows": "flagged floor with rubble",
-   "wrong": [
-    "floor rubble is a scatter of smooth faceted grey lumps, all alike, lying on the flags"
-   ],
-   "small": []
+   "shows": "floor with loose rubble",
+   "wrong": [],
+   "small": [
+    "loose rubble is small plain boxes strewn like dice"
+   ]
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "flagged floor, dais kerb",
+   "shows": "flagged floor and platform kerb",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "dais corner with kerb rails",
+   "shows": "platform corner and kerbs",
    "wrong": [],
    "small": [
-    "the two kerb rails do not meet at the dais corner, square ends showing"
+    "kerb bars do not meet at the corner"
    ]
   },
   {
@@ -466,26 +474,24 @@
   {
    "render": 5,
    "square": "A1",
-   "shows": "column, serpent coil, frieze, lintel",
+   "shows": "column, frieze, ashlar, lintel",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "ashlar wall and glyph lintel",
+   "shows": "ashlar wall and door lintel",
    "wrong": [],
-   "small": [
-    "hard-edged light bands lie across the wall"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "glyph lintel over a door",
+   "shows": "carved glyph lintel over a door",
    "wrong": [],
    "small": [
-    "the last glyph on the lintel is cut off by its end"
+    "the last glyph on the lintel is sliced in half"
    ]
   },
   {
@@ -498,22 +504,21 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "serpent column, niche with figure, sill",
-   "wrong": [
-    "teal glowing lines run along the joints of the lower wall, like light or water coming through the masonry"
-   ],
+   "shows": "snake coil, niche with sill",
+   "wrong": [],
    "small": [
-    "stand-in: small things in the niche are plain shapes"
+    "dark slot under the sill: it sits on nothing"
    ]
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "ashlar wall beside the door",
-   "wrong": [
-    "teal glowing lines run along the joints of the lower wall, like light or water coming through the masonry"
-   ],
-   "small": []
+   "shows": "ashlar and door jamb",
+   "wrong": [],
+   "small": [
+    "a turquoise line glows in one wall joint",
+    "jamb stones are stepped out of line"
+   ]
   },
   {
    "render": 5,
@@ -527,41 +532,35 @@
   {
    "render": 5,
    "square": "B4",
-   "shows": "great pot against the corner",
+   "shows": "great jar in a corner",
    "wrong": [],
    "small": [
-    "stand-in: pot is a plain ribbed body"
+    "stand-in: jar"
    ]
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "floor flags and column plinth",
+   "shows": "flagged floor with a step lip by a column base",
    "wrong": [
-    "a ragged paper-thin slab edge stands proud across the floor beside the plinth"
+    "a low step edge across the floor shows a streaked, stretched face"
    ],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "floor flags up to the door",
-   "wrong": [
-    "the door leaf stops above the floor, a flat dark slot showing right across its foot"
-   ],
-   "small": [
-    "a pale cyan glint runs in the floor joints"
-   ]
+   "shows": "flagged floor at the door wall",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "door foot, floor, great pot",
-   "wrong": [
-    "the door leaf stops above the floor, a flat dark slot showing right across its foot"
-   ],
+   "shows": "floor at the door, jar",
+   "wrong": [],
    "small": [
-    "the wet floor shine reads like crumpled foil"
+    "floor shines as if wet"
    ]
   },
   {
@@ -576,112 +575,109 @@
   {
    "render": 6,
    "square": "A1",
-   "shows": "frieze and niche lintel on ashlar",
+   "shows": "frieze and ashlar",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "corbelled ceiling meeting the corner",
+   "shows": "corner, frieze and corbels",
    "wrong": [],
-   "small": []
+   "small": [
+    "corbel stones look stuck on"
+   ]
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "corbel blocks and frieze",
+   "shows": "corbel courses over the frieze",
    "wrong": [],
    "small": [
-    "the corbel blocks repeat one shape"
+    "corbel stones look stuck on"
    ]
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "corbel blocks, frieze, pot edge",
+   "shows": "corbel courses over the frieze",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "chest, stepped altar with offerings, niche sill, rubble",
-   "wrong": [
-    "floor rubble is a scatter of smooth grey lumps, all alike, some showing flat teal cut faces like hollow shells"
-   ],
+   "shows": "bench shelf with goods, wall",
+   "wrong": [],
    "small": [
-    "stand-in: chest is a plain striped box"
+    "stand-in: pallet with two bare black hoops"
    ]
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "stepped altar, niche, serpent stela, pot, dais",
+   "shows": "bench, leaning stela, jar",
    "wrong": [],
    "small": [
-    "the niche is empty"
+    "stand-in: jar"
    ]
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "dais with glowing prism lamp, niche with lamp, urn",
+   "shows": "hearth with cone fire, lit niche, jar",
    "wrong": [
-    "the glowing lamp on the dais is a plain hard-edged prism that reads as a placeholder block"
+    "the hearth fire is a bare pale cone with four flat brown straps and flat painted orange strips for logs: no fire bed, ash or wood"
    ],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "B4",
-   "shows": "niche shelf with bottle and candle, carved base, urn",
-   "wrong": [],
    "small": [
-    "stand-in: urn fills the corner as a plain ribbed body"
+    "stand-in: jar"
    ]
   },
   {
    "render": 6,
-   "square": "C1",
-   "shows": "floor flags, rubble, mat edge",
-   "wrong": [
-    "floor rubble is a scatter of smooth grey lumps, all alike, some showing flat teal cut faces like hollow shells",
-    "the reed floor mat is a flat stiff board with a ruled hatch, laid on the flags"
-   ],
+   "square": "B4",
+   "shows": "lit niche and carved stela",
+   "wrong": [],
    "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "rubble beside the pallet",
+   "wrong": [],
+   "small": [
+    "loose rubble is small plain boxes strewn like dice",
+    "stand-in: pallet is a bare plank box"
+   ]
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "near ledge, mat",
-   "wrong": [
-    "the near stone ledge is a plain square block with smeared stretched green texture, very large in view",
-    "the reed floor mat is a flat stiff board with a ruled hatch, laid on the flags"
-   ],
-   "small": []
+   "shows": "woven floor mat, rubble, platform step",
+   "wrong": [],
+   "small": [
+    "loose rubble is small plain boxes strewn like dice"
+   ]
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "near ledge, mat, dais kerb",
-   "wrong": [
-    "the near stone ledge is a plain square block with smeared stretched green texture, very large in view"
-   ],
+   "shows": "hearth platform edge, mat",
+   "wrong": [],
    "small": [
-    "kerb rails by the dais stop short of each other"
+    "side kerb juts past the platform end with a dark gap under it",
+    "painted orange strips on the platform read as flat card"
    ]
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "near ledge, rubble, pot",
-   "wrong": [
-    "the near stone ledge is a plain square block with smeared stretched green texture, very large in view",
-    "floor rubble is a scatter of smooth grey lumps, all alike, some showing flat teal cut faces like hollow shells"
-   ],
-   "small": []
+   "shows": "flagged floor and kerb end",
+   "wrong": [],
+   "small": [
+    "kerb end is a separate bar"
+   ]
   }
  ],
- "enough": "Three views of the pool hall from its ends and one aisle, one of the door corner and two of the side chamber from opposite corners show the piers, vault, both end walls, pool edges, door and both chambers' fittings large."
+ "enough": "Three views of the pool hall from both ends and the side aisle, and three of the side rooms with their door wall, hearth and niches, show its walls, columns, vault, water stair and rooms large."
 }

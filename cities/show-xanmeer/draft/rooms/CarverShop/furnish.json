@@ -58,7 +58,7 @@
    "pose": [
     5.168,
     2.55,
-    1.955,
+    2.023,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
@@ -414,6 +414,72 @@
     "Skyrim.esm:0F2014",
     "Skyrim.esm:0B9BE0"
    ]
+  },
+  {
+   "id": "shelf-1f-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1f"
+   },
+   "goods": "for sale",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "cups, candles and dye",
+   "items": [
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0",
+    "Dwarfsphere.esp:501865",
+    "Skyrim.esm:0B9BDC",
+    "Journey to Baan Malur.esp:0A91A4",
+    "King of the Murkmire.esp:0B7A9B",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2014",
+    "Dwarfsphere.esp:50186A"
+   ]
+  },
+  {
+   "id": "shelf-1-low1f-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low1f"
+   },
+   "goods": "for sale",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "green stone, shells and silver",
+   "items": [
+    "Skyrim.esm:05ADA1",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:063B43",
+    "King of the Murkmire.esp:0F7AE7",
+    "Skyrim.esm:098620",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:05ACE3",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BDC"
+   ]
+  },
+  {
+   "id": "shelf-1-low0f-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low0f"
+   },
+   "goods": "for sale",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "wax and oil by the cup",
+   "items": [
+    "Skyrim.esm:0B9BE0",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2014",
+    "Dwarfsphere.esp:501866",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0B9BDC",
+    "Skyrim.esm:074A19",
+    "Skyrim.esm:0319E3"
+   ]
   }
  ],
  "left_free": [
@@ -453,8 +519,8 @@
  ],
  "table": "7f5db1dcb1d9",
  "fixed": {
-  "ARGXanHungToolsCCD8": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungTools85F0": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+  "ARGXanHungToolsAC94": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungTools5568": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
  },
  "narrow": []
 }

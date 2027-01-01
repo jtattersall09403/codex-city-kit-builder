@@ -88,8 +88,8 @@ class God:
 
     def fine(self, P, k):
         D = self.parts(P); N = list(D); near = np.stack([D[n] for n in N]).argmin(0); on = {n: near == i for i, n in enumerate(N)}; k['on'] = on; n = k['n']; out = np.zeros(len(P), 'f4'); X = fold(P); z = P[..., 2]
-        s = on['skin']; belly = ease(-n[:, 1], .35, .7)*(np.abs(P[..., 0]) < .52)*(z > 1.32)*(z < 2.45)*s; c, _ = k['hide']; out += np.where(s, scaled(c, .027)*(1-belly), 0)+belly*(.026*np.abs(np.sin(z*np.pi/.135))**.6-.012); rg = on['rings']; ang = np.arctan2(P[..., 1]+.3, X[..., 0]-.7)+z*2.; out += np.where(rg, .012*np.sign(np.sin(ang*14)), 0)
-        c2, _ = k['snout']; h = on['head']; eye = length(X-np.array([.335, -.235, 3.245], 'f4')); lid = ease(.17-eye, 0, .03)*ease(eye-.09, 0, .02); lip = np.abs(z-(2.905 if True else 0)); out += np.where(h, scaled(c2, .020)*(1-lid)+.018*lid*np.sin((eye-.09)*np.pi/.028)-.014*(1-ease(lip, .0, .014))*(P[..., 1] < -.05)*(np.abs(n[:, 2]) < .8), 0)
+        s = on['skin']; belly = ease(-n[:, 1], .35, .7)*(np.abs(P[..., 0]) < .52)*(z > 1.32)*(z < 2.45)*s; c, _ = k['hide']; shin = ease(-n[:, 1], .30, .65)*(np.abs(X[..., 0]-.50) < .22)*(z > .44)*(z < 1.12)*s*(1-ease(np.abs(z-.755), .05, .07)*0); out += np.where(s, scaled(c, .021)*(1-belly)*(1-shin), 0)+shin*(.022*np.abs(np.sin(z*np.pi/.098))**.6-.010)+belly*(.026*np.abs(np.sin(z*np.pi/.135))**.6-.012); rg = on['rings']; ang = np.arctan2(P[..., 1]+.3, X[..., 0]-.7)+z*2.; out += np.where(rg, .012*np.sign(np.sin(ang*14)), 0)
+        c2, _ = k['snout']; h = on['head']; eye = length(X-np.array([.335, -.235, 3.245], 'f4')); lid = ease(.17-eye, 0, .03)*ease(eye-.09, 0, .02); lip = np.abs(z-(2.905 if True else 0)); under = h & (n[:, 2] < -.55); out += np.where(under, .022*np.abs(np.sin(P[..., 1]*np.pi/.088))**.6-.010-.012*(np.abs(P[..., 0]) < .012), 0); out += np.where(h & ~under, scaled(c2, .018)*(1-lid)+.018*lid*np.sin((eye-.09)*np.pi/.028)-.014*(1-ease(lip, .0, .014))*(P[..., 1] < -.05)*(np.abs(n[:, 2]) < .8), 0)
         e = on['eye']; ex = X-np.array([.41, -.255, 3.25], 'f4'); r = np.hypot(ex[..., 1], ex[..., 2]); out += np.where(e, -.022*(1-ease(r, .030, .040))+.006*(1-ease(np.abs(r-.055), 0, .010)), 0)
         cl = on['cloth']; w = np.where(z > 3.05, np.abs(X[..., 0])*1.+z*.6, z); out += np.where(cl, .022*np.sign(np.sin(w*np.pi*2/.115))*ease(np.abs(np.sin(w*np.pi*2/.115)), .0, .35), 0)
         co = on['collar']; rr = length(np.stack([P[..., 0], (P[..., 1]-.22)*1.3, P[..., 2]-2.75], -1)); ca = np.arctan2(P[..., 0], -(P[..., 1]-.22)); out += np.where(co, np.where(np.abs(rr*np.pi*2/.19 % (2*np.pi)-np.pi) < 1.7, .024*np.abs(np.sin(ca*13))**.6, -.014), 0)
@@ -102,8 +102,13 @@ class God:
         return out+cracks(P)+.0030*FINE(P)+.0014*FINE(P*3.1)
 
 
+def skin_(P):
+    """How wide a god's scales are: a hand on its back and thighs, a thumb on its fingers and toes."""
+    X = np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], -1); near = np.minimum(length(X-np.array([.42, -.82, 1.50], 'f4')), length(X-np.array([.50, -1.00, .34], 'f4'))); return np.clip(.040+.16*np.clip(near-.16, 0, 1), .040, .098)
+
+
 def god(pose):
-    g = God(pose); return cv.Piece(f'god_{pose}', g.solid, (-1.35, -1.50, 0), (1.35, 1.03, 4.02), tris=11000, most=.09, fine=g.fine, colour=lambda P, k: old(P, k, moss=.36), cells=dict(hide=lambda P: .125+.05*np.clip((2.4-P[:, 2])/2.4, 0, 1), snout=.090), grid=.0165, cell=(0, 0, 1., 1.))
+    g = God(pose); return cv.Piece(f'god_{pose}', g.solid, (-1.35, -1.50, 0), (1.35, 1.03, 4.02), tris=11000, most=.09, fine=g.fine, colour=lambda P, k: old(P, k, moss=.36), cells=dict(hide=skin_, snout=.078), grid=.0165, cell=(0, 0, 1., 1.))
 
 
 # ---- a feathered snake's head with its jaws open, a metre from neck to snout
@@ -135,7 +140,7 @@ class Head:
         if self.raw: raw = np.minimum(np.minimum(D['head'], D['eye']), D['ruff']) > .012
         k['raw'] = raw; k['on'] = near; X = fold(P); n = k['n']; c, _ = k['hide']; eye = length(X-np.array([.205, -.475, .648], 'f4')); lid = ease(.115-eye, 0, .02)*ease(eye-.050, 0, .012); mouth = (P[..., 2] > .20) & (P[..., 2] < .425) & (X[..., 0] < .20) & (P[..., 1] < -.30)
         out = np.where(near == 0, scaled(c, .0062)*(1-lid)*(~mouth)+.0065*lid*np.sin((eye-.05)*np.pi/.0165), 0); q = X[..., 1:]-np.array([-.482, .650], 'f4'); r = np.abs(q[..., 0]*1.5)*.6+np.abs(q[..., 1])*.35; out += np.where(near == 1, -.016*(1-ease(r, .010, .015)), 0)
-        a = np.arctan2(P[..., 2]-.46, X[..., 0]); v = (a/np.pi+.14)/.092; t = np.abs(v-np.rint(v)); rr = np.hypot(X[..., 0], P[..., 2]-.46); outer = rr > .37; barb = np.sin((rr+t*.35)*np.pi*2/.036); out += np.where(near == 2, -.008*(1-ease(t, .03, .075))+np.where(outer | True, .0032*np.sign(barb)*ease(np.abs(barb), 0, .4)*(t > .09), 0), 0)
+        a = np.arctan2(P[..., 2]-.46, X[..., 0]); v = (a/np.pi+.14)/.092; t = np.abs(v-np.rint(v)); rr = np.hypot(X[..., 0], P[..., 2]-.46); outer = rr > .37; barb = np.sin((rr-t*.10)*np.pi*2/.030); out += np.where(near == 2, -.012*(1-ease(.5-t, .03, .09))+.0075*(1-ease(t, .030, .060))+.0062*np.sign(barb)*ease(np.abs(barb), 0, .4)*(t > .07)*(t < .44), 0)
         out = np.where(near == 0, out+.0045*np.abs(np.sin((P[..., 1]+.1)*np.pi/.045))*(P[..., 2] < .20)*(~lid.astype(bool)), out)
         if self.raw:                                                 # the point's rows on what is not yet cut
             g = np.where(np.abs(n[:, 0]) > .6, P[..., 1]+P[..., 2]*.7, np.where(np.abs(n[:, 1]) > .6, P[..., 0]+P[..., 2]*.8, P[..., 0]*.8+P[..., 1])); g = g+.045*MID(P*1.4)+.020*BIG(P*3); h = np.sin(g*np.pi*2/.052); out = np.where(raw, .0030*np.minimum(h, .2)*ease(FINE(P*.30)+.55*MID(P*2.1), -.05, .55)+.0062*MID(P*2.6)+.0045*FINE(P*.6)-.004*(FINE(P*.8+4) > .75), out)

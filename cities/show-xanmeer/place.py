@@ -81,8 +81,15 @@ class Place:
         c, s = math.cos(yaw), math.sin(yaw)
         if getattr(m, 'berth', None): bx, by, bz, bl, bd = m.berth; extent = [bl, bd, 1.2]; at = (at[0]+c*bx-s*by, at[1]+s*bx+c*by, at[2]+bz)
         elif m is not None: P = np.concatenate([r[0].reshape(-1, 3) for q in m.parts.values() for r in q]); lo, hi = P.min(0), P.max(0); mid = (lo+hi)/2; extent = [*(hi-lo)[:2], getattr(m, 'top', hi[2])]; at = (at[0]+c*mid[0]-s*mid[1], at[1]+s*mid[0]+c*mid[1], at[2])
+        if m is not None and getattr(m, 'boards', None) and id == 'shelf-1' and extent[1] > .40: return self.two_rows(id, at, yaw, extent[0], m.boards)
         for i, z in enumerate(getattr(m, 'boards', ())[:-1]): self.reserves.append(dict(id=f'{id}-low{i}', role=role, position=[*np.round(at, 3).tolist(), round((yaw+math.pi) % math.tau, 4)], extent=np.round([*extent[:2], z], 3).tolist(), built=True))      # a row of goods for each board under the top one
         self.reserves.append(dict(id=id, role=role, position=[*np.round(at, 3).tolist(), round((yaw+math.pi) % math.tau, 4)], extent=np.round(extent, 3).tolist(), built=role == 'top'))
+
+    def two_rows(self, id, at, yaw, w, boards, tops=None):
+        """A deep shelf takes two rows of goods: the tall at the back (`id`), the small before them (`id`f), on every board."""
+        c, s = math.cos(yaw), math.sin(yaw); n = len(boards)
+        for i, z in enumerate(boards):
+            for q, y, d in (('', .095, .24), ('f', -.125, .18)): self.reserves.append(dict(id=(id if i == n-1 else f'{id}-low{i}')+q, role='top', position=[*np.round((at[0]-s*y, at[1]+c*y, at[2]), 3).tolist(), round((yaw+math.pi) % math.tau, 4)], extent=np.round([(tops or w) if i == n-1 else w, d, z], 3).tolist(), built=True))
 
     def zone(self, name, lo, hi, high=3.): self.zones.append(dict(zone=name, lo=[round(float(v), 3) for v in lo], hi=[*[round(float(v), 3) for v in hi[:2]], round(lo[2]+high, 3)], headroom=high))
 

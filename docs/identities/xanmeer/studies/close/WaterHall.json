@@ -7,13 +7,13 @@
   "drowned-temple-7.jpg"
  ],
  "renders_sha": [
-  "fd51ec1a1fbb376aa75a3f570ff67e9c72fdf9fdc1f57c03e360085d3de4ff46",
-  "225ebe3325c164bf338edae090f56b72b1676e85dc75114be0e8a90d9e5e4a01",
-  "ec069e571713a5a73721a785ba96e865123b135e27b29044016e5d9c265fd8fb"
+  "2fda9e84088a6f6f9d02375c3f5f820bfa670533378b685b3c1b11a02befa784",
+  "22ad6021a3cc067997d5396a0d7297d763cb3e8a11ad4ad898ddf2f36d28c5d8",
+  "514aa44d04c967968d049a3ca45c66a2088ba911354dc22e9399d7bb196d1c05"
  ],
  "whole": {
-  "says": "ours is a well made hall with snake piers, corbels and sun; short in roots, moss, broken and worn stone and a plain foreground coping and posts",
-  "score": 88
+  "says": "columns, vault, disc and pool wall are well made; short in roots, deep stocked niches and ledges, and the near kerb is plain boxes",
+  "score": 85
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     4.6
    ],
    "render": 1,
-   "there": "snake coiled on a square pier with fret capital, corbels, coursed wall",
-   "says": "study deeper in jointed broken stone round the snake; ours shaft is a plain smooth block",
-   "score": 90
+   "there": "snake-wound column with fret capital, frieze and coursed wall",
+   "says": "study has a carved capital and a fuller serpent head against deep masonry; ours has a thin small head and a plainer capital",
+   "score": 87
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.9
    ],
    "render": 1,
-   "there": "corbel beams, skylight shaft, end wall and sun top",
-   "says": "study has many stepped courses and a cut lining; ours fewer long green beams and a plain shaft with thin dark strands",
-   "score": 89
+   "there": "corbel vault, roof shaft with roots, framed disc wall",
+   "says": "study has finer, more numerous corbel steps; ours has fewer heavy beams, equal in wear",
+   "score": 90
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "corbel courses, capitals and snake heads",
-   "says": "close; study edges more chipped, ours capitals crisp and the beams smoother",
-   "score": 92
+   "there": "corbel courses and three snake-column capitals",
+   "says": "study's courses are chipped and the capitals carry them; ours capitals end in open air and the courses are even slabs",
+   "score": 84
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     4.8
    ],
    "render": 3,
-   "there": "pier with cobra, capital, frieze, ashlar",
-   "says": "ours carved capital and frieze good; cobra smoother, pier shaft plain",
-   "score": 91
+   "there": "snake column with fret capital, frieze, wall and door frame",
+   "says": "study's cobra is large with fangs and belly plates under a carved band; ours is a small smooth cobra on a plain shaft",
+   "score": 80
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.0
    ],
    "render": 1,
-   "there": "snake piers, sill, great urn, niche",
-   "says": "study richer in wet moss and roots over the ledge; ours ledge bare and clean",
-   "score": 86
+   "there": "snake columns, niche with pot, jar, kerb",
+   "says": "study has a mossy corbelled ledge with roots over it; ours has no roots and a plain slab kerb",
+   "score": 82
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     6.7
    ],
    "render": 1,
-   "there": "sun disc in framed bay, single stair, altar, niches",
-   "says": "disc and frame rich; ours kerbs and stair sides are plain slabs",
-   "score": 91
+   "there": "framed sun disc, altar, niches, jars, stair",
+   "says": "as rich in framing and fittings; the disc is flatter and plainer than the study's",
+   "score": 93
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7.0
    ],
    "render": 2,
-   "there": "snake piers, niches, hanging roots, ledge and doorway",
-   "says": "study has a great root trunk and mossy broken ledge; ours roots are thin cords, ledge blocks clean and even",
-   "score": 84
+   "there": "snake columns, frieze, niches, hanging root, pool wall with doorway",
+   "says": "study's great root grips the ledge and niches are deep with jars; ours has a thinner root and mostly empty niches",
+   "score": 86
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.6
    ],
    "render": 1,
-   "there": "snake pier, urn, ashlar, ledge",
-   "says": "study has a deep niche with pots, mossy corbelled ledge and root; ours a plain stretch of wall, no moss or root",
-   "score": 80
+   "there": "snake column on the kerb, shallow frame, ashlar, one jar",
+   "says": "study has a deep canted niche with pots, a ledge of jars and a root; ours a blank wall and one stand-in jar",
+   "score": 72
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     8.4
    ],
    "render": 2,
-   "there": "wall under the ledge with glyph doorways",
-   "says": "study has heavy roots and growth; ours flat painted streaks and two black strips",
-   "score": 80
+   "there": "pool wall with carved lintels, moss drapes, doorway",
+   "says": "study has roots trailing down the wall into the water; ours has carved bands but almost no roots",
+   "score": 84
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     9.4
    ],
    "render": 1,
-   "there": "stair running down into the pool",
-   "says": "stair good; ours steps crisp but unworn, no broken parapet",
-   "score": 90
+   "there": "straight stair running into the water between cheeks",
+   "says": "study's treads are worn and broken; ours are sharp even bars",
+   "score": 82
   },
   {
    "square": "C3",
@@ -166,24 +166,24 @@
     10.0
    ],
    "render": 1,
-   "there": "near kerb and pool edge",
-   "says": "study has a thick broken coping and worn steps; ours a thin flat square strip with stretched stone",
-   "score": 74
+   "there": "pool edge slabs, carved pool wall, water",
+   "says": "study has a worn stepped parapet; ours is a row of plain slabs with blurred moss",
+   "score": 70
   },
   {
    "square": "C4",
    "shows": "broad cracked flagstones with moss, a raised stone curb and large coursed wall blocks",
    "ours": [
-    6.0,
-    7.0,
-    10,
+    0,
+    5.5,
+    3.5,
     10
    ],
-   "render": 3,
-   "there": "near flags and curb",
-   "says": "flags are fair; ours curb is a flat thin bar and no cracked raised stones",
-   "score": 80
+   "render": 2,
+   "there": "flagged side aisle, sill kerb, wall jambs, rubble",
+   "says": "flags and cracks are as rich; the loose chips are plain boxes",
+   "score": 90
   }
  ],
- "whole_sha": "430021e43e649749106e01298d1d18117b6fcd3e7421398023e54ff2e55456d8"
+ "whole_sha": "327985c41e6351375c4599983b962252fe1f97fc2eb99275b2213f319a93a51a"
 }

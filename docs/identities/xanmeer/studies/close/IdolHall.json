@@ -8,14 +8,14 @@
   "idol-pit-8.jpg"
  ],
  "renders_sha": [
-  "44edddaf30290201b089387581836a0138b00b32dc572bae2b14aeb98243bd95",
-  "b8e9841dcec3c9a007895f205db6b20f51d70da08da74a497f60abcadd4aea41",
-  "a992ba9ee0c0b92be7ddc2b194e5556d29ce2226acbfcde61ae177d9bd3d20d1",
-  "3345ff8ea48d8a40f97565fbab2d887891538aa0e1ca879015b71be2fa38f311"
+  "d31ec743d565c299f4090b44c75e669017527a4771cf7201e287a212624eaede",
+  "76d14e10431fdb89eebd750a4cb865f41ef4ab83e0a4176aa25e788b37f7f3aa",
+  "ede14b6a371a65018e642445c98d79308fe5ec85c09f8c830bd546b93b720281",
+  "a5d45ac0938c06a6e98b63033b4aa71b073fd3b1be6873b4269de759a01852ac"
  ],
  "whole": {
-  "says": "great stepped roof, frieze, walls, carved heads and idol are near; study richer in crisp relief on the fallen frames, carved crown, hanging growth, grit and working kit; ours surfaces softer and paler-plain, causeway slabs alike",
-  "score": 87
+  "says": "Vault, frieze and walls are the study's equal and the serpent heads are well made; short in lived-in clutter, built-up heaps, dust and grit, crisp carving on the fallen slabs, and the idol is plainer.",
+  "score": 82
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.4
    ],
    "render": 1,
-   "there": "corbel courses, painted frieze, wall, flat root shapes",
-   "says": "equal courses and frieze; ours moss and pale edges, but flat black cut-out roots on the wall",
-   "score": 93
+   "there": "stepped corbels over painted frieze and coursed wall, mossed",
+   "says": "level: as deep, worn and painted; a few flat brown shapes under the frieze",
+   "score": 95
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     3.4
    ],
    "render": 1,
-   "there": "corbels, broken vault with hanging roots, idol crown and head",
-   "says": "study richer in hanging moss, broken opening edges and carved headdress; ours crown is blank stacked slabs, roots hair-thin, no moss hanging",
-   "score": 85
+   "there": "corbels, straw-like hanging roots, ceiling stones, idol crown",
+   "says": "study richer: broken vault with fallen-edge stones, trailing moss on the corbels, carved headdress; ours has blank crown slabs and pale straw roots",
+   "score": 84
   },
   {
    "square": "A3",
@@ -56,9 +56,9 @@
     3.2
    ],
    "render": 1,
-   "there": "corbels, hanging roots, idol crown, wall",
-   "says": "study has broken stones at the opening, moss fringes and a carved headdress; ours blank crown, thin roots, no hanging growth",
-   "score": 86
+   "there": "pale root strands, mossy corbels, idol head",
+   "says": "study richer: ragged broken opening, trailing growth off the corbel edges, knotted roots; ours roots are thin straws",
+   "score": 85
   },
   {
    "square": "A4",
@@ -70,9 +70,9 @@
     3.3
    ],
    "render": 1,
-   "there": "corbel courses over a painted frieze and wall blocks",
-   "says": "as rich: courses, frieze, wear and moss; ours corbels a little more alike",
-   "score": 95
+   "there": "corbel courses, frieze, wall blocks",
+   "says": "level: as well jointed and mossed, a little more repeated",
+   "score": 96
   },
   {
    "square": "B1",
@@ -84,9 +84,9 @@
     6.8
    ],
    "render": 1,
-   "there": "stacked square plates and a scaled head before a coursed wall",
-   "says": "study has crisp deep glyph bands and relief on the fallen frames; ours plates are soft, smeared and shallow",
-   "score": 80
+   "there": "head side plates and scaled head against the wall",
+   "says": "study richer: deep crisp glyph bands and relief on a fallen frame; ours is plain stacked plates with smeared key pattern",
+   "score": 74
   },
   {
    "square": "B2",
@@ -98,9 +98,9 @@
     6.4
    ],
    "render": 1,
-   "there": "scaled head, glyph frame, idol with bowl; no hoist in this crop",
-   "says": "ours head and frame are rich; idol crown plain, less crisp collar and headdress carving, fewer tools in the heap",
-   "score": 86
+   "there": "fallen head, glyph slab, seated idol with bowl",
+   "says": "study richer: hoist and tools on heaped heads, idol with banded headdress and carved collar; ours idol plainer and the heap thinner",
+   "score": 78
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     6.8
    ],
    "render": 1,
-   "there": "fallen coils, slabs, disc, scaled head, pot",
-   "says": "scaled head as rich; study frames have crisper glyph carving and a ladder and saw in use; ours slabs plain boxes, surfaces soft",
-   "score": 89
+   "there": "fallen statue limbs, carved slabs, second head",
+   "says": "study richer in ladder, saw, candles and heaped fullness; ours carving is as detailed but softer",
+   "score": 86
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     5.8
    ],
    "render": 1,
-   "there": "coursed wall, frieze, fallen glyph slab and scaled head",
-   "says": "wall, frieze and heap as rich as the study; some soft plates at the edge",
-   "score": 94
+   "there": "coursed wall, frieze, glyph slab, head and plates",
+   "says": "wall level; study's fallen slab is crisper carved, ours jumbled and soft",
+   "score": 88
   },
   {
    "square": "C1",
@@ -140,9 +140,9 @@
     6.2
    ],
    "render": 3,
-   "there": "stacked plates, painted glyph slabs, dragon head, sledge corner",
-   "says": "both densely carved; study slabs have deeper crisp relief, ours plates blurred and painted panels flatter",
-   "score": 86
+   "there": "stepped ear plates, painted relief slabs, fallen head",
+   "says": "study richer: deep cut glyphs; ours slabs are flat painted panels and blurred plates (crates not counted)",
+   "score": 84
   },
   {
    "square": "C2",
@@ -154,9 +154,9 @@
     10.0
    ],
    "render": 1,
-   "there": "pale feather collar, serpent jaw, mud with pebbles and blocks",
-   "says": "study has a deep shadowed hollow under the head, cracked floor, fine scales; ours a smooth mud sheet with alike pebbles and wood-like petals",
-   "score": 78
+   "there": "head's jaw over packed dirt, flat pale feather boards",
+   "says": "study richer: a dark hollow under the head full of broken stone and stores; ours bare dirt and blunt pale boards",
+   "score": 68
   },
   {
    "square": "C3",
@@ -168,9 +168,9 @@
     10.0
    ],
    "render": 1,
-   "there": "causeway of worn mossy slabs with floor flags",
-   "says": "study blocks have broken edges, cracks and drifts of grit; ours are alike smooth-faced bars with no grit",
-   "score": 80
+   "there": "stacked mossy slabs on cracked paving",
+   "says": "study richer: grit, dust, rubble and a saw on worn cracked steps; ours clean smooth slabs skewed into each other",
+   "score": 74
   },
   {
    "square": "C4",
@@ -182,10 +182,10 @@
     8.6
    ],
    "render": 3,
-   "there": "stone blocks lashed on a timber sledge over stick straw, rope, flags",
-   "says": "study has a carved stone, thick straw, sacking and a coiled rope; ours plain blocks, stiff stick lattice for straw and hoop-like ropes",
-   "score": 77
+   "there": "two blocks roped on a timber sledge, chips on paving",
+   "says": "study richer: carved load on straw and sacking; ours plain squared blocks and loose sticks for straw",
+   "score": 82
   }
  ],
- "whole_sha": "f630452050d59f45f3c300a9fee5dbeb70ef0ab84facdc1e6350263f330740c2"
+ "whole_sha": "e473a231a2dd2f011942f11486143b4e77aa759bb79d52aec8feb31d852bf3d2"
 }

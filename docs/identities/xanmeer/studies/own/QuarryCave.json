@@ -4,52 +4,54 @@
   "idol-pit-11.jpg"
  ],
  "renders_sha": [
-  "182edc01f5371367653b8901f7e40642357753052666b1f515e0604b9e8abf7d",
-  "23c003e41ae9ac727a9a6e61558f05c8f341d01aa76218dcfaa6116ab7ed95f3"
+  "992964ae50e7c247d6633e150a4eaddcf9566da222ffb23334bd6c914b7e1576",
+  "0d593f78b66d5507fcb617144faf68e568521f58b1f0f6809b96705dcea9cd9f"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 86,
-   "says": "pillar, shelves, beams and floor are as well made; the study has far more wares, hung food and rugs and rougher, darker-worn walls"
+   "score": 80,
+   "says": "pillar, shelves, ceiling strong; fewer wares, no hung food, bare floor and walls, block stacks odd"
   },
   {
    "render": 2,
-   "score": 86,
-   "says": "rich timber and pillar; long bare wall and floor at left and far end, fewer stocked niches and no hung food"
+   "score": 82,
+   "says": "deep and well worn; shelf side and pillar plain, less lived in than the study"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "plank ceiling, beams, curtain on a hung rail, pillar cap",
+   "shows": "plank ceiling, joists, curtain on a hung rail, pillar capital",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "pillar cap and ceiling beams",
+   "shows": "pillar capital and plank ceiling",
    "wrong": [],
-   "small": []
+   "small": [
+    "capital stones are soft and pillowy, one speckle all over"
+   ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "hanging lantern under the planks",
-   "wrong": [
-    "the lantern has a ring and no chain or hook: it hangs in mid-air below the ceiling (a pose fault, not its looks)"
-   ],
-   "small": []
+   "shows": "ceiling lantern on a hook, joists",
+   "wrong": [],
+   "small": [
+    "stand-in: lantern is a plain box frame"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "ceiling, beam end, wall",
+   "shows": "plank ceiling, joist end, pillar edge, tool rail",
    "wrong": [],
    "small": [
-    "black dash slits in the ceiling planks read as holes"
+    "thin black dashes on the ceiling planks read as slits"
    ]
   },
   {
@@ -62,159 +64,173 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "pillar, niche with a lamp, table, chair, jar",
+   "shows": "pillar, table and chair before a lit niche, tools above",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "three stone shelves with wares",
+   "shows": "three stone shelves on corbels with jars and wares",
    "wrong": [],
    "small": [
-    "bottom shelf sparse"
+    "stand-in: a large smooth orange ovoid"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "tool rail with coils, chisels and saw; bare wall",
+   "shows": "tool rail with coils and saw, stone jamb, table",
    "wrong": [],
    "small": [
-    "saw blade is flat and thin",
-    "wall under the rail is empty"
+    "saw blade is a flat brown cut-out"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "floor, curtain foot, pillar base, pebbles",
+   "shows": "floor flags, curtain foot on a plinth, chips",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "pillar base and woven mats",
+   "shows": "pillar foot, reed mats, flags",
    "wrong": [],
    "small": [
-    "mats are flat with hard edges"
+    "mats are thick stiff slabs with sharp edges"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "floor, mat, basket",
-   "wrong": [],
+   "shows": "reed mat, flags, block stack on two chocks",
+   "wrong": [
+    "two stacks of identical plain square blocks stand on sticks in the middle of the floor and read as toy bricks"
+   ],
    "small": [
-    "mat is flat with hard edges"
+    "mats are thick stiff slabs"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "basket, sacks, table leg, pillar base",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A1",
-   "shows": "plank ceiling and rough wall",
+   "shows": "basket, sacks under a table, pillar foot",
    "wrong": [],
    "small": [
-    "black dash slits in the planks"
+    "sack ends are flat discs"
    ]
   },
   {
    "render": 2,
-   "square": "A2",
-   "shows": "pillar capital and ceiling",
+   "square": "A1",
+   "shows": "plank ceiling, joists, rough rock wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
-   "square": "A3",
-   "shows": "beamed ceiling and lantern",
+   "square": "A2",
+   "shows": "pillar capital close",
    "wrong": [],
    "small": [
-    "stand-in: lantern hook does not visibly reach the ceiling"
+    "pillar faces have a mirrored chevron seam down the corner, stone reads as clay"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "joisted ceiling, lantern, far capital",
+   "wrong": [],
+   "small": [
+    "joists show butted repeat segments"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "beams and hung coils by the right wall",
+   "shows": "joists, rope coils on the wall",
    "wrong": [],
    "small": [
-    "hung coils are very large with a hard striped texture"
+    "stand-in: rope coils are big striped rings"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "tool rail with coil, chisels, saw",
+   "shows": "tool rail on rock wall, sack and basket below",
    "wrong": [],
-   "small": []
+   "small": [
+    "hanging tool hafts are plain square sticks with no heads",
+    "stand-in: tied sack is a smooth cream form"
+   ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "pillar shaft, baskets, chest, candle",
+   "shows": "pillar shaft, chest, cloths on a rail",
    "wrong": [],
    "small": [
-    "pillar faces are smooth and plain"
+    "pillar shaft is one speckle with a mirrored corner seam"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "second pillar, curtain, bed, niche lamp",
+   "shows": "second pillar, curtain, bed alcove, lit niche",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: bedding is flat slabs"
+   ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "stone shelves seen end on, table, wares",
+   "shows": "shelf ends with jars and a turtle, long blade on the wall",
    "wrong": [
-    "a long dark blade with a bright white edge hangs on the right wall like a flat strip of card, cut off from any rail at its foot"
+    "a long flat dark strip with a white edge stands on the wall by the shelves and reads as card"
    ],
-   "small": []
+   "small": [
+    "shelf slabs are plain smooth bars"
+   ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "floor with loose stones, basket",
+   "shows": "loose blocks and chips on the floor, sack, basket",
    "wrong": [],
    "small": [
-    "loose stones are faceted lumps"
+    "fallen pieces are neat little bricks"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "pillar base and a plank table",
-   "wrong": [],
-   "small": [
-    "stone base is rounded like cushions"
-   ]
+   "shows": "pillar foot with work table against it",
+   "wrong": [
+    "the table end is pushed into the pillar"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "plank work table with a rusty saw and a frame",
+   "shows": "plank work table with tool on it, flags",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: the saw on the table is a flat rust patch, reads as a stain"
+   ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "shelf undersides, mat basket, bale",
-   "wrong": [],
+   "shows": "lowest shelf, thin wire frame with greens, mat and cushion below",
+   "wrong": [
+    "a thin square wire frame stands under the shelf with greens stuck to it and reads as a broken piece"
+   ],
    "small": []
   }
  ],
- "enough": "Two eyes from opposite corners show all the walls, both pillars, the ceiling, the floor, the shelves, tables, tool rails and beds."
+ "enough": "Two eyes from opposite ends show every wall, the pillars, the ceiling, the shelves and the beds."
 }

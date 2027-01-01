@@ -78,7 +78,7 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
     for part in sh.get_parts(whole):
         part = sh.orient_polygons(part); q = np.array(part.exterior.coords)[:-1]; I = [np.array(r.coords)[:-1] for r in part.interiors]; m.poly('XanFlag', [(*p, 0) for p in q], None, .95, [[(*p, 0) for p in r] for r in I]); m.poly('XanInner', [(*p, -thick) for p in q][::-1], None, .62, [[(*p, -thick) for p in r[::-1]] for r in I])
     for o, rough in H:
-        for i in range(len(o)): p, q = o[i], o[(i+1) % len(o)]; m.quad('XanRock' if rough else SLAB, (*p, 0), (*q, 0), (*q, -thick), (*p, -thick), None, .6)
+        for i in range(len(o)): p, q = o[i], o[(i+1) % len(o)]; m.quad('XanRock' if rough else 'XanInner', (*p, 0), (*q, 0), (*q, -thick), (*p, -thick), [(t_/2.2, v_/2.2) for t_, v_ in ((0, 0), (np.hypot(*(q-p)), 0), (np.hypot(*(q-p)), -thick), (0, -thick))], .8)
     xs, ys = sorted({0, w, *[float(np.clip(v, 0, w)) for o, _ in H for v in (o[:, 0].min(), o[:, 0].max())]}), sorted({0, d, *[float(np.clip(v, 0, d)) for o, _ in H for v in (o[:, 1].min(), o[:, 1].max())]})
     for x0, x1 in zip(xs, xs[1:]):
         for y0, y1 in zip(ys, ys[1:]):
@@ -87,19 +87,31 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
         for i in range(4): A = i*math.pi/2; e = (hole/2+.16); v = np.array([math.cos(A), math.sin(A)])*e; block(m, (*(c+v), -.05), (.30, hole+(.62 if i % 2 == 0 else .02), .14), rot(A), .02, 'd', R=R)       # the raised rim
     if state == 'hung':                                        # by two bronze straps on the edge it was hinged to, and a chain that caught it
         from lite import craft
-        for s in (-1, 1): block(m, (w/2+hole/2-.02, d/2+s*hole*.30, -thick-.42), (.26, .07, thick+.52), None, .012, '', 'XanMetal', .30, R); craft.chain(m, craft.sag((w/2-hole/2-.255, d/2+s*hole*.42, -thick-.20), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014)
+        for s in (-1, 1): craft.chain(m, craft.sag((w/2-hole/2-.255, d/2+s*hole*.42, -thick-.20), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014)
         for s in (-1, 1):                                       # what bears it: a chain at each strap, from a ring under the floor to a ring in the slab's face
             for g in (-1, 1): X = w/2+hole/2-.12+g*.19; craft.chain(m, [(X, d/2+s*hole*.30, -thick+.02), (X, d/2+s*hole*.30+.01, -thick-.55)], look.BRONZE, 'bar', .17, .026); block(m, (X, d/2+s*hole*.30, -thick-.62), (.07, .15, .15), None, .012, '', 'XanMetal', .5, R); block(m, (X, d/2+s*hole*.30, -thick-.05), (.16, .16, .05), None, .010, '', 'XanMetal', .5, R)
     if state == 'hung':
         for s in (-1, 1): block(m, (w/2-hole/2-.245, d/2+s*hole*.42, -thick-.27), (.03, .16, .15), None, .008, '', 'XanMetal', .42, R)      # the plate on the beam that the chain is made fast to
         for s in (-1, 1):
             block(m, (w/2+hole/2-.265, d/2+s*hole*.40, -thick-hole+.17), (.07, .17, .17), None, .010, '', 'XanMetal', .42, R)      # and its fellow on the slab
-            for z in (-.38, -.24): block(m, (w/2+hole/2-.18, d/2+s*hole*.30, -thick+z), (.05, .045, .045), None, .012, '', 'XanMetal', .75, R)      # the pins through each strap
         A = rot(0, .10); o = np.array((w/2+hole/2-.12, d/2, -thick-hole+.1)); e = hole-.1; block(m, o, (.24, e, e), A, .05, '', R=R, rough=.14); x0, y0, x1, y1 = look.PANEL['keeper']
         for g, back in ((-1, 0), (1, 1)): q = [o+A @ np.array((g*.128, s*e*.36, e*(.10 if t == 0 else .90))) for s, t in ((1, 0), (-1, 0), (-1, 1), (1, 1))]; uv = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; m.quad('XanRelief', *(q if not back else [q[1], q[0], q[3], q[2]]), uv, .95)      # a guardian cut on both faces
     if state != 'none':
-        for g in (-1, 1): block(m, (w/2+g*(hole/2+.42), d/2, -thick-.25), (.34, d, .27), None, .035, 'uk', R=R, tone=.8, rough=.06)      # the beams that carry the floor, one each side of the trap
+        for g in (-1, 1): block(m, (w/2+g*(hole/2+.42), d/2, -thick-.25), (.34, d, .27), None, .035, 'uk', R=R, tone=.8, rough=.06)
+        for y_ in (d*.13, d/2-hole/2-.30, d/2+hole/2+.30, d*.87):        # and the smaller ones that lie across between them and the walls
+            for x0_, x1_ in ((0 if not stair or stair[0] > .1 else stair[2], w/2-hole/2-.59), (w/2+hole/2+.59, w if not stair or stair[2] < w-.1 else stair[0])): block(m, ((x0_+x1_)/2, y_, -thick-.20), (x1_-x0_, .22, .21), None, .025, 'ulr', R=R, tone=.78, rough=.05)      # the beams that carry the floor, one each side of the trap
     return m
 
 
-PIECES = {f.__name__: f for f in (vault, gable, passage, shaft_floor)}
+def architrave(L=12., w=.72, h=.60, seed=1):
+    """The great beam over a row of piers: long stones, joint over pier, with a moulding under and over and a course of signs cut along both faces. From the origin along x, its foot z 0, its middle y 0."""
+    from stones import cuts, weather
+    m = Mesh(); R = random.Random(f'arch{L}{seed}'); q = cuts(R, L, 2.4); v0, v1, tall = look.BAND['glyph']; b = h-.28; k = tall/b/4; o = R.random()
+    for s, e in zip(q, q[1:]): block(m, ((s+e)/2, 0, .10), (e-s-.006, w-.10, h-.20), None, .03, 'du', R=R, rough=.10, tone=.92)
+    for z, t, o_ in ((0, .11, 0), (h-.11, .11, .06)):
+        for s, e in zip(q, q[1:]): block(m, ((s+e)/2, 0, z), (e-s-.010, w+o_, t), None, .028, '', R=R, rough=.12)
+    for g in (-1, 1): y = g*(w/2-.05+.006); P = [(0, y, .14), (L, y, .14), (L, y, .14+b), (0, y, .14+b)]; uv = [(o, v0), (o+L*k, v0), (o+L*k, v1), (o, v1)]; m.quad('XanTrim', *(P if g < 0 else [P[1], P[0], P[3], P[2]]), uv if g < 0 else uv, .92)
+    m.solid((L/2, 0, h/2), (L, w, h)); return weather(m, damp=.1, green=.15)
+
+
+PIECES = {f.__name__: f for f in (architrave, vault, gable, passage, shaft_floor)}

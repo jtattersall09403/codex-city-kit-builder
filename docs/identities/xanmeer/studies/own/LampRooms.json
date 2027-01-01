@@ -6,160 +6,165 @@
   "crocodile-light-8.jpg"
  ],
  "renders_sha": [
-  "479e8f032b7d1c856177a6926127b6b0264ef9075fc19c1368cbf0377b72cdae",
-  "42a699969b0164286eb4ca2fd64d1f97b99c4c1879049336e90a38c780811e6b",
-  "f87427cc5c742d218c977bba66db6b0a20097fa1c428a6c32739203615f83337",
-  "3e46e5ccb6021d07ebe35ca97350b777d47c7b3f0b15d9a1f8b830cc1c56731d"
+  "6942a42f125579f0bdd9f2c980b78eb3b56038b551d3da39c69c4a7a1cffff07",
+  "7cce63ab9ba777db5600af9529679e248936f9091ee39e1a9b491e93baeedc43",
+  "7fa443249197e9817ea8a790b8797ba3df84a9b3c24d92448942224ddd98d404",
+  "d82fb15122e7d0078c9cbc904f53c2514fdfca9289e56411fe9c8c6fe655d935"
  ],
  "levels": [
   {
    "render": 1,
    "score": 80,
-   "says": "masonry, frieze, net and sacks are sound; the study is far fuller (wares, casks, maps, hangings, bedding, coils) and its floor and hearth more worn and finer"
+   "says": "stone, frieze and niche near the study; emptier, thinner hoist and shaft lining, jumble at the brazier and shaft"
   },
   {
    "render": 2,
-   "score": 76,
-   "says": "good frieze and hoist, but the floor edges and benches are bare and the niches nearly empty; the study stocks every wall"
+   "score": 72,
+   "says": "plain flat ceiling, smooth shaft lining, bare bench side, card cloths"
   },
   {
    "render": 3,
-   "score": 75,
-   "says": "stair, jars and carved slab are rich; half the floor is bare or heaped with box rubble and the study has far more goods"
+   "score": 74,
+   "says": "good wall and jars; boxy rubble, bare floor, floating weights, thin stair"
   },
   {
    "render": 4,
-   "score": 79,
-   "says": "carved slab, stair and jars hold up; the ceiling is a large plain slab and there is little on the walls"
+   "score": 76,
+   "says": "rich ceiling and slab carving; little lived-in, weights hang on nothing, thin stair"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "frieze corner and ceiling with a ragged dark opening",
+   "shows": "ceiling slabs, glyph frieze, corner, black opening top left",
    "wrong": [],
    "small": [
-    "opening in ceiling is a flat black cut-out"
+    "the opening in the ceiling is a flat black patch"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "beam, slung net of cargo, hanging lantern before the niche",
-   "wrong": [],
+   "shows": "beam, netted load, hanging lantern, frieze",
+   "wrong": [
+    "the lantern hangs under the net on no chain or hook"
+   ],
    "small": [
-    "stand-in: lantern shows no cord or hook here (net hides the top)"
+    "stand-in: lantern is a plain yellow box frame"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "beam end lashed with rope, ceiling, glyph frieze",
+   "shows": "hoist beam lashed with rope, netted load, frieze corner",
    "wrong": [],
-   "small": []
+   "small": [
+    "the beam end stops short with nothing visibly carrying it"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "painted glyph frieze and block wall",
-   "wrong": [],
-   "small": [
-    "fine grid lines cross the painted frieze"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B1",
-   "shows": "stepped side of the stair and dark wall",
+   "shows": "painted glyph frieze and big wall blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "B2",
-   "shows": "wall niche, table with wares, two stools, barrel",
+   "square": "B1",
+   "shows": "side of a stone stair against the back wall",
    "wrong": [],
    "small": [
-    "niche almost empty behind the table"
+    "steps are bare square slabs"
    ]
   },
   {
    "render": 1,
+   "square": "B2",
+   "shows": "carved niche, table of wares, stool, mat, barrel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
    "square": "B3",
-   "shows": "peg board, rope, barrels, bales, sacks, stone bench",
+   "shows": "barrels, bales, sacks, wall bench, peg board and coil",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "fire bowl alight against the wall",
+   "shows": "blank ashlar wall over the fire bowl",
+   "wrong": [],
+   "small": [
+    "long stretch of bare wall"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "floor flags meeting the wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "C1",
-   "shows": "floor corner and a floor mat",
-   "wrong": [
-    "the floor mat reads as a flat sheet of wire mesh: no thickness, reed bundles or frayed edge"
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
    "square": "C2",
-   "shows": "mat and the shaft kerb, with parts showing below",
+   "shows": "shaft curb and mouth with odd pieces at its left corner",
    "wrong": [
-    "dark boards, a bar and a post jut at the kerb of the shaft and read as loose parts hanging in the opening"
+    "a brown panel, a dark bar, a white stick and a small block stick out at the shaft mouth, carried by nothing, and read as broken parts",
+    "shaft lining is one smooth pale sheet, no courses or joints, unlike every other wall"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "shaft kerb, ladder head, sacks",
-   "wrong": [],
+   "shows": "shaft curb, sacks, chain below",
+   "wrong": [
+    "shaft lining is one smooth pale sheet, no courses or joints, unlike every other wall"
+   ],
    "small": [
-    "ladder head stands free of the kerb"
+    "sack necks are flat stuck-on fans"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "fire bowl on its stone stand",
+   "shows": "fire bowl on a carved pedestal beside the bench end",
    "wrong": [
-    "the bowl sits on a thin skewed slab over plain loose-looking blocks; the stand reads as stacked offcuts with gaps"
+    "the bench end and loose slabs run into the bowl and pedestal, a jumble of passing-through stone"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "painted eye frieze, ceiling slabs, niche head",
-   "wrong": [],
-   "small": [
-    "open dark slit between ceiling slabs"
-   ]
+   "shows": "painted frieze and ceiling slabs",
+   "wrong": [
+    "ceiling is huge flat smooth panels with dotted moss and ruled joints, reads as painted board"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "ceiling slabs, frieze, hoist leg",
-   "wrong": [],
-   "small": [
-    "open dark slit between ceiling slabs"
-   ]
+   "shows": "frieze, niche lintel, hoist leg, flat ceiling",
+   "wrong": [
+    "ceiling is flat smooth panels, no depth or stone edge"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "hoist head with pulley and ropes under a beam",
-   "wrong": [],
-   "small": [
-    "pulley block is a bundle of square sticks, no wheel readable"
-   ]
+   "shows": "hoist head: poles, pulley block, ropes",
+   "wrong": [
+    "the pulley block is a clump of little sticks with no wheel or lashing that reads"
+   ],
+   "small": []
   },
   {
    "render": 2,
@@ -178,88 +183,94 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "niche, fire bowl, patterned jars",
+   "shows": "niche, patterned jars, sack jar, hoist leg",
    "wrong": [],
-   "small": [
-    "niche holds only a cup and a slab"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "hoist legs and ropes, crates of grain, niche, bench end",
+   "shows": "hoist legs and ropes, crates of grain, bench end",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "block wall over a long stone bench",
+   "shows": "bare wall over an empty stone bench",
+   "wrong": [],
+   "small": [
+    "the long bench and wall carry nothing at all"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "chest and floor flags",
+   "wrong": [],
+   "small": [
+    "stand-in: chest handle is a thin bent strip"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "shaft with hung cloths seen below, hoist leg foot",
    "wrong": [
-    "the bench is a row of bare rounded pillow-like blocks with nothing on it: reads as soft cushions, empty"
+    "cloths below are stiff flat rectangles like coloured card",
+    "shaft lining is one smooth pale sheet, no courses or joints, unlike every other wall"
    ],
    "small": []
   },
   {
    "render": 2,
-   "square": "C1",
-   "shows": "floor flags and a chest",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "C2",
-   "shows": "hoist leg foot and shaft kerb, room below",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
    "square": "C3",
-   "shows": "shaft, rope with net, cloths below, hoist leg",
-   "wrong": [],
-   "small": []
+   "shows": "shaft mouth, rope and net, cloths below",
+   "wrong": [
+    "cloths below are stiff flat rectangles like coloured card"
+   ],
+   "small": [
+    "curb slab corners are plain square bars"
+   ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "floor against the stone bench blocks",
+   "shows": "floor, round moulding at the bench foot",
    "wrong": [],
    "small": [
-    "bench blocks smooth and alike"
+    "moulding is a plain smooth pipe"
    ]
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "frieze and ledge under the upper floor",
+   "shows": "frieze, ashlar, underside of the floor edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "chain from a wall bracket, ladder, stair head",
+   "shows": "chain to the hanging slab, stair head",
    "wrong": [],
-   "small": [
-    "chain runs through or behind the ladder"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "hanging carved slab and a lantern on a beam",
-   "wrong": [],
+   "shows": "carved hanging slab, brown weight blocks, lantern",
+   "wrong": [
+    "brown square blocks beside the slab hang on no rope or chain and read as floating boxes"
+   ],
    "small": [
-    "stand-in: lantern ring only just touches the beam",
-    "slab hangers end in the opening with no rope readable"
+    "stand-in: lantern is a plain box frame"
    ]
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "ceiling and stepped frieze",
+   "shows": "ceiling flags and stepped frieze",
    "wrong": [],
    "small": []
   },
@@ -268,157 +279,162 @@
    "square": "B1",
    "shows": "stone stair up the wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "treads are thin bare plates, no wear"
+   ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "stair, rope ladder, jars behind",
+   "shows": "wall under the stair, jars behind",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "three great patterned jars, mat, fire bowl",
+   "shows": "big patterned jars, fire bowl, mat",
+   "wrong": [],
+   "small": [
+    "jar handles are faceted hoops",
+    "a dark slot and green post behind the jars under the slab read as a gap"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "niche with bottle and pots, barrel of fruit",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
-   "square": "B4",
-   "shows": "niche with a flask and two pots, barrels of fruit and grain",
-   "wrong": [],
-   "small": [
-    "niche sparse"
-   ]
-  },
-  {
-   "render": 3,
    "square": "C1",
-   "shows": "floor flags at the stair foot",
+   "shows": "stair foot and floor flags",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "pile of fallen blocks by the ladder foot",
+   "shows": "fallen blocks and chips on the floor",
    "wrong": [
-    "fallen stones are clean smooth boxes passing through each other, a placed stack in mid-floor, not a break: no fracture faces"
+    "fallen stones are plain faceted boxes with razor edges and flat faces; one slab is a thin wedge"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "second pile of blocks, pebbles, wet floor",
+   "shows": "rubble pile",
    "wrong": [
-    "same box rubble: identical bevelled bricks intersecting, in the middle of the walking floor"
+    "fallen stones are plain faceted boxes, chips are little identical tiles"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "floor, barrel and woven bales",
+   "shows": "floor, barrel, bales",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "underside of the ceiling slab",
+   "shows": "dark ceiling flags and a beam",
    "wrong": [],
    "small": [
-    "large bare surface"
+    "beam is a smooth square bar"
    ]
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "ceiling slabs and the opening above",
-   "wrong": [],
-   "small": [
-    "flat slab edges cut straight"
-   ]
-  },
-  {
-   "render": 4,
-   "square": "A3",
-   "shows": "ceiling beam underside and shadow",
+   "shows": "ceiling, beam, the opening above",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
+   "square": "A3",
+   "shows": "ceiling flags and beam",
+   "wrong": [],
+   "small": [
+    "beam is a smooth square bar"
+   ]
+  },
+  {
+   "render": 4,
    "square": "A4",
-   "shows": "wide ceiling underside",
-   "wrong": [
-    "the ceiling is one flat slab with evenly ruled ripple lines and moss decals: no joints, reads as stretched texture"
-   ],
+   "shows": "ceiling flags",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "frieze and ledge under the upper floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "B2",
-   "shows": "chain, ladder, carved slab edge",
+   "shows": "frieze under the floor edge, a flat plate above",
    "wrong": [],
    "small": [
-    "chain passes through or behind the ladder"
+    "a flat thin plate sits under the ceiling edge"
    ]
   },
   {
    "render": 4,
-   "square": "B3",
-   "shows": "carved slab and hanging lantern",
+   "square": "B2",
+   "shows": "chain, stair head, slab edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
+   "square": "B3",
+   "shows": "hanging slab, weight blocks, lantern",
+   "wrong": [
+    "brown square blocks at the slab hang on nothing"
+   ],
+   "small": [
+    "stand-in: lantern is a plain box frame"
+   ]
+  },
+  {
+   "render": 4,
    "square": "B4",
-   "shows": "ceiling edge, frieze, niche lintel",
+   "shows": "ceiling, frieze, niche lintel",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "stair treads on the wall",
+   "shows": "stair against the wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "treads are thin bare plates"
+   ]
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "stair, ladder, wall",
+   "shows": "wall under the stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "three patterned jars and fire bowl",
+   "shows": "patterned jars and fire bowl",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "niche with flask and two small pots",
+   "shows": "niche with bottle and two pots, fire bowl",
    "wrong": [],
-   "small": [
-    "niche sparse"
-   ]
+   "small": []
   }
  ],
- "enough": "Four eyes over the upper room, the hoist room and the two views of the lower room show all four walls, the floors, the ceilings, the stair, the shaft and every thing with a shape of its own."
+ "enough": "Four eyes show the upper room from both ends and the lower room with its stair, hoisted slab and ceiling."
 }

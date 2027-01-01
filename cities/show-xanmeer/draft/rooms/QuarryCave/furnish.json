@@ -50,8 +50,8 @@
    "why": "the three of them eat here",
    "must": true,
    "pose": [
-    2.616,
-    5.285,
+    2.612,
+    5.286,
     0.0,
     0.0
    ],
@@ -67,8 +67,8 @@
    },
    "why": "his",
    "pose": [
-    1.762,
-    5.285,
+    1.758,
+    5.286,
     0.0,
     4.7124
    ],
@@ -111,7 +111,7 @@
    "pose": [
     4.572,
     3.511,
-    2.048,
+    2.071,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
@@ -371,10 +371,10 @@
    },
    "why": "wedges of dry wood",
    "pose": [
-    5.777,
-    5.614,
+    5.188,
+    5.584,
     0.0,
-    0.0
+    0.1686
    ],
    "form": "King of the Murkmire.esp:08EADD"
   },
@@ -415,8 +415,8 @@
    },
    "why": "pulled up to the bench when a tool is mended",
    "pose": [
-    8.124,
-    5.598,
+    5.784,
+    5.592,
     0.0,
     3.1416
    ],
@@ -458,6 +458,70 @@
     4.7124
    ],
    "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "shelf-1f-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1f"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "cups before the bottles",
+   "items": [
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0",
+    "Dwarfsphere.esp:501865",
+    "Skyrim.esm:0B9BDC",
+    "King of the Murkmire.esp:0B7A9B",
+    "ArgonianLakeHouse.esl:00000B"
+   ]
+  },
+  {
+   "id": "shelf-1-low1f-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low1f"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "the children's things",
+   "items": [
+    "HearthFires.esm:00C1DE",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0",
+    "ArgonianLakeHouse.esl:00000B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "Skyrim.esm:0B9BDC",
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:0F2014"
+   ]
+  },
+  {
+   "id": "shelf-1-low0f-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low0f"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "eggs, garlic and fruit",
+   "items": [
+    "Skyrim.esm:023D77",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:064B2E",
+    "Skyrim.esm:064B42",
+    "Skyrim.esm:023D77",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:064B2E",
+    "Skyrim.esm:074A19",
+    "Skyrim.esm:064B41"
+   ]
   }
  ],
  "left_free": [
@@ -489,8 +553,8 @@
  "table": "7f5db1dcb1d9",
  "fixed": {
   "ARGXanHungToolsD25F": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungToolsD9D3": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungTools8181": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungTools27C6": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungTools586B": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
   "ARGXanHungToolsC005": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
   "ARGXanHungToolsC309": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
  },
