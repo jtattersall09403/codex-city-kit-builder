@@ -129,7 +129,9 @@ def bench(P, l=2.0, w=.46, h=.42, seed=0, age=.15):
     """A seat for a row of people: three bundles of reed bound to a frame, worn hollow. Along x, its front to -y. Sit at z = h."""
     m = Mesh()
     for i, y in enumerate((-w/3, 0, w/3)):
-        cover.bundle(m, [V(-l/2, y, h-.10), V(0, y, h-.115), V(l/2, y, h-.10)], .105, P.fibre, tie=.46, sides=7, seed=seed+i, col=P.age(age+.1*(i == 1)), rope=.012, brush=(True, True))
+        cover.bundle(m, [V(-l/2, y, h-.10), V(0, y, h-.115), V(l/2, y, h-.10)], .105, P.fibre, tie=.46, sides=10, seed=seed+i, col=P.age(age+.1*(i == 1)), rope=.012, row="reed")
+        from afloat import cut_end
+        for s in (-1, 1): cut_end(m, P, V(s*(l/2+.004), y, h-.10), V(s, 0, 0), .100, seed+i+s)
     for x in np.linspace(-l/2+.22, l/2-.22, max(2, round(l/1.1))):
         for s in (-1, 1):
             _pole(m, P, (x, s*(w/2-.05), 0), (x, s*(w/2-.07), h-.12), .038, seed+int(x*9))
@@ -689,7 +691,7 @@ def curtain(P, w=2.2, h=2.1, seed=0, row=None, open_=.35):
     a, b = V(-w/2, 0, h), V(w/2, 0, h)
     if row:
         from lived import DYES
-        drape.curtain(m, a, b, h-.05, P.weave, col=DYES[row][0], folds=4.6, deep=.060, open_=open_, seed=seed, rings=P.fibre, band=DYES[row][1])
+        drape.curtain(m, a, b, h-.05, P.weave, col=DYES[row][0], folds=2.7, deep=.105, open_=open_, seed=seed, rings=P.fibre, band=DYES[row][1])
     else:
         drape.curtain(m, a, b, h-.05, P.skin, col=(.36, .22, .13), folds=3.4, deep=.085, open_=open_, seed=seed, row="hide", rings=P.fibre, hem=False)
     return m

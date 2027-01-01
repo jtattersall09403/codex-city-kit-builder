@@ -555,17 +555,47 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.037,
-    1.273,
-    2.113
+    -1.459,
+    0.708,
+    2.105
    ],
-   "yaw": -2.64135,
+   "yaw": -2.13622,
    "scale": 1.0,
    "section": "reed-island/HomeRoom",
    "taken": true
   },
   {
    "id": "show-woven-floating/6118bba249e35c3b",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.138,
+    1.138,
+    2.099
+   ],
+   "yaw": -2.77538,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/82b3ecb12939f2cf",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.948,
+    1.391,
+    2.131
+   ],
+   "yaw": -2.31716,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/a00cc2ee20e739bc",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -580,7 +610,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/62c8aaf5d1d714f8",
+   "id": "show-woven-floating/8cb096f1064dc907",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.589,
+    0.093,
+    2.154
+   ],
+   "yaw": -3.12133,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/e8e6a11b9b661c7b",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -595,37 +640,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/7f7628dca9d895ab",
+   "id": "show-woven-floating/58862698e7e69f07",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.26,
-    0.975,
-    2.093
+    -1.037,
+    1.273,
+    2.113
    ],
-   "yaw": -2.44796,
+   "yaw": -2.64135,
    "scale": 1.0,
    "section": "reed-island/HomeRoom",
    "taken": true
   },
   {
-   "id": "show-woven-floating/e53d7a07fce618f1",
-   "mesh": "ARGWfHungFish3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -0.948,
-    1.391,
-    2.131
-   ],
-   "yaw": -2.31716,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/e8e6a11b9b661c7b",
+   "id": "show-woven-floating/801fe07be4397743",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -640,8 +670,23 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/58862698e7e69f07",
-   "mesh": "ARGWfHungFish3",
+   "id": "show-woven-floating/a0cd66a141032cfc",
+   "mesh": "ARGWfHungMeat2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.26,
+    0.975,
+    2.093
+   ],
+   "yaw": -0.87716,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/30ce5e7b039ffec1",
+   "mesh": "ARGWfHungMeat2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -649,52 +694,7 @@
     -0.098,
     2.141
    ],
-   "yaw": -3.07168,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/c58839ae7dd73c6f",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.459,
-    0.708,
-    2.105
-   ],
-   "yaw": -0.56542,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/c50baa6a0e18e10e",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.138,
-    1.138,
-    2.099
-   ],
-   "yaw": -1.20459,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/896ced62d74eb237",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.589,
-    0.093,
-    2.154
-   ],
-   "yaw": -1.55053,
+   "yaw": -1.50089,
    "scale": 1.0,
    "section": "reed-island/HomeRoom",
    "taken": true

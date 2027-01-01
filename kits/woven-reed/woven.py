@@ -674,7 +674,19 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
                 works.pole(m, a-unit(b-a)*.08, b+unit(b-a)*.08, .034, P.wood, sides=5, caps=(False, False), seed=seed+int(s*50), col=.50)
         for i in range(1, path.bays):                       # tied where they cross, at the height of an eye and over it
             for s in (.16, .29, .71, .84):
-                craft.wrap(m, Sp(i/path.bays, s), path.at(i/path.bays)[1], .17 if kind == "reed" else .16, .15, 3, P.fibre, .013)
+                if kind != "bone": craft.wrap(m, Sp(i/path.bays, s), path.at(i/path.bays)[1], .17 if kind == "reed" else .16, .15, 3, P.fibre, .013)
+    if skin == "hide" and kind == "bone":                   # withies the length of the roof, a span apart, which the hides are sewn to and the herbs hang from; each purlin bound to each rib
+        from fittings import _tie
+        from things import rod
+        g, (Sh, _) = np.random.default_rng(seed+77), path.skin(sec, -.035)
+        for s in np.r_[np.linspace(.20, .46, 8), np.linspace(.54, .80, 8)]:
+            for i in range(path.bays):
+                U_ = np.linspace(i/path.bays-.004, (i+1)/path.bays+.004, 5)
+                rod(m, P, [Sh(min(max(u, .004), .996), s+.0016*math.sin(u*40+s*90)) for u in U_], g.uniform(.013, .019), P.age(g.uniform(.3, .8))*g.uniform(.42, .72))
+        for i in range(1, path.bays):
+            f_ = path.at(i/path.bays)[1]
+            for s in (.16, .29, .42, .58, .71, .84):
+                _tie(m, P, Sp(i/path.bays, s)-out(i/path.bays, s)*.02, f_, .13, .13, 3, .015)
     for i in range(path.bays):                              # a low wall of matting behind the frame, where backs lean
         for s in (0, 1):
             u0, u1 = i/path.bays, (i+1)/path.bays
