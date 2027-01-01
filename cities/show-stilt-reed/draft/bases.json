@@ -711,10 +711,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdStair12.nif",
   "sig": "STAT",
   "obnd": [
-   -11,
+   -10,
    -49,
-   -16,
-   88,
+   -17,
+   101,
    49,
    151
   ]
@@ -3040,130 +3040,130 @@
   "sig": "STAT",
   "obnd": [
    870,
-   -1461,
+   -1450,
    13,
-   1533,
-   -651,
-   71
+   1538,
+   -719,
+   63
   ]
  },
  "ARGSrdY_SloughGrass1": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass1.nif",
   "sig": "STAT",
   "obnd": [
-   848,
+   850,
    -1450,
    7,
-   1524,
-   -719,
-   72
+   1264,
+   -723,
+   51
   ]
  },
  "ARGSrdY_SloughGrass2": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass2.nif",
   "sig": "STAT",
   "obnd": [
-   863,
-   -1449,
+   859,
+   -1434,
    10,
-   1504,
-   -667,
-   71
+   1338,
+   -668,
+   52
   ]
  },
  "ARGSrdY_SloughGrass3": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass3.nif",
   "sig": "STAT",
   "obnd": [
-   889,
-   -1459,
+   883,
+   -1427,
    15,
-   1509,
-   -657,
-   71
+   1400,
+   -659,
+   59
   ]
  },
  "ARGSrdY_SloughGrass4": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass4.nif",
   "sig": "STAT",
   "obnd": [
-   891,
-   -1441,
+   889,
+   -1445,
    16,
-   1540,
-   -659,
-   71
+   1396,
+   -838,
+   60
   ]
  },
  "ARGSrdY_SloughGrass5": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass5.nif",
   "sig": "STAT",
   "obnd": [
-   927,
-   -1452,
-   19,
-   1551,
-   -724,
-   72
+   957,
+   -1455,
+   22,
+   1543,
+   -828,
+   68
   ]
  },
  "ARGSrdY_SloughGrass6": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass6.nif",
   "sig": "STAT",
   "obnd": [
-   887,
-   -1464,
-   15,
+   952,
+   -1467,
+   22,
    1532,
-   -765,
-   71
+   -969,
+   67
   ]
  },
  "ARGSrdY_SloughGrass7": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass7.nif",
   "sig": "STAT",
   "obnd": [
-   866,
-   -1451,
-   11,
-   1564,
-   -746,
-   72
+   959,
+   -1445,
+   22,
+   1536,
+   -751,
+   67
   ]
  },
  "ARGSrdY_SloughGrass8": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass8.nif",
   "sig": "STAT",
   "obnd": [
-   861,
-   -1389,
-   10,
-   1554,
-   -685,
-   72
+   1050,
+   -1383,
+   26,
+   1531,
+   -874,
+   73
   ]
  },
  "ARGSrdY_SloughGrass9": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass9.nif",
   "sig": "STAT",
   "obnd": [
-   863,
-   -1433,
-   13,
-   1541,
-   -697,
-   73
+   913,
+   -1435,
+   19,
+   1537,
+   -735,
+   69
   ]
  },
  "ARGSrdY_SloughGrass10": {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass10.nif",
   "sig": "STAT",
   "obnd": [
-   857,
-   -1437,
-   10,
+   942,
+   -1442,
+   21,
    1539,
-   -653,
+   -678,
    71
   ]
  },
@@ -3171,12 +3171,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass11.nif",
   "sig": "STAT",
   "obnd": [
-   876,
-   -1454,
-   12,
-   1547,
-   -634,
-   71
+   878,
+   -1444,
+   13,
+   1479,
+   -661,
+   68
   ]
  },
  "ARGSrdY_SloughGrass12": {
@@ -3184,10 +3184,10 @@
   "sig": "STAT",
   "obnd": [
    866,
-   -1435,
+   -1400,
    10,
-   1555,
-   -646,
+   1455,
+   -669,
    68
   ]
  },
@@ -3195,11 +3195,347 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass13.nif",
   "sig": "STAT",
   "obnd": [
-   866,
-   -1450,
+   868,
+   -1405,
    11,
-   1536,
+   1540,
    -677,
+   62
+  ]
+ },
+ "ARGSrdY_SloughGrass14": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass14.nif",
+  "sig": "STAT",
+  "obnd": [
+   897,
+   -1426,
+   17,
+   1509,
+   -652,
+   70
+  ]
+ },
+ "ARGSrdY_SloughGrass15": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass15.nif",
+  "sig": "STAT",
+  "obnd": [
+   901,
+   -1396,
+   18,
+   1526,
+   -718,
+   69
+  ]
+ },
+ "ARGSrdY_SloughGrass16": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass16.nif",
+  "sig": "STAT",
+  "obnd": [
+   899,
+   -1342,
+   17,
+   1508,
+   -701,
+   71
+  ]
+ },
+ "ARGSrdY_SloughGrass17": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass17.nif",
+  "sig": "STAT",
+  "obnd": [
+   941,
+   -1382,
+   20,
+   1479,
+   -711,
+   69
+  ]
+ },
+ "ARGSrdY_SloughGrass18": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass18.nif",
+  "sig": "STAT",
+  "obnd": [
+   922,
+   -1334,
+   19,
+   1540,
+   -698,
+   73
+  ]
+ },
+ "ARGSrdY_SloughGrass19": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass19.nif",
+  "sig": "STAT",
+  "obnd": [
+   929,
+   -1282,
+   19,
+   1527,
+   -727,
+   69
+  ]
+ },
+ "ARGSrdY_SloughGrass20": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass20.nif",
+  "sig": "STAT",
+  "obnd": [
+   885,
+   -1429,
+   15,
+   1482,
+   -767,
+   70
+  ]
+ },
+ "ARGSrdY_SloughGrass21": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass21.nif",
+  "sig": "STAT",
+  "obnd": [
+   866,
+   -1306,
+   11,
+   1558,
+   -768,
+   73
+  ]
+ },
+ "ARGSrdY_SloughGrass22": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass22.nif",
+  "sig": "STAT",
+  "obnd": [
+   859,
+   -1324,
+   10,
+   1558,
+   -684,
+   66
+  ]
+ },
+ "ARGSrdY_SloughGrass23": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass23.nif",
+  "sig": "STAT",
+  "obnd": [
+   869,
+   -1367,
+   13,
+   1452,
+   -697,
+   67
+  ]
+ },
+ "ARGSrdY_SloughGrass24": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass24.nif",
+  "sig": "STAT",
+  "obnd": [
+   850,
+   -1418,
+   10,
+   1512,
+   -658,
+   66
+  ]
+ },
+ "ARGSrdY_SloughGrass25": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass25.nif",
+  "sig": "STAT",
+  "obnd": [
+   896,
+   -1426,
+   19,
+   1546,
+   -623,
+   71
+  ]
+ },
+ "ARGSrdY_SloughGrass26": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass26.nif",
+  "sig": "STAT",
+  "obnd": [
+   928,
+   -1432,
+   20,
+   1540,
+   -648,
+   65
+  ]
+ },
+ "ARGSrdY_SloughGrass27": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass27.nif",
+  "sig": "STAT",
+  "obnd": [
+   902,
+   -1446,
+   19,
+   1435,
+   -831,
+   64
+  ]
+ },
+ "ARGSrdY_SloughGrass28": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass28.nif",
+  "sig": "STAT",
+  "obnd": [
+   921,
+   -1456,
+   20,
+   1458,
+   -703,
+   67
+  ]
+ },
+ "ARGSrdY_SloughGrass29": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass29.nif",
+  "sig": "STAT",
+  "obnd": [
+   1034,
+   -1409,
+   25,
+   1506,
+   -727,
+   71
+  ]
+ },
+ "ARGSrdY_SloughGrass30": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass30.nif",
+  "sig": "STAT",
+  "obnd": [
+   1026,
+   -1454,
+   25,
+   1505,
+   -709,
+   70
+  ]
+ },
+ "ARGSrdY_SloughGrass31": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass31.nif",
+  "sig": "STAT",
+  "obnd": [
+   1021,
+   -1457,
+   24,
+   1511,
+   -732,
+   64
+  ]
+ },
+ "ARGSrdY_SloughGrass32": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass32.nif",
+  "sig": "STAT",
+  "obnd": [
+   1030,
+   -1442,
+   25,
+   1536,
+   -657,
+   68
+  ]
+ },
+ "ARGSrdY_SloughGrass33": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass33.nif",
+  "sig": "STAT",
+  "obnd": [
+   1044,
+   -1433,
+   25,
+   1557,
+   -888,
+   70
+  ]
+ },
+ "ARGSrdY_SloughGrass34": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass34.nif",
+  "sig": "STAT",
+  "obnd": [
+   1016,
+   -1420,
+   25,
+   1450,
+   -778,
+   69
+  ]
+ },
+ "ARGSrdY_SloughGrass35": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass35.nif",
+  "sig": "STAT",
+  "obnd": [
+   992,
+   -1440,
+   23,
+   1495,
+   -995,
+   71
+  ]
+ },
+ "ARGSrdY_SloughGrass36": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass36.nif",
+  "sig": "STAT",
+  "obnd": [
+   979,
+   -1388,
+   22,
+   1536,
+   -898,
+   70
+  ]
+ },
+ "ARGSrdY_SloughGrass37": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass37.nif",
+  "sig": "STAT",
+  "obnd": [
+   895,
+   -1276,
+   17,
+   1528,
+   -723,
+   73
+  ]
+ },
+ "ARGSrdY_SloughGrass38": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass38.nif",
+  "sig": "STAT",
+  "obnd": [
+   871,
+   -1272,
+   12,
+   1519,
+   -703,
+   70
+  ]
+ },
+ "ARGSrdY_SloughGrass39": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass39.nif",
+  "sig": "STAT",
+  "obnd": [
+   873,
+   -1447,
+   12,
+   1541,
+   -731,
+   70
+  ]
+ },
+ "ARGSrdY_SloughGrass40": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass40.nif",
+  "sig": "STAT",
+  "obnd": [
+   879,
+   -1435,
+   13,
+   1551,
+   -742,
+   63
+  ]
+ },
+ "ARGSrdY_SloughGrass41": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass41.nif",
+  "sig": "STAT",
+  "obnd": [
+   875,
+   -1444,
+   13,
+   1540,
+   -719,
    71
   ]
  },

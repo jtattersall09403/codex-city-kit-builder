@@ -4,6 +4,7 @@ Run paint.py, rooms.py and yards.py first; it says so when they have not been. F
 import hashlib
 import json
 import math
+import re
 import multiprocessing
 import sys
 import time
@@ -159,6 +160,20 @@ def records(sites, R):
     return refs
 
 
+SORTS = (("plant", re.compile(r"^(Y_)?(\w*Grass|Tuft|Weed|Rushes|Pads|Kelp|Moss|Growth|Duckweed|Tussock|Grasp)")),
+         ("ware", re.compile(r"^(Y_)?(Hung|Barrel|Jars|Camp(Cask|Bales|Mat|Seat)|Creel|Basket|Bales|Cases|Coil|Lamp|Ham|Traps?|TrapHung|Rack|Pot|Mask|Shield|Spears|Wash|Net(Low|W|Heap)|Float|Wood|Loft(Ham|Lamp)|Shed(Ham|Lamp)|(Roof|Quay|Watch)Lamp)")),
+         ("furniture", re.compile(r"^(Y_)?(Camp)?(Table|Seat|Stool|Bench)")))          # what stands about in a place, for docs/cost.md: the game loads and joins it by itself
+
+
+def sort_of(k, m, said):
+    """The kind of a model for the cost count: as its row says, or what its name says it is where it keeps to that kind's limit."""
+    if said in cost.KINDS:
+        return said
+    for kind, names in SORTS:
+        if names.match(k) and m.count <= cost.LIMITS[kind]["triangles"] and len(m.parts) <= cost.LIMITS[kind]["sheets"]:
+            return kind
+
+
 def main(argv):
     t = time.time()
     missing = [k for k in rooms.ALL if not (D/"rooms"/k/"furnish.json").exists()]+[k for k in yards.ALL if not (D/"outdoors"/k/"furnish.json").exists()]
@@ -167,13 +182,14 @@ def main(argv):
     sites, R, made, meta, uses = gather()
     refs = records(sites, R)
     print(f"{len(refs)} placed out of doors, {len(made)} models, {sum(m.count for m in made.values()):,} triangles made, {time.time()-t:.0f} s")
+    meta = {k: sort_of(k, m, meta[k]) for k, m in made.items()}
     big = {k for k in made if meta[k] == "building"}
-    form = lambda k: {"big": k in big, **({"kind": meta[k]} if meta[k] in ("building", "room", "hall") else {})}
+    form = lambda k: {"big": k in big, **({"kind": meta[k]} if meta[k] else {})}
     cost.before_export([dict(path=Path(k), parts=m.merged(), **form(k)) for k, m in made.items()], LOOKS)          # said before the long part
     shaded(sites, R, made, uses)
     print(f"shaded, {time.time()-t:.0f} s")
     big = {k for k in made if meta[k] == "building"}
-    q = [dict(path=D/"Data"/"meshes"/"Argonia"/SUB/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big, **({"goods": False} if any(k.startswith("D"+n) for n in rooms.ALL) or k[:2] == "Y_" else {}), **({"kind": meta[k]} if meta[k] in ("room", "hall") else {})) for k, m in made.items()]
+    q = [dict(path=D/"Data"/"meshes"/"Argonia"/SUB/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big, **({"goods": False} if any(k.startswith("D"+n) for n in rooms.ALL) or k[:2] == "Y_" else {}), **({"kind": meta[k]} if meta[k] and meta[k] != "building" else {})) for k, m in made.items()]
     quick, seen = "--quick" in argv, D/"maps"/"written.json"          # --quick: only what has changed since, and no far cuts: for the loop of a scene, never for the hand-over
     sig = {r["path"].stem: hashlib.md5(b"".join(np.asarray(a, "f4").tobytes() for k in sorted(r["parts"]) for a in r["parts"][k])+repr((sorted(r["parts"]), len(r["boxes"]), len(r["hulls"]))).encode()).hexdigest() for r in q}
     had = json.loads(seen.read_text()) if quick and seen.exists() else {}

@@ -149,8 +149,8 @@ def spike(s, g):
         x, y = q.uniform(12.5, 21.8), q.uniform(-20.6, -9.5)
         if min(math.hypot(x-(a[0]+(b[0]-a[0])*t), y-(a[1]+(b[1]-a[1])*t)) for w in ways for a, b in zip(w, w[1:]) for t in np.linspace(0, 1, 9)) > .42:
             spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.13, .24)*(1.7 if x > 19.6 else 1.)) for _ in range(q.choice((1, 2, 3)))]
-    for i in range(14):
-        s.put(f"Y_SloughGrass{i}", lambda i=i: slough.tufts(g, spots[i::14], i, 38, (.15, .30, .11)), (0, 0, 0), 0, f"grass in the mud {i}")
+    for i in range(42):          # a plant's model keeps to a plant's count
+        s.put(f"Y_SloughGrass{i}", lambda i=i: slough.tufts(g, spots[i::42], i, 38, (.15, .30, .11)), (0, 0, 0), 0, f"grass in the mud {i}")
     def boulder():
         m = Mesh()
         with weave.seen(True):
@@ -184,7 +184,7 @@ def steps(s, g):
     legs = lambda name, pts, z, **k: s.put(name, lambda: frame.piles(pts, g, COAST, 0., top=z-.26, **k), (0, 0, 0), 0, f"legs {name}")
     # a second rank of the town behind: open lofts on higher legs, reached over a bridge
     s.put("Y_BridgeN", lambda: frame.ropewalk(6.3, 1.1, .5, COAST, seed=3), (-8.9, 8.35, ZR), 1.02, "the bridge to the net loft")
-    s.put("Y_LoftDeck", lambda: frame.deck(6.0, 6.0, who=COAST, edges="new", seed=12), (-4.2, 16.6, ZR), 0, "the net loft's floor")
+    s.put("Y_LoftDeck", lambda: frame.deck(6.0, 6.0, who=COAST, edges="new", gaps=[("e", 3.2, 4.8)], seed=12), (-4.2, 16.6, ZR), 0, "the net loft's floor")
     legs("Y_LoftLegs", [(x, y) for x in (-6.8, -4.2, -1.6) for y in (14.0, 16.6, 19.2)], ZR)
     s.put("Y_Loft", lambda: house.shelter(4.6, 4.6, 2.5, COAST, "flare", 7, 1.15), (-4.2, 16.7, ZR), 0, "the net loft, open to the wind", kind="building")
     s.put("Y_LoftNet", lambda: hang.netdrape(3.6, 3.2, .7, 6, 4), (-4.2, 16.7, ZR+2.45), 0, "nets hung in the loft")

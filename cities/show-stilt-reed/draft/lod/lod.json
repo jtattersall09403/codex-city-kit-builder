@@ -12,7 +12,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdDeckFront.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdDeckFront_lod_0.nif",
-  "triangles": 308
+  "triangles": 292
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdLegsEast.nif",
@@ -92,72 +92,202 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass0.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass0_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass1.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass1_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass2.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass2_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass3.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass3_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass4.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass4_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass5.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass5_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass6.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass6_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass7.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass7_lod_0.nif",
-  "triangles": 666
- },
- {
-  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass8.nif",
-  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass8_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass9.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass9_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass10.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass10_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass11.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass11_lod_0.nif",
-  "triangles": 666
+  "triangles": 238
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass12.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass12_lod_0.nif",
-  "triangles": 642
+  "triangles": 214
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass13.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass13_lod_0.nif",
-  "triangles": 642
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass14.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass14_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass15.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass15_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass16.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass16_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass17.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass17_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass18.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass18_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass19.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass19_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass20.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass20_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass21.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass21_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass22.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass22_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass23.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass23_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass24.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass24_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass25.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass25_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass26.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass26_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass27.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass27_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass28.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass28_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass29.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass29_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass30.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass30_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass31.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass31_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass32.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass32_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass33.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass33_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass34.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass34_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass36.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass36_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass37.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass37_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass38.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass38_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass39.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass39_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass40.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass40_lod_0.nif",
+  "triangles": 214
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_SloughGrass41.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_SloughGrass41_lod_0.nif",
+  "triangles": 214
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SloughLitter.nif",
