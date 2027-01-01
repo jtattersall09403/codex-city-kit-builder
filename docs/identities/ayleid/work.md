@@ -765,3 +765,7 @@ All 1,149 models, 119 distant versions and 62 maps accounted for. The export wal
 ### 02:10 UTC · The crest from the bank
 
 Published the first 1,330-file Gemin build and checked each downloaded hash. The lead has the source and export commits. Corrected the oblique projection using the broadest face of each triangle and tested that projected area never falls below 57 percent of the actual area at the texture's scale. Pulled back the crown, filled out the two sides, thickened plate edges and added collars, sockets and graduated sounding cups to the ringing stones. The 132 tests, measured tops, both walks and the four swims passed. Fresh blind review changed broken to basic. It still finds thin left ledges, repeating hollows and abrupt growth ends. Kept this reading in full with its predecessor. The free plants are placeholders.
+
+### 02:16 UTC · Third outside reading
+
+The revised bank drew 93 overall and 91.27 over eleven squares. This supersedes the earlier pass. A4 at 84 showed strips, C4 at 88 exposed clean areas between loose chips and C3 at 89 showed moss laps across the cords. Removed the cross strips, split the long pendants into short, narrow forks, anchored pebbles in the actual triangles of the slope and left exposed high faces dry. The clean checkout of b3662c20f passed both the model build and project suite. No change to the room.
