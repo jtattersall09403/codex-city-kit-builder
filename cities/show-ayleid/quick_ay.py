@@ -1,6 +1,6 @@
 """CPU review views only. python cities/show-ayleid/quick_ay.py theatre outside [from-the-stage ...]
 QUICK_OUT=/tmp/quick, SIZE=2560x1568, THREADS=2, AO=2, CLEAN=1 to omit planning trees as in look.py.
-DRESSED=1 adds the explorer room props. Run record.py and export_ay.py first.
+DRESSED=1 adds the explorer props indoors and outdoors. Run record.py and export_ay.py first.
 Requires g++, libembree4.so.4 and the workshop's Python environment.
 """
 import ctypes as ct
@@ -56,8 +56,8 @@ def ptr(a):
     return ct.c_void_p(a.ctypes.data) if a is not None else None
 
 
-def room_preview(scene):
-    """Use the explorer layout for the measured loose goods in a built room.
+def room_preview(scene,inside=True):
+    """Use the explorer layout for the measured loose goods in scene-local metres.
     Stand-ins are temporary draw calls, never written to the export.
     """
     import sys
@@ -68,8 +68,12 @@ def room_preview(scene):
     record=next(row for row in pack.load(here/"scenes.json")["scenes"] if row["id"]==scene)
     shop=pack.props.Shop(record.get("props") or pack.guess(city,record))
     out=Mesh()
-    for name in record["rooms"]:
-        folder=city.draft/"rooms"/name
+    from record import SPACES
+    # Both records use poses relative to the scene, before the exterior
+    # translation into the joint world. The kit furniture is in P already.
+    spaces=record["rooms"] if inside else [SPACES[scene][0]]
+    for name in spaces:
+        folder=city.draft/("rooms" if inside else "outdoors")/name
         room=pack.load(folder/"room.json")
         space=pack.Space(name)
         count=pack.furnish(city,shop,space,folder,room,np.eye(4),lambda p:p)
@@ -242,8 +246,8 @@ def main(scene,side="outside",*want):
     arrays = []
     extra={} if inside else look.land(scene,P)
     goods=None
-    if inside and os.getenv("DRESSED")=="1":
-        extra["props"],goods=room_preview(scene)
+    if os.getenv("DRESSED")=="1":
+        extra["props"],goods=room_preview(scene,inside)
     assemble(lib,P,extra,inside,hour,arrays,goods)
     print("assembled",round(time.monotonic()-start,1),"s",flush=True)
     pixels = np.empty((h,w,3),"u1")

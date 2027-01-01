@@ -801,3 +801,9 @@ Read all six sheets from the comparison. The intervening ledges improved. C1 sco
 ### 11:25 UTC · Six-scene build
 
 The fifth Gemin crossing is in the joint draft. Rechecked the reviewed ridge camera against the current list of large bases. No omissions. All seven door pairs match and every space passed the walker, including 10,184 exterior points. The hand lamp remains the only light source intended in the vaults. Keeping the entire set together so review can continue during changes to the next crossing.
+
+### 11:29 UTC · Review pin and the new visual check
+
+Downloaded the fifth Gemin build from export 73c080bd9 and checked 1,360 hashes. Posted the matching source a6ca9e507 to the lead. Merged main and read the new order. Matched the last study renders for every passed space to their hashes for a fresh independent visual review. Started by the turning rail and in the sculptor’s court. Drawing any missing main views as well.
+
+DRESSED used to show loose things only indoors. The full outdoor rows were already in the export. Extended the local drawing path to read the same scene-local poses. Counted 43 preview items across the six exteriors. Added close cameras for the rest and the sounding stones. Asked the lead how to distinguish a proxy silhouette from a real placement fault when keeping the new readings.
