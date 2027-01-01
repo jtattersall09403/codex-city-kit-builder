@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall at 94 after three readings. Rebuild the east trunk in ruins.py first, then address piers, roof and paving.
+**In hand** — WaterHall new branching trunk in ruins.py and temple.py. Next lower coil visibility and stone wear, then redraw.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

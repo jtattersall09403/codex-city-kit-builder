@@ -304,3 +304,57 @@ def parapet_damp(seed=1, **options):
     """An outside.parapet with lichen growing into the coping."""
     from outside import parapet
     return _lichen(parapet(seed=seed, **options), seed)
+
+
+def strangler(height=4.6, reach=2.74, lip=.46, width=.64, drop=1.8, seed=1):
+    """A root fan from wall to pool. Origin at the back of the coping,
+    floor level. Wall at +reach on x, coping projects towards -x."""
+    m = Mesh()
+    rng = np.random.default_rng(seed)
+    def strand(path, r, end, index, sides):
+        path = _soft_bend(path)
+        path = np.vstack([path[:-1:2], path[-1]])
+        grown.root(m, path, r, end, look.BARK, col=(.94, .9, .81),
+                   moss=.46, seed=seed*73+index, flare=.25, sides=sides)
+    # Intertwined strands all enter the roof. Some sink back into the wall,
+    # others separate around the foot and bury in cracks across the path.
+    for i in range(9):
+        angle = i*math.tau/9
+        knots = []
+        for t in np.linspace(0, 1, 10):
+            a = angle+t*2.6
+            x = reach-.29-.15*math.sin(t*7)+.21*math.cos(a)
+            y = .63+.16*math.sin(6*t+.2)+.24*math.sin(a)
+            knots.append((x, y, height*(1-t)+.32))
+        r = .195 if i % 3 == 0 else rng.uniform(.066, .125)
+        if i % 3 == 1:
+            side = (-1)**i
+            knots = knots[:4+i//3]
+            x, y, z = knots[-1]
+            knots += [(x-.08, y+.34*side, z-.34), (reach-.04, y+.67*side, z-.71),
+                      (reach+.14, y+.82*side, z-.99)]
+        else:
+            u = rng.uniform(-.92, .85)
+            knots += [(reach-.63, .61+u*.35, .125), (reach-1., .55+u*.67, .03),
+                      (reach*.42, .29+u*.92, -.072), (reach*.20, .12+u, -.12)]
+        strand(knots, r, .024, i, 9 if r > .15 else 6)
+    # The buried strands re-emerge on the other side of the path and
+    # fork across the sill. No high roots cross the walking surface.
+    for i in range(5):
+        y = (i-2)*.29
+        x = -width
+        r = rng.uniform(.046, .11)
+        path = [(.69, y+.25, -.17), (.37, y+.08, -.06), (.105, y, .06),
+                (.09, y-.08, lip-.085), (.025, y-.12, lip+.047),
+                (x*.53, y-.05, lip+.043), (x-.047, y+.13, lip+.05),
+                (x-.102, y+.17, lip*.48), (x-.09, y+.21, -.08),
+                (x*.45, y+.18, -.16), (-.013, y+.09, -.24),
+                (-.035, y-.03, -drop*.51), (.11, y+.18, -drop)]
+        strand(path, r, .012, 20+i, 6)
+        for j in range(2):
+            side = (-1)**j
+            u = rng.uniform(.14,.36)*side
+            tips = path[6:8]+[(x-.08, y+.2+u*.38, -.02), (x*.92, y+.21+u, -.21),
+                              (x*.45, y+.19+u, -.29), (.08, y+.17+u*1.4, -.54)]
+            strand(tips, r*.39, .003, 40+i*2+j, 4)
+    return m

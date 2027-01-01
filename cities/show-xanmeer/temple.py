@@ -125,16 +125,10 @@ def hall():
     P.put(halls.gable, (-W2, 12*U, FL+h), 0., **v); P.put(halls.gable, (W2, 0, FL+h), math.pi, **v)
     P.put(relics.sun_bay, (0, 12*U, FL+3.5), 0., r=1.75); P.put(relics.sun_disc, (0, 12*U-.02, FL+3.5), 0., r=1.75); P.put(relics.altar, (0, 11.1*U, FL), 0., w=2.2, as_='altar')
     for g in (-1, 1): P.put(fittings.firebowl, (g*2.15, .75, FL), 0.)
-    P.put(ruins.roots, (e, 7.6*U, DEEP), -math.pi/2, h=round(low-.02, 4), wide=2.2, trunk=False, over=.05, thick=1.1, bole=2.0, seed=6); P.put(ruins.roots, (W2, 8.95*U, FL), -math.pi/2, h=h, wide=2.0, thick=1.3, bole=2.6, trunk=False, seed=5)
+    P.put(ruins.roots, (e, 7.6*U, DEEP), -math.pi/2, h=round(low-.02, 4), wide=2.2, trunk=False, over=.05, thick=1.1, bole=2.0, seed=6)
     P.put(ruins.roots, (-e, 3.5*U, DEEP), math.pi/2, h=round(low-.02, 4), wide=2.6, trunk=False, over=.05, thick=1.1, bole=2.1, seed=4)
     for g, y, w_, q in ((-1, 2.55, 1.8, 13), (1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 14), (-1, 7.25, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), -g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=.82, bole=1.06, over=.34, seed=q)
-    # Cross the landing flush with the flags, then rise against the kerb.
-    P.put(ruins.trail, (e, 8.62*U, FL), path=((W2-e+.12, .67, 2.8),
-          (2.53, .58, 1.55), (2.39, .78, .47), (2.01, .84, .12),
-          (1.57, .73, -.08), (.93, .46, -.046), (.32, .27, .03),
-          (.09, .08, .30), (-.04, 0, .51), (-.39, -.025, .48),
-          (-.63, -.18, .45), (-.71, -.29, .24), (-.66, -.40, .04),
-          (-.49, -.45, -.22), (-.12, -.41, -.47), (.05, -.52, -.85)), r=.17, forks=2)
+    P.put(ruins.strangler, (e, 8.62*U, FL), height=h, reach=round(W2-e, 4), seed=5)
     import drowned
     for x, y, a, w_, d_, h_, c_, q in ((-e, 2*U, math.pi/2, 2.6, 1.7, .7, True, 1), (e, 9*U, -math.pi/2, 2.8, 1.8, .8, True, 2), (e, 2.9*U, -math.pi/2, 2.2, 1.2, .45, False, 3)): P.put(drowned.silt, (x+(0 if c_ is False else 0), y+(1.3 if a > 0 else -1.4)*(1 if c_ else 0), DEEP), a, w=w_, d=d_, h=h_, corner=c_, seed=q)
     P.door('hall-in', (0, .0, FL), math.pi, 'out to the top of the temple')
@@ -161,7 +155,7 @@ def hall():
         c_, s_ = math.cos(a), math.sin(a)
         for i_, (u_, h_) in enumerate(((-.30, .74), (.24, .56)) if q % 2 else ((.28, .78), (-.22, .60))): P.put(oil, (x+c_*u_-s_*(-.10*i_), y+s_*u_+c_*(-.10*i_), FL+.80), q+i_*1.7, h=h_, seed=q*2+i_)
     for g in (-1, 1):
-        for y_, width_, seed_ in ((3.5, .92, 4), (6.55, 1.86, 11)) if g < 0 else ((5.35, .78, 8), (8.62, 2.04, 6)):
+        for y_, width_, seed_ in ((3.5, .92, 4), (6.55, 1.86, 11)) if g < 0 else ((5.35, .78, 8),):
             P.put(ruins.coping_roots, (g*e, y_*U, FL), -g*math.pi/2, spread=width_, seed=seed_)
         for y_, l_, hi, q in ((2.3, 3.2, 1.5, 5), (4.6, 2.8, 1.2, 6), (6.9, 3.4, 1.6, 7)): P.put(ruins.moss_skin, (g*(e-.012), (y_*U if g < 0 else y_*U+l_), FL-.02), -g*math.pi/2, way=[(0, 0), (-.004, -hi/2), (0, -hi)], L=l_, ragged=True, much=.12, thick=.028, seed=q+10*(g > 0))
         for i in range(4): P.put(ruins.moss_skin, (g*(W2-.66)-.60, (2.7+1.86*i)*U-.64, FL+.30), 0., way=[(.16, .002), (.0, .002), (-.03, -.05), (-.02, -.29)], L=1.16, much=.15, thick=.04, seed=21+i+4*(g > 0)) if i < 2 else None
