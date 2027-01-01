@@ -37,8 +37,10 @@ def _skin(m, points, tone, upright=False):
 
 def _spill(m,g,base,out,size,drop):
     """A moss mat wraps the arris and divides into fine curling streamers."""
-    from stock import COVER
+    from stock import COVER, LEAF, FOLIAGE, leaf
+    from lite import climber
     from sheets.cliff import CELL, ROWS
+    look=climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF)
     up=np.array([0.,0.,1.])
     side=np.cross(up,out)
     v0,v1=ROWS["cells"]
@@ -56,13 +58,15 @@ def _spill(m,g,base,out,size,drop):
         x=(i-2+g.uniform(-.36,.36))*.16*size
         length=drop*(1.-abs(x)/size)*g.uniform(.42,1.27)
         drift=g.uniform(-.13,.13)+x*.41
-        width=min(.083,size*g.uniform(.13,.32))
+        # Keep narrow locks independent even at a short, crowded lip.
+        leafy = i in (1,3)
+        width=min(.068,.23*length,size*g.uniform(.14,.27))*(1. if leafy else .46)
         seq=np.array([0.,.125,.32,.55,.78,1.])[:,None]
         root0=crown+x*side
-        path=root0+out*(.082*np.sin(seq*2.37)+.047*np.sin(seq*6.1))
+        path=root0+out*(.066*np.sin(seq*2.37)+.014*np.sin(seq*6.1))
         path+=side*(drift*seq+.037*np.sin(9*seq+phase+i)*seq)
         path-=up*(length*seq)
-        path[0]-=.047*out
+        path[0]-=.033*out
         angle=phase+i+seq*3.33
         radius=width*np.array([.29,.94,.65,.49,.23,.018])[:,None]
         edge=radius*(side*(.74+.23*np.cos(angle))+out*.46*np.sin(angle))
@@ -72,13 +76,16 @@ def _spill(m,g,base,out,size,drop):
         uv=np.stack(np.broadcast_arrays((u+np.array([.034,.966]))/8,
                                          1.-v0-(v1-v0)*(.018+.96*seq)),2)
         c=g.uniform(.56,.96)*np.array([[.32,.33],[.74,.89],[.79,.72],[.93,.83],[.79,.93],[.6,.74]])
-        m.grid(COVER,p,uv,c)
+        if leafy:
+            a,b,d,e=climber._cell(look,"trails",i//2)
+            uv=np.stack(np.broadcast_arrays([a,d],b+(e-b)*seq),2)
+        m.grid(LEAF if leafy else COVER,p,uv,c)
         if i%2:
             k=g.integers(1,4)
             a=path[k]
-            d=side*width*.39
+            d=side*width*.23
             cliff.card(cover,a-d,a+d,(path[k+2]-a)*.89+side*drift*.52,
-                       "beard",bow=.041,col=.66,N=out)
+                       "moss",bow=.012,col=.66,N=out)
 
 
 def _veil(m,p,g,number,drop):
@@ -90,10 +97,18 @@ def _veil(m,p,g,number,drop):
                g.uniform(.34,.79)*drop)
 
 
+def _break_gloss(part, amount):
+    """Retain some of each facet's normal on a smoothly weathered surface."""
+    p,_,_,n=part
+    face=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+    face/=np.linalg.norm(face,axis=1,keepdims=True)
+    n+=amount*(face[:,None]-n)
+    n/=np.linalg.norm(n,axis=2,keepdims=True)
+
+
 def fold(sign,band,pits=False):
     """Splinters of a tipped-up seam, hooked back into the face at both ends."""
     import roots_ay as roots
-    from stock import FLOOD
     g=bays.rng(f"upright cleavage {sign} {band}")
     m=Mesh()
     anchors=[]
@@ -123,8 +138,10 @@ def fold(sign,band,pits=False):
         p=np.stack([sign*U,V,Z],2)
         grain=(.68+.18*np.cos(13*U+Z*1.21)+.086*np.sin(53*U+Z*7))
         colour=np.clip(grain+.38*d-.46*(t[:,None]<.11),.14,.89)*(.38+.19*np.cos(13*U+Z*2))
-        m.grid(FLOOD if j%3==0 else ORT,p,np.stack([U+.67*V,.67*Z],2)/3.2,
+        m.grid(ORT,p,np.stack([U+.67*V,.67*Z],2)/3.2,
                colour,smooth=True,back=sign>0)
+        # Leave the rain cuts legible across the long, rounded seam.
+        _break_gloss(m.parts[ORT][-1],.38)
         for i in (0,-1):
             m.poly(ORT,p[i,::sign if i==0 else -sign],col=.46)
         anchors.append(p[:,3])
@@ -150,6 +167,11 @@ def slab(sign=1, high=9.4):
         f = i/40.
         r = 1.+g.uniform(-.044,.044,n)+.032*np.sin(i*.9+7*x)
         a = (1.22-.167*h)+1.72*(1-.45*f**3)*(1+sign*x*r)
+        # Short return faces break the parallel walls inside the cleft.
+        inner=np.clip((-sign*x-.84)/.16,0.,1.)
+        if i%10==0:  # Keep the surveyed collision points fixed.
+            inner[::5]=0.
+        a+=inner*(.092*np.sin(8*y+1.3*h)+.055*np.cos(17*y-2.4*h))
         b = 1.88+(2.68-.9*f**2)*y*r+cut-.21*h/high
         z = h+.13*x+g.uniform(-.058,.058,n)-f**5*(.53*y+.46*sign*x)
         # Blunt the exposed crown. Pull its lip back into the upper bed.
@@ -161,6 +183,7 @@ def slab(sign=1, high=9.4):
         tones.append(shadow*np.clip(.88+cut+g.uniform(-.15,.25,n),.28,1.14))
     p = np.array(rings)
     _skin(m,p,np.array(tones),True)
+    _break_gloss(m.parts[ORT][0],.44)
     m.hull(p[::10,::5].reshape(-1,3))
     for i,j in [(38,12),(33,7),(23,16),(19,11),(12,5),(8,21)]:
         _veil(m,p[i,j:j+3][abs(p[i,j:j+3,0])>1.58],g,5,g.uniform(.6,2.25))
@@ -296,7 +319,7 @@ def roundstone(seed=1, width=.88, depth=.79, height=.14, seat=False):
             for j in range(7):
                 i = (root+round(g.normal(0,.22*j)))%n
                 tuft(i,g.integers(4,9),size*(1-.084*j),g.uniform(-1.4,1.4))
-        return m
+        return rock_grain(m)
     # Tufts follow the damp patches and curl back over the shoulder.
     c = bays.m_cover(m)
     for i in np.flatnonzero(wet>g.uniform(.05,.91,n)):
@@ -412,7 +435,7 @@ def shingle(soil, sign, centre=10., seed=9):
                 rings.append(np.stack((a+x*q,b+aspect*y*q,h+r*z+slope*x*q),axis=1))
             tone = np.array([.25,.38,.52,.67])[:,None,None]*g.uniform(.6,1.22)
             _skin(m,np.array(rings),tone*g.uniform(.8,1.1,(4,8,1))*(1.,.93,.79))
-    return m
+    return rock_grain(m)
 
 
 def waterside(P,soil):
@@ -568,6 +591,10 @@ def pocks(sign,band,anchors):
     a=np.linspace(0.,math.tau,15)
     for j,line in enumerate(anchors):
         for k in g.choice(np.arange(6,29),2,replace=False):
+            # A pit needs stone around its whole rim. Leave the narrow
+            # innermost splinter bare where it meets the open passage.
+            if band==0 and j==0:
+                continue
             at=line[k]
             h=g.uniform(.046,.156)
             r=g.uniform(.49,.91)*h
@@ -845,7 +872,10 @@ def outcrop(sign,foot=False):
         if j%3==0:
             roots._ivy(m,g,p[4,3],np.array([0.,1.,0.]),size*.37,size*1.22)
         if j%4==0:
-            roots._canopy(cover,g,p[4,2],size*.77)
+            # The bluff is a much larger boulder. Tuck the root ball
+            # into its shoulder so the first transparent leaflet clears it.
+            seat=.77*p[4,2]+.23*anchor if foot else p[4,2]
+            roots._canopy(cover,g,seat,size*(.44 if foot else .77))
     return rock_grain(m)
 
 

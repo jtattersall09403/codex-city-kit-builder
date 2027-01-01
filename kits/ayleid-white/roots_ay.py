@@ -623,8 +623,9 @@ def fall(seed=0,hand=1):
         reach = g.uniform(1.03,3.22)
         bias = (.59,.72,.13,-.98,-.47,-.36,.18)[i]
         girth = (.39,.16,.12,.21,.34,.11,.17)[i]
-        path = _curve([[.58,hand*y,4.16],[.35,hand*(y+.12),4.69],
-                       [-.15,hand*(y-.08),4.73],[-.36,hand*(y-.23),4.36],
+        path = _curve([[1.26,hand*(y+.37),4.38],[.81,hand*(y+.21),4.56],
+                       [.49,hand*(y+.12),4.79+.36*girth],
+                       [-.15,hand*(y-.08),4.78+.41*girth],[-.36,hand*(y-.23),4.36],
                        [-.26,hand*(y+side*.6),3.39+.28*side],[-.21,hand*(y+.42*bias),2.52+side*.54],
                        [-.22,hand*(y+bias*.71-side*.29),1.83],[-.21,hand*(y+bias),.87],
                        [-.31,hand*(y+bias),.31],[-.62,hand*(y+bias*.93),.012],
@@ -641,7 +642,10 @@ def fall(seed=0,hand=1):
         gap=np.minimum(abs(hand*path[:,1]+2.4),abs(hand*path[:,1]+5.4))
         projection=.33*np.exp(-(gap/.35)**2)
         path[:,0]-=cling*np.maximum(0.,path[:,0]-(.095-.47*girth-projection))
-        _root(cover,path,girth*(1-.97*t)**.81,9 if i in (0,4) else 6,phase,g.uniform(.73,1.07))
+        # Taper back to the paving and swell over the coping before descending.
+        radius=girth*(1-.97*np.clip((t-t[6])/(1-t[6]),0,1))**.81
+        radius[:6]=np.linspace(.021,girth,7)[:-1]
+        _root(cover,path,radius,9 if i in (0,4) else 6,phase,g.uniform(.73,1.07))
         # Each last fork grips a different paving seam before it disappears.
         shoulder = _heartwood(path)[23+i%4]
         y += bias

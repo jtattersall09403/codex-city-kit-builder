@@ -221,7 +221,24 @@ class Halls(Place):
                         side = next(q for q, v in SIDES.items() if v == (other[0]-tall[0], other[1]-tall[1]))
                         self.top(min(a, b), max(a, b), ex, ey, TURN[side], "top")
         self._piers()
+        self._seat_lamps()
         return self
+
+    def _seat_lamps(self):
+        """Only recessed bays need a long stem behind the lamp socket."""
+        import works_ay
+        depths = {"arch":.228, "niche":.445, "broken":.405}
+        for i,(key,x,y,z,a) in enumerate(self.refs):
+            if key != "AyWelkWall":
+                continue
+            for bx,by,bz,t,kind in self.bays:
+                if (x,y)!=(bx,by) or not bz<z<bz+H or math.cos(t-a)<.999 or kind not in depths:
+                    continue
+                name = key+kind.title()
+                if name not in Place.PIECES:
+                    Place.PIECES[name] = works_ay.lamp_wall(depths[kind])
+                self.refs[i] = (name,x,y,z,a)
+                break
 
     def bearing(self, *cells):
         """Swap only fractured slabs under specified furniture bays after layout."""

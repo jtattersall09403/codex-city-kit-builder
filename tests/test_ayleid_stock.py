@@ -1308,3 +1308,45 @@ def test_hanging_roots_taper_out_of_the_broken_bay(kit,seed,monkeypatch):
                 else:
                     assert path[0,2]>0 and path[-1,2]<0
         assert np.ptp(ends)>.4
+
+
+@pytest.mark.parametrize("seed",range(3))
+def test_cascade_bridges_the_seat_nosings(kit,seed):
+    import roots_ay as roots
+    _,works=kit
+    m=works.cascade(seed,rows=8,r0=9.1)
+    # Follow the heavy spine, excluding the small fingers bedded in the joints.
+    p=max((p for p,*_ in m.parts[roots.BARK]),key=len)
+    # Sample between rings as well as on them.
+    q=np.concatenate([p,.5*(p+np.roll(p,1,axis=1))]).reshape(-1,3)
+    r=np.linalg.norm(q[:,:2],axis=1)
+    for i in range(8):
+        lip=9.1+.8*i
+        nose=q[(r>lip-.035)&(r<lip+.14)]
+        assert len(nose) and nose[:,2].min()>(i+1)*.42-.035
+
+
+@pytest.mark.parametrize("seed,hand",[(0,1),(1,-1)])
+def test_wing_roots_taper_onto_paving(kit,seed,hand):
+    import roots_ay as roots
+    m=roots.fall(seed,hand)
+    # The exposed limbs turn down beyond the coping's outer arris.
+    for p,*_ in m.parts[roots.BARK]:
+        if p[...,2].max()<4.64:
+            continue
+        far=p[p[...,0]>.75]
+        assert len(far) and far[:,2].min()<4.45
+        assert p[...,2].max()>4.85
+
+
+@pytest.mark.parametrize("kind,depth", [("arch",.2),("niche",.42),("broken",.33)])
+def test_lamp_reaches_the_back_of_an_inset_bay(kit,kind,depth):
+    import halls
+    room=halls.Halls("Seat")
+    room.bays=[(0.,1.5,0.,np.pi,kind)]
+    room.put("AyWelkWall",kit[1].lamp_wall,0.,1.5,2.35,np.pi)
+    room._seat_lamps()
+    key=room.refs[0][0]
+    p=room.PIECES[key].merged()[kit[0].TRIM][0]
+    assert -.5<p[...,1].min()<-depth
+    assert p[...,1].max()>.04

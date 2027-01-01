@@ -30,13 +30,14 @@ def crystal(m, at, h=.34, r=.07, lean=(0, 0), sides=6, seed=0):
         m.tris(WELK, [R[-1][i], R[-1][j], tip], [(i*.17, .3), (i*.17+.15, .3), (i*.17+.07, .5)], 1.)
 
 
-def lamp_wall():
+def lamp_wall(depth=.024):
     """A bronze hand set into a turned white socket on the wall."""
     m = Mesh()
     # Turn about the wall normal. The rim bites into the wall and the
     # bronze boss receives the arm below its centreline.
     socket = Mesh()
-    spun(socket, (0,0,0), [(.176,-.024,"plain"),(.176,.019,"flutes"),
+    shank = [(.118,-depth,"plain"),(.118,-.045,"flutes"),(.15,-.024,"mould")] if depth>.024 else []
+    spun(socket, (0,0,0), shank+[(.176,-.024,"plain"),(.176,.019,"flutes"),
          (.164,.032,"mould"),(.135,.032,"plain"),(.125,.045,"mould"),
          (.075,.054,"plain"),(.068,.065,METAL),(.001,.065,METAL)], 16)
     turn = np.array([[1,0,0],[0,0,-1],[0,1,0]])
@@ -1703,28 +1704,32 @@ def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21):
         z = (i+1)*rise
         girth = thickness*(.19+.81*i/rows)
         if i==rows-1:
-            spine.append((r+deep,y+.13,z-.03))
+            # The narrow end enters the back joint before the wood swells.
+            spine.append((r+.91*deep,y+.31,z-.08))
+            spine.append((r+.54*deep,y+.19,z+1.16*girth))
         # Bridge several risers in one arc. The fingers grip a lower
         # tread, occasionally following the joint instead of crossing it.
-        spine.append((r+.11*deep,y,z+girth*g.uniform(.49,1.82)))
+        spine.append((r-.105*deep,y,z+.021+girth*g.uniform(.92,1.36)))
         if i:
             side = -1 if y>0 else 1
             reach = side*g.uniform(.63,1.24)
-            arm = _curve([spine[-1],(r-.19*deep,y+.32*reach,z+.47*girth),
-                          (r-.44*deep,y+.68*reach,z-.44*rise),
+            arm = _curve([spine[-1],(r-.36*deep,y+.32*reach,z+.51*girth),
+                          (r-.58*deep,y+.68*reach,z-.40*rise),
                           (r-.72*deep,y+.80*reach,z-.91*rise),
-                          (r-.94*deep,y+reach,z-1.13*rise)],13)
+                          (r-.84*deep,y+reach,z-1.28*rise)],13)
             _root(cover,arm,girth*np.linspace(.68,.079,len(arm)),5,i,.99)
             if i%2:
                 _canopy(cover,g,arm[5],g.uniform(.29,.48))
             if not i%2:
                 fork = _curve([arm[4],(r-.53*deep,y+.43*reach,z-.32*rise),
-                               (r-.96*deep,y+.24*reach,z-.94*rise),
-                               (r-1.19*deep,y+.31*reach,z-1.38*rise)],9)
+                               (r-1.11*deep,y+.24*reach,z-.82*rise),
+                               (r-1.56*deep,y+.31*reach,z-2.19*rise)],9)
                 _root(cover,fork,girth*np.linspace(.27,.033,len(fork)),4,i+.42,.91)
-    spine.append((r0-.25*deep,y-.11,-.11))
+    spine.append((r0-.41*deep,y-.11,-.11))
     path = _curve(spine,round(6.5*rows))
-    _root(cover,path,thickness*np.linspace(1.,.15,len(path)),7,seed,1.04)
+    radius = thickness*np.linspace(1.,.15,len(path))
+    radius[:5] *= [.11,.26,.52,.76,.94]
+    _root(cover,path,radius,7,seed,1.04)
     return m
 
 
