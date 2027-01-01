@@ -15,3 +15,16 @@ Drawn by `tools/surfaces_proof.py` from the models themselves, read back from ea
 | ![hides](hide.jpg) | **New 45**, red clay's rack 22 |
 
 The pictures of the baskets, the hearths and the hide are from after the cures that reading asked for; its scores are from before them.
+
+After those cures a fourth reader ranked the library's hearth 55, hide 40 and joinery 55 first on their sheets, and the figured basket level with red clay's at the top. That reader had seen the earlier scores.
+
+## The trial, before and after
+
+Left before, right after, from the kits' own explorers. Each pair was read blind by a reader told neither which was older nor what had changed, against the scene's study. Whole, then the mean of its squares. Readers differ by ten points between themselves, so only the two figures of one reader compare.
+
+| Scene | Before | After |
+|---|---|---|
+| Root-canopy's hung house, ![hung house](trial-hung-family.jpg) | 73, 75.2 | **78, 77.8** |
+| Stilt-reed's weir house, ![weir house](trial-WeirHouse.jpg) | 78, 79.8 | **84, 85.2** |
+| Stilt-reed's weir, outside | 85, 88.7 | **86, 89.4** |
+| Stilt-reed's clay cellar (two different readers, so less sure) | 90 | **95, 94.1** |
