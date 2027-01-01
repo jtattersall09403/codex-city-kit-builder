@@ -1,5 +1,5 @@
 {
- "made_at": "110facd3671e1ab72611212e20fe6a2524d2677e",
+ "made_at": "f92cccd8cc775dbccacc7620614634d7b98fce1c",
  "files": {
   "LOD/meshes/Argonia/StiltReed/ARGSrdBayEndW_lod_0.nif": {
    "bytes": 44390,
@@ -136,10 +136,6 @@
   "LOD/meshes/Argonia/StiltReed/ARGSrdOnePost_lod_0.nif": {
    "bytes": 39519,
    "sha256": "40f13e40bd88e1e7197f81d5481d8969f7c7c0d9b10fc2bfe5c452cbe85d1f98"
-  },
-  "LOD/meshes/Argonia/StiltReed/ARGSrdQuayStair_lod_0.nif": {
-   "bytes": 11084,
-   "sha256": "e2daccfe2c44a37d3ee7b52048d5722c70a0a1d2c0cf7d1cdbe44dff45ad5233"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdRib1E_lod_0.nif": {
    "bytes": 8470,
@@ -417,10 +413,6 @@
    "bytes": 22106,
    "sha256": "77746bd6f2aeeee0cc9121746aaede7874c8d51962dc4aace0801bcc4565af76"
   },
-  "LOD/meshes/Argonia/StiltReed/ARGSrdY_SloughGrass8_lod_0.nif": {
-   "bytes": 60626,
-   "sha256": "0d47392ee3e2c1f8a004b1613280674e5ccc4aa313269b982979a9cbde5dfc15"
-  },
   "LOD/meshes/Argonia/StiltReed/ARGSrdY_SloughGrass9_lod_0.nif": {
    "bytes": 22106,
    "sha256": "adb60ace16e32477d66a4473dd20ba70089935e6e2842b706799925aa50766c3"
@@ -471,11 +463,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdAwningRose.nif": {
    "bytes": 45703,
-   "sha256": "c8df6d0c3cec67795dade9c4b3f9901bb088d6ef59ac08eed29a93b7f189283c"
+   "sha256": "caba172daedb46aa026964ffda91f5a7aa9fc71b2770e9006297a4702810b4c4"
   },
   "meshes/Argonia/StiltReed/ARGSrdBaffle.nif": {
    "bytes": 51554,
-   "sha256": "8297e4a7c19923469a2c190683defc163f20d69ed13314bdeadf6237171605d2"
+   "sha256": "9eafaf4e795befd397ea16e89c0c6527cfaaacf41cb92ba6256d2dfcde648474"
   },
   "meshes/Argonia/StiltReed/ARGSrdBasket.nif": {
    "bytes": 40554,
@@ -483,19 +475,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdBayEnd.nif": {
    "bytes": 220445,
-   "sha256": "e47e8d6a4710fefb75fffd3a7743c44faf8595b96ad52d2b8f7be8ea8b3b760b"
+   "sha256": "124cdd267b3503cdb72901efd4fe9058d08d4691ba1ea902ee2fbcfbfd544636"
   },
   "meshes/Argonia/StiltReed/ARGSrdBayEndW.nif": {
    "bytes": 220446,
-   "sha256": "714eaeb59b984ee8c3030c81bde38512f3cd390a3c8bdea0d892fbddf4f7ad10"
+   "sha256": "fdf0a274100f4dc67f479c77e2c8980a4b45a81c38841f00c7c80e7ea3b2688a"
   },
   "meshes/Argonia/StiltReed/ARGSrdBayQ0.nif": {
    "bytes": 121912,
-   "sha256": "d8a4a56ed071e74dd08203a1d7cdf7627359376a3ad3450c11d439d19d2a1a6b"
+   "sha256": "ded47acb68e9f4c4b7adf244569ce5f04185383e00b698a6e39ab2c63c4440ab"
   },
   "meshes/Argonia/StiltReed/ARGSrdBayQ1.nif": {
    "bytes": 121912,
-   "sha256": "53545bb74b1c7559b35136451d6059d6fe931e68affc1743153a7b32bdcb7ae9"
+   "sha256": "9fb5e571102af886b9c017036329e2fd712d61e687d66d8d2da132adf2fcecfe"
   },
   "meshes/Argonia/StiltReed/ARGSrdBayW0.nif": {
    "bytes": 144584,
@@ -503,27 +495,27 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdBayW1.nif": {
    "bytes": 144584,
-   "sha256": "b92cc3a353890feb1387514ef8fc5ce73c3d3472845fbdbcb5e6c8f542da56ed"
+   "sha256": "dc0e04931a1809550d9292b0935dc69c3936a50edf9acdab23059de2b66deebf"
   },
   "meshes/Argonia/StiltReed/ARGSrdBenchFish.nif": {
    "bytes": 17506,
-   "sha256": "49741c0bc60d7bdddcc0a6b689de5f8bcef48187f15c784765acbf66f48b25d9"
+   "sha256": "37aa095778e5ebafbcf0b30f3082c6d597887816c3c3b9acab15e8ff70bc85da"
   },
   "meshes/Argonia/StiltReed/ARGSrdBenchFloor.nif": {
    "bytes": 10038,
-   "sha256": "70f25692f44daf37c89faeca388ca59b937e6d1814764a40e4090f6b5ded30fe"
+   "sha256": "2872f9d3dddea1f4d75aa4e42312d2cbcf3a668671f5e2a9995e429d71fa57ff"
   },
   "meshes/Argonia/StiltReed/ARGSrdBenchFloor2.nif": {
    "bytes": 4583,
-   "sha256": "ef5cb744c098f3ae5c4bd463939ff3cab63c8166078c13038561df4cfa367abf"
+   "sha256": "7c3e6a9de2d5e7fbd4cf4c4874b4356934d908bdcf74e873292698b5c2754d10"
   },
   "meshes/Argonia/StiltReed/ARGSrdBenchGlass.nif": {
    "bytes": 15723,
-   "sha256": "8787a4985c01406962f060c210679dc61b4c422d525497d7d60eccdca1d177ce"
+   "sha256": "317ad11394613c714dcfc6ae335b1995fb1899e9fc26945460cd8a2849ae0fb8"
   },
   "meshes/Argonia/StiltReed/ARGSrdBenchRubber.nif": {
    "bytes": 15351,
-   "sha256": "d38ac3692eadfbd71c7fbbe0abc6b5b1c2a099ba50fbe266d278dabab9663264"
+   "sha256": "cf332647e68e3b4e571364c4cf0c06f97af50f622597ead4b7c88acf81d7e4d4"
   },
   "meshes/Argonia/StiltReed/ARGSrdBollard.nif": {
    "bytes": 10339,
@@ -535,15 +527,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdBridgeCut.nif": {
    "bytes": 53118,
-   "sha256": "b36a924bd9f07087fb05fcc37862202d780ee9d3004e37659a043caa76b88545"
+   "sha256": "756082a98709a9a9734d03b40d3fa9d4a68b1137d83c90f686b65d4f19d71b50"
   },
   "meshes/Argonia/StiltReed/ARGSrdBridles.nif": {
    "bytes": 165089,
-   "sha256": "5027c8d662abf3ae7aa6c59136b56ade39a6e3ee5d3368389e4eca299c09e470"
+   "sha256": "47aec46247988ff9e816ba4c55c2a717fbf546bbff7d1105005dca2eed66272e"
   },
   "meshes/Argonia/StiltReed/ARGSrdBunkBurnt.nif": {
    "bytes": 57858,
-   "sha256": "bb2b672b228dfc75dac9fdd1d1e0de1edfc53cb9064380a7061f019bca771492"
+   "sha256": "ece41c36ab05c265a02948b6e32961d005af321e5fdccea4a3e60ca7061fce91"
   },
   "meshes/Argonia/StiltReed/ARGSrdBunkHall.nif": {
    "bytes": 156921,
@@ -555,7 +547,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdBunkShip.nif": {
    "bytes": 57857,
-   "sha256": "17acb07acff80c0762a0b82ab4cd74e5b5301fd0b28764c2e870b11741c1c813"
+   "sha256": "e97c8fd507e7bdef653fd91ea0e3700c225ebf407b066f0f531e32bce082b53c"
   },
   "meshes/Argonia/StiltReed/ARGSrdBurnt0.nif": {
    "bytes": 213741,
@@ -595,11 +587,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdCanoe.nif": {
    "bytes": 118325,
-   "sha256": "062e10ea9f519c25b6c8203a87299456881e8379b65ab6b0191f32836360d0c0"
+   "sha256": "210ef0905beb0e31b5709e282167b44b4d323760c2bdb8be840510606ad1e1e7"
   },
   "meshes/Argonia/StiltReed/ARGSrdCanoe2.nif": {
-   "bytes": 112754,
-   "sha256": "adf2495be7cef0df50b3f855826be17ed52ef7974ee5b991362da6780bcd3a54"
+   "bytes": 112786,
+   "sha256": "c815b7ae99013e23cd624221e57baed32812045bb0a09dc5d9ed3e551c3b1806"
   },
   "meshes/Argonia/StiltReed/ARGSrdCanoe3.nif": {
    "bytes": 114158,
@@ -607,15 +599,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdCanoeB.nif": {
    "bytes": 116434,
-   "sha256": "0ba222decd1a5d05054443ce348b0758dbe58257c4f84194236f18578a29b6a8"
+   "sha256": "616d1ad50a8a25c5d5878c847ff9d1cb09857c45c0253726fe949cb08360d40d"
   },
   "meshes/Argonia/StiltReed/ARGSrdCapstan.nif": {
    "bytes": 78121,
-   "sha256": "940ee9cf485b0f0797c3a760a924c34ba56e9573fbbe2f3f257ef5dfcb3dcfc8"
+   "sha256": "3094ab719bb01dfa4da510d6e850fa08bb4d6f59efb3f5c6833e50fefe8162fa"
   },
   "meshes/Argonia/StiltReed/ARGSrdCaseStep.nif": {
    "bytes": 25527,
-   "sha256": "509433177b5f73c85114565c1b95a3c47d24ed6c84e60754b692e7f0d0bb18b4"
+   "sha256": "5327d9e980c0d4345e588f7e32f79e0ef9e432ed9a82cd35d1effa2988b29a69"
   },
   "meshes/Argonia/StiltReed/ARGSrdCasing.nif": {
    "bytes": 406044,
@@ -623,15 +615,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdCellarLid.nif": {
    "bytes": 63161,
-   "sha256": "58eee94571cb4b7753b6eb6315548b551bc5bccd099278ae35226024e0b2bc09"
+   "sha256": "1a6d82f9db952465b68d350cbaaabd3f2f3d22f38f9593ae12eff446d98eb640"
   },
   "meshes/Argonia/StiltReed/ARGSrdChimes1.nif": {
    "bytes": 14024,
-   "sha256": "bd33d452fd4ab2ddc0a4b96ff813e0b2053f92cc8c671e94ff199e1f4c5509e1"
+   "sha256": "5287e86ac86e55d9fb3f48705f704713d80fb16183a3dea5e1990f6cc1bdc444"
   },
   "meshes/Argonia/StiltReed/ARGSrdChimes2.nif": {
    "bytes": 14024,
-   "sha256": "1dd387ee0194094733be21045dc29eba39cd8a424f5a6bc3dcedb59c4d5de3ee"
+   "sha256": "b29bc26b47dd49a82cddc82a1cfadb5b37b717e2b4162b98fc65e902bf6e743b"
   },
   "meshes/Argonia/StiltReed/ARGSrdCoalsHut.nif": {
    "bytes": 171043,
@@ -655,11 +647,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdColFallen.nif": {
    "bytes": 16037,
-   "sha256": "3cb1c83347beb2fed19016cf375b559ea5997555e05fdf56dcb4f215a05fc82a"
+   "sha256": "48e1d445b2ae51671eb5c376995123a584366bad4ac39708b687176104578a02"
   },
   "meshes/Argonia/StiltReed/ARGSrdColFallenH.nif": {
    "bytes": 16070,
-   "sha256": "eb4264dd86654c868d8f9dd669a02d59282d1092aeaf8e5366ad6ddc861bca93"
+   "sha256": "1630cdbccf1bdf76e745981d9acfa440376aa28bb558b081391a62b70c679440"
   },
   "meshes/Argonia/StiltReed/ARGSrdColH0.nif": {
    "bytes": 56703,
@@ -679,15 +671,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdCounterC.nif": {
    "bytes": 25777,
-   "sha256": "2a8309502550586242e03cba5322c374e4bcea7066fbd4806f651c13300e5eea"
+   "sha256": "682013db9fa769721bbe6e45630318011d9460c8891a75798b286e4e6c03d335"
   },
   "meshes/Argonia/StiltReed/ARGSrdCounterHall.nif": {
    "bytes": 29391,
-   "sha256": "fb8d17987f7569b793aa8f10c221f2892a6dc279cfe90ec0b422943100ecadf0"
+   "sha256": "ee9194f3078cb10b8abc93e54343fcf371be6710266e3d8a587eace0f5f30fe7"
   },
   "meshes/Argonia/StiltReed/ARGSrdCounterRose.nif": {
    "bytes": 23097,
-   "sha256": "70c4be5773ea87b040bf2c2441379fc40deda42828d0f31a474db8dd9be7350b"
+   "sha256": "2486dbd2d3d49492c3bf68ddcb80c1bd77a923d522ed242ca1912bd8f799eb11"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomApron.nif": {
    "bytes": 71884,
@@ -707,7 +699,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomChainCords.nif": {
    "bytes": 1270,
-   "sha256": "3a3aa5a80ac60fb572c97a838256dff5f282056ed6915f899341938d6e616f68"
+   "sha256": "6098ad5f5d6464bff9524beeaab7f4e2ec06d0f03d7c9621f9f650bbccf94912"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomChainE.nif": {
    "bytes": 65442,
@@ -715,7 +707,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomChainECords.nif": {
    "bytes": 1271,
-   "sha256": "b4e8b896d243b34ac70b8564fca5a70551a721191d3f83e4d86dfb0d5dec099f"
+   "sha256": "d5cf5996c78b61097d9a7429a54382f23f1a80e7751c8f8036f80ab8ddf116e0"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomChainL.nif": {
    "bytes": 71922,
@@ -723,7 +715,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomChainLCords.nif": {
    "bytes": 1271,
-   "sha256": "8e689443ef4d485fa9451a347fe91f215c8ae8951d747c6481448a763506b498"
+   "sha256": "fbdcbe8671679e0fe8243db47dc0a667536936739afe963be70761f0efcbfdd2"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomChainR.nif": {
    "bytes": 117282,
@@ -731,19 +723,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomChainRCords.nif": {
    "bytes": 1271,
-   "sha256": "a647f5722bb3c44d1da3d7e70db88c76fcca183219ae79b7215cc689b1fd9d99"
+   "sha256": "b2c95611c0e891cf3376e003f535b48d84afc9abf8c9349ba8164a1298cd171d"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomHerbs.nif": {
    "bytes": 1817,
-   "sha256": "445d3fd6def8793443f2e4679e5be8fbf00c678ac2e82e835230f03fef84ff6e"
+   "sha256": "f746480450da996a128d54aef1e43600d70ead48bd781d44149b3370ffc1c2b2"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomHerbsCords.nif": {
    "bytes": 1270,
-   "sha256": "f8b407f7f40e5d18455993dbef3937a2760c28813f75bdb48f1ce145e37bdd9d"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDBurntRoomMat.nif": {
-   "bytes": 29479,
-   "sha256": "4a5971255a272e5a83d24c3fa7bf0f3c329541c978ac6b8c489ec94a4eeacf53"
+   "sha256": "57c67cb7076012abfb47ad6540a010b3d1be28b74ad653b76fd7e367912d8f57"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomOre.nif": {
    "bytes": 9770,
@@ -751,11 +739,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomShelfS.nif": {
    "bytes": 9162,
-   "sha256": "4f8493a7ca36f2d45052c2914e89d776a9bda37fb1a5443728319b99d3ae8cbf"
+   "sha256": "1b109e7b0a5f8b26efe481e88e02e6c32d7316bd0a75bf897062acd73e68abda"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomShrine.nif": {
    "bytes": 12245,
-   "sha256": "b420716f3ec67cac3360d5cdc18a23644a5abab9b8d5fc8ec3a733635b711383"
+   "sha256": "1bef5cdf247486b93b22cc51f343fa69383b63cd93c0d3909aebe6c2c2a19590"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomSticks.nif": {
    "bytes": 44177,
@@ -763,7 +751,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomTools.nif": {
    "bytes": 18419,
-   "sha256": "9426a781cd513d1f9e937ae2131739f6188350f2a3e866c7987ad1e7362ea515"
+   "sha256": "4fc749313762303a106cca825013a20509faf5d687f445ff909ddd1fec039923"
   },
   "meshes/Argonia/StiltReed/ARGSrdDBurntRoomTub.nif": {
    "bytes": 38274,
@@ -771,11 +759,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDClayCellarBroken.nif": {
    "bytes": 29958,
-   "sha256": "76ac027e1e403dd701d5e825ed54e5167f6e8244d2d15d006715e97466c296ee"
+   "sha256": "da113d022446c3dee36fa4e9ca949c1216f1c72f977053f15aed24e1ef97e66a"
   },
   "meshes/Argonia/StiltReed/ARGSrdDClayCellarCandleDish.nif": {
    "bytes": 8718,
-   "sha256": "faeb2b75737a4f677d7b24abe3510ffd435b8f07762b625dd053d1f98376a186"
+   "sha256": "d84e1839a6ac77f0329d150bf318f1b89f380d81c3cccde97e928e009a21281d"
   },
   "meshes/Argonia/StiltReed/ARGSrdDClayCellarFoot0.nif": {
    "bytes": 48447,
@@ -791,7 +779,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDClayCellarMoulds.nif": {
    "bytes": 231609,
-   "sha256": "2ac00dc3c0fa6a69525e4645047c8c61d15de54bd2660574c30022e81d25ffd4"
+   "sha256": "dd0572e5e8eb42ac366050ca7d0e3d9312a5301cacbbdfc12024f26f02e3ac77"
   },
   "meshes/Argonia/StiltReed/ARGSrdDClayCellarRawRubber.nif": {
    "bytes": 1769,
@@ -809,30 +797,6 @@
    "bytes": 84867,
    "sha256": "8c43b50c25f12853da8d5fa43935e655d58955e203c3504bd9e4599e136a4774"
   },
-  "meshes/Argonia/StiltReed/ARGSrdDClayCellarScorch0.nif": {
-   "bytes": 6944,
-   "sha256": "6655a8d418c80c4e4ca9f52dd806047898c0749aedfdad3b954c3da72f68ce7a"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDClayCellarScorch1.nif": {
-   "bytes": 6384,
-   "sha256": "e2a2d67464369782f1ff494bc0e431a6ffe4ee6afe9ecc734f2220bffca31396"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDClayCellarScorch2.nif": {
-   "bytes": 5404,
-   "sha256": "d1ed514da5f9df7b3e401151dcd21046f8ba12c3c5f8f62d59dc10103965d5e1"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDClayCellarSparks0.nif": {
-   "bytes": 5127,
-   "sha256": "65b7123f0c35b7d3ba833f9b80959b42888204fa7132d764af423b43122312ff"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDClayCellarSparks1.nif": {
-   "bytes": 5127,
-   "sha256": "332dc7da5306a3a515d01a1f26890b6804bd61b186afa2fc233e0fe5d5fadd2f"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDClayCellarSparks2.nif": {
-   "bytes": 5127,
-   "sha256": "411da06f450221b8d01f825cbe274dfa487394a088f2d97bda7686c66ed47f09"
-  },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseBagA.nif": {
    "bytes": 180819,
    "sha256": "70ad81582db3dd236f4a729be535593b19d1b61e77e144a1ef0eff624d7cde28"
@@ -843,15 +807,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseBlank.nif": {
    "bytes": 111958,
-   "sha256": "89990ce6ae74543c8b6f96c3da9e78bf333af0c081abe59cfdca455ccc0f1bd8"
+   "sha256": "2b4f35d8695854ee70899a9286a6e792cb7b1eefb2522d21f2dc77f10d7e3c8d"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseBoat.nif": {
    "bytes": 20419,
-   "sha256": "e9e9db58b330d5481293ad9c2ddb84e51955f48e3d2e509d789a2aa24a76ec62"
+   "sha256": "bbaba8cdd14ac661cd8c544da2230e1b6239f8407ea07cca101022905dfe0f74"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseBulkhead.nif": {
    "bytes": 41347,
-   "sha256": "e2487bc175e7b85cc6cb1934a6d7433ac72318deea7287beca4bfa1950ec0f01"
+   "sha256": "34377baf4c083433d25030ecb62c2d2e968ef2f3632fa3ea2e3f4c599351dcfb"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseCask.nif": {
    "bytes": 52105,
@@ -859,23 +823,23 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseCoilA.nif": {
    "bytes": 25093,
-   "sha256": "2a3aa0a038146fdf5483e6e613c93abf89c72281500313f0f9036c9349926e23"
+   "sha256": "d3f8680cfd966b9825455febb8abc4c62539f603d68c57714f75355bc39eb33c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseCoilH.nif": {
    "bytes": 70933,
-   "sha256": "d60515366c01e9de7737df29cd3b5a50af6b7ceefc7e1dbe005c9eba34216c51"
+   "sha256": "6be667f1caef0bfa79bc8fdb43f63ceb364c65190b3862585bd8df1ba2c945ab"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseCoilK.nif": {
    "bytes": 16513,
-   "sha256": "c799fa040fb86244b9bc30abdbb9218109a8c982e32b3118242a56aa28f57951"
+   "sha256": "675827bbf411121bf8f86f66c963278547eef13d81d03c2504a3f8ff73b37977"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseCoilT.nif": {
    "bytes": 19373,
-   "sha256": "83c4f085b28375898c724b86dd776ca4e34872cfb22c76b754baf5d295acdbfc"
+   "sha256": "64f65068c95eeaab69a6b946661775045ba7a91538260bf8875fc6cb1a67c7fa"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseCoilU.nif": {
    "bytes": 16513,
-   "sha256": "0fc68a14858baa3a8b8731286c8afbffccf073121c2352f00d2ae04fbeec9610"
+   "sha256": "d2dc57dd5924aef3d9cb14c5416f5d6954c698832a000e452d432e9ed1ad01e4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseCurtain.nif": {
    "bytes": 126056,
@@ -887,19 +851,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseFloatCords.nif": {
    "bytes": 1270,
-   "sha256": "5beee9651128f652c8a4063a090ae39b970ded376c9bbca72bde1b63a8bdbca7"
+   "sha256": "a82b6258a27226d970dfe05692bf757c4203602dce52342da646b04fbaf53203"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseHanks.nif": {
    "bytes": 32201,
-   "sha256": "ba622c05ef340ac46fcb54cdab3cf6559976b0456ad1f63bb4190110c6d66da4"
+   "sha256": "5f6ff2b35ad4c634dc7c548ce3dc1dd82403b6c2aec8290c6c11051dd95813d4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseLady.nif": {
    "bytes": 13568,
-   "sha256": "3a1c1517763ad4e23539eae861aca55e9efbc3f9a0b8110ed92a3139e8013681"
+   "sha256": "a4db28bcf223f383ecd745c7d53a76fc5b377b69a0c60b7ad6ab94db042653c7"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseLineC.nif": {
    "bytes": 1817,
-   "sha256": "f241ab6db67322af7726de1899a2d9a152948cd8fc53d9e65187b95b4d72bf6c"
+   "sha256": "1781bacc462fcdb027dac67b6c3f618db4f0ebce641458180b3e786f91569d4c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseLineCords.nif": {
    "bytes": 1269,
@@ -907,7 +871,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseLowBed.nif": {
    "bytes": 133006,
-   "sha256": "dde934271fd8a64e95ff5368225cf6af15eaf26c38b51c160c49630b5ad8e2e7"
+   "sha256": "41e033aa2e61484474565585fc793ae8cf216efb29f176c670918770df3c1859"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseMatA.nif": {
    "bytes": 159940,
@@ -918,12 +882,12 @@
    "sha256": "64f9c54a889e3a0ba4666fd8b23492f4c8d7422c229d9740236db00c31f03232"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseMatCobbles.nif": {
-   "bytes": 151403,
-   "sha256": "bf51a61aeb5327abac13064b1844fd9f93cea9c65312957c44d712ca7578635f"
+   "bytes": 151339,
+   "sha256": "56b17149eb840370c0c59746e52d1a10fc1dd2ceaa7affaaa71bc26e0fed4307"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseMatCrumbs.nif": {
    "bytes": 47661,
-   "sha256": "6461624a15c471c35e6ce43876767db482d8a49c1dc0b98312a645da5089ae60"
+   "sha256": "e91b3f892b6c394116644802222514b461ca7289f5b6f80ceb8e9667e8e65503"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseNetA.nif": {
    "bytes": 179979,
@@ -931,15 +895,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseOnionCords.nif": {
    "bytes": 1270,
-   "sha256": "c47e5a11515960c681cbf3c16b1a3a1f6bd74aee446d0fe17d1e4f1eb2d9152f"
+   "sha256": "35bfc5f26effce804ff62bdfe2b7ca4bae56f62967d959953ca2eedb55d098ec"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseOnions.nif": {
    "bytes": 1818,
-   "sha256": "03d6e92271aa77aa65ff8c53fdc095d97c9d51b3f81e7e5e645491feec1b12fd"
+   "sha256": "1fc468a3a9d3235f39fce67a173b8e276a35074c1a77454b3480aaa8cfd1b8f0"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHousePort.nif": {
    "bytes": 23006,
-   "sha256": "475a35d5f59ead953d2e20530b3e4951d63d762660e287267560037e7271fb67"
+   "sha256": "828152e86d5c83c943b54e56fefa24ec000e1ceef81d9e5941c31e1006f8447f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseStove.nif": {
    "bytes": 186153,
@@ -947,7 +911,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseStoveCoals.nif": {
    "bytes": 211748,
-   "sha256": "1c948ba3c245b9219ff7d2cdbb2ec63eee1af6dfe456d2e94496f6071a941755"
+   "sha256": "0dd77865a4288369075171f954bb0f5075cc74f9e2ecd29610ec352b4c785348"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseStoveIron.nif": {
    "bytes": 140763,
@@ -963,7 +927,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHullHouseWashCords.nif": {
    "bytes": 1269,
-   "sha256": "d725c0be01c6ed9d38f76c7d39079478b42103dc9ebe6656ae3930b54fe724f3"
+   "sha256": "cfe80e6784809ef4381890b3af6c316d5223208ff67d8ba6b7216b8ab9c61688"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutHighBags0.nif": {
    "bytes": 132854,
@@ -981,10 +945,6 @@
    "bytes": 9875,
    "sha256": "1a841ab1a89271b3a96573a502513ff66ff4870910732596e212c204350cde79"
   },
-  "meshes/Argonia/StiltReed/ARGSrdDHutHighBags3.nif": {
-   "bytes": 44654,
-   "sha256": "f48848825e4a772a6bca9a5dad7459827af482f86fbff4c9fb3b92c6569586a0"
-  },
   "meshes/Argonia/StiltReed/ARGSrdDHutHighBags4.nif": {
    "bytes": 93295,
    "sha256": "df695a2fdbbbf5ea8c5e5a6a340c3295265dba224c2f5bd351d21864bc72b682"
@@ -992,10 +952,6 @@
   "meshes/Argonia/StiltReed/ARGSrdDHutHighBags4Pegs.nif": {
    "bytes": 9875,
    "sha256": "49003dd4ee7cf90ed719288c52103d9d26e2d91991e82c627b28d8c657b09d53"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDHutHighBlankA.nif": {
-   "bytes": 30536,
-   "sha256": "dbec2c1f62e9cef0bd3fbf42e748a17538fdc3ffe632639ae1e223e7d3e8a14b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutHighBlankB.nif": {
    "bytes": 122168,
@@ -1017,30 +973,6 @@
    "bytes": 26648,
    "sha256": "7e5232d19439a860a4c48c93c9557413e13a3135fe1e14bc50b1b34cc0c4c92d"
   },
-  "meshes/Argonia/StiltReed/ARGSrdDHutHighFeather0.nif": {
-   "bytes": 76957,
-   "sha256": "abef633504b326809efa43d30498ffca31b82b432a7e897969a817341ec244b2"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDHutHighFeather0Cords.nif": {
-   "bytes": 1271,
-   "sha256": "df01db803316015ed8cfe69c3682f51cd1c19a18807f97f4d2497b25159ad94f"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDHutHighFeather1.nif": {
-   "bytes": 76957,
-   "sha256": "a0fb42d74192925731fb013cb331fce22fd2f670284aa4b8169726eff419b096"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDHutHighFeather1Cords.nif": {
-   "bytes": 1271,
-   "sha256": "53270acabcc8baa0dc2784ba2120efac323d4ae739a1277f8b8e0085a3e56208"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDHutHighFeather2.nif": {
-   "bytes": 76957,
-   "sha256": "5456083d3f20c0ffda332d8ec0c0974c9fee718255255d4add0051abbf32c3a1"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDHutHighFeather2Cords.nif": {
-   "bytes": 1271,
-   "sha256": "58e46673e1b8cfe375241d94ea4dde576d21411bd4182c742a26d5c97194e2ae"
-  },
   "meshes/Argonia/StiltReed/ARGSrdDHutHighFlap0.nif": {
    "bytes": 92130,
    "sha256": "05768f4fed9cd4f7696fdd712c0799055456c5ba05c7fbabed20258041a4c11a"
@@ -1059,7 +991,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutHighLine0.nif": {
    "bytes": 47662,
-   "sha256": "94fa8f4e3886bb69e21f018a26ac59c8cd83c48deb8d446c5e65c1df4827a352"
+   "sha256": "0416145b06fd0d6961c2650ba77bb34022e5929bdff95b36c9975d986dc6e071"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutHighLine0Cords.nif": {
    "bytes": 1268,
@@ -1067,7 +999,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutHighLine1.nif": {
    "bytes": 48886,
-   "sha256": "32490ea7a5e3f7925c9214acc760fc36ccf94b856c0aca96af7065eefef41572"
+   "sha256": "f6ab2542c9998f80d4572892385d3c03f700e77d41a6d79c6803bb350f2843ff"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutHighLine1Cords.nif": {
    "bytes": 1268,
@@ -1207,7 +1139,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutLowLine0.nif": {
    "bytes": 47661,
-   "sha256": "1a1226a2cd57a1542b77c473b071824bf83a21b0d651ff18d162ec1656873717"
+   "sha256": "0ab2b9a648c7e914c170b6243eaaef6a9e3671c9c4faa346fc4e00c1abceb097"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutLowLine0Cords.nif": {
    "bytes": 1267,
@@ -1215,7 +1147,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutLowLine1.nif": {
    "bytes": 48885,
-   "sha256": "70c345f4752f454625f86c40ddcee04a718577343f01501ec18dc51dfb4d3296"
+   "sha256": "09ce0a0508d3fa9c36914a408744fc4b44a38c3f3a098ec4a05a12ff4edac73f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutLowLine1Cords.nif": {
    "bytes": 1267,
@@ -1263,7 +1195,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutLowPaintedPot.nif": {
    "bytes": 52408,
-   "sha256": "02a51d1c1f81346b1b76e708402e0490afe3cdeb1c20a84b0a3c6b574b9ec4a5"
+   "sha256": "2fa63eecc28ff5e8264b16549647a9418ca1dd5d8c63cb11d1e9263574ccb249"
   },
   "meshes/Argonia/StiltReed/ARGSrdDHutLowSap.nif": {
    "bytes": 53534,
@@ -1299,59 +1231,51 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseBag.nif": {
    "bytes": 45395,
-   "sha256": "ae2c637d07dccf7fd68cfeeb66c90b2f4c7aa02aa04a20555fcf6f2c96dd7485"
+   "sha256": "ac4c6ae831ea36e9ff916a43235d101f18d589f8d308d9a2559ac78326b911cd"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseBagCords.nif": {
    "bytes": 1268,
-   "sha256": "cae848c85e8703aaac117d6a414fc8332f77d9475175df277a1801f1a7f81518"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDPostHouseBlankHam.nif": {
-   "bytes": 62252,
-   "sha256": "48b11a4ea6924d3d7db885d3d8147d037f45418cef939dde320545c86f0d4f04"
+   "sha256": "d41edc2b0cdb91ea2f0ccb97b5386587c269e6374d3b4874f9b582fdcaf30d1f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseChime.nif": {
    "bytes": 7548,
-   "sha256": "388160e843512372472d6970ebc63ff1fad423feee3345b48e77b8e273d04320"
+   "sha256": "e6c26cb0c9787d25f8dc9d26e5b5c43c0acd0412e4fc7face8caa5c4ee2839f1"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseCoil.nif": {
    "bytes": 29744,
-   "sha256": "98d769747ec2517231faebc8b04dce1aafb88bcb4be28969e1f820795f570e45"
+   "sha256": "501e6f647649d4d69fa8dbc6ee4a8b20005453acee9f018af48a95ab388e8c5c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseCoil2.nif": {
    "bytes": 30849,
-   "sha256": "0a10c1be3338813d5f93a4cb2f5236bce6804391576b3935fd4b3b74b2112b04"
+   "sha256": "5c75e830535985618a00a4a1c05ed88bbcde7c5ceaae6051fd7d6ae68ca4cb1b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseFish.nif": {
    "bytes": 2088,
-   "sha256": "2caf3fb12627db9efb89591708a4ff2e594ff051376b75f4c8b9456febc02003"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDPostHouseFishCords.nif": {
-   "bytes": 1269,
-   "sha256": "2bc8132ee3678affe5ea6e71cdd375fd52f62f1cfdaa265e559b856641fddb61"
+   "sha256": "b98c90c4c990a5b914b04a5a726d9682838d3173cf9a65db076192b07ec3dda4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseGate.nif": {
    "bytes": 51275,
-   "sha256": "b463322cba4405c7f62d3ff3de4386005381c5a90d7335b246965322c7e579bc"
+   "sha256": "16a6df7189f7ec85a919a38158f60920783fcd75207f2d0a14e1d1bc68ffee53"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseGourds.nif": {
    "bytes": 53066,
-   "sha256": "a28f7bd0eeb6ee0220adb03f714ddf8958b754682aa6a21518b63049f6ca5c45"
+   "sha256": "2eeea643271030f86c7b2c2a42c3fe1ccd6a32ff397d8a4440a448ec82a9bf07"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseHerb.nif": {
    "bytes": 1596,
-   "sha256": "5d6b779af9f18bca510ef234b77650dd15888f08c3f646eb328d2c72937041a8"
+   "sha256": "a5baf053b087b7a955762fd5b318329198e8f52c8e0cf3cc9ae2b1a8c971a1fb"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseHerbCords.nif": {
    "bytes": 1269,
-   "sha256": "4486e50dfd257f71856a6e892a98144f9868e785a3da6508655e5499a5cb6cd3"
+   "sha256": "b461202dab3aefb1355e8a04cdf6bd23fa02a51f7da324cee16fa3eb4f9b7cc2"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseHooks.nif": {
    "bytes": 23276,
-   "sha256": "6aaac5288b5601f00c39e072d0530ffc46afd48e4daf01e27ec5b0fc8ab9f021"
+   "sha256": "3c41dbd0210f875c3e8d50fa27291d50b29d7d43a18fe2ccf17e882b5d850116"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseMatFloor.nif": {
    "bytes": 153652,
-   "sha256": "6941a662c590766e5cc07a1715922a06f4b7fba6c4913622bb20cdac77907ec1"
+   "sha256": "a22ad3171815333956069a5349a29f1cf7b48b91a41c7c8c9634ee267f20b6c2"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseRibs0.nif": {
    "bytes": 140017,
@@ -1363,11 +1287,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseShelfE.nif": {
    "bytes": 9162,
-   "sha256": "80c111ad69635c9fe25995e78766c49f5f30a6c738f907b3e7ee21ba724511c3"
+   "sha256": "3a6183446e1048dc90ab12374adcc48c39902e105f9ee398514a8d64c0d21906"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseSlot.nif": {
    "bytes": 31031,
-   "sha256": "a2e16a32ef4a07c9d5202bf5f1d80cecf6a16996ec1389287485cc21db260850"
+   "sha256": "d62b94bc96d6b49c0f561ef1b8cf9986ef53e04fa8124d89e379209a72112f9d"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseStraw0.nif": {
    "bytes": 192208,
@@ -1375,19 +1299,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseTeeth.nif": {
    "bytes": 42396,
-   "sha256": "86160f7b56add15f6caff7ddf29d31913a370afde1ac0d1bea4ff22aa7be7b56"
+   "sha256": "8e3584d6a61a2fbfc6ab88ecce501a34d0cf4f7bc0f24d75a5c5476a4cda0698"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPostHouseTrapsB.nif": {
    "bytes": 61577,
-   "sha256": "49bba12713c25b4a14b2ab41e73729538e0ec1e2c524b72888bad6c76d069b7a"
+   "sha256": "fd212c4d7fb503bd89e7829c24f35e06be8f7ed86da2415a6ed3d4dd84315398"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseBagR.nif": {
    "bytes": 48964,
-   "sha256": "07218302a95f64d071808b835dc74bdfa53a455a888f51e330f5ce2f0fdb9158"
+   "sha256": "b1986adfbbbdc5560ba177c9d688916cecfcf3d5ac7b04c61a2984869a8f8248"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseBlankR.nif": {
    "bytes": 105250,
-   "sha256": "c60be2f767e9c2871525f217da99746639dcb8d5d3bd4dec578d16fb128da2b6"
+   "sha256": "fd2834704572aa11903b10c78353585772a7c4e536d803af9f7f5e6e1d27c811"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseBoat.nif": {
    "bytes": 60157,
@@ -1399,15 +1323,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseCoilS.nif": {
    "bytes": 27701,
-   "sha256": "e2f62352905721c46ca81c042baac17e159219c1000983e4599cdbf2b948dc97"
+   "sha256": "df0e6f242a9e16b4ba42ee977b109e0326cb9ed1bd13a0d81ed171e4d6671a77"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseDado.nif": {
    "bytes": 9160,
-   "sha256": "854f1b4b3b6bfb47965c42fe04df4b5197e210182834544df392784245c5001e"
+   "sha256": "609a020e5420f39c878361bc9b7ec7c81e3b1bfcf9701bbd3e795c7d08523ade"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseEggBowl.nif": {
    "bytes": 26653,
-   "sha256": "1f0e70b90e0c3c32cea3a9474801b3f844df26f052aaeab0ab7c968e177ac55c"
+   "sha256": "d87327280f1b0252a1477c556659c7ae4edbea0020419feb79ab91c4ab6dfe30"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseIrons.nif": {
    "bytes": 13348,
@@ -1415,7 +1339,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseKettle.nif": {
    "bytes": 31993,
-   "sha256": "f614a21444583c07bccadb2d6dd61836eb871e380a948406301a1207abbf81ee"
+   "sha256": "6f00ef38af0416f9656627754e3a5f296227e84f3d8e887d1d498d165716a751"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseKindling.nif": {
    "bytes": 36640,
@@ -1423,15 +1347,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseLineR.nif": {
    "bytes": 1817,
-   "sha256": "6656df21be9634997d8cd7375feae5011a472ed0ba400bc500c337a60eaa5dfc"
+   "sha256": "a37efa61391a842c91d992fadc9e8ca50e21de1e84197f25dc3164b9a706b365"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseMatR.nif": {
    "bytes": 57576,
-   "sha256": "4d545df571bce79343f14be03c1a0ffcda6232426c84566f7eb67cc391f4b4ea"
+   "sha256": "375e304140a7c55ba838f8d9a15f8aa91022bef01252ca43b7c6b5699a5e77e5"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseNest.nif": {
    "bytes": 226322,
-   "sha256": "698ec264064d4d506a73a3b32be07909d6e7278a71f1c6d9b75056dedc464174"
+   "sha256": "25a3c0277501f3e0c0a0735f12af3793aec845976f98a3ebf9076d3a37d89bd5"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHousePegRail.nif": {
    "bytes": 77622,
@@ -1439,7 +1363,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHousePot.nif": {
    "bytes": 5650,
-   "sha256": "8aae3591a01e7a4c00b5b1f53fbcdb3db91d20604a5c69a15ab53929988c3d9a"
+   "sha256": "b185107f2d26714e32e3fed8b2caf863557123e979be3734b94b7d884b89771f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHousePotN0.nif": {
    "bytes": 5652,
@@ -1447,23 +1371,23 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHousePotN1.nif": {
    "bytes": 5652,
-   "sha256": "e427c351224e30762b5ad0a6c5640eef8a458807ac7af9cc895e85b3453fa2ee"
+   "sha256": "05992e7fe23a696a28459a227e0745117bda60980a06c0fc2713db2bcb0407bc"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHousePotN2.nif": {
    "bytes": 5652,
-   "sha256": "89edb92baca782e6e9255a2da8098b2e56e351552e7882bd5538f738517975a1"
+   "sha256": "4c0732ac4f59a87922b75f8b1dc04be720bf039ab04e5ae7985182af5a39c8a5"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseShelfE.nif": {
    "bytes": 9162,
-   "sha256": "4860de515f1e863a116d211e13c60d120012cd48e7a9e6f9cb9b4581a066e050"
+   "sha256": "e21477032d87dbb3318ebe00f8ef071d129eac3a48248901a9441326998f8231"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseShelfN.nif": {
    "bytes": 9162,
-   "sha256": "03eadbde89d4fa9fa47db26ffa39400fa46f85da8fd2bf0eabadb957eaa5f262"
+   "sha256": "c45e3bc081b12990b624cfaecd3747effccf0ffda012c7cc488e949702ac559f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseShells.nif": {
    "bytes": 43677,
-   "sha256": "574c5ceb469521743a4b665a5cff258aee6b226cc03edc7c75e2a406930f2a98"
+   "sha256": "a2caa998638630b8eac7a129f42784b9c6e58c3aee5cb251a733ca8126f7ed04"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseStoveBrick.nif": {
    "bytes": 149306,
@@ -1475,7 +1399,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseToolsS.nif": {
    "bytes": 14848,
-   "sha256": "d0840a79e04208db5bff3709e2562033850bd10aa78d193a1e693af421cc48cc"
+   "sha256": "e80139f0b362845eaabfbed57e358bcc83e8f55ab8ad7fd3e57d061b8af5602f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoofHouseWood.nif": {
    "bytes": 24623,
@@ -1487,111 +1411,103 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseBust.nif": {
    "bytes": 281832,
-   "sha256": "2b84fd20b5a1a4ecbc2ab3f9a1992dcd95793eb2216895fbd8dd4f809b08da92"
+   "sha256": "51e39c2b8e8d71a2e9f07a5bfda24644c32b5e5653dc55b4195e720737e430fb"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseCarpetE.nif": {
    "bytes": 107167,
-   "sha256": "691e5d0dfff36e18ba9d897cf55a3a832e7b118dd30105b156ef29dc76233e80"
+   "sha256": "d4346098eaab16b1e34d34ac0cd9c99907a6e584b055bd7491d23bf7d80c45b8"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseCarpetsN.nif": {
    "bytes": 209936,
-   "sha256": "aebb68b006d55fa6ba8be68cbf33b6d17e70d975562dec5dfbf6bd46726c3c83"
+   "sha256": "36cef88efc5eea386c751e70e387a8a8b09324af11d6c8e7a33f71f5b7948dfa"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseCrate.nif": {
    "bytes": 171266,
-   "sha256": "6caf0594086eb13aa9e65693c077c57e1fa3afcee534b826682303563807a77c"
+   "sha256": "243b0c85ada0436b93a4c90c50553280f0995b8aaff1feba54e461034e479afc"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseFrame.nif": {
    "bytes": 131177,
-   "sha256": "889d91a822dfe43948da3b04a69d1c2a4b2cbbe6f89b3ac9b816b450b03c43ef"
+   "sha256": "9299471b907f0c6ade935ccedee87ad2bf08656f48b307fc302b159d8723f74e"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseFrames.nif": {
    "bytes": 90863,
-   "sha256": "c608591fdec3ed5be1fea3a85a912bca8dcba3917026af2dd6db9758f2549c73"
+   "sha256": "318bd11a435c8bdee1750bed5e608cfa6f33293dc189230b01f83ddb9866ff08"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseFrets.nif": {
    "bytes": 138693,
-   "sha256": "a7d46ac486af16899af407d1705da89add18d3a3623432939e06b796c8608f4a"
+   "sha256": "4b6cbbde2af73efa73048be3c067ad6a5c81211d24b174eb0652192cf890ae07"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseHangB.nif": {
    "bytes": 51838,
-   "sha256": "57ac0d7400b894a6ff7497aea48660996f514f7f903ccfa78c1ffd5c2d5c62de"
+   "sha256": "bf0e9030b1fc2f3d141505797fbf6ec2cbd9096250a64a9ed666cb32c52d6787"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseHangS.nif": {
    "bytes": 43158,
-   "sha256": "e15c9941ecc7ae83128712dfdd78b04fc9069312007917934807b95bbafdcfea"
+   "sha256": "1f6a77adfa5d052cf27b5b7846decb3c2277687d3d4543c076349a9f5e228217"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseHead.nif": {
    "bytes": 50248,
-   "sha256": "07533ada726a290705bce6c26690c200961547516bf29dabf913ff0c988a0bfd"
+   "sha256": "f7825eb78418fe7ecc738ad2b7c3c0f564e9385a8cedf2df53f27cde59aaf0b4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseHooks.nif": {
    "bytes": 120204,
-   "sha256": "30aab7e6c2da40ddb4ea34683e1a36ce8ba70b6dfe720dc76366e46ab1c9d08b"
+   "sha256": "499b1fd3ab8e1424837431960d25547019f10b364f97092d6b4651698c40b655"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseHooksB.nif": {
    "bytes": 95106,
-   "sha256": "db69938ed80b9b99c941a5f55c5b197b7e12d0ae0faf8ddc01f9ad272a1ff023"
+   "sha256": "6747bdf7846ad5936c04d1c02cd47c137467cd9d6a587259e4a75d71efbc6709"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseLineB.nif": {
    "bytes": 64636,
-   "sha256": "007934855d9fdeaff01cd90afe2629d54b6c0c180516c965cd19ce6bee75aec2"
+   "sha256": "2ae28251adee2f37628e3e7bafc590e45a816ab6090c6fadd34143aa19a9da6d"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseMatRug.nif": {
    "bytes": 21898,
-   "sha256": "7e74e02549967baa32bd073df48244c39d8625ebe095d555712dd41bfa411fee"
+   "sha256": "60ea1c33cbc44870d6e4ce83a38d6b33dd6b7986bbebbe7b5813920d9d5288da"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseNiche.nif": {
    "bytes": 94298,
-   "sha256": "ce684d8f37eebe7b150f39a6da7ed71339a28af6e8cedc45f2957bbf503ce3d0"
+   "sha256": "d2ddf9b534f6257112551a91b936d3c4f02c2d673df97d21b27c6d2d2adbf070"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseRack.nif": {
    "bytes": 37224,
-   "sha256": "638837cfbf3f0be7bcf2525ef119ad32f94f64c4f01e1e97b5786fbe7a4d53bd"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDRoseHouseRolls.nif": {
-   "bytes": 87117,
-   "sha256": "3804cf09a7bd29a0c73dd3f27f8a07b20d6b69c71373449478d97cb7cafcd2c3"
+   "sha256": "9a83d605d22da23924dc79f7f63a695a635d9dbddd894f9475fa5415156325b1"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseScales.nif": {
    "bytes": 163392,
-   "sha256": "3fc6905088f201e341042973dc2acfd1a65904cc81d07be13caf295d432a36d3"
+   "sha256": "1cdda65a6d19761bed464cb845ebd7e534f70034bc70f2fd8ea2db9ee286381b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseSeat.nif": {
    "bytes": 159849,
-   "sha256": "d86e306678b20cf6f88935579bd45461484885e791a32e6b2b3065f2e8c76457"
+   "sha256": "c092c970feef8d8cc1bd88f012cdf8096d5a67f61084af4ad51aa788b6178754"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseShelfW.nif": {
    "bytes": 9159,
-   "sha256": "01ee3b3e920d73d7c695bc985014275cb68a31910af7c2f5e32190dbfa0526b4"
+   "sha256": "18deb83d85a892a7696046ad9e4180b3486e7f32f09c5d240d0aace7cf8ac07b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseShelfW2.nif": {
    "bytes": 9160,
-   "sha256": "095feb424026080f1554429cedae836d4ceb853aa7ff9060931ce2ca80672833"
+   "sha256": "82f6c5ff061ac264ccbecd979a31ca888c75ee35988545dce730ac6a60ded635"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseStringsB.nif": {
    "bytes": 161090,
-   "sha256": "4efee84ed9b568a021fdbe4ef1d2717e41554add7af4cda571dfd6b7de0987ac"
+   "sha256": "93d0fed0c9bedafb7b08848771c83a9132c9cbf207c5f088ab009775f9ad6172"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseTorso.nif": {
    "bytes": 241518,
-   "sha256": "d01c0112f7f1b52c7f2153e0da46902b3714334663c723aad3ef4adca52526e8"
+   "sha256": "2776183e280e74994b8435dbce02cdd7266f384b78408fe7c1998105488c546e"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseTray.nif": {
    "bytes": 9869,
-   "sha256": "dd26eb31ed1f8777571a5385035834c826496cb443b88376e9b18e980fca564b"
+   "sha256": "3f1b795d9f2875e009de1581b9bd154fc8d454aa30c8ad83e85fe23b1603f311"
   },
   "meshes/Argonia/StiltReed/ARGSrdDRoseHouseTrunk.nif": {
    "bytes": 137012,
-   "sha256": "a68c7964cda71c1ef14bab5c2f34909d6cf279be23373527f8f6144e9c54afca"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDRoseHouseUrn.nif": {
-   "bytes": 43546,
-   "sha256": "1ea450d9a616fbf20eae912336b68d239d5313fe87f90607faa12bbfcac714ae"
+   "sha256": "811a420078badd28bb29e0ca5512c2c6e4d8d2f5963d7f261da533a9ed7b9c0a"
   },
   "meshes/Argonia/StiltReed/ARGSrdDSkullRoomBlanket.nif": {
    "bytes": 89419,
-   "sha256": "07a001d0311d910be849352eb6a63e20c583573bbbbc7482c5dec42b27d4d54a"
+   "sha256": "41eba0e73ae884af4cc7dca942b04c8c3a352d4e77a9d33c9c82474ad28d4e78"
   },
   "meshes/Argonia/StiltReed/ARGSrdDSkullRoomMatA.nif": {
    "bytes": 173096,
@@ -1615,35 +1531,35 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBagA.nif": {
    "bytes": 52532,
-   "sha256": "11998e832f02cef7ac9a643983e3989aadab649a51719e642045755e18fda10d"
+   "sha256": "a8dc676a1a127908471bbf378b85088f12c183934fa3fe6c0be0591a69df27a1"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBagACords.nif": {
    "bytes": 1269,
-   "sha256": "4d07249c316b11cd453c90aa8ee1d2aefec934fdf9e8c8da90318dedf42b991c"
+   "sha256": "54af1d4cd695a0f773dedad8aae76829b7f77a2e61b48464295c2cb976f6753b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBagB.nif": {
    "bytes": 47180,
-   "sha256": "d15c69f27dd8ada0df57d8836a2e4c4ce59145d739739d2c87080226af776f5e"
+   "sha256": "a10c5ba20699e4dc0ce383d1b5c4f0208cfdcdc06a1cd9326ee3105e499662f1"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBagBCords.nif": {
    "bytes": 1269,
-   "sha256": "b80955dfbea45f9625486fa241ce5e6c5e07135c4eeeb5680f200f610cfe6d1d"
+   "sha256": "931a2777944267347f980c42e77384c139878c3bdfe96da81cc023fc030bc834"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBand0.nif": {
    "bytes": 74972,
-   "sha256": "9c1a7cec828f9a21b2fd525a19330cbdac1aba57d15ebc8decd015c4bc76933d"
+   "sha256": "3c3ea2831c0f350fc1c01b7bbed5d56cde60c306314fa2af86f565986608579f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBand1.nif": {
    "bytes": 122700,
-   "sha256": "e4d357759328f5c023632fe6553554f64a212fc33c5ccf116715b54b2008e22a"
+   "sha256": "de508b2c14c1ef3ca7bd5d9ce9a26355d3f2d2a208084d6de3177d83a4342a50"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBand2.nif": {
    "bytes": 93340,
-   "sha256": "87175a6ef7a9c27a038620c3a50fccf6610463f9f16a1d6a48e06d43f3e3f596"
+   "sha256": "f11fe71be0357422411495e130527dbb820cfa020ca32b4080a6a3d75d1f8b17"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBand3.nif": {
    "bytes": 122700,
-   "sha256": "da4055756669754cc11119a3364ca2eb2b92605aa8dfe97fb88d1514a209f5e5"
+   "sha256": "9f6728f6887e17bd2fb0319585f9bff2025bd15e1d7134646007b772940bee87"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankL0.nif": {
    "bytes": 88232,
@@ -1655,23 +1571,23 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankM0.nif": {
    "bytes": 33355,
-   "sha256": "3ee46f448c5c7413d07555302cb7d2072ac2cee8dbbb47b7b48ce74b1af49a71"
+   "sha256": "7cd6c63206529deb610098bd327c3a1fd577e0929e0d260d27e713e38f4f6dea"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankM1.nif": {
    "bytes": 33355,
-   "sha256": "13a8af889c728b41b295aa175fb96be026cda1a2605a21ae1ecdf7b4b85262db"
+   "sha256": "75a89d299dc25a009fa7e91508c3387a713b9ff57a9acf824c144a8c5446a552"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankP0.nif": {
    "bytes": 15251,
-   "sha256": "cc475b24f0dacf6b9ffa6ecc8ec2358e2acd64e68d09d47b832803d97fe5412f"
+   "sha256": "8028b54bf5aff6277ddc2ecd3ddd1624b53cc59720250ba253719807c1ddef9f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankP1.nif": {
    "bytes": 15251,
-   "sha256": "4ba5421a32b5cfc5feb768cdc5820746d6320b8defef0be541396a0b27fe8414"
+   "sha256": "9c3eff31a22930854330f9a7b3fe12ebec3da4bc4a111d70d3c819452760f279"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankQ0.nif": {
    "bytes": 15251,
-   "sha256": "b6f5a1fc35e6d32227691e5f1a8f012e8a3868272dbe1b661500b08b0266477c"
+   "sha256": "f4b706a593738fd78af2590f013942e6473c3e2416f922bec071fe0fc623bceb"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankQ1.nif": {
    "bytes": 15251,
@@ -1683,15 +1599,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankT1.nif": {
    "bytes": 33355,
-   "sha256": "810faa62ce5c162130a6cad0eeb83c948032600d40cdf7f9efcda86f308d039c"
+   "sha256": "5918699382e1672116d07e835f228ef571bfc230ba10a54a1a4b38833a7e2671"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankU0.nif": {
    "bytes": 93992,
-   "sha256": "dd0961a9ffd3f6a93423d05ad5d681235507f0fb815e00bf8782c81bb0995337"
+   "sha256": "eeb06c0414e9d99bf01479e2175fd160d4da500eea5576ca6011e4e6c04f43b3"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallBlankU1.nif": {
    "bytes": 88232,
-   "sha256": "f55a4ec37759b7b266284dba4b75432f61a65d7a88f55dac8f93a8182d7ceaa7"
+   "sha256": "1c0ae58bd4baf4dc300a97bdf50d52d18737735164536d8247cb2a034381844f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallCarvedPost.nif": {
    "bytes": 137712,
@@ -1699,11 +1615,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallCarving.nif": {
    "bytes": 88013,
-   "sha256": "41699493f39fcf155151180b891f29fe9961e36fb0b5aab70752c7298445c82e"
+   "sha256": "e66526f886853e71cecae72f3adb500cf3867f437ec05700771e14212178181d"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallCoil.nif": {
    "bytes": 16512,
-   "sha256": "cff65b65929425a57ef09228cb647c96f905700627204ea0bf20356f0e080826"
+   "sha256": "fc6b46fbdfb5db60364ccff4f5a51c6f35b731cba93ac48b1bbb7592e8dc371b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallCurtainL0.nif": {
    "bytes": 52301,
@@ -1711,59 +1627,59 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallCurtainL1.nif": {
    "bytes": 52301,
-   "sha256": "577d8e24db784a56389d43ef880cfdd7d0d2acab648a061a998c67916123a850"
+   "sha256": "149a115a059f9225c17665dcf53df508e278cfdb4351b08a224190886fe3ddc4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallCurtainR0.nif": {
    "bytes": 43649,
-   "sha256": "2aa775a2df7698873f73190121f30d7142e537a4abf584826a0285c14fe6b719"
+   "sha256": "2de5064e582ecd628e67bca0d0b98dd98b24c9c294991fc46b1c5343823c0457"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallCurtainR1.nif": {
    "bytes": 30489,
-   "sha256": "c5d99b05fd3517674c9b10d6e59269a0603ca86af626d45256204a9df72ccc96"
+   "sha256": "b1259adbb3f02de57bc7e3d8052dae3f552cda3dbcfd5b30aad712236ef66cd9"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallFish.nif": {
    "bytes": 1816,
-   "sha256": "c3102c987a0b0957d19113f34df04106c461069ce534c5c3f265d2826e4288b5"
+   "sha256": "77c42a064bd65496f1af00434b21f1f32a29234b091fc1dbe5e3fb27f9acea5c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallFish2.nif": {
    "bytes": 1817,
-   "sha256": "05e65a7b086ab4d64125d0c712534d5a01ae6d4a9c1b3b31f40226bab9c89742"
+   "sha256": "42beb543e7ac15220e16523cbc29609ab70f231bd32ff4f7107ac1ed0e303b09"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallFish2Cords.nif": {
    "bytes": 1270,
-   "sha256": "cfc3179d0a4e8320323f7fb2f679602566ca7ec808fd14419ab4ccd6fc1a2b67"
+   "sha256": "816eb044c19dd85f94e8223be2006ed56d6c8fa6e877c4191ca1b12aa9e4b13e"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallFishCords.nif": {
    "bytes": 1269,
-   "sha256": "2a94ac9c9991085ccfc30dbffc301c922c46ce21c4ffc2002191f5252e245690"
+   "sha256": "0481106a2c259a81a1584facfbb2c365b60af6de7209614562bbf2728f9939fd"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallGlobe0.nif": {
    "bytes": 33085,
-   "sha256": "a774019cd4de6529ccb51892cbf7160877521dab62bd0edfc08d86faf8b2b12d"
+   "sha256": "9402c021ead7406c3fb802a625ff81590b80160204ad28367e51d1ca664a63e5"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallGlobe0Cords.nif": {
    "bytes": 1271,
-   "sha256": "c6523da1f4ee77034a1de603deffae3b93190dc7bb7861156f3874b7c7de2854"
+   "sha256": "2a3b5de3baaad990b37180c6c7d587fd0aae47a0e533749ab9a4f45c62040022"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallGlobe1.nif": {
    "bytes": 33085,
-   "sha256": "13b52a992833fb3e2b6cacede77a1fa1b51adeb3f83185c0209167eb80db7c3e"
+   "sha256": "f70c90a5bd752838e5fe0f07f38e2c2c1145e8b2c5029a78fa470a894fb38e54"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallGlobe1Cords.nif": {
    "bytes": 1271,
-   "sha256": "e38279ab0a3448b3165381847ded5d1feb166400cf9e2cd69750b5d34f49963b"
+   "sha256": "92abf4d7ce9de30de998af4b6251c5ff12d134203c3816ba495f6b22777fe52c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallGlobe2.nif": {
    "bytes": 33085,
-   "sha256": "1f37b82d7ad5673624bef3ee4584e66619a037648416d21f3b61d22fb47cad25"
+   "sha256": "75e4098f8a830d62ff1ca14a2ac2d988b1d1624b72c5d4f3661baef510d2aa07"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallGlobe2Cords.nif": {
    "bytes": 1271,
-   "sha256": "e916c54731c0e17e69dcedc96c1c0db8e905e1eaf02eeec7bfd482a0546b9600"
+   "sha256": "beb7a3bc85f25297cf57656919fafedbe50bee0c6bc2a49e6d2d7bc4c8de3b67"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallGlobe3.nif": {
    "bytes": 65117,
-   "sha256": "17f37020d2a3c80f972a1b95381443a65d75b03456733fa2aa2963d6b5d09502"
+   "sha256": "6b8f96ed6b5d93e6c6bd0bca402b255bff4d81a791079869da18a7b4973b6ab3"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallGlobe3Cords.nif": {
    "bytes": 1271,
@@ -1771,67 +1687,67 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHangE.nif": {
    "bytes": 58169,
-   "sha256": "a12c259bada0822b01667440c173e338de968c74b7061b2a38d76b2fac13a6bd"
+   "sha256": "e9131586b666aa7926affa5a20b3227e0a033569113b82bae754b1577811f3b2"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHangE2.nif": {
    "bytes": 51058,
-   "sha256": "3eff822d60633cf67aa6bcb26abc59234fe72787c12228130ded806e8c81b1fe"
+   "sha256": "b65b4d5b5693d7621f38838c51c8fb531078a50f3befade498f2937446e7b50f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHangN.nif": {
    "bytes": 51841,
-   "sha256": "5057c67bf9318fb47b7b227d81117b50ecca29c644b686f0b43c0a7e4deb1b8b"
+   "sha256": "41e214285faf30a6d0f253d7c97050cedbd1459fe38c3acbdad0a2db9240cd50"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHangN2.nif": {
    "bytes": 66850,
-   "sha256": "f66f41d173469d752691ed599d4bef93b448aed579f13dccc849ee8e3d91cf50"
+   "sha256": "4b25b9a8e9bfe342dafbfd4094484586e6b7018bd5d79807d97da7d4620b1fec"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHerb2.nif": {
    "bytes": 1817,
-   "sha256": "914de9e1d965fd392c335aedd94a5ca78519194c2a37f9b3aa49ef7302e5c0c5"
+   "sha256": "7522ad97388ea75cfd0147f305b4169af5ff9203ddc688fbe34b3c6a83e97998"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHerb2Cords.nif": {
    "bytes": 1270,
-   "sha256": "2aa5566a09379f9b403dea5d7b30744bf58b79e8e7b5b33954a1138e1b1c5510"
+   "sha256": "cd1c23bb5d25a347400fd3dbbbdb9467b2f0c4f307a8197f06e20861b3e5820a"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHerb3.nif": {
    "bytes": 1817,
-   "sha256": "319cccc42051a798debae20663aa4f29a8505cad321e9d147377507e00d9ea5a"
+   "sha256": "554a0e6e84ae4337490badc40164eb4e89dfb7577a18480c43d204a77bc71b55"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHerb3Cords.nif": {
    "bytes": 1270,
-   "sha256": "7f099195bab79bfd756ec763df1cf18691b2f89d920a8ef8eb79834a3210dffb"
+   "sha256": "5fb68777fc90f9a53f4b10ca0a74ca9ca432fff4329257ec3a94bd4b5e494541"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHerb4.nif": {
    "bytes": 1817,
-   "sha256": "f2e6b025637ddf8dee238b3b4392bc2da3c69fd5930f5739337c8bf69be0ec30"
+   "sha256": "4e78ae640f8db7d8063b220f2fa298ed7c5910d36ad8b811450ff97e8e63a6a1"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHerb4Cords.nif": {
    "bytes": 1270,
-   "sha256": "57a9d6482a0e5b78be6ca9a4f933abcc943c6f96186ed168ca439d8ed271a2b1"
+   "sha256": "409e31e1b17eb6dae3f0fdb707f466003e3e5ee761fcd7f5f18f2c47d18e08d2"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHerbs.nif": {
    "bytes": 1817,
-   "sha256": "3c9b5b6c901d9a521fb6fc4ac05f7ae1c724346ad7a38d375a6af2853afafdc5"
+   "sha256": "ac594cff1ee41bd89c177986ac22112ca031744a5841392d0a66725560310700"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHerbsCords.nif": {
    "bytes": 1270,
-   "sha256": "b006d521074b9fb8baba30c2b4f61c860bd486387d57d0b4823ae56ffb198ecc"
+   "sha256": "cc93bd306c08dba5977e7526946b676a3c71c2eb5adfb825242db4897f2bf70f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHide0.nif": {
    "bytes": 113496,
-   "sha256": "cd55a7c3a26245994bdd00f9a6c9e6382af2d4cb149fae592c2064c45c82b931"
+   "sha256": "fa247b1437644290ef502221a8f1711e18101ddc82dfa78156a473b1fe580093"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHide1.nif": {
    "bytes": 113496,
-   "sha256": "26096addc0e57a008affb002452465a1d08fcf23b68d79daaafa0f5440376977"
+   "sha256": "0f9718fbdc7c02c4caf497b537ec1f031985b3f9e182d2438ba87133ce4ea0fa"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHide2.nif": {
    "bytes": 113496,
-   "sha256": "60962b6f81d35d1fa69ef1d6c139633215dbacc18f227b5861ced44b542a79ad"
+   "sha256": "4861ec884fc8b6553b3e316fd4cae5840c1f1c7c89bab571b622de9892676bf4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHideCord0.nif": {
    "bytes": 1501,
-   "sha256": "00e7498e0b2edc5e9921a18a17cf37d04a196f8a4e964fecfd369c9fae023748"
+   "sha256": "d430a293cb64d859f5019bf7c80632735320039da1bc866fd9138f4557f3f8f7"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHideCord1.nif": {
    "bytes": 1501,
@@ -1843,55 +1759,51 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallHoodChains.nif": {
    "bytes": 181545,
-   "sha256": "dc4f6fd182b612bfe07117a05da0cfcf46075f3d79e472195fa34d9b049fd0a4"
+   "sha256": "41f08587c58610d10f392e64ce870a8fede20b7153f808b1b08d5101f4d8fffb"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallMosaic.nif": {
    "bytes": 169135,
-   "sha256": "d4f51998cab2892a677965f596e1f90821c6238b572fbd27f3a947bed9573000"
+   "sha256": "ebcc93903e831edb3ba1493239deaa4928cd9ad2d9ec3c7970f49c579bb3f2cf"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallMugs.nif": {
    "bytes": 9160,
-   "sha256": "8b8a22b3f18e179f12887160be831f370cd2a13ccbae80ecbb75d97be958990d"
+   "sha256": "041a5138d73c0a66e0729eff12e6667c4e6010ae6de84ad6e1e9abfcd5933c27"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallNetA.nif": {
    "bytes": 101597,
-   "sha256": "19da8b9035ba3303b65ac7ad2b15942b4c061eea4d9a62cd2471df5c446b7729"
+   "sha256": "6c20cafe933c10dd0e1fd7f29b401caacc4068095b4e2346c9eebe8c5cba4614"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallNetACords.nif": {
    "bytes": 1269,
-   "sha256": "418c5d5a787e11f8a631ab338e106f2a1cb41c5ddc0f47cf08d575599709dbef"
+   "sha256": "8926f5db29f6d3f60d5af865303ade5a7c4cbb1655c6d9f7fa9b53e68047cfe2"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallNetB.nif": {
    "bytes": 61325,
-   "sha256": "9cab58fc64dc63c9b72dded760738e10c8b70109ccdba556ea90c1a184193192"
+   "sha256": "bfaf09971fc98e1e01da6bf0c0a95dae4f5ecce0901e8cdc90abe9171e103dd8"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallNetBCords.nif": {
    "bytes": 1269,
-   "sha256": "6f855e39b0b1b68a9968730b1ae75a4cd573c531962f864463d972c9da0f168c"
+   "sha256": "adee78adfc65c6d3715f9e7d0acf61f91e8708e7d456aaae2b464a08316ebc13"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallPot.nif": {
    "bytes": 41497,
-   "sha256": "013fded51a717acc077eaa2229310b664b26c77f723ab80e01d6d71b75e038fe"
+   "sha256": "13c46195600c0dc664df69248d01857feb076bb1b0aed755d4c61ef1d9c75d6a"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallRopeEnd.nif": {
    "bytes": 42027,
-   "sha256": "0f902c8009b30407873525726034e07de05473927885cbbb6240d2e6297a67b6"
+   "sha256": "9d729163e7c7e340bd6432882db193a123c554398fb4d14479dc6d1c7b37eb0f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallRopeRail.nif": {
    "bytes": 67348,
-   "sha256": "95956228a48b2e146b4bb22efdb8794960f389c3c0cc2fd2d5fd5d0defb23eec"
+   "sha256": "4800456cc367f46d9418214ab1299eb90704317e6dad57d072652656021db885"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallShelfE.nif": {
    "bytes": 9162,
-   "sha256": "f95723f6f9e3efbfba5ea850d2ccd105a84bdfa98eedb32b2af4b3336f436669"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDStiltHallStatue.nif": {
-   "bytes": 96048,
-   "sha256": "7e91f0bfe67f45eadb10c8aae7899ca2d050dbe614e789a4264887c8f13fc88b"
+   "sha256": "4e0c6b8111b668c7f515f9b745c38c4450de54be827a85f0c79219388c61609c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallStatueS.nif": {
    "bytes": 252392,
-   "sha256": "7054531597847ca943a9e9487a88ef9815a3c8161d1ecedc0dff59c8614e067d"
+   "sha256": "606d01a30b23f7c1faab79a1fa573367ef96d17888e6d3dadc259d8c49d8926d"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallWellSide.nif": {
    "bytes": 128252,
@@ -1899,7 +1811,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallWetBag.nif": {
    "bytes": 48966,
-   "sha256": "bd75967835ef55fdac0875537fb54c1901da34d03dfcb168de2678366683271f"
+   "sha256": "c83e91500afcf9d5883a8ecae230f3d6fd42772a2411301cd11cfc2f11e9fa7a"
   },
   "meshes/Argonia/StiltReed/ARGSrdDStiltHallWetCoil.nif": {
    "bytes": 26391,
@@ -1919,11 +1831,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultBaleA.nif": {
    "bytes": 24751,
-   "sha256": "f63592184c1124c30b17cf52228b67f08365110f178c7274509a91e7a335c749"
+   "sha256": "2df5348962fa66714b554e02a878249cd1bf90a7c6501d9d24078bdcfc1845a3"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultBaleB.nif": {
    "bytes": 24751,
-   "sha256": "fa6b847443045414f37443fda98c278de2809fb2d201af19c3223c51ca544f82"
+   "sha256": "0f18db5d5f513fe814a53cce39b42d953477629320eeff78d9d0a81319df0dc7"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultCatch.nif": {
    "bytes": 174582,
@@ -1931,35 +1843,31 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultChain.nif": {
    "bytes": 18462,
-   "sha256": "ba9840953522f436f337d4e3184637db26dce11d487cafb9b3d334629659fe7e"
+   "sha256": "a9d5aa3a494c27d8efa31ad0f1fd421b05fbec5e8b478daf599c83fa2eac1d70"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultCoilF.nif": {
    "bytes": 19369,
-   "sha256": "6486216cea6497f63229e648be5a6e3de937bf93c6556a54bd438989c3ca90fd"
+   "sha256": "cba4976f4635b5331a837e749cf3e15b210e085353e421ae3eb1485bc37c76e9"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultCoils.nif": {
    "bytes": 25150,
-   "sha256": "5b09028375fe11098a9541a8e0ec1b0da3f1ec641e950d747c0a3bf442779ba3"
+   "sha256": "85a6b6a04a6d837e76b387d79356e8143e8754d36e1636d94e0f6c79e535be54"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultHoist.nif": {
    "bytes": 126165,
-   "sha256": "495a81a3bc4a17f6d136977d4a42bcdf4a654419fa81a9bb3b4b2fb9d8e7b686"
+   "sha256": "411a6ae34b3ee06083df91db19e083d545299de481a517dbeb0d03555aa18892"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultHoistB.nif": {
    "bytes": 133622,
-   "sha256": "38ca2638e9ae059235474b47174da7cfad31df3d9755e68431aa9598369f4a6b"
+   "sha256": "96acceb95ba60581d91804815ac713697855ceda3a975951b1c3c8f441f923e3"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultLampA.nif": {
    "bytes": 131703,
-   "sha256": "111d85719357e8020abdc9d37bb04ed3036212a27a0488a1e93cfdb42a684435"
+   "sha256": "a33082e2a9beea21996eeffb064a21d0e4433f90f23ebc5a7a539aec134c7a8c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultLampB.nif": {
    "bytes": 122007,
-   "sha256": "685b3efc9f34077c6c565aea85cf8a0eb79e56b528a9e4d31b30a4c0a2e664d1"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDVaultLime.nif": {
-   "bytes": 64303,
-   "sha256": "804fb59931a8f269afe6517f0877f71150cf152cc0f3807499d84d0ad99d853d"
+   "sha256": "f16b45bd8cba0b60be5b7cfd611ac650145fa6db917c4a92b39134be020d6b01"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultMossA.nif": {
    "bytes": 24514,
@@ -1967,11 +1875,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultNetHeap.nif": {
    "bytes": 102229,
-   "sha256": "eda8860af73be19d9e5264dada697799dd18ed34f54d5dfe6dc4cc62e82159b7"
+   "sha256": "1687a8a1d95f7e94d0f7176a66683423a187592735e0a3a7bfdda3c57a847a17"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultRail.nif": {
    "bytes": 23287,
-   "sha256": "61b4ea271f55a08eea61d7e1a16da756dfa9afd2809660c69780b41cab25cdc2"
+   "sha256": "1ed82c1cd5c769341a259b8568cf1caf89a4d89bb21607e0dadaeae97d61f825"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultScales.nif": {
    "bytes": 130926,
@@ -1979,11 +1887,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultShelfDesk.nif": {
    "bytes": 9158,
-   "sha256": "bfead157af7a7ff5dd9e7a5ffa56f3ae4795741d5ff78795874790066ef9840e"
+   "sha256": "cf476479775096efb311d8d90c87f0507b24be7e794438a967d2508fa401ce53"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultTally.nif": {
    "bytes": 36246,
-   "sha256": "999164e402206e70a73b0329097641a6ef8e4c4bdf40b08cc3f6c9fa6220ab6c"
+   "sha256": "07810c3438b969a76a7dc4dec2aab42cfe5804637806d456e99ddff5b5137502"
   },
   "meshes/Argonia/StiltReed/ARGSrdDVaultWetGrime.nif": {
    "bytes": 223932,
@@ -1991,67 +1899,63 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseBagA.nif": {
    "bytes": 47180,
-   "sha256": "379d4058102304689f570a6b0f2cb53ec7561c1256bf489c6289090d44b6214f"
+   "sha256": "a1a2e968ad0a817bc320eb84657486270175a9868bffdab888379d9abc3f303b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseBagACords.nif": {
    "bytes": 1269,
-   "sha256": "50969a61b2780dbf8b95d47570f04f3e3866366893fdd3898a2effa1e6c9b255"
+   "sha256": "f68ae7e061a10f71aa14fbebf5363293e00b51d1aeb019f8ba580d2f320addf7"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseBagB.nif": {
    "bytes": 43612,
-   "sha256": "c174024cf79d8c9ee5083ff62572ccbcddb7763b1290daae04e823f9570efd2e"
+   "sha256": "a27188a7f32399d9349a57516e2c19ced5a4931b2855e9c69f692e3c122d3a80"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseBagBCords.nif": {
    "bytes": 1269,
-   "sha256": "42a599efb17aea8d48aa4cbe6cc266d2a53a6620cc08d70094ce1c1a42faf4ef"
+   "sha256": "52ad9ed8805858f9d4c642d72b96e6a667a3552fdae26b04fd02aa61e78c0cf4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseBaskets.nif": {
    "bytes": 109131,
    "sha256": "4e74eb9c2510141282f74216c13ab6d30ee5e309f65c14c6f553142d02a67077"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseBlankN.nif": {
-   "bytes": 86798,
-   "sha256": "d3bab4eee05016c071259b3fde51226a33910cb940aa6479289d12b6ee65cdf6"
+   "bytes": 86734,
+   "sha256": "8c09b6cafaf6309f7123fe43641f7feb9f65ea90905a4ae9be629f28fb337668"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseBlankW.nif": {
    "bytes": 91254,
-   "sha256": "6c824fcd9cab0da67411f8349307e25c988327a040a2c98740fbd8e7e30af857"
+   "sha256": "7f0ba2bf73392d59375b122e33ce3792507cd7bcebbc1176e1f1ea8aeface356"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseChime.nif": {
    "bytes": 9056,
-   "sha256": "3909b372201f7a0cf12940f9c2402e76f9d2b5d5b55a0514a65c05f0b888302e"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDWeirHouseCoilA.nif": {
-   "bytes": 29141,
-   "sha256": "880c227875ee7d47c0d41c54dc55e6b94d940231572c9f89b7e631b75ac7299e"
+   "sha256": "e4c81ac56b48a44d765039032c02ed06b35bc573859489922fe16262f140f7e4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseCoilB.nif": {
    "bytes": 30849,
-   "sha256": "495ae0942c1c3acf689ca6eb038940fcf30864c20e595f15e8ff25142dc4ab55"
+   "sha256": "60f2fa0b54f3932d21cb55d710c4355475557181b0f7043cd673f2cfbcdd2633"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseCoilD.nif": {
    "bytes": 27105,
-   "sha256": "dbe2032aa8aaa94732da6ad45b7e70bdfc5dd38eb30df3ac60c3f783ba2f985a"
+   "sha256": "ab3f8bf8b1c6dd6c6563e274aab2b867245ad0bf44073c4fe980d3078c157b2f"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseCoilE.nif": {
    "bytes": 30849,
-   "sha256": "f2948f4b60cf240fde907aa74b01a99e52992407ee387cb30b09f41add14c6f1"
+   "sha256": "aa7b774eb402e95bd32aa58c7241bad47c53640a0656fb33311eaeaf00ab37b2"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseFishA.nif": {
    "bytes": 1817,
-   "sha256": "60cbbdf921d06935d0c627a11052cc298de44b4d5cdeb0e9e8fce7a7e43319a3"
+   "sha256": "fa6cb4dad41e554cbfd1747bed634c03f08bc7d8f1bf1925dec6c2dd16825ba4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseFishACords.nif": {
    "bytes": 1270,
-   "sha256": "2df383682695b6f2a82652a31136b46d7a0dc65c58634311ef2e5404af4e94b1"
+   "sha256": "a21182828b2664d91d5d6a4949d3194f1d7c6894893a117db19d0be85e1e0bba"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseFishB.nif": {
    "bytes": 1817,
-   "sha256": "2317315897eada9a14ab4925f78e4be36bc0a67207578a0af5660bcec7703183"
+   "sha256": "dd8dd09ec569aff0d13d528cd451af65472b126e1656dc5fece78e1e29370ac8"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseFishBCords.nif": {
    "bytes": 1270,
-   "sha256": "97c3d6ab2f4ed6213c1fc39c52011cff9758725fef0647608b4f1274f57ae3a5"
+   "sha256": "47b285d9b9c68d80d44f3a6108b7695b0577630155c6651eaa32fb655979b6a3"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseFloatHeap.nif": {
    "bytes": 157109,
@@ -2059,47 +1963,47 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseFloatLine.nif": {
    "bytes": 61917,
-   "sha256": "5b4cad36553b62d74fbf315bab235a982c9c9e2fd627836c1ef3207d6d70fb72"
+   "sha256": "1171d1eac2d53dc6ef58c8c8f9cdac682d8b622271b909f70eaa687e658e93b4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseFloats.nif": {
    "bytes": 20362,
-   "sha256": "48fd2f173cb6890e9ba421e4e39fd2b1179518fb96b6eae46601b68fd8be2bf4"
+   "sha256": "568ffdd264806cb75b703148c0b46f45c477393587a87f2bcc5740d1ffb97061"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseHang.nif": {
    "bytes": 42068,
-   "sha256": "730bdeb220829d9109c0bc6a2fad43ab82a71c228569d70e2643bd80bed6a50b"
+   "sha256": "6c30bde9150b61dcf63c4569c00ed0c3fde66d0ff5dd787eb0c21acd7549ac97"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseHanksB.nif": {
    "bytes": 165098,
-   "sha256": "b2e764fa97b6a127236bc793df063ec16b59d69d71e19b27928aa1018fef6a0e"
+   "sha256": "36b497d785a47ee2525d78df0c4998bb473c4a777304afdf51d8b67d40c3628c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseHerbs.nif": {
    "bytes": 1817,
-   "sha256": "561dc0b7c08671cad1293896450403f182d3f41a72597a1ce00d3a112f104e9a"
+   "sha256": "3dc8700c22159c871f59bd471914f459951998e140ecc446782e1f6fd58e428b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseHerbsCords.nif": {
    "bytes": 1270,
-   "sha256": "636b740acd658b40e88b4aa4ef27554accad11c51223960b6db981857ab99510"
+   "sha256": "07296674a908170c432cea8792d1a1c8ce365359cc37a2cb968d6bc9142ece1c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseLampChain.nif": {
    "bytes": 13608,
-   "sha256": "4ae1f7e8d6d60d79bf4a8ea66bd306ef2a026dd74b6105e849134389155e09b4"
+   "sha256": "acf9b32b4ce700cce14325587978f26d23d8b51e596d40b974d6de7783710ff4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseLampN.nif": {
    "bytes": 29108,
-   "sha256": "344e852a07371bcea32f926d6390f100b4ff7d2110654e3e023b522206d46a9e"
+   "sha256": "fd52803c927e6e384408fad2ceeecbfce0d4989044aa6fc07c7d73befbcc4ff8"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseMatBed.nif": {
    "bytes": 157286,
-   "sha256": "c86807e0f97fa2cda684cb3fe6377b5a7414c7062accea7e82822ecc89085f94"
+   "sha256": "a990003281090f9e323f2e199236bc3c5fdf701d4236b25d2f639c886b04019c"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseMatDoor.nif": {
    "bytes": 207087,
-   "sha256": "f6516f0e30e808490b5607ab28ad820aedcbfed3ebd1bba1be847ae989173d6d"
+   "sha256": "888760d3a5892124636e280e71e1d35ff954450a0aaf80c2d6438a72c8618b0e"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseMatHearth.nif": {
    "bytes": 132833,
-   "sha256": "488a5c70f720ec070c544a4ce9b9867da6c5ec9a95d56307dad3ce9c2b517c14"
+   "sha256": "36c94f03aacf68b0a67c4b8ff1f189aeca46f8d2bf26db6f05e50f113a5961fe"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseMatHole.nif": {
    "bytes": 148559,
@@ -2108,14 +2012,6 @@
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseMatHoleS.nif": {
    "bytes": 157812,
    "sha256": "ac96885f98dbf3e173dc51a8762db97642c1a04abf85dc0a8467e69c739fcf85"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDWeirHouseMatMud.nif": {
-   "bytes": 122411,
-   "sha256": "336897c9d4d8af30f40606e0594fafb57cfe61df273239e62f1ecb54774be6b2"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDWeirHouseMatMudS.nif": {
-   "bytes": 115218,
-   "sha256": "2c72da165a4127d8a524b0d72c983e98729a9f220adc64ae5b4bfb7ca3e22bbc"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseMire0.nif": {
    "bytes": 19593,
@@ -2139,27 +2035,27 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseOars.nif": {
    "bytes": 7408,
-   "sha256": "1202774880f69840958bc745becd7f9796d10d869181f3e08e98ae87f5060ce2"
+   "sha256": "333fc0fe1e93bba1e657c20bed42c72f4b0018df0e2031520d5fb501bc6c2bf0"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHousePoolBag.nif": {
    "bytes": 48967,
-   "sha256": "f939607b61cd8d11bc9ad8fdd3f998007f00a480a260ca3449321179f0517c48"
+   "sha256": "a4a24a676dd473d7e663da5a99748eb3ac2ec63435aa6f8928fcc9bf3e000871"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHousePoolBag2.nif": {
    "bytes": 47184,
-   "sha256": "bd6a922308179a140740c12c8cf663ebf7cc9e9b80c699b0a2c7fc9af1f0f49b"
+   "sha256": "1149ee153157dfa1d0c93607002a9d7b30a538df36be39e5a683a3d6e46ac764"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHousePoolCoil.nif": {
    "bytes": 26392,
-   "sha256": "28d192c48e3e18c0237f0294fee955c9a8ee1b5145312e5847f65dc108ba7ec3"
+   "sha256": "cb1fea8a3a00bb6c7856abe9d0416691fadce76d4462e779941f1fe7a265fddf"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHousePoolGaffs.nif": {
    "bytes": 39772,
-   "sha256": "b986f8d7dc36aa19793fb302ba85ce2adf4a2137d5c81ec61b7a02fc9d47589d"
+   "sha256": "d8c1c434e34d68663102d876e5399ba94e792ebdf0f52c24bec3c16df07edc95"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHousePoolLine.nif": {
    "bytes": 53239,
-   "sha256": "63d7e4cdb3c994183625e34c93bfde5e0f8f6f3baf06cab30c43e38d613a6408"
+   "sha256": "880d7d4fe18ffd774e043c72d8132153b72b93624ef9dc96332d4be63c7fb81b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHousePoolTrap.nif": {
    "bytes": 21435,
@@ -2167,7 +2063,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHousePot.nif": {
    "bytes": 41497,
-   "sha256": "7f4b7cebe6b912e123291fdc0fab2bbf66bff357b91f2f020f87f301e7a10b25"
+   "sha256": "0ce040c66ffc4cba58fa7b92903bfda0c35575af7ca0e5ee5491d5e09046767e"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseRibs0.nif": {
    "bytes": 161705,
@@ -2187,11 +2083,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseShelfN.nif": {
    "bytes": 9162,
-   "sha256": "c58295aa876d6479df1fdfac78f0a603b48de5ad289e9fd4b824e55c4e0be1ad"
+   "sha256": "228b8188173995497e0fa7922cda05a732c36ea396bc6ae433e1399072e6c155"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseShelfNE.nif": {
    "bytes": 9163,
-   "sha256": "7009af57e195a9a7d096c5d507dae2bb69878fd1edd69b9cf902ecec0a06b900"
+   "sha256": "d1f183ddf7163f864e5a476701d449eb4c3339a58a832b17b85e63fd08ea55aa"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseStore.nif": {
    "bytes": 72640,
@@ -2207,11 +2103,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseTableCoil.nif": {
    "bytes": 18309,
-   "sha256": "421f646a060d0d2123296ae73788a8eae541d2cb3e934222f3aeb8779d61e9e9"
+   "sha256": "bcec0d24621191f2ecdab6000d768b6bf354967093ca7134843d451cf437066b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseTableCoil2.nif": {
    "bytes": 15034,
-   "sha256": "6d6f594063eae44c621f19f8b499cd76540b88857eaa48382531de186df2e138"
+   "sha256": "72f080773e6f4791741d7574bd6bfa2e0145f5b47b0843fe4e7c564838a326e9"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseThrowN.nif": {
    "bytes": 36898,
@@ -2223,19 +2119,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseTraps.nif": {
    "bytes": 61576,
-   "sha256": "db8334662044c978fcc02bccb2825d503d2a2c7b498093b1f7e1f5e80471bb7b"
+   "sha256": "16ff1e98dbd4900cb5f8520c6951f56e06c19643216a5d289b11394feefd4a0b"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseTray.nif": {
    "bytes": 19596,
-   "sha256": "12fb738145bf840ea1bfc156c05c9d371924600a558fd8c8ce1dcd5eef7f86b9"
+   "sha256": "23cd1aabdeb68ffd85bc898f8a7260dc9b39d137deaa4a35cdcc223ecd6f69c3"
   },
   "meshes/Argonia/StiltReed/ARGSrdDWeirHouseTrayCords.nif": {
    "bytes": 1269,
-   "sha256": "d620c424bb28a1552a00a23d13968adfcdca8766ab1b795ef47d277d67d434e9"
+   "sha256": "3e76ed7e710d6749073f35f4fc33693abfe57077aab64701ec8e53c7a2d77744"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeck24.nif": {
    "bytes": 35074,
-   "sha256": "95944d724ba5aca4406805dd8c86d0211e52bd252f0b6c1a6b2273be43aad9e5"
+   "sha256": "2c2e899e1738dbc72fa5853087318b81793c112634d54bf781ba3b0a61347b21"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckFront.nif": {
    "bytes": 98546,
@@ -2243,51 +2139,47 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckLow.nif": {
    "bytes": 73270,
-   "sha256": "4a8c978b636432069cc2d7579a1cf4595db000c2e8df33b4a94e11dd7e03b78b"
+   "sha256": "1322b1597b4e325b6ffebb0d39d1f452285dc9702161137a827391069a45389e"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckMend.nif": {
    "bytes": 86752,
-   "sha256": "92d5c6464cd18eb6a3550f7b9c433d998b3a398c2488d9b1c84cdce011e2a5e7"
+   "sha256": "f869ab9a03c6f2ebb19803d358e04064cd78595ca61a3e6b7fa2a813c773a7c8"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckPost.nif": {
    "bytes": 154000,
-   "sha256": "363242a048248c1ac809555af3791ecf2ff9aae09f1a95aaa84ba05ebc56bab0"
+   "sha256": "e2c4a0c20ab69e807d56fd1b893dbe893c3b000b0ab5f7203e6942e29f2a3c73"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckRose.nif": {
    "bytes": 194265,
-   "sha256": "155f1f73b23b0f0e25834ad084b2198bd2072821b750aa5ce736865f6361574a"
+   "sha256": "68f29d8902c4ef06689c3b11486a78c8bc1109c4ca57b9074d1acbefbc4ec184"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckSquare.nif": {
-   "bytes": 106851,
-   "sha256": "fadcba87d1b6e708c8ea74cfdca5fd3a0012e42095b6b2b379cdffeb03ec2732"
+   "bytes": 106883,
+   "sha256": "4a2170ce0920a3d1c8566b30d3e7cd6f9c840a96d53b0a0b8ca811a08083fb95"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckStair.nif": {
-   "bytes": 39906,
-   "sha256": "14a256f29b893f596fb7b7af6afd37b249b2cb0c2f45766003b405a2ceadbea7"
+   "bytes": 39874,
+   "sha256": "42da998bf613ffe49d4bb42ca820b835f8b6d72fdfe1580d0662b007dfb81573"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckStair2.nif": {
    "bytes": 43697,
-   "sha256": "ce08784d023b27514839d50822f8d0e952f624f0ca644fbf838cddfca52995e8"
+   "sha256": "8661877da08109833b25fa74da6291eebb48d6bdcc17cf65b8eb3fd006e0df84"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckTipped.nif": {
    "bytes": 79005,
-   "sha256": "4cadab115b16f4f3048bcc4143913938ada9b112afd4e013201037fc040210c0"
+   "sha256": "fdb20dd2da221dc251715cae3ff677ce9e64aed151ca74151320213c730bc140"
   },
   "meshes/Argonia/StiltReed/ARGSrdDeckTurn.nif": {
    "bytes": 39649,
-   "sha256": "67d7881c379d4158451699638e1bf6551f9d1ce689d08d17c6bf0b1f88af6a10"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdDeckVault.nif": {
-   "bytes": 71470,
-   "sha256": "02170fc2c0645e881cac65078f8c90d8e64e9e8de4c1a6b02e545e011f171fe8"
+   "sha256": "bf4083da66f440c6153b419bfea1c0894b04e49799a3d3993851516f613987ce"
   },
   "meshes/Argonia/StiltReed/ARGSrdEmbers0.nif": {
    "bytes": 138430,
-   "sha256": "b4bf281c242981468fa8efab72b73089a9204f95579d6ee59cf2ef3dbd2c0e26"
+   "sha256": "9b33825df9729f00a20375ecbeef44369eea8af5507cdd3c20c7e9fb4f4b715b"
   },
   "meshes/Argonia/StiltReed/ARGSrdEmbers1.nif": {
    "bytes": 190731,
-   "sha256": "c992c6d5d4fdada8f74517e46e15dd46e168ef54d0cd8152958d1d58c4bbbc6f"
+   "sha256": "41c6e3039177d7e1c145191fc61579106ea74ae0f3ee705b6aa68bf1e01dcf1c"
   },
   "meshes/Argonia/StiltReed/ARGSrdEmbers2.nif": {
    "bytes": 190731,
@@ -2295,23 +2187,23 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdFence.nif": {
    "bytes": 30953,
-   "sha256": "ec8ec59e464ea813ecf21f499a1edb0ca4f59811e44cda2dd21192d0d9b8441d"
+   "sha256": "56c895dbc3c742aecbf8a42cb2cce318ef358d03ee6616a22148a9f9e0e321dd"
   },
   "meshes/Argonia/StiltReed/ARGSrdFenceBox.nif": {
    "bytes": 22473,
-   "sha256": "57a51d0415c92fce5424225f6536aa877d2a910267d35be1a6390eaae792e402"
+   "sha256": "340bebca4d708fc849ab560543cbf3b7e883d9d5a5d83c82b89d208fb8912e7b"
   },
   "meshes/Argonia/StiltReed/ARGSrdFireEast.nif": {
    "bytes": 102654,
-   "sha256": "080f4d3769d17e9bf993ef9678ec39e1765659a2d3bdfa736a1b4800171172de"
+   "sha256": "735d36f9954374499269a3dd5180b5f83bb050d2138b055374985be568d2db68"
   },
   "meshes/Argonia/StiltReed/ARGSrdFireNaga.nif": {
    "bytes": 111292,
-   "sha256": "7e00ba64721f9f738cd345303101d470876c47ed08ed9ca7a8b7c1445d16878f"
+   "sha256": "1c9346c2b7adedff6c3bf10516201bb14195f76004239b3c1fc316ee49aebc70"
   },
   "meshes/Argonia/StiltReed/ARGSrdFireOut.nif": {
    "bytes": 100333,
-   "sha256": "685a432ecd11bce64b553e05252989168a3f898c3815a6bb8c9e4804c8e31e6e"
+   "sha256": "1c7212f419b4df19773b49566b9a12090bbf5af80e2c2b199041bb8bab53d210"
   },
   "meshes/Argonia/StiltReed/ARGSrdFloat.nif": {
    "bytes": 14495,
@@ -2371,7 +2263,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHamB.nif": {
    "bytes": 30465,
-   "sha256": "47e33693f14feda3c4b1f78c06b41019382c27a625b8ef9e5e24a1023576dbf2"
+   "sha256": "1cb55bd4b4cd9c3875bd4c6607715ccd9fc0e9d6c7cf18fc35624290909b6756"
   },
   "meshes/Argonia/StiltReed/ARGSrdHamPost.nif": {
    "bytes": 206837,
@@ -2379,19 +2271,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHamShip.nif": {
    "bytes": 30468,
-   "sha256": "169790c87460937bc1c225867c97e023d853fde8c5cd3c5cdfe7446550deaaef"
+   "sha256": "22b85ecb20226ec669fe47597d51b658764a60ae77e2580baf48a6ee06c4bcce"
   },
   "meshes/Argonia/StiltReed/ARGSrdHammock.nif": {
    "bytes": 28776,
-   "sha256": "7092f4e9c2f27c0a81f8b36b207cca78eb6bb5dbb2e8948d7806be02452e972a"
+   "sha256": "c82f54b833470ed8f229060a80d7ddbaef6535e08e01e6986276fc975e96e604"
   },
   "meshes/Argonia/StiltReed/ARGSrdHammockOut.nif": {
    "bytes": 28779,
-   "sha256": "030574b2ac4f88285aec1d6ef4df0bd3f737ce4e87c3f9a3d5968bfe57a5cda9"
+   "sha256": "be2b4849d03845b5546a78e49e33e0e1cddb1cdfcb32ca3f820e7a2ec93ebe51"
   },
   "meshes/Argonia/StiltReed/ARGSrdHaulRope.nif": {
    "bytes": 3078,
-   "sha256": "78b75ae1e9cea6b94dc4bb7c46a84f8a9574e6522691300bf27396bf7f51932e"
+   "sha256": "099055e0faaa4f0256a747195865d9657adce728813f2aab41d21a833d795166"
   },
   "meshes/Argonia/StiltReed/ARGSrdHeadSquare.nif": {
    "bytes": 15544,
@@ -2411,7 +2303,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHearthHall.nif": {
    "bytes": 174410,
-   "sha256": "40d42dda6bf6e1cfff305565008503a22ca319ddfd1625e59f7e6c2ca31d9e39"
+   "sha256": "072e47ec16f045b50f85eee0d3a4d9b8cef8e1ae9bb0232244d2fca7e69df9f6"
   },
   "meshes/Argonia/StiltReed/ARGSrdHearthIn.nif": {
    "bytes": 180067,
@@ -2419,7 +2311,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHearthOut.nif": {
    "bytes": 92980,
-   "sha256": "084401f29a6c26bd31bc250b93f6e3910cc7aa52aa10c7390816cba9ba6c7b13"
+   "sha256": "4526ba72469892db2a364c569cb498efae86c225dafb5f5cfde255de59c08a20"
   },
   "meshes/Argonia/StiltReed/ARGSrdHearthYard.nif": {
    "bytes": 106314,
@@ -2431,11 +2323,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHedge1.nif": {
    "bytes": 89578,
-   "sha256": "6258dfa6447c02bc2bf4a4ccc82a448da3960e1db727f08f0017dca26c907e77"
+   "sha256": "358b83dbf28e8b76a7561d7e67b0ee90701942dcbe410eb267c692b1dcc15d77"
   },
   "meshes/Argonia/StiltReed/ARGSrdHedge2.nif": {
    "bytes": 79866,
-   "sha256": "bb3ada8518a9e3e7d38a092d9b96bd2f3afefff6f3880dfcb4c2b7239e717a80"
+   "sha256": "77a0c6fbb287c3e8050884131abc895714cbc8854d57f99f9014f4112e61cba2"
   },
   "meshes/Argonia/StiltReed/ARGSrdHedge3.nif": {
    "bytes": 82286,
@@ -2455,39 +2347,39 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHedge7.nif": {
    "bytes": 80206,
-   "sha256": "9fbf76c45a74bc7ba45884a13f69e5d375b0ee271b787d58c5774cc2a6cd90aa"
+   "sha256": "5aac587490262261769fb51baaccfdc47e70fd4468539f8aa913f30237901dcc"
   },
   "meshes/Argonia/StiltReed/ARGSrdHedge8.nif": {
    "bytes": 79810,
-   "sha256": "cba70a7c8acf1e41024102efe6d209739987f5d258d6678df1509e3d7bb3d8d9"
+   "sha256": "bd3e5cea083951278de9d420106ece5a979a2dc9a853df63903489f543fe5c5c"
   },
   "meshes/Argonia/StiltReed/ARGSrdHedge9.nif": {
    "bytes": 72046,
-   "sha256": "dd3a23b9dbd425cd1d29a0b5e2d8ab2854ccecff8aba857dc1a1fc7f6fa536e8"
+   "sha256": "60b39e60bd71b1c514e80744013aeb0cd4327bf4bb41a4a3410286dce38c0793"
   },
   "meshes/Argonia/StiltReed/ARGSrdHideE0.nif": {
    "bytes": 29542,
-   "sha256": "3bdaee78e433bbde6d5c4c166fbaad715f79e2303154ba54823863dceae10517"
+   "sha256": "1c59b7f2eee1063d06bea32071c762dbcc46c1caa7bfb73be06f35f4f10ba4ff"
   },
   "meshes/Argonia/StiltReed/ARGSrdHideE1.nif": {
    "bytes": 29542,
-   "sha256": "a42b0a83192741302ac70a6b8421541c38468f319bf938ed2cf658cd1383476e"
+   "sha256": "3940a62d39e03ea3a78b2eb9165fb9ee9ec98f24c35ee459fcd03371015e2d35"
   },
   "meshes/Argonia/StiltReed/ARGSrdHideE2.nif": {
    "bytes": 29542,
-   "sha256": "3f73550686731247910fece17ae8335ac09691d86c084df7a57a52c97ded17b3"
+   "sha256": "13084088ccec69860d62d7cd7b44a3d67aec0ab17eb6489d48d6e84584da3c94"
   },
   "meshes/Argonia/StiltReed/ARGSrdHideE3.nif": {
    "bytes": 29542,
-   "sha256": "5ad2117b7cbdfdc72f07bbb95db41718b10d2f30c0cfd6b4ceccc40251a56e33"
+   "sha256": "ee00b4f400bdf3324e711577ab3e3bee3ee502070e9fbdd882fac0b3b6e1682f"
   },
   "meshes/Argonia/StiltReed/ARGSrdHideW1.nif": {
    "bytes": 28270,
-   "sha256": "d63dfb519b04833fff3808824a244508531f8cf8920510b8f1af45ed69020286"
+   "sha256": "5c23a37063ebecba1ad6f6bf87441a3ecde9fabd5824d3d029eacc5f8dbf9837"
   },
   "meshes/Argonia/StiltReed/ARGSrdHideW2.nif": {
    "bytes": 26998,
-   "sha256": "6ed67ac2183fb80943e63bb1838e75756b1aeda49889b0fea33010969cf83f26"
+   "sha256": "16ebb8026e84a7b5743181bcfd323d65dea6fbe15b275282a76cd76a353b9a34"
   },
   "meshes/Argonia/StiltReed/ARGSrdHoist.nif": {
    "bytes": 182526,
@@ -2495,19 +2387,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHouseLegs.nif": {
    "bytes": 8494,
-   "sha256": "f5f66682a146b15d4e3b5e72d7df9e2593ef45ea60cf8c1d821f63be9a6abe52"
+   "sha256": "822a3fd927d4464e7d4be6f3a99077b5bc7470625d436576fd002cf00cc9caa7"
   },
   "meshes/Argonia/StiltReed/ARGSrdHull.nif": {
    "bytes": 572620,
    "sha256": "f6798ead4693723a38b00abcb21b92d412b43e2199a3036e8af857efcd4dfd45"
   },
   "meshes/Argonia/StiltReed/ARGSrdHullFloor.nif": {
-   "bytes": 97948,
-   "sha256": "4c35f13e3053273514edbae6cea1e9afc230bb05c665ff723641d44d56443a9a"
+   "bytes": 98044,
+   "sha256": "5be5137ad65f8d68ec34e5016f5f2ce603f0499541962d3d0c26bbe72821d04b"
   },
   "meshes/Argonia/StiltReed/ARGSrdHullLegs.nif": {
    "bytes": 11673,
-   "sha256": "9076e524f0d646e78364075f859ea1970059136a03847154f65314dd4f93c6b0"
+   "sha256": "3364b3ed8db6bf5f6e95851c4b1661a1ef5a486d501a02179fd9a12b5863b94d"
   },
   "meshes/Argonia/StiltReed/ARGSrdHullRoof.nif": {
    "bytes": 1152141,
@@ -2515,11 +2407,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHullStair.nif": {
    "bytes": 7498,
-   "sha256": "acbacf619c259de2deb1f3ea51570baafb2e4e83dd543e49c3773646b78e0a98"
+   "sha256": "57e33d7c5996fd56948e9b24084651f9ebab0087827eae9b1fa27c3d55338c32"
   },
   "meshes/Argonia/StiltReed/ARGSrdHullStep.nif": {
    "bytes": 33781,
-   "sha256": "2b2501396fa7088244b281ea32b01ba434497b6d4dcf8fb72ad1979ad5860902"
+   "sha256": "bb749b9033bd01bc675ba7021797c0d8304806d360f06f2f79340a2c63ef6767"
   },
   "meshes/Argonia/StiltReed/ARGSrdHungBiltong0.nif": {
    "bytes": 24865,
@@ -2555,7 +2447,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHungGarlic1.nif": {
    "bytes": 32748,
-   "sha256": "4b62e7433e445d050202510ba085520c9b14e03c9c860ae9363ed09dd6d712fb"
+   "sha256": "8770715bd36dd2787857c9d7971081fd3cdfb05b32d5632a133099b1fce057d6"
   },
   "meshes/Argonia/StiltReed/ARGSrdHungGourd0.nif": {
    "bytes": 9875,
@@ -2627,31 +2519,31 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdHutLow.nif": {
    "bytes": 444989,
-   "sha256": "ff533722c4285736489f887478c7681b1482187b47ef5d93bdf4b863e1d304ad"
+   "sha256": "cf1537083f7411a4bf4852a9ed90de78788c87bfd568d69b3c16b1d95c5ff2e9"
   },
   "meshes/Argonia/StiltReed/ARGSrdHutRailHigh.nif": {
    "bytes": 82036,
-   "sha256": "3c95ed7d05e7cc1dfce78b0739fb13185aafb8339f79aecc0a7d12650867671b"
+   "sha256": "1c187a3db22859db1b439e733cc96b8a8fae7114793443c7bcf7f31cd5dd550d"
   },
   "meshes/Argonia/StiltReed/ARGSrdHutRailLow.nif": {
    "bytes": 82035,
-   "sha256": "af4fcb50c9a67b9198c43c868654954a39b0e4a3288b4fba083abfccf6003528"
+   "sha256": "ca0509b5f90d3283cff35b401e788e3815d3c52b4feb164e89a313ee472b5cec"
   },
   "meshes/Argonia/StiltReed/ARGSrdHutRingHigh.nif": {
    "bytes": 76400,
-   "sha256": "52d52f27d2400f376be706ec3b9127e15ce216e1338e9ea500f4be6fde507814"
+   "sha256": "24ca833ba62ca50b66b9f709e521cff18658008c80cc9309869a512967cab4f5"
   },
   "meshes/Argonia/StiltReed/ARGSrdHutRingLow.nif": {
    "bytes": 77151,
-   "sha256": "a8afc80f3e53aa9b3d5ea28892311b346400aa57014877bcd63c1affd2b194b7"
+   "sha256": "c29612a3565b2f2c67f3bca9694c13655c2f3e7f432dea8e271c8439d5f797c4"
   },
   "meshes/Argonia/StiltReed/ARGSrdHutStairHigh.nif": {
    "bytes": 56829,
-   "sha256": "97c4e29c80bfb651f8b8d6cb3302850293156580ee84d6ec896da9a5794c6f69"
+   "sha256": "a124719d709fad9cd23cefbf09d4532fdc359e1b171268c854b5ffbeaad71f3f"
   },
   "meshes/Argonia/StiltReed/ARGSrdHutStairLow.nif": {
    "bytes": 35116,
-   "sha256": "01a730783b182fae508629ddd4b3a35daca9a6f875ddecca1b259a294bb96b45"
+   "sha256": "9bfdae92db94e115c3fad88d5692c44915362cce647f4e96663623387bced2ce"
   },
   "meshes/Argonia/StiltReed/ARGSrdInBurnt.nif": {
    "bytes": 905375,
@@ -2675,7 +2567,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdInHullFloor.nif": {
    "bytes": 36440,
-   "sha256": "cf5287201024b429bc534c07be5bb0e1d1f26d38d716a1f023cd5dc928892feb"
+   "sha256": "8798615e0ff2ce7768ab388df3b43ef279d60ff85dfad92d8365c572ec1345d7"
   },
   "meshes/Argonia/StiltReed/ARGSrdInLow.nif": {
    "bytes": 1419837,
@@ -2683,7 +2575,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdInPool.nif": {
    "bytes": 493638,
-   "sha256": "e0d36bffc4afa8be288f37efa3b7bba35613318596c140267987de5d7046fee1"
+   "sha256": "03dba4aa5d1ee66280a0d0b48fb2f348c5338da02844d9be23f82635949d04d0"
   },
   "meshes/Argonia/StiltReed/ARGSrdInPost.nif": {
    "bytes": 852397,
@@ -2695,15 +2587,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdInRose.nif": {
    "bytes": 1277698,
-   "sha256": "3fdcf2c3190f9dd8f0fdde325cea4f214bfb1a33cf9382ca60fcae9922efc8f6"
+   "sha256": "af6847c9db829c136475d7cefccfbe06aaa41bd98ed8ba00895199956c151596"
   },
   "meshes/Argonia/StiltReed/ARGSrdInSkull.nif": {
    "bytes": 1052372,
    "sha256": "cadd242b0de5b119de1ef7172cc31b14ab5346721227404edd76626bf5f6a0d6"
   },
   "meshes/Argonia/StiltReed/ARGSrdInSkullFloor.nif": {
-   "bytes": 24529,
-   "sha256": "4aff24aba6bac64cdad03847fa0b6f7c6595575e65d6c94c4909c30528e3ddac"
+   "bytes": 24465,
+   "sha256": "6f8d8bfa906912a7a87e8b15252a655aef8985316fe70850b44441cc95c103eb"
   },
   "meshes/Argonia/StiltReed/ARGSrdInSkullLining.nif": {
    "bytes": 913730,
@@ -2723,15 +2615,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdJaw.nif": {
    "bytes": 182483,
-   "sha256": "b6ae71897046f29e3e5ff22e50baa788c067c91fa8c156df9b144db8c768f0e3"
+   "sha256": "182a61d1741e70e95c09236331e7b7a4d9800866d59ff6c393941764665c8fa4"
   },
   "meshes/Argonia/StiltReed/ARGSrdJawWalk.nif": {
    "bytes": 69232,
    "sha256": "4c43216219231e39e885c2817ddd461629a4908f8b7b8b07e4bfab8f3ec52a45"
   },
   "meshes/Argonia/StiltReed/ARGSrdJetty.nif": {
-   "bytes": 104738,
-   "sha256": "5c1c5f9c9a2ae386cfd33303fd5258e22d48a7cf6530fcbefbf058a3f829bd45"
+   "bytes": 104706,
+   "sha256": "a5f3d723cdee12a9b3e3b961b069a0eea170112939500d513727ad43b0d716db"
   },
   "meshes/Argonia/StiltReed/ARGSrdJettyB.nif": {
    "bytes": 126623,
@@ -2747,31 +2639,31 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdLampB.nif": {
    "bytes": 32625,
-   "sha256": "041757fafd55b9dd4244357a17734d9d7695f8f655f499fb6428b6d4043c0c78"
+   "sha256": "4bdaef153a2886504dcd668fd780fab0202202ee049c4c5e34f5860f41407b31"
   },
   "meshes/Argonia/StiltReed/ARGSrdLampEast.nif": {
    "bytes": 39700,
-   "sha256": "3c0037ba8d801500bceb48940d28abf494c3620db1c9fe06e633f62e2f97f9cd"
+   "sha256": "a102057fe5f048e55349848a00a6c7d712e8dc169a3a60f658a43362bc6a69f6"
   },
   "meshes/Argonia/StiltReed/ARGSrdLampEastH.nif": {
    "bytes": 44040,
-   "sha256": "c2072435a52c80f620b6b6bcde3bd7d2f2d8797d58b4773c2926380abf4fe581"
+   "sha256": "02e85a1a4cf618fb6a3586f476f57b4634032b17994c78a49e3128efb1e93673"
   },
   "meshes/Argonia/StiltReed/ARGSrdLampFront.nif": {
    "bytes": 39701,
-   "sha256": "0249256227ff07fd6ae3394396ff557d2bc0f8ff895d93aa10b0a0c7981afcdf"
+   "sha256": "779aeda07ee4b34bca39379702be2f08cf5bfc7264ac665f882dc324d93cac2a"
   },
   "meshes/Argonia/StiltReed/ARGSrdLampLow.nif": {
    "bytes": 44038,
-   "sha256": "35104a46dda8a25d20a163ffa8af9692d1ab2e7c02efc3997b03f99756c42ca2"
+   "sha256": "cbef1a1ec6516ff2fc452fd9d5328627749e72aa804dcdab03921205a5bca517"
   },
   "meshes/Argonia/StiltReed/ARGSrdLampNaga.nif": {
    "bytes": 32628,
-   "sha256": "11c88814979397c6123e72b7e10e00a105e73430dae50fab2080ba0712e4b509"
+   "sha256": "7acd62ae24eda3532b5ea0dcdc694fe17c502a2d2da0278e79f3d3b7aa492b49"
   },
   "meshes/Argonia/StiltReed/ARGSrdLampPool.nif": {
    "bytes": 29101,
-   "sha256": "d1d90346130e3c51cb87e5bf7e9376bd7dcab33afb80a82450560129096c17fe"
+   "sha256": "4ad38a94f30d900e28c8fcadc0db4582842d2adbf7102c403ac7be034cbe48ca"
   },
   "meshes/Argonia/StiltReed/ARGSrdLampRope.nif": {
    "bytes": 21661,
@@ -2779,15 +2671,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdLampSouth.nif": {
    "bytes": 44040,
-   "sha256": "4f181047c6b52e0f4ef856065e54f9258c199f027b447d22002022d64e1f7eb0"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdLampSquare.nif": {
-   "bytes": 44041,
-   "sha256": "84072824beb02270cf65abc4c7263663c76bd764b5dee7fd9b6e874ea7fd3a94"
+   "sha256": "ae84f4ee4bb32f078c9063f8b8e58e0bbd16984e110b7b14a4dc76ea54e4204b"
   },
   "meshes/Argonia/StiltReed/ARGSrdLampStone.nif": {
    "bytes": 12952,
-   "sha256": "2ca20879c0a9fe20104c2fed17c3cdab178c6fdce1e383386c3826e933851dfd"
+   "sha256": "65d351a8cd2542e103258064d74225e564f404c165de19b038fcd8eb965de5b7"
   },
   "meshes/Argonia/StiltReed/ARGSrdLampStoneH.nif": {
    "bytes": 12953,
@@ -2795,7 +2683,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdLampYard.nif": {
    "bytes": 32628,
-   "sha256": "b6a5ec4dd52e45049be2e5b5379f6fda5bedcd4d819061259658cee57a0be08f"
+   "sha256": "89bc6ca593c393d95fd7b5d1a5f1e882332246445cf554526043f39094d0777d"
   },
   "meshes/Argonia/StiltReed/ARGSrdLandWest.nif": {
    "bytes": 56945,
@@ -2851,59 +2739,55 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdLeanA.nif": {
    "bytes": 41379,
-   "sha256": "ed47a6eeeb76b4f99d8f36a9c0a1e29e1c70a445f73428626e3d1789e40e5528"
+   "sha256": "5b9f5a3eb5c79abab7aa730c322de7ed97972f8f2760f0e368742e5a1d83a165"
   },
   "meshes/Argonia/StiltReed/ARGSrdLeanB.nif": {
    "bytes": 42531,
-   "sha256": "0da5566cac87c087bdf2b0a6d1ebeed61c1cad47ff560319ef31af4522e3da11"
+   "sha256": "9085873f6ee2bd284ec74c744a8efdecfc2b85f4fe2d7fc6ba5b597efb9a83ba"
   },
   "meshes/Argonia/StiltReed/ARGSrdLeanWork.nif": {
    "bytes": 48202,
-   "sha256": "e4f3189bb59400c0c762d6929a96234c01323367111910d95a7e36d540315d85"
+   "sha256": "861a3840bbfd4985858ed287aa4d453ce8f84295f0b4545ff228fc8eba2be390"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsEast.nif": {
    "bytes": 24261,
-   "sha256": "22f0dc67fd67bb9ec105a0b04b709422577fb43798f666412fa260fb23deeb0d"
+   "sha256": "47f7f55a27712ed1bd1fd10c6bcc26bba4c080af1d639f63b4d45502fd549ed5"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsFront.nif": {
    "bytes": 27108,
-   "sha256": "bd8cab0b13dbc947fb326a54571ec6a67deb3327e423ed14f9f2a7c81283e94d"
+   "sha256": "7f99cc076c686b34743956214f62d13167743d06695988146c308f86c270f8db"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsLow.nif": {
    "bytes": 16940,
-   "sha256": "8c42d320aa681bf6f0c67b25e523a96c576be6cc632ae2aff21c2e240a6b5544"
+   "sha256": "a6f963073800a9f00578ff4a7295f08bf188a3ef6d33e9ef7de5cbec7aa069fb"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsMend.nif": {
    "bytes": 11297,
-   "sha256": "e4e7dbfa4d8de15c501502117bf6c58b3f07e17dce00b127cd7f92b74952be3d"
+   "sha256": "2c65b36a601f9852d27e67230d05884b2b591bddcecd64efc15a35be038c9573"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsQuayEnd.nif": {
    "bytes": 9006,
-   "sha256": "eaa5fb94fef243713c1f8de3e797296c3a216714f3fcbf592a7b67ba9999f856"
+   "sha256": "093c2c570876c47944840ae8fbb889ee72d9deb8bf85cf7aeabe7fe5c60068fd"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsRose.nif": {
    "bytes": 132189,
-   "sha256": "59fdfecb801c767eaa59f7bdf5077fc80195ccb24fe78c1e350c754a446214be"
+   "sha256": "d469ccdf1de7ee6369f9da88928e2caaf7f0faec0143c2ec1081cb29129c5491"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsSquare.nif": {
    "bytes": 95303,
-   "sha256": "55ed92b6e69e7e20cabf1fa5beba490f931593e7358feafc574d0d09db9f17cd"
+   "sha256": "842e28baf33886682b63b463aeb7fa9198550dcdeb110bd3f75af98a8e1e7fd8"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsStair.nif": {
    "bytes": 39758,
-   "sha256": "237a24610e911bff48367222b876ef06c41d17c44669a228f01cd039cc6e2545"
+   "sha256": "74dc9b93a793ee668bc5d461d3d17767d903ec0fdf81acc3b82abaaa8ca8b3d6"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsTurn.nif": {
    "bytes": 40109,
-   "sha256": "1432841e3dca71326371bddcb23d9064b700bc36be5fd25b32f8ac1838aa9d28"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdLegsVault.nif": {
-   "bytes": 11650,
-   "sha256": "a533911ec0a6b3966d0f1a019c6aad4a1049b52bb0aa840f0538286bc0b97492"
+   "sha256": "ae6cdfaafb375d50eaf420277527368117c952cf408888a2e87769a7e94fe5a0"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsWalk.nif": {
    "bytes": 16589,
-   "sha256": "24f42b5adb69a6a0595a54681a203c4701968838f42549abe4dfa724ab00be26"
+   "sha256": "ab1f5f0bda10255b5f9c6a46abb685ab582b807217659ec3025ab50d5af6ca5a"
   },
   "meshes/Argonia/StiltReed/ARGSrdLegsWest.nif": {
    "bytes": 18969,
@@ -2911,7 +2795,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdLighter.nif": {
    "bytes": 117459,
-   "sha256": "d11f318141033cbba6b5b6b730057f6f0b6bd57f0820d174cb36a9b9c16f976c"
+   "sha256": "7295023212c8d9805df26f82580fb1b3bd92cddb91dbfdebaa724457dce4d322"
   },
   "meshes/Argonia/StiltReed/ARGSrdLogPile.nif": {
    "bytes": 23070,
@@ -2919,23 +2803,23 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdMarketC.nif": {
    "bytes": 44432,
-   "sha256": "4e33fbeebd172e997e009a60ebe9f5c722a565920ad46b3ac9add990f38b9320"
+   "sha256": "ea29d50ba7a212be48e58b14e284299a744e7efe6066a04f2cafdb8fe39449fc"
   },
   "meshes/Argonia/StiltReed/ARGSrdMast.nif": {
    "bytes": 279645,
-   "sha256": "c160e6dfd8bb81157d097ec81fee2701909e11813a0fa405cd5cb5b0482fd223"
+   "sha256": "79fda5cfc9f7b2bf40f5da5487272a167be556dc70570762b36777ca250e98d0"
   },
   "meshes/Argonia/StiltReed/ARGSrdMastA.nif": {
    "bytes": 55660,
-   "sha256": "2c2d4288e397eda36dbfadfd7492e49c64036e126498fe502e3811a2eb7f6547"
+   "sha256": "bfb59edcab6eb754ddee4f395eb8adaea3eb35c13addb53809da90d698d760a8"
   },
   "meshes/Argonia/StiltReed/ARGSrdMastB.nif": {
    "bytes": 45576,
-   "sha256": "0ae076176487918f97eb41fff7784409d8468fa0631eeb1b9c1c0484f27f0725"
+   "sha256": "ba29218557edb5d02a1223348f93a45061b1808706d62fa1569cd05e43323c0c"
   },
   "meshes/Argonia/StiltReed/ARGSrdMastC.nif": {
    "bytes": 40500,
-   "sha256": "4faca500386966d95d714f17a3524544a3705fac06faf7c5e8da210acab9abc6"
+   "sha256": "9fca3e6c5f869641c42fcc60876bc6aaffcbb5d8649ec19a5e45de953f8b2b87"
   },
   "meshes/Argonia/StiltReed/ARGSrdMastRing.nif": {
    "bytes": 206065,
@@ -2943,7 +2827,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdMastStair.nif": {
    "bytes": 70462,
-   "sha256": "b2c37fd79eecbd52579dee7e02894aaff7248444edf0c645402b35cbfa55fa7d"
+   "sha256": "0c9f021e553d2f36611e8469dfd6d420c862b56cb38860044e3e21e0b1b6dd06"
   },
   "meshes/Argonia/StiltReed/ARGSrdMaze0.nif": {
    "bytes": 38521,
@@ -2991,31 +2875,31 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdMazeWay1.nif": {
    "bytes": 24371,
-   "sha256": "2d33aad57921c1be81d86959f89da9d3e58bb4ba75df2f108f192f4a0bf79051"
+   "sha256": "2c46d7bc3d3d02f92f75f1093d9c8c8a1b7217da95170c90113c5b17c4b8f6b8"
   },
   "meshes/Argonia/StiltReed/ARGSrdMazeWay10.nif": {
    "bytes": 24308,
-   "sha256": "6333062f91e227ab22bd1043b1d09447013f876451eaf7f940ba7bcf2d2e5b51"
+   "sha256": "5c0bfb14bd94fa5a860267052edabb1da1470bf13458fba4cbb151dfc226308e"
   },
   "meshes/Argonia/StiltReed/ARGSrdMazeWay3.nif": {
    "bytes": 24403,
-   "sha256": "b68cf74971bbe57546214379deff268acd31e08090a081458283feee9dce7202"
+   "sha256": "fc781b2e4da4ac62f04363113015da4db4d61fb39bffba3a352abb964c860a03"
   },
   "meshes/Argonia/StiltReed/ARGSrdMazeWay5.nif": {
    "bytes": 24307,
-   "sha256": "d5be12f9de927aacbcbfd8e2ab06dfa2a24c3541cfbc58509dc05ae5f6ac78bd"
+   "sha256": "ba93ccd24134ce546455b186f84142e514997df0c6cae7e4918b72ee20af8875"
   },
   "meshes/Argonia/StiltReed/ARGSrdMazeWay7.nif": {
    "bytes": 24371,
-   "sha256": "3ff565970d84adc3d270c2be6e13568cfe014a2b6673c0ad63274e454fbfdaf4"
+   "sha256": "d43886bfd00f5971cba64dd0a6687f6cf4fafb2109e65cefae533ef6c1502e92"
   },
   "meshes/Argonia/StiltReed/ARGSrdMazeWay8.nif": {
    "bytes": 24387,
-   "sha256": "c7233f766b0f1a8ab391aba54396a3466d818f8ae7e9138f980c895fc236a304"
+   "sha256": "6b94425a739d75763e1a0582497121bd10a9482ad639a5c65705ec1a102d2d53"
   },
   "meshes/Argonia/StiltReed/ARGSrdMazeWay9.nif": {
    "bytes": 24371,
-   "sha256": "26335f781891e7a60c3eaa4814bad30241ff8d1ca51a8a8f790d3e6ad734c24f"
+   "sha256": "9cd329d81fc68f68348ebfdad08002043892a9eae089270394ac8149ca79e398"
   },
   "meshes/Argonia/StiltReed/ARGSrdMendRoof.nif": {
    "bytes": 296620,
@@ -3035,7 +2919,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdNetDry.nif": {
    "bytes": 46872,
-   "sha256": "552375a21a1a9327dee83c1ed43616495701e6b829098e7d0daaf820c8deebfd"
+   "sha256": "70827aea7e87c24c00f6fffb4661720500ed8b8f92631a8300a3c302fad3c628"
   },
   "meshes/Argonia/StiltReed/ARGSrdNetIn.nif": {
    "bytes": 164703,
@@ -3055,7 +2939,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdPitchFire.nif": {
    "bytes": 101075,
-   "sha256": "3f57dcb92d347037a9877aef04763c8abc1dd4134e67c310d6037d543955822e"
+   "sha256": "a377820b0431080765d4ea11b383cbfb73da4b6c48ac2ab789be84c4f7729b66"
   },
   "meshes/Argonia/StiltReed/ARGSrdPlinthRow.nif": {
    "bytes": 22755,
@@ -3087,7 +2971,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdPostSLow0.nif": {
    "bytes": 86591,
-   "sha256": "3f97e68aa8b8bb9815128a71d8fabfd256e0e6c73cf6f4227e4a5e6c9f451948"
+   "sha256": "0a1285ef5da40d939f93cb1e1770d7d40d40b8ce4af5e4284fac38fe65a72267"
   },
   "meshes/Argonia/StiltReed/ARGSrdPostSLow1.nif": {
    "bytes": 84547,
@@ -3103,7 +2987,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdQuayEnd.nif": {
    "bytes": 6131,
-   "sha256": "18126e11a32d5f12ec90f6e1e87cf6da68153b91e5d711bbcb8a1bf5c0ed3ada"
+   "sha256": "5d640ab5c810ad85a3026b9c28e7fafae727fbe0ccafd73bed13fdddd7d8de82"
   },
   "meshes/Argonia/StiltReed/ARGSrdQuayFront0.nif": {
    "bytes": 58744,
@@ -3111,19 +2995,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdQuayFront1.nif": {
    "bytes": 58648,
-   "sha256": "d07178b7c7bfc78d4d782ad9aeac62a3e60b0b8aae5d8b64a59791b6946350ba"
+   "sha256": "b373c68faf400ffb8e8bb3b70b595a0239d462f08728a348d1b13c51519e49dc"
   },
   "meshes/Argonia/StiltReed/ARGSrdQuayLamp.nif": {
    "bytes": 44039,
-   "sha256": "d2d6921e2a5c1be17dd4b69eb0ac5346f4aeff04f3ecca08e698aaa2ec9eb831"
+   "sha256": "188b4a8aca05f788e6ea07c3aa9a1818e15314047f22c4163176693654fa3ca7"
   },
   "meshes/Argonia/StiltReed/ARGSrdQuayStair.nif": {
    "bytes": 118697,
-   "sha256": "370e6baa02460f91d27f82d32e961905d3e9fee5b0d63109b29180f05ff164d1"
+   "sha256": "3a26d72a7642a4e2d3456a21db002c8523a8a52ad7de6b5e12f197f4d83f56bc"
   },
   "meshes/Argonia/StiltReed/ARGSrdRackC.nif": {
    "bytes": 25722,
-   "sha256": "835ff4d8a9b5e889e45145b8b87f6976cec14cb3f6927f8a620c04d0ee7bb365"
+   "sha256": "e19047c547ee41acb9ed36a742fc2d57a0a469db075caccf0a25cd98804bc12b"
   },
   "meshes/Argonia/StiltReed/ARGSrdRackEast.nif": {
    "bytes": 25725,
@@ -3131,7 +3015,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdRackSmoke.nif": {
    "bytes": 27418,
-   "sha256": "cc08ece8318295c2511bae0126598e45af37b53e3a2d249b4e29fbd6dc86429a"
+   "sha256": "d74c47eb71fb002bcbf4d8fa9e05bb11f0479948bbd89ea702c7a9cba97ef4c0"
   },
   "meshes/Argonia/StiltReed/ARGSrdRackUnder.nif": {
    "bytes": 27850,
@@ -3139,7 +3023,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdRackVault.nif": {
    "bytes": 27591,
-   "sha256": "3418b4e8574fbed681c4efc9ec0419eea4355d01d4a83e8bf5988801636ffe41"
+   "sha256": "ff0ddf5530a4150f36f98d344806e1051bb305ba09ec72d66dd28939fa34d54b"
   },
   "meshes/Argonia/StiltReed/ARGSrdRailBlack.nif": {
    "bytes": 18877,
@@ -3155,51 +3039,51 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdRib0E.nif": {
    "bytes": 17819,
-   "sha256": "25e164ed72617bde79b9b912cf447d4f01513b188039e98578a708d34a7b4b08"
+   "sha256": "c430b5b6e33d34f48582a78edbca1256b87f59de31484e64ed0aee2318a45994"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib0W.nif": {
    "bytes": 21723,
-   "sha256": "50fffcf86d279442fab41687e4df784a811ce15a9a673219adde026f7452674a"
+   "sha256": "56fac24b3ca1639251ab6d49d8f369a158a9b9ac62230bec3bce0ae00564a5f8"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib1E.nif": {
    "bytes": 22441,
-   "sha256": "8a35f15c2844798888a1161f61b5c648b893bfd585b1c21901982b91b2f78513"
+   "sha256": "5cb77d785273807e3c5504cd2c37641bf0d60cbe0bfaa48644e5d39a49a0c8a9"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib1W.nif": {
    "bytes": 22441,
-   "sha256": "ca9e73f7290150d15240fa9eaf49ae67be871a0e05e8cd39c88876faebf5a7e5"
+   "sha256": "63af168626c9b0268b7031d9df5ddeef1818b3976e2d65e4b5da2e264e72cdb3"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib2E.nif": {
    "bytes": 22881,
-   "sha256": "e9d23bb03910d2870b685258bf420f1779b1c37beb4a73a01ca6e3a78cf97891"
+   "sha256": "cae537f3cd74998990b056318cd1efe9ac86660dda1f62f3835de3e8dc5c02e4"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib2W.nif": {
    "bytes": 18977,
-   "sha256": "1cc496177c1df5e154a195f2b7db7e07a099eca8bdda6ea7819830210fbb1f30"
+   "sha256": "80afda1efddec65f146a0972090775dc0db8b6b4df5ed47e44b5493ba8f2a73d"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib3E.nif": {
    "bytes": 18977,
-   "sha256": "8d8331fb08ee85bd48a90c47f5db6959d4a5f5a3a9582dec00d3cd6eea62366c"
+   "sha256": "6eed9ff49953976e90ac98350441fe8534cda29b30bae607cb273b87b2ee3292"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib3W.nif": {
    "bytes": 22881,
-   "sha256": "c1796bef8f4bd325b95fa7d418c6ad6866e6eba81f03097cd11d5d04581d16a3"
+   "sha256": "a907595d6a8f66e97f8b60513f79addb03ec0123c340b7a59bfae09493a5da38"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib4E.nif": {
    "bytes": 22441,
-   "sha256": "7be07c10f397579c985b9ef18b5c28e220c985ae94a8d97fa455b19a6f04dea1"
+   "sha256": "ea654239c6f06e92034552d06fb38e5b06342698b0d9d0754828aba78082dd3c"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib4W.nif": {
    "bytes": 22441,
-   "sha256": "dea7c59c887576c4827b13e348a799fa5e8f270908789279fd88083beae7fa68"
+   "sha256": "4e4a054bb1a3b43c1eb11c0c05795f034479cf97f8cd3a24adbca5851a70925e"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib5E.nif": {
    "bytes": 21723,
-   "sha256": "3a52e5990a3d0328cb457ac0afd383dcb48660e8df28b6faafb17c0c41f71ecc"
+   "sha256": "262072f7cd60eca139b59a69cda37862ff532b4650e77b251dcdba4e274da436"
   },
   "meshes/Argonia/StiltReed/ARGSrdRib5W.nif": {
    "bytes": 17819,
-   "sha256": "bf0813c8aca745f79a3eb864c1d3aefdbe1bb64aa18d9ad9d1f4a82ae91292db"
+   "sha256": "9f81c064f1d9fccace9503294d84a14a73e12bba3d127702d59f1e99868b9c01"
   },
   "meshes/Argonia/StiltReed/ARGSrdRingProps.nif": {
    "bytes": 10715,
@@ -3207,11 +3091,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdRoofCounter.nif": {
    "bytes": 24236,
-   "sha256": "7d0bed43735a3ee0944fa995d3cf539fee2f73c672d944095b606e82e1c8f463"
+   "sha256": "fa21548615c49e1db8ad21a046379764d07b8ea62e7cecd2d19ad99a6ab29873"
   },
   "meshes/Argonia/StiltReed/ARGSrdRoofHouse.nif": {
    "bytes": 688709,
-   "sha256": "06a158b579515db5ee81799e11c7c750a09060c3f9e9103582e38d01537ba568"
+   "sha256": "8bfda3004d0ddfefbcfe36e93c4ac959e4dc2396efc75be9024d9353c0c4be45"
   },
   "meshes/Argonia/StiltReed/ARGSrdRoofLamp.nif": {
    "bytes": 44039,
@@ -3219,15 +3103,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdRoofLegs.nif": {
    "bytes": 20145,
-   "sha256": "257da1e8ff7d5fc24305876d8b739d4427a6655ae15157c05596bd592d33a426"
+   "sha256": "964e8362a91bcbc66a32dcabcab4c9ac03a1c45cd399661acc14956b9f8fa2f0"
   },
   "meshes/Argonia/StiltReed/ARGSrdRoofPorch.nif": {
    "bytes": 19724,
-   "sha256": "8c0ae2a9f1e997cb8e2ccd2f885daa24193158af13ad05b9eb431f7ffa0db96a"
+   "sha256": "31f39337c45c596b11f294d70967f9aa38b15528bf75909e1921f8e82cb60589"
   },
   "meshes/Argonia/StiltReed/ARGSrdRoofShade.nif": {
-   "bytes": 165659,
-   "sha256": "c920bf3c1611d5b221219198dc8bbf5f8c65fd13f56098cd6b5eaf334d04d148"
+   "bytes": 165627,
+   "sha256": "6811b93a0c5732f2bdd45bd6722bf84ba35e122ecb34e02171affd95b8775609"
   },
   "meshes/Argonia/StiltReed/ARGSrdRoofStair.nif": {
    "bytes": 18202,
@@ -3243,7 +3127,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdSailLean.nif": {
    "bytes": 32690,
-   "sha256": "84f8e8ea2461b34acf0cf3ae8891c39cdc7dee466123b72c3985bc87a2b37ba5"
+   "sha256": "e9b9f44e2fefd7e3e324136341c888ab04bc8fdcc3ab9950579888f2dc90d05a"
   },
   "meshes/Argonia/StiltReed/ARGSrdSeatB.nif": {
    "bytes": 7526,
@@ -3259,7 +3143,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdSeatBone.nif": {
    "bytes": 136030,
-   "sha256": "2c8136e1970601283f01616a4dbd9ea5c0b457dae2516be7887315453ea11032"
+   "sha256": "519bf3c257c15ce70039c2dff55a0c3d2fe051a4fdeb7f7f4eeabbf61520695e"
   },
   "meshes/Argonia/StiltReed/ARGSrdSeatLog.nif": {
    "bytes": 3960,
@@ -3279,15 +3163,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdShaftRim.nif": {
    "bytes": 90873,
-   "sha256": "f0e41d3ba1c4bdef4451947b59a3fb3b5f6124b9f4605be2cc6e3a74865f12c5"
+   "sha256": "d988dc5292fbd445182c7dd86f13a1cc14cae391aa7f27b52990c1f6f9da9905"
   },
   "meshes/Argonia/StiltReed/ARGSrdShelfBow.nif": {
    "bytes": 25748,
-   "sha256": "fa0f1146d0f279bd4bc160ce65b3cd4a1c423b50338153107cf8abf05a72b08c"
+   "sha256": "2aff8ef94beb3bb3ac38f3f7d645e7132f2f2c270e1238ad27b5d688f8866841"
   },
   "meshes/Argonia/StiltReed/ARGSrdShelterEast.nif": {
    "bytes": 224980,
-   "sha256": "7a6311c95fde34ad09b43c4a81940b4b9d242505e3ecad879d1178a02e0a8492"
+   "sha256": "c2d34fe0fcdfca7256e6ea10fd421d4a05dc23328d6d265face66df97f9800bf"
   },
   "meshes/Argonia/StiltReed/ARGSrdShut0.nif": {
    "bytes": 35941,
@@ -3310,16 +3194,16 @@
    "sha256": "43e3424f1b840c09aae34282956676a92d919abda26a44f531929aae88192762"
   },
   "meshes/Argonia/StiltReed/ARGSrdSkiff2.nif": {
-   "bytes": 112750,
-   "sha256": "836eb778374152aba5999d7d4e5efc50ff045a7ce18ea696bdaddb6c20156e89"
+   "bytes": 112782,
+   "sha256": "aff4c046fd339d69f8ea6251b7e2f1967806d7c96a9d02779b107ea86f8d7591"
   },
   "meshes/Argonia/StiltReed/ARGSrdSkiff3.nif": {
    "bytes": 118514,
-   "sha256": "ca372142c64d0b5f5e551b469fdf72aa3c91267fee0f2e5f5f0495918b445aac"
+   "sha256": "d400259535739ef41c59ac89890c3b060f6e67ae72f100793e034492eae0da60"
   },
   "meshes/Argonia/StiltReed/ARGSrdSkiff4.nif": {
-   "bytes": 116662,
-   "sha256": "8f5d73a4e4027d7d648e73b96ea7ddb18c0098e94ce952ae055eaa1fea8e4f4b"
+   "bytes": 116694,
+   "sha256": "402226138555a6774c070bccad994f77012fbe002835e4e0f16ba5d3d72ddd50"
   },
   "meshes/Argonia/StiltReed/ARGSrdSkull.nif": {
    "bytes": 1202303,
@@ -3327,7 +3211,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdSkullStep.nif": {
    "bytes": 14992,
-   "sha256": "287f3a4cab4e2b0544d013612cd1b138c9f7b4209a23de75fdaedc126c029872"
+   "sha256": "4eb0d55166524dbfdf84ed6d8136756889440f2a993b10f6d6bc7e947a930f85"
   },
   "meshes/Argonia/StiltReed/ARGSrdSkullTeethE.nif": {
    "bytes": 120131,
@@ -3355,11 +3239,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdSlip.nif": {
    "bytes": 104739,
-   "sha256": "6a8fe2d673bd5077957e4e3791839cbd4c488243fccceec46973fe3e99148c79"
+   "sha256": "bd1867817325542ac72745a229a10072e97ea0197664e923df0d3b8fec9e6896"
   },
   "meshes/Argonia/StiltReed/ARGSrdSlipBoat.nif": {
    "bytes": 115972,
-   "sha256": "7274e867c79511fc079641cf562816b2fbaf73a7d2ed0dc6e01ddb7b8a93b004"
+   "sha256": "526b3be4c2e59f0720062cbe6112c07f5fbbbf0ee03346cfd016e78efe8c8b9d"
   },
   "meshes/Argonia/StiltReed/ARGSrdSmokeCap.nif": {
    "bytes": 76082,
@@ -3371,15 +3255,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdSpears1.nif": {
    "bytes": 76794,
-   "sha256": "2f6d81910c59264ceee7d47acb44158857d043f8af37b9f8955c773212bed834"
+   "sha256": "57a26e3521df2d0373704e7afffbda85d429a87fd37613c1c618411764e7fc59"
   },
   "meshes/Argonia/StiltReed/ARGSrdSpears2.nif": {
    "bytes": 74504,
-   "sha256": "05b1563e4b1d6ad1835fe9bd178a40e15abb109a81b6c8ef20b98037c74252a0"
+   "sha256": "179524d9ceb32cfd35de21e549db79f3c3c2c5101f5d0b4c2c69035f42f49f15"
   },
   "meshes/Argonia/StiltReed/ARGSrdSpears3.nif": {
    "bytes": 65510,
-   "sha256": "17fed8f89f585dcb541de0f07c41f8a1a0d010cd1f8ad7acbde6c118c18d5077"
+   "sha256": "0512510e9f6c0f1831fd64c56dd1e81393c14c647e5d0dd6364e20a83e6af772"
   },
   "meshes/Argonia/StiltReed/ARGSrdSpine0.nif": {
    "bytes": 243995,
@@ -3399,71 +3283,71 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdStair24.nif": {
    "bytes": 36784,
-   "sha256": "9bf7f986f44f9b04e45a5445b51569e1c77b0fe8e4c2edb559a0b1c0213a7276"
+   "sha256": "78a26d40ca891e1b4717c476a588b7a470d09381cca1d1c9f14bb604a9869c8f"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairC.nif": {
    "bytes": 36783,
-   "sha256": "178a003a883e212f115859d6df91f508b4fd3e181e095e88d08ac0df481eff27"
+   "sha256": "596155a3bb3e06b3f6a005d6ff0ea06a1a23cba5f0a74310e162e875fdef04b2"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairD.nif": {
    "bytes": 36783,
-   "sha256": "2fecb869028042e976f6fdb809fce26b48318591cae8d7369a5002a80067758d"
+   "sha256": "342cdd09fa7e3c05d8bc5e7aa8be931b13247ec9dae180fbadece9e833c1880d"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairDown.nif": {
    "bytes": 7498,
-   "sha256": "2fa47dfdb4920d6dfb0f74bb3d1a5da7e7ee4e860737625602c1ee54bbcd5edb"
+   "sha256": "b672d17b8bcb07aa318f56e5b9fe83bd455eb54ea4754f4ab6c914cd2e3f9d6d"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairHead.nif": {
-   "bytes": 39646,
-   "sha256": "b0ac3e06d777665b33dc197a18c2c74336154ba1feac010b7081446811b9adfa"
+   "bytes": 39678,
+   "sha256": "401956cad49b4c91b544b4209f1b2d41d8aa66622651f06d88140afe88e8e435"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairHeadLegs.nif": {
    "bytes": 15530,
-   "sha256": "23f2384d172b34292e57b8952071145f1bcf67a563e5071d606c23e9e3b4d644"
+   "sha256": "4471586b5103e794a05c69620f90d13fbb86c82e066268adf2b7b2252ceb507d"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairHeadRail.nif": {
    "bytes": 7462,
-   "sha256": "c2be2fe59eeedbe230a42f4035763fdf192ddf37fa5f03e5e954dd463f5cb3f1"
+   "sha256": "2f75f0b28cdbc4ab2f2d4a3d4966df1b4e003fd6a678a0f9534a4abd9b87cf28"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairPool.nif": {
    "bytes": 25814,
-   "sha256": "19f71bf5920bcef4400dfdc47cef62ba3dcf5481b69959d8119f3af334aceb09"
+   "sha256": "772195325564697bb1f42a4be4495409d47ecdf74acb13014c24833c3850c2a3"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairRoof.nif": {
    "bytes": 50850,
-   "sha256": "4e2a27f6fc3b945307305adaeb80064199482bd13cae48a367891099af433bd0"
+   "sha256": "220961c7578df4fff368a153ffd68873519e21a30bfad093a46f6c8480cc89ef"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairRose.nif": {
    "bytes": 96826,
-   "sha256": "b7b65693922d7656b7f59320e94a4373a5a193d62c71b78ba585c00e72e1b8ee"
+   "sha256": "08c745e5a8c21c3b515897f0a7a791d1b9072fc0ae2cda18c1aed734c8b59d30"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairVault.nif": {
    "bytes": 44672,
-   "sha256": "fd1f9aa003b585d461d9463e5edc13536efa33e989dc141e388b6a3a7d998f44"
+   "sha256": "0705ac37da1e2579074611ce94b5085f4a7708b50ea96619e6c02f8548acac08"
   },
   "meshes/Argonia/StiltReed/ARGSrdStairWet.nif": {
    "bytes": 44673,
-   "sha256": "5b0f586a77843a33d0d10d7605aa8e18ccf79d73bf1ed2bd437d119378f2185d"
+   "sha256": "143ac7861718ee3aee5d48ba8e1202d8e9d3b8e9eadbe5dd8fc4d369df3e3d69"
   },
   "meshes/Argonia/StiltReed/ARGSrdStallCounter.nif": {
    "bytes": 33445,
-   "sha256": "f38612f965a875232fea2fed80d6228f908930f641ebf1a17433efd4c440c1db"
+   "sha256": "3e7cedd8e6c7896714df952143521d50ab4ac41b5a2e1aeee5cc428255d04304"
   },
   "meshes/Argonia/StiltReed/ARGSrdStallRose.nif": {
    "bytes": 25698,
-   "sha256": "114f3b62362701967b4fa9880957099ae52b42c69c435c21667e0b8ee5929867"
+   "sha256": "62dce39d0c7128ea8dc4881a130937af91b3555b8a2654c376a86e784cf4c6e3"
   },
   "meshes/Argonia/StiltReed/ARGSrdStallSail.nif": {
    "bytes": 177907,
-   "sha256": "8aee7fa38d6aa4702ea7267facb3728c150aaa513986d38f04d0bcd372bca840"
+   "sha256": "6df7faefdc4c1a7ed30f9f86d8b46ee5e395a126ba276593d34d7e5cb1897a33"
   },
   "meshes/Argonia/StiltReed/ARGSrdStepA.nif": {
    "bytes": 8454,
-   "sha256": "31f836c59e9ff293ebfd1917bff73176a3e72e7f13b501045799a8d8bda5975c"
+   "sha256": "dcb15e5865a7246190aa6f0ec3c240029fb4556550e7d72a9ee8f339714fc3d4"
   },
   "meshes/Argonia/StiltReed/ARGSrdStepB.nif": {
-   "bytes": 6772,
-   "sha256": "31aff59243c05cc8221dc27ce5bda0e075299af4b3dd19c4a3d3b21eba6e0d04"
+   "bytes": 6836,
+   "sha256": "232ddfe72bb814577827e27f600e2be97a6ae36336a330fe24f3f80607799511"
   },
   "meshes/Argonia/StiltReed/ARGSrdStiltHall.nif": {
    "bytes": 1156356,
@@ -3499,7 +3383,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdTableNaga.nif": {
    "bytes": 104405,
-   "sha256": "f592f746950b22c6dffc4b222ad8cc5267adc200e68e42aa06a5089e8d529893"
+   "sha256": "355067c5aa8e609fbc3bcc46b9651e8836081b9d6e7724da49730a79ae8de00e"
   },
   "meshes/Argonia/StiltReed/ARGSrdTableShip.nif": {
    "bytes": 29285,
@@ -3507,7 +3391,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdTableSplit.nif": {
    "bytes": 9135,
-   "sha256": "fe168adeaff0b9c1d1fa717bd865a9d65060b728d03dffb3740fb136212a457a"
+   "sha256": "d3a1a4cc821fce0f1866cabb04940c634f5b79b486f5e2ac600684c57cc53903"
   },
   "meshes/Argonia/StiltReed/ARGSrdTail0.nif": {
    "bytes": 107802,
@@ -3523,15 +3407,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdTotem0.nif": {
    "bytes": 77864,
-   "sha256": "a27f0241bb1ea382cc5b170304f4dab00df448a0187e6165919cfaf4192b3ba2"
+   "sha256": "063167a91211c6d16ae69b3adc52dfc87edab1f792d844d886c563014e5d6453"
   },
   "meshes/Argonia/StiltReed/ARGSrdTotem1.nif": {
    "bytes": 90100,
-   "sha256": "0ac33ea25167c2223e8ca2899d93fd9afb1f259839d332b6581d7a86145e2126"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdTotemHist.nif": {
-   "bytes": 52299,
-   "sha256": "fa1347b55d857a4d9af127cb5af0b1f058454b86fe59406f9b1e51f1abd2b5fd"
+   "sha256": "9a63784e326e1bfbd71bec03110e9f82c1f243aedc084fd4209671c8c9b1475c"
   },
   "meshes/Argonia/StiltReed/ARGSrdTotemSplit.nif": {
    "bytes": 159412,
@@ -3551,23 +3431,23 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdTrap2.nif": {
    "bytes": 11270,
-   "sha256": "26f00b35a3bee1a5bbf58b6f971642f3f1d3a55ff30ec216345fee83571ec89d"
+   "sha256": "bcf320fc6ca231663c0d94478246ad99579b4c508ae9c12192416a905e0a351d"
   },
   "meshes/Argonia/StiltReed/ARGSrdTrapsIn.nif": {
    "bytes": 21424,
-   "sha256": "538bea683ec43775f67b25ebb6e6426d8d1e76d294280667672bf8a49b458842"
+   "sha256": "ec6bd82f3a7c4eb90ed45a02acd2c238a855017bd631300bba2b2733505824cf"
   },
   "meshes/Argonia/StiltReed/ARGSrdTraysIn.nif": {
    "bytes": 15035,
-   "sha256": "e7d0e1664fee8cd9b00aa066c33d644e3f27baec4f6e18538db4318284ca82d5"
+   "sha256": "65368a8a2e31b268deba8ed103799a0b2cabe9af9503cc82184c9a2835a0d945"
   },
   "meshes/Argonia/StiltReed/ARGSrdTrophy.nif": {
    "bytes": 140277,
-   "sha256": "1bd37f9772fbe500638950125f32a3ab24f1e5908a1397a457420b8652a02f9e"
+   "sha256": "339997447c083f5f0d2b2bc35537cf216b3ea602ff05a271bc769b32d899fc30"
   },
   "meshes/Argonia/StiltReed/ARGSrdTrophyB.nif": {
    "bytes": 130174,
-   "sha256": "3e6ba8510a2453079aaa0b94b4fc04a0f98c0d1182c1e8e13a5a30bc87f8521b"
+   "sha256": "25cdc89ae147aef1929ba027e753eaf7557bd718a33ed9af8a8d41b57694a11b"
   },
   "meshes/Argonia/StiltReed/ARGSrdTrophyBlack.nif": {
    "bytes": 149234,
@@ -3575,7 +3455,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdTrophyIn.nif": {
    "bytes": 162203,
-   "sha256": "88119f98ed94c1490a4fc23daf75bd5886fffb681138580cc574c2bf394dbd38"
+   "sha256": "ef3fef23b6df4287047c8e91f04aa0ab0a81b074e276a16971596ca85bce1b15"
   },
   "meshes/Argonia/StiltReed/ARGSrdVilla.nif": {
    "bytes": 952328,
@@ -3583,7 +3463,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdVillaBeams.nif": {
    "bytes": 24252,
-   "sha256": "3ea44bdaec699a3cf67e6a288edafe5c7dce5bbed2536a80a68e89aabca03ed5"
+   "sha256": "479bdf2a8822b6b2ffb5845b05362698004aba35718865b0bb8ea6a4c8e805bd"
   },
   "meshes/Argonia/StiltReed/ARGSrdVillaDry.nif": {
    "bytes": 755205,
@@ -3595,7 +3475,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdWalk24.nif": {
    "bytes": 18885,
-   "sha256": "721c6c35d85468d0036b200a8936deab204cbcb41f9cde84c1ce54df14060137"
+   "sha256": "ffdb678f81c5ba481a69433d5969becebdbfd2277e15a71e090e439eb23f78f8"
   },
   "meshes/Argonia/StiltReed/ARGSrdWalk48.nif": {
    "bytes": 41007,
@@ -3607,19 +3487,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdWalkLow.nif": {
    "bytes": 40976,
-   "sha256": "76b12c54fceab5207631ca2c1eb96b5e19f709654ca70aff62c0321cfe7c8c8b"
+   "sha256": "785a9a8c55f0b022bcfe66491f0ae4a755deec482c452becb1728124b9892ba9"
   },
   "meshes/Argonia/StiltReed/ARGSrdWalkLow2.nif": {
    "bytes": 27023,
-   "sha256": "b76aff9af16e05e58b70408eb0913f9408a2499f45e6e84e00a4113226f2ad37"
+   "sha256": "e21fd837d1454c63235cced9d3ded4ffa13bb76bbe96088edb55d4c9675f81b1"
   },
   "meshes/Argonia/StiltReed/ARGSrdWalkUp.nif": {
    "bytes": 25523,
-   "sha256": "442e7b3500f148fdb8929bbf6c0ebca4aedc3cce345f01ffc98d243a267e967d"
+   "sha256": "de2cfbf1f931bd474640465d1dba64e08049886680550a4506310e256ffee499"
   },
   "meshes/Argonia/StiltReed/ARGSrdWaterStair.nif": {
    "bytes": 29028,
-   "sha256": "a8203b9b65c542092e2f1ee6bddbb4af39178b13e2de193d4827a356e2e5a5d1"
+   "sha256": "c44d81b35e235b2d1bda488bb938b32639d7da69d556e63e77e5a6dba0a45320"
   },
   "meshes/Argonia/StiltReed/ARGSrdWeir0.nif": {
    "bytes": 92373,
@@ -3639,11 +3519,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdWeirHouse.nif": {
    "bytes": 1095437,
-   "sha256": "76722e3050ae68368ef9ecceb414b579abc2c6fa1124d76ef3cd84403033ce60"
+   "sha256": "ea6431f62d70fbf96bc4a3631cf74712357fcdaf6884b5cd095d2370e2de8bf9"
   },
   "meshes/Argonia/StiltReed/ARGSrdWeirPool.nif": {
    "bytes": 925592,
-   "sha256": "1273c32d487d79d50a2a3fb108eb17af6ee6505f02b3b7689de364a9265b1c44"
+   "sha256": "1088bdf620d5b47f00d272f64b969c7546701e32eada5cc115e10db42104080a"
   },
   "meshes/Argonia/StiltReed/ARGSrdWillow.nif": {
    "bytes": 66391,
@@ -3655,11 +3535,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ArchWeed1.nif": {
    "bytes": 21064,
-   "sha256": "d9b92ba76dcf70737e82e12f02ac4ac2620a3498b658373bc6d725f38ad1fe8e"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdY_AwnQuay.nif": {
-   "bytes": 138503,
-   "sha256": "9220b10608ee44f73459f084e8d61226712f901ee281b6d9fe3b86c4842a509d"
+   "sha256": "92045ddc7a517a170b3c08cbce43e721bb0cbff6550ea2fb383044db151b7b6f"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_AwnQuayB.nif": {
    "bytes": 159152,
@@ -3667,11 +3543,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Bales.nif": {
    "bytes": 71259,
-   "sha256": "5cb9d013f4d06d53a9727313d369e8bbae71bbdededc21bdbbdb548685c2108a"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdY_BalesQ.nif": {
-   "bytes": 94516,
-   "sha256": "bcba1661d2234bd1de83b3363316e0a9d4e1de651c8da055e99f8bcdb8633cde"
+   "sha256": "adb608044558555dd06e234f065e0bc5abcb003b24b93666fbc25f2acea4a3b4"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_BalesQ0.nif": {
    "bytes": 48005,
@@ -3691,7 +3563,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Barrel.nif": {
    "bytes": 52035,
-   "sha256": "f5df3b72206b3bdde09db4eb13db14e48fd458d9217865293cc3df1de658a374"
+   "sha256": "f8f78f00cf57bfc2c46d67020ce5338c4f71570396f0462f533370b9d542861b"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_BarrelBig.nif": {
    "bytes": 52102,
@@ -3725,13 +3597,9 @@
    "bytes": 84203,
    "sha256": "c76229ae4cdc3884cecbb3dd0935dbb61a182aedd692777a3e732b6f8b2433eb"
   },
-  "meshes/Argonia/StiltReed/ARGSrdY_Boulders.nif": {
-   "bytes": 45279,
-   "sha256": "76ca8434b8068e908b37e74c1efd832ff469cce3118fd5a842a4564992076764"
-  },
   "meshes/Argonia/StiltReed/ARGSrdY_BridgeN.nif": {
    "bytes": 66506,
-   "sha256": "8b460f3601e100abac92202b6a88e4b7cdcf06511628ce84cdd39ee531c95173"
+   "sha256": "66e3221b9bb2a10361d7731cacaa6f6704bf007289d36d9bd6e2ddba206eb20d"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Camp.nif": {
    "bytes": 138557,
@@ -3739,7 +3607,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CampBales.nif": {
    "bytes": 71263,
-   "sha256": "7ce7a7742db674b0f9d77b44ea19c1a31c2094322e7fadfb0ff0bb8f19bce7de"
+   "sha256": "bbcebf6a02dc824d92b742df59e4eb0869f1bb3050d52776155824397f3adb4a"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CampCask.nif": {
    "bytes": 52101,
@@ -3751,23 +3619,23 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CampSeat.nif": {
    "bytes": 54876,
-   "sha256": "1e77bfce8c7bf2bb690f18837e0d0a4020028a3f7245284f4a10db708181928c"
+   "sha256": "0f68592ef26473537c4dc3213bc00c2097208c3580b6104e29a28c3d4f63685c"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CampTable.nif": {
    "bytes": 104007,
-   "sha256": "5c01b30f498eee11f57a697c71a94f5876ef7e653b3b6ae412e0e5b00e3df85c"
+   "sha256": "aef74b332aae4fcc943fc476e38a5e10fd758e7fbf045e47c35e9451821c0f9e"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CampWood.nif": {
    "bytes": 38735,
-   "sha256": "dde7fb8c99fa6c07bdba35b77559360ad9413eab680c833eec4fdd3870980f3c"
+   "sha256": "4ff48650bfcb6aae3fba2cea930490ce1aa892c55847e1f23e9ca8d9afa87484"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Cart.nif": {
    "bytes": 40682,
-   "sha256": "87502e6201c2c7357571452340420d7908db6154f9105d497c95da10de68d6d2"
+   "sha256": "1afbc345d48f398f162a2b2b3ddeea873a39a5d377be6bceb1d4652e08a6c6b2"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CasesE.nif": {
    "bytes": 88273,
-   "sha256": "121ad81c87491f35d5cf1b218fd4a8673d659fd455c1bff819bbc3e213467897"
+   "sha256": "329233c76f2d78c12951353d58b97550afdd4c99e8514b7f8429d93785738132"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CasesF.nif": {
    "bytes": 56589,
@@ -3787,11 +3655,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ChainF.nif": {
    "bytes": 32317,
-   "sha256": "6c754f4dff491511f77f55f8f03458a62d4ba8a1dc51148b5045159ec452f6a6"
+   "sha256": "3dfc0ab6fccfab181a95c7294ba74763bca98aff5d8095babbfd00574cfec4c3"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ChimeMaze.nif": {
    "bytes": 14660,
-   "sha256": "daa9b5a6d1057d0772a08cd5b5e8011ae79dc2302caeb7abc811686fbc45210b"
+   "sha256": "97f0e222b5bb794d16bcecf93955b12fc640efb0226635bfc0aa90b9da0cb337"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Chimney.nif": {
    "bytes": 20109,
@@ -3799,23 +3667,23 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ClothA.nif": {
    "bytes": 58162,
-   "sha256": "51afc070ae99ab7dc654071bf14ca851c45648472f3f5b67744c59b94e2f16bd"
+   "sha256": "5a41a13a32c60e40063addc6ad154acc02707209959ce09fb8fa38bd0900d400"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ClothB.nif": {
    "bytes": 58162,
-   "sha256": "aa9a698403a26903a83e34503961df7eb158d28c7e5a1fcfb38d3491401c693e"
+   "sha256": "7d5aa9d8ef12f29be6ee4f2f6a923b8a1f4641909943de228eb480837f6f4c78"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CoilE.nif": {
    "bytes": 23589,
-   "sha256": "9f9a2f573921acfd391d510efc05c0388de75f7601ff3a205185c5d78f66ecce"
+   "sha256": "72382963784465c4b2c8d1b460951d79ab7557326d0cbd1e7316310994304cfd"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CoilE2.nif": {
    "bytes": 18382,
-   "sha256": "115465988daf282357533bba8acfb3fbe5441a3779348492c141f54ac6d27c10"
+   "sha256": "2febab3a045a187c3a2d23587277f225dd0e4efa3de803c70885031f02a9f3e3"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CoilG.nif": {
    "bytes": 21241,
-   "sha256": "50cda7db0500090df80901650cdf514631b3a63d9709ea364d6c5d59ab5bb2d9"
+   "sha256": "0b314c6b7a0c360499b4ccf92028b42b04052870f2a00fb090da5e66ad858860"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CoilQ.nif": {
    "bytes": 21241,
@@ -3823,7 +3691,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CoilW.nif": {
    "bytes": 18381,
-   "sha256": "70d6a010a17735dc6fa87fdd2eaedf10e3fb009173b31fc1bc2a0d85770c8735"
+   "sha256": "8a0560240dc48ca09adbe478fd0d34fa1c3bd6d7b1b8e760ce20b2625c9d5798"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CreelA.nif": {
    "bytes": 31345,
@@ -3831,7 +3699,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CreelB.nif": {
    "bytes": 31577,
-   "sha256": "898801b2f79925d44ecd8ef1c25b4d617a2f098fabad93a62e4ea72a683ffd1f"
+   "sha256": "0392c17bacf73204a318f1c7679d9390cbeaebd63e8d1ba37d11470e07a8e0d6"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_CreelE.nif": {
    "bytes": 31345,
@@ -3875,7 +3743,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_EaveB.nif": {
    "bytes": 2029,
-   "sha256": "2c9fb1ce878d12ab1861a1c9d4c8c3efd231e298b29fdc28711a7c387ebcb8e7"
+   "sha256": "41df60d02cc745975ab1453a7dce4eb7af5e30b7752ff924a0069d4c5c09dce7"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_FishMend.nif": {
    "bytes": 2032,
@@ -3883,7 +3751,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_FloatHeap.nif": {
    "bytes": 110557,
-   "sha256": "a006043ea5259383e0418c7a42292794725dcd5b76e18078094c93a677186f17"
+   "sha256": "4c507b444a64f52980a7fa6eaa6a6c5011c9219aa208b27f741dd812a86a9524"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_FloatMend.nif": {
    "bytes": 32293,
@@ -3899,7 +3767,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Foot0_0.nif": {
    "bytes": 101779,
-   "sha256": "88ee3d569f81b8f9fbec20e243edc3e4bdeceb015d21f956d60a22e827893285"
+   "sha256": "493861b2035ed86c7e086b85e2a5078020e1bb259296d982cca4c2babc112caa"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Foot1_0.nif": {
    "bytes": 100063,
@@ -3913,45 +3781,33 @@
    "bytes": 3272,
    "sha256": "ad55935afb7c6d1d9cf94eb357fdd56e6b0fca0c567c9a8a5f0a2c20e227f8e8"
   },
-  "meshes/Argonia/StiltReed/ARGSrdY_Footing0.nif": {
-   "bytes": 153258,
-   "sha256": "27f9aa6aa4344e7a4ac17b5fd70e17727f6a13bac3c492412d123e68df630234"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdY_Footing1.nif": {
-   "bytes": 63358,
-   "sha256": "03902fef5416e4df43324d89be1df7334bfa4acf6154e02efbcac57595506aec"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdY_Footing2.nif": {
-   "bytes": 88158,
-   "sha256": "5351d8346dbe7a0783854df38d3a01339cf0c4821f3eb774e4a3af6c45494ab4"
-  },
   "meshes/Argonia/StiltReed/ARGSrdY_Furled.nif": {
    "bytes": 70934,
-   "sha256": "32ad18aee9a092f376e66854ac90cb9bab26ea38b19ab23fe6c85aa963a1ee9a"
+   "sha256": "64511ebfe18597ef26612ceccdfb5a18798d104824213d0c0c28dbb6260ada33"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Grasp0.nif": {
    "bytes": 119218,
-   "sha256": "df039bab176eec92514954ca2e4152fb8d32fed92cceca172fac63b6ea1c5afa"
+   "sha256": "144a7daa188c0845849d744dc025dc6c3a35ffecc37e64db02a7ad578706e088"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Grasp1.nif": {
    "bytes": 107082,
-   "sha256": "54efa4f52f9ae227fe385cb93136ed013c5ae49878e37a6602b313dc9af5a691"
+   "sha256": "8adfdc4d9bcf2ac4e9ed6d19fb6bce29969e11946b80420b261a1520828d0200"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Growth0.nif": {
    "bytes": 210642,
-   "sha256": "4bf38ed377bfdeb0546c74306a444cc7e0584522eda9d68e192eff63bc89674f"
+   "sha256": "1355f4e9b9a10696b41b66c1991a0842bf5214c82b9d601066413f952acb1357"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Growth1.nif": {
    "bytes": 203432,
-   "sha256": "1c585b0f63f80c35e5c9eda0ab278c3214c97f3a48e348338470e1ccd3d4dd86"
+   "sha256": "498e9ad9a46209ff95e933f23558eb1cffb2f062bd6553c37fc859cc4c69b93e"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Growth2.nif": {
    "bytes": 236522,
-   "sha256": "828b2bdba6a854bc6422df5685d924d329dd6fb9bc99897ef92ec2f6651f3c56"
+   "sha256": "1cb4598eeb4f997cebb0fa988c23b82a1456516e7967a877a40946028cdf266e"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Growth3.nif": {
    "bytes": 203636,
-   "sha256": "e826c35e32126b9a4f86a52607ca1f60ab9748c89d4456b847b29e02f38d9262"
+   "sha256": "ee659e4d6b87c1d0396855d6de5e5af152d720ae24226b87556e02fcaf664d72"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Growth4.nif": {
    "bytes": 237400,
@@ -3971,19 +3827,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_GrowthM1.nif": {
    "bytes": 247889,
-   "sha256": "2e732d0efc81b0c8d9361356485971686b5482093880492ee3fb9b8bf1090efe"
+   "sha256": "3a9e506df5a41f06622d556a57388033031f20a8f2de4f7348edefdbb37ada75"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_GrowthP0.nif": {
    "bytes": 165665,
-   "sha256": "059b35cee4136d6745465e8dba6fef796aeacd20e4dc4db4a6802f5177a7780a"
+   "sha256": "36d8fc60e96363725f12681ff8f5d1edd93d0cf90804b65e4b76e4dfaae310c0"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_GrowthP1.nif": {
    "bytes": 152639,
-   "sha256": "3b0165ff6b2f41c57b445e0ed848f4650bac6577a6a2d31c434bb4091b0dbb7b"
+   "sha256": "8537295d74fc6d92d27429d72b9ce4e006241584058f95e07c00eaa52c8c3ce4"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_GrowthP2.nif": {
    "bytes": 153973,
-   "sha256": "7fbd62c74630b5215dc988b3558b267d43c28a01c0f31118288e63afcbc38bb0"
+   "sha256": "81763805b09b3bdcf32bb09f6d53677edc80612a0174cec77cfea32f9f09a3ee"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_GrowthP3.nif": {
    "bytes": 174969,
@@ -4011,31 +3867,27 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_HandCart.nif": {
    "bytes": 132246,
-   "sha256": "d9a45ecef3af71ba31f617e9be882e0795fe9d530550b08c09dffcd487c41291"
+   "sha256": "c436e86641d714c33a120af9ec48e594b085db4faffe0488f590ff69ccfd24eb"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_HideFrame.nif": {
    "bytes": 62127,
-   "sha256": "8f02adb11c9babf9f09a7ac75390f9c2feee667732c7486f40a7348345752138"
+   "sha256": "3fb42731ea2bbaf22817e641e513dd481e937e6919b36ea2c1939ad9c551b764"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_High.nif": {
    "bytes": 191762,
-   "sha256": "7e1593e786048b7331db51fe93039324d4bdc76e378aa2ccb88715c3e5f2f18d"
+   "sha256": "0050ce69c83e9aabba9d03c3af95cd8b72c1da000fdb62437293ae47e1b79735"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_HighDeck.nif": {
    "bytes": 77099,
-   "sha256": "399b8f8e0287160631b563fcbac35d8adbdbbd7eec4923c3f1d07ee4c468e5b5"
+   "sha256": "79583645254b7fa05d6cbe74241348932ed8fe642faa070432e750a804d50807"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_HighLegs.nif": {
    "bytes": 42743,
-   "sha256": "e7000aa604219b7cd6394ba59e21a90ea16aa2696190c821c28e2d8a2111cf74"
+   "sha256": "095d0d073503b2bbb1905001a5a3ab54199ce7d19ec7c4a936cbc54c3b5edfab"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Jars.nif": {
    "bytes": 55022,
-   "sha256": "402915f2ad5a57376e7d524a07ba1c3a028356b6a55e62df09e602abba745f5c"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdY_JarsQ.nif": {
-   "bytes": 124699,
-   "sha256": "06954aa133f6af3505e25d048b71dff3560e3a939fe72c9bd498b2e9c9d0fe0e"
+   "sha256": "05ce85f490eba8fbc2a0c76cda55e1f5995f52d8d38ef24412a396b1f73272d7"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_JarsQ0.nif": {
    "bytes": 55244,
@@ -4047,11 +3899,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_JarsRose.nif": {
    "bytes": 28102,
-   "sha256": "b726d6f8b8a5dc92eeb84c425457cf28e25f1b7a221edbb237d1fb64ffa9f3cd"
+   "sha256": "7a1aec2364830aa1112275b4c04881c2e57c451d0cf04816b11f31f6d3fc4f55"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_JarsS.nif": {
    "bytes": 48387,
-   "sha256": "111452440c8dc3f49bcbfed78a13d5a8f8e67cbd640e9e0dbfd97cc320576ee6"
+   "sha256": "8b36c39d4ac2e63353a4c651ecaf5ba74865bde59585246ac74c80371c3f1514"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_JarsW.nif": {
    "bytes": 55243,
@@ -4115,7 +3967,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Loft.nif": {
    "bytes": 315298,
-   "sha256": "fe4c869b2c8785e2d15b9162ab48208d22aa27fc142b2a3da2f189a032a85ff5"
+   "sha256": "3186942a33719ade9b0d97a7c947ddbb9dd37e7341508020f7b9830f9b49207e"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_LoftDeck.nif": {
    "bytes": 132971,
@@ -4123,19 +3975,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_LoftHam.nif": {
    "bytes": 30470,
-   "sha256": "f71c56938d4ae1101eabc022aafb5bd64f78b4f6e18e6c3743edfee6160145fb"
+   "sha256": "414b38814f7cdc90cc48c56df755be1dfaf85fa9dbe5f6f5d189cdcdc40d06f5"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_LoftLamp.nif": {
    "bytes": 33074,
-   "sha256": "98165c36dec9d55d3dba43b18351a9c5b2e39df001785272bd8a43f2be5dc702"
+   "sha256": "356f8ec46a7b7dfc53c548850317c58e7915d9239f6d0401159c9dc98afa74c0"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_LoftLegs.nif": {
    "bytes": 113505,
-   "sha256": "ae59f94cc0b532209bf4a18ddff7970541566139b5a1c4b859834e8e6178a7b1"
+   "sha256": "28b21dedeac6e75f1764e0f3dae912c0973c5219170ff2ea2c57e9471286192d"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_LoftNet.nif": {
    "bytes": 107334,
-   "sha256": "7da0c97c96108200369835ea170891610992a4dee366a2eb64da2d32fb7f424b"
+   "sha256": "a83c780b5af242986a6a76d56d6f1473dd79e3f1375e6a59f52170556bb5969b"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mask0.nif": {
    "bytes": 58628,
@@ -4147,7 +3999,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mat.nif": {
    "bytes": 14655,
-   "sha256": "8069dba25e0e5d1dc1fcc753eb2791e5703ecb83e600cf0dc066ecfc737cab03"
+   "sha256": "9607006d775dbc5aeef44f0c88f1a3a3f30d05ce14b81e2526ede54574e9b166"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mire00.nif": {
    "bytes": 54846,
@@ -4167,7 +4019,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mire04.nif": {
    "bytes": 54350,
-   "sha256": "4b3d1361bdf5447d8056fbbabd65debe00e62b400467fabfdb66f0a8d8b37d27"
+   "sha256": "b8a1f2096a13ff54974a29f6e541726fb8f950202b805081504523f1c7e70dd4"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mire10.nif": {
    "bytes": 52696,
@@ -4187,7 +4039,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mire14.nif": {
    "bytes": 54990,
-   "sha256": "283990b43ddea4acea973c0767c4627e9bc81427d421b1f6741dcab3ef864ae3"
+   "sha256": "dbfa9c476b4a722cbb873623f5d08687f00e8d96d4fb65e5f29212ebaeed429a"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mire20.nif": {
    "bytes": 39044,
@@ -4195,23 +4047,23 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mire21.nif": {
    "bytes": 56808,
-   "sha256": "17e1dfdaa3754f90348eaaf57a358ef6d3b58d26b1ce53b742709233cc9411c4"
+   "sha256": "560879550f54354fc580729b026fdc2236dcef0f822bbea40609b004486dbf0a"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mire22.nif": {
    "bytes": 56018,
-   "sha256": "219bb010a8dbe901b16a5f6235eb2ca44eb9ae9a7840f4f27b0d652a088e3cec"
+   "sha256": "1d7b0ae8fd4b1d4a6483aa3ad68781c9f057065a9f6f3ea51fd5f1b06fef2880"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mire23.nif": {
    "bytes": 58174,
-   "sha256": "e35bc316bbd43d544e790f17500eaa77b9d422e037b1769e3fe0514e701caf71"
+   "sha256": "dde2e7c7b766c837e62ecdaaf0590eacdf0c590e92f6b4b8098acf3be34e91f2"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Mire24.nif": {
    "bytes": 57060,
-   "sha256": "34ed8d64782403fc68c331dbdd1c284615373fd3af9f22f980e31e4c94b9592b"
+   "sha256": "ec7e0ac5f08b67087076f7159f154f32c52595a84c5b8313016c26529d6bf1d9"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_MireEdge.nif": {
    "bytes": 151119,
-   "sha256": "4dcea57b82af1c626345a50912628455ab5934ea78b0c4467f36f1bd6609989a"
+   "sha256": "95c9b1b0ccece00b7554b075514ba730409912750546ebec1a01450e9477a8e6"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_MireLitter.nif": {
    "bytes": 146369,
@@ -4223,7 +4075,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Moor.nif": {
    "bytes": 11736,
-   "sha256": "ff2a2d8f429829ca3528bfbabc70bc96c874c2d6fc5304149c4aa029fe003408"
+   "sha256": "59c97850626078d12abcde8ca5b5c42af7e9a22f55294e906cc773090e56686b"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Moored.nif": {
    "bytes": 22674,
@@ -4267,7 +4119,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_NetLow.nif": {
    "bytes": 60725,
-   "sha256": "a044a88d06bb6a18cf22a5668d55d4979e470a2b4d6fd6729a808345a2c95496"
+   "sha256": "03c0e9416dea67cc1c2702aa1f72fb58e4bfc0b26e89642e0cbfcba00f3268d2"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_NetRose.nif": {
    "bytes": 43955,
@@ -4275,15 +4127,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_NetW.nif": {
    "bytes": 68723,
-   "sha256": "e400f18b8b4fc73b4aad5f2b48d0b11447f031558f1c3680506b7d4aca5c8820"
+   "sha256": "9147505d102d847dbf3fa6a231c7a8d96f3f213413ded7a807eb8550d752c3bf"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Oars.nif": {
    "bytes": 10712,
-   "sha256": "d98f957d14d8d4d2411bb0d7c6cf24dc019391304de49cc92b48868431b970f4"
+   "sha256": "07a4c9f70f982bb26bc0f012823dd9c4e4430615988ae768e7477b6dea44befa"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_OarsW.nif": {
    "bytes": 8193,
-   "sha256": "74d8b40b13920971ae747cc6b9b924b1a4d69adbae1541dbedbf12731145ea23"
+   "sha256": "7254a3ecb6e72a873ca9bd60a4f46025a789dd8ebfd57cf607ec137161c77aff"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Pads0.nif": {
    "bytes": 72056,
@@ -4311,7 +4163,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Patched.nif": {
    "bytes": 109513,
-   "sha256": "c5becf8f439c73500fcf7d2084b146448927aca537a315eb269048bb6763f29d"
+   "sha256": "4fe21cdee413fc7a17dc8aa2c847375eca26e97b4fbd5d4865ebff092591fd6e"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Peat.nif": {
    "bytes": 190602,
@@ -4339,11 +4191,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Pipe.nif": {
    "bytes": 57458,
-   "sha256": "c08d2932040c0f0d0e471abcd6d2567ae881d207ea9029a7af029beae925c231"
+   "sha256": "ff4e899c7a68c89e1bae34604e8a3ce4e2a49dc9264af9b0b732195f5cd26f35"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Pipe2.nif": {
    "bytes": 50635,
-   "sha256": "28fa82c9c4757e1c7e232d9b62df47f08655330d5e02174edc61c7a1777174d3"
+   "sha256": "503bf8153031e9dc1d9612099e6f47b69eac9a13f99dc9948de6cf051c9330ca"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_PlateEnd.nif": {
    "bytes": 3132,
@@ -4383,11 +4235,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_PostTools.nif": {
    "bytes": 12343,
-   "sha256": "7e1114c59f25364e70e1e7a97d155f9a96ccab7b8ae8d2ef8cf9d5ace535e364"
+   "sha256": "c84cf483a4e9487c785d5f7dceabd8d8082fa555fa46e706d5d1549975ad941a"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_PostTrap.nif": {
    "bytes": 61571,
-   "sha256": "6f536c972a2907f42f16f760029e9b4727445962bb8e5dafc2710ee7ae2dc8d2"
+   "sha256": "f3b75c53dbd097ab9bbaac4daef009f7db8a21c2de4c5fb712af6dc26dd35897"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_PostUnder0.nif": {
    "bytes": 32501,
@@ -4415,11 +4267,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Props0.nif": {
    "bytes": 24793,
-   "sha256": "a620d18387ed5b49bf66d5d1d38ec0b07433c82d40eda7f1b9a6c3b9a8c8aa73"
+   "sha256": "73a854e4a9b471e583ebb2306f17333db94e57293f2700532385c9c27c4575f2"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Props1.nif": {
    "bytes": 28209,
-   "sha256": "d1f550431e11e643a590832409c79303e08920d6edd3e116c4b8753cffc27fec"
+   "sha256": "de29c129e131912749d13d25c41611bbee5f85bead6c8a3579204fc9ad3debc1"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Props2.nif": {
    "bytes": 29597,
@@ -4427,7 +4279,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Props3.nif": {
    "bytes": 25625,
-   "sha256": "d863d36d5dad789a811a902481cbb5a0f4d1c08c5f2d17d902f35d53be8fd3d5"
+   "sha256": "032baf302851734c9cfaf76bd6698aa9c56780780f8fe7613cd7b2a810312d60"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_PropsQ0.nif": {
    "bytes": 39178,
@@ -4459,11 +4311,11 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_RackFire.nif": {
    "bytes": 24495,
-   "sha256": "6b43dee9d659ec0944e0320688cdebe68ade2ef18bd3d0b96efdcb36ee95fff7"
+   "sha256": "df6673d3a91ded4ad84619a11621625e7684482c7c7ac18a227f98c74cade4a8"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_RackN.nif": {
    "bytes": 24032,
-   "sha256": "1bf874ec27964e5750af6b7cbd033b4f0ead9c8246a4caed61bb268b2f3cdc19"
+   "sha256": "4e4d03d5c635c58aa73d6b41245951b60f25d7efde9bf19dba930a58621f3299"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_RibSling.nif": {
    "bytes": 164477,
@@ -4471,31 +4323,27 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_RigA.nif": {
    "bytes": 19880,
-   "sha256": "6940be921b01f0113d93263b4f37f0153126f6dfc74b9f1345e080d58b200673"
+   "sha256": "6b30da859db74784fb097cc75746f7c18a1166ff0e768db80a4f3c468521fb86"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_RigB.nif": {
    "bytes": 19880,
-   "sha256": "9260a59eac9c24d5f77c8e1f98665421b66c818c6c0a671b50bda8b5e520e807"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdY_RigNet.nif": {
-   "bytes": 59938,
-   "sha256": "fff555541ae8d64033cb5fb4e7ae96cdc7c426934c6fa4be9d28621fe1b470ab"
+   "sha256": "e92231e597cfe2682c123c0a320270a37184efa593630bb3f81954ca0288419c"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Rocks0.nif": {
    "bytes": 50237,
-   "sha256": "b3afe1e9388b4a2b95d051f38896763f9d943a46df30e9b311f8366d87a8d3e7"
+   "sha256": "23ac25d7b1446a88f1ea9496e578e17a679af6b8042adf059696f3869bf946e9"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Rocks1.nif": {
    "bytes": 47137,
-   "sha256": "74fa068226984909735d67eb77c0f9308b2439211be77c8fc502fcbaf5e559ac"
+   "sha256": "e854b11a9f59a1ec094cd13b9364646b4d9edb81c1d9c722e73e9f16eec304ba"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Rocks2.nif": {
    "bytes": 34737,
-   "sha256": "f46a5b091f1e68f917c71d731442f0b550198a3be5826b7b98cea337c1d8dadf"
+   "sha256": "675122c326ef078f506cc447ce82d1eac622558a71613e9c8fce1e52d9b2eb5a"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Rocks3.nif": {
    "bytes": 16137,
-   "sha256": "3fbe9fd63187c61685207068c42fac81c5624685a3566be8ed68a61da9be38b6"
+   "sha256": "78a085a927eaf6211e213255f5dc5b52bc459db69ea2c2d2eda9d6f5f93cb482"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Rubble.nif": {
    "bytes": 20249,
@@ -4523,39 +4371,39 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_RushesE2.nif": {
    "bytes": 46068,
-   "sha256": "7dd44ecf9e34b232fc8c7edb8d61e5e1c15ceef1f29a18729ed5cf2b435a27a7"
+   "sha256": "4583f4508716abf65b486206b892fe7764d1a608c86353dbbd6169c223fc55c9"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ShaftDeck.nif": {
    "bytes": 119556,
-   "sha256": "c15ebaf50a22be084eb2d79e22b9487e9beebc7fb33f45af79767231857d977c"
+   "sha256": "70a5c66cd4a80fe4786d5dfba9ea09ea5e55f60be8755f9511ddbe1634f9b2f5"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Shed.nif": {
    "bytes": 242391,
-   "sha256": "1f990f64224901c9f7587604d816bcf86c3077826d831f017d1318667eeeb74f"
+   "sha256": "d6facdd7f39feab8449df2129f3bd9fd9d1c3de910cf1472be60b161800df616"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ShedDeck.nif": {
-   "bytes": 79091,
-   "sha256": "730fb2c32299cd7e2a404de951fa0e7607eeb5596c2627aa8e6274c4abd86397"
+   "bytes": 79123,
+   "sha256": "3319c6ba4ac284cfeda49c1c2ab53fffdb2eabe3bf1e9a770ea1625f292f3de5"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ShedHam.nif": {
    "bytes": 30470,
-   "sha256": "0516753e2cdc107987d9728203803569c6afe3b800bf600dfa3dcd52eaf7a3e5"
+   "sha256": "722e6849bd626fb9ef7973b04189548d20f76d5143304eb7001d4ae1923ac9dc"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ShedLad.nif": {
    "bytes": 38780,
-   "sha256": "ebdc1955f3c48d3099bf83b08bf249c1de8340d62358bbcd8c13faa983acceb1"
+   "sha256": "3470eb36832a810cd809429fe6c20cee83349bab9aeafc494348aba8803d746c"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ShedLamp.nif": {
    "bytes": 33074,
-   "sha256": "80eb22fa5f92991b83aee9520e862aac5278185d28ded043b0a9c0acf0525357"
+   "sha256": "623f34c98032f7401e8584533be094781ef4457eb09999eba250dbf1ead98380"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_ShedLegs.nif": {
    "bytes": 18707,
-   "sha256": "9f6e382a18067cf7525a7bbc1145a88f6a765f3445d0bebe91e41dd6b974d282"
+   "sha256": "1ab2d7c17866ca90fc4111e5730469b5d5c88f1579c0f1a4aaf4a117a2f2b001"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Shield0.nif": {
-   "bytes": 62229,
-   "sha256": "6fe0a14cb2e9cbc1534f6ed3cbd95d24161dcc8bde22529a707e7ea965ec254e"
+   "bytes": 62261,
+   "sha256": "b8fa63d738a0db3c07d9b8184d8ae4b25218bfd9bfe18307cdfc711f4688dd61"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Shingle0.nif": {
    "bytes": 47139,
@@ -4575,7 +4423,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Slip2.nif": {
    "bytes": 100014,
-   "sha256": "cde3a39b001b6e03cd8ad34375afb80ae29b0a49f1458c755efdd36f26ee7e81"
+   "sha256": "31b823ba4cf41534c0542c8a6981a237d20d816fe228a4fd4143196c3f337124"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Slough00.nif": {
    "bytes": 130098,
@@ -4795,7 +4643,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_SloughLitter.nif": {
    "bytes": 123811,
-   "sha256": "349a7ed8f9c59cbaa1b4476fcd6adff0e37874b60047c21addec091f8d04456c"
+   "sha256": "dc6c508273e788c1dce845d2d910917c457e32749262d77c94c97b955f157f4c"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_SloughN00.nif": {
    "bytes": 81885,
@@ -4823,15 +4671,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_SnagE.nif": {
    "bytes": 19993,
-   "sha256": "e71c721107408aad89ab76a8109635555251ba1ffa5299f283053af9b39e97cc"
+   "sha256": "75359a8ca1760fdf413d30cf381b8c6017ebbd71e5809e705e5d2461b6cc5cc7"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_SpearsRow.nif": {
    "bytes": 33938,
-   "sha256": "86285c1f98c8ccd021189749c90b478c6ed69b993de4c3b60809c110b5b639b2"
+   "sha256": "b1a28124deccd0d377d8e2f710ccef4c274bc0a606c7cfa21cef47f2b5f826e8"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_StairHigh.nif": {
    "bytes": 36788,
-   "sha256": "0c00d529863bc605e833e43e974031fec7dc037e9184e2cc085133b5e6ea1d25"
+   "sha256": "ba6e754af069f00f31683e36101c28575aa310f1624acea053f8c4bc2e5f605d"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Stake0.nif": {
    "bytes": 40062,
@@ -4839,19 +4687,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Stake1.nif": {
    "bytes": 52298,
-   "sha256": "c3ada0ab0107f87d58e8e6a94b456576e8f4382d17b5f9939732e3b90b07a73f"
+   "sha256": "e6902fc49e3d5db03c5c9633e4c9049fd589cdbe964520c82b855a8ecc3dc3ec"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Statue0.nif": {
    "bytes": 241512,
-   "sha256": "d56aa9fa5bac9014d2a8ef8c6b02fd622703b538aeeae36a7e6f3c82c751a8f0"
+   "sha256": "291081f82c558b055edde083e6c5f7d968a30d608d97ce7b3fe13e48318ffcff"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Statue1.nif": {
    "bytes": 241512,
-   "sha256": "0664f87a3a73e4e5096055dad9101bb70b0904edc8beabaffaee8bbb2158eeac"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdY_StepsV.nif": {
-   "bytes": 29026,
-   "sha256": "85928658436be2bf057818683cabd0e5519faa92024248a0fec689312ab11965"
+   "sha256": "823e56e7950a31b88583358e958015e2d45368997093e930f5d014c2af3c718b"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_StepsW.nif": {
    "bytes": 36649,
@@ -4879,7 +4723,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_StreetBale.nif": {
    "bytes": 71264,
-   "sha256": "ee4a684b43a5eac824feed4a63bde5e70c7287cf5d5a654b314d20c950fad643"
+   "sha256": "960741cc9221784e88aee73862173a9cf4df46f2156079b8649eeffd1b0fedf2"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_StreetBench.nif": {
    "bytes": 7534,
@@ -4887,7 +4731,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_StreetCloth.nif": {
    "bytes": 75527,
-   "sha256": "f703c609363a2856539245cbde856f5ef261a4c310f8aca281791b994dd36c87"
+   "sha256": "c8aee1ce18623ead2f18c5838e92c6c1d31c845f719d6fe8c7419a5a7a38fd0d"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_StreetCoil.nif": {
    "bytes": 21294,
@@ -4951,31 +4795,31 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Swag0.nif": {
    "bytes": 64424,
-   "sha256": "f76773bf7894dc91ee8fa0eb903fa5da78794d365848aeb488c979e44ef35ff8"
+   "sha256": "2743328f05eab93eac57abb5b40a4afd1ca373627b7c221a57204d1aa4c32864"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Swag1.nif": {
    "bytes": 64424,
-   "sha256": "4907ccdf69951dd77cae8ef252dde3a23b32eab4322b65872ec1945eacb4184b"
+   "sha256": "84f7ac03604e0dbb01eb86cb144437f08db3fdb511505e57affa32bfe1fc4ee9"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Swag2.nif": {
    "bytes": 64424,
-   "sha256": "1bbe5a7dfa56fcc73eec95d58d8e67c6ef26fdad7c09bf4389fa62b9b495eafe"
+   "sha256": "890025334f818f61c48accb72d323c30960a0401f25fe5a4182868a8133903f0"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Taken0.nif": {
    "bytes": 67077,
-   "sha256": "17386b7b70c58b167df5e0cc4ca9f29c03c3a802786c255a9091417b552e062a"
+   "sha256": "1717f73348f2f72fe1bfa1bb5a31d08a2ece2cb7c2a985f0ed39bb9a6d220736"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Taken1.nif": {
    "bytes": 67485,
-   "sha256": "7b9cfe84252115cfc07388a335b3bc17c65180af8a8d8e509fe4f57856226a7c"
+   "sha256": "a74dfd88e73e758bfb327f3d0cf177a45bbd1ff854f42f8f6e327d308d642368"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_TakenCords0.nif": {
    "bytes": 1263,
-   "sha256": "00070616f9582e3f269e8a8231bbfee4a6c6bbc89c8320d16ad3de7dde3972b1"
+   "sha256": "84b2b4b84ffae29caf61b35594f7e1fc8977d6452d00f38de6ab02e326e94b21"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_TakenCords1.nif": {
    "bytes": 1263,
-   "sha256": "6578bc7ec070609db5deb178a1e375b0fbf0784025f17f657c98f49d204f4f0b"
+   "sha256": "b7d7284efa7bc6922fffa3450afd9de8026efab197e2b8b8598be924f5b50fca"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Tarn.nif": {
    "bytes": 19432,
@@ -5015,35 +4859,31 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_TrapHung0.nif": {
    "bytes": 32916,
-   "sha256": "c469137fa60e9a934c248adbc81a01a14bf63fe1efb2159f68437f08d9f131bd"
+   "sha256": "a32588f62ebd9e5388e341fbd39d630270a7112c72e66b0a85c66c4b58e5401e"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_TrapHung1.nif": {
    "bytes": 32916,
-   "sha256": "7e260c1f017dfaaaccbc2359440c1616cdb17cab79390c723ea4577a85dd824e"
+   "sha256": "d9081acffed2cc47240b984ca1f7bf50c50feff2c2ba64d55054eceedcdc5a2b"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_TrapHung2.nif": {
    "bytes": 32916,
-   "sha256": "d8500ad6ad306a088e6417c57468edf7ebf9d00ff75fffccf3e32e8f403b8e14"
+   "sha256": "a13a155661135b3aecb4909c558ce078e1541498bd9d06a623d7f5b742852f4b"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_TrapsE.nif": {
    "bytes": 31577,
-   "sha256": "cada231b91dd37a127982830d6122627b55cd99262e7c113222a70ecf20950e1"
+   "sha256": "59b8f84e711c29f195e458a810a13d1a22e50c248ace933a8a9183834e3082b6"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Tray.nif": {
    "bytes": 20688,
-   "sha256": "863441bd0a80e8bf2b83409be9fe7e177ba37a08a1182be2d25524ede54d168f"
+   "sha256": "dc29efdaa1b443f69337a2b7d69353cc2a120a39c21043cf2199fa6161af41c7"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Tread.nif": {
    "bytes": 84187,
    "sha256": "1e16c099c67c5b36a34a17ef341ebaf5490ce8624b2e726896a4003885be20ef"
   },
-  "meshes/Argonia/StiltReed/ARGSrdY_Treads.nif": {
-   "bytes": 9034,
-   "sha256": "32e470f2b7a71ec58c2b00fb714ad5758854d09842096bac9abf16e2e4e8035c"
-  },
   "meshes/Argonia/StiltReed/ARGSrdY_TubB.nif": {
    "bytes": 36610,
-   "sha256": "df6986bbe21ee0090b8d5bd80579a4b458693e236f74ffceb99788460640ed15"
+   "sha256": "8373c28da750c816b90de80412376e72d216150ea342299a8a1afab44b4a32b7"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Tumble0.nif": {
    "bytes": 87321,
@@ -5071,19 +4911,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Vent.nif": {
    "bytes": 20999,
-   "sha256": "158ad287480dd50cdc48b2fe436c2c3f2d6ddbad6b2ab4f1edd6a584049f7c1e"
+   "sha256": "3f2664c44bd9fa54c19692002cd75ac19465ecb05a9b0534cb43d36a63af0442"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Wash0.nif": {
    "bytes": 67361,
-   "sha256": "e1e53c8e5e8a23b63027dd17ed7924c1367b116650585da5b3fe6b260e6f33ef"
+   "sha256": "d5a886e031bdb9b70e2b937f6d146bc229af0365d93010e3c7d1e5f88057a015"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Wash1.nif": {
    "bytes": 34721,
-   "sha256": "400c1537695ebd1c67e2da558c670a29d0dce305530aefd95a3bc62f2b37312f"
+   "sha256": "74315c0fa480b878f0c9070797ff0f60c8dd68df647e7b23082d6024a6fe068e"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Wash2.nif": {
    "bytes": 42881,
-   "sha256": "40a2c996723c67ee43f5ba5a359da81ed733fabc8db5ff203b493b38794dd8bd"
+   "sha256": "2c892473c809cfaa84db7ee22cc24467c8284e3cb3b1b82ad66631fc1da5c0e9"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_WashE.nif": {
    "bytes": 163030,
@@ -5107,7 +4947,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_WashWeir.nif": {
    "bytes": 42884,
-   "sha256": "7c33756c01dcd47b2b3313ac06a5245dff1df1305f63e54ec1c4c71ca4c132e2"
+   "sha256": "d28d842665241037b667ad584449f98a57eb9a9b146e8d31c764bbf12c48c138"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Watch.nif": {
    "bytes": 248232,
@@ -5131,19 +4971,15 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_WatchLegs.nif": {
    "bytes": 7428,
-   "sha256": "06a50395684a744e892657f4e8cc608f5cb110b5c7896664055d1af8eb32fa42"
+   "sha256": "7bd35a83eeaa4540e216565d32dc56a7d12bbd0c4c0879923855e5a09f4d4a95"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Weed0.nif": {
    "bytes": 30173,
-   "sha256": "19d392df2d7c1fbda7bbd529e08c059bcfcef1cd51538523ec15c6d59dd08056"
+   "sha256": "fdc6a11447a8cede24f644cce5acbf106fc26dfad4eb5326ed1f4bafd37dfa62"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_Weed1.nif": {
    "bytes": 31493,
-   "sha256": "be805338feabfe230262644ff01d1b658a9b30eb8a2c080c5c13412c517ea272"
-  },
-  "meshes/Argonia/StiltReed/ARGSrdY_Weed3.nif": {
-   "bytes": 10561,
-   "sha256": "004b4bbe32d2972ab134f798bd1be938e35ac9bf8a2e6413547d8e60dfe0920f"
+   "sha256": "1145909f33d5036b133dec87038342d8b998989ee661c29301ba6207c3fab925"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_WeedQ.nif": {
    "bytes": 22641,
@@ -5219,19 +5055,19 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdY_WrackF0.nif": {
    "bytes": 92230,
-   "sha256": "2fbaca0b73d5424355333d9acd8d24a829d5f1f8f59689221cd4abfb4ef7ab91"
+   "sha256": "45289513a1630465f59ff725495a799700a2abd87c3f2ff479deb264ee3488a7"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_WrackF1.nif": {
    "bytes": 92230,
-   "sha256": "f9403d70a337d2a11f70c1dbc59974c930e7b4d95ab8a42df9b0799525d28ef1"
+   "sha256": "a91c6fbaf01df097bcef22dc91fa9dd8a37fc7027763054cbd0c17c9343203e1"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_WrackF2.nif": {
    "bytes": 92206,
-   "sha256": "2fc2edf0bb7c25c59f804590e192724aa8ed2dd007780087ad71459659c36af8"
+   "sha256": "69be096b4f26dc955382ddc9d2469f9feada7de15be6bb60a313de3e37703de2"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_WrackF3.nif": {
    "bytes": 92230,
-   "sha256": "3b8b55273726d0cb12cfb4896691453c8292739f81561f28e55f4416058762b1"
+   "sha256": "851f8fbc1075739537b36ff504dee538e920c8e64a6d671718ad2ba81af15678"
   },
   "meshes/Argonia/StiltReed/ARGSrdY_WrackSpit.nif": {
    "bytes": 115800,
@@ -5287,19 +5123,19 @@
   },
   "textures/Argonia/StiltReed/SrBust.dds": {
    "bytes": 5592560,
-   "sha256": "7ac79b797d011d6d6f2f9217876b715fbe9d7fec37af50e653212611b1538841"
+   "sha256": "4b3e66b1dc54354f0b99c4e3b02e3b35cd8794053cb4515546b96493d0c67cb7"
   },
   "textures/Argonia/StiltReed/SrBust_n.dds": {
    "bytes": 5592560,
-   "sha256": "dd92a8f8cac8df9776446f21020edf2d3d5bae4e302160ec986eb62abec8f178"
+   "sha256": "d6ebb0dbb4196abe7e9bccc445c577224db5f0e62ac3e3b19fb53a5795727d88"
   },
   "textures/Argonia/StiltReed/SrCarved.dds": {
    "bytes": 5592560,
-   "sha256": "1aade6de0c46ac58a5fc35ed9167b7e9aec59c65f3d5ae05e864fc92071ddace"
+   "sha256": "326163ac17d6e8a4f675b5eadea3bcf6b8639c86c45fe9f1ed971753d46de78e"
   },
   "textures/Argonia/StiltReed/SrCarved_n.dds": {
    "bytes": 5592560,
-   "sha256": "0267126c8f4e62165bcc9b1687dcef98642433cc78605efe2b992f8c493870b7"
+   "sha256": "b884dac2a39501e77302998cd2ef8633c2270246e4f5e36971e8b8cae458c8cc"
   },
   "textures/Argonia/StiltReed/SrChar.dds": {
    "bytes": 2796344,
