@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall deeper vault courses in halls.py and temple.py. Build and redraw round five next, then fresh readers.
+**In hand** — WaterHall fifth room record clean. Finish full build and draw four changed views for ownlook.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
