@@ -92,3 +92,7 @@ The spend came in higher than recorded. No more cures or readings, by you or by 
 ## 1 January 2027: go on to the end
 
 The work goes on, and this order comes before every older one that says to wrap up or hand over. Merge main, then read `docs/identities/owner-2027-01-01.md`. Read the nine scenes and rooms that are short before you build: each holds cures nobody has scored. Then take the nearest to 95 to its end, one at a time, until all twelve pass. Fill the niches and shelves. The shared surfaces and the layout check arrive on main during the day: merge main before each scene and take them. Generate nothing. When a scene passes, push a new export with it, so that it can go on the owner's page.
+
+## 1 January 2027, 11:30Z: look closely at your own pictures, every round
+
+Merge main now. The owner: "Should also do grid zooming on their own stills to closely examine the look of everything they create, get that into the standard workflow going forward". Each round now begins with `tools/ownlook.py`: every view, by a fresh reader who is told nothing, square by square, and all that is wrong is cured before the reading against the study (`docs/studies.md`, "Look closely at your own"). `tools/studied.py check` asks for it. What you have already passed against its study is gone over once too. The studies that exist are the bar, at 95 per cent; buy none.
