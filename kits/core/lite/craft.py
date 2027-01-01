@@ -386,10 +386,29 @@ def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0):
 
 
 def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
-    """n turns of rope round something round, a pole or a pile of radius r: `turns` with its two ends down on the wood, so nothing shows between."""
+    """n turns of rope round something round, a pole or a pile of radius r: `turns` with its two ends down on the wood, so nothing shows between. A fibre stock with `coat` ties it by hand: `tied`."""
+    if stock_coat(fibre) and n > 1: return tied(m, at, axis, r, n, fibre, rope, sides, col)
     at = np.asarray(at); f, x, y = frame(at, at+np.asarray(axis)); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); R = np.asarray([r-.003 if i in (0, k-1) else r*o+rope*(1.5 if i % 2 else .3) for i in range(k)]); s = (np.arange(k)-n)*rope
     P = at+f*s[:, None, None]+R[:, None, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y); u = A*r/fibre.metres; u = np.broadcast_to(u, (k, sides+1))+.13*(np.arange(k)//2)[:, None]; v = np.broadcast_to(np.asarray([float(fibre.v('rope', .5 if i % 2 else .02)) for i in range(k)])[:, None], u.shape)
     m.grid(fibre.mat, P, np.stack([u, v], -1), np.broadcast_to(np.asarray([1. if i % 2 else .5 for i in range(k)])[:, None, None]*np.broadcast_to(np.asarray(col, float), 3), (*u.shape, 3)), True, flip=True)
+
+
+def stock_coat(s): return getattr(s, 'coat', False)
+
+
+def tied(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
+    """`bind` as hands do it: each turn slants against the last and bites or rides up, one crosses them all, and it ends in a knot with two cut ends. 60 to 90 triangles more."""
+    at = np.asarray(at, float); f, x, y = frame(at, at+np.asarray(axis, float)); g = _chance(7, at); sides = max(sides, 7); A = np.linspace(0, math.tau, sides+1); k = 3*n+1; o = 1/math.cos(math.pi/sides); rows, dark = [], []; high = g.uniform(1.05, 1.55, n); ph = g.uniform(0, math.tau)
+    for i in range(k):
+        top = i % 3; q = (r-.003 if i in (0, k-1) else r*o+rope*(high[i//3] if top else .35))*np.ones(sides+1); s = (2*(i//3)+(0, .55, 1.45)[top]-n)*rope*.98+rope*(.55*np.cos(A+ph)+g.uniform(-.22, .22)*np.cos(2*A+ph*2)); rows.append(at+f*s[:, None]+q[:, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y)); dark.append(1.05*g.uniform(.88, 1.06) if top else .42)
+    P = np.array(rows); P[:, -1] = P[:, 0]; u = np.broadcast_to(A*r/fibre.metres, (k, sides+1))+.13*(np.arange(k)//3)[:, None]; v = np.broadcast_to(np.asarray([float(fibre.v('rope', (.03, .28, .72)[i % 3])) for i in range(k)])[:, None], u.shape); c = np.broadcast_to(np.asarray(col, float), 3)
+    m.grid(fibre.mat, P, np.stack([u, v], -1), np.asarray(dark)[:, None, None]*c*np.ones((k, sides+1, 3)), True, flip=True)
+    if r < .018 or rope < .007: return
+    a = ph+math.pi*.5; w = lambda t, e: at+(x*math.cos(a+t)+y*math.sin(a+t))*(r*o+rope*e); h = n*rope; _rope(m, [w(-.34, 1.2)-f*h, w(-.10, 2.3)-f*h*.25, w(.10, 2.3)+f*h*.25, w(.34, 1.2)+f*h], rope*.9, fibre, c*.98)
+    for sg in (-1, 1): d = x*math.cos(a)+y*math.sin(a); t = -math.sin(a)*x+math.cos(a)*y; e = w(0, 2.5); L = rope*g.uniform(4., 7.); z = np.array([0, 0, -1.]); _rope(m, [e, e+(t*sg*.5+d*.25+f*g.uniform(-.2, .2))*L*.5+z*L*.15, e+(t*sg*.6+d*.15)*L*.8+z*L*.7], rope*.72, fibre, c*.92)
+
+
+def _rope(m, P, r, fibre, col): rope(m, P, r, fibre, 'rope', sides=4, tail=True, col=col)
 
 
 def chain(m, path, stock, row, link=.09, bar=.012, col=1.):

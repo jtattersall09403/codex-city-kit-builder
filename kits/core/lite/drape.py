@@ -4,6 +4,7 @@
     drape.sack(m, (x, y, z), S, h=.68, r=.24, tie=FIBRE)                 # full and tied; slump .3 makes it sit, full .5 half empties it
     drape.laid(m, (x, y, z), yaw, S, tie=FIBRE)                          # the same lying down; drape.stack(m, at, yaw, S, rows=3) for a pile
     drape.bed(m, (x, y, z), 2.0, .95, S, col=RED, yaw=a)                 # tick, sheet, pillow and a blanket somebody has slept under, z the top of the boards
+    drape.blanket(m, top, 2.0, .9, S, col=RED, part=.7)                  # the blanket alone, over the game's own pallet
     drape.curtain(m, a, b, 1.9, S, col=BLUE)                             # on rings or a rod, in folds that open downward
     drape.over(m, a, b, .8, S, col=DYE)                                  # thrown over a rail, a line, a bench's back: two uneven sides
     drape.hide(m, face, S_BEAST, 'scraped')                              # a skin with its neck and legs, its edge curling, over any face
@@ -121,13 +122,21 @@ def bed(m, at, long, wide, S, col=(.62, .24, .18), sheet=1., tick=(.96, .90, .78
     u, v = np.linspace(-1, 1, 15), np.linspace(-1, 1, 9); X, Y = np.meshgrid(u, v); e = (np.clip(1-np.abs(X)**9, 0, 1)*np.clip(1-np.abs(Y)**6, 0, 1))**.5; H = tick_h*(.34+.66*e)+.010*np.sin(7*X+seed)*np.cos(5*Y); k = 1+.03*np.clip(1-e, 0, 1); _lay(m, put(X*long/2, Y*wide/2*k, H), S, 'sacking', tick, up, shade=.62+.38*e); R = np.concatenate([np.stack([a, b], 1) for a, b in ((u*long/2, 0*u-wide/2), (0*v+long/2, v*wide/2), (-u*long/2, 0*u+wide/2), (0*v-long/2, -v*wide/2))]); q = np.stack([put(R[:, 0], R[:, 1], tick_h*t+0*R[:, 0]) for t in (0, .18, .34)]); q[1, :, :2] += (q[1, :, :2]-at[:2])*.02; _lay(m, q, S, 'sacking', np.asarray(tick)*.72, None, wrap=True)
     top = tick_h+.008; head = long/2-.50
     if pillow: cushion(m, put(np.array(long/2-.235), np.array(g.normal(0, .03)), np.array(top-.03)), .40, wide*.74, .15, S, yaw+g.normal(0, .05), sheet, seed+3)
-    nx, hang = 17, [(-1.0, 1.), (-.5, .5), (-.12, .10)]; ys = np.r_[[-wide/2-.030-a*.02 for a in (1, .6, .2)], np.linspace(-wide/2+.015, wide/2-.015, 9), [wide/2+.030+a*.02 for a in (.2, .6, 1)]]; fall = np.r_[[over, over*.52, .035], np.zeros(9), [.035, over*.52, over]]; xs = np.linspace(-long/2-.03, head, nx); cuts = [xs[0]+e for q in stripes or () for e in q[:2]]; xs = np.sort(np.r_[xs, *[(e-.002, e+.002) for e in cuts]]); nx = len(xs); X, Y = np.meshgrid(xs, ys); F = fall[:, None]*(1+.16*np.sin(X*3.1+seed)+.10*np.sin(X*7.3+seed*2))*np.where(fall[:, None] > .03, 1, 1)
-    body = (.045*np.exp(-(Y/(.24*wide))**2)*(.6+.4*np.sin(X*2.2+1)) if slept else 0)+_bump(X, Y, g, 7 if slept else 4, .55, .030); flat = fall[:, None] == 0; wave = .024*np.sin(X*17+1.7*np.sin(X*5+seed)+seed)*np.clip(F/max(over, .01), 0, 1); Y2 = Y+np.sign(Y)*(wave+.012*np.clip(F, 0, 1))*(~flat); foot = np.clip((xs-xs[0])/.10, 0, 1)[None]; H = top+.028+body*flat*foot-F-(1-foot)*.05*flat
-    tint = np.broadcast_to(_rgb(col), (nx, 3)).copy()
+    blanket(m, at+Z*(top+.028), long, wide, S, col, 1-.47/long, over, yaw, seed, slept, row, stripes, sheet, both=True); return float(at[2]+top+.06)
+
+
+def blanket(m, at, long, wide, S, col=(.62, .24, .18), part=.72, over=.24, yaw=0., seed=0, slept=True, row='wool', stripes=None, sheet=None, both=True):
+    """The blanket alone, over any bed or pallet whose top is at `at` (its middle), head at +x: it covers `part` of the length, falls over its sides in folds, or with both=False over the side at
+    -y alone, and is turned back at its head, showing `sheet` (or its own other side). 1,200 triangles."""
+    g = np.random.default_rng([abs(int(seed)), 71]); c, s = math.cos(yaw), math.sin(yaw); at = np.asarray(at, float); put = lambda X, Y, H: np.stack([X*c-Y*s, X*s+Y*c, H], -1)+at; head = -long/2+long*part; far = over if both else .02
+    ys = np.r_[[-wide/2-.030-a*.02 for a in (1, .6, .2)], np.linspace(-wide/2+.015, wide/2-.015, 9), [wide/2+(.030+a*.02)*both+.006*a for a in (.2, .6, 1)]]; fall = np.r_[[over, over*.52, .035], np.zeros(9), [.035*(far > .03)+.004, far*.52, far]]; xs = np.linspace(-long/2-.03, head, 17); cuts = [xs[0]+e for q in stripes or () for e in q[:2]]; xs = np.sort(np.r_[xs, *[(e-.002, e+.002) for e in cuts]]); nx = len(xs); X, Y = np.meshgrid(xs, ys)
+    F = fall[:, None]*(1+.16*np.sin(X*3.1+seed)+.10*np.sin(X*7.3+seed*2)); flat = fall[:, None] == 0; body = (.045*np.exp(-(Y/(.24*wide))**2)*(.6+.4*np.sin(X*2.2+1)) if slept else 0)+_bump(X, Y, g, 7 if slept else 4, .55, .030); wave = .024*np.sin(X*17+1.7*np.sin(X*5+seed)+seed)*np.clip(F/max(over, .01), 0, 1)
+    Y2 = Y+np.sign(Y)*(wave+.012*np.clip(F, 0, 1))*(~flat); foot = np.clip((xs-xs[0])/.10, 0, 1)[None]; H = body*flat*foot-F-(1-foot)*.05*flat; tint = np.broadcast_to(_rgb(col), (nx, 3)).copy()
     for a, b, k in stripes or (): tint[(xs-xs[0] >= a) & (xs-xs[0] <= b)] = k
-    P = put(X, Y2, H); _paint(m, P, S, row, tint[None], up, np.where(flat, 1., .84)*np.ones_like(H))
-    for side, o in ((0, -1), (-1, 1)): _fray(m, P[side], -Z, S, np.mean(tint, 0)*.92, g, .05, out=np.array([-s*o, c*o, 0]))
-    t = np.array([0., .09, .16, .19, .15]); hh = np.array([.088, .104, .100, .084, .060]); X3, Y3 = np.meshgrid(head-.02-np.r_[-.03, t[1:]], ys*1.004); F3 = fall[:, None]*.97*(1+.16*np.sin(head*3.1+seed)); H3 = top+hh[None]-F3+.006*np.sin(Y3*23+seed); wv = .024*np.sin(head*17+1.7*np.sin(head*5+seed)+seed)*np.clip(F3/max(over, .01), 0, 1); _paint(m, put(X3, Y3+np.sign(Y3)*(wv+.010)*(fall[:, None] > 0), H3), S, 'linen', _rgb(sheet)[None, None], up, np.array([.8, 1., 1., .85, .5])[None]*np.ones_like(H3)); return float(at[2]+top+.06)
+    P = put(X, Y2, H); _paint(m, P, S, row, tint[None], Z, np.where(flat, 1., .84)*np.ones_like(H))
+    for side, o in ((0, -1), (-1, 1)) if both else ((0, -1),): _fray(m, P[side], -Z, S, np.mean(tint, 0)*.92, g, .05, out=np.array([-s*o, c*o, 0]))
+    t = np.array([-.03, .09, .16, .19, .15]); hh = np.array([.060, .076, .072, .056, .032]); X3, Y3 = np.meshgrid(head-.02-t, ys*1.004); F3 = fall[:, None]*.97*(1+.16*np.sin(head*3.1+seed)); H3 = hh[None]-F3+.006*np.sin(Y3*23+seed); wv = .024*np.sin(head*17+1.7*np.sin(head*5+seed)+seed)*np.clip(F3/max(over, .01), 0, 1)
+    _paint(m, put(X3, Y3+np.sign(Y3)*(wv+.010)*(fall[:, None] > 0), H3), S, row if sheet is None else 'linen', (_rgb(tint[-1])*.86 if sheet is None else _rgb(sheet))[None, None], Z, np.array([.8, 1., 1., .85, .5])[None]*np.ones_like(H3))
 
 
 def _paint(m, P, S, row, tint, out, shade):
