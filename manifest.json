@@ -1,0 +1,1725 @@
+{
+ "made_at": "18a0b9b720d947de30b09be4f171007830aa1b66",
+ "files": {
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaCageFlags_lod_0.nif": {
+   "bytes": 62283,
+   "sha256": "f16f45f1b94c128e19701c61dfcdf6ae60389d8b29bbb7d7c38aeba0efb650e0"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaCageMerlons_lod_0.nif": {
+   "bytes": 18939,
+   "sha256": "000c2dc4d71bfcacff352e9e906e693c1f84d8797316c974cba0c1994d3d5837"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaCageR5p45To9p0_lod_0.nif": {
+   "bytes": 80867,
+   "sha256": "113c20e2b5a19ace16b782f95e6b3f272a8080fa574cf4edc298301ecc98d045"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaCageRoad0_lod_0.nif": {
+   "bytes": 66952,
+   "sha256": "e6d01145c50de6363595093da7d396d37bba39e337ffe9c41897bb8c4824ed7f"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaCageRoad1_lod_0.nif": {
+   "bytes": 65098,
+   "sha256": "3b5bc6ebe82af8f5de2214a455cec5b6fdc07f4ec37a22cc71c7327089193154"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaCurtainHi5p2HoX2p1KindSlitW0p2Z01p4H1p25RoundFalseLo10p5Se6StBroken_lod_0.nif": {
+   "bytes": 73706,
+   "sha256": "5e743099ae75027c4a58b1bfb862ee1a1f7bc636421731a2087c2e6aac2f1ef5"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaCurtainHi5p2HoX3p1KindSlitW0p2Z01p4H1p25RoundFalseX7p4K9c95f50f_lod_0.nif": {
+   "bytes": 100212,
+   "sha256": "e2d94a1de3896ddbc0f80a2fecf0febc11552b4b864eebc76a7d1f0df2b818e3"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaCurtainHi5p2HoX4p0KindSlitW0p2Z01p4H1p25RoundFalseX10p5341b40fc_lod_0.nif": {
+   "bytes": 126766,
+   "sha256": "cff56e93acf1d431491b0bf1e649d3b554de4afa4a9ba784971f9dc167e852b9"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaCurtainHi5p2Lo16p8Se10StStump_lod_0.nif": {
+   "bytes": 73825,
+   "sha256": "79e9dba73b5d680ac4f3e2f6082a97b22b2d9a2934a3c8a6818299a3cdddeca9"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaDeckringR15p0We3p7951914291880920p52p724p15_lod_0.nif": {
+   "bytes": 21395,
+   "sha256": "a7a148632e229f4408fb564bd2de037dc2827e00fa6773dfe6b507b4c694d545"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaDrumCoTrueCr6Dom1p5707963267948966Fo0p0Hi7p7Pr34R4p75Se5Sl6Ta0p955_lod_0.nif": {
+   "bytes": 112629,
+   "sha256": "e274d407e118dec4a01457deef439adb5942d0b2f612cd88de07d4a850810dfe"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaDrumfootHi2p9R6p1_lod_0.nif": {
+   "bytes": 178035,
+   "sha256": "590663b4580a15ea701c4f2428e1ee6e16709d613724983bb4d2b8996c23f93a"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortClimber0_lod_0.nif": {
+   "bytes": 23081,
+   "sha256": "f5f385079935739506be16cce670bf627b7ba7eac5513ce43724ea41328c098a"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortClimber1_lod_0.nif": {
+   "bytes": 22935,
+   "sha256": "2db33e9877ed37ddf714c7409d83c36a8d31d02f50c63c200b6a60ae495bfdc4"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortClimber7_lod_0.nif": {
+   "bytes": 19417,
+   "sha256": "e5153494810b881c515c0105d102607db2bc2b1408b5ee375fd412498c3ac664"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortClimber9_lod_0.nif": {
+   "bytes": 14181,
+   "sha256": "29a2fe8d9e29f4bd0d424279514190fe274bc627adeec3bc9c1670177824b6ea"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortDrift_lod_0.nif": {
+   "bytes": 2056,
+   "sha256": "54a4c81dba1b6ae7efef3bfd3825fffae43d205bf6c6338682873c071045e1d0"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortHeads2_lod_0.nif": {
+   "bytes": 1557,
+   "sha256": "837791d05b0a3869a710d8d371443faa124800865150879db52392d2eeb1a3d1"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortHeads3_lod_0.nif": {
+   "bytes": 1929,
+   "sha256": "d83b52a89531d4ad958b412d7a84a682c4a1f1268e971eed9fe6a17fc87cc36b"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortPlank0_lod_0.nif": {
+   "bytes": 9811,
+   "sha256": "84488e20d95e9543953784d1dc489863b6e1310a0dd8b3e6e06d250f52ab92c1"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortPlank1_lod_0.nif": {
+   "bytes": 11361,
+   "sha256": "6aadf63a71c2160f0b2c3719d61e73e838a16d01573024b7d023727cb243eb17"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortPlank2_lod_0.nif": {
+   "bytes": 21988,
+   "sha256": "9f09906669c3dc2c45ced7d3d7543065cc9431c34bd7e3e6ba5e9d079544fc7d"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortRoots0_lod_0.nif": {
+   "bytes": 33189,
+   "sha256": "6899ff1e5a69754e23308ff87ab5b117272cb2fc756d71878efcd213db879141"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortRoots1_lod_0.nif": {
+   "bytes": 34995,
+   "sha256": "76e90204ab4de4102eceeb3f11f2cd45848ce31742186896ed418aa41c136b38"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortStairRailPtm13p1m13p760p24m5p550000000000001m13p765p2_lod_0.nif": {
+   "bytes": 4631,
+   "sha256": "630846fc3ac64194fe26ef1fb1925a605b13ca26682d36d784b35dc6cc081e15"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaFortWalkRailPtm14p399999999999999m15p045p2m5p550000000000001m15p045p2_lod_0.nif": {
+   "bytes": 4643,
+   "sha256": "a6515adffe31c02713667a36c7399967c9fffb5df887879cc7f5b0e2fac57d8a"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaGatehouseD7p4Ga3p04p1Hi10p6Li2p5Se3SiWW8p4_lod_0.nif": {
+   "bytes": 403888,
+   "sha256": "3e1986c0a90eefca47ecc37eb7875330c0be131850eb7a06d0eb968fcfe8a746"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaLampDeck_lod_0.nif": {
+   "bytes": 65651,
+   "sha256": "f6c6cbd1fcbe960400e5f1f735175b486c65dec68cb573002d2aea4574c6fcdb"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaOuterstairA02p05Lo1123R4p73Se2Ta0p955Wi1p2Z17p73_lod_0.nif": {
+   "bytes": 30812,
+   "sha256": "0a1174166cf5b0597c826efc9e6784aaf51460794226649f25f1d15d4d7ae12f"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaPadsSe0_lod_0.nif": {
+   "bytes": 6499,
+   "sha256": "83314bc21ad2034934b3aab60255d48c07cc2e40db6106a381ee4192bf6402e6"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaPadsSe1_lod_0.nif": {
+   "bytes": 6499,
+   "sha256": "b7e184c83df421aadc111405989278ade3699703f3d89f425a33c6299f5709e3"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaPadsSe2_lod_0.nif": {
+   "bytes": 6331,
+   "sha256": "ca5819d27a8d573835892d46c69201ffc9655c4c5dd54a31f08122b97bc2bfc1"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaPipeTufts_lod_0.nif": {
+   "bytes": 1150,
+   "sha256": "01ffdffc81bd54c50eac1eefcd93a384d5aa7cdaae64c93c74b55a3761b06f95"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaPipesHi5p09p6N11_lod_0.nif": {
+   "bytes": 197476,
+   "sha256": "f342c1eea960086200d3fb25ff7b0e35c0fc67527d3b98a9607a9dfd9ffb368f"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaRangeBaX3p0KindWindowW0p92Z01p2H1p25RoundTrueX8p4KindWi253f974a_lod_0.nif": {
+   "bytes": 319661,
+   "sha256": "aa850d287c00eb82e72467ad8323225284b329efabe42d998eaea07874b11332"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaRangeD4p6DoFa0p5FiBrickHi2p7Ri1p6Se21SiX2p3KindDoorwayW9159c5bf_lod_0.nif": {
+   "bytes": 306617,
+   "sha256": "4cd6e8b852e9a6fca4c975d9d313e3bfeaba581a49d75109887b5debd042d89c"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaReefLedge_lod_0.nif": {
+   "bytes": 34047,
+   "sha256": "5db98862b43d7957b87d76f0270133d615441325ed11059941d9962b4bb0dae6"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaReefMole_lod_0.nif": {
+   "bytes": 50827,
+   "sha256": "89cbb4f21caa719647148a6895a881908667cc3665d65b9c807446a5814726e1"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaReefRock_lod_0.nif": {
+   "bytes": 36987,
+   "sha256": "a2bb7ff066c07dfaeae88d699a6785fcf2ac4f3e77e500235643515457409cf0"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaRoofDeck_lod_0.nif": {
+   "bytes": 11011,
+   "sha256": "271fd2ddb6b4d679e9d0bc99d3f8aeda070a1d1a9bfefb7daec41fe42f263ec1"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaRoofWalk2_lod_0.nif": {
+   "bytes": 10107,
+   "sha256": "7d2b77c6333929b61b19ed7e6fd6bdaa221f871ad97149393d21edf99ace5839"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaRoofWalk_lod_0.nif": {
+   "bytes": 9674,
+   "sha256": "297d8b82e7618491bcebc2a4d8d02befcb4f3cd0543cf2726928b8dc0794e7b9"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaRuinProps_lod_0.nif": {
+   "bytes": 14895,
+   "sha256": "c65c071f820ddf0c138484b0ebdb0a5d85ec4cc3928e0c7ed42bdb130a50cb52"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaSailhoodHi4p4Mom2p5R4p23625Se2Sp2p3_lod_0.nif": {
+   "bytes": 52414,
+   "sha256": "58742430d37af9512b246e6e9e0f23eebf17a28810f755a09f330a25874bf426"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaScaffoldHi4p9_lod_0.nif": {
+   "bytes": 61617,
+   "sha256": "9a5f4d03bedca000bb084267d0bfbd31ea36dfa791ab3a623fd7cf2a29d5eebd"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaStepsHi5p2Ru0p3Se2Wi1p34_lod_0.nif": {
+   "bytes": 30614,
+   "sha256": "20bcaad11c6ec91f6c55e70a58b7c35efa39186acd19021e33374de973471a83"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaStreetWash_lod_0.nif": {
+   "bytes": 76305,
+   "sha256": "b125fda6b463c78312bce77489e885e672023769906c20ecaaa172a306deebaa"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaTowerBa4p1D6p3Fl0p04p2Hi9p0Se7W6p3_lod_0.nif": {
+   "bytes": 218711,
+   "sha256": "fad605787b00b4224640e992ca812e9f85f3d700e0eb9f69d34d9eb14f49a144"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaTowerBa4p1D7p4Fl0p04p2Hi7p6HoSX3p8KindSlitW0p2Z04p9H1p2fc02db68_lod_0.nif": {
+   "bytes": 223764,
+   "sha256": "746f3755bbdc0c2e5b92e657afd12faaf90b9fef6d29c5729eaa43577601c00b"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaTowerD6p3Fl0p04p28p0Hi10p4LoSwSe8StTornW6p3_lod_0.nif": {
+   "bytes": 224542,
+   "sha256": "b6e927a75ad8e2466eafb5b310512efcd752a111798284706a59a74ed93f7e06"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaTreeStandInH12p0KiBroadSe0_lod_0.nif": {
+   "bytes": 13749,
+   "sha256": "051473d896012f5ce5ea5b820b77ae6b344cf2a9e296c030634d1874f9b98d2d"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaTreeStandInH12p0KiBroadSe1_lod_0.nif": {
+   "bytes": 13749,
+   "sha256": "e75ef59a5ca770d337b2fc3693f3b99263795432ce1047a95747e5fb463850e7"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaTreeStandInH15p0KiCypressSe0_lod_0.nif": {
+   "bytes": 15671,
+   "sha256": "3f621e0a34ba54766283b6c73de29d055f904dd58e994b25ec66bd72f3053d2e"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaTreeStandInH15p0KiCypressSe1_lod_0.nif": {
+   "bytes": 15671,
+   "sha256": "754b1d5db64465efaa7f648b2317c42a173d964dac3be54aeb1049b1a0329720"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaTreeStandInH15p0KiCypressSe2_lod_0.nif": {
+   "bytes": 15671,
+   "sha256": "2b64810425aa49392ca5bbf9921d5f919c97ac04ee933990b6fc5bfa75d3b4cd"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaVillaCoIwslateD7p4DoEFa0p34FiLimeFrPlainPa0p50p420p3Se2Up0p75W8p8_lod_0.nif": {
+   "bytes": 349559,
+   "sha256": "cb87edf458b7d71509cdb8ac6374eb5417e0b5431c204c8e2127bca5cdcc7d93"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaVillaD7p6FrPlainRoFalseSe5ToSUp0p75W9p4_lod_0.nif": {
+   "bytes": 252800,
+   "sha256": "9b6c4577c8136bc389c50a59853f2750c023c625852f6abaa74e4b0dd84aad96"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaVillaD8p0DoNFiLimeFrLoggiaPa0p520p30p24Se4Up0p75W10p6_lod_0.nif": {
+   "bytes": 442325,
+   "sha256": "7d84a5ac38f26da0aca922a385811fcd3428325c7d02e76be6065bab79cf28d0"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaVillaD8p2FrBowSe3ToEUp0p75W10p2_lod_0.nif": {
+   "bytes": 305201,
+   "sha256": "f02e4f48321de5a808b6976c9b41987343d4491200e7b5511b49bf575995da9b"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaVillaD8p4DoSFrLoggiaSe1ToNwUp0p75W11p2Wa3_lod_0.nif": {
+   "bytes": 508681,
+   "sha256": "af625ffaf4ca67dd340742fbaed9448e2b2acf2425b37ea4bb07828097359f66"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaWalk0_lod_0.nif": {
+   "bytes": 34117,
+   "sha256": "7d9d76bf198378d254c7c01a9d4d7b1d9a5919127b1d408b344262f81c31c32f"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaWalk1_lod_0.nif": {
+   "bytes": 31769,
+   "sha256": "6b01f652a14f3e2dc92d6e4309f34c2cda458a7c29775b98738271a582f98e6c"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaWalk2_lod_0.nif": {
+   "bytes": 26543,
+   "sha256": "4e44cad1b705305735f1979ee78f70144e69fc2cf1aa382fa368a22342eca0d0"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaWalk3_lod_0.nif": {
+   "bytes": 35253,
+   "sha256": "97f341c290c7536ed736450639cc65c186f02c299b038e8dc2d419e0278d97da"
+  },
+  "LOD/meshes/Argonia/ImperialAbove/ARGIaWalk4_lod_0.nif": {
+   "bytes": 23883,
+   "sha256": "4850451c52c19753137c8fa21f02576d592f491173bdf81101c496758d3d0527"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaArcadeBa2Lo5p6Ri1p08Se3Sp1p95.nif": {
+   "bytes": 142556,
+   "sha256": "85a58e52cd302e81ac00a62ce5bb2e07cd70def14d28512d93325a95af71679b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaArmsrackWi1p4.nif": {
+   "bytes": 40987,
+   "sha256": "01503f80f78babc3865fd475ca66b8b52dc8c3bd59e3f17c1f89e5a90a0d11e8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerCo0p140p220p24Dr1p2Se31W0p8.nif": {
+   "bytes": 19052,
+   "sha256": "20a046159f47a853e894dd3048d64b4ed68737ec4e165a77cef1c14f189145ee"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerCo0p140p220p24Dr1p5Se1W0p8.nif": {
+   "bytes": 19051,
+   "sha256": "6bd5ce5539bcb5ba5992040a9e50ebdacaee6aac71ddaecf7f133a9feccca7b0"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerCo0p140p220p24Dr1p5Se3W0p8.nif": {
+   "bytes": 19051,
+   "sha256": "8cb4465bc8f5825a13a6471d8b88b3e69e0a14d0f7617ce6222f9b9853f449ad"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerCo0p160p30p26Dr1p35Se20W1p0.nif": {
+   "bytes": 24432,
+   "sha256": "bf351c33830bf6e3479aa1495b9462b2e1a2c2321c24b477700d53eab6f9d14d"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerCo0p420p10p08Dr1p2Se30W0p8.nif": {
+   "bytes": 19051,
+   "sha256": "8bcde5cab8e14baf61c6f73c37bbddaa4a39702f89bd8cc778e74f9d72afed82"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerCo0p420p120p12Dr1p35Se21W1p0.nif": {
+   "bytes": 24433,
+   "sha256": "df408226c10725b097a633fe22c1d570be8c6dee6dea91ad788c6079819dbc63"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerCo0p440p340p18Dr1p35Se22W1p0.nif": {
+   "bytes": 24433,
+   "sha256": "ee854a8595864bf5721f8a3cd2de6a8673192feb4faee602ba3046d06a60977d"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerDr1p0Se5W0p9.nif": {
+   "bytes": 19037,
+   "sha256": "0e83a1359a3f38120fdbb3badef563748dceaa2f150247e5b017a6247fc75be2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerDr1p3Se12W0p62.nif": {
+   "bytes": 19039,
+   "sha256": "d52d4cbb1c08997b353cf0dda79d5e1fd25f8e8e3b627676628f7c87331ae458"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerDr1p5Se0W0p8.nif": {
+   "bytes": 19037,
+   "sha256": "90a585199be477684a4f01505f1074d5a62ea7c5eb638b441c910c1128f07f1c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerDr1p5Se2W0p8.nif": {
+   "bytes": 19037,
+   "sha256": "5abc040c41d39a351011a8a32e5c504e6a5a9f9bd49e57d4e217dd402d3ae3e6"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBannerDr1p5Se4W0p8.nif": {
+   "bytes": 19037,
+   "sha256": "9a384900c68edca770ffe7348b5258a8c638f776b08d4db7cf168427e3cb68b0"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBarracksArch.nif": {
+   "bytes": 838582,
+   "sha256": "f6b9df5dcaea8738948e2f857ed34be2248c450343898ed8962cad6e4c9c7193"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBarracksHearth.nif": {
+   "bytes": 496957,
+   "sha256": "fca58a88e1cfea1d0299a1b2148bc06564aba58465eacd35bbc09f930953fa0e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBenchA01p92A12p758R5p42Se2.nif": {
+   "bytes": 72695,
+   "sha256": "f7eefa4022a35f13e9379183ed2a29ed1809882bbda309495907c9b0bb39b0db"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBenchA03p421A14p328R5p42Se1.nif": {
+   "bytes": 75590,
+   "sha256": "020faa20642c6d8c24ac5f7dda46ac96a63672c6a65f63a32b72f91d13649abc"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBenchA0m1p187A1m0p279R5p42Se0.nif": {
+   "bytes": 74982,
+   "sha256": "d1691492c09cce85bf2785dced6a53f7899a3487e7ae1fb3ada66cc386202751"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBoatLine.nif": {
+   "bytes": 3084,
+   "sha256": "3ad10d817e0d548c34ddebe791539cadd7d6588a1fb913abacef4eae3302e2b6"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBrazierSe0.nif": {
+   "bytes": 65749,
+   "sha256": "c2d8c5318fb2cd59bbf23ea087080905ac11ca865aa905989beb1aa6d4fc97fb"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBrazierSe1.nif": {
+   "bytes": 65385,
+   "sha256": "6237b9b4f407470ed0cdaceed8b85a08d9bc902f7d097d5f256a76eddfd99e42"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBunkbedSe0.nif": {
+   "bytes": 198605,
+   "sha256": "583ac9b7a74fabb24fb309a5b7490aab06a104dead0e17dbdf4e50ee4e2585f4"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBunkbedSe1.nif": {
+   "bytes": 198101,
+   "sha256": "966fc1ab816a754b127f12b57ecf76e791716ffb1b91a7696d69686a0424601f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaBunkbedSe3.nif": {
+   "bytes": 198413,
+   "sha256": "8e619a7cf777e48e404bbd85ccd083408271a395e98ed53736a2ca4dcf3842d2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageClimber0.nif": {
+   "bytes": 36217,
+   "sha256": "799e650a0bc67d463a03e94031eb82d265ebf83bb9422ac07b0f8c6efdf989cb"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageClimber1.nif": {
+   "bytes": 42085,
+   "sha256": "20c7f4b7421c89ba04ef81eb2b5b400fa05048d5c1a3fe7f0ce52ffa8a243f33"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageClimber2.nif": {
+   "bytes": 43545,
+   "sha256": "27335c594cd2d50a752cf543fcafbe2e60428d0ea21f1feda354f4839ffedca0"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageClimber3.nif": {
+   "bytes": 27557,
+   "sha256": "ef174cf268e2f96eca08b20c628227e53664bc49c3bc40e11dd33edfa3c4db8c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageFlags.nif": {
+   "bytes": 2076165,
+   "sha256": "e005164097454d08facb01a169cdb716d54e24949c5d9dc9c1282f71271f1897"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageHearth.nif": {
+   "bytes": 176011,
+   "sha256": "cba8e1471c2c976c2150808c96d978ad27127948c582f0ccc6f4ae941a9725b8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageHook0.nif": {
+   "bytes": 1597,
+   "sha256": "7346f13b0a8f31985b1735e26323df12cbadc30bcae7ec6f6801d54a9cc48396"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageHook1.nif": {
+   "bytes": 1597,
+   "sha256": "2cc66478022e6bfa5b087996836b2db0a65e8d6b5de463e5e2949190b6c0225f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageHook2.nif": {
+   "bytes": 1597,
+   "sha256": "7ea1698f0792c86ff0b8cbfa72455094827d495923f830275b3bdb0d9689bb44"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageJib.nif": {
+   "bytes": 54080,
+   "sha256": "4590f890920e2c2f06de3a9ecf7b5b744709733b8c7a30a57fcc466da4b3409e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageLamp.nif": {
+   "bytes": 32844,
+   "sha256": "778a4ac37e6f81b4bbea2a010234f110ce2d7acf79600f65d2d63a92ee1de935"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageLanding.nif": {
+   "bytes": 442936,
+   "sha256": "ad51ef22fe08913c6eddd731d6c219508f21357d6ab93dc4e2b84cc1d68a9d74"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageLeaf.nif": {
+   "bytes": 24595,
+   "sha256": "2b53dbd3b846659b1d8cdb5fa4e717c71f8bd0b0d5d60dcf8028953933efd955"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageMerlons.nif": {
+   "bytes": 242326,
+   "sha256": "f639240cac1287a1c2f59c18351431362f98acd4f9a1d917f1c26145ea6ac49c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageR5p45To9p0.nif": {
+   "bytes": 861140,
+   "sha256": "7e55bb09fede61548818408073af572679c83b693cb6060273f5ec4fa68d9ef3"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageRoad0.nif": {
+   "bytes": 774670,
+   "sha256": "eca8c7332c9835615d86a74a6fa7ba1c6f49abe532150efeda3346d3b1b19787"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageRoad1.nif": {
+   "bytes": 761174,
+   "sha256": "136d3fa98686fb598259ebd795adb254475f74b1a57b6200c009bb8f8a36a94e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageRoots0.nif": {
+   "bytes": 92175,
+   "sha256": "7431bdd45bddf33d30a38d373980fe4b54f7d09328254c31025568ee6c5c5cd4"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageRoots1.nif": {
+   "bytes": 84871,
+   "sha256": "5dbcb8e82253458d9950d1834d234a07b78f315c4d6e1cc7a70249c27c38c059"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageRoots2.nif": {
+   "bytes": 79643,
+   "sha256": "3baebbe235f2d4081f91031be75d8650717d9d59bda0c0fa49ae5e0b3b34fb3c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageUnder.nif": {
+   "bytes": 3969,
+   "sha256": "a0019a89e1c79010913726f343e9767b3a5c824462cf544af7a54eec332e5ae5"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageWash.nif": {
+   "bytes": 93319,
+   "sha256": "9d0a2cde5ddfe3200405a4ddbd1093cbd4dac433f4ff011efc7d022892c1bd66"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageWell.nif": {
+   "bytes": 67853,
+   "sha256": "aae0d424f967aba1bc7c68ae7bcdbc77c84b754bd8d4036d633ee46134f11e6e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCageWellhead.nif": {
+   "bytes": 49486,
+   "sha256": "64cde306f8997f6518fd13e06c1a92c5f752eb172b26531570141050ea6b6f4b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCagegateH2p06Se2W1p4.nif": {
+   "bytes": 24607,
+   "sha256": "836f2a5bac25a7f1b726386df045e463db20826683820a351cfcc03eb5034ed6"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaChartboardSe1W1p15.nif": {
+   "bytes": 42096,
+   "sha256": "d00b4cf2ac85a941d109674628eb6206782191f46833603b8d08f0c855892b7e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaColoursLo1p25R0p3Se5.nif": {
+   "bytes": 75611,
+   "sha256": "e3e4abd98ace8d4b03004ab8c4617b64eed6364b725645b6ae41b8940add7fa1"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaColoursLo1p5R0p3Se3.nif": {
+   "bytes": 75832,
+   "sha256": "6b3da4ce543dd5dc1dc2bf24cfc4cade24dcbb54686cfed3d09031f1c413e432"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaColoursLo2p0R0p42Se7.nif": {
+   "bytes": 75895,
+   "sha256": "32e6e51a32c4778c423fff0ce70474f8c6c909593ef51f8f6fe38d7db009c84c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaColoursLo2p2R0p46Se11.nif": {
+   "bytes": 75878,
+   "sha256": "5a1da18eb54ed1a9421a75de93195ac1adf18d54e6ac9e13130ae55d111a7542"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCotCo0p220p330p3Se3St0p780p680p46.nif": {
+   "bytes": 112710,
+   "sha256": "dac8da8f99669873664ababd5640488035ae8770abcf026e4286b3033d2897a1"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCotCo0p30p20p16Se2St0p70p620p44.nif": {
+   "bytes": 112876,
+   "sha256": "79e1b92e6b059dbb92a689ba0352cde0ef4a85c8bc49a71cf9d2e658c03dc72f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCotSe0.nif": {
+   "bytes": 112919,
+   "sha256": "8f84a11640073a22a735b4d9a8e756d70f7e750059a89de5671b5d83666d3e65"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCotSe1.nif": {
+   "bytes": 112641,
+   "sha256": "66350457219ecef743aba9e9c7e23fee5145b1ac19ba223ad404cc751b6152af"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCotSe2.nif": {
+   "bytes": 112851,
+   "sha256": "59358c37a78f7a67256cd317b164c20c823fc20d1e5448bca15eeba24caa9425"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCotSe3.nif": {
+   "bytes": 112683,
+   "sha256": "20d610e2fe8274b178d4fc7424fa88614d3a66fbfe5db67f17412114cb64b4c9"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCurtainBa1p5BuFalseHi2p6Lo4p6Se8StBrokenTh0p9WaFalse.nif": {
+   "bytes": 212052,
+   "sha256": "34e0b1fcc56251b22468df71cdec81ee6639b53f15dcead93197517c4d4ab337"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCurtainBuFalseHi2p2Lo3p9Se9StStumpTh0p8WaFalse.nif": {
+   "bytes": 195381,
+   "sha256": "ec393e91e990e75372331d9277059d4f02696b1e2315875b22c2c508d273f45e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCurtainHi5p2HoX2p1KindSlitW0p2Z01p4H1p25RoundFalseLo10p5Se6StBroken.nif": {
+   "bytes": 983671,
+   "sha256": "2bbbc397c0a708e3acd25e712806536a8c4f0ab6e8c2b8250e52fea197b96301"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCurtainHi5p2HoX3p1KindSlitW0p2Z01p4H1p25RoundFalseX7p4K9c95f50f.nif": {
+   "bytes": 1283913,
+   "sha256": "658126d31b6158485c52de8fb90afa6b498eeb2c71c2385400e2782e6ae855c3"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCurtainHi5p2HoX4p0KindSlitW0p2Z01p4H1p25RoundFalseX10p5341b40fc.nif": {
+   "bytes": 1591791,
+   "sha256": "fd6f177c721e86b7e73e0ffd44f674b3c533f9c49fd68f1a40c282dbe59c1a7c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaCurtainHi5p2Lo16p8Se10StStump.nif": {
+   "bytes": 890080,
+   "sha256": "b180aaf5109a36f156b19585f61ed0af3b287b1642a918e3f37ec62b8523007a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDeckringR15p0We3p7951914291880920p52p724p15.nif": {
+   "bytes": 166570,
+   "sha256": "901c621211fcbbac17f9ce3fdafd2f61afd5cb7f70a6d8e134984f630140092a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorBarracksH2p12He0p2W1p18.nif": {
+   "bytes": 43099,
+   "sha256": "9906821701c001418d30aa2021b7dc88fd9ebc99b7d3e8741f5c320489c08927"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorBarracksInH2p12He0p2W1p18.nif": {
+   "bytes": 43101,
+   "sha256": "8238f49c97095ae104e7a07ad2a2f7403482dec8fb331f7b3669a17653a45665"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorCageWellH2p02He0p2W1p0.nif": {
+   "bytes": 38802,
+   "sha256": "cf8e02ad74109ae091effb0388fa3434eba3f3180ec8fafb80748eba139fecaa"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorGateRoomH2p12He0p2W1p18.nif": {
+   "bytes": 43099,
+   "sha256": "88d2600e75e4ef8acba319b58907db74dbf561af1f6d8fc63bd99718a149cf59"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorGateRoomInH2p12He0p2W1p18.nif": {
+   "bytes": 43101,
+   "sha256": "1ca72253e56855b5ae8b33ae1c8e78ddb37569d4b58db81c365975b909d38e56"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorLampH2p1He0p2W1p18.nif": {
+   "bytes": 43094,
+   "sha256": "fc5ed6b5b333b7a52a353afc8f234d63291dc16d10bcd09eaa4e886ddc6b53ae"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorLampInH2p1He0p2W1p18.nif": {
+   "bytes": 43096,
+   "sha256": "691c5844f601a1a30008566858743091199ef7e15eb04d3f81c947283655a748"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorPitH2p1He0p2W1p12.nif": {
+   "bytes": 43099,
+   "sha256": "ca9f6ac3eac3e13abbcbad2ba4c7c001c53c6c9afa200614a8aa3db8286fcbe9"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorVillaH2p12He0p2W1p18.nif": {
+   "bytes": 43096,
+   "sha256": "eb97d4e8257bf1d00bf527ce524fc1adbd242a986829f78fba9f0e367b7c70c7"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDoorVillaInH2p12He0p2W1p18.nif": {
+   "bytes": 43098,
+   "sha256": "58dcab212e02b06cb0b76e12d61906b327164471d84faf1b9f3c76b1f7ba05cd"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDownstairFa3p2Ru0p25Se1Wi1p24.nif": {
+   "bytes": 66965,
+   "sha256": "d73705ee1afdbc82808f1368146050387a04c76a50ae0b0250577027c1fcb82c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDrainHi1p25Se2W1p8.nif": {
+   "bytes": 260534,
+   "sha256": "c9627ec6ca3dcb54ac54a3af1a7cdd6b4d2e2e202d9519b9936830bb0446aa67"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDrainHi1p45Se1W2p1.nif": {
+   "bytes": 262566,
+   "sha256": "cf447de8d1a6d9a467e71c3e76f4edfe82c73510d2ed8896b4429e09c2e7f204"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDrumBaTrueCrBrokenFo0p0Hi6p2Lom1p9Pr26R2p9Se15Sl3StFalse.nif": {
+   "bytes": 1233742,
+   "sha256": "9adc191d696537371b72220631b82707c4d71469f20d058a68682df0e1bf52dd"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDrumClimber0.nif": {
+   "bytes": 67817,
+   "sha256": "2245656f64a30843c5844f160b13c71d8d61b0d395690fb6661cbadff4097313"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDrumClimber1.nif": {
+   "bytes": 51421,
+   "sha256": "263be799f691c31bfbe1b706afe3fe281ead138d8537a69d875b245f42123c4a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDrumClimber2.nif": {
+   "bytes": 18801,
+   "sha256": "9d4f9aa5a42a55fc6169aae0eb2433cdd2ff1b0191124a2dde78a4d9b37e937e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDrumCoTrueCr6Dom1p5707963267948966Fo0p0Hi7p7Pr34R4p75Se5Sl6Ta0p955.nif": {
+   "bytes": 1274304,
+   "sha256": "761a1a68723f6b52e6210aa14e1d41e689d63ec4b10ac116b67e28346278c2c2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaDrumfootHi2p9R6p1.nif": {
+   "bytes": 1925606,
+   "sha256": "98a3a754db70001cb9a864cb720051d748fed596ff5f5ac307452ef64ac2fadb"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p00p70p45MaIwstoneIwdressIwbrickN34Se41.nif": {
+   "bytes": 94119,
+   "sha256": "d626c3ca8c9709258efc48a8ddbbd76878236bdb863fb55df5052aa33093ea53"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p00p80p5MaIwstoneIwdressIwbrickN34Se47.nif": {
+   "bytes": 108094,
+   "sha256": "bf22b5688033a79ae42e46c436585b7f09b0288cee218666f380306b004a8aaa"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p10p80p5MaIwstoneIwdressIwbrickN34Se40.nif": {
+   "bytes": 97084,
+   "sha256": "918e69ed3ebd0a4f349458f4d99d22191ddec70385c28e1b9e41692274ab10c8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p10p90p45MaIwstoneIwdressIwbrickN34Se43.nif": {
+   "bytes": 97907,
+   "sha256": "24302d890cf2ee4ad4132e074a7bc87f9cc3af7f9637b4fd9acd9c7c876cab50"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p20p90p6MaIwstoneIwdressIwbrickN34Se45.nif": {
+   "bytes": 119678,
+   "sha256": "fff87f7b1412860264b18359e23bc6ea4a08515053e515f927f3842d57a1fae8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p30p80p7MaIwstoneIwdressIwbrickN62Se22.nif": {
+   "bytes": 171792,
+   "sha256": "0d065d4f8d01148d1b5458249546a42e6e3c55a59f09d88a3419f875d9798e6e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p31p10p8MaIwstoneIwdressIwbrickN34Se49.nif": {
+   "bytes": 115088,
+   "sha256": "f0458510df1b2cfeb77d34a0fabc0dcf6136719b7aeb563eb2dd9aca4577c5ce"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p51p00p6MaIwstoneIwdressIwbrickN34Se33.nif": {
+   "bytes": 120834,
+   "sha256": "1b78152635e8ee3cfa7d30f8bfaf58c5d89b7d8e8f06dd88b1fdbba355faffaa"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p51p80p9MaIwstoneIwdressIwbrickN62Se21.nif": {
+   "bytes": 196412,
+   "sha256": "4d9919511da7fb97e90e3618af37ef62514a15d7ad204f2f4d698eab1f3c27fd"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p71p30p9MaIwstoneIwdressIwbrickN26Se31.nif": {
+   "bytes": 106002,
+   "sha256": "5e6b2bc07e0542a44625a9744376749c83ba47e7a6e53db283ed034ae54c766e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFallHa1p81p41p2MaIwstoneIwdressIwbrickN62Se20.nif": {
+   "bytes": 217408,
+   "sha256": "5cb090869750eff948278e154a5646e7675ddae3e15c1cf64bab790e68f2e3cd"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaForgeHearth.nif": {
+   "bytes": 59906,
+   "sha256": "e224864faa512f531d36c14627d5a26793caa001bb62baa5b7b2b3264d5f3a0c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaForgeWallBuFalseHi3p6Lo6p3Se13TeFunctionStubAt0X7F24896C13A0Th0p9WaFalse.nif": {
+   "bytes": 364702,
+   "sha256": "5e2ed1abf4be012488bd09f5fcfe7bf1784dd08692a3d1bf9ed0e871cd064a3b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortBoat.nif": {
+   "bytes": 106734,
+   "sha256": "8f79d788f6f2c7abeedff7f1e01503cdc70ab5088fe968c64dc9880e1d7cf9d6"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortBoatUp.nif": {
+   "bytes": 100022,
+   "sha256": "00e6cb2b746244c98ab398bf8ae10f0b9ded75a50804e2f1cda958efc48acee3"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber0.nif": {
+   "bytes": 232385,
+   "sha256": "0d9f5c185c2eae69900de25c46a92741f57beaff2986557bf470b2ecf7202124"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber1.nif": {
+   "bytes": 249205,
+   "sha256": "cc0efc246433b9986d5802c5af76cd0254bbb87f79a23de86895e39067b693a9"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber10.nif": {
+   "bytes": 75678,
+   "sha256": "5f6d6e45d6d20a0e9364ce0aa8291ec951f687f27afbc580e9a3849355537173"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber11.nif": {
+   "bytes": 122018,
+   "sha256": "840963930043c3c77caf667e048f1f7bc1bc00a91170b4cc555c3d1d22a46239"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber13.nif": {
+   "bytes": 151362,
+   "sha256": "a3cea8d7a958c7698d2e5af68f11dbd9f284194d7290601c845d540dcaad2077"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber14.nif": {
+   "bytes": 127822,
+   "sha256": "8d23e982d17d74ec4a5110c72dbde0db00bdde1e3e0087bccd9fd7d187973d36"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber15.nif": {
+   "bytes": 68290,
+   "sha256": "1383191a3a9165590e36a9284e591dedffd353d4d1e6cbe836d6144951e5a255"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber16.nif": {
+   "bytes": 123618,
+   "sha256": "d9f05ebeec606b2c20199bbae1fe95bc4dedb7c231af0d6783378b7f52119cbb"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber2.nif": {
+   "bytes": 129813,
+   "sha256": "71ef89b8926483c3fd4b831c4f2c2bbbba351bd0b59868d10be2e0735a4d8ba0"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber3.nif": {
+   "bytes": 27649,
+   "sha256": "9063c67a1ee32fc5cfeb556f7831a68dc45cd2dcbffc0be5b8974a8fe5359a79"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber4.nif": {
+   "bytes": 149453,
+   "sha256": "6cc64d058989802ee62420b3be470d18f3c257f0a7781b254e0d79c4ef7a979b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber6.nif": {
+   "bytes": 117409,
+   "sha256": "bd67cc61e2c01ddcd5ba5ed33b80b3a110e34aad0acdfaa689e0ab0a47ae2f24"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber7.nif": {
+   "bytes": 195025,
+   "sha256": "ab7593c9e80df7578b89c96006d7c3089d3fec7e4b98c735d781a9aeb309c53c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber8.nif": {
+   "bytes": 125129,
+   "sha256": "f3c199812f8cc610c4ecf82680ca7213ed9cde27283f60c0ac7945f1265459be"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortClimber9.nif": {
+   "bytes": 138033,
+   "sha256": "a98c4cb472633ac7286e14698f0afd4e213d3c8a1210d5aa7216fec5ff1053fb"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortDrift.nif": {
+   "bytes": 9186,
+   "sha256": "1e29e67a4355792b7ff2afb42f24a23fd4b680cb764e5d90ad6c7807733494fa"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortHeads0.nif": {
+   "bytes": 10483,
+   "sha256": "764c88250ce22b3cd9279f5a034d0555b342d9cabaf38c2d98e111f0f982dd4b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortHeads1.nif": {
+   "bytes": 8243,
+   "sha256": "9eae703a2a1c6d955c57337a0c58e8650495357344c6d547061e7be5843a0a9c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortHeads2.nif": {
+   "bytes": 10063,
+   "sha256": "02496571dbdb3b0ac3aaf95ffe9a6ff7ef67399ad04bf2eff7f8e765e8fa07d8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortHeads3.nif": {
+   "bytes": 13283,
+   "sha256": "970045960ad84e1aef1c3dab2dd0f35f1de340bbcffb685c91959c54366cb7fb"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortNailed.nif": {
+   "bytes": 4051,
+   "sha256": "3259d68fdb919916c328f6bd0794030a7ea40b19f427e976c85e97a472fbf3b2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortPlank0.nif": {
+   "bytes": 92118,
+   "sha256": "6d498e524d4b402e491dec85e29be715244908fb3b2271412e2b2382c14c774b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortPlank1.nif": {
+   "bytes": 85242,
+   "sha256": "4aefc248d4a3430d95755d4f9aa8de9eef7a2990d4fd827a5efcfe8ad88147b0"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortPlank2.nif": {
+   "bytes": 177029,
+   "sha256": "521279686bdc284bdc815f8abb0f8fbe2a649556799a5cc8dbedeba4ed07aec2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortPlankIsle.nif": {
+   "bytes": 79369,
+   "sha256": "2c9d5518d17f95d5f8b255664eb5f9b2d8db60e68ed8a623757eedf4bc475d19"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortRafters.nif": {
+   "bytes": 5732,
+   "sha256": "22e8e8db2c7615cdcce308cad1ff71c6fc43d8b74cd946106d1eaebb6e976eb8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortRoots0.nif": {
+   "bytes": 165791,
+   "sha256": "f93fd38d0f4887a0c6aaa9fe740a9da9294136f3e6e27db44c4a85ae84f8d0ee"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortRoots1.nif": {
+   "bytes": 195201,
+   "sha256": "0a671fe446647316936af622dcc1523f1bb5addbb291c890fdbe98dedf194d4c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortRoots2.nif": {
+   "bytes": 175285,
+   "sha256": "a6857d2ab63f6fc70251e1263ff8abd0bb97539b2d679e7ccd36cde44c4c648e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortRoots3.nif": {
+   "bytes": 101333,
+   "sha256": "1dbdf242633674fe4fe52d9625f9c64f66f6c9ab55c29772424c84a33763946e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortRootsT.nif": {
+   "bytes": 372639,
+   "sha256": "6ad855daa70363745ba37cfcef0b873f4063aa865b3c91b270c27bec4f2f77bb"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortStairHead.nif": {
+   "bytes": 1888,
+   "sha256": "8f8386098bb50fdc39c5796eb7b160a68cf510dccc0d0e75f8fb60cee6492b50"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortStairRailPtm13p1m13p760p24m5p550000000000001m13p765p2.nif": {
+   "bytes": 23132,
+   "sha256": "ef56a38cb8b24e751dc19dc988acf6a539ed7474f6c50b461d62428962ed665e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortWalkRailPtm14p399999999999999m15p045p2m5p550000000000001m15p045p2.nif": {
+   "bytes": 23448,
+   "sha256": "ad1b17140dfad35e7e1de697b7ad02a4e89e2bd1b47cf7a0f0de854fced6ebc2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaFortWash.nif": {
+   "bytes": 110087,
+   "sha256": "c08dad2ea1b07e42b452ecccfcb172c54a72271ecd846140c45a907399388e6c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaGateClimber.nif": {
+   "bytes": 8328,
+   "sha256": "962e4dc5b8d27f4b6c833ae1c1bd09410c43513e5b9223f61a91127b73695633"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaGateFrame0.nif": {
+   "bytes": 34663,
+   "sha256": "f5a1c023b45ea2a934914f554fbbe043d80210e8421efb5f2cb62fb8b758e100"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaGateFrame1.nif": {
+   "bytes": 34125,
+   "sha256": "f395d9c3a671b99f94a3c62dab90e362d198a442dcdb920bca9afc47df4347df"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaGateHearth.nif": {
+   "bytes": 468855,
+   "sha256": "d340ec6238a6e5355aea85a8a29825f715498e5b9ac6d7d159ab43f8422d798b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaGateStrongWall.nif": {
+   "bytes": 1479687,
+   "sha256": "383b361c3c2baa775d667885534ecb4edf615900dba8c9b840911c1104710a1d"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaGatehouseD7p4Ga3p04p1Hi10p6Li2p5Se3SiWW8p4.nif": {
+   "bytes": 4361103,
+   "sha256": "fd02da8d16673254873b355e054612e0aa532473599a306bcb151efc3d99c590"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaGatewinchHi2p95W2p5.nif": {
+   "bytes": 243689,
+   "sha256": "0870608cc6a2fb5ef9ded46e738f252e7a42db219d5f4ede076019c124bb0b23"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHearthringSe1.nif": {
+   "bytes": 56350,
+   "sha256": "c1fdc1636cd773e2458039236cb33a0b67432c7aa1481e8531d3e2b9b7817f5b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHoardingLo2p9Se4.nif": {
+   "bytes": 97777,
+   "sha256": "bf7008a9af292a0fd854a1889708ec6ffcf619a2096589f42bb32e0b6bac80b0"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHoardingLo4p3Se2.nif": {
+   "bytes": 119699,
+   "sha256": "ef0be34c048d977d3dc2b12fd9096a82961ca991d17f866d159d21a8bddce1a8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHungcageDr0p3H1p0R0p36Se9.nif": {
+   "bytes": 113580,
+   "sha256": "db2f1effc9b37466294b2fb24972eb7128a6c1d53d8ac657306c810542c6b284"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHungcageDr0p3H1p3Se1.nif": {
+   "bytes": 113511,
+   "sha256": "65c0877e9fb182a79b7b45a53c9284ec36b02c05b0f29bc0ec0f82cf4812f14a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHungcageDr0p42H0p6R0p22Se7.nif": {
+   "bytes": 114595,
+   "sha256": "2d74afd86bf3efe71fe963a02dc4a9f131fb7383e888095d5e38f4851cf6f57c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHungcageDr0p42H1p05Se2.nif": {
+   "bytes": 114977,
+   "sha256": "0b3e4b628ac607e678c177f30ec55005efecd5b5bebf074fba83b8bcd6f39292"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHungcageDr0p55H1p15Se0.nif": {
+   "bytes": 116405,
+   "sha256": "279cdaace6e41fc84ae77347526b13e8894146451605604c1f7d55d96b8f8b44"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHungnetD1p1Dr0p6Se5W1p9.nif": {
+   "bytes": 77608,
+   "sha256": "4ff6641ba903fb7a228fc959605138c422aee2ba68b6c9bf6545e4720f862c07"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHungnetD1p2Se4W2p3.nif": {
+   "bytes": 77899,
+   "sha256": "50126e52fa4daea53ae56e28e14e65d908ed65fa5851f3bd58a03bae570ae542"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHungnetD1p5Se2W2p4.nif": {
+   "bytes": 88971,
+   "sha256": "40d9b982e27e71f07e22f7e45fe5f843cb35d87cb75f4682a8a47329c0a08735"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaHungnetSe1.nif": {
+   "bytes": 79363,
+   "sha256": "b34c401cdd63b0e05bb99aa659b8098638c9144a0f2bafaaf953a447d3125898"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaKeeperHearth.nif": {
+   "bytes": 443921,
+   "sha256": "d572ce3476e576d2d38a1fc0ec6902025716e51c5345badfd9a9257d31a3f8c8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLampDeck.nif": {
+   "bytes": 2154320,
+   "sha256": "08a2d15ae4648edeae55783b82084e99017bd00f310735325b7c4ced8fbfa778"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLanternCageBracket.nif": {
+   "bytes": 36285,
+   "sha256": "232efa350618040395306e67636aed5041b79c9f353ae7f80579e4bb28e62d71"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLanternCagePost2p5.nif": {
+   "bytes": 42205,
+   "sha256": "a4d659fb3a3b017f23efb9483e49857b3d909a28746ed9ca0eeceb88a18dfd73"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLanternCagePost2p6.nif": {
+   "bytes": 42205,
+   "sha256": "1daeedee8b734ed5939f676d2f443ef2b6c09b6ef0dc428d3d460036413ebf90"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLanternCagePost2p7.nif": {
+   "bytes": 42205,
+   "sha256": "6550580e9bd946b7f9ee63f92f229085140f3a7764a9791ea6fe94ab55ac2332"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLanternCageRope.nif": {
+   "bytes": 31563,
+   "sha256": "f7fa7e7d6dd0958cc9418006594cc0eb54ffe6bf526b9937d9f51de9c9b6a81c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLeafBarredShutH2p12He0p2W1p18.nif": {
+   "bytes": 43101,
+   "sha256": "12beb65cd6c43c4a617f9308817db8080cb8b97dd0ae35c8a6fe4632c6bc9927"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLeantoCoIwslateD2p5Hi2p3Ri0p9Se6W4p6.nif": {
+   "bytes": 89075,
+   "sha256": "479137c33f66f8edfc02223b9828c7aeeda24a64eda2cf4509cbba8661ce16ca"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLeantoD3p1Hi2p45Ri1p1Se3W5p0.nif": {
+   "bytes": 98923,
+   "sha256": "02656f3afcc4e4fa64f293218e83a864289668e7526a3f69f2750e5b62c09c2a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLitterN120R0p9Se0.nif": {
+   "bytes": 37413,
+   "sha256": "48abdba0e348b13ee6d9fc117dfb47dbca11ce0bb747441ae3e7843f90cdcef6"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLitterN120R0p9Se1.nif": {
+   "bytes": 37413,
+   "sha256": "cbfa3e16746e2db6bc41c00d767c8cb41b6156889e574024c6f01e506a273a6a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLitterN120R0p9Se2.nif": {
+   "bytes": 37413,
+   "sha256": "8e4c8afb4f9724a9a4ec72b72b3186e5b5ab261eda50d0008dad2e96bbfd8b34"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLitterN36R0p8Se0.nif": {
+   "bytes": 11708,
+   "sha256": "48d5d3793657cad92aaecfc702df30e192fa7aed9afe6331d122378147e1b6a2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLitterN36R0p8Se1.nif": {
+   "bytes": 11708,
+   "sha256": "8edf7d494c7c775e21cb0cb57357e76f14282daef323ccc5cc96ee4faf502a43"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLitterN36R0p8Se2.nif": {
+   "bytes": 11708,
+   "sha256": "620d6517274d8a4dc7773c4dea0a7a8344567f7daabdbcb1df95b890803a3dc1"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLitterN60R0p7Se0.nif": {
+   "bytes": 19052,
+   "sha256": "df8dcece26a93596b564e407a6f0455d80e8f99cd8763f20550e97dc9df02e0f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLitterN60R0p7Se1.nif": {
+   "bytes": 19052,
+   "sha256": "3bf558abd2dc8e74b7d749d258e53cd39ea4b9ea572f6ac4861fb1544b562d3a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLitterN60R0p7Se2.nif": {
+   "bytes": 19052,
+   "sha256": "04e2a96f136a7cd10f8a95ca6128234c3fe4e4e8c7b54439bc215326860c9e11"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaLoftD3p4Hi2p5Se4W3p5.nif": {
+   "bytes": 184278,
+   "sha256": "d2c685fba8f261c7b5f3e385389b46500b9cbc2902f551516c3b3f5e2b221584"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaMessLo3p5Se1.nif": {
+   "bytes": 30166,
+   "sha256": "77423e1fbf74ba28ccf6f4a6b5394f25507b3b699e3cb15c5c9a0f2493b5eeb4"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaMilestone.nif": {
+   "bytes": 8141,
+   "sha256": "396ade6781896ea8d1ec13e64941719f88ea14121ec4fd93be0e5a3d01a0d6f7"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaOuterstairA02p05Lo1123R4p73Se2Ta0p955Wi1p2Z17p73.nif": {
+   "bytes": 260353,
+   "sha256": "7688d273ddc0fef13369bec5ec5bbca3f39b079fa112d777225af4a0872fa6ba"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPadsSe0.nif": {
+   "bytes": 60739,
+   "sha256": "f19577644777bb409bc1b598a68912cb161fd2b7a16ff47129f9230f21b1a929"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPadsSe1.nif": {
+   "bytes": 60963,
+   "sha256": "f6df1aca8c807b1bab6a3614011f5dd239c8a9fc2e0979794deba54932cbc31f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPadsSe2.nif": {
+   "bytes": 60893,
+   "sha256": "966a843701cc1175b7474ca99a15419182b633b8ae6dd10ae0ff9fa9425862e8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPanrailN5Se2Wi1p0Z2p1.nif": {
+   "bytes": 58769,
+   "sha256": "8b44bc9923a9104bfb9f75a698e0ee70b82e2167222b9aa91bf4fefc85f718ab"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPanrailSe1Wi1p25Z2p15.nif": {
+   "bytes": 77163,
+   "sha256": "f945a4380463f557f1fcbb69f4b392d920ff0198e85daaec0730bfea1413255d"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaParapetGa1p57081p110p071p113p07161p110p821p41m1p57081p0R5p02.nif": {
+   "bytes": 357710,
+   "sha256": "0131334a45a713617437d3784f1ddb40490f99e6c8f442ffbc6acd88d22f655e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPegrailHa1Se0Wi1p4Z1p9.nif": {
+   "bytes": 95158,
+   "sha256": "fd482f9614e44adc08ed2b4c2d07a367f2b040d148206796e110165af7485e14"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPegrailHa2Se0Wi1p0Z1p75.nif": {
+   "bytes": 74631,
+   "sha256": "07acdfe1ddb64b55256153f7a31b10b6bd728dd202906683fb010b4dbbf05d01"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPegrailHa3Se2Wi1p1Z1p7.nif": {
+   "bytes": 77916,
+   "sha256": "eb0e5dec9a05f371fe476821f26cee365c69297276470f249c15497ea0f0c020"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPenDe3p3H2p3ScFalseSe0W1p9.nif": {
+   "bytes": 119054,
+   "sha256": "7b79a3ab821b0a3167ffd6d2b030abecc351da634422c29279f6d0c5dff4cac8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPenDe3p3H2p3ScFalseSe1W1p9.nif": {
+   "bytes": 122606,
+   "sha256": "c0aed6a86132c5eda0081df779e82c273f259005a9593dcc6400b0d8e6710e67"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPenDe3p3H2p3ScFalseSe2W1p9.nif": {
+   "bytes": 122682,
+   "sha256": "62de39ab18e116006e79daed95c50371961abf17ccdfa2eddc1bf0dee8910343"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPenDe4p0H3p15ScTrueSe3W2p5.nif": {
+   "bytes": 43861,
+   "sha256": "254f6156dec74a1ae213824ff94601c06f5ed75342a9e0cafc39909c7c2152ab"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPengateH2p3Se0StShutW1p9.nif": {
+   "bytes": 20731,
+   "sha256": "608b272e3b3d1793122bb3eefd6a8dc810d795251184770125f88509bb3f1a5e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPengateH2p3Se1StShutW1p9.nif": {
+   "bytes": 20731,
+   "sha256": "06b76f3582da387aa855a1521beb4519760efe79f82de4be33e59ff3a8f4e675"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPengateH2p3Se2StShutW1p9.nif": {
+   "bytes": 20731,
+   "sha256": "2f00f96343338fee93ddb0dfbe6ddbddfd437bc4ecb3d69ea0d75b922380fa86"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPengateH3p15Se3StBurstW2p5.nif": {
+   "bytes": 38837,
+   "sha256": "74787c280796d60aa587ffddda5e9cd56c94f0bba5f80700d2f9f3538da50851"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPipeClimber.nif": {
+   "bytes": 67172,
+   "sha256": "2d2822577b64e69f793fd654842ce648d28f1d3eb2b3e53218f498a84002f157"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPipeTufts.nif": {
+   "bytes": 5162,
+   "sha256": "318228c1c28a9ef9c6c1c408a89af45c1371641b09bf9b42f5991c3c4769aa1d"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPipesHi5p09p6N11.nif": {
+   "bytes": 1148357,
+   "sha256": "0c92c1027350c07ff129dd710efdd3dae0604f9bbba9ca8b4748d80d12615947"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPitFloorLitter.nif": {
+   "bytes": 109382,
+   "sha256": "08ecb41b19e97a539f66e65bc7c1ab86ec9e04a3861057365fab4d8adf695531"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPitLines.nif": {
+   "bytes": 137631,
+   "sha256": "22a4cd80aac6cd80fc83c98cea90c866468e92c075275e23e586d5b38f42f8ea"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaPitWay.nif": {
+   "bytes": 104771,
+   "sha256": "61bde556baaa0da6c3295202ed8879bb65bba9ce253e88c5e88fb30f2f09dc2d"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRangeBaX3p0KindWindowW0p92Z01p2H1p25RoundTrueX8p4KindWi253f974a.nif": {
+   "bytes": 3345086,
+   "sha256": "a57bb30d2a29b25f31ae48745e3e5a54aee8d1c1231bd8558f5298d7f014fbc4"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRangeD4p6DoFa0p5FiBrickHi2p7Ri1p6Se21SiX2p3KindDoorwayW9159c5bf.nif": {
+   "bytes": 4120344,
+   "sha256": "e2f0f6f35e31ac2ebaad7ae36a2d441969151a56c2577a6248880dd9143603a8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReedsHi0p7N16Se0Wi1p3.nif": {
+   "bytes": 2934,
+   "sha256": "ad6c34e38c461997fdab967d4bd3950036104b6c0f9128addc3fcaa216c0ca70"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReedsHi0p7N16Se1Wi1p3.nif": {
+   "bytes": 2934,
+   "sha256": "a5414a23fba9265d8ba6f3c3523ef33e386d74d2983853eb5bed184a5e80e08f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReedsHi0p7N16Se2Wi1p3.nif": {
+   "bytes": 2934,
+   "sha256": "842a91d97552813e419f6d61370b1c8fc571daaf4fb80dec4c0885d878b3e424"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReedsHi0p8N20Se0Wi1p8.nif": {
+   "bytes": 3494,
+   "sha256": "5e0355492650c30d66aa1980f696e223cd9b614fd08b81995ae584cb18c9cc90"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReedsHi0p8N20Se1Wi1p8.nif": {
+   "bytes": 3494,
+   "sha256": "553467b8d879dcf2b3b4ff2332e10d4b8b14dd6e74a6c1d03b05ac709e1c2c76"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReedsHi0p8N20Se2Wi1p8.nif": {
+   "bytes": 3494,
+   "sha256": "2178165b3cb43d02fd7d782acdab6cdce126fa48ab7e1e07e976d67db8a3a253"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReedsHi1p1N20Se0Wi1p7.nif": {
+   "bytes": 3494,
+   "sha256": "899f070987e3397bc4a198b4e75dbea5611dc889088fd82a492f2e20d5784a96"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReedsHi1p1N20Se1Wi1p7.nif": {
+   "bytes": 3494,
+   "sha256": "b1522220dd9b0beda0ec7c594e784048d942c5d758cf06d0821b097f1779942d"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReedsHi1p1N20Se2Wi1p7.nif": {
+   "bytes": 3494,
+   "sha256": "8ef85cdeb85ba304d794aa96cf48926ad31cb3d8661d6aaccda5119046acfc39"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReefBoat.nif": {
+   "bytes": 107872,
+   "sha256": "776698268e4ec3a85749a57eb25d6068f8b1837d1b5f8ada4b61b7c4d2f423de"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReefFlags.nif": {
+   "bytes": 142121,
+   "sha256": "d79515b02ad369fe140a1e0457f132643c9215559e788ad464bf5bcc7751b58b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReefLedge.nif": {
+   "bytes": 809904,
+   "sha256": "993ed7da36d36309c2c2f3508df1a5de691b9562452e5aba0e4dcf9f1e18cd34"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReefMole.nif": {
+   "bytes": 939404,
+   "sha256": "f1b2bb3792270ba68ffc474bf11037371284e89119a7f08575bae8a0f4acac04"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReefNet.nif": {
+   "bytes": 100558,
+   "sha256": "db88ccfc0efad306fb41344a83994fb6ab1ceceeb04a85921b27dacfb4930593"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReefRock.nif": {
+   "bytes": 374831,
+   "sha256": "9c5c7d81ba2320d2223eb4241fb6697c9380a8c0ac4ce3c52bd87b6ce6729120"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaReefWash.nif": {
+   "bytes": 83391,
+   "sha256": "fa05a938bdb72a7831efb839408013862b6249cb71faf4a8dc80462227a2a332"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRingpitLim0p73303828583761843p8746309394274117Pe1p57079bff3c584.nif": {
+   "bytes": 3189607,
+   "sha256": "b6507faaa78ab874a844afef92cdafd606e39b2952113601129e49eb135ae697"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRingpost.nif": {
+   "bytes": 87664,
+   "sha256": "9cd52296346c6b8c8576a10ca1ef576c3cb4b274b0813db2406385d36c71dfb2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoadchainWi4p6.nif": {
+   "bytes": 71146,
+   "sha256": "21eba0fe0ee808e45b78f7bd08b77fc798dae3f4db1ee1d9d24f8a0c7eae31fd"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoofDeck.nif": {
+   "bytes": 45288,
+   "sha256": "61f51d807ec596afb6e88ebe7cc6a24ae662571f9b56894c655781ccada1cbee"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoofLadder.nif": {
+   "bytes": 79915,
+   "sha256": "d1075cc01ab7ffa7f979ab5d07aa5970702976375b5cd7a65896d2d08a6df8ba"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoofWalk.nif": {
+   "bytes": 75489,
+   "sha256": "d43756c72e34e673894b919c18132974e5430562961c19a7da53d267d51e392f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoofWalk2.nif": {
+   "bytes": 70508,
+   "sha256": "5b03694491b5c08da053aa2d02616ec531f96b293a4962911ba7f179f93cb07e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoofbeamsPo8R7p0Rp5p05.nif": {
+   "bytes": 878098,
+   "sha256": "b1b76158e978193c42178086f33846eaa6f88c926ab4e25dc7a6899c61b80ba2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoomD5p6Da1p15FiBrickFlIwflagH3p9HoSX11p5KindDoorW1p24Zad456e51.nif": {
+   "bytes": 7147486,
+   "sha256": "469a7dc403ad7b9366210926a4795d930a80a1eff06afabede8226bcf6805445"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoomD6p2Da1p05FiBrickFlBoardsH3p7HoWX3p1KindDoorW1p24Z0a71360d4.nif": {
+   "bytes": 3416386,
+   "sha256": "c7ef899ef31084445c87317ce02d0d6b7f246fa39e31040dd168c294b61df3e8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoomD7p16DaNoneFiRoseFlBoardsH3p5HoSX9p180000000000001K2e00bd3a.nif": {
+   "bytes": 1002258,
+   "sha256": "aafb911122657002c0364a9c63383f3ee7675f740a5107efbc37792e0ce6ce25"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRootsHi3p2Se1Wi1p1.nif": {
+   "bytes": 74069,
+   "sha256": "2ae2abe753e2fcdf2d7486cffce58b887c5c5cd09fec11fff6da828c01b14933"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRootsHi3p55Se3Wi1p8.nif": {
+   "bytes": 98876,
+   "sha256": "1dda49d2ba60bb446ebad6b33d53e07206ba5bed69dc53925c53e8e56e3f5ee7"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRootsHi3p75Ro7p0Se0Wi1p7.nif": {
+   "bytes": 95885,
+   "sha256": "01fb90113913fffa4d15930701fcd0ee74b96c8d0684ad7b2fee3db91bf3e79c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRootsHi3p75Ro7p0Se1Wi1p7.nif": {
+   "bytes": 106369,
+   "sha256": "f73d6407e94bd59baae0719c1e7a8defea9ab9634d9836b74abf0b4cfc688a37"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRootsHi3p75Ro7p0Se2Wi1p7.nif": {
+   "bytes": 121509,
+   "sha256": "b7f075d8b4f8d723fa88ffec9655bf54911aed3c35c04127a1b822b83a4d2611"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRootsHi3p75Se1Wi1p5.nif": {
+   "bytes": 92846,
+   "sha256": "3612d5cbbb3f3ecfe15806890ae77c2eea465e05d374f8eb4795b10ce8fd4b13"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoundroomFlBoardsHi3p3Hom0p5Window1p9Window3p9Windowm1p8fe5d430.nif": {
+   "bytes": 1838229,
+   "sha256": "0b0a8da8ce24150dc1473ef2621d98bb0e35cf4a82a54a9242c6b3a59a700862"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRoundroomHeTrueHi3p3000000000000003Hom1p570796326794896ec3dd36b.nif": {
+   "bytes": 3218249,
+   "sha256": "94d0ad3a42204eb9d74db1f18e6f1736b2068fc3a989140a1599952b48d61da4"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRugCo0p140p240p26L1p9Se4W1p2.nif": {
+   "bytes": 323600,
+   "sha256": "9f484cbf20d43cef25a83b7c5f21332ab4a86bd48f78362095736c302e5c2ec9"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRugCo0p140p280p26L1p9Se6W0p9.nif": {
+   "bytes": 255632,
+   "sha256": "bad6c2beb1b226022dbb47072b4414a60952a3a6389a3a6332ab4b27b1deb534"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRugCo0p360p330p25L2p2Se2W1p25.nif": {
+   "bytes": 386089,
+   "sha256": "a157de145e9e98816bf03f7cda19286079bf0e3b9ecffbdae3c2ecba7b19e2a4"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRugL2p2Se3W1p3.nif": {
+   "bytes": 404786,
+   "sha256": "9ceb44f2b45275fd8af8a042864308512e00643e2f947311ffb5c1a93fe2e70e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRugL2p3Se1W1p5.nif": {
+   "bytes": 477962,
+   "sha256": "65234da575e42fc8fdd4498e088bb7443ec6ebad19d21411b47cfa8073d391eb"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRugL3p1Se5W2p0.nif": {
+   "bytes": 857122,
+   "sha256": "9f199ca0424e4a0aa899f87fd23b5f0cd856311172bee21e43e033e24a7a4ec4"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaRuinProps.nif": {
+   "bytes": 77542,
+   "sha256": "115f1ae7f3902b2ae8e4332393d859c4b2e2df32a279f70968b7c65775f46aaf"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaSailhoodHi4p4Mom2p5R4p23625Se2Sp2p3.nif": {
+   "bytes": 387696,
+   "sha256": "bf9fe470154422b524472b9df4cf2c3e1b443297f4ec2d7428aeb41cd599dbc2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaScaffoldHi4p9.nif": {
+   "bytes": 355728,
+   "sha256": "17c3186362a0b9eb066ca6cec2903acc91500d1420da40b93533be3cdb0ab01a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaSeabedCo0p480p220p16Se3St0p780p70p55W0p95.nif": {
+   "bytes": 160768,
+   "sha256": "d2b7637a163e6dd5a14205f1ea3f84bfe05a90c5993dc9c2f27d7c9f9a4ab4c2"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaSeabedSe2.nif": {
+   "bytes": 160736,
+   "sha256": "a50401c74e103689b564b7c9711152189df82c4475dacd5a5bc2acb992c5264a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaSeabedSe4.nif": {
+   "bytes": 160736,
+   "sha256": "1c71a1cf3fb33f1fd801cda83b04187393737d9d6db54586824a0154b2eb7090"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaSealampHi1p7R0p66.nif": {
+   "bytes": 62085,
+   "sha256": "c2ada36a04d6aaa526998a4c6acd19f24e6613d79398f4a9ef6be3005807d736"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaSeatLo1p34Se3.nif": {
+   "bytes": 35449,
+   "sha256": "d68dc753fe47158171dc4895cf00a062dc9d8f5ba5c2907639d837743fd35490"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShacklesSe0.nif": {
+   "bytes": 52528,
+   "sha256": "8b0be956c0a05df10a3e3bb7c0f13465fc5621ae5f625269ae08cac6ce25f329"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShacklesSe1.nif": {
+   "bytes": 69694,
+   "sha256": "1962ca4bc5ce05355b1a979ccbcad7a6267e3143aeda74ee7b652e7a3c71981f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShedClimber.nif": {
+   "bytes": 24484,
+   "sha256": "4bdbb39e75ae7494b9ac85e1d1f49037e163fb9e7bf1ebc0ff1019700647f268"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShedFloor.nif": {
+   "bytes": 1365,
+   "sha256": "59a106a81444a66090b243a96abaddf7ae8ea192d3db7fedd70249032f840006"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShelfBo2Hi1p28Se4Wi1p15.nif": {
+   "bytes": 38745,
+   "sha256": "d8978728e3dd5fd3f90fd5bb503463f3cab5629c1c3048978c513eafcbd682ab"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShelfBo2Hi1p42Se6Wi1p15.nif": {
+   "bytes": 38919,
+   "sha256": "43e4c293d00446a352c02027c150aeb2d9438a6fcde9eaef5a8115971fca2b6a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShelfBo2Hi1p45Se8Wi1p5.nif": {
+   "bytes": 53008,
+   "sha256": "de83ac7177bbd518c6ed2f4c1b52c5f6d3391373a9034c29a33ffb74c8df1840"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShelfBo2Hi1p52Se3Wi1p3.nif": {
+   "bytes": 38744,
+   "sha256": "0b794fa0bc578b434b88fe4169e0427725cd9804e68b9e5841502cff2bb748a8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShelfBo2Hi1p5Se2Wi1p1.nif": {
+   "bytes": 38781,
+   "sha256": "c8463dadf4c6944cc6f83097377beb7b54bba540f5c961ab5698da9f29461cfc"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShelfBo3Hi1p12Se12Wi1p5.nif": {
+   "bytes": 78747,
+   "sha256": "5cbc5386983e0effca5a1442528c9996ea877566171a71f74492ba39779ef770"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShelfBo3Hi1p22Se1Wi1p9.nif": {
+   "bytes": 78558,
+   "sha256": "24975b89a5c9571bacc5602cdebec2a67c13347c79f6fdd479420c5a5370f6c9"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShelfBo3Hi1p22Se5Wi1p95.nif": {
+   "bytes": 78657,
+   "sha256": "9f5940093f026b4c7deb997cef16f7ca66575544b4d6821ae6187254ff9585e9"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShipwheelR0p4Se2.nif": {
+   "bytes": 98544,
+   "sha256": "f366d861356b71491c45f2af40900cc68b1709bd277e3fca91397049372a87b0"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaShipwheelR0p5.nif": {
+   "bytes": 98541,
+   "sha256": "18597888641171bb65d339de5e8416b1df8d4a4be679e23de3e64b083aedb55b"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStackHi6p3Se2.nif": {
+   "bytes": 219758,
+   "sha256": "38126c3daea1c3d3a41a442100d8211d7df08534cc698d1e5c9b475d1305b9c8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStepRailLPtm1p0499999999999998m10p070p35m1p0499999999999998m6p352p9.nif": {
+   "bytes": 15030,
+   "sha256": "0e0516779f4eb23b931f5d24d7409254b8732453152d27fa1f7523159c35d722"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStepRailRPt1p0499999999999998m10p070p351p0499999999999998m6p352p9.nif": {
+   "bytes": 15028,
+   "sha256": "4c830465ec42904cd585bb7974f92c4d0dfe67d41bd110ab98f1ff25c707ab7e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStepsBoTrueHi2p9Ru0p3Wi2p3.nif": {
+   "bytes": 203041,
+   "sha256": "7178c58c113337996f652286ec101cd2f1f5069079de4c4dbddf871eef7e1da8"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStepsHi5p2Ru0p3Se2Wi1p34.nif": {
+   "bytes": 336249,
+   "sha256": "5bd0ace3e1c325989402a5ab0b63a5b6b837ac1cc369040d4d68333dc1ff8209"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetBoat0.nif": {
+   "bytes": 104245,
+   "sha256": "ecf21c68018c1dc7fef7775361a1a5951c3a4ff419491786b43cf52d45998a4c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetBoat1.nif": {
+   "bytes": 109303,
+   "sha256": "8f4b1e0e6db1def8671ceb48b3b787fbc735afd20f1c001a608889cfe152d163"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetBoat2.nif": {
+   "bytes": 105467,
+   "sha256": "d664e5bd46890f9656d7c920113e7466e728c52ebbd0ce91cf66b518cc684422"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetClimber0.nif": {
+   "bytes": 89623,
+   "sha256": "b10a9618c78d8e7a259ee7ddaec3efd07f34a54debf70203f6b0475b9e0f2240"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetClimber1.nif": {
+   "bytes": 14519,
+   "sha256": "5834327ac32bbf80790d07e5d158db7f823e478e3ad9e3c588843d731de2c173"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetClimber3.nif": {
+   "bytes": 19727,
+   "sha256": "86bd2070d62181ef0c7ce925a743561c70791017d74e2427158a962e2cce8040"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetClimber4.nif": {
+   "bytes": 6455,
+   "sha256": "a04ab8bb2a895c0bc365dec2bc7d75839d9675b7b3a9c7b3756070a3b20ceb6f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetClimber5.nif": {
+   "bytes": 94507,
+   "sha256": "0c987779fcd21c01f13ac2cffa0845506bd572a438563ec7ea90a734bb2adf19"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetClimber6.nif": {
+   "bytes": 76503,
+   "sha256": "0051442940d9b6ffbbaf162eb5d998ceaac74d17cfdf7b4b40b3b0712bb29d90"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetRoots0.nif": {
+   "bytes": 144349,
+   "sha256": "46eded2fdfc860588cd06839d73e35567d894aac690fdb59c15c1168b6dede39"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetRoots1.nif": {
+   "bytes": 221515,
+   "sha256": "734ff5e700727a1d29e02ac7292936ab6c421532df2ab0fede7bbd674a88e24f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStreetWash.nif": {
+   "bytes": 362561,
+   "sha256": "718fedfd8918c8f35a05e76444831c00616e043c51e1bd789f37c067208c4622"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStrungN5Se3.nif": {
+   "bytes": 50949,
+   "sha256": "f0fa2f7751f73ae71b8823ad7e1032a1d071fae78dfb49fae17084643d1390a0"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStrungN6Se1.nif": {
+   "bytes": 54629,
+   "sha256": "77f7722d537d64a200912ca5b0bea47e5d2c8cd2fbaf73889a95af52073e439f"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStrungN6Se2.nif": {
+   "bytes": 58807,
+   "sha256": "497a0e53dcb1968329f1d9629c45997bf85f5a287d037116e727fa0249817939"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaStrungN7Se0.nif": {
+   "bytes": 64085,
+   "sha256": "28b4d4add3e44bf04eeee52f9b5a4fc168812afd3b2e0602320682b003acba82"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaTowerBa4p1D6p3Fl0p04p2Hi9p0Se7W6p3.nif": {
+   "bytes": 2561415,
+   "sha256": "8b3807940c3b1f7f92de105bdee996a3a3fe09f288a600c30b6c1a818c714f88"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaTowerBa4p1D7p4Fl0p04p2Hi7p6HoSX3p8KindSlitW0p2Z04p9H1p2fc02db68.nif": {
+   "bytes": 2637674,
+   "sha256": "e3fcd291a8e11ca45c84290234b4f55a683a9a5a9de397636084892462dcbd11"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaTowerD6p3Fl0p04p28p0Hi10p4LoSwSe8StTornW6p3.nif": {
+   "bytes": 2605203,
+   "sha256": "56340e76ab88fe9bda543e295e59d4b3513e940b529f5494ed68b9068df420c1"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaTreeStandInH12p0KiBroadSe0.nif": {
+   "bytes": 70407,
+   "sha256": "d51df7f67dfa423a2c8ea57ecc9a3724fa75a1907f277f31872a20cd3cf60929"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaTreeStandInH12p0KiBroadSe1.nif": {
+   "bytes": 73255,
+   "sha256": "332004ffac16184d4dc4aafde8a7da32082bb6dabed5cd86791f05da8ea12d96"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaTreeStandInH15p0KiCypressSe0.nif": {
+   "bytes": 96973,
+   "sha256": "7f8e191e3dd8335dec54bb9edb27e2218622841b508392305722dac95240e652"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaTreeStandInH15p0KiCypressSe1.nif": {
+   "bytes": 97005,
+   "sha256": "3c8ad1ad87b590c0c07b2f2eb6d1ea865aa7e0cd177a9068680f8b486bd72d8e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaTreeStandInH15p0KiCypressSe2.nif": {
+   "bytes": 96541,
+   "sha256": "48670c630bd971276c9c441a9a378ed18593c117f038362344c281c7b997065d"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaCoIwslateD7p4DoEFa0p34FiLimeFrPlainPa0p50p420p3Se2Up0p75W8p8.nif": {
+   "bytes": 3469246,
+   "sha256": "62d82e8bbb5495dffa158a1acd280369936471cb025a40d4dd77187c17d8931e"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaCornice.nif": {
+   "bytes": 372882,
+   "sha256": "c48cdec234f352c4b354a9420627e0467c674b12bc31078dc0d3931368246543"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaCurtain0.nif": {
+   "bytes": 30740,
+   "sha256": "11253b070cb1205111c7ef6e4bc951936116a10d7b4d27bed5953ae7c3976821"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaCurtain1.nif": {
+   "bytes": 30740,
+   "sha256": "8e3737ac9c319280604c481c1649d200ed586df5529dbd0e36d8cc8340e2b8d5"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaD7p6FrPlainRoFalseSe5ToSUp0p75W9p4.nif": {
+   "bytes": 2507423,
+   "sha256": "c80d58b3e10288dafd5804a1a791f8891bcf23c7999f51b99ba01ef4cf162753"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaD8p0DoNFiLimeFrLoggiaPa0p520p30p24Se4Up0p75W10p6.nif": {
+   "bytes": 4708832,
+   "sha256": "801bfa863079f93b5be44a9f5b5dcc20460fe8f78d05054aef0e2dc36ff6c0c7"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaD8p2FrBowSe3ToEUp0p75W10p2.nif": {
+   "bytes": 3338850,
+   "sha256": "9971b27cc185fd316d407e5a1860fc167aa0f8dc3c368029e33198e13cd22711"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaD8p4DoSFrLoggiaSe1ToNwUp0p75W11p2Wa3.nif": {
+   "bytes": 5517334,
+   "sha256": "1a7190a2005974f1f2d8e2227ea01139b0642da8135aadcbda32f3c9d62826d9"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaFretLow.nif": {
+   "bytes": 115449,
+   "sha256": "0c858860e92a33ae7ea08a788360062fe3e1f2df4ec8744071a0ba9bc5abff96"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaHearth.nif": {
+   "bytes": 442190,
+   "sha256": "bf97c7dde939c62119d7a582fc2edc386eb2a361b50068be20a84d4ae7f5f702"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaPart.nif": {
+   "bytes": 315892,
+   "sha256": "783cff8c04e7a4942ae2f91d6aa0beb4953c81f53e05c619dc171024a482c80c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaRail.nif": {
+   "bytes": 131313,
+   "sha256": "34ff37e2158a78322c4f37078a59315852531a58f75c92a08c9c63fc6f61d1d3"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaVillaWash.nif": {
+   "bytes": 59068,
+   "sha256": "86ef8d658f5b006a561378fe4175346c97a919acd375ca9ec6996362d315c668"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaWalk0.nif": {
+   "bytes": 223906,
+   "sha256": "96f586496a7345add082d2c86c66c0189187ae61e77570f2dffcb98018613cbe"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaWalk1.nif": {
+   "bytes": 190656,
+   "sha256": "acb3eb50fde9be104b1e2bc83c33a179ece1f59cbdc923c22c0a666ba2720203"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaWalk2.nif": {
+   "bytes": 162386,
+   "sha256": "88e3403846d5092263cd85cab6277ec7b039778b92163d5343126d91e3030979"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaWalk3.nif": {
+   "bytes": 230438,
+   "sha256": "f863ce28abd0fa276d1b7f492a21bd68743d5174c96b32a8ca2aaabe9b2b3d2c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaWalk4.nif": {
+   "bytes": 151754,
+   "sha256": "c9a6cd2fe77cf4b36f9b9421dc3473716d2cf415b2a17f2a2d52b1cddc97ad9a"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaWellRailPtm2p949m0p5582p9m1p124m2p942p9m2p268m3p8152p9m4p092m1p4332p9.nif": {
+   "bytes": 22112,
+   "sha256": "c876207a2e3ac07d0a9ffe058979147cbdeb4b5f159febef8d9ebd6b8a980f18"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaWetroomD7p16De3p25Se2W7p3Wam0p75We0p355p85p07p1000000000000005.nif": {
+   "bytes": 2161312,
+   "sha256": "14aa32d56f8708ae567c27d2a8f0626ce2dd047dd3c4b409b9896fa7237e743c"
+  },
+  "meshes/Argonia/ImperialAbove/ARGIaWorksCanopy.nif": {
+   "bytes": 45566,
+   "sha256": "f52f374116ad2101d23f98358b68d1194d615198df92b15f1af9f161a5e10669"
+  },
+  "textures/Argonia/ImperialAbove/iwbark.dds": {
+   "bytes": 2796344,
+   "sha256": "67a68678dadbea9fad8be7216dbacac02417388e50dbbceb51c137557a9a924f"
+  },
+  "textures/Argonia/ImperialAbove/iwbark_n.dds": {
+   "bytes": 5592560,
+   "sha256": "0bfbbfb276021d5a3994d7857f8e1eee70566f309e23e0c8b6ee344ba6ba863f"
+  },
+  "textures/Argonia/ImperialAbove/iwbrick.dds": {
+   "bytes": 2796344,
+   "sha256": "c29fcde50a859119e01674f6b1e37129a1a52df4194a9c371dbe645697a9bf1e"
+  },
+  "textures/Argonia/ImperialAbove/iwbrick_n.dds": {
+   "bytes": 5592560,
+   "sha256": "7d4a3aa15daa67a0558660a8665f629d9bcb77b0bb05a9cfa0608838a0995b9c"
+  },
+  "textures/Argonia/ImperialAbove/iwcloth.dds": {
+   "bytes": 1398256,
+   "sha256": "827bfbbf47c40ec81938fdb72f3d9665fb7d3664eda95ebaa0e267d710b3aafa"
+  },
+  "textures/Argonia/ImperialAbove/iwcloth_n.dds": {
+   "bytes": 1398256,
+   "sha256": "753006bec5261732272c048fd2513100417512d9c93f741ff7818399ee679d37"
+  },
+  "textures/Argonia/ImperialAbove/iwdress.dds": {
+   "bytes": 2796344,
+   "sha256": "fc7d61b60299ef71fab94d0d4ab9a11a7bf45873633c071dc40da60987e4bc18"
+  },
+  "textures/Argonia/ImperialAbove/iwdress_n.dds": {
+   "bytes": 5592560,
+   "sha256": "585ce0866de02bd09f1d9144c338821418d0c13f2e16041c69c5b0ffe1efd7e5"
+  },
+  "textures/Argonia/ImperialAbove/iwearth.dds": {
+   "bytes": 2796344,
+   "sha256": "6a7294b20b36ccac7f12b236a90a7fdf229de72b5fdf1c0b4f060f9f74913893"
+  },
+  "textures/Argonia/ImperialAbove/iwearth_n.dds": {
+   "bytes": 5592560,
+   "sha256": "478600cb1d9156d38e89cfe10ea83e559443fa077c1a98b4dfc90294f3e400b2"
+  },
+  "textures/Argonia/ImperialAbove/iwember.dds": {
+   "bytes": 699192,
+   "sha256": "90501f1dc33bf60dd8c6c33ef26bf4949f30c3075b553fb8d8b9f9de85860887"
+  },
+  "textures/Argonia/ImperialAbove/iwember_g.dds": {
+   "bytes": 699192,
+   "sha256": "ac2a78fbc04adbd0cab5611e4d3bd04f5b6f1144faf853048210f81c8929ce86"
+  },
+  "textures/Argonia/ImperialAbove/iwember_n.dds": {
+   "bytes": 1398256,
+   "sha256": "e8e27667b4dee341206fec42266ed4bc62e94aaf38c3b688b24e6962a203cf5d"
+  },
+  "textures/Argonia/ImperialAbove/iwfibre.dds": {
+   "bytes": 5592560,
+   "sha256": "a67bdee89ea61a0ac5105638e2e756ec2711d433ae33bb69fab0011a0193cd84"
+  },
+  "textures/Argonia/ImperialAbove/iwfibre_n.dds": {
+   "bytes": 5592560,
+   "sha256": "14421663b342c0c0af8311e579b98bea54163ac8eeabc9bd42715a0ba534698c"
+  },
+  "textures/Argonia/ImperialAbove/iwflag.dds": {
+   "bytes": 2796344,
+   "sha256": "8c0639e5a75d338d5dc88f5c75629b010665c92ebf9ffddfed09e6d816b81cec"
+  },
+  "textures/Argonia/ImperialAbove/iwflag_n.dds": {
+   "bytes": 5592560,
+   "sha256": "1882be91631571d33b349aafcff3ea4135124cc8dae6b5799b9ff0a37f276d83"
+  },
+  "textures/Argonia/ImperialAbove/iwglass.dds": {
+   "bytes": 699192,
+   "sha256": "db591b820d4984429f3ec0507b8a52cf8ddb144febce49fd15a91470ffd0dac9"
+  },
+  "textures/Argonia/ImperialAbove/iwglass_g.dds": {
+   "bytes": 699192,
+   "sha256": "295728046f807f5bb2d566516c7c63adc4ad4011adfdac6d327ec8df9c7aaa24"
+  },
+  "textures/Argonia/ImperialAbove/iwglass_n.dds": {
+   "bytes": 1398256,
+   "sha256": "690b7c95cc7283700487c79a7c3b9bd46ab84ade0a33407fc47df0f60bcb4838"
+  },
+  "textures/Argonia/ImperialAbove/iwleaf.dds": {
+   "bytes": 1398256,
+   "sha256": "b84683d865a1da34ae188e04460d9616643ae94a8f11e3b6f0bd73963707de40"
+  },
+  "textures/Argonia/ImperialAbove/iwleaf_n.dds": {
+   "bytes": 1398256,
+   "sha256": "9fbeca0ca9355e935b7c0041478aa4d9905c86e1d49a0510a57adb6bc6af143a"
+  },
+  "textures/Argonia/ImperialAbove/iwlime.dds": {
+   "bytes": 2796344,
+   "sha256": "0633893495861d696f5461143e09e0551868d7610ad61828518a8787bcaf7834"
+  },
+  "textures/Argonia/ImperialAbove/iwlime_n.dds": {
+   "bytes": 5592560,
+   "sha256": "f16ceabd3a812df0b304ccf5144067dc213422e26e6dab17545764a0ba94bff6"
+  },
+  "textures/Argonia/ImperialAbove/iwmetal.dds": {
+   "bytes": 699192,
+   "sha256": "772c45e92f91a63aa0d29fce2f1a58f31a099c49f6a8ddffc01dd8c853a066e4"
+  },
+  "textures/Argonia/ImperialAbove/iwmetal_n.dds": {
+   "bytes": 1398256,
+   "sha256": "bca83e17cd7d0c2ed37f26d68d2224315b9eaec12fbc512f4d8f86bcd8b1442a"
+  },
+  "textures/Argonia/ImperialAbove/iwmoss.dds": {
+   "bytes": 1398256,
+   "sha256": "0ef1e7f3affd72ee853d4129c647020f766f5b5ad4cb419695dd62d4f63f8e1f"
+  },
+  "textures/Argonia/ImperialAbove/iwmoss_n.dds": {
+   "bytes": 1398256,
+   "sha256": "92414da76fe05c37c46539c8ec5f30b7729b84a8f999a287129550c46cab24a1"
+  },
+  "textures/Argonia/ImperialAbove/iwnet.dds": {
+   "bytes": 1398256,
+   "sha256": "965bca61eff7bd0e10ca08bfb9f5e5b7fe0eb8d5203e28782caf1ce461bd2a83"
+  },
+  "textures/Argonia/ImperialAbove/iwnet_n.dds": {
+   "bytes": 1398256,
+   "sha256": "93b8624b3474bb17abdd8832de9bd01f9c00a0cb58694e1fb612bb24cbbcac7d"
+  },
+  "textures/Argonia/ImperialAbove/iwosier.dds": {
+   "bytes": 5592560,
+   "sha256": "10c234b12ab41377d6bf15534b3381fd942eb71b9d36ae8fc3db56da80946bc9"
+  },
+  "textures/Argonia/ImperialAbove/iwosier_n.dds": {
+   "bytes": 5592560,
+   "sha256": "44033e6ee8ffec9135299c39231edcaa8d099ae9d2f18ced443b183eda5bdb81"
+  },
+  "textures/Argonia/ImperialAbove/iwrock.dds": {
+   "bytes": 2796344,
+   "sha256": "8e6e006ed81cc27949426372ec46906d22ce47de86f2b66e9604cb1c72de6824"
+  },
+  "textures/Argonia/ImperialAbove/iwrock_n.dds": {
+   "bytes": 5592560,
+   "sha256": "d91da0cb0758deb115cbaf608c6dd564c981996bd18f13e36fbd8ec125aa0f77"
+  },
+  "textures/Argonia/ImperialAbove/iwrose.dds": {
+   "bytes": 2796344,
+   "sha256": "59d67234b63510c90b45183d14b3b546bd96389767a5d790e9333a2f65b1cf72"
+  },
+  "textures/Argonia/ImperialAbove/iwrose_n.dds": {
+   "bytes": 5592560,
+   "sha256": "0af3e266559f113f56750debec5a3ef892de631c65109b54b09e697690c4cb0a"
+  },
+  "textures/Argonia/ImperialAbove/iwsand.dds": {
+   "bytes": 699192,
+   "sha256": "d4d38a7ef4b82eee1dee2f963c89ea15a538c6fe5df44a476e8d56eda09d9ba0"
+  },
+  "textures/Argonia/ImperialAbove/iwsand_n.dds": {
+   "bytes": 1398256,
+   "sha256": "d037ec6fcbf1446141330822807c70d25464dd9cad60aab7fa4d3507945cf387"
+  },
+  "textures/Argonia/ImperialAbove/iwslate.dds": {
+   "bytes": 699192,
+   "sha256": "15ca59038a2c21727244c551fa6a9770ab997b1035cf4207fda5c2ee27cca070"
+  },
+  "textures/Argonia/ImperialAbove/iwslate_n.dds": {
+   "bytes": 1398256,
+   "sha256": "4cf34e51c6611e69dac3fd30c71eb5dad9ccf330ef2a1846a012979229d2d747"
+  },
+  "textures/Argonia/ImperialAbove/iwstone.dds": {
+   "bytes": 2796344,
+   "sha256": "e430017610fcce5fd2fe62dfad9500abeb551d391bc9146cba1e88cd388f6896"
+  },
+  "textures/Argonia/ImperialAbove/iwstone_n.dds": {
+   "bytes": 5592560,
+   "sha256": "228dc3c723ebdb0572840ca34677137605bebae68360cfc36f8d26ef198bb2bc"
+  },
+  "textures/Argonia/ImperialAbove/iwtile.dds": {
+   "bytes": 699192,
+   "sha256": "4ab24411c66f6203b9c44cf37ddc6c79d5d273bda42eadf9a48fa2cb9474cf6e"
+  },
+  "textures/Argonia/ImperialAbove/iwtile_n.dds": {
+   "bytes": 1398256,
+   "sha256": "e5654fd9f0d95c68aea2c98bbf2505d9def0e240e27e4a91ba0b3cad8b97b06a"
+  },
+  "textures/Argonia/ImperialAbove/iwweave.dds": {
+   "bytes": 1398256,
+   "sha256": "09c6c9027b83269bc5abb490453f8f0b2b66d52ce9c1803b4ee7cceefed21340"
+  },
+  "textures/Argonia/ImperialAbove/iwweave_n.dds": {
+   "bytes": 1398256,
+   "sha256": "b30eb80c2d5c331ab6d4880585c0dd24ebb49d7fb128cb2c6559607313819440"
+  },
+  "textures/Argonia/ImperialAbove/iwwood.dds": {
+   "bytes": 2796344,
+   "sha256": "9a5f94ff6659303466ff48a2513665d2fb33bd5435dc5fcd05f6f61851399caa"
+  },
+  "textures/Argonia/ImperialAbove/iwwood_n.dds": {
+   "bytes": 5592560,
+   "sha256": "30f88f5e42543a863eb880b576d1f03aa39c526012c2c9fea72fccec68d060b2"
+  }
+ }
+}
