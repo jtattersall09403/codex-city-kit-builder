@@ -60,7 +60,7 @@ def founders(s):
         ("pilot", "chart|horn|beaker|shell", "her horn and the chart of the southern passage"),
         ("scribe", "ink|pen|certificate|beaker|Skyrim.esm:0ED04F", "The Third Era Timeline beside the ink the scribe used to record the years"),
         ("guard", "chitin plate|leather strips|iron dagger|charcoal", "the guard’s knife and the ties of her armour"),
-        ("healer", "nightshade|glazed pot|ash salts|beaker", "his medicines in a glazed pot"),
+        ("healer", "gem ruby|glazed pot|ash salts|beaker", "his medicines in a glazed pot"),
         ("child", "doll|shell|tern feathers|apple", "a shell and a doll that came all the way from home"),
     )
     # The two local stone cases are .44 x .69 and .38 x .86. Keep each
@@ -74,11 +74,11 @@ def founders(s):
         (7, "XanmeerResources.esp:000048", .35, .42),
     )
     tributes = {
-        1: "glazed pot|nightshade|apple|bowl|shell",
+        1: "glazed pot|coin|apple|bowl|shell",
         2: "beaker|glazed bowl|baked ash yam|ash salts|apple",
         3: "ewer|beaker|ink|certificate|shell",
         5: "glazed pot|shell|apple|leather strips|beaker",
-        6: "bowl|ash salts|apple|nightshade|beaker",
+        6: "bowl|ash salts|apple|gem ruby|beaker",
         7: "glazed bowl|baked ash yam|apple|shell|nightshade",
     }
     for (i, stone, offset, depth), (person, gifts, why) in zip(cases, bequests):

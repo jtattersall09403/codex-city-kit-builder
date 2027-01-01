@@ -97,7 +97,12 @@ def shade():
     rng = np.random.default_rng(56)
     for i in range(66):
         p = np.array([rng.uniform(-1.22,-.48),rng.uniform(-.86,.86),rng.uniform(.46,1.93)])
-        G._leaf(m,p,rng.uniform(.31,2.83),rng.uniform(.37,.8),rng.uniform(.19,.37),rng)
+        # Feed each leaf from a runner climbing out of the broken reveal.
+        side = 1 if p[1]>0 else -1
+        joint = np.array([-.16,side*.96,1.12+.29*math.sin(i)])
+        elbow = .65*p+.35*joint+[0.,.03*side,-.11]
+        tube(m,G.ROPE.mat,[joint,elbow,p],[.017,.013,.006],4,(.46,.67,.28))
+        G._leaf(m,p,rng.uniform(.31,2.83),rng.uniform(.37,.8),rng.uniform(.19,.37),rng,wind=True)
     return m
 
 

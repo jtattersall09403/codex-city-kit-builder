@@ -157,7 +157,10 @@ def spill(h, *, grains=False):
     c=(tone+rng.uniform(-.105,.113,tone.shape)).clip(.078,.48)[...,None]*[.87,.91,1.]
     # Powder fills the sharp corners of the runnels. Keep its shading
     # continuous across them and let the individual flakes catch light.
-    m.grid(ASH,bed,bed[:,:,[1,2]]*.58,c*.89,smooth=True)
+    def lengths(axis):
+        return np.cumsum(np.linalg.norm(np.diff(bed,axis=axis,prepend=np.take(bed,[0],axis=axis)),axis=2),axis=axis)
+    uv=np.stack((.39*lengths(1)+.61*y,.34*lengths(0)+.66*z),2)*.58
+    m.grid(ASH,bed,uv,c*.89,smooth=True)
     # Cinders cut through the slope at the margins of the rills.
     for i in range(49):
         a=R.randrange(7,90)
@@ -250,16 +253,27 @@ def apron(level):
         # Wet ash clings to the broken ends, high against the uphill
         # face. Carry the lower margin right into the bank beneath it.
         if w>.25:
-            lip=np.vstack([rim,rim[0]])
+            # Follow the slope at short intervals. One edge per broken
+            # corner can bridge an entire hollow on the steep side.
+            u=np.arange(6)[None,:,None]/6.
+            lip=((1-u)*rim[:,None]+u*np.roll(rim,-1,axis=0)[:,None]).reshape(-1,3)
+            lip=np.vstack([lip,lip[0]])
             t=np.linspace(0,1,7)[:,None,None]
-            toe=[x,y]+(lip[:,:2]-[x,y])*1.44
+            toe=[x,y]+(lip[:,:2]-[x,y])*1.54
             ground=np.maximum(0.,level(*toe.T))-.041
+            # Leave the high edge in the stone. Loose ash cannot
+            # stand in a vertical skirt below an overhang.
+            lip[:,2]=np.minimum(lip[:,2],level(*lip[:,:2].T)+.076)
             p=(1-t)*lip+t*np.column_stack([toe,ground])
             p[:,:,:2]+=(lip[:,:2]-[x,y])*(.16*np.sin(math.pi*t)-.092)
-            p[:,:,2]+=(1-t[:,:,0])*(.031+.024*np.cos(np.arange(9)*math.pi/2))
-            p[:,:,2]-=.062*np.sin(math.pi*t[:,:,0])
+            bed=level(p[...,0],p[...,1])
+            jitter=.013*np.sin(41*p[...,0]+19*p[...,1])
+            p[...,2]=bed+.049-.096*t[...,0]**2+jitter
+            p[0,:,2]=np.minimum(lip[:,2],p[0,:,2])
             col=np.broadcast_to((.21+.18*t)*[.91,.87,.85],p.shape)
-            m.grid(ASH,p,p[...,:2]*1.22,col,flip=True)
+            arc=np.cumsum(np.linalg.norm(np.diff(p,axis=1,prepend=p[:,:1]),axis=2),axis=1)
+            slope=np.cumsum(np.linalg.norm(np.diff(p,axis=0,prepend=p[:1]),axis=2),axis=0)
+            m.grid(ASH,p,np.stack([arc,slope],2)*1.13,col,flip=True)
         tone=rng.uniform(.77,1.16)
         for lower,upper,c in ((sole,rim,.87),(rim,cap,1.14)):
             for j in range(len(a)):

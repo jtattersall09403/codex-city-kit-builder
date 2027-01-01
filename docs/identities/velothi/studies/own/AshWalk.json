@@ -1,758 +1,755 @@
 {
  "renders": [
-  "AshWalk-pass99-1.jpg",
-  "AshWalk-pass99-2.jpg",
-  "AshWalk-pass99-3.jpg",
-  "AshWalk-pass99-4.jpg",
-  "AshWalk-pass99-5.jpg",
-  "AshWalk-pass99-6.jpg",
-  "AshWalk-pass99-7.jpg",
-  "AshWalk-pass99-8.jpg"
+  "yard244ash-street-1.jpg",
+  "yard244ash-street-2.jpg",
+  "yard244ash-street-3.jpg",
+  "yard244ash-street-4.jpg",
+  "yard244ash-street-5.jpg",
+  "yard244ash-street-6.jpg",
+  "yard244ash-street-7.jpg",
+  "yard244ash-street-8.jpg"
  ],
  "renders_sha": [
-  "ce6a7bc6e705124dce980243a6a0c5d6e9d691ebe695c73d5184145ec826c4c7",
-  "545d354ea9bc5bdbe3c0d9dc806f08ef1cf9aff27b66e1f9ce9fb46d1673816f",
-  "cdd3af1172a68ab1587f97ff13108126dcebd3661f047f78130b446790c71e9f",
-  "b35d17c0e5915aff8292ad371c36b751a20c9dbf87a49413c613745f89146323",
-  "e023ff2738cc29ed00be23c3526e212c6128b8440ac84c20df7996d4f91d52d1",
-  "1f5c78f30a994c3459b676721479da6ac23ca77c872ab195e26ee2bab35af7c9",
-  "a0a1803728d13c36761b63c34022aec6101d89cf9897d62b4549fa5261fb333d",
-  "dd9465defe3e9125f5a686cec7fb3935b87fee840e7a195128ec1e6295ae5e36"
+  "dcb154238947f63e39a34cf06caded2d057a4bab520144ab6db61c82535da8bc",
+  "c010d1057e0c137772139ae39db2de11402cf5996793b1876ac21245c4a24393",
+  "35151e9a1518a093c11efb6c35888ad7b01e2762355bba8436565c5391683ff6",
+  "9d0b2306df7887861c99671f68a83bf12b3fd2e5db74bc42c51013488dee4b89",
+  "da46ae4f4c6fdc53c6a073556d1ad810276a0f9fb30db318253c9f2ef0103bfa",
+  "d69f1ee2ebc843fb278b4a8ff29a60709bd5119414421937d090e93067be9f3e",
+  "3f8fd529bb1d6948daa5591e070848cf355b4c29a7dbbd5e4b60f5bb63b2cc42",
+  "7ce0d1459545afc654902111b48ea433f7e1aea2ccec16bf1cf39b6b5c3647be"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "The hangers, stepped ribs, engraved fronts and fallen lid sustain detail from the ceiling through the banks."
+  },
+  {
+   "render": 2,
+   "score": 95,
+   "says": "Knots, winding rootlets and the leafy opening are richly layered. The bark has less continuous grain at bends."
+  },
+  {
+   "render": 3,
+   "score": 98,
+   "says": "The ship has individual sails and rigging over interlaced door straps, cut webs and rubble in the jambs."
+  },
+  {
+   "render": 4,
+   "score": 96,
+   "says": "Pegged fringe, individual boards, the ring hatch and leaf-covered tracery fill the work corner."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "Both raised boards frame a clear path with ridged ash, a slipped lid and a fully worked entrance."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "Joints, pins, end grain and braces hold up around the packed goods. The decking has less varied wear than the study wood."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "The lantern yoke, studs, two courses of corroded banding and cut ornament carry the close view despite smoother stone edges."
+  },
+  {
+   "render": 8,
+   "score": 95,
+   "says": "The bank winds and folds around a crusted ledge and half-buried fittings. Gravel has less variety at the smallest scale."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Star lantern over brick vault",
+   "shows": "Star cage under dark vault",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Fluted arches and chains",
+   "shows": "Twin chains and ribbed arches",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Star lamp and receding keystones",
+   "shows": "Lamp against stepped keystones",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Right rib and brickwork",
+   "shows": "Right haunch and stone courses",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Red window and green sprays",
-   "wrong": [
-    "Foliage forms flat detached tufts, some turned edge on."
-   ],
+   "shows": "Leaves over red panes by lamp",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Open stone chest and roots",
+   "shows": "Open tomb and spreading roots",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Green door beyond a dark pool",
-   "wrong": [
-    "Pool reads as a black hole across the path."
-   ],
+   "shows": "Far door past tiered tombs",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Stepped lid, bronze fitting and hook",
+   "shows": "Bronze boss and hooked lantern",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Table, bowl, cup and fringed textile",
+   "shows": "Draped board and vessels",
    "wrong": [],
-   "small": [
-    "Bowl and cup have little contact shading."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Rocks, sloping slab and drifts",
+   "shows": "Fallen lid across drift",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Dark stones in pale drifts",
+   "shows": "Rocky trough at right plinth",
    "wrong": [],
-   "small": [
-    "Several similar rocks line up in pairs."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Ring hatch above a sack",
+   "shows": "Arched ring pull above sack",
    "wrong": [],
-   "small": [
-    "Sack neck ends in a perfectly flat cap."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Red window, pillar and timber panels",
+   "shows": "Leafy window and pilaster",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Stems beside rib and boards",
+   "shows": "Timber facing and stems",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Seed heads and leafy mass in recess",
+   "shows": "Flowers across arched breach",
    "wrong": [],
-   "small": [
-    "Brown seed heads look like stacked diamonds."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Stone pillar and arch",
+   "shows": "Moulded rib and niche arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Pale bank and dark rocks",
+   "shows": "Stones in bank against boards",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Tree and green cast on drift",
+   "shows": "Roots crossing the sill",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Knotted fork against leafy opening",
+   "shows": "Hollow knot and thick arcing root",
    "wrong": [],
    "small": [
-    "Abrupt change of grain at fork."
+    "Fine transverse seams break the grain near the root bend."
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Pair of wooden cups in alcove",
+   "shows": "Two cups on recessed shelf",
    "wrong": [],
-   "small": [
-    "Cups stand out brightly against an unlit shelf."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Tapered roots and stones",
+   "shows": "Tapering roots on bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Long roots over shaded ground",
+   "shows": "Twisted rootlets and ash",
    "wrong": [],
-   "small": []
+   "small": [
+    "A thin root takes a sharp elbow near its tip."
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Twisted roots entering bank",
+   "shows": "Interlaced root forks",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Red lantern by pillar and water",
-   "wrong": [
-    "The drift has a paper-thin jagged edge against solid black."
-   ],
+   "shows": "Rib foot beside lamp",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Ceiling ribs in corner",
+   "shows": "Left vault return",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Shells, ship plaque and upright",
+   "shows": "Carved fans and ship stern",
    "wrong": [],
-   "small": [
-    "The left upright stops shy of the arch."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Star pendant and carving",
+   "shows": "Hanging star above ship bow",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Rib against curved ceiling",
+   "shows": "Moulding joining vault",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Stepped lids beneath niche",
+   "shows": "Stepped grave lids",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Webbed frame and green door",
+   "shows": "Web arch and green door",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Ring pull and bars",
+   "shows": "Ring pull and fluted upright",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Metal fitting on lid below alcove",
+   "shows": "Boss in front of niche",
    "wrong": [],
-   "small": []
+   "small": [
+    "The little crest has a blunt silhouette from the side."
+   ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Side handle over water",
+   "shows": "Lid band and grip",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Steps and fluted upright",
-   "wrong": [
-    "Almost no reflection or surface detail, so the step appears suspended over a void."
-   ],
+   "shows": "Rubble and left threshold",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Right end of steps and chest",
-   "wrong": [
-    "Black water hides the approach to the door."
-   ],
+   "shows": "Right step and column foot",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Hatch and lamp at waterline",
-   "wrong": [
-    "Black cuts clean across the hatch like missing geometry."
-   ],
+   "shows": "Tomb corner and arch",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Leaves above red panes",
-   "wrong": [
-    "Flat leaf clumps stick out from the wall and cut through the window trim with no visible stem."
-   ],
+   "shows": "Leaf spray across carved arch",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Trim and rib between windows",
+   "shows": "Fluting between windows",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Leaves behind lamp bracket",
-   "wrong": [
-    "The upper sprays look like upright cards with a triangular gap between them."
-   ],
+   "shows": "Lamp hook below greenery",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Metal rail against wall",
+   "shows": "Riveted bronze rim",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Scalloped red glazing and basket edge",
+   "shows": "Red panes and basket edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Basket lid and mug",
+   "shows": "Lidded basket by cup",
    "wrong": [],
-   "small": [
-    "Weave is blurry and regular like a printed grid."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Wooden bowl in front of ring hatch",
-   "wrong": [
-    "Table and bowl crowd the hatch directly in its opening path."
-   ],
+   "shows": "Coins and bowl before ring hatch",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Ring, ragged trim and bank",
+   "shows": "Engraved base behind stones",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Platform boards and sack",
+   "shows": "Sack at deck edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Woven container base and rail",
+   "shows": "Basket base on boards",
    "wrong": [],
    "small": [
-    "Rail texture is very blurred."
+    "The narrow timber by the basket has softer grain than the decking."
    ]
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Fringed red cloth above boards",
+   "shows": "Tassels above nail heads",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Slab slanting into rubble",
+   "shows": "Loose lid beside drift",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "Slab edge by rib and greenery",
+   "shows": "Lid against dark corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Web carving and green door",
+   "shows": "Web carving by mossy wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Pull and wall shadow",
+   "shows": "Braced door and ring",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Red window and green tufts",
-   "wrong": [
-    "Top leaves form a detached horizontal pad above the frame."
-   ],
+   "shows": "Window foliage under moulding",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "Chest, cup and table behind metal ring",
+   "shows": "Chest and table beside tomb",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "Plank edge and pale ridges",
+   "shows": "Table feet by drifting ash",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Drifts and woven basket",
+   "shows": "Basket at platform edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "Bowl, cup and textile at table",
+   "shows": "Bowl on patterned table",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "Stone ledge in drift",
+   "shows": "Rocks below inscription",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Dark fragment and pale pebbles",
+   "shows": "Dark shard among pale grains",
    "wrong": [],
    "small": [
-    "Small gray stones fall into conspicuous lines along slopes."
+    "Several pale chips line up in short rows."
    ]
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Angular shadow over drift beside slab",
+   "shows": "Slope against dislodged slab",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Stone slab against marked base",
+   "shows": "Bank between lid and tomb",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "Metal corner fitting and lantern",
+   "shows": "Clamps over lid corner",
+   "wrong": [],
+   "small": [
+    "The corner cap facets show close up."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Vines veiling red panes",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
-   "square": "A2",
-   "shows": "Leaves across red window",
-   "wrong": [],
-   "small": [
-    "Foliage has no visible origin."
-   ]
-  },
-  {
-   "render": 6,
    "square": "A3",
-   "shows": "Tall jar neck beside pillar",
+   "shows": "Jar neck beside pillar",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Dark block wall",
+   "shows": "Dark pitted blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "Metal loop and stone corner",
+   "shows": "Hanging ring at corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Two tied pale sacks",
-   "wrong": [
-    "Identical stiff, smooth sacks have solid flat caps and no gathered folds at the ties or slumping at the bases."
-   ],
+   "shows": "Two tied sacks before glass",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Jar, mug, bowl and tan material on tabletop",
-   "wrong": [
-    "The tan patch peaks at a single point with straight triangular faces and a cutout edge."
-   ],
+   "shows": "Hide and coins beside cup and bowl",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Table end against wall",
+   "shows": "Far board end by wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "Stone face and inscribed border",
+   "shows": "Tomb face above inscription",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Wooden box, mug and small brown pieces",
+   "shows": "Cup and coins near red box",
    "wrong": [],
-   "small": [
-    "Mug handle is very square and small pieces repeat in tight clusters."
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Table supports on plank floor",
+   "shows": "Braced legs on nailed decking",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Plank ends over pale soil",
+   "shows": "Staggered plank ends",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A1",
-   "shows": "Fluted rib and molding",
+   "shows": "Grooved pilaster",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A2",
-   "shows": "Green mass over window",
-   "wrong": [
-    "Leaves form rigid panels meeting at sharp angles around a triangular hole."
-   ],
+   "shows": "Trailing leaves above hook",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "Wall trim above rail",
+   "shows": "Cornice meeting rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "Green light flecks on masonry",
+   "shows": "Breach behind tomb rim",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "Pillar by window",
+   "shows": "Pillar joint and wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "Lantern against red panes",
+   "shows": "Caged lamp before glass",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Open rim above small arch",
+   "shows": "Studded bands surrounding cavity",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "Pale strip under metal rail",
-   "wrong": [],
-   "small": [
-    "Strip appears pasted flat against the side."
-   ]
-  },
-  {
-   "render": 7,
-   "square": "C1",
-   "shows": "Rope, planks and bowl rim",
-   "wrong": [],
-   "small": [
-    "Wood behind rope is stretched into blurred stripes."
-   ]
-  },
-  {
-   "render": 7,
-   "square": "C2",
-   "shows": "Green piece, drift and handle",
-   "wrong": [],
-   "small": [
-    "Bright green piece looks like a flat polygon."
-   ]
-  },
-  {
-   "render": 7,
-   "square": "C3",
-   "shows": "Ring and engraved arch",
+   "shows": "Corner ring and pale residue",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
+   "square": "C1",
+   "shows": "Bound crate beside bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Loose gem on board near tomb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Pull bar and inscribed arch",
+   "wrong": [],
+   "small": [
+    "The inner return of the engraved surround has a smear of grain."
+   ]
+  },
+  {
+   "render": 7,
    "square": "C4",
-   "shows": "Marked base against stones",
+   "shows": "Carved base meeting drift",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A1",
-   "shows": "Door and receding stone boxes",
+   "shows": "End steps past tombs",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A2",
-   "shows": "Lamp between stepped lids and stone box",
+   "shows": "Two tombs with bronze fittings",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A3",
-   "shows": "Loop and buried hatch",
+   "shows": "Half buried hatch",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A4",
-   "shows": "Red lantern against wooden panels",
+   "shows": "Hooked lamp against panelling",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B1",
-   "shows": "Bank jutting into dark pool",
-   "wrong": [
-    "Sharp pale outline against almost solid black makes the spit look like a cutout."
-   ],
+   "shows": "Tongue of ash reaching water",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B2",
-   "shows": "Gully beneath stone ledge",
+   "shows": "Crusted plinth over drift",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "Stones and brown fragment near trim",
+   "shows": "Bent fragment by inscription",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "Dark fragments on steep bank",
+   "shows": "Reddish shard among stones",
    "wrong": [],
    "small": [
-    "Brown shard has little visible contact with slope."
+    "The nearest stones have similarly flat tops."
    ]
   },
   {
    "render": 8,
    "square": "C1",
-   "shows": "Shallow furrows and partly buried pebbles",
+   "shows": "Trough of fine ash",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C2",
-   "shows": "Sparse dark rocks on slope",
+   "shows": "Dark rubble embedded in bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "Ridge with pale and dark stones",
+   "shows": "Pale chips on crest",
    "wrong": [],
-   "small": [
-    "Pale stones have vertically streaked sides."
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "Dark rock above angular shadow",
+   "shows": "Rock at steep fold",
    "wrong": [],
    "small": []
   }
- ]
+ ],
+ "enough": "Long views both ways along the street, the breach, end grave and door, both packing boards, the ruby and ash bank show each type of assembly up close."
 }

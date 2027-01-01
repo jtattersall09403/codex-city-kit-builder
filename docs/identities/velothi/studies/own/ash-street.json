@@ -1,1020 +1,1034 @@
 {
  "renders": [
-  "yard145ash-street-1.jpg",
-  "yard145ash-street-2.jpg",
-  "yard145ash-street-3.jpg",
-  "yard145ash-street-4.jpg",
-  "yard145ash-street-5.jpg",
-  "yard145ash-street-6.jpg",
-  "yard145ash-street-7.jpg",
-  "yard145ash-street-8.jpg",
-  "copper145ash-street-1.jpg",
-  "copper145ash-street-2.jpg",
-  "copper145ash-street-3.jpg"
+  "yard250ash-street-1.jpg",
+  "yard250ash-street-2.jpg",
+  "yard250ash-street-3.jpg",
+  "yard250ash-street-4.jpg",
+  "yard250ash-street-5.jpg",
+  "yard250ash-street-6.jpg",
+  "yard250ash-street-7.jpg",
+  "yard250ash-street-8.jpg",
+  "yard251ash-street-1.jpg",
+  "yard251ash-street-2.jpg",
+  "yard251ash-street-3.jpg"
  ],
  "renders_sha": [
-  "e63f88fac4fcaa8fed5a2063fbe96edfd745a3e5e7b5449aa8ec5ef546ccd2be",
-  "faabaa362b4fdb581c7296a2910f5f7a5ecb8117a796f4340d96f569949166c0",
-  "4c98843d0cd27c39b92d09eff4832a9aeee8b04f8ff52e3a911bc3d6ff149973",
-  "2b24dc9a87f4b210a22b8f5713e242f5037153a8144fbf4a2242a0a5cdf1f9ad",
-  "7bee814edc78cb6320bbf36e33a147eae62d8049e2a9fbc8e3ab44337bdc46ab",
-  "4388d4a740f9c8f3b030524ae0e0d962360147cc8ce9ea2ee331fa81af4a0835",
-  "bacbd2e53601aa8d36dbfb1d08a85da7bafd1914d01cbe196019567dec86e41a",
-  "51dcb1d9b7a97b7912cb52ccde64ee09a31071f4f27a36bee8447e6965a3f5e3",
-  "62692c6be439bb566aad2faa31a041b8d3bab3a17b25799d902f902f406cffc3",
-  "b349335a1af59b81c37998af245f4a6294d9e06f0540eb2f834d891f1fd729c5",
-  "9947ca12640e8dccf188e08fafea5df73230e98f2c06cf8861d8fe88d9203dfa"
+  "f841562c719449e4d2c25c64988307453666e96389c649cafc6dfee382e6f76e",
+  "bada52c612abc5ac50fd5fd328c61c0cb70630d2f79f0c29d1e74e42d66fd16b",
+  "f8cf4ee52de530b3c3fd2c4384ec7f26310fbd9d02ae75286bad8f195855d830",
+  "84ed2c8c2001b6fc36e878acfbe9161a294114ae0518b74ecb6f85668f13da2d",
+  "bd354b9c8cb5020f080764e5bd2bf3c73350cda685cf141298a50dd0b890d24a",
+  "a656373ba268fb2d8221faadf431057c3d09de1864327ebf6cbb53efc0006bd5",
+  "ae064a4a234439c17c2aab2a404182145244c8e5bcadb023810742742ad84e9f",
+  "285b58fa5cd16e750774d69d479859b56138ff56c4692e8253fa077a7a6ef8c9",
+  "35ead454f9c86f23342de9555cb18ae93eec85a20ee57cd7b5a61ca800665359",
+  "e8656d11b90e1032eef4dfea0d78a11ca7a5509499ff34c0362af134ec4bbb30",
+  "7392fa7fe0b3e9ed67bb1f7f67c3e44864124d075a64f0e122a304540e2ef1a5"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "The deep niches, sculpted door surround, emerging roots and broken central seam sustain detail across the front."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "Patterned folds, pierced metalwork and the chips among the larger blocks hold up at this distance."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "Distinct bark grain, branching and overlapping broken courses carry the fissure. Slab pitting is softer up close."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "The chain, mouldings and forked roots have strong relief. Some curtains of leaves repeat."
+  },
+  {
+   "render": 5,
+   "score": 97,
+   "says": "Inset webbing, ring, layered studs and split paving make the entrance as intricate as the study."
+  },
+  {
+   "render": 6,
+   "score": 96,
+   "says": "Fine branching tips and bark twisting over the stones stand out among the fallen leaves."
+  },
+  {
+   "render": 7,
+   "score": 96,
+   "says": "Frayed cloth folds and the worked frame of the fire bowl carry the niche. Some rail bends are angular."
+  },
+  {
+   "render": 8,
+   "score": 95,
+   "says": "Plenty of variation in the winding wood and red clusters. A few stiff leaf edges."
+  },
+  {
+   "render": 9,
+   "score": 97,
+   "says": "Studs, rigging, raised sail edges and scrolls have considerable depth. The wave bends are more angular."
+  },
+  {
+   "render": 10,
+   "score": 95,
+   "says": "Layered bronze ribs and carved flowers reward close viewing. Leaf undersides show less detail."
+  },
+  {
+   "render": 11,
+   "score": 95,
+   "says": "Dust settles in irregular patches over broken masonry with convincing changes in fragment size. Some chips have simple outlines."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "pale palm against sky",
+   "shows": "Palm against sky",
    "wrong": [],
-   "small": [
-    "flat veined strips"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "left roof lantern and vine",
+   "shows": "Left chain light framed by vines",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "right lantern and ridge",
+   "shows": "Right roof niche and thick root",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "palm crown",
-   "wrong": [
-    "flat green cutouts on a striped pole"
-   ],
+   "shows": "Tall palm",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "flowers on stone return",
+   "shows": "Steps of wall in shrubs",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "ship relief above entrance",
+   "shows": "Ship crest and pillar",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "root and hanging cloth over arch",
+   "shows": "Draped alcove and hanging shoots",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "fern and trunk on bank",
+   "shows": "Palm over wall",
    "wrong": [],
-   "small": [
-    "trunk ends abruptly"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "root in front of sack and parcel",
+   "shows": "Wound roots by bundle",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "doorway and rubble",
+   "shows": "Green gate and ash bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "fire, offerings and jars",
+   "shows": "Fruit and jars at fire",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "flowering wood arch",
+   "shows": "Flowered roots against wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "prow and rigging",
+   "shows": "Bow and scrollwork",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "stern and broken pier",
+   "shows": "Studded arch and lamp bracket",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "root beside scalloped arch",
+   "shows": "Forked root bordering recess",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "cloth pole amid vines",
+   "shows": "Cloth on braced rod",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "fluted column and green door",
+   "shows": "Fluted column and webs",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "lantern and projecting masonry",
+   "shows": "Bronze straps and broken pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "fire and fruit",
+   "shows": "Brazier against dark blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "torn textile by upright",
+   "shows": "Frayed red patterned scarf",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "wood across paving",
+   "shows": "Roots across flags",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "grey drift against jamb",
-   "wrong": [
-    "grey fill rises in flat vertical faces under stone"
-   ],
+   "shows": "Gate foot and masonry spill",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "ledge plants and broken pier",
+   "shows": "Bowl above leafy carved plinth",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "cup and two jars",
+   "shows": "Two jars and fruit",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "wood over roof tiles",
+   "shows": "Heavy root fork across roof",
    "wrong": [],
    "small": [
-    "abrupt branch joint"
+    "Side root joins the main one with a distinct oval seam."
    ]
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "parapet and broken block",
+   "shows": "Root over roof curb",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "palms beyond roof",
+   "shows": "Palms beyond ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "canopy and branch",
+   "shows": "Tree canopy",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "roof steps",
+   "shows": "Shadow between two roof courses",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "root across pale coping",
-   "wrong": [
-    "root disappears into intact upper stone face"
-   ],
-   "small": []
+   "shows": "Pale blocks across root and hair roots",
+   "wrong": [],
+   "small": [
+    "The small root tip disappears flush into the top face of the pale slab."
+   ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "root and block ends",
-   "wrong": [
-    "small root goes through solid masonry"
-   ],
+   "shows": "Leaves between split roots",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "palm and ferns",
+   "shows": "Palm and flowering scrub",
    "wrong": [],
-   "small": [
-    "fronds are flat and uniform"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "tile edge",
+   "shows": "Pitted roof slab",
    "wrong": [],
    "small": [
-    "blurred stone grain"
+    "Roof pitting blurs at this distance"
    ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "curved tile course",
+   "shows": "Stone course beside trailing greenery",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "wood winding through rubble",
+   "shows": "Root and ledge above pots",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "flowered wall below",
+   "shows": "Flowered wall from above",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "foliage over rib",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A2",
-   "shows": "red buds on ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A3",
-   "shows": "roots around broken blocks",
+   "shows": "Roof rib and trailing leaves",
    "wrong": [],
    "small": [
-    "sharp wood to stone intersections"
+    "Several trailing clumps have similar pointed outlines"
    ]
   },
   {
    "render": 4,
+   "square": "A2",
+   "shows": "Twin scarlet shoots and vines",
+   "wrong": [],
+   "small": [
+    "The two upright red shoots mirror each other closely"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Forked root through broken courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
    "square": "A4",
-   "shows": "palm behind stone edge",
+   "shows": "Roof end against palms",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "stacked ledges and vines",
+   "shows": "Stepped courses and vertical rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "wall and lantern niche",
+   "shows": "Arch trim and dark blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "lamp and projecting masonry",
+   "shows": "Chain lamp and climbing leaves",
    "wrong": [],
-   "small": []
+   "small": [
+    "A few broad leaves have very straight edges"
+   ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "bank beyond wood",
+   "shows": "Root beside projecting ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "flowers above dirt",
+   "shows": "Flowers above dirt",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "sill and leaves",
+   "shows": "Lamp sill and leaf masses",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "thick winding roots",
+   "shows": "Root curling below ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "cloth seen from above",
+   "shows": "Cloth and greenery from above",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "ribbed jamb",
+   "shows": "Dark joints and flutes",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "web trim and door",
+   "shows": "Web border and top strap",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "door arch and columns",
+   "shows": "Webbed arch and green boards",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "lamp over rubble",
+   "shows": "Lamp over fractured corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "flower and pillar",
+   "shows": "Red bud by sloping rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "door straps and boss",
+   "shows": "Door boss and rivets",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "pull ring and carved arch",
+   "shows": "Ring and right column",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "chips on grey slope",
+   "shows": "Chip-studded ash against jamb",
    "wrong": [],
-   "small": [
-    "triangular spikes on surface"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "roots at base of arch",
+   "shows": "Root at pillar foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "root by threshold",
+   "shows": "Uneven sill and creeping wood",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "threshold and grey bank",
+   "shows": "Gate sill and leaf",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "broken rock in drift",
-   "wrong": [
-    "sawtooth edges on grey fill"
-   ],
+   "shows": "Ash with stone fragments",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "sky and palm tips",
+   "shows": "Open sky and frond tip",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "palm against sky",
-   "wrong": [
-    "trunk has long smooth stripes and fronds look cut from card"
-   ],
+   "shows": "Tall palm",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "ferns in front of palms",
+   "shows": "Palm crowns and shrubs",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "flowers above wall",
+   "shows": "Flowering vines over wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "lone tree on plain",
+   "shows": "Distant palm and grass",
    "wrong": [],
-   "small": [
-    "trunk meets grass in sharp straight line"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "ferns on slope",
+   "shows": "Fern and distant plain",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "vine on low wall",
+   "shows": "Trunk against hanging leaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "flower stalks under ledge",
+   "shows": "Shoots by sack",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "shadow on paving",
+   "shows": "Sunlit pavement",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "root tips and leaves",
+   "shows": "Root tips over paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "roots around stone",
+   "shows": "Braided root over low block",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "sack and tied wood",
-   "wrong": [
-    "wood looks like one rectangular brick with blurry horizontal stripes"
-   ],
+   "shows": "Sack and tied box",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A1",
-   "shows": "roots in crumbling wall",
+   "shows": "Pier rubble and tendrils",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A2",
-   "shows": "flame against wall",
+   "shows": "Blocks above flame",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "cloth fringe",
+   "shows": "Loose textile ends",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "tear in patterned cloth",
+   "shows": "Frayed patterned textile",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "red shoot between blocks",
+   "shows": "Roots between blocks and arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "fire and pale split fruit",
+   "shows": "Brazier with fruit and pale offerings",
    "wrong": [],
    "small": [
-    "faceted identical halves"
+    "Bends of the brass rails show facets up close"
    ]
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "fruit and tied stems",
+   "shows": "Fruit against arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "cloth tail and flower",
+   "shows": "Cloth tail above flowers",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "pier and ledge plants",
+   "shows": "Broken pier and ash chips",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "fruit and bowl over greenery",
-   "wrong": [
-    "boxy green masses pasted onto stone"
-   ],
+   "shows": "Bowl over carved flowers",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "mug and jar",
+   "shows": "Cup and fruit behind jars",
    "wrong": [],
-   "small": [
-    "handle has square corners"
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "rope inside jar rim",
+   "shows": "Open jar and long leaves",
    "wrong": [],
-   "small": [
-    "rim is paper thin"
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "A1",
-   "shows": "cloth on hanging bar",
+   "shows": "Cloth support and tendrils",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A2",
-   "shows": "leaves around curved wood",
+   "shows": "Curled shoot among flowers",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A3",
-   "shows": "bare twig under canopy",
-   "wrong": [
-    "clumps of leaves hang in the sky beyond branch tips"
-   ],
+   "shows": "Tree above ferns",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A4",
-   "shows": "palm crown",
+   "shows": "Palm fronds",
    "wrong": [],
-   "small": [
-    "flat blades"
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "B1",
-   "shows": "torn cloth by arch",
+   "shows": "Ripped cloth at arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B2",
-   "shows": "trailing greenery on stone",
+   "shows": "Trailing shoots on dark blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "flowers against wood",
+   "shows": "Pink blossoms on twisted trunk",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "ferns and blossoms",
+   "shows": "Flowering tree beyond wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C1",
-   "shows": "two jars over roots",
+   "shows": "Jars on floor by roots",
    "wrong": [],
-   "small": [
-    "rear jar appears balanced on uneven roots"
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "C2",
-   "shows": "covered basket and stool",
+   "shows": "Lidded basket and stool",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "trunk and stool",
+   "shows": "Stool beside spreading root",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "bent wood and leaf clusters",
+   "shows": "Vine over wall cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A1",
-   "shows": "vine over metal curve",
+   "shows": "Thin vines against frieze",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A2",
-   "shows": "studs and mast tip",
+   "shows": "Studs on arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A3",
-   "shows": "fan relief over metal arc",
+   "shows": "Pattern band over mast",
    "wrong": [],
-   "small": []
+   "small": [
+    "The dark ornament above the studs goes soft up close."
+   ]
   },
   {
    "render": 9,
    "square": "A4",
-   "shows": "vines by column",
+   "shows": "Creepers near pillar",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B1",
-   "shows": "prow and cable",
+   "shows": "Studded arch foot and scroll",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B2",
-   "shows": "left sail and hull",
+   "shows": "Small sail and riveted hull",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B3",
-   "shows": "right sail and scroll",
+   "shows": "Rigging and raised prow",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B4",
-   "shows": "stern and pier",
+   "shows": "Wave tip and cornice",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C1",
-   "shows": "left block and wave",
+   "shows": "Dark pier and rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C2",
-   "shows": "wave and web carving",
+   "shows": "Wave and engraved web",
    "wrong": [],
-   "small": [
-    "angular bends in wave"
-   ]
+   "small": []
   },
   {
    "render": 9,
    "square": "C3",
-   "shows": "web arch and waves",
+   "shows": "Arch above green door",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C4",
-   "shows": "pier and fan ornament",
+   "shows": "Fan carving on pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A1",
-   "shows": "arch and root",
+   "shows": "Gap beside arch rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A2",
-   "shows": "flame and wall",
+   "shows": "Flame and finials",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A3",
-   "shows": "lit recess",
+   "shows": "Arch and firelit wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A4",
-   "shows": "frayed patterned fabric",
+   "shows": "Torn and dangling weave",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B1",
-   "shows": "arch trim and fruit",
+   "shows": "Side reveal and pale offerings",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B2",
-   "shows": "cut fruit by fire bowl",
+   "shows": "Metal ribs over cracked foot",
    "wrong": [],
-   "small": [
-    "pale halves have identical angular outlines"
-   ]
+   "small": []
   },
   {
    "render": 10,
    "square": "B3",
-   "shows": "fruit and sprigs",
+   "shows": "Fruit beside sloping jamb",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B4",
-   "shows": "fringe over plant",
+   "shows": "Buds beside jar",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C1",
-   "shows": "bound stems on ledge",
-   "wrong": [
-    "rigid tie projects straight down through shelf past bundle"
-   ],
+   "shows": "Sprig over ledge",
+   "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C2",
-   "shows": "fruit and greenery",
-   "wrong": [
-    "bright moss forms a rectangular plug through molding"
-   ],
-   "small": []
+   "shows": "Bowl and fruit above leaves",
+   "wrong": [],
+   "small": [
+    "Several broad leaves show streaked undersides"
+   ]
   },
   {
    "render": 10,
    "square": "C3",
-   "shows": "cup over plants",
-   "wrong": [
-    "second green plug sticks straight out of stone"
-   ],
+   "shows": "Cup and shell above plinth",
+   "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C4",
-   "shows": "jar mouth",
+   "shows": "Jar at altar corner",
    "wrong": [],
-   "small": [
-    "razor thin lip"
-   ]
+   "small": []
   },
   {
    "render": 11,
    "square": "A1",
-   "shows": "ring and door edging",
+   "shows": "Ring and web surround",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "A2",
-   "shows": "broken pier above grey slope",
+   "shows": "Debris under broken blocks",
    "wrong": [],
-   "small": [
-    "black gap under large block"
-   ]
+   "small": []
   },
   {
    "render": 11,
    "square": "A3",
-   "shows": "flame behind rubble",
+   "shows": "Fire behind broken wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "A4",
-   "shows": "cloth and shelf",
+   "shows": "Cloth tails and arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "B1",
-   "shows": "lower door and frame",
+   "shows": "Lower door straps",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "B2",
-   "shows": "mounded rubble",
-   "wrong": [
-    "grey material forms thin jagged upright fins between rocks"
-   ],
-   "small": []
+   "shows": "Shaded ash bank",
+   "wrong": [],
+   "small": [
+    "Small chips here have sharp triangular profiles"
+   ]
   },
   {
    "render": 11,
    "square": "B3",
-   "shows": "stone above dirt",
-   "wrong": [
-    "broad vertical sheet of stretched grey texture under slab"
-   ],
-   "small": []
+   "shows": "Jagged projecting block over scree",
+   "wrong": [],
+   "small": [
+    "A long overhang makes the contact with the slab behind hard to read from below"
+   ]
   },
   {
    "render": 11,
    "square": "B4",
-   "shows": "jar beside carved shelf",
+   "shows": "Jar flanking carved front",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "C1",
-   "shows": "stone paving and chips",
+   "shows": "Cracked paving with leaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "C2",
-   "shows": "slab beside paving",
-   "wrong": [
-    "vertical grey skirt drops straight down under stone"
-   ],
+   "shows": "Half buried slab",
+   "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "C3",
-   "shows": "scattered fragments",
+   "shows": "Chips scattered across ash",
    "wrong": [],
-   "small": [
-    "many sharp pyramids"
-   ]
+   "small": []
   },
   {
    "render": 11,
    "square": "C4",
-   "shows": "rock edge and roots",
+   "shows": "Broken stone and nearby roots",
    "wrong": [],
    "small": []
   }
- ]
+ ],
+ "enough": "Gate and shrine, dome, upper fissure, both flanks, twisted roots, ship and offerings and the foot of the ash fall each appear close up."
 }

@@ -542,11 +542,11 @@ def wrap(width=.84, length=.55):
     u,v=np.meshgrid(np.linspace(0,1,45),np.linspace(0,1,19))
     ripple=np.sin(27*u+4*v+.92*np.sin(12*v-7*u))
     roll=np.sin(math.pi*v)**.75
-    z=.006+roll*(.095+.071*ripple+.033*np.cos(41*u-14*v))
+    z=.006+roll*(.042+.021*ripple+.013*np.cos(41*u-14*v))
     x=-.394-.26*v+.034*roll*np.cos(13*v+17*u)
     y=(u-.5)*(.52+.19*v)+.032*roll*np.sin(24*u+3*v)
     fabric=np.stack((x,y,z),2)
-    uv=np.stack((.027+u*.44,DYES.v("red",.15+v*.74)),2)
+    uv=np.stack((.027+u*.44,DYES.v("red",.15+v*.36)),2)
     m.grid(CLOTH,fabric,uv,(.57+.19*ripple)[...,None]*[1.,.81,.86])
     for hem in (fabric[:,0],fabric[:,-1],fabric[-1]):
         tube(m,METAL,hem,.003,4,.82)
@@ -556,9 +556,9 @@ def wrap(width=.84, length=.55):
     fold=np.sin(16*u+2*np.sin(6*t+u))
     x=.18+.184*u+.11*t+.017*np.cos(t*9+u*2)
     y=-.248-.375*t+.028*np.sin(16*u+5*t)
-    z=.008+np.sin(t*np.pi)**.7*(.108+.091*fold+.023*np.cos(t*19+u))
+    z=.008+np.sin(t*np.pi)**.7*(.036+.022*fold+.007*np.cos(t*19+u))
     tail=np.stack((x,y,z),2)
-    uv=np.stack((.12+t*.45,DYES.v("red",.07+u*.7)),2)
+    uv=np.stack((.12+t*.45,DYES.v("red",.12+u*.39)),2)
     m.grid(CLOTH,tail,uv,(.74+.24*fold)[...,None]*[.97,.73,.78])
     for hem in (tail[0],tail[-1],tail[:,-1]):
         tube(m,METAL,hem,.003,4,.93)

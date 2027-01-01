@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 15:47 UTC
+## Current sitting, 01 January 2027 at 16:32 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1044 files of the earlier c8920e26 snapshot at export 58f8c00f. Main is merged through f5206846. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1044 files of the earlier b9111e81 snapshot at export 2fd68d25. Main is merged through 487810a3. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -13,9 +13,9 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | FirstTomb | 95 | 95.08 | 12 | equal | Passed the study comparison. |
 | SecondTomb | 96 | 95.67 | 12 | equal | Passed the study comparison. |
 | BarredHall | 96 | 95.67 | 12 | equal | Passed the study comparison. |
-| ash-street | 96 | 96.08 | 12 | equal | Passed the study comparison. |
-| AshWalk | 95 | 95.82 | 11 | equal | Passed the study comparison. |
-| Founders | 95 | 95.50 | 12 | equal | Passed the study comparison. |
+| ash-street | 95 | 95.75 | 12 | equal | Passed the study comparison. |
+| AshWalk | 95 | 96.64 | 11 | equal | Passed the study comparison. |
+| Founders | 96 | 95.92 | 12 | equal | Passed the study comparison. |
 | netch-farm | 95 | 95.82 | 11 | equal | Passed the study comparison. |
 | FarmHouse | 95 | 96.25 | 12 | equal | Passed the study comparison. |
 | CalfShed | 95 | 95.82 | 11 | equal | Passed the study comparison. |
@@ -26,13 +26,11 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 ### Player layout check
 
-- AshWalk: shut off at (1.6, 22.2, -0.0): 4.9 m2 of floor about (3.1, 22.3, -0.0) cannot be reached: ARGVsStreetTomb8 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
-- AshWalk: floats at (-5.3, 11.1, 1.4): 2 parts of ARGVsBankShade touch nothing, the largest 1.01 m long and 0.08 m from anything. Cure: hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall
 - CuringHouse: shut off at (-3.5, 1.0, -0.0): 6.8 m2 of floor about (1.2, 0.8, 0.9) cannot be reached: tied sack (lime) leaves a way 0.5 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
 
 ### Blind inspection findings by space
 
-AshWalk 14, BarredHall 0, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0, FirstTomb 0, Founders 11, HarnessHall 0, HighHome 0, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 0, netch-farm 33, sea-tombs 0, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
+AshWalk 0, BarredHall 0, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0, FirstTomb 0, Founders 0, HarnessHall 0, HighHome 0, SecondTomb 0, StoneBarn 5, ash-street 0, high-doors 0, netch-farm 33, sea-tombs 0, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
 
 ### Continue here
 
@@ -118,13 +116,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 15:47 UTC
+## Checkpoint on 01 January 2027 at 16:32 UTC
 
-Sea Tombs passed both readings across all four spaces. Mapped the complete wet basalt faces and their returns to the shore sheet, preserving collision and removing grey triangles. The added test checks contact, material and texture area. Close examination showed roots starting on bare stair blocks, a gap between arch and central rib, bronze handles ending in air and bare cuts across the seat and altar. Brought the roots to the raking trim, seated the arch on a stepped capital, returned the grips to their own uprights and carried the mouldings round the corners. Rebuilt the trial with its mesh cache cleared after finding the earlier import still active. All 30 views passed. Outside 96 whole and 96.64 detail, First Tomb 95 and 95.1, Second Tomb and Barred Hall both 96 and 95.7. Nine spaces have now passed both gates. Ash Street next, with two remaining player findings there and one at the farm.
+Ash Street passed. The east passage by the last grave needed a wider turn, so moved that burial toward the wall and reset the oil jar after its measured body touched the plinth. Rooted the loose sprays in the reveal and bent the leaves over the joint. Softened the silk beneath the robbers’ cases and varied the shelf gifts. Recessed the moss into the offering ledge. Reverted the heavier growth there after the ledge exceeded both its .82 m surface and 6,000 triangle limits. Traced a dark wedge at the foot of the split to a single ash triangle spanning 1.3 m. Dividing each skirt into short lengths following the bank removed it. All 24 individual views passed. Ash Street scored 95 whole and 95.75 detail, Ash Walk 95 and 96.6, Founders 96 and 95.9. The handover ran during the final comparison, so repeated studied after the verdict. Only the five Netch Farm spaces remain. The last layout finding is the sack of lime.
 
-17 of 17 last study readings reached 95 on both measures. All 130 tests passed. The point walks returned zero faults with the nonfinite subtraction warning in walked.py. The new player layout check reports 3 findings. The latest blind inspections cover 17 of 17 spaces. 63 of 63 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
+17 of 17 last study readings reached 95 on both measures. All 130 tests passed. The point walks returned zero faults with the nonfinite subtraction warning in walked.py. The new player layout check reports 1 findings. The latest blind inspections cover 17 of 17 spaces. 87 of 87 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
 
-There are 870 models, 136 far models and 38 textures. The heaviest block contains 400,961 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,961 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 870 models, 136 far models and 38 textures. The heaviest block contains 400,959 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,959 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

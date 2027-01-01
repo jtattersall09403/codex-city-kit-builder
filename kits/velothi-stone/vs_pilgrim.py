@@ -211,11 +211,13 @@ def lip(seed=47):
         # Each hummock at the edge rolls around the damaged corner.
         t,u=np.meshgrid(np.linspace(0,math.pi,10),np.linspace(-1.,1.,14))
         width=rng.uniform(.093,.203)
-        depth=rng.uniform(.035,.11,t.shape)*np.sin(t)*(1-u*u)**.51
-        p=np.stack([x+u*width,-.613-depth-.066*np.sin(t),
-                    .692+.076*np.cos(t)+.13*depth],2)
+        depth=rng.uniform(.027,.079,t.shape)*np.sin(t)*(1-u*u)**.71
+        # Narrow the tuft into the wet joint at its crown and shoulders.
+        taper=np.sin(t)**.62*(1-u*u)**.58
+        p=np.stack([x+u*width*(.92+.083*np.cos(7*t+j)),-.593-depth-.092*taper,
+                    .692+.074*np.cos(t)*(1-.54*u*u)+.021*np.sin(7*u+j)+.23*depth],2)
         uv=np.stack([u*.32,.56+t*.1],2)
-        m.grid(BRINE,p,uv,rng.uniform(.64,1.19,t.shape)[...,None]*[.31,.89,.18])
+        m.grid(BRINE,p,uv,rng.uniform(.43,1.11,t.shape)[...,None]*[.35,.69,.22])
         for k in range(3):
             t=np.linspace(0,1,9)
             fall=rng.uniform(.17,.43)

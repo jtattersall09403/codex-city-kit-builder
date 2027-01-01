@@ -236,7 +236,7 @@ def street():
     for i,(y,h,w,d) in enumerate(((9.68,1.95,.42,.7),(10.31,2.42,.57,.47),(11.24,2.12,.45,.92))):
         r.put("RootMoss"+str(i),lambda i=i,w=w,d=d:G.seam(w,d,235+i),-4.19,y,P/2,h)
     for j,(side,along) in enumerate([(-1,1.5),(1,1.5),(-1,4.5),(1,4.5),(1,10.5)]):
-        r.put("MoundMoss"+str(j),lambda j=j:G.fringe(1.13+.105*j,.42+.112*j,87+j),
+        r.put("MoundMoss"+str(j),lambda j=j:G.fringe(1.13+.105*j,.42+.112*j,87+j,wind=True),
               side*4.41,along,-side*P/2,2.89)
     r.day("breach",-3.92,10.5,1.9,reach=4.6,strength=.93,colour=(.50,1.,.63))
     for i,(x,y,drop) in enumerate([(-1.31,2.66,2.1),(1.82,4.7,1.7),(-.49,6.45,2.4),(-2.17,8,1.6),
@@ -247,7 +247,7 @@ def street():
     for i,(sign,y,h,angle) in enumerate([(-1,5,1.35,0),(1,4.7,1.46,0),(1,8.6,1.13,0),
                                          (-1,13.92,.34,.12),(1,13.43,.48,-.14),(-1,17.38,.02,-.2),
                                          (1,17.2,.03,.29),(-1,20.86,0,.17),(1,20.68,0,-.18)]):
-        x=sign*2.58
+        x=sign*(3.15 if i==8 else 2.58)
         grave=lambda i=i,angle=angle,sign=sign:bank.burial(angle,i,sign)
         if i>=3:
             grave=V.tide(grave,h-r.water,seed=i,inland=True)
@@ -280,7 +280,7 @@ def street():
     r.top("sift",2.35,3.055,1.232,0.,(.76,.37,.41),"coin|coin|gem ruby|beaker|shell","household",
           "shells and small coin caught in the bottom of the basket","the tomb robbers","full")
     r.hold("pick","Skyrim.esm:0E3C16",-2.01,2.41,1.272,why="to lever up the lids")
-    for i,(side,v) in enumerate([(-1,15.76),(1,14.86),(-1,18.46),(1,19.05),(-1,22.6),(1,22.58)]):
+    for i,(side,v) in enumerate([(-1,15.76),(1,14.86),(-1,18.46),(1,18.84),(-1,22.6),(1,22.58)]):
         r.stand("jar"+str(i),"tall jar" if i%3 else "woven urn",side*(3.82-.09*(i%3)),v,.32*i,why="burial oil sealed against the flood")
     for i,side in enumerate([-1,1]):
         r.stand(f"urn{i}","dunmer urn",side*5.,19.08,side*P/2,why="an older burial",z=1.46)

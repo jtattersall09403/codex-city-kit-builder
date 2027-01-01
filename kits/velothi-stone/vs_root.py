@@ -298,10 +298,10 @@ def wedges(seed=9):
     for (x,y,z,r),reach,drop in zip(_JAMB[2:7],(.84,.51,.88,.61,.68),
                                     (.49,.42,.56,.37,.59)):
         step=reach*rng.uniform(.91,1.08)
-        _fragment(m,(x-.58,y+step*.61,z-drop), (1.31,.37,.19),R,
+        _fragment(m,(x-.61,y+step*.61,z-drop-.068), (1.31,.37,.19),R,
               yaw=R.uniform(-.16,.17),tilt=R.uniform(-.1,.11))
         path=np.array([[x,y,z,r*.57],[x+.068,y+.28*step,z-.14,r*.46],
-                       [x+.096,y+.69*step,z-drop+.13,.038],
+                       [x+.158,y+.69*step,z-drop+.179,.038],
                        [x+.14,y+step,z-drop-.04,.024],
                        [x-.21,y+step*1.13,z-drop-.14,.013],
                        [x-1.13,y+step*1.18,z-drop-.29,.004]])
@@ -314,9 +314,9 @@ def wedges(seed=9):
     for x,y,z,side in ((5.37,.08,4.74,-1),(5.95,.36,4.27,1),(6.43,-.84,3.79,-1)):
         d=side*rng.uniform(.69,1.12)
         b=np.array([x+.17,y+.53*d,z-.29])
-        _fragment(m,b-[.385,0,.145],(.96,.41,.25),R,
+        _fragment(m,b-[.456,0,.251],(.96,.41,.25),R,
               yaw=.22*side,tilt=R.uniform(-.16,.16))
-        p=b+[.12,.28*d,-.101]
+        p=b+[.21,.28*d,-.093]
         _limb(m,rng,[[x,y,z,.068],[*b,.052],[*p,.033],
                      [*(p+[.014,.112*side,-.29]),.018],
                      [*(p+[-.714,.06*side,-.46]),.003]],6,3,exposed=True)

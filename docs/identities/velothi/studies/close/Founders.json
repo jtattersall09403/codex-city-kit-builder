@@ -2,22 +2,22 @@
  "leave": "Keep the vault closed except for the return to the wet landing. The robbers deliberately shut both cases on their loot. Chests, urns, dishes and helmet use measured held previews. Their position and number count, the preview geometry does not.",
  "study_sha": "1eeabf4bf3dde949acb6ba03d3bbf3f8ed4c98f77b4f095fdcb44721db0e30b7",
  "renders": [
-  "Founders-pass96-1.jpg",
-  "Founders-pass96-2.jpg",
-  "Founders-pass96-3.jpg",
-  "Founders-pass96-4.jpg",
-  "Founders-pass96-5.jpg"
+  "yard245ash-street-1.jpg",
+  "yard245ash-street-2.jpg",
+  "yard245ash-street-3.jpg",
+  "yard245ash-street-4.jpg",
+  "yard245ash-street-5.jpg"
  ],
  "renders_sha": [
-  "c2f884c1ddf878a7ab135c279cb4411327d617ce76b782c072c61aa50c505a54",
-  "3b3ccadd49287f50fcc10d334384989af91831055776027c3c8ed63e8d23eca5",
-  "3bded5f4679316f0dc29cde91be475bfcff508e4ea8e9d0aab3aa615ce0ccb33",
-  "a14a8f5c3bca38f9f72048dbe01cdd02e755b261697c1f9dba25a8bad0130890",
-  "53e59d933069257d3db4d54bf1076b860a4c8c9b3a7de50796079617c6d481c4"
+  "e242b904c0222e3bf659159adb2e22e569041b23c5870ad66fb30a154fd3b935",
+  "6c63801fac530298fa4a7af5f1e255a1aa98150e0a8562f96936e61036abb74a",
+  "edc862079c1b523d6ebf583764e6f72f780af33f366a86ab1a6e3a6987c6f8c3",
+  "42d51f94e6b3841993e69b7dcf149c04a84321c898ee42769dcc08db30ed4876",
+  "0086c7be90df5d2bb292e784a7535b72c5d8e7471e6460de9e2fea58c7aa7dad"
  ],
  "whole": {
-  "score": 95,
-  "says": "The layered arches and fan ribs, graduated memorials, stocked bays and worked altar ring carry comparable depth and fullness. Wear is finer in the study on the cloth and the outer paving."
+  "score": 96,
+  "says": "Fluted vault ribs, shell capitals, packed recesses, inlaid pavement and branching memorial tablets sustain the detail across the room. The study has finer wear at cloth folds and stone edges."
  },
  "squares": [
   {
@@ -30,9 +30,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Stepped arch trim meets a fan capital under a triple bronze wave.",
-   "says": "More moulding depth here compensates for the study’s finer freckling along the arch.",
-   "score": 97
+   "there": "Stepped arch and shell capital under a bronze wave band",
+   "says": "The layered stone cuts and projecting fan balance smoother edges on the band.",
+   "score": 96
   },
   {
    "square": "A2",
@@ -44,9 +44,9 @@
     3.65
    ],
    "render": 1,
-   "there": "Fluted rib segments rise between rows of incised fans and irregular block joints.",
-   "says": "Our cross bands and layered rib profiles add detail to an equally substantial vault.",
-   "score": 100
+   "there": "Fluted ribs span coursed blocks crossed by carved rings",
+   "says": "The rings and collars give the dome extra depth and varied carving.",
+   "score": 97
   },
   {
    "square": "A3",
@@ -58,9 +58,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Linked suspension and pointed open metal rays around a caged red core.",
-   "says": "The twisting cage and nested points rival the fine scrolls of the study panes.",
-   "score": 98
+   "there": "A chained star with open triangular tracery and red core",
+   "says": "The nested metal rays and circular lattice match the richness of the pane scrolls.",
+   "score": 99
   },
   {
    "square": "A4",
@@ -72,9 +72,9 @@
     4
    ],
    "render": 1,
-   "there": "Bronze arcs edged with stone rails turn above a layered archivolt and spreading capital.",
-   "says": "Ours has richer profiles and comparable joint work, with slightly smoother exposed edges.",
-   "score": 96
+   "there": "Recessed arch mouldings and fan capital meet a gilded band",
+   "says": "Crisp projecting layers compensate for the repeated patina spots.",
+   "score": 95
   },
   {
    "square": "B1",
@@ -86,8 +86,8 @@
     7
    ],
    "render": 2,
-   "there": "Oval return door with web engraving, radial straps, studs and ring pull.",
-   "says": "The closed return carries dense fine engraving and hardware with less edge erosion. The onward gallery is excluded by design.",
+   "there": "Pointed portal with incised webs, riveted straps and ring pull",
+   "says": "The return is richly worked through the reveal and hardware. The closed vault is intentional.",
    "score": 97
   },
   {
@@ -100,9 +100,9 @@
     9.5
    ],
    "render": 5,
-   "there": "Paired upper urns and four lower vessels on a lined shelf with stepped brackets and small offerings.",
-   "says": "Our shelf supports and offerings supply similar detail. The study packs its urns more tightly.",
-   "score": 95
+   "there": "Deep bay with corbelled inscribed shelf and two tiers of funerary vessels",
+   "says": "The bracket arches and grouped offerings give comparable depth and fullness.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -114,9 +114,9 @@
     6.6
    ],
    "render": 1,
-   "there": "Frayed folded hanging between cage lamps over seven graduated fan and stem tablets.",
-   "says": "The tablet relief and cloth folds are deeper here. The study has more subtle surface wear.",
-   "score": 96
+   "there": "Seven framed leaf reliefs below torn folds between cage lamps",
+   "says": "Raised ribs and fan terminals give the tablets more relief, with less fading on the banner.",
+   "score": 97
   },
   {
    "square": "B4",
@@ -128,8 +128,8 @@
     6.55
    ],
    "render": 2,
-   "there": "Two deep moulded bays with two levels of mixed groups, lined shelves and a carved pier.",
-   "says": "More worked supports and varied small offerings here balance slightly sparser upper groups.",
+   "there": "Two bays with varied vessel groupings divided by bundled shafts",
+   "says": "Full shelves and multiple carved bands on the pier hold up against the denser urn rows.",
    "score": 96
   },
   {
@@ -142,8 +142,8 @@
     9.6
    ],
    "render": 3,
-   "there": "Two closed cases flank a gathered textile with a helmet and scattered loot.",
-   "says": "The study cloth pools in soft overlapping folds. Ours forms sharp ridges and flat pointed flaps. Case closure and preview shapes excluded.",
+   "there": "Two shut cases flank a flat torn textile and a trail of loot",
+   "says": "The spill is full but the textile lies stiff and flat beside the cases. The study has fabric bunched into overlapping creases.",
    "score": 91
   },
   {
@@ -156,9 +156,9 @@
     10
    ],
    "render": 2,
-   "there": "Cut slab with large edge losses above inset metal arches, coins and bundled stalks.",
-   "says": "Our slab has more physical edge breaks and comparable offerings, though the study has finer abrasion across the lip.",
-   "score": 96
+   "there": "Chipped slab above banded bronze arcs and a patterned floor ring",
+   "says": "The deep panel work holds up. Large angular bites in the slab lack the fine pitting and worn facets along the study edge.",
+   "score": 94
   },
   {
    "square": "C3",
@@ -170,9 +170,9 @@
     10
    ],
    "render": 4,
-   "there": "Pinned, gathered runner with holes and twisted fringe under tied scrolls.",
-   "says": "Deep folds and distinct cords here, but the broad unweathered motif lacks the study’s rubbed weave and worn borders.",
-   "score": 94
+   "there": "Pinned pleats with torn hems and twisted tassels below paired rolls",
+   "says": "Modeled gathers, stitches and cords offset the smoother yarn surface and limited abrasion.",
+   "score": 95
   },
   {
    "square": "C4",
@@ -184,10 +184,10 @@
     9.8
    ],
    "render": 1,
-   "there": "Narrow coursed plinth around large paving slabs and a layered ring of fan inlay.",
-   "says": "Our ring is richer, but the paving lacks the study’s irregular edge chipping and rubbed seams and the base courses look smooth.",
-   "score": 90
+   "there": "Stepped plinths around jointed paving with concentric engraved bands",
+   "says": "The inlay and broken outer border give the pavement more detail alongside the layered bases.",
+   "score": 98
   }
  ],
- "whole_sha": "5651cb0d295c2bd474fb4e091e148fe1ba2dc668a80627f9e373aa2c3b9144cb"
+ "whole_sha": "39f2a3137bb7012c01ad9e5b05a0572fa46e8ce62a040cd3ae50b7618ca00daf"
 }
