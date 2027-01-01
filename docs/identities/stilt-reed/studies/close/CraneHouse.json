@@ -8,14 +8,14 @@
   "CraneHouse-room-gear.jpg"
  ],
  "renders_sha": [
-  "392f49e53b402ea8a021ea1e3da3ae6f53941ebda8f1c7328b2abe23c6efbca1",
-  "0b0015c109e403a2f7f1de892890ccb0f995d5616de8dd66f3c21e9fd215f6e5",
-  "155fc8cd8dc6acf9abbaf1421a94aaa98e7aa29cca34740ee62bc07bdd7b06a8",
-  "d29223a5a02a847005a68e0d5084e1ea4d668dc1ad4f89accdc075d0527c12eb"
+  "02d06633559e0456f7661deae45488ca96e543d7417be3334319aafccd64ed9e",
+  "e2bf5168d994ff91d7aaa4be213121be7151184ac1b29d7dfa3718bfdbbc6b52",
+  "f56b960d287c569439cd1fca99ca75a8491c8e1a693951380af173aea33ecc0a",
+  "a9b39de5ff2e5e5c10211d81e37fda4f49603e2bfa3782577d11e0215d1f073b"
  ],
  "whole": {
   "score": 95,
-  "says": "The carved window, working pulley, bound tools, woven panels and layered rope storage give the crane room comparable craft and fullness while leaving the cargo path clear. The hatch fittings and net header are plainer, and the timber has less local wear. Held goods and furniture were judged only for placement."
+  "says": "The carved fan, pleated curtain, blind hardware and chain assembly give this room comparable depth and workmanship. The hatch rim has fewer fittings, the net roll is smooth and the boards show less varied wear. Goods and furniture leave clear access to the hoist."
  },
  "squares": [
   {
@@ -28,8 +28,8 @@
     4.2
    ],
    "render": 2,
-   "there": "Pinned knee and broad header above a rolled shade and five tied tools.",
-   "says": "Individual knots and tool finishes add depth. The reed edge is more regular and the header less weathered.",
+   "there": "Pegged brace over tied blind and tool rail.",
+   "says": "Distinct cord wraps, iron blades and reed slats approach the richness of the eaves. The shade edge is more regular.",
    "score": 96
   },
   {
@@ -42,9 +42,9 @@
     5.3
    ],
    "render": 1,
-   "there": "Raised fan and nested waves over a curtained recess.",
-   "says": "Grain follows the relief and the rings and pull weight add depth comparable to the worn paint and shutter frames.",
-   "score": 98
+   "there": "Carved fan and waves above a recessed window.",
+   "says": "Relief, directional grain and patterned drape match the depth of the shutter bays. Paint has a little less abrasion.",
+   "score": 99
   },
   {
    "square": "A3",
@@ -56,9 +56,9 @@
     5.8
    ],
    "render": 3,
-   "there": "Partly raised slats behind a gathered curtain with corded hem.",
-   "says": "Folded patterned fabric and individually suspended slats carry similar detail, with small breaks in the lower trim.",
-   "score": 97
+   "there": "Weighted cord, blind and pleated curtain with rings and piping.",
+   "says": "Separate hardware and fine trim carry the same detail as the woven edges outside.",
+   "score": 99
   },
   {
    "square": "A4",
@@ -70,9 +70,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Strapped beam with a lashed knee and iron pulley carrying linked chain.",
-   "says": "The ironwork and pivot are as detailed as the wheel and rope. Crosswise grain seams show in the beam.",
-   "score": 97
+   "there": "Chain passes over a strapped wheel above a bound knee.",
+   "says": "Links, fasteners and the wheel housing give similar mechanical depth. The pin ends are simpler.",
+   "score": 98
   },
   {
    "square": "B1",
@@ -84,8 +84,8 @@
     5.4
    ],
    "render": 4,
-   "there": "Slatted window, tool rack, hanging lamp, curled chart and goods on the counter.",
-   "says": "Layered gear fills the work area convincingly. The wall has less variation in wear. Counter proxies counted for placement alone.",
+   "there": "Hanging lamp, curling chart, blind and tool row over the counter.",
+   "says": "Comparable layering around the work opening, with less surface variation in the boards. Goods fit the counter.",
    "score": 96
   },
   {
@@ -98,9 +98,9 @@
     10
    ],
    "render": 4,
-   "there": "Cargo passage through a framed deck with a fringed runner and hoist.",
-   "says": "The strap plates and edges here have less relief and fewer signs of wear than the stair joints and bound rail.",
-   "score": 91
+   "there": "Hook over the cargo shaft with timber edging beside a fringed mat.",
+   "says": "The study has more joinery and differentiated edges around its opening. The inner rim here has long plain stretches.",
+   "score": 90
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     3.6
    ],
    "render": 4,
-   "there": "Pinned brace, beam wraps, chain and suspended cage lantern.",
-   "says": "Deep cage and separate suspension links equal the exterior hanging hardware. The interior bindings have fewer loose tails.",
-   "score": 98
+   "there": "Caged lantern under a lashed and pegged knee.",
+   "says": "Chain and layered cage compare well to the lamp and tied post. Brace ends have less wear.",
+   "score": 97
   },
   {
    "square": "B4",
@@ -126,8 +126,8 @@
     6.9
    ],
    "render": 3,
-   "there": "Four hanks over a framed net under a pegged knee.",
-   "says": "Twisted lines and crossed mesh have depth. The top roll is softer and the loops more uniform than the exterior gear.",
+   "there": "Spare coils hanging on a peg rail in front of a knotted mesh.",
+   "says": "Strands and overlapping loops have good depth. The pale upper roll has less texture than the study bindings.",
    "score": 94
   },
   {
@@ -135,8 +135,8 @@
    "shows": "Wet tree feet, pads and flowers.",
    "ours": null,
    "render": 1,
-   "there": "No lake surface in this room.",
-   "says": "Water and landscape excluded.",
+   "there": "No lakeshore indoors.",
+   "says": "Landscape and water are excluded.",
    "score": null
   },
   {
@@ -149,17 +149,17 @@
     10
    ],
    "render": 1,
-   "there": "Landing for loads with tied supports beneath the lip, hook, rug and stowed gear.",
-   "says": "The exposed joints, lashings and fringe give comparable edge detail. Less scuffing along the lip.",
-   "score": 95
+   "there": "Plank landing with coil, chest and bound corners around hoist.",
+   "says": "The landing reads clearly and the cargo is accessible. Edges have fewer varied fasteners and less scuffing than the dock.",
+   "score": 93
   },
   {
    "square": "C3",
    "shows": "Curved moored skiff, rope and low tie posts at water level.",
    "ours": null,
    "render": 1,
-   "there": "No outdoor mooring inside.",
-   "says": "The open lake mooring lies outside the interior comparison of working gear and furnishings.",
+   "there": "No mooring indoors.",
+   "says": "Exterior boats and open water lie outside the room study.",
    "score": null
   },
   {
@@ -167,10 +167,10 @@
    "shows": "Roots, reflections and floating pads.",
    "ours": null,
    "render": 1,
-   "there": "No exterior roots or lake plants.",
-   "says": "Water and landscape excluded.",
+   "there": "No waterline indoors.",
+   "says": "Landscape and water are excluded.",
    "score": null
   }
  ],
- "whole_sha": "bc58a158fbd5f0adf7f64fbd15f85b1856443758cd10bbdf47d04a95c0f46218"
+ "whole_sha": "0e8d1c5ee115fa4c3bedd9b4151eace10469aec46ee22ac596c1683a4d59420c"
 }

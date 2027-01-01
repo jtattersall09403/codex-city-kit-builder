@@ -1,5 +1,5 @@
 {
- "leave": "Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only.",
+ "leave": "The distant jungle, water surface and boat carrying the eye. Vary the matching shop fronts and connect the stair to the tavern. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only.",
  "study_sha": "197e6859fd803894e30ad46b6ff6e31f15b41283bf5d7fb7c9df00b523b2ddfb",
  "renders": [
   "InkHouse.jpg",
@@ -10,16 +10,16 @@
   "InkHouse-room-desk.jpg"
  ],
  "renders_sha": [
-  "a4f0ba5a577f3a4b9345cc32b4417ac03e166752934a33118a4550b2a86481ef",
-  "689afefd3bba17a23510446988ef7b86ae4c9eab75675535fb238abe3972a506",
-  "84aff84b47e5e178035fb6caae9344ebd55dae847bdbc25636b247d7a46483f2",
-  "983b9ec7cd5d15c12bc37b2cd3a68ce35b88ac5676844c81e6859c0a03da0a8f",
-  "8875640ba7cf42716637f84ef0c1f5970988946f0759c622b6ab170c3376b886",
-  "588a271613781d5551eb2ee2c933d25b7233a438dc7d64d3b7507df1d7fa8dee"
+  "70acb4fe521214141a23ce82d11272fa1759dafdf3b0f52a2b9312bd2c965507",
+  "06f7c330290d3091a580e5da9dd1ac0d84563db6b20d5fa69f4b57e837f60d7d",
+  "6cf05b3a8e551fd33cf90460a4767a17c8ca212658926d7c4d4aaa174aceb0d8",
+  "0d08690ed02ef2a7f2a113ec7e8352df00e0940122bea14e8344b205920352c8",
+  "010d485e4e8fdf6e99482711ee302467a4cd8dff2789b2d4448618e2444d3dd5",
+  "7fc4a283082bd9bc4e73fc4f125d6b4c3a3e5c9be8daa742fbf8ec85bfe55d51"
  ],
  "whole": {
   "score": 95,
-  "says": "The chart, hung tools, cage fittings, threaded blinds and occupied loft match the density of the quay. The stair rail and weathering at the base have less relief. Compared indoor and outdoor craft by function, with held items judged for placement."
+  "says": "The shop has comparably intricate joinery, hung equipment, shades and wall decoration. Upstairs, moving from the writing corner to the bed reveals distinct uses of the available space. The stair and damage along the floor are less dimensional."
  },
  "squares": [
   {
@@ -32,8 +32,8 @@
     4
    ],
    "render": 6,
-   "there": "Roof boards, radiating ribs and paired lashed knees.",
-   "says": "Varied board joints, pitched planes and pegs give similar depth. Tile edges are more irregular.",
+   "there": "Radial ribs, lapped boards, tied crossbeam and paired braces",
+   "says": "Layered roof construction compares well, with less variation at board edges.",
    "score": 96
   },
   {
@@ -46,8 +46,8 @@
     6
    ],
    "render": 6,
-   "there": "Threaded blinds, framed openings and patterned pleats on aged plaster.",
-   "says": "Individual slats, drop cords and hanging folds layer the windows as fully as exterior shutters and shades.",
+   "there": "Slatted blinds with thread loops and pleated printed cloth",
+   "says": "Fine separate slats and translucent folds equal the density of the study shutters.",
    "score": 99
   },
   {
@@ -55,28 +55,28 @@
    "shows": "Decorative plaster panels with fine curling motifs and chipped margins between windows",
    "ours": [
     0,
-    1,
-    3,
+    2,
+    3.6,
     7
    ],
    "render": 4,
-   "there": "Pinned chart with a bowed bound edge over worn plaster.",
-   "says": "Comparable wall ornament with finer hatching and intersecting bearings, worn checks, stains and relief at the curl.",
+   "there": "Inked chart tacked over cracked plaster",
+   "says": "The aged border, grid, delicate shoreline and lifted corners carry more detail than the painted bands.",
    "score": 100
   },
   {
    "square": "A4",
    "shows": "Crane rigging, rope wraps and suspended line on timber",
    "ours": [
-    3,
-    3,
-    4.5,
-    6
+    8.5,
+    1.5,
+    10,
+    7
    ],
-   "render": 2,
-   "there": "Coiled lines on pegs beside a bound handrail.",
-   "says": "Several strands and separate ends carry convincing tension. Study has more varied knots and less angular bends.",
-   "score": 93
+   "render": 5,
+   "there": "Weighted cord looped on peg with turns across the middle",
+   "says": "The rope has visible twist but stiffer bends and simpler attachment than the rigging.",
+   "score": 92
   },
   {
    "square": "B1",
@@ -88,9 +88,9 @@
     5
    ],
    "render": 4,
-   "there": "Suspended iron cage by a tied tool bar and stocked shelf.",
-   "says": "The cage links and fasteners and distinct tool heads match the varied shop display. Shelf contents judged for placement.",
-   "score": 99
+   "there": "Shop rack, patterned shelf and chain lamp",
+   "says": "Individual tool hangers and deep cage match the busy shop fittings. Less shelf stock.",
+   "score": 98
   },
   {
    "square": "B2",
@@ -102,9 +102,9 @@
     8
    ],
    "render": 2,
-   "there": "Stair side with housed steps, posts and a slanting handrail.",
-   "says": "The study has richer posts, rail infill and varied ties. Repeated end-grain splits and a spare rail reduce detail here.",
-   "score": 87
+   "there": "Sloping rails, wrapped posts, protruding tread ends",
+   "says": "Bindings and grain are distinct but the rail has fewer joints and less shaped post ends.",
+   "score": 91
   },
   {
    "square": "B3",
@@ -116,9 +116,9 @@
     4
    ],
    "render": 3,
-   "there": "Paired knee braces with dark pins, wrapped ends and roof joists.",
-   "says": "Peg heads, twists and multiple layers of framing are nearly level. The grain has a few abrupt breaks.",
-   "score": 97
+   "there": "Twin diagonal braces with dark pins below a bound beam",
+   "says": "Pinned intersections and strand relief match the quay framing.",
+   "score": 99
   },
   {
    "square": "B4",
@@ -130,9 +130,9 @@
     5
    ],
    "render": 3,
-   "there": "Bound timber above bracketed shelf with chained lamp.",
-   "says": "The shelf braces, suspension plate, individual links and cage ribs sustain the density of the work platform and its fittings.",
-   "score": 99
+   "there": "Chained cage below bolted brace with rope at the joint",
+   "says": "Hook plate, interlocked rings, cage ribs and ties hold up even closer than the quay lamps.",
+   "score": 100
   },
   {
    "square": "C1",
@@ -144,9 +144,9 @@
     10
    ],
    "render": 1,
-   "there": "Stud foot against cracked plaster with exposed brick at board level.",
-   "says": "Dry interior wear has fine cracks, varied staining and layers but less edge relief than the branching support feet.",
-   "score": 94
+   "there": "Stud meeting cracked plaster and exposed brick over planks",
+   "says": "Strong wear gradient with less physical depth than the weathered quay foot.",
+   "score": 92
   },
   {
    "square": "C2",
@@ -158,8 +158,8 @@
     10
    ],
    "render": 1,
-   "there": "Fringed mat on planks beside first treads and post.",
-   "says": "Individually splayed fringes and worn floor grooves read well. Post feet have less variation and fewer bindings.",
+   "there": "Bound newel, steps, floor boards and woven rug edge",
+   "says": "Visible ties, fringe and seams but more uniform wear at tread edges.",
    "score": 94
   },
   {
@@ -172,9 +172,9 @@
     5
    ],
    "render": 4,
-   "there": "Rack of working tools suspended by wound cord from pegs.",
-   "says": "Comparable secured working gear. Multiple different heads, ties and metal finishes offset the smoother rail edges.",
-   "score": 98
+   "there": "Copying tools suspended from wrapped hooks",
+   "says": "Several working profiles with individual bindings give comparable fine detail to fitted boat gear.",
+   "score": 97
   },
   {
    "square": "C4",
@@ -186,10 +186,10 @@
     9
    ],
    "render": 2,
-   "there": "Sloped stair support against crumbling wall base and worn boards.",
-   "says": "Flaked surface and branching cracks give varied wear but the timber edge is more uniform than the study's footings.",
-   "score": 93
+   "there": "Chipped plaster meeting boards below pegged stringer",
+   "says": "Convincing stain and fracture pattern, flatter surface and simpler silhouette than the study bases.",
+   "score": 90
   }
  ],
- "whole_sha": "7253baeb3b43272216c17e4ab4db7e1de29ca8fbaafe454bbf16a342d7de475c"
+ "whole_sha": "97574eb67bc32906607a04ddac2971912ac74717f99a00ed69d1aaa957d22722"
 }

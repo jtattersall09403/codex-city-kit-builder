@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. 22 of 25 have passed, with the lake exterior, ReedHouse and PearlHouse still short.
 
-In hand, SailHouse snapshot 36185cc8 sent. PearlHouse and ReedHouse in lakerooms.py pass placement with a new guard cap, worn tread plates, worked panels and drying rails. Next build the two rooms, check layout and read them against the study.
+In hand, CraneHouse held at 95 and 95.8, SaltHouse reached 96 and 96, InkHouse reached 95 and 95.7. The new outside render shows complete trunk wraps. The next export will include the last two lofts. Next check the current door walk, draw the new lofts and review the six lake views and zooms.
 
 ## For the lead
 
@@ -40,9 +40,9 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Hull house | HullHouse | 96 / 96.25 | line moved off the meal, both zooms passed |
 | Lake taproom | AleHouse | 96 / 96.2 | both angles and zooms passed |
 | Sail loft | SailHouse | 96 / 96.1 | guard and chart clearance passed |
-| Salt shop | SaltHouse | 96 / 95.7 | stair and desk recheck pending |
-| Ink shop | InkHouse | 95 / 95.75 | newel and chart revision pending |
-| Crane house | CraneHouse | 95 / 95.8 | return chain adjustment pending |
+| Salt shop | SaltHouse | 96 / 96 | stair and desk checked |
+| Ink shop | InkHouse | 95 / 95.7 | newel and chart checked |
+| Crane house | CraneHouse | 95 / 95.8 | changed chain checked |
 | Bone post | skull | **97 / 97.0, passed** | none |
 | Skull room | SkullRoom | **97 / 97.2, passed** | none |
 
