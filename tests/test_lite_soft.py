@@ -111,3 +111,9 @@ def test_a_throw_lies_on_its_bed_and_a_corner_hangs():
 
 def test_a_ring_set_in_clay_holds_its_stones_and_costs_little():
     a, _ = made(H.ring, (0, 0, 0), .5, E, W, 'stone', seed=2); b, _ = made(H.ring, (0, 0, 0), .5, E, W, 'stone', seed=2, bed=craft.Stock('clay', dict(all=(0, .25)), 2.)); T = tris(b, 'clay'); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); assert N[:, 2].sum() > 0 and T[..., 2].max() < .16 and len(T) < 400 and 'clay' not in a.parts
+
+
+def test_mud_lies_low_on_its_floor_and_faces_up():
+    from lite import cover
+    from sheets import mire
+    m, _ = made(cover.mire, (1, 2, .1), 1.6, 1., mire.stock('m'), .4, 3); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); assert (N[:, 2] > 0).all() and .1 < T[..., 2].min() and T[..., 2].max() < .125 and len(T) == 162

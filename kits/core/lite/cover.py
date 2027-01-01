@@ -810,3 +810,10 @@ def withy(m, a, b, z0, z1, stock, col=1., seed=0, close=False, both=True, foot=N
             c = c*(1-q)+c*q*np.array([.30, .40, .24])
         for d in (1, -1) if both else (1,):
             m.grid(stock.mat, P+np.array([*o, 0])*.004*d, uv, c, True, flip=d < 0)
+
+
+def mire(m, at, w, d, stock, yaw=0., seed=0, high=.016, col=1., n=9):
+    """Mud trodden over a floor (sheets/mire.py): a low crust w by d that sinks into the boards at its edge and has none of its own. 160 triangles. Lay two or three over each other, turned, and never one
+    alone in the middle of a floor: it comes from a door, a hatch or a bank."""
+    g = np.random.default_rng([abs(int(seed)), 109]); at = np.asarray(at, float); t = np.linspace(-1, 1, n+1); X, Y = np.meshgrid(t, t); far = np.clip(np.hypot(X, Y), 0, 1); p = g.uniform(0, 6.3, 3); H = .004+high*(1-far**2)*(.7+.3*np.sin(3*X+p[0])*np.cos(4*Y+p[1])); c, s = math.cos(yaw), math.sin(yaw); x, y = X*w/2, Y*d/2
+    P = np.stack([at[0]+x*c-y*s, at[1]+x*s+y*c, at[2]+H], -1); U, V = (X*g.choice([-1, 1])+1)/2, (Y*g.choice([-1, 1])+1)/2; row = next(iter(stock.rows)); m.grid(stock.mat, P, np.stack([.004+.992*U, np.asarray(stock.v(row, .004+.992*V))], -1), np.asarray(col, float)*np.ones((n+1, n+1, 3)), True)

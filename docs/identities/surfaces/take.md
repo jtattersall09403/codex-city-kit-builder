@@ -11,6 +11,7 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Beds, blankets, curtains, throws, cushions** | Functions of your own, slabs | `drape.bed`, `curtain`, `over`, `cushion`, in your people's dyes (`col=`, `stripes=`). It is the same sheet as the sacks: one draw |
 | **A throw on a bed** | A blanket laid square | `drape.throw(m, drape.lying(top, yaw, wide), S, (1.05, 1.15), col, turn=.7)`: askew, a corner hanging |
 | **Rope on a thick post** | Turns as thick as a wrist, one tie over another | Rope of a tenth of the post's radius or less (.013 on a post of .15), four to six turns, and only one tie in a place |
+| **Mud on a floor** | A modelled sheet with an outline, which reads as a hide | `cover.mire(m, at, 2.0, 1.3, M, yaw, seed)`, `M = mire.stock(NAME)`, its sheet `mire.mire()` cut out: two or three over each other, from a door or a hatch |
 | **Hides** | A rectangle; a seam drawn as a flat zigzag | `drape.hide` with a row of `sheets/beast.py`; `drape.seam` where two are sewn together; `beasts.hide` stays right for a wall of bands |
 | **Lit hide** | `hide.laced()`, whose painted seams show as a blurred double beside made ones | `hide.laced(2048, seams=False, stain=1.)` with `drape.seam` where the skins meet: amber clouded to brown, dark forked veins |
 | **Furs** | A flat card with a spiked edge | `drape.fur(m, drape.lying(top, yaw, wide), F, ...)`, `F = pelt.stock(NAME)`, the sheet `pelt.pelt()` at 2048, two sided and cut out. Its colours are lit hard by a lamp: start at a quarter of what the hair should look like |
