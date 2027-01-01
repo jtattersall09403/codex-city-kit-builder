@@ -7,13 +7,13 @@
   "ClayCellar-right.jpg"
  ],
  "renders_sha": [
-  "555a3c9d0f86ad235a053756577cd3f4e96e85b35ff8ec972103f5d624919552",
-  "87c8eaf93bda25d0eee8362990c150996c293e4a4d2808db8cf87dfe9510a435",
-  "ee2495d85f624558ed0c2bf185cd2e10b37cc25285cb7c2045a88985a5722576"
+  "35167e2ba0a3ec2779bf8976604e60bda07c09abd35faec4a9e8fd7cecd582e1",
+  "d8056b52d66e597ecefd675848da08611afbbf6c622ce2378f5eb30edfc27d56",
+  "b306350d5c394e24051a8d3a549630f9908deba1a39c4937254ec151d589923f"
  ],
  "whole": {
-  "says": "Close in richness: ours is richer in the roots, hands and rope. It is poorer in the floor, which is a flat grit texture with no cracked relief, and in the ceiling round the roots (draped flaps, blurred stripes); the posts lack the loose twine.",
-  "score": 95
+  "score": 97,
+  "says": "Ours is as rich or richer in roots, ropes, chest and pot paint, and equal in walls, ceiling and jars. The study is richer in the floor's relief and cracks, the clay collars at the post feet and the frayed cords on the posts."
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Clay ceiling with a lumpy clay-covered rib, cracks and mottled patches.",
-   "says": "Rib equal in form and wear. The study's ceiling has denser fine grain and streaks; ours has cracks and blotches but a softer, smoother surface with faint facet creases.",
-   "score": 95
+   "there": "plaster ceiling with a lumpy clay rib, fine cracks and lichen-like stains",
+   "says": "Ours is richer in cracks and stain patches; the study is richer in streaked damp grain and speckled sheen. The rib is the same in form and wear.",
+   "score": 97
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Ceiling crown with thick branching roots over two post heads.",
-   "says": "Ours is richer in the roots (volume, branching, fine strands). The study has finer root fuzz and stronger radial grain; ours has flat hard-edged clay flaps round the root entry.",
-   "score": 97
+   "there": "ceiling crown over two post heads with branched hanging root clumps and cracked plaster",
+   "says": "Ours is richer: full branched root clumps with fine hairs and a cracked crown, against thin straight stalks and flat root smudges.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "Ceiling with thick roots breaking through clay sleeves over a post.",
-   "says": "Ours roots are far richer than the study's bent sticks, but where they break through the clay hangs as smooth draped flaps with open dark slots, the root marks above are blurred brown stripes like paint, and thin black needles stand off unattached.",
-   "score": 91
+   "there": "ceiling with two large forked root masses breaking through above a post head",
+   "says": "Ours is much richer in the roots (thick, forked, hairy) against bare bent rods. A few small loose dark slivers on the plaster are a slight blemish.",
+   "score": 100
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Thick bent clay rib with patches on a mottled ceiling.",
-   "says": "Rib equal. The study's ceiling grain is crisper; ours is blurred and stretched, with smeared brown stripes and a hard-edged clay flap at the left edge.",
-   "score": 93
+   "there": "thick bent clay rib, a forked root, stained plaster",
+   "says": "Ours roots are richer; the study rib is a little richer, with a knotted bend and sharper grain where ours is smoother and its stains softer.",
+   "score": 96
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.6
    ],
    "render": 2,
-   "there": "Rack of modelled hands on grain boards, roped frame, grain pots, stone slab, candle.",
-   "says": "Ours is as rich or richer: hands in the round, lashed rack, grain on the boards. The study's hands have pale flecks ours lack, a small matter.",
-   "score": 100
+   "there": "rack of clay hands on boards with hooks and lashings, grain pots, stone slab, candle",
+   "says": "Ours is as rich in form, with rounder hands, hooks and lashed posts; the study hands are a little richer in surface, with pale flecks and dipped sheen, where ours are one even clay.",
+   "score": 97
   },
   {
    "square": "B2",
@@ -96,8 +96,8 @@
     7.4
    ],
    "render": 1,
-   "there": "Roped double post on a clay mound, sack and chest (stand-ins), candle.",
-   "says": "Posts and braided rope are as good. The study has loose frayed twine trailing from the lashings; ours bands are identical and clean, with no loose ends or wear.",
+   "there": "roped double post, sack, strapped chest with brass latch, candle, bucket",
+   "says": "Ours has the crisper rope and a richer chest; the study is richer in the loose frayed cords trailing down the post.",
    "score": 97
   },
   {
@@ -110,8 +110,8 @@
     7
    ],
    "render": 1,
-   "there": "Two roped double posts, stave tub, log wall.",
-   "says": "The study's posts have deeper bark relief and splits and stray twine; ours posts are smoother and the rope bands uniform.",
+   "there": "two roped double posts, stave tub with handle, log wall",
+   "says": "Ours has fine bark and braided rope; the study is richer in the frayed cord ends at the lashings, the splits in the posts and the clay collars at their feet.",
    "score": 96
   },
   {
@@ -124,8 +124,8 @@
     7.8
    ],
    "render": 3,
-   "there": "Clay-daubed cracked log courses and a jar mouth (jar a stand-in).",
-   "says": "Equal: same depth of courses, cracks and dark patches.",
+   "there": "clay-daubed log courses, cracked, and a big jar with a rim and a row of holes",
+   "says": "Equal: the same cracked logs, stains and jar, as sharp and as deep.",
    "score": 100
   },
   {
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "Bench underside and legs, earth floor with grit and pebbles.",
-   "says": "Bench equal. Ours floor has more grit; the study's has cracks and surface relief that ours lacks.",
-   "score": 97
+   "there": "bench underside and legs, dirt floor with pebbles, log foot of the wall",
+   "says": "Bench equal. Ours floor is richer in grain, the study's in cracks and lumpy relief.",
+   "score": 96
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "Flat earth floor with grit, pebbles, dark blotches, post mound with thin roots.",
-   "says": "The study is richer: folded, raised clay with sharp cracks and crusted patches and stout roots from the post foot. Ours is a flat grit texture with soft blotches and hair-thin roots; the mound is a smooth disc.",
-   "score": 91
+   "there": "dirt floor with pebbles and dark blotches, thin roots from a post foot",
+   "says": "The study is richer in form: a lumpy, cracked clay floor with a raised clay collar and dark roots at the post. Ours has fine grain but lies flat, its pebbles read as pale printed dots, the post foot is barely mounded and the roots are faint strands.",
+   "score": 92
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     9
    ],
    "render": 1,
-   "there": "Toppled banded pot with zigzag paint and broken pieces, post mound, earth floor.",
-   "says": "The pot is as rich or richer. The broken pieces are flat paper-thin faceted slivers, the post mound a smooth disc and the floor flat without cracks.",
-   "score": 93
+   "there": "fallen pot with ribbed coils, painted bands and zigzag, shards, post foot",
+   "says": "Ours pot is richer in coil and paint. The shards are flat, single-colour faceted plates with no broken thickness, the post foot has hardly any mound and the floor is flatter than the study's.",
+   "score": 94
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "Jars (stand-ins, not counted) with the floor and foot of the log wall behind.",
-   "says": "Judged on floor and wall foot only: wall courses equal; ours floor has grit but less relief and cracking.",
-   "score": 97
+   "there": "two large banded storage jars on the floor by the log wall",
+   "says": "Equal, ours with a little more at the rim (holes and lip).",
+   "score": 100
   }
  ],
- "whole_sha": "4fb566764f046dd6e18a3cf0f872098d2a2167976c05b2607b308fece62d7758"
+ "whole_sha": "af783d6ab07a91b6ead591d915c71eff1899ea9442f0785d7ef692620a4f71bd"
 }
