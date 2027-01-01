@@ -1,4 +1,4 @@
-""".venv-bpy/bin/python cities/show-imperial-above/furn.py MODULE [space]     Only the furnishing of a scene's spaces, worked out and checked: seconds a space."""
+""".venv-bpy/bin/python cities/show-imperial-above/furn.py MODULE [space]     Only the furnishing of a scene's spaces, worked out and checked: seconds a space. It writes the draft: never while a round builds or draws."""
 import importlib, sys
 import scenekit                                                                       # noqa: F401
 S = importlib.import_module(sys.argv[1]).SCENE

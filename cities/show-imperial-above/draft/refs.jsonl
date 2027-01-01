@@ -129,7 +129,7 @@
 {"id": "ia/55021eaf85a5a0", "key": "ARGIaLeafBarredShutH2p12He0p2W1p18", "section": "fort fixed", "pos": [14084.7, 862.4, 5.6], "turn": 0.0, "scale": 1.0}
 {"id": "ia/47563b4e298042", "key": "ARGIaFortNailed", "section": "fort mending", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/327da64d195c29", "key": "ARGIaTowerBa4p1D7p4Fl0p04p2Hi7p6HoSX3p8KindSlitW0p2Z04p9H1p2fc02db68", "section": "fort shell", "pos": [14798.0, 973.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/b1545d538636c3", "key": "ARGIaForgeWallBuFalseHi3p6Lo6p3Se13TeFunctionStubAt0X7Fe362F97Ec0Th0p9WaFalse", "section": "fort shell", "pos": [13118.0, 147.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/b1545d538636c3", "key": "ARGIaForgeWallBuFalseHi3p6Lo6p3Se13TeFunctionStubAt0X7F94236C8540Th0p9WaFalse", "section": "fort shell", "pos": [13118.0, 147.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/42d4a33b29e791", "key": "ARGIaLeantoD3p1Hi2p45Ri1p1Se3W5p0", "section": "fort shell", "pos": [13356.0, 143.5, 4.2], "turn": 0.0, "scale": 1.0}
 {"id": "ia/2841010c34da8b", "key": "ARGIaStackHi6p3Se2", "section": "fort shell", "pos": [13251.0, 182.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/42447b6b95f7ed", "key": "ARGIaForgeHearth", "section": "fort shell", "pos": [13251.0, 143.5, 4.2], "turn": 0.0, "scale": 1.0}
@@ -146,7 +146,7 @@
 {"id": "ia/e521b49e9425fa", "key": "ARGIaFortBoat", "section": "fort landing", "pos": [14322.0, 343.0, -39.9], "turn": 3.7832, "scale": 1.0}
 {"id": "ia/7916937ff099c9", "key": "ARGIaLanternCagePost2p6", "section": "fort lamp", "pos": [13636.0, 763.0, 8.7], "turn": 5.9832, "scale": 1.0}
 {"id": "ia/c8ce3d3a2acf51", "key": "ARGIaLanternCagePost2p6", "section": "fort lamp", "pos": [14280.0, 518.0, 2.8], "turn": 4.9832, "scale": 1.0}
-{"id": "ia/bef409bd4fe889", "key": "ARGIaLanternCageBracket", "section": "fort lamp", "pos": [13807.5, -1240.4, 175.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/bef409bd4fe889", "key": "ARGIaLanternCageBracket", "section": "fort lamp", "pos": [13821.5, -1240.4, 220.5], "turn": 0.0, "scale": 1.0}
 {"id": "ia/ec6ed480e7d27a", "key": "ARGIaFortClimber0", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/028baf9f7d6f2c", "key": "ARGIaFortClimber1", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/36917632062e82", "key": "ARGIaFortClimber2", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
@@ -158,99 +158,99 @@
 {"id": "ia/0119975f96cd2f", "key": "ARGIaFortClimber9", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/fabcfc6e226fec", "key": "ARGIaFortClimber10", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/583e457eca6db6", "key": "ARGIaFortClimber11", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/aeb601fe647bd0", "key": "ARGIaFortRoots0", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/ec8a81e301199c", "key": "ARGIaFortRoots1", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/1c05ae66bb8536", "key": "ARGIaFortRoots2", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/eee95e744c2841", "key": "ARGIaFortRoots3", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/41fe1ec5e26558", "key": "ARGIaReedsHi0p8N20Se0Wi1p8", "section": "fort green", "pos": [13776.0, -1204.0, 743.4], "turn": 0.0, "scale": 1.0}
-{"id": "ia/05ecbbe3463b71", "key": "ARGIaReedsHi0p8N20Se1Wi1p8", "section": "fort green", "pos": [14196.0, -1197.0, 743.4], "turn": 0.0, "scale": 1.0}
-{"id": "ia/0d506519f77875", "key": "ARGIaReedsHi0p8N20Se2Wi1p8", "section": "fort green", "pos": [13370.0, -1106.0, 364.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/1219e4ed0728ae", "key": "ARGIaReedsHi0p8N20Se0Wi1p8", "section": "fort green", "pos": [14672.0, -1113.0, 224.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/be8a41eeb4cbd3", "key": "ARGIaReedsHi0p8N20Se1Wi1p8", "section": "fort green", "pos": [15148.0, -1099.0, 273.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/6207d44ddd6cc6", "key": "ARGIaReedsHi0p8N20Se2Wi1p8", "section": "fort green", "pos": [12845.0, -1029.0, 631.4], "turn": 0.0, "scale": 1.0}
-{"id": "ia/6c1e66d4366822", "key": "ARGIaPadsSe0", "section": "fort green", "pos": [14210.0, -280.0, -31.5], "turn": 0.0, "scale": 1.0}
-{"id": "ia/87a186463185ba", "key": "ARGIaPadsSe1", "section": "fort green", "pos": [14490.0, 70.0, -31.5], "turn": 5.0832, "scale": 1.0}
-{"id": "ia/01f79977b58f3a", "key": "ARGIaPadsSe2", "section": "fort green", "pos": [13790.0, 238.0, -31.5], "turn": 3.8832, "scale": 1.0}
-{"id": "ia/3c62c461753d98", "key": "ARGIaPadsSe0", "section": "fort green", "pos": [14700.0, -490.0, -31.5], "turn": 2.6832, "scale": 1.0}
-{"id": "ia/819acc0ccb0f27", "key": "ARGIaPadsSe1", "section": "fort green", "pos": [14630.0, 350.0, -31.5], "turn": 1.4832, "scale": 1.0}
-{"id": "ia/c3eec0bdfe7e93", "key": "ARGIaPadsSe2", "section": "fort green", "pos": [13545.0, -420.0, -31.5], "turn": 0.2832, "scale": 1.0}
-{"id": "ia/523c67e58c4950", "key": "ARGIaPadsSe0", "section": "fort green", "pos": [14350.0, -1610.0, -31.5], "turn": 5.3664, "scale": 1.0}
-{"id": "ia/f7e296cb75b44d", "key": "ARGIaPadsSe1", "section": "fort green", "pos": [13510.0, -1582.0, -31.5], "turn": 4.1664, "scale": 1.0}
-{"id": "ia/836713b12999a4", "key": "ARGIaPadsSe2", "section": "fort green", "pos": [14770.0, -1575.0, -31.5], "turn": 2.9664, "scale": 1.0}
-{"id": "ia/3e576f3ee2994d", "key": "ARGIaHearthringSe1", "section": "fort camp", "pos": [13412.0, 644.0, 3.5], "turn": 0.0, "scale": 1.0}
-{"id": "ia/f2fa65d3fa8f43", "key": "ARGIaTreeStandInH12p0KiBroadSe1", "section": "fort show: the game stands its own tree here", "pos": [12320.0, -1400.0, -93.8], "turn": 1.3847, "scale": 1.255}
-{"id": "ia/57b52f307495cc", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [12110.0, -560.0, -6.6], "turn": 0.8627, "scale": 1.422}
-{"id": "ia/771b2044417fdc", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [12250.0, 420.0, 10.4], "turn": 3.228, "scale": 1.167}
-{"id": "ia/e04a136a7c6d02", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [12460.0, 1400.0, -0.9], "turn": 1.0503, "scale": 0.936}
-{"id": "ia/d2fe3351e8a6f2", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [13440.0, 1610.0, 7.5], "turn": 1.8396, "scale": 1.102}
-{"id": "ia/3402e860af0e17", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [14280.0, 1680.0, -14.4], "turn": 4.5208, "scale": 1.328}
-{"id": "ia/ac75bea02c96c9", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [15120.0, 1540.0, 7.8], "turn": 0.7212, "scale": 1.459}
-{"id": "ia/da3a63f2766957", "key": "ARGIaTreeStandInH12p0KiBroadSe1", "section": "fort show: the game stands its own tree here", "pos": [15680.0, 840.0, -18.3], "turn": 2.7899, "scale": 1.311}
-{"id": "ia/7af20f4b0ae177", "key": "ARGIaTreeStandInH12p0KiBroadSe1", "section": "fort show: the game stands its own tree here", "pos": [15820.0, -70.0, -36.6], "turn": 2.4658, "scale": 1.131}
-{"id": "ia/f7858143d302a6", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [15680.0, -1680.0, -48.3], "turn": 5.0541, "scale": 1.356}
-{"id": "ia/00caaf9cb61b9b", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [12320.0, -2170.0, 16.7], "turn": 5.4467, "scale": 1.447}
-{"id": "ia/6d36432adcc0ed", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [15120.0, -2450.0, 27.2], "turn": 2.3556, "scale": 1.134}
-{"id": "ia/6e48583947c9d4", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [13972.0, 5061.0, 119.4], "turn": 1.4776, "scale": 1.43}
-{"id": "ia/0be91ddb6ab340", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [15036.0, 2583.0, -0.5], "turn": 2.5287, "scale": 1.034}
-{"id": "ia/2899813dfba743", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [12243.0, 2422.0, 7.9], "turn": 1.4544, "scale": 1.024}
-{"id": "ia/45340dd4aa123c", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [17857.0, -2940.0, 109.5], "turn": 4.8999, "scale": 1.36}
-{"id": "ia/6b566dd07186cc", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [18018.0, 70.0, 41.4], "turn": 5.1527, "scale": 0.937}
-{"id": "ia/76fdfe32c45d06", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [16422.0, 1925.0, -82.7], "turn": 2.3979, "scale": 1.221}
-{"id": "ia/487c266693f5d6", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [10745.0, 1876.0, 90.8], "turn": 1.7434, "scale": 1.106}
-{"id": "ia/aafa31a00ab841", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [9086.0, 994.0, 97.4], "turn": 5.9388, "scale": 1.135}
-{"id": "ia/58602d7efd6116", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [13846.0, 2814.0, 43.9], "turn": 1.3003, "scale": 1.255}
-{"id": "ia/a8e672ce341351", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [11578.0, -4438.0, 112.9], "turn": 1.2749, "scale": 1.238}
-{"id": "ia/05201bb6c38159", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [18340.0, -2289.0, 106.5], "turn": 2.699, "scale": 1.23}
-{"id": "ia/1952fac5ee8d5b", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [18627.0, 1981.0, 24.0], "turn": 3.7199, "scale": 1.289}
-{"id": "ia/e317a2ef626679", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [11109.0, -3934.0, 100.3], "turn": 1.9169, "scale": 1.332}
-{"id": "ia/ad1d881e0fe5bf", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [11529.0, 1610.0, 5.2], "turn": 0.6341, "scale": 1.35}
-{"id": "ia/99bead8a34056d", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [17066.0, 3451.0, 16.4], "turn": 3.1407, "scale": 1.384}
-{"id": "ia/173034e44bb383", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [19019.0, 644.0, 23.5], "turn": 0.9994, "scale": 1.323}
-{"id": "ia/58490377015385", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [16765.0, 3143.0, -14.6], "turn": 3.0313, "scale": 1.342}
-{"id": "ia/8c78e91f39dca4", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [11088.0, 1624.0, 68.8], "turn": 4.9139, "scale": 1.038}
-{"id": "ia/26a0c140c8090c", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [16240.0, 4088.0, 22.4], "turn": 4.1346, "scale": 1.209}
-{"id": "ia/9c05f708fbb0e5", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [17892.0, -2317.0, 113.7], "turn": 2.6994, "scale": 1.2}
-{"id": "ia/584b5e58a4fbd6", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [10374.0, -2646.0, 99.8], "turn": 1.5656, "scale": 1.464}
-{"id": "ia/d8b07e26f29e65", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [10038.0, -917.0, 97.2], "turn": 5.495, "scale": 1.454}
-{"id": "ia/cf5ce15b3f955b", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [16646.0, -1771.0, 0.6], "turn": 0.9339, "scale": 1.191}
-{"id": "ia/ade6a377019db9", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [14882.0, 4984.0, 106.7], "turn": 3.959, "scale": 1.372}
-{"id": "ia/da8049067f48e1", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [17584.0, -1337.0, 28.4], "turn": 1.471, "scale": 1.059}
-{"id": "ia/9396d5730a64ec", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [16219.0, -735.0, -85.8], "turn": 4.5849, "scale": 1.004}
-{"id": "ia/63bc4ab8d430dd", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [17129.0, -2331.0, 75.5], "turn": 5.0373, "scale": 0.952}
-{"id": "ia/e6057b52e54edd", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [9807.0, 1393.0, 103.9], "turn": 4.2918, "scale": 0.966}
-{"id": "ia/973a21a9f24ed9", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [11242.0, -2478.0, 40.6], "turn": 3.9496, "scale": 1.011}
-{"id": "ia/aaf5e1b06f1603", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [12726.0, 4830.0, 114.3], "turn": 3.7379, "scale": 1.414}
-{"id": "ia/98848b80193d0f", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [10192.0, 2611.0, 120.8], "turn": 2.7068, "scale": 1.131}
-{"id": "ia/958c1c729ece10", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [17696.0, -3507.0, 109.7], "turn": 2.1626, "scale": 1.159}
-{"id": "ia/3fb9c143f51d03", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [14287.0, 4921.0, 111.8], "turn": 0.7836, "scale": 1.127}
-{"id": "ia/fa88209c78a1fb", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [14693.0, 2737.0, 33.9], "turn": 1.842, "scale": 1.147}
-{"id": "ia/65f6a5dbd1d07e", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [17913.0, 2065.0, 38.3], "turn": 4.4905, "scale": 1.406}
-{"id": "ia/7bfaabc0e667d2", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [12362.0, 4123.0, 105.9], "turn": 1.2888, "scale": 1.277}
-{"id": "ia/faf7854500441a", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [18256.0, 2401.0, 35.4], "turn": 5.3812, "scale": 1.122}
-{"id": "ia/cccb7ed652fc25", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [15771.0, 4732.0, 82.7], "turn": 4.671, "scale": 1.359}
-{"id": "ia/1890cf205e9560", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [16422.0, 3136.0, -9.1], "turn": 4.3095, "scale": 1.42}
-{"id": "ia/f4e4dda9201fc8", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [15785.0, 1708.0, -25.8], "turn": 0.3466, "scale": 1.141}
-{"id": "ia/d926372380ee92", "key": "ARGIaTreeStandInH12p0KiBroadSe1", "section": "fort show: the game stands its own tree here", "pos": [9443.0, 1134.0, 115.6], "turn": 4.8784, "scale": 1.456}
-{"id": "ia/bd9fa4c825851e", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [16541.0, -3094.0, 71.1], "turn": 1.4328, "scale": 1.234}
-{"id": "ia/0478df3708319d", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [15659.0, 2282.0, -16.9], "turn": 0.0978, "scale": 1.434}
-{"id": "ia/bb8adcaf98e933", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [16282.0, 105.0, -66.0], "turn": 1.1209, "scale": 1.176}
-{"id": "ia/eec1a2c2cd1f2d", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [18221.0, 1589.0, 23.1], "turn": 1.2321, "scale": 0.974}
-{"id": "ia/7f9e1c76442407", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [10143.0, 21.0, 104.8], "turn": 1.75, "scale": 1.092}
-{"id": "ia/ae76b4f7446943", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [18907.0, 1106.0, 41.1], "turn": 3.0194, "scale": 1.023}
-{"id": "ia/029b3ace2b6b71", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [16408.0, 1540.0, -78.8], "turn": 2.0387, "scale": 1.451}
-{"id": "ia/a83f478d9f9e29", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [15834.0, 672.0, -31.4], "turn": 1.2035, "scale": 1.024}
-{"id": "ia/99114769102b77", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [17556.0, 3514.0, 35.3], "turn": 4.332, "scale": 1.332}
-{"id": "ia/c6e9df01a95167", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [18774.0, 196.0, 37.4], "turn": 4.2859, "scale": 1.218}
-{"id": "ia/8a6108ef0921a3", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [9184.0, 462.0, 106.7], "turn": 1.2526, "scale": 1.106}
-{"id": "ia/ddd8e61d00bb13", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [11676.0, -63.0, 3.4], "turn": 0.0378, "scale": 1.13}
-{"id": "ia/75acbe36c94439", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [13216.0, 4627.0, 107.2], "turn": 1.0068, "scale": 1.293}
-{"id": "ia/74748f9059de02", "key": "ARGIaDrainHi1p45Se1W2p1", "section": "fort shell", "pos": [13415.5, -1169.0, -31.5], "turn": 0.0, "scale": 1.0}
-{"id": "ia/a8f09101c91681", "key": "ARGIaDrainHi1p25Se2W1p8", "section": "fort shell", "pos": [14444.5, -1169.0, -31.5], "turn": 0.0, "scale": 1.0}
-{"id": "ia/ce542fbcee68be", "key": "ARGIaFortHeads0", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/7f119c08548319", "key": "ARGIaFortHeads1", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/5ecb1271124cf3", "key": "ARGIaFortHeads2", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/a98821214a3713", "key": "ARGIaFortHeads3", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/f4a70a48f9fa87", "key": "ARGIaFortHeads4", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/aeb601fe647bd0", "key": "ARGIaFortClimber13", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/ec8a81e301199c", "key": "ARGIaFortRoots0", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/1c05ae66bb8536", "key": "ARGIaFortRoots1", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/eee95e744c2841", "key": "ARGIaFortRoots2", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/41fe1ec5e26558", "key": "ARGIaFortRoots3", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/05ecbbe3463b71", "key": "ARGIaReedsHi0p8N20Se0Wi1p8", "section": "fort green", "pos": [13776.0, -1204.0, 743.4], "turn": 0.0, "scale": 1.0}
+{"id": "ia/0d506519f77875", "key": "ARGIaReedsHi0p8N20Se1Wi1p8", "section": "fort green", "pos": [14196.0, -1197.0, 743.4], "turn": 0.0, "scale": 1.0}
+{"id": "ia/1219e4ed0728ae", "key": "ARGIaReedsHi0p8N20Se2Wi1p8", "section": "fort green", "pos": [13370.0, -1106.0, 364.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/be8a41eeb4cbd3", "key": "ARGIaReedsHi0p8N20Se0Wi1p8", "section": "fort green", "pos": [14672.0, -1113.0, 224.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/6207d44ddd6cc6", "key": "ARGIaReedsHi0p8N20Se1Wi1p8", "section": "fort green", "pos": [15148.0, -1099.0, 273.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/6c1e66d4366822", "key": "ARGIaReedsHi0p8N20Se2Wi1p8", "section": "fort green", "pos": [12845.0, -1029.0, 631.4], "turn": 0.0, "scale": 1.0}
+{"id": "ia/87a186463185ba", "key": "ARGIaPadsSe0", "section": "fort green", "pos": [14210.0, -280.0, -31.5], "turn": 0.0, "scale": 1.0}
+{"id": "ia/01f79977b58f3a", "key": "ARGIaPadsSe1", "section": "fort green", "pos": [14490.0, 70.0, -31.5], "turn": 5.0832, "scale": 1.0}
+{"id": "ia/3c62c461753d98", "key": "ARGIaPadsSe2", "section": "fort green", "pos": [13790.0, 238.0, -31.5], "turn": 3.8832, "scale": 1.0}
+{"id": "ia/819acc0ccb0f27", "key": "ARGIaPadsSe0", "section": "fort green", "pos": [14700.0, -490.0, -31.5], "turn": 2.6832, "scale": 1.0}
+{"id": "ia/c3eec0bdfe7e93", "key": "ARGIaPadsSe1", "section": "fort green", "pos": [14630.0, 350.0, -31.5], "turn": 1.4832, "scale": 1.0}
+{"id": "ia/523c67e58c4950", "key": "ARGIaPadsSe2", "section": "fort green", "pos": [13545.0, -420.0, -31.5], "turn": 0.2832, "scale": 1.0}
+{"id": "ia/f7e296cb75b44d", "key": "ARGIaPadsSe0", "section": "fort green", "pos": [14350.0, -1610.0, -31.5], "turn": 5.3664, "scale": 1.0}
+{"id": "ia/836713b12999a4", "key": "ARGIaPadsSe1", "section": "fort green", "pos": [13510.0, -1582.0, -31.5], "turn": 4.1664, "scale": 1.0}
+{"id": "ia/3e576f3ee2994d", "key": "ARGIaPadsSe2", "section": "fort green", "pos": [14770.0, -1575.0, -31.5], "turn": 2.9664, "scale": 1.0}
+{"id": "ia/f2fa65d3fa8f43", "key": "ARGIaHearthringSe1", "section": "fort camp", "pos": [13412.0, 644.0, 3.5], "turn": 0.0, "scale": 1.0}
+{"id": "ia/57b52f307495cc", "key": "ARGIaTreeStandInH12p0KiBroadSe1", "section": "fort show: the game stands its own tree here", "pos": [12320.0, -1400.0, -93.8], "turn": 1.3847, "scale": 1.255}
+{"id": "ia/771b2044417fdc", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [12110.0, -560.0, -6.6], "turn": 0.8627, "scale": 1.422}
+{"id": "ia/e04a136a7c6d02", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [12250.0, 420.0, 10.4], "turn": 3.228, "scale": 1.167}
+{"id": "ia/d2fe3351e8a6f2", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [12460.0, 1400.0, -0.9], "turn": 1.0503, "scale": 0.936}
+{"id": "ia/3402e860af0e17", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [13440.0, 1610.0, 7.5], "turn": 1.8396, "scale": 1.102}
+{"id": "ia/ac75bea02c96c9", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [14280.0, 1680.0, -14.4], "turn": 4.5208, "scale": 1.328}
+{"id": "ia/da3a63f2766957", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [15120.0, 1540.0, 7.8], "turn": 0.7212, "scale": 1.459}
+{"id": "ia/7af20f4b0ae177", "key": "ARGIaTreeStandInH12p0KiBroadSe1", "section": "fort show: the game stands its own tree here", "pos": [15680.0, 840.0, -18.3], "turn": 2.7899, "scale": 1.311}
+{"id": "ia/f7858143d302a6", "key": "ARGIaTreeStandInH12p0KiBroadSe1", "section": "fort show: the game stands its own tree here", "pos": [15820.0, -70.0, -36.6], "turn": 2.4658, "scale": 1.131}
+{"id": "ia/00caaf9cb61b9b", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [15680.0, -1680.0, -48.3], "turn": 5.0541, "scale": 1.356}
+{"id": "ia/6d36432adcc0ed", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [12320.0, -2170.0, 16.7], "turn": 5.4467, "scale": 1.447}
+{"id": "ia/6e48583947c9d4", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [15120.0, -2450.0, 27.2], "turn": 2.3556, "scale": 1.134}
+{"id": "ia/0be91ddb6ab340", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [13972.0, 5061.0, 119.4], "turn": 1.4776, "scale": 1.43}
+{"id": "ia/2899813dfba743", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [15036.0, 2583.0, -0.5], "turn": 2.5287, "scale": 1.034}
+{"id": "ia/45340dd4aa123c", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [12243.0, 2422.0, 7.9], "turn": 1.4544, "scale": 1.024}
+{"id": "ia/6b566dd07186cc", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [17857.0, -2940.0, 109.5], "turn": 4.8999, "scale": 1.36}
+{"id": "ia/76fdfe32c45d06", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [18018.0, 70.0, 41.4], "turn": 5.1527, "scale": 0.937}
+{"id": "ia/487c266693f5d6", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [16422.0, 1925.0, -82.7], "turn": 2.3979, "scale": 1.221}
+{"id": "ia/aafa31a00ab841", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [10745.0, 1876.0, 90.8], "turn": 1.7434, "scale": 1.106}
+{"id": "ia/58602d7efd6116", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [9086.0, 994.0, 97.4], "turn": 5.9388, "scale": 1.135}
+{"id": "ia/a8e672ce341351", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [13846.0, 2814.0, 43.9], "turn": 1.3003, "scale": 1.255}
+{"id": "ia/05201bb6c38159", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [11578.0, -4438.0, 112.9], "turn": 1.2749, "scale": 1.238}
+{"id": "ia/1952fac5ee8d5b", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [18340.0, -2289.0, 106.5], "turn": 2.699, "scale": 1.23}
+{"id": "ia/e317a2ef626679", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [18627.0, 1981.0, 24.0], "turn": 3.7199, "scale": 1.289}
+{"id": "ia/ad1d881e0fe5bf", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [11109.0, -3934.0, 100.3], "turn": 1.9169, "scale": 1.332}
+{"id": "ia/99bead8a34056d", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [11529.0, 1610.0, 5.2], "turn": 0.6341, "scale": 1.35}
+{"id": "ia/173034e44bb383", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [17066.0, 3451.0, 16.4], "turn": 3.1407, "scale": 1.384}
+{"id": "ia/58490377015385", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [19019.0, 644.0, 23.5], "turn": 0.9994, "scale": 1.323}
+{"id": "ia/8c78e91f39dca4", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [16765.0, 3143.0, -14.6], "turn": 3.0313, "scale": 1.342}
+{"id": "ia/26a0c140c8090c", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [11088.0, 1624.0, 68.8], "turn": 4.9139, "scale": 1.038}
+{"id": "ia/9c05f708fbb0e5", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [16240.0, 4088.0, 22.4], "turn": 4.1346, "scale": 1.209}
+{"id": "ia/584b5e58a4fbd6", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [17892.0, -2317.0, 113.7], "turn": 2.6994, "scale": 1.2}
+{"id": "ia/d8b07e26f29e65", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [10374.0, -2646.0, 99.8], "turn": 1.5656, "scale": 1.464}
+{"id": "ia/cf5ce15b3f955b", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [10038.0, -917.0, 97.2], "turn": 5.495, "scale": 1.454}
+{"id": "ia/ade6a377019db9", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [16646.0, -1771.0, 0.6], "turn": 0.9339, "scale": 1.191}
+{"id": "ia/da8049067f48e1", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [14882.0, 4984.0, 106.7], "turn": 3.959, "scale": 1.372}
+{"id": "ia/9396d5730a64ec", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [17584.0, -1337.0, 28.4], "turn": 1.471, "scale": 1.059}
+{"id": "ia/63bc4ab8d430dd", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [16219.0, -735.0, -85.8], "turn": 4.5849, "scale": 1.004}
+{"id": "ia/e6057b52e54edd", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [17129.0, -2331.0, 75.5], "turn": 5.0373, "scale": 0.952}
+{"id": "ia/973a21a9f24ed9", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [9807.0, 1393.0, 103.9], "turn": 4.2918, "scale": 0.966}
+{"id": "ia/aaf5e1b06f1603", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [11242.0, -2478.0, 40.6], "turn": 3.9496, "scale": 1.011}
+{"id": "ia/98848b80193d0f", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [12726.0, 4830.0, 114.3], "turn": 3.7379, "scale": 1.414}
+{"id": "ia/958c1c729ece10", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [10192.0, 2611.0, 120.8], "turn": 2.7068, "scale": 1.131}
+{"id": "ia/3fb9c143f51d03", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [17696.0, -3507.0, 109.7], "turn": 2.1626, "scale": 1.159}
+{"id": "ia/fa88209c78a1fb", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [14287.0, 4921.0, 111.8], "turn": 0.7836, "scale": 1.127}
+{"id": "ia/65f6a5dbd1d07e", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [14693.0, 2737.0, 33.9], "turn": 1.842, "scale": 1.147}
+{"id": "ia/7bfaabc0e667d2", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [17913.0, 2065.0, 38.3], "turn": 4.4905, "scale": 1.406}
+{"id": "ia/faf7854500441a", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [12362.0, 4123.0, 105.9], "turn": 1.2888, "scale": 1.277}
+{"id": "ia/cccb7ed652fc25", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [18256.0, 2401.0, 35.4], "turn": 5.3812, "scale": 1.122}
+{"id": "ia/1890cf205e9560", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [15771.0, 4732.0, 82.7], "turn": 4.671, "scale": 1.359}
+{"id": "ia/f4e4dda9201fc8", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [16422.0, 3136.0, -9.1], "turn": 4.3095, "scale": 1.42}
+{"id": "ia/d926372380ee92", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [15785.0, 1708.0, -25.8], "turn": 0.3466, "scale": 1.141}
+{"id": "ia/bd9fa4c825851e", "key": "ARGIaTreeStandInH12p0KiBroadSe1", "section": "fort show: the game stands its own tree here", "pos": [9443.0, 1134.0, 115.6], "turn": 4.8784, "scale": 1.456}
+{"id": "ia/0478df3708319d", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [16541.0, -3094.0, 71.1], "turn": 1.4328, "scale": 1.234}
+{"id": "ia/bb8adcaf98e933", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [15659.0, 2282.0, -16.9], "turn": 0.0978, "scale": 1.434}
+{"id": "ia/eec1a2c2cd1f2d", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [16282.0, 105.0, -66.0], "turn": 1.1209, "scale": 1.176}
+{"id": "ia/7f9e1c76442407", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [18221.0, 1589.0, 23.1], "turn": 1.2321, "scale": 0.974}
+{"id": "ia/ae76b4f7446943", "key": "ARGIaTreeStandInH12p0KiBroadSe0", "section": "fort show: the game stands its own tree here", "pos": [10143.0, 21.0, 104.8], "turn": 1.75, "scale": 1.092}
+{"id": "ia/029b3ace2b6b71", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [18907.0, 1106.0, 41.1], "turn": 3.0194, "scale": 1.023}
+{"id": "ia/a83f478d9f9e29", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [16408.0, 1540.0, -78.8], "turn": 2.0387, "scale": 1.451}
+{"id": "ia/99114769102b77", "key": "ARGIaTreeStandInH15p0KiCypressSe2", "section": "fort show: the game stands its own tree here", "pos": [15834.0, 672.0, -31.4], "turn": 1.2035, "scale": 1.024}
+{"id": "ia/c6e9df01a95167", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [17556.0, 3514.0, 35.3], "turn": 4.332, "scale": 1.332}
+{"id": "ia/8a6108ef0921a3", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [18774.0, 196.0, 37.4], "turn": 4.2859, "scale": 1.218}
+{"id": "ia/ddd8e61d00bb13", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [9184.0, 462.0, 106.7], "turn": 1.2526, "scale": 1.106}
+{"id": "ia/75acbe36c94439", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [11676.0, -63.0, 3.4], "turn": 0.0378, "scale": 1.13}
+{"id": "ia/74748f9059de02", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [13216.0, 4627.0, 107.2], "turn": 1.0068, "scale": 1.293}
+{"id": "ia/a8f09101c91681", "key": "ARGIaDrainHi1p45Se1W2p1", "section": "fort shell", "pos": [13415.5, -1169.0, -31.5], "turn": 0.0, "scale": 1.0}
+{"id": "ia/ce542fbcee68be", "key": "ARGIaDrainHi1p25Se2W1p8", "section": "fort shell", "pos": [14444.5, -1169.0, -31.5], "turn": 0.0, "scale": 1.0}
+{"id": "ia/7f119c08548319", "key": "ARGIaFortHeads0", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/5ecb1271124cf3", "key": "ARGIaFortHeads1", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/a98821214a3713", "key": "ARGIaFortHeads2", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/f4a70a48f9fa87", "key": "ARGIaFortHeads3", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/26f69036dc8c17", "key": "ARGIaFortRootsT", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/4eb74a62291a3f", "key": "ARGIaHoardingLo2p9Se4", "section": "fort timber", "pos": [15017.1, -798.0, 287.0], "turn": 1.5708, "scale": 1.0}
 {"id": "ia/75b52a0d4d6507", "key": "ARGIaFortDrift", "section": "fort fallen", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
@@ -288,7 +288,7 @@
 {"id": "ia/c146f1fcd6b5a5", "key": "ARGIaDrumClimber2", "section": "light_ green", "pos": [28000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/e080ec209ef53b", "key": "ARGIaShedClimber", "section": "light_ green", "pos": [28000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/f8171b93799f36", "key": "ARGIaRuinClimber", "section": "light_ green", "pos": [28000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/64232285d3687f", "key": "ARGIaVillaD8p4DoSFrLoggiaSe1ToNwUp0p75W11p2", "section": "street shell", "pos": [41195.0, 735.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/64232285d3687f", "key": "ARGIaVillaD8p4DoSFrLoggiaSe1ToNwUp0p75W11p2Wa3", "section": "street shell", "pos": [41195.0, 735.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/37b621b988673e", "key": "ARGIaVillaCoIwslateD7p4DoEFa0p34FiLimeFrPlainPa0p50p420p3Se2Up0p75W8p8", "section": "street shell", "pos": [42182.0, 812.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/3d7a76ace65bc5", "key": "ARGIaVillaD8p2FrBowSe3ToEUp0p75W10p2", "section": "street shell", "pos": [43106.0, 742.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/9eb1fa99f70842", "key": "ARGIaVillaD8p0DoNFiLimeFrLoggiaPa0p520p30p24Se4Up0p75W10p6", "section": "street shell", "pos": [42532.0, -784.0, 0.0], "turn": 3.1416, "scale": 1.0}
