@@ -225,26 +225,32 @@ def locks(m, S, normal, stock, cuts, rows=3, wide=.34, long=.44, gap=.030, lift=
 
 
 
-def combed(m, S, normal, stock, cuts, pitch=.30, long=.50, wide=.36, across=2, gap=.020, lift=.015, col=1., seed=0, tint=None, slack=.3, root=.66):
+def combed(m, S, normal, stock, cuts, pitch=.30, long=.50, wide=.36, across=2, gap=.020, lift=.015, col=1., seed=0, tint=None, slack=.3, root=.66, feet=(.90, .98), coat=.72, bays=False):
     """Thatch seen from the room under it, as it is laid: long straw combed down the fall in courses, the ends of each lying over the heads of the next, over a closed coat in shade. Each
     course is broad pieces side by side, of one tone with their neighbours, rough only at their feet, so that no edge but a foot is ever seen.
 
     S, normal, cuts, tint: as for `soffit`. stock: rows `under` and `tuft` (sheets/strand.py, with a `tuft` closed for two thirds of its length). pitch: from one course to the next. long:
-    a straw. wide, across: a piece, and its cuts. gap, lift: how far head and foot stand off the coat. root: how dark the heads are. About 8 triangles a piece, 130 a square metre."""
+    a straw. wide, across: a piece, and its cuts. gap, lift: how far head and foot stand off the coat. root, feet: how
+    dark the heads are, the middle and the feet. coat: the coat behind. It is lit as the roof is, not as each piece lies, so no foot is brighter than its neighbour. About 8 triangles a piece, 130 a square metre.
+    bays: one course to each bay between two laths (the cuts), its feet tucked behind the lower lath, so that no ragged edge crosses a bay; dark under the lath it starts from and again at its feet, as
+    `root` and the last of `feet` say. pitch and long are then the laths' own."""
     g = np.random.default_rng(seed+29)
     shade = (lambda p: 1.) if tint is None else tint
     col = np.asarray(col, float)*np.ones(3)
-    soffit(m, S, normal, stock, cuts, hang=-.008, belly=0., col=col*.72, seed=seed, tint=tint, loose=0., step=.30, sheaf=.6)
+    soffit(m, S, normal, stock, cuts, hang=-.008, belly=0., col=col*coat, seed=seed, tint=tint, loose=0., step=.30, sheaf=.6)
     lo, hi = cuts[0], cuts[-1]
     U = np.linspace(0, 1, 9)
     T = np.linspace(lo, hi, 33)
     line = np.array([[S(u, t) for t in T] for u in (.25, .5, .75)])
     arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=1), axis=2).mean(0))]
     a, b = stock.rows['tuft']
-    n = max(2, round(arc[-1]/pitch))
+    n = len(cuts)-1 if bays else max(2, round(arc[-1]/pitch))
+    at_ = np.interp(cuts, T, arc)
+    fs = (0, .16, .55, 1.) if bays else (0, .5, 1.)
+    dark = (root, feet[0], 1., feet[1]) if bays else (root, *feet)
     tone = 1.
     for r in range(n):
-        s0 = arc[-1]*(r+1)/n-.01          # its head; its foot is `long` lower
+        s0 = at_[r+1]+.01 if bays else arc[-1]*(r+1)/n-.01          # its head; its foot is `long` lower
         t = float(np.interp(s0, arc, T))
         run = np.r_[0, np.linalg.norm(np.diff([S(u, t) for u in U], axis=0), axis=1).cumsum()]
         foot = np.r_[0, np.linalg.norm(np.diff([S(u, max(lo, t-.1)) for u in U], axis=0), axis=1).cumsum()][-1]
@@ -255,12 +261,12 @@ def combed(m, S, normal, stock, cuts, pitch=.30, long=.50, wide=.36, across=2, g
         for i in range(k):
             us = np.linspace(edge[i], edge[i+1], across+1)
             us[0], us[-1] = max(0, us[0]-.02*(i > 0)), min(1, us[-1]+.02*(i < k-1))
-            L = long*g.uniform(.88, 1.10)
+            L = long*g.uniform(.88, 1.10) if not bays else at_[r+1]-at_[r]+g.uniform(.025, .075)*(r > 0)+.05*(r == 0)
             up = lift*g.uniform(.75, 1.3)+.006*(i % 2)
             um = float(np.clip(us.mean(), .01, .99))
             nn = -np.asarray(normal(um, t), float)
             P = []
-            for v in (0, .5, 1.):
+            for v in fs:
                 s_ = s0-L*v
                 q = float(np.interp(max(s_, 0), arc, T))
                 row = []
@@ -270,18 +276,21 @@ def combed(m, S, normal, stock, cuts, pitch=.30, long=.50, wide=.36, across=2, g
                     row.append(S(u, q)+fall*max(0., -s_)+nn*(gap+up*v**1.4+full*(.4+.6*v)+g.uniform(-.004, .004)))
                 P.append(row)
             P = np.array(P)
-            share = min(1., np.linalg.norm(P[2, -1]-P[2, 0])/(b-a)/stock.metres)
+            share = min(1., np.linalg.norm(P[-1, -1]-P[-1, 0])/(b-a)/stock.metres)
             v0 = a+(b-a)*(1-share)*g.random()
             vs = 1-v0-(b-a)*share*np.linspace(0, 1, across+1)
             vs = vs[::-1] if g.random() < .5 else vs
             c0 = g.integers(4)/4+.003
-            uv = np.array([[(c0+.240*v, y) for y in vs] for v in (0, .5, 1.)])
+            uv = np.array([[(c0+.240*v, y) for y in vs] for v in fs])
             tone = .6*tone+.4*g.uniform(.86, 1.12)
-            C = np.array([[col*np.broadcast_to(np.asarray(shade(P[1, 0]), float), 3)*tone*f]*(across+1) for f in (root, .90, .98)])
-            m.grid(stock.mat, P, uv, C, True, flip=bool(np.cross(P[2, 1]-P[2, 0], P[1, 0]-P[2, 0]) @ nn < 0))
+            C = np.array([[col*np.broadcast_to(np.asarray(shade(P[1, 0]), float), 3)*tone*f]*(across+1) for f in dark])
+            m.grid(stock.mat, P, uv, C, True, flip=bool(np.cross(P[2, 1]-P[2, 0], P[1, 0]-P[2, 0]) @ nn > 0))          # its front to the room: a two-sided sheet seen from behind is lit from behind
+            T_, U_, C_, N_ = m.parts[stock.mat][-1]
+            m.parts[stock.mat][-1] = T_, U_, C_, np.broadcast_to(nn, np.shape(N_)).copy()
         for _ in range(int(slack*run[-1]+g.random())):          # a cord that has come loose, lying across the courses
-            u = g.uniform(.1, .9); w = g.uniform(.10, .26)/max(run[-1], .3); d = (hi-lo)/n
-            craft.rope(m, [S(float(np.clip(u+w*q, .01, .99)), float(np.clip(t+d*z, lo, hi)))+nn*(gap+lift+.02+y) for q, z, y in ((-1, g.uniform(-.5, .5), -.03), (-.4, g.uniform(-.5, .5), .01), (.3, g.uniform(-.5, .5), .012), (1, g.uniform(-.5, .5), -.03))], .0045, stock, 'under', sides=3, tail=False, col=col*1.15)
+            u, w, d = g.uniform(.1, .9), g.uniform(.12, .32)/max(run[-1], .3), (hi-lo)/n
+            a_, b_, p_ = g.uniform(-.45, .45), g.uniform(-.45, .45), g.uniform(0, 6.3)
+            craft.rope(m, [S(float(np.clip(u+w*q, .01, .99)), float(np.clip(t+d*(a_*(1-q)/2+b_*(1+q)/2-.22*(1-q*q)+.05*math.sin(5*q+p_)), lo, hi)))+nn*(gap+lift+.016-.05*abs(q)**6) for q in np.linspace(-1, 1, 9 if bays else 5)], .0046 if bays else .0036, stock, 'under', sides=3, tail=False, col=col*.9)
 
 
 def sarking(m, S, normal, stock, cuts, board=.20, col=1., seed=0, tint=None):

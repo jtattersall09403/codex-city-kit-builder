@@ -50,7 +50,7 @@ def _one(m, kind, p, R, s=1., k=None):
         if w == 2:
             dried.split(m, "SrHung", q+Z*.02, L*1.05, a)
         else:
-            dried.fish(m, "SrHung", q+Z*.02, L*1.1, a, w, np.array(c), dried.Hung.slim, 9, .66, .34)
+            dried.fish(m, "SrHung", q+Z*.02, L*1.1, a, w, np.array(c), dried.Hung.slim, 9, .66, .34, 1.25, .66)
         weave.lash(m, q-Z*L*.13, Z, L*.022, 2, .0045, 0, per=6, sides=3)
     elif kind == "herb":
         L = R.uniform(.36, .52)*s
@@ -1482,7 +1482,7 @@ def fireirons(h=.62, seed=0):
     U, T = np.linspace(-1, 1, 7), np.linspace(0, 1, 5)
     G = np.array([[V(x+u*(.040+.016*t)*(1 if t < .9 else .94), -.034-.026*(1-abs(u)**2.2)*(1-.4*t), -h*.74-.17*h/.62*t-.010*(1-u*u)*(t > .9)) for u in U] for t in T])
     for f in (1, -1):
-        m.grid(IRON.mat, G+V(0, -.002*f, 0), np.stack([G[..., 0], np.asarray(IRON.v("plate", .5))+G[..., 2]*.1], -1), .55 if f > 0 else .35, True, flip=f < 0)
+        m.grid(IRON.mat, G+V(0, -.002*f, 0), np.stack([G[..., 0], np.asarray(IRON.v("plate", .5))+G[..., 2]*.1], -1), 1.1 if f > 0 else .45, True, flip=f > 0)
     for s in (-1, 1):          # the tongs
         craft.rope(m, [V(.05+.004*s, -.036, .004), V(.05+s*.020, -.036, -h*.12), V(.05+s*.024, -.036, -h*.62), V(.05+s*.010, -.036, -h*.86), V(.05+s*.014, -.036, -h*.90)], .0080, IRON, "bar", sides=6, tail=False, col=.62)
     return m

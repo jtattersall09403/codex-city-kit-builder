@@ -51,18 +51,19 @@
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 8, tied, sewn or pegged where it is",
   "ARGSrdHungGourd1": "dressing, part of the building: gourd 5, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseHanksB": "dressing, part of the building: lines and bridles, more of them 39, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseTableCoil": "dressing, part of the building: the cord she is mending with 40, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 41, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 42, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 43, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 44, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTableCoil2": "dressing, part of the building: and the metal one 40, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTableCoil": "dressing, part of the building: the cord she is mending with 41, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 42, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 43, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 44, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 45, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 1, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 5, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 45, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 46, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseStore": "dressing, part of the building: what they sell, and what they keep 47, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseBaskets": "dressing, part of the building: two open baskets by the bed 48, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 49, tied, sewn or pegged where it is"
+  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 46, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 47, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseStore": "dressing, part of the building: what they sell, and what they keep 48, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBaskets": "dressing, part of the building: two open baskets by the bed 49, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 50, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -80,7 +81,7 @@
    "lock": 2,
    "must": true,
    "pose": [
-    -2.609,
+    -2.613,
     -1.291,
     0.0,
     1.571
@@ -100,7 +101,7 @@
    "owner": "the weir-keepers",
    "contents": "stores",
    "pose": [
-    2.358,
+    2.363,
     -2.515,
     0.0,
     4.712
@@ -118,7 +119,7 @@
    },
    "why": "fish oil for the lamp",
    "pose": [
-    2.358,
+    2.363,
     -1.8,
     0.0,
     4.712
@@ -176,8 +177,8 @@
    },
    "why": "she wove it the year her son was hatched",
    "pose": [
-    -2.763,
-    2.001,
+    -2.706,
+    2.075,
     1.214,
     1.571
    ],
@@ -194,7 +195,7 @@
    },
    "why": "the morning's catch goes in it",
    "pose": [
-    -2.405,
+    -2.41,
     -2.693,
     0.0,
     1.571
@@ -212,7 +213,7 @@
    },
    "why": "a line for the trap",
    "pose": [
-    -1.657,
+    -1.662,
     -2.693,
     0.0,
     1.571
@@ -238,9 +239,14 @@
     "Skyrim.esm:0319E3",
     "Skyrim.esm:0F2012",
     "Skyrim.esm:0AEBF4",
-    "Skyrim.esm:01397E"
+    "Skyrim.esm:01397E",
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+    "Skyrim.esm:03199A",
+    "ccBGSSSE001-Fish.esm:000EFE",
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0800E4"
    ],
-   "why": "rice, eel and a beaker for each"
+   "why": "rice, eel and a beaker for each, and what the boat brought"
   },
   {
    "id": "bed-n",
@@ -375,10 +381,11 @@
    },
    "goods": "household",
    "owner": "the weir-keepers",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "Skyrim.esm:012FE8",
-    "Skyrim.esm:012FDF"
+    "Skyrim.esm:012FDF",
+    "Skyrim.esm:012FE9"
    ],
    "why": "what they sell, and what they keep"
   },
@@ -390,12 +397,14 @@
    },
    "goods": "for sale",
    "owner": "the weir-keepers",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "Here There Be Monsters - Curse of Cipactli.esp:440027",
     "King of the Murkmire.esp:0FD88D",
     "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
-    "Here There Be Monsters - Curse of Cipactli.esp:800BDD"
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+    "King of the Murkmire.esp:0FD88D",
+    "Here There Be Monsters - Curse of Cipactli.esp:440027"
    ],
    "why": "what they sell, and what they keep"
   },
@@ -407,12 +416,15 @@
    },
    "goods": "household",
    "owner": "the weir-keepers",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "Skyrim.esm:0C5348",
     "ArgonianLakeHouse.esl:00000B",
     "Skyrim.esm:0F2012",
-    "ArgonianLakeHouse.esl:00000C"
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0F2013",
+    "Skyrim.esm:03199A"
    ],
    "why": "what they sell, and what they keep"
   },
@@ -424,12 +436,14 @@
    },
    "goods": "household",
    "owner": "the weir-keepers",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "Skyrim.esm:0F2014",
     "King of the Murkmire.esp:9849CB",
     "Skyrim.esm:0319E3",
-    "Skyrim.esm:0800E4"
+    "Skyrim.esm:0800E4",
+    "King of the Murkmire.esp:080CB0",
+    "Skyrim.esm:0C5348"
    ],
    "why": "what they sell, and what they keep"
   }

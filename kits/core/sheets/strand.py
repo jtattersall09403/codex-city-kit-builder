@@ -36,6 +36,8 @@ class Strand:
     stalks: int = 3000                      # and how many of them
     lock: float = 1.                        # how far the sheaves differ, pale against dark
     tuft: tuple = (270, (.14, .43), (2.2, 4.8), (.07, .21))          # a loose fringe: how many stalks, how long, half how thick, and how far from its root it is closed straw with no gap
+    seam: float = .62                       # how dark it is between two withies
+    packed: tuple = None                    # `under` and `tuft` as combed thatch packed close, seen from a few paces: (layers, (half a stem's thickness, least and most, in pixels), how far stems lean from one another). None: loose straw on the dark
 
 
 def rows():
@@ -54,8 +56,8 @@ class Bed:
         self.A = np.zeros((tall, n), 'f4')
         self.t, self.n = tall, n
 
-    def stem(self, g, x0, line, r, z, col, end=.6, wrap=False):
-        """line: the stem's middle in pixels across, one a pixel along; r: half its thickness in pixels; z: how high its middle lies, a number or one a pixel."""
+    def stem(self, g, x0, line, r, z, col, end=.6, wrap=False, side=.42):
+        """side: how light a stem still is at its edge. line: the stem's middle in pixels across, one a pixel along; r: half its thickness in pixels; z: how high its middle lies, a number or one a pixel."""
         L = len(line)
         R = int(np.ceil(r))+1
         x = np.arange(L)
@@ -71,7 +73,7 @@ class Bed:
             ok = (np.abs(d) < 1) & (y >= 0) & (y < self.t)
             ok[ok] = h[ok] > self.H[y[ok], j[ok]]
             if ok.any():
-                k = (.42+.58*q[ok])*(1+.10*np.sin(3.1*o+x[ok]*.02+line[0]))
+                k = (side+(1-side)*q[ok])*(1+.10*np.sin(3.1*o+x[ok]*.02+line[0]))
                 self.H[y[ok], j[ok]], self.C[y[ok], j[ok]], self.A[y[ok], j[ok]] = h[ok], (np.asarray(col)[ok] if np.ndim(col) == 2 else np.asarray(col))*k[:, None], 1.
 
 
@@ -103,6 +105,42 @@ def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=Non
         b.stem(g, x0, line, g.uniform(*r)*n/2048, (g.uniform(0, 7)+4.*lump+i/count*6)*n/2048, c)
 
 
+def _packed(b, g, look, n, tips=None):
+    """Thatch combed and packed: layer on layer of fine stems side by side, all but parallel, the lowest already closed, so that what lies between two stems is the next one, a little darker. Sheaves of
+    a few fingers' width differ a little in tone and lie a little higher or lower. tips: where the roots of a loose end are; its stems end where they like in the last hand's width."""
+    layers, r, lean = look.packed
+    k, ppm = n/2048, n/METRES
+    base = lin(np.array(look.straw))
+    even = b.t+b.t % 2
+    sheaf = noise(int(g.integers(9999)), 6, 46, .9, stretch=.10, shape=(even, n))[:b.t]
+    comb = noise(int(g.integers(9999)), 2, 9, 1.4, stretch=.5, shape=(even, n))[:b.t]          # which way the comb went
+    b.C[:] = base*.55
+    for l in range(layers):
+        z0, tone = l*2.2*k, .74+.26*(l+1)/layers
+        pitch = 2*np.mean(r)*k*(.80 if l < 2 else 1.15)
+        for y0 in np.arange(-.04*b.t, 1.04*b.t, pitch):
+            x = g.uniform(-.3, 0)*ppm if tips is None else g.uniform(0, (.006, .03, .12, .2)[min(l, 3)])*ppm
+            once = True
+            while x < n if tips is None else once:
+                once = False
+                if tips is None:
+                    L = int(g.uniform(.22, .55)*ppm)
+                else:
+                    reach = .385+.045*float(np.clip(comb[int(np.clip(y0, 0, b.t-1)), tips], -1.6, 1.4))+.012*l
+                    L = int((reach+min(.035, abs(g.normal(0, .022)))-g.exponential(.022))*ppm-x)
+                    L = min(L, int(n//4-5*k-x))
+                if L > 20:
+                    at, y = int(x if tips is None else tips+x), y0+g.normal(0, .4*pitch)
+                    i = int(np.clip(y, 0, b.t-1)), int(at+L*.4) % n
+                    q = np.arange(L)
+                    wild = 3. if g.random() < .03*(l == layers-1) else 1.
+                    line = y+(.07*float(comb[i])+g.normal(0, lean)*wild)*(q-L*.4)+g.normal(0, .025)*q*q/L+_wave(g, L, .5*k, 70*k)
+                    s = float(np.clip(sheaf[i], -2, 2))
+                    c = _pale(base*(np.array((1, .94, .82)) if g.random() < .3 else 1), g.uniform(0, .25))
+                    b.stem(g, at, line, g.uniform(*r)*k, z0+(g.uniform(0, 1.6)+1.5*s)*k, c*tone*np.clip(g.normal(1+.13*s, .10), .6, 1.45), side=.66)
+                x += L*g.uniform(.86, .99)
+
+
 def _root(g, t, n, cells, reach):
     """Where a fringe still hangs together: solid at its root to a torn line, `reach` metres long at the least and the most, so it stays straw when it is small on the screen."""
     ppm, w = n/METRES, n//cells
@@ -113,12 +151,12 @@ def _root(g, t, n, cells, reach):
     return out
 
 
-def _finish(b, n, look, deep=1.):
+def _finish(b, n, look, deep=1., dark=.62):
     """The dark that lies between stems. Height comes back in metres."""
     ppm = n/METRES
     k = n/2048
     low = ease(-(b.H-blur(b.H, 5*k)), -.5*k, 5*k)+.6*ease(-(b.H-blur(b.H, 16*k)), -.5*k, 8*k)
-    c = b.C*np.clip(1-.62*low, .10, 1)[..., None]
+    c = b.C*np.clip(1-dark*low, .10, 1)[..., None]
     return c, b.H/ppm*deep
 
 
@@ -166,18 +204,26 @@ def wattle(look=Strand(), n=2048):
                         break
                 v += r*.86
                 i += 1
-            c, h = _finish(b, n, look)
+            c, h = _finish(b, n, look, dark=look.seam)
             G[y:y+t] = .12+.10*ease(h, 0, .02)
         elif k == 'under':
-            _straw(b, g, look, n, look.stalks, (.16, .55), look.stalk, .13, lock=look.lock)
-            c, h = _finish(b, n, look)
+            if look.packed:
+                _packed(b, g, look, n)
+            else:
+                _straw(b, g, look, n, look.stalks, (.16, .55), look.stalk, .13, lock=look.lock)
+            c, h = _finish(b, n, look, dark=.34 if look.packed else .62)
         else:
             for q in range(4):
-                _straw(b, g, look, n, look.tuft[0], look.tuft[1], look.tuft[2], .14, tips=q*n//4)
-            c, h = _finish(b, n, look)
+                if look.packed:
+                    _packed(b, g, look, n, q*n//4)
+                else:
+                    _straw(b, g, look, n, look.tuft[0], look.tuft[1], look.tuft[2], .14, tips=q*n//4)
+            c, h = _finish(b, n, look, dark=.34 if look.packed else .62)
             m = ndi.maximum_filter(b.C, (3, 3, 1))          # colour under the cut edge, or a dark line shows round each stem
             c = np.where(b.A[..., None] > 0, c, m*.7)
             A[y:y+t] = np.maximum(b.A, _root(g, t, n, 4, look.tuft[3]))
+            if look.packed:          # a soft edge, or far tips turn to scraps
+                A[y:y+t] = np.clip(1.5*blur(A[y:y+t].astype('f4'), .8*n/2048), 0, 1)
         C[y:y+t], H[y:y+t] = c, h
         y += t
     c, h, s = develop(C.clip(0, 1), H, G, METRES, 'fibre', look.depth)

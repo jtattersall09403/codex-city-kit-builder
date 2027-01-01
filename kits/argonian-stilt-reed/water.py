@@ -139,7 +139,7 @@ def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, bo
         t = np.asarray(who.tint)*R.uniform(.78, .98)
         cover.withy(m, a, b, foot, h-.10, WATTLE, col=t, seed=i, both=both, wet=(0, .34), true=True)
         u = unit(b-a)
-        wattled(m, a, b, .03, h-.13, (u[1], -u[0]), t*1.12, seed*31+i, np.linalg.norm(b-a)/2, .106, .020, 3, .18, both, who.wood, .22, -.5, .026)
+        wattled(m, a, b, .03, h-.13, (u[1], -u[0]), t*1.12, seed*31+i, np.linalg.norm(b-a)/2, .084, .0225, 3, .18, both, who.wood, .22, -.5, .026)
         if crest:
             for k in range(3):          # the last withies, thick enough to walk a hand along
                 off = .055*(1 if (i+k) % 2 else -1)

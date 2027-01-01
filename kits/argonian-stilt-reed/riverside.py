@@ -10,6 +10,7 @@ from stock import *  # noqa: F403
 from stock import CLAY, DARK, IRON, REED, RIVER, WHITE, WOOD, Mesh, V, Z, chance, cover, craft, math, np, unit, works
 import stock
 import weave
+from lite import tideline
 
 FIELD = craft.Stock(WHITE, dict(all=(.01, .115)), 4., "stone")
 GLOW = craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass")
@@ -76,22 +77,23 @@ def firering(w=1.2, seed=0, spit=True, who=RIVER, kind="cook"):
         a, q = R.uniform(0, math.tau), r*(1.0+abs(R.gauss(0, .13)))
         s = R.uniform(.005, .016)
         craft.turned(m, V(q*math.cos(a), q*math.sin(a), 0), V(R.gauss(0, .3), R.gauss(0, .3), 1), [(0, s), (s*.6, s*.6), (s*.8, .001)], FIELD, "all", sides=4, col=R.choice((.06, .10, .42, .55)), cap=False)
-    for k, (q, z, n, s) in enumerate(((.86, .060, 11, .122), (.80, .160, 9, .098))):
+    wall_ = np.array([[V(r*k*math.cos(a), r*k*math.sin(a), z+.008*math.sin(7*a+9*k)) for a in A] for k, z in ((.95, .02), (.93, .13), (.86, .205), (.70, .195), (.62, .05))])          # clay and ash packed between them: a ring, not stones put down one by one
+    m.grid("SrMud", wall_, wall_[..., :2]/4+.2, np.array([.5, .95, 1.35, 1.1, .30])[:, None, None]*np.array([1., 1.12, 1.30])*np.ones((5, 25, 1)), True)
+    for k, (q, z, n, s) in enumerate(((.95, .072, 17, .108), (.90, .165, 15, .070))):
         a = R.uniform(0, 6)
         for i in range(n):
-            a += math.tau/n*R.uniform(.80, 1.20)
-            g_ = s*R.uniform(.72, 1.24)*w/1.2
-            u = V(math.cos(a), math.sin(a), 0)
-            e = np.array([1., .97, .92])*R.choice((.34, .48, .62, .74))
-            c = lambda P, u=u, e=e: e
-            weave.rock(m, u*r*q*R.uniform(.94, 1.06)+Z*(z*R.uniform(.8, 1.1)), (g_*R.uniform(.9, 1.3), g_*R.uniform(.75, 1.), g_*R.uniform(.62, .95)), FIELD, "all", e, seed*50+i+k*20, 11, 4+k, .16)
+            a += math.tau/n
+            b = a+R.uniform(-.07, .07)
+            g_ = s*R.uniform(.88, 1.16)*w/1.2
+            e = np.array([.92, .95, 1.])*R.choice((.42, .52, .62, .72))
+            weave.rock(m, V(math.cos(b), math.sin(b), 0)*r*q*R.uniform(.97, 1.03)+Z*(z*R.uniform(.9, 1.08)), (g_*R.uniform(.95, 1.2), g_*R.uniform(.9, 1.1), g_*R.uniform(.70, .95)), FIELD, "all", e, seed*50+i+k*20, 10-3*k, 4-k, .10)
     for i in range(16):          # soot, where the flame licks them: a black skin on the side within
         a = math.tau*i/16
         u = V(math.cos(a), math.sin(a), 0)
         o = V(-u[1], u[0], 0)*r*.15
         q = [u*r*.66-o+Z*.05, u*r*.66+o+Z*.05, u*r*.70+o+Z*R.uniform(.13, .19), u*r*.70-o+Z*R.uniform(.13, .19)]
         m.quad(FIELD.mat, *q[::-1], [(.02*i, .05), (.02*i+.03, .05), (.02*i+.03, .08), (.02*i, .08)], .05, np.array([-u]*4))
-    coals(m, r*1.36, r*1.36, .10, seed)
+    coals(m, r*1.24, r*1.24, .10, seed)
     m.solid((0, 0, .11), (w, w, .22))
     m.fires = [dict(kind=kind, at=[0, 0, .15], width=w*.52, light=True, fixture="the stone fire ring", light_at=[0, 0, .95])]
     if spit:
@@ -133,26 +135,26 @@ def firebasin(w=1.1, d=.85, seed=0, who=RIVER, kind="coals"):
 
 
 def pulley(r=.10, seed=0):
-    """A block: a wheel with a deep groove that stands out past two egg-shaped cheeks, an iron strap over each that meets in a ring above, a pin through all of it. z = 0 is what it hangs from; its
-    wheel's axle at -.20-r, along y; the rope lies in the groove at .86 r."""
+    """A block: two oval cheeks of worn wood with the wheel between them, seen in the slot and at its foot, an iron strap over each that meets in a ring above, a pin through all of it. z = 0 is what
+    it hangs from; its wheel's axle at -.20-r, along y; the rope lies in the groove at .86 r. Turn it until the slot is seen."""
     m = Mesh()
     z = -.20-r
-    n = 18
+    n = 20
     A = np.linspace(0, 2*math.pi, n+1)
+    wood = np.array([1.05, .80, .58])
     for s in (-1, 1):
-        G = []
-        for k, y in ((.001, .038), (.94, .038), (1., .042), (1.02, .050), (.92, .060), (.58, .067), (.001, .069)):
-            G.append([V(k*r*.46*math.cos(a), s*y, z+r*.24+k*r*1.16*math.sin(a)) for a in A])
-        G = np.array(G)
-        uv = np.stack([G[..., 2]/WOOD.metres+.3*s, np.asarray(WOOD.v("beam0", .5+G[..., 0]/(r*2.4)))], -1)
-        m.grid(WOOD.mat, G, uv, np.array([.3, .45, .8, 1.15, 1.15, 1., .95])[:, None, None]*np.ones((7, n+1, 1))*np.array([.62, .50, .40]), True, flip=s > 0)
-        for (za, ya), (zb, yb) in zip(((-.55, .068), (.1, .073), (1.0, .068)), ((.1, .073), (1.0, .068), (1.78, .012))):
-            craft.member(m, V(0, s*ya, z+za*r), V(0, s*yb, z+zb*r), .030, .008, IRON, "strap", up=(0, 1, 0), arris=.002, col=1.5, ends=(False, False))
-        craft.turned(m, V(0, s*.073, z), (0, s, 0), [(0, .024), (.006, .024), (.008, .013), (.022, .013), (.024, .001)], IRON, "bar", sides=10, col=1.9)          # washer and pin
-    craft.turned(m, V(0, -.034, z), (0, 1, 0), [(0, r*.30), (.001, r*1.16), (.005, r*1.22), (.011, r*1.20), (.016, r*1.08), (.024, r*.88)], WOOD, "board1", sides=22, col=(1.35, 1.02, .70), cap=False)
-    craft.turned(m, V(0, .034, z), (0, -1, 0), [(0, r*.30), (.001, r*1.16), (.005, r*1.22), (.011, r*1.20), (.016, r*1.08), (.024, r*.88)], WOOD, "board1", sides=22, col=(1.35, 1.02, .70), cap=False)
-    craft.turned(m, V(0, -.012, z), (0, 1, 0), [(0, r*.89), (.024, r*.89)], WOOD, "board1", sides=22, col=.30, cap=False)          # the groove's floor, black with grease
-    e = z+r*1.78
+        G = np.array([[V(k*r*.98*math.cos(a)*(1-.12*math.sin(a)), s*y, z+r*.12+k*r*1.42*math.sin(a)) for a in A] for k, y in ((.001, .031), (.94, .031), (1., .036), (1.01, .046), (.93, .058), (.62, .068), (.001, .071))])
+        uv = np.stack([G[..., 2]/WOOD.metres+.3*s, np.asarray(WOOD.v("beam0", .5+G[..., 0]/(r*3)))], -1)
+        m.grid(WOOD.mat, G, uv, np.array([.25, .35, .7, 1.05, 1.05, .95, .9])[:, None, None]*np.ones((7, n+1, 1))*wood, True, flip=s > 0)
+        for (za, ya), (zb, yb) in zip(((-.60, .066), (.1, .075), (1.2, .068)), ((.1, .075), (1.2, .068), (1.88, .014))):
+            craft.member(m, V(0, s*ya, z+za*r), V(0, s*yb, z+zb*r), .034, .009, IRON, "strap", up=(0, 1, 0), arris=.002, col=1.3, ends=(False, False))
+        craft.turned(m, V(0, s*.074, z), (0, s, 0), [(0, .026), (.006, .026), (.008, .014), (.022, .014), (.024, .001)], IRON, "bar", sides=10, col=1.7)          # washer and pin
+    for k in (-1, 1):          # the spacers that hold the cheeks apart, over and under the wheel
+        craft.turned(m, V(0, -.034, z+r*(1.36 if k > 0 else -1.18)), (0, 1, 0), [(0, .017), (.068, .017)], WOOD, "beam0", sides=7, col=wood*.7, cap=False)
+    for s in (-1, 1):
+        craft.turned(m, V(0, -s*.027, z), (0, s, 0), [(0, r*.30), (.001, r*1.0), (.004, r*1.05), (.010, r*1.02), (.018, r*.90), (.022, r*.86)], WOOD, "board1", sides=22, col=wood*1.15, cap=False)
+    craft.turned(m, V(0, -.012, z), (0, 1, 0), [(0, r*.87), (.024, r*.87)], WOOD, "board1", sides=22, col=.30, cap=False)          # the groove's floor, black with grease
+    e = z+r*1.88
     craft.rope(m, [V(.026*math.cos(a), 0, e+.022+.026*math.sin(a)) for a in A[::2]], .008, IRON, "bar", sides=5, tail=False, col=1.5)
     for q in (-1, 1):
         craft.rope(m, [V(q*.010, 0, e+.046), V(q*.012, q*.006, (e+.046)*.4), V(-q*.004, 0, .02)], .012, REED, sides=5, tail=False)
@@ -270,6 +272,7 @@ def spearhead(m, b, d, s, l=.34, kind="barbed", col=.92):
         P = [b-d*.02, b+d*l*.35, b+d*l*.68]+[b+d*(l*.72+q*math.sin(a))+s*q*(1-math.cos(a)) for a in np.linspace(.15, math.pi+.25, 9)]
         craft.rope(m, P[:-1], .013, IRON, "bar", sides=6, tail=False, col=col)
         craft.turned(m, P[-2], P[-1]-P[-2], [(0, .0135), (.09, .001)], IRON, "bar", sides=6, col=1.15*col, cap=False)
+        craft.turned(m, P[-2], unit(P[-3]-P[-1]-s*.03), [(0, .010), (.05, .001)], IRON, "bar", sides=4, col=1.15*col, cap=False)          # its barb
         return
     if kind == "fork":
         for k in (-1, 0, 1):
@@ -385,105 +388,45 @@ def tub(r=.27, h=.34, seed=0, wood=DARK, fill=(.20, .24, .24)):
     return m
 
 
-def girth(meshes, c, reach=.34):
-    """How thick what stands at c (x, y) is, as it was built: a function of the way round and the height that gives its radius, read off the models themselves, for a thing that has to lie on them
-    (`growth`). meshes: (Mesh, (x, y, z) it stands at)."""
-    from embreex.mesh_construction import TriangleMesh
-    from embreex.rtcore_scene import EmbreeScene
-    T = []
-    for m, at in meshes:
-        for L in m.parts.values():
-            T += [np.asarray(P, float).reshape(-1, 3, 3)+np.asarray(at, float)-np.array([*c, 0.]) for P, *_ in L if len(P)]
-    T = np.concatenate(T)
-    T = T[(np.abs(T[..., :2]).min(1).max(1) < 1.) & (T[..., 2].min(1) < 2.)]
-    sc = EmbreeScene()
-    TriangleMesh(sc, T.astype("f4"))
-
-    def read(a, z):
-        """From outside inward past what is thinner than a pile (a rope, a rail's end): of the faces met from the axis out, the farthest that still joins on to the last."""
-        d, o, r = np.array([[math.cos(a), math.sin(a), 0]], "f4"), np.array([[0, 0, z]], "f4"), 0.
-        for _ in range(8):
-            h = sc.run(o+d*(r+1e-4), d, query="INTERSECT", output=1)
-            if h["primID"][0] < 0 or r+h["tfar"][0] > reach:
-                break
-            if r > .09 and h["tfar"][0] > .10:
-                break
-            r += float(h["tfar"][0])+1e-4
-        return r if r > .05 else .12
-    return read
+girth = tideline.girth
 
 
-def growth(r=.20, seed=0, up=.34, n=54, big=1., pile=None):
-    """What grows on a pile where the water comes and goes: a wet green skin 1 to 3 cm thick that lies on the wood and thins out to nothing in tongues and islands above, moss in short locks on it, shells
-    crusted into it thickest at the water, weed that hangs, and the line of scum round its foot. z = 0 is the water. r: the pile's own radius; or pile(a, z), read off it by `girth`.
-    n: shells, 8 triangles each. About 900 besides."""
+def growth(r=.20, seed=0, up=.34, pile=None, shells=1., moss=1., weed=1., drift=1.):
+    """What grows on a pile where the water comes and goes (lite/tideline.py) in this kit's own sheets. z = 0 is the water. r: the pile's own radius; or pile(a, z), read off it by `girth`."""
     m = Mesh()
-    g = np.random.default_rng([9, abs(int(seed))])
-    on = pile or (lambda a, z: r)
-    k = 20
-    A = np.linspace(0, math.tau, k+1)
-    rr = np.array([[on(a, z) for a in A[:-1]] for z in (.04, up*.5, up)])
-    rr = np.concatenate([rr, rr[:, :1]], 1)
-    wall = lambda a, z: float(np.interp(z, (.04, up*.5, up), [np.interp(a % math.tau, A, q) for q in rr]))
-    q_ = g.uniform(0, 6.3, 4)
-    top = up*(.62+.20*np.sin(2*A+q_[0])+.14*np.sin(5*A+q_[1])+g.uniform(-.16, .22, k+1))
-    top[-1] = top[0]
-    Zs = [(-.35, 0, .020), (-.03, 0, .024), (.03, 0, .026), (0, .35, .018), (0, .70, .010), (0, 1., -.006)]
-    lump = g.uniform(-.007, .008, (6, k+1))
-    lump[:, -1], lump[-1] = lump[:, 0], 0
-    G = np.array([[V(math.cos(a), math.sin(a), 0)*(wall(a, z0+f*top[j])+e+lump[i, j])+Z*(z0+f*top[j]) for j, a in enumerate(A)] for i, (z0, f, e) in enumerate(Zs)])
-    c = np.array([[.05, .07, .035], [.07, .10, .04], [.16, .21, .075], [.24, .30, .10], [.30, .33, .14], [.34, .32, .20]])[:, None]*g.uniform(.7, 1.25, (6, k+1, 1))[:, [*range(k), 0]]
-    m.grid(FIELD.mat, G, np.stack([np.broadcast_to(A*.2/4+.3*g.random(), G.shape[:2]), np.broadcast_to(np.array([.02, .045, .055, .07, .085, .10])[:, None], G.shape[:2])], -1), c, True)
-    f = REED
-    va, vb = float(f.v("bark", .1)), float(f.v("bark", .9))
-    for i in range(150):          # moss: short locks that lie down the wood, more and more apart above
-        a = g.uniform(0, math.tau)
-        h = float(np.interp(a, A, top))
-        z = h*min(1.25, g.random()**.8*1.18)
-        L, w = g.uniform(.022, .060)*(1.5-.6*z/up), g.uniform(.004, .009)
-        o = V(-math.sin(a), math.cos(a), 0)
-        e = V(math.cos(a), math.sin(a), 0)
-        b = e*(wall(a, z)+.006)+Z*z
-        t = e*(wall(a, max(0, z-L))+g.uniform(.012, .030))+Z*max(.004, z-L)+o*g.normal(0, .010)
-        col = np.array([[.34, .46, .13], [.24, .36, .10], [.46, .50, .18]])[g.integers(3)]*g.uniform(.5, 1.1)
-        u = g.random()
-        m.tris(f.mat, [b-o*w, t, b+o*w], [(u, va), (u+.01, (va+vb)/2), (u, vb)], col, [unit(e+Z*.4)]*3)
-        if i % 2:
-            b2 = b+o*w*1.6
-            m.tris(f.mat, [b2-o*w, t+o*.012-Z*.006, b2+o*w], [(u, va), (u+.01, (va+vb)/2), (u, vb)], col*.8, [unit(e+Z*.4)]*3)
-    side = g.uniform(0, 6.3, 5)          # shells sit in clumps
-    for i in range(round(n*.7)):
-        a, z = side[i % 5]+g.normal(0, .42), up*(g.random()**2.2*.95)
-        e = V(math.cos(a), math.sin(a), g.uniform(-.25, .45))
-        s = big*g.uniform(.005, .014)*(1.1-.5*max(z, 0)/up)
-        p = V(math.cos(a), math.sin(a), 0)*(wall(a, z)+.012)+Z*z
-        craft.turned(m, p, e, [(0, s*1.15), (s*1.0, s*.5)], FIELD, "all", sides=5, col=np.array([.78, .78, .68])*g.uniform(.35, .95), cap=False)
-        craft.turned(m, p+unit(e)*s*.96, e, [(0, s*.48), (.001, s*.40)], FIELD, "all", sides=4, col=.10)
-    for i in range(9):
-        a = g.uniform(0, 6.3)
-        z = up*g.uniform(.2, .6)
-        on_ = lambda z_, out: V(math.cos(a), math.sin(a), 0)*(wall(a, max(z_, 0))+out)+Z*z_
-        craft.rope(m, [on_(z, .016), on_(z*.5, .030), on_(.006, .034), on_(.004, .034+g.uniform(.03, .10))+V(-math.sin(a), math.cos(a), 0)*g.uniform(-.05, .05)], .005, REED, "bark", sides=3, tail=False, col=np.array([.20, .30, .10]))
-    w0 = .045+.018*np.sin(2*A+q_[2])+.012*np.sin(5*A+q_[3])+g.uniform(-.006, .006, k+1)          # the scum the still water holds against it, and the bits in it
-    w0[-1] = w0[0]
-    G = np.array([[V(math.cos(a), math.sin(a), 0)*(wall(a, 0)+e+f_*w0[j])+Z*h for j, a in enumerate(A)] for e, f_, h in ((.018, 0, .012), (.024, .45, .007), (.026, 1., .002))])
-    m.grid(FIELD.mat, G, np.stack([np.broadcast_to(A*.2/4, G.shape[:2]), np.broadcast_to(np.array([.03, .05, .065])[:, None], G.shape[:2])], -1), np.array([[.14, .17, .07], [.26, .28, .14], [.11, .13, .08]])[:, None]*g.uniform(.7, 1.2, (3, k+1, 1)), True, flip=True)
-    for i in range(26):
-        a, q = g.uniform(0, 6.3), .03+abs(g.normal(0, .09))
-        p = V(math.cos(a), math.sin(a), 0)*(wall(a, 0)+q)+Z*.010
-        _leaf(m, g, p, g.uniform(.012, .032))
+    tideline.pile(m, (0, 0, 0), pile or r, up, FIELD, REED, seed=seed, shells=shells, moss=moss, weed=weed, drift=drift)
+    return m
+
+
+def footing(l=2., seed=0, up=.30, **k):
+    """The same along a wall or a wattle at y = 0 that looks to -y, l long about x = 0. z = 0 is the water."""
+    m = Mesh()
+    tideline.wall(m, (-l/2, 0, 0), (1, 0), (0, -1), l, up, FIELD, REED, seed=seed, **k)
     return m
 
 
 LEAF = ((.52, .46, .18), (.40, .28, .14), (.34, .44, .16), (.62, .46, .20), (.28, .36, .12))
 
 
-def _leaf(m, g, p, l):
+def _leaf(m, g, p, l, col=None):
     """A leaf flat on the water."""
     a = g.uniform(0, 6.3)
     e, o = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
     v = float(REED.v("bark", g.uniform(.2, .8)))
-    m.quad(REED.mat, p-e*l, p-o*l*.42, p+e*l+Z*g.uniform(0, .010), p+o*l*.42, [(0, v), (.02, v-.008), (.04, v), (.02, v+.008)], np.array(LEAF[g.integers(5)])*g.uniform(.6, 1.1), np.array([Z]*4))
+    m.quad(REED.mat, p-e*l, p-o*l*.42, p+e*l+Z*g.uniform(0, .010), p+o*l*.42, [(0, v), (.02, v-.008), (.04, v), (.02, v+.008)], (np.array(LEAF[g.integers(5)]) if col is None else np.asarray(col))*g.uniform(.6, 1.1), np.array([Z]*4))
+
+
+def duckweed(l=1.8, w=.7, seed=0, n=420):
+    """Green and yellow weed that lies on still water in drifts, drawn out the way the river goes (x): thick in a few streaks, open water between, single leaves at the edge. z = 0 is the water. 2 triangles
+    a leaf."""
+    m = Mesh()
+    g = np.random.default_rng([37, abs(int(seed))])
+    lines = [(g.normal(0, l*.22), g.normal(0, w*.28), g.uniform(.10, .26)*l, g.uniform(.03, .09)*w, g.normal(0, .12)) for _ in range(7)]
+    for _ in range(n):
+        x, y, a, b, t = lines[int(g.integers(7))]
+        u, v = g.normal(0, a), g.normal(0, b)
+        _leaf(m, g, V(x+u, y+v+t*u, .012), g.uniform(.014, .046)*(1.2-.5*min(1, abs(u)/(2*a))), ((.70, .84, .26), (.88, .86, .30), (.54, .72, .22))[g.integers(3)])
+    return m
 
 
 def flotsam(w=2.4, d=1.2, seed=0, n=34, against=False):

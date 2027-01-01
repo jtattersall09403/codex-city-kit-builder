@@ -51,3 +51,9 @@
 | Moss strands drew black | The triangles were wound against their normals: check winding before colour |
 | A stove pipe shone like copper | A matt sheet darkened to soot, not the metal one |
 | A bed's foot posts grew through its blanket | `lodge.blanket(posts=)`: the foot of it hangs between them, cut no wider than the post or the held bed's own sheet shows |
+| Thatch from below read as twigs on a black board | The sheet lays its stems in packed layers, nearly parallel, the lowest already closed (`strand.Strand(packed=)`), and each course runs from lath to lath with its feet tucked behind the lower one (`cover.combed(bays=True)`): shade only under a lath |
+| A two-sided piece over the room was near black | It was wound away from the room with its normal toward it, so it was lit from behind: wind it to face the room, then give it the roof's normal |
+| Shells on a pile seen only at its edges | They were sunk in the moss: a shell stands on the skin at its own height (`tideline.pile`), in clusters spread round the whole pile |
+| Mud had a hard rim on the boards | Closed but at its edge, and there it dries pale toward the boards' own tone: a dark film draws an outline |
+| A net across a room thinned out to specks | Its twine is made (`netting.cords` on the knots `netting.slung` returns), the sheet kept for nets close by or heaped |
+| A round wrote no models and said so only in its log | A new painter is listed in kits/core/solved.json before the sheet is used |

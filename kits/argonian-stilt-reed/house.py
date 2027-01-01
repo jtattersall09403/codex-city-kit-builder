@@ -479,7 +479,7 @@ def roof(m, h, z, inside=False, seed=0):
             return
         cuts, s_ = [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13))
         big = np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 45          # a bigger roof is farther off: broader locks, fewer
-        cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.1, across=1) if wide_ else dict(wide=.60, pitch=.43, long=.60, across=1) if big else dict(wide=.36, pitch=.27)), col=tint_*soot*1.12, seed=s_, tint=tone)
+        cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.1, across=1) if wide_ else dict(wide=.62, pitch=.45, long=.62, across=1) if big else dict(wide=.36, pitch=.27)), bays=True, root=.34, feet=(.86, .50), coat=.62, col=tint_*soot*(np.array([.60, .55, .50]) if h.stuff == "wattle" else np.array([.86, .78, .72])), seed=s_, tint=tone)
     peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15*h.coat, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
     if G:
@@ -672,6 +672,14 @@ def crown(m, at, who, seed=0, full=True, hood=1.):
             a = k*math.tau/18+R.uniform(-.06, .06)
             e = V(math.cos(a), math.sin(a), 0)
             craft.rope(m, [at-Z*.50+e*.395*hood, at-Z*.62+e*.462*hood, at-Z*(.62+.1*(hood > 1)+R.uniform(.04, .12))+e*R.uniform(.50, .54)*hood], .016, REED, "cane", sides=3, tail=False, col=s*R.uniform(.55, .95))
+        if full and hood > 1:          # the straw it is drawn together from, laid down over it: bare, it is a turned bell
+            for k in range(54):
+                a, d = k*2.399+R.uniform(-.1, .1), R.uniform(-.04, .04)
+                E = [V(math.cos(a+d*q), math.sin(a+d*q), 0) for q in (0, 1, 2, 3)]
+                top_ = R.choice((-.02, -.10, -.22))
+                prof = lambda z: float(np.interp(z, (-.72, -.59, -.52, -.34, -.18, -.06, .02), (.50*hood, .455*hood, .415*hood, .27*hood, .165, .122, .112)))
+                zs = [top_+(-.70-R.uniform(0, .10)-top_)*q/3 for q in range(4)]
+                craft.rope(m, [at+Z*z_+e*(prof(z_)+R.uniform(.006, .020)) for z_, e in zip(zs, E)], R.uniform(.009, .017), REED, "cane", sides=3, tail=False, col=s*np.array([1., .95, .82])*R.uniform(.50, 1.05))
         for z, r_, n_, q_ in ((.01, .112, 5, .019), (.40, .082, 4, .016)):
             craft.coils(m, at+Z*z, r_, n_, REED, q_, sides=9, col=.95, seed=seed+n_) if full else craft.wrap(m, at+Z*(z+.03), Z, 2*r_+.03, 2*r_+.03, 1, REED, .030, up=(1, 0, 0))
         for k in range(6 if full else 3):
@@ -813,7 +821,7 @@ def inside(h, floor=True):
 
 def ribs(h, edges, step=.118, r=.0095, lo=.10, hi=.12, seed=0):
     """Round withies on a wattle house's walls as they are seen from within, for a room whose walls stand near the eye: each goes before one upright of `facing` and behind the next, has its own shade,
-    thickness and length, and ends with its butt standing out. A model of its own, set where the house stands. edges: which walls. 12 triangles between two uprights, about 200 a square metre."""
+    thickness and length, and ends tucked in behind one, short of the posts. A model of its own, set where the house stands. edges: which walls. 12 triangles between two uprights, about 200 a square metre."""
     m = Mesh()
     g = np.random.default_rng([37, abs(int(seed))])
     tint = np.asarray(h.who.tint, float)*np.asarray(h.wash or h.who.wash, float)
@@ -836,10 +844,10 @@ def ribs(h, edges, step=.118, r=.0095, lo=.10, hi=.12, seed=0):
                     for q in np.arange(2*j0, 2*j1+1)/2:
                         on = q == int(q)
                         out = (.060+q_*.7 if (int(q)+i) % 2 == 0 else .010) if on else .036
-                        P.append(V(*(a+u*min(max(L*q/n, .015), L-.015)), z+lean*(q-j0)+.006*math.sin(2.3*q+i))+side*out)
-                    if j0 and g.random() < .6:
-                        P[0] = P[0]-V(*u, 0)*g.uniform(.02, .07)+side*g.uniform(.01, .03)
-                    craft.rope(m, P, q_, REED, "bark", sides=3, tail=False, col=tint*np.array(((1., .93, .80), (1.06, .88, .66), (.84, .82, .78), (.96, .80, .60)))[g.integers(4)]*g.uniform(.42, 1.10))
+                        P.append(V(*(a+u*min(max(L*q/n, .11), L-.11)), z+lean*(q-j0)+.006*math.sin(2.3*q+i))+side*out)
+                    for e in (0, -1):          # each end tucked in behind its upright: one that stands out reads as a loose rod
+                        P[e] = P[e]-side*.022
+                    craft.rope(m, P, q_, REED, "bark", sides=3, tail=False, col=tint*np.array(((.98, .93, .82), (.98, .88, .72), (.84, .82, .78), (.90, .80, .66)))[g.integers(4)]*g.uniform(.50, .98))
                 j += k
             z += step*g.uniform(.66, 1.4)
             i += 1
