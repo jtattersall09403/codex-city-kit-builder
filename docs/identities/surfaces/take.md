@@ -11,10 +11,26 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Beds, blankets, curtains, throws, cushions** | Functions of your own, slabs | `drape.bed`, `curtain`, `over`, `cushion`, in your people's dyes (`col=`, `stripes=`). It is the same sheet as the sacks: one draw |
 | **Hides** | A rectangle | `drape.hide` with a row of `sheets/beast.py`; `beasts.hide` stays right for a wall of bands |
 | **Roots, creepers, overgrowth** | Tubes laid on a wall, `hand.root_mass` | `grown.overgrow` for a stretch of wall, `grip` for one root, `spread` for a tree's foot, `hang` under a roof. Bark is `root.strand()`; `climber.Look(deep=.55)` keeps leaf close to the stone |
-| **Baskets** | `wares.basket`, lathed cones | `basketry.basket` in one of five forms, with `wares.heap` in it |
+| **Baskets** | `wares.basket`, lathed cones | `basketry.figured` in the pattern of your people's mat, `basketry.basket` for the coarse ones, with `wares.heap` in them |
 | **Ropes and ties** | `craft.bind`, as sleeves | Nothing to change: with `coat=True` on the rope's stock each tie slants, rides up and ends in a knot |
 | **Hearths** | A ring of your own, no embers, no irons | `hearth.fire` or `ring`, then `crane`, `spit` or `trivet`, and `hearth.soot` for the hood and the wall. What they return is the row for `fire.py` |
 
-**What it costs.** A hut's roof of 41 square metres goes from about 1,400 to 9,700 triangles, a beam of three metres from 28 to 64, a board from 10 to about 22, a made bed is about 2,000. Ties cost what they did. Count the view afterwards (`python kits/core/lite/cost.py show-<lane>`), and turn far roofs to `fine=False` first.
+**The bar of each material** is the study that shows it best. Hold yours against it in the squares named, whatever your own study shows.
+
+| Material | Study (on the lane's branch, `docs/identities/<lane>/studies/`) |
+|---|---|
+| Thatch | `stilt-reed/weir.jpg` outside, `stilt-reed/WeirHouse.jpg` from below |
+| Timber, boards | `velothi/CalfShed.jpg`, `velothi/StoneBarn.jpg` |
+| Joinery | `velothi/FarmHouse.jpg` (chairs, table), `velothi/FirstTomb.jpg` (the stair's rail) |
+| Sacks | `velothi/CalfShed.jpg` |
+| Beds, throws, cloth | `velothi/FarmHouse.jpg`, `root-canopy/hung-family.jpg` |
+| Hides | `velothi/netch-farm.jpg`, `root-canopy/trunk-house.jpg` |
+| Roots, overgrowth | `velothi/ash-street.jpg`, `root-canopy/egg-gallery.jpg` |
+| Baskets, mats | `velothi/FarmHouse.jpg`, `root-canopy/sedge-lodge.jpg` |
+| Hearths | `velothi/FarmHouse.jpg`, `stilt-reed/WeirHouse.jpg` |
+
+**What it costs.** A hut's roof of 41 square metres goes from about 1,400 to 9,700 triangles, a beam of three metres from 28 to 64, a board from 10 to about 22, a made bed is about 2,000. Ties cost what they did. **A room near its limit:** in the trial, stilt-reed's rooms stood within two per cent of 40,000 before. They took all of this after the roof's lining was made a little coarser (`cover.soffit(step=.18, loose=1.2)`), and a wall of many small ties was given `replace(FIBRE, coat=False)`. Count the view afterwards (`python kits/core/lite/cost.py show-<lane>`), and turn far roofs to `fine=False` first.
 
 **Velothi and Ayleid (built in Codex)** take the same: timber and joinery, cloth and bedding, hearths, and for Velothi roots and hides.
+
+**What caught the trial out, so that it does not catch you.** Look at `stock.py` for a name you already use before you add a stock. A blanket over the game's own pallet lies on that piece's real top, from `kits/core/furnish/table.json`, not on the boards. A glowing sheet (`embers`) goes in the list of sheets that give light where your painter saves them.
