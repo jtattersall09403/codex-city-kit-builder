@@ -1,4 +1,4 @@
-{"room": "TrunkHall", "kind": "works", "whose": "the bow-shaper", "about": "A family of carvers works and sleeps from end to end of one hollow cypress, with the way up to its roots at the thick end.", "narrow": [], "table": "7f5db1dcb1d9",
+{"room": "TrunkHall", "kind": "works", "whose": "the bow-shaper", "about": "A family of carvers works and sleeps from end to end of one hollow cypress, with the way up to its roots at the thick end.", "fixed": {"ARGRcnTrunkHallHides": "raw skins laced wet into frames that are pegged to the far wall, and the frame of the way up through the roof"}, "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "reed under a hide, aired on the rail each morning", "user": "the bow-shaper", "must": true, "pose": [-6.0, 1.84, 0.42, 1.5708], "form": "ware:ReedPallet"},
   {"id": "bed2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "why": "reed under a hide, aired on the rail each morning", "user": "her son", "must": true, "pose": [-3.6, 1.84, 0.42, 1.5708], "form": "ware:ReedPallet"},

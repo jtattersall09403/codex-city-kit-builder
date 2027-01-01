@@ -80,7 +80,7 @@ def outside():
     for i in range(130):          # rootlets that hang out of the cut bank, and thicker ones that crawl down it to the water
         x = g_.uniform(-15, 17)
         y = 7.2+1.4*math.sin(x*.11)+.6*math.sin(x*.29+1)-3.2*math.exp(-(x/5.5)**4)+g_.uniform(-.2, .9)
-        if abs(x) < 2.4:
+        if abs(x) < 2.4 or i % 4 == 0:
             continue
         t = g_.uniform(.015, .10) if i % 4 else g_.uniform(.12, .22)
         l, w = g_.uniform(1.2, 4.6) if i % 4 else g_.uniform(4., 7.), g_.uniform(-.9, .9)
@@ -117,8 +117,19 @@ def outside():
             n_ = rk.unit(np.array([float(g(x-e, y)-g(x+e, y)), float(g(x, y-e)-g(x, y+e)), 2*e]))
             return np.array([x, y, float(g(x, y))]), n_
         return f
-    hang.rootlets(BF, bank(-14.5, -2.7), 34, 61, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.10)
-    hang.rootlets(BF, bank(2.7, 16.5), 34, 62, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.09)
+    hang.rootlets(BF, bank(-14.5, -2.7), 22, 61, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.10)
+    hang.rootlets(BF, bank(2.7, 16.5), 22, 62, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.09)
+    def clay(a, h):          # the cut, measured along it and up it: the roots that hold it grip it, fork, and lose themselves in it
+        b_ = 7.2+1.4*math.sin(a*.11)+.6*math.sin(a*.29+1)-3.2*math.exp(-(a/5.5)**4)
+        y = b_-4.6+4.8*np.clip(h, 0, 4.2)/4.
+        e = .2
+        return np.array([a, y, float(g(a, y))]), rk.unit(np.array([float(g(a-e, y)-g(a+e, y)), float(g(a, y-e)-g(a, y+e)), 2*e]))
+    GB = mesh.Mesh()
+    for i in range(26):
+        a_ = g_.uniform(-14, -2.9) if i % 2 else g_.uniform(2.9, 16)
+        r_ = g_.uniform(.05, .17)
+        rk.gripping.grip(GB, clay, (a_, g_.uniform(3.0, 3.9)), rk.ROOT_, r_, g_.uniform(1.8, 4.2), (g_.normal(0, .8), -1), (g_.normal(0, .2), -.55), 700+i, 4, 2 if r_ > .09 else 1, .42, .3, col=rk.DEAD*np.array([.84, .70, .54])*g_.uniform(.65, 1.1), moss=.5, near=i % 3 == 0)
+    P.put("BankGrip", 0, 0, 0, 0, "roots that grip the cut of the bank", GB, True)
     P.put("BankFace", 0, 0, 0, 0, "fine roots over the cut of the bank", BF, True)
     P.put("BankLip", 0, 0, 0, 0, "turf over the cut bank, and the roots that hang from under it", LIP, True)
     PD = mesh.Mesh()
@@ -153,7 +164,7 @@ def outside():
         hang.mossy(M_, 1., seed=7+i)
         P.put(f"DownLog{i}", x, y, None, a_, "a log that came down with the bank", M_)
     P.put("SapSkins", 0, 0, 0, 0, "skins of sap hung to thicken", M)
-    m = road.mouth(3, rk.DEAD)
+    m = road.mouth(3, rk.DEAD, 7.5)
     xs_, ys_ = np.linspace(-3.9, 3.9, 27), np.linspace(.0, 6.6, 19)          # the bank goes on over it
     A_, B_ = np.meshgrid(xs_, ys_)
     Z_ = np.maximum(ground(A_, B_+4.0, False)-.55, 3.75*np.sqrt(np.clip(1-(A_/3.0)**2, 0, 1))*np.clip(.72+B_/2.5, 0, 1))+.07*np.sin(A_*3+B_*2)+.05*np.sin(A_*7-B_*5)
@@ -168,13 +179,13 @@ def outside():
         q_ = (-3.3+.28*i_ if i_ < 5 else 2.2+.3*(i_-5))
         rk.gripping.root(m.M, rk.spline([(q_*.9, 1.9, top_(q_*.9, 1.9)+.05), (q_, .7, top_(q_, .7)+.08), (q_*1.04, -.05, max(1.2, top_(q_, .0)*.72)), (q_*1.08, -.35, .5), (q_*1.12, -.7, -.12)], 14), .10+.05*(i_ % 3), .035, rk.ROOT_, out=None, col=rk.DEAD*np.array([.9, .76, .6]), moss=.4, seed=700+i_)
     P.put("RoadMouth", 0, 4.0, .55, 0, "the mouth of the road inside the root", m.M, True)
-    P.lights.append(dict(id="mouth", at=(0, 6.6, 2.4), radius=4.2, colour=[1., .66, .32], strength=.7, why="sap that weeps by the way in, and the lamp"))
+    P.lights.append(dict(id="mouth", at=(0, 6.6, 2.4), radius=4.2, colour=[1., .62, .28], strength=.22, why="sap that weeps by the way in, and the lamp"))
     P.door("RootRoad", dict(at=(0, 4.0, .55), angle=-S, w=2.6, h=2.6), what="the dark between the roots", leaf=None)
     # the gatherers' yard
     for i, (x, y, a, row) in enumerate(((9.6, -1.6, .35, "amber"), (12.6, 3.4, 1.2, "straw"))):
         P.put(f"HideShelter{i}", x, y, None, a, "a shelter of laced hide", trade.awning(3.4, 2.8, 6+i))
     from village import hearth, lamp_arm
-    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-14, -13, 17, 6), 3300, 91, keep=lambda x, y: math.hypot(x-6.6, y+4.4) > 2. and abs(x) > 1.6 and not (3.9 < x < 6.5 and y < -6.2))):
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-14, -13, 17, 6), 2574, 91, keep=lambda x, y: math.hypot(x-6.6, y+4.4) > 2. and abs(x) > 1.6 and not (3.9 < x < 6.5 and y < -6.2))):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Hearth", 6.6, -4.4, None, .6, "a ring of clay and root for the fire", hearth())
     P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (6.6, -4.4, float(g(6.6, -4.4))+.55), .3, "it hangs from the bar over the fire, black with use")
@@ -187,11 +198,11 @@ def outside():
         P.put(f"SapJar{k}", x, y, None, i*1.1, "a jar for sap", J[k] if f"SapJar{k}" not in P.P else None)
     P.put("Trough", .6, -5.0, None, .5, "a trough under the head of the root, half full", trough())
     P.put("Jetty", 5.2, -6.7, 0, -S, "the gatherers' landing", works.jetty([(0, 0), (6., 0)], 2., rk.WOOD, rk.FIBRE, z=.7, start=True, seed=7))
-    P.put("Boat", 8.0, -14.6, -.20, 1.3, "a gatherers' boat", works.boat(4.6, 1.25, .48, rk.WOOD, "lapped", rk.FIBRE, seed=6))
+    P.put("Boat", 1.9, -11.6, -.20, .35, "a gatherers' boat", works.boat(4.6, 1.25, .48, rk.WOOD, "lapped", rk.FIBRE, seed=6))
     for i in range(5):
         x, y = 15.5+i*1.15, -3.4+.6*math.sin(i*2)
         P.put(f"Stake{i%3}", x, y, None, i, "a grave-stake", lodge.stake((2.0, 2.7, 3.3)[i % 3], 20+i) if i < 3 else None)
-    far(P, ((-16, 17, .2), (16, 18, 1.3), (-1, 24, 2.8), (-28, 12, 4), (30, 14, .8), (24, -2, 2.0), (-20, -3, 5)))
+    far(P, ((-16, 17, .2), (16, 18, 1.3), (-1, 24, 2.8), (-28, 12, 4), (30, 14, .8), (24, -2, 2.0), (-20, -3, 5)), ring=6)
     P.start = (5.2, -10.6, .7, 340)
     return P
 

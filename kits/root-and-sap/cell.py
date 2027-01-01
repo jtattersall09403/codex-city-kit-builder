@@ -210,7 +210,7 @@ class Cell:
             wide = (a1-a0)/m*(s.ri+ro)/2
             if s.flesh:
                 import fungus
-                fungus.shelf(M, d*(ro+.05)+(0, 0, z), q+math.pi, ro-s.ri+.12, wide*1.9, i+l*40, thick=.17, col=.82, top_=rk.FLESH, plain=True)
+                fungus.shelf(M, d*(ro+.05)+(0, 0, z), q+math.pi, ro-s.ri+.12, wide*1.9, i+l*40, thick=.17, col=.66, top_=rk.FLESH, plain=True)
             else:
                 craft.member(M, d*(s.ri+.03)+(0, 0, z-.045), d*(ro+.12)+(0, 0, z-.045), wide*1.20, .09, WOOD, f"board{i % 4}")
                 if i % 3 == 1:          # the root that carries it
@@ -223,6 +223,13 @@ class Cell:
             hang.bound(M, R[i]+(0, 0, .90), (0, 0, 1.), .060, 3, .012, .8, 8)
         rk.wand(M, R+(0, 0, .48), .016, row="rope", sides=5, col=.8)
         tube(M, R+(0, 0, .90), [.056, .050, .058, .048], 7, STRAND, LIVE*.95, tip=False)
+        if l == 0:          # the newel: a knotted trunk, polished by hands, that the whole stair leans on
+            n_ = R[0]*(1, 1, 0)+np.array([0, 0, l*STOREY])
+            z_ = np.linspace(-.1, 1.42, 15)
+            tube(M, n_+np.stack([.018*np.sin(z_*6), .015*np.cos(z_*5), z_], 1), [.15, .115, .105, .12, .10, .105, .125, .095, .10, .12, .07], 11, STRAND, LIVE*np.array([.95, .82, .66]), tip=True, round_=.5)
+            for h_ in (.48, 1.0):
+                hang.bound(M, n_+(0, 0, h_), (0, 0, 1.), .125, 5, .014, .85, 11)
+            s.box(n_+(0, 0, .7), (.22, .22, 1.4), 0)
         s.routes = getattr(s, "routes", {})
         s.routes[f"stair {l}"] = [np.round([(s.ri+s.a)/2*math.cos(q), (s.ri+s.a)/2*math.sin(q), l*STOREY+STOREY*(q-a0)/(a1-a0)], 3).tolist() for q in np.linspace(a0, a1, 6)]
 

@@ -137,6 +137,30 @@ def hammock(M, a, b, wide=.85, sag=.42, seed=1, dye="straw", blanket=None):
         strand.weave(M, Y.swapaxes(0, 1), N[i].swapaxes(0, 1), FIBRE, along[:, i]*1.6, np.array(DYE[blanket])*.8)
 
 
+def slung(M, a, b, wide=.78, sag=.34, seed=1, dye="straw", fan=.42):
+    """A bed of reeds slung from a to b: split reeds laced side by side across two cords, so that it bellies and every reed is seen, a spreader bar at each end and its cords fanned from there to the hook."""
+    g = rk.rng(seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f = unit((b-a)*(1, 1, 0))
+    s, L = np.array([-f[1], f[0], 0]), np.linalg.norm(b-a)
+    t0 = fan/L
+    at = lambda t: a+(b-a)*t-np.array([0, 0, 1.])*(sag*np.sin(np.clip((t-t0)/(1-2*t0), 0, 1)*math.pi)**.8+.16*min(1., min(t, 1-t)/t0))
+    n = round((L-2*fan)/.030)
+    for i in range(n+1):
+        t = t0+(1-2*t0)*i/n
+        c, w = at(t), wide/2*g.uniform(.97, 1.06)
+        rk.wand(M, [c-s*w+(0, 0, .11), c-s*w*.5+(0, 0, .025), c-(0, 0, .0), c+s*w*.5+(0, 0, .025), c+s*w+(0, 0, .11)], .0165*g.uniform(.8, 1.1), row="reed", sides=5, col=np.array(DYE[dye])*g.uniform(.66, 1.08))
+    T = np.linspace(t0, 1-t0, 15)
+    for u, h in ((-.86, .085), (-.35, .03), (.35, .03), (.86, .085)):          # what they are laced to
+        rk.wand(M, [at(t)+s*u*wide/2+(0, 0, h+.014) for t in T], .009, row="rope", sides=4, col=.8)
+    for e, t in ((a, t0), (b, 1-t0)):
+        c = at(t)+(0, 0, .07)
+        tube(M, [c-s*(wide/2+.07), c, c+s*(wide/2+.07)], [.022, .027, .022], 7, STRAND, LIVE*.8, tip=True)
+        for u in np.linspace(-1, 1, 9):
+            rk.wand(M, [c+s*u*wide/2, e+s*u*.012], .0055, row="rope", sides=3, col=.85)
+        bound(M, e+(c-e)*.06, c-e, .024, 4, .009, .8, 7)
+
+
 def bound(M, p, axis, r, n=3, cord=.009, col=.55, sides=11):
     """Cord wound n times round a pole of radius r at p."""
     p, T = np.asarray(p, float), unit(np.asarray(axis, float))
@@ -622,7 +646,7 @@ def cushions(M, n=120, size=(.10, .34), mats=(STRAND, rk.BARK), up=.25, low=None
         a, b = g.uniform(.8, 1.35), g.uniform(.7, 1.)
         Q = p+(R[:, None]*r*e)[..., None]*(np.cos(A)[None, :, None]*t1*a+np.sin(A)[None, :, None]*t2*b)
         d, j = T.query(Q.reshape(-1, 3))
-        if d.max() > .45*r+.07 or np.abs(np.einsum("...k,...k->...", Q.reshape(-1, 3)-V[j], O[j])).max() > .5*r:          # past the edge of what it would lie on
+        if d.max() > .40*r+.05 or np.abs(np.einsum("...k,...k->...", Q.reshape(-1, 3)-V[j], O[j])).max() > .5*r:          # past the edge of what it would lie on
             continue
         v, m = V[j].reshape(Q.shape), O[j].reshape(Q.shape)
         h = np.einsum("...k,...k->...", Q-v, m)

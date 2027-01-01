@@ -87,7 +87,7 @@ def outside():
     a, b = np.array([-3.2, -15.6, .55]), rim(HOUSE, 6.30, -S-.62, DECK)
     RY = hang.mossy(recentre(roots.ramp(a, b, .72, 1.35, seed=3, arched=1), mid(a, b)), .95, seed=9)
     PD = mesh.Mesh()
-    hang.cushions(RY, 150, (.08, .30), up=.25, seed=9, into=PD, keep=lambda p: p[2] > 3.2 or p[2] < 1.)
+    hang.cushions(RY, 110, (.08, .30), up=.25, seed=9, into=PD, keep=lambda p: p[2] > 3.2 or p[2] < 1.)
     P.put("RootWayMoss", *mid(a, b), 0, 0, "moss on the root that leads up", PD, True)
     P.put("RootWay", *mid(a, b), 0, 0, "a root led up to the deck, its back pared to steps", RY, True)
     # hung rooms
@@ -126,7 +126,7 @@ def outside():
     P.put("Boat", 14.6, -20.2, -.20, .4, "a boat of one log's boards", works.boat(5.2, 1.3, .5, rk.WOOD, "smooth", rk.FIBRE, seed=4))
     c = trade.awning(3.6, 3., 3)
     P.put("Shade", 7.6, -11.4, None, .5, "hides laced over the smoking floor", c)
-    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-12, -19, 14, 4), 1900, 91, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.5) > .8 and not (abs((x-8.6)*.62-(y+17.)*-.78) < 1.6 and y < -15))):
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-12, -19, 14, 4), 1500, 91, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.5) > .8 and not (abs((x-8.6)*.62-(y+17.)*-.78) < 1.6 and y < -15))):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Hearth", 4.2, -13.2, None, .2, "a ring of clay and root for the fire", hearth())
     P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (4.2, -13.2, float(g(4.2, -13.2))+.55), .3, "it hangs from the bar over the fire, black with use")

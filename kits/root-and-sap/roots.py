@@ -40,7 +40,8 @@ def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, see
             m, u = round(sides/5.3), s[i]/max(r.mean(), .3)
             c_ = np.sin(m/2*t+1.5*np.sin(u*.8+ph[1]+2*np.sin(t+ph[2]))+.8*np.sin(u*2.1+3*t+ph[0]))
             k_ = np.exp(-(((u*.55+ph[3]) % 1.-.5)/.10)**2-((np.cos(t-2.4*np.floor(u*.55+ph[3])+ph[2])-1)/.05)**2)
-            lob = lob*.75+.62*(abs(c_)**.55-.62)*(.6+.4*np.sin(u*1.3+2*t+ph[1]))+.12*np.sin(m*1.7*t+2*np.sin(u*1.9+ph[0]))+.55*k_
+            e_ = 1 if not blunt else np.clip((s[-1]-s[i])/(1.3*r[-1]), .22, 1)          # towards a worn stump the clefts close
+            lob = lob*.75+e_*.62*(abs(c_)**.55-.62)*(.6+.4*np.sin(u*1.3+2*t+ph[1]))+.12*np.sin(m*1.7*t+2*np.sin(u*1.9+ph[0]))+e_*.55*k_
         return r[i]*(1+.30*lob+.05*np.sin(5*t+ph[1]+s[i]*1.3)+.045*np.sin(round(sides/2.6)*t+ph[3]-.5*s[i]/max(r.mean(), .3))+.05*np.sin(s[i]*1.1/max(r.mean(), .3)+ph[2]))
     I = np.arange(n)[:, None]
     q = rad(I, th[None])
@@ -162,13 +163,13 @@ def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, di
     z = high*np.array([-.02, .17, .52, .84, .97, .86, .54, .18, -.02])
     y = .35*np.sin(x*.4+seed)
     P = np.vstack([(x[0]-dive*.5, y[0], -dive), np.stack([x, y, z-r], 1), (x[-1]+dive*.5, y[-1], -dive)])
-    C, w_ = great(M, P, [r*1.35, r*1.2, r, r*.92, r, r*1.2, r*1.35], state, seed=seed, plies=3, twist=.35, strands=9, sides=22, n=30)
+    C, w_ = great(M, P, [r*1.35, r*1.2, r, r*.92, r, r*1.2, r*1.35], state, seed=seed, plies=3, twist=.35, strands=7, sides=48, n=46, mat=rk.BARK)
     if grown:
         hang.hair(M, C, w_, 70, 1.8, seed, state, floor=.2)
         hang.green(M, C, w_, 190, seed+1, 1.05, side=1.3, bare=.75)
     if twin:          # a second root beside the first, crossing it at the crown
         Q = P+np.stack([0*P[:, 0], np.interp(P[:, 0], [-span/2, 0, span/2], [1.25, -.5, -1.35])*r, -.35*r-.25*r*np.cos(P[:, 0]*.5)], 1)
-        great(M, Q, [r*.75, r*.6, r*.55, r*.6, r*.75], state, seed=seed+7, plies=2, twist=.5, strands=3, sides=12, solid=False)
+        great(M, Q, [r*.75, r*.6, r*.55, r*.6, r*.75], state, seed=seed+7, plies=2, twist=.5, strands=3, sides=14, solid=False, mat=rk.BARK)
     top = lambda q: np.interp(q, x, z)
     if steps:
         c = spline(np.stack([x[1:-1]*1.10, y[1:-1], np.r_[.12, z[2:-2]+.10, .12]], 1), 60)
@@ -225,7 +226,7 @@ def ramp(a, b, r=.7, wide=1.3, state=LIVE, seed=1, rail=True, grown=True, arched
     if arched:          # a second root that leaps over the way up, as high as two men over it, and goes down by the deck
         o = -s*(wide/2+r*.75)*arched
         h = [a-f*1.9+o*1.5-(0, 0, 1.2), a+f*.1+o*1.35+(0, 0, 1.3), a*.72+b*.28+o*1.15+(0, 0, 3.3), m+o*.55+(0, 0, 4.1), a*.26+b*.74-o*.55+(0, 0, 3.75), b-o*1.35-f*.25+(0, 0, 1.7), b-o*1.75-f*.1-(0, 0, 1.2), b-o*1.5-f*.4-(0, 0, 3.4)]
-        C, w_ = great(M, h, [r*.74, r*.66, r*.56, r*.50, r*.48, r*.46, r*.44, r*.40], state, seed=seed+9, plies=3, twist=.5, strands=7, sides=48, n=70, solid=False, moss=.8, mat=rk.BARK)
+        C, w_ = great(M, h, [r*.74, r*.66, r*.56, r*.50, r*.48, r*.46, r*.44, r*.40], state, seed=seed+9, plies=3, twist=.5, strands=5, sides=48, n=52, solid=False, moss=.8, mat=rk.BARK)
         hang.hair(M, C[8:-10], w_[8:-10], 30, 1.0, seed+2, state, floor=min(a[2], b[2])+2.3)
         hang.green(M, C, w_, 100, seed+3, .48, ("fern", "fern", "ivy", "trails", "mat"), 1.1, (.85, 1., .7), k0=3, k1=len(C)-6)
     return M

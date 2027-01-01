@@ -82,7 +82,7 @@ def outside():
     P.put("TrunkMats", 0, 0, 0, 0, "root hair where the earth fell away", TM, True)
     hang.mossy(M, 1., seed=5, sides=-.12, tint=(.52, .74, .30))
     PD = mesh.Mesh()          # moss in cushions along its back and in the lee of its plates
-    hang.cushions(M, 400, (.08, .36), up=-.10, seed=5, into=PD, drift_=.40, keep=lambda p: not (abs(p[0]) < 1.1 and p[1] < 0) and not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.4 and p[2] > 4.6))
+    hang.cushions(M, 400, (.08, .24), up=-.05, seed=5, into=PD, drift_=.40, keep=lambda p: not (abs(p[0]) < 1.1 and p[1] < 0) and not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.4 and p[2] > 4.6))
     P.put("TrunkMoss", 0, 0, 0, 0, "moss on the fallen trunk", PD, True)
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", hang.held_up(M), True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")

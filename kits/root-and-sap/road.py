@@ -594,11 +594,12 @@ def fallen(seed=1, state=DEAD, long=2.6):
 
 def mouth(seed=1, state=LIVE, deep=4.4):
     """The end ring as it is met outside: roots braided into a round lip, and the way in behind it till it is dark. It opens towards -y at the origin."""
-    w = Way([(0, 0, 0), (0, deep, 0)], seed=seed, state=state).shell()
-    w.roots(7, (.10, .20))
+    w = Way([(0, 0, 0), (0, deep*.5, 0), (-.10*deep, deep*.8, 0), (-.28*deep, deep, 0)], seed=seed, state=state).shell()          # it turns, so that nobody sees its end
+    w.roots(7 if deep < 5 else 13, (.10, .20))
     M = w.M
     braided(M, (0, .2, 0), math.pi/2, 15, seed, state, (-.95, 1.0), (.10, .25), foot=1.0)
     M.shade(lambda P, N: np.clip(1.15-P[:, 1]/deep*1.0, .10, 1))
-    for r in (ring((0, deep-.05, 0), math.pi/2), ring((0, deep-.05, 0), math.pi/2)[::-1]):          # the dark where it turns
+    e_ = ring(w.at(w.L-.05), w.a1)
+    for r in (e_, e_[::-1]):          # the dark where it turns
         M.poly(STRAND, r, None, .015)
     return w

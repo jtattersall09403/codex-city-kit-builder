@@ -126,7 +126,7 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.,
                 for k_ in (1, -1):
                     sheet(M, mat, X_, U_, np.broadcast_to(o_*k_, X_.shape), np.array([.55, 1.])[:, None, None]*np.ones((1, 5, 3)))
             continue
-        sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(rows[i:j, None]/t, bot[i:j].shape[:2])+o[1], np.broadcast_to(s1[None]/t, bot[i:j].shape[:2])+o[0]], -1), N[i:j], c[i:j]*(PALE if mat == FLESH else .42))
+        sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(rows[i:j, None]/t, bot[i:j].shape[:2])+o[1], np.broadcast_to(s1[None]/t, bot[i:j].shape[:2])+o[0]], -1), N[i:j], c[i:j]*(PALE*col if mat == FLESH else .42))
     M.hull(np.concatenate([ring(.95, -.005), ring(.85, -.16), [at-f*.2, at-f*.2-(0, 0, .3)]]))
 
 

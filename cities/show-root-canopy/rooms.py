@@ -904,10 +904,7 @@ def minder_lodge():
     trade.creel(F, (p[0]*.84, p[1]*.84, 0), .24, .36, "moss", 5)
     q_ = side(7, a)[0]
     trade.creel(F, (q_[0]*.62, q_[1]*.92, 0), .17, .30, "fern", 6)
-    for i, (x_, y_) in enumerate(((1.62, .02), (1.98, .30))):          # moss for the nests, picked over and waiting
-        trade.creel(F, (x_, y_, 0), .19-.02*i, .26+.06*i, "moss", 7+i)
-        hang.pad_(F, (x_, y_, .25+.06*i), .16, rk.rng(i+3), (1.1, 1.1, .9), .5)
-    r.sol_more = [axis_box((1.62, .02, .15), (.38, .38, .3)), axis_box((1.98, .30, .16), (.36, .36, .32)), axis_box((p[0]*.84, p[1]*.84, .18), (.48, .48, .36)), axis_box((q_[0]*.62, q_[1]*.92, .15), (.34, .34, .3))]
+    r.sol_more = [axis_box((p[0]*.84, p[1]*.84, .18), (.48, .48, .36)), axis_box((q_[0]*.62, q_[1]*.92, .15), (.34, .34, .3))]
     r.stand("egg-sick", "King of the Murkmire.esp:1655ED", "egg", (p[0]*.84, p[1]*.84, .36), .4, "a cold egg, kept by her bed till it is warm")
     for i, (q, z) in enumerate(((.95, 2.52), (.80, 2.40), (.64, 2.5), (.48, 2.42), (.30, 2.5), (.12, 2.42), (3.4, 2.4), (3.6, 2.35))):
         rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .13)+(0, 0, .015), W(q, z, .17)+(0, 0, .04)], [.013, .012, .010, .007], row="bark", sides=5, col=.7)
@@ -957,7 +954,9 @@ def sedge_lodge():
     hang.litter(M, (.6, .2, .004), 2.4, 90, 8)
     hang.hanks(M, (-3.3, -.2, 3.15), (3.3, -.2, 3.15), 13, .42, 23, ("straw", "straw", "brown", "green"))
     rk.wand(M, [(-3.5, -.2, 3.16), (3.5, -.2, 3.16)], .018, row="bark", sides=5, col=.75)
-    hang.hammock(M, (3.98, .35, 1.75), (3.0, 2.45, 1.8), .8, .55, 25, "brown", "straw")
+    SB = r.deco["SedgeBeds"] = mesh.Mesh()          # two beds of reeds, one over the other, slung out of the way of the day's work
+    hang.slung(SB, (3.96, -.35, 1.72), (2.95, 2.48, 1.78), .78, .30, 25, "straw")
+    hang.slung(SB, (3.90, -.20, 2.34), (2.98, 2.44, 2.38), .72, .24, 26, "brown")
     r.deco['SedgeLodgeIn'] = mesh.Mesh()
     hang.pegs(r.deco['SedgeLodgeIn'], (1.0, 2.60, 1.95), (-.35, 2.60, 1.95), 7, 26, .36)
     sp = lambda i, x, y, look, w, d: r.spot(i, x, y, 0, look, w, d)
@@ -981,19 +980,17 @@ def sedge_lodge():
         r.sol.append(axis_box((x, y, h/2), (2*rr, 2*rr, h)))
     hang.litter(F, (1.0, 1.2, .004), 1.6, 190, 28)
     hang.litter(F, (-.4, -.5, .004), 2.6, 300, 31)
-    for i, q_ in enumerate(((3.05, 1.62), (2.72, 1.95), (3.42, 2.05))):          # baskets nested by size under the hammock
-        trade.creel(F, (*q_, 0), (.24, .17, .20)[i], (.34, .24, .42)[i], ("none", "moss", "none")[i], 95+i, (.95, .84, .62))
-        r.sol.append(axis_box((*q_, .2), (.44, .44, .4)))
-    from lite import works as works_
+    TU = mesh.Mesh()
     for i in range(3):          # rushes soaking in a dug-out trough by the loom, and a bundle beside it
-        rk.tube(F, [(.62+.0*i, 1.02+.17*i, .17), (1.0, 1.04+.17*i, .145), (1.42, 1.02+.17*i, .17)], [.085, .10, .085], 9, rk.HEART, .62+.1*i, tip=True)
+        rk.tube(TU, [(.62+.0*i, 1.02+.17*i, .17), (1.0, 1.04+.17*i, .145), (1.42, 1.02+.17*i, .17)], [.085, .10, .085], 9, rk.HEART, .62+.1*i, tip=True)
     for e_ in (.60, 1.44):
-        rk.tube(F, [(e_, .96, .20), (e_, 1.20, .17), (e_, 1.44, .20)], [.07, .09, .07], 8, rk.HEART, .7, tip=True)
+        rk.tube(TU, [(e_, .96, .20), (e_, 1.20, .17), (e_, 1.44, .20)], [.07, .09, .07], 8, rk.HEART, .7, tip=True)
     gs = rk.rng(97)
     for i in range(70):
         y_ = gs.uniform(1.04, 1.36)
-        hang.straw(F, [(.66+gs.uniform(0, .2), y_, .24), (1.0, y_+gs.normal(0, .03), .26+gs.uniform(0, .05)), (1.38+gs.uniform(-.1, .2), y_+gs.normal(0, .04), .25)], [.006, .010, .004], np.array(hang.DYE[("green", "straw")[i % 3 == 0]])*gs.uniform(.6, 1.))
-    r.sol.append(axis_box((1.02, 1.2, .15), (1.0, .6, .3)))
+        hang.straw(TU, [(.66+gs.uniform(0, .2), y_, .24), (1.0, y_+gs.normal(0, .03), .26+gs.uniform(0, .05)), (1.38+gs.uniform(-.1, .2), y_+gs.normal(0, .04), .25)], [.006, .010, .004], np.array(hang.DYE[("green", "straw")[i % 3 == 0]])*gs.uniform(.6, 1.))
+    F.add(TU, (-1.15, -.62, 0), 0.)
+    r.sol.append(axis_box((-.13, .58, .15), (1.0, .6, .3)))
     hang.shavings(F, (.35, 1.75, .004), .4, 30, 29, .01, (1.4, 1.3, .9))
     lodge_end(r, l, M, 2.8)
     r.gives = [dict(kind="trade", what="pelts bought, woven baskets sold", at=["table", "baskets"]), dict(kind="teacher", what="Archery from the archer", at=["bed-2"])]
@@ -1355,6 +1352,7 @@ def trunk_hall():
     hang.hanks(X, (-4.6, -1.35, 2.85), (-3.0, -1.35, 2.85), 6, .42, 9, ("green", "brown", "red", "straw"))
     rk.wand(X, [(-4.8, -1.35, 2.86), (-2.8, -1.35, 2.86)], .016, row="bark", sides=5, col=.7)
     hang.mobile(X, (-6.3, -.9, 3.2), 5, .7, .13, 10, .5)
+    r.fixed = {**getattr(r, "fixed", {}), "ARGRcnTrunkHallHides": "raw skins laced wet into frames that are pegged to the far wall, and the frame of the way up through the roof"}
     HD = r.deco["TrunkHallHides"] = mesh.Mesh()          # skins stretched against the far end, and the way up through the roof
     for y_, w_, h_, sd in ((-1.25, .82, 1.25, 21), (-.15, .74, 1.10, 22), (1.0, .84, 1.20, 23)):
         trade.stretched(HD, np.array([-L/2+.30, y_, .30]), (1., 0, 0), w_, h_, sd, lean=-.05, col=((.74, .56, .40), (.60, .50, .36), (.80, .66, .48))[sd % 3])
