@@ -4,130 +4,124 @@
   "reed-island-7.jpg"
  ],
  "renders_sha": [
-  "7bb15c54fd0056f3591219bdd4afd6d084549269b80eed9f096265b494591d96",
-  "9ff1694268d2137b0a5ee861b54816fe6273f13e89a76b0c53d0e88d7b381f19"
+  "19c280a4996551db218f09f751e0fed4f26fc384a5557e4615b4ace0a2eae5e7",
+  "36d1e101a3e664dbd87c284df71069b7590db1908278bb0835282d420750988b"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "vault, ribs, hung goods and fire are as full as the study; short in torn-paper patches on the bolsters, flat overlapping floor mats, one plain lattice and paper shells"
+   "score": 93,
+   "says": "vault, ribs, hung goods, lattice and fire are as full and well made as the study; short in flat floor mats where the study has deep frayed bedding, and faceted bolsters"
   },
   {
    "render": 2,
-   "score": 90,
-   "says": "as full; short in the same bolster patches and mat sheets, shells as folded paper and card cones, and a plain flat end wall"
+   "score": 92,
+   "says": "as full overhead and on the walls; short in the same flat mats and straw tufts, paper-fan shells and a plain end wall"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "mat vault, two poles, a lashed reed rib and a hung carved fish",
+   "shows": "woven vault, a bound rib, two poles and a hung dried fish",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "vault ribs with rope bands and a hanging amber lantern",
+   "shows": "bound ribs of the vault and a hung faceted amber lantern on a rope",
    "wrong": [],
    "small": [
-    "lamp glass shows a hard dark triangle in it"
+    "lantern is hard faceted"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "receding lashed ribs, lattice head, hung shells and a caged basket of shells",
+   "shows": "receding ribs, hung shells and a wire basket of shells before the lattice end",
    "wrong": [],
    "small": [
-    "hung shells in the distance are flat fans on threads",
-    "basket shells are like pale pebbles and paper cones"
+    "basket shells are rough faceted lumps"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "mat wall with two poles, a knotted cord and a thick lashed rib",
+   "shows": "woven wall with two poles, a tied rope and a rib",
    "wrong": [],
-   "small": [
-    "rope knot on the pole is a blocky loop"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "a woven hamper on the wall, lashed column, rolled mat on pegs, window",
+   "shows": "a woven wall pocket, a bound column, a rolled mat on pegs and a small window",
    "wrong": [],
    "small": [
-    "stand-in: lidded basket hangs on the wall with no peg or cord seen"
+    "a short stick sits on the column's rope band with nothing holding it"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "window, hung striped cloth, hung fish and herbs, shelves on cords, lattice, tripod",
+   "shows": "window with a hung cloth, dried fish, a net, hung shelves with pots and the tripod",
    "wrong": [],
-   "small": [
-    "end lattice is one even flat grid"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "end lattice with lamp, shelves, net on pegs, baskets on the floor",
+   "shows": "lattice end wall with lanterns and wheels, hung shelves, a bed bench and baskets on the floor",
    "wrong": [],
    "small": [
-    "end lattice has no layered frame or round panes"
+    "floor by the bed is cluttered with twigs that read as litter"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "coiled ropes on a rail across a window beside a lashed rib",
+   "shows": "rope coils on a rail before a window, a bound column and hung grasses",
    "wrong": [],
    "small": [
-    "rope coils cover the window and look alike"
+    "coils crowd the window so it can barely be seen"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "roll bolster on short legs against the mat wall",
-   "wrong": [
-    "pale straw patches on the bolsters read as torn paper stuck on"
-   ],
-   "small": []
+   "shows": "a long tied reed bolster against the woven wall",
+   "wrong": [],
+   "small": [
+    "bolster is a faceted tube with visible flat segments"
+   ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "floor mats, roll bolsters and the fire ring",
+   "shows": "reed bolsters, woven floor mats and the clay fire pit with logs",
    "wrong": [],
    "small": [
-    "mats are flat overlapping sheets",
-    "fire ring is a smooth clay torus"
+    "fire pit has no contact shadow and reads as slightly raised off the mat",
+    "mats are flat sheets with sharp laps"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "fire ring, floor mats and a row of bolsters",
+   "shows": "fire pit, overlapping woven mats with a fringe, sticks and the bolster row",
    "wrong": [
-    "pale straw patches on the bolsters read as torn paper stuck on",
-    "floor mats are stiff flat sheets with straight edges and comb fringes, and a black strap lies across them like a crack"
+    "the floor mats are flat sheets crossing one another with hard edges and loose sticks lying through them"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bolster end, round basket, cup and mat wall",
-   "wrong": [
-    "pale straw patches on the bolsters read as torn paper stuck on"
-   ],
-   "small": []
+   "shows": "bolster end, a lidded basket, a clay cup and a pale hide against the wall",
+   "wrong": [],
+   "small": [
+    "pale hide is a flat slab"
+   ]
   },
   {
    "render": 2,
@@ -139,29 +133,27 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "vault ribs, hung shells, a wicker cage and a strung net",
+   "shows": "vault ribs with large hung shells on strings and a net curtain",
    "wrong": [
-    "hung shells are flat folded paper fans on threads"
-   ],
-   "small": [
-    "a dim dark upright band runs through the air above the door"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "A3",
-   "shows": "ribs, strung floats and hung shells",
-   "wrong": [
-    "hung shells are flat folded paper fans on threads"
+    "the big hung shells are flat ribbed fans that read as folded paper"
    ],
    "small": []
   },
   {
    "render": 2,
+   "square": "A3",
+   "shows": "vault ribs with smaller hung shells and poles",
+   "wrong": [],
+   "small": [
+    "small shells are flat white cut-outs"
+   ]
+  },
+  {
+   "render": 2,
    "square": "A4",
-   "shows": "hung net frame full of shells and dried herbs",
+   "shows": "a hung rope basket full of shells with herbs and fish below",
    "wrong": [
-    "shells in the hung frame are flat card cones in rows, like little paper shades"
+    "the shells are a stack of pale card cones and wedges sitting in the sling"
    ],
    "small": []
   },
@@ -177,70 +169,64 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "end wall with arched door, wicker trap, hung ropes, fire pot",
+   "shows": "coiled rope on a column, a tall wicker trap, the arched door and the pot tripod",
    "wrong": [],
-   "small": [
-    "end wall is one even flat reed screen"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "low table by the end wall, hung fish basket, rolled mat on pegs",
+   "shows": "low table, baskets, bolster and hung fish by the columns",
    "wrong": [],
    "small": [
-    "low table is a plain slat top"
+    "table top is a plain plank with small flat red scraps"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "striped cloth hung on a rod before a window, fish and herbs above",
+   "shows": "a window with a hung patterned cloth, dried fish and herbs and a bound column",
    "wrong": [],
    "small": [
-    "cloth is a flat board with no fold"
+    "cloth is a stiff flat rectangle"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "lashed rib, mat wall and roll bolster",
-   "wrong": [
-    "pale straw patches on the bolsters read as torn paper stuck on"
-   ],
-   "small": []
+   "shows": "close columns, woven wall and reed bolsters on straw",
+   "wrong": [],
+   "small": [
+    "bolsters are faceted tubes"
+   ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "bolsters, floor mats and fire ring",
+   "shows": "bolsters, overlapping mats and the fire pit",
    "wrong": [
-    "pale straw patches on the bolsters read as torn paper stuck on",
-    "floor mats are flat sheets overlapped with straight cut edges and comb fringe"
+    "the floor mats are flat overlapping sheets with hard square edges"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "fire ring, floor mats with straw tufts and sticks, bolsters",
+   "shows": "fire pit, mats with dry straw tufts and a broken stick",
    "wrong": [
-    "floor mats are flat sheets overlapped with straight cut edges and comb fringe",
-    "pale straw patches on the bolsters read as torn paper stuck on"
+    "the straw tufts are flat dark hair decals lying on the mats"
    ],
-   "small": [
-    "straw tufts are flat dark star cards"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "a bolster with rope bands and fan end beside a lashed rib",
-   "wrong": [
-    "pale straw patches on the bolsters read as torn paper stuck on"
-   ],
-   "small": []
+   "shows": "the end of a reed bolster on a short leg against wall and column",
+   "wrong": [],
+   "small": [
+    "bolster end is a flat painted disc"
+   ]
   }
  ],
- "enough": "the hall from both its ends"
+ "enough": "these pictures show the whole of it"
 }

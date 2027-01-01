@@ -330,7 +330,7 @@ def lantern_room():
         r.stand(f"store{i+2}", n, q, why, 4.6, z=zg, inner=3.6)
     for i, (x, y, t_, w_, d_) in enumerate(((.1, -2.35, .1, 1.9, 1.1), (-2.55, -.75, 1.4, 1.7, 1.0))):          # wet feet stop at the one; guests sit on the other with their backs to the light
         W.torn_mat(m, P, (x, y), t_, w_, d_, .026+.005*i, 41+i, (.95, .8)[i])
-    for i, (n, q, why) in enumerate((("tied sack", 1.36, "rice for the pot"), ("small wide basket", 5.62, "a guest's catch, left by the stair"))):
+    for i, (n, q, why) in enumerate((("tied sack", .50, "rice for the pot"), ("small wide basket", 5.62, "a guest's catch, left by the stair"))):
         r.stand(f"store{i+7}", n, q, why, 4.4, keep=[(0, 0, 1.4)], inner=2.2)
     r.stand("store6", "wicker basket", -.02, "a guest's wet boots and nets", 4.4, keep=[(0, 0, 1.4)], inner=2.4)
     r.left = [dict(id="walls", at="zone:A", why="nobody hangs anything on the walls, because Archon's pilots steer by them")]

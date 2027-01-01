@@ -2691,11 +2691,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfLeafAmber.nif",
   "sig": "DOOR",
   "obnd": [
-   -45,
-   -8,
+   -42,
+   -5,
    -1,
-   45,
-   4,
+   42,
+   5,
    150
   ]
  },
@@ -2733,6 +2733,18 @@
    364,
    338,
    660
+  ]
+ },
+ "ARGWfDoorDark": {
+  "model": "Argonia\\WovenFloating\\ARGWfDoorDark.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -54,
+   0,
+   0,
+   54,
+   157
   ]
  },
  "ARGWfLanding": {
@@ -3231,7 +3243,7 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressCoils25.nif",
   "sig": "STAT",
   "obnd": [
-   -25,
+   -24,
    -41,
    -42,
    15,
@@ -3256,10 +3268,10 @@
   "sig": "STAT",
   "obnd": [
    -6,
-   225,
+   228,
    18,
    100,
-   291,
+   294,
    42
   ]
  },
@@ -3267,11 +3279,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressLanternroomfurbunk300.nif",
   "sig": "STAT",
   "obnd": [
-   -279,
-   53,
+   -281,
+   54,
    23,
-   -201,
-   154,
+   -203,
+   155,
    42
   ]
  },
@@ -3279,11 +3291,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressLanternroomstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -288,
-   -321,
+   -286,
+   -317,
    1,
    335,
-   296,
+   284,
    4
   ]
  },
@@ -4299,24 +4311,24 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressShells09.nif",
   "sig": "STAT",
   "obnd": [
-   -6,
-   -51,
-   -4,
-   48,
+   0,
+   -43,
+   -1,
    38,
-   33
+   42,
+   23
   ]
  },
  "ARGWfDressShells28": {
   "model": "Argonia\\WovenFloating\\ARGWfDressShells28.nif",
   "sig": "STAT",
   "obnd": [
-   -47,
+   -41,
    -45,
-   -4,
+   -1,
    5,
-   48,
-   33
+   41,
+   23
   ]
  },
  "ARGWfDressShellroompegs033": {
@@ -4337,7 +4349,7 @@
   "obnd": [
    -43,
    -31,
-   -51,
+   -52,
    30,
    43,
    4
@@ -4386,7 +4398,7 @@
    -7,
    -44,
    -42,
-   19,
+   18,
    43,
    5
   ]
@@ -4445,7 +4457,7 @@
   "obnd": [
    -287,
    -299,
-   -19,
+   -22,
    287,
    287,
    754

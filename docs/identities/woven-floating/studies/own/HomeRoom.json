@@ -3,125 +3,129 @@
   "reed-island-8.jpg"
  ],
  "renders_sha": [
-  "d45f0375c7818ee5dce6ccafd3940808efab139bc85fe4338fc4714437a512b0"
+  "c4787474c78d338f9a7a53468922fa6d27020be8c1dadb8856ce07c103a56f09"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 91,
-   "says": "as full and warm as the study; short in thin wall rails with no thick lashed posts, floor mats as stiff sheets with torn fringes, smooth blankets and paper shells"
+   "score": 92,
+   "says": "as full and warm as the study with more hung goods; short in thin wall rails and posts, saw-tooth mat fringes, smooth blankets with no folds and a blank object on the table"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "dried fish, leaf-like fillets and a lavender bunch on a line before a window",
+   "shows": "a line of hung fish, a pink leaf-like thing and lavender before a reed wall and window",
    "wrong": [
-    "two of the hung things are flat ridged leaf shapes that read as feathers or card, not fish"
+    "the big pink shape on the line is a flat ribbed paddle that reads as neither fish nor leaf"
    ],
-   "small": []
+   "small": [
+    "fish are flat painted shapes"
+   ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "hung fish, a reed sheaf, rope coil and the amber lantern",
+   "shows": "hung fish, two cloths over a rail and the faceted amber lantern",
    "wrong": [],
    "small": [
-    "sheaf head is a blocky pixel tuft"
+    "cloths are stiff flat rectangles"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "wall shelf with candle and lidded dish, herb bunches on a line",
+   "shows": "a shelf with a candle and a pink pot, and hung herb bunches",
    "wrong": [],
    "small": [
-    "stand-in: dish on the shelf"
+    "the pink vessel on the shelf is a blank faceted shape hard to name"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "herb and leaf bunches before a barred window",
+   "shows": "hung herb and leaf bunches before the window",
    "wrong": [],
    "small": [
-    "leaf bunch is a few stiff flat blades"
+    "the leaf bunch is a few large flat cards"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "window frame, wall rails and a bed with a red blanket",
+   "shows": "window frame, wall rails and the edge of the red blanket",
    "wrong": [],
    "small": [
-    "the two wall rails are thin poles offset end to end, lashed only at one end"
+    "rails are thin bare sticks with broken-looking joins"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "rolled mat on the rail, hung float trap, chest, gourd and a bed",
-   "wrong": [],
+   "shows": "a rolled mat on the wall, a netted crate, a hung jug and a bed with a sack cover",
+   "wrong": [
+    "the hung net passes down into the netted crate below so the two read as one tangle"
+   ],
    "small": [
-    "stand-in: chest stands hard against the blanket"
+    "the mat fringe is hard pointed cut-outs"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "fur-covered bed, jars, hung shells and a leather bag",
+   "shows": "large patterned jars, a hung leather bag, a bed and rolled mats",
+   "wrong": [],
+   "small": [
+    "the straw cover on the bed has a saw-tooth edge"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "window, rail and a rolled mat hung on loops over a bed",
    "wrong": [
-    "hung shells are three flat paper fans on threads"
+    "the rolled mat's fringe is a row of stiff spikes that reads as cut paper"
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "B4",
-   "shows": "window, rolled fringed mat on the rail and bed below",
-   "wrong": [],
-   "small": [
-    "rail pole ends stick out unfixed at the right"
-   ]
-  },
-  {
-   "render": 1,
    "square": "C1",
-   "shows": "bed frame with rolled mat, red blanket and floor matting",
+   "shows": "a woven bed bench with rolled mat and red blanket on a woven floor",
    "wrong": [],
    "small": [
-    "blanket edge is one thin clean sheet"
+    "blanket is one smooth weave with no fold or hem"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "floor mats, round low table and a flat loaf",
-   "wrong": [],
-   "small": [
-    "stand-in: loaf on the table",
-    "dark wavy shadow or cord across the floor by the table"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C3",
-   "shows": "cups on the round table and overlapping floor mats",
+   "shows": "woven floor mats and a round low table with a flat pale object",
    "wrong": [
-    "floor mat is a stiff flat sheet with a thick black wavy cord for an edge and a fringe of torn pixels"
+    "the pale object on the table is a blank flat blob that cannot be told as food or anything"
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "C4",
-   "shows": "bed with a dark green blanket",
+   "square": "C3",
+   "shows": "two clay mugs on the round table, overlapping fringed mats and loose straw",
    "wrong": [],
    "small": [
-    "blanket is one smooth draped sheet hiding the whole bed frame"
+    "mats lie as flat sheets with straw-card fringes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "a bed with a green striped blanket and loose straw on the floor",
+   "wrong": [],
+   "small": [
+    "blanket is a smooth lump with no hem or fold edges",
+    "straw is thin flat strips"
    ]
   }
  ],
- "enough": "one small room seen whole from its door"
+ "enough": "these pictures show the whole of it"
 }

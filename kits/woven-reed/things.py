@@ -61,15 +61,34 @@ def _fish(k):
             hung.fish(m, P.hung, V(0, 0, .015), (.43, 0, 0, .37)[k], 0., k//3)
         else:
             for x, y, l, a in ((0, 0, .39, 0.),) if k == 1 else ((-.085, 0, .36, .2), (.085, .02, .42, -.15)):
-                hung.split(m, P.hung, V(x, y, .02), l, a)
+                hung.split(m, P.hung, V(x, y, .02), l*.84, a, .38)
     return f
+
+
+def _ham(m, P, at, l, seed):
+    """A haunch smoked whole: its skin drawn into long creases from the knuckle, fat at one side, the cut end dark. 250 triangles."""
+    g, at = np.random.default_rng(seed), np.asarray(at, float)
+    q, A = g.uniform(0, TAU, 4), np.linspace(0, TAU, 15)
+    prof = [(0, .05), (.07, .075), (.16, .10), (.30, .20), (.46, .31), (.62, .36), (.78, .33), (.90, .22), (.98, .09), (1., .01)]
+    crease = lambda a, t: (1-t)**.6*(.10*abs(math.sin(4*a+q[0]+1.3*t))-.06)+.05*math.sin(9*a+q[1]+4*t)*(1-t)
+    G = np.array([[at-Z*t*l+V(.10*l*math.sin(t*2.4), 0, 0)+V(math.cos(a), .74*math.sin(a), 0)*w*l*(1+crease(a, t)+.12*math.cos(a-q[2])*t) for a in A] for t, w in prof])
+    G[:, -1] = G[:, 0]
+    tone = (V(.50, .17, .085), V(.40, .12, .07), V(.56, .24, .11))[seed % 3]
+    C = np.array([[tone*(.62+3.2*max(-.06, crease(a, t)))*(1.15-.5*abs(t-.5))+V(.16, .11, .06)*max(0, math.cos(a-q[3]))**4*(t > .3) for a in A] for t, _ in prof])
+    v = lambda t: P.skin.v("hide", .1+.8*t)
+    m.grid(P.skin.mat, G, np.array([[(.13*seed+a/TAU*.45, v(t)) for a in A] for t, _ in prof]), np.clip(C, .02, 1), True, flip=bool(np.cross(G[4, 1]-G[4, 0], G[5, 0]-G[4, 0]) @ (G[4, 0]-G[4, 7]) < 0))
+    craft.bind(m, at-Z*.045*l, Z, .078*l, 3, P.fibre, .006, 7)
 
 
 def _meat(k):
     def f(m, P):
         import fittings as F
         g = np.random.default_rng(k+5)
-        if k < 2:
+        if k == 0:                                           # no two of one shape: a great haunch and a small one behind it
+            craft.rope(m, [V(0, 0, .04), V(0, 0, -.10)], .009, P.fibre, sides=3, tail=False)
+            _ham(m, P, V(0, 0, -.08), .50, 1), _ham(m, P, V(.11, .07, -.03), .36, 2)
+            craft.rope(m, [V(0, .01, .03), V(.11, .07, -.04)], .007, P.fibre, sides=3, tail=False)
+        elif k < 2:
             l = (.62, 1.0)[k]
             craft.rope(m, [V(0, 0, .04), V(0, 0, -.12)], .010, P.fibre, sides=3, tail=False)
             for s in range(4):                                  # the net drawn together over it
@@ -83,7 +102,7 @@ def _meat(k):
 
 def _herb(k):
     def f(m, P):
-        w = (0, 3, 2, 1, 3)[k]
+        w = (0, 3, 0, 1, 3)[k]
         hung.bunch(m, P.hung, V(0, 0, .012), .92 if k == 4 else .56, k, w, cards=3+(k == 4))
         if k == 4:
             hung.bunch(m, P.hung, V(.07, .03, -.02), .72, 1, 0), hung.bunch(m, P.hung, V(-.06, .05, .0), .66, 2, 1)

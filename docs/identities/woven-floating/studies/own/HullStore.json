@@ -3,139 +3,139 @@
   "lantern-inn-7.jpg"
  ],
  "renders_sha": [
-  "61c45b625e3909ac9c55c45de9df5dfa1e3abef651ad19a184c9bd95cf04557c"
+  "d3e82cbb7a4b773eab416d9b9d1377d7e14701d80fcd64a7c12af934602ff465"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 88,
-   "says": "a full, warm, well made hold; short in flat green moss cards, paper-edged sacking patches, stiff straw and rope, and hides hung as flat sheets where the study's are stitched and draped"
+   "score": 89,
+   "says": "full, warm, well made hold; short in flat sacking, no moss or stain on clean planks, stiff straw, slings and net, plain hides"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "ceiling planks, ribs and two rope rings",
+   "shows": "ceiling planks and ribs with poles and rope slings",
    "wrong": [
-    "the rope rings are stiff many-sided hoops that stick out under the poles with nothing to hold them"
+    "the rope slings under the poles bend in hard square corners like stiff hoops, not sagging rope"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "roof planks, ridge beam and three poles lashed with rope",
+   "shows": "ceiling planks, ribs and three poles lashed in rope",
    "wrong": [],
    "small": [
-    "ridge beam has streaked stretched grain"
+    "dark gaps between ceiling planks are flat black"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "ceiling planks, ribs, top of the hide rail",
-   "wrong": [],
-   "small": []
+   "shows": "planked ceiling, ribs, tops of the hung hides and rail post",
+   "wrong": [
+    "the hung hides end in spiky torn points that stand above the rail, not tied or draped over it"
+   ],
+   "small": [
+    "plank grain is smeared in places"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "curved rib, sacking on the ceiling, hanging lamp rope and block",
+   "shows": "ribs, planking, a sacking patch and the lamp rope with a block",
    "wrong": [
-    "the sacking patches are flat pale cards with torn-paper edges laid across ribs and planks"
+    "the sacking patches are flat pale sheets with torn edges laid across ribs and planks"
    ],
    "small": [
-    "the lamp's wooden block is a plain open square"
+    "lamp block is a plain square and its rod dead straight"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "hanging net, mat, ribs and plank wall with moss",
+   "shows": "net hung from a mat, ribs, plank wall with sprigs of green",
    "wrong": [
-    "the moss is flat bright green cut-outs stuck on the planks, hanging from nothing",
-    "the sacking patches are flat pale cards with torn-paper edges laid across ribs and planks"
+    "small yellow-green sprigs stick out of bare planks like paper scraps",
+    "the sacking patches are flat pale sheets with torn edges laid across ribs and planks"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "lamp, rope coils, hanging net, painted screen, barrel on a stand, jars on a bench",
+   "shows": "lamp, rope coils, nets, painted screen, barrel on stand, jars on bench",
    "wrong": [],
    "small": [
-    "the screen is a flat lit panel with a blurred heron",
+    "screen is a flat lit panel with a blurred heron",
     "stand-in: jars and pot"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "hides hung on a rail, a post, crate, cage and sacks",
+   "shows": "hides hung from a rail, post, crate, cage and sack",
    "wrong": [],
    "small": [
-    "the hides are flat sheets with no stretch, ties or fold",
-    "stand-in: sacks"
+    "hides hang as flat sheets with no ties or stitching"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "lamp before three rope coils and a mat on the wall",
+   "shows": "lamp before rope coils and a woven mat on the wall",
    "wrong": [
-    "the moss is flat bright green cut-outs stuck on the planks, hanging from nothing"
+    "small yellow-green sprigs stick out of bare planks like paper scraps"
    ],
    "small": [
-    "the coils swell into odd knots and hang from no visible peg"
+    "coils knot oddly and hang from no visible peg",
+    "mat is a flat square on the wall"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "pot on a bench, jars, net end, wall",
-   "wrong": [
-    "the moss is flat bright green cut-outs stuck on the planks, hanging from nothing"
-   ],
+   "shows": "iron cauldron and jars on a bench beside a hanging net",
+   "wrong": [],
    "small": [
-    "stand-in: cooking pot, angular",
-    "stand-in: jars"
+    "stand-in: cauldron and jars are angular"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "benches, plank floor with straw",
+   "shows": "two benches, plank floor and loose straw",
    "wrong": [
     "the loose straw is single stiff sticks lying like dropped wire"
    ],
    "small": [
-    "the bench tops are a fine repeated stripe"
+    "a flat pink hexagon lies on the bench"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "floor, rolled mats, barrel of grain, a post",
+   "shows": "plank floor with straw, rolled hides, post and barrels",
    "wrong": [
-    "the loose straw is single stiff sticks lying like dropped wire"
+    "the loose straw is single stiff sticks and a wiry crosshatch on the boards"
    ],
    "small": [
-    "the rolls are smooth orange logs with a spiral painted on the end"
+    "rolled hides are smooth glossy logs"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "grain barrels, a net over a crate, moss on the wall",
+   "shows": "barrels of grain, net over a plank step, wall",
    "wrong": [
-    "the moss is flat bright green cut-outs stuck on the planks, hanging from nothing",
-    "the net over the crate is a stiff grid with bare ends jutting into the air past the crate's edge"
+    "a net lies as a stiff flat square over the step and hangs past its edge in the air"
    ],
    "small": [
-    "barrel staves are a streaked picture with no gaps"
+    "one green sprig on the wall"
    ]
   }
  ],
- "enough": "one long room seen whole from its door"
+ "enough": "these pictures show the whole of it"
 }

@@ -3,41 +3,45 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "163ec6b852820942516d8658a93aea815eed182279c107a5945bac5962ba09b1"
+  "7ef44f1297b740d170e2b876e61c28a8300f7dc8faf4e4846da2c357b3587e96"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 91,
-   "says": "short: full and well lit, near the study; floor litter and mat edges read as flat cards, fur and fringe edges pixelated, hides flat"
+   "score": 92,
+   "says": "full, warm, well lit room near the study; roof without purlins, flat pelt and hide, stiff straw litter"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "herbs and leaves tied on a line under reed roof, rafter",
+   "shows": "dried bunches tied on a rope line under the reed roof, rafters and a post",
    "wrong": [],
    "small": [
-    "leaf bunches flat cards"
+    "leaf bunches are flat cards",
+    "roof is the same reed strip as the wall, no purlins"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "rafter, stretched hide, hung leaf and fish, lamp",
+   "shows": "pelt on a peg, red-brown leaf, white fish and the lit lamp on the line",
    "wrong": [],
    "small": [
-    "feathered leaf reads as a flat cut-out",
-    "rafter ends in a loop on the rail above the hide, carried by little"
+    "red leaf reads as a flat cut-out",
+    "white fish is smooth and flat in colour"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "lamp, herbs on a line, window head",
+   "shows": "lamp, hung flower and leaf bunches on a line, window head",
    "wrong": [],
-   "small": []
+   "small": [
+    "rope stub ends in a floating hexagon peg",
+    "roof reeds read as pleated strips"
+   ]
   },
   {
    "render": 1,
@@ -51,30 +55,30 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "rope coils and a rolled mat slung on a rail",
-   "wrong": [
-    "the fringe of the slung mat breaks into square black-edged pixels"
-   ],
-   "small": []
+   "shows": "rope coils on a rail and a rolled mat slung below",
+   "wrong": [],
+   "small": [
+    "mat fringe is rows of star-shaped leaf cards"
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "hide, fish trap, baskets, fur on the bed",
+   "shows": "pelts, rope coil, net, baskets, reed bundle and bed fur",
    "wrong": [],
    "small": [
-    "fur edge ragged in pixel steps",
-    "trap floats read as beads"
+    "fur edge is a sawtooth",
+    "net hangs as a flat sheet"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "hung bag, gourd by window, hide on a frame",
+   "shows": "leather bag, rope, gourd by the window, hide laced in a frame",
    "wrong": [],
    "small": [
-    "stand-in: jar and gourd",
-    "hides flat, same dark stripe on both"
+    "hide is flat with one dark stripe",
+    "stand-in: jar and gourd"
    ]
   },
   {
@@ -89,16 +93,16 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed end with rolled mat and red cloth",
+   "shows": "bed end with rolled woven mat and red cloth",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "floor with mats, straw, low table",
+   "shows": "floor matting, loose straw, low woven table and bed edge",
    "wrong": [
-    "the floor mats end in hard hexagon and straight edges with straw cards laid over, pixel-edged, so the floor reads as stuck-on layers"
+    "the loose straw is single stiff sticks lying like dropped wire"
    ],
    "small": [
     "stand-in: knife and jar"
@@ -107,9 +111,9 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "table, straw litter, bed",
+   "shows": "low table, straw litter, mats and the second bed",
    "wrong": [
-    "straw litter is crossed flat lines and a blurred card in the foreground, hovering over the mats"
+    "the straw litter is a patch of crossed hard lines that reads as wire laid on the mats, not straw"
    ],
    "small": [
     "stand-in: knife and jar"
@@ -118,12 +122,12 @@
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed with sacking and a fur",
+   "shows": "bed with sacking and a fringed pelt",
    "wrong": [],
    "small": [
-    "fur is a flat sheet with comb edges"
+    "pelt is a single-toned sheet with comb edges"
    ]
   }
  ],
- "enough": "one small hut seen whole from its door"
+ "enough": "these pictures show the whole of it"
 }

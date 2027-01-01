@@ -258,4 +258,4 @@ def lit_seams(m, S, out, P, seed=0, size=(1.55, 1.35)):
             N = unit(way(*c))
             G = np.array([[at(*(k-n*w))+N*.003, at(*(k+n*w*.2))+N*.015, at(*(k+n*w))+N*.004] for k, w in ((p-d*.006, w0), (r+d*.006, w1))])
             m.grid(P.skin.mat, G, np.array([[(k, v), (k, v+.01), (k, v+.02)] for k in (0, .1)]), np.array([[V(.20, .115, .055), V(.34, .20, .10), V(.085, .05, .025)]]*2), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ N < 0))
-    K.sewn(m, P, at, way, [], [], seed, stitch=.20, seams=Q, grow=1.9, lap=.012, thread=.80)
+    K.sewn(m, P, at, way, [], [], seed, stitch=.17, seams=Q, grow=1.15, lap=.012, thread=.80)

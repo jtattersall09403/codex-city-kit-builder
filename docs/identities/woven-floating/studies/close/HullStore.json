@@ -5,11 +5,11 @@
   "lantern-inn-7.jpg"
  ],
  "renders_sha": [
-  "61c45b625e3909ac9c55c45de9df5dfa1e3abef651ad19a184c9bd95cf04557c"
+  "d3e82cbb7a4b773eab416d9b9d1377d7e14701d80fcd64a7c12af934602ff465"
  ],
  "whole": {
-  "says": "same long ribbed hold seen from its end, well filled and lit; ours short in flat moss and sacking, clean even planks, flat hides and stiff net and straw",
-  "score": 89
+  "score": 90,
+  "says": "the same long ribbed hold, well filled and lit; study richer in grime, moss, ragged matting, worn floor and tied goods"
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.3
    ],
    "render": 1,
-   "there": "ribs, deck planks, two rope rings under poles, edge of a mat",
-   "says": "study richer: frayed open-weave patches and dark worn planks with seams; ours planks good but rings are angular hoops and no patch shows here",
+   "there": "ribs, ceiling planks, poles and rope slings",
+   "says": "study richer in frayed open-weave patches and worn dark planks; ours slings angular and no patch here",
    "score": 88
   },
   {
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "ribs, deck planks, three lashed poles, ridge beam",
-   "says": "timber nearly as rich; study has chain, woven patch and worn plank ends; ours beam grain streaked, planks cleaner",
-   "score": 91
+   "there": "ceiling planks, ribs, three poles with rope lashings",
+   "says": "study richer in chain, woven patch and split plank ends; ours planks cleaner and flatter",
+   "score": 90
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.3
    ],
    "render": 1,
-   "there": "ribs, planking, hide rail and post",
-   "says": "nearly level: study's planks have more knots, splits and dark joints",
-   "score": 93
+   "there": "ribs, planking, hide tops and rail post",
+   "says": "study has more knots, splits and joints and a rail that carries the hides; ours grain smeared, hide tops spiky",
+   "score": 91
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     3.2
    ],
    "render": 1,
-   "there": "lashed poles on the ceiling with rope rings",
-   "says": "study richer: shaped timber brackets holding the poles and tied rope bundles; ours bare poles in many-sided rope hoops that hold nothing",
+   "there": "poles lashed under the ceiling with rope slings",
+   "says": "study richer: shaped brackets carrying gaff and oar, rope bundles; ours bare poles in stiff slings",
    "score": 85
   },
   {
@@ -78,9 +78,9 @@
     6.7
    ],
    "render": 1,
-   "there": "ribbed plank wall, moss, sacking, net and woven mat",
-   "says": "study richer: ragged open-weave patches, stringers, stain and wear; ours flat green moss cards and a paper-edged pale patch",
-   "score": 83
+   "there": "ribbed plank wall, net on a mat, sacking patch, green sprigs",
+   "says": "study richer in ragged lattice matting, stringers and stain; ours flat pale sheet and stray sprigs on clean planks",
+   "score": 84
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     6.8
    ],
    "render": 1,
-   "there": "painted hide screen, barrel on stand, jars, cauldron, lamps, coils",
-   "says": "nearly level: as full; study's painting and ironwork a little finer",
+   "there": "painted screen, barrel on stand, jars, pot, lamps, nets",
+   "says": "nearly level: goods as rich; study hull darker with moss and wear and the lamps banded in iron",
    "score": 94
   },
   {
@@ -106,9 +106,9 @@
     7.0
    ],
    "render": 1,
-   "there": "hung hides on a rail, post, cage and sacks",
-   "says": "study richer: draped folds and stitched hems, crates and barrels behind; ours flat ragged sheets with one stain repeated",
-   "score": 85
+   "there": "hides on rail and post, rolled hides, cage, crate, sack",
+   "says": "study richer in draped folds and stitched seams and in barrels behind; ours even-toned flat hides with saw edges",
+   "score": 91
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.9
    ],
    "render": 1,
-   "there": "rope coils, mat, hanging lamp on the ribbed wall",
-   "says": "as full; study's coils hang cleanly from pegs and it has net and sacking; ours coils swell into knots with a striped, stepped surface",
-   "score": 88
+   "there": "three rope coils, woven mat and lamp on the plank wall",
+   "says": "coils and timber nearly as rich; study has layered sacking and a lattice over the wall",
+   "score": 94
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "cooking pot and jars on a bench against the planks",
-   "says": "study richer: rope-tied crate and mossy, split hull boards; ours clean boards and a finely striped bench (pot and jars not counted)",
-   "score": 87
+   "there": "cauldron, jars on a bench, net, wall",
+   "says": "study richer in a rope-tied crate, rust pitting and mossy hull; ours cauldron smooth and planks clean",
+   "score": 89
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "benches and plank floor with loose straw",
-   "says": "study richer: split, worn planks with moss and water in the gaps; ours even planks and single stiff straws",
-   "score": 87
+   "there": "benches, jars, gapped plank floor, loose straws",
+   "says": "study floor richer in cracks, moss and water in the gaps; ours boards uniform with stick straw",
+   "score": 89
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "rolled hides, plank floor, grain barrel, post",
-   "says": "study richer: worn ragged-edged rolls and broken boards, netted crate; ours smooth orange rolls like logs",
-   "score": 87
+   "there": "plank floor, rolled hides, post, grain barrel",
+   "says": "study richer in ragged parchment rolls, netted crate and split boards; ours rolls smooth and straw wiry",
+   "score": 89
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "grain barrels, netted crate, lidded basket, moss",
-   "says": "as full; study's netted crate is a whole braced box with a fine slack net; ours net is a stiff coarse grid with ends jutting past the crate",
-   "score": 86
+   "there": "three grain barrels, lidded basket, net over a step",
+   "says": "study richer in rope-slung jars and netted crate; ours barrels good, net a stiff flat sheet",
+   "score": 91
   }
  ],
- "whole_sha": "fd481f7f134d064a928799d3a68e002f9e7c0d4fdf6991ad1936c65dce855eee"
+ "whole_sha": "6d83d44316c44d19dc45db25bb1f9b512daea7965b8791fec26a7fb83382a1bc"
 }

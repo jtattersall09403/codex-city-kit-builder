@@ -334,7 +334,7 @@ def tower_hall():
         craft.rope(m, [p+Z*.5, p], .010, P.fibre, sides=4)
         r.hold(p+Z*.5)
         TH.hang(m, "HungRice", p, float(i))
-    for i, (a_, z, k_) in enumerate(((a1+.9, 3.55, "Coils"), (a1+1.55, 3.75, "Netting"), (a1+2.3, 3.6, "Mats"), (a1+2.95, 3.8, "Coils"), (a1+3.6, 3.7, "Netting"), (a1-1.0, 3.35, "Mats"), (a1-.45, 3.9, "Netting"), (a1-1.55, 2.6, "Coils"))):          # the wall over the gallery and the stair carries what each family owns
+    for i, (a_, z, k_) in enumerate(((a1+.9, 3.55, "Coils"), (a1+1.55, 3.75, "Netting"), (a1+2.3, 3.6, "Mats"), (a1+2.95, 3.8, "Coils"), (a1+3.6, 3.7, "Netting"), (a1-1.0, 3.35, "Mats"), (a1-1.55, 2.6, "Coils"))):          # the wall over the gallery and the stair carries what each family owns
         r.dress(k_, *L_.wall(T, a_, z, .18))
     for i, (a0_, a9_, z, k_) in enumerate(((a1+.7, a1+1.5, 4.35, "herb"), (a1+1.7, a1+2.5, 4.45, "both"), (a1+2.7, a1+3.5, 4.35, "fish"), (a1-1.5, a1-.6, 4.3, "herb"), (a1-.5, a1+.4, 4.5, "both"))):
         L_.line(m, P, under(a0_, z, .30), under(a9_, z, .30), k_, 21+i)

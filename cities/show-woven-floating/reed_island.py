@@ -154,7 +154,7 @@ def build():
     # what has dropped from every sheaf that was carried over the islands: reeds lying all ways across the lays, thick about the houses and the racks
     from shapely import Point, Polygon
     for name, ring_, o_, n_, spots in (("ReedsMoot", main, np.zeros(3), 620, [hall[:2], (4.6, 5.6), (-8.6, -3.), (3.8, -8.), (6., -1.)]), ("ReedsHome", home, ho, 260, [(1., .5), (-1.4, 4.2)]), ("ReedsCook", cook, co, 300, [(-.2, .2), (-4., -1.4)])):
-        in_ = Polygon([np.asarray(p)[:2] for p in ring_]).buffer(-.7)
+        in_ = Polygon([np.asarray(p)[:2] for p in ring_]).buffer(-1.0)
         S_ = np.array([np.asarray(p, float)[:2] for p in spots])
         x0, y0, x1, y1 = in_.bounds
         where = lambda g, S_=S_, b_=(x0, y0, x1, y1): tuple(S_[int(g.integers(len(S_)))]+g.normal(0, 2.3, 2)) if g.random() < .6 else (float(g.uniform(b_[0], b_[2])), float(g.uniform(b_[1], b_[3])))
