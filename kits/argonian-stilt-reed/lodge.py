@@ -12,9 +12,9 @@ import hang
 import mason
 import riverside
 import weave
-from lite import netting
+from lite import drape, netting
 from stock import *  # noqa: F403
-from stock import CLAY, DARK, IRON, REED, RIVER, WOOD, YARN, Mesh, V, Z, chance, cover, craft, math, np, unit, works
+from stock import BEAST, CLAY, COAL, DARK, IRON, REED, RIVER, WOOD, YARN, Mesh, V, Z, chance, cover, craft, math, np, unit, works
 
 MUD = "SrMud"
 NET = netting.stock("SrNet")
@@ -52,7 +52,7 @@ def netted(m, S, a, b, r=.0045, col=(.74, .64, .46), seed=0, slack=.10, knots=Tr
 
 
 def nethammock(l=2.6, w=.80, who=RIVER, seed=0, cloth="sack", posts=True):
-    """A net bed along x: posts with a deep binding, a fan of cords from each to a bar that spreads the net, the net bellied, and a sack flung over it."""
+    """A net bed along x: posts with a deep binding, a fan of cords from each to a bar that spreads the net, the net bellied, and a sack flung over it. cloth: coarse, a fringed blanket of thick yarn in place of it."""
     m = Mesh()
     R = chance(("nethammock", seed))
     top, xb = 1.42, l*.33
@@ -82,7 +82,15 @@ def nethammock(l=2.6, w=.80, who=RIVER, seed=0, cloth="sack", posts=True):
             craft.rope(m, [p-V(s*.03, 0, .006), p+V(s*.012, 0, .018), (p+ring)/2+V(0, 0, -.018+R.uniform(-.008, .008)), ring+V(0, y*.05, 0)], .0068, REED, sides=3, tail=False, col=R.uniform(.72, 1.))
         craft.rope(m, [ring-V(s*.02, 0, .03), ring+V(0, .016, 0), ring+V(s*.05, .06, .04), V(s*(l/2+.07), 0, top+.03), ring+V(s*.05, -.06, .04), ring+V(0, -.016, 0), ring-V(s*.02, 0, .03)], .012, REED, sides=5, tail=False, col=.9)
         craft.bind(m, ring-V(s*.03, 0, .012), unit(ring-bar), .017, 4, REED, .007, sides=7, col=.9)
-    if cloth:          # thrown in: sacking that has slumped into the belly in thick folds, with one end of it hung out over the near side
+    if cloth == "coarse":          # a blanket of thick coarse yarn, folded double and thrown in, one end of it out over the near side with its fringe
+        def face(x, y):
+            y0 = -w*.5*.84
+            q = S(.5+x/(2*xb), .5+max(y, y0)/(w*.84))
+            e = max(0., y0-y)
+            return V(x, q[1]-.030*min(1, e/.04)-.012*math.sin(9*x)*min(1, e*6), q[2]+.034+.018*math.sin(7*x+2)*math.cos(6*y)-e*.96)
+        for k, (size, at_, turn, c) in enumerate((((1.0, .78), (-.04, -.13), .08, (.47, .39, .30)), ((.62, .50), (.12, -.06), -.20, (.41, .33, .25)))):
+            drape.throw(m, lambda x, y: face(x+at_[0], y+at_[1])+Z*(.040*k), YARN, size, c, turn, "sacking", seed+3*k, .024, [(.06, .11, np.array(c)*.45), (.15, .18, np.array(c)*.5), (.84, .90, np.array(c)*.45)], .016, .085, (16, 18) if not k else (12, 12))
+    elif cloth:          # thrown in: sacking that has slumped into the belly in thick folds, with one end of it hung out over the near side
         heap = weave.creases(R, 1.0, .6, 17, .085, .050)
         p_, q_ = R.uniform(0, 6), R.uniform(0, 6)
         y0 = -w*.5*.84
@@ -107,7 +115,7 @@ def nethammock(l=2.6, w=.80, who=RIVER, seed=0, cloth="sack", posts=True):
     return m
 
 
-def netframe(w=1.4, h=1.35, seed=0, lean=.30):
+def netframe(w=1.4, h=1.35, seed=0, lean=.30, twine=.0042, mesh=.090, col=(.44, .37, .28)):
     """A net being mended: a frame of poles leaned on the wall behind it, the net laced to its head and sides with a cord, sagging, torn low down, its end heaped at the foot."""
     m = Mesh()
     P = lambda x, z: V(x, -.06-lean*(1-z/h), z)
@@ -128,11 +136,11 @@ def netframe(w=1.4, h=1.35, seed=0, lean=.30):
         side = np.array([P((1 if s else -1)*b*(1-.10*abs(math.sin(2.5*math.pi*t))-.10*t), h-.03-(h-.24)*t) for t in np.linspace(0, 1, len(q))])-V(0, .03, 0)
         k = np.linspace(1, 0, q.shape[1]) if s == 0 else np.linspace(0, 1, q.shape[1])
         q = q+(side-q[:, s])[:, None]*(k**1.6)[None, :, None]
-    a_, b_ = (round((n-1)*.095/.090)+1 for n in q.shape[:2])          # its twine itself: across a room a sheet of it thins out to specks
+    a_, b_ = (round((n-1)*.095/mesh)+1 for n in q.shape[:2])          # its twine itself: across a room a sheet of it thins out to specks
     i_, j_ = np.linspace(0, q.shape[0]-1, a_), np.linspace(0, q.shape[1]-1, b_)
     f_ = np.stack([[np.interp(j_, np.arange(q.shape[1]), r) for r in q[..., k]] for k in range(3)], -1)
     f_ = np.stack([np.stack([np.interp(i_, np.arange(q.shape[0]), c) for c in f_[..., k].T], -1) for k in range(3)], -1)
-    netting.cords(m, f_, REED, .0042, (.44, .37, .28), False)
+    netting.cords(m, f_, REED, twine, col, False)
     for e in (q[0], q[-1]):
         craft.rope(m, list(e[::2])+[e[-1]], .007, REED, sides=4, tail=False, col=.8)
     S = lambda u, v: q[int(round(v*(len(q)-1))), int(round(u*(q.shape[1]-1)))]
@@ -240,19 +248,26 @@ def chart(w=.95, h=None, up=1.55, seed=0):
     m = Mesh()
     h = h or w*.70
     U, T = np.linspace(0, 1, 15), np.linspace(0, 1, 11)
-    curl = lambda u, t: .085*max(0, 1-math.hypot((1-u)*w, (1-t)*h)/.22)**1.6+.05*max(0, 1-math.hypot(u*w, t*h)/.20)**1.6
+    curl = lambda u, t: .13*max(0, 1-math.hypot((1-u)*w, (1-t)*h)/.26)**1.6+.08*max(0, 1-math.hypot(u*w, t*h)/.22)**1.6+.022*max(0, 1-min(u*w, (1-u)*w, t*h, (1-t)*h)/.045)
     G = np.array([[V((u-.5)*w, -.020-.008*math.sin(7*u+4*t+seed)-.007*math.sin(13*t+3*u)-curl(u, t), up+(.5-t)*h) for u in U] for t in T])
     uv = np.array([[(u, 1-.70*t) for u in U] for t in T])
     c = np.array([[1.-.35*min(1., curl(u, t)/.05) for u in U] for t in T])[..., None]*np.ones(3)
     f = bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[1] > 0)
     m.grid("SrChart", G, uv, c, True, flip=f)
     m.grid("SrChart", G+V(0, .004, 0), uv, c*.45, True, back=not f, flip=f)
+    edge = [*[(u, 0.) for u in U], *[(1., t) for t in T[1:]], *[(u, 1.) for u in U[::-1][1:]], *[(0., t) for t in T[::-1][1:]]]          # its rim: thick old skin, rolled on itself by the damp
+    i_ = lambda u, t: G[int(round(t*(len(T)-1))), int(round(u*(len(U)-1)))]
+    R = chance(("chart", seed))
+    P = [i_(u, t)+V((.5-u)*.012, -.004-.006*R.random(), (t-.5)*.012) for u, t in edge]
+    for a, b in ((0, 14), (14, 24), (24, 38), (38, 48)):
+        for q0, q1, r in ((a, (a+b)//2+1, R.uniform(.012, .016)), ((a+b)//2, b, R.uniform(.010, .018))):
+            craft.rope(m, P[q0:q1+1], r, BEAST, "scraped", sides=6, tail=False, col=np.array([.86, .66, .44])*R.uniform(.85, 1.1))
     for u, t in ((.045, .06), (.95, .05), (.06, .93), (.5, .035), (.55, .955)):
         craft.turned(m, V((u-.5)*w, -.018, up+(.5-t)*h), (0, -1, 0), [(0, .012), (.018, .014), (.024, .003)], craft.Stock(WOOD.mat, WOOD.rows, 2., "stone"), "end", sides=7, col=(.55, .40, .28))
     return m
 
 
-def hanks(w=1.2, n=7, seed=0, long=(.34, .62), up=0., sinkers=0):
+def hanks(w=1.2, n=7, seed=0, long=(.34, .62), up=0., sinkers=0, thick=1.):
     """A rail of pegs, and on them what a river house has most of: lines made up in hanks, tarred and bare, thick and thin, close enough to touch. sinkers: how many carry a lead."""
     m = Mesh()
     R = chance(("hanks", seed))
@@ -260,13 +275,13 @@ def hanks(w=1.2, n=7, seed=0, long=(.34, .62), up=0., sinkers=0):
     for i in range(n):
         x = -w/2+w*(i+.5)/n
         craft.turned(m, V(x, -.02, up), (0, -1, .22), [(0, .012), (.095, .010), (.10, .003)], WOOD, "beam0", sides=6, col=.8)
-        L, t = R.uniform(*long), R.choice((.0032, .0042, .0042, .0055, .0075))
-        c = np.array(R.choice(((.95, .80, .56), (.72, .58, .40), (.46, .36, .28), (.86, .66, .44))))*R.uniform(.8, 1.05)
+        L, t = R.uniform(*long), R.choice((.0032, .0042, .0042, .0055, .0075))*thick
+        c = np.array(R.choice(((.95, .80, .56), (.72, .58, .40), (.46, .36, .28), (.86, .66, .44))))*R.uniform(.8, 1.05)*(1. if thick == 1 else 1.3)
         hang.loop(m, V(x, -.040, up+.006), L, min(w/n*.46, .075), 5 if t < .008 else 4, t, c, seed*11+i, True, R.uniform(.05, .22))
         if i < sinkers:
             q = V(x+R.uniform(-.02, .02), -.085, up-L-R.uniform(.08, .16))
             craft.rope(m, [V(x, -.085, up-L*.8), q], .0035, REED, sides=3, tail=False)
-            craft.turned(m, q+Z*.012, -Z, [(0, .005), (.014, .012), (.060, .021), (.082, .018), (.090, .003)], IRON, "plate", sides=9, col=(.50, .54, .60))
+            craft.turned(m, q+Z*.012, -Z, [(0, .005*thick), (.014*thick, .012*thick), (.060*thick, .021*thick), (.082*thick, .018*thick), (.090*thick, .003)], IRON, "plate", sides=9, col=(.50, .54, .60))
     return m
 
 
@@ -428,12 +443,18 @@ def canemat(w=1.4, l=.85, seed=0, cane=.0098, col=(1., .92, .74), curl=.05, lost
     return m
 
 
-def netwall(w=.9, h=1.0, seed=0, top=1.95):
+def netwall(w=.9, h=1.0, seed=0, top=1.95, twine=0., mesh=.085, col=(.92, .78, .56)):
     """A net slung on pegs against a wall: floats along its head rope, its meshes drawn long by their own weight, its foot in folds. gear.netwall with its knots seen."""
     m = Mesh()
     R = chance(("netwall", seed))
     head = lambda u: V((u-.5)*w, -.10, top-.05*abs(math.sin(2*math.pi*u)))
-    netting.slung(m, [head(0), head(.5), head(1)], NET, h*.95, REED, slack=1.35, col=(.86, .76, .58), seed=seed, wall=(V(0, -.035, 0), V(0, -1, 0)), cell=.075, dense=1.5)
+    if twine:          # its twine itself, in lozenges a hand can go through: what is seen from across a room
+        P = netting.slung(Mesh(), [head(0), head(.5), head(1)], NET, h*.95, REED, slack=1.22, seed=seed, wall=(V(0, -.045, 0), V(0, -1, 0)), cell=mesh, dense=1.5)
+        netting.cords(m, P, REED, twine, col, True)
+        craft.rope(m, [p-V(0, .004, 0) for p in P[0]], .009, REED, sides=5, tail=False, col=.95)
+        craft.rope(m, list(P[-1]), .006, REED, sides=4, tail=False, col=.8)
+    else:
+        netting.slung(m, [head(0), head(.5), head(1)], NET, h*.95, REED, slack=1.35, col=(.86, .76, .58), seed=seed, wall=(V(0, -.035, 0), V(0, -1, 0)), cell=.075, dense=1.5)
     for k in range(3):
         craft.turned(m, head(k/2)+V(0, .10, .0), (0, -1, .2), [(0, .016), (.13, .014), (.135, .003)], WOOD, "beam0", sides=7, col=.75)
     for k in range(5):
@@ -450,6 +471,21 @@ def _plate(m, a, b, z0, z1, y, col, thick=.012, rivets=True, sheet=(IRON, "plate
                 fittings.rivet(m, V(x, y-thick/2, z), V(0, -1, 0), .0065)
 
 
+def parted(make, mats):
+    """One thing in two models, where it is over what one may cost: (all of it but those sheets, those sheets alone). make(): the whole of it."""
+    def rest():
+        m = make()
+        for k in mats:
+            m.parts.pop(k, None)
+        return m
+
+    def own():
+        m, o = make(), Mesh()
+        o.parts = {k: v for k, v in m.parts.items() if k in mats}
+        return o
+    return rest, own
+
+
 def range_(w=.85, d=.58, h=.70, pipe_=3.1, bend=(0, -.15), seed=0, kind="burner"):
     """A cook's range: old bricks laid on three sides, an iron front with a fire door over an ash door, each on two hinges with its latch, a thick hob with two ringed lids, a low brick back, and the
     pipe out of it. What burns is seen through the slots of the fire door. `fires` as fittings.stove gives them."""
@@ -457,14 +493,14 @@ def range_(w=.85, d=.58, h=.70, pipe_=3.1, bend=(0, -.15), seed=0, kind="burner"
     R = chance(("range", seed))
     y0, black = -d/2, np.array([.20, .235, .275])          # blacked iron: the sheet's own rust is brown, and this takes it out
     brick = [np.array(c) for c in ((.56, .46, .46), (.44, .40, .42), (.66, .54, .52), (.34, .33, .36), (.58, .53, .52), (.24, .24, .27), (.50, .39, .38))]          # old, each its own, and greyed by lime and smoke
-    brick = [c*np.array([.74, .86, .92]) for c in brick]
-    m.box("SrWhite", (0, 0, 0), (w+.010, d+.010, h-.01), col=(.60, .56, .50), skip="b")          # the lime they are laid in, struck all but flush with them
+    brick = [c*np.array([.88, .76, .72]) for c in brick]
+    m.box("SrClay", (0, 0, 0), (w+.004, d+.004, h-.01), col=(.56, .70, .88), skip="b")          # the gritty lime they are laid in, raked back
     fw = .46          # the iron front, between two piers
     iron = lambda s, z: not (abs(s-w/2) < fw/2+.01 and .08 < z < h-.05)
     sooty = lambda P: np.clip(1-.55*np.exp(-((np.abs(P[:, 0])-fw/2)/.10)**2)*(P[:, 2] > .25)-.25*(P[:, 2] < .09)-.28*(P[:, 2] > h-.12), .25, 1)[:, None]*np.ones(3)
-    mason.laid(m, (-w/2, y0), (w/2, y0), 0, h, iron, .072, .20, .011, .017, sooty, seed, bed=False, tones=brick, rough=.3)
+    mason.laid(m, (-w/2, y0), (w/2, y0), 0, h, iron, .076, .218, .012, .016, sooty, seed, bed=False, tones=brick, rough=.45, worn=1.)
     for a, b, s in (((-w/2, d/2), (-w/2, y0), 1), ((w/2, y0), (w/2, d/2), 2)):
-        mason.laid(m, a, b, 0, h, None, .072, .20, .011, .017, .92, seed+s, bed=False, tones=brick, rough=.3)
+        mason.laid(m, a, b, 0, h, None, .076, .218, .012, .016, .92, seed+s, bed=False, tones=brick, rough=.45, worn=1.)
     f = y0-.012
     dull = (SOOTED, "all")          # blacked iron has no shine: the sheet that the pipe wears
     grey = np.array([.085, .125, .175])
@@ -502,8 +538,8 @@ def range_(w=.85, d=.58, h=.70, pipe_=3.1, bend=(0, -.15), seed=0, kind="burner"
     craft.rope(m, [V(-w*.42, y0-.030, h-.045), V(-w*.42, y0-.085, h-.045), V(w*.42, y0-.085, h-.045), V(w*.42, y0-.030, h-.045)], .009, IRON, "bar", sides=6, tail=False, col=.8)          # a rail for cloths
     # a back of three courses, and the pipe
     t0, t1 = h+.030, h+.030+.072*3
-    m.box("SrWhite", (0, d/2-.055, t0), (w+.008, .102, t1-t0-.006), col=(.48, .45, .41))
-    mason.laid(m, (-w/2, d/2-.100), (w/2, d/2-.100), t0, t1, None, .072, .20, .011, .017, lambda P: np.clip(.42+1.6*np.abs(P[:, 0]-w*.1), .3, .85)[:, None]*np.ones(3), seed+5, bed=False, tones=brick, rough=.3)
+    m.box("SrClay", (0, d/2-.055, t0), (w+.004, .096, t1-t0-.006), col=(.50, .62, .78))
+    mason.laid(m, (-w/2, d/2-.100), (w/2, d/2-.100), t0, t1, None, .072, .218, .012, .016, lambda P: np.clip(.50+1.6*np.abs(P[:, 0]-w*.1), .4, .95)[:, None]*np.ones(3), seed+5, bed=False, tones=brick, rough=.45, worn=1.)
     for k in range(4):
         x = -w/2+w*(k+.5)/4
         craft.member(m, V(x-w/8+.008, d/2-.055, t1+.022), V(x+w/8-.008, d/2-.055, t1+.022), .135, .048, mason.CLAYS, "all", arris=.008, up=Z, col=brick[k % 4]*.62)
@@ -530,56 +566,44 @@ def range_(w=.85, d=.58, h=.70, pipe_=3.1, bend=(0, -.15), seed=0, kind="burner"
 
 
 def kindling(l=.42, n=26, seed=0):
-    """Sticks for lighting: split, snapped, thrown down by the stove, bark and chips among them."""
+    """Sticks for lighting, dropped by the stove: split laths with pale faces, thin crooked twigs with their bark, lying every way over one another."""
     m = Mesh()
     R = chance(("kindling", seed))
     for k in range(n):
-        a = R.gauss(0, .55)
-        L, r = l*R.uniform(.30, .9), R.choice((.004, .006, .009, .013))
-        c = V(R.gauss(0, l*.20), R.gauss(0, l*.15), r+.016*(k % 4)*R.random())
-        e = V(math.cos(a), math.sin(a), R.uniform(-.03, .05))*L/2
-        t = np.array([.72, .60, .48])*R.uniform(.5, 1.1)
-        craft.rope(m, [c-e, c-e*.3+V(*(R.uniform(-.006, .006) for _ in range(2)), .002), c+e*.4+V(*(R.uniform(-.007, .007) for _ in range(2)), .003), c+e], r, WOOD, "beam0", sides=5, tail=False, col=t)
+        a = R.gauss(.2, .8) if k % 4 else R.uniform(0, 3.1)
+        L, r = l*R.uniform(.35, .95), R.choice((.005, .006, .008))
+        c = V(R.gauss(0, l*.22), R.gauss(0, l*.16), r+.010*(k*5//n)+.004)
+        e = V(math.cos(a), math.sin(a), R.uniform(-.05, .07))*L/2
+        e[2] = np.clip(e[2], -(c[2]-r), c[2])
+        if k % 3 == 0:
+            weave.billet(m, c-e, c+e, r*2.1, seed*50+k, np.array([1.25, .96, .66])*R.uniform(.7, 1.))
+            continue
+        o = V(-math.sin(a), math.cos(a), 0)
+        t = np.array([.78, .60, .44])*R.uniform(.5, 1.15)
+        P = [c-e, c-e*.35+o*R.gauss(0, .014), c+e*.3+o*R.gauss(0, .014), c+e+o*R.gauss(0, .010)]
+        craft.rope(m, P, r, WOOD, "beam0", sides=5, tail=False, col=t)
+        if R.random() < .5:
+            craft.rope(m, [P[2], P[2]+e*.28+o*R.choice((-1, 1))*.030], r*.6, WOOD, "beam0", sides=4, tail=False, col=t)
     return m
 
 
 def splitlogs(w=.44, long=.40, rows=3, seed=0):
-    """Wood split for a stove and stacked, no two of a girth: quarters with their bark out and their pale heart in, rounds between, one slid off the heap."""
+    """Wood split for a stove and stacked along y: billets with a round of bark and two raw pale faces, no two of a girth, their ends not quite even, two slid off the heap. 60 triangles a log."""
     m = Mesh()
     R = chance(("splitlogs", seed))
     z = 0.
     for j in range(rows):
-        x = -w/2+.03*j
-        top = 0
-        while x < w/2-.03*j-.05:
-            r = R.uniform(.040, .070)
-            c = V(x+r, R.uniform(-.03, .03), z+r*.86)
-            a, b = c-V(0, long/2*R.uniform(.85, 1.1), 0), c+V(R.uniform(-.02, .02), long/2*R.uniform(.85, 1.1), R.uniform(-.008, .008))
-            n = R.choice((3, 3, 4, 0))
-            t = R.uniform(0, 6.3)
-            A = np.sort(t+np.array([0, 2.1, 4.2] if n == 3 else [0, 1.5, 3., 4.6] if n == 4 else np.linspace(0, 5.6, 7)))
-            A = np.r_[A, A[0]+math.tau]
-            bark = R.randrange(len(A)-1)
-            rr = np.array([R.uniform(.80, 1.12) for _ in A]); rr[-1] = rr[0]
-            tone = R.uniform(.72, 1.05)
-            E = [[q+V(math.cos(s), 0, math.sin(s))*r*k for s, k in zip(A, rr)] for q in (a, b)]
-            for i in range(len(A)-1):
-                col = np.array([.66, .54, .44] if n == 0 or i == bark else [1.5, 1.14, .78])*tone
-                v0 = float(WOOD.v("beam0" if n == 0 or i == bark else "board2", .1+.2*(i % 4)))
-                Q = [E[0][i], E[0][i+1], E[1][i+1], E[1][i]]
-                uv = [(0, v0), (0, v0+.03), (long/2, v0+.03), (long/2, v0)]
-                if np.cross(Q[1]-Q[0], Q[2]-Q[0]) @ ((Q[0]+Q[1])/2-a) < 0:
-                    Q, uv = Q[::-1], uv[::-1]
-                m.quad(WOOD.mat, *Q, uv, col)
-            for q, e, s in ((a, E[0], -1), (b, E[1], 1)):
-                pts = e[:-1]
-                if np.cross(pts[1]-pts[0], pts[2]-pts[1])[1]*s < 0:
-                    pts = pts[::-1]
-                lo, hi = WOOD.rows["end"]
-                m.poly(WOOD.mat, pts, [(.07+(p-q)[0]/2, 1-(lo+hi)/2+(p-q)[2]/2) for p in pts], np.array([1.55, 1.20, .84])*tone)
-            x += 2*r*.93
-            top = max(top, 2*r)
-        z += top*.80
+        x, top = -w/2+.045*j, 0.
+        while x < w/2-.045*j-.05:
+            r = R.uniform(.050, .074)
+            c, y = V(x+r*.92, 0, z+r*.80), R.uniform(-.035, .035)
+            h = long/2*R.uniform(.88, 1.08)
+            weave.billet(m, c+V(R.gauss(0, .006), y-h, 0), c+V(R.gauss(0, .006), y+h, R.gauss(0, .004)), r, seed*31+j*9+int(x*90), np.array([1.55, 1.22, .86])*R.uniform(.78, 1.05))
+            x, top = x+r*1.78, max(top, r*1.50)
+        z += top*.92
+    for k, (x, y, a) in enumerate(((-w*.72, .02, .35), (-w*.66, -.16, 1.1))):
+        d = V(math.sin(a), math.cos(a), 0)*long*.45
+        weave.billet(m, V(x, y, .045)-d, V(x, y, .045)+d, .055, seed+70+k, (1.5, 1.18, .84))
     m.solid((0, 0, z/2), (w, long, z))
     return m
 

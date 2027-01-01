@@ -7,10 +7,10 @@
     riverside.growth(.2)                 # weed and shell round a pile's foot, water at z = 0
 Sizes in metres."""
 from stock import *  # noqa: F403
-from stock import CLAY, DARK, IRON, REED, RIVER, WHITE, WOOD, Mesh, V, Z, chance, cover, craft, math, np, unit, works
+from stock import CLAY, COAL, DARK, IRON, REED, RIVER, WHITE, WOOD, Mesh, V, Z, chance, cover, craft, math, np, unit, works
 import stock
 import weave
-from lite import tideline
+from lite import hearth, tideline
 
 FIELD = craft.Stock(WHITE, dict(all=(.01, .115)), 4., "stone")
 GLOW = craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass")
@@ -63,8 +63,9 @@ def coals(m, w, d, z, seed=0, n=26, logs=3):
     weave.embers(m, w, d, z-.01, seed, logs)
 
 
-def firering(w=1.2, seed=0, spit=True, who=RIVER, kind="cook"):
-    """Field stones two deep on a clay pad, coals inside, forked uprights with an iron bar over them. The same fire and the same size as gear.hearth(w, w)."""
+def firering(w=1.2, seed=0, spit=True, who=RIVER, kind="cook", logs=0):
+    """Field stones two deep on a clay pad, coals inside, forked uprights with an iron bar over them. The same fire and the same size as gear.hearth(w, w).
+    logs: that many laid in like spokes over a heap of live embers (`hearth.fire`), for a fire that somebody keeps up."""
     m = Mesh()
     R = chance(("ring", seed))
     r = w/2
@@ -73,13 +74,13 @@ def firering(w=1.2, seed=0, spit=True, who=RIVER, kind="cook"):
     out = .99+.06*np.sin(2*A+q_[0])+.05*np.sin(5*A+q_[1])+.03*np.sin(9*A+q_[2])
     G = np.array([[V(r*k*q*math.cos(a), r*k*q*math.sin(a), z+.006*math.sin(9*a+20*k)*(k < 1)) for a, q in zip(A, out)] for k, z in ((1.08, -.004), (.98, .010), (.78, .030), (.5, .055), (.001, .06))])
     m.grid("SrMud", G, .3+G[..., :2]/4, np.array([.42, .62, .95, .7, .3])[:, None, None]*np.array([1., 1.16, 1.42])*np.ones((5, 25, 1)), True)
-    for i in range(70):          # cinders and flakes that have rolled out of it
+    for i in range(30 if logs else 70):          # cinders and flakes that have rolled out of it
         a, q = R.uniform(0, math.tau), r*(1.0+abs(R.gauss(0, .13)))
         s = R.uniform(.005, .016)
         craft.turned(m, V(q*math.cos(a), q*math.sin(a), 0), V(R.gauss(0, .3), R.gauss(0, .3), 1), [(0, s), (s*.6, s*.6), (s*.8, .001)], FIELD, "all", sides=4, col=R.choice((.06, .10, .42, .55)), cap=False)
     wall_ = np.array([[V(r*k*math.cos(a), r*k*math.sin(a), z+.008*math.sin(7*a+9*k)) for a in A] for k, z in ((.95, .02), (.93, .13), (.86, .205), (.70, .195), (.62, .05))])          # clay and ash packed between them: a ring, not stones put down one by one
     m.grid("SrMud", wall_, wall_[..., :2]/4+.2, np.array([.5, .95, 1.35, 1.1, .30])[:, None, None]*np.array([1., 1.12, 1.30])*np.ones((5, 25, 1)), True)
-    for k, (q, z, n, s) in enumerate(((.95, .072, 17, .108), (.90, .165, 15, .070))):
+    for k, (q, z, n, s) in enumerate(((.95, .072, 16 if logs else 17, .108), (.90, .165, 13 if logs else 15, .070))):
         a = R.uniform(0, 6)
         for i in range(n):
             a += math.tau/n
@@ -93,9 +94,12 @@ def firering(w=1.2, seed=0, spit=True, who=RIVER, kind="cook"):
         o = V(-u[1], u[0], 0)*r*.15
         q = [u*r*.66-o+Z*.05, u*r*.66+o+Z*.05, u*r*.70+o+Z*R.uniform(.13, .19), u*r*.70-o+Z*R.uniform(.13, .19)]
         m.quad(FIELD.mat, *q[::-1], [(.02*i, .05), (.02*i+.03, .05), (.02*i+.03, .08), (.02*i, .08)], .05, np.array([-u]*4))
-    coals(m, r*1.24, r*1.24, .10, seed)
+    if logs:
+        hearth.fire(m, (0, 0, .055), r*.60, COAL, WOOD, logs=logs, seed=seed)
+    else:
+        coals(m, r*1.24, r*1.24, .10, seed)
     m.solid((0, 0, .11), (w, w, .22))
-    m.fires = [dict(kind=kind, at=[0, 0, .15], width=w*.52, light=True, fixture="the stone fire ring", light_at=[0, 0, .95])]
+    m.fires = [dict(kind=kind, at=[0, 0, .15], width=w*.52, light=True, fixture="the stone fire ring", light_at=[0, 0, .95], **({'own_logs': True} if logs else {}))]
     if spit:
         for s in (-1, 1):
             works.pole(m, (s*w*.46, 0, .02), (s*w*.45, 0, 1.10), .030, who.wood, sides=7, col=.8, seed=s)
@@ -171,6 +175,26 @@ def cork(m, p, e, l, r, tone=1., seed=0, sides=9):
         craft.turned(m, q-d*.001, d, [(0, r*.41), (-r*.25, r*.34), (-r*.3, r*.01)], WOOD, "end", sides=sides, col=c*.16, cap=False)
 
 
+def lumpcork(m, p, e, r, tone=1., seed=0):
+    """A float cut out of bark with a knife: as thick as it is long, flats and hollows all over it, a burnt hole through it along e. 130 triangles."""
+    R = chance(("lumpcork", seed))
+    e = unit(e)
+    x = unit(np.cross(e, Z if abs(e[2]) < .9 else V(1, 0, 0)))
+    y = np.cross(e, x)
+    A = np.linspace(0, math.tau, 10)
+    F = [(-.92, .26), (-.86, .62), (-.45, .96), (.05, 1.04), (.50, .94), (.84, .60), (.92, .26)]
+    N = np.array([[R.gauss(0, .065) for _ in A] for _ in F])
+    N[:, -1] = N[:, 0]
+    G = np.array([[p+e*r*(f*R.uniform(.96, 1.04) if 0 < j < 6 else f)+(x*math.cos(a)+y*math.sin(a))*r*q*(1+N[j, i]) for i, a in enumerate(A)] for j, (f, q) in enumerate(F)])
+    G[:, -1] = G[:, 0]
+    C = np.array([.45, .85, 1., 1.05, 1., .85, .45])[:, None, None]*(1+2.2*N[..., None])*np.array([1.22, .90, .60])*tone
+    u = R.random()
+    uv = np.array([[(u+j*r*.34/WOOD.metres, float(WOOD.v("beam1", .1+.8*abs(a/math.pi-1)))) for a in A] for j in range(7)])
+    m.grid(WOOD.mat, G, uv, C, True, flip=bool(np.cross(G[3, 1]-G[3, 0], G[4, 0]-G[3, 0]) @ (G[3, 0]-p) < 0))
+    for j, d in ((0, -e), (6, e)):
+        craft.turned(m, p+d*r*.925, d, [(0, r*.28), (-r*.16, r*.2), (-r*.2, .001)], WOOD, "end", sides=8, col=.10, cap=False)
+
+
 def strung(m, P, r=.008, col=1., wander=.006, seed=0):
     """A cord of two strands that turn round each other through the points P."""
     P = np.array(P, float)
@@ -205,11 +229,28 @@ def floats(P, n=7, r=.055, seed=0):
     return m
 
 
-def floatheap(n=11, seed=0, r=.26):
-    """Cork floats off a net in a heap, strung on their twisted cord, which runs off over the floor."""
+def floatheap(n=11, seed=0, r=.26, rough=False):
+    """Cork floats off a net in a heap, strung on their twisted cord, which runs off over the floor. rough: round lumps cut with a knife, as the bark gave them, heaped three deep."""
     m = Mesh()
     R = chance(("heap", seed))
     Q = []
+    if rough:
+        up = [(0., n*.55, 1.), (.072, n*.33, .62), (.138, n*.12, .28)]
+        k0 = 0
+        for z, q_, far in up:
+            c = max(1, round(q_))
+            for i in range(c):
+                a, q = i*2.4+z*9, r*far*math.sqrt((i+.5)/c)*1.05
+                k = R.uniform(.042, .060)
+                e = unit(V(math.cos(a+1.57+R.uniform(-.7, .7)), math.sin(a+1.57+R.uniform(-.7, .7)), R.uniform(-.35, .35)))
+                p = V(q*math.cos(a), q*math.sin(a), k*.95+z)
+                lumpcork(m, p, e, k, R.uniform(.62, 1.12), k0)
+                Q += [p-e*k*1.02, p-e*k*1.35+Z*.012, p+Z*k*1.1, p+e*k*1.3+Z*.010, p+e*k*1.02] if z and i % 2 else [p-e*k*1.02, p+e*k*1.02, p+e*k*1.4-Z*.01]
+                k0 += 1
+        strung(m, Q[::1], .0085, 1.)
+        e = Q[-1]
+        strung(m, [V(.10, -r*.8, .03), V(r*1.2, -r*.9, .010), V(r*1.7, -r*.2, .009), V(r*1.5, r*.5, .009), V(r*1.9, r*.8, .009)], .0085, 1.05)
+        return m
     for i in range(n):
         a, q = i*2.4, r*math.sqrt((i+.5)/n)*1.05
         top = i < 4
@@ -262,6 +303,61 @@ HEADS = dict(          # half a blade's outline, tip last: (how far along, how f
     leaf=[(0, .040), (.12, .060), (.32, .155), (.52, .150), (.80, .070), (1., .0)])
 
 
+STEEL = np.array([1.02, 1.08, 1.16])
+
+
+def drawn(m, P, r0, r1, col=1., flat=1., sides=6, way=None, row="bar"):
+    """A bar drawn out under the hammer along the points P: r0 thick at the first, r1 at the last. flat: how much thinner it is along `way` than across."""
+    P = np.array(P, float)
+    T = np.gradient(P, axis=0)
+    w = unit(np.asarray(way if way is not None else np.cross(T[0], Z if abs(unit(T[0])[2]) < .9 else V(1, 0, 0)), float))
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    A = np.linspace(0, math.tau, sides+1)
+    G = []
+    for p, t, k in zip(P, T, L/L[-1]):
+        t = unit(t)
+        x = unit(w-t*(w @ t))
+        y = np.cross(t, x)
+        r = r0+(r1-r0)*k
+        G.append([p+x*r*flat*math.cos(a)+y*r*math.sin(a) for a in A])
+    G = np.array(G)
+    uv = np.stack(np.broadcast_arrays((L/IRON.metres)[:, None], np.asarray(IRON.v(row, .1+.8*np.abs(A/math.pi-1)))[None]), -1)
+    m.grid(IRON.mat, G, uv, np.asarray(col, float)*np.ones(3), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-P[0]) < 0))
+
+
+def forged(m, b, d, s, l=.34, kind="barbed", col=1.):
+    """A smith's head from b along d, flat along s: a socket rolled round the shaft with its rim and rivet, a square neck, a slim blade with a rib standing down its middle and bright ground edges, and barbs drawn out
+    and bent back from it. kind: barbed, twice, leaf, or gaff, a hook that thins to its point with a barb inside it. 400 to 500 triangles."""
+    b, d, s = np.asarray(b, float), unit(d), unit(s)
+    o = np.cross(s, d)
+    c = STEEL*col
+    craft.turned(m, b-d*.14, d, [(0, .029), (.004, .033), (.018, .033), (.024, .028), (.13, .021), (.20, .012)], IRON, "bar", sides=8, col=c*.72)
+    craft.turned(m, b-d*.075+o*.022, o, [(0, .010), (.005, .008), (.008, .002)], IRON, "bar", sides=6, col=c*1.2)
+    if kind == "gaff":
+        q = .25*l
+        P = [b+d*.05, b+d*l*.35, b+d*l*.68]+[b+d*(l*.72+q*math.sin(a))+s*q*(1-math.cos(a)) for a in np.linspace(.15, math.pi+.45, 11)]
+        drawn(m, P, .0135, .0025, c, sides=8)
+        drawn(m, [P[-3], P[-3]-s*.020+d*.012, P[-3]-s*.030+d*.034], .0075, .001, c*1.25, sides=4)
+        return
+    drawn(m, [b+d*.03, b+d*l*.26], .0115, .0095, c*.85, sides=4)
+    t0 = .22 if kind != "leaf" else .16
+    wide = {"barbed": .088, "twice": .076, "leaf": .110}[kind]*l/.34*.34
+    T = np.array([0, .12, .26, .44, .66, .86, 1.])
+    W = wide*np.array([.28, .68, 1., .97, .76, .42, .0])+.002
+    X = [-1, -.72, -.16, 0, .16, .72, 1]
+    for f in (1, -1):
+        up = [0, .0034, .0052, .0125, .0052, .0034, 0]
+        Gd = np.array([[b+d*l*(t0+(1-t0)*t)+s*x*w+o*f*h_*(1-.75*t) for x, h_ in zip(X, up)] for t, w in zip(T, W)])
+        C = np.array([1.5, 1.22, .62, 1.12, .62, 1.22, 1.5])[None, :, None]*c*np.linspace(.9, 1.1, 7)[:, None, None]
+        uv = np.stack(np.broadcast_arrays((T*l/IRON.metres)[:, None], np.asarray(IRON.v("plate", .5+.4*np.array(X)))[None]), -1)
+        m.grid(IRON.mat, Gd, uv, C, False, flip=bool(np.cross(Gd[4, 3]-Gd[4, 2], Gd[5, 2]-Gd[4, 2]) @ (o*f) < 0))
+    if kind != "leaf":          # barbs, drawn out of the blade's shoulders and bent away from it
+        for t, k in (((.34, 1.),) if kind == "barbed" else ((.34, 1.), (.56, .78))):
+            for q in (-1, 1):
+                p = b+d*l*t+s*q*wide*.45
+                drawn(m, [p, p+s*q*.022*k-d*.004, p+s*q*.050*k-d*.034*k, p+s*q*.060*k-d*.090*k], .0135, .0014, c*1.18, .55, 5, o)
+
+
 def spearhead(m, b, d, s, l=.34, kind="barbed", col=.92):
     """A forged head from b along d, flat along s: a socket, its rivet, and a blade with a rib down its middle and a ground edge. kind: a key of HEADS, or `gaff`, a hook as thick as a thumb; `fork`, three tines."""
     b, d, s = np.asarray(b, float), unit(d), unit(s)
@@ -294,9 +390,9 @@ def spearhead(m, b, d, s, l=.34, kind="barbed", col=.92):
     craft.turned(m, b-d*.055+o*.024, o, [(0, .009), (.006, .006)], IRON, "bar", sides=5, col=1.1)
 
 
-def harpoons(n=3, w=.6, l=2.0, seed=0, heads=("barbed", "leaf", "gaff", "twice", "barbed", "fork"), sill=False):
+def harpoons(n=3, w=.6, l=2.0, seed=0, heads=("barbed", "leaf", "gaff", "twice", "barbed", "fork"), sill=False, smith=False):
     """Eel spears and gaffs leaned in a rail on a wall at y = 0: big iron heads, each seized to its shaft with a hand's breadth of line, tied to the rail in the round.
-    heads: what they carry in turn (`spearhead`). sill: with a notched board on the floor that their feet stand in."""
+    heads: what they carry in turn (`spearhead`). sill: with a notched board on the floor that their feet stand in. smith: heads as `forged` makes them, and a rail of squared timber with a peg either side of each shaft."""
     m = Mesh()
     R = chance(("harpoon", seed))
     for i in range(n):
@@ -305,11 +401,16 @@ def harpoons(n=3, w=.6, l=2.0, seed=0, heads=("barbed", "leaf", "gaff", "twice",
         works.pole(m, a, b, .021, WOOD, sides=8, seed=i, taper=.86)
         d = unit(b-a)
         s = unit(np.cross(d, V(R.uniform(-.25, .25), -1, 0)))
-        spearhead(m, b, d, s, l*R.uniform(.155, .185), heads[i % len(heads)])
-        craft.bind(m, b-d*.17, d, .021, 7, REED, .0095, sides=7)
-        craft.bind(m, a+d*L*.40, d, .023, 4, REED, .009, sides=7, col=.8)
+        (forged if smith else spearhead)(m, b, d, s, l*R.uniform(.155, .185)*(1.25 if smith else 1.), heads[i % len(heads)])
+        craft.bind(m, b-d*.17, d, .021, 6 if smith else 7, REED, .0095, sides=6 if smith else 7)
+        craft.bind(m, a+d*L*.40, d, .023, 3 if smith else 4, REED, .009, sides=6 if smith else 7, col=.8)
         craft.wrap(m, V(x, -.118, l*.62), Z, .056, .15, 2, REED, .011, up=(0, -1, 0), seed=i)          # tied to the rail
-    craft.member(m, (-w*.6, -.075, l*.62), (w*.6, -.075, l*.62), .05, .042, WOOD, "beam0", col=.95, arris=.006)
+    if smith:
+        craft.member(m, (-w*.62, -.060, l*.62), (w*.62, -.060, l*.62), .060, .100, WOOD, "beam0", col=1.0, arris=.009)
+        for i in range(n+1):
+            craft.turned(m, V((i/n-.5)*w, -.085, l*.62), (0, -1, .16), [(0, .013), (.085, .011), (.095, .015), (.105, .004)], WOOD, "beam1", sides=7, col=.8)
+    else:
+        craft.member(m, (-w*.6, -.075, l*.62), (w*.6, -.075, l*.62), .05, .042, WOOD, "beam0", col=.95, arris=.006)
     for s in (-1, 1):
         craft.member(m, (s*w*.52, 0, l*.62), (s*w*.52, -.09, l*.62), .05, .05, WOOD, "beam1", col=.8)
     if sill:
@@ -565,9 +666,10 @@ def mudpatch(w=1.6, d=1.0, seed=0, high=.030, damp=(.5, 0.), edge=.10):
     return m
 
 
-def store(w=1.1, d=.36, h=1.62, shelves=4, seed=0, who=RIVER, rail=True):
+def store(w=1.1, d=.36, h=1.62, shelves=4, seed=0, who=RIVER, rail=True, back=False):
     """A rack of shelves against a wall at y = 0: two pole ladders, boards laid on their rungs, every joint tied in the round, a withy rail along the front of each shelf. Its shelves are empty: what stands
-    there is a player's to take, laid by goods rows. `store_levels(h, shelves)` gives the top of each."""
+    there is a player's to take, laid by goods rows. `store_levels(h, shelves)` gives the top of each.
+    back: boarded behind, as a rack that holds the winter's food is."""
     m = Mesh()
     R = chance(("store", seed))
     P = {}
@@ -585,6 +687,12 @@ def store(w=1.1, d=.36, h=1.62, shelves=4, seed=0, who=RIVER, rail=True):
         cover.boards(m, (-w/2-.05, -d-.005), (1, 0), (0, 1), w+.10, d-.01, z, who.wood, wide=.17, thick=.028, seed=seed+i, col=.98)
         if rail and i:
             craft.rope(m, [V(-w/2-.05, -d-.004, z+.055), V(0, -d-.006, z+.050+R.uniform(-.008, .008)), V(w/2+.05, -d-.004, z+.055)], .010, REED, "bark", sides=5, tail=False, col=.8)
+    if back:
+        z = .06
+        while z < h-.06:
+            q = R.uniform(.15, .20)
+            craft.member(m, (-w/2-.02, -.010, z+q/2), (w/2+.02, -.010, z+q/2), .018, q-.008, who.wood, works.BOARDS[R.randrange(4)], arris=0, up=(0, 0, 1), col=R.uniform(.50, .68))
+            z += q
     m.solid((0, -d/2, h/2), (w+.08, d, h))
     return m
 

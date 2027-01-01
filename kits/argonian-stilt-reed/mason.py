@@ -123,8 +123,32 @@ def arch(m, at, half, rise, tall=.26, deep=.3, proud=.06, n=11, out=(0, -1, 0), 
         block(m, F, [q-p-o*deep for q in F], stock, e, (lambda P, c=c: tone(col, P)*c), seed*31+i)
 
 
-def laid(m, a, b, z0, z1, keep=None, course=.078, long=.235, proud=.022, gap=.012, col=1., seed=0, bed=True, stock=CLAYS, tones=RED, rough=.35, e=.007):
-    """Courses of bricks along a wall's face from a to b (its outside on the right), each one modelled. keep(s, h): which are there, s along and h over z0. bed: the mortar behind them. 10 triangles a brick."""
+def _worn(m, F, d, stock, c, col, R, k):
+    """An old brick: F its face, d how it stands out of the mortar."""
+    F, n = np.asarray(F, float), unit(d)
+    L, H = np.linalg.norm(F[1]-F[0]), np.linalg.norm(F[3]-F[0])
+    ls, lt = .007/L, .007/H
+    ss, ts = [0, ls*1.3, .3+R.uniform(-.06, .06), .68+R.uniform(-.06, .06), 1-ls*1.3, 1], [0, lt*1.5, 1-lt*1.5, 1]
+    gone = {(R.choice((1, 4)), R.choice((1, 2))): R.uniform(.4, 1.) for _ in range(R.choice((0, 1, 1, 2)))}
+    P, T = np.zeros((4, 6, 3)), np.zeros((4, 6))
+    for j, t in enumerate(ts):
+        for i, s in enumerate(ss):
+            edge = i in (0, 5) or j in (0, 3)
+            p = (F[0]*(1-s)+F[1]*s)*(1-t)+(F[3]*(1-s)+F[2]*s)*t
+            chip = gone.get((min(4, max(1, i)), min(2, max(1, j))), 0.)
+            out = -np.linalg.norm(d)*1.05 if edge else R.gauss(0, .0016)*k-(.0016 if i in (1, 4) else 0)*k*R.random()*1.6-.010*k*chip
+            P[j, i] = p+n*out+(0 if edge else (F[1]-F[0])*R.gauss(0, .005)+(F[3]-F[0])*R.gauss(0, .014))*k
+            T[j, i] = (.50 if edge else R.uniform(.80, 1.12)*(1.22 if chip else 1.))
+    a, b = stock.rows["all"]
+    u0, v0 = R.random(), a+.02+R.random()*max(0., b-a-.04-H/stock.metres)
+    uv = np.array([[(u0+s*L/stock.metres, v0+t*H/stock.metres) for s in ss] for t in ts])
+    C = T[..., None]*np.broadcast_to(tone(col, P.reshape(-1, 3)), (24, 3)).reshape(4, 6, 3)*c
+    m.grid(stock.mat, P, uv, C, True, flip=bool(np.cross(P[1, 3]-P[1, 2], P[2, 2]-P[1, 2]) @ n < 0))
+
+
+def laid(m, a, b, z0, z1, keep=None, course=.078, long=.235, proud=.022, gap=.012, col=1., seed=0, bed=True, stock=CLAYS, tones=RED, rough=.35, e=.007, worn=0.):
+    """Courses of bricks along a wall's face from a to b (its outside on the right), each one modelled. keep(s, h): which are there, s along and h over z0. bed: the mortar behind them. 10 triangles a brick.
+    worn: over 0, old bricks: the face of each uneven, its arrises chipped and a corner or two gone, courses not quite level. 30 triangles a brick."""
     a, b = V(*a[:2], z0), V(*b[:2], z0)
     L, H = np.linalg.norm(b-a), z1-z0
     u = (b-a)/L
@@ -146,6 +170,9 @@ def laid(m, a, b, z0, z1, keep=None, course=.078, long=.235, proud=.022, gap=.01
             t = R.uniform(-.0035, .0035)
             F = [a+u*p+Z*(j*h+gap/2+t)+d, a+u*q+Z*(j*h+gap/2-t)+d, a+u*q+Z*((j+1)*h-gap/2-t)+d, a+u*p+Z*((j+1)*h-gap/2+t)+d]
             c = R.choice(tones)*R.uniform(.80, 1.02)
+            if worn:
+                _worn(m, F, d, stock, c, col, R, worn)
+                continue
             block(m, F, [f-d for f in F], stock, e, (lambda P, c=c: tone(col, P)*c), seed*7+j, sides=(0, 0, 0, 0))
 
 
