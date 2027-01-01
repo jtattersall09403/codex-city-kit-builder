@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall initial study reading 94 with 94.92 mean. Two more independent comparisons next. Keep the middle whole score.
+**In hand** — WaterHall at 94 after three readings. Rebuild the east trunk in ruins.py first, then address piers, roof and paving.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -33,7 +33,7 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | drowned-temple | 89 / 89.6 | **short** |
 | IdolHall | 89 / 90.1 | **short** |
 | QuarryCave | 89 / 91.2 | **short**, fresh baseline |
-| WaterHall | 86 / 87.8 | **short**, fresh baseline |
+| WaterHall | 94 / 94.92 | **short**, readings 94, 93, 95 |
 
 `tools/scores.py` counts 7 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 84 is missing from the register's `short`.
 
@@ -48,7 +48,7 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 
 ## What is left, worst first
 
-1. **WaterHall.** Compare the revised hall against the study. Check the median whole score and the mean of the counted squares.
+1. **WaterHall.** Replace the segmented trunk, blend coil tails into the plinth and weather the slab joints and roof edges.
 2. **QuarryCave.** Start with the fresh readings above.
 3. **IdolHall.** Not touched today. Build it another way: bake slabs with their relief in the stone (`sculpts.py`) for `stele` and the seat backs, give the idol a neck and a chest (there is a dark box between jaw and bowl, and a plank between its knees), edge the hole in the roof with rubble, bring the roof courses to the end wall, lay straw under the sledge.
 4. **drowned-temple.** Other bands on each tier in place of one fret, roots that lie matted and grip, a line of algae at the water, worn balustrades, slits in the gate pillars (view 6), a pallet and a log chest that clash in the camp.

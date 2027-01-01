@@ -77,3 +77,4 @@
 - Lichen now follows the bevels without a separate rim in the west view. The build went from 1092 near models to 1082. All 110 far models are unchanged.
 - Fourth review found no wrong squares. Minor scale seam, root grain and even stair staining recorded in own/WaterHall.json. Added placement notes to the ruin kit for the new surfaces, roots and passage.
 - The first study comparison is within three points. Keep the images fixed for two more readers. Recorded the preview-only warning for the lead after tracing it to a furniture stand-in.
+- Kept 94 of 94, 93 and 95. All three flagged B3 and B1. The enlarged trunk has short cut branches, and the lower coils disappear behind bare stone. Two also flagged C4 paving. A3 shows thin repeated roof lips.

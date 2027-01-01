@@ -6,17 +6,17 @@
   "WaterHall-from-the-west-ledge.jpg"
  ],
  "renders_sha": [
-  "6c9291c10f3c66bd431fffdb655717deb3f245cbe284499ba79d7fc732e6214f",
-  "9a7d47a4008c5549ca44e46f101c9cd0e5a4bdde5106e8af5ca65b71293ed0a4"
+  "d90f6ea6adf7427c452e51ee45b9d2983967968ab7d3a00cd2c7347557e1d82c",
+  "280383b082e77863125721f9dfa1f6c0cb0ff76416d9e79229e7145374b6179b"
  ],
  "whole": {
-  "score": 86,
-  "says": "The sun, offerings, reliefs and deep niches give the hall convincing fullness. The repeated roof edges and identical coil endings carry across the room, while roots vanish at the walk and moss forms stripes along it. The study has more continuous weathering and stronger contact between sculpture, growth and masonry."
+  "says": "The layered sun shrine, populated niches, carved snakes and submerged doorway surrounds carry the hall. Repeating roof lips, smooth pier bases and abrupt root ends give the masonry less individuality and age than the study.",
+  "score": 94
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Carved serpent bends out from a layered capital, with distinct scales, open jaws and incised stone band.",
+   "shows": "Raised serpent with parted jaws and scales on a pier below layered carved capital.",
    "ours": [
     0,
     1,
@@ -24,164 +24,164 @@
     4
    ],
    "render": 1,
-   "there": "Open fanged mouth on a scaled neck below stepped moldings and a fret band.",
-   "says": "Comparable carving, but an abrupt diagonal change in scale and angle at the neck weakens the turn.",
-   "score": 94
+   "there": "Fanged head in profile on bent scaled neck beneath layered geometric capital.",
+   "says": "Comparable relief and carving. Ours has a slightly more angular jaw and a richer capital.",
+   "score": 98
   },
   {
    "square": "A2",
-   "shows": "Masonry well through a ribbed vault, block joints visible inside and around the opening.",
+   "shows": "Block-lined roof opening between stepped ceiling courses above a stone gable.",
    "ours": [
     3,
     0,
     7,
-    2.8
+    3
    ],
    "render": 1,
-   "there": "Deep block-lined opening between rows of projecting roof slabs.",
-   "says": "Comparable well depth. Study has more continuous stone courses and less regular joints toward the crown.",
-   "score": 90
+   "there": "Masonry shaft over stepped ribs and a varied block gable.",
+   "says": "Comparable course depth and masonry around the shaft.",
+   "score": 97
   },
   {
    "square": "A3",
-   "shows": "Deep overhanging courses of long blocks with staggered seams, eroded edges and mottled faces.",
+   "shows": "Corbelled roof courses in jointed blocks with irregular weathered lips.",
    "ours": [
-    4.6,
+    5,
     0,
-    8.6,
-    2.8
+    9,
+    2
    ],
    "render": 2,
-   "there": "Repeated short projecting lips form parallel rows above a painted frieze.",
-   "says": "The study shows substantial continuous faces with individual edge losses. Ours reads as ranks of separated tabs, with very little variation in wear.",
-   "score": 80
+   "there": "Segmented corbels with projecting lips of varying lengths.",
+   "says": "Ours has deep offsets but the thin straight lips repeat with less erosion and surface variation than the massive chipped courses in the study.",
+   "score": 92
   },
   {
    "square": "A4",
-   "shows": "Raised serpent head and breast under carved capital, fangs and overlapping wide belly plates.",
+   "shows": "Upper wall of pitted stone around recessed opening beside carved cobra hood and fangs.",
    "ours": [
-    7.9,
-    1.7,
+    7.8,
+    1.5,
     10,
     4.5
    ],
-   "render": 1,
-   "there": "Fangs, broad hood, sculpted scales and tiered capital over a smooth shaft.",
-   "says": "Study has a more articulated throat and coherent transition to the neck. Here a hard diagonal cuts across the breast.",
-   "score": 88
+   "render": 2,
+   "there": "Incised borders and offset wall stones beside a hooded, scaled cobra with an open mouth.",
+   "says": "The layered frieze and scale relief match the detail in the stonework and snake in the study.",
+   "score": 98
   },
   {
    "square": "B1",
-   "shows": "Graded coils settle on a mossy plinth above a weathered ledge and intermittent pots.",
+   "shows": "Coiled shafts and heavy bases on a mossed gallery with vessels and roots falling over its edge.",
    "ours": [
-    1.3,
-    3.5,
-    3.1,
-    6.5
+    1.5,
+    3.7,
+    3.6,
+    6.8
    ],
    "render": 1,
-   "there": "Large textured coils with a lengthwise seam and pointed tips suspended above plain stepped bases. A pot sits beyond.",
-   "says": "Study has weight where progressively smaller coils rest on worn plinths. Here repeated tips stick out against the empty shaft and the moss stops at the walk.",
-   "score": 75
+   "there": "Scaled coils on plain square piers, stepped plinths, vessels between columns and roots across coping.",
+   "says": "The coils have strong volume. The shafts and plinths are smoother and less broken by moss or joints than in the study.",
+   "score": 93
   },
   {
    "square": "B2",
-   "shows": "Sun with raised boss, concentric fine rings, patinated ground and tapering rays on recessed masonry.",
+   "shows": "Raised sun disk with metal boss, bronze rays and patinated field in tall stone bay over stair.",
    "ours": [
-    1.7,
-    0.4,
-    4.7,
-    5
+    1.5,
+    0,
+    4.8,
+    5.6
    ],
    "render": 2,
-   "there": "Relief face, alternating faceted rays, verdigris and concentric glyphs inside a stepped inscribed stone surround.",
-   "says": "Ours has richer carved relief and fine perimeter work.",
+   "there": "Sculpted face and pointed rays, patterned rim with patina, nested carved frames above altar.",
+   "says": "Ours has more modelling and carved detail on both disk and frame.",
    "score": 100
   },
   {
    "square": "B3",
-   "shows": "Root trunk splits over a ledge between niche and serpent, thinning to fine forks against lower stonework.",
+   "shows": "Large twisted root mass breaking the gallery between niches and snake pillars, finer roots below.",
    "ours": [
-    5.9,
+    6,
     2,
-    8.4,
-    7.5
+    7.9,
+    7
    ],
    "render": 2,
-   "there": "Thick ridged trunk with blunt side forks narrows to the walk. Another thick trunk emerges underneath farther right.",
-   "says": "The study carries a single flaring root mass over the lip into fine branching strands. The visible disconnect and abrupt ends lose that interaction.",
-   "score": 68
+   "there": "Thick barked growth angling around a pillar, a blunt end on the ledge and separate strands hooking over the edge.",
+   "says": "The study has a continuous flare into branching roots gripping the masonry. Here angular spurs and a cut end interrupt that transition.",
+   "score": 82
   },
   {
    "square": "B4",
-   "shows": "Deep battered niche framed by rough blocks with pots both on the sill and along mossy coping.",
+   "shows": "Deep framed niche with paired pots, vessels at ledge and adjacent coiled base.",
    "ours": [
-    7.5,
-    3.3,
-    9.4,
-    6.4
+    7.7,
+    3.5,
+    10,
+    6.3
    ],
    "render": 2,
-   "there": "Recess with canted jambs, painted lintel, projecting sill and clustered offerings with one large vessel below.",
-   "says": "Ours has richer molding, depth and comparable fullness.",
-   "score": 98
+   "there": "Sloped jambs and carved lintel around a deep niche with a central object and small vessels, larger vessel below.",
+   "says": "Ours has richer framing and comparable fullness.",
+   "score": 99
   },
   {
    "square": "C1",
-   "shows": "Pier courses and recessed opening below ledge, thin roots trailing across heavily moss-stained block faces.",
+   "shows": "Damp worn pool wall with recessed opening, flanking masonry and dangling roots.",
    "ours": [
-    6.3,
-    5.4,
-    9.9,
-    8.1
+    7,
+    5.8,
+    10,
+    7.9
    ],
    "render": 2,
-   "there": "Carved header, large smooth piers and thick roots with a dark band of growth beneath the coping.",
-   "says": "Study has finer trailing roots and broken patches of growth descending across joints. Ours has an abrupt horizontal growth boundary.",
-   "score": 83
+   "there": "Rooted lower wall with carved lintel, weathered blocks and deep opening.",
+   "says": "The study has more irregular moss. The carved surround and layered roots give ours comparable detail.",
+   "score": 96
   },
   {
    "square": "C2",
-   "shows": "Above-water stair with narrow worn noses and continuous angled cheek stones.",
+   "shows": "Stair with narrow worn treads and stone cheeks descending to water.",
    "ours": [
     3.5,
-    5.4,
-    7.3,
-    8.9
+    5.5,
+    7.4,
+    9
    ],
    "render": 2,
-   "there": "Jointed steps with rounded edges, graded staining, heavy side trim and relief posts.",
-   "says": "Ours has comparable wear and richer visible stone division and terminals.",
-   "score": 97
+   "there": "Jointed steps with a gradual buildup of green on the lower treads and bevelled side stones.",
+   "says": "Ours shows more varied wear across individual steps and cheeks.",
+   "score": 99
   },
   {
    "square": "C3",
-   "shows": "Landing edge meeting stair trim at an angle, worn coping, small square stop and moss at joints.",
+   "shows": "Raised coping where stair meets landing, worn stone edges and patches of growth.",
    "ours": [
-    6.2,
+    6.3,
     6.7,
     10,
     10
    ],
    "render": 1,
-   "there": "Pitted cap and serpent relief at the stair edge, wide gap between adjacent coping stones.",
-   "says": "Ours adds carving, but the broad empty joint and clean slab edges lose the close fit and accumulated growth of the study.",
-   "score": 91
+   "there": "Broad stone threshold with a pitted cap and serpent relief at the side.",
+   "says": "The additional relief offsets the smoother edges and more uniform wear.",
+   "score": 96
   },
   {
    "square": "C4",
-   "shows": "Landing paving and returned border with long fractures, sunken joints and patchy growth.",
+   "shows": "Flagstone landing with varied joints, cracks, moss and a low curb.",
    "ours": [
-    0.9,
+    1.5,
     5.4,
-    3.7,
-    6.9
+    3.6,
+    6.8
    ],
    "render": 2,
-   "there": "Uneven paving, staggered cap stones, carved end block and concentrated moss at front edge.",
-   "says": "Study has more convincing hairline breaks within slabs and growth following joints. Ours has broad seams and abrupt patches.",
+   "there": "Mottled paving with deep joint lines behind spaced coping stones.",
+   "says": "The study has sharper stone grain, irregular hairline fractures across slabs and growth concentrated along joints. Ours has broad soft patches and straight cuts.",
    "score": 89
   }
  ],
- "whole_sha": "79291378d31a880cf6e5b77405b1d9527edbe47c65d151486d715ed685dde355"
+ "whole_sha": "3f15d3e015b6217a8d49434f7dc2df4c78e9f0c6f7f3c5baa15b1ca708089e15"
 }
