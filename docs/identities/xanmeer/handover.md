@@ -1,10 +1,10 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall passed. Push the export and take up middle-street in street.py.
+**In hand** — IdolHall export verified at cc573a4d. Middle street in street.py and furnishing.py. Check the measured mats, paving, flue and bed edges.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
-The latest verified export is b2e77a7a. Restore with `python tools/export.py take show-xanmeer b2e77a7a` in a fresh checkout before editing. The branch continues past that export.
+The latest verified export is cc573a4d. Restore with `python tools/export.py take show-xanmeer cc573a4d` in a fresh checkout before editing. The branch continues past that export.
 
 The inherited build has now been read. It builds, every model is within its cost, the layout check has 0 findings and every room walks with 0 faults.
 

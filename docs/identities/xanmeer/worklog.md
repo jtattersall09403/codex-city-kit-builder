@@ -151,3 +151,4 @@
 - Replace the curtain across the opening with fine sprays attached along the lower seams. Carry mottled growth across the soffits and add thin washes of stone dust with a mix of angular grains to the landing and sled floor.
 - Fourth own scores 97, 96, 95, 98, 96. Layout again zero findings. Root tips, offerings close to the edge and a toe seam are minor notes.
 - Fourth revision closeup whole scores 95, 95, 94. Of the two 95s keep the one with the lower mean, 95. The main remaining limitations are root taper, dense shadows and the shapes of the floor rubble.
+- Export 1265 models, 70 other files and 242 MB. Middle street already has kitchen goods lists. Check the actual heights against the measured rug and reserves before adding anything more.
