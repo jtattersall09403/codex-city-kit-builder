@@ -1,0 +1,666 @@
+{
+ "renders": [
+  "yard241sea-tombs-1.jpg",
+  "yard241sea-tombs-2.jpg",
+  "yard241sea-tombs-3.jpg",
+  "yard241sea-tombs-4.jpg",
+  "yard241sea-tombs-5.jpg",
+  "yard241sea-tombs-6.jpg",
+  "yard241sea-tombs-7.jpg"
+ ],
+ "renders_sha": [
+  "fbdc525c919e34dd95a2a56238de2a9a61559da9b5f53de17b792bcf683c2581",
+  "b5a51f830dca85a98b5fdffa2517248708e63480b0fb07dbf86ddd78f455ae97",
+  "aee37c22f6b935c857ff3976e04a0300ec13a4da940b4f591740134bcbe016ac",
+  "1eac68e2ddf00d018a9d7288f14fc2fd8dd73a21e45bc764fa3b99fe4dd4a8ba",
+  "ba6dfb8ef9906c56c9985186b16d979830ca149242b16a9280199a1092524ba7",
+  "c2a6ce03fcf2e6ca708c06030f6cb7b8dc8d06bb84b3d88f89cedf14952c1a57",
+  "ed26e120367f72f28644c089ac60792e2472e18d3d1591b1f4304d19f559f56a"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Star cage, ship, fluted recesses and stair tracery carry the detail across the room. Edges are cleaner than in the study."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "Separate rigging, sail ribs, hull bosses and waves give the ship depth. The paired dishes and central offering have clear support."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "The net knots, stamped shelf edges, chained lantern and two levels of gifts bring the recesses up to the study. Net drape is more regular."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "Inset panels and studs continue round the flank. The bench has chipped edges, folded cloth and a clear approach. Less accumulated wear in the corners."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "Fine dial divisions, concentric rings, rivets and chain links hold up at close range. The cap surfaces are simpler."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "Concentric lid steps, hinged loops, bound rails and interlacing give the metalwork depth comparable to the study. The plinth tops and green tarnish are less varied."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "Raised rays, paired rims, individual stitches and uneven hanging fringe give comparable construction detail. The throw has less surface wear."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Fan above recessed arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Rafters over ascending rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Star lantern below joists",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Stamped arched frame and red panes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Net hanging before urn under bone shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Stair foot by offering stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Three jars on graduated plinths beneath dial",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Scaled red panes over projecting sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Floor border and dry growth at wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Pitted red flags by rug fringe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Tasselled cloth over bench and compass rug",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Outer rug corner and wall drift",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Rail against block joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Stamped arch with wave relief",
+   "wrong": [],
+   "small": [
+    "Wave tips are blunt where the curves cross."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Stamped rim above paired metal waves",
+   "wrong": [],
+   "small": [
+    "The wave tips have rather blunt cuts when enlarged."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Fan crest and lamp bracket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Twisted stair infill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Raised prow, sails and offering bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Stern over interlaced waves and paired bones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Sphere and dial over capped vessel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Stair edge and slab end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Pedestal foot above moulded altar front",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Metal ledge with inset loop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Outer slab corner against cages",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Chain lamp under ribbed arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Fan carving over globe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Second arch and masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Fluted pier by stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Shelf corbel, cup and knotted net",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Bowls, small urn and bones beside sphere",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Dark recess with net, bones, urn and fruit",
+   "wrong": [],
+   "small": [
+    "Both nets have almost identical dangling ends."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Stair posts and curling rails",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Hoop foot and sprigs below threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Fruit and bowl beside caged jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Striped paving border between niches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Foot of carved altar by stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Stair behind ship plaque and bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Raised offerings in front of sails and instruments",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Lidded pair beside glazed arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Carved reveal beside pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Studded altar flank above projecting base",
+   "wrong": [],
+   "small": [
+    "The top of the projecting base has broad soft stripes."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Wavy rails on carved panels beside bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Folded cloth below jar row",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Border meeting corner column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Base corner and worn flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Fringed runner beside bench foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Studded disc on red runner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Parallel floor strips by jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Studded panel cap under masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Bracket lamp beside armillary",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Notched dial within fan arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Pitted block face and mortar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Staggered joints in vertical boards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Stepped sphere base over shelf brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Lower compass edge and lid below shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Faceted finial on stepped lid",
+   "wrong": [],
+   "small": [
+    "The patina stretches vertically on the knob."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Wooden skirting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Cage binding beside pier foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Adjoining jar handles and bosses",
+   "wrong": [],
+   "small": [
+    "The two handle bosses are very close together in this view."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Patinated lip over jar neck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Offering stand from below",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Panelled corner and hanging lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Broad lid undersides above hoop bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Handle pin against inscribed reveal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Looped ornament meeting altar post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Far jar base before boards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Hoops across two jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Upright cage support by sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Seat end and altar moulding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Walkway between stepped bases",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Lower hoop and studded plinth",
+   "wrong": [],
+   "small": [
+    "The top of the base has a blurry striped finish up close."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Bronze foot behind plinth edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Fruit in distant recess across paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Loop above worn bench edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Pinned cloth below inscribed panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Altar return and panelled wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Runner corner and fringe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Bench foot boss above runner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Stitched hanging folds with pointed fringe",
+   "wrong": [],
+   "small": [
+    "Some fringe ends taper like spikes at this distance."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Seat end above lit paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Rug pattern and rim studs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Rayed disc with central boss and twin rings",
+   "wrong": [],
+   "small": [
+    "Fine slivers of the rays extend across the raised rim."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Tassels above runner border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Metal end bar and fringe",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The navigator’s shrine, crossing, both walls of niches and urns, oarsmen, stair, floor compass and seat cover the distinct fittings and dress. Common loft and stair work seen also in FirstTomb."
+}

@@ -1,0 +1,801 @@
+{
+ "shell": "StoneBarn",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/StoneBarn",
+ "title": "The stone barn",
+ "turn": 0,
+ "about": "a dry floor for threshing, swept clean for the next crop",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.341,
+   0.33,
+   0.28600000000000003
+  ],
+  "down": [
+   0.248,
+   0.24,
+   0.20800000000000002
+  ],
+  "sides": [
+   0.31,
+   0.3,
+   0.26
+  ]
+ },
+ "haze": 0.0,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the Vandrels",
+  "for": "the Vandrels"
+ },
+ "gives": {
+  "who": "the Vandrels",
+  "before": "the last harvest",
+  "use": "store",
+  "open": "locked",
+  "lock": "key",
+  "gives": []
+ },
+ "lives": [],
+ "operator": "the Vandrels",
+ "arrival": [
+  0.0,
+  -2.49,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/barn/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/barn",
+   "position": [
+    0.0,
+    -3.74,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    0.0,
+    -2.49,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "back to the bend"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.58,
+   -3.58,
+   0.0
+  ],
+  "hi": [
+   3.58,
+   3.58,
+   5.7
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.58,
+    -3.58,
+    0.0
+   ],
+   "hi": [
+    3.58,
+    3.58,
+    5.7
+   ],
+   "floor": 51.3,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "bolt",
+   "kind": "lantern",
+   "at": [
+    2.8,
+    -2.13,
+    2.03
+   ],
+   "light": true,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "vents-west",
+   "kind": "daylight",
+   "at": [
+    -3.29,
+    0.0,
+    3.55
+   ],
+   "reach": 4.67,
+   "strength": 2.65,
+   "colour": [
+    1.0,
+    0.88,
+    0.59
+   ],
+   "shadow": false,
+   "openings": [
+    [
+     -3.29,
+     -2.4,
+     3.55
+    ],
+    [
+     -3.29,
+     0,
+     3.55
+    ],
+    [
+     -3.29,
+     2.4,
+     3.55
+    ]
+   ]
+  },
+  {
+   "id": "vents-east",
+   "kind": "daylight",
+   "at": [
+    3.29,
+    0.0,
+    3.55
+   ],
+   "reach": 4.67,
+   "strength": 2.65,
+   "colour": [
+    1.0,
+    0.88,
+    0.59
+   ],
+   "shadow": false,
+   "openings": [
+    [
+     3.29,
+     -2.4,
+     3.55
+    ],
+    [
+     3.29,
+     0,
+     3.55
+    ],
+    [
+     3.29,
+     2.4,
+     3.55
+    ]
+   ]
+  },
+  {
+   "id": "vents-north",
+   "kind": "daylight",
+   "at": [
+    0.0,
+    3.29,
+    3.55
+   ],
+   "reach": 4.67,
+   "strength": 2.65,
+   "colour": [
+    1.0,
+    0.88,
+    0.59
+   ],
+   "shadow": false,
+   "openings": [
+    [
+     -2.4,
+     3.29,
+     3.55
+    ],
+    [
+     0,
+     3.29,
+     3.55
+    ],
+    [
+     2.4,
+     3.29,
+     3.55
+    ]
+   ]
+  }
+ ],
+ "people": [],
+ "held": [],
+ "refs": [
+  {
+   "id": "velothi/5db73cf881eaef13",
+   "mesh": "ARGVsBarnRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/82c3bc056d0704eb",
+   "mesh": "ARGVsBarnLip",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.59,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/c41971beee7d79a8",
+   "mesh": "ARGVsBarnWear",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/9141c0b476cf0a60",
+   "mesh": "ARGVsLanternShoe",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.56,
+    -2.13,
+    2.63
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/b7aa8836bc903045",
+   "mesh": "ARGVsBarnTiles",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/15b0e06e08ad4294",
+   "mesh": "ARGVsBarnDado0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.58,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/9adbc735030abbc6",
+   "mesh": "ARGVsBarnShoe0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.415,
+    -3.415,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/c38444d5c7d386fe",
+   "mesh": "ARGVsBarnDado1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.58,
+    -0.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/36e17970f0882f06",
+   "mesh": "ARGVsBarnShoe1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.415,
+    -3.415,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/30494b5ae5279f53",
+   "mesh": "ARGVsBarnLight0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.58,
+    2.4,
+    3.55
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/f3985850290aa340",
+   "mesh": "ARGVsBarnLight1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.58,
+    -0.0,
+    3.55
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/334f49f4334fcd17",
+   "mesh": "ARGVsBarnLight2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.58,
+    -2.4,
+    3.55
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/a1456a50cedc94d7",
+   "mesh": "ARGVsBarnDado2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    3.58,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/91fd98f337579688",
+   "mesh": "ARGVsBarnShoe2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.415,
+    3.415,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/0ae37ff0ab898ec4",
+   "mesh": "ARGVsBarnLight0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.4,
+    3.58,
+    3.55
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/bc6d3c43558de319",
+   "mesh": "ARGVsBarnLight1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    3.58,
+    3.55
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/1e4f63c3e39e5704",
+   "mesh": "ARGVsBarnLight2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.4,
+    3.58,
+    3.55
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/aae461ec0078b0c0",
+   "mesh": "ARGVsBarnDado3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.58,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/7f2ea5d096c52ec0",
+   "mesh": "ARGVsBarnShoe3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.415,
+    3.415,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/66e25b68b5e15836",
+   "mesh": "ARGVsBarnLight0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.58,
+    -2.4,
+    3.55
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/758983782b7a41dc",
+   "mesh": "ARGVsBarnLight1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.58,
+    0.0,
+    3.55
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/ec5c3835c13d139e",
+   "mesh": "ARGVsBarnLight2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.58,
+    2.4,
+    3.55
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/682bb65f3f96e7f7",
+   "mesh": "ARGVsTieChecks6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/6d007a2158e305d0",
+   "mesh": "ARGVsKingPost34",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/37cf5e56b278d10f",
+   "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/5901db326a401736",
+   "mesh": "ARGVsBraceSeats",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/05892f3d412a741d",
+   "mesh": "ARGVsTieChecks27",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/06ace4be9561c4f2",
+   "mesh": "ARGVsKingPost13",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/0157aad1ab8934b5",
+   "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/bf2936630a48c7cf",
+   "mesh": "ARGVsBraceSeats",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/5aa8018b83617943",
+   "mesh": "ARGVsTieChecks53",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/d64170100c7865a6",
+   "mesh": "ARGVsKingPost13",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/f0ef966bfaf12c53",
+   "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/642601003e70231e",
+   "mesh": "ARGVsBraceSeats",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/c8d7281b2e2b9851",
+   "mesh": "ARGVsTieChecks74",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/d819faac4036ec1c",
+   "mesh": "ARGVsKingPost34",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/9107957f30096899",
+   "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/c703ffde9faa4756",
+   "mesh": "ARGVsBraceSeats",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/51de1e022106f128",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/barn/in",
+   "position": [
+    0.0,
+    -3.74,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/b115df1fb6663a9d",
+   "mesh": "ARGVsLampBracket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.56,
+    -2.13,
+    2.63
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  }
+ ]
+}

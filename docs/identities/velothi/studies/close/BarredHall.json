@@ -1,0 +1,199 @@
+{
+ "leave": "Keep a single barred egg opening in the last wall. The pit and flooded hall share one water level.",
+ "study_sha": "6ccad0bf9a27ba733aa2e136c1d8c6d2b9cfb16a2e1fb4765d951331f83cc76f",
+ "renders": [
+  "yard242sea-tombs-1.jpg",
+  "yard242sea-tombs-2.jpg",
+  "yard242sea-tombs-3.jpg",
+  "yard242sea-tombs-4.jpg",
+  "yard242sea-tombs-5.jpg",
+  "yard242sea-tombs-6.jpg",
+  "yard242sea-tombs-7.jpg",
+  "yard242sea-tombs-8.jpg"
+ ],
+ "renders_sha": [
+  "b0ab993c28118aded53bf3647d76119f0b36f5ed1cf6de70b62307132c427bb6",
+  "29cca02cd4c3189f6c3b04db507344017a2cc8062b46d82b533ec74611ec844b",
+  "5d74a893322573b494e531f323e7a260472c186edaa1f664266ef0039fed465d",
+  "3bd82993868288c5e72b2632b157180e79bffb11372281f19c7f16f15a84aee1",
+  "b1d029b6b4fe46925da443df658d92ebfd14553b13ee11ce9b6a6fe734416809",
+  "5f24e5d33a0f6f87ff83d176431ab904e79262b7356860f4d95dd02ab288ec40",
+  "e7ed8d5a7cb4e80f67ea64d1bc48b4189e8f4db25483df162e4f50c60889063f",
+  "fde79ecae530a64747aba0fadc404303c3261a5ecfebfb97eba64b75703abea3"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "The overlapping carved ribs, chained lamps, loaded alcoves, grating and double course of worn coping have comparable depth and fullness. The break in the vault and the broad patches on the shelf faces show less convincing weathering."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Deep, pitted stone recess over a domed lid with knob, rolled lip and tarnished bands",
+   "ours": [
+    2.6,
+    0.5,
+    7,
+    4
+   ],
+   "render": 4,
+   "there": "Thick mottled arch with a deep lined return above a knob and stepped bands.",
+   "says": "Comparable depth and surface grain. The study has finer chips along the arch edge.",
+   "score": 96
+  },
+  {
+   "square": "A2",
+   "shows": "Receding vault ribs and chained glass lamps with lobed bodies, finials and metal rings",
+   "ours": [
+    2,
+    0,
+    5.9,
+    4
+   ],
+   "render": 1,
+   "there": "Linked chains, petal panes, ringed finials and several projecting ribs with fan carving.",
+   "says": "The intricate glass framing and carved bands equal the study's chain and rib work.",
+   "score": 99
+  },
+  {
+   "square": "A3",
+   "shows": "Open joints between vault ribs above staggered ranks of chained lamps",
+   "ours": [
+    0,
+    0,
+    5.2,
+    6.8
+   ],
+   "render": 3,
+   "there": "Two openings lined with broken blocks between patterned ribs above hanging lamps.",
+   "says": "Considerable depth to the joints, with extra cage metalwork and cut decoration on the ribs.",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "Jagged split through the wall beside a pointed niche and bronze urn lid",
+   "ours": [
+    2,
+    0,
+    8,
+    10
+   ],
+   "render": 6,
+   "there": "Rough blocks protrude from a broken pier between fluted trim and the arch.",
+   "says": "The study's fractured courses continue into the wall. Here the projecting chunks end abruptly against intact courses, leaving a straight shelf across the break.",
+   "score": 90
+  },
+  {
+   "square": "B1",
+   "shows": "Leaf relief urn and footed bowl heaped with red offerings on a crusted projecting shelf",
+   "ours": [
+    3,
+    3,
+    7.7,
+    7.8
+   ],
+   "render": 4,
+   "there": "Raised bronze leaves above a shelf with two rows of cut signs, pale patches and points underneath.",
+   "says": "The shelf is more richly cut here, but the pale patches stop in broad smooth shapes and lack the finer runs down the study's edge.",
+   "score": 93
+  },
+  {
+   "square": "B2",
+   "shows": "Successive urns and bowls beside grating with heavy cross straps and relief behind",
+   "ours": [
+    2,
+    3.3,
+    5,
+    6.1
+   ],
+   "render": 1,
+   "there": "Successive deep arches on bracketed shelves lead to studded iron rails and recessed masonry.",
+   "says": "The depth and working of the shelf supports and riveted grille compare well with the relief beyond the study's bars.",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "Studded horizontal rails, smaller wicket and carved panel beyond, paired offerings at right",
+   "ours": [
+    4.5,
+    3.3,
+    7.9,
+    6.1
+   ],
+   "render": 1,
+   "there": "Studded wicket with textured uprights and a further arch seen through the grille.",
+   "says": "The study has finer relief behind the bars. The nested openings, heavy straps and individual fasteners give comparable depth and detail.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Split down to flood line, carved urn, full dish and dripping mineral buildup on sill",
+   "ours": [
+    2.9,
+    1,
+    7.7,
+    9.7
+   ],
+   "render": 5,
+   "there": "Patinated leaf ornament, garland and inscribed sill above stepped brackets.",
+   "says": "The study has finer branching wear across the shelf and down its supports. The same broad pale marks recur on consecutive sills here and the corners are sharply squared.",
+   "score": 91
+  },
+  {
+   "square": "C1",
+   "shows": "Salt fringe at wall foot and rounded streaked left edge of coping across water",
+   "ours": [
+    2.7,
+    2,
+    7,
+    9
+   ],
+   "render": 8,
+   "there": "Separately rounded coping stones with green and white streaking down their outer faces.",
+   "says": "Comparable worn contours, deep joints and crust along the lower edges.",
+   "score": 98
+  },
+  {
+   "square": "C2",
+   "shows": "Scalloped backs and projecting inner course descending into black, worn low front lip",
+   "ours": [
+    0.9,
+    2,
+    3.5,
+    9.6
+   ],
+   "render": 2,
+   "there": "Low irregular saddle rising to rounded blocks beside a narrower inner ring.",
+   "says": "Comparable shaping and joint depth. The inner ledge has less distinct mineral trails.",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "Rounded blocks over two courses of shaft lining, slumped near edge with white deposits",
+   "ours": [
+    2.2,
+    1.7,
+    6,
+    9.9
+   ],
+   "render": 2,
+   "there": "Two stepped courses with uneven crowns and a dark mottled band above pale buildup.",
+   "says": "Distinct stone profiles and layered growth match the study's detail on the exposed coping.",
+   "score": 97
+  },
+  {
+   "square": "C4",
+   "shows": "White buildup along the plinth and right outer rim across ripples",
+   "ours": [
+    6.6,
+    2,
+    9.6,
+    9
+   ],
+   "render": 2,
+   "there": "Worn blocks with deep seams and a rough pale fringe along the outer foot.",
+   "says": "The streaking and broken top edges are as varied as in the study.",
+   "score": 98
+  }
+ ],
+ "whole_sha": "8785aed8c5e551d18d4d529390824048b1dec9b9bc6af52ecc81fcbbc7a4c6e4"
+}

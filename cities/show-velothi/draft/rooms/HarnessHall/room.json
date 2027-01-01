@@ -1,0 +1,2077 @@
+{
+ "shell": "HarnessHall",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/HarnessHall",
+ "title": "The harness hall",
+ "turn": 0,
+ "about": "the long hall under all the houses, where the riding shells hang and the bronze is being packed; the captain lies at its far end",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.17600000000000002,
+   0.165,
+   0.17600000000000002
+  ],
+  "down": [
+   0.128,
+   0.12,
+   0.128
+  ],
+  "sides": [
+   0.16,
+   0.15,
+   0.16
+  ]
+ },
+ "haze": 0.02,
+ "built": {
+  "by": "Dunmer",
+  "holder": "House Cardruhn's hired men",
+  "for": "House Cardruhn's hired men"
+ },
+ "gives": {
+  "who": "the hired men's leader",
+  "before": "the hired men and what nests in the shells",
+  "use": "hall",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "armour",
+    "what": "bonemold armour on the racks",
+    "new": true,
+    "at": [
+     "rack-0-0"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the leader's chest in the crypt",
+    "new": true,
+    "at": [
+     "coin"
+    ]
+   }
+  ]
+ },
+ "lives": [
+  "the hired men's leader"
+ ],
+ "operator": "House Cardruhn's hired men",
+ "arrival": [
+  -2.83,
+  -1.8,
+  4.0,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "slot": "velothi/harness-hall/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/harness-hall",
+   "position": [
+    -4.08,
+    -1.8,
+    4.0,
+    1.5708
+   ],
+   "arrival": [
+    -2.83,
+    -1.8,
+    4.0,
+    -1.5708
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "out on the captain's lip"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.5,
+   -32.7,
+   0.0
+  ],
+  "hi": [
+   3.6,
+   3.6,
+   7.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "up",
+   "lo": [
+    -3.6,
+    -3.6,
+    4.0
+   ],
+   "hi": [
+    3.6,
+    3.6,
+    7.4
+   ],
+   "floor": 51.8,
+   "headroom": 3.0
+  },
+  {
+   "zone": "foot",
+   "lo": [
+    -3.6,
+    -3.6,
+    0.0
+   ],
+   "hi": [
+    3.6,
+    3.6,
+    3.4
+   ],
+   "floor": 51.8,
+   "headroom": 3.0
+  },
+  {
+   "zone": "hall",
+   "lo": [
+    -5.5,
+    -25.7,
+    0.0
+   ],
+   "hi": [
+    1.9,
+    -4.7,
+    3.0
+   ],
+   "floor": 155.4,
+   "headroom": 3.0
+  },
+  {
+   "zone": "crypt",
+   "lo": [
+    -4.3,
+    -32.7,
+    0.0
+   ],
+   "hi": [
+    0.7,
+    -27.7,
+    3.0
+   ],
+   "floor": 25.0,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "hall-1w-low",
+   "role": "top",
+   "position": [
+    2.36,
+    -9.2,
+    0.16,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    0.12
+   ],
+   "head": 1.0,
+   "built": true
+  },
+  {
+   "id": "hall-1w-high",
+   "role": "top",
+   "position": [
+    2.36,
+    -9.2,
+    1.34,
+    1.5708
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.12
+   ],
+   "head": 0.85,
+   "built": true
+  },
+  {
+   "id": "desk.spot",
+   "role": "table",
+   "position": [
+    -0.355,
+    -3.22,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    2.35,
+    0.64,
+    0.901
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-box.spot",
+   "role": "store",
+   "position": [
+    2.098,
+    -3.173,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.875,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-urn.spot",
+   "role": "store",
+   "position": [
+    -3.143,
+    0.667,
+    4.0,
+    -1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-jar.spot",
+   "role": "store",
+   "position": [
+    -3.253,
+    1.393,
+    4.0,
+    -1.5708
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-rug.spot",
+   "role": "dressing",
+   "position": [
+    0.2,
+    0.2,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-table.spot",
+   "role": "table",
+   "position": [
+    1.6,
+    0.3,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.244,
+    1.244,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-grain.spot",
+   "role": "store",
+   "position": [
+    4.08,
+    1.26,
+    4.28,
+    1.5708
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-a-low",
+   "role": "top",
+   "position": [
+    4.08,
+    2.31,
+    4.16,
+    1.5708
+   ],
+   "extent": [
+    0.96,
+    0.8,
+    0.12
+   ],
+   "head": 1.0,
+   "built": true
+  },
+  {
+   "id": "cap-a-high",
+   "role": "top",
+   "position": [
+    4.08,
+    1.8,
+    5.34,
+    1.5708
+   ],
+   "extent": [
+    1.85,
+    0.8,
+    0.12
+   ],
+   "head": 0.72,
+   "built": true
+  },
+  {
+   "id": "cap-b-low",
+   "role": "top",
+   "position": [
+    4.08,
+    -1.8,
+    4.16,
+    1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    0.12
+   ],
+   "head": 1.0,
+   "built": true
+  },
+  {
+   "id": "cap-b-high",
+   "role": "top",
+   "position": [
+    4.08,
+    -1.8,
+    5.34,
+    1.5708
+   ],
+   "extent": [
+    1.85,
+    0.8,
+    0.12
+   ],
+   "head": 0.72,
+   "built": true
+  },
+  {
+   "id": "f-crates.spot",
+   "role": "store",
+   "position": [
+    3.31,
+    -2.708,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.005,
+    0.46,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "f-crate.spot",
+   "role": "store",
+   "position": [
+    3.287,
+    -1.811,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.709,
+    0.506,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "f-sack.spot",
+   "role": "store",
+   "position": [
+    3.293,
+    -1.136,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "f-jars.spot",
+   "role": "store",
+   "position": [
+    3.352,
+    -0.312,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.008,
+    0.376,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "id": "f-nails.spot",
+   "role": "store",
+   "position": [
+    3.364,
+    0.457,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "f-straps.spot",
+   "role": "store",
+   "position": [
+    3.364,
+    0.904,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.364,
+    0.352,
+    0.307
+   ],
+   "built": false
+  },
+  {
+   "id": "f-bench.spot",
+   "role": "seat",
+   "position": [
+    -3.291,
+    0.594,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.448,
+    0.499,
+    0.429
+   ],
+   "built": false
+  },
+  {
+   "id": "carrier.spot",
+   "role": "store",
+   "position": [
+    0.62,
+    0.25,
+    0.0,
+    0.36
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "ties.spot",
+   "role": "store",
+   "position": [
+    1.3,
+    0.3,
+    0.0,
+    0.51
+   ],
+   "extent": [
+    0.364,
+    0.352,
+    0.307
+   ],
+   "built": false
+  },
+  {
+   "id": "h-stackA.spot",
+   "role": "store",
+   "position": [
+    -5.21,
+    -5.533,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.005,
+    0.46,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "h-boxA.spot",
+   "role": "chest",
+   "position": [
+    -5.072,
+    -6.647,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "h-boxC.spot",
+   "role": "store",
+   "position": [
+    -5.072,
+    -12.018,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.875,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "h-boxB2.spot",
+   "role": "chest",
+   "position": [
+    -5.072,
+    -14.602,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "h-sackA.spot",
+   "role": "store",
+   "position": [
+    -5.193,
+    -15.494,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "h-wax.spot",
+   "role": "store",
+   "position": [
+    -5.264,
+    -15.99,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.352,
+    0.352,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "h-shelfB.spot",
+   "role": "store",
+   "position": [
+    -4.994,
+    -21.177,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.133,
+    0.893,
+    1.621
+   ],
+   "built": false
+  },
+  {
+   "id": "h-tableA.spot",
+   "role": "table",
+   "position": [
+    1.415,
+    -5.731,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.402,
+    0.851,
+    0.954
+   ],
+   "built": false
+  },
+  {
+   "id": "h-tableB.spot",
+   "role": "table",
+   "position": [
+    1.415,
+    -11.731,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.402,
+    0.851,
+    0.954
+   ],
+   "built": false
+  },
+  {
+   "id": "h-urnC.spot",
+   "role": "store",
+   "position": [
+    1.443,
+    -14.427,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "h-jarC.spot",
+   "role": "store",
+   "position": [
+    1.553,
+    -15.153,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "h-crateC.spot",
+   "role": "store",
+   "position": [
+    1.587,
+    -15.836,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.709,
+    0.506,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "h-stackC.spot",
+   "role": "store",
+   "position": [
+    1.63,
+    -17.616,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.173,
+    0.42,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "h-barrelC.spot",
+   "role": "chest",
+   "position": [
+    1.469,
+    -18.619,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.753,
+    0.742,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "id": "h-basketC.spot",
+   "role": "store",
+   "position": [
+    1.429,
+    -20.483,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "h-urnB.spot",
+   "role": "store",
+   "position": [
+    1.207,
+    -21.61,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.267,
+    1.267,
+    1.515
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out0.spot",
+   "role": "store",
+   "position": [
+    -4.01,
+    -11.3,
+    0.0,
+    2.2
+   ],
+   "extent": [
+    0.709,
+    0.506,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out1.spot",
+   "role": "seat",
+   "position": [
+    0.1,
+    -12.3,
+    0.0,
+    -2.0
+   ],
+   "extent": [
+    2.448,
+    0.499,
+    0.429
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out2.spot",
+   "role": "store",
+   "position": [
+    -3.7,
+    -17.1,
+    0.0,
+    1.2
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out3.spot",
+   "role": "seat",
+   "position": [
+    0.0,
+    -18.5,
+    0.0,
+    0.4
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out4.spot",
+   "role": "store",
+   "position": [
+    -3.8,
+    -23.1,
+    0.0,
+    2.8
+   ],
+   "extent": [
+    1.173,
+    0.42,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "h-wadding.spot",
+   "role": "store",
+   "position": [
+    -4.36,
+    -11.92,
+    0.0,
+    0.23
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "h-bedding.spot",
+   "role": "store",
+   "position": [
+    -3.92,
+    -12.35,
+    0.0,
+    -0.72
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "h-binding.spot",
+   "role": "store",
+   "position": [
+    -4.39,
+    -12.66,
+    0.0,
+    0.32
+   ],
+   "extent": [
+    0.533,
+    0.507,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "id": "wrapping",
+   "role": "top",
+   "position": [
+    -4.06,
+    -10.44,
+    -0.008,
+    0.29
+   ],
+   "extent": [
+    0.86,
+    0.67,
+    0.02
+   ],
+   "head": 0.62,
+   "built": true
+  },
+  {
+   "id": "grave-bowl",
+   "role": "top",
+   "position": [
+    -1.27,
+    -30.5,
+    1.34,
+    0.0
+   ],
+   "extent": [
+    0.68,
+    0.62,
+    0.12
+   ],
+   "head": 0.8,
+   "built": true
+  },
+  {
+   "id": "prised-loose",
+   "role": "top",
+   "position": [
+    -2.33,
+    -30.5,
+    1.34,
+    0.0
+   ],
+   "extent": [
+    0.68,
+    0.62,
+    0.12
+   ],
+   "head": 0.8,
+   "built": true
+  },
+  {
+   "id": "family-1.spot",
+   "role": "store",
+   "position": [
+    -4.544,
+    -27.456,
+    0.28,
+    -2.3562
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "gifts-1",
+   "role": "top",
+   "position": [
+    -4.544,
+    -27.456,
+    1.34,
+    -2.3562
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.12
+   ],
+   "head": 0.8,
+   "built": true
+  },
+  {
+   "id": "family-3.spot",
+   "role": "store",
+   "position": [
+    -4.544,
+    -32.944,
+    0.28,
+    -0.7854
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "gifts-3",
+   "role": "top",
+   "position": [
+    -4.544,
+    -32.944,
+    1.34,
+    -0.7854
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.12
+   ],
+   "head": 0.8,
+   "built": true
+  },
+  {
+   "id": "family-5.spot",
+   "role": "store",
+   "position": [
+    0.944,
+    -32.944,
+    0.28,
+    0.7854
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "gifts-5",
+   "role": "top",
+   "position": [
+    0.944,
+    -32.944,
+    1.34,
+    0.7854
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.12
+   ],
+   "head": 0.8,
+   "built": true
+  },
+  {
+   "id": "family-7.spot",
+   "role": "store",
+   "position": [
+    0.944,
+    -27.456,
+    0.28,
+    2.3562
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "gifts-7",
+   "role": "top",
+   "position": [
+    0.944,
+    -27.456,
+    1.34,
+    2.3562
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.12
+   ],
+   "head": 0.8,
+   "built": true
+  },
+  {
+   "id": "bed.spot",
+   "role": "berth",
+   "position": [
+    -0.05,
+    -30.5,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.909,
+    2.064,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "id": "coin.spot",
+   "role": "chest",
+   "position": [
+    -3.75,
+    -30.7,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "c-stool.spot",
+   "role": "seat",
+   "position": [
+    -3.0,
+    -28.7,
+    0.0,
+    2.5
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "c-lampstand.spot",
+   "role": "store",
+   "position": [
+    -0.3,
+    -32.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "c-basket.spot",
+   "role": "store",
+   "position": [
+    -3.1,
+    -32.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hall-1",
+   "kind": "lantern",
+   "at": [
+    -4.01,
+    -8.06,
+    3.17
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage23",
+   "colour": [
+    1.0,
+    0.73,
+    0.51
+   ],
+   "reach": 3.7,
+   "strength": 1.0,
+   "light_at": [
+    -3.89,
+    -8.45,
+    3.15
+   ]
+  },
+  {
+   "id": "hall-2",
+   "kind": "lantern",
+   "at": [
+    -0.3,
+    -12.96,
+    3.55
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage19",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0,
+   "light_at": [
+    -0.51,
+    -12.96,
+    3.29
+   ]
+  },
+  {
+   "id": "hall-3",
+   "kind": "lantern",
+   "at": [
+    -3.3,
+    -18.1,
+    3.55
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage19",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0,
+   "light_at": [
+    -3.07,
+    -18.1,
+    3.34
+   ]
+  },
+  {
+   "id": "hall-4",
+   "kind": "lantern",
+   "at": [
+    -0.71,
+    -24.38,
+    4.04
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage14",
+   "colour": [
+    1.0,
+    0.74,
+    0.48
+   ],
+   "reach": 3.7,
+   "strength": 1.0,
+   "light_at": [
+    -1.02,
+    -24.58,
+    4.07
+   ]
+  },
+  {
+   "id": "captain",
+   "kind": "lantern",
+   "at": [
+    0.6,
+    -0.9,
+    6.61
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage15",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "foot",
+   "kind": "lantern",
+   "at": [
+    1.4,
+    -1.0,
+    2.71
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage14",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "crypt-star",
+   "kind": "lantern",
+   "at": [
+    -1.8,
+    -30.2,
+    3.58
+   ],
+   "light": true,
+   "fixture": "ARGVsLampStar21",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "captain-south",
+   "kind": "daylight",
+   "at": [
+    -1.8,
+    -3.45,
+    5.9
+   ],
+   "reach": 4.0,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false
+  }
+ ],
+ "people": [],
+ "held": [
+  {
+   "id": "rack-0-0",
+   "want": "bonemold half-helm",
+   "role": "goods",
+   "items": [
+    "Journey to Baan Malur.esp:28DDA4"
+   ],
+   "item": "Journey to Baan Malur.esp:28DDA4",
+   "at": [
+    -5.06,
+    -9.615,
+    0.177
+   ],
+   "turn": 0.0,
+   "why": "set on the board ready to wrap"
+  },
+  {
+   "id": "rack-0-1",
+   "want": "bonemold bracers",
+   "role": "goods",
+   "items": [
+    "Journey to Baan Malur.esp:28DDA3"
+   ],
+   "item": "Journey to Baan Malur.esp:28DDA3",
+   "at": [
+    -5.06,
+    -8.75,
+    0.188
+   ],
+   "turn": 0.0,
+   "why": "set on the board ready to wrap"
+  },
+  {
+   "id": "rack-1-0",
+   "want": "chuzei bonemold helm",
+   "role": "goods",
+   "items": [
+    "Journey to Baan Malur.esp:29D416"
+   ],
+   "item": "Journey to Baan Malur.esp:29D416",
+   "at": [
+    -5.06,
+    -18.65,
+    0.177
+   ],
+   "turn": 0.0,
+   "why": "set on the board ready to wrap"
+  },
+  {
+   "id": "rack-1-1",
+   "want": "chitin dagger",
+   "role": "goods",
+   "items": [
+    "BonemoldWeapons.esp:0120E8"
+   ],
+   "item": "BonemoldWeapons.esp:0120E8",
+   "at": [
+    -5.06,
+    -17.895,
+    0.197
+   ],
+   "turn": 0.0,
+   "why": "set on the board ready to wrap"
+  }
+ ],
+ "refs": [
+  {
+   "id": "velothi/86b2ab07fab40a84",
+   "mesh": "ARGVsCaptain1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    4.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/66b30fc513cb12a7",
+   "mesh": "ARGVsCaptain0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/51d21f306915ed44",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/harness-hall/in",
+   "position": [
+    -4.08,
+    -1.8,
+    4.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/29a6512b2f802fb1",
+   "mesh": "ARGVsBay74pp2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -4.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/651d564981f7880e",
+   "mesh": "ARGVsBay74uw0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -7.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/1f3d8cb2fbbd4362",
+   "mesh": "ARGVsBay74wp1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -10.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/3e4b72ac843d9c73",
+   "mesh": "ARGVsBay74pp2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -13.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/181168256b9ea229",
+   "mesh": "ARGVsBay74ww0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -16.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/797e0b689ff72ff4",
+   "mesh": "ARGVsBay74pp1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -19.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/b8986b02553c00aa",
+   "mesh": "ARGVsBay74pb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -22.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/39a5a7e67eb952cc",
+   "mesh": "ARGVsEnd74OpenStart",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -4.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/6db86772566c9ff7",
+   "mesh": "ARGVsEnd74Open",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -25.7,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/5a2d77be7fa43409",
+   "mesh": "ARGVsCrypt34",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -30.2,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/08281b518a07c548",
+   "mesh": "ARGVsHallSilt",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -4.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/288a176bd4440e5e",
+   "mesh": "ARGVsHallCrust",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -4.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/46215e00bc009407",
+   "mesh": "ARGVsCaptainCrescent",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -25.7,
+    3.08
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/6c620e7a9eeba8c2",
+   "mesh": "ARGVsDriverCrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.43,
+    -9.2,
+    3.06
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/cd0bbb6c079db6e1",
+   "mesh": "ARGVsDriverMemorial",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -6.2,
+    0.48
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/cbffb11467b3656a",
+   "mesh": "ARGVsDriverMemorial",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -15.2,
+    0.48
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/7c833a9ebf29f475",
+   "mesh": "ARGVsDriverMemorial",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -21.2,
+    0.48
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/c5d07f31ec6bb14a",
+   "mesh": "ARGVsDriverMemorial",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -24.2,
+    0.48
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/612be03d4af0fbc8",
+   "mesh": "ARGVsDriverPier1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -7.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/7b38426b89396e91",
+   "mesh": "ARGVsDriverPier1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -7.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/4a237479a3813aa9",
+   "mesh": "ARGVsDriverPier2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -10.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/397a88f71055b0a2",
+   "mesh": "ARGVsDriverPier2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -10.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/1912456a12986975",
+   "mesh": "ARGVsDriverPier1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -16.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/ec9c92bb1df10380",
+   "mesh": "ARGVsDriverPier1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -16.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/a366a0db4a678b37",
+   "mesh": "ARGVsDriverPier2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -19.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/b8fda6b08fa4cc2f",
+   "mesh": "ARGVsDriverPier2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -19.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/9847f8b9bb1a982e",
+   "mesh": "ARGVsDriverPier0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -22.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/878d64c92b39bc42",
+   "mesh": "ARGVsDriverPier0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -22.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/e0978a78ebb3df8e",
+   "mesh": "ARGVsStrider0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.55,
+    -9.3,
+    5.93
+   ],
+   "yaw": 1.6908,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/6958d522e0370f4b",
+   "mesh": "ARGVsStrider1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.47,
+    -15.1,
+    5.93
+   ],
+   "yaw": 1.3708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/3b3e08c637d6c3ab",
+   "mesh": "ARGVsStrider2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.5,
+    -21.1,
+    5.32
+   ],
+   "yaw": 1.6308,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/b5e827ab4be9b78b",
+   "mesh": "ARGVsLampCage23",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.01,
+    -8.06,
+    5.27
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/5f286cc0d12be5a3",
+   "mesh": "ARGVsLampCage19",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.3,
+    -12.96,
+    5.27
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/2328b90008d3b26e",
+   "mesh": "ARGVsLampCage19",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.3,
+    -18.1,
+    5.27
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/0d6a7e65985daaa6",
+   "mesh": "ARGVsLampCage14",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.71,
+    -24.38,
+    5.27
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/2547735041d0b0d2",
+   "mesh": "ARGVsLampCage15",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.6,
+    -0.9,
+    7.93
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/7b7e960c6d364205",
+   "mesh": "ARGVsLampCage14",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4,
+    -1.0,
+    3.93
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/77d0e50a99ba6b55",
+   "mesh": "ARGVsLampStar21",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -30.2,
+    5.5
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/febe550ef360a3a1",
+   "mesh": "ARGVsRackReins0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.1,
+    -9.2,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/e630b5a5a2bdf66d",
+   "mesh": "ARGVsRackReins1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.1,
+    -18.2,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/109c8f7abd50b0cb",
+   "mesh": "ARGVsArmStand",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.3,
+    -24.1,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/8033460948ac57de",
+   "mesh": "ARGVsArmStand",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.3,
+    -25.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/dcd017a662cf87fd",
+   "mesh": "ARGVsLowTomb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -30.5,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/96c4072176712624",
+   "mesh": "ARGVsCaptainStone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -31.33,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  }
+ ]
+}

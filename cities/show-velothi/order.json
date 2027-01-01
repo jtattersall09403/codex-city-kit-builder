@@ -1,0 +1,87 @@
+[
+ {
+  "space": "HighHome",
+  "made_by": "street.py:high_home",
+  "for": "an archer sleeps in the driver's house"
+ },
+ {
+  "space": "HarnessHall",
+  "made_by": "street.py:harness_hall",
+  "for": "the bronze is packed under the riding shells, and the captain lies at the end"
+ },
+ {
+  "space": "StreetCamp",
+  "made_by": "street.py:camp",
+  "for": "the packers' fire under the great stair"
+ },
+ {
+  "space": "Catchers",
+  "made_by": "sea.py:catchers",
+  "for": "net mending at the ruined house"
+ },
+ {
+  "space": "FirstTomb",
+  "made_by": "sea.py:first",
+  "for": "the lord and his household"
+ },
+ {
+  "space": "SecondTomb",
+  "made_by": "sea.py:second",
+  "for": "the navigator’s horn and the captain’s seal"
+ },
+ {
+  "space": "BarredHall",
+  "made_by": "sea.py:barred",
+  "for": "the tide keeps the lowest offerings"
+ },
+ {
+  "space": "Mound",
+  "made_by": "ash.py:gifts",
+  "for": "fruit and oil at the family niche"
+ },
+ {
+  "space": "AshWalk",
+  "made_by": "ash.py:street",
+  "for": "the last dry ground before the ash turns to mud"
+ },
+ {
+  "space": "Founders",
+  "made_by": "founders.py:founders",
+  "for": "the names of the first seven"
+ },
+ {
+  "space": "RiceBank",
+  "made_by": "farm.py:bank",
+  "for": "washing the hide on the bank and carrying it to the road"
+ },
+ {
+  "space": "FarmHouse",
+  "made_by": "farm_home.py:home",
+  "for": "the Vandrels sleep and eat by the hearth"
+ },
+ {
+  "space": "CuringHouse",
+  "made_by": "farm_home.py:cure",
+  "for": "salt the jelly and scrape the hides before stretching them"
+ },
+ {
+  "space": "CalfShed",
+  "made_by": "farm_work.py:calf",
+  "for": "Saveri sleeps over the calves"
+ },
+ {
+  "space": "StoneBarn",
+  "made_by": "farm_work.py:barn",
+  "for": "a swept floor kept under lock until the harvest"
+ },
+ {
+  "space": "ReedGate",
+  "made_by": "silk.py:archer",
+  "for": "the hired archer keeps dry under the stripped silk"
+ },
+ {
+  "space": "FeedingPit",
+  "made_by": "feeding.py:pit",
+  "for": "the apprentice at the foot of the cage ramp"
+ }
+]

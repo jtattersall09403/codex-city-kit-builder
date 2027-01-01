@@ -2,6 +2,8 @@
 
 The example runs from a clean source checkout with no prebuilt city. It makes a small cloth market, not a claim of completed Skyrim art. Read the [brief](../examples/madderbank.md) beside the [authored plan](../examples/madderbank.json). An agent identifies streets, inferred heights, uses, omissions and the authority of conflicting views. The compiler takes measured data. It does not hallucinate geometry from pixels.
 
+**No kit is made for one place alone**: settle first which kits the settlement uses, extends or needs new ([use, extend or make new](light-kit.md#use-extend-or-make-new)).
+
 ## From reference to geometry
 
 Install the repository's Python requirements, g++ with C++17 and Git. From the repository root run the following commands with fresh output paths.

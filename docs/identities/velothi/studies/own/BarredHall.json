@@ -1,0 +1,751 @@
+{
+ "renders": [
+  "yard242sea-tombs-1.jpg",
+  "yard242sea-tombs-2.jpg",
+  "yard242sea-tombs-3.jpg",
+  "yard242sea-tombs-4.jpg",
+  "yard242sea-tombs-5.jpg",
+  "yard242sea-tombs-6.jpg",
+  "yard242sea-tombs-7.jpg",
+  "yard242sea-tombs-8.jpg"
+ ],
+ "renders_sha": [
+  "b0ab993c28118aded53bf3647d76119f0b36f5ed1cf6de70b62307132c427bb6",
+  "29cca02cd4c3189f6c3b04db507344017a2cc8062b46d82b533ec74611ec844b",
+  "5d74a893322573b494e531f323e7a260472c186edaa1f664266ef0039fed465d",
+  "3bd82993868288c5e72b2632b157180e79bffb11372281f19c7f16f15a84aee1",
+  "b1d029b6b4fe46925da443df658d92ebfd14553b13ee11ce9b6a6fe734416809",
+  "5f24e5d33a0f6f87ff83d176431ab904e79262b7356860f4d95dd02ab288ec40",
+  "e7ed8d5a7cb4e80f67ea64d1bc48b4189e8f4db25483df162e4f50c60889063f",
+  "fde79ecae530a64747aba0fadc404303c3261a5ecfebfb97eba64b75703abea3"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "Linked lamps, carved arch bands, riveted grille and offerings give comparable depth across the hall. Metal wear is subtler."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "Individually rounded stones, a worn dip and a separate inner course carry the detail through the opening."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "Linked suspension and shaped glass, broken courses and molded arch seats match the architectural detail."
+  },
+  {
+   "render": 4,
+   "score": 97,
+   "says": "Raised leafwork, fluted supports and crusted inscriptions compensate for less finely pitted metal."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "Patina on raised ornament, undercut shelf brackets and fractured wall vary the close surfaces as much as the study."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "Deep returns and multiple sizes of rubble maintain relief, though some break faces are regular and brick joins show close up."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "Layered brackets and raised deposits continue under the shelf. The inscription edges soften at this distance."
+  },
+  {
+   "render": 8,
+   "score": 96,
+   "says": "Irregular crowns, deep narrow joints and pale mineral streaks hold up from behind, with slightly softer grain."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Floral rib on stepped shoe over arched tomb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Chain anchored in rib over lamp and grille",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Second chain in front of damaged masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Vault cut open behind rib and niche crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Fruit and trailing leaves beside bronze urn on inscribed ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Niches and pendants leading to gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Chest hoops breaking surface by gate and shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Flowering offering beside leaf-decorated urn",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Pair of flooded clay vessels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Low notch in two stone rings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Right rim with chest behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Wall plinth meeting drowned paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Pot below corbel beside pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Rear curb below carved plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Gate foot beyond high stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Small barred door sill over flood",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Worn tall outer blocks and lower inner lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Drowned shaft lining below light stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Recessed course around flooded opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Mottled curved shoulder of shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Shallow saddle in coping",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Two dark-streaked rim stones with worn tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Bleached lower ends at water level",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Submerged base under receding rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Shadowed masonry and banded rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Lantern cage beside breach",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Long masonry between decorated ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Shadowed fan pattern and dark vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Chain before decorated ribs and bars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Caged red globe against fractured vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Fluted post and adjacent arch shoe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Stepped shoe on unbroken arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Low bowl of offerings beside covered vessel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Urn beside fractured pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Vessel framed by arch and fluting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Flowers over the dish rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Pale curve against brick infill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Column grooves beside rising arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Rib foot above niche and lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Engraved molding above second niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Flowers on dish by pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Gap beside urn in alcove",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Offering and apple near urn",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Next lidded vessel on shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Pale growth on stepped bracket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Jar tucked behind corbel and zigzag",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Pointed deposits on ledge and plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Next shelf underside above water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Grille and lamps by breach",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Broken stone between arch shoulders",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Deep niche arch enclosing urn lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Cracked flutes between rough stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Offerings receding towards bars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Bowl and hanging flowers clear of urn",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Metallic vessel foot seated on stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Grooves and block joints on pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Chest partially under water clear of shelving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Stepped brackets by carved sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Fascia corner with pale crust",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Lower pier flanked by arch feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Brown brick courses near breach",
+   "wrong": [],
+   "small": [
+    "Two straight texture joins interrupt brick courses at close zoom."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Carved fan band at turn in vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Blue recess beyond projecting stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Rib and stone edge over projecting molding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Courses between arch and broken support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Fractured capital bearing rib end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Loose-looking stones wedged over arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Stepped molding meeting arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Segment joint on niche arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Polygonal broken ends of support",
+   "wrong": [],
+   "small": [
+    "The largest broken face is unusually regular in outline up close."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Rough arch over dark soffit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Shadowed brick soffit and back wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Segmented jamb between shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Pale deposits across incised shelf edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Raised leaves behind eroded rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Bowl underside over inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Shelf side behind banded upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Face of stepped support and shelf bevel",
+   "wrong": [],
+   "small": [
+    "The lower bevel picks up a clipped extra row of signs."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Angular ribbing below mineral points",
+   "wrong": [],
+   "small": [
+    "A stray curved glyph on the tip of the zigzag trim."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Longer drips above carved zigzag",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Thin branching growth on pier",
+   "wrong": [],
+   "small": [
+    "Stems turn in sharp angles near their tips."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Crusted lower corbel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Upright jar behind trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Dark back of low recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Flood before barred door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Outer curb against gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Hooped chest beyond inner blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Plinth and brackets above ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Paving visible through flood",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Rounding at outer stone edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Uneven capstones and flooded shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Worn low rim across from inner course",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Long pavement joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Base of shaft at floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Front face darkening above water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Deep joint between two mottled blocks",
+   "wrong": [],
+   "small": [
+    "Grain pinches slightly in the deep joint."
+   ]
+  }
+ ],
+ "enough": "The flooded nave and gate, shaft from both sides, lamps, shelf, memorials and broken vault expose each distinct fitting and kind of damage at player scale."
+}

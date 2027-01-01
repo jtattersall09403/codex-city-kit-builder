@@ -1,0 +1,15 @@
+{"room": "Mound", "kind": "temple", "whose": "the family from Archon", "about": "fresh fruit and the old lamp above the ash", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "fruit-goods", "role": "goods", "put": {"on": "fruit"}, "goods": "offerings", "owner": "the family", "amount": "full", "items": ["Skyrim.esm:064B2E", "Journey to Baan Malur.esp:19D459", "Skyrim.esm:064B2E", "Skyrim.esm:02F44C"], "why": "the boatman's first fruit"},
+  {"id": "salt-goods", "role": "goods", "put": {"on": "salt"}, "goods": "offerings", "owner": "the family", "amount": "full", "items": ["Skyrim.esm:03199A", "Journey to Baan Malur.esp:0A9185", "King of the Murkmire.esp:0B7A9B", "Skyrim.esm:02F44C"], "why": "salt and a shell for the crossing"},
+  {"id": "cup-goods", "role": "goods", "put": {"on": "cup"}, "goods": "offerings", "owner": "the family", "amount": "full", "items": ["Skyrim.esm:0319E3", "Skyrim.esm:064B2E", "Skyrim.esm:02F44C", "Skyrim.esm:064B2E"], "why": "a drink and fruit for the child"},
+  {"id": "cakes-goods", "role": "goods", "put": {"on": "cakes"}, "goods": "offerings", "owner": "the family", "amount": "full", "items": ["Journey to Baan Malur.esp:19D459", "Skyrim.esm:064B2E", "King of the Murkmire.esp:0B7A9B", "Skyrim.esm:064B2E"], "why": "a share set apart beside the lamp"},
+  {"id": "harvest-goods", "role": "goods", "put": {"on": "harvest"}, "goods": "offerings", "owner": "the family", "amount": "full", "items": ["Skyrim.esm:064B2E", "Skyrim.esm:064B2E", "Journey to Baan Malur.esp:19D459", "Skyrim.esm:02F44C"], "why": "a share set apart beside the lamp"},
+  {"id": "oil", "piece": "tall jar", "role": "store", "put": {"fills": "oil.spot"}, "user": "the family from Archon", "why": "oil for the lamps", "pose": [-2.1, 3.095, 0.0, 6.2832], "form": "ware:OilJar"},
+  {"id": "vase", "piece": "dunmer urn", "role": "store", "put": {"fills": "vase.spot"}, "user": "the family from Archon", "why": "the old flowers", "pose": [-1.37, 3.095, 0.0, 6.2832], "form": "Dragonborn.esm:03A609"},
+  {"id": "alms", "piece": "ashlander basket", "role": "store", "put": {"fills": "alms.spot"}, "user": "the family from Archon", "why": "a basket of petals", "pose": [-0.44, 3.095, 0.0, 6.2832], "form": "CampNewZainab.esp:0002D0"},
+  {"id": "seat", "piece": "stool", "role": "store", "put": {"fills": "seat.spot"}, "user": "the family from Archon", "why": "the old woman rests before going home", "pose": [0.74, 2.935, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "case", "piece": "dunmer box", "role": "store", "put": {"fills": "case.spot"}, "user": "the family from Archon", "why": "a dry box for the tapers", "pose": [-0.12, -3.135, 0.0, 3.1416], "form": "Journey to Baan Malur.esp:318165"},
+  {"id": "bag", "piece": "tied sack", "role": "store", "put": {"fills": "bag.spot"}, "user": "the family from Archon", "why": "ash yams", "pose": [0.83, -3.165, 0.0, 3.1416], "form": "ware:TiedSack"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way up to the ancestor door"}]}

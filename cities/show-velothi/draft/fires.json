@@ -1,0 +1,718 @@
+[
+ {
+  "id": "velothi/high-doors/street-1",
+  "kind": "lantern",
+  "at": [
+   -473.2,
+   171.5,
+   805.0
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/high-doors/street-2",
+  "kind": "lantern",
+  "at": [
+   487.2,
+   878.5,
+   805.0
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/high-doors/street-3",
+  "kind": "lantern",
+  "at": [
+   -446.6,
+   500.5,
+   276.5
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/high-doors/street-4",
+  "kind": "lantern",
+  "at": [
+   460.6,
+   518.0,
+   276.5
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/high-doors/street-post-1",
+  "kind": "lantern",
+  "at": [
+   191.8,
+   -336.0,
+   280.0
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/high-doors/street-post-3",
+  "kind": "lantern",
+  "at": [
+   205.8,
+   1400.0,
+   280.0
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/high-doors/street-mate-0",
+  "kind": "lantern",
+  "at": [
+   -473.2,
+   388.5,
+   805.0
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "lit by the other jamb",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/high-doors/street-mate-1",
+  "kind": "lantern",
+  "at": [
+   487.2,
+   661.5,
+   805.0
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "lit by the other jamb",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/high-doors/rider-beacon",
+  "kind": "lantern",
+  "at": [
+   -742.0,
+   -819.7,
+   1071.0
+  ],
+  "light": false,
+  "fixture": "ARGVsLampCage12",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "the red glass high on the empty tower catches the daylight",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/high-doors/camp-bowl",
+  "kind": "brazier",
+  "at": [
+   -252.0,
+   -784.0,
+   159.6
+  ],
+  "light": true,
+  "fixture": "ARGVsFireBowl",
+  "width": 0.85,
+  "reach": 3.7,
+  "colour": [
+   0.77,
+   0.61,
+   0.44
+  ],
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/sea-tombs/catchers",
+  "kind": "brazier",
+  "at": [
+   18053.0,
+   -1281.0,
+   170.8
+  ],
+  "light": true,
+  "fixture": "ARGVsFireBowl",
+  "width": 0.85,
+  "reach": 3.7,
+  "colour": [
+   0.77,
+   0.61,
+   0.44
+  ],
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/sea-tombs/shore-0",
+  "kind": "lantern",
+  "at": [
+   18304.3,
+   -535.5,
+   277.2
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/sea-tombs/shore-1",
+  "kind": "lantern",
+  "at": [
+   18304.3,
+   689.5,
+   837.2
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/sea-tombs/shore-2",
+  "kind": "lantern",
+  "at": [
+   18304.3,
+   1914.5,
+   1397.2
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/ash-street/crown-0",
+  "kind": "lantern",
+  "at": [
+   233.4,
+   17752.5,
+   561.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampCage11",
+  "colour": [
+   1.0,
+   0.54,
+   0.31
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false,
+  "light_at": [
+   269.0,
+   17684.2,
+   558.6
+  ]
+ },
+ {
+  "id": "velothi/ash-street/crown-1",
+  "kind": "lantern",
+  "at": [
+   466.8,
+   18008.1,
+   561.4
+  ],
+  "light": false,
+  "fixture": "ARGVsLampCage11",
+  "colour": [
+   1.0,
+   0.54,
+   0.31
+  ],
+  "why": "sealed votive glass in the upper drum",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/ash-street/crown-2",
+  "kind": "lantern",
+  "at": [
+   466.8,
+   18391.9,
+   561.4
+  ],
+  "light": false,
+  "fixture": "ARGVsLampCage11",
+  "colour": [
+   1.0,
+   0.54,
+   0.31
+  ],
+  "why": "sealed votive glass in the upper drum",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/ash-street/crown-3",
+  "kind": "lantern",
+  "at": [
+   233.4,
+   18647.5,
+   561.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampCage11",
+  "colour": [
+   1.0,
+   0.54,
+   0.31
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false,
+  "light_at": [
+   269.0,
+   18715.8,
+   558.6
+  ]
+ },
+ {
+  "id": "velothi/ash-street/blessing",
+  "kind": "brazier",
+  "at": [
+   503.3,
+   18316.9,
+   201.6
+  ],
+  "light": false,
+  "fixture": "ARGVsOfferingBowl",
+  "why": "one bracket lights the offerings and the gate",
+  "width": 0.7,
+  "reach": 3.7,
+  "colour": [
+   0.77,
+   0.61,
+   0.44
+  ],
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/ash-street/mound",
+  "kind": "lantern",
+  "at": [
+   587.3,
+   18140.5,
+   256.2
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.83,
+   0.65
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false,
+  "light_at": [
+   649.6,
+   18218.9,
+   261.8
+  ]
+ },
+ {
+  "id": "velothi/netch-farm/post-home",
+  "kind": "lantern",
+  "at": [
+   17612.0,
+   17102.4,
+   218.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.31,
+   0.12
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/netch-farm/post-cure",
+  "kind": "lantern",
+  "at": [
+   17944.5,
+   17732.4,
+   218.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.31,
+   0.12
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/netch-farm/post-calf",
+  "kind": "lantern",
+  "at": [
+   17591.0,
+   18723.6,
+   218.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.31,
+   0.12
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/netch-farm/post-barn",
+  "kind": "lantern",
+  "at": [
+   19062.4,
+   18553.5,
+   218.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.31,
+   0.12
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-0--1",
+  "kind": "lantern",
+  "at": [
+   36237.6,
+   7648.9,
+   262.5
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-0-1",
+  "kind": "lantern",
+  "at": [
+   36562.4,
+   7648.9,
+   262.5
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "why": "the nearest active bracket lights this turn",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-1--1",
+  "kind": "lantern",
+  "at": [
+   37361.1,
+   8937.6,
+   262.5
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-1-1",
+  "kind": "lantern",
+  "at": [
+   37361.1,
+   9262.4,
+   262.5
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "why": "the nearest active bracket lights this turn",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-2--1",
+  "kind": "lantern",
+  "at": [
+   36562.4,
+   9606.1,
+   262.5
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "why": "the nearest active bracket lights this turn",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-2-1",
+  "kind": "lantern",
+  "at": [
+   36237.6,
+   9606.1,
+   262.5
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "why": "the nearest active bracket lights this turn",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/veil",
+  "kind": "lantern",
+  "at": [
+   36400.0,
+   8122.8,
+   299.6
+  ],
+  "light": false,
+  "fixture": "ARGVsLampCage18",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "the outer bracket lights the path to the recess",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/keeper",
+  "kind": "lantern",
+  "at": [
+   36498.0,
+   9193.8,
+   239.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.39,
+   0.14
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/line-0",
+  "kind": "lantern",
+  "at": [
+   35948.5,
+   9839.9,
+   300.3
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/line-1",
+  "kind": "lantern",
+  "at": [
+   36851.5,
+   9839.9,
+   300.3
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "the keeper\u2019s row shares a light",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/watch-recess",
+  "kind": "lantern",
+  "at": [
+   36050.0,
+   7634.2,
+   421.4
+  ],
+  "light": false,
+  "fixture": "ARGVsLampCage14",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "the same bracket lights the pier and the recess",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/watch",
+  "kind": "lantern",
+  "at": [
+   35952.0,
+   7323.4,
+   224.7
+  ],
+  "light": false,
+  "fixture": "ARGVsLampCage9",
+  "colour": [
+   1.0,
+   0.27,
+   0.12
+  ],
+  "why": "the bracket at the outer gate lights the reed shelter",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ }
+]
