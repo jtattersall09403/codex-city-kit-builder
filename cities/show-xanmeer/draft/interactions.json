@@ -138,5 +138,25 @@
    -640.5
   ],
   "leaf": "ARGXanLeafC9EB"
+ },
+ {
+  "slot": "Reservoir/well",
+  "building": "Reservoir",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "WellStair/sky",
+  "says": "into the well stair",
+  "position": [
+   61600.0,
+   -806.4,
+   348.6
+  ],
+  "yaw": -3.14159,
+  "arrival": [
+   61600.0,
+   -893.9,
+   348.6
+  ],
+  "leaf": "ARGXanLeafC9EB"
  }
 ]

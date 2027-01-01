@@ -154,5 +154,29 @@
   "width": 0.85,
   "light": true,
   "fixture": "HearthCC67"
+ },
+ {
+  "id": "Reservoir-fire-1",
+  "kind": "brazier",
+  "at": [
+   61481.0,
+   -1090.6,
+   145.6
+  ],
+  "width": 0.6,
+  "light": true,
+  "fixture": "FirebowlB469"
+ },
+ {
+  "id": "Reservoir-fire-2",
+  "kind": "brazier",
+  "at": [
+   61719.0,
+   -1090.6,
+   145.6
+  ],
+  "width": 0.6,
+  "light": true,
+  "fixture": "FirebowlB469"
  }
 ]
