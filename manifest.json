@@ -1,5 +1,5 @@
 {
- "made_at": "140e6bbc81a054780baa8736f48f8caa39b046ca",
+ "made_at": "36185cc84abfe7f1ed091d159620b3e6c0764d5b",
  "files": {
   "LOD/meshes/Argonia/StiltReed/ARGSrdBayEndW_lod_0.nif": {
    "bytes": 44390,
@@ -106,8 +106,8 @@
    "sha256": "4cb5efb27a43a195ce8c57ca6c8804e7dd44a7c898ef0278dca0822c08ccff08"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeAleHouse_lod_0.nif": {
-   "bytes": 206737,
-   "sha256": "bf4e88980fff65691c3a8ea13e186ccd2d4698de6903dfc2cd7ed3b692972c7d"
+   "bytes": 246427,
+   "sha256": "0b15b9305067373d88fcde8ae23debbe9da546a6907e3de59400bec49bc96c98"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeFrontRail_lod_0.nif": {
    "bytes": 25845,
@@ -118,40 +118,40 @@
    "sha256": "b2c2376f41cf2486c6a7f2b037ea356758073713f448f9ab087c1417effd35df"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeInkHouse_lod_0.nif": {
-   "bytes": 196747,
-   "sha256": "ae85f18c5713159ce2bdbca9d9f8e3ff66c8a4576e50b2887518f9b7b74fcf4b"
+   "bytes": 226357,
+   "sha256": "bed8913f6fc2b81e575f11afa3108a61262a6c662536e0620e17541fb1d9b372"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeLeg60x0_lod_0.nif": {
-   "bytes": 44841,
-   "sha256": "49cbe443fcb92435ccb18eaee415915e5f6ab84cd22db85e239dd8fa6fe33edb"
+   "bytes": 61761,
+   "sha256": "be9983f99ef3b81d5f496302d2add3491575211081b02f4c87cb060817b19612"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeLeg60x1_lod_0.nif": {
-   "bytes": 44841,
-   "sha256": "418e28c44c7d6820cadc6d92b474d51ec69daa195b07adb1b02d733e1a5179bc"
+   "bytes": 61761,
+   "sha256": "20962fc2d9654565efa5ae94af6ee4aba2d9b5dc7abd763ad3e58ca8e1b5635a"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeLeg60x2_lod_0.nif": {
-   "bytes": 44841,
-   "sha256": "6426a1142c97c64dc02a73880ccadc859694adbe722dce7bdf0f45364f6987d4"
+   "bytes": 61761,
+   "sha256": "8b102c32450237dc79f7d3a72e3662a644e98a66b3e420ab08726f45bf11c2c5"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeLeg60x3_lod_0.nif": {
-   "bytes": 44841,
-   "sha256": "f0c410ac335510fd621257665e56a5e964b65f2d526f825e7ab3798b6ad23e65"
+   "bytes": 61761,
+   "sha256": "3de42bf07842f4c6e637e77342e000966ca8275f90f6b656bf353121e6f14b80"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakePearlHouse_lod_0.nif": {
-   "bytes": 196389,
-   "sha256": "27532f0c02d0c531dce0cd7189b338ee9d3f3cbfdf21526754fc3512dcf28983"
+   "bytes": 225639,
+   "sha256": "4c67667d0b4833faf4d48f8cb500051d5c62a9455cd68776204a4cffa0435c18"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeReedHouse_lod_0.nif": {
-   "bytes": 193958,
-   "sha256": "61338b74dbf3160879edc40a1dee3627ee00507a48694522048e60ba6e829b38"
+   "bytes": 217628,
+   "sha256": "97b7e06bc2b08229d81a2d331ed0e9f209a01ea30f52e45e5fd49e2936fbe4a3"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeSailHouse_lod_0.nif": {
-   "bytes": 193058,
-   "sha256": "0f3583e39d4821943b69009f05819f66ee066f728c91e5dc91b708a5c90f8a79"
+   "bytes": 216098,
+   "sha256": "bfce44aed984fd21c3b0049af3ac076308f5e776d57bf4f438cf2e7344ec4341"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeSaltHouse_lod_0.nif": {
-   "bytes": 192608,
-   "sha256": "8ac8bcf4d35a846eb2c1d21ca1afc070cd65c0057399dcf77234a088f3dfcbe3"
+   "bytes": 215558,
+   "sha256": "618aaa64eb81552bb22275d7dc662cbcc6444441227551d63b6d7b7ca14533c3"
   },
   "LOD/meshes/Argonia/StiltReed/ARGSrdLakeTapDeck_lod_0.nif": {
    "bytes": 20173,
@@ -1367,7 +1367,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDInkHouseChart.nif": {
    "bytes": 39746,
-   "sha256": "97c80618b45f09917dbf4c910d3ad0a3be18066f247c1ca5a6320c2ca488fea7"
+   "sha256": "ddb22f011479094bd407aca88f6e915ed8315e77e426f80e65b042fc60cbffc4"
   },
   "meshes/Argonia/StiltReed/ARGSrdDInkHouseCurtain.nif": {
    "bytes": 52298,
@@ -1391,7 +1391,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDInkHouseShelf.nif": {
    "bytes": 37075,
-   "sha256": "90a868535063cf58ddf84d68e485d1ab7bc57003ecea0e89ee132714efe3bde9"
+   "sha256": "7e6ffb29f77b8b2d6ac8acc3f46c3786d9a4ccc08228db48acb98d9b2df515e6"
   },
   "meshes/Argonia/StiltReed/ARGSrdDInkHouseTools.nif": {
    "bytes": 37290,
@@ -1403,7 +1403,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDPearlHouseChart.nif": {
    "bytes": 39748,
-   "sha256": "67b3d987cb640ceb98e2db717bce580a3823420bc36eed3d411bb2440cac13d2"
+   "sha256": "df937753e68464fa44dcad6e432b5c1e6071d55213f61419ca16446515357c55"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPearlHouseCurtain.nif": {
    "bytes": 52300,
@@ -1426,8 +1426,8 @@
    "sha256": "2ef2d167de95ad6a84075188430f30032819d5c5da739b81b77b1577ee8a03c1"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPearlHouseShelf.nif": {
-   "bytes": 43029,
-   "sha256": "49e5c27ca466a9d105a0860d0f0fd41d653904fc22f1ae74d3810fe18b183d8f"
+   "bytes": 39909,
+   "sha256": "9fc59c0fbe5ec7eb3c723ee8d36fab10f322f0e89c86360ee4f0709eacc016c2"
   },
   "meshes/Argonia/StiltReed/ARGSrdDPearlHouseTools.nif": {
    "bytes": 37292,
@@ -1515,7 +1515,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDReedHouseChart.nif": {
    "bytes": 39747,
-   "sha256": "b201be9ca6194342cfb8ee8684e1714c4a437cdb69a85659fc7bca3e84c400cd"
+   "sha256": "0a2010021476da62d06fd6a57ac7c6cd75d585732216411d5a10ee8214635323"
   },
   "meshes/Argonia/StiltReed/ARGSrdDReedHouseCurtain.nif": {
    "bytes": 52299,
@@ -1539,7 +1539,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDReedHouseShelf.nif": {
    "bytes": 41180,
-   "sha256": "be8cfc87929b5ac9e20e68a5603112c1663193c1053c664c0dd7b8cdb6bfaf06"
+   "sha256": "76dd04301f4f272dbc204087a6144ebf223e749f59155758ce0993f4019faa14"
   },
   "meshes/Argonia/StiltReed/ARGSrdDReedHouseTools.nif": {
    "bytes": 37291,
@@ -1751,7 +1751,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDSailHouseChart.nif": {
    "bytes": 39747,
-   "sha256": "7602f9c6c9b03ede3f0b6eeaeb51fbae5fa5a69544e43d6278d179cb42dd25ec"
+   "sha256": "4e044aaf509d776a9a14319afe1ae237802a7143c8981a68e296c568ac396f57"
   },
   "meshes/Argonia/StiltReed/ARGSrdDSailHouseCurtain.nif": {
    "bytes": 52299,
@@ -1775,7 +1775,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDSailHouseShelf.nif": {
    "bytes": 33956,
-   "sha256": "45ccdcb749c73c49ec73a41098519eb1b339cb8e9e64e242dae4fb62c287102d"
+   "sha256": "1e58ca14f9f6dd2279d424a09f7219eb4b1ea3a32c35c872c99fa785bc1979d5"
   },
   "meshes/Argonia/StiltReed/ARGSrdDSailHouseTools.nif": {
    "bytes": 37291,
@@ -1787,7 +1787,7 @@
   },
   "meshes/Argonia/StiltReed/ARGSrdDSaltHouseChart.nif": {
    "bytes": 39747,
-   "sha256": "a5dd525d6c7f48e206ed2cbf552c21dae4c03f0cc4e10859b591ded89c3226f4"
+   "sha256": "126c74e34b99f80c5949064f64888f8be26720f991a0550d687704040d7a13f3"
   },
   "meshes/Argonia/StiltReed/ARGSrdDSaltHouseCurtain.nif": {
    "bytes": 52299,
@@ -1810,8 +1810,8 @@
    "sha256": "8679a3fe97b9f5a798ecdd434ae429048d63be47b6b54aee2076c515b2979ad9"
   },
   "meshes/Argonia/StiltReed/ARGSrdDSaltHouseShelf.nif": {
-   "bytes": 43972,
-   "sha256": "5498dda1cff427f30d239cebe187873f96d0e93a6177d74f8baed2a56d8043e1"
+   "bytes": 40852,
+   "sha256": "3f1776bcf0cf6a85e25452c851027f884b107f84c654514a8beed1c5a61345dc"
   },
   "meshes/Argonia/StiltReed/ARGSrdDSaltHouseTools.nif": {
    "bytes": 37291,
@@ -2986,8 +2986,8 @@
    "sha256": "4ab31f448520726031be2086e31e1fe19389c6ffd91993eeda35f418602cfe03"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeAleHouse.nif": {
-   "bytes": 931220,
-   "sha256": "021286ff2199b576120d7e04953108197c248d7017ebf841c5be9f489edce8c0"
+   "bytes": 1093655,
+   "sha256": "8c733d0dcf6f4ccd0ac110f514426d4532d968adeaf82a9665dd11c2682be7aa"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeAwning.nif": {
    "bytes": 50011,
@@ -3106,16 +3106,16 @@
    "sha256": "36e376cb98c3454148121f4abd1e96f234dbf0b88ea686787524a7efe651c517"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeCraneHouse.nif": {
-   "bytes": 735598,
-   "sha256": "ab63aaf24d38d6b9df15104c6a4206dd7dffa0b0f2a91e84d828f6fc2f44e3a0"
+   "bytes": 830894,
+   "sha256": "7fa11bac6df0a5e62ca0fe11dcace48c45abecafbbf17430512459a3dd009958"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeDock.nif": {
    "bytes": 10241,
    "sha256": "850e431bdd501e0506360af2fcbf08c64f9f1c9a4e1e6942e79420e61dc8145f"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeFromBoat.nif": {
-   "bytes": 46813,
-   "sha256": "fecbe88fbb5b9a32c97bd24342d7e8614689aab062415299a651fdede3385955"
+   "bytes": 69853,
+   "sha256": "b4056b8146bd000913c470064146e151877188fef18dfa7ab5d5c4619ec10e8a"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeFrontRail.nif": {
    "bytes": 71766,
@@ -3130,8 +3130,8 @@
    "sha256": "1ec3900523190e4021036fb2597d0283d9cba5033033031e9459bb3b43a25337"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeInkHouse.nif": {
-   "bytes": 794782,
-   "sha256": "8496dc5b04e86962fd552b92e9a3296cd2fa4ae22a9bbb7a84a1facd8466b126"
+   "bytes": 954990,
+   "sha256": "61a360d615bcb98951f61f505e50ee19fea6437a65c553a7d9b533c476103c29"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeLanding.nif": {
    "bytes": 34430,
@@ -3142,24 +3142,24 @@
    "sha256": "91fb6382d964cdff1efe5e6112d7426ce1a75fa25f02f9cdc2ed08b09a91f52f"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeLeg33x0.nif": {
-   "bytes": 96298,
-   "sha256": "e9fb787cbd2fd6d37010961d58a2fc9b4e6ef206ecd20024913f447167ff4b53"
+   "bytes": 130486,
+   "sha256": "a26c491e425292b0e23f780028673cabeec2483948cc95c836d6c211c63c11ab"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeLeg60x0.nif": {
-   "bytes": 96298,
-   "sha256": "92f74c4238618f62c02bbf4cb7140a00c7ca05a4078c3092b520c8835dd22042"
+   "bytes": 130486,
+   "sha256": "15ca4535f47621f2ddce13dcc65172268b6d7e52bdeddb7982a56a89d26aa667"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeLeg60x1.nif": {
-   "bytes": 96298,
-   "sha256": "51dd40a844149c699fe26cf38fe7f21888973608d6ebc63a8828645c2b38818f"
+   "bytes": 130486,
+   "sha256": "578274292ae5f18334b736a472490bb56f8aa88a4c7950eac00b4654f0dfb67c"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeLeg60x2.nif": {
-   "bytes": 96298,
-   "sha256": "8b0f87377ed6a37a259a4e6878c5fa1d6cd196c9448c362b976d79a15ed8c988"
+   "bytes": 130486,
+   "sha256": "deb998f4f7fa127c99f08312479bd8de9b6406a8580fd34e9adbc61cfaebdac4"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeLeg60x3.nif": {
-   "bytes": 96298,
-   "sha256": "fbb5fb8b372cab9e7d27bfddd614b420af9d8317a57349b99bc1a786254904fe"
+   "bytes": 130486,
+   "sha256": "862e3e282cd83905939b13946825af23172823e956b34c5b284ac4774eb5bc18"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeLift.nif": {
    "bytes": 75100,
@@ -3218,8 +3218,8 @@
    "sha256": "fb84f734f7a2a0bdcd7a1b6aff7360e63267b63718c2ad84032317b3506cf5f5"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakePearlHouse.nif": {
-   "bytes": 792872,
-   "sha256": "784d5273bfb1cafe2d50255191c5c32ebcdef3b277df52c079ac59402e4480e6"
+   "bytes": 951344,
+   "sha256": "cfef050b7d9f701b9d83bfa08318721f47ca32f609b0e1cdd7819a7b34b9c94a"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakePierFeet.nif": {
    "bytes": 10245,
@@ -3234,16 +3234,16 @@
    "sha256": "514d86dd87f52667d1424a9ddb2eb1893de5307aedc08879e4b0b3ee3f5447db"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeReedHouse.nif": {
-   "bytes": 790197,
-   "sha256": "3cb03066ee27dea3b071d33488585622a97a3a836599eff85322a0f373e9481a"
+   "bytes": 917997,
+   "sha256": "8f663b64efa85d41717e84ff4775c077eacbbc73777b94aa578e91ae971940b9"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeSailHouse.nif": {
-   "bytes": 782359,
-   "sha256": "5c32f8c1aec84b0be72a68955b24d46a7632b29efc91b4c9d2299186297809c5"
+   "bytes": 906783,
+   "sha256": "e69407018bdb79b1bb9212e4f3dbb5f38c13ddda304adb3d080add88a783aa7a"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeSaltHouse.nif": {
-   "bytes": 779559,
-   "sha256": "80b9a1aacb983f3588ffa0325d27426bd83cb803a7602dba278e5cbf75be5621"
+   "bytes": 903919,
+   "sha256": "f392eef2147fbdd975f6fc991495a441fbd1e41a5970e74beb30293bc1a59963"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeSettle.nif": {
    "bytes": 7531,
@@ -3310,8 +3310,8 @@
    "sha256": "f217b5d59ac4557416d5e4f559d5c0cfe0123953efd3c246c681ef764bf2bdf5"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeTackle.nif": {
-   "bytes": 203511,
-   "sha256": "3c4fd059d38303d19ee643186e18395f50446b09b8c531b94f6e8a584bb7e2a1"
+   "bytes": 209687,
+   "sha256": "ba3047d309a669771f4488d119f2fdc0fb02ed4b6be945a90e36bc0c7098c3d9"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeTalk.nif": {
    "bytes": 27380,
@@ -3338,12 +3338,12 @@
    "sha256": "9080bc35c588e2b6c09b2c5fc4053d27017cfce69b60fe3e2e758f9055f1b3f5"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeToStreet.nif": {
-   "bytes": 45413,
-   "sha256": "6d974b147b127fa5e97157c13a377fd189c2e297b85976f78da1388c624e9184"
+   "bytes": 68453,
+   "sha256": "e592133b3dc550eb85feeb7ae346ce3eb0c1b553b16f24d6081234ce8cf459e8"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeTread.nif": {
-   "bytes": 59830,
-   "sha256": "61c2d24cffad2a36085027f271c0609b1ed4c8392eea28a4cc23d689ec0705f2"
+   "bytes": 162410,
+   "sha256": "1d4fd7bc3fc54a5dd8a3a6aa36d7293c683a863af46361e8f906aaf4b7c9c9d0"
   },
   "meshes/Argonia/StiltReed/ARGSrdLakeTurn.nif": {
    "bytes": 27079,
