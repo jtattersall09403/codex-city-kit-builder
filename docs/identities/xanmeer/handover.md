@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall export pushed. QuarryCave in pit.py is next. Close the floor and roof joints first, then deepen returns and stock shelves.
+**In hand** — QuarryCave rock wall foot, roof and recesses rebuilt in inside.py. Next fill lower shelves and support hanging stores in pit.py and furnishing.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

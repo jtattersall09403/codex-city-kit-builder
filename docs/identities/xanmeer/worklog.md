@@ -108,3 +108,4 @@
 - Fresh review returned 97, 95, 97 and 96 for the changed views. Minor observations kept with their squares.
 - WaterHall passed with whole readings 96, 98, 97. Kept 97 and 97.25 mean by closeup.py. All seven views at least 95, layout clear. The near curb corner in C3 was the only minor short square on the retained form.
 - Export of 62494f66 pushed to export/show-xanmeer with 1193 models and 68 other files, 225 MB. Continuing in the prescribed order.
+- The picked wall ended at floor level above the bedding and the roof could rise above the head. Returned walls 8 cm into the bed and brought the roof down at its edges. Cut a deeper double reveal into the niche with a separate planar-mapped back. All four wall samples finite below cost.
