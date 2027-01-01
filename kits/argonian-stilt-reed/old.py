@@ -578,15 +578,7 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
         return max(0., 1.07-.20*max(0., s_+3.4))*(1. if up < 2.0 else .5)*(1. if s_ > y0+.45 else .3)
     bloom = lambda s_, h_: math.sin(s_*2.3+1.1*math.sin(h_*3.))+math.sin(h_*3.7+s_*.6+1.) > 1.72 and .5 < min(h_, run[-1]-h_) or -2.35 < s_ < -1.55+.3*math.sin(h_*9) and 1.75+.25*math.sin(s_*11) < run[-1]-h_ < 2.5+.3*math.sin(s_*7)
     mason.proud(m, face, (y0+.02, .01, y1-.02, run[-1]-.01), share, col=np.array([.90, .86, .82]), seed=seed, washed=bloom)
-    if y0 < -4:          # lime that crept out of the brick and set: a crust as thick as a finger, broken, in islands
-        Rc = chance(("crust", seed))
-        for s, q_ in ((1, ((-2.14, 1.52, .11, .15, 1), (-2.10, 1.08, .09, .12, 2), (-1.02, .98, .19, .16, 4))), (-1, ((-2.0, 1.25, .25, .21, 5), (-1.62, .90, .12, .10, 6)))):
-            for y_, z_, rx, rz, k_ in q_:
-                g_ = mason.blob(0, 0, rx, rz, seed+k_, .34)
-                for j_ in range(5):
-                    g_ = g_-mason.blob(Rc.uniform(-.7, .7)*rx, Rc.uniform(-.7, .7)*rz, rx*.26, rz*.24, seed+k_*7+j_, .4)
-                a_, b_ = V(s*w/2, y_+s, 0), V(s*w/2, y_-s, 0)          # the room on its right
-                mason.coat(m, a_, b_, shapely.affinity.translate(g_, 1., 0), floor+z_, .036, col=lambda P: np.array([.56, .84, .88])*(.72+.16*np.sin(P[:, 1]*23+P[:, 2]*9)+.12*np.sin(P[:, 2]*31))[:, None])
+    # The bloom follows the relief of the washed bricks above.
     for s in (-1, 1):
         m.solid((s*(w/2+.12), 0, floor+spring/2+.3), (.24, l, spring+.6))
         m.hull([V(s*w/2, y, floor+spring) for y in (y0, y1)]+[V(s*w*.33, y, floor+spring+rise*.76) for y in (y0, y1)]+[V(s*w/2+s*.2, y, floor+spring+rise) for y in (y0, y1)])

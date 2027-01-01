@@ -408,9 +408,18 @@ def under():
         x = -1.2+.30*i
         h = 1.5+.93*math.sqrt(max(0, 1-(x/1.3)**2))
         craft.member(m, (x, 0, 0), (x, 0, h-.03), .19, .05, WOOD, works.BOARDS[i % 4], arris=.006, up=(0, 1, 0), col=np.array([.55, .66, .52]), seed=i)
-    for z in (.35, 1.35):
-        craft.member(m, (-1.28, -.05, z), (1.28, -.05, z), .02, .12, base.COPPER_(), "strap", up=(0, 0, 1), arris=0)
-    craft.rope(m, [V(.13*math.cos(a), -.10, 1.05+.13*math.sin(a)) for a in np.linspace(0, 2*math.pi, 11)], .018, base.COPPER_(), "bar", sides=5, tail=False)
+    copper = base.COPPER_()
+    # Rivet through both straps. The swimmer sees the back of this same leaf.
+    for z in (.32, 1.34):
+        for side in (-1, 1):
+            craft.member(m, (-1.28, side*.039, z), (1.28, side*.039, z), .038, .126, copper, "strap", up=Z, arris=.006)
+            for x in (-1.03, 1.03):
+                craft.turned(m, (x, side*.085, z-.115), Z, [(0,.052),(.04,.055),(.05,.04),(.18,.04),(.19,.055),(.23,.052)], copper, "bar", sides=8)
+        for x in np.arange(-4, 5)*.30:
+            craft.pin(m, (x, -.063, z), (x, .063, z), .020, copper, "bar")
+    for side in (-1, 1):
+        craft.pin(m, (0, side*.02, 1.15), (0, side*.115, 1.15), .035, copper, "bar")
+        craft.rope(m, [V(.13*math.cos(a), side*.10, 1.02+.13*math.sin(a)) for a in np.linspace(0, 2*math.pi, 15)], .022, copper, "bar", sides=6, tail=False)
     m.solid((0, 0, 1.2), (2.6, .12, 2.4))
     return m
 

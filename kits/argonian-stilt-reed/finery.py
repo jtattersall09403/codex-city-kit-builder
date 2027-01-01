@@ -797,7 +797,7 @@ def netted(w=1.05, d=.86, high=.34, seed=0, corks=WOOD, lean=(.22, .10)):
     craft.rope(m, e, .010, REED, sides=5, tail=True, col=(.95, .80, .56))
     for i in range(1, len(e)-1, 2):
         works.pole(m, (e[i]+e[i+1])/2-(e[i+1]-e[i])*.28+V(0, 0, .008), (e[i]+e[i+1])/2+(e[i+1]-e[i])*.28+V(0, 0, .008), .024, corks, sides=7, seed=seed+i, col=.8)
-    m.solid((lean[0]*w*.6, lean[1]*d*.6, .13), (w*.5, d*.45, .26))
+    m.solid((lean[0]*w*.6, lean[1]*d*.6, min(high, .26)/2), (w*.5, d*.45, min(high, .26)))
     return m
 
 

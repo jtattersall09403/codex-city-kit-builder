@@ -681,7 +681,21 @@ def Vault(r):
     d("BaleB", lambda: hang.bale(.75, .52, .42, 2), (-1.68, -3.50, .47), -.10, "raw cloth")
 
     d("Catch", lambda: finery.catch(1.9, .50, .56, 5), (1.72, -2.10, 0), E, "this morning's shell under its net")
-    d("NetHeap", lambda: finery.netted(1.10, .90, .36, 5), (1.24, -.93, 0), .9, "a wet net where it was dropped")
+    def watergate():
+        m = Mesh()
+        stone = np.array([.61, .75, .62])
+        mason.arch(m, (0, 0, 1.50), 1.07, .87, .24, .38, .19, 15, out=(0, 1, 0), col=stone, seed=8)
+        for side in (-1, 1):
+            for i in range(5):
+                x = side*1.20
+                craft.member(m, (x, .04, .30*i+.005), (x, .04, .30*i+.297), .31, .32, old.STONE, "all", up=(0,1,0), arris=.02, col=stone*(.65+.08*i), seed=i+4)
+            for y in (1.68, 5.04):
+                for i in range(8):
+                    x = side*2.05
+                    craft.member(m, (x, y, .38*i+.004), (x, y, .38*i+.376), .26 if i in (0,7) else .17, .42 if i in (0,7) else .33, old.STONE, "all", up=(0,1,0), arris=.015, col=stone*(.64+.05*i), seed=i)
+        return m
+    d("WetGate", watergate, (0, -4.2, -4.2), 0, "the submerged arch and the feet of the ribs")
+    d("NetHeap", lambda: finery.netted(1.10, .90, .13, 5, lean=(.08, -.06)), (1.24, -.93, 0), .9, "a wet net where it was dropped")
     d("CoilF", lambda: hang.coil(.30, 5, .024), (1.05, -3.35, 0), 0, "a cable")
     d.light("LampA", lambda: finery.cage(.54, .172, .58), (-.28, -1.95, 2.93), 0, "a ship's lantern in its cage", below=.66)
     d.light("LampB", lambda: finery.cage(.46, .150, .16), (.55, .84, 2.44), 0, "a ship's lantern in its cage", below=.62)
