@@ -29,10 +29,10 @@
   "adca4098eaf0c9c707d1e570d5830331ac10198601478138bc0d775aaf77ab1f",
   "e42dd38a3a6b896362cf1ff228902ffa6c368997ecd0b0edd2829c41e8cc0473",
   "afedcb0b211a2a656dd2380715d0d34df1f4b7c4c55b90f6544c5e773ded49b7",
-  "03cf314346551f2465b3b0b846e9e587668db52f043dc527bb5f62f2a1eeead5",
+  "1e7c95fa9f6eea547ac457f8622977400ca7f429854f2ea8979c31c44196be4b",
   "eadad6e43060ecb9a33922fb69a92cf565ee9f0f8f7f707925d525f958701c24",
-  "bac6afa59174ea1a1ea31a7793a3eca5c7ebb348120825dd2da5e938505167e3",
-  "562c08a22389e175cd90748432e0a17751d8053c10640d654274b179bceda0f2",
+  "afe5b82d3d5f4b5ee746415c4d5607d8b5cd898d8ca333ff9daeed1d5bc22d8b",
+  "eec5275a18f16ef0b420b787d015a74afead15bd946dc42a2f366deee58c6db4",
   "88b1ba38254dfb3d1f9808730d8a4b8c75d7c8af5120ac74ec180cb9af9a8bbf",
   "5f529e988598ce2140db5ee69bee9468b592b9bfd7ffed9ba44e6aef0c34d145",
   "4df1fc589320da4f39aec5b65d70d391f4c4968259ffa598cda388e48efcbb1d",
@@ -87,8 +87,8 @@
   },
   {
    "render": 10,
-   "score": 92,
-   "says": "The roof seam and plain square rubble are conspicuous beside the well carved supports and wet paving."
+   "score": 95,
+   "says": "The roof fissures run continuously over carved capitals. Wet paving and the two kinds of debris give depth, though the broken blocks have cleaner edges than the study."
   },
   {
    "render": 11,
@@ -97,13 +97,13 @@
   },
   {
    "render": 12,
-   "score": 95,
-   "says": "Fan spandrels, dangling roots, damp courses and raised goldwork give depth to the alcove."
+   "score": 96,
+   "says": "The cut arch, hanging root, incised frieze and raised branches layer over stained stone. The shelf ends have less wear."
   },
   {
    "render": 13,
-   "score": 93,
-   "says": "The wall branches have visibly disconnected ends beside the stand. Their shafts and tips have less surface variation than the study metalwork."
+   "score": 95,
+   "says": "Gold branches carry distinct projecting leaves. Bevels, lettering and the shelf carving hold up close, with less variation along the edges than the study."
   },
   {
    "render": 14,
@@ -901,51 +901,51 @@
   {
    "render": 10,
    "square": "A1",
-   "shows": "leaf capitals in rock",
+   "shows": "Leaf capitals meeting rough ceiling",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A2",
-   "shows": "joint across rock roof",
-   "wrong": [
-    "A ruler-straight texture seam cuts across the rock roof directly above the rear capital. The cracks jump abruptly on either side."
-   ],
+   "shows": "Fissured roof above fluted column",
+   "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A3",
-   "shows": "light shafts against ceiling",
+   "shows": "Roof turning into rear wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A4",
-   "shows": "wall and carved crown",
+   "shows": "Pale crown under lintel",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B1",
-   "shows": "pillars above stone rubble",
+   "shows": "Rock face and braided shaft collar",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B2",
-   "shows": "cut blocks near crystal",
+   "shows": "Cut rubble and crystal by pillar",
    "wrong": [],
-   "small": []
+   "small": [
+    "Several pale chips have unusually regular flat sides."
+   ]
   },
   {
    "render": 10,
    "square": "B3",
-   "shows": "darker stones behind altar",
+   "shows": "Low slab with vessels beside dark rubble",
    "wrong": [],
    "small": []
   },
@@ -959,21 +959,21 @@
   {
    "render": 10,
    "square": "C1",
-   "shows": "paving at left base",
+   "shows": "Column foot and angled paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C2",
-   "shows": "stepped paving joint",
+   "shows": "Worn flagstones in light",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C3",
-   "shows": "ribbed stone box",
+   "shows": "Ribbed stone chest and pavement",
    "wrong": [],
    "small": []
   },
@@ -1113,11 +1113,9 @@
   {
    "render": 12,
    "square": "B3",
-   "shows": "two sacks below gold branches",
+   "shows": "Paired gold stems above tied sacks",
    "wrong": [],
-   "small": [
-    "The three sacks are evenly spaced in one straight line."
-   ]
+   "small": []
   },
   {
    "render": 12,
@@ -1157,16 +1155,18 @@
   {
    "render": 13,
    "square": "A1",
-   "shows": "white leaves on gold",
+   "shows": "Pale stone leaves on gold branches",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "A2",
-   "shows": "branch by corner column",
+   "shows": "Overlapping leaves beside carved upright",
    "wrong": [],
-   "small": []
+   "small": [
+    "The tip of a pale leaf cuts into a brown one by the upright."
+   ]
   },
   {
    "render": 13,
@@ -1185,17 +1185,15 @@
   {
    "render": 13,
    "square": "B1",
-   "shows": "branch tips at skirting",
+   "shows": "Lower branches and skirting",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "B2",
-   "shows": "crystal and stand corner",
-   "wrong": [
-    "Behind the left crystal two pairs of inward gold stubs end squarely in air with daylight between the matching ends."
-   ],
+   "shows": "Crystal and books on bevelled stand",
+   "wrong": [],
    "small": []
   },
   {
@@ -1667,5 +1665,5 @@
    "small": []
   }
  ],
- "enough": "The lengthwise views show the descent, side bays and transition to the tomb. Near views inspect the three kinds of shelves, broken slab and growth, treads, vaults, doorway, reading stand, storage recess, finished and unfinished halls and throne."
+ "enough": "The descent and both halls show the route and structure. Close views cover vaults, jambs, paving, reeds, each shelf type and spill, the packs, stand, tomb and throne."
 }

@@ -76,9 +76,9 @@ def greens(at):
 def footing(p,z):
     """Windblown silt gathers on the sheltered side of each riser."""
     steps=[]
-    for j in (1,2,4,9,10,16,19,21,22,27,30):
-        x=.925*(-1 if j%3 else 1)
-        steps.append((x,-9.25+9.25*(j+.65)/32,5.83*(j+1)/32+.103,.16+.06*(j%4)))
+    for j in (4,9,10,16,19,21,22,27,30):
+        x=.99*(-1 if j%3 else 1)
+        steps.append((x,-9.25+9.25*(j+.65)/32,5.83*(j+1)/32+.105,.098+.023*(j%4)))
     p.put("AyStairBrake",lambda:greens(steps),11.68,-2.8,z)
     # Along the verge of the bend the path flags stand 36–68 mm high.
     verge=[]
@@ -88,3 +88,23 @@ def footing(p,z):
         if j%2:
             verge.append((.26*math.sin(.77*d)+.54+.36*(j%2),d,.019,.15))
     p.put("AyBendBrake",lambda:greens(verge),-6.19,-15.91,z,-.47)
+
+
+def threshold():
+    """Scuffed step and iron boot scrape at the loft door."""
+    import arches_ay as stone
+    from stock import BRONZE, FLOOD, slab
+    m,g=Mesh(),bays.rng("step in from the rain")
+    for j in range(3):
+        x=.69*j
+        edges=[-1.11,-.58,.23,1.08] if j%2==0 else [-.94,-.21,.51,1.12]
+        for a,b in zip(edges,edges[1:]):
+            stone._flag(m,g,x+.012,x+.683,a+.009,b-.009,-.018,True)
+        for y in (edges[0],edges[-1]):
+            stone._wash(m,g,x+.33,y,.29,.19,9)
+    for y in (-1.33,1.33):
+        slab(m,FLOOD,.032,y-.18,.48,y+.18,-.08,.19,.03,.61)
+        for x in (.11,.38):
+            craft.member(m,(x,y,.166),(x,y,.345),.034,.048,BRONZE,"bar",up=(1,0,0))
+        craft.member(m,(.089,y,.324),(.41,y,.324),.054,.051,BRONZE,"bar")
+    return m

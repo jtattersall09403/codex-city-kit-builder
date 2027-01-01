@@ -31,7 +31,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [bath](studies/close/bath.json) | 96 | 96.33 | Passed both inspections. The altar paving has quite regular joints, and the column roots still have angular bends. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
-| [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
+| [BookTunnels](studies/close/BookTunnels.json) | 96 | 95.7 | All 18 views clear. Keep the vault grain, fallen blocks and bindings. The capitals, page tears and mushroom caps have minor regularities. |
 | [gemin](studies/close/gemin.json) | 93 | 91.82 | The shelf and wet ledges clear. Both returns show streaks in grazing light. Close the gap on the leaning bed. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 95 | 95.83 | Passed both checks after the grip, rail and bed changes. The guide nicks and channel grain remain minor details. |
 | arches | — | — | First inspection 58–90. Repair the broken road, chimney, tile seats, paving, washing, hanging growth, arch backs, stair and yard. |
@@ -94,13 +94,13 @@ Each new reading replaces the previous result in the table above. Each space mus
 | --- | ---: | ---: | --- |
 | [ArchHouse](studies/own/ArchHouse.json) | 5 / 30 | 84 | at the fire irons, beneath the west light, the beds to let, the blanket chest, the cellar arch, the cellar grate, the cellar threshold, the cheese press, the common room, the cradle wall, the dish rails, the east niche, the elves' cellar, the gallery door, the kitchen arch, the kitchen, the kneading board, the landing shelf, the loft, the stair, the stone descent, the store wall, the upper flight, the wedding star, through the high pier |
 | [BathHalls](studies/own/BathHalls.json) | 20 / 22 | 90 | rolled silver, worked silver |
-| [BookTunnels](studies/own/BookTunnels.json) | 16 / 18 | 92 | the half cut hall, the reading stand |
+| [BookTunnels](studies/own/BookTunnels.json) | 18 / 18 | 95 | Clear |
 | [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
 | [SculptorsCourt](studies/own/SculptorsCourt.json) | 26 / 26 | 95 | Clear |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [arches](studies/own/arches.json) | 10 / 24 | 78 | above the chimney, along the loft eaves, at the door, at the loft landing, at the west shutters, at the yard fire, beside the punt, from the creek, from the stair, from the yard, on the creek bend, over the porch tiles, under the mat, up the flight |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 15 / 16 | 93 | leaning bed |
+| [gemin](studies/own/gemin.json) | 14 / 16 | 92 | the way out, under the slabs |
 | [library](studies/own/library.json) | 19 / 25 | 85 | along the worn edge, from the split, over the key, the east return, the rib, where the rib fell |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
 | [theatre](studies/own/theatre.json) | 13 / 13 | 95 | Clear |

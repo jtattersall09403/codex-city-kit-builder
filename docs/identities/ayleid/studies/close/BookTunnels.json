@@ -3,217 +3,205 @@
  "study_sha": "4aa465113e0145daf928e2a77891b0b7e0ae0517e10f321797481ebd7ef7e344",
  "renders": [
   "through-the-books.jpg",
-  "the-three-levels.jpg",
   "down-the-treads.jpg",
   "fallen.jpg",
-  "the-reading-stand.jpg",
-  "the-packs.jpg",
+  "gilts.jpg",
+  "inside-the-jamb.jpg",
+  "on-clay.jpg",
   "pages.jpg",
   "roll-ends.jpg",
-  "on-clay.jpg",
-  "vault-ribs.jpg",
-  "the-finished-hall.jpg",
-  "the-half-cut-hall.jpg",
-  "before-the-throne.jpg",
-  "gilts.jpg",
   "the-king.jpg",
-  "inside-the-jamb.jpg",
+  "the-packs.jpg",
   "the-wet-joint.jpg",
-  "threshold-reeds.jpg"
+  "vault-ribs.jpg"
  ],
  "renders_sha": [
-  "cd40dd8766c880e41fa7775092856d66e4ca557e484f30771223db210db74717",
-  "61424f976e297c97560317a948d8bd749acc9349cd02dc376afdab5309679c5a",
-  "83999135dce7040dc9adfaeff07feb2ae6e4bc4b59d597a5f47127edde98ffe6",
-  "4ccc726600826b9a4625b25fe3e9408e247d1ab27511de5ebe8f0a540b98f046",
-  "b260f855f3544352437bfa10c1e9a9880a0a8cec3e96bbc49f4e1d96cdbe8ffc",
-  "cfaef5d1041e2e976b4777ec65aab1e56e8cb5ddfc7a595d4bde1c06774a2558",
-  "999a7b03d5be331e86becdd04ccdda167700be9abfbb94fbb653f40d4895de13",
+  "925eb0f48ecbfb43b0ab89e19c33572f286266853d89743a7c49ed76da094d9c",
+  "78289ead7d5856570e400955f0978b97c3b5a39ea4fe6bd3dcf758881c18f6d4",
+  "3548bf246de61f43ac23d7ffac0753a63c745602e6401308e97904d6b1ec575c",
+  "d8c789c19aa8bb9952ea83ae4db6685819fa3a3b31fa0df7ecfb6e771010ea1d",
+  "6af653f10ba0527da398b520edad8df3bac82c7fe9288affb2aea3eb4cbbfe0b",
+  "6d388aadb5f70713f598cfe44460dd8b50841424b34050558dd48f52398acdfa",
+  "adca4098eaf0c9c707d1e570d5830331ac10198601478138bc0d775aaf77ab1f",
   "e42dd38a3a6b896362cf1ff228902ffa6c368997ecd0b0edd2829c41e8cc0473",
-  "ed47f7ade9cf20036e9d693b77ecf7d0216bd1f6ad0c26b4a8bbebf0d0b801e0",
-  "55bc6cc46b3ec9f7daa2550b531e8d8ae136efb337f8bb2ceed01e35471ff848",
-  "34be84ea028d834b764c34c18517710bf5547e6fddc097de95834e5b71fadfe4",
-  "d056c05c26dff165144081b6d47de32f56e67437614c6f6388ff922950bbc262",
-  "9e5d989a5972ea14033ad6b26d46c814620b5306da72509f22178d45972067ca",
-  "dd633aee7af9581970474f590cd7e6e45a622f6500c36d24447970e5b52f4711",
-  "a08ecd355b1613cdb3faf731ebae56f2624affe7ae8c8bca9c27bee418e19b1f",
-  "25d0145d7db13066f497bf78876c010139a49d908457e8302334044441c531ce",
-  "af85a34b39b4e0e5a843880580f36289403eaf00999600aba201f9a4e87b863f",
-  "75fa7f5ed967e9c098299d925ca7d18e82eb3c6dd0d8dc2427dd56fdb1160626"
+  "eadad6e43060ecb9a33922fb69a92cf565ee9f0f8f7f707925d525f958701c24",
+  "afe5b82d3d5f4b5ee746415c4d5607d8b5cd898d8ca333ff9daeed1d5bc22d8b",
+  "5f529e988598ce2140db5ee69bee9468b592b9bfd7ffed9ba44e6aef0c34d145",
+  "35314a26be5d34901aa08de67b4e15713401a89f098f3624e209b52a71e4ef7b"
  ],
  "whole": {
-  "score": 95,
-  "says": "The long descent is richly articulated by interlocking vaults, carved shelf heads and narrow bands of inlay. The broken shelf, spilled stacks and damp pavement add a convincing second layer of age. The regular shelf edges and clean foreground capitals carry less fine wear than the study. The specified stone construction, game stand-ins and lighting are outside the comparison."
+  "score": 96,
+  "says": "Intersecting ribs and carved shelf supports give the descent depth across successive bays. The fractured shelf, overgrown bindings and worn inlaid path reward a closer look. The pale shelf capitals show less wear than their surroundings, and some torn pages have sharp geometric edges. The specified stone construction replaces the impossible masonry. Light, water, atmosphere and the finish of game stand-ins are excluded."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Gilded leather bindings, crinkled leaves and rubbed gold bands.",
+   "shows": "Close gilded bindings with worn bands and frayed paper.",
    "ours": [
-    2,
-    5,
-    7,
-    10
-   ],
-   "render": 7,
-   "there": "Embossed spines flank a stack with torn page blocks and rubbed cover boards.",
-   "says": "Comparable fine linework and layered wear, though the triangular tears are more regular than the study’s loose paper.",
-   "score": 95
-  },
-  {
-   "square": "A2",
-   "shows": "Runs of stacked books with worn backs alternating with rough page ends.",
-   "ours": [
-    1,
     3,
-    8,
-    7
-   ],
-   "render": 4,
-   "there": "Uneven piles of banded, tooled books with some ends turned out and growth among them.",
-   "says": "The variety of stack heights, offsets, surface patterns and growth matches the richness of the study.",
-   "score": 98
-  },
-  {
-   "square": "A3",
-   "shows": "Vault in successive deep bands, narrowing down the tunnel. Only vault construction counts, per leave.",
-   "ours": [
-    1,
-    0,
-    9,
-    7
-   ],
-   "render": 10,
-   "there": "Nested stone ribs fan from the walls and cross in a deep scalloped pattern.",
-   "says": "The branching structure and overlapping profiles give comparable depth. Stone faces have fine mottling, with fewer individual edge scars.",
-   "score": 96
-  },
-  {
-   "square": "A4",
-   "shows": "Books at the upper edge, colored skins, ragged ends and thin gilt rules.",
-   "ours": [
-    0,
     0,
     7,
     4
    ],
    "render": 7,
-   "there": "Stained fore edges and three differently tooled spines on an upper shelf.",
-   "says": "The bindings are comparably intricate. Straight printed striations and a few large bites along the ends convey less paper texture than the many uneven leaf tips.",
+   "there": "Three rounded spines with raised bands, gold outlines and rubbed covers.",
+   "says": "Strongly modelled bands and speckled leather. The study has finer scuffing around the gold and less regular paper edges.",
+   "score": 94
+  },
+  {
+   "square": "A2",
+   "shows": "A run of dark and red spines turned among pale fore edges.",
+   "ours": [
+    0,
+    2,
+    3.7,
+    5.5
+   ],
+   "render": 5,
+   "there": "The stack fits between upright books with nicked page blocks at varying depths.",
+   "says": "The turned volumes give the shelf depth comparable to the study. Some page tears form conspicuously straight wedges.",
+   "score": 95
+  },
+  {
+   "square": "A3",
+   "shows": "Layered courses curving over the stair, judged as vaulting.",
+   "ours": [
+    1,
+    0,
+    9,
+    7
+   ],
+   "render": 12,
+   "there": "Stone ribs fan out from both sides and cross in waves below a pointed crown.",
+   "says": "The ribs vary in depth, spacing and curvature across the bay. The interlocking forms carry the same richness as the curved courses.",
+   "score": 99
+  },
+  {
+   "square": "A4",
+   "shows": "The vault turns down to meet the right stacks, with deep overlapping joints.",
+   "ours": [
+    5.8,
+    0,
+    9,
+    4.5
+   ],
+   "render": 1,
+   "there": "Paired scalloped capitals and a braided shelf edge below the spring of the arch.",
+   "says": "The arch has a strong layered profile. The broad pale capitals have much less grain and edge wear than the adjoining stone or the study.",
    "score": 93
   },
   {
    "square": "B1",
-   "shows": "Protruding blue book and its neighbors, fine floral stamps and frayed corners.",
+   "shows": "Projecting blue spine, fine gold plants and uneven exposed pages.",
    "ours": [
-    0,
-    1,
-    3.5,
-    5.5
+    1.5,
+    5.5,
+    6.8,
+    9.9
    ],
-   "render": 16,
-   "there": "An overhanging green volume on two red bindings between upright books.",
-   "says": "Strong stamped detail and convincing offset. Cleaner square cover corners lack the curled, peeling layers at the study’s overhang.",
-   "score": 94
-  },
-  {
-   "square": "B2",
-   "shows": "Side recess with a rough arch and trailing growth over the packs.",
-   "ours": [
-    2.6,
-    1,
-    5.2,
-    6.5
-   ],
-   "render": 6,
-   "there": "Recess framed by a damaged arch with fan carving, inset bands, hanging roots and leaves.",
-   "says": "The broken crest and carved borders supply fine relief equal to the study’s irregular rock edge. Pack proxies excluded.",
+   "render": 7,
+   "there": "A projecting teal binding below split page blocks beside upright gilded volumes.",
+   "says": "Inset pages, fine parallel lines and worn cover rims give convincing depth. The torn portions have simpler outlines.",
    "score": 96
   },
   {
-   "square": "B3",
-   "shows": "Pointed portal at the end of the shelves with nested stone moldings, gilded branches and crystal at its peak.",
+   "square": "B2",
+   "shows": "Arched recess with hanging shoots sheltering three packs.",
    "ours": [
-    3.3,
-    0.5,
-    7,
-    9
+    2.5,
+    1,
+    8,
+    7.5
    ],
-   "render": 15,
-   "there": "An open pointed threshold with several stepped surrounds, gold sprigs, slender jamb relief and a crystal.",
-   "says": "The deeply nested arch and separate gold leaves give comparable craftsmanship and greater spatial depth.",
+   "render": 10,
+   "there": "Twin carved recesses with a broken rim, trailing growth, gold tree and three sacks.",
+   "says": "The chipped arch and hanging root give the recess extra depth. All three sacks sit clear of the shelves with a free approach. Only placement and scale count for the sacks.",
+   "score": 98
+  },
+  {
+   "square": "B3",
+   "shows": "Pointed entrance with nested mouldings, branched metalwork and a faceted stone.",
+   "ours": [
+    3.2,
+    1,
+    7,
+    8
+   ],
+   "render": 9,
+   "there": "Gold branches flank an open pointed threshold with stepped ribs and a crystal at the crown.",
+   "says": "The nested rims and raised leaf work on the jambs carry comparable depth. The metal branches are heavier and less finely divided.",
    "score": 97
   },
   {
    "square": "B4",
-   "shows": "Near rolls with torn outer flaps around deeply wound centers.",
+   "shows": "Packed scroll ends, several coils deep and irregularly projecting.",
    "ours": [
     1,
-    6.5,
-    8,
-    10
+    1,
+    9,
+    6.5
    ],
    "render": 8,
-   "there": "Uneven rolls with peeling tongues and several turns of thick stained paper.",
-   "says": "Convincing depth inside the rolls. The cut ends read as thick angular strips with less fine fraying and creasing than the study.",
-   "score": 92
+   "there": "Two staggered tiers of scrolls with their ends facing the aisle.",
+   "says": "Game scroll substitutes are excluded. The rolls nest at sensible spacing within reach from the shelf front.",
+   "score": null
   },
   {
    "square": "C1",
-   "shows": "Lower leather binding with moss and small mushrooms creeping out.",
+   "shows": "Growth between low bindings with tiny mushroom caps and moss.",
    "ours": [
-    1,
-    5,
+    0.5,
+    4,
     6,
     10
    ],
-   "render": 17,
-   "there": "Small caps rise from a moss mat over a scuffed, gilt cover.",
-   "says": "Dense strands and distinct stems make the growth convincing. The study has more delicate cap rims and a more gradual spread into the leather.",
-   "score": 95
+   "render": 11,
+   "there": "Small mushrooms rise through moss on a worn gilded cover near trailing stems.",
+   "says": "The growth wraps over the book edge convincingly. The caps look angular and lack the thin flared rims of the study.",
+   "score": 94
   },
   {
    "square": "C2",
-   "shows": "Side of stone stair and dirty landing with litter caught at the edges.",
+   "shows": "Landing at stair edge with chipped paving and debris at the sides.",
    "ours": [
-    0,
-    4,
-    6,
-    10
-   ],
-   "render": 3,
-   "there": "Mottled stair edge with a gold vine running across the landing and down the steps.",
-   "says": "Rich surface pitting and inlay, though the wall junction lacks the study’s small trapped debris and broken stone edges.",
-   "score": 93
-  },
-  {
-   "square": "C3",
-   "shows": "Worn wet stone treads, softened nosings and staggered paving joints.",
-   "ours": [
+    3.5,
     2,
-    5,
-    9,
-    10
+    8.5,
+    7
    ],
-   "render": 3,
-   "there": "Long treads with eroded patches, seams and pools amid darker staining.",
-   "says": "Layered wear and irregular wet patches match the surface richness, with slightly sharper nosings.",
+   "render": 2,
+   "there": "Stone landing with chipped stair ends, dark patches and curling inlay beside fluted supports.",
+   "says": "Worn margins and fine inlaid leaves give comparable variety, with less loose debris at the joint.",
    "score": 96
   },
   {
-   "square": "C4",
-   "shows": "Clay tablets with leaf reliefs, worn raised edges and dark seams.",
+   "square": "C3",
+   "shows": "Staggered stair slabs with rounded worn noses and dark seams.",
    "ours": [
-    4,
-    0,
-    10,
-    6
+    1.5,
+    5.5,
+    9,
+    10
    ],
-   "render": 9,
-   "there": "Framed clay slabs with raised leaf sprays, incised borders and chipped tips.",
-   "says": "Deep folded leaves and nicks on the relief give at least as much sculptural detail as the study, with cleaner outer corners.",
-   "score": 97
+   "render": 2,
+   "there": "Broad worn treads with eroded patches, dark grain and narrow metal strips.",
+   "says": "The surface shows varied pitting and abrasion. The study has more distinct joints and rounded leading edges.",
+   "score": 95
+  },
+  {
+   "square": "C4",
+   "shows": "Bordered clay tablets with deeply incised leaf patterns and knocked corners.",
+   "ours": [
+    3.5,
+    0.5,
+    9.8,
+    5.8
+   ],
+   "render": 6,
+   "there": "Thick clay slabs with bevelled rims, cut stems, leaf facets and smaller stamped marks.",
+   "says": "Deep relief and distinct designs carry the row. The study has finer chips on the outer corners.",
+   "score": 96
   }
  ],
- "whole_sha": "fd2fd60c860452ca1b11790a209f77216366390632c510ec52c9b1fccbf94f44"
+ "whole_sha": "ea967cfc3ac6c124236564b45661e963b6c9070780c49d69a1103e0130c18428"
 }
