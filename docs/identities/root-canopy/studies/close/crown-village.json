@@ -5,11 +5,11 @@
   "crown-village.jpg"
  ],
  "renders_sha": [
-  "71ab117fe5d48a0003aa3e79b6bd3f0251bed4798f528acb918e948e4779e735"
+  "a194ff3c72f339c8b11441ad4c41987614065b3228e823a9bb325f13fe85c486"
  ],
  "whole": {
-  "score": 68,
-  "says": "Ours reads as a rich lamplit tree village with arch, decks, bridges and a splintered house trunk; short in bark relief (smooth cone trunks), thin ropes and timbers, identical clean lamps, bare boughs without ropes, and sparse moss, ivy and ferns."
+  "says": "study richer in bark furrows, moss, ropes, ivy and stitched lamps; ours composition is as full in trees, decks and lamps, but surfaces smoother and rigging bare",
+  "score": 73
  },
  "squares": [
   {
@@ -17,169 +17,169 @@
    "shows": "canopy, bough, rope, basket lamp with skin panels on chain",
    "ours": [
     0,
-    2,
-    2.2,
+    1.8,
+    2.4,
     6.2
    ],
    "render": 1,
-   "there": "great withy lamp with lit panels on a rod under a bough",
-   "says": "Study lamp has stitched, patched skin panels, a chain and a rope-lashed bough; ours is a neat regular shell with flat cream panes on a bare rod. Vary the panels as patched skins, roughen the withies, lash and chain it.",
-   "score": 74
+   "there": "large globe lamp of withies hung under a bough",
+   "says": "lamp well formed with ribs; study has hide panels stitched in, a chain and hung ropes and moss; ours panels are flat cream and one thin rod",
+   "score": 78
   },
   {
    "square": "A2",
    "shows": "mossy boughs wound with many ropes, hanging moss, basket lamp",
    "ours": [
     2.2,
-    2.4,
-    3.9,
-    4.5
+    1,
+    4.1,
+    4.4
    ],
    "render": 1,
-   "there": "two small lamps by bare boughs and trunk",
-   "says": "Study boughs are wound with many ropes and moss around the lamp; ours boughs are bare smooth cylinders and the lamps hang plain. Add sagging ropes, lashings and moss on the boughs.",
-   "score": 50
+   "there": "two small globe lamps under a leaf mass on a trunk",
+   "says": "study richer: many looping ropes and moss strands on mossy boughs; ours has no ropes and few boughs",
+   "score": 62
   },
   {
    "square": "A3",
    "shows": "broken splintered trunk crown, canopy, hanging moss",
    "ours": [
-    4.3,
+    4.2,
     0,
-    6.4,
-    2.8
+    6.3,
+    3.3
    ],
    "render": 1,
-   "there": "tall splintered crown of the house trunk",
-   "says": "Study crown is split, weathered and deep with ridges and hollows; ours is flat smooth cones with thin blade spikes, some floating-looking, and streak texture. Give the break thickness, ridges, inner hollow and splinters.",
-   "score": 55
+   "there": "broken splintered crown of the trunk house",
+   "says": "study richer: weathered fluted splinters with deep cracks; ours flat-sided spikes with sharp plain faces and smeared grain",
+   "score": 68
   },
   {
    "square": "A4",
    "shows": "heavy bough with rope lashing, chain lamp, hanging moss, furrowed trunk",
    "ours": [
-    7.2,
-    2.8,
-    9.1,
-    5.6
+    7.5,
+    2.2,
+    9.8,
+    5.4
    ],
    "render": 1,
-   "there": "lamp hung on a rod under bare bough and foliage",
-   "says": "Study has a heavy bough with rope lashing, a chain and hanging moss; ours a thin rod rising into leaf sheets with no visible bough or lashing. Bring a thick bough over the lamp, lash it, chain it, add moss.",
-   "score": 35
+   "there": "lamps under a leafy bough and a far trunk",
+   "says": "study far richer: rope lashing and chain round a furrowed bough, thick hanging moss; ours lamp hangs on a thin rod, no lashing, smooth limbs",
+   "score": 58
   },
   {
    "square": "B1",
    "shows": "living root arch with ferns, vines, moss, half-log treads and root handrail",
    "ours": [
     4,
-    4.7,
+    4.8,
     7.4,
-    8.4
+    9.4
    ],
    "render": 1,
-   "there": "mossy root arch over stair and deck",
-   "says": "Study arch is many twisted roots with ferns, vines and depth; ours is one or two smooth tubes with a moss top and flat leaf cards. Braid more roots, add ferns and hanging vines, darker crevices.",
-   "score": 68
+   "there": "root arch with leaves over a stair and deck",
+   "says": "study richer: twisted many-strand roots, ferns, trailing vines, deep moss; ours a smoother single arch with flat moss and few leaf cards",
+   "score": 72
   },
   {
    "square": "B2",
    "shows": "deck round trunk on braces, post rail, basket lamps, ivy",
    "ours": [
-    3.2,
-    5.2,
-    6.5,
+    1.6,
+    4.4,
+    4.2,
     7.6
    ],
    "render": 1,
-   "there": "deck round the house trunk on braces with post rail and lamp",
-   "says": "Structure is there; study has thicker weathered timbers, lashed posts, ivy and basket lamps by the deck. Thicken and wear the beams, add ivy, moss and a lamp.",
-   "score": 74
+   "there": "deck on braces round a trunk with rope bridge",
+   "says": "near: braces, rails and bridge good; study has ivy, lashings and heavier worn timbers",
+   "score": 83
   },
   {
    "square": "B3",
    "shows": "hollow trunk house with plank doors, framed round windows, shelf fungi, bridge",
    "ours": [
-    4.3,
-    2.2,
-    6.3,
-    6.8
+    4.2,
+    2.6,
+    6.4,
+    7
    ],
    "render": 1,
-   "there": "house trunk with small lit windows, small fungus ledges and door behind the arch",
-   "says": "Study trunk is deeply furrowed with buttresses, a framed plank door, deep round windows and broad fungi; ours is a smooth cone with thin flat windows, pale stubs and no door in view. Furrow the trunk, frame the windows, show the door, enlarge the fungi.",
-   "score": 55
+   "there": "trunk house with lit windows, grey shelf fungi, root arch and landing",
+   "says": "study richer: deep furrowed bark, framed round windows, plank door, clear shelf fungi; ours smoother bark, tiny windows, no plain door, fungi dull cups",
+   "score": 68
   },
   {
    "square": "B4",
    "shows": "large basket lamp of skin and withies, furrowed trunk with ropes and moss",
    "ours": [
-    7.3,
+    7.2,
     4.2,
-    8.9,
-    6.5
+    9.6,
+    7
    ],
    "render": 1,
-   "there": "large lit basket lamp on rods",
-   "says": "Study has hide panels sewn with withies and a roped mossy trunk beside; ours is uniform rings with flat bright panes. Make the skins irregular and stitched, vary the weave.",
-   "score": 70
+   "there": "large globe lamp beside a trunk",
+   "says": "study richer: stitched hide, thick lashing, furrowed mossy trunk with ropes; ours flat paper panels and smooth bare trunk",
+   "score": 72
   },
   {
    "square": "C1",
    "shows": "mossy plank deck, split half-log treads, lashed posts, rope rail",
    "ours": [
     4.5,
-    6.8,
+    6.6,
     6.8,
     10
    ],
    "render": 1,
-   "there": "split-log stair with rope rails",
-   "says": "Treads and moss are good; study deck boards have gaps, cracks, moss and stout lashed posts. Add a worn plank landing at the foot, thicker lashed posts and twisted rope.",
-   "score": 74
+   "there": "plank and log-tread stair with rails",
+   "says": "study richer: split weathered planks, moss, thick lashed posts and twisted rope; ours treads good but rails thin lines and wear even",
+   "score": 80
   },
   {
    "square": "C2",
    "shows": "rope bridge with planks, twisted rope rails, shelf fungus steps",
    "ours": [
-    2.9,
+    3,
     5,
-    4.4,
-    7
+    4.6,
+    7.2
    ],
    "render": 1,
-   "there": "short rope bridge to a deck",
-   "says": "Study bridge has thick twisted rope rails, broad planks and fungus steps behind; ours has hair-thin ropes and narrow slats. Thicken the rope and show its twist, widen and wear the planks.",
-   "score": 62
+   "there": "rope bridge to a braced deck",
+   "says": "study richer: twisted thick ropes and fungus steps; ours rail ropes thin plain lines, timbers little worn",
+   "score": 73
   },
   {
    "square": "C3",
    "shows": "landing over buttressed roots, fungus steps, ivy",
    "ours": [
-    3.3,
-    6.8,
-    6.2,
-    10
+    3.2,
+    6,
+    6,
+    9.6
    ],
    "render": 1,
-   "there": "roots under the deck on sand with reeds and two small fungi",
-   "says": "Study has tall buttress roots with deep mossy furrows and a stack of broad fungus steps; ours has smooth low roots, flat sand and small flat red fungi. Deepen the buttresses and build real fungus steps.",
-   "score": 62
+   "there": "landing over buttressed roots with stair",
+   "says": "study richer: gnarled rooted foot, fungus steps, ivy; ours smooth flat-faced buttresses, a few tiny red fungi",
+   "score": 72
   },
   {
    "square": "C4",
    "shows": "plank deck with posts, log braces, hanging moss",
    "ours": [
-    1.7,
-    5,
-    3.5,
-    7.4
+    6.4,
+    5.4,
+    7.7,
+    7.6
    ],
    "render": 1,
-   "there": "plank deck with posts and braces round a left trunk",
-   "says": "Study shows thick split planks, heavy lashed posts, log braces and hanging moss; ours deck is a thin slab with thin poles and flat green strips for moss, trunk smooth. Thicken members, show plank ends, stringy moss, bark relief.",
-   "score": 66
+   "there": "braced deck behind the root ramp",
+   "says": "study richer: near plank deck with heavy log braces and hanging moss; ours deck small and half hidden, thin rails",
+   "score": 75
   }
  ],
- "whole_sha": "063962e0863f9666808e8afe31da4a9c4d20477c5b4122523a5a82879a1a74db"
+ "whole_sha": "1b5aa1c91a6652ae91aa50e6be4c32418c7872d6315f62553225a479d952b308"
 }

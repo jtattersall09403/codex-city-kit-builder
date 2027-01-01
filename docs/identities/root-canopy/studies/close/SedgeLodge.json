@@ -5,11 +5,11 @@
   "sedge-lodge.jpg"
  ],
  "renders_sha": [
-  "827ef57a2e2f67d4c5cf631b4b0f9fe892d288aec8fa89d9af0059b96532c585"
+  "f37072ae6dbdf784c4e8f396454c1126cbaf448a42ca67782ece8d43b2ff9401"
  ],
  "whole": {
-  "says": "Same lodge with loom, screen, mats and fire; poorer in thin sheaves, an emptier far right half (no basket stacks, one bed, a faint hammock), unlashed ribs and a gappy slat wall.",
-  "score": 86
+  "says": "A full, well made lodge with loom, hearth and hung bundles. Poorer in the roof (uniform straw with no courses), slimmer bunches, flat orange light through the wall slats, and a right-hand sleeping end thinner than the study's: faint hammock, plain pad.",
+  "score": 89
  },
  "squares": [
   {
@@ -18,55 +18,55 @@
    "ours": [
     0,
     0,
-    2.8,
-    3
+    3,
+    2.8
    ],
    "render": 1,
-   "there": "lantern, bunches on cords (reed and leaf), flat straw thatch, ribs",
-   "says": "Study richer: fat many-stemmed tied sheaves and rope-lashed ribs over coursed reed; ours thin flat-strip bunches, unlashed ribs, a straw sheet.",
-   "score": 84
+   "says": "Study sheaves are dense, crisp stalks on a dark coursed reed roof; ours bunches are thinner, smoother tapers, thatch a loose straw texture with no courses, ribs half lost in it.",
+   "score": 90,
+   "there": "lantern, tied sheaves, thatch, lashed ribs"
   },
   {
    "square": "A2",
    "shows": "row of dense tied sheaves, reed thatch, lashed ribs",
    "ours": [
     3,
-    0.4,
+    0,
     7,
     3
    ],
    "render": 1,
-   "there": "row of bunches on cords, straw thatch",
-   "says": "Study richer: a dense even row of thick sheaves, lashed ribs and visible reed courses; ours small thin sprigs with gaps and a uniform thatch.",
-   "score": 82
+   "says": "Study row is tight, full sheaves; ours are slim and widely spaced, leaf bunches see-through; thatch one uniform straw fur with no courses or depth.",
+   "score": 84,
+   "there": "row of sheaves and leaf bunches, thatch, ribs"
   },
   {
    "square": "A3",
    "shows": "lashed ribs, coursed reeds, lantern, sheaves",
    "ours": [
-    6.2,
+    6,
     0,
-    8.8,
+    8.6,
     3
    ],
    "render": 1,
-   "there": "bunches, lantern, thatch, slat wall",
-   "says": "Study roof has clear curved lashed ribs and coursed reed; ours ribs are faint under the straw and bunches hang through the lantern.",
-   "score": 81
+   "says": "Lantern equal; ours ribs are soft flat shapes with few lashings, thatch lacks coursing.",
+   "score": 87,
+   "there": "thatch, lashed ribs, lantern, bunches, reed wall"
   },
   {
    "square": "A4",
    "shows": "reed wall with poles, woven hats (masks left)",
    "ours": [
-    7.6,
-    1.6,
+    7.8,
+    1.4,
     10,
     5.2
    ],
    "render": 1,
-   "there": "slat wall with rail, three flat wheel discs, net hammock",
-   "says": "Study richer: close-set bound reeds and domed woven hats; ours sparse poles with bright gaps and flat printed discs. Masks not counted.",
-   "score": 83
+   "says": "Discs are well made; study canes are tighter with nodes and bindings, ours sparser bars with flat bright orange gaps and stub pegs.",
+   "score": 88,
+   "there": "reed wall with poles, woven plate discs (masks left out)"
   },
   {
    "square": "B1",
@@ -75,12 +75,12 @@
     0,
     3.8,
     2.4,
-    7.4
+    7.6
    ],
    "render": 1,
-   "there": "slat wall, roped post, clay pot, rolled mats, basket, reed sheaves",
-   "says": "As full as the study; ours slat wall has wider bright gaps and coarser poles.",
-   "score": 94
+   "says": "Goods fuller than study's; the wall's gaps glow flat orange and the jar is smooth with faceted shoulders.",
+   "score": 92,
+   "there": "slat wall, roped post, rolled mats, sheaves, basket, jar"
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.4
    ],
    "render": 1,
-   "there": "loom with zigzag mat, stool, reed sheaf",
-   "says": "Loom and mat equal; the study's trough of rushes beside it is missing.",
-   "score": 93
+   "says": "Loom frame, weights and stool equal; warp threads faint and mat weave coarser.",
+   "score": 95,
+   "there": "loom with zigzag mat, stool"
   },
   {
    "square": "B3",
@@ -102,13 +102,13 @@
    "ours": [
     4.3,
     3,
-    6.4,
+    6.6,
     6.8
    ],
    "render": 1,
-   "there": "wall, three lattice traps, one basket with reeds, red boards",
-   "says": "Study far richer: stacked fine baskets, a bed and a slung hammock; ours floor is nearly bare but for one basket and a flat red pile.",
-   "score": 66
+   "says": "Traps are crisp but identical triplets; the wicker basket-traps' variety, the hammock and the dressed bed are missing, so the bay reads bare.",
+   "score": 80,
+   "there": "fish traps on rail, slat wall, basket; hammock and bed of study absent here"
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.5
    ],
    "render": 1,
-   "there": "woven screen, thin net hammock, green pad bed",
-   "says": "Study richer: two broad slatted hammocks with fanned cords; ours one thin net that reads faintly, and a blank smooth pad.",
-   "score": 83
+   "says": "Study has two thick woven reed hammocks with fanned cords; ours a single thin net that nearly vanishes against the wall. Screen and bed good.",
+   "score": 82,
+   "there": "woven screen, net hammock, green pad bed"
   },
   {
    "square": "C1",
@@ -134,52 +134,52 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, two fringed mats, bed edge at far left",
-   "says": "Study shows a bed on logs and a tied rush bundle beside the mat; ours only mats and floor.",
-   "score": 86
+   "says": "Mats with cord and fringe and floor equal; straw litter thinner.",
+   "score": 97,
+   "there": "mats, floor, bed edge"
   },
   {
    "square": "C2",
    "shows": "two thick fringed mats, stool, trough",
    "ours": [
-    1.6,
-    6.2,
-    4.6,
+    1.5,
+    6,
+    4.8,
     9
    ],
    "render": 1,
-   "there": "fringed mats, stool, loom foot",
-   "says": "Mats and stool equal; no trough of rushes.",
-   "score": 93
+   "says": "Mats and stool equal; study weave is thicker with more relief.",
+   "score": 96,
+   "there": "two fringed mats, stool"
   },
   {
    "square": "C3",
    "shows": "fringed mat, strewn straw, fire bowl, hung pot",
    "ours": [
-    4,
+    4.4,
     6.4,
-    7,
-    9.6
+    7.4,
+    10
    ],
    "render": 1,
-   "there": "plank floor, straw, fire bowl on stones",
-   "says": "Fire bowl equal; study has a fringed mat and rush bundle filling the floor, ours is bare planks there. Pot not counted.",
-   "score": 85
+   "says": "Bowl and stones rich; flame is a white blown-out sheet, little litter or scorched earth round the hearth, boards bleached by the glow.",
+   "score": 92,
+   "there": "fire bowl with stones, floor, mat; pot not counted"
   },
   {
    "square": "C4",
    "shows": "fire bowl, pot, made-up bed, wicker screen base, mat",
    "ours": [
-    5.6,
-    5.6,
-    9.4,
-    9
+    5.8,
+    6,
+    9.8,
+    10
    ],
    "render": 1,
-   "there": "fire bowl, screen, bare bed pad, chest stand-in, mat",
-   "says": "Study bed is a thick layered frame with fibre edge; ours a thin blank green pad and much bare floor. Blankets not counted.",
-   "score": 83
+   "says": "Study bed has a woven, layered frame with cloth and grain; ours is one smooth green pad on a thin base, mat flatter.",
+   "score": 88,
+   "there": "fire bowl, bed, mat; folded blankets and chest not counted"
   }
  ],
- "whole_sha": "f2d4d27627eb94ee13bddcee1416dea7ad5bd746d5941e13826ce4139cae0367"
+ "whole_sha": "de7261e036344d29c6f5d25d0fab6e2b394cad66896d013ee6cbb152052b2c24"
 }

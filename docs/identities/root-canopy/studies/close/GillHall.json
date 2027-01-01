@@ -5,11 +5,11 @@
   "gill-hall.jpg"
  ],
  "renders_sha": [
-  "14e148bddf12ff707424ee049cae18d6298bd7faf885152b265699cc5cb7525d"
+  "019e8829879a7949e90ebbcc521cb0bbdb3ae005ce347c42a627aa951d17aa19"
  ],
  "whole": {
-  "score": 64,
-  "says": "Same hall well set out, with pillars, brackets, gill ceiling and glowing cap beds; poorer in the gills (flat zigzag sheets with grain, not veined folds), brackets with hard seams and block collars, faceted caps, coarse twigs for thread mats, and a plain floor without pool or cracks."
+  "says": "layout, pillars and cap beds are there; study richer in veined gills, fibrous pale wall, thread mats, wet floor; ours reads as wood boards and cut paper leaves with sawn-top brackets",
+  "score": 68
  },
  "squares": [
   {
@@ -17,14 +17,14 @@
    "shows": "long pointed gill curtains with fine branching veins, fluted cap behind",
    "ours": [
     0,
-    0,
-    2.6,
-    3.4
+    0.8,
+    2.4,
+    4.2
    ],
    "render": 1,
-   "there": "zigzag gill sheets and a striped bracket under the arch",
-   "says": "Study curtains are long points with fine branching veins; ours are flat saw-toothed sheets with wood-like streak texture and a bracket built of stepped stripes. Use a branching vein texture, torn pointed hems and curved folds.",
-   "score": 56
+   "there": "ribbed bracket cap and ragged gill plates",
+   "says": "study richer: fine branching veins on long hanging curtains and a lit fluted cap; ours one cap with ruled parallel lines and a sawn top, plates of the same wood grain",
+   "score": 62
   },
   {
    "square": "A2",
@@ -32,154 +32,154 @@
    "ours": [
     2,
     0,
-    5,
-    3.4
+    4.6,
+    3.6
    ],
    "render": 1,
-   "there": "tiers of zigzag sheets round a pillar",
-   "says": "Study tiers hang stacked round the pillar with veins, folds and torn edges; ours are flat repeating zigzag planes with straight edges and grain. Wrap the tiers round the pillar in curved, veined, ragged sheets.",
-   "score": 54
+   "there": "stacked jagged gill plates on a pillar",
+   "says": "study richer: long curtains and neat stacked tiers with pale gill edges; ours flat zigzag cut plates, wood-grain surface, no veins",
+   "score": 60
   },
   {
    "square": "A3",
    "shows": "veined gills, fluted bracket on a ridged pillar",
    "ours": [
-    5.4,
+    4,
     0,
-    7.8,
+    6.2,
     3.8
    ],
    "render": 1,
-   "there": "fluted bracket and blunt collar on a pillar among sheets",
-   "says": "Study bracket is a veined fan growing from the pillar; ours has hard colour seams between gill and stem, a blocky slab collar and flat sheets. Blend the seam, round the cap rim, vein the sheets.",
-   "score": 54
+   "there": "crowded jagged plates and a bracket rim",
+   "says": "study richer: broad veined gill lobes, fluted bracket, ridged pillar; ours a clutter of sharp polygons, pillar and bracket hardly read",
+   "score": 60
   },
   {
    "square": "A4",
    "shows": "rows of veined gill sheets, bright fluted cap",
    "ours": [
-    7.5,
+    7.4,
     0,
     10,
-    3.8
+    4
    ],
    "render": 1,
-   "there": "dark saw-tooth sheets with brackets behind",
-   "says": "Study rows are long curled veined gills with a bright fluted cap; ours are dim flat bands with zigzag hems, no veins, the cap hidden. Vein and curl the sheets, lengthen them, show a cap.",
-   "score": 50
+   "there": "dark jagged plates and a bracket",
+   "says": "study far richer: ordered veined sheets and a bright fluted cap; ours broken dark polygons with streaked grain, cap mostly hidden",
+   "score": 53
   },
   {
    "square": "B1",
    "shows": "pale fibrous wall, white thread tuft, chair",
    "ours": [
     0,
-    3.9,
-    2.5,
-    7.2
+    3,
+    2.4,
+    6.6
    ],
    "render": 1,
-   "there": "grain wall with large bracket and a lower shelf",
-   "says": "Study wall is pale and mottled with a thread tuft; ours wall is a dark plain grain and the bracket has a hard cut line where gill meets stalk. Mottle the wall, add white thread tufts, blend the bracket.",
-   "score": 70
+   "there": "wall with a large bracket",
+   "says": "study wall has pale fibrous mottling and white threads; ours plain wood-grain plank wall, darker, no threads",
+   "score": 68
   },
   {
    "square": "B2",
    "shows": "funnel brackets with fine gills on pillars, wall, table, caps",
    "ours": [
-    2.2,
+    2.4,
     3.4,
-    4.9,
+    4.4,
     7
    ],
    "render": 1,
-   "there": "brackets on pillars, caps and a log bench",
-   "says": "Study funnels are rounded, finely gilled and glowing; ours have seams, block collars and flat top strips. Make whole funnel forms with curved rims and fine gills.",
-   "score": 67
+   "there": "brackets up pillars over a bench and caps",
+   "says": "study richer: fine radiating gills under rounded caps; ours straight-cut flat tops with a teal strip like sawn boards, dark, few caps behind",
+   "score": 65
   },
   {
    "square": "B3",
    "shows": "ridged pillar, dark framed arch to a lit room",
    "ours": [
-    4.8,
-    3.3,
-    7.3,
-    6.8
+    5,
+    2.8,
+    7.2,
+    7.2
    ],
    "render": 1,
-   "there": "ridged pillar and dark arched way with brackets and caps",
-   "says": "Study pillar is deeply ridged and glossy beside a framed arch with a lit room; ours pillar is printed grain and the arch a dark swirl with no frame or light. Ridge the pillar, frame the arch and light beyond.",
-   "score": 66
+   "there": "ridged pillar, round passage, caps",
+   "says": "study richer: framed doorway to a lit room and deeply pitted bark; ours dim unframed tunnel, finer but flat grain",
+   "score": 72
   },
   {
    "square": "B4",
    "shows": "fibrous wall, bracket, pillar, white threads",
    "ours": [
-    7.5,
-    3.3,
+    7.6,
+    3.4,
     10,
-    6.9
+    7
    ],
    "render": 1,
-   "there": "grain wall, brackets on a pillar, sheets above",
-   "says": "Study has white thread sprays and clean gill forms; ours has boxy bracket stubs with hard texture breaks and no threads. Add thread sprays, finish the brackets.",
-   "score": 66
+   "there": "wood wall with bracket",
+   "says": "study richer: pale fibrous wall, fluted cap, white thread bush; ours wood grain, cap with flat cut plates, no threads",
+   "score": 72
   },
   {
    "square": "C1",
    "shows": "dense bed of domed caps on stems, white thread mats, stones, cracked floor",
    "ours": [
     0,
-    6.7,
-    2.6,
+    6.4,
+    2.8,
     10
    ],
    "render": 1,
-   "there": "cluster of caps, thorny sticks and a shelf on dark floor",
-   "says": "Study bed is dense with domed caps on clear stems, fine white thread mats, stones and cracked earth; ours caps are faceted with blotchy glow, thorned grey rods and a muddy floor. Round the caps, denser beds, fine white threads, stones.",
-   "score": 56
+   "there": "caps, twigs, pillar foot and a bracket",
+   "says": "study far fuller: dense bed of domed caps, white thread mats, stones; ours a small cluster, dark grey spiny twigs, bare ledge",
+   "score": 62
   },
   {
    "square": "C2",
    "shows": "caps round a pillar foot, thread mats, cracked earth, wet pool",
    "ours": [
-    2.2,
-    6.3,
-    4.8,
-    9.4
+    2.6,
+    6.2,
+    5.2,
+    9.6
    ],
    "render": 1,
-   "there": "caps at a pillar foot with sticks, bench and crate",
-   "says": "Study has neat low caps hugging the foot, lacy threads, cracked path and wet pool; ours sparse faceted lumps, coarse rods, no pool or cracks. Smaller rounder caps in rings, threads, pool, crack pattern.",
-   "score": 57
+   "there": "caps round a pillar foot, twigs, floor",
+   "says": "study richer: cracked earth, pool, thick cap rows with stems and white threads; ours few blank pale caps, dull straw floor, no pool",
+   "score": 65
   },
   {
    "square": "C3",
    "shows": "ridged glossy pillar foot, caps, threads",
    "ours": [
-    5.5,
-    6.4,
-    8.5,
+    5.6,
+    6,
+    8.8,
     10
    ],
    "render": 1,
-   "there": "grain pillar foot with caps either side",
-   "says": "Study foot is ridged and glossy with a thick cap bed and threads at it; ours foot is smooth with printed grain and nothing at its base. Model ridges, add gloss, crowd caps and threads at the foot.",
+   "there": "ridged pillar foot and caps",
+   "says": "study richer: wet glossy ridges, threads climbing, dense caps at foot; ours dry wood grain, bare foot, small caps set apart",
    "score": 66
   },
   {
    "square": "C4",
    "shows": "two rich cap beds, wet pool, litter, threads",
    "ours": [
-    7.8,
+    7.9,
     6.4,
     10,
     10
    ],
    "render": 1,
-   "there": "cap bed by pillar foot and wall",
-   "says": "Study has two beds, a wet pool, litter and white threads; ours has one bed of faceted caps, coarse twigs, no pool. Add pool, litter, second bed, round caps.",
-   "score": 62
+   "there": "cap bed with litter",
+   "says": "study richer: two full beds with textured caps, wet pool; ours one bed, caps smooth and glowing flat, no water sheen",
+   "score": 70
   }
  ],
- "whole_sha": "0f1eb5369f85ae7f2f40e76bfdd3c5e9721d1c15a20df5cfede40cd6f354d728"
+ "whole_sha": "5dd12b0aed00a47b21c06b80bc879d8b3231a69145afec72809717efd6a98e1d"
 }

@@ -5,62 +5,62 @@
   "egg-bank.jpg"
  ],
  "renders_sha": [
-  "c821a070ac0530837edd20999fda6ab05e453acc67e8c7812aec4e6b0a0238da"
+  "3373f6343b65e92afb0af8124b88cfcb7c5213ae3c91a1859d851d7e07dd6b4a"
  ],
  "whole": {
-  "says": "Lodge, bridges, boat and house match. Poorer: the root arch's surface (flat moss, leaf cards, stick roots) and the smooth grass mounds by the house.",
-  "score": 92
+  "says": "Lodge, bridge, arch and hut are near the study in parts and detail; the arch's growth and bark are the clear lack, and the hut yard is a little emptier.",
+  "score": 90
  },
  "squares": [
   {
    "square": "A1",
    "shows": "pines, smoke, cone of poles on hut roof",
    "ours": [
-    0.8,
+    0.9,
     2.4,
     2.8,
     3.9
    ],
    "render": 1,
-   "there": "cone of poles tied at the top over the woven dome",
-   "says": "Equal: bound collar, rope stays and weave. Smoke not counted.",
-   "score": 100
+   "there": "cone of rope-bound poles on the woven roof",
+   "says": "as rich as the study; smoke and pines not counted",
+   "score": 98
   },
   {
    "square": "A2",
    "shows": "trees, end of arch rail",
    "ours": [
-    3.4,
-    3,
+    3.2,
+    3.2,
     4.8,
-    4.8
+    5.0
    ],
    "render": 1,
-   "there": "arch rail end with twisted timber posts and rope, treads",
-   "says": "Equal or richer than the study's thin rail. Trees not counted.",
-   "score": 100
+   "there": "left end of the arch rail and treads",
+   "says": "rail of crooked poles and rope with treads, as rich or richer",
+   "score": 98
   },
   {
    "square": "A3",
    "shows": "trees, arch rail and treads at crown",
    "ours": [
-    4,
+    4.0,
     2.5,
     6.6,
-    4
+    4.1
    ],
    "render": 1,
-   "there": "rail and treads over the crown of the arch",
-   "says": "Equal: twisted rails, posts, treads.",
-   "score": 98
+   "there": "rail and treads over the crown",
+   "says": "rail and treads equal; growth on the crown is flat dark flecks",
+   "score": 93
   },
   {
    "square": "A4",
    "shows": "trees and sky",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "Not counted: trees and sky.",
+   "there": "no counterpart",
+   "says": "trees and sky: not counted",
    "score": null
   },
   {
@@ -68,14 +68,14 @@
    "shows": "woven egg lodge with door hide, posts, lantern, carved post",
    "ours": [
     0,
-    3.2,
-    2.8,
+    3.4,
+    2.9,
     6.6
    ],
    "render": 1,
-   "there": "woven lodge with ribs, amber panels, hooded door, lantern, carved post, rope rail",
-   "says": "Equal in weave, ribs and lashing; the door hide is only a few narrow strips where the study hangs a full one.",
-   "score": 97
+   "there": "woven lodge with ribs, lantern, posts, hide windows, doorway",
+   "says": "weave and ribs equal; door hide is a thin twisted strip against a full hanging hide",
+   "score": 94
   },
   {
    "square": "B2",
@@ -83,69 +83,69 @@
    "ours": [
     2.7,
     3.8,
-    5,
+    5.0,
     6.8
    ],
    "render": 1,
-   "there": "left leg of the root arch, stair rail, leaves, mound, lodge edge",
-   "says": "Study richer: separate twisted roots wrap the limb, cushioned moss, ivy and ferns. Ours is one limb with a flat green-tinted grain, scattered flat dark leaf cards and a smooth grass-textured mound.",
-   "score": 87
+   "there": "left leg of the arch with ivy and moss, lodge side",
+   "says": "study has braided roots, deep bark, trailing ivy; ours smoother trunk with flat leaf cards and painted moss",
+   "score": 83
   },
   {
    "square": "B3",
    "shows": "arch with moss, ivy trails, ferns, hanging roots, rail",
    "ours": [
-    5,
+    5.0,
     3.6,
-    8,
-    6.6
+    8.0,
+    6.7
    ],
    "render": 1,
-   "there": "right leg of the arch, hanging roots, rail",
-   "says": "Study much richer: deep bark furrows, thick moss, lime streaks, ferns, ivy trails, fine roots. Ours bark is shallow with painted green, leaves are flat cards, hanging roots are straight sticks.",
-   "score": 84
+   "there": "arch with rail, hanging roots, moss, ferns",
+   "says": "study moss is soft and continuous with ivy and ferns; ours moss is separate blocky green lumps and flat leaf flecks",
+   "score": 80
   },
   {
    "square": "B4",
    "shows": "house, fish rack, fire, pot, baskets, fence",
    "ours": [
-    7.6,
+    7.8,
     3.4,
     10,
     6.8
    ],
    "render": 1,
-   "there": "thatched house, tripod and fire, lamp post, wattle fence, grassy mounds",
-   "says": "House, thatch, lamp and fence equal. Study richer: fish hung on a rack, root-bound mossy mound. Ours mounds are smooth grass-textured domes and no fish hang.",
-   "score": 90
+   "there": "thatched hut, fish rack, fire and pot, fences, lamp",
+   "says": "hut, thatch and fences equal; yard before it is a broad plain mound and the rack hangs nothing seen",
+   "score": 89
   },
   {
    "square": "C1",
    "shows": "bridge start, earth bank with tangled roots",
    "ours": [
     0,
-    6,
-    2.6,
-    8.8
+    6.0,
+    2.7,
+    8.6
    ],
    "render": 1,
-   "there": "bridge start on posts, tangle of roots on the bank",
-   "says": "Equal or richer: heavier roots than the study's.",
-   "score": 100
+   "there": "bridge start over a bank of roots",
+   "says": "more built root than the study, planks equal",
+   "score": 96
   },
   {
    "square": "C2",
    "shows": "bridge and boat",
    "ours": [
-    2.7,
+    2.8,
     6.3,
     5.2,
-    8.5
+    8.4
    ],
    "render": 1,
-   "there": "plank rope bridge with the boat under it",
-   "says": "Equal: planks, twisted ropes, clinker boat.",
-   "score": 100
+   "there": "bridge span over a boat",
+   "says": "planks equal; boat is shallow and thin, its inside bare; rail ropes are very uniform",
+   "score": 91
   },
   {
    "square": "C3",
@@ -153,28 +153,28 @@
    "ours": [
     4.4,
     6.2,
-    7.4,
+    7.3,
     8.8
    ],
    "render": 1,
-   "there": "plank bridge span and rails, boat",
-   "says": "Equal planks and rope; the drift roots low in the study's corner are small.",
-   "score": 98
+   "there": "bridge planks and rope rails",
+   "says": "planks worn and gapped as the study's, rails as full",
+   "score": 96
   },
   {
    "square": "C4",
    "shows": "bridge, reeds, bank with roots and driftwood",
    "ours": [
-    7,
+    7.2,
     6.4,
     10,
     10
    ],
    "render": 1,
-   "there": "plank bridge over the sandy bank and reeds",
-   "says": "Bridge equal. Study has drift roots and broken wood on the bank below; ours bank is bare there.",
+   "there": "bridge planks and rails over the bank",
+   "says": "as rich; bank and reeds are land and plants",
    "score": 96
   }
  ],
- "whole_sha": "2753516ca1cd72087afe31d5a3d42413e3263747bd11a1de659f815c934e9556"
+ "whole_sha": "ce4f647383f5a5f33f04fad885d157c5c77689ce68526e04817c9fb7084988d1"
 }

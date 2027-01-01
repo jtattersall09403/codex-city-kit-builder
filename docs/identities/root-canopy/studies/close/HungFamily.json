@@ -5,11 +5,11 @@
   "hung-family.jpg"
  ],
  "renders_sha": [
-  "ffc2288c133d8dc14f742984212c4e68254d8c2939a6771834f3b32f5bb44e7e"
+  "6d97b374313c3056d3ffa6e3bea5ba10b61c75f5705ea7b00e8349121c3af71a"
  ],
  "whole": {
-  "says": "Same room and nearly as full; ours is poorer in the window seams (loose dashes, not lacing), the smeared smooth bedding of the beds, and a flatter, coarser finish.",
-  "score": 89
+  "says": "Same room built well: ribs, floor, frames and cradle stand up. Poorer in hide windows (pale, flat), bedding (smooth, plain) and a broader, more uniform wattle, with less shade and depth in the corners.",
+  "score": 86
  },
  "squares": [
   {
@@ -19,12 +19,12 @@
     0,
     0,
     2.6,
-    3.8
+    3.5
    ],
    "render": 1,
-   "there": "skin window, bound post, wattle, strung charms, herb bunch",
-   "says": "Study richer: its seam is a continuous beaded lacing; ours is loose black dashes on a pale flat hide. Wattle, post and charms are close.",
-   "score": 88
+   "says": "Study hide is deeper in tone with fine cross-stitched seams; ours is pale and washed out, the seam a fat repeated zigzag rope, the herb bunch thin flat spikes. Equal posts and lashings.",
+   "score": 84,
+   "there": "skin window, post with lashings, hung bead strings, herb bunch"
   },
   {
    "square": "A2",
@@ -32,111 +32,111 @@
    "ours": [
     2,
     0,
-    5,
-    4.4
+    4.9,
+    3.9
    ],
    "render": 1,
-   "there": "wattle, bound posts, window, lantern edge, quiver stand-in, cords",
-   "says": "Wattle and posts close; ours window seam is thin dashes and the hide flatter; wattle strands more uniform.",
-   "score": 91
+   "says": "Ribs and lashings good; study wattle is finer, denser, barked and mossed, ours broad smooth strips repeating evenly.",
+   "score": 87,
+   "there": "wattle, lashed ribs, window, hung things"
   },
   {
    "square": "A3",
    "shows": "faceted hide lantern, skin windows with bound rods, wattle, net",
    "ours": [
-    4.2,
+    4.5,
     0,
     7.2,
     4
    ],
    "render": 1,
-   "there": "lantern, two skin windows, wattle, net of gourds, herbs",
-   "says": "Study richer: lantern panels carry veins and stitched ribs, windows have deep mottle and beaded seams; ours lantern panels are nearly blank and seams are dashes.",
-   "score": 87
+   "says": "Study lantern and windows have mottled grain, seams and drawn veins; ours glare pale and flat, lantern panes nearly blank.",
+   "score": 84,
+   "there": "lantern, skin windows, wattle"
   },
   {
    "square": "A4",
    "shows": "wattle with bound post, herb bunches, hung meat, sack",
    "ours": [
-    7,
+    7.3,
     0,
     10,
-    4
+    3.9
    ],
    "render": 1,
-   "there": "wattle, bound post, herb bunches, rings",
-   "says": "Ours nearly as full; wattle is coarser with flat wide strands and less weathered growth than the study's fine weave.",
-   "score": 93
+   "says": "Bunches and cord ring well made; leaves are flat blades, wattle broader and smoother than the study's fine twigs with moss.",
+   "score": 87,
+   "there": "wattle, post, herb bunches, rope ring"
   },
   {
    "square": "B1",
    "shows": "skin window with stitching and rods, bound post, hung charms",
    "ours": [
     0,
-    2.5,
+    2.9,
     2.6,
-    6.2
+    6.4
    ],
    "render": 1,
-   "there": "skin window, bound post, wattle, hung charms",
-   "says": "Study's stitched, beaded seam and darker mottled hide are richer than ours dashes on pale hide.",
-   "score": 87
+   "says": "Same shortfall: washed-out hide with little grain, crude zigzag lacing; ribs and post equal.",
+   "score": 84,
+   "there": "skin window, post, wattle, fur edge"
   },
   {
    "square": "B2",
    "shows": "wattle, bound post, window, bed head with forked posts and woven base",
    "ours": [
-    2.8,
-    3,
-    5.2,
-    6.8
+    2.4,
+    3.3,
+    5,
+    7
    ],
    "render": 1,
-   "there": "wattle, window, bed head with forked posts, woven base, fur",
-   "says": "Frame and weave equal; ours mattress and pillow are smooth blank cream, with a flat dark red shape under the blanket, against stitched textured bedding.",
-   "score": 89
+   "says": "Wall and frame equal; study pillow and mattresses are coarse woven with sag and seams, ours smooth blank cream.",
+   "score": 87,
+   "there": "bed head, wattle, window, hung goods"
   },
   {
    "square": "B3",
    "shows": "net of gourds, candle shelf on legs, cradle, window",
    "ours": [
-    4.6,
-    3.6,
+    4.8,
+    3.4,
     7.8,
     7.4
    ],
    "render": 1,
-   "there": "bed, shelf on legs, window, cradle",
-   "says": "Shelf, frame and cradle equal; window seams are dashes and the bed cover reads as a straw mat.",
-   "score": 92
+   "says": "Shelf, bed frame and cradle near equal; ours hide panes flatter, bedding and shelf goods plainer.",
+   "score": 89,
+   "there": "bed, shelf table, window, cradle"
   },
   {
    "square": "B4",
    "shows": "wattle wall with bound curved post, hung goods above, cradle edge",
    "ours": [
-    7.4,
+    7.6,
     2.8,
     10,
     6.8
    ],
    "render": 1,
-   "there": "wattle wall with curved post, hung herbs and rope, cradle edge",
-   "says": "Close; study post has crisp crossed-cord lashings at each rail and finer weave; ours post is a rough fibrous stick with few ties.",
-   "score": 93
+   "says": "Study weave is finer and more varied with clear lashings on the post; ours coarser, regular, one flat olive tone, post lashing nearly lost.",
+   "score": 87,
+   "there": "wattle wall with bound post, hung goods above"
   },
   {
    "square": "C1",
    "shows": "near bed: fur, coarse woven bedding, patterned woven side, log frame",
    "ours": [
     0,
-    5.6,
+    5.8,
     3.4,
     10
    ],
    "render": 1,
-   "there": "near bed: straw-like pale blanket, smeared brown bolster, smooth cream mattress and pillow, patterned side, log frame",
-   "says": "Study far richer: coarse woven cloth and soft fur; ours bedding is streaked, stretched texture with no weave and the bolster is a blotchy brown smear.",
-   "score": 70
+   "says": "Study has coarse-woven fat pillows and thick soft fur; ours smooth streaked plain bedding, flat folded strips with hard edges, a hollow dark gap under them, fur like straw.",
+   "score": 70,
+   "there": "near bed with fur throw and blankets"
   },
   {
    "square": "C2",
@@ -148,23 +148,23 @@
     10
    ],
    "render": 1,
-   "there": "log rail, plank floor, fringed patterned mat",
-   "says": "Equal: planks, log and mat as rich.",
-   "score": 95
+   "says": "Logs, planks and mat equal or close; only the fringe is thinner.",
+   "score": 94,
+   "there": "bed rail, plank floor, woven mat"
   },
   {
    "square": "C3",
    "shows": "plank floor, fringed herringbone mat, bed leg, cradle side",
    "ours": [
-    4.6,
-    6.4,
+    4.8,
+    6.6,
     8,
     10
    ],
    "render": 1,
-   "there": "plank floor, fringed herringbone mat, bed leg, cradle side",
-   "says": "Equal or better: mat has cord border and fringe.",
-   "score": 97
+   "says": "Floor equal; mat weave coarser and blockier, fringe sparse see-through threads, less wear.",
+   "score": 92,
+   "there": "plank floor, woven mat, cradle"
   },
   {
    "square": "C4",
@@ -172,14 +172,14 @@
    "ours": [
     6.8,
     5.6,
-    9.4,
-    9
+    10,
+    9.3
    ],
    "render": 1,
-   "there": "patterned cradle on rockers, wattle, floor, plain chest stand-in",
-   "says": "Cradle and wall equal; only the cradle bedding is a flat salmon slab where the study has fur.",
-   "score": 94
+   "says": "Cradle as rich as the study's with hood and beads; floor good; wall weave slightly coarser. Chest stand-in not counted.",
+   "score": 94,
+   "there": "cradle, wattle base, floor, chest stand-in"
   }
  ],
- "whole_sha": "3c9c57c941c5d1dfc47305c9446a56da96fd6b195c680f237e8178208b62ad98"
+ "whole_sha": "1a350b76f95599c999a9ed0117d6c9198b795d653ed39cfd55a939548c111f17"
 }
