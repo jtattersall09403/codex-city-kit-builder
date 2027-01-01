@@ -200,7 +200,7 @@ def lying(at, yaw=0., wide=.9, sides=(-1, 1), seed=0, puff=.020, crown=0.):
 def fur(m, face, S, size=(1.2, 1.1), col=(.50, .36, .25), rim=(.98, .90, .76), seed=0, long=.105, legs=.24, out=None, n=48, lift=.017, turn=0., loft=.030, near=False):
     """A long-haired pelt over any face: its hair lies away from the spine, dark along the back and pale at the belly, and its edge is locks with nothing behind them.
     face(x, y), x along its back; long: its hair at the edge; turn: how it lies askew. S: pelt.stock. 1,770 triangles; n=32 for 1,180. near: for a pelt at arm's length,
-    its edge ends in locks with a body, thick where they grow and curling over, where a cut-out fringe alone reads as a saw: 4,100. loft: how deep the hair stands and folds."""
+    its rim is small cards of hair three deep, each with its own lean and curl, where one cut-out band alone reads as a saw: 2,600. loft: how deep the hair stands and folds."""
     g = np.random.default_rng([abs(int(seed)), 89]); A = np.linspace(0, TAU, n+1); bump = lambda c, w, h: h*np.exp(-np.abs(np.angle(np.exp(1j*(A-c)))/w)**3); R = .5*np.ones(n+1)+sum(bump(c+g.normal(0, .08), .26, legs*.5*g.uniform(.7, 1.3)) for c in (.72, -.72, 2.42, -2.42))+bump(0, .30, .10)-bump(1.57, .5, .05)-bump(-1.57, .5, .05)
     R *= 1+.035*np.sin(5*A+seed)+.030*np.sin(11*A+2*seed)*g.uniform(.5, 1.5); R[-1] = R[0]; ct, st = math.cos(turn), math.sin(turn); ref = Z if out is None else np.asarray(out, float); jit = g.normal(0, 1, (4, n+1)); jit[:, -1] = jit[:, 0]
     def at(t, e=0.): X, Y = (R*t*size[0]+np.asarray(e))*np.cos(A), (R*t*size[1]+np.asarray(e))*np.sin(A); X, Y = X*ct-Y*st, X*st+Y*ct; return np.array([face(a, b) for a, b in zip(X, Y)]), np.stack([X, Y], -1)
@@ -219,12 +219,13 @@ def fur(m, face, S, size=(1.2, 1.1), col=(.50, .36, .25), rim=(.98, .90, .76), s
     lim = np.interp
     def brim(s, t):          # a point of the outline between its cuts: where it is, the way out of the skin there, and the skin's own way
         k = s*n; q = int(k) % n; f_ = k-int(k); i0 = min(8, int(lim(t, T, np.arange(9)))); o = lim(t, T, np.arange(9))-i0; base = (P[i0, q]*(1-f_)+P[i0, q+1]*f_)*(1-o)+(P[min(8, i0+1), q]*(1-f_)+P[min(8, i0+1), q+1]*f_)*o; out_ = (G[8, q]-G[6, q])*(1-f_)+(G[8, q+1]-G[6, q+1])*f_; return base, unit(out_), unit(N[i0, q]*(1-f_)+N[i0, q+1]*f_), np.array([tint(min(1, t))[q]])
-    s, per, k = 0., arc[-1], 0          # many narrow tufts, each a folded blade that curls over the edge by its own amount: broad ones read as leaves, a cut-out fringe alone as a saw
-    while s < 1:
-        t = (.985, .955)[k % 2]; wide = g.uniform(.018, .040); q0, o_, u_, k_ = brim(s % 1, t); side = unit(np.cross(u_, o_)); l_ = long*g.uniform(.26, .50)*(1.35 if g.random() < .15 else 1.); lean, curl, tone = g.normal(0, .45), g.uniform(.9, 1.9), g.uniform(.80, 1.14); v0_, ru = g.uniform(.05, .6), g.random(); A_ = []
-        for h, w in ((-.45, .8), (.40, 1.), (1., .34)): c = q0+o_*l_*h+side*lean*l_*max(h, 0)**1.5+u_*(.006+.012*(1-max(h, 0))-curl*l_*max(h, 0)**2*.55); A_.append([c-side*wide*.5*w, c+u_*wide*.30*w, c+side*wide*.5*w])
-        A_ = np.array(A_); f_ = bool(np.cross(A_[1, 1]-A_[1, 0], A_[2, 0]-A_[1, 0]) @ u_ < 0); vs = np.asarray(S.v('coat', np.linspace(v0_, v0_+min(.38, l_*.9/S.tall('coat')), 3)))
-        m.grid(S.mat, A_, np.stack(np.broadcast_arrays(ru+np.array([0, .5, 1.])*wide*1.5/S.metres, vs[:, None]), -1), (np.array([.74, 1., 1.12])[:, None, None]*tone*k_[None, 0]*np.ones((3, 3, 1))).clip(0, 1.2), True, flip=f_); s += wide*.58/per; k += 1
+    lv = np.asarray(S.v('locks', np.array([.26, .58, .97])))          # small cards of the hair itself, three deep, each with its own lean, length and curl: solid blades read as leaves or cut straw, one cut-out band as a saw
+    for t, reach, up in ((.90, .62, .016), (.955, .66, .012), (.995, .60, .004)):
+        s, per = g.random()*.02, arc[-1]*t
+        while s < 1:
+            wide = g.uniform(.045, .100); q0, o_, u_, k_ = brim(s % 1, min(t, .999)); side = unit(np.cross(u_, o_)); l_ = long*reach*g.uniform(.55, 1.15); lean, curl, tone, roll = g.normal(0, .40), g.uniform(.5, 1.5), g.uniform(.78, 1.12), g.normal(0, .15); ru = g.random(); across = side*math.cos(roll)+u_*math.sin(roll)
+            A_ = np.array([[c+across*wide*w*e for e in (-.5, .5)] for h, w in ((-.25, .80), (.42, 1.), (1., .86)) for c in [q0+o_*l_*h+side*lean*l_*max(h, 0)**1.5+u_*(up*(1-.6*max(h, 0))-curl*l_*max(h, 0)**2*.50)]]); f_ = bool(np.cross(A_[1, 1]-A_[1, 0], A_[2, 0]-A_[1, 0]) @ u_ < 0)
+            m.grid(S.mat, A_, np.stack(np.broadcast_arrays(ru+np.array([0, wide/S.metres]), lv[:, None]), -1), (np.array([.66, .96, 1.12])[:, None, None]*tone*k_[None, 0]*np.ones((3, 2, 1))).clip(0, 1.2), True, back=f_); s += wide*.62/per
 
 
 def seam(m, line, out, cord, every=.048, wide=.054, r=.0056, lip=.010, col=(1., .74, .52), dark=.16, row='rope', lip_row='bark', seed=0):
