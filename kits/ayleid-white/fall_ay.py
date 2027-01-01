@@ -274,8 +274,13 @@ def _slab(m,g,at,size,along,normal,carved):
             m.tris(rind,q,q@axes/4.+offset,tone)
     for j in range(8):
         k = (j+1)%8
-        m.quad(FLOOD,foot[j],foot[k],edge[k],edge[j],col=tint*np.array([.19,.23,.67,.86]))
-        m.quad(FLOOD,edge[j],edge[k],lip[k],lip[j],col=tint*g.uniform(.63,1.02))
+        shade=tint*g.uniform(.63,1.02)
+        if size<.43 and not carved:
+            # On small flakes the entire lower arris lies in the soil.
+            m.quad(FLOOD,foot[j],foot[k],lip[k],lip[j],col=shade*np.array([.18,.21,.91,.95]))
+        else:
+            m.quad(FLOOD,foot[j],foot[k],edge[k],edge[j],col=tint*np.array([.19,.23,.67,.86]))
+            m.quad(FLOOD,edge[j],edge[k],lip[k],lip[j],col=shade)
     if size>.84:
         m.hull(np.vstack((foot,lip)))
     if carved:

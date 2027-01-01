@@ -1056,3 +1056,19 @@ def test_raised_web_relief_fits_single_model(kit,bay):
     assert 0<m.count<5600
     for p,uv,tint,_ in m.merged().values():
         assert all(np.isfinite(q).all() for q in (p,uv,tint))
+
+
+def test_stair_hood_leaves_library_door_clear(kit):
+    import library_ay as library
+    hood=library.stair_hood()
+    assert len(hood.hulls)==20
+    assert 0<hood.count<5400
+    assert 0<library.east_respond().count<5400
+    for hull in hood.hulls:
+        # A block at the gate spans the opening only over the arch.
+        front=max(library.passage(x,y)[1] for x,y,z in hull)
+        if front>-.9:
+            assert min(hull[:,2])>3.3
+    points=np.concatenate(hood.hulls)
+    assert points[:,2].max()>9.
+    assert points[:,1].max()>-.2

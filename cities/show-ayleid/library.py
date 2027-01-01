@@ -118,8 +118,10 @@ def outside():
         P.goods(key,[item],"A rain-wet book lies on a broken block.","papers","few")
     reading(P,G)
     P.stands = {"reading": (0., 1., G+5.)}
+    P.put("AyStairHood",L.stair_hood,0,0,G)
     P.put("AyBrokenShoulder",L.return_wall,0,0,G)
     turn = math.pi-.55
+    P.put("AyEastRespond",L.east_respond,7.1,-8.,G,turn)
     P.put("AyPaperGate",L.throat,7.1,-8.,G,turn)
     P.put("AyIndexCrown",L.door_crown,7.1,-8.,G,turn)
     for hand in (-1,1):
@@ -423,3 +425,7 @@ CLOSE["outside"]["crossing-ribs"]=((1.1,-5.2,9.16),(-.34,4.1,12.68),27)
 CLOSE["inside"]["threshold-reeds"]=((-.19,-3.68,1.4),(.56,-1.84,2.2),24,-.92)
 CLOSE["outside"]["at-the-sill"]=((5.45,-10.71,2.23),(6.78,-8.41,1.04),28)
 CLOSE["outside"]["the-open-flowers"]=((-9.61,6.34,10.65),(-6.63,4.55,10.17),33)
+CLOSE['outside'].update({
+    'the-east-return':((15.8,-12.8,7.6),(8.5,-4.2,5.),27),
+    'from-the-split':((.66,-7.51,6.7),(7.68,-4.26,5.67),22),
+    'under-the-roots':((3.91,-12.4,1.98),(7.12,-8.03,4.19),31)})

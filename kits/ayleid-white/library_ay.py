@@ -161,6 +161,49 @@ def slope(high, step=.625):
         x,y=p[...,0],p[...,1]
         damp=.46+.34*np.sin(2*x+.5*y)+.16*np.sin(3.2*y-x)
         c*=1.-damp[...,None]*[.24,.16,.29]
+    # Subdivide only the walk. Test shared edges by their midpoints so
+    # the coarser triangles on the banks still meet the walk exactly.
+    rows=m.parts[TRACK]
+    m.parts[TRACK]=[]
+    for p,uv,c,n in rows:
+        mid=(p+np.roll(p,-1,axis=1))*.5
+        x,y=mid[...,0],mid[...,1]
+        cut=(abs(x-1.6*np.sin(.45*y))<1.62)&(y<-.1)&(y>-16.6)
+        if not cut.any():
+            m.parts[TRACK].append((p,uv,c,n))
+            continue
+        for tri,edges in zip(np.concatenate([p,uv,c,n],axis=2),cut):
+            # Start at the split edge in a one-cut triangle or the
+            # untouched edge in a two-cut triangle.
+            count=edges.sum()
+            if count in (1,2):
+                tri=np.roll(tri,-int(np.argmax(edges==(count==1))),axis=0)
+            a,b,d=tri
+            ab,bd,da=(tri+np.roll(tri,-1,axis=0))*.5
+            if count==3:
+                faces=[[a,ab,da],[ab,b,bd],[da,bd,d],[ab,bd,da]]
+            elif count==2:
+                faces=[[a,b,bd],[a,bd,da],[da,bd,d]]
+            elif count==1:
+                faces=[[a,ab,d],[ab,b,d]]
+            else:
+                faces=[tri]
+            pos,tex,col,norm=np.split(np.asarray(faces),[3,5,8],axis=2)
+            # Small hollows collect dark silt. Vary their shoulders and
+            # let them peter out independently as the trail turns.
+            x,y=pos[...,0],pos[...,1]
+            side=x-1.6*np.sin(.45*y)
+            fade=np.clip((1.15-abs(side))*3.,0.,1.)*np.clip(-y-.45,0.,1.)
+            for hand in (-1,1):
+                offset=side-hand*(.39+.16*np.sin(1.57*y+hand))+.12*np.cos(2.8*y)
+                width=.213+.066*np.sin(2.5*y+hand)
+                damp=fade*(.65+.35*np.sin(1.72*y+hand*2.))
+                groove=damp*np.exp(-(offset/width)**2)
+                col*=1.-groove[...,None]*[.72,.61,.44]
+                norm[...,0]-=.385*offset/width*groove
+                norm[...,1]+=.277*np.cos(.45*y)*offset/width*groove
+            norm/=np.linalg.norm(norm,axis=2,keepdims=True)
+            m.tris(TRACK,pos,tex,col,norm)
     return m,grid
 
 
@@ -496,6 +539,122 @@ def throat():
     m.solid((0.,-2.2,1.38),(3.,.5,3.6))
     m.add(W.tusk_arch(1.87,3.19,.34,.44,drop=False),(0.,.09,0.))
     return m
+def east_respond():
+    """Blind opening around the corner from the working door. Same local origin."""
+    from stock import FLOOD
+    import bloom_ay as bloom
+    import roots_ay as roots
+    m=Mesh()
+    # The spandrel is the original tunnel wall. The broken half columns
+    # turn the door moulding and take the thrust of the lowest rib.
+    path=bloom.outline(1.24,.81,2.74,.14)
+    p=np.stack([-1.94+0*path[:,0],-1.04+path[:,0],path[:,2]],1)
+    for r,x,mat in ((.176,-.088,FLOOD),(.063,-.263,WHITE),(.031,-.324,BRONZE.mat)):
+        bloom.bead(m,p+[x,0,0],r,mat,(-1,0,0),.86,n=8)
+    for k in (0,-1):
+        y=p[k,1]
+        bays.spun(m,(-2.023,y,-.067),bays.shaft(2.81,.205),9)
+        for j in (-1,0,1):
+            base=np.array([-2.17,y+.057*j,2.07])
+            tip=base+[-.051,.121*j,.66]
+            bloom.folio(m,base,tip,(-1,0,0),.112,.13,.035,WHITE,.83,n=5,shallow=True)
+    for j in range(-3,4):
+        u=.163*j
+        bloom.folio(m,(-1.958,-1.04,2.39),(-2.012,-1.04+u,3.67-2.4*u*u),
+                    (-1,0,0),.094,.108,.085,FLOOD,.76,n=6,shallow=True)
+    # The narrow band projects beneath the script course.
+    slab(m,TRIM,-2.26,-2.23,-1.83,.114,4.02,4.21,.043,.85,True,bays.band("knots"))
+    return m
+
+
+def stair_hood():
+    """The rising back of a covered stair survives between gate and dome.
+
+    Work from the island datum. The section starts over the portal and
+    turns into the remaining wall at the east spring of the shell.
+    """
+    from stock import FLOOD
+    import bloom_ay as bloom
+    m=Mesh()
+    g=bays.rng("east return vault")
+    # Carry the shoulders down into the debris. At the front the flattened
+    # underside bears on the script course above the entry.
+    def surface(t,u):
+        s=1.-t
+        angle=.55*s**2
+        width=1.99+.24*math.sin(t*math.pi)-.31*t
+        x=7.1+1.92*t*s+.074*t
+        y=-8.11+7.96*t
+        crown=5.27+3.97*t-.44*math.sin(math.pi*t)
+        z=crown-(.72+2.25*t)*abs(u)**1.48-.21*u*u
+        return np.array([x+width*u*math.cos(angle),y-width*u*math.sin(angle),z])
+    cuts=np.array([0.,.086,.176,.31,.409,.55,.645,.759,.845,.931,1.])
+    spans=np.linspace(-1.,1.,13)
+    def border(t):
+        return np.stack([surface(t,u) for u in spans])
+    for i,(a,b) in enumerate(zip(cuts,cuts[1:])):
+        p,q=border(a),border(b)
+        for j in range(len(p)-1):
+            lost=(i,j) in ((4,1),(5,2),(5,1),(6,3),(7,4),(8,2),(8,3))
+            dip=.19 if lost else g.uniform(.003,.056)
+            corners=np.array([p[j],p[j+1],q[j+1],q[j]])
+            mid=corners.mean(0)
+            edge=mid+.94*(corners-mid)-[0.,0.,dip]
+            tone=g.uniform(.54,.71) if lost else g.uniform(.69,.91)
+            m.quad(FLOOD,*edge,col=tone)
+            for k in range(4):
+                m.quad(FLOOD,corners[k-1],corners[k],edge[k],edge[k-1],col=tone*.64)
+        def foot(row):
+            return row[[0,-1]]*[1.,1.,0.]+[0.,0.,.03]
+        for j in (0,-1):
+            left,right=foot(p)[j],foot(q)[j]
+            eye=left+[-2. if not j else 2.,0.,1.]
+            bays.toward(m,FLOOD,[p[j],q[j],right,left],eye,.58)
+        for j in (0,6):
+            # Over the doorway the entire underside must stay high.
+            # The first three blocks rest on the jambs, clear of the player.
+            seat=4.16 if i<3 else .03
+            top=np.vstack((p[j:j+7],q[j:j+7]))
+            m.hull(np.vstack((top,top[[0,6,7,13]]*[1,1,0]+[0,0,seat])))
+    for t,n in ((0.,-1),(1.,1)):
+        row=border(t)
+        for j in range(12):
+            # The gate already closes the face under the front arch.
+            z=4.32 if not t else .03
+            a,b=row[j:j+2]
+            bays.toward(m,FLOOD,[a,b,[b[0],b[1],z],[a[0],a[1],z]],a+[0.,n,0.],.73)
+        bloom.bead(m,row,.13,FLOOD,(0,n,0),.88,n=8)
+        bloom.bead(m,row+[0,.083*n,-.116],.043,BRONZE.mat,(0,n,0),.74,n=6)
+    # Long voussoir ribs and courses tie across the changes of pitch.
+    for j,u in enumerate((-1.,-.52,0.,.52,1.)):
+        path=np.stack([surface(t,u) for t in cuts])
+        if j==1:
+            path=path[:5]
+        craft.bent(m,path,.245,.273,W.RIB,"rib",up=(0,0,1),arris=.034)
+        bloom.bead(m,path+[0,0,.121],.037,FLOOD,(0,0,1),.77,n=5)
+    for i in (2,5,7,9):
+        path=border(cuts[i])
+        if i in (5,7):
+            path=path[5:]
+        bloom.bead(m,path,.107,FLOOD,(0,0,1),.82,n=7)
+    # A forked root catches the outer rib where the return wall peels
+    # away. Carry it over the roll before turning its ends onto the wall.
+    import roots_ay as roots
+    cover=bays.m_cover(m)
+    for i,t in enumerate((.205,.424,.77)):
+        direction=np.array([1.,0.,0.])
+        path=[surface(t+.09,.51)-[0,0,.08],surface(t+.04,.61)+[0,0,.19],
+              surface(t,.88)+[0,0,.12],surface(t,1.)+[.07,0,.24],
+              surface(t,1.)+[.27,0,0],surface(t+.019,1.)+[.18,0,-.39],
+              surface(t-.025,1.)+[.07,0,-1.13],surface(t+.017,1.)+[.054,0,-2.16],
+              surface(t-.014,1.)+[-.11,0,-3.2]]
+        line=roots._curve(path,23)
+        roots._root(cover,line,np.linspace(.108,.011,23),6,t,.89)
+        for k in (3,6,10,13,16):
+            roots._ivy(m,g,line[k],direction,g.uniform(.34,.52),g.uniform(.32,.94))
+    return m
+
+
 def return_wall(seed=17):
     """Broken shoulder continuing from the shell into a lower entrance bay."""
     m,g = Mesh(),bays.rng(f"return{seed}")
@@ -915,7 +1074,7 @@ def shingle(m, grid, g, x, y, size, mat, tone):
         a,b,c=rings
         # At pebble scale the lower bevel is buried. Carry its dark
         # contact colour on a single sloping face instead.
-        if size<.138:
+        if size<.24:
             b=a
         else:
             m.quad(SILT,a[i],a[j],b[j],b[i],col=damp)
@@ -1414,24 +1573,36 @@ def fractured_lip(hand,seed=103):
         for k in range(len(q)):
             b=(k+1)%len(q)
             bays.toward(m,FLOOD,[inner[k],inner[b],edge[b],edge[k]],p+2*q[k],g.uniform(.46,.86))
-        # Thin beds shear independently. Keep the root of each layer set
-        # inside the stone and let only its outer break overhang the gap.
+        # The outer beds peel up over the roll in uneven flights. Each
+        # shares a buried heel with the rib, even where its cap is gone.
         chip=bays.rng(f"torn beds {hand} {j}")
-        for level in (-.12,.018,.136):
-            centre=p+n*level+along*chip.uniform(-.075,.075)
-            drift=chip.uniform(-.3,.3)
-            half=chip.uniform(.66,1.47)*span
-            reach=chip.uniform(.20,.41)
-            angles=np.arange(8)*math.tau/8
-            offsets=half*np.cos(angles)
-            shape=np.outer(offsets,along)+np.outer(.043*np.sin(angles)+drift*offsets,n)
-            root=centre+shape-.13*side
-            rim=centre+shape*chip.uniform(.58,1.06,(8,1))+side*chip.uniform(.54*reach,reach,(8,1))
-            for k in range(8):
-                b=(k+1)%8
-                bays.toward(m,FLOOD,[root[k],root[b],rim[b],rim[k]],centre+shape[k]*3,
-                            chip.uniform(.36,.88))
-            jag(m,FLOOD,rim,side,chip,.071,.57)
+        rise=(.31,.95,.41,.23,.57,.98,.73,.27) if hand==1 else (.24,.13,.92,.64,.22,.33,.27,.98)
+        lift=rise[j]
+        rake=chip.uniform(-.52,.52)
+        for layer in range(5):
+            f=layer/4
+            heel=axis+(.085+.13*f)*n+.04*side
+            reach=(.36+.43*lift)*chip.uniform(.65,1.06)
+            height=.08+f*(.29+lift*.67)
+            half=chip.uniform(.25,.49)*(1.-.14*f)
+            thick=chip.uniform(.076,.125)
+            # Clipped corners leave a broad lit plane and a thin shadow
+            # between beds. The break cuts diagonally through each nose.
+            profile=((-1,-.6),(-.78,1),(.67,1),(1,.42),(.85,-1),(-.62,-1))
+            root=[]
+            tip=[]
+            shear=chip.uniform(-.31,.31)
+            for u,v in profile:
+                root.append(heel+.89*half*u*along+thick*v*n)
+                tip.append(axis+(reach+shear*u*.54+chip.uniform(-.06,.06))*side
+                           +(rake*height*.81+u*half*chip.uniform(.74,1.))*along
+                           +(height+thick*v+u*half*rake)*n)
+            mid=(np.mean(root,0)+np.mean(tip,0))*.5
+            for k in range(len(profile)):
+                face=[root[k-1],root[k],tip[k],tip[k-1]]
+                bays.toward(m,FLOOD,face,2*np.mean(face,0)-mid,chip.uniform(.53,.94))
+            jag(m,FLOOD,tip,side,chip,.12,.75)
+            jag(m,FLOOD,root,-side,chip,.026,.55)
         if j%3==1:
             continue
         # Narrow woody runners lodge along the projecting spalls.
@@ -1467,13 +1638,15 @@ def outwash(grid):
             bend=width*(.62*t*t+.04*math.cos(12*t)+g.uniform(-.07,.07))
             ring=[]
             high=crest*(1-t*t)**.78*g.uniform(.84,1.07)
+            # Feather the damp lip into the soil in uneven tongues.
+            pinch=.8+.15*math.sin(6*t+j)+.05*math.cos(13*t-j)
             for u,v in ((-1.,-.27),(-.61,.23),(-.29,.69),(.06,.94),(.28,1.),(.61,.5),(1.,-.35)):
                 a=length*t
-                b=bend+u*width
-                ring.append(point(x0+a*cos-b*sin,y0+b*cos+a*sin,high*v-.008))
+                b=bend+u*width*pinch
+                ring.append(point(x0+a*cos-b*sin,y0+b*cos+a*sin,high*v-.008-.008*(1.-pinch)))
             surface.append(ring)
         surface=np.stack(surface).transpose(1,0,2)
-        colour=np.array([.26,.33,.4,.46,.44,.35,.25])[:,None]
+        colour=np.array([.12,.17,.28,.47,.53,.3,.14])[:,None]
         tone=colour*g.uniform(.8,1.04,surface.shape[:2])
         m.grid(SILT,surface,surface[:,:,:2]/4,tone[...,None]*[.63,.56,.43])
         shingle(m,grid,g,x0+g.uniform(-.13,.14),y0-width,g.uniform(.018,.056),
@@ -1506,14 +1679,17 @@ def washout(grid,hand):
             a=math.sin(math.pi*t)**.45
             w=width*(.18+a)*g.uniform(.72,1.13)
             h=high*a*g.uniform(.5,1.2)
+            # A wet apron disappears into the tread before the next
+            # root takes hold. Leave the ledge supporting the root intact.
+            wet=.5+.5*math.sin(8.*y+phase)
             ring=[point(x+hand*w*u,y,h*v-.011) for u,v in
-                  ((-.15,-.41),(.05,.25),(.0,.75),(.33,1.),(1.17,-1.2))]
+                  ((-.54-.91*wet,-.27),(.05,.22+.16*wet),(.0,.75),(.33,1.),(1.17,-1.2))]
             stem.append(point(x-hand*.024,y,h*.65))
             if hand<0:
                 ring.reverse()
             if last:
                 for i in range(4):
-                    tone=(.34,.44,.51,.38)[i if hand>0 else 3-i]
+                    tone=(.19,.36,.51,.31)[i if hand>0 else 3-i]
                     m.quad(SILT,last[i],last[i+1],ring[i+1],ring[i],
                            col=tone*g.uniform(.68,1.2)*np.array([.82,.67,.39]))
             last=ring
@@ -1532,15 +1708,15 @@ def _splinters(m,rim,i,j,side):
     from stock import FLOOD
     g=bays.rng(f"course {i} {j} {side}")
     direction=unit(np.cross(rim[1]-rim[0],rim[2]-rim[1]))
+    def at(u,v,w):
+        p,q,r,s=rim
+        return (p*(1-u)+q*u)*(1-v)+(s*(1-u)+r*u)*v+direction*w
     for k in range(4):
         # One root sunk into the last course and a single long chipped face.
         left=k*.25
         right=left+g.uniform(.16,.267)
         if g.random()<.23:
             continue
-        def at(u,v,w):
-            p,q,r,s=rim
-            return (p*(1-u)+q*u)*(1-v)+(s*(1-u)+r*u)*v+direction*w
         depth=g.uniform(.18,.61)
         reach=g.uniform(.087,.39) if (i+j+k)%3 else g.uniform(.068,.142)
         heel=np.stack([at(u,v,-.16) for u,v in
@@ -1552,6 +1728,23 @@ def _splinters(m,rim,i,j,side):
         for a,b in zip(range(4),(1,2,3,0)):
             bays.toward(m,FLOOD,[heel[a],heel[b],tip[b],tip[a]],(heel[a]+heel[b]+tip[a]+tip[b])*.5-mid,g.uniform(.38,.7))
         jag(m,FLOOD,tip,direction,g,.09,g.uniform(.5,.96))
+    # Tilt broken outer slabs above the shell, anchored behind the cut.
+    if np.linalg.norm(rim[1]-rim[0])<.52 or g.random()<.36:
+        return
+    u=g.uniform(.34,.66)
+    lift=g.uniform(.12,.46)
+    for layer in range(2):
+        half=g.uniform(.23,.34)
+        h=lift*(1.+layer*.48)
+        w=g.uniform(.21,.59)
+        heel=[at(u+x*half,v,-.13) for x,v in ((-1,.18),(1,.18),(1,.58),(-1,.58))]
+        tip=[at(u+x*half,-h+v,w*z) for x,v,z in
+             ((-.73,.18,.72),(.68,0.,1.),(.91,.45,.76),(-.43,.54,.37))]
+        mid=(np.mean(heel,0)+np.mean(tip,0))*.5
+        for k in range(4):
+            face=[heel[k-1],heel[k],tip[k],tip[k-1]]
+            bays.toward(m,FLOOD,face,2*np.mean(face,0)-mid,g.uniform(.64,.96))
+        jag(m,FLOOD,tip,direction,g,.14,.74)
 
 
 def pendant(hand):

@@ -727,3 +727,7 @@ Inspected all 24 comparisons. The stacks pass at 95 and 95.17. Preserve that roo
 ### 01:16 UTC · archive checkpoint
 
 Verified 10,044 exterior and 8,208 interior points, 1,069 models, 94 far versions and 62 texture maps. All seven door pairs pass. Handover now has only five visual rows, including the island. Keep the verified interior when the new exterior joins it.
+
+### 01:20 UTC · returning the doorway to the shell
+
+The previous export 7cfc69c62 matched 1,225 hashes. Posted the pair on PR 26. The two new side cameras revealed a featureless wall. Turned the arch around the east corner and joined the stair hood to the east spring of the shell. Checked the arch collision from the front and both sides, raised the first three courses clear of the door and kept the shortest flags at the sides. The broken crown has projecting beds and the lower bank has worn grooves running over the same grade. Compared the surface normals, triangular area and all 177 grit placements. Retained the stacks untouched. Both routes, 24 goods groups and 112 stock tests passed. About 33 minutes since the last allowance reading, leaving about 7.1 points on the faster estimate.
