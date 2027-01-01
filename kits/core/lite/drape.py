@@ -10,6 +10,7 @@
     drape.hide(m, face, S_BEAST, 'scraped')                              # a skin with its neck and legs, its edge curling, over any face
     drape.fur(m, drape.lying(top, yaw, .95), F, size=(1.1, 1.2))         # a long-haired pelt (sheets/pelt.py) thrown over a bed; drape.lying is the face of any bed or bench
     drape.throw(m, drape.lying(top, yaw, .9), S, (1.2, 1.3), col=DYE, turn=.6)     # a cloth cast over a bed or a bench, askew, a corner hanging
+    drape.fur(m, drape.resting(drape.lying(top, yaw, .9), cushions), F)  # laid on what is really there: a Mesh of cushions, sacks, a heap
     drape.seam(m, line, out, FIBRE)                                      # two skins sewn edge to edge: a puckered lip and a stitch over it every finger
     drape.cushion(m, at, .5, .38, .16, S)
 
@@ -185,11 +186,12 @@ def hide(m, face, S, row='scraped', size=(1.5, 1.2), col=1., seed=0, curl=.06, l
     f = bool(np.cross(P[2, 1]-P[2, 0], P[3, 0]-P[2, 0]) @ N[2, 0] < 0); m.grid(S.mat, P, UV, C, True, back=f); m.grid(S.mat, P-N*.006, UV, C*.55, True, back=not f); E = np.array([P[-1], P[-1]-N[-1]*.006]); m.grid(S.mat, E, np.stack([UV[-1], UV[-1]+[0, .004]]), np.array([1.5, 1.2])[:, None, None]*C[-1][None]*.9, True, flip=bool(np.cross(E[0, 1]-E[0, 0], E[1, 0]-E[0, 0]) @ (P[-1, 0]-P[-2, 0]) < 0)); q = P[0, :-1]; q = q if np.cross(q[1]-q[0], q[2]-q[0]) @ N[0, 0] > 0 else q[::-1]; m.poly(S.mat, q, [(.5, float(S.v(row, .5)))]*len(q), C[0, 0])
 
 
-def lying(at, yaw=0., wide=.9, sides=(-1, 1), seed=0, puff=.020):
-    """The face of whatever lies on a bed: face(x, y), x along it and y across, flat on its top with what is under showing through, then over its edge and down. at: the middle of its top."""
+def lying(at, yaw=0., wide=.9, sides=(-1, 1), seed=0, puff=.020, crown=0.):
+    """The face of whatever lies on a bed: face(x, y), x along it and y across, flat on its top with what is under showing through, then over its edge and down. at: the middle of its top.
+    crown: how much lower its top is at its edges than in its middle, over cushions: laid flat and low instead, what is under comes through."""
     at = np.asarray(at, float); c, s = math.cos(yaw), math.sin(yaw); h = wide/2-.045; r = .05
     def face(x, y):
-        a, sg = abs(y), 1 if y > 0 else -1; e = a-h; z = puff*(1+math.sin(x*6.1+seed)*math.cos(y*5.3+seed*2))
+        a, sg = abs(y), 1 if y > 0 else -1; e = a-h; z = puff*(1+math.sin(x*6.1+seed)*math.cos(y*5.3+seed*2))-crown*min(1, a/h)**2.5
         if e > 0 and sg in sides: k = min(e/r, math.pi/2); y, z = sg*(h+r*math.sin(k)+.012*max(0, math.sin(x*14+seed))*min(1, e*4)), z-r*(1-math.cos(k))-max(0, e-r*math.pi/2)
         return at+np.array([x*c-y*s, x*s+y*c, z])
     return face
@@ -236,3 +238,18 @@ def throw(m, face, S, size=(1.2, 1.1), col=(.62, .36, .18), turn=.5, row='wool',
     _paint(m, P, S, row, tint[None], N[i, j], np.ones(P.shape[:2]))
     if fringe:
         for e, d, k in ((P[0], P[0]-P[1], tint[j]), (P[-1], P[-1]-P[-2], tint[j]), (P[:, 0], P[:, 0]-P[:, 1], tint[0]), (P[:, -1], P[:, -1]-P[:, -2], tint[-1])): _fray(m, e, d/np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9), S, k*.95, g, fringe)
+
+
+def resting(face, under, clear=.015, cell=.03, soft=1.2):
+    """The same face, lifted wherever something lies beneath it: a pelt or a throw over cushions, over sacks, over a saddle, lying on their real shape. under: a Mesh, or several, in the face's own
+    frame. A height chosen by eye lets a round cushion come through by a hand."""
+    from scipy import ndimage as ndi
+    T = np.concatenate([p[0] for m in (under if isinstance(under, (list, tuple)) else [under]) for v in m.parts.values() for p in v]); w = np.array([(i/8, j/8, 1-(i+j)/8) for i in range(9) for j in range(9-i)]); P = np.einsum('kj,tjd->tkd', w, T).reshape(-1, 3); lo = P[:, :2].min(0)-4*cell; n = np.ceil((P[:, :2].max(0)+4*cell-lo)/cell).astype(int)+1
+    H = np.full(n, -np.inf); i = ((P[:, :2]-lo)/cell).round().astype(int); np.maximum.at(H, (i[:, 0], i[:, 1]), P[:, 2]); low = P[:, 2].min(); F = ndi.grey_dilation(np.where(np.isfinite(H), H, low), size=3); F = np.maximum(ndi.gaussian_filter(F, soft), ndi.grey_dilation(np.where(np.isfinite(H), H, low), size=3))
+    def rest(x, y):
+        p = np.array(face(x, y), float); q = (p[:2]-lo)/cell; a = np.floor(q).astype(int)
+        if (a < 0).any() or (a+1 >= n).any(): return p
+        f = q-a; h = (F[a[0], a[1]]*(1-f[0])+F[a[0]+1, a[1]]*f[0])*(1-f[1])+(F[a[0], a[1]+1]*(1-f[0])+F[a[0]+1, a[1]+1]*f[0])*f[1]
+        if h > low+.02: p[2] = max(p[2], h+clear)
+        return p
+    return rest

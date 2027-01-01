@@ -117,3 +117,10 @@ def test_mud_lies_low_on_its_floor_and_faces_up():
     from lite import cover
     from sheets import mire
     m, _ = made(cover.mire, (1, 2, .1), 1.6, 1., mire.stock('m'), .4, 3); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); assert (N[:, 2] > 0).all() and .1 < T[..., 2].min() and T[..., 2].max() < .125 and len(T) == 162
+
+
+def test_a_pelt_over_cushions_lies_on_their_real_shape():
+    from scipy.interpolate import griddata
+    c = mesh.Mesh(); D.cushion(c, (-.4, 0, .12), 1.1, .9, .21, C, seed=2, n=20, hem=True); D.cushion(c, (.4, 0, .12), .7, .9, .24, C, seed=3, n=20, hem=True); a = tris(c).reshape(-1, 3); a = a[a[:, 2] > .2]
+    def through(face): m = mesh.Mesh(); D.fur(m, face, pelt.stock('p'), (1., 1.1), seed=2); b = tris(m).reshape(-1, 3); z = griddata(b[:, :2], b[:, 2], a[:, :2]); return np.nanmax(a[:, 2]-z)
+    flat = D.lying((0, 0, .2), 0., .9); assert through(flat) > .03 and through(D.resting(flat, c)) < .004
