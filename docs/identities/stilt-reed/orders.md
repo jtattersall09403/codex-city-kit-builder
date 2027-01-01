@@ -104,3 +104,14 @@ The owner, today, of the order to go over every view: "they don't need to redo o
 ## 1 January 2027, 17:40Z: bring the sub-branches together and push an export
 
 Your last export is of 30 December, so the owner's page shows none of today's work. Merge what stands on the house, stone, ship and bone branches into yours now, passed or not, check that it builds, and push an export. Then do so again whenever a scene passes, or at least every four hours. Nothing is read again for this.
+
+## 1 January 2027, 18:45Z: PAUSE. Wrap up now and stop. This comes before every other order here
+
+The owner, today: "cleanly pause all the kits work for now (wrap up all current work on it and get it pushed cleanly then stop it)".
+
+1. Start no new round, build or reading. Finish the one cure or reading in your hands if it takes under ten minutes; else take it out.
+2. Bring every sub-branch and worktree of yours into `kits/id-<lane>`. Leave a tree that builds, with its checks run. Nothing is left only on your machine.
+3. Keep every reading you have (`closeup.py keep`), so that `studies.json` and `close/` say the latest score of each scene and room. What was changed after its last reading is listed in the handover as unread.
+4. Send to main what others can use and is tested (`tools/shared.py send`). Push an export of the tree as it stands if your last one is older than your last build.
+5. Write `docs/identities/<lane>/handover.md` whole, for somebody who starts cold: each scene and room with its latest score; what is left, worst first, with the cure you would try and what has failed; the commands. Bring your register rows, `USE.md` and `spent.json` up to date.
+6. Push all of it, comment `Paused at <time>` with the commit and the export on your pull request, stop your helpers, and end. Be done within 40 minutes. Take no older order up again, and start again only on a newer order from the lead.
