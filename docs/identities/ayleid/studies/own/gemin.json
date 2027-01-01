@@ -18,22 +18,22 @@
   "under-the-slabs.jpg"
  ],
  "renders_sha": [
-  "d810fc4264cca42cf88eabfe5a549ebf61c6c39fc0452d78c4c0301c0ff4b936",
-  "aea8e6b873aa5b8e9b65ef790e1c02b6b7defde143e24bbf423a2259b13e850d",
-  "540726dc136d380c84245c9aa2150e81b81b3a29ceaccdda918b8fe4b438e160",
-  "57acd1a56d372f5ebab977ec98fcccb8d1707fb649111e7e283e12678a478a8f",
-  "0d6a712868c585389010dcfde4c5b328158d95dc873bab3055b2035ff015b7b8",
-  "8a41b34bb0686fa17f829a9aa18857929ae878d17a58ef175c40c4453449e485",
-  "f123f20abf1daf8044586ef6a236073f7b1b04be783983a3d135a953076e926a",
-  "64dd6c1ce1ccfd69beb142f5955a53f543671bc2ef72472655b6d9384c4893f3",
-  "74c0f4dd4c3938f46ded548da95d8d0d2bd2d9890eb897abd7a9b62b9d0882b5",
-  "a0d80c2136ffcd4979458a5e2e4cec0e53729a440aa3480d8704311ca50f629d",
-  "4b441b1d2f84ffdebae3e9f90b33605a5d01dea014bc88397d5543723a589ebc",
-  "c0ea5704905f0bdf79d0ced54b90d3de48b6a75aac1ede87cdc5c4930a389a76",
-  "862563b344f8b3a5a3d0448be5858105a5d4d082faeb80f54443771ca1990180",
-  "18650deec6408408bb6fd7312056139c204b79990aa5244acc3caf9c08afb28f",
-  "e0a060a44ec20e12d59fbc6554681c07afb2f562e267abdea97e00052965de76",
-  "e63d254c4ba1e3f1b79deaba555f2db44268986a848180d69fdac2905078f344"
+  "3dceff22fefbefa0b6b12b10dfca81229b2686616f6a9bbf36e327b6c7fb554e",
+  "2d7db3f5b4494c36af3c7d95e211d9e15cfd4e74bb85de8813d618991e2f8a74",
+  "678d10d26fad40d80bcc8b09604e252d009e040e4a698a98650a5f2c16b5d566",
+  "e924b2ae8eb6f47a3e42377edd852706f60e3582f49618d3c6c74538273c6b0f",
+  "25be43d76f3d95fbc21fe873eccb822f55faa1898bf5c7f6251a8960cf52d747",
+  "5fd5a67a22973ede7bdbddf50eb036a5ae3b7addf375abeae0341b667ef410a7",
+  "30ff08537601d84c221a14babaf134a0d54d826e6093fa6a60f7ff0ebc41d653",
+  "b0d574e8f694b4abd9437d069161c68aa0288d4aa0604fe7764c451cbf35e5cd",
+  "bcd5890648494e40ad524e0ce9639128ce60df69c6d72f64de26bc381429899f",
+  "fd2722635dfbf642724b037ea0e049b97434a15c146b26595407d4f400dc1fd2",
+  "a2d8a5114f19197333d9e1714677b9440d3b83503c6ba02e1a26d743aea0a324",
+  "c2908052e666b815a7aa730e29551fa5d6cff5f0c95fb5a6b1c2b064b9e1d4ab",
+  "50f79ef0cc723c264f7509863f8a76e6a585d9c1f0930b6508f081aa80fbc464",
+  "f38eae7bb5ef03466838aa4c2dd5f8a34e4a1ce741d2d2c9ef68ac68eaa43545",
+  "12af07337c7e601e89d629aca51607ac17a81dfe3529389164a7ec467b85a6e0",
+  "4aa5fadc01ec9b80f8bcdeb35c8364040503660e8e09bf2f3db6b795d650c6d4"
  ],
  "levels": [
   {
@@ -58,8 +58,8 @@
   },
   {
    "render": 5,
-   "score": 89,
-   "says": "The close edge breaks into thin spikes and the dangling growth has blunt contacts instead of fine tapering trails."
+   "score": 90,
+   "says": "Overlapping wafer edges and a fork buried in the shelf break the otherwise varied rock and root detail."
   },
   {
    "render": 6,
@@ -73,8 +73,8 @@
   },
   {
    "render": 8,
-   "score": 89,
-   "says": "A flat lid of leaves above the rocks loses the depth and interwoven growth of the study."
+   "score": 92,
+   "says": "The leafy clumps now drape at several depths, but the ochre curtain is flat and cuts into the block below."
   },
   {
    "render": 9,
@@ -135,14 +135,14 @@
   {
    "render": 1,
    "square": "A3",
-   "shows": "narrow dark slit",
+   "shows": "pocketed ribs above the gap",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "layered ledges and palm",
+   "shows": "overhanging layers and trailing roots",
    "wrong": [],
    "small": []
   },
@@ -163,14 +163,14 @@
   {
    "render": 1,
    "square": "B3",
-   "shows": "right jamb and opening",
+   "shows": "spiral hollows beside dark opening",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "fern shelves",
+   "shows": "fronds arcing over steps",
    "wrong": [],
    "small": []
   },
@@ -198,7 +198,7 @@
   {
    "render": 1,
    "square": "C4",
-   "shows": "rubble and fern",
+   "shows": "fallen sticks and stones beside ribs",
    "wrong": [],
    "small": []
   },
@@ -389,7 +389,7 @@
   {
    "render": 4,
    "square": "A3",
-   "shows": "rail and pool",
+   "shows": "rocky gutter by water",
    "wrong": [],
    "small": []
   },
@@ -417,9 +417,11 @@
   {
    "render": 4,
    "square": "B3",
-   "shows": "scalloped slab edge",
+   "shows": "worn tread curving to a leafy rim",
    "wrong": [],
-   "small": []
+   "small": [
+    "A small rectangular patch of leaves sits apart on the bevel."
+   ]
   },
   {
    "render": 4,
@@ -473,21 +475,21 @@
   {
    "render": 5,
    "square": "A3",
-   "shows": "palm over blocks",
+   "shows": "palm over pale shelf",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "runners over broken ledges",
+   "shows": "thin trails under ledges",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "trailing green strands",
+   "shows": "hanging tufts in recess",
    "wrong": [],
    "small": []
   },
@@ -501,46 +503,46 @@
   {
    "render": 5,
    "square": "B3",
-   "shows": "root among fronds",
+   "shows": "crooked root beside two tassels",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "forked trunk",
+   "shows": "forked wood under ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "shoots hanging at stone",
+   "shows": "single long root beside block",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "tuft and branch at floor",
+   "shows": "diagonal branch with side shoot",
    "wrong": [
-    "Several hanging runners end flush in the solid shelf like cut posts, with no turn or crack."
+    "Both the diagonal branch and its green side shoot disappear flush into solid rock without a fissure."
    ],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "tips at shelf top",
+   "shows": "low tassel and streaked stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "split shelf rim",
+   "shows": "split pale stone above fern",
    "wrong": [
-    "The shelf lip splinters into intersecting paper-thin triangular points."
+    "The pale lip breaks into overlapping paper-thin triangular blades above the frond."
    ],
    "small": []
   },
@@ -733,18 +735,16 @@
   {
    "render": 8,
    "square": "A3",
-   "shows": "leaf mat edge",
-   "wrong": [
-    "The projecting leaf cover forms a ruler-flat horizontal sheet, conspicuous edge-on above the rocks."
-   ],
+   "shows": "drooping leaves between ledges",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A4",
-   "shows": "low leafy canopy",
+   "shows": "ochre strips beneath overhang",
    "wrong": [
-    "The same flat leaf canopy extends across the square with a horizontal cut edge."
+    "The ochre growth under the upper ledge reads as one flat curtain sliced off against the lower block."
    ],
    "small": []
   },
@@ -765,14 +765,14 @@
   {
    "render": 8,
    "square": "B3",
-   "shows": "rock amid leaf cover",
+   "shows": "leaves spilling onto broken ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "block above greenery",
+   "shows": "notch in overhang above branches",
    "wrong": [],
    "small": []
   },
@@ -793,21 +793,21 @@
   {
    "render": 8,
    "square": "C3",
-   "shows": "stone and trailing leaf",
+   "shows": "boulder at foot of bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "nearby palm blades",
+   "shows": "close green frond tips",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A1",
-   "shows": "roots by jamb",
+   "shows": "long stem and pale shelf",
    "wrong": [],
    "small": []
   },
@@ -835,56 +835,58 @@
   {
    "render": 9,
    "square": "B1",
-   "shows": "palm and dangling growth",
+   "shows": "fronds crossing shadowed ribs",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B2",
-   "shows": "palm crown on ledge",
+   "shows": "fan behind white stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B3",
-   "shows": "arching fronds",
+   "shows": "branches behind bent fronds",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B4",
-   "shows": "dark undercuts",
+   "shows": "sloping pale rock tiers",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C1",
-   "shows": "tiered overhangs",
+   "shows": "leaf tips in dark crack",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C2",
-   "shows": "chipped projecting lip",
+   "shows": "jagged white shelf rim",
    "wrong": [],
-   "small": []
+   "small": [
+    "The underside has stretched white streaks along the folds."
+   ]
   },
   {
    "render": 9,
    "square": "C3",
-   "shows": "mixed low foliage",
+   "shows": "overlapping ferns and hanging leaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C4",
-   "shows": "foreground leaves",
+   "shows": "dark foreground foliage",
    "wrong": [],
    "small": []
   },
@@ -1061,7 +1063,7 @@
   {
    "render": 12,
    "square": "A1",
-   "shows": "mud and pebbles",
+   "shows": "bank grit below stone foot",
    "wrong": [],
    "small": []
   },
@@ -1210,7 +1212,7 @@
   {
    "render": 13,
    "square": "C2",
-   "shows": "three rails and steps",
+   "shows": "parallel ribs flanking stepping stones",
    "wrong": [],
    "small": []
   },
@@ -1266,14 +1268,14 @@
   {
    "render": 14,
    "square": "B2",
-   "shows": "undercut ledge and palm",
+   "shows": "roots dropping over notched course",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "B3",
-   "shows": "roots between tiers",
+   "shows": "forked limbs and stepped ledges",
    "wrong": [],
    "small": []
   },
@@ -1287,23 +1289,23 @@
   {
    "render": 14,
    "square": "C1",
-   "shows": "scrollwork and palm",
+   "shows": "round pit beside overhang",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "C2",
-   "shows": "runners down to shelf",
+   "shows": "stick meeting sloping rock",
    "wrong": [],
    "small": [
-    "The abruptly ending runners seen close in 5 are less clear here."
+    "The diagonal limb cuts into the shelf, clearer in root-hairs."
    ]
   },
   {
    "render": 14,
    "square": "C3",
-   "shows": "forked trunk and shelf",
+   "shows": "split lip under forked trunk",
    "wrong": [],
    "small": []
   },
@@ -1359,14 +1361,14 @@
   {
    "render": 15,
    "square": "B3",
-   "shows": "dark cleft and shelves",
+   "shows": "ribbed shoulder beside terraces",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "B4",
-   "shows": "rounded right bank",
+   "shows": "high rounded outer flank",
    "wrong": [],
    "small": []
   },
@@ -1394,7 +1396,7 @@
   {
    "render": 15,
    "square": "C4",
-   "shows": "ferns at path foot",
+   "shows": "low vegetation beside crossing",
    "wrong": [],
    "small": []
   },
@@ -1485,5 +1487,5 @@
    ]
   }
  ],
- "enough": "Approach, reverse and inside views cover both jambs and crossing. Low and side views inspect each bank, roots, rails, tread and debris. The platform and rack are seen from both sides and close above."
+ "enough": "The approach and exit show both banks and passage. Low and oblique views expose the ribs, waterline, treads, ledge undersides and roots. Close views cover the rack, rest, debris and raised courses."
 }

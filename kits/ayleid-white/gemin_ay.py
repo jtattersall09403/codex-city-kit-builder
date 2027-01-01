@@ -57,11 +57,11 @@ def _spill(m,g,base,out,size,drop,low=False):
             # A broad mat bridging this seam would hang flat across the slot.
             corner=root-.05*out+.038*k*up
             for j in (-1,1):
-                centre=corner+.41*w*j*side
-                cross=.46*w*side+.022*j*up
+                centre=corner+.41*w*j*side+.012*j*up
+                cross=.18*w*side+.008*j*up
                 cliff.card(cover,centre-cross,centre+cross,
-                           (.073+.026*k)*out-fall*(1+.28*j)*up-.037*j*side,
-                           "weed2" if j==k else "moss",bow=.021,col=.54,N=out)
+                           (.056+.014*k)*out-fall*(.43+.19*j)*up-.018*j*side,
+                           "moss",bow=.009,col=.54,N=out)
         else:
             cliff.card(cover,root-w*side-.06*out,root+w*side-.06*out,
                        .105*out-fall*up,"moss",bow=.054,col=.63,N=out)
@@ -76,7 +76,8 @@ def _spill(m,g,base,out,size,drop,low=False):
         seq=np.array([0.,.125,.32,.55,.78,1.])[:,None]
         root0=crown+x*side
         path=root0+out*(.066*np.sin(seq*2.37)+.014*np.sin(seq*6.1))
-        path+=side*(drift*seq+.037*np.sin(9*seq+phase+i)*seq)
+        sway=.011*np.sin(5*seq+phase+i) if low else .037*np.sin(9*seq+phase+i)
+        path+=side*(drift*seq+sway*seq)
         path-=up*(length*seq)
         path[0]-=.033*out
         angle=phase+i+seq*3.33
@@ -648,6 +649,10 @@ def hanging(p,seed,high):
         phase=g.uniform(.1,6.)
         size=g.uniform(.019,.079)
         drop=g.uniform(.29,1.75)*min(1.65,high)
+        if seed==1:
+            # The sloping lower ledge crosses beneath this bed. The longest
+            # roots end in the gap, with a little room for their side shoots.
+            drop=min(drop,max(.076,start[2]+.55))
         t=np.linspace(0,1,17)
         over=.24-.48*np.exp(-t*19)+.068*np.sin(t*11+phase)
         drift=.157*np.sin(t*7+phase)+t*g.uniform(-.42,.42)
@@ -658,7 +663,10 @@ def hanging(p,seed,high):
             u=np.linspace(0,1,9)
             lean=g.uniform(-.29,.29)
             path=line[k]+np.outer(u*lean+.048*np.sin(9*u),side)+np.outer(.046*np.sin(u*7),out)
-            path-=np.outer(u*g.uniform(.13,.62),up)
+            fall=g.uniform(.13,.62)
+            if seed==1:
+                fall=min(fall,max(.043,line[k,2]+.645))
+            path-=np.outer(u*fall,up)
             roots._root(cover,path,(1.-u*.9)*min(.018,size*.49),4,k,.86)
             if k%3==0:
                 roots._ivy(m,g,path[2],out,g.uniform(.06,.159),g.uniform(.18,.43))
@@ -677,7 +685,9 @@ def shale(p,seed,high):
     m=Mesh()
     cover=bays.m_cover(m)
     g=bays.rng(f"fractured shingle {seed}")
-    for i in (12,14):
+    # Leave the nearly horizontal crown of the low shelf intact. Keep
+    # the splitting at its lower edge where the water cuts beneath it.
+    for i in ((12,) if seed==15 else (12,14)):
         for j in range(5,14):
             a,b=p[i,j:j+2]
             out=roots.direction((j+.5)*math.tau/36)
@@ -685,10 +695,6 @@ def shale(p,seed,high):
             # Follow the slope of this particular triangle, including beds
             # dipping out over the water. Deep heels key back into the bank.
             s=np.linspace(-.13,1.23,8)[:,None]
-            if seed==15 and i==14:
-                # Move the top scales out onto the shoulder. The scarp is
-                # almost horizontal here, so a thin edge would slice the top.
-                a,b=p[13,j:j+2]
             hinge=a+(b-a)*s
             split=g.uniform(-.12,.06,s.shape)
             reach=g.uniform(.13,.36)*np.sin(np.linspace(.16,2.97,len(s)))[:,None]**.45

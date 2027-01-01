@@ -86,16 +86,16 @@ Refresh the register, proof counts, page pictures and [seen.json](../../../citie
 
 ## Separate inspections after 11:30 UTC
 
-The nine earlier passes in the table are study comparisons only. The separate check below counts views at 95 or better with no faults. Remaining spaces await inspection. Recheck changed squares after each repair with DRESSED previews. The game supplies the appearance of loose items. Their size, reach and position count here. Both checks must pass in each space.
+The table above records nine successful study comparisons. Each space must also pass this separate check, which counts views at 95 or better with no faults. Remaining spaces await inspection. Recheck changed squares after each repair with DRESSED previews. The game supplies the appearance of loose items. Their size, reach and position count here. Both checks must pass in each space.
 
 | Space | Clear views | Lowest score | Revisit |
 | --- | ---: | ---: | --- |
 | [KeystoneHall](studies/own/KeystoneHall.json) | 7 / 13 | 68 | down the stair, in the guard hall, at the tomb, at the last stone, at the vise, the split yoke |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 20 / 22 | 90 | over the scales, the rising ribs |
-| [gemin](studies/own/gemin.json) | 14 / 16 | 89 | root hairs, the crust |
+| [gemin](studies/own/gemin.json) | 14 / 16 | 90 | root hairs, the crust |
 | [sculptor](studies/own/sculptor.json) | 13 / 19 | 84 | beneath the arch, eye of the ward, into the well, the pillar heads, under the petals, untwisted end |
-| [theatre](studies/own/theatre.json) | 5 / 13 | 85 | from the fens, from behind, along the seats, at the crown, at the bronze, inside the throat, under the roots, at the pier foot |
+| [theatre](studies/own/theatre.json) | 11 / 13 | 95 | along the seats, behind the quill |
 
 ## Refreshing the owner's page
 
