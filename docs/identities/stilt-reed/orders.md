@@ -91,3 +91,12 @@ This order comes before every older one that says to wrap up or hand over. Merge
 ## 1 January 2027, 14:20Z: two surfaces that are yours to cure for everybody
 
 The surfaces session has ended with every shared surface ahead of what we had, and four still weak against the studies. Two are at the heart of your kit, so you make them: nets that do not sag, and timber at the water line, bare where the studies have moss, weed and shell. As the surfaces session worked (its `worklog.md`, which also says what it tried and dropped): a call in `kits/core/lite`, read blind beside the old one and the study, sent to main with its line in `docs/identities/surfaces/take.md` once it ranks first. Fit it in where your own scenes need it; your order of work stays as it is.
+
+## 1 January 2027, 17:25Z: what has passed is not done again
+
+The owner, today, of the order to go over every view: "they don't need to redo ones that have already passed".
+
+- A scene or room that has already reached 95 against its study is done. Do not go over its pictures again, and do not score its other views. Write `"passed": "<the date it passed>"` in its row of `studies.json`; once you have merged main, `tools/studied.py check` then asks nothing more of it.
+- If you are in the middle of such a pass, stop it and go to what has not passed yet.
+- Look again only at what you change. What has not passed is still gone over square by square, as `docs/studies.md` says.
+- Your list in `docs/identities/layout/` still stands: stairs, headroom and loose fittings are cured wherever they are. Look only at the spot you cured.
