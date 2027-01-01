@@ -654,24 +654,6 @@
    ]
   },
   {
-   "id": "t-row-1",
-   "piece": "painted urn",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:T",
-    "along": 0.16
-   },
-   "why": "set down with its painted side out",
-   "pose": [
-    -10.654,
-    16.433,
-    1.4,
-    3.1416
-   ],
-   "form": "ArgonianLakeHouse.esl:000004"
-  },
-  {
    "id": "t-row-2",
    "piece": "woven urn",
    "role": "store",

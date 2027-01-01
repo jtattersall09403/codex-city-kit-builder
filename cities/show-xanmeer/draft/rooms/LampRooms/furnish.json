@@ -166,9 +166,9 @@
    },
    "why": "the crew's lamp",
    "pose": [
-    3.537,
+    3.536,
     0.607,
-    -1.677,
+    -1.583,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
@@ -185,8 +185,8 @@
    },
    "why": "which boats have paid",
    "pose": [
-    2.048,
-    0.215,
+    2.126,
+    0.056,
     -2.589,
     3.1416
    ],
@@ -295,7 +295,7 @@
    "why": "nets, for the look of it",
    "pose": [
     1.172,
-    0.309,
+    0.13,
     -2.515,
     3.1416
    ],
@@ -626,6 +626,25 @@
     "Skyrim.esm:03C9FE",
     "Skyrim.esm:098620"
    ]
+  },
+  {
+   "id": "ropes-s2",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.22,
+    "height": 1.9
+   },
+   "why": "for lowering jars",
+   "pose": [
+    5.411,
+    0.102,
+    -2.251,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
   }
  ],
  "left_free": [
@@ -703,10 +722,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {
-  "ARGXanHungToolsC600": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungTools7747": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungTools5AF4": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
- },
+ "fixed": {},
  "narrow": []
 }

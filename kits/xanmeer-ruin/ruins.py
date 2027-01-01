@@ -52,7 +52,7 @@ def grit(w=3., d=2., n=70, seed=1):
     """What the fall of great stones leaves on a floor: chips from a thumb's to a fist's size, thick near the middle, a few larger, their edges blunt with age. No solid: a foot does not feel it."""
     m = Mesh(); R = random.Random(f'grit{w}{d}{n}{seed}')
     for i in range(n):
-        r = R.random()**.75; a = R.uniform(0, 6.283); s = .03+.12*R.random()**3; x, y = r*w/2*math.cos(a), r*d/2*math.sin(a); M_ = SLAB if R.random() < .7 else 'XanRock'; t = R.uniform(.55, 1.02)
+        r = R.random()**.75; a = R.uniform(0, 6.283); s = .03+.12*R.random()**3; x, y = r*w/2*math.cos(a), r*d/2*math.sin(a); M_ = SLAB; t = R.uniform(.82, 1.08)
         if s > .06: broken(m, (x, y, -.12*s), (s*R.uniform(1., 1.8), s*R.uniform(.7, 1.1), s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.2, .2), R.uniform(-.2, .2)), R, M_, t, snaps=1)
         else: block(m, (x, y, -.12*s), (s*R.uniform(1., 1.8), s*R.uniform(.7, 1.1), s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.2, .2), R.uniform(-.2, .2)), s*.2, 'd', M_, t, R, .45)
     return m
@@ -115,7 +115,7 @@ def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10
     m = Mesh(); R = random.Random(f'roots{h}{wide}{trunk}{seed}'); S = look.BARK; F = grown.wall((0, -.05 if trunk else 0, 0), (1, 0, 0), (0, -1, 0)); col = (1., .97, .90)
     if trunk:
         grown.spread(m, (0, .7, h), S, r=.20*thick, n=10, long=.95, ground=lambda x, y: h, trunk=.17, seed=seed, col=col, moss=.2); n = max(4, round(wide/.85))
-        for i in range(n): x = wide*((i+.5)/n-.5)+R.uniform(-.12, .12); near = 1-abs(x)/(wide/2)*.6; grown.grip(m, F, (x, h-.02), S, r=(.095+.085*near)*thick, long=h*R.uniform(.95, 1.25), way=(.5*x/wide, -1), pull=(.15*x/wide, -1), seed=seed*17+i, forks=3, wander=.24, grip=.55, col=col, moss=.25, bounds=(-wide/2-.3, wide/2+.3, -.05, h+.1), head=.55+.25*near)
+        for i in range(n): x = wide*((i+.5)/n-.5)+R.uniform(-.12, .12); near = 1-abs(x)/(wide/2)*.6; grown.grip(m, F, (x, h-.02), S, r=(.13+.11*near)*thick, long=h*R.uniform(.95, 1.25), way=(.5*x/wide, -1), pull=(.15*x/wide, -1), seed=seed*17+i, forks=5, wander=.30, grip=.50, col=col, moss=.25, bounds=(-wide/2-.3, wide/2+.3, -.05, h+.1), head=.55+.25*near)
         m.solid((0, .7, h+1.), (.7, .7, 2.1))
     else:
         for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick, long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.30, grip=.12, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=over, near=near, hair=near)

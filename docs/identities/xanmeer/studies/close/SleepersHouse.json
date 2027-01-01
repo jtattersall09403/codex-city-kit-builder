@@ -6,12 +6,12 @@
   "stair-street-13.jpg"
  ],
  "renders_sha": [
-  "128d449a8c4f8a7c02e7ee78a6bc5aaacba44b5efe2ee27110324cd77bd96237",
-  "cc91b5334bfffc5428689b13dbb54755400ba60ce6d590752cde3ce632698ddb"
+  "ca8768f9dd84bebdcbdc1274a37d9be03413b672536432f7d1703c0155f95950",
+  "244859e99d29e1a74da576b4adf6a8a42522d14916b88639ad5def1d8751b02e"
  ],
  "whole": {
-  "says": "Walls, frieze, ceiling, plinths and floor are the study's equal; shelves hold less, the corner by the window has no shutter, chest or leaning tools, and less lies about.",
-  "score": 93
+  "says": "Walls, frieze, ceiling, plinths and floor are the study's equal; shelf goods are smaller and sparser, and the window corner has no shutter, chest or tools",
+  "score": 94
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     2.6
    ],
    "render": 1,
-   "there": "frieze, cornice, beam end, ashlar",
-   "says": "neither is richer: relief, course and stone match",
-   "score": 99
+   "there": "Serpent frieze, cornice, ashlar, ceiling rod",
+   "says": "Level: the same relief, courses and wear",
+   "score": 100
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.2
    ],
    "render": 1,
-   "there": "hanging lantern before frieze and beam",
-   "says": "neither is richer: same form and depth",
-   "score": 98
+   "there": "Hung lantern before frieze and beam",
+   "says": "Level; lantern is the game's own",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.2
    ],
    "render": 1,
-   "there": "ceiling boards, beam, frieze, hung stand-ins",
-   "says": "neither is richer in what is built: boards, beam and frieze match",
+   "there": "Slatted ceiling, beam, frieze, hung stand-ins",
+   "says": "Level ceiling and frieze; hung food not counted",
    "score": 98
   },
   {
@@ -66,8 +66,8 @@
     3.2
    ],
    "render": 1,
-   "there": "ceiling, frieze round the corner, side wall",
-   "says": "neither is richer: same depth and wear",
+   "there": "Ceiling boards, frieze turning the corner, side wall",
+   "says": "Level in form and surface",
    "score": 98
   },
   {
@@ -80,8 +80,8 @@
     6
    ],
    "render": 1,
-   "there": "rail with three hung cloths on ashlar",
-   "says": "ours is as full or fuller: rail, cloths and wall",
+   "there": "Peg rail with three draped cloths on big ashlar",
+   "says": "As rich as the study's rail with cloak and rope; cloth is stand-in",
    "score": 98
   },
   {
@@ -94,8 +94,8 @@
     7
    ],
    "render": 1,
-   "there": "lintelled niche with candle, rail of rope and tools, bed on plinth",
-   "says": "neither is richer in niche, frame and wall",
+   "there": "Lintelled lamp niche, rope and tool rail, bed on a plinth",
+   "says": "Level niche, plinth and wall; bedding not counted",
    "score": 98
   },
   {
@@ -108,9 +108,9 @@
     7.1
    ],
    "render": 1,
-   "there": "niches, bed, jar, three shelves of goods, barrel, hearth",
-   "says": "study is fuller: shelves close set with pots, basket and jar by the barrel; ours gappy",
-   "score": 92
+   "there": "Shelves of small pots and fruit, woven basket, jar, barrel, niches, bed, hearth",
+   "says": "Study is fuller: shelves close set with larger pots, baskets and a second jar by the barrel; ours small and gappy",
+   "score": 94
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.2
    ],
    "render": 1,
-   "there": "woven hanging, window surrounds with a cloth, crate of fruit",
-   "says": "study is richer: a framed timber shutter, chest, basket and leaning tools in the corner; ours has a cloth and a crate",
-   "score": 90
+   "there": "Window wall with a cloth over the opening, woven hanging, fruit crate",
+   "says": "Study richer: a framed timber shutter, chest, basket and leaning tools; ours a flat cloth and one crate",
+   "score": 89
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.8
    ],
    "render": 1,
-   "there": "bed frame on a plinth with tile band, flagstones",
-   "says": "plinth and frame level; study has a fringed rush mat before it, ours bare floor",
-   "score": 95
+   "there": "Bed on a log frame over a banded plinth",
+   "says": "Plinth and frame level; no rush mat at its foot, so a little barer",
+   "score": 96
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.3
    ],
    "render": 1,
-   "there": "plinth end, reed mat, flagstones",
-   "says": "plinth and flags level; study mats fringed and soft-edged, ours one ruled slab",
-   "score": 95
+   "there": "Plinth with inlay band, long fringed mat, broken mossy flags",
+   "says": "Level: floor and plinth as deep and worn",
+   "score": 99
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.3
    ],
    "render": 1,
-   "there": "stool, hearth kerb, table legs, flagstones",
-   "says": "neither is richer: kerb and broken flags match",
-   "score": 98
+   "there": "Flagstones, hearth kerb, table legs",
+   "says": "Floor and kerb level; ours has no stool in this spot, it stands behind the table",
+   "score": 97
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "slat table with food, wall kerb, flagstones",
-   "says": "neither is richer in floor and wall foot",
-   "score": 98
+   "there": "Slat table with turned legs and rails, goods on top",
+   "says": "Level table; goods are the game's own",
+   "score": 99
   }
  ],
- "whole_sha": "8a73a98a4040bf2eaa4c2c9966fb43354b52d4cc3eabf31453605b2d9bd3bd7a"
+ "whole_sha": "535cbd6ccf2dabbd4288a1e0b21b36ac8b3120324ba0c755f8864098a34ec240"
 }

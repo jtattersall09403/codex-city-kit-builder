@@ -111,7 +111,7 @@
    "pose": [
     4.572,
     3.511,
-    2.071,
+    2.113,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
@@ -522,6 +522,44 @@
     "Skyrim.esm:074A19",
     "Skyrim.esm:064B41"
    ]
+  },
+  {
+   "id": "board-w",
+   "piece": "mason's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.24,
+    "height": 1.9
+   },
+   "why": "picks that want a new haft",
+   "pose": [
+    6.607,
+    0.249,
+    1.592,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70EF"
+  },
+  {
+   "id": "ropes-n2",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.28,
+    "height": 1.9
+   },
+   "why": "for the crane",
+   "pose": [
+    2.922,
+    5.597,
+    1.699,
+    6.1937
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
   }
  ],
  "left_free": [
@@ -551,12 +589,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {
-  "ARGXanHungToolsD25F": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungTools27C6": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungTools586B": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungToolsC005": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungToolsC309": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
- },
+ "fixed": {},
  "narrow": []
 }

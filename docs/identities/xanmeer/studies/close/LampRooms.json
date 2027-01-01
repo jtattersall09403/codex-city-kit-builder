@@ -6,110 +6,110 @@
   "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "6942a42f125579f0bdd9f2c980b78eb3b56038b551d3da39c69c4a7a1cffff07",
-  "7fa443249197e9817ea8a790b8797ba3df84a9b3c24d92448942224ddd98d404"
+  "3ad5d7cbf9711f3d1b98b2294a0d8ba3a5ffda5c864a62cbadbc1cf5d09dabca",
+  "97ed0558bb87c7548de263ec36a946de082bb77fa84d168c7b8dcc07853e8e88"
  ],
  "whole": {
-  "says": "stonework and frieze are the study's equal; the room is much emptier and less lived in, and the shaft mouth has junk pieces",
-  "score": 83
+  "says": "architecture, frieze and beams equal or richer; study is more layered with goods, soft things and small finds, and its floor has deeper relief; ours shows faceted fruit and a thin pale niche panel",
+  "score": 90
  },
  "squares": [
   {
    "square": "A1",
    "shows": "hanging lantern on a hook, painted glyph frieze with moulding, ashlar blocks",
    "ours": [
-    2.6,
-    1.4,
-    5,
-    3.8
+    6,
+    1,
+    8.2,
+    3.6
    ],
-   "render": 1,
-   "there": "frieze, ashlar, hanging lantern (stand-in), beam",
-   "says": "stone and frieze as deep and coloured, ceiling jointed; lantern not counted",
-   "score": 96
+   "render": 2,
+   "there": "hanging lantern, stepped frieze, beams, ashlar",
+   "says": "frieze is a faded flat stepped band, less crisp and coloured than the moulded glyph band; beams and ashlar as good",
+   "score": 93
   },
   {
    "square": "A2",
    "shows": "dark ceiling slab, glyph frieze, niche lintel, timber hoist beam and rope",
    "ours": [
-    3.3,
-    1.4,
-    6.4,
+    3,
+    0.6,
+    6,
     3.6
    ],
    "render": 1,
-   "there": "frieze, niche lintel, ceiling, netted load",
-   "says": "frieze equal; ours has a carved lintel band as well",
-   "score": 95
+   "there": "ceiling slabs, glyph frieze, beam, rope net",
+   "says": "ours richer in form and depth",
+   "score": 98
   },
   {
    "square": "A3",
    "shows": "hoist pulley with lashing and rope, shaft opening, frieze, wall",
    "ours": [
-    3.2,
+    3.5,
     0,
     6.8,
     2.8
    ],
    "render": 1,
-   "there": "netted load under a lashed timber beam; no pulley wheel or fall rope",
-   "says": "net is rich but there is no pulley or rope; the load is crude chunks; study hoist reads as a working one",
-   "score": 84
+   "there": "hoist beam, lashing, roped net, frieze",
+   "says": "ours fuller and deeper than pulley and flat ceiling; net load is angular",
+   "score": 96
   },
   {
    "square": "A4",
    "shows": "glyph frieze large with colour, ceiling, big wall blocks",
    "ours": [
     7.1,
-    0.4,
+    0.2,
     10,
     3.4
    ],
    "render": 1,
-   "there": "glyph frieze, big wall blocks, jointed ceiling",
-   "says": "equal or richer in stone, moss and ceiling joints",
+   "there": "glyph frieze, ceiling slabs, big ashlar",
+   "says": "level: same relief, colour and wear",
    "score": 100
   },
   {
    "square": "B1",
    "shows": "laid table with bottles and dishes, stool, net, barrel, crate of straw, pinned papers",
    "ours": [
-    2.8,
+    2,
     4,
-    5,
+    4.8,
     6.8
    ],
    "render": 1,
-   "there": "table with a few wares, stool, barrel, mat, carved niche",
-   "says": "study is much fuller: rows of wares, net heap, straw crate, pinned papers; ours leaves wall and floor bare",
-   "score": 80
+   "there": "table with few wares, barrels, stool, ashlar, mat",
+   "says": "study table is crowded, with net and straw crate and pinned layers; ours is sparse",
+   "score": 85
   },
   {
    "square": "B2",
    "shows": "niche of statuettes and cups, maps, blades and cloak, lantern on crate, casks on rack, basket, hammock, mats",
    "ours": [
     3,
-    3,
+    2.9,
     6,
-    6.2
+    6.1
    ],
    "render": 1,
-   "there": "carved niche panel, map board, coil and peg rail, two barrels, table",
-   "says": "carving good, but far less lived in: no cask rack, crate, basket, mats, hung blades or cloak",
-   "score": 76
+   "there": "framed niche with carved panel, gourd line, tool board, table, barrels",
+   "says": "niche is filled by a pale shallow panel that reads as a print; less layered depth than niche, shelves and casks",
+   "score": 83
   },
   {
    "square": "B3",
    "shows": "cargo net on rope full of goods, bench with cloth, tied bundles, rolled matting, fire bowl",
    "ours": [
     5.6,
-    4.9,
-    8.6,
-    8
+    5,
+    9,
+    8.2
    ],
    "render": 1,
-   "there": "bales and sacks piled on the bench end, fire bowl",
-   "says": "as full in goods; sack necks are flat fans, no bench cloth or hanging net",
+   "there": "stone bench with bales and sacks beside the fire bowl",
+   "says": "nearly as full; bench stones good, but no cloth draped and less variety of layers",
    "score": 92
   },
   {
@@ -119,12 +119,12 @@
     7.4,
     4.2,
     10,
-    9.2
+    9.8
    ],
    "render": 1,
-   "there": "fire bowl on carved pedestal running into the bench end, ashlar",
-   "says": "wall equal; bowl, slab and bench end jam into one another, study bowl stands clean",
-   "score": 86
+   "there": "fire bowl on carved pedestal, ashlar",
+   "says": "ours pedestal richer, wall level",
+   "score": 98
   },
   {
    "square": "C1",
@@ -136,52 +136,52 @@
     10
    ],
    "render": 1,
-   "there": "floor flags meeting the side wall, bare",
-   "says": "flags equal; study corner holds bale, rope coil and crate, ours is empty",
-   "score": 85
+   "there": "flagstones, wall, crates and bales",
+   "says": "floor joints and stone relief a little flatter; goods not counted",
+   "score": 93
   },
   {
    "square": "C2",
    "shows": "shaft curb and worn flagstones",
    "ours": [
-    1.6,
+    2.6,
     6.4,
-    4.6,
+    5,
     10
    ],
    "render": 1,
-   "there": "curb, flags, mat, odd pieces at the shaft mouth",
-   "says": "curb and flags good; loose panel, bar and stick at the mouth read as broken, lining is a smooth sheet",
-   "score": 82
+   "there": "kerb of floor opening, flagstones, mat",
+   "says": "ours kerb and shaft walls richer, with moss and coursing",
+   "score": 96
   },
   {
    "square": "C3",
    "shows": "shaft curb, flagstones with moss in the joints, wet shine",
    "ours": [
-    5.4,
+    5.2,
     6.4,
-    8.2,
+    8,
     10
    ],
    "render": 1,
-   "there": "curb, flags with moss, sacks, smooth shaft side",
-   "says": "curb equal; flags a little flatter and shaft side blank",
-   "score": 93
+   "there": "kerb and flagstones with sacks",
+   "says": "flags are flatter, with less broken relief and wear than the study",
+   "score": 91
   },
   {
    "square": "C4",
    "shows": "bed with woven cover and bolster, cask, chair back, flagstones",
    "ours": [
-    6.6,
+    6.4,
     7.4,
-    8.6,
+    8.8,
     10
    ],
    "render": 1,
-   "there": "floor flags by the pedestal, sack ends",
-   "says": "flags equal; study has bed and cask there, ours no sleeping place",
-   "score": 86
+   "there": "flagstones and pedestal foot",
+   "says": "floor is flatter and more even, moss painted on; study cracks are deeper",
+   "score": 90
   }
  ],
- "whole_sha": "fbcbcd2d29463243a93d3f7abd052b231cc228650af3935fa54ea24df7d2a33d"
+ "whole_sha": "f9580995a278992ae657f090a499b3c16fddd34ee3a1d53b2c5412c8650f22b2"
 }

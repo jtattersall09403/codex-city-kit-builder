@@ -161,7 +161,7 @@
    },
    "why": "water from the first fall of the year",
    "pose": [
-    7.072,
+    6.974,
     4.193,
     0.0,
     0.0
@@ -199,9 +199,9 @@
    },
    "why": "the lamp by the beds",
    "pose": [
-    2.495,
+    2.494,
     2.577,
-    2.123,
+    2.302,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
@@ -280,24 +280,6 @@
     3.1416
    ],
    "form": "King of the Murkmire.esp:08EADC"
-  },
-  {
-   "id": "wood",
-   "piece": "short firewood",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.985
-   },
-   "why": "split small, for old hands",
-   "pose": [
-    8.451,
-    4.356,
-    0.0,
-    0.0
-   ],
-   "form": "ware:SplitLogsShort"
   },
   {
    "id": "table-goods",
@@ -392,24 +374,6 @@
     4.7124
    ],
    "form": "ArgonianLakeHouse.esl:000045"
-  },
-  {
-   "id": "jar",
-   "piece": "murk jar",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.7
-   },
-   "why": "black oil for the lamps",
-   "pose": [
-    7.868,
-    4.414,
-    0.0,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:0A3261"
   },
   {
    "id": "fern",
@@ -683,6 +647,66 @@
     "Dwarfsphere.esp:501865",
     "Journey to Baan Malur.esp:0D0B68"
    ]
+  },
+  {
+   "id": "dry-0",
+   "piece": "seed-head bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.3,
+     0.86
+    ]
+   },
+   "why": "she dries it for her medicines",
+   "pose": [
+    3.401,
+    4.03,
+    2.862,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CB"
+  },
+  {
+   "id": "dry-1",
+   "piece": "seed-head bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.62,
+     0.88
+    ]
+   },
+   "why": "she dries it for her medicines",
+   "pose": [
+    7.028,
+    4.124,
+    2.851,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CB"
+  },
+  {
+   "id": "dry-2",
+   "piece": "seed-head bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.8,
+     0.88
+    ]
+   },
+   "why": "she dries it for her medicines",
+   "pose": [
+    9.069,
+    4.124,
+    2.857,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CB"
   }
  ],
  "left_free": [

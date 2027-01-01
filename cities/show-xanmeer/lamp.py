@@ -50,7 +50,7 @@ def outdoors():
     for x, y, n, r_, h_, k in ((-19, 6, 3, 3.1, 3.4, 1), (17, 14, 4, 2.7, 3.3, 2), (21, -10, 2, 3.3, 3.9, 3), (-16, -15, 3, 2.5, 2.7, 4)):          # the drowned town's towers
         g = float(land(np.array(float(x)), np.array(float(y))))-.6
         for i in range(n): P.put(ruins.drum, (x, y, g+i*h_), k*.7, r=r_-.22*i, h=h_, taper=.12, band='fret' if i == n-1 else None, cope=i == n-1, n=20, seed=k)
-        HEAPS.append((x+.5, y-.3, r_*1.2, r_, 6, .8, k)); P.put(outside.wall_creeper, (x-1.3, y-r_-.0, g+(n-1)*h_), 0., L=2.6, h=round(h_, 3), seed=k, full=.5)
+        HEAPS.append((x+.5, y-.3, r_*1.2, r_, 6, .8, k)); P.put(outside.wall_creeper, (x-.7, y-r_+.30, g+(n-1)*h_), 0., L=1.4, h=round(h_, 3), seed=k, full=.5)
     P.put(boat, (4*U+.2, y0+2.6, .02), 1.45, dry=True); P.put(boat, (-2.7*U, y0-.9, .02), .35, dry=True)
     for x, y, a, s in ((-.42*U, NECK-L*.97, 0., 1), (.05*U, NECK-L*.985, 0., 2)): P.put(ruins.curtain, (x, y, F+.30*L), a, L=.8, drop=.5, y=0., seed=s)
     for g in (-1, 1):
@@ -116,16 +116,18 @@ def rooms():
     P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(relics.jaw_bar, (1.9, 0, 0), math.pi); P.heap(4.75, 3.4, 2.3, 2.6, 16, .78, 2, below=z3+1.5, way=((3.3, W/2+.12),)); P.put(ruins.grit, (4.5, 3.5, z3), .2, w=3.4, d=3.0, n=90, seed=6); P.put(fittings.reed_mat, (3.1, 5.9, z3+.004), .1, w=2.2, d=1.2, seed=18); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
     for x, y, h, q in ((.7, W-.7, 1.6, 1), (1.75, W-.62, 1.45, 2), (.62, W-1.75, 1.5, 3), (2.75, W-.6, 1.6, 4)): P.put(oil, (x+3.6*0, y, z3), q, h=h, seed=q)
     P.put(fittings.firebowl, (1.95, 5.3, z2), 0., h=.9); P.put(fittings.firebowl, (4.6, 6.6, z3), 0., h=.9)
-    P.put(fittings.reed_mat, (4.0, 1.72, z2+.004), .04, w=2.3, d=1.1, seed=8); P.put(fittings.stock, (1.62, 2.45, z2), math.pi/2, kind='bales', n=3, seed=1); P.put(fittings.stock, (1.74, 4.05, z2), 0., kind='sacks', n=3, seed=2); P.put(fittings.stock, (1.85, .42, z2), math.pi, kind='casks', n=2, seed=3); P.put(fittings.hung_tools, (1.95, 0, z2+1.95), math.pi, L=1.3, what=('rope', 'maul', 'rope', 'hammer', 'rope'), seed=6)
+    P.put(fittings.reed_mat, (4.0, 1.72, z2+.004), .04, w=2.3, d=1.1, seed=8); P.put(fittings.stock, (1.62, 2.45, z2), math.pi/2, kind='bales', n=3, seed=1); P.put(fittings.stock, (1.74, 4.05, z2), 0., kind='sacks', n=3, seed=2); P.put(fittings.stock, (1.85, .42, z2), math.pi, kind='casks', n=2, seed=3); 
     P.put(fittings.stock, (6.95, 3.35, z3), -math.pi/2, kind='bales', n=3, seed=5); P.put(fittings.stock, (2.9, .42, z3), math.pi, kind='crates', n=2, seed=6)
     P.put(fittings.garments, (5.1, W, z2+1.95), 0., L=1.0, what=(('dun', .9), ('red', .7)), seed=2); P.put(fittings.garments, (2.9, W, z2+2.0), 0., L=1.2, what=(('jade', .8), ('dun', .95)), seed=3)
-    P.hook(3.536, .607, -.60); P.hook(5.026, 5.115, -4.74)
+    P.hook(3.536, .607, -.795); P.hook(5.026, 5.115, -4.765)
     from street import niche_panel
-    P.put(niche_panel, (W/2, -.49, z2+1.06), math.pi, which='serpent', w=.44, h=1.0); P.put(niche_panel, (W/2, -.49, z3+1.06), math.pi, which='tree', w=.44, h=1.0)
-    P.put(fittings.stock, (5.45, .44, 0), math.pi, kind='casks', n=2, seed=11); P.put(fittings.stock, (.50, 1.35, 0), math.pi/2, kind='sacks', n=2, seed=12); P.put(fittings.stock, (4.75, W-.46, 0), 0., kind='crates', n=2, seed=13); P.put(fittings.stock, (2.55, W-.45, 0), 0., kind='jars', n=2, seed=15); P.put(fittings.hung_tools, (0, 3.35, 1.95), math.pi/2, L=1.4, what=('rope', 'hammer', 'rope', 'maul', 'rope'), seed=14); P.put(fittings.stock, (W-.5, 5.15, z3), -math.pi/2, kind='casks', n=2, seed=16); P.put(fittings.stock, (5.1, .46, z3), math.pi, kind='sacks', n=3, seed=17)
+    P.put(niche_panel, (W/2, -.49, z3+1.06), math.pi, which='tree', w=.44, h=1.0)
+    P.put(fittings.stock, (5.45, .44, 0), math.pi, kind='casks', n=2, seed=11); P.put(fittings.stock, (.50, 1.35, 0), math.pi/2, kind='sacks', n=2, seed=12); P.put(fittings.stock, (4.75, W-.46, 0), 0., kind='crates', n=2, seed=13); P.put(fittings.stock, (2.55, W-.45, 0), 0., kind='jars', n=2, seed=15); P.put(fittings.stock, (W-.5, 5.15, z3), -math.pi/2, kind='casks', n=2, seed=16); P.put(fittings.stock, (5.1, .46, z3), math.pi, kind='sacks', n=3, seed=17)
     for k_, n_, x_, y_, a_, q_ in (('bales', 3, 5.55, 5.1, -math.pi/2, 41), ('crates', 2, 5.62, 3.55, -math.pi/2, 42), ('casks', 2, 5.35, .46, math.pi, 43)): P.put(fittings.stock, (x_, y_, z2), a_, kind=k_, n=n_, seed=q_)
-    P.put(fittings.reed_mat, (4.6, 5.6, z2+.004), .1, w=1.6, d=1.0, seed=46); P.put(fittings.hung_tools, (5.3, 0, z2+2.0), math.pi, L=1.3, what=('rope', 'hammer', 'rope', 'maul', 'rope'), seed=47); P.put(fittings.drying_line, (3.66, 1.05, z2+2.55), 0., L=3.6, n=14, seed=48)
+    P.put(fittings.reed_mat, (4.6, 5.6, z2+.004), .1, w=1.6, d=1.0, seed=46); P.put(fittings.drying_line, (3.66, 1.05, z2+2.55), 0., L=3.6, n=14, seed=48)
     P.put(fittings.stock, (5.9, 3.0, z3), -math.pi/2, kind='crates', n=2, seed=49); P.put(fittings.stock, (2.9, W-.45, z3), 0., kind='baskets', n=2, seed=50)
+    for k_, n_, x_, y_, a_, q_ in (('bales', 3, 5.80, 3.0, -math.pi/2, 51), ('sacks', 3, 5.78, 4.4, -math.pi/2, 52)): P.put(fittings.stock, (x_, y_, 0), a_, kind=k_, n=n_, seed=q_)
+    P.put(fittings.reed_mat, (1.6, 2.55, .004), math.pi/2, w=2.0, d=1.0, seed=53); P.put(fittings.drying_line, (3.66, .85, H-.03), 0., L=3.4, n=12, seed=54)
     P.put(fittings.bench, (W/2+1.9, W, z2), 0., L=2.0, as_='seat-1', role='seat')
     P.use('arrive', (W/2, 1.2, 0), (1.6, 1.0), 'way in'); P.use('watch', (1.6, 3.4, 0), (1., 1.4), 'the lamp'); P.use('eat', (W-3.6, 1.9, z2), (1.6, .9), 'the crew'); P.use('store', (W-2.0, W-2.2, z3), (1.6, 1.2), 'the cargo')
     P.info = dict(title='The rooms under the light', about='A stair goes down the throat to square rooms one under another. A lever once dropped the floors, and a shaft still falls through all of them. A crew keeps oil, bales and beds here between cargoes.', kind='store', by='the Argonians before the Duskfall', holder='the smugglers', who='the smugglers', sleeps=2, dark='the shaft and the corners behind the jars', gives=[dict(kind='treasure', what="the captain's chest, with brandy and moon sugar", new=True, at=['captain-chest']), dict(kind='treasure', what='old temple bronzes not yet sold, in the niches', new=True, at=['niche-1']), dict(kind='route', what='the fallen shaft: three floors in one jump into the bales', new=True, at=['store'])], people=[dict(who='a smuggler', at='stool-1', side='front', does='eats')])

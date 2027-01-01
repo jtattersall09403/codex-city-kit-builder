@@ -150,7 +150,7 @@ class Head:
 def head(name='head', raw=False, **k):
     g = Head(raw)
     def colour(P, q):
-        c = old(P*2.2, q, moss=.05 if raw else .46)
+        c = old(P*2.2, q, moss=.05 if raw else .40); in_ = (P[:, 2] > .18) & (P[:, 2] < .44) & (np.abs(P[:, 0]) < .215) & (P[:, 1] < -.28); c = np.where(in_[:, None], old(P*2.2, q, moss=-.4)*.92, c)
         if raw: fresh = np.array([.50, .455, .36], 'f4')*(.30+.80*ease(q['shade'], .1, .95))[:, None]*(1+.10*FINE(P*2)+.12*MID(P*3))[:, None]*(1+np.clip(q['fine']*40, -.4, .25))[:, None]; c = np.where(q['raw'][:, None], fresh, c*.35+fresh*.75)
         return c
     return cv.Piece(name, g.solid, (-.62, -1.14, -.12), (.62, .10, 1.06), tris=4600, fine=g.fine, colour=colour, cells=dict(hide=(lambda P: .030+.030*np.clip(1+P[:, 1], 0, 1), (1.15, .8, 1.15))), grid=.0066, **k)

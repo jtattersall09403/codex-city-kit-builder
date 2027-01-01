@@ -28,7 +28,7 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.715
+    "along": 0.9
    },
    "why": "the takings and the better stock",
    "owner": "the carver",
@@ -36,8 +36,8 @@
    "lock": 2,
    "must": true,
    "pose": [
-    5.588,
-    4.318,
+    6.935,
+    4.316,
     0.0,
     0.0
    ],
@@ -58,7 +58,7 @@
    "pose": [
     5.168,
     2.55,
-    2.023,
+    2.027,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
@@ -186,7 +186,7 @@
    "why": "the sign of his family, in red and jade",
    "pose": [
     4.743,
-    4.442,
+    4.614,
     1.2,
     0.0
    ],
@@ -203,8 +203,8 @@
    },
    "why": "pieces too good to throw out",
    "pose": [
-    0.295,
-    4.032,
+    0.291,
+    3.402,
     0.0,
     1.5708
    ],
@@ -480,6 +480,62 @@
     "Skyrim.esm:074A19",
     "Skyrim.esm:0319E3"
    ]
+  },
+  {
+   "id": "board-n",
+   "piece": "mason's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.46,
+    "height": 1.95
+   },
+   "why": "his picks and mauls, each in its place",
+   "pose": [
+    3.737,
+    4.624,
+    1.642,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70EF"
+  },
+  {
+   "id": "ropes-w",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.55,
+    "height": 1.8
+   },
+   "why": "rope, by the arm",
+   "pose": [
+    0.102,
+    2.531,
+    1.599,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "bench-tools",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "tools",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "what he had in his hands a moment ago",
+   "items": [
+    "Skyrim.esm:05CAE1",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:05CAE1",
+    "Journey to Baan Malur.esp:04EF1F"
+   ]
   }
  ],
  "left_free": [
@@ -509,18 +565,9 @@
    "id": "own-niche-1",
    "at": "niche-1",
    "why": "the heads, turtles and small gods he carves stand here, each one for sale"
-  },
-  {
-   "id": "wall-w",
-   "at": "zone:A",
-   "wall": "w",
-   "why": "his heavier tools hang here in order"
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {
-  "ARGXanHungToolsAC94": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungTools5568": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
- },
+ "fixed": {},
  "narrow": []
 }

@@ -125,6 +125,7 @@ def parapet(L=2*U, h=.62, w=.34, who='sleeper', seed=1):
     m = Mesh(); R = random.Random(f'parapet{L}{h}{seed}'); z0, z1 = .10, h-.15; M = WALL[who]; o = R.random()
     for q, a in (([(0, .03, z0), (L, .03, z0), (L, .03, z1), (0, .03, z1)], L), ([(L, w-.03, z0), (0, w-.03, z0), (0, w-.03, z1), (L, w-.03, z1)], L), ([(0, w-.03, z0), (0, .03, z0), (0, .03, z1), (0, w-.03, z1)], w), ([(L, .03, z0), (L, w-.03, z0), (L, w-.03, z1), (L, .03, z1)], w)): m.quad(M, *q, [(o, z0/4), (o+a/4, z0/4), (o+a/4, z1/4), (o, z1/4)], .95)
     block(m, (L/2, w/2, 0), (L+.05, w+.06, z0+.03), None, .022, 'd', R=R)
+    for x in (.13, L-.13): block(m, (x, w/2, z0), (.28, w-.01, z1-z0+.01), None, .025, 'du', R=R, rough=.05)      # a dressed stone closes each end
     q = cuts(R, L+.08, 1.25)
     for s, e in zip(q, q[1:]): block(m, ((s+e)/2-.04, w/2, z1), (e-s-.005, w+.12+R.uniform(-.008, .008), h-z1+R.uniform(-.004, .004)), None, .035, 'd', R=R, rough=.07)
     m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m)
@@ -133,7 +134,7 @@ def parapet(L=2*U, h=.62, w=.34, who='sleeper', seed=1):
 def kerb(L=2*U, h=.24, seed=1, w=.5):
     """The edge of a court or a causeway. From .3 high it is a coping of thick worn stones that stands out over a row of corbels."""
     m = Mesh(); R = random.Random(f'kerb{L}{seed}')
-    if h < .3: course(m, (0, 0), (L, 0), 0, h, 0, w, R, 1.2, .04, 'd', .02, rough=.1)
+    if h < .3: course(m, (0, 0), (L, 0), 0, h, 0, w, R, 1.1, .032, 'd', .004, rough=.06)
     else:
         course(m, (0, 0), (L, 0), 0, h, .14, w+.14, R, 1.15, .050, '', .014, rough=.15); course(m, (0, 0), (L, 0), -.26, .262, .06, .3, R, .8, .04, 'ku', .012, rough=.12, tone=.85); n = max(1, round(L/.62)); [block(m, (L*(i+.5)/n+R.uniform(-.05, .05), -.02, -.52), (.24, .22, .26), rot(R.uniform(-.05, .05)), .045, 'k', R=R, rough=.3, tone=.8) for i in range(n)]
     m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m)
@@ -200,7 +201,7 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
                 w_ = R.uniform(.35, .95); hh_ = parapet*R.choice((.35, .6, .85, 1.1)); nn_ = np.array([u[1], -u[0]]); c_ = a+u*(t_+w_/2)-nn_*.18
                 if R.random() > .18: broken(m, (*c_, z+.20), (w_, R.uniform(.34, .48), hh_), rot(math.atan2(u[1], u[0])+R.uniform(-.06, .06)), R, tone=R.uniform(.66, .88), snaps=R.randint(1, 3))
                 t_ += w_*R.uniform(.96, 1.12)
-        else: course(m, a-u*.02*(shut or i > 0), a+u*(L-(.44 if shut or i < k-1 else 0)), z+.24, parapet-.02, .02, .42, R, 1.25, .030, 'd', loose*(.3 if state == 'whole' else 1.5), gone, rough=rough+.05*(state != 'whole'), gap=.002)
+        else: course(m, a-u*.02*(shut or i > 0), a+u*(L-(.44 if shut or i < k-1 else 0)), z+.215, parapet+.005, .02, .42, R, 1.25, .030, 'd', loose*.35, gone*.35, rough=rough*.7, gap=.002)
         n = max(1, round(L/(2.4*U)))
         for j in range(n+(0 if shut else 1)): q = a+u*(.20+(L-.4)*j/n)+np.array([-u[1], u[0]])*.20; block(m, (*q, z+.24), (.52, .52, parapet+.12), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough); block(m, (*q, z+.24+parapet+.12), (.34, .34, .16), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough)       # stepped posts
     for i in range(k): a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); nn = np.array([u[1], -u[0]]); q = [(*(a-nn*.09), z-.12), (*(e-nn*.09), z-.12), (*(e-nn*.09), z+.34), (*(a-nn*.09), z+.34)]; m.quad('XanRock', *q, None, .34); m.quad('XanRock', (*(a-nn*.30), z+.235), (*(e-nn*.30), z+.235), (*(e+nn*.20), z+.235), (*(a+nn*.20), z+.235), None, .30); m.quad('XanRock', (*(a+nn*.20), z+.012), (*(e+nn*.20), z+.012), (*(e-nn*.30), z+.012), (*(a-nn*.30), z+.012), None, .30)
@@ -246,7 +247,7 @@ def channel(L=2*U, w=.55, seed=1, spout=False, mouth=None):
     """A dry stone water channel; the water in it, and its fall from the spout, are the game's own. mouth: the clear width between the spout's cheeks, the `notch` that lite.water gives for the fall that stands there (docs/water.md). The lip lies .92 past the end, .14 over the foot."""
     m = Mesh(); R = random.Random(f'channel{L}{seed}{spout}')
     for s in (-1, 1): course(m, (0, s*(w/2+.17)+.17), (L, s*(w/2+.17)+.17), 0, .40, 0, .34, R, 1.1, .035, 'd', .015, rough=.1); m.solid((L/2, s*(w/2+.17), .2), (L, .34, .4))
-    m.quad(SLAB, (0, -w/2-.05, .12), (L, -w/2-.05, .12), (L, w/2+.05, .12), (0, w/2+.05, .12), None, .55); m.solid((L/2, 0, 0), (L, w, .24)); g_ = np.random.default_rng(seed+5)
+    m.quad(SLAB, (0, -w/2-.05, .12), (L, -w/2-.05, .12), (L, w/2+.05, .12), (0, w/2+.05, .12), None, np.array([.24, .30, .27])); m.solid((L/2, 0, 0), (L, w, .24)); g_ = np.random.default_rng(seed+5)
     from lite.hearth import lump
     for i in range(int(L*7)): r_ = g_.uniform(.025, .075); lump(m, np.array((g_.uniform(.05, L-.05), g_.uniform(-w/2+.06, w/2-.06), .12+r_*.2)), (r_*1.3, r_, r_*.7), SLAB, None, g_, g_.uniform(.45, .9), 6)      # what the spring has carried down
     if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*((mouth or w-.04)/2+w/2+.14)/2, .14), (1.0, w/2+.14-(mouth or w-.04)/2, .31), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2)); [block(m, (L+a, 0, z), (b, w+.28-.02*i, .275), None, .03, 'd', R=R, rough=.05) for i, (a, b, z) in enumerate(((.02, 1.56, -.335), (-.13, 1.26, -.61), (-.28, .96, -.885)))]; [block(m, (L+a-.04, 0, z), (b-.10, w+.17, .36), None, .01, 'ud', R=R, rough=0, tone=.6) for a, b, z in ((.02, 1.56, -.37), (-.13, 1.26, -.64), (-.28, .96, -.87))]      # three courses that step out of the wall and carry the spout
@@ -265,7 +266,12 @@ def mooring(seed=1):
 
 def wall_creeper(L=3., h=2.4, seed=1, full=.8, long=False):
     """Green that hangs over a step's edge, on a run that starts at the origin and looks towards -y. A model of its own, laid on any tier."""
-    m = Mesh(); f = Face((0, -.24, 0), (L, -.24, 0), (0, -.24, h), (L, -.24, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1, deep=.5); climber.spill(m, f, .1, L-.1, c, drop=min(h*.92, 3.2) if long else min(h*.8, 1.9), back=.35, seed=seed); return m
+    m = Mesh(); f = Face((0, -.24, 0), (L, -.24, 0), (0, -.24, h), (L, -.24, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1, deep=.5); climber.spill(m, f, .1, L-.1, c, drop=min(h*.92, 3.2) if long else min(h*.8, 1.9), back=.35, seed=seed)
+    if h > 1.2:                                                 # and the old wood it hangs from, down the face
+        from lite import grown
+        G = grown.wall((0, -.10, 0), (1, 0, 0), (0, -1, 0)); g = np.random.default_rng(seed+3)
+        for i in range(max(2, round(L/1.1))): grown.grip(m, G, (L*(i+g.uniform(.25, .75))/max(2, round(L/1.1)), h-.02), look.BARK, r=float(g.uniform(.018, .034)), long=h*float(g.uniform(.45, .8)), way=(float(g.uniform(-.3, .3)), -1), pull=(0, -1), seed=seed*7+i, forks=2, wander=.3, grip=.15, moss=.3, near=False, hair=False, bounds=(0, L, .1, h+.1), head=.1)
+    return m
 
 
 def storey(crown='wave'):
@@ -282,6 +288,8 @@ def loggia(L=4*U, d=3*U, crown='eye', who='sleeper', bays=3, parapet=.55, sides=
     add(ceiling(round(L-.9, 4), round(d-.95, 4), who, 0, seed), (.45, .52, low+.36)); m.quad('XanFlag', (.4, -.06, .02), (L-.4, -.06, .02), (L-.4, d-.45, .02), (.4, d-.45, .02), None, .85); m.solid((L/2, d/2, -.18), (L, d, .4))
     n = bays; xs = [w/2+.10+(L-w-.2)*i/n for i in range(n+1)]
     for i, x in enumerate(xs):
+        v0_, v1_, tall_ = look.BAND['glyph']; b_ = .22; k_ = tall_/b_/4; o_ = R.random()
+        for A_ in (rot(0), rot(math.pi/2), rot(-math.pi/2)): hw = w*(1-.08*.55)/2+.006; m.quad('XanTrim', *[A_ @ np.array((sx_*hw, -hw, z_))+(x, .28, 0) for sx_, z_ in ((-1, 1.36), (1, 1.36), (1, 1.36+b_), (-1, 1.36+b_))], [(o_, v0_), (o_+2*hw*k_, v0_), (o_+2*hw*k_, v1_), (o_, v1_)], 1.)      # a belt of signs round it
         block(m, (x, .28, 0), (w+.22, w+.22, .26), None, .04, 'd', R=R); block(m, (x, .28, .26), (w, w, low-.62), None, .035, 'du', R=R, taper=.08); block(m, (x, .28, low-.36), (w+.06, w+.06, .14), None, .03, '', R=R); block(m, (x, .28, low-.22), (w+.34, w+.12, .24), None, .04, '', R=R); m.solid((x, .28, low/2), (w+.05, w+.05, low))
     course(m, (0, 0), (L, 0), low, h-.22-low+.02, .02, .62, R, 1.9, .04, '', .006); v = look.BAND[crown][2]*.92; z = h-.10
     sweep(m, [(0, 0), (L, 0), (L, d), (0, d)] if free else [(0, 0), (L, 0)], [(.0, z-.12, .10, z-.12, SLAB, .85), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, TRIM[who], crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)], free); z += v
@@ -375,7 +383,7 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
     """A bench of a quarry: the living rock cut back in slabs, with the grooves of the picks, ledges where a block came away, and a row of wedge holes. Runs and corners as `tier`."""
     m = Mesh(); R = random.Random(f'quarry{L}{h}{corner}{seed}'); g = np.random.default_rng(seed*7+int(L*10)); path = [(0, 0), (L, 0)]+({'out': [(L, L)], 'in': [(L, -L)]}[corner] if corner else []); n = 4; Z = [0, h*.30, h*.62, h*.86, h]; run = 0.
     for i in range(len(path)-1):
-        a, c = np.array(path[i], float), np.array(path[i+1], float); Q = np.hypot(*(c-a)); d = (c-a)/Q; nn = np.array([d[1], -d[0]]); k = max(2, round(Q/1.25)); xs = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))*Q/k), Q]; O = np.zeros((k, n)); O = .06+g.uniform(0, .20, (k, n)); O[0] = O[-1] = .06
+        a, c = np.array(path[i], float), np.array(path[i+1], float); Q = np.hypot(*(c-a)); d = (c-a)/Q; nn = np.array([d[1], -d[0]]); k = max(2, round(Q/1.25)); xs = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))*Q/k), Q]; O = np.zeros((k, n)); O = .06+g.uniform(0, .075, (k, n)); O[0] = O[-1] = .06
         for j in range(k):
             for z in range(n):
                 o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
@@ -423,7 +431,7 @@ def washing(L=3.2, high=1.85, dyes=('red', 'straw', 'dun'), seed=1):
     from lite import drape as drape_
     T = dict(red=(.92, .26, .15), jade=(.24, .68, .54), straw=(1.15, 1.0, .66), dun=(.80, .70, .52))
     for i, d in enumerate(dyes):
-        w = (L-.5)/len(dyes)*g.uniform(.72, .90); drape_.over(m, (x, 0, sag(x)+.006), (x+w, 0, sag(x+w)+.006), g.uniform(.62, .95), look.WEAVE, col=T[d], seed=seed*7+i, uneven=.35, r=.018, stripes=[(.08, .13, T['straw']), (.17, .19, T['straw'])] if i % 2 == 0 else None, fringe=0); x += w+(L-.5)/len(dyes)*.12
+        w = (L-.5)/len(dyes)*g.uniform(.72, .90); drape_.over(m, (x, 0, sag(x)+.006), (x+w, 0, sag(x+w)+.006), g.uniform(.62, .95), look.WEAVE, col=T[d], seed=seed*7+i, uneven=.35, r=.034, stripes=[(.08, .13, T['straw']), (.17, .19, T['straw'])] if i % 2 == 0 else None, fringe=0); x += w+(L-.5)/len(dyes)*.12
     return m
 
 

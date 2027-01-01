@@ -8,14 +8,14 @@
   "idol-pit-8.jpg"
  ],
  "renders_sha": [
-  "d31ec743d565c299f4090b44c75e669017527a4771cf7201e287a212624eaede",
-  "76d14e10431fdb89eebd750a4cb865f41ef4ab83e0a4176aa25e788b37f7f3aa",
-  "ede14b6a371a65018e642445c98d79308fe5ec85c09f8c830bd546b93b720281",
-  "a5d45ac0938c06a6e98b63033b4aa71b073fd3b1be6873b4269de759a01852ac"
+  "9d690a19a537cc42cb9a156928b586b5ea5b8dfa9f0ae3b88459baa038b129e4",
+  "0409f28fa7a8e244efca06dd7467ff1c7f132fc0a495eef1aeedeae08402a5e4",
+  "7c4f6e82504f782735abaa52271dfc1bd0f55a13685848ebb2684e255be59042",
+  "8af31531f593461ab249f1b1a3997e998c7849f055b27847255a51528cf4ab8c"
  ],
  "whole": {
-  "says": "Vault, frieze and walls are the study's equal and the serpent heads are well made; short in lived-in clutter, built-up heaps, dust and grit, crisp carving on the fallen slabs, and the idol is plainer.",
-  "score": 82
+  "says": "vault, walls and heads near level; idol smeared, causeway and rubble plain, hall less cluttered",
+  "score": 83
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.4
    ],
    "render": 1,
-   "there": "stepped corbels over painted frieze and coursed wall, mossed",
-   "says": "level: as deep, worn and painted; a few flat brown shapes under the frieze",
-   "score": 95
+   "there": "corbel courses, frieze, wall",
+   "says": "same courses, frieze and joints, as rich",
+   "score": 98
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     3.4
    ],
    "render": 1,
-   "there": "corbels, straw-like hanging roots, ceiling stones, idol crown",
-   "says": "study richer: broken vault with fallen-edge stones, trailing moss on the corbels, carved headdress; ours has blank crown slabs and pale straw roots",
-   "score": 84
+   "there": "corbel courses, hung roots, idol head top",
+   "says": "study richer: broken vault edge, hung moss; ours roots thin as straw, headdress plain slabs",
+   "score": 86
   },
   {
    "square": "A3",
@@ -56,9 +56,9 @@
     3.2
    ],
    "render": 1,
-   "there": "pale root strands, mossy corbels, idol head",
-   "says": "study richer: ragged broken opening, trailing growth off the corbel edges, knotted roots; ours roots are thin straws",
-   "score": 85
+   "there": "corbel courses, roots, idol head",
+   "says": "study richer in broken opening and moss; ours idol head blurred under blank slabs",
+   "score": 86
   },
   {
    "square": "A4",
@@ -71,8 +71,8 @@
    ],
    "render": 1,
    "there": "corbel courses, frieze, wall blocks",
-   "says": "level: as well jointed and mossed, a little more repeated",
-   "score": 96
+   "says": "level: same depth and wear",
+   "score": 97
   },
   {
    "square": "B1",
@@ -84,9 +84,9 @@
     6.8
    ],
    "render": 1,
-   "there": "head side plates and scaled head against the wall",
-   "says": "study richer: deep crisp glyph bands and relief on a fallen frame; ours is plain stacked plates with smeared key pattern",
-   "score": 74
+   "there": "stepped slab and reptile head before wall",
+   "says": "study richer: crisp cut glyph bands; ours stepped slab a stretched blur",
+   "score": 76
   },
   {
    "square": "B2",
@@ -98,9 +98,9 @@
     6.4
    ],
    "render": 1,
-   "there": "fallen head, glyph slab, seated idol with bowl",
-   "says": "study richer: hoist and tools on heaped heads, idol with banded headdress and carved collar; ours idol plainer and the heap thinner",
-   "score": 78
+   "there": "fallen head, glyph frame, great idol",
+   "says": "study richer: crisp idol and scales; ours idol small, pale, smeared",
+   "score": 79
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     6.8
    ],
    "render": 1,
-   "there": "fallen statue limbs, carved slabs, second head",
-   "says": "study richer in ladder, saw, candles and heaped fullness; ours carving is as detailed but softer",
-   "score": 86
+   "there": "idol arm, fallen limbs, heads, causeway",
+   "says": "near level in carving; causeway plates plain, ladder and saw absent",
+   "score": 90
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     5.8
    ],
    "render": 1,
-   "there": "coursed wall, frieze, glyph slab, head and plates",
-   "says": "wall level; study's fallen slab is crisper carved, ours jumbled and soft",
-   "score": 88
+   "there": "wall, frieze, glyph slabs and head",
+   "says": "ours as rich; stepped blocks softer",
+   "score": 95
   },
   {
    "square": "C1",
@@ -140,8 +140,8 @@
     6.2
    ],
    "render": 3,
-   "there": "stepped ear plates, painted relief slabs, fallen head",
-   "says": "study richer: deep cut glyphs; ours slabs are flat painted panels and blurred plates (crates not counted)",
+   "there": "head, stepped block, glyph slabs",
+   "says": "study slabs deeper and crisper; ours stepped block smeared",
    "score": 84
   },
   {
@@ -154,9 +154,9 @@
     10.0
    ],
    "render": 1,
-   "there": "head's jaw over packed dirt, flat pale feather boards",
-   "says": "study richer: a dark hollow under the head full of broken stone and stores; ours bare dirt and blunt pale boards",
-   "score": 68
+   "there": "jaw, stone plumes over dirt",
+   "says": "study richer: hollow full of clutter and rubble; ours bare dirt and pale plumes",
+   "score": 72
   },
   {
    "square": "C3",
@@ -168,9 +168,9 @@
     10.0
    ],
    "render": 1,
-   "there": "stacked mossy slabs on cracked paving",
-   "says": "study richer: grit, dust, rubble and a saw on worn cracked steps; ours clean smooth slabs skewed into each other",
-   "score": 74
+   "there": "causeway slabs",
+   "says": "study richer: worn edges, grit, cracks; ours faceted plates, no grit",
+   "score": 73
   },
   {
    "square": "C4",
@@ -182,10 +182,10 @@
     8.6
    ],
    "render": 3,
-   "there": "two blocks roped on a timber sledge, chips on paving",
-   "says": "study richer: carved load on straw and sacking; ours plain squared blocks and loose sticks for straw",
-   "score": 82
+   "there": "stone blocks lashed on a sledge",
+   "says": "study richer: carved load, straw, sacking; ours two plain blocks on a mat",
+   "score": 85
   }
  ],
- "whole_sha": "e473a231a2dd2f011942f11486143b4e77aa759bb79d52aec8feb31d852bf3d2"
+ "whole_sha": "484a5d416c3aab0ba716fcbac2349a2fd646ba342ba0d672c5b505ec0d2bf1a3"
 }

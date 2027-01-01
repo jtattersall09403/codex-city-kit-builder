@@ -668,6 +668,44 @@
     "Skyrim.esm:074A19",
     "Skyrim.esm:064B41"
    ]
+  },
+  {
+   "id": "board-n",
+   "piece": "mason's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.56,
+    "height": 1.95
+   },
+   "why": "what they take to the quarry",
+   "pose": [
+    6.089,
+    4.624,
+    1.642,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70EF"
+  },
+  {
+   "id": "ropes-s",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.22,
+    "height": 1.8
+   },
+   "why": "rope for the sledge",
+   "pose": [
+    8.262,
+    0.102,
+    1.599,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
   }
  ],
  "left_free": [
@@ -685,10 +723,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {
-  "ARGXanHungToolsDBCE": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungToolsFF65": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
-  "ARGXanHungToolsFE75": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
- },
+ "fixed": {},
  "narrow": []
 }

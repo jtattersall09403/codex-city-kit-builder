@@ -164,7 +164,7 @@ def oil_lamp(r=.085, seed=1):
 def stock(kind='sacks', n=3, seed=1):
     """What a store holds and nobody carries off, finished close to: 'sacks' full ones laid in courses, 'bales' cloth or wool roped in matting, 'jars' the people's own, 'crates' open and full, 'casks' open barrels, 'baskets' heaped. n: how many across. Its back lies to +y."""
     from lite import wares
-    m = Mesh(); R = random.Random(f'stock{kind}{n}{seed}'); G, W, F = look.GOODS, look.WOOD, look.REED; H = [k for k in G.heaps if k != 'greens']
+    m = Mesh(); R = random.Random(f'stock{kind}{n}{seed}'); G, W, F = look.GOODS, look.WOOD, look.REED; H = ['rice', 'greens'] if kind == 'crates' else ['rice']
     from lite import basketry, drape
     if kind == 'sacks': drape.stack(m, (0, 0, 0), math.pi/2, look.WEAVE, rows=min(n, 3), wide=n, tie=F, seed=seed); [m.solid((0, 0, i*.225+.13), (.40*(n-i)-.04, .72, .24)) for i in range(min(n, 3))]
     elif kind == 'bales':
@@ -182,7 +182,7 @@ def stock(kind='sacks', n=3, seed=1):
         for i in range(n): m.add(wares.barrel(H[(seed+i*3) % len(H)], W, G, look.BRONZE if 'strap' in look.BRONZE.rows else F, 'strap' if 'strap' in look.BRONZE.rows else 'bark', seed=seed+i), ((i-(n-1)/2)*.64, R.uniform(-.04, .04), 0), R.uniform(0, 6))
     elif kind == 'baskets':
         for i in range(n):
-            r, h = R.uniform(.24, .30), R.uniform(.26, .40); x, y = (i-(n-1)/2)*.64, R.uniform(-.05, .05); z = basketry.basket(m, (x, y, 0), F, r=r, h=h, form=('bowl', 'tub', 'pannier')[i % 3], yaw=R.uniform(0, 6), seed=seed+i, band=(.45, .62, (.62, .30, .20)) if i % 2 else None); m.add(wares.heap(G, H[(seed+i*2) % len(H)], r*.84, .09, seed=seed+i), (x, y, z-.075)); m.solid((x, y, h/2), (r*1.8, r*1.8, h))
+            r, h = R.uniform(.24, .30), R.uniform(.26, .40); x, y = (i-(n-1)/2)*.64, R.uniform(-.05, .05); z = basketry.basket(m, (x, y, 0), F, r=r, h=h, form=('bowl', 'tub', 'pannier')[i % 3], yaw=R.uniform(0, 6), seed=seed+i, band=(.45, .62, (.62, .30, .20)) if i % 2 else None); m.add(wares.heap(G, H[(seed+i*2) % len(H)], r*.84, .15, seed=seed+i), (x, y, z-.075)); m.solid((x, y, h/2), (r*1.8, r*1.8, h))
     return m
 
 
@@ -288,7 +288,7 @@ def shutter(w=.66, h=.9, open_=1.9, seed=1):
     """A plank shutter thrown open against a wall at y 0, hung at x 0 from two bronze straps on pins; it turns to +x when shut. Its foot is z 0. open_: radians it stands open."""
     m = Mesh(); R = random.Random(f'shutter{w}{h}{seed}'); c, s = math.cos(math.pi-open_*0-.10), math.sin(-.10); u = np.array([-math.cos(.10), -math.sin(.10), 0]); n = np.array([-u[1], u[0], 0])*-1.; k = max(3, round(w/.17))
     for i in range(k): a = w*(i+.5)/k; craft.member(m, tuple(u*a-np.array([0, .035, 0])+(0, 0, R.uniform(0, .012))), tuple(u*a-np.array([0, .035, 0])+(0, 0, h-R.uniform(0, .012))), w/k-.006, .030, look.WOOD, f'board{i % 4}', seed=seed+i, col=R.uniform(.7, .95), up=tuple(n))
-    for z in (h*.20, h*.80): craft.member(m, tuple(u*.02-np.array([0, .062, 0])+(0, 0, z)), tuple(u*(w-.03)-np.array([0, .062, 0])+(0, 0, z)), .034, .085, look.WOOD, 'board1', seed=seed+7, col=.8); block(m, tuple(u*.16-np.array([0, .088, 0])+(0, 0, z-.022)), (.34, .010, .044), rot(.10), .003, '', 'XanMetal', .65, R); craft.pin(m, (0, -.05, z-.06), (0, -.05, z+.06), .017, look.BRONZE, 'bar' if 'bar' in look.BRONZE.rows else next(iter(look.BRONZE.rows)))
+    for z in (h*.20, h*.80): craft.member(m, tuple(u*.02-np.array([0, .062, 0])+(0, 0, z)), tuple(u*(w-.03)-np.array([0, .062, 0])+(0, 0, z)), .034, .085, look.WOOD, 'board1', seed=seed+7, col=.8); block(m, tuple(u*.16-np.array([0, .088, 0])+(0, 0, z-.022)), (.20, .008, .030), rot(.10), .003, '', 'XanMetal', .26, R); craft.pin(m, (0, -.05, z-.06), (0, -.05, z+.06), .017, look.BRONZE, 'bar' if 'bar' in look.BRONZE.rows else next(iter(look.BRONZE.rows)))
     return m
 
 

@@ -132,13 +132,13 @@ def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
             u = .34+.066*i; w_ = .21-.080*(u-.36)/.63
             for g_ in (-1, 1):
                 for x, u_, z0, z1, r_, dn in ((w_-.022, u, .290, .195+.02*(i % 3), .026, 1), (w_-.030, u+.033, .095, .180-.02*(i % 2), .023, -1)):
-                    t = np.linspace(0, 1, 7); bend = .010*np.sin(t*math.pi*.9); P_ = np.stack([g_*(x-bend*.6)*L, -(u_+bend*.5)*L+0*t, (z0+(z1-z0)*t)*L], -1); tube(m, P_, r_*L, .05*r_*L, (1.05, 1.02, .94), 10, SLAB, i); c_ = P_[1]; g0 = r_*L; m.lathe(SLAB, (c_[0], c_[1], P_[0][2]-.30*g0 if dn < 0 else P_[0][2]), [(g0*2.1, 0), (g0*1.95, dn*-.45*g0), (g0*1.55, dn*-.85*g0), (g0*1.12, dn*-1.05*g0), (g0*.8, dn*-.95*g0)][::1 if dn < 0 else -1], 14, [.62, .74, .84, .7, .45], wraps=1)      # a tooth, and the gum it stands in
+                    t = np.linspace(0, 1, 7); bend = .010*np.sin(t*math.pi*.9); P_ = np.stack([g_*(x-bend*.6)*L, -(u_+bend*.5)*L+0*t, (z0+(z1-z0)*t)*L], -1); tube(m, P_, r_*L, .05*r_*L, (1.05, 1.02, .94), 10, SLAB, i); c_ = P_[1]; g0 = r_*L; m.lathe(SLAB, (c_[0], c_[1], P_[0][2]-.30*g0 if dn < 0 else P_[0][2]), [(g0*1.9, dn*1.1*g0), (g0*2.1, 0), (g0*1.95, dn*-.45*g0), (g0*1.55, dn*-.85*g0), (g0*1.12, dn*-1.05*g0), (g0*.8, dn*-.95*g0)][::1 if dn < 0 else -1], 14, [.5, .62, .74, .84, .7, .45], wraps=1)      # a tooth, and the gum it stands in
     if croc:                       # the roof of its mouth and its throat are dressed stone, ribbed across, without hide
         P, UV, C, N = m.parts['XanCarve'][0]; q = P.mean(1)/L; nz = N.mean(1)[:, 2]; ny = N.mean(1)[:, 1]; g = (nz < -.35) & (q[:, 2] > .20) & (q[:, 2] < .48) & (np.abs(q[:, 0]) < .24) | (ny < -.6) & (q[:, 2] > .09) & (q[:, 2] < .42) & (np.abs(q[:, 0]) < .25) & (q[:, 1] > -.40) | (np.abs(N.mean(1)[:, 0]) > .6) & (np.abs(q[:, 0]) < way[0]/L/2+.02 if way else False) & (q[:, 2] > .10)
         m.parts['XanCarve'][0] = (P[~g], UV[~g], C[~g], N[~g]); k_ = np.abs(N[g].mean(1)).argmax(1); W = P[g]; uv_ = np.where((k_ == 0)[:, None, None], W[..., [1, 2]], np.where((k_ == 1)[:, None, None], W[..., [0, 2]], W[..., [0, 1]]))/4; m.tris('XanInner', W, uv_, C[g]*.95, N[g])
         for i in range(17):                                      # its palate: ribs of cut stone side by side, each a little lower than the roof between them
-            u = .355+.036*i; w_ = .42-.17*(u-.36)/.63; zz = (.290 if u > .40 else .285)*L; w1_ = w_*L*.98; n_ = 3 if i % 2 else 2
-            for j in range(n_): block(m, (w1_*((j+.5)/n_-.5), -u*L, zz-.085-.02*(i % 2)), (w1_/n_-.008, .022*L, .16), None, .030, 'u', SLAB, R_.uniform(.60, .86), R_, .12)
+            u = .352+.0362*i; w_ = .42-.17*(u-.36)/.63; zz = (.290 if u > .40 else .285)*L; w1_ = w_*L*.98; n_ = 3 if i % 2 else 2
+            for j in range(n_): block(m, (w1_*((j+.5)/n_-.5), -u*L, zz-.085-.035*(i % 2)), (w1_/n_-.006, .0355*L, .16), None, .014, 'u', SLAB, R_.uniform(.60, .86), R_, .12)
     if croc:                       # the corners of its jaws, where the two meet
         for g_ in (-1, 1):
             for j_ in range(4): block(m, (g_*(.205-.004*j_)*L, -.285*L, (.10+.050*j_)*L), (.10*L, .15*L, .050*L-.01), rot(g_*.06), .04, '', SLAB, R_.uniform(.7, .95), R_, .12)

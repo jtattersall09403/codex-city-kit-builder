@@ -39,24 +39,6 @@
    "form": "King of the Murkmire.esp:08EADC"
   },
   {
-   "id": "loom",
-   "piece": "loom",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.83
-   },
-   "why": "the elder's sister weaves in the good light",
-   "pose": [
-    3.406,
-    0.143,
-    4.928,
-    0.0
-   ],
-   "form": "Valenwood.esp:03287A"
-  },
-  {
    "id": "wall-goods",
    "role": "goods",
    "put": {
@@ -91,7 +73,7 @@
    },
    "why": "split and dry, for the whole row",
    "pose": [
-    5.023,
+    3.314,
     0.305,
     4.928,
     0.0
@@ -126,6 +108,8 @@
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {},
+ "fixed": {
+  "ARGXanHungTools9DAA": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
  "narrow": []
 }

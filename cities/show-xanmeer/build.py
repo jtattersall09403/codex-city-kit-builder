@@ -52,7 +52,7 @@ def record(P, name, o=None):
 
 def lay(P, name, folder, o=None):
     """Writes the record, the solids and the furnishing, and checks them. Returns the faults."""
-    folder.mkdir(parents=True, exist_ok=True); r = record(P, name, o); F = furnish.ROOMS.get(name); C.write_solids(folder/'solids.json', P.solids()); np.save(folder/'shell.npy', P.triangles(('XanLeaf',)).astype('f4')); bad = []
+    folder.mkdir(parents=True, exist_ok=True); r = record(P, name, o); F = furnish.ROOMS.get(name); C.write_solids(folder/'solids.json', P.solids()); all_ = P.refs; P.refs = [q for q in all_ if not q[0].startswith('LampHook')]; np.save(folder/'shell.npy', P.triangles(('XanLeaf',)).astype('f4')); P.refs = all_; bad = []
     if F:
         f = dict(room=name, **json.loads(json.dumps(F))); f['table'] = C.table()['digest']; f['fixed'] = {PRE+k: 'it stands wedged in its cut in the stone, two men long' for k, *_ in P.refs if k.startswith('Saw')}; f['fixed'].update({PRE+k: 'the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards' for k, *_ in P.refs if k.startswith('HungTools')}); got, room = C.check(r, f, C.read_solids(folder/'solids.json'), drawn=np.load(folder/'shell.npy')); bad = [f'{i}: {w}' for i, w in got]; (folder/'furnish.json').write_text(json.dumps(f, indent=1)+'\n'); r['faults'] = bad; P.furnished = room
     (folder/'room.json').write_text(json.dumps(r, separators=(',', ':')).replace('},{', '},\n{')+'\n'); return bad
