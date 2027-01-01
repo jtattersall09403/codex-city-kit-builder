@@ -1,9 +1,10 @@
 # Stilt-reed in progress
 
-Eight prior passes stand. All 50 maps painted. In hand are rooms.py, yards.py and the full cities/show-stilt-reed/place.py build.
-PostHouse, RoofHouse, RoseHouse and Vault gave zero furnishing faults. carved.py now locks each bake for concurrent first runs. Next check the remaining rooms
-and yards, pack the inherited models and draw the nine views with wide.py.
-First review is two-harbours. No new verdicts yet.
+Eight prior passes stand. Full inherited build complete in cities/show-stilt-reed/draft.
+Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Next pack
+with tools/explore.py and draw harbour, PostHouse, RoofHouse, RoseHouse, Vault,
+WeirHouse, HullHouse, skull and SkullRoom in wide.py. First review is two-harbours.
+No new verdicts yet.
 
 The opening and house import tests below now pass. The 1.7 m hearth test measures
 15,482 triangles before the scene divides it into parts and tints up to 1.315 in
