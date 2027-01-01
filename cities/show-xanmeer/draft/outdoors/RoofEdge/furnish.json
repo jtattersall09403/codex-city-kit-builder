@@ -54,6 +54,27 @@
    ]
   },
   {
+   "id": "sort-board-all",
+   "role": "goods",
+   "put": {
+    "on": "sort-board"
+   },
+   "goods": "kitchen",
+   "owner": "the cooks",
+   "amount": "full",
+   "why": "the cut roots and the kitchen knife",
+   "items": [
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:01397E",
+    "Dragonborn.esm:017008",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:10D666"
+   ]
+  },
+  {
    "id": "garden-rim-all",
    "role": "goods",
    "put": {

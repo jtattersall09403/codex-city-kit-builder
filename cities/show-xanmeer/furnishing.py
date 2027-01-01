@@ -366,3 +366,4 @@ add('QuarryCave', *[over('zone:A', a, .90, f'dry-{i}', p, w, 'dressing')
                          (.365, 'broad-leaved herb bunch', 'for the pot'),
                          (.415, 'long-stemmed herb bunch', 'for fevers')))])
 next(r for r in ROOMS['WaterHall']['things'] if r['id'] == 'ledge-urn-5')['piece'] = 'painted urn'
+add('RoofEdge', t('brine','murk jar','store',{'at':'mat','side':'left','gap':.14},'brine to put down the cut roots'))
