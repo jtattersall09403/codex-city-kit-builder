@@ -9,6 +9,7 @@ from looks import BAY, B, F, I, W, WH, WV, R                                    
 from lite import craft, cover, drape, hearth, joinery, works
 from lite.mesh import Mesh
 from vault import block, rnd
+from stone import rod
 from stone import WARM, weathered
 P = T.polar; TAU = math.tau; OFF = lambda a, b: abs((a-b+math.pi) % TAU-math.pi)
 RUST = np.array([1., .86, .74])
@@ -34,7 +35,7 @@ def cage(r=5.2, wall=3.1, top=8.6, ribs=16, gate=-math.pi/2, seed=0, between=3, 
     for i in range(ribs):
         a = gate+TAU*(i+.5)/ribs; c = g.uniform(.82, 1.08)*(RUST if g.random() < .5 else 1.); q = [P(a, x, z) for x, z in pr]; strap(m, q, .21, .06, radial, c); strap(m, [P(a, x+.055, z) for x, z in pr], .085, .06, radial, c*.9)        # a rib is a flat bar with a fillet down its back
         block(m, P(a, r, -.06), (.42, .42, .20), yaw=a, seed=i, arris=.05, skip='b'); craft.turned(m, P(a, r+.02, .13), (0, 0, 1), [(0, .13), (.05, .14), (.12, .10), (.20, .095), (.23, .115), (.27, .09)], I, 'plate', 8, c)
-        for z in (1.1, 2.1, wall): craft.pin(m, P(a, r-.06, z), P(a, r+.10, z), .030, I, 'worn', sides=6)
+        for z in (1.1, 2.1, wall): rod(m, P(a, r-.06, z), P(a, r+.10, z), .030, I, 'worn', sides=6)
         bx = P(a, r, wall/2); m.solid(bx, (.16, .18, wall), a)
     bars = ribs*(between+1)
     for i in range(bars):
@@ -98,9 +99,9 @@ def drumfoot(r=6.1, high=2.4, seed=0, slits=5, arches=True):
     for z, out, hh in ((-.25, .24, .52), (high-.36, .10, .17), (high-.19, .24, .19)):
         k = N if z < 0 else N+6
         for i in range(k): a = TAU*i/k+g.uniform(-.01, .01); rr = r+out; block(m, P(a, rr-.24, z), (TAU*rr/k*g.uniform(.94, .99), .5, hh), yaw=a+math.pi/2, seed=int(g.integers(999)), skip='b' if z < 0 else '', arris=.05, jag=.014, col=g.uniform(.78, 1.1)*WARM)
-    for i in range(70):
+    for i in range(34):
         a, z = g.uniform(0, TAU), g.uniform(.3, high-.85); w, h = g.uniform(.35, .85), g.uniform(.22, .38)
-        if all(OFF(a, TAU*(j+.5)/slits)*r > .95+w/2 for j in range(slits) if arches): block(m, P(a, r-.08+g.uniform(0, .05), z), (w, .30, h), yaw=a+math.pi/2, seed=i, skip='', jag=.02, arris=.045, col=g.uniform(.74, 1.1)*WARM)
+        if all(OFF(a, TAU*(j+.5)/slits)*r > .95+w/2 for j in range(slits) if arches): block(m, P(a, r-.08+g.uniform(0, .05), z), (w, .30, h), yaw=a+math.pi/2, seed=i, skip='', jag=.02, arris=.045, col=g.uniform(.52, .80)*np.array([1., .94, .84]))
     for j in range(slits if arches else 0):
         a = TAU*(j+.5)/slits; d = P(a, 1, 0); t = np.array([-d[1], d[0], 0]); w = .68; s = .95; Q = lambda x, o, z: d*(math.sqrt(max((r+.02)**2-x*x, 0))+o)+t*x+[0, 0, z]; V = np.linspace(0, math.pi, 10); C = [(-w, .2), (w, .2), *[(w*math.cos(v), s+w*.9*math.sin(v)) for v in V]]
         T.facing(m, 'iwbrick', [Q(x, .03, z) for x, z in C], d, [(x/BAY, z/BAY) for x, z in C], .8)
@@ -114,7 +115,7 @@ def drumfoot(r=6.1, high=2.4, seed=0, slits=5, arches=True):
 def pengate(w=1.9, h=2.3, state='shut', seed=0):
     """The iron gate of a beast pen in its frame, across y = 0, seen from -y: shut, open (pushed up into its slot by two thirds) or burst (its bars bent out toward you and torn from the foot rail)."""
     m = Mesh(); g = rnd(seed, 231); v = (I.v('strap', 0), I.v('strap', 1)); up = h*.66 if state == 'open' else 0.; n = max(5, round(w/.24))
-    for x in (-w/2-.05, w/2+.05): m.beam('iwmetal', (x, .0, 0), (x, .0, h+.1), .11, .09, uvrow=v, up=(0, 1, 0), ends=True); [craft.pin(m, (x, -.07, z), (x, .07, z), .022, I, 'worn', sides=6) for z in (.3, h*.5, h-.1)]
+    for x in (-w/2-.05, w/2+.05): m.beam('iwmetal', (x, .0, 0), (x, .0, h+.1), .11, .09, uvrow=v, up=(0, 1, 0), ends=True); [rod(m, (x, -.07, z), (x, .07, z), .022, I, 'worn', sides=6) for z in (.3, h*.5, h-.1)]
     m.beam('iwmetal', (-w/2-.1, 0, h+.06), (w/2+.1, 0, h+.06), .12, .10, uvrow=v, up=(0, 1, 0), ends=True)
     for z in (.10, h*.36, h*.68, h-.08):
         if state == 'burst' and z < h*.6: continue
@@ -179,7 +180,7 @@ def pen(w=1.9, h=2.3, deep=3.3, seed=0, scorched=False, step=0.):
         m.add(dress.muck(seed=seed % 4, half=(a-.15, deep*.42), straw=150), (0, deep*.5, .0)); from looks import WV as _
     else:
         for i in range(9): p = (g.uniform(-a+.2, a-.2), g.uniform(.4, deep-.3), .0); block(m, p, (g.uniform(.15, .4), g.uniform(.12, .3), g.uniform(.06, .16)), yaw=g.uniform(0, 3), seed=i, arris=.04, jag=.03, col=.28)
-    ironring(m, (a-.06, deep-.9, .95), (1, 0, 0), .085); craft.pin(m, (a+.02, deep-.9, 1.04), (a-.09, deep-.9, 1.04), .018, I, 'worn')
+    ironring(m, (a-.06, deep-.9, .95), (1, 0, 0), .085); rod(m, (a+.02, deep-.9, 1.04), (a-.09, deep-.9, 1.04), .018, I, 'worn')
     for j in range(2 if not scorched else 4):                               # claw marks in threes
         y, z = g.uniform(.5, deep-.6), g.uniform(.6, 1.1); [m.quad('iwearth', (a-.006, y+c*.09, z), (a-.006, y+c*.09+.018, z), (a-.006, y+c*.09+.20, z+.5), (a-.006, y+c*.09+.19, z+.5), None, .25) if False else T.facing(m, 'iwearth', [(a-.006, y+c*.09, z), (a-.006, y+c*.09+.020, z), (a-.006, y+c*.09+.20, z+.5), (a-.006, y+c*.09+.19, z+.5)], (-1, 0, 0), None, .2) for c in range(4)]
     return m
@@ -189,7 +190,7 @@ def roofbeams(r=7.0, hole_=1.6, high=4.05, seed=0, posts=8, rp=5.75):
     """What holds the plank floor over the pit: posts of stone, a ring beam on brackets, spokes to an iron kerb, boards over them. Its zero is the pit's floor."""
     from vault import column
     m = Mesh(); g = rnd(seed, 271)
-    for i in range(posts): a = TAU*(i+.5)/posts; c = Mesh(); column(c, 0, high-.80, .46, seed+i); block(c, (0, 0, -.0), (.66, .66, .22), arris=.05, seed=i, jag=.01); block(c, (0, 0, high-.82), (.62, .62, .20), arris=.05, seed=i, skip='', jag=.01); m.add(c, P(a, rp, 0), a); m.solid(P(a, rp, high/2), (.5, .5, high), a)
+    for i in range(posts): a = TAU*(i+.5)/posts; c = Mesh(); c.box('iwstone', (0, 0, 0), (.41, .41, high-.7), 0); column(c, 0, high-.80, .46, seed+i); block(c, (0, 0, -.0), (.66, .66, .22), arris=.05, seed=i, jag=.01); block(c, (0, 0, high-.82), (.62, .62, .20), arris=.05, seed=i, skip='', jag=.01); m.add(c, P(a, rp, 0), a); m.solid(P(a, rp, high/2), (.5, .5, high), a)
     for i in range(posts):
         a, b = TAU*(i+.5)/posts, TAU*(i+1.5)/posts; p, q = P(a, rp, high-.47), P(b, rp, high-.47); craft.member(m, p, q, .28, .30, W, 'beam0', seed=i, col=.66); u = craft.unit(q-p); [joinery.bracket(m, x+u*s*.30-[0, 0, .15], u*s, W, .62, .58, thick=.14, kind='ogee', col=.62) for x, s in ((p, 1), (q, -1))]
     n = 24
@@ -212,7 +213,7 @@ def ringpost(high=2.1, seed=0):
     from lite import hollow                                                            # noqa: F401
     m = Mesh(); g = rnd(seed, 291); craft.member(m, (0, 0, -.5), (0, 0, high), .34, .34, W, 'beam0', seed=seed, col=.74); block(m, (0, 0, -.12), (.86, .86, .24), arris=.07, jag=.02, seed=seed, skip='b')
     for z, t in ((.16, .12), (high-.14, .10)): craft.hoop(m, (0, 0, z), (0, 0, 1), .34, .34, t, I, 'strap')
-    for a, z in ((0., 1.25), (math.pi/2, .95), (math.pi, 1.45)): d = P(a, 1, 0); craft.pin(m, d*.15+[0, 0, z], d*.22+[0, 0, z], .030, I, 'worn'); ironring(m, d*.235+[0, 0, z-.07], d)
+    for a, z in ((0., 1.25), (math.pi/2, .95), (math.pi, 1.45)): d = P(a, 1, 0); rod(m, d*.15+[0, 0, z], d*.22+[0, 0, z], .030, I, 'worn'); ironring(m, d*.235+[0, 0, z-.07], d)
     for k in range(7): a = k*math.pi/2+g.uniform(-.1, .1); z = g.uniform(.6, 1.5); d = P(round(a/(math.pi/2))*math.pi/2, 1, 0); t = np.array([-d[1], d[0], 0]); x = g.uniform(-.1, .02); [T.facing(m, 'iwwood', [d*.174+t*(x+c*.035)+[0, 0, z], d*.174+t*(x+c*.035+.012)+[0, 0, z], d*.174+t*(x+c*.035+.05)+[0, 0, z+.36], d*.174+t*(x+c*.035+.042)+[0, 0, z+.36]], d, [(0, W.v('end', .4)), (.02, W.v('end', .4)), (.02, W.v('end', .6)), (0, W.v('end', .6))], 1.15) for c in range(4)]
     q = [(.24, 0, 1.12), (.34, .05, .60), (.52, .12, .12), (.80, .25, .03), (1.10, .18, .03), (1.35, .38, .03)]; craft.chain(m, craft.smooth_path([np.array(p) for p in q], .1) if hasattr(craft, 'smooth_path') else q, I, 'bar', .09, .012); craft.hoop(m, (1.50, .46, .03), (0, 0, 1), .30, .30, .05, I, 'strap'); m.solid((0, 0, high/2), (.38, .38, high)); return m
 

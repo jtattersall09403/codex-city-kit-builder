@@ -24,7 +24,7 @@ def pit():
     for a, r, n_ in ((2.1, 3.9, 4), (.3, 4.1, 3), (4.4, 3.6, 5), (5.5, 2.6, 3)):          # gnawed bones, trodden in
         for i in range(n_): p = P(a+g.normal(0, .10), r+g.normal(0, .25), -.05); v = g.uniform(0, 3); L = g.uniform(.10, .22); e = np.array([math.cos(v), math.sin(v), .05])*L; dress.limb(m, [p-e, p, p+e], [.030, .016, .028], 6, np.array([1.5, 1.42, 1.2]))
     for a, r, w_ in ((.9, 3.0, .7), (3.5, 2.2, .55), (5.0, 3.7, .6)):                    # dark where it was wet
-        A_ = np.linspace(0, math.tau, 15); q = P(a, r, -.055); rag = [w_*g.uniform(.55, 1.1) for _ in A_[:-1]]; [m.tris('iwsand', [[q, q+P(A_[i], rag[i], -.004), q+P(A_[(i+1) % 14], rag[(i+1) % 14], -.004)]], [[(.5, .5), (.5+.1*math.cos(A_[i]), .5+.1*math.sin(A_[i])), (.5+.1*math.cos(A_[i+1]), .5+.1*math.sin(A_[i+1]))]], np.array([[[.34, .22, .16], [.80, .68, .55], [.80, .68, .55]]])) for i in range(14)]
+        A_ = np.linspace(0, math.tau, 15); q = P(a, r, -.055); rag = [w_*g.uniform(.55, 1.1) for _ in A_[:-1]]; [m.tris('iwsand', [[q, q+P(A_[i], rag[i], -.004), q+P(A_[(i+1) % 14], rag[(i+1) % 14], -.004)]], [[tuple(v_[:2]/2.1) for v_ in (q, q+P(A_[i], rag[i], 0), q+P(A_[(i+1) % 14], rag[(i+1) % 14], 0))]], np.array([[[.34, .22, .16], [.80, .68, .55], [.80, .68, .55]]])) for i in range(14)]
     d.own('PitFloorLitter', m, section='mending')
     # what hangs and lies about
     for i, a in enumerate((math.radians(-112), math.radians(-67.5), math.radians(157.5), math.radians(22.5))): d.lamp(f'post{i}', P(a if i else math.radians(-112.5), 4.76, 2.35), a+Q if i else math.radians(-112.5)+Q)
@@ -57,8 +57,8 @@ def outside():
     d.put(watch.drumfoot, (0, 0, 0), high=UP, r=6.1); d.put(watch.deckring, (0, 0, UP), r1=5.0, well=(WA, .50, 2.72, 4.15)); d.put(watch.cage, (0, 0, UP), r=5.45, top=9.0, section='iron')
     m = Mesh(); A = np.linspace(0, math.tau, 25); m.poly('iwsand', [P(a, 1.9, .9) for a in A[:-1]], None, .42); tower.ringwall(m, 1.75, .9, UP-.3, 'iwstone', True, n=24, col=.30); d.own('CageUnder', m)          # what one sees through the grate: the sand far down
     half = .62/5.45; a = SPIN-half; d.put(watch.cagegate, P(a, 5.45, UP+.03), SPIN+Q+1.9, name='CageLeaf', section='swing')
-    w = 2.3; d.put(stone.steps, (w/2*-1, -6.25-15*.30, 0), Q, high=UP, wide=w, run=.30, both=True)
-    for s in (-1, 1): d.put(stone.rail, (0, 0, 0), pts=((s*(w/2-.1), -10.3, .35), (s*(w/2-.1), -6.5, UP)), name=f'StepRail{"LR"[s > 0]}', section='iron')
+    w = 2.3; d.put(stone.steps, (w/2*-1, -6.02-15*.30, 0), Q, high=UP, wide=w, run=.30, both=True)
+    for s in (-1, 1): d.put(stone.rail, (0, 0, 0), pts=((s*(w/2-.1), -10.07, .35), (s*(w/2-.1), -6.35, UP)), name=f'StepRail{"LR"[s > 0]}', section='iron')
     # the well of the stair: four walls of stone, a flight, an oak door at its foot
     m = Mesh(); L = 3.3; c0 = WC-WU*L/2; out = WC/np.linalg.norm(WC); ya = math.atan2(WU[1], WU[0]); q = Mesh(); q.add(stone.steps(2.4, 1.26, .262, seed=3), (0, 0, 0), 0)
     n = 12
@@ -100,5 +100,5 @@ def outside():
 
 SCENE = dict(id='cage-watch', title='The cage on the Thorn road', outside=outside, rooms=[pit], hour='dusk', review=True, start=(-7, -19, 15), radius=38,
              line='Giant snakes hunt this road after dark, so the soldiers who watch it sleep in an iron cage that the Legion built for beasts, and the beasts are in the pit below.',
-             views=[('from the road', None, (-10.5, -17.0, 1.75), (0.6, 0, 5.4), 24), ('at the foot of the steps', None, (4.6, -14.4, 1.75), (-.8, -1, 5.0), 21), ('from the well', None, (15.0, -4.0, 1.7), (0, .5, 5.0), 24), ('inside the cage', None, (-.6, -4.5, UP+1.65), (.6, 4, UP+1.0), 17), ('by the scaffold', None, (-15.6, -4.2, 1.75), (-4, 2, 4.6), 24), ('on the sand', 'BeastPit', (-.3, -6.2, 1.68), (1.6, 4.2, 1.15), 17), ('the burst pen', 'BeastPit', (-.8, .6, 1.5), (5.4, 5.8, 1.35), 20), ('the benches', 'BeastPit', (.9, -1.5, 1.6), (-5.0, -4.2, .7), 18)],
+             views=[('from the road', None, (-10.5, -17.0, 1.75), (0.6, 0, 5.4), 24), ('at the foot of the steps', None, (4.6, -14.4, 1.75), (-.8, -1, 5.0), 21), ('from the well', None, (15.0, -4.0, 1.7), (0, .5, 5.0), 24), ('inside the cage', None, (-.6, -4.5, UP+1.65), (.6, 4, UP+1.0), 17), ('by the scaffold', None, (-15.6, -4.2, 1.75), (-4, 2, 4.6), 24), ('on the sand', 'BeastPit', (-.5, -4.75, 1.68), (1.6, 4.2, 1.15), 17), ('the burst pen', 'BeastPit', (-.8, .6, 1.5), (5.4, 5.8, 1.35), 20), ('the benches', 'BeastPit', (.9, -1.5, 1.6), (-5.0, -4.2, .7), 18)],
              stands_for=['outpost-23-m64', 'blackrose-prison', 'fort-reedmoth', 'imperial-ruin-22-m105'])

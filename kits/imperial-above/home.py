@@ -5,6 +5,7 @@ from looks import B, F, I, W, WH, WV                                            
 from lite import craft, drape, hoist, joinery
 from lite.mesh import Mesh
 from vault import block, rnd
+from stone import rod
 GREY, RUST_, SEA = (.34, .33, .30), (.52, .20, .14), (.20, .33, .33)
 
 
@@ -16,7 +17,7 @@ def cot(seed=0, col=(.34, .33, .30), stripe=(.52, .20, .14)):
         for y in (-l/2+.06, l/2-.06): joinery.turn(m, (x, y, 0), (0, 0, 1), joinery.FINIALS['stack'], W, r=.055, h=.26, sides=8); joinery.finial(m, (x, y, .36), (0, 0, 1), W, 'knob', r=.05, h=.30 if y > 0 else .12)
     for y in (-l/2+.06, l/2-.06): craft.member(m, (-w/2, y, .31), (w/2, y, .31), .06, .12, W, 'beam0', seed=seed+1, col=.8)
     for z in (.50, .62): craft.member(m, (-w/2+.05, l/2-.06, z), (w/2-.05, l/2-.06, z), .03, .08, W, 'board1', seed=seed+2, col=.85)
-    drape.bed(m, (0, 0, .34), l-.16, w-.14, WV, col=col, yaw=math.pi/2, seed=seed, stripes=[(.12, .17, stripe), (.20, .22, stripe)]); m.solid((0, 0, .26), (w, l, .52)); return m
+    drape.bed(m, (0, 0, .375), l-.16, w-.03, WV, col=col, yaw=math.pi/2, seed=seed, stripes=[(.12, .17, stripe), (.20, .22, stripe)]); m.solid((0, 0, .26), (w, l, .52)); return m
 
 
 def bunkbed(seed=0, col=GREY, stripe=RUST_, made=(True, True)):
@@ -32,7 +33,7 @@ def bunkbed(seed=0, col=GREY, stripe=RUST_, made=(True, True)):
         if made[k]: drape.bed(m, (0, y, z+.07), L-.24, D-.20, WV, col=np.array(col)*g.uniform(.85, 1.2), yaw=0., seed=seed*3+k, tick_h=.12, over=.16, stripes=[(.12, .17, stripe), (.20, .22, stripe)])
         m.solid((0, y, z+.04), (L, D, .18))
     for q in (-1, 1): craft.member(m, (.66+q*.16, y-D/2-.06, .0), (.66+q*.16, y-D/2-.02, 1.42), .045, .055, W, 'beam1', seed=q+3, col=.84)
-    for z in (.30, .58, .86, 1.12): craft.pin(m, (.46, y-D/2-.045, z), (.86, y-D/2-.045, z), .017, W, 'edge', sides=6)
+    for z in (.30, .58, .86, 1.12): rod(m, (.46, y-D/2-.045, z), (.86, y-D/2-.045, z), .017, W, 'edge', sides=6)
     return m
 
 
@@ -45,7 +46,7 @@ def seabed(seed=0, w=1.15, l=2.1, col=SEA, stripe=(.80, .72, .55)):
         for i in range(1, n): joinery.turn(m, (-w/2+.05+(w-.1)*i/n, y, .34), (0, 0, 1), joinery.BALUSTERS['spindle'], WH, r=.022, h=h-.45, sides=6, col=paint)
         craft.member(m, (-w/2+.05, y, .33), (w/2-.05, y, .33), .05, .13, WH, 'beam1', seed=seed+1, col=paint)
     for x in (-w/2+.05, w/2-.05): craft.member(m, (x, -l/2+.06, .33), (x, l/2-.06, .33), .05, .14, WH, 'beam0', seed=seed+2, col=paint)
-    drape.bed(m, (0, 0, .36), l-.22, w-.14, WV, col=col, yaw=math.pi/2, seed=seed, stripes=[(.10, .13, stripe), (.16, .24, stripe), (.27, .30, stripe)]); m.solid((0, 0, .28), (w, l, .56)); return m
+    drape.bed(m, (0, 0, .405), l-.22, w-.03, WV, col=col, yaw=math.pi/2, seed=seed, stripes=[(.10, .13, stripe), (.16, .24, stripe), (.27, .30, stripe)]); m.solid((0, 0, .28), (w, l, .56)); return m
 
 
 def gatewinch(w=2.7, high=3.1, seed=0):

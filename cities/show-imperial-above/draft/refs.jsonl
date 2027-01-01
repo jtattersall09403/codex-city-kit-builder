@@ -111,7 +111,7 @@
 {"id": "ia/9cb695dfdf2ba0", "key": "ARGIaTowerD6p3Fl0p04p28p0Hi10p4LoSwSe8StTornW6p3", "section": "fort shell", "pos": [15239.0, -987.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/b7a51f5e61ec30", "key": "ARGIaCurtainHi5p2HoX4p0KindSlitW0p2Z01p4H1p25RoundFalseX10p5341b40fc", "section": "fort shell", "pos": [12901.0, 259.0, 0.0], "turn": 1.5708, "scale": 1.0}
 {"id": "ia/8ad540c38cd9e1", "key": "ARGIaCurtainHi5p2Lo16p8Se10StStump", "section": "fort shell", "pos": [15204.0, -770.0, 0.0], "turn": 4.7124, "scale": 1.0}
-{"id": "ia/e558c329861b8b", "key": "ARGIaStepsHi5p2Ru0p29Se2Wi1p34", "section": "fort shell", "pos": [13090.7, -956.2, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/e558c329861b8b", "key": "ARGIaStepsHi5p2Ru0p3Se2Wi1p34", "section": "fort shell", "pos": [13072.5, -956.2, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/20073026d8d24e", "key": "ARGIaFortStairHead", "section": "fort shell", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/1e2b9ffcad22fc", "key": "ARGIaFortWalkRailPtm14p399999999999999m15p045p2m5p550000000000001m15p045p2", "section": "fort iron", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/a438733e333163", "key": "ARGIaDoorGateRoomH2p12He0p2W1p18", "section": "fort door", "pos": [13734.0, -938.7, 366.8], "turn": 1.5708, "scale": 1.0}
@@ -120,7 +120,7 @@
 {"id": "ia/55021eaf85a5a0", "key": "ARGIaLeafBarredShutH2p12He0p2W1p18", "section": "fort fixed", "pos": [14084.7, 862.4, 5.6], "turn": 0.0, "scale": 1.0}
 {"id": "ia/47563b4e298042", "key": "ARGIaFortNailed", "section": "fort mending", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/327da64d195c29", "key": "ARGIaTowerBa4p1D7p4Fl0p04p2Hi7p6HoSX3p8KindSlitW0p2Z04p9H1p2fc02db68", "section": "fort shell", "pos": [14798.0, 973.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/b1545d538636c3", "key": "ARGIaForgeWallBuFalseHi3p6Lo6p3Se13TeFunctionStubAt0X7F1Da470E520Th0p9WaFalse", "section": "fort shell", "pos": [13118.0, 147.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/b1545d538636c3", "key": "ARGIaForgeWallBuFalseHi3p6Lo6p3Se13TeFunctionStubAt0X7Fc850142660Th0p9WaFalse", "section": "fort shell", "pos": [13118.0, 147.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/42d4a33b29e791", "key": "ARGIaLeantoD3p1Hi2p45Ri1p1Se3W5p0", "section": "fort shell", "pos": [13356.0, 143.5, 4.2], "turn": 0.0, "scale": 1.0}
 {"id": "ia/2841010c34da8b", "key": "ARGIaStackHi6p3Se2", "section": "fort shell", "pos": [13251.0, 182.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/42447b6b95f7ed", "key": "ARGIaForgeHearth", "section": "fort shell", "pos": [13251.0, 143.5, 4.2], "turn": 0.0, "scale": 1.0}
@@ -276,7 +276,7 @@
 {"id": "ia/5fc28f15e6afa9", "key": "ARGIaWalk4", "section": "street walks", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/abcdb7c5982c0f", "key": "ARGIaRoofWalk", "section": "street walks", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/07734cb399e96b", "key": "ARGIaRoofWalk2", "section": "street walks", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/c124368076f2f3", "key": "ARGIaRoofLadder", "section": "street walks", "pos": [42609.0, 434.0, 52.5], "turn": 6.1832, "scale": 1.0}
+{"id": "ia/c124368076f2f3", "key": "ARGIaRoofLadder", "section": "street walks", "pos": [42322.0, 502.6, 52.5], "turn": 0.0, "scale": 1.0}
 {"id": "ia/505eea91123862", "key": "ARGIaRoofDeck", "section": "street walks", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/be049efc2a994b", "key": "ARGIaWorksCanopy", "section": "street mending", "pos": [42238.0, 623.0, 369.6], "turn": 0.0, "scale": 1.0}
 {"id": "ia/a5e92151ef5c51", "key": "ARGIaStreetBoat0", "section": "street landing", "pos": [41748.0, 182.0, -8.4], "turn": 6.0332, "scale": 1.0}

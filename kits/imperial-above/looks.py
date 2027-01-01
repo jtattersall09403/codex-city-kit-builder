@@ -12,6 +12,7 @@ for p in (ROOT/'kits/core', ROOT/'kits/imperial-workings', Path(__file__).resolv
 import hashlib, time                                                                  # noqa: E402,E401
 from concurrent.futures import ProcessPoolExecutor                                    # noqa: E402
 from sheets import cliff, cloth, embers, fibre, field, glass, leaf, masonry, metal, moss, plaster, roof, root, strand, weave, wood       # noqa: E402
+PANES = glass.Window(tints=(((112, 104, 74), .42), ((88, 104, 90), .26), ((132, 116, 78), .18), ((66, 92, 90), .14)), inside=.85, even=.30, dirt=.75, tilt=.8)          # old panes: no two the same, some put in from other windows, grimed at the lead
 from lite import craft, grown, mesh, wares                                                 # noqa: E402
 MAPS = ROOT/'work/imperial-above/maps'; BAY = 4.2; S = masonry.Stone
 STONE = S(base=(112, 110, 101), pale=(160, 156, 141), joint=(70, 66, 56), others=(((104, 98, 84), .24), ((124, 124, 116), .20), ((96, 98, 92), .14), ((120, 104, 86), .06)), grain='rock_08', high=(.24, .46), long=(.38, 1.02), gap=.010, split=.16, deep=.016, proud=.014, tilt=.005, corner=.030, chips=.75,
@@ -44,8 +45,8 @@ def _embers(): C, h, s, m, _, g = embers.embers(); return C, h, s, m, g
 
 
 PAINT = dict(iwdress=lambda: cliff.face(DRESS), iwcloth=lambda: cloth.cloth(CLOTH), iwstone=lambda: masonry.stone(STONE), iwbrick=lambda: masonry.stone(BRICK), iwflag=lambda: masonry.stone(FLAG), iwearth=lambda: cliff.face(EARTH), iwsand=lambda: cliff.face(SAND), iwrock=lambda: cliff.face(ROCK), iwrose=lambda: plaster.plaster(ROSE), iwlime=lambda: plaster.plaster(LIME),
-             iwwood=lambda: wood.timber(OAK, n=2048), iwfibre=_fibre, iwmetal=lambda: metal.pair(IRON, BRONZE), iwslate=lambda: roof.roof(SLATE), iwtile=lambda: roof.roof(TILE), iwleaf=lambda: leaf.leaf(LEAF), iwmoss=lambda: moss.moss(), iwglass=lambda: glass.window(glass.Window()), iwweave=lambda: weave.weave(WEAVE), iwbark=lambda: root.strand()[:4], iwember=_embers)
-SETTING = dict(iwdress=DRESS, iwcloth=CLOTH, iwstone=STONE, iwbrick=BRICK, iwflag=FLAG, iwearth=EARTH, iwsand=SAND, iwrock=ROCK, iwrose=ROSE, iwlime=LIME, iwwood=OAK, iwfibre=FIBRE, iwmetal=(IRON, BRONZE), iwslate=SLATE, iwtile=TILE, iwleaf=LEAF, iwmoss='', iwglass=glass.Window(), iwweave=WEAVE, iwbark='', iwember='')
+             iwwood=lambda: wood.timber(OAK, n=2048), iwfibre=_fibre, iwmetal=lambda: metal.pair(IRON, BRONZE), iwslate=lambda: roof.roof(SLATE), iwtile=lambda: roof.roof(TILE), iwleaf=lambda: leaf.leaf(LEAF), iwmoss=lambda: moss.moss(), iwglass=lambda: glass.window(PANES), iwweave=lambda: weave.weave(WEAVE), iwbark=lambda: root.strand()[:4], iwember=_embers)
+SETTING = dict(iwdress=DRESS, iwcloth=CLOTH, iwstone=STONE, iwbrick=BRICK, iwflag=FLAG, iwearth=EARTH, iwsand=SAND, iwrock=ROCK, iwrose=ROSE, iwlime=LIME, iwwood=OAK, iwfibre=FIBRE, iwmetal=(IRON, BRONZE), iwslate=SLATE, iwtile=TILE, iwleaf=LEAF, iwmoss='', iwglass=PANES, iwweave=WEAVE, iwbark='', iwember='')
 GLOWS = ('iwglass', 'iwember'); BIG = ('iwdress', 'iwstone', 'iwbrick', 'iwflag', 'iwearth', 'iwrock', 'iwrose', 'iwlime', 'iwwood', 'iwfibre', 'iwbark')
 mesh.TILE.update({k: BAY for k in ('iwdress', 'iwstone', 'iwbrick', 'iwflag', 'iwearth', 'iwsand', 'iwrock', 'iwchalk', 'iwtrod')}); mesh.TILE.update(iwwood=2., iwslate=2., iwtile=4., iwrose=4., iwlime=4., iwbark=2.4, water=4.)
 W = craft.Stock('iwwood', wood.rows(), wood.METRES, hewn=.8); WH = craft.Stock('iwwood', wood.rows(), wood.METRES, hewn=.5)              # frames and decks; furniture and joinery
