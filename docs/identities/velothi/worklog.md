@@ -589,3 +589,11 @@ Owner reported 9% remaining at 00:47 UTC. Corrected the collapsed radial UVs on 
 The wash rack gained tarred opaque loops and hanging folds. Its reader still found a regular grid across the domes at 94/96.3. Bias seams first distorted the grain at 92/94.92. Mapped the skins in metres from each centre line, sank the stitches and laid separate lapped roof stones on the barn. Corrected a roof variable that shadowed the collision dimensions. The reader initially counted C4, then checked the RiceBank basket and stool against the Explorer prop definitions and excluded those stand-ins under the owner ruling. Final farm exterior 95/95.82. Keep all five farm builds. Next the Silk Courts.
 
 15 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 2 short readings block handover.
+
+### 01 January 2027 at 02:14 UTC
+
+Owner allowance handover for review. All five scenes and twelve rooms are included. The archer shelter gained a lamp and web turns, the gate two open bronze-bound leaves and the ribs rooted mats. Swung the left leaf clear of the measured basket. First exterior reading 83/81.2 failed lamp spacing. Gave the shelter light from the nearby bracket, laid broken paving and added growth. The new reader scored 79/80.6, up from 58/58.27 at the last sitting. Start next with the lamp recess, awning attachments and torn strands. In the pit replaced opaque sheets with separate threads, added keeper ledges, pulleys and corbels, and left a gap for the first keeper’s urn after the placement check. Pit now 88/87.9, up from 70/67.83. Next break up the paving, lighten the threads and round the chain links. Budget by active time is an estimate. Reserve the final stretch for clean import and staging. Both Silk Courts readings remain short of sign-off.
+
+15 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 2 short readings block handover.
+
+The register read the Reed Gate prefix on shutters and paving as a modelled reed. Named the masonry and joinery for the Webspinner and identified the growth attached to the rib walls as a wall climber. No change to geometry, furnishings or plant rows. The complete rebuild returned zero register faults, 125 tests passed, and only the two Silk Courts readings remain short.

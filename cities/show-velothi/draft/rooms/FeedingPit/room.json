@@ -676,6 +676,48 @@
    "section": "velothi/FeedingPit"
   },
   {
+   "id": "velothi/a0c3625ab8bf3665",
+   "mesh": "ARGVsWellCorbels0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/de52197f711d7ef1",
+   "mesh": "ARGVsWellCorbels1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/b3d0f9434031a29c",
+   "mesh": "ARGVsWellCorbels2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
    "id": "velothi/a14d19b8384d8988",
    "mesh": "ARGVsLeaf",
    "type": "DOOR",
@@ -704,6 +746,20 @@
    "section": "velothi/FeedingPit"
   },
   {
+   "id": "velothi/d0143d7352f8ce1a",
+   "mesh": "ARGVsWinchBearing",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.47,
+    0.08,
+    8.94
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
    "id": "velothi/a68067b1ccd27d36",
    "mesh": "ARGVsFeedingCage0",
    "type": "STAT",
@@ -714,6 +770,20 @@
     8.94
    ],
    "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/9fc9ea3a83483714",
+   "mesh": "ARGVsWinchBearing",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.51,
+    0.08,
+    8.94
+   ],
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/FeedingPit"
   },
@@ -774,6 +844,20 @@
    "section": "velothi/FeedingPit"
   },
   {
+   "id": "velothi/ff625e0e58d3b757",
+   "mesh": "ARGVsKeeperLedge2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.349,
+    -4.349,
+    6.898
+   ],
+   "yaw": -2.35619,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
    "id": "velothi/2654b094aad2ea0c",
    "mesh": "ARGVsKeeperRuby",
    "type": "STAT",
@@ -784,6 +868,20 @@
     9.058
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/916f8456ed971b88",
+   "mesh": "ARGVsKeeperLedge5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.682,
+    2.354,
+    5.67
+   ],
+   "yaw": -1.1781,
    "scale": 1.0,
    "section": "velothi/FeedingPit"
   },
@@ -802,6 +900,20 @@
    "section": "velothi/FeedingPit"
   },
   {
+   "id": "velothi/fa54e87ed52e8dba",
+   "mesh": "ARGVsKeeperLedge7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.354,
+    5.682,
+    5.67
+   ],
+   "yaw": -0.3927,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
    "id": "velothi/e74271a61a0aa756",
    "mesh": "ARGVsKeeperRuby",
    "type": "STAT",
@@ -812,6 +924,20 @@
     7.83
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/596134b712f309a2",
+   "mesh": "ARGVsKeeperLedge9",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.354,
+    5.682,
+    5.67
+   ],
+   "yaw": 0.3927,
    "scale": 1.0,
    "section": "velothi/FeedingPit"
   },
@@ -830,6 +956,20 @@
    "section": "velothi/FeedingPit"
   },
   {
+   "id": "velothi/f30ba9066208da7f",
+   "mesh": "ARGVsKeeperLedge11",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.682,
+    2.354,
+    5.67
+   ],
+   "yaw": 1.1781,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
    "id": "velothi/b82fe0d781036133",
    "mesh": "ARGVsKeeperRuby",
    "type": "STAT",
@@ -844,6 +984,20 @@
    "section": "velothi/FeedingPit"
   },
   {
+   "id": "velothi/5861334a0e356ff1",
+   "mesh": "ARGVsKeeperLedge13",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.682,
+    -2.354,
+    5.67
+   ],
+   "yaw": 1.9635,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
    "id": "velothi/15784efd1fe99c58",
    "mesh": "ARGVsKeeperRuby",
    "type": "STAT",
@@ -854,6 +1008,20 @@
     7.83
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/cdfc8a504f6d887e",
+   "mesh": "ARGVsKeeperLedge15",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.354,
+    -5.682,
+    7.48
+   ],
+   "yaw": 2.74889,
    "scale": 1.0,
    "section": "velothi/FeedingPit"
   },

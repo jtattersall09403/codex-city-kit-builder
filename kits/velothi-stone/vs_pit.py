@@ -223,3 +223,84 @@ def captive(drop, h, open_):
     tube(m, METAL, [(.10*math.cos(a), 0., -drop+.092+.10*math.sin(a))
                     for a in np.linspace(0, math.tau, 13)], .022, 6)
     return m
+
+
+def bearing():
+    """Two cheek plates carry the stone sheave, with a peened central pin."""
+    m=Mesh()
+    axis=np.array([0.,1.,0.])
+    for sign in (-1,1):
+        d=axis*sign
+        for r in (.24,.34):
+            tube(m,METAL,[.151*d+r*np.array([math.cos(a),0.,math.sin(a)])
+                          for a in np.linspace(0.,math.tau,25)],.021,6,(1.52,1.04,.63))
+        for j in range(8):
+            a=j*math.pi/4
+            v=np.array([math.cos(a),0.,math.sin(a)])
+            craft.turned(m,.149*d+.29*v,d,[(0,.032),(.024,.037),(.048,.02)],BRZ,"plate",7)
+        for side in (-1,1):
+            craft.member(m,.236*d+.15*Z,.236*d+[.52*side,0,.63],.068,.079,BRZ,"strap",arris=.009)
+        for h in (.23,.42,.62,.79):
+            craft.turned(m,.265*d+h*Z,d,[(0,.036),(.037,.047),(.058,.026)],FE,"bar",6)
+    return m
+
+
+def brackets(index):
+    """Corbel pairs under the ramp with a projecting nosing and two hanging rings."""
+    import vs_wall
+    m=Mesh()
+    for i in range(4):
+        j=index*4+i
+        a,b=ray(j-.5),ray(j+.5)
+        c=ray(j)
+        h=6.6*min(1.,(13.5-j)/13)
+        if h<1.27 or j==10:  # Standing clearance for the first keeper’s urn.
+            continue
+        for k in range(3):
+            x=4.48+.37*k
+            craft.member(m,a*x+(h-.67)*Z,b*x+(h-.42)*Z,.29,.25,
+                         made.STONE,"rib",arris=.027,col=.77+.1*k)
+        for k in range(4):
+            vs_wall._spalled(m,c*(5.74-.16*k)+(h-1.35+.195*k)*Z,
+                             (.51+.082*k,.94+.31*k,.265),j*STEP,0.,.75+.09*k,88+j*7+k)
+        _ring(m,c*3.89+Z*(h-.31),-c,.157)
+    return m
+
+
+def well_lip(i):
+    """The wet ledge under one keeper recess. Local -Y faces the pit."""
+    import vs_wall
+    m=Mesh()
+    for j in range(3):
+        vs_wall._spalled(m,((j-1)*.676,0,-.217),(.67,.54,.211),0.,0.,.94,77*i+j)
+    for side in (-1,1):
+        x=.62*side
+        for j in range(3):
+            vs_wall._spalled(m,(x,.087-.031*j,-.695+.157*j),
+                             (.31+.061*j,.31+.076*j,.192),0.,0.,.84,8*i+j)
+        _ring(m,np.array([x,-.152,-.454]),np.array([0.,-1.,0.]),.107)
+    return m
+
+
+def gossamer(corners,sag,seed):
+    """A free web across the well mouth. Each cross thread lands on a radial."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    a,b,c,d=np.asarray(corners,float)
+    rim=[]
+    for p,q in ((a,b),(b,c),(c,d),(d,a)):
+        for t in np.linspace(0,1,7,endpoint=False):
+            rim.append((1-t)*p+t*q-.19*math.sin(t*math.pi)*Z)
+    rim=np.array(rim)
+    mid=rim.mean(axis=0)-Z*sag
+    q=np.linspace(.025,1.,10)[:,None,None]
+    grid=mid+(rim-mid)*q-Z*np.sin(math.pi*q)*rng.uniform(.07,.41,(1,len(rim),1))
+    for line in grid.transpose(1,0,2):
+        tube(m,made.ASH,line,rng.uniform(.004,.012),3,(1.65,1.61,1.49))
+    for j,line in enumerate(grid):
+        for p,v in zip(line,np.roll(line,-1,axis=0)):
+            if j!=9 and rng.random()<.34:
+                continue
+            tube(m,made.ASH,[p,(p+v)*.5-Z*rng.uniform(.012,.076),v],
+                 .013 if j==9 else .005,3,(1.49,1.46,1.38))
+    return m

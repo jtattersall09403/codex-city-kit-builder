@@ -1,182 +1,194 @@
 {
- "leave": "Turn the gates three ways as at Virtluush. The study lines them up and makes too much of the standing water.",
+ "leave": "Turn the gates three ways as at Virtluush. The study lines them up and makes too much of the standing water. The carriers’ baskets and sacks are measured held stand-ins. Compare grouping and presence, leave their proxy materials out.",
  "study_sha": "bc129e327ac813eba076180e76c0243da550cd7b975e16dbffd87e4efcff1716",
  "renders": [
-  "large-silk-courts-1.jpg",
-  "large-silk-courts-5.jpg"
+  "yard196silk-courts-1.jpg",
+  "yard196silk-courts-2.jpg",
+  "yard196silk-courts-3.jpg",
+  "yard196silk-courts-4.jpg",
+  "yard196silk-courts-5.jpg",
+  "yard196silk-courts-6.jpg",
+  "yard196silk-courts-7.jpg",
+  "yard196silk-courts-8.jpg"
  ],
  "renders_sha": [
-  "c60776e51712277bf881333b24625ab667609ab4b1b05fcc2437249efe4f48cb",
-  "f25b47da50e3baa475f0600229a4bbbd37c945b7cf0bad6ed18202e782bba13f"
+  "660b12ea4b8cf9e9fe30f2512a32f0af0e701c6899930f9c4e6c1b81c7647a10",
+  "b8e4ce908da112f9e2ec0312084dd3b78aa53bb958c0de4d9dfb25b106070e9a",
+  "22ae52459463b424c4e899f1e92db4934cab567112c9741582eabb235519f9ca",
+  "eca2691e947865a2313ecb2e52c5039fe10f5cd5bbdb53383e8eaf45ae78d727",
+  "1c3e76ed4e663ad70d68cc3f2535f63eacb46765bf831c79a796a8e2d170ee4c",
+  "0ecbdba9b8ce831a92a343054ff9aed1d720eea29c8072a128f9bfc6a4a6a221",
+  "7695d92ad684fee2245503350d3667b7bd58bd01a69259a17aa74b0bfeb3e910",
+  "9d6092b1949f3989e683b8966a49a866c56069a4763951e8b8a6901933d84ae3"
  ],
  "whole": {
-  "score": 58,
-  "says": "The study has more depth and fullness. Bare pavement dominates the foreground, the ribs stand clear of any growth, and the lights lose depth after one doorway."
+  "score": 79,
+  "says": "The study is richer in the way silk gathers around tears and anchors, the weathering of the shell ribs and the depth and finish of the lamp surrounds. Thick angular cords visually crowd the gate while the stone behind it has little growth or relief."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Red glass pendant with aged cap and finial in deep oval niche under trailing moss.",
+   "shows": "Red glass pendant with aged cap and finial against an oval surround below trailing moss.",
    "ours": [
-    2.7,
-    3.6,
-    4.3,
-    6.4
+    1.3,
+    4.8,
+    3.5,
+    8
    ],
-   "render": 1,
-   "there": "Faceted red lamp in a metal cage on a wall bracket.",
-   "says": "The glass looks opaque and evenly lit. The study has richer reflections, aged fittings and a deep stone setting.",
-   "score": 56
+   "render": 3,
+   "there": "Red faceted pendant in a cage beside a stepped oval moulding on solid courses.",
+   "says": "The study has a deeper niche, varied patina on the turned fittings, textured glass and growth spilling across the rim. The cage and moulding here have plain sharp edges.",
+   "score": 67
   },
   {
    "square": "A2",
    "shows": "Upper arch cut deep into banded stone, with hanging growth along the parapet.",
    "ours": [
-    3.5,
-    2.4,
-    5.8,
-    5.1
+    2.7,
+    2.3,
+    6.4,
+    5.5
    ],
-   "render": 1,
-   "there": "Web border around arch crown, fan capitals and a few trailing fronds.",
-   "says": "Repeated caps and short sprays give less variation in depth, wear and growth than the study.",
-   "score": 73
+   "render": 8,
+   "there": "Incised arch below a scalloped parapet with clustered growth.",
+   "says": "The crown and arch carry fine incisions. The study has more layers of projecting stone and long strands of growth following the joints.",
+   "score": 85
   },
   {
    "square": "A3",
    "shows": "Silk drawn into long cords at the corners with fine webbing around tears and a drooping hem.",
    "ours": [
-    4.5,
     0,
-    9,
-    3
+    0.3,
+    5.4,
+    4.9
    ],
-   "render": 1,
-   "there": "Broad perforated sheet on a dark cord, with two angular loose ties.",
-   "says": "The study carries tension through fine strands to the corners. Here the hem is stiff and the holes break up the fabric without pulling it into folds.",
-   "score": 68
+   "render": 6,
+   "there": "Torn sheets and many crossing strands converge at the high rib.",
+   "says": "The study draws the fibres into tapering rims around each tear. Here the holes have abrupt ragged boundaries and the thick cords cross independently of them.",
+   "score": 74
   },
   {
    "square": "A4",
    "shows": "Overlapping curved rib tips with chipped crowns, moss and trailing strands.",
    "ours": [
-    6.4,
-    2.4,
-    8.6,
+    3.8,
+    0.6,
+    7.6,
     5.3
    ],
-   "render": 1,
-   "there": "Grooved ribs meet at a clean angular peak.",
-   "says": "The study has more layers of ribs, rough broken ends and moss running over the edges.",
-   "score": 51
+   "render": 6,
+   "there": "Pointed rib crowns with seams, profiled edges and hanging vines.",
+   "says": "The study has more small chips, pitting and embedded growth across each crown. Here the stone between joints is smooth and the vine clusters repeat.",
+   "score": 80
   },
   {
    "square": "B1",
    "shows": "Ragged market awning on lashed poles, raised corners, slack panels and pendant light.",
    "ours": [
     0,
-    3.1,
-    2.4,
-    7
+    0,
+    7.3,
+    6.4
    ],
-   "render": 1,
-   "there": "Thin cords and disconnected patches of silk above the stall.",
-   "says": "The awning nearly disappears against the wall. It lacks the study’s legible folds, lashed supports and weight at the corners.",
-   "score": 42
+   "render": 2,
+   "there": "Curved market sheet with fine filaments, seams and thick zigzag cords below.",
+   "says": "The study has convincing ties and folds at each support. The thick angular lower strands here bend sharply in midair and separate from the fabric.",
+   "score": 68
   },
   {
    "square": "B2",
    "shows": "Portal framing successively smaller gates, paired red lights and slung silk.",
    "ours": [
-    3.2,
-    4,
-    6.1,
-    7.9
+    2.9,
+    3.5,
+    6.4,
+    8.3
    ],
-   "render": 1,
-   "there": "Two bracket lights frame a web arch with one pendant and a door beyond.",
-   "says": "The study carries richer layers of red glass, silk and gate hardware into the distance. The rear wall here is mostly bare.",
-   "score": 71
+   "render": 8,
+   "there": "Deep engraved gateway with two side lamps, a second lit arch and a raised threshold.",
+   "says": "Layered arches and lamps have depth. The study carries finer growth and surface wear from the gate into the next court.",
+   "score": 90
   },
   {
    "square": "B3",
    "shows": "Gate leaf with inset boards, raised metal scrolls, patina and broad hinge.",
    "ours": [
-    4.2,
-    5.3,
-    5.8,
-    8.7
+    5.17,
+    3.9,
+    6.2,
+    8.3
    ],
-   "render": 2,
-   "there": "Planked door with radial bands, central boss and ring pull.",
-   "says": "The bands barely stand off the planks. The study shows deeper relief, more substantial hardware and varied metal wear.",
-   "score": 67
+   "render": 8,
+   "there": "Timber gate with raised radial ornament, cross rails and a bronze edge.",
+   "says": "The study has more worked hardware and uneven corrosion. The edge here has short repeating green streaks and the broad planks have little wear near the straps.",
+   "score": 81
   },
   {
    "square": "B4",
    "shows": "Broken and standing ribs intersect a pierced wall with deep openings and moss at the foot.",
    "ours": [
-    6.2,
+    2.4,
     3,
-    10,
-    9.5
+    7.5,
+    10
    ],
-   "render": 1,
-   "there": "Spaced fluted uprights and a short rib against a low wall.",
-   "says": "The lower ribs lack the study’s interlocking depth, weathered fractures and moss at the joints.",
-   "score": 50
+   "render": 6,
+   "there": "Fluted ribs overlapping low masonry with broken ends and hanging foliage.",
+   "says": "The study has richer intersecting depths and stone fractures. The lower ribs here stay uniformly smooth and clean where they meet the wall and paving.",
+   "score": 78
   },
   {
    "square": "C1",
    "shows": "Cluster of open lattice baskets, weathered jar, cloth and boxes beside the gate.",
    "ours": [
-    2.6,
-    6.6,
-    4.2,
-    9.2
+    6.3,
+    5.8,
+    9.2,
+    10
    ],
-   "render": 1,
-   "there": "One covered hamper and two similar tied sacks in a line.",
-   "says": "The study packs more varied shapes and finishes together. The sacks lack folds and the basket lacks depth between its strands.",
-   "score": 46
+   "render": 2,
+   "there": "A basket and two sacks grouped beside the gate.",
+   "says": "Excluded held stand-ins. The group is present beneath the stall canopy.",
+   "score": null
   },
   {
    "square": "C2",
    "shows": "Staggered path stones with broken edges, varied sheen and sprouts between slabs.",
    "ours": [
-    3.3,
-    7.6,
-    5.9,
-    10
+    3.8,
+    7.7,
+    6.8,
+    8.9
    ],
    "render": 1,
-   "there": "Flat rows of rectangular stones with dark joints, scratches and red light.",
-   "says": "The study varies slab height, edge damage and surface sheen more, with growth in the joints.",
-   "score": 64
+   "there": "Staggered thick slabs with open fractures and tiny leaves.",
+   "says": "Comparable edge depth and grit. The study has more varied joint widths and threads of grass in the seams.",
+   "score": 94
   },
   {
    "square": "C3",
    "shows": "Uneven raised stone edging with grass breaking the line at the gate foot.",
    "ours": [
-    5,
-    7,
-    7.2,
-    9.3
+    5.2,
+    7.4,
+    8.7,
+    10
    ],
-   "render": 1,
-   "there": "Paving runs level to the arch and rib bases.",
-   "says": "The study separates the path from its edge with a worn curb and broken seams. The flat run here has little relief or growth at the base.",
-   "score": 53
+   "render": 8,
+   "there": "Raised stone kerb with softened corners and cracked adjacent paving.",
+   "says": "The study has more changes of level and small rooted tufts interrupting the kerb joints.",
+   "score": 89
   },
   {
    "square": "C4",
    "shows": "Pool and lilies with dense reeds along the bank.",
    "ours": null,
    "render": 1,
-   "there": "No pool visible.",
-   "says": "Water and free plants are excluded. The brief also discounts standing water.",
+   "there": "No pool included in this comparison.",
+   "says": "Water and freestanding bank plants are excluded.",
    "score": null
   }
  ],
- "whole_sha": "1217014252a62d398da4b8999900ae8f5c72bacb45deba7b535f924fe435f7d0"
+ "whole_sha": "9a1685ea42798962db3303425b19c225b48767f985d5419e0b362c0acacc2a0f"
 }

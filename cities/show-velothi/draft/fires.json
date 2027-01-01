@@ -674,5 +674,25 @@
   "reach": 7.3,
   "strength": 0.0,
   "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/watch",
+  "kind": "lantern",
+  "at": [
+   35952.0,
+   7357.7,
+   226.1
+  ],
+  "light": false,
+  "fixture": "ARGVsLampCage9",
+  "colour": [
+   1.0,
+   0.27,
+   0.12
+  ],
+  "why": "the bracket at the outer gate lights the reed shelter",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
  }
 ]

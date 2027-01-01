@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 01:50 UTC
+## Current sitting, 01 January 2027 at 02:14 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 971 files of the earlier de12eda3 snapshot at export 9bc7313f. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 971 files of the earlier cd82dd0d snapshot at export fe816f03. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -21,8 +21,8 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | CalfShed | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | StoneBarn | 96 | 96.42 | 12 | equal | Keep the approved build. |
 | CuringHouse | 95 | 95.50 | 12 | equal | Keep the approved build. |
-| silk-courts | 58 | 58.27 | 11 | short | B1 · The awning nearly disappears against the wall. It lacks the study’s legible folds, lashed supports and weight at the corners. |
-| FeedingPit | 70 | 67.83 | 12 | short | A2 · Opaque streaks overwhelm the silk. The study resolves individual strands across gaps and rounded links all the way to the crown. |
+| silk-courts | 79 | 80.60 | 10 | short | A1 · The study has a deeper niche, varied patina on the turned fittings, textured glass and growth spilling across the rim. The cage and moulding here have plain sharp edges. |
+| FeedingPit | 88 | 87.92 | 12 | short | C4 · The study has distinctly broken slab outlines, granular wear and deep losses along the joints. The ramp surface has little relief. |
 
 ### Continue here
 
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 01:50 UTC
+## Checkpoint on 01 January 2027 at 02:14 UTC
 
-The wash rack gained tarred opaque loops and hanging folds. Its reader still found a regular grid across the domes at 94/96.3. Bias seams first distorted the grain at 92/94.92. Mapped the skins in metres from each centre line, sank the stitches and laid separate lapped roof stones on the barn. Corrected a roof variable that shadowed the collision dimensions. The reader initially counted C4, then checked the RiceBank basket and stool against the Explorer prop definitions and excluded those stand-ins under the owner ruling. Final farm exterior 95/95.82. Keep all five farm builds. Next the Silk Courts.
+Owner allowance handover for review. All five scenes and twelve rooms are included. The archer shelter gained a lamp and web turns, the gate two open bronze-bound leaves and the ribs rooted mats. Swung the left leaf clear of the measured basket. First exterior reading 83/81.2 failed lamp spacing. Gave the shelter light from the nearby bracket, laid broken paving and added growth. The new reader scored 79/80.6, up from 58/58.27 at the last sitting. Start next with the lamp recess, awning attachments and torn strands. In the pit replaced opaque sheets with separate threads, added keeper ledges, pulleys and corbels, and left a gap for the first keeper’s urn after the placement check. Pit now 88/87.9, up from 70/67.83. Next break up the paving, lighten the threads and round the chain links. Budget by active time is an estimate. Reserve the final stretch for clean import and staging. Both Silk Courts readings remain short of sign-off.
 
 15 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 2 short readings block handover.
 
-There are 799 models, 134 far models and 38 textures. The heaviest block contains 403,492 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 403,492 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 832 models, 136 far models and 38 textures. The heaviest block contains 403,517 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 403,517 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

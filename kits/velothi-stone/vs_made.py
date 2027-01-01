@@ -525,7 +525,7 @@ def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
     return m
 
 
-def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0., *, burnt=False, cords=True, bound=False):
+def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0., *, burnt=False, cords=True, bound=False, gathered=False):
     """Old silk between four corners (top left, top right, bottom right, bottom left): it bellies and hangs. row_: thick hides what is behind it, thin is torn."""
     m, R = Mesh(), rand(f"silk{seed}")
     tl, tr, br, bl = (np.asarray(p, float) for p in outline)
@@ -553,6 +553,23 @@ def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0., *, burnt=False, cords
     tone = (.94+.15*np.cos(u*13+k+v)+.14*pull+.21*(1-v)**3)
     if burnt:
         tone *= np.clip((rim-.16)*12, .12, 1.)
+    if gathered:
+        # Spokes bunch at the anchors and the heavier hem pulls the
+        # crossings down. Keep the charred opening clear of new threads.
+        P+=n_*(.118*np.sin(26*u+v*5+k)*np.sin(math.pi*v)*pull)[...,None]
+        tone*=1.43+.31*np.cos(26*u+5*v+k)
+        for edge in (P[0],P[-1]):
+            tube(m,ASH,edge,.024,5,(1.63,1.47,1.22))
+        if not burnt:
+            for start in (0,n):
+                for end in range(1,n,3):
+                    a=P[0,start]
+                    b=P[-1,end]
+                    t=np.linspace(0.,1.,9)[:,None]
+                    path=(1-t)*a+t*b-Z*.24*np.sin(t*math.pi)
+                    tube(m,ASH,path,.013,4,(1.65,1.48,1.29))
+        for edge in (P[:,0],P[:,-1]):
+            craft.bind(m,edge[0],unit(edge[1]-edge[0]),.069,4,ROPE,rope=.017,sides=6)
     m.grid(SILK, P, uv, tone, True)
     if burnt:
         # Same diagonal as grid. Cut the hole through the sheet itself.
@@ -871,4 +888,40 @@ def ladder(h=4., w=.62):
         t = i/n
         craft.member(m, (-w/2-.05, -.70+.66*t, h*t), (w/2+.05, -.70+.66*t, h*t), .05, .05, WOOD, "beam1", arris=.006)
     m.hull([(x, y+d, z) for x in (-w/2, w/2) for y, z in ((-.70, 0), (-.04, h)) for d in (0, .08)])
+    return m
+
+
+def reed_leaf(sign):
+    """One of the two open shutters of the reed gate, pivot at the jamb."""
+    m=Mesh()
+    w=1.52
+    def head(t):
+        return 2.06+1.39*math.sqrt(1-(.96-.96*t)**2)
+    for i in range(11):
+        t=(i+.5)/11
+        x=w*sign*t
+        craft.member(m,(x,0,.09),(x,0,head(t)),.128,.11,WOOD,
+                     "board"+str(i%2),arris=.008,up=(0,1,0),col=.66+.17*math.sin(4*i))
+    for t in (0.,1.):
+        p=(t*w*sign,0,.04)
+        craft.member(m,p,(p[0],0,head(t)+.17),.17,.19,BRZ,"strap",arris=.012,up=(0,1,0))
+    t=np.linspace(0.,1.,17)
+    tube(m,METAL,[(sign*w*v,0,head(v)) for v in t],.111,8)
+    for z in (.22,1.,2.24):
+        for side in (-1,1):
+            y=.073*side
+            craft.member(m,(0,y,z),(sign*w,y,z),.13,.047,BRZ,"strap",arris=.01)
+            for u in (.09,.48,.91):
+                craft.turned(m,(sign*w*u,y,z),(0,side,0),[(0,.062),(.044,.052),(.062,.026)],BRZ,"plate",7)
+        craft.turned(m,(0,0,z-.139),Z,[(0,.144),(.044,.158),(.22,.158),(.26,.144)],BRZ,"plate",9)
+    for y in (-.092,.092):
+        centre=np.array([sign*w*.5,y,1.61])
+        for j in range(8):
+            a=math.pi*j/4
+            d=np.array([math.cos(a),0,math.sin(a)])
+            tube(m,METAL,[centre,centre+.59*d],.023,5)
+        for r in (.22,.43):
+            tube(m,METAL,[centre+r*np.array([math.cos(a),0,math.sin(a)])
+                          for a in np.linspace(0,math.tau,9)],.022,5)
+    m.solid((sign*w*.5,0,1.49),(w,.19,2.92))
     return m

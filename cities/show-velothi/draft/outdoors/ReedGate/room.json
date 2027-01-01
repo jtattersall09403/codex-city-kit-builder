@@ -76,6 +76,26 @@
    "reach": 7.3,
    "strength": 0.0,
    "shadow": false
+  },
+  {
+   "id": "watch",
+   "kind": "lantern",
+   "at": [
+    -3.88,
+    -0.66,
+    1.78
+   ],
+   "light": false,
+   "fixture": "ARGVsLampCage9",
+   "colour": [
+    1.0,
+    0.27,
+    0.12
+   ],
+   "why": "the bracket at the outer gate lights the reed shelter",
+   "reach": 7.3,
+   "strength": 0.0,
+   "shadow": false
   }
  ],
  "reserves": [

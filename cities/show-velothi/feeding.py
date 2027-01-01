@@ -19,6 +19,8 @@ def pit(s):
     # there sees only the backs of the walls and can turn their faces.
     r.inside = lambda x,y: math.hypot(x,y)<radius-.3
     r.put("WebWell", lambda: well.well(radius, depth, 2.25, 58), big=True)
+    for j in range(3):
+        r.put(f"WellCorbels{j}",lambda j=j:well.brackets(j),big=True)
     r.zone("A", (-7., -7., 0.), (7., 7., depth))
     r.zone("lip", (-7., -7., depth), (7., 7., depth+4.48))
     r.door("velothi/pit/in", 0., -radius-.16, depth, math.pi, "back to the inner court", "velothi/pit")
@@ -26,6 +28,7 @@ def pit(s):
     xs = (-1.84, 2.14)
     r.put("FeedingBeam", lambda: well.hoist(radius, y, xs), z=z)
     for j, (drop, height) in enumerate(((2.38, 1.92), (3.56, 1.68))):
+        r.put("WinchBearing",well.bearing,xs[j]+.37,y,0,z)
         r.put("FeedingCage"+str(j), lambda d=drop, h=height, j=j: well.captive(d, h, j == 1),
               xs[j], y, -1.58*j, z)
 
@@ -35,7 +38,7 @@ def pit(s):
         [(-4.2, y, z+.8), (.94, y, z+.8), (2.3, -5.5, 10.48), (-4.3, -4.3, 10.48)],
         [(-2.8, 2.3, 10.86), (2.7, 2.5, 10.86), (2.2, -3., 10.86), (-3.3, -1.7, 10.86)]]
     for i, outline in enumerate(spans):
-        r.put("WellWeb"+str(i), lambda p=outline, i=i: M.silk(p, (1.11, .62, .42)[i], seed=114+i, n=10))
+        r.put("WellWeb"+str(i), lambda p=outline, i=i: well.gossamer(p,(1.11,.62,.42)[i],114+i))
     r.day("mouth", -.47, 1.67, 9.05, 9.45, 3.25, (.66, .84, 1.))
     for i, gifts in zip(well.NICHES, ("beaker|bowl|coin", "glazed pot|ash salts|shell",
                                       "bowl|gem garnet flawless|coin", "glazed bowl|old velothi scrap",
@@ -44,6 +47,7 @@ def pit(s):
         vx, vy, _ = well.ray(i)
         h = well.sill(i, depth)
         x, yy = vx*(radius+.41), vy*(radius+.41)
+        r.put(f"KeeperLedge{i}",lambda i=i:well.well_lip(i),vx*radius,vy*radius,a+math.pi,h)
         r.put("KeeperRuby",lambda:V.part(M.lamp,"cage",1.2,colours={S.LAMP:(1.,.095,.072)}),
               x,yy,0,h+2.16)
         centre = (x,yy,h+2.16+M.LIGHT["cage"](1.2)[2])

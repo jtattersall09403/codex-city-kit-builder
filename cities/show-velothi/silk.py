@@ -7,6 +7,8 @@ import requirements
 import feeding
 import vs_tomb as B
 import vs_green as G
+import vs_overgrowth as O
+import vs_crook as C
 import vs_wall as W
 
 s = Site("silk-courts", CENTRE["silk"])
@@ -35,6 +37,19 @@ def courts():
                     u,v,_=spin(a)@[2.32*sign,-r+.03,0]
                     s.lamp(f"guard-{ring}-{sign}","bracket",u,v,z+2.9,a,light=sign<0 and ring!=2,
                            colour=(1.,.24,.08),why="the nearest active bracket lights this turn")
+    # Outer doors lie back against the rushes. The far ends clear
+    # the watchman's table and keep the centre line open.
+    for sign in (-1,1):
+        s.put("SpinnerShutter"+str(sign+1),lambda sign=sign:M.reed_leaf(sign),
+              1.63*sign,-20.46,-sign*1.66,z)
+        s.put("SpinnerRoots",lambda:O.foot(1.07,1.34,43),sign*4.97,-20.52,0,z-.13)
+        s.put("SpinnerDrop",lambda:O.cascade(1.53,2.76,13),sign*5.,-20.56,0,6.86)
+        s.put("SpinnerHead",lambda:O.locks(1.39,1.51,8),sign*2.47,-20.48,0,6.25)
+    for j in range(5):
+        s.put("RibRoots"+str(j%2),lambda j=j:O.foot(.87,1.04,105+j%2),
+              3.68-.09*j,-29.49+2*j,-P/2,z-.17)
+        s.put("RibWallClimber"+str(j%2),lambda j=j:O.locks(.68,1.89,16+j%2),
+              3.86-.09*j,-29.49+2*j,-P/2,3.62 if j in (0,3) else 4.62)
     s.put("WatchNiche",lambda:B.niche(3.95,5.07),0,-14.36,0,z-.13)
     s.lamp("veil","cage",0,-13.96,z+4.45,drop=1.8,light=False,
            why="the outer bracket lights the path to the recess")
@@ -66,7 +81,25 @@ def courts():
     s.put("CourtHouse",lambda:B.ribs(9.,5.4,4.88,5,roof=1.,seed=18),-9.8,-21.6,P,z-.13)
     for j,(x,y) in enumerate([(4.08,-28.74),(7.41,-24.5),(-12.9,-22.9),(7,-13.85),
                               (18.3,-8),(11.76,4.7),(-2.55,8.45),(-4.17,-2.41)]):
-        s.put(f"WebFall{j%3}",lambda j=j:W.fall(1.05,12,32+j),x,y,j,z-.16)
+        s.put(f"WebFall{j%3}",lambda j=j:W.fall(1.05,12,32+j,spalled=True),x,y,j,z-.16,big=True)
+    # Lay broken tread stones along the old path. Leave a turn into
+    # the watch and a clear level threshold between the open leaves.
+    for j in range(5):
+        s.put("SpinnerTread"+str(j%3),lambda j=j:C.flags(246+j%3),0.,-34.87+2.72*j,0,z)
+    for side in (-1,1):
+        for j in range(3 if side>0 else 2):
+            v=(j+side)%3
+            s.put("SpinnerKerb"+str(v),lambda v=v:C.verge(91+v),
+                  side*1.62,-35.25+j*3.64+(3.64 if side<0 else 0),side*P/2,z)
+    for j in range(5):
+        # Root mats descend from the outer crown into the broken sill.
+        x=3.84-.09*j
+        if j not in (0,3):
+            s.put("RibBeard",lambda:O.cascade(.78,2.38,68),x+.43,-29.48+2*j,-P/2,5.67)
+        s.put("RibLoss"+str(j%2),lambda j=j:W.fall(.78,9,68+j%2,big=.61,spalled=True),
+              x-.36,-29.49+2*j,1.1*j,z-.21)
+    s.put("SpinnerApproach",lambda:W.paving([(-2.,0),(2.,0),(2.,6.99),(-2.,6.99)],
+          seed=319,gone=.07,kerb=True,thick=.61,cell=1.16),0,-35.39,0,z)
     for j,(x,y,w,d) in enumerate([(-6.8,-28.4,10.56,7.69),(-2.2,-20.71,4.4,3.9),
                                   (-3.7,-18.,22.,3.9),(14.36,-14.1,3.94,16.17),
                                   (8.04,-2.07,6.32,4.14),(7.82,2.07,3.95,9.98),
@@ -81,7 +114,7 @@ def silk():
     def sheet(corners, sag=.62, thick=False, burnt=False):
         idx=len(s.refs)
         s.put(f"Veil{idx}",lambda:M.silk(corners,sag,"thick" if thick else "thin",
-              idx,24 if burnt else 10,burnt=burnt, bound=True))
+              idx,24 if burnt else 12,burnt=burnt,bound=True,gathered=True))
     # Gather each sheet on the wall or on a rib. The top line takes
     # the strain, with a second set of finer lines lower in the fold.
     # The old house and the second bare rib still carry a long,
@@ -93,7 +126,11 @@ def silk():
     sheet([(-5,-20.18,6.2),(4,-20.2,5.91),(4,-20.23,5.1),(-5,-20.21,4.69)],.49)
     sheet([(5,-20.2,6.32),(4.28,-25.53,5.96),(3.61,-25.45,1.5),(5,-20.11,2.5)],.76,True,True)
     sheet([(-10,-20.18,6.11),(-5,-20.24,6.57),(-5,-20.31,2.03),(-8.,-21.65,3.48)])
-    sheet([(-5.,-20.2,4.54),(-2.48,-20.08,4.16),(-2.39,-24.89,3.69),(-6.4,-24.89,3.74)],.38)
+    sheet([(-5.,-20.2,4.54),(-2.48,-20.08,4.16),(-2.39,-24.89,3.69),(-6.4,-24.89,3.74)],.38,True)
+    sheet([(-6.4,-24.89,3.88),(-2.39,-24.89,3.88),(-2.39,-24.89,3.55),
+           (-6.4,-24.89,3.27)],.32,True)
+    sheet([(-4.95,-20.4,6.97),(5.09,-20.38,6.96),(2.4,-20.37,5.73),
+           (-3.98,-20.4,5.64)],.42,True)
     for j,(r,h,k) in enumerate([(20.,5.24,7.31),(13.,7.46,9.21)]):
         for i in range(4):
             for sign in (-1,1):
@@ -113,6 +150,7 @@ def archer():
              (-6.77,-27.5,1.73,-20.96),(.18,-26.4,0,z),"room for the bow on the reed path",z=z,ground=False)
     for j,x in enumerate([-6.4,-2.39]):
         s.put("FlyPost",lambda:W.pier(.37,.4,2.62,.14,.04),x,-24.89,0,z-.23)
+    s.lamp("watch","cage",-6.4,-24.89,3.93,0,drop=.88,light=False,why="the bracket at the outer gate lights the reed shelter",colour=(1.,.27,.12))
     s.put("WebBoard",lambda:M.slab(2.62,1.04,.87,"web"),-4.36,-21.61,0,z)
     y.top("cutting",-4.36,-21.61,z+.87,0,(2.5,.92,.65),"iron dagger|leather strips|beaker|apple|bowl",
           "tools","binding and cutting clean lengths","the archer","full")
@@ -201,7 +239,7 @@ s.info=dict(title="The silk courts",peoples=["velothi"],review=False,radius=44,s
                                               "Outdoor stair","Hall in","Bay sides","Bars","Dunmer beds"))])
 s.hour="day"
 s.hours={"the burned veil":"dusk"}
-s.views={"the burned veil":((-.28,-30.56,3.13),(.42,-19.7,4.4),17),
+s.views={"the burned veil":((-.68,-33.72,3.18),(.03,-20.,4.14),19),
          "the second wall":((15.85,-16.,3.08),(16.32,-4.,5.11),16),
          "the high court":((9.45,9.7,3.06),(-1.,9.,5.1),15),
          "the spider door":((-.97,7.96,3.07),(.14,-1.,5.2),15)}
