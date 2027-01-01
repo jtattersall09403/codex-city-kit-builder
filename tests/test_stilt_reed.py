@@ -302,3 +302,21 @@ def test_slip_collision_supports_both_paths_and_leaves_keel_open():
     for sign, hull in zip((-1, 1), slip.hulls):
         assert (hull[:, 1]*sign > .45).all()
         assert np.isclose((hull[:, 2]-hull[:, 0]*.25).max(), .165)
+
+
+def test_eave_tuft_repeats_without_changing_roof_outline():
+    from house import fine_eaves
+    from stock import Mesh, REED
+    m = Mesh()
+    lo, hi = (REED.v("fringe", x) for x in (.1, .9))
+    uv = [(0, lo), (0, hi), (.16, hi), (.16, lo)]
+    for width in (.2, .56):
+        m.quad(REED.mat, (0,0,0), (width,0,0), (width,0,.4), (0,0,.4), uv)
+    bounds = m.bounds()
+    fine_eaves(m, 0)
+    np.testing.assert_allclose(m.bounds(), bounds)
+    points, coords, _, normals = m.merged()[REED.mat]
+    assert len(points) == 6
+    assert np.ptp(points[:,:,0], axis=1).max() <= .28
+    np.testing.assert_allclose(coords[2:4], coords[4:])
+    assert (normals[:,:,1] < -.99).all()

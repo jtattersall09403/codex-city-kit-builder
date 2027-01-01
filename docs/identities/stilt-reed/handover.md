@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, The first change to cane width left the twine count too high. Shorter 108 cm runners in lakerooms.py measured 5382 and 5328 triangles in isolation. Next build and draw the corrected scenes.
+In hand, All 1343 near models passed their limits. The new eaves test checks winding, sheet coordinates and silhouette. Measured lane sources total 47.4 MB of which 42.6 MB is pictures. Next complete the write and check view cost before the new draws.
 
 ## For the lead
 
