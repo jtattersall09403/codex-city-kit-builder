@@ -1,0 +1,176 @@
+{
+ "leave": "The distant jungle, water surface and boat carrying the eye. Vary the matching shop fronts and connect the stair to the tavern. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only.",
+ "study_sha": "197e6859fd803894e30ad46b6ff6e31f15b41283bf5d7fb7c9df00b523b2ddfb",
+ "renders": [
+  "CraneHouse.jpg",
+  "CraneHouse-left.jpg",
+  "CraneHouse-right.jpg",
+  "CraneHouse-room-gear.jpg"
+ ],
+ "renders_sha": [
+  "392f49e53b402ea8a021ea1e3da3ae6f53941ebda8f1c7328b2abe23c6efbca1",
+  "0b0015c109e403a2f7f1de892890ccb0f995d5616de8dd66f3c21e9fd215f6e5",
+  "155fc8cd8dc6acf9abbaf1421a94aaa98e7aa29cca34740ee62bc07bdd7b06a8",
+  "d29223a5a02a847005a68e0d5084e1ea4d668dc1ad4f89accdc075d0527c12eb"
+ ],
+ "whole": {
+  "score": 95,
+  "says": "The carved window, working pulley, bound tools, woven panels and layered rope storage give the crane room comparable craft and fullness while leaving the cargo path clear. The hatch fittings and net header are plainer, and the timber has less local wear. Held goods and furniture were judged only for placement."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Projecting roof timbers over a bound, frayed shade.",
+   "ours": [
+    0,
+    0,
+    4.3,
+    4.2
+   ],
+   "render": 2,
+   "there": "Pinned knee and broad header above a rolled shade and five tied tools.",
+   "says": "Individual knots and tool finishes add depth. The reed edge is more regular and the header less weathered.",
+   "score": 96
+  },
+  {
+   "square": "A2",
+   "shows": "Deep shutter bays above worn fan and wave ornaments.",
+   "ours": [
+    4,
+    2,
+    6.2,
+    5.3
+   ],
+   "render": 1,
+   "there": "Raised fan and nested waves over a curtained recess.",
+   "says": "Grain follows the relief and the rings and pull weight add depth comparable to the worn paint and shutter frames.",
+   "score": 98
+  },
+  {
+   "square": "A3",
+   "shows": "Partly drawn woven blinds hang before slatted openings.",
+   "ours": [
+    0,
+    0,
+    4.5,
+    5.8
+   ],
+   "render": 3,
+   "there": "Partly raised slats behind a gathered curtain with corded hem.",
+   "says": "Folded patterned fabric and individually suspended slats carry similar detail, with small breaks in the lower trim.",
+   "score": 97
+  },
+  {
+   "square": "A4",
+   "shows": "Lashed crane beam, strut, wheel and line.",
+   "ours": [
+    2.2,
+    0,
+    5.8,
+    3.2
+   ],
+   "render": 1,
+   "there": "Strapped beam with a lashed knee and iron pulley carrying linked chain.",
+   "says": "The ironwork and pivot are as detailed as the wheel and rope. Crosswise grain seams show in the beam.",
+   "score": 97
+  },
+  {
+   "square": "B1",
+   "shows": "Open work window with tied shade, lanterns and supplies.",
+   "ours": [
+    4.2,
+    1,
+    9,
+    5.4
+   ],
+   "render": 4,
+   "there": "Slatted window, tool rack, hanging lamp, curled chart and goods on the counter.",
+   "says": "Layered gear fills the work area convincingly. The wall has less variation in wear. Counter proxies counted for placement alone.",
+   "score": 96
+  },
+  {
+   "square": "B2",
+   "shows": "Stair and rail with tied posts surrounding a shaft in the deck.",
+   "ours": [
+    2.7,
+    5.6,
+    8.7,
+    10
+   ],
+   "render": 4,
+   "there": "Cargo passage through a framed deck with a fringed runner and hoist.",
+   "says": "The strap plates and edges here have less relief and fewer signs of wear than the stair joints and bound rail.",
+   "score": 91
+  },
+  {
+   "square": "B3",
+   "shows": "Bound and pegged deck braces with suspended lattice lanterns.",
+   "ours": [
+    4.2,
+    0,
+    6.4,
+    3.6
+   ],
+   "render": 4,
+   "there": "Pinned brace, beam wraps, chain and suspended cage lantern.",
+   "says": "Deep cage and separate suspension links equal the exterior hanging hardware. The interior bindings have fewer loose tails.",
+   "score": 98
+  },
+  {
+   "square": "B4",
+   "shows": "Spare line loops beside the heavy crane base, wrapped and pegged.",
+   "ours": [
+    6.4,
+    0,
+    10,
+    6.9
+   ],
+   "render": 3,
+   "there": "Four hanks over a framed net under a pegged knee.",
+   "says": "Twisted lines and crossed mesh have depth. The top roll is softer and the loops more uniform than the exterior gear.",
+   "score": 94
+  },
+  {
+   "square": "C1",
+   "shows": "Wet tree feet, pads and flowers.",
+   "ours": null,
+   "render": 1,
+   "there": "No lake surface in this room.",
+   "says": "Water and landscape excluded.",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "Planked landing framed in heavy posts with stowed cargo beside it.",
+   "ours": [
+    3.3,
+    5.5,
+    8.1,
+    10
+   ],
+   "render": 1,
+   "there": "Landing for loads with tied supports beneath the lip, hook, rug and stowed gear.",
+   "says": "The exposed joints, lashings and fringe give comparable edge detail. Less scuffing along the lip.",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "Curved moored skiff, rope and low tie posts at water level.",
+   "ours": null,
+   "render": 1,
+   "there": "No outdoor mooring inside.",
+   "says": "The open lake mooring lies outside the interior comparison of working gear and furnishings.",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "Roots, reflections and floating pads.",
+   "ours": null,
+   "render": 1,
+   "there": "No exterior roots or lake plants.",
+   "says": "Water and landscape excluded.",
+   "score": null
+  }
+ ],
+ "whole_sha": "bc58a158fbd5f0adf7f64fbd15f85b1856443758cd10bbdf47d04a95c0f46218"
+}

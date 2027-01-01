@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, The export made at cfb97fd4 holds 1455 models and 117 other files. The lake pack is 25.3 MB. No layout fault remains. Next check all new pictures with fresh readers and register the passing views.
+In hand, CraneHouse passed at 95 and 95.8 in studies/close. The new stair rail and working chain anchorage are in progress. Next send the verified snapshot and resolve shelf access at InkHouse.
 
 ## For the lead
 
@@ -39,6 +39,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
 | Hull house | HullHouse | 96 / 96.25 | line moved off the meal, both zooms passed |
 | Lake taproom | AleHouse | 96 / 96.2 | both angles and zooms passed |
+| Crane house | CraneHouse | 95 / 95.8 | return chain adjustment pending |
 | Bone post | skull | **97 / 97.0, passed** | none |
 | Skull room | SkullRoom | **97 / 97.2, passed** | none |
 
