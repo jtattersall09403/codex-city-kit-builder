@@ -425,7 +425,7 @@ def gill(N=1024, metres=1., seed=131, n=17):
     return np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.full(s, .20, "f4"), metres
 
 
-def membrane(N=1024, metres=1., seed=151, skin=((46, 54, 55), (92, 104, 102)), vein=(188, 200, 192), stems=9):
+def membrane(N=1024, metres=1., seed=151, skin=((46, 54, 55), (92, 104, 102)), vein=(188, 200, 192), stems=9, fine=1.):
     """A fungus's gill or the fin of some soft thing, hung up and lit from beside: thin dark flesh and the pale veins that come down it (along v, from its root at 0 to its hem at 1), fork, wander and
     join by finer ones. It repeats across u alone: a leaf wears it whole from root to hem."""
     from PIL import Image, ImageDraw
@@ -435,7 +435,7 @@ def membrane(N=1024, metres=1., seed=151, skin=((46, 54, 55), (92, 104, 102)), v
     d = ImageDraw.Draw(im)
     def line(P, w, c):
         for k in (-1, 0, 1):
-            d.line([(float(x+k)*N*K, float(y)*N*K) for x, y in P], fill=float(c), width=max(1, round(w*K)), joint="curve")
+            d.line([(float(x+k)*N*K, float(y)*N*K) for x, y in P], fill=float(c), width=max(1, round(w*K*fine)), joint="curve")
     def grow(x, y, a, w, c, left):
         P, y0 = [(x, y)], y
         l = g.uniform(.16, .34)

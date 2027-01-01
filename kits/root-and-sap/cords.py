@@ -24,11 +24,11 @@ def _wave(g, n=3, lo=.5, hi=2.5):
     return lambda s: sum(a_*np.sin(k_*s+p_) for a_, k_, p_ in zip(a, k, p))
 
 
-def relief(s, a, r, seed, ridges=5):
+def relief(s, a, r, seed, ridges=5, calm=0.):
     """(how far each point stands off the round, in parts of r; how deep it lies, 0 in a furrow to 1 on a ridge; where moss would root, 0 to 1)."""
     g = rk.rng(seed)
-    w1, w2, w3, w4, w5, tw = _wave(g), _wave(g), _wave(g, 3, 2., 6.), _wave(g, 3, 1., 4.), _wave(g, 3, .8, 2.), g.uniform(-.5, .5)
-    b = a+tw*s+.55*w1(s)+.18*np.sin(2*a+2.3*s+w2(s)*3)
+    w1, w2, w3, w4, w5, tw = _wave(g), _wave(g), _wave(g, 3, 2., 6.), _wave(g, 3, 1., 4.), _wave(g, 3, .8, 2.), g.uniform(-.5, .5)*(1-.85*calm)
+    b = a+tw*s+.55*(1-.7*calm)*w1(s)+.18*np.sin(2*a+2.3*s+w2(s)*3)
     edges = np.cumsum(g.uniform(.6, 1.5, ridges)); edges = edges/edges[-1]*2*math.pi
     edges = np.r_[0, edges]
     q = b % (2*math.pi)
@@ -45,14 +45,15 @@ def relief(s, a, r, seed, ridges=5):
         s0, a0, k_ = g.uniform(s.min(), s.max()), g.uniform(0, 6.28), g.uniform(.5, 1.)
         d = np.hypot((s-s0)/(r*k_*1.1+.02), ((a-a0+math.pi) % (2*math.pi)-math.pi)/(.55*k_))
         knot = knot+.24*k_*(np.exp(-d*d)-.75*np.exp(-(d*2.6)**2))
+    knot = knot*(1-.75*calm)
     H = .40*(big*high-.62)+.13*(small-.6)*(.4+.6*big)-.10*check+knot+.05*np.sin(s*9+3*a)
     deep = np.clip(big*high*.80+.24*(small-.5)-.35*check+.6*knot+.10, 0, 1.15)
     wet = np.clip(.5+.9*np.sin(s*1.3+2*a+w4(s)*4)*np.sin(a*1.7-s*.8+w5(s)*3), 0, 1)
     return H, deep, wet
 
 
-def cord(M, line, r, seed=1, out=None, bold=1., sides=26, step=.06, mat=WET, tint=(1., 1., 1.), moss=.8, low=None, near=True, ridges=None, tip=True, forks=0, floor=None):
-    """low: the floor's height, moss is thick near it. forks: how many of its own roots it gives off in its last third. floor(x, y): what they run over."""
+def cord(M, line, r, seed=1, out=None, bold=1., sides=26, step=.06, mat=WET, tint=(1., 1., 1.), moss=.8, low=None, near=True, ridges=None, tip=True, forks=0, floor=None, calm=0.):
+    """calm: 1 for one of a bundle, whose ridges run straight along it and have few knots. low: the floor's height, moss is thick near it. forks: how many of its own roots it gives off in its last third. floor(x, y): what they run over."""
     g = rk.rng(seed*7+1)
     line = np.asarray(line, float)
     L = np.linalg.norm(np.diff(line, axis=0), axis=1).sum()
@@ -70,7 +71,7 @@ def cord(M, line, r, seed=1, out=None, bold=1., sides=26, step=.06, mat=WET, tin
         f = round(sides*.74)
         A = np.r_[np.linspace(-1.9, 1.9, f+1), np.linspace(1.9, 2*math.pi-1.9, sides-f+1)[1:]]+math.pi/2
     a, S = np.meshgrid(A, s)
-    H, deep, wet = relief(S, a, float(r.mean()), seed, ridges or max(4, min(7, round(4+float(r.mean())*8))))
+    H, deep, wet = relief(S, a, float(r.mean()), seed, ridges or max(4, min(7, round(4+float(r.mean())*8))), calm)
     H = H*bold
     H[:, -1], deep[:, -1], wet[:, -1] = H[:, 0], deep[:, 0], wet[:, 0]
     R = r[:, None]*(1+H)
@@ -124,7 +125,7 @@ def hair(M, p, l, seed=1, out=None, r=.012, tint=(.60, .48, .34), depth=3):
     one(np.asarray(p, float), unit(d), l, r, depth)
 
 
-def braid(M, foot, head, r=.30, turns=1.1, n=2, seed=1, run=(1.1, 2.0), floor=None, tint=(1., 1., 1.), low=0., moss=1., wide=None):
+def braid(M, foot, head, r=.30, turns=1.1, n=2, seed=1, run=(1.1, 2.0), floor=None, tint=(1., 1., 1.), low=0., moss=1., wide=None, over=None):
     """n strands wound tight on each other from the vault at `head` to the floor at `foot`: each opens from the twist, runs out over the floor as a root of its own, forks and goes under.
     wide: how far the strands stand from the middle (r*.80 holds two of them pressed together)."""
     g = rk.rng(seed*19+5)
@@ -158,7 +159,9 @@ def braid(M, foot, head, r=.30, turns=1.1, n=2, seed=1, run=(1.1, 2.0), floor=No
         ax = foot+(head-foot)*np.clip((Y[:, 2:]-foot[2])/(head[2]-foot[2]), 0, 1)
         o = Y-ax
         o = np.where((Y[:, 2:] < foot[2]+r*1.6), np.array([0, 0, 1.])*1.2+o*.25, o)
-        cord(M, L, W, seed*41+i, unit(o+1e-6), 1.1, 26, .07, tint=tint, low=low, moss=moss)
+        q_, *_ = cord(M, L, W, seed*41+i, unit(o+1e-6), 1.1, 26, .07, tint=tint, low=low, moss=moss)
+        if over is not None:          # the model that takes its moss
+            coat(over, q_, seed*43+i, -.22, .035, low=low, foot=.45)
         for j in range(5):          # its foot divides
             p = spline(F[::-1], 30)[int(g.integers(9, 27))]
             e = unit(np.array([math.cos(bb[2]+g.uniform(-1.1, 1.1)), math.sin(bb[2]+g.uniform(-1.1, 1.1)), 0]))

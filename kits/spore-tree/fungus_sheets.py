@@ -13,4 +13,4 @@ def gill():
     return C.transpose(1, 0, 2).copy(), h.T.copy()*.6, s.T.copy(), m
 
 
-MADE = dict(SpoFlesh=flesh, SpoCap=root.cap, SpoGlow=lambda: root.glow(1024, light=.16), SpoVein=root.membrane, SpoGill=gill)
+MADE = dict(SpoFlesh=flesh, SpoCap=root.cap, SpoGlow=lambda: root.glow(1024, light=.16), SpoVein=lambda: root.membrane(skin=((58, 66, 66), (116, 126, 121)), vein=(172, 184, 176), stems=26, fine=.5), SpoThread=lambda: root.sinew(512, 1., 7, ((158, 152, 134), (200, 196, 178), (226, 222, 206)), 0.), SpoGill=gill)

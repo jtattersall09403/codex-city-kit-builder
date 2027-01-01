@@ -24,7 +24,7 @@ def blob(x, y, r, seed=1, long=1., turn=0.):
     return np.column_stack([x+X*math.cos(turn)-Y*math.sin(turn), y+X*math.sin(turn)+Y*math.cos(turn)])
 
 
-def pool(M, ring, z=0., seed=1, lip=True):
+def pool(M, ring, z=0., seed=1, lip=True, earth=None):
     """ring: its outline, counter-clockwise (x, y), from `blob` or any closed line. The ground is worn into a rim round it, and the sap stands in the hollow, below that rim."""
     P = np.asarray(ring, float)
     c = P.mean(0)
@@ -37,10 +37,10 @@ def pool(M, ring, z=0., seed=1, lip=True):
         w = min(.34, .16+.10*r)*(1+.35*np.sin(3*a+ph[0])+.25*np.sin(7*a+ph[1]))
         d = unit(P-c)
         o = np.array([1.5, .95, .45, .10, -.12])
-        h = np.array([-.03, .045, .075, .052, -.02])
+        h = np.array([-.012, .022, .036, .024, -.02])
         X = np.stack([np.concatenate([P+d*(w*k)[:, None], (z+v+.012*np.sin(9*a+ph[2])*(v > 0))[:, None]], 1) for k, v in zip(o, h)])
         N = unit(np.stack([np.concatenate([d*k, np.full((n, 1), 1.)], 1) for k in (.2, .4, .0, -.7, -.9)]))
-        sheet(M, rk.MUD, X, X[..., :2]/2.4, N, np.array([.85, .80, .72, .50, .34])[:, None, None]*np.array([1., .86, .66])*np.ones((1, n, 1)))
+        sheet(M, earth or rk.MUD, X, X[..., :2]/rk.mesh.TILE[earth or rk.MUD], N, np.array([.95, .78, .55, .30, .16])[:, None, None]*np.array([1., .86, .66])*np.ones((1, n, 1)))
     q = np.array([1.05, 1.03, .96, .86, .55, .25, .0])          # thick sap swells over its own edge, lobe by lobe
     lob = 1+.022*np.sin(9*a+ph[1])
     X = np.stack([np.concatenate([c+(P-c)*(k*lob if k > .8 else np.full(n, k))[:, None], np.full((n, 1), z+v)], 1) for k, v in zip(q, (.0, .014, .026, .028, .024, .022, .022))])
@@ -51,7 +51,7 @@ def pool(M, ring, z=0., seed=1, lip=True):
     N[2, :, :2] = .35*unit(P-c)
     N[3:, :, 0] = .16*np.sin(X[3:, :, 0]*7+X[3:, :, 1]*3+seed)+.08*np.sin(X[3:, :, 1]*17+seed)          # it is never quite flat, so the light breaks on it
     N[3:, :, 1] = .16*np.sin(X[3:, :, 1]*8-X[3:, :, 0]*4+seed*2)+.08*np.sin(X[3:, :, 0]*15)
-    c_ = np.repeat(np.repeat(np.array([.55, .85, 1.2, 1., .74, .56, .48])[:, None], n, 1)[..., None], 3, -1)*(1+.3*np.sin(X[..., :1]*5+X[..., 1:2]*3+seed)*np.sin(X[..., 1:2]*6))
+    c_ = np.repeat(np.repeat(np.array([.30, .55, 1.0, 1.25, .95, .62, .5])[:, None], n, 1)[..., None], 3, -1)*(1+.3*np.sin(X[..., :1]*5+X[..., 1:2]*3+seed)*np.sin(X[..., 1:2]*6))
     sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
 
 

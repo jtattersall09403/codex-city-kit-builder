@@ -428,7 +428,7 @@ def root_road():
     k0 = e2+db*3.4+np.array([.4, 2.2, 0])*0+np.array([0, 0, -1.7])
     kn = np.array([-6.2, 32.2, -3.6])
     ka = [-1.15, 2.6, (.75, 1.7)]
-    H = road.chamber(6.6, 5.3, ka, 3, rk.LIVE*np.array([.84, .72, .58]),  out=7.6, roots=16, hair=3, mouths=12, throat=(-1.15,), bare=[(1.5, 2.3)], clear=[(4.7*math.cos(t_), 4.7*math.sin(t_), .6) for t_ in (-1.95, -2.22, -2.58, 1.56, 1.75, 1.35)])
+    H = road.chamber(6.6, 5.3, ka, 3, rk.LIVE*np.array([.84, .72, .58]), floor='RooEarth',  out=7.6, roots=16, hair=3, mouths=12, throat=(-1.15,), bare=[(1.5, 2.3)], clear=[(4.7*math.cos(t_), 4.7*math.sin(t_), .6) for t_ in (-1.95, -2.22, -2.58, 1.56, 1.75, 1.35)])
     hk = kn+H.ends[0][0]
     LN_ = [e2, e2+db*2.2+(0, 0, -.5), (e2+hk)/2+(-.4, .3, .15), hk-np.array([math.cos(-1.15), math.sin(-1.15), 0])*-2.0+(0, 0, .35), hk]
     QL = road.Way(LN_).L          # where the hall's own mouth begins the road draws back behind it
@@ -442,13 +442,15 @@ def root_road():
     fl_ = lambda x_: float(th_.at0[2]+th_.floor(np.array(x_)))
     g_c = rk.rng(2027)
     CD = [r.deco.setdefault(f"KnotCords{k}", mesh.Mesh()) for k in range(4)]          # the mouth itself: roots that come down one wall, or go over and down the other, side by side, and run out over the floor
+    CB = [r.deco.setdefault(f"KnotBundle{k}", mesh.Mesh()) for k in range(3)]
     FEET = []
     VN = r.deco["KnotVines"] = mesh.Mesh()          # thinner roots that grow over them
-    n_c = 11
-    for i in range(n_c):
-        x0 = 2.45+3.25*i/(n_c-1)+g_c.uniform(-.06, .06)
-        rr_ = g_c.uniform(.17, .25)*(1.35 if i % 3 == 1 else 1.)
-        lean_ = (.95-.07*i)*g_c.uniform(.8, 1.15), (.95-.07*i)*g_c.uniform(.8, 1.15)
+    n_c, n_b = 8, 15          # eight great ones, then the mouth itself: a bundle of lesser roots side by side, whose feet spread as a fan
+    for i in range(n_c+n_b):
+        ply_ = i >= n_c
+        x0 = 4.55+1.20*(i-n_c)/(n_b-1)+g_c.uniform(-.03, .03) if ply_ else 2.45+1.95*i/(n_c-1)+g_c.uniform(-.06, .06)
+        rr_ = g_c.uniform(.065, .135) if ply_ else g_c.uniform(.17, .25)*(1.35 if i % 3 == 1 else 1.)
+        lean_ = ((.95-.07*i)*g_c.uniform(.8, 1.15), (.95-.07*i)*g_c.uniform(.8, 1.15)) if not ply_ else ((i-n_c-7)*.07+g_c.uniform(-.1, .1), (i-n_c-7)*.07+g_c.uniform(-.1, .1))
         w0, w1 = g_c.uniform(0, 6), g_c.uniform(0, 6)
         up_ = []
         for h_ in np.linspace(.30, math.pi-.30, 17):
@@ -456,11 +458,11 @@ def root_road():
             sd = 0 if h_ < math.pi/2 else 1
             a_ = np.array(x0+lean_[sd]*(e_**1.6-.45)+.09*math.sin(h_*3+w0))
             b_ = th_._wall(a_[None], np.array([h_]), np.array([0.]))[0]
-            up_.append(b_+th_.inward(a_, np.array(h_))*(rr_*.42+.05*math.sin(h_*4+w1)))
+            up_.append(b_+th_.inward(a_, np.array(h_))*((.10+.16*(i*7 % 3)/2+.04*math.sin(h_*4+w1)) if ply_ else rr_*.42+.05*math.sin(h_*4+w1)))
         ends_ = []
         for sd, p_ in ((1, up_[0]), (-1, up_[-1])):
             o_ = -th_.s_*sd
-            out_, run_ = g_c.uniform(.30, .62), g_c.uniform(1.0, 2.0)
+            out_, run_ = (g_c.uniform(.25, .9), g_c.uniform(.3, 1.9)) if ply_ else (g_c.uniform(.30, .62), g_c.uniform(1.0, 2.0))
             a_ = x0+lean_[0 if sd > 0 else 1]*.55
             pt = lambda u_, v_, k_, da: np.array([*(p_+o_*out_*u_+TD*run_*v_)[:2], fl_(min(5.7, a_+da))+rr_*k_])
             ends_.append([pt(.16, .10, 1.5, .1), pt(.45, .30, .72, .4), pt(.75, .58, .34, .8), pt(.95, .84, .10, 1.2), pt(1.05, 1.0, -.7, 1.4)])
@@ -468,13 +470,13 @@ def root_road():
         R_ = np.interp(np.linspace(0, 1, len(L_)), [0, .07, .16, .24, .5, .76, .84, .93, 1.], [rr_*.3, rr_*.8, rr_*1.25, rr_*1.1, rr_*.92, rr_*1.1, rr_*1.25, rr_*.8, rr_*.3])
         O_ = np.array([th_.at0+TD*(float((v-th_.at0) @ TD)-1.1)+(0, 0, 1.35+fl_(x0)-th_.at0[2])-v for v in rk.spline(L_, 400)])          # seen from the way, by one who comes along it
         n_ = max(8, round(np.linalg.norm(np.diff(L_, axis=0), axis=1).sum()/.065))
-        Q_c, *_ = cords.cord(CD[i % 4], L_, R_, 300+i, rk.unit(O_[np.linspace(0, 399, n_).astype(int)]), 1.75, 30, .065, low=fl_(x0), moss=1., ridges=6+i % 3)
-        cords.vines(VN, Q_c, 5, 40+i)
-        cords.coat(r.deco.setdefault(f'KnotCoat{i % 3}', mesh.Mesh()), Q_c, 70+i, -.35, .045, low=fl_(x0), foot=.35)
+        Q_c, *_ = cords.cord(CD[i % 4] if not ply_ else CB[i % 3], L_, R_, 300+i, rk.unit(O_[np.linspace(0, 399, n_).astype(int)]), 1.0 if ply_ else 1.3, 18 if ply_ else 30, .065, low=fl_(x0), moss=1., ridges=5 if ply_ else 6+i % 3, calm=1. if ply_ else .5)
+        cords.vines(VN, Q_c, 1 if ply_ else 4, 40+i)
+        cords.coat(r.deco.setdefault(f'KnotCoat{i % 3}', mesh.Mesh()), Q_c, 70+i, -.12 if ply_ else -.30, .028 if ply_ else .045, low=fl_(x0), foot=.35)
         FEET.append(L_)
         for sd in (0, 1):          # each foot gives off roots of its own
             Y_ = rk.spline(L_ if sd == 0 else L_[::-1], 60)
-            for k_ in range(2):
+            for k_ in range(1 if ply_ else 2):
                 j_ = int(g_c.integers(3, 11))
                 e_ = rk.unit((Y_[max(0, j_-3)]-Y_[j_+2])*(1, 1, 0)+(-th_.s_ if sd == 0 else th_.s_)*g_c.uniform(-.7, .9))
                 w_, l_ = rr_*g_c.uniform(.26, .42), g_c.uniform(.5, 1.1)
@@ -483,7 +485,7 @@ def root_road():
                 cords.cord(CD[i % 4], [v_, np.array([*(v_+e_*l_*.3)[:2], z_+max(w_, .6*(v_[2]-z_))]), np.array([*(v_+e_*l_*.65)[:2], z_+w_*.5]), np.array([*(v_+e_*l_)[:2], z_-w_*.7])], [w_*1.2, w_, w_*.75, w_*.3], 400+i*10+sd*5+k_, None, 1.2, 11, .08, low=z_, moss=.9)
     HB = r.deco["KnotHairs"] = mesh.Mesh()          # hair roots in quantity: from every arch, and out of the clefts
     for i in range(52):
-        Y_ = rk.spline(FEET[i % n_c], 200)
+        Y_ = rk.spline(FEET[i % len(FEET)], 200)
         j_ = int(g_c.uniform(.30, .70)*200)
         v_ = Y_[j_]
         cords.hair(HB, v_-(0, 0, .10), g_c.uniform(.35, 1.1)*(1. if abs(j_-100) > 22 else .55), 900+i, th_.inward(np.array(float((v_-th_.at0) @ TD)), np.array(math.pi*.5))*(.6, .6, 0), g_c.uniform(.004, .012), depth=3 if i % 2 else 2)
@@ -498,20 +500,22 @@ def root_road():
     cords.coat(BM, FQ-np.array([0, 0, 1.])*(.05*np.exp(-(gy/.55)**2)+.2*kept(FQ[..., 0]-kn[0], FQ[..., 1]-kn[1]))[..., None], 33, -.15, .055, N=np.array([0, 0, 1.]))
     MP = r.deco['KnotMossPads'] = mesh.Mesh()
     SC = r.deco["KnotSapCurtain"] = mesh.Mesh()          # one wound across the last arch, and what has poured from it
-    ar_ = rk.spline(FEET[-2], 200)
-    sap.curtain(SC, [ar_[q_]+TD*-.20-(0, 0, .10) for q_ in range(66, 136, 6)], -TD, .95, 7, 5, .060)
+    ar_ = rk.spline(FEET[n_c+3], 200)
+    sap.curtain(SC, [ar_[q_]+TD*-.10-(0, 0, .09) for q_ in range(76, 104, 4)], -TD, .62, 5, 5, .042)
+    sap.curtain(SC, [ar_[q_]+TD*-.10-(0, 0, .09) for q_ in range(118, 134, 3)], -TD, .40, 3, 8, .034)
     Q.append(("RoadDown", q.M, (0, 0, 0)))
     M = H.M
     COL = [(1.46, -1.43, .44, 1), (-1.63, -.50, .40, 2), (.37, 2.35, .38, 3)]          # the three that braid, each wound of its own roots
     hall_floor = lambda x, y: .018*math.sin(x*2.7)*math.sin(y*2.2)
-    BR = mesh.Mesh()
+    BR, OV = mesh.Mesh(), mesh.Mesh()
     for x, y, w_, i in COL:
         cm = mesh.Mesh()
-        cords.braid(cm, (x, y, 0), (x*.8, y*.8, 5.15), w_*.66, 1.55, 3, 60+i, (1.5, 2.3), hall_floor, (.70, .68, .62), low=0., moss=.9)
+        cords.braid(cm, (x, y, 0), (x*.8, y*.8, 5.15), w_*.66, 1.55, 3, 60+i, (1.5, 2.3), hall_floor, (.70, .68, .62), low=0., moss=.9, over=OV)
         T_ = np.arange(8)*math.pi/4
         cm.hull(np.array([(x+w_*1.5*math.cos(t_), y+w_*1.5*math.sin(t_), z_) for t_ in T_ for z_ in (-.1, 3.2)]))
         r.deco[f"KnotBraid{i}"] = mesh.Mesh().add(cm, tuple(kn), 0.)
         BR.add(cm, tuple(kn), 0.)
+    r.deco['KnotBraidMoss'] = mesh.Mesh().add(OV, tuple(kn), 0.)
     CR = r.deco["KnotFloorRoots"] = mesh.Mesh()          # and what runs through the floor between them
     g_f = rk.rng(515)
     for i in range(26):
@@ -540,8 +544,8 @@ def root_road():
         hang.pad_(MB, (v_[0], v_[1], fl_(min(5.7, x_))-.01), g_f.uniform(.06, .22), g_f, (1.0, 1.0, .85), .2)
     hang.cushions(BR, 190, (.04, .17), (cords.WET,), up=.30, low=float(kn[2]), foot=.6, seed=4, into=MB, col=(1.2, 1.15, 1.))
     SM = mesh.Mesh()          # the sap, and what creeps over the wall: a model of their own
-    sap.pool(SM, sap.blob(3.6, -2.2, 1.5, 3, 1.3, .4), .035)
-    sap.pool(SM, sap.blob(-2.6, 3.7, .9, 5), .035)
+    sap.pool(SM, sap.blob(3.6, -2.2, 1.5, 3, 1.3, .4), .018, earth='RooEarth')
+    sap.pool(SM, sap.blob(-2.6, 3.7, .9, 5), .018, earth='RooEarth')
     sap.drips(M, [(2.2, 2.0, 4.0), (3.4, -1.6, 4.5), (3.9, -2.6, 4.5), (-2.6, 3.6, 4.0), (-1.9, 2.6, 4.2)], 2, 1.9, .085)
     sap.drips(M, [(.1, -3.4, 3.2), (-.9, -2.2, 3.4), (2.6, -3.0, 3.2), (.5, .6, 3.6), (-3.2, -1.4, 3.0), (-.3, 1.6, 3.8)], 5, 2.6, .075)
     stuck = sap.glaze(SM, H.skin, 1.55, 2.25, .03, .42, H.inward, .55, 3)
@@ -614,7 +618,7 @@ def root_road():
     for i, (x, y) in enumerate(((1.75, -2.35), (-.35, -2.85), (2.85, 1.0), (4.9, -3.7))):          # cups set where it falls
         r.stand(f"cup-{i}", held("bowl")[0], "a bowl set where the sap falls", np.array([x, y, .04])+kn, i*1.3, "the gatherers' own, to be taken")
     for i, (x, y, r_) in enumerate(POOLS):          # where it has dripped and gathered, a pool in every hollow of the floor
-        sap.pool(G_, sap.blob(x, y, r_, 20+i, 1.5, i*.9), .02)
+        sap.pool(G_, sap.blob(x, y, r_, 20+i, 1.5, i*.9), .012, earth='RooEarth')
     F.add(G_, tuple(kn), 0.)
     hang.mossy(M, 1., low=0., seed=6, foot=3.2, sides=.35)
     # three: the dead road round, and back over the ledge into the hall
@@ -1216,47 +1220,49 @@ def gill_hall():
     finally:
         road.STRAND = old
     M = h.M
-    FU = mesh.Mesh()
+    FU, FV = mesh.Mesh(), mesh.Mesh()
     for i in range(4):          # pillars the saws left
         a = i*S+.35
         x, y = 2.9*math.cos(a), 2.9*math.sin(a)
         z = np.linspace(-.1, 5.0, 9)
-        rk.tube(M, np.stack([x+.12*np.sin(z+i), y+.10*np.cos(z*1.3+i), z], 1), [1.02, .60, .43, .36, .34, .36, .46, .78], 22, rk.FLESH, fungus.PALE*.70, tip=False)
+        PL = r.deco.setdefault(f'HallPillars{i % 2}', mesh.Mesh())
+        cords.cord(PL, np.stack([x+.12*np.sin(z+i), y+.10*np.cos(z*1.3+i), z], 1)+c, [1.10, .62, .43, .36, .34, .36, .46, .78], 640+i, None, .30, 64, .085, rk.FLESH, fungus.PALE*np.array([.86, .90, .92]), .0, low=float(c[2]), ridges=13, tip=False, calm=1.)          # drawn up in cords and pits, as the flesh of a stem is
         M.hull(np.array([(x+.4*math.cos(t), y+.4*math.sin(t), v) for t in np.arange(8)*E8 for v in (0, 4.)]))
-        for j in range(5):
+        for j in range(1, 6):
             b = a+math.pi+(j*2.1-4.2)*.55+.3*math.sin(i*3+j)
             r_ = float(np.interp(.85+j*.52, [0, .6, 1.25, 1.9, 2.5, 3.2], [.95, .60, .43, .36, .34, .36]))
-            gills.funnel(FU, (x+r_*math.cos(b), y+r_*math.sin(b), .95+j*.55+.12*(i % 2)), b, (.62-.05*j)*(1+.15*math.sin(i*5+j)), .46-.03*j, 80+i*5+j, lit=False, tone=((1.2, 1.8, 1.8), (1.3, 1.5, 1.45))[(i+j) % 2])
+            gills.funnel(FU if i % 2 else FV, (x+r_*math.cos(b), y+r_*math.sin(b), .95+j*.55+.12*(i % 2)), b, (.58-.04*j)*(1+.15*math.sin(i*5+j)), .50-.03*j, 80+i*5+j, lit=False, fine=i > 1, tone=((1.2, 1.8, 1.8), (1.3, 1.5, 1.45))[(i+j) % 2])
     for i, (u, v) in enumerate(((-.98, .34), (-2.6, .40), (2.5, .36), (.2, .42), (-.6, .30), (3.0, .5), (-2.1, .52), (.75, .30), (2.1, .54), (-3.0, .26))):          # brackets on the hall's own wall
-        gills.funnel(FU, h.skin(u, v), u+math.pi, .62+.12*(i % 3), .50, 95+i, tone=((1.2, 1.8, 1.8), (1.3, 1.5, 1.45))[i % 2])
+        gills.funnel(FU, h.skin(u, v), u+math.pi, .55+.10*(i % 3), .50, 95+i, fine=False, tone=((1.2, 1.8, 1.8), (1.3, 1.5, 1.45))[i % 2])
     X, Y = mesh.Mesh(), r.deco.setdefault('ClosedRoom', mesh.Mesh())
     RF = mesh.Mesh()          # the gills of its roof, a model of their own
     RU = mesh.Mesh()
     p_q = np.linspace(0, math.pi/2, 80)
     roof_ = lambda x_, y_: float(np.interp(math.hypot(x_, y_), (5.2*np.cos(p_q)**.5)[::-1], (5.6*np.sin(p_q)**.92)[::-1]))-.05
-    for k_, (rr_, l_, w_, gp_) in enumerate(((1.2, (.8, 1.3), .95, .52), (2.15, (1.2, 1.8), 1.15, .44), (3.25, (1.2, 1.9), 1.20, .42), (4.25, (.8, 1.4), 1.0, .44))):          # rank behind rank, each leaf lapping the next
+    for k_, (rr_, l_, w_, gp_) in enumerate(((1.2, (.9, 1.3), 1.25, .40), (2.15, (1.3, 1.8), 1.45, .44), (3.25, (1.3, 1.9), 1.50, .42), (4.25, (.9, 1.4), 1.25, .46))):          # rank behind rank, each leaf lapping the next
         t_r = np.linspace(0, 2*math.pi, 90)
-        gills.rank((RF, RU)[k_ % 2], np.stack([(rr_+.16*np.sin(t_r*5+k_))*np.cos(t_r), (rr_+.16*np.sin(t_r*5+k_))*np.sin(t_r)], 1), roof_, l_, w_, gp_, .55*(1 if k_ % 2 else -1), 21+k_, 2.45)
+        gills.rank((RF, RU)[k_ % 2], np.stack([(rr_+.16*np.sin(t_r*5+k_))*np.cos(t_r), (rr_+.16*np.sin(t_r*5+k_))*np.sin(t_r)], 1), roof_, l_, w_, gp_, 1.05*(1 if k_ % 2 else -1), 21+k_, 2.45)
     RP = mesh.Mesh()
     for i in range(4):          # and close about the head of each pillar, tier over tier
         a = i*S+.35
         for t_k, (rr_, l_) in enumerate(((.52, (1.0, 1.4)), (.84, (.7, 1.0)))):
             t_r = np.linspace(0, 2*math.pi, 40)
-            gills.rank(RP, np.stack([2.9*math.cos(a)+rr_*np.cos(t_r), 2.9*math.sin(a)+rr_*np.sin(t_r)], 1), lambda x_, y_: min(roof_(x_, y_), 4.35+.25*t_k), l_, .80, .36, .25, 70+i*2+t_k, 2.5)
+            gills.rank(RP, np.stack([2.9*math.cos(a)+rr_*np.cos(t_r), 2.9*math.sin(a)+rr_*np.sin(t_r)], 1), lambda x_, y_: min(roof_(x_, y_), 4.35+.25*t_k), l_, .90, .36, .62, 70+i*2+t_k, 2.5)
     t_ = 2.75          # a lodger's bunk that the caps have taken
     gf.bunk(M, 'old-bunk', np.array([4.35*math.cos(t_), 4.35*math.sin(t_), 0]), -np.array([math.cos(t_), math.sin(t_)]), 2.0, .9, .40, 9)
     fungus.bed(X, [(3.9*math.cos(t_+.12), 3.9*math.sin(t_+.12), .42, .26), (3.9*math.cos(t_-.14), 3.9*math.sin(t_-.14), .42, .22), (3.2*math.cos(t_+.2), 3.2*math.sin(t_+.2), .02, .3)], 15, .8, 7)
     beds = [(-3.4, -.8, .02, .8), (1.0, -3.6, .02, .8), (3.8, 1.2, .02, .7), (-1.6, 3.6, .02, .9), (.3, .5, .02, .45), (-2.0, -3.4, .02, .6), (3.4, -2.2, .02, .6), (-3.9, 1.0, .02, .7), (-3.6, 2.2, .02, .6), (.4, 4.1, .02, .7), (4.0, -.5, .02, .6)]
     beds += [(2.9*math.cos(i*S+.35)+1.12*math.cos(q), 2.9*math.sin(i*S+.35)+1.12*math.sin(q), .02, .62) for i in range(4) for q in (i*S+.35+math.pi, i*S+.35+math.pi+1.25)]          # and round the foot of each pillar
     beds = beds[11:]+beds[:11]          # those one walks past first
-    gills.drift(X, [(x, y, z, w*.80, round(14+40*w)) for x, y, z, w in beds[:5]], 5, 1., near=.07)
+    def crowd(into, which, seed):          # shoulder to shoulder, tier over tier
+        m_ = mesh.Mesh()
+        gills.drift(m_, [(x, y, z, w*1.15, round(24+105*w)) for x, y, z, w in which], seed, .80, near=.115)
+        r.deco[into] = mesh.Mesh().add(m_, tuple(c), 0.)
+    for k_ in range(5):
+        crowd(f'HallCaps{k_}', beds[k_*3:k_*3+3], 5+k_)
     r.deco["HallGills"] = mesh.Mesh().add(RF, tuple(c), 0.)
     r.deco["HallPillarGills"] = mesh.Mesh().add(RP, tuple(c), 0.)
     r.deco["HallRuffs"] = mesh.Mesh().add(RU, tuple(c), 0.)
-    X2 = r.deco["HallCapsFar"] = mesh.Mesh()
-    X3 = mesh.Mesh()
-    gills.drift(X3, [(x, y, z, w*.80, round(14+40*w)) for x, y, z, w in beds[5:13]], 6, 1., near=.12)
-    X2.add(X3, tuple(c), 0.)
     V = r.deco['HallThreads'] = mesh.Mesh()
     r.add("HallWay", q.M, what="the way in, sawn open")
     hang.stained(M, (rk.FLESH,), .55, 6, low=0., foot=1.2)
@@ -1266,11 +1272,11 @@ def gill_hall():
     for i, (x, y) in enumerate(((-2.7, -1.2), (.6, -3.0), (3.1, 1.6), (-1.0, 3.1), (-3.2, 1.5), (2.7, -1.9))):          # the ones that can be picked stand among those that are part of the floor
         r.stand(f"pick-{i}", held("jungle bog beacon ing")[0], "a glowing cap ripe for picking", np.array([x, y, .02])+c, i*1.1, "an ingredient, free to whoever dares the hall")
     U_ = mesh.Mesh()
-    fungus.threads(U_, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 6, 11, 1.7)
+    fungus.threads(U_, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 4, 11, 1.5)
     fungus.twigs(U_, [(x+.5*math.cos(i*1.9), y+.5*math.sin(i*1.9), .02) for i, (x, y, *_) in enumerate(beds)], 9, 11, .85)
     TW = mesh.Mesh()
     gt_ = rk.rng(431)
-    for i in range(30):          # white thread that stood up where nothing trod on it: at the foot of the walls, of the pillars, by the beds
+    for i in range(26):          # white thread that stood up where nothing trod on it: at the foot of the walls, of the pillars, by the beds
         if i % 2:
             q_ = gt_.uniform(-3.1, 3.1)
             p_ = (4.75*math.cos(q_), 4.75*math.sin(q_), .0)
@@ -1279,9 +1285,10 @@ def gill_hall():
             q_ = gt_.uniform(0, 6.28)
             p_ = (x_+w_*1.1*math.cos(q_), y_+w_*1.1*math.sin(q_), .0)
         if math.hypot(p_[0]-.2, p_[1]+5.) > 1.3:
-            gills.bush(TW, p_, gt_.uniform(.35, .75), 500+i)
+            gills.bush(TW, p_, gt_.uniform(.35, .75), 500+i, stems=5)
     r.deco["HallTwigs"] = mesh.Mesh().add(TW, tuple(c), 0.)
     V.add(U_, tuple(c), 0.)
+    r.deco['HallFunnels2'] = mesh.Mesh().add(FV, tuple(c), 0.)
     r.deco['HallFunnels'] = mesh.Mesh().add(FU, tuple(c), 0.)
     s_ = fungus.shut(2.7, 2.7, True, 5)
     r.add("ShutDoor", s_, e-de*.2, 1.2-S, "a doorway that had healed, sawn through")
@@ -1293,7 +1300,7 @@ def gill_hall():
         rk.tube(FD, rk.spline([o_+w_*k*1.50-(0, 0, .2), o_+w_*k*1.44+(0, 0, 1.2), o_+w_*k*1.28+(0, 0, 2.25), o_+w_*k*.70+(0, 0, 2.78), o_-w_*k*.25+(0, 0, 2.95)], 19), [.20, .15, .13, .12, .07], 10, rk.STRAND, rk.LIVE*np.array([.80, .68, .54]), tip=True)
         for z_ in (.7, 1.5, 2.1):
             hang.bound(FD, o_+w_*k*float(np.interp(z_, [0, 1.2, 2.25], [1.5, 1.44, 1.28]))+(0, 0, z_), (0, 0, 1.), .155, 4, .014, .8, 10)
-    for m, at in ((q.M, (0, 0, 0)), (M, c), (n.M, nc)):
+    for m, at in ((q.M, (0, 0, 0)), (M, c), (n.M, nc), (r.deco['HallPillars0'], (0, 0, 0)), (r.deco['HallPillars1'], (0, 0, 0))):
         r.sol += solids_of(m, I3, np.asarray(at, float))
     A = r.zone(-.5, c[0]-5, c[1]-5, c[0]+5, c[1]+5, 4.6, 80)
     B = r.zone(-.5, nc[0]-2.6, nc[1]-2.6, nc[0]+2.6, nc[1]+2.6, 2.9, 20)

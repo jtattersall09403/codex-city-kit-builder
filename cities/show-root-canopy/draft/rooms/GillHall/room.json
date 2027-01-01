@@ -641,7 +641,161 @@
    "what": "the bedroom behind it"
   },
   {
-   "id": "show-root-canopy/33cec6eb0d80e858",
+   "id": "show-root-canopy/7c729275063daf92",
+   "key": "ARGRcnHallPillars0",
+   "mesh": "ARGRcnHallPillars0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/47009ea94a9603f4",
+   "key": "ARGRcnHallPillars1",
+   "mesh": "ARGRcnHallPillars1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/e6fcecea768aee7f",
+   "key": "ARGRcnHallCaps0",
+   "mesh": "ARGRcnHallCaps0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/02f86c8ecb8786ba",
+   "key": "ARGRcnHallCaps1",
+   "mesh": "ARGRcnHallCaps1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/d01673bfa899d283",
+   "key": "ARGRcnHallCaps2",
+   "mesh": "ARGRcnHallCaps2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/d92fbbe736e3b494",
+   "key": "ARGRcnHallCaps3",
+   "mesh": "ARGRcnHallCaps3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/18e4ff909e5ad4d5",
+   "key": "ARGRcnHallCaps4",
+   "mesh": "ARGRcnHallCaps4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/8c99efb625b365f9",
    "key": "ARGRcnHallGills",
    "mesh": "ARGRcnHallGills",
    "type": "STAT",
@@ -663,7 +817,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/62cff9c0e7462eb9",
+   "id": "show-root-canopy/890da1739be4e7e7",
    "key": "ARGRcnHallPillarGills",
    "mesh": "ARGRcnHallPillarGills",
    "type": "STAT",
@@ -685,7 +839,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/af59d075019ff3d4",
+   "id": "show-root-canopy/13eadb52e82584c8",
    "key": "ARGRcnHallRuffs",
    "mesh": "ARGRcnHallRuffs",
    "type": "STAT",
@@ -707,29 +861,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/14bd84b9ec87576b",
-   "key": "ARGRcnHallCapsFar",
-   "mesh": "ARGRcnHallCapsFar",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "section": "show-root-canopy/GillHall",
-   "pos": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "turn": 0.0,
-   "scale": 1,
-   "what": "what stands and hangs there, built with the room"
-  },
-  {
-   "id": "show-root-canopy/536f4fe4fbf344c8",
+   "id": "show-root-canopy/1f3c43e097b8f812",
    "key": "ARGRcnHallThreads",
    "mesh": "ARGRcnHallThreads",
    "type": "STAT",
@@ -751,7 +883,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/178f41699a179c93",
+   "id": "show-root-canopy/fb3a182cbd83284e",
    "key": "ARGRcnHallTwigs",
    "mesh": "ARGRcnHallTwigs",
    "type": "STAT",
@@ -773,7 +905,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/8b883bc155d762ce",
+   "id": "show-root-canopy/14d9c132e5ae1fee",
+   "key": "ARGRcnHallFunnels2",
+   "mesh": "ARGRcnHallFunnels2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/f25c3ce419bd6577",
    "key": "ARGRcnHallFunnels",
    "mesh": "ARGRcnHallFunnels",
    "type": "STAT",
@@ -795,7 +949,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/2d491319f435fcfa",
+   "id": "show-root-canopy/c7c3b129a532395c",
    "key": "ARGRcnHallFrame",
    "mesh": "ARGRcnHallFrame",
    "type": "STAT",
@@ -817,7 +971,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/48d0b17ab1afff7a",
+   "id": "show-root-canopy/a1c4b850fec17f53",
    "key": "ARGRcnHallCaps",
    "mesh": "ARGRcnHallCaps",
    "type": "STAT",

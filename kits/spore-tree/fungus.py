@@ -196,12 +196,12 @@ def threads(M, spots, seed=1, n=7, long=1.2):
             q = np.linspace(0, 1, 11)
             b = a+w*q+.12*np.sin(q*7+i)
             P = np.stack([x+q*l*np.cos(b), y+q*l*np.sin(b), z+.004+.010*(1-q)], 1)
-            t = g.uniform(.006, .013)
-            tube(M, P, [t*2.1, t*1.5, t*.5], 3, FLESH, 1.25, flat=.6, up=(0, 0, 1.))
-            for k in (4, 7):
+            t = g.uniform(.003, .008)
+            tube(M, P, [t*2.1, t*1.5, t*.5], 3, "SpoThread", 1., flat=.6, up=(0, 0, 1.))
+            for k in (2, 4, 5, 7, 8):
                 h = b[k]+g.choice([-1, 1])*g.uniform(.5, .9)
                 m = l*g.uniform(.2, .45)
-                tube(M, [P[k], P[k]+np.array([math.cos(h), math.sin(h), 0])*m*.35, P[k]+np.array([math.cos(h+.15), math.sin(h+.15), 0])*m*.7, P[k]+np.array([math.cos(h+.35), math.sin(h+.35), 0])*m-(0, 0, .004)], [t*.8, t*.55, t*.2], 3, FLESH, 1., flat=.6, up=(0, 0, 1.))
+                tube(M, [P[k], P[k]+np.array([math.cos(h), math.sin(h), 0])*m*.35, P[k]+np.array([math.cos(h+.15), math.sin(h+.15), 0])*m*.7, P[k]+np.array([math.cos(h+.35), math.sin(h+.35), 0])*m-(0, 0, .004)], [t*.8, t*.55, t*.2], 3, "SpoThread", .9, flat=.6, up=(0, 0, 1.))
 
 
 def gills(M, line, long=1.4, gap=.34, seed=1, wide=.9, lit=.0):

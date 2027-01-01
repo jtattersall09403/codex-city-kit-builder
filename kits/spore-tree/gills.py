@@ -14,14 +14,14 @@ import rootkit as rk
 from rootkit import CAP, FLESH, GLOW, VEIN, sheet, spline, tube, unit
 
 
-def leaf(M, top, along, l, w, seed=1, lean=0., tone=(1.25, 1.34, 1.30), n=11, m=8):
+def leaf(M, top, along, l, w, seed=1, lean=0., tone=(1.25, 1.34, 1.30), n=13, m=9):
     """top: the middle of its root; along: the way its root runs, level; lean: how far its hem swings out to one side."""
     g = rk.rng(seed)
     top, a = np.asarray(top, float), unit(np.asarray(along, float)*(1, 1, 0))
     o = np.array([-a[1], a[0], 0])
     u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(0, 1, m))
     skew = g.uniform(-.25, .25)
-    hem = 1-.42*np.abs(u-skew)**2.1          # longest a little off its middle
+    hem = 1-.50*np.abs(u-skew)**1.7+.025*np.sin(u*23+seed)*np.abs(u)          # longest a little off its middle
     wide = w/2*(1-.10*v)*(1+.05*np.sin(v*5+g.uniform(0, 6)))
     fold = g.uniform(.10, .22)*w*(np.abs(u)-.5)*(.35+.9*v)+.03*w*np.sin(u*6+v*4+g.uniform(0, 6))*v
     swing = lean*l*v**1.6+.05*l*np.sin(v*4+g.uniform(0, 6))*v
@@ -32,7 +32,7 @@ def leaf(M, top, along, l, w, seed=1, lean=0., tone=(1.25, 1.34, 1.30), n=11, m=
     U = np.stack([u*.34*min(1.4, w)+g.random(), v*.97+.01], -1)
     t = np.interp(v, [0, 1], [.020, .004])[..., None]
     for k in (1, -1):
-        sheet(M, VEIN, X+N*k*t, U, N*k, np.clip(c, 0, 1.5))
+        sheet(M, VEIN, X+N*k*t, U, unit(N*k+np.array([0, 0, -.75])), np.clip(c, 0, 1.5))
 
 
 def rank(M, line, roof, l=(.7, 1.2), w=.62, gap=.17, turn=.9, seed=1, under=2.35, tone=(1.25, 1.34, 1.30), z=0.):
@@ -43,35 +43,35 @@ def rank(M, line, roof, l=(.7, 1.2), w=.62, gap=.17, turn=.9, seed=1, under=2.35
     for i, q in enumerate(np.arange(gap*.5, s[-1], gap)):
         p = np.array([np.interp(q, s, P[:, k]) for k in range(2)])
         e = np.array([np.interp(min(q+.05, s[-1]), s, P[:, k])-np.interp(max(q-.05, 0), s, P[:, k]) for k in range(2)])
-        b = math.atan2(e[1], e[0])+turn+g.normal(0, .07)
+        b = math.atan2(e[1], e[0])+turn+g.normal(0, .03)
         h = float(roof(*p))
         L = min(g.uniform(*l)*(1+.25*math.sin(q*1.7+seed)), h-under)
         if L < .18:
             continue
-        leaf(M, (p[0], p[1], z+h), (math.cos(b), math.sin(b), 0), L, w*g.uniform(.85, 1.15), seed*1000+i, g.uniform(-.06, .16), tone)
+        leaf(M, (p[0], p[1], z+h), (math.cos(b), math.sin(b), 0), L, w*g.uniform(.85, 1.15), seed*1000+i, g.uniform(.02, .12), tone)
 
 
-def funnel(M, at, angle, wide=.5, deep=.42, seed=1, tone=(1.2, 1.8, 1.8), top=(.50, .62, .62), lit=False, solid=True):
+def funnel(M, at, angle, wide=.5, deep=.42, seed=1, tone=(1.2, 1.8, 1.8), top=(.50, .62, .62), lit=False, solid=True, fine=True):
     """at: the middle of its rim at the bark; it stands `wide` out and hangs `deep` down to its foot, which is in the bark."""
     g = rk.rng(seed)
     at = np.asarray(at, float)
     f, s_ = np.array([math.cos(angle), math.sin(angle), 0]), np.array([-math.sin(angle), math.cos(angle), 0])
-    n = 61
+    n = 106 if fine else 61
     a = np.linspace(-1.95, 1.95, n)
-    t = np.array([0, .10, .26, .46, .68, .87, .97, 1.])
+    t = np.array([0, .10, .26, .46, .68, .87, .96, 1., 1.03, .99])          # the last two turn its rim over: a lip as thick as a thumb
     p1, p2 = g.uniform(0, 6, 2)
     rim = 1+.07*np.sin(3*a+p1)+.035*np.sin(7*a+p2)
-    rib = .075*np.cos(np.linspace(0, 1, n)*math.pi*2*10)          # fluted from foot to rim
-    R = (.05+.95*t[:, None]**1.55)*rim[None]*(1+rib[None]*np.sin(t*math.pi)[:, None]**.5)*wide
-    z = -deep*(1-t[:, None])**.85+.05*wide*np.sin(5*a+p2)[None]*t[:, None]**4
+    rib = (.060 if fine else .075)*np.cos(np.linspace(0, 1, n)*math.pi*2*(21 if fine else 10))          # fluted from foot to rim
+    R = (.05+.95*t[:, None]**1.55)*rim[None]*(1+rib[None]*np.clip(np.sin(t*math.pi), 0, 1)[:, None]**.5)*wide
+    z = -deep*np.clip(1-t[:, None], 0, None)**.85+np.array([0]*7+[.012, .034, .042])[:, None]*(wide/.5)+.05*wide*np.sin(5*a+p2)[None]*np.clip(t, 0, 1)[:, None]**4
     X = at-f*.06+f*(R*np.cos(a))[..., None]+s_*(R*np.sin(a)*1.12)[..., None]+np.array([0, 0, 1.])*(z*np.ones_like(R))[..., None]
     N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+1e-9)
     d = X-(at+(0, 0, .2*deep))
     N = np.where((N*d).sum(-1, keepdims=True) < 0, -N, N)
-    c = (np.interp(t, [0, .3, .8, 1.], [.34, .62, .95, 1.25])[:, None]*(1+4.5*rib[None]))[..., None]*np.array(tone)
+    c = (np.array([.34, .44, .6, .74, .88, 1.05, 1.25, 1.5, 1.5, 1.2])[:, None]*(1+4.5*rib[None]))[..., None]*np.array(tone)
     sheet(M, VEIN, X, np.stack([np.broadcast_to(np.linspace(0, 1.6, n)[None], R.shape), np.broadcast_to(t[:, None]*.9, R.shape)], -1), N, np.clip(c, 0, 1.6))
     q = np.array([1., .93, .70, .40, 0.])          # its top: a shallow dish that darkens towards the bark
-    Y = np.stack([at-f*.06+(X[-1]-(at-f*.06))*k*(1, 1, 1)+np.array([0, 0, h*wide]) for k, h in zip(q, (.03, .045, -.01, -.03, -.03))])
+    Y = np.stack([at-f*.06+(X[-1]-(at-f*.06))*k*(1, 1, 1)+np.array([0, 0, h*wide]) for k, h in zip(q, (.0, -.02, -.05, -.07, -.07))])
     M_ = unit(np.cross(np.gradient(Y, axis=1), np.gradient(Y, axis=0))+np.array([0, 0, 1e-6]))
     M_ = np.where(M_[..., 2:] < 0, -M_, M_)
     M_[-1] = (0, 0, 1)
@@ -133,7 +133,7 @@ def bush(M, at, l=.5, seed=1, out=(0, 0, 1.), r=.007, col=(1., .98, .92), depth=
         t = np.linspace(0, 1, n)
         P = p+d*l*t[:, None]+np.cumsum(g.normal(0, .05*l, (n, 3)), 0)
         P[0] = p
-        tube(M, P, [r, r*.8, r*.5], 3, FLESH, np.array(col)*g.uniform(.72, 1.1), tip=True)
+        tube(M, P, [r, r*.8, r*.5], 3, "SpoThread", np.array(col)*g.uniform(.72, 1.1), tip=True)
         if left:
             for _ in range(int(g.integers(2, 4))):
                 one(P[int(g.integers(1, n-1))], unit(d+g.normal(0, .55, 3)), l*g.uniform(.45, .75), r*.68, left-1)

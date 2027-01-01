@@ -75,9 +75,15 @@
   "by": "root.membrane"
  },
  "SpoEarth": {
-  "by": "soil.trodden"
+  "by": "soil.dug"
  },
  "RooOsier": {
   "by": "root.osiers"
+ },
+ "SpoThread": {
+  "by": "root.sinew"
+ },
+ "RooEarth": {
+  "by": "soil.dug"
  }
 }
