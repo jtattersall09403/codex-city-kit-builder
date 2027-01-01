@@ -32,6 +32,7 @@ What he said after walking the kits on 1 January 2027 is in [owner-2027-01-01.md
 | `ayleid` | ayleid-white | Barsaebic Ayleids, Orma, Gideon's frontier (what stands on Ayleid stone) |
 | `wild-deep` | wild-deep | caves, caverns, sinkholes and cliff dwellings of every country; Mine-Burners, Spray-Folk, Sarpa |
 | `imperial-workings` | imperial-workings | the Empire and its garrisons, below ground and in ruin |
+| `imperial-above` | imperial-frontier: its fort, ruin and drowned sets | the Empire and its garrisons, above ground ([its brief](imperial-above/brief.md)) |
 | `wreck-timber` | wreck-timber | pirates, smugglers, and everyone who lives in a ship |
 | `water` | the water of every kit: what falls, runs, drips, fills and rises | for all of them ([its brief](water/brief.md)) |
 
