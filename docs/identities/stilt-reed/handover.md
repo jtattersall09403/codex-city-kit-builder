@@ -1,6 +1,6 @@
 # Stilt-reed in progress
 
-Ten of 17 passed including WeirHouse and PostHouse (97 / 96.9). Full inherited build complete in cities/show-stilt-reed/draft.
+11 of 17 passed. RoseHouse passed at 97 / 96.8. Export queued after place.py finishes.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
 All nine read. First repair round in dress.py, rooms.py, yards.py, harbour.py and extra.py built. Drawing skull, SkullRoom and RoseHouse with wide.py. The access probes in the new stair, roof and arcade geometry are clear. Rebuilding the affected yards and final models with place.py now. Next recheck layout and draw the harbour and its rooms. Read the seven again, starting with the harbour. See studies/own for each fault.
 
@@ -30,7 +30,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Two harbours | harbour | 92 / 96.1 | quay stair, crane, casks, awnings, bank, nets, columns, hull strakes |
 | Post house, inside | PostHouse | **97 / 96.9, passed** | none |
 | Vault | Vault | 93 / 92.7 | boards, broken bricks, damp, bench |
-| Rose house | RoseHouse | 93 / 91.8 | bust, cushion, gilt frames, scales, webs, shells, stair, frieze; thatch |
+| Rose house | RoseHouse | **97 / 96.8, passed** | none |
 | Roof house | RoofHouse | 92 / 90.9 | thatch, brick stove, logs, model boat, chart |
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
 | Hull house | HullHouse | 90 / 89.1 | hung food, net bags, bricks, pipe, paint, curtains, garments, runners |

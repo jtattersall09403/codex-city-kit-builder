@@ -70,3 +70,4 @@ Stair probes now find both landings. Added a three-size top tread regression. Th
 Quay pinch and both stair probes clear on the new shapes. Regenerate the affected yards and full export. Recheck layout against the written files.
 WeirDeck, WeirLanding, HallSquare, ShellStall, RoseStall and SquatVilla give zero furnishing faults with the raised roofs and stair changes.
 Final four yard checks clear. main_check passed the isolated build, then failed four sheet subprocesses. Investigate the external dependency before rerunning.
+RoseHouse passed at 97 / 96.8. All three angles passed. Slightly crisp paint and chest wear remain minor. Export follows the ongoing access rebuild.

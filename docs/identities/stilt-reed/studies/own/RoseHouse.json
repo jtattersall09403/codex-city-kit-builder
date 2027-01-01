@@ -5,15 +5,15 @@
   "RoseHouse-room-above.jpg"
  ],
  "renders_sha": [
-  "ba63e88b1a1ec06ee6692e4e2ee7e8f3f3ab6ebe934e01bbfa3c96005f238737",
-  "91c806b7ff5a664817669db15023c9fce45736704e3beca280e1ac8cdf9d7a6a",
-  "187bba7a97a5da9c74c86224b13f28178ffe0f6148fd54053eaf1f1a5f412cd9"
+  "8bdcee2b4b7e3ae180eda79088b56f27b68d97d66a7b2d63e4e34c6fef006420",
+  "fe4c71ea493d32397ffe16c294357d4895f57bdf8f0c87cc01018057b56ac76a",
+  "7e72e1c36ae924a069d4c04697d0dd616c389332b1696c2934202ad0e1ea4f74"
  ],
  "levels": [
   {
    "render": 1,
    "score": 97,
-   "says": "The carved folds, curls and worn niche, padded seat, layered rugs, hooked goods and open stair match the study in depth. A few shells and the rolled rug lose finer texture."
+   "says": "Cut stone, drapery folds, fluted shells, iron straps and layered goods reward inspection. The rugs have less intricate borders and the wood wears more evenly."
   },
   {
    "render": 2,
@@ -22,8 +22,8 @@
   },
   {
    "render": 3,
-   "score": 93,
-   "says": "The thatch, lashings, plaster and boarding hold up to the study. The sill breaking through a prominent textile spoils its depth and how it hangs."
+   "score": 95,
+   "says": "Straw strands, braided ties, threaded blinds and fringes give the quieter bedroom comparable depth. The repeated wall damage and regular boards are easier to spot here."
   }
  ],
  "squares": [
@@ -88,7 +88,7 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "Riveted corner straps and hasp on trunk with pottery on its lid",
+   "shows": "Pair of red clay jugs resting on chest lid between riveted straps above lock",
    "wrong": [],
    "small": []
   },
@@ -206,16 +206,14 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Thatch below lashed timbers over worn terracotta fret and suspension cord",
+   "shows": "Bound poles in straw roof over faded frets and cord supporting woven hanging",
    "wrong": [],
-   "small": [
-    "The hanging cord apex lacks a visible nail."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Lamp under dense thatch, faded painted border and short hanging",
+   "shows": "Lantern suspended from roof framing over hanging cloth and window",
    "wrong": [],
    "small": []
   },
@@ -236,23 +234,23 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Fringed brown and ochre diamond hanging beside cracked plaster and sill",
-   "wrong": [
-    "The wooden window sill sticks through the lower right portion of the large diamond hanging by the foot of the bed."
-   ],
-   "small": []
+   "shows": "Tasselled diamond mat next to slatted blind and chipped plaster",
+   "wrong": [],
+   "small": [
+    "Straight vertical boundary in the plaster wear below the sill."
+   ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Slatted blind, sill and edge of cloth over the foot of the bed",
+   "shows": "Blind cords, wall hanging and foot of wood bed under the window",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Bedhead and armour stand beside cabinet with book and candles below the window",
+   "shows": "Pillow against woven headboard, display form beside candlelit cupboard",
    "wrong": [],
    "small": []
   },
@@ -266,14 +264,14 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "Goods on reed table beside the chair back",
+   "shows": "Loose objects on reed desktop beside chair back and floorboards",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Chair and bed legs planted on weathered boards with space between",
+   "shows": "Chair seat and bed leg on broad boards below hanging coverlet",
    "wrong": [],
    "small": []
   },
@@ -292,5 +290,5 @@
    "small": []
   }
  ],
- "enough": "The shop view covers the counter front, niche, stock, seat and stair. The reverse view shows the counter fittings, ceiling, entry and stair underside. The bedroom view covers the upper floor, stair opening, walls, furnishings and roof."
+ "enough": "The front and reverse views show both sides of the counter, the walls and the stairs. The upstairs view covers the upper storey from the desk to the stair opening and roof."
 }
