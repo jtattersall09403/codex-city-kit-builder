@@ -513,7 +513,7 @@ def shell_room():
         TH.rod(m, P, [W.spin(a_)*(w+.15+.055*(-1)**(k_+j))-Z*(.30+.21*j+.02*math.sin(a_*3+j)) for k_, a_ in enumerate(A_)], .030, np.array((.13, .24, .19))*(.75+.3*(j % 3)/2), sides=3)
     for i in range(8):
         q_ = -.9+i*.66
-        for z_ in (.24, .34, .46, .58): TH.lock(m, P, W.spin(q_+z_*.2)*(w+.05)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, TH.WEED*float(g.uniform(.7, 1.5)), g)
+        for z_ in (.28, .46): TH.lock(m, P, W.spin(q_+z_*.2)*(w+.05)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, TH.WEED*float(g.uniform(.7, 1.5)), g)
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         r.dress("Clams", W.spin(a)*(w-.14)+Z*-.16, a)
     r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))

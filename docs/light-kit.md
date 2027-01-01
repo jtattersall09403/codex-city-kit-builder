@@ -8,6 +8,13 @@ No kit is made for one place alone. The owner, 1 January 2027: "kits should neve
 
 Asked to build a place, settle this first. With skyrim-argonia beside you, `python3 -m tools.newworld.which_kit <place>` there answers most of it: the kits the place's design asks for, whether each exists and on which branch, what it gives and what this place asks of it. A kit still being made reads "planned" on main and is whole on its branch.
 
+**Look at the kit's score first**: `python tools/register.py scores <kit>` (`which_kit` prints it too), or [the table](kits.md#how-good-each-kit-is). It is the latest reading of every scene and room against its study, out of 100, and lists what is short, poorest first. The owner, 1 January 2027: "If they're using a kit that scores less than 95, their job is to bring it up to 95 as well as use it (or extend it) to build whatever place they're building."
+- **At the bar** (every scene and room passed at 95): use it. What passed is not gone over again.
+- **Under 95**: bringing the whole kit to 95 is part of your work on the place. Start with the parts your place uses, then the rest of the list, by [Hold your render against it](studies.md). Cure the kit's own parts, never a copy for your place. A place already in the game stays as it is: the cured parts are for what is built from now on.
+- **Never scored**: read it first. The reading is its first score.
+
+The score writes itself: `tools/closeup.py keep` puts it into the kit's row of the register, and the hand-over check and the tests of main refuse a row that does not say its latest reading. Push the branch after each reading, so that the next agent sees it. A new kit needs its show's folder in `folders` of its row for that.
+
 1. **Use**: the part is there, or comes from it by other sizes, colours, people, wear or seed. Most of a new place is this: known parts in a combination nobody has made. Look in the place's kits, then in what other kits lend ([every kit](kits.md)), then in the shared library.
 2. **Extend**: the kit is of the right people, material or way of building, and lacks a part. Add the part to that kit, on its own branch while a lane works there. Never start a second kit beside it.
 3. **Make new**: no kit has that people, material or way of building. Give it a row, and read every place that could want it before the first part.

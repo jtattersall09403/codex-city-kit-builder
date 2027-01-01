@@ -1,0 +1,1528 @@
+{
+ "shell": "Founders",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/Founders",
+ "title": "The founders of Dralas",
+ "turn": 0,
+ "about": "Seven names under red silk. The chief has taken the founder\u2019s ring and left the first ship\u2019s papers.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.44110000000000005,
+   0.4037,
+   0.3839
+  ],
+  "down": [
+   0.32080000000000003,
+   0.2936,
+   0.2792
+  ],
+  "sides": [
+   0.401,
+   0.367,
+   0.349
+  ]
+ },
+ "haze": 0.009,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the family of Dralas",
+  "for": "the family of Dralas"
+ },
+ "gives": {
+  "who": "the robbers\u2019 chief",
+  "before": "the wet landing in AshWalk",
+  "use": "temple",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "new": true,
+    "at": [
+     "plunder"
+    ],
+    "what": "the founder\u2019s black stone ring of magicka, in the chief\u2019s pouch by the plunder"
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "the family of Dralas",
+ "arrival": [
+  0.0,
+  -3.23,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/founders/in",
+   "base": "ARGVsLeaf",
+   "kind": "inside",
+   "leaves": 1,
+   "partner": "velothi/founders",
+   "position": [
+    0.0,
+    -4.48,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    0.0,
+    -3.23,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "up the stair to AshWalk"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.0,
+   -4.0,
+   0.0
+  ],
+  "hi": [
+   4.0,
+   4.0,
+   6.05
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.0,
+    -4.0,
+    0.0
+   ],
+   "hi": [
+    4.0,
+    4.0,
+    6.05
+   ],
+   "floor": 64.0,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "west-cup",
+   "role": "top",
+   "position": [
+    -0.91,
+    0.0,
+    0.59,
+    -3.1416
+   ],
+   "extent": [
+    0.82,
+    1.14,
+    0.12
+   ],
+   "head": 0.72,
+   "built": true
+  },
+  {
+   "id": "east-cup",
+   "role": "top",
+   "position": [
+    0.91,
+    0.0,
+    0.59,
+    -3.1416
+   ],
+   "extent": [
+    0.82,
+    1.14,
+    0.12
+   ],
+   "head": 0.72,
+   "built": true
+  },
+  {
+   "id": "passage",
+   "role": "top",
+   "position": [
+    0.0,
+    0.02,
+    0.59,
+    -3.1416
+   ],
+   "extent": [
+    0.98,
+    1.14,
+    0.12
+   ],
+   "head": 0.65,
+   "built": true
+  },
+  {
+   "id": "shipwright-foot",
+   "role": "top",
+   "position": [
+    2.676,
+    -3.369,
+    0.16,
+    0.7854
+   ],
+   "extent": [
+    0.91,
+    0.67,
+    0.12
+   ],
+   "head": 0.94,
+   "built": true
+  },
+  {
+   "id": "shipwright-crown",
+   "role": "top",
+   "position": [
+    2.959,
+    -2.959,
+    1.34,
+    0.7854
+   ],
+   "extent": [
+    1.86,
+    0.538,
+    0.12
+   ],
+   "head": 0.53,
+   "built": true
+  },
+  {
+   "id": "pilot-urn.spot",
+   "role": "store",
+   "position": [
+    4.55,
+    0.51,
+    0.28,
+    1.5708
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "pilot-foot",
+   "role": "top",
+   "position": [
+    4.274,
+    -0.49,
+    0.16,
+    1.5708
+   ],
+   "extent": [
+    0.91,
+    0.67,
+    0.12
+   ],
+   "head": 0.94,
+   "built": true
+  },
+  {
+   "id": "pilot-crown",
+   "role": "top",
+   "position": [
+    4.184,
+    -0.0,
+    1.34,
+    1.5708
+   ],
+   "extent": [
+    1.86,
+    0.538,
+    0.12
+   ],
+   "head": 0.53,
+   "built": true
+  },
+  {
+   "id": "scribe-foot",
+   "role": "top",
+   "position": [
+    3.369,
+    2.676,
+    0.16,
+    2.3562
+   ],
+   "extent": [
+    0.91,
+    0.67,
+    0.12
+   ],
+   "head": 0.94,
+   "built": true
+  },
+  {
+   "id": "scribe-crown",
+   "role": "top",
+   "position": [
+    2.959,
+    2.959,
+    1.34,
+    2.3562
+   ],
+   "extent": [
+    1.86,
+    0.538,
+    0.12
+   ],
+   "head": 0.53,
+   "built": true
+  },
+  {
+   "id": "guard-urn.spot",
+   "role": "store",
+   "position": [
+    -2.729,
+    3.507,
+    0.28,
+    -2.3562
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "guard-foot",
+   "role": "top",
+   "position": [
+    -3.369,
+    2.676,
+    0.16,
+    -2.3562
+   ],
+   "extent": [
+    0.91,
+    0.67,
+    0.12
+   ],
+   "head": 0.94,
+   "built": true
+  },
+  {
+   "id": "guard-crown",
+   "role": "top",
+   "position": [
+    -2.959,
+    2.959,
+    1.34,
+    -2.3562
+   ],
+   "extent": [
+    1.86,
+    0.538,
+    0.12
+   ],
+   "head": 0.53,
+   "built": true
+  },
+  {
+   "id": "healer-foot",
+   "role": "top",
+   "position": [
+    -4.274,
+    -0.49,
+    0.16,
+    -1.5708
+   ],
+   "extent": [
+    0.91,
+    0.67,
+    0.12
+   ],
+   "head": 0.94,
+   "built": true
+  },
+  {
+   "id": "healer-crown",
+   "role": "top",
+   "position": [
+    -4.184,
+    0.0,
+    1.34,
+    -1.5708
+   ],
+   "extent": [
+    1.86,
+    0.538,
+    0.12
+   ],
+   "head": 0.53,
+   "built": true
+  },
+  {
+   "id": "child-foot",
+   "role": "top",
+   "position": [
+    -2.676,
+    -3.369,
+    0.16,
+    -0.7854
+   ],
+   "extent": [
+    0.91,
+    0.67,
+    0.12
+   ],
+   "head": 0.94,
+   "built": true
+  },
+  {
+   "id": "child-crown",
+   "role": "top",
+   "position": [
+    -2.959,
+    -2.959,
+    1.34,
+    -0.7854
+   ],
+   "extent": [
+    1.86,
+    0.538,
+    0.12
+   ],
+   "head": 0.53,
+   "built": true
+  },
+  {
+   "id": "plunder.spot",
+   "role": "chest",
+   "position": [
+    -2.98,
+    0.74,
+    0.0,
+    -1.4108
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "tools.spot",
+   "role": "chest",
+   "position": [
+    -3.29,
+    -0.65,
+    0.0,
+    -1.9108
+   ],
+   "extent": [
+    0.784,
+    0.547,
+    0.524
+   ],
+   "built": false
+  },
+  {
+   "id": "sort",
+   "role": "top",
+   "position": [
+    -2.92,
+    0.046,
+    -0.011,
+    -0.24
+   ],
+   "extent": [
+    0.76,
+    0.48,
+    0.02
+   ],
+   "head": 0.32,
+   "built": true
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "first-star",
+   "kind": "lantern",
+   "at": [
+    0.0,
+    0.0,
+    3.04
+   ],
+   "light": true,
+   "fixture": "ARGVsDralasStar",
+   "colour": [
+    1.0,
+    0.74,
+    0.49
+   ],
+   "light_at": [
+    0.0,
+    0.0,
+    2.45
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "ruby--1",
+   "kind": "lantern",
+   "at": [
+    -1.17,
+    3.24,
+    2.44
+   ],
+   "light": true,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.43,
+    0.24
+   ],
+   "reach": 3.7,
+   "strength": 0.78,
+   "light_at": [
+    -1.66,
+    3.21,
+    2.31
+   ]
+  },
+  {
+   "id": "ruby-1",
+   "kind": "lantern",
+   "at": [
+    1.17,
+    3.24,
+    2.44
+   ],
+   "light": true,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.43,
+    0.24
+   ],
+   "reach": 3.7,
+   "strength": 0.78,
+   "light_at": [
+    1.66,
+    3.21,
+    2.31
+   ]
+  }
+ ],
+ "lights": [],
+ "people": [],
+ "held": [
+  {
+   "id": "shipwright-urn",
+   "want": "stone urn",
+   "role": "container",
+   "items": [
+    "XanmeerResources.esp:000049"
+   ],
+   "item": "XanmeerResources.esp:000049",
+   "at": [
+    3.352,
+    -2.814,
+    0.28
+   ],
+   "turn": 0.7854,
+   "why": "the shipwright\u2019s ashes in a local stone jar"
+  },
+  {
+   "id": "scribe-urn",
+   "want": "stone urn",
+   "role": "container",
+   "items": [
+    "XanmeerResources.esp:000048"
+   ],
+   "item": "XanmeerResources.esp:000048",
+   "at": [
+    2.821,
+    3.274,
+    0.28
+   ],
+   "turn": 2.3562,
+   "why": "the scribe\u2019s ashes in a local stone jar"
+  },
+  {
+   "id": "healer-urn",
+   "want": "stone urn",
+   "role": "container",
+   "items": [
+    "XanmeerResources.esp:000049"
+   ],
+   "item": "XanmeerResources.esp:000049",
+   "at": [
+    -4.58,
+    0.46,
+    0.28
+   ],
+   "turn": -1.5708,
+   "why": "the healer\u2019s ashes in a local stone jar"
+  },
+  {
+   "id": "child-urn",
+   "want": "stone urn",
+   "role": "container",
+   "items": [
+    "XanmeerResources.esp:000048"
+   ],
+   "item": "XanmeerResources.esp:000048",
+   "at": [
+    -3.373,
+    -2.878,
+    0.28
+   ],
+   "turn": -0.7854,
+   "why": "the child\u2019s ashes in a local stone jar"
+  },
+  {
+   "id": "helm",
+   "want": "armun-an bonemold helm",
+   "role": "goods",
+   "items": [
+    "Journey to Baan Malur.esp:29D415"
+   ],
+   "item": "Journey to Baan Malur.esp:29D415",
+   "at": [
+    -2.31,
+    0.38,
+    0.06
+   ],
+   "turn": -0.37,
+   "why": "the last of the plunder waits for a wrapping"
+  },
+  {
+   "id": "chain",
+   "want": "gold necklace",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:0877D5"
+   ],
+   "item": "Skyrim.esm:0877D5",
+   "at": [
+    -2.43,
+    -0.27,
+    0.007
+   ],
+   "turn": 0.39,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "garnet",
+   "want": "garnet",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:063B45"
+   ],
+   "item": "Skyrim.esm:063B45",
+   "at": [
+    -2.28,
+    -0.52,
+    0.027
+   ],
+   "turn": -0.18,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "pearl",
+   "want": "pearl",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:0854FE"
+   ],
+   "item": "Skyrim.esm:0854FE",
+   "at": [
+    -2.51,
+    -0.49,
+    0.027
+   ],
+   "turn": -0.15,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "first-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.32,
+    -0.15,
+    0.007
+   ],
+   "turn": 0.17,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "second-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.34,
+    -0.32,
+    0.007
+   ],
+   "turn": 0.84,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "third-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.39,
+    -0.63,
+    0.007
+   ],
+   "turn": 0.34,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "fourth-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.45,
+    -0.73,
+    0.007
+   ],
+   "turn": -0.61,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "fifth-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.53,
+    -0.67,
+    0.007
+   ],
+   "turn": -0.32,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  }
+ ],
+ "refs": [
+  {
+   "id": "velothi/2cdfcc100e7c5a1f",
+   "mesh": "ARGVsDralasCrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/f5fe55104b172698",
+   "mesh": "ARGVsAncestorCapital",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.626,
+    -3.926,
+    0.0
+   ],
+   "yaw": -2.74889,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/8c7bf1d1cc178e4e",
+   "mesh": "ARGVsAncestorFrieze",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -4.0,
+    3.4
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/53075ad30f8d2529",
+   "mesh": "ARGVsAncestorCapital",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.926,
+    -1.626,
+    0.0
+   ],
+   "yaw": -1.9635,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/da2da0da6903c1d7",
+   "mesh": "ARGVsAncestorFrieze",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.828,
+    -2.828,
+    3.4
+   ],
+   "yaw": -2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/b63522809b7f03de",
+   "mesh": "ARGVsAncestorCapital",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.926,
+    1.626,
+    0.0
+   ],
+   "yaw": -1.1781,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/81e8647faa540676",
+   "mesh": "ARGVsAncestorFrieze",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.0,
+    -0.0,
+    3.4
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/b10f51c0176bf1de",
+   "mesh": "ARGVsAncestorCapital",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.626,
+    3.926,
+    0.0
+   ],
+   "yaw": -0.3927,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/eadd0894b7a1db73",
+   "mesh": "ARGVsAncestorFrieze",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.828,
+    2.828,
+    3.4
+   ],
+   "yaw": -0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/76f2546f9807529d",
+   "mesh": "ARGVsAncestorCapital",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.626,
+    3.926,
+    0.0
+   ],
+   "yaw": 0.3927,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/6e90a46da3298681",
+   "mesh": "ARGVsAncestorFrieze",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    4.0,
+    3.4
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/f78fb0b5010d50e9",
+   "mesh": "ARGVsAncestorCapital",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.926,
+    1.626,
+    0.0
+   ],
+   "yaw": 1.1781,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/d83bb0e5cc620fd5",
+   "mesh": "ARGVsAncestorFrieze",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.828,
+    2.828,
+    3.4
+   ],
+   "yaw": 0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/23ba6905a00adf72",
+   "mesh": "ARGVsAncestorCapital",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.926,
+    -1.626,
+    0.0
+   ],
+   "yaw": 1.9635,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/7e1feb12989fecad",
+   "mesh": "ARGVsAncestorFrieze",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.0,
+    0.0,
+    3.4
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/cacfcd1490953a27",
+   "mesh": "ARGVsAncestorCapital",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.626,
+    -3.926,
+    0.0
+   ],
+   "yaw": 2.74889,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/d01979cb28758bce",
+   "mesh": "ARGVsAncestorFrieze",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.828,
+    -2.828,
+    3.4
+   ],
+   "yaw": 2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/c45cf7aa232b3386",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/founders/in",
+   "position": [
+    0.0,
+    -4.48,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/7cd938b5c03bf123",
+   "mesh": "ARGVsDralasStar",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    6.04
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/7dd52b4dd9869ec2",
+   "mesh": "ARGVsDralasSilk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    4.0,
+    3.24
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/27e7c27052aee492",
+   "mesh": "ARGVsLampBracket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.17,
+    4.0,
+    3.04
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/ca0b58d101b3e665",
+   "mesh": "ARGVsLampBracket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.17,
+    4.0,
+    3.04
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/0b4682c238c2b9f6",
+   "mesh": "ARGVsDralasNames",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.29,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/e5a3b17f34f9b783",
+   "mesh": "ARGVsDralasTablet0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.272,
+    3.18,
+    0.58
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/3a5b3d2d447e2846",
+   "mesh": "ARGVsDralasTablet1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.848,
+    3.18,
+    0.58
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/04b5ba6672fd0d64",
+   "mesh": "ARGVsDralasTablet2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.424,
+    3.18,
+    0.58
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/431ff264dbb6b8ff",
+   "mesh": "ARGVsDralasTablet3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.18,
+    0.58
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/43fcecd5e6e27719",
+   "mesh": "ARGVsDralasTablet4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.424,
+    3.18,
+    0.58
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/2256b834caea8840",
+   "mesh": "ARGVsDralasTablet5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.848,
+    3.18,
+    0.58
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/cbd0fafb049650fe",
+   "mesh": "ARGVsDralasTablet6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.272,
+    3.18,
+    0.58
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/74a9af2ff76495de",
+   "mesh": "ARGVsDralasTable",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/7cd23279f2294ae2",
+   "mesh": "ARGVsDralasWaves",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/6e6df94d04549dbc",
+   "mesh": "ARGVsCrossingInlay",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/131df481773b5da7",
+   "mesh": "ARGVsCrossingTiles",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/cf621abae53c843d",
+   "mesh": "ARGVsDralasApron",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/35acf67630bc673a",
+   "mesh": "ARGVsProcessionWay",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/6d7dfe3724acf420",
+   "mesh": "ARGVsDralasFringe",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.58,
+    0.61
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/3ce24b7ee1949541",
+   "mesh": "ARGVsDralasSeatShipwright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.828,
+    -2.828,
+    0.0
+   ],
+   "yaw": -2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/1b4b99666874f653",
+   "mesh": "ARGVsDralasSill1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.828,
+    -2.828,
+    0.0
+   ],
+   "yaw": -2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/babe4e5f90a98270",
+   "mesh": "ARGVsDralasCage49",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.352,
+    -2.814,
+    0.28
+   ],
+   "yaw": 0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/ce3a437ca1c3b4a6",
+   "mesh": "ARGVsDralasSeatPilot",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.0,
+    -0.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/9c1e70e34e5765da",
+   "mesh": "ARGVsDralasSill0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.0,
+    -0.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/55c89f8e0bd91645",
+   "mesh": "ARGVsDralasCageWoven",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.55,
+    0.51,
+    0.28
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/5adaf66dbf9d20d3",
+   "mesh": "ARGVsDralasSeatScribe",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.828,
+    2.828,
+    0.0
+   ],
+   "yaw": -0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/476974d57aa176d4",
+   "mesh": "ARGVsDralasSill1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.828,
+    2.828,
+    0.0
+   ],
+   "yaw": -0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/4499e2e84bb08d74",
+   "mesh": "ARGVsDralasCage48",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.821,
+    3.274,
+    0.28
+   ],
+   "yaw": 2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/582f67a74403bb52",
+   "mesh": "ARGVsDralasSeatGuard",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.828,
+    2.828,
+    0.0
+   ],
+   "yaw": 0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/ac1dc8f86d2a8fd4",
+   "mesh": "ARGVsDralasSill1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.828,
+    2.828,
+    0.0
+   ],
+   "yaw": 0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/0c2233cc55640797",
+   "mesh": "ARGVsDralasCageWoven",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.729,
+    3.507,
+    0.28
+   ],
+   "yaw": -2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/cfff5ebe5a1b2294",
+   "mesh": "ARGVsDralasSeatHealer",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/2d4e0b0ef47f4f90",
+   "mesh": "ARGVsDralasSill0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/8d12d96a30b13916",
+   "mesh": "ARGVsDralasCage49",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.58,
+    0.46,
+    0.28
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/516e06e7aae62abf",
+   "mesh": "ARGVsDralasSeatChild",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.828,
+    -2.828,
+    0.0
+   ],
+   "yaw": 2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/67afde6e7b327f9a",
+   "mesh": "ARGVsDralasSill1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.828,
+    -2.828,
+    0.0
+   ],
+   "yaw": 2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/ae490031b3c44f53",
+   "mesh": "ARGVsDralasCage48",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.373,
+    -2.878,
+    0.28
+   ],
+   "yaw": -0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/a07aaa1f77dc3794",
+   "mesh": "ARGVsPackingSilk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.92,
+    0.046,
+    0.0
+   ],
+   "yaw": -0.24,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  }
+ ]
+}

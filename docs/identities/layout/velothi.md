@@ -1,4 +1,8 @@
-# velothi: what stops a player, and what hangs off its wall
+# Velothi layout
+
+**0 outstanding findings** on 1 January 2027. The rebuilt five scenes and twelve rooms passed `python tools/handover.py check show-velothi`, including the player layout check. The 13 original findings below are closed. The three suspended shells and the submerged pit have their reasons and coordinates in [layout.json](../../../cities/show-velothi/layout.json). The curing bench also gained two bearers under its rail after the first round of repairs.
+
+## Original report for comparison
 
 13 findings, 1 January 2027, on the export made at `cf2e1dad6`. They come from `python kits/core/lite/layout.py show-velothi`, which `tools/handover.py check` runs: run it again after each cure, with the space's name for one room in seconds. Spots are metres, a room's in the room's own. The worst is first in each part. How to cure: [the stair, the clear way and the seat](../../light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again).
 

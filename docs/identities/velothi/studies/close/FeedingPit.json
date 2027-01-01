@@ -1,0 +1,199 @@
+{
+ "leave": "Use the apprentice’s portable bedding and packing gear. The household perished centuries ago.",
+ "study_sha": "4cdfc80b3b59e76a2ec8d4ee99e2dfbb2826421095bcbf257cc3c68c0b507ceb",
+ "renders": [
+  "yard224silk-courts-1.jpg",
+  "yard224silk-courts-2.jpg",
+  "yard224silk-courts-3.jpg",
+  "yard224silk-courts-4.jpg",
+  "yard224silk-courts-5.jpg",
+  "yard224silk-courts-6.jpg",
+  "yard224silk-courts-7.jpg",
+  "yard224silk-courts-8.jpg"
+ ],
+ "renders_sha": [
+  "38509f7c4b010bf12d51f05dbfb1d2054b8e01a1c7bf794937e435f864f6c1a6",
+  "79da3adb4278bdaa1e5e1852082508b3aff65deb3bd6761dcd0fde874292df65",
+  "c6c57242c3c50f4d18f67e2670f786a13d70b866fe58cef4b086e09b64e5d807",
+  "4a687cd6d2ebf8b349b7abc7057b747d6cfcd50a8f97f37aa7617f6ac7112fb7",
+  "a22a1379f54afed94425717a28f5c1befa5648763d836555aa803836dbe1bb3a",
+  "29a1edd3d2989d09d7309f337708d888cae574ec5e664a2ce57b353e6ca571cb",
+  "20a5e1c60c229b0c0957b9f0e587caecacff17f2054d457bcd55376ac344b0d7",
+  "d7378f1b767d5bbcdf9f782fd2ef554594177c33abaaaa32db9008479a618192"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "The layered hoist, worked cages, carved lamp surrounds, spider reliefs, corbels and shrine carry the same richness across the pit. The walk and wall courses have less local wear and growth."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Deep rounded niche, worn segmented rim and lamp with chain, capped glass and finial.",
+   "ours": [
+    3.5,
+    1.9,
+    6.5,
+    7.5
+   ],
+   "render": 3,
+   "there": "Chain, open metal lattice and tapered caps in a deep oval recess with engraved stone segments.",
+   "says": "Fine carving and cagework balance the smoother inner lip.",
+   "score": 96
+  },
+  {
+   "square": "A2",
+   "shows": "Interlocked heavy chain and crown ring beside fine tangled swags of ceiling silk.",
+   "ours": [
+    1,
+    4.7,
+    4.4,
+    9.6
+   ],
+   "render": 2,
+   "there": "Heavy open links beside dense, layered silk loops crossing longer support threads.",
+   "says": "The silk has comparable fine variation and depth. Links are slightly faceted.",
+   "score": 98
+  },
+  {
+   "square": "A3",
+   "shows": "Pulley with grooved wheel, axle bolt, patinated support and chain against stone.",
+   "ours": [
+    3.6,
+    2,
+    6.4,
+    8.5
+   ],
+   "render": 2,
+   "there": "Bolted triangular braces carry a grooved, stepped wheel with two runs of chain.",
+   "says": "More bracing and turned detail with comparable oxidation.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Shadowed niche with worn arch, small suspended lamp and patinated vessels.",
+   "ours": [
+    1,
+    0.2,
+    3,
+    4.5
+   ],
+   "render": 4,
+   "there": "Oblique view into a lined niche with web engraving, hung lantern and projecting sill.",
+   "says": "The lining and lamp frame match the richness of the worn arch. Loose vessels excluded.",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "Recess sill and stepped stone courses with lichen, draped fabric and clustered dishes.",
+   "ours": [
+    3,
+    6.5,
+    7,
+    10
+   ],
+   "render": 3,
+   "there": "Block shelf on two ringed brackets above mottled courses.",
+   "says": "The shelf is well worked but the wall below lacks the stepped ledges, deep joints and tufts of growth.",
+   "score": 91
+  },
+  {
+   "square": "B2",
+   "shows": "Near cage with bent ribs, riveted hoops, worn edges and foot loops.",
+   "ours": [
+    3.9,
+    2.3,
+    6.1,
+    9.7
+   ],
+   "render": 4,
+   "there": "Domed cage with nested bands, clamped ribs, studs and side hardware.",
+   "says": "The varied fastenings and layered base match the fine metalwork.",
+   "score": 99
+  },
+  {
+   "square": "B3",
+   "shows": "Far cage with ring hanger, slender dome bars and studded bands.",
+   "ours": [
+    7.1,
+    4.2,
+    8.9,
+    8
+   ],
+   "render": 4,
+   "there": "Second cage with ring, domed crown, studded gate and heavy catch.",
+   "says": "The gate and catch add mechanical detail beyond the study.",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "Curving raised walk with block coping, tie rings and uneven reflective surface.",
+   "ours": [
+    0,
+    1,
+    5,
+    5
+   ],
+   "render": 8,
+   "there": "Curved walk with projecting thin cap blocks and looped metal straps.",
+   "says": "The cap sits nearly flush with the paving and has angular, evenly bevelled breaks. The study gives each coping stone more volume and varied erosion.",
+   "score": 89
+  },
+  {
+   "square": "C1",
+   "shows": "Deep curved masonry below the ramp with broken projecting courses and growth in seams.",
+   "ours": [
+    4,
+    2,
+    9,
+    8
+   ],
+   "render": 6,
+   "there": "Swept underside of the walk on paired curved corbels above stained blockwork.",
+   "says": "Deep supporting forms compensate for sparser growth in joints.",
+   "score": 96
+  },
+  {
+   "square": "C2",
+   "shows": "Shrine with raised ornament, bowls, offerings, flowers and flanking fire stands.",
+   "ours": [
+    1.3,
+    3.5,
+    5.3,
+    7.7
+   ],
+   "render": 7,
+   "there": "Web relief on altar and back slab with plinth and two claw-mounted fire bowls.",
+   "says": "The layered carving and worked stands match the shrine in detail. Loose goods excluded.",
+   "score": 98
+  },
+  {
+   "square": "C3",
+   "shows": "Near parapet with worn block joints, trailing growth and ring on a green cast bracket.",
+   "ours": [
+    3,
+    0.9,
+    6.4,
+    4
+   ],
+   "render": 8,
+   "there": "Coping with cast straps and rings, vertical stone streaks and a trailing shoot.",
+   "says": "The rings show blunt facets and the stone lacks the granular chips and moss gathered along joints.",
+   "score": 91
+  },
+  {
+   "square": "C4",
+   "shows": "Walking surface with eroded flags, broken wet seams and patches of pooled water.",
+   "ours": [
+    1.2,
+    7.6,
+    3.4,
+    10
+   ],
+   "render": 4,
+   "there": "Ramp paving of cracked grey flags with straight cross seams.",
+   "says": "Cracks run across the surface but the slab edges show less broken relief, pitting and local abrasion than the study.",
+   "score": 87
+  }
+ ],
+ "whole_sha": "b3efca2bff091f319ce31589e53fdd4c315863860cee95524c98f73b6c358401"
+}

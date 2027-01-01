@@ -16,6 +16,32 @@ A kit is one set of parts that combines into many places. It may be made for one
 | e. Own | The finished landmark, the plan and the emblems that give a place its outline and character | Never copied whole. What they are put together from is lent like any other part |
 | f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree is held, never made. A loose thing a player takes is a held item, or now and then a new one in the items.json of the kit |
 
+## How good each kit is
+
+The latest score of each, written into its row by the tool that made the reading ([how](../tools/scores.py)). 95 is the bar, and a kit is at it when every scene and room has passed. Whoever uses a kit that is under it, or was never scored, brings it up to the bar as part of that work ([use, extend or make new](light-kit.md#use-extend-or-make-new)). The newest: `python tools/register.py scores`.
+
+| Kit | Score | Passed | Read | Poorest |
+| --- | --- | --- | --- | --- |
+| Tsonac, outside | 97 | Tsonac's own figures, the lower one: outside 97 | 2026-12-26 |  |
+| Velothi stone | 95.4 | 17 of 17 | 2027-01-01 |  |
+| Tsonac, inside | 95 | Tsonac's own figures, the lower one: rooms 95 | 2026-12-26 |  |
+| Thorn, outside | 94, under the bar | Thorn's own figures, the lower one: outside 94 | 2026-12-28 |  |
+| Xanmeer stone | 93, under the bar | 7 of 11 | 2027-01-01 | WaterHall 84.3, drowned-temple 89, IdolHall 89, QuarryCave 90 |
+| Thorn, inside | 93, under the bar | Thorn's own figures, the lower one: rooms 93 | 2026-12-28 |  |
+| Imperial frontier (the Gideon kit) | 90, under the bar | Gideon's own figures, the lower one: outside 90, rooms 98 | 2026-12-28 |  |
+| Gideon | 90, under the bar | Gideon's own figures, the lower one: outside 90, rooms 98 | 2026-12-28 |  |
+| Giovesse | 90, under the bar | Castle Giovesse's own figures, the lower one: outside 90, rooms 90 | 2026-12-26 |  |
+| Gideon South Watch | 90, under the bar | Gideon South Watch's own figures, the lower one: outside 90, rooms 90 | 2026-12-26 |  |
+| Ysan | 90, under the bar | Ysan's own figures, the lower one: outside 90, rooms 90 | 2026-12-26 |  |
+| Highwater | 90, under the bar | Highwater's own figures, the lower one: outside 93, rooms 90 | 2026-12-26 |  |
+| Teel-Fen | 90, under the bar | Hist-Deek Fen's own figures, the lower one: outside 92, rooms 90 | 2026-12-28 |  |
+| Fort Thornmoth | 90, under the bar | Fort Thornmoth's own figures, the lower one: outside 99, rooms 90 | 2026-12-28 |  |
+| Coldbrine Mine | 90, under the bar | Coldbrine Mine's own figures, the lower one: outside 90, rooms 90 | 2026-12-28 |  |
+| Marshgate Watch | 90, under the bar | Marshgate Watch's own figures, the lower one: outside 90, rooms 90 | 2026-12-26 |  |
+| Water that falls, runs and stands | 47.5, under the bar | 0 of 2 | 2027-01-01 | spring-quarry 44.2, SpringHall 50.8 |
+
+Never scored: Argonian stilt and reed, Red-clay mound, Kothringi stone, Lilmothiit den, Root and Sap (the Root-Roads), Drowned Xanmeer, Kothringi Deep, Imperial Workings, Wild Deep, Spore Tree, Woven reed, Canopy and hung rooms, Floating villages, Wreck timber, Ayleid white stone, Room furnishing, Town ware, Outdoor and half-open dressing, Imperial roads and bridges, Tracks, boardwalks and root roads, Tsonac river and hill rock, Chixathe Mesa: chalk under a hard cap, Mud banks of the mangroves and the bights, Black coast headlands, River banks and falls, Root banks of the old jungle, Red clay rises, Grey ridges with tilted beds, Posed bodies, The pieces rooms and streets still lack, The pieces every place needs.
+
 ## Families of buildings
 
 | Kit | Look | State | Places | Its own |
@@ -32,11 +58,11 @@ A kit is one set of parts that combines into many places. It may be made for one
 | ![Imperial Workings](images/kits/imperial-workings.jpg)<br>**Imperial Workings** | Timbered mine drifts, brick vaults and cells with roots and water breaking in | planned | 20 | Imperial work losing to the marsh as you watch |
 | ![Wild Deep](images/kits/wild-deep.jpg)<br>**Wild Deep** | Sinkholes, underground rivers, root cliffs, glowing fungus and fire veins | planned | 25 | a jungle under the ground, not grey rock |
 | ![Spore Tree](images/kits/spore-tree.jpg)<br>**Spore Tree** | Halls and shelf stairs inside a tree as tall as a hill | planned | 1: outpost-2-m96 | a living tree that lets people in |
-| ![Woven reed](images/kits/woven-reed-built.jpg)<br>**Woven reed** | Thatch over bent poles in domes, humps, cones and tunnels; open screens | in work, `kits/id-woven-floating` | 28 | buildings as large as a hall and as light as a basket |
+| ![Woven reed](images/kits/woven-reed.jpg)<br>**Woven reed** | Thatch over bent poles in domes, humps, cones and tunnels; open screens | planned | 28 | buildings as large as a hall and as light as a basket |
 | ![Canopy and hung rooms](images/kits/canopy.jpg)<br>**Canopy and hung rooms** | Decks in the crowns of trees, hung ball and basket rooms, rope bridges, stick nests | planned | 13 | a village with nothing on the ground |
-| ![Floating villages](images/kits/floating-built.jpg)<br>**Floating villages** | Rafts of reed and timber houses, rice beds and painted screens, lying still on the water | in work, `kits/id-woven-floating` | 12 | a village that floats |
+| ![Floating villages](images/kits/floating.jpg)<br>**Floating villages** | Rafts of reed and timber houses, rice beds and painted screens, lying still on the water | planned | 12 | a village that floats |
 | ![Wreck timber](images/kits/wreck-timber.jpg)<br>**Wreck timber** | Upturned hulls, ship sterns and ribs lived in as houses, patched with sailcloth and reed | planned | 26 | houses that were ships |
-| ![Velothi stone](images/kits/velothi-stone.jpg)<br>**Velothi stone** | Black stone keeps, stepped domes, scalloped tops and buttresses, whole and fallen | planned | 12 | twelve black ruins of twelve plans |
+| ![Velothi stone](images/kits/velothi-stone.jpg)<br>**Velothi stone** | Black stone keeps, stepped domes, scalloped tops and buttresses, whole and fallen | exported, `kits/id-velothi` | 17 | the claws that close over a roof; the egg-headed way; the carved web, ship and names |
 | ![Ayleid white stone](images/kits/ayleid-white.jpg)<br>**Ayleid white stone** | White arches, broken colonnades, curved seats and light wells | planned | 9 | an amphitheatre and a sunken court in white stone |
 
 ## Cities
@@ -54,6 +80,8 @@ A kit is one set of parts that combines into many places. It may be made for one
 | **Highwater** | A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower | in work, `build/highwater` | 1: outpost-m11-m63 | 71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592 |
 | **Teel-Fen** | A line of crooked figures of living root goes out from a young tree and an egg of root, worse and worse, to a hollow beast by the water | in work, `build/teel-fen` | 1: outpost-m13-m65 |  |
 | **Fort Thornmoth** | A broken crown of four unlike tiled towers over battlements on a river bluff, mended in reed by the Argonians who hold it | planned, `build/fort-thornmoth` | 1: fort-thornmoth |  |
+| **Coldbrine Mine** | Seven shallow pans of still water step down a slope, green, red, rose and white with salt, over a mine of grey rock salt | exported, `build/coldbrine-marshgate` | 1: mine-28-m65 | 230,973 triangles, 46 draws once joined and 11 sheets of its own outside; its mine 175,761, a room in parts |
+| **Marshgate Watch** | A tower-high hedge of mangroves on locked roots across a road, with one square gap, a reed house over it and a dark channel inside | exported, `build/coldbrine-marshgate` | 1: outpost-29-m66 | 246,182 triangles, 21 draws once joined and 3 sheets of its own |
 
 ## Furnishing and dressing
 
@@ -65,6 +93,7 @@ A kit is one set of parts that combines into many places. It may be made for one
 | **Posed bodies** | The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one | in work | 1: outpost-m13-m65 |  |
 | ![The pieces rooms and streets still lack](images/kits/dressing.jpg)<br>**The pieces rooms and streets still lack** | Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched | taken in, `build/dressing` | 0 | 465,254 triangles in 332 models, 70 to 3,822 a piece, most of them 600 to 2,000; one sheet each, four sheets of 1024 in all |
 | ![The pieces every place needs](images/shared/lantern.jpg)<br>**The pieces every place needs** | Awning, canopy, screen, lantern, full baskets, jars, sacks, crates and barrels, boat, jetty, ladder and stair: one call each, in the caller's own sheets, colours and measures | taken in, `build/shared-pieces` | 0 | measured: baskets, jars, sacks, crates and barrels 320 to 1,480 triangles, the goods on them one by one; cloth and mats 240 to 630; lanterns 420 to 1,070; screens 810 to 1,660; ladders and stairs 290 to 1,340; piles 820 to 1,910; canopies 1,540 to 2,660; boats 1,670 to 1,960; jetties 2,370 to 3,140 for 7 to 9 m; one to three sheets each, all the caller's own |
+| **Water that falls, runs and stands** | Falls, runs, pools, drips and mist that move, set to the stone a kit builds for them | in work | 0 | docs/water.md |
 
 ## Roads and bridges
 
@@ -93,8 +122,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
-| Woven reed | collide, dds, inside, mesh, nif, shade, show | none | cliff, cloth, fibre, field, glass, goods, hide, hung, metal, moss, painted, plaster, root, soft, strewn, wood | cover, craft, fire, plants, wares, weather, works | fibre (1); glass (1); stone (1); timber (1); joinery (1); openings (2) |
-| Floating villages | collide, mesh | none | hung, strewn | cover, craft, wares, works | nothing |
+| Velothi stone | collide, dds, mesh, nif, shade, show | none | cliff, cloth, fibre, field, glass, leaf, masonry, metal, soil, wild, wood | cliff, climber, cost, cover, craft, faces, fire, grown, parts, readback, rooms, strand, walked, wares, works | cloth (1); glass (1); leaves (1); noise (1); stone (2); timber (1); gear (2); joinery (2); openings (2); weather (1) |
 | Gideon | none | shade | none | none | nothing |
 | Tsonac, outside | collide, dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, dressed, faces, fire, hoist, plants, strip | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, raised, soft, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
@@ -112,13 +140,17 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Red clay rises | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Grey ridges with tilted beds | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, cover, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen, walked | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |
+| Coldbrine Mine | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field, glass, masonry, metal, wood | cover, craft, faces, fire, hoist, ironwork, leaves, rock, unseen, walked | fibre (1); leaves (1); stone (2); openings (2); weather (1) |
+| Marshgate Watch | none | none | cliff, field, leaf | cover | fibre (1); leaves (1); joinery (1) |
 | The pieces rooms and streets still lack | dds, inside, mesh, nif, shade | none | fibre, field, masonry, metal, plaster, wood | craft | cloth (1); fibre (2); timber (2); openings (3) |
 | The pieces every place needs | none | none | cloth, goods | none | fibre (1); joinery (1) |
+| Water that falls, runs and stands | dds, mesh, nif, shade | none | fibre, field, leaf, masonry, metal, moss, stone, trim, wood | cliff, water, water_own | nothing |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 
 ## What each city lends to other places
 
+* **Velothi stone**: Towers, halls, stair runs, arched ways and carved stone for Velothi households and streets at Balormaak and Kornakim; Tidal bays, shafts, tomb shells, ash banks and broken walls for burial grounds at Dralas and Kharraluhl; Hide domes, hoods, barn roofs, threshing floors, lofts, pens, curing racks and vats for the farms of Luntoc and Thornmarsh; Webs, suspended walks, gates and feeding wells for silk yards at Virtluush; Riding fittings, lamps, reliefs and measured furnishing sets for Dunmer camps, occupied ruins, tomb keepers and caravan stops.
 * **Gideon**: Imperial town building for every place of the Empire or its heirs: brick, ashlar and plaster walls, arches, gates, towers, joinery with turned finials, drains, quays; the reed water district's patched and leaning fronts, for any poor quarter against a wall.
 * **Giovesse**: castle walls, hall and undercroft, whole and breached, for Imperial keeps and ruins.
 * **Gideon South Watch**: the signal tower, its landing and its cellar, straight or leaning, for Imperial watches and lighthouses.
@@ -130,6 +162,9 @@ The last column counts functions whose names say they do a job a shared file doe
 * **Highwater**: great leaves on stalks, plank links and hanging moss, for other places built on or under giant plants.
 * **Teel-Fen**: living root shaped into figures, shells and hollow bodies, for places of root and Hist that went wrong.
 * **Fort Thornmoth**: tiled towers, battlements and a river stair, with their reed mending, for broken Imperial forts held by Argonians.
+* **Coldbrine Mine**: stepped salt pans with their crusts and sluices, and a mine of cut rock salt, for brine works and salt caves.
+* **Marshgate Watch**: a planted hedge of mangroves on arched roots in sections, with its gap and the house over it, for living walls, gates and toll posts in the swamp.
+* **Water that falls, runs and stands**: every fall, pool and run, by rows in water.json (docs/water.md), to any kit that holds water.
 
 ## What is each kit's own, and never copied whole
 
@@ -150,5 +185,8 @@ The last column counts functions whose names say they do a job a shared file doe
 * **Teel-Fen**: the figures, the egg and the beast.
 * **Posed bodies**: each pose, made for its one story.
 * **Fort Thornmoth**: the bluff, the tiled wall stone, the four towers and the river stair.
+* **Coldbrine Mine**: the crusted pans in seven tints; the crab's track; the rock-salt mine; the furniture of a salt works: draining rack, packing bench, bin, vat, tubs, fuel crib, props.
+* **Marshgate Watch**: the hedge's sections and its roots; the bark-grown shackle.
 * **The pieces rooms and streets still lack**: its own shapes only; the made furniture of each city stays that city's.
 * **The pieces every place needs**: nothing: it is everybody's; the counter, the rig, the lamp foot and the colours are each place's own.
+* **Water that falls, runs and stands**: the spring quarry and its hall, where it is tried.

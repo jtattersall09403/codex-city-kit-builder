@@ -1,0 +1,755 @@
+{
+ "renders": [
+  "yard244ash-street-1.jpg",
+  "yard244ash-street-2.jpg",
+  "yard244ash-street-3.jpg",
+  "yard244ash-street-4.jpg",
+  "yard244ash-street-5.jpg",
+  "yard244ash-street-6.jpg",
+  "yard244ash-street-7.jpg",
+  "yard244ash-street-8.jpg"
+ ],
+ "renders_sha": [
+  "dcb154238947f63e39a34cf06caded2d057a4bab520144ab6db61c82535da8bc",
+  "c010d1057e0c137772139ae39db2de11402cf5996793b1876ac21245c4a24393",
+  "35151e9a1518a093c11efb6c35888ad7b01e2762355bba8436565c5391683ff6",
+  "9d0b2306df7887861c99671f68a83bf12b3fd2e5db74bc42c51013488dee4b89",
+  "da46ae4f4c6fdc53c6a073556d1ad810276a0f9fb30db318253c9f2ef0103bfa",
+  "d69f1ee2ebc843fb278b4a8ff29a60709bd5119414421937d090e93067be9f3e",
+  "3f8fd529bb1d6948daa5591e070848cf355b4c29a7dbbd5e4b60f5bb63b2cc42",
+  "7ce0d1459545afc654902111b48ea433f7e1aea2ccec16bf1cf39b6b5c3647be"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "The hangers, stepped ribs, engraved fronts and fallen lid sustain detail from the ceiling through the banks."
+  },
+  {
+   "render": 2,
+   "score": 95,
+   "says": "Knots, winding rootlets and the leafy opening are richly layered. The bark has less continuous grain at bends."
+  },
+  {
+   "render": 3,
+   "score": 98,
+   "says": "The ship has individual sails and rigging over interlaced door straps, cut webs and rubble in the jambs."
+  },
+  {
+   "render": 4,
+   "score": 96,
+   "says": "Pegged fringe, individual boards, the ring hatch and leaf-covered tracery fill the work corner."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "Both raised boards frame a clear path with ridged ash, a slipped lid and a fully worked entrance."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "Joints, pins, end grain and braces hold up around the packed goods. The decking has less varied wear than the study wood."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "The lantern yoke, studs, two courses of corroded banding and cut ornament carry the close view despite smoother stone edges."
+  },
+  {
+   "render": 8,
+   "score": 95,
+   "says": "The bank winds and folds around a crusted ledge and half-buried fittings. Gravel has less variety at the smallest scale."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Star cage under dark vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Twin chains and ribbed arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Lamp against stepped keystones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right haunch and stone courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Leaves over red panes by lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Open tomb and spreading roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Far door past tiered tombs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Bronze boss and hooked lantern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Draped board and vessels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Fallen lid across drift",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Rocky trough at right plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Arched ring pull above sack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Leafy window and pilaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Timber facing and stems",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Flowers across arched breach",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Moulded rib and niche arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Stones in bank against boards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Roots crossing the sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Hollow knot and thick arcing root",
+   "wrong": [],
+   "small": [
+    "Fine transverse seams break the grain near the root bend."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Two cups on recessed shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Tapering roots on bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Twisted rootlets and ash",
+   "wrong": [],
+   "small": [
+    "A thin root takes a sharp elbow near its tip."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Interlaced root forks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Rib foot beside lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Left vault return",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Carved fans and ship stern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Hanging star above ship bow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Moulding joining vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Stepped grave lids",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Web arch and green door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Ring pull and fluted upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Boss in front of niche",
+   "wrong": [],
+   "small": [
+    "The little crest has a blunt silhouette from the side."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Lid band and grip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Rubble and left threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Right step and column foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Tomb corner and arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Leaf spray across carved arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Fluting between windows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Lamp hook below greenery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Riveted bronze rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Red panes and basket edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Lidded basket by cup",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Coins and bowl before ring hatch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Engraved base behind stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Sack at deck edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Basket base on boards",
+   "wrong": [],
+   "small": [
+    "The narrow timber by the basket has softer grain than the decking."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Tassels above nail heads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Loose lid beside drift",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Lid against dark corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Web carving by mossy wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Braced door and ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Window foliage under moulding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Chest and table beside tomb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Table feet by drifting ash",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Basket at platform edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Bowl on patterned table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Rocks below inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Dark shard among pale grains",
+   "wrong": [],
+   "small": [
+    "Several pale chips line up in short rows."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Slope against dislodged slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Bank between lid and tomb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Clamps over lid corner",
+   "wrong": [],
+   "small": [
+    "The corner cap facets show close up."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Vines veiling red panes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Jar neck beside pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Dark pitted blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Hanging ring at corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Two tied sacks before glass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Hide and coins beside cup and bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Far board end by wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Tomb face above inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Cup and coins near red box",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Braced legs on nailed decking",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Staggered plank ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Grooved pilaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Trailing leaves above hook",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Cornice meeting rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Breach behind tomb rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Pillar joint and wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Caged lamp before glass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Studded bands surrounding cavity",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Corner ring and pale residue",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Bound crate beside bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Loose gem on board near tomb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Pull bar and inscribed arch",
+   "wrong": [],
+   "small": [
+    "The inner return of the engraved surround has a smear of grain."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Carved base meeting drift",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "End steps past tombs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Two tombs with bronze fittings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Half buried hatch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Hooked lamp against panelling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Tongue of ash reaching water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Crusted plinth over drift",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Bent fragment by inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Reddish shard among stones",
+   "wrong": [],
+   "small": [
+    "The nearest stones have similarly flat tops."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Trough of fine ash",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Dark rubble embedded in bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Pale chips on crest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Rock at steep fold",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Long views both ways along the street, the breach, end grave and door, both packing boards, the ruby and ash bank show each type of assembly up close."
+}

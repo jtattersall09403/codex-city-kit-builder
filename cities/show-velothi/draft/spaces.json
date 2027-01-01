@@ -1,0 +1,384 @@
+{
+ "spaces": [
+  {
+   "id": "StreetCamp",
+   "name": "The packers' fire",
+   "use": "street",
+   "holder": "House Cardruhn's hired men",
+   "ground": 102.2,
+   "outline": [
+    [
+     -448.0,
+     -1134.0
+    ],
+    [
+     210.0,
+     -1134.0
+    ],
+    [
+     210.0,
+     -476.0
+    ],
+    [
+     -448.0,
+     -476.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      98.0,
+      -1092.0,
+      102.2
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       98.0,
+       -1092.0,
+       102.2
+      ],
+      [
+       -119.0,
+       -805.0,
+       102.2
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      98.0,
+      -1092.0,
+      217.2
+     ],
+     "target": [
+      -119.0,
+      -805.0,
+      102.2
+     ]
+    }
+   ],
+   "for": "a fire bowl dragged out of the hall, and what is packed and waiting for the carts"
+  },
+  {
+   "id": "Catchers",
+   "name": "The catchers\u2019 fire",
+   "use": "yard",
+   "holder": "the hackwing catchers",
+   "ground": 114.8,
+   "outline": [
+    [
+     17769.5,
+     -1407.0
+    ],
+    [
+     18165.0,
+     -1407.0
+    ],
+    [
+     18165.0,
+     -920.5
+    ],
+    [
+     17769.5,
+     -920.5
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      18018.0,
+      -1386.0,
+      114.8
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       18018.0,
+       -1386.0,
+       114.8
+      ],
+      [
+       17967.2,
+       -1163.8,
+       114.8
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      18018.0,
+      -1386.0,
+      229.8
+     ],
+     "target": [
+      17967.2,
+      -1163.8,
+      114.8
+     ]
+    }
+   ],
+   "for": "a wait for the birds to settle, beneath the fallen house"
+  },
+  {
+   "id": "Mound",
+   "name": "The family offering",
+   "use": "yard",
+   "holder": "the family from Archon",
+   "ground": 96.6,
+   "outline": [
+    [
+     534.8,
+     17920.0
+    ],
+    [
+     952.0,
+     17920.0
+    ],
+    [
+     952.0,
+     18427.5
+    ],
+    [
+     534.8,
+     18427.5
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      938.0,
+      18049.5,
+      96.6
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       938.0,
+       18049.5,
+       96.6
+      ],
+      [
+       743.4,
+       18173.8,
+       96.6
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      938.0,
+      18049.5,
+      211.6
+     ],
+     "target": [
+      743.4,
+      18173.8,
+      96.6
+     ]
+    }
+   ],
+   "for": "fresh fruit and the old lamp above the ash"
+  },
+  {
+   "id": "RiceBank",
+   "name": "The washing place",
+   "use": "yard",
+   "holder": "the Vandrels",
+   "ground": 39.9,
+   "outline": [
+    [
+     17895.5,
+     16669.8
+    ],
+    [
+     18330.2,
+     16669.8
+    ],
+    [
+     18330.2,
+     17084.2
+    ],
+    [
+     17895.5,
+     17084.2
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      17907.4,
+      16851.8,
+      39.9
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       17907.4,
+       16851.8,
+       39.9
+      ],
+      [
+       18112.8,
+       16877.0,
+       39.9
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      17907.4,
+      16851.8,
+      154.9
+     ],
+     "target": [
+      18112.8,
+      16877.0,
+      39.9
+     ]
+    }
+   ],
+   "for": "a place to scrape the hide and salt it by the ditch"
+  },
+  {
+   "id": "ReedGate",
+   "name": "The archer\u2019s watch",
+   "use": "yard",
+   "holder": "a bowman from Thorn",
+   "ground": 101.5,
+   "outline": [
+    [
+     35926.1,
+     7175.0
+    ],
+    [
+     36521.1,
+     7175.0
+    ],
+    [
+     36521.1,
+     7632.8
+    ],
+    [
+     35926.1,
+     7632.8
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      36412.6,
+      7252.0,
+      101.5
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       36412.6,
+       7252.0,
+       101.5
+      ],
+      [
+       36223.6,
+       7403.9,
+       101.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      36412.6,
+      7252.0,
+      216.5
+     ],
+     "target": [
+      36223.6,
+      7403.9,
+      101.5
+     ]
+    }
+   ],
+   "for": "the archer cuts clean lengths while the apprentice searches below"
+  }
+ ]
+}
