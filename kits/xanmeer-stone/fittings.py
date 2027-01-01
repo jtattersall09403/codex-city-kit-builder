@@ -367,3 +367,42 @@ def shutter(w=.66, h=.9, open_=1.9, seed=1):
 
 
 PIECES = {f.__name__: f for f in (carvers_bench, leaning, stock, garments, drawn_curtain, board, reed_mat, bale, hung_tools, boarded, shutter, firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch, low_table, drying_line)}
+
+
+def shelf_stack(kind='bowls', count=4, seed=1):
+    """Nested pottery or folded linens for a fixed store, centred at shelf level."""
+    from lite import drape
+    rng = random.Random(seed)
+    m = Mesh()
+    if kind == 'cloth':
+        for j in range(count):
+            drape.cushion(m, (rng.uniform(-.01,.01),0.,j*.054), .29,.335,.068,
+                          look.WEAVE, yaw=rng.uniform(-.09,.09), row='linen',
+                          col=((.85,.52,.37),(.96,.87,.64),(.42,.62,.55))[j%3],
+                          n=7, hem=True, seed=seed+j, dent=.03)
+    elif kind == 'bowls':
+        for j in range(count):
+            dye = ((.68,.30,.17),(.83,.59,.35),(.29,.50,.43))[j%3]
+            m.lathe('XanDry', (0,0,j*.051),
+                    [(.044,0),(.059,.008),(.061,.025),(.111,.077),(.132,.12),
+                     (.135,.133),(.126,.139),(.116,.121),(.098,.088),(.051,.04),(0,.037)],
+                    18, dye, phase=rng.random())
+            m.lathe('XanDry', (0,0,j*.051),[(.127,.109),(.133,.115),(.134,.122)],
+                    18, (.95,.78,.48))
+    else:
+        raise ValueError(kind)
+    return m
+
+
+def drying_rail(L=2., seed=1):
+    """Cross rail lashed beneath a pair of joists. Centre on their lower faces."""
+    m = Mesh()
+    craft.member(m, (-L/2-.065,0,-.036), (L/2+.065,0,-.036), .071,.087,
+                 look.WOOD, 'beam1', seed=seed)
+    for side in (-1,1):
+        for k in (-1,0,1):
+            x = side*L/2+.017*k
+            craft.rope(m, [(x,-.054,.09),(x,-.055,-.067),(x,-.03,-.09),
+                           (x,.037,-.09),(x,.052,-.067),(x,.05,.09)],.009,look.REED)
+    m.solid((0,0,-.036),(L+.13,.071,.087))
+    return m
