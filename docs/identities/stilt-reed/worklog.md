@@ -80,3 +80,4 @@ HullHouse passed at 96 / 95.8. Bow and stern cleared. Soot, pitting and dried fi
 Full access rebuild succeeded with 1,154 regular and 116 far models. Reuse this complete build for the six room and scene receipts. Each points to a clean revision.
 RoseHouse export verified and sent from 7776eb953. The complete snapshot includes every previously passed room.
 bone-post export verified and sent from 2bd3de0fa. The complete snapshot includes every previously passed room.
+RoofHouse export verified and sent from 92aa5e3b8. The complete snapshot includes every previously passed room.

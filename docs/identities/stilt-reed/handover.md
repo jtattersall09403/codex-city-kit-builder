@@ -2,7 +2,7 @@
 
 16 of 17 passed. HullHouse passed at 96 / 95.8. Exports in progress.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
-Full rebuild in place.py completed with 1,154 models and 116 far cuts. Export queue in order of pass is RoofHouse, SkullRoom, Vault, HullHouse. Access probes clear and all changed spaces furnished with zero faults. Next draw two-harbours with wide.py --both harbour once repacked and check layout.py on the written models.
+Full rebuild in place.py completed with 1,154 models and 116 far cuts. Export queue in order of pass is SkullRoom, Vault, HullHouse. Access probes clear and all changed spaces furnished with zero faults. Next draw two-harbours with wide.py --both harbour once repacked and check layout.py on the written models.
 
 ## For the lead
 
