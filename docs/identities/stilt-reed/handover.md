@@ -2,7 +2,7 @@
 
 16 inherited passes stand. HullHouse is reopened for a collision in the close views. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, round.sh has the lake study and runs ownlook for all cameras. The room and yard commands now return failure for placement faults. Next regenerate the combined yard index, check the full build and draw the fixed views.
+In hand, the full place.py build succeeded and packed SrLime. Yard checks are running. HullHouse and AleHouse await fresh views. Next layout check, fresh rendering and room reviews.
 
 ## For the lead
 
