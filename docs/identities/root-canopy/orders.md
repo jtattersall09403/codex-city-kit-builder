@@ -84,3 +84,12 @@ The root road reads 51.5 (55 at 14:00Z) and the gill hall 73: touching them up d
 2. Sap is clear and wet, thick where it gathers and in strings where it drips, over a worn rim: look at how the other kits on main draw glass and water before making a new surface.
 3. Judge the first stretch of wall alone against squares B1, B4 and C1 before you build the rest from it. Then do the gill hall the same way.
 4. For every scene: within three points of the bar, either side, take two more fresh readings of the same pictures and keep the one whose whole score is the middle of the three, never the best. A scene that has passed is read again only if something in it changed.
+
+## 1 January 2027, 17:25Z: what has passed is not done again
+
+The owner, today, of the order to go over every view: "they don't need to redo ones that have already passed".
+
+- A scene or room that has already reached 95 against its study is done. Do not go over its pictures again, and do not score its other views. Write `"passed": "<the date it passed>"` in its row of `studies.json`; once you have merged main, `tools/studied.py check` then asks nothing more of it.
+- If you are in the middle of such a pass, stop it and go to what has not passed yet.
+- Look again only at what you change. What has not passed is still gone over square by square, as `docs/studies.md` says.
+- Your list in `docs/identities/layout/` still stands: stairs, headroom and loose fittings are cured wherever they are. Look only at the spot you cured.
