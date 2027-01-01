@@ -17,7 +17,8 @@ cure is taste. `cured --picture NEW` has the new picture read again; `meant` ans
 the brief means so, with the brief's line, and leaves the reading as it is. Broken fails: cure it, or, where what is left is
 real but small, ask for the lead's ruling, written with `left`; no session gives it to itself. Eye and look are in the placings'
 own frame (game units), or in kit metres when --origin gives the world position of the kit's 0, 0.
-`check` also walks the last export and prints where a foot sinks or something undrawn stops it; those lines fail nothing.
+`check` also walks the last export and prints where a foot sinks or something undrawn stops it; those lines fail nothing. For a kit's show it then
+walks every stair, door and passage with the body of Skyrim's player and holds every fitting against its wall (kits/core/lite/layout.py); those lines do.
 `add` takes no picture of a room or a place whose spaces stand bare, and `check` fails while a solved material is laid another
 way (tools/solved.py) or a built space is not furnished (tools/furnished.py). These are working pictures for the reader. The
 ones people are shown are drawn on the game's side, with the game's own pieces in place.
@@ -141,6 +142,16 @@ def walk(draft):
     except Exception as e: print(f'the walk: not made, {type(e).__name__}: {e}')
 
 
+def layout(city, draft):
+    """What stops or squeezes a player in a kit's show, and what hangs off its wall (kits/core/lite/layout.py): each line a red, with its cure. The twelve kits' shows alone:
+    the places that are in the game already stay as they are."""
+    if city is None or not city.startswith('show-'): return []
+    if not (Path(draft)/'Data').is_dir(): return ['layout: nobody has walked it: no models in draft/Data, build first or `tools/export.py take`']
+    sys.path.insert(0, str(ROOT/'kits/core'))
+    from lite import layout as ways
+    return ['layout: '+b for b in ways.faults(Path(draft).parent)]
+
+
 def message(draft):
     """The reader's whole message: each unread picture with its kind of place, the yardsticks, the form of a row."""
     rows = [r for r in load(draft) if not r.get('read')]; kinds = sorted({r['kind'] for r in rows if r.get('kind') in KIND})
@@ -181,7 +192,7 @@ def main(argv):
     a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
     if a.do == 'check':
         if not a.rooms: walk(draft)
-        got = faults(draft, a.rooms)+rules(draft)+([] if a.rooms else costs(a.city, draft)); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
+        got = faults(draft, a.rooms)+rules(draft)+([] if a.rooms else costs(a.city, draft))+layout(city_of(draft), draft); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
     if a.do == 'reader':
         print(message(draft) or 'every picture has been read'); return 0
     if a.do == 'rows':
