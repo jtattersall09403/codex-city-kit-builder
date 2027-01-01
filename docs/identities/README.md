@@ -40,7 +40,7 @@ A people is made by its **set**: a handful of its own pieces, a colour, a patter
 
 **No kit is made for one place alone, and kits lend to each other** ([use, extend or make new](../light-kit.md#use-extend-or-make-new)). For every part you add, ask what its general case is before you model it. A place in the same region or of the same style as a finished one shares its look by using its parts: Gideon's (`kits/blackwood`, `cities/gideon`) for Imperial building in its region, Thorn's (`cities/thorn`, branch `build/thorn-interior` for its rooms) for places written to share its style or a part of it, Tsonac's for the Stone-Sleepers' towns. The buildings are different everywhere, put together in new ways; no place is a copy of another. Every part you make takes its sizes and colours as arguments, so that another place can combine it anew. Say in `USE.md` which places could borrow which of your parts.
 
-`ayleid` and, since 1 January 2027, `red-clay` are built in Codex, by [codex.md](codex.md). `velothi` was built there and is finished.
+All lanes are paused since 1 January 2027, until the owner says so ([handover](handover.md)). `ayleid` and after it `red-clay` are built in Codex, by [codex.md](codex.md). `velothi` was built there and is finished.
 
 ## Your work, in this order
 

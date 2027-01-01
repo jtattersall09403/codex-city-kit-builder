@@ -2,6 +2,8 @@
 
 Everything that is modelled follows from the first few pictures, so they are made before any modelling and judged hard. A study is a generated picture of how the thing should look in the game. They are made with Fal, within [an allowance](#credit); Codex makes its own.
 
+What a study shows is built from parts made for their general case, since no kit is made for one place alone ([use, extend or make new](light-kit.md#use-extend-or-make-new)).
+
 ## The owner's own art comes first
 
 `cities/<place>/concept/` is where the owner's concept art for a place goes. Look there first. When there is a picture in it, it is the start and outranks every generated study: give it as the reference image of each study you make, and change the plan to suit it. An empty or missing folder means there is none.
