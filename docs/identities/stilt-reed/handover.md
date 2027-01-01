@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, HullHouse scored 96 with 96.25 across the squares and AleHouse 96 with 96.2. CraneHouse placement passes. Testing the new shelf wall in lakerooms.py. Next rebuild the lake and send both export receipts.
+In hand, All six revised rooms in draft/rooms pass placement. The north wall puts the shelves behind the counter with space to stand. Next full build then export HullHouse and AleHouse and inspect the new renders.
 
 ## For the lead
 

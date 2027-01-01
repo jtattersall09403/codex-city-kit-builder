@@ -192,16 +192,16 @@
    "piece": "narrow tall book shelves",
    "role": "store",
    "put": {
-    "against": "w",
+    "against": "n",
     "in": "zone:A",
-    "along": 0.92
+    "along": 0.15
    },
    "why": "the old bills",
    "pose": [
-    -1.863,
-    -1.888,
+    -1.175,
+    2.463,
     0.0,
-    1.571
+    0.0
    ],
    "form": "ArgoniaOwn.esp:0F70B2"
   },
