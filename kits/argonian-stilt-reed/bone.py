@@ -1045,19 +1045,19 @@ def rootmat(m, c, roof, r=.24, n=26, seed=0, hole=.05, col=(.50, .38, .28)):
 def collar(m, c, r, roof, seed=0, col=.52):
     """Baked clay pushed up and cracked round what comes through a roof at c (x, y): a ring of lumps drawn down from it, r the hole. roof(x, y): its height."""
     R = chance(("collar", seed))
-    n, k = 20, 5
+    n, k = 26, 7
     A = np.linspace(0, math.tau, n+1)
-    w = [1+.16*math.sin(3*a+seed)+.11*math.sin(7*a+2*seed)+R.uniform(-.06, .06) for a in A[:-1]]
+    w = [1+.15*math.sin(2*a+seed)+.09*math.sin(5*a+2*seed)+.04*math.sin(9*a+3*seed) for a in A[:-1]]
     w = np.array([*w, w[0]])
     G = []
-    for q, d in ((2.3, -.012), (1.75, .020), (1.35, .050), (1.05, .062), (.80, .020)):
+    for q, d in ((2.7, -.006), (2.2, .006), (1.8, .022), (1.45, .042), (1.18, .056), (1.0, .052), (.82, .015)):
         row = []
         for a, e in zip(A, w):
             x, y = c[0]+r*q*e*math.cos(a), c[1]+r*q*e*math.sin(a)
             row.append(V(x, y, roof(x, y)-d*(.7+.6*(e-.8))*(r/.12)**.5))
         G.append(row)
     G = np.array(G)
-    t = np.array([.95, .90, .72, .42, .18])[:, None, None]*col*np.array([1., .88, .79])*np.ones((k, n+1, 3))
+    t = np.array([1., .98, .90, .78, .60, .36, .16])[:, None, None]*col*np.array([1., .88, .79])*np.ones((k, n+1, 3))
     m.grid(CLAY, G, G[..., :2]/4+V(.31, .17, 0)[:2]+G[..., 2:]/4, t, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] > 0))
 
 
@@ -1080,18 +1080,19 @@ def rootfall(at, n=9, w=.5, long=.75, seed=0, roof=None):
             p = V(c[0]+big*.45*math.cos(b0), c[1]+big*.45*math.sin(b0), 0)
             p[2] = top(p[0], p[1])+.05
             g = np.random.default_rng([seed, k])
-            N = 9
-            d = np.cumsum(g.normal(0, .030, (N, 2)), 0)*np.linspace(.5, 1.5, N)[:, None]
+            N = 14
+            d = PchipInterpolator(np.linspace(0, 1, 5), np.cumsum(g.normal(0, .055, (5, 2)), 0)*np.array([.3, .7, 1., 1.25, 1.5])[:, None])(np.linspace(0, 1, N))          # it wanders, it does not kink
             P = [p+V(*(d[j]-d[0]), 0)-Z*(L*(j/(N-1))**.92) for j in range(N)]
             tone = np.array([.95, .78, .62])*R.uniform(.40, .72)
-            grown.root(m, P, r0, .003, WOOD, "beam0", None, tone, seed=seed*40+k, flare=.5, sides=7 if r0 > .016 else 5)
-            for j in (2, 4, 5)[:2+(h == 0)]:          # its forks, and hair at their ends
+            grown.root(m, P, r0, .003, WOOD, "beam0", None, tone, seed=seed*40+k, flare=.5, sides=6 if r0 > .016 else 4)
+            for j in (3, 6, 8)[:2+(h == 0)]:          # its forks, and hair at their ends
                 f, e = R.uniform(0, 6.3), L*R.uniform(.22, .46)
                 q0 = P[j]
                 Q = [q0, q0+V(.22*math.cos(f), .22*math.sin(f), -.30)*e, q0+V(.34*math.cos(f+.3), .34*math.sin(f+.3), -.66)*e, q0+V(.36*math.cos(f+.5), .36*math.sin(f+.5), -1.05)*e]
+                Q = list(PchipInterpolator([0, .33, .66, 1], np.array(Q))(np.linspace(0, 1, 8)))
                 grown.root(m, Q, r0*(1-j/N)*.62, .0015, WOOD, "beam0", None, tone*.9, seed=seed*40+k+j*7, sides=4)
             k += 1
-        grown.hang(m, [V(c[0]+big*.6*math.cos(b), c[1]+big*.6*math.sin(b), top(c[0], c[1])) for b in (.5, 2.6, 4.7)], WOOD, long*.42, .0032, seed*11+spot, "beam0", (.60, .48, .38), each=2)
+        grown.hang(m, [V(c[0]+big*.6*math.cos(b), c[1]+big*.6*math.sin(b), top(c[0], c[1])) for b in (.5, 3.6)], WOOD, long*.42, .0032, seed*11+spot, "beam0", (.60, .48, .38), each=2)
     o = V(at[0], at[1], top(*at))
     for rows in m.parts.values():
         rows[:] = [(p-o, a, c, n) for p, a, c, n in rows]

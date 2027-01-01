@@ -7,13 +7,13 @@
   "ClayCellar-right.jpg"
  ],
  "renders_sha": [
-  "25907059b741de4066ab71ccdf32478ad66573d0c01b4f4823bce9c77ccabd4b",
-  "28f4553741b4319cecd1b7c413102a779f3f0cac9701e37dab44198bbbbdcd77",
-  "adfa02f3a07285ce0dd45d63513237095925f2078ca4a2c34d5414d2eded2f8b"
+  "4ae54bdd71d58be0d7353d07f3988bcfd925a2c6bf2388a09d1a3cab3a528445",
+  "145b821ea1c2e02110b43984f1abe57371527e9880eb513c04d390784dc23871",
+  "26dba7e4753e498805da1c3a003212f7ce45524a38129e9c72d60b4831d53176"
  ],
  "whole": {
-  "says": "nearly level: same room and fittings; the study's ceiling and floor carry more grit, relief and damp, its root crowns are fuller and its hands glossier",
-  "score": 94
+  "score": 94,
+  "says": "same room and fittings, ours with more root and hand form; study's ceiling and floor carry more grit, relief and damp"
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "same rib under cracked stained ceiling",
-   "says": "level: study has grittier damp grain, ours crisper cracks; rib equal",
-   "score": 96
+   "there": "ceiling and clay rib",
+   "says": "study richer: streaked grain and gritty damp; ours rib equal, skin smoother",
+   "score": 93
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.8
    ],
    "render": 1,
-   "there": "crown with root clumps over two post heads",
-   "says": "study richer: fibrous mats melt into a gritty ceiling; ours are needle stars stuck on a smoother skin",
-   "score": 90
+   "there": "ceiling crown, root heads, post heads",
+   "says": "ours has more root; study richer in grit; ours' collar is faceted and roots needle-like",
+   "score": 93
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "ceiling with root tufts and forked roots over a post",
-   "says": "ours has more root strands; study richer at the crowns and wet grain, ours flat star-bursts",
-   "score": 93
+   "there": "ceiling with root clusters over a post",
+   "says": "ours fuller in roots than the study's sticks; study has finer grain on the ceiling",
+   "score": 96
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "same bent rib on stained ceiling",
-   "says": "level in rib and stains; study slightly more surface streak",
-   "score": 97
+   "there": "ceiling rib and root edge",
+   "says": "rib level; study richer in grain; ours' brown stripes read as paint",
+   "score": 94
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.6
    ],
    "render": 2,
-   "there": "rack with hands on boards, grain pots, slab, candle",
-   "says": "ours has fuller hand form and lashings; study's dipped hands have gloss and flecks, ours are matte dough and the lower row is partly hidden",
-   "score": 94
+   "there": "rack of dipped hands, pots, slab on the bench",
+   "says": "hand form and lashings fuller in ours; study's hands have gloss and flecks, ours matte and one hidden",
+   "score": 95
   },
   {
    "square": "B2",
@@ -96,8 +96,8 @@
     7.4
    ],
    "render": 1,
-   "there": "roped double post with sack, candle and chest beyond",
-   "says": "level: rope, post grain and stray fibres equally made; ours fibres colder and more wire-like",
+   "there": "roped post, sack, chest, candle, bucket",
+   "says": "level: rope and timber as fine or finer; ours' loose ends are grey wire",
    "score": 96
   },
   {
@@ -110,9 +110,9 @@
     7
    ],
    "render": 1,
-   "there": "two roped double posts before the log wall",
-   "says": "level; ours rope lay is clear, study's strays are warmer and read as fibre where ours read as wire",
-   "score": 96
+   "there": "two roped posts, bucket, log wall",
+   "says": "level in posts and wall; ours' loose ends thinner and greyer than the study's fibres",
+   "score": 95
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.8
    ],
    "render": 3,
-   "there": "cracked daubed log courses behind a jar mouth",
-   "says": "level: the same log courses, cracks, daub stains and depth of relief in both; neither is richer",
-   "score": 99
+   "there": "log and clay wall courses, jar mouth",
+   "says": "level: logs, cracks and blotches alike (jar a stand-in)",
+   "score": 97
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "bench underside, legs, cracked floor",
-   "says": "study floor has more grit and relief; bench level",
-   "score": 96
+   "there": "bench underside, legs, floor",
+   "says": "level timber; study's floor has more relief",
+   "score": 95
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "cracked clay floor with stains and post foot roots",
-   "says": "study richer: lumpy relief, grit, damp sheen; ours smoother with thin drawn cracks (water not counted)",
-   "score": 89
+   "there": "cracked floor and post mound",
+   "says": "study richer: lumpy relief, grit, sheen; ours smoother with thin drawn cracks (water not counted)",
+   "score": 90
   },
   {
    "square": "C3",
@@ -166,8 +166,8 @@
     9
    ],
    "render": 1,
-   "there": "post foot mound, fallen painted pot, cracked floor",
-   "says": "mound level; study floor has more relief and grain (water not counted)",
+   "there": "post mound, toppled painted pot, floor",
+   "says": "pot and shards as rich; study's floor has more relief (water not counted)",
    "score": 93
   },
   {
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "two banded jars against log wall and floor",
-   "says": "jars are stand-ins; wall and floor behind them level",
-   "score": 97
+   "there": "floor and log foot behind the two jars",
+   "says": "jars are stand-ins; floor and logs near level, study grittier",
+   "score": 94
   }
  ],
- "whole_sha": "2cfe849ad11d7c58f31e96ccc0b3d26788c758a6f0b65e119350c413c1b4fdac"
+ "whole_sha": "838aebeffa7c934dae39df0b6183d1dcc7e767bc5bcd8fcc37273939e078ebb2"
 }

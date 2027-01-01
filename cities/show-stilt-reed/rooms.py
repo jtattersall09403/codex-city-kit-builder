@@ -246,12 +246,11 @@ def cellar(r=2.7, high=2.3):
             d = V(math.cos(t), math.sin(t), 0)*.10
             beasts.bone(m, [V(x*.88, y*.88, high+.1)+d*.6, V(x*.95, y*.95, 1.15)+d*1.3, V(x, y, -.1)+d*1.1], [.10, .075, .11], BEAST, "black", 7, knob=(1.3, 1.5), seed=k2)
         for z in (.45, 1.0, 1.6):
-            bone.wound(m, (x*(1-.05*z), y*(1-.05*z), z), Z, .195, 5, .021, .66, seed=int(z*20)+int(a*9), loose=.05, sides=6)
+            bone.wound(m, (x*(1-.05*z), y*(1-.05*z), z), Z, .195, 5, .021, .66, seed=int(z*20)+int(a*9), loose=0, sides=6)
         for k2 in range(3):          # where each comes through the roof the clay is burnt, and rootlets have found the way
             t = a+k2*2.1
             bone.rootmat(m, (x*.90+.07*math.cos(t), y*.90+.07*math.sin(t)), bone.claydome, .30, 7, int(a*10)+k2, .17, (.42, .33, .26))
         bone.collar(m, (x*.895, y*.895), .20, bone.claydome, int(a*10), .40)
-        craft.rope(m, [V(x*(1-.05*z)+.185*math.cos(z*5+a), y*(1-.05*z)+.185*math.sin(z*5+a), z) for z in np.linspace(.15, 1.9, 30)], .0035, hang.SPARK, "all", sides=4, tail=False, col=np.array([.26, .56, 1.]))
         craft.turned(m, (x, y, 0), Z, [(0, .42), (.05, .36), (.09, .20)], craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone"), "all", sides=20, col=.16)
         m.solid((x, y, 1.), (.4, .4, 2.))
     return m

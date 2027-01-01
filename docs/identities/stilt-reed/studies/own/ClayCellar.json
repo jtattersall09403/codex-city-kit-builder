@@ -6,121 +6,115 @@
   "ClayCellar-3.jpg"
  ],
  "renders_sha": [
-  "25907059b741de4066ab71ccdf32478ad66573d0c01b4f4823bce9c77ccabd4b",
-  "8079d98cc2db779192bb8975713981b99c0dbd386a70929a6fad5b537a31127c",
-  "92c93db7bb1ab6d95b3f6687eab1631acc909bea266f4efd654a74cae532ecb0",
-  "9e902ea1585e6e19668552e67f0c2495c19bf1b1fc7d295b00deb9a87597c14b"
+  "4ae54bdd71d58be0d7353d07f3988bcfd925a2c6bf2388a09d1a3cab3a528445",
+  "85af9133d0e5a2c6e57e45702212051049db3b3f9bc1f77533334a911eba388d",
+  "26547201b5c61daf9c8b4894435344bcd862196f3eaf43009ff60b6da6091be5",
+  "06dbffd1db38ae0a18f1f7ea78b02d734296bee8854cd3061fc9df07a5aaf05c"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "level in posts, rack and wall; floor and ceiling smoother than the study's gritty wet surfaces, root crowns are needle stars, the fallen pot is open right through"
+   "score": 93,
+   "says": "walls, bench, hands and posts about level; roots are stiff sticks, floor and ceiling have less grit and relief"
   },
   {
    "render": 2,
-   "score": 82,
-   "says": "flat triangle cards by a lying pot, loose grey wires and rod roots, smooth bare floor, faceted bench jars"
+   "score": 89,
+   "says": "wire-like strips and a floating brown bar by the near posts, stick roots, flat ceiling patches, smoother floor"
   },
   {
    "render": 3,
-   "score": 84,
-   "says": "bare door wall of identical smooth tubes, plain butted frame, tiny stick handle, roots are grey sticks"
+   "score": 94,
+   "says": "door wall and log courses near level; roots are flat ribbons; door plain"
   },
   {
    "render": 4,
-   "score": 89,
-   "says": "rack and posts hold up close; posts end free under the ceiling, stuck-on roots and wires, large bare wall and floor"
+   "score": 91,
+   "says": "near roots read as black sticks, wire strips, a broken rope coil; floor and ceiling smoother than the study"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "smooth cracked mud ceiling with a pale rib; tops of three hand boards",
+   "shows": "ceiling with clay rib over the rack",
    "wrong": [],
    "small": [
-    "ceiling is a smooth stretched skin"
+    "rib is a smooth tube; ceiling nearly flat"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "ceiling, root tuft over a forked post",
+   "shows": "ceiling, post heads, hanging roots",
    "wrong": [
-    "ceiling roots are flat star-bursts of needles with kinked black rods hanging from them; stuck on, no root crown or break in the mud",
-    "posts stop at flat sawn tops under the ceiling with no cap, joint or mud around them: they read as holding nothing"
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root",
+    "ceiling collar round the root heads is hard-edged faceted flaps, like torn card"
    ],
-   "small": []
+   "small": [
+    "radial smeared shading at the crown"
+   ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "ceiling with hanging roots over two posts",
+   "shows": "two root clusters over the right post",
    "wrong": [
-    "ceiling roots are flat star-bursts of needles with kinked black rods hanging from them; stuck on, no root crown or break in the mud",
-    "posts stop at flat sawn tops under the ceiling with no cap, joint or mud around them: they read as holding nothing"
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root",
+    "ceiling collar round the root heads is hard-edged faceted flaps, like torn card"
    ],
    "small": [
-    "ceiling stains stretched"
+    "brown stripes on the ceiling read as painted"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "ceiling with a curved rib",
+   "shows": "ceiling rib and root edge",
    "wrong": [],
    "small": [
-    "rib is a smooth bent tube; ceiling texture blurred and stretched"
+    "brown root shadows read as painted stripes"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "rack of moulded hands on boards, jars with flat pale tops on a bench",
-   "wrong": [
-    "the jar contents are flat faceted discs, hard polygon caps",
-    "the wide jar stands across the front of the hand boards and hides the lower middle hand"
-   ],
+   "shows": "rack of dipped hands, meal pots on the bench",
+   "wrong": [],
    "small": [
-    "hands hang from hair-thin wire; lumps of resin all but hidden behind the jars",
-    "jars faceted"
+    "wide pot hides a lower hand",
+    "hands matte, like dough"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "bench end with candle, tied sack, forked post with rope, bucket",
+   "shows": "candle, sack, roped post, bucket",
    "wrong": [
-    "thin pale-grey angular wires stand off the posts and ropes, attached to nothing",
-    "rope lashings are separate stacked rings floating loose round the posts, with no turns, knot or bite into the wood"
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope"
    ],
    "small": [
-    "sack is tucked behind the post, barely usable",
-    "sack faceted"
+    "post foot mound is a smooth flat disc with a sharp rim",
+    "stand-in: sack and bucket well placed"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "two roped posts and a banded chest",
+   "shows": "two roped posts and chest",
    "wrong": [
-    "thin pale-grey angular wires stand off the posts and ropes, attached to nothing",
-    "rope lashings are separate stacked rings floating loose round the posts, with no turns, knot or bite into the wood",
-    "roots on the floor are flat black strips lying on it; post collars are flat polygon discs"
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope"
    ],
    "small": [
-    "chest straps stand off it like wire handles"
+    "stand-in: chest well placed"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "log-ribbed wall and rim of a tall jar",
+   "shows": "log and clay wall, jar mouth",
    "wrong": [],
-   "small": [
-    "wall ribs are smooth identical tubes with the same stains repeated"
-   ]
+   "small": []
   },
   {
    "render": 1,
@@ -134,132 +128,136 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "cracked floor with post collar",
-   "wrong": [
-    "roots on the floor are flat black strips lying on it; post collars are flat polygon discs"
-   ],
-   "small": []
+   "shows": "cracked floor and post mound",
+   "wrong": [],
+   "small": [
+    "floor roots are flat black lines, drawn-looking",
+    "post foot mound is a smooth flat disc with a sharp rim",
+    "open floor smooth"
+   ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "a patterned pot lying on its side on the floor by a post",
-   "wrong": [
-    "the lying pot is open right through: no base, the floor shows through it like a ring",
-    "a small pale triangle card floats beside the pot"
-   ],
+   "shows": "floor, toppled painted pot with shards",
+   "wrong": [],
    "small": [
-    "pot lies alone in the middle of the walking floor"
+    "shards are flat cards",
+    "floor roots are flat black lines, drawn-looking"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "two jars against the wall",
+   "shows": "two large jars by the wall",
    "wrong": [],
    "small": [
-    "jars plainly faceted at the shoulder"
+    "stand-in: faceted jars"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "post top and ceiling",
+   "shows": "post head against the ceiling",
    "wrong": [
-    "posts stop at flat sawn tops under the ceiling with no cap, joint or mud around them: they read as holding nothing",
-    "ceiling roots are flat star-bursts of needles with kinked black rods hanging from them; stuck on, no root crown or break in the mud"
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope",
+    "ceiling round the post head is a smooth untextured patch with hard polygon edges"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "root clump on the ceiling",
+   "shows": "ceiling crown and root heads",
    "wrong": [
-    "ceiling roots are flat star-bursts of needles with kinked black rods hanging from them; stuck on, no root crown or break in the mud"
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root",
+    "ceiling collar round the root heads is hard-edged faceted flaps, like torn card"
    ],
    "small": [
-    "ceiling pinches to a radial star at the crown"
+    "radial smeared shading at the crown"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "roots hanging in front of ceiling and lintel",
+   "shows": "hanging roots before the door",
    "wrong": [
-    "ceiling roots are flat star-bursts of needles with kinked black rods hanging from them; stuck on, no root crown or break in the mud"
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "ceiling and rib",
-   "wrong": [],
-   "small": [
-    "smooth stretched ceiling"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B1",
-   "shows": "roped post close up and a jar",
+   "shows": "ceiling and a loose strip by the post",
    "wrong": [
-    "rope lashings are separate stacked rings floating loose round the posts, with no turns, knot or bite into the wood",
-    "thin pale-grey angular wires stand off the posts and ropes, attached to nothing"
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope"
    ],
    "small": []
   },
   {
    "render": 2,
-   "square": "B2",
-   "shows": "three jars against the ribbed wall beside the door frame",
-   "wrong": [],
+   "square": "B1",
+   "shows": "near post with rope coils, jar",
+   "wrong": [
+    "a glossy brown bent bar, like a picture frame, stands off the post in mid-air",
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope"
+   ],
    "small": [
-    "wall ribs are smooth identical tubes with the same stains repeated"
+    "rope turns stand well off the posts"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "jars against the wall, door post",
+   "wrong": [
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root"
+   ],
+   "small": [
+    "stand-in: faceted jars"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "plank door in a timber frame",
+   "shows": "plank door and frame, wall",
    "wrong": [],
    "small": [
-    "door handle is a tiny bent stick"
+    "door handle is a bare bent strip",
+    "door post pinched waist"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "roped post, jar, hands on the rack",
-   "wrong": [
-    "rope lashings are separate stacked rings floating loose round the posts, with no turns, knot or bite into the wood",
-    "thin pale-grey angular wires stand off the posts and ropes, attached to nothing"
-   ],
+   "shows": "rope coils, rack and pots",
+   "wrong": [],
    "small": [
-    "rope texture coarse and repeated at this distance"
+    "coils are huge and hard-edged this close, cover the rack"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "roped post base, floor with black strips and triangles",
+   "shows": "post foot, floor, shards",
    "wrong": [
-    "thin pale-grey angular wires stand off the posts and ropes, attached to nothing",
-    "roots on the floor are flat black strips lying on it; post collars are flat polygon discs",
-    "flat wood-textured triangle cards lie on or just over the floor"
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope",
+    "a glossy brown bent bar, like a picture frame, stands off the post in mid-air"
    ],
-   "small": []
+   "small": [
+    "floor roots are flat black lines, drawn-looking",
+    "post foot mound is a smooth flat disc with a sharp rim"
+   ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "patterned pot lying on its side by four flat triangles",
-   "wrong": [
-    "four flat wood-textured triangles in the air or on the floor by the pot's mouth: broken geometry, not spilled goods"
-   ],
+   "shows": "toppled pot, shards, floor",
+   "wrong": [],
    "small": [
-    "pot lies alone on the walking floor"
+    "shards are flat cards",
+    "floor roots are flat black lines, drawn-looking"
    ]
   },
   {
@@ -274,30 +272,30 @@
   {
    "render": 2,
    "square": "C4",
-   "shows": "bench underside, wide jar, basket rim, post",
+   "shows": "bench, pot and post",
    "wrong": [
-    "thin pale-grey angular wires stand off the posts and ropes, attached to nothing"
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope"
    ],
    "small": [
-    "pale-topped jar heavily faceted; basket at the corner sits close against the post"
+    "rope coil end hollow"
    ]
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "roots hanging in front of ribs",
+   "shows": "roots before the log wall",
    "wrong": [
-    "roots read as flat grey sticks with square cut ends, hanging in mid-air"
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "left end of door frame",
+   "shows": "door lintel and wall",
    "wrong": [],
    "small": [
-    "lintel just laid on the post, no joint or mud packed round it"
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root"
    ]
   },
   {
@@ -312,28 +310,29 @@
   {
    "render": 3,
    "square": "A4",
-   "shows": "ribs with a hanging stick",
-   "wrong": [
-    "a single long rod hangs down the wall, a bare bent stick not a root"
-   ],
-   "small": []
+   "shows": "log and clay wall",
+   "wrong": [],
+   "small": [
+    "log ribs smooth"
+   ]
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "ribbed wall and jar mouth",
+   "shows": "wall and jar mouth",
    "wrong": [],
    "small": [
-    "wall ribs are smooth identical tubes with the same stains repeated"
+    "stand-in: faceted jar"
    ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "door post, wall and handle",
+   "shows": "door post and plank door",
    "wrong": [],
    "small": [
-    "handle is a small bent stick that no hand could pull"
+    "door handle is a bare bent strip, no plate",
+    "post waist pinched"
    ]
   },
   {
@@ -348,11 +347,9 @@
   {
    "render": 3,
    "square": "B4",
-   "shows": "ribbed wall",
+   "shows": "log and clay wall",
    "wrong": [],
-   "small": [
-    "wall ribs are smooth identical tubes with the same stains repeated"
-   ]
+   "small": []
   },
   {
    "render": 3,
@@ -400,77 +397,72 @@
   {
    "render": 4,
    "square": "A2",
-   "shows": "ceiling, rack tops, roots",
-   "wrong": [
-    "ceiling roots are flat star-bursts of needles with kinked black rods hanging from them; stuck on, no root crown or break in the mud"
-   ],
-   "small": []
+   "shows": "ceiling over the rack, root tuft",
+   "wrong": [],
+   "small": [
+    "radial crumple where the roots leave the ceiling"
+   ]
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "ceiling crown with roots over two posts",
+   "shows": "root clusters and post heads",
    "wrong": [
-    "ceiling roots are flat star-bursts of needles with kinked black rods hanging from them; stuck on, no root crown or break in the mud",
-    "posts stop at flat sawn tops under the ceiling with no cap, joint or mud around them: they read as holding nothing"
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root",
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope"
    ],
    "small": [
-    "radial pinch star at the ceiling crown"
+    "ceiling collar round the root heads is hard-edged faceted flaps, like torn card"
    ]
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "long black roots and a post top",
+   "shows": "near roots and post",
    "wrong": [
-    "ceiling roots are flat star-bursts of needles with kinked black rods hanging from them; stuck on, no root crown or break in the mud",
-    "posts stop at flat sawn tops under the ceiling with no cap, joint or mud around them: they read as holding nothing"
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root",
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope"
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "ribbed curved wall",
+   "shows": "log and clay wall",
    "wrong": [],
-   "small": [
-    "bare wall, a whole stretch with nothing on or against it",
-    "wall ribs are smooth identical tubes with the same stains repeated"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "the bench with hand rack, jars and candle",
-   "wrong": [
-    "jar contents are flat polygon lids"
-   ],
+   "shows": "bench, rack of hands, pots, candle",
+   "wrong": [],
    "small": [
-    "jars crowd the front of the boards and hide hands"
+    "wide pot hides a lower hand",
+    "stand-in: sack behind post"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "two roped posts, bucket, sack",
+   "shows": "two roped posts and bucket",
    "wrong": [
-    "thin pale-grey angular wires stand off the posts and ropes, attached to nothing",
-    "rope lashings are separate stacked rings floating loose round the posts, with no turns, knot or bite into the wood"
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope"
    ],
    "small": [
-    "roots on the floor are flat black strips lying on it; post collars are flat polygon discs"
+    "post foot mound is a smooth flat disc with a sharp rim"
    ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "roped post close up, hanging rods",
+   "shows": "near post, coils, roots",
    "wrong": [
-    "thin pale-grey angular wires stand off the posts and ropes, attached to nothing",
-    "rope lashings are separate stacked rings floating loose round the posts, with no turns, knot or bite into the wood",
-    "black rods pass across the post and wall as loose lines"
+    "roots are straight kinked sticks and black needles of one width, flat and stiff, not root"
    ],
-   "small": []
+   "small": [
+    "rope turns stand off the posts"
+   ]
   },
   {
    "render": 4,
@@ -484,32 +476,33 @@
   {
    "render": 4,
    "square": "C2",
-   "shows": "floor with bench legs",
+   "shows": "cracked floor under the bench",
    "wrong": [],
    "small": [
-    "large bare floor"
+    "floor smooth and empty"
    ]
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "floor with black root strips",
-   "wrong": [
-    "roots on the floor are flat black strips lying on it; post collars are flat polygon discs"
-   ],
-   "small": []
+   "shows": "cracked floor and post mounds",
+   "wrong": [],
+   "small": [
+    "floor roots are flat black lines, drawn-looking",
+    "post foot mound is a smooth flat disc with a sharp rim"
+   ]
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "banded chest and roped post",
+   "shows": "chest and roped post",
    "wrong": [
-    "rope lashings are separate stacked rings floating loose round the posts, with no turns, knot or bite into the wood",
-    "thin pale-grey angular wires stand off the posts and ropes, attached to nothing",
-    "roots on the floor are flat black strips lying on it; post collars are flat polygon discs"
+    "rope coil is broken: the turns end in the air with a gap and do not meet",
+    "pale grey flat strips stick stiffly out of the post lashings like bent wire, not frayed rope"
    ],
    "small": [
-    "rope rings are broken with open ends"
+    "floor roots are flat black lines, drawn-looking",
+    "post foot mound is a smooth flat disc with a sharp rim"
    ]
   }
  ],
