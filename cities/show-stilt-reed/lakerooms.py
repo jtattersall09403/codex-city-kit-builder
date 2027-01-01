@@ -123,8 +123,8 @@ def dress_room(r):
     else:
         light("Clerk",-1.41,-.966,2.85,.36)
     if i<5:
-        runner = lodge.rug if i%2==0 else lambda w,l,k:lodge.canemat(w,l,k,cane=.015)
-        d("Mat",lambda:runner(1.36,1.96,i),(-.09,-.88,.015))
+        runner = lambda: lodge.rug(1.36,1.96,i) if i%2==0 else lodge.canemat(1.08,1.74,i,cane=.012)
+        d("Mat",runner,(-.09,-.88,.015))
         west = math.pi/2
         if i==0:
             d("Tools",lambda:hang.tools(1.18,i,tied=True),(-1.98,1.63,1.74),west)

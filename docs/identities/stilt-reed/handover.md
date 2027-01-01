@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, 37 tests passed in tests/test_stilt_reed.py and tests/test_stilt_bone.py. Two cold findings were about held proxies and have explicit reasons in draft/seen.json. Next verify model costs then draw the repaired views and review them against the controls.
+In hand, The first change to cane width left the twine count too high. Shorter 108 cm runners in lakerooms.py measured 5382 and 5328 triangles in isolation. Next build and draw the corrected scenes.
 
 ## For the lead
 
