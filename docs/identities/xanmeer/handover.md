@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Drowned temple first round in studies/own. Camp and bank cleared. Next grip, tread joints, hanging moss and carved panels in ruins.py, outside.py and temple.py.
+**In hand** — Drowned temple second round in temple.py, outside.py and ruins.py. Rebuild, draw and inspect the changed squares.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

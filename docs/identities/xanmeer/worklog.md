@@ -127,3 +127,4 @@
 - The log chest overlaps its neighbouring pallet by 8 cm. A small lockable chest keeps the finds in the same place with zero faults. Set the two pegged rails on the inside wall plane, back the gate piers, raise the stair heads and vary the terraces to follow the study.
 - The broken terrace was solid to half-height width all the way up. Taper both end hulls back to the surviving course at the coping. All three seeds build. This changes collision only.
 - Fresh scores 93, 92, 88, 95, 97, 91, 93. Keep camp and bank. The root cage needs a finer branching layer on the stone, the long steps need real joints, and the gate plaques need seats clear of stone faces.
+- The exported walk no longer finds a missing floor at the breach. Three street defects remain. Gate reliefs now have their own block proud of all joints. Both flights use independent stones even beyond forty steps. Feeder roots grip the battered face below the fig.

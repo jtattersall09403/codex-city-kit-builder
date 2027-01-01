@@ -74,12 +74,12 @@ def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed
     return weather(m)
 
 
-def cheek(m, x, w, y0, z0, y1, z1, R, rise=.34, who='old', loose=.01, down=None):
+def cheek(m, x, w, y0, z0, y1, z1, R, rise=.34, who='old', loose=.01, down=None, worn=False):
     """The sloped side of a stair at x: its coping of long stones over a wall. It falls from (y0, z0) at the head to (y1, z1) at the foot."""
     L = math.hypot(y1-y0, z1-z0); p = math.atan2(z1-z0, y0-y1); q = cuts(R, L, 1.5); f = lambda s: (x, y0+(y1-y0)*s/L, z0+(z1-z0)*s/L)
     A = np.stack([np.array([0, (y1-y0)/L, (z1-z0)/L]), np.array([1., 0, 0]), np.cross([0, (y1-y0)/L, (z1-z0)/L], [1., 0, 0])], 1)
     if A[2, 2] < 0: A[:, 1:] *= -1
-    for s, e in zip(q, q[1:]): c = np.array(f((s+e)/2))+A[:, 2]*(rise-.26+R.uniform(-1, 1)*loose); block(m, c, (e-s-.008, w+.10+R.uniform(-1, 1)*loose, .26), A, .04, 'd', R=R)
+    for s, e in zip(q, q[1:]): c = np.array(f((s+e)/2))+A[:, 2]*(rise-.26+R.uniform(-1, 1)*loose); block(m, c, (e-s-.008, w+.10+R.uniform(-1, 1)*loose, .26), A, R.uniform(.036,.072) if worn else .04, 'd', R=R, rough=.074 if worn else 0.)
     low = min(z0, z1) if down is None else down
     for s in (-1, 1):
         X = x+s*w/2; a, b = (X, y0, z0+rise-.2), (X, y1, z1+rise-.2); c, d = (X, y1, low), (X, y0, low); Q = [d, c, b, a] if s > 0 else [a, b, c, d]; Q = Q if s < 0 else [d, a, b, c]; P = np.array([d, c, b, a] if s < 0 else [c, d, a, b], float); n = np.cross(P[1]-P[0], P[2]-P[0]); P = P if n[0]*s > 0 else P[::-1]
@@ -98,11 +98,11 @@ def tread(m, R, q, w, y, z, r, going, dish):
         for g, i in ((0, 0), (1, n)): p = P[:, i]; m.poly(SLAB, [tuple(b) for b in (p if g else p[::-1])], None, .4)      # its two ends, where it meets its neighbour
 
 
-def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='whole', down=0., seed=1, dish=0.):
-    """A stair that comes down from the line of a tier's edge towards you. cheeks: the width of its two sloped sides, 0 for none. down: how far below its foot it runs on, into water. dish: how deep the middle of each step is trodden out."""
+def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='whole', down=0., seed=1, dish=0., cracked=False):
+    """A stair that comes down from the line of a tier's edge towards you. cheeks: the width of its two sloped sides, 0 for none. down: how far below its foot it runs on, into water. dish: how deep the middle of each step is trodden out. cracked: jointed stone even on long stairs, battered edges on the cheeks."""
     m = Mesh(); R = random.Random(f'flight{w:.2f}{h}{state}{seed}'); n = max(1, round(h/rise)); r = h/n; k = n+round(down/r); loose = WORN[state][0]
     for i in range(k):
-        z = h-i*r; y = -i*going; q = cuts(R, w, 1.35, .2) if k <= 40 else [0, w]; tread(m, R, q, w, y, z, r, going, dish) if dish else None
+        z = h-i*r; y = -i*going; q = cuts(R, w, 1.03, .29) if cracked else cuts(R, w, 1.35, .2) if k <= 40 else [0, w]; tread(m, R, q, w, y, z, r, going, dish*R.uniform(.36,1.34) if cracked else dish) if dish else None
         for s, e in zip(q, q[1:]) if not dish else ():
             t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*.9; o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random()+(.13*R.random() if R.random() < .24 else 0) if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
             f = [(a, y+.03, z+dz), (a, y-going+c, z+dz), (a, y-going, z-c+dz), (a, y-going, z-r-.02)]; F = [(b, *v[1:]) for v in f]; run = [0, going-c, going-c+c*1.4, going+r]
@@ -115,7 +115,7 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
             for s in (-1, 1): q = [(s*w/2, y1, h-H), (s*w/2, y0, h-H), (s*w/2, y0, z0), (s*w/2, y1, z0)]; m.quad(WALL[who] if who == 'sleeper' else 'XanInner', *(q if s > 0 else q[::-1]), [(v[1]/4, v[2]/4) for v in (q if s > 0 else q[::-1])], .80)
         Q = [(w/2, .025, h-H), (-w/2, .025, h-H), (-w/2, .025, h-.02), (w/2, .025, h-.02)]; m.quad(WALL[who] if who == 'sleeper' else 'XanInner', *Q, [(v[0]/4, v[2]/4) for v in Q], .75)      # and its back is a wall: one may stand behind it
     if cheeks:
-        for s in (-1, 1): cheek(m, s*(w/2+cheeks/2), cheeks, .1, h+.02, -run-.05, h-H+.10, R, who=who, loose=loose, down=h-H)
+        for s in (-1, 1): cheek(m, s*(w/2+cheeks/2), cheeks, .1, h+.02, -run-.05, h-H+.10, R, who=who, loose=loose, down=h-H, worn=cracked)
     return weather(m, foot=min(0, h-H))
 
 
@@ -288,7 +288,14 @@ def pier(h=3.66, w=.92, who='old', panel='serpent', state='whole', seed=1, core=
     for i in range(n): t = 1-.10*i/n; block(m, (R.uniform(-1, 1)*loose, R.uniform(-1, 1)*loose, z+(top-z)*i/n), (w*t, w*t, (top-z)/n-.005), None, .035, 'd', R=R, rough=rough)
     if panel:
         x0, y0, x1, y1 = look.PANEL[panel]; a, b = w*.33, min(top-z-.2, w*1.32)
-        for i in range(4): A = rot(i*math.pi/2); m.quad('XanRelief', *[A @ np.array((s*a, -w/2-.012+.05*w*q*b/(top-z), z+.10+q*b)) for s, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.1)
+        for i in range(4):
+            A = rot(i*math.pi/2)
+            if core:
+                block(m, A @ np.array((0, -w/2, z+.055)), (2*a+.10,.21,b+.09),
+                      A, .028, '', R=random.Random(seed+i))
+            m.quad('XanRelief', *[A @ np.array((s*a, -w/2-.108 if core else -w/2-.012+.05*w*q*b/(top-z), z+.10+q*b))
+                                  for s, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))],
+                   [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.1)
     if w < .35: block(m, (0, 0, top-.01), (w*.9, w*.9, h-top+.01), None, .03, 'd', R=R, rough=rough); m.solid((0, 0, h/2), (w+.05, w+.05, h)); return weather(m)      # a mere post has no head
     for k, (o, q) in enumerate(((.06, .16), (.24, .18), (.44, .26))): block(m, (0, 0, top+sum((.16, .18, .26)[:k])), (w+o, w+o, q+.012), None, .022, '', R=R, rough=rough*.6)
     v0, v1, tall = look.BAND['glyph']; wc, zc = (w+.44)/2+.004, h-.26; k_ = tall/.20/4; u = R.random()      # signs round the cap, as every cap of this people has

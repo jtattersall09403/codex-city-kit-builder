@@ -87,7 +87,11 @@ def portal(w=2.1, h=3.1, who='old', lintel='eye', teeth=0, seed=1, deep=1.1):
         block(m, (x+s*.02, 0, .05), (.90, deep-.12, h-.06), None, .01, 'du', R=R, tone=.42)       # the heart of the pier, seen between its stones
         hull(m, [(x+i*.62, y*(deep/2+.1), k) for i in (-1, 1) for y in (-1, 1) for k in (0, h)])
         x0, y0, x1, y1 = look.PANEL[('keeper', 'tree', 'serpent', 'maze')[(seed+(s > 0)) % 4]]
-        for f in (-1, 1): Q = [(x+f*a*-1*-.36, f*(deep/2+.075), b) for a, b in ((-1, .55), (1, .55), (1, .55+1.44), (-1, .55+1.44))]; Q = Q if f < 0 else [(2*x-q[0], q[1], q[2]) for q in Q]; Q = [(q[0], q[1], q[2]) for q in Q]; m.quad('XanRelief', *(Q if np.cross(np.subtract(Q[1], Q[0]), np.subtract(Q[2], Q[0]))[1]*f > 0 else Q[::-1]), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)] if np.cross(np.subtract(Q[1], Q[0]), np.subtract(Q[2], Q[0]))[1]*f > 0 else [(x0, y1), (x1, y1), (x1, y0), (x0, y0)], 1.1)
+        for f in (-1, 1):
+            block(m, (x, f*deep/2, .49), (.85, .26, 1.56), None, .035, '', R=random.Random(seed))
+            Q = [(x-f*a*.36, f*(deep/2+.134), b) for a, b in
+                 ((-1, .55), (1, .55), (1, 1.99), (-1, 1.99))]
+            m.quad('XanRelief', *Q, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.1)
     W = w+2.5; block(m, (0, 0, h), (W, deep+.16, .74), None, .05, '', R=R, rough=.06); v0, v1, z = look.BAND[lintel]; k = z/.56/4
     for f in (-1, 1): Q = [(-f*-1*a*(W/2-.12), f*(deep/2+.09), h+.09+b*.56) for a, b in ((-1, 0), (1, 0), (1, 1), (-1, 1))]; Q = Q if f < 0 else [(-q[0], q[1], q[2]) for q in Q]; g = np.cross(np.subtract(Q[1], Q[0]), np.subtract(Q[2], Q[0]))[1]*f > 0; uv = [(0, v0), (W*k, v0), (W*k, v1), (0, v1)]; m.quad(TRIM[who], *(Q if g else Q[::-1]), uv if g else uv[::-1], 1.05)
     block(m, (0, 0, h+.74), (W+.34, deep+.44, .26), None, .05, '', R=R, rough=.08); block(m, (0, 0, h+1.0), (W*.52, deep*.8, .34), None, .05, 'd', R=R, rough=.1); m.solid((0, 0, h+.5), (W, deep+.2, 1.))
@@ -114,9 +118,9 @@ def tube(m, path, r0, r1, col=(.62, .50, .36), sides=6, mat='XanRock', seed=0):
     q = V[1, 1]-V[0, 0]; flip = np.dot(np.cross(V[0, 1]-V[0, 0], V[1, 0]-V[0, 0]), V[0, 0]-P[0]) < 0; m.grid(mat, V, UV, np.broadcast_to(shade, V.shape), flip=flip)
 
 
-def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10, seed=1, bole=1.):
+def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10, seed=1, bole=1., mat=False):
     """trunk: the roots of a fig that has taken hold on a step: buttresses leave its bole, run to the step's edge, come over it and go down the face with all their forks, into the joints and into the ground at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there.
-    Without it: a great root that came through a roof and grips a wall `h` high at y 0 all the way down, its foot run out over the floor towards -y. thick: how stout it is; seed: another way it took. foot=False: it ends in the wall, where people need the floor. near=False: for what is only seen from across a pool, at half the cost. bole: how much stouter its one main trunk is than the rest. over: how far it comes across the wall's head first."""
+    Without it: a great root that came through a roof and grips a wall `h` high at y 0 all the way down, its foot run out over the floor towards -y. thick: how stout it is; seed: another way it took. foot=False: it ends in the wall, where people need the floor. near=False: for what is only seen from across a pool, at half the cost. bole: how much stouter its one main trunk is than the rest. over: how far it comes across the wall's head first. mat: a second generation of feeding roots in the joints below a standing fig."""
     m = Mesh(); R = random.Random(f'roots{h}{wide}{trunk}{seed}'); S = look.BARK; F = grown.wall((0, -.05 if trunk else 0, 0), (1, 0, 0), (0, -1, 0)); col = (1., .97, .90)
     if trunk:
         grown.spread(m, (0, .7, h), S, r=.15*thick, n=10, long=.95, ground=lambda x, y: h, trunk=.03, seed=seed, col=col, moss=.2); n = max(4, round(wide/.85))
@@ -135,6 +139,17 @@ def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10
                 at_ = int(len(X)*Gr.uniform(.34, .72)); q0 = X[at_]; s_ = (-1)**(k_+i); z, x_ = q0[2], q0[0]; Q_ = [q0]; stop = max(-.02, z-h*Gr.uniform(.25, .7)); sl = s_*Gr.uniform(.6, 1.5); rr = r0*Gr.uniform(.35, .6)
                 while z > stop: dz = Gr.uniform(.09, .16); z -= dz; x_ += dz*(sl+Gr.normal(0, .3)); sl *= .88; Q_.append((x_, -(face(max(z, 0))+.4*rr), z))
                 len(Q_) > 2 and grown.root(m, grown.smooth(np.array(Q_), 2), rr, rr*.22, S, 'bark', None, np.array(col)*Gr.uniform(.78, 1.), .28, seed*23+i*5+k_, .5)
+        if mat:
+            # The big roots bridge hollows. The finer ones creep into them
+            # and come out below, following the changing wall profile.
+            def stone(x, z):
+                return np.array((x, -face(z)+.04, z)), np.array((0., -1., 0.))
+            for j, strand in enumerate(made[::2]):
+                x, _, z = strand[np.argmin(abs(strand[:, 2]-.88*h))]
+                grown.grip(m, stone, (x, z), S, r=.052, long=h*.98,
+                           way=((-1)**j*.55, -1), seed=seed*37+j, forks=3,
+                           wander=.48, grip=.35, col=col, moss=.36, head=.12,
+                           bounds=(-.52*wide, .52*wide, 0., h))
         m.solid((0, .7, h+1.), (.7, .7, 2.1))
     else:
         for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick*(bole if q == 0 else 1.), long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.30, grip=.12, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=over, near=near, hair=near)
