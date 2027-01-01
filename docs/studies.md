@@ -1,6 +1,6 @@
 # Studies: the pictures a place is modelled from
 
-Everything that is modelled follows from the first few pictures, so they are made before any modelling and judged hard. A study is a generated picture of how the thing should look in the game. They are made with Fal; Codex makes its own.
+Everything that is modelled follows from the first few pictures, so they are made before any modelling and judged hard. A study is a generated picture of how the thing should look in the game. They are made with Fal, within [an allowance](#credit); Codex makes its own.
 
 ## The owner's own art comes first
 
@@ -55,10 +55,28 @@ The owner has ruled this several times, last on 30 December 2026: the judging is
 
 **It need not look like the study.** The owner, the same day: "our images don't have to end up looking *exactly* like the reference images. The references are generated so they may have visual oddities or illogical/impossible things in them, and we may want to intentionally author our things to look a bit different anyway ... So they can be *slightly* different, as long as the overall *quality* and *detail* bar is met to like 95%". So another shape, colour or arrangement that is as well made and as rich scores full. What is odd or impossible in the study (books laid like masonry right round a ceiling, a stair to nowhere), and what you leave out on purpose, goes under "leave" in its row, is given to the reader, and is not counted.
 
+## Look closely at your own
+
+The owner, 1 January 2027: "Should also do grid zooming on their own stills to closely examine the look of everything they create, get that into the standard workflow going forward". The study only judges what it shows. So in every round, for every view of the scene or room and with no study beside it, a fresh reader goes over your own pictures square by square:
+
+1. Draw each view 2560 pixels wide, and a closer one of whatever is small or far off in all of them, until everything you made has been seen large once.
+2. Start a fresh reader with this alone: "Go over RENDERS by `python tools/ownlook.py --help`, in the folder DIR, for NAME in STUDIES.json. Open every sheet. You are told nothing of what it should be. Return only what is wrong, worst first."
+3. Cure all that is wrong, in the shared code where others could have the same fault, draw again and look again. Do this before the reading against the study: a fault found here costs less than a round there.
+
+It holds for whatever is made, a kit, a place, a room, a shared piece or a surface. `tools/studied.py check`, and with it every hand-over, refuses a scene or room that was not gone over so, or in which something is still wrong.
+
 ## What is kept
 
 The kept pictures, and only those, go in `cities/<place>/studies/`, at most 1600 pixels wide, named for the view (`afar.jpg`, `approach.jpg`, `gate.jpg`, `inside.jpg`). The README beside them has for each: the prompt, the price, the judgement, what is taken from it and what is left out. The list beside them, `studies.json`, has a row for each ([its form](../tools/studied.py)).
 
+## Credit
+
+Nothing is generated, neither a picture nor a sculpt, unless the lane's `orders.md` has a line `Fal allowance: <n> pictures, <m> sculpts`, and never more than it says. On 30 December 20 dollars went in four hours: about 200 pictures, nearly all made once at the start, and 33 sculpts, which cost about eight times as much each. So:
+
+- a study is made **once** for a scene or room. It is never made again because a round was read, or because our build has changed: it is the bar, and a bar stays where it is;
+- a figure, a root or a hearth is carved in code (`kits/core/lite/carving.py`, `clay.py`, `hollow.py`). A sculpt is asked for only when a reader has called the carved one short twice, and it goes to the shared folder, so that no other kit buys the same thing;
+- each one made is a line in `docs/identities/<lane>/fal.jsonl`: the time, what it is, its price from `usage.cost`, and the sum so far.
+
 ## Who makes them
 
-The builder does, itself, when it needs them: in a Claude session with the Fal tools, in Codex with its own picture maker. Nobody asks the lead for a picture or waits for one. A lead who starts a session attaches the Fal connector to it.
+The lead gives the allowance and attaches the Fal tools to a session only with one. Codex makes its own studies with its own picture maker, by the same rule of once. Nobody waits for a picture: a scene without a study is read against the nearest existing one of its kind.
