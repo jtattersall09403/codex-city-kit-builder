@@ -483,12 +483,12 @@ def mat_over(m, outline, stock, sag=0., fringe=.14, hem=True, thick=.034, col=.9
         for _ in range(int(w[-1, -1]/.085)): t = g.uniform(0, c-.001); j = int(t); a = P[-1, j]+(P[-1, j+1]-P[-1, j])*(t-j); q = down[j]+[g.uniform(-.3, .3), g.uniform(-.3, .3), -.35 if abs(down[j][2]) > .2 else 0]; _spike(m, a-down[j]*.03, a+craft.unit(q)*fringe*g.uniform(.35, 1.3), .008, stock, g, g.uniform(.6, 1.))
 
 
-def osiers(m, at, X, z0, z1, stock, out, pitch=.035, deep=.020, high=.047, col=1., seed=0, skip=None, stakes=None, closed=False, r=.015):
+def osiers(m, at, X, z0, z1, stock, out, pitch=.038, deep=.020, high=.051, col=1., seed=0, skip=None, stakes=None, closed=False, r=.015):
     """A wall of withies seen from a step away: each strip carries two or three round rods cut out of the gaps between them (sheets.root.osiers), bulges over one stake and dives behind the next, so the stakes show as short pieces between the rods and the dark behind them.
 
     at(x, z, o): points of the wall, o metres towards the eye; x and z arrays. X: where the stakes stand, .18 to .3 m apart, in whatever `at` takes; an even number of spaces where closed (a ring).
     out(x): which way it looks, a row of vectors. skip(x, z): True where a door, window or hide leaves it open, x the middles of the spaces. stakes: (stock, colour) for the uprights, None where there are some already; r: their radius.
-    high: how tall a strip is, and with it how thick its rods: .044 a withy of 11 mm, .047 one of 12, .064 one of 16; pitch: from one strip to the next, a little over half of that.
+    high: how tall a strip is, and with it how thick its rods: .044 a withy of 11 mm, .051 one of 12, .064 one of 16; pitch: from one strip to the next, a little over half of that.
     Put something dark .03 m behind it. 4 triangles a stake and course: about 600 a square metre with its stakes, a quarter of what rods one by one cost."""
     from sheets.root import OSIERS; from . import strand
     X = np.asarray(X, float); n = len(X); g = np.random.default_rng([seed, n]); mid = (X[1:]+X[:-1])/2; x = np.empty(2*n-1); x[::2], x[1::2] = X, mid; O = np.asarray(out(x), float); up = np.array([0, 0, 1.]); j, z = 0, z0
@@ -508,7 +508,7 @@ def osiers(m, at, X, z0, z1, stock, out, pitch=.035, deep=.020, high=.047, col=1
         H = np.linspace(z0-high/2, z1+high/2, max(3, round((z1-z0)/.02)+1)); q = H[1:]/2+H[:-1]/2; w = np.diff(X).mean()
         for i, x0 in enumerate(X[:-1] if closed else X):          # cut off where an opening begins, to a finger's breadth
             for a, e in runs(np.ones(len(q), bool) if skip is None else [not (np.asarray(skip(np.array([x0-w*.5, x0+w*.5]), v)).all()) for v in q]):
-                k = np.linspace(H[a], H[e], max(2, math.ceil((H[e]-H[a])/.30)+1)); strand.wand(m, np.asarray(at(x0+.03*w*np.sin(k*4+i*9), k, 0*k-.006), float), r, stakes[0], 'bark', 3, np.clip(np.asarray(stakes[1])*g.uniform(.8, 1.1), 0, 1))
+                k = np.linspace(H[a], H[e], max(2, math.ceil((H[e]-H[a])/.42)+1)); strand.wand(m, np.asarray(at(x0+.03*w*np.sin(k*4+i*9), k, 0*k-.010), float), r, stakes[0], 'bark', 3, np.clip(np.asarray(stakes[1])*g.uniform(.8, 1.1), 0, 1))
 
 
 def rushes(m, at, yaw, w, l, stock, cords, step=.032, col=1., cord_col=.8, seed=0, tie=.135):
