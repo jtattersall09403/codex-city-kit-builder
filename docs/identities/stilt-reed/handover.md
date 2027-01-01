@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, The ceiling change in house.py only affects collision. The drawn surfaces are unchanged. Next review the pictures and rebuild the collision.
+In hand, New progress views show the whole stair clear and the workshop moulds. draft/seen.json retains the earlier findings and marks the repairs for a cold check. Next review the changed areas while the harbour, steps and lake drawings finish.
 
 ## For the lead
 
