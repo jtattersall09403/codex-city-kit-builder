@@ -115,7 +115,12 @@ def under_pots(space):
                 for n, (x, y) in enumerate(((0, 0), (r, 0), (-r, 0), (0, r), (0, -r))):
                     q = at[:2]+(x, y)-a[:, :2]; u = (q[:, 0]*g[:, 1]-q[:, 1]*g[:, 0])/d; v = (e[:, 0]*q[:, 1]-e[:, 1]*q[:, 0])/d; z = (a[:, 2]+u*e[:, 2]+v*g[:, 2])[(u >= 0) & (v >= 0) & (u+v <= 1)]-at[2]; z = z[z > .15]
                     if len(z): over[n] = min(over[n], float(z.min()))
-        f['high'] = round(max(.15, min(over)), 3) if max(over) < f['high'] else f['high']
+        if max(over) >= f['high']: continue
+        f['high'] = round(max(.15, min(over)), 3)
+        for n, (key, S, M) in enumerate(space.parts):                                   # and the wood lies lower, under the pot
+            if not any('\\effects\\' in s['sheet'] for s in S) or np.hypot(*(M[:2, 3]-at[:2])) > .3: continue
+            top = max(float(move(M, s['P'])[:, 2].max()) for s in S)-at[2]
+            if top > min(over)-.02: space.parts[n] = (key, S, np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, (min(over)-.02)/top, at[2]*(1-(min(over)-.02)/top)], [0, 0, 0, 1.]])@M)
 
 
 def mirrored(M): return np.linalg.det(M[:3, :3]) < 0
