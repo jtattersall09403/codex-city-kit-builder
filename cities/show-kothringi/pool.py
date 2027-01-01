@@ -68,12 +68,6 @@ def awning(corners, colour, seed=0):
     return X.awning(corners, colour, seed)
 
 
-def deck():
-    """The bridge between the two pillars, with all that hangs on it."""
-    m = T.deck(13.6, 1.9, .55, 3)
-    return m.add(X.street(13.6, 1.9, .55, 4)[0])
-
-
 def models():
     piece("ShopHouse", lambda: keepers(4.5, 2.6, SHOP, 51, (150, 3.6), 3.7), big=True)
     piece("GuestHouse", lambda: keepers(4.5, 2.6, GUEST, 52, (30, 3.6), 3.9), big=True)
@@ -92,7 +86,6 @@ def models():
     l0, l1 = (3.0, 0.), (3.0, 0.)
     piece("PillarStair", lambda: K.pillar(8.6, 1.55, (2.6, 0), True, 200, 1.05, 3)[0], big=True)
     piece("PillarPlain", lambda: K.pillar(8.6, 1.55, (2.6, 0), False, seed=5)[0])
-    piece("Deck", deck, big=True)
     piece("PillarTop", pillartop)
     piece("Stall", lambda: stall())
     piece("Forge", lambda: G.forge(3))
@@ -253,7 +246,12 @@ def build():
     mid, d = (ta+tb)/2, tb-ta
     yaw = math.atan2(d[1], d[0])
     n = max(1, round((np.hypot(*d[:2])-2.4)/8.6))
-    piece("StreetDeck", lambda: T.deck(float(np.hypot(*d[:2])-2.5), 2.0, .55, 3, hung=1.9), big=True)
+    span_ = float(np.hypot(*d[:2]))
+    def streetdeck():                                        # the street, with what hangs on it between the houses
+        q, lamp = X.street(span_-2.5, 2.0, .55, 4, 8, [(t-.5)*span_ for t in (.09, .36, .40, .64, .675, .93)])
+        S.lantern = lamp
+        return T.deck(span_-2.5, 2.0, .55, 3, hung=1.9).add(q)
+    piece("StreetDeck", streetdeck, big=True)
     S.put("StreetDeck", *(mid+[0, 0, .03]), yaw, "the hung street")
     for i, t in enumerate((.24, .52, .80)):                                     # houses hung under the street, each by its own cable from the deck's
         q, r = ta+(tb-ta)*t, (1.35, 1.55, 1.25)[i]

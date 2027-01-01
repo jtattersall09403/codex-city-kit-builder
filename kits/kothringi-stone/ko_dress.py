@@ -119,8 +119,8 @@ def awning(corners, colour="red", seed=0, sag=.20, valance=.20):
     return m
 
 
-def street(L, w, sag=.25, seed=0, n=7):
-    """What a street that hangs carries: cloths thrown over its rails, baskets, gourds and a lantern woven like a ball under its deck. For T.deck of the same measures. Gives (mesh, where the lantern burns)."""
+def street(L, w, sag=.25, seed=0, n=7, under=None):
+    """What a street that hangs carries: cloths thrown over its rails, baskets, gourds and a lantern woven like a ball under its deck. For T.deck of the same measures; under: where things hang, metres from its middle. Gives (mesh, where the lantern burns)."""
     from lite import basketry
     m, g = Mesh(), np.random.default_rng(seed+31)
     z = lambda x: -4*sag*(x/L+.5)*(.5-x/L)
@@ -130,10 +130,11 @@ def street(L, w, sag=.25, seed=0, n=7):
         c = ("hide", "red", "pale", "yellow", "blue")[int(g.integers(5))]
         q = g.uniform(.42, .8)
         cloth.over(m, (x-q/2, y, z(x-q/2)+.90), (x+q/2, y, z(x+q/2)+.90), h*.62, WOOL, DYE[c], seed=seed*7+i, r=.022, uneven=.4, folds=4., stripes=[(h*.34, h*.42, DYE[BAND[c]])] if i % 3 else None)
-    for i, x in enumerate(np.linspace(-L*.36, L*.36, n)+g.uniform(-.3, .3, n)):
+    X_ = np.linspace(-L*.36, L*.36, n)+g.uniform(-.3, .3, n) if under is None else np.asarray(under, float)
+    for i, x in enumerate(X_):
         y, l = g.uniform(-.3, .3)*w, g.uniform(.45, 1.1)
         top = np.array([x, y, z(x)-.10])
-        if i == n-2:
+        if i == len(X_)-2:
             lamp = top-[0, 0, l+.34]
             craft.rope(m, [top, lamp+[0, 0, .34]], .010, NEW, sides=4, tail=False)
             for k in range(9):                               # withies bent into a ball, each on its own way round
