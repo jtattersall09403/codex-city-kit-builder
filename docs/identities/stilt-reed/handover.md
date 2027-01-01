@@ -64,7 +64,19 @@ The names a round takes: `weir`, `skull`, `steps`, `harbour`, `gallery` for the 
 | Two harbours, the whole | near bank, water stair | the same. The hull house's door is not done | `harbour.py`, `shore.py` |
 | Post house A4, B2 | gaff heads, blanket | the same. If the blanket is still boardy, one layer with deeper pleats | `lodge.py` |
 
-The last layout findings: see the closing build below.
+## The closing build and its ten layout findings
+
+Built whole on 1 January, 18:43Z: 1,153 models, 115 far cuts, rooms and yards 0 faults, `solved.py check` clean, every model and every view inside `docs/cost.md`. Nothing was drawn from it. `layout.py` says:
+
+| Where | Spot | What is wrong | Cure to try |
+|---|---|---|---|
+| Rose house | (1.2, -0.4, 0) | `DRoseHouseTorso` leaves 0.4 m before the stair's foot, so the floor above is cut off (two findings) | move the torso half a metre off the stair's foot, in `dress.py` |
+| Weir house | (-7.2, -7.0, 2.0) | `Stair12` ends 0.2 m short of the deck, or its rail stands in the way | let its head touch the deck's edge at y = -6.6; a wider gap in the rail did not cure it |
+| Drowned steps | (-1.1, 217.6, 6.2) and (0.9, 217.6, 8.2) | `Y_StairHigh` joins no floor at foot or head, though the loft's rail now has a gap there | see whether the loft's and the look-out's decks are floor for the check at all (their solids) |
+| Two harbours | (189.6, 200.9, -2.4) and (191.9, 200.9, -2.4) | drowned floor behind the quay's arches that a swimmer sees and cannot enter | an opening 0.9 m wide in `BayW1`, or close the sight behind it |
+| Two harbours | (189.7, 197.4, 1.2) | a cask, `Y_BarrelQ`, leaves 0.3 m on the quay | move it |
+| Hull house | (1.8, 0.4, 2.6) | a part of `DHullHouseBagB` hangs 0.09 m from anything | tie it to its hook |
+| Stilt hall | (3.2, 0.2, -1.9) | `DStiltHallWetCoil` stands 0.09 m off | lower it onto its floor |
 
 ## What was learned this time
 

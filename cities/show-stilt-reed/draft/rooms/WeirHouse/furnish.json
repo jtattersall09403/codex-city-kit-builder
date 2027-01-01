@@ -66,7 +66,7 @@
   "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 52, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 53, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 1, tied, sewn or pegged where it is",
-  "ARGSrdHungHerb2": "dressing, part of the building: herb 5, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb0": "dressing, part of the building: herb 5, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 54, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 55, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseStore": "dressing, part of the building: what they sell, and what they keep 56, tied, sewn or pegged where it is",
@@ -89,7 +89,7 @@
    "lock": 2,
    "must": true,
    "pose": [
-    -2.615,
+    -2.618,
     -1.291,
     0.0,
     1.571
