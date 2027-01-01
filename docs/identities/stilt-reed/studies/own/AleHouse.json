@@ -1,213 +1,387 @@
 {
  "renders": [
   "AleHouse.jpg",
-  "AleHouse-room-snug.jpg"
+  "AleHouse-room-snug.jpg",
+  "AleHouse-left.jpg",
+  "AleHouse-right.jpg"
  ],
  "renders_sha": [
-  "a733b49a83a6b9646036c52068a1565ca1d14239f4268950e4ad31da27d3f76e",
-  "0411a3c85f9ca68ee630afd77f655e9676d4e1c44b8c955802e7d7cf7861a99d"
+  "c32b96a0cd6d3c2ccccffa1af03072226a295eb8a71cc588da51cb677454b736",
+  "7367f4084896ed87b6fe51d178ba8cb37b55edce28f274ead56795d7f02fcdeb",
+  "e59493d1621c55f7e512aa7d2404d5ec93ad9405abdc6bb986d04b82fbf62cb5",
+  "b98dc4e77bcb8afa3c3f554fa03da1bbd9540f7e75700d5c21e42ce5e73a245e"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 86,
-   "says": "Blind cords, folded cloth, broken plaster and the stocked counter give the study’s density. Floating lamps and patchy roof grain stand out against its carefully tied, pegged timberwork."
+   "score": 96,
+   "says": "Bound roof knees, layered slats, planked floor and patterned bar carry the same range of materials and working detail as the lake stall. Roof seams are slightly more uniform."
   },
   {
    "render": 2,
-   "score": 84,
-   "says": "The tapped casks, woven facing and wall charts convey a working room. The ceiling loses surface detail in broad bands and the beam ends and door lack the visible joints and fittings of the study."
+   "score": 96,
+   "says": "The braced door and ironwork, hanging pantry, lamp rivets and frayed rug match the dense working frontage. Plaster wear repeats in places."
+  },
+  {
+   "render": 3,
+   "score": 97,
+   "says": "Blind rolls with separate ties and weights, rings, irregular hem and pegged beam are as closely worked as the lake shades and gear. The serving and dining areas are fully in use."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "Chart marks and pins, lamp bands, corner bindings and bar weave sustain the detail of the lakeside fittings. Coils are stiffer and more evenly arranged than the study rope."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Weathered roof timbers meet cracked pink plaster over a blind.",
+   "shows": "Cross-grain rafters meet a dark wall plate above chipped plaster and a projecting window head.",
    "wrong": [],
-   "small": [
-    "Rafter ends are very square and bare."
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A2",
-   "shows": "Roof boards between converging ribs above the table light.",
-   "wrong": [
-    "The hanging loop has no visible line to the roof."
-   ],
-   "small": [
-    "Several boards show a blurred dark stripe."
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A3",
-   "shows": "Near lamp against rafters and upper wall.",
-   "wrong": [
-    "The loop hangs in midair without a hook or cord."
-   ],
    "small": []
   },
   {
    "render": 1,
+   "square": "A2",
+   "shows": "Roof boards break joints over the bound crossbeam with a chain suspended from below.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Two slopes meet over the knee brace, the iron lamp chain running down from a mounting plate.",
+   "wrong": [],
+   "small": [
+    "Some board ends read as thin black slashes."
+   ]
+  },
+  {
+   "render": 1,
    "square": "A4",
-   "shows": "Map corner under the roof with a narrow timber on the wall.",
-   "wrong": [
-    "The upright stops short of the roof without a joint or cap."
-   ],
+   "shows": "Short rafter tails finish on the dark plate above the upper pin of the chart.",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Dishes, jugs and bottles stand on a sideboard by a corded blind.",
+   "shows": "Jug and two bottles within reach on the cupboard, below the blind weights.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Benches face a trestle table below a pleated patterned curtain.",
+   "shows": "Bench pair tucked alongside a loaded trestle, hanging lamp and pleated window cloth above.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Counter stocked with bread and bottles by a small shelf and blind.",
+   "shows": "Shelf, line coils and four bottles behind the spread of loaves and bowls.",
    "wrong": [],
-   "small": []
+   "small": [
+    "The coils hang at very regular intervals."
+   ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "A curling chart is pinned over a pair of banded kegs.",
+   "shows": "Stained chart curls away above two hooped kegs with clear space beneath.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Low cabinet feet on the planks below red framed doors.",
+   "shows": "Low cupboard feet meet the deck, doors facing an open strip of floor.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Fringe at the end of a striped runner in the passage.",
+   "shows": "Ribbed runner with open loops at the end lies between bench and stool.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "A stool fits beside the woven bar facing below bowls.",
+   "shows": "Round stool beside diamond weave, clear of the bowls on the counter above.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Lit candles on saucers and food in front of raised casks.",
+   "shows": "Two candles bracket the serving goods, with room behind for taps and stands.",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Upper wall with roof beam and foreground lamp.",
-   "wrong": [
-    "The narrow wall timber fades to a bare end below the roof."
-   ],
+   "shows": "Marked crossbeam crossing short roof timbers above a cracked stretch of wall.",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Lantern base close to the eye with ceiling and second lantern beyond.",
+   "shows": "Rafters run behind a long timber into the corner beside the hanging cage.",
    "wrong": [],
-   "small": [
-    "Near lamp obscures the rafter above it."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Fan of roof supports above the doorway.",
-   "wrong": [
-    "Several roof boards carry wide black and fuzzy beige bands with none of the grain detail of adjacent boards."
-   ],
+   "shows": "Riveted lantern bands and thick timber knee against the staggered roof planks.",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Timber angled into the corner over a blind.",
-   "wrong": [],
-   "small": [
-    "Abrupt texture changes along the rafter."
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B1",
-   "shows": "Cracks and brick patches beside an upright.",
+   "shows": "Roof boards finish above a bound upright and one end of the blind lintel.",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
+   "square": "B1",
+   "shows": "Fine plaster fissures and rough brick openings along the empty stretch by the bar.",
+   "wrong": [],
+   "small": [
+    "Two small brick patches have much the same outline."
+   ]
+  },
+  {
+   "render": 2,
    "square": "B2",
-   "shows": "A rack of tapped kegs below the chart, counter, lamp and shelf.",
+   "shows": "Chart and kegs under it, stocked shelf and suspended produce above the blind farther back.",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Braced plank door between cloth and route board.",
-   "wrong": [
-    "No pull, latch or other visible way to operate the door."
-   ],
+   "shows": "Diagonal door brace, iron ring, wall hanging and clear threshold beyond the stool.",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Rolled reed blind and weighted pulls above the jugs.",
+   "shows": "Route board beside a partially rolled blind with two pulls clear of the jugs.",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Worn lower plaster and clear strip of plank floor.",
+   "shows": "Planks with varying knots and dark joints make an open passage along the wall.",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Table candle and stoppered bottles beyond the end of the bar.",
+   "shows": "Bottles and candle near the plate, beyond them the end frame of the woven counter.",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Coins and a candle beside a bottle with rug in the passage.",
+   "shows": "Small coins grouped beside a bottle on the banded tabletop with the rug beyond.",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Clay jugs paired with shallow dishes on the cupboard.",
+   "shows": "Two jugs and dishes leave the cupboard working surface free between them.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Window edges frame fine brown cracks on the plaster between openings.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Slats on several cords below the roll, exposed bricks and corner binding above.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Chain links meet the underside plate beside a lashed and pegged knee.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Curtain rings and shelf-top candle beside a string of small hanging ornaments.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Bare wall above a low tray with a bottle tucked to the back.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Two tall pots fit beneath the raised blind without obstructing the pulls.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Candle, bottles and plate sit between the trestle top straps with a bench each side.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Hem tassels at the sill, beside stocked shelves with a bread portion on the lower one.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Cupboard end fits below the projecting window trim.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Two red-framed doors with pulls and floor space before them beside the bench.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Braced legs standing on planks just beyond loose strands of the runner.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Clear aisle at the shelf foot between bench and bar.",
+   "wrong": [],
+   "small": [
+    "Low candle beneath timber would be safer on top with the other one."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Patterned cloth gathered on metal rings below a strip of broken plaster.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Bound brace crosses in front of the rail of coiled line.",
+   "wrong": [],
+   "small": [
+    "Nearly identical pointed loops with little variation in their hang."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Dark lamp uprights overlap worn hoops with small round fixings.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Upper chart pin, check border and branching cracks under the roof.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Uneven curtain fringe and chipped wall beside the woven shelf back.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Bottles at the far edge with bread and bowl accessible from the near side.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Hairline cracks and exposed brick between uprights behind the kegs and chart.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Chart with bearing lines, mottled lower border and a lifted corner.",
+   "wrong": [],
+   "small": [
+    "Edge rods finish at slightly different points at the turn."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Bench feet clear of the shelf and rug, with dark seams between boards.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Broad worn lip above diamond reeds, plates set in from the edge.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Serving bowl and plate with a candle to one side, taps behind the bar.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Hooped barrel on a rail frame against a cracked patch of wall beyond the bottle.",
    "wrong": [],
    "small": []
   }
  ],
- "enough": "From the doorway and opposite seating corner the two views cover the counter, seating, fittings, door and roof."
+ "enough": "The doorway and seating corner cover the roof, floor, entry, both long walls and hanging pantry. The close views resolve the window hardware, trestle, curtain, shelf, bar fittings, rope rail and chart."
 }

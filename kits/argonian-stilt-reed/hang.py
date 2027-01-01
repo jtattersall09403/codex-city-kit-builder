@@ -1273,7 +1273,7 @@ def gaffs(n=3, w=.7, l=2.0, seed=0):
     return m
 
 
-def tools(w=.9, seed=0, kinds=("mallet", "tongs", "saw", "adze", "awl")):
+def tools(w=.9, seed=0, kinds=("mallet", "tongs", "saw", "adze", "awl"), tied=False):
     """A lath on a wall with a craft's own tools hung on its pegs."""
     m = Mesh()
     craft.member(m, (-w/2, -.02, 0), (w/2, -.02, 0), .035, .09, WOOD, "board1", up=(0, 0, 1), col=.8)
@@ -1281,6 +1281,12 @@ def tools(w=.9, seed=0, kinds=("mallet", "tongs", "saw", "adze", "awl")):
         x = ((i+.5)/len(kinds)-.5)*w
         works.pole(m, (x, -.02, .0), (x, -.10, .02), .009, WOOD, sides=5)
         p = V(x, -.075, -.02)
+        if tied:
+            for dx in ((-.03,.03) if k=="tongs" else (0.,)):
+                grip = p+V(dx,0,-.043)
+                craft.rope(m,[grip-V(.012,0,0),V(x-.012,-.071,.013),V(x,-.072,.028),
+                              V(x+.012,-.073,.013),grip+V(.012,0,0)],.0055,REED,sides=5)
+                craft.turns(m,grip,Z,.036,.035,3,.0045,REED)
         if k == "mallet":
             works.pole(m, p, p-Z*.30, .013, WOOD, sides=6)
             craft.member(m, p-Z*.30-V(.07, 0, 0), p-Z*.30+V(.07, 0, 0), .075, .075, WOOD, "beam0", arris=.01, col=.9)

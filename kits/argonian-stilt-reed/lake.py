@@ -284,3 +284,17 @@ def panel(seed=84):
             for x in (-.47,-.21):
                 craft.turned(m,(x,s*.07,z),(0,s,0),[(0,.02),(.015,.018),(.020,.012)],IRON,"worn",8)
     return m
+
+
+def hatch_frame(hole):
+    """Wrapped trimmers to lean a load against, with tackle guides beneath."""
+    m = Mesh()
+    x,y,X,Y = hole
+    for i,(a,b) in enumerate([((x,y),(X,y)),((X,y),(X,Y)),((X,Y),(x,Y)),((x,Y),(x,y))]):
+        craft.member(m,(*a,-.14),(*b,-.14),.113,.35,WOOD,"beam0",seed=i)
+        for t in (.16,.84):
+            p = np.array(a)*(1-t)+np.array(b)*t
+            craft.member(m,(*p,-.19),(*p,-1.63),.085,.096,DARK,"beam1",seed=i)
+            craft.member(m,(*p,.045),(*p,-.34),.082,.14,WOOD,"beam1",seed=i)
+            weave.lash(m,(*p,-.46),Z,.069,n=5,rope=.013)
+    return m

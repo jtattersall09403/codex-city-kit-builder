@@ -84,7 +84,9 @@ def make(k):
         r.view("snug",(-3.09,-1.85,1.58),(1.05,.97,1.25),15)
     else:
         length,pos,yaw = 1.35,(-1.53,-.34,0),math.pi/2
-        r.shell("LakeTackle",lambda:finery.beamhoist(4.2,2.),(0,.64,2.86))
+        r.rec["water"] = -6.
+        r.shell("HatchFrame",lambda:lake.hatch_frame(h.hatch))
+        r.shell("LakeTackle",lambda:finery.beamhoist(4.2,2.,belay=(-1.93,0,-1.36)),(0,.64,2.86))
         r.held("safe","small chest","container",W("n",.88),"uncalled pledges",contents="valuables",lock=3,owner=owner)
         r.held("tools","rope coils on a rail","dressing",H("e",.8,1.56),"spare falls")
         r.held("box","crate","store",W("w",.85),"the next lift")
@@ -116,7 +118,7 @@ def dress_room(r):
     if i<5:
         d("Mat",lambda:lodge.rug(1.36,1.96,i),(-.09,-.88,.015))
         d("Chart",lambda:lodge.chart(1.18,seed=i),(-1.98,-.97,0),math.pi/2)
-        d("Tools",lambda:hang.tools(1.18,i),(-1.98,1.63,1.74),math.pi/2)
+        d("Tools",lambda:hang.tools(1.18,i,tied=True),(-1.98,1.63,1.74),math.pi/2)
         d("Curtain",lambda:finery.curtain(1.66,1.34,seed=i),(0,-2.51,4.78),math.pi)
         d("MatTop",lambda:lodge.canemat(1.12,1.93,i),(.12,.16,2.615))
         d("Shelf",lambda:hang.shelf(1.2,i,COAST),(-1.97,-1.21,4.28),math.pi/2)
@@ -127,6 +129,12 @@ def dress_room(r):
         d("Shelf",lambda:hang.shelf(1.68,25,COAST),(1.98,2.54,1.77))
         d("Curtain",lambda:finery.curtain(1.48,1.3,drawn=.72),(-3.43,0,2.25),math.pi/2)
     else:
-        d("Tools",lambda:hang.tools(1.38,28),(-1.97,.86,1.89),math.pi/2)
-        d("Hanks",lambda:lodge.hanks(1.32,seed=9),(1.97,-.99,1.87),-math.pi/2)
+        d("Tools",lambda:hang.tools(1.38,28,tied=True),(-1.97,.86,1.89),math.pi/2)
+        d("Fan",lambda:lake.fan(1.78),(0,1.94,2.11))
+        d("Panel",lambda:hang.hanging(1.14,1.38,"indigo",seed=28),(1.19,-1.95,2.04),math.pi)
+        d("Mat",lambda:lodge.rug(.85,1.92,seed=6),(-1.27,.67,.014))
+        d("Cords",lambda:lodge.hanks(1.14,n=4,seed=73,long=(.35,.82),sinkers=2),
+          (1.96,-.99,2.23),-math.pi/2)
+        d("Curtain",lambda:finery.curtain(1.91,1.26,drawn=.83,seed=17),(0,1.92,2.08))
+        d("Tally",lambda:hang.shelf(.88,31,COAST,things=("jar","stack")),(1.46,1.94,1.12))
         d("Chart",lambda:lodge.chart(.78,seed=14),(-1.31,-1.97,0),math.pi)

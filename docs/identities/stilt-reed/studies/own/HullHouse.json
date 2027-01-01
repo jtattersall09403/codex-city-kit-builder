@@ -6,31 +6,31 @@
   "HullHouse-right.jpg"
  ],
  "renders_sha": [
-  "00c1673ccadf0667d6a495888169a5a66fc3956d8e76a2439327bb6570b907e4",
-  "cf7a67373da94850ab58b0b28d63b17bb6072665d43171c4d1880c8dca1816db",
-  "13c01c8ebf2b79f98b6ace69afa9de0967d6144676a5b77f6c452281868ca1ae",
-  "ede904378b9875b36279297dbeb5ff19cd6e05e5e635c198f995b350aa07fbb2"
+  "f69f3eb2868d7802ce0ec728796a2926c5909041cde02196f6f375a1fdb46c3b",
+  "433db9a13852a168c8b790cfb22d82dbd3ed892c603373e5085c52cd3837aa81",
+  "04d14fd7b558b15a93194ba3c281799b1cf11f925705af613bb37dee1ad667e5",
+  "8bd35d1d921da39eae3646548ec25d8b94ba4a70be4871ca7302bae6ee1d45a0"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
-   "says": "As full from hearth up to the drying lines and back to the porthole. Knotted bags, stitched patches, chipped paint and pegged frames carry the detail. The pipe and brick show less age."
+   "says": "Full working interior from hearth to shelf rails with convincing suspended goods, timber and mended cloth. The flue and mortar lack some soot and pitting."
   },
   {
    "render": 2,
    "score": 95,
-   "says": "The timber joints, weave, iron hoops, lashings and loaded lines hold up from behind. Reverse faces of the curtains have less varied folds and wear than the study."
+   "says": "Woven sling and lashings carry the foreground well. The curtain backs and door wall show less wear than the study."
   },
   {
    "render": 3,
    "score": 96,
-   "says": "The jointed pipe, sewn bedclothes, loaded nets and hammock bindings hold their detail. The flue has less grime. The rope and meal need separating."
+   "says": "Brick courses and banded elbow, laundry hems and stitches all hold up. Pipe surface is smoother than the study."
   },
   {
    "render": 4,
-   "score": 95,
-   "says": "The line rack and chipped planks carry the detail across the ribs. The curtains have less variation in their folds. The food intersects the splicing line."
+   "score": 97,
+   "says": "Rope turns, pegged timbers, individual patch stitches and hammock edging are rich. Coils are very similar in size and wrap."
   }
  ],
  "squares": [
@@ -76,14 +76,14 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Pegged clothes on a sagging line above the covered berth, patched divider, port and loaded shelves",
+   "shows": "Shirts and pants hanging before a patched screen, covered bunk, narrow passage to porthole shelves",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Hanging berth, mended curtain on loops, shutter, rope and bunk",
+   "shows": "Hammock behind screen, pillow and bedding beside shutter and hanging coils",
    "wrong": [],
    "small": []
   },
@@ -99,25 +99,27 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "Kettle over split embers in stone surround with brick backing and flanged pipe",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C2",
-   "shows": "Irons, stacked sticks, scattered chips on cobbles, stool and fringed runner by the bed",
+   "shows": "Kettle on trivet above embers, stepped bricks around flue",
    "wrong": [],
    "small": [
-    "Cut ends of the sticks are nearly black."
+    "Mortar looks smooth and light by the fire."
    ]
   },
   {
    "render": 1,
-   "square": "C3",
-   "shows": "Iron strap over trestle planks and woven bedside runner",
+   "square": "C2",
+   "shows": "Split logs beside stone apron and stool, irons between hearth and bedpost",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Rope on iron-bound trestle top above a mat beside the chest",
+   "wrong": [],
+   "small": [
+    "Mat weave repeats regularly along the aisle."
+   ]
   },
   {
    "render": 1,
@@ -164,17 +166,17 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Woven hammock lashed to post beside looped curtain and chest, door beyond",
+   "shows": "Lashing on hammock post in front of curtain, coils and chest along clear route to door",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Braced door, washing, stool, kettle and folded sailcloth seen from behind",
+   "shows": "Hearth, stool and drying clothes beyond the folded curtain",
    "wrong": [],
    "small": [
-    "A few small triangular spots on the reverse of the patches."
+    "Patches peek through the reverse of the curtain in small angular flecks."
    ]
   },
   {
@@ -282,24 +284,22 @@
   {
    "render": 3,
    "square": "C2",
-   "shows": "Hearth tools beside stitched mattress and blanket",
+   "shows": "Bed edge with seam and draped blanket behind hearth tools and stone caps",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Rug fringe, stool and bottles beside cable",
+   "shows": "Ragged mat edge, seat and two bottles on table by the bed",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Table coil amid food and dish beside bunk",
-   "wrong": [
-    "The working line overlaps the meal on the table, clearest from the right."
-   ],
+   "shows": "Bowls and food beside folded materials on table in front of bunk",
+   "wrong": [],
    "small": []
   },
   {
@@ -363,17 +363,15 @@
   {
    "render": 4,
    "square": "C1",
-   "shows": "Bottles and iron strap beside fringed runner",
+   "shows": "Fringed runner and plank seams beside table with corked bottles",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Rope crossing meal at center of table beside dish",
-   "wrong": [
-    "The coil of splicing line passes through the food. Move the coil clear of the meal."
-   ],
+   "shows": "Rope coil by worn strap on tabletop with food further back and overlapping bedding beyond",
+   "wrong": [],
    "small": []
   },
   {
@@ -391,5 +389,5 @@
    "small": []
   }
  ],
- "enough": "The bow and stern views cover the door, storage, hammock and beds from both directions. Left zoom shows pipe joints, hearth, laundry and berth. Right zoom exposes the wall ropes, chest and meal beside the working line."
+ "enough": "Door and bow views cover both faces of the sleeping screens and the full floor and overhead fittings. Left and right enlargements show stove joints, laundry, rope pegs, bed edges, hammock and bow shelving."
 }

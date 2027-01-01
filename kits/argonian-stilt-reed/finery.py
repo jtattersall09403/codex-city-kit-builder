@@ -973,7 +973,7 @@ def catch(l=1.9, d=.50, h=.56, seed=0, n=34, W=WOOD):
     return m
 
 
-def beamhoist(l=2.6, drop=.9, seed=0, W=WOOD, straps=.8):
+def beamhoist(l=2.6, drop=.9, seed=0, W=WOOD, straps=.8, belay=None):
     """A squared beam in forged stirrups with a block, a chain and a hook under it: the beam along x at z = 0. Each stirrup is one bar bent round the beam, its feet turned out and bolted."""
     import fittings
     m = Mesh()
@@ -1000,8 +1000,7 @@ def beamhoist(l=2.6, drop=.9, seed=0, W=WOOD, straps=.8):
     P = V(.082, 0, -.31-drop)
     craft.turned(m, P-Z*.075, Z, [(0, .018), (.014, .032), (.046, .032), (.060, .016), (.085, .012)], IRON, "worn", 9, c)
     H = [P-Z*.07, P-Z*.11, *[P+V(.075*math.cos(a), 0, -.205+.080*math.sin(a)) for a in np.linspace(.42*math.pi, -1.12*math.pi, 13)]]
-    for i, (a, b) in enumerate(zip(H, H[1:])):
-        craft.rope(m, [a, b], .019-.008*max(0, i-9)/4, IRON, "bar", sides=8, tail=False, col=c*1.05)
+    craft.bent(m,H,.035,.038,IRON,"bar",up=(0,1,0),arris=.008,taper=.58,col=c,seed=seed)
     craft.turned(m, H[-1], H[-1]-H[-2]+V(-.01, 0, .02), [(0, .012), (.02, .009), (.045, .001)], IRON, "bar", 7, c*1.05)
     return m
 

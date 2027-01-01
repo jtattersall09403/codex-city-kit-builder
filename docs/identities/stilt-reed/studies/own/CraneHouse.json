@@ -1,0 +1,417 @@
+{
+ "renders": [
+  "CraneHouse.jpg",
+  "CraneHouse-room-gear.jpg",
+  "CraneHouse-left.jpg",
+  "CraneHouse-right.jpg"
+ ],
+ "renders_sha": [
+  "c5ecbeced40f41b5ef98732bb299eaadc5c4f091c3ee250101644bd00c476cc0",
+  "d6abdc2d3b1687608d2cda44c66ad64c95ce810a81c667d94e15352e6ed543a4",
+  "43886dddc4949827c893a74a40897503db764952126160839671a64f9f5d7d9d",
+  "77f10c82b9f30bfa918f08e14173244394c8a8be2a6ab5b084fad132550c38ee"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 84,
+   "says": "The strapped pulley, lashings, pulls and framed opening explain the work. Uniform pale timber and repeated bundles lack the varied surfaces, worn edges and layered fittings of the lake buildings."
+  },
+  {
+   "render": 2,
+   "score": 88,
+   "says": "The lantern cage, lifted edge of the chart and rusty door hardware are convincing. Broad interchangeable boards beside the door and above the crate lack the finish and evidence of use of the study."
+  },
+  {
+   "render": 3,
+   "score": 82,
+   "says": "Good blind cords and worn counter edges. Unclear tool supports, broken hook contour and plain trim fall short of the detailed joints and fittings on the lake deck."
+  },
+  {
+   "render": 4,
+   "score": 81,
+   "says": "The blind has fine pull weights, but stiff duplicate hanks, thinly dressed wall and segmented hook lack the supple coils, material variation and solid ironwork on the study crane."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Lamp cage edge and header across upright planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Lashed beam at a pegged left knee and dark rear header",
+   "wrong": [],
+   "small": [
+    "Diagonal grain seams cross the main beam."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Strapped overhead pulley and parallel chains in front of rear beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right knee against upright boards",
+   "wrong": [],
+   "small": [
+    "Lower peg seems to land in thin siding without a post."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Rolled goods over a counter against a corded slat blind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Ends of tools above a box, rear boards and window edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Weighted blind cords over the chest with room to lift its lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Four short rope bundles on pale pegs",
+   "wrong": [
+    "Two alternating copies have the same rigid turns and clipped tails."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Two pots on the counter corner and the stand behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Narrow clear run of deck beside the framed hatch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Hook over opening, coil resting back from the edge and nailheads on deck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Base strip and post joining wall and deck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Broad field of upright boards beneath dark header",
+   "wrong": [
+    "Unbroken rows of nearly identical boards flatten the wall beside the entrance."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Door lintel and edge of pinned chart",
+   "wrong": [],
+   "small": [
+    "A dark slit follows the door top."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Caged lantern on a short chain, tied crossbeam, rafters and hoist falls",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Pegged brace over tool rail and pale pointed tool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Knotted plank faces at shoulder height",
+   "wrong": [
+    "Same straight grooves, grain scale and clean faces run the height of this bare wall."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Braced door with ring, rusted hinge straps, curled map and clear threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Counter goods under blind, tools and short return chain",
+   "wrong": [
+    "The chain ends above open space over the hatch with no obvious way to pull it safely from the deck."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Bare wall above crate",
+   "wrong": [
+    "Repeated grain fills the space below the tool rail with no signs of storage or use."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Bound corner upright and floor borders",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Walkway from door to hatch with dark plank seams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Hook suspended inside the thick hatch curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Box against skirting clear of passage and bound corner post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Lantern bars, headrail and rolled slats tied at intervals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Mallet, tongs, rusty blade and pointed tools below rack",
+   "wrong": [
+    "Bare pegs project above handles that seem stuck to the rail without loops or sockets."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Window trim set across knotted planks",
+   "wrong": [],
+   "small": [
+    "Header has abrupt diagonal texture seams."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Links alternating edge and face over closely spaced slats",
+   "wrong": [],
+   "small": [
+    "Exposed links have angular shoulders."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Roll on stand in front of blind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Far end of roll and pot on counter below blade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Window jamb and bead on cord rising above sill",
+   "wrong": [],
+   "small": [
+    "Short sections of board appear to poke above the sill."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Return chain ends at sill level against blind pulls",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Two pots grouped beside the stand on a worn board",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Vertical counter face and end of crate",
+   "wrong": [],
+   "small": [
+    "Counter boards blend into the same boards on the wall."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Clear run of deck behind trimmed hatch corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Tapered iron hook below a bulbous collar",
+   "wrong": [
+    "Hook bend looks assembled from short cylinders with open wedges between them."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Left lintel end, blind ties and hanging chain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Right half of headrail with slats and chain",
+   "wrong": [],
+   "small": [
+    "Diagonal grain breaks recur on the header."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Pegged brace end and tied corner above first hank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Rope rail with several pegs and larger loop beyond",
+   "wrong": [
+    "Hanks show identical stiff creases and windings in alternating sizes."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Beaded blind cord and free chain end in front of sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Long fall past blind ring toward chest",
+   "wrong": [],
+   "small": [
+    "Strips of vertical grain stand proud behind sill."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Corner post lashed above chest and broad plank siding",
+   "wrong": [
+    "Unvaried wall extends from chest to brace with little distinction between post and cladding."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Tails beneath the hanging coils",
+   "wrong": [
+    "The thick tails end in square cuts at matching angles."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Rear skirting and clear boards behind hatch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Hook and chest corner at the edge of the opening",
+   "wrong": [
+    "Sharp open seams across the hook make it look broken under the collar."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Chest front and rope on deck with clear space between",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Close planking and post above base strip",
+   "wrong": [],
+   "small": [
+    "Grain softens visibly on the nearest post."
+   ]
+  }
+ ],
+ "enough": "The doorway shows the overhead tackle and deck around the hatch. The gear corner turns back toward the door, chart, lantern and counter. Both close views resolve the hand tools, blinds, hook, storage and rope rails."
+}

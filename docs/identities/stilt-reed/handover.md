@@ -2,7 +2,7 @@
 
 16 inherited passes stand. HullHouse is reopened for a collision in the close views. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, the changed HullHouse picture is in progress/views and scenes.py now covers the west rubble at Drowned Steps. Next draw current exterior evidence for the inherited scenes, cure the crane room and review the shops.
+In hand, CraneHouse scored 81 to 88. The new lakerooms.py adds bound tools, a trimmed well, woven panels and a window fan. AleHouse and HullHouse have passing inspections with comparisons pending. Next verify the crane and tied tool rails, rebuild before exporting the new passes.
 
 ## For the lead
 
