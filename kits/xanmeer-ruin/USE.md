@@ -52,3 +52,21 @@ A turtle as large as a house, the hands and bearers of The Open Hands, wraxu rel
 `pictures.tablet(subject, w, h, t=.18, wet=True)` stands on its lower centre, the carved face at y=0 looking towards negative y. Give it a name from `pictures.SUBJECTS`, `tree`, `serpent` or a list of (pigment name, stroke width, points). Points run from (0,0) at lower left to (100,100) at upper right. A zero width closes and fills an outline. Use the palette in `pictures.PIGMENT`. Use separate stones for very detailed scenes. The six examples take both finishes.
 
 Choose `wet=False` for the grey twin. Enable only one twin at the same origin. For a wall set `count` to the number of courses and place `course=i` at i*h/count for i from 0 to count less one. Use `invert=True` for the bottom half of a reflection and `mirror=True` for the other leaf of a gate. Leave a real gap for a submerged door by splitting the wall into panels on either side. `pictures.cut` lays the raised work directly into another mesh.
+
+## Moving stone and bronze
+
+Each call to `engines` makes a separate model. Use metres, right-handed rotations and the same transform on the solid. Rest is zero unless specified. Scripts, activation volumes and harm belong to the place.
+
+| Model | Pivot and end pose |
+|---|---|
+| wheel | Hub at zero on y. Turn +90 degrees for each rise and reverse to drain. Keep the bearing fixed, its positive y end in the wall. |
+| pulley | Centre on y. For each metre paid out turn by 1/r radians with the sign of travel. Fix a bearing behind it. |
+| load | Foot at zero. Raise to z=1.2 for a counterweight or z=4 for a large ram. Size the guides for the two or four eyes, leaving .15 around the sides. Keep the path clear before dropping. |
+| tackle, chain_run | Hang from the axle or the upper pin. Keep the top fixed and swap to a run shorter by exactly the rise. Allow .1 of overlap with the eye and leave at least .25 of straight chain. For a pull station translate a separate free run down .22 and return. |
+| lever | Transverse pin at zero, fit into socket at the same point. Push to −38 degrees about x or pull to +38. The socket stays put. Use the far-side handle to release a shortcut. |
+| marker | Centre of foot about z, four faces at successive +90 degree stops. Leave clearance for the diagonal. Test the whole set before opening the gate. |
+| leaf | Vertical hinge at zero. Place hinges at ±w. Open left leaf to +90 and right to −90 about z. Keep the arc clear. Use ports for a trapped or false front. |
+| plate | Top edge on x, runs along positive y. Tip to −88 degrees about x and return. For a split floor turn the opposite half by 180 around z before tipping. A plain one with subject=None can instead slide back by d. A falling block uses the same model with greater h, translated down to the floor. |
+| spikes | Bar on x. Place upright inside a recess and swing to +90 degrees towards negative y. Angle the bar for a rising row. The game supplies the hit volume. |
+
+`gauge` stands by its foot. Put the weight centres at the marks, (i+.5)*h/marks. `port` is a bronze socket for a game projectile marker. Leave the shot line clear. Use one tablet per figure for a procession or repeated stations, replacing some with blank slabs. Use the same stroke data scaled to adjoining corridor widths for branching trails.

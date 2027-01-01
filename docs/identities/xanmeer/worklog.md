@@ -171,3 +171,4 @@
 - The lighter blade took 29532 triangles out of the full build and the export passed. Kept one original generation for the reservoir, no Fal charge. The pierced front is legible from the landing and the two interior studies show how moving parts relate to fixed masonry.
 - A picture crosses a joint only in the source drawing. Clip each course independently and cut its raised edge with a bevel. All six samples, the serpent and all four tree courses passed the writer check.
 - Individual pivots keep trigger logic independent of the masonry. A replaceable chain length avoids stretching the links when a weight rises. Writer tested every default engine model including pulley, load, lever, marker, leaf and slab.
+- Hydraulics writer tests passed for eleven default models, including a ring segment, drain, catch bowl and tipping trough. State changes use individual transforms and the game supplies water and trigger effects.

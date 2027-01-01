@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Fourteen engine models in kits/xanmeer-ruin/engines.py pass the writer. Add the trough, water pieces, poses and scene. Camp and quarry handover repairs pending.
+**In hand** — Moving pieces, waterworks and pose instructions in engines.py, hydraulics.py and USE.md. Next the reservoir scene in cities/show-xanmeer/reservoir.py. Handover camp and quarry repairs pending.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
