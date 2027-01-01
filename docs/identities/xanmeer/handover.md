@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall piers in carved.py and paving in temple.py revised. Next deepen the vault faces, then redraw.
+**In hand** — WaterHall deeper vault courses in halls.py and temple.py. Build and redraw round five next, then fresh readers.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -6,10 +6,10 @@ from trimesh.ray.ray_pyembree import RayMeshIntersector
 from place import U, halls
 
 
-def check(steps, span, rise, gap):
+def check(steps, span, rise, gap, worn=.35, projection=.05):
     length = 3 * U
     roof = halls.vault(L=length, span=span, spring=0, rise=rise,
-                       steps=steps, gap=gap, worn=.35, lined=True, open_=True)
+                       steps=steps, gap=gap, worn=worn, projection=projection, lined=True, open_=True)
     triangles = np.concatenate([v[0] for v in roof.merged().values()])
     mesh = trimesh.Trimesh(triangles.reshape(-1, 3), np.arange(triangles.size // 3).reshape(-1, 3), process=False)
     cast = RayMeshIntersector(mesh)
@@ -24,5 +24,6 @@ def check(steps, span, rise, gap):
 
 
 if __name__ == '__main__':
+    check(10, 8*U, 4.5, 1.8, .65, .18)
     check(13, 8*U, 4.5, 1.8)
     check(4, 5*U, 2.4, 1.3)

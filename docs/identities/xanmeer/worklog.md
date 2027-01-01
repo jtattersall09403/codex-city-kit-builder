@@ -80,3 +80,4 @@
 - Kept 94 of 94, 93 and 95. All three flagged B3 and B1. The enlarged trunk has short cut branches, and the lower coils disappear behind bare stone. Two also flagged C4 paving. A3 shows thin repeated roof lips.
 - Replaced the separate wall grip and cut spurs with nine strands entering the roof, splitting at the foot and disappearing into floor joints. The fan at the lip emerges across the path. Geometry finite at 5616 triangles.
 - The lower coil now follows the shaft corners with its growing radius, and eases into the neck. Split the plinth, restore its low relief band and stain it near the floor. Both seeds build with 7488 finite triangles each. Laid smaller worn flags at the far landing.
+- The thin roof edges were largely buried behind the backing. Ten taller courses with 18 cm noses show their chipped faces. No gaps outside the well in 100000 test rays per vault across three configurations.
