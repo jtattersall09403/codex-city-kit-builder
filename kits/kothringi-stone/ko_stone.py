@@ -73,6 +73,7 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
     R = r+t/2
     seam = (a0 if not full else (holes[0]["a"]+180+7 if holes else 0)) if seam is None else seam
     lo, hi = seam*D*R, (seam+(a1-a0))*D*R
+    ruin = top is not None                                   # its head has come down: what lies along it is rubble, worn and slipped, and no longer a course
     top = top or (lambda a: np.full(np.shape(a), float(h)))
     A = np.arange(lo, hi+1e-6, .36)
     A = np.r_[A[A < hi-.1], hi]
@@ -147,9 +148,11 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
             for k in range(2 if t < .8 else 3):
                 n = 2 if t < .8 else 3
                 q = r+(k+.5)*t/n+(batter*(h-z)*.6)*k/n
-                C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), z-.22-g.uniform(0, .10)), (t/n*g.uniform(1., 1.25), L*g.uniform(.98, 1.08)*q/R, g.uniform(.30, .46)+up), c/R, top=.9))
+                if ruin and g.random() < .14:
+                    continue
+                C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), z-.22-g.uniform(0, .10)), (t/n*g.uniform(1., 1.25), L*g.uniform(.98, 1.08)*q/R, (g.uniform(.24, .40) if ruin else g.uniform(.30, .46))+up), c/R+(g.normal(0, .22) if ruin else 0), lean=tuple(g.normal(0, .035, 2)) if ruin else (0, 0), top=g.uniform(.70, .9) if ruin else .9))
             s += L
-        stones(m, C, STONE, tone(g, len(C), .70, .98)*(1-moss*.25*np.array([.5, .3, .9])), .05, .02, g, skip=(0,))
+        stones(m, C, STONE, tone(g, len(C), .62 if ruin else .70, .98)*(1-moss*.25*np.array([.5, .3, .9])), .095 if ruin else .05, .035 if ruin else .02, g, skip=(0,))
     if foot and side != "in":
         C, s = [], lo
         while s < hi-.2:

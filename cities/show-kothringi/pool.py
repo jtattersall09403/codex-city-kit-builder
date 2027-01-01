@@ -65,9 +65,13 @@ def keepers(r, h, holes, seed, chimney=None, rise=None):
 
 def awning(corners, colour, seed=0):
     """A dyed cloth of the Chime-Keepers over four corners."""
-    from sheets import cloth as c
-    from ko_paint import CLOTH_LOOK
-    return wares.cloth(corners, wares.dyes(CLOTH_LOOK, CLOTH), colour, sag=.22, hem="fringe", seed=seed)
+    return X.awning(corners, colour, seed)
+
+
+def deck():
+    """The bridge between the two pillars, with all that hangs on it."""
+    m = T.deck(13.6, 1.9, .55, 3)
+    return m.add(X.street(13.6, 1.9, .55, 4)[0])
 
 
 def models():
@@ -88,7 +92,7 @@ def models():
     l0, l1 = (3.0, 0.), (3.0, 0.)
     piece("PillarStair", lambda: K.pillar(8.6, 1.55, (2.6, 0), True, 200, 1.05, 3)[0], big=True)
     piece("PillarPlain", lambda: K.pillar(8.6, 1.55, (2.6, 0), False, seed=5)[0])
-    piece("Deck", lambda: T.deck(13.6, 1.9, .55, 3), big=True)
+    piece("Deck", deck, big=True)
     piece("PillarTop", pillartop)
     piece("Stall", lambda: stall())
     piece("Forge", lambda: G.forge(3))
@@ -582,8 +586,7 @@ def weaverdress():
     around(m, q, 3.24, 146)
     for i, (x, y, z, a) in enumerate(((-1.2, 1.1, 2.9, .4), (1.3, -.6, 2.9, 1.9))):
         X.hang(m, X.herbs(1.1, 5, i+11, .44, K.under(4.35, 2.52, 2.9, x, y)-z), (x, y, z), a)
-    q = Mesh().add(awning([(-.55, -.06, 1.05), (.55, -.06, 1.05), (.55, -.06, 2.05), (-.55, -.06, 2.05)], "red", 5))
-    craft.member(q, (-.65, -.05, 2.07), (.65, -.05, 2.07), .045, .045, TIMBER, "beam0", arris=.006)
+    q = Mesh().add(X.hanging_cloth(1.1, 1.0, "red", 5), (0, 0, 2.05))
     around(m, q, 3.24, 222)
     X.hung(m, T.cluster(4, .42, .11, 21), (.9, 1.5, 3.3), K.under(4.35, 2.52, 2.9, .9, 1.5))
     return m

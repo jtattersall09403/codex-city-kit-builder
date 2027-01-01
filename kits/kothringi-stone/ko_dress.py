@@ -94,6 +94,74 @@ def drape(w=1.3, h=1.9, colour="red", seed=0, folds=7, drawn=.72):
     return m
 
 
+def awning(corners, colour="red", seed=0, sag=.20, valance=.20):
+    """A dyed cloth of the Chime-Keepers over four corners (two at the wall, then two at the poles): it bellies between its cords, its seams show as bands of a second colour and its front edge hangs down and frays."""
+    m, g = Mesh(), np.random.default_rng(seed+5)
+    a, b, c, d = (np.asarray(p, float) for p in corners)
+    L = np.linalg.norm(b-a)
+    n = max(10, round(L*9))
+    U, V = np.linspace(0, 1, n+1), np.r_[0, .10, .103, .28, .5, .72, .86, .863, 1.]
+    P = np.array([[(a*(1-u)+b*u)*(1-v)+(d*(1-u)+c*u)*v-[0, 0, sag*(4*u*(1-u))**.8*(.25+.75*math.sin(math.pi*min(1., v*.86)))+.016*math.sin(u*L*9+v*3+seed)*v] for u in U] for v in V])
+    drop = np.array([.35, .7, 1.])[:, None]*valance*(1+.22*np.abs(np.sin(U*L*math.pi/.42)))[None]
+    o = np.cross(b-a, [0, 0, 1.])
+    o = o/max(np.linalg.norm(o), 1e-9)*(1 if np.cross(b-a, [0, 0, 1.]) @ (d-a) > 0 else -1)
+    F = P[-1][None]-drop[..., None]*[0, 0, 1.]+o*(.020*np.sin(U*L*15+seed)[None, :, None]*np.array([.4, .8, 1.])[:, None, None]+.012)
+    P = np.concatenate([P, F])
+    tint = np.array([DYE[BAND[colour]] if i in (1, 2) or i in (7, 8) else DYE[colour] for i in range(len(P))])[:, None]
+    k = P.shape[0]-4
+    cloth._paint(m, P[:k+1], WOOL, "wool", tint[:k+1], np.array([0, 0, 1.]), np.ones((k+1, n+1)))
+    cloth._paint(m, P[k:], WOOL, "wool", tint[k:], o, np.ones((4, n+1)))
+    cloth._fray(m, P[-1], -np.array([0, 0, 1.]), WOOL, np.array(DYE[colour])*.9, g, .06, out=o)
+    for p, q in ((a, b), (b, c), (d, a)):
+        craft.rope(m, [p, (p+q)/2-[0, 0, .03], q], .011, NEW, sides=4, tail=False)
+    for p in (a, b, c, d):
+        craft.bind(m, p, (0, 0, 1), .020, 3, NEW, .008)
+    return m
+
+
+def street(L, w, sag=.25, seed=0, n=7):
+    """What a street that hangs carries: cloths thrown over its rails, baskets, gourds and a lantern woven like a ball under its deck. For T.deck of the same measures. Gives (mesh, where the lantern burns)."""
+    from lite import basketry
+    m, g = Mesh(), np.random.default_rng(seed+31)
+    z = lambda x: -4*sag*(x/L+.5)*(.5-x/L)
+    S = np.linspace(-L*.42, L*.42, n)
+    for i, x in enumerate(S):                                # over the rail, toward the water on one side and the other
+        y, h = (w/2+.02)*(1 if i % 2 else -1), g.uniform(.55, .85)
+        c = ("hide", "red", "pale", "yellow", "blue")[int(g.integers(5))]
+        q = g.uniform(.42, .8)
+        cloth.over(m, (x-q/2, y, z(x-q/2)+.90), (x+q/2, y, z(x+q/2)+.90), h*.62, WOOL, DYE[c], seed=seed*7+i, r=.022, uneven=.4, folds=4., stripes=[(h*.34, h*.42, DYE[BAND[c]])] if i % 3 else None)
+    for i, x in enumerate(np.linspace(-L*.36, L*.36, n)+g.uniform(-.3, .3, n)):
+        y, l = g.uniform(-.3, .3)*w, g.uniform(.45, 1.1)
+        top = np.array([x, y, z(x)-.10])
+        if i == n-2:
+            lamp = top-[0, 0, l+.34]
+            craft.rope(m, [top, lamp+[0, 0, .34]], .010, NEW, sides=4, tail=False)
+            for k in range(9):                               # withies bent into a ball, each on its own way round
+                t = np.linspace(0, math.tau, 17)
+                u = g.normal(size=3)
+                u /= np.linalg.norm(u)
+                e = np.cross(u, [.3, 1., .2])
+                e /= np.linalg.norm(e)
+                f = np.cross(u, e)
+                craft.rope(m, [lamp+.33*(e*math.cos(q)+f*math.sin(q)) for q in t], .009, NEW, sides=4, tail=False, col=g.uniform(.7, 1.))
+            m.lathe(LAMP, tuple(lamp-[0, 0, .10]), [(.0, 0), (.055, .03), (.060, .11), (.035, .18), (.0, .20)], 8, 1.)
+        elif i % 3 == 1:
+            craft.rope(m, [top, top-[0, 0, l]], .009, NEW, sides=4, tail=False)
+            for k in range(3):                               # gourds on one cord
+                p = top-[0, 0, l+.10+.17*k]+[.07*math.cos(k*2.2), .07*math.sin(k*2.2), 0]
+                craft.rope(m, [top-[0, 0, l-.02], p+[0, 0, .15]], .006, NEW, sides=3, tail=False)
+                m.lathe(CLAY, tuple(p-[0, 0, .10]), [(.0, 0), (.07, .012), (.092, .06), (.074, .115), (.030, .15), (.020, .20), (.026, .24), (.0, .245)], 11, (.74, .52, .32))
+        else:
+            r = g.uniform(.17, .25)
+            b = top-[0, 0, l+r*1.4]
+            basketry.basket(m, b, NEW, r, r*1.35, "pannier" if i % 2 else "bowl", col=g.uniform(.8, 1.), ears=False, seed=seed+i)
+            for k in range(3):
+                t = k*math.tau/3+.4
+                craft.rope(m, [b+[r*.96*math.cos(t), r*.96*math.sin(t), r*1.33], top-[0, 0, l*.45]], .006, NEW, sides=3, tail=False)
+            craft.rope(m, [top-[0, 0, l*.45], top], .010, NEW, sides=4, tail=False)
+    return m, lamp
+
+
 def washing(a, b, sag=.25, n=5, seed=0, colours=("red", "blue", "yellow", "hide")):
     """Dyed cloths hung to dry over a cord from a to b, each thrown over it with two uneven sides."""
     m, g = Mesh(), np.random.default_rng(seed)
