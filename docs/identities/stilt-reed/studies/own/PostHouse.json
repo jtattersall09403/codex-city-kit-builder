@@ -1,0 +1,201 @@
+{
+ "renders": [
+  "PostHouse.jpg",
+  "PostHouse-room-bed.jpg"
+ ],
+ "renders_sha": [
+  "67a0fd64ee241bdbf69e6b9aaa42dc832e7b00b8607b771612132202f5cd4b6f",
+  "21f2369c1f84ef8f610d8dfc736b165192f353e9d468f694ec1593ec5838c00d"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "The lashed roof, woven bed, slatted blinds and traps stand up to the study. The tooth line and drying herbs add detail. Straw tufts and mat wear are less varied."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "The return has substantial door bracing, detailed netting, individually bound shafts and deep plank joints. Cloth fold edges and the even finish of the mat are a little behind."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Laced uprights, window lintel and rafters over the green coil",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Pulley lashed under thatch above tooth trophies and blind",
+   "wrong": [],
+   "small": [
+    "Straw ends have less variation in length than the study."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Fish, float net, shelf and drying plants below tied rafters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Barbed tips at a window head against reed courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Blind loops and pull weight beside the green line",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Post lashings fan out to the net and draped cover below the window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Bed spreader, hanging coil and two creels in the corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Shafts held by loops along a pegged rail beside the blind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Jar tucked behind chest below the timber sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Basket and stool beside the opening on the edge of the mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Green-lined opening and loose ends of the diamond mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Spear butts seated in timber along plank floor",
+   "wrong": [],
+   "small": [
+    "Shaft grain repeats across the row."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Net bag of floats in front of shelf, cork line behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Four bunches drying under a suspended stick beside spear tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Lashed roof angles and braced door head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Lantern before reed courses high by entrance",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Bed cords at the spreader and coiled rope on its peg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Blind pulls and stems over sill between rack and trap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Reed door and cord grip with clear space beside rack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Door jamb and wall ties over stored rolls",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Folded coarse cloth in diamond mesh with traps beyond",
+   "wrong": [],
+   "small": [
+    "Small angular dark patches at the tight folds of the cover."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Plank gaps and framed viewing slot against fringed mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Stool on patterned rug clear of door swing",
+   "wrong": [],
+   "small": [
+    "Dyed stripes look freshly made compared with the floor."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Bound rolled goods stacked against wall off the path",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Opposite angles from the entrance and bed cover all walls and floor, including the door, roof ties, bed, racks and both edges of the viewing slot."
+}

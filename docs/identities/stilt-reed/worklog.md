@@ -52,3 +52,4 @@ Decisions, each with its reason.
 - Drowned Steps hit the old 180 second startup timeout on software rendering. Allow 900 seconds for slow local scene initialization and resize. A timeout still fails the run.
 - Four main frames opened. The broad harbour view needs closer yard angles for both shores. Added wide.py --both to reuse one browser for all views of the same scene. Verified RoseHouse has three study views and two other cameras.
 - Opened both shores in close-up and the arcade from the water. Full-size reverse PostHouse frame verified at 2560 by 1440 after small startup. Begin independent reads as rooms become available, with two-harbours still first for cures.
+- PostHouse passed the independent grid check at 97 and 96 and the comparison at 97 / 96.9. Leave the minor reed stitching difference and blade wear because the reader found no visible placement fault. Exporting full snapshot.

@@ -1,10 +1,10 @@
 # Stilt-reed in progress
 
-Eight prior passes stand. Full inherited build complete in cities/show-stilt-reed/draft.
+Nine of 17 passed including PostHouse (97 / 96.9). Full inherited build complete in cities/show-stilt-reed/draft.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. Verified both corrected packs. Now drawing the nine views
 with wide.py for harbour, PostHouse, RoofHouse, RoseHouse, Vault,
-WeirHouse, HullHouse, skull and SkullRoom. Use wide.py --other for reverse room and yard views. First cure is two-harbours. PostHouse has both angles for a fresh reading.
-Harbour, PostHouse, WeirHouse and skull main pictures opened. Retry RoseHouse after a browser timeout. No new verdicts yet.
+WeirHouse, HullHouse, skull and SkullRoom. Use wide.py --other for reverse room and yard views. First cure is two-harbours. PostHouse reviewed. Next review the five harbour views.
+Harbour, PostHouse, WeirHouse and skull main pictures opened. Retry RoseHouse after a browser timeout. WeirHouse reading in progress.
 
 The opening and house import tests below now pass. The 1.7 m hearth test measures
 15,482 triangles before the scene divides it into parts and tints up to 1.315 in
@@ -40,7 +40,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Burnt room | BurntRoom | **96 / 95.9, passed** | hung fish and herbs |
 | Drowned steps | steps | **95 / 97.7, passed** | a door under water into the villa; the loft's rail |
 | Two harbours | harbour | 92 / 96.1 | quay stair, crane, casks, awnings, bank, nets, columns, hull strakes |
-| Post house, inside | PostHouse | 94 / 93.9 | thatch, stitched walls, forged heads, hammock blanket |
+| Post house, inside | PostHouse | **97 / 96.9, passed** | none |
 | Vault | Vault | 93 / 92.7 | boards, broken bricks, damp, bench |
 | Rose house | RoseHouse | 93 / 91.8 | bust, cushion, gilt frames, scales, webs, shells, stair, frieze; thatch |
 | Roof house | RoofHouse | 92 / 90.9 | thatch, brick stove, logs, model boat, chart |
