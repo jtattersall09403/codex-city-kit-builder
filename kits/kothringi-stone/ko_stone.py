@@ -84,6 +84,7 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
         Z[-1] = Z[0]
     region = Polygon(np.concatenate([[(hi, 0), (hi, Z[-1])], np.column_stack((A, Z))[::-1][1:], [(lo, 0)]])[::1]).buffer(0)
     O = []
+    if ruin: holes = [q for q in holes if q.get("z", 0.) < .3 or min(np.asarray(top(np.array([q["a"]+e for e in (-9., -4., 0., 4., 9.)])), float)) > q["z"]+q["h"]+.30]          # a window goes with the wall it was in
     for q in holes:
         s = seam*D*R+((q["a"]-seam) % 360)*D*R
         o = arch(s, q.get("z", 0.), q["w"], q["h"], q.get("seg", 8), q.get("square", False))
@@ -710,7 +711,7 @@ def steps(n, wide, rise=.18, going=.36, seed=0, curve=0., cheeks=True, moss=.3, 
             yaw = math.asin(np.clip(x/curve, -1, 1)) if curve else 0.
             C.append(cuboid((x, i*going+going*.62+dy, z0+i*rise-.10), (b-a-.012, going*1.30, rise+.10), yaw))
         dy = curve-math.sqrt(max(curve**2-wide*wide/12, 0)) if curve else 0.
-        m.solid((0, i*going+going/2+dy, z0+(i+1)*rise-.3), (wide, going*1.05, .6))
+        m.solid((0, i*going+going/2+dy, z0+((i+1)*rise-.5)/2), (wide, going*1.05, (i+1)*rise+.5))          # filled to its foot, so that no hollow is left behind it
     stones(m, C, STONE, tone(g, len(C), .74, .98)*(1-moss*.3*np.array([.5, .3, .9])), .03, .010, g, skip=(0,))
     if cheeks:
         K = []

@@ -67,8 +67,8 @@
     1.047
    ],
    "arrival": [
-    1.391,
-    -2.025,
+    1.131,
+    -1.875,
     0.0,
     1.047
    ],
@@ -633,77 +633,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/3-HerbBunch2",
-   "mesh": "ARGKoHerbBunch2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.705,
-    1.886,
-    2.92
-   ],
-   "yaw": 1.8298,
-   "scale": 1.0,
-   "section": "show-kothringi/RelicSmith"
-  },
-  {
-   "id": "show-kothringi/RelicSmith/4-HerbBunch1",
-   "mesh": "ARGKoHerbBunch1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.559,
-    2.037,
-    2.92
-   ],
-   "yaw": 3.7623,
-   "scale": 1.0,
-   "section": "show-kothringi/RelicSmith"
-  },
-  {
-   "id": "show-kothringi/RelicSmith/5-HerbBunch2",
-   "mesh": "ARGKoHerbBunch2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.394,
-    2.206,
-    2.92
-   ],
-   "yaw": 2.823,
-   "scale": 1.0,
-   "section": "show-kothringi/RelicSmith"
-  },
-  {
-   "id": "show-kothringi/RelicSmith/6-HerbBunch0",
-   "mesh": "ARGKoHerbBunch0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.239,
-    2.366,
-    2.92
-   ],
-   "yaw": 1.1689,
-   "scale": 1.0,
-   "section": "show-kothringi/RelicSmith"
-  },
-  {
-   "id": "show-kothringi/RelicSmith/7-HerbBunch2",
-   "mesh": "ARGKoHerbBunch2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.112,
-    2.496,
-    2.92
-   ],
-   "yaw": 3.3506,
-   "scale": 1.0,
-   "section": "show-kothringi/RelicSmith"
-  },
-  {
-   "id": "show-kothringi/RelicSmith/8-DoorFlap",
+   "id": "show-kothringi/RelicSmith/3-DoorFlap",
    "mesh": "ARGKoDoorFlap",
    "type": "DOOR",
    "slot": "show-kothringi/pool/shop/in",
@@ -717,7 +647,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/9-Counter",
+   "id": "show-kothringi/RelicSmith/4-Counter",
    "mesh": "ARGKoCounter",
    "type": "STAT",
    "slot": null,
@@ -731,7 +661,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/10-RackS",
+   "id": "show-kothringi/RelicSmith/5-RackS",
    "mesh": "ARGKoRackS",
    "type": "STAT",
    "slot": null,
@@ -745,7 +675,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/11-CurShelf",
+   "id": "show-kothringi/RelicSmith/6-CurShelf",
    "mesh": "ARGKoCurShelf",
    "type": "STAT",
    "slot": null,
@@ -759,7 +689,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/12-WorkBench",
+   "id": "show-kothringi/RelicSmith/7-WorkBench",
    "mesh": "ARGKoWorkBench",
    "type": "STAT",
    "slot": null,
@@ -773,7 +703,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/13-Screen",
+   "id": "show-kothringi/RelicSmith/8-Screen",
    "mesh": "ARGKoScreen",
    "type": "STAT",
    "slot": null,
@@ -787,7 +717,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/14-HatchRim",
+   "id": "show-kothringi/RelicSmith/9-HatchRim",
    "mesh": "ARGKoHatchRim",
    "type": "STAT",
    "slot": null,
@@ -796,12 +726,12 @@
     -2.55,
     0.0
    ],
-   "yaw": 0.5,
+   "yaw": 3.6416,
    "scale": 1.0,
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/15-LampR",
+   "id": "show-kothringi/RelicSmith/10-LampR",
    "mesh": "ARGKoLampR",
    "type": "STAT",
    "slot": null,
@@ -815,7 +745,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/16-LampR",
+   "id": "show-kothringi/RelicSmith/11-LampR",
    "mesh": "ARGKoLampR",
    "type": "STAT",
    "slot": null,
@@ -829,7 +759,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/17-LampR",
+   "id": "show-kothringi/RelicSmith/12-LampR",
    "mesh": "ARGKoLampR",
    "type": "STAT",
    "slot": null,
@@ -839,6 +769,76 @@
     3.0
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/RelicSmith"
+  },
+  {
+   "id": "show-kothringi/RelicSmith/13-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.705,
+    1.886,
+    2.92
+   ],
+   "yaw": 1.8298,
+   "scale": 1.0,
+   "section": "show-kothringi/RelicSmith"
+  },
+  {
+   "id": "show-kothringi/RelicSmith/14-HerbBunch1",
+   "mesh": "ARGKoHerbBunch1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.559,
+    2.037,
+    2.92
+   ],
+   "yaw": 3.7623,
+   "scale": 1.0,
+   "section": "show-kothringi/RelicSmith"
+  },
+  {
+   "id": "show-kothringi/RelicSmith/15-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.394,
+    2.206,
+    2.92
+   ],
+   "yaw": 2.823,
+   "scale": 1.0,
+   "section": "show-kothringi/RelicSmith"
+  },
+  {
+   "id": "show-kothringi/RelicSmith/16-HerbBunch0",
+   "mesh": "ARGKoHerbBunch0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.239,
+    2.366,
+    2.92
+   ],
+   "yaw": 1.1689,
+   "scale": 1.0,
+   "section": "show-kothringi/RelicSmith"
+  },
+  {
+   "id": "show-kothringi/RelicSmith/17-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.112,
+    2.496,
+    2.92
+   ],
+   "yaw": 3.3506,
    "scale": 1.0,
    "section": "show-kothringi/RelicSmith"
   }

@@ -4,6 +4,7 @@ R="$(git rev-parse --show-toplevel)"; cd "$R"; B=$R/work/scratch/bw; C=cities/sh
 git -C $B checkout -q -f --detach $(git rev-parse HEAD); mkdir -p $C/draft/Data; for d in maps Data; do [ -L $B/$C/draft/$d ] || { rm -rf $B/$C/draft/$d; ln -s $R/$C/draft/$d $B/$C/draft/$d; }; done; [ -L $B/work ] || ln -s $R/work $B/work
 cd $B; export NIFLY=$R/work/scratch/nifly; L=$R/work/scratch/go6.log; date +%H:%M:%S > $L
 python3 -W ignore $C/build.py > $R/work/scratch/b.log 2>&1; tail -1 $R/work/scratch/b.log >> $L; grep -q " models," $R/work/scratch/b.log || { tail -12 $R/work/scratch/b.log >> $L; echo finished badly >> $L; exit 1; }
+python3 -W ignore $C/rec.py > $R/work/scratch/rec.log 2>&1; grep -c ' 0 faults' $R/work/scratch/rec.log >> $L; grep -E ' [1-9][0-9]* faults|Error' $R/work/scratch/rec.log >> $L          # the rooms' own records: what stands in them, their lamps and goods
 python3 $C/build.py --sheets | tail -1 | cut -c1-100 >> $L; date +%H:%M:%S >> $L
 python3 tools/explore.py show-kothringi --all --out $R/work/explore/show-kothringi 2>&1 | cut -c1-300 >> $L; date +%H:%M:%S >> $L
 tar -C $C/draft --exclude=./maps --exclude=./Data -cf - . | tar -C $R/$C/draft -xf -; cp $C/scenes.json $R/$C/

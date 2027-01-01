@@ -20,7 +20,7 @@
   "at": [
    13879.7,
    71.9,
-   53.1
+   54.7
   ],
   "width": 0.035,
   "high": 0.085,
@@ -32,9 +32,9 @@
   "kind": "candle",
   "fixture": "built in",
   "at": [
-   13899.4,
-   71.3,
-   54.2
+   13879.0,
+   67.9,
+   62.2
   ],
   "width": 0.035,
   "high": 0.085,
@@ -47,9 +47,9 @@
   "kind": "candle",
   "fixture": "built in",
   "at": [
-   13883.2,
-   69.2,
-   54.1
+   13903.1,
+   77.3,
+   58.7
   ],
   "width": 0.035,
   "high": 0.085,
@@ -64,7 +64,7 @@
   "at": [
    14095.1,
    72.2,
-   55.8
+   57.8
   ],
   "width": 0.035,
   "high": 0.085,
@@ -77,9 +77,9 @@
   "kind": "candle",
   "fixture": "built in",
   "at": [
-   14110.7,
-   75.2,
-   52.9
+   14092.3,
+   77.3,
+   60.1
   ],
   "width": 0.035,
   "high": 0.085,
@@ -92,9 +92,9 @@
   "kind": "candle",
   "fixture": "built in",
   "at": [
-   14114.7,
-   71.7,
-   54.7
+   14099.1,
+   77.9,
+   55.1
   ],
   "width": 0.035,
   "high": 0.085,
@@ -109,7 +109,7 @@
   "at": [
    13908.0,
    31.9,
-   58.2
+   60.8
   ],
   "width": 0.035,
   "high": 0.085,
@@ -122,9 +122,9 @@
   "kind": "candle",
   "fixture": "built in",
   "at": [
-   13907.8,
-   38.2,
-   55.8
+   13922.9,
+   41.7,
+   58.9
   ],
   "width": 0.035,
   "high": 0.085,
@@ -137,9 +137,9 @@
   "kind": "candle",
   "fixture": "built in",
   "at": [
-   13925.2,
-   40.7,
-   58.4
+   13928.2,
+   42.4,
+   61.9
   ],
   "width": 0.035,
   "high": 0.085,
@@ -154,7 +154,7 @@
   "at": [
    14130.5,
    34.9,
-   54.2
+   55.9
   ],
   "width": 0.035,
   "high": 0.085,
@@ -167,9 +167,9 @@
   "kind": "candle",
   "fixture": "built in",
   "at": [
-   14119.7,
-   24.2,
-   53.3
+   14119.6,
+   25.2,
+   54.4
   ],
   "width": 0.035,
   "high": 0.085,
@@ -182,9 +182,9 @@
   "kind": "candle",
   "fixture": "built in",
   "at": [
-   14130.8,
-   28.4,
-   57.2
+   14126.4,
+   20.5,
+   57.0
   ],
   "width": 0.035,
   "high": 0.085,
@@ -196,9 +196,9 @@
   "id": "show-kothringi/pool/hung0",
   "kind": "candle",
   "at": [
-   -346.6,
-   14265.7,
-   190.0
+   -464.8,
+   14269.7,
+   197.9
   ],
   "fixture": "ARGKoHung0",
   "what": "a lamp in a hung house's window",
@@ -208,24 +208,11 @@
   "id": "show-kothringi/pool/hung1",
   "kind": "candle",
   "at": [
-   42.8,
-   14252.5,
-   153.0
+   494.8,
+   14237.1,
+   171.3
   ],
   "fixture": "ARGKoHung1",
-  "what": "a lamp in a hung house's window",
-  "light": false,
-  "why": "a greater fire within 8.4 metres lights the spot"
- },
- {
-  "id": "show-kothringi/pool/hung2",
-  "kind": "candle",
-  "at": [
-   432.2,
-   14239.3,
-   206.7
-  ],
-  "fixture": "ARGKoHung2",
   "what": "a lamp in a hung house's window",
   "light": true
  },

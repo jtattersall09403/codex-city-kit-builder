@@ -266,7 +266,7 @@ def caverndress():
         for j in range(int(g2.integers(1, 5))):
             x, y, L0, r0 = q*math.cos(a)+g2.normal(0, .35), q*math.sin(a)+g2.normal(0, .35), g2.uniform(.4, 1.9), g2.uniform(.09, .24)
             A_, T_ = np.linspace(0, math.tau, 10), np.linspace(0, 1, 7)
-            P = np.array([[(x+r0*(1-t)**.75*(1+.16*math.sin(t*17+i))*math.cos(b)+.03*math.sin(t*5+j), y+r0*(1-t)**.75*(1+.16*math.sin(t*17+i))*math.sin(b), z+.5-(L0+.5)*t) for b in A_] for t in T_])
+            P = np.array([[(x+r0*(1-t)**.75*(1+.16*math.sin(t*17+i))*math.cos(b)+.03*math.sin(t*5+j), y+r0*(1-t)**.75*(1+.16*math.sin(t*17+i))*math.sin(b), z+1.4-(L0+1.4)*t) for b in A_] for t in T_])
             m.grid(ROCK, P, np.stack(np.broadcast_arrays((A_*r0/4)[None], (T_*L0/4)[:, None]), -1), np.linspace(.42, .66, 7)[:, None]*(1+.25*np.sin(A_*3+i))[None]*np.ones((7, 10)))
             m.grid(ROCK, P, np.stack(np.broadcast_arrays((A_*r0/4)[None], (T_*L0/4)[:, None]), -1), np.linspace(.42, .66, 7)[:, None]*(1+.25*np.sin(A_*3+i))[None]*np.ones((7, 10)), back=True)
     L.hanging(m, [(5.2*math.cos(a+.3), 5.2*math.sin(a+.3), 8.6) for a in A[::2]], (.8, 2.2), .04, 9, 3)
@@ -395,7 +395,7 @@ def gallery(S):
         w.lathe(CLAY, (*q, float(p[2])+.925), [(.0, .032), (.092, .036)], 10, .22)
     for i, s in enumerate((3.2, 9.0, 14.5, 19.5, 24.0, 30.0, 34.5, 38.0)):
         p, y = PATH.frame(s)
-        L.hanging(w, [p+[0, 0, WALL+W/2-.05], p+[.4*math.cos(y), .4*math.sin(y), WALL+W/2-.12]], (.25, .7), .026, i, 5)
+        L.hanging(w, [p+[0, 0, WALL+W/2+.14], p+[.4*math.cos(y), .4*math.sin(y), WALL+W/2+.10]], (.45, .9), .026, i, 5)
     for i, s in enumerate(stubs()):
         p, y = PATH.frame(s)
         n = np.array([math.sin(y), -math.cos(y)])

@@ -9,7 +9,7 @@
   {"id": "s6", "piece": "crate", "role": "store", "put": {"fills": "s6"}, "why": "bread for the road", "pose": [4.6, -0.6, 0.0, 5.0615], "form": "ware:OpenCrate"},
   {"id": "s7", "piece": "tall jar", "role": "store", "put": {"fills": "s7"}, "why": "oil", "pose": [3.0, 1.7, 0.0, 1.5708], "form": "ware:OilJar"},
   {"id": "s8", "piece": "rope coil", "role": "store", "put": {"fills": "s8"}, "why": "to lash the load", "pose": [-3.5, 1.7, 0.0, 1.5708], "form": "ware:RopeCoil"},
-  {"id": "s9", "piece": "store barrel", "role": "container", "put": {"fills": "s9"}, "owner": "the dead family", "contents": "household", "lock": 0, "why": "ale", "pose": [6.23, -0.33, 0.0, 6.2832], "form": "ware:OakBarrelStore"},
+  {"id": "s9", "piece": "store barrel", "role": "container", "put": {"fills": "s9"}, "owner": "the dead family", "contents": "household", "lock": 0, "why": "ale", "pose": [6.442, -0.542, 0.0, 6.2832], "form": "ware:OakBarrelStore"},
   {"id": "s10", "piece": "wicker basket", "role": "store", "put": {"fills": "s10"}, "why": "a child's clothes", "pose": [-5.6, 1.3, 0.0, 1.5708], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
   {"id": "s11", "piece": "wicker basket", "role": "store", "put": {"fills": "s11"}, "why": "tools", "pose": [3.6, -1.4, 0.0, 1.5708], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
   {"id": "s12", "piece": "small chest", "role": "container", "put": {"fills": "s12"}, "owner": "the dead family", "contents": "household", "lock": 0, "why": "somebody's savings, left in the road", "pose": [-2.6, -1.0, 0.0, 1.5708], "form": "ware:OakChestSmallStore"},

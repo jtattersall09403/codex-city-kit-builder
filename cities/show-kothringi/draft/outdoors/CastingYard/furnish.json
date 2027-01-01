@@ -11,7 +11,7 @@
   {"id": "y7", "piece": "stool", "role": "seat", "put": {"fills": "y7"}, "why": "for whoever waits", "pose": [1.0, 2.6, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "y8", "piece": "store barrel", "role": "container", "put": {"fills": "y8"}, "owner": "the chime-founder", "contents": "stores", "lock": 0, "why": "water", "pose": [-0.4, 2.8, 0.0, 6.2832], "form": "ware:OakBarrelStore"},
   {"id": "y9", "piece": "handcart on its legs", "role": "store", "put": {"fills": "y9"}, "why": "to fetch ore from the mine", "pose": [6.6, -3.6, 0.0, 3.1416], "form": "ArgoniaOwn.esp:0F70C6"},
-  {"id": "y10", "piece": "wicker basket", "role": "store", "put": {"fills": "y10"}, "why": "slag to be picked over", "pose": [-3.6, 1.4, 0.0, 1.5708], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
+  {"id": "y10", "piece": "wicker basket", "role": "store", "put": {"fills": "y10"}, "why": "slag to be picked over", "pose": [-3.6, 1.55, 0.0, 1.5708], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
   {"id": "y11", "piece": "wide jar", "role": "store", "put": {"fills": "y11"}, "why": "wax", "pose": [-5.2, 1.4, 0.0, 1.5708], "form": "ware:StoreJar"},
   {"id": "y12", "piece": "grindstone", "role": "station", "put": {"fills": "y12"}, "user": "the chime-founder's sister", "why": "for the maces", "pose": [-0.6, -2.65, 0.0, 3.1416], "form": "Skyrim.esm:06E9C2"},
   {"id": "y13", "piece": "crate", "role": "store", "put": {"fills": "y13"}, "why": "tools", "pose": [6.2, 1.2, 0.0, 4.7124], "form": "ware:OpenCrate"},

@@ -87,7 +87,6 @@ def cliff():
         reveal(m, ROCK, o, lambda s, z: face(s, z, .16), deep, np.array(.62), foot=True, inner=.35)
         skin(m, ROCK, h, deep, 1.2, col=.4)
         m.hull([(x, y, z) for x in (x0-.2, x1+.2) for y in (-.3, 5.4) for z in (z0-.6, z0+.02)])
-        if (x0+x1)/2 > 5: m.hull([(x, y, z) for x in (x0, x1) for y in (1.0, 5.4) for z in (z0, z0+GAP)])          # the highest house is shut for good: nobody stands behind its front
         for a in (x0-.5, x1+.5):
             m.hull([(a+d, y, z) for d in (-.4, .4) for y in (-.6, 5.4) for z in (z0, z0+GAP)])
     for h, dp in ((mouth, 2.4),):
@@ -101,7 +100,7 @@ def cliff():
     f = lambda x, y: np.stack([x, y+face(x, topz(x))[..., 1]-.12*(y < .2), topz(x)-.03+.35*wave(np.stack([x, y, 0*x], -1), 3., 2)*np.clip(y/1.5, 0, 1)+.10*y], -1)
     skin(m, ROCK, box(-CL/2, 0, CL/2, 9), f, 1.6, tint=lambda P, s, z: np.outer(.55+.12*wave(P, 2., 1), (.62, .85, .36)), near=False)
     for a in np.arange(-CL/2, CL/2, 2.):
-        m.hull([(a+d, y, z) for d in (0, 2.) for y in (.8, 3.) for z in (8., 9.)])
+        m.hull([(a+d, y, z) for d in (0, 2.) for y in (.8, 3.) for z in ((9.9, 10.9) if 2. < a < 11. else (8., 9.))])          # clear of the heads of those who stand in the highest gap
         if not any(abs(a+1-q[0]) < q[2]/2+1.2 for q in LEDGES) and abs(a+1+13) > 1.6:
             m.hull([(a+d, y, z) for d in (0, 2.) for y in (-.6, 1.6) for z in (-.5, CH-1.5)])
         elif abs(a+1+13) > 1.6:
@@ -541,8 +540,8 @@ def mine(S):
     for i, (P, s, sd) in enumerate(((A, 2.9, 1), (A, 8.4, -1), (B2, 5.2, 1), (A, 19.4, -1), (A, 15.2, 1), (B2, 1.8, -1))):      # the ore's green has run down the rock about each lamp, where the wet comes out
         q, y = P.frame(s); n = np.array([-math.sin(y), math.cos(y)])*sd; d = np.array([math.cos(y), math.sin(y)])
         for j in range(7):
-            o = (-.55+.18*j); zz = 1.02+.30*math.sin(j*2.1+i); c = q[:2]+d*o+n*(1.20-.02*(j % 3))
-            stones(w, [cuboid((*c, zz-.07), (.17+.05*(j % 3), .22, .10+.05*(j % 2)), y, lean=(g_.uniform(-.03, .03), g_.uniform(-.03, .03)))], ROCK, np.array([.34, .78, .58])*g_.uniform(.75, 1.05), .025, .02, g_)
+            o = (-.55+.18*j); zz = 1.02+.30*math.sin(j*2.1+i); c = q[:2]+d*o+n*(1.38-.02*(j % 3))
+            stones(w, [cuboid((*c, zz-.07), (.17+.05*(j % 3), .56, .10+.05*(j % 2)), y, lean=(g_.uniform(-.03, .03), g_.uniform(-.03, .03)))], ROCK, np.array([.34, .78, .58])*g_.uniform(.75, 1.05), .025, .02, g_)
     for s, sd in ((1.5, 1), (4.0, -1), (7.6, 1), (14.2, -1)):                                 # webs between the props and their lintels
         q, y = A.frame(s); n = np.array([-math.sin(y), math.cos(y), 0])*sd
         DR.web(w, q+n*.86+[0, 0, 2.06], -n, (0, 0, -1), .55, int(s*7))

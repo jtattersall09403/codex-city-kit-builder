@@ -307,11 +307,12 @@ def hanks(a, b, n=6, seed=0, L=.62):
     return m
 
 
-def mossy(m, line, seed=0, n=40, wide=.05, size=.045, col=(.42, .56, .26)):
+def mossy(m, line, seed=0, n=40, wide=.05, size=.045, col=(.27, .35, .15)):
     """Moss that has grown along a joint, a kerb or a wall's foot: small close tufts, never a strip. line: points [x, y, z]."""
     g, L = np.random.default_rng(seed+5), np.asarray(line, float)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
     u0, v0, u1, v1 = CELL["mat"]
+    size, n = size*.55, round(n*2.2)
     for q in np.sort(g.beta(.8, .8, n))*s[-1]:
         p = np.array([np.interp(q, s, L[:, k]) for k in range(3)])+[g.normal(0, wide/2), g.normal(0, wide/2), .004]
         a, r = g.uniform(0, 6.3), size*g.uniform(.5, 1.5)

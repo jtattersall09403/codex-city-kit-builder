@@ -1,6 +1,6 @@
 {"room": "FounderHouse", "kind": "home", "whose": "the chime-founder", "about": "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
-  {"id": "h0", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "h0"}, "user": "the nephew", "why": "his nephew's", "pose": [-0.35, 4.05, 0.0, 1.5708], "form": "ware:ReedPallet"},
+  {"id": "h0", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "h0"}, "user": "the nephew", "why": "his nephew's", "pose": [-0.2, 4.05, 0.0, 0.0], "form": "ware:ReedPallet"},
   {"id": "h1", "piece": "small chest", "role": "container", "put": {"fills": "h1"}, "must": true, "owner": "the chime-founder", "contents": "household", "lock": 2, "why": "silver for the chimes, and his master's marks", "pose": [-2.15, 2.05, 0.0, 1.5708], "form": "ware:OakChestSmallStore"},
   {"id": "h2", "piece": "stool", "role": "seat", "put": {"fills": "h2"}, "user": "the chime-founder", "why": "at the bench", "pose": [-1.6, 3.4, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "h3", "piece": "stool", "role": "seat", "put": {"fills": "h3"}, "user": "the nephew", "why": "by the fire", "pose": [-0.15, 1.9, 0.0, 5.7596], "form": "King of the Murkmire.esp:08EAD4"},

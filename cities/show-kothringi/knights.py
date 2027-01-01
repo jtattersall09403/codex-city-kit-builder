@@ -226,7 +226,7 @@ def barracksdress():
         for q in (-.2, .2): craft.member(m, (x-s*.05, y+q, 1.72), (x-s*.17, y+q, 1.76), .032, .032, TIMBER, "beam0", arris=.006)
         DP.curtain(m, (x-s*.14, y-.27, 1.745), (x-s*.14, y+.05, 1.745), 1.0, WOOL, np.array(DYE[c])*.5, folds=9., deep=.05, seed=k, gather=.06, out=(-s, 0, 0))
     for s in (-1, 1):
-        for y, z in ((.28, 2.5), (3.95, 2.1), (9.0, 2.0), (15.3, 2.4)): X.web(m, (s*(W/2-.02), y, z), (0, 1 if y < 9 else -1, .1), (-s*.5, .2, -.9), .55, int(y*3)+s+1)
+        for y, z in ((.28, 2.5), (3.95, 2.1), (9.0, 2.0), (15.3, 2.4)): X.web(m, (s*(W/2+.05), y, z), (0, 1 if y < 9 else -1, .1), (-s*.5, .2, -.9), .55, int(y*3)+s+1)
     for y in (2.6, 7.8, 13.0):
         l, _ = T.lamp(int(y), .8)
         m.add(l, (0, y, 3.9))

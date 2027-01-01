@@ -361,7 +361,7 @@ def shop(S):
     for i, a in ((1, 160),):
         R.spot(f"rackf{i}", "top", 4.22*math.cos(a*D), 4.22*math.sin(a*D), .10, a*D+math.pi/2, (1.5, .26, 1.3), True)
         R.goods(f"arms{i}", f"rackf{i}", "for sale", "restored shields, stood on their rims" if i == 0 else "corroded blades still to be cleaned, and a wheel shield", "kothringi wheel shield|kothringi heavy shield|kothringi bone shield" if i == 0 else "corroded sword blade|kothringi wheel shield|corroded sword hilt|kothringi heavy shield|corroded sword blade", "full")
-    R.put("HatchRim", 2.3, -2.55, 0, .5, "the way down to the wet cellar")
+    R.put("HatchRim", 2.3, -2.55, 0, .5+math.pi, "the way down to the wet cellar")
     R.door("shop/hatch", 2.3, -2.55, 0, 150, .9, .9, "WetCellar", "down to the wet cellar", kind="trap", partner="pool/cellar/up")
     R.by_wall("bed", "sleeping pallet", "bed", 4.4, 196, "behind the screen, out of the customers' sight", user="the relic-smith", must=True) if False else R.stand("bed", "sleeping pallet", "bed", -3.15, -.75, 20, "behind the screen, out of the customers' sight", user="the relic-smith", must=True)
     R.by_wall("chest", "household chest", "container", 4.4, 128, "the takings and the best pieces", owner="the relic-smith", contents="stock", lock=4, must=True)
@@ -538,7 +538,7 @@ def shopdress():
     m = Mesh()
     lampwires(m, ((.3, -.6, 3.3), (-.2, 3.0, 3.35), (-3.1, -.5, 3.0)), lambda x, y: K.under(5.55, 2.52, 3.7, x, y))
     shutters(m, 4.5, SHOP)
-    around(m, X.pegs(1.3, 4, 3, .9), 4.42, 117, 1.95)
+    around(m, X.pegs(.62, 2, 3, .9), 4.45, 112, 1.95); around(m, X.pegs(.62, 2, 5, .9), 4.45, 121.5, 1.95)          # two short boards: a long one stands off a round wall
     around(m, X.drape(1.5, 1.75, "blue", 2, 7, .6), 4.44, 215, 2.05)
     X.hang(m, X.herbs(1.1, 5, 6, .36, K.under(5.55, 2.52, 3.7, -2.4, 2.2)-2.95), (-2.4, 2.2, 2.95), .8)
     for a, c, w in ((-12, "red", 1.1), (236, "yellow", 1.0)):

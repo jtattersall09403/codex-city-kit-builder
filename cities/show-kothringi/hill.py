@@ -335,7 +335,7 @@ def idol():
 def housedress():
     """What five hundred years have hung in the house: roots through the hole, herbs gone to straw, a child's chimes; and the day over the hole."""
     m = Mesh()
-    L.hanging(m, [(.35, 2.0, 5.0), (-.5, 2.2, 4.9), (.9, 1.6, 5.1), (.1, 2.9, 4.2)], (.7, 2.0), .024, 5, 7)
+    L.hanging(m, [(.35, 2.0, 5.3), (-.5, 2.2, 5.2), (.9, 1.6, 5.4), (.1, 2.9, 4.5)], (.9, 2.3), .024, 5, 7)
     f = lambda s, z: np.stack([s, 1.9+(z-1.2), 6.0-.25*(z-1.2)], -1)
     X.day(m, f, 3.4, 3.0, 0., 0.)
     X.litter(m, (.2, .6, .012), 3.6, 3.4, 110, 3); X.litter(m, (0, -2.2, .012), 2.0, 1.6, 40, 4)
