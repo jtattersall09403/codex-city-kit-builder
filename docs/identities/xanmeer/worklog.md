@@ -101,3 +101,4 @@
 - Full build wrote five near models and no far changes. Tested all nine throat shields at 450 sample points. Each intersects the carved neck and extends through to the outside.
 - All views scored 95–97 with no blocking defects. Minor fork and coil regularity noted.
 - Readers returned 94, 94, 93. Kept 94 and the lower tied mean. The study shows two narrow, nearly horizontal turns under a steep rise. Our relief also stands too far from the throat despite touching the neck.
+- The first throat projection missed an edge and failed the finite check. Replaced it with ray intersections on the actual triangles. Four windings build finite, with no more than 12 mm of throat relief before scale.

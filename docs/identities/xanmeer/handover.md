@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall 94. Change winding, pitch and taper across the bays and conform the shields to the neck in carved.py. Spread tapering rootlets in ruins.py.
+**In hand** — WaterHall four new coil variants and shallow neck relief in carved.py. Next the rootlets and landing.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

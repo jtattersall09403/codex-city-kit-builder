@@ -113,7 +113,7 @@ def hall():
     for g in (-1, 1):
         P.put(ruins.parapet_damp, (g*e, 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.46, w=.58, who='old', seed=2+g, gone=.12); P.put(halls.architrave, (g*(W2-.66), 1.95*U, FL+4.59), math.pi/2, L=round(7.1*U, 3), h=.66, seed=5+g)
         for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.parapet, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.44, w=.56, who='old', seed=3, gone=.12)
-        for i in range(4): P.put(carved.serpent_stack, (g*(W2-.66), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=4.60, w=.85, coils=4.2, seed=1+i % 2, rear=1.15, low=1.30)
+        for i in range(4): P.put(carved.serpent_stack, (g*(W2-.66), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=4.60, w=.85, coils=(4.16, 3.76, 4.38, 3.92)[i], seed=1+i, rear=1.15, low=1.30)
     for g in (-1, 1):
         for y_ in (2*U, 9*U):
             for x_ in (U+.25, e-.02): P.put(outside.newel, (g*x_, y_+(-.02 if y_ > 3*U else .02), FL), 0., w=.56, h=.84, seed=3+(x_ > 3), panel=('serpent', 'maze')[x_ > 3])      # posts where the kerb turns and where the stairs go down

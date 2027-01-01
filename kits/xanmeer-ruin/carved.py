@@ -221,23 +221,26 @@ def serpent_stack(h=4.6, w=.85, coils=4.2, seed=1, rear=1.15, low=1.30):
               None, .021, '', R=rng, rough=.033, tone=.82)
     t = np.linspace(0, 1, round(coils*34)+1)
     end = np.maximum(0., (t-.95)/.05)
-    a = -math.pi/2-math.tau*coils*(1-t-.025*(1-end**2))
-    z = .568+(lift-.568)*(.78*t+.22*t**6)
-    z += .029*np.sin(a+seed)*np.sin(math.pi*t)
-    radius = np.interp(t, [0,.05,.19,.42,.67,.89,1], [.016,.099,.176,.224,.235,.22,.181])
-    radius *= 1+.036*np.sin(31*t+seed)
+    hand = (-1)**seed
+    a = -math.pi/2-hand*math.tau*coils*(1-t-.025*(1-end**2))
+    # Two flat turns seated on the plinth, one steep rising turn, then
+    # a full neck. Each carver sets the turn and its cant differently.
+    z = .585+(lift-.585)*(.155*t+.845*t**2.65)
+    z += (.078*np.sin(a+seed)+.045*np.sin(a*1.33))*t*np.sin(math.pi*t)
+    radius = np.interp(t,[0,.12,.27,.46,.66,.84,1],[.015,.054,.083,.129,.193,.248,.177])
+    radius *= 1+.085*np.sin(18*t+seed)
     axis = w*.415/(np.cos(a)**6+np.sin(a)**6)**(1/6)
-    axis += radius*.79-.025*np.exp(-30*t)
+    axis += radius*.70-.025*np.exp(-30*t)+.039*np.sin(12*t+seed)*np.sin(math.pi*t)
     axis += end**2*(w*.62-axis)
     centre = np.stack([axis*np.cos(a), axis*np.sin(a), z], 1)
     tangent = np.gradient(centre, axis=0)
     tangent /= np.linalg.norm(tangent, axis=1, keepdims=True)
-    side = np.cross(tangent, [0.,0.,1.])
+    side = hand*np.cross(tangent, [0.,0.,1.])
     side /= np.linalg.norm(side, axis=1, keepdims=True)
     down = np.cross(tangent, side)
     b = np.linspace(0, math.tau, 15)
     arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(centre, axis=0), axis=1))]
-    stretch = np.clip((lift-.568)*.78/coils/(2*radius), .72, 1.)
+    stretch = np.clip((lift-.585)*(.155+2.24*t**1.65)/coils/(2*radius), .66, 1.)
     stretch += (1-stretch)*t**4
     surface = centre[:,None] + radius[:,None,None]*(
         side[:,None]*np.cos(b)[:,None]+(down*stretch[:,None])[:,None]*np.sin(b)[:,None])
@@ -246,6 +249,20 @@ def serpent_stack(h=4.6, w=.85, coils=4.2, seed=1, rear=1.15, low=1.30):
     m.grid('XanSnake', surface, uv, tint)
     # Recessed stone eyes and carved belly shields on the hood.
     head = rearing()
+    # Project the shields onto the actual throat triangles, keeping the
+    # flanks buried and the centre a shallow, rounded plate.
+    neck = np.concatenate([r[0] for r in head.merged().values()])
+    def skin(x,z):
+        p, q, r = neck.transpose(1,0,2)
+        u, v = q-p, r-p
+        det = u[:,0]*v[:,2]-v[:,0]*u[:,2]
+        dx, dz = x[...,None]-p[:,0], z[...,None]-p[:,2]
+        good = abs(det)>1e-10
+        a = (dx*v[:,2]-dz*v[:,0])/np.where(good,det,1.)
+        b = (dz*u[:,0]-dx*u[:,2])/np.where(good,det,1.)
+        front = np.where(good & (a>=0) & (b>=0) & (a+b<=1),
+                         p[:,1]+a*u[:,1]+b*v[:,1], np.inf)
+        return front.min(axis=-1)
     for g in (-1,1):
         for x, size, tone in ((.145, (.032,.066,.044),.38), (.161,(.028,.039,.030),1.1),
                               (.184,(.008,.009,.021),.24)):
@@ -255,10 +272,11 @@ def serpent_stack(h=4.6, w=.85, coils=4.2, seed=1, rear=1.15, low=1.30):
             head.grid(SLAB,xyz, np.stack([u,v],-1)*.04,tone)
     for j in range(9):
         z0 = .205+j*.061
-        y0 = np.interp(z0,[.205,.32,.46,.58,.70],[-.431,-.48,-.50,-.49,-.464])
         s, t = np.meshgrid(np.linspace(-1,1,10),np.linspace(0,1,5))
-        P = np.stack([s*.113, y0+.061*s*s-.016*np.sin(t*math.pi)+.013*np.cos(t*math.tau),
-                      z0+t*.059+.018*s**2], -1)
+        x = s*.107
+        z = z0+t*.061+.023*s**2
+        y = skin(x,z)+.014-(1-s**4)*.026*np.sin(t*math.pi)**.65
+        P = np.stack([x,y,z], -1)
         head.grid(SLAB,P,P[...,[0,2]]*.42,.97)
     m.add(head, tuple(centre[-1]+(0,.02,.02)), scale=rear)
     return _pier_ends(m, h, w, seed)
