@@ -100,6 +100,24 @@ class Space:
         return (np.concatenate(T).astype('f4'), np.concatenate(C)) if T else (np.zeros((0, 3, 3), 'f4'), np.zeros((0, 3)))
 
 
+def under_pots(space):
+    """A flame ends at what hangs over it, a pot above all: its height is brought down to the lowest thing over its middle that stands clear of the wood
+    and is as broad as a pot."""
+    F = [f for f in space.fires if f['kind'] not in ('candle', 'lantern', 'torch', 'smoke', 'brazier', 'coals') and f['high'] > .2]
+    for f in F:
+        at = np.array(f['at'], float); r = .1; over = [9.]*5
+        for key, S, M in space.parts:
+            for s in S:
+                if 'charred' in key or re.search(r'wood|char|\\effects\\', s['sheet']): continue       # the wood of the fire itself
+                P = move(M, s['P']); lo, hi = P.min(0), P.max(0)
+                if (lo[:2] > at[:2]+r).any() or (hi[:2] < at[:2]-r).any() or lo[2] > at[2]+f['high'] or hi[2] < at[2]+.15: continue
+                T = P[s['I']]; a, e, g = T[:, 0], T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]; d = e[:, 0]*g[:, 1]-e[:, 1]*g[:, 0]; ok = np.abs(d) > 1e-9; a, e, g, d = a[ok], e[ok], g[ok], d[ok]
+                for n, (x, y) in enumerate(((0, 0), (r, 0), (-r, 0), (0, r), (0, -r))):
+                    q = at[:2]+(x, y)-a[:, :2]; u = (q[:, 0]*g[:, 1]-q[:, 1]*g[:, 0])/d; v = (e[:, 0]*q[:, 1]-e[:, 1]*q[:, 0])/d; z = (a[:, 2]+u*e[:, 2]+v*g[:, 2])[(u >= 0) & (v >= 0) & (u+v <= 1)]-at[2]; z = z[z > .15]
+                    if len(z): over[n] = min(over[n], float(z.min()))
+        f['high'] = round(max(.15, min(over)), 3) if max(over) < f['high'] else f['high']
+
+
 def mirrored(M): return np.linalg.det(M[:3, :3]) < 0
 
 
@@ -130,7 +148,7 @@ def pack(space, mats):
                 loose.setdefault((mat(s), *c), []).append((P, s['UV'], N, s['C'], I))
     for (m, *_), L in loose.items():
         o = np.cumsum([0]+[len(q[0]) for q in L]); mesh(m, *(np.concatenate([q[j] for q in L]) for j in range(4)), np.concatenate([q[4]+a for q, a in zip(L, o)]))
-    out = dict(name=space.name, meshes=rows, triangles=tris, lights=space.lights, fires=space.fires, **space.extra)
+    under_pots(space); out = dict(name=space.name, meshes=rows, triangles=tris, lights=space.lights, fires=space.fires, **space.extra)
     if space.walls:
         W = np.concatenate(space.walls); a = np.linalg.norm(np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0]), axis=1); W = W[a > 1e-5]; P, I = np.unique(np.round(W.reshape(-1, 3), 3), axis=0, return_inverse=True); out['solid'] = dict(v=put(P.astype('<f4')), nv=len(P), i=put(I.ravel().astype('<u4')), ni=int(I.size))
     if out.get('land') and out['land'].get('foot'): out['land']['foot']['at'] = put(out['land']['foot']['at'])
