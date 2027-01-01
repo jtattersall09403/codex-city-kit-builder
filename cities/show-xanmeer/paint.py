@@ -1,6 +1,7 @@
 """python cities/show-xanmeer/paint.py [sheet ...]     Every sheet of the xanmeer kits into work/xanmeer/maps, four at once; one whose settings stand is left."""
 import hashlib
 import inspect
+import math
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -33,6 +34,33 @@ def mossed(q, much, seed, runs=.0):
     g = np.array([.118, .132, .060], 'f4')*np.clip(.85+.55*f+.25*soft, .35, 1.7)[..., None]; return (c*(1-.34*damp*np.array([.9, .8, 1.05], 'f4'))*(1-k)+g*k).astype('f4'), (h+.003*k[..., 0]).astype('f4'), s, m
 
 
+def coils():
+    """One unbroken wrap around the carved body. U follows the spine.
+    Larger overlapping plates run along the underside at V = 1/4."""
+    c, h, shine, metres = stone.slab()
+    v, u = np.indices(h.shape, dtype='f4')/h.shape[0]
+    u += .0018*field.noise(68, 2, 34, 1.2)
+    v += .0018*field.noise(69, 2, 34, 1.2)
+    # Offset alternate rows. Use integral repeat counts along both axes.
+    x = u*26
+    y = v*24
+    def lip(row):
+        across = (y+row*.5) % 1-.5
+        back = x-row
+        d = 1-np.hypot(across/.57, back/1.42)
+        return np.where(d > 0, np.clip(d*6, 0, 1)**.65*(.52+.34*back), -1.)
+    row = np.floor(x)
+    scales = np.maximum(0, np.where(lip(row-1)>=0, lip(row-1), lip(row)))
+    belly = np.cos((v-.25)*math.tau)
+    edge = field.ease(belly, .76, .87)
+    rib = (u*28+.45*belly)%1
+    plates = np.clip(np.minimum(rib*7, (1-rib)*11), 0, 1)**.62*(.71+.28*rib)
+    raised = scales*(1-edge)+plates*edge
+    wear = np.clip(.92+.22*field.noise(71, 2, 16, 1.5), .3, 1.)
+    c = bleach(c, 0., 1)*(.96-.59*wear*(1-raised))[..., None]
+    return mossed((c, h*1.42+.026*raised*wear, shine, metres), .32, 87)
+
+
 def own(name):
     """(colour, height, shine, metres[, alpha][, glow]) of one sheet."""
     if name == 'XanFlag': c, h, s, m = masonry.stone(look.STONE[name])[:4]; return c, h*1.45, s, m
@@ -40,7 +68,7 @@ def own(name):
     if name == 'XanSlab': c, h, s, m = stone.slab(); return mossed((bleach(c, 0., 1)*1.03, h, s, m), .24, 81, .46)
     if name == 'XanDry': c, h, s, m = stone.slab(); return bleach(c, 0., 1)*np.array([1.06, 1.02, .96], 'f4'), h, s, m      # the same slab under a roof, where a fire is kept: no moss
     if name == 'XanCarve': c, h, s, m = stone.hide(scale=(.1333, .1111), block=(1., .6667), worn=.6); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .46, 85, .35)
-    if name == 'XanSnake': c, h, s, m = stone.hide(scale=(.1111, .0909), block=(1., 1.), worn=.10); return mossed((bleach(c, 0., 1)*.90, h*2.1, s, m), .30, 87)
+    if name == 'XanSnake': return coils()
     if name == 'XanRock': c, h, s, m = stone.rock(); return bleach(c, .5, 2), h, s, m
     if name == 'XanTread':                 # a flag that has been walked on and rained through: pale where feet go, brown and green where damp stands
         c, h, s, m = stone.rock(seed=151, picks=0.); c = bleach(c, .25, 7); l = c.mean(-1, keepdims=True); n = l.shape[:2]; f = field.noise(152, 5, 60, 1.2, shape=n); damp = field.ease(field.noise(153, 3, 30, 1.3, shape=n)+.45*f, -.35, 1.25)[..., None]; c = c*(l/l.mean())**.9*1.10; c = c*(1-damp*np.array([.62, .58, .74], 'f4')); return mossed((c.astype('f4'), h*.75, s, m), .30, 155)
