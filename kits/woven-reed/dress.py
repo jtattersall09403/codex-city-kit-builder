@@ -77,23 +77,8 @@ def crate(P):
     for k in range(5):
         y = -d/2+.06+k*(d-.12)/4
         craft.member(m, c+V(-w/2-.02, y, h), c+V(w/2+.02+g.uniform(-.03, .02), y, h+g.uniform(-.004, .006)), .104, .022, P.wood, f"board{k % 4}", arris=.004, seed=k+20, col=g.uniform(.6, .9))
-    def on(u, v):                                           # over the front, the top and down the back
-        z, y = (v*h, -d/2-.036) if v < 1 else (h+.022, -d/2+(v-1)*d)
-        return c+V(u*(w/2+.02), y, z+.010*math.sin(u*9+v*7)*(v > 1))
-    n = 9
-    for s in (-1, 1):
-        for i in range(-n, n+1):
-            q = [on(u, v) for v in np.linspace(.12, 1.95, 9) for u in [(i/n*2+s*(v-1)*1.0)] if abs(u) <= 1.02]
-            if len(q) > 1:
-                _cord(m, P, q, .0065, .75)
-    for v in (.12, 1.95):
-        _cord(m, P, [on(u, v+.02*math.sin(u*8)) for u in np.linspace(-1.05, 1.05, 11)], .011)
-    for i in range(6):
-        u = -.9+.36*i
-        p = on(u, .12)
-        _knot(m, P, p)
-        if i % 2:
-            _cord(m, P, [p, p+V(.02, -.03, -.05), p+V(.05, -.05, -.056)], .008)
+    top = lambda x, y: np.where((np.abs(x) < w/2+.035) & (np.abs(y) < d/2+.035), h+.018, .004)          # the net let fall over it, settled on its lid and down its sides
+    N_.thrown(m, c, 1.34, 1.16, P.net, over=top, yaw=.14, rope=P.fibre, seed=4, cell=.06, two=False)
     return m
 
 
@@ -145,27 +130,19 @@ def mats(P):
         craft.bind(m, c(x), V(1, 0, 0), .096, 3, P.fibre, .010, sides=16)
         for y in (-.045, .045):
             _cord(m, P, [c(x)+V(0, y*2.0, .03), V(x, -.12+y*.7, .02)], .008)
-    g = np.random.default_rng(3)
-    for i in range(5):                                      # the mat's last edge, let go
-        a = V(-.40+.17*i, -.232, -.215)
-        cover.fringe(m, a, a+V(.17, 0, 0), V(g.uniform(-.1, .1), -.05, -1), .13, V(0, -1, .1), P.fibre, P.age(.2)*g.uniform(.7, 1.), g)
+    from afloat import tufts
+    tufts(m, P, [V(-.42, -.232, -.20), V(.42, -.232, -.20)], [V(0, -1, 0)]*2, .05, (.05, .09), 3, 9, (.80, .66, .44), .1)          # the mat's last edge, let go
     return m
 
 
 def rugs(P):
-    """Two mats one over the other, worn through where people sit, their ends loose. They lie from y = -.65 to .65, a hand's width off no wall."""
-    m, g = Mesh(), np.random.default_rng(9)
-    for i, (w, d, a, z, k) in enumerate(((1.75, 1.10, .0, .022, .50), (1.15, .78, .34, .050, .86))):
-        x, y = spin(a), spin(a+TAU/4)
-        o = V(-.05+.12*i, .04-.10*i, z)
-        n, r = 9, 7
-        lip = lambda t, s: 1-.04*abs(math.sin(t*7+s))-.10*max(0, abs(2*t-1)-.78)
-        Q = np.array([[o+x*w*(u-.5)*lip(t, i)+y*d*(t-.5)*lip(u, i+2)+Z*(.012*max(0, math.sin(u*7+3*i)*math.sin(t*5+i))**2+(.035 if (u > .95 and t > .9 and i) else 0)) for u in np.linspace(0, 1, n+1)] for t in np.linspace(1, 0, r+1)])
-        cover.mat_over(m, Q, P.fibre, fringe=.15, thick=.020, col=P.age(.25+.2*i)*k, out=(0, 0, 1), seed=i+4)
-        for e, s in ((Q[0], 1), (Q[-1], -1)):
-            for p, q in zip(e, e[1:]):
-                cover.fringe(m, p+Z*.006, q+Z*.006, y*s+x*g.uniform(-.25, .25), g.uniform(.16, .30), Z, P.fibre, P.age(.4)*g.uniform(.55, .95), g)
+    """Two mats one over the other, worn through where people sit, a corner turned up, their ends loose. They lie from y = -.65 to .65, a hand's width off no wall."""
+    from woven import torn_mat
+    m = Mesh()
+    torn_mat(m, P, (-.05, .04), 0., 1.75, 1.10, .020, 9, .74)
+    torn_mat(m, P, (.07, -.06), .34, 1.15, .78, .036, 12, 1.02)
     return m
+
 
 
 def sacks(P):
@@ -189,12 +166,15 @@ def shells(P):
     """A heap of opened shell against a wall, as a pearl cutter throws it: whole valves one on another, most of them belly down."""
     from things import valve
     m, g = Mesh(), np.random.default_rng(31)
-    for i in range(68):
-        t = i/68
-        r, a = .60*math.sqrt(1-t)*g.uniform(.6, 1.05), g.uniform(math.pi, TAU)
-        p = V(r*math.cos(a), r*math.sin(a)*.95-.06, .02+.30*t+.05*g.random())
-        o = unit(V(math.cos(a)*.6, math.sin(a)*.6, 0)+Z*g.uniform(.3, 1.2)+g.normal(0, .25, 3))
-        valve(m, P, p, o if g.random() < .7 else -o, spin(g.uniform(0, TAU)), g.uniform(.050, .092), i, V(.95, .88, .80)*g.uniform(.55, 1.05)*((1, 1, 1), (.80, .92, .95), (1, .86, .82))[i % 3])
+    A_, Q_ = np.linspace(math.pi, TAU, 13), (0., .35, .7, 1.)          # broken shell and meal under them, so that the heap is a heap
+    G = np.array([[V(.56*q*math.cos(a)*(1+.10*math.sin(a*7+q*3)), .52*q*math.sin(a)*(1+.10*math.sin(a*5))-.04, .005+.25*(1-q*q)*(1+.12*math.sin(a*9))) for a in A_] for q in Q_])
+    m.grid(P.skin.mat, G, np.array([[((a-math.pi)/math.pi, P.skin.v("shell", .1+.8*((q*2) % 1))) for a in A_] for q in Q_]), np.array([[V(.50, .46, .40)*g.uniform(.5, 1.) for _ in A_] for _ in Q_]), True, flip=True)
+    for i in range(62):
+        t = (i/62)**1.3
+        q, a = math.sqrt(1-t)*g.uniform(.45, 1.1), g.uniform(math.pi, TAU)
+        p = V(.56*q*math.cos(a), .52*q*math.sin(a)-.05, .012+.25*max(0, 1-q*q)+.02*g.random())
+        o = unit(V(math.cos(a)*.5*q, math.sin(a)*.5*q, 0)+Z*g.uniform(.6, 1.3)+g.normal(0, .22, 3))
+        valve(m, P, p, o if g.random() < .6 else -o, spin(g.uniform(0, TAU)), g.uniform(.026, .054), i, V(.95, .87, .78)*g.uniform(.42, .95)*((1, 1, 1), (.80, .92, .95), (1.02, .82, .78))[int(g.integers(3))])
     return m
 
 

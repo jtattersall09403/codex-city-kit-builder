@@ -42,15 +42,15 @@ def _teeth(y0, y1, n, at, seed, long, down=True):
     for i in range(n):
         y = y0+(y1-y0)*(i+g.uniform(-.16, .16))/(n-1)
         q = y/L
-        k = long*(.55+.75*math.exp(-((q-.90)/.045)**2)+.60*math.exp(-((q-.56)/.07)**2)+.15*g.random())*(1. if g.random() > .12 else .35)
+        k = long*(.55+.75*math.exp(-((q-.90)/.045)**2)+.60*math.exp(-((q-.56)/.07)**2)+.15*g.random())*(1. if g.random() > .10 else .62)
         r = np.array(at(y), float)
         o = np.array([.16, -.10+.25*(q > .93), -1. if down else 1.])*k
-        out.append((r, r+o*.55+[.02*k, 0, 0], r+o, .0135*L*(.55+.55*k/long)))
+        out.append((r, r+o*.55+[.02*k, 0, 0], r+o, .0155*L*(.62+.48*k/long)))
     return out
 
 
-UP = _teeth(.43*L, .972*L, 17, lambda y: (float(WIDE(y))*.91, y, float(EDGE(y))+.012*L), 3, .062*L)
-LOW = _teeth(.45*L, .955*L, 15, lambda y: (float(WIDE(y))*.80, y, .045*L), 5, .056*L, False)
+UP = _teeth(.36*L, .972*L, 16, lambda y: (float(WIDE(y))*.91, y, float(EDGE(y))+.012*L), 3, .074*L)
+LOW = _teeth(.38*L, .955*L, 14, lambda y: (float(WIDE(y))*.80, y, .075*L), 5, .072*L, False)
 
 
 def _tooth(Q, lot):
@@ -87,9 +87,9 @@ def cranium(P):
     f = cv.join(f, horn, k=.045)
     inn = cv.egg(Q, c(0, .20, .085), c(.205, .33, .112))                       # hollow: a player sees in at the eye and out at the back
     throat = cv.egg(Q, c(0, .58, -.005), c(.105, .36, .062))
-    eye = cv.egg(Q, c(.225, .375, .165), c(.085, .062, .060), cv.turn(0, .5, -.35))
-    fore = cv.egg(Q, c(.175, .535, .085), c(.070, .060, .030), cv.turn(0, .35, -.25))
-    side = cv.egg(Q, c(.300, .205, .125), c(.090, .066, .050), cv.turn(0, .2, 0))
+    eye = cv.egg(Q, c(.225, .375, .165), c(.100, .078, .074), cv.turn(0, .5, -.35))
+    fore = cv.egg(Q, c(.175, .535, .085), c(.085, .080, .044), cv.turn(0, .35, -.25))
+    side = cv.egg(Q, c(.300, .205, .125), c(.100, .076, .060), cv.turn(0, .2, 0))
     crown = cv.egg(Q, c(.120, .125, .240), c(.050, .052, .085))
     nostril = cv.egg(Q, c(.036, .905, .125), c(.019, .032, .050))
     f = cv.cut(f, inn, throat, k=.03)
@@ -107,7 +107,7 @@ def mandible(P):
     Q[..., 0] = np.abs(Q[..., 0])
     S = Q*np.array([1.25, 1, .62], "f4")
     K = [np.array(q)*L*(1.25, 1, .62) for q in RAMUS]
-    f = cv.line(S, K, [v*L for v in (.030, .046, .047, .038, .031, .029, .031, .030, .028)])
+    f = cv.line(S, K, [v*L for v in (.040, .062, .064, .056, .049, .046, .047, .044, .040)])
     c = lambda *v: np.array(v, "f4")*L
     peak = cv.line(Q, [c(.300, .26, .055), c(.292, .22, .135)], [.034*L, .012*L])
     f = cv.join(f, peak, k=.05)
@@ -178,7 +178,7 @@ def bone_fine(teeth=None, seam=True, size=.55):
     return fine
 
 
-PALE, WARM, BROWN, EARTH, GREEN, TOOTH = lin(214, 198, 160), lin(188, 160, 112), lin(112, 82, 50), lin(52, 38, 25), lin(84, 88, 48), lin(214, 190, 138)
+PALE, WARM, BROWN, EARTH, GREEN, TOOTH = lin(208, 197, 168), lin(176, 155, 116), lin(112, 82, 50), lin(52, 38, 25), lin(84, 88, 48), lin(214, 190, 138)
 
 
 def bone_colour(teeth=None, seam=True, size=.55):
@@ -186,7 +186,7 @@ def bone_colour(teeth=None, seam=True, size=.55):
         s = k["shade"]
         c = mix(np.broadcast_to(PALE, P.shape), WARM, cv.ease(N1(P)+.5*N2(P), -.5, .7))
         c = mix(c, BROWN, .85*cv.ease(.62-s, 0, .42))
-        c = mix(c, EARTH, .90*cv.ease(.36-s, 0, .26))
+        c = mix(c, EARTH, .96*cv.ease(.46-s, 0, .28))
         c = mix(c, BROWN, .55*cv.ease(N4(P*.8)-.15, 0, .6))
         c = mix(c, GREEN, .50*cv.ease(k["up"], .1, .9)*cv.ease(N1(P*1.3+4)+.6*N2(P), .15, .9))
         c = mix(c, EARTH, .92*np.maximum(_crack(P, size, 21, .035), .8*_crack(P, size*.45, 22, .05)))
@@ -212,11 +212,11 @@ def little(P):
 
 
 def beast():
-    gum, low = lambda y: EDGE(y)+.006*L, lambda y: np.full(np.shape(y), .060*L, "f4")
+    gum, low = lambda y: EDGE(y)+.006*L, lambda y: np.full(np.shape(y), .092*L, "f4")
     pits = dict(pits=(.034, (1, .6, 1)))
     cv.bake(HERE/"made"/"beast", [
         cv.Piece("skull", cranium, (-.44*L, -.03*L, -.10*L), (.44*L, 1.005*L, .60*L), 10500, bone_fine((UP, gum)), bone_colour((UP, gum)), pits, grid=.0125, cell=(0, 0, 1, .56)),
-        cv.Piece("jaw", mandible, (-.40*L, -.04*L, -.06*L), (.40*L, 1.03*L, .18*L), 4200, bone_fine((LOW, low), False), bone_colour((LOW, low), False), pits, grid=.0115, cell=(0, .56, .55, .44)),
+        cv.Piece("jaw", mandible, (-.42*L, -.06*L, -.10*L), (.40*L, 1.05*L, .24*L), 4700, bone_fine((LOW, low), False), bone_colour((LOW, low), False), pits, grid=.0115, cell=(0, .56, .55, .44)),
         cv.Piece("joint", joint, (-.78, -.36, -.34), (.78, .36, .98), 900, bone_fine(None, False, .35), bone_colour(None, False, .35), dict(pits=(.034,)), grid=.011, cell=(.55, .56, .45, .22)),
         cv.Piece("little", little, (-.44*L, -.04*L, -.20*L), (.44*L, 1.03*L, .60*L), 2400, bone_fine(), bone_colour(), pits, grid=.016, cell=(.55, .78, .45, .22))])
 

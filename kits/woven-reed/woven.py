@@ -464,7 +464,9 @@ def gable(m, P, path, u, kind, look, sec, age=.2, seed=0, door=None, inside=Fals
             x_ = q*w if abs(q*w) > dw+.16 else math.copysign(dw+.18, q)
             cover.bundle(m, [at(x_, -.05, .0), at(x_, top(x_)-.02, .0)], .095, P.fibre, tie=.5, sides=7, seed=seed+int(q*50), col=P.age(age+.1)*.86, rope=.013)
         if kind == "door":
-            cover.bundle(m, [at(-dw-.42, DOOR_H+.24, .07), at(0, DOOR_H+.28, .08), at(dw+.42, DOOR_H+.24, .07)], .085, P.fibre, tie=.34, sides=7, seed=seed+3, col=P.age(age)*.9, rope=.013, brush=(True, True))
+            cover.bundle(m, [at(-dw-.42, DOOR_H+.24, .07), at(0, DOOR_H+.28, .08), at(dw+.42, DOOR_H+.24, .07)], .085, P.fibre, tie=.34, sides=7, seed=seed+3, col=P.age(age)*.9, rope=.013, brush=(False, False))
+            for q in (-1, 1):                               # two posts bear it
+                cover.bundle(m, [at(q*(dw+.30), -.05, .07), at(q*(dw+.30), DOOR_H+.18, .07)], .075, P.fibre, tie=.42, sides=7, seed=seed+5+q, col=P.age(age)*.86, rope=.012, row="reed")
     for t in (.16, .42, .68, .90):                          # withies across it, broken by the door
         z = t*h
         e = next((abs(a) for a, b in line if b*h >= z), 0)*w-.05
@@ -515,6 +517,16 @@ def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80), cane=.0
                 if k.geom_type == "LineString" and k.length > .25:
                     (a0, b0), (a1, b1) = k.coords[0], k.coords[-1]
                     works._cane(m, P.fibre, at(a0, b0, .012*s), at(a1, b1, .012*s), cane, P.age(age)*g.uniform(.62, .9), (g.random(), g.uniform(.05, .9)))
+    if not dim:                                             # round panes of split cane tied into the crossing, one to a bay and a greater one in the gable
+        rings = [((X[i]+X[i+1])/2, .52*top, .27) for i in range(n) if float(np.interp((X[i]+X[i+1])/2, e[:, 0], e[:, 1])) > .52*top+.34]+[((x0+x1)/2, .82*top, .25)]
+        for j, (x, z, r_) in enumerate(rings):
+            if not q.buffer(-.06).contains(Polygon([(x+r_*math.cos(t), z+r_*math.sin(t)) for t in np.linspace(0, TAU, 9)[:-1]])): continue
+            C_ = [at(x+r_*math.cos(t), z+r_*math.sin(t), .035) for t in np.linspace(0, TAU, 17)]
+            cover.bundle(m, C_, .036, P.fibre, tie=.4, sides=6, seed=seed+j, col=P.age(age)*.9, rope=.008)
+            for t in np.linspace(0, TAU/2, 5)[:-1]+.2*j:    # its spokes, and a hub they are bound to
+                works._cane(m, P.fibre, at(x-r_*math.cos(t), z-r_*math.sin(t), .03), at(x+r_*math.cos(t), z+r_*math.sin(t), .03), .010, P.age(age)*.8, (g.random(), g.uniform(.05, .9)))
+            craft.rope(m, [at(x+r_*.42*math.cos(t), z+r_*.42*math.sin(t), .042) for t in np.linspace(0, TAU, 13)], .010, P.fibre, sides=4, tail=False)
+            for t in (.8, 2.4, 3.9, 5.5): craft.bind(m, at(x+r_*math.cos(t), z+r_*math.sin(t), .035), unit(at(-math.sin(t), math.cos(t), 0)-at(0, 0, 0)), .042, 4, P.fibre, .009)
     for i in range(0, n+1):
         x = min(max(X[i], x0+.12), x1-.12)
         h = float(np.interp(x, e[:, 0], e[:, 1]))
@@ -856,7 +868,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     elif skin == "shell":
         cover.skin(m, S, P.fibre, "mat", inn, wide=.62, col=lambda u, t: np.array((.90, .88, .82))*(.95-.42*t)*(1-.5*max(0, 1-t/.16)), seed=seed)
     else:
-        K.bundled(m, S, inn, P, age, seed, *((.17, .045) if h > 6 else ()), flood=flood, row="thatch" if h > 6 else "reed", ragged=.45 if h > 6 else .12, bare=(2.9, 5.2) if h > 6 else (9, 9))          # a tower's is its own straw, tied as it came
+        K.bundled(m, S, inn, P, age, seed, *((.115, .034) if h > 6 else ()), flood=flood, row="reed", ragged=.26 if h > 6 else .12, bare=(2.9, 5.2) if h > 6 else (9, 9))          # a tower's is its own straw, tied as it came
     kindr = ribs or P.rib
     big = .10 if kindr == "reed" else .075 if kindr == "pole" else .13
     for i in range(bays):
@@ -937,16 +949,22 @@ def torn_mat(m, P, at, yaw, w, d, z=.012, seed=0, row_tone=.8):
     x, y = spin(yaw), spin(yaw+TAU/4)
     n, k = max(3, round(w/.30)), max(3, round(d/.24))
     lip = lambda t, s: 1-.10*abs(math.sin(t*9+s))**3-.16*max(0, abs(2*t-1)-.72)
-    G = np.array([[V(*at, z)+x*w*(i/n-.5)*lip(j/k, seed)+y*d*(j/k-.5)*lip(i/n, seed+2)+Z*(.010*max(0, math.sin(i*2.1+j*1.7+seed))**3) for i in range(n+1)] for j in range(k+1)])
+    curl = int(g.integers(4)) if g.random() < .7 else -1          # a corner that a foot has turned up
+    up = lambda i, j: .035*max(0, 1-math.hypot((i/n if curl % 2 else 1-i/n)*w/.30, (j/k if curl > 1 else 1-j/k)*d/.30))**1.4 if curl >= 0 else 0.
+    G = np.array([[Z*up(i, j)+V(*at, z)+x*w*(i/n-.5)*lip(j/k, seed)+y*d*(j/k-.5)*lip(i/n, seed+2)+Z*(.010*max(0, math.sin(i*2.1+j*1.7+seed))**3) for i in range(n+1)] for j in range(k+1)])
     st = P.fibre
     high = st.tall("mat")
     UV = np.array([[(i/n*w/st.metres+.13*seed, st.v("mat", .03+.94*abs((j/k*d/high) % 2-1))) for i in range(n+1)] for j in range(k+1)])
     C = np.array([[P.age(.45)*row_tone*(.50+.45*math.sin(math.pi*min(1, max(0, i/n)))**.5*math.sin(math.pi*j/k*.9+.15)**.5)*g.uniform(.86, 1.1) for i in range(n+1)] for j in range(k+1)])
     m.grid(st.mat, G, UV, C, True)
-    rim = [*G[0], *G[1:, -1], *G[-1, -2::-1], *G[-2:0:-1, 0], G[0, 0]]          # its edge has a thickness, and curls where feet have caught it
-    cover.bundle(m, [q+Z*.006 for q in rim], .011, st, tie=.45, sides=4, row="bark", col=P.age(.5)*row_tone*.7, rope=0, pinch=.9, seed=seed)
+    for E, I in ((G[:, 0], G[:, 1]), (G[:, -1], G[:, -2])):          # its two sides turned under and worked flat: a hem two fingers wide that wears through in places
+        o = np.array([unit(e-i) for e, i in zip(E, I)])
+        H = np.stack([E-o*.030+Z*.0035, E+o*.006+Z*.005, E+o*.013-Z*(z-.002)], 1)
+        s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]
+        m.grid(st.mat, H, np.array([[(q/st.metres*1.6, st.v("mat", v)) for v in (.06, .115, .13)] for q in s_]), np.array([[P.age(.5)*row_tone*k_*g.uniform(.8, 1.1) for k_ in (.62, .78, .25)] for _ in s_]), True,
+               flip=bool(np.cross(H[0, 1]-H[0, 0], H[1, 0]-H[0, 0])[2] < 0))
     for j in (0, k):                                         # its warp let out at both ends
-        fringe(m, P, G[j]+Z*.006, lambda p, j=j: y*(1 if j else -1), g.uniform(.07, .11), seed+j, P.age(.3)*row_tone)
+        fringe(m, P, G[j]+Z*.006, lambda p, j=j: y*(1 if j else -1), g.uniform(.05, .08), seed+j, P.age(.3)*row_tone, every=.021)
 
 
 def rafters(m, P, T, z, top, n=9, seed=0, age=.6):

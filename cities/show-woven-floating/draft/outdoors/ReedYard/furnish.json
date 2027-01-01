@@ -22,6 +22,6 @@
   {"id": "store18", "piece": "rope and net on a post", "role": "store", "put": {"fills": "store18-spot"}, "why": "a net in the middle of its mending", "pose": [3.08, -1.28, -0.0, 0.1089], "form": "ArgoniaOwn.esp:0F70D9"},
   {"id": "store19", "piece": "small wide basket", "role": "store", "put": {"fills": "store19-spot"}, "why": "net floats", "pose": [0.0, 4.4, -0.0, 1.4089], "form": "ArgoniaOwn.esp:0F70F7"},
   {"id": "store20", "piece": "murk jar", "role": "store", "put": {"fills": "store20-spot"}, "why": "drinking water by the hall's door", "pose": [-3.7, -1.4, -0.0, 2.7089], "form": "King of the Murkmire.esp:0A3261"},
-  {"id": "store21", "piece": "lidded basket", "role": "store", "put": {"fills": "store21-spot"}, "why": "empty jars that go down under the island to cool", "pose": [-1.6, 0.6, -0.0, 4.0089], "form": "King of the Murkmire.esp:08EADC"}
+  {"id": "store21", "piece": "lidded basket", "role": "store", "put": {"fills": "store21-spot"}, "why": "empty jars that go down under the island to cool", "pose": [-1.36, 0.6, -0.0, 4.0089], "form": "King of the Murkmire.esp:08EADC"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "nets are laid out here and boats are carried over it"}]}

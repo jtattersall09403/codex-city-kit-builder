@@ -12,7 +12,7 @@ import woven as W
 from items import ITEMS
 from place import Room, Scene, islets, r3, spin
 from stock import THREE as P, mesh
-from lite import cover, craft, wares, works
+from lite import cover, craft, netting, wares, works
 
 TAU, DECK = math.tau, A.DECK
 Z = np.array([0, 0, 1.])
@@ -56,6 +56,17 @@ def build():
         sc.put(f"Arm{i}", D.weir(P, q, -2.3, (.95, .45), 5+i, walk=False, broken=.12, gap=.55), (0, 0, 0), 0., "one arm of the trap", big=True)
     q = [(13.6, -17.6), (14.5, -15.4), (14.9, -13.2), (14.6, -11.2)]          # an outer fence of the trap, old, with weed on it
     w_ = D.weir(P, q, -2.4, .55, 8, broken=.15, gap=.5)
+    Q_ = np.array(q, float)                                 # an old net thrown over it to dry, and shell grown on its stakes
+    at_ = lambda f: np.array([np.interp(f, [0, 1, 2, 3], Q_[:, 0]), np.interp(f, [0, 1, 2, 3], Q_[:, 1]), .60])
+    for f0, f1, k_ in ((.55, 1.45, 3), (2.05, 2.75, 5)):
+        d_ = at_(f1)-at_(f0)
+        o_ = np.array([-d_[1], d_[0], 0])/np.hypot(*d_[:2])
+        for s_ in (-1, 1):
+            netting.slung(w_, [at_(f)+o_*s_*.07 for f in np.linspace(f0, f1, 5)], P.net, .52, P.fibre if s_ > 0 else None, slack=1.25, seed=k_+s_, corks=P.wood if s_ > 0 else None, cell=.10, wall=(at_((f0+f1)/2)+o_*s_*.06, o_*s_))
+    for f in (0, 1, 2, 3):
+        for s_ in range(3):
+            TH.barnacles(w_, P, at_(f)*[1, 1, 0]+W.spin(s_*2.1+f)*.062+Z*.13, W.spin(s_*2.1+f), 12, .07, f*5+s_)
+    sc.put("TrapLeant", F.creel(P, 1.15, .34, 7), at_(1.62)*[1, 1, 0]+o_*.55+[0, 0, -.42], .6, "a trap stood against the fence")
     sc.put("OuterFence", w_, (0, 0, 0), 0., "an outer fence of the trap", big=True)
     sc.put("RingWall", D.weir(P, [(b+spin(a) @ np.array([2.5, 0, 0]))[:2] for a in np.linspace(-1.35+.34, -1.35-.34+TAU, 11)], -2.3, .55, 9, gap=.6), (0, 0, 0), 0., "the pound under the hall", big=True)
     # ---- the shell domes in the lagoon
@@ -71,6 +82,9 @@ def build():
         t_ = T_.height(z_)
         o_ = T_.out(a_, t_)
         TH.valve(grown, P, T_.at(a_, t_, .11), o_, (T_.at(a_, max(.0, t_-.03))-T_.at(a_, t_))*(1+t_)+W.spin(a_+TAU/4)*g_s.uniform(-.07, .07), g_s.uniform(.08, .16), i, np.array((.92, .80, .68))*g_s.uniform(.40, 1.05))
+    for i in range(26):
+        q_ = g_s.uniform(.4, TAU-.4)
+        TH.barnacles(grown, P, T_.at(q_, .012, .20), T_.out(q_, .02), 10, .09, i)
     TH.moss_on(grown, P, [T_.at(q, .02, .26) for q in np.linspace(.4, TAU-.4, 30)], 60, 4, (.12, .34))
     TH.moss_on(grown, P, [T_.at(q, T_.height(1.1+.5*math.sin(q*5)), .26) for q in np.linspace(.5, TAU-.5, 30)], 34, 8, (.10, .26))
     sc.put("ShellGrown", grown, d+[0, 0, DECK], ld, "great shells and moss on the dome", big=True)
@@ -247,12 +261,15 @@ def broken(P):
     S, out = T.surface(0, TAU, 0, .30)
     cover.scales(m, lambda u, t: S(u, t*(.72+.28*math.sin(u*TAU*2+1)*math.sin(u*TAU*5))), P.skin, size=.46, seed=8, out=out, col=(.92, .92, .86), under=.30, fine=True)
     g = np.random.default_rng(21)                           # great shells among the small, some turned, some broken off short; and what grows in the wet between them
-    for i in range(46):
+    for i in range(38):
         a_, z_ = g.uniform(0, TAU), g.uniform(.12, .95)
         t_ = T.height(z_)
         TH.valve(m, P, T.at(a_, t_, .16), T.out(a_, t_), (T.at(a_, max(.0, t_-.03))-T.at(a_, t_))+W.spin(a_+TAU/4)*g.uniform(-.06, .06), g.uniform(.08, .17), i, np.array((.92, .80, .68))*g.uniform(.38, 1.05))
-    TH.moss_on(m, P, [T.at(q, .02, .26) for q in np.linspace(0, TAU, 30)], 70, 4, (.14, .40))
-    TH.moss_on(m, P, [T.at(q, T.height(1.0+.6*math.sin(q*4)), .26) for q in np.linspace(0, TAU, 40)], 44, 8, (.10, .30))
+    for i in range(28):                                     # shell grown on the ring, and weed in it
+        q_, e_ = i*TAU/28+g.uniform(-.06, .06), g.uniform(-.3, .9)
+        TH.barnacles(m, P, W.spin(q_)*(2.78+.17*math.cos(e_))+Z*(.38+.17*math.sin(e_)), W.spin(q_)*math.cos(e_)+Z*math.sin(e_), 9, .08, i)
+    TH.moss_on(m, P, [W.spin(q)*2.95+Z*.44 for q in np.linspace(0, TAU, 30)], 64, 4, (.12, .36))
+    TH.moss_on(m, P, [T.at(q, T.height(1.0+.6*math.sin(q*4)), .26) for q in np.linspace(0, TAU, 40)], 26, 8, (.10, .30))
     for i in range(10):
         a = i*TAU/10
         W.rib(m, P, [T.at(a, t*.985, .24-.20*t) for t in np.linspace(0, 1, 11)], .075, "pole", i, .6)
@@ -317,6 +334,10 @@ def tower_hall():
         craft.rope(m, [p+Z*.5, p], .010, P.fibre, sides=4)
         r.hold(p+Z*.5)
         TH.hang(m, "HungRice", p, float(i))
+    for i, (a_, z, k_) in enumerate(((a1+.9, 3.55, "Coils"), (a1+1.55, 3.75, "Netting"), (a1+2.3, 3.6, "Mats"), (a1+2.95, 3.8, "Coils"), (a1+3.6, 3.7, "Netting"), (a1-1.0, 3.35, "Mats"), (a1-.45, 3.9, "Netting"), (a1-1.55, 2.6, "Coils"))):          # the wall over the gallery and the stair carries what each family owns
+        r.dress(k_, *L_.wall(T, a_, z, .18))
+    for i, (a0_, a9_, z, k_) in enumerate(((a1+.7, a1+1.5, 4.35, "herb"), (a1+1.7, a1+2.5, 4.45, "both"), (a1+2.7, a1+3.5, 4.35, "fish"), (a1-1.5, a1-.6, 4.3, "herb"), (a1-.5, a1+.4, 4.5, "both"))):
+        L_.line(m, P, under(a0_, z, .30), under(a9_, z, .30), k_, 21+i)
     L_.swag(m, P, under(1.75, 4.95, .55), under(2.45, 4.95, .55), .45, .5, 5, on=.5)          # over the beds, never over a stair's head
     boat_, p0 = A.boat(P, 2.5, .56, 5, age=.45), np.array([-1.15, 1.15, 3.95])
     m.add(boat_, p0, .55)

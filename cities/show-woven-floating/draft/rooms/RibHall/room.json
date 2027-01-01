@@ -341,8 +341,8 @@
    "role": "store",
    "id": "store4-spot",
    "position": [
-    -4.395,
-    0.199,
+    -4.422,
+    0.271,
     0.0,
     0.367
    ],
@@ -1778,7 +1778,52 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/848e0b167c644f23",
+   "id": "show-woven-floating/10b401caeff6ba9c",
+   "mesh": "ARGWfDressRibhallfurbed100",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/6c6a4f9fd0cf0e90",
+   "mesh": "ARGWfDressRibhallfurbed300",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/0f850da100bccb89",
+   "mesh": "ARGWfDressRibhallfurbed600",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/RibHall",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/907ba2e70adb826e",
    "mesh": "ARGWfDressRibhallstraw00",
    "type": "STAT",
    "slot": null,
@@ -1794,9 +1839,9 @@
   }
  ],
  "cost": {
-  "triangles": 116167,
+  "triangles": 112790,
   "draws": 14,
-  "placed": 80,
+  "placed": 83,
   "models": 2,
   "solids": 73
  }

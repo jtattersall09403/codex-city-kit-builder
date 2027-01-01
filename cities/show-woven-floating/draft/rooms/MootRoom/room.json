@@ -1068,7 +1068,22 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/32e40033879dfaaf",
+   "id": "show-woven-floating/5f5e32974b968720",
+   "mesh": "ARGWfDressMootroomfurhighSeat00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/fcf3a10b1d2ff4ed",
    "mesh": "ARGWfDressMootroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -1084,9 +1099,9 @@
   }
  ],
  "cost": {
-  "triangles": 107227,
-  "draws": 11,
-  "placed": 43,
+  "triangles": 107787,
+  "draws": 10,
+  "placed": 44,
   "models": 2,
   "solids": 64
  }

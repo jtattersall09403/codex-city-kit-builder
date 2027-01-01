@@ -613,7 +613,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/73bdf946e4ffa276",
+   "id": "show-woven-floating/5ed6df6c4c089b07",
+   "mesh": "ARGWfDressRiderroomfurbed100",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/04a7520935f61826",
    "mesh": "ARGWfDressRiderroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -629,9 +644,9 @@
   }
  ],
  "cost": {
-  "triangles": 82510,
-  "draws": 13,
-  "placed": 18,
+  "triangles": 79368,
+  "draws": 12,
+  "placed": 19,
   "models": 2,
   "solids": 82
  }

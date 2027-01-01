@@ -122,10 +122,25 @@ def _woven(m, P, a, b, z0, z1, z2, gap, seed, broken, size=1.35):
     top = [z1+(z2-z1)*s/L-.10-d+.02*math.sin(s*7+seed) for s, d in zip(S, dip)]
     bow = [.028*(-1)**(i//2)*(i % 2) for i in range(len(S))]
     T = np.linspace(0, 1, 5)
-    col = lambda z: V(1.25, 1.18, 1.08)*(.42 if z < .0 else .55+.45*min(1, z/.35))*(V(.62, .84, .52) if z < .16 else V(1, 1, 1))
+    col = lambda z: V(1.25, 1.18, 1.08)*.42*(.42 if z < .0 else .55+.45*min(1, z/.35))*(V(.62, .84, .52) if z < .16 else V(1, 1, 1))
     for sd in (1, -1):
-        G = np.array([[V(*a, 0)+u*s+o*(e+sd*(.022+.010*math.sin(t*20)))+Z*(z0+(h-z0)*t) for s, h, e in zip(S, top, bow)] for t in T])
+        G = np.array([[V(*a, 0)+u*s+o*(e+sd*.006)+Z*(z0+(h-z0)*t) for s, h, e in zip(S, top, bow)] for t in T])
         m.grid(P.wicker, G, np.array([[(s/size, -q[2]/size) for s, q in zip(S, r)] for r in G]), np.array([[col(q[2])*g.uniform(.86, 1.08) for q in r] for r in G]), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ o*sd < 0))
+    X_ = np.linspace(0, L, n+1)                               # withy over withy, each passed before one stake and behind the next: rods as thick as a finger, no two alike
+    z = .01
+    while z < min(top)+.06:
+        r_ = g.uniform(.013, .020)
+        odd, t_ = int(g.integers(2)) if g.random() < .15 else int(z*997) % 2, P.age(g.uniform(.1, .8))*g.uniform(.5, 1.05)*(V(.62, .78, .50) if z < .16 else 1.)
+        i0, i1 = (0, n) if g.random() < .72 else sorted(g.choice(n+1, 2, replace=False))
+        q = [V(*a, 0)+u*s+o*(.036*(-1)**(i+odd))+Z*(z+g.normal(0, .006)+(np.interp(s, S, top)-min(top))*max(0, z/max(min(top), .2))) for i, s in enumerate(X_) if i0 <= i <= i1]
+        q = [q[0]-u*g.uniform(.02, .10), *q, q[-1]+u*g.uniform(.02, .10)]
+        fine = q
+        A_ = np.linspace(0, TAU, 5)+TAU/8
+        G = np.array([[p_+(o*math.cos(t)+Z*math.sin(t))*r_*(1-.35*k_/max(1, len(fine)-1)) for t in A_] for k_, p_ in enumerate(fine)])
+        s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(fine), axis=0), axis=1))]
+        v_ = float(P.fibre.v("bark", g.uniform(.2, .7)))
+        m.grid(P.fibre.mat, G, np.array([[(e/2, v_+.004*j_) for j_ in range(5)] for e in s_]), np.array([[t_*(.62 if math.sin(t) < 0 else 1.) for t in A_] for _ in fine]), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-fine[0]) < 0))
+        z += r_*1.9
     for i in range(3):                                        # the last withies, each on its own
         for sd in (-1, 1):
             j0, j1 = (0, len(S)-1) if g.random() < .6 else sorted(g.choice(len(S), 2, replace=False))

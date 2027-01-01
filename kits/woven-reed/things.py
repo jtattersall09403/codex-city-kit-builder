@@ -142,17 +142,46 @@ def cauldron(P, r=.20, seed=0):
 
 
 def lock(m, P, p, u, o, w, k, tone, g):
-    """One lock of weed, wet root or rotten reed that hangs against an edge: a strand card of sheets/moss.py, narrow where it holds and bent with what it hangs on. u: along the edge; o: outward. 8 triangles, seen from both sides."""
-    c = int(g.integers(8)); x0, y0 = c % 4*.25+.006, 1-c//4*.5-.004
-    u, o = unit(np.asarray(u, float)), unit(np.asarray(o, float))
-    s, b = g.uniform(-.18, .18), g.uniform(.02, .10)
-    R = [np.asarray(p, float)+u*(s*k*t)+o*(.006+b*k*t*(1-.6*t))-Z*k*t for t in (0., .38, 1.)]
-    G = np.array([[q-u*w*f, q+u*w*f] for q, f in zip(R, (.42, .36, .05))])          # it ends in a point by its own shape: from afar the sheet's gaps fill, and a square card would show
-    UV = np.array([[(x0+.005+.118*(1-f), y0-.482*t), (x0+.233-.118*(1-f), y0-.482*t)] for t, f in ((.46, .84), (.66, .72), (1., .12))])          # the loose half of the card, where one strand is seen from the next
-    C = np.array([.55, 1., .85])[:, None, None]*np.asarray(tone, float)*np.ones((3, 2, 1))
-    f = bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ o < 0)
-    m.grid(P.roots, G, UV, C, True, flip=f)
-    m.grid(P.roots, G-o*.003, UV, C*.6, True, flip=not f)
+    """One lock of weed, wet root or rotten reed that hangs against an edge: five or six strands from one hold, each on its own, tangled at the top and thin at the foot, small leaves on
+    some. u: along the edge; o: outward; w: its breadth; k: its length. About 24 triangles. Strand by strand, because a cut-out card fills to a flat block in the distance."""
+    u, o, p = unit(np.asarray(u, float)), unit(np.asarray(o, float)), np.asarray(p, float)
+    v, tone = float(P.fibre.v("reed", CANE)), np.asarray(tone, float)
+    n = unit(o+Z*.55)
+    for _ in range(int(g.integers(3, 6))):
+        x, l = g.normal(0, .42), k*g.uniform(.45, 1.1)
+        a = p+u*w*x+o*g.uniform(.004, .02)
+        b = a-Z*l*g.uniform(.35, .55)+u*(w*.35*x+g.normal(0, .12)*l)+o*(.012+.07*l)
+        c = a-Z*l+u*(w*.5*x+g.normal(0, .16)*l)+o*g.uniform(.0, .06)*l
+        r, C = u*g.uniform(.0035, .0085)+Z*g.uniform(-.002, .002), tone*g.uniform(.55, 1.35)
+        q = np.array([a-r, a+r, b+r, a-r, b+r, b-r, b-r, b+r, c])
+        if np.cross(q[1]-q[0], q[2]-q[0]) @ o < 0: q = q[[1, 0, 2, 4, 3, 5, 7, 6, 8]]
+        m.tris(P.fibre.mat, q, [(0, v), (0, v+.001), (.1, v+.001), (0, v), (.1, v+.001), (.1, v), (.1, v), (.1, v+.001), (.2, v)], np.array([C*.7, C*.7, C, C*.7, C, C, C, C, C*.8]), np.tile(n, (9, 1)))
+        if g.random() < .35:                                # a leaf on it
+            e, d = b+(c-b)*g.uniform(-.5, .5), unit(u*g.choice((-1, 1))-Z*g.uniform(.2, .9)+o*.3)
+            s_ = unit(np.cross(o, d))*g.uniform(.007, .014)
+            h = g.uniform(.022, .045)
+            q = np.array([e, e+d*h*.5+s_, e+d*h, e, e+d*h, e+d*h*.5-s_])
+            if np.cross(q[1]-q[0], q[2]-q[0]) @ o < 0: q = q[[0, 2, 1, 3, 5, 4]]
+            m.tris(P.fibre.mat, q, [(0, v)]*6, C*V(1.15, 1.25, .9), np.tile(n, (6, 1)))
+    return m
+
+
+def barnacles(m, P, at, out, n=14, spread=.10, seed=0, r=(.008, .022)):
+    """A crust of barnacles on what stands in the water: small cones broken off at the top, a dark mouth in each, packed close in their middle. 20 triangles each."""
+    g, at, o = np.random.default_rng(seed), np.asarray(at, float), unit(np.asarray(out, float))
+    x = unit(np.cross(Z, o)+1e-9); y = np.cross(o, x)
+    v = P.skin.v("bone", .5)
+    for _ in range(n):
+        q, h = g.uniform(*r), g.normal(0, .5, 2)*spread
+        c, k, t = at+x*h[0]+y*h[1]*1.5, q*g.uniform(.7, 1.3), V(.86, .83, .74)*g.uniform(.5, 1.1)
+        A = np.linspace(0, TAU, 7)[:-1]+g.uniform(0, 1)
+        lo, hi = ([c+(x*math.cos(a)+y*math.sin(a))*e+o*z for a in A] for e, z in ((q, -.004), (q*.48, k)))
+        for i in range(6):
+            l = (i+1) % 6
+            s_ = .78 if i % 2 else 1.
+            m.quad(P.skin.mat, lo[i], lo[l], hi[l], hi[i], [(0, v), (.02, v), (.02, v), (0, v)], t*s_)
+        m.poly(P.skin.mat, hi, [(0, v)]*6, .12)
+    return m
 
 
 WEED = V(.50, .80, .26)
@@ -173,6 +202,20 @@ def moss_on(m, P, line, n=30, seed=0, long=(.10, .34), wide=(.16, .34), col=.95)
             e, w = p+u*g.normal(0, .06)+g.normal(0, .015, 3), g.uniform(*wide)*.28
             k = g.uniform(*long)
             lock(m, P, e-Z*k*.10, u, o if g.random() < .5 else -o, w*3.2, k*1.25, WEED*col*g.uniform(.55, 1.25), g)
+    return m
+
+
+def hug(m, P, at, axis, poles, r=.012, turns=3, slack=1., seed=0, col=1.):
+    """Turns of rope drawn tight round poles that lie side by side. at: a point; axis: the way they run; poles: [(across, up, radius)] of each, from `at`. 60 triangles a turn."""
+    from shapely import Point, union_all
+    g, x = np.random.default_rng(seed), unit(axis)
+    y = unit(np.cross(Z, x))
+    ring = union_all([Point(a, b).buffer(q+r*.8) for a, b, q in poles]).convex_hull.exterior
+    n = 14
+    for k in range(turns):
+        d = (k-(turns-1)/2)*r*2.05
+        L = [ring.interpolate(t, normalized=True) for t in np.linspace(0, 1, n+1)]
+        craft.rope(m, [np.asarray(at, float)+x*(d+r*1.1*i/n)+y*p.x*slack+Z*p.y*slack for i, p in enumerate(L)], r*g.uniform(.94, 1.06), P.fibre, sides=5, col=col*g.uniform(.85, 1.1), tail=False)
     return m
 
 
@@ -208,17 +251,17 @@ def bank(m, P, at, r=.22, h=.20, seed=0, long=0., yaw=0.):
     g, c = np.random.default_rng(seed+41), np.asarray(at, float)
     n, A = 18, np.linspace(0, TAU, 19)
     q = g.uniform(0, TAU, 4)
-    lump = lambda a, k: 1+.20*math.sin(3*a+q[0])+.13*math.sin(5*a+q[1]+k)+.07*math.sin(9*a+q[2])
+    lump = lambda a, k: 1+(.16*math.sin(3*a+q[0])+.11*math.sin(5*a+q[1]+k))*min(1, .4+.2*k)
     d = spin(yaw)
     G, C = [], []
     for k, (w, z, t) in enumerate(((.55, 1., .80), (1.05, .94, 1.), (1.45, .62, .92), (2.0, .26, .84), (2.8, .03, .74), (3.5, -.16, .66))):
         row = []
         for a in A:
             o = spin(a)
-            row.append(c+o*r*w*lump(a, k)+d*math.copysign(min(1, abs(o @ d)*3), o @ d)*long/2+Z*(h*z*(1+.22*math.sin(4*a+q[3]+k))))
+            row.append(c+o*r*w*lump(a, k)+d*math.copysign(min(1, abs(o @ d)*3), o @ d)*long/2+Z*(h*.62*z*(1+.14*math.sin(3*a+q[3]+k*.6))))
         G.append(row), C.append([t*(.86+.18*math.sin(6*a+k*2+q[1])) for a in A])
     G = np.array(G)
-    m.grid(P.mud or P.earth, G, G[..., :2]/1.5+np.array([G[..., 2]*.4, G[..., 2]*.3]).transpose(1, 2, 0), np.array(C)[..., None]*V(.82, .80, .76), True, flip=bool(np.cross(G[2, 1]-G[2, 0], G[3, 0]-G[2, 0])[2] < 0))
+    m.grid(P.mud or P.earth, G, G[..., :2]/1.5+np.array([G[..., 2]*.4, G[..., 2]*.3]).transpose(1, 2, 0), np.array(C)[..., None]*V(.58, .55, .51), True, flip=bool(np.cross(G[2, 1]-G[2, 0], G[3, 0]-G[2, 0])[2] < 0))
     v = float(P.fibre.v("reed", CANE))
     for _ in range(round(9+long*6)):                          # reed trodden into it
         a = g.uniform(0, TAU)

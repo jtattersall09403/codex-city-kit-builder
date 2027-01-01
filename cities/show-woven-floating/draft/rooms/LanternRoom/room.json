@@ -1019,7 +1019,37 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/31e2e48f46acfdd3",
+   "id": "show-woven-floating/f5776f17c8777fa5",
+   "mesh": "ARGWfDressLanternroomfurbunk100",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/5c32f55ad2b34f18",
+   "mesh": "ARGWfDressLanternroomfurbunk300",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/455daa4ae7d1ea62",
    "mesh": "ARGWfDressLanternroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -1035,9 +1065,9 @@
   }
  ],
  "cost": {
-  "triangles": 99361,
-  "draws": 13,
-  "placed": 28,
+  "triangles": 104025,
+  "draws": 12,
+  "placed": 30,
   "models": 2,
   "solids": 141
  }

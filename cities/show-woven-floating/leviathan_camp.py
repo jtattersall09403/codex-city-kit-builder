@@ -56,7 +56,7 @@ def build():
     # its neck comes down off the ridge beside the door and the head lies on the mud, jaw open: whoever comes in walks past its teeth
     sk, sa = b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([-1.0, -3.0, 0]), look-TAU/4-.16
     sk = sk*[1, 1, 0]+[0, 0, g_(sc, *sk[:2])-.10]
-    sc.put("Skull", TH.grime(O.skull(P, 3.3, 2, .62), lambda x, y: .0, .55), sk, sa, "the leviathan's skull", big=True)
+    sc.put("Skull", TH.grime(O.skull(P, 3.3, 2, .47), lambda x, y: .0, .55), sk, sa, "the leviathan's skull", big=True)
     neck = mesh.Mesh()
     nape = sk+spin(sa) @ np.array([0, .10, .98])
     a0 = top[0]+b
@@ -115,9 +115,9 @@ def build():
     flat = lambda x, y, s: max(abs(float(lie(x+a*s, y+c*s)[0])-float(lie(x, y)[0])) for a in (-1, 1) for c in (-1, 1))
     q = [(door+spin(look) @ np.array([g.uniform(.4, 5.5), g.normal(0, 1.5), 0]))[:2] for _ in range(70)]+[np.array([.6, -2.])+2.4*np.array([math.cos(a), math.sin(a)])*g.uniform(.45, 1.1) for a in g.uniform(0, math.tau, 26)]
     high = lambda x, y: float(lie(x, y)[0])
-    L_.litter(waste, P, 260, lambda g: tuple((door+spin(look) @ np.array([g.uniform(.3, 6.), g.normal(0, 1.7), 0]))[:2]), 3, .62, z=high)
-    L_.litter(waste, P, 150, lambda g: (lambda a, d: (.6+d*math.cos(a), -2.+d*math.sin(a)))(g.uniform(0, math.tau), g.uniform(1.0, 3.2)), 4, .60, z=high)
-    L_.litter(waste, P, 120, lambda g: tuple((b+path.at(float(g.uniform(.05, .9)))[0]*[1, 1, 0]+np.array([0, -4.2+float(g.normal(0, .9)), 0]))[:2]), 5, .55, z=high)
+    L_.litter(waste, P, 90, lambda g: tuple((door+spin(look) @ np.array([g.uniform(.3, 6.), g.normal(0, 1.7), 0]))[:2]), 3, .62, z=high)
+    L_.litter(waste, P, 60, lambda g: (lambda a, d: (.6+d*math.cos(a), -2.+d*math.sin(a)))(g.uniform(0, math.tau), g.uniform(1.0, 3.2)), 4, .60, z=high)
+    L_.litter(waste, P, 60, lambda g: tuple((b+path.at(float(g.uniform(.05, .9)))[0]*[1, 1, 0]+np.array([0, -4.2+float(g.normal(0, .9)), 0]))[:2]), 5, .55, z=high)
     for i in range(7):                                      # mud banked at the foot of every rib and along the hides, as a tent is banked against the wind
         pt, f_, l_, w_, h_ = path.at((i+.02)/6.04)
         for s in (-1, 1):
@@ -202,7 +202,7 @@ def build():
         sc.put("TrunkRack", F.rack(P, 4.8, 4.4, 3, "trunk", 2, depth=2.6) if i == 0 else None, (x, y, g_(sc, x, y)), a, "whole trunks leant together and hung with meat", big=True)
     sc.put("FishRack", F.rack(P, 2.4, 1.8, 3, seed=6), (-9.0, 6.4, g_(sc, -9.0, 6.4)), .8, "a rack of split fish")
     for i, (x, y, a) in enumerate(((6.2, 3.8, 2.2), (-12.2, 1.8, .4))):
-        sc.put(f"HideFrame{i}", hide_frame(P, i), (x, y, g_(sc, x, y)), a, "a hide laced in a frame to dry")
+        sc.put(f"HideFrame{i}", hide_frame(P, i), (x, y, g_(sc, x, y)), a, "a hide laced in a frame to dry", big=True)
     for i, (x, y) in enumerate(((-6.2, -4.2), (-1.0, -5.6), (6.6, -2.4))):
         sc.put("SmokePot", smoke_pot(P) if i == 0 else None, (x, y, g_(sc, x, y)), i*2., "a pot of marshweed that smoulders against the flies")
         sc.fires.append(dict(id=f"smoke-pot{i}", kind="smoke", at=[x, y, g_(sc, x, y)+.52], fixture="ARGWfSmokePot", what="grey and low, day and night"))
@@ -220,7 +220,7 @@ def build():
     for i, (x, y, a) in enumerate(((-16.4, .8, 1.1), (17.0, -1.2, 2.4))):
         sc.put("BoatOld", A.boat(P, 4.8, 1.1, 6, age=.75) if i == 0 else None, (x, y, 0), a, "an old boat of bundled reed")
         sc.put(f"Moor{i}", A.moor(P, 2.2, 1.0, i, to=((1.6, -.8), (-1.5, .6))[i]+(.4,)), (x+(-1.6, 1.8)[i], y+1.2, 0), 0., "a mooring stake")
-    sc.put("Weir", D.weir(P, [(13.2, 4.2), (15.4, 5.6), (17.8, 6.2), (20.2, 5.8)], -1.8, .75, 3, broken=.2), (0, 0, 0), 0., "stakes and withies that turn the fish")
+    sc.put("Weir", D.weir(P, [(13.2, 4.2), (15.4, 5.6), (17.8, 6.2), (20.2, 5.8)], -1.8, .75, 3, broken=.2), (0, 0, 0), 0., "stakes and withies that turn the fish", big=True)
     sc.put("Stairs", works_plank(P), (-17.9, -3.4, 0), .35, "a trunk laid to land by")
     sc.lamp("LampPost", F.lamp(P, "post", seed=2), (-12.6, 4.4, g_(sc, -12.6, 4.4)), .8, "lamp-post", what="a gourd lamp on a post")
     for i, (x, y, r, n) in enumerate(((-11.6, 6.8, 1.0, 12), (-14.6, 6.0, 1.2, 14), (-7.6, 8.6, 1.0, 10), (6.4, 6.6, .9, 10), (-10.0, 8.8, 1.2, 12))):

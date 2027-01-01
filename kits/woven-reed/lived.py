@@ -93,9 +93,9 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     """A skin with its hair on, on any surface: at(x, y) the point under it, way(x, y) the way it looks. Neck at +y. Pegged out on a wall, thrown on a bed: its rim curls up
     a little and is never quite flat. 140 triangles. fur: False for one that is scraped and bare."""
     way = way or (lambda x, y: Z)
-    if shaggy:                                               # long hair, for what lies where one sleeps or sits (drape.fur)
+    if shaggy or fur and P.pelt:                             # long hair (drape.fur); shaggy: with a body to its edge, for what lies where one sleeps or sits
         t = np.asarray(tone, float)
-        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.40+V(.055, .045, .030)), seed=seed, long=.085, n=32, lift=.008, near=True)
+        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.52+V(.065, .060, .048)), seed=seed, long=.085 if shaggy else .065, n=26, lift=.008, near=True, out=None if shaggy else np.asarray(way(0., 0.), float))
         return m
     at_ = _cell("skin")
     t = np.asarray(tone, float)

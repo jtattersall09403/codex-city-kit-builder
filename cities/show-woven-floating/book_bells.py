@@ -39,6 +39,12 @@ def build():
     look = -1.15
     sc.put("RaftRound", A.raft(P, 8.2, 8.2, round=True, floor="boards", seed=1), t, 0., "a round raft of bound reed", big=True)
     sc.put("TowerRead", W.round_(P, **TOWER, skin="painted", planes="sails", doors=(0.,), windows=((1.9, 2.0), (-1.9, 2.0), (.0, 5.2), (2.2, 5.6)), age=.15, seed=3, lean=.7, way=1.2), t+[0, 0, RAFT], look, "a reader's tower of painted hide on bent poles", big=True)
+    torn = mesh_()                                          # hides nobody has painted, tied over a tear
+    for i, (a_, z_, w_, l_) in enumerate(((1.28, 1.15, .62, 1.0), (-1.30, 1.2, .66, 1.1), (-2.55, 1.05, .6, .95))):
+        T_ = W.Turn(TOWER["r"], TOWER["h"], "quill", .7, 1.2)
+        R_ = T_.radius(z_)
+        L_.pelt(torn, P, lambda x, y, a_=a_, z_=z_, R_=R_: T_.at(a_+x/R_, T_.height(z_+y), .045+.02*math.sin(x*9+y*7)), w_*1.35, l_*1.2, (1.25, 1.08, .86), 5+i, lambda x, y, a_=a_, z_=z_, R_=R_: T_.out(a_+x/R_, T_.height(z_+y)), fur=False)
+    sc.put("TowerPatch", torn, t+[0, 0, RAFT], look, "pale hides tied over the tower's tears")
     at, _ = W.door_at(TOWER["r"], TOWER["h"], "quill", 0.)
     sc.door("read-tower", type("q", (), dict(id="TowerRoom")), spin(look) @ at+t+[0, 0, RAFT], look, "LeafPaint", "TowerRead", "the reader's door")
     sc.put("BellRead", B.bell(P, **BELL, seed=1), t+[.3, .3, -1.9], 0., "a clay bell full of air, hung under the raft", big=True)
@@ -100,7 +106,7 @@ def build():
     sc.put("StallShade", F.shade(P, 2.6, 1.9, 2.4, 5), t+[3.0, -1.3, RAFT], 1.15, "a mat on four poles")
     sc.put("BellStrings", F.strings(P, 7, 1.3, 1.5, 4, "bell"), c+[3.9, -3.3, RAFT+2.45], .7, "clay bells on cords: they ring before a stranger does")
     sc.put("BellPosts", posts(P, 1.7, 2.45), c+[3.9, -3.3, RAFT], .7, "two poles")
-    for i, (x, y) in enumerate(((-12.6, -6.4), (8.6, -12.8), (14.0, 4.2), (-7.4, 14.4))):
+    for i, (x, y) in enumerate(((-13.2, -6.6), (8.6, -12.8), (14.0, 4.2), (-7.4, 14.4))):
         sc.put(f"Moor{i}", A.moor(P, 9.2, 1.2, 10+i, to=((2.0, 1.2), (-1.8, 1.6), (-1.6, -1.6), (1.8, -1.6))[i]+(.4,)), (x, y, 0), 0., "a mooring stake")
     for i in range(3):
         sc.put(f"Basket{i}", A.hung_net(P, 1.2+.5*i, i, "shell" if i % 2 else "jars"), c+spin(1.4*i+2.) @ np.array([4.6, 0, -.35]), 0., "eels and jars kept in the cool under the deck")
@@ -235,15 +241,17 @@ def riders(P):
     T = W.Turn(CONE["r"], CONE["h"], "cone")
     S, out = T.surface(0, TAU, 0, .97)
     cover.skin(m, S, P.fibre, "reed", out, wide=.8, high=1.4, along="t", col=P.age(.6)*.32, off=.05)
+    S_, o_ = T.surface(0, TAU, .26, .97)
+    cover.skin(m, S_, P.fibre, "reed", o_, wide=.8, high=1.4, along="t", col=P.age(.6)*.26, off=.15)          # a mat behind the upper blades, so that no day shows past them
     V = [PT.blade(P, 3.5, .92, 40+i) for i in range(9)]
     g = np.random.default_rng(5)
-    for tier, (z, n, off) in enumerate(((.02, 22, .13), (.30, 17, .24), (.57, 11, .33))):
+    for tier, (z, n, off) in enumerate(((.02, 22, .13), (.30, 18, .19), (.57, 12, .24))):
         for i in range(n):
             a = TAU*(i+.5*(tier % 2)+g.uniform(-.12, .12))/n
             if tier == 0 and abs(math.remainder(a, TAU)) < .24:
                 continue
             t0, t1 = T.height(z*CONE["h"]+g.uniform(-.1, .1)), T.height((z+.34)*CONE["h"])
-            p, q = T.at(a, t0, off), T.at(a, t1, off+.10)
+            p, q = T.at(a, t0, off), T.at(a, t1, off+.05)
             up = q-p
             up = up/np.linalg.norm(up)
             W.tilt(m, V[int(g.integers(9))], p+up*1.76, up, np.cross(out(a/TAU, .3), up)*1.)

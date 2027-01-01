@@ -11,7 +11,7 @@ import things as TH
 import woven as W
 from place import Room, Scene, Yard, islets, r3, spin
 from items import ITEMS
-from lite import cover
+from lite import cover, craft, drape, works
 from stock import THREE as P, mesh
 
 Z = np.array([0, 0, 1.])
@@ -44,6 +44,16 @@ def build():
     hall = (-2.0, 1.6, DECK)
     ha = .28
     sc.put("MootHall", W.run(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "lattice"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.4167, age=.16, seed=4), hall, ha, "the moot hall: bent bundles under thatch", big=True)
+    porch = W.run(P, [(0, -7.55), (0, -6.12)], HALL["w"]+.10, HALL["h"]+.08, ends=("open", None), age=.16, seed=14, bays=1)          # its deep porch, under a roof of its own
+    for s in (-1, 1):                                       # the barge poles cross over its brow
+        works.pole(porch, (-s*.95, -7.66, HALL["h"]-.62), (s*.62, -7.62, HALL["h"]+.88), .07, P.wood, seed=3+s, sides=8, taper=.8)
+    craft.lashing(porch, np.array([0, -7.63, HALL["h"]+.22]), np.array([0, 1., 0]), .24, .26, 6, .018, P.fibre)
+    for i, (x0, x1, d_) in enumerate(((-1.75, -.05, .55), (.05, 1.75, .50), (-.95, .95, .30))):          # old net in swags under it, and what they hung there for luck
+        z0, z1 = (HALL["h"]*math.sqrt(max(0, 1-(x/3.02)**2))-.24 for x in (x0, x1))
+        L_.swag(porch, P, (x0, -7.58, z0), (x1, -7.58, z1), d_, .3, 7+i)
+    for i, x in enumerate((-1.75, 0., 1.75)):
+        porch.add(F.strings(P, 1, (.85, 1.2, .85)[i], .02, 5+i), (x, -7.60, HALL["h"]*math.sqrt(1-(x/3.02)**2)-.26))
+    sc.put("MootPorch", porch, hall, ha, "the porch of the moot hall, hung with old net and shell", big=True)
     top = spin(ha) @ np.array([0, 3.6, 0])+hall
     sc.put("Vane", W.vane(P, 5.2, 1.3, 2), top+[0, 0, HALL["h"]-.35], ha+.5, "a leaf of bound reed over the hall, to steer by", big=True)
     sc.put("LeafMat", W.leaf(P, seed=1), (0, 0, -200), 0., "a door of mat in a pole frame", sig="DOOR")
@@ -71,9 +81,9 @@ def build():
     sc.put("StallShade", F.shade(P, 2.9, 2.2, 2.5, 3), (3.8, -8.0, DECK), 2.75, "a mat on four poles over the counter")
     sc.stall = S
     sc.put("Strings", F.strings(P, 7, 1.2, 1.6, 4), spin(2.75) @ np.array([0, -.95, 2.28])+[3.8, -8.0, DECK], 2.75, "shells on cords under the shade")
-    sc.put("Under", A.under(P, main, 5.0, 4, 5, 5), (0, 0, 0), 0., "ropes to the anchors, and what hangs in the cool under the island", big=True)
+    sc.put("Under", A.under(P, main, 5.0, 4, 3, 4), (0, 0, 0), 0., "ropes to the anchors, and what hangs in the cool under the island", big=True)
     # posts along its near edge with a slack rope between them, and what is tied there for the day
-    from lite import craft, works
+
     e_ = A._smooth([np.array([*p, 0.]) for p in main], 1) if False else [np.array([*p, 0.]) for p in main]
     e_ = [p*(1-.55/np.hypot(*p[:2])) for p in e_ if p[1] < -2.5]
     e_ = sorted(e_, key=lambda p: math.atan2(p[1], p[0]))
@@ -123,7 +133,7 @@ def build():
     for i, (x, y, a, k) in enumerate(((-15.6, -4.2, 1.42, 0), (-13.0, 7.4, .95, 1), (-18.4, 1.6, 1.36, 0), (24.6, 2.4, .5, 1), (-1.6, -18.4, .12, 0), (-11.4, -16.6, .42, 1))):
         l = (5.0, 3.8)[k]
         sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k, greens=True) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed", big=True)
-        for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=.60, kind="rice", high=.72, z=.16):
+        for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=.85, kind="rice", high=.72, z=.16):
             if k == 1:
                 break
             sc.plants.append(dict(id=r["id"], kind="rice" if k == 0 or i == 1 else "fern", at=r["at"], tall=max(.5, r["high"]) if k == 0 or i == 1 else .5, turn=r["turn"]))
@@ -182,7 +192,7 @@ def build():
 
 def post(P, h=2.35):
     m = mesh.Mesh()
-    from lite import works
+
     works.pole(m, (0, 0, -.3), (.02, 0, h), .05, P.wood, seed=3)
     m.solid((0, 0, h/2), (.12, .12, h))
     return m
@@ -310,6 +320,19 @@ def home_room():
     p, a = L_.wall(T, 1.95, .05, .34)
     cover.bundle(m, [p, p+[0, 0, .8], T.at(1.95, T.height(1.75), -.24)], .11, P.fibre, tie=.5, sides=8, col=P.age(0)*1.15, brush=(False, True), seed=4)      # reed for the next mending, this year's
     m.add(L_.rolls(P, 3, .85, .085, 4, "mat"), (1.86, -.98, 0), 1.0)
+    def beam():                                             # two posts as thick as a thigh and the beam lashed over them, which carries the shelf, the nets and the night's cloths
+        q = mesh.Mesh()
+        for s in (-1, 1):
+            cover.bundle(q, [(s*.98, 2.06, 0), (s*.97, 2.03, 1.0), (s*.95, 1.98, 2.02)], .092, P.fibre, tie=.50, sides=9, seed=6+s, col=P.age(.22)*.82, rope=.014, turns=4, row="reed")
+            craft.lashing(q, np.array([s*.95, 1.90, 2.04]), np.array([0, 0, 1.]), .24, .26, 6, .016, P.fibre)
+            works.pole(q, (s*.90, 1.97, 2.05), (s*.62, 1.30, 2.62), .036, P.wood, seed=int(s*5))
+        works.pole(q, (-1.22, 1.93, 2.07), (1.22, 1.93, 2.07), .062, P.wood, seed=3, sides=9)
+        for i, (x, k, w_) in enumerate(((-.58, "ochre", .44), (-.12, "teal", .30))):          # cloths airing over it, one over the other
+            wool, band = L_.DYES[k]
+            drape.over(q, (x-w_/2, 1.93, 2.08), (x+w_/2, 1.93, 2.08), .46+.10*i, P.weave, col=wool, seed=i+2, r=.066, stripes=[(.40, .45, band), (.50, .53, band)])
+        return q
+    r.apart("Beam", beam, (0, 0, 0))
+    TH.grime(m, lambda x, y: 0. if math.hypot(x, y) > 2.38 else -9., .75, (.34, .27, .20))          # soot and wet drawn up the wall's foot
     r.stores(P, 2.18, 2.22, 1, 4)
     r.stores(P, .96, 2.24, 4, 3)
     r.litter(P, 130, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.6*math.sqrt(g.uniform(.12, 1))), 6)

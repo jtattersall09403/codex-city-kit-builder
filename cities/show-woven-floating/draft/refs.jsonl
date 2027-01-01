@@ -1,5 +1,6 @@
 {"id": "show-woven-floating/06551825ca0dab26", "key": "ARGWfIslandMoot", "section": "reed-island", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "an island of cut reed, its edge swept up at three corners"}
 {"id": "show-woven-floating/b97aae11001a99cb", "key": "ARGWfMootHall", "section": "reed-island", "pos": [-140.0, 112.0, 43.4], "turn": -0.28, "scale": 1.0, "what": "the moot hall: bent bundles under thatch"}
+{"id": "show-woven-floating/da86c301ccdb6d15", "key": "ARGWfMootPorch", "section": "reed-island", "pos": [-140.0, 112.0, 43.4], "turn": -0.28, "scale": 1.0, "what": "the porch of the moot hall, hung with old net and shell"}
 {"id": "show-woven-floating/e6062d7d436c1282", "key": "ARGWfVane", "section": "reed-island", "pos": [-209.6, 354.2, 340.9], "turn": -0.78, "scale": 1.0, "what": "a leaf of bound reed over the hall, to steer by"}
 {"id": "show-woven-floating/6130f545bfa9b58d", "key": "ARGWfMast", "section": "reed-island", "pos": [518.0, 252.0, 43.4], "turn": -0.5, "scale": 1.0, "what": "the mark the island is steered by"}
 {"id": "show-woven-floating/94df984af77645ea", "key": "ARGWfRackLong", "section": "reed-island", "pos": [322.0, 392.0, 43.4], "turn": -0.25, "scale": 1.0, "what": "a rack of split fish"}
@@ -265,6 +266,7 @@
 {"id": "show-woven-floating/9b1e3e88e0db52c3", "key": "ARGWfHungFish1", "section": "reed-island", "pos": [633.1, 646.8, 133.2], "turn": -1.769055, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/422e9c42754e3079", "key": "ARGWfRaftRound", "section": "book-bells", "pos": [13475.0, -245.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a round raft of bound reed"}
 {"id": "show-woven-floating/1ddbee49f1cd20ca", "key": "ARGWfTowerRead", "section": "book-bells", "pos": [13475.0, -245.0, 32.2], "turn": 1.15, "scale": 1.0, "what": "a reader's tower of painted hide on bent poles"}
+{"id": "show-woven-floating/08d343d0f14091e1", "key": "ARGWfTowerPatch", "section": "book-bells", "pos": [13475.0, -245.0, 32.2], "turn": 1.15, "scale": 1.0, "what": "pale hides tied over the tower's tears"}
 {"id": "show-woven-floating/943f66ace364dd43", "key": "ARGWfLeafPaint", "section": "book-bells", "pos": [13543.6, -398.3, 32.2], "turn": -0.420796, "scale": 1.0, "what": "a painted door"}
 {"id": "show-woven-floating/dffb5208c036394c", "key": "ARGWfBellRead", "section": "book-bells", "pos": [13496.0, -224.0, -133.0], "turn": -0.0, "scale": 1.0, "what": "a clay bell full of air, hung under the raft"}
 {"id": "show-woven-floating/e0716e49b6e51072", "key": "ARGWfTethers", "section": "book-bells", "pos": [13475.0, -245.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the ropes a bell hangs by"}
@@ -296,7 +298,7 @@
 {"id": "show-woven-floating/55fa594976574124", "key": "ARGWfStallShadeBB", "section": "book-bells", "pos": [13685.0, -336.0, 32.2], "turn": -1.15, "scale": 1.0, "what": "a mat on four poles"}
 {"id": "show-woven-floating/6ee7112aae440681", "key": "ARGWfBellStrings", "section": "book-bells", "pos": [14168.0, 455.0, 203.7], "turn": -0.7, "scale": 1.0, "what": "clay bells on cords: they ring before a stranger does"}
 {"id": "show-woven-floating/58ebe5de1ef24c10", "key": "ARGWfBellPosts", "section": "book-bells", "pos": [14168.0, 455.0, 32.2], "turn": -0.7, "scale": 1.0, "what": "two poles"}
-{"id": "show-woven-floating/9f0b5a400c03f96d", "key": "ARGWfMoor0BB", "section": "book-bells", "pos": [13118.0, -448.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake"}
+{"id": "show-woven-floating/98f830f3c452fe28", "key": "ARGWfMoor0BB", "section": "book-bells", "pos": [13076.0, -462.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake"}
 {"id": "show-woven-floating/bd77504f3f36eb18", "key": "ARGWfMoor1BB", "section": "book-bells", "pos": [14602.0, -896.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake"}
 {"id": "show-woven-floating/f9cdaf39855bbf54", "key": "ARGWfMoor2BB", "section": "book-bells", "pos": [14980.0, 294.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake"}
 {"id": "show-woven-floating/8fe5a29e86cf9bb0", "key": "ARGWfMoor3BB", "section": "book-bells", "pos": [13482.0, 1008.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake"}
@@ -632,6 +634,7 @@
 {"id": "show-woven-floating/9cf8d6ea22a45074", "key": "ARGWfWalkSteps", "section": "tower-and-shell", "pos": [13829.2, 13890.1, 0.0], "turn": -2.51402, "scale": 1.0, "what": "steps down to the silt"}
 {"id": "show-woven-floating/044998de27dd4d10", "key": "ARGWfArm0", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "one arm of the trap"}
 {"id": "show-woven-floating/7b6eac99fa00e3a3", "key": "ARGWfArm1", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "one arm of the trap"}
+{"id": "show-woven-floating/d395eca42ba6f79c", "key": "ARGWfTrapLeant", "section": "tower-and-shell", "pos": [14994.3, 13011.8, -29.4], "turn": -0.6, "scale": 1.0, "what": "a trap stood against the fence"}
 {"id": "show-woven-floating/50bc3040ebbead88", "key": "ARGWfOuterFence", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "an outer fence of the trap"}
 {"id": "show-woven-floating/60dad1c2ecfd2189", "key": "ARGWfRingWall", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the pound under the hall"}
 {"id": "show-woven-floating/7434aaa8c6241f09", "key": "ARGWfShellDome", "section": "tower-and-shell", "pos": [14868.0, 14308.0, 43.4], "turn": 3.021593, "scale": 1.0, "what": "a dome scaled with waste shell"}

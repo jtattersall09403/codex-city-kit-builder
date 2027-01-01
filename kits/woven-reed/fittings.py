@@ -57,7 +57,7 @@ def hearth(P, r=.62, seed=0, stones=0, pot=True):
     run = np.r_[0, np.cumsum([abs(a[0]-b[0])*r+abs(a[1]-b[1]) for a, b in zip(prof, prof[1:])])]
     m.grid(P.earth, G, np.array([[(j/n*2, s/1.5) for j in range(n+1)] for s in run]), col, True)
     A_ = np.linspace(0, TAU, 17)
-    fire.fire(m, (0, 0, .115), r*.66, P.ember, P.wood, logs=5, seed=seed)          # ash, live coals and logs burnt through
+    fire.fire(m, (0, 0, .115), r*.58, P.ember, P.wood, logs=5, seed=seed)          # ash, live coals and logs burnt through
     foot = np.array([[spin(a)*r*(q+.09*k*math.sin(5*a+seed)*math.cos(3*a)+.05*k*g.normal())+Z*z for a in A_] for q, z, k in ((1.12, .055, 0), (1.26, .024, .5), (1.46, .004, 1))])          # clay and soot trodden out round its foot
     foot[:, -1] = foot[:, 0]
     m.grid(P.earth, foot, np.array([[(a, q) for a in A_] for q in (0, .1, .25)]), np.array([.16, .22, .20])[:, None]*np.ones(17), True)
@@ -128,9 +128,8 @@ def log_seat(P, l=1.9, r=.21, seed=0, age=.1):
     for i in range(round(l*9)):                             # stalks that have sprung from it
         a, x = g.uniform(.2, math.pi-.2), g.uniform(-l*.46, l*.46)
         o = V(0, math.cos(a), math.sin(a))
-        p = V(x, 0, r+.03)+o*r*1.0
-        s_ = np.cross(o, V(1, 0, 0))*.07
-        cover.fringe(m, p-s_, p+s_, V(1 if i % 2 else -1, 0, 0)+o*.12, g.uniform(.2, .45), o, P.fibre, P.age(age+.2)*g.uniform(.6, 1.1), g)
+        p, d_, l_ = V(x, 0, r+.03)+o*r*.97, V(1 if i % 2 else -1, 0, 0)+np.cross(o, V(1, 0, 0))*g.normal(0, .16), g.uniform(.14, .34)
+        craft.rope(m, [p, p+d_*l_*.5+o*.012, p+d_*l_+o*g.uniform(.01, .06)], g.uniform(.0028, .0042), P.fibre, "reed", sides=3, col=P.age(age+.1)*g.uniform(.7, 1.15), tail=False)
     for x in (-l*.32, l*.32):
         for s in (-1, 1):
             _pole(m, P, (x, s*r*.85, -.02), (x, s*r*.62, .13), .05, seed+int(x*9))
@@ -488,10 +487,9 @@ def float_lamp(P, seed=0):
         cover.bundle(m, [spin(a)*r_+Z*z_ for a in np.linspace(0, TAU, 13)], t_, P.fibre, tie=.35, sides=7, seed=seed, col=P.age(.45)*.72, rope=0)
         ring_ties(m, P, r_, z_, t_*1.03, 7, seed, .011, 3)
     m.poly(P.fibre.mat, [spin(a)*.20+Z*.10 for a in np.linspace(0, TAU, 9)[:-1]], None, P.age(.5)*.3)
-    for i in range(14):                                     # its loose ends trail
-        a, g_ = i*TAU/14, .10+.05*(i % 3)
-        o, t = spin(a), spin(a+TAU/4)*.07
-        cover.fringe(m, o*.47-t+Z*.07, o*.47+t+Z*.07, unit(o*.6-Z), g_+.12, o+Z*.3, P.fibre, P.age(.3)*.7)
+    from afloat import tufts
+    A_ = np.linspace(0, TAU, 17)                            # its loose ends trail
+    tufts(m, P, [spin(a)*.485+Z*.10 for a in A_], [spin(a) for a in A_], .42, (.08, .15), seed, 8, (.86, .70, .44))
     for a in range(4):
         q = spin(a*TAU/4+TAU/8)
         _pole(m, P, q*.21+Z*.06, q*.05+Z*.92, .018, a, sides=5)

@@ -14,8 +14,8 @@
   "id": "reed-island/rice0-0-1",
   "kind": "rice",
   "at": [
-   -1072.0,
-   -407.2,
+   -1069.4,
+   -389.9,
    11.2
   ],
   "tall": 0.73,
@@ -25,8 +25,8 @@
   "id": "reed-island/rice0-0-2",
   "kind": "rice",
   "at": [
-   -1066.2,
-   -368.3,
+   -1061.0,
+   -333.7,
    11.2
   ],
   "tall": 0.78,
@@ -36,8 +36,8 @@
   "id": "reed-island/rice0-0-3",
   "kind": "rice",
   "at": [
-   -1053.2,
-   -324.7,
+   -1045.3,
+   -272.8,
    11.2
   ],
   "tall": 0.76,
@@ -47,188 +47,122 @@
   "id": "reed-island/rice0-0-4",
   "kind": "rice",
   "at": [
-   -1050.4,
-   -282.6,
+   -1039.9,
+   -213.3,
    11.2
   ],
   "tall": 0.65,
   "turn": 2.66
  },
  {
-  "id": "reed-island/rice0-0-5",
+  "id": "reed-island/rice0-1-0",
   "kind": "rice",
   "at": [
-   -1042.5,
-   -249.6,
+   -1108.8,
+   -421.8,
    11.2
   ],
   "tall": 0.74,
   "turn": 4.07
  },
  {
-  "id": "reed-island/rice0-0-6",
+  "id": "reed-island/rice0-1-1",
   "kind": "rice",
   "at": [
-   -1037.1,
-   -202.1,
+   -1100.8,
+   -357.0,
    11.2
   ],
   "tall": 0.83,
   "turn": 6.16
  },
  {
-  "id": "reed-island/rice0-1-0",
+  "id": "reed-island/rice0-1-2",
   "kind": "rice",
   "at": [
-   -1112.7,
-   -423.5,
+   -1093.6,
+   -297.2,
    11.2
   ],
   "tall": 0.75,
   "turn": 2.44
  },
  {
-  "id": "reed-island/rice0-1-1",
+  "id": "reed-island/rice0-1-3",
   "kind": "rice",
   "at": [
-   -1107.7,
-   -387.3,
+   -1085.9,
+   -243.7,
    11.2
   ],
   "tall": 0.71,
   "turn": 1.95
  },
  {
-  "id": "reed-island/rice0-1-2",
+  "id": "reed-island/rice0-1-4",
   "kind": "rice",
   "at": [
-   -1102.1,
-   -342.2,
+   -1077.6,
+   -181.3,
    11.2
   ],
   "tall": 0.81,
   "turn": 2.25
  },
  {
-  "id": "reed-island/rice0-1-3",
+  "id": "reed-island/rice0-2-0",
   "kind": "rice",
   "at": [
-   -1091.7,
-   -300.4,
+   -1153.0,
+   -439.8,
    11.2
   ],
   "tall": 0.73,
   "turn": 2.12
  },
  {
-  "id": "reed-island/rice0-1-4",
+  "id": "reed-island/rice0-2-1",
   "kind": "rice",
   "at": [
-   -1089.6,
-   -260.0,
+   -1148.3,
+   -382.1,
    11.2
   ],
   "tall": 0.63,
   "turn": 3.92
  },
  {
-  "id": "reed-island/rice0-1-5",
+  "id": "reed-island/rice0-2-2",
   "kind": "rice",
   "at": [
-   -1083.3,
-   -221.6,
+   -1139.4,
+   -326.3,
    11.2
   ],
   "tall": 0.77,
   "turn": 1.5
  },
  {
-  "id": "reed-island/rice0-1-6",
+  "id": "reed-island/rice0-2-3",
   "kind": "rice",
   "at": [
-   -1070.5,
-   -173.2,
+   -1123.9,
+   -260.6,
    11.2
   ],
   "tall": 0.66,
   "turn": 0.94
  },
  {
-  "id": "reed-island/rice0-2-0",
+  "id": "reed-island/rice0-2-4",
   "kind": "rice",
   "at": [
-   -1156.5,
-   -440.5,
+   -1120.7,
+   -205.2,
    11.2
   ],
   "tall": 0.63,
   "turn": 0.33
- },
- {
-  "id": "reed-island/rice0-2-1",
-  "kind": "rice",
-  "at": [
-   -1146.1,
-   -400.0,
-   11.2
-  ],
-  "tall": 0.6,
-  "turn": 3.65
- },
- {
-  "id": "reed-island/rice0-2-2",
-  "kind": "rice",
-  "at": [
-   -1143.2,
-   -359.0,
-   11.2
-  ],
-  "tall": 0.63,
-  "turn": 5.92
- },
- {
-  "id": "reed-island/rice0-2-3",
-  "kind": "rice",
-  "at": [
-   -1132.9,
-   -317.4,
-   11.2
-  ],
-  "tall": 0.73,
-  "turn": 5.83
- },
- {
-  "id": "reed-island/rice0-2-4",
-  "kind": "rice",
-  "at": [
-   -1132.3,
-   -274.3,
-   11.2
-  ],
-  "tall": 0.7,
-  "turn": 2.67
- },
- {
-  "id": "reed-island/rice0-2-5",
-  "kind": "rice",
-  "at": [
-   -1126.1,
-   -231.0,
-   11.2
-  ],
-  "tall": 0.82,
-  "turn": 2.89
- },
- {
-  "id": "reed-island/rice0-2-6",
-  "kind": "rice",
-  "at": [
-   -1116.1,
-   -188.7,
-   11.2
-  ],
-  "tall": 0.71,
-  "turn": 4.94
  },
  {
   "id": "reed-island/rice2-0-0",
@@ -245,8 +179,8 @@
   "id": "reed-island/rice2-0-1",
   "kind": "rice",
   "at": [
-   -1274.0,
-   -4.5,
+   -1270.3,
+   12.6,
    11.2
   ],
   "tall": 0.62,
@@ -256,8 +190,8 @@
   "id": "reed-island/rice2-0-2",
   "kind": "rice",
   "at": [
-   -1265.4,
-   33.3,
+   -1258.1,
+   67.5,
    11.2
   ],
   "tall": 0.72,
@@ -267,8 +201,8 @@
   "id": "reed-island/rice2-0-3",
   "kind": "rice",
   "at": [
-   -1256.4,
-   75.9,
+   -1245.4,
+   127.3,
    11.2
   ],
   "tall": 0.68,
@@ -278,188 +212,122 @@
   "id": "reed-island/rice2-0-4",
   "kind": "rice",
   "at": [
-   -1246.6,
-   122.1,
+   -1231.9,
+   190.6,
    11.2
   ],
   "tall": 0.67,
   "turn": 1.18
  },
  {
-  "id": "reed-island/rice2-0-5",
+  "id": "reed-island/rice2-1-0",
   "kind": "rice",
   "at": [
-   -1237.9,
-   157.0,
+   -1314.4,
+   -11.0,
    11.2
   ],
   "tall": 0.8,
   "turn": 4.87
  },
  {
-  "id": "reed-island/rice2-0-6",
+  "id": "reed-island/rice2-1-1",
   "kind": "rice",
   "at": [
-   -1232.0,
-   198.4,
+   -1304.8,
+   47.6,
    11.2
   ],
   "tall": 0.69,
   "turn": 4.36
  },
  {
-  "id": "reed-island/rice2-1-0",
+  "id": "reed-island/rice2-1-2",
   "kind": "rice",
   "at": [
-   -1313.9,
-   -22.4,
+   -1287.2,
+   102.5,
    11.2
   ],
   "tall": 0.63,
   "turn": 5.56
  },
  {
-  "id": "reed-island/rice2-1-1",
+  "id": "reed-island/rice2-1-3",
   "kind": "rice",
   "at": [
-   -1309.1,
-   25.2,
+   -1278.7,
+   167.3,
    11.2
   ],
   "tall": 0.74,
   "turn": 2.55
  },
  {
-  "id": "reed-island/rice2-1-2",
+  "id": "reed-island/rice2-1-4",
   "kind": "rice",
   "at": [
-   -1298.9,
-   64.4,
+   -1264.8,
+   223.5,
    11.2
   ],
   "tall": 0.79,
   "turn": 2.75
  },
  {
-  "id": "reed-island/rice2-1-3",
+  "id": "reed-island/rice2-2-0",
   "kind": "rice",
   "at": [
-   -1289.4,
-   109.1,
+   -1359.0,
+   -26.4,
    11.2
   ],
   "tall": 0.78,
   "turn": 3.13
  },
  {
-  "id": "reed-island/rice2-1-4",
+  "id": "reed-island/rice2-2-1",
   "kind": "rice",
   "at": [
-   -1279.2,
-   147.8,
+   -1345.1,
+   29.5,
    11.2
   ],
   "tall": 0.71,
   "turn": 1.36
  },
  {
-  "id": "reed-island/rice2-1-5",
+  "id": "reed-island/rice2-2-2",
   "kind": "rice",
   "at": [
-   -1269.5,
-   182.8,
+   -1331.8,
+   81.6,
    11.2
   ],
   "tall": 0.75,
   "turn": 2.87
  },
  {
-  "id": "reed-island/rice2-1-6",
+  "id": "reed-island/rice2-2-3",
   "kind": "rice",
   "at": [
-   -1264.6,
-   232.7,
+   -1323.1,
+   148.6,
    11.2
   ],
   "tall": 0.67,
   "turn": 6.12
  },
  {
-  "id": "reed-island/rice2-2-0",
+  "id": "reed-island/rice2-2-4",
   "kind": "rice",
   "at": [
-   -1360.6,
-   -29.0,
+   -1310.8,
+   203.7,
    11.2
   ],
   "tall": 0.68,
   "turn": 1.23
- },
- {
-  "id": "reed-island/rice2-2-1",
-  "kind": "rice",
-  "at": [
-   -1348.7,
-   7.2,
-   11.2
-  ],
-  "tall": 0.73,
-  "turn": 0.71
- },
- {
-  "id": "reed-island/rice2-2-2",
-  "kind": "rice",
-  "at": [
-   -1344.7,
-   47.7,
-   11.2
-  ],
-  "tall": 0.6,
-  "turn": 2.83
- },
- {
-  "id": "reed-island/rice2-2-3",
-  "kind": "rice",
-  "at": [
-   -1333.5,
-   93.0,
-   11.2
-  ],
-  "tall": 0.7,
-  "turn": 5.89
- },
- {
-  "id": "reed-island/rice2-2-4",
-  "kind": "rice",
-  "at": [
-   -1323.9,
-   136.5,
-   11.2
-  ],
-  "tall": 0.73,
-  "turn": 3.18
- },
- {
-  "id": "reed-island/rice2-2-5",
-  "kind": "rice",
-  "at": [
-   -1312.2,
-   179.1,
-   11.2
-  ],
-  "tall": 0.75,
-  "turn": 3.49
- },
- {
-  "id": "reed-island/rice2-2-6",
-  "kind": "rice",
-  "at": [
-   -1305.8,
-   211.4,
-   11.2
-  ],
-  "tall": 0.81,
-  "turn": 4.93
  },
  {
   "id": "reed-island/rice4-0-0",
@@ -476,8 +344,8 @@
   "id": "reed-island/rice4-0-1",
   "kind": "rice",
   "at": [
-   -217.3,
-   -1341.5,
+   -199.9,
+   -1339.4,
    11.2
   ],
   "tall": 0.78,
@@ -487,8 +355,8 @@
   "id": "reed-island/rice4-0-2",
   "kind": "rice",
   "at": [
-   -173.2,
-   -1335.0,
+   -138.4,
+   -1330.8,
    11.2
   ],
   "tall": 0.8,
@@ -498,8 +366,8 @@
   "id": "reed-island/rice4-0-3",
   "kind": "rice",
   "at": [
-   -136.0,
-   -1328.8,
+   -83.8,
+   -1322.5,
    11.2
   ],
   "tall": 0.82,
@@ -509,188 +377,122 @@
   "id": "reed-island/rice4-0-4",
   "kind": "rice",
   "at": [
-   -89.1,
-   -1322.2,
+   -19.7,
+   -1313.8,
    11.2
   ],
   "tall": 0.62,
   "turn": 3.83
  },
  {
-  "id": "reed-island/rice4-0-5",
+  "id": "reed-island/rice4-1-0",
   "kind": "rice",
   "at": [
-   -50.0,
-   -1317.4,
+   -233.7,
+   -1299.6,
    11.2
   ],
   "tall": 0.74,
   "turn": 0.84
  },
  {
-  "id": "reed-island/rice4-0-6",
+  "id": "reed-island/rice4-1-1",
   "kind": "rice",
   "at": [
-   -10.0,
-   -1315.7,
+   -176.3,
+   -1295.8,
    11.2
   ],
   "tall": 0.7,
   "turn": 6.02
  },
  {
-  "id": "reed-island/rice4-1-0",
+  "id": "reed-island/rice4-1-2",
   "kind": "rice",
   "at": [
-   -245.3,
-   -1306.0,
+   -118.4,
+   -1290.7,
    11.2
   ],
   "tall": 0.71,
   "turn": 4.03
  },
  {
-  "id": "reed-island/rice4-1-1",
+  "id": "reed-island/rice4-1-3",
   "kind": "rice",
   "at": [
-   -198.1,
-   -1297.8,
+   -53.9,
+   -1280.4,
    11.2
   ],
   "tall": 0.64,
   "turn": 5.84
  },
  {
-  "id": "reed-island/rice4-1-2",
+  "id": "reed-island/rice4-1-4",
   "kind": "rice",
   "at": [
-   -160.9,
-   -1292.7,
+   0.7,
+   -1273.2,
    11.2
   ],
   "tall": 0.7,
   "turn": 1.36
  },
  {
-  "id": "reed-island/rice4-1-3",
+  "id": "reed-island/rice4-2-0",
   "kind": "rice",
   "at": [
-   -117.3,
-   -1286.7,
+   -268.0,
+   -1264.9,
    11.2
   ],
   "tall": 0.62,
   "turn": 2.89
  },
  {
-  "id": "reed-island/rice4-1-4",
+  "id": "reed-island/rice4-2-1",
   "kind": "rice",
   "at": [
-   -78.3,
-   -1286.3,
+   -211.6,
+   -1262.4,
    11.2
   ],
   "tall": 0.63,
   "turn": 6.05
  },
  {
-  "id": "reed-island/rice4-1-5",
+  "id": "reed-island/rice4-2-2",
   "kind": "rice",
   "at": [
-   -31.7,
-   -1279.1,
+   -147.7,
+   -1253.2,
    11.2
   ],
   "tall": 0.76,
   "turn": 0.26
  },
  {
-  "id": "reed-island/rice4-1-6",
+  "id": "reed-island/rice4-2-3",
   "kind": "rice",
   "at": [
-   10.2,
-   -1273.0,
+   -88.4,
+   -1244.9,
    11.2
   ],
   "tall": 0.78,
   "turn": 1.73
  },
  {
-  "id": "reed-island/rice4-2-0",
+  "id": "reed-island/rice4-2-4",
   "kind": "rice",
   "at": [
-   -270.7,
-   -1268.3,
+   -34.4,
+   -1239.8,
    11.2
   ],
   "tall": 0.82,
   "turn": 2.7
- },
- {
-  "id": "reed-island/rice4-2-1",
-  "kind": "rice",
-  "at": [
-   -228.3,
-   -1258.9,
-   11.2
-  ],
-  "tall": 0.8,
-  "turn": 2.48
- },
- {
-  "id": "reed-island/rice4-2-2",
-  "kind": "rice",
-  "at": [
-   -188.4,
-   -1255.1,
-   11.2
-  ],
-  "tall": 0.6,
-  "turn": 2.46
- },
- {
-  "id": "reed-island/rice4-2-3",
-  "kind": "rice",
-  "at": [
-   -141.2,
-   -1248.6,
-   11.2
-  ],
-  "tall": 0.63,
-  "turn": 0.49
- },
- {
-  "id": "reed-island/rice4-2-4",
-  "kind": "rice",
-  "at": [
-   -100.2,
-   -1245.8,
-   11.2
-  ],
-  "tall": 0.64,
-  "turn": 3.18
- },
- {
-  "id": "reed-island/rice4-2-5",
-  "kind": "rice",
-  "at": [
-   -65.5,
-   -1241.0,
-   11.2
-  ],
-  "tall": 0.71,
-  "turn": 4.43
- },
- {
-  "id": "reed-island/rice4-2-6",
-  "kind": "rice",
-  "at": [
-   -23.6,
-   -1236.4,
-   11.2
-  ],
-  "tall": 0.67,
-  "turn": 3.14
  },
  {
   "id": "reed-island/reed0",

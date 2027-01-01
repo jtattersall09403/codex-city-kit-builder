@@ -30,6 +30,33 @@ def V(*q): return np.array(q, float)
 def spin(a): return V(math.cos(a), math.sin(a), 0)
 
 
+def bound(m, path, r, stock, **k):
+    """lite's bundle with its reed laid straight along it, stem by stem: what floats is bound tight, or it would take up water."""
+    return cover.bundle(m, path, r, stock, **{"row": "reed", **k})
+
+
+def cut_end(m, P, at, way, r, seed=0, col=(1., .84, .58), dark=.16):
+    """The cut end of a bound roll: the ends of its reeds packed side by side, each a paler ring with a dark pith, no two cut quite level. 420 triangles."""
+    g, at, o = np.random.default_rng(seed+5), np.asarray(at, float), unit(way)
+    x = unit(np.cross(Z, o)); y = np.cross(o, x)
+    v = P.fibre.v("cane", .5)
+    disc = lambda c, q, n, a=0.: [c+(x*math.cos(t)+y*math.sin(t))*q for t in np.linspace(0, TAU, n+1)[:-1]+a]
+    m.poly(P.fibre.mat, disc(at, r*.97, 12), [(.3, v)]*12, dark)
+    d = r*.36
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            c = V((i+.5*(j % 2))*d, j*d*.87)+g.normal(0, d*.07, 2)
+            if np.hypot(*c) > r*.90: continue
+            q, h = d*g.uniform(.40, .52), g.uniform(.002, .022)
+            p, a, tone = at+x*c[0]+y*c[1]+o*h, g.uniform(0, 1), np.asarray(col)*g.uniform(.62, 1.1)
+            ring, pith = disc(p, q, 6, a), disc(p-o*.002, q*.45, 6, a)
+            for k in range(6):
+                l = (k+1) % 6
+                m.tris(P.fibre.mat, np.array([ring[k], ring[l], pith[l], ring[k], pith[l], pith[k]]), [(.3, v), (.31, v), (.31, v), (.3, v), (.31, v), (.3, v)], np.array([tone, tone, tone*.5, tone, tone*.5, tone*.5]), np.tile(o, (6, 1)))
+            m.poly(P.fibre.mat, pith, [(.3, v)]*6, tone*.26)
+    return m
+
+
 def blob(rx, ry=None, n=18, seed=0, rough=.10, square=.0):
     """A cut island's outline round (0, 0): never a circle, never a square."""
     ry = ry or rx
@@ -158,16 +185,17 @@ def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(),
         p = np.asarray(outline[h % len(outline)], float)
         d = np.linalg.norm(e[:, :2]-p, axis=1)
         lift = np.maximum(lift, .85*np.exp(-(d/2.1)**2))
-    cover.bundle(m, [p+n*(.0+.35*q)+Z*(DECK-.10+wave(i, 1)*.4+q*1.) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .27, P.fibre, tie=1.0, sides=8, seed=seed, col=P.age(max(0, age-.2)), rope=.022)
-    cover.bundle(m, [p+n*(.16+.2*q)+Z*(.13+wave(i, 2)*.4+.55*q) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .31, P.fibre, tie=1.1, sides=8, seed=seed+1, col=P.age(age+.15)*.82, rope=.022)
+    bound(m, [p+n*(.0+.35*q)+Z*(DECK-.10+wave(i, 1)*.4+q*1.) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .27, P.fibre, tie=1.0, sides=9, seed=seed, col=P.age(max(0, age-.2))*1.06, rope=.022)
+    bound(m, [p+n*(.16+.2*q)+Z*(.13+wave(i, 2)*.4+.55*q) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .31, P.fibre, tie=1.1, sides=8, seed=seed+1, col=P.age(age+.15)*.86, rope=.022)
     for h in horns:
         p = np.asarray(outline[h % len(outline)], float)
         i = int(np.argmin(np.linalg.norm(e[:, :2]-p, axis=1)))
         o, s = n_[i], np.cross(Z, n_[i])
         for k, (d, r, t) in enumerate(((-.42, .20, .86), (.42, .20, .90), (0, .27, 1.))):
             q = [e[i]-o*1.6+s*d*1.4+Z*(DECK-.18), e[i]-o*.5+s*d*1.1+Z*(DECK+.10), e[i]+o*.55*t+s*d*.8+Z*(DECK+.75*t), e[i]+o*1.05*t+s*d*.45+Z*(DECK+1.65*t), e[i]+o*1.05*t+s*d*.2+Z*(DECK+2.45*t), e[i]+o*.72*t+s*d*.1+Z*(DECK+2.95*t)]
-            cover.bundle(m, _smooth(q, 3), [r, r, r, r*.8, r*.55, r*.3][0]*np.interp(np.linspace(0, 1, 16), [0, .5, 1], [1., .92, .28]), P.fibre, tie=.55, sides=7, seed=seed+h+k, col=P.age(max(0, age-.15)), rope=.018, brush=(True, True))
-    fray(m, P, e*[1, 1, 0]+n_*.10, n_, .20, seed, .42)
+            bound(m, _smooth(q, 3), [r, r, r, r*.8, r*.55, r*.3][0]*np.interp(np.linspace(0, 1, 16), [0, .5, 1], [1., .92, .28]), P.fibre, tie=.55, sides=7, seed=seed+h+k, col=P.age(max(0, age-.15)), rope=.018, brush=(True, True))
+    fray(m, P, e*[1, 1, 0]+n_*.10, n_, .20, seed, .66, .55)
+    tufts(m, P, e*[1, 1, 0]+n_*.26+Z*(DECK+.02), n_, 1.8, (.14, .34), seed+3, 8)          # the deck's own straw, hanging over its edge in bunches
     if below:
         A = [e-Z*.0+n_*.30, e*[1, 1, 0]+n_*.05-Z*deep*.55, e+(c-e)*[.05, .05, 0]-Z*deep]
         N_ = len(e)-1
@@ -217,7 +245,7 @@ def well(P, r=WELL, deep=DEEP, seed=0, age=.25, ladder=True, lid=False, collar=.
     """A round hole through the floor, its floor on z = 0: a bound collar, reed sides that go dark, two poles with rungs to climb by, a lid beside it."""
     m = Mesh()
     A = np.linspace(0, TAU, 17)
-    cover.bundle(m, [spin(a)*(r+.10)+Z*.07 for a in A], collar, P.fibre, tie=.62, sides=8, seed=seed, col=P.age(max(0, age-.15)), rope=0)
+    bound(m, [spin(a)*(r+.10)+Z*.07 for a in A], collar, P.fibre, tie=.62, sides=8, seed=seed, col=P.age(max(0, age-.15)), rope=0)
     from fittings import ring_ties
     ring_ties(m, P, r+.10, .07, collar*1.02, 7, seed, turns=5)
     T = [0., .35, .8, 1.]
@@ -244,7 +272,7 @@ def cap(P, r=WELL, seed=0):
     """A well's lid: a woven disc on a bound rim."""
     m = Mesh()
     A = np.linspace(0, TAU, 15)
-    cover.bundle(m, [spin(a)*(r+.02)+Z*.05 for a in A], .055, P.fibre, tie=.5, sides=6, seed=seed, col=P.age(.2), rope=.010)
+    bound(m, [spin(a)*(r+.02)+Z*.05 for a in A], .055, P.fibre, tie=.5, sides=6, seed=seed, col=P.age(.2), rope=.010)
     for z, s in ((.075, 1), (.03, -1)):
         q = [spin(a)*r+Z*z for a in A[:-1]]
         m.poly(P.fibre.mat, q if s > 0 else q[::-1], [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/r*.45)) for p in (q if s > 0 else q[::-1])], P.age(.2)*(.9 if s > 0 else .5))
@@ -261,9 +289,10 @@ def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17,
     if round:
         A = np.linspace(0, TAU, 25)
         for k in range(depth+1):
-            cover.bundle(m, [spin(a)*(l/2+.12-.10*k)+Z*(RAFT-.14-.30*k) for a in A], .21, P.fibre, tie=.8, sides=7, seed=seed+k, col=P.age(age+.16*k)*(1-.22*k), rope=.018)
+            bound(m, [spin(a)*(l/2+.12-.10*k)+Z*(RAFT-.14-.30*k) for a in A], .21, P.fibre, tie=.8, sides=7, seed=seed+k, col=P.age(age+.16*k)*(1-.22*k), rope=.018)
         fray(m, P, [spin(a)*(l/2+.02) for a in A], [spin(a) for a in A], .14, seed, .40)
         fray(m, P, [spin(a)*(l/2+.10) for a in A], [spin(a) for a in A], .16, seed+5, .85, .78, weed=False)          # and this year's ends, still gold
+        tufts(m, P, [spin(a)*(l/2+.33)+Z*(RAFT-.16) for a in A], [spin(a) for a in A], .46, seed=seed)
         low = [spin(a)*(l/2-.05)-Z*.42 for a in A[:-1]]
         m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]))) for p in low[::-1]], .2)
         for b0, b1 in zip(A, A[1:]):                        # the roll round its edge bears a foot
@@ -301,7 +330,7 @@ def bridge(P, l=5., w=1.35, rise=.75, seed=0, age=.2, z0=DECK, z1=DECK, rail=Tru
     arc = lambda x: z0+(z1-z0)*np.clip(x/l, 0, 1)+rise*max(0, 1-(2*x/l-1)**2) if 0 <= x <= l else (z0 if x < 0 else z1)
     for s in (-1, 1):
         for d, r, c in ((0, .17, 1.), (-.24, .15, .8)):
-            cover.bundle(m, [V(x, s*(w/2+.03), arc(x)+.02+d*min(1, max(.0, min(x, l-x)+.4))) for x in X], r, P.fibre, tie=.72, sides=6, seed=seed+s, col=P.age(age)*c, rope=.016 if d == 0 else 0, brush=(d == 0, d == 0))
+            bound(m, [V(x, s*(w/2+.03), arc(x)+.02+d*min(1, max(.0, min(x, l-x)+.4))) for x in X], r, P.fibre, tie=.72, sides=6, seed=seed+s, col=P.age(age)*c, rope=.016 if d == 0 else 0, brush=(d == 0, d == 0))
     n = round(l/.46)
     for i in range(n+1):
         x = l*i/n
@@ -353,13 +382,10 @@ def bed(P, l=4.8, w=2.0, seed=0, age=.3, greens=False):
     c = [V(-l/2, -w/2, .08), V(l/2, -w/2, .08), V(l/2, w/2, .08), V(-l/2, w/2, .08)]
     for i in range(4):
         a, b = c[i], c[(i+1) % 4]
-        d = unit(b-a)*(.42 if i % 2 == 0 else .16)
-        cover.bundle(m, [a-d+Z*(.0 if i % 2 else .10), (a+b)/2+Z*(.0 if i % 2 else .10), b+d+Z*(.0 if i % 2 else .10)], r, P.fibre, tie=.60, sides=9, seed=seed+i, col=P.age(age), rope=.018, pinch=.96)
-        for e, s_ in ((a-d, -1), (b+d, 1)):                     # its cut end: the ends of the reed, in rings
-            e = e+Z*(.0 if i % 2 else .10)+unit(b-a)*s_*r*.38
-            y_ = np.cross(Z, unit(b-a))
-            craft.rope(m, [e+(y_*math.cos(t)+Z*math.sin(t))*r*.90*t/(4*TAU) for t in np.linspace(.8, 4*TAU, 30)], .013, P.fibre, "braid", sides=3, col=.62, tail=False)
-            m.poly(P.fibre.mat, [e-unit(b-a)*s_*.02+(y_*math.cos(t)*s_+Z*math.sin(t))*r*.93 for t in np.linspace(0, TAU, 13)[:-1]], [(.3+.1*math.cos(t), P.fibre.v("cane", .5+.3*math.sin(t))) for t in np.linspace(0, TAU, 13)[:-1]], .22)
+        d = unit(b-a)*(.34 if i % 2 == 0 else -.16)          # the long rolls run past, the short ones butt between them
+        bound(m, [a-d+Z*(.0 if i % 2 else .10), (a+b)/2+Z*(.0 if i % 2 else .10), b+d+Z*(.0 if i % 2 else .10)], r, P.fibre, tie=.60, sides=10, seed=seed+i, col=P.age(max(0, age-.2))*1.08, rope=.018, pinch=.95)
+        for e, s_ in ((a-d, -1), (b+d, 1)) if i % 2 == 0 else ():
+            cut_end(m, P, e+Z*(.0 if i % 2 else .10)+unit(b-a)*s_*.012, unit(b-a)*s_, r, seed+i*3+s_)
     n, k = max(6, round(l/.40)), max(10, round(w/.14))
     g = np.random.default_rng(seed)
     G = np.array([[V(-l/2+.05+(l-.1)*i/n, -w/2+.05+(w-.1)*j/k, .17+.05*math.cos(j/k*TAU*2.5)+g.uniform(-.015, .015)) for i in range(n+1)] for j in range(k+1)])
@@ -400,7 +426,7 @@ def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True, age=(.2, 
         d = unit(-Z*g.uniform(.5, 1.)+o*g.uniform(.25, .9)+t*g.uniform(-1.4, 1.4))
         a = p+Z*(z+g.uniform(-.10, .10))+o*g.uniform(.10, .20)
         k_ = max(.16, min(g.uniform(.26, .52), a[2]+.07))          # down to the water and no farther: what is under it nobody sees
-        for _ in range(4): lock(m, P, a+t*g.uniform(-1.6, 1.6), t, o, g.uniform(.035, .085), min(k_*g.uniform(.45, 1.1), a[2]-.01 if a[2] > .12 else .11), V(.84, .88, .74)*(.50+.55*col*g.uniform(.3, 1.)), g)
+        for _ in range(2): lock(m, P, a+t*g.uniform(-1.6, 1.6), t, o, g.uniform(.035, .085), min(k_*g.uniform(.45, 1.1), a[2]-.01 if a[2] > .12 else .11), V(.84, .88, .74)*(.50+.55*col*g.uniform(.3, 1.)), g)
         if weed and g.random() < .42:                        # sedge that has rooted in the rot
             for _ in range(2):
                 b = p+Z*(z+.02)-o*g.uniform(-.06, .16)+t*g.uniform(-1, 1)
@@ -414,7 +440,39 @@ def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True, age=(.2, 
     if pts:
         for p in pts:                                        # weed in narrow locks, down to the water: a wide card fills into a block when it is small in the picture
             o = unit(p*[1, 1, 0]+1e-9)
-            for _ in range(2): lock(m, P, p+np.cross(o, Z)*g.normal(0, .09), np.cross(o, Z), o, g.uniform(.03, .07), max(.08, min(g.uniform(.12, .34), p[2]+.06)), WEED*g.uniform(.5, 1.1), g)
+            for _ in range(1): lock(m, P, p+np.cross(o, Z)*g.normal(0, .09), np.cross(o, Z), o, g.uniform(.03, .07), max(.08, min(g.uniform(.12, .34), p[2]+.06)), WEED*g.uniform(.5, 1.1), g)
+    return m
+
+
+def tufts(m, P, ring, out, each=.55, long=(.20, .42), seed=0, n=13, col=(1.02, .84, .50), gaps=.25):
+    """Bunches of this year's straw that hang from under an edge where its bundles are tied: stem by stem, spread at the foot, dark where the water has them. ring: points along
+    the edge; out: the way it looks at each. Each stem is a narrow blade bent once, 3 triangles."""
+    g = np.random.default_rng(seed+83)
+    R, O = np.asarray(ring, float), np.asarray(out, float)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R, axis=0), axis=1))]
+    from things import CANE
+    at = lambda f: P.fibre.v("reed", f)
+    for k in np.arange(each*.5, s[-1], each):
+        if g.random() < gaps:
+            continue
+        k = k+g.uniform(-.3, .3)*each
+        p, o = V(*[np.interp(k, s, R[:, i]) for i in range(3)]), unit(V(*[np.interp(k, s, O[:, i]) for i in range(3)]))
+        t, h, w_ = unit(np.cross(o, Z)), g.uniform(*long), g.uniform(.05, .13)
+        for i in range(int(n*g.uniform(.6, 1.3))):
+            x = g.normal(0, 1)
+            k_ = h*g.uniform(.45, 1.05)*(1-.16*abs(x))
+            a = p+t*w_*.55*x+o*g.uniform(-.01, .03)
+            b = a-Z*k_*.45+t*.05*x+o*g.uniform(.03, .08)
+            c = a-Z*k_+t*(.11*x+g.normal(0, .02))+o*g.uniform(.0, .09)
+            r = t*g.uniform(.004, .0085)
+            C = np.asarray(col)*g.uniform(.62, 1.12)
+            dark = 1. if c[2] > .06 else .45
+            q = int(g.integers(3))*2+1
+            UV = [(0, at(CANE*q-.012)), (0, at(CANE*q+.012)), (.3, at(CANE*q+.012)), (.3, at(CANE*q-.012))]
+            n_ = unit(o+Z*.5+t*.4*x)
+            for f in ((a-r, a+r, b+r, b-r), ):
+                m.tris(P.fibre.mat, np.array([f[0], f[1], f[2], f[0], f[2], f[3], b-r, b+r, c]), [UV[0], UV[1], UV[2], UV[0], UV[2], UV[3], UV[3], UV[2], UV[2]],
+                       np.array([C*.7, C*.7, C, C*.7, C, C, C, C, C*dark]), np.tile(n_, (9, 1)))
     return m
 
 
@@ -498,12 +556,12 @@ def boat(P, l=5.2, b=1.15, seed=0, age=.2, mat=True, rot=0.):
     shrink = lambda q: (1-abs(q)**3.2)**.60
     for s in (-1, 1):
         L = [V(q*l/2*(1-.05*abs(q)**4), s*b*.235*shrink(q)+s*.01, keel(q)) for q in t]
-        cover.bundle(m, L, [b*.27*max(.16, shrink(q))**.8 for q in t], P.fibre, tie=.62, sides=8, seed=seed+s, col=P.age(age), rope=.013)
+        bound(m, L, [b*.27*max(.16, shrink(q))**.8 for q in t], P.fibre, tie=.62, sides=9, seed=seed+s, col=P.age(age)*1.05, rope=.012)
         R = [V(q*l/2*.86, s*b*.46*shrink(q*.95), keel(q*.9)+b*.24) for q in t]
-        cover.bundle(m, R, [b*.115*max(.35, shrink(q)) for q in t], P.fibre, tie=.62, sides=7, seed=seed+5+s, col=P.age(max(0, age-.15)), rope=.014)
+        bound(m, R, [b*.115*max(.35, shrink(q)) for q in t], P.fibre, tie=.62, sides=7, seed=seed+5+s, col=P.age(max(0, age-.15))*1.08, rope=.012)
     for q, e in ((-1, 1), (1, 1)):                          # the curl's end is one bundle, tied off
         p = V(q*l/2*.95, 0, keel(q*.985))
-        cover.bundle(m, _smooth([p-V(q*.35, 0, .28), p, p+V(q*.10, 0, .30), p+V(-q*.08, 0, .52)], 3), b*.10, P.fibre, tie=.3, sides=6, seed=seed+int(q), col=P.age(max(0, age-.1)), rope=.013, brush=(False, True), taper=.5)
+        bound(m, _smooth([p-V(q*.35, 0, .28), p, p+V(q*.10, 0, .30), p+V(-q*.08, 0, .52)], 3), b*.10, P.fibre, tie=.3, sides=6, seed=seed+int(q), col=P.age(max(0, age-.1)), rope=.013, brush=(False, True), taper=.5)
     if mat:
         cover.skin(m, lambda u, w: V((u-.5)*l*.56, (w-.5)*b*.72, .30+.06*(2*w-1)**2+.10*(2*u-1)**2), P.fibre, "mat", (0, 0, 1), wide=.6, col=P.age(age)*.85, seed=seed)
     m.solid((0, 0, .06), (l*.80, b*.95, .44))

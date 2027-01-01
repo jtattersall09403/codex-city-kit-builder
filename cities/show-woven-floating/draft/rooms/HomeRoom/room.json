@@ -700,7 +700,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/9d4dc38c1fbff167",
+   "id": "show-woven-floating/769554f42762666a",
+   "mesh": "ARGWfDressHomeroombeam00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/aa8083d754ce91db",
    "mesh": "ARGWfDressCrate03",
    "type": "STAT",
    "slot": null,
@@ -715,7 +730,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/e328c75917651acc",
+   "id": "show-woven-floating/3417bba3673ec757",
    "mesh": "ARGWfDressJars33",
    "type": "STAT",
    "slot": null,
@@ -730,7 +745,22 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/1e8e0e1f22667849",
+   "id": "show-woven-floating/a235da802cf94ee2",
+   "mesh": "ARGWfDressHomeroomfurbed300",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/0ebddc35bdd41aca",
    "mesh": "ARGWfDressRugs02",
    "type": "STAT",
    "slot": null,
@@ -745,7 +775,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/a809bb8ce509cb56",
+   "id": "show-woven-floating/be210c043b3de7b4",
    "mesh": "ARGWfDressRugs13",
    "type": "STAT",
    "slot": null,
@@ -760,7 +790,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/e5d3cfc2edcadf8b",
+   "id": "show-woven-floating/6d078c8bc4bc7f81",
    "mesh": "ARGWfDressMats30",
    "type": "STAT",
    "slot": null,
@@ -775,7 +805,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/c593ca0d0c6d8cca",
+   "id": "show-woven-floating/0b393734dd91b7fc",
    "mesh": "ARGWfDressMats04",
    "type": "STAT",
    "slot": null,
@@ -790,7 +820,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/a3896df6a0db2931",
+   "id": "show-woven-floating/f52674bd9384741d",
    "mesh": "ARGWfDressHomeroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -806,9 +836,9 @@
   }
  ],
  "cost": {
-  "triangles": 41376,
-  "draws": 9,
-  "placed": 31,
+  "triangles": 38630,
+  "draws": 8,
+  "placed": 33,
   "models": 2,
   "solids": 46
  }

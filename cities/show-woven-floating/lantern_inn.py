@@ -363,16 +363,20 @@ def hull_store():
     for i, (x, y) in enumerate(((-1.4, 1.35), (.6, 1.35))):
         r.add(F.low_table(P, 1.7, .62, .44, 5+i), (x, y, 0), 0., id=f"shelf{i+1}")
     for i, x in enumerate((-1.15, -.35, .45, 1.25, 1.95)):   # spare hides of the lantern on a rail, each folded over it, its two sides unlike
-        for s in (1, -1):
+        def pair(i=i, x=x):
+          q_ = mesh.Mesh()
+          for s in (1, -1):
             f = lambda px, py, s=s, i=i, x=x: np.array([x+px+.03*math.sin(py*5+i), -.80+s*(.028+.05*(.55-py)+.030*math.sin(px*9+i)*(.55-py)), 2.05-(.55-py)])
-            L_.pelt(m, P, f, .92, 1.16, ((.80, .44, .18), (.62, .30, .12), (.88, .54, .26), (.52, .28, .14), (.76, .40, .16))[i], i*2+(s > 0), lambda px, py, s=s: np.array([0, s, .1]))
+            L_.pelt(q_, P, f, .92, 1.16, ((.80, .44, .18), (.62, .30, .12), (.88, .54, .26), (.52, .28, .14), (.76, .40, .16))[i], i*2+(s > 0), lambda px, py, s=s: np.array([0, s, .1]), fur=(i+(s > 0)) % 3 > 0)
+          return q_
+        r.apart(f"HungHide{i}", pair, (0, 0, 0))
     r.apart("RollsA", lambda: L_.rolls(P, 4, 1.3, .10, 3), (.55, -1.32, 0), .05)
     r.apart("RollsB", lambda: L_.rolls(P, 2, 1.1, .09, 6), (-1.2, -1.42, 0), -.04)
     for i, (x, k) in enumerate(((-2.75, ("coil", "coil", "bag")), (.85, ("coil", "net", "coil")))):
         m.add(L_.pegs(P, 1.2, k, i), (x, 2.02 if i else -2.02, 1.52), 0. if i else math.pi)
     L_.swag(m, P, (2.0, 1.95, 2.0), (3.6, 1.75, 2.0), .8, .5, 4)
     for x in (-2.4, 1.6):                                   # poles, a sweep and oars laid up under the deck
-        craft.rope(m, [(x, .72, 2.44), (x, .74, 2.18), (x, 1.22, 2.10), (x, 1.26, 2.36)], .013, P.fibre, sides=4)
+        craft.rope(m, [(x, .745+.49*(1-math.cos(t))/2, 2.16-.055*math.sin(t) if 0 < t < math.pi else 2.43-.06*(t > 1)) for t in (0, .01, .3, .7, 1.2, math.pi/2, 1.95, 2.45, 2.85, 3.13, math.pi)], .013, P.fibre, sides=6, tail=False)
     for i, (y, z) in enumerate(((.80, 2.20), (.92, 2.17), (1.06, 2.15), (1.17, 2.18))):
         works.pole(m, (-3.0+.2*i, y, z), (2.7-.3*(i % 2), y+.02, z+.01), (.030, .026, .034, .025)[i], P.wood, seed=i, sides=8, col=(.62, .80, .46, .72)[i])
         x0_ = -3.0+.2*i
@@ -383,9 +387,9 @@ def hull_store():
         elif i == 2:                                        # and a gaff with its hook
             craft.rope(m, [(x0_+.05, y, z), (x0_-.16, y, z), (x0_-.25, y, z-.04), (x0_-.25, y, z-.13), (x0_-.17, y, z-.17), (x0_-.10, y, z-.12)], .010, craft.Stock(P.metal.mat, P.metal.rows, P.metal.metres, "fibre"), "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), sides=5, tail=False, col=.6)
             craft.bind(m, (x0_+.03, y, z), (1, 0, 0), .034, 4, P.fibre, .009)
-    for x in (-2.4, -.4, 1.6):
-        for y, z in ((.86, 2.185), (1.115, 2.165)):
-            craft.bind(m, (x+.05, y, z), (1, .0, 0), .098, 3, P.fibre, .012, 9)
+    for x in (-2.2, -.4, 1.45):
+        for k_, (y, z) in enumerate(((.86, 2.185), (1.115, 2.165))):
+            TH.hug(m, P, (x+.05, y, z), (1, 0, 0), ((.06, .015, .032), (-.06, -.015, .030)), .010, 4, seed=k_)
     r.fill(5, 4, (-1.95, -1.52, 0), math.pi), r.fill(1, 5, (2.72, -1.62, 0), math.pi)
     r.dress("Crate", (3.05, 2.02, 0), 0.), r.dress("Coils", (1.75, 2.10, 1.50), 0.), r.dress("Netting", (-1.75, 2.10, 1.85), 0.), r.dress("Coils", (-1.6, -2.12, 1.62), math.pi)
     path_ = W.Path([(-4.2, 0, 0), (4.2, 0, 0)], 5.2-.48, 2.75-.24, bays=5)
@@ -399,7 +403,7 @@ def hull_store():
     for i, (x, y) in enumerate(((-.62, -1.52), (.05, -1.62), (-.30, -1.12))):
         m.add(wares.barrel(("rice", "roots", "rice")[i], P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .28, 5+i), (x-1.0, y, 0), i*1.3, tint=.5)
     for i, (s_, n_) in enumerate(((.07, 30), (.13, 18), (.93, 30), (.87, 18))):          # the bilge grows its own garden along the seams
-        TH.moss_on(m, P, [np.asarray(S_(u, s_), float)-np.asarray(out_(u, s_), float)*.06 for u in np.linspace(.03, .97, 24)], n_, 60+i, (.06, .20), (.12, .30), .42)
+        TH.moss_on(m, P, [np.asarray(S_(u, s_), float)-np.asarray(out_(u, s_), float)*.06 for u in np.linspace(.03, .97, 24)], n_//2, 60+i, (.03, .09), (.05, .12), .20)
     r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):

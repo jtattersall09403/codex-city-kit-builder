@@ -177,7 +177,7 @@ def _hides(L, H, size, seed, shape=None):
     return out
 
 
-def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pucker=.016, mat=None, col=None, thread=.62, lap=.018, grow=1., creases=(), seams=None):
+def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pucker=.016, mat=None, col=None, thread=.62, lap=.018, grow=1., creases=(), seams=None, proud=0.):
     """Pieces of hide, each a shapely polygon in metres, sewn along their edges. at(x, y): the point; way(x, y): the way it looks. col(x, y, p): a further shade. creases: heights where what lies under turns sharply, as at a lip: an edge runs along each and no stitch stands on it. seams: the pieces as they were cut, where `polys` lap one another."""
     from shapely import box, constrained_delaunay_triangles, get_parts, points as pts, distance, contains
     g = np.random.default_rng(seed+61)
@@ -237,8 +237,8 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
             c = V(-f[1], f[0])*g.uniform(.020, .031)*grow+f*g.uniform(.006, .016)*grow          # every stitch leans the same way, as a hand sews
             a, b, w = p-c, p+c, f*.0052*grow
             n = unit(np.asarray(way(*p), float))
-            E = [np.asarray(at(*v), float)+n*(lap+h) for v, h in ((a-w, .001), (a+w, .001), (b+w, .001), (b-w, .001))]
-            M = [np.asarray(at(*(p+k*w*1.1)), float)+n*(lap+.016) for k in (-1, 1)]
+            E = [np.asarray(at(*v), float)+n*(lap+proud+h) for v, h in ((a-w, .001), (a+w, .001), (b+w, .001), (b-w, .001))]
+            M = [np.asarray(at(*(p+k*w*1.1)), float)+n*(lap+proud+.016) for k in (-1, 1)]
             fv = P.fibre.v("rope", .3), P.fibre.v("rope", .7)
             for quad in ((E[0], E[1], M[1], M[0]), (M[0], M[1], E[2], E[3])):
                 ok = np.cross(quad[1]-quad[0], quad[2]-quad[0]) @ n > 0

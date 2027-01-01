@@ -282,7 +282,7 @@ class Room:
             x_, y_ = along+py, px-.14
             dx, dy = max(0., x_-long+.02), max(0., -y_-d-.055)
             return c+R @ np.array([x_-dx*.9, max(y_, -d-.075-.015*math.sin(px*9+py*7)) if dy else y_, top+(.020*math.sin(px*7+seed)*math.sin(py*5+2*seed)+.012*math.sin(py*13+seed) if dx+dy == 0 else 0)-dx-dy])
-        lived.pelt(self.mesh, P, lie, w*(.92+.05*(seed % 3)), l*(.90+.06*(seed % 2)), tone, seed, lambda px, py: R @ np.array([0, -1., .25]) if -(px-.14) > d+.055 else np.array([0, 0, 1.]), shaggy=True)
+        self.apart("Fur"+id, lambda: lived.pelt(mesh.Mesh(), P, lie, w*(.92+.05*(seed % 3)), l*(.90+.06*(seed % 2)), tone, seed, lambda px, py: R @ np.array([0, -1., .25]) if -(px-.14) > d+.055 else np.array([0, 0, 1.]), shaggy=True), (0, 0, 0))
 
     def day(self, id, at, radius=5.5, strength=.9, colour=(.86, .94, 1.), what="the day in the window"):
         self.lights.append(dict(kind="daylight", id=id, at=r3(at), radius=radius, strength=strength, colour=list(colour), shadow=False, fixture=what))
