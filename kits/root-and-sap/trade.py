@@ -18,7 +18,7 @@ import numpy as np
 import decks
 import hang
 import rootkit as rk
-from lite import craft, hearth, pelt as furs, strand
+from lite import craft, drape, hearth, strand
 from rootkit import FIBRE, HEART, IRON, STRAND, WICK, WOOD, sheet, spline, tube, unit
 
 UP, STONE = np.array([0, 0, 1.]), "RooStone"
@@ -297,7 +297,9 @@ def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0, fur
             hang.bound(M, at(x, z), f*x+up*(1 if z > .5 else -1), .030, 3, .007)
     n = 44          # the outline of a flayed skin
     t = np.linspace(0, 2*math.pi, n+1)
-    R = furs.outline(t-math.pi/2, seed, .46)*2          # neck up, tail down, four legs to the corners
+    b_ = lambda c, w_, h_, p_=3: h_*np.exp(-np.abs(np.angle(np.exp(1j*(t-math.pi/2-c)))/w_)**p_)          # neck up, tail down, four legs to the corners
+    R = 2*(.5+sum(b_(c+g.normal(0, .06), .20, .23*g.uniform(.85, 1.15)) for c in (.72, -.72, 2.42, -2.42))+b_(0, .26, .13, 4)+b_(math.pi, .10, .15, 2)-b_(1.57, .5, .05, 2)-b_(-1.57, .5, .05, 2))
+    R[-1] = R[0]
     q = np.array([0, .3, .6, .85, 1.])
     X = np.stack([np.clip(q[:, None]*R*np.cos(t)*.72, -.93, .93), .5+np.clip(q[:, None]*R*np.sin(t)*.385, -.46, .46), .012*np.sin(q[:, None]*5+3*t)+.035*q[:, None]**3*np.abs(np.sin(t*4+1))], -1)
     P = p+f*(X[..., :1]*w/2)+up*(X[..., 1:2]*h)+o*(X[..., 2:]+.02)
@@ -309,7 +311,7 @@ def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0, fur
     for k in (1, -1):
         sheet(M, rk.CLOTH, P+o*.003*k, U, N*k, np.clip(shade[..., None]*np.array(col)*(1 if k > 0 else .5), 0, 1.4))
     if fur:          # its hair still on, lying down from the neck
-        furs.pelt(M, lambda x_, y_: p+f*y_+up*(h*.5+x_)+o*.030, rk.FUR, (h*.74, w*.66), np.array(col)*.55, np.array(col)*.95, seed, o, long=.07, drape=False)
+        drape.fur(M, lambda x_, y_: p+f*y_+up*(h*.5+x_)+o*.030, rk.FUR, (h*.74, w*.66), np.array(col)*.5, np.array(col), seed, .07, .34, o)
     for i in range(0, n, 2):          # laced to the frame, every tongue of it
         e = X[-1, i]
         x, z = e[0], (e[1]-.5)*2

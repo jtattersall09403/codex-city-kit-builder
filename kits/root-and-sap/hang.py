@@ -19,7 +19,7 @@ import math
 import numpy as np
 
 import rootkit as rk
-from lite import cover, pelt as furs, strand
+from lite import cover, drape, strand
 from rootkit import FIBRE, HEART, LIVE, STRAND, WICK, sheet, spline, tube, unit
 
 DYE = dict(green=(.50, .66, .34), straw=(1.05, .95, .68), black=(.20, .18, .16), red=(.90, .44, .28), amber=(1.1, .78, .36), brown=(.70, .56, .40))
@@ -604,21 +604,10 @@ def margin(ground, box, n=1500, seed=1, keep=None, tall=1.5):
 def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), pale=None):
     """A fur thrown over a bed or a bench: at, the middle of the top it lies on; its front edge, the way `yaw` turns +y, hangs `drop` down. Too heavy for a bag: part of the bed.
     w: how deep the top is; l: how long the skin is along it. drop 0: it lies on a floor."""
-    g = rk.rng(seed)
-    at, ph = np.asarray(at, float), g.uniform(0, 6.28, 4)
-    f, e, up = np.array([-math.sin(yaw), math.cos(yaw), 0]), np.array([math.cos(yaw), math.sin(yaw), 0]), np.array([0, 0, 1.])
-    turn = g.uniform(-.16, .16)
-    c, s_ = math.cos(turn), math.sin(turn)
-    col = np.asarray(col, float)
-
-    def face(x, y):
-        a, b = x*c-y*s_, x*s_+y*c+drop*.45
-        q = min(b, w/2)
-        d = max(0., b-w/2)
-        h = .012+(.018+.016*math.sin(a*6+ph[2])*math.sin(b*8+ph[3]))*(1. if drop else .35)
-        k = min(d, .05)          # it bends over the edge, and hangs a little away from it
-        return at+e*(a+.03*math.sin(b*7+ph[0])*(d > 0))+f*(q+.06*(1-math.exp(-d/.04)))+up*(h-.3*k-max(0., d-.03))
-    furs.pelt(M, face, rk.FUR, (l/1.16, (w+drop)/1.05), col, np.minimum(col*1.7+.12, 1.) if pale is None else pale, seed, up+f*.3)
+    at, col = np.asarray(at, float), np.asarray(col, float)
+    face = drape.lying(at+(0, 0, .012), yaw, w if drop else 9., (1,), seed, .016 if drop else .006)          # it falls over the bed's front edge alone
+    f = (lambda x, y: face(x, y+drop*.5)) if drop else face
+    drape.fur(M, f, rk.FUR, (l, w+drop), col*.72, np.minimum(col*1.75+.10, 1.) if pale is None else pale, seed, turn=.12*(seed % 3-1), long=.13 if drop else .10)
 
 
 def quiver(M, p, axis, out, long=.62, r=.055, n=7, seed=1):

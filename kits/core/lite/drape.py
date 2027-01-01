@@ -8,6 +8,8 @@
     drape.curtain(m, a, b, 1.9, S, col=BLUE)                             # on rings or a rod, in folds that open downward
     drape.over(m, a, b, .8, S, col=DYE)                                  # thrown over a rail, a line, a bench's back: two uneven sides
     drape.hide(m, face, S_BEAST, 'scraped')                              # a skin with its neck and legs, its edge curling, over any face
+    drape.fur(m, drape.lying(top, yaw, .95), F, size=(1.1, 1.2))         # a long-haired pelt (sheets/pelt.py) thrown over a bed; drape.lying is the face of any bed or bench
+    drape.seam(m, line, out, FIBRE)                                      # two skins sewn edge to edge: a puckered lip and a stitch over it every finger
     drape.cushion(m, at, .5, .38, .16, S)
 
 Cloth in kit after kit was a slab: one thickness, a ruled edge, no fold. Cloth falls. Its folds start where it is held and open as they go down, it gathers at a tie, sinks where weight lay,
@@ -170,10 +172,46 @@ def over(m, a, b, long, S, col=1., seed=0, row='wool', r=.03, uneven=.25, folds=
     if fringe: _fray(m, P[0], -Z, S, tint[0]*.95, g, fringe, out=-o); _fray(m, P[-1], -Z, S, tint[-1]*.95, g, fringe, out=o)
 
 
-def hide(m, face, S, row='scraped', size=(1.5, 1.2), col=1., seed=0, curl=.05, lift=.008, out=None, n=60, legs=.38):
-    """A skin with its neck, its four legs and its tail, its edge curled and thin, over any face: face(x, y) gives the point, x along its back from -.5 to .5 of size[0]. 560 triangles."""
-    g = np.random.default_rng([abs(int(seed)), 83]); A = np.linspace(0, TAU, n+1); R = .5*np.ones(n+1); bump = lambda c, w, h, p=2: h*np.exp(-np.abs(np.angle(np.exp(1j*(A-c)))/w)**p); R += sum(bump(c+g.normal(0, .06), .17, legs*.5*g.uniform(.8, 1.15), 3.5) for c in (.72, -.72, 2.42, -2.42))+bump(0, .24, .15, 4)+bump(math.pi, .10, .10)-bump(1.57, .5, .05)-bump(-1.57, .5, .05)-bump(.35, .14, .05)-bump(-.35, .14, .05); R *= 1+.03*np.sin(9*A+seed)+.02*np.sin(17*A+2*seed); R[-1] = R[0]
-    T = np.array([.04, .30, .55, .76, .90, 1.]); x, y = np.cos(A), np.sin(A); G = []; W = []
+def hide(m, face, S, row='scraped', size=(1.5, 1.2), col=1., seed=0, curl=.06, lift=.010, out=None, n=60, legs=.34, spine=.45):
+    """A skin with its neck, its four legs and its tail, its edge curled and thin, over any face: face(x, y) gives the point, x along its back from -.5 to .5 of size[0]. spine: how much darker its back is than its belly, as on every beast. 1,260 triangles; n=36 for 750."""
+    g = np.random.default_rng([abs(int(seed)), 83]); A = np.linspace(0, TAU, 1441); R = .5*np.ones(1441); bump = lambda c, w, h, p=2: h*np.exp(-np.abs(np.angle(np.exp(1j*(A-c)))/w)**p); R += sum(bump(c+g.normal(0, .06), .19, legs*.5*g.uniform(.8, 1.15), 5) for c in (.72, -.72, 2.42, -2.42))+bump(0, .24, .15, 4)+bump(math.pi, .10, .10)-bump(1.57, .5, .05)-bump(-1.57, .5, .05)-bump(.35, .14, .05)-bump(-.35, .14, .05); R *= 1+.03*np.sin(9*A+seed)+.02*np.sin(17*A+2*seed); R[-1] = R[0]; way = np.r_[0, np.hypot(np.diff(R*np.cos(A)*size[0]), np.diff(R*np.sin(A)*size[1])).cumsum()]; q = np.linspace(0, way[-1], n+1); A, R = np.interp(q, way, A), np.interp(q, way, R); R[-1] = R[0]          # its points as far apart round a leg as along a flank
+    T = np.array([.04, .18, .34, .55, .76, .90, 1.]); x, y = np.cos(A), np.sin(A); G = []; W = []
     for t in T: X, Y = R*t*x*size[0], R*t*y*size[1]; q = np.array([face(a, b) for a, b in zip(X, Y)]); G.append(q); W.append(np.stack([X, Y], -1))
-    G, W = np.array(G), np.array(W); _, N = _crease(G, True); ref = np.asarray(out, float) if out is not None else Z; sg = np.where(np.einsum('ijk,k->ij', N, ref) > 0, 1, -1)[..., None]; N = N*sg; rip = np.interp(T, [0, .6, .9, 1], [0, .10, .55, 1.])[:, None]*curl*(.5+.5*np.sin(5*A+seed)*np.sin(2*A+1)); P = G+N*(lift+np.maximum(rip, 0))[..., None]; v0 = np.asarray(S.v(row, np.clip(.5+W[..., 1]/max(S.tall(row), size[1]*1.9)*.96, .02, .98))); UV = np.stack([W[..., 0]/S.metres+.5, v0], -1); C = np.interp(T, [0, .5, .85, 1], [.94, 1., .86, .70])[:, None, None]*_rgb(col)*(1+.05*np.sin(3*A+seed))[None, :, None]
-    f = bool(np.cross(P[2, 1]-P[2, 0], P[3, 0]-P[2, 0]) @ N[2, 0] < 0); m.grid(S.mat, P, UV, C, True, back=f); m.grid(S.mat, P-N*.004, UV, C*.55, True, back=not f); q = P[0, :-1]; q = q if np.cross(q[1]-q[0], q[2]-q[0]) @ N[0, 0] > 0 else q[::-1]; m.poly(S.mat, q, [(.5, float(S.v(row, .5)))]*len(q), C[0, 0])
+    G, W = np.array(G), np.array(W); _, N = _crease(G, True); ref = np.asarray(out, float) if out is not None else Z; sg = np.where(np.einsum('ijk,k->ij', N, ref) > 0, 1, -1)[..., None]; N = N*sg; rip = np.interp(T, [0, .6, .9, 1], [0, .10, .55, 1.])[:, None]*curl*(.5+.5*np.sin(5*A+seed)*np.sin(2*A+1)); fold = .012*(np.sin(W[..., 0]*7+seed+2*np.sin(W[..., 1]*4))+1)*np.interp(T, [0, .3, 1], [.4, 1, .8])[:, None]+_bump(W[..., 0], W[..., 1], g, 3, .6, .022); P = G+N*(lift+fold+np.maximum(rip, 0))[..., None]; v0 = np.asarray(S.v(row, np.clip(.5+W[..., 1]/max(S.tall(row), size[1]*1.9)*.96, .02, .98))); UV = np.stack([W[..., 0]/S.metres+.5, v0], -1); C = np.interp(T, [0, .5, .85, 1], [.94, 1., .86, .70])[:, None, None]*_rgb(col)*(1+.05*np.sin(3*A+seed))[None, :, None]*(1.06-spine*np.exp(-(W[..., 1]/(.11*size[1]))**2))[..., None]
+    f = bool(np.cross(P[2, 1]-P[2, 0], P[3, 0]-P[2, 0]) @ N[2, 0] < 0); m.grid(S.mat, P, UV, C, True, back=f); m.grid(S.mat, P-N*.006, UV, C*.55, True, back=not f); E = np.array([P[-1], P[-1]-N[-1]*.006]); m.grid(S.mat, E, np.stack([UV[-1], UV[-1]+[0, .004]]), np.array([1.5, 1.2])[:, None, None]*C[-1][None]*.9, True, flip=bool(np.cross(E[0, 1]-E[0, 0], E[1, 0]-E[0, 0]) @ (P[-1, 0]-P[-2, 0]) < 0)); q = P[0, :-1]; q = q if np.cross(q[1]-q[0], q[2]-q[0]) @ N[0, 0] > 0 else q[::-1]; m.poly(S.mat, q, [(.5, float(S.v(row, .5)))]*len(q), C[0, 0])
+
+
+def lying(at, yaw=0., wide=.9, sides=(-1, 1), seed=0, puff=.020):
+    """The face of whatever lies on a bed: face(x, y), x along it and y across, flat on its top with what is under showing through, then over its edge and down. at: the middle of its top."""
+    at = np.asarray(at, float); c, s = math.cos(yaw), math.sin(yaw); h = wide/2-.045; r = .05
+    def face(x, y):
+        a, sg = abs(y), 1 if y > 0 else -1; e = a-h; z = puff*(1+math.sin(x*6.1+seed)*math.cos(y*5.3+seed*2))
+        if e > 0 and sg in sides: k = min(e/r, math.pi/2); y, z = sg*(h+r*math.sin(k)+.012*max(0, math.sin(x*14+seed))*min(1, e*4)), z-r*(1-math.cos(k))-max(0, e-r*math.pi/2)
+        return at+np.array([x*c-y*s, x*s+y*c, z])
+    return face
+
+
+def fur(m, face, S, size=(1.2, 1.1), col=(.50, .36, .25), rim=(.98, .90, .76), seed=0, long=.14, legs=.24, out=None, n=48, lift=.017, turn=0.):
+    """A long-haired pelt over any face: its hair lies away from the spine, dark along the back and pale at the belly, and its edge is locks with nothing behind them.
+    face(x, y), x along its back; long: its hair at the edge; turn: how it lies askew. S: pelt.stock. 900 triangles; n=32 for 600."""
+    g = np.random.default_rng([abs(int(seed)), 89]); A = np.linspace(0, TAU, n+1); bump = lambda c, w, h: h*np.exp(-np.abs(np.angle(np.exp(1j*(A-c)))/w)**3); R = .5*np.ones(n+1)+sum(bump(c+g.normal(0, .08), .26, legs*.5*g.uniform(.7, 1.3)) for c in (.72, -.72, 2.42, -2.42))+bump(0, .30, .10)-bump(1.57, .5, .05)-bump(-1.57, .5, .05)
+    R *= 1+.035*np.sin(5*A+seed)+.030*np.sin(11*A+2*seed)*g.uniform(.5, 1.5); R[-1] = R[0]; ct, st = math.cos(turn), math.sin(turn); ref = Z if out is None else np.asarray(out, float); jit = g.normal(0, 1, (4, n+1)); jit[:, -1] = jit[:, 0]
+    def at(t, e=0.): X, Y = (R*t*size[0]+np.asarray(e))*np.cos(A), (R*t*size[1]+np.asarray(e))*np.sin(A); X, Y = X*ct-Y*st, X*st+Y*ct; return np.array([face(a, b) for a, b in zip(X, Y)]), np.stack([X, Y], -1)
+    T = np.array([.03, .22, .42, .62, .80, 1.]); G = np.array([at(t)[0] for t in T]); G[:, -1] = G[:, 0]; _, N = _crease(G, True); N = N*np.where(np.einsum('ijk,k->ij', N, ref) >= 0, 1, -1)[..., None]; N[0] = N[0].mean(0); arc = np.r_[0, np.linalg.norm(np.diff(G[-1], axis=0), axis=1).cumsum()]; L = arc[-1]; u0 = g.random(); tint = lambda t: (np.asarray(col, float)[None]*(1-k)+np.asarray(rim, float)[None]*k)*(1+.10*np.sin(3*A+seed))[:, None] if (k := np.clip((t-.62)/.38, 0, 1)**1.3) is not None else None
+    spine = lambda W: 1-.30*np.exp(-((W[:, 0]*st-W[:, 1]*ct)/(.10*size[1]))**2)[:, None]; W = np.array([at(t)[1] for t in T]); x, y = W[..., 0]*ct+W[..., 1]*st, np.abs(W[..., 1]*ct-W[..., 0]*st); v = np.asarray(S.v('coat', .03+.94*(y+.10*np.abs(x))/max(S.tall('coat'), (y+.10*np.abs(x)).max()))); P = G+N*lift*np.array([1.6, 1.7, 1.5, 1.6, 1.3, .6])[:, None, None]
+    f = bool(np.cross(P[2, 1]-P[2, 0], P[3, 0]-P[2, 0]) @ N[2, 0] < 0); C = np.array([tint(t)*spine(w) for t, w in zip(T, W)]); m.grid(S.mat, P, np.stack([u0+(x+.25*y)/S.metres, v], -1), C.clip(0, 1.2), True, back=f); q = P[0, :-1]; q = q if np.cross(q[1]-q[0], q[2]-q[0]) @ N[0, 0] > 0 else q[::-1]; m.poly(S.mat, q, [(.5, float(S.v('coat', .1)))]*len(q), C[0, 0])
+    lv = np.asarray(S.v('locks', np.array([.34, .62, .97])))
+    for j, (t, reach, up) in enumerate(((.78, long*1.2, .006), (.95, long, .010))):          # laps of locks over the coat, and the last over its edge
+        a = [at(t)[0], at(t, reach*.5)[0], at(t, reach*(1+.35*np.clip(jit[j], -1.5, 1.5)))[0]]; k = [np.interp(t, T, np.arange(6))]; i0 = int(k[0]); nn = N[i0]*(1-k[0]+i0)+N[min(5, i0+1)]*(k[0]-i0); q = np.array([a[0]+nn*lift*(1.15 if j == 0 else .75), a[1]+nn*(lift*1.1+up*(1+.5*jit[j])[:, None]), a[2]+nn*(.004+up*.30*(1+.6*jit[(j+1) % 4])[:, None])]); q[:, -1] = q[:, 0]; w = g.random()+arc/L*max(1, round(L*t/S.metres*.9)); tt = t+.14; c = np.array([tint(t)*.98, tint(tt)*1.06, tint(min(1, tt+.1))*1.16])*spine(at(t)[1])[None]
+        uv = np.stack(np.broadcast_arrays(w[None], lv[:, None]), -1); ff = bool(np.cross(q[0, 1]-q[0, 0], q[1, 0]-q[0, 0]) @ nn[0] < 0); m.grid(S.mat, q, uv, c.clip(0, 1.2), True, back=ff)
+        if j == 1: m.grid(S.mat, q-nn*.006, uv, c.clip(0, 1.2)*.5, True, back=not ff)
+
+
+def seam(m, line, out, cord, every=.055, wide=.034, r=.0042, lip=.008, col=(.70, .52, .34), dark=.42, row='rope', lip_row='bark', seed=0):
+    """Two skins sewn edge to edge along a line: the lip where they meet, drawn in at each stitch, and short stitches over it that slant as the hand that made them. line: points on the skin;
+    out: the way the skin looks, one for all or one for each. cord: a fibre stock. 145 triangles a metre."""
+    P = np.asarray(line, float); O = np.broadcast_to(np.asarray(out, float), P.shape); d = np.r_[0, np.linalg.norm(np.diff(P, axis=0), axis=1).cumsum()]; L = d[-1]; n = max(2, round(L/every)); g = np.random.default_rng([abs(int(seed)), 97]); at = lambda s, Q: np.array([np.interp(s, d, Q[:, i]) for i in range(3)]); c = _rgb(col)
+    s = np.linspace(0, L, n+1); C = np.array([at(x, P) for x in s]); N = np.array([unit(at(x, O)) for x in s]); T = np.gradient(C, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9); W = np.cross(N, T); w = .30*wide*(1+.35*g.uniform(-1, 1, n+1))[:, None]; h = lip*(.75+.5*(np.arange(n+1) % 2))[:, None]
+    Q = np.array([C-W*w-N*.002, C+N*h, C+W*w-N*.002]); uv = np.stack(np.broadcast_arrays((s/cord.metres)[None], np.asarray(cord.v(lip_row, np.array([.1, .5, .9])))[:, None]), -1); m.grid(cord.mat, Q, uv, c*np.array([dark*.5, dark*1.3, dark*.5])[:, None, None]*np.ones((3, n+1, 1)), True, flip=bool(np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ N[0] < 0))
+    for i in range(n):
+        x0 = g.random(); x = (s[i]+s[i+1])/2+g.normal(0, .08)*every; p, o = at(x, P), unit(at(x, O)); f = unit(T[i]); y = np.cross(o, f); k = f*every*g.uniform(.12, .34); e = wide*.5*g.uniform(.8, 1.25); b = f*r*g.uniform(.9, 1.3); q = np.array([[z-b, z+b] for z in (p-y*e-k-o*.001, p+o*(lip+r*.9), p+y*e+k-o*.001)]); u = e*2/cord.metres; m.grid(cord.mat, q, [[(x0+u*j/2, float(cord.v(row, z))) for z in (.15, .85)] for j in range(3)], c*g.uniform(.8, 1.15), True, flip=bool(np.cross(q[0, 1]-q[0, 0], q[1, 0]-q[0, 0]) @ o < 0))

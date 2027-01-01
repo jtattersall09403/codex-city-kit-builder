@@ -21,7 +21,7 @@ for p in (ROOT/"kits/spore-tree", ROOT/"kits/canopy", HERE, ROOT/"kits/core"):
 import grown  # noqa: E402
 from grown import SKIN, STRAND, frames, sheet, spline, tube, unit  # noqa: E402,F401
 from lite import craft, grown as gripping, mesh, strand, wares  # noqa: E402
-from sheets import cloth, embers, fibre, fur, field, goods, leaf, metal, moss, stone, weave, wood  # noqa: E402
+from sheets import cloth, embers, fibre, field, goods, leaf, metal, moss, pelt, stone, weave, wood  # noqa: E402
 
 MAPS = ROOT/"work/root-canopy/maps"
 MUD, AMBER, HEART, HIDE = "RooMud", "RooSap", "RooHeart", "RooHide"
@@ -36,7 +36,7 @@ WOOD = craft.Stock("RooWood", wood.rows(), wood.METRES, hewn=1.)
 FIBRE = fibre.stock("RooFibre", coat=True)
 ROOT_ = craft.Stock(STRAND, gripping.ROWS, 2.4)          # the lane's bark for lite/grown.py: roots that grip, fork and thin
 EMBER = embers.stock("RooEmber")
-FUR = fur.stock("RooFur")          # skins with their hair on: lite/pelt.py
+FUR = pelt.stock("RooFur")          # skins with their hair on: drape.fur
 WEAVE = weave.stock("RooWeave")          # bedding, sacking, curtains, throws: lite/drape.py
 IRON = craft.Stock("RooIron", metal.rows(0), metal.METRES, "iron", whole=metal.EDGED)          # the blades of tools and nothing else
 CLOTHS = cloth.Cloth(cells=dict(hide=((116, 88, 58), (70, 50, 34), "hide"), leafgreen=((74, 86, 48), (168, 132, 72), "fringe:step"), amber=((168, 112, 48), (70, 52, 36), "straight:band"), straw=((158, 142, 92), (74, 92, 66), "fringe:stripe")), fade=.45, dirt=.45, seed=7)
@@ -80,7 +80,7 @@ def painters():
     P[CLOTH] = lambda: cloth.cloth(CLOTHS)
     P["RooIron"] = lambda: metal.pair(metal.of(metal.IRON, rust=.25, rub=.6), metal.of(metal.IRON, rust=.5))
     P["RooEmber"] = embers.embers
-    P["RooFur"] = fur.fur
+    P["RooFur"] = pelt.pelt
     P["RooWeave"] = weave.weave
     P["RooStone"] = lambda: stone.rock()
     P["RooGoods"] = lambda: goods.goods(WARE)
