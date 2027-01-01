@@ -53,6 +53,9 @@
  "SrWattle": {
   "by": "strand.wattle"
  },
+ "SrMire": {
+  "by": "soil.trodden"
+ },
  "SrNet": {
   "by": "net.fine"
  },
@@ -152,9 +155,6 @@
   "since": "2027-01-01",
   "only_here": "picture frames (finery.gilt); a stock for any moulding"
  },
- "SrMire": {
-  "by": "soil.trodden"
- },
  "SrSilt": {
   "by": "soil.dug"
  },
@@ -211,5 +211,8 @@
  },
  "SrAshes": {
   "by": "embers.embers"
+ },
+ "SrTrod": {
+  "by": "mire.mire"
  }
 }

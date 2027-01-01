@@ -241,7 +241,7 @@ def locks(m, S, normal, stock, cuts, rows=3, wide=.34, long=.44, gap=.030, lift=
 
 
 
-def combed(m, S, normal, stock, cuts, pitch=.30, long=.50, wide=.36, across=2, gap=.020, lift=.015, col=1., seed=0, tint=None, slack=.3, root=.66, feet=(.90, .98), coat=.72, bays=False, straws=0.):
+def combed(m, S, normal, stock, cuts, pitch=.30, long=.50, wide=.36, across=2, gap=.020, lift=.015, col=1., seed=0, tint=None, slack=.3, root=.66, feet=(.90, .98), coat=.72, bays=False, straws=0., loose=None, near=None):
     """Thatch seen from the room under it, as it is laid: long straw combed down the fall in courses, the ends of each lying over the heads of the next, over a closed coat in shade. Each
     course is broad pieces side by side, of one tone with their neighbours, rough only at their feet, so that no edge but a foot is ever seen.
 
@@ -250,7 +250,7 @@ def combed(m, S, normal, stock, cuts, pitch=.30, long=.50, wide=.36, across=2, g
     dark the heads are, the middle and the feet. coat: the coat behind. It is lit as the roof is, not as each piece lies, so no foot is brighter than its neighbour. About 8 triangles a piece, 130 a square metre.
     bays: one course to each bay between two laths (the cuts), its feet tucked behind the lower lath, so that no ragged edge crosses a bay; dark under the lath it starts from and again at its feet, as
     `root` and the last of `feet` say. pitch and long are then the laths' own.
-    straws: single straws that have worked loose, so many a square metre, each bowed out of the coat with both its ends in it. 12 triangles each."""
+    straws: single straws that have worked loose, so many a square metre, each bowed out of the coat with both its ends in it. 12 triangles each. loose: the Mesh they go into, m unless given. near(point): False where none are wanted, far from any eye."""
     g = np.random.default_rng(seed+29)
     shade = (lambda p: 1.) if tint is None else tint
     col = np.asarray(col, float)*np.ones(3)
@@ -311,8 +311,10 @@ def combed(m, S, normal, stock, cuts, pitch=.30, long=.50, wide=.36, across=2, g
             e_, h_ = np.array([w*math.sin(a_), w*math.cos(a_)])/2, g.uniform(.008, .028)
             bow = g.normal(0, .10)*w
             Q = [S(float(np.clip(u+(e_[0]*q+bow*(1-q*q)*math.cos(a_))/max(run[-1], .3), .005, .995)), float(np.interp(np.clip(s_+e_[1]*q-bow*(1-q*q)*math.sin(a_), at_[0], at_[-1]), arc, T)))+nn*(gap+lift*.5+h_*(1-q*q)-.004*q*q) for q in (-1, .1, 1)]
+            if near and not near(Q[1]):
+                continue
             k_ = np.asarray(shade(Q[1]), float)*np.array([1., g.uniform(.9, 1.), g.uniform(.74, .96)])*g.uniform(.6, 1.35)
-            craft.rope(m, Q, g.uniform(.0016, .0028), stock, 'under', sides=3, tail=False, col=col*k_)
+            craft.rope(loose or m, Q, g.uniform(.0018, .0030), stock, 'under', sides=3, tail=False, col=col*k_)
         for _ in range(int(slack*run[-1]+g.random())):          # a cord that has come loose, lying across the courses
             u, w, d = g.uniform(.1, .9), g.uniform(.12, .32)/max(run[-1], .3), (hi-lo)/n
             a_, b_, p_ = g.uniform(-.45, .45), g.uniform(-.45, .45), g.uniform(0, 6.3)

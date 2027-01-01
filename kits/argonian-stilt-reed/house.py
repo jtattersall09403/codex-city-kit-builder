@@ -501,7 +501,7 @@ def roof(m, h, z, inside=False, seed=0):
             return
         cuts, s_ = [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13))
         big = np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 45          # a bigger roof is farther off: broader locks, fewer
-        cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.1, across=1) if wide_ else dict(wide=.62, pitch=.45, long=.62, across=1) if big else dict(wide=.36, pitch=.27)), bays=True, straws=2. if wide_ else 2.5 if big_ else 6., root=.34, feet=(.90, .60), coat=.62, col=tint_*soot*(np.array([1.05, .96, .88]) if h.stuff == "wattle" else np.array([1.3, 1.16, 1.04])), seed=s_, tint=tone)
+        cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.03, across=1) if wide_ else dict(wide=.62, pitch=.45, long=.62, across=1, slack=.22) if big else dict(wide=.36, pitch=.27, slack=.6)), bays=True, **STRAW, root=.34, feet=(.90, .60), coat=.62, col=tint_*soot*(np.array([1.05, .96, .88]) if h.stuff == "wattle" else np.array([1.3, 1.16, 1.04])), seed=s_, tint=tone)
     peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15*h.coat, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
     if G:
@@ -809,6 +809,20 @@ def outside(h, floor=True):
     return m
 
 
+STRAW = {}
+
+
+def straw(h, n=10., near=None):
+    """The single straws that have worked loose from the thatch over a room, n a square metre: a model of its own, set where `inside(h)` stands. near(point): False where no eye comes close."""
+    m = Mesh()
+    STRAW.update(straws=n, loose=m, near=near)
+    try:
+        inside(h, floor=False)
+    finally:
+        STRAW.clear()
+    return m
+
+
 def inside(h, floor=True):
     """The same house from within: floors, walls, frame and the underside of its roof."""
     m = Mesh()
@@ -850,9 +864,9 @@ def inside(h, floor=True):
     return m
 
 
-def ribs(h, edges, step=.118, r=.0095, lo=.10, hi=.12, seed=0):
+def ribs(h, edges, step=.118, r=.0095, lo=.10, hi=.12, seed=0, stitch=.34):
     """Round withies on a wattle house's walls as they are seen from within, for a room whose walls stand near the eye: each goes before one upright of `facing` and behind the next, has its own shade,
-    thickness and length, and ends tucked in behind one, short of the posts. A model of its own, set where the house stands. edges: which walls. 12 triangles between two uprights, about 200 a square metre."""
+    thickness and length, and ends tucked in behind one, short of the posts. A model of its own, set where the house stands. edges: which walls. stitch: every so far a pair of thin withies goes up through them, one before a rod where the other is behind it, as a hurdle is sewn. 12 triangles between two uprights, about 200 a square metre."""
     m = Mesh()
     g = np.random.default_rng([37, abs(int(seed))])
     tint = np.asarray(h.who.tint, float)*np.asarray(h.wash or h.who.wash, float)
@@ -865,13 +879,18 @@ def ribs(h, edges, step=.118, r=.0095, lo=.10, hi=.12, seed=0):
         n = max(1, round(L/.62))
         side = V(-u[1], u[0], 0)
         z, i = z0+step*g.uniform(.3, .9), 0
+        for s in np.arange(stitch*g.uniform(.4, .6), L-.12, stitch) if stitch else ():
+            s, k_ = s+g.uniform(-.03, .03), max(3, round(high/.16))
+            for w in (0, 1):
+                Q = [V(*(a+u*(s+(w-.5)*.011+(.002 if (q+w) % 2 else -.002)+.004*math.sin(1.1*q+s))), z0+high*q/k_)+side*(.080 if (q+w) % 2 else .070) for q in range(k_+1)]
+                craft.rope(m, Q, .0056, REED, "bark", sides=3, tail=False, col=tint*np.array([.80, .72, .60])*g.uniform(.5, .72))
         while z < z0+high-.03:
             j = -int(g.integers(0, 3))
             while j < n:
-                k = int(g.integers(2, 6))
+                k = int(g.integers(4, 9) if stitch else g.integers(2, 6))
                 j0, j1 = max(0, j), min(n, j+k)
-                if j1 > j0 and g.random() < .93:
-                    q_, lean, P = r*g.uniform(.66, 1.35), g.normal(0, .006), []
+                if j1 > j0 and g.random() < (.985 if stitch else .93):
+                    q_, lean, P = r*g.uniform(.66, 1.35), g.normal(0, .0025 if stitch else .006), []
                     for q in np.arange(2*j0, 2*j1+1)/2:
                         on = q == int(q)
                         out = (.060+q_*.7 if (int(q)+i) % 2 == 0 else .010) if on else .036

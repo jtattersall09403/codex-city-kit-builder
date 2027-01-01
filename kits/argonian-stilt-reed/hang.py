@@ -11,7 +11,7 @@ import sculpt
 from sheets import hung as dried
 from stock import *  # noqa: F403
 from lite import drape, grown  # noqa: E402
-from stock import BEAST, CLAY, COPPER, DARK, DYES, GOODS, IRON, PLASTER, REED, WHITE, WOOD, Mesh, V, Z, beasts, chance, cover, craft, math, mesh, np, unit, wares, works
+from stock import BEAST, CLAY, COPPER, DARK, DYES, GOODS, IRON, PLASTER, REED, WHITE, WOOD, YARN, Mesh, V, Z, beasts, chance, cover, craft, math, mesh, np, unit, wares, works
 
 AMBER, TAR, CHALK = np.array([.98, .60, .22]), np.array([.30, .27, .25]), np.array([1.5, 1.45, 1.35])
 STONE = craft.Stock(WHITE, dict(all=(.01, .115)), 4., "stone")
@@ -1488,6 +1488,53 @@ def pegrail(w=.7, n=3, seed=0, sinkers=True):
     return m
 
 
+def sailboat(l=.46, seed=0, col=(.30, .62, .50)):
+    """A child's boat built as a real one is, its keel along x at z = 0: five strakes lapped a side, a pale rubbing strake, a stem and a stern post, thwarts, a rudder, a mast with its shrouds and a yard with the sail furled on it. 1,500 triangles."""
+    m = Mesh()
+    N = 15
+    S = np.linspace(-1, 1, N)
+    B = lambda s: l*.165*(1-abs(s)**2.5)+.0015
+    keel = lambda s: l*.014+l*.085*abs(s)**3.2
+    sheer = lambda s: l*.185+l*.10*s*s
+    def at(s, t, out=0.):          # t from the keel to the sheer
+        a = t*1.45
+        return V(s*l/2*(1+.07*t), (B(s)+out)*math.sin(a)/math.sin(1.45), keel(s)+(sheer(s)-keel(s))*(1-math.cos(a))/(1-math.cos(1.45)))
+    c = np.asarray(col, float)
+    for f in (-1, 1):
+        for k in range(5):
+            t0, t1 = k/5, (k+1)/5+.02
+            own = np.array([1.05, .82, .96, .76, 1.])[k]
+            G = np.array([[at(s, t0, .0034), at(s, (t0+t1)/2, .0026), at(s, t1, .0006)] for s in S])*(1, f, 1)
+            C = np.array([.42, 1.1, .95])[None, :, None]*c*own*np.ones((N, 3, 3))
+            if k == 4:
+                C = np.array([.5, 1., 1.])[None, :, None]*np.array([.95, .40, .22])*np.ones((N, 3, 3))
+            v = WOOD.v("beam0", np.linspace(.1+.16*k, .22+.16*k, 3))
+            m.grid(WOOD.mat, G, np.stack(np.broadcast_arrays((S*l/2)[:, None], np.asarray(v)[None]), -1), C, True, flip=f < 0)
+        I = np.array([[at(s, t, -.004)+Z*.003 for t in (0, .35, .7, 1.)] for s in S])*(1, f, 1)
+        m.grid(WOOD.mat, I, np.stack(np.broadcast_arrays((S*l/2)[:, None], np.asarray(WOOD.v("beam1", np.linspace(.1, .9, 4)))[None]), -1), np.array([.5, .7, .9, 1.])[None, :, None]*np.array([.92, .66, .42])*np.ones((N, 4, 3)), True, flip=f > 0)
+        craft.rope(m, [at(s, 1., .002)*(1, f, 1) for s in S], l*.013, WOOD, "beam0", sides=6, tail=False, col=(1.25, .96, .62))
+    for e in (-1, 1):          # stem and stern
+        craft.rope(m, [V(e*l*.40, 0, keel(.8)*.9), V(e*l*.49, 0, keel(1)), V(e*l*.535, 0, sheer(1)*.75), V(e*l*.55, 0, sheer(1)*1.14)], l*.016, WOOD, "beam0", sides=6, tail=False, col=(1.1, .84, .54))
+    craft.rope(m, [V(-l*.42, 0, keel(.84)-.002), V(0, 0, l*.006), V(l*.42, 0, keel(.84)-.002)], l*.012, WOOD, "beam0", sides=5, tail=False, col=.7)
+    craft.member(m, (-l*.56, 0, l*.05), (-l*.57, 0, l*.27), l*.016, l*.075, WOOD, "board1", arris=0, up=(1, 0, 0), col=(.95, .72, .46))
+    craft.rope(m, [V(-l*.565, 0, l*.285), V(-l*.40, .012*l, l*.33)], l*.010, WOOD, "beam0", sides=5, tail=False, col=(1.1, .84, .54))
+    for x in (-.24, .0, .24):
+        craft.member(m, (x*l, -B(x*2)*.93, l*.150), (x*l, B(x*2)*.93, l*.150), l*.070, l*.016, WOOD, "board1", arris=0, col=(1.1, .84, .56))
+    h = l*.98
+    works.pole(m, (.07*l, 0, l*.03), (.06*l, 0, h), l*.0155, WOOD, sides=7, taper=.6, col=np.array([1.15, .9, .6]))
+    craft.turned(m, V(.06*l, 0, h), Z, [(0, l*.016), (l*.02, l*.018), (l*.035, l*.002)], WOOD, "end", sides=6, col=(.95, .4, .22))
+    yard = [V(-.26*l, -.05*l, h*.70), V(.06*l, -.02*l, h*.80), V(.36*l, .02*l, h*.88)]
+    craft.rope(m, yard, l*.011, WOOD, "beam0", sides=6, tail=False, col=(1.1, .84, .54))
+    F = [yard[0]*(1-t)+yard[2]*t-Z*l*(.030+.018*math.sin(math.pi*t)) for t in np.linspace(.04, .96, 9)]
+    for a, b, r in zip(F, F[1:], (.020, .027, .031, .028, .032, .029, .025, .018)):          # the sail, rolled and tied
+        craft.rope(m, [a, (a+b)/2, b], l*r, YARN, "sacking", sides=7, tail=False, col=(1.15, .98, .72))
+    for t in (.16, .39, .62, .84):
+        craft.coils(m, yard[0]*(1-t)+yard[2]*t-Z*l*.02, l*.036, 2, REED, .0022, 6, .8, t)
+    for p in (V(-.50*l, 0, l*.27), V(.53*l, 0, l*.28), V(-.06*l, B(-.12), l*.19), V(-.06*l, -B(-.12), l*.19), V(.18*l, B(.36), l*.20), V(.18*l, -B(.36), l*.20)):
+        craft.rope(m, [p, V(.06*l, 0, h*.93)], .0021, REED, sides=3, tail=False, col=.9)
+    return m
+
+
 def modelboat(l=.34, seed=0, col=(.36, .66, .52)):
     """A child's boat, its keel along x at z = 0: planked, painted, pointed at both ends, a thwart and a mast in it."""
     m = Mesh()
@@ -1637,21 +1684,21 @@ def woodstack(w=.42, long=.40, rows=3, seed=0):
     return m
 
 
-def fireirons(h=.62, seed=0):
-    """A shovel and tongs that hang from a hook at z = 0, their backs to a wall at y = 0."""
+def fireirons(h=.62, seed=0, stout=1., col=1.):
+    """A shovel and tongs that hang from a hook at z = 0, their backs to a wall at y = 0. stout: how much thicker its bars are, and its blade deeper."""
     m = Mesh()
-    craft.rope(m, [V(-.09, -.01, 0), V(.09, -.01, 0)], .010, IRON, "bar", sides=6, tail=False, col=.6)
+    craft.rope(m, [V(-.09, -.01, 0), V(.09, -.01, 0)], .010*stout, IRON, "bar", sides=8 if stout > 1 else 6, tail=False, col=.6*col)
     for s in (-1, 1):
-        craft.rope(m, [V(s*.05, -.01, 0), V(s*.05, -.045, -.004), V(s*.05, -.045, .022)], .008, IRON, "bar", sides=5, tail=False, col=.6)
+        craft.rope(m, [V(s*.05, -.01, 0), V(s*.05, -.045, -.004), V(s*.05, -.045, .022)], .008*stout, IRON, "bar", sides=8 if stout > 1 else 5, tail=False, col=.6*col)
     x = -.05
-    craft.rope(m, [V(x+.018*math.sin(a), -.036, -.004+.022*math.cos(a)) for a in np.linspace(0, 2*math.pi, 9)], .006, IRON, "bar", sides=5, tail=False, col=.6)
-    craft.rope(m, [V(x, -.036, -.026), V(x, -.034, -h*.5), V(x, -.040, -h*.76)], .0092, IRON, "bar", sides=6, tail=False, col=.62)
+    craft.rope(m, [V(x+.018*math.sin(a), -.036, -.004+.022*math.cos(a)) for a in np.linspace(0, 2*math.pi, 9)], .006*stout, IRON, "bar", sides=8 if stout > 1 else 5, tail=False, col=.6*col)
+    craft.rope(m, [V(x, -.036, -.026), V(x, -.034, -h*.5), V(x, -.040, -h*.76)], .0092*stout, IRON, "bar", sides=8 if stout > 1 else 6, tail=False, col=.62*col)
     U, T = np.linspace(-1, 1, 7), np.linspace(0, 1, 5)
-    G = np.array([[V(x+u*(.040+.016*t)*(1 if t < .9 else .94), -.034-.026*(1-abs(u)**2.2)*(1-.4*t), -h*.74-.17*h/.62*t-.010*(1-u*u)*(t > .9)) for u in U] for t in T])
+    G = np.array([[V(x+u*(.040+.016*t)*stout*(1 if t < .9 else .94), -.034-.026*(2*stout-1)*(1-abs(u)**2.2)*(1-.4*t), -h*.74-.17*h/.62*t-.010*(1-u*u)*(t > .9)) for u in U] for t in T])
     for f in (1, -1):
-        m.grid(IRON.mat, G+V(0, -.002*f, 0), np.stack([G[..., 0], np.asarray(IRON.v("plate", .5))+G[..., 2]*.1], -1), 1.1 if f > 0 else .45, True, flip=f > 0)
+        m.grid(IRON.mat, G+V(0, -.002*f, 0), np.stack([G[..., 0], np.asarray(IRON.v("plate", .5))+G[..., 2]*.1], -1), (1.1 if f > 0 else .45)*(1+.5*(col-1)), True, flip=f > 0)
     for s in (-1, 1):          # the tongs
-        craft.rope(m, [V(.05+.004*s, -.036, .004), V(.05+s*.020, -.036, -h*.12), V(.05+s*.024, -.036, -h*.62), V(.05+s*.010, -.036, -h*.86), V(.05+s*.014, -.036, -h*.90)], .0080, IRON, "bar", sides=6, tail=False, col=.62)
+        craft.rope(m, [V(.05+.004*s, -.036, .004), V(.05+s*.020, -.036, -h*.12), V(.05+s*.024, -.036, -h*.62), V(.05+s*.010, -.036, -h*.86), V(.05+s*.014, -.036, -h*.90)], .0080*stout, IRON, "bar", sides=8 if stout > 1 else 6, tail=False, col=.62*col)
     return m
 
 

@@ -106,3 +106,10 @@
 | Bricks that stand proud have smeared sides | Each side gets a uv of its own at true size; corners and faces are broken by seed, slivers left out (`mason.proud`) |
 | A bust's face is mush on a sheet it shares | It gets a sheet to itself at 2048 (`carved.bake(only, sheet)`), and a mask that lays dirt in lids, nostrils, lips and folds; large pits read as camouflage, so pits stay under 3 mm |
 | A dark stair whose treads do not read | `mason.stain` on the made stair: each tread pale where feet go, its nose brighter, all that stands up dark |
+| Thatch seen from below was a tan board with scratches, after a sheet had been painted anew | `strand._packed`: five layers of stems from near black to pale, each stem of its own tone, one in eight across the fall. A sheet whose painter has changed is painted by name before the round (`paint.py SrWattle`): the round itself does not notice it |
+| Loose straws in a shell took it over 40,000 | `house.straw(h, n, near)`: a model of its own in the same place, only where an eye comes near |
+| A wall of rods with nothing that holds them | `house.ribs(stitch=)`: pairs of thin withies up through the rods, longer rods, less lean |
+| Mud as a modelled sheet had an outline | `cover.mire` four times over each other, its sheet `SrMire` cut out soft, dark by vertex colour |
+| Spear heads cut from flat plate | `riverside.forged`: a socket with a rim, a neck, a rib down the blade, barbs drawn out and bent (`riverside.drawn`) |
+| A cloth thrown in a hammock stood up in spikes | `drape.throw` with folds no higher than .025 where what it lies on is itself curved |
+| A stove of bricks was over 6,000 | `lodge.parted(make, sheets)`: one thing in two models, by its sheets |
