@@ -4,19 +4,19 @@
   "HullHouse-room-bow.jpg"
  ],
  "renders_sha": [
-  "cd98e566a927fe95662b06747fb1d719643d0a7eccdd304e0c56761901b88931",
-  "7ce4c6af2cfb1d11c5137a57f44a60770c4e9a9b2a84145f3d06665f0e977b64"
+  "00c1673ccadf0667d6a495888169a5a66fc3956d8e76a2439327bb6570b907e4",
+  "cf7a67373da94850ab58b0b28d63b17bb6072665d43171c4d1880c8dca1816db"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 94,
-   "says": "Full and layered, with open nets, distinct ribs, pegged clothes and patched dividers. Smoother pipe and brick faces, less relief in bedding and floor weave, and simpler skins on hanging food leave a small gap."
+   "score": 96,
+   "says": "As full from hearth up to the drying lines and back to the porthole. Knotted bags, stitched patches, chipped paint and pegged frames carry the detail. The pipe and brick show less age."
   },
   {
    "render": 2,
-   "score": 93,
-   "says": "Strong hammock weave, lashings and overlapping household gear. The cask breaks through the hammock, the reverse of the curtains has very regular folds, and the aisle boards show less wear than in the study."
+   "score": 95,
+   "says": "The timber joints, weave, iron hoops, lashings and loaded lines hold up from behind. Reverse faces of the curtains have less varied folds and wear than the study."
   }
  ],
  "squares": [
@@ -30,7 +30,7 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "Two open diamond mesh bags sagging around loose orange and yellow fruit under the cross timber",
+   "shows": "Twine bags spread around individual fruit under heavy timber, with pegs along a line below",
    "wrong": [],
    "small": []
   },
@@ -53,9 +53,11 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Rusty pipe bends past a slatted vent and enters the brick stove",
+   "shows": "Banded flue turning alongside the hull rib across the shutter",
    "wrong": [],
-   "small": []
+   "small": [
+    "Metal wear streaks lengthwise on the lower section."
+   ]
   },
   {
    "render": 1,
@@ -67,7 +69,7 @@
   {
    "render": 1,
    "square": "B3",
-   "shows": "Hammock and rope post beside looped patchwork divider, low berth, louvers and spare line",
+   "shows": "Hanging berth, mended curtain on loops, shutter, rope and bunk",
    "wrong": [],
    "small": []
   },
@@ -120,14 +122,14 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Lamp over the passage with hanging fish and lines beyond",
+   "shows": "Lamp below the ribs with dried fish and curtain rail behind",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Tied mesh sacks against curving planks, with wash behind",
+   "shows": "Three hanging strings of netted stores above drying shirts and curtain rings",
    "wrong": [],
    "small": []
   },
@@ -141,7 +143,7 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Worn paint between ribs, slatted shutter and curtain pole",
+   "shows": "Chipped paint between pegged ribs at the shutter with curtain and barrel beside",
    "wrong": [],
    "small": []
   },
@@ -171,11 +173,11 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "Hooped cask full of pale lumps beside the red and ivory woven hammock",
-   "wrong": [
-    "The near lip of the open cask cuts through the bound edge and patterned cloth of the hammock."
-   ],
-   "small": []
+   "shows": "Bound patterned hammock passing in front of an open barrel with iron bands",
+   "wrong": [],
+   "small": [
+    "Pale lumps in the barrel have angular silhouettes."
+   ]
   },
   {
    "render": 2,
@@ -199,5 +201,5 @@
    "small": []
   }
  ],
- "enough": "The opposite ends give overlapping views of both berths, the table, passage, stove, gear and shelving, including the reverse sides of both curtains and the occupied space beside the hammock."
+ "enough": "Bow and stern views show the hearth and bed fronts, table and rope racks from one end and the hammock, barrel, door and backs of the curtains from the other, with the ribs and hanging goods clear in both."
 }

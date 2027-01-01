@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-15 of 17 passed. Vault passed at 97 / 95.9. Export queued after place.py finishes.
+16 of 17 passed. HullHouse passed at 96 / 95.8. Export queued after place.py finishes.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
-Full rebuild in place.py after restoring its cache read. Export queue in order of pass is RoseHouse, bone-post, RoofHouse, SkullRoom, Vault. Access probes clear and all changed spaces furnished with zero faults. HullHouse reading in progress. Next draw two-harbours with wide.py --both harbour once repacked and check layout.py on the written models.
+Full rebuild in place.py after restoring its cache read. Export queue in order of pass is RoseHouse, bone-post, RoofHouse, SkullRoom, Vault, HullHouse. Access probes clear and all changed spaces furnished with zero faults. Next draw two-harbours with wide.py --both harbour once repacked and check layout.py on the written models.
 
 ## For the lead
 
@@ -33,7 +33,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Rose house | RoseHouse | **97 / 96.8, passed** | none |
 | Roof house | RoofHouse | **96 / 96.9, passed** | none |
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
-| Hull house | HullHouse | 90 / 89.1 | hung food, net bags, bricks, pipe, paint, curtains, garments, runners |
+| Hull house | HullHouse | **96 / 95.8, passed** | none |
 | Bone post | skull | **97 / 97.0, passed** | none |
 | Skull room | SkullRoom | **97 / 97.2, passed** | none |
 

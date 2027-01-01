@@ -7,183 +7,183 @@
   "HullHouse-right.jpg"
  ],
  "renders_sha": [
-  "5f79abb2617ba02a3caf53a2baf14a22a88d0ccb4e7e9bada30d557d30ec7ba2",
-  "8b3eb8822beeb4ea19a3c964e0d3058dd621c28ca50dcc508890f3c840a78d83",
-  "e5e5c9c2cca0ea01babed5a1bd81e63e457a037855542526c6cdcb65b0b87506"
+  "00c1673ccadf0667d6a495888169a5a66fc3956d8e76a2439327bb6570b907e4",
+  "13c01c8ebf2b79f98b6ace69afa9de0967d6144676a5b77f6c452281868ca1ae",
+  "ede904378b9875b36279297dbeb5ff19cd6e05e5e635c198f995b350aa07fbb2"
  ],
  "whole": {
-  "says": "Ours matches the study in structure and fullness (ribbed hull, hung goods, hearth, table, far wall). The study is still richer in surface: rust and soot, chipped brick, flaked paint, thick weave, layered patched cloth and solid hung food; ours reads cleaner, smoother and flatter in those.",
-  "score": 90
+  "score": 96,
+  "says": "Ribbed hull, drying lines, heavily repaired screens and woven hammock give the room comparable depth and fullness. The largest remaining difference is surface wear at the hearth, especially the flue and mortar."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Curved adzed rib, grained strakes with old blue-grey paint and a knot, rusty riveted bent stove pipe with collar",
+   "shows": "Grained rib, streak of old paint and jointed iron flue with rusty pits and roof flange",
    "ours": [
-    0.4,
-    0.0,
-    3.2,
-    3.6
+    0,
+    0,
+    2.6,
+    3.9
    ],
    "render": 1,
-   "there": "Riveted rusty stove pipe with banded joints, two curved adzed ribs, strakes with blue paint, corner of the clothes line",
-   "says": "Study is richer in material: its pipe is pitted dark iron with sheen, sharp seams and a collar where it pierces the planks; ours is a soft, even pink-brown that reads like clay, with no collar in view, and its paint patches are smeared streaks with no flaking edge. Ribs are as good.",
-   "score": 86
+   "there": "Broad curved timber in front of a seamed elbow with raised collars and fasteners.",
+   "says": "Comparable depth and more fasteners here. The study has finer pitting and wear on the pipe and a clearer roof joint.",
+   "score": 93
   },
   {
    "square": "A2",
-   "shows": "Two knotted net bags with goods hung from hooks, a string of red onions, ribs, lantern",
+   "shows": "Loaded twine nets with fine knotted diamonds slung from overhead timbers",
    "ours": [
-    3.2,
-    0.4,
-    5.8,
-    3.6
+    3,
+    0,
+    4.8,
+    3.2
    ],
    "render": 1,
-   "there": "Two netted bags of goods hung on cords, ribs, strakes, lantern (stand-in)",
-   "says": "Study is richer in depth and form: open knotted mesh with goods showing through and sagging under weight, with onions beside; ours are tight regular mesh on smooth teardrop shapes with the contents barely showing and no knots.",
-   "score": 85
+   "there": "Knotted twine gathered above distinct fruits pressing against open mesh.",
+   "says": "Both have credible weight and openwork. Ours has particularly clear rope ends and the net conforms to individual contents.",
+   "score": 100
   },
   {
    "square": "A3",
-   "shows": "Lantern with flame and hook, a turned bar with hung onion string, dried fish and bundles, ribs",
+   "shows": "Fish, shrivelled strips and papery onions tied to a drying stick beside lantern",
    "ours": [
-    4.7,
-    0.0,
+    5.6,
+    1,
     7.2,
     3.4
    ],
    "render": 1,
-   "there": "Hanging rail with onion bunches, herbs, dried meats and a fish, ribs, lantern (stand-in)",
-   "says": "Study is richer in form and material: separate round onions with skins and dry necks, wrinkled dried fish; ours onions are lumpy faceted clumps, the meats are smooth spindles and the fish is a flat pale cut-out. Ours herbs and rail are sound.",
-   "score": 83
+   "there": "Knotted herbs, fish, two strings of bulbs and curling strips along a suspended pole.",
+   "says": "Fuller rack and clearer ties here. The study has finer papery skin and more irregular wrinkles in the strips. The fish here have abrupt seams.",
+   "score": 94
   },
   {
    "square": "A4",
-   "shows": "Two curved ribs with worn faces over strakes with flaking paint and knots",
+   "shows": "Rib sweeping over worn blue paint, board seams and knots",
    "ours": [
-    7,
+    7.1,
     0,
     10,
-    3
+    2.9
    ],
    "render": 1,
-   "there": "Two curved adzed ribs over painted strakes",
-   "says": "Ribs equal. Study's strakes are a little richer: flaked paint with broken edges, knots and distinct seams; ours paint is a smeared streak pattern and the seams are shallower.",
-   "score": 91
+   "there": "Deep rib over bevelled boards with pegs and scattered paint flakes.",
+   "says": "Comparable grain, depth and finish. The study has more fine splitting in the strakes.",
+   "score": 97
   },
   {
    "square": "B1",
-   "shows": "Rib, strake wall, riveted pipe entering brick stove, iron kettle, line with a hung cloth",
+   "shows": "Lower banded stovepipe with mottled corrosion and soot on brick behind kettle",
    "ours": [
     0,
-    2.5,
-    3.8,
-    9.6
+    2.6,
+    3.2,
+    8.6
    ],
-   "render": 1,
-   "there": "Rib, strake wall, banded pipe into brick hearth, kettle, clothes line with garments, bed corner, shutter",
-   "says": "Near level in fullness; ours has more garments and a shutter. Study is richer in wear: rusted iron on the pipe, sooted and chipped brick; ours pipe and brick are cleaner and flatter in surface.",
-   "score": 92
+   "render": 2,
+   "there": "Flared pipe base above uneven bricks, rusty streaks down from several elbow rings.",
+   "says": "The bands and flange are convincing. Rust stretches vertically down the long pipe and looks smoother than the pitted iron in the study.",
+   "score": 90
   },
   {
    "square": "B2",
-   "shows": "Clothes on a line, patched curtain, bed with blankets, rope coil, shelves with jars, round window",
+   "shows": "Loose washing, patched folded bed screen, port and shelves of pottery",
    "ours": [
-    3.0,
-    1.4,
-    8.6,
-    9.2
+    3,
+    1.3,
+    7.6,
+    6.9
    ],
    "render": 2,
-   "there": "Clothes line, patched curtain, bed, shelves with jars and cups, round window, side table, woven hanging cradle",
-   "says": "Level in fullness and ours cradle and shelves are rich. Study is richer in cloth: folds and stitched patches with raised edges on curtain and garments; ours patches are flat blotches and the garments stiff flat sheets with one uniform weave.",
-   "score": 91
-  },
-  {
-   "square": "B3",
-   "shows": "Hammock on a lashed post, patched curtain, barrel, cushions, bread and rope on the table",
-   "ours": [
-    2.0,
-    2,
-    6.2,
-    8.6
-   ],
-   "render": 3,
-   "there": "Woven hanging cradle on a lashed post, patched curtain, bed, table with rope, shutter",
-   "says": "Ours cradle weave is as rich or richer. Study is richer in the curtain's layered patches and drape and in the far corner's fullness (barrel, bundles); ours corner behind the post is sparse and the curtain patches are flat. The bench run is left out on purpose.",
-   "score": 91
-  },
-  {
-   "square": "B4",
-   "shows": "Ribs and plank wall with worn grain and depth",
-   "ours": [
-    7.2,
-    3.4,
-    10.0,
-    7.8
-   ],
-   "render": 3,
-   "there": "Curved rib over plank wall, hung rope coils",
-   "says": "Level: ours rib and planks have grain, wear, pegs and depth to match, with rope coils added.",
+   "there": "Pegged folded shirts and trousers, stitched torn patches, gridded port and crockery shelves.",
+   "says": "Both feel occupied. Individual hems, stitches and pegs are clearer here, although the study has softer folds and less regular fabric.",
    "score": 96
   },
   {
+   "square": "B3",
+   "shows": "Cradle slung by lashings beside looped curtain with pieced fabric and barrel behind",
+   "ours": [
+    2,
+    2,
+    5,
+    6.8
+   ],
+   "render": 3,
+   "there": "Bound woven cradle, lashed posts, patches sewn to pleated fabric, barrel edge.",
+   "says": "The weave, edge binding and individual repair stitches give at least as much detail as the study. Bench run excluded.",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "Deep timber frames over individually grained planks with dark seams",
+   "ours": [
+    6.2,
+    1,
+    10,
+    6.9
+   ],
+   "render": 3,
+   "there": "Pegs, worn paint and grain across several ribs with coils on a rail.",
+   "says": "Similar timber depth and differentiation of planks with more intricate ropework here.",
+   "score": 100
+  },
+  {
    "square": "C1",
-   "shows": "Brick hearth with mortar joints, several iron pots, kettles and a pan, embers",
+   "shows": "Thick mortar, worn irregular bricks and stone lip enclosing coals under ironware",
    "ours": [
     0,
-    5.8,
-    3,
+    6.6,
+    3.1,
     10
    ],
    "render": 1,
-   "there": "Brick hearth with raised bricks, stone kerb, embers, kettle on a trivet",
-   "says": "Study is richer in material and wear: gritty mortar joints, chipped varied bricks, soot and rough stone kerb; ours bricks are smooth, evenly orange and clean and the kerb is flat grey blocks. Ours embers are as good. Pots not counted.",
-   "score": 85
+   "there": "Staggered red brickwork, recessed mortar, separate capstones and glowing split fuel.",
+   "says": "Comparable depth and detailed fire. The study has gritty mortar, crumbling edges and soot where ours has smooth joints and blurry patches of colour.",
+   "score": 89
   },
   {
    "square": "C2",
-   "shows": "Stove end with stone kerb and firewood, cut-log stool, rush mat, litter on boards",
+   "shows": "Stone flags amid dirt and splinters between firewood, stool and planks",
    "ours": [
-    2.4,
-    5.8,
-    5,
-    9.8
-   ],
-   "render": 1,
-   "there": "Stove end with stone kerb and stacked wood, post with lashing, mat, cobbles and litter on boards, stool (stand-in)",
-   "says": "Study is richer in material: rounded cut logs with end grain stacked under the stove, mossy rough kerb and dirt; ours shows only thin slats there, smoother kerb stones and a flat mat. Floor cobbles and straw are close.",
-   "score": 87
-  },
-  {
-   "square": "C3",
-   "shows": "Plank table with rope coils, tools and fids, bowl, coiled rope under it, woven runner",
-   "ours": [
-    4.4,
-    5.6,
-    7.4,
-    10.0
-   ],
-   "render": 1,
-   "there": "Plank trestle table, metal strip, rope, disc, woven runner",
-   "says": "Table is level (bevelled planks, pegs, A-frame). Study is richer in the runner's thick raised weave and frayed edge; ours is a flat thin printed mat. Tools and loose goods not counted.",
-   "score": 91
-  },
-  {
-   "square": "C4",
-   "shows": "Rounded sea chest of planks with rope bands and rope handle, loose rope coils",
-   "ours": [
-    6.8,
-    6.3,
-    10,
+    2.3,
+    7.3,
+    4.6,
     10
    ],
    "render": 1,
-   "there": "Household chest (stand-in) against plank wall with rib, runner, rope coil (stand-in)",
-   "says": "The chest and coils are stand-ins and not counted. Wall and rib are close to level; study is richer in the runner's weave relief and the shadowed depth of the wall's wear.",
-   "score": 91
+   "there": "Irregular cobbles, chips and straw next to stacked wood and the stone kerb.",
+   "says": "Ours shows more separate debris and similar floor depth. Study has sharper stone grain and dirt worked into the boards.",
+   "score": 96
+  },
+  {
+   "square": "C3",
+   "shows": "Trestle table with thick board ends, strap and coarse mat alongside",
+   "ours": [
+    4.4,
+    6.6,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "Pegged staggered boards on braced legs, rusted strip and bound runner.",
+   "says": "Comparable joinery and textile detail. The study has a little more variation in the weave. Loose tools excluded.",
+   "score": 98
+  },
+  {
+   "square": "C4",
+   "shows": "Rib foot on boarded lining behind domed chest with handle and rope",
+   "ours": [
+    7,
+    5,
+    10,
+    9.8
+   ],
+   "render": 3,
+   "there": "Rib end at the foot rail with pegged boards and vertical lining above chest.",
+   "says": "Similar depth and timber joints. Slightly more worn grain in the study. Chest and coils excluded.",
+   "score": 97
   }
  ],
- "whole_sha": "2fad181abe5af38ccb8fb316611e2545a51338f1ee9fbf1bd8067f30b2fd6998"
+ "whole_sha": "d13a36991265c3d824295fc4b976daf2446e06087f7410d10c63b14dfc0ff068"
 }
