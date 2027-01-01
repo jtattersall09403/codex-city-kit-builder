@@ -198,8 +198,9 @@ def day(m, f, w, h, s=0., z=0., mat=DAY):
     """What is seen through a window from inside: the light of the trees, on a sheet that gives light. f(s, z) -> points of the opening's far end, looking in."""
     P = [np.asarray(f(np.array(s+u*w/2), np.array(z+v*h)), float).reshape(3) for u, v in ((-1, 0), (1, 0), (1, 1), (-1, 1))]
     uv = [(.1, .1), (.9, .1), (.9, .9), (.1, .9)]
-    m.quad(mat, *P, uv, 1.)
-    m.quad(mat, *P[::-1], uv[::-1], 1.)
+    c = np.array([[.34, .40, .32], [.34, .40, .32], [.62, .70, .66], [.62, .70, .66]])          # dimmer at the foot, where the undergrowth stands: never a white pane
+    m.quad(mat, *P, uv, c)
+    m.quad(mat, *P[::-1], uv[::-1], c[::-1])
 
 
 def hung(m, q, at, top, a=0.):
@@ -417,7 +418,7 @@ def litter(m, at, w, l, n=80, seed=0):
     g, at = np.random.default_rng(seed), np.asarray(at, float)
     C_ = [CELL["ivy"], CELL["mat"], CELL["broad"]]
     for i in range(n):
-        p, a, k = at+[g.normal(0, w/4), g.normal(0, l/4), g.uniform(.006, .02)], g.uniform(0, 6.3), g.uniform(.020, .050)
+        p, a, k = at+[g.normal(0, w/4), g.normal(0, l/4), g.uniform(.004, .012)], g.uniform(0, 6.3), g.uniform(.028, .062)
         if i % 5 == 4:                                       # a twig, or a crumb of stone
             d = np.array([math.cos(a), math.sin(a), 0])*g.uniform(.04, .13)
             if g.random() < .5:

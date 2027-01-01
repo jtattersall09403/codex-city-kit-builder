@@ -235,7 +235,7 @@ def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
     A = np.linspace(0, math.tau, k+1)[:-1]+g.uniform(0, 1, (n, 1))
     R = g.uniform(.93, 1.05, (n, k))
     sq = lambda v: np.sign(v)*np.abs(v)**.42                        # a worn block, never an egg
-    u, v = sq(np.cos(A))*R*T[:, :1]*.555, sq(np.sin(A))*R*T[:, 1:2]*.56
+    u, v = sq(np.cos(A))*R*T[:, :1]*.58, sq(np.sin(A))*R*T[:, 1:2]*.585
     c, s = np.cos(T[:, 2:]), np.sin(T[:, 2:])
     z0 = gz(X[:, 0], X[:, 1])+lift+g.normal(0, .010, n)
     lean = g.normal(0, .05, (n, 2))
@@ -265,7 +265,7 @@ def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
         m.tris(mat, np.stack(P, 2).reshape(-1, 3, 3), np.stack([uv(q) for q in P], 2).reshape(-1, 3, 2), np.clip(np.stack([full(q) for q in C], 2), 0, 1).reshape(-1, 3, 3), np.stack(N, 2).reshape(-1, 3, 3))
 
 
-def way(line, wide, ground, seed=0, lift=.026, ragged=.35, size=(.43, .34)):
+def way(line, wide, ground, seed=0, lift=.042, ragged=.35, size=(.43, .34)):
     """A cobbled way laid on the land along points (x, y): it follows ground(x, y), and its edges run out among the grass stone by stone. Foot: the scene's own height."""
     m, g = Mesh(), np.random.default_rng(seed)
     c = sh.LineString(np.asarray(line, float))
@@ -275,7 +275,7 @@ def way(line, wide, ground, seed=0, lift=.026, ragged=.35, size=(.43, .34)):
     for i, s in enumerate(S_):
         p, q = (np.array(c.interpolate(v).coords[0]) for v in (max(0, s-.1), min(c.length, s+.1))); d = (q-p)/max(np.linalg.norm(q-p), 1e-9); o = np.array([-d[1], d[0]]); w = wide*(.46+.07*math.sin(s*2.3+seed))
         rows.append([(p+q)/2+o*v for v in (-w, -w*.4, w*.4, w*(.94+.1*math.sin(s*3.1)))])
-    B = np.array(rows); Z = gz(B[..., 0], B[..., 1])+np.array([-.05, lift-.008, lift-.008, -.05])
+    B = np.array(rows); Z = gz(B[..., 0], B[..., 1])+np.array([-.05, lift-.006, lift-.006, -.05])
     m.grid(PAVE, np.concatenate([B, Z[..., None]], -1), B/2.2, np.array([.46, .50, .36])*np.array([.8, 1., 1., .8])[None, :, None]*np.ones((n+1, 4, 3)), True)
     cobbles(m, X_, T_, gz, g, lift)
     return m

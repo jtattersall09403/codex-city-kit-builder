@@ -76,7 +76,7 @@ def hanging(m, points, long=(.6, 1.8), r=.03, seed=0, each=3):
             k = g.uniform(.05, .22)
             limb(m, [p+[k*t*math.cos(a)+.07*math.sin(t*9+a), k*t*math.sin(a)+.07*math.cos(t*7+a), .15-L*t] for t in np.linspace(0, 1, 6)], r*g.uniform(.6, 1.2), .004, int(g.integers(9999)), None, (.90, .80, .66))
     grown.hang(m, P, ROOTS, long[1]*.75, max(.005, r*.22), seed, col=(.92, .80, .64), each=each+2, sway=.14)
-    cover.moss(m, P+g.normal(0, .06, P.shape)*[1, 1, 0], "KoMoss", seed, long=(long[1]*.25, long[1]*.7), wide=(.14, .34), col=np.array([.55, .66, .42]))
+    grown.hang(m, P+g.normal(0, .05, P.shape)*[1, 1, 0], ROOTS, long[1]*.5, max(.004, r*.12), seed+1, col=(.40, .50, .26), each=each+4, sway=.10)          # moss on them, in threads
 
 
 def mass(m, face, s, drop, seed=0, r=.035):

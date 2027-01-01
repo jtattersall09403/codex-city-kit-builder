@@ -325,7 +325,7 @@ def house(S):
 
 def idol():
     """A singer a forearm high in her niche in the wall, the niche's own back behind her: she looks to -y."""
-    m = V.figure("singer", 0, .05, 2200, 3, .235)
+    m = V.figure("singer", 0, .05, 2200, 3, .30)
     m.boxes, m.hulls = [], []
     stones(m, [cuboid((0, .02, -.04), (.30, .24, .06), 0), cuboid((0, .34, -.12), (.80, .16, .95), 0)], "KoStone", .62, .015, .004)
     X.wax(m, (0, -.10, .02), 3, 5, .07)
