@@ -139,3 +139,4 @@
 - Votive bake succeeded at 11000 triangles and 2334252 texels. The original two sheets are unchanged.
 - The west packing crate had no straight backing against the newly carved slab. Move it to the straight part of that wall near the door. IdolHall now solves with zero faults and every merged array was finite.
 - Build stopped at the material register. Declare the new fitted sheet and why XanGods cannot follow the new UV islands. Warning traced to Inside.furnish drawing a stand-in, recorded for the lead.
+- The first review saw repeated and floating chips, stiff hanging roots, thin sled bedding and too little detail at the focal statue. Give the path unique stones with chips seated on their own faces, vary the fallen figures and fill the apron.

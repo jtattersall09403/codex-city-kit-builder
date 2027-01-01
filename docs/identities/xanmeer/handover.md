@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall in pit.py, review images being cut. Rebuild with the new materials.json row and verify layout.
+**In hand** — IdolHall first round 90 to 94. Correct the causeway, roots and equipment in pit.py, add actual carving to the crown and bowl in carved.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
