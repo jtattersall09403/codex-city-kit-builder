@@ -393,7 +393,7 @@
 "radius": 79.7
 },
 "ARGIaBarracksArch": {
-"triangles": 11861,
+"triangles": 11867,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -410,7 +410,7 @@
 "kind": "building"
 },
 "ARGIaBarracksHearth": {
-"triangles": 9210,
+"triangles": 10128,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -427,6 +427,54 @@
 "radius": 188.9,
 "big": true,
 "kind": "building"
+},
+"ARGIaBarracksSprigs0": {
+"triangles": 22,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+1075.6,
+346.1,
+225.9
+],
+"radius": 35.2
+},
+"ARGIaBarracksSprigs1": {
+"triangles": 40,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+1074.7,
+49.7,
+188.7
+],
+"radius": 62.5
+},
+"ARGIaBarracksSprigs2": {
+"triangles": 34,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+65.2,
+391.9,
+195.3
+],
+"radius": 50.5
+},
+"ARGIaBarracksSprigs3": {
+"triangles": 38,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+860.3,
+389.8,
+190.8
+],
+"radius": 62.5
 },
 "ARGIaBarracksWash": {
 "triangles": 3216,
@@ -745,7 +793,7 @@
 "radius": 68.0
 },
 "ARGIaCageLanding": {
-"triangles": 5031,
+"triangles": 5089,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwflag",
@@ -753,10 +801,10 @@
 ],
 "middle": [
 0.1,
--826.0,
+-824.0,
 45.8
 ],
-"radius": 240.8
+"radius": 242.1
 },
 "ARGIaCageLeaf": {
 "triangles": 508,
@@ -1462,7 +1510,7 @@
 "radius": 141.8
 },
 "ARGIaDrainHi1p25Se2W1p8": {
-"triangles": 2947,
+"triangles": 2945,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwearth",
@@ -1476,7 +1524,7 @@
 "radius": 141.3
 },
 "ARGIaDrainHi1p45Se1W2p1": {
-"triangles": 2971,
+"triangles": 2968,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwearth",
@@ -2051,6 +2099,21 @@
 70.0
 ],
 "radius": 294.0
+},
+"ARGIaForgeWallBuFalseHi3p6Lo6p3Se13TeFunctionStubAt0X7Ffac32D9620Th0p9WaFalse": {
+"triangles": 4275,
+"sheets": [
+"ImperialAbove\\iwbrick",
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwearth",
+"ImperialAbove\\iwstone"
+],
+"middle": [
+219.7,
+32.6,
+70.0
+],
+"radius": 294.6
 },
 "ARGIaFortBoat": {
 "triangles": 1980,
@@ -2662,7 +2725,7 @@
 "radius": 255.5
 },
 "ARGIaGateHearth": {
-"triangles": 8795,
+"triangles": 9654,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -2681,7 +2744,7 @@
 "kind": "building"
 },
 "ARGIaGateStrongWall": {
-"triangles": 21903,
+"triangles": 21915,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -2720,7 +2783,7 @@
 "kind": "hall"
 },
 "ARGIaGatehouseD7p4Ga3p04p1Hi10p6Li2p5Se3SiWW8p4": {
-"triangles": 53989,
+"triangles": 53935,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -2741,20 +2804,21 @@
 "kind": "hall"
 },
 "ARGIaGatewinchHi2p95W2p5": {
-"triangles": 7961,
+"triangles": 9027,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwearth",
 "ImperialAbove\\iwfibre",
 "ImperialAbove\\iwmetal",
+"ImperialAbove\\iwstone",
 "ImperialAbove\\iwwood"
 ],
 "middle": [
 0.0,
--4.2,
-113.1
+-3.1,
+61.3
 ],
-"radius": 171.6,
+"radius": 209.9,
 "big": true,
 "kind": "building"
 },
@@ -2961,7 +3025,7 @@
 "radius": 159.5
 },
 "ARGIaKeeperHearth": {
-"triangles": 8303,
+"triangles": 9200,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -2990,6 +3054,78 @@
 121.6
 ],
 "radius": 127.6
+},
+"ARGIaKeeperSprigs0": {
+"triangles": 32,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+-139.1,
+-216.5,
+134.0
+],
+"radius": 56.3
+},
+"ARGIaKeeperSprigs1": {
+"triangles": 26,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+125.4,
+-227.2,
+178.2
+],
+"radius": 40.4
+},
+"ARGIaKeeperSprigs2": {
+"triangles": 22,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+-52.4,
+-254.6,
+415.2
+],
+"radius": 38.3
+},
+"ARGIaKeeperSprigs3": {
+"triangles": 24,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+119.8,
+-230.1,
+389.5
+],
+"radius": 49.8
+},
+"ARGIaKeeperSprigs4": {
+"triangles": 26,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+239.5,
+98.2,
+190.1
+],
+"radius": 36.1
+},
+"ARGIaKeeperSprigs5": {
+"triangles": 22,
+"sheets": [
+"ImperialAbove\\iwleaf"
+],
+"middle": [
+-259.3,
+10.6,
+157.4
+],
+"radius": 51.5
 },
 "ARGIaKeeperWash": {
 "triangles": 1332,
@@ -3515,7 +3651,7 @@
 "radius": 522.7
 },
 "ARGIaPassageLo4p6Se4W1p9": {
-"triangles": 10124,
+"triangles": 10125,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -3834,7 +3970,7 @@
 "radius": 460.6
 },
 "ARGIaPitWay": {
-"triangles": 1142,
+"triangles": 1084,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwearth",
@@ -3850,7 +3986,7 @@
 "radius": 183.0
 },
 "ARGIaRangeBaX3p0KindWindowW0p92Z01p2H1p25RoundTrueX8p4KindWi253f974a": {
-"triangles": 44737,
+"triangles": 44528,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -4098,7 +4234,7 @@
 "radius": 160.9
 },
 "ARGIaRingpitLim0p73303828583761843p8746309394274117Pe1p57079bff3c584": {
-"triangles": 33952,
+"triangles": 33944,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -4213,7 +4349,7 @@
 "radius": 386.9
 },
 "ARGIaRoofbeamsPo8R7p0Rp5p05": {
-"triangles": 12324,
+"triangles": 12849,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwearth",
@@ -4231,7 +4367,7 @@
 "kind": "building"
 },
 "ARGIaRoomAv7p90p75D5p6Da1p15FiBrickFlIwflagH3p9HoSX11p5KindD581bd3e5": {
-"triangles": 81966,
+"triangles": 82706,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -4333,8 +4469,28 @@
 "big": true,
 "kind": "hall"
 },
+"ARGIaRoomD6p2Da1p05FiBrickFlBoardsH3p7HoWX3p1KindDoorW1p24Z0d70f3a46": {
+"triangles": 51142,
+"sheets": [
+"ImperialAbove\\iwbrick",
+"ImperialAbove\\iwdress",
+"ImperialAbove\\iwearth",
+"ImperialAbove\\iwglass",
+"ImperialAbove\\iwmetal",
+"ImperialAbove\\iwstone",
+"ImperialAbove\\iwwood"
+],
+"middle": [
+364.0,
+217.0,
+129.5
+],
+"radius": 511.7,
+"big": true,
+"kind": "hall"
+},
 "ARGIaRoomD7p16DaNoneFiRoseFlBoardsH3p5HoSX9p180000000000001K2e00bd3a": {
-"triangles": 13248,
+"triangles": 20543,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwearth",
@@ -4352,6 +4508,18 @@
 "radius": 511.3,
 "big": true,
 "kind": "building"
+},
+"ARGIaRootsHi3p1Ro3p75Se6Wi0p55": {
+"triangles": 2171,
+"sheets": [
+"ImperialAbove\\iwbark"
+],
+"middle": [
+-13.4,
+5.7,
+113.5
+],
+"radius": 125.2
 },
 "ARGIaRootsHi3p2Se1Wi1p1": {
 "triangles": 2919,
@@ -4508,7 +4676,7 @@
 "kind": "building"
 },
 "ARGIaRoundroomFlBoardsHi3p3Hom0p5Window1p9Window3p9Windowm1p8fe5d430": {
-"triangles": 21299,
+"triangles": 25207,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -4521,9 +4689,9 @@
 "middle": [
 9.4,
 10.2,
-109.9
+105.2
 ],
-"radius": 434.2,
+"radius": 435.8,
 "big": true,
 "kind": "building"
 },
@@ -4548,7 +4716,7 @@
 "kind": "building"
 },
 "ARGIaRoundroomHeTrueHi3p3000000000000003Hom1p570796326794896ec3dd36b": {
-"triangles": 36043,
+"triangles": 35963,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -4685,7 +4853,7 @@
 "kind": "building"
 },
 "ARGIaScaffoldHi4p9": {
-"triangles": 9079,
+"triangles": 8911,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwfibre",
@@ -4825,28 +4993,28 @@
 "radius": 260.4
 },
 "ARGIaShelfBo2Hi1p12Se12Wi0p96": {
-"triangles": 654,
+"triangles": 655,
 "sheets": [
 "ImperialAbove\\iwwood"
 ],
 "middle": [
 0.0,
 -10.9,
-80.9
+79.8
 ],
-"radius": 45.2
+"radius": 45.9
 },
 "ARGIaShelfBo2Hi1p12Se13Wi0p96": {
-"triangles": 657,
+"triangles": 661,
 "sheets": [
 "ImperialAbove\\iwwood"
 ],
 "middle": [
 0.0,
 -10.9,
-80.9
+79.8
 ],
-"radius": 45.2
+"radius": 45.9
 },
 "ARGIaShelfBo2Hi1p28Se4Wi1p15": {
 "triangles": 655,
@@ -4856,21 +5024,21 @@
 "middle": [
 0.0,
 -10.9,
-92.1
+91.0
 ],
-"radius": 50.5
+"radius": 51.1
 },
 "ARGIaShelfBo2Hi1p42Se6Wi1p15": {
-"triangles": 656,
+"triangles": 660,
 "sheets": [
 "ImperialAbove\\iwwood"
 ],
 "middle": [
 0.0,
 -10.9,
-101.9
+100.8
 ],
-"radius": 50.5
+"radius": 51.1
 },
 "ARGIaShelfBo2Hi1p45Se3Wi1p15": {
 "triangles": 280,
@@ -4892,21 +5060,21 @@
 "middle": [
 0.0,
 -10.9,
-104.0
+102.9
 ],
-"radius": 60.9
+"radius": 61.3
 },
 "ARGIaShelfBo2Hi1p52Se3Wi1p3": {
-"triangles": 655,
+"triangles": 657,
 "sheets": [
 "ImperialAbove\\iwwood"
 ],
 "middle": [
 0.0,
 -10.8,
-108.9
+107.8
 ],
-"radius": 54.9
+"radius": 55.4
 },
 "ARGIaShelfBo2Hi1p5Se1Wi1p7": {
 "triangles": 280,
@@ -4921,16 +5089,16 @@
 "radius": 65.6
 },
 "ARGIaShelfBo2Hi1p5Se2Wi1p1": {
-"triangles": 656,
+"triangles": 657,
 "sheets": [
 "ImperialAbove\\iwwood"
 ],
 "middle": [
 0.0,
 -10.9,
-107.5
+106.4
 ],
-"radius": 49.1
+"radius": 49.7
 },
 "ARGIaShelfBo2Hi1p62Se5Wi1p35": {
 "triangles": 656,
@@ -4957,16 +5125,16 @@
 "radius": 68.7
 },
 "ARGIaShelfBo3Hi1p22Se1Wi1p9": {
-"triangles": 1364,
+"triangles": 1373,
 "sheets": [
 "ImperialAbove\\iwwood"
 ],
 "middle": [
 0.0,
 -10.9,
-102.6
+101.5
 ],
-"radius": 80.1
+"radius": 80.6
 },
 "ARGIaShelfBo3Hi1p22Se5Wi1p95": {
 "triangles": 1363,
@@ -4976,9 +5144,9 @@
 "middle": [
 0.0,
 -10.8,
-102.6
+101.5
 ],
-"radius": 81.6
+"radius": 82.1
 },
 "ARGIaShipwheelR0p44": {
 "triangles": 2418,
@@ -5233,7 +5401,7 @@
 "ImperialAbove\\iwwood"
 ],
 "middle": [
-514.4,
+514.5,
 838.0,
 143.9
 ],
@@ -5489,7 +5657,7 @@
 "kind": "tree"
 },
 "ARGIaVillaCoIwslateD7p4DoEFa0p34FiLimeFrPlainPa0p50p420p3Se2Up0p75W8p8": {
-"triangles": 50831,
+"triangles": 50792,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -5572,7 +5740,7 @@
 "kind": "building"
 },
 "ARGIaVillaD8p0DoNFiLimeFrLoggiaPa0p520p30p24Se4Up0p75W10p6": {
-"triangles": 71176,
+"triangles": 71135,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -5640,7 +5808,7 @@
 "kind": "hall"
 },
 "ARGIaVillaD8p4DoSFrLoggiaSe1ToNwUp0p75W11p2Wa3": {
-"triangles": 80431,
+"triangles": 80398,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -5675,7 +5843,7 @@
 "radius": 428.9
 },
 "ARGIaVillaHearth": {
-"triangles": 8340,
+"triangles": 9231,
 "sheets": [
 "ImperialAbove\\iwbrick",
 "ImperialAbove\\iwdress",
@@ -5694,7 +5862,7 @@
 "kind": "building"
 },
 "ARGIaVillaPart": {
-"triangles": 4219,
+"triangles": 4218,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwearth",
@@ -5951,7 +6119,7 @@
 "radius": 162.6
 },
 "ARGIaWetroomD7p16De3p25Se2W7p3Wam0p75We0p355p85p07p1000000000000005": {
-"triangles": 23447,
+"triangles": 23446,
 "sheets": [
 "ImperialAbove\\iwdress",
 "ImperialAbove\\iwearth",
