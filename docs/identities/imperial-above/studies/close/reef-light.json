@@ -9,15 +9,15 @@
   "reef-light-5.jpg"
  ],
  "renders_sha": [
-  "02bcdc2ed134af5757fb0dc053fcc492f8e19cae5634d2a15c1bc0ca8eac94de",
-  "559d37a65ec98648a9c3093e14bb740c722324c37c0c5d375f51d24f1e6e4404",
-  "175e5c093e057fa1b698bba97840bca9244bd7e6914d2d5ad6f782076b6d304c",
-  "e45fdfe2a47c756425d18432a587be126f6e5713e7a074e6d59b23c7294e508b",
-  "0773fbaeaebafd379f1940cce3f5246fbd55d53167dfc05ee8652a88e2acaff0"
+  "056fcec3dbc2ef7700ba98a6f99e591d1cd6db7aae09cd60b67cb48341f6f166",
+  "da14bf3223cbc16f0881f5dfa9603af946e224ab7b411d0c19c07816b451b2e6",
+  "c36e1dd3f93665d860dd5a44bdc1272c57711f287c662ce2fdf5af4f8ae6f906",
+  "3bf651b9a18bd5c7f6d2f96f670e1f7d177ba039e55f39822e9d4de897769a53",
+  "871072b9cc6be5e4f23eb99bb501b0855df3764f57d0a684640b3fa78d7a690d"
  ],
  "whole": {
-  "score": 92,
-  "says": "Study richer in wear and growth on the masonry and in the broken, layered drum; ours as rich in stonework, spiral stair, boat and lanterns, but walls are clean and the reef base bare."
+  "says": "Ours is near in stonework, the stair, roofs and landing; the study is fuller in broken masonry, stepped ledges with growth, arches, rubble and clutter on the landing, while our towers read as plain drums on bare rock.",
+  "score": 89
  },
  "squares": [
   {
@@ -26,7 +26,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "free-standing trees: the game's own, not counted",
+   "says": "Free-standing trees: not counted, the game's own.",
    "score": null
   },
   {
@@ -39,22 +39,22 @@
     4.9
    ],
    "render": 2,
-   "there": "broken tower with timber shed, lean-to roof, crane and lantern",
-   "says": "Near equal in timber; study richer in the break itself, with tumbled stones and moss. Ours broken edges are neat square steps of whole blocks.",
-   "score": 91
+   "there": "broken drum crown with timber lean-to, roof, jib and lantern",
+   "says": "Study richer: string band, slits, ragged break with loose stones and fallen boards, awning; ours straight-cut planks and a tidy break.",
+   "score": 85
   },
   {
    "square": "A3",
    "shows": "the crown edge of the drum with a slit, distant conifers and sky",
    "ours": [
-    2.4,
+    1.3,
     0,
-    5.6,
-    3.4
+    5.4,
+    3.6
    ],
    "render": 5,
-   "there": "drum crown of squared blocks under a patched dome",
-   "says": "Ours as rich or richer; the dome's patches are flat squares with no edge.",
+   "there": "crenellated drum crown with patched dome",
+   "says": "Equal: coursed crown with coping and a dome with patches.",
    "score": 98
   },
   {
@@ -63,7 +63,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "free-standing tree and sky, not counted",
+   "says": "Free-standing tree and moss: not counted.",
    "score": null
   },
   {
@@ -76,23 +76,23 @@
     9.4
    ],
    "render": 3,
-   "there": "drum wall with slit, string band, lantern",
-   "says": "Ours as rich or richer in block relief; the trees are not counted.",
+   "there": "drum wall with deep slit, lantern and vine",
+   "says": "Equal or richer drum edge: dressed courses, slit with sill, lamp. Trees not counted.",
    "score": 100
   },
   {
    "square": "B2",
    "shows": "stepped drum with cracked courses, string bands, slits, plank door, grass and ferns on the ledge, rubble slope",
    "ours": [
-    2.8,
-    2,
+    2.2,
+    0.6,
     8.4,
-    9.6
+    9.8
    ],
    "render": 3,
-   "there": "drum with spiral stair, string band, slits and a creeper",
-   "says": "Stair and blocks rich; study has cracked courses, moss, rubble and a planted ledge, ours courses are regular and unworn.",
-   "score": 92
+   "there": "drum with spiral outer stair, brick band, slits, vine",
+   "says": "Stair and courses rich; study has cracked courses, ledge growth, rubble slope and deeper relief, ours one smooth drum and one vine.",
+   "score": 93
   },
   {
    "square": "B3",
@@ -104,9 +104,9 @@
     7.8
    ],
    "render": 2,
-   "there": "ruined tower with timber infill, ladder, props, lantern",
-   "says": "Study somewhat fuller: gatehouse with portcullis arch, wall stubs, crates and ropes. Ours one ruin on bare rock.",
-   "score": 91
+   "there": "broken tower with timber infill, props, ladder and hung lantern",
+   "says": "Study richer: ragged wall stubs, slate roof with gable timbers, portcullis arch, ropes and crates; ours one ruin with flat board stack.",
+   "score": 83
   },
   {
    "square": "B4",
@@ -118,9 +118,9 @@
     9.8
    ],
    "render": 5,
-   "there": "brick range with arched windows, quoins, broken slate roof and rafters",
-   "says": "Ours as rich or richer in roof timbers and window stone.",
-   "score": 98
+   "there": "brick house with open rafters, slates, two arched windows, quoins",
+   "says": "Near equal: rafters, slates and arches rich; study adds a row of blind arches and buttresses on a longer front.",
+   "score": 94
   },
   {
    "square": "C1",
@@ -128,7 +128,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "campfire, log and reeds: game's own loose things and plants, not counted",
+   "says": "Campfire, log and reeds: loose game things and plants, not counted.",
    "score": null
   },
   {
@@ -141,23 +141,23 @@
     10
    ],
    "render": 1,
-   "there": "stone slab causeway with mooring posts",
-   "says": "Study richer: separate planks with gaps, posts and rope. Ours slabs carry a smeared streaked texture and read as one crumpled sheet.",
-   "score": 88
+   "there": "stone jetty with rope-bound posts and firewood",
+   "says": "Paving and posts rich; study has separate planks, rubble and a littered shore, ours a plain block with smeared greenish slabs.",
+   "score": 90
   },
   {
    "square": "C3",
    "shows": "a clinker-built boat with thwarts moored at the plank landing",
    "ours": [
     1.3,
-    8.3,
-    3.7,
+    8.2,
+    3.8,
     10
    ],
    "render": 1,
-   "there": "clinker boat with thwarts and mooring rope",
-   "says": "Ours as rich or richer.",
-   "score": 100
+   "there": "open plank boat with ribs and thwarts moored by rope",
+   "says": "Equal or richer boat: ribs, thwarts, rope; a ragged gap in the planking shows water at the near side.",
+   "score": 96
   },
   {
    "square": "C4",
@@ -165,9 +165,9 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "reeds and duckweed on water, not counted",
+   "says": "Reeds and duckweed: plants, not counted.",
    "score": null
   }
  ],
- "whole_sha": "ca1188673510b8bf6ed1f19cc9a7091dd46a1b9687b1256d94295fe5e537e1f6"
+ "whole_sha": "b7f7b615c25c86d7d8e7b803dea83cd1a84766666c13ffea6a1e8eb2163ce30f"
 }

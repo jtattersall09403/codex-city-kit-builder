@@ -7,13 +7,13 @@
   "cage-watch-8.jpg"
  ],
  "renders_sha": [
-  "5efe6bff809a133a66112fae558a8234df5a6a9b04a3caae1852d59c1f3cec0b",
-  "4076a81e0620bc1f1405bf95b6697fae4b95ccdfc3be5bc70f98f1b37d9b2f23",
-  "bb01be8ef4f1f54564352b40f06abff98ee61800059054eef01afe6b4812777d"
+  "6706ce5bfa605cd81a56ec6dddd0647e069132f0dd65598ee88f90ce55b309c4",
+  "be59ae850c6723185ea2055a06af1b3f8130edfd93f33ce02b0e4ea6c25dfc5a",
+  "ea611a306d4a2dbca5af169235c02ebc09fe88fea305acd5605c64a5286d6cb5"
  ],
  "whole": {
-  "says": "Ringed pit with timber roof and grate, hung cages, corbelled piers, barred pens, bench and chained post: as full of built form as the study. Short in the wide flat sand floor, which has little relief or wear, and in the iron (low-faceted rings, no hoist).",
-  "score": 93
+  "says": "Both are full rooms: ours has a timber radial roof, grate, cages, pens, pillars and post. Study is richer in deep curved tiers, dressed goods, wear, damp and depth; ours is broad flat sand and repeated clean blocks.",
+  "score": 85
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.5
    ],
    "render": 3,
-   "there": "Small arched niche with a good voussoir ring, sill and a candle in brick.",
-   "says": "Study richer: a deep reveal, thick ring and a hung lantern. Ours is shallow, flat backed and holds one candle.",
-   "score": 87
+   "there": "arched brick niche with voussoir ring and a lit candle",
+   "says": "Ours has a crisp voussoir arch, jambs and sill; study's niche is deeper with a thick ring, hanging lantern, vessels, moss and trailing growth.",
+   "score": 80
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     2
    ],
    "render": 1,
-   "there": "Short chain of a few links and a ring holding a cage from the beams.",
-   "says": "Study richer: long heavy forged chain with thickness and wear. Ours links are thin, visibly many-sided and uniform in colour.",
-   "score": 83
+   "there": "chain, ring and cap holding a hanging cage under the joists",
+   "says": "Study's chain has round forged links with rust and depth; ours has thin faceted flat links and a smooth low-detail ring, though joists behind are good.",
+   "score": 74
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.2
    ],
    "render": 2,
-   "there": "Corbelled pier head with stepped courses, two curved timber braces and iron straps.",
-   "says": "Near equal: form and wear are rich; the study's pulley wheel and bracket are a finer piece of metalwork than anything on this head.",
-   "score": 94
+   "there": "stepped stone capital with timber braces and iron straps",
+   "says": "As much built form: corbelled capital, curved braces and straps; study's verdigris pulley wheel is a finer worked piece with wear ours lacks.",
+   "score": 86
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     5.2
    ],
    "render": 3,
-   "there": "Arched niche, red hanging, corbelled pier and ledge courses on brick.",
-   "says": "Near equal. The hanging is a flat unfolded sheet with a blurred hem and the stem beside it is a thin bare line.",
-   "score": 91
+   "there": "niche, hung red cloth, ledge and stepped pillar against brick",
+   "says": "Equal richness in another arrangement: niche, pillar, capital, cloth and roof braces.",
+   "score": 94
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     6.8
    ],
    "render": 3,
-   "there": "Curved bench and ledge courses, mossed stone, iron ring; boot, mug and fruit are stand-ins.",
-   "says": "Near equal in courses. Study has fine moss tufts; ours moss is a flat yellow-green tint on whole blocks and thin ledge slabs show dark slots beneath.",
-   "score": 92
+   "there": "stone ledge courses with bench, ring and small things",
+   "says": "Ledges and blocks have depth; study has tighter coursing, moss, wet sheen and a draped cloth, ours' blocks are gappy with loose slivers and a flat olive slab.",
+   "score": 80
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     4.2
    ],
    "render": 2,
-   "there": "Hung cage of riveted strap hoops with a ribbed domed top.",
-   "says": "Equal: straps, rivets and dome.",
-   "score": 95
+   "there": "hanging cage of strap hoops with rivets and domed top",
+   "says": "Near equal: ours has rivets, hoops and rust; straps are flatter and the dome ribs thin and angular.",
+   "score": 88
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     4.2
    ],
    "render": 1,
-   "there": "Hung cage on ring, cap and chain under the beams.",
-   "says": "Equal; ours is the larger and as detailed.",
-   "score": 95
+   "there": "second strap cage on chain under the timbers",
+   "says": "Near equal, the chain links and ring are plainer and faceted compared with the study's forged links.",
+   "score": 89
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     9.2
    ],
    "render": 2,
-   "there": "Curved stone kerb between flagged pen floor and sand.",
-   "says": "Study richer: high coped parapet with ring mounts and wet flags. Ours kerb is one low course of like blocks and the sand in front is flat.",
-   "score": 84
+   "there": "low stone kerb edging the pens beside the sand floor",
+   "says": "Study far richer: a sweeping coped parapet with iron ring mounts and wet flags; ours is a low run of plain blocks with no ring or fitting in view.",
+   "score": 68
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     7.2
    ],
    "render": 3,
-   "there": "Curved wall of big blocks and brick, corbelled pier, lantern and post.",
-   "says": "Equal in richness; study has more trailing growth.",
-   "score": 95
+   "there": "brick and block wall with a pillar, lantern and stub post",
+   "says": "Ours has brick over blocks, capital and lantern; study's tall curved ledged wall has more depth, moss and a curved low wall.",
+   "score": 85
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     9.2
    ],
    "render": 1,
-   "there": "Round stone dais with a chained post, slab fan and drain stones on sand.",
-   "says": "Study richer in floor: flags with cracks and shine. Ours sand is one flat grain all over and the fan slabs and drains lie like decals half sunk in it.",
-   "score": 83
+   "there": "stone dais with chained timber post on a sand floor",
+   "says": "Study richer: flagged floor, altar, lamp stands and wall disc; ours dais is decent but its outer segments are thin flat decals with ruled grooves, sand otherwise bare.",
+   "score": 74
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     7.2
    ],
    "render": 3,
-   "there": "Ledge coping blocks, iron ring with green mount, pitted courses.",
-   "says": "Study richer: massive coping with grain, chamfer and a heavy ring. Ours ring is small, pits repeat and the green is a wash over the blocks.",
-   "score": 87
+   "there": "stone bench front with an iron ring",
+   "says": "Study's coping blocks are massive, grained and mossed with a heavy ring; ours is a thinner course with a small ring, a flat olive tint and visible slits between stones.",
+   "score": 72
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.6
    ],
    "render": 2,
-   "there": "Irregular flags with open joints in a pen, kerb blocks.",
-   "says": "Near: ours flags are broken and varied; study has thicker edges, pooled water and crisper joints. Ours joints read as black cracks.",
-   "score": 89
+   "there": "irregular flagstones and kerb at a pen mouth",
+   "says": "Ours flags are broken and irregular with gaps; study's are larger, bevelled, with pooled water and wet sheen; ours gaps read as black flat cracks.",
+   "score": 80
   }
  ],
- "whole_sha": "3b6611c8ab0f397afd4a9e7508b15493c8729795c56d01b3d499b7a56b985b43"
+ "whole_sha": "401917dde68a070e40dc0e2fecff94096d5c0a08edd32eacb8fe3894cd508105"
 }

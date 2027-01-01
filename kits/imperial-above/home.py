@@ -52,7 +52,7 @@ def seabed(seed=0, w=1.15, l=2.1, col=SEA, stripe=(.80, .72, .55)):
 def gatewinch(w=2.7, high=3.1, seed=0):
     """What lifts the portcullis, in the room over it: a slot in the floor with the grille's head in it, two posts and a beam with grooved wheels, chains down to the grille, and a drum between the posts with its handspikes."""
     m = Mesh(); v = (I.v('strap', 0), I.v('strap', 1))
-    for s in (-1, 1): x = s*(w/2+.22); craft.member(m, (x, 0, 0), (x, 0, high), .28, .30, W, 'beam0', seed=s+4, col=.70); block(m, (x, 0, -.02), (.50, .56, .20), arris=.04, seed=s+2, skip='b'); [collar(m, (x, 0, z_), .285, .305) for z_ in (.62, 1.55)]; [joinery.bracket(m, (x-s*.14, 0, high-.02), (-s, 0, 0), W, .55, .60, thick=.16, kind='ogee', col=.66)]; m.solid((x, 0, high/2), (.3, .3, high))
+    for s in (-1, 1): x = s*(w/2+.22); craft.member(m, (x, 0, 0), (x, 0, high), .28, .30, W, 'beam0', seed=s+4, col=.70); block(m, (x, 0, -.02), (.50, .56, .20), arris=.04, seed=s+2, skip='b'); [joinery.bracket(m, (x-s*.14, 0, high-.02), (-s, 0, 0), W, .55, .60, thick=.16, kind='ogee', col=.66)]; m.solid((x, 0, high/2), (.3, .3, high))
     craft.member(m, (-w/2-.5, 0, high+.14), (w/2+.5, 0, high+.14), .30, .32, W, 'beam1', seed=6, col=.68)
     block(m, (0, .34, 0), (w, .16, .13), arris=.03, seed=7, skip='b'); block(m, (0, -.34, 0), (w, .16, .13), arris=.03, seed=8, skip='b'); m.quad('iwearth', (-w/2+.05, -.26, .01), (w/2-.05, -.26, .01), (w/2-.05, .26, .01), (-w/2+.05, .26, .01), None, .05); m.solid((0, 0, .06), (w, .84, .13))
     for i in range(9): x = -w/2+.15+(w-.3)*i/8; m.beam('iwmetal', (x, 0, .0), (x, 0, .62), .07, .024, uvrow=v, up=(0, 1, 0))
@@ -114,8 +114,8 @@ def banner(w=.95, drop=1.75, seed=0, col=(.42, .10, .08), band=(.66, .52, .26)):
 def hungcage(r=.44, h=1.25, drop=.8, seed=0, tilt=.0):
     """A beast's travelling cage slung on a chain: hoops and ribs of flat iron, every crossing riveted, a domed head drawn into a ring, a plate for its floor. z = 0 is the hook it hangs from; it hangs `drop` lower."""
     from watch import strap, ironring
-    m = Mesh(); g = rnd(seed, 651); z1 = -drop-.30; z0 = z1-h; n = 10; rad = lambda q: np.array([q[0], q[1], .001]); craft.chain(m, [(0, 0, z) for z in np.linspace(.0, -drop, max(3, int(drop/.10)))], I, 'bar', .13, .019)
-    ironring(m, (0, 0, -drop-.06), (0, 1, 0), r=.085, bar=.018); craft.turned(m, (0, 0, -drop-.26), (0, 0, 1), [(0, .11), (.03, .13), (.07, .07), (.12, .03)], I, 'plate', 10)
+    m = Mesh(); g = rnd(seed, 651); z1 = -drop-.30; z0 = z1-h; n = 10; rad = lambda q: np.array([q[0], q[1], .001]); craft.chain(m, [(0, 0, z) for z in np.linspace(.0, -drop, max(3, int(drop/.10)))], I, 'bar', .17, .026)
+    ironring(m, (0, 0, -drop-.06), (0, 1, 0), r=.11, bar=.024); craft.turned(m, (0, 0, -drop-.26), (0, 0, 1), [(0, .11), (.03, .13), (.07, .07), (.12, .03)], I, 'plate', 10)
     for i in range(n):
         a = math.tau*i/n; D = np.array([math.cos(a), math.sin(a), 0]); Q = [D*r+[0, 0, z0], D*r+[0, 0, z1-.28]]+[D*r*math.cos(v)+[0, 0, z1-.28+.28*math.sin(v)] for v in np.linspace(.3, 1.35, 4)]; strap(m, Q, .042, .014, lambda q: np.array([q[0], q[1], .001+max(0, q[2]-z1+.28)*1.6]), g.uniform(.75, 1.05))
         for z in (z0+.03, z0+h*.38, z1-.30): craft.turned(m, D*(r+.016)+[0, 0, z], D, [(0, .017), (.010, .013), (.014, .003)], I, 'worn', 6)
@@ -125,7 +125,7 @@ def hungcage(r=.44, h=1.25, drop=.8, seed=0, tilt=.0):
 
 def wheel(m, at, R=.22, wide=.10, stock=None):
     """A chain wheel on an axle along x: two rims with a groove between them, six spokes, a boss with a pinned axle."""
-    st = stock or I; x, y, z = at; craft.turned(m, (x-wide/2, y, z), (1, 0, 0), [(0, R*.84), (.002, R), (.020, R*1.02), (.034, R*.88), (wide-.034, R*.88), (wide-.020, R*1.02), (wide-.002, R), (wide, R*.84), (wide-.012, R*.80), (.012, R*.80), (0, R*.84)], st, 'plate', 22, .92)
+    st = stock or I; x, y, z = at; craft.turned(m, (x-wide/2, y, z), (1, 0, 0), [(0, R*.84), (.002, R), (.020, R*1.02), (.034, R*.88), (wide-.034, R*.88), (wide-.020, R*1.02), (wide-.002, R), (wide, R*.84), (wide-.012, R*.80), (.012, R*.80), (0, R*.84)], st, 'plate', 22, .92, cap=False)
     for k in range(6): v = math.tau*k/6+.3; craft.member(m, (x, y, z), (x, y+math.cos(v)*R*.84, z+math.sin(v)*R*.84), .022, .046, st, 'bar', arris=.005, col=.9)
     craft.turned(m, (x-wide*.72, y, z), (1, 0, 0), [(0, .012), (.01, .030), (.03, .034), (.045, .058), (wide*1.44-.045, .058), (wide*1.44-.03, .034), (wide*1.44-.01, .030), (wide*1.44, .012)], st, 'worn', 12)
 
@@ -193,7 +193,7 @@ def hungnet(seed=0, w=2.2, d=1.3, drop=.55):
 def boat(l, b, d, *a, **k):
     """`works.boat` with its bottom boards laid, so that no water shows in it: a floor a hand over the keel."""
     from lite import cover, works
-    m = works.boat(l, b, d, *a, **k); cover.boards(m, (-l*.34, -b*.30), (1, 0), (0, 1), l*.68, b*.60, .235, W, wide=.19, thick=.03, col=.62, over=.0); return m
+    m = works.boat(l, b, d, *a, **k); cover.boards(m, (-l*.34, -b*.30), (1, 0), (0, 1), l*.68, b*.60, .345, W, wide=.19, thick=.03, col=.62, over=.0); return m
 
 
 def shelf(wide=1.2, deep=.28, high=1.45, seed=0, boards=1):
