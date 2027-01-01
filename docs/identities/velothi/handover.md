@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 14:49 UTC
+## Current sitting, 01 January 2027 at 15:25 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1045 files of the earlier bcb58789 snapshot at export 53906504. Main is merged through d9612358. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1044 files of the earlier 91414b7a snapshot at export 0e36281c. Main is merged through f5206846. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -26,20 +26,13 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 ### Player layout check
 
-- sea-tombs: door cut off at (260.0, -0.9, 9.6): who comes through velothi/roof-0 gets no farther than 29.3 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
-- sea-tombs: door cut off at (260.0, 16.6, 17.6): who comes through velothi/roof-1 gets no farther than 29.3 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
 - AshWalk: shut off at (1.6, 22.2, -0.0): 4.9 m2 of floor about (3.1, 22.3, -0.0) cannot be reached: ARGVsStreetTomb8 leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
 - AshWalk: floats at (-5.3, 11.1, 1.4): 2 parts of ARGVsBankShade touch nothing, the largest 1.01 m long and 0.08 m from anything. Cure: hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall
-- BarredHall: no way at (0.0, 4.5, -2.4): 3.3 m2 of floor at (0.0, 4.5, -2.4) are seen and no way leads to them. Cure: give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor
 - CuringHouse: shut off at (-3.5, 1.0, -0.0): 6.8 m2 of floor about (1.2, 0.8, 0.9) cannot be reached: tied sack (lime) leaves a way 0.5 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
-- FirstTomb: door cut off at (2.2, -1.5, 4.0): who comes through velothi/roof-0/in gets no farther than 21.4 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
-- FirstTomb: shut off at (2.2, 1.7, 4.0): 20.4 m2 of floor about (-0.2, -0.6, 4.0) cannot be reached: ARGVsRockLoft leaves a way 0.1 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
-- SecondTomb: door cut off at (2.4, -1.6, 4.0): who comes through velothi/roof-1/in gets no farther than 25.8 m2: no way joins it to the way in. Cure: see what is shut off, or a flight that fails, near it; else it wants a stair or a path
-- SecondTomb: shut off at (3.1, 1.8, 4.0): 23.9 m2 of floor about (-0.2, -0.7, 4.0) cannot be reached: ARGVsPilotLoft leaves a way 0.3 m wide; a body needs 0.59. Cure: make the way 0.9 m wide, or move what stands in it
 
 ### Blind inspection findings by space
 
-AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0, FirstTomb 18, Founders 11, HarnessHall 0, HighHome 0, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 0, netch-farm 33, sea-tombs 17, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
+AshWalk 14, BarredHall 4 (new pictures), CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0, FirstTomb 4 (new pictures), Founders 11, HarnessHall 0, HighHome 0, SecondTomb 8 (new pictures), StoneBarn 5, ash-street 15, high-doors 0, netch-farm 33, sea-tombs 4 (new pictures), silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
 
 ### Continue here
 
@@ -125,13 +118,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 14:49 UTC
+## Checkpoint on 01 January 2027 at 15:25 UTC
 
-High Doors passed. Shorter weft courses and a mirrored woven field keep the pattern legible down the three torn tails. Wound stitching around the hide, overlaid the skirt with bronze and flattened the broken clods after the first raised ridges read as pointed stones. Curled the locks beside the rain outlets independently. Guarded the last cloth course against a negative square root and checked all three pennon sizes with floating point exceptions on. The first passing street cost 404,140 triangles in the busiest view. Reduced the number of bends only in filaments shorter than 11 cm. This removed 13,980 triangles from the exterior without changing its silhouette. Rechecked the full set. All eight exterior views reach 95 and the second reader gave 95 whole and 96.3 mean detail. With High Home, Harness Hall and both Silk Courts spaces, five spaces now pass both readings. Next is Sea Tombs.
+Sea Tombs route checkpoint. Read the lead's layout report on cf2e1dad. The last turn in both towers was choked by paired vessels and a basket beside the rail. Setting them along the rail instead leaves the full turn and clears all six stair and roof findings together, including the linked exterior. The Barred Hall water below the lip is the deeper sunk pit specified under Bala Karag in places.md, so documented it in layout.json. Both side aisles stay open. Raised the shelf brackets into the supporting stone, lowered the bronze over the woven urns, varied the root ends and dressed the broken spring. Changed the upper sprays to coin or ruby and kept nightshade on the lower boards, correcting the two takeable entries caught by the tests. All 43 standing or hanging placements and 194 loose previews here are checked. Current readings flag salt ribbons outside, stair growth, urn handles, moulding returns and the seat under the vault rib inside. A separate trial of the shore material reached 96 whole and 96.64 detail and awaits adoption with further corrections inside. Three layout findings remain elsewhere.
 
-17 of 17 last study readings reached 95 on both measures. All 129 tests passed. The point walks returned zero faults with the nonfinite subtraction warning in walked.py. The new player layout check reports 10 findings. The latest blind inspections cover 17 of 17 spaces. 33 of 33 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
+17 of 17 last study readings reached 95 on both measures. All 129 tests passed. The point walks returned zero faults with the nonfinite subtraction warning in walked.py. The new player layout check reports 3 findings. The latest blind inspections cover 17 of 17 spaces. 55 of 63 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
 
-There are 870 models, 136 far models and 38 textures. The heaviest block contains 400,991 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,991 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 870 models, 136 far models and 38 textures. The heaviest block contains 400,947 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,947 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

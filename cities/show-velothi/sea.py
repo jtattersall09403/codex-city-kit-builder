@@ -160,13 +160,13 @@ def offerings(r, key, x, y, z, angle, sign=1):
     r.stand(key+"-urn","woven urn",x,y+sign*.47,angle,why="the ashes of a member of the household",z=z+.28)
     r.top(key+"-foot",x,y-sign*.49,z+.28,angle,(.91,.8,.94),"bowl|beaker|nightshade|apple|gem ruby","household",
           "the offering left beside the sealed urn","the family","full")
-    high="bowl|horn|chitin plate|old velothi scrap|ewer" if sign>0 else "beaker|ash salts|nightshade|bowl|shell"
+    high="bowl|horn|chitin plate|old velothi scrap|ewer" if sign>0 else "beaker|ash salts|coin|bowl|shell"
     why="burial gifts of the household"
     if key=="pilot":
-        high="beaker|nightshade|bowl|shell|Skyrim.esm:0FF227"
+        high="beaker|gem ruby|bowl|shell|Skyrim.esm:0FF227"
         why="Atlas of Dragons, the pilot’s guide to the places she kept clear of"
     elif key=="son2":
-        high="beaker|nightshade|bowl|shell|Skyrim.esm:083B3B"
+        high="beaker|gem ruby|bowl|shell|Skyrim.esm:083B3B"
         why="The Wispmother, the elder son’s story of strange lights over the water"
     r.top(key+"-crown",edge+side*.184,y,z+1.46,angle,(1.86,.538,.53),high,"household",why,"the family",
           "some" if key in ("pilot","son2") else "full")
@@ -214,8 +214,8 @@ def first():
     r.stand("heirloom","fine chest",1.26,-2.48,0,"container","the lord’s share of the salt levy",z=4,contents="household",lock=2)
     r.stand("pour","tall jar",2.36,-2.48,0,why="water to pour at the shrine")
     r.stand("salt","dunmer urn",1.66,-2.48,0,why="salt from the crossing")
-    r.stand("oil","tall jar",2.47,.68,P/2,why="scented lamp oil",z=4)
-    r.stand("boatman","dunmer urn",2.38,1.32,P/2,why="the first boatman",z=4)
+    r.stand("oil","tall jar",.96,.93,.18,why="scented lamp oil",z=4)
+    r.stand("boatman","dunmer urn",.17,.96,-.19,why="the first boatman",z=4)
     r.stand("robes","dunmer box",-.55,-2.47,0,"container","the keeper’s linen",z=4,contents="household")
     r.free("walk","approach each burial with a bowl","zone:ashes")
     r.free("turn","turn from the stair into the roof passage","zone:loft")
@@ -257,8 +257,8 @@ def second():
         r.stand(f"oar-{i}","dunmer urn",2.65,-.62+i*.86,P/2,why="one of the three oarsmen",z=h)
     r.stand("heirloom","fine chest",1.15,-2.66,0,"container","the seal of a captain",z=4,contents="household",lock=2)
     r.stand("box","dunmer box",-.32,-2.6,0,"container","mouldering charts",z=4,contents="household")
-    r.stand("water","tall jar",2.59,.42,P/2,why="wash the salt away",z=4)
-    r.stand("grain","ashlander basket",2.59,1.31,P/2,why="spoiled tribute",z=4)
+    r.stand("water","tall jar",1.03,1.05,-.27,why="wash the salt away",z=4)
+    r.stand("grain","ashlander basket",.12,1.09,.16,why="spoiled tribute",z=4)
     r.free("offer","keep a line round the table for offerings","zone:altar")
     r.free("climb","clear route to the roof","zone:loft")
     r.views={"the navigator":((-.75,-2.91,1.44),(.32,.72,.91),10.5)}

@@ -1,690 +1,670 @@
 {
  "renders": [
-  "FirstTomb-pass124-1.jpg",
-  "FirstTomb-pass124-2.jpg",
-  "FirstTomb-pass124-3.jpg",
-  "FirstTomb-pass124-4.jpg",
-  "FirstTomb-pass124-5.jpg",
-  "FirstTomb-pass124-6.jpg",
-  "FirstTomb-pass124-7.jpg"
+  "yard234sea-tombs-1.jpg",
+  "yard234sea-tombs-2.jpg",
+  "yard234sea-tombs-3.jpg",
+  "yard234sea-tombs-4.jpg",
+  "yard234sea-tombs-5.jpg",
+  "yard234sea-tombs-6.jpg",
+  "yard234sea-tombs-7.jpg"
  ],
  "renders_sha": [
-  "65f08108a8c6f86f9142312c0f0138a07c625a9f19123116d74ed6e1241348b6",
-  "1190ee1e613cf83d6e7754b25b3bada0cdbfd4b36959eb202caea8b01aa6a08e",
-  "633500251f159f19d0ce72de9d1ea9c3785f9ac92706b302fb724d3018a8f354",
-  "020da1f3767f1162584874d7eeb9480218791964a8ba9d726f33254a3c48ee40",
-  "159d079e8ec59603dcea2af165150f361cefdb937a344e8b009d068df062edb7",
-  "d8367630766564a234c9f68cd2c2ce76298e83d1c8fd90a20403d381564a0c43",
-  "49eb166eba6febfe14fd6e41c96f1cae7365d559b75aadaaf6e154e269e8eea7"
+  "b13d84144248c0a896764b863d5ae24335d6f919ecf2b2f235c8d830a1c86b50",
+  "d80cde3958e7886ba0fceec01d105c1eefe06bac0461275d4c8321fd9abf4c22",
+  "90e06c14a4e2c1207a3653bd1376cca3a6e4de2939f935b5c5a509dc297a9ba0",
+  "11e77b0a8d3aaa518969ed04df2459dcd12ea0ea79453299b30756dd3bd4b3c0",
+  "ee8a0204acb8febc27fa6ecc6f95d9675c49fc7bb21289f61f7caa041311562d",
+  "91e9a3b26dd413ce6149e7cce3d10456929219171618bb49417ddc3165b56563",
+  "6de1226dbd78437370da1d8edfa78d51eec7a724245240c01e4a906799ad1a5a"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "The lantern lattice, carved basin and recessed offerings give comparable depth throughout. Growth below the stair has less convincing attachments."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "Fluted arches, scaled glazing and patterned urn bands carry the same level of workmanship into the loft."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "The inscribed courses, riveted coping and scattered crust balance a more angular ash surface."
+  },
+  {
+   "render": 4,
+   "score": 97,
+   "says": "Layered stonework and interwoven cage ribs hold up particularly well beside the jointed rail."
+  },
+  {
+   "render": 5,
+   "score": 95,
+   "says": "The bronze relief and cut lettering are equally rich. Wear at the base is less varied."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "The closely fitted treads, tooled posts and wood grip are well resolved. Streaks on the stair wall look pasted on."
+  },
+  {
+   "render": 7,
+   "score": 96,
+   "says": "The small wall discs, tiered lids and curved ribs add as much detail as the study niches. The deposits repeat somewhat."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Red wall lantern on curved arm",
+   "shows": "Curved sconce above an arch",
    "wrong": [],
    "small": [
-    "Plain rectangular back plate has no visible fasteners."
+    "The sconce backplate is a very plain rectangle."
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Vines above stair rail",
+   "shows": "Beams over ivy and stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Pendant and upper stairs",
+   "shows": "Chain lantern and stair flank",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Right lantern over arch",
+   "shows": "Sconce and fluted arch",
    "wrong": [],
-   "small": [
-    "The bend in the arm has visible steps."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Cups and bone over orange vessel",
+   "shows": "Urns and offerings on two levels",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Foot of stairs with hanging strands",
+   "shows": "Bottom steps and trailing roots",
    "wrong": [
-    "The long pale strands under the stairs repeat the same three parallel bends at even intervals."
+    "The diagonal tufts and roots hang from bare blocks well below the stair trim, with straight cut tops unrelated to the masonry joints."
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Marker and right urn niche",
+   "shows": "Headstone and right niche",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Cup and bracket on nearest shelf",
+   "shows": "Corbel and two shelf ends",
    "wrong": [],
-   "small": [
-    "Cup handle is squared and very thin."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Moss at left floor border",
+   "shows": "Floor border and shelf foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Left side of stone basin",
+   "shows": "Paving beside inscribed base",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Front panel and pale mound",
+   "shows": "Ash heap and bronze plaque",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Right sill with pale drifts",
+   "shows": "Pale deposits beside floor strip",
    "wrong": [],
-   "small": [
-    "Green clumps repeat along the edge."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Fan on dark arch",
+   "shows": "Fan over blind arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Ceiling beams and lit window top",
+   "shows": "Roof timbers and glowing window head",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Lamp tip over corner and arch",
+   "shows": "Cornice over fan and lamp tip",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Fan above dark urns",
+   "shows": "Arch crest and urn lids",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Blank recess and left chest band",
-   "wrong": [
-    "The right strap arches in empty space above a flat lid."
-   ],
+   "shows": "Dark recess behind chest",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Bright patterned window over parcel",
-   "wrong": [
-    "The parcel is a single sharp box with streaked grain and no visible join."
-   ],
+   "shows": "Window sill over bound box",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Pitcher and bowl above jar",
-   "wrong": [
-    "The orange jar nearly touches the shelf and leaves no room to lift its lid."
-   ],
+   "shows": "Bone and jug above caged pot",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Bone and jars beside railing",
-   "wrong": [
-    "The pale coating forms a large smooth diamond hanging from the shelf edge."
-   ],
+   "shows": "More offerings behind rail",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Large wooden chest with plaque",
-   "wrong": [
-    "Both bands bow well clear of the chest. The front has no opening seam or working catch."
-   ],
+   "shows": "Strapped chest and lock",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Bound parcel and lit paving",
-   "wrong": [
-    "The smaller parcel appears to hover with a strip of floor between its base and shadow."
-   ],
+   "shows": "Box base and paving",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Empty stone walkway",
+   "shows": "Open urns beside walkway",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Dark railing by ledge",
+   "shows": "Urn shoulder by railing",
    "wrong": [],
-   "small": [
-    "Rail cap is squared off."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Foot post beside shelf",
+   "shows": "Newel and curving rods",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Hanging plants beside inscription",
+   "shows": "Stair wall growth and headstone",
    "wrong": [
-    "The green tuft forms a striped curtain and the pale roots repeat the same bends."
+    "The diagonal tufts and roots hang from bare blocks well below the stair trim, with straight cut tops unrelated to the masonry joints."
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Vine behind rounded marker",
+   "shows": "Ivy and fan behind stone",
    "wrong": [],
-   "small": [
-    "Leaves have sharp geometric folds."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Large caged jar under bone",
+   "shows": "Caged urn below bowl and bone",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Bottom stair beside tiled floor",
+   "shows": "Foot of stair across floor",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Braced rim and broken chips",
-   "wrong": [
-    "The chipped rim stretches into dark parallel stripes along the broken edge."
-   ],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B3",
-   "shows": "Pale rubble and right rim",
+   "shows": "Riveted rim and pale fragments",
    "wrong": [],
    "small": [
-    "The lip has alternating dark and bright streaks in the chips."
+    "The larger ash chips have conspicuously squared faces under magnification."
    ]
   },
   {
    "render": 3,
+   "square": "B3",
+   "shows": "Ashes and cracked rim stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
    "square": "B4",
-   "shows": "Drifts below cup and stalks",
+   "shows": "Cup above salt deposits",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Paving and shadow at left",
+   "shows": "Paving and crust",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Left slope of plinth and rubble",
+   "shows": "Inscribed base and barnacles",
    "wrong": [],
-   "small": [
-    "Several small stones have identical central black dots."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Dark plaque above pale fragments",
+   "shows": "Plaque and encrusted foot",
    "wrong": [],
-   "small": [
-    "Pale fragments appear pasted at different heights on the vertical face."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Highlights in paving",
+   "shows": "Worn floor seam",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Arch edge and lamp plate",
+   "shows": "Lit arch moulding",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Lidded urns in deep arch",
+   "shows": "Pair of bronze lids in arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Vault and ribbed pier",
+   "shows": "Vault and fluted pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Leaves over railing joint",
+   "shows": "Leaves over rail joint",
    "wrong": [],
-   "small": [
-    "A pointed brown sheet pokes below the arch."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Shelf end above stepped support",
-   "wrong": [
-    "A dark gap separates the top of the bracket from the shelf."
-   ],
+   "shows": "Stepped corbel beside cage",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Cup and bones above large jar",
-   "wrong": [
-    "The shelf clears its support but presses against the top of the urn."
-   ],
+   "shows": "Cup and bones above urn",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Reeds and bowl above shelf",
+   "shows": "Bowl above wall disc",
    "wrong": [],
    "small": [
-    "Stalk binding looks like a stiff square frame."
+    "The tufts on the shelf repeat a similar peaked silhouette."
    ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Curved rail under banister",
+   "shows": "Handrail over curved rods",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Pier beside metal cage",
+   "shows": "Jamb beside cage",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Metal basket on lower shelf",
+   "shows": "Looped cage and feet",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Cup bowl and green disk",
+   "shows": "Cup and bowl beside stair",
    "wrong": [],
-   "small": [
-    "Bright green disk is flat and unmarked."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Stair ends and green tuft",
+   "shows": "Banded stringer and tread ends",
    "wrong": [],
-   "small": [
-    "Hanging tuft looks combed into straight lines."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "Three strands beside marker",
-   "wrong": [
-    "The three trails have identical bends and end together like cut wire."
-   ],
+   "shows": "Roots and edge of upright slab",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Inscription and column",
+   "shows": "Inscription and niche corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Lidded vessels above orange pot",
+   "shows": "Lidded vessels above cage",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Wall disks under cups",
+   "shows": "Star discs beneath shelf",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "Side ornament below rim",
-   "wrong": [
-    "The diagonal brick wall below the stairs ends in a razor thin edge over open space."
-   ],
+   "shows": "Bronze relief and rim",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "Pale mound above writing",
+   "shows": "Ash crest above carved band",
    "wrong": [],
-   "small": [
-    "Lower letters touch the frame."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Corner of dark inscribed band",
+   "shows": "Rim clamps and lettering",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "Fruit and drips over sill",
+   "shows": "Fruit and bowl above crust",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "Pale fragments by front corner",
+   "shows": "Crust on plinth corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Loose pieces beneath pale trim",
+   "shows": "Beaded base and small shells",
    "wrong": [],
-   "small": [
-    "The loose stones repeat a squat polygonal shape."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Pale streak above debris",
+   "shows": "Pale worn edge and shells",
    "wrong": [],
    "small": [
-    "Pale trim widens and stops abruptly at corner."
+    "The pale wear ends in a very sharp point."
    ]
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Plinth shadow on stone",
+   "shows": "Floor beside plinth",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "Leaves over masonry",
+   "shows": "Vine leaves on brick",
    "wrong": [],
    "small": [
-    "Several leaves have conspicuous straight folds."
+    "Some leaf ends have angular outlines."
    ]
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "Dangling roots above wooden rail",
+   "shows": "Dangling stems and post cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Posts near top steps",
+   "shows": "Upper steps and railing",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Ceiling timbers and molding",
+   "shows": "Joists and cornice",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "Short tendril under arch",
+   "shows": "Arch crest and finial",
    "wrong": [],
-   "small": [
-    "A cut-off root emerges from the underside of the stone molding."
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Metal curves meeting post",
+   "shows": "Wood grip above bronze loop",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Stair side with trailing strands",
+   "shows": "Stair strap and dangling roots",
    "wrong": [
-    "Identical parallel ripples in all three dangling roots make them look stamped on."
+    "The diagonal tufts and roots hang from bare blocks well below the stair trim, with straight cut tops unrelated to the masonry joints."
    ],
-   "small": []
+   "small": [
+    "The brass strap has a short projecting tab toward the tread."
+   ]
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Fan ornament above urns",
+   "shows": "Fan beside slanted moulding",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "Strap and rings on post",
+   "shows": "Post collars and wood rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Stair nosing and rail ornament",
+   "shows": "Stud and tread ends",
    "wrong": [],
-   "small": [
-    "Plain polygonal disk at center of metalwork."
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Green tuft and pale trails",
+   "shows": "Roots below stair and leaves",
    "wrong": [
-    "Bright yellow and green strands form a flat striped sheet with a sharp fold."
+    "The diagonal tufts and roots hang from bare blocks well below the stair trim, with straight cut tops unrelated to the masonry joints."
    ],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Bone above caged pot",
+   "shows": "Bone and urns above cage",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A1",
-   "shows": "Stonework between arches",
+   "shows": "Masonry between arches",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A2",
-   "shows": "Banded jars with crockery",
+   "shows": "Two tall bronze lids and bowls",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "Bones beside tied stalks",
+   "shows": "Vault above smaller urn",
    "wrong": [],
-   "small": [
-    "Bone ends look like flat oval discs."
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "Pier beside neighboring recess",
+   "shows": "Pier beside next arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "Mortar and fluted edges",
+   "shows": "Fluted jambs and stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "Stepped bracket and wall disks",
-   "wrong": [
-    "The left corbel visibly stops short of the shelf underside."
-   ],
+   "shows": "Wall discs and shelf bracket",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Caged jar handles beneath shelf",
-   "wrong": [
-    "The metal loops and lid of the orange vessel run directly into the shelf above."
-   ],
+   "shows": "Urn handles under shelf",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "Two open vessel mouths",
+   "shows": "Two open urn mouths",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "Lower blocks and molding",
+   "shows": "Pitted joints beside ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "Fruit bowl and tied stalks",
-   "wrong": [
-    "The bound stalks appear balanced above the ledge on an upright loop of cord."
-   ],
+   "shows": "Fruit and cup with sprig",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "Moss and pale deposits",
+   "shows": "Cage foot over crusted sill",
    "wrong": [],
    "small": [
-    "Pale buildup ends in abrupt vertical sheets."
+    "The crust turns up in flat plates at the back."
    ]
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "Two tall striped earthen jars",
+   "shows": "Two tall jars at corner",
    "wrong": [],
-   "small": [
-    "Same regular horizontal grain on both jars."
-   ]
+   "small": []
   }
- ]
+ ],
+ "enough": "The stair and landing, ashes and bronze, the ground floor offerings, loft and chest and rail are shown from both sides at close range."
 }

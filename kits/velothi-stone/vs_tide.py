@@ -573,10 +573,10 @@ def _side(m,w,side,seed,split):
     tones.append(.7)
     uv=np.stack(np.broadcast_arrays(np.array(us)[:,None],across[None]),2)*.71
     colour=np.array(tones)[:,None]*np.array([.44,.63,.76,1.,1.16,1.23,1.08,.96,.78,.56])
-    m.grid(WALL,rings,uv,colour)
+    m.grid(BRINE,rings,uv,colour)
     # The arch dies into the flood sill at both spring points.
-    m.poly(WALL,rings[0][::-1],None,.68)
-    m.poly(WALL,rings[-1],None,.68)
+    m.poly(BRINE,rings[0][::-1],None,.68)
+    m.poly(BRINE,rings[-1],None,.68)
     for u in (.14,2.86):
         m.solid(f.at(u,1.7,-.4),(.28,.8,3.4),f.yaw())
     m.solid(f.at(1.5,1.7,-1.31),(2.46,.26,3.4),f.yaw())
@@ -843,6 +843,13 @@ def broken_spring(w=7.4,seed=701):
             lip=np.array([w/2-reach+.047,y-.14,z+.086-.068*j])
             spall(lip+[.246,.118,.031],lip+[R.uniform(-.081,.012),-.04,.007],
                   R.uniform(.054,.134),R.uniform(.091,.193))
+    # A fractured course returns into the wall above the broken arch.
+    # Smaller pieces break up the exposed ends of the larger stones.
+    for k in range(9):
+        y=2.12+.114*k
+        z=3.29-.051*math.cos(k*1.9)
+        spall(np.array([w/2+.069,y,z]),np.array([w/2-R.uniform(.106,.235),y+.042,z-.071]),
+              R.uniform(.138,.273),R.uniform(.143,.32))
     for a,b in zip(points[-3:],points[-2:]):
         for y in (1.82,2.52):
             spall(np.array([a[0]+.057,y,a[1]+.064]),

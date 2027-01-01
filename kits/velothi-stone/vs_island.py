@@ -139,13 +139,13 @@ def tier(seed=1, navigator=False, memorials=None, washed=False):
                      made.STONE,"names" if i else "rib",arris=.021,seed=seed)
         line = np.c_[np.linspace(-1.09,1.09,47),np.full(47,-.143),np.full(47,z-.072)]
         if not washed:
-            _efflorescence(m,line,FRONT,R,.216,True)
+            _efflorescence(m,line,FRONT,R,.104,True)
     for s in (-1,1):
         for j in range(3):
             x = s*(1.026+j*.014)
-            craft.member(m,(x,.05,1.217-j*.071),(x,-.122+j*.044,1.217-j*.071),
+            craft.member(m,(x,.05,1.257-j*.071),(x,-.122+j*.044,1.257-j*.071),
                          .174-j*.04,.09,made.STONE,"rib",arris=.012)
-        m.add(green.fringe(.24,.246,seed+s+3),(s*.83,-.11,.236))
+        m.add(green.fringe(.24,.246,seed+s+3,wind=True),(s*.83,-.11,.236))
     craft.member(m,(-.863,.944,1.58),(.863,.944,1.58),.086,.208,
                  made.STONE,"names",arris=.016)
     if navigator:
@@ -434,7 +434,7 @@ def urn_mount(woven=False):
         tube(m,METAL,[(side*x,0,z) for x,z in ((.342,0),(.358,.129),(r,.291),
              (r,h*.74),(r,.89),(.26,h+.03))],.024,6,1.07)
         a=np.linspace(-.2,math.pi+.24,15)
-        p=np.c_[side*(r-.09+.117*np.sin(a)),0*a,h-.044+.137*np.cos(a)]
+        p=np.c_[side*(r-.09+.117*np.sin(a)),0*a,h-.044+(.076 if woven else .137)*np.cos(a)]
         tube(m,METAL,p,.021,5,1.31)
     lid=Mesh()
     craft.turned(lid,0*Z,Z,[(0,.269),(.036,.285),(.058,.237),(.096,.221),
@@ -442,7 +442,7 @@ def urn_mount(woven=False):
     for z,rad in ((.04,.282),(.103,.222),(.157,.076)):
         craft.turned(lid,z*Z,Z,[(-.01,rad),(0,rad+.012),(.014,rad-.01)],
                      BRZ,"strap",16,1.48,cap=False)
-    m.add(lid,h*Z,scale=(1,1,.38 if woven else .93))
+    m.add(lid,h*Z,scale=(1,1,.19 if woven else .93))
     return m
 
 
@@ -607,6 +607,13 @@ def stair_salt(seed=135):
         _seep(m,top,top-Z*length*1.81,FRONT,rng)
         bloom(m,top[::4],FRONT,seed+j,.027)
     m.parts[ASH]=[(p,uv,c*[.45,.49,.38],n) for p,uv,c,n in m.parts[ASH]]
+    # Close the lower arris with a row of stepped voussoirs. The bed
+    # follows the soffit from the bottom of the string to the landing.
+    for j in range(9):
+        a,b = -.65+2.75*np.array([j,j+1])/9
+        craft.member(m,(a,1.84,(a+.65)*2.65/2.75+.04),
+                     (b,1.84,(b+.65)*2.65/2.75+.04),
+                     .168,.14,made.STONE,"rib",arris=.014,seed=j)
     # Follow three joints beyond the underside of the string.
     for i in (1,3,6):
         x=-1.35+i*.416
@@ -614,11 +621,15 @@ def stair_salt(seed=135):
         low=max(.031,(x+.65)*.964+.07)
         t=np.linspace(0,1,22)
         for j in (0,1,2):
-            line=np.c_[x+.036*j+.013*np.sin(17*t+i),1.853+.009*np.cos(t*math.tau),z+(low-z)*t]
+            phase=rng.uniform(-3.,3.)
+            spread=rng.uniform(.015,.047)
+            end=low+rng.uniform(.01,.27)*(z-low)
+            bend=spread*np.sin(t*rng.uniform(6,19)+phase)*np.sin(t*np.pi)
+            line=np.c_[x+.05*j+bend,1.853+.014*np.cos(t*math.tau+phase),z+(end-z)*t]
             line[[0,-1],1]=1.88
-            tube(m,ASH,line,.006+.004*np.cos(25*t+i),4,(.55,.64,.47))
+            tube(m,ASH,line,(.012-.007*t)*(1+.38*np.cos(25*t+phase)),4,(.55,.64,.47))
     for x,z in ((-1.11,.81),(.16,1.84),(1.58,3.12)):
-        m.add(green.fringe(.42,.38,seed+int(20*x)),(x,1.836,z))
+        m.add(green.fringe(.42,.38,seed+int(20*x),wind=True),(x,1.836,z))
     return m
 
 
