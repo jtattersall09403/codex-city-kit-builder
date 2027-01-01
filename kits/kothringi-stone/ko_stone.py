@@ -115,7 +115,7 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
     if side != "in":
         skin(m, mat, region, fo, .8, tint=shade, proud=proud, seed=seed, grain=run, near=near[0])
     if side != "out" and not lime:
-        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud, seed=seed+1, grain=run, near=near[1])
+        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud, seed=seed+1, grain=run, near=near[1], wrap=hi-lo if full and near[1] == "body" else None)
     if side != "out" and lime:                               # lime to a man's height and over, its edge brushed by hand; the old stone bare above it
         X = np.linspace(lo, hi, 60)
         Y = np.minimum(lime+.09*np.sin(X*1.1+seed)+.05*np.sin(X*3.7), h-.05)
@@ -194,13 +194,13 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
     return m
 
 
-def disc(m, r, z=0., mat=PAVE, hole=0., a0=0., a1=360., seed=0, cell=1.1, thick=.3, solid=True, tint=None, up=True):
+def disc(m, r, z=0., mat=PAVE, hole=0., a0=0., a1=360., seed=0, cell=1.1, thick=.3, solid=True, tint=None, up=True, near=True):
     """A round floor or a part of one, its edge at r, gently uneven."""
     g = Polygon([(r*math.cos(a), r*math.sin(a)) for a in np.linspace(a0*D, a1*D, max(8, round((a1-a0)/9)+1))][:None if a1-a0 < 359 else -1]+([(0, 0)] if a1-a0 < 359 and not hole else []))
     if hole:
         g = g-sh.Point(0, 0).buffer(hole, quad_segs=6) if a1-a0 > 359 else Polygon([(q*math.cos(a), q*math.sin(a)) for q, S in ((r, 1), (hole, -1)) for a in np.linspace(a0*D, a1*D, max(4, round((a1-a0)/9)+1))[::S]])
     f = lambda x, y: np.stack([x, y, z+(.018*wave(np.stack([x, y, 0*x], -1), 1.4, seed) if thick else 0*x)], -1)
-    skin(m, mat, g, f, cell, flip=not up, tint=tint or (lambda P, s, v: .88+.10*wave(P, 2.2, seed+1)), uv0=(seed*.7, seed*.3))
+    skin(m, mat, g, f, cell, flip=not up, tint=tint or (lambda P, s, v: .88+.10*wave(P, 2.2, seed+1)), uv0=(seed*.7, seed*.3), near=near, seed=seed)
     if solid:
         n = max(2, round((a1-a0)/30))
         for a, b in zip(np.linspace(a0, a1, n+1), np.linspace(a0, a1, n+1)[1:]):

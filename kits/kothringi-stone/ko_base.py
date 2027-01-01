@@ -17,6 +17,7 @@ for p in (ROOT/"kits/core", ROOT/"kits/kothringi-stone", ROOT/"kits/kothringi-de
         sys.path.insert(0, str(p))
 import mapbox_earcut as earcut  # noqa: E402
 from lite import craft, mesh, relief  # noqa: E402
+from lite import fieldwall
 from lite.mesh import Mesh  # noqa: E402,F401
 from sheets import embers, fibre, metal, strand, weave, wood  # noqa: E402
 
@@ -217,7 +218,7 @@ def tile_(near=True, mat=FIELD):
     return _TILES[k]
 
 
-def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0., proud=0., seed=0, near=True, slabs=5.6):
+def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0., proud=0., seed=0, near=True, slabs=5.6, wrap=None):
     """A flat outline (shapely, metres s and z, holes allowed) laid over the face f(s, z) -> points. It looks the way ds x dz points; flip turns it about.
     tint(P, s, z) -> shade. grain: multiply the picture's scale. xs, zs: where it is cut, in place of cells of `cell` metres. level: faces flatter than this take the picture from above, so a dome's crown is not drawn to a point.
     near: a wall of fieldstone has its stones in relief (lite/relief.py); "far" has them coarser, for what stands over 5 m up, "afar" coarser still, for outer walls and towers; False leaves it one sheet. slabs: of living rock, metres one repeat of its breaks covers: 5.6 at arm's length, 9 for a cliff or a cavern."""
@@ -245,6 +246,13 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
                 w = np.where((e1[:, 0]*e2[:, 1]-e1[:, 1]*e2[:, 0] < 0)[:, None, None], w[:, ::-1], w)
                 S.append(w.reshape(-1, 2))
     if not S:
+        return
+    if near == "body":                                       # where a player stands close: every stone a body of its own (lite/fieldwall.py)
+        def body(s, v, d=0.):
+            s, v = np.asarray(s, float), np.asarray(v, float); e = .02; N = np.cross(np.asarray(f(s+e, v))-np.asarray(f(s-e, v)), np.asarray(f(s, v+e))-np.asarray(f(s, v-e))); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-12)
+            return np.asarray(f(s, v))+N*(-1 if flip else 1)*np.asarray(d, float)[..., None]
+        k = dict(size=.62, flat=1., unlike=.34, gap=.040, deep=.035, proud=(-.012, .008), dome=.12, lean=.015, moss=.5, earth=(.15, .125, .085), sides=10, pale=1.1) if mat == PAVE else dict(size=.37, flat=1.05, gap=.022, moss=.22, sides=11, unlike=.40)
+        fieldwall.over(m, region, body, STONE, seed=seed, flip=flip, wrap=wrap, tint=(lambda P, s, v: tint(P, s, v)*np.asarray(col)) if tint is not None else None, **k)
         return
     if mat in (FIELD, ROCK) and near is not False and RELIEF:
         x0, z0, x1, z1 = region.bounds

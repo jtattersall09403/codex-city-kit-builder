@@ -282,7 +282,7 @@ def hall(S):
 
 def house(S):
     piece("Idol", idol)
-    piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=[*HOUSE, dict(a=122, w=.40, h=.62, z=1.12)], side="in", seed=31, moss=.05, glass=[(-74, -42, 1.1, 2.1, 26, 8)]).add(K.disc(Mesh(), 3.45, 0, seed=8)), big=True)
+    piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=[*HOUSE, dict(a=122, w=.40, h=.62, z=1.12)], side="in", seed=31, moss=.05, near=("afar", "body"), glass=[(-74, -42, 1.1, 2.1, 26, 8)]).add(K.disc(Mesh(), 3.45, 0, seed=8, near="body")), big=True)
     piece("HouseRoof", lambda: K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, knot=False, beam=3.34), big=True)
     piece("HouseDress", lambda: housedress(), big=True)
     piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))

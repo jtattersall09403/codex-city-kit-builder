@@ -431,7 +431,7 @@ def litter(m, at, w, l, n=80, seed=0):
         d, e = np.array([math.cos(a), math.sin(a), 0])*k*1.25, np.array([-math.sin(a), math.cos(a), 0])*k*g.uniform(.55, .9)
         cu, cv, q = u0+(u1-u0)*g.uniform(.34, .66), 1-(v0+(v1-v0)*g.uniform(.34, .66)), .022
         P = np.array([[p-d, p-e*.9+[0, 0, g.uniform(.004, .02)]], [p+e*.9+[0, 0, g.uniform(.004, .02)], p+d+[0, 0, g.uniform(0, .03)]]])
-        m.grid(LEAF, P, np.array([[(cu-q, cv-q), (cu+q, cv-q)], [(cu-q, cv+q), (cu+q, cv+q)]]), np.array(((1.25, .66, .36), (.86, .46, .26), (1.3, .86, .42), (1.0, .48, .26))[int(g.integers(4))])*g.uniform(.45, .95))
+        m.grid(LEAF, P, np.array([[(cu-q, cv-q), (cu+q, cv-q)], [(cu-q, cv+q), (cu+q, cv+q)]]), np.array(((.80, .36, .18), (.52, .26, .14), (.88, .50, .22), (.62, .26, .13))[int(g.integers(4))])*g.uniform(.45, .95))
 
 
 def foot(m, line, seed=0, each=1.3, wide=.45, z=None, big=.26):
