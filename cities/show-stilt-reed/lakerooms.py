@@ -123,9 +123,26 @@ def dress_room(r):
     else:
         light("Clerk",-1.41,-.966,2.85,.36)
     if i<5:
-        d("Mat",lambda:lodge.rug(1.36,1.96,i),(-.09,-.88,.015))
-        d("Chart",lambda:lodge.chart(1.04,up=1.43,seed=i),(-1.98,-.51,0),math.pi/2)
-        d("Tools",lambda:hang.tools(1.18,i,tied=True),(-1.98,1.63,1.74),math.pi/2)
+        runner = lodge.rug if i%2==0 else lodge.canemat
+        d("Mat",lambda:runner(1.36,1.96,i),(-.09,-.88,.015))
+        west = math.pi/2
+        if i==0:
+            d("Tools",lambda:hang.tools(1.18,i,tied=True),(-1.98,1.63,1.74),west)
+            d("Tally",lambda:hang.tally(.86,.89,1.25,2),(-1.98,-.56,0),west)
+        elif i==1:
+            d("Chart",lambda:lodge.chart(1.42,up=1.43,seed=i),(-1.98,-.51,0),west)
+            d("ChartBack",lambda:lodge.chart(1.19,up=1.34,seed=9),(-.07,2.56,0))
+        elif i==2:
+            d("Sail",lambda:finery.curtain(1.68,1.53,drawn=.64,seed=14),(-1.97,-.48,2.23),west)
+            d("Rig",lambda:lodge.hanks(1.64,n=6,seed=6,sinkers=2),(-.08,2.54,1.92))
+            d("Tools",lambda:hang.tools(1.18,i,tied=True),(-1.98,1.63,1.74),west)
+        elif i==3:
+            d("Bundles",lambda:hang.line(1.74,("herb","onion","herb"),7,seed=5),(-1.92,-.51,1.94),west)
+            d("Harvest",lambda:hang.line(1.35,("herb","herb","onion"),6,seed=6),(-.14,2.49,2.16))
+        else:
+            d("Shells",lambda:hang.line(1.65,"shell",11,seed=14),(-1.93,-.56,1.9),west)
+            d("Pearls",lambda:lodge.hanks(1.68,n=7,seed=2,segments=24,sinkers=4),(-.15,2.52,1.9))
+            d("Fan",lambda:lake.fan(1.42,4),(-.15,2.56,1.94))
         d("Curtain",lambda:finery.curtain(1.66,1.34,seed=i),(0,-2.51,4.78),math.pi)
         d("MatTop",lambda:lodge.canemat(1.12,1.93,i),(.12,.16,2.615))
         if i in (3,4):

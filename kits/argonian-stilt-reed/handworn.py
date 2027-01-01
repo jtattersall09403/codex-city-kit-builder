@@ -324,7 +324,8 @@ def splitlog(m, a, b, r, share=.5, turn=0., seed=0):
     u0 = g.random()
     G0, G1 = ring(a), ring(b, .96)
     tone = g.uniform(.75, 1.05)
-    m.grid(DARK.mat, np.array([G0, G1]), np.array([[(u0+e*L/DARK.metres, float(DARK.v("beam0", .04+.9*j/n))) for j in range(n+1)] for e in (0, 1)]), np.minimum(np.array([1.15, .98, .82])*tone, 1.1), True, flip=True)
+    bark = stock.BARK
+    m.grid(bark.mat, np.array([G0, G1]), np.array([[(u0+e*L/bark.metres, float(bark.v("bark", .04+.23*j/n))) for j in range(n+1)] for e in (0, 1)]), np.minimum(np.array([1.15, .98, .82])*tone, 1.1), True, flip=True)
     pale = np.array([1.12, .90, .62])*tone
     for p0, p1, s in ((a, G0[0], 0), (G0[-1], a, 1)):          # the split faces
         q = [p0, p1, p1+(b-a), p0+(b-a)]

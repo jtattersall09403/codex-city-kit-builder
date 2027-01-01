@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, The cold readings are in draft/seen.json. The first repairs are in old.py, dress.py, shore.py, fittings.py, gear.py and steps.py. The last isolated build and tests passed before these edits. Next distinguish shop fittings and correct the remaining cold findings before rebuilding.
+In hand, Shop trade displays in lakerooms.py, roof pitches and branching root heights in lake.py, and end grain and bark in handworn.py are ready for a trial. Next check the changed rooms and model limits and answer the pickup inventory.
 
 ## For the lead
 

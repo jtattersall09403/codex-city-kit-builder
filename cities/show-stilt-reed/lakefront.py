@@ -76,7 +76,7 @@ def build():
         _,p = h.doors()[0]
         s.door("lake/"+k,k,"LeafLake",panel,s.to((x,y,z+.01),a,p[:3]),p[3]+a,k+" door",out=1.14)
         if k in SHOPS:
-            put("Shell",lake.fan,x,y-2.79,z+2.37)
+            put("Shell"+k,lambda:lake.fan((2.44,1.61,2.95,1.86,2.21)[SHOPS.index(k)],SHOPS.index(k)),x,y-2.79,z+2.37)
             for j,(win,(a_,b_,c_,_)) in enumerate(h.windows()):
                 if win.floor==1 and win.edge in (0,2):
                     put(f"Shutter{k}{j}",lambda:lake.shutters(win.wide,win.high,.28+.11*(j%4),seed=j),

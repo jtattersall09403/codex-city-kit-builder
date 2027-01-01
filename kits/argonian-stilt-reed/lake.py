@@ -56,13 +56,13 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
         for i in range(7):
             theta = (i*math.tau-seed)/7+g.uniform(-.1,.1)
             u = V(math.cos(theta),math.sin(theta),0)
-            splay = g.uniform(.78,1.26)
-            knee = g.uniform(.64,1.24)
+            splay = g.uniform(.74,1.28)*(.86+.10*(seed%4))
+            knee = g.uniform(.60,1.22)*(.71+.20*(seed%4))
             sweep = np.cross(Z,u)*g.uniform(-.28,.28)
             path = [u*r*d*(splay if d>1.2 else 1)+sweep*max(0,d-1)+Z*(h*knee if 0<h<1.5 else h) for d,h in ((.22,min(2.24,top*.9)),(.72,1.45),(1.04,1.09),(1.37,.62),(1.73,.32),(1.97,.13),(2.24,-.37),(2.6,foot))]
             grown.root(m,path,r*g.uniform(.28,.46),.055,BARK,row="bark",
                        moss=.95,sides=6,col=(.72,.85,.56),seed=seed+i)
-            if i%2==0:
+            if (i+seed)%2==0:
                 fork=[path[2]*.83,path[3],path[4]+np.cross(Z,u)*.17,
                       path[5]+np.cross(Z,u)*.36,path[6]+np.cross(Z,u)*.48]
                 grown.root(m,fork,r*.19,.028,BARK,row="bark",moss=.9,seed=i+31,sides=4)
@@ -107,7 +107,7 @@ def narrow(front, w=4.2, depth=5.4, seed=0):
     else:
         wins.append(Win(0,w/2+(.0,.0,-.26,.28,.0)[front],1,1.5+.09*front,1.06,.88))
     return House(COAST,square(w,depth),[Door(0,door),*wins],high=2.6,floors=2,
-                 roof="tile",over=.18,pitch=(.88,1.04,.92,1.11,.96)[front],
+                 roof="tile",over=.18,pitch=(.76,1.19,.90,1.33,.82)[front],
                  wall="lime" if front in (1,2,4) else "plaster",seed=seed,
                  recessed=True,continuous=True,drawn=front in (1,3),up=(w/2-1.2,-.12,w/2-.15,1.94))
 
@@ -175,7 +175,7 @@ def tiles(m,h,z,inside=False):
     if np.linalg.norm(B-A)>.01:
         works.pole(m,A,B,.13,WOOD,sides=10)
     if not inside:
-        for s in (-1,1):
+        for s in ((-1,1) if h.seed not in (84,86,88) else ()):
             p = (A+B)/2
             grown.root(m,[p+V(s*x,0,h_) for x,h_ in ((0,0),(.23,.07),(.4,.19),(.49,.4),(.45,.55),(.39,.58))],
                        .113,.022,WOOD,row="board2",seed=h.seed)
@@ -186,10 +186,13 @@ def fan(width=2.6,seed=0):
     """Carved shell with two streams. Origin at the lower centre of its rail."""
     m = Mesh()
     craft.member(m,(-width/2,0,.18),(width/2,0,.18),.072,.39,WOOD,"board1",col=1.14,seed=seed)
-    for a in np.linspace(-1.18,1.18,9):
+    # Fan counts and dye distinguish the guilds even at a distance.
+    count = (5,11,7,9,13)[seed%5]
+    dye = ((1.4,1.3,.9),(.24,.51,1.3),(1.4,.41,.22),(.43,1.2,.49),(1.36,.91,.36))[seed%5]
+    for a in np.linspace(-1.18,1.18,count):
         craft.member(m,(.09*math.sin(a),-.049,.015+.07*math.cos(a)),
                      (.44*math.sin(a),-.051,.02+.33*math.cos(a)),.081,.038,
-                     WOOD,"board2",up=(0,-1,0),col=(1.46,.86,.32),taper=1.21)
+                     WOOD,"board2",up=(0,-1,0),col=dye,taper=1.21)
     for s in (-1,1):
         for t in (0,.098):
             P = [V(s*x,-.055,.14+t-.071*math.cos((x-.32)*8)) for x in np.linspace(.32,width/2-.04,21)]
