@@ -177,3 +177,4 @@
 - Use the same well on three landings, exchanging the stair sides at half height. Checked the three levels, 18 storage places and two offering boards with build.py records WellStair, zero faults.
 - The checker read the tilting floor plates as dishes. Recorded the real hinge in the fixed list. Relocated two urns to keep the control path open. Both room records now give zero faults.
 - The first full export asked for both room purposes. Registered the rooms and verified every built space with furnished.py. Added seven water records including closed-cell levels. The upper approach now climbs across the front so the entrance is visible.
+- Added a height-controlled service gallery and a separate inlet to a round tank. Furnishing solves. The first layout had missing models because export stopped at the room list. Repeat against the built files.

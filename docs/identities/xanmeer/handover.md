@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Reservoir approach revision two in reservoir.py. order.json and water.json updated. Add cistern, repair tunnel edges, rebuild. Camp and quarry progress still outstanding.
+**In hand** — Cistern and high gallery connected to GateRoom in reservoir.py. Rebuild all meshes now that order.json lists both rooms, then walk and lay out. Camp and quarry repairs still owed.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

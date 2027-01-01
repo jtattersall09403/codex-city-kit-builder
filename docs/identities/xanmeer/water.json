@@ -18,8 +18,9 @@
  {"scene": "reservoir", "room": null, "colour": "cool green", "kind": "pool", "top": [0, -23, 0], "foot": [0, -23, -4], "wide": 80, "deep": 4, "why": "the lake between the mooring and the gate"},
  {"scene": "reservoir", "room": null, "colour": "cool green", "kind": "pool", "top": [0, -12.4, 9.65], "foot": [0, -12.4, 9.18], "wide": 2.79, "deep": 0.47, "why": "water held by the rain bowl"},
  {"scene": "reservoir", "room": "WellStair", "colour": "cool green", "kind": "rising", "top": [0, 8, 7.18], "foot": [0, 8, -1.84], "wide": 16, "deep": 9.02, "why": "closed well, start at -.35 and rise through 3.52 to 7.18 in the shortcut state"},
- {"scene": "reservoir", "room": "GateRoom", "colour": "cool green", "kind": "rising", "top": [0, 8, 2.1], "foot": [0, 8, -3.25], "wide": 14, "deep": 5.35, "why": "the channel and its two ledges, low at -2.86, ordinary at -.42, high at 2.1"},
+ {"scene": "reservoir", "room": "GateRoom", "colour": "cool green", "kind": "rising", "top": [0, 8, 3.17], "foot": [0, 8, -3.25], "wide": 14, "deep": 6.42, "why": "the channel and its two ledges, low at -2.86, ordinary at -.42, high at 3.17"},
  {"scene": "reservoir", "room": "GateRoom", "colour": "cool green", "kind": "flooded", "top": [0, 16.5, -0.42], "foot": [0, 16.5, -3.25], "wide": 3.1, "deep": 2.83, "why": "the submerged way below the gate"},
  {"scene": "reservoir", "room": "GateRoom", "colour": "cool green", "kind": "pool", "top": [0, 22, -0.42], "foot": [0, 22, -3.25], "wide": 6, "deep": 2.83, "why": "an air well on the far side"},
- {"scene": "reservoir", "room": "GateRoom", "colour": "cool green", "kind": "trickle", "top": [-6, 5.32, 2.0], "foot": [-6, 5.32, 1.43], "wide": 0.18, "deep": 0.57, "why": "from the bottom of the inlet pipe into the tipping trough"}
+ {"scene": "reservoir", "room": "GateRoom", "colour": "cool green", "kind": "trickle", "top": [-6, 5.32, 2.0], "foot": [-6, 5.32, 1.43], "wide": 0.18, "deep": 0.57, "why": "from the bottom of the inlet pipe into the tipping trough"},
+ {"scene": "reservoir", "room": "GateRoom", "colour": "green", "kind": "pool", "top": [-4.16, 17.04, -0.42], "foot": [-4.16, 17.04, -3.25], "wide": 4.64, "deep": 2.83, "why": "the round cistern follows the channel level"}
 ]

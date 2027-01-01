@@ -226,7 +226,24 @@ def gate():
     depth = 3.25
     P.wall((7,0),(-7,0),0,8.,doors=((7.,),))
     P.door('well-in',(0,0,0),PI,'to the well stair')
-    P.wall((-7,14),(7,14),0,8.,seed=6)
+    P.wall((-7,14),(7,14),0,8.,seed=6,doors=((2.84,1.65,2.45),))
+    # Side reservoir with an open outlet at the upper mark.
+    cx,cy,r = -4.16,17.04,2.32
+    for i in range(8):
+        P.put(water.cistern,(cx,cy,-depth),i*PI/4,r=r,h=depth,n=8,i=i)
+        P.put(water.cistern,(cx,cy,0.),i*PI/4,r=r,h=4.38,n=8,i=i,gap=2.54 if i==4 else 0.)
+    P.put(inside.ceiling,(cx-2.64,cy-2.64,4.37),w=5.28,d=5.28)
+    P.put(outside.flags,(cx-2.61,cy-2.61,-depth),w=5.22,d=5.22)
+    P.put(wells.deck,(cx-.94,13.96,0),w=1.88,d=1.62)
+    P.put(outside.flight,(cx,15.58,-depth),PI,w=1.49,h=depth,going=.207,cheeks=.16)
+    P.put(water.grille,(cx,cy+r-.14,-depth),w=1.24,h=1.86)
+    P.put(engines.gauge,(cx,cy+r-.24,.05),h=3.88,marks=6)
+    P.put(engines.chain_run,(cx+1.39,cy,4.36),length=3.95)
+    P.put(water.gutter,(cx-1.65,cy,4.39),L=4.6)
+    P.put(engines.port,(cx,cy+r-.21,-2.27),r=.41)
+    for s in (-1,1):
+        P.put(outside.pier,(cx+s*1.33,13.89,0.),h=2.9,w=.6,core=True)
+    P.put(outside.frieze,(cx-1.65,13.6,2.84),L=3.30,H=.44)
     for x,a,b in ((-7,0,14),(7,14,0)):
         P.wall((x,a),(x,b),0,8.,seed=11,band='wave')
     P.put(inside.ceiling,(-7,0,8.),w=14.,d=14.,beams=4)
@@ -238,13 +255,22 @@ def gate():
         P.wall((s*1.55,3.2 if s<0 else 14),(s*1.55,14 if s<0 else 3.2),-depth,depth,band=None)
     P.put(outside.flight,(0,3.2,-depth),PI,h=depth,w=2.58,cheeks=.24,dish=.024)
     P.put(outside.flags,(-1.55,3.2,-depth),w=3.1,d=10.8)
+    # Service gallery reached at the third mark. Five tests of the door die.
+    landing(P,-7,0,3.31,14.,2.1)
+    for x in (-5.73,-2.77,2.77,5.73):
+        P.put(outside.pier,(x,1.8,0),h=2.89,w=.53,core=True)
+    for j in range(5):
+        x = -5.6+2.8*j
+        P.put(engines.gate_leaf,(x+.93,.19,3.31),PI,w=1.86,h=2.85,
+              subject=pictures.SUBJECTS[j],ports=(j==1))
     # A swimmer can go below the gate even when the upper path is shut.
+    P.put(apron,(0,13.94,.04),w=3.28,h=.89,d=.69)
     P.put(halls.passage,(0,14.,-depth),L=5.,w=3.1,h=2.46,worn=True)
-    P.chamber('Bell',6.,6.,5.72,at=(-3,19),z=-depth,s=dict(doors=((3.,2.62,2.45),)))
+    P.chamber('Bell',4.26,6.,5.72,at=(-2.13,19),z=-depth,s=dict(doors=((2.13,2.62,2.45),)))
     P.put(outside.flight,(0,24.25,-depth),h=2.98,w=2.08,cheeks=.28,going=.27)
-    P.put(wells.deck,(-2.98,24.25,-.27),w=5.96,d=.75)
+    P.put(wells.deck,(-2.11,24.25,-.27),w=4.22,d=.75)
     P.put(pictures.tablet,(0,24.77,-.22),w=2.67,h=2.43,subject='bird',invert=True)
-    P.put(water.grille,(2.7,21.7,-depth),-PI/2,w=1.35,h=2.)
+    P.put(water.grille,(1.96,21.7,-depth),-PI/2,w=1.35,h=2.)
     # Height signs, gate, answer wheel and a choice of two weights.
     P.put(water.sluice,(0,12.82,-.58),w=3.18,h=3.55)
     P.put(engines.bearing,(0,12.28,3.28),reach=1.65)
@@ -253,12 +279,12 @@ def gate():
     for i,s in enumerate((-1,1)):
         P.put(outside.pier,(s*1.95,12.79,0),h=3.42,w=.75,core=True)
         P.put(outside.newel,(s*1.95,12.79,3.42),w=.47,h=.7)
-        P.put(engines.gauge,(s*5.39,13.76,0),h=5.8,marks=10,seed=2*i)
-        x = 4.04*s
+        P.put(engines.gauge,(s*5.99,13.76,0),h=5.8,marks=10,seed=2*i)
+        x = 4.16*s
         P.put(engines.bearing,(x,12.79,6.39),reach=1.23)
         P.put(engines.pulley,(x,12.79,6.39))
-        P.put(engines.tackle,(x,12.79,6.39),length=2.6+i*1.16)
-        P.put(engines.load,(x,12.79,2.37-i*1.16))
+        P.put(engines.tackle,(x,12.79,6.39),length=1.61+i*2.15)
+        P.put(engines.load,(x,12.79,3.36-i*2.15))
         P.put(fittings.firebowl,(s*3.15,9.22,0),r=.51,h=1.35)
         for y in (3.01,7.59,11.25):
             P.put(outside.pier,(s*6.17,y,0),w=.85,h=7.93,core=True)
@@ -271,6 +297,8 @@ def gate():
     for j in range(3): P.put(water.gutter,(-6.,5.32,8.-2*j),L=2.)
     P.put(engines.socket,(-4.52,5.42,.68))
     P.put(engines.lever,(-4.52,5.42,.68))
+    for x in (-1.52,1.52):
+        P.put(apron,(x,4.81,-.027),w=.17,d=2.65,h=.27)
     for i in range(3):
         y = 4.86+i*.83
         P.put(engines.plate,(0,y,.011),w=2.86,d=.823,h=.2,subject=pictures.SUBJECTS[i])
@@ -279,7 +307,7 @@ def gate():
     for i,s in enumerate((-1,1)):
         P.put(fittings.low_table,(s*4.2,.82,0),PI,L=2.22,w=.77,h=.66,as_='gifts-'+str(i+1))
     vessels(P,[(s*x,y,0.) for s in (-1,1) for x,y in
-               ((6.23,.89),(2.18,.92),(5.4,8.88),(6.31,12.83),(4.74,1.93),(2.41,7.86))])
+               ((6.23,.89),(2.18,.92),(5.4,8.88),(6.37,12.53),(4.74,1.93),(2.41,7.86))])
     P.zone('entry',(-6.96,.04,0),(6.96,3.18),7.85)
     P.zone('east',(1.55,3.2,0),(6.95,13.94),7.85)
     P.zone('west',(-6.95,3.2,0),(-1.55,13.94),7.85)
@@ -292,9 +320,11 @@ def gate():
     P.lights = [light((0,6.82,7.36),'a slit in the ceiling',2050,15.),
                 light((0,10.4,4.71),'light from the gate',630,10.,True),
                 light((0,14,-1.8),'light through the tunnel',110,8.),
+                light((cx,cy,3.47),'the cistern inlet',420,7.,True),
                 light((0,22,1.8),'the breathing well',380,7.)]
-    P.views = {'the measuring gate':((1.33,4.25,1.46),(0,12.9,3.28),18),
+    P.views = {'the measuring gate':((.78,5.29,1.61),(0,12.9,3.28),18),
                'from the scales':((-3.43,11.53,1.63),(.8,4.39,1.25),17),
+               'the cistern':((cx,14.47,1.67),(cx,18.67,.83),16),
                'the throat':((0,11.,-1.64),(0,19.9,-2.05),18),
                'at the air well':((.58,20.06,.46),(-.19,24.29,.26),16)}
     return P

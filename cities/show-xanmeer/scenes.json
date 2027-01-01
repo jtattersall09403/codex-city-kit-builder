@@ -1016,6 +1016,202 @@
      "lens": 17
     }
    ]
+  },
+  {
+   "id": "reservoir",
+   "title": "The measuring gate",
+   "peoples": [
+    "xanmeer-age"
+   ],
+   "review": true,
+   "line": "A flight by the mooring reaches the open eye. The well stair turns round a tree in four courses and the sluice has an air well behind it.",
+   "radius": 52,
+   "rooms": [
+    "WellStair",
+    "GateRoom"
+   ],
+   "start": [
+    874.55,
+    -32.85,
+    0.59,
+    0
+   ],
+   "water": 0.0,
+   "stands_for": [
+    "ayiin",
+    "sunken-ruin-23-m112"
+   ],
+   "covers": [
+    "tier",
+    "stair",
+    "gate",
+    "way",
+    "shaft",
+    "flood",
+    "band",
+    "quay",
+    "pool",
+    "bronze",
+    "daylight"
+   ],
+   "names": {
+    "WellStair": "The well stair",
+    "GateRoom": "The measuring gate"
+   },
+   "centre": [
+    880.0,
+    0.0
+   ],
+   "hour": "day",
+   "views": [
+    {
+     "name": "by the boat",
+     "eye": [
+      874.55,
+      -32.85,
+      2.25
+     ],
+     "look": [
+      880.0,
+      -12.0,
+      2.92
+     ],
+     "lens": 19
+    },
+    {
+     "name": "up the steps",
+     "eye": [
+      879.04,
+      -19.5,
+      1.63
+     ],
+     "look": [
+      880.0,
+      -13.36,
+      4.72
+     ],
+     "lens": 16
+    },
+    {
+     "name": "through the eye",
+     "eye": [
+      877.14,
+      -14.66,
+      6.5
+     ],
+     "look": [
+      880.3,
+      -12.7,
+      6.02
+     ],
+     "lens": 16
+    },
+    {
+     "name": "from the upper rail",
+     "room": "WellStair",
+     "eye": [
+      1.75,
+      4.63,
+      9.01
+     ],
+     "look": [
+      -1.69,
+      10.67,
+      3.92
+     ],
+     "lens": 15
+    },
+    {
+     "name": "from the foot",
+     "room": "WellStair",
+     "eye": [
+      0.7,
+      4.26,
+      1.65
+     ],
+     "look": [
+      -1.0,
+      12.2,
+      5.26
+     ],
+     "lens": 16
+    },
+    {
+     "name": "from the middle landing",
+     "room": "WellStair",
+     "eye": [
+      -1.9,
+      11.95,
+      5.3
+     ],
+     "look": [
+      0.6,
+      1.4,
+      4.35
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the measuring gate",
+     "room": "GateRoom",
+     "eye": [
+      1.33,
+      4.25,
+      1.46
+     ],
+     "look": [
+      0.0,
+      12.9,
+      3.28
+     ],
+     "lens": 18
+    },
+    {
+     "name": "from the scales",
+     "room": "GateRoom",
+     "eye": [
+      -3.43,
+      11.53,
+      1.63
+     ],
+     "look": [
+      0.8,
+      4.39,
+      1.25
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the throat",
+     "room": "GateRoom",
+     "eye": [
+      0.0,
+      11.0,
+      -1.64
+     ],
+     "look": [
+      0.0,
+      19.9,
+      -2.05
+     ],
+     "lens": 18
+    },
+    {
+     "name": "at the air well",
+     "room": "GateRoom",
+     "eye": [
+      0.58,
+      20.06,
+      0.46
+     ],
+     "look": [
+      -0.19,
+      24.29,
+      0.26
+     ],
+     "lens": 16
+    }
+   ]
   }
  ]
 }
