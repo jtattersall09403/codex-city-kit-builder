@@ -259,18 +259,25 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
     return *q, 2., None, glow.clip(0, 1).astype('f4')
 
 
-def laced(N=1024, seed=81):
-    """Scraped hide sewn on withies with the light behind it: amber, thick at its seams, veined."""
+def laced(N=1024, seed=81, seams=True, stain=0.):
+    """Scraped hide sewn on withies with the light behind it: amber, thick at its seams, veined.
+    seams=False where the seams are made (`drape.seam`): painted ones beside them read as a blurred double. stain: 1 for old hide, clouded from honey to
+    brown, its veins dark, forked, coming and going."""
     lin_ = lambda *c: ((np.array(c, 'f4')/255+.055)/1.055)**2.4
     yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
     cloud, vein = noise(seed, 1, 14, 1.5, shape=(N, N)), abs(noise(seed+1, 2, 40, 1.5, shape=(N, N)))
     v = np.clip(1-vein*3.4, 0, 1)**1.6
     seam = np.exp(-((((xx*2+.02*np.sin(yy*19)) % 1)-.5)/.030)**2)
     stitch = seam*(np.sin(yy*2*math.pi*22) > .1)
+    if not seams: seam, stitch = seam*0, stitch*0
     fine = noise(seed+2, 40, 400, .6, shape=(N, N))
     k = np.clip(.68+.11*cloud-.20*v-.42*seam, .04, 1)
+    if stain:
+        s_ = (N, N); wide, mid = noise(seed+5, 1, 4, 1.3, shape=s_), noise(seed+6, 3, 18, 1.5, shape=s_); here = np.clip(.5+.55*noise(seed+7, 1, 9, 1.3, shape=s_), 0, 1)
+        line = lambda q, lo, hi, w: np.clip(1-abs(noise(seed+q, lo, hi, 1.7, shape=s_))*w, 0, 1); thick, thin, halo = line(1, 2, 40, 9.)**1.2*here, line(8, 5, 90, 8.)**1.4*here**2, line(1, 2, 40, 2.2)**2*here
+        k = k*(1-stain)+stain*np.clip(.70+.085*wide+.075*mid-.12*halo-.40*np.maximum(thick, .7*thin)-.42*seam, .03, 1)
     C = mix(lin_(74, 48, 26), lin_(186, 128, 66), k)*(1+.07*fine)[..., None]
     C = mix(C, lin_(52, 38, 26), stitch*.85)
-    G = mix(lin_(64, 22, 5), lin_(246, 158, 58), k**1.4)*(.25+.85*k)[..., None]*(1-.8*stitch)[..., None]
+    G = mix(lin_(64, 22, 5)*(1-stain)+lin_(104, 36, 10)*stain, lin_(246, 158, 58)*(1-stain)+lin_(248, 158, 84)*stain, k**1.4)*(.25+.85*k)[..., None]*(1-.8*stitch)[..., None]
     h = (.0016*v+.0040*stitch+.0016*seam+.0002*fine+.0011*cloud).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full((N, N), .24, "f4"), 1., None, G.astype("f4")
