@@ -43,6 +43,7 @@ class Stock:
     whole: tuple = ()           # rows that carry their own two edges: laid across a piece from edge to edge
     hewn: float = 0.            # timber alone: 0 planed bars; 1 hewn by hand, with worn arrises, bowed faces and split boards (lite/joinery.py). .5 is good house work, 1.5 a wreck
     coat: bool = False          # straw alone: True and cover.thatch lays round bundles that wander, lite/reed.py, in place of ruled steps
+    pole: tuple = ()            # timber alone: the rows a ROUND pole wears (works.pole), where a beam's rows show flat axe cuts. Empty: the beam's
 
     def v(self, row, t):
         a, b = self.rows[row]
@@ -244,9 +245,10 @@ def turned(m, at, axis, profile, stock, row, sides=10, col=1., cap=True):
                 m.tris(stock.mat, [ring[0], ring[j], ring[j + 1]], [uv[0], uv[j], uv[j + 1]], col)
 
 
-def bent(m, path, w, h, stock, row, up=(0, 0, 1), arris=.012, taper=1., col=1., seed=0, edge=1.1):
+def bent(m, path, w, h, stock, row, up=(0, 0, 1), arris=.012, taper=1., col=1., seed=0, edge=1.1, fine=False):
     """A steamed or grown timber: a squared section carried along a curve, the grain following it. 16 triangles a step, 12 for the
-    ends. w across, h in the plane of the bend. taper: how much of the section is left at the far end."""
+    ends. w across, h in the plane of the bend. taper: how much of the section is left at the far end.
+    fine: the chamfer keeps the grain at its own width instead of drawing a hair of it across."""
     P = np.asarray(path, float)
     d = np.diff(P, axis=0)
     s = np.r_[0, np.cumsum(np.linalg.norm(d, axis=1))]
@@ -275,7 +277,8 @@ def bent(m, path, w, h, stock, row, up=(0, 0, 1), arris=.012, taper=1., col=1., 
             j = i + 1
             _quad(m, stock.mat, [at(i, *(a + t * e)), at(j, *(a + t * e)), at(j, *(b - t * e)), at(i, *(b - t * e))], [(u[i] + .37 * z, va), (u[j] + .37 * z, va), (u[j] + .37 * z, vb), (u[i] + .37 * z, vb)], col, [nn(i, n), nn(j, n), nn(j, n), nn(i, n)])
             q = b - n * e
-            _quad(m, stock.mat, [at(i, *(b - t * e)), at(j, *(b - t * e)), at(j, *q), at(i, *q)], [(u[i] + .37 * z, vb), (u[j] + .37 * z, vb), (u[j] + .37 * z, vb + .003), (u[i] + .37 * z, vb + .003)], np.asarray(col) * edge, [nn(i, n), nn(j, n), nn(j, n2), nn(i, n2)])
+            vc = vb - math.copysign(1.4 * e / k, vb - va) if fine else vb + .003
+            _quad(m, stock.mat, [at(i, *(b - t * e)), at(j, *(b - t * e)), at(j, *q), at(i, *q)], [(u[i] + .37 * z, vb), (u[j] + .37 * z, vb), (u[j] + .37 * z, vc), (u[i] + .37 * z, vc)], np.asarray(col) * edge, [nn(i, n), nn(j, n), nn(j, n2), nn(i, n2)])
     if 'end' in stock.rows:
         big = stock.tall('end') / k
         for i, sg in ((0, -1), (len(P) - 1, 1)):
@@ -371,9 +374,10 @@ def turns(m, at, axis, w, h, n, r, stock, row='rope', up=(0, 0, 1), col=1.):
     m.grid(stock.mat, rows[::-1], uv[::-1], np.repeat(dark, 5, 1)[..., None] * np.broadcast_to(np.asarray(col, float), 3), True)
 
 
-def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0):
+def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0, shown=False):
     """n turns of rope round two round things that cross or lie side by side, w by h over all: `turns` with its corners rounded, so that it sits on poles and never stands out from
-    them in points. The turns run a little askew, as they are pulled. 32 triangles a turn."""
+    them in points. The turns run a little askew, as they are pulled. 32 triangles a turn.
+    shown: only what is seen from the side of `up`, where the back lies against a roof or a wall: 20 triangles a turn."""
     at = np.asarray(at, float); f, x, y = frame(at, at+np.asarray(axis, float), up); g = np.random.default_rng(abs(int(seed))+3)
     c = min(w, h)*.36; W, H = w/2, h/2
     ring = np.array([(-W+c, -H), (W-c, -H), (W, -H+c), (W, H-c), (W-c, H), (-W+c, H), (-W, H-c), (-W, -H+c), (-W+c, -H)]); out = ring/np.linalg.norm(ring, axis=1)[:, None]
@@ -382,7 +386,8 @@ def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0):
     P = np.array([[at+x*(a+o*e)+y*(b+q*e)+f*((i-n)*rope+skew[0]*a+skew[1]*b) for (a, b), (o, q) in zip(ring, out)] for i, e in enumerate(d)])
     uv = np.array([[(u+.13*(i//2), float(fibre.v('rope', .5 if i % 2 else .02))) for u in run] for i in range(k)])
     dark = np.array([1. if i % 2 else .45 for i in range(k)])[:, None, None]*np.broadcast_to(np.asarray(col, float), 3)
-    m.grid(fibre.mat, P, uv, np.broadcast_to(dark, (k, 9, 3)), True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]-at) < 0))
+    if shown: P, uv = P[:, 2:8], uv[:, 2:8]
+    m.grid(fibre.mat, P, uv, np.broadcast_to(dark, (k, P.shape[1], 3)), True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]-at) < 0))
 
 
 def crossing(m, at, a, b, see, ra, rb, fibre, turns=(2, 1), rope=.009, col=1., seed=0):
@@ -407,6 +412,33 @@ def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
     at = np.asarray(at); f, x, y = frame(at, at+np.asarray(axis)); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); R = np.asarray([r-.003 if i in (0, k-1) else r*o+rope*(1.5 if i % 2 else .3) for i in range(k)]); s = (np.arange(k)-n)*rope
     P = at+f*s[:, None, None]+R[:, None, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y); u = A*r/fibre.metres; u = np.broadcast_to(u, (k, sides+1))+.13*(np.arange(k)//2)[:, None]; v = np.broadcast_to(np.asarray([float(fibre.v('rope', .5 if i % 2 else .02)) for i in range(k)])[:, None], u.shape)
     m.grid(fibre.mat, P, np.stack([u, v], -1), np.broadcast_to(np.asarray([1. if i % 2 else .5 for i in range(k)])[:, None, None]*np.broadcast_to(np.asarray(col, float), 3), (*u.shape, 3)), True, flip=True)
+
+
+def crossing(m, at, a, b, see, ra, rb, fibre, turns=(2, 1), rope=.009, col=1., seed=0):
+    """Two poles that cross, tied cornerwise both ways: each turn lies on the pole in front, is drawn in where the two meet and goes round the one behind, so that it is as small as the joint.
+    at: where the two touch. a, b: how the front pole and the back one run; see: the side it is seen from; ra, rb: their radii; turns: how many each way. 32 triangles a turn. `wrap` is for
+    two that lie side by side."""
+    at = np.asarray(at, float); a, b, see = (unit(np.asarray(q, float)) for q in (a, b, see)); g = np.random.default_rng(abs(int(seed))+5); n_ = np.cross(a, b)
+    if np.linalg.norm(n_) > .25: see = unit(n_)*(1 if n_ @ see > 0 else -1)          # square to both, whichever side was named
+    for way, n in zip((1, -1), turns):
+        if not n: continue
+        d = unit(a+b*way*(1 if abs(a @ b) < .99 else 0)); d = unit(d-see*(d @ see)); f = np.cross(see, d); wa, wb = (min(r/max(np.linalg.norm(np.cross(d, x)), .5), 1.5*r) for r, x in ((ra, a), (rb, b))); waist = .74*min(wa, wb)
+        ring = [(wa*math.cos(x), ra+ra*math.sin(x)) for x in np.radians((12, 62, 118, 168))]+[(-waist, 0.)]+[(-wb*.80, -rb*1.62), (wb*.80, -rb*1.62)]+[(waist, 0.)]; ring = np.array(ring+ring[:1]); out = ring.copy(); out[:4, 1] -= ra; out[8, 1] -= ra; out[5:7, 1] += rb; out /= np.maximum(np.linalg.norm(out, axis=1), 1e-6)[:, None]
+        run = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))]/fibre.metres; k = 2*n+1; skew = g.uniform(-.16, .16); lift = rope*.5*(way < 0); e = [-.001 if i in (0, k-1) else rope*(1.45 if i % 2 else .45)+lift for i in range(k)]; squeeze = np.array([1, 1, 1, 1, .55, 1, 1, .55, 1])
+        P = np.array([[at+d*(x+ox*h)+see*(y+oy*h)+f*((i-n)*rope*s+skew*x) for (x, y), (ox, oy), s in zip(ring, out, squeeze)] for i, h in enumerate(e)]); v = [float(fibre.v('rope', z)) for z in (.03, .5, .97)]
+        dark = np.array([g.uniform(.82, 1.06) if i % 2 else .40 for i in range(k)])[:, None, None]*np.array([1, 1.05, 1.05, 1, .5, .7, .7, .5, 1])[None, :, None]*np.broadcast_to(np.asarray(col, float), 3); fl = bool(np.cross(P[0, 2]-P[0, 1], P[1, 1]-P[0, 1]) @ see < 0)
+        for i in range(0, k-1, 2): m.grid(fibre.mat, P[i:i+3], [[(w+.13*i, z) for w in run] for z in v], dark[i:i+3], True, flip=fl)
+
+
+def coils(m, at, r, n, fibre, rope=.02, sides=8, col=1., seed=0):
+    """`bind` round an upright post that stands near the eye: each turn is flat on top, so its edge against the light is a row of rounds and no saw. Six triangles a side and turn."""
+    g, at = np.random.default_rng(abs(int(seed))+5), np.asarray(at, float); A = np.linspace(0, math.tau, sides+1); o = 1/math.cos(math.pi/sides); G, v, c, u = [], [], [], []
+    for i in range(n):
+        out, tilt = rope*g.uniform(.86, 1.06), g.uniform(-.12, .12)*rope
+        for dz, dr, y, k in ((0, .12, .02, .42), (.24, .96, .30, .92), (.76, .96, .72, 1.)):
+            q = r*o+out*dr; G.append(at+np.stack([np.cos(A)*q, np.sin(A)*q, (i-n/2+dz)*rope+tilt*np.cos(A)], 1)); v.append(float(fibre.v('rope', y))); c.append(k); u.append(A*r*1.4/fibre.metres+.17*i)
+    G.append(at+np.stack([np.cos(A)*r, np.sin(A)*r, np.full(len(A), n/2*rope)], 1)); v.append(float(fibre.v('rope', .02))); c.append(.42); u.append(u[-1]); G = np.array(G)
+    m.grid(fibre.mat, G, np.stack([np.array(u), np.broadcast_to(np.array(v)[:, None], G.shape[:2])], -1), np.broadcast_to(np.array(c)[:, None, None]*np.broadcast_to(np.asarray(col, float), 3), G.shape), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-at) < 0))
 
 
 def stock_coat(s): return getattr(s, 'coat', False)

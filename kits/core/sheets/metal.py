@@ -46,6 +46,8 @@ class Metal:
     skinned: float = .6                 # how much of the oxide skin is left
     rub: float = .35                    # how much is rubbed bright
     rust: float = 0.                    # red brown, from the edges, running down. For iron in a wet climate
+    grain: float = 0.                   # of that rust: 0 lies in patches, 1 is a fine bloom of many browns over the whole face
+    rusty: tuple = (112, 62, 34)        # its light tone
     green: float = 0.                   # verdigris in the hollows. For copper and bronze near salt or rain
     greencolour: tuple = (88, 124, 106)
     gloss: float = .80                  # the shine of the brightest metal
@@ -145,12 +147,15 @@ def _metal(look, w, h, metres):
     if look.rust:
         seat = .8 * lee + .45 * low + .55 * f(7, 2, 14, 1.3) + .22 * mid + .12 * speck - .45 * ridge - .5 * worn
         t = 1.75 - 1.75 * look.rust
-        a = ease(seat, t, t + .5)
+        bloom = look.grain and .75 * f(15, 30, 180, .7) + .55 * f(16, 150, 512, .3) + .25 * mid
+        if look.grain:
+            seat = seat * (1 - .62 * look.grain) + look.grain * bloom + .2 * look.grain
+        a = ease(seat, t, t + .5 + .8 * look.grain)
         drops = ease(seat + .5 * f(9, 30, 200, .5), t + .55, t + .9)
         fall = _run(drops, 16 * ppmm, 0, False) * (1 - down) + _run(drops, 45 * ppmm, 1, True) * down
         fall = np.clip(fall * (.75 + .25 * (f(10, 20, 220, .6, 9.) * (1 - down) + f(14, 20, 220, .6, .08) * down)), 0, 1)
         c = mix(c, lin((104, 58, 32)) * (1 + .1 * mid)[..., None], .55 * fall * (1 - a))
-        rust = mix(np.broadcast_to(lin((112, 62, 34)), c.shape), lin((56, 34, 25)), ease(seat, t + .35, t + 1.2))
+        rust = mix(np.broadcast_to(lin(look.rusty), c.shape), lin((56, 34, 25)), ease(seat, t + .35, t + 1.2))
         c = mix(c, rust * (1 + .12 * speck + .08 * mid)[..., None].clip(.4, 1.7), .92 * a)
         shine = shine * (1 - .93 * a) * (1 - .6 * fall)
         height = height + a * (.05 + .035 * speck + .03 * mid)
