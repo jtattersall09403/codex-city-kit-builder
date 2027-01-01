@@ -7,18 +7,18 @@
   "RoofHouse-right.jpg"
  ],
  "renders_sha": [
-  "b138ba12287eb0a89aaafafa5a892b601078fc3f310f04a779027e52e00e3afc",
-  "bbadecdd8a291c67125c800861d9afa387263764ba3a6b967dd935a08c4d9cd3",
-  "8e1b249268d6f64de1cca3fa0bd0cb83944368df6e948b01516ca2a3ee7b31ca"
+  "85aa917196d932cb228ea168b017478db2c1be01219a8f605305396a60acd28a",
+  "c5aeb2ffa883e0757225ddf4219f98101038e9f0a41272a1b4c624aeefe69ffd",
+  "8790770b87061e6992647dd4803ec3083a38ad378f145b1531623b791ee02cbe"
  ],
  "whole": {
-  "says": "Study richer in relief and wear: layered ragged thatch, chunky weave, iron stove; ours matches the floor mat and stool but has flat straw cards, a fine flat weave and plain cloth.",
-  "score": 88
+  "says": "Ours is nearly as full, with banded wicker, rope knots, mat and furnishings as rich or richer; it falls short in the thatch, which is flat and smooth beside the ragged deep reed of the study, and in the stove corner with its flat brick, plain logs and thin tools.",
+  "score": 92
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Roof corner: reed thatch in coursed bundles, dark hip rafters and purlins lashed with rope, rope-wrapped corner post, woven wall",
+   "shows": "Roof corner: straw thatch, dark hip rafter and purlins with rope lashings, corner post with rope wrap, woven wall with patterned band",
    "ours": [
     0.4,
     0,
@@ -26,27 +26,27 @@
     3.4
    ],
    "render": 1,
-   "there": "roof corner thatch, lashed rafters, corner post, woven wall with band",
-   "says": "Study richer: thatch in thick hanging courses with loose cords and a chunky weave; our straw is a flat sheet and the wall weave fine and shallow.",
-   "score": 90
+   "there": "the same roof corner, post and wall",
+   "says": "The study is richer in the thatch: bundles of separate reeds with depth, shadow between courses and stray strands and cords across them. Our thatch is a flat streaked sheet. Our lashings are fuller and our wall has the band as well.",
+   "score": 89
   },
   {
    "square": "A2",
-   "shows": "Thatch between lashed poles with stray straws, wall plate, patched stained wicker, window head (the lamp is left out)",
+   "shows": "Thatch panels between lashed poles and rafters, wall plate, woven wall, window head; the lantern is a stand-in",
    "ours": [
     3,
     0,
     6,
-    3.4
+    4.2
    ],
    "render": 1,
-   "there": "thatch between lashed poles, wall plate, woven wall, hung lantern (not counted)",
-   "says": "Study richer: thatch has layered depth and stray straws and the wall a stained patch and window head; ours is flat straw texture on plain weave.",
+   "there": "thatch, lashed poles, window head and shelf",
+   "says": "The study is richer: reed thatch with relief and loose cords and straws on it, and a worn patch on the wicker. Our thatch panels are flat with a painted straw grain; lashings and poles are equal.",
    "score": 86
   },
   {
    "square": "A3",
-   "shows": "Hip of the roof, many rafters and purlins with rope lashings and hanging cord, corner post, chart and pots below",
+   "shows": "Hip of the roof with many lashed rafters and purlins, corner post, chart and pots on a shelf below",
    "ours": [
     4.4,
     0,
@@ -54,13 +54,13 @@
     4.2
    ],
    "render": 1,
-   "there": "hip roof with rafters, purlins, lashings, chart and shelf below",
-   "says": "Study richer in hung cords and bundled thatch; our straw panels are flat and alike and the chart below is a few drawn lines.",
-   "score": 87
+   "there": "the roof hip, corner post, chart and shelf",
+   "says": "The study is richer in the roof surface: each panel is ragged reed with depth, cords and knots strung over it. Ours has as many members and good rope knots but the thatch between them is smooth, flat and plain.",
+   "score": 88
   },
   {
    "square": "A4",
-   "shows": "Ragged thatch with depth, lashed rafters, heavy wall plate and stud, woven wall",
+   "shows": "Deep ragged thatch with loose reeds, lashed rafters, heavy wall plate and stud, woven wall",
    "ours": [
     7.6,
     0,
@@ -68,27 +68,27 @@
     3.4
    ],
    "render": 1,
-   "there": "thatch, lashed rafters, wall plate, woven wall",
-   "says": "Study richer: thatch hangs ragged with deep shadow; ours is a flat crossed-straw picture with a straight panel seam, and the wall weave is flat.",
-   "score": 85
+   "there": "thatch, lashed rafter, wall plate and wall",
+   "says": "The study is much richer: thick shaggy thatch with single broken reeds standing out. Ours is flat sheets of streaks with hard straight patch edges; timbers, knots and wall are as good, and the hanging herbs add a little.",
+   "score": 83
   },
   {
    "square": "B1",
-   "shows": "Wall corner: deep wicker weave with red patterned bands, leaning post, open chest with folded cloth",
+   "shows": "Wall corner: woven wicker with red patterned bands, leaning post, open chest with folded cloth",
    "ours": [
-    0.8,
+    1,
     0.5,
-    3.6,
+    3.8,
     8
    ],
    "render": 2,
-   "there": "wall corner with banded weave, post, shell string, egg basket edge",
-   "says": "Study richer in raised wicker relief and a dark heavy post; our weave is a fine flat mesh and the shells are faceted white polyhedra.",
-   "score": 87
+   "there": "the wall corner, post, shells and basket",
+   "says": "Equal: our weave, bands and post are as crisp and as varied, with a shell string and a lined basket added; the chest is a stand-in.",
+   "score": 96
   },
   {
    "square": "B2",
-   "shows": "Window with slat blind and three potted plants; plank bed with a striped, draped woven blanket",
+   "shows": "Window with slat blind and three potted plants, bed with striped draped blanket, banded wicker wall",
    "ours": [
     3.8,
     1.5,
@@ -96,13 +96,13 @@
     8.5
    ],
    "render": 2,
-   "there": "window with blind, jug on sill, shelf, bed with striped blanket and pillows",
-   "says": "Study richer: blanket with soft folds and broad stripes, three leafy pots; our blanket is a stiff sheet over a flat orange slab and the sill holds one jug.",
-   "score": 86
+   "there": "the window with plants and the bed",
+   "says": "Equal: our window joinery, corded blind, plants, draped blanket with hem and patterned headboard are as full; the study only has softer folds in the cloth.",
+   "score": 97
   },
   {
    "square": "B3",
-   "shows": "Shelf of pots, plank headboard and pillow, chart, peg rail with rope coils and sinkers, laid table",
+   "shows": "Shelf of pots, plank headboard and pillow, chart with torn curled edges, peg rail with rope coils and sinkers, laid table",
    "ours": [
     1.5,
     0.8,
@@ -110,13 +110,13 @@
     7.8
    ],
    "render": 3,
-   "there": "shelf jars, chart, peg rail with coils, bed, laid table",
-   "says": "Study richer: aged detailed chart, long rope coils with sinkers, tools on the table; our chart is sparse line art, the coils small flat rings.",
-   "score": 88
+   "there": "bed head, shelf, chart, rope rail and table",
+   "says": "The study is a little richer: the chart has a thick curled leather edge and drawn detail, the peg rail carries fat rope coils with weights. Our chart is a flat sheet and the ropes are thin dark strands that read weakly.",
+   "score": 91
   },
   {
    "square": "B4",
-   "shows": "Window with blind, model boat, table with mugs, plates and tools, brick stove and riveted pipe",
+   "shows": "Window with blind, model boat, table with mugs, plates and tools, brick stove top and riveted pipe",
    "ours": [
     4.5,
     1.2,
@@ -124,13 +124,13 @@
     7
    ],
    "render": 3,
-   "there": "window with blind, plant and model boat, table, stove top with kettle and pipe",
-   "says": "Study richer in table tools and rusted banded pipe; our table has few things and the boat is a simple dark hull.",
-   "score": 89
+   "there": "window, model boat, table, stove and pipe",
+   "says": "The study is richer in the model boat (painted hull, gunwale, mast) and in the small tools on the table. Our boat is a small plain brown shape and the brick behind the stove is flat; blind, shelf and pipe are as good.",
+   "score": 90
   },
   {
    "square": "C1",
-   "shows": "Reed egg basket lined with moss and strung with shells, clay bowl with hatchling egg, chest of cloth, a chair back",
+   "shows": "Reed egg basket with moss and shell string, clay bowl with hatchling egg, chest of cloth, chair back",
    "ours": [
     0,
     6,
@@ -138,13 +138,13 @@
     10
    ],
    "render": 2,
-   "there": "chair, egg basket on floor, bowl, window ledge",
-   "says": "Study richer: basket heaped with fibrous moss and clear strung shells; our moss is a flat smooth disc and the shells a pale sausage row.",
-   "score": 87
+   "there": "basket, bowl, bench, sill and floor",
+   "says": "Equal: our coiled basket, moss and hanging shells, sill, floor boards and wicker are as detailed; bowl and egg are stand-ins.",
+   "score": 96
   },
   {
    "square": "C2",
-   "shows": "Bed leg and the blanket hanging in folds, egg bowl, woven patterned floor mat on worn boards",
+   "shows": "Bed leg, hanging blanket in folds, egg bowl, woven patterned floor mat on worn boards",
    "ours": [
     2.8,
     5.2,
@@ -152,13 +152,13 @@
     9.5
    ],
    "render": 1,
-   "there": "bed foot, hanging blanket, bowl, patterned mat, boards",
-   "says": "Study richer in the blanket's hanging folds; our under-sheet is a flat untextured orange band. Mat and boards are equal.",
-   "score": 91
+   "there": "bed, blanket, bowl and mat",
+   "says": "Equal: mat, boards, bed post and the hem of the blanket are as rich as the study.",
+   "score": 97
   },
   {
    "square": "C3",
-   "shows": "Woven diamond floor mat, three-legged stool with cut-log seat, table foot",
+   "shows": "Woven diamond floor mat, three-legged stool, table foot, boards",
    "ours": [
     2.8,
     6,
@@ -166,13 +166,13 @@
     10
    ],
    "render": 3,
-   "there": "patterned floor mat, three-legged stool, table foot, worn boards",
-   "says": "Equal: mat weave, stool and table foot are as well made and as rich as the study's.",
-   "score": 97
+   "there": "mat, stool and table foot",
+   "says": "Equal: the mat has a bound edge and the boards, stool and table foot are as detailed.",
+   "score": 99
   },
   {
    "square": "C4",
-   "shows": "Brick stove with iron doors and hob, kettle, shovel and tongs, split firewood, kindling",
+   "shows": "Brick stove with iron doors and hob, iron kettle, shovel and tongs, split firewood, kindling",
    "ours": [
     6,
     4.5,
@@ -180,10 +180,10 @@
     10
    ],
    "render": 3,
-   "there": "brick stove with open firebox, kettle, pipe, tongs, firewood, mat",
-   "says": "Study much richer: iron doors, hob plate, soot, shovel and kindling; our bricks are flat pale pink, the door a loose plate, tools thin sticks, logs small and alike.",
-   "score": 82
+   "there": "stove, kettle, tools, logs and kindling",
+   "says": "The study is clearly richer: rough chipped bricks in thick mortar, split logs with pale faces, a shovel and tongs that read in the round, loose bent kindling. Ours has flat smooth brick slabs, dull blocky logs, thin flat tools and a kindling pile that looks like a little square lattice; only the iron doors match.",
+   "score": 79
   }
  ],
- "whole_sha": "d3b0c98d906ee763610e0093f91ca2d45bf21a0a22b85116ff58a1e0b080f954"
+ "whole_sha": "b64b61f19dda32bbe0fefc805ba88964ecb8694c895e11027bc6d4b259df91b3"
 }

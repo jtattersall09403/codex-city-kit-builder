@@ -39,7 +39,7 @@
   "by": "glass.window"
  },
  "SrSkull": {
-  "new": "weathered bone with its sutures, cracks, pits and gum stain where the great skull has them, and creased raw hide",
+  "new": "weathered bone for walls, ribs and joints, and creased raw hide",
   "tried": "beast.beast's bone row over beasts.skin: a row 0.4 m high repeats over an 8 m head and read as soft clay",
   "since": "2026-12-30",
   "only_here": "it is the picture of this one skull, laid out on its own form; the bone and the hide in it are the library's, beast.old_bone and beast.rawhide"
@@ -53,8 +53,14 @@
  "SrWattle": {
   "by": "strand.wattle"
  },
+ "SrNet": {
+  "by": "net.fine"
+ },
  "SrChar": {
-  "by": "strand.char"
+  "by": "weathered.burned"
+ },
+ "SrMud": {
+  "by": "soil.trodden"
  },
  "SrHung": {
   "by": "hung.hung"
@@ -64,6 +70,30 @@
  },
  "SrEmber": {
   "by": "embers.embers"
+ },
+ "SrChart": {
+  "new": "a pilot's chart on old skin: coasts with bays within bays, hachures, soundings, courses from two roses, stains, folds and a torn edge",
+  "tried": "strips of ink as triangles over beast.beast's scraped hide: from a pace away a few drawn lines",
+  "since": "2027-01-01",
+  "only_here": "it is one drawing, hung once: sheets/chart.py paints others from another seed; the band of broad wicker under it is house.wicker's and may be used anywhere"
+ },
+ "strips": {
+  "kits/argonian-stilt-reed/burnt.py": {
+   "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
+  },
+  "kits/argonian-stilt-reed/handworn.py": {
+   "hearth with embers": "a tray of broken charcoal 0.7 m by 0.5 in a clay rim: no logs, no ring; hearth.fire draws a round bed of logs",
+   "hide in bands": "an apron cut to a pattern, with a bib and straps: beasts.hide draws a whole skin with its legs"
+  },
+  "kits/argonian-stilt-reed/bone.py": {
+   "boards": "no boards: the grey, split top of a round of a log and the side of it, where the plank's grain and cracks are the nearest the sheet has"
+  },
+  "kits/argonian-stilt-reed/hang.py": {
+   "boards": "no boards: the furrowed bark of a hollow stump that a drum is made of, taken from the plank's grain"
+  },
+  "kits/argonian-stilt-reed/weave.py": {
+   "hearth with embers": "hearth.fire lays it: the strip is only asked for, to tell its dead coals from its live ones and darken them"
+  }
  },
  "SrCarved": {
   "new": "a marble bust, a robed figure and a carved counter front, each with its own fine cut, shade and weed baked from its solid",
@@ -82,9 +112,6 @@
   "tried": "house.battens and the house's split-cane wall: read as flat slats in a big room; weave.weave is fine cloth, its strands too narrow",
   "since": "2027-01-01",
   "only_here": "the plaited lining of this coast's better rooms, laid by finery.twill; other walls keep the kit's battens and wattle"
- },
- "SrNet": {
-  "by": "net.fine"
  },
  "SrFloat": {
   "new": "a blown glass float laid out once round and up, its light gathered in its foot",
@@ -119,9 +146,64 @@
   "since": "2027-01-01",
   "only_here": "picture frames (finery.gilt); a stock for any moulding"
  },
- "strips": {
-  "kits/argonian-stilt-reed/burnt.py": {
-   "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
-  }
+ "SrMire": {
+  "by": "soil.trodden"
+ },
+ "SrSilt": {
+  "by": "soil.dug"
+ },
+ "SrCoal": {
+  "by": "strand.char"
+ },
+ "SrSear": {
+  "by": "weathered.burned"
+ },
+ "SrBlind": {
+  "by": "weathered.blind"
+ },
+ "SrHearth": {
+  "by": "masonry.stone"
+ },
+ "SrRust": {
+  "by": "metal.metal"
+ },
+ "SrSeine": {
+  "by": "net.fine"
+ },
+ "SrFlake": {
+  "by": "weathered.flaked"
+ },
+ "SrCoals": {
+  "by": "embers.embers"
+ },
+ "SrQuay": {
+  "by": "masonry.stone"
+ },
+ "SrRiver": {
+  "by": "wild.river_stone"
+ },
+ "SrPelt": {
+  "new": "worked skins: a spotted fur, tanned leather, and leather gone dark with use, for bags, rugs, mends and rolled hides",
+  "tried": "beast.beast's scraped row: one even orange with a printed vein, and every bag and rug read as plastic; soft.soft has one grey fur and no leather",
+  "since": "2027-01-01",
+  "then": "beast.pelt"
+ },
+ "SrHeadA": {
+  "new": "weathered bone with its sutures, cracks, pits, moss and gum stain where the great skull has them, 2 mm to a pixel",
+  "tried": "one sheet for the whole head (4 mm to a pixel): soft beside the study",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of this one skull, laid out on its own form; the bone in it is the library's, beast.old_bone"
+ },
+ "SrHeadB": {
+  "new": "weathered bone with its sutures, cracks, pits, moss and gum stain where the great skull has them, 2 mm to a pixel",
+  "tried": "one sheet for the whole head (4 mm to a pixel): soft beside the study",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of this one skull, laid out on its own form; the bone in it is the library's, beast.old_bone"
+ },
+ "SrSlough": {
+  "by": "soil.trodden"
+ },
+ "SrAshes": {
+  "by": "embers.embers"
  }
 }

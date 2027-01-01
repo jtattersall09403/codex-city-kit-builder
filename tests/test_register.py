@@ -8,7 +8,7 @@ R = importlib.util.module_from_spec(_at)
 sys.modules['kits_register'] = R
 _at.loader.exec_module(R)
 
-ROW = dict(kind='city', state='in work', look='x', by='x', updated='2026-12-23', own=['its tower'])
+ROW = dict(kind='city', state='in work', look='x', by='x', updated='2026-12-23', own=['its tower'], lends=['its walls, for towns like it'])
 A = ROW | dict(id='a', name='A', folders=['cities/a'])
 B = ROW | dict(id='b', name='B', folders=['cities/b'], family=['fam'])
 FAM = ROW | dict(id='fam', name='Fam', kind='family', folders=['kits/fam'], parts=['kits/fam/shared'])
@@ -38,7 +38,10 @@ def test_a_copy_of_shared_code_fails_and_using_it_does_not():
 
 def test_another_kits_own_piece_fails_and_a_family_part_does_not():
     base = {'cities/a/crane.py': 'def crane():\n    pass\n', 'kits/fam/shared.py': '', 'kits/fam/keep.py': ''}
-    assert faults(base | {'cities/b/quay.py': 'import crane\n'})[0] == ('e', "b: cities/b/quay.py uses cities/a/crane.py, which is a's own")
+    kind, said = faults(base | {'cities/b/quay.py': 'import crane\n'})[0]
+    assert kind == 'e' and said.startswith("b: cities/b/quay.py uses cities/a/crane.py, which is a's own")
+    lent = A | dict(parts=['cities/a/crane.py'])                  # a city lends a part to a place outside its family
+    assert not faults(base | {'cities/b/quay.py': 'import crane\n'}, (lent, B, FAM))
     assert not faults(base | {'cities/b/quay.py': 'import shared\n'})
     assert faults(base | {'cities/b/quay.py': 'import keep\n'})[0][0] == 'e'
     assert not faults(base | {'cities/b/quay.py': 'import crane\n', 'cities/b/crane.py': ''})       # its own file of that name
@@ -48,6 +51,11 @@ def test_a_hist_tree_and_an_empty_row_fail():
     assert faults({'cities/a/hist_tree.py': ''})[0][0] == 'f'
     assert any('cost' in s for _, s in R.faults([A | dict(state='exported')], []))
     assert any('own' in s for _, s in R.faults([{k: v for k, v in A.items() if k != 'own'}], []))
+
+
+def test_a_city_says_what_it_lends_to_other_places():
+    assert R.faults([A], []) == []
+    assert [g for g, _ in R.faults([A | dict(lends=[])], [])] == ['d']
 
 
 def test_uptake_and_page_say_what_is_used_and_what_is_not():

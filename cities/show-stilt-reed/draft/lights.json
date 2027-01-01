@@ -1,24 +1,6 @@
 [
  {
   "kind": "glow",
-  "id": "spike/cheek",
-  "at": [
-   155302.0,
-   139146.0,
-   98.0
-  ],
-  "colour": [
-   1.0,
-   0.46,
-   0.18
-  ],
-  "radius": 420,
-  "strength": 0.6,
-  "shadow": false,
-  "fixture": "firelight through the hide in the skull's cheek"
- },
- {
-  "kind": "glow",
   "id": "steps/drownlamp",
   "at": [
    140273.0,
@@ -39,16 +21,16 @@
   "kind": "glow",
   "id": "harbour/lampstone2",
   "at": [
-   152852.0,
-   153909.0,
+   153083.0,
+   153723.5,
    -147.0
   ],
   "colour": [
-   0.5,
+   0.72,
    0.95,
-   0.85
+   0.72
   ],
-  "radius": 168,
+  "radius": 77,
   "strength": 1.1,
   "shadow": false,
   "fixture": "the lamp stone"
@@ -57,16 +39,16 @@
   "kind": "glow",
   "id": "harbour/lampstone4",
   "at": [
-   153524.0,
-   153909.0,
+   153755.0,
+   153723.5,
    -147.0
   ],
   "colour": [
-   0.5,
+   0.72,
    0.95,
-   0.85
+   0.72
   ],
-  "radius": 168,
+  "radius": 77,
   "strength": 1.1,
   "shadow": false,
   "fixture": "the lamp stone"

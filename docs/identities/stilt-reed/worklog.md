@@ -24,3 +24,13 @@ Decisions, each with its reason.
 - **`craft.cross` left the shared code**, because main had `craft.wrap` for the same work by then. The kit keeps its own `house.cross` over it.
 - **The last build is not read.** The lead asked for no new reading after 20:32 UTC, so the cures of the last round have no score. The handover says which.
 - **Earlier counts of the heaviest 25 squares were too low** where `place.py --quick` had kept old models. Delete `draft/maps/written.json` before a count that is to be believed.
+
+## 1 January 2027
+
+- **The shared surfaces are on every model**: hewn timber (`hewn=.8` and `.9`), the combed thatch (`coat=True`), live coals (`SrEmber`, `weave.embers` over `hearth.fire`), dyed wool (`SrYarn`: blankets and curtains through `drape`), roots through `grown`. Two sheets more, one painter of our own (coals) gone.
+- **The thatch over a room is the plain one** (`of(REED, coat=False)`): from inside only its lining is seen, and the combed coat cost 2,400 triangles for nothing.
+- **The stilt hall's inside counts as a hall**, not a room: it covers 69 square metres.
+- **The bank of burning peat is no hearth**: it wears the coal strip drawn large, and says so in `materials.json`.
+- **`place.py` builds sites and shade side by side** and asks the cost of every model before the long part: 75 seconds where it took four minutes. `round.sh` is one whole round.
+- **Read again, all seventeen**: the clay cellar is equal (96 / 96.4); then weir house 93, stilt hall 92, post house 91; the lowest are the hull house 72 and the rose house 76. Two fell only because a stricter reader saw them, four to six points.
+- **Four lanes from about 13:00 UTC** (bone, house, stone, ship), each in a worktree with its own files and branch.
