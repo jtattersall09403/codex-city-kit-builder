@@ -283,7 +283,7 @@ def withies(N=2048, metres=1.6, seed=7, pitch=.032, stakes=12, tones=((124, 96, 
 OSIERS = 16
 
 
-def osiers(N=2048, metres=1.6, seed=11, tones=((126, 98, 66), (98, 75, 50), (146, 120, 86), (110, 92, 70), (84, 60, 42)), rods=(4, 6), green=.2):
+def osiers(N=2048, metres=1.6, seed=11, tones=((126, 106, 82), (100, 84, 65), (148, 129, 103), (112, 100, 84), (88, 70, 54)), rods=(4, 6), green=.2):
     """Loose bunches of thin withies cut out of the gaps between them: sixteen bands, each a tenth of a metre high, for a wall seen from a step away (cover.osiers).
 
     Every rod is round, runs its own way, thickens to its butt and ends; they lie against each other, cross and part, and what is between them is open, so the stakes and the dark show. Two sided and cut out. Runs along u and closes on itself."""

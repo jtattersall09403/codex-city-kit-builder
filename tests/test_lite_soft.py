@@ -159,3 +159,10 @@ def test_osiers_are_cut_out_of_the_gaps_between_them():
     assert .30 < a.mean() < .80 and c[a > 0].mean() > 0
     for j in range(root.OSIERS):          # a band keeps to itself
         assert not a[j*512//root.OSIERS].any()
+
+
+def test_a_mat_of_rushes_lies_on_its_floor_faces_up_and_is_ragged():
+    from lite import cover, craft
+    S = craft.Stock('Osier', {'osier': (0, 1)}, 1.6, 'wood'); m = mesh.Mesh(); cover.rushes(m, (2, 1, .5), .4, 1.5, 1.1, S, F, seed=2); T = tris(m, 'Osier'); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
+    assert (n[:, 2] > 0).all() and .5 < T[..., 2].min() and T[..., 2].max() < .53 and len(tris(m)) < 1100
+    c, s = np.cos(.4), np.sin(.4); x = (T[..., 0]-2)*c+(T[..., 1]-1)*s; assert .77 < x.max() < .81 and len(np.unique(np.round(x[x > .69], 3))) > 15
