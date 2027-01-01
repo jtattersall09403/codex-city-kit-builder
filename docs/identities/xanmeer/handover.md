@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street fifth draw in progress. Follow with outdoor coverage repairs in temple.py and pit.py, and check the quay flight.
+**In hand** — Street sorting board and quay head in street.py. Fifth draw with reader, check solids from build, then address the two handover pictures.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

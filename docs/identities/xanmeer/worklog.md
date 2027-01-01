@@ -164,3 +164,4 @@
 - Third sweep 89. An extra seam of standalone plants grew through a basket. Removed that strip, rooted the creepers on the bed, stocked the far canopy, and turned to look across the stall from beside the garden.
 - Fourth sweep 94. Tall plants buried the harvest so keep the rim free for it and put a trestle between the seed bed and the rim so a cook can sort roots there.
 - Handover reader accepted four progress pictures and flagged the camp capstones and quarry lip. Keep the measured furniture and fire stand-ins separate from those masonry findings. Latest walk exposed a possible quay flight overhang.
+- The hull at the head of the river flight ran 30 cm behind the last tread. Added a stone landing to span the 40 cm to the quay paving.

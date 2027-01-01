@@ -54,6 +54,7 @@ def outdoors():
     # the quay, its stair into the water, its paving
     for x, n in ((-11, 4), (-7, 4), (-3, 3), (2.4, 4), (6.4, 4), (10.4, .6)): P.put(outside.quay, (x*U, RIVER, Q), 0., L=u(n), h=3.4, seed=int(x) % 3)
     P.put(outside.flight, (1.2*U, RIVER+.2, 0-0.), 0., w=u(2.0), h=Q, cheeks=.40, who='sleeper', down=2.6)
+    P.put(outside.paving,(0,RIVER+.21,Q-.005),0.,w=u(2.4),d=.43,seed=7)
     for i in range(6): P.put(outside.paving, ((-11+i*3.667)*U, RIVER+.6, Q), 0., w=round(3.667*U, 4), d=round(Y1-RIVER-.4, 4), seed=1+i % 4)
     for x, y, a, k in ((-9.6*U, RIVER+5.2, .1, dict(nx=2, ny=1, seed=4)), (-6.0*U+.2, RIVER+5.0, 1.5, dict(nx=2, ny=1, nz=1, seed=5)), (9.4*U, RIVER+5.4, .06, dict(nx=2, ny=2, nz=1, seed=6))): P.put(outside.blocks, (x, y, Q), a, **k)       # cut stone that waits for a boat
     P.put(relics.sledge, (-7.7*U, RIVER+6.6, Q), 1.2)
