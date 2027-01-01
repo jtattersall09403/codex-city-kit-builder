@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, All 1343 near models passed their limits. The new eaves test checks winding, sheet coordinates and silhouette. Measured lane sources total 47.4 MB of which 42.6 MB is pictures. Next complete the write and check view cost before the new draws.
+In hand, The solved material check rejected adjusting tuft coordinates. The shared 31 cm bundle option passed instead with 33914 triangles and identical hulls in the new test. Next write all models and verify view cost.
 
 ## For the lead
 
