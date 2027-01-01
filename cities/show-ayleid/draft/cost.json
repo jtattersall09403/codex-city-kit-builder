@@ -5938,50 +5938,50 @@
   "radius": 138.8
  },
  "ARGAyGeminGritEast0": {
-  "triangles": 4446,
+  "triangles": 4560,
   "sheets": [
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   155.1,
-   539.7,
-   4.7
+   156.2,
+   541.2,
+   4.9
   ],
-  "radius": 113.8
+  "radius": 113.5
  },
  "ARGAyGeminGritEast1": {
-  "triangles": 4446,
+  "triangles": 4560,
   "sheets": [
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   184.2,
-   967.7,
-   2.6
+   188.2,
+   968.3,
+   3.2
   ],
-  "radius": 149.6
+  "radius": 151.3
  },
  "ARGAyGeminGritWest0": {
-  "triangles": 4446,
+  "triangles": 4560,
   "sheets": [
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   -141.9,
-   594.2,
-   8.9
+   -148.3,
+   594.1,
+   12.4
   ],
-  "radius": 160.4
+  "radius": 161.5
  },
  "ARGAyGeminGritWest1": {
-  "triangles": 4446,
+  "triangles": 4560,
   "sheets": [
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   -193.3,
-   943.7,
-   3.0
+   -193.6,
+   944.5,
+   3.4
   ],
   "radius": 169.1
  },
@@ -6087,7 +6087,7 @@
   "radius": 273.4
  },
  "ARGAyGeminLedgeFringe1": {
-  "triangles": 3800,
+  "triangles": 3801,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover"
@@ -6138,21 +6138,8 @@
   ],
   "radius": 280.8
  },
- "ARGAyGeminLedgeFringe6": {
-  "triangles": 3802,
-  "sheets": [
-   "Ayleid\\AyBark",
-   "Ayleid\\AyCover"
-  ],
-  "middle": [
-   -9.5,
-   136.7,
-   14.6
-  ],
-  "radius": 194.3
- },
  "ARGAyGeminLedgeFringe8": {
-  "triangles": 3803,
+  "triangles": 3802,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover"
@@ -6227,30 +6214,30 @@
   "radius": 179.3
  },
  "ARGAyGeminLipStone0": {
-  "triangles": 780,
+  "triangles": 1616,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   -2.5,
-   -0.1,
-   -14.7
+   -3.5,
+   -0.5,
+   -14.0
   ],
-  "radius": 90.3
+  "radius": 88.7
  },
  "ARGAyGeminLipStone1": {
-  "triangles": 756,
+  "triangles": 1616,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   -0.5,
-   0.6,
-   -14.7
+   -1.0,
+   0.2,
+   -14.0
   ],
-  "radius": 90.2
+  "radius": 89.1
  },
  "ARGAyGeminLips0": {
   "triangles": 2650,
@@ -6447,21 +6434,6 @@
   ],
   "radius": 291.1
  },
- "ARGAyGeminLips20": {
-  "triangles": 2546,
-  "sheets": [
-   "Ayleid\\AyCover",
-   "Ayleid\\AyFlood",
-   "Ayleid\\AyLeaf",
-   "Ayleid\\AyOrma"
-  ],
-  "middle": [
-   5.4,
-   172.9,
-   -6.9
-  ],
-  "radius": 226.7
- },
  "ARGAyGeminLips21": {
   "triangles": 2942,
   "sheets": [
@@ -6551,36 +6523,6 @@
    3.9
   ],
   "radius": 300.8
- },
- "ARGAyGeminLips6": {
-  "triangles": 3126,
-  "sheets": [
-   "Ayleid\\AyCover",
-   "Ayleid\\AyFlood",
-   "Ayleid\\AyLeaf",
-   "Ayleid\\AyOrma"
-  ],
-  "middle": [
-   3.7,
-   139.3,
-   2.2
-  ],
-  "radius": 196.5
- },
- "ARGAyGeminLips7": {
-  "triangles": 2806,
-  "sheets": [
-   "Ayleid\\AyCover",
-   "Ayleid\\AyFlood",
-   "Ayleid\\AyLeaf",
-   "Ayleid\\AyOrma"
-  ],
-  "middle": [
-   2.6,
-   101.7,
-   3.7
-  ],
-  "radius": 182.2
  },
  "ARGAyGeminLips8": {
   "triangles": 2902,
@@ -7012,21 +6954,6 @@
   ],
   "radius": 198.8
  },
- "ARGAyGeminScales19": {
-  "triangles": 3054,
-  "sheets": [
-   "Ayleid\\AyCover",
-   "Ayleid\\AyFlood",
-   "Ayleid\\AyLeaf",
-   "Ayleid\\AyOrma"
-  ],
-  "middle": [
-   -10.1,
-   142.9,
-   146.9
-  ],
-  "radius": 226.7
- },
  "ARGAyGeminScales2": {
   "triangles": 3094,
   "sheets": [
@@ -7041,21 +6968,6 @@
    75.0
   ],
   "radius": 276.9
- },
- "ARGAyGeminScales20": {
-  "triangles": 2878,
-  "sheets": [
-   "Ayleid\\AyCover",
-   "Ayleid\\AyFlood",
-   "Ayleid\\AyLeaf",
-   "Ayleid\\AyOrma"
-  ],
-  "middle": [
-   -8.1,
-   121.9,
-   133.3
-  ],
-  "radius": 176.0
  },
  "ARGAyGeminScales21": {
   "triangles": 3126,
@@ -7147,21 +7059,6 @@
   ],
   "radius": 270.7
  },
- "ARGAyGeminScales6": {
-  "triangles": 3038,
-  "sheets": [
-   "Ayleid\\AyCover",
-   "Ayleid\\AyFlood",
-   "Ayleid\\AyLeaf",
-   "Ayleid\\AyOrma"
-  ],
-  "middle": [
-   -12.0,
-   103.4,
-   40.5
-  ],
-  "radius": 191.1
- },
  "ARGAyGeminScales7": {
   "triangles": 2822,
   "sheets": [
@@ -7232,7 +7129,7 @@
   "radius": 204.3
  },
  "ARGAyGeminShoalEast0": {
-  "triangles": 4938,
+  "triangles": 4826,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma",
@@ -7240,13 +7137,13 @@
   ],
   "middle": [
    158.2,
-   541.1,
-   -6.3
+   540.5,
+   -9.1
   ],
-  "radius": 130.7
+  "radius": 131.8
  },
  "ARGAyGeminShoalEast1": {
-  "triangles": 4938,
+  "triangles": 4800,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma",
@@ -7254,13 +7151,13 @@
   ],
   "middle": [
    193.3,
-   964.2,
-   -7.9
+   968.0,
+   -9.5
   ],
-  "radius": 174.7
+  "radius": 171.1
  },
  "ARGAyGeminShoalWest0": {
-  "triangles": 4938,
+  "triangles": 4792,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma",
@@ -7274,18 +7171,18 @@
   "radius": 182.9
  },
  "ARGAyGeminShoalWest1": {
-  "triangles": 4938,
+  "triangles": 4862,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma",
    "Ayleid\\AySilt"
   ],
   "middle": [
-   -193.8,
+   -196.1,
    945.0,
-   -10.8
+   -11.3
   ],
-  "radius": 191.6
+  "radius": 190.6
  },
  "ARGAyGeminSillFloor": {
   "triangles": 36,
@@ -7350,69 +7247,69 @@
   "radius": 117.7
  },
  "ARGAyGeminSiltEast": {
-  "triangles": 3192,
+  "triangles": 3500,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma",
    "Ayleid\\AySilt"
   ],
   "middle": [
-   99.1,
-   773.6,
+   98.9,
+   774.1,
    -8.0
   ],
-  "radius": 346.2
+  "radius": 350.4
  },
  "ARGAyGeminSiltWest": {
-  "triangles": 4560,
+  "triangles": 5000,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma",
    "Ayleid\\AySilt"
   ],
   "middle": [
-   -100.1,
-   763.3,
-   -7.7
+   -99.3,
+   777.1,
+   -7.4
   ],
-  "radius": 336.5
+  "radius": 349.6
  },
  "ARGAyGeminSpur0": {
-  "triangles": 780,
+  "triangles": 1616,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   -2.6,
-   -0.1,
-   -14.7
+   -3.6,
+   -0.5,
+   -14.0
   ],
-  "radius": 91.8
+  "radius": 90.3
  },
  "ARGAyGeminSpur1": {
-  "triangles": 756,
+  "triangles": 1616,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   -0.6,
-   0.6,
-   -14.7
+   -1.1,
+   0.2,
+   -14.0
   ],
-  "radius": 91.7
+  "radius": 90.6
  },
  "ARGAyGeminSpur2": {
-  "triangles": 744,
+  "triangles": 1616,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma"
   ],
   "middle": [
    1.4,
-   0.1,
-   -14.7
+   -0.3,
+   -13.7
   ],
   "radius": 90.9
  },
@@ -7500,20 +7397,6 @@
   ],
   "radius": 258.6
  },
- "ARGAyGeminTails20": {
-  "triangles": 2076,
-  "sheets": [
-   "Ayleid\\AyBark",
-   "Ayleid\\AyCover",
-   "Ayleid\\AyLeaf"
-  ],
-  "middle": [
-   2.8,
-   155.5,
-   -52.7
-  ],
-  "radius": 245.6
- },
  "ARGAyGeminTails21": {
   "triangles": 2030,
   "sheets": [
@@ -7598,20 +7481,6 @@
   ],
   "radius": 288.5
  },
- "ARGAyGeminTails6": {
-  "triangles": 2154,
-  "sheets": [
-   "Ayleid\\AyBark",
-   "Ayleid\\AyCover",
-   "Ayleid\\AyLeaf"
-  ],
-  "middle": [
-   -101.2,
-   138.6,
-   8.1
-  ],
-  "radius": 156.0
- },
  "ARGAyGeminTails8": {
   "triangles": 2116,
   "sheets": [
@@ -7693,69 +7562,133 @@
   "radius": 250.2
  },
  "ARGAyGeminTread0": {
-  "triangles": 780,
+  "triangles": 1616,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   -2.2,
-   -0.1,
-   -14.7
+   -3.1,
+   -0.4,
+   -13.9
   ],
-  "radius": 79.7
+  "radius": 77.5
  },
  "ARGAyGeminTread1": {
-  "triangles": 756,
+  "triangles": 1616,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   -0.2,
-   0.5,
-   -14.7
+   -0.8,
+   0.2,
+   -14.0
   ],
-  "radius": 79.2
+  "radius": 77.9
  },
  "ARGAyGeminTread2": {
-  "triangles": 744,
+  "triangles": 1616,
+  "sheets": [
+   "Ayleid\\AyCover",
+   "Ayleid\\AyOrma"
+  ],
+  "middle": [
+   1.3,
+   -0.3,
+   -13.6
+  ],
+  "radius": 78.0
+ },
+ "ARGAyGeminTread3": {
+  "triangles": 1616,
+  "sheets": [
+   "Ayleid\\AyCover",
+   "Ayleid\\AyOrma"
+  ],
+  "middle": [
+   0.7,
+   -0.2,
+   -13.8
+  ],
+  "radius": 77.9
+ },
+ "ARGAyGeminTread4": {
+  "triangles": 1616,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyOrma"
   ],
   "middle": [
    1.5,
-   0.1,
-   -14.7
+   0.3,
+   -13.8
   ],
-  "radius": 78.6
+  "radius": 76.2
  },
- "ARGAyGeminTread3": {
-  "triangles": 744,
+ "ARGAyGeminWash14": {
+  "triangles": 4612,
   "sheets": [
+   "Ayleid\\AyBark",
    "Ayleid\\AyCover",
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   1.1,
-   0.6,
-   -14.7
+   98.7,
+   -1.9,
+   1.8
   ],
-  "radius": 78.7
+  "radius": 113.9
  },
- "ARGAyGeminTread4": {
-  "triangles": 714,
+ "ARGAyGeminWash17": {
+  "triangles": 4590,
   "sheets": [
+   "Ayleid\\AyBark",
    "Ayleid\\AyCover",
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
    "Ayleid\\AyOrma"
   ],
   "middle": [
-   1.6,
-   -0.9,
-   -14.7
+   72.2,
+   -5.7,
+   8.2
   ],
-  "radius": 76.5
+  "radius": 106.6
+ },
+ "ARGAyGeminWash18": {
+  "triangles": 4614,
+  "sheets": [
+   "Ayleid\\AyBark",
+   "Ayleid\\AyCover",
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
+   "Ayleid\\AyOrma"
+  ],
+  "middle": [
+   157.6,
+   -5.6,
+   0.3
+  ],
+  "radius": 131.5
+ },
+ "ARGAyGeminWash7": {
+  "triangles": 4622,
+  "sheets": [
+   "Ayleid\\AyBark",
+   "Ayleid\\AyCover",
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
+   "Ayleid\\AyOrma"
+  ],
+  "middle": [
+   126.0,
+   -5.1,
+   1.8
+  ],
+  "radius": 142.1
  },
  "ARGAyGore0": {
   "triangles": 2364,
