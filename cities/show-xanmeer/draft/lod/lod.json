@@ -80,9 +80,9 @@
   "triangles": 296
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanFlight356E.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanFlight356E_lod_0.nif",
-  "triangles": 150
+  "model": "Argonia\\Xanmeer\\ARGXanFlight4DE2.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanFlight4DE2_lod_0.nif",
+  "triangles": 852
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanFlight7267.nif",
@@ -90,9 +90,9 @@
   "triangles": 94
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanFlightDE76.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanFlightDE76_lod_0.nif",
-  "triangles": 150
+  "model": "Argonia\\Xanmeer\\ARGXanFlightEF9A.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanFlightEF9A_lod_0.nif",
+  "triangles": 1195
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanFrieze3A8C.nif",
@@ -115,6 +115,11 @@
   "triangles": 229
  },
  {
+  "model": "Argonia\\Xanmeer\\ARGXanHouse4D02.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanHouse4D02_lod_0.nif",
+  "triangles": 456
+ },
+ {
   "model": "Argonia\\Xanmeer\\ARGXanHouse9927.nif",
   "lod": "Argonia\\Xanmeer\\ARGXanHouse9927_lod_0.nif",
   "triangles": 282
@@ -128,11 +133,6 @@
   "model": "Argonia\\Xanmeer\\ARGXanHouseDDCC.nif",
   "lod": "Argonia\\Xanmeer\\ARGXanHouseDDCC_lod_0.nif",
   "triangles": 336
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanHouseF2E2.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanHouseF2E2_lod_0.nif",
-  "triangles": 416
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanKerb4384.nif",
@@ -495,9 +495,29 @@
   "triangles": 56
  },
  {
+  "model": "Argonia\\Xanmeer\\ARGXanTier1A36.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier1A36_lod_0.nif",
+  "triangles": 62
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTier3C5A.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier3C5A_lod_0.nif",
+  "triangles": 62
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTier3CAA.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier3CAA_lod_0.nif",
+  "triangles": 62
+ },
+ {
   "model": "Argonia\\Xanmeer\\ARGXanTier3E96.nif",
   "lod": "Argonia\\Xanmeer\\ARGXanTier3E96_lod_0.nif",
   "triangles": 83
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTier48BF.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier48BF_lod_0.nif",
+  "triangles": 62
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanTier790E.nif",
@@ -505,24 +525,9 @@
   "triangles": 64
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanTier79E8.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier79E8_lod_0.nif",
-  "triangles": 108
- },
- {
   "model": "Argonia\\Xanmeer\\ARGXanTier8938.nif",
   "lod": "Argonia\\Xanmeer\\ARGXanTier8938_lod_0.nif",
   "triangles": 62
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTier8E0E.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier8E0E_lod_0.nif",
-  "triangles": 97
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTier9C91.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier9C91_lod_0.nif",
-  "triangles": 97
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanTierB391.nif",
