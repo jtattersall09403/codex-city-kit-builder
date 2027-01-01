@@ -114,6 +114,25 @@ def planks(m, a, b, z0, high, stock, seed=0, col=.95, ragged=.03, wide=.24):
         craft.member(m, p+Z*(z0-R.uniform(0, ragged)), p+Z*(z0+high+R.uniform(-ragged, ragged)), e-s-R.uniform(.004, .018), .034, stock, R.choice(works.BOARDS), arris=0, up=o, col=np.clip(np.asarray(col)*R.uniform(.72, 1.12), 0, 1.2), seed=R.randrange(999), ends=(False, ragged > .05))
 
 
+def plait(m, a, b, z0, high, col=1., seed=0, big=2.3):
+    """A wall of broad splints, over and under: the sheet's plain weave drawn `big` times its size, in pieces sewn edge to edge, each a tone of its own, both faces."""
+    a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
+    L, R = np.hypot(*(b-a)), chance(("plait", seed, round(z0, 2), round(np.hypot(*(b-a)), 2)))
+    u = (b-a)/L
+    tall = REED.tall("cane")*big*.94
+    n, k = max(1, round(L/1.1)), max(1, math.ceil(high/tall-.15))
+    for i in range(n):
+        f, c = R.random(), np.asarray(col, float)*R.uniform(.84, 1.08)
+        for j in range(k):
+            P = [V(*(a+u*L*s), z0+high*t) for s, t in ((i/n, j/k), ((i+1)/n, j/k), ((i+1)/n, (j+1)/k), (i/n, (j+1)/k))]
+            v0 = .03
+            v1 = v0+.94*min(1., high/k/tall)
+            va, vb = (float(REED.v("cane", v0)), float(REED.v("cane", v1)))[::-1 if j % 2 else 1]
+            q = [(f, va), (f+L/n/REED.metres/big, va), (f+L/n/REED.metres/big, vb), (f, vb)]
+            m.quad(REED.mat, *P, q, c)
+            m.quad(REED.mat, *P[::-1], q[::-1], c*.72)
+
+
 def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, ragged=.0, back_=True, foot=True, crest=True):
     """One plain stretch of wall, a to b with the outside on the right hand."""
     seed = abs(int(seed))
@@ -155,7 +174,10 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
         for z1, z2, r_ in ((0., .86, "cane"), (.86, .98, "mat"), (.98, 1.24, "cane"), (1.24, 1.60, "mat"), (1.60, 1.86, "cane"), (1.86, 1.98, "mat"), (1.98, 9., "cane")):
             lo, hi = max(z0, z1), min(z0+high, z2)
             if hi-lo > .02:
-                cover.mat(m, a, b, lo, hi-lo, REED, col=np.asarray(who.tint)*wash*(1.15 if r_ == "cane" else .95), seed=seed, row=r_)
+                if r_ == "cane":
+                    plait(m, a, b, lo, hi-lo, np.asarray(who.tint)*wash*1.12, seed)
+                else:
+                    cover.mat(m, a, b, lo, hi-lo, REED, col=np.asarray(who.tint)*wash*.95, seed=seed, row=r_)
                 if z2 < 9 and hi == z2:
                     for d in (o*.03, -o*.03):
                         works.pole(m, V(*(a), hi)+d, V(*(b), hi)+d, .013, who.wood, sides=4, col=.8, caps=(False, False), taper=1.)
@@ -412,7 +434,7 @@ def roof(m, h, z, inside=False, seed=0):
     laths = max(2, round(np.hypot(D0-h.over, f0(D0)-f0(h.over))/.66))          # rows of withy between wall and ridge
     lines = [k/laths for k in range(1, laths)]
 
-    soot = np.array([.66, .59, .50])*(.62 if h.stuff == "charred" else 1.)          # what years of smoke leave on straw
+    soot = np.array([.50, .47, .43])*(.62 if h.stuff == "charred" else 1.)          # what years of smoke leave on straw
 
     def lining(m, S, normal):
         if h.stuff == "charred":          # boarded over, and the smoke of the fire on it

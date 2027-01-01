@@ -7,13 +7,13 @@
   "Vault-right.jpg"
  ],
  "renders_sha": [
-  "e663df61e6c269359137b6960f257ca92c762a21807d9096f6bf1296afcc66d4",
-  "044081e89cd54ec2d48a92112812b0f1d67aec971f08085626e14fd2527033fa",
-  "753926a771e4ee509f68b7bca38e51a3ff5f1b8adbaf6cd970b76281a5ab70f0"
+  "fe94af28fe18184a00ae649e63996319317efbedb437d03973c3f1f97e388be1",
+  "788a4b70a88f068b86ba6ea6616c0d9d89aa24a2d53c2331218b435cebaa36bd",
+  "d554e74aa6a2fd4f011a3b3f939aff6fbdef88221cce4b93d53b68b21ecfb81e"
  ],
  "whole": {
-  "says": "Study richer in the lantern, the desk goods, nets and floor grime; brick, stone and crates near equal",
-  "score": 90
+  "says": "Vault brick and arch match the study. Ours is poorer in the wet-worn grit of the floor, the flat inner rib and pilaster, pale blurry timber, stiff wire nets, a bare desk without scales, and stray marks: the pale disc and shadow stripe.",
+  "score": 88
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.0
    ],
    "render": 1,
-   "there": "stone outer arch, brick vault",
-   "says": "Near equal; ours arch stone is a little less pitted and a hard dark band runs across the brick",
-   "score": 97
+   "there": "pitted stone outer arch and brick barrel vault, a hard shadow stripe across it",
+   "says": "Near equal. Study has deeper mortar, pitted brick edges and a beam end; ours reads flatter.",
+   "score": 93
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4.4
    ],
    "render": 1,
-   "there": "beam with straps, hanging lantern on a rope, pulley, brick vault",
-   "says": "Study richer: barred iron lantern with flame and heavy chain; ours lantern is flat orange stripes on a rope",
-   "score": 80
+   "there": "roped striped shade lantern, pale beam with iron straps, brick vault, pulley chains (lantern not counted per the notes)",
+   "says": "Study richer: dark squared beam with forged strap and hook work. Ours' beam is pale with stretched blurry grain and thin flat strip straps.",
+   "score": 86
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4.2
    ],
    "render": 1,
-   "there": "brick vault, stone rib, iron rod, far lantern",
-   "says": "Near equal; ours rib is thinner and flatter in edge wear",
-   "score": 96
+   "there": "brick vault with moss, inner stone rib, iron rod rail, strapped beam, far lantern",
+   "says": "Vault as rich as study's. Inner rib is a thin flat pale strip without jointed depth; the beam's grain is stretched.",
+   "score": 92
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.0
    ],
    "render": 1,
-   "there": "brick vault meeting the dressed outer arch",
-   "says": "Near equal; study has deeper mortar and a pitted patch",
-   "score": 97
+   "there": "brick vault meeting pitted stone outer arch",
+   "says": "Equal in form and material; mortar a little shallower.",
+   "score": 95
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "brick wall, stone jamb, crate and basket",
-   "says": "Near equal; ours moss is flat paint",
-   "score": 97
+   "there": "stone jamb, mossed brick wall, woven crate and stick basket",
+   "says": "Wall matches. Ours' jamb has a flat black slash for a crack and a torn white patch stuck on the brick.",
+   "score": 91
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.6
    ],
    "render": 2,
-   "there": "clay pots, pilaster, water hatch with ladder, hooks on chains",
-   "says": "Near equal; ours pilaster is a flat straight slab without the curved springing",
-   "score": 93
+   "there": "pulley chains and hooks, flat pilaster strip, jars on shelf, hatch with ladder and frame",
+   "says": "Hooks, jars and ladder are good. Study's pilaster is a worn stone rib that springs into the arch; ours is a thin flat post ending blind.",
+   "score": 88
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     9.2
    ],
    "render": 3,
-   "there": "barrel, kegs, stool, table with two lamps and small jars, coiled ropes",
-   "says": "Study richer: brass scales, ledger, stamps and a lit oil lamp; ours table carries two plain paper lamps and no scales or ledger",
-   "score": 78
+   "there": "barrel, kegs, stool, slat-topped desk with two books and a lantern, hung cords, brick and rib",
+   "says": "Study richer: brass scales, ledger, oil lamp and stamps on a worn plank table. Ours has no scales or stamps, a flat striped desk top and faint streaked wood on barrel and legs.",
+   "score": 82
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     9.4
    ],
    "render": 3,
-   "there": "tally board, rope coils, brick wall",
-   "says": "Near equal; study has raised lime patches and broken brick, ours wall is uniform",
+   "there": "tally board, hung rope coils, rope coil on bench, brick wall, stone jamb",
+   "says": "Board and rope are as good. Study's wall has raised lime patches and spalled brick; ours is evenly laid with none.",
    "score": 92
   },
   {
@@ -138,9 +138,9 @@
     10
    ],
    "render": 2,
-   "there": "roped crates, baskets of sticks, wall foot",
-   "says": "Near equal; ours crates are all one yellow weave, no sacking bale",
-   "score": 93
+   "there": "stone jamb foot with black slash, brick wall, torn pale patch; crates and basket are stand-ins",
+   "says": "Study's wall foot is sound pitted stone and dirty brick; ours' jamb is a flat slab with a painted-looking gash.",
+   "score": 88
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, crates, pots, hatch",
-   "says": "Study richer: worn split planks with grit and litter; ours planks are even, with a hard pale disc on them",
-   "score": 88
+   "there": "plank floor, jars, crates, hatch edge, a round pale spot on the boards",
+   "says": "Study richer: split uneven boards with nails and grit. Ours' boards repeat one streaked grain with no grit, and a hard-edged pale disc sits on them.",
+   "score": 86
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, net heap, bench with coil and netted shellfish",
-   "says": "Study richer: soft fine-knotted net draping in folds, dark shells, grit; ours net is a stiff wire cage and shellfish are smooth pebbles",
-   "score": 80
+   "there": "plank floor, stiff wire net on floor and bench, rope coil, smooth shells",
+   "says": "Study richer: soft heaped twine net draping over the bench, grit on boards. Ours' nets are rigid wire cages and the floor clean.",
+   "score": 78
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "bench with netted shellfish, brick wall, stone jamb",
-   "says": "Study richer: damp green wall foot and fine net; ours coarse grid, foot barely mossed",
-   "score": 88
+   "there": "bench end with wire net and smooth lumps, rope coil, brick wall, stone jamb",
+   "says": "Study richer: draped fine net, damp green staining up the wall foot. Ours has a stiff wire grid, pebble-like lumps and a dry uniform wall foot.",
+   "score": 80
   }
  ],
- "whole_sha": "9d14823248dab5964bb7e850a968b3fd2af4af29956c63e187aa31c7a3e9e79b"
+ "whole_sha": "485885a69c560de3d6d244d2e4c06e96aa7fca6f8a1654a6d2a8f63a091b0ecc"
 }

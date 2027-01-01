@@ -7,13 +7,13 @@
   "SkullRoom-right.jpg"
  ],
  "renders_sha": [
-  "8d40018407d2d40d8a5b61e8854f5b3ec4e043b401325f336a400cabb0c87a9f",
-  "49bf923eefb8513d96f131497bc02ac16060a766c27098b03449ac4034489a7d",
-  "4e00262016de56b246ecfdcbcc7b53a724e33e79ae199b903a93bf12c8ff6655"
+  "93317bb5d0e4ad5e2069ca7189f0cb9645debd4ac41ab760fe4288075c4f5e27",
+  "8a1ececbbd0a38bd9b0e91e0a33339fc3cd2460ce23cad85611b8d239b3782dc",
+  "baf3914cade60facc3d692c0c099f3b6cb4a94a9d7c40f8d4a57fca5ae3a06ca"
  ],
  "whole": {
-  "says": "ours short: flat faceted spine and smooth ceiling, smooth blanket and bed posts, plain end wall and hearth, thin trophy rack, hides noisy without folds",
-  "score": 75
+  "says": "Close; study richer in hide folds and mottling, rock and bone relief, fire embers, table clutter; ours hide flat saturated orange and bone faceted.",
+  "score": 85
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.3
    ],
    "render": 1,
-   "there": "two hide edges laced with rope over a dark gap",
-   "says": "study richer: hide gathered into folds at the tie, translucent veins, tight thong stitches; ours flat noisy sheets, fat rope on a flat dark strip",
-   "score": 70
+   "there": "two hide panels with zigzag cord seams",
+   "says": "Study richer: ours hide has no gathered folds or tension where it is tied, one even orange, cord floats over a dark gap.",
+   "score": 82
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.5
    ],
    "render": 1,
-   "there": "ceiling shell and hide corner",
-   "says": "study much richer: sculpted bone ridges and sockets; ours smooth plaster with drawn crack lines",
-   "score": 60
+   "there": "bone ceiling, hide edges, cord lacing, rack head",
+   "says": "Study richer: ours ceiling is flat faceted planes with drawn crack lines; no knuckled relief or bone peg; lacing is wide zigzag.",
+   "score": 80
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.3
    ],
    "render": 1,
-   "there": "spine with rope",
-   "says": "study much richer: rounded vertebrae with processes and ribs running into the ceiling; ours flat faceted saucers with fur-like texture, no ribs",
-   "score": 55
+   "there": "vertebrae spine with rope, ribs into ceiling, rack top",
+   "says": "Near equal; ours ribs are flat creased sheets with less depth and grime than study's.",
+   "score": 90
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.5
    ],
    "render": 1,
-   "there": "hide with lacing",
-   "says": "study richer: overlapping patches and close cross stitches; ours one blistered sheet, orange-peel surface",
-   "score": 75
+   "there": "stitched hide panel with lacing",
+   "says": "Study richer: ours seams are regular zigzags, hide lacks mottling and worn edges, dark gap behind patches.",
+   "score": 83
   },
   {
    "square": "B1",
@@ -82,8 +82,8 @@
     7.2
    ],
    "render": 1,
-   "there": "hide edge, lacing, log",
-   "says": "near: log and lacing good; study has creases in the hide (blood not counted)",
+   "there": "laced hide edge over log",
+   "says": "Near equal; ours logs show repeated facet joints and a flatter hide; lacing is as rich. Blood not counted.",
    "score": 90
   },
   {
@@ -91,14 +91,14 @@
    "shows": "bed head with bolster, lashed posts, rough wall, fire basin with embers, hanging trophies",
    "ours": [
     3,
-    0.8,
+    1,
     8,
-    8.2
+    9.5
    ],
    "render": 2,
-   "there": "bed head, fire basin, bone rack",
-   "says": "study richer: pitted rock wall, glowing embers, grained bolster with lashings; ours smooth end wall and shell-like clay basin with ball stones, plain block bolster",
-   "score": 70
+   "there": "bed head with rolled mat, posts, logs, hide walls, fire basin, hung bones",
+   "says": "Study richer: ours rear wall is a flat stretched texture against a relieved rock, fire is a white blob without embers or smoke, blanket smooth.",
+   "score": 84
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8.8
    ],
    "render": 3,
-   "there": "table, chest, stool",
-   "says": "study richer: banded chest, plates and food, full trophy rack; ours plain box chest, tall bark-textured tubes nothing like vessels, bare trophy rack over half its height (stand-ins, loose items, armour not counted)",
-   "score": 70
+   "there": "hung bones, post, chest, table with candle and vessels",
+   "says": "Study richer: ours table has a few plain blocks and fewer hung things, wall less relieved. Stand-ins not counted.",
+   "score": 80
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     8.2
    ],
    "render": 3,
-   "there": "hide, lacing, log",
-   "says": "near: study has stretched ties and finer stitches (handprint not counted)",
-   "score": 85
+   "there": "laced hide and log wall",
+   "says": "Study richer: ours hide is glaring flat orange with repeated vein pattern, log has repeated facet seams.",
+   "score": 87
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 2,
-   "there": "bed foot and blanket",
-   "says": "study much richer: knobbed lashed posts, ragged cloth with weave; ours faceted post caps with no lashing, smooth plastic blanket with black slits",
-   "score": 55
+   "there": "bed foot with lashed posts, hide base, red blanket",
+   "says": "Study richer: ours posts are dark plain pegs without knobbed ends, blanket a smooth plastic red with no weave or stain.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "reed mats, planks",
-   "says": "study richer: woven mats with frayed edges; ours parallel sticks with a few ties",
-   "score": 80
+   "there": "woven mats on planks, blanket edge, basin",
+   "says": "Near equal: ours mats are deep woven with frayed ends, coarser and uniform; blanket smooth.",
+   "score": 93
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     8.8
    ],
    "render": 1,
-   "there": "vertebra stool",
-   "says": "study richer: deep foramen, pitted bone, mat under it; ours smooth smeared lump with a flat disc top",
-   "score": 70
+   "there": "vertebra stool on planks, table trestle",
+   "says": "Study richer: ours stool has drawn crack lines and a soft lumpy form without hollows, and no mats under it.",
+   "score": 83
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "trestle end, logs",
-   "says": "near: ours leg binding is stacked flat plates, not rope",
-   "score": 85
+   "there": "table end, roped trestle, log sill, basket",
+   "says": "Near equal: rope and planks as rich; ours logs show repeated segment joints.",
+   "score": 94
   }
  ],
- "whole_sha": "eab59897638e46ada2d211776795e159099a17d342660a9f0f04deb90e8f1489"
+ "whole_sha": "d5e38dfcef3822abcec3d163df594399423b046d50afa7cb10b658b6b063097f"
 }

@@ -7,13 +7,13 @@
   "BurntRoom-right.jpg"
  ],
  "renders_sha": [
-  "b29677e79752a71edb0a10e3b63e05d03432e2571a4d8119c2790314a9663c54",
-  "53d65688478fb5f528dfbd0753c5a47eedf224a0941c4d15eb42eb7dd383c5ce",
-  "7f11ff9dda85eea74639e8be37e4d8c76f0108c7392d2ce54fafddd4d37ff7a5"
+  "36e6a70729293659f04ba14e888943223e895918113f60f9ac916cc5ca26d952",
+  "5ad8c645b5659d89994a5f83c2bb194b217d8db24de7b42d99cd1c805259a248",
+  "61c3cf32c6dd311bef135cfa034990e486f4d5b031cb4d822ac3c7fc6707e8ad"
  ],
  "whole": {
-  "says": "close in layout and char; short in thatch and rafters, bedding, ember detail, goods on bench and chest, and the floating pots",
-  "score": 78
+  "says": "Study a little richer: finer reed weave, deeper charring, live embers, a real tub and basket. Ours has coarse reed strips, scratched-line char and a flat ember bed; the rug and shutters hold up",
+  "score": 85
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3
    ],
    "render": 1,
-   "there": "charred wall, window head, hung reed mats and two woven pots over ragged thatch",
-   "says": "study richer: solid rafters and boarded soffit; ours reed bundles are ragged flat cards with torn pixel edges, hiding the rafters",
-   "score": 65
+   "there": "Charred rafters and boards behind hung gourds and herb bunches, window head",
+   "says": "Study a little richer: ours gourds are smooth flat-coloured shells and herb bunches one repeated frond; charring behind is as rich",
+   "score": 85
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3
    ],
    "render": 1,
-   "there": "lamp drum, chain, thatch",
-   "says": "study richer: drum has iron-rimmed open rim and torn hide; ours smooth plain shade on a flat faceted base; rafters lost in dark strips",
-   "score": 65
+   "there": "Big lamp drum, chain, charred rafters, posts, reed panel",
+   "says": "Study a little richer: ours reed panels barely show and roof members are plainer (lamp not counted)",
+   "score": 88
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.3
    ],
    "render": 1,
-   "there": "chains, charred posts, thatch, window head",
-   "says": "study richer: heavy round beam and boarded soffit; ours thin see-through thatch strips, chains hang from no beam; a plank end stands proud above the window",
-   "score": 72
+   "there": "Charred beams, chain from beam, reed wall, shutter head",
+   "says": "Study richer: ours charring reads as scratched lines on flat faces, chain links are thin bright polygons, reed coarse",
+   "score": 85
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.3
    ],
    "render": 1,
-   "there": "rafters, rope lashing, woven panels, chain",
-   "says": "study richer: boarded soffit vs thin strip thatch with black gaps; wall panels a fine flat grid",
-   "score": 78
+   "there": "Rafters, lashed post, reed wall, chain",
+   "says": "Study richer: ours reed is coarse wide strips with gaps drawn flat, charring is incised lines",
+   "score": 85
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     8
    ],
    "render": 2,
-   "there": "slatted shutter, bench with stand-in goods",
-   "says": "study richer: bench crowded with stump, hammer and many small tools; ours few things, the stump a plain faceted drum",
-   "score": 75
+   "there": "Slatted shutter with ropes, bench with block and sacks",
+   "says": "Near; ours bench and wall below carry less relief (tools not counted)",
+   "score": 92
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.8
    ],
    "render": 2,
-   "there": "bed, shelf with cups and bottle, token rail",
-   "says": "study richer: woollen blanket with folds; ours a flat tan slab like wood and a blocky red sheet of hard squares; apron gone",
-   "score": 65
+   "there": "Bed frame, bedding, shelf with cups and bottle, cord rail, charred plank wall",
+   "says": "Study a little richer: ours has no hung leather apron and the wall there is near uniform dark planks (pallet and lamp not counted)",
+   "score": 88
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8.8
    ],
    "render": 3,
-   "there": "chest, two pots, stick bundle, crane post, fire",
-   "says": "study richer: tied brushwood totem and small tools on the chest; ours bare chest, pots float above it on thin wires",
-   "score": 68
+   "there": "Chest with pot and mug, tied rod bundle, shutter, crane posts, basin",
+   "says": "Study richer: ours tied bundle is a few smooth straight rods against a ragged twiggy one",
+   "score": 88
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     7.3
    ],
    "render": 1,
-   "there": "crane post, charred planks, woven panels",
-   "says": "near; charred posts and crane good; basket missing and planks less deeply split",
+   "there": "Crane bar and forked post, charred planks, reed wall, bowl",
+   "says": "Study richer: ours reed is coarse flat strips, plank char is drawn lines, no woven basket",
    "score": 85
   },
   {
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "bench legs over planks",
-   "says": "equal in form and wear",
-   "score": 95
+   "there": "Bench legs and stretcher over dark boards",
+   "says": "Near equal; ours under-bench boards lose grain",
+   "score": 93
   },
   {
    "square": "C2",
@@ -152,8 +152,8 @@
     10
    ],
    "render": 1,
-   "there": "patterned floor mat over planks",
-   "says": "ours as rich; mat a full woven piece with fringe",
+   "there": "Patterned woven rug on plank floor",
+   "says": "Equal: rug weave and fringe are as rich as the study's boards",
    "score": 100
   },
   {
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "planks, fire basin, stool",
-   "says": "near; embers are a white sheet with faceted black lumps and no red coals",
-   "score": 82
+   "there": "Fire basin with pale bed and stones, stool, boards",
+   "says": "Study richer: ours bed is flat cream blotches with no ember crust, stones are faceted polygons",
+   "score": 78
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "slat table, bowls, tub under it",
-   "says": "study richer: tub is staves with hoops and water; ours a broken faceted shell with jagged top; table tools absent (not counted)",
+   "there": "Slat table with bowls, tub under it, stool, basin",
+   "says": "Study richer: ours tub is a few dark curved slats with no hoops or water, table top is a flat pinstripe (tools not counted)",
    "score": 75
   }
  ],
- "whole_sha": "efb4bc07e5cea080988cd5562e3e637b0441aaa71177cb20595ab26a0f5bf434"
+ "whole_sha": "a222f60f3341b001eb4dc54881935b7e50329d27e2bc100eb74dd89e04b091f1"
 }

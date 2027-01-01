@@ -7,13 +7,13 @@
   "weir-right.jpg"
  ],
  "renders_sha": [
-  "220c5411ead0638ce9651e28000b2bdda9dd5cf98390364355af43366ab95f4b",
-  "5471d38f315292dae22abdc10b48e1cda4802ddad4e80ebfc9b37135e21fa1f2",
-  "5faf3f60378fcbe41468fa3ba637aac7c3147393c02e3734d64d6ae6c189df8d"
+  "6042283009d8e008a145fc658b26fa3f2fedf6b1aee1fc19b602b7f2f62f756f",
+  "da5c877baa830a72bc633c233131e0e941607dd75dc6e6571746607707d38da8",
+  "2e048d85d8e45dfeb43e994bd59049c9bf4477ac12427482ed01623e578f19d3"
  ],
  "whole": {
-  "says": "close in form; short in wear and growth on piles and walls, weave relief, rope bindings and goods on the decks",
-  "score": 86
+  "says": "huts, tower, walkway and pens are close to the study; the jetty's rope coils read as drums, the drying fish are copies and the water's edge is bare",
+  "score": 93
  },
  "squares": [
   {
@@ -21,18 +21,23 @@
    "shows": "game trees only",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: the game's own trees",
+   "there": "no pair in ours",
+   "says": "not counted: free-standing trees only",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "game trees; a finial tip",
-   "ours": null,
-   "render": 1,
-   "there": "nothing",
-   "says": "not counted: the game's own trees; the finial tip is held in A3",
-   "score": null
+   "shows": "game trees; tip of the hut's turned finial",
+   "ours": [
+    5.9,
+    1.2,
+    8.2,
+    3.0
+   ],
+   "render": 2,
+   "there": "hut's two turned finials and cap thatch",
+   "says": "turned and woven finials as rich",
+   "score": 100
   },
   {
    "square": "A3",
@@ -44,18 +49,23 @@
     4.0
    ],
    "render": 1,
-   "there": "tiered thatch roof and finial",
-   "says": "near equal; fringe edges break into pale speckled dots",
-   "score": 93
+   "there": "tower thatch tiers and finial",
+   "says": "thatch equal; our finial is a small jumble, less crisp than the turned one",
+   "score": 97
   },
   {
    "square": "A4",
-   "shows": "game tree with hanging moss; a finial tip",
-   "ours": null,
-   "render": 1,
-   "there": "nothing",
-   "says": "not counted: the game's own trees; the finial tip is in B4",
-   "score": null
+   "shows": "game tree with hanging moss; tip of the pavilion's finial and thatch",
+   "ours": [
+    7.4,
+    1.8,
+    9.0,
+    3.2
+   ],
+   "render": 3,
+   "there": "pavilion finial and thatch tiers",
+   "says": "finial and thatch as rich",
+   "score": 100
   },
   {
    "square": "B1",
@@ -67,9 +77,9 @@
     9
    ],
    "render": 2,
-   "there": "jetty deck, piles, creel traps, drying racks, stair, crate",
-   "says": "study richer: rope bindings round the posts and reed growth at the deck foot; ours posts mostly bare streaked cylinders, hung traps small and dark",
-   "score": 85
+   "there": "drying rack of fish, creels, rope-bound posts, stair, jetty",
+   "says": "our rope bindings are oversized ribbed drums standing off the posts, and the hung fish are identical silver copies against varied warm gourd traps",
+   "score": 87
   },
   {
    "square": "B2",
@@ -81,9 +91,9 @@
     8.7
    ],
    "render": 2,
-   "there": "hut with tiered thatch, deck goods, pen walls",
-   "says": "study richer: woven pen walls with real relief vs flat horizontal bands; fewer wicker traps on deck (one against four or five)",
-   "score": 83
+   "there": "hut with thatch tiers, barrel, baskets, pot, pen wall under deck",
+   "says": "thatch and goods equal; the wall under the deck is flat dark battens with little weave or relief",
+   "score": 93
   },
   {
    "square": "B3",
@@ -95,9 +105,9 @@
     9
    ],
    "render": 3,
-   "there": "tower cabin, stair, railed deck, braces, pens",
-   "says": "study richer: hung tools and pots on the cabin deck; ours cabin wall bare panels, rail cloth a flat blank sheet, pen weave flatter",
-   "score": 85
+   "there": "tower cabin, stair, railed deck, braces, pens, cloth",
+   "says": "as rich: lashings, carved shields, woven pens",
+   "score": 99
   },
   {
    "square": "B4",
@@ -109,23 +119,23 @@
     8.8
    ],
    "render": 3,
-   "there": "pavilion with net, hammock, rail cloths, pen wall",
-   "says": "near equal; hammock and goods under the roof read thin",
-   "score": 90
+   "there": "pavilion with thatch, net, hammock, hung goods, cloths, pot, pen",
+   "says": "as rich or richer",
+   "score": 100
   },
   {
    "square": "C1",
    "shows": "jetty, mossy barnacled piles with rope ties, two boats, weed",
    "ours": [
     0,
-    6.2,
-    3.2,
-    8.8
+    6.4,
+    6.4,
+    10
    ],
-   "render": 1,
+   "render": 2,
    "there": "jetty, piles, rope ties, two boats",
-   "says": "study richer: piles mossed and barnacled with rope ties; ours nearly clean, boat sits on top of the water with no waterline",
-   "score": 80
+   "says": "timber equal; piles have only a faint green band, no barnacle or moss crust at the waterline",
+   "score": 93
   },
   {
    "square": "C2",
@@ -137,9 +147,9 @@
     8.8
    ],
    "render": 1,
-   "there": "boat, float cluster, pile",
-   "says": "near; boat shows no draught and looks hovering",
-   "score": 88
+   "there": "boat, float gourds, pile",
+   "says": "boat and floats equal; boat and pile meet the water with no dark wet line",
+   "score": 95
   },
   {
    "square": "C3",
@@ -151,9 +161,9 @@
     9.6
    ],
    "render": 3,
-   "there": "pen wall, braced piles",
-   "says": "near; no weed or growth at the pile feet, weave flatter",
-   "score": 88
+   "there": "woven pen wall, braced piles",
+   "says": "weave and bracing equal",
+   "score": 99
   },
   {
    "square": "C4",
@@ -165,10 +175,10 @@
     10
    ],
    "render": 3,
-   "there": "pen wall, floats, pile",
-   "says": "near; pen weave flatter, piles without growth",
-   "score": 90
+   "there": "pen wall, float gourds, sparse water tufts",
+   "says": "pen and floats equal; no floating sticks or debris, only lone grass tufts",
+   "score": 92
   }
  ],
- "whole_sha": "ad3222e294d423b62b76a2cceb1756cd7efe79991c4519497b614f34b981add1"
+ "whole_sha": "6a675a6ebebef5fc39ee64ed913e69420886edea71abf1e3cbe8f49bd2b10060"
 }

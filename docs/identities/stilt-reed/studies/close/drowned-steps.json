@@ -7,23 +7,28 @@
   "steps-right.jpg"
  ],
  "renders_sha": [
-  "89b369288fbcdc991da91989cfd65ddd1a5d3d647b0757569ead4e1568380322",
-  "d2207dff3aadbfe10a0326765620250ffb74bdd5f906b9293833756f8b4c2a3c",
-  "3a054d418b211c192361e4dbd22b54cfcdbb5ecabedab5851328d7c7bc9fb960"
+  "b7721de02ea458c4f27d1076d09e283f3732a261f7913aaf52dad5e6f5aeacf2",
+  "444ce4d521f07581e3db3fc5b19929aafb7acf2a8cbafaf7ed3d1a2af9072ca8",
+  "c626b1d362ffeac77aa63ed8eebcc4929513dc3fdaedbfe1f52aba93c16d5860"
  ],
  "whole": {
-  "says": "Buildings equal; the sunken ruin is short: loose smooth boulders and toothed blocks sit on the water where the study has coursed wall footings below it",
-  "score": 90
+  "says": "buildings, stilts and stall are as rich as the study; the foreground ruins are floating comb-toothed slab rows and smooth lumps where the study has laid foundation walls",
+  "score": 85
  },
  "squares": [
   {
    "square": "A1",
    "shows": "sky, sliver of tower eave",
-   "ours": null,
-   "render": 1,
-   "there": "",
-   "says": "Sky with a sliver of eave only; not counted",
-   "score": null
+   "ours": [
+    4.0,
+    0.5,
+    5.2,
+    2.2
+   ],
+   "render": 2,
+   "there": "tower thatch eave, wall, window awning",
+   "says": "ours richer in thatch, soffit and awning",
+   "score": 100
   },
   {
    "square": "A2",
@@ -35,9 +40,9 @@
     4.2
    ],
    "render": 1,
-   "there": "both towers, finials, shutters",
-   "says": "Equal in form and thatch: neither is richer in any part",
-   "score": 100
+   "there": "tower roof, windows, second cone",
+   "says": "thatch and windows equal; our tower finial is a jumble of small pale parts, less crisp",
+   "score": 97
   },
   {
    "square": "A3",
@@ -50,21 +55,21 @@
    ],
    "render": 1,
    "there": "thatch cone with finial",
-   "says": "Equal in thatch layers and finial: neither is richer in any part",
-   "score": 100
+   "says": "thatch layering equal or richer",
+   "score": 98
   },
   {
    "square": "A4",
    "shows": "sky and far tree tops",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Sky and far tree tops; not counted",
+   "there": "nothing built",
+   "says": "sky and far trees only",
    "score": null
   },
   {
    "square": "B1",
-   "shows": "deck corner with big clay jars, netting, stilts (tree and far bank not counted)",
+   "shows": "edge of stilted deck with clay jars, rail, netting, stilts and mooring post (tree and far bank not counted)",
    "ours": [
     4.0,
     2.8,
@@ -72,8 +77,8 @@
     9.2
    ],
    "render": 2,
-   "there": "deck corner, jars, netting, stilts",
-   "says": "Equal in jars, netting and stilts: neither is richer in any part",
+   "there": "deck corner with jars, lattice, stilts, mooring post",
+   "says": "ours as rich: patterned jars, lattice, lashed stilts",
    "score": 100
   },
   {
@@ -86,9 +91,9 @@
     9.4
    ],
    "render": 2,
-   "there": "tower, deck, braces, lamp, hut, brick ruin",
-   "says": "Near equal; ruin arch reads weakly, one flat smooth plaster patch",
-   "score": 95
+   "there": "tower, deck, braces, lit hut, brick ruin",
+   "says": "structure equal; our ruin carries a flat blank plaster slab and the lit reed wall burns out flat by the lamp",
+   "score": 92
   },
   {
    "square": "B3",
@@ -100,9 +105,9 @@
     9.8
    ],
    "render": 3,
-   "there": "deck, cloths, column, carved post, stair, far wall",
-   "says": "Near equal: study is a little richer in the far pink wall and pots; ours has the same pieces",
-   "score": 95
+   "there": "deck with cloths, stair, column, ruin",
+   "says": "equal dressing; our column capital has a black wavy slit as if loose, and the quoin blocks behind stand as a detached stack",
+   "score": 93
   },
   {
    "square": "B4",
@@ -114,13 +119,13 @@
     8.4
    ],
    "render": 3,
-   "there": "stall, awning, counter, baskets, drying rack",
-   "says": "Near equal: study's stall a little crisper; ours carries as many goods",
-   "score": 98
+   "there": "stall with awning, woven counter, drying fish, baskets",
+   "says": "as full and detailed; the heap beside the basket is a dark shapeless lump",
+   "score": 96
   },
   {
    "square": "C1",
-   "shows": "water, post stump, sunken stones",
+   "shows": "water with sunken stones seen through it, post stumps",
    "ours": [
     0,
     6.0,
@@ -128,9 +133,9 @@
     9.8
    ],
    "render": 1,
-   "there": "boulders, stepped blocks, two statues, post",
-   "says": "Study richer: worn sunken stone; ours smooth low-poly boulders and blocks with comb-like undersides standing clear of the water, crude smooth statues",
-   "score": 68
+   "there": "statues, stacked slabs, boulders in water",
+   "says": "study's stones lie sunk and bedded; ours are smooth repeated lumps and slabs with a comb-toothed dark underside that seem to float",
+   "score": 65
   },
   {
    "square": "C2",
@@ -142,9 +147,9 @@
     9.6
    ],
    "render": 1,
-   "there": "rows of separate blocks, boulders, stump",
-   "says": "Study far richer: jointed wall footings with corners, slabs and rubble; ours loose identical blocks with toothed bottom edges, no footing plan",
-   "score": 60
+   "there": "rows of slabs and boulders, post stump",
+   "says": "study has a fitted foundation wall with worn joints, rubble and weed; ours are disconnected floating rows with comb teeth",
+   "score": 55
   },
   {
    "square": "C3",
@@ -156,13 +161,13 @@
     9.6
    ],
    "render": 1,
-   "there": "column, moored boat, rope",
-   "says": "Near equal; rope is one plain tube, sunken stones absent beneath",
-   "score": 92
+   "there": "column, moored boat with rope, open water",
+   "says": "boat and column equal; no sunken stones or weed beneath, the lower half is bare",
+   "score": 86
   },
   {
    "square": "C4",
-   "shows": "plank steps into water, long boat, rocks",
+   "shows": "plank steps into water, long boat, rocks, dock posts",
    "ours": [
     6.3,
     7.6,
@@ -170,10 +175,10 @@
     9.8
    ],
    "render": 3,
-   "there": "plank steps, boat at edge, stones",
-   "says": "Near equal: study richer only in sunken stones and warm worn plank edges",
-   "score": 97
+   "there": "plank steps, dock posts, end of long boat",
+   "says": "our treads are thin identical slats with no wear or growth at the waterline, the long boat barely shows and there are no rocks",
+   "score": 86
   }
  ],
- "whole_sha": "8783b8a97c54f13e6f17352f229d6e60c80dad35e5508ed45f91389dd81052e1"
+ "whole_sha": "929a7a7576aa4718916fcbc1ac0beb7baa0ecfa2f3c196d27a687545aa0ff902"
 }

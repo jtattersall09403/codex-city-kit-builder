@@ -143,15 +143,15 @@ def steps(s, g):
     s.put("Y_Rubble", rubble, (0, -4.9, 0), 0, "what has fallen from the villa's wall")
     # the footings of the street that stood here: just out of the water at the ebb
     ftone = lambda P: old._weather(P, .16)
-    for i, (line, x, y, a, top) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04, .74), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10, .34), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.2, -.12, .62))):
-        s.put(f"Y_Footing{i}", lambda i=i, line=line, top=top: mason.footing(line, -.42, top, .58, col=ftone, seed=i+2, gone=.18, water=0.), (x, y, 0), a, f"the footing of a drowned house {i}")
+    for i, (line, x, y, a, top) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04, .36), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10, .08), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.2, -.12, .36))):
+        s.put(f"Y_Footing{i}", lambda i=i, line=line, top=top: mason.footing(line, -.48, top, .54, col=ftone, seed=i+2, gone=.14, course=.28, long=(.40, .78)), (x, y, 0), a, f"the footing of a drowned house {i}")
 
     def boulders():
         m = Mesh()
         R = chance("boulders")
         for k in range(9):
             w = R.uniform(.35, .95)
-            mason.rock(m, (R.gauss(0, 1.1), R.gauss(0, .7), -.40), (w, w*R.uniform(.62, .9), .40+w*R.uniform(.12, .36)), R.uniform(0, 3), (R.uniform(-.15, .15), R.uniform(-.15, .15)), ftone, k, 3 if w > .6 else 2, R.uniform(2.6, 4.5), .16)
+            mason.rock(m, (R.gauss(0, 1.0), R.gauss(0, .6), -.52), (w*.8, w*R.uniform(.45, .7), .46+w*R.uniform(.04, .24)), R.uniform(0, 3), (R.uniform(-.28, .28), R.uniform(-.28, .28)), ftone, k, 4, R.uniform(5., 9.), .20)
         return m
     for i, (x, y, a) in enumerate(((-1.2, -19.6, 0), (-8.6, -18.4, 2.), (5.9, -18.6, 1.))):
         s.put("Y_Boulders", boulders, (x, y, 0), a, f"fallen blocks {i}")

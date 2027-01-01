@@ -262,7 +262,7 @@ def weed(m, a, b, z, n=24, long=.35, seed=0, out=(0, -1, 0), col=(.34, .46, .20)
         m.grid(mat.mat, G, np.array([[(.2+i*.05, v[0]), (.2+i*.05, v[1])] for i in range(4)]), c, True, flip=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ o < 0))
 
 
-def footing(line, z0, z1, wide=.55, stock=STONE, col=1., seed=0, gone=.12, course=.30, water=None):
+def footing(line, z0, z1, wide=.55, stock=STONE, col=1., seed=0, gone=.12, course=.30, water=None, long=(.62, .98), edge=5.):
     """The stump of a wall of cut stone along points (x, y), in level courses that break joint: whole up to its second course, then broken down in steps from its corners, a stone here and there
     pushed off its bed. Two stones thick. water: the height the tide stands at; weed hangs from the course that is over it."""
     m = Mesh()
@@ -278,7 +278,7 @@ def footing(line, z0, z1, wide=.55, stock=STONE, col=1., seed=0, gone=.12, cours
         for j in range(n):
             s = lo-(.34 if j % 2 else 0)
             while s < hi-.05:
-                w = R.uniform(.62, .98)
+                w = R.uniform(*long)
                 p, q = max(lo, s), min(hi, s+w)
                 q = hi if hi-q < .22 else q
                 s = q if q == hi else s+w
@@ -288,7 +288,7 @@ def footing(line, z0, z1, wide=.55, stock=STONE, col=1., seed=0, gone=.12, cours
                     continue
                 loose = j > 0 and R.random() < .16
                 x = a+u*(p+q)/2+o*(R.uniform(-.018, .018)+(R.choice((-1, 1))*R.uniform(.05, .13) if loose else 0))
-                rock(m, (*x[:2], z0+j*course-(.004 if j else 0)), (q-p-.008, wide*R.uniform(.95, 1.02), course*1.01), yaw+(R.uniform(-.09, .09) if loose else R.uniform(-.012, .012)), (R.uniform(-.05, .05) if loose else 0, 0), col, seed*100+j*37+int(p*20)+i*1000, 3, 11., .028, stock)
+                rock(m, (*x[:2], z0+j*course-(.004 if j else 0)), (q-p-.008, wide*R.uniform(.95, 1.02), course*1.01), yaw+(R.uniform(-.09, .09) if loose else R.uniform(-.012, .012)), (R.uniform(-.05, .05) if loose else 0, 0), col, seed*100+j*37+int(p*20)+i*1000, 4, 13., .030, stock)
                 if water is not None and z0+j*course < water+.10 < z0+(j+1)*course:          # weed on the stones the tide reaches, none where a stone is gone
                     for side in (-1, 1):
                         e = o*side*wide/2

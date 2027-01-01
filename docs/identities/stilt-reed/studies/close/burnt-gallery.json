@@ -7,13 +7,13 @@
   "gallery-right.jpg"
  ],
  "renders_sha": [
-  "8d0874cb86ee4e422d5b6ca9d75220773b856442ba55f6743154cd990d7c28af",
-  "9cd2cf4f7ac71564aff70c8ac9cc8a9e10cd698b327ac1a8c88fa3b27192e2ac",
-  "452dfba84e03876438461228af43a5a5a956976180dffcbe973992110aac994e"
+  "3470d74bc57d3a4b012f5d2e16f6c412c6a470077cc28e1ebd36b0c31af31f44",
+  "b4761a265a8c97f0536f63e31d2c01b3909c5d4905eeba78c9f32f5092d916fa",
+  "e5a3219abb91e37d691ee31835d90605a385366c78fe6ad3710a5e09c78ec52a"
  ],
  "whole": {
-  "says": "layout and silhouette as rich; short in water-edge growth and litter, boat planking, palisade wear",
-  "score": 87
+  "says": "Study a little richer: bark and grain on posts, pales and deck, lilies and driftwood at the water. Ours timber is smooth and flat in haze and the reeds uniform; tower and thatch hold up",
+  "score": 88
  },
  "squares": [
   {
@@ -21,8 +21,8 @@
    "shows": "sky and tree crowns only",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: sky and the game's own trees",
+   "there": "No such thing",
+   "says": "Not counted: sky and free-standing tree crowns",
    "score": null
   },
   {
@@ -35,8 +35,8 @@
     3.8
    ],
    "render": 1,
-   "there": "silo cap, roofed lookout with lamp, banner",
-   "says": "ours as rich: thatched lookout with posts and rail; smoke not counted",
+   "there": "Thatched watch tower with railed lookout and fire basket, shingled silo cap",
+   "says": "As rich: thatch layers, rails and ladder match the study's roof and tower (smoke not counted)",
    "score": 100
   },
   {
@@ -49,17 +49,17 @@
     4.4
    ],
    "render": 1,
-   "there": "lookout, derrick wheel and fire basket",
-   "says": "study a little richer: lookout has a real fire and the basket hangs on a visible chain; ours a small lamp, chain not seen",
-   "score": 90
+   "there": "Watch tower, ladder, derrick head with spoked wheel and hung fire basket",
+   "says": "Nearly as rich; ours derrick timbers and wheel are flat dark with little grain, and no chain reads",
+   "score": 93
   },
   {
    "square": "A4",
    "shows": "sky, a tree and a sliver of a beam",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: sky and the game's own trees",
+   "there": "No such thing",
+   "says": "Not counted: sky, a free-standing tree and a sliver of beam",
    "score": null
   },
   {
@@ -72,9 +72,9 @@
     9.5
    ],
    "render": 2,
-   "there": "sharpened palisade with chain, cart, silo edge",
-   "says": "near equal; ours pales are flat smooth stakes with little grain or tip wear, lashings plain blocks",
-   "score": 90
+   "there": "Lashed sharpened palisade with a chain, cart bed, silo edge",
+   "says": "Study a little richer: ours pales are thin smooth dark rods with uniform tips and little bark or lashing",
+   "score": 88
   },
   {
    "square": "B2",
@@ -86,9 +86,9 @@
     8.6
    ],
    "render": 2,
-   "there": "plank silo, hooped, tower with screens, hearth, jar, palisade",
-   "says": "study richer: silo cap shingled in relief and carved posts stand out; ours cap a smooth dark cone, posts faint",
-   "score": 90
+   "there": "Plank silo with shingle cap, carved posts, lattice screens, washing, fish, hearth, jar",
+   "says": "Near; ours silo staves and hoops are flat and faint and the carved posts barely read",
+   "score": 92
   },
   {
    "square": "B3",
@@ -96,13 +96,13 @@
    "ours": [
     0,
     0.6,
-    4.6,
+    5.8,
     9
    ],
    "render": 3,
-   "there": "tower wall, derrick legs, fire bowl on post, jar, palisade",
-   "says": "study richer: brick chimney and ladders, barrel; ours no chimney or ladder seen, derrick joints without bolts or lashings, walls flatter",
-   "score": 83
+   "there": "Tower wall, ladder, derrick legs, fire baskets, lamp post, jar, palisade",
+   "says": "Study richer: ours walls are flat and washed out with shallow weave, foreground posts are plain smooth blocks, brickwork barely reads",
+   "score": 85
   },
   {
    "square": "B4",
@@ -114,9 +114,9 @@
     9.5
    ],
    "render": 3,
-   "there": "derrick galleries, plank screens, palisade",
-   "says": "near; galleries thin with little joinery, pales smooth",
-   "score": 88
+   "there": "Derrick side galleries, plank wall, sharpened palisade",
+   "says": "Study richer: ours palisade is flat thin spikes with no facets or bark, galleries and wall have little grain",
+   "score": 87
   },
   {
    "square": "C1",
@@ -128,9 +128,9 @@
     9.6
    ],
    "render": 1,
-   "there": "palisade foot, reeds, sticks",
-   "says": "study richer: lily pads and driftwood; ours reeds are thin straight lines, partly floating with no clump at the foot, no lilies",
-   "score": 72
+   "there": "Palisade foot, reeds, flat sticks at the water",
+   "says": "Study richer: ours has no lily pads or heavy driftwood, sticks are thin flat lines, reeds identical straight rods",
+   "score": 80
   },
   {
    "square": "C2",
@@ -142,9 +142,9 @@
     9.4
    ],
    "render": 1,
-   "there": "jetty post with rope cross, deck, palisade",
-   "says": "study richer: reed clumps at the post; ours reed stubs sparse, post bark flatter",
-   "score": 85
+   "there": "Jetty post with rope lashing, deck, reeds",
+   "says": "Study richer: ours post and deck are smooth dark with no bark or grain, post foot is a plain green sleeve",
+   "score": 83
   },
   {
    "square": "C3",
@@ -156,9 +156,9 @@
     9.6
    ],
    "render": 1,
-   "there": "jetty, rope lashings, rowboat",
-   "says": "study richer: clinker strakes and inside ribs; ours boat a smooth dark hull with little plank relief",
-   "score": 75
+   "there": "Plank jetty, lashed posts, clinker rowboat",
+   "says": "Study a little richer: ours deck boards are a flat dark slab with faint joints; boat is nearly as good",
+   "score": 87
   },
   {
    "square": "C4",
@@ -170,10 +170,10 @@
     9.2
    ],
    "render": 1,
-   "there": "palisade foot, reeds, a few sticks",
-   "says": "study richer: fallen sticks and lilies on the water; ours a couple of sticks, reeds thin vertical lines",
-   "score": 72
+   "there": "Reeds, palisade foot, fallen sticks, boat prow",
+   "says": "Study richer: ours has no lily pads or snag debris, sticks are flat strips, reeds uniform",
+   "score": 82
   }
  ],
- "whole_sha": "de062169e77451725c7f51cb6ebb89968147624679ba44d2c6a3969b1ca167ad"
+ "whole_sha": "24e0fe205c8aad4ea458889c7f099f6f65a686b500c62cabd6cce7e2ed6157e2"
 }
