@@ -154,7 +154,7 @@ def outside():
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Hearth", 6.6, -4.4, None, .6, "a ring of clay and root for the fire", hearth())
     P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (6.6, -4.4, float(g(6.6, -4.4))+.55), .3, "it hangs from the bar over the fire, black with use")
-    P.fire("yard", "cook", (6.6, -4.4, float(g(6.6, -4.4))+.13), .8)
+    P.fire("yard", "cook", (6.6, -4.4, float(g(6.6, -4.4))+.13), .9, own_logs=True)
     for i, (x, y, z, q) in enumerate(((2.3, 2.6, 2.75, 2.4), (-9.0, -2.6, 2.9, .5), (14.2, .6, 3.0, 2.6))):
         P.put("LampArm", x, y, z, q, "a bent withy for a lamp", lamp_arm() if i == 0 else None)
         P.lantern(f"lamp{i}", (x+.72*math.cos(q), y+.72*math.sin(q), z), q)

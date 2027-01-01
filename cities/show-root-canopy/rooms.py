@@ -804,7 +804,7 @@ def sedge_lodge():
         trade.mat(F, (x, y, .002), yaw, w_, l_, dye, 20+i, hem)
     fire = trade.firebowl(F, (1.35, .32, 0), .33, 4)
     r.sol.append(axis_box((1.35, .32, .13), (.8, .8, .26)))
-    r.fires.append(dict(id="bowl", kind="brazier", at=[round(float(v), 3) for v in fire], width=.42, light=True, shadow=False, fixture=PRE+"SedgeLodgeFit"))
+    r.fires.append(dict(id="bowl", kind="brazier", at=[round(float(v), 3) for v in fire], width=.56, light=True, shadow=False, own_logs=True, fixture=PRE+"SedgeLodgeFit"))
     for i, (x, y, rr, h, fill) in enumerate(((.40, 2.38, .22, .52, "withies"), (-2.95, 2.45, .20, .60, "mats"))):
         trade.creel(F, (x, y, 0), rr, h, fill, 40+i)
         r.sol.append(axis_box((x, y, h/2), (2*rr, 2*rr, h)))

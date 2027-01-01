@@ -14,7 +14,7 @@ js = (ROOT/"viewer/explorer/shoot.js").read_text()          # the explorer's own
 js = js.replace("here = __dirname", f"here = {str(ROOT/'viewer/explorer')!r}").replace("width: 1600, height: 900", "width: 2560, height: 1440").replace("snapshot(1600)", "snapshot(2560)").replace("path.join(out, 'pictures')", "path.join(out, 'wide')")
 js = js.replace("{ const t = Date.now(), r = await", "{ if (!ONLY.includes(`${id}-${i + 1}`)) continue; const t = Date.now(), r = await", 1)
 assert "2560" in js and "ONLY" in js
-(out/"wide").mkdir(exist_ok=True)
+(out/"wide").mkdir(parents=True, exist_ok=True)
 (out/"wide.js").write_text(f"const ONLY = {[PAIRS[q] for q in want]!r};\n{js}")
 scenes = sorted({re.sub(r"-\d+$", "", PAIRS[q]) for q in want})
 runs = [subprocess.Popen(["node", str(out/"wide.js"), str(out), ",".join(q), "pictures"]) for q in (scenes[::2], scenes[1::2]) if q]

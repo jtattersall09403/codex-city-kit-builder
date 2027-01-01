@@ -18,10 +18,10 @@ import numpy as np
 import decks
 import hang
 import rootkit as rk
-from lite import craft, strand
+from lite import craft, hearth, strand
 from rootkit import FIBRE, HEART, IRON, STRAND, WICK, WOOD, sheet, spline, tube, unit
 
-UP = np.array([0, 0, 1.])
+UP, STONE = np.array([0, 0, 1.]), "RooStone"
 PALE, HAFT, DARK = np.array([1.75, 1.5, 1.12]), np.array([1.15, .84, .56]), np.array([.40, .36, .33])
 STEEL = np.array([1., 1., 1.05])
 DYE = dict(straw=(.88, .77, .57), brown=(.74, .58, .42), green=(.54, .62, .40), red=(1.0, .46, .28), dark=(.36, .31, .27))
@@ -375,23 +375,28 @@ def firebowl(M, at, r=.34, seed=1, stones=9, pot=False):
         a = i*2*math.pi/stones+g.uniform(-.12, .12)
         s, e = g.uniform(.075, .115), at+np.array([math.cos(a), math.sin(a), 0])*r*1.12
         stone(M, e+UP*s*.42, s, g)
-    for i in range(7):          # charred ends laid to the middle
-        a = i*.9+g.uniform(-.2, .2)
-        d = np.array([math.cos(a), math.sin(a), 0])
-        tube(M, [at+d*r*.80+UP*.215, at+d*r*.05+UP*(.205+.012*i)], [.026, .020], 6, HEART, np.array([.30, .24, .20])*g.uniform(.5, 1.2), tip=True, round_=.4)
+    hearth.fire(M, at+UP*.155, r*.80, rk.EMBER, rk.WOOD, logs=5, seed=seed)          # live coals under ash, logs burnt through
     M.hull(np.array([at+(r*1.1*math.cos(b), r*1.1*math.sin(b), zz) for b in np.arange(8)*math.pi/4 for zz in (0, .25)]))
     return at+UP*.24
 
 
 def stone(M, c, r, g, col=(1.0, .98, .92)):
-    """A river stone, no two alike."""
-    a, b = np.linspace(0, 2*math.pi, 9), np.linspace(-math.pi/2, math.pi/2, 6)
-    ph, sq = g.uniform(0, 6, 3), g.uniform(.72, 1.2, 3)*np.array([1.1, 1., .72])
+    """A river stone, no two alike: worn round, one or two flats broken on it, darker where it is bedded."""
+    a, b = np.linspace(0, 2*math.pi, 11 if r > .09 else 8), np.linspace(-math.pi/2, math.pi/2, 8 if r > .09 else 5)
+    ph, sq = g.uniform(0, 6, 5), g.uniform(.72, 1.2, 3)*np.array([1.12, 1., .70])
     A, B = np.meshgrid(a, b)
     d = np.stack([np.cos(B)*np.cos(A), np.cos(B)*np.sin(A), np.sin(B)], -1)
-    R = r*(1+.10*np.sin(2*A+ph[0])*np.cos(B)+.08*np.sin(3*B+ph[1]))
+    R = 1+.09*np.sin(2*A+ph[0])*np.cos(B)+.07*np.sin(3*B+ph[1])*np.cos(B)+.05*np.sin(3*A+2*B+ph[2])*np.cos(B)
+    for k in range(3):          # where it has split: a flat face
+        q = unit(g.normal(0, 1, 3)*(1, 1, .6))
+        h = g.uniform(.70, .90)
+        R = np.minimum(R, h/np.maximum(d @ q, 1e-3))
+    R = R*r
     X = np.asarray(c, float)+d*R[..., None]*sq
-    sheet(M, rk.MUD, X, np.stack([A*r, B*r], -1)/1.2+g.random(2), unit(d/sq), np.array(col)*g.uniform(.75, 1.15)*(.75+.25*np.clip(d[..., 2:]+.6, 0, 1.2)))
+    N = np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))
+    N = unit(unit(d/sq)*.35+unit(np.where((N*d).sum(-1, keepdims=True) < 0, -N, N)+1e-12))
+    N[:, -1] = N[:, 0]
+    sheet(M, STONE, X, np.stack([A*r*1.6, B*r*1.6], -1)/1.6+g.random(2), N, np.array(col)*g.uniform(.72, 1.18)*(1+g.normal(0, .035, 3))*(.55+.45*np.clip(d[..., 2:]+.75, 0, 1)))
 
 
 def cased(M, i, c, n, w=1.6, h=1.30, deep=.40, shelves=(.10, .48, .86), seed=1, back=True, solid=True):

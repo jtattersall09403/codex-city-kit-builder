@@ -7,10 +7,11 @@
    -924.0,
    51.1
   ],
-  "width": 0.8,
+  "width": 0.9,
   "light": true,
   "shadow": false,
-  "fixture": "ARGRcnVilHearth"
+  "fixture": "ARGRcnVilHearth",
+  "own_logs": true
  },
  {
   "id": "crown-village-lamp0",
@@ -208,10 +209,11 @@
    -308.0,
    44.3
   ],
-  "width": 0.8,
+  "width": 0.9,
   "light": true,
   "shadow": false,
-  "fixture": "ARGRcnRooHearth"
+  "fixture": "ARGRcnRooHearth",
+  "own_logs": true
  },
  {
   "id": "tapped-root-lamp0",
@@ -293,10 +295,11 @@
    15652.0,
    47.7
   ],
-  "width": 0.8,
+  "width": 0.9,
   "light": true,
   "shadow": false,
-  "fixture": "ARGRcnEggHearth"
+  "fixture": "ARGRcnEggHearth",
+  "own_logs": true
  },
  {
   "id": "egg-bank-lamp0",

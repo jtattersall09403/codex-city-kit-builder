@@ -153,7 +153,7 @@ def outside():
             rk.wand(TR, np.stack([x_+R_*np.cos(t_)+.012*math.sin(i*2), y_+R_*np.sin(t_), 0*t_+z_+.03+.026*(i//3)+.006*np.sin(t_*3+i)], 1), .016, row="rope", sides=5, col=.75+.05*(i % 4))
     P.put("CampFire", 7.8, 3.6, None, 0, "three poles over the fire, straw and rope about it", TR, True)
     P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (7.8, 3.6, float(g(7.8, 3.6))+.62), .3, "it hangs from the poles over the fire, black with use")
-    P.fire("camp", "cook", (7.8, 3.6, float(g(7.8, 3.6))+.13), .8)
+    P.fire("camp", "cook", (7.8, 3.6, float(g(7.8, 3.6))+.13), .9, own_logs=True)
     for i, (x, y) in enumerate(((-18.5, -4), (-20.3, -2.2), (-19.2, .4), (-21.6, 1.4), (-22.3, -4.6), (-17.8, -7.4))):
         P.put(f"Stake{i%3}", x, y, None, i*1.3, "a grave-stake", lodge.stake((2.2, 2.9, 4.6)[i % 3], 40+i) if i < 3 else None)
     for i, (x, y, z, q) in enumerate(((-6.6, -9.6, 3.3, 2.9), (10.2, 5.2, 2.7, .6), (-12.4, 7.2, 3.5, 2.9), (9.6, -10.4, 2.7, .9))):

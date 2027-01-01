@@ -12,7 +12,7 @@ import hung
 import roots
 import trade
 import trunk
-from lite import craft, mesh, wares, works, strand
+from lite import craft, hearth as fires, mesh, wares, works, strand
 
 S = math.pi/2
 DECK = 4.4
@@ -122,7 +122,7 @@ def outside():
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Hearth", 4.2, -13.2, None, .2, "a ring of clay and root for the fire", hearth())
     P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (4.2, -13.2, float(g(4.2, -13.2))+.55), .3, "it hangs from the bar over the fire, black with use")
-    P.fire("smoke", "cook", (4.2, -13.2, float(g(4.2, -13.2))+.13), .8)
+    P.fire("smoke", "cook", (4.2, -13.2, float(g(4.2, -13.2))+.13), .9, own_logs=True)
     for i, (x, y, z) in enumerate(((-2.9, -5.6, DECK+2.25), (3.3, -5.5, DECK+2.25), (12.6, 1.8, 7.0), (-14.6, 5.9, 8.4), (8.0, -16.2, 2.9))):
         P.put("LampArm", x, y, z, [2.6, .5, -2.4, -1.9, .7][i], "a bent withy for a lamp", lamp_arm() if i == 0 else None)
         q = [2.6, .5, -2.4, -1.9, .7][i]
@@ -194,32 +194,31 @@ def far(P, rows, key="FarTrunk", ring=11):
 
 
 def hearth(bar=True):
-    """A ring of clay and stones with its embers. bar: two forked poles and a rail over it for a pot; without, the place stands three poles of its own."""
-    M = mesh.Mesh()
-    a = np.linspace(0, 2*math.pi, 21)
-    q, z = np.array([1.30, 1.16, 1.0, .86, .72, .0]), np.array([-.08, .20, .30, .26, .10, .12])
-    X = np.stack([q[:, None]*.78*(1+.04*np.sin(5*a))*np.cos(a), q[:, None]*.78*(1+.04*np.sin(5*a))*np.sin(a), np.broadcast_to(z[:, None], (6, 21))+.02*np.sin(7*a)], -1)
-    N = rk.unit(np.stack([np.array([1, .8, 0, -.6, -.6, 0])[:, None]*np.cos(a), np.array([1, .8, 0, -.6, -.6, 0])[:, None]*np.sin(a), np.broadcast_to(np.array([.2, .6, 1, .6, .7, 1])[:, None], (6, 21))], -1))
-    rk.sheet(M, rk.MUD, X, X[..., :2]/1.2, N, np.array([.6, .9, 1.1, .7, .28, .15])[:, None]*np.array([1.1, .95, .8]))
+    """A ring of river stones set in clay, live coals in it. bar: two forked poles and a rail over it for a pot; without, the place stands three poles of its own."""
     import trade
+    M = mesh.Mesh()
+    a = np.linspace(0, 2*math.pi, 33)
+    q, z = np.array([1.36, 1.22, 1.08, .96, .84, .70, .55, .0]), np.array([-.10, .035, .095, .12, .10, .045, .02, .02])
+    w = 1+.05*np.sin(3*a+1)+.035*np.sin(7*a)
+    X = np.stack([q[:, None]*.78*w*np.cos(a), q[:, None]*.78*w*np.sin(a), np.broadcast_to(z[:, None], (8, 33))+.022*np.sin(5*a+q[:, None]*9)*(z[:, None] > .03)], -1)
+    N = np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))
+    N = rk.unit(np.where(N[..., 2:] < 0, -N, N)+(0, 0, 1e-6))
+    rk.sheet(M, rk.MUD, X, X[..., :2]/1.6, N, np.array([.6, .85, 1., .8, .45, .25, .18, .15])[:, None]*np.array([1.1, .95, .8]))
+    fires.ring(M, (0, 0, .05), .70, rk.EMBER, rk.WOOD, trade.STONE, size=.17, seed=12, logs=5)
     g = rk.rng(12)
-    for i in range(17):          # river stones let into the clay, embers, and charred ends laid to the middle
-        t = i*2*math.pi/17
-        trade.stone(M, (.86*math.cos(t), .86*math.sin(t), .25), g.uniform(.10, .17), g, np.array([.95, .92, .88])*g.uniform(.6, 1.))
-    for i in range(40):
-        t, q_ = g.uniform(0, 6.28), .5*math.sqrt(g.random())
-        trade.stone(M, (q_*math.cos(t), q_*math.sin(t), .13), g.uniform(.03, .07), g, np.array([.30, .27, .25])*g.uniform(.5, 1.6))
-    for i in range(6):
-        t = i*1.05+.3
-        rk.tube(M, [(.62*math.cos(t), .62*math.sin(t), .24), (.10*math.cos(t), .10*math.sin(t), .20+.02*i)], [.055, .04], 7, rk.HEART, np.array([.45, .36, .30])*g.uniform(.5, 1.1), tip=True)
-    if bar:
-        rk.wand(M, [(0, 0, 1.56), (.01, 0, 1.10), (0, 0, .92)], .010, row="rope", sides=4, col=.7)
-    for k in (-1, 1) if bar else ():          # two forked poles and the bar a pot hangs from
-        decks.pole(M, (k*1.02, 0, -.5), (k*.98, 0, 1.55), .055, .7, 6)
-        rk.tube(M, [(k*.98, 0, 1.42), (k*1.0, .10, 1.62), (k*1.0, .16, 1.76)], [.04, .03], 5, rk.STRAND, rk.LIVE*.7)
-    if bar:
-        decks.pole(M, (-1.18, 0, 1.58), (1.18, 0, 1.58), .04, .6, 6)
-    M.hull(np.array([(.98*math.cos(t), .98*math.sin(t), v) for t in np.arange(8)*rk.EIGHTH for v in (0, .27)]))
+    for i in range(9):          # and some that have rolled from it
+        t, r_ = g.uniform(0, 6.28), g.uniform(.95, 1.25)
+        trade.stone(M, (r_*math.cos(t), r_*math.sin(t), .03), g.uniform(.05, .10), g, np.array([.95, .92, .88])*g.uniform(.6, 1.))
+    if bar:          # two forked poles and the bar a pot hangs from
+        for k in (-1, 1):
+            decks.pole(M, (k*1.06, 0, -.5), (k*.98, .01*k, 1.50), .052, .7, 7)
+            for e, l in ((.15, .30), (-.13, .24)):
+                rk.tube(M, [(k*.985, 0, 1.40), (k*.985, e*.6, 1.53), (k*.99, e, 1.50+l)], [.044, .034, .022], 7, rk.STRAND, rk.LIVE*.7)
+            decks.lash(M, (k*.985, 0, 1.53), (0, 0, 1.), .058, 4)
+        decks.pole(M, (-1.24, .01, 1.575), (1.22, -.01, 1.60), .036, .6, 7)
+        rk.wand(M, [(0, 0, 1.60), (.01, 0, 1.20), (0, 0, .92)], .012, row="rope", sides=5, col=.7)
+        decks.lash(M, (0, 0, 1.585), (1., 0, 0), .042, 4)
+    M.hull(np.array([(.90*math.cos(t), .90*math.sin(t), v) for t in np.arange(8)*rk.EIGHTH for v in (0, .2)]))
     return M
 
 
