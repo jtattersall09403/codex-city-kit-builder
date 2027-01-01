@@ -49,3 +49,4 @@
 - **The cave and the flooded hall did not rise by touching up** (cave 93, 80, 88, 93, 90, 84; hall 86, 85, 84), so both were built another way. In the hall the snakes stand against the walls with the niches open between them, as in the study, in place of a row out on the ledge. In the cave the walls and the roof are one skin of rock without pick strokes, and the floor is flagstones laid one by one.
 - **A bug in the new flags cost a reading of each**: two stones did not share the slant of their common edge, so wedges of olive earth lay open between them. It is cured, with the joints half as wide and nearly black; the cave's old slab roof, which still hung through the new one, is out. Nobody has read that build.
 - **Paused by the owner at 18:45Z**, before the cured build was read.
+- Resumed after the pause. Keeping the inherited build intact for review so its last stonework changes can be judged.
