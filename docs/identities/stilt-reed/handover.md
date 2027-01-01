@@ -73,6 +73,7 @@ Built whole on 1 January, about 18:50Z: 1,153 models, far cuts with them, rooms 
 | Weir house | (-7.2, -7.0, 2.0) | `Stair12` ends 0.2 m short of the deck, or its rail stands in the way | let its head touch the deck's edge at y = -6.6; a wider gap in the rail did not cure it |
 | Drowned steps | (-1.1, 217.6, 6.2) and (0.9, 217.6, 8.2) | `Y_StairHigh` joins no floor at foot or head, though the loft's rail now has a gap there | see whether the loft's and the look-out's decks are floor for the check at all (their solids) |
 | Two harbours | (189.6, 200.9, -2.4) and (191.9, 200.9, -2.4) | drowned floor behind the quay's arches that a swimmer sees and cannot enter | an opening 0.9 m wide in `BayW1`, or close the sight behind it |
+| Two harbours | (189.5, 199.8, 1.2) | 4.9 m2 of the quay by `BayW1` is left behind a way 0.4 m wide | move the cargo beside it |
 | Hull house | (1.8, 0.4, 2.6) | a part of `DHullHouseBagB` hangs 0.09 m from anything | tie it to its hook |
 | Stilt hall | (3.2, 0.2, -1.9) | `DStiltHallWetCoil` stands 0.09 m off | lower it onto its floor |
 
