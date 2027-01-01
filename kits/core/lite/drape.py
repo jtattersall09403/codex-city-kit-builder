@@ -191,7 +191,7 @@ def lying(at, yaw=0., wide=.9, sides=(-1, 1), seed=0, puff=.020):
     return face
 
 
-def fur(m, face, S, size=(1.2, 1.1), col=(.50, .36, .25), rim=(.98, .90, .76), seed=0, long=.11, legs=.24, out=None, n=48, lift=.012, turn=0.):
+def fur(m, face, S, size=(1.2, 1.1), col=(.50, .36, .25), rim=(.98, .90, .76), seed=0, long=.14, legs=.24, out=None, n=48, lift=.017, turn=0.):
     """A long-haired pelt over any face: its hair lies away from the spine, dark along the back and pale at the belly, and its edge is locks with nothing behind them.
     face(x, y), x along its back; long: its hair at the edge; turn: how it lies askew. S: pelt.stock. 900 triangles; n=32 for 600."""
     g = np.random.default_rng([abs(int(seed)), 89]); A = np.linspace(0, TAU, n+1); bump = lambda c, w, h: h*np.exp(-np.abs(np.angle(np.exp(1j*(A-c)))/w)**3); R = .5*np.ones(n+1)+sum(bump(c+g.normal(0, .08), .26, legs*.5*g.uniform(.7, 1.3)) for c in (.72, -.72, 2.42, -2.42))+bump(0, .30, .10)-bump(1.57, .5, .05)-bump(-1.57, .5, .05)
