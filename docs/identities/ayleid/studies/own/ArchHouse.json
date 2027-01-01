@@ -1,0 +1,2869 @@
+{
+ "renders": [
+  "at-the-fire-irons.jpg",
+  "beneath-the-west-light.jpg",
+  "the-beds-to-let.jpg",
+  "the-blanket-chest.jpg",
+  "the-breakfast-benches.jpg",
+  "the-cask-wall.jpg",
+  "the-cellar-arch.jpg",
+  "the-cellar-grate.jpg",
+  "the-cellar-threshold.jpg",
+  "the-cheese-press.jpg",
+  "the-common-room.jpg",
+  "the-cradle-wall.jpg",
+  "the-dish-rails.jpg",
+  "the-east-coffers.jpg",
+  "the-east-niche.jpg",
+  "the-elves'-cellar.jpg",
+  "the-gallery-door.jpg",
+  "the-kitchen-arch.jpg",
+  "the-kitchen.jpg",
+  "the-kneading-board.jpg",
+  "the-landing-shelf.jpg",
+  "the-loft-truss.jpg",
+  "the-loft.jpg",
+  "the-stair.jpg",
+  "the-stone-descent.jpg",
+  "the-store-wall.jpg",
+  "the-upper-flight.jpg",
+  "the-wedding-star.jpg",
+  "the-yard-latch.jpg",
+  "through-the-high-pier.jpg"
+ ],
+ "renders_sha": [
+  "a3d5e48fe9d2cdff0fe7c630ce5e6bf66f55cd8e8b4d613a1f2366e769d41692",
+  "29f1ab7f80f1294a6189afdeea5d4358a7ff06b0192c439589a38a6e3b38181a",
+  "19acaffd73d06ed6dcb4e2e15435bf047d1c0a21a56f1bcc410d3b91dd3d3cb1",
+  "b34df40635a758b34351cb49f75b4f268efe6df0186b54854645cbbc3efcb1d1",
+  "4f4751ddf73b38755c336bbd742ae170c07f4207253bc01c8c746e611ab97aea",
+  "1ed8a40c412ea11fa1235f6ffabb6105cea9600e6d281e8e15f2e28dc7abecff",
+  "42019fc94dac27427ff08c63c116adfac7ce567b461437acd14569ec1584ef86",
+  "bf3b262b2771e0e35bf6bf559cb6372e75309da1309382ee0d2e5b000f8cf88b",
+  "ba017a3e8c8c175105694aec87d7859f9cdef9732857d409b73422fe5a882cbb",
+  "54e00999901d1e74f48afa6c7079ec014d48262487c6699dd4986647ccc416ec",
+  "657bd9397361ac7714d42cff63dff4c327aef18f1ca1eeab9fe67c33a54b9baf",
+  "ac15b22ecdd8fcf9f25082228f58703259103c8d82099dea34d430e80489dee8",
+  "b2ec44752234fe73cace344e0a689a171bc957c310dc72455245ff6ffc60ffd2",
+  "662b2816abd2c67c743ff3ce8f8c49e5a896ef55ba901d369d335b6361889894",
+  "93432f22ca4f85abf1ec1b3c18771e2453e7dc845d681f40089b4101be227db5",
+  "900198579655e588ae65520353ee716b517ad168d9bd7ff19037c9914157a418",
+  "397cd5a842f1bc30d33a27ad853653edb13a327fff17a959910d9da4f44f26af",
+  "67b3a8a2910488bcb0dc4950868d9dbdd59e51d476db9a57260080fe2d78a1e1",
+  "f4ebeabefd8db449299b6def5fdf3ba46502662bf82edb3946700e6cf08988e0",
+  "e31a6552be97f8ca1bd80ad9bd51664ef5af2b4b806dcdf20ec14d70362ed155",
+  "d0cc776648bdca578d34061032a57672a04171f138f9f48775a13410f925efac",
+  "fdbe68743646358b882c289a75656bb4cc060853a994d00dbb6a2a1e54cfb9af",
+  "94dc5f4d4ed1e98cf97426368f4e818cc9bcc4c814ce3167cc314955d6ad2e5f",
+  "f2967c2662a88045fce2917a3d98f148763aa7a68f9b9596ce2748d6020a6382",
+  "e07321b943ed8b5aa578586a5e038316aebe4b7cfc3b56830920034f1cfeb629",
+  "472c3eb2990b71871b8d2667433eb649c7c6e2bc7005fe5efb33966a1bae8ef0",
+  "c748e1e5a179a117bddf17e31488b2cae60f0af994ff8b0faca37c796acc43eb",
+  "7545afbd3f4cf24de1cfe0930571a71cd91af0891b2435bb0c1895664d8dad8e",
+  "d072db9336788a896f139cc2bd6e081a733aa2b29bc507fc785747989778e2f9",
+  "a0ecf069272a053ed69bd031bf4380c4892bf038a7db157bded526eacbe2b970"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 90,
+   "says": "Brick box has chain detail but lacks soot and block joints. The smooth fluted feet and striped cushions lack the study’s surface wear."
+  },
+  {
+   "render": 2,
+   "score": 91,
+   "says": "Layered truss and window detail weakened by repeating plaster damage and cloth shelf crossing wall."
+  },
+  {
+   "render": 3,
+   "score": 94,
+   "says": "Roof and hanging light have convincing depth, floor seam gaps and plain squared rails fall short."
+  },
+  {
+   "render": 4,
+   "score": 89,
+   "says": "Good timber and wall texture undermined by suspended hamper and open floor seams."
+  },
+  {
+   "render": 5,
+   "score": 95,
+   "says": "Pegged joints, end grain, worn timber, layered place settings and hanging lamp give comparable detail."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "Cask rails and stacked pottery give purpose to the deeply modelled piers, carved frieze and flagstones."
+  },
+  {
+   "render": 7,
+   "score": 94,
+   "says": "Deep arch and banding, but broad plain inner stone omits joints and local edge wear."
+  },
+  {
+   "render": 8,
+   "score": 92,
+   "says": "Distinct capitals and inset grate lose finish at open paving seams and repeated lettering."
+  },
+  {
+   "render": 9,
+   "score": 90,
+   "says": "Broken trim and sharply clipped brick patch contrast with the study’s continuous stonework and crumbling edges."
+  },
+  {
+   "render": 10,
+   "score": 84,
+   "says": "Bare tiers with paving used for shelves and almost nothing stored. Little comparable household detail."
+  },
+  {
+   "render": 11,
+   "score": 91,
+   "says": "Good room depth, though hearth masonry lacks soot and jointing, and two jambs have interrupted braid."
+  },
+  {
+   "render": 12,
+   "score": 94,
+   "says": "Convincing layers of furniture, timber and lantern hardware, with visible floor gaps."
+  },
+  {
+   "render": 13,
+   "score": 90,
+   "says": "Bare rails, frame overlap and abrupt brick edges leave work wall less convincing."
+  },
+  {
+   "render": 14,
+   "score": 96,
+   "says": "Recessed ceiling, slender braid, leaf capitals, raised letters and crystal mount achieve comparable depth."
+  },
+  {
+   "render": 15,
+   "score": 91,
+   "says": "Detached bundles and empty stretch around the niche diminish otherwise detailed carved stone."
+  },
+  {
+   "render": 16,
+   "score": 88,
+   "says": "Open floor seams, empty shelving and isolated cup leave this cellar less complete than the study."
+  },
+  {
+   "render": 17,
+   "score": 93,
+   "says": "Strong timber structure, but matching wall wear repeats across posts and the rail joint is crude."
+  },
+  {
+   "render": 18,
+   "score": 91,
+   "says": "Trim cut away below rail and abrupt paving seams stand out against the convincing beam joints."
+  },
+  {
+   "render": 19,
+   "score": 91,
+   "says": "Kitchen has useful working space and fittings, but high unsupported basket and sparse racks weaken it."
+  },
+  {
+   "render": 20,
+   "score": 90,
+   "says": "Good lamp, tools and trestles, though floating hamper and angular brick break distract at working distance."
+  },
+  {
+   "render": 21,
+   "score": 94,
+   "says": "Personal items at believable reach and good wood detail, with a visible open wall seam below."
+  },
+  {
+   "render": 22,
+   "score": 96,
+   "says": "Multiple layers of rafters, braces, fitted ties, wood grain and lamp knots match the study’s construction detail."
+  },
+  {
+   "render": 23,
+   "score": 94,
+   "says": "Well layered truss, beds and storage with slight loss at repeating plaster and floor edges."
+  },
+  {
+   "render": 24,
+   "score": 92,
+   "says": "Two flights give depth, but simple angular rails lack the study’s shaped newels and softened edges. Missing jamb trim."
+  },
+  {
+   "render": 25,
+   "score": 94,
+   "says": "Detailed bands, capitals and mounting plate. Steps have less edge and nosing definition."
+  },
+  {
+   "render": 26,
+   "score": 91,
+   "says": "Useful tools and stacked stores, with duplicate tool group and exposed wall in arch surround."
+  },
+  {
+   "render": 27,
+   "score": 93,
+   "says": "Strong wood grain, but projecting baluster feet and plain rail ends lack the study’s joinery."
+  },
+  {
+   "render": 28,
+   "score": 90,
+   "says": "Shelf cuts through the wall, gaps under window and repeated damage show around otherwise detailed roof timbers."
+  },
+  {
+   "render": 29,
+   "score": 95,
+   "says": "Hinge straps, pegged frame, ring pull and lit place settings hold their detail at this distance."
+  },
+  {
+   "render": 30,
+   "score": 90,
+   "says": "Raised trim conflicts with map, right braid is truncated and fluted bench lacks the study’s softened stone edges."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Timber brace over ochre plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Paired pointed hearth arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Exposed brick and pegged joists",
+   "wrong": [],
+   "small": [
+    "Exposed brick patch has a very straight right edge."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Timber corner and pale wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Scuffed ochre and incised trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Chain hooks in brick firebox",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Diamond grille and right jamb",
+   "wrong": [
+    "Diamond fret on the right fireplace jamb ends in a straight cut halfway down, leaving a blank lower strip."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Corded wall map beside pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Left seat at hearth foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Fender on raised hearth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Striped seat on fluted stone legs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Seat end and jamb at paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Raked ceiling over linens",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Brace crossing exposed brick",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Gable beam over pointed window",
+   "wrong": [],
+   "small": [
+    "Broken plaster has polygonal margins."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Post and wall plate joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Rolled linens above headboard",
+   "wrong": [
+    "Ochre plaster shows through the rolls and folded stack at left."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Bed pillows near sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Mullion above coverlet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Corner post and hamper",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Unfinished basket beside bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Pillow and bed edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Blanket across bed end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Footboard and plank floor",
+   "wrong": [
+    "Blue slivers of daylight show at the floor joint behind the footboard."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Lamp rope at beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Roof boards and window tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Truss post and collar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Ridge and long tie",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Caged hanging lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Woven hanging beside cot",
+   "wrong": [],
+   "small": [
+    "End of cloth hangs across part of window."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Stair rails by door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Windowed landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Floor behind bench",
+   "wrong": [
+    "Daylight through gaps below the wall behind the bench and cot."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Boards at cot foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Staggered board joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Near cot edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Corner post to ceiling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Joists over wall hanging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Rafters and hamper lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Wall plate over line",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Window and short rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Fringed diamond hanging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Basket in front of washing",
+   "wrong": [
+    "Large lidded hamper hangs in midair in front of washing and window with no support."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Sheet and post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Cot over floorboards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Pillow beside nightstand",
+   "wrong": [
+    "Thin gaps show through to blue beyond floor at nightstand."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Chest below washing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Lidded floor hamper",
+   "wrong": [
+    "Another strip of daylight below plaster by floor hamper."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Worn plaster beside doorpost",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Cloak pegs and hanging lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Lamp by pale pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Patterned arch and rear braces",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Door ring at chipped jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Dish and bench by wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Two cups over striped runner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Cupboard past tiled threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Door bottom above tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Bench resting on mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Pegged trestles and stretcher",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Mat corner near floor seam",
+   "wrong": [],
+   "small": [
+    "Grout line fades into a doubled stripe across the passage."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Leaf capital by inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Frieze over stair arch",
+   "wrong": [],
+   "small": [
+    "Same sequence of curved glyphs repeats above adjacent arch."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Returned cornice at projection",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Corner capital and braid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Blind arch and banded pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Fluted jamb and stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Lit stair beyond stonework",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Crystal bracket in niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Pots stacked on board",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Stone threshold and pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Foot of arch and cask ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Casks on runners at plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Curved stone rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Fluted pier and pendant",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Glyphs at vaulted corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Wall and arch ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Stone reveal and column edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Braid band facing tool wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Coffers above inner grate",
+   "wrong": [],
+   "small": [
+    "Straight horizontal colour break across the right arch."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Pair of raised ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Column base and weathered wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Doorway to sacks by grate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Paving toward far crates",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Stone wall at base moulding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Twined upper frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Carved stone capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Script behind column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Pendant at blind recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Axe and saw by lettering",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Column collar at bars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Bronze grille and column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Nested blind arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Sack beside woven hamper",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Blue line below left column",
+   "wrong": [
+    "Bright blue open seam in tiles running up to left column."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Loose block before grate",
+   "wrong": [
+    "Matching blue open seam by right column beside loose stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Corded boxes and tool basket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "Landing underside and brickwork",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "Pointed arch below landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "Arch crest near post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "Sharp patch of red brick",
+   "wrong": [],
+   "small": [
+    "Plaster broken away in large angular bites with very sharp edges."
+   ]
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "Weathered plaster in shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "Left reveal toward grate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "Right reveal above colonnade",
+   "wrong": [
+    "Right strip of carved braid stops at spring line. Plaster shows between the fillets down to floor."
+   ],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "Saw hanging from pegs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "Tiles against patched wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "Carved left jamb at threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "Jar near right trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "Tied boxes under tools",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "Pier beside blind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "Inscribed head over shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "Shelf crown against niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "Grey stone beside fluting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "Barrel near plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "Two bare shelves above bowl",
+   "wrong": [
+    "Storage rack nearly vacant. Two upper tiers and base bare, only a few small items on one tier."
+   ],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "Niche beyond shelf side",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "Column ring beside recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "Barrel foot on tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "Tile shelf below bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "Base and upright of shelf",
+   "wrong": [],
+   "small": [
+    "Shelf surfaces have exactly the floor tile scale and joints."
+   ]
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "Paving and column foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A1",
+   "shows": "Timber framing pale wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A2",
+   "shows": "Kitchen arch beneath beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A3",
+   "shows": "Joist ends at hearth wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A4",
+   "shows": "Hearth arch near window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B1",
+   "shows": "Hanging dish over bread",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B2",
+   "shows": "Table beyond cups and arch",
+   "wrong": [
+    "Braid missing on right upright of kitchen arch below pegs."
+   ],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B3",
+   "shows": "Bench left of fire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B4",
+   "shows": "Hearth pier beside window",
+   "wrong": [
+    "Same abrupt end to right-hand braid as in view 1."
+   ],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C1",
+   "shows": "Door pull near bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C2",
+   "shows": "Bench and rush rug",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C3",
+   "shows": "Flags before hearth",
+   "wrong": [],
+   "small": [
+    "Two different tile grids visible over each other."
+   ]
+  },
+  {
+   "render": 11,
+   "square": "C4",
+   "shows": "Right seat and hearth base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A1",
+   "shows": "Rafters meeting wall plate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A2",
+   "shows": "Lamp knot and beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A3",
+   "shows": "Joists over pointed window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A4",
+   "shows": "Beams at tall post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B1",
+   "shows": "Hamper by flaking wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B2",
+   "shows": "Cage light and cloth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B3",
+   "shows": "Cord rail above drawers",
+   "wrong": [],
+   "small": [
+    "Right token dangles in front of stone window moulding."
+   ]
+  },
+  {
+   "render": 12,
+   "square": "B4",
+   "shows": "Window near paired posts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C1",
+   "shows": "Blanket at bed foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C2",
+   "shows": "Cradle on wood planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C3",
+   "shows": "Drawers and floor seam",
+   "wrong": [
+    "Gaps below window show blue through floor edge."
+   ],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C4",
+   "shows": "Post foot by shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A1",
+   "shows": "Brace at plaster corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A2",
+   "shows": "Brick patch beside window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A3",
+   "shows": "Window apex and fissures",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A4",
+   "shows": "Braces on corner post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B1",
+   "shows": "Post and exposed brick",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B2",
+   "shows": "Plate rail over cupboard",
+   "wrong": [
+    "Left plate rail overlaps the raised window surround and intrudes on the glazing."
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B3",
+   "shows": "Rack above cups",
+   "wrong": [
+    "Both wall racks empty while dishes lie on the counter below."
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B4",
+   "shows": "Short pegs and upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C1",
+   "shows": "Hamper in corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C2",
+   "shows": "Cupboard feet on flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C3",
+   "shows": "Low cupboard beside sacks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C4",
+   "shows": "Sack frame and floor basket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A1",
+   "shows": "Braided band under ceiling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A2",
+   "shows": "Double stepped coffer",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A3",
+   "shows": "Capital under crossing beam",
+   "wrong": [],
+   "small": [
+    "Capital rim reads polygonal at close range."
+   ]
+  },
+  {
+   "render": 14,
+   "square": "A4",
+   "shows": "Script below cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B1",
+   "shows": "Leaf drop on arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B2",
+   "shows": "Corner capital and pointed arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B3",
+   "shows": "Flutes below carved crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B4",
+   "shows": "Mottled masonry over niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C1",
+   "shows": "Raised frame by column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C2",
+   "shows": "Blue crystal sconce",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C3",
+   "shows": "Deep channels in shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C4",
+   "shows": "Nested leaf in niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A1",
+   "shows": "Capital and crystal point",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A2",
+   "shows": "Leaves over fluted pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A3",
+   "shows": "Lettering behind capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A4",
+   "shows": "Inscription along cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B1",
+   "shows": "Lamp bracket above barrel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B2",
+   "shows": "Banded pier and niche ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B3",
+   "shows": "Stone leaf beside pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B4",
+   "shows": "Red bundles on frieze",
+   "wrong": [
+    "Four red bundles appear suspended without fastenings against braid, two pointing sideways."
+   ],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C1",
+   "shows": "Barrel on raised stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C2",
+   "shows": "Base moulding and tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C3",
+   "shows": "Flared stone foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C4",
+   "shows": "Two boxes by wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A1",
+   "shows": "Leaf capital and script",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A2",
+   "shows": "Coffered bays above arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A3",
+   "shows": "Crossbeams above grille",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A4",
+   "shows": "Frieze over blind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B1",
+   "shows": "Barrel by fluted shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B2",
+   "shows": "Empty tiers and stray cup",
+   "wrong": [
+    "Nearly empty rack confirmed from farther back. Lone cup stranded on floor by bare adjacent wall."
+   ],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B3",
+   "shows": "Axe beside gated opening",
+   "wrong": [
+    "Blue seam in front of barred opening visible even at a distance."
+   ],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B4",
+   "shows": "Boxes under blind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C1",
+   "shows": "Floor at barrel foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C2",
+   "shows": "Grey flagstone joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C3",
+   "shows": "Offset tile seams",
+   "wrong": [],
+   "small": [
+    "Stone joints cut across one another on the near floor."
+   ]
+  },
+  {
+   "render": 16,
+   "square": "C4",
+   "shows": "Paving toward right side",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A1",
+   "shows": "Sloped boards and wall plate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A2",
+   "shows": "Gable brace at tie",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A3",
+   "shows": "Pegged brace over door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A4",
+   "shows": "Rafters on post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B1",
+   "shows": "Flaked ochre by post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B2",
+   "shows": "Strap hinge and plaster",
+   "wrong": [
+    "Identical large flaking patches repeat side by side across post and again mirrored across door."
+   ],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B3",
+   "shows": "Ring pull on planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B4",
+   "shows": "Scuffed corner under eaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C1",
+   "shows": "Landing railing at wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C2",
+   "shows": "Balusters before door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C3",
+   "shows": "Stair rail meeting landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C4",
+   "shows": "Newel beside walkway",
+   "wrong": [],
+   "small": [
+    "Top rails meet in a stepped notch."
+   ]
+  },
+  {
+   "render": 18,
+   "square": "A1",
+   "shows": "Post and brace at pale wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A2",
+   "shows": "Interlace on kitchen doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A3",
+   "shows": "Keystone under timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A4",
+   "shows": "Diagonal brace at corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B1",
+   "shows": "Hanging rope loops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B2",
+   "shows": "Rope rack looking toward stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B3",
+   "shows": "Net rail beside arch",
+   "wrong": [
+    "Right jamb braid disappears below net rack. Rail spans raised moulding and flat wall."
+   ],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B4",
+   "shows": "Snare rings on wooden rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C1",
+   "shows": "Jar by table edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C2",
+   "shows": "Left door base and flags",
+   "wrong": [],
+   "small": [
+    "Braid loses half its width on left jamb."
+   ]
+  },
+  {
+   "render": 18,
+   "square": "C3",
+   "shows": "Right base beside bench",
+   "wrong": [],
+   "small": [
+    "Threshold grout crosses tile faces in a double line."
+   ]
+  },
+  {
+   "render": 18,
+   "square": "C4",
+   "shows": "Lidded hamper near corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A1",
+   "shows": "Bracing under joists",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A2",
+   "shows": "Window crown below beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A3",
+   "shows": "Caged lamp by window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A4",
+   "shows": "Cracks in ochre plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B1",
+   "shows": "Cupboard by bare wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B2",
+   "shows": "Pots and broom under window",
+   "wrong": [],
+   "small": [
+    "Board for broom and pail overlaps window trim."
+   ]
+  },
+  {
+   "render": 19,
+   "square": "B3",
+   "shows": "Kneading board and pitcher",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B4",
+   "shows": "Lidded basket over jar",
+   "wrong": [
+    "Large hamper hangs unsupported at shoulder height against wall over jar."
+   ],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C1",
+   "shows": "Tile row at cabinet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C2",
+   "shows": "Grout beneath window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C3",
+   "shows": "Pegged table legs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C4",
+   "shows": "Jar beside floor edge",
+   "wrong": [],
+   "small": [
+    "Light line below plaster behind board."
+   ]
+  },
+  {
+   "render": 20,
+   "square": "A1",
+   "shows": "Weathered ochre by brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A2",
+   "shows": "Bare brick and lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A3",
+   "shows": "Lamp rope beside ceiling beams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A4",
+   "shows": "Corner brace at partition",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B1",
+   "shows": "Spools on two rails",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B2",
+   "shows": "Pitcher and dough below window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B3",
+   "shows": "Hamper over kneading board",
+   "wrong": [
+    "Basket clear of both jug and worktop, no visible support."
+   ],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B4",
+   "shows": "Rope loops and corner jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C1",
+   "shows": "Tiles below exposed brick",
+   "wrong": [],
+   "small": [
+    "A short pale sliver sticks out from lower brickwork."
+   ]
+  },
+  {
+   "render": 20,
+   "square": "C2",
+   "shows": "Table stretcher and leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C3",
+   "shows": "Pegged trestle by jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C4",
+   "shows": "Jar base and pale partition",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A1",
+   "shows": "Truss above window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A2",
+   "shows": "Joists above shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A3",
+   "shows": "Beam over map rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A4",
+   "shows": "Knotted lamp tie",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B1",
+   "shows": "Lattice beside heavy post",
+   "wrong": [],
+   "small": [
+    "Lattice ends protrude over the left side of the reveal."
+   ]
+  },
+  {
+   "render": 21,
+   "square": "B2",
+   "shows": "Cups on tall shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B3",
+   "shows": "Map and dangling tokens",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B4",
+   "shows": "Lantern beside fringed cloth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C1",
+   "shows": "Boards below window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C2",
+   "shows": "Books and bundles at shelf foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C3",
+   "shows": "Bench below tokens",
+   "wrong": [
+    "Blue gap under wall behind bench."
+   ],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C4",
+   "shows": "Cot at end wall",
+   "wrong": [
+    "Gap continues behind cot."
+   ],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A1",
+   "shows": "Near beam over rafters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A2",
+   "shows": "Board ends under beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A3",
+   "shows": "Roof boards and purlin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A4",
+   "shows": "Knotted rafter and boards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B1",
+   "shows": "Wall plate and slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B2",
+   "shows": "Diagonal strut over tie",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B3",
+   "shows": "King post and brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B4",
+   "shows": "Rafters at eaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C1",
+   "shows": "Token strings beside lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C2",
+   "shows": "Lamp and distant window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C3",
+   "shows": "Ties above landing door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C4",
+   "shows": "Hanging beside stone window",
+   "wrong": [],
+   "small": [
+    "Free tips of lattice visible at right behind high basket."
+   ]
+  },
+  {
+   "render": 23,
+   "square": "A1",
+   "shows": "Rafters at wall plate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A2",
+   "shows": "King post at tie beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A3",
+   "shows": "Strut under ridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A4",
+   "shows": "Truss over tall shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B1",
+   "shows": "Wash cloth by post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B2",
+   "shows": "Chest beneath wall hanging",
+   "wrong": [],
+   "small": [
+    "Same edge gap recedes toward bed."
+   ]
+  },
+  {
+   "render": 23,
+   "square": "B3",
+   "shows": "Bed and lamp at end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B4",
+   "shows": "Shelf side by map",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C1",
+   "shows": "Floor hamper near chest",
+   "wrong": [
+    "Open floor seam behind basket and chest."
+   ],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C2",
+   "shows": "Diamond rug on planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C3",
+   "shows": "Planked aisle to bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C4",
+   "shows": "Lower shelves with cups",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A1",
+   "shows": "Tall pale wall at post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A2",
+   "shows": "Landing over plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A3",
+   "shows": "Underside of upper steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A4",
+   "shows": "Corner timber and brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B1",
+   "shows": "Side of braided doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B2",
+   "shows": "Rail crossing arch in view",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B3",
+   "shows": "Stair turn over cellar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B4",
+   "shows": "Cellar arch by post",
+   "wrong": [
+    "Right jamb of cellar arch missing its inset down to the floor."
+   ],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C1",
+   "shows": "Stair foot and jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C2",
+   "shows": "Stringer and wooden treads",
+   "wrong": [],
+   "small": [
+    "Very broad plain cuts on the upright rail ends."
+   ]
+  },
+  {
+   "render": 24,
+   "square": "C3",
+   "shows": "Tile floor at descent",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C4",
+   "shows": "Grate beyond jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A1",
+   "shows": "Flutes below capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A2",
+   "shows": "Pronged crystal bracket",
+   "wrong": [],
+   "small": [
+    "Angular bend to the metal bracket is very plain."
+   ]
+  },
+  {
+   "render": 25,
+   "square": "A3",
+   "shows": "Grate beyond arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A4",
+   "shows": "Close carved leaf band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B1",
+   "shows": "Script at left column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B2",
+   "shows": "Scalloped trim over curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B3",
+   "shows": "Landing between pillars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B4",
+   "shows": "Right script and shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C1",
+   "shows": "Stone curb against wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C2",
+   "shows": "Left half of treads",
+   "wrong": [],
+   "small": [
+    "Tile joints run into step edges without separate nosings."
+   ]
+  },
+  {
+   "render": 25,
+   "square": "C3",
+   "shows": "Right tiled steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C4",
+   "shows": "Pier meeting sloped curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "A1",
+   "shows": "Door trim near post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "A2",
+   "shows": "Bare brick in ochre",
+   "wrong": [],
+   "small": [
+    "Large brick patch cut in straight segments."
+   ]
+  },
+  {
+   "render": 26,
+   "square": "A3",
+   "shows": "Cracks and smaller holes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "A4",
+   "shows": "Post beside ochre wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "B1",
+   "shows": "Axe beside doorway",
+   "wrong": [
+    "Jamb consists of two thin strips framing exposed plaster and brick."
+   ],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "B2",
+   "shows": "Long saw over boxes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "B3",
+   "shows": "Second axe and saw",
+   "wrong": [],
+   "small": [
+    "Adjacent axe and saw pairs hung in much the same arrangement."
+   ]
+  },
+  {
+   "render": 26,
+   "square": "B4",
+   "shows": "Saw tip beside post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "C1",
+   "shows": "Jar near trim ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "C2",
+   "shows": "Tied crates and scraps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "C3",
+   "shows": "Five barrels on rails",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "C4",
+   "shows": "Box near corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "A1",
+   "shows": "Dark landing underside",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "A2",
+   "shows": "Baluster ends by high window",
+   "wrong": [],
+   "small": [
+    "Square ends of balusters project beyond landing rim."
+   ]
+  },
+  {
+   "render": 27,
+   "square": "A3",
+   "shows": "Rafters over landing rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "A4",
+   "shows": "Railing viewed from below",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "B1",
+   "shows": "Rope fixed under landing",
+   "wrong": [],
+   "small": [
+    "Lamp rope appears to end against a flat board inside a ring."
+   ]
+  },
+  {
+   "render": 27,
+   "square": "B2",
+   "shows": "Left rail by lit window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "B3",
+   "shows": "Upper flight and balusters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "B4",
+   "shows": "Landing edge at partition",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "C1",
+   "shows": "Diagonal rail over wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "C2",
+   "shows": "Near treads and left spindle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "C3",
+   "shows": "Steps and right stringer",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 27,
+   "square": "C4",
+   "shows": "Timber by pale partition",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "A1",
+   "shows": "Paired corner timbers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "A2",
+   "shows": "Rafter feet over window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "A3",
+   "shows": "Beam above cloth rod",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "A4",
+   "shows": "Brick patch over linens",
+   "wrong": [],
+   "small": [
+    "Matching angular brick holes over adjacent windows."
+   ]
+  },
+  {
+   "render": 28,
+   "square": "B1",
+   "shows": "Paired posts by sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "B2",
+   "shows": "Diamond lattice and plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "B3",
+   "shows": "Woven chevrons beside window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "B4",
+   "shows": "Folded fabric above headboard",
+   "wrong": [
+    "Shelf projects over window and plaster clips visibly into the lower fabric pile."
+   ],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "C1",
+   "shows": "Corner floorboards at post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "C2",
+   "shows": "Lidded basket by chest",
+   "wrong": [
+    "Blue gaps along base of wall below window."
+   ],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "C3",
+   "shows": "Chest latch and plank floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 28,
+   "square": "C4",
+   "shows": "Bedpost and pillow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "A1",
+   "shows": "Post and brace over panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "A2",
+   "shows": "Timber lintel by brick patch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "A3",
+   "shows": "Cracked plaster above door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "A4",
+   "shows": "Brace by pale partition",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "B1",
+   "shows": "Hanging brown rectangle",
+   "wrong": [],
+   "small": [
+    "stand-in: brown hanging difficult to identify at this distance."
+   ]
+  },
+  {
+   "render": 29,
+   "square": "B2",
+   "shows": "Hinge beside woven panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "B3",
+   "shows": "Ring handle near pegs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "B4",
+   "shows": "Suspended bowl lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "C1",
+   "shows": "Pot near patched wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "C2",
+   "shows": "Hinged planks at threshold",
+   "wrong": [],
+   "small": [
+    "Blue seam under door and between planks."
+   ]
+  },
+  {
+   "render": 29,
+   "square": "C3",
+   "shows": "Bench end by door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 29,
+   "square": "C4",
+   "shows": "Mugs on runner above trestle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "A1",
+   "shows": "Brace beside window head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "A2",
+   "shows": "Interlaced arch under beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "A3",
+   "shows": "Lamp behind arch apex",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "A4",
+   "shows": "Beam and post on plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "B1",
+   "shows": "Lattice tips by window reveal",
+   "wrong": [],
+   "small": [
+    "Diamond lattice tips extend over the reveal."
+   ]
+  },
+  {
+   "render": 30,
+   "square": "B2",
+   "shows": "Map on left jamb",
+   "wrong": [
+    "Map spans raised arch moulding and flat wall, its rod projects into the opening."
+   ],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "B3",
+   "shows": "Stairs beyond right jamb",
+   "wrong": [
+    "Braid ends with a straight cut leaving the whole right jamb bare."
+   ],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "B4",
+   "shows": "Pale stone next to post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "C1",
+   "shows": "Striped bench on fluted legs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "C2",
+   "shows": "Base below map",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "C3",
+   "shows": "Firewood beside stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 30,
+   "square": "C4",
+   "shows": "Woodpile at bare wall",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Room views and close returns cover the fire and seats, both sides of the kitchen arch, table and door, cupboard, work board, stair flights, loft trusses, bed walls and storage, and the cellar descent, coffers, grate and all shelving."
+}

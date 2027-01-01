@@ -92,12 +92,13 @@ Each new reading replaces the previous result in the table above. Each space mus
 
 | Space | Clear views | Lowest score | Revisit |
 | --- | ---: | ---: | --- |
-| [BathHalls](studies/own/BathHalls.json) | 16 / 22 | 87 | high on the eye, rolled silver, the arched dive, the cold bath, the sluice, worked silver |
+| [ArchHouse](studies/own/ArchHouse.json) | 5 / 30 | 84 | at the fire irons, beneath the west light, the beds to let, the blanket chest, the cellar arch, the cellar grate, the cellar threshold, the cheese press, the common room, the cradle wall, the dish rails, the east niche, the elves' cellar, the gallery door, the kitchen arch, the kitchen, the kneading board, the landing shelf, the loft, the stair, the stone descent, the store wall, the upper flight, the wedding star, through the high pier |
+| [BathHalls](studies/own/BathHalls.json) | 20 / 22 | 90 | rolled silver, worked silver |
 | [BookTunnels](studies/own/BookTunnels.json) | 16 / 18 | 92 | the half cut hall, the reading stand |
 | [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
 | [SculptorsCourt](studies/own/SculptorsCourt.json) | 26 / 26 | 95 | Clear |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
-| [arches](studies/own/arches.json) | 0 / 24 | 58 | above the chimney, along the loft eaves, at the broken road end, at the door, at the loft landing, at the pot hook, at the spring, at the washing line, at the weighing bench, at the west shutters, at the yard fire, behind the loft, beside the punt, from the creek, from the stair, from the yard, on the creek bend, over the porch tiles, the rear infill, through the creek arch, under the mat, under the porch, up the flight, west gable |
+| [arches](studies/own/arches.json) | 10 / 24 | 78 | above the chimney, along the loft eaves, at the door, at the loft landing, at the west shutters, at the yard fire, beside the punt, from the creek, from the stair, from the yard, on the creek bend, over the porch tiles, under the mat, up the flight |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
 | [gemin](studies/own/gemin.json) | 15 / 16 | 93 | leaning bed |
 | [library](studies/own/library.json) | 19 / 25 | 85 | along the worn edge, from the split, over the key, the east return, the rib, where the rib fell |
