@@ -449,14 +449,15 @@ def fold(w=.5, d=.36, h=.10, row="indigo", col=1., n=3, seed=0, soft=1.):
     return m
 
 
-def cushion(w=.5, d=.4, h=.13, row="rose", col=1., stock=None, seed=0):
-    """A stuffed cushion, a pillow or a mattress: full in the middle, its corners drawn out, a corded seam round it and dents where it has been lain on."""
+def cushion(w=.5, d=.4, h=.13, row="rose", col=1., stock=None, seed=0, full=.42):
+    """A stuffed cushion, a pillow or a mattress: full in the middle, its corners drawn out, a corded seam round it and dents where it has been lain on.
+    full: .42 thins to its edges as a pillow does; .15 keeps its height to them, a mattress."""
     m = Mesh()
     R = chance(("cushion", seed, round(w, 2)))
     p = R.uniform(0, 6)
     nx, ny = max(9, min(21, round(w/.055)))|1, max(9, min(15, round(d/.055)))|1
     U, W = np.sin(np.linspace(-1, 1, nx)*math.pi/2), np.sin(np.linspace(-1, 1, ny)*math.pi/2)
-    f = lambda u, v: ((1-abs(u)**(2+w*3))*(1-abs(v)**(2+d*3)))**.42 if max(abs(u), abs(v)) < 1 else 0.
+    f = lambda u, v: ((1-abs(u)**(2+w*3))*(1-abs(v)**(2+d*3)))**full if max(abs(u), abs(v)) < 1 else 0.
     dent = weave.creases(R, w, d, 5, .13*h, .05)
     pull = lambda u, v: 1-.05*(1-abs(v)**3)*(abs(u) > .9)-.05*(1-abs(u)**3)*(abs(v) > .9)
     name = row if row in weave.PLAIN else "sail"

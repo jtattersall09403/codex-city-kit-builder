@@ -410,9 +410,9 @@ def StiltHall(r):
         d(f"CurtainL{i}", lambda i=i: finery.curtain(2.05, 1.12, "teal" if i else "coral", .36, i), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
         d(f"CurtainR{i}", lambda i=i: finery.curtain(2.05, 1.12, "coral" if i else "teal", .28, i+3, rod=False, face=1), (-2.50, y, 1.40), -P2, "the curtain's other half")
         d(f"BlankL{i}", lambda i=i: hang.blanket(1.95, .82, "rose" if i else "sail", .6, .10, 1.05, i+9), (-3.0, y, .44), W, "a blanket")
-        d(f"BlankM{i}", lambda i=i: hang.cushion(1.96, .84, .13, "sail", .85, seed=i), (-3.0, y, 1.53), P2, "a mattress stuffed with reed")
+        d(f"BlankM{i}", lambda i=i: hang.cushion(1.96, .84, .13, "sail", .85, seed=i, full=.15), (-3.0, y, 1.53), P2, "a mattress stuffed with reed")
         d(f"BlankU{i}", lambda i=i: hang.blanket(1.90, .80, "rose" if i == 0 else "indigo", .66, .13, .95, i+13), (-3.0, y, 1.645), W, "a blanket on the upper berth")
-        d(f"BlankP{i}", lambda i=i: hang.cushion(.36, .62, .12, "sail", .95, seed=i+4), (-3.0, y+.74, 1.65), P2, "a pillow")
+        d(f"BlankP{i}", lambda i=i: hang.cushion(.36, .62, .12, "sail", .95, seed=i+4, full=.30), (-3.0, y+.74, 1.65), P2, "a pillow")
     for k in range(4):
         d("Carving", lambda: carved.front(Mesh(), (0, 0, 0), 0., .735, .84, (.86, .80, .68)), (.375+.75*k, 2.7-.35-.055, .03), 0, "a carved stone off a villa's court, set into the counter's front")
     d("HangN2", lambda: hang.hanging(1.1, 1.5, "indigo", 1.3, 44), (-2.35, 4.66, 2.10), N, "blue cloth behind the ancestor")
@@ -479,7 +479,7 @@ def RoseHouse(r):
             craft.member(m, (x*1.875, 0, 0), (x*1.875, 0, 2.42), .15, .15, WOOD, "beam0", arris=.018, col=.80, seed=x+3)
             craft.member(m, (x*1.875, 0, .05), (x*1.875, 0, .0501+.06), .19, .19, WOOD, "beam1", arris=.012, col=.75)
             fittings.brace(m, (x*1.80, 0, 1.72), (x*1.30, 0, 2.30), (0, 1, 0), .11, curve=.10, col=.82)
-            craft.member(m, (x*1.875, 0, 1.525), (x*1.875, 0, 1.575), .168, .168, hang.IRON, "bar", arris=.004, col=np.array(fittings.RUST)*.7)
+            craft.rope(m, [V(x*1.875+.088*a_, .088*b_, 1.50+.028*(k+j/4)) for k in range(4) for j, (a_, b_) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1)))], .014, REED, sides=6, col=(.80, .68, .48))          # a lashing where the lamp's line is tied off
             finery.web(m, (x*1.79, .03, 2.30), (-x, 0, 0), (0, 0, -1), .36, x)
         craft.member(m, (-1.95, 0, 2.38), (1.95, 0, 2.38), .15, .17, WOOD, "beam0", arris=.018, col=.80, seed=9)
         for x in (-.9, -.2, .55):          # forged hooks along it
@@ -518,7 +518,7 @@ def Vault(r):
         m = r.site.made["DVaultLamp"+q]
         low = min(np.asarray(t[0])[..., 2].min() for t in m.parts[hang.IRON.mat])
         m.parts[hang.IRON.mat] = [t for t in m.parts[hang.IRON.mat] if np.asarray(t[0])[..., 2].min() > low+.05]
-        craft.turned(m, (0, 0, low), Z, [(0, .004), (.012, .020), (.030, .026), (.044, .016), (.060, .030), (.085, .052), (.102, .100), (.110, .118)], WOOD, "beam0", sides=12, col=.42)
+        craft.turned(m, (0, 0, low), Z, [(0, .004), (.012, .020), (.030, .026), (.044, .016), (.060, .030), (.085, .052), (.102, .100), (.110, .118)], WOOD, "beam0", sides=12, col=.20)
     for f in r.rec["fires"][-2:]:          # the light leaves it under its foot: from within, the foot's ring draws a hard disc on the boards
         f["light_at"] = [f["at"][0], f["at"][1], f["at"][2]-.62]
 

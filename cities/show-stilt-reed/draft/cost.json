@@ -3263,9 +3263,22 @@
 "middle": [
 0.0,
 0.3,
-21.0
+20.3
 ],
-"radius": 26.0
+"radius": 25.1
+},
+"ARGSrdDRoseHouseCarpetE": {
+"triangles": 700,
+"sheets": [
+"SrFine",
+"SrReed"
+],
+"middle": [
+0.6,
+5.0,
+51.9
+],
+"radius": 53.3
 },
 "ARGSrdDRoseHouseCarpetsN": {
 "triangles": 1460,
@@ -3295,7 +3308,7 @@
 "radius": 38.6
 },
 "ARGSrdDRoseHouseFrame": {
-"triangles": 1638,
+"triangles": 1646,
 "sheets": [
 "SrFine",
 "SrMetal",
@@ -3316,10 +3329,10 @@
 ],
 "middle": [
 -3.5,
--13.5,
-30.1
+-9.2,
+30.2
 ],
-"radius": 36.9
+"radius": 36.3
 },
 "ARGSrdDRoseHouseFrets": {
 "triangles": 2286,
@@ -3329,9 +3342,9 @@
 "middle": [
 0.0,
 0.0,
-208.4
+208.2
 ],
-"radius": 264.4
+"radius": 264.5
 },
 "ARGSrdDRoseHouseHangB": {
 "triangles": 1516,
@@ -3422,9 +3435,9 @@
 "middle": [
 -0.1,
 -13.5,
-106.4
+104.7
 ],
-"radius": 57.0
+"radius": 51.6
 },
 "ARGSrdDRoseHouseRollS": {
 "triangles": 700,
@@ -4689,10 +4702,11 @@
 "radius": 131.0
 },
 "ARGSrdDVaultLampA": {
-"triangles": 960,
+"triangles": 992,
 "sheets": [
 "SrGlass",
 "SrMetal",
+"SrOak",
 "SrReed"
 ],
 "middle": [
@@ -4703,10 +4717,11 @@
 "radius": 55.4
 },
 "ARGSrdDVaultLampB": {
-"triangles": 960,
+"triangles": 992,
 "sheets": [
 "SrGlass",
 "SrMetal",
+"SrOak",
 "SrReed"
 ],
 "middle": [
@@ -6685,7 +6700,7 @@
 "kind": "room"
 },
 "ARGSrdInHall": {
-"triangles": 40286,
+"triangles": 40358,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -6818,7 +6833,7 @@
 "kind": "room"
 },
 "ARGSrdInRose": {
-"triangles": 30782,
+"triangles": 30850,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -9211,7 +9226,7 @@
 "radius": 68.9
 },
 "ARGSrdStiltHall": {
-"triangles": 28489,
+"triangles": 28486,
 "sheets": [
 "SrBeast",
 "SrGlass",
@@ -11756,16 +11771,16 @@
 "radius": 302.1
 },
 "ARGSrdY_StepsW": {
-"triangles": 1078,
+"triangles": 592,
 "sheets": [
 "SrWood"
 ],
 "middle": [
 88.9,
 0.1,
-75.3
+75.7
 ],
-"radius": 176.5
+"radius": 176.7
 },
 "ARGSrdY_SticksB": {
 "triangles": 684,
@@ -11940,7 +11955,7 @@
 "middle": [
 -0.4,
 0.0,
--24.1
+-24.8
 ],
 "radius": 313.0
 },

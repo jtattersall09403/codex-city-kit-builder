@@ -175,5 +175,10 @@
 {"picture": "cities/show-stilt-reed/progress/views/weir-house-3.jpg", "where": "weir-house", "thing": "coil of rope on the deck, right of centre", "fixed": "a working line made fast to its peg, post or deck, as ropes that hang are"},
 {"picture": "cities/show-stilt-reed/progress/views/weir-house-3.jpg", "where": "weir-house", "thing": "potted grass plant, right of the walkway", "fixed": "a growing plant, its pot made fast"},
 {"picture": "cities/show-stilt-reed/progress/views/weir-house-3.jpg", "where": "weir-house", "thing": "short logs stacked by the rail", "fixed": "a stack of firewood, a held store too big to carry"},
-{"picture": "cities/show-stilt-reed/progress/views/weir-house-4.jpg", "where": "weir-house", "none": true}
+{"picture": "cities/show-stilt-reed/progress/views/weir-house-4.jpg", "where": "weir-house", "none": true},
+{"picture": "cities/show-stilt-reed/progress/views/drowned-steps-8.jpg", "where": "RoseHouse", "thing": "two clay jugs on the strapped chest", "item": "Skyrim.esm:0C5348"},
+{"picture": "cities/show-stilt-reed/progress/views/drowned-steps-8.jpg", "where": "RoseHouse", "thing": "clay jug in the crate of straw", "item": "Skyrim.esm:0C5348"},
+{"picture": "cities/show-stilt-reed/progress/views/drowned-steps-8.jpg", "where": "RoseHouse", "thing": "empty gilt picture frames by the stair", "fixed": "frames without pictures nailed up as one lot, a fixture of the shop"},
+{"picture": "cities/show-stilt-reed/progress/views/two-harbours-6.jpg", "where": "Vault", "thing": "shells under the net on the bench, right", "fixed": "the morning's catch lashed down under its net, all one store"},
+{"picture": "cities/show-stilt-reed/progress/views/two-harbours-6.jpg", "where": "Vault", "thing": "ink, candle and book on the shelf over the desk", "item": "Skyrim.esm:0B9BE0"}
 ]

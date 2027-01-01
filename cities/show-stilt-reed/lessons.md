@@ -40,3 +40,7 @@
 | A rib that stood .14 m and more out of a wall shut the whole wall to furniture | Ribs of `mason.stones` .115 m deep |
 | A rope laid round a figure by its widest reach each way stood off in the air | The rope follows the hull of the slice at its height, where a ray that way leaves it |
 | A float of glass tinted over stone was a green ball | `SrFloat`: the light in its foot, the seeds and the lamps on its shoulder painted once round and up |
+| Footings of rounded rock in the water's skin read as floating bars | `mason.footing(cut=True)`: squared stones laid close, their top a hand over the water |
+| A stair whose well ended at the wall had headroom and no landing | A steeper flight begun farther back: well over the whole flight, 0.65 m of floor at its head |
+| Two models whose names differ only by a capital were one file to the game, and the older was drawn | Names that differ by more than a capital |
+| A polygon turned by its first three corners vanished where those stood in a line | Turn it by the area of all its corners |
