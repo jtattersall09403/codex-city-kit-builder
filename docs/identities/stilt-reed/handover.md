@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, lake.py passes solved.py and all three shell families build. The draft records are intermediate. Next rebuild the rooms and place.py, then draw the lake block.
+In hand, hand.py can refresh selected images without drawing the same camera twice. First nine pictures updated. Next draw the missing underwater view and refresh the harbour, then inspect the new lake build.
 
 ## For the lead
 
