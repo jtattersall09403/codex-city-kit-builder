@@ -990,12 +990,12 @@ def fringe(m, P, edge, out, long, seed=0, col=1., every=.026):
         o = np.asarray(out(p), float)
         x = np.cross(Z, o)
         for j in (-1, 0, 1):
-            d, r = unit(o+x*(j*.16+g.normal(0, .10))), .0026
+            d, r = unit(o+x*(j*.16+g.normal(0, .10))), .0046
             l, q = long*(1-.45*w_)*g.uniform(.7, 1.15), p+x*j*.005
             n = np.cross(Z, d)*r
             tri = [q-n, q+n, q+d*l-Z*(q[2]-.006)*.7]
             tri = tri if np.cross(tri[1]-tri[0], tri[2]-tri[0])[2] > 0 else [tri[1], tri[0], tri[2]]
-            m.tris(P.fibre.mat, tri, [(0, v), (.01, v), (.005, v+.01)], np.asarray(col, float)*np.ones(3)*g.uniform(.62, 1.05))
+            m.tris(P.fibre.mat, tri, [(0, v), (.01, v), (.005, v+.01)], np.asarray(col, float)*np.ones(3)*g.uniform(.95, 1.55))
 
 
 def _porch_inside(m, P, d, R, a, age, seed):

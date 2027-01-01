@@ -289,7 +289,7 @@ def tower_room():
         craft.bind(m, q_, (0, 0, 1), .020, 3, P.fibre, .009)
     p_, a_ = L_.wall(T, .62, 1.72, .10)
     m.add(L_.pegs(P, 1.05, ("bag", "coil", "teeth"), 5), p_, a_)          # his own things on the long wall by the desk
-    m.add(L_.scrolls(P, .15, .34, 9, 3), (1.18, -.98, 0), .4)
+    r.apart("Scrolls", lambda: L_.scrolls(P, .15, .34, 9, 3), (1.18, -.98, 0), .4)
     p_, a_ = L_.wall(T, -.62, 1.30, .05)
     L_.rag(m, P, lambda a, b: T.at(-.62+(a-.5)*.42, T.height(1.02+.66*b), -.05), lambda a, b: -T.out(-.62, .3), 77, .62, off=.02)          # a worn place in the wall, patched
     r.day("window-a", (1.45, .7, 2.0), 4., .7)

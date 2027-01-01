@@ -211,7 +211,7 @@ def figure_screen(P):
     for z in (.14, h):
         works.pole(m, (-w/2-.12, 0, z), (w/2+.12, 0, z), .04, P.wood, seed=int(z*4))
     for y in (-1, 1):
-        PT.lit_wall(m, lambda u, t: np.array([(u-.5)*(w-.1)*-y, .012*y, .18+(h-.24)*t]), lambda u, t: np.array([0, y, 0.]), P, 1, 0, order=(1,))
+        PT.lit_wall(m, lambda u, t: np.array([(u-.5)*(w-.1)*-y, .012*y, .18+(h-.24)*t]), lambda u, t: np.array([0, y, 0.]), P, 1, 0, order=(1,), part=(.27, .73))
     m.solid((0, 0, h/2), (w, .2, h))
     return m
 
@@ -366,8 +366,8 @@ def hull_store():
         for s in (1, -1):
             f = lambda px, py, s=s, i=i, x=x: np.array([x+px+.03*math.sin(py*5+i), -.80+s*(.028+.05*(.55-py)+.030*math.sin(px*9+i)*(.55-py)), 2.05-(.55-py)])
             L_.pelt(m, P, f, .92, 1.16, ((.80, .44, .18), (.62, .30, .12), (.88, .54, .26), (.52, .28, .14), (.76, .40, .16))[i], i*2+(s > 0), lambda px, py, s=s: np.array([0, s, .1]))
-    m.add(L_.rolls(P, 4, 1.3, .10, 3), (.55, -1.32, 0), .05)
-    m.add(L_.rolls(P, 2, 1.1, .09, 6), (-1.2, -1.42, 0), -.04)
+    r.apart("RollsA", lambda: L_.rolls(P, 4, 1.3, .10, 3), (.55, -1.32, 0), .05)
+    r.apart("RollsB", lambda: L_.rolls(P, 2, 1.1, .09, 6), (-1.2, -1.42, 0), -.04)
     for i, (x, k) in enumerate(((-2.75, ("coil", "coil", "bag")), (.85, ("coil", "net", "coil")))):
         m.add(L_.pegs(P, 1.2, k, i), (x, 2.02 if i else -2.02, 1.52), 0. if i else math.pi)
     L_.swag(m, P, (2.0, 1.95, 2.0), (3.6, 1.75, 2.0), .8, .5, 4)
@@ -398,7 +398,7 @@ def hull_store():
     m.add(wares.barrel("rice", P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .29, 2), (-3.52, -1.38, 0), .4, tint=.55)
     for i, (x, y) in enumerate(((-.62, -1.52), (.05, -1.62), (-.30, -1.12))):
         m.add(wares.barrel(("rice", "roots", "rice")[i], P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .28, 5+i), (x-1.0, y, 0), i*1.3, tint=.5)
-    for i, (s_, n_) in enumerate(((.07, 44), (.13, 30), (.93, 44), (.87, 30), (.20, 10), (.80, 10))):          # the bilge grows its own garden along the seams
+    for i, (s_, n_) in enumerate(((.07, 30), (.13, 18), (.93, 30), (.87, 18))):          # the bilge grows its own garden along the seams
         TH.moss_on(m, P, [np.asarray(S_(u, s_), float)-np.asarray(out_(u, s_), float)*.06 for u in np.linspace(.03, .97, 24)], n_, 60+i, (.06, .20), (.12, .30), .42)
     r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)

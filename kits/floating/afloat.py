@@ -17,7 +17,7 @@ from shapely.geometry import Point
 
 from lite import collide, cover, craft, works
 from lite.mesh import Mesh
-from things import lock  # noqa: E402
+from things import WEED, lock  # noqa: E402
 
 unit, TAU = craft.unit, math.tau
 Z = np.array([0, 0, 1.])
@@ -400,7 +400,7 @@ def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True, age=(.2, 
         d = unit(-Z*g.uniform(.5, 1.)+o*g.uniform(.25, .9)+t*g.uniform(-1.4, 1.4))
         a = p+Z*(z+g.uniform(-.10, .10))+o*g.uniform(.10, .20)
         k_ = max(.16, min(g.uniform(.26, .52), a[2]+.07))          # down to the water and no farther: what is under it nobody sees
-        for _ in range(5): lock(m, P, a+t*g.uniform(-1.6, 1.6), t, o, g.uniform(.035, .085), min(k_*g.uniform(.45, 1.1), a[2]-.01 if a[2] > .12 else .11), V(.84, .88, .74)*(.50+.55*col*g.uniform(.3, 1.)), g)
+        for _ in range(4): lock(m, P, a+t*g.uniform(-1.6, 1.6), t, o, g.uniform(.035, .085), min(k_*g.uniform(.45, 1.1), a[2]-.01 if a[2] > .12 else .11), V(.84, .88, .74)*(.50+.55*col*g.uniform(.3, 1.)), g)
         if weed and g.random() < .42:                        # sedge that has rooted in the rot
             for _ in range(2):
                 b = p+Z*(z+.02)-o*g.uniform(-.06, .16)+t*g.uniform(-1, 1)
@@ -412,7 +412,9 @@ def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True, age=(.2, 
         if weed and g.random() < .60:
             pts.append(p+o*.24+Z*g.uniform(.0, .16))
     if pts:
-        cover.moss(m, np.array(pts), P.roots, seed=seed, long=(.20, .55), wide=(.22, .46), col=.72)
+        for p in pts:                                        # weed in narrow locks, down to the water: a wide card fills into a block when it is small in the picture
+            o = unit(p*[1, 1, 0]+1e-9)
+            for _ in range(2): lock(m, P, p+np.cross(o, Z)*g.normal(0, .09), np.cross(o, Z), o, g.uniform(.03, .07), max(.08, min(g.uniform(.12, .34), p[2]+.06)), WEED*g.uniform(.5, 1.1), g)
     return m
 
 

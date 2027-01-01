@@ -156,14 +156,14 @@ def low_table(P, l=1.5, w=.80, h=.34, seed=0, round=False):
         cover.bundle(m, ring, .040, P.fibre, tie=.34, sides=7, seed=seed, col=P.age(.1), rope=0)
         for a in np.arange(7)*TAU/7+.3:                     # lashed down hand by hand
             craft.bind(m, spin(a)*w/2+Z*(h-.035), spin(a+TAU/4), .043, 4, P.fibre, .0085, 8)
-        R_, k_ = w/2-.012, P.fibre.tall("cane")*.46           # its top: cane woven close and drawn tight to the rim, sagging a little toward its middle, rubbed dark where bowls stand
+        R_, k_ = w/2-.012, P.fibre.tall("mat")*.40           # its top: fine cane woven in the people's own twill and drawn tight to the rim, sagging a little toward its middle, rubbed dark where bowls stand
         rows = max(2, math.ceil(2*R_/k_))
         for i in range(rows):
             Y = np.linspace(-R_+2*R_*i/rows, -R_+2*R_*(i+1)/rows, 4)
             E = np.sqrt(np.maximum(1e-6, R_*R_-Y*Y))
             G = np.array([[V(x*u, y, h+.004-.012*(1-(x*x*u*u+y*y)/(R_*R_))) for u in np.linspace(-1, 1, 9)] for x, y in zip(E, Y)])
-            C = np.array([[P.age(.15)*(.94-.26*math.exp(-((math.hypot(q[0], q[1])/R_-.5)/.3)**2)*(.6+.4*math.sin(q[0]*9+seed)*math.sin(q[1]*7))-.30*max(0, math.hypot(q[0], q[1])/R_-.90)/.1) for q in r_] for r_ in G])
-            m.grid(P.fibre.mat, G, np.array([[((x*u)/P.fibre.metres*1.9+.2*i, P.fibre.v("cane", .05+.90*(j/3))) for u in np.linspace(-1, 1, 9)] for j, x in enumerate(E)]), C, True)
+            C = np.array([[P.age(.1)*(1.12-.26*math.exp(-((math.hypot(q[0], q[1])/R_-.5)/.3)**2)*(.6+.4*math.sin(q[0]*9+seed)*math.sin(q[1]*7))-.30*max(0, math.hypot(q[0], q[1])/R_-.90)/.1) for q in r_] for r_ in G])
+            m.grid(P.fibre.mat, G, np.array([[((x*u)/P.fibre.metres*2.5+.2*i, P.fibre.v("mat", .03+.94*(j/3))) for u in np.linspace(-1, 1, 9)] for j, x in enumerate(E)]), C, True)
         q = [spin(-a)*w/2*.97+Z*(h-.05) for a in np.linspace(0, TAU, 24, endpoint=False)]
         m.poly(P.fibre.mat, q, [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/w*.9)) for p in q], P.age(.3)*.4)
         m.solid((0, 0, h/2), (w*.75, w*.75, h))

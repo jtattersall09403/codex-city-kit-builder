@@ -230,7 +230,7 @@ def skirt(P, r, z1, z0):
     S = lambda u, t: W.spin(u*TAU)*(r+.06-.10*t+.22*(1-t)**2)+Z*(z0+(z1-z0)*t)
     g = np.random.default_rng(4)
     q = [(float(u), float(z)) for u, z in zip(g.uniform(0, TAU, 60), g.normal(.12, .10, 60))]
-    cover.moss(m, np.array([W.spin(u)*(r+.12)+Z*z for u, z in q]), P.roots, seed=3, long=(.15, .45), wide=(.2, .4), col=.95)
+    [TH.lock(m, P, W.spin(u+d)*(r+.12)+Z*z, W.spin(u+TAU/4), W.spin(u), .05, .10+.25*float(g.random()), TH.WEED*float(g.uniform(.5, 1.1)), g) for u, z in q for d in (-.03, 0, .03)]
     cover.scales(m, S, P.skin, size=.52, seed=5, out=lambda u, t: W.spin(u*TAU)+Z*.1, col=(.70, .78, .70), under=.26)
     for i in range(12):                                     # close stakes round its foot
         a = i*TAU/12+.1
@@ -448,10 +448,11 @@ def shell_room():
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         r.dress("Clams", W.spin(a)*(w-.14)+Z*-.16, a)
     r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))
-    for z_, n_, s_ in ((-.16, 14, 3), (-.55, 8, 5)):          # what grows on the wall of the pool
+    for z_, n_, s_ in ((-.16, 12, 3),):          # what grows on the wall of the pool
         TH.moss_on(m, P, [W.spin(q)*R*1.005+Z*z_ for q in np.linspace(0, TAU, 30)], n_, s_, (.25, .70), (.30, .70), 1.3)
     for i, (a, what) in enumerate(((1.06, ("shell", "shell", "shell")), (2.32, ("shell", "bag", "coil")), (.15, ("shell", "net")))):
-        m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))
+        p_, a_ = L_.wall(T, a, 1.86, .20)
+        r.apart(f"Pegs{i}", lambda what=what, i=i: L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), p_, a_)
     for i, (a, z) in enumerate(((1.18, 2.7),)):
         m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
         r.hold(np.asarray(T.at(a, T.height(z), -.42))-Z*.04)

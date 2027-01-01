@@ -206,9 +206,9 @@ def panel(P, w=2., h=1.8, seed=0, pattern=None, feet=True):
     return m
 
 
-def lit_wall(m, S, out, P, bays, seed=0, order=(5, 0, 5, 1, 5, 2, 5, 3, 5, 4), t0=0., t1=1.):
+def lit_wall(m, S, out, P, bays, seed=0, order=(5, 0, 5, 1, 5, 2, 5, 3, 5, 4), t0=0., t1=1., part=(0., 1.)):
     """Panels of oiled hide with the lamp behind them, or before them: one figure to every other bay. The sheet is sheets/hide.py panels. For a wall's two faces
-    call it twice with the same order, the second with `out` turned."""
+    call it twice with the same order, the second with `out` turned. part: how much of a tall panel's height is shown, from its top, for a screen that is no taller than a man."""
     for i in range(bays):
         k = order[(i+seed) % len(order)]
         two = getattr(P, "lit2", "")                         # two sheets of four tall panels, or one of six: leviathan, heron, tree, plain; boat, fish, plain, plain
@@ -221,5 +221,5 @@ def lit_wall(m, S, out, P, bays, seed=0, order=(5, 0, 5, 1, 5, 2, 5, 3, 5, 4), t
         P_ = np.array([[np.asarray(S((i+u)/bays, t0+(t1-t0)*t), float)+np.asarray(out((i+u)/bays, t))*-.05*math.sin(math.pi*u) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
         N = np.asarray(out((i+.5)/bays, .5), float)
         f = np.cross(P_[0, 1]-P_[0, 0], P_[1, 0]-P_[0, 0]) @ N < 0
-        UV = np.array([[((cell+.016+.968*(1-u if tu else u))/4, 1-((t if tv else 1-t))*.994-.003) if two else (x0+(.012+.976*(1-u if tu else u))/3, y0-((t if tv else 1-t))*.494-.003) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
+        UV = np.array([[((cell+.016+.968*(1-u if tu else u))/4, 1-(part[0]+(t if tv else 1-t)*(part[1]-part[0]))*.994-.003) if two else (x0+(.012+.976*(1-u if tu else u))/3, y0-((t if tv else 1-t))*.494-.003) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
         m.grid(mat, P_, UV, np.array([[tone(u, t) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)]), True, flip=bool(f))

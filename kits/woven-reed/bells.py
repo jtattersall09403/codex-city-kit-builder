@@ -143,7 +143,7 @@ def stopped(P, r=.60, seed=0):
     for i, j in ((0, 4), (3, 7), (1, 5), (2, 6), (0, 3), (4, 7)):
         craft.rope(m, [ends[i]-V(0, .19, 0), (ends[i]+ends[j])/2-V(0, .195+.02*(i % 2), .03), ends[j]-V(0, .19, 0)], .017, F, sides=5, col=.8)
     for i in range(8):
-        craft.bind(m, ends[i]-V(0, .19, 0), V(0, 1, 0), .034, 3, F, .012)
+        craft.bind(m, ends[i]-V(0, .19, 0), V(0, 1, 0), .030, 3, F, .010, 10)
     m.solid((0, 0, 0), (2*r, .4, 2*r))
     return m
 
