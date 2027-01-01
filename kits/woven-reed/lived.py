@@ -158,18 +158,34 @@ def drum(P, r=.20, h=.36, seed=0):
     return m
 
 
-def pearled(m, P, T, z0=.98, z1=1.26, seed=0, off=-.05, n=150):
+def strands(P, n=6, wide=.8, seed=0):
+    """Strings of river pearl hung in loops from a row of pegs, each bead by itself, no two strings of one length. Its pegs are z = 0. 40 triangles a hand of string."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    craft.member(m, V(-wide/2-.06, .02, 0), V(wide/2+.06, .02, 0), .035, .06, P.wood, "board1", arris=.006, col=.6)
+    for i in range(n):
+        x, l, w, r = (i/(n-1)-.5)*wide, g.uniform(.20, .46), g.uniform(.035, .06), g.uniform(.0075, .011)
+        _pole(m, P, (x, .02, 0), (x, -.07, .012), .009, i, sides=5)
+        k = int((2*l+w*3)/(r*2.05))
+        tint = (V(.95, .92, .86), V(.92, .80, .78), V(.72, .88, .86), V(.84, .82, .92))[i % 4]
+        for j in range(k):
+            t = TAU*j/k
+            p = V(x+w*math.sin(t), -.055-.006*math.cos(t), -l/2+l/2*math.cos(t))
+            m.lathe(P.skin.mat, p-Z*r, [(.0008, 0), (r*.95, r*.7), (r*.8, r*1.5), (.0008, r*2)], n=4, col=tint*g.uniform(.7, 1.1))
+    return m
+
+
+def pearled(m, P, T, z0=.98, z1=1.26, seed=0, off=-.05, n=150, clay=True):
     """A band of clay round a room with pieces of pearl shell pressed into it."""
     g = np.random.default_rng(seed)
     A = np.linspace(0, TAU, 49)
     G = np.array([[T.at(a, T.height(z), off-d-.008*math.sin(9*a+3*z)) for a in A] for z, d in ((z0-.03, 0), (z0, .035), ((z0+z1)/2, .045), (z1, .035), (z1+.03, 0))])
     c = np.array([[V(.24, .175, .13)*k*(.85+.2*math.sin(5*a)) for a in A] for k in (.4, .9, 1.05, .95, .5)])
-    m.grid(P.earth, G, np.array([[(a*T.r/3, i*.05) for a in A] for i in range(5)]), c, True, flip=True)
+    if clay: m.grid(P.earth, G, np.array([[(a*T.r/3, i*.05) for a in A] for i in range(5)]), c, True, flip=True)
     from things import valve
     for i in range(n):                                        # whole valves bedded in it, belly out, their rims in the clay
-        a, z, r = TAU*(i+g.uniform(0, .7))/n, g.uniform(z0+.06, z1-.07), g.uniform(.030, .062)
+        a, z, r = TAU*(i+g.uniform(0, .7))/n, g.uniform(z0+.07, z1-.05), g.uniform(.044, .078)
         o = -T.out(a, T.height(z))
-        valve(m, P, T.at(a, T.height(z), off-.040)-Z*r*.8, o, Z+V(*g.normal(0, .5, 3)), r, seed*7+i, (V(.80, 1.0, .98), V(1., .84, .86), V(1., .95, .80), V(.80, .84, 1.))[i % 4]*g.uniform(.72, 1.05))
+        valve(m, P, T.at(a, T.height(z), off-.040)-Z*r*.8, o, Z+V(*g.normal(0, .5, 3)), r, seed*7+i, (V(.80, 1.0, .98), V(1., .84, .86), V(1., .95, .80), V(.80, .84, 1.))[i % 4]*g.uniform(.60, 1.0))
     return m
 
 
@@ -389,7 +405,7 @@ def swag(m, P, a, b, drop=.55, wide=.7, seed=0, floats=True, on=.0):
     for p, d in ((a, -f), (b, f)):
         loose_end(m, p+(o*on+Z*.18*on if on else 0), o if on else d)
     n = max(1, round(np.linalg.norm(b-a)/.9))
-    netting.slung(m, [a+(b-a)*i/n for i in range(n+1)], P.net, drop+.25*wide, P.fibre, slack=1.22, seed=seed, corks=P.wood if floats else None, cell=.10)
+    netting.slung(m, [a+(b-a)*i/n for i in range(n+1)], P.net, drop+.25*wide, P.fibre, slack=1.35, col=.70, seed=seed, corks=P.wood if floats else None, cell=.10)
     return m
 
 
@@ -597,7 +613,7 @@ def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36)
         if left <= 0: break
         c = where(g)
         if c is None: continue
-        k, a0, wide = (int(g.integers(9, 24)), g.uniform(0, TAU), g.uniform(.05, .13)) if g.random() < .7 else (int(g.integers(1, 4)), g.uniform(0, TAU), .10)
+        k, a0, wide = (int(g.integers(9, 24)), g.uniform(0, TAU), g.uniform(.05, .13)) if g.random() < .42 else (int(g.integers(2, 6)), g.uniform(0, TAU), .07)          # or a few whole reeds let fall together
         k = min(k, left)
         old = g.uniform(.05, .7)
         for i in range(k):
@@ -605,9 +621,9 @@ def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36)
             a = a0+g.normal(0, .26)
             d, s_ = spin(a), spin(a+TAU/4)
             q = np.asarray(c, float)+(d*g.normal(0, .09)+s_*g.normal(0, wide))[:2]
-            l, r = g.uniform(.05, .26)*(1.5 if k < 4 else 1.), g.uniform(.0016, .0036)
+            l, r = (g.uniform(.05, .26), g.uniform(.0016, .0036)) if k > 6 else (g.uniform(.22, .78), g.uniform(.0028, .0052))
             if held is not None and not (held(*q) and held(q[0]+d[0]*l/2, q[1]+d[1]*l/2) and held(q[0]-d[0]*l/2, q[1]-d[1]*l/2)): continue
-            bow, t = g.normal(0, .10)*l, P.age(np.clip(old+g.normal(0, .12), 0, 1))*tone*g.uniform(1.0, 2.3)
+            bow, t = g.normal(0, .10 if k > 6 else .05)*l, P.age(np.clip(old+g.normal(0, .12), 0, 1))*tone*g.uniform(1.0, 2.3)
             e0 = .007+.012*g.random()*(k > 6)
             X = [V(*q, e0+.004*math.sin(3*e+i))+d*l*(e-.5)+s_*bow*4*e*(1-e) for e in (0, .5, 1)]
             if z: X = [x+Z*z(x[0], x[1]) for x in X]
@@ -627,19 +643,19 @@ def scraped(P, w=.62, h=.86, seed=0, tone=(.60, .42, .28)):
         for x in (-w/2, w/2):
             _tie(m, P, S(x, z), Z, .06, .06, 3, .007)
     at = lambda x, y: S(x*.98, h/2+.05+y*.92)+V(0, .012*math.sin(x*9), 0)
-    out = [(-w*.40, 0), (w*.40, 0)]
-    for d in (1, -1):
-        pelt(m, P, lambda x, y, d=d: at(x, y)-V(0, .006*d, 0), w*.92, h*.86, np.asarray(tone)*(1 if d > 0 else .6), seed, lambda x, y, d=d: V(0, -d, .1*d), fur=False)
+    if P.pelt:
+        t = np.asarray(tone, float)
+        drape.fur(m, lambda x, y: at(y, x), P.pelt, (h*.80, w*.82), col=tuple(t*.20), rim=tuple(t*.45+V(.22, .19, .145)), seed=seed, long=.030, n=26, lift=.006, loft=.016, legs=.34, out=V(0, -1, .1))
+    else: pelt(m, P, lambda x, y: at(x, y)-V(0, .006, 0), w*.92, h*.86, tone, seed, lambda x, y: V(0, -1, .1), fur=False)
     for x, y in ((-w*.42, h*.33), (w*.42, h*.33), (-w*.42, -h*.31), (w*.42, -h*.31), (0, h*.40), (0, -h*.42)):
         p = at(x, y)
         e = S(math.copysign(w/2, x), p[2]) if abs(x) > .05 else S(x, h if y > 0 else .10)
         for k_ in (-.03, .03):                              # laced to the poles
             craft.rope(m, [p+V(0, -.02, k_), e+V(0, -.02, k_*1.6)], .009, P.fibre, sides=4, tail=False)
-    for t_ in (-.18, .02, .20):
+    for t_ in (-.26, -.15, -.04, .07, .18, .27):
         for s_ in (-1, 1):
-            p = at(s_*w*.36, h*t_)
+            p = at(s_*w*.33, h*t_)
             craft.rope(m, [p+V(0, -.02, 0), S(s_*w/2, p[2]+.03)+V(0, -.02, 0)], .009, P.fibre, sides=4, tail=False)
-    del out
     m.solid((0, -.10, h/2), (w, .24, h))
     return m
 

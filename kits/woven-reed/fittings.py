@@ -437,7 +437,7 @@ def strip(m, P, at, l, yaw, g, r=.03):
         m.grid(P.skin.mat, G, np.array([[(z, P.skin.v("hide", .3+.2*j)) for j in (0, 1)] for _, z, _ in prof]), col*(1. if d > 0 else .6), True, flip=d < 0)
 
 
-def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
+def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell", size=1.):
     """Shells, bones or clay bells on cords from a rail along x at z = 0: they knock together in the wind."""
     m, g = Mesh(), np.random.default_rng(seed)
     _pole(m, P, (-wide/2-.1, 0, 0), (wide/2+.1, 0, 0), .026, seed)
@@ -464,9 +464,9 @@ def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
                 z += .20
             else:
                 from things import valve
-                valve(m, P, p, spin(a), -Z+spin(a+1.6)*g.uniform(-.25, .25), (r_ := .038*g.uniform(.75, 1.25)), (k_ := int(g.integers(999))), (c_ := V(.80, .72, .62)*g.uniform(.6, 1.1)))
+                valve(m, P, p, spin(a), -Z+spin(a+1.6)*g.uniform(-.25, .25), (r_ := .038*size*g.uniform(.75, 1.25)), (k_ := int(g.integers(999))), (c_ := V(.80, .72, .62)*g.uniform(.6, 1.1)))
                 valve(m, P, p, -spin(a), -Z+spin(a+1.6)*.1, r_, k_, c_*.92)          # both halves, shut
-                z += .24
+                z += .24*max(1, size*.75)
     return m
 
 
@@ -479,7 +479,7 @@ def mast(P, h=8.5, seed=0, cloth_row="ochre", stay=None):
     craft.lashing(m, V(0, .05, y+.03), Z, .26, .30, 5, .018, P.fibre)
     for i, x in enumerate((-1.35, 1.35)):
         craft.rope(m, craft.sag(V(0, 0, h-.3), V(x, .12, y+.05+.08*np.sign(x)), .1, 5), .014, P.fibre, sides=4)
-        m.add(strings(P, 4, 1.8, .55, seed+i), (x*.80, .13, y-.10+.09*np.sign(x)))
+        m.add(strings(P, 3, 2.1, .60, seed+i, size=2.3), (x*.80, .13, y-.10+.09*np.sign(x)))
     import lived as L_
     for i, (x0, x1, dz) in enumerate(((-1.35, -.12, 1.15), (.12, 1.35, .95), (-.80, .85, .55))):          # old nets in swags, with their floats
         L_.swag(m, P, V(x0, .15, y-.06+.09*np.sign(x0)), V(x1, .15, y-.06+.09*np.sign(x1)), dz, .55, seed+i)

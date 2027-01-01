@@ -4,19 +4,19 @@
   "tower-and-shell-3.jpg"
  ],
  "renders_sha": [
-  "ce50f554f6134fbb1d117cfb6df792e3a602d9e26e9225f5eb9ce678a90f6bc6",
-  "7007c743b9d5722feb9b0921b696ddeef157deea5e40379f45ef24781f941fcf"
+  "ea5096554a3fbb07e04154f4fe9b510afe5a04ea9aa4e4b3ca68487536072431",
+  "0f98f866a98facad67c9285a4f9f749cdb480ec55d65906116d0021895b69c79"
  ],
  "levels": [
   {
    "render": 1,
    "score": 92,
-   "says": "rich houses and rack; short in weed, draped net and the shell skirt"
+   "says": "rich wicker dome, thatch tower, shell house, rack, boat and lamp; short in draped nets and weed, shell skirt, water dressing of hard-edged pads"
   },
   {
    "render": 2,
    "score": 88,
-   "says": "fine thatch, gallery and traps; short in a door buried by thatch, a flat straw patch and a blunt fence post"
+   "says": "fine thatch courses, gallery, door frame and traps; short in the buried door, flat straw patch, card reed screen and stair to nowhere"
   }
  ],
  "squares": [
@@ -30,9 +30,11 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "woven dome with reed finial and the thatched tower tip beyond",
+   "shows": "wicker dome finial and the thatch spire with reed tuft",
    "wrong": [],
-   "small": []
+   "small": [
+    "finial tufts are thin stiff spikes"
+   ]
   },
   {
    "render": 1,
@@ -51,30 +53,28 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "tree, reed tuft and the left flank of the woven house on its raft",
+   "shows": "wicker dome flank with a straw patch, trees and reeds",
    "wrong": [
-    "a round see-through wicker disc is stuck on the side of the woven house like a flat patch, joined to nothing"
+    "the straw patch is a square-cornered sheet standing off the dome, reading as a stuck-on card"
    ],
-   "small": [
-    "a bright white net panel shows under the house and reads as a hole"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "woven house with a round barred window and log raft, thatched tower behind",
+   "shows": "wicker dome with a round barred window, tower behind, net line",
    "wrong": [],
    "small": [
-    "a ragged dark stain near the top of the weave reads as a hole"
+    "window sits flush with little reveal"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "fish drying rack, reed boat, float lantern and the edge of the shell house",
+   "shows": "fish drying rack, reed boat, shell house side and lamp post",
    "wrong": [],
    "small": [
-    "the rack goods are thin flat strips seen from here"
+    "rack goods read as flat strips at range"
    ]
   },
   {
@@ -98,19 +98,21 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "end of the wattle fence, water lilies and lily pads",
-   "wrong": [],
-   "small": [
-    "the lily pads are flat cut-out shapes with straight edges"
-   ]
+   "shows": "wattle fish fence with net in water, lily pads",
+   "wrong": [
+    "lily pads are flat angular polygons with straight cut edges laid on the water like paper"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "open water with lily pads and a float lantern",
-   "wrong": [],
+   "shows": "open water with lily pads and a floating lamp",
+   "wrong": [
+    "lily pads are flat angular cut-outs, many with straight sides and wedge slits"
+   ],
    "small": [
-    "the lily pads are flat hard-edged polygons"
+    "large stretch of bare milky water"
    ]
   },
   {
@@ -163,13 +165,11 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "reed screen fence, lamp on a lashed post",
+   "shows": "lamp post with lantern, tall reed screen and rails",
    "wrong": [
-    "the rope lashings are stiff rings sitting proud of the rails and wrapping nothing"
+    "the reed screen is flat cards with ragged speckled tips and broken pixels at the edges"
    ],
-   "small": [
-    "the reed screen is flat crossed strips"
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -198,50 +198,45 @@
   {
    "render": 2,
    "square": "B4",
-   "shows": "trees, reed stooks and the top of the drying rack",
+   "shows": "trees, reed stooks and the drying rack top",
    "wrong": [],
-   "small": [
-    "the reed stooks are plain cones"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "two upright timber posts against the reed fence",
-   "wrong": [
-    "the foreground post is a plain square-topped block with a stretched, slanted bark picture"
-   ],
+   "shows": "post stumps, reed fence, sand",
+   "wrong": [],
    "small": [
-    "a small flat woven scrap lies on the ground"
+    "near stump is a plain cylinder with a flat cut top"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "foot of the thatched tower, its woven door and a spill of straw",
+   "shows": "arched door, thatch skirt and a straw patch on the sand",
    "wrong": [
-    "the thatch courses run across the bottom of the door and bury it, so the door could not be opened"
+    "the straw patch on the ground is a flat pale yellow decal with a hard outline",
+    "the door bottom is buried behind a thatch skirt, so it could not be opened"
    ],
-   "small": [
-    "the straw spill is a flat yellow patch painted on the ground"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "tower thatch skirt, the foot of the outside stair and a basket trap",
+   "shows": "thatch base, outside stair, sand and fish traps",
    "wrong": [],
    "small": [
-    "the lowest tread hangs just above the ground"
+    "bare sand in front of the tower"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "basket fish traps, reed stooks and the foot of the drying rack",
+   "shows": "fish traps, reed stooks and rack",
    "wrong": [],
    "small": [
-    "the traps share one shape and one weave picture"
+    "traps are identical"
    ]
   }
  ],

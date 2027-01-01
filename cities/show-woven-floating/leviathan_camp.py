@@ -13,7 +13,7 @@ import woven as W
 from items import ITEMS
 from place import Room, Scene, islets, r3, spin
 from stock import BASE, TUM as P, mesh
-from lite import cover, craft, wares, works
+from lite import beasts, cover, craft, wares, works
 
 TAU = math.tau
 Z = np.array([0, 0, 1.])
@@ -216,6 +216,20 @@ def build():
         sc.put("BenchCamp", F.bench(P, 1.6, .44, .38, 3, .45)[0] if i == 0 else None, (*p[:2], g_(sc, *p[:2])-.02), a+TAU/4, "a seat of bundled reed")
     sc.put("MeatPit", pit(P), (-6.6, 4.9, g_(sc, -6.6, 4.9)-.02), .4, "a wooden lid over the meat pit")
     sc.put("BoneHeap", heap(P), (4.4, 7.8, g_(sc, 4.4, 7.8)-.05), .0, "clean bones, thrown in one place")
+    sill = mesh.Mesh()                                      # a roll of reed along the foot of its end wall, two snapped ribs that lean by it, and teeth on a cord over the door
+    for s_ in (-1, 1):
+        q0, q1 = (b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([x_, s_*y_, 0]) for x_, y_ in ((.34, .95), (-.35, WIDE[0]+.55 if np.ndim(WIDE) else 2.9)))
+        q0, q1 = (q*[1, 1, 0]+[0, 0, g_(sc, *q[:2])+.10] for q in (q0, q1))
+        cover.bundle(sill, [q0, (q0+q1)/2+[0, 0, .02], q1], .13, P.fibre, tie=.5, sides=10, seed=5+s_, row="reed", col=P.age(.5)*.8, rope=.016, turns=3)
+        for j, (e_, l_) in enumerate(((.62, 1.5), (.95, 1.1))):
+            f_ = q0+(q1-q0)*e_+spin(look) @ np.array([.30+.1*j, 0, 0])
+            O.rib(sill, P, f_-[0, 0, .3], f_+spin(look) @ np.array([-.55, 0, 0])+[0, 0, l_], .16, .085, 90+j+s_, broken=.8)
+    tooth = craft.sag(np.array([0, -.52, 0]), np.array([0, .52, 0]), .22, 9)
+    craft.rope(sill, [b+[LINE[0][0], LINE[0][1], 2.05]+spin(look) @ (np.asarray(q_)+[.30, 0, 0]) for q_ in tooth], .010, P.fibre, sides=5)
+    for j, q_ in enumerate(tooth[1:-1]):
+        p_ = b+[LINE[0][0], LINE[0][1], 2.05]+spin(look) @ (np.asarray(q_)+[.31, 0, -.01])
+        beasts.bone(sill, [p_, p_-[0, 0, .07], p_-[0, 0, .15]+spin(look) @ np.array([.02, 0, 0])], np.array([.018, .014, .002]), P.bone, sides=6, col=np.array((.95, .9, .78)), seed=j)
+    sc.put("SillRoll", sill, (0, 0, 0), 0., "a roll of reed along the foot of the wall, ribs leant by it, teeth over the door", big=True)
     sc.put("BoneStrings", F.strings(P, 7, 1.3, 1.9, 4, "bone"), b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([.35, 0, 2.72]), look+TAU/4, "bones on cords over the door")
     for i, (x, y, a) in enumerate(((-16.4, .8, 1.1), (17.0, -1.2, 2.4))):
         sc.put("BoatOld", A.boat(P, 4.8, 1.1, 6, age=.75) if i == 0 else None, (x, y, 0), a, "an old boat of bundled reed")

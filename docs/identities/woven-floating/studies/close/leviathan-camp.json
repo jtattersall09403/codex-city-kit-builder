@@ -6,12 +6,12 @@
   "leviathan-camp-4.jpg"
  ],
  "renders_sha": [
-  "d9ed40a420cb31a319656b54f8008a2164e6ffd32efbc548b3278cc4057698df",
-  "479f03b53a170bfcff2ea2c67dc60f9dc2fa784085ea27ca5aff8d22be722285"
+  "4386101d9f508231dc97a3cb3a4a534fdce66b8461fd5dc7a1cc13c215bd5446",
+  "27f69461772b28160013276f95df457994e55bc9168fafce2aee970fe62e5345"
  ],
  "whole": {
-  "score": 83,
-  "says": "well composed and full; study richer in the skull, creased sewn hides and worked mud; ours skull and jaw are faceted and crumpled"
+  "score": 85,
+  "says": "well composed and full; study richer in the skull and jaw, creased sewn hides and worked mud; ours skull is faceted and streaked"
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     4.0
    ],
    "render": 1,
-   "there": "drying racks with lashed poles and netted hams",
-   "says": "level: rack and lashings as good or better; split fish are goods",
+   "there": "drying rack: lashed posts and poles, netted hams and strips, rope",
+   "says": "level: lashings as good or better; fish are goods",
    "score": 98
   },
   {
@@ -38,8 +38,8 @@
     5.0
    ],
    "render": 1,
-   "there": "spiked rib, straw hoop, hide roof and bone pieces",
-   "says": "study richer in sculpted vertebrae and worn creased hide; ours bone smeared and hide flat",
+   "there": "spiked rib over the roof, bundled arch, hide, spine pieces",
+   "says": "study richer in sculpted vertebrae and creased worn hide; ours plain cones on a smooth rim",
    "score": 85
   },
   {
@@ -52,9 +52,9 @@
     4.0
    ],
    "render": 1,
-   "there": "spiked spine heap on the straw hoop with rail of bone pegs",
-   "says": "study richer in a clear jointed spine and thick straw; ours crest is a jumble of smooth cones",
-   "score": 85
+   "there": "spine crest on the bound arch, hung bone strings on a rail",
+   "says": "study richer in one clear jointed spine and thick straw; ours crest a jumble of cones",
+   "score": 86
   },
   {
    "square": "A4",
@@ -66,7 +66,7 @@
     4.1
    ],
    "render": 1,
-   "there": "far drying rack with hams and lashings",
+   "there": "far drying rack with netted hams and lashings",
    "says": "ours richer than the study rack",
    "score": 100
   },
@@ -80,8 +80,8 @@
     5.2
    ],
    "render": 1,
-   "there": "rack of netted hams, reeds and the skull horn",
-   "says": "racks and hams level; study has denser reeds",
+   "there": "rack of netted hams and strips, reeds, skull horn",
+   "says": "level in racks and hams; study has denser reeds and creased hams",
    "score": 95
   },
   {
@@ -94,8 +94,8 @@
     6.9
    ],
    "render": 1,
-   "there": "skull, spine spikes, straw post and hide",
-   "says": "study far richer: eye sockets, teeth, worn vertebrae, stitched creased hide; ours skull is a crumpled faceted lump with smeared texture",
+   "there": "skull top and horns, spine spikes, straw post, hide",
+   "says": "study far richer: eye sockets, teeth, jointed vertebrae, stitched creased hide; ours skull a faceted streaked lump",
    "score": 70
   },
   {
@@ -108,8 +108,8 @@
     7.0
    ],
    "render": 1,
-   "there": "hide door, bound double arch, patches and hung bone pegs",
-   "says": "study richer in creased torn patches, raised stitching and fishbone and tooth strings; ours patches flat with dash stitches",
+   "there": "hide door in a bound double arch, patches, hung bone pegs",
+   "says": "study richer in creased torn patches, raised stitches, fishbone and tooth strings; ours patches flat with dash stitches",
    "score": 82
   },
   {
@@ -122,7 +122,7 @@
     7.0
    ],
    "render": 1,
-   "there": "straw post, tusk, hide, hams, fish trap, baskets and jars",
+   "there": "straw post, tusk, rack of hams, hide, fish trap, baskets, jars",
    "says": "ours fuller in wares; study richer in the hide laced on its frame and the fire",
    "score": 94
   },
@@ -137,7 +137,7 @@
    ],
    "render": 1,
    "there": "lower jaw and teeth lying on earth",
-   "says": "study far richer: individual pointed teeth and weathered bone; ours jaw is blocky faceted wedges",
+   "says": "study far richer in separate sharp teeth and weathered bone; ours jaw is faceted streaked wedges",
    "score": 68
   },
   {
@@ -150,8 +150,8 @@
     7.6
    ],
    "render": 1,
-   "there": "jaw end and the banked foot of the straw post",
-   "says": "study richer in leaning ribs, a bound reed sill and caked mud up the foot; ours has little joinery there",
+   "there": "jaw end, bound straw post foot, banked earth, bones",
+   "says": "study richer in leaning ribs, bound reed sill and caked mud; ours little joinery there",
    "score": 80
   },
   {
@@ -164,9 +164,9 @@
     7.6
    ],
    "render": 1,
-   "there": "wall foot with posts, rail, patched hide and banked earth",
-   "says": "study richer in mud splashed and caked up the stitched hide and lashed rails; ours hide is clean and flat",
-   "score": 82
+   "there": "wall foot with posts, rail, patched hide, banked earth",
+   "says": "study richer in mud caked up the stitched hide and lashed rails; ours hide clean and flat",
+   "score": 83
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     7.8
    ],
    "render": 1,
-   "there": "post foot, tusk, fish trap, baskets, painted jars and bones",
+   "there": "post foot, tusk, fish trap, baskets, painted jars, bones",
    "says": "ours richer in wares; ground and puddles not counted",
    "score": 100
   }
  ],
- "whole_sha": "585d5de453c54201b9c0feb3392b0de32023468713a95ebb94ed21e064c8b451"
+ "whole_sha": "68cc052e162d985ac16596ce4ad427cb627d58ba6a74d973ae92017ad0c17380"
 }

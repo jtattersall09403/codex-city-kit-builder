@@ -47,7 +47,7 @@ def cut_end(m, P, at, way, r, seed=0, col=(1., .84, .58), dark=.16):
         for j in range(-3, 4):
             c = V((i+.5*(j % 2))*d, j*d*.87)+g.normal(0, d*.07, 2)
             if np.hypot(*c) > r*.90: continue
-            q, h = d*g.uniform(.40, .52), g.uniform(.002, .022)
+            q, h = d*g.uniform(.40, .52), g.uniform(.002, .030)+(g.random() < .25)*g.uniform(.02, .07)
             p, a, tone = at+x*c[0]+y*c[1]+o*h, g.uniform(0, 1), np.asarray(col)*g.uniform(.62, 1.1)
             ring, pith = disc(p, q, 6, a), disc(p-o*.002, q*.45, 6, a)
             for k in range(6):

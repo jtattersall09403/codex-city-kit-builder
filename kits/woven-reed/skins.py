@@ -265,13 +265,13 @@ def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=Non
     q = _hides(L, H, size, seed, shape(L, H) if shape else None)
     back = shape(L, H) if shape else __import__("shapely").box(0, 0, L, H)          # an old hide behind them all, so that no gap shows the day
     sewn(m, P, at, way, [back.buffer(-.004)], [np.array((.10, .065, .04))], seed, .55, 0, .9, 0, lap=-.012)
-    c = [np.asarray(tones[int(g.integers(len(tones)))])*g.uniform(.66, 1.38)*(1-.22*age) for _ in q]
+    c = [np.asarray(tones[int(g.integers(len(tones)))])*g.uniform(.66, 1.38)*(1-.22*age)*V(.80, .90, 1.04) for _ in q]
     bite = lambda p: p+V(.016*math.sin(p[1]*37+p[0]*11)+.010*math.sin(p[1]*83), .016*math.sin(p[0]*41+p[1]*13)+.010*math.sin(p[0]*79))          # each laps the next, and its edge was torn, not ruled
     from shapely import Polygon
     seams = q
     lapped = [Polygon([bite(np.array(p)) for p in e.buffer(.030, join_style="mitre").segmentize(.30).exterior.coords]).buffer(0) & back for e in q]
     q = [n if n.geom_type == "Polygon" else e for n, e in zip(lapped, q)]
-    return sewn(m, P, at, way, q, c, seed, cell, stitch*1.1, lap=.030, grow=1.55, thread=.95, seams=seams, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
+    return sewn(m, P, at, way, q, c, seed, cell, stitch*.62, lap=.030, grow=1.75, thread=1.35, seams=seams, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
 
 
 def planks(m, S, out, P, seed=0, wide=.27, tone=.078, long=1.6, foot=0., slime=True, lift=.022):

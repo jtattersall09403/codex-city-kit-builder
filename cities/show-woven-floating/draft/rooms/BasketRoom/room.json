@@ -320,10 +320,10 @@
    "role": "store",
    "id": "store6-spot",
    "position": [
-    0.88,
-    1.646,
+    0.665,
+    1.615,
     0.0,
-    2.651
+    2.751
    ],
    "extent": [
     0.493,
@@ -1054,7 +1054,37 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/194a64cd517a53b0",
+   "id": "show-woven-floating/95635cdd73c95859",
+   "mesh": "ARGWfDressJars34",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.066,
+    2.743,
+    -0.035
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/b80348cacd5610fa",
+   "mesh": "ARGWfDressBaskets02",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.171,
+    2.7,
+    -0.035
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/91541d270dc91cfd",
    "mesh": "ARGWfDressBaskets09",
    "type": "STAT",
    "slot": null,
@@ -1069,7 +1099,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/6491839bddee84a9",
+   "id": "show-woven-floating/3a818ce96a8436ce",
    "mesh": "ARGWfDressBaskets33",
    "type": "STAT",
    "slot": null,
@@ -1084,7 +1114,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/0f5dac05abfa2f58",
+   "id": "show-woven-floating/dda041b50ecae708",
    "mesh": "ARGWfDressBasketroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -1100,10 +1130,10 @@
   }
  ],
  "cost": {
-  "triangles": 48454,
+  "triangles": 48485,
   "draws": 10,
-  "placed": 33,
+  "placed": 35,
   "models": 2,
-  "solids": 61
+  "solids": 63
  }
 }

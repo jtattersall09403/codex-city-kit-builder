@@ -692,7 +692,7 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
             u0, u1 = i/path.bays, (i+1)/path.bays
             tall = .155 if not any(math.floor(q*path.bays) == i and (sd < 0) == (s == 0) for q, sd in windows) else .155*.52          # under a window it stops at the sill
             f = (lambda u, t, u0=u0, u1=u1, s=s, tall=tall: Sf(u0+(u1-u0)*u, abs(s-.001-t*tall))-out(.5, abs(s-.05))*.01)
-            cover.skin(m, f, P.fibre, "mat", lambda u, t, s=s: inn((u0+u1)/2, abs(s-.08)), wide=.6, high=.35, col=lambda u, t: P.age(age+.2)*(.36+.30*t+.08*((i+s) % 2)), seed=seed+i+9*s) if kind != "bone" and skin != "plank" else None
+            cover.skin(m, f, P.fibre, "mat", lambda u, t, s=s: inn((u0+u1)/2, abs(s-.08)), wide=.6, high=.35, col=lambda u, t: P.age(age+.2)*(.36+.30*t+.08*((i+s) % 2)), seed=seed+i+9*s) if skin != "plank" else None
     if kind == "reed" and skin not in ("plank", "hide") and np.mean(path.w) > 4.4:          # a great hall is ceiled with mats, bay by bay, tied up to rods
         for i in range(path.bays):
             u0, u1 = (i+.10)/path.bays, (i+.90)/path.bays
@@ -969,7 +969,7 @@ def mud_foot(m, P, T, high=.85, seed=0, gap=None):
     A = np.linspace(a0, a1, 41)
     top = lambda a: high*(1+.16*math.sin(a*5+seed)+.10*math.sin(a*13+2*seed))
     G = np.array([[T.at(a, T.height(max(.005, top(a)*q)), -(.070+.018*math.sin(a*11+q*5+seed))*(1 if q < 1 else .5)-.03*(1-q)**2) for a in A] for q in (0, .22, .5, .78, 1.)])
-    C = np.array([[V(.62, .52, .44)*(w*(.80+.25*math.sin(a*7+w*9+seed)*math.sin(a*3))) for a in A] for w in (.42, .70, .95, 1.05, .70)])
+    C = np.array([[V(.50, .50, .48)*(w*(.80+.25*math.sin(a*7+w*9+seed)*math.sin(a*3))) for a in A] for w in (.42, .70, .95, 1.05, .70)])
     m.grid(P.earth, G, np.array([[(a*T.r/2.2, q) for a in A] for q in np.array((0, .2, .45, .7, .9))*high/2.2]), C, True, flip=True)
 
 
@@ -977,8 +977,10 @@ def torn_mat(m, P, at, yaw, w, d, z=.012, seed=0, row_tone=.8):
     """A mat on a floor that feet have been over for years: its corners gone, its ends let out into loose reed, never square to the next. About 90 triangles."""
     g = np.random.default_rng(seed)
     x, y = spin(yaw), spin(yaw+TAU/4)
-    n, k = max(5, round(w/.15)), max(5, round(d/.14))
-    lip = lambda t, s: 1-.10*abs(math.sin(t*9+s))**3-.16*max(0, abs(2*t-1)-.72)
+    fine = 2.3                                                   # a mat for the floor is of thinner reed than one for a wall
+    folds = max(2, math.ceil(d/(P.fibre.tall("mat")/fine)))
+    n, k = max(5, round(w/.15)), folds*2
+    lip = lambda t, s: 1-.045*abs(math.sin(t*9+s))**3-.05*max(0, abs(2*t-1)-.80)
     curl = int(g.integers(4)) if g.random() < .7 else -1          # a corner that a foot has turned up
     up = lambda i, j: .035*max(0, 1-math.hypot((i/n if curl % 2 else 1-i/n)*w/.30, (j/k if curl > 1 else 1-j/k)*d/.30))**1.4 if curl >= 0 else 0.
     G = np.array([[Z*up(i, j)+V(*at, z)+x*w*(i/n-.5)*lip(j/k, seed)+y*d*(j/k-.5)*lip(i/n, seed+2)+Z*(.010*max(0, math.sin(i*2.1+j*1.7+seed))**3) for i in range(n+1)] for j in range(k+1)])
@@ -989,8 +991,8 @@ def torn_mat(m, P, at, yaw, w, d, z=.012, seed=0, row_tone=.8):
     D_ = (np.stack([np.r_[U_[0], U_[1:, -1], U_[-1, -2::-1], U_[-2::-1, 0]], np.r_[G[0], G[1:, -1], G[-1, -2::-1], G[-2::-1, 0]]*[1, 1, 0]+Z*.003])+Z*.0025)
     m.grid(P.fibre.mat, D_, np.zeros((2, 2*(n+k)+1, 2))+[.1, P.fibre.v("reed", .03)], .10, True, flip=bool(np.cross(D_[0, 1]-D_[0, 0], D_[1, 0]-D_[0, 0])[2] < 0))
     st = P.fibre
-    high = st.tall("mat")
-    UV = np.array([[(i/n*w/st.metres+.13*seed, st.v("mat", .03+.94*abs((j/k*d/high) % 2-1))) for i in range(n+1)] for j in range(k+1)])
+    high = d/folds
+    UV = np.array([[(i/n*w/st.metres*fine+.13*seed, st.v("mat", .03+.94*abs((j/k*d/high) % 2-1))) for i in range(n+1)] for j in range(k+1)])
     C = np.array([[P.age(.45)*row_tone*(.50+.45*math.sin(math.pi*min(1, max(0, i/n)))**.5*math.sin(math.pi*j/k*.9+.15)**.5)*g.uniform(.86, 1.1) for i in range(n+1)] for j in range(k+1)])
     m.grid(st.mat, G, UV, C, True)
     for E, I in ((G[:, 0], G[:, 1]), (G[:, -1], G[:, -2])):          # its two sides turned under and worked flat: a hem two fingers wide that wears through in places
@@ -1026,18 +1028,18 @@ def rafters(m, P, T, z, top, n=9, seed=0, age=.6):
 
 def round_mat(m, P, R, z=.014, age=.1, seed=0):
     """A mat woven square and cut round, bound at its edge, its middle on (0, 0)."""
-    w = P.fibre.tall("mat")
+    w = P.fibre.tall("mat")/2.
     n = math.ceil(2*R/w)
     K_ = np.linspace(-1, 1, max(3, round(R/.28)*2+1))
     for i in range(n):
         y0, y1 = -n*w/2+i*w, -n*w/2+(i+1)*w
-        Y = np.linspace(y0, y1, 5)
+        Y = np.linspace(y0, y1, 4)
         X = np.sqrt(np.maximum(0, R*R-np.clip(Y, -R, R)**2))
         va, vb = P.fibre.v("mat", .04), P.fibre.v("mat", .96)
         G = np.array([[V(x*k, np.clip(y, -R, R), z) for k in K_] for x, y in zip(X, Y)])
-        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in K_] for x, y in zip(X, Y)]), np.array([[P.age(age+.2)*(.84-.07*(i % 2))*(.86+.17*math.sin(q[0]*2.3+seed)*math.sin(q[1]*1.9+2*seed)-.20*math.exp(-((math.hypot(q[0], q[1])/R-.45)/.22)**2)*(.5+.5*math.sin(math.atan2(q[1], q[0])*2+seed))) for q in r] for r in G]), True)
+        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in K_] for x, y in zip(X, Y)]), np.array([[P.age(age+.2)*(.84-.07*(i % 2))*(.86+.17*math.sin(q[0]*2.3+seed)*math.sin(q[1]*1.9+2*seed)-.20*math.exp(-((math.hypot(q[0], q[1])/R-.45)/.22)**2)*(.5+.5*math.sin(math.atan2(q[1], q[0])*2+seed))) for q in r] for r in G]), True)
     cover.bundle(m, [spin(a)*R+Z*(z+.001) for a in np.linspace(0, TAU, 21)], .012, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
-    fringe(m, P, [spin(a)*(R+.006)+Z*(z+.010) for a in np.linspace(0, TAU, 120)], lambda p: unit(p*[1, 1, 0]), .075, seed, P.age(age+.1))
+    fringe(m, P, [spin(a)*(R+.006)+Z*(z+.010) for a in np.linspace(0, TAU, 120)], lambda p: unit(p*[1, 1, 0]), .065, seed, P.age(age+.1), every=.034)
 
 
 def fringe(m, P, edge, out, long, seed=0, col=1., every=.026):

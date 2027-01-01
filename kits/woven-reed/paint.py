@@ -238,7 +238,7 @@ def lit_wall(m, S, out, P, bays, seed=0, order=(5, 0, 5, 1, 5, 2, 5, 3, 5, 4), t
         tu, tv = bool((i//len(order)+i//2) % 2) and k in (3, 5), k == 5 and (i//2) % 2 == 1          # a plain hide hangs either way round, a shoal swims either way
         n, h, g = 6, 9, np.random.default_rng(seed*97+i+int(order[0])*13)
         dark, warm, a_, b_ = g.uniform(.72, 1.05), g.uniform(-.06, .10), g.uniform(0, 6), g.uniform(0, 6)          # each hide is its own: how thick, how smoked, where it was stained
-        tone = lambda u, t: np.array([1., .93-warm, .86-1.6*warm])*dark*(.46+.54*math.sin(math.pi*u)**.6)*(.50+.50*min(1, t/.16))*(.55+.45*min(1, (1-t)/.14))*(1-.22*max(0, math.sin(u*5+a_)*math.sin(t*7+b_)))
+        tone = lambda u, t: np.array([1., .93-warm, .86-1.6*warm])*dark*(.46+.54*math.sin(math.pi*u)**.6)*(.50+.50*min(1, t/.16))*(.55+.45*min(1, (1-t)/.14))*(1-.22*max(0, math.sin(u*5+a_)*math.sin(t*7+b_)))*(1-.50*np.clip((t-.66+.05*math.sin(u*4+a_))/.16, 0, 1)*np.array([.7, 1., 1.2]))
         P_ = np.array([[np.asarray(S((i+u)/bays, t0+(t1-t0)*t), float)+np.asarray(out((i+u)/bays, t))*-.05*math.sin(math.pi*u) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
         N = np.asarray(out((i+.5)/bays, .5), float)
         f = np.cross(P_[0, 1]-P_[0, 0], P_[1, 0]-P_[0, 0]) @ N < 0

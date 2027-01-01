@@ -353,6 +353,12 @@ def tower_hall():
     for i, (a0_, a9_, z, k_) in enumerate(((a1+.7, a1+1.5, 4.35, "herb"), (a1+1.7, a1+2.5, 4.45, "both"), (a1+2.7, a1+3.5, 4.35, "fish"), (a1-1.5, a1-.6, 4.3, "herb"))):
         L_.line(m, P, under(a0_, z, .30), under(a9_, z, .30), k_, 21+i)
     L_.swag(m, P, under(1.75, 4.95, .55), under(2.45, 4.95, .55), .45, .5, 5, on=.5)          # over the beds, never over a stair's head
+    fr_ = mesh.Mesh()                                       # the gallery's mat hangs its ends over the edge, and shells hang under it
+    A_ = np.linspace(a1+.54, a1+4.2, 26)
+    A.tufts(fr_, P, [W.spin(a_)*(T.radius(z1)-1.58)+Z*(z1-.10) for a_ in A_], [-W.spin(a_) for a_ in A_], .17, (.16, .34), 4, 14, (.74, .58, .36), .05)
+    r.apart("GalleryFringe", lambda: fr_, (0, 0, 0))
+    for i, a_ in enumerate((a1+1.05, a1+1.85, a1+2.55, a1+3.45)):
+        m.add(F.strings(P, 4, .9, .6, 30+i, "shell" if i % 2 else "bone"), W.spin(a_)*(T.radius(z1)-1.50)+Z*(z1-.18), a_-TAU/4)
     boat_, p0 = A.boat(P, 2.5, .56, 5, age=.45), np.array([-1.15, 1.15, 3.95])
     m.add(boat_, p0, .55)
     for e in (-.95, .95):
@@ -430,7 +436,9 @@ def basket_room():
         m.add(L_.pegs(P, 1.2 if len(what) == 3 else .8, what, i), *L_.wall(T, a, 1.78, .20))
     m.add(L_.pegs(P, 1.1, ("shell", "gourd", "teeth"), 12), *L_.wall(T, 2.05, 2.28, .20))
     L_.across(m, P, T, 1.9, 1.2, 2.75, "herb", 5, .42)
-    for i, a in enumerate((1.50, 1.55, 1.60)):              # the long cane shafts of their gaffs, heads stored elsewhere
+    for i, (k_, a_) in enumerate((("Jars", 1.20), ("Baskets", 1.98))):
+        r.dress(k_, *L_.wall(T, a_, .02, .12))
+    for i, a in enumerate(()):              # the long cane shafts of their gaffs, heads stored elsewhere
         works.pole(m, W.spin(a)*2.62+Z*.02, T.at(a+.02, T.height(2.25), -.22), .018, P.wood, seed=i, sides=5)
     r.stores(P, 3.20, 2.62, 2, 4)
     r.stores(P, 1.06, 2.60, 6, 2)
@@ -482,17 +490,21 @@ def shell_room():
     T = W.Turn(R, SHELL["h"]-.24, "dome")
     import dress
     dress.DRESS["PearlBand"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.13, 1.44, 5, n=66)
-    TH.hang(m, "DressPearlBand", (0, 0, 0), 0.)
+    dress.DRESS["PearlBandB"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.13, 1.44, 9, n=54, clay=False)
+    TH.hang(m, "DressPearlBand", (0, 0, 0), 0.), TH.hang(m, "DressPearlBandB", (0, 0, 0), 0.)
+    for i, a_ in enumerate((2.62, .74)):                    # what is strung and waits for a buyer, over each bench
+        p_, t_ = L_.wall(T, a_, 1.50, .10)
+        r.apart(f"Pearls{i}", lambda i=i: L_.strands(P, 5, .85, 3+i), p_, t_)
     for i, (q, y_, w_, d_) in enumerate(((2.45, .3, 1.2, .8), (1.15, 1.2, 1.0, .7), (3.75, .9, 1.1, .7), (-.35, .2, .9, .7))):
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.85), q+y_, w_, d_, .014+.002*i, 71+i, (.85, .65, .75, .6)[i])
     for i, (q, t_, w_, d_) in enumerate(((2.95, .5, 1.1, .7), (.35, 1.9, 1.0, .7))):
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .024, 51+i, (.8, .6)[i])
     for i in range(26):                                     # the pool's own wall: stakes driven side by side into the clay with withies through them, open on the lagoon's side for whoever swims in
         q_ = -1.05+i*(TAU-1.0)/25
-        works.pole(m, W.spin(q_)*(w+.16)-Z*2.66, W.spin(q_)*(w+.13)-Z*.14, .052+.012*math.sin(i*2.), P.wood, seed=i, sides=6, col=np.array((.34, .62, .50)))
+        works.pole(m, W.spin(q_)*(w+.16)-Z*2.66, W.spin(q_)*(w+.13)-Z*.14, .052+.012*math.sin(i*2.), P.wood, seed=i, sides=6, col=np.array((.22, .36, .29)))
     for j in range(11):
         A_ = np.linspace(-1.08, TAU-2.02, 40)
-        TH.rod(m, P, [W.spin(a_)*(w+.15+.055*(-1)**(k_+j))-Z*(.30+.21*j+.02*math.sin(a_*3+j)) for k_, a_ in enumerate(A_)], .030, np.array((.30, .56, .44))*(.75+.3*(j % 3)/2), sides=3)
+        TH.rod(m, P, [W.spin(a_)*(w+.15+.055*(-1)**(k_+j))-Z*(.30+.21*j+.02*math.sin(a_*3+j)) for k_, a_ in enumerate(A_)], .030, np.array((.13, .24, .19))*(.75+.3*(j % 3)/2), sides=3)
     for i in range(12):
         q_ = -.9+i*.44
         for z_ in (.34, .50): TH.lock(m, P, W.spin(q_+z_*.2)*(w+.05)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, (.30, .62, .30), g)
@@ -516,7 +528,7 @@ def shell_room():
     r.litter(P, 6, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
     for i, a in enumerate((.9, 3.6)):
         r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 3.6, 1., "the lagoon's own light, thrown up on the wall")
-    r.waters.append(dict(id="lagoon", at=[0, 0, -.55], radius=R, colour=[.12, .46, .36], what="the lagoon, clear and lit by the lamps, open under the wall to a swimmer"))
+    r.waters.append(dict(id="lagoon", at=[0, 0, -.55], radius=R, colour=[.10, .52, .41], what="the lagoon, clear and lit by the lamps, open under the wall to a swimmer"))
     m.add(F.ladder(P, 2.3, .46, .13, .35), W.spin(.0)*(w-.02)-Z*2.3, TAU/4)
     for i, (q, l) in enumerate(((2.75, 1.5), (.62, 1.5))):
         r.add(F.low_table(P, l, .56, .66, 3+i), W.spin(q)*(R-.52), q-TAU/4, id=f"bench{i+1}")

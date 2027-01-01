@@ -4,26 +4,26 @@
   "leviathan-camp-4.jpg"
  ],
  "renders_sha": [
-  "d9ed40a420cb31a319656b54f8008a2164e6ffd32efbc548b3278cc4057698df",
-  "479f03b53a170bfcff2ea2c67dc60f9dc2fa784085ea27ca5aff8d22be722285"
+  "4386101d9f508231dc97a3cb3a4a534fdce66b8461fd5dc7a1cc13c215bd5446",
+  "27f69461772b28160013276f95df457994e55bc9168fafce2aee970fe62e5345"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 83,
-   "says": "racks, arch, jars and baskets level; short in the faceted crumpled skull and jaw, flat sewn hide and unworked mud"
+   "score": 87,
+   "says": "racks, arch, door, jars and baskets level; short in the faceted streaked skull and jaw, flat sewn hide and unworked mud"
   },
   {
    "render": 2,
    "score": 90,
-   "says": "ribs, lashings, fire and racks well built; short in flat hide patches, the noisy crest and broken rib ends"
+   "says": "ribs, lashings, fire and racks well built; short in flat hide patches, noisy crest, broken rib ends and plain ground"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "drying racks with hams and lashed poles against sky and tree",
+   "shows": "drying racks with netted hams and lashed poles before a tree",
    "wrong": [],
    "small": []
   },
@@ -53,27 +53,29 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "stiff brown mat hung on a rack beside the skull and hams",
+   "shows": "hung thick pelt on a rail, the skull and its horn, hams behind",
    "wrong": [
-    "skull is built of flat angular facets with a smeared texture, clearly low in form"
+    "the skull is built of flat angular facets with a streaked smeared texture, like folded paper"
    ],
    "small": [
-    "hung mat is a thick stiff slab"
+    "hung pelt is a thick stiff slab"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "skull head, bone spikes and the lashed straw post",
+   "shows": "skull with horns, spine spikes, lashed straw post and hide wall",
    "wrong": [
-    "skull top is a crumpled folded surface with no readable eye socket, and its horn runs into the hut wall"
+    "skull top is a faceted crumpled surface with no clear eye socket; horns are cones stuck on"
    ],
-   "small": []
+   "small": [
+    "spine spikes are identical cones"
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "hide door in a bound arch with hung bone pegs and a tusk",
+   "shows": "hide door in a bound arch, hung bone pegs, tusk and rope bands",
    "wrong": [],
    "small": [
     "stitches are rows of black dashes on flat patches"
@@ -82,27 +84,29 @@
   {
    "render": 1,
    "square": "B4",
-   "shows": "fish trap, baskets, painted jars, hams and a smoky lean-to",
+   "shows": "fish trap, baskets, painted jars, hams and a smoky netted lean-to",
    "wrong": [],
    "small": [
-    "smoke is a flat grey sheet"
+    "smoke is a flat grey wash"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "lower jaw lying in the earth beside the hung mat",
+   "shows": "lower jaw and teeth lying on the earth beside the hung pelt",
    "wrong": [
-    "jaw and teeth are blocky faceted wedges, sunk flat into the ground"
+    "jaw and teeth are flat-faceted wedges with striped smeared texture, the jaw sunk into the ground"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "jaw end, bare earth, a few bones and grey stones",
+   "shows": "jaw bar, bare earth, a few bones, sticks and grey stones",
    "wrong": [],
-   "small": []
+   "small": [
+    "loose bones and stones are plain stuck-on shapes"
+   ]
   },
   {
    "render": 1,
@@ -125,7 +129,7 @@
   {
    "render": 2,
    "square": "A1",
-   "shows": "patched hide roof, a bone rib and its rope lashing",
+   "shows": "patched hide roof, a bone rib with rope lashing",
    "wrong": [],
    "small": [
     "stitches are separate black dashes along straight cut patch edges"
@@ -134,23 +138,27 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "hide roof with ribs, spikes and a dark mass at the crest",
+   "shows": "hide roof with rib rods, spikes and a dark mass at the crest",
    "wrong": [
-    "dark mass at the top of the roof is blocky pixel noise, like a broken texture"
+    "the dark mass at the crest is blocky pixel noise, like a broken texture"
    ],
-   "small": []
+   "small": [
+    "patches are flat polygons with straight edges"
+   ]
   },
   {
    "render": 2,
    "square": "A3",
    "shows": "row of bone spikes along the roof before trees",
    "wrong": [],
-   "small": []
+   "small": [
+    "spikes are identical cones"
+   ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "drying rack with netted hams and lashed poles",
+   "shows": "drying rack with netted hams and lashings",
    "wrong": [],
    "small": []
   },
@@ -169,20 +177,22 @@
     "broken rib end is three thin flat blades, like paper points"
    ],
    "small": [
-    "hide patches have stair-cut edges"
+    "hide patches have hard polygon cuts"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "row of tusk ribs, cooking pot on a tripod over a fire",
+   "shows": "tusk ribs, pot on a tripod over a fire",
    "wrong": [],
-   "small": []
+   "small": [
+    "broken rib ends repeat the same three blades"
+   ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "drying rack with hams and the row of spine bones behind",
+   "shows": "drying rack with netted hams and the spine row behind",
    "wrong": [],
    "small": []
   },
@@ -192,16 +202,17 @@
    "shows": "foot of the hide wall, ribs and a banked earth edge",
    "wrong": [],
    "small": [
-    "hide stops in hard cut shapes above the bank"
+    "black gap under the hide above the bank"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "rib feet set in a banked earth ridge",
+   "shows": "rib feet in a banked earth ridge",
    "wrong": [],
    "small": [
-    "black angular gaps show between hide and bank"
+    "bank has flat angular slabs and a hard-edged flat tile of earth",
+    "black gaps between hide and bank"
    ]
   },
   {

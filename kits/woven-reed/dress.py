@@ -166,15 +166,12 @@ def shells(P):
     """A heap of opened shell against a wall, as a pearl cutter throws it: whole valves one on another, most of them belly down."""
     from things import valve
     m, g = Mesh(), np.random.default_rng(31)
-    A_, Q_ = np.linspace(math.pi, TAU, 13), (0., .35, .7, 1.)          # broken shell and meal under them, so that the heap is a heap
-    G = np.array([[V(.46*q*math.cos(a)*(1+.10*math.sin(a*7+q*3)), .42*q*math.sin(a)*(1+.10*math.sin(a*5))-.04, .005+.17*(1-q*q)*(1+.12*math.sin(a*9))) for a in A_] for q in Q_])
-    m.grid(P.skin.mat, G, np.array([[((a-math.pi)/math.pi, P.skin.v("bone", .2+.6*((q*2) % 1))) for a in A_] for q in Q_]), np.array([[V(.30, .26, .21)*g.uniform(.5, 1.) for _ in A_] for _ in Q_]), True, flip=True)
-    for i in range(62):
-        t = (i/62)**1.3
-        q, a = math.sqrt(1-t)*g.uniform(.45, 1.1), g.uniform(math.pi, TAU)
-        p = V(.47*q*math.cos(a), .43*q*math.sin(a)-.05, .012+.18*max(0, 1-q*q)+.02*g.random())
-        o = unit(V(math.cos(a)*.5*q, math.sin(a)*.5*q, 0)+Z*g.uniform(.6, 1.3)+g.normal(0, .22, 3))
-        valve(m, P, p, o if g.random() < .6 else -o, spin(g.uniform(0, TAU)), g.uniform(.030, .060), i, V(.95, .87, .78)*g.uniform(.42, .95)*((1, 1, 1), (.80, .92, .95), (1.02, .82, .78))[int(g.integers(3))])
+    for i in range(64):                                     # thick at the wall, thinning out over the floor, a second layer where they were thrown most
+        d, x = abs(g.normal(0, .30)), g.normal(0, .34)
+        up = .010+.05*max(0, 1-d/.35)*max(0, 1-abs(x)/.5)*g.random()
+        o = unit(Z+V(*g.normal(0, .38 if up > .03 else .20, 2), 0))
+        r = g.uniform(.030, .062)
+        valve(m, P, V(x, -.05-d, up+r*.30), -o if g.random() < .35 else o, spin(g.uniform(0, TAU)), r, i, V(.95, .87, .78)*g.uniform(.45, 1.)*((1, 1, 1), (.80, .92, .95), (1.02, .82, .78))[int(g.integers(3))])
     return m
 
 
