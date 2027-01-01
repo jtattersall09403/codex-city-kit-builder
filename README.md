@@ -1,6 +1,6 @@
 # City Kit Builder
 
-For a kit lane, download [clone_lane.sh](tools/clone_lane.sh) first and run
+For a kit lane, download [clone_lane.sh](clone_lane.sh) first and run
 `bash clone_lane.sh stilt-reed` with your lane name. This keeps the full commit
 ancestry of the lane and main, downloads file contents on demand and leaves
 other branches out of routine fetches. The first checkout still needs the

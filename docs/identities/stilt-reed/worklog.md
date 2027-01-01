@@ -36,3 +36,4 @@ Decisions, each with its reason.
 - **Four lanes from about 13:00 UTC** (bone, house, stone, ship), each in a worktree with its own files and branch.
 - Took over stilt-reed solo. Checking branch write access before reading the final orders.
 - A full clone fetched 4.33 GB of packed export history alone. Keep ancestry for comparisons but fetch only lane and main with tools/clone_lane.sh. Ignore generated draft maps across lanes because old floating draft history alone accounted for 423 MB. Preserve published commits and export intake.
+- Put clone_lane.sh beside README.md so it can be downloaded before tools exist. Tested a filtered clone against a local Git server with an export branch, read the checked-out file and resolved the main merge base.

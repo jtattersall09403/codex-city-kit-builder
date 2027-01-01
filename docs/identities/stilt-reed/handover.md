@@ -1,8 +1,17 @@
 # Stilt-reed in progress
 
-Branch push confirmed at 595d859a8. In hand is the lighter checkout in tools/clone_lane.sh.
-Next finish the ordered reading from rulings.md and follow the last order in orders.md.
-No new scene verdicts yet.
+Eight prior passes stand. Reading places.md and requirements.md, then paint.py
+and round.sh in cities/show-stilt-reed for the nine unread changes below.
+First review is two-harbours. No new verdicts yet.
+
+## For the lead
+
+Share clone_lane.sh, README.md and .gitignore with the other builders after review.
+Export branches alone took 4.33 GB packed. Ordinary fetches can skip them because
+export.py fetches its own snapshot. For bounded server storage, move future export
+payloads to versioned artifact storage, keep their manifests in Git, and retain
+each latest verified build and every pinned intake until its consumer releases it.
+No published branch or old snapshot has been removed.
 
 ## Previous handover, superseded pause
 
