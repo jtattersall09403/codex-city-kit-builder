@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Temple in temple.py and breach collision in ruins.py. Eight views rendering. Rebuild collision after this first draft and test walked.py.
+**In hand** — Drowned temple first round in studies/own. Camp and bank cleared. Next grip, tread joints, hanging moss and carved panels in ruins.py, outside.py and temple.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
