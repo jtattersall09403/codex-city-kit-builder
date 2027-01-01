@@ -39,8 +39,8 @@ def low(m, a, b, z, h=.85, t=.34, mat='ashlar'):
     """Low parapet wall between two points, coped, with end piers."""
     a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)); u = (b-a)/L; n = np.array([u[1], -u[0]]); a = a-n*t; b = b-n*t; y = math.atan2(u[1], u[0]); c = (a+b)/2+n*t/2
     m.box(mat, [*c, z], (L, t, h-.14), y, .92, 1., 'b'); m.box('trim', [*c, z+h-.14], (L, t+.14, .14), y, 1., 1., '', [(0, .5625), (L/4, .5625), (L/4, .6), (0, .6)])
-    for p in (a, b): m.box(mat, [*(p+n*t/2), z], (.6, .6, h+.2), y, .95, .94, 'b')
-    m.solid([*c, z+h/2], (L, t, h+.6), y)
+    for p in (a, b): m.box(mat, [*(p+n*t/2), z], (.6, .6, h+.2+.03*abs(math.cos(y))), y, .95, .94, 'b')
+    m.solid([*c, z+h/2-.15], (L, t, h+.3), y)
 
 
 def flight(m, c, yaw, w, z0, z1, run=.36, mat='ashlar', cheeks=True):
@@ -82,7 +82,7 @@ def bridge():
                 y1, y0 = ys+g*(w+.28), ys+g*(w-.12); f = lambda q: q if g < 0 else q[::-1]
                 m.quad('ashlar', *f([(a, y1, A-.6), (b, y1, B-.6), (b, y1, B+.8), (a, y1, A+.8)]), None, .92); m.quad('ashlar', *f([(b, y0, B), (a, y0, A), (a, y0, A+.8), (b, y0, B+.8)]), None, .85)
                 m.quad('trim', *f([(a, y1+g*.05, A+.8), (b, y1+g*.05, B+.8), (b, y0-g*.05, B+.8), (a, y0-g*.05, A+.8)]), [(a/4, .57), (b/4, .57), (b/4, .68), (a/4, .68)]); m.quad('ashlar', *f([(a, y0, A-.6), (b, y0, B-.6), (b, y1, B-.6), (a, y1, A-.6)]), None, .5)
-                m.quad('trim', *f([(a, y1+g*.03, A-.1), (b, y1+g*.03, B-.1), (b, y1+g*.03, B+.3), (a, y1+g*.03, A+.3)]), [(a/4, .25), (b/4, .25), (b/4, .375), (a/4, .375)]); m.solid(((a+b)/2, ys+g*(w+.08), (A+B)/2+.6), (b-a, .4, 1.4))
+                m.quad('trim', *f([(a, y1+g*.03, A-.1), (b, y1+g*.03, B-.1), (b, y1+g*.03, B+.3), (a, y1+g*.03, A+.3)]), [(a/4, .25), (b/4, .25), (b/4, .375), (a/4, .375)]); m.hull([(x, y_, h) for x, z_ in ((a, A), (b, B)) for y_ in (y0, y1) for h in (z_-.6, z_+.8)])
         for x in ((x0+5,) if s else (x0+5,))+((x0+10,) if s < 4 else ()):
             t = z(x)-.6; stone = abs((x+13) % 10-5) < .1
             for g in (-1, 1):
@@ -219,11 +219,13 @@ def roads(height):
         n = int(l.length/2.); S = np.linspace(0, l.length, n+1); P = np.array([l.interpolate(s).coords[0] for s in S]); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); r = np.random.default_rng(4); off = np.array([-.5, -.32, 0, .32, .5]); m = Mesh()
         E = P[:, None]+v[:, None]*(off[None, :, None]*w+0*P[:, None]); E[:, [0, -1]] += v[:, None]*r.uniform(-.25, .25, (n+1, 2, 1)); Z = height(E[..., 0], E[..., 1])+.07; Z[:, [0, -1]] -= .16
         for i in range(0, n, 14): k = slice(i, min(i+15, n+1)); m.grid('setts', np.dstack([E[k], Z[k]]), np.stack(np.broadcast_arrays((off*w/3)[None], S[k][:, None]/3), -1), np.broadcast_to([.55, .85, 1., .85, .55], Z[k].shape), True, True)
-        # Loose stones trodden out of both edges and half sunk, so the paving does not end in a cut line on the grass.
+        # Stones trodden out of both edges and half sunk, so the paving does not end in a cut line. None lies clear of the edge: alone on the grass it reads as dropped.
         q = np.random.default_rng(9 if name == 'TollRoad' else 10); L = l.length
         for s in np.arange(.3, L-.3, .62):
-            i = min(int(s/L*n), n-1); f = s/L*n-i; c0 = P[i]+(P[i+1]-P[i])*f; side = v[i]*(1 if q.random() < .5 else -1); c1 = c0+side*(w*.48+q.exponential(.26)); a = q.uniform(0, 3.1); e = np.array([math.cos(a), math.sin(a)]); o_ = np.array([-e[1], e[0]]); sx = SETT[int(q.integers(len(SETT)))]; k_ = q.uniform(.95, 1.35); x, y = (sx[2]-sx[0])/600*k_, (sx[3]-sx[1])/600*k_; Q = np.array([c1+e*x*i_+o_*y*j_ for i_, j_ in ((-1, -1), (1, -.8), (.9, 1), (-1, .9))]); g_ = lambda k: float(height(*k)); up = q.uniform(.015, .04); T = [[*k, g_(k)+up] for k in Q]; B = [[*(c1+(k-c1)*1.3), g_(k)-.10] for k in Q]; u = q.uniform(0, 1, 2); t = np.array([.62, .68, .50])*q.uniform(.8, 1.25)
-            m.quad('setts', *T, [(sx[i_]/900, 1-sx[j_]/900) for i_, j_ in ((0, 3), (2, 3), (2, 1), (0, 1))], t); [m.quad('setts', B[k], B[(k+1) % 4], T[(k+1) % 4], T[k], [(u[0], u[1]), (u[0]+x/2, u[1]), (u[0]+x/2, u[1]+.03), (u[0], u[1]+.03)], t*.6) for k in range(4)]
+            i = min(int(s/L*n), n-1); f = s/L*n-i; c0 = P[i]+(P[i+1]-P[i])*f; side = v[i]*(1 if q.random() < .5 else -1); out_ = q.exponential(.26); a = q.uniform(0, 3.1); e = np.array([math.cos(a), math.sin(a)]); o_ = np.array([-e[1], e[0]]); sx = SETT[int(q.integers(len(SETT)))]; k_ = q.uniform(.95, 1.35); x, y = (sx[2]-sx[0])/600*k_, (sx[3]-sx[1])/600*k_; g_ = lambda k: float(height(*k)); up = q.uniform(.015, .04); u = q.uniform(0, 1, 2); t = np.array([.62, .68, .50])*q.uniform(.8, 1.25)
+            for part, far in (('setts-', w*.48+out_), ('setts+', w*.37+min(out_, .24))):          # the goods by the road were set down round the stones as they first lay (scene.fitted)
+                c1 = c0+side*far; Q = np.array([c1+e*x*i_+o_*y*j_ for i_, j_ in ((-1, -1), (1, -.8), (.9, 1), (-1, .9))]); T = [[*k, g_(k)+up] for k in Q]; B = [[*(c1+(k-c1)*1.3), g_(k)-.10] for k in Q]
+                m.quad(part, *T, [(sx[i_]/900, 1-sx[j_]/900) for i_, j_ in ((0, 3), (2, 3), (2, 1), (0, 1))], t); [m.quad(part, B[k], B[(k+1) % 4], T[(k+1) % 4], T[k], [(u[0], u[1]), (u[0]+x/2, u[1]), (u[0]+x/2, u[1]+.03), (u[0], u[1]+.03)], t*.6) for k in range(4)]
         out[name] = m
         for s in np.arange(6, l.length-4, 13): q = np.array(l.interpolate(s).coords[0]); i = min(int(s/2), n); q = q+v[i]*(w/2+.7)*(1 if int(s/13) % 2 else -1); hang.append(dict(piece='RoadPost', at=np.array([*q, float(height(q[0], q[1]))]), yaw=s))
     return out, hang

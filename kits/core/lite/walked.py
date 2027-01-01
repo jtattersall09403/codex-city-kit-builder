@@ -175,6 +175,8 @@ def report(placed, seeds, step=STEP, skin=SKIN):
     if len(S):
         S = _scene(S)                                                                # a foot is wider than the seam between two boxes: any of five points under it will do
         for x, y in ((0, 0), (.2, 0), (-.2, 0), (0, .2), (0, -.2)): d = np.minimum(d, _drop(S, P+[x, y, OVER], OVER+skin)[0])
+    k = np.flatnonzero(~np.isfinite(d))          # a sill or a foot course within a solid wall: nobody can stand there
+    if len(k): d[k[inside([q for t, p in zip(solid, placed) if p.get('earth') is not True for q in lumps(t)], P[k]+[0, 0, KNEE])]] = 0
     soft = []; steep = []
     for i in np.unique(who):
         q = P[who == i]; bare = ~np.isfinite(d[who == i])

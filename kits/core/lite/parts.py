@@ -124,17 +124,19 @@ def walled(m, f, mat, holes=(), cuts=(), tint=None, sills=(), bare=(), under=Non
         for a, b in zip(r, r[1:]): m.quad(mat, f.at(*a), f.at(*b), f.at(*b, -deep), f.at(*a, -deep), None, .8)
 
 
-def ringstrip(m, ring, z0, z1, out, mat, strip, flags=None, col=1., top=True, under=True, back=.0):
-    """A projecting moulding round a ring (xy, ccw): front, top and soffit. flags picks edges."""
+def ringstrip(m, ring, z0, z1, out, mat, strip, flags=None, col=1., top=True, under=True, back=.0, lean=None):
+    """A projecting moulding round a ring (xy, ccw): front, top and soffit. flags picks edges.
+    lean: (metres out a metre down, the height the ring is at) of a leaning wall, so that the moulding leans with it. Without it a band below the ring's height is inside the wall."""
     n = len(ring); R = np.asarray(ring, float); O = inset(R, [-out]*n); B = R if not back else inset(R, [back]*n); k = TILE.get(mat, 1.); v0, v1 = strip; run = 0
     Z0 = np.broadcast_to(z0, n) if np.ndim(z0) == 0 else np.asarray(z0); Z1 = np.broadcast_to(z1, n) if np.ndim(z1) == 0 else np.asarray(z1)
+    at = (lambda out, z: inset(R, [-out-lean[0]*(lean[1]-h) for h in z])) if lean else None; low, O1, B = (at(out, Z0), at(out, Z1), at(-back, Z1)) if lean else (O, O, B); foot = at(0., Z0) if lean else R
     for i in range(n):
         j = (i+1) % n; L = np.hypot(*(R[j]-R[i]))
         if flags is None or flags[i]:
-            a, b, c, d = [*O[i], Z0[i]], [*O[j], Z0[j]], [*O[j], Z1[j]], [*O[i], Z1[i]]
+            a, b, c, d = [*low[i], Z0[i]], [*low[j], Z0[j]], [*O1[j], Z1[j]], [*O1[i], Z1[i]]
             m.quad(mat, a, b, c, d, [(run/k, v0), ((run+L)/k, v0), ((run+L)/k, v1), (run/k, v1)], col)
             if top: m.quad(mat, d, c, [*B[j], Z1[j]], [*B[i], Z1[i]], [(run/k, v1), ((run+L)/k, v1), ((run+L)/k, v1-.02), (run/k, v1-.02)], col)
-            if under: m.quad(mat, [*R[i], Z0[i]], [*R[j], Z0[j]], b, a, [(run/k, v0), ((run+L)/k, v0), ((run+L)/k, v0+.02), (run/k, v0+.02)], .55*col)
+            if under: m.quad(mat, [*foot[i], Z0[i]], [*foot[j], Z0[j]], b, a, [(run/k, v0), ((run+L)/k, v0), ((run+L)/k, v0+.02), (run/k, v0+.02)], .55*col)
         run += L
 
 

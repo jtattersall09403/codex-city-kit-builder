@@ -38,9 +38,13 @@ def slab(m, g, z, thick=.4, cell=None, slack=.985):
             r = ring(p); t = np.asarray(z(r[:, 0], r[:, 1]), float); m.hull(np.concatenate([np.column_stack((r, t)), np.column_stack((r, np.full(len(r), t.min()-thick)))]))
 
 
-def prism(m, poly, z0, z1, lean=0., doors=()):
-    """A leaning solid with a clear pocket at each door. doors: (at, outward, width, sill, height, depth)."""
-    g = Polygon(poly).buffer(0); inner = lambda z: g.buffer(-lean*max(0., z-z0), join_style=2) if lean else g
+def prism(m, poly, z0, z1, lean=0., doors=(), foot=None):
+    """A leaning solid with a clear pocket at each door. doors: (at, outward, width, sill, height, depth).
+    foot: (outline, top) of a course that stands out before the wall. The blocks that begin below its top start from that outline and lean back to the wall:
+    a ledge a hand wide with no solid lets a toe into the stone, and a block of its own for each wall would cost more than it is worth."""
+    g = Polygon(poly).buffer(0); low = g if foot is None else g | Polygon(foot[0]).buffer(0); top = -math.inf if foot is None else foot[1]-.01
+
+    def inner(z): q = low if z < top else g; return q.buffer(-lean*max(0., z-z0), join_style=2) if lean else q
     cuts = []
     for at, n, w, sill, h, dep in doors: at, n = np.asarray(at[:2], float), np.asarray(n[:2], float); u = np.array([-n[1], n[0]]); cuts.append((Polygon([at+u*w/2+n*.6, at-u*w/2+n*.6, at-u*w/2-n*dep, at+u*w/2-n*dep]), sill, sill+h))
     levels = sorted({z0, z1, *[z for _, a, b in cuts for z in (a, b) if z0+.05 < z < z1-.05]})

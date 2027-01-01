@@ -28,6 +28,10 @@ class TestWalked(unittest.TestCase):
         for deep in (.3,.6,2.):
             found=walked.check(doorway(False,True,deep),SEED);self.assertEqual(len(found),1);self.assertIn('a floor nobody can see: sill',found[0])
         self.assertEqual(walked.check(doorway(False,True)+[dict(name='bolster',drawn=level(10,3.3,10.6,4.7,-.05))],SEED),[])
+    def test_a_ledge_within_a_solid_wall_is_no_fall(self):
+        """Shop sills and a wall's foot course stood inside the wall's own block, and were called floors a foot falls through."""
+        wall=lambda out:[yard(),dict(name='house',drawn=np.concatenate([level(6,0,6.2,8,.4),level(6.2,0,6.6,8,.4),quad((6,0,0),(6,8,0),(6,8,.4),(6,0,.4))]),solid=box(out,0,-1,9,8,4))]
+        self.assertEqual(walked.report(wall(5.95),SEED)[1],[]);self.assertEqual([r[0] for r in walked.report(wall(6.65),SEED)[1]],['house'])
     def test_an_unseen_sill_is_found_however_the_house_is_turned(self):
         for a in (0,.3,.785,1.2):
             c,s=np.cos(a),np.sin(a);R=np.array([[c,s,0],[-s,c,0],[0,0,1]])

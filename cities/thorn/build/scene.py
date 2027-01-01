@@ -76,11 +76,11 @@ def land():
     return r.east, r.north, z
 
 
-def solid(m, l, kind='house'):
-    """A lot's walls as leaning convex blocks, a clear pocket at its door, and the way up to a raised sill."""
+def solid(m, l, kind='house', foot=True):
+    """A lot's walls as leaning convex blocks, a clear pocket at its door, and the way up to a raised sill. foot: out to the stone course that is drawn before the wall."""
     lean = shell.LEAN if l['style'] in ('dres', 'civic', 'velothi') and l['roof'] != 'barrel' else (.03 if l['style'] == 'imperial' else 0.); rows = []
     for d in l['doors']: e = l['edges'][d['edge']]; q, n = plan.world(e, d['t']); rows.append((q, n, d['width']+.35 if kind == 'house' else 4., l['floor'], d['height']+.2 if kind == 'house' else 4.4, .8 if kind == 'house' else 1.6))
-    collide.prism(m, l['poly'], l['base']-.6, l['eave'], lean, rows)
+    collide.prism(m, l['poly'], l['base']-.6, l['eave'], lean, rows, shell.footed(l) if foot else None)
 
 
 @lru_cache(1)
@@ -106,14 +106,14 @@ FAR = False          # set by coarse.mode: far cuts squeeze a wall onto one shee
 
 
 def assemble(coarse=False, green=True, shaded=True, dressed=True):
-    p = Place(); t = time.time(); hang = []; B = plan.city()
+    p = Place(); t = time.time(); hang = []; B = plan.city(); feet = {}
     for b in B.values():
         for l in b['lots']:
-            if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse); coarse or FAR or l['roof'] != 'flat' or settle.tops(m, l['eave']+.2, l['eave']+.95); coarse or FAR or l['roof'] not in ('gable', 'hip', 'barrel') or settle.tops(m, l['eave']-.5, l['eave']+.6, .10, 6., ('openings', 'gilt')); solid(m, l); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
+            if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse); coarse or FAR or l['roof'] != 'flat' or settle.tops(m, l['eave']+.2, l['eave']+.95); coarse or FAR or l['roof'] not in ('gable', 'hip', 'barrel') or settle.tops(m, l['eave']-.5, l['eave']+.6, .10, 6., ('openings', 'gilt')); walls_ = len(m.hulls); solid(m, l, foot=False); feet['House_'+l['id'].replace('.', '_')] = (l, b['kind'], 'house', walls_, len(m.hulls)); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
     marks, mon = landmarks.build()
     lots = {l['id']: (l, b['kind']) for b in B.values() for l in b['lots']}
     for k, (m, h) in marks.items():
-        if lots[k][1] not in ('palace', 'shrine'): solid(m, *lots[k])
+        if lots[k][1] not in ('palace', 'shrine'): walls_ = len(m.hulls); solid(m, *lots[k], foot=False); feet['Mark_'+k.replace('.', '_')] = (lots[k][0], lots[k][1], lots[k][1], walls_, len(m.hulls))
         p.world('Mark_'+k.replace('.', '_'), m, k); hang += [dict(q, owner=k) for q in h]
     for k, (m, at) in mon.items(): p.piece(k, m); p.put(k, at, .0, 1., 'monument')
     o, h = streets.build(); hang += h; rills(o); own = {k: 'streets' for k in o}
@@ -155,6 +155,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
     if dressed and green and not coarse: import dress; dress.place(p, height)
+    [fitted(m) for m in p.pieces.values()]; footing(p, feet)
     [lime.settle(m, FAR) for m in p.pieces.values()]
     print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
     for k, m in p.pieces.items():          # a corner of paving is never black: the game darkens it once more itself
@@ -163,6 +164,23 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
                 if n in m.parts: m.parts[n] = [(P, U, C*np.maximum(1, (.30+.40*C.mean(-1, keepdims=True))/np.maximum(C.mean(-1, keepdims=True), .05)), N) for P, U, C, N in m.parts[n]]
     merge(p, B)
     print('assembled', len(p.pieces), 'pieces', len(p.refs), 'refs', sum(p.pieces[r[0]].count for r in p.refs), 'triangles', round(time.time()-t, 1), 's'); return p
+
+
+def fitted(m):
+    """The shapes that are put on after the goods are set down. A part named `trim+` is not there for whatever looks for free ground, and one named
+    `trim-` is there only for that: a step or a root can be drawn finer without one jar in a street being moved."""
+    for k in [k for k in m.parts if k[-1] in '+-']:
+        rows = m.parts.pop(k)
+        if k[-1] == '+': m.parts.setdefault(k[:-1], []).extend(rows)
+    return m
+
+
+def footing(p, feet):
+    """The walls' blocks widened to the stone course at their foot, once the goods are down: they look for free ground past the blocks, and a hand's breadth moved seven sets of them."""
+    at = {r[0]: r for r in p.refs if r[0] in feet}
+    for name, (l, _, kind, a, b) in feet.items():
+        if name not in at: continue
+        m = Mesh(); solid(m, l, kind); _, o, yaw, sc, *_ = at[name]; assert not yaw and np.all(np.asarray(sc) == 1.), name; H = p.pieces[name].hulls; H[a:b] = [np.asarray(h)-np.asarray(o, float) for h in m.hulls]
 
 
 HOUSEHOLD = ('Pot', 'Bloom', 'Ivy', 'Shrub', 'Palm', 'Tree', 'Cypress', 'Pergola', 'Awning', 'Planter', 'WallLamp', 'HangLamp')
