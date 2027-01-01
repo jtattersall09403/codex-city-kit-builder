@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, SaltHouse scored 96 and 95.7 but is reopened for the beam seen at SailHouse. InkHouse scored 86 to 94 and SailHouse 90 to 96. lake.py now frames the counters and stair. Five placement checks and the CraneHouse layout pass. Next full build to export the shared correction, redraw the new desk angles and crane, read outside.
+In hand, The new test found the first trimmer lashing reached 95 mm into the opening. lake.py moves the trimmer farther west. The stricter test passes on both widths. Next use the current build for its costs only and rebuild with the shifted trimmer before any export.
 
 ## For the lead
 

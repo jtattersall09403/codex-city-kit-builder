@@ -253,3 +253,15 @@ def test_lake_hoist_and_drinking_house_expand_without_changing_entry_side():
         assert tap.doors()[0][1][:2] == pytest.approx(((w+3)/2,0.))
     with pytest.raises(ValueError):
         lake.crane_house(hatch=(-1.,-1.,1.,1.))
+
+
+def test_shop_tie_beams_clear_the_stair_even_when_they_have_no_collision():
+    import lake
+    for w, d in ((4.2,5.4), (4.6,6.2)):
+        h = lake.narrow(2,w,d)
+        x,y,X,Y = h.up
+        low = np.array([x,y+.05,h.high-.96])
+        high = np.array([X-.09,Y-.05,h.high+.16])
+        for triangles,*_ in lake.lintels(h).merged().values():
+            overlap = (triangles.max(axis=1)>low) & (triangles.min(axis=1)<high)
+            assert not overlap.all(axis=1).any()

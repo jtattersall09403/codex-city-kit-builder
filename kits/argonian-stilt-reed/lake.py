@@ -259,10 +259,10 @@ def lintels(h):
         opening = h.up if floor==0 and h.floors>1 else None
         if opening:
             west,lo,east,hi = opening
-            craft.member(m,(west-.08,-d,level-.12),(west-.08,d,level-.12),.16,.23,DARK,"beam0")
+            craft.member(m,(west-.19,-d,level-.12),(west-.19,d,level-.12),.16,.23,DARK,"beam0")
         for y in (-d*.46,d*.46):
             cut = opening and lo-.1 < y < hi+.1
-            stop = west-.08 if cut else w
+            stop = west-.19 if cut else w
             craft.member(m,(-w,y,level-.12),(stop,y,level-.12),.17,.21,WOOD,"beam0",seed=floor)
             if cut:
                 weave.lash(m,(stop,y,level-.12),(0,1,0),.143,n=4,rope=.011)
