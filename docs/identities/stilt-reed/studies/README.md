@@ -111,3 +111,8 @@ Price: $0.0479.
 Price: $0.0477.
 
 > Turn this plain draft of a room in our own game into a finished Skyrim Special Edition in-game screenshot, HUD hidden, with the best high resolution mods. Keep the same camera and the same small round cellar with its three black bone posts, the bench on the left and the big jar on the right. It is a cellar of baked red-brown clay built up in thick thumbed coils, under huts that stand on posts of black lightning-beast bone; each post is a bundle of three leg bones bound with rope and amber rubber collars, and ends in the floor. Show what is missing: finger marks in the clay coils, cracks, damp; a glassy black scorch in branching lightning shapes round the foot and head of each post; faint blue sparks crawling on the bone; a puddle of dark water with leeches; wooden hand and foot moulds coated in drying amber rubber on a rack at the left wall; sheets of raw amber rubber stacked on the bench, dipping bowls, big sealed jars half sunk in the floor, a broken jar, a box forgotten at the back behind the posts, thin roots hanging through the roof. Light: one warm clay lamp on the bench and the pale blue flicker of the bone, soft shadows only. Never: hard white polygons, Norse carving, people, writing.
+
+## The lake table
+
+Great for the outline of one inhabited shelf with a forest of glowing trunks beneath it. The ordinary row of shutters gains its identity from the shell fans and the crane reaching out over the water.
+Keep the flared roots, paired braces, peaked tile caps and light well. Vary the five repeated fronts and give the stair turn a real landing with a path to the tavern. The forest beyond is scenery.

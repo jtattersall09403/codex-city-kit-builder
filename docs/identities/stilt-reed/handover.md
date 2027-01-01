@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 started.
+17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, studies/lake.jpg for the city on one floor. Next the reusable pieces in kits/argonian-stilt-reed/lake.py and the demonstration in cities/show-stilt-reed/lakefront.py, then its rooms and checks.
+In hand, kits/argonian-stilt-reed/lake.py from studies/lake.jpg for the city on one floor. Next the reusable pieces in kits/argonian-stilt-reed/lake.py and the demonstration in cities/show-stilt-reed/lakefront.py, then its rooms and checks.
 
 ## For the lead
 
