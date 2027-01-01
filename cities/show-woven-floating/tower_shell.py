@@ -94,7 +94,7 @@ def build():
             continue
         t_ = T_.height(z_)
         o_ = T_.out(a_, t_)
-        TH.valve(grown, P, T_.at(a_, t_, .11), o_, (T_.at(a_, max(.0, t_-.03))-T_.at(a_, t_))*(1+t_)+W.spin(a_+TAU/4)*g_s.uniform(-.07, .07), g_s.uniform(.08, .16), i, np.array((.92, .80, .68))*g_s.uniform(.40, 1.05))
+        TH.valve(grown, P, T_.at(a_, t_, .08), o_, (T_.at(a_, max(.0, t_-.03))-T_.at(a_, t_))*(1+t_)+W.spin(a_+TAU/4)*g_s.uniform(-.07, .07), g_s.uniform(.08, .16), i, np.array((.92, .80, .68))*g_s.uniform(.40, 1.05))
     for i in range(26):
         q_ = g_s.uniform(.4, TAU-.4)
         TH.barnacles(grown, P, T_.at(q_, .012, .20), T_.out(q_, .02), 10, .09, i)
@@ -343,14 +343,14 @@ def tower_hall():
         r.hold(*[under(a, z1-.55, 1.02)+W.spin(a+TAU/4)*e_-Z*0 for e_ in (-.36, .36)])          # its rail hangs from the gallery's edge by two cords
         if i > 1:                                           # none where one steps off the stair
             L_.line(m, P, under(a-.24, z1+2.02, .50), under(a+.26, z1+2.02, .50), ("herb", "fish", "herb", "both", "herb", "fish")[i], 7+i)
-    for i, (a_, z) in enumerate(((.9, 4.7), (2.0, 5.0), (3.1, 4.7), (4.3, 5.0), (5.4, 4.7))):          # seed rice in the ear, by the sheaf
+    for i, (a_, z) in enumerate(((.9, 5.75), (2.0, 5.0), (3.1, 4.7), (4.3, 5.0), (5.4, 4.7))):          # seed rice in the ear, by the sheaf
         p = under(a_, z, .75)
         craft.rope(m, [p+Z*.5, p], .010, P.fibre, sides=4)
         r.hold(p+Z*.5)
         TH.hang(m, "HungRice", p, float(i))
     for i, (a_, z, k_) in enumerate(((a1+.9, 3.55, "Coils"), (a1+1.55, 3.75, "Netting"), (a1+2.3, 3.6, "Mats"), (a1+2.95, 3.8, "Coils"), (a1+3.6, 3.7, "Netting"), (a1-1.0, 3.35, "Mats"), (a1-1.55, 2.6, "Coils"))):          # the wall over the gallery and the stair carries what each family owns
         r.dress(k_, *L_.wall(T, a_, z, .18))
-    for i, (a0_, a9_, z, k_) in enumerate(((a1+.7, a1+1.5, 4.35, "herb"), (a1+1.7, a1+2.5, 4.45, "both"), (a1+2.7, a1+3.5, 4.35, "fish"), (a1-1.5, a1-.6, 4.3, "herb"), (a1-.5, a1+.4, 4.5, "both"))):
+    for i, (a0_, a9_, z, k_) in enumerate(((a1+.7, a1+1.5, 4.35, "herb"), (a1+1.7, a1+2.5, 4.45, "both"), (a1+2.7, a1+3.5, 4.35, "fish"), (a1-1.5, a1-.6, 4.3, "herb"))):
         L_.line(m, P, under(a0_, z, .30), under(a9_, z, .30), k_, 21+i)
     L_.swag(m, P, under(1.75, 4.95, .55), under(2.45, 4.95, .55), .45, .5, 5, on=.5)          # over the beds, never over a stair's head
     boat_, p0 = A.boat(P, 2.5, .56, 5, age=.45), np.array([-1.15, 1.15, 3.95])

@@ -6,12 +6,12 @@
   "tower-and-shell-8.jpg"
  ],
  "renders_sha": [
-  "0952e71ab49591b4ae60176acb633425ceeae9dfa92861886aae5c6bba00dfac",
-  "022373607b0f21fcc1f8cf5869b703b416b50ffdd30ce4634572de91488f9f17"
+  "239d1c7bad48eaf0b8553bc51bb6d424262a1620d9e58ade83f8ccdd1546987a",
+  "b1904b7a23ab0fbec6ed6e8b3571dc9008cb84ec4271be1444c0ab9e223118cf"
  ],
  "whole": {
-  "says": "A full, warm, well-built tower interior with loft, stair, herbs and hearth; short in the curved upper gallery, hung and stored goods and wall relief, with glitched black bands on the stair landing",
-  "score": 87
+  "says": "a full, warm, well-built tower with loft, stair, herbs and hearth; short in the curved upper galleries, hung and stored goods, shelf fill and wall relief, and the stair landing has black bands",
+  "score": 86
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     5.4
    ],
    "render": 1,
-   "there": "loft underside, edge log, pots, net and a post with a broken notch",
-   "says": "study richer: deep chevron reed underside and a clean stout lashed post; ours has a torn black notch at the post head",
-   "score": 85
+   "there": "loft edge with pots, net, lashings and a post with a torn dark joint",
+   "says": "study richer: deep chevron reed underside on a stout lashed post; ours has a broken-looking beam end at the post head",
+   "score": 84
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     2.8
    ],
    "render": 1,
-   "there": "slung reed boat with herbs below",
-   "says": "study richer: curved gallery ring with struts above a lashed boat on ropes; our boat is faceted with a stretched grain",
-   "score": 86
+   "there": "slung reed boat with herb bunches under it, roof wall",
+   "says": "boat as rich; study also has the curved upper gallery with struts and rail above it, ours has none there",
+   "score": 90
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.2
    ],
    "render": 1,
-   "there": "ceiling ring, herbs, straw bundle and fish on lines",
-   "says": "study richer in depth: curved gallery, braces and a sagging net; ours is flat wall behind the hung things",
-   "score": 85
+   "there": "herb bunches, fish on a line, roof struts",
+   "says": "herbs level; study richer in the curved gallery, braces and draped net; ours struts end in air",
+   "score": 86
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.2
    ],
    "render": 1,
-   "there": "herbs and fish on lines against the reed wall",
-   "says": "study richer: a heavy lashed beam joint on a post and darker layered herbs; ours is flat wall",
-   "score": 83
+   "there": "fish and herbs on lines over reed wall and post",
+   "says": "herbs good; study richer in the heavy lashed beam joint and deeper layered reed, ours wall flat",
+   "score": 89
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7.8
    ],
    "render": 1,
-   "there": "net, lantern, hung shells and a post under the loft",
-   "says": "study richer in hung sacks, strings, herbs and baskets; ours three shells and a net",
-   "score": 87
+   "there": "lantern, shell pendants, net, post, loft underside",
+   "says": "lantern and net good; study richer in the hung bag, bead strings, herbs and shelf goods",
+   "score": 91
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.4
    ],
    "render": 1,
-   "there": "loft with rail, bedding, pots, ladder and rope coils",
-   "says": "study richer in the curved lashed gallery edge and varied hung goods; ours repeats rope rings",
-   "score": 89
+   "there": "loft with bedding, ladder, rails, coiled ropes",
+   "says": "structure as full; study richer in the curved reed edge, strung goods and pots, ours repeats rope coils",
+   "score": 90
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.4
    ],
    "render": 1,
-   "there": "stair head landing, window and shelf",
-   "says": "study cleaner and richer; our landing is striped with black bands and ragged edges",
-   "score": 84
+   "there": "stair landing on posts, window, reed wall",
+   "says": "stair and window present; study cleaner joinery, ours landing has black bands and broken bits at the string",
+   "score": 86
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     5.8
    ],
    "render": 1,
-   "there": "reed wall, post and rope rail",
-   "says": "study richer: battened, stained and layered reed; ours is even stripes",
-   "score": 88
+   "there": "reed wall with posts, rope rail on a post",
+   "says": "rail level; study wall has battens, layered broken reed and stain, ours is an even striped sheet",
+   "score": 87
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "net, clay wall, two sacks and a board",
-   "says": "study richer: bedded shelves, patterned baskets, dry sheaves; ours is a smooth clay patch and net",
-   "score": 80
+   "there": "net, post, clay wall, sacks, small bench",
+   "says": "study clearly richer: bunk shelves with striped mats, patterned baskets and herbs",
+   "score": 78
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     7.4
    ],
    "render": 2,
-   "there": "ladder, bench and jars, shelves and reed bundles by the hearth",
-   "says": "study richer in hung strings, cloth and jar variety; ladder and bundles are near level",
-   "score": 88
+   "there": "ladder, shelves with pots and cups, rope coils, reed bundle bench",
+   "says": "ladder and bundles as good; study richer in bunks with bedding, hung strings and many jars",
+   "score": 85
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.8
    ],
    "render": 2,
-   "there": "tripod, cauldron and burning hearth on matting",
-   "says": "fire and hearth rich and level in form; the clay rim carries blocky dark decals and there are fewer baskets and sacks behind",
-   "score": 91
+   "there": "hearth of clay with logs, tripod and cauldron, floor matting",
+   "says": "hearth and matting as rich as the study or more; study has live flame and shelves of stores behind, ours shelves thin",
+   "score": 93
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stair underside, reed and clay wall",
-   "says": "study richer: cracked plaster with sack, jar and bench; ours is a bare orange band",
-   "score": 83
+   "there": "stair stringer and treads over cracked clay wall",
+   "says": "stair level; study richer in the bench with bowls, sack and jars under it, ours bare",
+   "score": 84
   }
  ],
- "whole_sha": "65bee4d3b083a644d5b6c5ec4c0a638c832f850e939fa55268c030ac601783cb"
+ "whole_sha": "bc0a9d1bfda73675a7b692f98fc14797bcc6c462ff17ebd08f0698a971975589"
 }

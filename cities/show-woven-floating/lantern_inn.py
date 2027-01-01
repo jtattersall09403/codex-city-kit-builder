@@ -216,7 +216,7 @@ def figure_screen(P):
     for z in (.14, h):
         works.pole(m, (-w/2-.12, 0, z), (w/2+.12, 0, z), .04, P.wood, seed=int(z*4))
     for y in (-1, 1):
-        PT.lit_wall(m, lambda u, t: np.array([(u-.5)*(w-.1)*-y, .012*y, .18+(h-.24)*t]), lambda u, t: np.array([0, y, 0.]), P, 1, 0, order=(1,), part=(.27, .73))
+        PT.lit_wall(m, lambda u, t: np.array([(u-.5)*(w-.1)*-y, .012*y, .18+(h-.24)*t]), lambda u, t: np.array([0, y, 0.]), P, 1, 0, order=(1,), part=(.08, .92))
     m.solid((0, 0, h/2), (w, .2, h))
     return m
 

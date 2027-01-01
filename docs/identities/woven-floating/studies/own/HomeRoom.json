@@ -3,76 +3,78 @@
   "reed-island-8.jpg"
  ],
  "renders_sha": [
-  "2ef732a557da1bad66f86b5fa19fd95809dd18ef3091f86bb0706629bc423aaf"
+  "752d0b15b85dbf0692f1feeeb52ac2ab774154f8f07b80335f4baa26e2d54484"
  ],
  "levels": [
   {
    "render": 1,
    "score": 93,
-   "says": "as full and warm a room; short in soot and wear at the wall foot, loose reeds and layered frayed mats, and the flat hung strips"
+   "says": "as full and warm a room; short in wear and litter at the floor and wall foot, thick lashed posts, draped net and layered cloths"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "hung orange leather strips, fish, a lavender bunch over a lit window",
-   "wrong": [
-    "orange hung strips are flat hard-edged slats that read as cut card or planks"
-   ],
+   "shows": "row of hung fish on a rope, a lavender bunch, roof and lit window",
+   "wrong": [],
    "small": [
-    "fish are smooth stylised shapes with painted marks",
+    "fish are smooth repeated shapes with painted marks and flat tail ties",
     "herb bunch passes in front of and into the fish"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "three hung fish, two hung cloths, rope lashing and the lamp",
+   "shows": "four hung fish, two hung cloths, rope lashing, reed sheaf and the lamp",
    "wrong": [],
    "small": [
     "hung cloths are flat stiff rectangles",
-    "flat strap bundle hangs like card"
+    "lamp diamond is a flat dark decal"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "shelf with a candle and a dish, lashed post and hung herbs",
+   "shows": "shelf with a candle and a dish, lashed post, three herb bunches",
    "wrong": [],
    "small": [
-    "pink dish on the shelf is an odd flat cone with a white disc"
+    "pink dish on the shelf is a flat faceted cone with a white disc"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "three herb bunches on a rope before roof and window",
+   "shows": "two large herb bunches on a rope before roof and window",
    "wrong": [],
-   "small": []
+   "small": [
+    "herb leaves are flat cards"
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "lit window, rail, cane wall and the corner of a bed",
+   "shows": "window frame, rails, cane wall, post and bed corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "hung net, gourd, slatted chest, rolled mats and a small bed",
+   "shows": "hung net, gourd, slatted chest under a net, rolled mats, small bed",
    "wrong": [],
    "small": [
-    "net over the chest is a flat regular grid that does not drape"
+    "net over the chest and the hung net are flat stiff grids that do not drape"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "small bed with cloth, painted jars, leather bag and mat rolls",
+   "shows": "small bed with fur, painted jars, leather bag and mat rolls",
    "wrong": [],
-   "small": []
+   "small": [
+    "bag carries a plain white peg"
+   ]
   },
   {
    "render": 1,
@@ -80,7 +82,7 @@
    "shows": "window, rail and a rolled fringed mat slung under it",
    "wrong": [],
    "small": [
-    "mat fringe is a row of flat spiky leaf cards"
+    "mat fringe is a row of flat spiky cards"
    ]
   },
   {
@@ -93,19 +95,19 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "woven floor, low table with a pale round loaf",
+   "shows": "woven floor and a low table with a pale round loaf",
    "wrong": [],
    "small": [
-    "loaf is a plain smooth blob"
+    "loaf is a plain smooth flat blob"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "table with two mugs, overlapping floor mats and a bed end",
+   "shows": "table with two mugs, overlapping floor mats with a fringe, bed end",
    "wrong": [],
    "small": [
-    "floor mats overlap as flat cut shapes with a fringe strip laid on"
+    "overlapping mats are flat cut shapes, the fringe a thin strip laid on"
    ]
   },
   {
@@ -114,7 +116,7 @@
    "shows": "bed under a green striped blanket beside the cane wall",
    "wrong": [],
    "small": [
-    "blanket lies in one smooth hump"
+    "blanket is one smooth hump with a thin flat flap at its head"
    ]
   }
  ],

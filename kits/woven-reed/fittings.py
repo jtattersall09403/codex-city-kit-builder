@@ -129,7 +129,7 @@ def bench(P, l=2.0, w=.46, h=.42, seed=0, age=.15, near=True):
     """A seat for a row of people: three bundles of reed bound to a frame, worn hollow. Along x, its front to -y. Sit at z = h."""
     m = Mesh()
     for i, y in enumerate((-w/3, 0, w/3)):
-        cover.bundle(m, [V(-l/2, y, h-.10), V(0, y, h-.115), V(l/2, y, h-.10)], .105, P.fibre, tie=.46, sides=10, seed=seed+i, col=P.age(age+.1*(i == 1)), rope=.012, row="reed")
+        cover.bundle(m, [V(-l/2, y, h-.10), V(0, y, h-.115), V(l/2, y, h-.10)], .105, P.fibre, tie=.46, sides=10 if near else 7, seed=seed+i, col=P.age(age+.1*(i == 1)), rope=.012, row="reed")
         from afloat import cut_end
         for s in (-1, 1) if near else (): cut_end(m, P, V(s*(l/2+.004), y, h-.10), V(s, 0, 0), .100, seed+i+s)
     for x in np.linspace(-l/2+.22, l/2-.22, max(2, round(l/1.1))):

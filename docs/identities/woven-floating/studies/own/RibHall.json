@@ -4,194 +4,195 @@
   "leviathan-camp-6.jpg"
  ],
  "renders_sha": [
-  "a3d5e66d70f872f2f239c6a3af9d31121d0031ed9ee0d34496d9c41585e90f33",
-  "ec61407808d77996ee32ce3d66352adba1e6b12bd73bd0d346ded1aa7f50bb33"
+  "d3c462f80914bacd9f2a7f0a807c64022ed132437978e808c3c5d302ac06330e",
+  "3987d6cd61b92f49256ac6e261bc1e191e30b2ae1e9a07042018306ff4ff4607"
  ],
  "levels": [
   {
    "render": 1,
    "score": 86,
-   "says": "short: wall and roof hides smeared and flat beside the study's crisp woven reed and lashed posts; furs stacked sheets; bags blocky"
+   "says": "full and well lit; short in smooth patched hide walls and roof without weave or lashing, block bags, comb-edged furs"
   },
   {
    "render": 2,
    "score": 82,
-   "says": "short: stiff strip curtain fills much of the view, bare smeared hide walls, crude blade bundle and strap on the table, flat herbs"
+   "says": "short: strip curtain fills much of the view, bare hide walls, blade bundle on the table, flat herbs"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "herb bunch, hung fish and feather, pole rail, hide wall",
+   "shows": "rib foot, herb sheaves, hung fish and pole rail on a hide wall",
    "wrong": [],
    "small": [
-    "herbs and feather flat cards",
-    "feather is pale pink and reads as paper"
+    "wall hide is smooth mottled stuff with flat dark polygon patches and floating dash stitches"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "rib arches, spine under roof, hung fish and herbs",
+   "shows": "rib arches, spine, roof poles, hung fish and herbs",
    "wrong": [],
    "small": [
-    "hide roof patches blotchy, edges paper-cut"
+    "poles butt on the ribs without lashing",
+    "roof hide patches are flat cut polygons"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "spine, lamp, fish on a cord",
+   "shows": "spine, lamp, fish and herbs on a cord, hung ham",
    "wrong": [],
    "small": [
-    "rib arches faceted where they bend"
+    "rib arches are faceted where they bend"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "herb bunch, rib, pole on hide wall",
+   "shows": "herb sheaf, rib, poles, a big fur on the hide wall",
    "wrong": [],
    "small": [
-    "wall hide reads as smeared clay"
+    "fur is a thick slab with a mirrored comb pattern"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "hanging shelf with cups, rope coil, bag",
+   "shows": "rope coil, hanging shelves with cups, leather bag",
    "wrong": [
-    "the left hanging bag is a hard flat box with sharp corners, not a soft bag"
+    "the left hanging bag is a hard flat slab with straight sharp edges and a white peg, not a soft bag"
    ],
    "small": [
-    "stand-in: cups",
-    "shelf boards thin slats"
+    "wall patches are flat polygons"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "curtain on a rail, bench with bones, jug",
+   "shows": "pleated curtain on a rail, bench with bones, jug",
    "wrong": [],
    "small": [
-    "curtain folds identical and stiff"
+    "curtain folds are regular and stiff",
+    "bones are smooth white lumps"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "beds, pegs with gear, window, hung fish",
+   "shows": "beds, pots, pegs with gear, window, hung fish",
    "wrong": [],
-   "small": [
-    "stand-in: jar"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "stretched hide, bag on a rail",
+   "shows": "window edge, fur on the wall, hide frame and hanging bag",
    "wrong": [
     "the hanging bag is an angular block with flat faces and a square shoulder"
    ],
    "small": [
-    "wall hide edge is a saw-tooth paper cut"
+    "fur has a mirrored comb pattern"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed with fur by the wall",
+   "shows": "bed with fur by the hide wall, rib foot, floor",
    "wrong": [],
    "small": [
-    "fur is stacked flat sheets with comb edges"
+    "fur is stacked flat sheets with comb edges",
+    "wall meets the floor clean, with no wear"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "bench, mats, rope coil, hearth",
+   "shows": "bench, reed and mat floor, rope coil, hearth",
    "wrong": [],
-   "small": []
+   "small": [
+    "mat edges are flat cut shapes"
+   ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "hearth, pot, jar, bed",
+   "shows": "hearth with fire, pot, jar and a bed",
    "wrong": [],
    "small": [
-    "clay hearth ring smooth",
-    "stand-in: jar"
+    "clay hearth ring is smooth and faceted"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "hide on a frame against the wall",
+   "shows": "hide on a pole frame against the wall",
    "wrong": [],
    "small": [
-    "hide flat as card with even toothed edge",
-    "stand-in: sack"
+    "hide is flat as card with an even toothed edge",
+    "a few stray straws look like scratch lines"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "rib, roof rail on hide",
+   "shows": "rib and roof poles over a large hide wall",
    "wrong": [],
    "small": [
-    "large bare smeared hide with only a pole"
+    "large bare hide with only poles, poles end square on nothing at the rib"
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "hung net ham, herbs, fish, lamps",
+   "shows": "herbs, ham, fish, lamps and ribs under the roof",
    "wrong": [],
    "small": [
-    "herbs and leaves flat cards"
+    "ham is a smooth orange shape",
+    "herbs are flat cards"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "lamps, spine, hung fish",
+   "shows": "lamps, spine, hung fish and herbs",
    "wrong": [],
-   "small": []
+   "small": [
+    "lamp is faceted, dark cap flat"
+   ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "herbs and leaves hung by the rib",
+   "shows": "herb bunches by a rib",
    "wrong": [],
    "small": [
-    "leaf bunch is dark crossed cards"
+    "dark leaf bunch is crossed flat cards"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "fish trap, rope coil, rolled mat on pegs",
+   "shows": "fish net on a rail, rope coil, rolled mat, window",
    "wrong": [],
    "small": [
-    "trap is thin rods with no weave"
+    "net hangs as a stiff flat rectangle"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "wall with windows, hide frame, sacks, beds",
+   "shows": "windows, hide frame, sacks, beds and jar",
    "wrong": [],
-   "small": [
-    "stand-in: sacks and jar"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "curtain across the hall, hearth beyond",
+   "shows": "curtain across the hall with the hearth beyond",
    "wrong": [
-    "curtain is stiff straight strips with see-through slits and a black square notch at the top, not cloth"
+    "curtain is a row of separate stiff flat strips with see-through slits, not cloth"
    ],
    "small": []
   },
@@ -201,52 +202,46 @@
    "shows": "rope coils on the rib, hide wall",
    "wrong": [],
    "small": [
-    "wall beside them bare, patches flat with dash stitches"
+    "wall patches are flat dark polygons with dash stitches"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "trap foot, basket, bed with fur",
+   "shows": "net, lidded basket, bed with fur",
    "wrong": [
-    "a stiff flat pointed flap of pelt juts out level over the bed edge like card"
+    "a stiff flat pointed flap of cloth juts out level over the bed with nothing under it, like card"
    ],
-   "small": [
-    "trap weights are three identical cylinders"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C2",
    "shows": "jar, beds, woven mat floor",
-   "wrong": [
-    "a pale hard-edged rectangle lies on the floor mat and reads as a texture patch"
-   ],
+   "wrong": [],
    "small": [
-    "stand-in: jar"
+    "floor mats overlap as hard flat strips"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "table with lower shelf and a big bone, curtain hem",
+   "shows": "curtain hem, table with a shelf and a big bone",
    "wrong": [],
    "small": [
     "bone is a smooth dumbbell",
-    "table boards striped, one texture"
+    "table boards are one striped texture"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "table top with jar, bundle of blades, bent strap",
+   "shows": "table top with jar, a bundle of flat blades and a bent bracket",
    "wrong": [
-    "the bundle of flat blades hovers above the table and a bent C-shaped strap stands on its own beside it; makes no sense as a thing"
+    "the bundle of flat blades hangs in the air above the table on a thin bent bracket and reads as no thing a person owns"
    ],
-   "small": [
-    "stand-in: jar"
-   ]
+   "small": []
   }
  ],
- "enough": "the hall from both its ends"
+ "enough": "these pictures show the whole of it"
 }

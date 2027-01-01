@@ -3,126 +3,129 @@
   "tower-and-shell-7.jpg"
  ],
  "renders_sha": [
-  "d9d46a0effa6d8575d8175c6d6ffa3c382d602558d15511cc6b3d862e5bfa4bd"
+  "884461000a1e5c4caf0744f8a0a97f0b3808b7df916f3b349fb277b73df49c0e"
  ],
  "levels": [
   {
    "render": 1,
    "score": 87,
-   "says": "rich wall, windows and rim; short in plain bench goods, a broken-looking floor mat, a flat green pool and a lumpy shell basket"
+   "says": "rich wall, windows, ropes, mats and rim; short in worked shell goods and jewellery, hung shell nets, shells on the floor, and the pool shaft with depth and a ladder"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "woven wall, post, coiled ropes on a rail, window and lantern",
+   "shows": "weave, post, rail, coiled ropes on a beam, lantern, window",
    "wrong": [],
    "small": [
-    "the coils are identical rings hung on nothing but short pegs"
+    "three rope coils are near-identical"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "lantern, window, hung hide bag, rope coil and a net",
-   "wrong": [],
-   "small": [
-    "the bag is a smooth shape with painted stitches"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A3",
-   "shows": "hung basket of shells, shell strings and a shell band on the wall",
+   "shows": "lantern, window, hanging leather bag, net on wall, shell band",
    "wrong": [
-    "the shells in the hanging net basket sit as a stiff fan-shaped clump that reads as a solid lump with no basket under it"
-   ],
-   "small": [
-    "the net at the left is a flat sheet"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A4",
-   "shows": "large barred window, woven wall, clay band with shells",
-   "wrong": [],
-   "small": [
-    "the shells on the clay band are one white shape spaced evenly"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B1",
-   "shows": "bench with shells and tools, basket of eggs or shells, shell heap on sand",
-   "wrong": [],
-   "small": [
-    "the sand patch is a flat hard-edged sheet with shells laid on it",
-    "stand-in: the goods on the bench are plain pale lumps"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "bench end, low bed, floor mats and the pool rim with a ladder",
-   "wrong": [
-    "the pale mat on the floor is broken into disconnected strips and patches that read as paint spilt on the boards"
+    "the wall net is a faint flat square of gauze lying over the mud band, reading as a stain or decal"
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "B3",
-   "shows": "bed with cover, stacked baskets and rods by the pool",
+   "square": "A3",
+   "shows": "hanging net basket of shells, shell strings, mud band",
+   "wrong": [
+    "the shells in the band are identical white blobs spaced on a brown stripe, reading as stickers"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "barred oval window, rail, shell strings",
    "wrong": [],
    "small": [
-    "the bed cover is a lumpy bundle"
+    "window ring is visibly faceted"
    ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "work table, orange discs, egg-like white lumps, basket of pebbles, shell heap",
+   "wrong": [
+    "the white goods on the table are smooth pale lumps that read as eggs or soap, not worked shell",
+    "the shell heap is a sand patch with flat fan shells sunk into it, cut off by the wall and floor"
+   ],
+   "small": [
+    "three flat orange discs look like counters"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "table, mats, post, bed with bedroll, pool rim",
+   "wrong": [],
+   "small": [
+    "bed is small and bare"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "bed with striped cloth over a bundle, baskets, reeds, pool edge",
+   "wrong": [
+    "the thing on the bed is a smooth capsule-shaped bundle, a blanket stretched over a cylinder"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "bench with pale shells and bowls over a basket, shell heap",
-   "wrong": [],
-   "small": [
-    "stand-in: the pale lumps and stacked bowls are plain shapes"
-   ]
+   "shows": "bench with white lumps and green stacked discs, basket of pale balls",
+   "wrong": [
+    "the bench goods are featureless pale lumps and flat green discs, reading as placeholders"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "basket of goods, mat, dark plank floor and the reed pool rim",
+   "shows": "floor planks, baskets, mat, thatch pool rim",
    "wrong": [],
    "small": [
-    "a few loose straws float as thin sticks on the floor",
-    "the rim reed is faceted in straight segments"
+    "stray twig sticks lie flat like decals on the planks"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "pool rim, posts and a rope ladder in dark green water",
-   "wrong": [],
-   "small": [
-    "the water is one flat dark green"
-   ]
+   "shows": "green pool with piles and braces under water",
+   "wrong": [
+    "below the rim the pool is a flat murky green with faint repeated ladder shapes and stiff flat blade weeds like cut paper"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "two hanging baskets of shells over the water",
-   "wrong": [],
+   "shows": "two hanging baskets of pale balls over the pool",
+   "wrong": [
+    "stiff pale green blade strips stick out from the piles like paper slips"
+   ],
    "small": [
-    "the basket goods are identical pale balls"
+    "baskets and ropes hang well"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "short posts, mats, plank floor and sand with shells",
-   "wrong": [],
+   "shows": "planks, mats, shell heap on sand, posts on rim",
+   "wrong": [
+    "the shell heap is a flat sand polygon with straight edges laid on the planks"
+   ],
    "small": [
-    "the sand sheet has a straight hard edge on the boards"
+    "posts are plain square-capped pegs"
    ]
   }
  ],

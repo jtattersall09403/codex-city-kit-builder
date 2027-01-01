@@ -24,7 +24,7 @@
     0.62,
     340
    ],
-   "hour": "dusk",
+   "hour": "morning",
    "views": [
     {
      "name": "from the water",
@@ -140,6 +140,20 @@
       0.8
      ],
      "lens": 16
+    },
+    {
+     "name": "the mast the island is steered by",
+     "eye": [
+      11.4,
+      -5.6,
+      2.1
+     ],
+     "look": [
+      7.2,
+      3.6,
+      5.6
+     ],
+     "lens": 30
     }
    ],
    "stands_for": [

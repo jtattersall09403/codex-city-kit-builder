@@ -1,4 +1,5 @@
 """Bone: the ribs of something that swam, its back, its skull, a jaw stood on end. The sheet is sheets/hide.py, rows bone and horn."""
+import functools
 import math
 from pathlib import Path
 
@@ -16,13 +17,38 @@ BONE = np.array((.90, .86, .76))
 def V(*q): return np.array(q, float)
 
 
+@functools.lru_cache(4)
+def _painted(name):
+    """A great carved piece for the bone's own sheet: its corners, their smooth normals, where each face lies on the sheet, and the colours of its bake held by its points. A sheet cut into as many
+    islands as a skull has hollows draws an edge at every one of them; this draws none."""
+    from PIL import Image
+    Q, N, U = (np.asarray(q, float).reshape(-1, k) for q, k in zip(sculpt._figure(MADE, "beast", name), (3, 3, 2)))
+    im = np.asarray(Image.open(MADE+"/beast_d.jpg").convert("RGB"), float)/255
+    im = np.where(im <= .04045, im/12.92, ((im+.055)/1.055)**2.4)
+    h, w = im.shape[:2]
+    mid = U.reshape(-1, 3, 2).mean(1, keepdims=True)
+    E = (U.reshape(-1, 3, 2)*.55+mid*.45).reshape(-1, 2)          # a little in from each corner, off the gaps
+    C = im[np.clip(((1-E[:, 1])*h).astype(int), 0, h-1), np.clip((E[:, 0]*w).astype(int), 0, w-1)]
+    _, same = np.unique(np.round(np.asarray(Q)*2000).astype(int), axis=0, return_inverse=True)
+    same, n = same.ravel(), same.max()+1
+    mean = lambda X: np.stack([np.bincount(same, X[:, j], n)/np.bincount(same, minlength=n) for j in range(X.shape[1])], 1)[same]
+    n_ = mean(np.asarray(N)); n_ /= np.maximum(np.linalg.norm(n_, axis=1, keepdims=True), 1e-9)
+    for _ in range(2): C = mean(C*.5+np.repeat(C.reshape(-1, 3, 3).mean(1), 3, 0)*.5)
+    T = np.asarray(Q).reshape(-1, 3, 3)
+    face = np.abs(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])).argmax(1)
+    ax = np.array([(1, 2), (1, 0), (1, 0)])[face]
+    uv = np.stack([np.take_along_axis(T, ax[:, None, j:j+1].repeat(3, 1), 2)[..., 0] for j in (0, 1)], -1).reshape(-1, 2)/2.+np.repeat(np.array([.1, .43, .71])[face], 3)[:, None]
+    return np.asarray(Q), n_, uv, C/np.array([.533, .437, .258])          # over the sheet's own mean
+
+
 def _laid(m, P, name, R, at, k, col=1., wide=1.):
     """A carved piece (carve.py beast) turned by R, k times its size."""
-    Q, N, U = sculpt._figure(MADE, "beast", name)
+    big = name in ("skull", "jaw")
+    Q, N, U, *C = _painted(name) if big else sculpt._figure(MADE, "beast", name)
     S = V(wide, 1, 1)*k
     n = (N/S) @ R.T
     p = (Q*S) @ R.T+at
-    m.tris(P.beast, p, U, np.broadcast_to(np.asarray(col, float)*np.ones(3), p.shape), n/np.linalg.norm(n, axis=-1, keepdims=True))
+    m.tris(P.bone.mat if big else P.beast, p, U, np.clip(C[0]*col, 0, 1.2) if big else np.broadcast_to(np.asarray(col, float)*np.ones(3), p.shape), n/np.linalg.norm(n, axis=-1, keepdims=True))
     return p
 
 

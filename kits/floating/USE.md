@@ -12,6 +12,7 @@ m = A.ground(P, isle, wells=[(5.6, -5.6)], horns=[1, 8, 14], age=.22)        # w
 | --- | --- | --- |
 | Island of cut reed | `ground` | 1.7 m deep, black below; `wells`, `horns` (edge swept up), `slips` (cut for a boat), `size` of each lay |
 | Raft | `raft` | any size, trunks or `round=True`; floor `boards`, `reed`, `mat`; walked on at A.RAFT, .46 m; `hole` for a hatch |
+| Cut ends and loose straw | `cut_end`, `tufts` | the reeds of a roll's end, one by one; bunches of straw that hang from an edge. Both are mesh, so they hold from afar |
 | Well | `well`, `cap`, `round_floor` | 1.24 m across, the same outdoors and in a room's floor |
 | Bridge, planks | `bridge`, `plank` | give the two heights they join; both lap over their ends |
 | Garden | `bed`, `rows` | `rows` gives the plants for `plants.json`: `rice` or `fern` |

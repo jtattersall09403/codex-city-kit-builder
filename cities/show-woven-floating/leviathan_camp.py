@@ -345,7 +345,7 @@ def false_bank(P, line):
         m.add(L_.cluster(P, 30+i*7, (5, 3, 4, 6)[i]), (*q[:2], shore_at(q[0], q[1]-.4)-.34), a+(0, 1.9, .5, 2.6)[i])
         if i % 2:
             m.add(F.creel(P, 1.0, .32, i, lie=i > 1), (*(p-l*(w-1.6)+f*.4)[:2], shore_at(*(p-l*(w-1.6)+f*.4)[:2])-.34), a+.7)
-            m.add(L_.pegs(P, 1.5, ("coil", "net", "bag"), i), (*(p-l*(w+1.93)+f*1.4)[:2], 1.62), a+TAU/2)
+            m.add(L_.pegs(P, 1.5, ("coil", "net", "bag"), i), (*(p-l*(w+2.0)+f*1.4)[:2], 1.62), a+TAU/2)
         q = p-l*(w+1.85)+f*.30
         for j in range(4):
             works.pole(m, (*(q+f*.10*j)[:2], shore_at(q[0], q[1]-.4)-.36), q*[1, 1, 0]-l*.12+f*(.10*j-.08)+Z*(2.12+.2*(j % 2)), .017, P.wood, seed=j, sides=5)

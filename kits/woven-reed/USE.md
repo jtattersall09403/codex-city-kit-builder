@@ -33,6 +33,8 @@ room = W.run_inside(P, [(0, -6), (0, 6)], 6.0, 4.6, ends=('door', 'wall'), windo
 | Friezes and carved faces | `sheets/painted.py` `border`, `face`; `lived.mask` | a people whose stocks hold `painted=` |
 | Paint | `paint.planes`, `panel`, `blade`, `lit_wall` | a people's colours, a pattern `sails`, `steps`, `shards` |
 | Bone | `bones.rib`, `spine`, `skull`, `jaw` | |
+| Ties and single withies | `fittings._tie`, `things.hug`, `things.rod`, `things.tides` | rope wound turn by turn round poles that cross; rope drawn tight round poles that lie side by side; one withy along a line; moss, shells and weed on every pile a mesh has standing in water |
+| Under a round or a long roof | `W.battens` | withies course by course under the skin. Make it a model of its own in a small room |
 | Under water | `bells.stopped` (a sleeve lashed shut), `bells.bell`, `bell_inside`, `sleeve`, `tether` | a foot shut or open, a sleeve whole or torn |
 
 ## How they join

@@ -3,42 +3,42 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "113bc0c8075dbd4cc609cd2b0da799595febe9517d3447d0706abca1733ce01d"
+  "6e709cff5dd4220d365790b889972df3cfdf7d75fcc29f423a5ec2645e5d40cb"
  ],
  "levels": [
   {
    "render": 1,
    "score": 93,
-   "says": "walls, roof and fittings level or richer; short in the flat floor cloths, the one-tone throw and the framed hide"
+   "says": "walls, roof, ropes and hung goods level or richer; short in the flat cut floor cloths, the one-tone throw and the plain stretched hide"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "thatch roof, rafters, bound post, rope and hung herb bunches",
+   "shows": "thatch roof, rafter, roped post and three hung herb bunches",
    "wrong": [],
    "small": [
-    "faint see-through patch on the post where pieces cross"
+    "faint see-through ghost lines where rafter and post cross"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "roof, pinned pelt, coiled rope, two hung fish and the lamp",
+   "shows": "roof, rope cord, pinned pelt, coil, two hung fish and the lamp",
    "wrong": [],
    "small": [
-    "hung fish are pale smooth shapes with painted marks",
-    "lamp panel carries a small black nick"
+    "hung fish are smooth pale shapes with painted marks",
+    "black nick on the lamp panel"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "lamp, three herb bunches on a cord, rafters and window top",
+   "shows": "lamp, three bunches on a cord, rafters, post and window head",
    "wrong": [],
    "small": [
-    "lamp panels are smooth orange with a small black nick"
+    "lamp panels smooth flat orange with a black nick"
    ]
   },
   {
@@ -53,26 +53,30 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "hanging rope coils, rail and a rolled fringed mat slung on cords",
+   "shows": "rope coils, rails, post wrap and a fringed rolled mat slung on cords",
    "wrong": [],
-   "small": []
+   "small": [
+    "mat fringe is flat spiky cards"
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "pelt, rope, net, baskets, reeds and a cream jar by the wall",
+   "shows": "pelt on the wall, rope, net, baskets, reeds, jar and bed pelt",
    "wrong": [],
    "small": [
-    "cream jar is a plain smooth faceted shape"
+    "cream jar is a plain faceted shape",
+    "net hangs as a flat straight-edged panel"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "hide on a pole frame, leather bag, gourd flask, jar and window",
+   "shows": "leather bag, gourd flask, hide on a pole frame, window and mat roll",
    "wrong": [],
    "small": [
-    "framed hide is one flat brown sheet held by few cords"
+    "stretched hide is one flat brown sheet on a thin frame",
+    "bag has a plain white peg stuck on its front"
    ]
   },
   {
@@ -85,16 +89,16 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed with rolled woven mats and layered red and brown cloth",
+   "shows": "bed end with two rolled mats, woven top and layered cloth",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "earth floor with woven mat patches, bed side, table and basket",
+   "shows": "bed side, earth floor, floor cloths, basket and low table with a knife",
    "wrong": [
-    "floor mats end in straight hard polygon cuts and read as flat card laid on the earth"
+    "floor cloths are flat single sheets with straight polygon cuts, paper shapes laid on the earth"
    ],
    "small": [
     "knife on the table is a blocky stand-in"
@@ -103,16 +107,16 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "table with a knife, floor cloths and the right bed",
+   "shows": "low table, floor cloths on earth and the right bed with burlap",
    "wrong": [
-    "floor cloths are flat single sheets with cut polygon outlines, like paper shapes laid down"
+    "floor cloths are flat one-layer cut-outs with hard outlines and no thickness"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed with burlap and a frayed straw-coloured throw",
+   "shows": "bed with burlap and a thick frayed straw throw",
    "wrong": [],
    "small": [
     "throw is one straw tone all over"

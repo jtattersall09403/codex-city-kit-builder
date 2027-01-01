@@ -5,11 +5,11 @@
   "tower-and-shell-7.jpg"
  ],
  "renders_sha": [
-  "d9d46a0effa6d8575d8175c6d6ffa3c382d602558d15511cc6b3d862e5bfa4bd"
+  "884461000a1e5c4caf0744f8a0a97f0b3808b7df916f3b349fb277b73df49c0e"
  ],
  "whole": {
-  "says": "A handsome shell-diver room with pool, windows and benches; short in the pool shaft, which is a flat green void, in the worked shell goods and jewellery, and in hung shells and floor wear",
-  "score": 88
+  "says": "a handsome shell-diver room, level in weave, posts, windows and rim; short in the pool shaft, worked shell goods, jewellery, hung shell nets and floor wear",
+  "score": 86
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.4
    ],
    "render": 1,
-   "there": "post, rail, window, lantern and coiled ropes on the weave",
-   "says": "level; ours adds rope coils, depth as good",
+   "there": "post, rail, window, lantern, coiled ropes",
+   "says": "level; ours adds rope coils with good depth",
    "score": 97
   },
   {
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "lantern, window, post, hung bag, coil and net",
-   "says": "level in fill; shells hang smaller",
-   "score": 96
+   "there": "lantern, window, hung bag, net, small hung shells",
+   "says": "level in wall and window and more hung gear; study shells hung above are larger and clearer, ours nearly lost",
+   "score": 95
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "net, hanging shell basket, shell strings and clay band",
-   "says": "study richer in big shells and netted bags on a rope swag; our basket clump is stiff",
-   "score": 90
+   "there": "hung basket of shells, shell strings, faint net, post",
+   "says": "hanging shell basket as rich; study richer in the rope swag and filled net bags, ours net is a faint flat sheet",
+   "score": 91
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.8
    ],
    "render": 1,
-   "there": "oval barred window with lashed frame, weave and shell band",
-   "says": "window as rich; study has a hung net bag over it",
-   "score": 95
+   "there": "barred oval window, rails, shell band",
+   "says": "window as good; study richer in the hung net bag and the shadowed depth of the reveal",
+   "score": 93
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.4
    ],
    "render": 1,
-   "there": "bench with pale lumps and discs, basket, shell heap on sand",
-   "says": "study much richer: jar shelf left out aside, opened shells and worked bowls, wear; ours thin and flat",
-   "score": 84
+   "there": "work table with white lumps and three discs, pebble basket, flat shell heap",
+   "says": "study far richer: a loaded jar shelf (left out by the note), open shells, dishes and a deep pile of loose shells; ours smooth lumps, discs and a flat sand patch",
+   "score": 73
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "bench, bed, pool rim, ladder and torn-looking mats on dark boards",
-   "says": "study richer in reed matting and shell band wear; our pale mat reads as paint",
-   "score": 85
+   "there": "table end, mats, bed with roll, pool rim, short rail ladder",
+   "says": "mats and rim good; study richer in laid goods on the table, shells beneath, wet stains and a rope ladder",
+   "score": 86
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "bed with cover, stacked baskets, rim and planks",
-   "says": "bed and baskets as rich; floor darker and flatter",
-   "score": 93
+   "there": "bed under a striped cloth bundle, baskets, reeds, pool rim",
+   "says": "baskets as rich as the study or more; bed reads as a capsule bundle against the study flat hide, no lamp or net bags",
+   "score": 90
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.8
    ],
    "render": 1,
-   "there": "bench with pale shells over a basket, clay band with white shells",
-   "says": "study richer: rows of bowls, lamp, pearl strings and iridescent inlay; ours plain white lumps and one-shape shells",
-   "score": 82
+   "there": "bench with pale lumps and green discs, basket of balls, shell band",
+   "says": "study clearly richer: dishes of pearls, strung necklaces, jug and lamp, iridescent shell inlay, bowls below",
+   "score": 72
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, mats, basket and reed rim",
-   "says": "study richer in laid reed matting, wear and wet; ours rim faceted, straws float",
-   "score": 88
+   "there": "plank floor, mats, basket, thatch rim with rope bindings",
+   "says": "rim level; study floor has laid reed mat, wet stains and more wear",
+   "score": 91
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "rim, piles and rope ladder in flat dark green",
-   "says": "study richer: lined shaft wall with weed, ringed piles and knotted ladder; ours dissolve into flat green",
-   "score": 74
+   "there": "pool piles and braces under flat green water, stiff blade weeds, faint ladder",
+   "says": "study far richer: hanging weed, textured shaft wall, rope ladder, lit rippled water and net traps",
+   "score": 70
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "two hung baskets of shells, rim and posts",
-   "says": "study richer: weed-hung shaft wall, piles and net strings; ours has bare dark void behind the baskets",
-   "score": 76
+   "there": "two hung baskets of balls over flat green water, piles, paper-like blades",
+   "says": "study richer in weed, shaft wall and water; ours baskets are well made",
+   "score": 74
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "rim, posts, mats, planks and shell sand",
-   "says": "near level in plank and rim; study has layered mats and wet wear",
-   "score": 91
+   "there": "planks, ragged mats, posts on rim, flat shell heap",
+   "says": "study richer in split-reed mat, wet splashes and worn boards; ours a flat sand polygon",
+   "score": 88
   }
  ],
- "whole_sha": "5f7b0ca9a14bfdce628efa50efa107eadfadc9b1f05e94609b8557ae7d1c62d6"
+ "whole_sha": "ef2edefa583be61281326ab6bb66f6c787557f2146a7cc6e3f99909162b536db"
 }
