@@ -72,3 +72,4 @@ WeirDeck, WeirLanding, HallSquare, ShellStall, RoseStall and SquatVilla give zer
 Final four yard checks clear. main_check passed the isolated build, then failed four sheet subprocesses. Investigate the external dependency before rerunning.
 RoseHouse passed at 97 / 96.8. All three angles passed. Slightly crisp paint and chest wear remain minor. Export follows the ongoing access rebuild.
 bone-post passed at 97 / 97.0. All five angles passed. Minor walkway wear and charm cord detail noted. Export follows RoseHouse.
+I removed the previous cache read in the signature edit. The complete build caught the missing local. Restored it and restarted after shading, before any export.

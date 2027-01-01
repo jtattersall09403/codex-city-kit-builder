@@ -208,6 +208,7 @@ def main(argv):
     big = {k for k in made if meta[k] == "building"}
     q = [dict(path=D/"Data"/"meshes"/"Argonia"/SUB/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big, **({"goods": False} if any(k.startswith("D"+n) for n in rooms.ALL) or k[:2] == "Y_" else {}), **({"kind": meta[k]} if meta[k] and meta[k] != "building" else {})) for k, m in made.items()]
     quick, seen = "--quick" in argv, D/"maps"/"written.json"          # --quick: only what has changed since, and no far cuts: for the loop of a scene, never for the hand-over
+    had = json.loads(seen.read_text()) if quick and seen.exists() else {}
     sig = {r["path"].stem: model_signature(r) for r in q}
     q = [r for r in q if had.get(r["path"].stem) != sig[r["path"].stem] or not r["path"].exists()]
     n = nif.write(q, FOLDER, LOOKS) if q else {}

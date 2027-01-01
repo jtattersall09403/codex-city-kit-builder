@@ -2,6 +2,7 @@
 
 12 of 17 passed. bone-post passed at 97 / 97.0. Export queued after place.py finishes.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
+Restarting place.py after restoring its cache read. Pending exports RoseHouse and bone-post.
 All nine read. First repair round in dress.py, rooms.py, yards.py, harbour.py and extra.py built. Drawing skull, SkullRoom and RoseHouse with wide.py. The access probes in the new stair, roof and arcade geometry are clear. Rebuilding the affected yards and final models with place.py now. Next recheck layout and draw the harbour and its rooms. Read the seven again, starting with the harbour. See studies/own for each fault.
 
 ## For the lead
