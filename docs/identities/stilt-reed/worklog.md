@@ -127,3 +127,4 @@ two-harbours passed at 96 / 97.4. All five angles passed. The hanging net still 
 - Publish the stair correction and measured lake build for 34 passing tests. The revised SaltHouse and four neighbours have clear stair geometry. All rooms and both yards pass local furnishing. Updated draft and register count 1325 models, 129 distant variants. Next export and review all six changed rooms plus the harbour from the new build.
 - Confirm zero full layout findings after the trimmer and mooring repairs. The export made at cfb97fd4 holds 1455 models and 117 other files. The lake pack is 25.3 MB. No layout fault remains. Next check all new pictures with fresh readers and register the passing views.
 - Keep CraneHouse 95 and 95.8. Export from the clean tree of these readings matching the build before adding the wall anchorage and the upper rail.
+- Preserve the passing InkHouse evidence with the build it describes and export the same verified models.

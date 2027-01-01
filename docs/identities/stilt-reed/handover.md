@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, CraneHouse passed at 95 and 95.8 in studies/close. The new stair rail and working chain anchorage are in progress. Next send the verified snapshot and resolve shelf access at InkHouse.
+In hand, InkHouse passed at 95 and 95.75. CraneHouse and InkHouse have comparison records in studies/close. Next export InkHouse from this clean build and check the revised rail at SailHouse.
 
 ## For the lead
 
@@ -39,6 +39,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
 | Hull house | HullHouse | 96 / 96.25 | line moved off the meal, both zooms passed |
 | Lake taproom | AleHouse | 96 / 96.2 | both angles and zooms passed |
+| Ink shop | InkHouse | 95 / 95.75 | newel and chart revision pending |
 | Crane house | CraneHouse | 95 / 95.8 | return chain adjustment pending |
 | Bone post | skull | **97 / 97.0, passed** | none |
 | Skull room | SkullRoom | **97 / 97.2, passed** | none |
