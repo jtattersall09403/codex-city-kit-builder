@@ -1707,12 +1707,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminApron.nif",
   "obnd": [
-   -232,
-   -224,
+   -257,
+   -239,
    -39,
-   231,
-   224,
-   0
+   243,
+   244,
+   26
   ]
  },
  "ARGAyGeminBeds0": {
@@ -1722,9 +1722,9 @@
   "obnd": [
    -271,
    -266,
-   -169,
+   -139,
    268,
-   288,
+   277,
    150
   ]
  },
@@ -1735,9 +1735,9 @@
   "obnd": [
    -283,
    -217,
-   -169,
+   -140,
    288,
-   249,
+   235,
    150
   ]
  },
@@ -1748,9 +1748,9 @@
   "obnd": [
    -206,
    -160,
-   -171,
+   -156,
    202,
-   192,
+   178,
    156
   ]
  },
@@ -1761,9 +1761,9 @@
   "obnd": [
    -260,
    -145,
-   -103,
+   -92,
    253,
-   180,
+   167,
    95
   ]
  },
@@ -1776,7 +1776,7 @@
    -111,
    -63,
    171,
-   146,
+   131,
    67
   ]
  },
@@ -1788,9 +1788,9 @@
    -92,
    -50,
    -25,
-   103,
-   80,
-   42
+   90,
+   61,
+   36
   ]
  },
  "ARGAyGeminBeds14": {
@@ -1800,10 +1800,62 @@
   "obnd": [
    -141,
    -98,
+   -43,
+   144,
+   110,
+   38
+  ]
+ },
+ "ARGAyGeminBeds15": {
+  "edid": "ARGAyGeminBeds15",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminBeds15.nif",
+  "obnd": [
+   -141,
+   -98,
+   -52,
+   149,
+   105,
+   54
+  ]
+ },
+ "ARGAyGeminBeds16": {
+  "edid": "ARGAyGeminBeds16",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminBeds16.nif",
+  "obnd": [
+   -118,
+   -108,
+   -33,
+   120,
+   115,
+   38
+  ]
+ },
+ "ARGAyGeminBeds17": {
+  "edid": "ARGAyGeminBeds17",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminBeds17.nif",
+  "obnd": [
+   -96,
+   -101,
+   -33,
+   95,
+   110,
+   39
+  ]
+ },
+ "ARGAyGeminBeds18": {
+  "edid": "ARGAyGeminBeds18",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminBeds18.nif",
+  "obnd": [
+   -219,
+   -105,
    -37,
-   160,
-   129,
-   45
+   221,
+   123,
+   39
   ]
  },
  "ARGAyGeminBeds2": {
@@ -1813,9 +1865,9 @@
   "obnd": [
    -290,
    -222,
-   -165,
+   -162,
    299,
-   254,
+   244,
    139
   ]
  },
@@ -1826,9 +1878,9 @@
   "obnd": [
    -269,
    -214,
-   -113,
+   -95,
    279,
-   230,
+   213,
    95
   ]
  },
@@ -1839,9 +1891,9 @@
   "obnd": [
    -269,
    -227,
-   -225,
+   -207,
    267,
-   267,
+   247,
    212
   ]
  },
@@ -1852,9 +1904,9 @@
   "obnd": [
    -280,
    -203,
-   -192,
+   -176,
    283,
-   221,
+   205,
    181
   ]
  },
@@ -1866,8 +1918,8 @@
    -191,
    -173,
    -73,
-   192,
-   191,
+   190,
+   172,
    74
   ]
  },
@@ -1878,9 +1930,9 @@
   "obnd": [
    -174,
    -132,
-   -49,
+   -55,
    174,
-   155,
+   144,
    49
   ]
  },
@@ -1891,9 +1943,9 @@
   "obnd": [
    -223,
    -206,
-   -204,
+   -176,
    219,
-   230,
+   219,
    202
   ]
  },
@@ -1904,9 +1956,9 @@
   "obnd": [
    -191,
    -181,
-   -172,
+   -148,
    185,
-   199,
+   181,
    165
   ]
  },
@@ -1917,9 +1969,9 @@
   "obnd": [
    -126,
    -119,
-   -155,
+   -109,
    119,
-   149,
+   129,
    119
   ]
  },
@@ -1934,6 +1986,84 @@
    63,
    0,
    231
+  ]
+ },
+ "ARGAyGeminFoldEast0": {
+  "edid": "ARGAyGeminFoldEast0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminFoldEast0.nif",
+  "obnd": [
+   -25,
+   114,
+   -31,
+   162,
+   342,
+   633
+  ]
+ },
+ "ARGAyGeminFoldEast1": {
+  "edid": "ARGAyGeminFoldEast1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminFoldEast1.nif",
+  "obnd": [
+   29,
+   114,
+   -31,
+   236,
+   338,
+   595
+  ]
+ },
+ "ARGAyGeminFoldEast2": {
+  "edid": "ARGAyGeminFoldEast2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminFoldEast2.nif",
+  "obnd": [
+   79,
+   114,
+   -33,
+   311,
+   331,
+   567
+  ]
+ },
+ "ARGAyGeminFoldWest0": {
+  "edid": "ARGAyGeminFoldWest0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminFoldWest0.nif",
+  "obnd": [
+   -163,
+   118,
+   -32,
+   16,
+   341,
+   601
+  ]
+ },
+ "ARGAyGeminFoldWest1": {
+  "edid": "ARGAyGeminFoldWest1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminFoldWest1.nif",
+  "obnd": [
+   -236,
+   113,
+   -30,
+   -34,
+   341,
+   570
+  ]
+ },
+ "ARGAyGeminFoldWest2": {
+  "edid": "ARGAyGeminFoldWest2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminFoldWest2.nif",
+  "obnd": [
+   -313,
+   108,
+   -32,
+   -97,
+   350,
+   535
   ]
  },
  "ARGAyGeminLeanA": {
@@ -1954,9 +2084,9 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminLeanB.nif",
   "obnd": [
-   -353,
+   -339,
    -78,
-   -73,
+   -66,
    19,
    332,
    686
@@ -1967,11 +2097,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminLipStone0.nif",
   "obnd": [
-   -61,
-   -58,
+   -69,
+   -57,
    -40,
-   62,
-   60,
+   64,
+   57,
    10
   ]
  },
@@ -1980,12 +2110,337 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminLipStone1.nif",
   "obnd": [
-   -64,
-   -55,
+   -66,
+   -58,
    -40,
-   63,
-   58,
+   65,
+   59,
    10
+  ]
+ },
+ "ARGAyGeminLips0": {
+  "edid": "ARGAyGeminLips0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips0.nif",
+  "obnd": [
+   -250,
+   100,
+   -155,
+   268,
+   288,
+   124
+  ]
+ },
+ "ARGAyGeminLips1": {
+  "edid": "ARGAyGeminLips1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips1.nif",
+  "obnd": [
+   -282,
+   81,
+   -125,
+   293,
+   254,
+   127
+  ]
+ },
+ "ARGAyGeminLips10": {
+  "edid": "ARGAyGeminLips10",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips10.nif",
+  "obnd": [
+   -190,
+   49,
+   -155,
+   219,
+   203,
+   147
+  ]
+ },
+ "ARGAyGeminLips11": {
+  "edid": "ARGAyGeminLips11",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips11.nif",
+  "obnd": [
+   -262,
+   46,
+   -124,
+   263,
+   176,
+   96
+  ]
+ },
+ "ARGAyGeminLips12": {
+  "edid": "ARGAyGeminLips12",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips12.nif",
+  "obnd": [
+   -195,
+   33,
+   -67,
+   184,
+   160,
+   79
+  ]
+ },
+ "ARGAyGeminLips13": {
+  "edid": "ARGAyGeminLips13",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips13.nif",
+  "obnd": [
+   -115,
+   2,
+   -28,
+   120,
+   93,
+   57
+  ]
+ },
+ "ARGAyGeminLips14": {
+  "edid": "ARGAyGeminLips14",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips14.nif",
+  "obnd": [
+   -153,
+   22,
+   -36,
+   165,
+   144,
+   57
+  ]
+ },
+ "ARGAyGeminLips15": {
+  "edid": "ARGAyGeminLips15",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips15.nif",
+  "obnd": [
+   -161,
+   25,
+   -67,
+   163,
+   135,
+   66
+  ]
+ },
+ "ARGAyGeminLips16": {
+  "edid": "ARGAyGeminLips16",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips16.nif",
+  "obnd": [
+   -127,
+   26,
+   -39,
+   147,
+   142,
+   43
+  ]
+ },
+ "ARGAyGeminLips17": {
+  "edid": "ARGAyGeminLips17",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips17.nif",
+  "obnd": [
+   -110,
+   21,
+   -56,
+   111,
+   134,
+   45
+  ]
+ },
+ "ARGAyGeminLips18": {
+  "edid": "ARGAyGeminLips18",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips18.nif",
+  "obnd": [
+   -210,
+   26,
+   -54,
+   234,
+   147,
+   64
+  ]
+ },
+ "ARGAyGeminLips2": {
+  "edid": "ARGAyGeminLips2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips2.nif",
+  "obnd": [
+   -290,
+   75,
+   -140,
+   282,
+   255,
+   111
+  ]
+ },
+ "ARGAyGeminLips3": {
+  "edid": "ARGAyGeminLips3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips3.nif",
+  "obnd": [
+   -289,
+   77,
+   -95,
+   301,
+   258,
+   92
+  ]
+ },
+ "ARGAyGeminLips4": {
+  "edid": "ARGAyGeminLips4",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips4.nif",
+  "obnd": [
+   -258,
+   88,
+   -153,
+   248,
+   267,
+   154
+  ]
+ },
+ "ARGAyGeminLips5": {
+  "edid": "ARGAyGeminLips5",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips5.nif",
+  "obnd": [
+   -271,
+   59,
+   -158,
+   273,
+   222,
+   147
+  ]
+ },
+ "ARGAyGeminLips6": {
+  "edid": "ARGAyGeminLips6",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips6.nif",
+  "obnd": [
+   -192,
+   54,
+   -91,
+   189,
+   203,
+   90
+  ]
+ },
+ "ARGAyGeminLips7": {
+  "edid": "ARGAyGeminLips7",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips7.nif",
+  "obnd": [
+   -168,
+   41,
+   -55,
+   174,
+   160,
+   44
+  ]
+ },
+ "ARGAyGeminLips8": {
+  "edid": "ARGAyGeminLips8",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips8.nif",
+  "obnd": [
+   -217,
+   72,
+   -162,
+   224,
+   237,
+   203
+  ]
+ },
+ "ARGAyGeminLips9": {
+  "edid": "ARGAyGeminLips9",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminLips9.nif",
+  "obnd": [
+   -199,
+   64,
+   -180,
+   208,
+   212,
+   155
+  ]
+ },
+ "ARGAyGeminPitsEast0": {
+  "edid": "ARGAyGeminPitsEast0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminPitsEast0.nif",
+  "obnd": [
+   3,
+   249,
+   78,
+   121,
+   334,
+   507
+  ]
+ },
+ "ARGAyGeminPitsEast1": {
+  "edid": "ARGAyGeminPitsEast1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminPitsEast1.nif",
+  "obnd": [
+   68,
+   249,
+   141,
+   198,
+   334,
+   483
+  ]
+ },
+ "ARGAyGeminPitsEast2": {
+  "edid": "ARGAyGeminPitsEast2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminPitsEast2.nif",
+  "obnd": [
+   129,
+   265,
+   59,
+   290,
+   323,
+   427
+  ]
+ },
+ "ARGAyGeminPitsWest0": {
+  "edid": "ARGAyGeminPitsWest0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminPitsWest0.nif",
+  "obnd": [
+   -102,
+   241,
+   77,
+   -5,
+   331,
+   506
+  ]
+ },
+ "ARGAyGeminPitsWest1": {
+  "edid": "ARGAyGeminPitsWest1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminPitsWest1.nif",
+  "obnd": [
+   -174,
+   235,
+   90,
+   -69,
+   329,
+   446
+  ]
+ },
+ "ARGAyGeminPitsWest2": {
+  "edid": "ARGAyGeminPitsWest2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminPitsWest2.nif",
+  "obnd": [
+   -288,
+   249,
+   75,
+   -126,
+   321,
+   452
   ]
  },
  "ARGAyGeminRecess": {
@@ -2007,11 +2462,310 @@
   "model": "Argonia\\Ayleid\\ARGAyGeminRest.nif",
   "obnd": [
    -67,
+   -42,
    -40,
-   -40,
-   67,
-   38,
+   68,
+   42,
    31
+  ]
+ },
+ "ARGAyGeminRootsEast0": {
+  "edid": "ARGAyGeminRootsEast0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminRootsEast0.nif",
+  "obnd": [
+   136,
+   260,
+   -27,
+   418,
+   485,
+   110
+  ]
+ },
+ "ARGAyGeminRootsWest0": {
+  "edid": "ARGAyGeminRootsWest0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminRootsWest0.nif",
+  "obnd": [
+   -374,
+   259,
+   -28,
+   -129,
+   593,
+   251
+  ]
+ },
+ "ARGAyGeminRootsWest1": {
+  "edid": "ARGAyGeminRootsWest1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminRootsWest1.nif",
+  "obnd": [
+   -433,
+   462,
+   -27,
+   -118,
+   744,
+   155
+  ]
+ },
+ "ARGAyGeminRootsWest2": {
+  "edid": "ARGAyGeminRootsWest2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminRootsWest2.nif",
+  "obnd": [
+   -439,
+   645,
+   -29,
+   -116,
+   924,
+   132
+  ]
+ },
+ "ARGAyGeminScales0": {
+  "edid": "ARGAyGeminScales0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales0.nif",
+  "obnd": [
+   -273,
+   27,
+   3,
+   257,
+   253,
+   152
+  ]
+ },
+ "ARGAyGeminScales1": {
+  "edid": "ARGAyGeminScales1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales1.nif",
+  "obnd": [
+   -291,
+   27,
+   -5,
+   259,
+   231,
+   166
+  ]
+ },
+ "ARGAyGeminScales10": {
+  "edid": "ARGAyGeminScales10",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales10.nif",
+  "obnd": [
+   -205,
+   11,
+   -67,
+   199,
+   177,
+   166
+  ]
+ },
+ "ARGAyGeminScales11": {
+  "edid": "ARGAyGeminScales11",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales11.nif",
+  "obnd": [
+   -247,
+   15,
+   -23,
+   240,
+   168,
+   111
+  ]
+ },
+ "ARGAyGeminScales12": {
+  "edid": "ARGAyGeminScales12",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales12.nif",
+  "obnd": [
+   -168,
+   6,
+   -20,
+   171,
+   141,
+   81
+  ]
+ },
+ "ARGAyGeminScales13": {
+  "edid": "ARGAyGeminScales13",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales13.nif",
+  "obnd": [
+   -103,
+   -11,
+   -9,
+   102,
+   77,
+   47
+  ]
+ },
+ "ARGAyGeminScales14": {
+  "edid": "ARGAyGeminScales14",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales14.nif",
+  "obnd": [
+   -143,
+   3,
+   -11,
+   141,
+   119,
+   55
+  ]
+ },
+ "ARGAyGeminScales15": {
+  "edid": "ARGAyGeminScales15",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales15.nif",
+  "obnd": [
+   -166,
+   1,
+   -6,
+   163,
+   123,
+   66
+  ]
+ },
+ "ARGAyGeminScales16": {
+  "edid": "ARGAyGeminScales16",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales16.nif",
+  "obnd": [
+   -125,
+   6,
+   -9,
+   120,
+   120,
+   50
+  ]
+ },
+ "ARGAyGeminScales17": {
+  "edid": "ARGAyGeminScales17",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales17.nif",
+  "obnd": [
+   -106,
+   6,
+   -1,
+   102,
+   120,
+   54
+  ]
+ },
+ "ARGAyGeminScales18": {
+  "edid": "ARGAyGeminScales18",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales18.nif",
+  "obnd": [
+   -220,
+   6,
+   -18,
+   204,
+   127,
+   52
+  ]
+ },
+ "ARGAyGeminScales2": {
+  "edid": "ARGAyGeminScales2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales2.nif",
+  "obnd": [
+   -279,
+   32,
+   2,
+   295,
+   237,
+   154
+  ]
+ },
+ "ARGAyGeminScales3": {
+  "edid": "ARGAyGeminScales3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales3.nif",
+  "obnd": [
+   -262,
+   16,
+   4,
+   257,
+   231,
+   107
+  ]
+ },
+ "ARGAyGeminScales4": {
+  "edid": "ARGAyGeminScales4",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales4.nif",
+  "obnd": [
+   -233,
+   26,
+   39,
+   242,
+   239,
+   213
+  ]
+ },
+ "ARGAyGeminScales5": {
+  "edid": "ARGAyGeminScales5",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales5.nif",
+  "obnd": [
+   -264,
+   30,
+   41,
+   261,
+   207,
+   187
+  ]
+ },
+ "ARGAyGeminScales6": {
+  "edid": "ARGAyGeminScales6",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales6.nif",
+  "obnd": [
+   -200,
+   16,
+   -15,
+   181,
+   189,
+   94
+  ]
+ },
+ "ARGAyGeminScales7": {
+  "edid": "ARGAyGeminScales7",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales7.nif",
+  "obnd": [
+   -179,
+   12,
+   -2,
+   166,
+   135,
+   59
+  ]
+ },
+ "ARGAyGeminScales8": {
+  "edid": "ARGAyGeminScales8",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales8.nif",
+  "obnd": [
+   -216,
+   26,
+   -12,
+   204,
+   229,
+   206
+  ]
+ },
+ "ARGAyGeminScales9": {
+  "edid": "ARGAyGeminScales9",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminScales9.nif",
+  "obnd": [
+   -175,
+   16,
+   -35,
+   192,
+   189,
+   169
   ]
  },
  "ARGAyGeminShingleEast": {
@@ -2019,12 +2773,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminShingleEast.nif",
   "obnd": [
-   105,
-   506,
+   110,
+   524,
    -34,
-   244,
-   886,
-   29
+   241,
+   820,
+   30
   ]
  },
  "ARGAyGeminShingleWest": {
@@ -2032,12 +2786,272 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminShingleWest.nif",
   "obnd": [
-   -241,
-   525,
-   -33,
-   -117,
-   895,
-   54
+   -240,
+   505,
+   -28,
+   -114,
+   887,
+   53
+  ]
+ },
+ "ARGAyGeminShoalEast0": {
+  "edid": "ARGAyGeminShoalEast0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminShoalEast0.nif",
+  "obnd": [
+   119,
+   420,
+   -37,
+   197,
+   663,
+   25
+  ]
+ },
+ "ARGAyGeminShoalEast1": {
+  "edid": "ARGAyGeminShoalEast1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminShoalEast1.nif",
+  "obnd": [
+   119,
+   808,
+   -38,
+   267,
+   1120,
+   23
+  ]
+ },
+ "ARGAyGeminShoalWest0": {
+  "edid": "ARGAyGeminShoalWest0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminShoalWest0.nif",
+  "obnd": [
+   -192,
+   420,
+   -40,
+   -111,
+   770,
+   30
+  ]
+ },
+ "ARGAyGeminShoalWest1": {
+  "edid": "ARGAyGeminShoalWest1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminShoalWest1.nif",
+  "obnd": [
+   -266,
+   770,
+   -41,
+   -121,
+   1120,
+   20
+  ]
+ },
+ "ARGAyGeminSiltEast": {
+  "edid": "ARGAyGeminSiltEast",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminSiltEast.nif",
+  "obnd": [
+   74,
+   428,
+   -25,
+   124,
+   1119,
+   9
+  ]
+ },
+ "ARGAyGeminSiltWest": {
+  "edid": "ARGAyGeminSiltWest",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminSiltWest.nif",
+  "obnd": [
+   -126,
+   428,
+   -25,
+   -74,
+   1099,
+   9
+  ]
+ },
+ "ARGAyGeminSpur0": {
+  "edid": "ARGAyGeminSpur0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminSpur0.nif",
+  "obnd": [
+   -71,
+   -57,
+   -40,
+   66,
+   57,
+   10
+  ]
+ },
+ "ARGAyGeminSpur1": {
+  "edid": "ARGAyGeminSpur1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminSpur1.nif",
+  "obnd": [
+   -68,
+   -58,
+   -40,
+   67,
+   59,
+   10
+  ]
+ },
+ "ARGAyGeminSpur2": {
+  "edid": "ARGAyGeminSpur2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminSpur2.nif",
+  "obnd": [
+   -65,
+   -58,
+   -40,
+   68,
+   58,
+   10
+  ]
+ },
+ "ARGAyGeminTails0": {
+  "edid": "ARGAyGeminTails0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails0.nif",
+  "obnd": [
+   -115,
+   116,
+   -135,
+   277,
+   268,
+   94
+  ]
+ },
+ "ARGAyGeminTails1": {
+  "edid": "ARGAyGeminTails1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails1.nif",
+  "obnd": [
+   -291,
+   97,
+   -103,
+   256,
+   246,
+   115
+  ]
+ },
+ "ARGAyGeminTails10": {
+  "edid": "ARGAyGeminTails10",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails10.nif",
+  "obnd": [
+   -177,
+   113,
+   -80,
+   151,
+   204,
+   129
+  ]
+ },
+ "ARGAyGeminTails11": {
+  "edid": "ARGAyGeminTails11",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails11.nif",
+  "obnd": [
+   -239,
+   33,
+   -130,
+   268,
+   171,
+   41
+  ]
+ },
+ "ARGAyGeminTails2": {
+  "edid": "ARGAyGeminTails2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails2.nif",
+  "obnd": [
+   -236,
+   146,
+   -126,
+   207,
+   254,
+   123
+  ]
+ },
+ "ARGAyGeminTails3": {
+  "edid": "ARGAyGeminTails3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails3.nif",
+  "obnd": [
+   -221,
+   149,
+   -97,
+   217,
+   248,
+   101
+  ]
+ },
+ "ARGAyGeminTails4": {
+  "edid": "ARGAyGeminTails4",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails4.nif",
+  "obnd": [
+   -210,
+   167,
+   -206,
+   165,
+   288,
+   179
+  ]
+ },
+ "ARGAyGeminTails5": {
+  "edid": "ARGAyGeminTails5",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails5.nif",
+  "obnd": [
+   -280,
+   73,
+   -123,
+   217,
+   212,
+   137
+  ]
+ },
+ "ARGAyGeminTails6": {
+  "edid": "ARGAyGeminTails6",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails6.nif",
+  "obnd": [
+   -225,
+   75,
+   -65,
+   22,
+   202,
+   81
+  ]
+ },
+ "ARGAyGeminTails8": {
+  "edid": "ARGAyGeminTails8",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails8.nif",
+  "obnd": [
+   -154,
+   86,
+   -232,
+   250,
+   225,
+   121
+  ]
+ },
+ "ARGAyGeminTails9": {
+  "edid": "ARGAyGeminTails9",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGeminTails9.nif",
+  "obnd": [
+   -60,
+   63,
+   -185,
+   211,
+   194,
+   115
   ]
  },
  "ARGAyGeminThreadsEast0": {
@@ -2045,11 +3059,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminThreadsEast0.nif",
   "obnd": [
-   26,
-   173,
-   -27,
-   124,
-   666,
+   27,
+   172,
+   -16,
+   132,
+   671,
    9
   ]
  },
@@ -2058,11 +3072,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminThreadsEast1.nif",
   "obnd": [
-   68,
-   664,
-   -27,
-   120,
-   1156,
+   69,
+   657,
+   -11,
+   127,
+   1162,
    9
   ]
  },
@@ -2071,11 +3085,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminThreadsWest0.nif",
   "obnd": [
-   -124,
-   173,
+   -131,
+   172,
+   -16,
    -27,
-   -26,
-   666,
+   673,
    9
   ]
  },
@@ -2084,11 +3098,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminThreadsWest1.nif",
   "obnd": [
-   -120,
-   664,
-   -27,
-   -68,
-   1156,
+   -128,
+   658,
+   -11,
+   -70,
+   1163,
    9
   ]
  },
@@ -2097,11 +3111,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminTread0.nif",
   "obnd": [
-   -55,
+   -62,
    -47,
    -40,
-   56,
-   48,
+   58,
+   47,
    10
   ]
  },
@@ -2110,11 +3124,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminTread1.nif",
   "obnd": [
-   -58,
-   -44,
+   -59,
+   -47,
    -40,
-   57,
-   47,
+   59,
+   48,
    10
   ]
  },
@@ -2124,10 +3138,10 @@
   "model": "Argonia\\Ayleid\\ARGAyGeminTread2.nif",
   "obnd": [
    -57,
-   -48,
+   -47,
    -40,
    60,
-   45,
+   48,
    10
   ]
  },
@@ -2139,8 +3153,8 @@
    -58,
    -47,
    -40,
-   59,
-   44,
+   60,
+   48,
    10
   ]
  },
@@ -2149,11 +3163,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyGeminTread4.nif",
   "obnd": [
-   -60,
-   -47,
+   -54,
+   -48,
    -40,
-   55,
-   45,
+   58,
+   46,
    10
   ]
  },

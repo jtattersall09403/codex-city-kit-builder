@@ -1,15 +1,15 @@
 {
- "bases": 1071,
- "far_models": 95,
+ "bases": 1149,
+ "far_models": 119,
  "sheets": 30,
  "dds_bytes": 168829992,
- "solids": 3222,
+ "solids": 3230,
  "anchor": [
   0,
   0
  ],
  "units_per_metre": 70.0,
- "placements": 897,
+ "placements": 972,
  "doors": 7,
  "rooms": 6,
  "room_placements": 3080,
@@ -21,21 +21,21 @@
   "source": "show ground"
  },
  "view": {
-  "triangles": 408238,
+  "triangles": 412388,
   "draws": 46,
-  "loose": 662,
+  "loose": 663,
   "sheets": 14,
-  "built": 394951,
+  "built": 399101,
   "ware": 13287,
   "plant": 0,
   "lights": 3,
-  "placed": 233,
+  "placed": 237,
   "eye": [
-   -945.0,
-   -613.0,
-   442.0
+   713.0,
+   929.0,
+   736.0
   ],
-  "way": 60
+  "way": 210
  },
  "square": {
   "triangles": 418869,
@@ -94,13 +94,13 @@
    "references": 506
   },
   "gemin/outside": {
-   "shell": 54889,
-   "furniture": 656,
-   "references": 45
+   "shell": 304831,
+   "furniture": 1164,
+   "references": 120
   },
   "gemin/inside": {
-   "shell": 178949,
-   "furniture": 12020,
+   "shell": 412201,
+   "furniture": 42074,
    "references": 165
   },
   "arches/outside": {
