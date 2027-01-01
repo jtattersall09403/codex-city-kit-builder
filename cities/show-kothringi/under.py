@@ -98,7 +98,7 @@ def models():
     piece("Menhir0", lambda: K.menhir(3.4, 1.05, .6, 2, (-.12, .1), "tri0"))
     piece("Menhir3", lambda: K.menhir(2.5, 1.05, .6, 5, (.24, .1), "wave0"))
     piece("StepsMouth", lambda: K.steps(4, 2.6, .16, .4, seed=6, cheeks=False))
-    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 26, np.random.default_rng(3), (.2, .6)), m)[1])(Mesh()))
+    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 22, np.random.default_rng(3), (.16, .6)), m)[1])(Mesh()))
 
 
 WAX = ((-1.55, 1.05), (1.45, 1.10), (-1.15, .55), (1.75, .35))

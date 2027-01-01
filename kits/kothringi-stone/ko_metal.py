@@ -51,10 +51,18 @@ def old(P, c=1., seed=0, size=.5):
     return np.clip((np.array([.80, 1., .92])*(1-k)+np.array([1.12, .66, .40])*k)*c, 0, 1)
 
 
-def tube(m, at, L, r=.028, seed=0, sides=10, tip=0., chain=True):
+def tube(m, at, L, r=.028, seed=0, sides=10, tip=0., chain=True, high=False):
     """One chime hanging from `at` by three links: a copper tube cut slant at its foot, hollow, drilled through its head; green at both ends, where the wet stands, and worn to brown metal between."""
     from ko_base import wave
     A, at = np.linspace(0, math.tau, sides+1), np.asarray(at, float)
+    if high:                                                 # what hangs over five metres up: six sides, its dark mouth and a wire
+        sides, A = 6, np.linspace(0, math.tau, 7)
+        P = np.array([[(at[0]+r*math.cos(a), at[1]+r*math.sin(a), z) for a in A] for z in (at[2]-.10-L, at[2]-.10-L*.5, at[2]-.10)])
+        v = np.linspace(COPPER.v("plate", .05), COPPER.v("plate", .8), 7)
+        m.grid(METAL, P, np.stack(np.broadcast_arrays(np.array([0, L/4, L/2])[:, None]+seed*.37, v[None]), -1), np.array([(.58, .98, .80), (1.0, .82, .6), (.58, .98, .80)])[:, None]*np.ones((3, 7, 3)))
+        m.poly(METAL, P[0, :-1][::-1], [(.1, v[0])]*6, .08)
+        wire(m, [at, at-[0, 0, .10]], .006, sides=3)
+        return
     g = np.random.default_rng(int(abs(seed)*131)+7)
     top, bot, turn_ = at-[0, 0, .10], at-[0, 0, .10+L]+[tip*L, 0, 0], g.uniform(0, 6.3)
     slant = np.cos(A-turn_)*r*1.15
@@ -81,7 +89,7 @@ def tube(m, at, L, r=.028, seed=0, sides=10, tip=0., chain=True):
         wire(m, [at, top+[0, 0, .02]], .006, sides=3)
 
 
-def cluster(n=5, L=1.1, r=.17, seed=0):
+def cluster(n=5, L=1.1, r=.17, seed=0, high=False):
     """A ring of chimes on one hook, with a stone clapper and its wind-tail."""
     m, g = Mesh(), np.random.default_rng(seed)
     v = COPPER.v("strap", .5)
@@ -92,7 +100,7 @@ def cluster(n=5, L=1.1, r=.17, seed=0):
         m.beam(METAL, (0, 0, .03), (r*math.cos(a), r*math.sin(a), -.34), .010, .010, .8, (v, v+.01))
     for i in range(n):
         a = i*math.tau/n+.3
-        tube(m, (r*math.cos(a), r*math.sin(a), -.34), L*(.62+.38*i/max(n-1, 1))*g.uniform(.94, 1.05), .030+.008*g.random(), seed*5+i, tip=g.uniform(-.02, .02))
+        tube(m, (r*math.cos(a), r*math.sin(a), -.34), L*(.62+.38*i/max(n-1, 1))*g.uniform(.94, 1.05), .030+.008*g.random(), seed*5+i, tip=g.uniform(-.02, .02), high=high)
     m.beam(METAL, (0, 0, .03), (0, 0, -.34-L*.55), .008, .008, .7, (v, v+.01))
     stones(m, [cuboid((0, 0, -.40-L*.55), (.09, .09, .10), .4)], STONE, .8, .025, .004)
     return m

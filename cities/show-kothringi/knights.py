@@ -142,7 +142,7 @@ def models():
     piece("TombDress", tombdress, big=True); piece("BarracksDress", barracksdress, big=True)
     piece("Cairn4", lambda: K.cairn(1.7, "hive", 4, 26, True, .46))
     piece("ShelfC2", lambda: G.curved_shelf(2.9, -32, 32, (.8, 1.3)))
-    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 26, np.random.default_rng(3), (.2, .6)), m)[1])(Mesh()))
+    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 22, np.random.default_rng(3), (.16, .6)), m)[1])(Mesh()))
     piece("Lamp2", lambda: T.lamp(2, .8)[0])
 
 

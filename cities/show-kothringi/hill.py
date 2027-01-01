@@ -73,9 +73,9 @@ def drum_floor(r=7.45):
 def models():
     for i, (gone, top) in enumerate((((( 0, 160, .0, 1.), (160, 250, .45, 1.)), (2.7, .5, 10, 120)), (((-60, 200, .0, 1.), (200, 300, .30, 1.)), (2.7, .3, 60, 190)), (((0, 360, .0, 1.),), (2.7, .8, 100, 260)))):
         def ruin(gone=gone, top=top, i=i):
-            m = K.drum(3.3, 2.7, holes=HOUSE, top=K.broken(i+3, *top), seed=i+20, moss=.42, glass=[(-131, -106, 1.2, 2.0, 18, i)])
+            m = K.drum(3.3, 2.7, holes=HOUSE, top=K.broken(i+3, *top), seed=i+20, moss=.42, near=(False, False), glass=[(-131, -106, 1.2, 2.0, 9, i)])
             if i < 2:
-                m.add(K.dome(4.3, 2.62, 3.0, gone=gone, seed=i))
+                m.add(K.dome(4.3, 2.62, 3.0, gone=gone, seed=i, fine=False))
             for j, (a, h, w) in enumerate(((-140+20*i, 2.4, 2.2), (-38-8*i, 1.9, 1.8), (60+30*i, 2.3, 2.6))):
                 L.climb(m, 3.97, 2.7, a, h, w, 11*i+j, holes=[(-104, 0, -76, 2.5), (-28, 1.1, -12, 2.1), (192, 1.1, 208, 2.1)])
             return m
@@ -95,28 +95,28 @@ def models():
     piece("TowerSnapped", lambda: K.tower(12.5, 1., state="snapped", seed=3))
     piece("TowerFallen", lambda: K.fallen_tower(13., 1., seed=3))
     def hallwall():
-        m = K.drum(7.5, 3.6, .9, holes=HALL, top=K.broken(9, 3.6, 2.2, 10, 95), side="both", seed=40, moss=.35)
+        m = K.drum(7.5, 3.6, .9, holes=HALL, top=K.broken(9, 3.6, 2.2, 10, 95), side="both", seed=40, moss=.35, near=(False, False))
         m.shade(lambda P, N: np.where((np.hypot(P[:, 0], P[:, 1]) < 7.62) & (P[:, 2] < 3.6), .40, 1.))          # under a roof it is dim, so its door reads as a way in
         return m
     piece("HallWall", hallwall, big=True)
-    piece("HallDome", lambda: K.dome(9.1, 3.5, 6.2, gone=HGONE, seed=9, thick=.16, course=.7), big=True)
+    piece("HallDome", lambda: K.dome(9.1, 3.5, 6.2, gone=HGONE, seed=9, thick=.16, course=.7, fine=False), big=True)
     piece("HallFloor", drum_floor)
     piece("HallHide", lambda: X.drape(1.95, 2.75, "hide", 4, 9, .46))
     for i in range(3):
-        piece(f"Terrace15g{i}", lambda i=i: overgrown(K.terrace(R1, TOP-MID+.1, 0, 15, seed=10+i, moss=.6), R1, TOP-MID+.1, i, 70+i))
-    piece("Terrace15", lambda: K.terrace(R1, TOP-MID+.1, 0, 15, seed=1))
-    piece("Terrace15b", lambda: K.terrace(R1, TOP-MID+.1, 0, 15, seed=2, moss=.7))
+        piece(f"Terrace15g{i}", lambda i=i: overgrown(K.terrace(R1, TOP-MID+.1, 0, 15, seed=10+i, moss=.6, near=(False, False)), R1, TOP-MID+.1, i, 70+i))
+    piece("Terrace15", lambda: K.terrace(R1, TOP-MID+.1, 0, 15, seed=1, near=(False, False)))
+    piece("Terrace15b", lambda: K.terrace(R1, TOP-MID+.1, 0, 15, seed=2, moss=.7, near=(False, False)))
     for i in range(3):
-        piece(f"Terrace26g{i}", lambda i=i: overgrown(K.terrace(R2, MID-LOW+.1, 0, 15, seed=10+i, moss=.6), R2, MID-LOW+.1, i, 70+i))
-    piece("Terrace26", lambda: K.terrace(R2, MID-LOW+.1, 0, 15, seed=3))
-    piece("Terrace26b", lambda: K.terrace(R2, MID-LOW+.1, 0, 15, seed=4, moss=.7))
+        piece(f"Terrace26g{i}", lambda i=i: overgrown(K.terrace(R2, MID-LOW+.1, 0, 15, seed=10+i, moss=.6, near=(False, False)), R2, MID-LOW+.1, i, 70+i))
+    piece("Terrace26", lambda: K.terrace(R2, MID-LOW+.1, 0, 15, seed=3, near=(False, False)))
+    piece("Terrace26b", lambda: K.terrace(R2, MID-LOW+.1, 0, 15, seed=4, moss=.7, near=(False, False)))
     for r, z, n in ((R1, TOP-MID, "15"), (R2, MID-LOW, "26")):
         piece("TerraceEnd"+n, lambda r=r, z=z: K.terrace(r, z+.1, 0, 10.9 if r > 20 else 8.7, seed=7, moss=.6))
     for i in range(6):
         piece(f"Wire{i}", lambda i=i: wires(i), big=True)
     G_ = lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0])
     arc = lambda r, a0, a1, n=9: [(r*math.cos(a*D), r*math.sin(a*D)) for a in np.linspace(a0, a1, n)]
-    piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 3.0, G_, 2, ragged=.55))
+    piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 2.6, G_, 2, ragged=.5))
     piece("WayStreet", lambda: K.way([(0, -25.4), (1.0, -22.6), (5.5, -19.6), (10, -16.8), (12.9, -13.6)], 2.5, G_, 3))
     piece("WayHouses", lambda: K.way(arc(17.1, -86, -196, 14), 1.9, G_, 4, ragged=.45))
     piece("WayTop", lambda: K.way([(9.6, -9.6), (6.2, -9.4), (2.2, -8.8), (0, -7.4)], 2.3, G_, 5))
@@ -130,7 +130,7 @@ def models():
         return m
     piece("GateRingG", ringgreen, big=True)
     piece("GateRing", lambda: K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 2.0+.5*np.sin(np.asarray(a)*.9), seed=5, moss=.6, cap=True))
-    piece("GateRingLow", lambda: K.drum(RG-.45, 1.6, .8, a0=0, a1=15, top=lambda a: np.maximum(.5, 1.5-.10*np.asarray(a)), seed=6, moss=.7, cap=True))
+    piece("GateRingLow", lambda: K.drum(RG-.45, 1.6, .8, a0=0, a1=15, top=lambda a: np.maximum(.5, 1.5-.10*np.asarray(a)), seed=6, moss=.7, cap=True, near=(False, False)))
     for i, (h, c) in enumerate(((3.4, "tri0"), (2.9, None), (3.8, "ring1"), (2.5, "wave0"))):
         piece(f"Menhir{i}", lambda h=h, c=c, i=i: K.menhir(h, 1.05, .6, i+2, (.12*(i-1), .1), c))
     piece("Altar", lambda: K.altar(cell="tri0"))
@@ -139,7 +139,7 @@ def models():
     piece("ChimeFrame", lambda: T.frame())
     piece("ChimeDoor", lambda: T.gate(1.7, 2.55))
     piece("DoorPlank", lambda: K.leaf(1.05, 2.08))
-    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 26, np.random.default_rng(3), (.2, .6)), m)[1])(Mesh()))
+    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 22, np.random.default_rng(3), (.16, .6)), m)[1])(Mesh()))
     piece("Strings", lambda: T.curtain(1.5, 1.7, seed=3, torn=.4))
     piece("ShelfC", lambda: G.curved_shelf(3.3, -28, 28))
     piece("Bunk", lambda: G.bunk(seed=1))
@@ -160,7 +160,7 @@ def wires(only):
         for j in range(2, n-2, 3):
             if (i+j) % 4 == 3:
                 continue
-            m.add(T.cluster(3+j % 3, .7+.12*(j % 5), .10, i*9+j), L[j])
+            m.add(T.cluster(3+j % 3, .7+.12*(j % 5), .10, i*9+j, high=True), L[j])
         for j in range(3, n-3, 5):
             T.string(m, L[j]-[0, 0, .02], L[j]-[0, 0, 1.3+.3*(j % 3)], 0, .15, i*7+j, (.03, .05), .008)
     if only != 5:

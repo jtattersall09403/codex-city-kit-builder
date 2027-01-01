@@ -1,12 +1,300 @@
 {
+ "ARGKoTerrace26g0": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace26g0.nif",
+  "sig": "STAT",
+  "obnd": [
+   1628,
+   -1,
+   -16,
+   1839,
+   474,
+   207
+  ]
+ },
+ "ARGKoTerrace15g1": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace15g1.nif",
+  "sig": "STAT",
+  "obnd": [
+   857,
+   -1,
+   -16,
+   1049,
+   267,
+   216
+  ]
+ },
+ "ARGKoTerrace26b": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace26b.nif",
+  "sig": "STAT",
+  "obnd": [
+   1628,
+   -1,
+   -15,
+   1840,
+   474,
+   177
+  ]
+ },
+ "ARGKoTerrace15g0": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace15g0.nif",
+  "sig": "STAT",
+  "obnd": [
+   857,
+   -3,
+   -16,
+   1043,
+   280,
+   218
+  ]
+ },
+ "ARGKoTerrace26": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace26.nif",
+  "sig": "STAT",
+  "obnd": [
+   1628,
+   -1,
+   -16,
+   1840,
+   477,
+   177
+  ]
+ },
+ "ARGKoTerrace15b": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace15b.nif",
+  "sig": "STAT",
+  "obnd": [
+   857,
+   -2,
+   -15,
+   1042,
+   294,
+   183
+  ]
+ },
+ "ARGKoTerrace26g2": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace26g2.nif",
+  "sig": "STAT",
+  "obnd": [
+   1628,
+   -2,
+   -15,
+   1839,
+   487,
+   210
+  ]
+ },
+ "ARGKoTerrace15": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace15.nif",
+  "sig": "STAT",
+  "obnd": [
+   857,
+   -1,
+   -15,
+   1043,
+   294,
+   184
+  ]
+ },
+ "ARGKoTerrace26g1": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace26g1.nif",
+  "sig": "STAT",
+  "obnd": [
+   1628,
+   -1,
+   -16,
+   1844,
+   497,
+   209
+  ]
+ },
+ "ARGKoTerrace15g2": {
+  "model": "Argonia\\Kothringi\\ARGKoTerrace15g2.nif",
+  "sig": "STAT",
+  "obnd": [
+   857,
+   -2,
+   -16,
+   1046,
+   288,
+   216
+  ]
+ },
+ "ARGKoGateRingLow": {
+  "model": "Argonia\\Kothringi\\ARGKoGateRingLow.nif",
+  "sig": "STAT",
+  "obnd": [
+   2269,
+   -1,
+   -16,
+   2417,
+   624,
+   113
+  ]
+ },
+ "ARGKoGateRingG": {
+  "model": "Argonia\\Kothringi\\ARGKoGateRingG.nif",
+  "sig": "STAT",
+  "obnd": [
+   2265,
+   -2,
+   -16,
+   2428,
+   637,
+   184
+  ]
+ },
+ "ARGKoGateRing": {
+  "model": "Argonia\\Kothringi\\ARGKoGateRing.nif",
+  "sig": "STAT",
+  "obnd": [
+   2266,
+   -4,
+   -16,
+   2421,
+   628,
+   184
+  ]
+ },
+ "ARGKoStepsLow": {
+  "model": "Argonia\\Kothringi\\ARGKoStepsLow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -131,
+   -14,
+   -36,
+   130,
+   342,
+   176
+  ]
+ },
+ "ARGKoTerraceEnd26": {
+  "model": "Argonia\\Kothringi\\ARGKoTerraceEnd26.nif",
+  "sig": "STAT",
+  "obnd": [
+   1655,
+   -1,
+   -16,
+   1840,
+   346,
+   177
+  ]
+ },
+ "ARGKoRubble": {
+  "model": "Argonia\\Kothringi\\ARGKoRubble.nif",
+  "sig": "STAT",
+  "obnd": [
+   -123,
+   -126,
+   -8,
+   122,
+   128,
+   33
+  ]
+ },
+ "ARGKoStepsHigh": {
+  "model": "Argonia\\Kothringi\\ARGKoStepsHigh.nif",
+  "sig": "STAT",
+  "obnd": [
+   -117,
+   -14,
+   -36,
+   117,
+   342,
+   184
+  ]
+ },
+ "ARGKoTerraceEnd15": {
+  "model": "Argonia\\Kothringi\\ARGKoTerraceEnd15.nif",
+  "sig": "STAT",
+  "obnd": [
+   877,
+   -2,
+   -15,
+   1042,
+   157,
+   183
+  ]
+ },
+ "ARGKoWayGate": {
+  "model": "Argonia\\Kothringi\\ARGKoWayGate.nif",
+  "sig": "STAT",
+  "obnd": [
+   -894,
+   -5073,
+   26,
+   125,
+   -2065,
+   139
+  ]
+ },
+ "ARGKoWayStreet": {
+  "model": "Argonia\\Kothringi\\ARGKoWayStreet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -93,
+   -1809,
+   128,
+   962,
+   -910,
+   301
+  ]
+ },
+ "ARGKoWayHouses": {
+  "model": "Argonia\\Kothringi\\ARGKoWayHouses.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1300,
+   -1305,
+   289,
+   95,
+   338,
+   300
+  ]
+ },
+ "ARGKoWayTop": {
+  "model": "Argonia\\Kothringi\\ARGKoWayTop.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -772,
+   290,
+   684,
+   -454,
+   468
+  ]
+ },
+ "ARGKoGate": {
+  "model": "Argonia\\Kothringi\\ARGKoGate.nif",
+  "sig": "STAT",
+  "obnd": [
+   -237,
+   -67,
+   -8,
+   239,
+   45,
+   330
+  ]
+ },
+ "ARGKoHouse": {
+  "model": "Argonia\\Kothringi\\ARGKoHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -324,
+   -328,
+   -16,
+   335,
+   331,
+   471
+  ]
+ },
  "ARGKoRuin0": {
   "model": "Argonia\\Kothringi\\ARGKoRuin0.nif",
   "sig": "STAT",
   "obnd": [
-   -325,
+   -328,
    -321,
    -16,
-   321,
+   323,
    296,
    403
   ]
@@ -27,8 +315,8 @@
   "model": "Argonia\\Kothringi\\ARGKoRuin1.nif",
   "sig": "STAT",
   "obnd": [
-   -309,
-   -322,
+   -311,
+   -324,
    -17,
    295,
    311,
@@ -69,18 +357,6 @@
    238,
    238,
    32
-  ]
- },
- "ARGKoHouse": {
-  "model": "Argonia\\Kothringi\\ARGKoHouse.nif",
-  "sig": "STAT",
-  "obnd": [
-   -323,
-   -327,
-   -16,
-   331,
-   329,
-   471
   ]
  },
  "ARGKoTower12": {
@@ -141,198 +417,6 @@
    678,
    124,
    99
-  ]
- },
- "ARGKoHallWall": {
-  "model": "Argonia\\Kothringi\\ARGKoHallWall.nif",
-  "sig": "STAT",
-  "obnd": [
-   -605,
-   -597,
-   -16,
-   607,
-   600,
-   268
-  ]
- },
- "ARGKoHallDome": {
-  "model": "Argonia\\Kothringi\\ARGKoHallDome.nif",
-  "sig": "STAT",
-  "obnd": [
-   -662,
-   -666,
-   204,
-   664,
-   632,
-   671
-  ]
- },
- "ARGKoHallFloor": {
-  "model": "Argonia\\Kothringi\\ARGKoHallFloor.nif",
-  "sig": "STAT",
-  "obnd": [
-   -522,
-   -522,
-   -98,
-   522,
-   522,
-   2
-  ]
- },
- "ARGKoHallHide": {
-  "model": "Argonia\\Kothringi\\ARGKoHallHide.nif",
-  "sig": "STAT",
-  "obnd": [
-   -77,
-   -12,
-   -199,
-   77,
-   9,
-   4
-  ]
- },
- "ARGKoTerrace15g0": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace15g0.nif",
-  "sig": "STAT",
-  "obnd": [
-   857,
-   -3,
-   -16,
-   1043,
-   280,
-   218
-  ]
- },
- "ARGKoTerrace15g1": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace15g1.nif",
-  "sig": "STAT",
-  "obnd": [
-   857,
-   -1,
-   -16,
-   1049,
-   267,
-   216
-  ]
- },
- "ARGKoTerrace15g2": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace15g2.nif",
-  "sig": "STAT",
-  "obnd": [
-   857,
-   -2,
-   -16,
-   1046,
-   288,
-   216
-  ]
- },
- "ARGKoTerrace15": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace15.nif",
-  "sig": "STAT",
-  "obnd": [
-   857,
-   -1,
-   -15,
-   1043,
-   294,
-   184
-  ]
- },
- "ARGKoTerrace15b": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace15b.nif",
-  "sig": "STAT",
-  "obnd": [
-   857,
-   -2,
-   -15,
-   1042,
-   294,
-   183
-  ]
- },
- "ARGKoTerrace26g0": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace26g0.nif",
-  "sig": "STAT",
-  "obnd": [
-   1628,
-   -1,
-   -16,
-   1839,
-   474,
-   207
-  ]
- },
- "ARGKoTerrace26g1": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace26g1.nif",
-  "sig": "STAT",
-  "obnd": [
-   1628,
-   -1,
-   -16,
-   1844,
-   497,
-   209
-  ]
- },
- "ARGKoTerrace26g2": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace26g2.nif",
-  "sig": "STAT",
-  "obnd": [
-   1628,
-   -2,
-   -15,
-   1839,
-   487,
-   210
-  ]
- },
- "ARGKoTerrace26": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace26.nif",
-  "sig": "STAT",
-  "obnd": [
-   1628,
-   -1,
-   -16,
-   1840,
-   477,
-   177
-  ]
- },
- "ARGKoTerrace26b": {
-  "model": "Argonia\\Kothringi\\ARGKoTerrace26b.nif",
-  "sig": "STAT",
-  "obnd": [
-   1628,
-   -1,
-   -15,
-   1840,
-   474,
-   177
-  ]
- },
- "ARGKoTerraceEnd15": {
-  "model": "Argonia\\Kothringi\\ARGKoTerraceEnd15.nif",
-  "sig": "STAT",
-  "obnd": [
-   877,
-   -2,
-   -15,
-   1042,
-   157,
-   183
-  ]
- },
- "ARGKoTerraceEnd26": {
-  "model": "Argonia\\Kothringi\\ARGKoTerraceEnd26.nif",
-  "sig": "STAT",
-  "obnd": [
-   1655,
-   -1,
-   -16,
-   1840,
-   346,
-   177
   ]
  },
  "ARGKoWire0": {
@@ -407,124 +491,52 @@
    1367
   ]
  },
- "ARGKoWayGate": {
-  "model": "Argonia\\Kothringi\\ARGKoWayGate.nif",
+ "ARGKoHallWall": {
+  "model": "Argonia\\Kothringi\\ARGKoHallWall.nif",
   "sig": "STAT",
   "obnd": [
-   -894,
-   -5072,
-   25,
-   124,
-   -2065,
-   139
-  ]
- },
- "ARGKoWayStreet": {
-  "model": "Argonia\\Kothringi\\ARGKoWayStreet.nif",
-  "sig": "STAT",
-  "obnd": [
-   -93,
-   -1808,
-   127,
-   962,
-   -910,
-   301
-  ]
- },
- "ARGKoWayHouses": {
-  "model": "Argonia\\Kothringi\\ARGKoWayHouses.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1299,
-   -1304,
-   288,
-   94,
-   337,
-   300
-  ]
- },
- "ARGKoWayTop": {
-  "model": "Argonia\\Kothringi\\ARGKoWayTop.nif",
-  "sig": "STAT",
-  "obnd": [
-   -56,
-   -771,
-   289,
-   684,
-   -454,
-   468
-  ]
- },
- "ARGKoStepsLow": {
-  "model": "Argonia\\Kothringi\\ARGKoStepsLow.nif",
-  "sig": "STAT",
-  "obnd": [
-   -131,
-   -14,
-   -36,
-   130,
-   342,
-   176
-  ]
- },
- "ARGKoStepsHigh": {
-  "model": "Argonia\\Kothringi\\ARGKoStepsHigh.nif",
-  "sig": "STAT",
-  "obnd": [
-   -117,
-   -14,
-   -36,
-   117,
-   342,
-   184
-  ]
- },
- "ARGKoGate": {
-  "model": "Argonia\\Kothringi\\ARGKoGate.nif",
-  "sig": "STAT",
-  "obnd": [
-   -237,
-   -67,
-   -8,
-   239,
-   47,
-   330
-  ]
- },
- "ARGKoGateRingG": {
-  "model": "Argonia\\Kothringi\\ARGKoGateRingG.nif",
-  "sig": "STAT",
-  "obnd": [
-   2265,
-   -2,
+   -605,
+   -597,
    -16,
-   2428,
-   637,
-   184
+   607,
+   600,
+   268
   ]
  },
- "ARGKoGateRing": {
-  "model": "Argonia\\Kothringi\\ARGKoGateRing.nif",
+ "ARGKoHallHide": {
+  "model": "Argonia\\Kothringi\\ARGKoHallHide.nif",
   "sig": "STAT",
   "obnd": [
-   2266,
-   -4,
-   -16,
-   2421,
-   628,
-   184
+   -77,
+   -13,
+   -199,
+   77,
+   9,
+   4
   ]
  },
- "ARGKoGateRingLow": {
-  "model": "Argonia\\Kothringi\\ARGKoGateRingLow.nif",
+ "ARGKoHallDome": {
+  "model": "Argonia\\Kothringi\\ARGKoHallDome.nif",
   "sig": "STAT",
   "obnd": [
-   2269,
-   -1,
-   -16,
-   2417,
-   624,
-   113
+   -662,
+   -669,
+   195,
+   667,
+   632,
+   671
+  ]
+ },
+ "ARGKoHallFloor": {
+  "model": "Argonia\\Kothringi\\ARGKoHallFloor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -522,
+   -522,
+   -98,
+   522,
+   522,
+   2
   ]
  },
  "ARGKoMenhir0": {
@@ -537,18 +549,6 @@
    42,
    25,
    247
-  ]
- },
- "ARGKoMenhir1": {
-  "model": "Argonia\\Kothringi\\ARGKoMenhir1.nif",
-  "sig": "STAT",
-  "obnd": [
-   -41,
-   -23,
-   -30,
-   35,
-   25,
-   211
   ]
  },
  "ARGKoMenhir2": {
@@ -575,16 +575,16 @@
    183
   ]
  },
- "ARGKoAltar": {
-  "model": "Argonia\\Kothringi\\ARGKoAltar.nif",
+ "ARGKoMenhir1": {
+  "model": "Argonia\\Kothringi\\ARGKoMenhir1.nif",
   "sig": "STAT",
   "obnd": [
-   -68,
-   -34,
-   -9,
-   67,
+   -41,
+   -23,
+   -30,
    35,
-   62
+   25,
+   211
   ]
  },
  "ARGKoTriskel": {
@@ -592,8 +592,8 @@
   "sig": "STAT",
   "obnd": [
    -91,
-   -84,
-   -20,
+   -87,
+   -25,
    86,
    73,
    67
@@ -604,35 +604,23 @@
   "sig": "STAT",
   "obnd": [
    -64,
-   -63,
-   -15,
+   -65,
+   -19,
    69,
    64,
    51
   ]
  },
- "ARGKoChimeFrame": {
-  "model": "Argonia\\Kothringi\\ARGKoChimeFrame.nif",
+ "ARGKoAltar": {
+  "model": "Argonia\\Kothringi\\ARGKoAltar.nif",
   "sig": "STAT",
   "obnd": [
-   -70,
-   -24,
-   -1,
-   70,
-   23,
-   148
-  ]
- },
- "ARGKoChimeDoor": {
-  "model": "Argonia\\Kothringi\\ARGKoChimeDoor.nif",
-  "sig": "DOOR",
-  "obnd": [
-   -62,
-   -6,
-   -2,
-   62,
-   3,
-   181
+   -68,
+   -34,
+   -9,
+   67,
+   35,
+   63
   ]
  },
  "ARGKoDoorPlank": {
@@ -647,16 +635,1012 @@
    145
   ]
  },
- "ARGKoRubble": {
-  "model": "Argonia\\Kothringi\\ARGKoRubble.nif",
+ "ARGKoChimeDoor": {
+  "model": "Argonia\\Kothringi\\ARGKoChimeDoor.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -62,
+   -6,
+   -2,
+   62,
+   3,
+   181
+  ]
+ },
+ "ARGKoChimeFrame": {
+  "model": "Argonia\\Kothringi\\ARGKoChimeFrame.nif",
   "sig": "STAT",
   "obnd": [
-   -123,
-   -126,
+   -70,
+   -24,
+   -1,
+   70,
+   23,
+   148
+  ]
+ },
+ "ARGKoHearthCold": {
+  "model": "Argonia\\Kothringi\\ARGKoHearthCold.nif",
+  "sig": "STAT",
+  "obnd": [
+   -58,
+   -60,
+   -2,
+   50,
+   51,
+   22
+  ]
+ },
+ "ARGKoFront": {
+  "model": "Argonia\\Kothringi\\ARGKoFront.nif",
+  "sig": "STAT",
+  "obnd": [
+   -305,
+   -92,
+   -11,
+   310,
+   40,
+   342
+  ]
+ },
+ "ARGKoHoist": {
+  "model": "Argonia\\Kothringi\\ARGKoHoist.nif",
+  "sig": "STAT",
+  "obnd": [
+   -152,
+   -213,
+   -22,
+   152,
+   246,
+   414
+  ]
+ },
+ "ARGKoCairn3": {
+  "model": "Argonia\\Kothringi\\ARGKoCairn3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -108,
+   -149,
    -8,
-   122,
-   128,
-   33
+   105,
+   64,
+   142
+  ]
+ },
+ "ARGKoCairn4": {
+  "model": "Argonia\\Kothringi\\ARGKoCairn4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -69,
+   -153,
+   -8,
+   69,
+   69,
+   127
+  ]
+ },
+ "ARGKoCairn1": {
+  "model": "Argonia\\Kothringi\\ARGKoCairn1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -110,
+   -110,
+   -6,
+   110,
+   110,
+   183
+  ]
+ },
+ "ARGKoColumn": {
+  "model": "Argonia\\Kothringi\\ARGKoColumn.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -38,
+   -21,
+   38,
+   38,
+   284
+  ]
+ },
+ "ARGKoColumnBroken": {
+  "model": "Argonia\\Kothringi\\ARGKoColumnBroken.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -28,
+   -21,
+   28,
+   27,
+   251
+  ]
+ },
+ "ARGKoFaceStone": {
+  "model": "Argonia\\Kothringi\\ARGKoFaceStone.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -42,
+   -21,
+   46,
+   48,
+   161
+  ]
+ },
+ "ARGKoFaceStone2": {
+  "model": "Argonia\\Kothringi\\ARGKoFaceStone2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -36,
+   -23,
+   39,
+   49,
+   135
+  ]
+ },
+ "ARGKoPathMouth": {
+  "model": "Argonia\\Kothringi\\ARGKoPathMouth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -585,
+   -2405,
+   38,
+   116,
+   85,
+   64
+  ]
+ },
+ "ARGKoMouthDress": {
+  "model": "Argonia\\Kothringi\\ARGKoMouthDress.nif",
+  "sig": "STAT",
+  "obnd": [
+   -133,
+   9,
+   37,
+   145,
+   94,
+   59
+  ]
+ },
+ "ARGKoBank": {
+  "model": "Argonia\\Kothringi\\ARGKoBank.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1132,
+   67,
+   51,
+   1166,
+   426,
+   443
+  ]
+ },
+ "ARGKoQuay": {
+  "model": "Argonia\\Kothringi\\ARGKoQuay.nif",
+  "sig": "STAT",
+  "obnd": [
+   1008,
+   -1,
+   0,
+   1274,
+   330,
+   262
+  ]
+ },
+ "ARGKoQuaySteps": {
+  "model": "Argonia\\Kothringi\\ARGKoQuaySteps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -110,
+   -13,
+   -37,
+   110,
+   227,
+   157
+  ]
+ },
+ "ARGKoShopHouse": {
+  "model": "Argonia\\Kothringi\\ARGKoShopHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -411,
+   -475,
+   -16,
+   407,
+   410,
+   506
+  ]
+ },
+ "ARGKoDoorFlap": {
+  "model": "Argonia\\Kothringi\\ARGKoDoorFlap.nif",
+  "sig": "DOOR",
+  "obnd": [
+   1,
+   -4,
+   0,
+   80,
+   6,
+   148
+  ]
+ },
+ "ARGKoGuestHouse": {
+  "model": "Argonia\\Kothringi\\ARGKoGuestHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -418,
+   -475,
+   -24,
+   414,
+   407,
+   520
+  ]
+ },
+ "ARGKoSmallHouse": {
+  "model": "Argonia\\Kothringi\\ARGKoSmallHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -326,
+   -391,
+   -15,
+   325,
+   327,
+   436
+  ]
+ },
+ "ARGKoDoorFlapS": {
+  "model": "Argonia\\Kothringi\\ARGKoDoorFlapS.nif",
+  "sig": "DOOR",
+  "obnd": [
+   1,
+   -4,
+   0,
+   73,
+   6,
+   141
+  ]
+ },
+ "ARGKoOpenHouse": {
+  "model": "Argonia\\Kothringi\\ARGKoOpenHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -335,
+   -327,
+   -15,
+   331,
+   326,
+   436
+  ]
+ },
+ "ARGKoDrowned": {
+  "model": "Argonia\\Kothringi\\ARGKoDrowned.nif",
+  "sig": "STAT",
+  "obnd": [
+   -289,
+   -285,
+   -16,
+   290,
+   288,
+   209
+  ]
+ },
+ "ARGKoEelPen": {
+  "model": "Argonia\\Kothringi\\ARGKoEelPen.nif",
+  "sig": "STAT",
+  "obnd": [
+   -83,
+   -83,
+   -96,
+   83,
+   83,
+   42
+  ]
+ },
+ "ARGKoPillarStair": {
+  "model": "Argonia\\Kothringi\\ARGKoPillarStair.nif",
+  "sig": "STAT",
+  "obnd": [
+   -188,
+   -195,
+   -22,
+   286,
+   186,
+   668
+  ]
+ },
+ "ARGKoPillarTop": {
+  "model": "Argonia\\Kothringi\\ARGKoPillarTop.nif",
+  "sig": "STAT",
+  "obnd": [
+   -148,
+   -147,
+   -64,
+   145,
+   144,
+   304
+  ]
+ },
+ "ARGKoStreetDeck": {
+  "model": "Argonia\\Kothringi\\ARGKoStreetDeck.nif",
+  "sig": "STAT",
+  "obnd": [
+   -610,
+   -82,
+   -149,
+   616,
+   82,
+   210
+  ]
+ },
+ "ARGKoHung0": {
+  "model": "Argonia\\Kothringi\\ARGKoHung0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -151,
+   -150,
+   -186,
+   154,
+   158,
+   212
+  ]
+ },
+ "ARGKoHung1": {
+  "model": "Argonia\\Kothringi\\ARGKoHung1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -162,
+   -164,
+   -200,
+   167,
+   175,
+   238
+  ]
+ },
+ "ARGKoHung2": {
+  "model": "Argonia\\Kothringi\\ARGKoHung2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -144,
+   -153,
+   -179,
+   141,
+   140,
+   198
+  ]
+ },
+ "ARGKoWash0": {
+  "model": "Argonia\\Kothringi\\ARGKoWash0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -1,
+   -89,
+   344,
+   267,
+   1
+  ]
+ },
+ "ARGKoWash1": {
+  "model": "Argonia\\Kothringi\\ARGKoWash1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -323,
+   -100,
+   442,
+   1,
+   1
+  ]
+ },
+ "ARGKoWash2": {
+  "model": "Argonia\\Kothringi\\ARGKoWash2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -30,
+   -112,
+   435,
+   4,
+   1
+  ]
+ },
+ "ARGKoWash3": {
+  "model": "Argonia\\Kothringi\\ARGKoWash3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -18,
+   -105,
+   428,
+   5,
+   1
+  ]
+ },
+ "ARGKoLine0": {
+  "model": "Argonia\\Kothringi\\ARGKoLine0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -926,
+   321,
+   195,
+   -502,
+   1191,
+   471
+  ]
+ },
+ "ARGKoLine1": {
+  "model": "Argonia\\Kothringi\\ARGKoLine1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1443,
+   320,
+   181,
+   -503,
+   394,
+   471
+  ]
+ },
+ "ARGKoLine2": {
+  "model": "Argonia\\Kothringi\\ARGKoLine2.nif",
+  "sig": "STAT",
+  "obnd": [
+   530,
+   265,
+   211,
+   618,
+   1387,
+   471
+  ]
+ },
+ "ARGKoLine3": {
+  "model": "Argonia\\Kothringi\\ARGKoLine3.nif",
+  "sig": "STAT",
+  "obnd": [
+   530,
+   264,
+   162,
+   1359,
+   716,
+   471
+  ]
+ },
+ "ARGKoLine4": {
+  "model": "Argonia\\Kothringi\\ARGKoLine4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -506,
+   321,
+   124,
+   -292,
+   1835,
+   471
+  ]
+ },
+ "ARGKoStall": {
+  "model": "Argonia\\Kothringi\\ARGKoStall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -94,
+   -61,
+   -8,
+   94,
+   38,
+   174
+  ]
+ },
+ "ARGKoForge": {
+  "model": "Argonia\\Kothringi\\ARGKoForge.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -61,
+   -5,
+   136,
+   82,
+   249
+  ]
+ },
+ "ARGKoMoulds": {
+  "model": "Argonia\\Kothringi\\ARGKoMoulds.nif",
+  "sig": "STAT",
+  "obnd": [
+   -91,
+   -39,
+   0,
+   91,
+   107,
+   14
+  ]
+ },
+ "ARGKoLampPost": {
+  "model": "Argonia\\Kothringi\\ARGKoLampPost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -6,
+   -16,
+   -15,
+   58,
+   16,
+   200
+  ]
+ },
+ "ARGKoSunkRing": {
+  "model": "Argonia\\Kothringi\\ARGKoSunkRing.nif",
+  "sig": "STAT",
+  "obnd": [
+   -228,
+   -226,
+   -16,
+   222,
+   224,
+   149
+  ]
+ },
+ "ARGKoMooring": {
+  "model": "Argonia\\Kothringi\\ARGKoMooring.nif",
+  "sig": "STAT",
+  "obnd": [
+   -683,
+   -697,
+   -183,
+   725,
+   -199,
+   95
+  ]
+ },
+ "ARGKoBoat": {
+  "model": "Argonia\\Kothringi\\ARGKoBoat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -194,
+   -53,
+   -14,
+   194,
+   53,
+   60
+  ]
+ },
+ "ARGKoShrine": {
+  "model": "Argonia\\Kothringi\\ARGKoShrine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -62,
+   -30,
+   39,
+   19,
+   140
+  ]
+ },
+ "ARGKoPaving": {
+  "model": "Argonia\\Kothringi\\ARGKoPaving.nif",
+  "sig": "STAT",
+  "obnd": [
+   -213,
+   -182,
+   -15,
+   214,
+   182,
+   8
+  ]
+ },
+ "ARGKoBlade2": {
+  "model": "Argonia\\Kothringi\\ARGKoBlade2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -86,
+   -61,
+   -36,
+   408,
+   63,
+   740
+  ]
+ },
+ "ARGKoBlade": {
+  "model": "Argonia\\Kothringi\\ARGKoBlade.nif",
+  "sig": "STAT",
+  "obnd": [
+   -86,
+   -59,
+   -36,
+   408,
+   59,
+   740
+  ]
+ },
+ "ARGKoBladeBroken": {
+  "model": "Argonia\\Kothringi\\ARGKoBladeBroken.nif",
+  "sig": "STAT",
+  "obnd": [
+   -86,
+   -61,
+   -36,
+   142,
+   64,
+   510
+  ]
+ },
+ "ARGKoRidge": {
+  "model": "Argonia\\Kothringi\\ARGKoRidge.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -200,
+   -168,
+   24,
+   200,
+   24
+  ]
+ },
+ "ARGKoBladeTip": {
+  "model": "Argonia\\Kothringi\\ARGKoBladeTip.nif",
+  "sig": "STAT",
+  "obnd": [
+   -59,
+   -36,
+   -19,
+   99,
+   415,
+   38
+  ]
+ },
+ "ARGKoKnightsFront": {
+  "model": "Argonia\\Kothringi\\ARGKoKnightsFront.nif",
+  "sig": "STAT",
+  "obnd": [
+   -329,
+   -73,
+   -19,
+   330,
+   43,
+   449
+  ]
+ },
+ "ARGKoKnightsRoof": {
+  "model": "Argonia\\Kothringi\\ARGKoKnightsRoof.nif",
+  "sig": "STAT",
+  "obnd": [
+   -273,
+   -4,
+   0,
+   273,
+   1111,
+   393
+  ]
+ },
+ "ARGKoDoorOld": {
+  "model": "Argonia\\Kothringi\\ARGKoDoorOld.nif",
+  "sig": "DOOR",
+  "obnd": [
+   1,
+   -4,
+   0,
+   104,
+   6,
+   173
+  ]
+ },
+ "ARGKoBar": {
+  "model": "Argonia\\Kothringi\\ARGKoBar.nif",
+  "sig": "STAT",
+  "obnd": [
+   -96,
+   -7,
+   -7,
+   103,
+   6,
+   11
+  ]
+ },
+ "ARGKoHearthPot": {
+  "model": "Argonia\\Kothringi\\ARGKoHearthPot.nif",
+  "sig": "STAT",
+  "obnd": [
+   -65,
+   -60,
+   -4,
+   65,
+   61,
+   99
+  ]
+ },
+ "ARGKoCliff": {
+  "model": "Argonia\\Kothringi\\ARGKoCliff.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1190,
+   -116,
+   -44,
+   1190,
+   1316,
+   1168
+  ]
+ },
+ "ARGKoLedge": {
+  "model": "Argonia\\Kothringi\\ARGKoLedge.nif",
+  "sig": "STAT",
+  "obnd": [
+   -771,
+   -265,
+   -36,
+   701,
+   67,
+   521
+  ]
+ },
+ "ARGKoCliffGreen": {
+  "model": "Argonia\\Kothringi\\ARGKoCliffGreen.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1066,
+   -118,
+   -2,
+   1119,
+   509,
+   1128
+  ]
+ },
+ "ARGKoAwnings": {
+  "model": "Argonia\\Kothringi\\ARGKoAwnings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -521,
+   -141,
+   31,
+   444,
+   -6,
+   643
+  ]
+ },
+ "ARGKoFrontLow": {
+  "model": "Argonia\\Kothringi\\ARGKoFrontLow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -208,
+   -90,
+   -4,
+   208,
+   24,
+   263
+  ]
+ },
+ "ARGKoFrontHigh": {
+  "model": "Argonia\\Kothringi\\ARGKoFrontHigh.nif",
+  "sig": "STAT",
+  "obnd": [
+   -201,
+   -90,
+   -4,
+   201,
+   24,
+   263
+  ]
+ },
+ "ARGKoPropDoor": {
+  "model": "Argonia\\Kothringi\\ARGKoPropDoor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -96,
+   -23,
+   -7,
+   93,
+   22,
+   188
+  ]
+ },
+ "ARGKoPit": {
+  "model": "Argonia\\Kothringi\\ARGKoPit.nif",
+  "sig": "STAT",
+  "obnd": [
+   -151,
+   -152,
+   -106,
+   152,
+   151,
+   10
+  ]
+ },
+ "ARGKoBellFrame": {
+  "model": "Argonia\\Kothringi\\ARGKoBellFrame.nif",
+  "sig": "STAT",
+  "obnd": [
+   -193,
+   -99,
+   -13,
+   194,
+   97,
+   310
+  ]
+ },
+ "ARGKoBell": {
+  "model": "Argonia\\Kothringi\\ARGKoBell.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -74,
+   -129,
+   74,
+   74,
+   22
+  ]
+ },
+ "ARGKoKiln": {
+  "model": "Argonia\\Kothringi\\ARGKoKiln.nif",
+  "sig": "STAT",
+  "obnd": [
+   -124,
+   -118,
+   -15,
+   124,
+   123,
+   145
+  ]
+ },
+ "ARGKoKilnCold": {
+  "model": "Argonia\\Kothringi\\ARGKoKilnCold.nif",
+  "sig": "STAT",
+  "obnd": [
+   -99,
+   -93,
+   -15,
+   95,
+   97,
+   119
+  ]
+ },
+ "ARGKoChimney5": {
+  "model": "Argonia\\Kothringi\\ARGKoChimney5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -40,
+   -21,
+   40,
+   41,
+   377
+  ]
+ },
+ "ARGKoChimney3": {
+  "model": "Argonia\\Kothringi\\ARGKoChimney3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -37,
+   -21,
+   37,
+   37,
+   251
+  ]
+ },
+ "ARGKoProps": {
+  "model": "Argonia\\Kothringi\\ARGKoProps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -142,
+   -146,
+   -7,
+   175,
+   149,
+   242
+  ]
+ },
+ "ARGKoSlag": {
+  "model": "Argonia\\Kothringi\\ARGKoSlag.nif",
+  "sig": "STAT",
+  "obnd": [
+   -147,
+   -145,
+   -10,
+   150,
+   144,
+   75
+  ]
+ },
+ "ARGKoRockHeap": {
+  "model": "Argonia\\Kothringi\\ARGKoRockHeap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -167,
+   -138,
+   -14,
+   175,
+   193,
+   65
+  ]
+ },
+ "ARGKoLampArm": {
+  "model": "Argonia\\Kothringi\\ARGKoLampArm.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -16,
+   -63,
+   16,
+   60,
+   6
+  ]
+ },
+ "ARGKoWayYard": {
+  "model": "Argonia\\Kothringi\\ARGKoWayYard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -706,
+   -2394,
+   55,
+   119,
+   -209,
+   80
+  ]
+ },
+ "ARGKoHouseIn": {
+  "model": "Argonia\\Kothringi\\ARGKoHouseIn.nif",
+  "sig": "STAT",
+  "obnd": [
+   -259,
+   -252,
+   -4,
+   264,
+   242,
+   189
+  ]
+ },
+ "ARGKoHouseRoof": {
+  "model": "Argonia\\Kothringi\\ARGKoHouseRoof.nif",
+  "sig": "STAT",
+  "obnd": [
+   -306,
+   -306,
+   171,
+   307,
+   307,
+   400
+  ]
+ },
+ "ARGKoHouseDress": {
+  "model": "Argonia\\Kothringi\\ARGKoHouseDress.nif",
+  "sig": "STAT",
+  "obnd": [
+   -196,
+   -225,
+   -2,
+   220,
+   259,
+   441
+  ]
+ },
+ "ARGKoBenchA": {
+  "model": "Argonia\\Kothringi\\ARGKoBenchA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -211,
+   -232,
+   -3,
+   -25,
+   -81,
+   32
+  ]
+ },
+ "ARGKoIdol": {
+  "model": "Argonia\\Kothringi\\ARGKoIdol.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -14,
+   -9,
+   29,
+   30,
+   59
+  ]
+ },
+ "ARGKoHearth": {
+  "model": "Argonia\\Kothringi\\ARGKoHearth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -59,
+   -56,
+   -4,
+   59,
+   54,
+   99
   ]
  },
  "ARGKoShelfC": {
@@ -683,131 +1667,11 @@
    68
   ]
  },
- "ARGKoHearth": {
-  "model": "Argonia\\Kothringi\\ARGKoHearth.nif",
-  "sig": "STAT",
-  "obnd": [
-   -59,
-   -56,
-   -4,
-   59,
-   54,
-   99
-  ]
- },
- "ARGKoHearthCold": {
-  "model": "Argonia\\Kothringi\\ARGKoHearthCold.nif",
-  "sig": "STAT",
-  "obnd": [
-   -58,
-   -60,
-   -2,
-   50,
-   51,
-   22
-  ]
- },
- "ARGKoIdol": {
-  "model": "Argonia\\Kothringi\\ARGKoIdol.nif",
-  "sig": "STAT",
-  "obnd": [
-   -29,
-   -13,
-   -9,
-   29,
-   30,
-   59
-  ]
- },
- "ARGKoHouseIn": {
-  "model": "Argonia\\Kothringi\\ARGKoHouseIn.nif",
-  "sig": "STAT",
-  "obnd": [
-   -259,
-   -252,
-   -4,
-   264,
-   242,
-   189
-  ]
- },
- "ARGKoHouseRoof": {
-  "model": "Argonia\\Kothringi\\ARGKoHouseRoof.nif",
-  "sig": "STAT",
-  "obnd": [
-   -306,
-   -306,
-   174,
-   306,
-   306,
-   400
-  ]
- },
- "ARGKoHouseDress": {
-  "model": "Argonia\\Kothringi\\ARGKoHouseDress.nif",
-  "sig": "STAT",
-  "obnd": [
-   -196,
-   -212,
-   -2,
-   220,
-   259,
-   441
-  ]
- },
- "ARGKoBenchA": {
-  "model": "Argonia\\Kothringi\\ARGKoBenchA.nif",
-  "sig": "STAT",
-  "obnd": [
-   -211,
-   -232,
-   -3,
-   -25,
-   -81,
-   32
-  ]
- },
- "ARGKoHerbBunch0": {
-  "model": "Argonia\\Kothringi\\ARGKoHerbBunch0.nif",
-  "sig": "STAT",
-  "obnd": [
-   -10,
-   -10,
-   -34,
-   10,
-   9,
-   4
-  ]
- },
- "ARGKoHerbBunch2": {
-  "model": "Argonia\\Kothringi\\ARGKoHerbBunch2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -11,
-   -11,
-   -42,
-   11,
-   10,
-   4
-  ]
- },
- "ARGKoHerbBunch1": {
-  "model": "Argonia\\Kothringi\\ARGKoHerbBunch1.nif",
-  "sig": "STAT",
-  "obnd": [
-   -11,
-   -9,
-   -38,
-   11,
-   10,
-   4
-  ]
- },
  "ARGKoGallery0": {
   "model": "Argonia\\Kothringi\\ARGKoGallery0.nif",
   "sig": "STAT",
   "obnd": [
-   -504,
+   -500,
    87,
    -99,
    11,
@@ -819,12 +1683,12 @@
   "model": "Argonia\\Kothringi\\ARGKoGallery1.nif",
   "sig": "STAT",
   "obnd": [
-   -539,
-   -535,
+   -534,
+   -530,
    -239,
    -6,
    148,
-   114
+   111
   ]
  },
  "ARGKoGallery2": {
@@ -832,11 +1696,11 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -541,
+   -536,
    -338,
-   470,
+   466,
    -88,
-   -25
+   -28
   ]
  },
  "ARGKoGallery3": {
@@ -846,9 +1710,9 @@
    136,
    -152,
    -444,
-   542,
+   537,
    432,
-   -125
+   -128
   ]
  },
  "ARGKoGallery4": {
@@ -858,9 +1722,9 @@
    -422,
    139,
    -561,
-   240,
-   543,
-   -232
+   239,
+   539,
+   -235
   ]
  },
  "ARGKoShaft": {
@@ -884,7 +1748,7 @@
    931,
    268,
    269,
-   1159
+   1155
   ]
  },
  "ARGKoShaftFloor": {
@@ -955,7 +1819,7 @@
    -33,
    -8,
    124,
-   24,
+   23,
    224
   ]
  },
@@ -963,72 +1827,60 @@
   "model": "Argonia\\Kothringi\\ARGKoBehind.nif",
   "sig": "STAT",
   "obnd": [
-   -81,
+   -79,
    -1,
    -7,
    79,
    155,
-   198
+   196
   ]
  },
- "ARGKoCairn0": {
-  "model": "Argonia\\Kothringi\\ARGKoCairn0.nif",
+ "ARGKoSlab7": {
+  "model": "Argonia\\Kothringi\\ARGKoSlab7.nif",
   "sig": "STAT",
   "obnd": [
-   -121,
-   -122,
-   -7,
-   120,
-   120,
-   225
+   -31,
+   -31,
+   -29,
+   31,
+   31,
+   1
   ]
  },
- "ARGKoCairn1": {
-  "model": "Argonia\\Kothringi\\ARGKoCairn1.nif",
+ "ARGKoSlab5": {
+  "model": "Argonia\\Kothringi\\ARGKoSlab5.nif",
   "sig": "STAT",
   "obnd": [
-   -110,
-   -110,
-   -6,
-   110,
-   110,
-   183
+   -23,
+   -23,
+   -29,
+   23,
+   23,
+   1
   ]
  },
- "ARGKoCairn2": {
-  "model": "Argonia\\Kothringi\\ARGKoCairn2.nif",
+ "ARGKoSlab4": {
+  "model": "Argonia\\Kothringi\\ARGKoSlab4.nif",
   "sig": "STAT",
   "obnd": [
-   -70,
-   -70,
-   -6,
-   72,
-   71,
-   197
+   -19,
+   -19,
+   -29,
+   19,
+   19,
+   1
   ]
  },
- "ARGKoCairn3": {
-  "model": "Argonia\\Kothringi\\ARGKoCairn3.nif",
+ "ARGKoGalleryDress": {
+  "model": "Argonia\\Kothringi\\ARGKoGalleryDress.nif",
   "sig": "STAT",
   "obnd": [
-   -108,
-   -149,
-   -8,
-   105,
-   64,
-   142
-  ]
- },
- "ARGKoCairn4": {
-  "model": "Argonia\\Kothringi\\ARGKoCairn4.nif",
-  "sig": "STAT",
-  "obnd": [
-   -69,
-   -153,
-   -8,
-   69,
-   69,
-   127
+   -473,
+   -484,
+   -544,
+   470,
+   481,
+   171
   ]
  },
  "ARGKoCavern": {
@@ -1037,10 +1889,10 @@
   "obnd": [
    -739,
    -746,
-   -8,
-   738,
+   -3,
+   736,
    749,
-   645
+   641
   ]
  },
  "ARGKoCavernDress": {
@@ -1089,6 +1941,42 @@
    315,
    39,
    307
+  ]
+ },
+ "ARGKoRingWall": {
+  "model": "Argonia\\Kothringi\\ARGKoRingWall.nif",
+  "sig": "STAT",
+  "obnd": [
+   474,
+   21,
+   0,
+   675,
+   456,
+   204
+  ]
+ },
+ "ARGKoCairn0": {
+  "model": "Argonia\\Kothringi\\ARGKoCairn0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -121,
+   -122,
+   -7,
+   120,
+   120,
+   225
+  ]
+ },
+ "ARGKoCairn2": {
+  "model": "Argonia\\Kothringi\\ARGKoCairn2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -70,
+   -6,
+   72,
+   71,
+   197
   ]
  },
  "ARGKoFigure0": {
@@ -1151,18 +2039,6 @@
    158
   ]
  },
- "ARGKoRingWall": {
-  "model": "Argonia\\Kothringi\\ARGKoRingWall.nif",
-  "sig": "STAT",
-  "obnd": [
-   474,
-   21,
-   0,
-   680,
-   458,
-   204
-  ]
- },
  "ARGKoBier": {
   "model": "Argonia\\Kothringi\\ARGKoBier.nif",
   "sig": "STAT",
@@ -1185,6 +2061,18 @@
    86,
    43,
    62
+  ]
+ },
+ "ARGKoLampWire": {
+  "model": "Argonia\\Kothringi\\ARGKoLampWire.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -1,
+   0,
+   1,
+   1,
+   322
   ]
  },
  "ARGKoLamp": {
@@ -1211,570 +2099,6 @@
    5
   ]
  },
- "ARGKoFront": {
-  "model": "Argonia\\Kothringi\\ARGKoFront.nif",
-  "sig": "STAT",
-  "obnd": [
-   -305,
-   -92,
-   -11,
-   310,
-   40,
-   342
-  ]
- },
- "ARGKoBank": {
-  "model": "Argonia\\Kothringi\\ARGKoBank.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1132,
-   67,
-   51,
-   1166,
-   426,
-   443
-  ]
- },
- "ARGKoPathMouth": {
-  "model": "Argonia\\Kothringi\\ARGKoPathMouth.nif",
-  "sig": "STAT",
-  "obnd": [
-   -584,
-   -2404,
-   36,
-   115,
-   85,
-   64
-  ]
- },
- "ARGKoHoist": {
-  "model": "Argonia\\Kothringi\\ARGKoHoist.nif",
-  "sig": "STAT",
-  "obnd": [
-   -152,
-   -213,
-   -22,
-   152,
-   246,
-   414
-  ]
- },
- "ARGKoFaceStone": {
-  "model": "Argonia\\Kothringi\\ARGKoFaceStone.nif",
-  "sig": "STAT",
-  "obnd": [
-   -45,
-   -42,
-   -21,
-   46,
-   48,
-   161
-  ]
- },
- "ARGKoFaceStone2": {
-  "model": "Argonia\\Kothringi\\ARGKoFaceStone2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -38,
-   -36,
-   -23,
-   39,
-   49,
-   135
-  ]
- },
- "ARGKoColumn": {
-  "model": "Argonia\\Kothringi\\ARGKoColumn.nif",
-  "sig": "STAT",
-  "obnd": [
-   -38,
-   -38,
-   -21,
-   38,
-   38,
-   284
-  ]
- },
- "ARGKoColumnBroken": {
-  "model": "Argonia\\Kothringi\\ARGKoColumnBroken.nif",
-  "sig": "STAT",
-  "obnd": [
-   -29,
-   -28,
-   -21,
-   28,
-   27,
-   251
-  ]
- },
- "ARGKoMouthDress": {
-  "model": "Argonia\\Kothringi\\ARGKoMouthDress.nif",
-  "sig": "STAT",
-  "obnd": [
-   -133,
-   9,
-   37,
-   145,
-   94,
-   60
-  ]
- },
- "ARGKoSlab7": {
-  "model": "Argonia\\Kothringi\\ARGKoSlab7.nif",
-  "sig": "STAT",
-  "obnd": [
-   -31,
-   -31,
-   -29,
-   31,
-   31,
-   1
-  ]
- },
- "ARGKoSlab5": {
-  "model": "Argonia\\Kothringi\\ARGKoSlab5.nif",
-  "sig": "STAT",
-  "obnd": [
-   -23,
-   -23,
-   -29,
-   23,
-   23,
-   1
-  ]
- },
- "ARGKoSlab4": {
-  "model": "Argonia\\Kothringi\\ARGKoSlab4.nif",
-  "sig": "STAT",
-  "obnd": [
-   -19,
-   -19,
-   -29,
-   19,
-   19,
-   1
-  ]
- },
- "ARGKoGalleryDress": {
-  "model": "Argonia\\Kothringi\\ARGKoGalleryDress.nif",
-  "sig": "STAT",
-  "obnd": [
-   -476,
-   -484,
-   -543,
-   470,
-   481,
-   91
-  ]
- },
- "ARGKoLampWire": {
-  "model": "Argonia\\Kothringi\\ARGKoLampWire.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1,
-   -1,
-   0,
-   1,
-   1,
-   322
-  ]
- },
- "ARGKoShopHouse": {
-  "model": "Argonia\\Kothringi\\ARGKoShopHouse.nif",
-  "sig": "STAT",
-  "obnd": [
-   -410,
-   -475,
-   -16,
-   407,
-   409,
-   506
-  ]
- },
- "ARGKoGuestHouse": {
-  "model": "Argonia\\Kothringi\\ARGKoGuestHouse.nif",
-  "sig": "STAT",
-  "obnd": [
-   -415,
-   -475,
-   -24,
-   412,
-   406,
-   520
-  ]
- },
- "ARGKoSmallHouse": {
-  "model": "Argonia\\Kothringi\\ARGKoSmallHouse.nif",
-  "sig": "STAT",
-  "obnd": [
-   -324,
-   -391,
-   -15,
-   324,
-   325,
-   436
-  ]
- },
- "ARGKoOpenHouse": {
-  "model": "Argonia\\Kothringi\\ARGKoOpenHouse.nif",
-  "sig": "STAT",
-  "obnd": [
-   -331,
-   -326,
-   -15,
-   328,
-   325,
-   436
-  ]
- },
- "ARGKoDoorFlap": {
-  "model": "Argonia\\Kothringi\\ARGKoDoorFlap.nif",
-  "sig": "DOOR",
-  "obnd": [
-   1,
-   -4,
-   0,
-   80,
-   6,
-   148
-  ]
- },
- "ARGKoDoorFlapS": {
-  "model": "Argonia\\Kothringi\\ARGKoDoorFlapS.nif",
-  "sig": "DOOR",
-  "obnd": [
-   1,
-   -4,
-   0,
-   73,
-   6,
-   141
-  ]
- },
- "ARGKoDrowned": {
-  "model": "Argonia\\Kothringi\\ARGKoDrowned.nif",
-  "sig": "STAT",
-  "obnd": [
-   -289,
-   -285,
-   -16,
-   290,
-   288,
-   209
-  ]
- },
- "ARGKoQuay": {
-  "model": "Argonia\\Kothringi\\ARGKoQuay.nif",
-  "sig": "STAT",
-  "obnd": [
-   1008,
-   -1,
-   0,
-   1274,
-   330,
-   262
-  ]
- },
- "ARGKoQuaySteps": {
-  "model": "Argonia\\Kothringi\\ARGKoQuaySteps.nif",
-  "sig": "STAT",
-  "obnd": [
-   -110,
-   -13,
-   -37,
-   110,
-   227,
-   157
-  ]
- },
- "ARGKoPillarStair": {
-  "model": "Argonia\\Kothringi\\ARGKoPillarStair.nif",
-  "sig": "STAT",
-  "obnd": [
-   -187,
-   -193,
-   -22,
-   286,
-   183,
-   668
-  ]
- },
- "ARGKoPillarTop": {
-  "model": "Argonia\\Kothringi\\ARGKoPillarTop.nif",
-  "sig": "STAT",
-  "obnd": [
-   -146,
-   -145,
-   -64,
-   142,
-   142,
-   304
-  ]
- },
- "ARGKoStall": {
-  "model": "Argonia\\Kothringi\\ARGKoStall.nif",
-  "sig": "STAT",
-  "obnd": [
-   -94,
-   -61,
-   -8,
-   94,
-   38,
-   174
-  ]
- },
- "ARGKoForge": {
-  "model": "Argonia\\Kothringi\\ARGKoForge.nif",
-  "sig": "STAT",
-  "obnd": [
-   -79,
-   -61,
-   -5,
-   136,
-   82,
-   249
-  ]
- },
- "ARGKoMoulds": {
-  "model": "Argonia\\Kothringi\\ARGKoMoulds.nif",
-  "sig": "STAT",
-  "obnd": [
-   -91,
-   -39,
-   0,
-   91,
-   107,
-   14
-  ]
- },
- "ARGKoBoat": {
-  "model": "Argonia\\Kothringi\\ARGKoBoat.nif",
-  "sig": "STAT",
-  "obnd": [
-   -194,
-   -53,
-   -14,
-   194,
-   53,
-   60
-  ]
- },
- "ARGKoLine0": {
-  "model": "Argonia\\Kothringi\\ARGKoLine0.nif",
-  "sig": "STAT",
-  "obnd": [
-   -926,
-   321,
-   195,
-   -502,
-   1191,
-   471
-  ]
- },
- "ARGKoLine1": {
-  "model": "Argonia\\Kothringi\\ARGKoLine1.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1443,
-   320,
-   181,
-   -503,
-   394,
-   471
-  ]
- },
- "ARGKoLine2": {
-  "model": "Argonia\\Kothringi\\ARGKoLine2.nif",
-  "sig": "STAT",
-  "obnd": [
-   530,
-   265,
-   211,
-   618,
-   1387,
-   471
-  ]
- },
- "ARGKoLine3": {
-  "model": "Argonia\\Kothringi\\ARGKoLine3.nif",
-  "sig": "STAT",
-  "obnd": [
-   530,
-   264,
-   162,
-   1359,
-   716,
-   471
-  ]
- },
- "ARGKoLine4": {
-  "model": "Argonia\\Kothringi\\ARGKoLine4.nif",
-  "sig": "STAT",
-  "obnd": [
-   -506,
-   321,
-   124,
-   -292,
-   1835,
-   471
-  ]
- },
- "ARGKoHung0": {
-  "model": "Argonia\\Kothringi\\ARGKoHung0.nif",
-  "sig": "STAT",
-  "obnd": [
-   -149,
-   -148,
-   -187,
-   151,
-   154,
-   212
-  ]
- },
- "ARGKoHung1": {
-  "model": "Argonia\\Kothringi\\ARGKoHung1.nif",
-  "sig": "STAT",
-  "obnd": [
-   -161,
-   -162,
-   -201,
-   165,
-   169,
-   238
-  ]
- },
- "ARGKoHung2": {
-  "model": "Argonia\\Kothringi\\ARGKoHung2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -141,
-   -148,
-   -180,
-   139,
-   138,
-   198
-  ]
- },
- "ARGKoWash0": {
-  "model": "Argonia\\Kothringi\\ARGKoWash0.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1,
-   -1,
-   -89,
-   344,
-   267,
-   1
-  ]
- },
- "ARGKoWash1": {
-  "model": "Argonia\\Kothringi\\ARGKoWash1.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1,
-   -323,
-   -100,
-   442,
-   1,
-   1
-  ]
- },
- "ARGKoWash2": {
-  "model": "Argonia\\Kothringi\\ARGKoWash2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1,
-   -30,
-   -112,
-   435,
-   4,
-   1
-  ]
- },
- "ARGKoWash3": {
-  "model": "Argonia\\Kothringi\\ARGKoWash3.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1,
-   -18,
-   -105,
-   428,
-   5,
-   1
-  ]
- },
- "ARGKoLampPost": {
-  "model": "Argonia\\Kothringi\\ARGKoLampPost.nif",
-  "sig": "STAT",
-  "obnd": [
-   -6,
-   -16,
-   -15,
-   58,
-   16,
-   200
-  ]
- },
- "ARGKoEelPen": {
-  "model": "Argonia\\Kothringi\\ARGKoEelPen.nif",
-  "sig": "STAT",
-  "obnd": [
-   -83,
-   -83,
-   -96,
-   83,
-   83,
-   42
-  ]
- },
- "ARGKoShrine": {
-  "model": "Argonia\\Kothringi\\ARGKoShrine.nif",
-  "sig": "STAT",
-  "obnd": [
-   -39,
-   -62,
-   -30,
-   39,
-   19,
-   140
-  ]
- },
- "ARGKoStreetDeck": {
-  "model": "Argonia\\Kothringi\\ARGKoStreetDeck.nif",
-  "sig": "STAT",
-  "obnd": [
-   -610,
-   -82,
-   -47,
-   610,
-   82,
-   210
-  ]
- },
- "ARGKoSunkRing": {
-  "model": "Argonia\\Kothringi\\ARGKoSunkRing.nif",
-  "sig": "STAT",
-  "obnd": [
-   -228,
-   -226,
-   -16,
-   222,
-   224,
-   149
-  ]
- },
- "ARGKoMooring": {
-  "model": "Argonia\\Kothringi\\ARGKoMooring.nif",
-  "sig": "STAT",
-  "obnd": [
-   -683,
-   -697,
-   -183,
-   725,
-   -199,
-   95
-  ]
- },
  "ARGKoShopIn": {
   "model": "Argonia\\Kothringi\\ARGKoShopIn.nif",
   "sig": "STAT",
@@ -1782,7 +2106,7 @@
    -352,
    -337,
    -4,
-   327,
+   324,
    360,
    182
   ]
@@ -1791,10 +2115,10 @@
   "model": "Argonia\\Kothringi\\ARGKoShopRoof.nif",
   "sig": "STAT",
   "obnd": [
+   -391,
    -390,
-   -390,
-   166,
-   389,
+   165,
+   390,
    390,
    435
   ]
@@ -1808,7 +2132,7 @@
    16,
    308,
    312,
-   425
+   433
   ]
  },
  "ARGKoCounter": {
@@ -1833,6 +2157,18 @@
    60,
    2,
    123
+  ]
+ },
+ "ARGKoCurShelf": {
+  "model": "Argonia\\Kothringi\\ARGKoCurShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   278,
+   -98,
+   45,
+   321,
+   98,
+   99
   ]
  },
  "ARGKoWorkBench": {
@@ -1871,18 +2207,6 @@
    106
   ]
  },
- "ARGKoCurShelf": {
-  "model": "Argonia\\Kothringi\\ARGKoCurShelf.nif",
-  "sig": "STAT",
-  "obnd": [
-   278,
-   -98,
-   45,
-   321,
-   98,
-   99
-  ]
- },
  "ARGKoLampR": {
   "model": "Argonia\\Kothringi\\ARGKoLampR.nif",
   "sig": "STAT",
@@ -1904,18 +2228,30 @@
    -2,
    240,
    258,
-   255
+   248
+  ]
+ },
+ "ARGKoCellarDress": {
+  "model": "Argonia\\Kothringi\\ARGKoCellarDress.nif",
+  "sig": "STAT",
+  "obnd": [
+   -221,
+   -230,
+   23,
+   228,
+   265,
+   247
   ]
  },
  "ARGKoNicheBack": {
   "model": "Argonia\\Kothringi\\ARGKoNicheBack.nif",
   "sig": "STAT",
   "obnd": [
-   -282,
-   -49,
+   -277,
+   -48,
    0,
-   280,
-   281,
+   275,
+   276,
    119
   ]
  },
@@ -1938,7 +2274,7 @@
    -23,
    -34,
    -3,
-   22,
+   23,
    2,
    235
   ]
@@ -1953,18 +2289,6 @@
    238,
    107,
    92
-  ]
- },
- "ARGKoCellarDress": {
-  "model": "Argonia\\Kothringi\\ARGKoCellarDress.nif",
-  "sig": "STAT",
-  "obnd": [
-   -219,
-   -232,
-   23,
-   227,
-   265,
-   247
   ]
  },
  "ARGKoGuestIn": {
@@ -1984,10 +2308,10 @@
   "sig": "STAT",
   "obnd": [
    -390,
-   -389,
-   167,
+   -390,
+   165,
    390,
-   389,
+   390,
    449
   ]
  },
@@ -2036,7 +2360,7 @@
    61,
    309,
    309,
-   426
+   434
   ]
  },
  "ARGKoSmallIn": {
@@ -2067,12 +2391,12 @@
   "model": "Argonia\\Kothringi\\ARGKoWeaverDress.nif",
   "sig": "STAT",
   "obnd": [
-   -223,
+   -233,
    -189,
    0,
-   228,
-   194,
-   355
+   238,
+   239,
+   363
   ]
  },
  "ARGKoHearthS": {
@@ -2099,102 +2423,6 @@
    100
   ]
  },
- "ARGKoPaving": {
-  "model": "Argonia\\Kothringi\\ARGKoPaving.nif",
-  "sig": "STAT",
-  "obnd": [
-   -213,
-   -182,
-   -15,
-   214,
-   182,
-   8
-  ]
- },
- "ARGKoBlade": {
-  "model": "Argonia\\Kothringi\\ARGKoBlade.nif",
-  "sig": "STAT",
-  "obnd": [
-   -86,
-   -59,
-   -36,
-   408,
-   59,
-   740
-  ]
- },
- "ARGKoBlade2": {
-  "model": "Argonia\\Kothringi\\ARGKoBlade2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -86,
-   -61,
-   -36,
-   408,
-   63,
-   740
-  ]
- },
- "ARGKoBladeBroken": {
-  "model": "Argonia\\Kothringi\\ARGKoBladeBroken.nif",
-  "sig": "STAT",
-  "obnd": [
-   -86,
-   -61,
-   -36,
-   142,
-   64,
-   510
-  ]
- },
- "ARGKoRidge": {
-  "model": "Argonia\\Kothringi\\ARGKoRidge.nif",
-  "sig": "STAT",
-  "obnd": [
-   -24,
-   -200,
-   -168,
-   24,
-   200,
-   24
-  ]
- },
- "ARGKoBladeTip": {
-  "model": "Argonia\\Kothringi\\ARGKoBladeTip.nif",
-  "sig": "STAT",
-  "obnd": [
-   -59,
-   -36,
-   -19,
-   99,
-   415,
-   38
-  ]
- },
- "ARGKoKnightsFront": {
-  "model": "Argonia\\Kothringi\\ARGKoKnightsFront.nif",
-  "sig": "STAT",
-  "obnd": [
-   -329,
-   -73,
-   -19,
-   330,
-   43,
-   449
-  ]
- },
- "ARGKoKnightsRoof": {
-  "model": "Argonia\\Kothringi\\ARGKoKnightsRoof.nif",
-  "sig": "STAT",
-  "obnd": [
-   -273,
-   -4,
-   0,
-   273,
-   1112,
-   393
-  ]
- },
  "ARGKoKnightsIn": {
   "model": "Argonia\\Kothringi\\ARGKoKnightsIn.nif",
   "sig": "STAT",
@@ -2204,7 +2432,19 @@
    -4,
    229,
    1095,
-   341
+   338
+  ]
+ },
+ "ARGKoBarracksDress": {
+  "model": "Argonia\\Kothringi\\ARGKoBarracksDress.nif",
+  "sig": "STAT",
+  "obnd": [
+   -209,
+   -63,
+   -2,
+   212,
+   1074,
+   335
   ]
  },
  "ARGKoKnightsEnds": {
@@ -2219,28 +2459,16 @@
    336
   ]
  },
- "ARGKoDoorOld": {
-  "model": "Argonia\\Kothringi\\ARGKoDoorOld.nif",
+ "ARGKoTombDoor": {
+  "model": "Argonia\\Kothringi\\ARGKoTombDoor.nif",
   "sig": "DOOR",
   "obnd": [
-   1,
-   -4,
-   0,
-   104,
-   6,
-   173
-  ]
- },
- "ARGKoBar": {
-  "model": "Argonia\\Kothringi\\ARGKoBar.nif",
-  "sig": "STAT",
-  "obnd": [
-   -96,
-   -7,
-   -7,
-   103,
-   6,
-   11
+   -1,
+   -12,
+   -1,
+   84,
+   12,
+   142
   ]
  },
  "ARGKoBunk0": {
@@ -2252,18 +2480,6 @@
    -3,
    88,
    6,
-   68
-  ]
- },
- "ARGKoBunk1": {
-  "model": "Argonia\\Kothringi\\ARGKoBunk1.nif",
-  "sig": "STAT",
-  "obnd": [
-   -75,
-   -73,
-   -3,
-   88,
-   5,
    68
   ]
  },
@@ -2291,16 +2507,16 @@
    123
   ]
  },
- "ARGKoHearthPot": {
-  "model": "Argonia\\Kothringi\\ARGKoHearthPot.nif",
+ "ARGKoBunk1": {
+  "model": "Argonia\\Kothringi\\ARGKoBunk1.nif",
   "sig": "STAT",
   "obnd": [
-   -65,
-   -60,
-   -4,
-   65,
-   61,
-   99
+   -75,
+   -73,
+   -3,
+   88,
+   5,
+   68
   ]
  },
  "ARGKoTombDome": {
@@ -2312,19 +2528,19 @@
    -4,
    217,
    217,
-   302
+   296
   ]
  },
- "ARGKoTombDoor": {
-  "model": "Argonia\\Kothringi\\ARGKoTombDoor.nif",
-  "sig": "DOOR",
+ "ARGKoTombDress": {
+  "model": "Argonia\\Kothringi\\ARGKoTombDress.nif",
+  "sig": "STAT",
   "obnd": [
-   -1,
-   -12,
-   -1,
-   84,
-   12,
-   142
+   -134,
+   -183,
+   -13,
+   221,
+   205,
+   180
   ]
  },
  "ARGKoCaptainBier": {
@@ -2339,30 +2555,6 @@
    84
   ]
  },
- "ARGKoTombDress": {
-  "model": "Argonia\\Kothringi\\ARGKoTombDress.nif",
-  "sig": "STAT",
-  "obnd": [
-   -127,
-   -183,
-   -13,
-   221,
-   199,
-   177
-  ]
- },
- "ARGKoBarracksDress": {
-  "model": "Argonia\\Kothringi\\ARGKoBarracksDress.nif",
-  "sig": "STAT",
-  "obnd": [
-   -200,
-   18,
-   -2,
-   196,
-   1052,
-   335
-  ]
- },
  "ARGKoShelfC2": {
   "model": "Argonia\\Kothringi\\ARGKoShelfC2.nif",
   "sig": "STAT",
@@ -2373,18 +2565,6 @@
    210,
    114,
    92
-  ]
- },
- "ARGKoLamp2": {
-  "model": "Argonia\\Kothringi\\ARGKoLamp2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -16,
-   -16,
-   -56,
-   16,
-   16,
-   0
   ]
  },
  "ARGKoLampWire2": {
@@ -2399,232 +2579,16 @@
    44
   ]
  },
- "ARGKoCliff": {
-  "model": "Argonia\\Kothringi\\ARGKoCliff.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1190,
-   -114,
-   -49,
-   1190,
-   1316,
-   1168
-  ]
- },
- "ARGKoCliffGreen": {
-  "model": "Argonia\\Kothringi\\ARGKoCliffGreen.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1066,
-   -118,
-   -2,
-   1119,
-   509,
-   1128
-  ]
- },
- "ARGKoAwnings": {
-  "model": "Argonia\\Kothringi\\ARGKoAwnings.nif",
-  "sig": "STAT",
-  "obnd": [
-   -521,
-   -141,
-   31,
-   444,
-   -6,
-   643
-  ]
- },
- "ARGKoFrontLow": {
-  "model": "Argonia\\Kothringi\\ARGKoFrontLow.nif",
-  "sig": "STAT",
-  "obnd": [
-   -209,
-   -90,
-   -4,
-   208,
-   26,
-   263
-  ]
- },
- "ARGKoFrontHigh": {
-  "model": "Argonia\\Kothringi\\ARGKoFrontHigh.nif",
-  "sig": "STAT",
-  "obnd": [
-   -201,
-   -90,
-   -4,
-   201,
-   25,
-   263
-  ]
- },
- "ARGKoLedge": {
-  "model": "Argonia\\Kothringi\\ARGKoLedge.nif",
-  "sig": "STAT",
-  "obnd": [
-   -771,
-   -265,
-   -36,
-   701,
-   67,
-   521
-  ]
- },
- "ARGKoKiln": {
-  "model": "Argonia\\Kothringi\\ARGKoKiln.nif",
-  "sig": "STAT",
-  "obnd": [
-   -124,
-   -118,
-   -15,
-   124,
-   123,
-   145
-  ]
- },
- "ARGKoKilnCold": {
-  "model": "Argonia\\Kothringi\\ARGKoKilnCold.nif",
-  "sig": "STAT",
-  "obnd": [
-   -99,
-   -93,
-   -15,
-   95,
-   97,
-   119
-  ]
- },
- "ARGKoPit": {
-  "model": "Argonia\\Kothringi\\ARGKoPit.nif",
-  "sig": "STAT",
-  "obnd": [
-   -151,
-   -152,
-   -106,
-   152,
-   151,
-   10
-  ]
- },
- "ARGKoBell": {
-  "model": "Argonia\\Kothringi\\ARGKoBell.nif",
-  "sig": "STAT",
-  "obnd": [
-   -74,
-   -74,
-   -129,
-   74,
-   74,
-   22
-  ]
- },
- "ARGKoBellFrame": {
-  "model": "Argonia\\Kothringi\\ARGKoBellFrame.nif",
-  "sig": "STAT",
-  "obnd": [
-   -193,
-   -99,
-   -13,
-   194,
-   97,
-   310
-  ]
- },
- "ARGKoProps": {
-  "model": "Argonia\\Kothringi\\ARGKoProps.nif",
-  "sig": "STAT",
-  "obnd": [
-   -142,
-   -146,
-   -7,
-   175,
-   149,
-   242
-  ]
- },
- "ARGKoPropDoor": {
-  "model": "Argonia\\Kothringi\\ARGKoPropDoor.nif",
-  "sig": "STAT",
-  "obnd": [
-   -96,
-   -23,
-   -7,
-   93,
-   22,
-   188
-  ]
- },
- "ARGKoSlag": {
-  "model": "Argonia\\Kothringi\\ARGKoSlag.nif",
-  "sig": "STAT",
-  "obnd": [
-   -147,
-   -145,
-   -10,
-   150,
-   144,
-   75
-  ]
- },
- "ARGKoWayYard": {
-  "model": "Argonia\\Kothringi\\ARGKoWayYard.nif",
-  "sig": "STAT",
-  "obnd": [
-   -705,
-   -2394,
-   53,
-   119,
-   -210,
-   80
-  ]
- },
- "ARGKoChimney5": {
-  "model": "Argonia\\Kothringi\\ARGKoChimney5.nif",
-  "sig": "STAT",
-  "obnd": [
-   -41,
-   -40,
-   -21,
-   40,
-   41,
-   377
-  ]
- },
- "ARGKoChimney3": {
-  "model": "Argonia\\Kothringi\\ARGKoChimney3.nif",
-  "sig": "STAT",
-  "obnd": [
-   -37,
-   -37,
-   -21,
-   37,
-   37,
-   251
-  ]
- },
- "ARGKoRockHeap": {
-  "model": "Argonia\\Kothringi\\ARGKoRockHeap.nif",
-  "sig": "STAT",
-  "obnd": [
-   -167,
-   -138,
-   -14,
-   175,
-   193,
-   65
-  ]
- },
- "ARGKoLampArm": {
-  "model": "Argonia\\Kothringi\\ARGKoLampArm.nif",
+ "ARGKoLamp2": {
+  "model": "Argonia\\Kothringi\\ARGKoLamp2.nif",
   "sig": "STAT",
   "obnd": [
    -16,
    -16,
-   -63,
+   -56,
    16,
-   60,
-   6
+   16,
+   0
   ]
  },
  "ARGKoRockRoom": {
@@ -2636,7 +2600,19 @@
    0,
    242,
    389,
-   218
+   213
+  ]
+ },
+ "ARGKoFounderDress": {
+  "model": "Argonia\\Kothringi\\ARGKoFounderDress.nif",
+  "sig": "STAT",
+  "obnd": [
+   -232,
+   -16,
+   1,
+   172,
+   260,
+   232
   ]
  },
  "ARGKoFrontIn": {
@@ -2651,18 +2627,6 @@
    231
   ]
  },
- "ARGKoShelfS2": {
-  "model": "Argonia\\Kothringi\\ARGKoShelfS2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -67,
-   -25,
-   45,
-   67,
-   4,
-   97
-  ]
- },
  "ARGKoPropIn": {
   "model": "Argonia\\Kothringi\\ARGKoPropIn.nif",
   "sig": "STAT",
@@ -2675,27 +2639,39 @@
    181
   ]
  },
- "ARGKoFounderDress": {
-  "model": "Argonia\\Kothringi\\ARGKoFounderDress.nif",
+ "ARGKoShelfS2": {
+  "model": "Argonia\\Kothringi\\ARGKoShelfS2.nif",
   "sig": "STAT",
   "obnd": [
-   -186,
-   -16,
-   1,
-   172,
-   260,
-   197
+   -67,
+   -25,
+   45,
+   67,
+   4,
+   97
+  ]
+ },
+ "ARGKoMineRoof": {
+  "model": "Argonia\\Kothringi\\ARGKoMineRoof.nif",
+  "sig": "STAT",
+  "obnd": [
+   -224,
+   420,
+   187,
+   700,
+   1330,
+   218
   ]
  },
  "ARGKoMineA": {
   "model": "Argonia\\Kothringi\\ARGKoMineA.nif",
   "sig": "STAT",
   "obnd": [
-   -124,
-   -2,
+   -122,
+   -1,
    -12,
    982,
-   1234,
+   1231,
    251
   ]
  },
@@ -2708,7 +2684,19 @@
    -3,
    147,
    1537,
-   205
+   203
+  ]
+ },
+ "ARGKoMineMouth": {
+  "model": "Argonia\\Kothringi\\ARGKoMineMouth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -120,
+   -33,
+   -4,
+   120,
+   0,
+   224
   ]
  },
  "ARGKoMineEnd": {
@@ -2717,22 +2705,10 @@
   "obnd": [
    -226,
    -226,
-   -6,
+   -2,
    226,
    226,
-   248
-  ]
- },
- "ARGKoMineFace": {
-  "model": "Argonia\\Kothringi\\ARGKoMineFace.nif",
-  "sig": "STAT",
-  "obnd": [
-   -113,
-   -113,
-   -7,
-   114,
-   17,
-   207
+   241
   ]
  },
  "ARGKoClayWall": {
@@ -2745,6 +2721,42 @@
    95,
    28,
    193
+  ]
+ },
+ "ARGKoMineFace": {
+  "model": "Argonia\\Kothringi\\ARGKoMineFace.nif",
+  "sig": "STAT",
+  "obnd": [
+   -113,
+   -113,
+   -7,
+   113,
+   18,
+   207
+  ]
+ },
+ "ARGKoPropM2": {
+  "model": "Argonia\\Kothringi\\ARGKoPropM2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -94,
+   -23,
+   -7,
+   90,
+   23,
+   165
+  ]
+ },
+ "ARGKoPropM": {
+  "model": "Argonia\\Kothringi\\ARGKoPropM.nif",
+  "sig": "STAT",
+  "obnd": [
+   -92,
+   -22,
+   -7,
+   89,
+   23,
+   166
   ]
  },
  "ARGKoOreVein": {
@@ -2771,54 +2783,6 @@
    85
   ]
  },
- "ARGKoPropM": {
-  "model": "Argonia\\Kothringi\\ARGKoPropM.nif",
-  "sig": "STAT",
-  "obnd": [
-   -92,
-   -22,
-   -7,
-   89,
-   23,
-   166
-  ]
- },
- "ARGKoPropM2": {
-  "model": "Argonia\\Kothringi\\ARGKoPropM2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -94,
-   -23,
-   -7,
-   90,
-   23,
-   165
-  ]
- },
- "ARGKoMineMouth": {
-  "model": "Argonia\\Kothringi\\ARGKoMineMouth.nif",
-  "sig": "STAT",
-  "obnd": [
-   -120,
-   -33,
-   -4,
-   120,
-   0,
-   224
-  ]
- },
- "ARGKoMineRoof": {
-  "model": "Argonia\\Kothringi\\ARGKoMineRoof.nif",
-  "sig": "STAT",
-  "obnd": [
-   -224,
-   420,
-   187,
-   700,
-   1330,
-   218
-  ]
- },
  "ARGKoMineDress": {
   "model": "Argonia\\Kothringi\\ARGKoMineDress.nif",
   "sig": "STAT",
@@ -2829,6 +2793,42 @@
    718,
    1489,
    80
+  ]
+ },
+ "ARGKoHerbBunch1": {
+  "model": "Argonia\\Kothringi\\ARGKoHerbBunch1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -9,
+   -38,
+   11,
+   10,
+   4
+  ]
+ },
+ "ARGKoHerbBunch0": {
+  "model": "Argonia\\Kothringi\\ARGKoHerbBunch0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -10,
+   -10,
+   -34,
+   10,
+   9,
+   4
+  ]
+ },
+ "ARGKoHerbBunch2": {
+  "model": "Argonia\\Kothringi\\ARGKoHerbBunch2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -11,
+   -42,
+   11,
+   10,
+   4
   ]
  }
 }

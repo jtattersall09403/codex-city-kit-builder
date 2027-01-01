@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from ko_base import CLAY, COPPER, DAY, DYE, HUNG, IRON, LAMP, LEAF, NEW, OLD, REED, STONE, TIMBER, WOOL, Mesh, cord, craft, cuboid, stones, tone, wave  # noqa: F401
+from ko_base import CLAY, COPPER, DAY, DYE, HUNG, IRON, LAMP, LEAF, NEW, OLD, REED, STONE, TIMBER, WOOL, Mesh, chips, cord, craft, cuboid, stones, tone, wave  # noqa: F401
 from ko_paint import GREEN
 import ko_metal as T
 from lite import cover
@@ -376,7 +376,11 @@ def foot(m, line, seed=0, each=1.3, wide=.45, z=None, big=.26):
         if g.random() < .5:
             q = a+o*abs(g.normal(.15, .22))
             litter(m, (*q, z(*q)+.004), .55, .5, 7, int(g.integers(9999)))
-    stones(m, C, STONE, np.array(K), .05, .016, g, skip=(0,))
+    C, K = np.array(C), np.array(K)
+    big_ = np.linalg.norm(C[:, 1]-C[:, 0], axis=1) > .20
+    if big_.any():
+        stones(m, C[big_], STONE, K[big_], .05, .016, g, skip=(0,))
+    chips(m, C[~big_], K[~big_], g=g)
 
 
 def sprout(m, at, h=.45, seed=0, out=(0, 0), kind="fern"):

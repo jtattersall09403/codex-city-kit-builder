@@ -83,7 +83,7 @@ def models():
     piece("OpenHouse", openhouse, big=True)
     piece("DoorFlap", lambda: K.leaf(1.15, 2.13, "hide", 2))
     piece("DoorFlapS", lambda: K.leaf(1.05, 2.03, "hide", 3))
-    piece("Drowned", lambda: K.drum(3.3, 2.7, holes=[dict(a=-90, w=1.05, h=2.1), dict(a=100, w=.42, h=.6, z=1.3)], top=K.broken(4, 2.7, 1.5, 200, 290), seed=54, wet=2.0, moss=.6).add(K.bench(K.disc(Mesh(), 3.4, .02, seed=3), 3.25, 20, 150)).add(G.hearth(cold=True)), big=True)
+    piece("Drowned", lambda: K.drum(3.3, 2.7, holes=[dict(a=-90, w=1.05, h=2.1), dict(a=100, w=.42, h=.6, z=1.3)], top=K.broken(4, 2.7, 1.5, 200, 290), seed=54, wet=2.0, moss=.6, near=(False, False)).add(K.bench(K.disc(Mesh(), 3.4, .02, seed=3), 3.25, 20, 150)).add(G.hearth(cold=True)), big=True)
     piece("Quay", lambda: quay())
     piece("QuaySteps", lambda: K.steps(9, 2.4, .22, .34, seed=9, moss=.6))
     l0, l1 = (3.0, 0.), (3.0, 0.)
@@ -107,7 +107,7 @@ def models():
 
 
 def quay():
-    m = K.terrace(RQ, 3.0, 0, 15, t=.8, seed=6, out=False, moss=.35, wet=2.05)
+    m = K.terrace(RQ, 3.0, 0, 15, t=.8, seed=6, out=False, moss=.35, wet=2.05, near=(False, False))
     g = np.random.default_rng(4)
     f = lambda s, r: np.stack([r*np.cos(s/RQ), r*np.sin(s/RQ), 3.02+0*s], -1)
     from ko_base import box

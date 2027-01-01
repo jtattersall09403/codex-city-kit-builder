@@ -161,6 +161,23 @@ def cuboid(at, size, yaw=0., lean=(0, 0), top=1.):
     return np.concatenate([q, hi]) @ turn(yaw).T+np.asarray(at, float)
 
 
+def chips(m, C, K, mat=STONE, g=None):
+    """Small stones half in the ground, 10 triangles each: their five open sides, for what is too small for a worn arris. C, K: as for `stones`."""
+    C = np.asarray(C, float).reshape(-1, 8, 3)
+    if not len(C):
+        return
+    k, off = mesh.TILE.get(mat, 1.), (g or np.random.default_rng(3)).random((len(C), 1, 2))*3
+    mid = C.mean(1, keepdims=True)
+    for f, a, b in (((4, 5, 6, 7), 0, 1), ((0, 1, 5, 4), 0, 2), ((2, 3, 7, 6), 0, 2), ((1, 2, 6, 5), 1, 2), ((3, 0, 4, 7), 1, 2)):
+        q = C[:, f]
+        N = q-mid
+        N = N/np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9)
+        uv = q[..., [a, b]]/k+off
+        shade = np.asarray(K, float)[:, None]*(1. if a+b == 1 else .72)*np.ones((1, 4, 1))
+        for t in ((0, 1, 2), (0, 2, 3)):
+            m.tris(mat, q[:, t], uv[:, t], np.clip(shade[:, t], 0, 1), N[:, t])
+
+
 def heap(m, at, r, h, n, g, size=(.18, .5), mat=STONE, bevel=.05, ground=None, col=None, squash=1.):
     """Fallen stones lying in a low heap, each on its own turn. ground(x, y): what they lie on."""
     A, d = g.uniform(0, math.tau, n), r*np.sqrt(g.random(n))
@@ -178,7 +195,11 @@ def heap(m, at, r, h, n, g, size=(.18, .5), mat=STONE, bevel=.05, ground=None, c
         t = g.uniform(-.2, .2, 2)
         C.append(c @ np.array([[1, 0, t[0]], [0, 1, t[1]], [-t[0], -t[1], 1]]).T+[x, y, z])
         lie.append((x, y, w/2, z+t_))
-    stones(m, C, mat, col, bevel, .03, g)
+    C = np.array(C)
+    K = tone(g, len(C)) if col is None else np.broadcast_to(np.asarray(col, float) if np.ndim(col) else np.full(3, float(col)), (len(C), 3))
+    big = np.array([np.linalg.norm(c[1]-c[0]) > .30 or size[1] < .2 for c in C])          # what is small lies half hidden among the rest and has no worn arris of its own
+    stones(m, C[big], mat, K[big], bevel, .03, g)
+    chips(m, C[~big], K[~big], mat, g)
 
 
 RELIEF, HIGH = True, 2.7
@@ -188,17 +209,17 @@ _TILES = {}
 
 def tile_(near=True, mat=FIELD):
     """One repeat of the fieldstone sheet as a mesh, or of how living rock breaks; made once and kept beside the sheets."""
-    k = mat, "far" if near == "far" else "near"
+    k = mat, near if near in ("far", "afar") else "near"
     if k not in _TILES:
         import ko_paint
-        _TILES[k] = relief.tile(ko_paint.FIELD if mat == FIELD else ko_paint.CRAG, MAPS/f"{mat}_{k[1]}.npz", k[1] == "near", sheet=mat == FIELD)
+        _TILES[k] = relief.tile(ko_paint.FIELD if mat == FIELD else ko_paint.CRAG, MAPS/f"{mat}_{k[1]}.npz", k[1] == "near", sheet=mat == FIELD, coarse=2.2 if k[1] == "afar" else 1.)
     return _TILES[k]
 
 
 def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0., proud=0., seed=0, near=True, slabs=5.6):
     """A flat outline (shapely, metres s and z, holes allowed) laid over the face f(s, z) -> points. It looks the way ds x dz points; flip turns it about.
     tint(P, s, z) -> shade. grain: multiply the picture's scale. xs, zs: where it is cut, in place of cells of `cell` metres. level: faces flatter than this take the picture from above, so a dome's crown is not drawn to a point.
-    near: a wall of fieldstone has its stones in relief (lite/relief.py); "far" has them coarser, for what stands over 5 m up; False leaves it one sheet. slabs: of living rock, metres one repeat of its breaks covers: 5.6 at arm's length, 9 for a cliff or a cavern."""
+    near: a wall of fieldstone has its stones in relief (lite/relief.py); "far" has them coarser, for what stands over 5 m up, "afar" coarser still, for outer walls and towers; False leaves it one sheet. slabs: of living rock, metres one repeat of its breaks covers: 5.6 at arm's length, 9 for a cliff or a cavern."""
     region = sh.orient_polygons(region.buffer(0)) if region.geom_type != "MultiPolygon" else region
     x0, z0, x1, z1 = region.bounds
     xs = np.linspace(x0, x1, max(1, math.ceil((x1-x0)/cell))+1) if xs is None else np.asarray(xs, float)
@@ -252,10 +273,10 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
         P, UV, C, N = P[:, ::-1], UV[:, ::-1], C[:, ::-1], -N[:, ::-1]
     m.tris(mat, P, UV, C, N if soft else None)
     if proud:
-        stick(m, region, f, proud, flip, tint, seed)
+        stick(m, region, f, proud, flip, tint, seed, light=near is False)
 
 
-def stick(m, region, f, per=.8, flip=False, tint=None, seed=0, mat=STONE, size=(.20, .46), out=(.02, .06)):
+def stick(m, region, f, per=.8, flip=False, tint=None, seed=0, mat=STONE, size=(.20, .46), out=(.02, .06), light=False):
     """Stones that stand proud of a fieldstone face, `per` a square metre: the painted wall then has an edge against the light, and a shadow of its own."""
     g, k = np.random.default_rng(seed+311), 1/math.sqrt(per)
     q = region.buffer(-.24)
@@ -282,6 +303,11 @@ def stick(m, region, f, per=.8, flip=False, tint=None, seed=0, mat=STONE, size=(
     if tint is not None:
         t = np.asarray(tint(P(s, z), s, z))
         c = c*(t if t.ndim == 2 else t[:, None])
+    if light:                                                # ten triangles in place of forty: its sides slope, so it needs no arris
+        mid = C[:, 4:].mean(1, keepdims=True)
+        C[:, 4:] = mid+(C[:, 4:]-mid)*.74
+        chips(m, C, np.clip(c, 0, 1), mat, g)
+        return
     stones(m, C, mat, np.clip(c, 0, 1), .045, .010, g, skip=(0,))
 
 

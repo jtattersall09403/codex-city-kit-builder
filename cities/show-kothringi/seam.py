@@ -156,7 +156,7 @@ def models():
     piece("Pit", lambda: K.pit(1.7, 1.5, 3)); piece("Bell", lambda: T.bell(1.05)); piece("BellFrame", bellframe)
     piece("Props", lambda: props(), big=True); piece("PropDoor", lambda: G.prop(2.45, 2.0, 1))
     piece("Slag", slag); piece("WayYard", lambda: K.way([(-8.5, -34), (-6.5, -24), (-1.2, -17.5), (.4, -12), (-3.2, -7.2), (-8.6, -4.4)], 2.4, lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0]), 8, ragged=.7)); piece("Chimney5", lambda: K.chimney(5.2, .45, 4)); piece("Chimney3", lambda: K.chimney(3.4, .40, 6))
-    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 26, np.random.default_rng(3), (.2, .6)), m)[1])(Mesh()))
+    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 22, np.random.default_rng(3), (.16, .6)), m)[1])(Mesh()))
     piece("RockHeap", lambda: (lambda m: (heap(m, (0, 0, 0), 2.6, .7, 22, np.random.default_rng(8), (.4, 1.3), mat=ROCK, bevel=.12), m)[1])(Mesh()))
 
 

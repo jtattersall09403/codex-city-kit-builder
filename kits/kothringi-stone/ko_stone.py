@@ -9,7 +9,7 @@ import numpy as np
 import shapely as sh
 from shapely.geometry import box, Polygon
 
-from ko_base import (TILES, UNDER, BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
+from ko_base import (TILES, UNDER, chips, BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
                      stones, surround, tone, turn, wave)
 from lite import cover
 
@@ -65,10 +65,12 @@ def broken(seed, high, low, frm, to, step=.28):
     return top
 
 
-def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, seed=0, wet=None, moss=.35, cap=None, foot=True, frames=True, mat=FIELD, a0=0., a1=360., solid=True, lime=0., proud=.8, glass=()):
+def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, seed=0, wet=None, moss=.35, cap=None, foot=True, frames=True, mat=FIELD, a0=0., a1=360., solid=True, lime=0., proud=.8, glass=(), near=None):
     """A round wall, inside radius r. holes: dicts of a (degrees), w, h, z, square, and frame=False for a plain one. top(a): its height round the circle, or None for h.
-    side: 'out', 'in' or 'both' faces. a0, a1: a part of the ring only. wet: the height a flood has darkened it to. lime: the height its inside is limed to, 0 for bare stone. cap: stones along its head (as is for a wall with no roof)."""
+    side: 'out', 'in' or 'both' faces. a0, a1: a part of the ring only. wet: the height a flood has darkened it to. lime: the height its inside is limed to, 0 for bare stone. cap: stones along its head (as is for a wall with no roof).
+    near: (outside, inside), each True, 'far', 'afar' or False as in `skin`: False, the painted sheet with single stones standing out of it, for what is one of many in a view."""
     m, g = Mesh(), np.random.default_rng(seed+11)
+    near = near or ("afar", True if side == "in" else False)
     full = a1-a0 >= 359.9
     R = r+t/2
     seam = (a0 if not full else (holes[0]["a"]+180+7 if holes else 0)) if seam is None else seam
@@ -110,9 +112,9 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
         return c
     run = max(1, round((hi-lo)/4.))*4./(hi-lo) if full else 1.      # the picture closes on itself: no seam where the ring does
     if side != "in":
-        skin(m, mat, region, fo, .8, tint=shade, proud=proud, seed=seed, grain=run, near="far")
+        skin(m, mat, region, fo, .8, tint=shade, proud=proud, seed=seed, grain=run, near=near[0])
     if side != "out" and not lime:
-        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud, seed=seed+1, grain=run, near=True if side == "in" else "far")
+        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud, seed=seed+1, grain=run, near=near[1])
     if side != "out" and lime:                               # lime to a man's height and over, its edge brushed by hand; the old stone bare above it
         X = np.linspace(lo, hi, 60)
         Y = np.minimum(lime+.09*np.sin(X*1.1+seed)+.05*np.sin(X*3.7), h-.05)
@@ -145,14 +147,22 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
             c = s+L/2
             z = float(min(np.interp(v, A, Z) for v in (s+.03, c, s+L-.03)))
             up = float(max(np.interp(v, A, Z) for v in (s-.12, c, s+L+.12)))-z
-            for k in range(2 if t < .8 else 3):
-                n = 2 if t < .8 else 3
+            for k in range(2 if t < .8 or not near[0] else 3):
+                n = 2 if t < .8 or not near[0] else 3
                 q = r+(k+.5)*t/n+(batter*(h-z)*.6)*k/n
                 if ruin and g.random() < .14:
                     continue
                 C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), z-.22-g.uniform(0, .10)), (t/n*g.uniform(1., 1.25), L*g.uniform(.98, 1.08)*q/R, (g.uniform(.24, .40) if ruin else g.uniform(.30, .46))+up), c/R+(g.normal(0, .22) if ruin else 0), lean=tuple(g.normal(0, .035, 2)) if ruin else (0, 0), top=g.uniform(.70, .9) if ruin else .9))
             s += L
-        stones(m, C, STONE, tone(g, len(C), .62 if ruin else .70, .98)*(1-moss*.25*np.array([.5, .3, .9])), .095 if ruin else .05, .035 if ruin else .02, g, skip=(0,))
+        C, K = np.array(C), tone(g, len(C), .62 if ruin else .70, .98)*(1-moss*.25*np.array([.5, .3, .9]))
+        if not near[0]:                                      # of a wall that is one of many: every third stone keeps its arris, the rest slope a little more
+            q = np.arange(len(C)) % 3 > 0
+            D_ = C[q]
+            mid = D_[:, 4:].mean(1, keepdims=True)
+            D_[:, 4:] = mid+(D_[:, 4:]-mid)*.86
+            chips(m, D_, K[q], g=g)
+            C, K = C[~q], K[~q]
+        stones(m, C, STONE, K, .095 if ruin else .05, .035 if ruin else .02, g, skip=(0,))
     if foot and side != "in":
         C, s = [], lo
         while s < hi-.2:
@@ -163,7 +173,11 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
                 continue
             q = r+t+batter*h*.6+.02
             C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), -.2), (.24, L*.96, g.uniform(.34, .58)), c/R, top=.88))
-        stones(m, C, STONE, tone(g, len(C), .62, .9)*(1-moss*.3*np.array([.5, .3, .9])), .05, .02, g, skip=(0,))
+        K = tone(g, len(C), .62, .9)*(1-moss*.3*np.array([.5, .3, .9]))
+        if near[0]:
+            stones(m, C, STONE, K, .05, .02, g, skip=(0,))
+        else:
+            chips(m, C, K, g=g)
     if solid:
         n = max(3, round((hi-lo)/R/(SNAP*D)))
         E = np.linspace(lo, hi, n+1)
@@ -193,7 +207,7 @@ def disc(m, r, z=0., mat=PAVE, hole=0., a0=0., a1=360., seed=0, cell=1.1, thick=
     return m
 
 
-def cobbled(c, wide, ragged, g, size=(.34, .27)):
+def cobbled(c, wide, ragged, g, size=(.43, .34)):
     """Where the cobbles of a way lie: rows across it, each row with its own stones, the edge frayed and some long gone. Gives middles [n, 2] and (length, width, turn) [n, 3]."""
     X, T = [], []
     s = 0.
@@ -215,8 +229,8 @@ def cobbled(c, wide, ragged, g, size=(.34, .27)):
 
 
 def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
-    """Cobbles bedded in the ground: each a low worn cushion of eight sides, no two alike, mossed down its flanks. 24 triangles each."""
-    n, k = len(X), 8
+    """Cobbles bedded in the ground: each a low worn cushion of six sides, no two alike, mossed down its flanks. 18 triangles each."""
+    n, k = len(X), 6
     A = np.linspace(0, math.tau, k+1)[:-1]+g.uniform(0, 1, (n, 1))
     R = g.uniform(.93, 1.05, (n, k))
     sq = lambda v: np.sign(v)*np.abs(v)**.42                        # a worn block, never an egg
@@ -287,7 +301,7 @@ def _crown(r, z, rise, full=.965):
     return p
 
 
-def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=True, course=.56, thick=.13, inside=False, patch=(), beam=False):
+def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=True, course=.56, thick=.13, inside=False, patch=(), beam=False, fine=True):
     """A domed thatch whose eave is a circle of radius r at height z. gone: (from, to, t0, t1) parts that have fallen, degrees and shares from eave to crown;
     the bent poles stay. beam: a ring beam at the eave and cord at the laths, for a dome seen from inside (or the beam's radius). patch: (from, to, t0, t1) mended in the Chime-Keepers' new reed."""
     m, S = Mesh(), _crown(r, z, rise)
@@ -301,6 +315,10 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
             for q in np.array_split(np.arange(4), 4):        # a quarter at a time, so the bundles follow the round
                 u0, u1 = q[0]/4, (q[0]+1)/4
                 cover.soffit(m, lambda u, t, u0=u0: f(u0+(u-.0)*.25, t), lambda u, t, u0=u0: nn(u0+u*.25, t), UNDER, np.linspace(0, 1, n_+1), col=(.92, .88, .80) if st is NEW else (.62, .60, .56), seed=seed+k*4+int(q[0]), loose=1.6, sheaf=.27, hang=.055, belly=.062, lip=.075)
+            return
+        if not fine:                                         # a roof that nobody comes near
+            from lite import reed
+            reed.coat(m, f, st, course=.72*course, thick=thick, seed=seed+k, under=under, out=lambda u, t: way(a0+(a1-a0)*u, t0+(t1-t0)*t), fine=False)
             return
         cover.thatch(m, f, st, course=course, sheaf=.62, thick=thick, seed=seed+k, out=lambda u, t: way(a0+(a1-a0)*u, t0+(t1-t0)*t), under=under)
     L_ = np.array([S(0., t) for t in np.linspace(0, .97, 40)])
@@ -439,7 +457,10 @@ def shaft(r0, r1, h, seed=0, lean=(0., 0.), broken_=0., cap=True, seg=16, moss=.
         c = (.80+.20*np.clip(z/2., 0, 1))*(1+.08*wave(P, 1.8, seed+2))
         k = np.clip(wave(P, 1.5, seed+3)*.8+moss-.25, 0, 1)[:, None]
         return np.stack([c]*3, 1)*(1-k*np.array([.40, .28, .60]))
-    skin(m, mat, region, f, xs=np.linspace(0, W, seg+1), zs=np.linspace(-.3, h, n+1), tint=shade, proud=.9 if mat == FIELD else 0, seed=seed, grain=max(1, round(W/4.))*4./W, near="far")
+    up = 2.0 if h > 7. else 1e3                              # what stands over a walker's head is the painted sheet, with a stone standing out here and there against the sky
+    for part, near in ((region & box(-1, -1, W+1, up), "afar"), (region & box(-1, up, W+1, h+9), False)):
+        if not part.is_empty:
+            skin(m, mat, part, f, xs=np.linspace(0, W, seg+1), zs=np.unique(np.clip(np.linspace(-.3, h, n+1), part.bounds[1], part.bounds[3])), tint=shade, proud=.9 if mat == FIELD else 0, seed=seed, grain=max(1, round(W/4.))*4./W, near=near)
     for b in bands:
         k = max(8, round(math.tau*(r0+(r1-r0)*b/h)/.45))
         C = []
@@ -494,7 +515,7 @@ def tower(h, r=.95, arms=5, reach=1.7, state="whole", seed=0, chimes=True):
         if chimes and g.random() < .86:
             for t, n in ((1., 5), (.62, 3)):
                 e = np.array([np.interp(t, (0, .3, .62, .86, 1.), [p[k] for p in P]) for k in range(3)])
-                m.add(metal.cluster(n, g.uniform(.9, 1.7), .17 if n > 3 else .1, int(g.integers(99))), e-[0, 0, .04], a)
+                m.add(metal.cluster(n, g.uniform(.9, 1.7), .17 if n > 3 else .1, int(g.integers(99)), high=True), e-[0, 0, .04], a)
     return m
 
 
@@ -648,10 +669,10 @@ def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
 
 
 # ---------------------------------------------------------------- ground works
-def terrace(r, h, a0, a1, t=.7, seed=0, coping=True, out=True, moss=.45, wet=None, lip=0., walk=1.5, foot=True):
+def terrace(r, h, a0, a1, t=.7, seed=0, coping=True, out=True, moss=.45, wet=None, lip=0., walk=1.5, foot=True, near=None):
     """A curved bank wall, h high, on an arc of radius r. out: it looks away from the middle (a hill), or toward it (a basin). It has earth behind it, so one face. walk: how wide a paved strip lies behind the coping."""
     m, g = Mesh(), np.random.default_rng(seed+3)
-    side = drum(r-t if out else r, h, t, side="out" if out else "in", batter=.09, a0=a0, a1=a1, seed=seed, moss=moss, wet=wet, foot=out, cap=False)
+    side = drum(r-t if out else r, h, t, side="out" if out else "in", batter=.09, a0=a0, a1=a1, seed=seed, moss=moss, wet=wet, foot=out, cap=False, near=near)
     m.add(side)
     if out and foot:
         import ko_dress
@@ -719,7 +740,7 @@ def wall(L, h, t=WALL, holes=(), top=None, seed=0, bow=0., moss=.35, cap=True, s
         return c*(1-np.clip((wet-z)/.25, 0, 1)[:, None]*np.array([.5, .42, .48])) if wet is not None else c
     hot = lambda P, s, z: shade(P, s, z)*(1-lime)+lime*np.array([1., .98, .93])*(.90+.08*wave(P, 1.7, seed+8))[:, None] if lime else shade(P, s, z)
     if side != "in":
-        skin(m, FIELD, region, fo, .85, tint=shade, proud=.9, seed=seed, near="far")
+        skin(m, FIELD, region, fo, .85, tint=shade, proud=.9, seed=seed, near="afar")
     if side != "out":
         skin(m, FIELD, region, fi, .85, flip=True, tint=hot, uv0=(1.3, .7), proud=0 if lime else .8, seed=seed+1)
     for x0, x1, z0, z1, n, sd in glass:                      # beads in the outer face, off its edges, its openings and what is carved on it (off: x, z, radius)
