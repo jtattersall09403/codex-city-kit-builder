@@ -87,7 +87,7 @@ def painters():
     P["RooCushion"] = root.cushion
     P["RooOsier"] = root.osiers
     P["SpoEarth"] = lambda: soil.trodden((98, 92, 80), (56, 52, 46), (134, 128, 114))[:4]
-    P["RooWet"] = lambda: root.sinew(2048, 1.6, 23, ((48, 36, 25), (112, 84, 56), (168, 134, 92)), .16, 1., .55, 5)
+    P["RooWet"] = lambda: root.sinew(2048, 1.6, 23, ((60, 46, 33), (106, 82, 57), (150, 121, 86)), .10, 1., .30, 5)
     P["RooFur"] = pelt.pelt
     P["RooWeave"] = weave.weave
     P["RooStone"] = lambda: stone.rock()

@@ -1994,7 +1994,7 @@
 "RooWet"
 ],
 "middle": [
--573.0,
+-573.1,
 2242.0,
 -68.8
 ],
@@ -2009,9 +2009,9 @@
 "middle": [
 -427.8,
 2440.3,
--68.2
+-68.4
 ],
-"radius": 300.2,
+"radius": 300.1,
 "big": true
 },
 "ARGRcnKnotButtress": {
@@ -2027,13 +2027,65 @@
 "radius": 320.1,
 "big": true
 },
+"ARGRcnKnotCarpet": {
+"triangles": 13830,
+"sheets": [
+"RooCushion"
+],
+"middle": [
+-435.3,
+2254.4,
+-263.2
+],
+"radius": 635.0,
+"big": true
+},
+"ARGRcnKnotCoat0": {
+"triangles": 9945,
+"sheets": [
+"RooCushion"
+],
+"middle": [
+-231.2,
+1807.8,
+-116.9
+],
+"radius": 320.5,
+"big": true
+},
+"ARGRcnKnotCoat1": {
+"triangles": 10401,
+"sheets": [
+"RooCushion"
+],
+"middle": [
+-263.2,
+1838.6,
+-122.9
+],
+"radius": 337.8,
+"big": true
+},
+"ARGRcnKnotCoat2": {
+"triangles": 8615,
+"sheets": [
+"RooCushion"
+],
+"middle": [
+-214.1,
+1808.5,
+-127.6
+],
+"radius": 257.4,
+"big": true
+},
 "ARGRcnKnotCords0": {
 "triangles": 32456,
 "sheets": [
 "RooWet"
 ],
 "middle": [
--202.5,
+-202.6,
 1780.1,
 -118.2
 ],
@@ -2080,7 +2132,7 @@
 "big": true
 },
 "ARGRcnKnotFit": {
-"triangles": 32132,
+"triangles": 30668,
 "sheets": [
 "RooFibre",
 "RooLeaf",
@@ -2107,7 +2159,7 @@
 2288.0,
 -252.9
 ],
-"radius": 476.4,
+"radius": 476.3,
 "big": true
 },
 "ARGRcnKnotHair": {
@@ -2152,29 +2204,29 @@
 "big": true
 },
 "ARGRcnKnotMossButtress": {
-"triangles": 13930,
+"triangles": 4670,
 "sheets": [
 "RooCushion"
 ],
 "middle": [
--241.4,
-1783.2,
--114.9
+-225.3,
+1787.6,
+-237.0
 ],
-"radius": 294.8,
+"radius": 309.7,
 "big": true
 },
 "ARGRcnKnotMossFeet": {
-"triangles": 15260,
+"triangles": 7000,
 "sheets": [
 "RooCushion"
 ],
 "middle": [
--398.6,
-2097.4,
--74.8
+-452.8,
+2289.5,
+-64.7
 ],
-"radius": 597.9,
+"radius": 433.5,
 "big": true
 },
 "ARGRcnKnotMossPads": {
@@ -2206,16 +2258,16 @@
 "big": true
 },
 "ARGRcnKnotSapCurtain": {
-"triangles": 6135,
+"triangles": 7203,
 "sheets": [
 "RooSap"
 ],
 "middle": [
--246.2,
-1795.5,
--98.5
+-246.1,
+1843.4,
+-91.5
 ],
-"radius": 140.1,
+"radius": 111.1,
 "big": true
 },
 "ARGRcnKnotThroat": {
@@ -2232,16 +2284,16 @@
 "big": true
 },
 "ARGRcnKnotVines": {
-"triangles": 29808,
+"triangles": 32774,
 "sheets": [
-"RooWet"
+"RooStrand"
 ],
 "middle": [
--255.4,
-1822.1,
--125.1
+-236.9,
+1821.6,
+-118.3
 ],
-"radius": 329.6,
+"radius": 330.6,
 "big": true
 },
 "ARGRcnLamp": {

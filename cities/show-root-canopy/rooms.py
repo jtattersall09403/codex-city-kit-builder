@@ -428,7 +428,7 @@ def root_road():
     k0 = e2+db*3.4+np.array([.4, 2.2, 0])*0+np.array([0, 0, -1.7])
     kn = np.array([-6.2, 32.2, -3.6])
     ka = [-1.15, 2.6, (.75, 1.7)]
-    H = road.chamber(6.6, 5.3, ka, 3, rk.LIVE*np.array([.84, .72, .58]), out=7.6, roots=16, hair=3, mouths=12, throat=(-1.15,), bare=[(1.5, 2.3)], clear=[(4.7*math.cos(t_), 4.7*math.sin(t_), .6) for t_ in (-1.95, -2.22, -2.58, 1.56, 1.75, 1.35)])
+    H = road.chamber(6.6, 5.3, ka, 3, rk.LIVE*np.array([.84, .72, .58]),  out=7.6, roots=16, hair=3, mouths=12, throat=(-1.15,), bare=[(1.5, 2.3)], clear=[(4.7*math.cos(t_), 4.7*math.sin(t_), .6) for t_ in (-1.95, -2.22, -2.58, 1.56, 1.75, 1.35)])
     hk = kn+H.ends[0][0]
     LN_ = [e2, e2+db*2.2+(0, 0, -.5), (e2+hk)/2+(-.4, .3, .15), hk-np.array([math.cos(-1.15), math.sin(-1.15), 0])*-2.0+(0, 0, .35), hk]
     QL = road.Way(LN_).L          # where the hall's own mouth begins the road draws back behind it
@@ -469,7 +469,8 @@ def root_road():
         O_ = np.array([th_.at0+TD*(float((v-th_.at0) @ TD)-1.1)+(0, 0, 1.35+fl_(x0)-th_.at0[2])-v for v in rk.spline(L_, 400)])          # seen from the way, by one who comes along it
         n_ = max(8, round(np.linalg.norm(np.diff(L_, axis=0), axis=1).sum()/.065))
         Q_c, *_ = cords.cord(CD[i % 4], L_, R_, 300+i, rk.unit(O_[np.linspace(0, 399, n_).astype(int)]), 1.75, 30, .065, low=fl_(x0), moss=1., ridges=6+i % 3)
-        cords.vines(VN, Q_c, 8, 40+i)
+        cords.vines(VN, Q_c, 5, 40+i)
+        cords.coat(r.deco.setdefault(f'KnotCoat{i % 3}', mesh.Mesh()), Q_c, 70+i, -.35, .045, low=fl_(x0), foot=.35)
         FEET.append(L_)
         for sd in (0, 1):          # each foot gives off roots of its own
             Y_ = rk.spline(L_ if sd == 0 else L_[::-1], 60)
@@ -487,14 +488,18 @@ def root_road():
         v_ = Y_[j_]
         cords.hair(HB, v_-(0, 0, .10), g_c.uniform(.35, 1.1)*(1. if abs(j_-100) > 22 else .55), 900+i, th_.inward(np.array(float((v_-th_.at0) @ TD)), np.array(math.pi*.5))*(.6, .6, 0), g_c.uniform(.004, .012), depth=3 if i % 2 else 2)
     BM = r.deco['KnotMossButtress'] = mesh.Mesh()
-    for k, m_ in enumerate(CD):
-        hang.cushions(m_, 120, (.06, .22), (cords.WET,), up=-.30, low=float(hk[2]), foot=.45, seed=5+k, into=BM, drift_=.52, high=.13, col=(1.05, 1.0, .85))
+    POOLS = ((2.3, -3.6, .42), (1.4, -4.6, .30), (4.9, -.9, .36), (-.6, -3.9, .34), (-3.9, -1.6, .38), (.2, 4.9, .34), (3.3, 3.6, .30))
+    gx, gy = np.meshgrid(np.linspace(1.6, 7.0, 64), np.linspace(-2.0, 2.0, 48), indexing="ij")          # the carpet of the floor, worn through down the middle where one walks
+    fz = np.vectorize(lambda x_: fl_(min(5.7, x_)))(gx)
+    FQ = np.stack([th_.at0[0]+TD[0]*gx+th_.s_[0]*gy, th_.at0[1]+TD[1]*gx+th_.s_[1]*gy, fz-.004], -1)
+    LIE = ((3.6, -2.2, 2.0), (-2.6, 3.7, 1.2))+tuple((x_, y_, w_*1.6) for x_, y_, w_ in POOLS)          # where the sap lies
+    def kept(X_, Y_, soft=.25):          # 0 on dry floor, 1 in a pool
+        return np.max([np.clip(1-(np.hypot(X_-a_, Y_-b_)-c_)/soft, 0, 1) for a_, b_, c_ in LIE], 0)
+    cords.coat(BM, FQ-np.array([0, 0, 1.])*(.05*np.exp(-(gy/.55)**2)+.2*kept(FQ[..., 0]-kn[0], FQ[..., 1]-kn[1]))[..., None], 33, -.15, .055, N=np.array([0, 0, 1.]))
     MP = r.deco['KnotMossPads'] = mesh.Mesh()
     SC = r.deco["KnotSapCurtain"] = mesh.Mesh()          # one wound across the last arch, and what has poured from it
     ar_ = rk.spline(FEET[-2], 200)
     sap.curtain(SC, [ar_[q_]+TD*-.20-(0, 0, .10) for q_ in range(66, 136, 6)], -TD, .95, 7, 5, .060)
-    ar_ = rk.spline(FEET[4], 200)
-    sap.curtain(SC, [ar_[q_]+TD*-.22-(0, 0, .06) for q_ in range(128, 152, 4)], -TD-th_.s_*-.4, .62, 4, 9, .050)
     Q.append(("RoadDown", q.M, (0, 0, 0)))
     M = H.M
     COL = [(1.46, -1.43, .44, 1), (-1.63, -.50, .40, 2), (.37, 2.35, .38, 3)]          # the three that braid, each wound of its own roots
@@ -520,9 +525,15 @@ def root_road():
         z_ = np.array([hall_floor(*q_) for q_ in xy])+w_*(.25+.45*np.sin(t_*8+i))
         z_[[0, -1]] -= w_*1.6
         cords.cord(CR, np.column_stack([xy, z_])+kn, [w_*.6, w_, w_*.9, w_*.6, w_*.3], 800+i, None, 1., 10, .09, low=float(kn[2]), moss=1.)
+    hx, hy = np.meshgrid(np.linspace(-6.4, 6.4, 84), np.linspace(-6.4, 6.4, 84), indexing="ij")
+    hr_ = np.hypot(hx, hy)
+    ft_ = np.min([np.hypot(hx-q_[0], hy-q_[1]) for q_ in COL], 0)
+    hz = .018*np.sin(hx*2.7)*np.sin(hy*2.2)+.004-.2*kept(hx, hy)-.3*(hr_ > 6.3)-.055*np.clip(1-np.maximum(np.exp(-((ft_-.9)/.9)**2), np.exp(-((6.2-hr_)/1.1)**2))*1.25, 0, 1)
+    CH = r.deco['KnotCarpet'] = mesh.Mesh()          # and the hall's own: thick at the feet of the braid and along the wall
+    cords.coat(CH, np.stack([hx, hy, hz], -1)+kn, 37, .15, .065, N=np.array([0, 0, 1.]), fringe=.3)
     r.sol += solids_of(BR)
     MB = r.deco['KnotMossFeet'] = mesh.Mesh()
-    for i in range(120):          # a carpet of it along both walls where the road opens, and out between the roots
+    for i in range(0):          # a carpet of it along both walls where the road opens, and out between the roots
         x_ = g_f.uniform(2.6, 6.6)
         sd = 1 if i % 2 else -1
         v_ = th_.at0+TD*x_+th_.s_*sd*(g_f.uniform(.75, 1.55))
@@ -539,7 +550,6 @@ def root_road():
     Q.append(("Knot", M, kn))
     r.deco["KnotSap"] = mesh.Mesh().add(SM, tuple(kn), 0.)
     F = r.deco["KnotFit"] = mesh.Mesh()
-    POOLS = ((2.3, -3.6, .42), (1.4, -4.6, .30), (4.9, -.9, .36), (-.6, -3.9, .34), (-3.9, -1.6, .38), (.2, 4.9, .34), (3.3, 3.6, .30))
     gb = rk.rng(61)
     G_ = mesh.Mesh()          # moss where the sap's warmth keeps the wood wet, on the roots of the braid and over the floor
     hang.undergrowth(G_, lambda x, y: .07, [(2.6*math.cos(t), 2.6*math.sin(t), 1.3, 34) for t in np.arange(7)*.9]+[(5.2*math.cos(t), 5.2*math.sin(t), .8, 10) for t in np.arange(9)*.7], 12, (.44, .47, .26), .55, keep=lambda x, y: all(math.hypot(x-a_, y-b_) > c_*1.5+.45 for a_, b_, c_ in POOLS) and math.hypot(x-3.6, y+2.2) > 2.3 and math.hypot(x+2.6, y-3.7) > 1.3)
@@ -592,7 +602,7 @@ def root_road():
         decks.pole(bm, A_-e_*.25+(0, 0, 2.14)-q_*.05, C_+e_*.25+(0, 0, 2.10)-q_*.05, .040, .7, 7)
         decks.pole(bm, A_+(0, 0, .26)-q_*.04, B_+(0, 0, .24)-q_*.04, .024, .7, 6)
         hurdle(bm, A_+e_*.06, B_-e_*.06, .05, 1.92, 5+i)
-        drape.curtain(bm, B_+e_*.05+(0, 0, 2.06)-q_*.05, C_-e_*.05+(0, 0, 2.06)-q_*.05, 1.96, rk.WEAVE, (.62, .40, .26), 6., .06, .50, 3+i, "sacking", rk.FIBRE, gather=.62)
+        drape.curtain(bm, B_+e_*.05+(0, 0, 2.06)-q_*.05, C_-e_*.05+(0, 0, 2.06)-q_*.05, 1.96, rk.WEAVE, (.86, .66, .46), 4.5, .07, .12, 3+i, "linen", rk.FIBRE, gather=.62)
         for k_ in range(26):          # the bed: rushes and moss heaped on poles
             u_, v_ = gb.uniform(-.55, .55), gb.uniform(-.28, .28)
             rk.card(bm, c_+e_*(.60+u_)+q_*(.95+v_)+(0, 0, .22+.10*(1-abs(u_)*1.4)), e_*.42, q_*.34+(0, 0, .03), "mat", np.array((.70, .76, .40))*gb.uniform(.6, 1.05), bend=.12, out=(0, 0, 1.))

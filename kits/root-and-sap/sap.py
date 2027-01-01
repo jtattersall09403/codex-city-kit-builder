@@ -19,7 +19,7 @@ def blob(x, y, r, seed=1, long=1., turn=0.):
     """The outline of a pool: round, drawn out `long` times along `turn`, with bays in it."""
     p = rk.rng(seed).uniform(0, 6.28, 3)
     a = np.linspace(0, 2*math.pi, 73)[:-1]
-    k = r*(1+.16*np.sin(2*a+p[0])+.10*np.sin(3*a+p[1])+.06*np.sin(5*a+p[2])+.055*np.sin(8*a+p[0]*2)+.035*np.sin(13*a+p[1]*3))
+    k = r*(1+.16*np.sin(2*a+p[0])+.10*np.sin(3*a+p[1])+.06*np.sin(5*a+p[2])+.030*np.sin(8*a+p[0]*2))
     X, Y = k*np.cos(a)*long, k*np.sin(a)
     return np.column_stack([x+X*math.cos(turn)-Y*math.sin(turn), y+X*math.sin(turn)+Y*math.cos(turn)])
 
@@ -42,14 +42,16 @@ def pool(M, ring, z=0., seed=1, lip=True):
         N = unit(np.stack([np.concatenate([d*k, np.full((n, 1), 1.)], 1) for k in (.2, .4, .0, -.7, -.9)]))
         sheet(M, rk.MUD, X, X[..., :2]/2.4, N, np.array([.85, .80, .72, .50, .34])[:, None, None]*np.array([1., .86, .66])*np.ones((1, n, 1)))
     q = np.array([1.05, 1.03, .96, .86, .55, .25, .0])          # thick sap swells over its own edge, lobe by lobe
-    lob = 1+.045*np.sin(11*a+ph[1])+.03*np.sin(19*a+ph[2])
+    lob = 1+.022*np.sin(9*a+ph[1])
     X = np.stack([np.concatenate([c+(P-c)*(k*lob if k > .8 else np.full(n, k))[:, None], np.full((n, 1), z+v)], 1) for k, v in zip(q, (.0, .014, .026, .028, .024, .022, .022))])
     X[4:, :, 2] += .006*np.sin(X[4:, :, 0]*4+seed)*np.sin(X[4:, :, 1]*3.1)
     N = np.broadcast_to((0, 0, 1.), X.shape).copy()
     N[0, :, :2] = 1.6*unit(P-c)
     N[1, :, :2] = .9*unit(P-c)
     N[2, :, :2] = .35*unit(P-c)
-    c_ = np.repeat(np.repeat(np.array([1.25, 1.1, .85, .60, .42, .34, .30])[:, None], n, 1)[..., None], 3, -1)
+    N[3:, :, 0] = .16*np.sin(X[3:, :, 0]*7+X[3:, :, 1]*3+seed)+.08*np.sin(X[3:, :, 1]*17+seed)          # it is never quite flat, so the light breaks on it
+    N[3:, :, 1] = .16*np.sin(X[3:, :, 1]*8-X[3:, :, 0]*4+seed*2)+.08*np.sin(X[3:, :, 0]*15)
+    c_ = np.repeat(np.repeat(np.array([.55, .85, 1.2, 1., .74, .56, .48])[:, None], n, 1)[..., None], 3, -1)*(1+.3*np.sin(X[..., :1]*5+X[..., 1:2]*3+seed)*np.sin(X[..., 1:2]*6))
     sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
 
 
@@ -138,14 +140,15 @@ def curtain(M, line, out, long=.8, strings=6, seed=1, thick=.05):
     """Sap that wells out of a long wound and has poured over its lip: one sheet that gathers into strings as it falls, each with its bead, the gaps between them rounded.
     line: the wound, points from end to end; out: the way off the wall it came down."""
     g = rk.rng(seed*11+2)
-    L = spline(np.asarray(line, float), 61)
+    n_ = 24*strings+1
+    L = spline(np.asarray(line, float), n_)
     o = unit(np.asarray(out, float))
-    u = np.linspace(0, 1, 61)
+    u = np.linspace(0, 1, n_)
     c = (np.arange(strings)+g.uniform(.2, .8, strings))/strings
     l = long*g.uniform(.35, 1., strings)*np.sin(np.clip(c, .08, .92)*math.pi)**.4
     w = g.uniform(.10, .20, strings)*.36
     near = np.argmin(abs(u[:, None]-c), 1)
-    d = np.stack([l_*np.exp(-(abs(u-c_)/w_)**1.1) for c_, l_, w_ in zip(c, l, w)]).max(0)+.06*long
+    d = (np.stack([l_*(.45*np.exp(-(abs(u-c_)/w_)**1.5)+.55*np.exp(-(abs(u-c_)/(w_*.3))**2)) for c_, l_, w_ in zip(c, l, w*.62)])**3).sum(0)**(1/3)+.07*long*(1+.4*np.sin(u*41+seed)+.3*np.sin(u*23))
     t = np.array([0, .04, .12, .25, .42, .60, .78, .90, .97, 1.])
     X, N, C = [], [], []
     for k_ in t:
@@ -157,7 +160,7 @@ def curtain(M, line, out, long=.8, strings=6, seed=1, thick=.05):
     X[0] -= o*thick
     N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+o*1e-6)
     N = np.where((N @ o)[..., None] < 0, -N, N)
-    k = np.interp(t, [0, .2, .6, 1.], [.30, .55, .85, 1.3])[:, None, None]*np.array([1.15, 1., .8])*np.ones((1, 61, 1))
+    k = np.interp(t, [0, .2, .6, 1.], [.30, .55, .85, 1.3])[:, None, None]*np.array([1.15, 1., .8])*np.ones((1, n_, 1))*(.72+.5*np.clip(d/long, 0, 1))[None, :, None]
     for s_ in (1, -1):
         sheet(M, AMBER, X+N*s_*thick*.30*np.interp(t, [0, .5, 1], [1, .6, .1])[:, None, None], X[..., 2:]*np.array([0, .8])+np.stack([u*1.2]*10)[..., None]*np.array([1., 0]), N*s_, np.clip(k, 0, 1.3))
     for c_, l_ in zip(c, l):

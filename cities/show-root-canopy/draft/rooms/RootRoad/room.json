@@ -1259,7 +1259,73 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/c14ecfa930dff177",
+   "id": "show-root-canopy/66ae5132308c1c36",
+   "key": "ARGRcnKnotCoat0",
+   "mesh": "ARGRcnKnotCoat0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/e3463f3828078ab0",
+   "key": "ARGRcnKnotCoat1",
+   "mesh": "ARGRcnKnotCoat1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/33e250a1a07d277d",
+   "key": "ARGRcnKnotCoat2",
+   "mesh": "ARGRcnKnotCoat2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/bb45c0c897724416",
    "key": "ARGRcnKnotHairs",
    "mesh": "ARGRcnKnotHairs",
    "type": "STAT",
@@ -1281,7 +1347,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/af8ff3b82dec3a37",
+   "id": "show-root-canopy/baa3539eb22740ee",
    "key": "ARGRcnKnotMossButtress",
    "mesh": "ARGRcnKnotMossButtress",
    "type": "STAT",
@@ -1303,7 +1369,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/e8b8f88247a020cb",
+   "id": "show-root-canopy/727e6eb5e0ab8819",
    "key": "ARGRcnKnotMossPads",
    "mesh": "ARGRcnKnotMossPads",
    "type": "STAT",
@@ -1325,7 +1391,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/3d15e70a5f3d68db",
+   "id": "show-root-canopy/ef7e555bff16f41f",
    "key": "ARGRcnKnotSapCurtain",
    "mesh": "ARGRcnKnotSapCurtain",
    "type": "STAT",
@@ -1347,7 +1413,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/e8df3be0a63d0e4d",
+   "id": "show-root-canopy/5405eb17c1e344b1",
    "key": "ARGRcnKnotBraid1",
    "mesh": "ARGRcnKnotBraid1",
    "type": "STAT",
@@ -1369,7 +1435,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/a25d3c9d01ccd0e0",
+   "id": "show-root-canopy/1bb2d6912f9a2c57",
    "key": "ARGRcnKnotBraid2",
    "mesh": "ARGRcnKnotBraid2",
    "type": "STAT",
@@ -1391,7 +1457,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/7d75d35defb25fa1",
+   "id": "show-root-canopy/be43a52c5d075329",
    "key": "ARGRcnKnotBraid3",
    "mesh": "ARGRcnKnotBraid3",
    "type": "STAT",
@@ -1413,7 +1479,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/a0a359768e456d78",
+   "id": "show-root-canopy/e916179aacf75b0f",
    "key": "ARGRcnKnotFloorRoots",
    "mesh": "ARGRcnKnotFloorRoots",
    "type": "STAT",
@@ -1435,7 +1501,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/65965974a591b9bf",
+   "id": "show-root-canopy/9dc954db01da8a8d",
+   "key": "ARGRcnKnotCarpet",
+   "mesh": "ARGRcnKnotCarpet",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/463d764e1deefef8",
    "key": "ARGRcnKnotMossFeet",
    "mesh": "ARGRcnKnotMossFeet",
    "type": "STAT",
@@ -1457,7 +1545,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/47036b100c062620",
+   "id": "show-root-canopy/dc096789e0c34e2a",
    "key": "ARGRcnKnotSap",
    "mesh": "ARGRcnKnotSap",
    "type": "STAT",
@@ -1479,7 +1567,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/d4cb725a8eb8a9dd",
+   "id": "show-root-canopy/fef886f8417db4f0",
    "key": "ARGRcnKnotFit",
    "mesh": "ARGRcnKnotFit",
    "type": "STAT",
@@ -1501,7 +1589,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/9611c806dec9a97b",
+   "id": "show-root-canopy/1cc621775fed8b2c",
    "key": "ARGRcnKnotHair",
    "mesh": "ARGRcnKnotHair",
    "type": "STAT",
@@ -1523,7 +1611,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/21996b8ab1eefd8c",
+   "id": "show-root-canopy/cffc317914bfe9d3",
    "key": "ARGRcnKnotMoss",
    "mesh": "ARGRcnKnotMoss",
    "type": "STAT",
@@ -1545,7 +1633,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/0182e6d24e4027b8",
+   "id": "show-root-canopy/8a857fcc726e76c7",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",
@@ -1567,7 +1655,7 @@
    "what": "gourds in a net"
   },
   {
-   "id": "show-root-canopy/55edfbdff29a150a",
+   "id": "show-root-canopy/bba38015721b74fd",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1589,7 +1677,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/9b32bae837c05251",
+   "id": "show-root-canopy/0f55c80306df208e",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1611,7 +1699,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/a6f74e6c1b8df8a3",
+   "id": "show-root-canopy/3e0f814d109e2541",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
