@@ -723,3 +723,7 @@ Gave the open flowers a recessed eye, set new growth across the raised panels, s
 ### 01:07 UTC · archive reading
 
 Inspected all 24 comparisons. The stacks pass at 95 and 95.17. Preserve that room and all of its goods. Outside, the root panel rose to 92. Across the island the bigger problem is that the entrance reads separately from the dome. The exterior scored 89 and 91.78. Add mass and a continuous springing from the dome to the buried entrance, then look from both sides before keeping it.
+
+### 01:16 UTC · archive checkpoint
+
+Verified 10,044 exterior and 8,208 interior points, 1,069 models, 94 far versions and 62 texture maps. All seven door pairs pass. Handover now has only five visual rows, including the island. Keep the verified interior when the new exterior joins it.
