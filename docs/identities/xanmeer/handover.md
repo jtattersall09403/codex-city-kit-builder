@@ -1,10 +1,10 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall passed 97 and 97.25. Push the clean export, then QuarryCave in pit.py and furnishing.py.
+**In hand** — WaterHall export pushed. QuarryCave in pit.py is next. Close the floor and roof joints first, then deepen returns and stock shelves.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
-The inherited export at 7a31f992 matches all 1,263 file hashes. Restore with `python tools/export.py take show-xanmeer 7a31f992` in a fresh checkout before editing. Review WaterHall from drowned-temple views 5–8 and 14–16, QuarryCave from idol-pit views 5 and 11, and middle-street from stair-street view 5.
+The latest verified export is 62494f66. Restore with `python tools/export.py take show-xanmeer 62494f66` in a fresh checkout before editing. The branch continues past that export.
 
 The inherited build has now been read. It builds, every model is within its cost, the layout check has 0 findings and every room walks with 0 faults.
 
