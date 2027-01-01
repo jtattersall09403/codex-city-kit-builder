@@ -7,13 +7,13 @@
   "RoofHouse-right.jpg"
  ],
  "renders_sha": [
-  "b138ba12287eb0a89aaafafa5a892b601078fc3f310f04a779027e52e00e3afc",
-  "bbadecdd8a291c67125c800861d9afa387263764ba3a6b967dd935a08c4d9cd3",
-  "8e1b249268d6f64de1cca3fa0bd0cb83944368df6e948b01516ca2a3ee7b31ca"
+  "adedf72e7421889ee9d0a376b74da0bb37d39870525a19bdcc3b1802d15e7796",
+  "d471255824ca0f2d875df7545385d8681e7018cff15d7416594a683feb5b34fd",
+  "8967319b9c1a725466fcbbb7d75cd66c3c10e9a3b2d3ec23325ad3ffa674576b"
  ],
  "whole": {
-  "says": "Study richer in relief and wear: layered ragged thatch, chunky weave, iron stove; ours matches the floor mat and stool but has flat straw cards, a fine flat weave and plain cloth.",
-  "score": 88
+  "says": "close to the study; short in stove material, roof lashings and strand detail in thatch, egg basket lining, and flat wall weave",
+  "score": 92
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.4
    ],
    "render": 1,
-   "there": "roof corner thatch, lashed rafters, corner post, woven wall with band",
-   "says": "Study richer: thatch in thick hanging courses with loose cords and a chunky weave; our straw is a flat sheet and the wall weave fine and shallow.",
-   "score": 90
+   "there": "thatch with hanging fringe, hip rafters and purlins with rope lashings, post with rope wrap, woven banded wall",
+   "says": "near equal: depth and lashings are rich; thatch is speckled tufts without the study's coursed bundles",
+   "score": 93
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.4
    ],
    "render": 1,
-   "there": "thatch between lashed poles, wall plate, woven wall, hung lantern (not counted)",
-   "says": "Study richer: thatch has layered depth and stray straws and the wall a stained patch and window head; ours is flat straw texture on plain weave.",
-   "score": 86
+   "there": "thatch between poles with lashings, wall strip (lamp not counted)",
+   "says": "study richer: long laid straws and wound twine; ours is short dark ragged tufts and stiff clip-like ties",
+   "score": 91
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4.2
    ],
    "render": 1,
-   "there": "hip roof with rafters, purlins, lashings, chart and shelf below",
-   "says": "Study richer in hung cords and bundled thatch; our straw panels are flat and alike and the chart below is a few drawn lines.",
-   "score": 87
+   "there": "hip of roof, rafters, purlins, ties, shelf, chart, window",
+   "says": "study richer: rope wound round each joint and cords between; ours has flat tan U-shaped tabs for lashings and blurred tuft thatch",
+   "score": 90
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "thatch, lashed rafters, wall plate, woven wall",
-   "says": "Study richer: thatch hangs ragged with deep shadow; ours is a flat crossed-straw picture with a straight panel seam, and the wall weave is flat.",
-   "score": 85
+   "there": "ragged thatch, lashed rafter, wall plate, woven wall, hung greenery",
+   "says": "study richer: distinct reed strands and corded lashings; ours thatch is a dark fuzzy mass; wall weave finer but flatter",
+   "score": 91
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     8
    ],
    "render": 2,
-   "there": "wall corner with banded weave, post, shell string, egg basket edge",
-   "says": "Study richer in raised wicker relief and a dark heavy post; our weave is a fine flat mesh and the shells are faceted white polyhedra.",
-   "score": 87
+   "there": "woven banded wall corner, post, window side, basket",
+   "says": "study richer: weave has raised strands; ours reads as flat printed stripes with shadow banding (chest not counted)",
+   "score": 91
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.5
    ],
    "render": 2,
-   "there": "window with blind, jug on sill, shelf, bed with striped blanket and pillows",
-   "says": "Study richer: blanket with soft folds and broad stripes, three leafy pots; our blanket is a stiff sheet over a flat orange slab and the sill holds one jug.",
-   "score": 86
+   "there": "window with blind and three potted plants, bed with striped blanket, patterned headboard",
+   "says": "near: blanket has blotchy flat cloth and a dark strap-like stick lies across it; plants are thin sprigs; blind thinner",
+   "score": 92
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7.8
    ],
    "render": 3,
-   "there": "shelf jars, chart, peg rail with coils, bed, laid table",
-   "says": "Study richer: aged detailed chart, long rope coils with sinkers, tools on the table; our chart is sparse line art, the coils small flat rings.",
-   "score": 88
+   "there": "bed, pot shelf, chart, peg rail with rope coils, laid table",
+   "says": "near equal: rope coils and sinkers are thinner and simpler, table has fewer small tools",
+   "score": 93
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7
    ],
    "render": 3,
-   "there": "window with blind, plant and model boat, table, stove top with kettle and pipe",
-   "says": "Study richer in table tools and rusted banded pipe; our table has few things and the boat is a simple dark hull.",
-   "score": 89
+   "there": "window with blind, model boat, table with mugs and plate, brick stove and riveted pipe",
+   "says": "study richer: ours bricks are glossy orange blocks and pipe looks hammered copper plastic; table has one tool against several",
+   "score": 90
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 2,
-   "there": "chair, egg basket on floor, bowl, window ledge",
-   "says": "Study richer: basket heaped with fibrous moss and clear strung shells; our moss is a flat smooth disc and the shells a pale sausage row.",
-   "score": 87
+   "there": "coiled basket with lining and fringe, bowl, window sill, chest back",
+   "says": "study richer: moss bedding with depth and strung shells; ours has a flat dark lining with printed twigs and a rope fringe for shells (egg not counted)",
+   "score": 83
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     9.5
    ],
    "render": 1,
-   "there": "bed foot, hanging blanket, bowl, patterned mat, boards",
-   "says": "Study richer in the blanket's hanging folds; our under-sheet is a flat untextured orange band. Mat and boards are equal.",
-   "score": 91
+   "there": "bed leg, hanging blanket, bowl, patterned mat, boards",
+   "says": "near equal: blanket hem folds are stiff and a pink shape shows under it",
+   "score": 93
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 3,
-   "there": "patterned floor mat, three-legged stool, table foot, worn boards",
-   "says": "Equal: mat weave, stool and table foot are as well made and as rich as the study's.",
-   "score": 97
+   "there": "patterned mat, three-legged stool, table foot, boards",
+   "says": "equal: weave, stool and boards as rich",
+   "score": 96
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 3,
-   "there": "brick stove with open firebox, kettle, pipe, tongs, firewood, mat",
-   "says": "Study much richer: iron doors, hob plate, soot, shovel and kindling; our bricks are flat pale pink, the door a loose plate, tools thin sticks, logs small and alike.",
+   "there": "brick stove with door and grate, kettle, tools, firewood, kindling",
+   "says": "study much richer: mortar and worn brick, forged iron doors and hinges; ours glossy flat orange bricks, smeared black-brown door, thin tools, dark indistinct logs, kindling a loose lattice",
    "score": 82
   }
  ],
- "whole_sha": "d3b0c98d906ee763610e0093f91ca2d45bf21a0a22b85116ff58a1e0b080f954"
+ "whole_sha": "130fffd0d73f4f3029764f8c54ea870d9b0e07b5b8553da4f08de0a109ff58cc"
 }
