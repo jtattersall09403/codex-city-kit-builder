@@ -33,6 +33,11 @@ def theatre(x, y, h):
     bowl = np.where(y > 0, np.clip(4.45+(q-8.4)*.53, 4.45, 8.75), 4.45)
     inn = (y > 0) & (q < 17.) | (y <= 0) & (y > -10.4) & (np.abs(x) < 17.3)
     h = np.where(inn, np.minimum(bowl, h), h)
+    # The coarse land grid used to poke through the outer walk (8.8 m).
+    # Lower its full apron to just below the paving, within one step
+    # of the raised kerb. Retain the planted slope beyond it.
+    lip = 8.77+.35*ease(20.,23.,q)
+    h = np.where((y>=0)&(q<23.), np.minimum(h,lip), h)
     way = (np.abs(x-7.5) < 3.4) & (y <= -8.) & (y > -13.6)     # the singers' way behind the stage
     return np.where(way, 4.45, h)
 

@@ -146,10 +146,15 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
         if turn:
             _grid(m,P[13:],u[13:],run[13:],tint[13:],ORT,True)
         else:
-            # Streaks on the recess follow gravity down to the palm rest.
-            uv = np.stack([run+.045*np.sin(u*13),-u*1.52],-1)/3.2
+            # Unroll the actual eroded section down to the palm rest.
+            length = np.linalg.norm(np.diff(P[13:],axis=0),axis=2)
+            path = np.vstack((np.zeros_like(U),np.cumsum(length,axis=0)))
+            # Blend with the mean run to limit shear between scallops.
+            # A fine diagonal grain crosses both lips of the groove.
+            path = .5*path+.5*path.mean(axis=1,keepdims=True)
+            uv = np.stack([u[13:],path],-1) @ [[.94,.53],[-.53,.94]]
             weights = .03+np.exp(-((v[14:,1:]-1.57)/.105)**2)
-            _pitted(m,ORT,P[:12:-1],uv[:12:-1],tint[:12:-1],G,29,.016,True,weights[::-1])
+            _pitted(m,ORT,P[:12:-1],uv[::-1],tint[:12:-1],G,29,.016,True,weights[::-1])
     else:
         _grid(m,P,u,v,tint,ORT,True)
 
@@ -495,6 +500,14 @@ def wet_steps(run=1.5,width=2.4,step=.215,depth=4.6,n=6):
     return m
 
 
+def _tooth_shoulder(x):
+    return np.clip((np.abs(x)-.53)/1.47,0,1)
+
+
+def _tooth_limit(edge):
+    return .041+.49*edge
+
+
 def dropstone(width=4., bottom=-2., thick=1.):
     """Both faces carry eroded solution flutes over three old waterlines.
 
@@ -508,7 +521,7 @@ def dropstone(width=4., bottom=-2., thick=1.):
                 -.08,-.03,.07,.13,.19,.29,.41,.55,.71,.89,1.08,1.25,1.49,1.75,2.1,2.5,2.94,3.5,4.0]
     for sign in (-1,1):
         x,v = np.meshgrid(Q,run)
-        edge = np.clip((np.abs(x)-.53)/1.47,0,1)
+        edge = _tooth_shoulder(x)
         # Faces around the narrowest point recede at the bottom.
         z = v+np.clip((v-bottom-.14)*2,0,1)*(.043*np.sin(3*x+sign)+.019*np.sin(9*x-v))
         f = x+.08*np.sin(z*2.3+x)*edge
@@ -523,7 +536,7 @@ def dropstone(width=4., bottom=-2., thick=1.):
             rho = ((x-cx)/r)**2+((z-cz)/(r*1.22))**2
             relief += .061*np.exp(-((rho-1.)/.39)**2)-.31*np.sqrt(np.clip(1-rho,0,1))
             tone *= 1.-.83*np.clip(1-rho*.93,0,1)
-        y = t+np.clip(relief,-.39,.041+.49*edge)
+        y = t+np.clip(relief,-.39,_tooth_limit(edge))
         G = np.stack([x,y*sign,z],-1)
         _grid(m,G,x,v,tone,back=sign>0)
     G = np.array([np.stack([Q,Q*0+y,Q*0+z],1)
@@ -558,10 +571,14 @@ def flowstone(seed=0, height=2.96):
             width = g.uniform(.052,.14)
             q = np.linspace(0,math.tau,9)
             freq = g.uniform(2.,4.)
+            # Keep the hanging part ahead of even the highest flute.
+            # Only the flared root turns back into the stone tooth.
+            front = _tooth_limit(_tooth_shoulder(base))+.037
             P = np.array([np.stack([base+.042*np.sin(freq*b)+width*r*np.cos(q),
-                      -.074+.32*(abs(base)/2.)**3+width*r*np.sin(q),q*0+b],1)
+                      front+width*r*np.sin(q),q*0+b],1)
                          for r,b in zip((.06,.34,.48,.68,.83,.69,.85,.96,1.13,.97,1.2,1.18,1.46,1.94,2.35),z)])
             P[...,1] += .021*np.cos(3*q+.65*P[...,2])
+            P[-4:,:,1] -= np.array([.05,.2,.64,1.])[:,None]*(front+.46)
             tint = g.uniform(.73,1.08)*(.85+.19*np.cos(17*P[...,2]+q[None]*0))
             _grid(m,P,q[None]*.14,P[...,2],tint,WORN)
     return m

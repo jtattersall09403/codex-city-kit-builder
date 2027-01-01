@@ -1215,3 +1215,96 @@ def test_gemin_guide_bands_keep_the_stone_grain(kit,sign):
         projected=np.abs(np.linalg.det(3.2*(uv[:,1:]-uv[:,:1])))
         assert np.all(projected>=physical*.57)
         assert np.all(projected<=physical*1.001)
+
+
+def test_orma_grip_keeps_fine_grain_on_both_folds(kit):
+    import vaults_ay as v
+    p,uv,*_=v.face(5.12).merged()[v.ORT]
+    fold=(p[...,2].min(1)>1.07)&(p[...,2].max(1)<1.7)
+    # Largest distance traced on the stone per texture repeat.
+    jac=np.linalg.solve(np.diff(uv[fold],axis=1),np.diff(p[fold],axis=1))
+    assert np.percentile(np.linalg.svd(jac,compute_uv=False)[:,0],95)<2.
+
+
+@pytest.mark.parametrize("seed",[0,1])
+def test_orma_curtains_emerge_from_the_tooth(kit,seed):
+    import vaults_ay as v
+    strands=v.flowstone(seed).parts[v.WORN][2:]
+    assert len(strands)==16
+    for p,*_ in strands:
+        # At each height the forward edge must clear the shoulder until
+        # the root turns into the stone above the swimmer.
+        rows=p.reshape(-1,3)
+        for z in np.unique(rows[:,2]):
+            ring=rows[rows[:,2]==z]
+            x,y,_=ring[ring[:,1].argmax()]
+            if z<2.2:
+                assert y>v._tooth_limit(v._tooth_shoulder(x))
+            if z==rows[:,2].max():
+                assert y<0.
+
+
+def test_wall_lamp_has_a_vertical_socket(kit):
+    stock,w=kit
+    m=w.lamp_wall()
+    p=m.merged()[stock.TRIM][0].reshape(-1,3)
+    assert p[:,1].min()<0<p[:,1].max()<.08
+    assert np.ptp(p[:,2])>.34 and np.ptp(p[:,0])>.34
+    assert m.count<1000
+
+
+@pytest.mark.parametrize("seed", [0,1,2])
+def test_broken_bays_keep_their_joints_and_chip_the_inner_edge(kit,seed):
+    import bays
+    stock,_ = kit
+    for make,axis,budget in ((bays.wall,1,858),(bays.ceiling,2,458)):
+        part = make("broken",seed)
+        assert part.count <= budget
+        stone = part.merged()[stock.WHITE][0]
+        points = np.unique(stone.reshape(-1,3),axis=0)
+        lip = points[(points[:,axis]==0) & (abs(points[:,0])<1.49)]
+        assert len(lip)>=20
+        # The split crosses the beds instead of tracing square steps.
+        assert len(np.unique(lip[:,3-axis]))>=18
+        assert np.isclose(abs(points[:,0]).max(),1.5)
+        assert set(part.parts)=={stock.WHITE,stock.COVER,stock.TRIM if axis==1 else stock.SILT}
+
+
+@pytest.mark.parametrize("pose",[0,1,2])
+def test_carved_knees_have_continuous_stone(kit,pose):
+    import well_ay
+    stock,_ = kit
+    p = well_ay.memory(pose).merged()[stock.WHITE][0][:,:,[0,2]]
+    # Project along the niche normal. Every point through the middle of
+    # the knee must have carved bone in front of the dark back panel.
+    for side in (-1,1):
+        x = side*(.143-.025*pose)
+        a,b,c = p.transpose(1,0,2)
+        for z in np.linspace(.45,.53,25):
+            u,v,w = [np.linalg.det(np.stack((j-i,[x,z]-i),axis=1))
+                     for i,j in ((a,b),(b,c),(c,a))]
+            assert np.any((u>0)&(v>0)&(w>0) | (u<0)&(v<0)&(w<0))
+
+
+@pytest.mark.parametrize("seed",[0,1,2])
+def test_hanging_roots_taper_out_of_the_broken_bay(kit,seed,monkeypatch):
+    import bays
+    tube = bays.cliff.tube
+    stems = []
+    def collect(m,path,r,*args,**kw):
+        stems.append((path,r))
+        return tube(m,path,r,*args,**kw)
+    monkeypatch.setattr(bays.cliff,"tube",collect)
+    for make in (bays.wall,bays.ceiling):
+        stems.clear()
+        make("broken",seed)
+        ends = []
+        for path,r in stems:
+            assert r[-1]<.002 and np.all(np.diff(r)<0)
+            if r[0]>.04:
+                ends.append(path[-1,2])
+                if make==bays.wall:
+                    assert path[0,1]<-.41 and path[-1,1]>0
+                else:
+                    assert path[0,2]>0 and path[-1,2]<0
+        assert np.ptp(ends)>.4

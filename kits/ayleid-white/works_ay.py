@@ -5,7 +5,7 @@ import numpy as np
 
 import bays
 from bays import H, band, block, bone, rng, root, run, shaft, spun, toward
-from stock import QUARTZ, FLOOD, BRONZE, COVER, DARK, PAVE, SILT, SILVER, TRIM, WELK, WHITE, jag, slab, sweep, unit
+from stock import QUARTZ, FLOOD, METAL, BRONZE, COVER, DARK, PAVE, SILT, SILVER, TRIM, WELK, WHITE, jag, slab, sweep, unit
 from lite import craft, parts
 from lite.mesh import TILE, Face, Mesh
 
@@ -31,9 +31,17 @@ def crystal(m, at, h=.34, r=.07, lean=(0, 0), sides=6, seed=0):
 
 
 def lamp_wall():
-    """A white hand that comes out of the wall and holds a crystal point down, in bronze."""
+    """A bronze hand set into a turned white socket on the wall."""
     m = Mesh()
-    spun(m, (0, .02, 0), [(.17, 0, "plain"), (.13, .06, "mould")], 10)
+    # Turn about the wall normal. The rim bites into the wall and the
+    # bronze boss receives the arm below its centreline.
+    socket = Mesh()
+    spun(socket, (0,0,0), [(.176,-.024,"plain"),(.176,.019,"flutes"),
+         (.164,.032,"mould"),(.135,.032,"plain"),(.125,.045,"mould"),
+         (.075,.054,"plain"),(.068,.065,METAL),(.001,.065,METAL)], 16)
+    turn = np.array([[1,0,0],[0,0,-1],[0,1,0]])
+    for mat,(p,uv,c,n) in socket.merged().items():
+        m.tris(mat,p@turn-[0,0,.073],uv,c,n@turn)
     P = [np.array((0, .0, -.05)), np.array((0, .20, -.12)), np.array((0, .38, .02)), np.array((0, .42, .22))]
     craft.bent(m, craft.smooth_path(P, .12), .07, .05, BRONZE, "bar", up=(1, 0, 0), arris=.006)
     for i in range(3):

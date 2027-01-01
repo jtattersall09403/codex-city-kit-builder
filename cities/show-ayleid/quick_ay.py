@@ -24,9 +24,9 @@ from lite import plants, fire
 from lite.mesh import Mesh
 from lite.show import CUBES, stand_apart
 
-CUT = {stock.LEAF, stock.COVER, stock.FIBRE, stock.SHED, stock.LOCKS, stock.WASH}
+CUT = {"preview-frond", stock.LEAF, stock.COVER, stock.FIBRE, stock.SHED, stock.LOCKS, stock.WASH}
 BOTH = CUT | {"land", "water", stock.CLOTH, "preview-leaf", "preview-trunk"}
-SKINS = {**view_ay.SKINS, "preview-leaf": (1, (.055,.10,.022), 10,.5),
+SKINS = {**view_ay.SKINS, "preview-frond": (1, (.55,.55,.55), 10,.5), "preview-leaf": (1, (.055,.10,.022), 10,.5),
          "preview-trunk": (1, (.10,.07,.045), 10,.5)}
 OUT = Path(os.getenv("QUICK_OUT","/tmp/quick"))
 
@@ -56,7 +56,7 @@ def ptr(a):
     return ct.c_void_p(a.ctypes.data) if a is not None else None
 
 
-def room_preview(scene,inside=True):
+def room_preview(scene,inside=True,growth=()):
     """Use the explorer layout for the measured loose goods in scene-local metres.
     Stand-ins are temporary draw calls, never written to the export.
     """
@@ -80,6 +80,10 @@ def room_preview(scene,inside=True):
         if city.wrong:
             raise ValueError(city.wrong)
         print(name,count,"loose stand-ins",flush=True)
+        for plant in growth:
+            key,scale=shop.plant(plant)
+            pose=pack.turn(float(plant.get("turn") or 0.),plant["at"])
+            space.add(key,shop.made[key],pose@scale)
         for key,shapes,M in space.parts:
             if key not in shop.made:
                 continue
@@ -89,7 +93,8 @@ def room_preview(scene,inside=True):
                 uv[...,1]=1-uv[...,1]
                 normal=shape["N"]@np.linalg.inv(M[:3,:3])
                 normal/=np.maximum(1e-8,np.linalg.norm(normal,axis=1,keepdims=True))
-                out.tris("preview-goods",pack.move(M,shape["P"])[idx],uv,shape["C"][idx],normal[idx])
+                mat="preview-frond" if shape["sheet"]==pack.props.LEAF else "preview-goods"
+                out.tris(mat,pack.move(M,shape["P"])[idx],uv,shape["C"][idx],normal[idx])
     paint=pack.props.paint
     paint.OUT.mkdir(exist_ok=True,parents=True)
     paint.one(shop.make)
@@ -100,6 +105,12 @@ def room_preview(scene,inside=True):
 def maps(key, inside, hour, arrays, lib, goods=None):
     _, rgb, gloss, spec, *mirror_slot = SKINS[key]
     def sheet(suffix):
+        if key=="preview-frond":
+            if suffix:
+                return None
+            from props import leaves
+            rgba,_=leaves()
+            return np.ascontiguousarray(np.rint(rgba[::-1]*255).clip(0,255).astype("u1"))
         file = stock.HERE/"draft"/"maps"/f"{key}{suffix}.png"
         if key=="preview-goods":
             file=goods.with_name(goods.name+suffix+".png")
@@ -247,7 +258,10 @@ def main(scene,side="outside",*want):
     extra={} if inside else look.land(scene,P)
     goods=None
     if os.getenv("DRESSED")=="1":
-        extra["props"],goods=room_preview(scene,inside)
+        # Match the Explorer's temporary plants, including their painted
+        # leaves. Neither preview meshes nor textures go into the kit.
+        extra["props"],goods=room_preview(scene,inside,P.plants)
+        P.plants=[]
     assemble(lib,P,extra,inside,hour,arrays,goods)
     print("assembled",round(time.monotonic()-start,1),"s",flush=True)
     pixels = np.empty((h,w,3),"u1")

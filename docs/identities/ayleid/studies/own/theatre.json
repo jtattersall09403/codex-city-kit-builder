@@ -1,0 +1,1262 @@
+{
+ "renders": [
+  "along-the-seats.jpg",
+  "at-the-broken-door.jpg",
+  "at-the-bronze.jpg",
+  "at-the-crown.jpg",
+  "at-the-pier-foot.jpg",
+  "at-the-socket.jpg",
+  "behind-the-quill.jpg",
+  "from-behind.jpg",
+  "from-the-fens.jpg",
+  "from-the-stage.jpg",
+  "from-the-top-row.jpg",
+  "in-the-fork.jpg",
+  "inside-the-throat.jpg",
+  "under-the-roots.jpg"
+ ],
+ "renders_sha": [
+  "0ab566dd7bf23a9eb5b49a7be7804da05d6600f436a72360b8b4ca51bea53b1c",
+  "281539dfa678d236522fd20b56745598fcb156d4a8fe9517c89947bf5f44974d",
+  "4496c58f8f8c527178ad8d31d04c3958eae03b4af18d2ac18198a1ae11daa457",
+  "592ba36638de05919b1fe85135102a1b96a64d908a5842bdaf3a578eec1e12cc",
+  "3a613e2ef39b9910141ac0d50534b8f4515beac3403ff744f103f2f89f13ad72",
+  "067bde3d9b5ce2b4ad5beda6eb165f18657369b74390f490821829d366b0c7cf",
+  "89458f9ec6bba8f58274f6414eb07033bbb61ecd7dce9a9f7866b9fe43d6102b",
+  "b4bb7c1618957e7217d50831f646fb6a3b53318ceecfe23ca3628a6c0c951b90",
+  "7456f494e5c1239d5ed2e78687738a210b5d3b7ce354300342ab2e2a6770ad57",
+  "850498755d313b9d7e9b0fa7a679bd6cc090c1aa722fc135cbacea7a1aae5737",
+  "ec4b8f0d51b77fbd7d711fafdfb5a1ac179483c53bd32bcd4227fffe6b22960f",
+  "a16c4cbc570b37af20901f413792f1e0bfc4dbe6f218bbd0d52ef98cae0ab3c1",
+  "8398a43e271a430b3e2b49db43b8c47a58508b9eeb098e900d521f4fb9fd4a15",
+  "aecd2c5bf43fbe3b00184707a2bfaa9af557a3031969a13a893274f7bcab6fcf"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Mossy seat fronts above braids",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Grass at skyline and fluted post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Dark limb down split rows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Pale uprights above stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Moss over lip and leaf pile",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Weeds in seat joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Brown leaves at successive levels",
+   "wrong": [],
+   "small": [
+    "Similar little heaps recur at short intervals."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Forked limb crossing seats",
+   "wrong": [
+    "A stone lip cuts straight across the thick branch before it reappears below."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Single leaf on wet edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Bent brown litter at base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Scattered leaves on slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Gaps in descending benches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Glazed finial beside gold grille",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Pointed arch and ribbed vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Crystal mount by leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Leaf tips against stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Moss on banded pier",
+   "wrong": [],
+   "small": [
+    "Moss ends in sharp triangular strips."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Plant beside blue portal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Ring on leaf-shaped door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Branches and gold strips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Half-circle plinth relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Curled rod over paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Loose metal against base",
+   "wrong": [],
+   "small": [
+    "Several fallen rods end very evenly."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Ledge with hanging growth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Sky over planted cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Dangling vines beside icy shard",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Golden claws at stone fork",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Layered arch and diamond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Far blue recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Double grille and pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Shard between openings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Pointed bronze leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Banded bases on platform",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Metal stems at stone floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Vertical grooves above foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Gold branch tips against wall",
+   "wrong": [],
+   "small": [
+    "Even bands across the metal rods look like seams."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Pale arch and lofty column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Loop of wood round trunk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Hanging foliage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Clear blue sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Skinny root against pillar",
+   "wrong": [],
+   "small": [
+    "Thin root bends in hard straight sections."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Fern on trunk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Coiling roots through ferns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Fronds silhouetted by sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Moss over stone tiers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Bright bark with narrow strand",
+   "wrong": [],
+   "small": [
+    "Angular kink on the bright face."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Strands across ridged wood",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Dangling green by wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Branch grille and vine",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Metal over dark leafy niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Column beside flared tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Branches splitting from stem",
+   "wrong": [],
+   "small": [
+    "Thin regular stripes across each rod."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Banding round foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Grille reflected on ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Golden ribs over base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Stem meets ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Cracks in circular paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Glyph band under wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Moss below platform rim",
+   "wrong": [],
+   "small": [
+    "Two adjacent tufts have matching squared tops."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Trailing ivy and tufts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Fronds above wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Tapered quill tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Flowering parapet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Crystal over rounded arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Twisted roots near pillar stump",
+   "wrong": [],
+   "small": [
+    "Dark angular twigs against the wall look like bent rods."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Urn against pale doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Grooved quill and gold grille",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Paired flaring pier bases",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Petal curves in stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Bench behind socket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Facets around central shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Shadows over gold arcs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Twigs with dangling greens",
+   "wrong": [],
+   "small": [
+    "Green tufts hang as separate rectangular curtains."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Broken column and feather",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Open slit in blade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Lintel over carved capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Roots beside end blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Ferns and split quill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "S-shaped root down tiers",
+   "wrong": [
+    "Root disappears through intact bench nosing and emerges below."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Courses of seats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Bench and brass inlay",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Stone points in ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Dark gaps by central spikes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Wet floor before seats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Tree tip and hanging leaves",
+   "wrong": [],
+   "small": [
+    "Foliage hangs in squared bunches."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Split column top",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Remnant of arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Grooved column and capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Tree at bright arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Gold screens behind white column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Tree beside stair aisle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Column bases by walk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "White stone through grass",
+   "wrong": [
+    "A long white triangle sticks through the grass, separated from the pavement by a sharp green wedge."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Reeds against pale base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Fern at paving edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Tall grass clumps",
+   "wrong": [],
+   "small": [
+    "Reed clumps have straight cut bases."
+   ]
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "Two broken spans",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "Colonnade above reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "Tree and lone arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "Grass at horizon",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "Root over curved seating",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "Steps beside flower floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "Tree and vine-topped wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "Rectangular paved spur",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "Roots emerging through rim",
+   "wrong": [
+    "Multiple thick roots are sharply sliced off at unbroken paving slabs."
+   ],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "Pillar stump by wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "Outside walk below grille",
+   "wrong": [],
+   "small": [
+    "Broad plain stone strip above grille."
+   ]
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "Grass clumps in field",
+   "wrong": [],
+   "small": [
+    "Very similar clumps across uniform ground."
+   ]
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "Capital on left",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "Curved lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "Stone tip under lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "Tree and end column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "Root along broken tiers",
+   "wrong": [
+    "Lower root passes through an intact seat edge."
+   ],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "Seats between column bases",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "Stairway and second root",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "Ferns beneath trunk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "Blue cluster on floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "Petal and ring junction",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "Dark spike base with crystal beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "Gold border at seats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A1",
+   "shows": "Forked tree and arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A2",
+   "shows": "Roots over rear wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A3",
+   "shows": "Vines over entrance",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A4",
+   "shows": "Row of mounted shards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B1",
+   "shows": "Steps and thin root end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B2",
+   "shows": "Broken column and crystal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B3",
+   "shows": "Fallen grille at doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B4",
+   "shows": "White urn by arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C1",
+   "shows": "Litter on lower tiers",
+   "wrong": [],
+   "small": [
+    "Similar piles of twigs repeated along rows."
+   ]
+  },
+  {
+   "render": 11,
+   "square": "C2",
+   "shows": "Cracked stone petals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C3",
+   "shows": "Crystals and bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C4",
+   "shows": "Pale fluted fragment beside roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A1",
+   "shows": "Seat rims against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A2",
+   "shows": "Dark trunk above fern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A3",
+   "shows": "Fronds atop wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A4",
+   "shows": "Ivy over arch corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B1",
+   "shows": "Two ferns in cracks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B2",
+   "shows": "Branch elbow beside tiers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B3",
+   "shows": "Bark behind fern leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B4",
+   "shows": "Gilded screen past roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C1",
+   "shows": "Braided stone relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C2",
+   "shows": "Root tip on stone",
+   "wrong": [],
+   "small": [
+    "Small root meets solid stone with a diagonal cut."
+   ]
+  },
+  {
+   "render": 12,
+   "square": "C3",
+   "shows": "Overlapping fern and bark",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C4",
+   "shows": "Fronds between trunks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A1",
+   "shows": "Pale recessed fluting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A2",
+   "shows": "Carved arch and inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A3",
+   "shows": "Vault ribs behind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A4",
+   "shows": "Green strands over ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B1",
+   "shows": "Stone facets near gold rod",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B2",
+   "shows": "Blue panel with ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B3",
+   "shows": "Golden wall light above leaves",
+   "wrong": [
+    "The lamp arm looks like a square bar ending abruptly against bare wall, with no visible fitting."
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B4",
+   "shows": "Moss over dark stick",
+   "wrong": [],
+   "small": [
+    "Very straight pointed stick under tuft."
+   ]
+  },
+  {
+   "render": 13,
+   "square": "C1",
+   "shows": "Gold strip on foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C2",
+   "shows": "Plants and stones by threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C3",
+   "shows": "Mossy floor near molding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C4",
+   "shows": "Two strips on flared base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A1",
+   "shows": "Jagged shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A2",
+   "shows": "Column carrying inscribed beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A3",
+   "shows": "Trunk against stone arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A4",
+   "shows": "Plants over wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B1",
+   "shows": "Steps among seats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B2",
+   "shows": "Roots and green fronds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B3",
+   "shows": "Seat end behind root",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B4",
+   "shows": "Thin roots over carved wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C1",
+   "shows": "Dense fern leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C2",
+   "shows": "Dark recess under seat",
+   "wrong": [],
+   "small": [
+    "Flat dark triangle under the seat lip."
+   ]
+  },
+  {
+   "render": 14,
+   "square": "C3",
+   "shows": "Course ends beside roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C4",
+   "shows": "Scattered blocks by column",
+   "wrong": [],
+   "small": [
+    "Several loose stones have very similar brick shapes."
+   ]
+  }
+ ]
+}

@@ -225,17 +225,33 @@ def wall(kind="plain", seed=0, *, segments=9):
         m.solid((0, -T/2, (t+H)/2), (w, T, H-t))
         return m
     if kind == "broken":
-        from shapely import box as sbox, orient_polygons, union_all
-        rows = []                                           # it broke along its courses: a stack of missing blocks
-        for q in range(5):
-            w = (.55, 1.0, .95, .72, .35)[q]*g.uniform(.85, 1.2)
-            c = s+g.uniform(-.18, .18)
-            rows.append(sbox(c-w, .55+q*.52, c+w, .55+(q+1)*.52))
-        o = np.array(orient_polygons(union_all(rows)).exterior.coords)[:-1]
+        # A shear crack cuts across the beds. Pull the ends of the
+        # fracture in towards one another at its head and foot.
+        sides = [[], []]
+        wear = rng(f"wall split {seed}")
+        for q, half in enumerate((.55, 1., .95, .72, .35)):
+            w = half*g.uniform(.85,1.2)
+            c = s+g.uniform(-.18,.18)
+            for side,sign in zip(sides,(-1,1)):
+                for j in range(2):
+                    z = .57+(2*q+j)*.28+wear.uniform(-.082,.082)
+                    width = w*wear.uniform(.76,1.07)
+                    if (q,j) in ((0,0),(4,1)):
+                        width *= .42
+                    side.append((c+sign*width,z))
+        o = np.array(sides[1]+sides[0][::-1])
         parts.panel(m, f, WHITE, [o], tint=tone)
-        for i in range(len(o)):
-            a, q = f.at(*o[i]), f.at(*o[(i+1) % len(o)])
-            toward(m, WHITE, (a, q, q-(0, .34, 0), a-(0, .34, 0)), (0, .4, 1.8), .62)
+        lip = f.at(*o.T)
+        bed = lip-[0.,.43,0.]
+        bed[:,0] *= wear.uniform(.81,.99,len(o))
+        bed[:,2] = 1.8+(bed[:,2]-1.8)*.89
+        for j in range(len(o)):
+            i = j-1
+            # Run up the right edge first. Its inner face looks to +x.
+            for tri in ((lip[i],lip[j],bed[j]),(lip[i],bed[j],bed[i])):
+                p = np.array(tri)
+                normal = np.cross(p[1]-p[0],p[2]-p[0])
+                m.tris(WHITE,p,mesh_uv(p,WHITE,normal),wear.uniform(.57,.78))
         X, Y = np.linspace(-1.35, 1.35, 9), np.linspace(.4, 3.3, 9)
         E = np.array([[(x, -.36+.20*math.exp(-((x/.8)**2+((z-1.2)/.9)**2))+g.uniform(-.05, .05), z) for x in X] for z in Y])
         k = TILE[COVER]
@@ -243,12 +259,13 @@ def wall(kind="plain", seed=0, *, segments=9):
         if m.parts[COVER][-1][3][..., 1].mean() < 0:
             x = m.parts[COVER].pop()
             m._put(COVER, *[u[:, ::-1] for u in x[:3]], -x[3][:, ::-1])
-        c = np.array((0, -.10, 1.5))
-        for i in range(5):                                  # roots that broke it
-            p = [c+(g.uniform(-.5, .5), -.02, g.uniform(-.1, .7))]
-            for q in range(6):
-                p.append(p[-1]+(g.uniform(-.18, .18), .11*(q < 2)+.01, -g.uniform(.16, .38)))
-            root(m, [x for x in p if x[2] > .03], g.uniform(.03, .06))
+        # Keep the rubble stream independent of the number of roots.
+        g.random(5*(2+6*2+1))
+        for i, reach in enumerate((1.59,1.12,1.83)):
+            x = (i-1)*.41+wear.uniform(-.12,.12)
+            top = np.array([x,-.43,2.06+wear.uniform(-.15,.15)])
+            _feeder(m,wear,top,[wear.uniform(-.27,.27),.59,-reach],
+                    [1.,0.,0.],i!=1)
         for i in range(6):
             block(m, (g.uniform(-1.1, 1.1), g.uniform(.18, .75), 0), g, g.uniform(.22, .46))
         dress(m, 0, None)
@@ -324,6 +341,23 @@ def grating(m, w, t, at, seed=0, torn=False):
         x = float(np.interp(z, o[1:len(o)//2+1, 1], o[1:len(o)//2+1, 0]))
         for a, b in (((-x, -w*.3), (w*.3, x)) if torn else ((-x, x),)):
             craft.member(m, at+(a, .012, z), at+(b, .012, z), .05, .022, BRONZE, "strap", arris=0., ends=(False, False), up=(0, 0, 1))
+
+
+def _feeder(m, g, top, fall, across, fork):
+    """A hanging root leaving its bed, then curling under its own weight."""
+    t = np.linspace(0.,1.,12)[:,None]
+    phase = g.uniform(0.,math.tau)
+    sway = np.sin(8*t+phase)-math.sin(phase)
+    path = top+t*fall+sway*across*.076
+    path[:,:2] += (t-t*t)*np.array(fall[:2])*1.02
+    radius = g.uniform(.048,.073)*(1.-.98*t[:,0])**1.13
+    cliff.tube(m_cover(m),path,radius,3,1.13)
+    if fork:
+        k = g.integers(4,8)
+        u = np.linspace(0.,1.,6)[:,None]
+        side = np.array(across)*g.choice([-.19,.19])
+        twig = path[k]+side*np.sin(u*2.35)-u*[0.,0.,g.uniform(.33,.58)]
+        cliff.tube(m_cover(m),twig,radius[k]*.54*(1.-.95*u[:,0]),3,1.1)
 
 
 def root(m, P, r=.06, col=.8, sides=5):
@@ -440,6 +474,18 @@ def ceiling(kind="coffer", seed=0):
     s, k = B/2, TILE[TRIM]
     if kind in ("broken", "open"):
         R = [(1.15*math.cos(a)*g.uniform(.75, 1.15), 1.15*math.sin(a)*g.uniform(.75, 1.15)) for a in np.linspace(0, -math.tau, 13)[:-1]]
+        if kind == "broken":
+            # Split the long edges at unequal distances, exposing a ragged
+            # lip while the square ceiling joints remain on the grid.
+            fractured = []
+            for a,b in zip(R,R[1:]+R[:1]):
+                d = g.uniform(.23,.77)
+                mid = (1-d)*np.array(a)+d*np.array(b)
+                # A chip must move the edge even when it falls midway
+                # along a flat slab. Keep spurs inside the bay boundary.
+                depth = g.uniform(-.13,.05)
+                fractured.extend([a,mid*(1.+depth+math.copysign(.08,depth))])
+            R = fractured
         P = [(-s, s, 0), (s, s, 0), (s, -s, 0), (-s, -s, 0)]
         m.poly(WHITE, P, None, .85, [[(*r, 0) for r in R]])
         n = len(R)
@@ -450,6 +496,13 @@ def ceiling(kind="coffer", seed=0):
                 m.quad(mat, (R[i][0]*a, R[i][1]*a, z0), (R[j][0]*a, R[j][1]*a, z0), (R[j][0]*b, R[j][1]*b, z1), (R[i][0]*b, R[i][1]*b, z1), None, [c0, c0, c1, c1])
         if kind == "broken":
             m.poly(SILT, [(r[0]*.8, r[1]*.8, 2.6) for r in R], None, .2)
+            angle = g.uniform(0.,math.tau)
+            for i, reach in enumerate((1.67,.94,1.31)):
+                angle += g.uniform(1.35,2.64)
+                x,y = math.cos(angle),math.sin(angle)
+                _feeder(m,g,[1.35*x,1.35*y,.45],[-.71*x,-.71*y,-reach],
+                        [-y,x,0.],i!=1)
+            return m
         for i in range(6):
             a = g.uniform(0, math.tau)
             p = [np.array((math.cos(a)*.95, math.sin(a)*.95, 1.3))]

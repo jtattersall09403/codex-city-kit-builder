@@ -811,3 +811,9 @@ DRESSED used to show loose things only indoors. The full outdoor rows were alrea
 ### 11:30 UTC · The sixth crossing
 
 Kept the original walking hulls. Split the eroded rims into pockets, let the growth meet beneath them and added local chips along the raised guides. Replaced abrupt strips with locks trailing over the wet lips. Used the exposed seams to seat seventeen fern crowns. Checked each origin against the beds with six rays and added tests for clearances and grain on the guides. 141 stock tests passed. The first two independent inspections found a cut through the pale strands at the cistern, stretched stone by the thumb rail, a stepped breach, angular roots and a knee gap in the court. Retaining the findings until repaired and reviewed again.
+
+### 11:38 UTC · Close inspection of the kit
+
+In the cistern the calcite strands now reach through the wall only at their roots. Sixteen strands on each tooth clear the face below their bearings. The handrail uses distance along the folded surface for the stone grain. The 95th percentile of length per repeat was 4.74 m and is now 1.66 m. Three new tests passed. In the court, repaired the carved knee joint, broke the straight cuts around openings and tapered the roots. Tested the new crystal fork view. In the theatre, turned the socket to meet the wall instead of laying it flat and dropped the land below the raised kerb. The socket test passed. Broader tests and new drawings are in progress.
+
+Four inspections recorded so far. The guide rails, bed fringe and outlying fern at Gemin and the rooting at the theatre seats need further work. The public preview now uses the Explorer’s painted plant previews when DRESSED is on. Tested at the cleft, the wash and the warden’s rest. No stock shapes or private assets are included. The handling of the anonymous roll and cup follows the owner’s exclusion of plain stand-ins in the brief, line 105. They still need correct supports and scale.
