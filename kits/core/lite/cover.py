@@ -729,10 +729,19 @@ def skin(m, surface, stock, row, out, wide=.8, high=None, col=1., along='u', see
         m.grid(stock.mat, P-N*.012, UV, C*.62, True, flip=bool(d < 0), back=True)
 
 
-def scales(m, surface, stock, row='shell', size=.40, cells=5, col=1., seed=0, out=(0, 0, 1), lift=.05, under=None):
+def _valve(m, mat, a, x, y, o, k, h, hinge, q0, cells, va, vb, tone):
+    """One shell of `scales` near the eye: a fan of ten whose belly stands out and whose rim is scalloped."""
+    A = np.linspace(-1, 1, 11); rim = np.stack([.52*np.sin(A*1.46)/math.sin(1.46), .44-.47*np.cos(A*1.46)/1.-.02*(np.arange(11) % 2)+.0*A], 1); rim[:, 1] = np.clip(rim[:, 1], -.06, .42); uv = lambda q, r: ((q0+.5+q*.92)/cells, va+(vb-va)*(1-(r+.05)/.90))
+    P, U, C = [], [], []
+    for t, lift, sh in ((1., 1., .62), (.94, 1.15, 1.), (.62, 1.9, 1.06), (.26, 1.35, .92), (.0, .0, .60)):          # rim, its thickness, the belly, the shoulder, the hinge
+        w = rim*[t, 1]; w = np.stack([rim[:, 0]*(t if t > .2 else .13/.52), rim[:, 1]*t+.80*(1-t)], 1); b = h*lift*(1-.30*np.abs(A)**2)+.05*k*(lift-1)*2*(1-A*A); P.append([a+x*p*k+y*r*k+o*(e if t else .012) for (p, r), e in zip(w, b)]); U.append([uv(p, r) for p, r in w]); C.append(np.ones(11)*sh*(1-.16*np.abs(A)**3))
+    P, C = np.array(P), np.array(C)[..., None]*tone; f = bool(np.cross(P[2, 5]-P[2, 4], P[3, 4]-P[2, 4]) @ o < 0); m.grid(mat, P, np.array(U), C, True, flip=f)
+
+
+def scales(m, surface, stock, row='shell', size=.40, cells=5, col=1., seed=0, out=(0, 0, 1), lift=.05, under=None, fine=False):
     """Shells laid as scales, lapping, on any curved face: each a fan of six, bellied, its rim off the one below. surface and out as in `thatch`.
     row: a row of the sheet holding `cells` shells side by side, hinge up. under: the tone of the bed they lie in, or None. About 90 triangles a
-    square metre at .4: for a small dome or a door, or give a larger size to what is far."""
+    square metre at .4: for a small dome or a door, or give a larger size to what is far. fine: seen from a stride away, its rim round and its belly domed, for three times as many."""
     S = lambda u, t: np.asarray(surface(float(np.clip(u, 0, 1)), float(np.clip(t, 0, 1))), float)
     way = (lambda u, t: np.asarray(out(u, t), float)) if callable(out) else (lambda u, t: np.asarray(out, float))
     g, T, U = np.random.default_rng(seed+13), np.linspace(0, 1, 61), np.linspace(0, 1, 49)
@@ -761,6 +770,8 @@ def scales(m, surface, stock, row='shell', size=.40, cells=5, col=1., seed=0, ou
             hinge = a+y*k*.80+o*.012
             rim = [(-.50, .42), (-.44, .16), (-.22, .02), (0., -.03), (.22, .02), (.44, .16), (.50, .42)]
             mid = a+y*k*.30+o*(h+.045*k/.4)
+            if fine:
+                _valve(m, stock.mat, a, x, y, o, k, h, hinge, int(g.integers(cells)), cells, va, vb, np.asarray(col, float)*np.ones(3)*g.uniform(.66, 1.08)*np.array([1, g.uniform(.94, 1.02), g.uniform(.86, 1.04)])); continue
             R = [a+x*q*k+y*r*k+o*h*(1.-.35*abs(q)) for q, r in rim]
             q0 = int(g.integers(cells))
             uv = lambda q, r: ((q0+.5+q*.94)/cells, va+(vb-va)*(1-(r+.05)/.90))
