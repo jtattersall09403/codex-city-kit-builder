@@ -321,3 +321,4 @@ add('SleepersHouse', t('ropes-n', 'rope coils on a rail', 'dressing', {'hung': '
 gone('IdolHall', 'rope', 'chips')
 gone('LampRooms', 'coil-b')
 gone('QuarryCave', 'sack')
+gone('IdolHall', 'urn-2')

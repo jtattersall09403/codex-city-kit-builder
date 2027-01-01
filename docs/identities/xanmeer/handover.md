@@ -8,7 +8,7 @@
 - **The sculpts** are written in code: `kits/xanmeer-ruin/sculpts.py`, baked into `made/` by `kits/core/lite/carving.py`. No picture maker is needed for more.
 - **Four scenes** in `cities/show-xanmeer`: the drowned temple, the stair street, the crocodile light, the idol pit, with seven rooms and thirteen furnished open spaces. Every room and space has 0 faults in the furnishing check.
 - **A study for every scene and room**: `studies/README.md`. No more may be generated.
-- **Water**: `water.json`, 16 spots. Channels, spouts and basins are dry until the game's own fills them.
+- **Water**: `water.json`, 16 spots. The street's channels, basins and chutes are written to `draft/water.json` by the build, so the explorer draws them; the falls are in `draft/moving_water.json`.
 
 ## Every scene and room
 

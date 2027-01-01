@@ -41,24 +41,6 @@
    "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
   },
   {
-   "id": "urn-2",
-   "piece": "painted urn",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.88
-   },
-   "why": "sap for the gods",
-   "pose": [
-    5.753,
-    0.451,
-    0.0,
-    3.1416
-   ],
-   "form": "ArgonianLakeHouse.esl:000004"
-  },
-  {
    "id": "urn-3",
    "piece": "woven urn",
    "role": "store",
