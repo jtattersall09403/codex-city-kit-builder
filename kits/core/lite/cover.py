@@ -480,39 +480,38 @@ def mat_over(m, outline, stock, sag=0., fringe=.14, hem=True, thick=.034, col=.9
         for _ in range(int(w[-1, -1]/.085)): t = g.uniform(0, c-.001); j = int(t); a = P[-1, j]+(P[-1, j+1]-P[-1, j])*(t-j); q = down[j]+[g.uniform(-.3, .3), g.uniform(-.3, .3), -.35 if abs(down[j][2]) > .2 else 0]; _spike(m, a-down[j]*.03, a+craft.unit(q)*fringe*g.uniform(.35, 1.3), .008, stock, g, g.uniform(.6, 1.))
 
 
-def osiers(m, at, X, z0, z1, stock, out, pitch=.072, deep=.018, high=.145, col=1., seed=0, skip=None, stakes=None, closed=False):
-    """A wall of thin withies in loose bunches, seen from a step away: each strip carries four to six rods cut out of the gaps between them (sheets.root.osiers), bent before one stake and behind the next, so the stakes and the dark behind show through.
+def osiers(m, at, X, z0, z1, stock, out, pitch=.037, deep=.021, high=.064, col=1., seed=0, skip=None, stakes=None, closed=False, r=.015):
+    """A wall of withies seen from a step away: each strip carries two or three round rods cut out of the gaps between them (sheets.root.osiers), bulges over one stake and dives behind the next, so the stakes show as short pieces between the rods and the dark behind them.
 
     at(x, z, o): points of the wall, o metres towards the eye; x and z arrays. X: where the stakes stand, .18 to .3 m apart, in whatever `at` takes; an even number of spaces where closed (a ring).
-    out(x): which way it looks, a row of vectors. skip(x, z): True where a door, window or hide leaves it open, x the middles of the spaces. stakes: (stock, colour) for the pairs of uprights, None where there are some already.
-    high: how tall a strip is, and with it how thick its rods: .10 a withy of 12 mm, .145 one of 17; pitch: from one strip to the next, half of that.
-    Put something dark .03 m behind it. 2 triangles a stake and course: about 250 a square metre with its stakes, a sixth of what rods one by one cost."""
+    out(x): which way it looks, a row of vectors. skip(x, z): True where a door, window or hide leaves it open, x the middles of the spaces. stakes: (stock, colour) for the uprights, None where there are some already; r: their radius.
+    high: how tall a strip is, and with it how thick its rods: .050 a withy of 13 mm, .064 one of 16; pitch: from one strip to the next, a little over half of that.
+    Put something dark .03 m behind it. 4 triangles a stake and course: about 600 a square metre with its stakes, a third of what rods one by one cost."""
     from sheets.root import OSIERS; from . import strand
-    X = np.asarray(X, float); n = len(X); g = np.random.default_rng([seed, n]); O = np.asarray(out(X), float); mid = (X[1:]+X[:-1])/2; up = np.array([0, 0, 1.]); j, z = 0, z0
+    X = np.asarray(X, float); n = len(X); g = np.random.default_rng([seed, n]); x = np.empty(2*n-1); x[::2] = X; x[1::2] = mid = (X[1:]+X[:-1])/2; O = np.asarray(out(x), float); up = np.array([0, 0, 1.]); j, z = 0, z0
     def runs(ok):
         e = np.flatnonzero(np.diff(np.r_[0, np.asarray(ok, int), 0])); return zip(e[::2], e[1::2])
     while z < z1:
-        way = np.where((np.arange(n)+j) % 2, 1., -1.); zz = z+.012*np.sin(X*3+j*1.7)+.006*np.sin(X*9+j)
+        way = np.zeros(2*n-1); way[::2] = np.where((np.arange(n)+j) % 2, 1., -1.); zz = z+.010*np.sin(x*3+j*1.7)+.005*np.sin(x*9+j)
         if closed: zz[-1], way[-1] = zz[0], way[0]
-        hi, b, turn, tone = high*.5*g.uniform(.90, 1.12), int(g.integers(OSIERS)), (1 if g.random() < .5 else -1), g.uniform(.66, 1.08)
-        P = np.stack([np.asarray(at(X, zz+q*hi, deep*way+e), float) for q, e in ((-1, .005), (1, -.005))]); N = np.stack([craft.unit(O+q*.55*up) for q in (-1, 1)])
-        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[1], axis=0), axis=1))]/(stock.metres*high/.10); s = s*(round(s[-1]) or 1)/s[-1] if closed and s[-1] > 1 else s
-        U = np.stack(np.broadcast_arrays((s*turn+g.random())[None], (1-(b+np.array([.995, .005]))/OSIERS)[:, None]), -1); C = tone*np.where(way > 0, 1.06, .82)[None, :, None]*np.ones((2, n, 3))*col
-        for a, e in runs(np.ones(n-1, bool) if skip is None else ~np.asarray(skip(mid, z))): strand.sheet(m, stock.mat, P[:, a:e+1], U[:, a:e+1], N[:, a:e+1], np.clip(C[:, a:e+1], 0, 1))
-        z += pitch*g.uniform(.82, 1.15); j += 1
+        hi, b, turn, tone = high*.5*g.uniform(.90, 1.12), int(g.integers(OSIERS)), (1 if g.random() < .5 else -1), g.uniform(.66, 1.12)
+        P = np.stack([np.asarray(at(x, zz+q*hi, deep*way+e), float) for q, e in ((-1, .007), (1, -.007))]); N = np.stack([craft.unit(O+q*.55*up) for q in (-1, 1)])
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[1], axis=0), axis=1))]/(stock.metres*high/.05); s = s*(round(s[-1]) or 1)/s[-1] if closed and s[-1] > 1 else s
+        U = np.stack(np.broadcast_arrays((s*turn+g.random())[None], (1-(b+np.array([.995, .005]))/OSIERS)[:, None]), -1); C = tone*(.86+.28*way-.08*(way < 0))[None, :, None]*np.ones((2, 2*n-1, 3))*col
+        for a, e in runs(np.ones(n-1, bool) if skip is None else ~np.asarray(skip(mid, z))): q = slice(2*a, 2*e+1); strand.sheet(m, stock.mat, P[:, q], U[:, q], N[:, q], np.clip(C[:, q], 0, 1))
+        z += pitch*g.uniform(.85, 1.13); j += 1
     if stakes:
-        H = np.linspace(z0-high/2, z1+high/2, max(3, round((z1-z0)/.42)+1)); q = H[1:]/2+H[:-1]/2; w = np.diff(X).mean()
-        for i, x in enumerate(X[:-1] if closed else X):
-            for d in (-.06, .06):
-                for a, e in runs(np.ones(len(q), bool) if skip is None else [not (np.asarray(skip(np.array([x-w*.5, x+w*.5]), v)).all()) for v in q]):
-                    k = H[a:e+1]; strand.wand(m, np.asarray(at(x+d*w+.03*w*np.sin(k*4+i*9+d*80), k, 0*k), float), .0095, stakes[0], 'bark', 3, np.clip(np.asarray(stakes[1])*g.uniform(.7, 1.), 0, 1))
+        H = np.linspace(z0-high/2, z1+high/2, max(3, round((z1-z0)/.30)+1)); q = H[1:]/2+H[:-1]/2; w = np.diff(X).mean()
+        for i, x0 in enumerate(X[:-1] if closed else X):
+            for a, e in runs(np.ones(len(q), bool) if skip is None else [not (np.asarray(skip(np.array([x0-w*.5, x0+w*.5]), v)).all()) for v in q]):
+                k = H[a:e+1]; strand.wand(m, np.asarray(at(x0+.03*w*np.sin(k*4+i*9), k, 0*k-.006), float), r, stakes[0], 'bark', 3, np.clip(np.asarray(stakes[1])*g.uniform(.8, 1.1), 0, 1))
 
 
-def rushes(m, at, yaw, w, l, stock, cords, step=.047, col=1., cord_col=.8, seed=0, tie=.135):
+def rushes(m, at, yaw, w, l, stock, cords, step=.036, col=1., cord_col=.8, seed=0, tie=.135):
     """A floor mat of rushes laid side by side and tied down by a cord every hand's breadth: no two of one length, so that both its sides are ragged, and the floor shows through where it has worn.
     w: along the rushes, l: across them; stock: a sheet of sheets.root.osiers; cords: a fibre stock. Lies from .002 to .03 m above `at`. 900 triangles for a mat of 1.5 by 1.1."""
     from sheets.root import OSIERS; from . import strand
-    g = np.random.default_rng([abs(int(seed)), 131]); at = np.asarray(at, float); c, s = math.cos(yaw), math.sin(yaw); n, k = max(2, round(l/step)), max(3, round(w/.30)+1); high = step*2.1; up = np.array([0, 0, 1.]); p = g.uniform(0, 6.3, 3)
+    g = np.random.default_rng([abs(int(seed)), 131]); at = np.asarray(at, float); c, s = math.cos(yaw), math.sin(yaw); n, k = max(2, round(l/step)), max(3, round(w/.30)+1); high = step*2.; up = np.array([0, 0, 1.]); p = g.uniform(0, 6.3, 3)
     rise = lambda x, y: .0035*(1+np.sin(x*4.1+p[0])*np.sin(y*3.3+p[1])); to = lambda x, y, z: np.stack([at[0]+x*c-y*s, at[1]+x*s+y*c, at[2]+z], -1); askew = lambda x, y: y+.018*np.sin(x*2.3+p[2])+.010*x
     for i in range(n):
         for part in range(2):          # the long bunch, and over it a shorter one whose ends stand out past it

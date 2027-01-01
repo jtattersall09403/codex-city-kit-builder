@@ -280,11 +280,11 @@ def withies(N=2048, metres=1.6, seed=7, pitch=.032, stakes=12, tones=((124, 96, 
     c, h, s = field.develop(np.clip(C, 0, 1).astype('f4'), (h*.85).astype('f4'), np.clip(S_, .05, 1).astype('f4'), metres, 'wood', .55); return c, h, s, metres
 
 
-OSIERS = 16
+OSIERS = 32
 
 
-def osiers(N=2048, metres=1.6, seed=11, tones=((126, 106, 82), (100, 84, 65), (148, 129, 103), (112, 100, 84), (88, 70, 54)), rods=(4, 6), green=.2):
-    """Loose bunches of thin withies cut out of the gaps between them: sixteen bands, each a tenth of a metre high, for a wall seen from a step away (cover.osiers).
+def osiers(N=2048, metres=1.6, seed=11, tones=((126, 106, 82), (100, 84, 65), (148, 129, 103), (112, 100, 84), (88, 70, 54)), rods=(3, 4), green=.2):
+    """Loose bunches of thin withies cut out of the gaps between them: thirty-two bands, each five hundredths of a metre high, for a wall seen from a step away (cover.osiers).
 
     Every rod is round, runs its own way, thickens to its butt and ends; they lie against each other, cross and part, and what is between them is open, so the stakes and the dark show. Two sided and cut out. Runs along u and closes on itself."""
     g = np.random.default_rng(seed); x = np.arange(N, dtype='f4'); tau = 2*math.pi; b = N//OSIERS; P = [lin(*c) for c in tones]
@@ -292,17 +292,17 @@ def osiers(N=2048, metres=1.6, seed=11, tones=((126, 106, 82), (100, 84, 65), (1
     wave = lambda lo, hi, k=5: sum(np.sin(tau*int(f)*x/N+g.uniform(0, tau))/math.sqrt(k/2)/2 for f in g.integers(lo, hi+1, k))
     grain = noise(seed+1, 8, 900, .6, stretch=.03, shape=(N, N)); fleck = noise(seed+2, 20, 500, .6, stretch=.3, shape=(N, N))
     for j in range(OSIERS):
-        n = int(g.integers(rods[0], rods[1]+1)); mid = (j+.5)*b; lie = np.sort(g.uniform(-.36, .36, n)*.5+np.linspace(-.36, .36, n)*.5)
+        n = int(g.integers(rods[0], rods[1]+1)); mid = (j+.5)*b; lie = np.sort(g.uniform(-.28, .28, n)*.3+np.linspace(-.28, .28, n)*.8)
         for k in g.permutation(n):
-            r0 = b*g.uniform(.044, .082); end = g.uniform(0, N); d = (x-end) % N; thick = 1.18-.55*d/N                          # its butt at one end, its tip under the next one's butt
-            r = r0*thick*(1+.07*wave(3, 14)); cy = mid+b*(lie[k]+.045*wave(1, 3)+.020*wave(4, 11)); cy = np.clip(cy, j*b+r+3, (j+1)*b-r-4)
+            r0 = b*g.uniform(.095, .160); end = g.uniform(0, N); d = (x-end) % N; thick = 1.18-.55*d/N                          # its butt at one end, its tip under the next one's butt
+            r = r0*thick*(1+.07*wave(3, 14)); cy = mid+b*(lie[k]+.07*wave(1, 3)+.035*wave(4, 11)); cy = np.clip(cy, j*b+r+3, (j+1)*b-r-4)
             lift = g.uniform(0, .9)*r0+.7*r0*wave(1, 5)+r0*1.1*np.exp(-d/(N*.03)); rows = np.arange(j*b, (j+1)*b)
             q = (rows[:, None]-cy[None])/np.maximum(r[None], .6); on = (np.abs(q) < 1) & (d[None] > 3); up = np.sqrt(np.clip(1-q*q, 0, 1)); z = np.where(on, lift[None]+up*r[None]*1.2, -1e9); see = z > Z_[rows]
             a, c = P[int(g.integers(len(P)))], P[int(g.integers(len(P)))]; run = np.clip(.5+.45*wave(1, 4), 0, 1)[:, None]; tone = (a*(1-run)+c*run)*g.uniform(.72, 1.22); bare = np.clip((wave(2, 7)-1.1)*2, 0, .6)[:, None]; tone = tone*(1-bare)+lin(178, 146, 100)*bare
             tone = np.where((d < r0*.9)[:, None], lin(184, 156, 110), tone); knot = np.clip((wave(9, 30)-1.25)*3, 0, .5)
             c_ = tone[None]*(1+.20*grain[rows]-.22*np.clip(fleck[rows]-1, 0, 2))[..., None]*(.46+.62*up)[..., None]*(1-knot[None, :, None])*(.78+.28*np.clip((lift/r0), 0, 1.3))[None, :, None]
             for A, B in ((Z_, z), (C_, c_), (S_, np.full(z.shape, .18+.1*float(g.random()), 'f4'))): R = A[rows]; R[see] = B[see]; A[rows] = R
-    A = (Z_ > -1e2); low = np.where(A, Z_, 0); h = low*metres/N; deep = np.clip((blur(low, 5)-low)/(b*.05), 0, 1)*A; C = C_*(1-.6*deep)[..., None]
+    A = (Z_ > -1e2); low = np.where(A, Z_, 0); h = low*metres/N; deep = np.clip((blur(low, 5)-low)/(b*.10), 0, 1)*A; C = C_*(1-.6*deep)[..., None]
     C = mix(C, C*lin(120, 150, 88)*3., ease(noise(seed+5, 1, 12, 1.4, shape=(N, N)), .7, 2.)*green); c, h, s = field.develop(np.clip(C, 0, 1).astype('f4'), h.astype('f4'), np.clip(S_, .05, 1).astype('f4'), metres, 'wood', .5); return c, h, s, metres, A.astype('f4')
 
 

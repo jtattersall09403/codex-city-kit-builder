@@ -166,3 +166,11 @@ def test_a_mat_of_rushes_lies_on_its_floor_faces_up_and_is_ragged():
     S = craft.Stock('Osier', {'osier': (0, 1)}, 1.6, 'wood'); m = mesh.Mesh(); cover.rushes(m, (2, 1, .5), .4, 1.5, 1.1, S, F, seed=2); T = tris(m, 'Osier'); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
     assert (n[:, 2] > 0).all() and .5 < T[..., 2].min() and T[..., 2].max() < .53 and len(tris(m)) < 1100
     c, s = np.cos(.4), np.sin(.4); x = (T[..., 0]-2)*c+(T[..., 1]-1)*s; assert .77 < x.max() < .81 and len(np.unique(np.round(x[x > .69], 3))) > 15
+
+
+def test_on_a_wall_that_curves_the_stakes_stay_behind_the_withies_that_pass_before_them():
+    from lite import cover, craft
+    S = craft.Stock('Osier', {'osier': (0, 1)}, 1.6, 'wood'); a = np.linspace(-.4, .4, 9); m = mesh.Mesh(); R = lambda z: 2.5*np.cos((np.asarray(z)-1)/2.5)
+    cover.osiers(m, lambda x, z, o: np.stack(np.broadcast_arrays((R(z)-o)*np.cos(x), (R(z)-o)*np.sin(x), z), -1), a, 0, 2., S, lambda x: -np.stack([np.cos(x), np.sin(x), 0*x], 1), stakes=(F, .6))
+    near = lambda T: (R(T[..., 2])-np.hypot(T[..., 0], T[..., 1])).max(); E = tris(m, 'f'); mid = E.mean(1)          # the middle of each face, where a chord stands out
+    assert (R(mid[:, 2])-np.hypot(mid[:, 0], mid[:, 1])).max() < .013 < near(tris(m, 'Osier'))-.006
