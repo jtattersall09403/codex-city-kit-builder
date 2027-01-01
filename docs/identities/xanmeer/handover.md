@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall seventh room record clean. Full build, four changed views, then fresh inspection.
+**In hand** — WaterHall seventh build written. Inspect four changed views with ownlook and compare with the study next.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

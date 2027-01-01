@@ -91,3 +91,4 @@
 - Confirmed that stone.hide cuts metre-wide masonry joints straight across the scales. Made a continuous wrapping scale sheet with wider underside plates and integral repeats. Generated at 2048 square.
 - A strand now runs from the wall head over the walk and down the coping in one mesh. The path has 3.01 m headroom across the middle 1.33 m. Mesh finite at 4676 triangles.
 - Recorded the two changes of method in lessons.md. The new tree leaves all furnishing checks clear.
+- The west view shows the continuous flare and the door crop has no cut masonry lines across the scales. Geometry changed on one model. Inspect the throat transition in review.
