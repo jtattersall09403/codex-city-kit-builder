@@ -48,9 +48,7 @@ def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, wel
     A = np.linspace(0, TAU, n+1); inside = lambda a: well and ((a-min(well)) % TAU) < abs(well[1]-well[0])
     for i in range(n):
         a, b = A[i], A[i+1]; cut = inside((a+b)/2); q = [0., r*.5, r-wide-.06] + ([] if cut else [r+.03])
-        m.hull([P(x, s, z) for x in (a, b) for s in (0., q[-1]) for z in (-.28, 0)]) if i % 2 == 0 and not cut else None
-        if i % 2 == 0 and cut: m.hull([P(x, s, z) for x in (a, A[min(i+2, n)]) for s in (0., q[-1]) for z in (-.28, 0)])
-        elif i % 2 == 0: m.hull([P(x, s, z) for x in (a, A[min(i+2, n)]) for s in (0., q[-1]) for z in (-.28, 0)])
+        m.hull([P(x, s, z) for x in (a, b) for s in (0., q[-1]) for z in (-.28, 0)])          # each bin by itself, so that the floor begins where the stair ends
     if floor == 'iwflag': import shapely as sh; from stone import flagged; flagged(m, sh.Point(0, 0).buffer(r+.02, 24), 0., lambda P_, a_, b_: .70+.28*np.clip((r-np.hypot(a_, b_))/.7, 0, 1))
     if floor != 'iwflag': roundboards(m, r, r-wide-.06, inside, seed)
     if stair:

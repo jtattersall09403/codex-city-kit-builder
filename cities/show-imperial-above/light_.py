@@ -52,7 +52,7 @@ def outside():
 
 def tower_room():
     d = Space('LampTower', 'The keeper\'s two rooms', 'home', 'the keeper', 'a spare berth, a hot pot, and the book where every wreck seen from the light is written down')
-    r = 3.75; H2 = 3.6; SA = (.35, 2.95); WELL = (1.05, 3.05); d.put(light.roundroom, (0, 0, 0), r=r, high=H2-.3, holes=((-Q, 'door'), (-.35, 'window'), (3.75, 'hearth'), (-2.35, 'slit')), stair=SA, seed=3, hearth=True); d.put(light.roundroom, (0, 0, H2), r=r, high=3.3, holes=((-.5, 'window'), (1.9, 'window'), (3.9, 'window')), floor='boards', well=WELL, last=True, mat='iwlime', seed=4)
+    r = 3.75; H2 = 3.6; SA = (.35, 2.95); WELL = (1.05, 2.96); d.put(light.roundroom, (0, 0, 0), r=r, high=H2-.3, holes=((-Q, 'door'), (-.35, 'window'), (3.75, 'hearth'), (-2.35, 'slit')), stair=SA, seed=3, hearth=True); d.put(light.roundroom, (0, 0, H2), r=r, high=3.3, holes=((-.5, 'window'), (1.9, 'window'), (3.9, 'window')), floor='boards', well=WELL, last=True, mat='iwlime', seed=4)
     # the stove where the wall gives: a hearth let into the round wall
     a = 3.75; f, row = stone.fireplace(1.25, H2-.25, 4, 'brick'); at = P(a, r-.10, 0); yaw = a-Q; c, s = math.cos(yaw), math.sin(yaw); d.own('KeeperHearth', f, at, yaw); p = row['at']; d.fires.append(dict(row, at=[float(at[0]+c*p[0]-s*p[1]), float(at[1]+s*p[0]+c*p[1]), p[2]], light=True))
     q = -Q; d.put(vault.leaf_wood, P(q, r+.12, .02)+[.59, 0, 0], math.pi, w=1.18, h=2.10, head=.2, name='DoorLampIn', section='door', id='LampTower/lamp'); d.door('lamp', P(q, r+.02, 0), 0, 'outside', 'ARGIaDoorLampIn')

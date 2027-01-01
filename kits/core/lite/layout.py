@@ -162,7 +162,7 @@ def unruly(T, w):
 
 
 def rungs(T, w):
-    """The ladders among a model's members: level bars of one length over one another, a foot apart: [(middle of the lowest, of the highest, along the bars)]."""
+    """The ladders among a model's members: level bars of one length over one another, a foot apart (the slats of a shutter lie a hand apart and are none): [(middle of the lowest, of the highest, along the bars)]."""
     if not len(T): return []
     m, d, L, B = unruly(T, w); k = np.flatnonzero((L > .24) & (L < .95) & (B < .11) & (np.abs(d[:, 2]) < .3)); out = []
     if len(k) < 4: return []
@@ -170,7 +170,7 @@ def rungs(T, w):
     c = connected_components(coo_matrix((np.ones(on.sum()), (i[on], j[on])), (len(k),)*2), directed=False)[1]
     for q in np.flatnonzero(np.bincount(c) >= 4):
         e = k[c == q]; e = e[np.argsort(m[e, 2])]; z = m[e, 2]; gaps = np.diff(z); gaps = gaps[gaps > .05]
-        if z[-1]-z[0] > 1.1 and len(gaps) >= 3 and gaps.max() < .5 and np.std(gaps) < .35*gaps.mean(): out.append((m[e[0]], m[e[-1]], d[e[0]]))
+        if z[-1]-z[0] > 1.1 and len(gaps) >= 3 and .15 < gaps.mean() and gaps.max() < .5 and np.std(gaps) < .35*gaps.mean(): out.append((m[e[0]], m[e[-1]], d[e[0]]))
     return out
 
 

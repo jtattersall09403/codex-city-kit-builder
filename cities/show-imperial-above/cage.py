@@ -24,7 +24,7 @@ def pit():
     for a, r, n_ in ((2.1, 3.9, 4), (.3, 4.1, 3), (4.4, 3.6, 5), (5.5, 2.6, 3)):          # gnawed bones, trodden in
         for i in range(n_): p = P(a+g.normal(0, .10), r+g.normal(0, .25), -.05); v = g.uniform(0, 3); L = g.uniform(.10, .22); e = np.array([math.cos(v), math.sin(v), .05])*L; dress.limb(m, [p-e, p, p+e], [.030, .016, .028], 6, np.array([1.5, 1.42, 1.2]))
     for a, r, w_ in ((.9, 3.0, .7), (3.5, 2.2, .55), (5.0, 3.7, .6)):                    # dark where it was wet
-        A_ = np.linspace(0, math.tau, 15); q = P(a, r, -.055); R_ = [w_*g.uniform(.55, 1.1) for _ in A_[:-1]]; [m.tris('iwsand', [[q, q+P(A_[i], R_[i], -.004), q+P(A_[(i+1) % 14], R_[(i+1) % 14], -.004)]], [[(.5, .5), (.5+.1*math.cos(A_[i]), .5+.1*math.sin(A_[i])), (.5+.1*math.cos(A_[i+1]), .5+.1*math.sin(A_[i+1]))]], np.array([[[.34, .22, .16], [.80, .68, .55], [.80, .68, .55]]])) for i in range(14)]
+        A_ = np.linspace(0, math.tau, 15); q = P(a, r, -.055); rag = [w_*g.uniform(.55, 1.1) for _ in A_[:-1]]; [m.tris('iwsand', [[q, q+P(A_[i], rag[i], -.004), q+P(A_[(i+1) % 14], rag[(i+1) % 14], -.004)]], [[(.5, .5), (.5+.1*math.cos(A_[i]), .5+.1*math.sin(A_[i])), (.5+.1*math.cos(A_[i+1]), .5+.1*math.sin(A_[i+1]))]], np.array([[[.34, .22, .16], [.80, .68, .55], [.80, .68, .55]]])) for i in range(14)]
     d.own('PitFloorLitter', m, section='mending')
     # what hangs and lies about
     for i, a in enumerate((math.radians(-112), math.radians(-67.5), math.radians(157.5), math.radians(22.5))): d.lamp(f'post{i}', P(a if i else math.radians(-112.5), 4.76, 2.35), a+Q if i else math.radians(-112.5)+Q)

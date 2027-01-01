@@ -80,7 +80,7 @@ def gateroom():
     d.put(stone.room, (0, 0, 0), w=w, d=dd, h=hh, holes=HO, finish='brick', floor='boards', seed=4, dado=1.05)
     m = stone.wall(dd, hh+.1, .42, [hole(1.6, 'doorway', 0., 1.5, 2.55, glass=False), hole(4.3, 'window', 1.2, 1.3, 1.3, glass=False)], 'brick', inside='brick', seed=6, foot=-.1, clip=False, dado=1.05, proud=.1, cracks=.6); d.own('GateStrongWall', m, (7.5, dd, 0), -Q)
     import watch
-    d.put(watch.pengate, (7.72, dd-1.6, .02), -Q, w=1.44, h=2.02, state='shut', section='iron', seed=2)
+    d.put(watch.cagegate, (7.72, dd-1.6+.72, .03), -Q+1.75, w=1.40, h=2.06, section='swing', seed=2)          # it stands open, for who has the key
     f, row = stone.fireplace(1.5, hh, 2, 'brick'); at = (4.6, dd-.02, 0); d.own('GateHearth', f, at); d.fires.append(dict(row, at=[row['at'][0]+at[0], row['at'][1]+at[1], row['at'][2]], light=True))
     d.put(home.gatewinch, (4.2, 1.0, 0), 0, section='fixed', w=2.5, high=2.95)
     d.put(vault.leaf_wood, (.10, 3.1-.59, .02), Q, w=1.18, h=2.12, head=.2, name='DoorGateRoomIn', section='door', id='GateRoom/gateroom'); d.door('gateroom', (.06, 3.1, 0), 90, 'outside', 'ARGIaDoorGateRoomIn')
@@ -115,7 +115,7 @@ def barracks():
     for i, (x, h_) in enumerate(((10.4, 1), (12.95, 2))): d.put(dress.pegrail, (x, .02, 0), math.pi, seed=i, wide=1.4, z=1.9, hang=h_, section='fixed')
     d.put(dress.armsrack, (5.35, .03, 0), math.pi, wide=1.5, section='fixed'); d.put(dress.shelf, (2.2, dd-.02, 0), 0, wide=1.7, high=1.5, boards=2, seed=1, section='fixed')
     for b in range(2): d.reserve(f'shelf{b}', 'top', (2.2, dd-.16, 0), 0, (1.6, .24, 1.5+.42*b)); d.goods(f'shelf{b}-on', {'on': f'shelf{b}'}, [['crock', 'bowl', 'ewer', 'pot', 'crock#2'], ['bottle', 'candle', 'salt', 'food wine bottle', 'glazed pot']][b], ('crocks, a bowl and a ewer', 'bottles, a candle and the salt')[b], 'the garrison', 'kitchen', 'full')
-    m = Mesh(); dress.line(m, (12.9, .5, 3.0), (13.1, 4.6, 3.0), 5, 11, sag=.2); dress.line(m, (.7, 4.6, 3.0), (2.9, 5.1, 3.0), 4, 12, sag=.15, long=(.3, .5), wide=(.25, .4)); d.own('BarracksWash', m, section='mending')
+    m = Mesh(); dress.line(m, (12.9, .03, 3.0), (13.1, dd-.03, 3.0), 6, 11, sag=.2); dress.line(m, (.04, 4.55, 3.0), (3.0, dd-.03, 3.0), 4, 12, sag=.15, long=(.3, .5), wide=(.25, .4)); d.own('BarracksWash', m, section='mending')
     for i, (at_, yaw) in enumerate((((7.0, dd-.05, 0), 0.), ((15.35, 3.9, 0), -Q))): d.put(dress.wallroots, at_, yaw, seed=i+1, n=8, high=3.6, section='marsh')
     for i, (x, y) in enumerate(((3.9, 1.0), (6.5, 1.5), (11.2, 2.4), (13.4, 1.6))): d.put(dress.litter, (x, y, .005), i, seed=i % 3, r=.9, n=110, section='mending')
     for id, at_, yaw in (('door', (2.5, .06, 2.5), math.pi), ('mess', (5.9, dd-.06, 2.5), 0.), ('arch', (ax+.62, 4.9, 2.5), Q), ('far', (11.05, .06, 2.55), math.pi)): d.lamp(id, at_, yaw)

@@ -36,7 +36,7 @@ def spaces(name):
         seen = {}; [seen.setdefault(r['key'], r) for r in q.refs]; s.update({k: 1 for k in seen})
     P = {k: m for k, m in K.items() if 'TreeStandIn' not in k}; lean(P, {r['key'] for r in out.refs})
     shade.place(P, [(k, ((int(hashlib.sha1(k.encode()).hexdigest()[:6], 16) % 4096)*60., (int(hashlib.sha1(k.encode()).hexdigest()[6:12], 16) % 4096)*60., 0), 0., 1., k) for k in P], low=.42, reach=1.6, skip=('iwleaf', 'iwmoss', 'iwfibre'))
-    out.scene = {k: v for k, v in S.items() if k not in ('outside', 'rooms', 'land')}; X = np.arange(-HALF, HALF+1, 1.5); Z = S['land'] if 'land' in S else out.shape; Gx, Gy = np.meshgrid(X, X); z = Z(Gx, Gy)
+    out.scene = {k: v for k, v in S.items() if k not in ('outside', 'rooms', 'land')}; X = np.arange(-HALF, HALF+1, 1.); Z = S['land'] if 'land' in S else out.shape; Gx, Gy = np.meshgrid(X, X); z = Z(Gx, Gy)
     KEEP.mkdir(parents=True, exist_ok=True); rec = lambda q: dict(name=q.name, refs=q.refs, fires=q.fires, lights=q.lights, plants=q.plants, water=q.water, doors=q.doors, trees=q.trees, outside=q.outside)
     # the workings' names say Wrk; this kit's models are its own files
     (KEEP/f'{name}.pkl').write_bytes(pickle.dumps(dict(pieces=K, out=rec(out), rooms=[rec(q) for q in rooms], scene=out.scene, z=z, x=X, bad=bad))); return name, bad
@@ -64,7 +64,7 @@ def main(a):
         for n, b in ex.map(spaces, todo): print(f'{n}: {len(b)} faults in its furnishing, {time.time()-t0:.0f} s', flush=True); bad += b
     S = {n: pickle.loads((KEEP/f'{n}.pkl').read_bytes()) for n in names if (KEEP/f'{n}.pkl').exists()}; P = {}; [P.update(s['pieces']) for s in S.values()]
     B, R, FI, LI, PL, WA, DO, SC, TR = {}, [], [], [], [], [], [], [], []; w = lambda p, o: [round((p[0]+o[0])*U, 1), round((p[1]+o[1])*U, 1), round(p[2]*U, 1)]; near, away, outdoors = [], [], set()
-    x0 = min(AT[n][0] for n in S)-HALF; x1 = max(AT[n][0] for n in S)+HALF; X, Y = np.arange(x0, x1+1, 1.5), np.arange(-HALF, HALF+1, 1.5); H = np.full((len(Y), len(X)), -1.6)
+    x0 = min(AT[n][0] for n in S)-HALF; x1 = max(AT[n][0] for n in S)+HALF; X, Y = np.arange(x0, x1+1, 1.), np.arange(-HALF, HALF+1, 1.); H = np.full((len(Y), len(X)), -1.6)
     for n, s in S.items():
         o = AT[n]; q = s['out']; outdoors |= {r['key'] for r in q['refs']}
         for r in q['refs']: R.append(dict(id=f"ia/{hashlib.sha1(r['id'].encode()).hexdigest()[:14]}", key=r['key'], section=f"{n} {r['section']}", pos=w(r['at'], o), turn=round(-r['yaw'] % (2*math.pi), 4), scale=r['scale']))
@@ -72,7 +72,7 @@ def main(a):
         TR += [dict(id=f'{n}-tree-{i}', kind='tree', at=w((x, y, z), o), tall=round(h, 1)) for i, (x, y, z, h) in enumerate(q['trees'])]
         WA += [dict(outline=[w((*p, 0), o)[:2] for p in v['outline']], level=round(v['z']*U, 1), kind=v.get('kind', 'marsh')) for v in q['water']]
         for d in q['doors']: p, v = d['position'], d['arrival']; DO.append(dict(slot=d['slot'], building=n, kind='entry', key=d['leaf'], pos=w(p, o), turn=round(-p[3] % (2*math.pi), 4), arrival=[*w(v, o), round(-v[3] % (2*math.pi), 4)], facing=round(-v[3] % (2*math.pi), 4)))
-        i = np.rint((s['x']+o[0]-X[0])/1.5).astype(int); H[:, i] = s['z'][:len(Y)]
+        i = np.rint((s['x']+o[0]-X[0])).astype(int); H[:, i] = s['z'][:len(Y)]
         e = s['scene']; SC.append(dict(id=e['id'], title=e['title'], peoples=PEOPLE, review=e['review'], line=e['line'], centre=list(o), radius=e['radius'], rooms=[v['name'] for v in s['rooms']], start=[e['start'][0]+o[0], e['start'][1]+o[1], round(float(s['z'][int(np.argmin(np.abs(s['x']-e['start'][1]))), int(np.argmin(np.abs(s['x']-e['start'][0])))]), 2)+.05, e['start'][2]], hour=e['hour'],
                   views=[dict(name=v[0], **({'room': v[1]} if v[1] else {}), eye=list(v[2]) if v[1] else [v[2][0]+o[0], v[2][1]+o[1], v[2][2]], look=list(v[3]) if v[1] else [v[3][0]+o[0], v[3][1]+o[1], v[3][2]], lens=v[4]) for v in e['views']], stands_for=e['stands_for'], covers=e.get('covers', []), props='imp'))
     for k, m in P.items():                                                # a wall with a window in its name is no shelf: nobody lays goods on what is longer than 4.6 m
