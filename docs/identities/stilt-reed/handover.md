@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, place.py --quick wrote 107 models and explore.py packed lake-table at 23.3 MB with 213 loose things. Next layout checks and wide.py --both lake, then the rooms.
+In hand, takeable.json covers the 41 inherited images. The toy hull and mast have collision. RoofHouse still has zero furnishing faults. Layout had zero findings on c06c19452. Next inspect the lake exterior and rooms, then repeat checks after the full build.
 
 ## For the lead
 

@@ -85,5 +85,23 @@
    "Journey to Baan Malur.esp:019DA9"
   ],
   "why": "the held sheets are leather and netch leather, brown and hairy-edged; nobody holds rubber, which is this people's whole trade"
+ },
+ {
+  "id": "toy-sailboat",
+  "name": "Pilot’s toy sailboat",
+  "kind": "misc",
+  "model": "Argonia\\StiltReed\\ARGSrdDRoofHouseBoat.nif",
+  "size": [
+   0.59,
+   0.18,
+   0.51
+  ],
+  "weight": 2.0,
+  "value": 18,
+  "like": [
+   "HearthFires.esm:00C1DE",
+   "King of the Murkmire.esp:19DFC9"
+  ],
+  "why": "A pilot teaches a hatchling the names of hull parts. The held turtle and rag doll have neither strakes nor rigging and there is no toy boat in the held list."
  }
 ]

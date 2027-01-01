@@ -794,7 +794,7 @@ def RoofHouse(r):
         r.rec["plants"].append(dict(kind="leafy", id=f"sill-{i}", at=[x, y, 1.04], tall=(.40, .36, .30, .38)[i], turn=i*1.3, why="what grows on a pilot's sill"))
         r.rec["plants"].append(dict(kind="leafy", id=f"sill-b{i}", at=[x+.02, y-.01, 1.03], tall=(.28, .25, .34, .26)[i], turn=i*1.3+2.1, why="and more of it in the same pot"))
     d("StoveBrick", ROOF_STOVE[1], (1.86, -1.86, 0), -P2, "the brick it stands in")
-    d("Boat", lambda: hang.sailboat(.50, 3), (2.22, -.12, 1.0), P2+.1, "the boat the hatchling is making")
+    d("Boat", lambda: hang.sailboat(.50, 3), (2.22, -.12, 1.0), P2+.1, "the boat the hatchling is making", item="argonian-stilt-reed:toy-sailboat")
     d("Wood", lambda: lodge.splitlogs(.46, .40, 3, 4), (2.02, -1.14, 0), E, "split wood for the stove")
     d("Kindling", lambda: lodge.kindling(.42, 26, 2), (1.34, -1.36, 0), .5, "kindling, dropped where it is wanted")
     d("Irons", lambda: hang.fireirons(.56, 0, 1.35, 1.5), (1.47, -1.56, .655), E, "her shovel and tongs")

@@ -37,7 +37,7 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 | `pelt.py` | worked skins with their sewn seams: a spotted fur, tanned leather, leather gone dark |
 | `mire.py`, `slough.py` | trodden ground: a silt landing in swells and tongues, and a wet path with prints, ruts and puddles; both lie over any height you give them |
 | `shore.py` | what lies where water meets ground: lily pads, snags, rushes, the line the last flood left, roots down a wall, rungs of a slip |
-| `items.json` | the kit's own five items: four hung bunches and the sheet of raw rubber |
+| `items.json` | the kit's own six items: four hung bunches, a toy sailboat and the sheet of raw rubber |
 | `room.py`, `assemble.py` | one furnished room; one outdoor scene with its doors, fires and lights |
 | `sets.py`, `furnish.json` | the furnishing sets of the eight peoples |
 

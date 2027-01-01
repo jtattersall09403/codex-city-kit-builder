@@ -1533,6 +1533,10 @@ def sailboat(l=.46, seed=0, col=(.30, .62, .50)):
         craft.coils(m, yard[0]*(1-t)+yard[2]*t-Z*l*.02, l*.036, 2, REED, .0022, 6, .8, t)
     for p in (V(-.50*l, 0, l*.27), V(.53*l, 0, l*.28), V(-.06*l, B(-.12), l*.19), V(-.06*l, -B(-.12), l*.19), V(.18*l, B(.36), l*.20), V(.18*l, -B(.36), l*.20)):
         craft.rope(m, [p, V(.06*l, 0, h*.93)], .0021, REED, sides=3, tail=False, col=.9)
+    # A toy the player can pick up. The flat keel keeps it upright at rest.
+    m.hull([V(x*l,y*l,z*l) for x,w,z in ((-.34,.049,0),(.34,.049,0),(-.52,.02,.21),
+                                         (0,.166,.18),(.52,.02,.21)) for y in (-w,w)])
+    m.solid((.06*l,0,.57*l),(.034*l,.034*l,.83*l))
     return m
 
 
