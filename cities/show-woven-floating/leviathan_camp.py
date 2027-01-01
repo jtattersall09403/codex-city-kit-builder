@@ -472,7 +472,7 @@ def rib_hall():
     r.litter(P, 330, lambda g: (lambda u, k: tuple((path.at(u)[0]+path.at(u)[2]*path.at(u)[3]*k)[:2]))(g.uniform(.03, .97), g.uniform(-.9, .9)), 6, .38)
     for u, o in ((.355, .55), (.795, .62)):
         p, f, l, w, h = path.at(u)
-        r.add(F.curtain(P, 2*w-.35, 2.05, int(u*9), open_=o), p, math.atan2(l[1], l[0]))
+        r.add(F.curtain(P, 2*w-.35, 2.05, int(u*9), "bark", open_=o), p, math.atan2(l[1], l[0]))
     q, a = at(.245, -1, .50)
     r.add(F.counter(P, 1.7, .56, .86, 3), q+(path.at(.245)[2])*.55, a+math.pi, id="counter")
     q, a = at(.44, -1, .46)
@@ -485,7 +485,7 @@ def rib_hall():
     e_ = (path.at(.985)[0]-path.at(.985)[1]*.72)*[1, 1, 0]          # it stands on a post, lashed
     works.pole(m, e_, e_+Z*1.52, .065, P.wood, seed=3)
     craft.bind(m, e_+Z*1.34, Z, .066, 5, P.fibre, .014)
-    for i, u in enumerate((.15, .36, .82)):
+    for i, u in enumerate((.21, .40, .82)):
         r.lamp(F.lamp(P, "rope", .55, i), path.at(u)[0]+Z*(path.at(u)[4]-.25), i*1., f"lamp{i+1}")
     g = np.random.default_rng(8)
     for i, u in enumerate((.19, .31, .47, .63, .69, .77, .90)):         # herbs and joints hung to dry from the purlins
@@ -494,6 +494,7 @@ def rib_hall():
         for j in range(3):
             a = q+f*(j-1)*.26
             craft.rope(m, [a, a-Z*.2], .009, P.fibre, sides=3, tail=False)
+            r.hold(a)
             TH.hang(m, f"HungHerb{(i+j) % 5}" if (i+j) % 3 else "HungMeat0", a-Z*.2, float(g.uniform(0, 6)))
     r.day("smoke-hole", path.at(.55)[0]+Z*3.3, 5., .8, what="the day in the smoke hole")
     for i, b_ in enumerate(("bed1", "bed3", "bed6")):

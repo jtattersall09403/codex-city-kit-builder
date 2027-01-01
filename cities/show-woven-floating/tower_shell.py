@@ -328,7 +328,7 @@ def tower_hall():
         m.add(works.ladder(z1, P.wood, P.fibre, w=.40, lean=.10, past=.45), W.spin(a_)*(T.radius(z1)-1.60)+Z*z0_, a_-TAU/4)
     for i, (a_, z) in enumerate(((.15, 5.35), (.45, 5.6), (.80, 5.3), (2.35, 4.4), (2.9, 5.3), (3.5, 4.5), (4.9, 5.3), (5.7, 4.6), (6.1, 5.4))):          # what the marsh gives, drying in armfuls where the smoke goes by
         p = under(a_, z, .62)
-        craft.rope(m, [p+W.spin(a_)*.40+Z*.12, p], .009, P.fibre, sides=3, tail=False)
+        craft.rope(m, [p+W.spin(a_)*.62+Z*.12, p], .009, P.fibre, sides=3, tail=False)
         TH.hang(m, "HungHerb4", p, i*1.3)
     W.mud_foot(m, P, T, .95, 3, gap=(-TAU/4-.36, -TAU/4+.36))
     r.add(F.round_shelf(P, R-.24, .92, 1.62, (.50, .98, 1.46), .40, 4, radius=lambda z: T.radius(z)-.20), id="stores")
@@ -398,6 +398,8 @@ def basket_room():
     r.litter(P, 95, lambda g: (lambda a, d: None if math.hypot(d*math.cos(a)-w[0], d*math.sin(a)-w[1]) < .85 else (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.8*math.sqrt(g.uniform(.05, 1))), 6, .5)
     r.glow("well-glow", [*w, -.55], (.30, .95, .62), 1.6, .3, "the day that comes up through the ford")
     m.add(F.net(P, 1.2, .9, 6, posts=False), W.spin(1.1)*2.35+Z*1.55, 1.1-TAU/4)
+    for e_ in (-.58, .58):                                 # both its corners tied off to the wall behind
+        r.hold(W.spin(1.1)*2.35+W.spin(1.1+TAU/4)*e_+Z*2.55, way=W.spin(1.1))
     r.waters.append(dict(id="ford", at=[*w, -1.05], radius=A.WELL, colour=[.07, .32, .22], what="river water, a crocodile's length down"))
     r.lamp(F.lamp(P, "rope", 1.3, 3), (-1.15, .55, 4.2), 0., "lamp1")
     r.lamp(F.lamp(P, "rope", .5, 4), (1.45, .25, 3.35), 0., "lamp2")
@@ -452,7 +454,7 @@ def shell_room():
         m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))
     for i, (a, z) in enumerate(((1.18, 2.7),)):
         m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
-        r.hold(T.at(a, T.height(z), -.42))
+        r.hold(np.asarray(T.at(a, T.height(z), -.42))-Z*.04)
     r.stores(P, 3.62, 2.62, 2, 3)
     r.dress("Netting", *L_.wall(T, 1.72, 2.25, .06)), r.dress("Coils", *L_.wall(T, 3.05, 1.72, .16)), r.dress("Baskets", *L_.wall(T, 1.02, .02, .10))
     m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)

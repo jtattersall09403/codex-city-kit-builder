@@ -406,14 +406,14 @@
      "name": "the long house",
      "room": "RibHall",
      "eye": [
-      -5.7,
-      -1.95,
-      1.6
+      -7.2,
+      -1.55,
+      1.55
      ],
      "look": [
-      0.4,
-      0.5,
-      1.15
+      -1.5,
+      0.35,
+      1.2
      ],
      "lens": 17
     },
@@ -544,8 +544,8 @@
      "name": "the inn from its door",
      "room": "LanternRoom",
      "eye": [
-      0.7,
-      -4.0,
+      0.15,
+      -4.05,
       1.7
      ],
      "look": [

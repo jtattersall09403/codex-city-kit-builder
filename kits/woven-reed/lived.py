@@ -202,6 +202,7 @@ def _bag(m, P, at, seed=0, tone=(.40, .27, .17)):
 def _teeth(m, P, at, seed=0, n=7, w=.20):
     X = [at+V(w*(t-.5)*1.6*(1-.2*abs(2*t-1)), -.03, -.26*math.sin(math.pi*t)**.7) for t in np.linspace(0, 1, 9)]
     craft.rope(m, X, .006, P.fibre, sides=3, tail=False)
+    craft.rope(m, [X[0], at+V(0, -.012, .012), X[-1]], .006, P.fibre, sides=3, tail=False)          # over its peg
     for t in np.linspace(.14, .86, n):
         p = at+V(w*(t-.5)*1.6*(1-.2*abs(2*t-1)), -.035, -.26*math.sin(math.pi*t)**.7)
         k = .075*(1-.4*abs(2*t-1))
@@ -243,7 +244,7 @@ def pegs(P, l=1.8, what=("coil", "bag", "teeth"), seed=0):
     m = Mesh()
     craft.member(m, (-l/2, .02, 0), (l/2, .02, 0), .035, .085, P.wood, "board1", arris=.008, seed=seed, col=.8)
     for x in (-l*.40, l*.40):                                # its two arms run back into the wall behind it
-        works.pole(m, (x, .0, .0), (x, .36, .03), .016, P.wood, sides=5, seed=seed)
+        works.pole(m, (x, .0, .0), (x, .44, .03), .016, P.wood, sides=5, seed=seed)
     n = len(what)
     for i, k in enumerate(what):
         x = -l/2+l*(i+.5)/n
@@ -369,6 +370,7 @@ def _leaf(m, P, p, yaw, seed):
     S_ = np.array([[(.78+4.2*(bow(u+.02, t)-bow(u-.02, t))) for u in U] for t in T]).clip(.5, 1.05)[..., None]*V(1, .97, .90)*g.uniform(.86, 1.)
     face = bool(np.cross(G[3, 4]-G[3, 3], G[4, 3]-G[3, 3]) @ y > 0)
     m.grid(P.vellum, G, UV, S_, True, flip=not face)
+    m.grid(P.vellum, G-y*.014, UV, S_*.80, True, flip=face)          # its back, far enough behind that the two never fight for one depth
     for u in (.16, .84):                                      # split pegs
         q = p+x*(u-.5)*w
         works.pole(m, q+Z*.035, q-Z*.045, .010, P.wood, sides=4)

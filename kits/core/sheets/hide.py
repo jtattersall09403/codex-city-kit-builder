@@ -216,17 +216,18 @@ def figure(name, w, h, k=2):
 def unit2(v): return v/max(np.hypot(*v), 1e-9)
 
 
-def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', None), n=2048, high=1.5):
-    """Six panels, three across and two down, each `high` times as tall as it is wide. The hide's veins and seams stand dark against the lamp."""
+def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', None), n=2048, high=1.5, across=3, drawn=None):
+    """Panels, `across` to a row (six in two rows, or four in one for a tall wall seen near), each `high` times as tall as it is wide. drawn: how many times taller than wide its figures are drawn, where the wall's panel is
+    far taller than they should be: 1. as they are, 1.4 a little drawn up; None fills the panel with them. The hide's veins and seams stand dark against the lamp."""
     N = round(n*max(1., look.tall))                         # made at the wall's own shape, and brought down to the sheet's at the end
     c, h, thick, v = _skin(look, n, (N, n))
     M = np.zeros((N, n), 'f4')
     wob = noise(look.seed+905, 6, 60, 1., shape=(N, n))
-    w, t = n/3, N//2
+    down = len(figures)//across; w, t = n/across, N//down
     for i, f in enumerate(figures):
-        x0, x1, y0 = round(i % 3*w), round((i % 3+1)*w), i//3*t
+        x0, x1, y0 = round(i % across*w), round((i % across+1)*w), i//across*t
         if f:
-            a = figure(f, x1-x0, round((x1-x0)*high))
+            a = figure(f, x1-x0, round((x1-x0)*high) if drawn is None else round(t/drawn))
             a = np.asarray(Image.fromarray((a*255).astype('u1')).resize((x1-x0, t), Image.BILINEAR), 'f4')/255
             M[y0:y0+t, x0:x1] = a
     yy, xx = np.mgrid[:N, :n]
@@ -234,7 +235,7 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
     dry = ease(noise(look.seed+907, 20, 260, .7, shape=(N, n)), .9, 2.4)*.45
     M = M*(1-dry)
     seam = rim = np.zeros((N, n), 'f4'); each = np.ones((N, n), 'f4')
-    if look.laced: c, h, thick, seam, rim, each = _laced_hides(look, c, h, thick, N, n, figures)
+    if look.laced: c, h, thick, seam, rim, each = _laced_hides(look, c, h, thick, N, n, figures, across)
     elif look.sewn:                                           # pieces of many hides: thick at their edges, a dark seam with its stitches between them
         from scipy.spatial import cKDTree
         g = np.random.default_rng(look.seed+31); wx, wy = 26*noise(look.seed+911, 3, 30, 1.3, shape=(N, n)), 26*noise(look.seed+912, 3, 30, 1.3, shape=(N, n))
@@ -262,17 +263,17 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
     return *q, 2., None, glow.clip(0, 1).astype('f4')
 
 
-def _laced_hides(look, c, h, thick, N, n, figures):
+def _laced_hides(look, c, h, thick, N, n, figures, across=3):
     """What `panels` sews when its look is `laced`: look.sewn hides to the height of a panel."""
     from scipy.spatial import cKDTree
     f = lambda k, lo, hi, b=1.3: noise(look.seed+930+k, lo, hi, b, shape=(N, n))
-    yy, xx = np.mgrid[:N, :n]; w, t = n/3, N//2; g = np.random.default_rng(look.seed+33); k = max(1, round(look.sewn)); Q, pale = [], []
-    for p in range(6):
+    yy, xx = np.mgrid[:N, :n]; w, t = n/across, N//(len(figures)//across); g = np.random.default_rng(look.seed+33); k = max(1, round(look.sewn)); Q, pale = [], []
+    for p in range(len(figures)):
         for j in range(k):
-            for i in range(2 if (j+p) % 2 else 1): Q.append(((p % 3+((i+.5)/2 if (j+p) % 2 else .5)+g.uniform(-.13, .13))*w, (p//3+(j+.5+g.uniform(-.20, .20))/k)*t)); pale.append(g.uniform(.92, 1.18) if figures[p] and g.random() < .84 else g.uniform(.12, .32) if g.random() < .74 else .9)
-    Q, pale = np.array(Q), np.array(pale, 'f4'); panel = ((xx//w).astype(int)+3*(yy//t)).ravel(); wx, wy = 20*f(1, 3, 22), 20*f(2, 3, 22); d = np.empty((N*n, 2), 'f4'); i = np.empty((N*n, 2), int); at = np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1)
-    own = np.array([int(min(x//w, 2))+3*int(min(y//t, 1)) for x, y in Q])
-    for p in range(6): o = np.flatnonzero(own == p); s = panel == p; a, b = cKDTree(Q[o]).query(at[s], 2); d[s] = a; i[s] = o[b]
+            for i in range(2 if (j+p) % 2 else 1): Q.append(((p % across+((i+.5)/2 if (j+p) % 2 else .5)+g.uniform(-.13, .13))*w, (p//across+(j+.5+g.uniform(-.20, .20))/k)*t)); pale.append(g.uniform(.92, 1.18) if figures[p] and g.random() < .84 else g.uniform(.12, .32) if g.random() < .74 else .9)
+    Q, pale = np.array(Q), np.array(pale, 'f4'); panel = (np.minimum(xx//w, across-1).astype(int)+across*np.minimum(yy//t, len(figures)//across-1)).ravel(); wx, wy = 20*f(1, 3, 22), 20*f(2, 3, 22); d = np.empty((N*n, 2), 'f4'); i = np.empty((N*n, 2), int); at = np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1)
+    own = np.array([int(min(x//w, across-1))+across*int(min(y//t, len(figures)//across-1)) for x, y in Q])
+    for p in range(len(figures)): o = np.flatnonzero(own == p); s = panel == p; a, b = cKDTree(Q[o]).query(at[s], 2); d[s] = a; i[s] = o[b]
     far = ((d[:, 1]-d[:, 0])/2).reshape(N, n); i0, i1 = (i[:, q].reshape(N, n) for q in (0, 1)); u = n/2048; way = Q[i1]-Q[i0]; way /= np.linalg.norm(way, axis=-1, keepdims=True)+1e-9; side = np.where(i0 < i1, 1., -1.); way *= side[..., None]; run = (-(yy+wy)*way[..., 0]+(xx+wx)*way[..., 1])/(56.*u); s_ = far*side/u          # along the seam and, signed, across it
     slip = np.abs((run-s_/70.) % 1-.5); cord = (1-ease(slip, .15, .21))*(1-ease(far/u, 29, 33)); hole = np.exp(-((far/u-33)/6.)**2)*(1-ease(slip, .16, .30)); lip = np.exp(-((far/u-14)/11.)**2); gap = np.exp(-(far/u/4.5)**2); pull = np.exp(-far/u/46.)*(.5-slip)*2
     each = pale[i0]; skin = 1-each.clip(0, 1); wr = f(3, 20, 150, .9); wr = np.exp(-(wr/.16)**2)*ease(f(4, 2, 10), -.4, 1.); pore = ease(f(5, 150, 700, .3), .8, 2.2); stain = ease(f(6, 3, 24, 1.4), .1, 1.8); grain = f(7, 30, 500, .7)

@@ -211,6 +211,8 @@ def lit_wall(m, S, out, P, bays, seed=0, order=(5, 0, 5, 1, 5, 2, 5, 3, 5, 4), t
     call it twice with the same order, the second with `out` turned."""
     for i in range(bays):
         k = order[(i+seed) % len(order)]
+        two = getattr(P, "lit2", "")                         # two sheets of four tall panels, or one of six: leviathan, heron, tree, plain; boat, fish, plain, plain
+        mat, cell = ((P.lit, (0, 1, None, None, 2, 3)[k]) if k in (0, 1, 4) or k == 5 and i % 3 else (P.lit2, {2: 0, 3: 1, 5: 2+(i//3) % 2}[k])) if two else (P.lit, None)
         x0, y0 = (k % 3)/3, 1-(k//3)/2
         tu, tv = bool((i//len(order)+i//2) % 2) and k in (3, 5), k == 5 and (i//2) % 2 == 1          # a plain hide hangs either way round, a shoal swims either way
         n, h, g = 6, 9, np.random.default_rng(seed*97+i+int(order[0])*13)
@@ -219,5 +221,5 @@ def lit_wall(m, S, out, P, bays, seed=0, order=(5, 0, 5, 1, 5, 2, 5, 3, 5, 4), t
         P_ = np.array([[np.asarray(S((i+u)/bays, t0+(t1-t0)*t), float)+np.asarray(out((i+u)/bays, t))*-.05*math.sin(math.pi*u) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
         N = np.asarray(out((i+.5)/bays, .5), float)
         f = np.cross(P_[0, 1]-P_[0, 0], P_[1, 0]-P_[0, 0]) @ N < 0
-        UV = np.array([[(x0+(.012+.976*(1-u if tu else u))/3, y0-((t if tv else 1-t))*.494-.003) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
-        m.grid(P.lit, P_, UV, np.array([[tone(u, t) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)]), True, flip=bool(f))
+        UV = np.array([[((cell+.016+.968*(1-u if tu else u))/4, 1-((t if tv else 1-t))*.994-.003) if two else (x0+(.012+.976*(1-u if tu else u))/3, y0-((t if tv else 1-t))*.494-.003) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
+        m.grid(mat, P_, UV, np.array([[tone(u, t) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)]), True, flip=bool(f))

@@ -301,7 +301,6 @@ def lantern_room():
     m.add(L_.rolls(P, 3, 1.1, .09, 3, "mat"), W.spin(-.52)*3.75, -.52-TAU/4)
     r.stores(P, .02, 4.02, 3, 5)
     r.dress("Coils", *L_.wall(T, -.42, 1.45, .14)), r.dress("Coils", *L_.wall(T, -.66, 1.05, .14))
-    r.stores(P, 4.80, 3.95, 6, 5)
     r.stores(P, 1.12, 4.05, 8, 4)
     for i, (q, d, t, w_, d_) in enumerate(((.95, 2.6, .4, 1.5, 1.0), (2.2, 2.7, 2.3, 1.4, .9))):
         W.torn_mat(m, P, (d*math.cos(q), d*math.sin(q)), t, w_, d_, .020+.004*i, 23+i, (.8, .6, .7, .65)[i])
