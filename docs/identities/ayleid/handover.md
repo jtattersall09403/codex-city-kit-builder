@@ -94,7 +94,7 @@ The table above records nine successful study comparisons. Each space must also 
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 20 / 22 | 90 | over the scales, the rising ribs |
 | [gemin](studies/own/gemin.json) | 14 / 16 | 90 | root hairs, the crust |
-| [sculptor](studies/own/sculptor.json) | 13 / 19 | 84 | beneath the arch, eye of the ward, into the well, the pillar heads, under the petals, untwisted end |
+| [sculptor](studies/own/sculptor.json) | 18 / 19 | 91 | the pillar heads |
 | [theatre](studies/own/theatre.json) | 11 / 13 | 95 | along the seats, behind the quill |
 
 ## Refreshing the owner's page
