@@ -130,21 +130,22 @@ def on_wall(b, a, z, out=.09):
 GUEST, FAMILY, MINDER = (.66, .67, .54), (.84, .70, .60), (.76, .70, .60)          # the withies of three households: the same outside and in
 
 
-def fur(r, M, berth, along=.3, seed=1, col=(.62, .46, .32), top=.31):
+def fur(r, M, berth, along=.3, seed=1, col=(.62, .46, .32), top=.325):
     """A fur over the foot of a built berth's pallet; `along` metres from its middle."""
     x, y, z, q = berth["position"]
-    hang.pelt(M, (x+along*math.cos(q), y+along*math.sin(q), z+top), q, berth["extent"][1]*.94, 1.1, .20, seed, col)
+    hang.pelt(M, (x+along*math.cos(q), y+along*math.sin(q), z+top), q, berth["extent"][1]*.90, .98, .16, seed, col)
 
 
 def throw(r, M, berth, seed=1, col=(.50, .30, .20), band=(.80, .68, .44), part=.70, top=.265):
     """A woven blanket over a built berth's pallet, turned back at its head as it was left, two bands of another dye in it."""
     x, y, z, q = berth["position"]
     long, wide = berth["extent"][0]*.94, berth["extent"][1]*.90
-    drape.blanket(M, (x, y, z+top-.012), long*.985, wide, rk.WEAVE, (.78, .68, .50), .97, .10, q, seed+5, False, "sacking")          # a tick of coarse stuff over the whole pad
     c_, s_ = math.cos(q), math.sin(q)
-    for k_, (u_, v_, w_, h_) in enumerate(((.385, .02, .40, .19), (.27, -.05, .30, .14))[:1 if seed % 2 else 2]):          # and a bolster stuffed with moss
-        drape.cushion(M, (x+long*u_*c_-v_*s_, y+long*u_*s_+v_*c_, z+top+.005), w_, wide*(.70-.12*k_), h_, rk.WEAVE, q+.06*(k_*2-1), ((.72, .58, .38), (.52, .36, .24))[k_], seed+k_, "sacking", .25, 12)
-    drape.blanket(M, (x, y, z+top), long, wide, rk.WEAVE, col, part, .16, q, seed, True, "wool", [(.16, .24, band), (.30, .33, band), (.62, .70, band)], band)
+    put = lambda u_, v_, h_: (x+long*u_*c_-v_*s_, y+long*u_*s_+v_*c_, z+top+h_)
+    drape.cushion(M, put(0, 0, -.15), long*1.02, wide*1.02, .25, rk.WEAVE, q, (.74, .62, .44), seed+5, "sacking", .06, 20)          # a tick of coarse stuff stuffed with moss, closed all round
+    for k_, (u_, v_, w_, h_) in enumerate(((.385, .02, .42, .20), (.27, -.05, .30, .15))[:1 if seed % 2 else 2]):          # and a bolster
+        drape.cushion(M, put(u_, v_, .055), w_, wide*(.74-.12*k_), h_, rk.WEAVE, q+.06*(k_*2-1), ((.72, .58, .38), (.52, .36, .24))[k_], seed+k_, "sacking", .25, 14)
+    drape.blanket(M, put(0, 0, .045), long*.97, wide*1.03, rk.WEAVE, col, .58, .20, q, seed, False, "wool", [(.16, .24, band), (.30, .33, band), (.62, .70, band)], band)
 
 
 def leaf_in(r, a, w=1.26):
@@ -741,11 +742,11 @@ def egg_gallery():
             rk.tube(ROOTS, Q_, [R_*.6, R_*.42, R_*.3, R_*.12], 7, rk.STRAND, c_*.9, tip=True)
     face_ = lambda a_, h_: (n.skin(a_/3.9, np.clip(h_/3.4, .01, .97)), n.inward(a_/3.9, np.clip(h_/3.4, .01, .97)))
     GM = mesh.Mesh()          # the mat of living roots over the earth, forked and forked again
-    for i in range(58):
-        a_ = g3.uniform(-3.05, 3.05)*3.9
+    for i in range(57):
+        a_ = (g3.uniform(-3.05, 3.05) if i % 3 else g3.uniform(.6, 2.9))*3.9
         if abs((a_/3.9+S-.08+math.pi) % (2*math.pi)-math.pi) < .66:
             continue
-        rk.gripping.grip(GM, face_, (a_, g3.uniform(1.5, 3.1)), rk.ROOT_, g3.uniform(.016, .050), g3.uniform(1.1, 2.4), (g3.normal(0, .5), -1), (0, -.6), 900+i, 4, 2 if i % 3 == 0 else 1, .36, .3, col=rk.LIVE*np.array([.80, .66, .50])*g3.uniform(.6, 1.15), moss=.35, near=i % 2 == 0)
+        rk.gripping.grip(GM, face_, (a_, g3.uniform(1.5, 3.1)), rk.ROOT_, g3.uniform(.012, .042), g3.uniform(1.2, 2.6), (g3.normal(0, .5), -1), (0, -.6), 900+i, 4, 2 if i % 3 == 0 else 1, .36, .3, col=rk.LIVE*np.array([.80, .66, .50])*g3.uniform(.6, 1.15), moss=.35, near=i % 2 == 0)
     r.deco["NestMat"] = mesh.Mesh().add(GM, tuple(c), 0.)
     WM = mesh.Mesh()
     hang.cushions(M, 150, (.06, .24), (rk.MUD,), up=-.55, seed=15, into=WM, drift_=.5, keep=lambda p: p[2] > .15 and p[2] < 2.9 and math.hypot(p[0], p[1]) > 2.6)
@@ -943,20 +944,20 @@ def sedge_lodge():
     rk.wand(M, [(-3.3, 1.15, 2.93), (2.4, 1.15, 2.93)], .018, row="bark", sides=5, col=.75)
     for i, (y, z, rad, dye) in enumerate(((-.9, 1.95, .27, "straw"), (-.25, 2.25, .22, "green"), (.45, 1.9, .30, "brown"), (.2, 1.45, .18, "straw"))):
         hang.hat(M, (4.02, y, z), (-1, 0, 0), rad, dye)
-    for i, (x, z) in enumerate(((1.35, 2.15), (1.72, 2.2), (2.08, 2.12))):
-        hang.trap(l.weave, (x, 2.46, z), (x+.02, 2.50, z-.58-.10*i), .125+.02*(i % 2))
+    for i, (x, z, r_, l_) in enumerate(((1.35, 2.15, .15, .74), (1.74, 2.2, .095, .42), (2.10, 2.12, .125, .58))):
+        hang.trap(l.weave, (x, 2.46, z), (x+.02, 2.50, z-l_), r_)
         rk.wand(M, [(x, 2.50, z), (x, 2.42, z+.3)], .006, row="rope", sides=3)
     hang.hammock(M, (3.98, -2.35, 1.75), (2.35, -2.62, 1.75), .8, .55, 5, "straw", "green")
-    hang.zigzag(M, (2.28, .55), (2.28, 1.95), .12, 1.45, ("green", "straw", "black", "straw"), seed=6)
+    hang.zigzag(M, (1.95, -.62), (3.0, -.62), .12, 1.45, ("green", "straw", "black", "straw"), seed=6)
     for i, (x, y, h, dye) in enumerate(((-3.95, 2.55, 1.6, "straw"), (-3.72, 2.62, 1.35, "green"), (-3.98, 2.25, 1.45, "brown"))):
         hang.rolled(M, (x, y, .01), (x-.04, y+.03, h), .10, dye)
     hang.litter(M, (-.8, 1.9, .004), .85, 70, 7)
     hang.litter(M, (.6, .2, .004), 2.4, 90, 8)
-    hang.hanks(M, (-3.3, -.2, 3.15), (3.3, -.2, 3.15), 13, .42, 23, ("straw", "straw", "brown", "green"))
-    rk.wand(M, [(-3.5, -.2, 3.16), (3.5, -.2, 3.16)], .018, row="bark", sides=5, col=.75)
+    hang.hanks(M, (-3.3, -.62, 3.10), (3.3, -.62, 3.10), 13, .42, 23, ("straw", "straw", "brown", "green"))
+    rk.wand(M, [(-3.5, -.62, 3.11), (3.5, -.62, 3.11)], .018, row="bark", sides=5, col=.75)
     SB = r.deco["SedgeBeds"] = mesh.Mesh()          # two beds of reeds, one over the other, slung out of the way of the day's work
-    hang.slung(SB, (3.96, -.35, 1.72), (2.95, 2.48, 1.78), .78, .30, 25, "straw")
-    hang.slung(SB, (3.90, -.20, 2.34), (2.98, 2.44, 2.38), .72, .24, 26, "brown")
+    hang.slung(SB, (3.96, -.35, 2.20), (2.95, 2.48, 2.24), .78, .30, 25, "straw")
+    hang.slung(SB, (3.90, -.20, 2.72), (2.98, 2.40, 2.72), .72, .24, 26, "brown")
     r.deco['SedgeLodgeIn'] = mesh.Mesh()
     hang.pegs(r.deco['SedgeLodgeIn'], (1.0, 2.60, 1.95), (-.35, 2.60, 1.95), 7, 26, .36)
     sp = lambda i, x, y, look, w, d: r.spot(i, x, y, 0, look, w, d)
@@ -975,7 +976,7 @@ def sedge_lodge():
     fire = trade.firebowl(F, (1.35, .32, 0), .33, 4)
     r.sol.append(axis_box((1.35, .32, .13), (.8, .8, .26)))
     r.fires.append(dict(id="bowl", kind="brazier", at=[round(float(v), 3) for v in fire], width=.56, light=True, shadow=False, own_logs=True, fixture=PRE+"SedgeLodgeFit"))
-    for i, (x, y, rr, h, fill) in enumerate(((.40, 2.38, .22, .52, "withies"), (-2.95, 2.45, .20, .60, "mats"))):
+    for i, (x, y, rr, h, fill) in enumerate(((1.42, 2.46, .18, .52, "withies"), (-2.95, 2.45, .20, .60, "mats"))):
         trade.creel(F, (x, y, 0), rr, h, fill, 40+i)
         r.sol.append(axis_box((x, y, h/2), (2*rr, 2*rr, h)))
     hang.litter(F, (1.0, 1.2, .004), 1.6, 190, 28)
@@ -989,9 +990,11 @@ def sedge_lodge():
     for i in range(70):
         y_ = gs.uniform(1.04, 1.36)
         hang.straw(TU, [(.66+gs.uniform(0, .2), y_, .24), (1.0, y_+gs.normal(0, .03), .26+gs.uniform(0, .05)), (1.38+gs.uniform(-.1, .2), y_+gs.normal(0, .04), .25)], [.006, .010, .004], np.array(hang.DYE[("green", "straw")[i % 3 == 0]])*gs.uniform(.6, 1.))
-    F.add(TU, (-1.15, -.62, 0), 0.)
-    r.sol.append(axis_box((-.13, .58, .15), (1.0, .6, .3)))
+    F.add(TU, (-2.92, .15, 0), 0.)
+    r.sol.append(axis_box((-1.9, 1.35, .15), (1.0, .6, .3)))
     hang.shavings(F, (.35, 1.75, .004), .4, 30, 29, .01, (1.4, 1.3, .9))
+    for i, (x_, y_, q_) in enumerate(((3.504, 1.726, 0.), (3.502, -1.724, 0.), (-3.59, 1.244, math.pi))):          # each bed as its warden left it
+        throw(r, r.deco.setdefault("SedgeCloth", mesh.Mesh()), dict(position=(x_, y_, -.06, q_), extent=(1.86, .86)), 81+i, ((.30, .36, .22), (.50, .32, .20), (.36, .32, .24))[i], ((.78, .66, .40), (.80, .66, .42), (.74, .62, .40))[i])
     lodge_end(r, l, M, 2.8)
     r.gives = [dict(kind="trade", what="pelts bought, woven baskets sold", at=["table", "baskets"]), dict(kind="teacher", what="Archery from the archer", at=["bed-2"])]
     r.views = {"from the door": [[-.4, -2.3, 1.62], [.9, 2.2, 1.1], 15], "at the loom": [[3.0, -1.5, 1.6], [-2.6, 1.6, 1.0], 17]}
@@ -1124,7 +1127,7 @@ def stem_lodging():
     hang.shavings(X, (.9, 2.1, .004), .5, 34, 7, .05, (1.5, 1.42, 1.2))
     for i, z in enumerate((2.74, 6.30)):
         r.lamp(f"lamp-{i}", (-.3, .1, z))
-    fungus.bed(M, [(-2.55, .95, 0, .18), (.8, 2.62, 0, .18), (-1.2, -2.6, 3.2, .18), (2.45, 1.1, 0, .14)], 6, .75, 5)
+    fungus.bed(M, [(-2.55, .95, 0, .18), (-.2, 2.72, 0, .15), (-1.2, -2.6, 3.2, .18), (2.45, 1.1, 0, .14)], 6, .75, 5)
     for i, p in enumerate(((-2.4, .9, .5), (.8, 2.4, .5), (-1.2, -2.4, 3.7))):
         r.glow(f"caps-{i}", p, 2.4, [.66, .92, .84], .22, "glowing caps at the foot of the wall")
     r.door("StemLodging", (0, -a, 0), 0., (0, -a+.95, 0, 0.), True, "out to the landing on the stem")
@@ -1353,6 +1356,12 @@ def trunk_hall():
     rk.wand(X, [(-4.8, -1.35, 2.86), (-2.8, -1.35, 2.86)], .016, row="bark", sides=5, col=.7)
     hang.mobile(X, (-6.3, -.9, 3.2), 5, .7, .13, 10, .5)
     r.fixed = {**getattr(r, "fixed", {}), "ARGRcnTrunkHallHides": "raw skins laced wet into frames that are pegged to the far wall, and the frame of the way up through the roof"}
+    HL = r.deco["TrunkHallLine"] = mesh.Mesh()          # the washing: cloth and a skin thrown over a line along the far bed
+    yl_ = W-.52
+    rk.wand(HL, rk.spline([(-1.15, yl_, 2.28), (-3.6, yl_, 2.16), (-6.0, yl_, 2.28)], 11), .010, row="rope", sides=5, col=.85)
+    for i, (x_, w_, l_, c_) in enumerate(((-1.9, .50, .62, (.58, .30, .20)), (-2.75, .42, .48, (.74, .62, .42)), (-3.55, .56, .66, (.34, .38, .26)), (-4.5, .46, .54, (.64, .46, .30)))):
+        z_ = 2.16+.10*((x_+3.6)/2.4)**2
+        drape.over(HL, (x_-w_/2, yl_, z_+.01), (x_+w_/2, yl_, z_+.01), l_, rk.WEAVE, c_, 61+i, "wool", r=.012, fringe=.04)
     HD = r.deco["TrunkHallHides"] = mesh.Mesh()          # skins stretched against the far end, and the way up through the roof
     for y_, w_, h_, sd in ((-1.25, .82, 1.25, 21), (-.15, .74, 1.10, 22), (1.0, .84, 1.20, 23)):
         trade.stretched(HD, np.array([-L/2+.30, y_, .30]), (1., 0, 0), w_, h_, sd, lean=-.05, col=((.74, .56, .40), (.60, .50, .36), (.80, .66, .48))[sd % 3])

@@ -179,7 +179,7 @@ class Lodge:
                 a_, z = g_.uniform(.03, .97), g_.uniform(.05, .97)
                 q = s.roof(a_, z, k, -.17)
                 rk.wand(s.weave, [q, q+(g_.uniform(-.09, .09), k*g_.uniform(-.04, .16), -g_.uniform(.05, .22))], [.008, .003], row="reed", sides=3, col=g_.uniform(.6, 1.1))
-        day = np.array([.62, .60, .55])
+        day = np.array([.34, .33, .30])
         for a, b, zt in (((-s.l/2, s.w/2), (s.l/2, s.w/2), s.o+.35), ((s.l/2, s.w/2), (s.l/2, -s.w/2), s.gable(1)), ((-s.l/2, -s.w/2), (-s.l/2, s.w/2), s.gable(1)), ((s.l/2, -s.w/2), (dw/2+.1, -s.w/2), s.o+.35), ((-dw/2-.1, -s.w/2), (-s.l/2, -s.w/2), s.o+.35)):
             s.canes(M, a, b, .0, zt, gap=.074, near=s.weave)
             a_, b_ = np.array(a, float), np.array(b, float)          # the day behind them: a hide-pale skin that glows

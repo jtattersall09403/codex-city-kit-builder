@@ -5,11 +5,11 @@
   "egg-bank.jpg"
  ],
  "renders_sha": [
-  "8cb13e58be69ef114f9d6d3126469686bf97ce7a142af957f9df05d1bfe6265f"
+  "caa7c8d1bfb8ec541a61291108eebf60e13ed6abe5411385419ac5f43f74a9cf"
  ],
  "whole": {
-  "says": "Lodge, both bridges, boat and thatch house are as rich as the study. Study is richer on the root arch (twisted dark bark, cushion moss, trailing ivy and ferns; ours is a smooth tan trunk with flat leaf cards) and in the bank and yard (tangled fine roots, fish rack, pots, baskets; ours mostly smooth bare ground).",
-  "score": 91
+  "says": "Lodge and rope bridge are the study's equal. The root arch is smoother with flat leaf cut-outs and fewer ferns and vines, and the house yard has fewer goods.",
+  "score": 90
  },
  "squares": [
   {
@@ -18,13 +18,13 @@
    "ours": [
     0.9,
     2.4,
-    2.8,
+    2.9,
     3.9
    ],
    "render": 1,
-   "there": "cone of poles and weave on the lodge roof",
-   "says": "equal: ours poles, binding and weave are crisp",
-   "score": 100
+   "there": "cone of roped poles over the lodge roof",
+   "says": "Equal: tied poles, cap binding and the woven roof below are as crisp and full; the smoke and pines are not counted.",
+   "score": 98
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     5.0
    ],
    "render": 1,
-   "there": "arch rail rising with treads and roots",
-   "says": "rail equal or richer",
-   "score": 100
+   "there": "arch rail and stair treads beside the crown",
+   "says": "Rail is as rich as the study's, with twisted poles, ropes and treads.",
+   "score": 97
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     4.3
    ],
    "render": 1,
-   "there": "rail and treads at the arch crown",
-   "says": "rail equal; study treads are shaped and curved, ours small square blocks, a small lack",
+   "there": "arch rail and treads at the crown of the trunk",
+   "says": "Rail and treads are the study's equal in form and wear.",
    "score": 96
   },
   {
@@ -59,8 +59,8 @@
    "shows": "trees and sky",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "not counted: trees and sky",
+   "there": "",
+   "says": "not counted: free-standing trees and sky",
    "score": null
   },
   {
@@ -73,23 +73,23 @@
     6.6
    ],
    "render": 1,
-   "there": "woven lodge, door frame, posts, lantern, carved post",
-   "says": "equal in weave, ribs, panes and posts; ours doorway has no hide flap to speak of",
-   "score": 97
+   "there": "woven egg lodge with doorway, posts, lantern, carved post, amber panels",
+   "says": "Equal in weave, ribs and panels; the doorway has only a thin strip of hide where the study hangs a full one, and a dark bar sits oddly above it.",
+   "score": 95
   },
   {
    "square": "B2",
    "shows": "arch left leg with roots, ivy, ferns; lodge side",
    "ours": [
-    2.7,
-    3.8,
+    2.6,
+    3.6,
     5.1,
-    6.7
+    6.6
    ],
    "render": 1,
-   "there": "left leg of the root arch with rail, ivy, lodge side",
-   "says": "study richer: braided dark roots, thick moss and dense ivy; ours smooth tan trunk with flat scattered leaf cards",
-   "score": 85
+   "there": "left leg of the arch with stair rail and hanging leaves",
+   "says": "Study richer: twisting vines wrapped round the trunk, ivy masses and ferns; ours is a smoother trunk with flat dark leaf cut-outs and little undergrowth at the foot.",
+   "score": 81
   },
   {
    "square": "B3",
@@ -101,9 +101,9 @@
     6.7
    ],
    "render": 1,
-   "there": "root arch with growth, hanging roots, rail",
-   "says": "study richer: deep twisted bark, cushion moss, ferns and full ivy trails, fine hair roots; ours streaked smooth surface, cut-out leaves and stiff hanging sticks",
-   "score": 84
+   "there": "arch crown and right leg with moss, hanging roots, ferns, rail",
+   "says": "Study richer: deep ridged vines, thick moss, full ivy trails and fern clumps; ours bark is shallow, moss a flat tint and the leaves small ragged cards.",
+   "score": 83
   },
   {
    "square": "B4",
@@ -115,9 +115,9 @@
     6.8
    ],
    "render": 1,
-   "there": "thatch house with finial, lamp, screens and fire",
-   "says": "house equal: ragged thatch, lattice and finial as rich",
-   "score": 98
+   "there": "thatch house, lantern, woven fences, fire with pot, mound",
+   "says": "Thatch and fences are as rich; ours lacks the fish rack, the big clay pot and the baskets in front, leaving a bare mound.",
+   "score": 85
   },
   {
    "square": "C1",
@@ -126,12 +126,12 @@
     0,
     6.0,
     2.7,
-    8.6
+    8.4
    ],
    "render": 1,
-   "there": "bridge start on roots at the bank",
-   "says": "bridge planks and ropes equal; ours bank roots are thicker and smoother than the study's",
-   "score": 96
+   "there": "bridge start on its post over stilt roots at the bank",
+   "says": "Bridge is equal; ours roots are smooth thick stilts without the fine tangle and broken earth of the study's bank.",
+   "score": 93
   },
   {
    "square": "C2",
@@ -143,9 +143,9 @@
     8.5
    ],
    "render": 1,
-   "there": "plank bridge over a boat",
-   "says": "neither is richer: planks, twisted rope rails and boat as full in form and wear",
-   "score": 100
+   "there": "rope bridge over a plank boat",
+   "says": "Equal: planks, ropes, knots and clinker boat.",
+   "score": 97
   },
   {
    "square": "C3",
@@ -157,24 +157,24 @@
     8.9
    ],
    "render": 1,
-   "there": "bridge planks and rails",
-   "says": "equal: planks, twisted rope and posts as rich",
-   "score": 100
+   "there": "bridge planks and rope rails over water",
+   "says": "Equal or richer in rope and plank grain.",
+   "score": 97
   },
   {
    "square": "C4",
    "shows": "bridge, reeds, bank with roots and driftwood",
    "ours": [
     7.4,
-    6.4,
+    6.3,
     10,
-    10
+    9.4
    ],
    "render": 1,
-   "there": "bridge planks and rails over the bank",
-   "says": "bridge equal",
-   "score": 100
+   "there": "bridge planks and rope rails by the bank",
+   "says": "Bridge is equal; the reeds and roots beyond are bank and plants, not built.",
+   "score": 96
   }
  ],
- "whole_sha": "a8b4db356d9cc40082e99cd1e7b60bdef472fb553675b09c9f30d51f27f3580b"
+ "whole_sha": "0291007ead06ce90e110465c65815c5dc2ebb89531f00e7c9c9eee5dc8931718"
 }

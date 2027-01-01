@@ -5,54 +5,54 @@
   "egg-gallery.jpg"
  ],
  "renders_sha": [
-  "b0a30da5f3e18c3c061fbfdc50625ce7fd1f46cecad4b486f19469381d5251fe"
+  "8148b976bbb32b7bbe59c5fb750a3140253e92d6ec9d98933973f945ca6a2b2e"
  ],
  "whole": {
-  "score": 88,
-  "says": "nests, eggs, basket and great root match; study is richer in the dense rootlet wall, the bead and shell strings, and a wet varied floor with root runners; ours wall and floor are flat even textures"
+  "says": "Great root, nests and baskets match well. The back wall is smooth earth with thinner straighter roots, drips replace the bones, and the pool is flat.",
+  "score": 90
  },
  "squares": [
   {
    "square": "A1",
    "shows": "cord with hanging strings of shells and beads over dense rootlets and thick twisted roots",
    "ours": [
+    3.3,
     0,
-    0,
-    2.9,
+    6.2,
     3.6
    ],
    "render": 1,
-   "there": "twisted roots, thin rootlets, pebbles and leaf tufts on a soil wall",
-   "says": "study has a cord with clear strings of beads and shells over a dense layered mat of rootlets; ours has no such hanging here, a flat bumpy soil wall, sparse straight sticks and pebbles and leaf tufts stuck on it",
-   "score": 74
+   "there": "strings of shells and beads on cords between twisted roots, amber drips, earth behind",
+   "says": "strings and big roots are good; the wall behind is smooth earth with far fewer fine rootlets",
+   "score": 89
   },
   {
    "square": "A2",
    "shows": "bones hung among twisted roots, mossy earth and fine rootlets, small shell string",
    "ours": [
-    2.6,
+    1.8,
     0,
-    5.2,
+    4.4,
     3.6
    ],
    "render": 1,
-   "there": "twisted roots, hung bone shape, cord with small strings, pebbles, tufts",
-   "says": "main roots are good; rootlets are fewer and straighter, the wall flat, the bead strings too thin to read and the bone looks like an amber drip",
-   "score": 85
+   "there": "roots, rootlets, set stones, strings, an amber drip, moss cards",
+   "says": "no bones (a waxy amber drip instead), roots are thin straight sticks, stones and flat leaf moss sit loose on a smooth wall",
+   "score": 83
   },
   {
    "square": "A3",
    "shows": "dense mat of branching rootlets over twisted roots, bones hung",
    "ours": [
-    5.0,
+    4.9,
     0,
-    7.6,
+    7.5,
     3.6
    ],
    "render": 1,
-   "there": "roots, rootlets, cord with strings, amber drip, pebbles",
-   "says": "study has a dense branching curling mat of rootlets in depth; ours straight unbranched sticks over a flat dark wall",
-   "score": 82
+   "there": "twisted roots with thin straight rootlets, strings, amber drip",
+   "says": "no dense branching mat of fine rootlets; thin roots are straight rods on a dark flat wall, no bones",
+   "score": 83
   },
   {
    "square": "A4",
@@ -64,37 +64,37 @@
     3.9
    ],
    "render": 1,
-   "there": "twisted roots, crossed thin sticks, pebbles on soil",
-   "says": "study has forked rootlets, a great slanting root, moss and set pebbles; ours has several alike roots, criss-crossed straight sticks and a bare flat wall",
-   "score": 80
+   "there": "crossed twisted roots, straight twigs, few stones, earth wall",
+   "says": "no great slanting root with forked rootlets; twigs look like straw sticks, no mossy soil with set pebbles, no bone",
+   "score": 82
   },
   {
    "square": "B1",
    "shows": "rooty wall with stone, woven basket with fern, worn stool, folded cloth, bowls, lamp",
    "ours": [
     0,
-    4.2,
+    3.8,
     3.0,
-    8.2
+    8.0
    ],
    "render": 1,
-   "there": "patterned lidded basket, small baskets with plant, box with iron loops",
-   "says": "basket weave is rich; the box with bent rods is a crude block where study has a worn jointed stool, and the wall behind is bare flat soil with no stone or hanging rootlets",
+   "there": "tall patterned lidded basket, fern basket, chest, small basket, bare earth wall",
+   "says": "goods are rich but the wall behind is plain brown earth without hanging roots or stone; nothing low like the stool and cloth",
    "score": 86
   },
   {
    "square": "B2",
    "shows": "egg nests of grass ringed with pebbles, mossy wall, roots, bowls",
    "ours": [
-    2.5,
+    2.4,
     4.4,
     4.9,
-    7.1
+    7.2
    ],
    "render": 1,
-   "there": "egg nests of grass with sticks, pebble rings, fern basket",
-   "says": "equal or richer nests and sticks; pebbles more uniform and white",
-   "score": 96
+   "there": "two grass nests with twigs and eggs, pebble rings, fern basket",
+   "says": "as rich as the study",
+   "score": 98
   },
   {
    "square": "B3",
@@ -106,23 +106,23 @@
     7.1
    ],
    "render": 1,
-   "there": "egg nest, pebble ring, great barked root",
-   "says": "equal or richer nest and root",
-   "score": 96
+   "there": "grass nest with twigs, eggs and pebble ring before the great root",
+   "says": "as rich as the study",
+   "score": 99
   },
   {
    "square": "B4",
    "shows": "great root with furrowed wet grain and a wrapping root, wall behind",
    "ours": [
-    6.4,
-    2.9,
+    6.2,
+    3.0,
     10,
-    6.8
+    7.4
    ],
    "render": 1,
-   "there": "great root with fine bark and wrapping root, thin roots behind",
-   "says": "study has deeper furrows with wet highlights and a mossy wall; ours bark is one fine even grain with shallow relief",
-   "score": 94
+   "there": "great furrowed root with wrapping root, thin roots behind",
+   "says": "root grain is as rich; the wall behind is sparser",
+   "score": 97
   },
   {
    "square": "C1",
@@ -134,23 +134,23 @@
     10
    ],
    "render": 1,
-   "there": "straw-flecked soil floor, box end, fallen twigs",
-   "says": "study floor is dark wet mud with root lines and moss beside a jointed stool and set stone; ours is one even straw texture with a crude box and thin flat twigs",
-   "score": 82
+   "there": "earth floor with thick surface roots, moss patches, chest end",
+   "says": "roots read as flat brown straps laid on the floor; earth is evenly dry and grainy",
+   "score": 93
   },
   {
    "square": "C2",
    "shows": "wet mud floor with root lines, edge of amber pool",
    "ours": [
-    2.6,
+    2.4,
     6.6,
-    5.2,
+    5.0,
     10
    ],
    "render": 1,
-   "there": "straw-flecked floor, pebbles, pool edge",
-   "says": "study mud has root runners, dark wet patches and an amber run; ours is one even dry straw texture",
-   "score": 85
+   "there": "earth floor, roots, small amber puddle in a hollow, pebbles",
+   "says": "nearly as rich; ridged fibrous mounds round the puddle look lumpy and unformed",
+   "score": 94
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "amber pool in a raised soil rim, speckled glossy surface",
-   "says": "study pool has a thick rounded lip and amber runs over a rooted floor; ours has a jagged polygon outline, flat surface with dots and no runs",
-   "score": 91
+   "there": "amber pool sunk in a hollow of fibrous earth",
+   "says": "pool is a flat thin sheet with a jagged outline; no thick rounded rim or runs of amber, and no roots in the floor round it",
+   "score": 88
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "great root flank and floor",
-   "says": "not counted: the study shows the squared front timber, which the builder's notes leave out",
+   "there": "great root",
+   "says": "left out by the builder's notes: the squared timber is not ours to match",
    "score": null
   }
  ],
- "whole_sha": "aaccc331ffa64920d17d2870b6b281a616d62686c1406125f7cb17ea6d83a982"
+ "whole_sha": "ccadf4eeedf1b2e791880bc3e390416b4f1ade954b046aa1963aaf49513772fc"
 }

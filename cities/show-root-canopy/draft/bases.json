@@ -615,12 +615,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHungGuestCloth.nif",
   "sig": "STAT",
   "obnd": [
-   -69,
+   -72,
    71,
-   31,
+   30,
    72,
-   147,
-   62
+   148,
+   66
   ]
  },
  "ARGRcnHungFamilyIn": {
@@ -676,11 +676,11 @@
   "sig": "STAT",
   "obnd": [
    -147,
-   -69,
+   -72,
    31,
-   73,
+   72,
    147,
-   63
+   67
   ]
  },
  "ARGRcnRooRearingTaps": {
@@ -847,7 +847,7 @@
    -161,
    -33,
    273,
-   609,
+   462,
    353
   ]
  },
@@ -1419,11 +1419,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnEggGalleryMouth.nif",
   "sig": "STAT",
   "obnd": [
-   -176,
+   -161,
    -116,
    -34,
    164,
-   411,
+   338,
    247
   ]
  },
@@ -1851,11 +1851,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnNestMat.nif",
   "sig": "STAT",
   "obnd": [
-   -470,
-   793,
+   -479,
+   782,
    -38,
-   76,
-   1291,
+   75,
+   1296,
    237
   ]
  },
@@ -2007,12 +2007,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnMinderLodgeCloth.nif",
   "sig": "STAT",
   "obnd": [
-   -153,
-   -69,
-   31,
-   73,
+   -154,
+   -72,
+   30,
+   72,
    153,
-   63
+   67
   ]
  },
  "ARGRcnSedgeLodgeIn": {
@@ -2045,10 +2045,10 @@
   "obnd": [
    184,
    -26,
-   89,
+   122,
    299,
    175,
-   169
+   193
   ]
  },
  "ARGRcnSedgeLodgeFit": {
@@ -2061,6 +2061,18 @@
    267,
    192,
    133
+  ]
+ },
+ "ARGRcnSedgeCloth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnSedgeCloth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -315,
+   -156,
+   -4,
+   309,
+   157,
+   33
   ]
  },
  "ARGRcnCapCapTurf": {
@@ -2129,7 +2141,7 @@
   "obnd": [
    -382,
    -299,
-   118,
+   110,
    417,
    319,
    674
@@ -2525,7 +2537,7 @@
   "obnd": [
    -675,
    -196,
-   44,
+   45,
    577,
    377,
    424
@@ -2855,6 +2867,18 @@
    154
   ]
  },
+ "ARGRcnTrunkHallLine": {
+  "model": "Argonia\\RootCanopy\\ARGRcnTrunkHallLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -421,
+   122,
+   90,
+   -80,
+   134,
+   161
+  ]
+ },
  "ARGRcnTrunkHallHides": {
   "model": "Argonia\\RootCanopy\\ARGRcnTrunkHallHides.nif",
   "sig": "STAT",
@@ -2871,12 +2895,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnTrunkHallCloth.nif",
   "sig": "STAT",
   "obnd": [
-   -489,
-   90,
-   30,
-   -172,
-   172,
-   66
+   -492,
+   88,
+   32,
+   -176,
+   171,
+   68
   ]
  }
 }

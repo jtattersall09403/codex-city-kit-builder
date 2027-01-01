@@ -594,12 +594,19 @@ def fallen(seed=1, state=DEAD, long=2.6):
 
 def mouth(seed=1, state=LIVE, deep=4.4):
     """The end ring as it is met outside: roots braided into a round lip, and the way in behind it till it is dark. It opens towards -y at the origin."""
-    w = Way([(0, 0, 0), (0, deep*.5, 0), (-.10*deep, deep*.8, 0), (-.28*deep, deep, 0)], seed=seed, state=state).shell()          # it turns, so that nobody sees its end
+    w = Way([(0, 0, 0), (0, deep*.5, 0), (-.10*deep, deep*.8, 0), (-.28*deep, deep, 0)] if deep > 5 else [(0, 0, 0), (0, deep, 0)], seed=seed, state=state).shell()          # it turns, so that nobody sees its end
     w.roots(7 if deep < 5 else 13, (.10, .20))
     M = w.M
     braided(M, (0, .2, 0), math.pi/2, 15, seed, state, (-.95, 1.0), (.10, .25), foot=1.0)
     M.shade(lambda P, N: np.clip(1.15-P[:, 1]/deep*1.0, .10, 1))
     e_ = ring(w.at(w.L-.05), w.a1)
-    for r in (e_, e_[::-1]):          # the dark where it turns
-        M.poly(STRAND, r, None, .015)
+    for r in (e_, e_[::-1]):          # the dark where it turns: earth, which gives no gleam
+        M.poly(MUD, r, None, .0)
+    g = rk.rng(seed*3+1)
+    for i in range(9):          # and roots across it, the last that any light finds
+        x0, x1 = g.uniform(-1.5, 1.5), g.uniform(-1.5, 1.5)
+        y = deep-g.uniform(.15, .8)
+        r_ = g.uniform(.03, .10)
+        q = np.linspace(0, 1, 9)
+        tube(M, spline(np.stack([x0+(x1-x0)*q+.18*np.sin(q*6+i), y+.12*np.sin(q*5+2*i), 2.9-3.1*q*g.uniform(.6, 1.05)], 1), 15), [r_*1.3, r_, r_*.8, r_*.5], 8, STRAND, np.asarray(state)*.30, tip=True)
     return w

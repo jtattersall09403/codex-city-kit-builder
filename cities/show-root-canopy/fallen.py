@@ -77,7 +77,7 @@ def outside():
             u_, l_ = x_+g5.normal(0, .32), g5.uniform(.4, 1.35)
             a_ = -.12
             t_ = np.linspace(0, 1, 8)
-            Q_ = np.stack([u_+g5.uniform(-.3, .3)*t_+.05*np.sin(t_*9+i), 1.0-3.02*math.cos(a_)-.05-.10*np.sin(t_*3), z0+3.02*math.sin(a_)-l_*t_], 1)
+            Q_ = np.stack([u_+g5.uniform(-.3, .3)*t_+.05*np.sin(t_*9+i), 1.0-2.90*math.cos(a_)-.10*np.minimum(t_*6, 1)-.10*np.sin(t_*3), z0+2.90*math.sin(a_)-l_*t_], 1)
             rk.tube(TM, Q_, [.020, .012, .004], 4, rk.STRAND, rk.DEAD*np.array([.9, .74, .56])*g5.uniform(.6, 1.1), tip=True)
     P.put("TrunkMats", 0, 0, 0, 0, "root hair where the earth fell away", TM, True)
     hang.mossy(M, 1., seed=5, sides=-.12, tint=(.52, .74, .30))

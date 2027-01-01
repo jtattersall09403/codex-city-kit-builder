@@ -5,11 +5,11 @@
   "stem-lodging.jpg"
  ],
  "renders_sha": [
-  "8eab668144019e990485dcb62408af2aee20eaf1355c3596dbda20f8f1d978c8"
+  "91d41138f9d6dd72238cba60976fcb465fb2ec16d581edc322d8c31645c1f2d9"
  ],
  "whole": {
-  "score": 93,
-  "says": "ours is as full and has good joinery, mat and hammock; wall, floor and stair share one wavy veneer grain that looks printed and flattens the room, and the main bench is bare and new"
+  "says": "Same room with good mats, beams, lantern and hammock. The work bench is bare, the stair reads grey and rocky, window frames merge into the wall and the foreground lump is crude.",
+  "score": 92
  },
  "squares": [
   {
@@ -18,27 +18,27 @@
    "ours": [
     0,
     0,
-    2.9,
-    3.6
+    3.0,
+    3.8
    ],
    "render": 1,
-   "there": "plank wall, round window head, beam, leaf vine",
-   "says": "study wall has broken bark-like patches and a dark timber window head and post; ours is a wavy plywood veneer with a head in the same grey grain so it barely stands out, and loose black leaves float with no stem",
-   "score": 88
+   "there": "grained wall, window head in carved frame, beam, herb bunch and leaves on post",
+   "says": "frame is the same grey grain as the wall so it barely stands out; the hanging leaves are a few flat dark scraps, not a full vine",
+   "score": 92
   },
   {
    "square": "A2",
    "shows": "beams, ceiling, hung root, lantern",
    "ours": [
-    2.7,
+    2.6,
     0,
     5.6,
-    3.5
+    3.6
    ],
    "render": 1,
-   "there": "beams, boarded ceiling, hung gourd, net, lantern",
-   "says": "equal or richer: beams, boards, net and lantern with ropes",
-   "score": 96
+   "there": "beams, ceiling, hung net, gourd in cage, lantern",
+   "says": "as rich or richer",
+   "score": 99
   },
   {
    "square": "A3",
@@ -46,13 +46,13 @@
    "ours": [
     5.4,
     0,
-    8.0,
+    8.1,
     4.0
    ],
    "render": 1,
-   "there": "net, ring chime, beams, stair treads",
-   "says": "equal: ring chime and net are richer; wall grain swirls by the treads",
-   "score": 95
+   "there": "beams, net swag, chime, stair treads and posts",
+   "says": "as rich as the study",
+   "score": 98
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     4.4
    ],
    "render": 1,
-   "there": "stair treads, posts and rope rail, window head",
-   "says": "study treads show strong end grain and a thick shaped edge against a darker wall; ours are pale lumpy slabs in the wall's own grey, with smeared swirled grain on the wall behind",
+   "there": "spiral treads with rope rail and posts",
+   "says": "treads are grey lumpy slabs that read as rock, with post stubs poking below; study treads are warm, crisp-edged sawn-grain wood",
    "score": 90
   },
   {
@@ -73,28 +73,28 @@
    "shows": "work bench with still, jars, mortar, herbs, scrolls",
    "ours": [
     0,
-    3.0,
+    3.2,
     3.1,
-    6.9
+    7.6
    ],
    "render": 1,
-   "there": "two-tier slatted bench with pots, window, leaves",
-   "says": "study bench is thick worn planks; ours is thin uniform striped slats with sharp new edges and a wholly bare top tier, window surround grain blurred into wall",
-   "score": 87
+   "there": "two-level work bench with a lidded pot and two cups, baskets below, window",
+   "says": "bench tops almost bare; the study bench is dressed with herbs, scrolls and mortar (still and jars not counted)",
+   "score": 80
   },
   {
    "square": "B2",
    "shows": "tool rail, saw frame, shelf, crates, bracket fungi",
    "ours": [
-    2.8,
-    3.4,
-    5.0,
-    6.9
+    3.0,
+    3.0,
+    5.1,
+    6.5
    ],
    "render": 1,
-   "there": "drawknife rail, shelf on brackets, baskets, straw bundle",
-   "says": "study has a varied saw and frame saw, dark ironwork and shelf goods; ours rail repeats thin small tools that read faintly, and a faint see-through slab shows above the floor at the back",
-   "score": 91
+   "there": "tool rail, shelf on brackets with bundles, baskets, reed sheaf",
+   "says": "rail and shelf are good; no fungi on the post and no chests under the shelf, small flat shelf goods",
+   "score": 93
   },
   {
    "square": "B3",
@@ -102,27 +102,27 @@
    "ours": [
     4.6,
     3.5,
-    6.8,
-    6.9
+    7.0,
+    7.0
    ],
    "render": 1,
-   "there": "supper table, stool, rail of hung reeds and cord, tool board, rolled mats",
-   "says": "near equal; the tool board's tools are flat white outlines like drawings and a glow cap floats over the rolls",
-   "score": 94
+   "there": "supper table, stool, bowls, mat rolls, glow caps, hung brooms and canes",
+   "says": "small table and few bowls; the glow caps are tiny and one sits in the air against the mat roll",
+   "score": 92
   },
   {
    "square": "B4",
    "shows": "window and hammock",
    "ours": [
-    6.7,
-    2.8,
-    9.5,
-    5.5
+    6.9,
+    2.6,
+    9.6,
+    5.6
    ],
    "render": 1,
-   "there": "framed window, hammock, hung brush and rings, barrel rim",
-   "says": "equal or richer: netted hammock and hung goods",
-   "score": 96
+   "there": "arched window, rich netted hammock, rope coils, barrel top",
+   "says": "as rich; window frame weak against the wall but hammock richer",
+   "score": 97
   },
   {
    "square": "C1",
@@ -131,26 +131,26 @@
     0,
     6.4,
     3.1,
-    9.7
+    10
    ],
    "render": 1,
-   "there": "under bench: rolled mats, two baskets, shelf end",
-   "says": "baskets and rolls are as good; study has straw litter, a hooped tub and tied sacks giving more variety and wear",
+   "there": "under the bench: mat rolls, two woven baskets, shelf",
+   "says": "good rolls and baskets; no litter of straw on the floor here and two identical rolls",
    "score": 94
   },
   {
    "square": "C2",
    "shows": "floor boards, bench foot, glow caps, herbs, straw",
    "ours": [
-    2.2,
+    2.6,
     6.2,
-    5.0,
+    5.4,
     9.7
    ],
    "render": 1,
-   "there": "floor, fringed woven mat, baskets, straw, bench foot",
-   "says": "richer than the study's plain floor",
-   "score": 97
+   "there": "floor grain, fringed chevron mat, straw tuft, reed sheaf, glow caps",
+   "says": "richer than the study",
+   "score": 100
   },
   {
    "square": "C3",
@@ -162,24 +162,24 @@
     10
    ],
    "render": 1,
-   "there": "floor with fringed mat and straw",
-   "says": "richer: woven mat with bound edge and straw",
-   "score": 98
+   "there": "chevron mat with fringe, straw, floor grain",
+   "says": "richer than the study",
+   "score": 100
   },
   {
    "square": "C4",
    "shows": "rolled mats, barrel, braced crate, straw",
    "ours": [
-    6.7,
+    6.6,
     5.0,
-    9.6,
-    8.5
+    9.4,
+    8.4
    ],
    "render": 1,
-   "there": "barrel, upright rolled mat, wicker hamper, glow caps, straw",
-   "says": "study's tied split-reed rolls and braced plank crate have depth and joinery; ours roll is a smooth cylinder with a printed checker weave and the hamper a plain box",
-   "score": 92
+   "there": "barrel, upright mat roll, hamper, glow caps, straw, faceted stump in front",
+   "says": "the big foreground stump is a plain faceted lump with no form; thinner straw and less packed than crates, rolls and barrel",
+   "score": 89
   }
  ],
- "whole_sha": "69d605df72f2be38f526d5d5aa23d2bfe03077fbdfad360e79a8a2709dd9eb83"
+ "whole_sha": "7597e9af8450566662d93858e23a08793d0dc99d5e030ef6cc283b62ff238eeb"
 }

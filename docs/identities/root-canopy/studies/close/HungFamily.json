@@ -5,10 +5,10 @@
   "hung-family.jpg"
  ],
  "renders_sha": [
-  "3b0b84f31a4463629b2f02029992fb2f3568113dbb69053ae89f09a465a2af7c"
+  "6dcefff6a86de7a3128a21f92d3bc3dd505d1783d86d542c60e5266d77e3306a"
  ],
  "whole": {
-  "says": "Study a little richer: coarse textured bedding and fur, denser varied wattle, deeper shade; ours is full and well built but the beds are smooth and pale and the weave regular.",
+  "says": "Ours is nearly as full and well made: wattle, lashed ribs, skin windows, beds, mat, cradle and lantern all there. Poorer in the bedding (flat folded sheets, card-edged furs) and in a yellower, more uniform weave and washed-out window skins.",
   "score": 91
  },
  "squares": [
@@ -22,50 +22,50 @@
     3.9
    ],
    "render": 1,
-   "there": "skin window with zigzag lacing, rods, lashed post, charm strings, dried bunch, wattle",
-   "says": "Near equal; study skin has darker, deeper mottling and stitched seam rows and denser finer wattle; ours skin is paler and washed out.",
-   "score": 93
+   "there": "window panel, stitched seams, bound post, wattle, strings of charms and a leaf bundle",
+   "says": "Study's skin is more mottled and its charms (teeth, beads, feathers) more varied; ours skin is washed out, charms repeat one bead shape, the leaf bundle is a dark clump. Darker, blotchier skin and mixed charm pieces would raise it.",
+   "score": 90
   },
   {
    "square": "A2",
    "shows": "wattle and bound posts, bow, quiver, window, lantern edge",
    "ours": [
-    1.8,
+    1.9,
     0,
-    4.5,
-    4.4
+    4.7,
+    4.5
    ],
    "render": 1,
-   "there": "wattle, bound posts, rail with rope coil, broom, tube, herbs, window edge",
-   "says": "Study richer: dense tight weave with depth and a carved bow and fletched quiver; ours is an even open lattice and the hung tools are thin plain cylinders and sticks.",
-   "score": 90
+   "there": "wattle, lashed posts, window edge, hung roll, rope, tools, net of gourds",
+   "says": "Wattle and lashings are as built-up as the study's; ours rods are more uniform and yellow, and the hung things are thin small pieces with less bulk than bow and quiver. Bark variation and one larger hung thing would raise it.",
+   "score": 91
   },
   {
    "square": "A3",
    "shows": "faceted hide lantern, skin windows with bound rods, wattle, net",
    "ours": [
-    4,
+    4.1,
     0,
-    7,
-    4.2
+    6.9,
+    4.3
    ],
    "render": 1,
-   "there": "lantern, two skin windows with lacing, wattle, netted gourds, hung strip",
-   "says": "Close; study lantern has stitched hide seams and hardware and warmer mottled panes; ours lantern skin is smoother and panes pale.",
-   "score": 94
+   "there": "lantern, skin windows with bound rods, wattle, net with gourds, hung strip",
+   "says": "Study's skins have deep mottle and its lantern more stitched seams; ours windows are pale and even and the lantern plainer. More mottle and stitching on lantern panels would raise it.",
+   "score": 91
   },
   {
    "square": "A4",
    "shows": "wattle with bound post, herb bunches, hung meat, sack",
    "ours": [
-    7.2,
+    7.3,
     0,
     10,
-    4
+    4.2
    ],
    "render": 1,
-   "there": "herb bunches, rope ring, bound post, wattle",
-   "says": "Study wattle is dense, irregular, mossy; ours reads as a regular open lattice with gaps and repeating rods. Bunches are good.",
+   "there": "wattle, lashed post, hung herb bundles, ropes",
+   "says": "As full or fuller in goods; ours rods are smoother and more regular and the herb leaves read as flat blades. Rougher rods and finer sprigs would raise it.",
    "score": 92
   },
   {
@@ -73,41 +73,41 @@
    "shows": "skin window with stitching and rods, bound post, hung charms",
    "ours": [
     0,
-    2,
     2.6,
-    6
+    2.6,
+    6.4
    ],
    "render": 1,
-   "there": "skin window with lacing, charms, bound post, wattle",
-   "says": "Near equal; ours skin paler with less mottling, post lashing less bold.",
-   "score": 94
+   "there": "stitched skin window, rods, lashed post, hung charms, fur of the bed",
+   "says": "Much the same construction; ours skin is flatter and brighter, the charms simpler. Richer mottle and varied charms would raise it.",
+   "score": 91
   },
   {
    "square": "B2",
    "shows": "wattle, bound post, window, bed head with forked posts and woven base",
    "ours": [
-    2.6,
-    3.4,
+    2.7,
+    3.2,
     5.2,
-    7
+    7.2
    ],
    "render": 1,
-   "there": "wattle, post, hung tools, window, second bed with pillow and fur throw, forked posts",
-   "says": "Study bedding is coarse woven cloth and layered fur; ours pillow and mattress are smooth blank pale blocks and the throw looks like straw.",
-   "score": 89
+   "there": "window, wattle, hung tools, bed head with forked posts, bedding",
+   "says": "Study's pillows are plump stuffed forms with seams on a woven base; ours are flat folded cloth sheets with thin edges. Rounded stuffed pillows and mattress would raise it.",
+   "score": 87
   },
   {
    "square": "B3",
    "shows": "net of gourds, candle shelf on legs, cradle, window",
    "ours": [
-    5.2,
-    2.6,
-    7.6,
-    6.6
+    5.4,
+    3.1,
+    7.9,
+    7
    ],
    "render": 1,
-   "there": "shelf on legs with books and bowl, window, bed end, cradle hood",
-   "says": "Close in joinery; ours shelf top and window are plainer and the shelf carries less.",
+   "there": "candle shelf on legs, cradle, bed end with forked post, window, fur",
+   "says": "Shelf and cradle are the study's equal; ours fur on the bed is a straw-like fringed sheet with less thickness. A softer thicker pelt would raise it.",
    "score": 93
   },
   {
@@ -115,71 +115,71 @@
    "shows": "wattle wall with bound curved post, hung goods above, cradle edge",
    "ours": [
     7.4,
-    2.5,
+    3,
     10,
-    6.5
+    6.8
    ],
    "render": 1,
-   "there": "wattle, bound curved post, hung bunches and rope ring, cradle edge",
-   "says": "Close; study post is lashed at every crossing and the weave is tighter with more shadow depth.",
-   "score": 92
+   "there": "wattle wall with curved lashed post, cradle edge",
+   "says": "Study's post is one solid barked pole with clear cord ties; ours is a bundle of thin sticks with spiky clumped lashings and a coarser even weave. Clean wrapped ties and a solid barked rib would raise it.",
+   "score": 89
   },
   {
    "square": "C1",
    "shows": "near bed: fur, coarse woven bedding, patterned woven side, log frame",
    "ours": [
     0,
-    5.8,
+    6,
     3.4,
     10
    ],
    "render": 1,
-   "there": "near bed: fur throw, folded cover, pale mattress and pillow, woven side, log rail",
-   "says": "Study far richer: coarse burlap weave, plump shaped pads, soft fur. Ours mattress and pillow are smooth stretched pale surfaces, the folded cover is flat angular facets with a hollow gap, the fur has hard black-cut straw edges.",
-   "score": 75
+   "there": "near bed with shaggy pelt, coarse woven bolsters, folded blankets, log frame",
+   "says": "Study's bolsters are plump with soft edges and a patterned side band; ours are stiff flat folded sheets with black edge lines and gaps, and the pelt has a jagged card edge with a dark hole. Stuffed rounded bolsters, a closed soft pelt edge and a visible woven side would raise it.",
+   "score": 78
   },
   {
    "square": "C2",
    "shows": "log bed rail, plank floor, fringed herringbone mat",
    "ours": [
-    2.6,
-    6.2,
-    5.4,
+    2.5,
+    6.3,
+    5.2,
     10
    ],
    "render": 1,
-   "there": "log bed rail, plank floor, herringbone mat with cord border and fringe",
-   "says": "Equal: grain, mat weave and fringe as rich.",
-   "score": 96
+   "there": "log bed rail, forked post, plank floor, bordered herringbone mat, bed edge",
+   "says": "Floor, rail and mat are as rich; ours bed edge at left shows ragged flat bedding and black cut-outs. Closing the bedding edge would raise it.",
+   "score": 92
   },
   {
    "square": "C3",
    "shows": "plank floor, fringed herringbone mat, bed leg, cradle side",
    "ours": [
-    4.8,
+    4.9,
     6,
-    7.4,
+    7.8,
     9.6
    ],
    "render": 1,
-   "there": "plank floor, mat with border and fringe, bed leg, cradle side",
-   "says": "Equal in detail and material.",
+   "there": "plank floor, bordered woven mat with fringe, bed log and leg, cradle",
+   "says": "Equal: planks, logs, mat weave with corded border and fringe, and cradle are as detailed.",
    "score": 96
   },
   {
    "square": "C4",
    "shows": "chest and rope (left out), patterned cradle, wattle base, floor",
    "ours": [
-    6.6,
-    5.6,
-    8.8,
-    8.2
+    6.7,
+    5.5,
+    9.2,
+    8.6
    ],
    "render": 1,
-   "there": "patterned cradle with hood, rockers, wattle base, floor, plain chest stand-in",
-   "says": "Cradle, wall foot and floor as rich as the study's; chest not counted.",
-   "score": 97
+   "there": "patterned hooded cradle, wattle base, lashed post, floor; a plain box stands for the chest",
+   "says": "Cradle, wall foot and floor are as rich as the study's; the chest is left out.",
+   "score": 95
   }
  ],
- "whole_sha": "9d87c1aa79e7c8877b22c3a61a6c1d39d18d4a08a5cdbe8acd99ec1df2cced2b"
+ "whole_sha": "fc605928f90515d6e134de24cc8c0600c6db00afdb19aed11bd0063615ecc36a"
 }

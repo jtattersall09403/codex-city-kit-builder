@@ -5,54 +5,54 @@
   "hung-guest.jpg"
  ],
  "renders_sha": [
-  "6b73dc6583c60a087dda80b52abe37304a9a732cbd0c11aab20d1d2f6b8bf975"
+  "9968ba4820f20b0f88e3c0e0aaeeed2d4b8288b8c72bed1414dd6916fb30ec57"
  ],
  "whole": {
-  "says": "Study a little richer in leafy herbs, lashings at the crossings and small hung things; ours weave, floor and mat are full and well made but the bundles are all one brown straw.",
-  "score": 93
+  "says": "Ours is close: full wattle dome, lashed ribs, laced skins, hammock, bed, mat and floor are as well made. Poorer in the bed's flat tattered bedding, in flat-leaved dry bundles for the herbs, and in a brighter, more uniform weave.",
+  "score": 92
  },
  "squares": [
   {
    "square": "A1",
    "shows": "wattle, bound post, herb bunches with flowers, net edge",
    "ours": [
-    0.8,
-    0,
-    3.4,
-    3.6
+    1,
+    0.3,
+    3.5,
+    3.4
    ],
    "render": 1,
-   "there": "wattle, lashed posts, two hung bundles, hammock edge, window edge",
-   "says": "Study's herbs are two distinct bunches with leaves and coloured flowers; ours are two identical dark brown tassels that read as brooms. Wall and lashings are as good.",
-   "score": 90
+   "there": "wattle, lashed post, two hung herb bundles, hammock end",
+   "says": "Study's bunches are full, with stems, leaves and flower heads; ours are thin flat leaf cards on straight strings that sink into the wall tone. Fuller bunches with flower heads would raise it.",
+   "score": 89
   },
   {
    "square": "A2",
    "shows": "skin window with lacing, slung net, lantern",
    "ours": [
-    1,
+    2,
     0,
     5.4,
-    4.4
+    4.2
    ],
    "render": 1,
-   "there": "rope hammock, laced skin window, lantern, wattle, bundles",
-   "says": "Close; study net is a fine deep mesh, ours a coarse wide diamond lattice over a flat dark fill.",
-   "score": 93
+   "there": "laced skin window, rope hammock, lantern, hung bundles",
+   "says": "Rope hammock and lantern are the study's equal; the study's wide zigzag lacing and skin mottle are clearer than ours thin edge stitching and pale skin. Bolder lacing and deeper mottle would raise it.",
+   "score": 92
   },
   {
    "square": "A3",
    "shows": "lantern, skin window with lacing, strung seed charm, herbs",
    "ours": [
-    4.4,
+    4.6,
     0,
     7.6,
     3.9
    ],
    "render": 1,
-   "there": "lantern, laced window, bead mobile, two stick bundles",
-   "says": "Study charm has larger shaped seed pods that read clearly and leafy herbs; ours charm is thin tiny beads and the two bundles are bare sticks.",
-   "score": 91
+   "there": "lantern, skin window, seed charm mobile, two hung bundles, lashed ribs",
+   "says": "Our charm is as rich; the two small bundles are bare brown twigs where the study has leafy flowering herbs, and the window lacing is faint. Leaf on the bundles would raise it.",
+   "score": 93
   },
   {
    "square": "A4",
@@ -64,37 +64,37 @@
     4.1
    ],
    "render": 1,
-   "there": "lashed post, wattle, stick bundles, rope ring",
-   "says": "Study has leafy herb bunches and a wooden peg rail; ours bunches are bare straw and twig sheaves and there is no peg rail.",
-   "score": 89
+   "there": "wattle, lashed post, reed bundles, coiled rope",
+   "says": "Study's herbs are broad-leaved and volumed; ours are straight flat sticks in sheaves, and the rods are very regular. Leafy sprigs and rougher rods would raise it.",
+   "score": 91
   },
   {
    "square": "B1",
    "shows": "wattle, bound curved post; window opening left out",
    "ours": [
     0,
-    2.6,
+    2.9,
     3.2,
     6.8
    ],
    "render": 1,
-   "there": "hammock, wattle, bound curved post, window edge",
-   "says": "Wattle is as rich; study post and rails are tied with clear rope lashings, ours post runs past the rails mostly unbound.",
-   "score": 93
+   "there": "wattle wall with lashed curved posts, hammock across the top",
+   "says": "Study's weave is finer with vine growth and its post one solid pole with clean ties; ours rods are coarser and evenly spaced and the post is split and shaggy. A solid rib and some growth or wear on the weave would raise it.",
+   "score": 92
   },
   {
    "square": "B2",
    "shows": "laced skin window, bed head, wall",
    "ours": [
-    2.7,
     2.8,
+    3,
     5.3,
-    6.8
+    7
    ],
    "render": 1,
-   "there": "laced skin window, bed head with pillow and forked post, wattle",
-   "says": "Equal within a hair: lacing, bed head and weave as well made.",
-   "score": 95
+   "there": "laced skin window, bed head with forked post, pillows, wall",
+   "says": "Study's pillow is a plump stuffed form and its window edge is boldly laced; ours pillows and bedding are thin folded sheets. A stuffed pillow and wider lacing would raise it.",
+   "score": 90
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7
    ],
    "render": 1,
-   "there": "bed with straw-like fleece and woven cover, window, wattle",
-   "says": "Richer than the study's flat pad in layers, but the fleece is stiff uniform straw strands and the pillow blank.",
-   "score": 95
+   "there": "bed on a log frame with shaggy pelt, skin window, wattle",
+   "says": "Study has a thick rounded mattress with layered, trimmed cloth; ours pelt is a stack of card fringes over a ragged green sheet with wavy holes in its edge. A thick closed mattress and a soft pelt with whole edges would raise it.",
+   "score": 83
   },
   {
    "square": "B4",
@@ -117,26 +117,26 @@
     7.4,
     3,
     10,
-    7.2
+    7
    ],
    "render": 1,
-   "there": "curved post, wattle, bundles, rope ring, candle on shelf",
-   "says": "Study post is lashed at every rail and has a peg rail above; ours post is bare at the crossings.",
-   "score": 92
+   "there": "wattle, lashed post, candle on a shelf",
+   "says": "Candle, shelf and wall are nearly equal; ours post is a thinner ragged pole and the ties read as clumps. Clean wrapped ties would raise it.",
+   "score": 93
   },
   {
    "square": "C1",
    "shows": "wattle foot, sill rail, rib foot, floor, chest stand-in",
    "ours": [
     0,
-    6,
+    6.2,
     3,
-    9.6
+    9.8
    ],
    "render": 1,
-   "there": "wattle foot, sill rail, rib foot, plank floor, plain chest stand-in",
-   "says": "Wall foot and floor as rich; chest not counted.",
-   "score": 97
+   "there": "wattle foot, sill rail, rib foot, plank floor; plain box for the chest",
+   "says": "Wall foot, rib and planks are the study's equal; the chest is a stand-in, not counted.",
+   "score": 96
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     10
    ],
    "render": 1,
-   "there": "herringbone mat with cord and fringe, planks, bed leg",
-   "says": "Ours is as rich or richer than the study's flat mat.",
+   "there": "plank floor, woven herringbone mat with cord border and fringe, bed leg",
+   "says": "Ours mat is richer than the study's flat cloth, floor equal.",
    "score": 100
   },
   {
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "mat, planks, bed rail and post foot",
-   "says": "Ours equal or richer.",
+   "there": "plank floor, woven mat, bed rail and post foot",
+   "says": "Rail, post, planks equal and the mat richer.",
    "score": 100
   },
   {
@@ -171,15 +171,15 @@
    "shows": "stool with pots, wattle, rib feet",
    "ours": [
     7.4,
-    6,
+    6.4,
     10,
     10
    ],
    "render": 1,
-   "there": "three-legged stool, wattle, rib feet; no pots",
-   "says": "Wall and floor equal; ours stool seat is a visibly faceted octagon, flatter than the study's rounded worn one. Pots are the game's and not counted.",
-   "score": 93
+   "there": "three-legged stool, wattle, rib feet, floor; no pots",
+   "says": "Wall, ribs and floor are equal; the stool is a plain stand-in and the pots are loose game things, neither counted.",
+   "score": 96
   }
  ],
- "whole_sha": "6361bfc43fa6087b077010c671238ed95d830efd19d1ff342c2b43e8a4fe9d60"
+ "whole_sha": "5e5d3923670b462b855902a6aaae8fd748e84ef05183b9bf30807d132297daa5"
 }

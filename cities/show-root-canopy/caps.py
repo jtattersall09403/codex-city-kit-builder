@@ -82,7 +82,7 @@ def outside():
     for z_ in (.55, .95):
         rk.wand(M, rk.spline([q_+(0, 0, z_-.05*(i % 2)) for i, q_ in enumerate(Q)], 21), .018, row="rope", sides=5, col=.85)
     for i, (q, z, w_, dd) in enumerate(((1.1, 5.2, 1.6, 2.6), (2.0, 6.4, 1.2, 2.0), (-1.2, 7.6, 1.5, 2.2), (2.9, 4.4, 1.7, 2.4), (.4, 9.2, 1.2, 1.9), (-2.4, 9.6, 1.4, 2.2))):
-        fungus.shelf(M, t.point(q, z, -.15), q, w_, dd, 20+i, lit=i % 2 == 0, thick=.40)
+        fungus.shelf(M, t.point(q, z, -.15), q, w_, dd, 20+i, lit=False, thick=.62, plain=i % 3 != 1, top_=rk.CAP)
     P.put("Shelves", 0, 0, 0, 0, "the landing before the door, and shelves that give light", M, True)
     for key, x, y, r, h, R, hh, seed, gap in (("EastCap", 10.5, 5.5, 1.7, 9.2, 6.2, 2.4, 11, None), ("WestCap", -9.5, 6.5, 1.5, 7.0, 5.0, 2.1, 17, None)):
         q = fungus.stem(r, h, seed, curve=1.2, flare=.8)
@@ -91,7 +91,7 @@ def outside():
         fungus.cap(q.M, q.axis(h*.95), R, hh, seed, 44, r*.8, sag=1., folds=44)
         for i in range(5):
             b, z = i*1.9+seed, 1.6+i*.95
-            fungus.shelf(q.M, q.point(b, z, -.12), b, 1.0, 1.5, seed+i, lit=i % 2 == 0, thick=.30)
+            fungus.shelf(q.M, q.point(b, z, -.12), b, 1.0, 1.5, seed+i, lit=False, thick=.46, plain=i % 3 != 1, top_=rk.CAP)
         hang.stained(q.M, (rk.FLESH,), .85, seed, low=0., foot=1.8)
         P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
     M = mesh.Mesh()

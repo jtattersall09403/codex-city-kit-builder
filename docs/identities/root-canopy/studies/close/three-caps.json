@@ -5,11 +5,11 @@
   "three-caps.jpg"
  ],
  "renders_sha": [
-  "536ccc1bc24575596d891d702558f89051ae4bc1a9c5f26497f0cdfa97cb4939"
+  "1ae57a1930a068cc45a7c413d4d0f21fe9d224d848ff03d297e6e45a0c7abedc"
  ],
  "whole": {
-  "says": "Study richer: furrowed, split stem bark and deeper gills, a crusted fallen trunk with fine roots, a cluttered bank and door foot. Ours has a strong three-cap massing and good cap skin, but smoother stems, funnel-like brackets, antler-like root spikes and smooth mud islets.",
-  "score": 85
+  "says": "Study is richer: deep radiating gills, rough split bark, thick-treaded stair, furrowed fallen log. Ours has the same group and a good jetty and caps, but smooth stretched stems, flat gills, spiky roots and a smooth mound for the log.",
+  "score": 78
  },
  "squares": [
   {
@@ -17,44 +17,44 @@
    "shows": "sky, far tree crowns and a dead snag",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "not counted: sky, far crowns and a free-standing snag",
+   "there": "",
+   "says": "not counted: sky, far crowns and a dead snag",
    "score": null
   },
   {
    "square": "A2",
    "shows": "main cap left half: scaled red skin, torn ragged veil hanging off the rim, grass tufts, deep fine gills running into a barked stem",
    "ours": [
-    2.85,
-    0.6,
+    2.8,
+    0.7,
     4.9,
-    3.9
+    3.8
    ],
    "render": 1,
-   "there": "left half of main cap: scaled skin, grass tufts, veil fringe, gills, stem",
-   "says": "study richer in gill depth and stem bark; ours has fainter, flatter gills and green chime tubes crowding the underside; skin and tufts are equal",
-   "score": 89
+   "there": "left half of main cap: scaled skin, grass, veil spikes, dim gills, green tubes",
+   "says": "Study richer: deep crisp gills running into the stem; ours gills are a flat muddy surface and the veil is a row of flat pale spikes. Skin and grass match.",
+   "score": 72
   },
   {
    "square": "A3",
    "shows": "main cap right half: scaled skin, torn veil teeth, deep gills, copper chime with tubes",
    "ours": [
     4.9,
-    0.6,
-    6.9,
+    0.7,
+    7.0,
     3.9
    ],
    "render": 1,
-   "there": "right half of main cap: skin, veil teeth, gills, two chimes",
-   "says": "study gills are deep ridges with clear light and shade; ours are a faint texture on a smooth dish; ours skin and fringe are equal",
-   "score": 88
+   "there": "right half of main cap with veil spikes, gills, copper-green chime",
+   "says": "Study richer in gill depth and ragged rim; ours gills barely read and the veil is uniform flat triangles. Skin and chime are good.",
+   "score": 74
   },
   {
    "square": "A4",
    "shows": "free-standing tree",
    "ours": null,
    "render": 1,
-   "there": "none",
+   "there": "",
    "says": "not counted: free-standing tree",
    "score": null
   },
@@ -65,26 +65,26 @@
     1.4,
     3.7,
     3.7,
-    6.9
+    6.8
    ],
    "render": 1,
-   "there": "small left cap, fringe, gills, brackets, flared stem",
-   "says": "cap is equal; study brackets are thick shelves with rounded lips, ours are thin pale funnels; ours stem is smoother",
-   "score": 87
+   "there": "small left cap with scaled skin, fringe, gills, brackets, flared stem",
+   "says": "Cap and stem nearly as good; ours brackets are thin flat blue-grey funnels, not thick-footed shelves, and the fringe hides the gills.",
+   "score": 84
   },
   {
    "square": "B2",
    "shows": "main stem with split bark, framed warm windows with hoods, bracket, moulded door frame with lanterns, chime",
    "ours": [
-    3.8,
-    3.5,
+    3.7,
+    3.4,
     5.5,
-    7.2
+    7.4
    ],
    "render": 1,
-   "there": "main stem, window, brackets, door frame, lanterns",
-   "says": "study richer: split, ridged bark with deep cracks, deep-set hooded windows, solid shelf brackets; ours is a smooth striped trunk with flat funnels",
-   "score": 78
+   "there": "main stem with door frame, lanterns, small windows, brackets",
+   "says": "Study richer: split rough bark and large hooded window frames; ours stem is smooth stretched texture with dark blotches, tiny windows and thin funnel brackets.",
+   "score": 68
   },
   {
    "square": "B3",
@@ -96,16 +96,16 @@
     7.2
    ],
    "render": 1,
-   "there": "stem side, window, lamp, rail stair, third cap",
-   "says": "study richer: thick rounded treads, cracked bark; ours treads are thin slats, stem smooth, bracket a pale funnel",
-   "score": 83
+   "there": "stem side with window, lamp, open railed stair, third cap",
+   "says": "Study richer: thick rounded treads and cracked bark; ours stair is thin flat slats and the stem smooth. Third cap and rail are good.",
+   "score": 76
   },
   {
    "square": "B4",
    "shows": "free-standing mossed tree",
    "ours": null,
    "render": 1,
-   "there": "none",
+   "there": "",
    "says": "not counted: free-standing tree",
    "score": null
   },
@@ -113,58 +113,58 @@
    "square": "C1",
    "shows": "clinker rowing boat with ribs and thwarts; red fungi on the stem foot; ferns and shore",
    "ours": [
-    2.6,
-    7.1,
-    4.9,
-    9.0
+    2.0,
+    6.0,
+    4.4,
+    8.8
    ],
    "render": 1,
-   "there": "boat with ribs and thwarts among reeds",
-   "says": "boat, the largest built thing, about equal",
-   "score": 96
+   "there": "left shore with reeds, ferns, rowing boat, stem foot",
+   "says": "Boat and planting are good; ours lacks the red fungi on the stem foot, and reeds are thin bare sticks over a smooth flat shore.",
+   "score": 78
   },
   {
    "square": "C2",
    "shows": "plank jetty on log piles, thick posts, door with lanterns, boats, net, crates",
    "ours": [
-    3.9,
+    3.8,
     6.0,
     5.8,
     8.9
    ],
    "render": 1,
-   "there": "plank jetty, posts, lashings, lanterns",
-   "says": "neither is richer: jetty planks, posts and lashings as worn and solid as the study's",
-   "score": 97
+   "there": "jetty on log posts with lashings, doorway, lanterns, baskets, one boat",
+   "says": "Jetty is the study's equal; ours lacks the second boat and the net heap, and the goods by the door are few and small.",
+   "score": 82
   },
   {
    "square": "C3",
    "shows": "mossy fallen log with furrowed bark, glowing mushrooms, stair foot, jetty post",
    "ours": [
-    5.0,
-    5.8,
-    7.4,
-    8.1
+    5.1,
+    6.2,
+    7.3,
+    8.4
    ],
    "render": 1,
-   "there": "stair foot, fallen trunk with moss, glow mushrooms, logs",
-   "says": "study richer: deeply furrowed bark, ferns growing on the trunk, rich litter bank; ours moss is round blobs, mushrooms tiny, bank smooth bare mud",
-   "score": 74
+   "there": "stair foot, jetty post, mossy fallen log, small glowing mushrooms",
+   "says": "Study richer: deep furrowed bark and a litter of plants and sticks; ours log is a smooth mossed mound with ball-like lumps and few mushrooms.",
+   "score": 67
   },
   {
    "square": "C4",
    "shows": "fallen log's broken end with moss and a spread of gnarled roots into the water",
    "ours": [
-    6.7,
-    5.7,
+    6.6,
+    5.8,
     8.3,
-    8.0
+    8.1
    ],
    "render": 1,
-   "there": "broken end of the fallen trunk with roots",
-   "says": "study richer: split wood and many fine gnarled roots into the water; ours are smooth tapering horns like antlers on a smooth mud mound",
-   "score": 70
+   "there": "log's broken end with stubs and roots over the shore",
+   "says": "Study richer: gnarled twisting roots and split wood; ours roots are straight pointed horn shapes with flat shading and the log end has little bark.",
+   "score": 63
   }
  ],
- "whole_sha": "5ce73ffd0b7187861fb1d9d21683c1ae9657c6b604803299202c97996174e052"
+ "whole_sha": "8afb7aa535b5b022bba35f9862ea2f10480ffba1aee12ed7e1ecab9e84ae5575"
 }

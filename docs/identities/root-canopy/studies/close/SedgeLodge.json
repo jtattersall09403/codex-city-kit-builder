@@ -5,11 +5,11 @@
   "sedge-lodge.jpg"
  ],
  "renders_sha": [
-  "8fd429d164e05f46c9bfac0acac6592a7ee55e8863a103e0c1d7b9de04d8a01d"
+  "48406bbc441579813dbfad39ba331a4c0c96343de7317c34dc7c1b6ffb942673"
  ],
  "whole": {
-  "says": "Study richer: real reed thatch with depth, denser sheaves, two woven hammocks, thick mats and a fuller floor with baskets and beds; ours is flatter in the roof and walls and barer on the right.",
-  "score": 87
+  "says": "Ours has the thatched vault, hung sheaves, loom, screen, fire, mats and hammocks, and in places is as rich. Poorer in hammocks that read as ribbed slats, a straw ceiling that blurs into noise, orange slits through the reed walls, and plain bare beds and empty floor corners.",
+  "score": 90
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.8
    ],
    "render": 1,
-   "there": "lantern, tied bundles and leaf bunches on a rope, reed thatch, ribs",
-   "says": "Bundles nearly as good and more varied; study thatch is real laid reed with depth and dark gaps, ours a flat brush-stroke texture slanting across, and ribs are faintly lashed.",
-   "score": 91
+   "there": "lantern, tied sheaves and leaf bundles on a cord, straw thatch, ribs with lashings",
+   "says": "Study's thatch reads as crisp reed courses and its sheaves are dense; ours thatch is fine straw noise and the leaf bundles are flat cards. Coursed reeds and denser sheaves would raise it.",
+   "score": 92
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3
    ],
    "render": 1,
-   "there": "row of small sheaves and leaf bunches, thatch, ribs",
-   "says": "Study row is dense, thick, full-length sheaves; ours are thinner, smaller and wider spaced, on a flat painted thatch.",
-   "score": 89
+   "there": "row of hung sheaves and leaf bundles, straw thatch, ribs",
+   "says": "Study's sheaves are thick, even-sized and crisp; ours are thinner, sparser and partly lost against a same-toned straw ceiling. Fatter sheaves and darker coursed thatch behind them would raise it.",
+   "score": 90
   },
   {
    "square": "A3",
@@ -50,22 +50,22 @@
     3
    ],
    "render": 1,
-   "there": "thatch, ribs, lantern with bundles through it, leaf bunches, slat wall",
-   "says": "Study has coursed reed on clean lashed curved ribs; ours thatch is flat streaks, ribs weak, and a hanging sheaf cuts into the lantern.",
-   "score": 87
+   "there": "lantern, thatch, ribs, hung bundles, top of the reed wall",
+   "says": "Study's vault shows clear reed courses, poles and lashed curved ribs; ours is blurred straw with faint ribs, and hung bundles run into the lantern. Ribs and purlins that stand out, reed courses, and bundles clear of the lantern would raise it.",
+   "score": 85
   },
   {
    "square": "A4",
    "shows": "reed wall with poles, woven hats (masks left)",
    "ours": [
     7.4,
-    1.4,
+    1,
     10,
     5.2
    ],
    "render": 1,
-   "there": "slat wall, three round woven trays, net hammock end",
-   "says": "Study slats are fine and dense with twisted cord courses and deep woven hats; ours slats are wide apart over an orange glow and the trays are flat spoked discs.",
+   "there": "reed pole wall, slung hammocks and round woven trays",
+   "says": "Study's canes are jointed and tightly set with woven binding; ours poles are plain with regular pegs and open orange slits between them. A closed backing and jointed, bound canes would raise it.",
    "score": 89
   },
   {
@@ -73,28 +73,28 @@
    "shows": "slat wall, roped post, stacked fine baskets, rolled mat",
    "ours": [
     0,
-    3.8,
-    2.4,
+    3.6,
+    2.5,
     7.4
    ],
    "render": 1,
-   "there": "slat wall, roped post, rolled mats, basket, rush sheaves, big clay pot",
-   "says": "Nearly as full; ours pot is a smooth faceted banded jar and the wall glows flat between the slats; the study's nested wicker baskets have finer weave.",
+   "there": "slat wall, roped post, rolled mats, basket, big clay jar, sheaves",
+   "says": "As full as the study; only the wall's orange gaps and flat slats are poorer. Closing the slits would raise it.",
    "score": 93
   },
   {
    "square": "B2",
    "shows": "loom with zigzag mat, stool, trough of rushes",
    "ours": [
-    2.2,
+    2.1,
     3.5,
-    5.2,
+    5.1,
     7.6
    ],
    "render": 1,
-   "there": "loom frame with warp and zigzag mat, stool, basket",
-   "says": "Equal: frame, weave and stool as rich.",
-   "score": 96
+   "there": "loom with zigzag mat, stool, upright posts, basket",
+   "says": "Equal: frame, warp, woven zigzag, weights and stool are as detailed.",
+   "score": 97
   },
   {
    "square": "B3",
@@ -102,84 +102,84 @@
    "ours": [
     4.4,
     3,
-    7.2,
+    8,
     7
    ],
    "render": 1,
-   "there": "three lattice fish traps, basket, slat wall, post, zigzag screen; no hammock seen",
-   "says": "Study has traps of different shapes and fine weave, a slung reed hammock, a made bed and a tall rolled blind; ours three identical pale wire-like traps and a bare corner, the bed hidden by the screen.",
-   "score": 80
+   "there": "three hung fish traps, basket, standing woven screen, bed with green pad, hammocks",
+   "says": "Study's traps are finer and varied and its bed has pillow and folded cloth by baskets; ours three traps are alike and pale, and the bed is one bare pad in an empty corner. Varied traps and a pillow and cover on the bed would raise it.",
+   "score": 86
   },
   {
    "square": "B4",
    "shows": "two slung reed hammocks with cords, woven wicker screen",
    "ours": [
-    6.2,
-    3.6,
+    6.1,
+    3,
     9.4,
-    7
+    7.2
    ],
    "render": 1,
-   "there": "zigzag mat screen, one net hammock, green pad bed, slat wall, discs",
-   "says": "Study has two deep woven reed hammocks with spreader bars and fanned cords; ours one thin flat net that reads as a stretched strip with no bed in it.",
-   "score": 78
+   "there": "two slung hammocks, round trays, standing woven screen, bed",
+   "says": "Study's hammocks are fine woven beds with fanned cords and the screen is deep wicker; ours hammocks read as stiff corrugated bands like ladders, and the screen is a flat printed-looking mat. Sagging woven beds with end cords and a screen with raised weavers would raise it.",
+   "score": 80
   },
   {
    "square": "C1",
    "shows": "bed, baskets, tied rush bundle lying, fringed mats",
    "ours": [
     0,
-    6,
+    6.4,
     2.8,
     10
    ],
    "render": 1,
-   "there": "bed corner, plank floor, two thin fringed mats, basket and pot feet",
-   "says": "Floor as good; ours mats are paper thin and the corner lacks the lying tied rush bundle and the made bed edge.",
-   "score": 92
+   "there": "fringed mats, trough of rushes, baskets' feet, bed end, planks",
+   "says": "Floor, trough and mats are nearly as good; the mats are flat thin sheets beside the study's thick pile. A thicker weave would raise it.",
+   "score": 93
   },
   {
    "square": "C2",
    "shows": "two thick fringed mats, stool, trough",
    "ours": [
     1.8,
-    6,
-    6,
+    6.2,
+    5.4,
     10
    ],
    "render": 1,
-   "there": "stool, fringed mat, planks, split log trough with rushes",
-   "says": "Close; study mats are thick coarse weave and the trough is a hewn box heaped with rushes.",
-   "score": 93
+   "there": "two mats, stool, trough end, planks with straw",
+   "says": "Study's mats are thick knotted with long fringe; ours are flat with a thin cord edge. More relief in the weave would raise it.",
+   "score": 92
   },
   {
    "square": "C3",
    "shows": "fringed mat, strewn straw, fire bowl, hung pot",
    "ours": [
-    5,
-    6.2,
+    4.4,
+    6,
     7.4,
     10
    ],
    "render": 1,
-   "there": "fire bowl with logs on river stones, planks, straw, mat edge",
-   "says": "Hearth as rich; ours mat is thin and the strewn straw is a few faint strands.",
+   "there": "fire bowl with logs and stones, planks, mat corner, straw",
+   "says": "Fire, stones and floor are as rich; straw litter is sparser and reads as pale sticks. Denser varied straw would raise it.",
    "score": 94
   },
   {
    "square": "C4",
    "shows": "fire bowl, pot, made-up bed, wicker screen base, mat",
    "ours": [
-    7,
+    6.6,
     6,
     10,
     10
    ],
    "render": 1,
-   "there": "bare green pad on a low frame, mat, plank floor, chest stand-in",
-   "says": "Study bed is a long framed bed with woven base, pad and cover against a wicker screen; ours shows a plain short pad and an emptier corner.",
-   "score": 85
+   "there": "bed with green pad, plain box for a chest, mat, screen post, planks",
+   "says": "Study's near bed has a log frame, woven base, layered covers; ours bed is a small bare pad far back and the near side holds only a plain box and a mat. Loose blankets and chest are not counted; a fuller built bed frame in view would raise it.",
+   "score": 86
   }
  ],
- "whole_sha": "8b65c122a6b53e8f73a72fdddd557f627f79bfdfda1409f1018524cb1c19b680"
+ "whole_sha": "d07e62c54dbfad5986a1523c25217c366fac5e90fc8a90958ec25c09436ba769"
 }
