@@ -35,6 +35,7 @@ class Strand:
     stalk: tuple = (1.7, 4.3)               # half a stalk's thickness in `under`, in pixels of a sheet of 2048: about (2.6, 6.6) where the roof is near the eye, or it reads as needles
     stalks: int = 3000                      # and how many of them
     lock: float = 1.                        # how far the sheaves differ, pale against dark
+    tuft: tuple = (270, (.14, .43), (2.2, 4.8), (.07, .21))          # a loose fringe: how many stalks, how long, half how thick, and how far from its root it is closed straw with no gap
 
 
 def rows():
@@ -172,11 +173,11 @@ def wattle(look=Strand(), n=2048):
             c, h = _finish(b, n, look)
         else:
             for q in range(4):
-                _straw(b, g, look, n, 270, (.14, .43), (2.2, 4.8), .14, tips=q*n//4)
+                _straw(b, g, look, n, look.tuft[0], look.tuft[1], look.tuft[2], .14, tips=q*n//4)
             c, h = _finish(b, n, look)
             m = ndi.maximum_filter(b.C, (3, 3, 1))          # colour under the cut edge, or a dark line shows round each stem
             c = np.where(b.A[..., None] > 0, c, m*.7)
-            A[y:y+t] = np.maximum(b.A, _root(g, t, n, 4, (.07, .21)))
+            A[y:y+t] = np.maximum(b.A, _root(g, t, n, 4, look.tuft[3]))
         C[y:y+t], H[y:y+t] = c, h
         y += t
     c, h, s = develop(C.clip(0, 1), H, G, METRES, 'fibre', look.depth)

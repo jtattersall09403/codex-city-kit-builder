@@ -67,11 +67,30 @@ def firering(w=1.2, seed=0, spit=True, who=RIVER, kind="cook"):
     m = Mesh()
     R = chance(("ring", seed))
     r = w/2
-    craft.turned(m, (0, 0, 0), Z, [(0, r*1.0), (.035, r*.98), (.05, r*.80)], craft.Stock(CLAY, dict(all=(.05, .30)), 4., "stone"), "all", sides=14, col=.42)
-    for k, (q, z, n, s) in enumerate(((.84, .07, 13, .115), (.79, .175, 12, .095))):
+    A = np.linspace(0, math.tau, 25)          # ash, trodden out past the stones, its edge thinning to nothing on the boards
+    q_ = [R.uniform(0, 6.3) for _ in range(3)]
+    out = .99+.06*np.sin(2*A+q_[0])+.05*np.sin(5*A+q_[1])+.03*np.sin(9*A+q_[2])
+    G = np.array([[V(r*k*q*math.cos(a), r*k*q*math.sin(a), z+.006*math.sin(9*a+20*k)*(k < 1)) for a, q in zip(A, out)] for k, z in ((1.08, -.004), (.98, .010), (.78, .030), (.5, .055), (.001, .06))])
+    m.grid("SrMud", G, .3+G[..., :2]/4, np.array([.42, .62, .95, .7, .3])[:, None, None]*np.array([1., 1.16, 1.42])*np.ones((5, 25, 1)), True)
+    for i in range(70):          # cinders and flakes that have rolled out of it
+        a, q = R.uniform(0, math.tau), r*(1.0+abs(R.gauss(0, .13)))
+        s = R.uniform(.005, .016)
+        craft.turned(m, V(q*math.cos(a), q*math.sin(a), 0), V(R.gauss(0, .3), R.gauss(0, .3), 1), [(0, s), (s*.6, s*.6), (s*.8, .001)], FIELD, "all", sides=4, col=R.choice((.06, .10, .42, .55)), cap=False)
+    for k, (q, z, n, s) in enumerate(((.86, .060, 11, .122), (.80, .160, 9, .098))):
+        a = R.uniform(0, 6)
         for i in range(n):
-            a = 2*math.pi*(i+.5*k+R.uniform(-.12, .12))/n
-            boulder(m, V(math.cos(a)*r*q, math.sin(a)*r*q, z), s*R.uniform(.88, 1.12)*w/1.2, seed*50+i+k*20, np.array([.80, .78, .74])*R.uniform(.38, .72))
+            a += math.tau/n*R.uniform(.80, 1.20)
+            g_ = s*R.uniform(.72, 1.24)*w/1.2
+            u = V(math.cos(a), math.sin(a), 0)
+            e = np.array([1., .97, .92])*R.choice((.34, .48, .62, .74))
+            c = lambda P, u=u, e=e: e
+            weave.rock(m, u*r*q*R.uniform(.94, 1.06)+Z*(z*R.uniform(.8, 1.1)), (g_*R.uniform(.9, 1.3), g_*R.uniform(.75, 1.), g_*R.uniform(.62, .95)), FIELD, "all", e, seed*50+i+k*20, 11, 4+k, .16)
+    for i in range(16):          # soot, where the flame licks them: a black skin on the side within
+        a = math.tau*i/16
+        u = V(math.cos(a), math.sin(a), 0)
+        o = V(-u[1], u[0], 0)*r*.15
+        q = [u*r*.66-o+Z*.05, u*r*.66+o+Z*.05, u*r*.70+o+Z*R.uniform(.13, .19), u*r*.70-o+Z*R.uniform(.13, .19)]
+        m.quad(FIELD.mat, *q[::-1], [(.02*i, .05), (.02*i+.03, .05), (.02*i+.03, .08), (.02*i, .08)], .05, np.array([-u]*4))
     coals(m, r*1.36, r*1.36, .10, seed)
     m.solid((0, 0, .11), (w, w, .22))
     m.fires = [dict(kind=kind, at=[0, 0, .15], width=w*.52, light=True, fixture="the stone fire ring", light_at=[0, 0, .95])]
@@ -114,62 +133,94 @@ def firebasin(w=1.1, d=.85, seed=0, who=RIVER, kind="coals"):
 
 
 def pulley(r=.10, seed=0):
-    """A block: two thick cheeks cut to an egg, bellied outside, with the wheel between them, strapped in iron, an eye over it. z = 0 is what it hangs from; its wheel's axle at -.20-r, along y."""
+    """A block: a wheel with a deep groove that stands out past two egg-shaped cheeks, an iron strap over each that meets in a ring above, a pin through all of it. z = 0 is what it hangs from; its
+    wheel's axle at -.20-r, along y; the rope lies in the groove at .86 r."""
     m = Mesh()
     z = -.20-r
-    n = 16
+    n = 18
     A = np.linspace(0, 2*math.pi, n+1)
     for s in (-1, 1):
         G = []
-        for k, y in ((.001, .020), (.94, .020), (1., .026), (1.02, .044), (.90, .060), (.55, .068), (.001, .070)):
-            G.append([V(k*r*1.05*math.cos(a), s*y, z+r*.12+k*r*1.42*math.sin(a)) for a in A])
+        for k, y in ((.001, .038), (.94, .038), (1., .042), (1.02, .050), (.92, .060), (.58, .067), (.001, .069)):
+            G.append([V(k*r*.46*math.cos(a), s*y, z+r*.24+k*r*1.16*math.sin(a)) for a in A])
         G = np.array(G)
         uv = np.stack([G[..., 2]/WOOD.metres+.3*s, np.asarray(WOOD.v("beam0", .5+G[..., 0]/(r*2.4)))], -1)
-        m.grid(WOOD.mat, G, uv, np.array([.3, .45, .8, 1., 1., .9, .85])[:, None, None]*np.ones((7, n+1, 1))*np.array([1., .90, .78]), True, flip=s > 0)
-        for (za, ya), (zb, yb) in zip(((-1.50, .046), (-1.0, .068), (.1, .078), (1.1, .070)), ((-1.0, .068), (.1, .078), (1.1, .070), (1.75, .044))):
-            craft.member(m, V(0, s*ya, z+za*r), V(0, s*yb, z+zb*r), .036, .009, IRON, "strap", up=(0, 1, 0), arris=0, col=.85, ends=(False, False))
-        craft.turned(m, V(0, s*.076, z), (0, s, 0), [(0, .026), (.010, .024), (.020, .012), (.021, .001)], IRON, "bar", sides=8)
-    craft.turned(m, V(0, -.018, z), (0, 1, 0), [(0, r*.92), (.007, r*.78), (.029, r*.78), (.036, r*.92)], WOOD, "beam0", sides=14, col=.6)
-    craft.member(m, V(0, -.050, z+r*1.75), V(0, .050, z+r*1.75), .036, .014, IRON, "strap", arris=0)
-    e = z+r*1.75
-    craft.rope(m, [V(.028*math.cos(a), 0, e+.030+.028*math.sin(a)) for a in A[::2]], .009, IRON, "bar", sides=5, tail=False)
+        m.grid(WOOD.mat, G, uv, np.array([.3, .45, .8, 1.15, 1.15, 1., .95])[:, None, None]*np.ones((7, n+1, 1))*np.array([.62, .50, .40]), True, flip=s > 0)
+        for (za, ya), (zb, yb) in zip(((-.55, .068), (.1, .073), (1.0, .068)), ((.1, .073), (1.0, .068), (1.78, .012))):
+            craft.member(m, V(0, s*ya, z+za*r), V(0, s*yb, z+zb*r), .030, .008, IRON, "strap", up=(0, 1, 0), arris=.002, col=1.5, ends=(False, False))
+        craft.turned(m, V(0, s*.073, z), (0, s, 0), [(0, .024), (.006, .024), (.008, .013), (.022, .013), (.024, .001)], IRON, "bar", sides=10, col=1.9)          # washer and pin
+    craft.turned(m, V(0, -.034, z), (0, 1, 0), [(0, r*.30), (.001, r*1.16), (.005, r*1.22), (.011, r*1.20), (.016, r*1.08), (.024, r*.88)], WOOD, "board1", sides=22, col=(1.35, 1.02, .70), cap=False)
+    craft.turned(m, V(0, .034, z), (0, -1, 0), [(0, r*.30), (.001, r*1.16), (.005, r*1.22), (.011, r*1.20), (.016, r*1.08), (.024, r*.88)], WOOD, "board1", sides=22, col=(1.35, 1.02, .70), cap=False)
+    craft.turned(m, V(0, -.012, z), (0, 1, 0), [(0, r*.89), (.024, r*.89)], WOOD, "board1", sides=22, col=.30, cap=False)          # the groove's floor, black with grease
+    e = z+r*1.78
+    craft.rope(m, [V(.026*math.cos(a), 0, e+.022+.026*math.sin(a)) for a in A[::2]], .008, IRON, "bar", sides=5, tail=False, col=1.5)
     for q in (-1, 1):
-        craft.rope(m, [V(q*.010, 0, e+.055), V(q*.012, q*.006, (e+.055)*.4), V(-q*.004, 0, .02)], .013, REED, sides=5, tail=False)
+        craft.rope(m, [V(q*.010, 0, e+.046), V(q*.012, q*.006, (e+.046)*.4), V(-q*.004, 0, .02)], .012, REED, sides=5, tail=False)
     craft.bind(m, (0, 0, e*.35), Z, .022, 4, REED, .010, sides=7)
     return m
 
 
+def cork(m, p, e, l, r, tone=1., seed=0, sides=9):
+    """One net float from p along e: a short barrel of cork or light wood, round at both ends, a hole burnt through it that the cord goes into."""
+    e = unit(e)
+    c = np.array([1.05, .80, .56])*tone
+    craft.turned(m, p, e, [(0, r*.40), (l*.05, r*.76), (l*.22, r*.98), (l*.5, r*1.05), (l*.78, r*.98), (l*.95, r*.76), (l, r*.40)], WOOD, "board1", sides=sides, col=c, cap=False)
+    for q, d in ((p, -e), (p+e*l, e)):
+        craft.turned(m, q-d*.001, d, [(0, r*.41), (-r*.25, r*.34), (-r*.3, r*.01)], WOOD, "end", sides=sides, col=c*.16, cap=False)
+
+
+def strung(m, P, r=.008, col=1., wander=.006, seed=0):
+    """A cord of two strands that turn round each other through the points P."""
+    P = np.array(P, float)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    n = max(6, round(L[-1]/(r*5)))
+    x = np.linspace(0, L[-1], n)
+    Q = np.stack([np.interp(x, L, P[:, k]) for k in range(3)], 1)
+    T = np.gradient(Q, axis=0)
+    for s in (0, math.pi):
+        a = x/(r*9)*math.tau+s
+        o = np.array([unit(np.cross(t, Z if abs(unit(t)[2]) < .9 else V(1, 0, 0))) for t in T])
+        u = np.array([unit(np.cross(t, o_)) for t, o_ in zip(T, o)])
+        craft.rope(m, Q+(o*np.cos(a)[:, None]+u*np.sin(a)[:, None])*r*.55, r*.62, REED, "bark", sides=3, tail=False, col=np.array([.92, .78, .54])*col*(1. if s else .72))
+
+
 def floats(P, n=7, r=.055, seed=0):
-    """Cork wheels threaded on a line that runs through the points P."""
+    """Net floats threaded on a twisted cord that runs through the points P: barrels of cork with a hole through them, no two of a size, in ones and twos with the cord seen between."""
     m = Mesh()
     R = chance(("floats", seed))
     P = [V(*p) for p in P]
-    craft.rope(m, P, .008, REED, sides=4, tail=False)
     d = np.r_[0, np.cumsum([np.linalg.norm(b-a) for a, b in zip(P, P[1:])])]
-    at = lambda s: V(*[np.interp(s, d, [p[k] for p in P]) for k in range(3)])
-    c = d[-1]*.5
+    sag = lambda s: V(*[np.interp(s, d, [p[k] for p in P]) for k in range(3)])-Z*.02*math.sin(2*math.pi*s/d[-1])
+    strung(m, [sag(s) for s in np.linspace(0, d[-1], 13)], .0075, .9)
+    s = d[-1]*.10
+    gap = (d[-1]*.8-n*r*1.9)/max(1, n-1)
     for i in range(n):
-        s = c+(i-(n-1)/2)*.062*R.uniform(.9, 1.1)
-        t = unit(at(s+.03)-at(s-.03))
-        q = r*R.uniform(.85, 1.1)
-        craft.turned(m, at(s)-t*.022, t+V(*(R.uniform(-.12, .12) for _ in range(3))), [(0, q*.55), (.004, q*.92), (.014, q), (.032, q), (.042, q*.9), (.046, q*.5)], WOOD, "end", sides=9, col=np.array([1., .74, .50])*R.uniform(.6, .95))
+        q = r*R.uniform(.72, 1.12)
+        l = q*R.uniform(1.5, 2.1)
+        t = unit(sag(s+.03)-sag(s-.03))
+        cork(m, sag(s)-t*l/2-Z*.004, t+V(*(R.uniform(-.10, .10) for _ in range(3))), l, q*.80, R.uniform(.62, 1.08), i)
+        s += r*1.9+gap*R.choice((.1, 1., 1.9))
     return m
 
 
 def floatheap(n=11, seed=0, r=.26):
-    """Barrel floats off a net in a heap on their cord."""
+    """Cork floats off a net in a heap, strung on their twisted cord, which runs off over the floor."""
     m = Mesh()
     R = chance(("heap", seed))
     Q = []
     for i in range(n):
-        a, q = i*2.4, r*math.sqrt((i+.5)/n)
-        up = .05 if i > 3 else .125
-        p = V(q*math.cos(a), q*math.sin(a), up)
-        b = R.uniform(0, 6.3)
-        e = V(math.cos(b), math.sin(b), R.uniform(-.15, .15))
-        craft.turned(m, p-e*.062, e, [(0, .018), (.004, .032), (.035, .050), (.088, .050), (.12, .032), (.124, .018)], WOOD, "beam0", sides=8, col=np.array([1., .78, .56])*R.uniform(.55, .95))
-        Q.append(p+e*.07)
-    craft.rope(m, [q+Z*(-.02 if k % 2 else .02) for k, q in enumerate(Q)], .007, REED, sides=3, tail=False)
+        a, q = i*2.4, r*math.sqrt((i+.5)/n)*1.05
+        top = i < 4
+        b = a+1.57+R.uniform(-.6, .6)
+        e = unit(V(math.cos(b), math.sin(b), R.uniform(-.2, .2)))
+        k = R.uniform(.040, .056)
+        l = k*R.uniform(2., 2.6)
+        p = V(q*math.cos(a), q*math.sin(a), k*1.04+(.072 if top else 0))
+        cork(m, p-e*l/2, e, l, k, R.uniform(.6, 1.1), i, 10)
+        Q += [p-e*(l/2+.004), p-e*(l/2+.03)+Z*(.01 if top else -.015)] if i % 2 else [p+e*(l/2+.004), p+e*(l/2+.03)+Z*(.01 if top else -.015)]
+    end = Q[-1]
+    strung(m, Q, .007, .95)
+    strung(m, [end, V(end[0]*1.35, end[1]*1.35, .008), V(end[0]*1.5+.12, end[1]*1.7-.1, .007), V(end[0]*1.3+.30, end[1]*1.9-.05, .007)], .007, .95)
     return m
 
 
@@ -334,57 +385,156 @@ def tub(r=.27, h=.34, seed=0, wood=DARK, fill=(.20, .24, .24)):
     return m
 
 
-def growth(r=.20, seed=0, up=.34, n=54, big=1.):
-    """What grows on a pile where the water comes and goes: a green crust with a torn upper edge, shells crowded in it, thickest at its foot, and weed hanging. z = 0 is the water; r is the pile's own radius.
-    8 triangles a shell. big: how large they are."""
+def girth(meshes, c, reach=.34):
+    """How thick what stands at c (x, y) is, as it was built: a function of the way round and the height that gives its radius, read off the models themselves, for a thing that has to lie on them
+    (`growth`). meshes: (Mesh, (x, y, z) it stands at)."""
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    T = []
+    for m, at in meshes:
+        for L in m.parts.values():
+            T += [np.asarray(P, float).reshape(-1, 3, 3)+np.asarray(at, float)-np.array([*c, 0.]) for P, *_ in L if len(P)]
+    T = np.concatenate(T)
+    T = T[(np.abs(T[..., :2]).min(1).max(1) < 1.) & (T[..., 2].min(1) < 2.)]
+    sc = EmbreeScene()
+    TriangleMesh(sc, T.astype("f4"))
+
+    def read(a, z):
+        """From outside inward past what is thinner than a pile (a rope, a rail's end): of the faces met from the axis out, the farthest that still joins on to the last."""
+        d, o, r = np.array([[math.cos(a), math.sin(a), 0]], "f4"), np.array([[0, 0, z]], "f4"), 0.
+        for _ in range(8):
+            h = sc.run(o+d*(r+1e-4), d, query="INTERSECT", output=1)
+            if h["primID"][0] < 0 or r+h["tfar"][0] > reach:
+                break
+            if r > .09 and h["tfar"][0] > .10:
+                break
+            r += float(h["tfar"][0])+1e-4
+        return r if r > .05 else .12
+    return read
+
+
+def growth(r=.20, seed=0, up=.34, n=54, big=1., pile=None):
+    """What grows on a pile where the water comes and goes: a wet green skin 1 to 3 cm thick that lies on the wood and thins out to nothing in tongues and islands above, moss in short locks on it, shells
+    crusted into it thickest at the water, weed that hangs, and the line of scum round its foot. z = 0 is the water. r: the pile's own radius; or pile(a, z), read off it by `girth`.
+    n: shells, 8 triangles each. About 900 besides."""
     m = Mesh()
-    q = np.random.default_rng([9, abs(int(seed))])
-    A = np.linspace(0, 2*math.pi, 13)
-    edge = up*q.uniform(.75, 1.7, 13)
-    edge[-1] = edge[0]
-    lump = q.uniform(0, .016, (4, 13))
-    lump[:, -1] = lump[:, 0]
-    G = np.array([[V((r+e+lump[i, j])*math.cos(a), (r+e+lump[i, j])*math.sin(a), z0+t*edge[j]) for j, a in enumerate(A)] for i, (z0, t, e) in enumerate(((-.35, 0, .012), (-.02, .0, .016), (0, .55, .010), (0, 1., -.018)))])
-    m.grid(FIELD.mat, G, np.stack([np.broadcast_to(A*r/4+.3*q.random(), G.shape[:2]), np.broadcast_to(np.array([.02, .05, .08, .10])[:, None], G.shape[:2])], -1), np.array([[.10, .14, .06], [.14, .19, .07], [.26, .33, .12], [.30, .32, .17]])[:, None]*q.uniform(.7, 1.2, (4, 13, 1))[:, [*range(12), 0]], True)
-    g = np.random.default_rng([7, abs(int(seed))])
-    side = g.uniform(0, 6.3, 5)          # they sit in clumps
-    n = round(n*.66)
-    for i in range(n):
-        a, z = side[i % 5]+g.normal(0, .42), -.06+up*g.random()**1.8*1.1
-        e = V(math.cos(a), math.sin(a), g.uniform(-.3, .5))
-        s = big*g.uniform(.009, .021)*(1.1-.5*max(z, 0)/up)
-        k_ = .012*min(1., max(0., 1.6-1.4*max(z, 0)/up))
-        craft.turned(m, V(math.cos(a)*(r+k_), math.sin(a)*(r+k_), z), e, [(0, s), (s*1.3, s*.45)], FIELD, "all", sides=4, col=np.array([.84, .84, .74])*g.uniform(.35, 1.), cap=False)
-        craft.turned(m, V(math.cos(a)*(r+k_), math.sin(a)*(r+k_), z)+unit(e)*s*1.25, e, [(0, s*.44), (.001, s*.40)], FIELD, "all", sides=4, col=.16)
-    for i in range(7):
+    g = np.random.default_rng([9, abs(int(seed))])
+    on = pile or (lambda a, z: r)
+    k = 20
+    A = np.linspace(0, math.tau, k+1)
+    rr = np.array([[on(a, z) for a in A[:-1]] for z in (.04, up*.5, up)])
+    rr = np.concatenate([rr, rr[:, :1]], 1)
+    wall = lambda a, z: float(np.interp(z, (.04, up*.5, up), [np.interp(a % math.tau, A, q) for q in rr]))
+    q_ = g.uniform(0, 6.3, 4)
+    top = up*(.62+.20*np.sin(2*A+q_[0])+.14*np.sin(5*A+q_[1])+g.uniform(-.16, .22, k+1))
+    top[-1] = top[0]
+    Zs = [(-.35, 0, .020), (-.03, 0, .024), (.03, 0, .026), (0, .35, .018), (0, .70, .010), (0, 1., -.006)]
+    lump = g.uniform(-.007, .008, (6, k+1))
+    lump[:, -1], lump[-1] = lump[:, 0], 0
+    G = np.array([[V(math.cos(a), math.sin(a), 0)*(wall(a, z0+f*top[j])+e+lump[i, j])+Z*(z0+f*top[j]) for j, a in enumerate(A)] for i, (z0, f, e) in enumerate(Zs)])
+    c = np.array([[.05, .07, .035], [.07, .10, .04], [.16, .21, .075], [.24, .30, .10], [.30, .33, .14], [.34, .32, .20]])[:, None]*g.uniform(.7, 1.25, (6, k+1, 1))[:, [*range(k), 0]]
+    m.grid(FIELD.mat, G, np.stack([np.broadcast_to(A*.2/4+.3*g.random(), G.shape[:2]), np.broadcast_to(np.array([.02, .045, .055, .07, .085, .10])[:, None], G.shape[:2])], -1), c, True)
+    f = REED
+    va, vb = float(f.v("bark", .1)), float(f.v("bark", .9))
+    for i in range(150):          # moss: short locks that lie down the wood, more and more apart above
+        a = g.uniform(0, math.tau)
+        h = float(np.interp(a, A, top))
+        z = h*min(1.25, g.random()**.8*1.18)
+        L, w = g.uniform(.022, .060)*(1.5-.6*z/up), g.uniform(.004, .009)
+        o = V(-math.sin(a), math.cos(a), 0)
+        e = V(math.cos(a), math.sin(a), 0)
+        b = e*(wall(a, z)+.006)+Z*z
+        t = e*(wall(a, max(0, z-L))+g.uniform(.012, .030))+Z*max(.004, z-L)+o*g.normal(0, .010)
+        col = np.array([[.34, .46, .13], [.24, .36, .10], [.46, .50, .18]])[g.integers(3)]*g.uniform(.5, 1.1)
+        u = g.random()
+        m.tris(f.mat, [b-o*w, t, b+o*w], [(u, va), (u+.01, (va+vb)/2), (u, vb)], col, [unit(e+Z*.4)]*3)
+        if i % 2:
+            b2 = b+o*w*1.6
+            m.tris(f.mat, [b2-o*w, t+o*.012-Z*.006, b2+o*w], [(u, va), (u+.01, (va+vb)/2), (u, vb)], col*.8, [unit(e+Z*.4)]*3)
+    side = g.uniform(0, 6.3, 5)          # shells sit in clumps
+    for i in range(round(n*.7)):
+        a, z = side[i % 5]+g.normal(0, .42), up*(g.random()**2.2*.95)
+        e = V(math.cos(a), math.sin(a), g.uniform(-.25, .45))
+        s = big*g.uniform(.005, .014)*(1.1-.5*max(z, 0)/up)
+        p = V(math.cos(a), math.sin(a), 0)*(wall(a, z)+.012)+Z*z
+        craft.turned(m, p, e, [(0, s*1.15), (s*1.0, s*.5)], FIELD, "all", sides=5, col=np.array([.78, .78, .68])*g.uniform(.35, .95), cap=False)
+        craft.turned(m, p+unit(e)*s*.96, e, [(0, s*.48), (.001, s*.40)], FIELD, "all", sides=4, col=.10)
+    for i in range(9):
         a = g.uniform(0, 6.3)
-        p = V(math.cos(a), math.sin(a), 0)*(r+.016)+Z*up*g.uniform(.25, .8)
-        craft.rope(m, [p, p+V(math.cos(a), math.sin(a), 0)*.012-Z*.10, p-Z*g.uniform(.16, .30)], .008, REED, "bark", sides=3, tail=False, col=np.array([.20, .30, .12]))
+        z = up*g.uniform(.2, .6)
+        on_ = lambda z_, out: V(math.cos(a), math.sin(a), 0)*(wall(a, max(z_, 0))+out)+Z*z_
+        craft.rope(m, [on_(z, .016), on_(z*.5, .030), on_(.006, .034), on_(.004, .034+g.uniform(.03, .10))+V(-math.sin(a), math.cos(a), 0)*g.uniform(-.05, .05)], .005, REED, "bark", sides=3, tail=False, col=np.array([.20, .30, .10]))
+    w0 = .045+.018*np.sin(2*A+q_[2])+.012*np.sin(5*A+q_[3])+g.uniform(-.006, .006, k+1)          # the scum the still water holds against it, and the bits in it
+    w0[-1] = w0[0]
+    G = np.array([[V(math.cos(a), math.sin(a), 0)*(wall(a, 0)+e+f_*w0[j])+Z*h for j, a in enumerate(A)] for e, f_, h in ((.018, 0, .012), (.024, .45, .007), (.026, 1., .002))])
+    m.grid(FIELD.mat, G, np.stack([np.broadcast_to(A*.2/4, G.shape[:2]), np.broadcast_to(np.array([.03, .05, .065])[:, None], G.shape[:2])], -1), np.array([[.14, .17, .07], [.26, .28, .14], [.11, .13, .08]])[:, None]*g.uniform(.7, 1.2, (3, k+1, 1)), True, flip=True)
+    for i in range(26):
+        a, q = g.uniform(0, 6.3), .03+abs(g.normal(0, .09))
+        p = V(math.cos(a), math.sin(a), 0)*(wall(a, 0)+q)+Z*.010
+        _leaf(m, g, p, g.uniform(.012, .032))
     return m
 
 
-def flotsam(w=2.4, d=1.2, seed=0, n=34):
-    """What a slow river gathers and lets lie on its face: crooked sticks half under, cane, rotted leaves, a skin of bark, drawn out the way the water goes (x). z = 0 is the water."""
+LEAF = ((.52, .46, .18), (.40, .28, .14), (.34, .44, .16), (.62, .46, .20), (.28, .36, .12))
+
+
+def _leaf(m, g, p, l):
+    """A leaf flat on the water."""
+    a = g.uniform(0, 6.3)
+    e, o = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
+    v = float(REED.v("bark", g.uniform(.2, .8)))
+    m.quad(REED.mat, p-e*l, p-o*l*.42, p+e*l+Z*g.uniform(0, .010), p+o*l*.42, [(0, v), (.02, v-.008), (.04, v), (.02, v+.008)], np.array(LEAF[g.integers(5)])*g.uniform(.6, 1.1), np.array([Z]*4))
+
+
+def flotsam(w=2.4, d=1.2, seed=0, n=34, against=False):
+    """What a slow river gathers and lets lie on its face: twigs every way over one another, crooked and forked, half under, with a branch or two that caught them, rotted leaves thick among them, green
+    weed. Its edge is open. z = 0 is the water; the water goes along x. against: it lies along a wall at y = 0 and thins out toward -y; then weed stands up against the wall too."""
     m = Mesh()
     R = chance(("flotsam", seed))
-    for i in range(n):
-        x, y = R.gauss(0, w*.22), R.gauss(0, d*.22)
-        L, r, a = R.uniform(.18, .75)*(1.9 if i % 9 == 0 else 1.), R.uniform(.004, .011)*(1.8 if i % 9 == 0 else 1.), R.gauss(0, .55)
-        e, o = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
-        P = [V(x, y, 0)+e*L*t+o*L*R.uniform(-.07, .07)+Z*R.uniform(-.2, 1.1)*r for t in (-.5, -.2, .15, .5)]
-        c = np.array([1., .90, .76])*R.uniform(.30, .80)
-        craft.rope(m, P, r, WOOD, "beam0", sides=4, tail=False, col=c)
-        if i % 3 == 0:          # a fork
-            q = P[1+i % 2]
-            craft.rope(m, [q, q+e*L*.16+o*L*R.choice((-.14, .14)), q+e*L*.30+o*L*R.choice((-.2, .2))+Z*R.uniform(0, .05)], r*.6, WOOD, "beam0", sides=3, tail=False, col=c)
-    for i in range(n*3):          # leaves, flat on the water
-        x, y, a, l = R.gauss(0, w*.26), R.gauss(0, d*.26), R.uniform(0, 6.3), R.uniform(.025, .060)
-        e, o = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
-        p, z = V(x, y, .006+.004*R.random()), R.uniform(0, .010)
-        Q = [p-e*l, p-o*l*.42, p+e*l+Z*z, p+o*l*.42]
-        v = float(REED.v("bark", R.uniform(.2, .8)))
-        c = np.array(R.choice(((.52, .46, .18), (.40, .28, .14), (.34, .44, .16), (.62, .46, .20))))*R.uniform(.6, 1.1)
-        m.quad(REED.mat, *Q, [(0, v), (.02, v-.008), (.04, v), (.02, v+.008)], c, np.array([Z]*4))
+    g = np.random.default_rng([31, abs(int(seed))])
+    heart = [(R.gauss(0, w*.24), R.gauss(0, d*.16)) for _ in range(4)]          # it gathers about what caught it
+
+    def spot(k=1.):
+        if against:
+            return R.uniform(-.5, .5)*w, -abs(R.gauss(0, d*.42))*k-.02
+        x, y = heart[R.randrange(4)]
+        return x+R.gauss(0, w*.13)*k, y+R.gauss(0, d*.17)*k
+
+    def twig(x, y, L, r, a, lift):
+        P, b = [V(x, y, lift)], a
+        for i in range(4):
+            b += R.gauss(0, .34)
+            P.append(P[-1]+V(math.cos(b), math.sin(b), 0)*L/4+Z*R.uniform(-.35, .35)*r*2)
+        if against:
+            P = [V(p[0], min(p[1], -.01), p[2]) for p in P]
+        c = np.array([1., .88, .72])*R.choice((.22, .34, .5, .72))
+        craft.rope(m, P, r, WOOD, "beam0", sides=4 if r > .008 else 3, tail=False, col=c)
+        for q in P[1:4]:
+            if R.random() < .55:          # its side shoots
+                f = b+R.choice((-1, 1))*R.uniform(.5, 1.2)
+                l = L*R.uniform(.12, .34)
+                h = V(math.cos(f), math.sin(f), R.uniform(0, .35))*l
+                craft.rope(m, [q, q+h*.5+V(R.uniform(-.02, .02), R.uniform(-.02, .02), 0), q+h], r*.55, WOOD, "beam0", sides=3, tail=False, col=c*.9)
+    for i in range(2):
+        twig(*spot(), R.uniform(.7, 1.1), R.uniform(.014, .022), R.gauss(0, .5), .006)
+    for i in range(round(n*1.7)):
+        twig(*spot(), R.uniform(.12, .46), R.uniform(.0025, .0075), R.uniform(0, 6.3), R.uniform(-.002, .022))
+    for i in range(n*6):
+        x, y = spot(1.25)
+        _leaf(m, g, V(x, y, .006+.016*R.random()), R.uniform(.014, .046))
+    va, vb = float(REED.v("bark", .1)), float(REED.v("bark", .9))
+    for i in range(n*2):          # duckweed and threads of weed
+        x, y = spot(1.1)
+        a, L = R.uniform(0, 6.3), R.uniform(.05, .16)
+        o = V(-math.sin(a), math.cos(a), 0)*R.uniform(.003, .008)
+        p, q = V(x, y, .012), V(x+math.cos(a)*L, min(y+math.sin(a)*L, -.01 if against else 99), .010)
+        m.tris(REED.mat, [p-o, q, p+o] if np.cross(q-p+o, 2*o)[2] > 0 else [p+o, q, p-o], [(0, va), (.02, (va+vb)/2), (0, vb)], np.array([.26, .40, .11])*R.uniform(.5, 1.2), np.array([Z]*3))
+    if against:          # wet moss and weed up the foot of the wall
+        for i in range(round(w*70)):
+            x, h = R.uniform(-.5, .5)*w, abs(R.gauss(0, .12))*(1+.8*math.sin(3*w*R.random()))+.01
+            L, b = R.uniform(.04, .12), R.uniform(.006, .014)
+            p, q = V(x, -.004-.01*R.random(), h), V(x+R.gauss(0, .02), -.02-.02*R.random(), max(.004, h-L))
+            m.tris(REED.mat, [p-V(b, 0, 0), q, p+V(b, 0, 0)], [(0, va), (.02, (va+vb)/2), (0, vb)], np.array(((.24, .36, .10), (.36, .46, .14), (.18, .26, .08))[i % 3])*R.uniform(.5, 1.1), np.array([unit(V(0, -1, .5))]*3))
     return m
 
 

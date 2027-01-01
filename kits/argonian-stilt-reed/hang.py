@@ -33,7 +33,7 @@ def bunch(kind, k=0):
     return m
 
 
-CATCH = ((0, .46, (1., 1., 1.)), (1, .42, (1.10, .84, .70)), (2, .44, (1., 1., 1.)), (0, .37, (.70, .78, .84)), (1, .48, (.72, .66, .62)))          # a string is never one fish many times: which, how long, over its colour
+CATCH = ((0, .36, (1., 1., 1.)), (1, .33, (1.20, .90, .74)), (1, .38, (.86, .74, .66)), (0, .29, (.72, .78, .82)), (1, .35, (1.05, .72, .60)))          # a string is never one fish many times: which, how long, over its colour
 
 
 def _one(m, kind, p, R, s=1., k=None):
@@ -50,7 +50,7 @@ def _one(m, kind, p, R, s=1., k=None):
         if w == 2:
             dried.split(m, "SrHung", q+Z*.02, L*1.05, a)
         else:
-            dried.fish(m, "SrHung", q+Z*.02, L*1.1, a, w, np.array(c), dried.Hung.slim, 7)
+            dried.fish(m, "SrHung", q+Z*.02, L*1.1, a, w, np.array(c), dried.Hung.slim, 9, .66, .34)
         weave.lash(m, q-Z*L*.13, Z, L*.022, 2, .0045, 0, per=6, sides=3)
     elif kind == "herb":
         L = R.uniform(.36, .52)*s
@@ -1473,18 +1473,18 @@ def woodstack(w=.42, long=.40, rows=3, seed=0):
 def fireirons(h=.62, seed=0):
     """A shovel and tongs that hang from a hook at z = 0, their backs to a wall at y = 0."""
     m = Mesh()
-    craft.rope(m, [V(-.09, -.01, 0), V(.09, -.01, 0)], .008, IRON, "bar", sides=6, tail=False, col=.6)
+    craft.rope(m, [V(-.09, -.01, 0), V(.09, -.01, 0)], .010, IRON, "bar", sides=6, tail=False, col=.6)
     for s in (-1, 1):
-        craft.rope(m, [V(s*.05, -.01, 0), V(s*.05, -.045, -.004), V(s*.05, -.045, .022)], .006, IRON, "bar", sides=5, tail=False, col=.6)
+        craft.rope(m, [V(s*.05, -.01, 0), V(s*.05, -.045, -.004), V(s*.05, -.045, .022)], .008, IRON, "bar", sides=5, tail=False, col=.6)
     x = -.05
-    craft.rope(m, [V(x+.018*math.sin(a), -.036, -.004+.022*math.cos(a)) for a in np.linspace(0, 2*math.pi, 9)], .004, IRON, "bar", sides=5, tail=False, col=.6)
-    craft.rope(m, [V(x, -.036, -.026), V(x, -.034, -h*.5), V(x, -.040, -h*.76)], .0065, IRON, "bar", sides=6, tail=False, col=.62)
+    craft.rope(m, [V(x+.018*math.sin(a), -.036, -.004+.022*math.cos(a)) for a in np.linspace(0, 2*math.pi, 9)], .006, IRON, "bar", sides=5, tail=False, col=.6)
+    craft.rope(m, [V(x, -.036, -.026), V(x, -.034, -h*.5), V(x, -.040, -h*.76)], .0092, IRON, "bar", sides=6, tail=False, col=.62)
     U, T = np.linspace(-1, 1, 7), np.linspace(0, 1, 5)
     G = np.array([[V(x+u*(.040+.016*t)*(1 if t < .9 else .94), -.034-.026*(1-abs(u)**2.2)*(1-.4*t), -h*.74-.17*h/.62*t-.010*(1-u*u)*(t > .9)) for u in U] for t in T])
     for f in (1, -1):
         m.grid(IRON.mat, G+V(0, -.002*f, 0), np.stack([G[..., 0], np.asarray(IRON.v("plate", .5))+G[..., 2]*.1], -1), .55 if f > 0 else .35, True, flip=f < 0)
     for s in (-1, 1):          # the tongs
-        craft.rope(m, [V(.05+.004*s, -.036, .004), V(.05+s*.020, -.036, -h*.12), V(.05+s*.024, -.036, -h*.62), V(.05+s*.010, -.036, -h*.86), V(.05+s*.014, -.036, -h*.90)], .0058, IRON, "bar", sides=6, tail=False, col=.62)
+        craft.rope(m, [V(.05+.004*s, -.036, .004), V(.05+s*.020, -.036, -h*.12), V(.05+s*.024, -.036, -h*.62), V(.05+s*.010, -.036, -h*.86), V(.05+s*.014, -.036, -h*.90)], .0080, IRON, "bar", sides=6, tail=False, col=.62)
     return m
 
 

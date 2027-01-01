@@ -4,7 +4,7 @@ from base import *  # noqa: F403
 
 W = RIVER
 WEIR = House(W, back(6, 9.6, 1.8), [Door(0, 1.2), Win(2, 1.5), Win(2, 4.6), Win(6, 3.0)], roof="back", over=1.1, high=2.1, gables=(0, 4), pitch=.62, seed=3, hatch=(-2.75, -.5, -1.7, 1.75), smoke=True)
-POST = House(W, square(3.6, 4.2), [Door(0, 1.8), Win(1, 2.1), Win(3, 2.1), Win(2, 1.8)], roof="flare", over=.75, pitch=1.15, seed=5, high=2.4, hatch=(-.42, .28, .62, 1.02))
+POST = House(W, square(3.6, 4.2), [Door(0, 1.8), Win(1, 2.1), Win(3, 2.1), Win(2, 1.8)], roof="flare", over=.75, pitch=1.15, seed=5, high=2.4, coat=1.7, hatch=(-.42, .28, .62, 1.02))
 H0, H1 = 2.2, 4.6
 AT = (-7., 3.)               # the round-backed house
 MID = (1.4, 2.4)             # the maze's heart, under the house on its post
@@ -24,7 +24,7 @@ def build():
     legs = lambda name, pts, z, **k: s.put(name, lambda: frame.piles(pts, g, W, 0., top=z-.26, **k), (0, 0, 0), 0, f"legs {name}")
     # the house over its pool
     s.put("WeirHouse", lambda: outside(WEIR), (*AT, H0), 0, "the weir-keepers' house", kind="building")
-    s.put("WeirPool", lambda: water.pool(WEIR.plan, 1.1, 1.7, W, gap=2, high=H0-.2, seed=3, lay=.16), (*AT, 0), 0, "the pool under the house", kind="building")
+    s.put("WeirPool", lambda: water.pool(WEIR.plan, 1.1, 1.7, W, gap=2, high=H0-.2, seed=3, lay=.16, woven=True), (*AT, 0), 0, "the pool under the house", kind="building")
     s.put("SmokeCap", lambda: smokecap(W, 1.1), (AT[0], AT[1]+1.4, H0+4.02), 0, "smoke cap")
     d = WEIR.doors()[0][1]
     s.door("weir/house", "WeirHouse", "LeafRiver", lambda: leaf(W), (AT[0]+d[0], AT[1]+d[1], H0+.01), d[3], "the weir-keepers' door")
@@ -63,8 +63,8 @@ def build():
             t = i*math.pi/4+.2
             e = V(x+2.55*math.cos(t), y+2.55*math.sin(t), H1-.22)
             works.pole(m, V(x+.25*math.cos(t), y+.25*math.sin(t), H1-2.35), e, .13, W.wood, sides=8, seed=i, taper=.8, caps=(False, False))
-        for z in (H1-2.2, H1-2.75, 1.0):
-            craft.bind(m, V(x, y, z), Z, .47 if z < H1-2.4 else .56, 7, REED, .034, sides=10)
+        for z, r_, n in ((H1-2.05, .50, 7), (H1-2.72, .425, 6), (1.05, .44, 6)):          # rope, wound: one line from its first turn to its last
+            house.lash(m, V(x, y, z), r_, n, .030, .95, int(z*10))
         m.hull([p+V(dx, dy, 0) for p in (a, b) for dx in (-.4, .4) for dy in (-.4, .4)])
         return m
     s.put("OnePost", trunk, (0, 0, 0), 0, "the one post", kind="building")

@@ -311,8 +311,9 @@ def _card(m, mat, G, uv, col):
     m.grid(mat, G, uv, col, True)
 
 
-def fish(m, mat, at, l=.42, yaw=0., which=0, col=1., slim=1., across=5):
-    """slim: Hung.slim, where the sheet is fine. across: points over a side. Hung by its tail: a body with its own thickness, both sides painted, and its fins as a card through the middle."""
+def fish(m, mat, at, l=.42, yaw=0., which=0, col=1., slim=1., across=5, full=.52, lit=0.):
+    """slim: Hung.slim, where the sheet is fine. across: points over a side. Hung by its tail: a body with its own thickness, both sides painted, and its fins as a card through the middle.
+    full: half how thick it is, to how deep. lit: over 0, its back darkens and its belly pales by as much, its gill cover stands out, and the two fins behind it stand off its sides."""
     at, x, y = np.asarray(at, float), _spin(yaw), _spin(yaw+math.pi/2)
     u0, v0, u1, v1 = box(f"fish{which % 2}")
     k = l/1.56                                                # the cell's width in metres, its height twice that
@@ -324,10 +325,14 @@ def fish(m, mat, at, l=.42, yaw=0., which=0, col=1., slim=1., across=5):
         for t in T:
             w, z = float(_belly(1-t))*.99*slim, .34+1.54*t
             row = np.linspace(-1, 1, across)
-            G.append([at+x*((e*w+(.018*math.sin(z*2.1+which % 2) if slim < 1 else 0))*k)-Z*((z-.02)*k)+y*s*k*(.52*w*math.sqrt(max(0, 1-e*e))+.006) for e in row])
+            G.append([at+x*((e*w+(.018*math.sin(z*2.1+which % 2) if slim < 1 else 0))*k)-Z*((z-.02)*k)+y*s*k*(full*w*math.sqrt(max(0, 1-e*e))*(1+(.10 if lit and t in (T[6], T[7]) else 0))+.006) for e in row])
             UV.append([(u0+(u1-u0)*(.5+e*w+(.018*math.sin(z*2.1+which % 2) if slim < 1 else 0)), v0+(v1-v0)*z/2) for e in row])
-            C.append([np.ones(3)*(.72+.30*math.sqrt(max(0, 1-e*e))) for e in row])
+            C.append([np.ones(3)*(.72+.30*math.sqrt(max(0, 1-e*e)))*((1+lit*min(1, max(-1, e*1.5)))*(.70 if t == T[5] else 1.) if lit else 1.) for e in row])
         G = np.array(G)
+        if lit:                                               # the fin behind the gill
+            p = G[5, across//2+1]; a, b = p-Z*.02*k, p-Z*.15*k; o = y*s*k
+            F = np.array([[b, b+x*.03*k], [a+Z*.10*k+o*.07+x*.03*k, a+Z*.04*k+o*.09+x*.13*k]]); q = [(u0+(u1-u0)*z, v0+(v1-v0)*h) for z, h in ((.72, .70), (.78, .70), (.72, .67), (.78, .67))]
+            for back in (0, 1): m.grid(mat, F, np.array([[q[0], q[1]], [q[2], q[3]]]), np.array([[.5, .5], [.8, .8]])[..., None]*np.ones(3)*col, True, flip=bool(back))
         m.grid(mat, G, np.array(UV), np.array(C)*col, True, flip=bool(np.cross(G[4, 2]-G[4, 1], G[5, 1]-G[4, 1]) @ y*s < 0))
     return m
 

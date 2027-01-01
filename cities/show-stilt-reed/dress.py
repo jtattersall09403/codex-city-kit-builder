@@ -76,6 +76,8 @@ class D:
 
 def WeirHouse(r):
     d = D(r, weir.WEIR)
+    for k, e in enumerate(((5, 6, 7, 0), (1, 2, 3, 4))):          # the weave that stands out of their walls
+        d(f"Ribs{k}", lambda e=e, k=k: house.ribs(weir.WEIR, e, seed=k), (0, 0, 0), 0, "the withies of the walls")
     d("PoolCoil", lambda: hang.hung_coil(.19, 6, .015, .8, 31), (-2.97, 2.2, -.62), W, "a wet line over the ledge")
     d("PoolGaffs", lambda: hang.gaffs(3, .55, 1.55, 32), (-2.92, -1.3, -2.04), W, "gaffs and a rake for the pool")
     d("PoolBag", lambda: hang.netbag(.17, .5, .9, 33), (-2.45, .55, -.35), 0, "floats over the pool")
@@ -94,13 +96,13 @@ def WeirHouse(r):
     d.shelf("ShelfNE", 1.25, 8, RIVER, (2.02, 3.82, 1.50), -math.pi/4, "bowls", ['beaker', 'beaker#2', 'bottle', 'ewer'], 'household')
     d("BlankN", lambda: hang.blanket(1.95, .86, "sail", .60, .20, (1.1, .86, .50), 1), (0, 4.22, .50), 0, "her blanket")
     d("BlankW", lambda: hang.blanket(1.95, .86, "indigo", .62, .20, 1.15, 2), (2.38, 1.75, .50), E, "his and his wife's blanket")
-    d("MatDoor", lambda: gear.matfloor(1.7, 1.25, 1, RIVER), (-.55, -3.55, 0), .06, "a mat by the door")
+    d("MatDoor", lambda: lodge.canemat(1.7, 1.25, 1, .0155, (1.02, .88, .62)), (-.55, -3.55, 0), .06, "a mat by the door")
     # round the water hole: what wet feet bring up, caked and trodden, and plain reed mats laid in it to stand on
     N_, S_ = (-1.10, 1.02, 1.45, .78, P2+.06), (-1.18, -1.70, 1.45, .86, .16)
-    d("MatMud", lambda: lodge.mud(1.34, 2.9, 3, .030, (-.5, .1), mats=[(N_[0]+1.0, N_[1]-.55, *N_[2:])]), (-1.0, .55, 0), 0, "mud trodden up from the pool")
-    d("MatMudS", lambda: lodge.mud(2.5, 1.9, 6, .032, (-.2, .6), .068, 12, [(S_[0]+1.45, S_[1]+1.50, *S_[2:])]), (-1.45, -1.50, 0), 0, "mud at the ladder's head")
-    d("MatHole", lambda: gear.matfloor(N_[2], N_[3], 21, RIVER, row="cane"), (N_[0], N_[1], .006), N_[4], "a reed mat at the water hole")
-    d("MatHoleS", lambda: gear.matfloor(S_[2], S_[3], 22, RIVER, row="cane"), (S_[0], S_[1], .006), S_[4], "another, half in the mud")
+    d("MatMud", lambda: lodge.mud(1.34, 2.9, 3, .018, (-.5, .1), crumbs=420, mats=[(N_[0]+1.0, N_[1]-.55, *N_[2:])]), (-1.0, .55, 0), 0, "mud trodden up from the pool")
+    d("MatMudS", lambda: lodge.mud(2.5, 1.9, 6, .018, (-.2, .6), .068, 12, [(S_[0]+1.45, S_[1]+1.50, *S_[2:])]), (-1.45, -1.50, 0), 0, "mud at the ladder's head")
+    d("MatHole", lambda: lodge.canemat(N_[2], N_[3], 21), (N_[0], N_[1], .006), N_[4], "a reed mat at the water hole")
+    d("MatHoleS", lambda: lodge.canemat(S_[2], S_[3], 22), (S_[0], S_[1], .006), S_[4], "another, half in the mud")
     d("MatHearth", lambda: gear.matfloor(1.35, .85, 2, RIVER), (-.12, .42, 0), -.04, "a mat by the fire")
     d("MatBed", lambda: gear.matfloor(1.6, .85, 5, RIVER), (.1, 3.28, 0), .03, "a mat by her bed")
     d("LampChain", lambda: base.many([lambda m: craft.chain(m, [V(0, 0, 0), V(0, 0, under(weir.WEIR, .9, -1.1)-2.60)], hang.IRON, "bar", .07, .010, col=.7)]), (.9, -1.1, 2.725), 0, "the lantern's chain")
@@ -121,11 +123,13 @@ def WeirHouse(r):
     d.lamp("LampN", RIVER, (-.95, 3.05, 2.95), .55)
     for f in r.rec["fires"]:          # six lights are the most the game shows at one spot: the pool has the lane's daylight
         f["light"] = f["light"] and f["id"] != "pool-lamp"
-    r.glow("hatch", (-2.22, .6, -.55), (.36, .86, .66), 2.2, 1.6, "daylight off the pool, up through the hatch")
+    r.glow("hatch", (-2.22, .6, -.95), (.60, .82, .72), 1.3, 1.3, "daylight off the pool, up through the hatch")
 
 
 def PostHouse(r):
     d = D(r, weir.POST)
+    for k, e in enumerate(((0, 1), (2, 3))):
+        d(f"Ribs{k}", lambda e=e, k=k: house.ribs(weir.POST, e, .125, seed=k+5), (0, 0, 0), 0, "the withies of the walls")
     d("MatFloor", lambda: lodge.rug(1.75, 1.15, 9), (-.18, -.34, 0), .10, "a rug for cold feet")
     d.over("Bag", lambda: hang.netbag(.15, .42, .7, 3), 1.05, 1.1, 2.15, 0, .1, "a bag of floats")
     d("TrapsB", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.56, .52)[k], (.17, .20)[k], k+4), ((0, .02)[k], (0, -.42)[k], 0)) for k in range(2)]), (1.48, 1.30, 0), 0, "two eel creels")
@@ -138,16 +142,16 @@ def PostHouse(r):
 
     def gate():
         m = Mesh()
-        m.add(riverside.pulley(.11), (0, -.10, 2.66))
-        craft.rope(m, [V(-.09, -.10, 2.33), V(-.30, .22, 1.86), V(-.42, .33, 1.10)], .012, REED, sides=5, tail=False)
-        craft.rope(m, [V(.09, -.10, 2.33), V(.42, .16, 1.70), V(.50, .20, 1.16)], .012, REED, sides=5, tail=False)
+        m.add(riverside.pulley(.13), (0, -.10, 2.68))
+        w = [V(.126*math.cos(a), -.10, 2.35+.126*math.sin(a)) for a in np.linspace(math.pi*1.06, -.06*math.pi, 9)]          # over the wheel, in its groove
+        craft.rope(m, [V(-.42, .33, 1.10), V(-.30, .20, 1.86), *w, V(.42, .14, 1.70), V(.50, .20, 1.16)], .0125, REED, sides=6, tail=False)
         craft.turned(m, V(.50, .20, 1.17), -Z, [(0, .03), (.10, .035), (.16, .004)], WOOD, "beam0", sides=6)
         return m
     d("Gate", gate, (-.35, 1.70, 0), 0, "the rope that drops the gate")
     d("Chime", lambda: water.chimes(.4, 4, 8, (.10, .20)), (1.66, .30, 1.72), P2, "chimes in the window")
     d("Teeth", lambda: hang.line(.9, "teeth", 14, 9, False, .10, None, 1.3), (-.95, 2.0, 2.05), N, "a tooth of every fish worth the telling")
     d.over("Herb", lambda: hang.line(.55, "herb", 4, 2), 1.15, .2, 2.05, .4, .4, "herbs against the flies")
-    r.glow("slot", (.1, .60, -.10), (.36, .86, .62), 1.8, 1.3, "the water through the slot they watch by")
+    r.glow("slot", (.1, .60, -.22), (.58, .82, .70), 1.1, 1.0, "the water through the slot they watch by")
 
     def slot():
         m = Mesh()
@@ -582,12 +586,13 @@ def RoofHouse(r):
     for i, x in enumerate((-.24, .01, .27)):
         d(f"PotN{i}", lambda i=i: hang.pot("bowl", (.078, .068, .080)[i], 6+i, fill=hang.TAR), (x, 2.33, 1.0), i*1.1, "a pot of earth on the sill over her bed, planted")
     for i, (x, y) in enumerate(((2.22, .27), (-.24, 2.33), (.01, 2.33), (.27, 2.33))):
-        r.rec["plants"].append(dict(kind="leafy", id=f"sill-{i}", at=[x, y, 1.05], tall=.24, turn=i*1.3, why="what grows on a pilot's sill"))
+        r.rec["plants"].append(dict(kind="leafy", id=f"sill-{i}", at=[x, y, 1.04], tall=(.40, .36, .30, .38)[i], turn=i*1.3, why="what grows on a pilot's sill"))
+        r.rec["plants"].append(dict(kind="leafy", id=f"sill-b{i}", at=[x+.02, y-.01, 1.03], tall=(.28, .25, .34, .26)[i], turn=i*1.3+2.1, why="and more of it in the same pot"))
     d("Boat", lambda: hang.modelboat(.40, 3), (2.22, -.12, 1.0), P2+.1, "the boat the hatchling is making")
     d("Wood", lambda: lodge.splitlogs(.46, .40, 3, 4), (2.02, -1.14, 0), E, "split wood for the stove")
     d("Kindling", lambda: lodge.kindling(.40, 30, 2), (1.34, -1.36, 0), .5, "kindling, dropped where it is wanted")
     d("Irons", lambda: hang.fireirons(.56), (1.47, -1.56, .655), E, "her shovel and tongs")
-    d("BlankR", lambda: lodge.blanket(2.46, 1.46, .72, .44, 21), (.05, 1.533, .625), 0, "her blanket, striped as her mother wove it")
+    d("BlankR", lambda: lodge.blanket(2.46, 1.46, .72, .53, 21, posts=(.125, .13)), (.05, 1.533, .625), 0, "her blanket, striped as her mother wove it")
     d("MatR", lambda: gear.matfloor(2.5, 1.75, 22, ARCHON, "mat", 1.15), (.05, -.42, 0), .03, "a mat plaited in the harbour's pattern")
     d("Kettle", lambda: hang.kettle(.14), (1.815, -1.673, .742), 1.1, "a kettle on the hob")
     d("EggBowl", lambda: gear.bowl(.16, .11, None, 5), (-1.36, 1.02, 0), 0, "a bowl by the nest")

@@ -40,3 +40,14 @@
 | A binding with one ridge a turn is a saw against the light when it stands near | `craft.coils` near the eye, `craft.bind` farther off |
 | Hung fish from one cell were copies | Cells by kind, and each fish its own length, tone and girth (`hang.CATCH`) |
 | A ledge 1.7 m under a floor could be seen and not walked | `water.pool(lay=)`: 1.85 m from the ledge to the joists; a ladder wherever one can swim |
+| Small black squares in a wattle, triangular holes in a cloth | The two faces were cut on opposite diagonals and passed through each other: `cover.withy(true=)`, and a cloth of one face on a two-sided sheet |
+| Square dark patches of a finer weave on a plaited wall | Both faces lay in one plane and showed through each other: the back stands a splint's thickness behind (`house.wicker`, `house.plait`) |
+| A wall's stains ended in straight edges at each sewn piece | The picture runs on from piece to piece, only the tone changes |
+| Thatch from below was short tufts with pale torn patches | Long straws combed down the fall in courses (`cover.combed`), the coat behind them set well back and darker: where it pokes through is the pale patch |
+| Roof ties read as tabs | `craft.crossing`, square to both its poles; fewer turns high up, or a big roof goes over its limit |
+| A trunk's binding was a stack of discs | One wound rope (`house.lash`) |
+| Weed at a pile's foot was a cone standing off the wood | The pile's real radius is read by ray (`riverside.girth`) and the growth is a skin of 1 to 3 cm on it (`growth(pile=)`) |
+| Fish pens of one panel repeated | Stakes, and withies of a hand-laid length over and under them (`water.wattled`); inside a house `house.ribs` |
+| Moss strands drew black | The triangles were wound against their normals: check winding before colour |
+| A stove pipe shone like copper | A matt sheet darkened to soot, not the metal one |
+| A bed's foot posts grew through its blanket | `lodge.blanket(posts=)`: the foot of it hangs between them, cut no wider than the post or the held bed's own sheet shows |

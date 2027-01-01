@@ -56,7 +56,7 @@ PAINT = {
     "SrWood": (lambda: wood.timber(wood.Wood(base=(112, 90, 66), grey=.55, wear=.6, checks=.85, moss=.16, tool="hewn", rings=110, joints=False, seed=5), 2048), 2.),
     "SrDark": (lambda: wood.timber(wood.Wood(base=(54, 42, 34), grey=.12, smoke=.55, wear=.35, checks=1., tool="hewn", rings=120, joints=False, seed=9), 2048), 2.),
     "SrReed": (reed, 2.),
-    "SrWattle": (lambda: strand.wattle(strand.Strand(straw=(146, 124, 90), stalk=(2.6, 6.4), stalks=1750, lock=1.7, seed=6)), 2.),
+    "SrWattle": (lambda: strand.wattle(strand.Strand(straw=(146, 124, 90), stalk=(2.6, 6.4), stalks=1750, lock=1.7, tuft=(430, (.30, .485), (1.8, 3.8), (.28, .37)), seed=6)), 2.),
     "SrChar": (strand.char, 2.),
     "SrBeast": (lambda: beast.beast(beast.Beast(seed=3)), 4.),
     "SrRose": (lambda: plaster.plaster(plaster.Plaster(base=(196, 142, 122), under=(170, 134, 108), washes=(((206, 158, 134), .5),), beneath="brick", beneathcolour=(142, 86, 64), joint=(150, 136, 112), grain="white_plaster_rough_01", trowel=.8,

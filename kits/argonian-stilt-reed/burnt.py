@@ -44,7 +44,7 @@ def panel(m, a, b, z0, high, seed=0, broken=0., gap=True):
         s, e = L*i/n+.03, L*(i+1)/n-.03
         z1, z2 = z0+R.uniform(0, .05), z0+high-R.uniform(.03, .16)
         o = np.array([u[1], -u[0]])
-        cover.withy(m, a+u*s, a+u*e, z1, z2, WATTLE, col=np.asarray(BURNER.tint)*R.uniform(.80, 1.), seed=abs(seed)*3+i)
+        cover.withy(m, a+u*s, a+u*e, z1, z2, WATTLE, col=np.asarray(BURNER.tint)*R.uniform(.80, 1.), seed=abs(seed)*3+i, true=True)
         for x in (s+.02, (s+e)/2, e-.02):          # the stakes it is woven on, proud of it on both sides
             works.pole(m, V(*(a+u*x), z1-.03), V(*(a+u*x), z2+R.uniform(.02, .09)), .026, BLACK, sides=5, seed=i, col=.95, caps=(False, True))
         for t in (.34, .67):          # one course laid over the next, a rod bound along the lap

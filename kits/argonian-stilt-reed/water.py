@@ -76,6 +76,47 @@ def withies(m, a, b, z0, z1, o, col=1., seed=0, step=.105, r=.021, swing=.075, p
         i += 1
 
 
+def wattled(m, a, b, z0, z1, o, col=1., seed=0, stake=.42, step=.098, r=.020, sides=3, wet=.26, both=False, wood=None, high=.10, foot=None, r0=.030):
+    """A wall's weave as hands do it, in front of a closed back: stakes between its posts, and withies of two to five feet laid in before one and behind the next, each with its own shade, thickness and wander,
+    its butt left standing out where the next takes over. o: the way the side that is seen looks. stake: from one to the next. foot: where they go down to. 6 triangles a stake a row at three sides."""
+    g = np.random.default_rng([29, abs(int(seed))])
+    a, b, o = np.asarray(a, float)[:2], np.asarray(b, float)[:2], unit(V(*np.asarray(o, float)[:2], 0))[:2]
+    L = float(np.hypot(*(b-a)))
+    k = max(1, round(L/stake))
+    u = (b-a)/L
+    off = g.uniform(-.10, .10, k+1)*stake
+    off[0] = off[-1] = 0
+    at = np.arange(k+1)*L/k+off
+    lean = g.uniform(-.03, .03, k+1)
+    if wood is not None:
+        for j in range(1, k):
+            works.pole(m, (*(a+u*(at[j]-lean[j])+o*.052), (z0 if foot is None else foot)), (*(a+u*(at[j]+lean[j])+o*.052), z1+g.uniform(.3, 1.3)*high), r0*g.uniform(.85, 1.15), wood, tide=.14, seed=seed*7+j, sides=6, taper=.9, caps=(False, True), col=.72)
+    for sd in ((1, -1) if both else (1,)):
+        z, i = z0, 0
+        while z < z1:
+            j = -int(g.integers(0, 3))
+            while j < k:
+                n = int(g.integers(2, 6))
+                j0, j1 = max(0, j), min(k, j+n)
+                if j1 > j0:
+                    thick = r*g.uniform(.66, 1.25)
+                    tilt, lie = g.normal(0, .010), g.normal(0, .006)
+                    P = []
+                    for q in np.arange(j0*2, j1*2+1)/2:
+                        on = q == int(q)
+                        front = (int(q)+i+(sd < 0)) % 2 == 0
+                        out = (.052+r0+thick*.8 if front else .016) if on else .048
+                        s = float(np.interp(q, np.arange(k+1), at))
+                        P.append(V(*(a+u*s+o*sd*out), z+lie+tilt*(q-j0)+.010*math.sin(2.1*q+i)))
+                    if j0 > 0 and g.random() < .7:
+                        P = [P[0]-V(*u, 0)*g.uniform(.04, .12)+V(*(o*sd), 0)*g.uniform(.02, .05)+Z*g.uniform(-.03, .03)]+P
+                    c = np.asarray(col, float)*np.array(((1., .93, .80), (1.06, .88, .66), (.84, .82, .78), (.96, .80, .60)))[g.integers(4)]*g.uniform(.46, 1.14)
+                    craft.rope(m, P, thick, REED, "bark", sides=sides, tail=False, col=c*(np.array([.36, .44, .26]) if z < wet*g.uniform(.6, 1.3) else 1.))
+                j += n
+            z += step*g.uniform(.80, 1.22)
+            i += 1
+
+
 def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, both=True, every=.8):
     """A wattle fence in the water along points: stakes from the bed, weave between them, a thick woven crest `over` the water (rising to over1)."""
     m = Mesh()
@@ -96,9 +137,9 @@ def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, bo
         a, b = at(S[i]), at(S[i+1])
         h = (H(S[i])+H(S[i+1]))/2
         t = np.asarray(who.tint)*R.uniform(.78, .98)
-        cover.withy(m, a, b, foot, h-.10, WATTLE, col=t, seed=i, both=both, wet=(0, .34))
+        cover.withy(m, a, b, foot, h-.10, WATTLE, col=t, seed=i, both=both, wet=(0, .34), true=True)
         u = unit(b-a)
-        withies(m, a, b, .05, h-.15, (u[1], -u[0]), t, seed*31+i, .118, .022, .070, 1, both, .16)
+        wattled(m, a, b, .03, h-.13, (u[1], -u[0]), t*1.12, seed*31+i, np.linalg.norm(b-a)/2, .106, .020, 3, .18, both, who.wood, .22, -.5, .026)
         if crest:
             for k in range(3):          # the last withies, thick enough to walk a hand along
                 off = .055*(1 if (i+k) % 2 else -1)
@@ -229,9 +270,9 @@ def chimes(w=1.2, n=9, seed=0, long=(.25, .7)):
     return m
 
 
-def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, walls=True, step=None, lay=.30):
+def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, walls=True, step=None, lay=.30, woven=False):
     """The room under a house, from within: posts and wattle down into the water on all sides, a ledge of planks round the wall, open water in the middle. Its water is z = 0, the
-    ledge at `lay`, the floor of the house at `high`. gap: the edge of the plan the river lane comes in by. step: ledge edges left out."""
+    ledge at `lay`, the floor of the house at `high`. gap: the edge of the plan the river lane comes in by. step: ledge edges left out. woven: seen from the river: stakes and their weave on its outside, its posts bound (`wattled`)."""
     import shapely
     from shapely.geometry import Polygon
     m = Mesh()
@@ -260,9 +301,9 @@ def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, wall
                 u = (b-a)/L
                 for s, e in ((a, a+u*(L/2-.9)), (b-u*(L/2-.9), b)):
                     if np.hypot(*(e-s)) > .1:
-                        cover.withy(m, s, e, -depth, high, WATTLE, col=np.asarray(who.tint)*.95, seed=i, wet=(0, .3))
+                        cover.withy(m, s, e, -depth, high, WATTLE, col=np.asarray(who.tint)*.95, seed=i, wet=(0, .3), true=True)
                         m.solid((*(s+e)/2, (high-depth)/2), (np.hypot(*(e-s)), .14, high+depth), math.atan2(u[1], u[0]))
-                cover.withy(m, a+u*(L/2-.9), a+u*(L/2+.9), .75, high, WATTLE, col=np.asarray(who.tint)*.95, seed=i)
+                cover.withy(m, a+u*(L/2-.9), a+u*(L/2+.9), .75, high, WATTLE, col=np.asarray(who.tint)*.95, seed=i, true=True)
                 for k_ in range(13):          # what keeps the gars in and the river's light coming
                     q_ = a+u*(L/2-.88+1.76*k_/12)
                     works.pole(m, (*q_, -depth), (*q_, .80), .026, who.wood, tide=.15, seed=k_, sides=5, caps=(False, False))
@@ -270,11 +311,18 @@ def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, wall
                     craft.rope(m, [V(*(a+u*(L/2-.9)), z_), V(*(a+u*(L/2+.9)), z_)], .02, REED, 'bark', sides=4, tail=False)
                 m.solid((*(a+b)/2, .8+high/2), (L, .14, high-.7), math.atan2(u[1], u[0]))
             else:
-                cover.withy(m, a, b, -depth, high, WATTLE, col=np.asarray(who.tint)*.95, seed=i, wet=(0, .3))
+                cover.withy(m, a, b, -depth, high, WATTLE, col=np.asarray(who.tint)*.95, seed=i, wet=(0, .3), true=True)
                 m.solid((*(a+b)/2, (high-depth)/2), (L, .14, high+depth), math.atan2(*(b-a)[::-1]))
         if walls:          # thick withies woven in and out of its posts, on the river's side
             u = (b-a)/L
             o = np.array([u[1], -u[0]])*(1 if Polygon(p).exterior.is_ccw else -1)
+            if woven:
+                for j in range(k):
+                    q, e_ = a+(b-a)*(j+.0)/k, a+(b-a)*(j+1)/k
+                    wattled(m, q, e_, .03 if i != gap else .95, high-.10, o, np.asarray(who.tint)*np.array([2.0, 1.72, 1.36]), seed*17+i*9+j, .40, .100, .022, 3, .30, False, who.wood, .10, -.6)
+                    craft.coils(m, (*q, high-.34), .104, 4, REED, .020, sides=8, col=.9, seed=i*9+j)
+                    craft.coils(m, (*q, .62), .104, 3, REED, .020, sides=8, col=.75, seed=i*9+j+1)
+                continue
             withies(m, a, b, .06 if i != gap else .95, high-.06, o, np.asarray(who.tint)*np.array([1.26, 1.14, .98]), seed*17+i, .082, .031, .115, k, False, .22, 4)
     c = np.array(inner.exterior.coords)
     for a, b in zip(c, c[1:]):          # the pool's own posts, close enough that a gar cannot pass

@@ -25,9 +25,9 @@ def weir(s, g):
     s.put("Y_Mat", lambda: hang.garment(.9, .8, "sail", (1.05, .82, .52), 3), (.6, -5.08, 2.2+1.02), 0, "a blanket airing on the rail")
     # what the river and the work leave: weed and shell on the piles, creels and floats where they were put down, sticks at the bank
     for i, (x, y) in enumerate([(sx, sy) for sy in (-8.3, -10.6, -13.15) for sx in (-8.25, -6.15)]):
-        s.put(f"Y_Growth{i % 3}", lambda i=i: riverside.growth(.158, i, .46, 120, 1.35), (x, y, 0), i*1.1, f"weed and shell on a pile of the landing {i}")
+        s.put(f"Y_Growth{i}", lambda i=i: riverside.growth(.158, i, .46, 90, 1.2, riverside.girth([(s.made["Jetty"], (0, 0, 0))]+[(s.made["Moor"], q) for q in ((-6.0, -12.9, 1.0), (-8.4, -10.4, 1.0))], (x, y))), (x, y, 0), 0, f"weed and shell on a pile of the landing {i}")
     for i, (x, y) in enumerate(((-10.3, -6.3), (-7, -6.3), (-3.7, -6.3), (1.6, -5.2), (3.6, -5.2), (8.6, -4.9), (13.4, -4.9), (9.9, -3.0), (14.1, -3.0))):
-        s.put(f"Y_GrowthP{i % 3}", lambda i=i: riverside.growth(.134, i+5, .40, 90, 1.3), (x, y, 0), i*.9, f"weed and shell on a leg {i}")
+        s.put(f"Y_GrowthP{i}", lambda i=i: riverside.growth(.134, i+5, .40, 70, 1.15, riverside.girth([(s.made[k], (0, 0, 0)) for k in ("LegsFront", "LegsStair", "LegsEast", "LegsMend")], (x, y))), (x, y, 0), 0, f"weed and shell on a leg {i}")
     ties = lambda r, n, rope, z: base.many([lambda m: craft.bind(m, (0, 0, z), Z, r, n, REED, rope, sides=9)])
     for i, (x, y) in enumerate([(sx, sy) for sy in (-10.6, -13.15) for sx in (-8.25, -6.15)]):          # rope made fast round the piles, turn on turn
         if i == 1: continue          # that pile ends under the boards
@@ -36,6 +36,26 @@ def weir(s, g):
         s.put(f"Y_LegTie{i % 2}", lambda i=i: ties(.126, (5, 7)[i % 2], .0135, 1.46), (x, y, 0), i*1.3, f"rope round a leg {i}")
     for i, (x, y, a, k) in enumerate(((7.2, -12.6, .1, 0), (10.6, -10.2, -.2, 1), (-1.2, -12.9, .3, 1), (3.2, -7.0, .1, 0), (-3.9, -8.3, -.3, 1), (12.6, -7.0, .2, 0))):
         s.put(f"Y_Flotsam{k}", lambda k=k: riverside.flotsam((2.8, 1.9)[k], (1.3, .9)[k], k+3, (40, 26)[k]), (x, y, .0), a, f"what the slow water has gathered {i}")
+    for i, (x, y) in enumerate(((-6.0, -12.9), (-8.4, -10.4))):
+        s.put(f"Y_GrowthM{i}", lambda x=x, y=y, i=i: riverside.growth(.17, i+20, .44, 80, 1.2, riverside.girth([(s.made["Moor"], (x, y, 1.0))], (x, y))), (x, y, 0), 0, f"weed and shell on a mooring post {i}")
+    AT = (-7., 3.)          # what the water leaves against the pens' feet, and weed up the wattle
+    P = np.asarray(back(6, 9.6, 1.8), float)+np.array(AT)
+    for i, (a, b) in enumerate(zip(P, np.roll(P, -1, 0))):
+        u = (b-a)/np.hypot(*(b-a))
+        o = np.array([u[1], -u[0]])
+        if o[1] < -.3:
+            for j in range(max(1, round(np.hypot(*(b-a))/2.2))):
+                n = max(1, round(np.hypot(*(b-a))/2.2))
+                c, L = a+(b-a)*(j+.5)/n+o*.13, float(np.hypot(*(b-a))/n)
+                s.put(f"Y_Foot{i}_{j}", lambda L=L, i=i, j=j: riverside.flotsam(L, .55, i*5+j+40, 22, True), (*c, 0), math.atan2(u[1], u[0]), f"litter and weed at the pens' foot {i} {j}")
+    for i, (a, b) in enumerate((((-15.4, 1.5), (-13.4, 1.6)), ((8.0, -.45), (10.0, -.15)), ((10.4, -.1), (12.2, .2)), ((12.6, .25), (14.8, .55)))):
+        a, b = np.array(a), np.array(b)
+        u = (b-a)/np.hypot(*(b-a))
+        s.put(f"Y_WeirFoot{i}", lambda a=a, b=b, i=i: riverside.flotsam(float(np.hypot(*(b-a))), .6, i+60, 24, True), (*((a+b)/2+np.array([u[1], -u[0]])*.13), 0), math.atan2(u[1], u[0]), f"litter and weed against the weir {i}")
+    for i, (x, y, h) in enumerate(((8.3, -1.0, .8), (9.3, -.85, 1.0), (11.2, -.6, .7), (13.5, -.35, 1.0), (15.3, -.1, 1.2), (-5.6, -2.0, .6), (-8.4, -2.05, .7), (-3.3, .2, .6))):
+        s.plant("reed", (x, y, max(g(x, y), -.55)-.05), h+.6, "it has seeded against the wattle", i*1.9)
+    for i, (x, y, h) in enumerate(((8.8, -1.1, .30), (10.7, -.9, .34), (12.4, -.8, .28), (14.4, -.5, .32), (-7.0, -2.2, .28), (-4.3, -2.1, .30))):
+        s.plant("lily", (x, y, .045), h, "drifted against the wattle", i*2.3)
     # traps the river sees: lying on the deck's edge, and hung over its side to drain
     for i, (x, z, a) in enumerate(((-6.35, 2.36, .2), (-5.75, 2.30, -.3), (-5.12, 2.38, .1))):
         def hung(i=i):
@@ -50,8 +70,25 @@ def weir(s, g):
     # what they need by the door of the high house
     s.put("Y_PostTools", lambda: hang.tools(.8, 12, ("mallet", "adze", "awl")), (.72, .94, 4.6+1.72), 0, "tools on the high house's wall")
     s.put("Y_PostHank", lambda: base.many([lambda m: [hang.loop(m, V(0, -.05, 0), .60, .10, 7, .014, 1., 2), hang.loop(m, V(.42, -.05, -.06), .48, .08, 6, .012, .8, 3)]]), (2.65, .94, 4.6+1.75), 0, "lines on their pegs")
+    s.put("Y_PostFloats", lambda: riverside.floats([(-.62, 0, .10), (0, -.03, -.10), (.62, 0, .08)], 8, .070, 21), (.68, .90, 4.6+2.02), 0, "net floats on their line by the door")
+    s.put("Y_PostCloth", lambda: hang.hanging(.46, .92, "sail", (1.2, .74, .36), 4), (.24, .93, 4.6+1.62), 0, "the keepers' ochre by the door")
+    s.put("Y_PostNet", lambda: lodge.netwall(.80, 1.10, 8), (3.10, 1.0, 4.6-.05), 0, "a net on its pegs")
+    s.put("Y_PostRail", lambda: hang.washing(1.7, 4, 9), (.05, -.60, 4.6+1.05), 0, "washing on the high house's rail")
+    for i, (x, y, k) in enumerate(((-.95, -.46, 0), (-.35, -.46, 1), (4.35, -.46, 2))):          # hung from the edge of its deck, over the water
+        def under(k=k):
+            m = Mesh()
+            if k == 2:
+                m.add(water.chimes(.5, 5, 9, (.30, .62)), (0, 0, -.10))
+            elif k == 1:
+                m.add(hang.netbag(.20, .60, .55, 12), (0, 0, -.02))
+            else:
+                m.add(riverside.creel(.70, .25, 44, .62), (0, 0, -1.25))
+                for q in (-1, 1):
+                    craft.rope(m, [V(q*.10, 0, -.57), V(q*.03, 0, -.3), V(0, 0, .02)], .010, REED, sides=4, tail=False)
+            return m
+        s.put(f"Y_PostUnder{k}", under, (x, y, 4.6-.24), .3*i, "what hangs under the high house's deck")
     s.put("Y_PostTrap", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.58, .48)[k], (.21, .18)[k], k+30, .62), (.46*k, 0, 0)) for k in range(2)]), (.25, .62, 4.6), .2, "creels against the wall")
-    for i, (x, y, h) in enumerate(((-3.35, -6.75, .30), (4.1, -5.7, .26), (9.2, -5.4, .30), (13.0, -5.6, .24), (-8.9, -9.3, .22), (-5.3, -9.7, .26), (6.6, -3.0, .30), (10.4, -3.6, .24))):
+    for i, (x, y, h) in enumerate(((-3.35, -6.75, .30), (4.1, -5.7, .26), (9.2, -5.4, .30), (13.0, -5.6, .24), (-10.6, -9.0, .22), (-3.5, -9.0, .26), (6.6, -3.0, .30), (10.4, -3.6, .24))):
         s.plant("lily", (x, y, .045), h, "it drifts in and stays among the piles", i*1.7)
     for i, (x, y, h) in enumerate(((13.9, -5.4, 2.0), (14.6, -4.2, 2.4), (15.0, -5.6, 1.8), (-13.2, -6.6, 2.2), (-13.9, -7.4, 1.8), (-12.9, -7.8, 2.0))):
         s.plant("reed", (x, y, g(x, y)-.05), h, "the river's edge", i*1.3)
