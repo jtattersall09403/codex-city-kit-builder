@@ -363,12 +363,12 @@
   "model": "Argonia\\Kothringi\\ARGKoRuin2.nif",
   "sig": "STAT",
   "obnd": [
-   -289,
+   -290,
    -303,
    -14,
    289,
-   289,
-   207
+   290,
+   208
   ]
  },
  "ARGKoRuinIn2": {
@@ -524,7 +524,7 @@
    -14,
    606,
    601,
-   268
+   267
   ]
  },
  "ARGKoHallHide": {
@@ -1916,7 +1916,7 @@
    -544,
    470,
    481,
-   171
+   184
   ]
  },
  "ARGKoCavern": {
@@ -2271,7 +2271,7 @@
   "model": "Argonia\\Kothringi\\ARGKoCellarDress.nif",
   "sig": "STAT",
   "obnd": [
-   -236,
+   -234,
    -230,
    21,
    229,
@@ -2490,7 +2490,7 @@
    -211,
    -210,
    -2,
-   197,
+   200,
    1313,
    335
   ]
