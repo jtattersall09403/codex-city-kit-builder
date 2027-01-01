@@ -9,14 +9,23 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Thatch** | `fibre.stock(NAME)` | `fibre.stock(NAME, coat=True)`, its sheet painted at 2048 through `strand.shag(c, h, s, a, straw, hem=strand.FINE)`. `thatch_roof` lays the ridge and the gables' rolls by itself. Age, mending and moss are arguments of `reed.coat`; `fine=False` for a roof nobody comes within 15 m of |
 | **Sacking** | `wares.sack`, `wares.pile`, bags of your own | `drape.sack`, `laid`, `stack`, over one sheet of `sheets/weave.py` |
 | **Beds, blankets, curtains, throws, cushions** | Functions of your own, slabs | `drape.bed`, `curtain`, `over`, `cushion`, in your people's dyes (`col=`, `stripes=`). It is the same sheet as the sacks: one draw |
+| **A throw on a bed** | A blanket laid square | `drape.throw(m, drape.lying(top, yaw, wide), S, (1.05, 1.15), col, turn=.7)`: askew, a corner hanging |
+| **Rope on a thick post** | Turns as thick as a wrist, one tie over another | Rope of a tenth of the post's radius or less (.013 on a post of .15), four to six turns, and only one tie in a place |
+| **Mud on a floor** | A modelled sheet with an outline, which reads as a hide | `cover.mire(m, at, 2.0, 1.3, M, yaw, seed)`, `M = mire.stock(NAME)`, its sheet `mire.mire()` cut out: two or three over each other, from a door or a hatch |
 | **Hides** | A rectangle; a seam drawn as a flat zigzag | `drape.hide` with a row of `sheets/beast.py`; `drape.seam` where two are sewn together; `beasts.hide` stays right for a wall of bands |
+| **Lit hide** | `hide.laced()`, whose painted seams show as a blurred double beside made ones | `hide.laced(2048, seams=False, stain=1.)` with `drape.seam` where the skins meet: amber clouded to brown, dark forked veins |
 | **Furs** | A flat card with a spiked edge | `drape.fur(m, drape.lying(top, yaw, wide), F, ...)`, `F = pelt.stock(NAME)`, the sheet `pelt.pelt()` at 2048, two sided and cut out. Its colours are lit hard by a lamp: start at a quarter of what the hair should look like |
 | **Poles that cross** | `craft.wrap` both ways, which stands off the joint | `craft.crossing(m, at, a, b, see, ra, rb, FIBRE)`: as small as the joint, for what `wrap` costs |
 | **Thatch from below** | One bright straw colour | `cover.soffit(..., age=.9, shag=1.3, loose=.2)`: each bundle its own brown, blacker behind the laths and up to the ridge, tufts hanging from every course, for what the loose stalks cost. Its sheet from `strand.wattle(strand.Strand(twig=1.))`: straw as thick as a pencil, tumbled, black between |
 | **Roots, creepers, overgrowth** | Tubes laid on a wall, `hand.root_mass` | `grown.overgrow` for a stretch of wall, `grip` for one root, `spread` for a tree's foot, `hang` under a roof. Bark is `root.strand()`; `climber.Look(deep=.55)` keeps leaf close to the stone |
 | **Baskets** | `wares.basket`, lathed cones | `basketry.figured` in the pattern of your people's mat, `basketry.basket` for the coarse ones, with `wares.heap` in them |
 | **Ropes and ties** | `craft.bind`, as sleeves | Nothing to change: with `coat=True` on the rope's stock each tie slants, rides up and ends in a knot |
-| **Hearths** | A ring of your own, no embers, no irons | `hearth.fire` or `ring`, then `crane`, `spit` or `trivet`, and `hearth.soot` for the hood and the wall. What they return is the row for `fire.py` |
+| **Hearths** | A ring of your own, no embers, no irons | `hearth.fire` or `ring`, or `ring(..., bed=CLAY)` for one set in clay indoors, then `crane`, `spit` or `trivet`, and `hearth.soot` for the hood and the wall. What they return is the row for `fire.py` |
+| **Wicker walls, wattle, great baskets** | `root.wicker()`, small and even | `root.withies()` at 2048, 1.6 metres a repeat: every rod laid by itself over and under upright stakes. `wild=0` for a fine basket, 1.6 for an old wall; `pitch` is the distance from one rod to the next. Lay it a little larger than true where it is seen from across water |
+| **Woven mats** | The painted twill of `fibre.sheet` | After `fibre.sheet(...)`, `strand.plaited(c, h, s, pale, dark)`: a herringbone with a body, in two tones that should be far apart. Then `strand.trodden(..., wear=.35)`. The mats you lay stay as they are |
+| **Painted boards** | A paint's colour over hide or plaster | `wood.painted()`, white: the vertex colour is the paint, the grain stands through it and bare wood shows where it has gone |
+| **Skins and papers that hang** | An outline cut from triangles | `vellum.vellum()`: six small skins with torn edges, written and painted |
+| **Lamp-lit hide near the eye** | `hide.panels`, six to a sheet | `across=4`, four tall panels to a sheet, `Hide(laced=True)`, and `drawn` so that a figure is not stretched |
 
 **The bar of each material** is the study that shows it best. Hold yours against it in the squares named, whatever your own study shows.
 
