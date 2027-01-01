@@ -75,7 +75,7 @@ def _sheet(m, mat, P, UV, C, N):
 def plank(m, a, b, wide, thick, stock, up=(0, 0, 1), col=.9, seed=0, hewn=1., under=True, nails=2, row=None, split=.35, close=0.):
     """One split board from a to b, the middle of its top between them: its edges wander and are rubbed round, it is cupped, one end may be split, and nails or pegs hold it.
     About 24 triangles, 2 more a nail.
-    close: 1 for a floor laid tight that is seen from standing height: its edges worn a third as far and in their own grain, where the wide worn edge blurs to a pale line."""
+    close: 0 to 1, how little its edges are worn, and worn in their own grain: where a floor is seen from standing height the wide worn edge (0) blurs to a pale lip."""
     a, b = np.asarray(a, float), np.asarray(b, float); f, r, q = craft.frame(a, b, up); g = craft._chance(seed, a*1.7+b); L = np.linalg.norm(b-a); k = max(1, round(L/2.4)); s = np.linspace(0, 1, k+1); n = k+1; M = stock.metres; row = row or f'board{int(g.integers(4))}'; u0 = g.random()
     edge = [g.normal(0, .020*hewn*wide, n)+sg*wide/2 for sg in (-1, 1)]; worn = (min(.36*thick, .015)*min(hewn, 1.4)+.002)*(1-.66*close); lift = g.normal(0, .0025*hewn, n); cup = g.choice([-1, 1])*g.uniform(0, .010)*wide*hewn*2; at = lambda i, x, z: a+(b-a)*s[i]+r*x+q*z
     rows = [[at(i, x, z) for i in range(n)] for x, z in ()]; X = [(0, 0, -thick), (0, 0, -worn), (0, worn*1.6, 0), (1, -worn*1.6, 0), (1, 0, -worn), (1, 0, -thick)]; P = np.array([[at(i, edge[c][i]+d, z+(lift[i]+(cup if z == 0 else cup*.6) if z > -thick else 0)) for c, d, z in X] for i in range(n)])
