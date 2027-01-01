@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall sculpt bakes in sculpts.py. Next apply the baked chisel depths to tablets and backs, then fit the vault and sledge.
+**In hand** — IdolHall cut tablets and fallen seats in relics.py, carved.py and pit.py. Votive bake running. Next connect the new pose and fit the roof.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

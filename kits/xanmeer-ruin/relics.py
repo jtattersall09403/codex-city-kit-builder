@@ -162,14 +162,19 @@ def hoist(L=2.6, seed=1, down=0.):
     return m
 
 
-def stele(w=1.5, h=2.6, t=.42, panel='serpent', lean=0., roll=0., seed=1):
+def stele(w=1.5, h=2.6, t=.42, panel='serpent', lean=0., roll=0., seed=1, cut=False):
     """A great carved slab: a border of signs all round each broad face, a figure in relief within it, signs along its edges. It stands with its foot at 0 and its faces to -y and +y; lean tips it back, roll lays it over to its right, in radians, and it rests on its lowest corner. What the old ones put behind a god, or before a door."""
-    m = Mesh(); R = random.Random(f'stele{w}{h}{panel}{seed}'); hull(m, block(m, (0, 0, 0), (w, t, h), None, .05, '', R=R, rough=.16)); b = .235*min(1., w/1.5); v0, v1, tall = look.BAND['glyph']; k = tall/b/4; x0, y0, x1, y1 = look.PANEL[panel]; e = .006
+    m = Mesh(); R = random.Random(f'stele{w}{h}{panel}{seed}'); hull(m, block(m, (0, 0, 0), (w, t, h), None, .05, '', R=R, rough=.036 if cut else .16)); b = .235*min(1., w/1.5); v0, v1, tall = look.BAND['glyph']; k = tall/b/4; x0, y0, x1, y1 = look.PANEL[panel]; e = .006
     for f in (-1, 1):
         y = f*(t/2+e); P = lambda x, z, o=0.: (-f*x, y+f*o, z); W, H = w/2-.07, h-.07
         for (ax, az), (bx, bz) in (((-W, .07), (W, .07)), ((W, .07+b), (W, H-b)), ((W, H), (-W, H)), ((-W, H-b), (-W, .07+b))):
             d = np.array((bx-ax, bz-az)); L = np.hypot(*d); d = d/L; n = np.array((-d[1], d[0])); q = [(ax, az), (bx, bz), (bx+n[0]*b, bz+n[1]*b), (ax+n[0]*b, az+n[1]*b)]; u = R.random(); m.quad('XanTrim', *[P(*p) for p in q], [(u, v0), (u+L*k, v0), (u+L*k, v1), (u, v1)], .92)
-        iw, ih = 2*(W-b), H-.07-2*b; r = (x1-x0)*2/((y1-y0)*1.); q = min(iw/r, ih); pw, ph = q*r, q; cz = .07+b+ih/2; m.quad('XanRelief', P(-pw/2, cz-ph/2), P(pw/2, cz-ph/2), P(pw/2, cz+ph/2), P(-pw/2, cz+ph/2), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
+        iw, ih = 2*(W-b), H-.07-2*b; r = (x1-x0)*2/((y1-y0)*1.); q = min(iw/r, ih); pw, ph = q*r, q; cz = .07+b+ih/2
+        if cut:
+            from carved import relief
+            relief(m, panel, P(-pw/2, cz-ph/2), (-f*pw, 0, 0), (0, 0, ph))
+        else:
+            m.quad('XanRelief', P(-pw/2, cz-ph/2), P(pw/2, cz-ph/2), P(pw/2, cz+ph/2), P(-pw/2, cz+ph/2), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
         for g in (-1, 1): a = W-b+.01; A = lambda x, z: P(x, z, .0); at = [(-a, .07+b), (-a, H-b)] if g < 0 else [(a, H-b), (a, .07+b)]; craft.rope(m, [A(*at[0]), A(*at[1])], .022, craft.Stock('XanSlab', dict(rope=(.1, .2)), 4.), 'rope', sides=4, tail=False)
     for g in (-1, 1):
         u = R.random(); kk = tall/(t-.10)/4; q = [(g*(w/2+e), -g*(t/2-.05), .1), (g*(w/2+e), g*(t/2-.05), .1), (g*(w/2+e), g*(t/2-.05), h-.1), (g*(w/2+e), -g*(t/2-.05), h-.1)]; m.quad('XanTrim', *q, [(u, v0), (u, v1), (u+(h-.2)*kk, v1), (u+(h-.2)*kk, v0)], .85)

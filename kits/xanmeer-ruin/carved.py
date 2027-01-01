@@ -313,7 +313,27 @@ def raised(m, at, rects, out, mat=SLAB, col=1.):
         for j, t in enumerate((.45, .70, 1.05, .70)): k = (j+1) % 4; m.quad(mat, O[j], O[k], I[k], I[j], None, c*t)
 
 
-def idol(h=5.2, pose='knees', lean=0., roll=0.):
+def relief(m, name, origin, across, up, step=1):
+    """Stone relief from the panel's chisel depths, edges bedded below
+    the surrounding stone. Vectors from the bottom left span its face."""
+    with np.load(MADE/'panels.npz') as panels:
+        depth = panels[name][::step, ::step]
+    x, z = np.asarray(across), np.asarray(up)
+    normal = np.cross(x, z)
+    normal = normal/np.linalg.norm(normal)
+    a, b, c, d = look.PANEL[name]
+    u, v = np.meshgrid(np.linspace(0, 1, depth.shape[1]), np.linspace(0, 1, depth.shape[0]))
+    plane = origin+u[..., None]*x+v[..., None]*z
+    high = depth*min(2.1, 2.4*np.linalg.norm(x))
+    face = plane+normal*(high+.012)[..., None]
+    colour = (.72+high*4.8)[..., None]*np.ones(3)
+    m.grid('XanRelief', face, np.stack([a+(c-a)*u, b+(d-b)*v], -1), colour)
+    for row in ((0, slice(None)), (slice(None), -1), (-1, slice(None, None, -1)), (slice(None, None, -1), 0)):
+        rim = np.stack((plane[row]-.11*normal, face[row]))
+        m.grid(SLAB, rim, np.stack((rim @ (x+z), rim @ normal), -1)*.25, .65)
+
+
+def idol(h=5.2, pose='knees', lean=0., roll=0., cut=False):
     """A seated god of the old country on its own block, crocodile-faced, in a crown of steps. Its middle is the origin, it looks towards -y. pose: 'knees', 'bowl' or 'broken'. lean: radians it has tipped forward, roll: over to its left; a thrown one lies at 1.4."""
     m = Mesh(); k = h/4.02; laid(m, 'god_bowl' if pose == 'bowl' else 'god_knees', k, below=.640 if pose == 'broken' else None)
     if pose == 'broken': R = random.Random(int(h*10)); block(m, (0, .26*k, 2.36*k), (.92*k, .80*k, .30*k), None, .05, 'd', R=R, rough=.45); block(m, (.08*k, .22*k, 2.62*k), (.60*k, .52*k, .20*k), rot(.3, .12), .05, 'd', R=R, rough=.6)          # what is left of the neck
@@ -329,13 +349,22 @@ def idol(h=5.2, pose='knees', lean=0., roll=0.):
     block(m, (0, -.16*k, -.004*k), (2.15*k, 2.35*k, .285*k), None, .024*k, '', R=R_, rough=.04, tone=.94); ring_('glyph', -1.075*k+.02, 1.075*k-.02, (-.16-1.175)*k+.02, (-.16+1.175)*k-.02, .035*k, .240*k, .0225)
     # the slab at its back is dressed stone too, with a guardian on the side nobody was meant to see and signs down its edges
     block(m, (0, .825*k, .27*k), (2.12*k, .41*k, 2.585*k), None, .022*k, 'd', R=R_, rough=.04, tone=.96); yb = (.825+.205)*k+.010
-    for q_, (n_, xa, xb, za, zb) in enumerate((('serpent', -.50, .50, .62, 2.56), ('keeper', -.96, -.54, 1.62, 2.56), ('tree', .54, .96, 1.62, 2.56), ('tree', -.96, -.54, .62, 1.56), ('keeper', .54, .96, .62, 1.56))): x0, y0, x1, y1 = look.PANEL[n_]; m.quad('XanRelief', (xb*k, yb, za*k), (xa*k, yb, za*k), (xa*k, yb, zb*k), (xb*k, yb, zb*k), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
+    for q_, (n_, xa, xb, za, zb) in enumerate((('serpent', -.50, .50, .62, 2.56), ('keeper', -.96, -.54, 1.62, 2.56), ('tree', .54, .96, 1.62, 2.56), ('tree', -.96, -.54, .62, 1.56), ('keeper', .54, .96, .62, 1.56))):
+        if cut:
+            relief(m, n_, (xb*k, yb, za*k), ((xa-xb)*k, 0, 0), (0, 0, (zb-za)*k), 1 if not q_ else 2)
+            continue
+        x0, y0, x1, y1 = look.PANEL[n_]; m.quad('XanRelief', (xb*k, yb, za*k), (xa*k, yb, za*k), (xa*k, yb, zb*k), (xb*k, yb, zb*k), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
     for g_ in (-1, 1):
         v0, v1, tall = look.BAND['glyph']; q_ = tall/(.30*k)/4; X_ = g_*(1.06*k+.010); ya, yb_ = (.825-.15)*k, (.825+.15)*k; l_ = 2.0*k; e_ = [(X_, ya, .5*k), (X_, yb_, .5*k), (X_, yb_, .5*k+l_), (X_, ya, .5*k+l_)]; uv_ = [(0, v0), (0, v1), (l_*q_, v1), (l_*q_, v0)]; m.quad('XanTrim', *(e_ if g_ > 0 else [e_[1], e_[0], e_[3], e_[2]]), uv_ if g_ > 0 else [uv_[1], uv_[0], uv_[3], uv_[2]], .92)
     if abs(lean) > .5 or abs(roll) > .5:          # thrown down, it shows the underside of its block: that is cut with a guardian too
         x0, y0, x1, y1 = look.PANEL[('keeper', 'serpent', 'tree')[int(h*10) % 3]]; lo, hi = m.bounds(); c_ = (lo[1]+hi[1])/2; w_, d_ = .80*(hi[0]-lo[0])/2*.92, .80*(hi[1]-lo[1])/2; names = ('keeper', 'serpent', 'tree', 'maze'); gap = .025
         for q_, (ax, ay) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
-            x0, y0, x1, y1 = look.PANEL[names[(q_+int(h*10)) % 4]]; X_ = sorted((ax*gap, ax*w_)); Y_ = sorted((ay*gap, ay*d_)); m.quad('XanRelief', *[(x, c_+y, lo[2]-.012) for x, y in ((X_[0], Y_[1]), (X_[1], Y_[1]), (X_[1], Y_[0]), (X_[0], Y_[0]))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .9)
+            x0, y0, x1, y1 = look.PANEL[names[(q_+int(h*10)) % 4]]; X_ = sorted((ax*gap, ax*w_)); Y_ = sorted((ay*gap, ay*d_))
+            if cut:
+                relief(m, names[(q_+int(h*10)) % 4], (X_[0], c_+Y_[1], lo[2]-.012),
+                       (X_[1]-X_[0], 0, 0), (0, Y_[0]-Y_[1], 0), 2)
+                continue
+            m.quad('XanRelief', *[(x, c_+y, lo[2]-.012) for x, y in ((X_[0], Y_[1]), (X_[1], Y_[1]), (X_[1], Y_[0]), (X_[0], Y_[0]))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .9)
     A = np.array([[1, 0, 0], [0, math.cos(lean), -math.sin(lean)], [0, math.sin(lean), math.cos(lean)]]) @ np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]])
     for rows in m.parts.values():
         for i, (P, UV, C, N) in enumerate(rows): rows[i] = (P @ A.T, UV, C, N @ A.T)
