@@ -43,9 +43,8 @@ def build():
     at = W.door_at(L["r"], L["h"], "lantern", 0.)[0]
     dark = mesh.Mesh()                                      # the dark behind the leaf, so that no light shows round it
     V_ = [np.array([0, a*1.22, b*1.05+.01]) for a, b in W.arch(W.DOOR_W+.10, W.DOOR_H, 13)]
-    dark.poly(P.fibre.mat, V_, [(q[1]/2, P.fibre.v("reed", .4)) for q in V_], .05)
-    if np.cross(V_[1]-V_[0], V_[6]-V_[1])[0] < 0:
-        dark = mesh.Mesh(); dark.poly(P.fibre.mat, V_[::-1], [(q[1]/2, P.fibre.v("reed", .4)) for q in V_[::-1]], .05)
+    V_ = V_ if np.cross(V_[1]-V_[0], V_[6]-V_[1])[0] > 0 else V_[::-1]
+    dark.poly(P.wood.mat, V_, [(q[1]/2, .3) for q in V_], .03)
     sc.put("DoorDark", dark, spin(look) @ (at-np.array([.11, 0, 0]))+[0, 0, RAFT], look, "the dark in the inn's doorway")
     sc.door("lantern", type("q", (), dict(id="LanternRoom")), spin(look) @ at+[0, 0, RAFT], look, "LeafAmber", "Lantern", "the inn's door")
     # ---- the landing, from the bank to the raft
