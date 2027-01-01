@@ -25,7 +25,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
 | [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Four individual views need work on the root contacts, branch angles, litter and fronds. |
-| [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
+| [KeystoneHall](studies/close/KeystoneHall.json) | 96 | 96.00 | All 13 views passed. The weakest square is C4 at 89. Check the moss attachment on the fallen pier. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 96 | 96.33 | Passed both inspections. The altar paving has quite regular joints, and the column roots still have angular bends. |

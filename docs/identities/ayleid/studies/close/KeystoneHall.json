@@ -3,209 +3,207 @@
  "study_sha": "18b9418bcdbb4742c4b0ef19d1406129ffc1e77ec91ab35891f24dc68b438ac0",
  "renders": [
   "among-the-keystones.jpg",
-  "before-the-witnesses.jpg",
-  "across-the-break.jpg",
-  "at-the-fallen-pier.jpg",
-  "hands-of-the-witness.jpg",
-  "at-the-vise.jpg",
-  "at-the-last-stone.jpg",
-  "under-the-vault.jpg",
   "ascending-the-stair.jpg",
+  "at-the-fallen-pier.jpg",
+  "at-the-last-stone.jpg",
+  "at-the-tomb.jpg",
+  "at-the-vise.jpg",
+  "before-the-witnesses.jpg",
   "below-the-breach.jpg",
-  "on-the-scree.jpg",
-  "above-the-break.jpg",
+  "down-the-stair.jpg",
+  "hands-of-the-witness.jpg",
+  "in-the-guard-hall.jpg",
   "the-split-yoke.jpg",
-  "in-the-empty-ring.jpg"
+  "under-the-vault.jpg"
  ],
  "renders_sha": [
-  "ce17b106812fb697f8257ac60ad72759965d649c1d6b0b9f19e74045c46ff732",
-  "f7481575508c4a16f93e03ebdb071aaea5f5dea611716264c5de9b57564009eb",
-  "acc5d721978b6d99f8a8e2ae89bef297ea120248949eb95d5c121f024ce5f365",
-  "2d9240c979c1181be3a5b6027d0089f3367addb55588f59f480cc01c8a7dee03",
-  "a37000c21a55affe50ba9e6c06a3c100d1ae62b2f9c7e9c8ae39b6149908b59e",
-  "f86634d73c5f8b35e3a27a48ffd843b98328f69f99fdef0b19ba8cec67bcac43",
-  "17057e6ebaa05bdffca92c42d3ce1529b07a61c3b138f11131e0b81b751fdb05",
-  "8bda94ac20207e988277aa6f0a91c2fa71b2e56b44547e488a3737859ed21ad0",
-  "895ea2dad496e6bdac67b43e4dab8a2dbef38a98697b38418ec0081de6551ff9",
-  "861f69bdedbf4170b3eecab46975936f43e3b42c83cfef21673ddbad58ad683c",
-  "068bec290529c642feb131dde7b68e3c4246731c821e9605d43204d39b5581a4",
-  "8d4232c8b7820c0ce0e683e6641a02c7964f0e2c9c4ec05d429f946ea088fdee",
-  "ff2f8e4440be26464ee7d0e00d6402dca41d46fca90f5bb7c53325b2483486b7",
-  "c407059417500d177573c692d17e441dad84df7c6ca411ccd6f4edfa064d63c7"
+  "4b4e5c2fd596a4639d5a961773d68ed935049b290f38ba21b6b45219e69999f2",
+  "721a3f3bc572a716b7b960935fd01ba9ff2484910387b5520b6ce189e3ce4331",
+  "20562be75c63dde812c2d1445434ab9e3d2bcd3fb264ca0b64c111b1bddd0ca4",
+  "a602f019739a4a96e04cc0d01f462dbd98a3d4e0ad74834bbfce6d4fb07348f1",
+  "3420de82f4fa32aa1617fafc73afc7c5b37a7959b912add12e29e18acb58c33e",
+  "86cb0f3321615f08415d68561b5bc77c72d6584b9b75c8ebd19cedd36769f105",
+  "92da5a2d1a050e3ae287e956048c064cef9ebc92aa689c930a7e82a0d51562e4",
+  "d1e1e1f7372cde3f36011f508206896bfa77d77899fa03f634d066f3d63bbc83",
+  "a5b05b443ddbdedf26aa53a26252efc4aa46663cb001850451c92d55bf70a7b8",
+  "fde9311a6008aded5697252438a7c82811329f54bf0677ae4eebee72fbaad826",
+  "4042e10b3db8dc453ab1a749f7e2a58bb6dd8b26603220d7476eb542dbe1dbfe",
+  "9c332f0c563c1036c320677f22fd8c0105c007d3c95b10cec5d0dc0c31a02869",
+  "a9686c5b534f4c772a0bb4d9806a1e99f8493fcc2c48eac78471efd096a10f28"
  ],
  "whole": {
-  "score": 95,
-  "says": "Deep fan vaults, carved guardians, suspended stones and worn reflective paving give comparable richness across the hall. The study resolves finer hardware and more gradual staining around damaged stone."
+  "score": 96,
+  "says": "The repeated fans, sculpted sentries, suspended points and finely inlaid walk sustain comparable depth and detail from the stair to the far end. The study blends damage and growth into the surrounding masonry more gradually, especially at the fallen pier."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Curling lotus capital, flutes, forked crystal sconce and blue wall streaks",
+   "shows": "Petal capital, ring, flutes, wall streaks and crystal bracket.",
    "ours": [
-    5.95,
+    6,
     0,
-    8.3,
-    8.4
+    9,
+    7
    ],
-   "render": 5,
-   "there": "Rolled leaf tips, double neck rings, blue streaks and a pronged lamp.",
-   "says": "Comparable relief and edge wear. The study has finer streaks and ours has deeper petal rims.",
-   "score": 96
-  },
-  {
-   "square": "A2",
-   "shows": "Petals meeting fan ribs under leaf coffers beside pointed alcove",
-   "ours": [
-    0,
-    0,
-    4.75,
-    4.95
-   ],
-   "render": 8,
-   "there": "Ribs split above a broad leaf fan beside inset flower coffers.",
-   "says": "Comparable carving depth. The study resolves the rib junction more cleanly while ours layers more relief under it.",
+   "render": 10,
+   "there": "Layered petals with incised margins, twin rolls, flutes and a gold crystal cradle against a rune band.",
+   "says": "Comparable relief and more carved lettering here. The study varies the width and edges of its wall stains more finely.",
    "score": 95
   },
   {
-   "square": "A3",
-   "shows": "Scalloped fans, leaf coffers and a breach with trailing roots",
+   "square": "A2",
+   "shows": "Fan ribs folding over the statue niche and flower coffers.",
    "ours": [
-    2.5,
     0,
-    7.5,
-    8
-   ],
-   "render": 10,
-   "there": "Recessed faceted leaves surround a broken panel with trailing root forks and moss.",
-   "says": "Comparable depth and growth. The study has more loose masonry along the rim.",
-   "score": 96
-  },
-  {
-   "square": "A4",
-   "shows": "Layered mouldings around hood and face, corner ribs and leaf capital",
-   "ours": [
-    3.2,
     0,
-    8,
-    5.7
+    6,
+    6
    ],
-   "render": 5,
-   "there": "Gold-edged hood, modelled eyelids and lips beside tall veined leaves.",
-   "says": "Facial carving and layered leaf edges match the richness of the study’s fine arch mouldings.",
+   "render": 13,
+   "there": "Branching ribs over the hood join a deep row of inset stone flowers and a spread wall fan.",
+   "says": "Deeply cut leaves and the extra fan match the fine mouldings in the study.",
    "score": 98
   },
   {
-   "square": "B1",
-   "shows": "Timber press screw beside braided flutes and recessed shelves of ingots",
+   "square": "A3",
+   "shows": "Carved coffers broken by hanging roots and chipped stone.",
    "ours": [
-    0.6,
-    0,
-    9.6,
-    9.9
+    2,
+    1,
+    7,
+    8
    ],
-   "render": 13,
-   "there": "Split crossbar with jagged ends, strapped braces, two bosses and thick helical thread.",
-   "says": "Strong joinery. The study shows finer cross-grain checks and less uniformly smooth thread wear.",
-   "score": 94
+   "render": 8,
+   "there": "An open coffer with a serrated rim, thick looped roots, fine trailing tips and patches of green.",
+   "says": "The carved panels and branching are strong. The study carries the break into adjacent joints with loose blocks and smaller cracks. The damage here stops abruptly at the panel border.",
+   "score": 93
   },
   {
-   "square": "B2",
-   "shows": "Cupped hands, gem and sleeves crossing long folds to the hem",
+   "square": "A4",
+   "shows": "Ribbed arch corner, wall fan, flowering column and niche crown.",
    "ours": [
-    6.6,
+    6,
     0,
-    8.4,
-    8.6
+    10,
+    4
    ],
-   "render": 4,
-   "there": "Individual fingers enclose a jewel above crossed folds flowing to the base.",
-   "says": "Comparable depth. Carved fingers and doubled cuffs balance the study’s more varied cloth folds.",
+   "render": 1,
+   "there": "Nested ribs, fan reliefs and a hood framed by large curled stone leaves and lettering.",
+   "says": "The layered wall carving and individual petal edges carry as much detail as the finer arch bands in the study.",
    "score": 97
   },
   {
-   "square": "B3",
-   "shows": "Chained crystals in receding forked hoops leading to luminous distant point",
+   "square": "B1",
+   "shows": "Twin arch shelves behind a braced wooden press with threaded rod.",
    "ours": [
-    2.5,
-    0,
-    10,
-    10
+    2,
+    3,
+    6,
+    8
    ],
-   "render": 14,
-   "there": "Faceted suspended gems in bronze hoops with bolted collars and a bright end stone.",
-   "says": "The study has finer nested metal branches and clearer crystal edges. Broad opaque prongs obscure the near facets here.",
-   "score": 92
-  },
-  {
-   "square": "B4",
-   "shows": "Fractured fluted shaft with hairline cracks and moss",
-   "ours": [
-    3.4,
-    1,
-    6.35,
-    10
-   ],
-   "render": 12,
-   "there": "Fluted stump with a branching fissure below a sloping rough stone break.",
-   "says": "The broken face has comparable relief and convincing variation across the flute tips.",
+   "render": 7,
+   "there": "Twin arch shelves with decorated boxes behind a split crossbeam, metal straps, pins and a helical screw.",
+   "says": "The real depth of the splits, screw and braces matches the finer timber grain and shelf trim in the study.",
    "score": 96
   },
   {
-   "square": "C1",
-   "shows": "Braced press foot, cracked stone bed and splinters on arcaded ledge",
+   "square": "B2",
+   "shows": "Guardian holding crystal, long folds curling to the foot.",
    "ours": [
-    2.9,
-    5.4,
-    6.8,
+    6.5,
+    0,
+    8.6,
+    9
+   ],
+   "render": 3,
+   "there": "Individual fingers around a crystal, cuff bands and long intertwined stone folds above a plinth.",
+   "says": "The hands, facial carving and interwoven lower folds add richness to an already well resolved silhouette.",
+   "score": 100
+  },
+  {
+   "square": "B3",
+   "shows": "Oval metal stands with suspended crystal points receding beneath fans.",
+   "ours": [
+    2.8,
+    2.7,
+    6.3,
+    8.1
+   ],
+   "render": 1,
+   "there": "Linked chains and faceted pendants on twin rows of bronze hoops with bosses and carved bases under successive fans.",
+   "says": "The joint hardware, separate links and vault layers equal the richness of the study across the aisle.",
+   "score": 99
+  },
+  {
+   "square": "B4",
+   "shows": "Fluted column broken diagonally with ragged top and cracked shaft.",
+   "ours": [
+    7.5,
+    3.5,
+    9.4,
+    8
+   ],
+   "render": 1,
+   "there": "A fluted stump with a jagged sloping crown and branching black seam above a ringed foot.",
+   "says": "The fractured silhouette is convincing. The study has smaller chips and worn edges along the fissure where ours reads as a thin dark line.",
+   "score": 94
+  },
+  {
+   "square": "C1",
+   "shows": "Press foot, fractured stone weights, braced wood and fragments.",
+   "ours": [
+    2.7,
+    5,
+    7,
     10
    ],
    "render": 6,
-   "there": "Iron-bound feet flank three thick split courses and scattered wood chips.",
-   "says": "The study has distinct working surfaces and irregular weathering. The same zigzag split repeats down our rounded courses and the press plate blends into the bed.",
-   "score": 90
+   "there": "Clamped timber feet around a stack of cracked discs, with splinters under the press.",
+   "says": "Straps and bolts add depth. The study has more varied wood fragments and finer flaking around the cracks in the stone.",
+   "score": 94
   },
   {
    "square": "C2",
-   "shows": "Chipped stair lips and jointed treads rising to pierced bench",
+   "shows": "Stair, worn slab edges and staggered joints.",
    "ours": [
-    0.2,
+    0,
     4,
-    9.4,
+    6,
     10
    ],
-   "render": 9,
-   "there": "Jointed stair blocks with battered noses, dark deposits and wet highlights.",
-   "says": "Wear and recesses at the joints are as detailed as the study.",
-   "score": 97
+   "render": 2,
+   "there": "Staggered courses with rounded, pitted lips, chipped corners and darkened joints.",
+   "says": "Individual edge losses and varied stone wear are at least as rich here.",
+   "score": 99
   },
   {
    "square": "C3",
-   "shows": "Branching inlay across glossy stone slabs beside leaf relief plinths",
+   "shows": "Branching inlay across damp slabs at stair head.",
    "ours": [
-    1.35,
-    6.2,
-    5.8,
-    10
+    2,
+    3,
+    8,
+    6
    ],
-   "render": 4,
-   "there": "Forking metal lines cross uneven reflective paving alongside a relief pedestal.",
-   "says": "Comparable fine inlay with richer local variation in surface gloss.",
+   "render": 2,
+   "there": "Fine branching gold curves between trimmed paving borders over uneven slab seams.",
+   "says": "The branching tapers and irregularly worn slab edges match the delicacy of the study.",
    "score": 98
   },
   {
    "square": "C4",
-   "shows": "Mossy tiered column foot, loose drums and scattered fragments",
+   "shows": "Column base, rubble, moss and fallen fluted drums.",
    "ours": [
-    0.8,
-    2.6,
-    8.65,
-    9.9
+    7.3,
+    6.8,
+    10,
+    9.5
    ],
-   "render": 11,
-   "there": "Moss clumps around the stepped base, fallen fluted drum and angular scree.",
-   "says": "Convincing fragment sizes. The study carries growth through joints into vertical stains while ours sits in isolated dots on the rings.",
-   "score": 94
+   "render": 1,
+   "there": "Moulded foot with isolated green tufts, coarse fallen flutes, angular blocks and fine chips.",
+   "says": "Rubble sizes vary well. The study has finer broken drum edges and moss that follows the stone joints. Several green patches here appear detached from the moulding with little staining around them.",
+   "score": 89
   }
  ],
- "whole_sha": "440404d32cac810e552a04b90bffa5bc457f66a322d39ea7ca45707d67917c8c"
+ "whole_sha": "58082476fe2a71eced8fc4a8660892b5fece4fa1baa448467ddab48013435373"
 }
