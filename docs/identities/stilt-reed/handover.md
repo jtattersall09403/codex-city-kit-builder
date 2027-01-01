@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, The full layout found a gap behind one CraneHouse bracket. lakerooms.py and room.json now move the shelf back 124 mm. Local furnishing checks pass. Next rebuild and check the exact mounting in the layout, judge the other rooms from the ongoing draw.
+In hand, The 460 MB snapshot is on export/show-stilt-reed. SaltHouse has five new views from the full build. The shelf-only change to CraneHouse is rebuilding. Next read shop views and redraw CraneHouse after verifying support.
 
 ## For the lead
 
