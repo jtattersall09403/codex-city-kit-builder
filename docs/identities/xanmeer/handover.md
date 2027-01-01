@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Testing the stair bedding, roof shutters and gallery access in reservoir.py. Next check the walks and match the masonry and relief to the study. Camp and quarry repairs remain.
+**In hand** — Lake front in reservoir.py and wells.py has its stepped shoulders and dressed lining. Drawing all three views. Check the stair bedding and wheel with walked and layout, then cut the tree. Camp and quarry repairs remain.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

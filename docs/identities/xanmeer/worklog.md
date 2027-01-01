@@ -179,3 +179,4 @@
 - The first full export asked for both room purposes. Registered the rooms and verified every built space with furnished.py. Added seven water records including closed-cell levels. The upper approach now climbs across the front so the entrance is visible.
 - Added a height-controlled service gallery and a separate inlet to a round tank. Furnishing solves. The first layout had missing models because export stopped at the room list. Repeat against the built files.
 - Bed the low flight to the pool floor because a swimmer could pass beneath an open wedge. Shift the bridge off the swim stairs, bring the wheel boss into the spokes and give the upper doors a dry ladder.
+- The first quay looked like a narrow tower. Broaden the tiers, return the upper lintels over projecting piers, line the eye with keyed stones and break the quay foot into wet courses.

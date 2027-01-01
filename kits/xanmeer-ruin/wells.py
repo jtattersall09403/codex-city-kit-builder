@@ -88,3 +88,36 @@ def stair(w=2.4,h=3.66,run=5.4,seed=1):
     m.add(flight,(0,run,0))
     m.steps = [(x,y+run,z,a,b,c,r) for x,y,z,a,b,c,r in flight.steps]
     return m
+
+
+def lining(r=1.62,d=1.1,n=22):
+    """A second ring of individually cut voussoirs inside an iris."""
+    m = Mesh()
+    for i in range(n):
+        A = rot(pitch=(i+.5)*math.tau/n)
+        w = 2*r*math.tan(math.pi/n)-.009
+        block(m,A@(0,d/2-.088,r-.045),(w,d+.225,.119),A,.026,
+              tone=.77+.17*math.sin(i*1.92),rough=.027,taper=-.065)
+        block(m,A@(0,-.151,r+.026),(w+.01,.14,.13),A,.019,
+              tone=(.87,.38,.21) if i%3 else (.86,.76,.5),rough=.043)
+    return weather(m,damp=.13)
+
+
+def ribbon(L=4.,seed=1):
+    """Red ochre over green, turned back flush with the stone at the ends."""
+    m = Mesh()
+    rng = random.Random(seed)
+    for z,c in ((0,(.24,.62,.51)),(.125,(.92,.32,.16))):
+        course(m,(0,0),(L,0),z,.126,.047,.095,rng,1.18,.012,'k',.004,
+               tone=c,rough=.025)
+    return weather(m,damp=.16)
+
+
+def revetment(L=4.,h=2.,seed=1):
+    m = Mesh()
+    rng = random.Random(seed)
+    n = max(1,round(h/.54))
+    for j in range(n):
+        course(m,(0,0),(L,0),j*h/n,h/n,.13,.22,rng,1.25,.026,'k',.009,
+               rough=.049, tone=.75+.18*rng.random())
+    return weather(m,damp=.36,green=.27)
