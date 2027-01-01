@@ -55,6 +55,18 @@ The owner has ruled this several times, last on 30 December 2026: the judging is
 
 **It need not look like the study.** The owner, the same day: "our images don't have to end up looking *exactly* like the reference images. The references are generated so they may have visual oddities or illogical/impossible things in them, and we may want to intentionally author our things to look a bit different anyway ... So they can be *slightly* different, as long as the overall *quality* and *detail* bar is met to like 95%". So another shape, colour or arrangement that is as well made and as rich scores full. What is odd or impossible in the study (books laid like masonry right round a ceiling, a stair to nowhere), and what you leave out on purpose, goes under "leave" in its row, is given to the reader, and is not counted.
 
+## Look closely at your own
+
+The owner, 1 January 2027: "Should also do grid zooming on their own stills to closely examine the look of everything they create, get that into the standard workflow going forward". The study only judges what it shows. So in every round, for every view of the scene or room and with no study beside it, a fresh reader goes over your own pictures square by square:
+
+1. **Choose enough pictures, and no more.** Between them they show, large, everything that was built there: each face of a building a player walks past, each wall of a room, each thing with a shape of its own. A piece that stands in ten places is looked at closely once. What one picture already shows well needs no second. You judge how many that is, by the scene, and say in a line why they are enough; there is no set number. 2560 pixels wide each.
+2. **Start a fresh reader** with this alone: "Go over RENDERS by `python tools/ownlook.py --help`, in the folder DIR, for NAME in STUDIES.json. Open every sheet. You are told nothing of what it should be. Return only what is short, worst first." It names what is wrong in each square, and then scores each picture against the study's level of detail, where 95 is the bar. So the sides that the study does not show are held to it too.
+3. **Cure what is wrong**, in the shared code where others could have the same fault, draw again, and `cut` into the same folder: only the squares that changed are looked at again. Do this before the reading against the study: a fault found here costs less than a round there.
+
+**It must end.** What a player who walks by would see is wrong is cured. What is found only by looking for it is written as small, and waits. Where a round finds as much as the one before, the cause is in a shared surface or piece: cure that once, and not the squares one by one. Do not draw more pictures of what has passed.
+
+It holds for whatever is made, a kit, a place, a room, a shared piece or a surface. `tools/studied.py check`, and with it every hand-over, refuses a scene or room that was not gone over so, or in which something is still wrong.
+
 ## What is kept
 
 The kept pictures, and only those, go in `cities/<place>/studies/`, at most 1600 pixels wide, named for the view (`afar.jpg`, `approach.jpg`, `gate.jpg`, `inside.jpg`). The README beside them has for each: the prompt, the price, the judgement, what is taken from it and what is left out. The list beside them, `studies.json`, has a row for each ([its form](../tools/studied.py)).
