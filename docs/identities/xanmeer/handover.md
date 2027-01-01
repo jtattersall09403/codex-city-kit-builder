@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave return closed in ruins.py. Draw both diagonals and the niche for round three, then fresh inspection.
+**In hand** — QuarryCave third record clean. Full build and review next.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
