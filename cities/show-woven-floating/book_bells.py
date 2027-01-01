@@ -109,8 +109,11 @@ def build():
         sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", what="a lamp on a raft a hand wide")
     sc.lamp("LampPost", lamps[1], t+[1.5, 3.2, RAFT], 1.0, "lamp-post", what="a gourd lamp on a post")
     # from tower to tower: washing and bells; what lies about on the rafts
-    for i, (a, b, k) in enumerate(((t+[1.6, 1.6, 5.4], v+[-.9, .4, 5.2], "bell"), (c+[-3.2, -2.6, 3.6], t+[-1.2, 1.9, 5.0], "cloth"), (t+[1.7, -1.2, 5.3], u+[-.8, .9, 6.4], "bell"))):
-        sc.put(f"HighLine{i}", L_.line(mesh_(), P, a, b, k, 3+i, drop=.55, on=1.3), (0, 0, 0), 0., "bells on a line from roof to roof" if i == 0 else "washing on a line from roof to roof")
+    ENDS = dict(read=(t, look, W.Turn(TOWER["r"], TOWER["h"], "quill", .7, 1.2), 5.3, .05), low=(v, 2.9, W.Turn(1.75, 6.4, "quill", .5, 1.0), 4.9, .05), tall=(u, .75, W.Turn(1.55, 10.4, "quill", -.6, 1.0), 6.6, .05), hall=(c, ca, W.Turn(CONE["r"], CONE["h"], "cone"), 3.7, .42))
+    for i, (a, b, k) in enumerate((("read", "low", "bell"), ("hall", "read", "cloth"), ("read", "tall", "bell"))):
+        m_ = mesh_()
+        a, b = hook(m_, ENDS[a], ENDS[b][0]), hook(m_, ENDS[b], ENDS[a][0])
+        sc.put(f"HighLine{i}", L_.line(m_, P, a, b, k, 3+i, drop=.55), (0, 0, 0), 0., "bells on a line from roof to roof" if i == 0 else "washing on a line from roof to roof")
     for i, (p, a) in enumerate(((t+[-3.0, -1.6, RAFT], .4), (t+[-2.5, -2.4, RAFT], 1.7), (c+[4.4, 1.6, RAFT], .9), (c+[-4.6, 1.2, RAFT], 2.2))):
         sc.put("BookCrate", crate(P) if i == 0 else None, p, a, "salvaged books in a crate, a hide tied over them")
     sc.put("CreelRaft", F.creel(P, 1.0, .32, 2, lie=True), t+[-1.1, -3.3, RAFT], .2, "an eel trap")
@@ -144,6 +147,18 @@ def build():
     sc.yards = [y]
     sc.rooms = [tower_room(), bell_room(), rider_room()]
     return sc
+
+
+def hook(m, end, to):
+    """A peg driven through a tower's skin on the side that looks to `to`, and the point on it where a line is tied."""
+    from lite import works
+    base, yaw, T, z, off = end
+    d = np.asarray(to, float)[:2]-np.asarray(base, float)[:2]
+    a, t = math.atan2(d[1], d[0])-yaw, T.height(z)
+    p, q = (spin(yaw) @ T.at(a, t, o)+base+[0, 0, RAFT] for o in (-.10, off+.20))
+    q = q+[0, 0, .06]
+    works.pole(m, p, q, .034, P.wood, seed=3, sides=6)
+    return p+(q-p)*.82+[0, 0, .03]
 
 
 def mesh_():
@@ -264,11 +279,20 @@ def tower_room():
     L_.across(m, P, T, .10, -1.02, 2.10, "leaves", 3, .34)
     L_.across(m, P, T, 2.65, 3.75, 2.55, "herb", 3)
     m.add(L_.rolls(P, 3, .85, .07, 4), (1.02, -1.42, 0), .55)          # hides rolled up, still to be painted
-    L_.spatter(m, P, (.55, -.75), .42, 70, .030)             # paint walked into the mat
+    L_.spatter(m, P, (1.02, -.62), .26, 46, .030)             # paint walked into the mat
     r.litter(P, 60, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.0*math.sqrt(g.uniform(.3, 1))), 6, .4)
     r.lamp(F.lamp(P, "rope", 1.35, 3), (-.1, 0, 4.4), 0., "lamp1")
     r.add(F.strings(P, 5, .8, .9, 5, "bell"), (.75, -.65, 2.75), .7+TAU/4)
-    r.hold(*[np.array([.75, -.65, 2.77])+spin(.7+TAU/4) @ np.array([x, 0, 0]) for x in (-.4, .4)])
+    for x in (-.4, .4):                                     # its two cords go up to the wall where the dome closes
+        q_ = np.array([.75, -.65, 2.77])+spin(.7+TAU/4) @ np.array([x, 0, 0])
+        b_ = math.atan2(q_[1], q_[0])
+        craft.rope(m, [q_, T.at(b_, T.height(3.55), -.02)], .010, P.fibre, sides=4, tail=False)
+        craft.bind(m, q_, (0, 0, 1), .020, 3, P.fibre, .009)
+    p_, a_ = L_.wall(T, .62, 1.72, .10)
+    m.add(L_.pegs(P, 1.05, ("bag", "coil", "teeth"), 5), p_, a_)          # his own things on the long wall by the desk
+    m.add(L_.scrolls(P, .15, .34, 9, 3), (1.18, -.98, 0), .4)
+    p_, a_ = L_.wall(T, -.62, 1.30, .05)
+    L_.rag(m, P, lambda a, b: T.at(-.62+(a-.5)*.42, T.height(1.02+.66*b), -.05), lambda a, b: -T.out(-.62, .3), 77, .62, off=.02)          # a worn place in the wall, patched
     r.day("window-a", (1.45, .7, 2.0), 4., .7)
     r.day("window-b", (-1.45, .7, 2.0), 4., .7)
     lots(r, "shelf", TITLES["tower"], "mission books they have finished with, some with a lesson in them", "for sale")

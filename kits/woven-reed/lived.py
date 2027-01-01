@@ -329,16 +329,16 @@ def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
             elif k == "herb": hang(m, f"HungHerb{(seed+i) % 4}", p, g.uniform(0, TAU))
             elif k == "leaves": _leaf(m, P, p, yaw, seed+i)
             elif k == "cloth":
-                q = Mesh()
-                _strip(q, P, V(0, 0, 0), seed+i, ("teal", "red", "bark", "ochre")[(seed+i) % 4])
-                m.add(q, p, yaw)
+                w_ = g.uniform(.17, .24)/L                      # washing, thrown over the cord and pulled straight by a wet hand
+                wool, band = DYES[("teal", "red", "bark", "ochre")[(seed+i) % 4]]
+                drape.over(m, at(max(0, t-w_)), at(min(1, t+w_)), g.uniform(.42, .66), P.weave, col=np.asarray(wool)*g.uniform(.85, 1.15), seed=seed+i, r=.010, uneven=.5, folds=4., stripes=[(.30, .34, band), (.37, .39, band)], fringe=.05)
             elif k == "bell":
                 h = .15*g.uniform(.8, 1.2)
                 craft.rope(m, [p, p-Z*.09], .005, P.fibre, sides=3, tail=False)
                 q = p-Z*(.09+h)
                 m.lathe(P.earth, q, [(h*.52, 0), (h*.46, h*.22), (h*.36, h*.62), (h*.20, h*.95), (.004, h)], n=8, col=(1., .84, .72))
                 m.lathe(P.earth, q, [(.004, h*.8), (h*.40, h*.1), (h*.52, 0)], n=8, col=.25)
-        t += dict(fish=gap, herb=gap*1.6, leaves=.42, cloth=.50, bell=.36)[k]*g.uniform(.85, 1.2)/L
+        t += dict(fish=gap, herb=gap*1.6, leaves=.42, cloth=.66, bell=.36)[k]*g.uniform(.85, 1.2)/L
         i += 1
     return m
 
@@ -456,7 +456,7 @@ def trestle(P, l=2.9, h=.66, seed=0):
     keep = Mesh()
     for mat, rows in b.parts.items():                         # the end nobody has painted yet
         for p, uv, c, n in rows:
-            ok = np.ones(len(p), bool) if mat != P.skin.mat else p[:, :, 0].mean(1) > -l*.06
+            ok = np.ones(len(p), bool) if mat != (P.boards or P.skin).mat else p[:, :, 0].mean(1) > -l*.06
             if ok.any():
                 keep._put(mat, p[ok], uv[ok], c[ok], n[ok])
     m.add(keep, (0, 0, h))

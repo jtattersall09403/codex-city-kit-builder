@@ -477,6 +477,9 @@ def gable(m, P, path, u, kind, look, sec, age=.2, seed=0, door=None, inside=Fals
             c = [at(q*dw, DOOR_H+.04, -.09), at(0, DOOR_H+.04, -.09), *[at(q*a, b, -.09) for a, b in arch(DOOR_W+.10, DOOR_H+.02, 13)[6:12]], at(q*dw, .5*DOOR_H, -.09)]
             v = c if np.cross(c[1]-c[0], c[2]-c[1]) @ f > 0 else c[::-1]
             m.poly(P.fibre.mat, v, [((r_-p) @ x/2, P.fibre.v("reed", .1+.7*min(1, max(0, (DOOR_H+.04-(r_-p)[2])/1.2)))) for r_ in v], P.age(age)*.7)
+        back = [at(a*.5, b*1.0, -.52) for a, b in zip(*np.array(arch(2*(DOOR_W+.24), DOOR_H+.16, 13)).T)]          # the dark behind the leaf, so that no day shows past its edge
+        back = back if np.cross(back[1]-back[0], back[6]-back[1]) @ f > 0 else back[::-1]
+        m.poly(P.fibre.mat, back, [((r_-p) @ x/2, P.fibre.v("reed", .4)) for r_ in back], .05)
         g = Mesh().add(mouth(P, .34, hood=False, age=age, seed=seed))
         m.add(g, p+f*.06, facing(math.atan2(f[1], f[0])))
 
@@ -548,7 +551,7 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
         reed.crest(m, [p+Z*.02 for p in q], P.fibre, skirt=.52, r=.15, col=P.age(age), seed=seed, age=.2+.4*age, slope=(.42, .42), rag=.8+.6*age, bundle=.34 if path.L < 9 else .56, every=None if path.L < 9 else 1.1)
     if bands:
         kind = ribs or ("bone" if P.rib == "bone" and skin == "hide" else "reed" if skin in ("thatch", "hide", "woven") else P.rib)
-        for i in range(1, path.bays) if skin == "thatch" else range(0, path.bays+1):
+        for i in range(1, path.bays) if skin == "thatch" else range(int(ends[0] in ("door", "wall", "lattice")), path.bays+1-int(ends[1] in ("door", "wall", "lattice"))):          # where an end wall stands its own arch holds the skin
             rib(m, P, hoop(So, i/path.bays, 17, a0, 1-a0 if not slope else 1.), .062 if skin == "thatch" else .10, kind, seed+i, age)
         if skin == "thatch":                                # and two lines along, each a withy rope that dips between the bands
             for s in ((.17, .33, .67, .83) if not slope else (.35, .7)):
@@ -792,8 +795,11 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
         for i in range(bays):
             a = d0+(i+.5)*TAU/bays
             rib(m, P, [T.at(a, t*cut, lift) for t in np.linspace(0, 1, 11)], .062, None, seed+i, age)
-    foot = [T.at(a, 0, .10 if skin == "thatch" else .05)+Z*.07 for a in np.linspace(0, TAU, max(14, 2*bays+1))]
-    cover.bundle(m, foot, .12, P.fibre, tie=.7, sides=6, seed=seed+3, col=P.age(age+.15)*.85, rope=.014)
+    half = (DOOR_W/2+.26)/r                                 # a roll of reed round its foot, and none across a threshold
+    cuts = sorted(a % TAU for a in doors) or [0.]
+    for i, a in enumerate(cuts):
+        a0, a1 = (a+half, (cuts[i+1] if i+1 < len(cuts) else cuts[0]+TAU)-half) if len(doors) else (0, TAU)
+        cover.bundle(m, [T.at(q, 0, .10 if skin == "thatch" else .05)+Z*.07 for q in np.linspace(a0, a1, max(8, round((2*bays+1)*(a1-a0)/TAU)))], .12, P.fibre, tie=.7, sides=6, seed=seed+3, col=P.age(age+.15)*.85, rope=.014)
     for i, a in enumerate(doors):
         reach = r-T.radius(min(DOOR_H+.36, h*.94))
         d = porch or max(.62, reach+.42)
@@ -803,7 +809,7 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
     for i, (a, z) in enumerate(windows):
         on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .15 if skin == "thatch" else .09)
     if kind == "quill" and cut >= 1:                       # the lip: a rolled hoop the hides are drawn over and tied down to
-        cover.bundle(m, [T.at(q, .84, lift+.02) for q in np.linspace(0, TAU, 33)], .10, P.fibre, tie=.34, sides=8, seed=seed+9, col=P.age(age+.1), rope=.014)
+        cover.bundle(m, [T.at(q, .84, lift+.02) for q in np.linspace(0, TAU, 41)], .15, P.fibre, tie=.34, sides=8, seed=seed+9, col=P.age(age+.1), rope=.014)
     if top and cut >= 1 and T.radius(h) > .7:                       # a tower that opens like a cup: its rim is a rolled bundle that the hides are drawn over and tied to
         cover.bundle(m, [T.at(q, .992, lift+.03) for q in np.linspace(0, TAU, 2*bays+1)], .085, P.fibre, tie=.5, sides=7, seed=seed+9, col=P.age(age+.1), rope=.014)
         c_, k_ = T.mid(1)*V(1, 1, 0)+Z*(T.at(0, .985)[2]), T.radius(h)
@@ -863,7 +869,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
         for p, q in zip(ring, ring[1:]):
             works.pole(m, p-unit(q-p)*.03, q+unit(q-p)*.03, .032, P.wood, sides=5, caps=(False, False), seed=seed+i, col=.50)
         for k in range(bays):
-            if i < 2:
+            if i < (3 if bays < 8 else 2):
                 a = d0+(k+.5)*TAU/bays
                 craft.wrap(m, T.at(a, t, -.07), V(-math.sin(a), math.cos(a), 0), .15, .16, 4, P.fibre, .013)
     R = r-wall
@@ -898,9 +904,13 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
         cover.bundle(m, [c+spin(a)*.40 for a in np.linspace(0, TAU, 13)], .07, P.fibre, tie=.4, sides=6, col=P.age(.6))
         m.poly(P.pane, [c+spin(a)*.38+Z*.01 for a in np.linspace(TAU, 0, 12, endpoint=False)], [(.2+.05*math.cos(a), .495+.008*math.sin(a)) for a in np.linspace(TAU, 0, 12, endpoint=False)], (.72, .86, 1.))
     N = max(10, bays)
-    for i in range(N):
-        a0, a1 = i*TAU/N, (i+1)*TAU/N
-        for z0, z1 in ((0, .30), (.30, .62), (.62, .98)):
+    half, top_ = (DOOR_W/2+.10)/R, min(.9, (DOOR_H+.06)/(h-wall))          # a wall is solid all round and open at its doors: where it leans out as it rises, its foot would bar the way
+    mouths = [(a-half, a+half) for a in doors]
+    cutsA = sorted({round(v % TAU, 5) for v in [i*TAU/N for i in range(N)]+[v for q in mouths for v in q]})
+    for a0, a1 in zip(cutsA, [*cutsA[1:], cutsA[0]+TAU]):
+        if a1-a0 < 1e-3: continue
+        open_ = any(abs(math.remainder((a0+a1)/2-a, TAU)) < half for a in doors)
+        for z0, z1 in ((top_, .98),) if open_ else ((0, .30), (.30, .62), (.62, .98)):
             q = [T.at(a, T.height(z*(h-wall)), k) for a in (a0, a1) for z in (z0, z1) for k in (0, .35)]
             m.hull(np.array(q))
     return m, ends
@@ -930,10 +940,10 @@ def torn_mat(m, P, at, yaw, w, d, z=.012, seed=0, row_tone=.8):
     m.grid(st.mat, G, UV, C, True)
     rim = [*G[0], *G[1:, -1], *G[-1, -2::-1], *G[-2:0:-1, 0], G[0, 0]]          # its edge has a thickness, and curls where feet have caught it
     cover.bundle(m, [q+Z*.006 for q in rim], .011, st, tie=.45, sides=4, row="bark", col=P.age(.5)*row_tone*.7, rope=0, pinch=.9, seed=seed)
-    for j in (0, k):
-        for i in range(n):
-            a, b = G[j, i]+Z*.004, G[j, i+1]+Z*.004
-            cover.fringe(m, a, b, y*(1 if j else -1)+x*g.uniform(-.2, .2), g.uniform(.14, .30), Z, st, P.age(.5)*row_tone*g.uniform(.5, .9), g)
+    from lite import drape
+    for j in (0, k):                                         # its warp let out at both ends
+        e = np.array([G[j, 0]+(G[j, -1]-G[j, 0])*t for t in np.linspace(0, 1, max(4, round(w/.14)))]); i_ = np.linspace(0, n, len(e)); e = np.stack([np.interp(i_, np.arange(n+1), G[j, :, q]) for q in range(3)], 1)
+        drape._fray(m, e+Z*.006, np.broadcast_to(y*(1 if j else -1)+Z*.03, e.shape), P.weave, P.age(.45)*row_tone*.85, g, g.uniform(.09, .14), out=Z*.2)
 
 
 def rafters(m, P, T, z, top, n=9, seed=0, age=.6):

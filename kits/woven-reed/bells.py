@@ -139,11 +139,11 @@ def stopped(P, r=.60, seed=0):
     F = P.fibre
     gum = V(.30, .15, .07)
     for k, (q, y, w) in enumerate(((r+.10, .02, .11), (r+.02, -.09, .085), (r-.05, -.16, .06))):
-        cover.bundle(m, [V(math.cos(a)*q, y, math.sin(a)*q) for a in np.linspace(0, TAU, 25)], w, F, tie=.30, sides=8, seed=seed+k, col=gum*(1.5-.2*k), rope=.013)
+        cover.bundle(m, [V(math.cos(a)*q, y, math.sin(a)*q) for a in np.linspace(0, TAU, 41)], w, F, tie=.30, sides=9, seed=seed+k, col=gum*(1.5-.2*k), rope=.013)
     for i in range(9):                                      # sap that ran down from its lip and set
         x = g.uniform(-r, r)*.9
         z = -math.sqrt(max(0, (r+.10)**2-x*x))
-        cover.bundle(m, [V(x, -.05, z), V(x+.01, -.06, z-.07), V(x, -.05, z-g.uniform(.12, .26))], [.028, .020, .004], P.skin, tie=2, sides=5, row="horn", col=(1.6, .62, .16), rope=0, pinch=1.)
+        cover.bundle(m, [V(x, -.05, z), V(x+.01, -.06, z-.07), V(x, -.05, z-g.uniform(.09, .15))], [.034, .026, .019], P.skin, tie=2, sides=7, row="horn", col=(1.1, .46, .14), rope=0, pinch=1.)
     q = [V(math.cos(a)*r*.98, -.06, math.sin(a)*r*.98) for a in np.linspace(0, TAU, 25)[:-1]]
     q = q if np.cross(q[1]-q[0], q[2]-q[1])[1] < 0 else q[::-1]
     m.poly(F.mat, q, [(p[0]/2, F.v("cane", .5+p[2]/(2*r)*.9)) for p in q], P.age(.35)*.45)

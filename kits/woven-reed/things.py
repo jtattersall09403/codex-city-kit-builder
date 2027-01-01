@@ -109,20 +109,20 @@ TAKEN = {**{f"HungFish{k}": _made(_fish(k)) for k in range(4)}, **{f"HungMeat{k}
 
 
 def valve(m, P, at, out, up, r=.07, seed=0, tone=(1., .93, .84)):
-    """One half of a scallop: cupped, ribbed, its lip scalloped and thin, the hinge at `at`, its belly along `out`, its fan along `up`. 72 triangles."""
+    """One half of a scallop: cupped, ribbed, its lip scalloped and thin, the hinge at `at`, its belly along `out`, its fan along `up`. 108 triangles."""
     g = np.random.default_rng(seed)
     o, u = unit(out), np.asarray(up, float)
     u = unit(u-o*(u @ o))
     s = np.cross(u, o)
-    A, c = np.linspace(-1.12, 1.12, 10), int(g.integers(5))
+    A, c = np.linspace(-1.12, 1.12, 8 if r < .10 else 10), int(g.integers(5))
     k = g.uniform(.88, 1.12)
     def ring(q, d):
-        return [np.asarray(at, float)+(u*math.cos(a)*1.02+s*math.sin(a)*k)*r*2*q*(1+(.045*(-1)**i if q > .9 else 0))+o*r*(d*math.cos(a*.9)+(.05*(-1)**i if q > .5 else 0)) for i, a in enumerate(A)]
-    G = np.array([ring(.04, .02), ring(.52, .60), ring(1., .16)])
+        return [np.asarray(at, float)+(u*math.cos(a)*1.02+s*math.sin(a)*k)*r*2*q*(1+(.026*(-1)**i if q > .9 else 0))+o*r*(d*math.cos(a*.9)+(.040*(-1)**i if q > .5 else 0)) for i, a in enumerate(A)]
+    G = np.array([ring(.04, .02), ring(.34, .52), ring(.70, .55), ring(1., .14)])          # full at the shoulder, flat toward the lip: three rings alone fold like paper
     st = P.skin
-    UV = np.array([[((c+.5+a/1.12*.44*q)/5, st.v("shell", v)) for a in A] for q, v in ((.12, .05), (.6, .45), (1., .84))])
-    C = np.array([[np.asarray(tone)*w*g.uniform(.85, 1.08) for _ in A] for w in (.55, .95, .85)])
-    f = np.cross(G[1, 5]-G[1, 4], G[2, 4]-G[1, 4]) @ o > 0
+    UV = np.array([[((c+.5+a/1.12*.44*q)/5, st.v("shell", v)) for a in A] for q, v in ((.12, .05), (.45, .30), (.80, .60), (1., .86))])
+    C = np.array([[np.asarray(tone)*w*g.uniform(.85, 1.08) for _ in A] for w in (.50, .88, 1., .80)])
+    f = np.cross(G[1, 4]-G[1, 3], G[2, 3]-G[1, 3]) @ o > 0
     m.grid(st.mat, G, UV, C, True, flip=not f)
     m.grid(st.mat, G-o*r*.05, UV, C*V(.62, .60, .60), True, flip=bool(f))
 
@@ -148,7 +148,7 @@ def lock(m, P, p, u, o, w, k, tone, g):
     s, b = g.uniform(-.18, .18), g.uniform(.02, .10)
     R = [np.asarray(p, float)+u*(s*k*t)+o*(.006+b*k*t*(1-.6*t))-Z*k*t for t in (0., .38, 1.)]
     G = np.array([[q-u*w*f, q+u*w*f] for q, f in zip(R, (.30, .48, .55))])
-    UV = np.array([[(x0+.005+.118*(1-f), y0-.482*t), (x0+.233-.118*(1-f), y0-.482*t)] for t, f in ((0., .62), (.38, .96), (1., 1.))])
+    UV = np.array([[(x0+.005+.118*(1-f), y0-.482*t), (x0+.233-.118*(1-f), y0-.482*t)] for t, f in ((.46, .70), (.66, .96), (1., 1.))])          # the loose half of the card, where one strand is seen from the next
     C = np.array([.55, 1., .85])[:, None, None]*np.asarray(tone, float)*np.ones((3, 2, 1))
     f = bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ o < 0)
     m.grid(P.roots, G, UV, C, True, flip=f)

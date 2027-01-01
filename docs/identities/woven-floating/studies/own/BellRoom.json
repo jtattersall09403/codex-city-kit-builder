@@ -1,0 +1,121 @@
+{
+ "renders": [
+  "book-bells-6.jpg"
+ ],
+ "renders_sha": [
+  "eade82dd8240ddc0541b33f23f8857913802cb5b74e6056477a9214131a340bb"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 92,
+   "says": "as full and well painted as the study; poorer in flat blotch wear, block books, and few small things among the shelves"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "painted frieze between two mouldings above a shelf",
+   "wrong": [
+    "flaked patches on the frieze are hard flat brown blots like spatter"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "frieze, clay wall and a faceted lantern",
+   "wrong": [
+    "dark flecks on the frieze read as punched holes or flies, not wear"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "frieze between two lanterns over shelf tops",
+   "wrong": [
+    "brown blots repeat along the frieze with sharp pixel edges"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "frieze, a hung lantern and tall stacked books",
+   "wrong": [],
+   "small": [
+    "stand-in: books are plain blocks leaning in the top shelf"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "left shelf unit and the roped round hatch",
+   "wrong": [],
+   "small": [
+    "hatch peg and ropes run into the left shelf post"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "roped round hatch, bare clay wall and back shelf",
+   "wrong": [
+    "a thin curved dark stick is stuck on the clay wall above the hatch, holding nothing and hung from nothing"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "desk with a candle, back shelf and wall",
+   "wrong": [],
+   "small": [
+    "stand-in: pen and cup are tiny on the desk and there is no open book"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "right shelf unit filled with book stacks",
+   "wrong": [],
+   "small": [
+    "stand-in: book stacks are identical blocks, some overhanging the shelf edge",
+    "lower shelves are thin in goods"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "foot of the left shelf and hatch over the mat edge",
+   "wrong": [
+    "row of red-brown spikes hangs under the hatch ring like paper teeth"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "woven mat and the chair leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "chair, woven mat and desk legs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "foot of the right shelf unit along the mat",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "one round room seen whole from its door"
+}

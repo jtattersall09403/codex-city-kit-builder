@@ -54,7 +54,7 @@
   "note": "fish with their scales and fins, a joint in its net, herbs leaf by leaf, from kits/core/sheets/hung.py"
  },
  "WrWicker": {
-  "by": "root.wicker",
+  "by": "root.withies",
   "note": "the round house and the fish fences: withies on stakes"
  },
  "WrMud": {
@@ -91,6 +91,12 @@
   },
   "kits/woven-reed/things.py": {
    "reed wall": "single blades of grass on a turf bank: eight thin triangles a tuft, no wall"
+  },
+  "cities/show-woven-floating/lantern_inn.py": {
+   "boards": "the blade of an oar: one carved piece that thins to its edge, no laid board"
+  },
+  "kits/woven-reed/paint.py": {
+   "boards": "the paint on a rider's raft: cut to his bands and bent with the deck, each on its own one of the four boards"
   }
  },
  "WrWeave": {
@@ -117,6 +123,9 @@
   "new": "a sheet baked with its models by lite/carving.py: no other piece can wear it",
   "since": "2027-01-01",
   "tried": "painted.face on a modelled mask: readers saw paint without carving"
+ },
+ "WrBoards": {
+  "by": "wood.painted"
  },
  "WrVellum": {
   "by": "vellum.vellum"

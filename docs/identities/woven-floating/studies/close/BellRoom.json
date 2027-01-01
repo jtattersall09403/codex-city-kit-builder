@@ -5,181 +5,181 @@
   "book-bells-6.jpg"
  ],
  "renders_sha": [
-  "ceb32d5733afebcf5df1c7935fce7a0c059963061912c14609c9fc6d25e65db8"
+  "eade82dd8240ddc0541b33f23f8857913802cb5b74e6056477a9214131a340bb"
  ],
  "whole": {
-  "says": "As rich as the study in frieze, shelving, lamps and lashed mouth; slightly poorer in the scattered straw sticks, grass-like mat fringe and flat blotch damage on the frieze",
-  "score": 95
+  "says": "Full and rich room. Short: mat has no fringe and a duller weave, frieze wear is flat brown speckle, red spikes under the sealed mouth read as paper teeth, a loose stick floats on the wall",
+  "score": 93
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Painted frieze with figures on cracked plaster, moulded band, insect damage",
+   "shows": "painted frieze with figures, flaked and cracked, clay roll mouldings, cracked clay wall",
    "ours": [
-    0.0,
-    0.0,
-    2.7,
+    0,
+    0,
+    2.8,
     3.0
    ],
    "render": 1,
-   "there": "Figure frieze between timber mouldings, cracked plaster",
-   "says": "Figures richer in ours; wear is poorer: hard flat brown blotches where the study has depth in its cracks and damage",
-   "score": 94
+   "there": "frieze of figures, boats and birds, mouldings, cracked wall",
+   "says": "figures richer; wear is hard flat brown speckle where the study has deep cracks and broken plaster through the paint",
+   "score": 91
   },
   {
    "square": "A2",
-   "shows": "Frieze, cracked dome, faceted lantern",
+   "shows": "cracked dome plaster, frieze, faceted hide lantern with cord lashing, mouldings",
    "ours": [
-    2.6,
-    0.0,
-    5.4,
-    3.0
+    3.0,
+    0,
+    5.6,
+    2.8
    ],
    "render": 1,
-   "there": "Frieze, cracked dome, faceted lantern",
-   "says": "Lantern and plaster equal; frieze damage reads as punched flecks",
-   "score": 93
+   "there": "lantern, frieze, two mouldings, cracked dome",
+   "says": "lantern as rich; frieze damage reads as punched specks and black dots; dome cracks thin and plain",
+   "score": 92
   },
   {
    "square": "A3",
-   "shows": "Two lanterns, frieze, cracked plaster",
+   "shows": "two lanterns, cracked plaster, frieze, mouldings",
    "ours": [
-    4.6,
-    0.0,
-    7.9,
-    3.0
+    5.4,
+    0,
+    8.2,
+    2.9
    ],
    "render": 1,
-   "there": "Two lanterns, frieze, timber mouldings",
-   "says": "Figures richer in ours; dark and brown flecks on the frieze poorer than the study's wear",
-   "score": 94
+   "there": "two lanterns' span of frieze, mouldings, cracked dome",
+   "says": "same flat speckle wear on the frieze; study's cracked dome is richer",
+   "score": 92
   },
   {
    "square": "A4",
-   "shows": "Lantern on knotted rope, frieze, moulded band, shelf posts",
+   "shows": "lantern on twisted rope, frieze with beetle, mouldings, shelf posts",
    "ours": [
-    6.9,
-    0.0,
-    10.0,
-    3.3
+    7.4,
+    0,
+    10,
+    3.0
    ],
    "render": 1,
-   "there": "Lantern on knot, frieze, shelf posts",
-   "says": "Equal in painting and lantern; the flaked patches are flat cut-outs",
+   "there": "lantern on rope, frieze, mouldings, shelf posts",
+   "says": "lantern and painting as rich; wear flat brown blots, no relief",
    "score": 92
   },
   {
    "square": "B1",
-   "shows": "Round mouth with glossy rim, wicker lining and rising cracked stair",
+   "shows": "the second mouth: thick wet clay rim, wicker-lined throat, stair",
    "ours": [
-    0.8,
-    2.8,
-    3.7,
+    1.1,
+    2.9,
+    3.6,
     7.4
    ],
    "render": 1,
-   "there": "Lashed reed-ring hatch with rope spokes",
-   "says": "As full and deep as the study's mouth; the flat red-brown spikes hanging under the ring read as paper teeth",
-   "score": 94
+   "there": "sealed mouth: reed-bundle ring, rope spokes, mat backing, pegs",
+   "says": "ring and ropes rich; red spikes hang under it like paper teeth, mat backing has a ragged see-through tear, a thin stick floats on the wall above",
+   "score": 91
   },
   {
    "square": "B2",
-   "shows": "Lashed pole bookshelf with books, pots; desk edge",
+   "shows": "cane shelf unit with lashed joints, books, pots; cracked stained clay wall",
    "ours": [
-    0.0,
-    1.9,
-    1.9,
-    8.6
+    0,
+    2.4,
+    1.5,
+    8.2
    ],
    "render": 1,
-   "there": "Lashed pole shelf with books",
-   "says": "Neither is richer: same lashed poles and reed boards; books and pots are the game's own",
-   "score": 100
+   "there": "cane shelf with lashed joints, books, cracked wall",
+   "says": "shelf joinery as rich; books are loose things",
+   "score": 96
   },
   {
    "square": "B3",
-   "shows": "Far shelf, writing desk with open book, lamp, chair back",
+   "shows": "back shelf, writing desk and chair, cracked wall, right shelf unit",
    "ours": [
     4.2,
     2.8,
-    6.6,
-    7.5
+    7.0,
+    7.8
    ],
    "render": 1,
-   "there": "Shelf unit, desk, chair, candle",
-   "says": "Neither is richer: same construction and detail",
-   "score": 100
+   "there": "back shelf, desk, chair, candle, cracked wall",
+   "says": "as rich in joinery and wall stains; nothing short",
+   "score": 97
   },
   {
    "square": "B4",
-   "shows": "Big right bookshelf: lashed poles, reed boards, books, scrolls, pot",
+   "shows": "cane shelves with lashed joints, books behind cords",
    "ours": [
-    6.9,
-    1.8,
-    10.0,
-    7.4
+    7.0,
+    2.2,
+    10,
+    6.6
    ],
    "render": 1,
-   "there": "Tall lashed bookshelf",
-   "says": "Neither is richer: posts, lashings and boards as detailed",
-   "score": 100
+   "there": "right shelf unit with lashed joints and books behind cords",
+   "says": "joinery as rich as the study's; nothing short",
+   "score": 96
   },
   {
    "square": "C1",
-   "shows": "Cracked clay wall foot and floor, fringed woven mat",
+   "shows": "clay floor with cracks, rim foot, fringed chevron mat",
    "ours": [
-    0.4,
+    0.8,
     6.4,
-    3.6,
+    3.4,
     9.6
    ],
    "render": 1,
-   "there": "Cracked floor, fringed mat with straw scatter",
-   "says": "Floor equal; fringe reads as stuck-on grass and straw heaps as flat sticks",
-   "score": 91
+   "there": "mat with plain bound edge, clay floor, shelf foot, foot of the mouth",
+   "says": "study's mat has a frayed fringe and bolder weave; ours a plain piped edge",
+   "score": 90
   },
   {
    "square": "C2",
-   "shows": "Woven mat, chair leg",
+   "shows": "fringed diamond mat, chair leg, shelf foot",
    "ours": [
-    2.6,
-    6.6,
+    2.8,
+    6.7,
     5.4,
-    10.0
+    10
    ],
    "render": 1,
-   "there": "Woven mat with straw scatter, chair leg",
-   "says": "Study richer: bolder weave with diamonds; ours is duller with flat stick litter",
-   "score": 91
+   "there": "mat, chair leg, clay floor",
+   "says": "study's diamonds are crisp and high contrast; ours weave is dull and blotched, no fringe",
+   "score": 90
   },
   {
    "square": "C3",
-   "shows": "Mat, desk and chair legs, mat fringe",
+   "shows": "chair, mat, clay floor",
    "ours": [
     4.6,
-    6.6,
+    6.4,
     7.2,
-    10.0
+    10
    ],
    "render": 1,
-   "there": "Mat, chair, straw heap",
-   "says": "Study weave richer; ours straw is a tangle of flat sticks",
+   "there": "chair, mat, clay floor",
+   "says": "chair as rich; mat duller with faint diamonds and no fringe",
    "score": 91
   },
   {
    "square": "C4",
-   "shows": "Shelf foot with chest and papers, fringed mat edge",
+   "shows": "shelf foot with sealed box, papers, books; mat fringe",
    "ours": [
-    6.9,
-    5.8,
-    10.0,
-    9.8
+    7.2,
+    6.6,
+    10,
+    10
    ],
    "render": 1,
-   "there": "Lashed shelf foot, mat fringe",
-   "says": "Shelf equal; pale grass-like fringe and stick litter slightly poorer",
-   "score": 95
+   "there": "shelf foot, mat edge, clay floor",
+   "says": "shelf as rich; mat edge a plain cord without fringe",
+   "score": 93
   }
  ],
- "whole_sha": "66b27ff97b68d780b4b4bce6f4634c80756bc9310e9082c558884366966f09eb"
+ "whole_sha": "38994ea75e12f3b8128cd475957b96838cef80b99c35f194f64381d7538dff85"
 }

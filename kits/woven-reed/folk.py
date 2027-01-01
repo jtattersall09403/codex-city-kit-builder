@@ -41,6 +41,7 @@ class Folk:
     river: str = ""                             # the skin of a river stone (sheets/wild.py river_stone)
     beast: str = ""                             # the carved skull, jaw and back bones (carve.py beast)
     vellum: str = ""                            # small skins written on and painted (sheets/vellum.py)
+    boards: object = None                       # old paint on boards, white, toned by the vertex (sheets/wood.py painted)
     pelt: object = None                         # long hair on a skin, for what lies on a bed (sheets/pelt.py)
     faces: str = ""                             # the riders' six carved faces (carve.py faces)
     bone: object = None                         # a great beast's bone, two metres a sheet (sheets/beast.py old_bone)

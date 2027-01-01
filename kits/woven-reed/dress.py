@@ -200,8 +200,8 @@ def shells(P):
     """A heap of opened shell against a wall, as a pearl cutter throws it: whole valves one on another, most of them belly down."""
     from things import valve
     m, g = Mesh(), np.random.default_rng(31)
-    for i in range(74):
-        t = i/74
+    for i in range(68):
+        t = i/68
         r, a = .60*math.sqrt(1-t)*g.uniform(.6, 1.05), g.uniform(math.pi, TAU)
         p = V(r*math.cos(a), r*math.sin(a)*.95-.06, .02+.30*t+.05*g.random())
         o = unit(V(math.cos(a)*.6, math.sin(a)*.6, 0)+Z*g.uniform(.3, 1.2)+g.normal(0, .25, 3))

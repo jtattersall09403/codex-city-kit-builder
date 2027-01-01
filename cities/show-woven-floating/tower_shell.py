@@ -279,7 +279,22 @@ def tower_hall():
     z1, z2 = 2.30, 5.1
     s1, a1 = F.round_stair(P, 3.7, .98, z1, -1.02, 1.75, 2, radius=lambda z: T.radius(z+1.75)-.08)          # a pace clear of the wall, which leans in over whoever climbs
     m.add(s1)
-    m.add(F.ring_shelf(P, T.radius(z1), z1, 1.55, a1+.02, a1+4.25, 5, posts=True, rail=.9, bays=8))
+    m.add(F.ring_shelf(P, T.radius(z1), z1, 1.55, a1+.02, a1+.52, 4, posts=True, rail=0, bays=1))
+    m.add(F.ring_shelf(P, T.radius(z1), z1, 1.55, a1+.52, a1+4.25, 5, posts=True, rail=.9, bays=7))
+    # the stair's head: a landing of boards out over the floor, where one stands clear of the straw that leans in
+    ri, ro, L0, L1 = T.radius(z1)-2.35, T.radius(z1)-1.30, a1-.06, a1+.50
+    from shapely import Polygon
+    from lite import cover
+    cover.boards_over(m, Polygon([(W.spin(a)*q)[:2] for q, A_ in ((ri, np.linspace(L0, L1, 6)), (ro, np.linspace(L1, L0, 6))) for a in A_]), tuple(W.spin((L0+L1)/2+TAU/4)[:2]), z1+.01, P.wood, w=.22, seed=6)
+    m.hull(np.array([W.spin(a)*q+Z*(z1-e) for a in np.linspace(L0, L1, 4) for q in (ri, ro) for e in (0, .10)]))
+    for a in (L0+.06, L1-.04):
+        works.pole(m, W.spin(a)*(ri-.06)+Z*(z1-.10), W.spin(a)*(ro+.5)+Z*(z1-.10), .052, P.wood, seed=int(a*9), sides=7)
+    for a in (L1-.02,):
+        works.pole(m, W.spin(a)*(ri+.06), W.spin(a)*(ri+.06)+Z*(z1+.98), .050, P.wood, seed=8, sides=7)
+        m.solid(W.spin(a)*(ri+.06)+Z*(z1+.9)/2, (.12, .12, z1+.9))
+        craft.bind(m, W.spin(a)*(ri+.06)+Z*(z1-.10), Z, .055, 4, P.fibre, .013)
+    for h_ in (.45, .88):
+        craft.rope(m, craft.sag(W.spin(L1-.02)*(ri+.06)+Z*(z1+h_), W.spin(a1+.52)*(T.radius(z1)-1.55)+Z*(z1+h_), .02, 4), .016, P.fibre, sides=4, tail=False)
     a2 = a1+4.25                                            # the high ring holds seed rice alone: under this roof nobody could stand on it, so no stair goes up
     m.add(F.ring_shelf(P, T.radius(z2), z2, .95, a2+.02, a2+4.3, 7, posts=False, rail=.45, bays=7, brace=.42))
     for i in range(5):                                      # one shelf's length to each family
@@ -422,7 +437,7 @@ def shell_room():
     r.door("shell-dome", *ends[0], "LeafMat", "out to the plank")
     T = W.Turn(R, SHELL["h"]-.24, "dome")
     import dress
-    dress.DRESS["PearlBand"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.13, 1.44, 5, n=72)
+    dress.DRESS["PearlBand"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.13, 1.44, 5, n=66)
     TH.hang(m, "DressPearlBand", (0, 0, 0), 0.)
     for i, (q, y_, w_, d_) in enumerate(((2.45, .3, 1.2, .8), (1.15, 1.2, 1.0, .7), (3.75, .9, 1.1, .7), (-.35, .2, .9, .7))):
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.85), q+y_, w_, d_, .004+.002*i, 71+i, (.85, .65, .75, .6)[i])
@@ -431,7 +446,7 @@ def shell_room():
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         r.dress("Clams", W.spin(a)*(w-.14)+Z*-.16, a)
     r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))
-    for z_, n_, s_ in ((-.16, 26, 3), (-.55, 34, 5), (-1.15, 26, 8)):          # what grows on the wall of the pool
+    for z_, n_, s_ in ((-.16, 14, 3), (-.55, 8, 5)):          # what grows on the wall of the pool
         TH.moss_on(m, P, [W.spin(q)*R*1.005+Z*z_ for q in np.linspace(0, TAU, 30)], n_, s_, (.25, .70), (.30, .70), 1.3)
     for i, (a, what) in enumerate(((1.06, ("shell", "shell", "shell")), (2.32, ("shell", "bag", "coil")), (.15, ("shell", "net")))):
         m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))

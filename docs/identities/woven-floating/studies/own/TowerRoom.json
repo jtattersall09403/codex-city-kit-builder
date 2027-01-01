@@ -1,0 +1,128 @@
+{
+ "renders": [
+  "book-bells-5.jpg"
+ ],
+ "renders_sha": [
+  "b84c78b33eb441a2b912cd1dd69bca17b71e8afcb7af0a99dca8003b44c83825"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 83,
+   "says": "study is much fuller: laden shelf, writing desk, scroll basket, pots and cloths; ours has bare wall, bare shelf and no lashings at the posts"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "oval window behind hung herb bunches and the screen rail",
+   "wrong": [],
+   "small": [
+    "window behind is a blank white glow"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "hanging shelf with a candle and a scroll on the reed wall",
+   "wrong": [
+    "shelf is nearly bare: one candle and one scroll in a reading room"
+   ],
+   "small": [
+    "stand-in: candle and scroll sit far apart and small on a long shelf"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "second oval window, post, rails and hung clay bells",
+   "wrong": [],
+   "small": [
+    "bells are large plain faceted cones hung low over the window"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "pegged written sheets on a cord before a post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "laced screen of painted triangles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "bench bed with rolled mat and folded blanket by the screen",
+   "wrong": [
+    "blanket is a stiff lump sitting on the bench end, with no fold or fringe"
+   ],
+   "small": [
+    "bed is very short for a person to lie on"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "curved reed wall, post, rail and the round floor lid",
+   "wrong": [
+    "long stretch of wall holds nothing but a rail"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "wall post, rail and the table end with cups",
+   "wrong": [],
+   "small": [
+    "stand-in: cups and box stand on the table with no pen, ink or open book"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "foot of the screen, a leaning pole and floor straw",
+   "wrong": [],
+   "small": [
+    "screen pole stands very close to the viewer and fills the corner"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "woven floor mat beside the screen and bench",
+   "wrong": [
+    "a large soft black smear crosses the mat with no clear thing casting it"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "round reed floor lid, mat and coloured flecks",
+   "wrong": [
+    "coloured flecks on the mat are flat hard-edged chips like confetti"
+   ],
+   "small": [
+    "floor lid has no grip, hinge or way to lift it"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "trestle table, lidded basket and straw on the floor",
+   "wrong": [],
+   "small": [
+    "stand-in: cup overhangs toward the table front beside the box"
+   ]
+  }
+ ],
+ "enough": "a room three metres across, seen whole from its door"
+}

@@ -6,182 +6,182 @@
   "book-bells-8.jpg"
  ],
  "renders_sha": [
-  "a4e35f44d0d54a74a8a50fcfa45045b3c5039db49056ec3ac95e655e433e2cf4",
-  "71906526926e7ee47cff6cc642097f7daf9111d9927233fafe9a3af6ddb2eaef"
+  "10000ec5c95d5cce6fedbc5c774ee38ba5a2cf1c04f622297ae513ee6d6e66db",
+  "a304f0cbddaeec180db32af015d71f69996827c1b68bcdd553c3acb736685ef1"
  ],
  "whole": {
-  "says": "A tall, full, well-made room of equal ambition; poorer in the cleaner flatter panel paint, hard-cut hides on the line, the thin work table and the fire pit that reads as a smooth glowing basin",
+  "says": "Tall, full, rich room. Short: masks toylike, work table thin and warped, painted boards flat and unworn, fire a smooth glowing basin with pale logs",
   "score": 93
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Underside of the gallery: lashed log edge, reed deck, struts, rope rail",
+   "shows": "loft underside: close cane decking, rough joists and braces, lashed rim log, rail",
    "ours": [
-    0.0,
-    0.0,
-    2.7,
+    0,
+    0,
+    2.8,
     3.0
    ],
    "render": 1,
-   "there": "Gallery underside with lashed log edge, struts, rope rail",
-   "says": "Neither is richer: same lashings, deck and struts, ours with rope rail as detailed",
-   "score": 100
+   "there": "loft underside, joists, lashed rim log, rail",
+   "says": "as rich in cane decking, lashing and grain; nothing short",
+   "score": 98
   },
   {
    "square": "A2",
-   "shows": "Painted weathered shield panels, gallery rail, bells",
+   "shows": "loft rail, tall painted plank boards with peeling paint, hanging clay bells, thatch wall",
    "ours": [
     2.4,
-    0.0,
-    5.1,
-    3.0
+    0,
+    5.4,
+    2.9
    ],
    "render": 1,
-   "there": "Painted panels, rope rail, bells, reed wall",
-   "says": "Study richer in wear: flaking, grained paint and plank depth; ours panels are flat colour blocks",
-   "score": 89
+   "there": "rail, painted boards, hanging bells",
+   "says": "study's paint is flaked and grained plank by plank; ours is smooth flat colour blocks with soft blotches",
+   "score": 88
   },
   {
    "square": "A3",
-   "shows": "Bell strings, painted panels",
+   "shows": "bells on cords, painted boards with grain and wear",
    "ours": [
     4.8,
-    0.0,
-    7.4,
+    0,
+    7.6,
     3.0
    ],
    "render": 1,
-   "there": "Bells, painted panels, small masks",
-   "says": "Bells equal and masks add; panel paint flatter and cleaner than the study's",
-   "score": 92
+   "there": "bells on cords, painted boards, small masks",
+   "says": "bells as rich; board paint flat, little wear or plank relief",
+   "score": 89
   },
   {
    "square": "A4",
-   "shows": "Panel points, beams, reed wall",
+   "shows": "crossed rafters, thatch, painted board points",
    "ours": [
-    7.6,
-    0.0,
-    10.0,
-    3.2
+    7.4,
+    0,
+    10,
+    3.0
    ],
    "render": 1,
-   "there": "Panels, beams, straw thatch",
-   "says": "Thatch richer in ours; panel paint flat with little wear",
-   "score": 93
+   "there": "rafters, coarse thatch, painted board",
+   "says": "thatch and rafters as rich or richer; board paint flat and unworn",
+   "score": 91
   },
   {
    "square": "B1",
-   "shows": "Struts, beam, reed wall, painted panel",
+   "shows": "wall under loft: braces, posts, rail, worn painted board",
    "ours": [
-    0.0,
-    2.0,
+    0,
     2.6,
-    5.8
+    2.8,
+    6.6
    ],
    "render": 1,
-   "there": "Hide line under the gallery, struts, panel behind",
-   "says": "Study's panel is richly worn; ours hides are flat hard-edged polygons with crude glyph marks",
-   "score": 86
+   "there": "line of written sheets before wall and board under loft",
+   "says": "sheets add richness; the board behind has flat paint",
+   "score": 94
   },
   {
    "square": "B2",
-   "shows": "Gallery end, stair head, posts, panel",
+   "shows": "loft edge, stair head, painted board, small rack",
    "ours": [
-    2.9,
+    3.0,
     3.2,
-    5.4,
-    6.2
+    5.6,
+    6.6
    ],
    "render": 1,
-   "there": "Gallery end, stair head, hides, panels",
-   "says": "Joinery equal; hides flat and hard-edged",
-   "score": 93
+   "there": "loft edge, stair head, painted boards, sheets",
+   "says": "joinery as rich; board paint plainer",
+   "score": 95
   },
   {
    "square": "B3",
-   "shows": "Three carved masks, panels, stair rail",
+   "shows": "stair rail, painted boards, three carved painted masks",
    "ours": [
-    5.3,
-    1.4,
-    7.4,
-    4.4
+    4.2,
+    3.0,
+    6.8,
+    5.8
    ],
    "render": 1,
-   "there": "Creature masks on painted panels",
-   "says": "Fuller variety; paint is a blotchy decal with less carved relief than the study's masks",
-   "score": 93
+   "there": "stair rail, painted pennant boards",
+   "says": "joinery as rich; boards flat, the cream one a blurry smear with no planks",
+   "score": 90
   },
   {
    "square": "B4",
-   "shows": "Five carved painted wooden masks on the reed wall",
+   "shows": "five carved painted masks on thatch, boards",
    "ours": [
-    0.0,
-    0.0,
-    2.4,
-    2.1
+    5.5,
+    2.1,
+    7.9,
+    4.4
    ],
-   "render": 2,
-   "there": "Three creature masks close up",
-   "says": "Study richer in carving: ours paint is camouflage-like blotches crossed by dark stripe lines, shallow eyes",
-   "score": 87
+   "render": 1,
+   "there": "five animal masks on painted boards",
+   "says": "study's masks are deeply carved faces; ours rounded pods with striped paint stuck on, toylike, glaring against the boards",
+   "score": 84
   },
   {
    "square": "C1",
-   "shows": "Striped woven hanging, post, bench with rolled mat and hide",
+   "shows": "painted hide panel, post, rolled bedding, fur, bench",
    "ours": [
-    0.0,
+    0,
     6.4,
-    2.9,
-    9.7
+    3.2,
+    10
    ],
    "render": 1,
-   "there": "Striped hanging, post, bench with blanket, rope coil, gourd",
-   "says": "Neither is richer in form: same woven hanging, post and bench with cloth, ours with as much texture",
+   "there": "painted hide panel, post, bed with blanket, roll, bag, coil",
+   "says": "as rich in bedding and panel; nothing short",
    "score": 97
   },
   {
    "square": "C2",
-   "shows": "Painted trestle work table with pots and brushes, paint on mat, hanging rack, fire stones",
+   "shows": "trestle work table with painted top, pots, cloth, drying rack, painted mat",
    "ours": [
-    3.0,
-    6.5,
-    5.2,
-    9.3
+    2.9,
+    6.3,
+    5.6,
+    9.4
    ],
    "render": 1,
-   "there": "One trestle table with painted top, dish, cup",
-   "says": "Study richer: two sturdy trestles, thick paint-crusted top, paint splashed on the mat; ours is a thin dark plank with flat squares",
+   "there": "long trestle table with plate and cup, tripod before it",
+   "says": "study richer: thick paint-crusted top, second trestle rack, splashes on mat; ours a thin warped dark plank with flat patches",
    "score": 83
   },
   {
    "square": "C3",
-   "shows": "Fire, cooking pot, bench with hide, basket, jars, woven mat",
+   "shows": "bench bed with roll and hide, baskets, pot, stone-ringed fire, mat",
    "ours": [
-    4.6,
-    6.6,
+    4.4,
+    6.4,
     7.4,
-    10.0
+    10
    ],
    "render": 1,
-   "there": "Tripod, black pot, fire in a smooth round basin, jars, sacks",
-   "says": "Jars fine; fire basin is a plain glowing disc with white log stubs, the black pot has no shading",
-   "score": 86
+   "there": "tripod pot over fire basin, painted jars, sacks, stair",
+   "says": "jars and sacks rich; fire is a smooth glowing clay disc with pale clean logs, no ash or char, pot flat black",
+   "score": 89
   },
   {
    "square": "C4",
-   "shows": "Open plank stair with rope rail, rolled mat, crate, jar",
+   "shows": "plank stair, rail post, jars, crate, rolled mat",
    "ours": [
-    7.0,
-    6.0,
-    9.8,
-    9.8
+    6.8,
+    6.4,
+    10,
+    10
    ],
    "render": 1,
-   "there": "Open stair with rope rail, lattice crate, sacks",
-   "says": "Stair equal; goods are stand-ins",
-   "score": 98
+   "there": "plank stair, rail, sacks, lattice crate",
+   "says": "stair as rich; crate is a flat lattice and no rolled matting under the stair",
+   "score": 94
   }
  ],
- "whole_sha": "d7cf45a93e447abd4d64d849da162624aeb467a9a170893b2eaf10fa0b7e256d"
+ "whole_sha": "f1d9f37fae65df9ba748e199435abf1755584217a607334ac8929e7ff4e2619c"
 }
