@@ -42,8 +42,14 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1., ledge
     x = mid-half*1.02
     while x < mid+half:                                         # the bed that was under the next step, hanging where its stones have not gone yet
         w = R.uniform(.35, .85); D = R.uniform(.55, 1.05); block(m, (x+w/2, 2.05-D/2+.12, h-.46-.10*R.random()), (w*1.02, D, .50), rot(R.uniform(-.1, .1), R.uniform(-.10, .03), R.uniform(-.05, .05)), .05, 'k', SLAB if R.random() < .6 else 'XanRock', R.uniform(.55, .85), R, .34); x += w
-    for s, e in ((0, mid-edge(-1, h/2)), (mid+edge(1, h/2), L)):
-        if e-s > .3: hull(m, [(x, y, z) for x in (s, e) for y, z in ((-b, 0), (.9, 0), (-.05, h), (.9, h))])
+    # The ragged opening widens upwards. Carry the end piers only
+    # to the edge of the last surviving course at the top.
+    for side, end in ((-1, 0.), (1, L)):
+        foot = mid+side*edge(side, H/2)
+        lip = mid+side*max(edge(side, h), edge(side, h-H/2))
+        if (end-lip)*side > .12:
+            hull(m, [(x, y, z) for z, tip, face_ in ((0, foot, -b), (h, lip, -.05))
+                     for x in (end, tip) for y in (face_, .9)])
     m.quad('XanFlag', (0, -1.35, -.03), (L, -1.35, -.03), (L, .6, -.03), (0, .6, -.03), None, .8)      # the step below runs on under it
     hull(m, [(mid-half, .25, 0), (mid+half, .25, 0), (mid-half, deep*.9, h*.95), (mid+half, deep*.9, h*.95), (mid-half, deep+.6, 0), (mid+half, deep+.6, 0)]); return weather(m)
 

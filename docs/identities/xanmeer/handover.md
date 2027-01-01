@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Drowned temple, temple.py and furnishing.py. DiversCamp now solves. Build the terraces, check the new rails, wet coping, tree and gate in eight views.
+**In hand** — Temple in temple.py and breach collision in ruins.py. Eight views rendering. Rebuild collision after this first draft and test walked.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
