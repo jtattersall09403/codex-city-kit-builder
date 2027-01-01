@@ -10,17 +10,15 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 The latest joint build produced 1,069 models, 94 distant versions and 62 texture maps from 30 sheets. The worst view used 408,237 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 895 exterior and 3,080 interior placements match the model set. All seven door pairs, 10,044 outdoor and 8,208 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
-The 100 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
+The 111 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
-The clean build and full test suite passed on the current geometry at 20857d745. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the six study rows below. Resume at Gandranen.
+The clean build and full test suite passed on the current geometry at 20857d745. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the five study rows below. Resume at Gandranen.
 
-**Review status.** The earlier 2,352 px tests of the current geometry passed both Gandranen spaces. The lead requested 2,560 px. New readers assessed the renders at that width, marking both short. Use the current readings below. The change is in the comparison and reader, with the same models and placements.
-
-**1 January work in progress.** New dome carving, roots, sill and bindings are under review. The previous verified source and scores below remain the review baseline until the next export. All 111 stock tests and both routes passed.
+**1 January 01:07 UTC.** The latest 2,560 px readings cover the revised doorway and new bindings. BookTunnels passed. The combined build is under way. Keep the previous export pin until the new download matches.
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre, Aransel and Vanua Nen pairs pass.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre, Aransel and Vanua Nen pairs and the archive at Gandranen pass.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
@@ -30,14 +28,14 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
-| [library](studies/close/library.json) | 92 | 92.50 | Short. Vary panels across the dome, join the thin root forks into the trunk (A4, 86) and taper the moss on broken ribs (B2, 89). Break up the rectangular apron. |
-| [BookTunnels](studies/close/BookTunnels.json) | 91 | 91.91 | Short. Vary spine stamps (A1, 86), soften stiff corners (A4, 88), tear individual pages (A2, 89) and interrupt the smooth shelf lips. Keep the recess and the three levels. |
+| [library](studies/close/library.json) | 89 | 91.78 | Improve the break and connect the doorway to the dome. Soften the ground transition at the bottom (86). |
+| [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-Continue with Gandranen. Preserve the six passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+Continue with Gandranen. Preserve the seven passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
 
 ## Rebuild and draw
 
