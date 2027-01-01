@@ -258,22 +258,6 @@
     0.03
    ],
    "built": true
-  },
-  {
-   "id": "work",
-   "role": "top",
-   "position": [
-    -1.45,
-    0.95,
-    0.6699999999999999,
-    4.71238898038469
-   ],
-   "extent": [
-    0.36,
-    0.58,
-    0.03
-   ],
-   "built": true
   }
  ],
  "windows": [
@@ -826,11 +810,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.0783,
-    1.1051,
+    2.4006,
+    0.3374,
     1.75
    ],
-   "yaw": -1.082104,
+   "yaw": -1.43117,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: herbs and gourds over the bed 16"
@@ -841,11 +825,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.9003,
-    1.4399,
+    2.3478,
+    0.7129,
     1.74
    ],
-   "yaw": 3.220747,
+   "yaw": 2.871681,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: herbs and gourds over the bed 16: gourd 0"
@@ -856,11 +840,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.0378,
-    1.1812,
+    2.3886,
+    0.4228,
     1.74
    ],
-   "yaw": 4.104202,
+   "yaw": 3.755137,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: herbs and gourds over the bed 16: herb 2"
@@ -871,11 +855,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.1694,
-    0.9338,
+    2.4276,
+    0.1453,
     1.74
    ],
-   "yaw": 0.760182,
+   "yaw": 0.411117,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: herbs and gourds over the bed 16: gourd 4"
@@ -886,11 +870,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.0783,
-    1.1051,
+    2.4006,
+    0.3374,
     1.75
    ],
-   "yaw": -1.082104,
+   "yaw": -1.43117,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: its pegs 17"
@@ -1022,7 +1006,7 @@
    "slot": null,
    "position": [
     -0.04,
-    -0.78,
+    -0.7,
     0.0
    ],
    "yaw": 0.08,
@@ -1112,7 +1096,7 @@
    "slot": null,
    "position": [
     -1.45,
-    0.36,
+    0.24,
     0.705
    ],
    "yaw": 1.570796,
@@ -1121,7 +1105,22 @@
    "what": "HutLow: hides rolled and tied, her awls and her scraps 32"
   },
   {
-   "id": "stilt-reed/71c7c9fd637106f8",
+   "id": "stilt-reed/032ca8ed565d80e1",
+   "mesh": "ARGSrdDHutLowBench2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.45,
+    0.86,
+    0.705
+   ],
+   "yaw": 1.470796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: more of the same: scales to be sewn and bones to sew with 33"
+  },
+  {
+   "id": "stilt-reed/f78cd575f3b50849",
    "mesh": "ARGSrdDHutLowMend0",
    "type": "STAT",
    "slot": null,
@@ -1133,10 +1132,10 @@
    "yaw": -1.012291,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a mend in the wall 33"
+   "what": "HutLow: a mend in the wall 34"
   },
   {
-   "id": "stilt-reed/f78cd575f3b50849",
+   "id": "stilt-reed/76dde50f30d4458e",
    "mesh": "ARGSrdDHutLowMend1",
    "type": "STAT",
    "slot": null,
@@ -1148,10 +1147,10 @@
    "yaw": 1.012291,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a mend in the wall 34"
+   "what": "HutLow: a mend in the wall 35"
   },
   {
-   "id": "stilt-reed/76dde50f30d4458e",
+   "id": "stilt-reed/39d39b2213d7e1ea",
    "mesh": "ARGSrdDHutLowMend2",
    "type": "STAT",
    "slot": null,
@@ -1163,7 +1162,7 @@
    "yaw": 4.153884,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a mend in the wall 35"
+   "what": "HutLow: a mend in the wall 36"
   }
  ]
 }

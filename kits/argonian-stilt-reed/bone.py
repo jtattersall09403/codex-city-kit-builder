@@ -433,8 +433,8 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True, part
             for i, (q, L) in enumerate(F.TEETH):
                 p = F.place(q, s*1.07, float(F.forms(q, 1.0))*.45, l, w, h)
                 r = .058+.085*L
-                craft.turned(m, p+Z*.045, V(0, s*.06, -1), [(-.03, r*1.05), (-.012, r*1.55), (.012, r*1.62), (.034, r*1.38), (.046, r*1.12), (.030, r*1.0)], old, "tenth", sides=11, col=np.array([.52, .36, .22])*(1+.12*math.sin(i*2.3)), cap=False)          # the bone stands up round each root
-                beasts.fang(m, p+Z*.05, V(.05*math.sin(i*2.1), s*.10*math.cos(i*1.7), -1), L*.88, r, old, "fifth", bend=V(-.22*L*(1+.5*math.sin(i*1.3)), -s*.06, 0), blunt={4: .16, 9: .12}.get(i, .05 if i % 3 == 1 else 0.), seed=i, sides=10, rings=8, foot=(.26, .15, .08), body=(.90, .80, .62), tip=(.80, .68, .48))
+                craft.turned(m, p+Z*.045, V(0, s*.06, -1), [(-.10, r*1.55), (-.05, r*1.42), (.0, r*1.30), (.030, r*1.18), (.040, r*1.06), (.030, r*.98)], old, "tenth", sides=11, col=np.array([.58, .48, .36])*(1+.12*math.sin(i*2.3)), cap=False)          # the bone stands up round each root
+                beasts.fang(m, p+Z*.05, V(.05*math.sin(i*2.1), s*.10*math.cos(i*1.7), -1), L*1.25, r*1.08, old, "fifth", bend=V(-.22*L*(1+.5*math.sin(i*1.3)), -s*.06, 0), blunt={4: .16, 9: .12}.get(i, .05 if i % 3 == 1 else 0.), seed=i, sides=10, rings=8, foot=(.34, .23, .14), body=(.98, .90, .76), tip=(.92, .84, .68))
     def arch(p):          # the cheek bone springs clear of the ground from the first tooth back to the jaw's hinge
         b = np.interp(p[..., 0]/l+.42, [.07, .16, .33, .465], [0, 1, .92, 0])
         b = b*b*(3-2*b)
@@ -828,7 +828,7 @@ def cloak(l=1.25, w=.86, over=.30, row="blood", seed=0, col=(1., .80, .74), z=.0
 def stool(r=.235, high=.44, seed=2, sides=32):
     """One joint of backbone stood on end to sit on: its dished end up, four stout wings, a hole right through it where the cord ran. sides: how finely it is made, 70 triangles each."""
     m = Mesh()
-    beasts.stool(m, r, high, sides*70, BEAST, "bone", seed, np.array([.90, .76, .58]))
+    beasts.stool(m, r, high, sides*70, BEAST, "bone", seed, np.array([.56, .46, .35]))
     m.solid((0, 0, high/2), (r*2, r*2, high))
     return m
 

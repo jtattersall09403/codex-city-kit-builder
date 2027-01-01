@@ -265,7 +265,7 @@ def HutLow(r):
     d, R = _hut(r, spike.LOW, False)
     at, t = d.onwall(170, 1.75, 0.7, 0.06, 0.01)
     d("Tools", lambda: hang.tools(.8, 1, ("awl", "mallet", "awl", "saw", "awl")), at, t, "what she cuts and stitches with")
-    d.pegged("Bags", lambda: hang.line(.9, ["gourd", "joint", "herb", "skull"], 6, 12), 28, 1.75, .9, .15, "herbs and gourds over the bed")
+    d.pegged("Bags", lambda: hang.line(.9, ["gourd", "joint", "herb", "skull"], 6, 12), 8, 1.75, .9, .15, "herbs and gourds over the bed")
     d.lay("rubber", (-.55, 1.95, 0), 0., .9, .4, "for sale", ["argonian-stilt-reed:raw-rubber"], "sheets of raw rubber", amount="full")
     d("Sap", lambda: gear.bowl(.235, .15, seed=1), (.68, -.42, 0), .5, "sap she is thickening by the fire, and its stick")
     for i, (a, c) in enumerate(((104, AMBER*.80), (115, hang.TAR*1.4), (126, AMBER*.45), (137, AMBER*.65))):
@@ -277,7 +277,7 @@ def HutLow(r):
     d("Mask", lambda: hang.mask(.36, .56, "beast", "black", 1), at, t, "the face that keeps the storm out, cut in the post's own wood")
     at, t = d.onwall(198, 1.62, 0.24, 0.38, -0.012)
     d("Mask2", lambda: hang.mask(.28, .42, "plain", "black", 2), at, t, "her mother's face, cut in the post")
-    d("Hide", lambda: gear.hiderug(1.30, .92, seed=5), (-.04, -.78, 0), .08, "a spotted hide for whoever has come to buy")
+    d("Hide", lambda: gear.hiderug(1.30, .92, seed=5), (-.04, -.70, 0), .08, "a spotted hide for whoever has come to buy")
     at, t = d.onwall(48, 1.82, 0.02, 0.02, 0.03)
     d("CordsA", lambda: hang.knots(.52, 3, 3), at, t, "the storms of her life, a knot for each")
     at, t = d.onwall(69, 1.80, 0.02, 0.02, 0.03)
@@ -286,8 +286,8 @@ def HutLow(r):
 
     d("PaintedPot", lambda: hang.paintedpot(.17, .39, 1), (.40, 1.98, 0), 0, "water from the hedge")
     d("Spark", lambda: hang.sparkjar(.12, .25, 1), (.66, 1.72, 0), 0, "splinters of a struck bone in a jar: they hold the charge for years")
-    d("Bench", lambda: hang.benchwork(.80, .58, 3), (-1.45, .36, .705), P2, "hides rolled and tied, her awls and her scraps")
-    d.lay("work", (-1.45, .95, .70), P2, .36, .58, "for sale", ["ripper eel scales", "leather strips", "slaughterfish scales"], "scales to be sewn", amount="full")
+    d("Bench", lambda: hang.benchwork(.62, .60, 3), (-1.45, .24, .705), P2, "hides rolled and tied, her awls and her scraps")
+    d("Bench2", lambda: hang.benchwork(.60, .58, 8), (-1.45, .86, .705), P2-.1, "more of the same: scales to be sewn and bones to sew with")
     _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (328, 1.2, .36, .30)), (.80, .72, .66))
     r.glow("spark", (.66, 1.55, .42), (.45, .68, 1.), 1.7, .8, "struck bone in a jar")
 
@@ -300,18 +300,21 @@ def HutHigh(r):
     d("SnailBowl", lambda: gear.bowl(.15, .11, None, 6), (-.66, 1.22, 0), 0, "a bowl")
     d.lay("snails", (-.66, 1.22, .06), 0., .22, .22, "kitchen", ["snail meat", "snail meat#2"], "snails for the watch", amount="full")
     d("BoxB", lambda: fittings.case(.52, .34, .27, 8, False, .85), (1.66, -.02, 0), P2, "a box under his bed")
-    d("Drum", lambda: hang.drum(.23, .50, 2), (1.02, 1.66, 0), .3, "the drum that wakes the lower hut")
+    d("Drum", lambda: hang.drum(.23, .60, 2), (1.02, 1.66, 0), .3, "the drum that wakes the lower hut")
     d.lay("spears", (0., 1.98, 0), 0., 1.25, .42, "tools", ["King of the Murkmire.esp:1C1C5F", "King of the Murkmire.esp:1AD5D1"], "a guard's bone spear, and a pot")
     for i, (a, z, row) in enumerate(((62, 1.72, "scraped"), (63, .98, "scale"), (118, 1.66, "croc"))):
         at, t = d.onwall(a, z, .5, .5, -.022)
         d(f"Shield{i}", lambda row=row, i=i: hang.shield(.33-.03*i, row, True, i, col=((.80, .52, .34), (1.4, 1.25, 1.1), (.8, .75, .6))[i]), at, t, "a face painted on hide, its hoop sewn to the wall")
+    for i, (a, L) in enumerate(((3, .34), (177, .30))):          # a torn hide let down over the watch windows
+        at, t = d.onwall(a, 1.72, .5, .04, .035)
+        d(f"Flap{i}", lambda i=i, L=L: hang.sheet(np.array([.60, .46, .34]), L, .70, i+20), at, t, "a torn hide let down over the window")
     d("Game", lambda: hang.game(2), (-.88, -.18, 0), P2+.06, "a game of bone men, left in the middle")
     for i, a in enumerate((8, 172)):
         d.pegged(f"Bags{i}", lambda i=i: hang.line(1.0, ["pouch", "herb", "pouch", "skull", "pouch"], 5, i+7, s=1.2), a, 1.78, 1.0, .17, "each guard's own things over his bed")
     d("BlankA", lambda: hang.blanket(1.7, .74, "blood", .44, .16, .80, 4, plain=True), (1.75, .42, .435), E, "a blanket")
-    d("ThrownA", lambda: hang.thrown(.62, .92, .13, "sack", (.62, .50, .44), 4), (1.72, .78, .47), .2, "a cloth thrown over it")
-    d("BlankB", lambda: hang.thrown(.74, .80, .10, "sack", (.60, .50, .44), 9), (-1.74, .80, .445), -.3, "a cloth thrown over his bed")
-    d("BlankF", lambda: hang.fold(.50, .42, .15, "sack", .74, 3, 6, 1.6), (-1.72, -.12, .425), -1.25, "a blanket folded")
+    d("ThrownA", lambda: hang.thrown(.62, .92, .13, "sack", (.36, .29, .25), 4), (1.72, .78, .47), .2, "a cloth thrown over it")
+    d("BlankB", lambda: hang.thrown(.74, .80, .10, "sack", (.33, .27, .23), 9), (-1.74, .80, .445), -.3, "a cloth thrown over his bed")
+    d("BlankF", lambda: hang.fold(.50, .42, .15, "sack", (.36, .29, .25), 3, 6, 1.6), (-1.72, -.12, .425), -1.25, "a blanket folded")
     d("Skin", lambda: hang.pouch(.095, .34, 7, (.90, .74, .60)), (1.29, .02, .44), .4, "a water skin, slung from the bed")
 
     def stake():
@@ -327,8 +330,8 @@ def HutHigh(r):
                 m.grid(WOOD.mat, P, np.array([[(.05*i, float(WOOD.v("beam0", .3+.1*j))) for j in (0, 1)] for i in range(n_)]), np.array([1., .90, .70])*q.uniform(.75, 1.), True, flip=f)
         return m
     d("Stake", stake, (.55, 1.0, 0), -.6, "a stake he is carving, and the shavings")
-    d("Mat", lambda: gear.matfloor(1.5, .85, 6, SPIKE, "cane", 1.15, (.92, .72, .48)), (.12, -1.02, 0), .05, "a mat at the door")
-    d("MatG", lambda: gear.matfloor(1.25, .62, 8, SPIKE, "cane", 1.15, (.86, .68, .46), .07), (-.90, .10, 0), P2+.06, "a long mat by his bed")
+    d("Mat", lambda: gear.matfloor(1.5, .85, 6, SPIKE, "cane", 1.15, (.60, .46, .31)), (.12, -1.02, 0), .05, "a mat at the door")
+    d("MatG", lambda: gear.matfloor(1.25, .62, 8, SPIKE, "cane", 1.15, (.60, .48, .33), .07), (-.90, .10, 0), P2+.06, "a long mat by his bed")
     _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (150, .62, .30, .22), (28, .60, .26, .24), (328, 1.2, .36, .30)), (.95, .82, .66))
     d("Eggs", lambda: gear.bowl(.17, .12, None, 3), (-1.02, -.86, 0), 0, "a bowl for what they take from the nests")
     d.lay("nest-eggs", (-1.02, -.86, .095), 0., .26, .26, "kitchen", ["bird egg", "hackwing egg", "bird egg#2"], "eggs out of the hedge", amount="full")
@@ -373,6 +376,7 @@ def SkullRoom(r):
     d("Blanket", lambda: bone.cloak(1.25, .90, .30, seed=3), (-1.02, 1.62, .485), 0, "a Legion cloak for a blanket")
     d("MatA", lambda: bone.rushmat(1.6, .85, 7), (-.95, .72, 0), .05, "a mat by the bed")
     d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")
+    d("MatC", lambda: bone.rushmat(1.35, .84, 10), (-.62, -.72, 0), .10, "a mat under the table and the seat")
 
 
 

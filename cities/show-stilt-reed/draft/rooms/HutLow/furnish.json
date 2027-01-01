@@ -40,9 +40,10 @@
   "ARGSrdDHutLowPaintedPot": "dressing, part of the building: water from the hedge 30, tied, sewn or pegged where it is",
   "ARGSrdDHutLowSpark": "dressing, part of the building: they hold the charge for years 31, tied, sewn or pegged where it is",
   "ARGSrdDHutLowBench": "dressing, part of the building: hides rolled and tied, her awls and her scraps 32, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowMend0": "dressing, part of the building: a mend in the wall 33, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowMend1": "dressing, part of the building: a mend in the wall 34, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowMend2": "dressing, part of the building: a mend in the wall 35, tied, sewn or pegged where it is"
+  "ARGSrdDHutLowBench2": "dressing, part of the building: scales to be sewn and bones to sew with 33, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMend0": "dressing, part of the building: a mend in the wall 34, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMend1": "dressing, part of the building: a mend in the wall 35, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMend2": "dressing, part of the building: a mend in the wall 36, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -97,7 +98,9 @@
    "id": "food",
    "role": "goods",
    "put": {
-    "on": "table"
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.78
    },
    "goods": "household",
    "owner": "the Hutan-Tzel",
@@ -108,7 +111,13 @@
     "Skyrim.esm:06BC02"
    ],
    "why": "a bowl of snails and a claw with a hole in it",
-   "wide": 0.5
+   "wide": 0.5,
+   "pose": [
+    -0.05,
+    1.918,
+    0.0,
+    0.0
+   ]
   },
   {
    "id": "rubber-goods",
@@ -139,22 +148,6 @@
     "Skyrim.esm:0E80A8"
    ],
    "why": "boots that she has dipped"
-  },
-  {
-   "id": "work-goods",
-   "role": "goods",
-   "put": {
-    "on": "work"
-   },
-   "goods": "for sale",
-   "owner": "the Hutan-Tzel",
-   "amount": "full",
-   "items": [
-    "Here There Be Monsters - Curse of Cipactli.esp:440027",
-    "Skyrim.esm:0800E4",
-    "Skyrim.esm:03AD70"
-   ],
-   "why": "scales to be sewn"
   }
  ],
  "left_free": [

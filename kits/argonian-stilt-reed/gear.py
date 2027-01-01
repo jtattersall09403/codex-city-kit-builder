@@ -38,6 +38,7 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
     m = Mesh()
     row = row or "scraped"
     woven = row in weave.DYE
+    import pelt
     bone_ = "black" if who.trim == "spike" else "bone"
     for s in (-1, 1):
         beasts.bone(m, [V(-l/2-.10, s*w/2, .46), V(0, s*(w/2+.02), .44), V(l/2+.10, s*w/2, .47)], [.044, .038, .044], BEAST, bone_, 8, knob=(1.35, 1.35), seed=s+1, step=max(.34, (l+.2)/(6.5 if weave.NEAR[0] else 3)))
@@ -70,7 +71,7 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
             y0, y1 = (V(s*(l/2-.085), (w-.10)*(t-.5), .462) for t in (k/4, (k+1)/4))
             lace(y0, y1, (s, 0, 0))
     if head:
-        weave.roll(m, V(l/2-.25, 0, .462-.018+.085), w*.60, .088, 1. if woven else (.95, .80, .66), "sack", seed=seed+3)
+        weave.roll(m, V(l/2-.25, 0, .462-.018+.085), w*.60, .088, (.86, .74, .62) if woven else (.66, .52, .42), "", seed=seed+3, stock=pelt.PELT, row="tan", fine=1.)
     m.solid((0, 0, .24), (l, w, .48))
     return m
 
@@ -126,10 +127,10 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
         weave.rock(m, sq(a, .655)+Z*(.13+r*.46), (r*1.16, r*R.uniform(.85, 1.1), r*.88), FIELD, "all", np.array([.30, .27, .245])*R.uniform(.55, 1.2) if R.random() < .6 else np.array([.34, .255, .19])*R.uniform(.7, 1.15), i+seed*20, cut=2, n=6 if k_ < 13 and weave.NEAR[0] else 4, rough=.07)
     weave.embers(m, w*.68, d*.68, .112, seed, 4 if kind == "cook" else 0)
     if kind == "coals":          # coals one can count, black above and alight underneath, heaped to the middle
-        for i in range(34 if weave.NEAR[0] else 14):
+        for i in range(50 if weave.NEAR[0] else 14):
             a, q = R.uniform(0, 6.3), math.sqrt(R.random())
             x, y = q*math.cos(a)*w*.245, q*math.sin(a)*d*.245
-            weave.coal(m, V(x, y, .135+.050*(1-q*q)+R.uniform(-.004, .010)), R.uniform(.022, .040), R.uniform(.10, .45), i+seed*50, ash=.35)
+            weave.coal(m, V(x, y, .135+.050*(1-q*q)+R.uniform(-.004, .010)), R.uniform(.020, .038), R.uniform(.05, .32), i+seed*50, ash=.10)
     m.solid((0, 0, .10), (w, d, .20))
     m.fires = [dict(kind=kind, at=[0, 0, .15], width=.14 if kind == "coals" else min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
     if spit:
@@ -385,8 +386,7 @@ def hiderug(l=1.5, w=1.05, row="fur", col=(1., 1., 1.), spots=None, seed=0):
     Q = (0., .2, .4, .58, .72, .83, .92, .98, 1.)
     at = lambda i, q: E[i]*q+Z*(.012+.009*math.sin(5*A[i]+6*q+p)*q+.006*math.sin(13*A[i]-9*q)*q+.034*max(0, q-.78)*4.5*(.5+.5*math.sin(4*A[i]+p))**2)
     G = np.array([[at(i, q) for i in range(n+1)] for q in Q])
-    v0, v1 = pelt.ROWS[row]
-    uv = np.stack([.3+G[..., 0]/pelt.METRES, v0+(v1-v0)*np.clip(.98-.98*np.abs(G[..., 1])/(w*.70), .02, .98)], -1)          # its back lies along x: the row's dark edge there, its pale one at the flanks
+    uv = np.stack([.3+G[..., 0]/pelt.METRES, np.asarray(pelt.PELT.v(row, np.clip(.98-.98*np.abs(G[..., 1])/(w*.70), .02, .98)))], -1)          # its back lies along x: the row's dark edge there, its pale one at the flanks
     T = np.array([[np.asarray(col, float)*(1-.28*(Q[j] > .97)) for i in range(n+1)] for j in range(len(Q))])
     m.grid(pelt.PELT.mat, G, uv, np.clip(T, 0, 1), True, flip=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] < 0))
     m.grid(pelt.PELT.mat, G-Z*.007, uv, np.clip(T*.4, 0, 1), True, flip=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] > 0))
@@ -398,7 +398,7 @@ def hiderug(l=1.5, w=1.05, row="fur", col=(1., 1., 1.), spots=None, seed=0):
         out_ = unit(o*(1, 1, 0))
         e = unit(out_+V(R.uniform(-.7, .7), R.uniform(-.7, .7), R.uniform(.05, .5)))*R.uniform(.014, .034)
         s = unit(np.cross(Z, e))*R.uniform(.0022, .0045)
-        v = v0+(v1-v0)*(.98-.98*min(1, abs(o[1])/(w*.70)))
+        v = float(pelt.PELT.v(row, .98-.98*min(1, abs(o[1])/(w*.70))))
         u = .3+o[0]/pelt.METRES
         m.tris(pelt.PELT.mat, [o-s, o+s, o+e], [(u, v), (u+.004, v), (u+.01, v)], np.clip(np.asarray(col, float)*R.uniform(.7, 1.1), 0, 1), np.array([Z, Z, Z]))
     return m

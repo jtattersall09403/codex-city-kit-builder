@@ -30,18 +30,18 @@ def paint(n=1024):
     c = mix(c, lin((196, 158, 112)), .8*ease(.30-t+.09*broad+.05*tuft, 0, .22))
     from scipy.spatial import cKDTree
     g = np.random.default_rng(9)
-    k = 620
+    k = 250
     P = np.column_stack((g.random(k)*n, g.random(k)*h))
-    R = g.uniform(.006, .0135, k)*px
+    R = g.uniform(.009, .021, k)*px
     Q = np.vstack([P, P+[n, 0], P-[n, 0]])
     y, x = np.mgrid[0:h, 0:n].astype('f4')
-    d, e = cKDTree(Q).query(np.column_stack(((x+3.2*hair+2*tuft).ravel(), ((y+1.2*tuft)).ravel())))
+    d, e = cKDTree(Q).query(np.column_stack(((x+2.0*hair+3*tuft).ravel(), ((y+1.2*tuft)).ravel())))
     d, e = d.reshape(h, n), e.reshape(h, n) % k
     spot = ease(d/R[e], 1.12, .78)*(g.random(k) < .86)[e]
     halo = ease(d/R[e], 2.1, 1.2)*(1-spot)
     c = mix(c, c*.55, .55*halo)
     c = mix(c, lin((222, 200, 160)), .88*spot)
-    c = c*np.clip(1+.20*hair+.16*tuft, .35, 1.6)[..., None]
+    c = c*np.clip(1+.13*hair+.16*tuft, .35, 1.6)[..., None]
     C[i:j], H[i:j], S[i:j] = c, .0016*hair+.0030*tuft+.002*broad, .10
     for name, base, blood, seed in (("tan", (158, 112, 70), (82, 46, 30), 31), ("dark", (88, 66, 50), (42, 29, 23), 44)):
         i, j = (round(q*n) for q in ROWS[name])

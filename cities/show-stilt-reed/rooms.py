@@ -125,7 +125,7 @@ def hut(id, h, slot, key, title, about, high):
     r.zone("A", (-2.05, -2.05, 0), (2.05, 2.05, 2.9))
     r.windows(h, light=(.80, .90, 1.), strength=.8)
     r.built("fire", "hearth", "CoalsHut", lambda: gear.hearth(.9, .8, SPIKE, seed=3, spit=False, kind="coals"), (0, .25, 0), 0, (.95, .85, .5), use="warm")
-    r.built("bed-1", "berth", "Sling"+n, lambda: gear.slingbed(2.05, .85, who, "sack" if high else "scale", col=(.80, .74, .66) if high else (.95, .90, .84)), (1.75, .35, 0), -math.pi/2, (2.1, .9, .5))
+    r.built("bed-1", "berth", "Sling"+n, lambda: gear.slingbed(2.05, .85, who, "sack" if high else "croc", col=(.52, .44, .36) if high else (.40, .36, .37)), (1.75, .35, 0), -math.pi/2, (2.1, .9, .5))
     if high:
         r.built("bed-2", "berth", "Sling"+n, None, (-1.75, .35, 0), math.pi/2, (2.1, .9, .5))
         r.built("watch-seat", "seat", "SeatBlack", lambda: gear.seat(kind="vertebra", who=SPIKE), (-1.0, -1.1, 0), 0, (.5, .5, .44))
@@ -144,7 +144,7 @@ def hut(id, h, slot, key, title, about, high):
         r.held("sorter", "deep basket", "store", dict(fills="nook-3"), "gloves, sorted by the hand")
     else:
         r.held("box", "small chest", "container", dict(fills="nook-2"), "what the guards share", contents="stores", owner="the Hutan-Tzel")
-    r.goods("food", W("s", .10) if high else dict(on="table"), "household", ["bowl", "snail meat cooked", "claw"], "a bowl of snails and a claw with a hole in it", wide=.5)
+    r.goods("food", W("s", .10) if high else W("n", .78), "household", ["bowl", "snail meat cooked", "claw"], "a bowl of snails and a claw with a hole in it", wide=.5)
     for k in "nsew":
         r.free("hut-"+k, "zone:A", "a round wall of hide: spears and beds stand along it and nothing is pierced through it", wall=k)
     r.view("door", (.0, -1.9, 1.7), (.2, 1.4, .9), 13)

@@ -412,23 +412,23 @@ def shield(r=.36, row="scraped", face=True, seed=0, split=False, col=(.72, .52, 
 
 
 def drum(r=.27, h=.55, seed=0):
-    """A hide drum laced over a hollow stump."""
+    """A hide drum laced over a hollow stump, its bark still on and its roots spread under it."""
     m = Mesh()
     n = 48
     A = np.linspace(0, 2*math.pi, n+1)
     S = np.array([0, .10, .45, .80, 1.])
     bark = np.abs(np.sin(6.5*A+seed+.35*np.sin(3*A)))**.6          # its bark stands in ribs
-    G = np.array([[V(math.cos(a), math.sin(a), 0)*r*np.interp(q, [0, .1, .5, 1], [1.02, .95, .86, .98])*(1+.05*math.sin(5*a+seed+q)+.20*(bark[j]-.6)*(1-.45*q)+(.10*max(0, math.cos(4*a+seed)) if q == 0 else 0))+Z*h*q for j, a in enumerate(A)] for q in S])          # a stump with its bark ribs
-    v = [float(DARK.v("beam0", .05+.9*abs((k/3) % 2-1))) for k in range(n+1)]
-    m.grid(DARK.mat, G, np.stack(np.broadcast_arrays((S*h/2)[:, None], np.array(v)[None]), -1), np.array([.7, 1., 1., 1., .8])[:, None, None]*np.array([.86, .66, .50])*(.25+.75*bark)[None, :, None]*np.ones((5, n+1, 3)), True)
+    G = np.array([[V(math.cos(a), math.sin(a), 0)*r*np.interp(q, [0, .1, .5, 1], [1.30, 1.06, .90, .98])*(1+.05*math.sin(5*a+seed+q)+.20*(bark[j]-.6)*(1-.45*q)+(.10*max(0, math.cos(4*a+seed)) if q == 0 else 0))+Z*h*q for j, a in enumerate(A)] for q in S])          # a stump with its bark ribs
+    v = [float(WOOD.v("beam0", .05+.9*abs((k/3) % 2-1))) for k in range(n+1)]
+    m.grid(WOOD.mat, G, np.stack(np.broadcast_arrays((S*h/2)[:, None], np.array(v)[None]), -1), np.array([.7, 1., 1., 1., .8])[:, None, None]*np.array([.80, .58, .40])*(.25+.75*bark)[None, :, None]*np.ones((5, n+1, 3)), True)
     P = [(-.115, 1.05), (-.10, 1.085), (-.02, 1.07), (.004, 1.045), (.012, .98), (.006, .5), (.004, .0)]
     G = np.array([[V(math.cos(a)*r*q, math.sin(a)*r*q, h+z-(.012*(math.sin(12*a) > 0) if z < -.09 else 0)) for a in A] for z, q in P])
     beasts.skin(m, G, BEAST, "scraped", out=lambda p: p-V(0, 0, h-.2), tone=np.array([.45, .62, .75, .85, .95, .80, .72])[:, None, None]*np.array([1., .92, .80])*np.ones((len(P), n+1, 3)))
     for k in range(12):
         a, b = k*math.pi/6, (k+.5)*math.pi/6
-        for z0, z1, p, q in ((h-.09, .14, a, b), (.14, h-.09, b, a+math.pi/6)):
+        for z0, z1, p, q in ((h-.09, h*.56, a, b), (h*.56, h-.09, b, a+math.pi/6)):
             craft.rope(m, [V(1.09*r*math.cos(p), 1.09*r*math.sin(p), z0), V(1.0*r*math.cos((p+q)/2), 1.0*r*math.sin((p+q)/2), (z0+z1)/2), V(1.02*r*math.cos(q), 1.02*r*math.sin(q), z1)], .007, REED, sides=4, tail=False)
-    for z, q in ((h-.095, 1.085), (.13, .99)):
+    for z, q in ((h-.095, 1.085), (h*.55, 1.02)):
         craft.rope(m, [V(r*q*math.cos(a), r*q*math.sin(a), z) for a in A], .012, REED, sides=5, tail=False)
     a, b = V(-r*.72, -r*.30, h+.034), V(r*.62, r*.34, h+.036)          # its beater, left lying on it
     works.pole(m, a, b, .012, WOOD, sides=7, col=.8)

@@ -1,6 +1,7 @@
 """Ground that people and beasts have trodden to mud: footprints with their rims, ruts, puddles that lie level and shine, stones sunk in it, roots that cross it. Sheet SrMire: rows mud and wet.
 
     tile(height, x0, y0, x1, y1, trails, seed, whole)          # a piece of it in place: several with the same `whole` and seed meet without a seam
+    tufts(height, spots)                                        # low grass in clumps
     litter(height, spots, seed)                                 # what lies in it: stones, sticks, roots, leaves"""
 import math
 
@@ -9,6 +10,7 @@ import numpy as np
 import stock
 import weave
 from stock import DARK, REED, V, WOOD, Mesh, Z, chance, craft, works
+from weave import unit
 from sheets import field, soil
 from sheets.field import ease, mix
 
@@ -83,8 +85,8 @@ def _form(whole, trails, seed):
             r = np.hypot(u/.165, v/(.062+.022*np.clip(u/.16, -1, 1)))
             press = np.maximum(press, np.where(near, np.exp(-r**4), 0))
             rim = np.maximum(rim, np.where(near, np.exp(-((r-1.35)/.28)**2), 0))
-        z = z-.052*press+.016*rim*(1-press)
-        level = -.040
+        z = z-.062*press+.024*rim*(1-press)
+        level = -.030
         out = np.minimum.reduce([(x-x0), (x1-x), (y-y0), (y1-y)])+.45*pick(M, x+40, y-13, 11)
         edge = np.clip(out/.9, 0, 1)
         edge = edge*edge*(3-2*edge)
@@ -108,8 +110,8 @@ def tile(height, x0, y0, x1, y1, trails=(), seed=0, whole=None, cell=.115):
     N /= np.linalg.norm(N, axis=-1)[..., None]
     P = np.stack([G[0], G[1], base+z], -1)
     under = deep > 0
-    c = np.clip(.80+5.0*(z-.03)-.45*press, .22, 1.1)*np.where(under, 1., np.clip(1-.55*np.exp(-np.maximum(-deep, 0)/.016), .3, 1))
-    c = c[..., None]*np.array([1., .95, .88])
+    c = np.clip(1.0+5.5*(z-.03)-.55*press, .22, 1.3)*np.where(under, 1., np.clip(1-.55*np.exp(-np.maximum(-deep, 0)/.016), .3, 1))
+    c = c[..., None]*np.array([1., .95, .86])
     tall = (ROWS["mud"][1]-ROWS["mud"][0])*METRES
     fold = lambda y: 1-np.abs((y/tall) % 2-1)
     I, J = np.meshgrid(np.arange(len(X)-1), np.arange(len(Y)-1), indexing="ij")
@@ -165,4 +167,24 @@ def litter(height, x0, y0, x1, y1, seed=0, stones=46, sticks=26, roots=3):
         u, w = V(math.cos(a), math.sin(a), R.uniform(-.2, .3))*L, V(-math.sin(a), math.cos(a), R.uniform(-.3, .3))*L*.34
         v = float(REED.v("bark", R.uniform(.2, .8)))
         m.quad(REED.mat, p-u, p-w, p+u, p+w, [(.1, v), (.11, v), (.12, v), (.11, v+.002)], np.array(R.choice([(.55, .36, .18), (.42, .30, .17), (.50, .46, .22)])), [Z]*4)
+    return m
+
+
+def tufts(height, spots, seed=0, blades=26, col=(.40, .52, .22)):
+    """Low rank grass in clumps, each fanned from one foot, its blades bent over by their own weight. spots: (x, y, how high); 5 triangles a blade."""
+    m = Mesh()
+    R = chance(("tufts", seed))
+    for x, y, h in spots:
+        p = V(x, y, height(x, y)+.02)
+        for k in range(blades):
+            a, lean, L = R.uniform(0, 6.3), R.uniform(.10, .75), h*R.uniform(.55, 1.15)
+            d, s = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*R.uniform(.004, .0085)
+            o = p+d*R.uniform(0, .22*h)+s*R.uniform(-4, 4)
+            b, c, e = o+d*lean*L*.30+Z*L*.55, o+d*lean*L*.68+Z*L*.88, o+d*lean*L*1.12+Z*L*R.uniform(.80, 1.)
+            v = float(REED.v("bark", R.uniform(.2, .8)))
+            C0 = np.array(col)*R.uniform(.55, 1.15)*(np.array([1.5, 1.05, .9]) if R.random() < .14 else 1.)
+            n_ = unit(-d*.4+Z)
+            for q, w in (((o-s, o+s, b+s*.9, b-s*.9), (.35, .8)), ((b-s*.9, b+s*.9, c+s*.55, c-s*.55), (.8, 1.05))):
+                m.quad(REED.mat, *q, [(.1, v), (.11, v), (.11, v+.01), (.1, v+.01)], np.clip(C0*(w[0]+w[1])/2, 0, 1), [n_]*4)
+            m.tris(REED.mat, [c-s*.55, c+s*.55, e], [(.1, v), (.11, v), (.105, v+.01)], np.clip(C0*1.1, 0, 1), np.array([n_]*3))
     return m

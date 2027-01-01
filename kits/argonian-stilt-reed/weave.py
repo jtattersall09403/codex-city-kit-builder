@@ -233,7 +233,7 @@ def embers(m, w, d, z, seed=0, logs=0, stock=None, lit=True, at=(0., 0.)):
     from lite import hearth
     f, k = Mesh(), min(w, d)
     hearth.fire(f, (0, 0, 0), k/2/1.08, COAL, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
-    m.add(f, (*at, z), 0., (w/k, d/k, 1.))
+    m.add(f, (*at, z), 0., (w/k, d/k, 1.), tint=.34)          # its own light falls on it from a hand away: ash as pale as ash reads as snow
 
 
 def billet(m, a, b, r, seed=0, col=(1., .84, .62), stock=None):

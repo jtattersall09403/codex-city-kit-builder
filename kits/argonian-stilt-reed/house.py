@@ -216,6 +216,11 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
         bow = .03
         S = lambda s, t: V(*(a+u*L*s), z0+high*t)+o*bow*4*s*(1-s)*math.sin(math.pi*min(max(t, 0), 1))
         beasts.hide(m, S, BEAST, wall, out=o, col=wash, seed=seed, back=.62, **(dict(sewn=_sewn(m, seed), fine=2, wide=.25) if inside else {}))
+        if inside and high > 1. and L < np.hypot(*(b-a))+1 and L < 1.15:          # where it meets the piece over and under a window, the two are sewn together
+            import pelt
+            for s in (.012, .988):
+                E = np.array([S(s, t)-o*.020 for t in np.linspace(.02, .98, 9)])
+                pelt.seam(m, E-V(*u, 0)*.004, E+V(*u, 0)*.004, -o, .0060, .175, .036, np.array([.60, .50, .38]), seed+int(s*9))
     else:
         mat = FLAT[wall]
         A, B = V(*a, z0), V(*b, z0)

@@ -540,6 +540,21 @@
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
    "what": "SkullRoom: a mat by the way in 3"
+  },
+  {
+   "id": "stilt-reed/746444eee876b64b",
+   "mesh": "ARGSrdDSkullRoomMatC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.62,
+    -0.72,
+    0.0
+   ],
+   "yaw": 0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SkullRoom",
+   "what": "SkullRoom: a mat under the table and the seat 4"
   }
  ]
 }
