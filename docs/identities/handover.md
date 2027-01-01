@@ -6,11 +6,11 @@
 
 The owner asked for a full kit, for building and for furnishing and dressing, down to the loose things a player picks up, for every people of the marsh that has none. Later, others build some 250 places from them. [The brief](README.md) has his words and the whole recipe.
 
-**The kits are paused, by the owner, on 1 January 2027**: "cleanly pause all the kits work for now (wrap up all current work on it and get it pushed cleanly then stop it)." Start no kit session until the owner says so. A session that builds a place the owner has asked for may still work on the kits that place uses: it brings each of them to 95 as part of the place ([use, extend or make new](../light-kit.md#use-extend-or-make-new)).
+**The kits are paused, by the owner, on 1 January 2027**: "cleanly pause all the kits work for now (wrap up all current work on it and get it pushed cleanly then stop it)." The same day the owner let two lanes go on in Codex, whose use is counted apart: **xanmeer** (pull request 31) and **stilt-reed** (25), then `floating` (22), because a deep ruin of the old Argonians and the lake city Truowa are built next. Start no other kit session until the owner says so. A session that builds a place the owner has asked for may still work on the kits that place uses: it brings each of them to 95 as part of the place ([use, extend or make new](../light-kit.md#use-extend-or-make-new)).
 
 **How good each kit is stands in the register**: `python tools/register.py scores`, or [the table](../kits.md#how-good-each-kit-is). The tool that keeps a reading writes it there, with what is short, poorest first. Velothi stone is at the bar whole. Every other people's kit is built and furnished and can be drawn; what it lacks is the look of the scenes on that list.
 
-**To start again**, when the owner says so: one session a lane, with the order in [next-session.md](next-session.md), nearest to 95 first. Ayleid, then red clay, are built in Codex by [codex.md](codex.md). Each lane's newest state is its own hand-over on its branch.
+**To start again**, when the owner says so: one session a lane, with the order in [next-session.md](next-session.md), nearest to 95 first. Ayleid and red clay wait with the rest; either may be built in Codex by [codex.md](codex.md). Each lane's newest state is its own hand-over on its branch.
 
 ## Each kit
 
@@ -71,7 +71,7 @@ Nearest to done first, because a finished kit is worth more than several half on
 
 1. **Read before you build**, wherever cures were made after the last reading: the lane's own hand-over says so. Drawing takes minutes and it may pass a few at once.
 2. **The order is the register's**: `python tools/register.py scores`, the highest under 95 first; what the owner asks to have built goes before it.
-3. **Ayleid and red clay** are Codex's: do not start a second builder on them.
+3. **Xanmeer and stilt-reed** are Codex's now: do not start a second builder on them.
 4. **The farthest from the bar** (`lilmothiit`, `wild-deep`) lacked good surfaces or leaned on made pictures: take one room of each to its study before the rest.
 
 Three or four lanes at a time are easier to read than twelve, and twelve cost about 150 dollars an hour together.
