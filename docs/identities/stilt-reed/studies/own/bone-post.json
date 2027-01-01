@@ -1,0 +1,474 @@
+{
+ "renders": [
+  "skull.jpg",
+  "skull-yard-bone-post-1.jpg",
+  "skull-yard-bone-post-2.jpg",
+  "skull-yard-bone-post-3.jpg",
+  "skull-yard-bone-post-4.jpg"
+ ],
+ "renders_sha": [
+  "aade501578803293472068bc67a02a8c6538b9ad801b732e0af38b8f222510f9",
+  "abebe6a1a573f8018072b3d4484a8ed77941ac2e20a5aaef90ec35d62130ebb8",
+  "5d36b6ab74559f0c88af0fad5e6a3ebe816cf476bef280f52052b46bc57f91a5",
+  "643d1855d3d425e394aa0f2e46e5870ab6bdfb49f681c8b08dbe9f22a173bfa9",
+  "b49da7583c0017eb13c7d7e4c2543edc7a7dbbe3a01d38ee6f888d6be5c311be"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Deep rim relief, varied pits, laced skins and tracked, puddled ground hold up. The spine ends and tooth surfaces have less internal detail."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "Layered roofs, carved markers, landings and distinct fence types carry detail across the shore at this distance."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "Coiled feet, stair bracing, carved jaws and a working hearth fill both levels. Ground is plainer."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "The horn gate has dense lashings, varied posts and a well developed backdrop. Stake tips have simpler facets."
+  },
+  {
+   "render": 5,
+   "score": 94,
+   "says": "The fish, hide screens, hearth and charms carry the full depth of the hall. The bottles break the foreground and the dirt margins have little wear."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Bound ribs over open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Spiked backbone ending above the arches",
+   "wrong": [],
+   "small": [
+    "The cut spine end has little internal structure."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Cracked skull crown in foliage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Canopy and branches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Lamp slung on post between rib and hide",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Ropes, mask, jar and rolled socket lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Laces visible in cheek opening over pitted muzzle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Recessed nostril with thin bone bridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Split stone, bone and wet path boards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Rutted mud by skull foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Puddles and grass under teeth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Pointed teeth over pools and reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Sky and tree tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Curved spiked mast and roof ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Soft sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Tree crowns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Stair and carved marker behind stakes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Stilt homes and crossed fence",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Landing and canoe among trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Reeds and flooded trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Grassy bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Water reflections by shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Rippled water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Tree reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Layered roof edge and bound uprights",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Curved spiked mast with cord",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Roof finial against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Tree canopy above the hut",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Rope rail and underside of porch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Platform around mast and its stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Crossed stakes in front of high hut",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Carved animal head beside stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Rope footings and palisade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Fire, stools and timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Stakes planted on slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Marker base, stairs and boat ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Stair rail and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Layered roof, shutter and banded post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Bone lintel, horn and mast",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Horn and carved post head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Stair above stakes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Wrapped stilts behind carved marker",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Mast platform and winding stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Thatched slope behind stake tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Braced stakes and grass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Marker foot in soil",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Gate foot and crossed slats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Rope binding at brace and rail",
+   "wrong": [],
+   "small": [
+    "Some stake tips are very straight and evenly tapered."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Bone charms beside cracked arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Spine, arch bindings and hanging bones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Dangling teeth between arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Rope ends against scored bone",
+   "wrong": [],
+   "small": [
+    "Loose cord ends hang quite stiffly."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Two contrasting hides on cords",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Barrels, jar, table and arched entry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Drying fish beside fire spit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Hide screen and outer rack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Casks on dirt by screen",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Stump beside boards and hearth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Fish rack, stump and two corked necks in walkway",
+   "wrong": [
+    "Two corked bottles emerge through the walking boards only from the shoulders up. A round wooden edge also peeks through the side of the path. Move the support and contents clear of the boards or raise them together."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Sack beside split wood and rib foot",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The skull view shows the muzzle, sockets, spine and wet approach. The four other cameras cover the yard from the water, between the stilt houses, through the horn gate and down the rib hall to the skull, including the work areas and walkway."
+}

@@ -601,7 +601,7 @@ def harbour(s, g):
     # the haulers' gear, where it was let go
     for i, (x, y, a) in enumerate(((11.9, -14.4, 2.2), (13.3, -7.5, .9), (10.9, -2.0, 1.2))):
         s.put("Y_NetHeap", None, (x, y, g(x, y)-.03), a, f"a seine thrown down by the boats {i}")
-    s.put("Y_Sledge", harbour_.sledge, (13.6, -10.9, g(13.6, -10.9)+.02), .35, "the sledge that nets and wood are dragged up on")
+    s.put("Y_Sledge", harbour_.sledge, (13.6, -11.5, g(13.6, -11.5)), 0., "the sledge that nets and wood are dragged up on")
     s.put("Y_Sledge", None, (9.8, 1.6, g(9.8, 1.6)+.02), 2.1, "a second sledge by the first mast")
     s.put("Y_TrapsE", lambda: base.many([lambda m, k=k: m.add(water.trap(.8, .19, k+3, 0), ((0, .06, .03)[k], (0, .40, .20)[k], (0, 0, .33)[k]), .1*k) for k in range(3)]), (15.9, -11.2, g(15.9, -11.2)), .8, "eel traps in a heap")
     s.put("Y_CreelE", lambda: riverside.creel(.62, .22, 1), (12.1, -3.5, g(12.1, -3.5)), 0, "a creel by the rack")

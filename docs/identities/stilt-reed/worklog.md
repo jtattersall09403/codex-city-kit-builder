@@ -57,3 +57,4 @@ Decisions, each with its reason.
 Harbour and RoofHouse need repairs even before study comparison. The reverse views exposed a loose haul rope, mud and a quay gap, and a roof timber crossing the flue.
 Skip old Data checkout in tools/export.py push. A complete replacement needs only the parent and file identities. Verified filtered metadata fetch, deletions and hash round trip in tests/test_export.py. Keeps ancestry and take unchanged.
 Held the room comparisons. In the reverse views the sill pierces the RoseHouse hanging, cask clips HullHouse hammock, cot rail pierces SkullRoom cloak. Vault needs fixed gate ironwork, relief and lime break-up, and supported nets.
+All nine inspected. Changed the actual west quay level by 2 cm to close the open seam, graded the haul track to the skiff, tied the line from the raised stem to the upper drum wrap and laid the sledge on a cut bench beside it. Check the new yard views before accepting.

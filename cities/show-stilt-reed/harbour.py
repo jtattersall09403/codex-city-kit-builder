@@ -39,7 +39,11 @@ def _bank(x, y):
     h = np.where((h < .45) & (x > 0), h*(1-.58*k)+.10*k*np.sin(x*2.1+y*.7)*np.sin(y*2.3-x*.6), h)          # the spit shelves out a long way, and comes up in lumps
     for a, b, r in PITS:
         h = h-(h+.12)*np.exp(-((x-a)**2+(y-b)**2)/r**2*1.6)*(h > -.12)
-    return h
+    # Cut the bed down to the two runners. Leave a level hardstanding
+    # beside it where the haulers drag their sledge off the slip.
+    bed = -1.12 + (x-8.4)*2.14/8.6
+    h = np.where((x >= 9) & (x <= 17) & (np.abs(y+9) <= 1), np.minimum(h, bed-.08), h)
+    return np.where((x >= 12) & (x <= 15) & (y >= -12) & (y <= -11), .53, h)
 
 
 def ground(x, y):
@@ -96,7 +100,7 @@ def build():
     s.put("StairDown", lambda: frame.stair(QZ+4.0-RZ, .9, 1.1, ARCHON, ""), (X0+.45, .8+.9, RZ), -math.pi/2, "steps down to the roof road")
     s.put("DeckStair", lambda: frame.deck(2.4, 2.4, who=ARCHON, edges="ws", seed=8), (X0-4.6, -1.2, QZ), 0, "landing of the roof stair")
     s.put("DeckStair2", lambda: frame.deck(2.4, 4.2, who=ARCHON, edges="", seed=9), (X0-4.6, -4.4, QZ), 0, "the quay's timber end")
-    s.put("QuayEnd", lambda: handworn.rebrick(old.quay(4.8, 4.2, QZ, rings=False)), (X0-4.8+.0, 0, -.02), 0, "quay, its west end")
+    s.put("QuayEnd", lambda: handworn.rebrick(old.quay(4.8, 4.2, QZ, rings=False)), (X0-4.8, 0, 0), 0, "quay, its west end")
     s.put("LegsQuayEnd", lambda: frame.piles([(X0-5.6, -6.2), (X0-3.6, -6.2), (X0-5.6, -4.6)], -3., ARCHON, 0., top=QZ-.26, brace=False), (0, 0, 0), 0, "legs of the quay's timber end")
     # the town on the roof
     hx, hz = X0+BAYW*2.3, RZ+1.2
@@ -564,11 +568,19 @@ def east(s, g):
     s.put("MastC", lambda: ship.mast(8.5, .17, .06, None, seed=3), (14.6, -5.0, g(14.6, -5)), 1.2, "a mast, south")
     a, b, c = (V(12.9, 2.8, 8.0), V(19.6, .4, 7.4), V(15.0, -4.7, 7.0))
     s.put("NetTent", lambda: galley.slung(a, b, 1.9, .75, 4), (0, 0, 0), 0, "nets hung from the masts")
-    s.put("Slip", lambda: shore.rungs(8.6, 2.6, 1.75, 1, .58), (*turned((-3.6, 0), 0., (12.0, -9.0)), -.95), 0., "the slip of logs")
-    x, y = turned((7.4, 0), 0., (12.0, -9.0))
+    s.put("Slip", lambda: shore.rungs(8.6, 2.6, 2.14, 1, .58), (8.4, -9., -1.12), 0., "the slip of logs")
+    x, y = 19.4, -9.
     s.put("Capstan", ship.capstan, (x, y, g(x, y)), 0, "the haul-wheel")
-    s.put("HaulRope", lambda: base.many([lambda m: craft.rope(m, craft.sag(V(x-.6, y, g(x, y)+.6), V(*turned((.4, 0), 0., (12.0, -9.0)), 1.05), .25, 8), .032, REED, sides=5)]), (0, 0, 0), 0, "the hauling rope")
-    s.put("SlipBoat", lambda: water.boat(5.6, 1.7, .62, WOOD, "lapped", oars=True, seed=6), (*turned((-2.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
+    # The raised stem of works.boat, just above the joint with the gunwales.
+    bow = V(9.8+2.8+.016, y, -.02+.62*1.12+.087)
+    drum = V(x-.115, y+.54, g(x, y)+.34+6*.062)
+    def tow():
+        m = Mesh()
+        craft.bind(m, bow, V(.17, 0, 1), .054, 2, REED, .024, sides=9)
+        craft.rope(m, craft.sag(bow+V(.058, .03, 0), drum, .10, 14), .032, REED, sides=7, tail=False)
+        return m
+    s.put("HaulRope", tow, (0, 0, 0), 0, "the hauling rope")
+    s.put("SlipBoat", lambda: water.boat(5.6, 1.7, .62, WOOD, "lapped", oars=True, seed=6), (9.8, y, -.02), 0., "a boat on the slip")
     for key, make, px, py, dz, a, what in (          # the shore itself: what a haulers' beach is covered with
             ("RackEast", lambda: smoked(water.rack(3.2, 2.1, SOUL, seed=9)), 17.6, -1.6, 0, .5, "a fish rack on the shore"),
             ("RackEast", None, 14.0, -4.0, 0, 1.4, "a fish rack by the slip"),
@@ -622,8 +634,8 @@ def sledge(l=2.3, w=.95):
     for k in range(5):
         y = -w*.40+k*w*.20
         craft.member(m, V(-l*.42+.03*(k*3 % 4), y, .232), V(l*.47-.04*(k*2 % 3), y, .232), w*.185, .032, WOOD, works.BOARDS[k % 4], arris=.006, col=np.array([.70, .62, .52])*(.8+.1*(k % 3)), seed=k)
-    craft.rope(m, [V(-l*.60, -w*.42, .42), V(-l*.80, -.1, .16), V(-l*1.02, .22, .04), V(-l*1.15, -.10, .035), V(-l*1.34, .12, .04)], .020, REED, sides=5)
-    craft.rope(m, [V(-l*.60, w*.42, .42), V(-l*.78, .12, .16), V(-l*1.0, .25, .07)], .020, REED, sides=5)
+    craft.rope(m, [V(-l*.60, -w*.42, .42), V(-l*.665, -.08, .06), V(-l*.65, .07, .03), V(-l*.56, .13, .035), V(-l*.49, -.11, .04), V(-l*.55, -.21, .03)], .020, REED, sides=5)
+    craft.rope(m, [V(-l*.60, w*.42, .42), V(-l*.67, .08, .09), V(-l*.665, -.08, .06)], .020, REED, sides=5)
     m.solid((0, 0, .2), (l*.9, w, .4))
     return m
 
