@@ -204,3 +204,8 @@ def test_mud_stops_at_a_hatch_and_lies_whole_beside_it():
     from sheets import mire
     m, _ = made(cover.mire, (0, 0, 0), 2., 1.6, mire.stock('m'), .2, 3, n=18, clods=.01, clear=[(.35, -.5, 1.2, .5)]); T = tris(m); g = np.random.default_rng(1).dirichlet((1, 1, 1), 40); P = np.einsum('ij,tjk->tik', g, T).reshape(-1, 3); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
     assert not ((P[:, 0] > .36) & (P[:, 0] < 1.19) & (abs(P[:, 1]) < .49)).any() and (n[:, 2] > -1e-9).all() and ((P[:, 0] < .3) & (abs(P[:, 1]) < .4)).mean() > .3
+
+
+def test_no_tuft_of_a_pelt_is_lit_from_behind():
+    m, _ = made(D.fur, lambda x, y: np.array([x, y, .5-.9*max(0., abs(y)-.35)]), pelt.stock('p'), (1.1, 1.1), near=True); N = np.concatenate([p[3] for v in m.parts.values() for p in v]); T = tris(m); edge = np.hypot(*(T.mean(1)[:, :2].T)) > .45
+    assert (N[edge][..., 2] > 0).mean() > .97
