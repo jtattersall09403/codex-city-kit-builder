@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, All models are written and the full cost check passes. The latest geometry and costs are recorded in draft and kits/register.json. Next draw the repaired rooms and exteriors and repeat the cold checks.
+In hand, The ray at the high hut hit the flat base of the roof solid 2.10 metres above the floor while the drawn skin was at 4.19 metres. In house.py the base now sits on the wall plate. The slip and mangrove collision findings are gone and every interior walk is clean. Next finish the review draws and rebuild for final collision.
 
 ## For the lead
 
