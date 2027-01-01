@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
+All 25 study comparisons passed. Follow-up review gave the guard bedding 93 after changes. The cloth needs another draw. The 55 handover views are in review.
 
-In hand, New progress views show the whole stair clear and the workshop moulds. draft/seen.json retains the earlier findings and marks the repairs for a cold check. Next review the changed areas while the harbour, steps and lake drawings finish.
+In hand, The pool stair passed at 95 and moulds at 96. The guard headrests reached 98 but rail clipping left the bedding at 93. The corrected drape in dress.py postdates the running ceiling build. Next rebuild HutHigh with the new drape and review again.
 
 ## For the lead
 
