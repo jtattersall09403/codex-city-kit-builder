@@ -855,3 +855,9 @@ The new vault passed all fifteen individual views, then reached 95 whole and 95.
 All 183 tests passed after combining the material, hall and fern changes. A survey of all six exteriors found just the single large fern stand without stone for a distant version. The theatre reading now puts all 13 views at 95 or higher, with two still showing one feeder entering the top of a seat. Correct its point of contact before reading the theatre against the study.
 
 Two western Gemin views still showed clipping. Traced the actual triangles with rays from each camera. They belonged to the upper scales of the low bed, a root on the next bed and a broad weed card across the slot. Keep the crown intact on that shallow slope and expose the splitting on the lower side. Limit the fall of both the roots and their forks, and split the lowest moss around the slot. The two full-size previews show the shelf and fork clear. Softened the remaining zigzag in the short streamers. The 20 relevant tests passed again. Draw all affected views for the next inspection. No movement of bearing stone or collision.
+
+### 12:38 UTC · Gate, hands and broken shafts
+
+All twelve furnished spaces passed record generation. The assembly has 1,205 pieces. On the current hall pictures the passage through the guard room has a flush return, the lower rings on the fluted pier now continue round it, and the rising stair has separate lengths of stone coping, with lower cords passing beneath higher ones in the course on the wall.
+
+Aransel outside now clears 18 of 19 individual views. The last fault is in the broken shaft profiles. Bring their tops back onto the flutes. At the theatre the new root contacts pass the wedge test for all 33 tips. This last change is in preview and will follow the export in progress. Confirm the new pictures first.
