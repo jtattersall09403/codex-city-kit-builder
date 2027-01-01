@@ -34,3 +34,4 @@ Decisions, each with its reason.
 - **`place.py` builds sites and shade side by side** and asks the cost of every model before the long part: 75 seconds where it took four minutes. `round.sh` is one whole round.
 - **Read again, all seventeen**: the clay cellar is equal (96 / 96.4); then weir house 93, stilt hall 92, post house 91; the lowest are the hull house 72 and the rose house 76. Two fell only because a stricter reader saw them, four to six points.
 - **Four lanes from about 13:00 UTC** (bone, house, stone, ship), each in a worktree with its own files and branch.
+- Took over stilt-reed solo. Checking branch write access before reading the final orders.
