@@ -1572,6 +1572,19 @@
   ],
   "piece": "drying_line"
  },
+ "ARGXanDryingLine2A4D": {
+  "model": "Argonia\\Xanmeer\\ARGXanDryingLine2A4D.nif",
+  "sig": "STAT",
+  "obnd": [
+   -63,
+   -6,
+   -40,
+   63,
+   6,
+   3
+  ],
+  "piece": "drying_line"
+ },
  "ARGXanDryingLine315B": {
   "model": "Argonia\\Xanmeer\\ARGXanDryingLine315B.nif",
   "sig": "STAT",
@@ -1580,19 +1593,6 @@
    -6,
    -46,
    104,
-   6,
-   3
-  ],
-  "piece": "drying_line"
- },
- "ARGXanDryingLine4083": {
-  "model": "Argonia\\Xanmeer\\ARGXanDryingLine4083.nif",
-  "sig": "STAT",
-  "obnd": [
-   -63,
-   -6,
-   -39,
-   63,
    6,
    3
   ],
@@ -1650,19 +1650,6 @@
   ],
   "piece": "drying_line"
  },
- "ARGXanDryingLine89E5": {
-  "model": "Argonia\\Xanmeer\\ARGXanDryingLine89E5.nif",
-  "sig": "STAT",
-  "obnd": [
-   -46,
-   -6,
-   -39,
-   46,
-   6,
-   3
-  ],
-  "piece": "drying_line"
- },
  "ARGXanDryingLine9F02": {
   "model": "Argonia\\Xanmeer\\ARGXanDryingLine9F02.nif",
   "sig": "STAT",
@@ -1672,6 +1659,19 @@
    -43,
    104,
    5,
+   3
+  ],
+  "piece": "drying_line"
+ },
+ "ARGXanDryingLineDE53": {
+  "model": "Argonia\\Xanmeer\\ARGXanDryingLineDE53.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -6,
+   -39,
+   46,
+   6,
    3
   ],
   "piece": "drying_line"
@@ -3167,19 +3167,6 @@
    -4,
    645,
    258,
-   1
-  ],
-  "piece": "flags"
- },
- "ARGXanFlags3411": {
-  "model": "Argonia\\Xanmeer\\ARGXanFlags3411.nif",
-  "sig": "STAT",
-  "obnd": [
-   -3,
-   -3,
-   -4,
-   643,
-   412,
    1
   ],
   "piece": "flags"
@@ -5848,6 +5835,58 @@
    67
   ],
   "piece": "newel"
+ },
+ "ARGXanNicheArch1CF3": {
+  "model": "Argonia\\Xanmeer\\ARGXanNicheArch1CF3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -7,
+   0,
+   45,
+   4,
+   69
+  ],
+  "piece": "niche_arch"
+ },
+ "ARGXanNicheArch4988": {
+  "model": "Argonia\\Xanmeer\\ARGXanNicheArch4988.nif",
+  "sig": "STAT",
+  "obnd": [
+   -26,
+   -7,
+   0,
+   26,
+   4,
+   51
+  ],
+  "piece": "niche_arch"
+ },
+ "ARGXanNicheArch5313": {
+  "model": "Argonia\\Xanmeer\\ARGXanNicheArch5313.nif",
+  "sig": "STAT",
+  "obnd": [
+   -26,
+   -7,
+   0,
+   26,
+   4,
+   51
+  ],
+  "piece": "niche_arch"
+ },
+ "ARGXanNicheArchBFC5": {
+  "model": "Argonia\\Xanmeer\\ARGXanNicheArchBFC5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -7,
+   0,
+   46,
+   4,
+   69
+  ],
+  "piece": "niche_arch"
  },
  "ARGXanNicheGod2449": {
   "model": "Argonia\\Xanmeer\\ARGXanNicheGod2449.nif",
@@ -9671,6 +9710,19 @@
   ],
   "piece": "sledge"
  },
+ "ARGXanSplitFlags1833": {
+  "model": "Argonia\\Xanmeer\\ARGXanSplitFlags1833.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   323,
+   412,
+   1
+  ],
+  "piece": "split_flags"
+ },
  "ARGXanSplitFlags363E": {
   "model": "Argonia\\Xanmeer\\ARGXanSplitFlags363E.nif",
   "sig": "STAT",
@@ -9680,6 +9732,19 @@
    -4,
    515,
    387,
+   1
+  ],
+  "piece": "split_flags"
+ },
+ "ARGXanSplitFlags9770": {
+  "model": "Argonia\\Xanmeer\\ARGXanSplitFlags9770.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   323,
+   412,
    1
   ],
   "piece": "split_flags"

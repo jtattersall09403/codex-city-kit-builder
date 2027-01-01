@@ -115,3 +115,4 @@
 - Three readers returned 95, 94, 94. Kept the tied middle with lower mean 94.83. All flagged C1 and C2 paving and a niche. Layout had zero findings. Added the reusable placement dimensions to the stone kit.
 - Wear the edges before placing the fracture lines so the lines follow the stone. A common field moves both sides of each joint. Both halves built under 2900 triangles and the WaterHall option stays unchanged.
 - Built jointed arch stones with eased edges matching the cut openings. The close view looks into the west recess. Each outer rail has seven drying bundles. Zero furnishing faults.
+- The first close view shows the individual arch stones. There may be a gap between the sill back and the hollow. Check this before keeping the review.

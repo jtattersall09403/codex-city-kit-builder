@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave second record clean. Draw both diagonals and the bedside niche. Review all changed squares.
+**In hand** — QuarryCave second build written. Inspect the lamp sill and the ceiling rails in the close view and diagonals.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
