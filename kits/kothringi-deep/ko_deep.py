@@ -318,8 +318,8 @@ def cavern(r, h, holes=(), seed=0, wild=.9, beads=0, low=2.6, mat=ROCK, floor=RO
         reveal(m, mat, o, f, lambda s, v: f(s, v, q_.get("depth", .7)), .8, inner=.5)
         surround(m, lambda s, v, d=0.: f(s, v, -d), o, .34, .10, .16, .42, g=g)
     if mat == ROCK:
-        stick(m, region & box(0, .4, math.tau*r, V*.86), f, .42, True, shade, seed+5, ROCK, (.45, 1.5), (.08, .30))
-        stick(m, region & box(0, .3, math.tau*r, V*.55), f, .6, True, shade, seed+6, ROCK, (.18, .5), (.04, .15))
+        stick(m, region & box(0, .4, math.tau*r, V*.86), f, .42, True, shade, seed+5, ROCK, (.55, 1.7), (.05, .20))
+        stick(m, region & box(0, .3, math.tau*r, V*.55), f, .35, True, shade, seed+6, ROCK, (.30, .7), (.02, .08))
     if beads:
         K.bead_on(m, (mat,), beads, seed, (.026, .048), lambda P, N: (P[:, 2] > 1.) & (P[:, 2] < 3.7) & (wave(P, 1.5, seed+9) > .12), .2)      # in drifts, as stars lie
     for a in np.linspace(0, math.tau, 25)[:-1]:

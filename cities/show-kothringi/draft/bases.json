@@ -1155,12 +1155,12 @@
   "model": "Argonia\\Kothringi\\ARGKoMoulds.nif",
   "sig": "STAT",
   "obnd": [
-   -91,
-   -39,
-   0,
-   91,
-   107,
-   14
+   -108,
+   -48,
+   -5,
+   108,
+   48,
+   40
   ]
  },
  "ARGKoLampPost": {
@@ -1407,11 +1407,11 @@
   "model": "Argonia\\Kothringi\\ARGKoFrontLow.nif",
   "sig": "STAT",
   "obnd": [
-   -208,
+   -207,
    -90,
    -4,
    208,
-   24,
+   23,
    263
   ]
  },
@@ -1422,8 +1422,8 @@
    -201,
    -90,
    -4,
-   201,
-   24,
+   200,
+   23,
    263
   ]
  },
@@ -1707,7 +1707,7 @@
   "model": "Argonia\\Kothringi\\ARGKoGallery0.nif",
   "sig": "STAT",
   "obnd": [
-   -500,
+   -499,
    87,
    -99,
    11,
@@ -1719,12 +1719,12 @@
   "model": "Argonia\\Kothringi\\ARGKoGallery1.nif",
   "sig": "STAT",
   "obnd": [
-   -534,
-   -530,
+   -533,
+   -529,
    -239,
-   -6,
+   -7,
    148,
-   111
+   110
   ]
  },
  "ARGKoGallery2": {
@@ -1732,11 +1732,11 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -536,
+   -535,
    -338,
    466,
    -88,
-   -27
+   -28
   ]
  },
  "ARGKoGallery3": {
@@ -1746,9 +1746,9 @@
    136,
    -152,
    -444,
-   537,
+   536,
    432,
-   -128
+   -129
   ]
  },
  "ARGKoGallery4": {
@@ -1758,9 +1758,9 @@
    -422,
    139,
    -561,
-   239,
-   539,
-   -235
+   238,
+   537,
+   -236
   ]
  },
  "ARGKoShaft": {
@@ -1911,11 +1911,11 @@
   "model": "Argonia\\Kothringi\\ARGKoGalleryDress.nif",
   "sig": "STAT",
   "obnd": [
-   -489,
-   -484,
+   -498,
+   -514,
    -544,
-   470,
-   481,
+   499,
+   512,
    184
   ]
  },
@@ -1986,8 +1986,8 @@
    474,
    21,
    0,
-   675,
-   456,
+   674,
+   455,
    204
   ]
  },
@@ -2264,7 +2264,7 @@
    -2,
    240,
    258,
-   248
+   247
   ]
  },
  "ARGKoCellarDress": {
@@ -2283,11 +2283,11 @@
   "model": "Argonia\\Kothringi\\ARGKoNicheBack.nif",
   "sig": "STAT",
   "obnd": [
-   -277,
+   -276,
    -48,
    0,
+   274,
    275,
-   276,
    119
   ]
  },
@@ -2576,7 +2576,7 @@
    -4,
    217,
    217,
-   296
+   295
   ]
  },
  "ARGKoTombDress": {
@@ -2739,11 +2739,11 @@
   "model": "Argonia\\Kothringi\\ARGKoMineBeds.nif",
   "sig": "STAT",
   "obnd": [
-   -514,
+   -513,
    -1,
    -32,
    702,
-   1500,
+   1498,
    165
   ]
  },

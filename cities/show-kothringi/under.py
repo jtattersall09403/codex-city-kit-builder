@@ -75,7 +75,7 @@ def models():
     piece("ChimeDoor", lambda: T.gate(1.7, 2.55)); piece("Behind", behind)
     for i, (h, s, o) in enumerate(((3.1, "hive", False), (2.5, "cone", False), (2.7, "tower", False), (1.9, "boat", True), (1.7, "hive", True))):
         piece(f"Cairn{i}", lambda h=h, s=s, o=o, i=i: K.cairn(h, s, i, 110 if h > 2 else 60, o, .42), big=True)
-    piece("Cavern", lambda: Q.cavern(10., 8.8, [dict(a=90, w=1.7, h=2.6), dict(a=-80, w=1.7, h=2.6), dict(a=180, w=3.4, h=3.1, square=True)], 5, wild=1.0, beads=190, eye=1.8), big=True)
+    piece("Cavern", lambda: Q.cavern(10., 8.8, [dict(a=90, w=1.7, h=2.6), dict(a=-80, w=1.7, h=2.6), dict(a=180, w=3.4, h=3.1, square=True)], 5, wild=1.0, beads=0, eye=1.8), big=True)
     piece("CavernDress", caverndress, big=True)
     piece("CavernFloor", lambda: Q.cavefloor(10., 2, (-2.0, -.6, 3.3, .8), slabs=1.35), big=True)
     piece("Joint", lambda: Q.joint(4.6, 3.6, 4)[0])

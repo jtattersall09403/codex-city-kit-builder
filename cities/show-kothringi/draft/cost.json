@@ -59,7 +59,7 @@
 "radius": 99.3
 },
 "ARGKoBarracksDress": {
-"triangles": 59068,
+"triangles": 82588,
 "sheets": [
 "KoClay",
 "KoLeaf",
@@ -79,7 +79,7 @@
 "kind": "hall"
 },
 "ARGKoBehind": {
-"triangles": 8733,
+"triangles": 8731,
 "sheets": [
 "KoField",
 "KoPave",
@@ -90,7 +90,7 @@
 77.0,
 94.5
 ],
-"radius": 149.8,
+"radius": 149.7,
 "big": true
 },
 "ARGKoBell": {
@@ -460,7 +460,7 @@
 "kind": "hall"
 },
 "ARGKoCellarIn": {
-"triangles": 61855,
+"triangles": 61856,
 "sheets": [
 "KoField",
 "KoPave",
@@ -469,9 +469,9 @@
 "middle": [
 -4.2,
 8.4,
-123.1
+122.2
 ],
-"radius": 370.2,
+"radius": 369.9,
 "big": true,
 "kind": "hall"
 },
@@ -610,7 +610,7 @@
 "radius": 148.2
 },
 "ARGKoCliff": {
-"triangles": 27186,
+"triangles": 33150,
 "sheets": [
 "KoRock"
 ],
@@ -877,22 +877,24 @@
 "big": true
 },
 "ARGKoForge": {
-"triangles": 5554,
+"triangles": 6485,
 "sheets": [
 "KoClay",
+"KoEmber",
 "KoField",
 "KoMetal",
 "KoStone"
 ],
 "middle": [
-29.7,
+29.8,
 10.5,
 121.9
 ],
-"radius": 179.8
+"radius": 179.7,
+"big": true
 },
 "ARGKoFounderDress": {
-"triangles": 22450,
+"triangles": 22810,
 "sheets": [
 "KoBead",
 "KoClay",
@@ -939,11 +941,11 @@
 "KoWood"
 ],
 "middle": [
--0.2,
--33.3,
+-0.3,
+-33.6,
 129.2
 ],
-"radius": 247.0,
+"radius": 246.8,
 "big": true
 },
 "ARGKoFrontIn": {
@@ -957,7 +959,7 @@
 -17.5,
 113.6
 ],
-"radius": 241.4
+"radius": 241.3
 },
 "ARGKoFrontLow": {
 "triangles": 12944,
@@ -970,15 +972,15 @@
 "KoWood"
 ],
 "middle": [
-0.2,
--33.1,
+0.3,
+-33.6,
 129.4
 ],
-"radius": 252.8,
+"radius": 252.6,
 "big": true
 },
 "ARGKoGallery0": {
-"triangles": 36434,
+"triangles": 36433,
 "sheets": [
 "KoCarve",
 "KoField",
@@ -986,11 +988,11 @@
 "KoStone"
 ],
 "middle": [
--244.9,
+-244.5,
 288.4,
 58.4
 ],
-"radius": 360.7,
+"radius": 360.4,
 "big": true
 },
 "ARGKoGallery1": {
@@ -1002,11 +1004,11 @@
 "KoStone"
 ],
 "middle": [
--270.3,
--191.2,
--64.1
+-270.2,
+-190.6,
+-64.4
 ],
-"radius": 463.2,
+"radius": 462.0,
 "big": true,
 "kind": "hall"
 },
@@ -1019,15 +1021,15 @@
 "KoStone"
 ],
 "middle": [
-221.9,
--312.1,
--182.5
+221.6,
+-311.5,
+-182.8
 ],
-"radius": 365.4,
+"radius": 364.7,
 "big": true
 },
 "ARGKoGallery3": {
-"triangles": 39032,
+"triangles": 39029,
 "sheets": [
 "KoCarve",
 "KoField",
@@ -1035,11 +1037,11 @@
 "KoStone"
 ],
 "middle": [
-336.4,
+335.8,
 139.9,
--286.0
+-286.4
 ],
-"radius": 387.3,
+"radius": 386.8,
 "big": true
 },
 "ARGKoGallery4": {
@@ -1051,11 +1053,11 @@
 "KoStone"
 ],
 "middle": [
--91.9,
-338.8,
--397.7
+-92.2,
+338.2,
+-398.2
 ],
-"radius": 418.4,
+"radius": 417.7,
 "big": true,
 "kind": "hall"
 },
@@ -1070,11 +1072,11 @@
 "KoWood"
 ],
 "middle": [
--9.7,
--1.2,
+0.3,
+-1.3,
 -179.7
 ],
-"radius": 770.6,
+"radius": 801.7,
 "big": true
 },
 "ARGKoGate": {
@@ -1116,10 +1118,10 @@
 ],
 "middle": [
 2372.9,
-317.5,
+317.4,
 76.0
 ],
-"radius": 348.4,
+"radius": 348.5,
 "big": true
 },
 "ARGKoGateRingLow": {
@@ -1168,7 +1170,7 @@
 "kind": "hall"
 },
 "ARGKoGuestIn": {
-"triangles": 19776,
+"triangles": 19775,
 "sheets": [
 "KoBead",
 "KoClay",
@@ -1547,11 +1549,11 @@
 -67.7,
 123.0
 ],
-"radius": 233.8,
+"radius": 233.7,
 "big": true
 },
 "ARGKoKiln": {
-"triangles": 6665,
+"triangles": 6653,
 "sheets": [
 "KoClay",
 "KoEmber",
@@ -1565,11 +1567,11 @@
 2.8,
 64.7
 ],
-"radius": 189.6,
+"radius": 189.5,
 "big": true
 },
 "ARGKoKilnCold": {
-"triangles": 5546,
+"triangles": 5553,
 "sheets": [
 "KoClay",
 "KoField",
@@ -1577,10 +1579,10 @@
 ],
 "middle": [
 -2.1,
-2.0,
+1.9,
 51.8
 ],
-"radius": 150.6
+"radius": 150.7
 },
 "ARGKoKnightsEnds": {
 "triangles": 8924,
@@ -1939,11 +1941,11 @@
 "KoRock"
 ],
 "middle": [
-94.3,
-749.2,
-66.5
+94.5,
+748.3,
+66.6
 ],
-"radius": 970.1,
+"radius": 969.1,
 "big": true
 },
 "ARGKoMineDress": {
@@ -2042,16 +2044,18 @@
 "big": true
 },
 "ARGKoMoulds": {
-"triangles": 640,
+"triangles": 4716,
 "sheets": [
-"KoClay"
+"KoClay",
+"KoReed",
+"KoStone"
 ],
 "middle": [
 0.0,
-34.0,
-7.0
+0.1,
+17.3
 ],
-"radius": 116.2
+"radius": 119.3
 },
 "ARGKoMouthDress": {
 "triangles": 5288,
@@ -2073,10 +2077,10 @@
 ],
 "middle": [
 -0.9,
-113.7,
+113.2,
 59.5
 ],
-"radius": 324.8,
+"radius": 323.5,
 "big": true
 },
 "ARGKoOldWall": {
@@ -2360,11 +2364,11 @@
 "KoStone"
 ],
 "middle": [
-574.6,
-238.6,
+574.0,
+238.1,
 101.9
 ],
-"radius": 259.6,
+"radius": 259.3,
 "big": true
 },
 "ARGKoRockHeap": {
@@ -2764,7 +2768,7 @@
 "radius": 211.1
 },
 "ARGKoSmallHouse": {
-"triangles": 32458,
+"triangles": 32457,
 "sheets": [
 "KoField",
 "KoLeaf",
@@ -2853,9 +2857,10 @@
 "radius": 243.9
 },
 "ARGKoStreetDeck": {
-"triangles": 14862,
+"triangles": 24846,
 "sheets": [
 "KoClay",
+"KoFibre",
 "KoLamp",
 "KoMetal",
 "KoReed",
@@ -2863,11 +2868,11 @@
 "KoWood"
 ],
 "middle": [
-2.9,
+2.6,
 -0.0,
-30.2
+30.3
 ],
-"radius": 643.1,
+"radius": 643.5,
 "big": true
 },
 "ARGKoStrings2": {
@@ -3091,19 +3096,21 @@
 "radius": 218.6
 },
 "ARGKoTombDome": {
-"triangles": 51010,
+"triangles": 55498,
 "sheets": [
 "KoBead",
 "KoField",
+"KoMetal",
 "KoPave",
-"KoStone"
+"KoStone",
+"KoWood"
 ],
 "middle": [
 0.0,
 -2.7,
-146.0
+145.4
 ],
-"radius": 343.2,
+"radius": 343.0,
 "big": true,
 "kind": "hall"
 },
@@ -3372,7 +3379,7 @@
 "big": true
 },
 "ARGKoWeaverDress": {
-"triangles": 23210,
+"triangles": 23690,
 "sheets": [
 "KoClay",
 "KoFibre",

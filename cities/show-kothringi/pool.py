@@ -29,7 +29,7 @@ def ground(x, y):
     side = np.clip((np.abs((a-96+180) % 360-180)-88)/16, 0, 1)      # land to the north, open water to the south
     low = -1.9+.15*n
     pool = np.interp(r, [0, 10, RQ-.3], [-2.4, -2.2, -1.7])
-    z = np.where(r < RQ-.05, pool, land*(1-side)+low*side)
+    z = np.where(r < RQ+1.3, pool, land*(1-side)+low*side)
     return z
 
 

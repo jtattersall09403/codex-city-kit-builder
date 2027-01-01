@@ -466,7 +466,7 @@ def founderdress():
     DR.hang(m, DR.herbs(1.1, 5, 4, .4), (.4, 2.75, 2.45), .1)
     m.add(T.curtain(.9, .55, 6, 4, .1), (-1.9, 1.05, 2.3), 1.2)
     for i, (x, y, L0) in enumerate(((-.98, 3.40, .9), (-.90, 3.38, .62), (-1.02, 3.44, .5), (1.14, 3.40, .8), (1.06, 3.38, .55))):      # strings of beads on the props
-        T.string(m, (x, y, 2.05), (x+.02, y-.01, 2.05-L0), 0, .05, 40+i, (.011, .019), .003)
+        T.string(m, (x, y, 2.05), (x+.02, y-.01, 2.05-L0), 0, .05, 40+i, (.010, .017), .003, dull=True)
     for z, n, x0 in ((1.30, 7, -.95), (.82, 6, -.88)):       # the small work of the month, hung along the shelves' edges to sound when one goes by
         for i in range(n):
             x, zz = x0+.235*i, z-.05*(i % 2)

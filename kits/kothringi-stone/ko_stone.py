@@ -1033,7 +1033,7 @@ def kiln(r=1.25, seed=0, lit=False):
     if lit:                                                  # the fire is deep in: its bed glows through the mouth
         from lite import hearth as fires
         fires.fire(m, (0, -r*.72, .04), .27, COAL, TIMBER, seed=seed, logs=3)
-        m.quad("KoLamp", (-.62, -r*.62, .03), (.62, -r*.62, .03), (.55, -r*.5, .62), (-.55, -r*.5, .62), [(.2, .2), (.8, .2), (.8, .8), (.2, .8)], (1., .55, .25))
+        m.quad("KoLamp", (-.62, -r*.62, .03), (.62, -r*.62, .03), (.55, -r*.5, .62), (-.55, -r*.5, .62), [(.2, .2), (.8, .2), (.8, .8), (.2, .8)], (.42, .17, .06))
     P_ = m.parts[CLAY]
     m.parts[CLAY] = [(P, U, np.clip(np.asarray(C)*np.array([.74, .54, .40]), 0, 1), N) for P, U, C, N in P_]
     m.shade(lambda P, N: 1-.6*np.clip(1-np.hypot(P[:, 0], P[:, 1]+r+.25)/1., 0, 1))

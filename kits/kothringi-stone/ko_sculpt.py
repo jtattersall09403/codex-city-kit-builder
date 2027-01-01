@@ -89,8 +89,8 @@ def standing(pose, rock, seed):
         x, y, z = P.T; n = k['n']; robe = (z < 1.28) & (V._body(P, q, pose == "reader", pose == "drummer", pose == "reader", False) < .012); a = np.arctan2(x, -y)
         f = np.where(robe, .0100*np.sin(a*12+1.6*np.sin(z*4)+5*N1(P*.8))*(.45+.55*np.clip(N1(P*1.3)+.5, 0, 1))*np.clip((1.3-z)/.4, .25, 1)*np.clip(1-np.abs(n[:, 2])*1.3, 0, 1)+.0014*N2(P), 0)
         f += np.where((pose != "reader") & robe & (np.abs(z-.11) < .035), .004*(np.abs(np.hypot((a*.24) % .07-.035, z-.11)-.019) < .005), 0)+np.where(robe, .005*(np.abs(z-.86) < .018)*(pose != "reader"), 0)          # a hem of rings, a girdle
-        hair = (z > 1.60) & (y > -.075); f += np.where(hair, .0026*np.sin(np.arctan2(x, z-1.55)*46+5*np.sin(y*14)), 0)
-        pick = ~robe & (z < 1.45); f += np.where(pick, .0045*np.sin((x*.7+z)*95+4*N1(P))*(N1(P*1.9) > -.1)+.003*N2(P), 0)
+        hair = (z > 1.60) & (y > -.075) & (np.hypot(x, z-1.62) < .17) & (y < .13); f += np.where(hair, .0026*np.sin(np.arctan2(x, z-1.55)*46+5*np.sin(y*14)), 0)
+        pick = ~robe & (z < 1.45); f += np.where(pick, .0012*N2(P)+.0100*np.clip(np.abs(N1(P*1.6))*3-.35, -.35, .5)*.5, 0)
         return f+.0007*N2(P)+.0005*N3(P)
     return f, fine
 
