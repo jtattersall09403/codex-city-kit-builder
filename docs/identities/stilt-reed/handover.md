@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, The revised SaltHouse and four neighbours have clear stair geometry. All rooms and both yards pass local furnishing. Updated draft and register count 1325 models, 129 distant variants. Next export and review all six changed rooms plus the harbour from the new build.
+In hand, The export made at cfb97fd4 holds 1455 models and 117 other files. The lake pack is 25.3 MB. No layout fault remains. Next check all new pictures with fresh readers and register the passing views.
 
 ## For the lead
 
