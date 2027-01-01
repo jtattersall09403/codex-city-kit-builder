@@ -49,3 +49,4 @@ Decisions, each with its reason.
 - SwiftShader took about five minutes for the first PostHouse still. Added STILT_ANGLE for a Mesa timing comparison, with the same camera and resolution. EGL surfaceless reported llvmpipe on this machine.
 - Added wide.py --other to take reverse, upper, underwater and yard views from the existing room and scene records. Checked 18 distinct additional cameras across the nine outstanding spaces. PostHouse main still opened at 2560 by 1440.
 - The unused initial yard frame at room startup took minutes. Start small and require a full-size canvas before positioning the camera and saving any requested image. Testing on the remaining room cameras.
+- Drowned Steps hit the old 180 second startup timeout on software rendering. Allow 900 seconds for slow local scene initialization and resize. A timeout still fails the run.
