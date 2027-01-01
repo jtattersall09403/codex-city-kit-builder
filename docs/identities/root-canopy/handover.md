@@ -69,12 +69,16 @@ The order in force before the pause: the root road, the white hall, then the sce
 ## Owed by this lane besides the look
 
 - **Own pictures square by square** (`tools/ownlook.py`) has been run for no scene.
-- **The layout** was last walked at 17:20, before the root road and the white hall were built again. Then there was no fault of stairs or headroom, and two small floats: `FalTrunkMats` (0.11 m) and the peg rod in `SedgeLodgeIn` at 0.3, 2.5, 1.6 (0.10 m). CHECKS_LAYOUT
-- **The heaviest view**: CHECKS_COST
+- **The walk**, by `tools/handover.py check`, after the last build. Look at each before curing it: the check walks the collision, not the picture.
+  - RootRoad, a foot falls through the moss and sap laid on the hall's floor: `ARGRcnKnotCarpet` (273 points), `ARGRcnKnotFit` (80), `ARGRcnKnotSap` (68), `ARGRcnKnotMossPads` (33), `ARGRcnKnotBraidMoss` (20). The carpet of moss is new today and has no solid of its own. `ARGRcnDeadLoop` hangs in the way at (0.0, 36.5, -3.9).
+  - EggGallery: `ARGRcnNestFloor` (8). TrunkHouse: `ARGRcnTrunkHouseIn` hangs in the way at (2.5, 0.5, 3.2).
+  - Outdoors, solids wider than what is drawn: `ARGRcnVilHungWest`, `ARGRcnVilHungEast`, `ARGRcnEggMinderBall` and the ground beside it.
+- **The layout**: no fault of stairs or headroom. Two things float: a part of `ARGRcnFalTrunkMats` at (104.0, -206.1, 2.9), 0.11 m off, and the peg rod in `ARGRcnSedgeLodgeIn` at (0.3, 2.5, 1.6), 0.10 m off.
+- **The sitting is old**: the pictures in `cities/show-root-canopy/progress` were taken before the work of the last two days, so its `broken` lines describe earlier builds. Take a new one before curing from it.
 
 ## What others can use
 
-On main: cushion moss, bark, hewn wood, fungus flesh, earth, and CHECKS_SHARED. Ready in the kits, with rows in their `USE.md`: `cords.py` (roots as solids, braids, hair roots, moss as a skin) and `gills.py`.
+On main: cushion moss, bark, hewn wood, fungus flesh, earth, and the veined flesh of gills and fins (`root.membrane`). Ready in the kits, with rows in their `USE.md`: `cords.py` (roots as solids, braids, hair roots, moss as a skin) and `gills.py`.
 
 `kits/root-and-sap/items.json` holds the hung harvests that need models and records; `water.json` holds the rows of sap for the water lane.
 
@@ -90,4 +94,13 @@ On main: cushion moss, bark, hewn wood, fungus flesh, earth, and CHECKS_SHARED. 
 
 ## The checks, as last run
 
-CHECKS_ALL
+After the last build, at commit eac5f738:
+
+- `build.py`, strict: 267 models written, none over its limit. The heaviest view outdoors costs 395,275 triangles of 404,000.
+- `tools/export.py push`: 355 models and 64 other files, 267 MB, on `export/show-root-canopy`, made at eac5f738.
+- `tools/loose.py check` and `tools/furnished.py check`: nothing found. The build itself still prints small notes outdoors: the log nobody can sit on at the root road, a counter, jar and jug in the village, two things at the egg bank standing 0.1 to 0.3 m into what is built.
+- `tools/register.py check`: nothing about these three kits. Their score in the register is 83.9, the mean of the lower figure of fifteen scenes and rooms; the Wardens' camp is part of the egg bank's scene and is not counted there.
+- `tools/solved.py check`: nothing about these three kits.
+- `tools/handover.py check` and `tools/studied.py check`: do not pass, for the studies, the walk, the floats and the old sitting above.
+- `tests/`: the whole suite was not run.
+- Spent: 224.49 dollars.
