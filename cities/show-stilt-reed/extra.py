@@ -77,6 +77,28 @@ def spike(s, g):
     for i, y in enumerate((-5.6, -.4, 4.4)):
         s.put(f"Y_Swag{i}", lambda i=i: hang.line(6.2, ["teeth", "joint", "teeth", "skull"], 26, i, False, .7, None, 1.8), (RIBS, y, z0+4.9), 0, f"teeth strung from rib to rib {i}")
 
+    def sling():          # a line made fast from rib to rib over the street, and what they took hung along it
+        m = Mesh()
+        p, q = V(-3.28, -1.38, 0), V(3.78, 1.38, .25)
+        for k, drop in enumerate((.62, .95)):
+            L = craft.sag(p-Z*.12*k, q-Z*.10*k, drop, 15)
+            craft.rope(m, L, .020, REED, sides=5, tail=False, col=np.array([.62, .52, .42]))
+            for t, h, what in ((3, .55, "skull"), (6, .40, "shield"), (10, .5, "bag")) if k == 0 else ((4, .35, "jaw"), (8, .6, "pot"), (12, .4, "skull")):
+                o = np.asarray(L[t], float)
+                craft.rope(m, [o+Z*.02, o-Z*h*.5+V(.01, .01, 0), o-Z*h], .011, REED, sides=4, tail=False, col=.55)
+                at = o-Z*h
+                if what == "shield":
+                    m.add(hang.shield(.33, "scraped", True, 5, col=(.8, .45, .34)), at-Z*.33)
+                elif what == "bag":
+                    m.add(hang.netbag(.17, .45, .02, 5), at)
+                elif what == "jaw":
+                    bone.jawhung(m, at, .34, 3)
+                elif what == "pot":
+                    craft.turned(m, at-Z*.30, Z, [(0, .05), (.03, .13), (.10, .17), (.19, .15), (.25, .09), (.30, .10)], DARK, "beam0", sides=12, col=.45)
+                else:
+                    bone.beastskull(m, at-Z*.10, V(-.5, -.8, -.3), L=.30, seed=t)
+        return m
+    s.put("Y_RibSling", sling, (RIBS, -5.82, z0+3.0), 0, "a line from rib to rib with what they took hung on it")
     for i, (x, y) in enumerate(((19.4, -9.6), (20.0, 3.8), (28.9, -9.4), (-24.6, -2.2))):
         s.put("Y_Bones", bone.bonepile, (x, y, g(x, y)), i*1.4, f"bones thrown out {i}")
     s.put("Y_RackN", lambda: water.rack(2.6, 2.1, NAGA, seed=9), (18.9, 1.2, .45), 1.3, "meat in the smoke")
@@ -91,21 +113,26 @@ def spike(s, g):
         for j in range(4):
             q = (9.6+4.2*i, -23.4+4.5*j, 13.8+4.2*i, -18.9+4.5*j)
             s.put(f"Y_Mire{i}{j}", lambda q=q: mire.tile(low, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden between the jaw and the skull {i} {j}")
+    camp = (11.2, -6.9, 20.0, 2.9)          # and on past the planks to the ribs
+    for i in range(2):
+        for j in range(2):
+            q = (11.2+4.4*i, -6.9+4.9*j, 15.6+4.4*i, -2.0+4.9*j)
+            s.put(f"Y_MireN{i}{j}", lambda q=q: mire.tile(g, *q, [[(12.6, -5.6), (16.0, -4.4), (19.4, -4.6)], [(13.0, 1.4), (15.6, -1.2), (18.9, -3.6)]], 5, camp, .12), (0, 0, 0), 0, f"mud trodden between the planks and the ribs {i} {j}")
     q = chance("tufts")
     spots = []
     while len(spots) < 390:          # it keeps to where nobody walks
         x, y = q.uniform(12.5, 21.8), q.uniform(-20.6, -9.5)
         if min(math.hypot(x-(a[0]+(b[0]-a[0])*t), y-(a[1]+(b[1]-a[1])*t)) for w in ways for a, b in zip(w, w[1:]) for t in np.linspace(0, 1, 9)) > .42:
-            spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.13, .24)*(1.7 if x > 19.6 else 1.)) for _ in range(q.choice((1, 2, 3)))]
+            spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.10, .19)*(1.35 if x > 20.6 else 1.)) for _ in range(q.choice((1, 2, 3)))]
     for i in range(14):
-        s.put(f"Y_MireGrass{i}", lambda i=i: mire.tufts(g, spots[i::14], i, 38, (.15, .30, .11)), (0, 0, 0), 0, f"grass in the mud {i}")
+        s.put(f"Y_MireGrass{i}", lambda i=i: mire.tufts(g, spots[i::14], i, 38, (.20, .38, .14)), (0, 0, 0), 0, f"grass in the mud {i}")
     def boulder():
         m = Mesh()
         with weave.seen(True):
-            weave.rock(m, (0, 0, .10), (.43, .34, .27), mire.FIELD, "all", np.array([.42, .44, .37]), 7, cut=2, n=12, rough=.06)
+            mire.boulder(m, (0, 0, .10), (.50, .40, .33), 7, col=(.62, .62, .56), moss=.08)
         m.hull([V(x, y, z) for x in (-.4, .4) for y in (-.3, .3) for z in (-.2, .4)])
         return m
-    s.put("Y_Boulder", boulder, (16.5, -12.25, g(16.5, -12.25)+.06), .4, "a stone with moss on it, by the way from the jaw")
+    s.put("Y_Boulder", boulder, (16.15, -13.35, g(16.15, -13.35)+.05), .4, "a stone with moss on it, by the way from the jaw")
     s.put("Y_MireLitter", lambda: mire.litter(g, 11., -18., 20.6, -6.5, 4), (0, 0, 0), 0, "stones, sticks and roots in the mud")
     for i, (x, y, k, h) in enumerate(((12.9, -15.4, "fern", .9), (13.5, -14.9, "fern", .7), (12.3, -14.5, "fern", .8), (17.9, -19.3, "fern", .8), (22.4, -19.4, "leafy", .8))):
         s.plant(k, (x, y, g(x, y)-.03), h, "it grows where nobody treads", i*1.7)

@@ -7,13 +7,13 @@
   "SkullRoom-right.jpg"
  ],
  "renders_sha": [
-  "dbf3bd9b6fba635864587644e9c00e93a6f486de14443af8a6514244ea472b20",
-  "4c6ef1f94af185be1938a568dd15cfade4abb86fe07c4b7a7043d9deed357082",
-  "4fb6c8a27b0e0aa3e252f0e51d642ee7a31632ea1906648913dee5e1a968bca9"
+  "512097ce559c9c8aa5a3d7da228a833f09cf2984ac4b4b97b52925ff6b8b3398",
+  "06c4867b45f07b6759c0e8376173d9e9381a7ff42e4a34e4987e26a424d74644",
+  "d0fdb1b4b09ff24cf9cfd3336637924b8370258b1df6786cc6a234bd71308fba"
  ],
  "whole": {
-  "says": "Nearly as full a room. The study is richer in bone relief, hide folds and seams, and in the trophies and stool; ours has repeated hide and log surfaces and some smooth, soft forms. Blood and heaped armour left out on purpose.",
-  "score": 75
+  "says": "Study richer in hide tension and gathers, bone surface, woven mats and wear. Ours holds layout and furnishing well but hides, stitches and bone read smoother and more repetitive",
+  "score": 76
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Hide patches with twisted-cord stitched seams",
-   "says": "Study richer: hide gathers into folds at a tied point and seams pull it; ours is flatter with evenly repeated stitches and mottled texture.",
-   "score": 70
+   "there": "Hide patches with rope stitches, soft mottled relief and a lit laced slit",
+   "says": "Study richer: hide gathered and creased under tension, thongs pierce it. Ours is flat, stitches sit on the surface, slit edges are hard",
+   "score": 65
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.5
    ],
    "render": 1,
-   "there": "Stitched hide edge beside cracked bone ceiling",
-   "says": "Study somewhat richer: deeper bone hollows, knobs and wear; ours relief is softer and its cracks read as drawn lines.",
-   "score": 75
+   "there": "Stitched hide edge meeting bone ceiling with cracks and hollows",
+   "says": "Study richer in bone and clay form, peg and pegged corner. Ours bone has streaked, wood-like grain",
+   "score": 72
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Vertebral spine with rope bands and rib ridges",
-   "says": "Study richer in thick multiple rope windings and pitted bone; ours is well formed but smoother, with streaky grain and fewer turns.",
-   "score": 75
+   "there": "Vertebrae with rope windings, ribs into the ceiling, trophy bar",
+   "says": "Form is close. Study rope is heavier with more turns; ours bone texture is streaked and stretched",
+   "score": 76
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.5
    ],
    "render": 1,
-   "there": "Stitched hide panels with a slit of lacing",
-   "says": "Study richer: overlapped seams, crossed stitches and grain; ours seams lie flat and regular, and the flat wedge peg reads as a card.",
-   "score": 70
+   "there": "Hide patches, rope stitches, laced slit",
+   "says": "Study richer: seams pull and pucker the hide. Ours has painted squiggle veins, little fold depth, detached-looking stitches",
+   "score": 68
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "Laced hide edge over bark log, red blanket",
-   "says": "Study a little richer in the log's form and wear; ours log is a plain cylinder with stretched bark. Blood not counted.",
-   "score": 78
+   "there": "Laced hide edge over a barked log, blanket",
+   "says": "Log and lacing are good. Study hide has more creasing and the wall more wear",
+   "score": 80
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     9.5
    ],
    "render": 2,
-   "there": "Bed head with bolster, post, fire basin with stones, hung trophies",
-   "says": "Study richer: knobbed bone-like posts, slatted bed, pitted wall, glowing embers; ours wall backing is smooth and blurred, embers flat, helm small and plain.",
-   "score": 68
+   "there": "Bed head with bolster, lashed posts, log and bone wall, fire basin, trophies",
+   "says": "Near in furniture and trophies. Study wall is rougher with more stains and the embers richer; ours logs and hide are tidier",
+   "score": 82
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8.8
    ],
    "render": 3,
-   "there": "Hung shield, helms, mask, bone strings; chest and table of plain stand-ins",
-   "says": "Study richer: helms, mask and cords are finely detailed; ours mask is faceted and flat, helms simple caps, niche wall a blurred dark surface. Stand-ins and armour heap not counted.",
-   "score": 62
+   "there": "Trophy frame with shield and mask, candle, table, chest, stand-in vessels",
+   "says": "Study denser: more hung pieces, richer chest and wall. Ours trophies are sparser and thin (stand-in wares and armour heap not counted)",
+   "score": 76
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     8.2
    ],
    "render": 3,
-   "there": "Hide wall with laced slit, seam and log below",
-   "says": "Study richer: ragged hide edge, open lacing and crossed seam; ours seam is thin and faint, hide smeared, peg a flat card. Handprint not counted.",
+   "there": "Hide with a small stitched seam over logs, laced slit",
+   "says": "Study richer: drawn lacing, patch edges, worn log. Ours seam stitches are tiny and the hide surface smeared",
    "score": 68
   },
   {
@@ -138,9 +138,9 @@
     10
    ],
    "render": 2,
-   "there": "Lashed bed posts, laced hide, torn red blanket, log",
-   "says": "Near equal: ours has rope lashing and lacing; posts are plainer faceted dark pegs against the study's knobbed, weathered ones.",
-   "score": 78
+   "there": "Bed foot with lashed posts, laced hide, red blanket, log",
+   "says": "Lacing and blanket are as rich. Post knobs are faceted with clean new wood; study wood and hide are worn and torn",
+   "score": 80
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "Two woven rush mats on planks, blanket edge",
-   "says": "Study slightly richer: irregular frayed ends and finer weave; ours fringes are blocky repeated tabs.",
-   "score": 78
+   "there": "Fringed mats on planks, blanket edge",
+   "says": "Study mats are woven reeds with relief and uneven edge; ours read as a flat printed grid",
+   "score": 68
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     8.8
    ],
    "render": 1,
-   "there": "Bone stool on mat, trestle table legs",
-   "says": "Study clearly richer: a vertebra with processes, through-hole and pitting; ours stool is a soft smooth hourglass with smeared texture.",
-   "score": 60
+   "there": "Vertebra stool on a mat, trestle table",
+   "says": "Stool is lumpy with drawn-on cracks and no real openings; mat flat. Table and lashing are good",
+   "score": 72
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "Trestle table end with rope lashing, two logs, basket",
-   "says": "Near equal: lashing and planks are well made; logs are repetitive and table timber a little plain.",
-   "score": 83
+   "there": "Trestle end with roped legs, log sill, basket",
+   "says": "Comparable. Study sill has more wear",
+   "score": 90
   }
  ],
- "whole_sha": "56831b15b8b45ba0841c3868c15e1aed6e7ba5b2b294512d0d1a15a0f5006211"
+ "whole_sha": "8cae88bfc0df3a483355603f8443901cc478b42a6d91eed5bfd79903733f3d9e"
 }

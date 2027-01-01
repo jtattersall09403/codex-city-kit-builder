@@ -377,10 +377,12 @@ def ClayCellar(r):
 def SkullRoom(r):
     d = D(r)
     d.lay("taken", (.66, -.52, 0), -1.5, .7, .5, "stores", ["chitin plate", "Skyrim.esm:0135B8", "Skyrim.esm:013982", "Skyrim.esm:01397E"], "what the beaten carried, in a heap, waiting to be shared out")
+    d.lay("supper-back", (-.62, -1.60, .748), math.pi, 1.06, .39, "household", ["wedl cyrodilic brandy", "Skyrim.esm:098620", "Skyrim.esm:03199A", "bread", "beaker"], "her drink and what she eats from, pushed back against the wall", amount="some")
+    d.lay("supper", (-.64, -1.25, .748), math.pi, 1.20, .31, "household", ["crocodile meat cooked", "beaker", "iron dagger", "bread", "beaker#4", "coin", "trogfish meat cooked", "oyster meat", "coin"], "her supper, among coins and a dagger with another man's mark", amount="some")
     d("Blanket", lambda: bone.cloak(1.05, .90, .30, seed=3, sag=.055), (-.86, 1.62, .485), 0, "a Legion cloak for a blanket")
     d("MatA", lambda: bone.rushmat(1.6, .85, 7), (-.95, .72, 0), .05, "a mat by the bed")
     d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")
-    d("TrophyMask", lambda: base.many([lambda m: [m.add(hang.mask(.20, .29, "plain", "black", 5), tint=np.array([.26, .58, .36])), m.add(hang.cords(.26, 0), (0, -.02, .14))]]), (.90, -.50, 1.14), E, "a face of green stone, taken from somebody's wall")
+    d("TrophyMask", lambda: base.many([lambda m: [m.add(hang.mask(.20, .29, "stone", "black", 5), tint=np.array([.26, .58, .36])), m.add(hang.cords(.26, 0), (0, -.02, .14))]]), (.90, -.50, 1.14), E, "a face of green stone, taken from somebody's wall")
     for y, z in ((.61, 1.63), (-.70, 1.67)):
         d("TrophyHelm", lambda: base.many([lambda m: hang.helmet(m, (0, 0, 0), .098, .55)]), (.915, y, z), E, "a beaten soldier's helmet, riveted to its cord")
     d("MatC", lambda: bone.rushmat(1.35, .84, 10), (-.62, -.72, 0), .10, "a mat under the table and the seat")

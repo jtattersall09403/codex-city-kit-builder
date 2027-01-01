@@ -57,7 +57,7 @@ def forms(s, u):
     d -= .07*bell(u-.52, .10)*bell(s-.115, .035)
     d -= .075*bell(u-.17, .055)*np.interp(s, [.10, .20, .38, .46], [0, 1, 1, 0])
     jaw = np.interp(u, [.80, .93, 1.02, WRAP], [0, 1., 1.1, .7])
-    d += jaw*np.interp(s, [.38, .50, .97, .99], [0, 1, 1, 0])*(.075*roots(s)-.020)
+    d += jaw*np.interp(s, [.38, .50, .97, .99], [0, 1, 1, 0])*(.105*roots(s)-.030)
     d += (.085*bell(u-.965, .045)-.06*bell(u-.875, .035))*np.interp(s, [.05, .14, .38, .50], [0, 1, 1, 0])          # the cheek bone's rolled edge, the groove over it
     d += (.020*np.sin(61*s+4*np.sin(9*u))*np.sin(23*u+9*s)+.016*np.sin(97*s-5*u)*np.sin(41*u))*np.interp(u, [.55, .75, 1.0, 1.1], [0, 1, 1, .3])*np.interp(s, [.45, .6, .97], [0, 1, 1])          # knuckled over the roots
     d += .030*np.sin(9*s+5*u)*np.sin(7*u-4*s)+.012*np.sin(37*s+3*u)*np.sin(19*u+6*s)
@@ -110,7 +110,7 @@ def whole(h=2048):
     dark = .85*fc+.60*fs+.22*(l1+l2)
     # foramina: a row over the roots, more about the nose, a few by the eye
     pits = [(q+g.normal(0, .010), g.normal(.845, .028), g.uniform(.009, .026)) for q in np.linspace(.46, .97, 34)]+[(g.uniform(.76, .97), g.uniform(.30, .92), g.uniform(.007, .019)) for _ in range(60)]+[(g.uniform(.40, .62), g.uniform(.84, .97), g.uniform(.006, .015)) for _ in range(26)]+[(g.uniform(.03, .45), g.uniform(.08, .95), g.uniform(.006, .015)) for _ in range(40)]
-    pits += [(g.normal(.775, .030), g.normal(.70, .060), g.uniform(.006, .015)) for _ in range(150)]          # the bone before the nostril is all holes, as coral is
+    pits += [(g.normal(.775, .034), g.normal(.70, .070), .005+.030*g.random()**3) for _ in range(70)]          # the bone before the nostril is all holes, as coral is
     pits += [(q+g.normal(0, .007), g.uniform(.86, 1.0), g.uniform(.012, .034)) for q, _ in TEETH for _ in range(4)]          # and eaten out over each root
     pits += [(g.uniform(.02, .985), g.uniform(.03, 1.10), g.uniform(.0035, .0085)) for _ in range(330)]+[(g.normal(q, .022), g.normal(r, .03), g.uniform(.005, .014)) for q, r in ((.42, .90), (.60, .80), (.74, .72), (.93, .60), (.95, .85), (.30, .80), (.14, .50), (.66, .92), (.82, .88)) for _ in range(16)]          # and it is worm-eaten all over, here and there in crowds
     for q, r, a in pits:
@@ -178,13 +178,34 @@ def half(front):
     return pick(c), pick(z), pick(s)
 
 
+def calm_bone(shape, px, seed=3, base=(176, 158, 124)):
+    """Great bone seen as a surface and not as a grain: close and smooth, blotched brown where it was wet, bleached where it was rubbed, eaten into clusters of pits, split by a few long cracks.
+    It looks the same whichever way it is laid, so it may be drawn a little either way. (colour, height, shine)"""
+    h, w = shape
+    k, s = w/px, seed*173
+    N = lambda i, lo, hi, b=1.: field.noise(s+i, lo*k, hi*k, b, shape=(w, w))[:h]
+    broad, mid, fine, dust = N(1, .5, 4, 1.2), N(2, 3, 26, 1.1), N(3, 25, 220, .8), N(4, 180, 500, .3)
+    g = np.random.default_rng(s)
+    crack, lip = beast.fissures(shape, [(g.uniform(0, w), g.uniform(0, h), g.uniform(0, 6.3), g.uniform(.15, .7)*px, g.uniform(.0015, .0042)*px+.5) for _ in range(30)], s+9, True, px)
+    eaten = ease(N(5, 1.2, 9, 1.1), .35, 1.3)          # where it is pitted, and nowhere else
+    pit = ease(N(6, 26, 90, .3), 1.05, 2.0)*eaten
+    pore = ease(N(7, 90, 260, .2), 1.3, 2.2)*(.25+.75*eaten)
+    z = .006*broad+.0032*mid+.0007*fine-.007*pit-.0025*pore-.010*crack+.0016*lip
+    b = (np.array(base, 'f4')/255)**2.2
+    c = b*(1+.13*broad+.13*mid+.07*fine+.05*dust)[..., None]
+    c = mix(c, b*np.array([.50, .37, .24], 'f4'), .72*ease(-broad*.9-mid*.7+.35*fine, .25, 2.0))
+    c = mix(c, b*np.array([1.30, 1.32, 1.34], 'f4'), .5*ease(mid+.5*broad+.3*fine, .7, 2.2))
+    c = c*(1-.78*crack-.66*pit-.42*pore-.14*lip)[..., None]
+    return c, z, .17+.16*ease(mid-.4*fine, 0, 1.8)
+
+
 def paint(n=2048):
     C, H, S = np.zeros((n, n, 3), 'f4'), np.zeros((n, n), 'f4'), np.zeros((n, n), 'f4')
     cut = {k: (round(a*n), round(b*n)) for k, (a, b) in ROWS.items()}
     i, j = cut["wide"]
-    C[i:j], H[i:j], S[i:j] = beast.old_bone((j-i, n), n/4., seed=15, cracks=34)
+    C[i:j], H[i:j], S[i:j] = calm_bone((j-i, n), n/4.)
     i, j = cut["old"]
-    C[i:j], H[i:j], S[i:j] = beast.old_bone((j-i, n), n/4., seed=9, cracks=30)
+    C[i:j], H[i:j], S[i:j] = beast.old_bone((j-i, n), n/4., seed=9, cracks=30, grain=.35)
     i, j = cut["raw"]
     C[i:j], H[i:j], S[i:j] = beast.rawhide((j-i, n), n/4., seed=6)
     H = np.nan_to_num(H)
@@ -201,7 +222,7 @@ stock.SIZE["SrSkull"] = 2048
 stock.LOOKS["SrSkull"] = dict(gloss=40, spec=.35, solid="wood")
 stock.mesh.TILE["SrSkull"] = 4.
 #   `old` cut lower for thinner pieces, so that the picture keeps its size round them
-OLD = craft.Stock("SrSkull", {**ROWS, "third": (.562, .662), "fifth": (.667, .727), "tenth": (.732, .762)}, 4., "bone")
+OLD = craft.Stock("SrSkull", {**ROWS, "smooth": (.012, .252), "third": (.562, .662), "fifth": (.667, .727), "tenth": (.732, .762)}, 4., "bone")
 
 
 def sheet(s, u, front):

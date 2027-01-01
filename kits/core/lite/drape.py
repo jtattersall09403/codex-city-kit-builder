@@ -8,6 +8,10 @@
     drape.curtain(m, a, b, 1.9, S, col=BLUE)                             # on rings or a rod, in folds that open downward
     drape.over(m, a, b, .8, S, col=DYE)                                  # thrown over a rail, a line, a bench's back: two uneven sides
     drape.hide(m, face, S_BEAST, 'scraped')                              # a skin with its neck and legs, its edge curling, over any face
+    drape.fur(m, drape.lying(top, yaw, .95), F, size=(1.1, 1.2))         # a long-haired pelt (sheets/pelt.py) thrown over a bed; drape.lying is the face of any bed or bench
+    drape.throw(m, drape.lying(top, yaw, .9), S, (1.2, 1.3), col=DYE, turn=.6)     # a cloth cast over a bed or a bench, askew, a corner hanging
+    drape.fur(m, drape.resting(drape.lying(top, yaw, .9), cushions), F)  # laid on what is really there: a Mesh of cushions, sacks, a heap
+    drape.seam(m, line, out, FIBRE)                                      # two skins sewn edge to edge: a puckered lip and a stitch over it every finger
     drape.cushion(m, at, .5, .38, .16, S)
 
 Cloth in kit after kit was a slab: one thickness, a ruled edge, no fold. Cloth falls. Its folds start where it is held and open as they go down, it gathers at a tie, sinks where weight lay,
@@ -87,10 +91,10 @@ def laid(m, at, yaw, S, long=.74, r=.20, col=1., tie=None, seed=0, under=None, r
     g = np.random.default_rng([abs(int(seed)), 59]); A = np.linspace(0, TAU, n+1)-math.pi/2; ca, sa = np.cos(A), np.sin(A); p0 = g.uniform(0, TAU); X = [-.50, -.475, -.40, -.24, -.04, .15, .28, .36, .405, .45, .50]; Q = [.05, .55, .93, 1.05, 1.06, .98, .74, .40, .20, .34, .44]; F = [0, .2, .3, .2, .15, .3, .8, 1.2, .9, 1.3, 1.6]; P = []
     for x, q, f in zip(X, Q, F):
         ear = .24*np.abs(ca)**6*np.exp(-((x+.47)/.05)**2); R = r*(1+_ring(A, g, 5, .22*f, p0))*(1+.03*g.standard_normal()); wide = max(q, .92 if x < -.46 else 0); y, z = ca*R*(wide*1.16+ear), sa*R*q*.84; z = np.maximum(z, -.56*r*q-.01)+.56*r*(1 if q > .5 else .9 if x > 0 else .8); P.append(np.stack([np.full(n+1, x*long)+.02*np.sin(3*A+p0)*(f > .5), y, z], -1))
-    P = np.array(P); P[:, -1] = P[:, 0]; P[..., 1] += .05*long*np.sin(P[..., 0]/long*3+p0); c, s = math.cos(yaw), math.sin(yaw); W = P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])+np.asarray(at, float)
+    P = np.array(P); P[-1, :, 0] += long*(.022*np.sin(4*A+p0)+.014*np.sin(7*A+2*p0)); P[-1, :, 1:] *= (1+.16*np.sin(5*A+p0))[:, None]; P[:, -1] = P[:, 0]; P[..., 1] += .05*long*np.sin(P[..., 0]/long*3+p0); c, s = math.cos(yaw), math.sin(yaw); W = P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])+np.asarray(at, float)
     if under is not None: low = np.array([[under(*p[:2]) for p in q] for q in W]); W[..., 2] = np.maximum(W[..., 2], low+.004)
     sh = np.clip(.52+1.25*(P[..., 2]/(1.5*r)), .45, 1.04); sh[-3:] = np.maximum(sh[-3:], .9); _lay(m, W, S, row, col, None, wrap=True, shade=sh, deep=.9)
-    for i, o in ((0, -1), (-1, 1)): q = W[i]; mid = q.mean(0)-np.array([c, s, 0])*o*(.05 if o > 0 else 0)*long; e = [q[:-1], q[1:]]; t = np.array([[a, b, mid] for a, b in zip(*e)]); t = t if np.cross(t[0, 1]-t[0, 0], t[0, 2]-t[0, 0]) @ np.array([c, s, 0])*o > 0 else t[:, ::-1]; m.tris(S.mat, t, np.broadcast_to(np.array([[.3, float(S.v(row, .4))], [.31, float(S.v(row, .4))], [.305, float(S.v(row, .42))]]), (len(t), 3, 2)), (.55 if o < 0 else .3)*_rgb(col))
+    for i, o in ((0, -1), (-1, 1)): q = W[i]; mid = q.mean(0)-np.array([c, s, 0])*o*(.11 if o > 0 else 0)*long; e = [q[:-1], q[1:]]; t = np.array([[a, b, mid] for a, b in zip(*e)]); t = t if np.cross(t[0, 1]-t[0, 0], t[0, 2]-t[0, 0]) @ np.array([c, s, 0])*o > 0 else t[:, ::-1]; m.tris(S.mat, t, np.broadcast_to(np.array([[.3, float(S.v(row, .4))], [.31, float(S.v(row, .4))], [.305, float(S.v(row, .42))]]), (len(t), 3, 2)), .55*_rgb(col) if o < 0 else np.where((np.abs(t-mid) < 1e-9).all(-1)[..., None], .12, .72)*_rgb(col))      # the mouth is dark only in its depth
     if tie is not None: craft.bind(m, W[8].mean(0), np.array([c, s, 0]), .21*r, 3, tie, .008, 7)
 
 
@@ -101,11 +105,14 @@ def stack(m, at, yaw, S, rows=3, wide=3, col=1., tie=None, seed=0, r=.20, long=.
         for j in range(wide-i): x, y = g.normal(0, .03), (j-(wide-i-1)/2)*2.12*r+g.normal(0, .012); laid(m, at+[c*x-s*y, s*x+c*y, i*1.20*r], yaw+g.normal(0, .07)+(math.pi if g.random() < .4 else 0), S, long*g.uniform(.94, 1.05), r*g.uniform(.95, 1.05), _rgb(col)*g.uniform(.84, 1.08), tie, seed*31+i*7+j)
 
 
-def cushion(m, at, w, d, h, S, yaw=0., col=1., seed=0, row='linen', dent=.3, n=10):
-    """A pillow or a cushion: full in its middle, thin along its seams, its corners pulled into points, creased where a head lay. 400 triangles."""
-    g = np.random.default_rng([abs(int(seed)), 67]); u = np.linspace(-1, 1, n+1); X, Y = np.meshgrid(u, u); pull = 1-.10*(1-np.abs(X)**2)*np.abs(Y)**3; pu2 = 1-.10*(1-np.abs(Y)**2)*np.abs(X)**3; body = (np.clip(1-np.abs(X)**2.6, 0, 1)*np.clip(1-np.abs(Y)**2.6, 0, 1))**.5; a = g.uniform(0, TAU); cr = .09*np.sin(5*np.arctan2(Y, X)+a)*np.clip(np.hypot(X, Y)-.35, 0, 1)*body; x, y = X*w/2*pu2, Y*d/2*pull; c, s = math.cos(yaw), math.sin(yaw)
-    for sg in (1, -1): z = h*(.42+sg*body*(.58 if sg > 0 else .40)+(cr-dent*np.exp(-((X-.15)**2+(Y)**2)/.22)*.5 if sg > 0 else 0)+(.05*np.sin(X*3+a)*np.cos(Y*2.2) if sg > 0 else 0)); P = np.stack([x*c-y*s, x*s+y*c, z], -1)+np.asarray(at, float); _lay(m, P, S, row, col, (0, 0, sg), shade=(.60+.45*body if sg > 0 else .35+0*body), deep=.8)
-    e = np.array([[q*w/2*(1-.10*(1-q*q)*0), -d/2*(1-.10*(1-q*q))] for q in u]); return float(at[2]+h)
+def cushion(m, at, w, d, h, S, yaw=0., col=1., seed=0, row='linen', dent=.3, n=10, hem=False, slump=0.):
+    """A pillow or a cushion: full in its middle, thin along its seams, its corners pulled into points, creased where a head lay. hem: its seam sewn with a turned edge, its corners round.
+    slump: 1 for a sack of chaff that has been slept on for a year, with wrinkles and hollows. 400 triangles, 800 at n=14."""
+    g = np.random.default_rng([abs(int(seed)), 67]); u = np.linspace(-1, 1, n+1); u = u if not hem else np.sign(u)*(1-(1-np.abs(u))**1.35); X, Y = np.meshgrid(u, u); pull = 1-.10*(1-np.abs(X)**2)*np.abs(Y)**3; pu2 = 1-.10*(1-np.abs(Y)**2)*np.abs(X)**3; body = (np.clip(1-np.abs(X)**(2.6 if not hem else 3.4), 0, 1)*np.clip(1-np.abs(Y)**(2.6 if not hem else 3.4), 0, 1))**(.5 if not hem else .62); a = g.uniform(0, TAU); cr = .09*np.sin(5*np.arctan2(Y, X)+a)*np.clip(np.hypot(X, Y)-.35, 0, 1)*body; round_ = 1-(.17*np.abs(X*Y)**5 if hem else 0); x, y = X*w/2*pu2*round_, Y*d/2*pull*round_; c, s = math.cos(yaw), math.sin(yaw)
+    for sg in (1, -1): z = h*(.42+sg*body*(.58 if sg > 0 else .40)+(cr-dent*np.exp(-((X-.15)**2+(Y)**2)/.22)*.5 if sg > 0 else 0)+(.05*np.sin(X*3+a)*np.cos(Y*2.2) if sg > 0 else 0)); z = z+(slump*body*_bump(x, y, np.random.default_rng([abs(int(seed)), 68]), 9, .42, .030)-slump*body*h*.16*(1+np.sin(5*X+a)*np.cos(4*Y+2*a)) if slump and sg > 0 else 0); P = np.stack([x*c-y*s, x*s+y*c, z], -1)+np.asarray(at, float); _lay(m, P, S, row, col, (0, 0, sg), shade=(.60+.45*body if sg > 0 else .35+0*body), deep=.8+.5*slump)
+    if hem:
+        E = np.concatenate([np.stack([x[i], y[i], 0*x[i]], -1) for i in (0,)]+[np.stack([x[:, -1], y[:, -1], 0*y[:, -1]], -1)[1:], np.stack([x[-1], y[-1], 0*x[-1]], -1)[::-1][1:], np.stack([x[:, 0], y[:, 0], 0*y[:, 0]], -1)[::-1][1:]]); E = np.stack([E[:, 0]*c-E[:, 1]*s, E[:, 0]*s+E[:, 1]*c, E[:, 2]+h*.42], -1)+np.asarray(at, float); craft.rope(m, E[::2] if len(E) % 2 else E, .0115, S, row, sides=5, tail=False, col=_rgb(col)*.80)
+    return float(at[2]+h)
 
 
 def _bump(x, y, g, n, size, high):
@@ -130,12 +137,12 @@ def blanket(m, at, long, wide, S, col=(.62, .24, .18), part=.72, over=.24, yaw=0
     -y alone, and is turned back at its head, showing `sheet` (or its own other side). 1,200 triangles."""
     g = np.random.default_rng([abs(int(seed)), 71]); c, s = math.cos(yaw), math.sin(yaw); at = np.asarray(at, float); put = lambda X, Y, H: np.stack([X*c-Y*s, X*s+Y*c, H], -1)+at; head = -long/2+long*part; far = over if both else .02
     ys = np.r_[[-wide/2-.030-a*.02 for a in (1, .6, .2)], np.linspace(-wide/2+.015, wide/2-.015, 9), [wide/2+(.030+a*.02)*both+.006*a for a in (.2, .6, 1)]]; fall = np.r_[[over, over*.52, .035], np.zeros(9), [.035*(far > .03)+.004, far*.52, far]]; xs = np.linspace(-long/2-.03, head, 17); cuts = [xs[0]+e for q in stripes or () for e in q[:2]]; xs = np.sort(np.r_[xs, *[(e-.002, e+.002) for e in cuts]]); nx = len(xs); X, Y = np.meshgrid(xs, ys)
-    F = fall[:, None]*(1+.16*np.sin(X*3.1+seed)+.10*np.sin(X*7.3+seed*2)); flat = fall[:, None] == 0; body = (.045*np.exp(-(Y/(.24*wide))**2)*(.6+.4*np.sin(X*2.2+1)) if slept else 0)+_bump(X, Y, g, 7 if slept else 4, .55, .030); wave = .024*np.sin(X*17+1.7*np.sin(X*5+seed)+seed)*np.clip(F/max(over, .01), 0, 1)
+    F = fall[:, None]*(1+.16*np.sin(X*3.1+seed)+.10*np.sin(X*7.3+seed*2)); flat = fall[:, None] == 0; body = (.045*np.exp(-(Y/(.24*wide))**2)*(.6+.4*np.sin(X*2.2+1)) if slept else 0)+_bump(X, Y, g, 9 if slept else 5, .55, .044); wave = .036*np.sin(X*17+1.7*np.sin(X*5+seed)+seed)*np.clip(F/max(over, .01), 0, 1)
     Y2 = Y+np.sign(Y)*(wave+.012*np.clip(F, 0, 1))*(~flat); foot = np.clip((xs-xs[0])/.10, 0, 1)[None]; H = body*flat*foot-F-(1-foot)*.05*flat; tint = np.broadcast_to(_rgb(col), (nx, 3)).copy()
     for a, b, k in stripes or (): tint[(xs-xs[0] >= a) & (xs-xs[0] <= b)] = k
     P = put(X, Y2, H); _paint(m, P, S, row, tint[None], Z, np.where(flat, 1., .84)*np.ones_like(H))
     for side, o in ((0, -1), (-1, 1)) if both else ((0, -1),): _fray(m, P[side], -Z, S, np.mean(tint, 0)*.92, g, .05, out=np.array([-s*o, c*o, 0]))
-    t = np.array([-.03, .09, .16, .19, .15]); hh = np.array([.060, .076, .072, .056, .032]); X3, Y3 = np.meshgrid(head-.02-t, ys*1.004); F3 = fall[:, None]*.97*(1+.16*np.sin(head*3.1+seed)); H3 = hh[None]-F3+.006*np.sin(Y3*23+seed); wv = .024*np.sin(head*17+1.7*np.sin(head*5+seed)+seed)*np.clip(F3/max(over, .01), 0, 1)
+    t = np.array([-.03, .09, .16, .19, .15]); hh = np.array([.060, .076, .072, .056, .032]); X3, Y3 = np.meshgrid(head-.02-t, ys*1.004); F3 = fall[:, None]*.97*(1+.16*np.sin(head*3.1+seed)); H3 = hh[None]-F3+.006*np.sin(Y3*23+seed); wv = .036*np.sin(head*17+1.7*np.sin(head*5+seed)+seed)*np.clip(F3/max(over, .01), 0, 1)
     _paint(m, put(X3, Y3+np.sign(Y3)*(wv+.010)*(fall[:, None] > 0), H3), S, row if sheet is None else 'linen', (_rgb(tint[-1])*.86 if sheet is None else _rgb(sheet))[None, None], Z, np.array([.8, 1., 1., .85, .5])[None]*np.ones_like(H3))
 
 
@@ -149,9 +156,9 @@ def _paint(m, P, S, row, tint, out, shade):
 def curtain(m, a, b, drop, S, col=1., folds=7., deep=.05, open_=0., seed=0, row='wool', rings=None, hem=True, gather=None, out=None, per=6, band=None):
     """A cloth hung along a rod from a to b. Its folds are tight where it is held and open and wander as they fall, and its foot swings out. folds: how many a metre. gather: share of the way down where
     it is tied back to one side. open_: share of the run it is drawn back to a. band: a second colour for its last hand. 200 triangles a metre of rod and more where folds are close."""
-    a, b = np.asarray(a, float), np.asarray(b, float); g = np.random.default_rng([abs(int(seed)), 73]); d = unit((b-a)*[1, 1, 0]); o = unit(np.cross(d, Z)) if out is None else unit(out); L = np.linalg.norm(b-a); run = L*(1-open_); k = max(2, round(folds*L)); n = k*per; u = np.linspace(0, 1, n+1); T = np.array([0., .05, .22, .45, .70, .90, 1.]); ph = np.cumsum(np.r_[0, g.uniform(.45, 1.6, k)]); w = np.interp(u*k, np.arange(k+1), ph/ph[-1]*k); amp = g.uniform(.40, 1.45, k+1); am = np.interp(u*k, np.arange(k+1), amp); P = []
-    for t in T: sw = .5*np.sin(w*TAU)+.14*np.sin(w*TAU*2+2*t+seed); x = u*run+.20/k*L*np.sin(u*9+t*3+seed)*t; y = deep*(.55+.75*t)*am*sw*2+.02*t*np.sin(u*5+seed); x = x if gather is None else x*(1-.62*math.exp(-((t-gather)/.22)**2)); P.append(a+d*x[:, None]+(b-a)*[0, 0, 1]*(x/L)[:, None]+o*y[:, None]-Z*(drop*t*(1+.012*np.sin(u*11+seed)*t)+.012*(1-math.cos(0))*t)[:, None])
-    P = np.array(P); tint = np.array([_rgb(col)]*(len(T)-1)+[_rgb(band if band is not None else col)])[:, None]; h, N = _crease(P); i, j = 3, per//4; C = np.clip(1-np.clip(1.5*h*(1 if N[i].mean(0) @ o > 0 else -1), -.2, .6), .34, 1.16)*np.array([.72, .9, 1., 1., 1., .98, .92])[:, None]; flat = np.linspace(0, L*1.55, n+1)/S.metres+g.random(); UV = np.stack(np.broadcast_arrays(flat[None], np.asarray(S.v(row, .03+.94*_turns(T*drop, S.tall(row)*.94)))[:, None]), -1); sg = 1 if N[i].mean(0) @ o > 0 else -1; f = bool((np.cross(P[i, j+1]-P[i, j], P[i+1, j]-P[i, j]) @ N[i, j])*sg < 0)
+    a, b = np.asarray(a, float), np.asarray(b, float); g = np.random.default_rng([abs(int(seed)), 73]); d = unit((b-a)*[1, 1, 0]); o = unit(np.cross(d, Z)) if out is None else unit(out); L = np.linalg.norm(b-a); run = L*(1-open_); k = max(2, round(folds*L)); n = k*per; u = np.linspace(0, 1, n+1); T = np.array([0., .05, .22, .45, .70, .90, 1.]) if gather is None else np.unique(np.r_[0., .05, .14, .24, np.clip(gather+np.array([-.24, -.16, -.09, -.04, 0., .04, .09, .17, .27]), .3, .93), 1.]); ph = np.cumsum(np.r_[0, g.uniform(.45, 1.6, k)]); w = np.interp(u*k, np.arange(k+1), ph/ph[-1]*k); amp = g.uniform(.40, 1.45, k+1); am = np.interp(u*k, np.arange(k+1), amp); P = []
+    for t in T: sw = .5*np.sin(w*TAU)+.14*np.sin(w*TAU*2+2*t+seed); x = u*run+.20/k*L*np.sin(u*9+t*3+seed)*t; y = deep*(.55+.75*t)*am*sw*2+.02*t*np.sin(u*5+seed); x = x if gather is None else x*(1-.74*math.exp(-((t-gather)/(.26 if t < gather else .17))**2)); y = y if gather is None else y*(1-.45*math.exp(-((t-gather)/.10)**2)); P.append(a+d*x[:, None]+(b-a)*[0, 0, 1]*(x/L)[:, None]+o*y[:, None]-Z*(drop*t*(1+.012*np.sin(u*11+seed)*t)+.012*(1-math.cos(0))*t)[:, None])
+    P = np.array(P); tint = np.array([_rgb(col)]*(len(T)-1)+[_rgb(band if band is not None else col)])[:, None]; h, N = _crease(P); i, j = (3, per//4) if gather is None else (4, per//4); C = np.clip(1-np.clip(1.5*h*(1 if N[i].mean(0) @ o > 0 else -1), -.2, .6), .34, 1.16)*np.interp(T, (0., .05, .22, .45, .70, .90, 1.), (.72, .9, 1., 1., 1., .98, .92))[:, None]*(1 if gather is None else 1-.25*np.exp(-((T-gather)/.05)**2)[:, None]); flat = np.linspace(0, L*1.55, n+1)/S.metres+g.random(); UV = np.stack(np.broadcast_arrays(flat[None], np.asarray(S.v(row, .03+.94*_turns(T*drop, S.tall(row)*.94)))[:, None]), -1); sg = 1 if N[i].mean(0) @ o > 0 else -1; f = bool((np.cross(P[i, j+1]-P[i, j], P[i+1, j]-P[i, j]) @ N[i, j])*sg < 0)
     m.grid(S.mat, P, UV, np.clip(C[..., None]*tint, 0, 1.15), True, back=f); m.grid(S.mat, P-N*sg*.005, UV, np.clip(C[..., None]*tint*.62, 0, 1), True, back=not f)
     if hem: _fray(m, P[-1], -Z, S, tint[-1, 0]*.95, g, .055, out=o)
     if rings is not None:
@@ -170,10 +177,90 @@ def over(m, a, b, long, S, col=1., seed=0, row='wool', r=.03, uneven=.25, folds=
     if fringe: _fray(m, P[0], -Z, S, tint[0]*.95, g, fringe, out=-o); _fray(m, P[-1], -Z, S, tint[-1]*.95, g, fringe, out=o)
 
 
-def hide(m, face, S, row='scraped', size=(1.5, 1.2), col=1., seed=0, curl=.05, lift=.008, out=None, n=60, legs=.38):
-    """A skin with its neck, its four legs and its tail, its edge curled and thin, over any face: face(x, y) gives the point, x along its back from -.5 to .5 of size[0]. 560 triangles."""
-    g = np.random.default_rng([abs(int(seed)), 83]); A = np.linspace(0, TAU, n+1); R = .5*np.ones(n+1); bump = lambda c, w, h, p=2: h*np.exp(-np.abs(np.angle(np.exp(1j*(A-c)))/w)**p); R += sum(bump(c+g.normal(0, .06), .17, legs*.5*g.uniform(.8, 1.15), 3.5) for c in (.72, -.72, 2.42, -2.42))+bump(0, .24, .15, 4)+bump(math.pi, .10, .10)-bump(1.57, .5, .05)-bump(-1.57, .5, .05)-bump(.35, .14, .05)-bump(-.35, .14, .05); R *= 1+.03*np.sin(9*A+seed)+.02*np.sin(17*A+2*seed); R[-1] = R[0]
-    T = np.array([.04, .30, .55, .76, .90, 1.]); x, y = np.cos(A), np.sin(A); G = []; W = []
+def hide(m, face, S, row='scraped', size=(1.5, 1.2), col=1., seed=0, curl=.06, lift=.010, out=None, n=60, legs=.34, spine=.45):
+    """A skin with its neck, its four legs and its tail, its edge curled and thin, over any face: face(x, y) gives the point, x along its back from -.5 to .5 of size[0]. spine: how much darker its back is than its belly, as on every beast. 1,260 triangles; n=36 for 750."""
+    g = np.random.default_rng([abs(int(seed)), 83]); A = np.linspace(0, TAU, 1441); R = .5*np.ones(1441); bump = lambda c, w, h, p=2: h*np.exp(-np.abs(np.angle(np.exp(1j*(A-c)))/w)**p); R += sum(bump(c+g.normal(0, .06), .19, legs*.5*g.uniform(.8, 1.15), 5) for c in (.72, -.72, 2.42, -2.42))+bump(0, .24, .15, 4)+bump(math.pi, .10, .10)-bump(1.57, .5, .05)-bump(-1.57, .5, .05)-bump(.35, .14, .05)-bump(-.35, .14, .05); R *= 1+.03*np.sin(9*A+seed)+.02*np.sin(17*A+2*seed); R[-1] = R[0]; way = np.r_[0, np.hypot(np.diff(R*np.cos(A)*size[0]), np.diff(R*np.sin(A)*size[1])).cumsum()]; q = np.linspace(0, way[-1], n+1); A, R = np.interp(q, way, A), np.interp(q, way, R); R[-1] = R[0]          # its points as far apart round a leg as along a flank
+    T = np.array([.04, .18, .34, .55, .76, .90, 1.]); x, y = np.cos(A), np.sin(A); G = []; W = []
     for t in T: X, Y = R*t*x*size[0], R*t*y*size[1]; q = np.array([face(a, b) for a, b in zip(X, Y)]); G.append(q); W.append(np.stack([X, Y], -1))
-    G, W = np.array(G), np.array(W); _, N = _crease(G, True); ref = np.asarray(out, float) if out is not None else Z; sg = np.where(np.einsum('ijk,k->ij', N, ref) > 0, 1, -1)[..., None]; N = N*sg; rip = np.interp(T, [0, .6, .9, 1], [0, .10, .55, 1.])[:, None]*curl*(.5+.5*np.sin(5*A+seed)*np.sin(2*A+1)); P = G+N*(lift+np.maximum(rip, 0))[..., None]; v0 = np.asarray(S.v(row, np.clip(.5+W[..., 1]/max(S.tall(row), size[1]*1.9)*.96, .02, .98))); UV = np.stack([W[..., 0]/S.metres+.5, v0], -1); C = np.interp(T, [0, .5, .85, 1], [.94, 1., .86, .70])[:, None, None]*_rgb(col)*(1+.05*np.sin(3*A+seed))[None, :, None]
-    f = bool(np.cross(P[2, 1]-P[2, 0], P[3, 0]-P[2, 0]) @ N[2, 0] < 0); m.grid(S.mat, P, UV, C, True, back=f); m.grid(S.mat, P-N*.004, UV, C*.55, True, back=not f); q = P[0, :-1]; q = q if np.cross(q[1]-q[0], q[2]-q[0]) @ N[0, 0] > 0 else q[::-1]; m.poly(S.mat, q, [(.5, float(S.v(row, .5)))]*len(q), C[0, 0])
+    G, W = np.array(G), np.array(W); _, N = _crease(G, True); ref = np.asarray(out, float) if out is not None else Z; sg = np.where(np.einsum('ijk,k->ij', N, ref) > 0, 1, -1)[..., None]; N = N*sg; rip = np.interp(T, [0, .6, .9, 1], [0, .10, .55, 1.])[:, None]*curl*(.5+.5*np.sin(5*A+seed)*np.sin(2*A+1)); fold = .012*(np.sin(W[..., 0]*7+seed+2*np.sin(W[..., 1]*4))+1)*np.interp(T, [0, .3, 1], [.4, 1, .8])[:, None]+_bump(W[..., 0], W[..., 1], g, 3, .6, .022); P = G+N*(lift+fold+np.maximum(rip, 0))[..., None]; v0 = np.asarray(S.v(row, np.clip(.5+W[..., 1]/max(S.tall(row), size[1]*1.9)*.96, .02, .98))); UV = np.stack([W[..., 0]/S.metres+.5, v0], -1); C = np.interp(T, [0, .5, .85, 1], [.94, 1., .86, .70])[:, None, None]*_rgb(col)*(1+.05*np.sin(3*A+seed))[None, :, None]*(1.06-spine*np.exp(-(W[..., 1]/(.11*size[1]))**2))[..., None]
+    f = bool(np.cross(P[2, 1]-P[2, 0], P[3, 0]-P[2, 0]) @ N[2, 0] < 0); m.grid(S.mat, P, UV, C, True, back=f); m.grid(S.mat, P-N*.006, UV, C*.55, True, back=not f); E = np.array([P[-1], P[-1]-N[-1]*.006]); m.grid(S.mat, E, np.stack([UV[-1], UV[-1]+[0, .004]]), np.array([1.5, 1.2])[:, None, None]*C[-1][None]*.9, True, flip=bool(np.cross(E[0, 1]-E[0, 0], E[1, 0]-E[0, 0]) @ (P[-1, 0]-P[-2, 0]) < 0)); q = P[0, :-1]; q = q if np.cross(q[1]-q[0], q[2]-q[0]) @ N[0, 0] > 0 else q[::-1]; m.poly(S.mat, q, [(.5, float(S.v(row, .5)))]*len(q), C[0, 0])
+
+
+def lying(at, yaw=0., wide=.9, sides=(-1, 1), seed=0, puff=.020, crown=0.):
+    """The face of whatever lies on a bed: face(x, y), x along it and y across, flat on its top with what is under showing through, then over its edge and down. at: the middle of its top.
+    crown: how much lower its top is at its edges than in its middle, over cushions: laid flat and low instead, what is under comes through."""
+    at = np.asarray(at, float); c, s = math.cos(yaw), math.sin(yaw); h = wide/2-.045; r = .05
+    def face(x, y):
+        a, sg = abs(y), 1 if y > 0 else -1; e = a-h; z = puff*(1+math.sin(x*6.1+seed)*math.cos(y*5.3+seed*2))-crown*min(1, a/h)**2.5
+        if e > 0 and sg in sides: k = min(e/r, math.pi/2); y, z = sg*(h+r*math.sin(k)+.012*max(0, math.sin(x*14+seed))*min(1, e*4)), z-r*(1-math.cos(k))-max(0, e-r*math.pi/2)
+        return at+np.array([x*c-y*s, x*s+y*c, z])
+    return face
+
+
+def fur(m, face, S, size=(1.2, 1.1), col=(.50, .36, .25), rim=(.98, .90, .76), seed=0, long=.105, legs=.24, out=None, n=48, lift=.017, turn=0., loft=.030, near=False):
+    """A long-haired pelt over any face: its hair lies away from the spine, dark along the back and pale at the belly, and its edge is locks with nothing behind them.
+    face(x, y), x along its back; long: its hair at the edge; turn: how it lies askew. S: pelt.stock. 1,770 triangles; n=32 for 1,180. near: for a pelt at arm's length,
+    its edge ends in locks with a body, thick where they grow and curling over, where a cut-out fringe alone reads as a saw: 3,600. loft: how deep the hair stands and folds."""
+    g = np.random.default_rng([abs(int(seed)), 89]); A = np.linspace(0, TAU, n+1); bump = lambda c, w, h: h*np.exp(-np.abs(np.angle(np.exp(1j*(A-c)))/w)**3); R = .5*np.ones(n+1)+sum(bump(c+g.normal(0, .08), .26, legs*.5*g.uniform(.7, 1.3)) for c in (.72, -.72, 2.42, -2.42))+bump(0, .30, .10)-bump(1.57, .5, .05)-bump(-1.57, .5, .05)
+    R *= 1+.035*np.sin(5*A+seed)+.030*np.sin(11*A+2*seed)*g.uniform(.5, 1.5); R[-1] = R[0]; ct, st = math.cos(turn), math.sin(turn); ref = Z if out is None else np.asarray(out, float); jit = g.normal(0, 1, (4, n+1)); jit[:, -1] = jit[:, 0]
+    def at(t, e=0.): X, Y = (R*t*size[0]+np.asarray(e))*np.cos(A), (R*t*size[1]+np.asarray(e))*np.sin(A); X, Y = X*ct-Y*st, X*st+Y*ct; return np.array([face(a, b) for a, b in zip(X, Y)]), np.stack([X, Y], -1)
+    T = np.array([.03, .15, .29, .43, .57, .70, .82, .92, 1.]); G = np.array([at(t)[0] for t in T]); G[:, -1] = G[:, 0]; _, N = _crease(G, True); N = N*np.where(np.einsum('ijk,k->ij', N, ref) >= 0, 1, -1)[..., None]; N[0] = N[0].mean(0); arc = np.r_[0, np.linalg.norm(np.diff(G[-1], axis=0), axis=1).cumsum()]; L = arc[-1]; u0 = g.random(); tint = lambda t: (np.asarray(col, float)[None]*(1-k)+np.asarray(rim, float)[None]*k)*(1+.10*np.sin(3*A+seed))[:, None] if (k := np.clip((t-.58+.18*np.sin(2*A+seed*1.7)+.10*np.sin(5*A+seed))/.34, 0, 1)[:, None]**1.2) is not None else None
+    patch = [(g.uniform(-.42, .42)*size[0], g.uniform(-.42, .42)*size[1], g.uniform(.07, .17)*max(size), g.choice([-1, 1], p=[.35, .65])) for _ in range(11)]          # cream and dark blotches, as on a calf
+    mott = lambda W: sum(q*np.exp(-((W[..., 0]-a)**2+(W[..., 1]-e)**2)/r**2) for a, e, r, q in patch)
+    def pied(W, c): m_ = np.clip(mott(W), -1, 1)[..., None]; return c*(1-.30*np.clip(-m_, 0, 1))*(1-.42*np.clip(m_, 0, 1))+np.asarray(rim, float)*.42*np.clip(m_, 0, 1)
+    spine = lambda W: 1-.30*np.exp(-((W[:, 0]*st-W[:, 1]*ct)/(.10*size[1]))**2)[:, None]; W = np.array([at(t)[1] for t in T]); x, y = W[..., 0]*ct+W[..., 1]*st, np.abs(W[..., 1]*ct-W[..., 0]*st); v = np.asarray(S.v('coat', .03+.94*(y+.10*np.abs(x))/max(S.tall('coat'), (y+.10*np.abs(x)).max()))); fold = _bump(x, W[..., 1]*ct-W[..., 0]*st, g, 9, .55*max(size), loft*1.25); fold[:, -1] = fold[:, 0]; fold *= np.interp(T, [0, .8, 1], [1, 1, .45])[:, None]; pile = loft*np.sqrt(np.clip(1-T**9, 0, 1))[:, None]; P = G+N*(lift*.6+pile+fold)[..., None]; dark, _ = _crease(P, True); h_ = (fold-fold.mean())/max(np.ptp(fold), 1e-6); shade = np.clip(1-2.2*dark*np.sign(np.einsum('ijk,ijk->ij', _, N))+.55*h_+.12*np.sin(x*11+2.5*np.sin(y*9+seed))+.10*np.sin(y*17+x*5+seed), .45, 1.5)
+    f = bool(np.cross(P[2, 1]-P[2, 0], P[3, 0]-P[2, 0]) @ N[2, 0] < 0); C = np.array([pied(w, tint(t)*spine(w)) for t, w in zip(T, W)])*shade[..., None]; lick = .030*np.sin(x*6+3*y+seed)+.012*np.sin(x*13-9*y+2*seed); m.grid(S.mat, P, np.stack([u0+(x+.25*y+lick)/S.metres, v], -1), C.clip(0, 1.2), True, back=f); q = P[0, :-1]; q = q if np.cross(q[1]-q[0], q[2]-q[0]) @ N[0, 0] > 0 else q[::-1]; m.poly(S.mat, q, [(.5, float(S.v('coat', .1)))]*len(q), C[0, 0])
+    lv = np.asarray(S.v('locks', np.array([.34, .62, .97])))
+    for j, (t, reach, up) in enumerate(((.82, long*.66, .006), (.91, long*.74, .010), (.955, long*.80, .014), (.99, long*.92, .010)) if near else ((.84, long*.62, .004), (.92, long*.66, .006), (.975, long*.72, .004), (.995, long*.55, -.004))):          # laps of locks over the coat, and the last over its edge
+        a = [at(t)[0], at(t, reach*.5)[0], at(t, reach*(1+.50*np.clip(jit[j], -1.3, 1.6)))[0]]; k = [np.interp(t, T, np.arange(9))]; i0 = int(k[0]); nn = N[i0]*(1-k[0]+i0)+N[min(8, i0+1)]*(k[0]-i0); on = np.einsum('ij,ij->i', (P-G)[i0]*(1-k[0]+i0)+(P-G)[min(8, i0+1)]*(k[0]-i0), nn)[:, None]; q = np.array([a[0]+nn*(on+.002), a[1]+nn*(on*.80+up*(1+.5*jit[j])[:, None]), a[2]+nn*(on*((.62, .48, .30, .12) if near else (.62, .48, .16, 0.))[j]+.006+up*.30*(1+.6*jit[(j+1) % 4]*.8)[:, None])]); q[:, -1] = q[:, 0]; w = g.random()+arc/L*max(1, round(L*t/S.metres*.9)); tt = t+.14; c = np.array([tint(t)*1.0, tint(tt)*1.03, tint(min(1, tt+.1))*1.08])*spine(at(t)[1])[None]
+        uv = np.stack(np.broadcast_arrays(w[None], lv[:, None]), -1); ff = bool(np.cross(q[0, 1]-q[0, 0], q[1, 0]-q[0, 0]) @ nn[0] < 0); m.grid(S.mat, q, uv, c.clip(0, 1.2), True, back=ff)
+        if j == 2 and not near: m.grid(S.mat, q-nn*.006, uv, c.clip(0, 1.2)*.5, True, back=not ff)
+    if not near: return
+    lim = np.interp
+    def brim(s, t):          # a point of the outline between its cuts: where it is, the way out of the skin there, and the skin's own way
+        k = s*n; q = int(k) % n; f_ = k-int(k); i0 = min(8, int(lim(t, T, np.arange(9)))); o = lim(t, T, np.arange(9))-i0; base = (P[i0, q]*(1-f_)+P[i0, q+1]*f_)*(1-o)+(P[min(8, i0+1), q]*(1-f_)+P[min(8, i0+1), q+1]*f_)*o; out_ = (G[8, q]-G[6, q])*(1-f_)+(G[8, q+1]-G[6, q+1])*f_; return base, unit(out_), unit(N[i0, q]*(1-f_)+N[i0, q+1]*f_), np.array([tint(min(1, t))[q]])
+    rows_ = ((.98, long*.66, 1.),); ring_ = np.linspace(0, TAU, 4)          # locks with a body: thick where they grow, drawn to a point, curling over the edge. A cut-out fringe reads as a saw
+    for j, (t, reach, full) in enumerate(rows_):
+        s = 0.; per = arc[-1]*t
+        while s < 1:
+            wide = g.uniform(.030, .066)*full; q0, o_, u_, k_ = brim(s % 1, t); side = unit(np.cross(u_, o_)); l_ = reach*g.uniform(.45, 1.05); lean = g.normal(0, .30); curl = g.uniform(.45, 1.0); tone = g.uniform(.84, 1.14); v0_ = g.uniform(.05, .6); vs = np.asarray(S.v('coat', np.linspace(v0_, v0_+min(.38, l_*.9/S.tall('coat')), 4))); ru = g.random(); A_ = []
+            for h, w, d in ((-.40, .85, .8), (.12, 1., 1.), (.62, .74, .60), (1., .22, .10)): c = q0+o_*l_*h+side*lean*l_*max(h, 0)**1.4+u_*(lift*.25+.012*full*(1-max(h, 0))-curl*l_*max(h, 0)**2*.55); A_.append([c+side*wide*.5*w*math.cos(a)+u_*wide*.26*d*math.sin(a) for a in ring_])
+            A_ = np.array(A_); f_ = bool(np.cross(A_[1, 1]-A_[1, 0], A_[2, 0]-A_[1, 0]) @ (A_[1, 0]-A_[1].mean(0)) < 0); m.grid(S.mat, A_, np.stack(np.broadcast_arrays(ru+ring_[None]/TAU*wide*2.2/S.metres, vs[:, None]), -1), (np.array([.72, .98, 1.08, 1.14])[:, None, None]*tone*k_[None, 0]*np.ones((4, 4, 1))).clip(0, 1.2), True, flip=f_); s += wide*.72/per
+
+def seam(m, line, out, cord, every=.048, wide=.054, r=.0056, lip=.010, col=(1., .74, .52), dark=.16, row='rope', lip_row='bark', seed=0):
+    """Two skins sewn edge to edge along a line: the lip where they meet, drawn in at each stitch, and short stitches over it that slant as the hand that made them. line: points on the skin;
+    out: the way the skin looks, one for all or one for each. cord: a fibre stock. 200 triangles a metre."""
+    P = np.asarray(line, float); O = np.broadcast_to(np.asarray(out, float), P.shape); d = np.r_[0, np.linalg.norm(np.diff(P, axis=0), axis=1).cumsum()]; L = d[-1]; n = max(2, round(L/every)); g = np.random.default_rng([abs(int(seed)), 97]); at = lambda s, Q: np.array([np.interp(s, d, Q[:, i]) for i in range(3)]); c = _rgb(col)
+    s = np.linspace(0, L, n+1); C = np.array([at(x, P) for x in s]); N = np.array([unit(at(x, O)) for x in s]); T = np.gradient(C, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9); W = np.cross(N, T); w = .30*wide*(1+.35*g.uniform(-1, 1, n+1))[:, None]; h = lip*(.75+.5*(np.arange(n+1) % 2))[:, None]
+    Q = np.array([C-W*w-N*.002, C+N*h, C+W*w-N*.002]); uv = np.stack(np.broadcast_arrays((s/cord.metres)[None], np.asarray(cord.v(lip_row, np.array([.1, .5, .9])))[:, None]), -1); m.grid(cord.mat, Q, uv, c*np.array([dark*.5, dark*1.3, dark*.5])[:, None, None]*np.ones((3, n+1, 1)), True, flip=bool(np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ N[0] < 0))
+    for i in range(n):
+        x0 = g.random(); x = (s[i]+s[i+1])/2+g.normal(0, .08)*every; p, o = at(x, P), unit(at(x, O)); f = unit(T[i]); y = np.cross(o, f); k = f*every*g.uniform(.12, .34); e = wide*.5*g.uniform(.8, 1.25); b = f*r*g.uniform(.9, 1.3); q = np.array([[z-b, z+b] for z in (p-y*e-k-o*.001, p+o*(lip+r*.9), p+y*e+k-o*.001)]); u = e*2/cord.metres; hole = f*r*1.3; side_ = y*r*1.1; kk = 1 if np.cross(side_, hole) @ o > 0 else -1
+        for e_ in (p-y*e-k, p+y*e+k): h4 = [e_-side_+o*.0012, e_+hole+o*.0012, e_+side_+o*.0012, e_-hole+o*.0012]; m.poly(cord.mat, h4[::-kk], [(x0, float(cord.v(lip_row, .5)))]*4, .05)          # the hole it goes through
+        m.grid(cord.mat, q, [[(x0+u*j/2, float(cord.v(row, z))) for z in (.15, .85)] for j in range(3)], c*g.uniform(.8, 1.15), True, flip=bool(np.cross(q[0, 1]-q[0, 0], q[1, 0]-q[0, 0]) @ o < 0))
+
+
+def throw(m, face, S, size=(1.2, 1.1), col=(.62, .36, .18), turn=.5, row='wool', seed=0, high=.040, stripes=None, lift=.014, fringe=.05, n=(16, 15)):
+    """A cloth cast over whatever a face gives (`lying` for a bed or a bench), askew, so that a corner hangs; folds run from where it is dragged, and its edge is frayed.
+    stripes: [(from, to, colour)] in shares of its length. 1,000 triangles."""
+    g = np.random.default_rng([abs(int(seed)), 101]); u, v = np.linspace(-.5, .5, n[0]), np.linspace(-.5, .5, n[1]); X, Y = np.meshgrid(u*size[0], v*size[1]); X, Y = X+.05*size[0]*np.sin(Y/size[1]*4+seed), Y+.04*size[1]*np.sin(X/size[0]*5+2*seed); c, s = math.cos(turn), math.sin(turn); x, y = X*c-Y*s, X*s+Y*c
+    G = np.array([[face(a, b) for a, b in zip(p, q)] for p, q in zip(x, y)]); _, N = _crease(G); i, j = n[1]//2, n[0]//2; N = N*np.where(np.einsum('ijk,k->ij', N, np.array([0, 0, 1.])) < -.05, -1, 1)[..., None]; a = g.uniform(-.5, .5); w = np.sin((X*math.cos(a)+Y*math.sin(a))*19/max(size)+1.6*np.sin(Y*4+seed)+seed); fold = _bump(X, Y, g, 8, .5*max(size), high)+high*.45*(w+1)*np.clip(.35+abs(Y)/size[1]*1.3, 0, 1)
+    P = G+N*(lift+fold)[..., None]; tint = np.broadcast_to(_rgb(col), (n[0], 3)).copy()
+    for lo, hi, k in stripes or (): tint[(u+.5 >= lo) & (u+.5 <= hi)] = k
+    _paint(m, P, S, row, tint[None], N[i, j], np.ones(P.shape[:2]))
+    if fringe:
+        for e, d, k in ((P[0], P[0]-P[1], tint[j]), (P[-1], P[-1]-P[-2], tint[j]), (P[:, 0], P[:, 0]-P[:, 1], tint[0]), (P[:, -1], P[:, -1]-P[:, -2], tint[-1])): _fray(m, e, d/np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9), S, k*.95, g, fringe)
+
+
+def resting(face, under, clear=.015, cell=.03, soft=1.2):
+    """The same face, lifted wherever something lies beneath it: a pelt or a throw over cushions, over sacks, over a saddle, lying on their real shape. under: a Mesh, or several, in the face's own
+    frame. A height chosen by eye lets a round cushion come through by a hand."""
+    from scipy import ndimage as ndi
+    T = np.concatenate([p[0] for m in (under if isinstance(under, (list, tuple)) else [under]) for v in m.parts.values() for p in v]); w = np.array([(i/8, j/8, 1-(i+j)/8) for i in range(9) for j in range(9-i)]); P = np.einsum('kj,tjd->tkd', w, T).reshape(-1, 3); lo = P[:, :2].min(0)-4*cell; n = np.ceil((P[:, :2].max(0)+4*cell-lo)/cell).astype(int)+1
+    H = np.full(n, -np.inf); i = ((P[:, :2]-lo)/cell).round().astype(int); np.maximum.at(H, (i[:, 0], i[:, 1]), P[:, 2]); low = P[:, 2].min(); F = ndi.grey_dilation(np.where(np.isfinite(H), H, low), size=3); F = np.maximum(ndi.gaussian_filter(F, soft), ndi.grey_dilation(np.where(np.isfinite(H), H, low), size=3))
+    def rest(x, y):
+        p = np.array(face(x, y), float); q = (p[:2]-lo)/cell; a = np.floor(q).astype(int)
+        if (a < 0).any() or (a+1 >= n).any(): return p
+        f = q-a; h = (F[a[0], a[1]]*(1-f[0])+F[a[0]+1, a[1]]*f[0])*(1-f[1])+(F[a[0], a[1]+1]*(1-f[0])+F[a[0]+1, a[1]+1]*f[0])*f[1]
+        if h > low+.02: p[2] = max(p[2], h+clear)
+        return p
+    return rest

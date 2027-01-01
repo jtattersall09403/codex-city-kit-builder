@@ -7,13 +7,13 @@
   "HutHigh-right.jpg"
  ],
  "renders_sha": [
-  "ca765990c0c252ae71f370bf6176550f239c312644a531bc9fe1d537ace9dc6e",
-  "b4dbd925b600f044d6a6db9ce4c1bc221ca5725c51faa03fa33b9602186ee05b",
-  "2cf56ce02da24904b013870584d028343a92bb1820ce6fe78e8379ce86006287"
+  "bb8fe7791d247da0aa69e961c6e10fe09ae521b2b2bf9a45ca2e02429eda7279",
+  "0a3389c8ceee596048b8ad7ecbf52ab5a0259e8167216fee658aad17119ece81",
+  "746fd2710d4696f633c5c7866fd3b23ab066a6d7ce1993d9b229523dffb52fb5"
  ],
  "whole": {
-  "says": "Nearly as full and well made. The study is richer in cloth, worn timber, the game set and soft goods; ours has more bone strings but flatter cloth, faceted bed rolls and pasted-looking wall patches.",
-  "score": 90
+  "says": "Ours is as full and deep in layout. The study is richer in materials: cloth wear and folds, timber and clay grain. Ours has smooth pouches and hide, a uniform bed roll and a flat hearth rim.",
+  "score": 85
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Rafter, ring pole, rope wrap, stitched hide, tooth garland, pouch rail.",
-   "says": "Ours is fuller; the rope wrap is ragged and sits poorly on the post, and the hide joins are shallower.",
-   "score": 91
+   "there": "rafters, rope binding, tooth string, pouch rail, skull",
+   "says": "Ours is about as full. Rope binding has a broken pale end and the teeth are smooth.",
+   "score": 90
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Posts, skull and bone string, teeth, shield, spear rack, stitched wall.",
-   "says": "Ours is as rich or richer in form and depth.",
-   "score": 97
+   "there": "posts, rope, skull and bone string, shield, spear heads",
+   "says": "Ours is richer in hung things; structure and wall are equal.",
+   "score": 98
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     3.8
    ],
    "render": 1,
-   "there": "Posts, skull and bone string, painted shield, hung rolls, stitched wall.",
-   "says": "Ours is richer in hung things and equal in wall and timber.",
+   "there": "posts, skull and bone strings, shield, cord rail",
+   "says": "Ours is richer in hung things; wall and posts are equal.",
    "score": 98
   },
   {
@@ -68,9 +68,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Rafter joint, rope wrap, tooth string, pouch rail, window head.",
-   "says": "The study's joint and lintel are cleaner; ours has a rope coil standing off the post and stitches like loose pegs.",
-   "score": 88
+   "there": "rafter joint, rope binding, stitched hide, tooth string, pouch rail",
+   "says": "Equal structure. Ours has a ragged rope wrap and a stiff stitch strip.",
+   "score": 90
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7
    ],
    "render": 2,
-   "there": "Window, post, hung hide and pouches, cot head, stitched wall.",
-   "says": "Comparable; our pouches and hung hide are smoother and blobbier, with less crease and leather grain.",
-   "score": 89
+   "there": "window, post, rail with pouches, hide slab, skull",
+   "says": "As full, but the hide and pouches are smooth and plasticky with little crease or edge.",
+   "score": 84
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.2
    ],
    "render": 2,
-   "there": "Cot head with roll, chest, spear rack, shield, bowl, stitched wall.",
-   "says": "Rack and spears are good. The study's cot cloth drapes and frays; ours is flat, and the roll is plainer.",
-   "score": 87
+   "there": "cot end with roll and cloth, chest, bowl, spear rack, shield",
+   "says": "Spear rack is equal. The study has richer cloth drape and weave and a filled bowl; ours is barer on the floor.",
+   "score": 85
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     9.6
    ],
    "render": 3,
-   "there": "Shields, hide drum, stake and shavings, cot with rumpled hide, pouch rails.",
-   "says": "Shields equal. The study's drum bark and head, carved point and rumpled cloth are deeper and more worn.",
-   "score": 87
+   "there": "two shields, drum, stake and shavings, cot, pouches",
+   "says": "Shields equal. Ours has a plain drum skin, a straw-like stump, flat paper-like shavings and a thinner cot cloth.",
+   "score": 82
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     6.5
    ],
    "render": 3,
-   "there": "Window with blind, post, stitched wall, patches, hung rolls, pouches and hide.",
-   "says": "As full; the study's window flap and seams have more depth, and our square patches look stuck on.",
+   "there": "window with blind, posts, stitched wall, hung rolls and pouches, cot",
+   "says": "About as rich. The window has a slat blind for the hide flap; pouches and hide are smooth.",
    "score": 90
   },
   {
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "Cot with folded blanket, lashed joint, game mat beside it.",
-   "says": "Joint is as good. The study's blanket has coarse weave, seams and frayed edges; ours is a smoother single tone.",
-   "score": 88
+   "there": "cot with folded cloth, rope-lashed joint, laced edge",
+   "says": "The study's blanket is thicker with soft folds and wear, and its timber is deeper. Ours is a flat, stiff sheet.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "Game boards and pieces on a mat, hearth with stones and embers.",
-   "says": "The study has one board with varied bone pieces and an ember bed; ours has plank strips with near-identical pegs and a thin, glaring fire.",
-   "score": 82
+   "there": "game board with pieces on mat, hearth with stones",
+   "says": "Study has varied pieces, gritty clay and deep embers. Ours has repeated pawns, a smooth leathery rim and flat white-hot embers.",
+   "score": 80
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "Hearth, shavings, pouch, roped box under cot, mat edge.",
-   "says": "Close; the study's floor, box wear and woven mat are richer, our box grain is streaked and the mat flat.",
-   "score": 89
+   "there": "hearth, shavings, pouch, roped box under cot, mat edge, planks",
+   "says": "Floor equal. Ours has a smooth pouch, a streaky box texture and flat shavings.",
+   "score": 84
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 3,
-   "there": "Cot end with tied roll, stitched canvas, rope lashings.",
-   "says": "Our lashings are rich, but the roll's end is a crude faceted spiral; the study's roll and timber are rounder and more worn.",
-   "score": 85
+   "there": "cot end with bed roll and rope lashings",
+   "says": "Lashings are as good or better. The roll is a perfect uniform cylinder and the timber is flat grey.",
+   "score": 82
   }
  ],
- "whole_sha": "231b563c8529668ceacb2c8ecaa487fed85096f3deb084afdcd0ce23d6712c76"
+ "whole_sha": "ec0f5aedf4be2d47e35ee4e5a5d62bcccdcd4a379acc3767daed650bd0e54fe0"
 }

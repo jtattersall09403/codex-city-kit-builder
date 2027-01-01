@@ -334,8 +334,8 @@ def mask(w=.34, h=.52, kind="beast", row="black", seed=0, up=0.):
         k = np.interp(v, [-1, -.88, -.62, -.2, .5, .85, 1], [.20, .42, .60, .88, 1, .82, .50])
         for i, u in enumerate(X):
             z, p, e = _face(u, v, kind)
-            G[j, i] = V(u*k*w/2, -.015-.10*(1-abs(u)**2.4)**.6-.165*z+.0025*math.sin(31*u+9*v)*math.sin(4*v), up+v*h/2)
-            if kind == "beast":          # limed white, its cuts left dark
+            G[j, i] = V(u*k*w/2, -.015-.10*(1-abs(u)**2.4)**.6-(.165 if kind != "stone" else .215)*z-(.010*max(0, math.cos(26*math.hypot(abs(u)-.52, (v+.20)*1.25)))**3 if kind == "stone" and math.hypot(abs(u)-.52, (v+.20)*1.25) < .30 else 0)+.0025*math.sin(31*u+9*v)*math.sin(4*v), up+v*h/2)
+            if kind in ("beast", "stone"):          # limed white, its cuts left dark (or one stone, polished where it stands out)
                 ring = max(0, math.cos(26*math.hypot(abs(u)-.52, (v+.20)*1.25)))**5*(math.hypot(abs(u)-.52, (v+.20)*1.25) < .30)
                 C[j, i] = np.array([.98, .96, .88])*(1-.95*min(1, max(e*1.6, .9*ring)))*(.62+.38*min(1, max(0, z+.06)*2.2))*(.90+.10*math.sin(23*v+6*u)*math.sin(17*u-5*v))
             else:

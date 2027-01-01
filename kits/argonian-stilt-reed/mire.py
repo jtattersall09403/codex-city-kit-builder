@@ -54,6 +54,7 @@ def _form(whole, trails, seed):
     g = np.random.default_rng([41, abs(int(seed))])
     N = field.noise(4100+seed, 2, 50, 1.15, shape=(256, 256))
     M = field.noise(4200+seed, 2, 9, 1.0, shape=(256, 256))
+    R_ = field.noise(4300+seed, 2, 8, 1.1, shape=(256, 256))
     x0, y0, x1, y1 = whole
 
     def pick(F, x, y, k):
@@ -91,12 +92,14 @@ def _form(whole, trails, seed):
             press = np.maximum(press, np.where(near, np.exp(-r**4), 0))
             rim = np.maximum(rim, np.where(near, np.exp(-((r-1.35)/.28)**2), 0))
         z = z-.062*press+.024*rim*(1-press)
-        level = -.032
+        bed = pick(R_, x, y, 7)          # water has cut itself a way between the trodden places: a shallow channel that winds and forks
+        z = z-.050*np.exp(-(bed/.15)**2)
+        level = -.030
         out = np.minimum.reduce([(x-x0), (x1-x), (y-y0), (y1-y)])+.45*pick(M, x+40, y-13, 11)
         edge = np.clip(out/.9, 0, 1)
         edge = edge*edge*(3-2*edge)
         deep = np.where(edge > .7, level-z, -.1)
-        return z*edge+.055*edge-.07*(1-edge), deep, press          # where deep is over 0 the water stands that much above it
+        return z*edge+.085*edge-.07*(1-edge), deep, press          # where deep is over 0 the water stands that much above it
     return at
 
 
@@ -176,9 +179,9 @@ def tufts(height, spots, seed=0, blades=36, col=(.34, .50, .20)):
     m = Mesh()
     R = chance(("tufts", seed))
     for x, y, h in spots:
-        p = V(x, y, height(x, y)+.02)
+        p = V(x, y, height(x, y)+.045)
         for k in range(blades):
-            a, lean, L = R.uniform(0, 6.3), R.uniform(.10, .75), h*R.uniform(.55, 1.15)
+            a, lean, L = R.uniform(0, 6.3), R.uniform(.15, 1.15), h*R.uniform(.55, 1.15)
             d, s = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*R.uniform(.005, .011)
             o = p+d*h*.62*math.sqrt(R.random())+s*R.uniform(-4, 4)
             b, c, e = o+d*lean*L*.30+Z*L*.55, o+d*lean*L*.68+Z*L*.88, o+d*lean*L*1.12+Z*L*R.uniform(.80, 1.)
@@ -188,4 +191,71 @@ def tufts(height, spots, seed=0, blades=36, col=(.34, .50, .20)):
             for q, w in (((o-s, o+s, b+s*.9, b-s*.9), (.35, .8)), ((b-s*.9, b+s*.9, c+s*.55, c-s*.55), (.8, 1.05))):
                 m.quad(REED.mat, *q, [(.1, v), (.11, v), (.11, v+.01), (.1, v+.01)], np.clip(C0*(w[0]+w[1])/2, 0, 1), [n_]*4)
             m.tris(REED.mat, [c-s*.55, c+s*.55, e], [(.1, v), (.11, v), (.105, v+.01)], np.clip(C0*1.1, 0, 1), np.array([n_]*3))
+    return m
+
+
+def boulder(m, p, r, seed=0, n=18, col=(.40, .40, .36), moss=.5, stock=None):
+    """A field stone as frost broke it: broad facets that meet in worn edges, rough all over, moss on its back and rings of lichen on its sides. r: a radius each way. 12 n^2 triangles."""
+    import mason
+    S_ = stock or mason.STONE
+    g = np.random.default_rng([77, abs(int(seed))])
+    r = np.broadcast_to(np.asarray(r, float), 3)
+    Q = g.normal(size=(16, 3))*(1, 1, .8)
+    Q /= np.linalg.norm(Q, axis=1)[:, None]
+    flat = g.uniform(.74, .96, 16)
+    W = [(g.normal(size=3), g.uniform(0, 6.3)) for _ in range(30)]
+    spots = g.normal(size=(26, 3))
+    spots /= np.linalg.norm(spots, axis=1)[:, None]
+    wide = g.uniform(.05, .17, 26)
+
+    def rough(d, lo, hi):
+        return sum(np.sin(d @ (w/np.linalg.norm(w))*(3.+k*1.25)+q+1.3*np.sin(d @ w[::-1]*2)) / (1+k*.34) for k, (w, q) in list(enumerate(W))[lo:hi])
+
+    def at(d):
+        d = d/np.linalg.norm(d, axis=-1)[..., None]
+        k = -np.log(np.exp(-26*flat/np.maximum(d @ Q.T, .05)).sum(-1)+np.exp(-26*1.02))/26
+        return np.asarray(p, float)+d*(k*(1+.030*rough(d, 0, 12)+.016*rough(d, 12, 30)))[..., None]*r
+    T = np.tan(np.linspace(-1, 1, n)*math.pi/4)
+    e = .03
+    for ax in range(3):
+        for s in (-1, 1):
+            o, u, v = np.eye(3)[ax]*s, np.eye(3)[(ax+1) % 3], np.eye(3)[(ax+2) % 3]*s
+            D = o+u*T[:, None, None]+v*T[None, :, None]
+            P = at(D)
+            N = np.cross(at(D+u*e)-at(D-u*e), at(D+v*e)-at(D-v*e))
+            N /= np.linalg.norm(N, axis=-1)[..., None]
+            d = D/np.linalg.norm(D, axis=-1)[..., None]
+            k = np.clip(.62+.16*rough(d, 12, 30)+.35*N[..., 2], .22, 1.15)[..., None]*np.asarray(col, float)
+            far = np.linalg.norm(d[..., None, :]-spots, axis=-1)/wide          # lichen: a pale ring, its middle gone dark
+            ring = np.clip(np.exp(-((far-.8)/.34)**2).max(-1)*(.7+.3*rough(d, 20, 30)), 0, 1)[..., None]
+            k = k*(1-.55*ring)+.55*ring*np.array([.60, .62, .50])
+            green = np.clip((N[..., 2]-.25)*1.6+.5*rough(d, 4, 20)*.6+moss-.5, 0, 1)[..., None]
+            k = k*(1-.85*green)+.85*green*np.array([.16, .22, .065])*(1+.3*rough(d, 14, 30)[..., None])
+            u0, u1, v0, v1 = mason.CALM[0]          # where the sheet is whole stone, without a joint
+            a = (u0+.01+(u1-u0-.02)*(.5+.5*T[:, None]))*np.ones((1, n))
+            b = (v0+.005+(v1-v0-.01)*(.5+.5*T[None]))*np.ones((n, 1))
+            uv, k = np.stack([a, b], -1), np.clip(k, .02, 1)
+            I, J = (q.ravel() for q in np.meshgrid(np.arange(n-1), np.arange(n-1), indexing="ij"))
+            X, Y = np.stack([[I, I+1, I+1], [I, I+1, I]], 0).transpose(0, 2, 1).reshape(-1, 3), np.stack([[J, J, J+1], [J, J+1, J+1]], 0).transpose(0, 2, 1).reshape(-1, 3)
+            m.tris(S_.mat, P[X, Y], uv[X, Y], k[X, Y], N[X, Y])
+
+
+def boardwalk(l=7.4, w=2.5, seed=0, stock=DARK):
+    """Old planks laid lengthwise on the mire over sunk bearers: none as long as its neighbour, gaps between, ends split and worn, one tipped, one gone. Along x from 0, its top near z = 0."""
+    m = Mesh()
+    R = chance(("boardwalk", seed))
+    for x in np.arange(.5, l, 1.25):
+        works.pole(m, (x+R.uniform(-.1, .1), -w/2-R.uniform(.05, .3), -.10), (x+R.uniform(-.1, .1), w/2+R.uniform(.05, .3), -.10), .06, stock, sides=8, seed=int(x*9), col=.7)
+    y = -w/2
+    while y < w/2-.08:
+        b = R.uniform(.15, .27)
+        x = R.uniform(-.35, .25)
+        while x < l-.4:
+            L = min(R.uniform(1.9, 3.5), l+R.uniform(-.2, .35)-x)
+            if L > .5 and R.random() > .05:
+                t, a = R.uniform(-.012, .012), R.uniform(-.012, .012)
+                craft.member(m, V(x, y+b/2+a, -.022+t), V(x+L, y+b/2-a, -.022-t*.6), b-R.uniform(.012, .034), .044, stock, R.choice(works.BOARDS), arris=.006, col=R.uniform(.62, 1.12)*np.array([1., R.uniform(.93, 1.), R.uniform(.84, .98)]), seed=R.randrange(9999), ends=(True, True))
+            x += L+R.uniform(.01, .05)
+        y += b
+    m.solid((l/2, 0, -.06), (l, w, .12))
     return m
