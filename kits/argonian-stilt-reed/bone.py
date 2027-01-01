@@ -199,7 +199,7 @@ def rib(high=6., span=3.4, r=.26, seed=0, foot=.7, side=1):
     m = Mesh()
     s = side
     P = [V(s*span*1.0, 0, -foot), V(s*span*1.14, 0, high*.34), V(s*span*.92, 0, high*.72), V(s*span*.42, 0, high*.97), V(0, 0, high*.98)]
-    C, q = beasts.bone(m, P, [r*.62, r*.95, r, r*.9, r*.8], leviathan.OLD, "smooth", 10, flat=.68, knob=(None, 1.3), seed=seed, up=(0, 1, 0), step=.72, col=np.array([.96, .90, .80]))
+    C, q = beasts.bone(m, P, [r*.62, r*.95, r, r*.9, r*.8], leviathan.OLD, "third", 10, flat=.68, knob=(None, 1.3), seed=seed, up=(0, 1, 0), step=.72, col=np.array([.96, .90, .80]))
     for t, turns in ((.46, 3), (.70, 5)) if seed % 3 else ((.60, 5),):          # lashed where a beam or a skin was made fast, an end left hanging
         i = int(t*(len(C)-1))
         way = unit(C[i+1]-C[i-1])
@@ -219,7 +219,7 @@ def spine(l=4.8, r=.42, seed=0, spikes=True, walk=True, down=0.):
     n = round(l/1.2)
     for i in range(n):
         x = (i+.5)*l/n
-        beasts.vertebra(m, V(x, 0, 0), (1, .03*math.sin(i*2.3+seed), .04*math.sin(i*1.7+seed)), Z, r*.86, l/n*.86, 905, leviathan.OLD, "smooth", 1.75, .15, 0 if walk else 1.35, np.array([.94, .88, .78])*(1-.10*((i*7+seed) % 3)), seed*5+i, (i > 0, True))
+        beasts.vertebra(m, V(x, 0, 0), (1, .03*math.sin(i*2.3+seed), .04*math.sin(i*1.7+seed)), Z, r*.86, l/n*.86, 905, leviathan.OLD, "third", 1.75, .15, 0 if walk else 1.35, np.array([.94, .88, .78])*(1-.10*((i*7+seed) % 3)), seed*5+i, (i > 0, True))
         if spikes:
             s = (-1) ** i*.5 if walk else 0
             beasts.bone(m, [V(x, s, .05) if walk else V(x-.02, 0, r*.80), V(x-.07, s*1.2, r*1.35), V(x-.17, s*1.5, r+.68), V(x-.42, s*1.7, r+1.20)], [r*.46, r*.30, r*.21, .010], leviathan.OLD, "fifth", 8, flat=.60, seed=i, step=.16, col=np.array([.90, .82, .68]))
@@ -583,9 +583,9 @@ def _within(l, w, h, door=True):
     R = np.array([[relief(s, abs(t)) for t in T] for s in S])
     low = field.blur(np.tile(R, (3, 1)).astype('f4'), 5)[len(R):2*len(R)]
     c = np.clip(.56+1.7*(R-R.mean())+4.2*(R-low), .07, .95)*np.interp(np.abs(T), [0, .5, .85, 1.], [.95, .9, .75, .45])[None]
-    smoke = np.array([[pick(lump, a*1.7+.2, abs(b)*1.9+(.4 if b > 0 else 0)) for b in T] for a in S])+.5*np.array([[pick(lump, a*.6+.5, abs(b)*.7+(.7 if b > 0 else 0)) for b in T] for a in S])
+    smoke = np.array([[pick(lump, a*1.7+.2, abs(b)*1.9+(.4 if b > 0 else 0)) for b in T] for a in S])+.6*np.array([[pick(fold_, a*3.1, abs(b)*3.7+(.7 if b > 0 else 0)) for b in T] for a in S])
     c = np.clip(c*(1+.24*smoke), .05, .95)          # mottled by smoke and by what seeped through it
-    beasts.skin(m, P, old, "wide", even=True, out=lambda p: V(0, 0, 1.2)-p*(0, 1, 1), tone=c[..., None]*np.array([.58, .485, .375])*(1-np.clip(.5-c, 0, .4)[..., None]*np.array([0, .30, .55])))
+    beasts.skin(m, P, old, "wide", out=lambda p: V(0, 0, 1.2)-p*(0, 1, 1), tone=c[..., None]*np.array([.58, .485, .375])*(1-np.clip(.5-c, 0, .4)[..., None]*np.array([0, .30, .55])))
     # the wall at the end: the bone that closed the brain off from the snout, with a hollow in it
     W6, H6 = _skull(END, l, w, h)
     edge = np.array([at(END, t) for t in np.linspace(1e-6, 1, 60)])
@@ -606,7 +606,7 @@ def _within(l, w, h, door=True):
             e.append(np.clip((.62-2.2*r0)*(1-.90*c0)+.2*math.exp(-((ring_-1.0)/.10)**2), .035, .85))
         G.append(g)
         C.append(e)
-    beasts.skin(m, np.array(G), old, "wide", even=True, out=(-1, 0, 0), tone=.34*np.array(C)[..., None]*np.array([.92, .80, .66]))
+    beasts.skin(m, np.array(G), old, "old", out=(-1, 0, 0), tone=.34*np.array(C)[..., None]*np.array([.92, .80, .66]))
     m.solid((l*(END-.42)+.06, 0, H6/2), (.12, 2*W6, H6))
     blotch = field.noise(79, 2, 60, 1.15, shape=(256, 256))
     from scipy.ndimage import gaussian_filter, maximum_filter
@@ -628,13 +628,13 @@ def _within(l, w, h, door=True):
     for s in (-1, 1):
         def g(a, b, s=s):
             low_ = np.clip((b-.70)/max(sill(a)-.70, .02), 0, 1)
-            return F.place(a, s*b, -span_(a, b)-.044-.075*low_*low_*(3-2*low_), l, w, h)*k
+            return F.place(a, s*b, -span_(a, b)-.030-.075*low_*low_*(3-2*low_), l, w, h)*k
         out = lambda p, s=s: V(0, -s, -.35)
         e0, e1, e2, e3, e4 = (sill(a) for a in (.055, .290, .300, .470, .575))
         skins = dict(A=((.055, e0), (.292, e1), (.284, .640), (.060, .640)), B=((.060, .640), (.284, .640), (.345, .385), (.085, .345)), C=((.284, .640), (.466, .733), (.462, .435), (.345, .385)),
                      E=((.292, e2), (.470, e3), (.466, .768), (.284, .640)))
         hue = dict(A=(.66, .50, .42), B=(.80, .66, .56), C=(.54, .44, .37), E=(.50, .40, .33), D=(.62, .50, .42))
-        fan = dict(A=((0, 1, -.75, .125), (1, 1, -2.4, .055)), B=((0, 0, .70, .130), (1, 1, -2.5, .051), (.5, 1, -1.57, .031)), C=((1, 1, -2.4, .058), (0, 0, .7, .031)), E=((1, 1, -2.4, .051), (0, 0, .6, .027)), D=((0, .5, 0., .034), (1, 1, -2.3, .044)))          # where the skin was hauled tight and gathers
+        fan = dict(A=((0, 1, -.75, .085), (1, 1, -2.4, .037)), B=((0, 0, .70, .094), (1, 1, -2.5, .051), (.5, 1, -1.57, .031)), C=((1, 1, -2.4, .058), (0, 0, .7, .031)), E=((1, 1, -2.4, .051), (0, 0, .6, .027)), D=((0, .5, 0., .034), (1, 1, -2.3, .044)))          # where the skin was hauled tight and gathers
         made = {}
         for i, (name, K) in enumerate(skins.items()):
             def tone(p, i=i, s=s):
@@ -644,7 +644,7 @@ def _within(l, w, h, door=True):
                 pale = np.clip(-.8*a-.5*c2-.7, 0, 1)          # and places scraped thin
                 c0 = np.array([.345, .375, .46])*(1+.14*c2+.07*f2)[:, None]+pale[:, None]*np.array([.16, .17, .18])
                 return np.clip(c0*(1-blood[:, None]*np.array([.36, .70, .72])), .05, 1)
-            made[name] = beasts.pelt(far, g, K, out, old, "raw", (7, 7, 7, 7), sag=.034, pull=0., fold=.019, thick=.012, cell=.052, eyes=False, hem=False, fans=fan[name], col=np.array(hue[name]), tone=tone, seed=i*3+s+20, down=(0, -s*.9, -.2), calm=.05)
+            made[name] = beasts.pelt(far, g, K, out, old, "raw", (7, 7, 7, 7), sag=.030, pull=0., fold=.014, thick=.012, cell=.052, eyes=False, hem=False, fans=fan[name], col=np.array(hue[name]), tone=tone, seed=i*3+s+20, down=(0, -s*.9, -.2), calm=.05)
 
         def along(a0, a1, n_=40):          # a seam's own line, a finger over the skins
             Q = [np.array(a0)*(1-t)+np.array(a1)*t for t in np.linspace(.012, .988, n_)]
@@ -657,8 +657,7 @@ def _within(l, w, h, door=True):
                                                          (sk["A"][0], sk["A"][1], .060, .036, .0086), (sk["E"][0], sk["E"][1], .060, .036, .0086),
                                                          (sk["B"][3], sk["B"][2], .062, .044, .0086), (sk["C"][3], sk["C"][2], .062, .044, .0086), (sk["A"][0], sk["A"][3], .070, .044, .0086), (sk["B"][0], sk["B"][3], .070, .044, .0086))):
             L_, N_ = along(a0, a1)
-            from lite import drape          # a lip where two skins meet, drawn in at each stitch, and thongs over it
-            drape.seam(far, L_, N_, REED, every*1.15, across*2.3, r_*1.15, .014, np.array([.66, .46, .30])*(1. if j < 5 else .85), .30, seed=j+s*7+20)
+            worked.seam(far, L_, L_, N_, r_*1.25, every*1.10, across*1.35, np.array([.72, .52, .36])*(1. if j < 5 else .85), j+s*7)
         T_ = np.linspace(-.06, 1.06, 13)          # where a seam gave, a thin pale skin behind it
         back_ = np.array([[F.place(a*(1-t)+b_*t, s*(lo_*(1-t)+hi_*t), -span_(a*(1-t)+b_*t, lo_*(1-t)+hi_*t)+.004, l, w, h)*k for t in T_] for (a, b_, lo_, hi_) in ((.284, .470, .625, .715), (.284, .470, .642, .752), (.284, .470, .659, .790))])
         g_ = np.cross(back_[0, 1]-back_[0, 0], back_[1, 0]-back_[0, 0]) @ np.array([0, -s, 0]) < 0
@@ -789,7 +788,7 @@ def _crown(m, at, x0, x1, l, r=.27, seed=3):
             P.append(g)
             C.append(t)
         C = np.clip(np.array(C), .05, 1)[..., None]
-        beasts.skin(m, np.array(P), leviathan.OLD, "wide", even=True, up=.5, out=lambda p_: V(0, p_[1], p_[2]-roof(p_[0])-.05), tone=C*np.array([.66, .56, .43])*(1-(1-C)*np.array([0, .12, .25])))
+        beasts.skin(m, np.array(P), leviathan.OLD, "third", out=lambda p_: V(0, p_[1], p_[2]-roof(p_[0])-.05), tone=C*np.array([.66, .56, .43])*(1-(1-C)*np.array([0, .12, .25])))
         for s in (-1, 1):          # a knob on either side, where its arm goes into the wall
             b = V(x-L*.20, s*k*1.10, roof(x-L*.2)-.10)
             weave.rock(m, b+V(0, s*.05, .0), (.085, .12, .075), leviathan.OLD, "third", np.array([.50, .42, .32])*e.uniform(.8, 1.1), i*2+s+40, cut=0, n=5, rough=.10)
@@ -826,7 +825,7 @@ def jaw(l=6.4, w=3.4, seed=0):
     """The lower jaw, laid flat for a landing: two bones that meet at +x, their teeth standing along them, planks between."""
     m = Mesh()
     for s in (-1, 1):
-        C, _ = beasts.bone(m, [V(-l/2, s*w/2, .10), V(-l*.1, s*w*.50, .12), V(l*.3, s*w*.27, .16), V(l/2, s*.12, .30)], [.30, .26, .22, .16], leviathan.OLD, "smooth", 14, knob=(1.4, None), seed=s+1, step=.22, col=np.array([.62, .55, .44]))
+        C, _ = beasts.bone(m, [V(-l/2, s*w/2, .10), V(-l*.1, s*w*.50, .12), V(l*.3, s*w*.27, .16), V(l/2, s*.12, .30)], [.30, .26, .22, .16], leviathan.OLD, "third", 14, knob=(1.4, None), seed=s+1, step=.22, col=np.array([.62, .55, .44]))
         ph = s*1.3+seed          # the knuckle it turned on: two worn heads side by side on one neck, a hook of bone behind, hollows where the cords pulled
         limb = [((-l/2+.55, s*w/2, .10), (-l/2+.05, s*(w/2-.05), .16), .27, .22), ((-l/2-.02, s*(w/2-.36), .13), (-l/2-.10, s*(w/2-.10), .20), .19, .27), ((-l/2-.10, s*(w/2-.10), .20), (-l/2-.05, s*(w/2+.24), .17), .25, .24),
                 ((-l/2-.05, s*(w/2+.24), .17), (-l/2+.10, s*(w/2+.44), .06), .22, .12), ((-l/2+.05, s*w/2, .16), (-l/2+.42, s*(w/2+.12), .52), .22, .10), ((-l/2+.30, s*(w/2-.18), .10), (-l/2+.75, s*(w/2-.24), .30), .16, .07)]
@@ -841,7 +840,7 @@ def jaw(l=6.4, w=3.4, seed=0):
             g2 = np.clip(1.6*k[:, 2]-.5+.8*np.sin(p[:, 0]*7+ph)*np.sin(p[:, 1]*8+p[:, 0]*3), 0, 1)[:, None]
             low = np.clip((.26-p[:, 2])/.30, 0, 1)[:, None]
             return (1-g2*np.array([.64, .58, .66]))*(1-low*np.array([.50, .56, .64]))
-        beasts.carved(m, knuckle, V(-l/2-.5, s*w/2-.75, -.25), V(-l/2+.95, s*w/2+.75, .75), .034, 1300, leviathan.OLD, "smooth", (1, .3, 0), np.array([.58, .51, .40]), moss, keep=lambda p: p[:, 2] > -.22, deep=.07, dark=.75, seed=s+7)
+        beasts.carved(m, knuckle, V(-l/2-.5, s*w/2-.75, -.25), V(-l/2+.95, s*w/2+.75, .75), .034, 1300, leviathan.OLD, "third", (1, .3, 0), np.array([.58, .51, .40]), moss, keep=lambda p: p[:, 2] > -.22, deep=.07, dark=.75, seed=s+7)
         for k in range(8):
             p = V(*[np.interp(-.15+k/8*.62, [-.5, -.1, .3, .5], [a[i] for a in (V(-l/2, s*w/2, .3), V(-l*.1, s*w*.5, .32), V(l*.3, s*w*.27, .34), V(l/2, s*.12, .4))]) for i in range(3)])
             beasts.fang(m, p-Z*.12, V(.03, s*.06, 1), (.74, .52, .62, .40)[k % 4], (.10, .075, .09, .065)[k % 4], leviathan.OLD, "fifth", bend=V(-.16, -s*.03, 0), seed=k, blunt=.4 if k == 5 else 0, sides=8, rings=6)
@@ -1515,6 +1514,6 @@ def spoils(w=1.7, high=2.0, seed=0, who=NAGA):
 def drumseat(r=.222, high=.41, seed=2):
     """A joint of a great backbone stood on its end to sit on: dished by use, a waist, four stout arms for feet, the hole the cord ran through low down."""
     m = Mesh()
-    beasts.stool(m, r, high, 4600, leviathan.OLD, "smooth", seed, np.array([.56, .51, .43]))
+    beasts.stool(m, r, high, 4600, leviathan.OLD, "third", seed, np.array([.56, .51, .43]))
     m.solid((0, 0, high/2), (r*2.2, r*2.2, high))
     return m

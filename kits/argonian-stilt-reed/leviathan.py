@@ -178,34 +178,13 @@ def half(front):
     return pick(c), pick(z), pick(s)
 
 
-def calm_bone(shape, px, seed=3, base=(176, 158, 124)):
-    """Great bone seen as a surface and not as a grain: close and smooth, blotched brown where it was wet, bleached where it was rubbed, eaten into clusters of pits, split by a few long cracks.
-    It looks the same whichever way it is laid, so it may be drawn a little either way. (colour, height, shine)"""
-    h, w = shape
-    k, s = w/px, seed*173
-    N = lambda i, lo, hi, b=1.: field.noise(s+i, lo*k, hi*k, b, shape=(w, w))[:h]
-    broad, mid, fine, dust = N(1, .5, 4, 1.2), N(2, 3, 26, 1.1), N(3, 25, 220, .8), N(4, 180, 500, .3)
-    g = np.random.default_rng(s)
-    crack, lip = beast.fissures(shape, [(g.uniform(0, w), g.uniform(0, h), g.uniform(0, 6.3), g.uniform(.15, .7)*px, g.uniform(.0015, .0042)*px+.5) for _ in range(30)], s+9, True, px)
-    eaten = ease(N(5, 1.2, 9, 1.1), .35, 1.3)          # where it is pitted, and nowhere else
-    pit = ease(N(6, 26, 90, .3), 1.05, 2.0)*eaten
-    pore = ease(N(7, 90, 260, .2), 1.3, 2.2)*(.25+.75*eaten)
-    z = .006*broad+.0032*mid+.0007*fine-.007*pit-.0025*pore-.010*crack+.0016*lip
-    b = (np.array(base, 'f4')/255)**2.2
-    c = b*(1+.13*broad+.07*mid+.07*fine+.05*dust)[..., None]
-    c = mix(c, b*np.array([.50, .37, .24], 'f4'), .46*ease(-broad*.9-mid*.7+.35*fine, .25, 2.0))
-    c = mix(c, b*np.array([1.30, 1.32, 1.34], 'f4'), .30*ease(mid+.5*broad+.3*fine, .7, 2.2))
-    c = c*(1-.78*crack-.66*pit-.42*pore-.14*lip)[..., None]
-    return c, z, .17+.16*ease(mid-.4*fine, 0, 1.8)
-
-
 def paint(n=2048):
     C, H, S = np.zeros((n, n, 3), 'f4'), np.zeros((n, n), 'f4'), np.zeros((n, n), 'f4')
     cut = {k: (round(a*n), round(b*n)) for k, (a, b) in ROWS.items()}
     i, j = cut["wide"]
-    C[i:j], H[i:j], S[i:j] = calm_bone((j-i, n), n/4.)
+    C[i:j], H[i:j], S[i:j] = beast.old_bone((j-i, n), n/4., seed=15, cracks=34)
     i, j = cut["old"]
-    C[i:j], H[i:j], S[i:j] = beast.old_bone((j-i, n), n/4., seed=9, cracks=30, grain=.35)
+    C[i:j], H[i:j], S[i:j] = beast.old_bone((j-i, n), n/4., seed=9, cracks=30)
     i, j = cut["raw"]
     C[i:j], H[i:j], S[i:j] = beast.rawhide((j-i, n), n/4., seed=6)
     H = np.nan_to_num(H)
@@ -222,7 +201,7 @@ stock.SIZE["SrSkull"] = 2048
 stock.LOOKS["SrSkull"] = dict(gloss=40, spec=.35, solid="wood")
 stock.mesh.TILE["SrSkull"] = 4.
 #   `old` cut lower for thinner pieces, so that the picture keeps its size round them
-OLD = craft.Stock("SrSkull", {**ROWS, "smooth": (.012, .252), "third": (.562, .662), "fifth": (.667, .727), "tenth": (.732, .762)}, 4., "bone")
+OLD = craft.Stock("SrSkull", {**ROWS, "third": (.562, .662), "fifth": (.667, .727), "tenth": (.732, .762)}, 4., "bone")
 
 
 def sheet(s, u, front):
