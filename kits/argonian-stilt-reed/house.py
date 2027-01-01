@@ -78,7 +78,6 @@ class House:
     tread: object = None              # the wood of its floors within, where feet have kept it paler than the frame
     sky: str = "day"                  # what its windows show from within: a strip of SrDay, day or dusk
     coat: float = 1.                  # how thick its thatch is: each course stands so much prouder of the one under it
-    locks: float = 1.                 # how broad the locks of its thatch are seen from within, where the roof is small: broader, fewer
     drawn: bool = False               # its blinds hang to the sill
     lining: str = None                # what its walls are faced with inside, when that is not what stands outside: "twill"
     gables: tuple = ()                # edges whose wall goes up to the roof: a round-backed house's two ends, where its doors are
@@ -187,10 +186,10 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
             side = -o if inside else o
             r_ = .032 if inside else .038
             if inside:
-                works.pole(m, p+side*.026-Z*.02, p+side*.026+Z*high, r_, who.wood, seed=i+seed+7, sides=6, col=.80, caps=(False, False))
+                works.pole(m, p+side*.026-Z*.02, p+side*.026+Z*high, r_, who.wood, seed=i+seed+7, sides=5, col=.80, caps=(False, False))
                 if high > 1.2 and 0 < i < n:
                     for t in (.24, .70):
-                        craft.bind(m, p+side*.026+Z*(high*t+.05*math.sin(i*2.3+seed)), Z, r_, 2, REED, .012, sides=6, col=.85)
+                        craft.bind(m, p+side*.026+Z*(high*t+.05*math.sin(i*2.3+seed)), Z, r_, 2, REED, .012, sides=5, col=.85)
             else:
                 works.pole(m, p+side*.034-Z*.05, p+side*.034+Z*(high+.02), r_, who.wood, seed=i+seed, sides=5, col=.85, caps=(False, False))
         R_ = chance(("withy", seed, round(L, 2), inside))
@@ -502,7 +501,7 @@ def roof(m, h, z, inside=False, seed=0):
             return
         cuts, s_ = [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13))
         big = np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 45          # a bigger roof is farther off: broader locks, fewer
-        cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.1, across=1) if wide_ else dict(wide=.62, pitch=.45, long=.62, across=1) if big else dict(wide=.36*h.locks, pitch=.27*h.locks)), bays=True, straws=4. if wide_ else 10., root=.34, feet=(.90, .60), coat=.62, col=tint_*soot*(np.array([1.05, .96, .88]) if h.stuff == "wattle" else np.array([1.3, 1.16, 1.04])), seed=s_, tint=tone)
+        cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.1, across=1) if wide_ else dict(wide=.62, pitch=.45, long=.62, across=1) if big else dict(wide=.36, pitch=.27)), bays=True, straws=2. if wide_ else 2.5 if big_ else 6., root=.34, feet=(.90, .60), coat=.62, col=tint_*soot*(np.array([1.05, .96, .88]) if h.stuff == "wattle" else np.array([1.3, 1.16, 1.04])), seed=s_, tint=tone)
     peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15*h.coat, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
     if G:
@@ -566,7 +565,7 @@ def roof(m, h, z, inside=False, seed=0):
                         if burnt:
                             cross(m, line[e], V(*(b-a), 0), f[t+1]-f[t-1], inward, .040, REED, seed=e+t, fine="near" if t == 1 else True, back=r0+.02)
                         else:
-                            cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=None if wide_ or (big_ and t > 2) else "near" if t == 1 and e % 2 else t <= (1 if big_ else 2))
+                            cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=None if wide_ or (big_ and t > 1) else "near" if t == 1 and e % 2 and not big_ else t <= 1)
         for q in K:
             craft.bind(m, q-Z*.02, Z if len(K) == 1 else K[1]-K[0], r0*2.1, 5, REED, .016, sides=9, col=.85)
         if len(K) > 1:
@@ -758,7 +757,7 @@ def posts(m, h, z0, z1, inside, seed=0):
             works.pole(m, q+Z*(z0-.12), q+Z*(z1+.02), .095 if not s else .075, wood, seed=i*9+int(s*5), sides=8, col=.92, taper=.95, caps=(False, False))
             if not s:
                 for t in (z0+.28, z1-.30):
-                    craft.coils(m, q+Z*t, .095, 3, REED, .021, 8, 1., i) if n < 7 and inside and L < 6 else craft.bind(m, q+Z*t, Z, .095, 4, REED, .015, sides=7)
+                    craft.coils(m, q+Z*t, .095, 3, REED, .021, 8, 1., i) if n < 7 and inside and L < 6 and h.who.trim != "spike" else craft.bind(m, q+Z*t, Z, .095, 3 if h.who.trim == "spike" and inside else 4, REED, .015, sides=5 if h.who.trim == "spike" and inside else 7)
                 if h.who.trim == "spike" and h.who.dark and not (inside and h.wash):          # rings of white paint, in threes
                     for t, r_ in ((z0+.60, .034), (z0+.67, .018), (z0+.72, .010), (z1-.62, .034), (z1-.69, .018), (z1-.74, .010)):
                         craft.turned(m, q+Z*(t-r_), Z, [(0, .101), (2*r_, .101)], BEAST, "bone", sides=8, col=1.25, cap=False)

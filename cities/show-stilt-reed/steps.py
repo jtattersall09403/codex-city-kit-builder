@@ -4,7 +4,7 @@ import finery
 from base import *  # noqa: F403
 
 HALL = House(COAST, square(7.2, 9.6), [Door(0, 3.6, wide=1.2), Win(1, 2.0), Win(1, 7.6), Win(3, 2.45), Win(3, 7.15), Win(2, 2.0), Win(2, 5.15)], roof="flare", over=1.0, pitch=1.02, high=2.7, seed=21, lining="twill", drawn=True, hatch=(-3.4, .2, -2.2, 4.3), smoke=True)
-ROSE = House(COAST, square(4.2, 5.4), [Door(0, 1.3), Win(0, 3.15, wide=.8), Win(1, 3.45), Win(3, 2.0), Win(0, 2.1, 1, 1.4, .95), Win(1, 1.6, 1), Win(3, 3.6, 1), Win(2, 2.1, 1)], roof="flare", over=.85, pitch=1.2, high=2.6, floors=2, wall="plaster", seed=22, locks=1.18, drawn=True, up=(.9, -.12, 1.95, 1.94))
+ROSE = House(COAST, square(4.2, 5.4), [Door(0, 1.3), Win(0, 3.15, wide=.8), Win(1, 3.45), Win(3, 2.0), Win(0, 2.1, 1, 1.4, .95), Win(1, 1.6, 1), Win(3, 3.6, 1), Win(2, 2.1, 1)], roof="flare", over=.85, pitch=1.2, high=2.6, floors=2, wall="plaster", seed=22, drawn=True, up=(.9, -.12, 1.95, 1.94))
 V1, V2 = (0., 0.), (12.2, 8.4)
 ZH, ZR, ZL = 3.6, 6.0, 1.2
 RO = (-10.2, 4.2)
