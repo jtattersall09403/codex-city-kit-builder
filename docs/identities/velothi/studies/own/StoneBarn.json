@@ -1,0 +1,751 @@
+{
+ "renders": [
+  "yard254netch-farm-1.jpg",
+  "yard254netch-farm-2.jpg",
+  "yard254netch-farm-3.jpg",
+  "yard254netch-farm-4.jpg",
+  "yard254netch-farm-5.jpg",
+  "yard254netch-farm-6.jpg",
+  "yard254netch-farm-7.jpg",
+  "yard254netch-farm-8.jpg"
+ ],
+ "renders_sha": [
+  "0e8ea93956d467b65d3bd3e105a60ffd5029544b921058fa046824a9a5be687b",
+  "00057a45571d62e58c4fb43fdc2d6d87c04f47a1068ca6e2407b7d94a6c0c8c3",
+  "4b29c93b47dd9eb0aaaccbc27395c44d573587895dc8f6f4419f343b47c42197",
+  "22a24f215ff5a82fc2b9ef30006bc22c5dd2c0e879737fb53c2af0a08060f104",
+  "cacc202b588b89770a4e091c5b7a3f1e0d3fee05c168499463b73451b904ef6f",
+  "6bbc5c9ec11544093f043ef79e3f46d1c16b92103819cc3cddc7712c52efc549",
+  "2b354e0ce7fcca11420fc08ee1b640e0fa1d10f589d3c6ce43de1faf4eae8f16",
+  "1364af34464a6be7f8e2c4a79409b6f8c28395aaeeb3d295780ca898ae7ffc5a"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "Full span has deep-set stone, split and patched timber and layered bases. Wall faces vary a little less in relief."
+  },
+  {
+   "render": 2,
+   "score": 98,
+   "says": "The paired cheeks, pins, spotted metal and individual roof beds hold up at close range."
+  },
+  {
+   "render": 3,
+   "score": 97,
+   "says": "Visible split ends of pins and folded straps add depth. The long beam has less edge wear."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "Worn pier courses, recessed sill and detailed brace ends carry the corner. Wall joints are softer than the study."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "Grain checks, overlapping joint pieces and uneven slab relief hold up. The lintel seat is less clear."
+  },
+  {
+   "render": 6,
+   "score": 98,
+   "says": "Scroll bracket, hanging links, caged lamp and chipped pier give this corner ample depth."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "Weathering, edge chips and grit in recessed beds carry the paving. The tops are more uniform in wear."
+  },
+  {
+   "render": 8,
+   "score": 96,
+   "says": "Moulded surround, ring and riveted tracery give the door depth, with less grain wear on the leaf."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Left sill and post at eaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Left roof brace and paired pale jaws",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Matching right brace and stone courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right slit and sill above beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Peg board and braced upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Rear corner pier and tie beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Rope rack and right corner support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Ropes and empty hooks beside post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Post foot against stepped curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Open flags with worn edges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Uneven flags at rear plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Right post and capped stone base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Offset pale ceiling blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Strap over pale diagonal cheek",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Right brace and riveted collar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Roof stones below beam junction",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Dark crossbeam above slit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Centre plate and split pin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Bolted splice and wooden peg",
+   "wrong": [],
+   "small": [
+    "Adjacent wooden pins have the same slot angle and grain."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Glossy beam under eaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Banded pier receiving brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Far central strap over rope rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Rear beam bearing on right brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Bolted knee by sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Mottled blocks and raised seams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Left cheek and standing timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Crossing rafters and brace end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Long rafter under roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Long wood checks and beam underside",
+   "wrong": [],
+   "small": [
+    "Pinpricks of light along the underside of the beam at high magnification."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Bolted top block and folded strap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Peg and tapering wood splits",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Window head below roof plate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Back tie and stained wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Second central tie bracket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "End fasteners and corner pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Window ledge behind beam shoe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Checked beam over brown masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Strapped beam end and pins by slit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Deep projecting stepped sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Metal collar around pale cheek pieces",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Dark jointed wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Pier head taking diagonal timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Metal on cap beside stained wall",
+   "wrong": [],
+   "small": [
+    "Wall joint edges soften compared with the adjacent pier stone."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Post splice beside yellow stain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Short peg rail on stonework",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Rail end and light pier course",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Stacked corner blocks and thin infill stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Wood post past wall seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Strap at diagonal end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Window cap against long timber",
+   "wrong": [],
+   "small": [
+    "The window cap appears inset into the timber with only a thin strip of wood between cap and jamb."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Lit vault joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Diagonal rafter and roof slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Grain splits below wall courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Pale joint cheeks and bolt row",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Upper end of brace by window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Stone window head and jambs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Shaded brown wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Staining below beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Bolted end support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Deep slit sill over blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Window sill and shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Double straps beneath tie end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Slit jamb and corner upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Long checked tie and end block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Rope rail and pegs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Post knee between ropes and lamp bracket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Chain hung lantern and corner bearing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Basket and bucket handles on hooks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Rope tails above empty rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Clear post shaft by wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Lamp finial by stacked stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Bucket and basket clear of wall base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Peg strip and post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Second post meeting curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Banded corner pier foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Four rope loops above plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Floor meeting left base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Uneven flag joints near post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Broad rows of raised paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Narrower stones along right side",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Small chip on mottled flag",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Loose fragments in crossing joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Pale edge and recessed bedding",
+   "wrong": [],
+   "small": [
+    "Surface grain streaks down the short vertical edges of the flags."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Grainy paving face with dark seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Corner brace and basket rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Broom hook and arch crown",
+   "wrong": [],
+   "small": [
+    "The moulding takes a few angular turns near the crown."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Top straps below beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Pier and diagonal under beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Bucket and basket over curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Hanging broom clear of door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Door pull and rope rack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Right pier between capped courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Metal shoe and edge paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Left jamb and threshold flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Uneven sill below door strap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Right pier foot on paving",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The open floor, joints from the ridge into the posts and pier shoes, slit windows, swept wheel beds, wall fittings, bolt and door are all seen at working distance."
+}

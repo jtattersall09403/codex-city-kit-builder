@@ -1,0 +1,753 @@
+{
+ "renders": [
+  "yard225silk-courts-1.jpg",
+  "yard225silk-courts-2.jpg",
+  "yard225silk-courts-3.jpg",
+  "yard225silk-courts-4.jpg",
+  "yard225silk-courts-5.jpg",
+  "yard225silk-courts-6.jpg",
+  "yard225silk-courts-7.jpg",
+  "yard225silk-courts-8.jpg"
+ ],
+ "renders_sha": [
+  "b4786828ec29e305028277b21eae72595ad55fc2131a35bab46a0e94bf5660de",
+  "18b0e33fc5bc220ed389230d983c906775a6cf592f7e093827795d927c008cca",
+  "67af12f388e9e6adbe6e9192995fffd0567c13d368d8e01e02c0d2c25808d4fc",
+  "969a56e5e56f2378e57894581ad39a42c3976b3c7c939306397ae9683b9a74ba",
+  "82b7172db96340cc1f0479d8efcc9f4e845bb00e43d7850be5078e41fcde4bb5",
+  "81442acf79ad695ea66387653290951f1ffcb520a4ac175af6052a489b0385a5",
+  "0a7c6d9f25edef65452dea92a1d04a7564f47fb508247f8d55cac77fd0552a4e",
+  "6b6d4e467c5f71fb45387d43aa22969dc3bbca3f25237960206ab975b76c8e1e"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "The silk has a clear dipping rim, fine tears and openings. Uneven flags, bound posts and the succession of lamps and carved arches hold detail into the gate."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "The post bindings, layered translucent shelter, fitted lamps and stocked stone table carry the close view. The lowest hem is slightly less ragged."
+  },
+  {
+   "render": 3,
+   "score": 97,
+   "says": "Individual chain links, cage bars and glass, recessed brick, trailing stems and webs at different depths give the niche comparable richness."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "Grained boards, green wear on ironwork, projecting web bars and ring carry the view. The foreshortened silk loses some fine thread detail."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "The changing flutes, exposed broken core, carved bands, clusters of leaves and suspended strands give depth even between ribs."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "Strong rim around the silk opening and deep stepped arches with separate shoots and broken ends. The intact crowns are a little cleaner than the study."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "The weathered fan relief, wood grain, joint lines, rubble and curb cracks are distinct at foot level. Less variety in leaves along the stems."
+  },
+  {
+   "render": 8,
+   "score": 96,
+   "says": "The long hem and bound holes show tension above loose strands across the entrance. Lamp recess, hinged gate, stall and broken arcades each have depth and distinct materials."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "High web above roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Torn high web over coping",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Openings in curved silk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Flowered rib catches upper threads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Lamp and tied post at roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Low web corner over table and door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Lamp beside filaments and green rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Vines against pierced arcade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Reeds before pots and tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Crate by post and broken paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Weeds in cracked paving at curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Fluted foot and view into garden",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Silk tied under roof edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Hanging lamp behind low web",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Hanging foliage over torn silk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Rope and pins on cap",
+   "wrong": [],
+   "small": [
+    "The rope changes colour abruptly at the front join."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Dark carved overhang",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Hanging web behind fruit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Red lantern beside studded gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Pull ring by stone post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Jar beside ribbed jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Stool between jars and table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Crate and sacks near table leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Sack behind masonry post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Tips of trailing vines over wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Vines crossing stone niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Fern hanging beside chipped arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Block wall above silk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Cord below carved parapet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Looping stems before recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Lamp cage on linked chain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Leaf mass and loose threads against molding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Web against sloping moulding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Creeper across ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Arch foot on striped sill",
+   "wrong": [],
+   "small": [
+    "The striping on the sill top follows the moulding a little too exactly."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Dangling roots against lit web",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Lit underside of low web",
+   "wrong": [],
+   "small": [
+    "A few threads widen into rectangular bands at the upper edge when enlarged."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Strands beside metal door rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Gate by web relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Masonry over chain and arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Silk down wall corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Weathered metal and planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Gate frame and moulding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Caged lamp above inscribed slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Cups before curtain of silk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Pull ring and lower strap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Lower hinge beside flower bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Carved recess and ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Hanging stem beside gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Web anchor on moulded curve",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Creepers across carved band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Trees beyond parapet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Sconce by bronze gate rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Short snapped rib and wall web",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Fluted shaft and fan pattern",
+   "wrong": [],
+   "small": [
+    "Repeated dark pitting on adjacent fan motifs."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Vine shoots above low wall near broken stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Door edge and stone footing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Twining stems at short rib base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Leaves beside relief panels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Stepped parapet and garden",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Layered strands against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Bound opening in stretched silk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Pointed arch and flowers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Trailing stems beneath high span",
+   "wrong": [],
+   "small": [
+    "Bare tip of the shoot at right is very straight."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Web across gateway above lamps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Nested ribs with flowering tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Broken fluting under leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Underside of outer arch by trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Gate bottom over old paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Carved arches with climbing stems",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Shrub behind close rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Wall between outer feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Web over decorated entrance",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Bloom on narrow arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Tendrils by worn fan ornament",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Palm framed by stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Two lamps and open gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Slender shoots on nested ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Fan carving next to trunk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Broken arch behind garden",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Tufts beside cracked path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Rough stones at rib feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Leaves against near trunk",
+   "wrong": [],
+   "small": [
+    "One leaf seen edge on seems detached by a sliver."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Wall step by flowers",
+   "wrong": [],
+   "small": [
+    "Close coping corners are unusually crisp."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Silk over lamp recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "High silk hole and cord over coping",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Dipped web margin above battlements",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Flowers where silk meets arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Post binding and web under sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Webbed gateway and lit stall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Door leaf beside webbed arcade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Broken rib and carved face",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Crate before stool and table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Sacks by uneven path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Door foot and path at curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Low wall and stones against rib",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "From the path to the far gates, the watch interior and recess, leaf fittings and both faces of the ribs cover the walls, broken arches and low and high veils close up."
+}

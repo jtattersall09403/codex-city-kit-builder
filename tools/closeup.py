@@ -145,7 +145,7 @@ def judged(f):
 def keep(d, table, names):
     """Several readers end at once: each waits for the list in turn."""
     import fcntl
-    with open(Path(table).resolve().parent/'.keep.lock', 'w') as l: fcntl.flock(l, fcntl.LOCK_EX); return _keep(d, table, names)
+    with open(Path(table).resolve().parent/'.keep.lock', 'w') as l: fcntl.flock(l, fcntl.LOCK_EX); short = _keep(d, table, names); import scores; scores.told(table); return short          # the kit's row in the register says its latest score
 
 
 def _keep(d, table, names):

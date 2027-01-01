@@ -1,0 +1,193 @@
+{
+ "leave": "Keep the stripping of the place visible. The removed armour leaves empty hooks. The workers are packing goods into lidded cases. Crates, sacks, pallet, worktables and tools use measured held stand-ins. Judge the placement, leave their proxy surfaces out.",
+ "study_sha": "b3c38b66383fb7b6431ca3ff85fdc7f90cf480e0f0294d906bd48e9e2e291edd",
+ "renders": [
+  "yard228high-doors-1.jpg",
+  "yard228high-doors-2.jpg",
+  "yard228high-doors-3.jpg",
+  "yard228high-doors-4.jpg",
+  "yard228high-doors-5.jpg"
+ ],
+ "renders_sha": [
+  "1a31e0372dfd53585de501ba050637785b32724b5661c6e333bfb72ae375f2d3",
+  "24961ab4cab597c5b23ca030e2e64656ca6597e5708185b6de21d91159466e4c",
+  "44abe2f86d0a30b0036e662ea93b09c05f5c0618c20b47e585fd6bd760ee07e4",
+  "c6f0355522a0480897678a4b3d3b247f3aacdd986b4312c3591e38937459f11e",
+  "e2b56b5beb2dd87759a317ace9360d29f7f35ab5bd6b2367e359b0b8920192aa"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "The long run of moulded vaults, suspended ribbed shells with stirrups, lantern cages, packed goods and worked crescent give comparable depth and fullness. The near pier has thinner, more regular breaks in its surface."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Pointed red niches with carved floral tablets and double rims beneath the vault",
+   "ours": [
+    4.4,
+    1,
+    5.5,
+    3.5
+   ],
+   "render": 3,
+   "there": "A recessed red field with stepped stone borders and a raised flowering stalk.",
+   "says": "The deep leaf facets and multiple reveals compensate for a plainer tablet surface.",
+   "score": 98
+  },
+  {
+   "square": "A2",
+   "shows": "Suspended lantern with streaked panes, wire cage, finials and chain",
+   "ours": [
+    4.5,
+    0,
+    5.55,
+    2.2
+   ],
+   "render": 1,
+   "there": "A suspended pointed lamp with diagonal braces and scalloped panes.",
+   "says": "The layered cage and patterned glass are more intricate here.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Stepped ribs curving around the vaulted ceiling with individual block joints",
+   "ours": [
+    4.6,
+    0,
+    7,
+    3.7
+   ],
+   "render": 1,
+   "there": "Jointed ribs with triple mouldings spring from the wall around rough ceiling blocks.",
+   "says": "Similar depth and stone variation, with slightly angular curves close up.",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "Wall cornice and fluted pier with broad spalled patch above the rack",
+   "ours": [
+    6.35,
+    0,
+    8.3,
+    4
+   ],
+   "render": 1,
+   "there": "Rounded pier courses beneath fluting, with narrow angular fissures beside the cornice.",
+   "says": "The study has broad losses exposing coarse stone and smaller chips along the crack. Our fissures read as thin projecting strips.",
+   "score": 86
+  },
+  {
+   "square": "B1",
+   "shows": "Hollow corrugated shell end edged in green-flecked bronze with fine swirling marks",
+   "ours": [
+    0,
+    3.7,
+    2.6,
+    7.3
+   ],
+   "render": 1,
+   "there": "Deeply folded shell end with a riveted patinated frame and dense grain.",
+   "says": "The study has finer curls in the grain but ours adds a substantial curved binding and studs.",
+   "score": 97
+  },
+  {
+   "square": "B2",
+   "shows": "Sagging studded rim, ribbed shell flank and second suspended shell",
+   "ours": [
+    2.4,
+    4,
+    5,
+    7.5
+   ],
+   "render": 1,
+   "there": "Ribbed slings crossed by straps with pivots and suspended stirrups.",
+   "says": "The ribbing is equally full and the extra fittings add depth at the strap ends.",
+   "score": 99
+  },
+  {
+   "square": "B3",
+   "shows": "Distant stepped crescent dais and pointed recess beyond bundles, jars and crates",
+   "ours": [
+    3.6,
+    1,
+    6.2,
+    4.8
+   ],
+   "render": 3,
+   "there": "A layered crescent with inset segments and a metal boss above the stepped lintel.",
+   "says": "More relief and varied materials in the crest and its mounting.",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "Bronze rack with upturned hooks and armour beside a chipped pier",
+   "ours": [
+    5,
+    1.2,
+    9,
+    8
+   ],
+   "render": 4,
+   "there": "Boarded rack with capped hooks, riveted loops, buckles and oxidised brass uprights.",
+   "says": "Comparable joint and fastener detail. Removed armour and deliberate empty hooks excluded.",
+   "score": 98
+  },
+  {
+   "square": "C1",
+   "shows": "Silt thinning into broken lines over flags below the shell belly",
+   "ours": [
+    0,
+    6.7,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "Uneven joints and chipped flags under the shell meeting a broken trail of fines.",
+   "says": "The stone edges and small fragments carry comparable wear, with softer marks on the flag faces.",
+   "score": 95
+  },
+  {
+   "square": "C2",
+   "shows": "Cracked silt with ragged edges exposing paving in the central aisle",
+   "ours": [
+    1.3,
+    6.3,
+    5,
+    10
+   ],
+   "render": 5,
+   "there": "A rippled deposit over paving with a winding split and small loose chips.",
+   "says": "The study shows more flaking across the aisle. Here most of the chips line one narrow split and the margins are smoother.",
+   "score": 92
+  },
+  {
+   "square": "C3",
+   "shows": "Strapped pack and bedroll beside plank crate and bench on worn flags",
+   "ours": [
+    4.2,
+    4.8,
+    7,
+    9.9
+   ],
+   "render": 5,
+   "there": "Scratched and pitted flags at a cluster of tied sacks, crate and lidded chest.",
+   "says": "Similar paving wear and density of packing along the wall. Only placement counts for the loose goods.",
+   "score": 97
+  },
+  {
+   "square": "C4",
+   "shows": "Lower rack pegs, rolled goods, greaves and deeply flaked pier base",
+   "ours": [
+    6.55,
+    4.3,
+    8.7,
+    8.6
+   ],
+   "render": 5,
+   "there": "Rounded lower courses beside brass hooks, with a few angular flakes along the seams.",
+   "says": "The study pier has broken patches with rough centres and branching cracks across the corner. Our flakes have thin straight lips over smooth stone.",
+   "score": 88
+  }
+ ],
+ "whole_sha": "c35c98d20fd6fc562fd394b2e0d18a0267f95e3b6d19d68d131ea7443462f301"
+}

@@ -1,0 +1,13 @@
+{"room": "Catchers", "kind": "works", "whose": "the hackwing catchers", "about": "a wait for the birds to settle, beneath the fallen house", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "nets", "piece": "stack of crates", "role": "store", "put": {"fills": "nets.spot"}, "user": "the hackwing catchers", "why": "nets stored out of the spray", "pose": [-2.025, -2.525, -0.004, 1.5708], "form": "ArgoniaOwn.esp:0F70C0"},
+  {"id": "twine", "piece": "small crate", "role": "store", "put": {"fills": "twine.spot"}, "user": "the hackwing catchers", "why": "twine and needles", "pose": [-0.875, -2.675, -0.004, 2.9416], "form": "ArgoniaOwn.esp:0F70BF"},
+  {"id": "wash", "piece": "store barrel", "role": "store", "put": {"fills": "wash.spot"}, "user": "the hackwing catchers", "why": "water from the beach", "pose": [2.025, 2.525, -0.004, 6.2832], "form": "ware:OakBarrelStore"},
+  {"id": "bait", "piece": "tied sack", "role": "store", "put": {"fills": "bait.spot"}, "user": "the hackwing catchers", "why": "fish heads for bait", "pose": [-0.975, 2.775, -0.004, 3.3416], "form": "ware:TiedSack"},
+  {"id": "strap", "piece": "tied sack", "role": "store", "put": {"fills": "strap.spot"}, "user": "the hackwing catchers", "why": "spare straps", "pose": [-1.625, 1.475, -0.004, 2.5916], "form": "ware:TiedSack"},
+  {"id": "board", "piece": "small table", "role": "table", "put": {"fills": "board.spot"}, "user": "the hackwing catchers", "why": "a dry place for the hooks", "pose": [-1.995, -0.275, -0.004, 1.5708], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "hooks", "role": "goods", "put": {"on": "board"}, "goods": "tools", "owner": "the hackwing catchers", "amount": "full", "items": ["Skyrim.esm:01397E", "ccBGSSSE037-Curios.esl:000827", "Skyrim.esm:0800E4", "Skyrim.esm:0319E3"], "why": "knife, wax, leather and a cup"},
+  {"id": "watch", "piece": "stool", "role": "seat", "put": {"fills": "watch.spot"}, "user": "the hackwing catchers", "why": "watching the fire", "pose": [1.855, 0.275, -0.004, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "box", "piece": "dunmer box", "role": "container", "put": {"fills": "box.spot"}, "owner": "the hackwing catchers", "why": "what they took from the first tomb", "contents": "stock", "lock": 1, "pose": [0.675, 2.765, -0.004, 6.2832], "form": "Journey to Baan Malur.esp:318165"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the gap for carrying a full net"}]}

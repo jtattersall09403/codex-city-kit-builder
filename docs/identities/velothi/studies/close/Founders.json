@@ -1,0 +1,193 @@
+{
+ "leave": "Keep the vault closed except for the return to the wet landing. The robbers deliberately shut both cases on their loot. Chests, urns, dishes and helmet use measured held previews. Their position and number count, the preview geometry does not.",
+ "study_sha": "1eeabf4bf3dde949acb6ba03d3bbf3f8ed4c98f77b4f095fdcb44721db0e30b7",
+ "renders": [
+  "yard245ash-street-1.jpg",
+  "yard245ash-street-2.jpg",
+  "yard245ash-street-3.jpg",
+  "yard245ash-street-4.jpg",
+  "yard245ash-street-5.jpg"
+ ],
+ "renders_sha": [
+  "e242b904c0222e3bf659159adb2e22e569041b23c5870ad66fb30a154fd3b935",
+  "6c63801fac530298fa4a7af5f1e255a1aa98150e0a8562f96936e61036abb74a",
+  "edc862079c1b523d6ebf583764e6f72f780af33f366a86ab1a6e3a6987c6f8c3",
+  "42d51f94e6b3841993e69b7dcf149c04a84321c898ee42769dcc08db30ed4876",
+  "0086c7be90df5d2bb292e784a7535b72c5d8e7471e6460de9e2fea58c7aa7dad"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "Fluted vault ribs, shell capitals, packed recesses, inlaid pavement and branching memorial tablets sustain the detail across the room. The study has finer wear at cloth folds and stone edges."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Rough arch, squared capitals and a green wave frieze beneath curving ribs",
+   "ours": [
+    0,
+    0,
+    2.6,
+    3.8
+   ],
+   "render": 1,
+   "there": "Stepped arch and shell capital under a bronze wave band",
+   "says": "The layered stone cuts and projecting fan balance smoother edges on the band.",
+   "score": 96
+  },
+  {
+   "square": "A2",
+   "shows": "Domed courses gather between deep ribs above a stepped carved cornice and chain",
+   "ours": [
+    2.3,
+    0,
+    4.45,
+    3.65
+   ],
+   "render": 1,
+   "there": "Fluted ribs span coursed blocks crossed by carved rings",
+   "says": "The rings and collars give the dome extra depth and varied carving.",
+   "score": 97
+  },
+  {
+   "square": "A3",
+   "shows": "Linked chain and star of framed translucent triangular panes with gold scrolls above cloth rod",
+   "ours": [
+    4.35,
+    0,
+    5.7,
+    3.4
+   ],
+   "render": 1,
+   "there": "A chained star with open triangular tracery and red core",
+   "says": "The nested metal rays and circular lattice match the richness of the pane scrolls.",
+   "score": 99
+  },
+  {
+   "square": "A4",
+   "shows": "Carved frieze turns over arch and stepped pier head at foot of vault",
+   "ours": [
+    7.4,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "there": "Recessed arch mouldings and fan capital meet a gilded band",
+   "says": "Crisp projecting layers compensate for the repeated patina spots.",
+   "score": 95
+  },
+  {
+   "square": "B1",
+   "shows": "Arched return with layered openings and lamps",
+   "ours": [
+    2,
+    1.95,
+    4,
+    7
+   ],
+   "render": 2,
+   "there": "Pointed portal with incised webs, riveted straps and ring pull",
+   "says": "The return is richly worked through the reveal and hardware. The closed vault is intentional.",
+   "score": 97
+  },
+  {
+   "square": "B2",
+   "shows": "Two oval bays of graduated lidded urns on three levels and a caged pendant",
+   "ours": [
+    0.7,
+    0,
+    9.5,
+    9.5
+   ],
+   "render": 5,
+   "there": "Deep bay with corbelled inscribed shelf and two tiers of funerary vessels",
+   "says": "The bracket arches and grouped offerings give comparable depth and fullness.",
+   "score": 96
+  },
+  {
+   "square": "B3",
+   "shows": "Faded torn sun cloth over framed round tablets incised with branching leaves beside ruby lamp",
+   "ours": [
+    4,
+    3.35,
+    6,
+    6.6
+   ],
+   "render": 1,
+   "there": "Seven framed leaf reliefs below torn folds between cage lamps",
+   "says": "Raised ribs and fan terminals give the tablets more relief, with less fading on the banner.",
+   "score": 97
+  },
+  {
+   "square": "B4",
+   "shows": "Broad and narrow urns, gilded leaves, finials and bands inside deep twin niches",
+   "ours": [
+    4.4,
+    2.45,
+    10,
+    6.55
+   ],
+   "render": 2,
+   "there": "Two bays with varied vessel groupings divided by bundled shafts",
+   "says": "Full shelves and multiple carved bands on the pier hold up against the denser urn rows.",
+   "score": 96
+  },
+  {
+   "square": "C1",
+   "shows": "Open engraved chests with hanging beads, bunched cloth, fallen vessel and spilled coins",
+   "ours": [
+    2,
+    3,
+    7.4,
+    9.6
+   ],
+   "render": 3,
+   "there": "Two shut cases flank a flat torn textile and a trail of loot",
+   "says": "The spill is full but the textile lies stiff and flat beside the cases. The study has fabric bunched into overlapping creases.",
+   "score": 91
+  },
+  {
+   "square": "C2",
+   "shows": "Chipped octagonal slab on recessed wave panels with bronze floor border, dish and sprig",
+   "ours": [
+    1.7,
+    6.7,
+    5.1,
+    10
+   ],
+   "render": 2,
+   "there": "Chipped slab above banded bronze arcs and a patterned floor ring",
+   "says": "The deep panel work holds up. Large angular bites in the slab lack the fine pitting and worn facets along the study edge.",
+   "score": 94
+  },
+  {
+   "square": "C3",
+   "shows": "Tied rolls and leafy offerings over a worn patterned runner falling down the altar face",
+   "ours": [
+    2.7,
+    4,
+    7,
+    10
+   ],
+   "render": 4,
+   "there": "Pinned pleats with torn hems and twisted tassels below paired rolls",
+   "says": "Modeled gathers, stitches and cords offset the smoother yarn surface and limited abrasion.",
+   "score": 95
+  },
+  {
+   "square": "C4",
+   "shows": "Projecting stone plinths flank a patterned octagonal pavement band",
+   "ours": [
+    6.6,
+    5.97,
+    10,
+    9.8
+   ],
+   "render": 1,
+   "there": "Stepped plinths around jointed paving with concentric engraved bands",
+   "says": "The inlay and broken outer border give the pavement more detail alongside the layered bases.",
+   "score": 98
+  }
+ ],
+ "whole_sha": "39f2a3137bb7012c01ad9e5b05a0572fa46e8ce62a040cd3ae50b7618ca00daf"
+}

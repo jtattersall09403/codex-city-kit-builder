@@ -1,0 +1,38 @@
+[
+  {
+    "scene": "sea-tombs", "room": null, "kind": "flooded",
+    "top": [280, 10, 0], "foot": [280, 10, -3.78], "wide": 118, "deep": 3.78,
+    "colour": "blue green seawater",
+    "why": "Open sea around the towers and under the two approaches. Use the exterior sea level throughout the 59 m scene radius about (260, 0), clipped by shore and rock. Depth is sampled east of the towers."
+  },
+  {
+    "scene": "sea-tombs", "room": "BarredHall", "kind": "flooded",
+    "top": [0, 7.5, 0.43], "foot": [0, 7.5, 0], "wide": 7.4, "deep": 0.43,
+    "colour": "deep teal seawater",
+    "why": "The tide covers the paving from the lower door at y=0 through the bars to the last wall at y=15.8. Keep the same level inside the shaft."
+  },
+  {
+    "scene": "sea-tombs", "room": "BarredHall", "kind": "pool",
+    "top": [0, 4.5, 0.43], "foot": [0, 4.5, -4], "wide": 2, "deep": 4.43,
+    "colour": "deep teal seawater",
+    "why": "The round shaft in the second bay drops four metres below the paving. Its coping rises to z=0.78. Use the hall's single water surface here too."
+  },
+  {
+    "scene": "ash-street", "room": "AshWalk", "kind": "flooded",
+    "top": [0, 18, 0.44], "foot": [0, 18, 0], "wide": 9, "deep": 0.44,
+    "colour": "peat brown marsh water",
+    "why": "Water meets the sloping ash near y=11 and covers the low graves to y=24. The centre stair starts at y=21.22 and climbs to a dry sill at z=0.68. Keep the founders' vault dry."
+  },
+  {
+    "scene": "netch-farm", "room": null, "kind": "flooded",
+    "top": [260, 248, 0], "foot": [260, 248, -0.2], "wide": 46, "deep": 0.2,
+    "colour": "muddy olive brown",
+    "why": "The lower rice terrace runs from the southern bank near y=232 to y=258. The washing ditch beside the raised apron shares this level. The vats hold stationary netch jelly."
+  },
+  {
+    "scene": "netch-farm", "room": null, "kind": "flooded",
+    "top": [260, 267, 0], "foot": [260, 267, -0.13], "wide": 46, "deep": 0.13,
+    "colour": "muddy olive brown",
+    "why": "The higher rice terrace from y=258 to y=272 is shallower. Continue the lower field's surface around the causeway and stop at the dry northern bank. Both widths describe the planted strip from x=237 to x=283."
+  }
+]
