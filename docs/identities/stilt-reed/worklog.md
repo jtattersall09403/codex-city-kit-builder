@@ -45,3 +45,4 @@ Decisions, each with its reason.
 - Painted all 50 sheets (748 MiB of ignored working files). Repeat paint requested no work. Using the full model build now for far cuts and a clean export when a reader passes a scene.
 - Full inherited build took 559 s and wrote 1,153 models and 115 far versions. All seven rooms and sixteen yards gave zero furnishing faults. Heaviest view 490,346 triangles, 56 joined draws, 24 sheets, seven lights. No tracked output changed.
 - Corrected the cold painter count to 54. Explorer pack found six missing references across two scenes because only the scene code imported trove. Register it in paint.py, include the amber glow, and compare a standalone painter against every sheet in cost.json. Regression passed, four missing sheets packed.
+- Both corrected packs report nothing wrong. Avoid rendering each headless still twice because goTo already settles the camera and snapshot draws a complete frame. No explorer changes.
