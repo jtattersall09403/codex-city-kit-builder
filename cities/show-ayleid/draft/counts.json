@@ -1,15 +1,15 @@
 {
- "bases": 1149,
- "far_models": 119,
+ "bases": 1183,
+ "far_models": 120,
  "sheets": 30,
  "dds_bytes": 168829992,
- "solids": 3230,
+ "solids": 3237,
  "anchor": [
   0,
   0
  ],
  "units_per_metre": 70.0,
- "placements": 972,
+ "placements": 1006,
  "doors": 7,
  "rooms": 6,
  "room_placements": 3080,
@@ -94,9 +94,9 @@
    "references": 506
   },
   "gemin/outside": {
-   "shell": 304831,
-   "furniture": 1164,
-   "references": 120
+   "shell": 379912,
+   "furniture": 5186,
+   "references": 154
   },
   "gemin/inside": {
    "shell": 412201,

@@ -781,3 +781,7 @@ Inspected the whole and six paired sheets. Gemin rose to 94 overall and 93.27 ov
 ### 02:32 UTC · Plant check and release build
 
 The clean checkout at f0fee3bd8 passed its build and project suite. The full export stopped at the plant check. I had called seven hanging ledge decorations Fern. They are attachment meshes following the upper lip of the cut rock, not freestanding plants on soil. Checked the rule in kits/core/lite/plants.py. Corrected the family name to LedgeFringe and restarted the whole export. The placement rows for ground plants and the checker are unchanged. The model names have no visual effect.
+
+### 02:43 UTC · Six scenes ready for the final download
+
+Clean build and full suite passed at 612cf7b2f. The new joint export passed its plant, cost, light and reference checks. Checked the sight line from the same bank camera against the new placement IDs. The walk counted 10,047 outdoor and 8,199 indoor points, zero faults. Rechecked the 1,183 models, 120 distant versions and 62 texture maps against all references. All seven doors matched. The study bar remains open.

@@ -169,6 +169,16 @@
   "far": 190,
   "shapes": 1
  },
+ "ARGAyGeminBeds21": {
+  "full": 1428,
+  "far": 190,
+  "shapes": 1
+ },
+ "ARGAyGeminBeds22": {
+  "full": 1428,
+  "far": 190,
+  "shapes": 1
+ },
  "ARGAyGeminBeds3": {
   "full": 1428,
   "far": 190,
@@ -184,14 +194,19 @@
   "far": 190,
   "shapes": 1
  },
+ "ARGAyGeminBluff": {
+  "full": 3196,
+  "far": 428,
+  "shapes": 1
+ },
  "ARGAyGeminFoldEast0": {
   "full": 2924,
-  "far": 391,
+  "far": 390,
   "shapes": 1
  },
  "ARGAyGeminFoldEast1": {
-  "full": 3084,
-  "far": 412,
+  "full": 3132,
+  "far": 419,
   "shapes": 1
  },
  "ARGAyGeminFoldEast2": {
@@ -201,97 +216,87 @@
  },
  "ARGAyGeminFoldWest0": {
   "full": 2926,
-  "far": 392,
+  "far": 391,
   "shapes": 1
  },
  "ARGAyGeminFoldWest1": {
-  "full": 3116,
-  "far": 417,
+  "full": 3132,
+  "far": 419,
   "shapes": 1
  },
  "ARGAyGeminFoldWest2": {
   "full": 3132,
-  "far": 420,
+  "far": 419,
   "shapes": 1
  },
  "ARGAyGeminLeanA": {
-  "full": 4471,
+  "full": 4472,
   "far": 598,
   "shapes": 1
  },
  "ARGAyGeminLeanB": {
-  "full": 4464,
+  "full": 4465,
   "far": 598,
   "shapes": 1
  },
- "ARGAyGeminLips0": {
-  "full": 3380,
-  "far": 452,
+ "ARGAyGeminLedgeFringe1": {
+  "full": 3800,
+  "far": 468,
+  "shapes": 1
+ },
+ "ARGAyGeminLedgeFringe2": {
+  "full": 3804,
+  "far": 357,
+  "shapes": 1
+ },
+ "ARGAyGeminLedgeFringe5": {
+  "full": 3799,
+  "far": 303,
   "shapes": 1
  },
  "ARGAyGeminLips1": {
-  "full": 3276,
-  "far": 439,
-  "shapes": 1
- },
- "ARGAyGeminLips11": {
-  "full": 3388,
-  "far": 454,
+  "full": 3222,
+  "far": 432,
   "shapes": 1
  },
  "ARGAyGeminLips2": {
-  "full": 3372,
-  "far": 451,
+  "full": 2702,
+  "far": 361,
   "shapes": 1
  },
  "ARGAyGeminLips3": {
-  "full": 3396,
-  "far": 454,
-  "shapes": 1
- },
- "ARGAyGeminLips4": {
-  "full": 3108,
-  "far": 417,
+  "full": 2894,
+  "far": 387,
   "shapes": 1
  },
  "ARGAyGeminLips5": {
-  "full": 3204,
-  "far": 429,
-  "shapes": 1
- },
- "ARGAyGeminScales0": {
-  "full": 3908,
-  "far": 524,
+  "full": 2714,
+  "far": 363,
   "shapes": 1
  },
  "ARGAyGeminScales1": {
-  "full": 3884,
-  "far": 520,
+  "full": 3094,
+  "far": 415,
   "shapes": 1
  },
  "ARGAyGeminScales2": {
-  "full": 3932,
-  "far": 527,
-  "shapes": 1
- },
- "ARGAyGeminScales3": {
-  "full": 3852,
-  "far": 517,
+  "full": 3094,
+  "far": 415,
   "shapes": 1
  },
  "ARGAyGeminScales5": {
-  "full": 3924,
-  "far": 526,
+  "full": 3086,
+  "far": 412,
   "shapes": 1
  },
  "ARGAyGeminSiltEast": {
-  "full": 3360,
-  "far": 451,
+  "full": 3192,
+  "far": 428,
   "shapes": 1
  },
  "ARGAyGeminSiltWest": {
-  "full": 4800,
-  "far": 642,
+  "full": 4560,
+  "far": 610,
   "shapes": 1
  },
  "ARGAyGeminTails1": {
@@ -305,8 +310,8 @@
   "shapes": 1
  },
  "ARGAyGeminTails5": {
-  "full": 2083,
-  "far": 219,
+  "full": 2082,
+  "far": 218,
   "shapes": 1
  },
  "ARGAyGeminThreadsEast0": {
@@ -315,8 +320,8 @@
   "shapes": 1
  },
  "ARGAyGeminThreadsEast1": {
-  "full": 3818,
-  "far": 511,
+  "full": 3816,
+  "far": 512,
   "shapes": 1
  },
  "ARGAyGeminThreadsWest0": {
@@ -325,8 +330,8 @@
   "shapes": 1
  },
  "ARGAyGeminThreadsWest1": {
-  "full": 3810,
-  "far": 511,
+  "full": 3808,
+  "far": 510,
   "shapes": 1
  },
  "ARGAyGore10": {
