@@ -2073,3 +2073,19 @@ def test_occupied_road_fittings(kit):
         assert 0<m.count<=5200 and len(m.parts)<=7
         for rows in m.merged().values():
             assert all(np.isfinite(arr).all() for arr in rows)
+
+
+def test_figs_split_at_bare_eaves_without_moving_the_roots(kit):
+    import arbor_ay as figs
+    from halls import Place
+    p=Place("eave")
+    figs.fit(p,1.03,prefix="TestFig")
+    for key,*_ in p.refs:
+        low,high=p.PIECES[key].bounds()
+        assert max(high-low)<7
+    for i,shoots in enumerate(figs.TILE):
+        whole=figs.colony(shoots,212+i,eave=True)
+        halves=[p.PIECES[f"TestFigT{i}_{j}"].merged() for j in range(2)]
+        for mat,rows in whole.merged().items():
+            for k,original in enumerate(rows):
+                np.testing.assert_allclose(np.concatenate([h[mat][k] for h in halves]),original)

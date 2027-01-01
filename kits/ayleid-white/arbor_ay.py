@@ -78,12 +78,19 @@ def _rope(m,g,c,x,fall,lean,eave):
         roots._ivy(m,g,path[j],normal,w,w*g.uniform(1.75,3.12))
 
 
+def colonies(groups, seed, *, eave=False):
+    """Split at planted gaps while keeping one continuous variation sequence."""
+    g=bays.rng(f'lip fig {seed}')
+    for shoots in groups:
+        m=Mesh()
+        cover=bays.m_cover(m)
+        for x,fall,lean in shoots:
+            _rope(m,g,cover,x,fall,lean,eave)
+        yield m
+
+
 def colony(shoots, seed, *, eave=False):
-    m,g = Mesh(),bays.rng(f'lip fig {seed}')
-    cover = bays.m_cover(m)
-    for x,fall,lean in shoots:
-        _rope(m,g,cover,x,fall,lean,eave)
-    return m
+    return next(colonies([shoots],seed,eave=eave))
 
 
 # Stagger the heaviest falls toward the water. Keep the kitchen
@@ -111,5 +118,10 @@ def fit(P,base,*,seed=112,prefix="AyLipFig"):
         P.put(f'{prefix}S{i}',lambda s=shoots,k=i: colony(s,seed+k),
               x,y,base+5.55-.42+rise,math.pi if back else 0.)
     for i,shoots in enumerate(TILE):
-        P.put(f'{prefix}T{i}',lambda s=shoots,k=i: colony(s,seed+100+k,eave=True),
-              0.,-A.LY-.55,base+5.55+A.LH)
+        # Long foliage-only spans have no structural skin for the far
+        # mesh. Stop at the bare stretch between clumps on each slope.
+        cut=3 if i==0 else 2
+        groups=(shoots[:cut],shoots[cut:])
+        for j,part in enumerate(colonies(groups,seed+100+i,eave=True)):
+            P.put(f'{prefix}T{i}_{j}',lambda part=part:part,
+                  0.,-A.LY-.55,base+5.55+A.LH)
