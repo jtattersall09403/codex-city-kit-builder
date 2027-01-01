@@ -239,6 +239,17 @@ def seam(m, line, out, cord, every=.048, wide=.054, r=.0056, lip=.010, col=(1., 
         m.grid(cord.mat, q, [[(x0+u*j/2, float(cord.v(row, z))) for z in (.15, .85)] for j in range(3)], c*g.uniform(.8, 1.15), True, flip=bool(np.cross(q[0, 1]-q[0, 0], q[1, 0]-q[0, 0]) @ o < 0))
 
 
+def knotted(m, line, out, cord, every=.042, r=.0038, bead=.0135, col=(.40, .24, .13), seed=0, row='rope', lip_row='bark'):
+    """Where a skin is sewn down to a post, or two skins to each other, seen from across a room: a dark drawn-in crease with a small hard knot at every hole, no two quite in line.
+    line: points on the skin; out: the way it looks, one for all or one for each. 10 triangles a knot and its piece of crease: 250 a metre. `seam` is for one at arm's length."""
+    P = np.asarray(line, float); O = np.broadcast_to(np.asarray(out, float), P.shape); d = np.r_[0, np.linalg.norm(np.diff(P, axis=0), axis=1).cumsum()]; n = max(2, round(d[-1]/every)); g = np.random.default_rng([abs(int(seed)), 139]); at = lambda s, Q: np.stack([np.interp(s, d, Q[:, i]) for i in range(3)], -1); c = _rgb(col)
+    s = np.linspace(0, d[-1], n+1); C = at(s, P); N = np.array([unit(q) for q in at(s, O)]); T = np.array([unit(q) for q in np.gradient(C, axis=0)]); W = np.cross(N, T); w = r*g.uniform(.7, 1.3, n+1)[:, None]; C = C+W*g.normal(0, .12*every, n+1)[:, None]
+    Q = np.array([C-W*w+N*.0015, C+N*r, C+W*w+N*.0015]); uv = np.stack(np.broadcast_arrays((s/cord.metres+g.random())[None], np.asarray(cord.v(lip_row, np.array([.2, .5, .8])))[:, None]), -1); m.grid(cord.mat, Q, uv, c*np.array([.22, .50, .22])[:, None, None]*np.ones((3, n+1, 1)), True, flip=bool(np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ N[0] < 0))
+    for i in range(n+1):          # the knot: a low faceted bead, longer across the crease than along it
+        b = bead*g.uniform(.75, 1.25); a = g.normal(0, .35); x, y = W[i]*math.cos(a)+T[i]*math.sin(a), T[i]*math.cos(a)-W[i]*math.sin(a); rim = [C[i]+N[i]*.001+q for q in (x*b*1.1, y*b*.9, -x*b*1.1, -y*b*.9)]; top = C[i]+N[i]*b*.85; u0 = g.random(); f = np.cross(rim[1]-rim[0], top-rim[0]) @ N[i] > 0; k = c*g.uniform(1.1, 1.7)
+        tri = np.array([[rim[j], rim[(j+1) % 4], top] if f else [rim[(j+1) % 4], rim[j], top] for j in range(4)]); nn = np.array([[unit(q-C[i]+N[i]*b*.4) if z < 2 else N[i] for z, q in enumerate(tr)] for tr in tri]); col_ = np.array([k*.55, k*.55, k*1.25]); m.tris(cord.mat, tri, [[(u0, float(cord.v(row, .2))), (u0+.01, float(cord.v(row, .8))), (u0+.005, float(cord.v(row, .5)))]]*4, np.broadcast_to(col_, (4, 3, 3)).clip(0, 1), nn)
+
+
 def throw(m, face, S, size=(1.2, 1.1), col=(.62, .36, .18), turn=.5, row='wool', seed=0, high=.040, stripes=None, lift=.014, fringe=.05, n=(16, 15)):
     """A cloth cast over whatever a face gives (`lying` for a bed or a bench), askew, so that a corner hangs; folds run from where it is dragged, and its edge is frayed.
     stripes: [(from, to, colour)] in shares of its length. 1,000 triangles."""
