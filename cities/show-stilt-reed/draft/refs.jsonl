@@ -349,7 +349,7 @@
 {"id": "stilt-reed/bdfbcc7364d39d94", "key": "ARGSrdLeafHall", "section": "show-stilt-reed/steps", "pos": [140000.0, 153664.0, 252.7], "turn": -0.0, "scale": 1.0, "what": "the tavern's door", "slot": "steps/hall"}
 {"id": "stilt-reed/56c556d4798fc9cb", "key": "ARGSrdDeckSquare", "section": "show-stilt-reed/steps", "pos": [140000.0, 153496.0, 252.0], "turn": -0.0, "scale": 1.0, "what": "deck DeckSquare"}
 {"id": "stilt-reed/3ab7060d9f1496f0", "key": "ARGSrdLegsSquare", "section": "show-stilt-reed/steps", "pos": [140000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "legs LegsSquare"}
-{"id": "stilt-reed/2b3fd98be9937b6a", "key": "ARGSrdLampSquare", "section": "show-stilt-reed/steps", "pos": [139860.0, 153629.0, 252.0], "turn": -3.141593, "scale": 1.0, "what": "lamp by the tavern"}
+{"id": "stilt-reed/2b3fd98be9937b6a", "key": "ARGSrdLampArm", "section": "show-stilt-reed/steps", "pos": [139786.5, 153587.0, 252.0], "turn": -0.0, "scale": 1.0, "what": "lamp by the tavern"}
 {"id": "stilt-reed/d84641fff361e9bf", "key": "ARGSrdHeadSquare", "section": "show-stilt-reed/steps", "pos": [140154.0, 153636.0, 252.0], "turn": -0.0, "scale": 1.0, "what": "a post with its shell cap"}
 {"id": "stilt-reed/e20c7803018ff2b3", "key": "ARGSrdDeckTurn", "section": "show-stilt-reed/steps", "pos": [139580.0, 153496.0, 252.0], "turn": -0.0, "scale": 1.0, "what": "deck DeckTurn"}
 {"id": "stilt-reed/59daba0fed9c1117", "key": "ARGSrdLegsTurn", "section": "show-stilt-reed/steps", "pos": [140000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "legs LegsTurn"}
@@ -400,7 +400,7 @@
 {"id": "stilt-reed/7e2e63bb8028558a", "key": "ARGSrdHungFish1", "section": "show-stilt-reed/steps", "pos": [140632.9, 153637.1, 163.1], "turn": -3.551231, "scale": 1.0, "what": "a fish rack: fish 1"}
 {"id": "stilt-reed/3e85f225992fa90d", "key": "ARGSrdHungFish1", "section": "show-stilt-reed/steps", "pos": [140650.0, 153637.1, 163.1], "turn": -3.669129, "scale": 1.0, "what": "a fish rack: fish 28"}
 {"id": "stilt-reed/86b3b6f5abd7a2d7", "key": "ARGSrdHungFish2", "section": "show-stilt-reed/steps", "pos": [140665.8, 153637.1, 163.1], "turn": -3.194467, "scale": 1.0, "what": "a fish rack: fish 83"}
-{"id": "stilt-reed/ccb4b1a4af55caa3", "key": "ARGSrdSkiff", "section": "show-stilt-reed/steps", "pos": [141113.0, 153426.0, -4.2], "turn": -1.5, "scale": 1.0, "what": "a lighter-man's skiff"}
+{"id": "stilt-reed/ccb4b1a4af55caa3", "key": "ARGSrdSkiff", "section": "show-stilt-reed/steps", "pos": [140763.0, 153125.0, -4.2], "turn": -0.14, "scale": 1.0, "what": "a lighter-man's skiff"}
 {"id": "stilt-reed/270ae38b5a7fb1a5", "key": "ARGSrdSkiff2", "section": "show-stilt-reed/steps", "pos": [140392.0, 153174.0, -4.2], "turn": -1.3, "scale": 1.0, "what": "a diver's skiff"}
 {"id": "stilt-reed/893b8834f5d0b193", "key": "ARGSrdWalkLow", "section": "show-stilt-reed/steps", "pos": [140714.0, 153664.0, 84.0], "turn": -1.570796, "scale": 1.0, "what": "low way to the old villa"}
 {"id": "stilt-reed/9da475786c4a6479", "key": "ARGSrdWalkLow2", "section": "show-stilt-reed/steps", "pos": [140714.0, 154000.0, 84.0], "turn": -1.570796, "scale": 1.0, "what": "low way to the old villa, its far end"}
@@ -422,7 +422,7 @@
 {"id": "stilt-reed/13a0c5f74abed99a", "key": "ARGSrdCol1", "section": "show-stilt-reed/steps", "pos": [138908.0, 153608.0, -236.4], "turn": -5.0, "scale": 1.0, "what": "a column of the old street 5"}
 {"id": "stilt-reed/f3021147155e3220", "key": "ARGSrdColFallen", "section": "show-stilt-reed/steps", "pos": [139160.0, 153265.0, -250.8], "turn": -0.4, "scale": 1.0, "what": "a fallen column"}
 {"id": "stilt-reed/0aa2f6f7a33cf2e3", "key": "ARGSrdLampStone", "section": "show-stilt-reed/steps", "pos": [140273.0, 153118.0, -250.7], "turn": -0.0, "scale": 1.0, "what": "a drowned lamp of the old street"}
-{"id": "stilt-reed/b9d7b5bd28005fa8", "key": "ARGSrdTotemHist", "section": "show-stilt-reed/steps", "pos": [140294.0, 153356.0, -273.7], "turn": -0.0, "scale": 1.0, "what": "a grave-stake at the square's corner"}
+{"id": "stilt-reed/8c57a13c0b4cbaa3", "key": "ARGSrdCornerPost", "section": "show-stilt-reed/steps", "pos": [140294.0, 153356.0, -273.7], "turn": -0.0, "scale": 1.0, "what": "the carved post at the square's corner"}
 {"id": "stilt-reed/f9907881728a3d53", "key": "ARGSrdY_BridgeN", "section": "show-stilt-reed/steps", "pos": [139377.0, 154584.5, 420.0], "turn": -1.02, "scale": 1.0, "what": "the bridge to the net loft"}
 {"id": "stilt-reed/bf37c3cfce4a7fa8", "key": "ARGSrdY_LoftDeck", "section": "show-stilt-reed/steps", "pos": [139706.0, 155162.0, 420.0], "turn": -0.0, "scale": 1.0, "what": "the net loft's floor"}
 {"id": "stilt-reed/0967c67dacc57cb6", "key": "ARGSrdY_LoftLegs", "section": "show-stilt-reed/steps", "pos": [140000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "legs Y_LoftLegs"}
@@ -450,11 +450,11 @@
 {"id": "stilt-reed/4267697b9ac4f238", "key": "ARGSrdY_WashPoleDeep", "section": "show-stilt-reed/steps", "pos": [140952.0, 154196.0, 224.0], "turn": -0.0, "scale": 1.0, "what": "washing pole 2 1"}
 {"id": "stilt-reed/966b8c3290976760", "key": "ARGSrdY_EaveA", "section": "show-stilt-reed/steps", "pos": [140070.0, 153611.5, 416.5], "turn": -0.0, "scale": 1.0, "what": "shells and gourds under the tavern's eave"}
 {"id": "stilt-reed/b203d6ef6fbd9edd", "key": "ARGSrdHungGourd0", "section": "show-stilt-reed/steps", "pos": [139935.4, 153611.5, 415.8], "turn": -0.975787, "scale": 1.0, "what": "shells and gourds under the tavern's eave: gourd 0"}
-{"id": "stilt-reed/231409e8f074fe28", "key": "ARGSrdHungHerb0", "section": "show-stilt-reed/steps", "pos": [139994.9, 153611.5, 415.8], "turn": -6.201629, "scale": 1.0, "what": "shells and gourds under the tavern's eave: herb 3"}
+{"id": "stilt-reed/231409e8f074fe28", "key": "ARGSrdHungHerb3", "section": "show-stilt-reed/steps", "pos": [139994.9, 153611.5, 415.8], "turn": -6.201629, "scale": 1.0, "what": "shells and gourds under the tavern's eave: herb 3"}
 {"id": "stilt-reed/ca81b5329b81dd19", "key": "ARGSrdHungGourd1", "section": "show-stilt-reed/steps", "pos": [140031.1, 153611.5, 415.8], "turn": -2.07589, "scale": 1.0, "what": "shells and gourds under the tavern's eave: gourd 5"}
-{"id": "stilt-reed/8e85aca5ec944a21", "key": "ARGSrdHungHerb2", "section": "show-stilt-reed/steps", "pos": [140090.6, 153611.5, 415.8], "turn": -5.540688, "scale": 1.0, "what": "shells and gourds under the tavern's eave: herb 8"}
+{"id": "stilt-reed/8e85aca5ec944a21", "key": "ARGSrdHungHerb3", "section": "show-stilt-reed/steps", "pos": [140090.6, 153611.5, 415.8], "turn": -5.540688, "scale": 1.0, "what": "shells and gourds under the tavern's eave: herb 8"}
 {"id": "stilt-reed/9f9814b86cc86ef8", "key": "ARGSrdHungGourd0", "section": "show-stilt-reed/steps", "pos": [140131.7, 153611.5, 415.8], "turn": -3.246612, "scale": 1.0, "what": "shells and gourds under the tavern's eave: gourd 10"}
-{"id": "stilt-reed/20ffb7c0ad7e87f8", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/steps", "pos": [140190.4, 153611.5, 415.8], "turn": -0.046597, "scale": 1.0, "what": "shells and gourds under the tavern's eave: herb 13"}
+{"id": "stilt-reed/20ffb7c0ad7e87f8", "key": "ARGSrdHungHerb3", "section": "show-stilt-reed/steps", "pos": [140190.4, 153611.5, 415.8], "turn": -0.046597, "scale": 1.0, "what": "shells and gourds under the tavern's eave: herb 13"}
 {"id": "stilt-reed/e9d49a20c49dd389", "key": "ARGSrdY_EaveB", "section": "show-stilt-reed/steps", "pos": [140304.5, 153846.0, 416.5], "turn": -1.570796, "scale": 1.0, "what": "fish under the tavern's eave"}
 {"id": "stilt-reed/557aad5a6bf167ad", "key": "ARGSrdHungFish0", "section": "show-stilt-reed/steps", "pos": [140304.5, 153735.2, 415.8], "turn": -5.788026, "scale": 1.0, "what": "fish under the tavern's eave: fish 0"}
 {"id": "stilt-reed/75a9d313fd6f25c0", "key": "ARGSrdHungFish1", "section": "show-stilt-reed/steps", "pos": [140304.5, 153749.0, 415.8], "turn": -5.063507, "scale": 1.0, "what": "fish under the tavern's eave: fish 1"}
@@ -482,24 +482,27 @@
 {"id": "stilt-reed/fb227a252be21abe", "key": "ARGSrdY_Pot0", "section": "show-stilt-reed/steps", "pos": [140532.0, 153643.0, 84.0], "turn": -7.8, "scale": 1.0, "what": "a pot with a plant in it steps 6"}
 {"id": "stilt-reed/599ae6c28dcb19a6", "key": "ARGSrdY_Vent", "section": "show-stilt-reed/steps", "pos": [139975.5, 153649.0, 94.5], "turn": -0.0, "scale": 1.0, "what": "a round light in the drowned villa's wall"}
 {"id": "stilt-reed/64bfeabfb24c244a", "key": "ARGSrdY_Rubble", "section": "show-stilt-reed/steps", "pos": [140000.0, 153657.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "what has fallen from the villa's wall"}
-{"id": "stilt-reed/da4287d19118a444", "key": "ARGSrdY_Footing0", "section": "show-stilt-reed/steps", "pos": [139657.0, 152782.0, 0.0], "turn": -0.04, "scale": 1.0, "what": "the footing of a drowned house 0"}
-{"id": "stilt-reed/c77f97713707b9c3", "key": "ARGSrdY_Footing1", "section": "show-stilt-reed/steps", "pos": [139272.0, 152950.0, 0.0], "turn": -0.1, "scale": 1.0, "what": "the footing of a drowned house 1"}
-{"id": "stilt-reed/7192ed5b088787f6", "key": "ARGSrdY_Footing2", "section": "show-stilt-reed/steps", "pos": [140532.0, 152866.0, 0.0], "turn": 0.12, "scale": 1.0, "what": "the footing of a drowned house 2"}
-{"id": "stilt-reed/f0b883ff0df1f82f", "key": "ARGSrdY_Boulders", "section": "show-stilt-reed/steps", "pos": [139916.0, 152628.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "fallen blocks 0"}
-{"id": "stilt-reed/e1f038487099257e", "key": "ARGSrdY_Boulders", "section": "show-stilt-reed/steps", "pos": [139398.0, 152712.0, 0.0], "turn": -2.0, "scale": 1.0, "what": "fallen blocks 1"}
-{"id": "stilt-reed/91f49fe8d9985db3", "key": "ARGSrdY_Boulders", "section": "show-stilt-reed/steps", "pos": [140413.0, 152698.0, 0.0], "turn": -1.0, "scale": 1.0, "what": "fallen blocks 2"}
-{"id": "stilt-reed/1ffbff881f521dc3", "key": "ARGSrdY_Boulders", "section": "show-stilt-reed/steps", "pos": [140133.0, 152873.0, 0.0], "turn": -0.5, "scale": 1.0, "what": "fallen blocks 3"}
-{"id": "stilt-reed/e71ca1acada78b0d", "key": "ARGSrdY_SunkRoof", "section": "show-stilt-reed/steps", "pos": [139356.0, 154238.0, 64.4], "turn": -0.0, "scale": 1.0, "what": "the ridge of the drowned roof"}
-{"id": "stilt-reed/9f8293c773c805ed", "key": "ARGSrdY_Moored", "section": "show-stilt-reed/steps", "pos": [140000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "mooring lines"}
-{"id": "stilt-reed/d1ed1200d70dd3f1", "key": "ARGSrdY_JarsRose", "section": "show-stilt-reed/steps", "pos": [139160.0, 153947.5, 420.0], "turn": -0.0, "scale": 1.0, "what": "the merchant's oil jars at the end of her deck"}
-{"id": "stilt-reed/567a1ee1bd51814e", "key": "ARGSrdY_NetRose", "section": "show-stilt-reed/steps", "pos": [139258.0, 153912.5, 417.2], "turn": -0.0, "scale": 1.0, "what": "a net hung from the edge of her deck"}
-{"id": "stilt-reed/365233fe4e99fd74", "key": "ARGSrdY_CasesLow", "section": "show-stilt-reed/steps", "pos": [140717.5, 153373.5, 84.0], "turn": -0.2, "scale": 1.0, "what": "cases on the water boards"}
-{"id": "stilt-reed/952cbc54d5ae9fdb", "key": "ARGSrdY_NetLow", "section": "show-stilt-reed/steps", "pos": [140609.0, 153419.0, 84.0], "turn": -1.0, "scale": 1.0, "what": "a net on the water boards"}
-{"id": "stilt-reed/79054670cbf1ebfa", "key": "ARGSrdY_StepsW", "section": "show-stilt-reed/steps", "pos": [140742.0, 153146.0, -84.0], "turn": -1.570796, "scale": 1.0, "what": "steps from the water boards down into the water"}
-{"id": "stilt-reed/235b6d60c2d1f7b2", "key": "ARGSrdY_Statue0", "section": "show-stilt-reed/steps", "pos": [139517.0, 153286.0, -73.5], "turn": -0.3, "scale": 1.0, "what": "a statue of the drowned street 0"}
-{"id": "stilt-reed/a6756ee7347bda1c", "key": "ARGSrdY_Plinth", "section": "show-stilt-reed/steps", "pos": [139517.0, 153286.0, -73.5], "turn": -0.3, "scale": 1.0, "what": "its plinth 0"}
-{"id": "stilt-reed/7c49efed6e886651", "key": "ARGSrdY_Statue1", "section": "show-stilt-reed/steps", "pos": [139412.0, 153034.0, -77.0], "turn": -0.45, "scale": 1.0, "what": "a statue of the drowned street 1"}
-{"id": "stilt-reed/f63e4c364b643650", "key": "ARGSrdY_Plinth", "section": "show-stilt-reed/steps", "pos": [139412.0, 153034.0, -77.0], "turn": -0.45, "scale": 1.0, "what": "its plinth 1"}
+{"id": "stilt-reed/55f87d660de654c5", "key": "ARGSrdY_Sunken0", "section": "show-stilt-reed/steps", "pos": [139657.0, 152782.0, 0.0], "turn": -0.04, "scale": 1.0, "what": "the walls of a drowned house 0"}
+{"id": "stilt-reed/e8de33bafa0d4ad2", "key": "ARGSrdY_Sunken1", "section": "show-stilt-reed/steps", "pos": [139272.0, 152950.0, 0.0], "turn": -0.1, "scale": 1.0, "what": "the walls of a drowned house 1"}
+{"id": "stilt-reed/31b8a3ec0aaf7e99", "key": "ARGSrdY_Sunken2", "section": "show-stilt-reed/steps", "pos": [140532.0, 152838.0, 0.0], "turn": 0.12, "scale": 1.0, "what": "the walls of a drowned house 2"}
+{"id": "stilt-reed/f0b883ff0df1f82f", "key": "ARGSrdY_Blocks0", "section": "show-stilt-reed/steps", "pos": [139566.0, 152649.0, 0.0], "turn": -0.4, "scale": 1.0, "what": "fallen blocks 0"}
+{"id": "stilt-reed/e1f038487099257e", "key": "ARGSrdY_Blocks1", "section": "show-stilt-reed/steps", "pos": [140483.0, 152642.0, 0.0], "turn": -1.1, "scale": 1.0, "what": "fallen blocks 1"}
+{"id": "stilt-reed/21e144cc0bdeb7f3", "key": "ARGSrdY_Kelp", "section": "show-stilt-reed/steps", "pos": [139846.0, 152887.0, -240.3], "turn": -0.0, "scale": 1.0, "what": "weed on the drowned floors 0"}
+{"id": "stilt-reed/61f7d588f040b766", "key": "ARGSrdY_Kelp", "section": "show-stilt-reed/steps", "pos": [139468.0, 153076.0, -233.9], "turn": -2.0, "scale": 1.0, "what": "weed on the drowned floors 1"}
+{"id": "stilt-reed/1a1d435b9b191ef4", "key": "ARGSrdY_Kelp", "section": "show-stilt-reed/steps", "pos": [140630.0, 152957.0, -238.0], "turn": -4.0, "scale": 1.0, "what": "weed on the drowned floors 2"}
+{"id": "stilt-reed/2acbb325451ef8e8", "key": "ARGSrdY_Kelp", "section": "show-stilt-reed/steps", "pos": [140182.0, 152922.0, -237.3], "turn": -6.0, "scale": 1.0, "what": "weed on the drowned floors 3"}
+{"id": "stilt-reed/7daf899be55322e5", "key": "ARGSrdY_Kelp", "section": "show-stilt-reed/steps", "pos": [139482.0, 152572.0, -244.9], "turn": -8.0, "scale": 1.0, "what": "weed on the drowned floors 4"}
+{"id": "stilt-reed/adc287f24b2d738b", "key": "ARGSrdY_SunkRoof", "section": "show-stilt-reed/steps", "pos": [139356.0, 154238.0, 64.4], "turn": -0.0, "scale": 1.0, "what": "the ridge of the drowned roof"}
+{"id": "stilt-reed/f78bffe02cdc12ad", "key": "ARGSrdY_Moored", "section": "show-stilt-reed/steps", "pos": [140000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "mooring lines"}
+{"id": "stilt-reed/499faee9e5ef1a13", "key": "ARGSrdY_JarsRose", "section": "show-stilt-reed/steps", "pos": [139160.0, 153947.5, 420.0], "turn": -0.0, "scale": 1.0, "what": "the merchant's oil jars at the end of her deck"}
+{"id": "stilt-reed/33173e620c51e60c", "key": "ARGSrdY_NetRose", "section": "show-stilt-reed/steps", "pos": [139258.0, 153912.5, 417.2], "turn": -0.0, "scale": 1.0, "what": "a net hung from the edge of her deck"}
+{"id": "stilt-reed/e34c5e611763e251", "key": "ARGSrdY_CasesLow", "section": "show-stilt-reed/steps", "pos": [140717.5, 153373.5, 84.0], "turn": -0.2, "scale": 1.0, "what": "cases on the water boards"}
+{"id": "stilt-reed/db4098b6f6ee1cfd", "key": "ARGSrdY_NetLow", "section": "show-stilt-reed/steps", "pos": [140609.0, 153419.0, 84.0], "turn": -1.0, "scale": 1.0, "what": "a net on the water boards"}
+{"id": "stilt-reed/f238f6e1b5bc9b9c", "key": "ARGSrdY_StepsW", "section": "show-stilt-reed/steps", "pos": [140742.0, 153146.0, -84.0], "turn": -1.570796, "scale": 1.0, "what": "steps from the water boards down into the water"}
+{"id": "stilt-reed/65813ee7ff01e6da", "key": "ARGSrdY_Statue0", "section": "show-stilt-reed/steps", "pos": [139517.0, 153286.0, -73.5], "turn": -0.12, "scale": 1.0, "what": "a statue of the drowned street 0"}
+{"id": "stilt-reed/a00ecf6dbe172ab2", "key": "ARGSrdY_Plinth", "section": "show-stilt-reed/steps", "pos": [139517.0, 153286.0, -73.5], "turn": -0.12, "scale": 1.0, "what": "its plinth 0"}
+{"id": "stilt-reed/739b1397212891eb", "key": "ARGSrdY_Statue1", "section": "show-stilt-reed/steps", "pos": [139412.0, 153034.0, -77.0], "turn": -0.62, "scale": 1.0, "what": "a statue of the drowned street 1"}
+{"id": "stilt-reed/f4a32023ae859b8e", "key": "ARGSrdY_Plinth", "section": "show-stilt-reed/steps", "pos": [139412.0, 153034.0, -77.0], "turn": -0.62, "scale": 1.0, "what": "its plinth 1"}
 {"id": "stilt-reed/c2f2e941c9d494dc", "key": "ARGSrdBayQ0", "section": "show-stilt-reed/harbour", "pos": [152180.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "arcade bay 0"}
 {"id": "stilt-reed/b189f499dc98e123", "key": "ARGSrdBayQ1", "section": "show-stilt-reed/harbour", "pos": [152516.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "arcade bay 1"}
 {"id": "stilt-reed/dbe7eae11be53eeb", "key": "ARGSrdBayW0", "section": "show-stilt-reed/harbour", "pos": [152852.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "arcade bay 2"}
@@ -816,10 +819,10 @@
 {"id": "stilt-reed/200f6041c73b1f01", "key": "ARGSrdHungHerb0", "section": "show-stilt-reed/gallery", "pos": [168081.2, 140038.5, 207.2], "turn": -3.68932, "scale": 1.0, "what": "food hung up in the street 0: herb 0"}
 {"id": "stilt-reed/ca6bd9ff2583c939", "key": "ARGSrdHungGourd1", "section": "show-stilt-reed/gallery", "pos": [168092.4, 140038.5, 207.2], "turn": -5.807958, "scale": 1.0, "what": "food hung up in the street 0: gourd 1"}
 {"id": "stilt-reed/a572d19a6d5c0f09", "key": "ARGSrdHungOnion0", "section": "show-stilt-reed/gallery", "pos": [168102.0, 140038.5, 207.2], "turn": -2.521515, "scale": 1.0, "what": "food hung up in the street 0: onion 2"}
-{"id": "stilt-reed/10bbc81bd059b765", "key": "ARGSrdHungHerb0", "section": "show-stilt-reed/gallery", "pos": [168116.3, 140038.5, 207.2], "turn": -0.898843, "scale": 1.0, "what": "food hung up in the street 0: herb 3"}
+{"id": "stilt-reed/10bbc81bd059b765", "key": "ARGSrdHungHerb3", "section": "show-stilt-reed/gallery", "pos": [168116.3, 140038.5, 207.2], "turn": -0.898843, "scale": 1.0, "what": "food hung up in the street 0: herb 3"}
 {"id": "stilt-reed/30158504ec4033db", "key": "ARGSrdHungGourd0", "section": "show-stilt-reed/gallery", "pos": [168127.0, 140038.5, 207.2], "turn": -1.062978, "scale": 1.0, "what": "food hung up in the street 0: gourd 4"}
 {"id": "stilt-reed/e3e29d98405b7408", "key": "ARGSrdHungOnion1", "section": "show-stilt-reed/gallery", "pos": [168138.8, 140038.5, 207.2], "turn": -6.141727, "scale": 1.0, "what": "food hung up in the street 0: onion 5"}
-{"id": "stilt-reed/7449f4ac8c1444a9", "key": "ARGSrdHungHerb0", "section": "show-stilt-reed/gallery", "pos": [168148.6, 140038.5, 207.2], "turn": -1.379341, "scale": 1.0, "what": "food hung up in the street 0: herb 6"}
+{"id": "stilt-reed/7449f4ac8c1444a9", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168148.6, 140038.5, 207.2], "turn": -1.379341, "scale": 1.0, "what": "food hung up in the street 0: herb 6"}
 {"id": "stilt-reed/fc2f050101f1cce5", "key": "ARGSrdHungGourd1", "section": "show-stilt-reed/gallery", "pos": [168162.1, 140038.5, 207.2], "turn": -1.541172, "scale": 1.0, "what": "food hung up in the street 0: gourd 7"}
 {"id": "stilt-reed/52c09d2d17dbe110", "key": "ARGSrdHungOnion0", "section": "show-stilt-reed/gallery", "pos": [168174.5, 140038.5, 207.2], "turn": -3.304819, "scale": 1.0, "what": "food hung up in the street 0: onion 8"}
 {"id": "stilt-reed/aa54639b33d1bd27", "key": "ARGSrdY_StreetCord0", "section": "show-stilt-reed/gallery", "pos": [168126.0, 140038.5, 207.9], "turn": -0.0, "scale": 1.0, "what": "its cords 0"}
@@ -828,10 +831,10 @@
 {"id": "stilt-reed/d9d050b0ee1357cb", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168283.4, 139957.9, 207.2], "turn": -1.761428, "scale": 1.0, "what": "food hung up in the street 1: herb 1"}
 {"id": "stilt-reed/3b51c185cda34aa9", "key": "ARGSrdHungFish2", "section": "show-stilt-reed/gallery", "pos": [168295.8, 139959.2, 207.2], "turn": -5.067913, "scale": 1.0, "what": "food hung up in the street 1: fish 2"}
 {"id": "stilt-reed/acda3eb59c18535a", "key": "ARGSrdHungFish0", "section": "show-stilt-reed/gallery", "pos": [168307.1, 139960.3, 207.2], "turn": -5.995126, "scale": 1.0, "what": "food hung up in the street 1: fish 3"}
-{"id": "stilt-reed/0a5b66730a801ef9", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168321.1, 139961.7, 207.2], "turn": -3.4694, "scale": 1.0, "what": "food hung up in the street 1: herb 4"}
+{"id": "stilt-reed/0a5b66730a801ef9", "key": "ARGSrdHungHerb4", "section": "show-stilt-reed/gallery", "pos": [168321.1, 139961.7, 207.2], "turn": -3.4694, "scale": 1.0, "what": "food hung up in the street 1: herb 4"}
 {"id": "stilt-reed/7218f3acc9cff030", "key": "ARGSrdHungFish2", "section": "show-stilt-reed/gallery", "pos": [168331.9, 139962.8, 207.2], "turn": -5.512346, "scale": 1.0, "what": "food hung up in the street 1: fish 5"}
 {"id": "stilt-reed/3cb5273ad5bf9b28", "key": "ARGSrdHungFish0", "section": "show-stilt-reed/gallery", "pos": [168341.4, 139963.7, 207.2], "turn": -2.498743, "scale": 1.0, "what": "food hung up in the street 1: fish 6"}
-{"id": "stilt-reed/9c3e4d1dd07dd19f", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168353.4, 139964.9, 207.2], "turn": -4.837621, "scale": 1.0, "what": "food hung up in the street 1: herb 7"}
+{"id": "stilt-reed/9c3e4d1dd07dd19f", "key": "ARGSrdHungHerb2", "section": "show-stilt-reed/gallery", "pos": [168353.4, 139964.9, 207.2], "turn": -4.837621, "scale": 1.0, "what": "food hung up in the street 1: herb 7"}
 {"id": "stilt-reed/b076052a3af9cd0a", "key": "ARGSrdHungFish2", "section": "show-stilt-reed/gallery", "pos": [168364.8, 139966.1, 207.2], "turn": -3.774013, "scale": 1.0, "what": "food hung up in the street 1: fish 8"}
 {"id": "stilt-reed/be6d19cde3774247", "key": "ARGSrdY_StreetCord1", "section": "show-stilt-reed/gallery", "pos": [168319.2, 139961.5, 207.9], "turn": -0.1, "scale": 1.0, "what": "its cords 1"}
 {"id": "stilt-reed/a708eb9d3102d4e7", "key": "ARGSrdY_Street2", "section": "show-stilt-reed/gallery", "pos": [168487.2, 140038.5, 207.9], "turn": -0.2, "scale": 1.0, "what": "food hung up in the street 2"}
@@ -840,17 +843,17 @@
 {"id": "stilt-reed/acf897f11d79e685", "key": "ARGSrdHungHerb2", "section": "show-stilt-reed/gallery", "pos": [168462.8, 140033.6, 207.2], "turn": -4.724801, "scale": 1.0, "what": "food hung up in the street 2: herb 2"}
 {"id": "stilt-reed/4ad8b3f46c78019b", "key": "ARGSrdHungOnion0", "section": "show-stilt-reed/gallery", "pos": [168485.3, 140038.1, 207.2], "turn": -4.76295, "scale": 1.0, "what": "food hung up in the street 2: onion 4"}
 {"id": "stilt-reed/500ddbded05aed61", "key": "ARGSrdHungGourd1", "section": "show-stilt-reed/gallery", "pos": [168498.7, 140040.8, 207.2], "turn": -6.154164, "scale": 1.0, "what": "food hung up in the street 2: gourd 5"}
-{"id": "stilt-reed/56891de4ce1f4f73", "key": "ARGSrdHungHerb0", "section": "show-stilt-reed/gallery", "pos": [168511.0, 140043.3, 207.2], "turn": -2.185395, "scale": 1.0, "what": "food hung up in the street 2: herb 6"}
+{"id": "stilt-reed/56891de4ce1f4f73", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168511.0, 140043.3, 207.2], "turn": -2.185395, "scale": 1.0, "what": "food hung up in the street 2: herb 6"}
 {"id": "stilt-reed/227930949c9fec90", "key": "ARGSrdHungOnion0", "section": "show-stilt-reed/gallery", "pos": [168533.8, 140047.9, 207.2], "turn": -3.668914, "scale": 1.0, "what": "food hung up in the street 2: onion 8"}
 {"id": "stilt-reed/5d344dc619697d06", "key": "ARGSrdY_StreetCord2", "section": "show-stilt-reed/gallery", "pos": [168487.2, 140038.5, 207.9], "turn": -0.2, "scale": 1.0, "what": "its cords 2"}
 {"id": "stilt-reed/ba71d49a2502f2d1", "key": "ARGSrdY_Street0", "section": "show-stilt-reed/gallery", "pos": [168201.6, 139961.5, 389.9], "turn": -0.3, "scale": 1.0, "what": "food hung up in the street 3"}
 {"id": "stilt-reed/c48b1316d2188990", "key": "ARGSrdHungHerb0", "section": "show-stilt-reed/gallery", "pos": [168158.8, 139948.3, 389.2], "turn": -3.98932, "scale": 1.0, "what": "food hung up in the street 3: herb 0"}
 {"id": "stilt-reed/a0ca5b398e0da3b6", "key": "ARGSrdHungGourd1", "section": "show-stilt-reed/gallery", "pos": [168169.5, 139951.6, 389.2], "turn": -6.107958, "scale": 1.0, "what": "food hung up in the street 3: gourd 1"}
 {"id": "stilt-reed/22179ede5d683d89", "key": "ARGSrdHungOnion0", "section": "show-stilt-reed/gallery", "pos": [168178.6, 139954.4, 389.2], "turn": -2.821515, "scale": 1.0, "what": "food hung up in the street 3: onion 2"}
-{"id": "stilt-reed/4b00fd79199ea7fc", "key": "ARGSrdHungHerb0", "section": "show-stilt-reed/gallery", "pos": [168192.4, 139958.6, 389.2], "turn": -1.198843, "scale": 1.0, "what": "food hung up in the street 3: herb 3"}
+{"id": "stilt-reed/4b00fd79199ea7fc", "key": "ARGSrdHungHerb3", "section": "show-stilt-reed/gallery", "pos": [168192.4, 139958.6, 389.2], "turn": -1.198843, "scale": 1.0, "what": "food hung up in the street 3: herb 3"}
 {"id": "stilt-reed/b274e69616f58b5a", "key": "ARGSrdHungGourd0", "section": "show-stilt-reed/gallery", "pos": [168202.6, 139961.8, 389.2], "turn": -1.362978, "scale": 1.0, "what": "food hung up in the street 3: gourd 4"}
 {"id": "stilt-reed/370c86225e857c64", "key": "ARGSrdHungOnion1", "section": "show-stilt-reed/gallery", "pos": [168213.8, 139965.3, 389.2], "turn": -6.441727, "scale": 1.0, "what": "food hung up in the street 3: onion 5"}
-{"id": "stilt-reed/df586eba56199f6f", "key": "ARGSrdHungHerb0", "section": "show-stilt-reed/gallery", "pos": [168223.2, 139968.2, 389.2], "turn": -1.679341, "scale": 1.0, "what": "food hung up in the street 3: herb 6"}
+{"id": "stilt-reed/df586eba56199f6f", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168223.2, 139968.2, 389.2], "turn": -1.679341, "scale": 1.0, "what": "food hung up in the street 3: herb 6"}
 {"id": "stilt-reed/4763b9adcdb70446", "key": "ARGSrdHungGourd1", "section": "show-stilt-reed/gallery", "pos": [168236.1, 139972.2, 389.2], "turn": -1.841172, "scale": 1.0, "what": "food hung up in the street 3: gourd 7"}
 {"id": "stilt-reed/78dff8eff140e15e", "key": "ARGSrdHungOnion0", "section": "show-stilt-reed/gallery", "pos": [168247.9, 139975.8, 389.2], "turn": -3.604819, "scale": 1.0, "what": "food hung up in the street 3: onion 8"}
 {"id": "stilt-reed/e253a0c7ee0f86e3", "key": "ARGSrdY_StreetCord0", "section": "show-stilt-reed/gallery", "pos": [168201.6, 139961.5, 389.9], "turn": -0.3, "scale": 1.0, "what": "its cords 3"}
@@ -859,10 +862,10 @@
 {"id": "stilt-reed/658620476147e18b", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168353.3, 140024.5, 389.2], "turn": -2.061428, "scale": 1.0, "what": "food hung up in the street 4: herb 1"}
 {"id": "stilt-reed/5c84ada293bf9470", "key": "ARGSrdHungFish2", "section": "show-stilt-reed/gallery", "pos": [168364.7, 140029.3, 389.2], "turn": -5.367913, "scale": 1.0, "what": "food hung up in the street 4: fish 2"}
 {"id": "stilt-reed/b2d9d535b0f0aaea", "key": "ARGSrdHungFish0", "section": "show-stilt-reed/gallery", "pos": [168375.2, 140033.8, 389.2], "turn": -6.295126, "scale": 1.0, "what": "food hung up in the street 4: fish 3"}
-{"id": "stilt-reed/3835258abeb608a1", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168388.1, 140039.2, 389.2], "turn": -3.7694, "scale": 1.0, "what": "food hung up in the street 4: herb 4"}
+{"id": "stilt-reed/3835258abeb608a1", "key": "ARGSrdHungHerb4", "section": "show-stilt-reed/gallery", "pos": [168388.1, 140039.2, 389.2], "turn": -3.7694, "scale": 1.0, "what": "food hung up in the street 4: herb 4"}
 {"id": "stilt-reed/44516ef82035938e", "key": "ARGSrdHungFish2", "section": "show-stilt-reed/gallery", "pos": [168398.2, 140043.5, 389.2], "turn": -5.812346, "scale": 1.0, "what": "food hung up in the street 4: fish 5"}
 {"id": "stilt-reed/5928bc0ec59b69ac", "key": "ARGSrdHungFish0", "section": "show-stilt-reed/gallery", "pos": [168406.9, 140047.2, 389.2], "turn": -2.798743, "scale": 1.0, "what": "food hung up in the street 4: fish 6"}
-{"id": "stilt-reed/fd7bbf9ee77b260f", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168418.1, 140051.9, 389.2], "turn": -5.137621, "scale": 1.0, "what": "food hung up in the street 4: herb 7"}
+{"id": "stilt-reed/fd7bbf9ee77b260f", "key": "ARGSrdHungHerb2", "section": "show-stilt-reed/gallery", "pos": [168418.1, 140051.9, 389.2], "turn": -5.137621, "scale": 1.0, "what": "food hung up in the street 4: herb 7"}
 {"id": "stilt-reed/eb42f63c88fac151", "key": "ARGSrdHungFish2", "section": "show-stilt-reed/gallery", "pos": [168428.6, 140056.3, 389.2], "turn": -4.074013, "scale": 1.0, "what": "food hung up in the street 4: fish 8"}
 {"id": "stilt-reed/8e42c6cbd906c8f8", "key": "ARGSrdY_StreetCord1", "section": "show-stilt-reed/gallery", "pos": [168386.4, 140038.5, 389.9], "turn": -0.4, "scale": 1.0, "what": "its cords 4"}
 {"id": "stilt-reed/26e31ce40f267aa9", "key": "ARGSrdY_Street2", "section": "show-stilt-reed/gallery", "pos": [168504.0, 139961.5, 389.9], "turn": -0.5, "scale": 1.0, "what": "food hung up in the street 5"}
@@ -871,7 +874,7 @@
 {"id": "stilt-reed/3b7e6f5bb5c29356", "key": "ARGSrdHungHerb2", "section": "show-stilt-reed/gallery", "pos": [168482.1, 139949.6, 389.2], "turn": -5.024801, "scale": 1.0, "what": "food hung up in the street 5: herb 2"}
 {"id": "stilt-reed/9175af29b3da294b", "key": "ARGSrdHungOnion0", "section": "show-stilt-reed/gallery", "pos": [168502.3, 139960.6, 389.2], "turn": -5.06295, "scale": 1.0, "what": "food hung up in the street 5: onion 4"}
 {"id": "stilt-reed/9205def6c62c5299", "key": "ARGSrdHungGourd1", "section": "show-stilt-reed/gallery", "pos": [168514.3, 139967.1, 389.2], "turn": -6.454164, "scale": 1.0, "what": "food hung up in the street 5: gourd 5"}
-{"id": "stilt-reed/522e937c4dcd7c08", "key": "ARGSrdHungHerb0", "section": "show-stilt-reed/gallery", "pos": [168525.3, 139973.1, 389.2], "turn": -2.485395, "scale": 1.0, "what": "food hung up in the street 5: herb 6"}
+{"id": "stilt-reed/522e937c4dcd7c08", "key": "ARGSrdHungHerb1", "section": "show-stilt-reed/gallery", "pos": [168525.3, 139973.1, 389.2], "turn": -2.485395, "scale": 1.0, "what": "food hung up in the street 5: herb 6"}
 {"id": "stilt-reed/65c8bbcdd385dffb", "key": "ARGSrdHungOnion0", "section": "show-stilt-reed/gallery", "pos": [168545.7, 139984.3, 389.2], "turn": -3.968914, "scale": 1.0, "what": "food hung up in the street 5: onion 8"}
 {"id": "stilt-reed/478e94d1c8f43d02", "key": "ARGSrdY_StreetCord2", "section": "show-stilt-reed/gallery", "pos": [168504.0, 139961.5, 389.9], "turn": -0.5, "scale": 1.0, "what": "its cords 5"}
 {"id": "stilt-reed/a5f9ca00aa3d2268", "key": "ARGSrdY_StreetTools", "section": "show-stilt-reed/gallery", "pos": [168294.0, 140078.4, 186.9], "turn": -0.0, "scale": 1.0, "what": "tools on the street's wall 0"}

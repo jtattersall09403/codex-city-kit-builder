@@ -21,13 +21,20 @@ CHARGE = craft.Stock("SrDay", dict(all=(.06, .18)), 2., "glass")          # the 
 CLOTHS = ("rose", "indigo", "sail", "blood", "sack")          # what a cloth can be called: weave.DYE
 
 
-HARVEST = dict(fish=3, herb=3, onion=2, gourd=2)          # what is hung to be eaten or brewed, and how many shapes each has
+HARVEST = dict(fish=3, herb=5, onion=2, gourd=2)          # what is hung to be eaten or brewed, and how many shapes each has
 
 
 def bunch(kind, k=0):
     """One hung fish, bunch of herbs, string of onions or gourd, its zero at the hook."""
     m = Mesh()
     with weave.seen(True):          # one model serves the rooms and the street
+        if kind == "herb" and k > 2:          # a long trailing bunch, and a short full one in seed
+            p, L = V(0, 0, 0), (.66, .25)[k-3]
+            craft.rope(m, [p, p-Z*.06], .006, REED, sides=3, tail=False)
+            dried.bunch(m, "SrHung", p-Z*.03, L, 40+k, (2, 3)[k-3], (.9, 1.25)[k-3])
+            dried.bunch(m, "SrHung", p-Z*.03, L*.72, 50+k, (1, 2)[k-3], .9, 2)
+            weave.lash(m, p-Z*.095, Z, (.015, .021)[k-3], 4, .0045, 0, per=7, sides=3)
+            return m
         _one(m, kind, V(0, 0, 0), chance(("bunch", kind, k)))
     return m
 

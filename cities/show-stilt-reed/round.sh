@@ -13,4 +13,4 @@ python $C/scenes.py >/dev/null && python $C/place.py --quick 2>&1 | grep -v shad
 python $C/draw.py "${scenes[@]}" --pack --only 99 | grep WRONG; flock -u 9; exec 9>&-          # drawing takes one core: the next build may start
 python $C/wide.py "$@" | grep WRONG
 for n in "$@"; do d=work/close/$n; k=$n; [[ $n =~ ^[a-z] ]] && k=${AT[$n]}; mkdir -p $d; [ -f $d/form.json ] || cp $S/close/$k.json $d/form.json
-python tools/closeup.py cut $d $S/$n.jpg work/wide/$n.jpg work/wide/$n-left.jpg work/wide/$n-right.jpg | tail -1; done
+python tools/closeup.py cut $d $S/$n.jpg work/wide/$n.jpg work/wide/$n-left.jpg work/wide/$n-right.jpg $(ls work/wide/$n-under.jpg 2>/dev/null) | tail -1; done

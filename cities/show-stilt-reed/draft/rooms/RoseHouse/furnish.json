@@ -7,46 +7,30 @@
  "fixed": {
   "ARGSrdDRoseHouseBust": "dressing, part of the building: a small god of the old town, mortared in 1, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseShelfW2": "dressing, part of the building: vases with the weed still on 2, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseHooksB": "dressing, part of the building: what hangs from her beams 3, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseRack": "dressing, part of the building: what the water gave back, for sale 3, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHooksB": "dressing, part of the building: what hangs from her beams 4, tied, sewn or pegged where it is",
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 0, tied, sewn or pegged where it is",
   "ARGSrdHungGourd1": "dressing, part of the building: gourd 3, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseFrets": "dressing, part of the building: a painted band of stepped frets 4, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseHooks": "dressing, part of the building: what is not for sale yet 5, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseStringsB": "dressing, part of the building: shells on their strings, from the beam over the shop 6, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseNiche": "dressing, part of the building: a niche off a villa's wall 7, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseTorso": "dressing, part of the building: a small god that lost its head 8, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseCarpetE": "dressing, part of the building: a carpet, rolled, by the post 9, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseFrames": "dressing, part of the building: picture frames without pictures 10, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseCarpetsN": "dressing, part of the building: carpets, rolled 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseTrunk": "dressing, part of the building: a strapped chest she cannot open 13, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseMatRug": "dressing, part of the building: the carpet a buyer stands on 14, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseFrame": "dressing, part of the building: posts and knees under the bedroom 15, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 16, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 17, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold, screwed to the counter 18, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 19, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 20, tied, sewn or pegged where it is"
+  "ARGSrdDRoseHouseFrets": "dressing, part of the building: a painted band of stepped frets 5, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHooks": "dressing, part of the building: what is not for sale yet 6, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseStringsB": "dressing, part of the building: shells on their strings, from the beam over the shop 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseNiche": "dressing, part of the building: a niche off a villa's wall 8, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseTorso": "dressing, part of the building: a small god that lost its head 9, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseCarpetE": "dressing, part of the building: a carpet, rolled, by the post 10, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseFrames": "dressing, part of the building: picture frames without pictures 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseCarpetsN": "dressing, part of the building: carpets, rolled 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseTrunk": "dressing, part of the building: a strapped chest she cannot open 14, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseMatRug": "dressing, part of the building: the carpet a buyer stands on 15, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseFrame": "dressing, part of the building: posts and knees under the bedroom 16, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHangS": "dressing, part of the building: a cloth from the coast, for sale 17, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 18, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 19, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold, screwed to the counter 20, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 21, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 22, tied, sewn or pegged where it is"
  },
  "things": [
-  {
-   "id": "shelves",
-   "piece": "wide shop shelves",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.3
-   },
-   "why": "what the water gave back",
-   "pose": [
-    -0.551,
-    2.409,
-    0.0,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70E6"
-  },
   {
    "id": "case",
    "piece": "narrow tall book shelves",
@@ -155,7 +139,7 @@
    "why": "from the third villa on the left",
    "pose": [
     0.709,
-    2.239,
+    2.162,
     0.0,
     0.0
    ],
@@ -319,32 +303,6 @@
    "form": "ware:WallCloth"
   },
   {
-   "id": "shown",
-   "role": "goods",
-   "put": {
-    "on": "shelves"
-   },
-   "goods": "for sale",
-   "owner": "the antiquary",
-   "amount": "full",
-   "items": [
-    "Skyrim.esm:0B9BCC",
-    "Skyrim.esm:0C5348",
-    "Journey to Baan Malur.esp:0DB1A8",
-    "Skyrim.esm:0319E4",
-    "King of the Murkmire.esp:0B7A9B",
-    "Skyrim.esm:0B9BE0",
-    "Journey to Baan Malur.esp:07DC85",
-    "Skyrim.esm:0F2014",
-    "Skyrim.esm:01ACB9",
-    "ArgonianLakeHouse.esl:00000B",
-    "ArgonianLakeHouse.esl:000009",
-    "Skyrim.esm:0F2012",
-    "_ResourcePack.esl:000118"
-   ],
-   "why": "a glazed bowl, an ewer, dishes and bottles off the sea floor, a skull with a gold tooth"
-  },
-  {
    "id": "ledger",
    "role": "goods",
    "put": {
@@ -431,6 +389,97 @@
     "Skyrim.esm:0C5348"
    ],
    "why": "vases with the weed still on"
+  },
+  {
+   "id": "on-rack-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-1"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:0C5348",
+    "Journey to Baan Malur.esp:07DC85"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-2"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:01ACB9",
+    "Skyrim.esm:01ACB9",
+    "Skyrim.esm:03AD68",
+    "Skyrim.esm:098620",
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:0B7A9B"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-3"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:0B9BCC",
+    "ArgonianLakeHouse.esl:00000B"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-4"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0C5348",
+    "Skyrim.esm:01ACB9",
+    "Journey to Baan Malur.esp:0DB1A8",
+    "_ResourcePack.esl:000118"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-5-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-5"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0C5348",
+    "Skyrim.esm:0F2013",
+    "Skyrim.esm:0B9BCC",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0F2014"
+   ],
+   "why": "what the water gave back, for sale"
   },
   {
    "id": "trunk-top-goods",

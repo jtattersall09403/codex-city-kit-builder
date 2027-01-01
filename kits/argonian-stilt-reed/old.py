@@ -116,14 +116,14 @@ def _dress(m, a, b, foot, T, holes, share, tide, seed):
     at = lambda s: float(np.interp(s, [t[0] for t in T], [t[1] for t in T]))
     top = shapely.box(.42, base+.25, L-.42, high) & Polygon([(0, 0), (L, 0), *[(s, h-.10) for s, h in T[::-1]]]).buffer(-.001)
     if share < .5:
-        k = max(2, round(share*L*1.4))
-        g = shapely.union_all([mason.blob(R.uniform(.8, L-.8), base+R.uniform(.7, max(.8, high-base-.5)), R.uniform(.5, 1.25), R.uniform(.35, .85), seed*10+i) for i in range(k)])
+        k, small = (max(2, round(share*L*1.4)), 1.) if share > .2 else (max(4, round(share*L*6)), .38)          # little of it left: scraps, not a sheet
+        g = shapely.union_all([mason.blob(R.uniform(.8, L-.8), base+R.uniform(.7, max(.8, high-base-.5)), R.uniform(.5, 1.25)*small, R.uniform(.35, .85)*small, seed*10+i) for i in range(k)])
     else:
         k = max(2, round((1-share)*L*1.6))
         g = top-shapely.union_all([mason.blob(R.uniform(0, L), base+R.uniform(.0, high-base), R.uniform(.5, 1.2), R.uniform(.3, .8), seed*10+i) for i in range(k)]+[mason.blob(L*(i+.5)/5, base+.1, L/7, R.uniform(.35, .8), seed*10+50+i) for i in range(5)])
     g = shapely.simplify((g & top)-open_, .012)
     pa, pb = o[:2], (o+u*L)[:2]
-    mason.coat(m, pa, pb, g, foot, .04, PLASTER, lambda P: np.array([.92, .88, .82])*(.72+.28*np.clip((P[:, 2]-tide-.2)/1.2, 0, 1))[:, None])
+    mason.coat(m, pa, pb, g, foot, .04, PLASTER, lambda P: np.array([.92, .88, .82])*(1. if share > .2 else .66)*(.84+.16*np.sin(P[:, 0]*5+P[:, 1]*5+P[:, 2]*7))[:, None]*(.72+.28*np.clip((P[:, 2]-tide-.2)/1.2, 0, 1))[:, None])
     for s0, s1, h0, h1 in holes:
         if h1 > at((s0+s1)/2)-.12:          # the wall is broken down below this opening's head: there is nothing to span
             continue
@@ -159,7 +159,7 @@ def villa(w=7.2, l=9.6, foot=-3.6, heads=(1.6, 2.4, 1.0, .4), doors=(), wins=(),
             z = foot+.42*k
             if z > -1.3 or k == 0:
                 hi = .42 if z > -1.3 else 2.2
-                mason.dressed(m, (a[0], a[1], z+hi/2), (1, 0, 0), (0, 1, 0), Z, ((.74, .56)[(k+i) % 2], (.56, .74)[(k+i) % 2], hi-.008), col=lambda P: _weather(P, tide+.1), seed=seed*90+i*20+k, rough=.022, n=3)
+                mason.dressed(m, (a[0], a[1], z+hi/2), (1, 0, 0), (0, 1, 0), Z, ((.66, .50)[(k+i) % 2], (.50, .66)[(k+i) % 2], hi+.002), col=lambda P: _weather(P, tide+.1)*np.array([.70, .62, .52]), seed=seed*90+i*20+k, rough=.014, round_=20., n=3)
         for z in (-.62,):          # a string course where the storeys met
             u = V(*(np.array(b)-a)/L, 0)
             n = V(u[1], -u[0], 0)
@@ -214,7 +214,11 @@ def column(high=3.6, r=.26, broken=False, fallen=False, foot=-.4, tide=None, see
             w = r*(1-.12*z/high)
             o, q, e = (R.uniform(-.015, .015), R.uniform(-.015, .015), z), R.uniform(.88, 1.02), 0 if tide is None else tide+.2-z
             prof = [(0, w*.95), (.03, w), (h-.03, w*.985), (h-.002, w*.94)]
-            if .06 < e < h-.06:          # the drum the water stands at: slimed below, pale above
+            if True:          # chipped stone at its own grain; the water's line is in its colour
+                line = -9. if tide is None else tide+.2
+                skin = lambda P, q=q: np.where((P[:, 2] > line+.06*np.sin(P[:, 0]*19+P[:, 1]*13))[:, None], np.array([1., .95, .86]), np.array([.52, .50, .38]))*q*(1-.22*np.clip(1-np.abs(P[:, 2]-line)/.25, 0, 1))[:, None]
+                mason.drum(m, o, w, w*.985, h-.004, skin, seed*13+k, 7 if broken and k == n-1 else 5)
+            elif .06 < e < h-.06:          # the drum the water stands at: slimed below, pale above
                 craft.turned(m, o, Z, [*prof[:2], (e-.03, w*.997), (e, w*1.004)], st, "all", sides=14, col=c(z)*q, cap=False)
                 craft.turned(m, o, Z, [(e-.002, w*.997), *prof[2:]], st, "all", sides=14, col=c(z+h)*q, cap=k == n-1)
             else:

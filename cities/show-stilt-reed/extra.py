@@ -147,23 +147,53 @@ def steps(s, g):
             mason.stone(m, (x, -R.uniform(.1, 1.1), -.42+R.uniform(0, .20)), (R.uniform(.2, .5), R.uniform(.2, .45), R.uniform(.25, .5)) if not brick else (.24, .12, .5), R.uniform(0, 3), R.uniform(-.2, .2), mason.STONE if not brick else mason.CLAYS, (lambda P: old._weather(P, .1)) if not brick else R.choice(mason.RED)*.7, k)
         return m
     s.put("Y_Rubble", rubble, (0, -4.9, 0), 0, "what has fallen from the villa's wall")
-    # the footings of the street that stood here: their top course lies in the skin of the water, and what fell off them lies under it
-    ftone = lambda P: old._weather(P, .17)*np.array([.66, .84, .70])
-    for i, (line, x, y, a) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.2, -.12))):
-        s.put(f"Y_Footing{i}", lambda i=i, line=line: mason.footing(line, -.46, .12, .56, col=ftone, seed=i+2, gone=.10, course=.29, long=(.50, .95), water=-.10, cut=True), (x, y, 0), a, f"the footing of a drowned house {i}")
+    # the street that stood here: walls of coursed stone under the water, corner and course, one corner of each broken above it; fallen blocks and weed at their feet
+    def ftone(P):          # wet and dark at the water's skin, green in the deep, dry and pale above
+        P = np.asarray(P, float).reshape(-1, 3)
+        n = .5+.5*np.sin(P[:, 0]*2.3+P[:, 1]*3.1+P[:, 2]*4)
+        dry = np.clip((P[:, 2]-.10-.05*n)/.14, 0, 1)[:, None]
+        wet = np.array([.50, .52, .46])*(1-np.array([.30, .12, .34])*np.clip(-P[:, 2]/2.2, 0, 1)[:, None])*(.80+.25*n)[:, None]
+        skin = 1-.45*np.exp(-((P[:, 2]-.02)/.09)**2)[:, None]
+        return (wet*(1-dry)+np.array([.86, .82, .74])*(.85+.2*n)[:, None]*dry)*skin
+    for i, (line, x, y, a, rise) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04, (0, .36, 0)), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10, (0, .30, 0)), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.6, -.12, (0, .34, 0)))):
+        b_ = min(g(x, y), g(x+3, y))
+        s.put(f"Y_Sunken{i}", lambda i=i, line=line, b_=b_, rise=rise: mason.sunken(line, (-.20, -.26, -.22)[i], b_, .60, i+2, ftone, rise=rise), (x, y, 0), a, f"the walls of a drowned house {i}")
 
-    def boulders():
+    def boulders(seed, floor, n=3):          # squared blocks that rolled: two or three stand out of the water, the rest lie on the bed
         m = Mesh()
-        R = chance("boulders")
-        for k in range(15):          # broken blocks and river stones, most of them under, a back or two dry
-            w = R.choice((.22, .30, .42, .60, .85))*R.uniform(.85, 1.15)
-            x, y = R.gauss(0, 1.15), R.gauss(0, .55)
-            top = R.uniform(-.12, .17) if w > .35 else R.uniform(-.30, -.06)
-            cut = k % 3 == 0
-            mason.rock(m, (x, y, top-w*.55), (w, w*R.uniform(.55, .85), w*.55), R.uniform(0, 3), (R.uniform(-.30, .30), R.uniform(-.30, .30)), ftone, k, 5 if w > .35 else 3, 8. if cut else R.uniform(2.2, 3.2), .10 if cut else .26)
+        R = chance(("boulders", seed))
+        for k in range(n):
+            w = (1.15, .80, .58)[k]*R.uniform(.9, 1.1)
+            x, y = ((-.15, .0), (.95, .35), (-.90, .48))[k]
+            high = w*.95
+            top = (.34, .18, .08)[k]
+            mason.rock(m, (x, y, top-high), (w, w*R.uniform(.66, .84), high), R.uniform(0, 3), (R.uniform(-.24, .24), R.uniform(-.24, .24)), ftone, seed*10+k, 7, 15., .075)
+            z = top-high+.10
+            while z > floor:          # what it lies on, down to the bed
+                w = w*R.uniform(1.05, 1.2)
+                mason.rock(m, (x+R.uniform(-.28, .28), y+R.uniform(-.22, .22), z-.8), (w, w*.8, .92), R.uniform(0, 3), (R.uniform(-.06, .06), R.uniform(-.06, .06)), ftone, seed*70+k+int(z*9), 4, 13., .07)
+                z -= .80
+        for k in range(7):
+            w = R.uniform(.35, .9)
+            mason.rock(m, (R.gauss(0, 1.3), R.gauss(0, .8), floor-.12), (w, w*R.uniform(.6, .9), w*R.uniform(.5, .8)), R.uniform(0, 3), (R.uniform(-.3, .3), R.uniform(-.3, .3)), ftone, seed*30+k, 3, 9., .10)
         return m
-    for i, (x, y, a) in enumerate(((-1.2, -19.6, 0), (-8.6, -18.4, 2.), (5.9, -18.6, 1.), (1.9, -16.1, .5))):
-        s.put("Y_Boulders", boulders, (x, y, 0), a, f"fallen blocks {i}")
+    for i, (x, y, a) in enumerate(((-6.2, -19.3, .4), (6.9, -19.4, 1.1))):
+        s.put(f"Y_Blocks{i}", lambda i=i, x=x, y=y: boulders(i+1, g(x, y)), (x, y, 0), a, f"fallen blocks {i}")
+    def kelp():          # weed that stands up from the bed between the walls
+        m = Mesh()
+        R = chance("kelp")
+        for k in range(110):
+            x, y, h, a = R.gauss(0, 1.3), R.gauss(0, .7), R.uniform(.5, 1.9), R.uniform(0, 6.3)
+            c, o, t = V(x, y, -.3), V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
+            for j in range(3):
+                b = a+j*2.1+R.uniform(-.4, .4)
+                e, q = V(math.cos(b), math.sin(b), 0), V(-math.sin(b), math.cos(b), 0)*R.uniform(.014, .034)
+                T = np.linspace(0, 1, 7)
+                L = np.array([[c+e*(.12*u+.20*math.sin(u*4.5+k))+q*s_*math.sin(math.pi*min(1, u*.9+.12))+Z*h*u for s_ in (-1, 1)] for u in T])
+                m.grid("SrReed", L, np.array([[(u*.5+.1*j, .03), (u*.5+.1*j, .05)] for u in T]), np.array([.26, .40, .16])*R.uniform(.6, 1.2), True)
+        return m
+    for i, (x, y) in enumerate(((-2.2, -15.9), (-7.6, -13.2), (9.0, -14.9), (2.6, -15.4), (-7.4, -20.4))):
+        s.put("Y_Kelp", kelp, (x, y, g(x, y)), i*2., f"weed on the drowned floors {i}")
     def sunkroof():          # what makes a drowned roof a roof: its ridge, a hole with the rafters bare, tiles that slid, weed
         m = Mesh()
         R = chance("sunk")
@@ -184,7 +214,7 @@ def steps(s, g):
     s.put("Y_SunkRoof", sunkroof, (-9.2, 3.4, .92), 0, "the ridge of the drowned roof")
     def moored():          # a slack line from each skiff to the nearest post
         m = Mesh()
-        for a, b, sag in (((6.15, -9.75, .42), (7.7, -9.1, 1.7), .42), ((15.75, -9.9, .40), (13.9, -9.1, 1.7), .45), ((5.0, -13.7, .40), (-.4+3.3, -13.6, .6), .30)):
+        for a, b, sag in (((6.15, -9.75, .42), (7.7, -9.1, 1.7), .42), ((8.75, -12.75, .40), (7.7, -9.1, 1.7), .45), ((5.0, -13.7, .40), (-.4+3.3, -13.6, .6), .30)):
             craft.rope(m, craft.sag(a, b, sag, 9), .024, REED, sides=5, col=(1., .84, .60))
             craft.bind(m, V(*b), Z, .15, 4, REED, .022, sides=9)
         return m
@@ -210,7 +240,7 @@ def steps(s, g):
         return m
     s.put("Y_StepsW", watersteps, (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
     # statues to the waist in the water
-    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .30), (-8.4, -13.8, -1.10, .45))):
+    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .12), (-8.4, -13.8, -1.10, .62))):
         s.put(f"Y_Statue{i}", lambda i=i: carved.figure(Mesh(), tall=2.9, col=(.62, .70, .52)) if i else carved.figure(Mesh(), tall=2.9, col=(.72, .74, .60)), (x, y, z), a, f"a statue of the drowned street {i}")
         s.put("Y_Plinth", lambda: base.many([lambda m: [m.box("SrWhite", (0, 0, -1.9), (1.2, 1.2, 1.95), col=(.55, .66, .52)), m.solid((0, 0, -.95), (1.2, 1.2, 1.9))]]), (x, y, z), a, f"its plinth {i}")
 

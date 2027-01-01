@@ -44,3 +44,10 @@
 | A stair whose well ended at the wall had headroom and no landing | A steeper flight begun farther back: well over the whole flight, 0.65 m of floor at its head |
 | Two models whose names differ only by a capital were one file to the game, and the older was drawn | Names that differ by more than a capital |
 | A polygon turned by its first three corners vanished where those stood in a line | Turn it by the area of all its corners |
+| Footings with their tops a hand over opaque water read as floating bars, three times over | `mason.sunken`: coursed walls from the bed to a hand under the water, one broken corner out of it, judged in a picture from below (`wide.py` UNDER) |
+| Ribbons of a wall of slats stayed flat in a broad hall | `finery.twill`: widths of broad plaited cane between laths, on a sheet of its own (`SrTwill`) |
+| A net lying over a catch or folded in a heap read as a flat veil | `finery.shroud`: the cloth takes its height from each thing under it; `finery.netpile`: folds run down from a crown over a dense dark core |
+| Hoops of a cage turned as bands came closed, and were plates with the light on them | `craft.turned(cap=False)` for whatever is seen through |
+| Green leaf cards for damp on brick | `mason.stain`: the wall's own colour goes dark and green from its foot up; a few low tufts besides |
+| A bust's curls and folds vanished at four paces | Cut deeper than true, darkened in their hollows (`marble(deep=)`), and the bust a third larger than life |
+| Two lamps of our own beside the game's hung lamps lit a cook eight times | Our lamp takes the held one's place: count what reaches each fire with `rooms.py` |
