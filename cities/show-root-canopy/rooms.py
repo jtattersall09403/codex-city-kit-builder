@@ -1272,7 +1272,7 @@ def gill_hall():
     for i, (x, y) in enumerate(((-2.7, -1.2), (.6, -3.0), (3.1, 1.6), (-1.0, 3.1), (-3.2, 1.5), (2.7, -1.9))):          # the ones that can be picked stand among those that are part of the floor
         r.stand(f"pick-{i}", held("jungle bog beacon ing")[0], "a glowing cap ripe for picking", np.array([x, y, .02])+c, i*1.1, "an ingredient, free to whoever dares the hall")
     U_ = mesh.Mesh()
-    fungus.threads(U_, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 3, 11, 1.5)
+    fungus.threads(U_, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 6, 7, 1.5)
     fungus.twigs(U_, [(x+.5*math.cos(i*1.9), y+.5*math.sin(i*1.9), .02) for i, (x, y, *_) in enumerate(beds)], 9, 11, .85)
     TW = mesh.Mesh()
     gt_ = rk.rng(431)

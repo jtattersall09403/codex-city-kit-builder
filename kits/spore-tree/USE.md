@@ -10,6 +10,7 @@ Rooms sawn in a living fungus. It takes its trunk, its rooms and its passages fr
 | Stair of brackets | `decks.winder(t, z0, z1, kind="shelf", shelf=fungus.shelf)` | |
 | Sawn room | `cell.Cell(a, floors, flesh=True)` | |
 | White hall | `road.chamber(..., STRAND set to FLESH)` with `fungus.ceiling(mesh, r, high)`: see `gill_hall` in `cities/show-root-canopy/rooms.py` | the hall's own r and height |
+| What stands near enough to touch | `gills.py`: `leaf`, `rank`, `funnel` (`fine=True` near the way), `cap`, `drift`, `bush` | the line of the rank and the roof over it; the point on the bark; spots as (x, y, z, radius, how many) |
 | Doorway grown shut, whole or sawn | `fungus.shut(w, h, open)` | |
 | Glowing caps, threads over a floor | `fungus.bed(mesh, spots)`, `fungus.threads(mesh, spots)`, `fungus.twigs(mesh, spots)` | (x, y, z, how wide the drift) |
 

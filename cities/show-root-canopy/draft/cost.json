@@ -332,16 +332,16 @@
 "big": true
 },
 "ARGRcnCapThreads": {
-"triangles": 2835,
+"triangles": 4536,
 "sheets": [
-"SpoFlesh"
+"SpoThread"
 ],
 "middle": [
-191.1,
--0.0,
-42.2
+191.9,
+-21.8,
+42.0
 ],
-"radius": 1074.7
+"radius": 1080.8
 },
 "ARGRcnCapUndergrowth": {
 "triangles": 1084,
@@ -1758,18 +1758,18 @@
 "big": true
 },
 "ARGRcnHallThreads": {
-"triangles": 50721,
+"triangles": 36609,
 "sheets": [
 "SpoFlesh",
 "SpoGill",
 "SpoThread"
 ],
 "middle": [
--10.0,
-741.0,
+-1.5,
+741.2,
 -26.2
 ],
-"radius": 537.6,
+"radius": 543.5,
 "big": true
 },
 "ARGRcnHallTwigs": {
@@ -1877,16 +1877,17 @@
 "big": true
 },
 "ARGRcnHungFamilyWeave": {
-"triangles": 36068,
+"triangles": 36936,
 "sheets": [
-"RooFibre"
+"RooFibre",
+"RooOsier"
 ],
 "middle": [
 -0.0,
 1.6,
-110.9
+111.4
 ],
-"radius": 329.3,
+"radius": 329.9,
 "big": true
 },
 "ARGRcnHungFish": {
@@ -1988,7 +1989,7 @@
 "big": true
 },
 "ARGRcnHungGuestWeave": {
-"triangles": 25642,
+"triangles": 35338,
 "sheets": [
 "RooFibre",
 "RooOsier"
@@ -1998,7 +1999,7 @@
 3.6,
 111.4
 ],
-"radius": 329.7,
+"radius": 329.9,
 "big": true
 },
 "ARGRcnHungHackle": {
@@ -2346,7 +2347,7 @@
 "big": true
 },
 "ARGRcnKnotHairs": {
-"triangles": 42129,
+"triangles": 37415,
 "sheets": [
 "RooStrand"
 ],
@@ -2583,16 +2584,17 @@
 "big": true
 },
 "ARGRcnMinderWeave": {
-"triangles": 32880,
+"triangles": 39626,
 "sheets": [
-"RooFibre"
+"RooFibre",
+"RooOsier"
 ],
 "middle": [
 0.0,
 3.1,
-118.5
+120.0
 ],
-"radius": 354.5,
+"radius": 355.5,
 "big": true
 },
 "ARGRcnNestFit": {
@@ -2623,7 +2625,7 @@
 "middle": [
 -190.7,
 1000.8,
--41.1
+-42.2
 ],
 "radius": 304.1,
 "big": true
@@ -3239,9 +3241,9 @@
 "middle": [
 0.8,
 2.9,
-18.2
+16.9
 ],
-"radius": 137.5
+"radius": 137.2
 },
 "ARGRcnRooUndergrowth": {
 "triangles": 1944,

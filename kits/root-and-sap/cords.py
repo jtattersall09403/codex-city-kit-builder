@@ -198,7 +198,7 @@ def coat(M, Q, seed=1, cover=.0, high=.05, low=None, foot=.5, N=None, tint=(1., 
     if low is not None:
         k = k+1.0*np.exp(-np.clip(Q[..., 2]-low, 0, None)/foot)
     t = np.clip(k*1.5, -1, 1)
-    h = high*np.where(t > 0, t**.55, t*1.2)*(1+.35*_lump(Q, seed+2, 9.)+.2*_lump(Q, seed+3, 19.))
+    h = high*np.where(t > 0, np.clip(t, 0, 1)**.55, t*1.2)*(1+.35*_lump(Q, seed+2, 9.)+.2*_lump(Q, seed+3, 19.))
     X = Q+N*h[..., None]
     n = unit(np.cross(np.gradient(X, axis=0), np.gradient(X, axis=1))+1e-12)
     n = unit(np.where((n*N).sum(-1, keepdims=True) < 0, -n, n)+N*.35)
