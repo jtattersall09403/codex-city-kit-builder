@@ -1,0 +1,185 @@
+{
+ "leave": "The distant jungle, water surface and boat carrying the eye. Vary the matching shop fronts and connect the stair to the tavern. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only.",
+ "study_sha": "197e6859fd803894e30ad46b6ff6e31f15b41283bf5d7fb7c9df00b523b2ddfb",
+ "renders": [
+  "PearlHouse.jpg",
+  "PearlHouse-room-counter.jpg",
+  "PearlHouse-room-above.jpg",
+  "PearlHouse-left.jpg",
+  "PearlHouse-right.jpg",
+  "PearlHouse-room-desk.jpg"
+ ],
+ "renders_sha": [
+  "1c26943c482c1ce1e30d400d258631e89e784023810d0983b09c5d833306444b",
+  "3a8ee2ea5decfdefb272889f40a9fb96021a1156806a9ab1219fc07eb1bf81fc",
+  "21fda462b0bffd407ac02cee1123ed7d0a6a69c5496ae2ce39bbf0f07803ad03",
+  "e415c2f6c23a2e9276724d7ffb8f1eeb7ab8b4106733d2e70db240eb64acf471",
+  "8446631efb6c4882b48bd261e7599cc12c268c44368f08561954f5b2fe6c4c27",
+  "63fd63adfef81a79dbbe6c1e303c4d80cf942af404f53b00d8f2f77d883056ec"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "The tool rack, bound stairs, shell relief and lantern fittings bring the workshop and sleeping loft close to the richness of the lake frontage. The stair plates repeat their wear and the weighted lines have simpler fittings than the crane."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Layered roof with projecting rafter ends and tied corner posts",
+   "ours": [
+    0,
+    0,
+    7.5,
+    3.5
+   ],
+   "render": 6,
+   "there": "Roof underside with converging rafters and tied beam ends",
+   "says": "Courses and joint details are comparable. The tiles have more broken edges.",
+   "score": 95
+  },
+  {
+   "square": "A2",
+   "shows": "Rendered wall with shell and wave motif under roof timbers",
+   "ours": [
+    0,
+    1,
+    3,
+    4.2
+   ],
+   "render": 6,
+   "there": "Golden shell segments and raised green waves across worn wood",
+   "says": "Relief and changing grain give depth equal to the chipped paint and plaster.",
+   "score": 99
+  },
+  {
+   "square": "A3",
+   "shows": "Shaded slatted window with weathered reveals",
+   "ours": [
+    7.55,
+    2,
+    10,
+    6
+   ],
+   "render": 4,
+   "there": "Bound blind with paired pulls and loops in a timber surround",
+   "says": "The study has rougher shade edges. Individual slats and hardware bring this close.",
+   "score": 96
+  },
+  {
+   "square": "A4",
+   "shows": "Braced crane with hung tackle and lashed timbers",
+   "ours": [
+    2.1,
+    1.2,
+    3.7,
+    5.9
+   ],
+   "render": 6,
+   "there": "Braced beam over a rack of weighted lines",
+   "says": "The coil turns and individual weights read well. The study adds a sheave and more varied tie points.",
+   "score": 93
+  },
+  {
+   "square": "B1",
+   "shows": "Illuminated working bay under a blind with decorated plaster",
+   "ours": [
+    2.9,
+    2.4,
+    6,
+    6.6
+   ],
+   "render": 1,
+   "there": "Tool rack, cage light and patterned shelving at the counter",
+   "says": "Separate tools, shelf wraps and suspended fittings match the density of the open shop.",
+   "score": 99
+  },
+  {
+   "square": "B2",
+   "shows": "Raking handrail with tied uprights and exposed stair ends",
+   "ours": [
+    0,
+    0.7,
+    3.7,
+    7.2
+   ],
+   "render": 2,
+   "there": "Two rails tied to uprights over projecting stair ends",
+   "says": "Fewer spindles, but the end grain, separate turns and joins are clear.",
+   "score": 95
+  },
+  {
+   "square": "B3",
+   "shows": "Plank workbench and vessels on the loft edge",
+   "ours": [
+    3.1,
+    5.6,
+    8.4,
+    10
+   ],
+   "render": 2,
+   "there": "Planked counter with lower shelf and goods within reach",
+   "says": "Split board edges and exposed shelf joints hold up. The study adds a textile over the edge. Goods assessed for placement.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Bolted knee braces, tied joint and hanging lantern",
+   "ours": [
+    1.7,
+    0,
+    5.1,
+    4.7
+   ],
+   "render": 3,
+   "there": "Chain and caged lamp between pegged braces",
+   "says": "Individual links, ceiling mount, grain and braided wraps match the fine fixtures beneath the pier.",
+   "score": 99
+  },
+  {
+   "square": "C1",
+   "shows": "Tree roots and lilies in the lake",
+   "ours": null,
+   "render": 1,
+   "there": "No lake in this interior",
+   "says": "Water and landscape excluded.",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "Timber steps meeting plank landing",
+   "ours": [
+    4.8,
+    3,
+    8.2,
+    10
+   ],
+   "render": 5,
+   "there": "Studded metal tread fronts and tied handrail",
+   "says": "The rivets add depth but the repeated plate wear lacks the irregularity of the dock steps.",
+   "score": 94
+  },
+  {
+   "square": "C3",
+   "shows": "Bound posts and line beside a moored boat",
+   "ours": [
+    0,
+    5,
+    3.5,
+    9.5
+   ],
+   "render": 6,
+   "there": "Capped landing posts with line running between them",
+   "says": "Multiple turns and shaped caps match the depth of the bindings at the mooring.",
+   "score": 98
+  },
+  {
+   "square": "C4",
+   "shows": "Flared tree bases amid lily pads",
+   "ours": null,
+   "render": 1,
+   "there": "No lake in this interior",
+   "says": "Water and landscape excluded.",
+   "score": null
+  }
+ ],
+ "whole_sha": "75ae43e3a5fbb109a401e7f7db9fe51224c72a944061680e5f73994d3bd26335"
+}

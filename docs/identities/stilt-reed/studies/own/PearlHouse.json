@@ -8,43 +8,43 @@
   "PearlHouse-room-desk.jpg"
  ],
  "renders_sha": [
-  "159a66e0e55707d97470e5194ab335b39bb5a98550b1a17dd410ad941fb5c2db",
-  "22b5ac0aa9abedfda4e269b6bf545e691a482f70835d8e2bef36f9c565535062",
-  "8259d1f392c2fe893be61c550cf506dfa98b31a46312fed9e0d9d91bb77915bf",
-  "d13cfeaf9e561e9a6e99be4a8016915c6d500abe8109435f88067c248d332519",
-  "ae85da25674d44e7728d246948011565b464c36076c102cd25f7a394eb0e1231",
-  "680392c7f1b99ddeed03fc8d012612e5b44823743fa348f0ef622defb4edc602"
+  "1c26943c482c1ce1e30d400d258631e89e784023810d0983b09c5d833306444b",
+  "3a8ee2ea5decfdefb272889f40a9fb96021a1156806a9ab1219fc07eb1bf81fc",
+  "21fda462b0bffd407ac02cee1123ed7d0a6a69c5496ae2ce39bbf0f07803ad03",
+  "e415c2f6c23a2e9276724d7ffb8f1eeb7ab8b4106733d2e70db240eb64acf471",
+  "8446631efb6c4882b48bd261e7599cc12c268c44368f08561954f5b2fe6c4c27",
+  "63fd63adfef81a79dbbe6c1e303c4d80cf942af404f53b00d8f2f77d883056ec"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
-   "says": "Pinned map, working blind, hanging tools, bound joints and frayed runner give the counter room the depth and small signs of use of the lakeside workshop."
+   "says": "Chart curls, tool silhouettes and bound joints give the plaster walls the layered depth of the shop fronts."
   },
   {
    "render": 2,
    "score": 97,
-   "says": "The backs of the stairs and counter hold up close. Visible rope turns, pegged braces, door hardware, lantern cage and broken plaster carry detail across the view."
+   "says": "The stairs hold up from behind. Pegs, tied posts, ring pull and fittings surround a usable counter."
   },
   {
    "render": 3,
-   "score": 95,
-   "says": "Individual roof boards, bound trusses, bracketed shelf and fringes give the sleeping loft comparable layers of construction and wear. The landing rail is plainer."
+   "score": 96,
+   "says": "Bound rafters, suspended lamp and woven surfaces carry the craft from ceiling to floor. Less wear on the floorboards."
   },
   {
    "render": 4,
    "score": 98,
-   "says": "Layered chart edges and pins, separate tools, suspension links, slat cords and mottled plaster hold detail from the near wall to the window."
+   "says": "The pinned chart edge, tools, shelf ties and articulated light reward a closer look."
   },
   {
    "render": 5,
-   "score": 93,
-   "says": "The stairs dominate this view. The uniform square noses and long plain rail between sparse ties lack the worn edges and worked post ends of the study. The weighted line and blind hold up."
+   "score": 95,
+   "says": "Studded plates give depth to the steps, with tied rails and a working blind alongside. The wear on the plates repeats."
   },
   {
    "render": 6,
-   "score": 91,
-   "says": "There is little between the loft roof and floor along the long wall except a narrow stud and plaster losses. The plain cut posts and thin rails add little craft at eye height. A worked landing rail with capped and bound uprights and a decorated plaster border would bring this up to the richness of the lake frontage."
+   "score": 96,
+   "says": "A raised shell and waves, weighted cords, fringe and turned caps enrich the stair wall. The bed wall is quieter."
   }
  ],
  "squares": [
@@ -65,14 +65,14 @@
   {
    "render": 1,
    "square": "A3",
-   "shows": "Stairwell opening with doubled header",
+   "shows": "Lashing at the ceiling beam and stair head",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Joist end beside stud",
+   "shows": "Diagonal timber across the opening",
    "wrong": [],
    "small": []
   },
@@ -86,25 +86,23 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Tools, caged lamp and counter goods",
+   "shows": "Hanging tools, lantern and cups on a plank counter",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Blind cords, urn and rail",
+   "shows": "Slatted blind and pot clear of the rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Tread tips beside plaster",
+   "shows": "Fastened tread ends by a wall upright",
    "wrong": [],
-   "small": [
-    "Tread tips look uniformly square."
-   ]
+   "small": []
   },
   {
    "render": 1,
@@ -123,21 +121,21 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "Walkway beside bound newel",
+   "shows": "Runner fringe beside the tied newel",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Stringer meets worn boards",
+   "shows": "Iron strips and studs over the lower steps",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Coiled bindings at upper stairs",
+   "shows": "Bound post underneath stair",
    "wrong": [],
    "small": []
   },
@@ -167,7 +165,7 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Exposed tread ends and timber grain",
+   "shows": "Tread ends through the stringer",
    "wrong": [],
    "small": []
   },
@@ -181,7 +179,7 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "Board door with iron ring and window",
+   "shows": "Braced plank door and ring pull beside a blind",
    "wrong": [],
    "small": []
   },
@@ -209,7 +207,7 @@
   {
    "render": 2,
    "square": "C3",
-   "shows": "Lit worktop with vessels below",
+   "shows": "Candles above pots on the counter shelf",
    "wrong": [],
    "small": []
   },
@@ -230,7 +228,7 @@
   {
    "render": 3,
    "square": "A2",
-   "shows": "Roof beam and hanging chain",
+   "shows": "Chain mount on crossbeam",
    "wrong": [],
    "small": []
   },
@@ -244,7 +242,7 @@
   {
    "render": 3,
    "square": "A4",
-   "shows": "Thick binding over pegged strut",
+   "shows": "Rope around pegged roof brace",
    "wrong": [],
    "small": []
   },
@@ -258,23 +256,21 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "Vessels on shelf above bed",
+   "shows": "Cage lamp in front of shelf and bed",
    "wrong": [],
-   "small": [
-    "Some plaster chips have very similar outlines."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Bed, hanging and drawers by window",
+   "shows": "Woven headboard, hanging and capped guard posts",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Corner beyond stairs",
+   "shows": "Tapestry rod on the stair wall",
    "wrong": [],
    "small": []
   },
@@ -288,21 +284,21 @@
   {
    "render": 3,
    "square": "C2",
-   "shows": "Books and goods by candle",
+   "shows": "Books and candle within the desk edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Woven runner and landing rail",
+   "shows": "Rug at the tied landing rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Open steps along wall",
+   "shows": "Open stairs beside weighted fringe",
    "wrong": [],
    "small": []
   },
@@ -353,7 +349,7 @@
   {
    "render": 4,
    "square": "B3",
-   "shows": "Niche stock behind cups and candles",
+   "shows": "Cups in front of the woven shelf back",
    "wrong": [],
    "small": []
   },
@@ -395,21 +391,21 @@
   {
    "render": 5,
    "square": "A1",
-   "shows": "Lantern in front of shelves",
+   "shows": "Chain links above lantern",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Header and handrail tie",
+   "shows": "Beam ties above blind",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Treads against sloping support",
+   "shows": "Upper steps with metal fronts",
    "wrong": [],
    "small": []
   },
@@ -437,9 +433,11 @@
   {
    "render": 5,
    "square": "B3",
-   "shows": "Rail ties and open stairs",
+   "shows": "Studded tread edges between rail and wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "Rust and scuff marks repeat across successive plates."
+   ]
   },
   {
    "render": 5,
@@ -465,35 +463,35 @@
   {
    "render": 5,
    "square": "C3",
-   "shows": "Bound newel and bottom steps",
+   "shows": "Lower tread plates and post lashing",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Weight suspended near stud",
+   "shows": "Suspended weight by wall stud",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "Roof boards at wall plate",
+   "shows": "Wave and shell crest below ceiling",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "Tied crossbeam above lamp",
+   "shows": "Rafters, crossbeam and lamp ring",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Pinned brace against rafters",
+   "shows": "Bound roof joint and end pegs",
    "wrong": [],
    "small": []
   },
@@ -507,23 +505,21 @@
   {
    "render": 6,
    "square": "B1",
-   "shows": "Rail against aged plaster",
+   "shows": "Patterned hanging below relief and capped post",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Chest and stool beside lit desk",
+   "shows": "Weighted lines, chest and writing place",
    "wrong": [],
-   "small": [
-    "A few board joints read as dark slots under the desk."
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Bracket shelf, blind and bare brick",
+   "shows": "Blind pulls over broken plaster and shelf brace",
    "wrong": [],
    "small": []
   },
@@ -537,14 +533,14 @@
   {
    "render": 6,
    "square": "C1",
-   "shows": "Rope and rail at stair opening",
+   "shows": "Fringed hanging behind rope-bound guard rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Runner between bed and stool",
+   "shows": "Mat between stool and bed",
    "wrong": [],
    "small": []
   },
@@ -563,5 +559,5 @@
    "small": []
   }
  ],
- "enough": "The entrance and reverse take in the counter, door and both sides of the stairs. The two side views enlarge the chart, working gear, window and rope. Opposing loft views show the roof, landing, desk, shelf and sleeping area."
+ "enough": "Opposite ground floor views cover counter, entrance and stair back. Side views enlarge chart, work rack, window and treads. Opposite loft views cover roof joints, landing, hanging, bed and writing place."
 }

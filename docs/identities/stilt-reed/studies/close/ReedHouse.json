@@ -1,0 +1,185 @@
+{
+ "leave": "The distant jungle, water surface and boat carrying the eye. Vary the matching shop fronts and connect the stair to the tavern. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only.",
+ "study_sha": "197e6859fd803894e30ad46b6ff6e31f15b41283bf5d7fb7c9df00b523b2ddfb",
+ "renders": [
+  "ReedHouse.jpg",
+  "ReedHouse-room-counter.jpg",
+  "ReedHouse-room-above.jpg",
+  "ReedHouse-left.jpg",
+  "ReedHouse-right.jpg",
+  "ReedHouse-room-desk.jpg"
+ ],
+ "renders_sha": [
+  "d9853c7d4c98ff2c197552309ef4eaf2cbc70a30260e1654342de249d91f1966",
+  "a91ce60712d89fe7ca7c1d97ff2cf75234bed760e77576ae8f74e23f041967a0",
+  "f0a87c55f9cabbf7547331f7c89ac8973848a87bf7076d0df81ab60271367e05",
+  "2122376781a5a3bfba5b09d3fc4632939784dcbe8c928d874dc5bae4812cfde4",
+  "b47ce4e5821651839f150d3b698aaf286f4d99398230d2cd0d207262c0fe94af",
+  "215b24a1e5faac06677e71b9c762a1e55de5e0e84422f713a07a1746f486eb69"
+ ],
+ "whole": {
+  "says": "The chart, hanging tools, worn plaster and bound timbers match the lake study in craft. The loft adds a carved shell and drying plants. Roof seams and stair edges are more regular than in the study.",
+  "score": 96
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Tiled roof with raised ridge and rafter ends over tied eaves",
+   "ours": [
+    2,
+    0,
+    7.6,
+    3.2
+   ],
+   "render": 6,
+   "there": "Roof boards and radial rafters meeting a lashed tie beam",
+   "says": "The study has more variation in tile edges and eave ends. A few short seams repeat on our roof lining.",
+   "score": 94
+  },
+  {
+   "square": "A2",
+   "shows": "Battered plaster around slatted shutters and lowered reed shades",
+   "ours": [
+    4,
+    3,
+    6.7,
+    5.9
+   ],
+   "render": 6,
+   "there": "Cracked plaster, blind cords and ringed curtain at the desk",
+   "says": "The folded fabric and fine cords rival the layered shutter work. The study has rougher blind edges.",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "Fan shell and curling green waves between window bands",
+   "ours": [
+    0,
+    2.2,
+    2.9,
+    4.7
+   ],
+   "render": 6,
+   "there": "Segmented wooden fan with paired raised waves on timber",
+   "says": "Relief and changing grain add depth to the shell. The paint in the study ages more irregularly.",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "Hoisting arm, angled reinforcement and line tied around timber joints",
+   "ours": [
+    0,
+    0,
+    3.6,
+    5.2
+   ],
+   "render": 2,
+   "there": "Sloping timbers bound onto uprights beneath the floor frame",
+   "says": "The joints show comparable wrapped strands and grain. The study varies the ends and knots more.",
+   "score": 95
+  },
+  {
+   "square": "B1",
+   "shows": "Serving opening with lamps, stocked shelves and shuttered sides",
+   "ours": [
+    4.4,
+    1,
+    9.8,
+    7.3
+   ],
+   "render": 4,
+   "there": "Lantern above counter with tool loops, woven backing and blind",
+   "says": "The dangling tools and woven panels match the busy work area. The study has a more ragged shade.",
+   "score": 96
+  },
+  {
+   "square": "B2",
+   "shows": "Stair with turned landing and rail bound at tall posts",
+   "ours": [
+    4,
+    0,
+    8,
+    9.9
+   ],
+   "render": 5,
+   "there": "Open stair flight with bound rail and dark strips on treads",
+   "says": "The study has a denser rhythm of uprights and more irregular edges along the handrail.",
+   "score": 94
+  },
+  {
+   "square": "B3",
+   "shows": "Tied deck edge with pinned knee braces under serving table",
+   "ours": [
+    2.6,
+    1,
+    6.5,
+    4.7
+   ],
+   "render": 1,
+   "there": "Pegged knee brace and tied joists below the loft",
+   "says": "Both show distinct joints and deep overlapping beams. The study has more abrasion on the beam faces.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Suspended lanterns hung under bound timber framing",
+   "ours": [
+    1.9,
+    0,
+    5.5,
+    5
+   ],
+   "render": 3,
+   "there": "Chain and lamp cage hanging between braced beams",
+   "says": "Individual links, ceiling plate and riveted bands carry the detail of the hanging lamps at close range.",
+   "score": 99
+  },
+  {
+   "square": "C1",
+   "shows": "Wet roots and lily pads on the lake",
+   "ours": null,
+   "render": 1,
+   "there": "No lake inside",
+   "says": "Water and landscape are excluded from the room comparison.",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "Landing boards, wrapped posts and lower stair treads",
+   "ours": [
+    4.7,
+    5.8,
+    8.4,
+    10
+   ],
+   "render": 5,
+   "there": "Wrapped post at the foot of iron edged stairs",
+   "says": "Rivets and separate metal lips give convincing depth. The study shows more wear on the step fronts.",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "Tethered boat between two wrapped wooden posts by landing",
+   "ours": [
+    0,
+    5,
+    3.6,
+    9.4
+   ],
+   "render": 6,
+   "there": "Bound landing posts with metal collars, pointed caps and a line between them",
+   "says": "The turned caps and braided line match the detail of the tied posts at the water landing.",
+   "score": 98
+  },
+  {
+   "square": "C4",
+   "shows": "Water and spreading tree roots at the shoreline",
+   "ours": null,
+   "render": 1,
+   "there": "No shoreline inside",
+   "says": "The water and shoreline vegetation are excluded landscape.",
+   "score": null
+  }
+ ],
+ "whole_sha": "e8347ee8f56c854bb765b87b15ef242a4beb6a73ceb280c4126d2e3324323bf5"
+}

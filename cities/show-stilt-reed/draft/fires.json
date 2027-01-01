@@ -299,13 +299,35 @@
  {
   "kind": "lantern",
   "at": [
+   167202.0,
+   153580.7,
+   340.2
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/474df4ec99d2fb72"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   167454.0,
+   153580.7,
+   340.2
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/0f6dfecad117a41c"
+ },
+ {
+  "kind": "lantern",
+  "at": [
    167328.0,
    153521.2,
    336.1
   ],
   "light": false,
   "fixture": "built in",
-  "id": "stilt-reed/474df4ec99d2fb72"
+  "id": "stilt-reed/28a7d69ea919c43c"
  },
  {
   "kind": "cook",
