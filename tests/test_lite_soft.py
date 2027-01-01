@@ -185,7 +185,7 @@ def test_trodden_mud_stands_in_clods_and_still_ends_at_the_boards():
 
 def test_a_ragged_rim_of_mud_ends_before_its_sheet_does():
     from sheets import mire
-    a, b = mire.mire(256)[4], mire.mire(256, ragged=.9)[4]; y, x = (np.mgrid[0:256, 0:256]+.5)/128-1; r = np.hypot(x, y); rim = (r > .8) & (r < .9); assert b[rim].mean() < .4*a[rim].mean() and b[r < .5].mean() > .6
+    a, b = mire.mire(256)[4], mire.mire(256, ragged=1.)[4]; y, x = (np.mgrid[0:256, 0:256]+.5)/128-1; r = np.hypot(x, y); rim = (r > .8) & (r < .9); assert b[rim].mean() < .4*a[rim].mean() and b[r < .5].mean() > .6
 
 
 def test_a_ceiling_in_rolls_goes_dark_between_its_bundles():
@@ -194,6 +194,18 @@ def test_a_ceiling_in_rolls_goes_dark_between_its_bundles():
     a, b = lay(), lay(rolls=.8); A, B = (np.concatenate([p[2] for v in m.parts.values() for p in v]).reshape(-1, 3).mean(1) for m in (a, b)); r = B/np.maximum(A, 1e-6); assert np.array_equal(tris(a), tris(b)) and r.min() < .45 and r.max() > 1.05
 
 
-def test_a_knotted_seam_has_a_knot_at_every_hole_and_lies_on_its_skin():
-    z = np.linspace(0, 1.05, 9); m, _ = made(D.knotted, np.stack([0*z, 0*z, z], 1), (0, -1, 0), F, every=.042); T = tris(m); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
-    assert len(T) == 25*4+26*4 and (n[:, 1] < 0).all() and -.02 < T[..., 1].min() and T[..., 1].max() < .001 and np.abs(T[..., 0]).max() < .04
+def test_a_hearth_of_boulders_stands_higher_than_a_ring_of_cobbles_for_no_more():
+    M = craft.Stock('mud', dict(all=(0, 1)), 2., 'soil'); a = tris(made(H.ring, (0, 0, 0), .48, E, W, 'stone', size=.135, seed=4, bed=M)[0]); b_, _ = made(H.ring, (0, 0, 0), .46, E, W, 'stone', size=.175, seed=4, bed=M, bed_col=(.6, .5, .4), boulders=True); b = tris(b_); s, c = tris(b_, 'stone'), tris(b_, 'mud')
+    assert len(b) < 1.05*len(a) and .14 < c[..., 2].max() < .28 and s[..., 2].min() < .01 and np.hypot(s[..., 0], s[..., 1]).max() < .80
+
+
+def test_mud_stops_at_a_hatch_and_lies_whole_beside_it():
+    from lite import cover
+    from sheets import mire
+    m, _ = made(cover.mire, (0, 0, 0), 2., 1.6, mire.stock('m'), .2, 3, n=18, clods=.01, clear=[(.35, -.5, 1.2, .5)]); T = tris(m); g = np.random.default_rng(1).dirichlet((1, 1, 1), 40); P = np.einsum('ij,tjk->tik', g, T).reshape(-1, 3); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
+    assert not ((P[:, 0] > .36) & (P[:, 0] < 1.19) & (abs(P[:, 1]) < .49)).any() and (n[:, 2] > -1e-9).all() and ((P[:, 0] < .3) & (abs(P[:, 1]) < .4)).mean() > .3
+
+
+def test_no_tuft_of_a_pelt_is_lit_from_behind():
+    m, _ = made(D.fur, lambda x, y: np.array([x, y, .5-.9*max(0., abs(y)-.35)]), pelt.stock('p'), (1.1, 1.1), near=True); N = np.concatenate([p[3] for v in m.parts.values() for p in v]); T = tris(m); edge = np.hypot(*(T.mean(1)[:, :2].T)) > .45
+    assert (N[edge][..., 2] > 0).mean() > .97

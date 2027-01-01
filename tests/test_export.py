@@ -24,3 +24,10 @@ def test_an_export_comes_back_by_its_hash_and_only_ours_is_sent(tmp_path):
     with pytest.raises(SystemExit): E.take('x', 'deadbeef', out, here)
     (d/'meshes/clutter').mkdir(); (d/'meshes/clutter/cup.nif').write_bytes(b'theirs')
     with pytest.raises(SystemExit): E.push('x', d, here)
+
+
+def test_a_sheet_whose_glow_was_not_painted_stops_the_push(tmp_path):
+    (m := tmp_path/'meshes/Argonia/X').mkdir(parents=True); (t := tmp_path/'Textures/Argonia/X').mkdir(parents=True); (t/'Ember.dds').write_bytes(b'd')
+    (m/'fire.nif').write_bytes(b'..textures\\argonia\\X\\Ember.dds..textures\\argonia\\X\\Ember_g.dds..textures\\argonia\\Other\\Wall.dds..')          # another kit's wall is that kit's to send
+    assert E.half(tmp_path) == ['textures/argonia/x/ember_g.dds']
+    (t/'Ember_g.dds').write_bytes(b'g'); assert E.half(tmp_path) == []

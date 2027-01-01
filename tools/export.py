@@ -7,10 +7,10 @@
 `push` puts the folder on the branch export/<name>, on top of what stood there, with manifest.json: the commit it was
 made at, and each file's size and sha256. Only our own things go: models and sheets under a folder Argonia, and records;
 the build's working files are left behind. It refuses a tree with uncommitted work, since the commit must say what made the files, a
-build that stopped or is still writing (`lite/whole.py`), and an export over the cost of docs/cost.md: a model over its kind, or the place over what a view may hold. The branch is never merged.
+build that stopped or is still writing (`lite/whole.py`), a sheet whose glow or relief was not painted, and an export over the cost of docs/cost.md: a model over its kind, or the place over what a view may hold. The branch is never merged.
 """
 from __future__ import annotations
-import argparse, hashlib, json, shutil, subprocess, sys, tempfile
+import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT/'tools')); import main_check; main_check.on()         # no push to main without its check
@@ -35,6 +35,13 @@ def files(folder: Path) -> dict:
     return got
 
 
+def half(folder: Path) -> list:
+    """The sheets that a model names and nobody painted, where the same sheet's other files are here: a bed of embers sent without its _g has no light of its own, and no game can draw it."""
+    low = lambda s: s.lower().replace('\\', '/'); have = {low(f.relative_to(folder).as_posix()) for f in folder.rglob('*.dds')}
+    want = {low(m.decode('latin1')) for f in folder.rglob('*.nif') for m in re.findall(rb'textures\\argonia\\[\w\\ .-]+?\.dds', f.read_bytes(), re.I)}
+    return sorted(w for w in want-have if re.sub(r'_[a-z]\.dds$', '.dds', w) in have)
+
+
 def branch(url: str, name: str, at: Path) -> bool:
     """A small repository of its own at `at`, with the branch's last state in it if there is one."""
     git(at, 'init', '-q', '-b', f'export/{name}'); git(at, 'remote', 'add', 'origin', url)
@@ -56,6 +63,7 @@ def push(name: str, folder: Path, root: Path = ROOT) -> str:
     sys.path.append(str(ROOT/'kits/core')); from lite import whole
     if why := whole.unfinished(folder.parent): raise SystemExit(f'nothing is sent: {why}')
     made, got = git(root, 'rev-parse', 'HEAD'), files(folder)
+    if gone := half(folder): raise SystemExit(f"nothing is sent: models name {', '.join(gone)}, which the paint command did not make beside the sheet's other files")
     if bad := dear(name, folder): raise SystemExit('Over the cost, nothing is sent (docs/cost.md):\n' + '\n'.join(bad))
     with tempfile.TemporaryDirectory() as t:
         at = Path(t); branch(git(root, 'remote', 'get-url', 'origin'), name, at)
