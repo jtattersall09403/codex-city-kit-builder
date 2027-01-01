@@ -6,12 +6,12 @@
   "stair-street-12.jpg"
  ],
  "renders_sha": [
-  "f2cbd916f3ecddc8838f459e03a31d466a8694f9ca03d93e45c19ed5e524fe6a",
-  "b718102ed9266f304059f5e546567ce9ae0f46e152d8e9d08729dff3b5f8b597"
+  "7084995cf340e3bb92a4b88a4b022c8d9f98830523c91b77514982a0edf8b3c1",
+  "7c151e0b483a91a0743dbf2d1cf644f29e02990c2a8376231db77a8957f1dde5"
  ],
  "whole": {
-  "says": "Walls, frieze, counter, shelves and head are level; the hearth is plainer and the floor at the hearth and walls holds less rubble and rough stone.",
-  "score": 94
+  "says": "walls, frieze, counter, beams and carving hold; the hearth is plainer, the floor carries less litter and the tool wall reads emptier",
+  "score": 93
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3.4
    ],
    "render": 1,
-   "there": "frieze, cornice, ashlar and ledge stone",
-   "says": "Level: same relief, tile and stone.",
+   "there": "same frieze, string course, coursed wall, stone end",
+   "says": "level; cards hung in front are stand-ins",
    "score": 100
   },
   {
@@ -38,9 +38,9 @@
     3
    ],
    "render": 1,
-   "there": "frieze, ceiling slab, rods and beam",
-   "says": "Level: relief, beam and slab are as rich as the study.",
-   "score": 100
+   "there": "frieze, ceiling slab with rods, beam end",
+   "says": "neither is richer: same frieze relief, slab rods and beam end in both",
+   "score": 99
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "hanging lantern, frieze, beam",
-   "says": "Level; the lantern is as made.",
-   "score": 100
+   "there": "lantern, beam, frieze",
+   "says": "level; herbs are stand-ins",
+   "score": 99
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3
    ],
    "render": 1,
-   "there": "frieze, ceiling, ashlar",
-   "says": "Level; hung things not counted.",
-   "score": 100
+   "there": "frieze, ceiling, hung stand-ins",
+   "says": "level in what is built; fish are stand-ins",
+   "score": 98
   },
   {
    "square": "B1",
@@ -80,22 +80,22 @@
     6.4
    ],
    "render": 1,
-   "there": "window surround and coursed wall",
-   "says": "Level in stone; the tool board is a stand-in.",
-   "score": 97
+   "there": "stone surround, coursed wall, line tool board",
+   "says": "surround and wall level; the study's carved fish is not there",
+   "score": 91
   },
   {
    "square": "B2",
    "shows": "Tool board with mallets and chisels, three coils of rope on pegs, shelf end and lantern",
    "ours": [
-    2.3,
-    2.9,
-    5.4,
-    6
+    2.4,
+    2.8,
+    5.6,
+    6.0
    ],
    "render": 1,
-   "there": "wall, tool board, hanging, shelf corner",
-   "says": "Wall and shelf level; tools and rope are stand-ins.",
+   "there": "tool board, weaving, shelf end with lanterns",
+   "says": "wall and shelf level; board and rope are stand-ins",
    "score": 97
   },
   {
@@ -108,9 +108,9 @@
     6.8
    ],
    "render": 1,
-   "there": "stone shelves, niches, counter top, lanterns",
-   "says": "Shelves and counter level; fewer things built beyond the counter, no crates.",
-   "score": 95
+   "there": "stone shelves of wares, counter top, lanterns",
+   "says": "shelves and counter level; wares are stand-ins",
+   "score": 96
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.4
    ],
    "render": 1,
-   "there": "two stone shelves with carved figures, patterned jars, mallets",
-   "says": "As rich or richer.",
-   "score": 100
+   "there": "two stone shelves of carved figures, pots, mallets",
+   "says": "ours as rich; figures repeat a little",
+   "score": 96
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth kerb of flat blocks, logs, pan on a stem",
-   "says": "Study's hearth has big upright cheek stones and a rough boulder; ours is a low ring of plain small blocks.",
-   "score": 85
+   "there": "hearth stones round a pan over logs",
+   "says": "study's blocks are pitted, chipped and sooted with a glowing ember bed and a stone behind; ours are smooth pale tapered blocks",
+   "score": 80
   },
   {
    "square": "C2",
@@ -150,22 +150,22 @@
     9.2
    ],
    "render": 1,
-   "there": "stone bench with carved serpent head, chips, cracked floor",
-   "says": "Head richer; fewer chips and tools.",
-   "score": 98
+   "there": "carved serpent head on a stone bench, chips",
+   "says": "head is as rich; it sits in a plain cube, chips are fewer flat squares, no mallet or chisels lying on the bench",
+   "score": 92
   },
   {
    "square": "C3",
    "shows": "Stone counter with painted serpent panel, moulded top and base",
    "ours": [
-    4.5,
-    6,
+    4.3,
+    5.8,
     7.6,
-    9.8
+    9.6
    ],
    "render": 1,
    "there": "painted stone counter",
-   "says": "Level: paint, moulded top and foot are as rich.",
+   "says": "neither is richer: same painted panel, mouldings and wear in both",
    "score": 100
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "mats, jars, barrel, grain baskets on flags",
-   "says": "Mats, jars and baskets not counted; flags level.",
-   "score": 97
+   "there": "mat, patterned jars, mallets, barrel, baskets",
+   "says": "floor as good; jars richer, mats and baskets stand-ins",
+   "score": 96
   }
  ],
- "whole_sha": "de0fb0dc1b7429c2312e45e725dcb3a9c45698dd3f008297e02fbba752e92917"
+ "whole_sha": "f35c7260ca4db90f7398e13e5b2250f8e3fbffa92c06141fcadb633a0b9e3918"
 }

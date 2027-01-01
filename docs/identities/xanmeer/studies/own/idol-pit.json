@@ -8,59 +8,59 @@
   "idol-pit-10.jpg"
  ],
  "renders_sha": [
-  "a4f3c47fce2626bcf0cce9d92d6c640a8c9cb47ece47dacf6a97d641d947ef7b",
-  "8e75ab7ed34a44cf820104f80ebd48ef1d12d3d37e1820afccb6a34ce367e143",
-  "144045e38359477b8d48081f4041630e563c50f467fa8834eb73bd436dde7462",
-  "80245be479985aac2a2b5944e098dab2fbd1ff11273ed426f7fdb995644560f6",
-  "16a7d44a32a07303d2fffd37edcfd5ce9cfb114103e47f6af83ac74fce91802a",
-  "b605574fa30025bea287cef77850d2aeae018631f1b369333d3051f0b008c055"
+  "857260b68cdcbc80affc8c0897b0297197d1d0d8fd83f91b3170e0f24cda4732",
+  "3347b9443257d3c46b44aa6736b4659586c22ddf90456bd32b2bc91d3762f3be",
+  "b25ab23379bec71ce666dfdf633c19330456001d8904d8dde40b4d74d2674d91",
+  "15de23e373f4f4c19d0e4deb3b80bbd88900ea3319a7a24e1ccdc7be3c22b230",
+  "454d0274393d5977a1749d76d5a5c6c616ff8d99f9f3b16f8b6b02dfaa8f4366",
+  "f3a6bdea6eac020b90f4f23f178a204165e532dcd956d38e48ec1e9ee0f55f39"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 91,
-   "says": "as built and deep as the study with idols, crane, stairs, ladders; short in patchy smeared wall stone and a thinner use of the ledges"
+   "score": 89,
+   "says": "layout and idols level; ledges thinner in goods and walls read as stuck-on slabs"
   },
   {
    "render": 2,
-   "score": 86,
-   "says": "idols and plinth rich; the near wall is mismatched smeared patches and flat cloth"
+   "score": 84,
+   "says": "rough wall streaked and patched with flat slabs under the idols"
   },
   {
    "render": 3,
-   "score": 90,
-   "says": "rich rim, idols and crane; long bare walls and plain repeated blocks"
+   "score": 88,
+   "says": "idols, crane and forest level; far pit walls are bare flat grey"
   },
   {
    "render": 4,
-   "score": 85,
-   "says": "fine paving and serpent head; creeper shelves, olive block patch and jumbled fallen figure"
+   "score": 83,
+   "says": "slab patchwork walls and a fallen body hanging on the wall"
   },
   {
    "render": 5,
-   "score": 87,
-   "says": "strong skyline of idols; striped smears and bare flat walls below"
+   "score": 84,
+   "says": "the big walls are a patchwork of thin slabs on rough rock"
   },
   {
    "render": 6,
-   "score": 91,
-   "says": "a lived-in walk with table, cloths, hearth; smeared wall at top and bare walls across"
+   "score": 87,
+   "says": "paving and cloth are rich; far walls are slab patchwork"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "forest behind the pit rim, one seated croc idol",
+   "shows": "trees and a seated idol",
    "wrong": [],
    "small": [
-    "stand-in: trunks are smooth poles"
+    "stand-in: trees"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "forest behind the pit rim, two seated idols",
+   "shows": "three seated idols before trees",
    "wrong": [],
    "small": []
   },
@@ -74,99 +74,90 @@
   {
    "render": 1,
    "square": "A4",
-   "shows": "forest behind the pit rim, the treadwheel crane's arm",
+   "shows": "crane with treadwheel and palms",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "pit corner, an idol on the rim, creeper, paving ledge, striped awning",
-   "wrong": [
-    "the brown limbed root at the wall corner is flat, with loose bits floating beside it; it reads as a dead lizard stuck on"
-   ],
-   "small": []
+   "shows": "idol on the rim, pit corner walls, awning",
+   "wrong": [],
+   "small": [
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry"
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "idols on rim, cloths on a line, table, ladder, doorway, striped awning",
-   "wrong": [
-    "broad dark diagonal stripes smeared across the wall below the doorway level, like slashes of paint"
-   ],
+   "shows": "ledges with cloths, table, door, awning",
+   "wrong": [],
    "small": [
-    "the ledge is sparsely used"
+    "the ledges are thinly furnished"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "red awning with a fire, green awning, cloths, ladders, ledges",
-   "wrong": [
-    "the brown limbed root at the wall corner is flat, with loose bits floating beside it; it reads as a dead lizard stuck on"
-   ],
+   "shows": "awnings with a hearth, cloths, ladders",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "crane foot, pit wall, stair with creeper",
+   "shows": "crane, pit wall, stair",
    "wrong": [],
    "small": [
-    "wall courses are very even and flat, patches of rough texture among smooth"
+    "wall courses are flat rectangles of one tone"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "carved pillar cap, walk with creeper along the edge",
+   "shows": "pier cap over ledges",
    "wrong": [],
    "small": [
-    "the pillar cap is a plain rounded box"
+    "pier cap is a plain bevelled box"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "pit wall with ladder, a tripod, the parapet edge",
+   "shows": "pit wall with ladder and parapet",
    "wrong": [],
-   "small": [
-    "the parapet strip is a flat smooth band"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "carved pillar on a base beside big paving",
+   "shows": "pier on the rim, paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "near paving and parapet edge",
+   "shows": "rim paving",
    "wrong": [],
-   "small": [
-    "the parapet strip is a flat smooth band beside rich paving"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "rough wall top, tree canopy, the back of an idol's seat",
+   "shows": "rough wall top, idol and leaves",
    "wrong": [
-    "the rough wall is hard-edged patches of streaked, stretched rock texture that do not meet: it reads as smeared paint, not dressed stone",
-    "the idol's seat slab is a blurred stretched smear"
+    "the rock face texture is stretched into parallel diagonal streaks"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "the seated idol's knees and hands from below",
+   "shows": "seated idol from below",
    "wrong": [],
    "small": [
-    "legs are stacked ribbed rolls and fingers faceted rods; stone soft"
+    "fingers are flat square slats"
    ]
   },
   {
@@ -188,35 +179,36 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "rough and ashlar wall, moss, a hung cloth's top",
+   "shows": "wall below the ledge, cloth edge",
    "wrong": [
-    "the rough wall is hard-edged patches of streaked, stretched rock texture that do not meet: it reads as smeared paint, not dressed stone"
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry",
+    "the rock face texture is stretched into parallel diagonal streaks"
    ],
-   "small": [
-    "course joints are ruler-straight black slots"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B2",
-   "shows": "carved glyph plinth under the idol, creeper",
-   "wrong": [],
    "small": []
   },
   {
    "render": 2,
+   "square": "B2",
+   "shows": "glyph ledge under an idol, wall slabs",
+   "wrong": [],
+   "small": [
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry"
+   ]
+  },
+  {
+   "render": 2,
    "square": "B3",
-   "shows": "two idols over creeper and ladder",
+   "shows": "idols, vines and ladder",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "palms, crane frame and awning edge",
+   "shows": "palms, awning edge, crane",
    "wrong": [],
    "small": [
-    "stand-in: plants are flat blades"
+    "stand-in: palms"
    ]
   },
   {
@@ -231,25 +223,30 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "post, rope, a board with tools scratched on it, wall",
+   "shows": "tool board on a rough wall, post",
    "wrong": [],
    "small": [
-    "the tools on the board are thin line drawings"
+    "the rock face texture is stretched into parallel diagonal streaks",
+    "stand-in: tool board is a flat plank with drawn lines"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "ladder, creeper, baskets, crate, drying rack",
+   "shows": "ladder, vines, rack, crates under an awning",
    "wrong": [],
-   "small": []
+   "small": [
+    "the rock face texture is stretched into parallel diagonal streaks"
+   ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "red awning on posts, hearth with pan, plants, wall",
+   "shows": "awning, hearth, wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry"
+   ]
   },
   {
    "render": 3,
@@ -286,25 +283,23 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "pit wall, side stair, ledges and forest",
+   "shows": "pit corner and stair string",
    "wrong": [],
-   "small": [
-    "the walls are wide and bare"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "pit wall with creepers and ledge, striped awning",
+   "shows": "far wall with vines and awning",
    "wrong": [],
    "small": [
-    "long stretches of wall and ledge are empty"
+    "far walls are bare and one grey"
    ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "four idols over cloths, table and red awning",
+   "shows": "row of idols over a ledge",
    "wrong": [],
    "small": []
   },
@@ -318,28 +313,26 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "walk paving, kerb and grass",
+   "shows": "paving and kerb",
    "wrong": [],
-   "small": [
-    "stand-in: grass sits on hard-edged angular patches"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "paving, mossy kerb, grass on bare earth",
+   "shows": "paving, kerb, grass",
    "wrong": [],
    "small": [
-    "the ground under the grass is flat angular patches with sharp edges"
+    "stand-in: grass tufts are flat cards"
    ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "stacked quarried blocks",
+   "shows": "stacked cut stone blocks by the paving",
    "wrong": [],
    "small": [
-    "the blocks are identical sharp boxes with dotted moss"
+    "blocks are smooth boxes with painted moss specks"
    ]
   },
   {
@@ -354,102 +347,99 @@
   {
    "render": 4,
    "square": "A1",
-   "shows": "hoist tripod, rope and iron hook, door behind",
-   "wrong": [
-    "the iron hook and chain are plain bright orange-brown rods, like a toy"
-   ],
-   "small": []
+   "shows": "tripod hoist with rope and hook before a door",
+   "wrong": [],
+   "small": [
+    "hook and chain links are plain orange tubes"
+   ]
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "cloths, awning, creeper ledge, fallen figure",
-   "wrong": [
-    "the creeper over the ledge is a flat-topped box of leaves jutting out like a shelf, with black slits in its top"
-   ],
-   "small": []
+   "shows": "cloths, vines, fallen arm",
+   "wrong": [],
+   "small": [
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry"
+   ]
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "wall above a door with a creeper mass",
+   "shows": "wall with vines over a door",
    "wrong": [
-    "the creeper over the ledge is a flat-topped box of leaves jutting out like a shelf, with black slits in its top"
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry",
+    "stand-in: vine mat juts out flat from the wall like a shelf with nothing under it"
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "stair against the wall, creeper",
+   "shows": "stair and wall",
    "wrong": [],
    "small": [
-    "the wall below the stair is patched with mismatched textures; steps are thin identical bars"
+    "stair treads are thin even strips"
    ]
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "hanging stone block, hoist legs, rubble",
+   "shows": "slung block and hoist legs",
    "wrong": [],
    "small": [
-    "the third hoist leg stands right under the block, so it looks skewered on a pole"
+    "slung block is a plain box"
    ]
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "fallen figure and feathered serpent head",
-   "wrong": [],
-   "small": [
-    "the fallen figure is a jumble of ribbed boxes, hard to read; feathers are flat plates"
-   ]
+   "shows": "fallen idol body and crocodile head",
+   "wrong": [
+    "the fallen idol body hangs on the wall with open air and its shadow under it, resting on nothing"
+   ],
+   "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "feather ruff, door and paved floor",
+   "shows": "head feathers, paving, door",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "the sloped stair side over large mossy blocks",
-   "wrong": [
-    "under the stair the blocks are a different olive stone at several times the scale, cut off by the sloped stringer: it looks like a misplaced texture"
-   ],
-   "small": []
+   "shows": "stair side over a block wall",
+   "wrong": [],
+   "small": [
+    "the stair string is a thin beam laid across blocks of another stone and tone"
+   ]
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "rope end lying on paving by a leg",
+   "shows": "paving and rope end",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "hoist leg foot and the serpent's jaw on the paving",
+   "shows": "paving, hoist leg, head",
    "wrong": [],
-   "small": [
-    "the teeth are blunt soft cones"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "serpent jaw, rubble, paving",
+   "shows": "head and paving",
    "wrong": [],
-   "small": [
-    "rubble pieces are plain prisms"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "paving slabs with grassy joints",
+   "shows": "paving flags in sun and shadow",
    "wrong": [],
    "small": []
   },
@@ -486,173 +476,176 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "striped awning, creeper ledges, ladders",
+   "shows": "striped awning and vines",
    "wrong": [],
-   "small": [
-    "the creeper at the left edge is a solid hedge-like mass"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "idols over hung cloths and a net of gourds",
-   "wrong": [
-    "broad dark diagonal stripes smeared across the wall below the doorway level, like slashes of paint"
-   ],
+   "shows": "idols, cloths, net of goods",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "two idols, red awning, forest",
+   "shows": "idols, red awning, tripod",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "crane with its hanging block over the wall",
-   "wrong": [],
-   "small": [
-    "the wall below is flat even courses"
-   ]
-  },
-  {
-   "render": 5,
-   "square": "C1",
-   "shows": "wall with ladder in leaf shadow",
-   "wrong": [],
-   "small": [
-    "a large bare wall"
-   ]
-  },
-  {
-   "render": 5,
-   "square": "C2",
-   "shows": "wall with ladder and gourd net",
+   "shows": "crane on the rim over a wall",
    "wrong": [
-    "broad dark diagonal stripes smeared across the wall below the doorway level, like slashes of paint"
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry"
    ],
    "small": []
   },
   {
    "render": 5,
+   "square": "C1",
+   "shows": "wall with ladder",
+   "wrong": [],
+   "small": [
+    "the rock face texture is stretched into parallel diagonal streaks"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "wall with ladder and palm shadow",
+   "wrong": [],
+   "small": [
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry"
+   ]
+  },
+  {
+   "render": 5,
    "square": "C3",
-   "shows": "hoist tripod, cloths, creeper ledge, fallen figure",
+   "shows": "hoist and fallen idol body",
    "wrong": [
-    "the creeper over the ledge is a flat-topped box of leaves jutting out like a shelf, with black slits in its top"
+    "the fallen idol body hangs on the wall with open air and its shadow under it, resting on nothing"
    ],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "creeper over a door, serpent ruff",
+   "shows": "wall with a vine mat",
    "wrong": [
-    "the creeper over the ledge is a flat-topped box of leaves jutting out like a shelf, with black slits in its top"
+    "stand-in: vine mat juts out flat from the wall like a shelf with nothing under it",
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry"
    ],
-   "small": [
-    "bare dead stems lie on the wall as thin black lines"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "rough wall under the glyph plinth",
+   "shows": "rough wall below idol",
    "wrong": [
-    "the rough wall is hard-edged patches of streaked, stretched rock texture that do not meet: it reads as smeared paint, not dressed stone"
+    "the rock face texture is stretched into parallel diagonal streaks"
    ],
    "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "glyph plinth, creeper, ladder and idols",
+   "shows": "idols, glyph ledge, vines, ladder",
    "wrong": [],
-   "small": [
-    "some creeper leaves are flat dark cards sticking out level"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "palms and the crane",
+   "shows": "palms and crane",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "forest and stacked blocks on the rim",
+   "shows": "trees and stacked blocks",
    "wrong": [],
-   "small": []
+   "small": [
+    "stacked blocks are plain boxes"
+   ]
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "two coarse cloths hung on a rope",
+   "shows": "two hung cloths close",
    "wrong": [],
-   "small": []
+   "small": [
+    "cloths are stiff sheets with knife-cut edges"
+   ]
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "work table, board, ladder, rack, awning",
+   "shows": "work table, ladder, tool board",
    "wrong": [],
    "small": [
-    "a thin goods show for a working place"
+    "table top bare but for a few things"
    ]
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "hearth with pan, red and green awnings, far wall",
-   "wrong": [],
+   "shows": "hearth, awnings, pit wall",
+   "wrong": [
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry"
+   ],
    "small": [
-    "the far wall is bare even courses"
+    "a pale sharp-edged flat rectangle lies over the paving, unlike the flags round it"
    ]
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "pit wall with creeper",
-   "wrong": [],
-   "small": [
-    "a large bare wall with nothing on the ledge"
-   ]
+   "shows": "pit wall with vines",
+   "wrong": [
+    "the wall is thin smooth rectangular slabs laid on a rough rock face, with random gaps in the coursing: tiles stuck on, not masonry"
+   ],
+   "small": []
   },
   {
    "render": 6,
    "square": "C1",
    "shows": "cloth hems over wall and paving",
    "wrong": [],
-   "small": []
+   "small": [
+    "hung cloth hems end in thin pointed flaps"
+   ]
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "table and post feet on paving",
+   "shows": "table legs and paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "walk edge, lower ledge with a cloth frame and blocks",
-   "wrong": [],
+   "shows": "terrace edge, post, blocks",
+   "wrong": [
+    "a pale sharp-edged flat rectangle lies over the paving, unlike the flags round it"
+   ],
    "small": [
-    "the walk's edge is a thin slanted strip with a ragged gap"
+    "the hung green cloth seen edge-on is a flat board"
    ]
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "lower ledge, door under a creeper, shrubs",
+   "shows": "door under a vine mat",
    "wrong": [
-    "the creeper over the ledge is a flat-topped box of leaves jutting out like a shelf, with black slits in its top"
+    "stand-in: vine mat juts out flat from the wall like a shelf with nothing under it"
    ],
    "small": []
   }
  ],
- "enough": "Six views from the rim, both ledges and the pit floor show every wall, the idols, crane, stairs, hoist, fallen idol and the fittings large."
+ "enough": "Between them the six pictures show large the pit from the rim, each terrace, the idols, both hoists, the fallen idol, the stairs and the walls."
 }

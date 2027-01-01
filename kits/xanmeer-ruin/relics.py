@@ -158,19 +158,29 @@ def stele(w=1.5, h=2.6, t=.42, panel='serpent', lean=0., roll=0., seed=1):
     return weather(m, damp=.3, green=.30)
 
 
-def rubble(w=3.4, d=2.4, h=.55, n=190, seed=1):
-    """What lies between great stones that fell from a height: a bank of broken stone in its own dust, deep in the middle, with pieces of every size bedded in it. Its foot is the floor; a man can walk over it."""
+def _mound(w, d, h, seed, cell=.12):
+    """The lie of a bank of broken stone: (X, Y, Z, z(x, y)). Its edge frays out under the floor, never along a line."""
     from stones import noise
-    from lite.hearth import lump
-    G_ = np.random.default_rng(seed); m = Mesh(); R = random.Random(f'rubble{w}{d}{h}{seed}'); nx, ny = max(10, round(w/.17)), max(10, round(d/.17)); X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx+1), np.linspace(-d/2, d/2, ny+1)); q = np.stack([X, Y, 0*X+seed], -1); r = np.sqrt((X/(w/2))**2+(Y/(d/2))**2); Z = h*np.clip(1-r, 0, 1)**.8*(1+.35*noise(q, 1.1).reshape(X.shape))+(.07*noise(q, 3.5).reshape(X.shape)+.06*noise(q, 8.).reshape(X.shape))*np.clip((1-r)*6, 0, 1)-.06*np.clip((r-.86+.10*noise(q, 2.6).reshape(X.shape))*6, 0, 1); z = lambda x, y: float(np.interp(y, Y[:, 0], [np.interp(x, X[0], row) for row in Z]))
-    c = (.66+.22*noise(q, 2.).reshape(X.shape)+.16*noise(q, 11.).reshape(X.shape))[..., None]*np.array([.80, .74, .62]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X/1.1, Y/1.1], -1), np.clip(c, .1, 1), True)
-    for i in range(n):
-        a, k = R.uniform(0, math.tau), R.random()**.6*.97; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .07+.42*R.random()**3.2*(1.1-.5*k)
-        if s < .17: lump(m, np.array((x, y, z(x, y)+s*.15)), (s*R.uniform(.5, .8), s*R.uniform(.4, .6), s*.36), SLAB, None, G_, R.uniform(.55, 1.), 6); continue
-        broken(m, (x, y, z(x, y)-s*.16), (s*R.uniform(.9, 1.7), s*R.uniform(.7, 1.1), s*R.uniform(.45, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), R, SLAB, R.uniform(.68, 1.08), snaps=R.randint(1, 3))
-    for i in range(int(w*d*3.6)):                                # the small stuff, sharp and of every size, over all of it and out past its edge
-        a, k = R.uniform(0, math.tau), R.random()**.36*1.12; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .025+.10*R.random()**1.8; broken(m, (x, y, max(z(x, y), 0)-s*.15), (s*R.uniform(.9, 2.), s*R.uniform(.6, 1.1), s*R.uniform(.3, .75)), rot(R.uniform(0, 6.3), R.uniform(-.4, .4), R.uniform(-.3, .3)), R, SLAB, R.uniform(.6, 1.05), snaps=R.randint(1, 3))
+    nx, ny = max(10, round(w/cell)), max(10, round(d/cell)); X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx+1), np.linspace(-d/2, d/2, ny+1)); q = np.stack([X, Y, 0*X+seed], -1); n = lambda k: noise(q, k).reshape(X.shape); r = np.sqrt((X/(w/2))**2+(Y/(d/2))**2)+.16*n(1.3)+.08*n(4.)
+    Z = h*np.clip(1-r, 0, 1)**.8*(1+.35*n(1.1))+(.09*n(3.5)+.055*n(8.)+.035*n(15.))*np.clip((1-r)*5, 0, 1)-.07*np.clip((r-.90)*7, 0, 1); z = lambda x, y: float(np.interp(y, Y[:, 0], [np.interp(x, X[0], row) for row in Z])); return X, Y, Z, z
+
+
+def rubble(w=3.4, d=2.4, h=.55, n=190, seed=1):
+    """What lies between great stones that fell from a height: a bank of broken stone in its own dust, deep in the middle, with pieces of every size bedded in it. Its foot is the floor; a man can walk over it. Lay `scree` with the same numbers over it."""
+    from stones import noise
+    m = Mesh(); R = random.Random(f'rubble{w}{d}{h}{seed}'); X, Y, Z, z = _mound(w, d, h, seed, max(.12, math.sqrt(w*d/1000)))
+    q = np.stack([X, Y, 0*X+seed], -1); c = (.58+.20*noise(q, 2.).reshape(X.shape)+.24*noise(q, 11.).reshape(X.shape))[..., None]*np.array([.86, .82, .74]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X/1.1, Y/1.1], -1), np.clip(c, .1, 1), True)
+    for i in range(min(n, 64)):
+        a, k = R.uniform(0, math.tau), R.random()**.6*.97; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .15+.42*R.random()**2.2*(1.1-.5*k); broken(m, (x, y, z(x, y)-s*.16), (s*R.uniform(.9, 1.7), s*R.uniform(.7, 1.1), s*R.uniform(.45, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), R, SLAB, R.uniform(.68, 1.08), snaps=R.randint(1, 3))
     hull(m, [(x*w/2, y*d/2, 0) for x in (-.8, .8) for y in (-.8, .8)]+[(x*w/2, y*d/2, h*.62) for x in (-.35, .35) for y in (-.35, .35)]); return weather(m, damp=.4, green=.06)
+
+
+def scree(w=3.4, d=2.4, h=.55, n=105, seed=1):
+    """The small stone over a `rubble` of the same numbers and out past its edge: sharp, of every size, thickest at the rim. No solid."""
+    m = Mesh(); R = random.Random(f'scree{w}{d}{h}{seed}'); z = _mound(w, d, h, seed, max(.12, math.sqrt(w*d/1000)))[3]
+    for i in range(n):
+        a, k = R.uniform(0, math.tau), R.random()**.45*1.16; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .03+.13*R.random()**1.7; broken(m, (x, y, max(z(x, y), 0)-s*.14), (s*R.uniform(.9, 2.), s*R.uniform(.6, 1.1), s*R.uniform(.3, .75)), rot(R.uniform(0, 6.3), R.uniform(-.4, .4), R.uniform(-.3, .3)), R, SLAB, R.uniform(.55, 1.05), snaps=R.randint(1, 3))
+    return weather(m, damp=.4, green=.05)
 
 
 def sledge(L=1.9, w=.85, load=True, seed=1):
@@ -186,6 +196,11 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
         from lite import cover
         X, Y = np.meshgrid(np.linspace(-.47, .47, 7), np.linspace(.70, -.66, 9)); Z = .215+.035*np.random.default_rng(seed).random(X.shape)-.16*np.clip(np.abs(X)-.40, 0, 1)*3; cover.mat_over(m, np.swapaxes(np.stack([X, Y, Z], -1), 0, 1)[::-1], look.REED, 0., .09, True, .03, .9, (0, 0, 1), seed)      # the reed mat it is bedded on
         for g in (-1, 1): craft.member(m, (g*.385, -.52, .225), (g*.385, .60, .225), .055, .075, look.WOOD, 'beam0', seed=seed+g); [block(m, (g*.385, y, .255), (.05, .035, .09), None, .006, '', 'XanWood', .7, R) for y in (-.40, .05, .48)]      # the chocks it is wedged between
+        from scipy.spatial import ConvexHull
+        for y in (-.26, .22):                                   # two ropes over both stones, tight on every edge they cross, and down to the chocks
+            pp = np.concatenate([np.asarray(v) for v in pts_])[:, [0, 2]]; H_ = pp[ConvexHull(pp).vertices]; c_ = H_.mean(0); H_ = c_+(H_-c_)*(1+.006/np.linalg.norm(H_-c_, axis=1))[:, None]; H_ = H_[H_[:, 1] > .32]; H_ = H_[np.argsort(-np.arctan2(H_[:, 1]-.25, H_[:, 0]))]; craft.rope(m, [(-.395, y, .235), *[(x_, y, z_) for x_, z_ in H_], (.395, y, .235)], .013, look.REED, tail=False)
+        g_ = np.random.default_rng(seed+3)
+        for _ in range(70): x_, y_ = g_.uniform(-.46, .46), g_.uniform(-.72, .72); a_ = g_.uniform(0, 6.3); l_ = g_.uniform(.08, .2); craft.bent(m, [(x_, y_, .245), (x_+l_*.5*math.cos(a_), y_+l_*.5*math.sin(a_), .262), (x_+l_*math.cos(a_), y_+l_*math.sin(a_), .240)], .006, .004, look.REED, 'thatch', col=float(g_.uniform(.7, 1.15)))      # straw under the load
     return m
 
 
@@ -194,4 +209,4 @@ def saw(L=1.7, seed=1):
     m = Mesh(); block(m, (0, 0, 0), (L, .012, .16), None, .004, '', 'XanMetal', .8, random.Random(1)); [craft.member(m, (s*(L/2-.05), 0, .06), (s*(L/2-.05), 0, .52), .045, .045, look.WOOD, 'beam0') for s in (-1, 1)]; m.solid((0, 0, .1), (L, .05, .2)); return m
 
 
-PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, niche_god, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, saw, hoist, stele, rubble)}
+PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, niche_god, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, saw, hoist, stele, rubble, scree)}

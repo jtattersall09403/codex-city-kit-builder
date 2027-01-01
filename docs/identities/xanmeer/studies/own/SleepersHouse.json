@@ -4,223 +4,242 @@
   "stair-street-13.jpg"
  ],
  "renders_sha": [
-  "5f4cddbc199a8929e16edc12d6878bb55378f5ec4d67ab582f69b9d7a285303c",
-  "e1c2e5ef171fba21af6b2c8597ca9b18d01b5e5d170851f0ab5d979f05dfeadd"
+  "ae5580af69f49dfa03818c197ea20cbcf1a9a88dd100d554c15d31e7d96592b3",
+  "90b7001e90e0651a3805046fc3adf7a698f5ef1479ca23c33f31aed6b45e679c"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 94,
-   "says": "Walls, niches, plinths, frieze and shelves are level; fewer things on the walls (bare stretches by the shelves and between niches) and in the far corner."
+   "score": 90,
+   "says": "walls, frieze, beds and shelves level; hearth plain, fewer things hung and stored along the left wall"
   },
   {
    "render": 2,
-   "score": 88,
-   "says": "The window wall and back wall are thin: long bare ashlar, few goods; the hearth is a low ring of loose blocks."
+   "score": 80,
+   "says": "the far end and right side are sparse, niches empty, hearth stones blank"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "serpent frieze, wall, top of the cloth rail",
+   "shows": "serpent frieze, ashlar, rail with hung cloths",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "frieze, ashlar, big lantern",
+   "shows": "frieze, beam, hanging lantern",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: lantern is a plain faceted drum"
+   ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "ceiling with beams and hung bunches on cords",
+   "shows": "ceiling with hung bundles on cords, frieze",
    "wrong": [],
    "small": [
-    "stand-in: hanging bunches are flat stiff blades and black slabs on long double cords ending in empty square tags"
+    "stand-in: hanging herbs are flat cards in bare rectangular cord frames",
+    "stand-in: one hanging is a dark hollow box, no known thing"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "ceiling slats and the frieze turning the corner",
+   "shows": "ceiling boards, beam, frieze turning the corner",
    "wrong": [],
    "small": [
-    "the frieze steps at the right wall and its serpent bunches into tight zigzags"
+    "ceiling joints are ruled black stripes"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "three cloths on a wooden rail over ashlar",
+   "shows": "three cloths draped over a rail",
    "wrong": [],
    "small": [
-    "stand-in: cloths are stiff flat cards"
+    "cloths hang as near flat panels, the red one with a cut wavy hem"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "stone lamp niche with candle, bed below, tool board",
+   "shows": "lamp niche, tool board, bed on a plinth",
    "wrong": [],
    "small": [
-    "stand-in: tool board is a flat panel with line drawings"
+    "stand-in: sleeping pallet is a smooth rounded slab and a pad pillow",
+    "stand-in: tool board is line drawing"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "niches, bed, shelves of pots and fruit, barrel, firewood, hearth",
-   "wrong": [],
+   "shows": "shelves of pots and fruit, barrel, basket, niches, bed, hearth",
+   "wrong": [
+    "the hearth's upright stones are blank smooth slabs, like new blocks stood on end"
+   ],
    "small": [
-    "the shelf wall has wide bare stone around it"
+    "stand-in: sleeping pallet is a smooth rounded slab and a pad pillow"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "window wall with shutters and hangings, table top goods, sacks",
-   "wrong": [],
-   "small": []
+   "shows": "woven hangings, shuttered window, table things, leaning slats",
+   "wrong": [
+    "the long cloth by the window hangs across the stone surround and opening, stiff and passing over the jamb"
+   ],
+   "small": [
+    "slats lean on the wall for no clear use"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed on a timber frame on a stone plinth with inlay band",
+   "shows": "bed on timber frame and stone plinth with inlay band",
    "wrong": [],
    "small": [
-    "stand-in: pallet bedding is a smooth flat slab with a stretched grain"
+    "stand-in: sleeping pallet is a smooth rounded slab and a pad pillow"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "plinth end, reed mat, flags",
+   "shows": "plinth with inlay, flagstones, fringed mat",
    "wrong": [],
-   "small": []
+   "small": [
+    "mat fringe is separate thin spikes"
+   ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "reed mat, hearth kerb, flags",
+   "shows": "mat, flagstones, hearth kerb",
    "wrong": [],
-   "small": []
+   "small": [
+    "floor joints are wide black grooves"
+   ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "pole table with a stool behind",
+   "shows": "table on pole legs with basket under it",
    "wrong": [],
    "small": [
-    "stand-in: table and its goods are plain bodies"
+    "stand-in: table and basket"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "frieze, cornice, beam end",
+   "shows": "frieze, cornice, beam end, wall",
    "wrong": [],
-   "small": [
-    "the beam end stops short in a plain block over the frieze"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "beam, frieze, door lintel, a hung bunch",
+   "shows": "frieze, beams, a hung bundle",
    "wrong": [],
    "small": [
-    "stand-in: hanging bunches are flat stiff blades and black slabs on long double cords ending in empty square tags",
-    "the frieze breaks off at a step by the door lintel"
+    "stand-in: hanging herbs are flat cards in bare rectangular cord frames"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "ceiling, hung bunches, lantern",
+   "shows": "ceiling with several hung bundles, lantern",
    "wrong": [],
    "small": [
-    "stand-in: hanging bunches are flat stiff blades and black slabs on long double cords ending in empty square tags"
+    "stand-in: hanging herbs are flat cards in bare rectangular cord frames"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "frieze and ashlar",
+   "shows": "frieze, cornice and wall on the right side",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "open plank shutter beside the window, pole tools below",
+   "shows": "stone shelf with a mug, plank shutter beside a window",
    "wrong": [],
    "small": [
-    "the shutter straps are two short bars and no hinge is seen to hold it"
+    "shutter sits on the jamb with no hinge pin or reveal",
+    "stand-in: mug"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "window, woven hanging, table and stool, doorway, jars",
+   "shows": "window, woven hanging, table, stool, basket, doorway",
    "wrong": [],
-   "small": []
+   "small": [
+    "woven hanging is dead flat",
+    "stand-in: table and stool are thin sticks"
+   ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "back wall with two shelves, beds, cloths",
+   "shows": "far wall shelves, beds along the right, rail of cloths",
    "wrong": [],
    "small": [
-    "the back wall is thinly stocked"
+    "far shelves hold very little",
+    "stand-in: sleeping pallet is a smooth rounded slab and a pad pillow"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "niches, tool board, ashlar",
+   "shows": "niches in the right wall, tool board",
    "wrong": [],
    "small": [
-    "stand-in: tool board is a flat panel with line drawings"
+    "niche surrounds are plain thick blocks, the near niche empty",
+    "stand-in: tool board is line drawing"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "slatted grain chest with a scoop, three pole tools against the wall",
-   "wrong": [],
-   "small": [
-    "the grain is one smooth mound with a printed speckle"
-   ]
+   "shows": "grain crate, three long tools leaning on the wall",
+   "wrong": [
+    "the grain in the crate is a flat speckled lid with a wooden block laid on it, no heap or grains"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "reed mat, hearth kerb with an upright stone, pot on a stem",
-   "wrong": [],
+   "shows": "mat, flagstones, hearth kerb and tall hearth stone",
+   "wrong": [
+    "the tall hearth stone is a smooth round-topped slab like a gravestone, in the middle of the view"
+   ],
    "small": [
-    "the hearth kerb is a few loose plain blocks"
+    "mat fringe floats as dark scratches beyond the edge"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "flags, hearth kerb, bed edge",
+   "shows": "floor between hearth and beds",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "bed with blanket and pillow",
+   "shows": "pallet and pillow on the plinth",
    "wrong": [],
    "small": [
-    "stand-in: pallet bedding is a smooth flat slab with a stretched grain"
+    "stand-in: sleeping pallet is a smooth rounded slab and a pad pillow"
    ]
   }
  ],
- "enough": "Two eyes from opposite ends show all four walls, the beds, hearth, table, shelves and ceiling large."
+ "enough": "Two eyes from opposite ends show all four walls, ceiling, floor, hearth, beds, shelves and window of the one room large."
 }

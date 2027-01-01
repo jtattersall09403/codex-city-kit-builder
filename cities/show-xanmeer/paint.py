@@ -39,9 +39,9 @@ def own(name):
     if name == 'XanCarve': c, h, s, m = stone.hide(scale=(.1333, .1111), block=(1., .6667), worn=.6); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .50, 85)
     if name == 'XanSnake': c, h, s, m = stone.hide(scale=(.1111, .0909), block=(1., 1.), worn=.12); return mossed((bleach(c, 0., 1)*.95, h*1.25, s, m), .20, 87)
     if name == 'XanRock': c, h, s, m = stone.rock(); return bleach(c, .5, 2), h, s, m
-    if name == 'XanTrim': c, h, s, m = trim.trim(); return bleach(c, .75, 3), h, s, m
+    if name == 'XanTrim': c, h, s, m = trim.trim(); return bleach(c, .75, 3), h*1.7, s, m
     if name == 'XanPaint': return trim.trim()
-    if name == 'XanRelief': c, h, s, m = trim.relief(); return bleach(c*1.2, .8, 4), h, s, m
+    if name == 'XanRelief': c, h, s, m = trim.relief(); return bleach(c*1.2, .8, 4), h*2.2, s, m
     if name == 'XanMetal': return metal.pair(*look.METALS)
     if name == 'XanWood': return wood.timber(look.TIMBER, n=2048)
     if name == 'XanEmber': return embers.embers()

@@ -169,25 +169,6 @@
    "form": "ArgonianLakeHouse.esl:000016"
   },
   {
-   "id": "pegs",
-   "piece": "woven star",
-   "role": "dressing",
-   "put": {
-    "hung": "s",
-    "in": "zone:A",
-    "along": 0.44,
-    "height": 1.7
-   },
-   "why": "their sister wove it",
-   "pose": [
-    6.095,
-    0.169,
-    1.363,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:0C1E68"
-  },
-  {
    "id": "basket-2",
    "piece": "flat basket",
    "role": "dressing",

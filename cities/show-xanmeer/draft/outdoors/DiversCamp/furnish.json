@@ -107,7 +107,7 @@
    "lock": 2,
    "must": true,
    "pose": [
-    23.028,
+    21.927,
     -6.764,
     1.05,
     0.0
@@ -151,61 +151,6 @@
    "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
-   "id": "basket",
-   "piece": "wide basket",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.12
-   },
-   "why": "for hauling",
-   "pose": [
-    24.114,
-    -7.246,
-    1.05,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:08EADD"
-  },
-  {
-   "id": "wood",
-   "piece": "short firewood",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.52
-   },
-   "why": "driftwood, split",
-   "pose": [
-    21.888,
-    -6.646,
-    1.05,
-    0.0
-   ],
-   "form": "ware:SplitLogsShort"
-  },
-  {
-   "id": "star",
-   "piece": "woven star",
-   "role": "dressing",
-   "put": {
-    "hung": "n",
-    "in": "zone:A",
-    "along": 0.55,
-    "height": 1.7
-   },
-   "why": "plaited by one of them on a slow day",
-   "pose": [
-    22.013,
-    -6.498,
-    2.413,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:0C1E68"
-  },
-  {
    "id": "finds",
    "role": "goods",
    "put": {
@@ -223,50 +168,6 @@
     "King of the Murkmire.esp:19DFC8",
     "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
     "King of the Murkmire.esp:1AD5D1"
-   ]
-  },
-  {
-   "id": "net",
-   "piece": "net and snare rail",
-   "role": "dressing",
-   "put": {
-    "hung": "s",
-    "in": "zone:A",
-    "along": 0.5,
-    "height": 1.75
-   },
-   "why": "nets hang here to dry",
-   "pose": [
-    21.805,
-    -11.752,
-    2.435,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70D5"
-  },
-  {
-   "id": "tools",
-   "role": "goods",
-   "put": {
-    "hung": "e",
-    "in": "zone:A",
-    "along": 0.5,
-    "height": 1.6
-   },
-   "goods": "tools",
-   "owner": "the divers",
-   "amount": "some",
-   "why": "a knife, a hook and a bucket on pegs",
-   "items": [
-    "Skyrim.esm:01397E",
-    "Skyrim.esm:012FDF"
-   ],
-   "wide": 1.2,
-   "pose": [
-    24.257,
-    -9.15,
-    2.3,
-    4.7124
    ]
   },
   {
@@ -322,8 +223,29 @@
    "form": "ccBGSSSE001-Fish.esm:000D6F"
   }
  ],
- "left_free": [],
+ "left_free": [
+  {
+   "id": "wall-An",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the divers' cloths dry here on the kit's own rail"
+  },
+  {
+   "id": "wall-Ae",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the kit's own rail of tools hangs over the bench"
+  },
+  {
+   "id": "wall-As",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "broken stone: the wall leans, and nobody hangs a thing on it"
+  }
+ ],
  "table": "7f5db1dcb1d9",
- "fixed": {},
+ "fixed": {
+  "ARGXanHungToolsD403": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
  "narrow": []
 }

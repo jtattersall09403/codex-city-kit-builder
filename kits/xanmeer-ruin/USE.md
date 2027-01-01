@@ -10,13 +10,13 @@ What the Argonians built before the Duskfall, as it stands now: bleached stone w
 | `halls.py` | vault (closed, or open as a light well), gable, passage (level or in steps), shaft_floor (shut, fallen, ragged, hung) |
 | `carved.py` | head (feathered reptile, or a crocodile as long as a house with a way in), serpent pier, rearing (the cobra alone), idol in three poses, leaning at any angle (thrown down, the underside of its block is carved), little (a figure, a head, a turtle or a lizard to stand on a shelf, each an item), faces (jade masks on the back of a niche) |
 | `sculpts.py` | the sculpts those are laid from, written in code: `python kits/xanmeer-ruin/sculpts.py [gods beasts earth]` carves them into `made/` (sheets XanGods, XanBeasts, XanEarth); needed only when a shape changes |
-| `relics.py` | altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar; the thieves' tripod, sledge, saw, hoist; sun_bay (the stepped frame a sun hangs in), stele (a carved slab, standing, leaning or lying), rubble (a mound of earth and broken stone) |
+| `relics.py` | altar, offering_shelf, star_table, vakka (a ball of light in a carved cup; stand four `rearing` round it), niche_god (a green-stone god set in a niche for good), bier, great_lamp, sun_disc, slab_door, jaw_bar; the thieves' tripod, sledge, saw, hoist; sun_bay (the stepped frame a sun hangs in), stele (a carved slab, standing, leaning or lying), rubble (a mound of earth and broken stone) |
 | `furnish.json` | what the priests left in rows, and what smugglers and robbers bring |
 
 ## How it joins
 
 - A `breach` has the length and height of the tier it replaces. Put a `tumble` at its foot and `roots` over its edge.
-- `roots` stands on the edge of a step: the game's tree goes at (0, 0.7, h), and the piece is its foot.
+- `roots` stands on the edge of a step, and looks out of its wall as the tier does (a pool wall that faces -x takes a turn of -90 degrees, never +90): the game's tree goes at (0, 0.7, h), and the piece is its foot.
 - A hall is walls, then `vault` lengths along it over their heads, then a `gable` at each end. Give one length `open_=True` for the light.
 - `curtain` and `lianas` hang from z 0. Keep them off the line from the door to what the room is for.
 - A thrown god is `idol(lean=-1.5)` on its back or `idol(roll=1.5)` on its side, its face to whoever comes in, sunk 10 cm; stand a `tripod` over one and it tells who is here now.

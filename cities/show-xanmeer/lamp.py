@@ -112,7 +112,7 @@ def rooms():
         P.zone('ABC'[i], (0, 0, z), (W, W), H)
     z2, z3 = -STEP, -2*STEP
     P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=2.55, load='net', seed=2); P.put(relics.hoist, (W/2, W/2, H-.42), 0., L=round(W+.30, 3)); P.put(relics.hoist, (W/2, W/2+.02, -.91), 0., L=3.0, seed=2)
-    P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(relics.jaw_bar, (1.9, 0, 0), math.pi); P.put(relics.rubble, (4.35, 3.35, z3), .3, w=2.6, d=2.2, h=.34, n=70, seed=4); P.put(relics.stele, (4.5, 3.2, z3+.20), .7, w=.95, h=1.5, t=.30, panel='keeper', lean=1.42, roll=.08, seed=5); P.put(fittings.reed_mat, (3.1, 5.9, z3+.004), .1, w=2.2, d=1.2, seed=18); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
+    P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(relics.jaw_bar, (1.9, 0, 0), math.pi); P.put(relics.rubble, (4.35, 3.35, z3), .3, w=2.6, d=2.2, h=.34, n=46, seed=4); P.put(relics.scree, (4.35, 3.35, z3), .3, w=2.6, d=2.2, h=.34, n=90, seed=4); P.put(relics.stele, (4.5, 3.2, z3+.20), .7, w=.95, h=1.5, t=.30, panel='keeper', lean=1.42, roll=.08, seed=5); P.put(fittings.reed_mat, (3.1, 5.9, z3+.004), .1, w=2.2, d=1.2, seed=18); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
     for x, y, h, q in ((.7, W-.7, 1.6, 1), (1.75, W-.62, 1.45, 2), (.62, W-1.75, 1.5, 3), (2.75, W-.6, 1.6, 4)): P.put(oil, (x+3.6*0, y, z3), q, h=h, seed=q)
     P.put(fittings.firebowl, (1.95, 5.3, z2), 0., h=.9); P.put(fittings.firebowl, (4.6, 6.6, z3), 0., h=.9)
     P.put(fittings.reed_mat, (4.0, 1.72, z2+.004), .04, w=2.3, d=1.1, seed=8); P.put(fittings.stock, (1.62, 2.45, z2), math.pi/2, kind='bales', n=3, seed=1); P.put(fittings.stock, (1.74, 4.05, z2), 0., kind='sacks', n=3, seed=2); P.put(fittings.stock, (1.85, .42, z2), math.pi, kind='casks', n=2, seed=3); 
@@ -126,6 +126,8 @@ def rooms():
     P.put(fittings.reed_mat, (4.6, 5.6, z2+.004), .1, w=1.6, d=1.0, seed=46); P.put(fittings.drying_line, (3.66, 1.05, z2+2.55), 0., L=3.6, n=14, seed=48)
     P.put(fittings.stock, (5.9, 3.0, z3), -math.pi/2, kind='crates', n=2, seed=49); P.put(fittings.stock, (2.9, W-.45, z3), 0., kind='baskets', n=2, seed=50)
     for k_, n_, x_, y_, a_, q_ in (('bales', 3, 5.80, 3.0, -math.pi/2, 51), ('sacks', 3, 5.78, 4.4, -math.pi/2, 52)): P.put(fittings.stock, (x_, y_, 0), a_, kind=k_, n=n_, seed=q_)
+    P.put(fittings.joists, (0, 0, H-.005), 0., w=W, d=W, step=1.30, seed=7); P.put(fittings.garments, (W, 3.9, 1.95), -math.pi/2, L=1.3, what=(('red', .8), ('dun', .95)), seed=61)
+    P.put(fittings.stock, (5.95, 1.05, z2), -math.pi/2, kind='casks', n=1, seed=62)
     P.put(fittings.reed_mat, (1.6, 2.55, .004), math.pi/2, w=2.0, d=1.0, seed=53); P.put(fittings.drying_line, (3.66, .85, H-.03), 0., L=3.4, n=12, seed=54)
     P.put(fittings.bench, (W/2+1.9, W, z2), 0., L=2.0, as_='seat-1', role='seat')
     P.use('arrive', (W/2, 1.2, 0), (1.6, 1.0), 'way in'); P.use('watch', (1.6, 3.4, 0), (1., 1.4), 'the lamp'); P.use('eat', (W-3.6, 1.9, z2), (1.6, .9), 'the crew'); P.use('store', (W-2.0, W-2.2, z3), (1.6, 1.2), 'the cargo')

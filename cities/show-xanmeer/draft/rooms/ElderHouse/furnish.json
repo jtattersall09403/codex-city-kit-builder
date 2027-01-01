@@ -207,25 +207,6 @@
    "form": "ArgonianLakeHouse.esl:000016"
   },
   {
-   "id": "panel",
-   "piece": "woven panel",
-   "role": "dressing",
-   "put": {
-    "hung": "s",
-    "in": "zone:A",
-    "along": 0.27,
-    "height": 1.85
-   },
-   "why": "the only cloth she kept",
-   "pose": [
-    7.181,
-    0.184,
-    0.888,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:0C1E6C"
-  },
-  {
    "id": "flat",
    "piece": "flat basket",
    "role": "dressing",

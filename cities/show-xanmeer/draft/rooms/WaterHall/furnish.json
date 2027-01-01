@@ -482,25 +482,6 @@
    ]
   },
   {
-   "id": "star-goods",
-   "role": "goods",
-   "put": {
-    "on": "star"
-   },
-   "goods": "offerings",
-   "owner": "free",
-   "amount": "some",
-   "why": "gems and gold, one lot to a star",
-   "items": [
-    "Skyrim.esm:063B43",
-    "Skyrim.esm:063B46",
-    "Skyrim.esm:05AD9E",
-    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
-    "Skyrim.esm:063B45",
-    "King of the Murkmire.esp:19DFC8"
-   ]
-  },
-  {
    "id": "shelf-goods",
    "role": "goods",
    "put": {
@@ -905,6 +886,24 @@
     "Skyrim.esm:03199A",
     "Skyrim.esm:0F2014",
     "Skyrim.esm:0B9BE0"
+   ]
+  },
+  {
+   "id": "star-all",
+   "role": "goods",
+   "put": {
+    "on": "star"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "green stone and gold, one lot to a star",
+   "items": [
+    "Skyrim.esm:05AD9E",
+    "Skyrim.esm:0B9BCC",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:03199A",
+    "King of the Murkmire.esp:19DFC8"
    ]
   }
  ],

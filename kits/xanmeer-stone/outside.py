@@ -57,7 +57,7 @@ def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed
         a, c = np.array(path[i], float), np.array(path[i+1], float); d = (c-a)/np.hypot(*(c-a)); n = np.array([d[1], -d[0]]); at = i and corner; ends = lambda o: (o if corner == 'out' else -o)
         s, e = (0 if not i else (ends(.22)-DEEP if corner == 'out' else ends(.22))), (np.hypot(*(c-a))+(ends(.22) if corner and i == 0 else 0))
         course(m, a+d*s, a+d*e, h-COPE, COPE, .22, DEEP, R, 1.25, .035, 'd' if state != 'whole' else 'kd', loose, gone, rough=rough)
-        if state != 'whole': m.quad('XanRock', *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-DEEP-.55, 1), (-DEEP-.55, 0))], None, .62); state != 'whole' and m.quad('XanRock', *[(*(a+n*(-DEEP-.55)+d*(np.hypot(*(c-a)) if t else 0)), z_) for t, z_ in ((0, h-COPE), (1, h-COPE), (1, h+.01), (0, h+.01))], None, .5)      # it looks up        # the bed the fallen stones have left
+        if state != 'whole': m.quad('XanRock', *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-.345, 1), (-.345, 0))], None, .62); state != 'whole' and m.quad('XanRock', *[(*(a+n*(-.345)+d*(np.hypot(*(c-a)) if t else 0)), z_) for t, z_ in ((0, h-COPE), (1, h-COPE), (1, h+.01), (0, h+.01))], None, .5)      # it looks up        # the bed the fallen stones have left
         s, e = (0 if not i else (ends(b+.14)-.3 if corner == 'out' else ends(b+.14))), np.hypot(*(c-a))+(ends(b+.14) if corner and i == 0 else 0)
         course(m, a+d*s, a+d*e, 0, .30, b+.14, .34, R, 1.5, .04, 'kd', loose, 0, rough=rough)
         if panel and band == 'keys': s2, e2 = (0 if not i else (ends(b*.6+.10)-.3 if corner == 'out' else ends(b*.6+.10))), np.hypot(*(c-a))+(ends(b*.6+.10) if corner and i == 0 else 0); course(m, a+d*s2, a+d*e2, .30, panel[0]-.17-.33, b*.6+.10, .30, R, 1.15, .04, 'kd', loose, 0, rough=rough, mat=WALL[who])
@@ -190,7 +190,7 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
         for q in doors:
             if q[0] == i: H.append(_hole(m, f, f.L*q[1], 0, *DOOR, .035, .46, R, who, back=None if open_doors else SLAB))
         for q in windows:
-            if q[0] == i: z, ww, hh = (*q[2:], 1.15, .62, .82)[:3] if len(q) > 2 else (1.15, .62, .82); H.append(_hole(m, f, f.L*q[1], z, ww, hh, .05, .30, R, who, 'XanGlow', False))
+            if q[0] == i: z, ww, hh = (*q[2:], 1.15, .62, .82)[:3] if len(q) > 2 else (1.15, .62, .82); H.append(_hole(m, f, f.L*q[1], z, ww, hh, .012, .30, R, who, 'XanGlow', False))
         for q in blind:
             if q[0] == i: H.append(_hole(m, f, f.L*q[1], 1.05, .60, .70, .05, .34, R, who, SLAB, False))
         parts.panel(m, f, WALL[who], H, tint=lambda P: np.ones((len(P), 3)))
@@ -251,7 +251,9 @@ def pier(h=3.66, w=.92, who='old', panel='serpent', state='whole', seed=1):
     if panel:
         x0, y0, x1, y1 = look.PANEL[panel]; a, b = w*.33, min(top-z-.2, w*1.32)
         for i in range(4): A = rot(i*math.pi/2); m.quad('XanRelief', *[A @ np.array((s*a, -w/2-.012+.05*w*q*b/(top-z), z+.10+q*b)) for s, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.1)
-    for k, (o, q) in enumerate(((.06, .16), (.24, .18), (.44, .26))): block(m, (0, 0, top+sum((.16, .18, .26)[:k])), (w+o, w+o, q), None, .04, '', R=R, rough=rough*.6)
+    for k, (o, q) in enumerate(((.06, .16), (.24, .18), (.44, .26))): block(m, (0, 0, top+sum((.16, .18, .26)[:k])), (w+o, w+o, q+.012), None, .022, '', R=R, rough=rough*.6)
+    v0, v1, tall = look.BAND['glyph']; wc, zc = (w+.44)/2+.004, h-.26; k_ = tall/.20/4; u = R.random()      # signs round the cap, as every cap of this people has
+    for i in range(4): A = rot(i*math.pi/2); m.quad('XanTrim', *[A @ np.array((s*(wc-.03), -wc, zc+q)) for s, q in ((-1, .03), (1, .03), (1, .23), (-1, .23))], [(u, v0), (u+(2*wc-.06)*k_, v0), (u+(2*wc-.06)*k_, v1), (u, v1)], .95)
     m.solid((0, 0, h/2), (w+.05, w+.05, h)); return weather(m)
 
 
@@ -399,7 +401,7 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
         a, c = np.array(path[i], float), np.array(path[i+1], float); Q = np.hypot(*(c-a)); d = (c-a)/Q; nn = np.array([d[1], -d[0]]); k = max(2, round(Q/1.25)); xs = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))*Q/k), Q]; O = np.zeros((k, n)); O = .06+g.uniform(0, .034, (k, n)); O[0] = O[-1] = .06
         for j in range(k):
             for z in range(n):
-                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, .37*seed) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
+                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, .37*seed) if z < n-1 else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
                 up = O[j, z+1] if z < n-1 else -.3
                 if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .86)
                 if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .92)
@@ -429,8 +431,8 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     from lite import hollow
     st = wares.dyes(paint.CLOTHS, 'XanCloth'); m = Mesh(); g = np.random.default_rng(seed); t, h, o = over; top = .26+h
     line = hollow.curve([(0, t+.06, top-back), (0, t+.05, top-.08), (0, t-.02, top+.022), (0, .04, top+.026), (0, -.045, top-.05), (0, -.06, .38), (0, -o-.01, .290), (0, -o-.075, .20), (0, -o-.085, .22-front*.55), (0, -o-.07, .22-front)], .075)[0]
-    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]; run /= run[-1]; n = max(14, round(w/.055)); X = np.linspace(-w/2, w/2, n); hang = np.clip((.2-line[:, 2])/front, 0, 1); inner = np.clip((line[:, 1]-t*.6)/t, 0, 1)*.5; f = np.maximum(hang, inner); ph = g.uniform(0, 6, 3)
-    fold = lambda x, k: (.013*math.sin(19*x+ph[0]+1.1*math.sin(4*x+ph[1]))+.006*math.sin(43*x+ph[2]))*f[k]*(.6+.4*math.sin(5*x+ph[1]))
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]; run = np.interp(run[-1]-run, [0, .15, run[-1]], [1., .86, 0.]); n = max(14, round(w/.055)); X = np.linspace(-w/2, w/2, n); hang = np.clip((.2-line[:, 2])/front, 0, 1); inner = np.clip((line[:, 1]-t*.6)/t, 0, 1)*.5; f = np.maximum(hang, inner); ph = g.uniform(0, 6, 3)
+    fold = lambda x, k: (.026*math.sin(17*x+ph[0]+1.1*math.sin(4*x+ph[1]))+.010*math.sin(41*x+ph[2]))*f[k]*(.6+.4*math.sin(5*x+ph[1]))
     P = np.array([[(x*(1-.07*hang[k]), y-.02*hang[k]-abs(fold(x, k))*(1 if y < .1 else -1)-.010, z+(.035*math.sin(4*x+ph[1])+.012*math.sin(11*x))*hang[k]) for x in X] for k, (_, y, z) in enumerate(line)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(line), n, 3))*np.array([[1+6*fold(x, k) for x in X] for k in range(len(line))])[..., None]; m.grid('XanCloth', P, UV, C); return m
 
 

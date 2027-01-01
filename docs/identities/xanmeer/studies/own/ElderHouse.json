@@ -4,219 +4,235 @@
   "stair-street-14.jpg"
  ],
  "renders_sha": [
-  "a639e1b91d19642af89192b72d55611302436691e6f3d178a1ac41137b5f3867",
-  "860c175bf209f424f6c03649153e9f110b6ab6eb2146b093e7f9d84150c0d29d"
+  "3443bffd70165c9825fa98e8d5bf0219e1b34ed6405a0904dbe86b8b94df24b0",
+  "f05013a3ede76c19644ccb82def26c3307c884ab6d153456ae725d1551b67cf5"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 94,
-   "says": "Niche, shelves, trough, window and floor are level; the far corner has fewer jars and plants and the shelves fewer things."
+   "score": 90,
+   "says": "walls, niche, tub and frieze level; hearth stones blanker, shelves and ledges carry less"
   },
   {
    "render": 2,
-   "score": 91,
-   "says": "Near walls are level; the far end is thin and muddled, and the right ledges carry little."
+   "score": 86,
+   "says": "rich in hangings and jars, but window stones, far dais and the right ledge are cruder than the study"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "frieze, ashlar, hung bunches",
+   "shows": "hung cords, net bag and flat brown cards before the frieze",
    "wrong": [],
    "small": [
-    "stand-in: hung bunches are flat stiff card blades on cords ending in empty tags"
+    "stand-in: dried-herb hangings are flat cards in bare cord frames"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "ceiling, frieze, a seed-head bunch and a blade bunch on cords",
+   "shows": "rope across the ceiling with hung gourds and dried bunches",
    "wrong": [],
    "small": [
-    "stand-in: hung bunches are flat stiff card blades on cords ending in empty tags"
+    "rope runs dead straight with no sag or visible fixing"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "hanging basket, bundle, ceiling beams",
+   "shows": "ceiling beam, frieze, patterned hanging basket",
    "wrong": [],
    "small": [
-    "stand-in: hanging herbs are flat blade cards on rigid string frames"
+    "stand-in: dried-herb hangings are flat cards in bare cord frames"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "frieze corner, window wall head, long hanging",
+   "shows": "frieze turning the corner, right wall, beam ends",
    "wrong": [],
    "small": [
-    "stand-in: the long hanging is a flat strip running from the ceiling across the frieze and window",
-    "cornice steps out and stops square"
+    "the beam end and cornice at the corner meet in a ragged notch"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "big ashlar and the niche jamb with green figures",
+   "shows": "ashlar wall beside a niche jamb",
    "wrong": [],
-   "small": []
+   "small": [
+    "long run of bare wall with nothing against it"
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "niche of green masks and turtles, woven hanging, chair back, patterned jars",
+   "shows": "niche of green masks and figures, woven hanging, chair, urns",
    "wrong": [],
    "small": [
-    "stand-in: the chair is square planks; a plain tall jar crowds its back"
+    "stand-in: chair is a plank frame",
+    "niche floor is thinly set"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "shelves of pots, woven hanging, window, painted stone trough, fern planter",
+   "shows": "stone tub, shelves of wares, window, woven hanging, mat",
    "wrong": [],
-   "small": []
+   "small": [
+    "tub is empty and dry"
+   ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "window wall with hanging, ferns, bed head",
-   "wrong": [],
+   "shows": "right wall, window reveal, a pale hanging edge on",
+   "wrong": [
+    "the tall pale hanging by the window is a stiff flat sheet seen edge on, passing over the window stones"
+   ],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "long banded chest on the floor",
+   "shows": "long wooden chest against the wall, mat",
    "wrong": [],
    "small": [
-    "stand-in: the chest's iron bands stand clear of the lid as loops and the body is smooth boards"
+    "stand-in: chest is a plain box with two thin hoops"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "chest end, bench, hearth kerb with upright stone, pot, mat",
+   "shows": "hearth ring, pan on sticks, mat",
    "wrong": [],
    "small": [
-    "the hearth kerb is separate plain blocks with gaps"
+    "hearth stones are smooth tapered blocks with no soot"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "hearth, mats, bed end",
+   "shows": "hearth kerb, mats, pallet",
    "wrong": [],
-   "small": []
+   "small": [
+    "mat fringe is separate stiff cords"
+   ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed, wall foot kerb, mat, a basket",
+   "shows": "wall foot kerb, pallet, basket",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "frieze, beam end, hanging",
+   "shows": "frieze, beam, top of a woven hanging",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "beam, frieze, bundle, basket",
+   "shows": "beams, hung card bundle, line of gourds",
    "wrong": [],
    "small": [
-    "stand-in: hanging herbs are flat blade cards on rigid string frames"
+    "stand-in: dried-herb hangings are flat cards in bare cord frames"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "ceiling with a tall woven hanging basket, bunches, lantern",
+   "shows": "patterned basket and dried bunches from the ceiling",
    "wrong": [],
    "small": [
-    "stand-in: hung bunches are flat stiff card blades on cords ending in empty tags"
+    "stand-in: hung seed heads and cards are thin and flat"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "frieze and big ashlar",
+   "shows": "frieze and big ashlar close to the eye",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "stone window surround and a woven hanging",
-   "wrong": [],
-   "small": [
-    "the window jambs and two-piece sill sit crooked and loose on one another"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B2",
-   "shows": "hanging, doorway, baskets and a red jar",
-   "wrong": [],
+   "shows": "window in stone surround beside a woven hanging",
+   "wrong": [
+    "the two upright stones of the window lean at different angles and sit loose from sill and lintel, reading as fallen or misplaced"
+   ],
    "small": []
   },
   {
    "render": 2,
-   "square": "B3",
-   "shows": "far end: shelf with candles, bed, table, slat panel, jars",
+   "square": "B2",
+   "shows": "doorway, baskets, red jar, mats",
    "wrong": [],
    "small": [
-    "the far end is a jumble of thin bars where chair, table and bed overlap in view"
+    "stand-in: baskets and jar smooth"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "far end: ledge of cups and candles, a dais with flat rolls, chair, table, hanging",
+   "wrong": [
+    "the things on the far dais are flat dark slabs stacked edge to edge that read as planks, not bedding or goods"
+   ],
+   "small": [
+    "far wall is thinly dressed"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "stone shelf on a corbel with big pots",
+   "shows": "stone shelf with three clay pots close to the eye",
    "wrong": [],
    "small": [
-    "stand-in: the pots are faceted"
+    "stand-in: pots are faceted angular bodies with a streaked stretched surface"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "bed on a pole frame, grey stone jar, fern",
+   "shows": "pallet on poles, stone block with a plant, mat",
    "wrong": [],
    "small": [
-    "stand-in: pallet bedding is a smooth slab"
+    "stand-in: pallet slab and pillow smooth",
+    "the planter block is a lumpy featureless stone"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "flags, mat, bench leg, bed end",
+   "shows": "flagstones, mat, bench leg",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "bench, two patterned jars, wall kerb",
+   "shows": "low table with bowl and fruit, painted jars",
    "wrong": [],
-   "small": []
+   "small": [
+    "pale faceted lumps at the foot of the ledge read as no known thing"
+   ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "stone ledge with a blue gem and a sack with a pale disc",
+   "shows": "ledge with a blue gem and a sacklike thing with a pale disc",
    "wrong": [],
    "small": [
-    "stand-in: the gem and the sack lid are flat faceted discs"
+    "stand-in: gem and crock are flat faceted bodies",
+    "ledge top otherwise empty"
    ]
   }
  ],
- "enough": "Two eyes from opposite ends show all four walls, the niche, shelves, trough, bed, hearth and ceiling large."
+ "enough": "Two eyes from opposite ends show all four walls, ceiling, floor, hearth, niche, tub, beds and shelves of the one room large."
 }

@@ -329,3 +329,9 @@ next(r for r in ROOMS['QuarryYard']['things'] if r['id'] == 'wood')['put']['alon
 gone('IdolHall', 'saws'); next(r for r in ROOMS['QuarryCave']['things'] if r['id'] == 'sack-w')['put']['along'] = .09
 gone('CarverShop', 'jar'); full('SleepersHouse', 'shelf-s', 'the quarrymen', 'whetstones, salt and a light by the window', 'beaker:3', 'crock', 'salt', 'candle', 'bottle:3', 'beaker', 'crock:2')
 gone('ElderHouse', 'bunch-2')
+# nothing hangs over a window's stones; what is strung over the door of the quay stands off to its side
+gone('SleepersHouse', 'pegs'); gone('ElderHouse', 'panel'); gone('CarverShop', 'ropes-w', 'sign')
+gone('DiversCamp', 'star', 'net', 'tools', 'basket')
+full('WaterHall', 'star', 'free', 'green stone and gold, one lot to a star', 'ingot gold', 'glazed bowl', 'obsidian', 'bowl:2', 'coin', kind='offerings')
+gone('DiversCamp', 'wood'); ROOMS['DiversCamp']['left_free'] = FREE('A', ('n', "the divers' cloths dry here on the kit's own rail"), ('e', "the kit's own rail of tools hangs over the bench"), ('s', 'broken stone: the wall leans, and nobody hangs a thing on it'))
+

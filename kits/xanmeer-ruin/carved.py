@@ -206,14 +206,19 @@ def idol(h=5.2, pose='knees', lean=0., roll=0.):
         v0, v1, tall = look.BAND[name]; q = tall/(z1-z0)/4; u = R_.random()
         for a_, b_ in (((x0, y0-o), (x1, y0-o)), ((x1+o, y0), (x1+o, y1)), ((x1, y1+o), (x0, y1+o)), ((x0-o, y1), (x0-o, y0))): l_ = math.hypot(b_[0]-a_[0], b_[1]-a_[1]); m.quad('XanTrim', (*a_, z0), (*b_, z0), (*b_, z1), (*a_, z1), [(u, v0), (u+l_*q, v0), (u+l_*q, v1), (u, v1)], .92); u += l_*q
     if pose != 'broken':
-        for w_, d_, z_, h_, name in ((.96, 1.00, 3.405, .175, 'fret'), (.78, .88, 3.578, .172, 'glyph'), (.56, .68, 3.748, .275, 'glyph')):
+        for w_, d_, z_, h_, name in ((1.00, 1.04, 3.400, .180, 'fret'), (.82, .92, 3.578, .172, 'glyph'), (.60, .72, 3.748, .290, 'glyph')):
             block(m, (0, .14*k, z_*k), (w_*k, d_*k, h_*k), None, .016*k, '', R=R_, rough=.05, tone=R_.uniform(.84, .98)); e_ = .022*k; ring_(name, -w_*k/2+e_, w_*k/2-e_, .14*k-d_*k/2+e_, .14*k+d_*k/2-e_, z_*k+e_, (z_+h_)*k-e_, .024*k)
-        x0, y0, x1, y1 = look.PANEL['maze']; t_ = (3.748+.275)*k+.004; m.quad('XanRelief', (-.235*k, (.14-.29)*k, t_), (.235*k, (.14-.29)*k, t_), (.235*k, (.14+.29)*k, t_), (-.235*k, (.14+.29)*k, t_), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
-    block(m, (0, -.16*k, -.004*k), (2.085*k, 2.285*k, .275*k), None, .024*k, 'u', R=R_, rough=.06, tone=.94); ring_('glyph', -1.042*k+.03, 1.042*k-.03, (-.16-1.142)*k+.03, (-.16+1.142)*k-.03, .035*k, .235*k, .034)
+        x0, y0, x1, y1 = look.PANEL['maze']; t_ = (3.748+.290)*k+.004; m.quad('XanRelief', (-.235*k, (.14-.29)*k, t_), (.235*k, (.14-.29)*k, t_), (.235*k, (.14+.29)*k, t_), (-.235*k, (.14+.29)*k, t_), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
+    block(m, (0, -.16*k, -.004*k), (2.15*k, 2.35*k, .285*k), None, .024*k, 'u', R=R_, rough=.04, tone=.94); ring_('glyph', -1.075*k+.02, 1.075*k-.02, (-.16-1.175)*k+.02, (-.16+1.175)*k-.02, .035*k, .240*k, .030)
+    # the slab at its back is dressed stone too, with a guardian on the side nobody was meant to see and signs down its edges
+    block(m, (0, .825*k, .27*k), (2.12*k, .41*k, 2.585*k), None, .022*k, 'd', R=R_, rough=.04, tone=.96); yb = (.825+.205)*k+.010
+    for q_, (n_, xa, xb, za, zb) in enumerate((('serpent', -.50, .50, .62, 2.56), ('keeper', -.96, -.54, 1.62, 2.56), ('tree', .54, .96, 1.62, 2.56), ('tree', -.96, -.54, .62, 1.56), ('keeper', .54, .96, .62, 1.56))): x0, y0, x1, y1 = look.PANEL[n_]; m.quad('XanRelief', (xb*k, yb, za*k), (xa*k, yb, za*k), (xa*k, yb, zb*k), (xb*k, yb, zb*k), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
+    for g_ in (-1, 1):
+        v0, v1, tall = look.BAND['glyph']; q_ = tall/(.30*k)/4; X_ = g_*(1.06*k+.010); ya, yb_ = (.825-.15)*k, (.825+.15)*k; l_ = 2.0*k; e_ = [(X_, ya, .5*k), (X_, yb_, .5*k), (X_, yb_, .5*k+l_), (X_, ya, .5*k+l_)]; uv_ = [(0, v0), (0, v1), (l_*q_, v1), (l_*q_, v0)]; m.quad('XanTrim', *(e_ if g_ > 0 else [e_[1], e_[0], e_[3], e_[2]]), uv_ if g_ > 0 else [uv_[1], uv_[0], uv_[3], uv_[2]], .92)
     if abs(lean) > .5 or abs(roll) > .5:          # thrown down, it shows the underside of its block: that is cut with a guardian too
         x0, y0, x1, y1 = look.PANEL[('keeper', 'serpent', 'tree')[int(h*10) % 3]]; lo, hi = m.bounds(); c_ = (lo[1]+hi[1])/2; w_, d_ = .80*(hi[0]-lo[0])/2*.92, .80*(hi[1]-lo[1])/2; names = ('keeper', 'serpent', 'tree', 'maze'); gap = .025
         for q_, (ax, ay) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
-            x0, y0, x1, y1 = look.PANEL[names[(q_+int(h*10)) % 4]]; X_ = sorted((ax*gap, ax*w_)); Y_ = sorted((ay*gap, ay*d_)); m.quad('XanRelief', *[(x, c_+y, lo[2]-.014) for x, y in ((X_[0], Y_[1]), (X_[1], Y_[1]), (X_[1], Y_[0]), (X_[0], Y_[0]))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .9)
+            x0, y0, x1, y1 = look.PANEL[names[(q_+int(h*10)) % 4]]; X_ = sorted((ax*gap, ax*w_)); Y_ = sorted((ay*gap, ay*d_)); m.quad('XanRelief', *[(x, c_+y, lo[2]-.012) for x, y in ((X_[0], Y_[1]), (X_[1], Y_[1]), (X_[1], Y_[0]), (X_[0], Y_[0]))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .9)
     A = np.array([[1, 0, 0], [0, math.cos(lean), -math.sin(lean)], [0, math.sin(lean), math.cos(lean)]]) @ np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]])
     for rows in m.parts.values():
         for i, (P, UV, C, N) in enumerate(rows): rows[i] = (P @ A.T, UV, C, N @ A.T)

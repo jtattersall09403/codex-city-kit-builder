@@ -127,8 +127,8 @@
    },
    "why": "for the sledge",
    "pose": [
-    0.701,
-    0.171,
+    0.661,
+    0.17,
     0.0,
     3.1416
    ],
@@ -176,10 +176,10 @@
    },
    "why": "what he takes off at night",
    "pose": [
-    8.993,
-    0.849,
+    8.493,
+    2.118,
     0.0,
-    4.7124
+    4.5211
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
   },
@@ -353,7 +353,7 @@
    },
    "why": "wedges of dry wood",
    "pose": [
-    5.079,
+    5.3,
     5.618,
     0.0,
     0.0
@@ -553,6 +553,9 @@
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {},
+ "fixed": {
+  "ARGXanHungTools3AAE": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungTools0A72": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
  "narrow": []
 }

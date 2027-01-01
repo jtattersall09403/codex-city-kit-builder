@@ -156,25 +156,6 @@
    "form": "Skyrim.esm:034D2D"
   },
   {
-   "id": "sign",
-   "piece": "small hanging",
-   "role": "dressing",
-   "put": {
-    "hung": "n",
-    "in": "zone:A",
-    "along": 0.6,
-    "height": 1.75
-   },
-   "why": "the sign of his family, in red and jade",
-   "pose": [
-    4.743,
-    4.614,
-    1.2,
-    0.0
-   ],
-   "form": "ware:WallCloth"
-  },
-  {
    "id": "offcuts",
    "piece": "heap of offcuts",
    "role": "store",
@@ -456,25 +437,6 @@
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70EF"
-  },
-  {
-   "id": "ropes-w",
-   "piece": "rope coils on a rail",
-   "role": "dressing",
-   "put": {
-    "hung": "w",
-    "in": "zone:A",
-    "along": 0.55,
-    "height": 1.8
-   },
-   "why": "rope, by the arm",
-   "pose": [
-    0.102,
-    2.531,
-    1.599,
-    1.5708
-   ],
-   "form": "ArgoniaOwn.esp:0F70DE"
   },
   {
    "id": "bench-tools",

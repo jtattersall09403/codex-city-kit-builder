@@ -32,7 +32,7 @@ def wall(L=4*U, h=3.66, kind='old', doors=(), niches=(), windows=(), bays=(), ba
     m = Mesh(); R = random.Random(f'wall{L:.2f}{h}{kind}{doors}{niches}{seed}'); f = Face((0, 0, 0), (L, 0, 0), (0, 0, h), (L, 0, h)); f.u0 = R.uniform(0, 4); H = []; who = 'sleeper' if kind == 'sleeper' else 'old'; open_ = []
     for q in doors: x, w, hh, z = (*q, *(None,)*4)[:4]; w, hh, z = w or DOOR[0], hh or DOOR[1], z or 0.; H.append(_hole(m, f, x, z, w, hh, .035, thick, R, who, lintel='glyph' if kind != 'rock' else None)); open_.append((x-w/2, x+w/2, z, z+hh))
     for q in holes: x, z, w, hh = q; H.append(_hole(m, f, x, z, w, hh, .0, thick, R, who, lintel=None)); open_.append((x-w/2, x+w/2, z, z+hh))
-    for x, z, w, hh in windows: H.append(_hole(m, f, x, z, w, hh, .05, .34, R, who, 'XanGlow', False))
+    for x, z, w, hh in windows: H.append(_hole(m, f, x, z, w, hh, .012, .34, R, who, 'XanGlow', False))
     for x, z, w, hh, deep in niches:
         lean = .03; H.append(_hole(m, f, x, z, w, hh, lean, deep, R, who, None, False)); t = w/2-lean*hh; B = [f.at(x-w/2, z, -deep), f.at(x+w/2, z, -deep), f.at(x+t, z+hh, -deep), f.at(x-t, z+hh, -deep)]; m.quad(WALL[kind], *B, None, .62); open_.append((x-w/2, x+w/2, z, z+hh)); m.solid((x, deep+.06, z+hh/2), (w+.2, .12, hh+.2))
     if kind == 'rock': _rock(m, f, H, R)
