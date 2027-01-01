@@ -95,6 +95,42 @@ def standing(pose, rock, seed):
     return f, fine
 
 
+def _sign(name, n=320):
+    """One of the kit's cut signs as a height map, its lines raised: 1 in the middle of a line."""
+    import ko_paint
+    y, x = (np.mgrid[0:n, 0:n].astype("f4")+.5)/n*2-1; d = np.zeros((n, n), "f4")
+    for pts, w in ko_paint._drawing(name, x, y): d = np.maximum(d, np.clip(ko_paint._stroke(x, -y, pts, w*1.5)*1.7, 0, 1))
+    return d
+
+
+_up = lambda z: .085+.90*np.exp(-np.clip(z, 0, None)/.235)           # half the width of the leaf over the arm, and of the one under it
+_dn = lambda z: .105+.78*np.exp(np.clip(z, None, 0)/.165)
+
+
+def guard(P):
+    """The near half of a stone sword's guard, 2.5 across: an arm with cut ends, a leaf that runs up into the blade's spine, one that runs down into a bound grip. Its foot is the arm's lower edge less 1.1; the shaft runs through it."""
+    X, y, z = np.abs(P[..., 0]), -P[..., 1], P[..., 2]-1.10
+    arm = np.maximum(np.maximum(np.abs(z-.015-.05*X*X)-(.085-.018*X), X-1.20-.25*(z-.01)), y-.545+.13*X)
+    leaf = np.maximum(np.maximum(X-_up(z), np.maximum(-z, z-1.12))*.60, y-.475+.06*np.clip(z, 0, 1))
+    low = np.maximum(np.maximum(X-_dn(z), np.maximum(z, -.66-z))*.60, y-.470)
+    grip = np.maximum(cv.length(np.stack([X, (y-.31)*.95], -1))-.125-.010*np.sin(z*52), np.maximum(z+.45, -1.08-z))
+    boss = np.maximum(cv.length(np.stack([X, z+.175], -1))-.135, y-.520)
+    return j(arm, np.minimum(leaf, low), np.minimum(grip, boss), k=.022)+.004*N1(P)
+
+
+SIGN = []
+
+
+def guarded(P, k):
+    if not SIGN: SIGN.append(cv.Relief(_sign("tri0"), (-.33, -.44, 1.145), (1, 0, 0), (0, 0, 1), .66, .66, 1., reach=.2))
+    X, z = np.abs(P[:, 0]), P[:, 2]-1.10; f = np.zeros(len(P), "f4"); front = k["n"][:, 1] < -.6
+    e1, e2 = _up(z)-X, _dn(z)-X; rim = np.where(z > .10, np.exp(-((e1-.035)/.022)**4), np.where(z < -.07, np.exp(-((e2-.035)/.022)**4), 0)); f += np.where(front, .014*rim, 0)
+    f += np.where(front & (z > .10) & (e1 > .075), .024*SIGN[0](P)-.007, 0)
+    r = np.hypot(X, z+.175); f += np.where(front, .012*np.exp(-((r-.105)/.016)**2)+.010*np.exp(-(r/.045)**4), 0)
+    f += np.where(front & (np.abs(z-.015-.05*X*X) < .07), .010*np.exp(-((np.abs(z-.015-.05*X*X)-.052)/.010)**2), 0)
+    return f*(1-.45*np.clip(N1(P*1.4)+.2, 0, 1))+.0035*N2(P*.7)+.0012*N2(P)+.0008*N3(P)-.007*np.clip(N2(P*.45)-.7, 0, 1)
+
+
 def sheets(out=MADE, want=()):
     MOONY, STONY = (.50, .52, .51), (.40, .385, .335)
     if not want or "KoCaptain" in want:
@@ -106,11 +142,13 @@ def sheets(out=MADE, want=()):
         for i, (pose, r) in enumerate((("reaching", .55), ("singer", .47), ("drummer", .44), ("listening", .58))):
             s, t = standing(pose, r, i); P.append(cv.Piece(pose, s, (-.84, -.80, 0.), (.84, .52, 2.0), tris=5600, fine=t, colour=granite(MOONY, .22, .15, .58), open_="foot", grid=.0105, most=.012))
         cv.bake(out/"KoFigures", P)
+    if not want or "KoGuard" in want:
+        cv.bake(out/"KoGuard", [cv.Piece("guard", guard, (-1.34, -.60, 0.), (1.34, 0., 2.24), tris=2600, fine=guarded, colour=granite((.36, .355, .32), .55, .45, .66), open_="back", grid=.013, most=.02)])
 
 
 def put(m, name, at=(0, 0, 0), yaw=0., tall=None, col=1.):
     """One of them in a Mesh, its foot (the captain's bed) at `at`."""
-    sheet = "KoCaptain" if name in ("captain", "reader") else "KoFigures"
+    sheet = "KoCaptain" if name in ("captain", "reader") else "KoGuard" if name == "guard" else "KoFigures"
     return sculpt.place(m, MADE, sheet, name, sheet, at, yaw, tall, col=col, solid=False)
 
 

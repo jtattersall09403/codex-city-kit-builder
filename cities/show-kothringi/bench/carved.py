@@ -9,7 +9,7 @@ from lite.show import Stage
 d, out, *names = sys.argv[1:]; S.MADE = Path(d).resolve(); maps = Path('work/scratch/cvmaps').resolve(); maps.mkdir(exist_ok=True)
 for p in S.MADE.glob('*_[dn].jpg'):
     im = Image.open(p); im.save(maps/f"{p.stem[:-2] if p.stem.endswith('_d') else p.stem}.png")
-K = {k: (1, (.5, .5, .5), 20, .15) for k in ('KoCaptain', 'KoFigures', 'KoCapital', 'floor')}
+K = {k: (1, (.5, .5, .5), 20, .15) for k in ('KoCaptain', 'KoFigures', 'KoGuard', 'floor')}
 T = Stage(K, maps=maps, sun=(38, 215), sky=.8); x = 0
 for i, n in enumerate(names):
     n, _, y = n.partition(':'); m = Mesh(); S.put(m, n, yaw=float(y or 0)); lo, hi = m.bounds(); T.piece(f'p{i}', m.merged()); T.place(f'p{i}', (x-lo[0], 0, 0)); x += hi[0]-lo[0]+.15

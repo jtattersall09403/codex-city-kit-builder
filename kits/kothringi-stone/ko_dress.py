@@ -6,30 +6,22 @@ import math
 
 import numpy as np
 
-from ko_base import CLAY, COPPER, DAY, DYE, IRON, LAMP, LEAF, NEW, OLD, REED, STONE, TIMBER, WOOL, Mesh, cord, craft, cuboid, stones, tone, wave  # noqa: F401
+from ko_base import CLAY, COPPER, DAY, DYE, HUNG, IRON, LAMP, LEAF, NEW, OLD, REED, STONE, TIMBER, WOOL, Mesh, cord, craft, cuboid, stones, tone, wave  # noqa: F401
 from ko_paint import GREEN
 import ko_metal as T
 from lite import cover
 from lite import drape as cloth
-from sheets import leaf
+from sheets import hung, leaf
 
 D = math.pi/180
 CELL = leaf.cells(GREEN)
 
 
 def bunch(m, at, L=.45, w=.26, seed=0, dry=.5):
-    """A bunch of herbs hung by its stalks from `at`, tied with cord: six leaves of the green sheet about one middle, browner the drier."""
-    g, at = np.random.default_rng(seed), np.asarray(at, float)
-    u0, v0, u1, v1 = CELL[("fern", "fern", "ivy")[seed % 3]]
-    c = np.array([1., 1., 1.])*(1-dry)+np.array([1.15, .82, .50])*dry
-    for i in range(4):
-        a = i*math.pi/4+g.uniform(-.2, .2)
-        d, n = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
-        k = L*g.uniform(.8, 1.05)
-        P = np.array([[at+d*(x*w*(.25+.75*t)*(1-.25*t*t))+n*.05*math.sin(t*3+i)-[0, 0, k*t] for x in (-.5, .5)] for t in (0, .5, 1.)])
-        V = np.array([[(u0+(u1-u0)*(x+.5), 1-(v1+(v0-v1)*t)) for x in (-.5, .5)] for t in (0, .5, 1.)])
-        m.grid(LEAF, P, V, np.clip(np.stack([c*q for q in (.62, .86, .98)])[:, None].repeat(2, 1)*g.uniform(.8, 1.), 0, 1))
-    craft.bind(m, at-[0, 0, .06], (0, 0, 1), .028, 3, OLD, .008)
+    """A bunch of herbs hung head down by its stalks from `at`, tied with cord: leaves, flowers or seed heads of the drying sheet (sheets/hung.py)."""
+    at = np.asarray(at, float)
+    hung.bunch(m, HUNG, at, L*1.15, seed, which=(0, 1, 3, 2)[seed % 4])
+    craft.bind(m, at-[0, 0, .06], (0, 0, 1), .024, 3, OLD, .007)
     craft.rope(m, [at+[0, 0, .07], at-[0, 0, .05]], .006, OLD, sides=3, tail=False)
 
 

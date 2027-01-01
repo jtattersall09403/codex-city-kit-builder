@@ -534,28 +534,16 @@ def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
     p, d = S(guard), S(guard+.02)-S(guard-.02)
     a = math.atan2(d[0], d[2])
     M = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
-    # the guard is one carved arm to a side: it leaves the shaft broad, narrows and lifts, and ends in a scroll. Mouldings above and below bed it on the shaft
-    G = []
-    X_ = np.linspace(0, 1, 6)
-    top_, half_, deep_ = (lambda u: .20-.02*u+.16*u**2), (lambda u: .46-.17*u-.03*u*u), (lambda u: thick*(.70-.16*u))
-    for s in (-1, 1):
-        for u0, u1 in zip(X_, X_[1:]):
-            q = []
-            for lo in (True, False):
-                for x_, y_ in ((u0, -1), (u1, -1), (u1, 1), (u0, 1)):
-                    q.append(np.array([s*wide*1.0*x_, y_*deep_(x_), top_(x_)-(half_(x_) if lo else 0.)]))
-            G.append(np.array(q))
-    stones(m, [c @ M.T+p for c in G], STONE, np.array([.93, .97, .84])*g.uniform(.90, .98), .022, .003, g)
-    L_ = [cuboid((0, 0, z), (wide*k_, thick*q_, h_), 0) for z, k_, q_, h_ in ((-.62, 1.02, 1.10, .13), (-.49, 1.12, 1.30, .13), (.20, 1.12, 1.34, .11), (.31, 1.03, 1.14, .10))]
-    stones(m, [c @ M.T+p for c in L_], STONE, tone(g, 4, .84, .98)*np.array([.93, .97, .86]), .035, .006, g)
-    for s in (-1, 1):
-        disc_cut(m, p+M @ np.array([0, s*(deep_(0.)+.025), -.03]), (0, s, 0), wide*.30, "tri1", up=tuple(d))
-        for q in (-1, 1):                                    # the scroll it ends in, its picture let into its own round
-            c_ = np.array([q*wide*1.02, 0, top_(1.)-.13])
-            K_ = np.array([[(c_[0]+rr*math.cos(a_), yy, c_[2]+rr*math.sin(a_)) for a_ in np.linspace(0, math.tau, 15)] for rr, yy in ((.0, -deep_(1.)-.02), (.25, -deep_(1.)-.02), (.29, -deep_(1.)+.02), (.29, deep_(1.)-.02), (.25, deep_(1.)+.02), (.0, deep_(1.)+.02))]) @ M.T+p
-            m.grid(STONE, K_, np.stack(np.broadcast_arrays(np.linspace(0, .7, 15)[None], np.linspace(0, .45, 6)[:, None]), -1), .9)
-            m.grid(STONE, K_, np.stack(np.broadcast_arrays(np.linspace(0, .7, 15)[None], np.linspace(0, .45, 6)[:, None]), -1), .9, back=True)
-            disc_cut(m, p+M @ (c_+[0, s*(deep_(1.)+.03), 0]), (0, s, 0), .50, "spiral", up=tuple(d))
+    # the guard: one carving for each face (ko_sculpt.py), its arm across the shaft, a leaf with the three-armed sign up the spine and a bound grip under it
+    import ko_sculpt
+    for s in (0., math.pi):
+        q = Mesh()
+        ko_sculpt.put(q, "guard", (0, 0, 0), s, col=np.array([.62, .64, .55]))
+        for k_, L_ in q.parts.items():
+            for P_, U_, C_, N_ in L_:
+                P_ = (P_-[0, 0, 1.10])*[wide/1.7, thick/.75, wide/1.7]
+                m.tris(k_, P_ @ M.T+p, U_, C_, N_ @ M.T)
+    m.hull([M @ np.array([x*wide*.74, y*thick*.55, z])+p for x in (-1, 1) for y in (-1, 1) for z in (-.14, .16)])
     fil = []
     for i in range(n):                                       # two raised bands up each face, cut on the courses' own stones, as a sword has beside its spine
         a_, b_ = i/n, (i+.988)/n

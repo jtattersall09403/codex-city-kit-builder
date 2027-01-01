@@ -104,7 +104,7 @@ def outside(s, want, out, size, spp):
     refs = [(r["key"], r["at"], r["yaw"], r["scale"], s.name) for r in s.refs]
     hour = os.environ.get("HOUR") or s.said.get("hour", "noon")
     sun, sky, tint, power, ex = HOURS[hour]
-    S = Stage(skins(), ("KoCloth", "KoFibre", "KoReed", "KoWeave"), MAPS, sun=sun, sky=sky, both=("water", "ground", "_held", "_loose"))
+    S = Stage(skins(), ("KoCloth", "KoFibre", "KoReed", "KoWeave", "KoHung"), MAPS, sun=sun, sky=sky, both=("water", "ground", "_held", "_loose"))
     import bpy
     L = next(o for o in bpy.data.objects if o.type == "LIGHT").data
     L.color, L.energy, L.angle = tint, power, .03
@@ -152,7 +152,7 @@ def blocks(S, R):
 
 def inside(R, want, out, size, spp):
     refs = [(r["key"], r["at"], r["yaw"], 1., R.name) for r in R.refs]
-    S = Inside(skins(), MAPS, ("KoCloth", "KoFibre", "KoReed", "KoWeave"), ambient=R.ambient, tone=R.tone, lit="KoBead", glow=1.6)
+    S = Inside(skins(), MAPS, ("KoCloth", "KoFibre", "KoReed", "KoWeave", "KoHung"), ambient=R.ambient, tone=R.tone, lit="KoBead", glow=1.6)
     S.both |= {"_held", "_loose", "water"}
     S.furnished = True
     for k, v in shaded({r[0] for r in refs}, refs).items():
