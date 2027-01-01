@@ -3,13 +3,13 @@
   "street-the-middle-street.jpg"
  ],
  "renders_sha": [
-  "81eb765240819c0a9602d2ccf232c6164f5ce566ef4d01345837b691d357cc11"
+  "59b1c603cf2423dd12ee1f579e6b63c12e5d048ff5b2b1ec556b41ce5aacd807"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 94,
-   "says": "The garden side lacks the study’s open worked surfaces and clearly separated groups of harvested goods. The display on the coping is largely concealed. The cooking bay and stall are comparably full, with detailed woven edges, carving and weathered masonry. The jars and trailing growth show a little more repetition."
+   "score": 97,
+   "says": "The cooking area, hanging stores, baskets and garden displays fill the street as convincingly as in the study while leaving a path through. Worn reliefs, deep rims and growth in the paving joints hold up close. The jars and produce groups show a little more repetition than the study."
   }
  ],
  "squares": [
@@ -64,16 +64,16 @@
   {
    "render": 1,
    "square": "B3",
-   "shows": "Cloth over a stall beam, pottery and baskets down the lane, a square stone opening, dense raised beds and small goods on the coping.",
-   "wrong": [
-    "The right-hand display is almost buried under the bed foliage. Leaves cross the goods and leave little space to reach them."
-   ],
-   "small": []
+   "shows": "A thick stone rim frames a square opening. Cloths, jars and baskets line the lane under tied awnings. Bunches of produce sit on the garden ledge.",
+   "wrong": [],
+   "small": [
+    "The bunches repeat a very similar upright pose along the ledge."
+   ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Stepped stone bed edges partly visible through dense growth along the water.",
+   "shows": "A trailing vine spills over the low garden wall between worn, stepped stone posts. More stone borders recede toward the water.",
    "wrong": [],
    "small": []
   },
@@ -94,20 +94,18 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "Inset serpent band on stone, narrow paved strip beside an ivy-covered bed and moss at the foot of the stone.",
+   "shows": "A worn wave relief on the masonry beside a narrow paved passage. Moss follows the base and tufts emerge in the joints beside a woven mat and table.",
    "wrong": [],
    "small": [
-    "The moss edging ends in conspicuous rectangular tabs on the paving."
+    "A short rectangular tip of moss sticks out onto the paving at the front corner."
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Rounded stepped coping encloses soil, with trailing foliage over the near side.",
+   "shows": "A knife lies between several groups of cut goods on a table beside the beds. Its braced legs stand on the paving.",
    "wrong": [],
-   "small": [
-    "The trailing leaves run in a dense parallel swathe with little variation in direction."
-   ]
+   "small": []
   }
  ],
  "enough": "One walk along the open row shows the frontages, cooking bay, goods, garden beds, oven and paving at player height. Other street views belong to stair-street."
