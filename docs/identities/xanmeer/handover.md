@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall fourth round, damp joints and stone dust in pit.py and ruins.py. Run records, layout and redraw before blind inspection.
+**In hand** — IdolHall fourth round views passed inspection. Repeat the closeup comparison on the five new views.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
