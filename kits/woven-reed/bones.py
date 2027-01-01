@@ -47,8 +47,8 @@ def rib(m, P, foot, top, bow=.5, r=.15, seed=0, broken=1., n=13):
     for q in (.42, .60, .78):                                # lashed to what stands behind it, wherever there is that much of it
         i = int(q/broken*(n-1)) if q < broken*.95 else 0
         if i:
-            craft.bind(m, L[i], L[i+1]-L[i-1] if i+1 < n else L[i]-L[i-1], R[i]*1.0, 5, P.fibre, .019, sides=10, col=.8)
-    beasts.bone(m, L, R*1.12, P.bone, sides=12, flat=.80, knob=(None, 1.35 if broken == 1 else None), col=tone, seed=seed, up=side)
+            craft.bind(m, L[i], L[i+1]-L[i-1] if i+1 < n else L[i]-L[i-1], R[i]*1.13, 5, P.fibre, .022, sides=12, col=.8)
+    beasts.bone(m, L, R*1.12, P.bone, sides=12, flat=.93, knob=(None, 1.35 if broken == 1 else None), col=tone, seed=seed, up=side)
     return L
 
 

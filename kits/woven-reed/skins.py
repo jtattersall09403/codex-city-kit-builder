@@ -253,7 +253,7 @@ def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=Non
     return sewn(m, P, at, way, q, c, seed, cell, stitch, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
 
 
-def planks(m, S, out, P, seed=0, wide=.27, tone=.078, long=1.6, foot=0., slime=True):
+def planks(m, S, out, P, seed=0, wide=.27, tone=.078, long=1.6, foot=0., slime=True, lift=.022):
     """Strakes along u, each lapping the one below it a finger's breadth, tar in the seams, green where the bilge has stood."""
     st, g = P.wood, np.random.default_rng(seed+21)
     U, a, T, b = _measure(S, .3)
@@ -263,7 +263,7 @@ def planks(m, S, out, P, seed=0, wide=.27, tone=.078, long=1.6, foot=0., slime=T
         t = np.interp(b[-1]*np.array([j, j+.10, j+.90, j+1])/k, b, T)
         row, f, c0 = f"board{int(g.integers(4))}", g.random(), tone*g.uniform(.58, 1.30)
         va, vb = st.v(row, .06), st.v(row, .94)
-        d, hue, green = g.uniform(.0, .022), V(1, *g.uniform(.90, 1.06, 2)), g.uniform(0, 6)
+        d, hue, green = g.uniform(.0, lift), V(1, *g.uniform(.90, 1.06, 2)), g.uniform(0, 6)
         W = np.array([[np.asarray(S(u, q), float)+np.asarray(out(u, q), float)*(h+d) for u in us] for q, h in zip(t, (-.012, .012, .016, -.010))])
         C = np.array([[V(1.18, .84, .58)*hue*c0*e*(1-V(.52, .30, .62)*max(0, math.sin(p[0]*1.3+green)*math.sin(p[0]*3.7+j*2+green)-.15))*(.72+.40*math.sin(p[0]*1.9+j*2.3)**2)*(V(.66, .92, .58) if slime and p[2]-foot < .55+.2*math.sin(p[0]*3) else V(1, 1, 1))*wet(p[2]-foot, p[0], p[1], .7, .5) for p in r] for r, e in zip(W, (.18, 1., 1., .18))])
         UV = np.array([[(f+x/st.metres, v) for x in np.linspace(0, a[-1], n+1)] for v in (va, va+.1*(vb-va), va+.9*(vb-va), vb)])

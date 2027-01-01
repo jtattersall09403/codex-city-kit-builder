@@ -321,7 +321,7 @@ def ledge(P, R, r, z=0., seed=0, gap=None, boards=True):
     for s, c in ((1, .50), (-1, .28)):
         if s > 0 and boards:                                # split planks laid round the water, each worn, wet and lifted a little of its own
             import skins as K
-            K.planks(m, lambda u, t: spin(u*TAU)*(r+.05+(R-.02-r)*t)+Z*(z-.030), lambda u, t: Z, P, seed, .21, .20, 1.15, slime=False)
+            K.planks(m, lambda u, t: spin(u*TAU)*(r+.05+(R-.02-r)*t)+Z*(z-.008), lambda u, t: Z, P, seed, .21, .20, 1.15, slime=False, lift=.006)
             continue
         k = max(1, round((R-r)/F.tall("reed")))
         G = np.array([[spin(a)*(r+(R+.05-r)*j/k)+Z*(z-(0 if s > 0 else .10)) for a in A] for j in range(k+1)])

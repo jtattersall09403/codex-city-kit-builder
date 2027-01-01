@@ -425,7 +425,7 @@ def shell_room():
     dress.DRESS["PearlBand"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.13, 1.44, 5, n=72)
     TH.hang(m, "DressPearlBand", (0, 0, 0), 0.)
     for i, (q, y_, w_, d_) in enumerate(((2.45, .3, 1.2, .8), (1.15, 1.2, 1.0, .7), (3.75, .9, 1.1, .7), (-.35, .2, .9, .7))):
-        W.torn_mat(m, P, W.spin(q)[:2]*(R-.85), q+y_, w_, d_, .014+.002*i, 71+i, (.85, .65, .75, .6)[i])
+        W.torn_mat(m, P, W.spin(q)[:2]*(R-.85), q+y_, w_, d_, .004+.002*i, 71+i, (.85, .65, .75, .6)[i])
     for i, (q, t_, w_, d_) in enumerate(((2.95, .5, 1.1, .7), (.35, 1.9, 1.0, .7))):
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .016, 51+i, (.8, .6)[i])
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
