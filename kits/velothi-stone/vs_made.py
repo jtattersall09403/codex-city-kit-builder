@@ -520,6 +520,14 @@ def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
         m.grid(CLOTH,np.stack([turn,edge[0]]),np.stack([uv[0]+[0,.014],uv[0]]),[.94,.68,.49],True,flip=True)
         for path in (edge[-1],edge[0]):
             tube(m,METAL,path,.012,5,1.31)
+        # Raised scallops above the hem, with doubled whip stitching.
+        for k in (8,10):
+            tube(m,DARK.mat,edge[k]-[0,.007,0],.011,5,.81)
+        for k in range(0,20,2):
+            tube(m,ROPE.mat,[edge[8,k],edge[10,k+1]-[0,.016,0],edge[8,k+2]],.006,4,1.31)
+        for k in (5,10,15):
+            loop=edge[[3,5,7,5,3],[k,k-2,k,k+2,k]]-[0,.009,0]
+            tube(m,METAL,loop,.009,5,1.21)
         for k in (3,10,17):
             p=edge[2,k]
             craft.pin(m,p+[0,.066,0],p-[0,.012,0],.016,BRZ,"plate",heads=(False,True),sides=7)

@@ -14,7 +14,7 @@ def _blade(m, p, uv, colour):
     m.grid(ROPE.mat, p, uv, colour*.72)
 
 
-def _leaf(m, root, turn, length, spread, rng):
+def _leaf(m, root, turn, length, spread, rng, *, wind=False):
     """Broad shoulders fall away from the ridge. A narrow drip tip turns down."""
     out = np.array([np.sin(turn), -np.cos(turn), 0.])
     side = np.array([np.cos(turn), np.sin(turn), 0.])
@@ -22,11 +22,16 @@ def _leaf(m, root, turn, length, spread, rng):
     # Keep the shoulder broad until late in the turn. The two sides curl
     # unequally and the end leans away from the plane of the petiole.
     t = np.array([0., .21, .48, .78, 1.])[:, None]
+    if wind:
+        t = np.linspace(0,1,12)[:,None]
     roll = rng.uniform(-.54,.54)
     rise = rng.uniform(.17,.76)
     rib = root+length*(out*(t-.38*t*t)+up*(rise*t-.81*t*t)+side*roll*.42*t*t)
     normal = unit(up*(1-.76*t)+out*(1.62*t-rise))
     width = length*spread*np.array([0., .78, 1., rng.uniform(.42,.85), 0.])[:, None]
+    if wind:
+        width = length*spread*np.sin(t*np.pi)**.78*(1+.12*np.sin(turn+18*t))
+        rib += side*.042*t*np.sin(9*t+turn)
     edge = rib-width*normal*(.21+.25*t)
     cross = width*(side+normal*(roll+.39*t))
     p = np.stack([edge-cross, rib, edge+cross], axis=1)
@@ -35,6 +40,8 @@ def _leaf(m, root, turn, length, spread, rng):
     uv = np.stack([u+width*.32, u, u+width*.32], axis=1)
     uv = np.concatenate([uv, v+width[:,None]*np.array([[-.035],[0.],[.035]])], axis=2)
     tone = np.array([.31, .87, 1., .91, .54])[:, None, None]*rng.uniform(.78,1.15)
+    if wind:
+        tone = np.interp(t[:,0],[0,.21,.48,.78,1.],tone.ravel())[:,None,None]
     tint = rng.uniform(.72,1.18)
     colour = tone*np.array([[.29*tint,.69,.21], [.68*tint,1.17,.45], [.34*tint,.85,.31]])
     _blade(m, p, uv, colour)
@@ -64,7 +71,7 @@ def _runner(m, root, dx, reach, drop, rng):
         m.poly(ROPE.mat,leaf[::-1],uv[::-1],c*.74)
 
 
-def fringe(w=2., drop=2., seed=0):
+def fringe(w=2., drop=2., seed=0, *, wind=False):
     """Seat at y=0, z=0, centred on x. Leaves spill towards -y, moss hangs to -drop."""
     if w <= 0 or drop <= 0:
         raise ValueError("A fringe needs a positive width and drop")
@@ -92,6 +99,18 @@ def fringe(w=2., drop=2., seed=0):
         uv = np.stack(np.broadcast_arrays(u[:,None],v[None,:]),axis=2)
         shade = rng.uniform(.65,1.)*np.array([.37,.66,.96,.78])[:,None,None]
         colour = shade*np.array([[.55,1.,.23],[.79,.94,.25]])
+        if wind:
+            # Air coming round the corner lifts single locks out of the
+            # mass. Curl the tip and turn it away from the wet wall.
+            at = np.linspace(0,3,13)
+            def follow(a):
+                return np.stack([np.interp(at,np.arange(4),v) for v in a.reshape(4,-1).T],1).reshape(13,*a.shape[1:])
+            p, uv, colour = map(follow,(p,uv,colour))
+            q = at[:,None]/3
+            phase = i*3.81+seed
+            p[:,:,0] += q*(.116*np.cos(phase)+.074*np.sin(q*11+phase))
+            p[:,:,1] -= q*(.08+.075*np.sin(q*9+phase))
+            p[:,:,2] += .065*q*np.sin(q*5+phase+np.array([0,1.4]))
         _blade(m, p, uv, colour)
     # A long trailing strand near the wettest part of each joint. Keep
     # small stone brackets light enough to repeat on a whole wall.
@@ -104,7 +123,7 @@ def fringe(w=2., drop=2., seed=0):
         a = (i+rng.uniform(.08,.92))/count-.5
         root = np.array([w*a,.041*scale,rng.uniform(-.049,.034)*scale])
         turn = rng.uniform(-1.22,1.22)
-        _leaf(m,root,turn,scale*rng.uniform(.19,.55),rng.uniform(.15,.34),rng)
+        _leaf(m,root,turn,scale*rng.uniform(.19,.55),rng.uniform(.15,.34),rng,wind=wind)
     return m
 
 

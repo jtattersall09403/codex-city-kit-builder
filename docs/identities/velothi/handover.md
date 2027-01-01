@@ -1,12 +1,12 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 14:15 UTC
+## Current sitting, 01 January 2027 at 14:49 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1045 files of the earlier 69056f9d snapshot at export 942185da. Main is merged through d9612358. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1045 files of the earlier bcb58789 snapshot at export 53906504. Main is merged through d9612358. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
-| high-doors | 95 | 95.25 | 12 | equal | Passed the study comparison. |
+| high-doors | 95 | 96.33 | 12 | equal | Passed the study comparison. |
 | HighHome | 97 | 96.90 | 10 | equal | Passed the study comparison. |
 | HarnessHall | 96 | 95.67 | 12 | equal | Passed the study comparison. |
 | sea-tombs | 95 | 96.82 | 11 | equal | Passed the study comparison. |
@@ -39,7 +39,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 ### Blind inspection findings by space
 
-AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0, FirstTomb 18, Founders 11, HarnessHall 0, HighHome 0, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 8 (new pictures), netch-farm 33, sea-tombs 17, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
+AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0, FirstTomb 18, Founders 11, HarnessHall 0, HighHome 0, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 0, netch-farm 33, sea-tombs 17, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
 
 ### Continue here
 
@@ -125,13 +125,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 14:15 UTC
+## Checkpoint on 01 January 2027 at 14:49 UTC
 
-High Doors. Recut the tower collision at both D jambs and shortened the landing heel and adjacent tower claw to leave a clear way. These changes also clear the sea entrance. The three reported high islands in Harness Hall are the actual suspended passenger hollows, not floors. Recorded only these in layout.json. Tucked the seat ends and brackets inside the shells, closed the hide roll ends against the spiral and adjusted the tears in the pennons. The owned chairs have high backs between local y -0.312 and -0.204 and face the table at their placed angles, so kept their poses. Moved the packers' camera into the aisle after finding the lens in a shell. Repeated both readings with all five images when a single replacement cleared its siblings. High Home passed at 97 whole and 96.9 detail, Harness Hall 96 and 95.7. High Doors outside is open. Its doorway and torn silk views show triangular tears, the saddle needs layered tooling and the wheel banks need variation. A separate trial of tighter weft, raised stitching and enlarged clods still falls short on cloth, mud and hanging growth. It is not the source or verdict in this checkpoint.
+High Doors passed. Shorter weft courses and a mirrored woven field keep the pattern legible down the three torn tails. Wound stitching around the hide, overlaid the skirt with bronze and flattened the broken clods after the first raised ridges read as pointed stones. Curled the locks beside the rain outlets independently. Guarded the last cloth course against a negative square root and checked all three pennon sizes with floating point exceptions on. The first passing street cost 404,140 triangles in the busiest view. Reduced the number of bends only in filaments shorter than 11 cm. This removed 13,980 triangles from the exterior without changing its silhouette. Rechecked the full set. All eight exterior views reach 95 and the second reader gave 95 whole and 96.3 mean detail. With High Home, Harness Hall and both Silk Courts spaces, five spaces now pass both readings. Next is Sea Tombs.
 
-17 of 17 last study readings reached 95 on both measures. All 126 tests passed. The point walks returned zero faults with the nonfinite subtraction warning in walked.py. The new player layout check reports 10 findings. The latest blind inspections cover 17 of 17 spaces. 30 of 33 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
+17 of 17 last study readings reached 95 on both measures. All 129 tests passed. The point walks returned zero faults with the nonfinite subtraction warning in walked.py. The new player layout check reports 10 findings. The latest blind inspections cover 17 of 17 spaces. 33 of 33 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
 
-There are 870 models, 137 far models and 38 textures. The heaviest block contains 400,960 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,960 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 870 models, 136 far models and 38 textures. The heaviest block contains 400,991 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,991 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

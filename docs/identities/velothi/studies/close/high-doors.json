@@ -2,28 +2,28 @@
  "leave": "Five identical tombs fanning out would lose the two rows and the captain's house.",
  "study_sha": "f6672d18f6115021ecf24ccaf49af4d1153570b08700f9ff7931b0baaa9e455d",
  "renders": [
-  "yard140high-doors-1.jpg",
-  "yard140high-doors-2.jpg",
-  "yard140high-doors-3.jpg",
-  "yard140high-doors-4.jpg",
-  "yard140high-doors-5.jpg",
-  "yard140high-doors-6.jpg",
-  "yard140high-doors-7.jpg",
-  "yard140high-doors-8.jpg"
+  "yard232high-doors-1.jpg",
+  "yard232high-doors-2.jpg",
+  "yard232high-doors-3.jpg",
+  "yard232high-doors-4.jpg",
+  "yard232high-doors-5.jpg",
+  "yard232high-doors-6.jpg",
+  "yard232high-doors-7.jpg",
+  "yard232high-doors-8.jpg"
  ],
  "renders_sha": [
-  "b2a3c88517404f356228344db929d4e33ded9fddd7ebcd586782a903150a52f5",
-  "04f0609d21fbd1b8bddfdd9b5c478aaa405d76fb76517bd3b9d7de67bed7414b",
-  "75b21df19a2fd0fd47505cb86a2e820b7fe9d884217b917cef800b8fad3ba7a8",
-  "a38ddbef51407f29eda601d5dd502f3fe535ae2a584d6806f452d1c2ecb8d091",
-  "329a7583cfef81b58922f63aabb1c6960a0d89b625fbbac9c51fd3bbba331db4",
-  "b38fe9b383aefe9e58610ed4bfc4cc885fb05e625c5aa4c99cc166808a2e39e0",
-  "93cad58973cfed7217f1c87cd7fb4ff409b778a2349933d86486f700878c9263",
-  "39172c5048b21556d8bf9d06073fa036f76274eada09561ab3fecfbb8b52f7b1"
+  "81e0b6e49b4818eb1a8b6e16b41e886179e7b03b46a5b7b88bbc9cf355fbec2b",
+  "8d893b8d733c79f675e8b10a1c6f60a156ca1fd9115c8151fd08cf383743f31d",
+  "83d9b6453214de7880fcd28f0e7591a9b87ad3a8cdc099f5a003e1e1df616aa6",
+  "75de38d37b73048623a4a8d588653bd9c5eee0061aedc2bf75454c3b1d462c5c",
+  "207c4e95b6bf9c184ef2b19666aa2ecc34f672abf7233ceff3ca1e16ddb8e912",
+  "a371c38777b16987b009e9dbcba0b0a641f800cfbdc47c37919b19b4cdb785aa",
+  "462f48c9633bd5e66519268244181feb155bdcbcd6c1c70b94d8e17564571a69",
+  "8cae45a24d35f77039a330c17a30de6ab972da7ee55ec5f3da7a9ce86370aade"
  ],
  "whole": {
   "score": 95,
-  "says": "The broken crown, deep lantern eye, stepped stair, suspended walks and loaded saddle stand carry similar detail overall. Repeated blind openings, clean stretches of wall and stiff silk leave less variation in age and wear than the study."
+  "says": "The two rows frame a complete climb from the laden camp through the terraces to suspended walks. Deep window surrounds, fluted ribs and individual crowns carry comparable detail. Weathering is less continuous across the walls and the patterned tails repeat their folds."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Chipped crest with leaves above a moulded lamp eye and hooked ribs",
-   "says": "Broken courses and nested rims give comparable relief. Less streaking below the plants.",
-   "score": 97
+   "there": "Broken parapet with trailing growth, layered round opening, red glass behind a chained lantern.",
+   "says": "The projecting rings and second opening give the recess extra depth. The study has more streaking on the stone.",
+   "score": 98
   },
   {
    "square": "A2",
@@ -50,13 +50,13 @@
     3
    ],
    "render": 5,
-   "there": "Fluted hooks, broken stair profile and scalloped parapet",
-   "says": "The study has more layered depth and weathering where the hooks join the roof.",
-   "score": 94
+   "there": "Stepped broken courses beside carved discs and ribbed hooked buttresses.",
+   "says": "Finely worked discs and cutbacks on the horns match the crown detail. The break has cleaner edges than the study.",
+   "score": 95
   },
   {
    "square": "A3",
-   "shows": "Forest canopy against sun and mist above a distant horned roof",
+   "shows": "Distant domed roof with a pointed finial, concentric courses and paired horns",
    "ours": [
     5.9,
     0.6,
@@ -64,9 +64,9 @@
     2.3
    ],
    "render": 1,
-   "there": "Horned roof with a pointed dome behind shell carvings",
-   "says": "The carved parapet and dome have equally distinct layers at distance. Only the built roof counts.",
-   "score": 99
+   "there": "Band-built dome, spire and two toothed curves above a frieze of discs.",
+   "says": "Equally articulated profile with additional carving along the eaves.",
+   "score": 100
   },
   {
    "square": "A4",
@@ -78,9 +78,9 @@
     2.9
    ],
    "render": 1,
-   "there": "Chain lamp in a deep circular reveal beside gathered streamers",
-   "says": "The projecting frame and recess match the depth of the study. The cloth has sharper folds.",
-   "score": 96
+   "there": "Pendant on a chain inside a moulded round recess beside gathered patterned tails.",
+   "says": "The recessed glass and chain are especially distinct. The study has a softer transition into the cloth folds.",
+   "score": 97
   },
   {
    "square": "B1",
@@ -92,23 +92,23 @@
     10
    ],
    "render": 8,
-   "there": "Two split streamers beside a fluted corner",
-   "says": "The study has ragged holes, frayed hems and soft creases. Ours have smooth shiny planes, angular tears and straight cut edges.",
-   "score": 83
+   "there": "Several split strips with stepped woven motifs and jagged gaps against a fluted corner.",
+   "says": "The study has finer tapering threads and more varied tension. Ours repeats tight transverse folds and the pattern stays equally crisp up to torn edges.",
+   "score": 91
   },
   {
    "square": "B2",
    "shows": "Sagging bridge with lashings, projecting crosspieces and loose ropes under high doors",
    "ours": [
-    5.9,
-    2.3,
+    6,
+    2,
     8.3,
-    4.2
+    4.1
    ],
    "render": 3,
-   "there": "Bowed rope rails, wrapped posts and hanging ends below crossbeams",
-   "says": "Comparable joint detail and depth, with slightly less variation in the hanging ends.",
-   "score": 98
+   "there": "Sagging rails, loops around posts, ties hanging from projecting cross beams and a thick plank deck.",
+   "says": "Comparable construction depth and grain. The study varies the lean and spacing of its posts more.",
+   "score": 97
   },
   {
    "square": "B3",
@@ -120,9 +120,9 @@
     4.3
    ],
    "render": 3,
-   "there": "Worn stairs and carved posts joining a rope walk to a lamped arch",
-   "says": "The stair relief and the elaborate doorway equal the study. The landing posts are cleaner.",
-   "score": 98
+   "there": "Mossed stone stairhead, fan reliefs, rope rails and a bracketed landing leading to a lamped arch.",
+   "says": "The worn treads, carved posts and layered landing give the junction at least as much detail.",
+   "score": 99
   },
   {
    "square": "B4",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 4,
-   "there": "Metal web over green door, ring, engraved surround and bracketed lamps",
-   "says": "The patterned arch and built-up hardware rival the raised fans. Slightly less patina.",
-   "score": 99
+   "there": "Recessed green door with riveted web straps, ring pull, engraved arch, paired lanterns and banner.",
+   "says": "The web motif in relief and engraving and the jointed metal ribs match the worked metal and surround in the study.",
+   "score": 100
   },
   {
    "square": "C1",
@@ -148,9 +148,9 @@
     9
    ],
    "render": 6,
-   "there": "Leaves and root strands trail from a moulding over worn masonry",
-   "says": "Similar growth depth along the built edge, with fewer small shoots down the joints.",
-   "score": 96
+   "there": "Trailing roots and fine strands spilling from a moulding around a deep blind arch.",
+   "says": "The study has a more gradual spread of stains and growth along the joints. Here dense tufts stop at clean masonry.",
+   "score": 94
   },
   {
    "square": "C2",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 7,
-   "there": "Raised banks of churned earth and stones crossing paving",
-   "says": "The study has sharper grooves and more irregular crumbling lips. Our banks blend into the wheel paths.",
-   "score": 90
+   "there": "Paired wheel tracks with raised clods and exposed paving in the grooves.",
+   "says": "The ridges have depth but individual clods repeat angular facets. The study has finer crumbling edges and a clearer compressed wheel path.",
+   "score": 92
   },
   {
    "square": "C3",
@@ -172,13 +172,13 @@
    "ours": [
     1,
     3,
-    7.5,
+    8.25,
     10
    ],
    "render": 3,
-   "there": "Broken treads, layered side blocks with bronze bosses and ledge growth",
-   "says": "The cut stone and projecting mounts give comparable relief and wear.",
-   "score": 99
+   "there": "Worn block treads with raised curbs, mossy terraces, fan bosses and a lantern post.",
+   "says": "Rounded tread edges and layered terrace detail match the study. Some moss patches are more regular.",
+   "score": 98
   },
   {
    "square": "C4",
@@ -190,10 +190,10 @@
     9.7
    ],
    "render": 2,
-   "there": "Slung leather seat with stirrups, rivets and strapped roll on a wooden stand",
-   "says": "The study has more worn creases at the straps and rolled edges, with more layered loose fabric around the tack.",
-   "score": 94
+   "there": "Cupped hide in a timber frame with patinated bands, rivets, buckle straps, stirrups and a stitched roll.",
+   "says": "The fittings and stitches carry comparable detail. The roll has less surface wear than the study. Plain crate stand-ins are excluded.",
+   "score": 95
   }
  ],
- "whole_sha": "199ddf67c57bd43d90a66feb162397d1ed37c3d1d9b672b157ed41671738ab0d"
+ "whole_sha": "388c255bcc1bfbea21947d8e0d74876bbb2d3ab85d9efe75a77a33e21c9b74d7"
 }

@@ -262,7 +262,7 @@ def cradle():
         m.solid((x,0,.4),(.16,1.06,.8))
     # Lash a roll of hide to the transverse foot rail. Two straps go
     # all the way round it and back through the rail. The seam is uppermost.
-    from vs_stock import CLOTH, DYES, tube
+    from vs_stock import CLOTH, DYES, tube, noise2
     a,t = np.meshgrid(np.linspace(0,math.tau,49),np.linspace(-.54,.54,37))
     b = np.exp(-((abs(t)-.30)/.049)**2)
     radius = .202-.032*b+.003*np.cos(17*a+26*t)+.007*np.sin(5*a+13*t)+.009*np.sin(27*t)
@@ -271,7 +271,18 @@ def cradle():
     x,z = 1.36,.78
     p = np.stack((x+radius*np.cos(a),t,z+radius*np.sin(a)),2)
     uv = np.stack((.125+.084*t,DYES.v("hide",.28+.064*a)),2)
-    m.grid(CLOTH,p,uv,[1.15,.79,.63],True,flip=True)
+    # Interrupted tooling under the buckle and salt-darkened belt marks.
+    tooling = np.exp(-((abs(t)-.415-.024*np.sin(14*a))/.013)**2)
+    tone = .91+.28*noise2(np.cos(a)*8+17*t,8*np.sin(a),41)-.26*b
+    tone += .09*np.sin(18*a+21*t)-.37*tooling
+    m.grid(CLOTH,p,uv,tone[...,None]*[1.15,.79,.63],True,flip=True)
+    for side in (1,-1):
+        for i in (4,6):
+            line = p[i if side==1 else -1-i]
+            tube(m,ROPE.mat,line,.005,4,(1.51,1.08,.63))
+        for k in range(0,48,3):
+            line = [p[j if side==1 else -1-j,l] for j,l in ((4,k),(6,k+1),(4,k+3))]
+            tube(m,DARK.mat,line,.006,4,1.07)
     for s in (-1,1):
         end = np.array([x,.54*s,z])
         edge = p[-1 if s>0 else 0,:-1]
@@ -356,10 +367,10 @@ def ruts():
     # the raised rims independently of the two packed wheel beds.
     tread = np.cos(y*23.+d*7.+fine*1.8)
     h += .014*tread*wheel+.038*ridge*rng.uniform(-1.,1.,wheel.shape)
-    h += (.066+.075*fine)*ridge-.056*slip-(.078+.022*np.cos(1.2*y))*wheel
+    h += (.066+.121*fine+.037*np.cos(y*11+5*wash))*ridge-.056*slip-(.078+.022*np.cos(1.2*y))*wheel
     rim = np.minimum.reduce([x+.7,4.3-x,y+20.,-6.-y])
     edge = .19*rim-.125+.12*wash+.082*fine
-    z = np.clip(np.minimum.reduce([h,edge,.35*rim-.05]),-.095,.114)
+    z = np.clip(np.minimum.reduce([h,edge,.35*rim-.05]),-.095,.142)
     p = np.stack([x,y,z],2)
     dry = np.clip(.51+.65*broad+.41*fine+.42*ridge-.85*wheel-.36*slip,0,1)
     colour = [.39,.33,.26]+dry[...,None]*[.75,.74,.71]
@@ -378,21 +389,22 @@ def ruts():
     wet = np.abs(dist)
     weight = (.15+np.exp(-((wet-.19)/.125)**2))*(mid[:,2]>.008)*(wet>.072)
     weight *= .05+np.clip(noise2(6*mid[:,0],3*mid[:,1],21)+.14,0,1)
-    n = 778
+    n = 909
     chosen = rng.choice(len(q),n,replace=False,p=weight/weight.sum())
     c = mid[chosen,None,:]
     a = rng.uniform(0.,math.tau,(n,1))+np.arange(5)*math.tau/5
-    r = rng.uniform(.011,.066,(n,1))*rng.uniform(.68,1.24,(n,5))
+    scale = 1.+.91*rng.random((n,1))**3
+    r = scale*rng.uniform(.018,.078,(n,1))*rng.uniform(.58,1.32,(n,5))
     xy = c[:,:,:2]+np.stack([r*np.cos(a),r*np.sin(a)*.8],2)
-    base = np.dstack([xy,np.broadcast_to(c[:,:,2]-.048,r.shape)])
-    top = np.dstack([xy,.013+c[:,:,2]+rng.uniform(-.009,.011,r.shape)])
-    top = .61*top+.39*c
-    peak = np.broadcast_to(c+rng.uniform([-.006,-.006,.014],[.006,.006,.036],c.shape),top.shape)
+    base = np.dstack([xy,np.broadcast_to(c[:,:,2]-.073,r.shape)])
+    top = np.dstack([xy,c[:,:,2]+scale*rng.uniform(.003,.02,r.shape)])
+    top = .78*top+.22*c
+    peak = np.broadcast_to(c+scale[:,:,None]*rng.uniform([-.012,-.012,.011],[.012,.012,.022],c.shape),top.shape)
     right = np.roll(top,-1,1)
     faces = np.stack([np.stack([base,np.roll(base,-1,1),right],2),
                       np.stack([base,right,top],2),np.stack([top,right,peak],2)],2)
     tint = rng.uniform(.49,1.03,(n,1,1,1,1))*[1.12,.94,.86]
-    tint = tint*np.array([.58,.79,1.14])[None,None,:,None,None]
+    tint = tint*np.array([.76,.88,1.04])[None,None,:,None,None]
     tri = faces.reshape(-1,3,3)
     # Project on the flake itself so a steep broken side retains its grain.
     u = unit(tri[:,1]-tri[:,0])
@@ -404,7 +416,7 @@ def ruts():
 
 def pennon(w=.76,h=6.8,seed=1):
     """Gathered warp at the rod. One heavy tongue and two lighter, tattered streamers."""
-    from vs_stock import CLOTH, DYES
+    from vs_stock import CLOTH, DYES, noise2
     from vs_made import banner
     m = banner(w,h,torn=True)
     del m.parts[CLOTH]
@@ -420,8 +432,12 @@ def pennon(w=.76,h=6.8,seed=1):
     # either side of a split until it reaches the wind.
     for j,(lo,hi) in enumerate([(0,13),(13,30),(30,44)]):
         u = warp[None,lo:hi+1]
-        t = np.linspace(0,1,56)[:,None]**1.23
-        v = t+np.clip((t-.21)/.79,0,1)*(ends[None,lo:hi+1]-1)
+        # Keep weft courses almost level. Let a frayed edge interrupt them
+        # instead of stretching a whole course to the tip of a rent.
+        t = np.linspace(0,1,145)[:,None]
+        v = t+0*u
+        ripple = noise2(21*u,49*v,seed+3)
+        v += .0017*ripple*np.minimum(t*30,1)
         fold = np.sin(32*u+2.7*v+phase)+.42*np.cos(53*u-6*v)
         billow = np.sin(v*7.1+phase)
         # The warp fans out from three ties. Small creases travel
@@ -431,31 +447,43 @@ def pennon(w=.76,h=6.8,seed=1):
         pull = np.maximum(0,v-.43)
         twist = pull*(j-1)
         x = w*(u-.5)*spread+wind*(.29*billow*v+.51*v*v)
-        x += twist*(.76+.32*np.cos(v*9+j))+.053*fold*np.sin(v*14)*spread
-        out = .18+.085*fold*(1-np.exp(-42*v))+.49*v+.24*v*np.sin(v*11+phase+4*u)
-        out += .039*pleat*np.sin(np.pi*v)**.5+.12*np.sin(16*v+phase)*v
+        x += twist*(.76+.32*np.cos(v*9+j))+.006*fold*np.sin(v*14)*spread
+        out = .18+.065*fold*(1-np.exp(-42*v))+.49*v+.24*v*np.sin(v*11+phase+4*u)
+        out += .022*pleat*np.sqrt(np.maximum(0.,np.sin(np.pi*v)))+.12*np.sin(16*v+phase)*v
         out += pull*(.59+j*.37)+.19*twist*np.sin(v*17)
-        z = -v*h+.19*v*np.sin(9*u+7*v)+.36*twist*np.sin(11*v)
+        out += (.024*ripple+.018*np.sin(178*v+17*u+fold*1.9))*np.minimum(v*13,1)
+        x += .004*ripple
+        z = -v*h+.089*v*np.sin(9*u+7*v)+.36*twist*np.sin(11*v)
         p = np.stack([x,-out,z],2)
         # A narrow woven border survives only at the head of the dye.
-        dye = .043+.14*(1-np.exp(-27*v))+.32*v
-        uv = np.stack(np.broadcast_arrays(u*.239+.005,DYES.v("red",dye)),-1)
+        # Mirror the woven field at whole courses, preserving the narrow
+        # border only at the rod. Long tails need several cloth widths.
+        dye = .21+.48*(1-abs((t*12)%2-1))+.014*ripple
+        dye = np.where(t<1/12,.042+7.776*t,dye)
+        uv = np.stack(np.broadcast_arrays(u*.78+.005,DYES.v("red",dye)),-1)
         col = (.88+.18*fold+.14*pleat+.12*np.cos(v*33+4*u))[...,None]*[1.39,.42,.38]
+        faded = noise2(u*15,v*23,seed+7)
+        col *= (.92+.32*faded+.27*ripple)[...,None]*[.91,.91,1.19]
+        col += np.clip(faded-.13,0,1)[...,None]*[.18,.21,.15]
         q = Mesh()
         q.grid(CLOTH,p,uv,col,flip=True)
         # Ragged voids grow along runs in the weave. Keep one unbroken
         # length of cord in each tail, with yarn hanging from the splits.
         xyz,st,c,n = q.parts[CLOTH][0]
+        # Discard courses crossing the bolt end before sampling the rents.
+        inside = ~np.isin(xyz[:,:,2],p[:,:,2][v>1]).any(axis=1)
+        xyz,st,c,n = (a[inside] for a in (xyz,st,c,n))
         keep = np.ones(len(xyz),bool)
         d = -xyz[:,:,2].mean(1)/h
-        s = (st[:,:,0].mean(1)-.005)/.239
+        s = (st[:,:,0].mean(1)-.005)/.78
         mid = (lo+hi)/88
-        for i in range(6):
+        keep &= d < np.interp(s,warp,ends)
+        for i in range(9):
             side = (-1)**i
-            cx = mid+side*rng.uniform(.087,.163)
+            cx = mid+side*rng.uniform(.052,.157)
             cy = rng.uniform(.10,.67)
             notch = s-cx+.027*np.sin(43*d+phase+i)
-            cut = (notch/rng.uniform(.024,.054))**2+((d-cy)/rng.uniform(.056,.128))**2
+            cut = (notch/rng.uniform(.019,.048))**2+((d-cy)/rng.uniform(.056,.128))**2
             keep &= (cut>rng.uniform(.69,1.33,len(d)))|(abs(s-mid)<.029)
         # Discard any isolated scrap cut free between two holes. Adjacent
         # triangles must share an edge, not just a corner, to carry tension.
@@ -480,7 +508,7 @@ def pennon(w=.76,h=6.8,seed=1):
         # The exposed warp along a rent bleaches before the sound dye.
         edge_ids=np.unique([x for e in edges for x in e])
         wear=np.isin(ids,edge_ids)
-        c[faces]*=np.where(wear[...,None],np.array([.79,1.36,1.53]),1.)
+        c[faces]*=np.where(wear[...,None],np.array([.73,1.57,1.62]),1.)
         m.parts.setdefault(CLOTH,[]).append((xyz[keep],st[keep],c[keep],n[keep]))
         # Fibres can only start on surviving triangles. Each attached
         # filament turns with the wind and tapers into a single thread.
@@ -488,24 +516,16 @@ def pennon(w=.76,h=6.8,seed=1):
         rng_edge = np.random.default_rng(seed*31+j)
         kept = set(np.flatnonzero(keep[faces]))
         for (a,b),index in edges.items():
-            if index not in kept or rng_edge.random()>.52:
+            if index not in kept or rng_edge.random()>.34:
                 continue
             root = xyz[faces[index],np.flatnonzero(ids[index]==a)[0]]
             if root[2]>-.14*h:
                 continue
             fall = rng_edge.uniform(.028,.196)
-            t = np.linspace(0.,1.,6)
+            t = np.linspace(0.,1.,4 if fall < .11 else 6)
             curl = rng_edge.uniform(-.18,.18)*np.sin(5*t)
             curve = root+fall*np.stack([wind*(.25*t*t+curl),-.22*t+curl*.64,-t],1)
             tube(m,ROPE.mat,curve,.0047-.0038*t,3,(1.19,.43,.34))
-        for i in range(1,hi-lo,2):
-            a = p[-1,i]
-            if not np.any(np.all(xyz[keep]==a,axis=2)):
-                continue
-            path = np.array([a,a+[.041,-.083,-.15],a+[.088,-.098,-rng.uniform(.24,.45)]])
-            b = path+np.array([[.024,0,0],[.013,0,0],[.003,0,0]])
-            tex = np.stack(np.broadcast_arrays(np.array([.01,.016]),DYES.v("red",np.array([.25,.27,.29])[:,None])),-1)
-            m.grid(CLOTH,np.stack([path,b],1),tex,[1.23,.37,.26],flip=True)
     for x in (-.135*w,0,.135*w):
         craft.turns(m,(x,-.18,.02),(1,0,0),.063,.063,3,.011,ROPE)
     return m
@@ -551,11 +571,11 @@ def rain_joint(seed,drop):
     for j in range(3):
         at = np.array([-.51+.5*j,.018,.009])
         _tangle(m,rng,at,front,drop*rng.uniform(.53,1.25),rng.uniform(.68,1.26))
-        m.add(green.fringe(.69,drop*rng.uniform(.29,.81),seed+j*71),at)
+        m.add(green.fringe(.69,drop*rng.uniform(.29,.81),seed+j*71,wind=True),at)
     # Glossy new shoots emerge just above the wet line.
     for j in range(16):
         root = np.array([rng.uniform(-.79,.79),.047,-.042])
-        green._leaf(m,root,rng.uniform(-1.29,1.29),rng.uniform(.31,.91),.23,rng)
+        green._leaf(m,root,rng.uniform(-1.29,1.29),rng.uniform(.31,.79),.21,rng,wind=True)
     return m
 
 

@@ -661,3 +661,15 @@ def test_loft_rope_at_both_ends_of_each_brace():
             for fraction in (.235, .754):
                 distances = np.linalg.norm(xyz-foot-fraction*axis, axis=1)
                 assert np.count_nonzero(distances < .15) > 1500
+
+
+@pytest.mark.parametrize("span,height,seed", [(.76,6.8,6),(.86,9.4,3),(.83,4.7,5)])
+def test_torn_pennon_stays_finite_through_last_course(span, height, seed):
+    import vs_rider
+
+    with np.errstate(invalid="raise", divide="raise"):
+        m = vs_rider.pennon(span, height, seed)
+    p, uv, col, normals = m.merged()[stock.CLOTH]
+    assert all(np.isfinite(a).all() for a in (p, uv, col, normals))
+    assert p[..., 2].min() < -.65*height
+    assert not m.hulls and not m.boxes

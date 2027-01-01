@@ -1,85 +1,85 @@
 {
  "renders": [
-  "yard226high-doors-1.jpg",
-  "yard226high-doors-2.jpg",
-  "yard226high-doors-3.jpg",
-  "yard226high-doors-4.jpg",
-  "yard226high-doors-5.jpg",
-  "yard226high-doors-6.jpg",
-  "yard226high-doors-7.jpg",
-  "yard226high-doors-8.jpg"
+  "yard232high-doors-1.jpg",
+  "yard232high-doors-2.jpg",
+  "yard232high-doors-3.jpg",
+  "yard232high-doors-4.jpg",
+  "yard232high-doors-5.jpg",
+  "yard232high-doors-6.jpg",
+  "yard232high-doors-7.jpg",
+  "yard232high-doors-8.jpg"
  ],
  "renders_sha": [
-  "84dcf289ac6f6c7be4ae808c75f778e818f2d0bfd9bb5292a298f33404fab124",
-  "b5df5889345b3382545f3b56d3cad9d1aa418851dfcad7ae5dee07937c0a8805",
-  "e6bdc69b3005be19b8397ca680b071187acef3e167565a859ee9aa055a210a2d",
-  "53559f56b4401fb956defa19fe1f25e63fbc102ea488c094fe0781f1e2a2b5c2",
-  "ee1d00c4f5fec230e19de3a5fbb3143a8df0ea704a647f08bb2fa2eee8186bc1",
-  "88ab117a70bb47f13835f4c2733a0dd2629b06a7ab198bdbfdab2b22ef48d479",
-  "a1cf20cd7bd1a412f54a069b98380c59250592314c6acabb0cb375e4314ffc1d",
-  "ba4766d937e6e139705bd1a9d0c707811868d3aaeadec742651fff2fbb4bdeba"
+  "81e0b6e49b4818eb1a8b6e16b41e886179e7b03b46a5b7b88bbc9cf355fbec2b",
+  "8d893b8d733c79f675e8b10a1c6f60a156ca1fd9115c8151fd08cf383743f31d",
+  "83d9b6453214de7880fcd28f0e7591a9b87ad3a8cdc099f5a003e1e1df616aa6",
+  "75de38d37b73048623a4a8d588653bd9c5eee0061aedc2bf75454c3b1d462c5c",
+  "207c4e95b6bf9c184ef2b19666aa2ecc34f672abf7233ceff3ca1e16ddb8e912",
+  "a371c38777b16987b009e9dbcba0b0a641f800cfbdc47c37919b19b4cdb785aa",
+  "462f48c9633bd5e66519268244181feb155bdcbcd6c1c70b94d8e17564571a69",
+  "8cae45a24d35f77039a330c17a30de6ab972da7ee55ec5f3da7a9ce86370aade"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 95,
-   "says": "Pierced crown, recessed windows, broken wall, hanging growth and furnished court carry similar depth and fullness."
+   "score": 96,
+   "says": "The varied stone crowns, recessed lamps, camp equipment and churned paving hold up across the approach. Ledges show less erosion and moss."
   },
   {
    "render": 2,
-   "score": 91,
-   "says": "Buckles, seaming and stirrups read well. The saddle lacks the raised patterned leather layers and worn edges of the study, and the roll is unusually smooth."
+   "score": 95,
+   "says": "Buckled leather, suspended stirrups, rolled bedding and worn paving give comparable depth. Straps hang straighter than in the study."
   },
   {
    "render": 3,
-   "score": 96,
-   "says": "Split treads, rosettes, trailing roots, lamps and lashings carry detail through the full height."
+   "score": 97,
+   "says": "Rough individual treads, rosettes among moss and loose lashings beneath the crossings sustain detail at stair height."
   },
   {
    "render": 4,
-   "score": 95,
-   "says": "The etched arch, studded grille, ring, timber grain and bindings sustain close inspection despite the smooth pennon."
+   "score": 98,
+   "says": "Engraving, studded door tracery, banded arch, rope wraps and caged lamps carry fine detail through the landing."
   },
   {
    "render": 5,
    "score": 95,
-   "says": "Stepped roof silhouettes, deep reveals, carved courses and the braced landing give comparable relief."
+   "says": "Roof reliefs, projecting ribs, recessed glass and lit landings give depth comparable to the towers. The stepped break is cleaner."
   },
   {
    "render": 6,
    "score": 95,
-   "says": "Layered stone returns, worn joints, inset relief and stems of several sizes give the wall depth."
+   "says": "Trailing roots, strands of moss and engraved panels break up weathered courses. Plinth edges have less wear."
   },
   {
    "render": 7,
-   "score": 92,
-   "says": "Raised tracks and loose grit are clear, but the banks have a much more even profile and less churned clods and crumbling edges than the study."
+   "score": 95,
+   "says": "The ruts have built-up ridges with distinct clods, stone fragments and irregular exposed paving. The dirt is more uniform in colour."
   },
   {
    "render": 8,
-   "score": 84,
-   "says": "Close cloth dominates here. Its slick unbroken color and sharp planar tears lack the mottling, puckering and irregular worn holes visible in the study."
+   "score": 95,
+   "says": "Broken threads, patterned folds, cracked trim and recesses give comparable depth, though the cloth tears are more angular."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Palm and pierced gable with red lamp",
+   "shows": "Oculus with chained lamp above palms",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Horned parapets and pennons",
+   "shows": "Ribbed tower corner and distant spires",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Domed tower crown and red glass",
+   "shows": "Dome framed by two hooks",
    "wrong": [],
    "small": []
   },
@@ -93,56 +93,56 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Flared rib and recessed window",
+   "shows": "Red slit behind torn cloth",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Tower gap and lit landing",
+   "shows": "Lamp above bridge and stone stairs",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Rope bridge to projecting bay",
+   "shows": "Bridge meets mossy ledge with pennon",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Crenellated return against trees",
+   "shows": "Broken wall rising over red slit",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Flowers and low wall by crates",
+   "shows": "Crates beside low masonry",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Trestle with suspended saddle and brazier",
+   "shows": "Slung saddle with stirrups, bedroll, urn, crate and hearth by the rutted paving, table and casks near the stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Wheel tracks passing broken blocks",
+   "shows": "Twin muddy tracks beside loose slabs",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Moss draped over stepped wall",
+   "shows": "Moss cascading down stepped wall",
    "wrong": [],
    "small": []
   },
@@ -156,79 +156,81 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Suspension straps over saddle rim",
+   "shows": "Crossed straps above seat",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Riveted rim by timber leg",
+   "shows": "Riveted rim and timber leg",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Brazier with stair and doorway behind",
+   "shows": "Trestle legs beside the raised brazier rim, sacks and a distant hooked red lamp beyond the greenery",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Raised paving edge and grass",
+   "shows": "Grass and pavement edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Twin buckles and brass stirrup",
+   "shows": "Twin buckles above stirrups",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Saddle belly and far stirrup",
+   "shows": "Curved seat and rear stirrup",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Strapped roll with stitched join",
+   "shows": "Stitched roll and buckle tail",
    "wrong": [],
-   "small": []
+   "small": [
+    "The loose belt tip has a blunt square cut."
+   ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Grass beside curb",
+   "shows": "Sand next to edged paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Paving joint under stirrup",
+   "shows": "Stirrup above mottled slabs",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Copper cuff beside rolled end",
+   "shows": "Metal cuff on rack leg",
    "wrong": [],
    "small": [
-    "The edge of the rolled hide has angular scallops."
+    "The spiral has short straight segments on its inner turn."
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Loose strap tail and sack",
+   "shows": "Roll strap beside sack",
    "wrong": [],
    "small": []
   },
@@ -242,21 +244,21 @@
   {
    "render": 3,
    "square": "A2",
-   "shows": "Lit arch and rope landing",
+   "shows": "Lit doorway above landing",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Underside of span and rail posts",
+   "shows": "Rope rail and bridge beams from below",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Pennon and lamps behind bridge",
+   "shows": "Pennon beside upper bridge",
    "wrong": [],
    "small": []
   },
@@ -286,7 +288,7 @@
   {
    "render": 3,
    "square": "B4",
-   "shows": "Tower rib and low wall lamp",
+   "shows": "Buttress and lower arch",
    "wrong": [],
    "small": []
   },
@@ -314,16 +316,18 @@
   {
    "render": 3,
    "square": "C4",
-   "shows": "Rosette by planted path",
+   "shows": "Flower border and rosette at stair foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Caged light on warm masonry",
+   "shows": "Red lantern with metal ribs hung by a link before warm pitted masonry",
    "wrong": [],
-   "small": []
+   "small": [
+    "The lamp hook has a very bright flat end face."
+   ]
   },
   {
    "render": 4,
@@ -342,7 +346,7 @@
   {
    "render": 4,
    "square": "A4",
-   "shows": "Pennon lashed to lamp arm",
+   "shows": "Cloth bound to lamp bracket",
    "wrong": [],
    "small": []
   },
@@ -370,10 +374,8 @@
   {
    "render": 4,
    "square": "B4",
-   "shows": "Ragged red cloth next to doorway",
-   "wrong": [
-    "The torn red pennon has broad slick faces and abrupt triangular cutouts. The fine loose threads contrast sharply with the rigid strips."
-   ],
+   "shows": "Patterned strips with frayed seams",
+   "wrong": [],
    "small": []
   },
   {
@@ -400,10 +402,8 @@
   {
    "render": 4,
    "square": "C4",
-   "shows": "Split cloth behind rope rail",
-   "wrong": [
-    "The torn red pennon has broad slick faces and abrupt triangular cutouts. The fine loose threads contrast sharply with the rigid strips."
-   ],
+   "shows": "Torn ends behind rail",
+   "wrong": [],
    "small": []
   },
   {
@@ -416,21 +416,23 @@
   {
    "render": 5,
    "square": "A2",
-   "shows": "Hooked corner and stepped parapet",
+   "shows": "Hooked rib on stepped ruin",
    "wrong": [],
-   "small": []
+   "small": [
+    "The upper curve breaks into short straight facets."
+   ]
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Rounded crest and lancet",
+   "shows": "Round reliefs above arched window",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Layered roof horns and glazing",
+   "shows": "Roof spires and upper grille",
    "wrong": [],
    "small": []
   },
@@ -444,7 +446,7 @@
   {
    "render": 5,
    "square": "B2",
-   "shows": "Side pennon and narrow red pane",
+   "shows": "Red hanging beside slit window",
    "wrong": [],
    "small": []
   },
@@ -458,25 +460,23 @@
   {
    "render": 5,
    "square": "B4",
-   "shows": "Glazed opening above entrance",
+   "shows": "Glass above lit arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "Distant ground and trailing cloth",
+   "shows": "Field beyond pennon",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Streamers beside gridded window",
+   "shows": "Tattered ribbons beside red grille",
    "wrong": [],
-   "small": [
-    "Color stretches into a long smooth streak along this fold."
-   ]
+   "small": []
   },
   {
    "render": 5,
@@ -488,7 +488,7 @@
   {
    "render": 5,
    "square": "C4",
-   "shows": "Rope bridge and lit landing",
+   "shows": "Rope bridge to lantern door",
    "wrong": [],
    "small": []
   },
@@ -502,27 +502,25 @@
   {
    "render": 6,
    "square": "A2",
-   "shows": "Flying rib beside window sill",
+   "shows": "Upper sill above moss",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Leaf mat on projecting molding",
+   "shows": "Leaves and fine moss trailing over molding",
    "wrong": [],
    "small": [
-    "Some broad leaves crease in straight lines above the much finer hanging strands."
+    "A few broad leaves bend in sharp planes above the finer moss."
    ]
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Growth turning fluted corner",
+   "shows": "Vines behind rib",
    "wrong": [],
-   "small": [
-    "Some broad leaves crease in straight lines above the much finer hanging strands."
-   ]
+   "small": []
   },
   {
    "render": 6,
@@ -534,21 +532,21 @@
   {
    "render": 6,
    "square": "B2",
-   "shows": "Hanging stems and pointed niche",
+   "shows": "Buttress beside pointed arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Vines across stone joints",
+   "shows": "Thin stems against masonry",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Trailing leaves in shadow",
+   "shows": "Corner stone and trailing vine",
    "wrong": [],
    "small": []
   },
@@ -562,7 +560,7 @@
   {
    "render": 6,
    "square": "C2",
-   "shows": "Plinth foliage below inset panel",
+   "shows": "Leaves spilling across stepped plinth",
    "wrong": [],
    "small": []
   },
@@ -583,63 +581,63 @@
   {
    "render": 7,
    "square": "A1",
-   "shows": "Table and small casks beside steps",
+   "shows": "Stacked casks below stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A2",
-   "shows": "Red lamp beside flower bed",
+   "shows": "Lamp base beside flower border",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "Broken slabs and planted verge",
+   "shows": "Recesses and fallen slabs behind ferns",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "Stepped wall beyond ferns",
+   "shows": "Curving buttress beyond steps",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "Sack and barrel by paved aisle",
+   "shows": "Sack neck and barrel",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "Crate edge beside mud bank",
+   "shows": "Crate beside stony ridge",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Parallel ridges across paving",
+   "shows": "Mud between two raised wheel edges",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "Wheel track near ferns",
+   "shows": "Dirt clods below paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "Base of sack on slabs",
+   "shows": "Sack against pavement",
    "wrong": [],
    "small": []
   },
@@ -655,16 +653,18 @@
   {
    "render": 7,
    "square": "C3",
-   "shows": "Gravel and broken paver",
+   "shows": "Stones at end of paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "Small stones in rut",
+   "shows": "Loose clods along rut",
    "wrong": [],
-   "small": []
+   "small": [
+    "Several small clods have sharp triangular faces at this distance."
+   ]
   },
   {
    "render": 8,
@@ -676,29 +676,23 @@
   {
    "render": 8,
    "square": "A2",
-   "shows": "Leaf fringe beside red cloth",
-   "wrong": [
-    "The torn red pennon has broad slick faces and abrupt triangular cutouts. The fine loose threads contrast sharply with the rigid strips."
-   ],
+   "shows": "Moss below round molding and torn cloth",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A3",
-   "shows": "Pennon folds by rib",
-   "wrong": [
-    "The torn red pennon has broad slick faces and abrupt triangular cutouts. The fine loose threads contrast sharply with the rigid strips."
-   ],
+   "shows": "Twisted patterned strips and loose threads beside cracked stone corner mouldings",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A4",
-   "shows": "Dark streamer against return",
+   "shows": "Pair of twisted strips across molding",
    "wrong": [],
-   "small": [
-    "Color stretches into a long smooth streak along this fold."
-   ]
+   "small": []
   },
   {
    "render": 8,
@@ -710,28 +704,24 @@
   {
    "render": 8,
    "square": "B2",
-   "shows": "Inset carved panel beside frays",
-   "wrong": [
-    "The torn red pennon has broad slick faces and abrupt triangular cutouts. The fine loose threads contrast sharply with the rigid strips."
-   ],
+   "shows": "Pointed recess with engraved panel",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "Bright cloth across fluted corner",
-   "wrong": [
-    "The torn red pennon has broad slick faces and abrupt triangular cutouts. The fine loose threads contrast sharply with the rigid strips."
-   ],
-   "small": []
+   "shows": "Frayed streamers across projecting wall courses and fluted stone corner",
+   "wrong": [],
+   "small": [
+    "A few edge tears have very regular triangular cuts."
+   ]
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "Torn strip against side wall",
-   "wrong": [
-    "The torn red pennon has broad slick faces and abrupt triangular cutouts. The fine loose threads contrast sharply with the rigid strips."
-   ],
+   "shows": "Red folds against shaded arch",
+   "wrong": [],
    "small": []
   },
   {
@@ -744,27 +734,23 @@
   {
    "render": 8,
    "square": "C2",
-   "shows": "Recess sill and relief band",
+   "shows": "Carved sill and narrow streamers",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "Streamers framing corner",
-   "wrong": [
-    "The torn red pennon has broad slick faces and abrupt triangular cutouts. The fine loose threads contrast sharply with the rigid strips."
-   ],
+   "shows": "Stone seam beside cloth tails",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "Twisting tail over narrow gap",
+   "shows": "Loose threads above planting",
    "wrong": [],
-   "small": [
-    "Color stretches into a long smooth streak along this fold."
-   ]
+   "small": []
   }
  ],
  "enough": "The approach, trestle, stair foot, landing and bridge, tower walls and pennons, ground at the plinth and cart ruts cover each distinct assembly large once."

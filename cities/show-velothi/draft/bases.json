@@ -747,10 +747,10 @@
   "model": "Argonia\\Velothi\\ARGVsRainJoint0.nif",
   "sig": "STAT",
   "obnd": [
-   -60,
-   -31,
+   -61,
+   -27,
    -178,
-   70,
+   71,
    26,
    8
   ]
@@ -759,10 +759,10 @@
   "model": "Argonia\\Velothi\\ARGVsRainJoint1.nif",
   "sig": "STAT",
   "obnd": [
-   -59,
-   -31,
+   -64,
+   -28,
    -249,
-   64,
+   65,
    26,
    14
   ]
@@ -772,9 +772,9 @@
   "sig": "STAT",
   "obnd": [
    -72,
-   -28,
+   -27,
    -174,
-   78,
+   75,
    26,
    9
   ]
@@ -783,8 +783,8 @@
   "model": "Argonia\\Velothi\\ARGVsRainJoint3.nif",
   "sig": "STAT",
   "obnd": [
-   -86,
-   -26,
+   -81,
+   -25,
    -214,
    69,
    26,
@@ -795,10 +795,10 @@
   "model": "Argonia\\Velothi\\ARGVsRainJoint4.nif",
   "sig": "STAT",
   "obnd": [
-   -65,
-   -29,
+   -62,
+   -28,
    -227,
-   62,
+   66,
    26,
    12
   ]
@@ -808,7 +808,7 @@
   "sig": "STAT",
   "obnd": [
    -60,
-   -37,
+   -32,
    -221,
    75,
    26,
@@ -908,7 +908,7 @@
    -7,
    301,
    -420,
-   11
+   13
   ]
  },
  "ARGVsGreatBlock": {
@@ -1180,9 +1180,9 @@
   "sig": "STAT",
   "obnd": [
    -48,
-   -98,
-   -484,
-   55,
+   -87,
+   -447,
+   48,
    26,
    7
   ]
@@ -1203,9 +1203,9 @@
   "model": "Argonia\\Velothi\\ARGVsPennonLong.nif",
   "sig": "STAT",
   "obnd": [
-   -65,
-   -87,
-   -650,
+   -64,
+   -76,
+   -616,
    51,
    26,
    7
@@ -1215,9 +1215,9 @@
   "model": "Argonia\\Velothi\\ARGVsPennonShort.nif",
   "sig": "STAT",
   "obnd": [
-   -82,
-   -100,
-   -346,
+   -77,
+   -93,
+   -315,
    50,
    26,
    7
