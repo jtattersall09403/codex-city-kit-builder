@@ -80,7 +80,7 @@ def models():
                 L.climb(m, 3.97, 2.7, a, h, w, 11*i+j, holes=[(-104, 0, -76, 2.5), (-28, 1.1, -12, 2.1), (192, 1.1, 208, 2.1)])
             return m
         piece(f"Ruin{i}", ruin, big=True)
-        piece(f"RuinIn{i}", lambda i=i: K.bench(K.disc(Mesh(), 3.4, .0, seed=i), 3.25, 20, 150, seed=i).add(G.hearth(cold=True, seed=i)))
+        piece(f"RuinIn{i}", lambda i=i: K.bench(K.disc(Mesh(), 3.4, .0, seed=i), 3.25, 20, 150, seed=i).add(G.hearth(cold=True, seed=i, far=True)))
     def whole():
         m = K.drum(3.3, 2.7, holes=HOUSE, side="out", seed=31, moss=.35, glass=[(-74, -42, 1.1, 2.1, 26, 8)])
         m.add(K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, poles=True, under=True))

@@ -16,14 +16,14 @@ from lite.hand import smooth
 TIMBER_ = craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam1"]}, 2.)
 
 
-def hearth(r=.62, seed=0, pot=False, cold=False):
+def hearth(r=.62, seed=0, pot=False, cold=False, far=False):
     """A round hearth of set stones in the middle of a floor, a bed of ash in it; pot: a copper crane over it with a chain's hook at (0, 0, 1.02). Its fire is at z = .10."""
     m, g = Mesh(), np.random.default_rng(seed)
     if not cold: fires.fire(m, (0, 0, 0), r*.74, COAL, TIMBER, seed=seed, logs=5)
     else:                                                    # five hundred years cold: a slumped heap of grey ash, charcoal in it, two ends of burnt logs
         T_, A_ = np.linspace(0, 1, 13), np.linspace(0, math.tau, 41); X_ = np.array([[(t*r*.95*math.cos(a), t*r*.95*math.sin(a), 0) for a in A_] for t in T_]); X_[..., 2] = .012+.105*(1-T_[:, None]**2)**1.5+(.022*wave(X_, .16, seed)+.012*wave(X_, .06, seed+2))*(1-T_[:, None]**4)
         m.grid(STONE, X_, X_[..., :2]*1.1, (np.array([.66, .64, .61])*(1+.34*wave(X_, .13, seed+4)+.30*wave(X_, .05, seed+9))[..., None]*(.45+.55*T_[:, None, None]**.7)).clip(.10, .9), True, back=True)
-        for i in range(60):
+        for i in range(12 if far else 60):
             a, q, s = g.uniform(0, math.tau), r*.70*math.sqrt(g.random()), g.uniform(.018, .046); fires.lump(m, (q*math.cos(a), q*math.sin(a), .012+.105*max(0, 1-(q/(r*.95))**2)**1.5+s*.2), (s*1.4, s, s*.8), STONE, None, g, np.array([.11, .105, .10])*g.uniform(.6, 1.6), 5, .8)
         for a, l in ((.5, .44), (2.9, .36), (4.4, .30)):
             d_ = np.array([math.cos(a), math.sin(a), 0]); craft_root(m, smooth(np.array([d_*.07+[0, 0, .15], d_*(.07+l*.5)+[0, 0, .12], d_*(.07+l)+[0, 0, .085]]), 2), .030, .046, TIMBER, "beam0", None, .17, seed=seed+int(a*3), sides=8)
@@ -33,7 +33,7 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
         C.append(cuboid((q*math.cos(a), q*math.sin(a), -.05), (g.uniform(.22, .28), w*g.uniform(.90, 1.0), h_), a+g.normal(0, .10), lean=tuple(g.normal(0, .012, 2)), top=g.uniform(.80, .95))); K_.append(g.uniform(.50, .74))
     stones(m, C, STONE, np.array(K_)[:, None]*np.array([1., .97, .91]), .060, .022, g)
     P_, U_, C_, N_ = m.parts[STONE][-1]; hot = np.clip((r+.10-np.hypot(P_[..., 0], P_[..., 1]))/.20, 0, 1)[..., None]; m.parts[STONE][-1] = (P_, U_, C_*(1-.78*hot), N_)
-    for i in range(26):                                      # small stones wedged between the great ones, inside and out, where ash has been raked over them
+    for i in range(0 if far else 26):                                      # small stones wedged between the great ones, inside and out, where ash has been raked over them
         a, q, s = i*math.tau/26+g.uniform(-.08, .08), r+(.155 if i % 2 else -.135)+g.uniform(-.03, .03), g.uniform(.045, .080)
         fires.lump(m, (q*math.cos(a), q*math.sin(a), s*.22), (s*g.uniform(.9, 1.3), s, s*g.uniform(.55, .8)), STONE, None, g, (.36 if i % 2 == 0 else .74)*g.uniform(.8, 1.2)*np.array([1., .96, .90]), 7, .8)
     A = np.linspace(0, math.tau, 13)
