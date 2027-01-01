@@ -168,3 +168,4 @@
 - Fifth street ownlook 97, closeup 94, 96, 95. Kept the middle 95 with 95.2 across the counted squares. Updated scenes.json from the current eyes and aims.
 - The heaviest view was 417139 against 404000. A blade under 16 mm across does not need the bevels of a squared timber. Use two planes per bend on its old centreline. No change to collision or the number of tufts.
 - Read all three kit guides and dungeon design sections 3 to 5. The current design guide no longer has the builders row, so used the previous checkout for that row. The private design exists. Took only general construction needs into the inventory and left plot and encounter logic out.
+- The lighter blade took 29532 triangles out of the full build and the export passed. Kept one original generation for the reservoir, no Fal charge. The pierced front is legible from the landing and the two interior studies show how moving parts relate to fixed masonry.

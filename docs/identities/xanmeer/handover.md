@@ -1,10 +1,10 @@
 # Handover: xanmeer
 
-**In hand** — Deep ruin parts listed in requirements.py. Generate the single study for the lake front, shaft and reservoir. Finish the lighter street export when the build lands.
+**In hand** — Street export e40c1e7c succeeded. Reservoir study in studies/reservoir.png. Next build the relief and mechanism families then the landing, WellStair and GateRoom. Camp caps and quarry paving still to cure before handover.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
-The latest verified export is cc573a4d. Restore with `python tools/export.py take show-xanmeer cc573a4d` in a fresh checkout before editing. The branch continues past that export.
+The latest verified export is e40c1e7c. Restore with `python tools/export.py take show-xanmeer e40c1e7c` in a fresh checkout before editing. The branch continues past that export.
 
 The inherited build has now been read. It builds, every model is within its cost, the layout check has 0 findings and every room walks with 0 faults.
 
