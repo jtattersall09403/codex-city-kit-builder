@@ -41,19 +41,19 @@
    "piece": "small chest",
    "role": "container",
    "put": {
-    "against": "s",
+    "against": "e",
     "in": "zone:B",
-    "along": 0.97
+    "along": 0.81
    },
    "why": "the day's takings",
    "contents": "valuables",
    "lock": 3,
    "owner": "salt factor",
    "pose": [
-    -1.522,
-    -2.361,
+    1.761,
+    -1.376,
     2.6,
-    3.142
+    4.712
    ],
    "form": "ware:OakChestSmallStore"
   },
@@ -102,12 +102,13 @@
    "put": {
     "at": "desk",
     "side": "front",
-    "gap": 0.06
+    "gap": 0.06,
+    "slide": 0.18
    },
    "why": "for writing",
    "user": "salt factor",
    "pose": [
-    -0.387,
+    -0.307,
     -0.862,
     2.6,
     3.142

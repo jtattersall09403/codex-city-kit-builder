@@ -28,14 +28,14 @@
    "put": {
     "hung": "e",
     "in": "zone:A",
-    "along": 0.22,
-    "height": 1.67
+    "along": 0.11,
+    "height": 1.75
    },
    "why": "colours of the ferry",
    "pose": [
-    3.408,
-    0.715,
-    1.119,
+    3.458,
+    1.765,
+    1.2,
     4.712
    ],
    "form": "ware:WallCloth"
@@ -242,6 +242,12 @@
    "at": "zone:A",
    "why": "two wide openings over the water",
    "wall": "s"
+  },
+  {
+   "id": "entry",
+   "at": "zone:A",
+   "why": "the door opens here between the hanging and ferry chart",
+   "wall": "e"
   }
  ]
 }

@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
+16 inherited passes stand. HullHouse is reopened for a collision in the close views. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, dress.py moves the line off the meal. The lake hoist has 4732 triangles. Packed records are intermediate and the upstairs chest and wall hanging still need a clearance check. Next run rooms.py and the full build and inspect changed views.
+In hand, lakerooms.py and the furnished records are ready for a full export build. HullHouse has its coil at the clear end. Next check the full build and repack lake-table and two-harbours.
 
 ## For the lead
 
@@ -33,7 +33,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Rose house | RoseHouse | **97 / 96.8, passed** | none |
 | Roof house | RoofHouse | **96 / 96.9, passed** | none |
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
-| Hull house | HullHouse | **96 / 95.8, passed** | none |
+| Hull house | HullHouse | 96 / 95.8 | line moved off the meal, awaits zoom check |
 | Bone post | skull | **97 / 97.0, passed** | none |
 | Skull room | SkullRoom | **97 / 97.2, passed** | none |
 
