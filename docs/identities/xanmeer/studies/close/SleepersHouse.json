@@ -6,11 +6,11 @@
   "stair-street-13.jpg"
  ],
  "renders_sha": [
-  "9ab8d558e5bd6418ac6570050abf8d26cbc68002b388f046901cee6bf98d128d",
-  "2a377c296e05a9f2c26ae18bf0c8e469ddcce5beeb00962be139c18ec7267513"
+  "72155e740f1bc036ddb94228c53f95e6a130d11c2b84269250c189c5d13ada2e",
+  "bbae95371592f1e5d35fd2f2196fc65e2942d274cd7c3e94a6037b14057905c1"
  ],
  "whole": {
-  "says": "Frieze, ashlar, plinth beds, table and hearth are all the study's equal. Ours is thinner on wares and pegs, the window shutter is a flat striped slab, the overhead bundles are flat cards, the fire burns out white and the chest is missing.",
+  "says": "The same sleepers' room with beds on plinths, niches, shelves, hearth and table",
   "score": 90
  },
  "squares": [
@@ -24,9 +24,9 @@
     2.6
    ],
    "render": 1,
-   "there": "Serpent frieze, cornice, ashlar",
-   "says": "Ours against the study: equal in quality and detail.",
-   "score": 100
+   "there": "Serpent frieze, course and coursed wall",
+   "says": "The two are equally rich in form, material and wear.",
+   "score": 97
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Lantern, frieze, beam",
-   "says": "Ours against the study: equal in quality and detail.",
-   "score": 100
+   "there": "Hanging lantern, frieze and ceiling",
+   "says": "The two are equally rich in form, material and wear.",
+   "score": 97
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.2
    ],
    "render": 1,
-   "there": "Ceiling, beam, frieze, hung blade frames and baskets",
-   "says": "Ceiling equal; the overhead frames read as flat cards (not scored).",
+   "there": "Ceiling boards, beam, frieze, stand-in hangings",
+   "says": "Ceiling and frieze equally rich; hung food not counted.",
    "score": 96
   },
   {
@@ -66,8 +66,8 @@
     3.2
    ],
    "render": 1,
-   "there": "Frieze corner, ceiling boards, hung basket",
-   "says": "Ours against the study: equal in quality and detail.",
+   "there": "Ceiling, frieze turning the corner, side wall",
+   "says": "The two are equally rich in form, material and wear.",
    "score": 97
   },
   {
@@ -80,9 +80,9 @@
     5.2
    ],
    "render": 1,
-   "there": "Empty wooden rail and three black spiked shapes",
-   "says": "Wall equal; rail holds nothing and the spikes are flat black cut-outs.",
-   "score": 82
+   "there": "Ashlar wall, peg rail, a saw and a basket",
+   "says": "Stone as good but for a gauze-like band beside the rail; hung goods not counted.",
+   "score": 92
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "Lintelled niche, rope rail, plinth bed",
-   "says": "Ours against the study: equal in quality and detail.",
-   "score": 97
+   "there": "Lamp niche, rope rail, bed on a plinth",
+   "says": "Niche and bed frame equally rich; bedding and rack not counted.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     7.1
    ],
    "render": 1,
-   "there": "Niches, barrel, shelves, bed, hearth",
-   "says": "Niches empty, shelves hold a few small dishes against rows of pots, no basket or pot by the barrel, flame a blown-out white sheet.",
+   "there": "Niches, bed, barrel, three shelves, hearth",
+   "says": "Study shelves stand in full rows of jars; ours carry sparse flat dishes with wide gaps.",
    "score": 85
   },
   {
@@ -122,9 +122,9 @@
     6.2
    ],
    "render": 1,
-   "there": "Wall hanging, basket, stacked sticks, window shutter",
-   "says": "Shutter is a flat pale ribbed slab with no frame, boards or hinge; no chest, no leaning tools.",
-   "score": 72
+   "there": "Wall hanging, window openings, baskets and stacked wood",
+   "says": "No open shutter, banded chest or leaning tools; the window wall and corner are bare.",
+   "score": 76
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.8
    ],
    "render": 1,
-   "there": "Plinth with band, log frame, bed",
-   "says": "Equal, with moss.",
-   "score": 98
+   "there": "Bed plinth with inlay band and timber frame",
+   "says": "Plinth and frame equally rich; bedding and mat not counted.",
+   "score": 97
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.3
    ],
    "render": 1,
-   "there": "Plinth, mat, flagstones",
-   "says": "Ours against the study: equal in quality and detail.",
-   "score": 98
+   "there": "Plinth with inlay band and broken flagstones",
+   "says": "The two are equally rich in form, material and wear.",
+   "score": 97
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     9.3
    ],
    "render": 1,
-   "there": "Stool, hearth kerb, table legs, flags",
-   "says": "Ours against the study: equal in quality and detail.",
+   "there": "Flagstones and hearth kerb, stool, table legs",
+   "says": "The two are equally rich in form, material and wear.",
    "score": 97
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Slatted table with wares",
-   "says": "Ours against the study: equal in quality and detail.",
-   "score": 99
+   "there": "Table frame, flagstones and wall foot",
+   "says": "Floor and wall foot equally rich; table wares not counted.",
+   "score": 96
   }
  ],
- "whole_sha": "0a1fb8e25afea7ec7249abd429ac3423e9f8d0f38d1d65f6001b90b98f1de66b"
+ "whole_sha": "67b8797de608785a03760acf058965d3ea82a88d8a0921b67ae338ac1d8475db"
 }

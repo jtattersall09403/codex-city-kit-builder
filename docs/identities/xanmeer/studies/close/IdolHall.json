@@ -8,43 +8,43 @@
   "idol-pit-8.jpg"
  ],
  "renders_sha": [
-  "8fb8a3a3aa85b295dc19c4db5d14cb06efaabcf4e024ecb30ccc77046d5e5029",
-  "f1535231a9e0a3c6afc7547292bd1c29b4a45788b5ffa725743b657db68c06c5",
-  "f5c797b44e43df983b5c82315f37ebd435dccd1bbbe96df34f1787fcb214f8bc",
-  "33ed983bcd1503f3061c9391895b1767b0c69e5c3ee5a7bd4ba6382a3d1d3662"
+  "87aa0a84f8b368d55682d85192903e2b76224871d8a95e04561c3333f8b83576",
+  "f8e23448c0b4d51976ef4674b62cc38a8ca8470605effc1880707e95a5ddd5d0",
+  "16b2b58d897d02179a40e4ff3c65bc47cb9876c4a3f183616b807d4c0cc13f70",
+  "5db361033ebd00868543565772adc85e6808fce70e71658d22212e5884c18f80"
  ],
  "whole": {
-  "says": "Walls and vault match the study; the fallen idol pieces are poorer: smeared pale stone, soft lumpy forms and almost no crisp carving against the study deep glyph slabs and scaled heads.",
-  "score": 80
+  "says": "Study is richer: crisp carved glyph slabs and scaled heads. Ours is as large and full, but the fallen figures are soft, lumpy and blurred, their end blocks plain nested squares.",
+  "score": 70
  },
  "squares": [
   {
    "square": "A1",
    "shows": "stepped corbel courses of cut slabs over a painted glyph frieze and cracked wall blocks",
    "ours": [
-    0.0,
-    0.0,
-    2.5,
-    3.2
+    0,
+    0,
+    2.7,
+    3.4
    ],
    "render": 1,
-   "there": "corbel courses, glyph frieze and wall blocks",
-   "says": "Equal in courses and frieze.",
-   "score": 97
+   "there": "corbel courses with moss, painted frieze, wall blocks; a fallen statue at the foot",
+   "says": "Level: same courses, frieze and joints; ours has moss, slightly chunkier edges.",
+   "score": 95
   },
   {
    "square": "A2",
    "shows": "corbel courses with hanging moss and roots, broken open vault with fallen-edge stones and the idol's headdress",
    "ours": [
-    2.8,
-    0.0,
-    5.6,
-    3.2
+    2.6,
+    0,
+    5.4,
+    3.4
    ],
    "render": 1,
-   "there": "corbel courses, hanging roots and idol headdress",
-   "says": "Study richer: broken open vault with rubble edges and leafy growth; ours roots are bare pale sticks and the shaft is plain.",
-   "score": 91
+   "there": "corbel courses, dark vault end, bare pale roots, idol head",
+   "says": "Study is richer: hanging moss and a broken opening with fallen-edge stones; ours ends the vault flat and the roots are bare sticks.",
+   "score": 78
   },
   {
    "square": "A3",
@@ -56,9 +56,9 @@
     3.2
    ],
    "render": 1,
-   "there": "corbel courses, roots and headdress",
-   "says": "Study richer: ragged broken opening and fine root tangle; ours roots are straight pale spikes, headdress plain steps.",
-   "score": 91
+   "there": "bare pale roots, flat vault end, corbel courses, idol head",
+   "says": "Study is richer: broken rubble edge, fine root tangle and trailing moss; ours has smooth pale rods and no broken edge.",
+   "score": 75
   },
   {
    "square": "A4",
@@ -70,79 +70,79 @@
     3.3
    ],
    "render": 1,
-   "there": "corbel courses over glyph frieze",
-   "says": "As rich, with moss on the edges.",
-   "score": 100
+   "there": "corbel courses with moss over the painted frieze and blocks",
+   "says": "Nearly level; a few of our course ends are swollen, rounded lumps.",
+   "score": 93
   },
   {
    "square": "B1",
    "shows": "fallen carved stone frame with deep glyph bands and relief panel against a coursed wall",
    "ours": [
-    0.0,
-    3.2,
-    3.2,
-    6.6
+    0,
+    2.6,
+    3.4,
+    6.8
    ],
    "render": 1,
-   "there": "fallen stepped headdress plates, head and dish",
-   "says": "Study richer: deep glyph bands and relief; ours plates are flat with blurred stretched texture and jagged low-poly edges.",
-   "score": 65
+   "there": "end of a fallen statue: nested square steps, arm, dish, wall behind",
+   "says": "Study is richer: deep glyph bands and relief panels with crisp arrises; ours has blurred smeared texture and plain concentric steps.",
+   "score": 60
   },
   {
    "square": "B2",
    "shows": "fallen scaled reptile heads and blocks, a timber hoist, and the seated crocodile idol with bowl and headdress",
    "ours": [
-    2.6,
-    2.2,
+    2.8,
+    2.0,
     6.0,
     6.4
    ],
    "render": 1,
-   "there": "seated idol, fallen figures and dish",
-   "says": "Study richer: scaled reptile heads and carved idol collar; ours surfaces are smooth lumps with checker blotches.",
-   "score": 72
+   "there": "seated idol, fallen figures and blocks; no hoist in this view",
+   "says": "Study is richer: scaled reptile heads, hoist, sharp carving; ours figures are smooth low-faceted masses with little surface detail.",
+   "score": 65
   },
   {
    "square": "B3",
    "shows": "scaled fallen head, carved frame slabs, ladder and saw, idol arm and candles",
    "ours": [
-    5.8,
+    5.6,
     3.2,
     8.6,
-    7.0
+    6.8
    ],
    "render": 1,
-   "there": "fallen figure, dish, arms and saw",
-   "says": "Study richer: sharp scaled head and carved frames; ours limbs are lumpy, texture smeared, little carving.",
-   "score": 68
+   "there": "fallen figure with dish, arms and carved blocks against the wall",
+   "says": "Study has deeper scale and glyph carving; ours is lumpy soft modelling with smeared green.",
+   "score": 70
   },
   {
    "square": "B4",
    "shows": "large coursed wall with chipped blocks, niche, frieze, and a carved fallen slab",
    "ours": [
-    7.8,
-    2.6,
-    10.0,
-    6.4
+    7.5,
+    1.8,
+    10,
+    5.8
    ],
    "render": 1,
-   "there": "fallen figure and stepped plates before the wall",
-   "says": "Study richer in crisp carved slab and clean stone; ours figure is noisy blotched mush.",
-   "score": 70
+   "there": "coursed wall and frieze behind a fallen figure",
+   "says": "Wall nearly as good but flatter, shallower joints; the fallen piece is soft and blurred where the study's slab is sharply carved.",
+   "score": 78
   },
   {
    "square": "C1",
    "shows": "two tall deeply carved glyph slabs, a scaled stone and a broken block; crate and tool box are the game's",
    "ours": [
-    0.0,
-    3.4,
-    2.4,
+    0,
+    3.8,
+    2.8,
     7.8
    ],
    "render": 1,
-   "there": "stacked headdress plates and coil",
-   "says": "Study richer: tall deeply carved glyph slabs and scales; ours are blank soft plates with stretched texture.",
-   "score": 62
+   "there": "blurred stepped end of a fallen statue, a few rubble lumps",
+   "says": "Study is far richer: two deeply carved glyph slabs and a scaled stone; ours is smeared nested squares and stretched faceted shapes.",
+   "score": 45
   },
   {
    "square": "C2",
@@ -154,9 +154,9 @@
     10.0
    ],
    "render": 1,
-   "there": "underside of fallen figure, stone chips on flags",
-   "says": "Study richer: carved head over a deep hollow with broken rubble; ours chips are identical sharp pyramids and no carved head.",
-   "score": 70
+   "there": "underside of the fallen statue, bare flagstones, a few shards",
+   "says": "Study is far richer: a scaled head over a deep hollow packed with rubble and gear; ours is open bare floor with little under the statue.",
+   "score": 40
   },
   {
    "square": "C3",
@@ -168,9 +168,9 @@
     10.0
    ],
    "render": 1,
-   "there": "heap of slab causeway and saw",
-   "says": "Study richer in squared worn blocks with cracks and grit; ours slabs are similar soft lozenges.",
-   "score": 80
+   "there": "stacked worn slabs with moss and loose blocks",
+   "says": "Blocks are good; study has grit and small rubble on the steps and crisper broken edges; ours slabs are clean rounded copies.",
+   "score": 72
   },
   {
    "square": "C4",
@@ -182,10 +182,10 @@
     8.6
    ],
    "render": 3,
-   "there": "stone on a timber sledge with rope",
-   "says": "Study richer: carved stone, straw and lashings that hug it; ours stone is a blank block and rope hoops stand clear of it.",
-   "score": 82
+   "there": "a plain stone block on a timber sledge, shards, wet floor",
+   "says": "Study's load is a carved stone on straw with lashings; ours is an uncarved block with a corrugated noisy texture and no bedding.",
+   "score": 50
   }
  ],
- "whole_sha": "193e473787bb1f63cd9baa0a3c502a04d256445d63071b88f151401e099680e7"
+ "whole_sha": "172ba8cfa967fc64a3f9d4712d601c5d8141f3cdbd23a0d4c882be39c8f1ef8a"
 }

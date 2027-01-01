@@ -6,12 +6,12 @@
   "stair-street-12.jpg"
  ],
  "renders_sha": [
-  "46cf9aeb733789522eba141e1ca5b1b3054f20c078361b1eb50f3698b23058d4",
-  "f859bc8657276c35845b220ec14d8c0c69f49801ac54e7a409825968b128446e"
+  "5a46df76d8d110644180db1c49850ff6df63a7179ebf3d5ae238b5b776e074ef",
+  "0aeb122e64da8dd4a88bb226b7f47f9c811025ee0568b2d627b6b5c9d7ab2fdb"
  ],
  "whole": {
-  "says": "Frieze, masonry, counter and serpent head are as rich or richer; ours has fewer wares, a flat blown-out hearth, a bare right floor and thinner shelves, so it reads less lived-in.",
-  "score": 90
+  "says": "Ours shows the same room",
+  "score": 84
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "frieze, string course, red-jointed wall, beam end",
-   "says": "Equal depth and wear, ours with moss; flat hanging stand-ins not counted.",
-   "score": 100
+   "there": "Serpent frieze, string course and coursed wall with moss",
+   "says": "Equal; hung stand-ins not counted.",
+   "score": 97
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3
    ],
    "render": 1,
-   "there": "frieze, ceiling rods, beam, wall",
-   "says": "Equal form and wear; hanging stand-in not counted.",
-   "score": 100
+   "there": "Frieze, ceiling slab with rods, beam end",
+   "says": "Equal; hung stand-ins not counted.",
+   "score": 97
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "lantern, ceiling, beam, frieze",
-   "says": "Equal: same richness, ours adds moss.",
-   "score": 100
+   "there": "Hanging lantern, ceiling, beam and frieze",
+   "says": "The two are equally rich in form, material and wear.",
+   "score": 97
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3
    ],
    "render": 1,
-   "there": "frieze, ceiling rods, wall",
-   "says": "Equal relief and wear; fish stand-ins not counted.",
-   "score": 100
+   "there": "Frieze and ceiling boards",
+   "says": "Equal; fish and herbs not counted.",
+   "score": 97
   },
   {
    "square": "B1",
@@ -80,37 +80,37 @@
     6.3
    ],
    "render": 1,
-   "there": "window surround, wall, tool board stand-in",
-   "says": "Stone surround and wall equal; board tools and carved fish not counted.",
-   "score": 98
+   "there": "Window surround, coursed wall, tool board",
+   "says": "Surround as good; flat smeared bands show in the wall stones.",
+   "score": 93
   },
   {
    "square": "B2",
    "shows": "Tool board with mallets and chisels, three coils of rope on pegs, shelf end and lantern",
    "ours": [
-    2.8,
+    1.2,
     3.2,
-    5.6,
+    5.3,
     6
    ],
    "render": 1,
-   "there": "wall, woven hanging, shelf end with lantern",
-   "says": "Wall and shelf end equal; rope and board are stand-ins.",
-   "score": 100
+   "there": "Coursed wall, tool board, shelf end with lantern",
+   "says": "Wall has flat smeared patches; board and rope not counted.",
+   "score": 93
   },
   {
    "square": "B3",
    "shows": "Stone shelves full of figurines, skulls, pots and cups; patterned weaving; counter with tools and two lanterns; crates",
    "ours": [
-    3.5,
+    3.6,
     3,
-    6.9,
-    6.6
+    7,
+    6.8
    ],
    "render": 1,
-   "there": "stone shelves with pots, counter, lanterns, hanging",
-   "says": "Stonework equal; study shelves hold rows of carvings and pots and a second shelf stack with crates, ours is sparser.",
-   "score": 91
+   "there": "Stone shelves, counter top, hanging",
+   "says": "Same joinery; shelves carry far fewer things and none carved.",
+   "score": 82
   },
   {
    "square": "B4",
@@ -118,27 +118,27 @@
    "ours": [
     6.7,
     3.8,
-    9.4,
-    6.6
+    9.6,
+    7.4
    ],
    "render": 1,
-   "there": "two stone shelves with pots and clay spiders, wall",
-   "says": "Shelves equal; study has more carved pieces plus picks, arrows and jug under them, ours is empty below.",
-   "score": 86
+   "there": "Two stone shelves with pots, chest below",
+   "says": "Lower shelf nearly bare, no figurines, no tools or arrows beneath.",
+   "score": 74
   },
   {
    "square": "C1",
    "shows": "Hearth between stone blocks: copper pan over glowing coals, stump with carved fish, stone lump",
    "ours": [
     0,
-    6.6,
+    6.4,
     2.9,
     10
    ],
    "render": 1,
-   "there": "hearth posts, rail, pan, glowing floor",
-   "says": "Study has glowing coals, heaped stone and shaped hearth; ours hearth bed is a flat blown-out orange slab with a bare rail across it.",
-   "score": 76
+   "there": "Hearth blocks, pan, basket, a long pole",
+   "says": "Hearth floor is a bare glowing slab with no coal bed or stone lump, crossed by a plain pole.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "carved serpent head on stone bench, chips",
-   "says": "Head is richer than study; chips present; no tools on the bench.",
-   "score": 98
+   "there": "Large carved serpent head on a stone bench",
+   "says": "Head and bench are covered in ripple stripes; no chisels or mallet, thin chip heap.",
+   "score": 76
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "painted stone counter with mouldings",
-   "says": "Equal or richer: same panel, moulding, more moss.",
-   "score": 100
+   "there": "Painted stone counter",
+   "says": "The two are equally rich in form, material and wear.",
+   "score": 98
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "flagstones, chest, big jar, basket edge",
-   "says": "Study has two rush mats, three pots and three baskets; ours has one chest, one jar and bare floor.",
-   "score": 78
+   "there": "Flagstones, chest, big jar",
+   "says": "Floor is good but the corner is emptier: little stored along the wall.",
+   "score": 76
   }
  ],
- "whole_sha": "1a2eefcf28cbc4d698975dcb1d7527c6c6a9e20e4742a2a46fba41ea3d35b7e3"
+ "whole_sha": "685fc7499d1326335456b5c70d9d946d88d4836d353a9d4da647968f15114ca4"
 }
