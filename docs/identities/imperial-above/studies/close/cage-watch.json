@@ -9,15 +9,15 @@
   "cage-watch-5.jpg"
  ],
  "renders_sha": [
-  "790790f828957263bfd40e686255c7e3ef74d80d0bec208e0a7ad9ab9ab8431f",
-  "094cb11fdbf6fb600037594e3a920aa4e40006bb0ef12060b034e36d5b153ded",
-  "18e262e5171cee845be8885815c6f25589ab9628f63d05680fc631c6bf081924",
-  "04501e4fa148221855e21ba11c0e3ad5f9e7ff5efe8db7e28ba121e0ddc423a4",
-  "cdfc5f212e81511a3d74e854a8d3dc713a7ebfc834e4eb40693e37d74ff1974a"
+  "7e8fa013e69c81c9a5954af3fa2b8e68136c0bdcd47bf77aabce856d5860b5f2",
+  "037cd0a67e921eecee776d598aa74f738768500f8a6a9b3fecba92f1ca79f74d",
+  "f815ab47602760791b45d4303cada5cf18436d01eaa85584bd194f20ee4fd79c",
+  "627441de50cd25fcb4b97e35a50b1f8741887ab9b3ce2e39c203cd9090121a71",
+  "79e726605c52d4e2c9f3627a91857978337bec263bac86d3ad61676aa5bfd203"
  ],
  "whole": {
-  "says": "Study richer: finer coursed masonry, gallery, crane, braziers, washing, dressed gate approach. Ours is one well-made drum with iron dome, stair and watch platform, but its foot and approach are barer and the stonework coarser.",
-  "score": 80
+  "says": "Study richer: finer coursed masonry, corbelled parapets, braziers, washing and a dressed flagged approach. Ours is one well-made drum with banded stone, buttresses, iron cage dome, railed stair and watch platform, but the stone courses are coarser and the approach is barer.",
+  "score": 87
  },
  "squares": [
   {
@@ -30,9 +30,9 @@
     7.4
    ],
    "render": 3,
-   "there": "merlons, parapet courses and brick band of our drum crown",
-   "says": "Study richer: projecting corbel stones and lit braziers under and between the merlons; ours has chipped capped merlons and band but a flat overhang-less crown.",
-   "score": 82
+   "there": "Merlons with caps, small corbel blocks, brick band, buttress on the drum crown",
+   "says": "Study richer: parapet stands out on deep corbels and casts shadow, braziers between merlons; ours crown is flush, corbels are small square studs.",
+   "score": 85
   },
   {
    "square": "A2",
@@ -44,23 +44,23 @@
     4.5
    ],
    "render": 5,
-   "there": "timber watch platform with thatch roof, ladder and posts",
-   "says": "Near equal: ours has posts, lashed rails, ladder, deck and roof; thatch and deck underside are flat single sheets, study's struts and boards read in more depth.",
-   "score": 86
+   "there": "Timber watch platform on lashed posts with braces, ladder, plank deck, awning and ropes",
+   "says": "Equal in make: ours has lashings, ladder and braces; only the awning and deck underside are flat sheets.",
+   "score": 96
   },
   {
    "square": "A3",
    "shows": "Banded stone drum with a timber crane jib, rope and hook, and a braced platform with a brazier",
    "ours": [
-    5.8,
-    5.2,
-    9.8,
-    8.3
+    1.6,
+    2.9,
+    5.4,
+    6.8
    ],
-   "render": 5,
-   "there": "drum wall with buttress, merlons, brick band and creeper",
-   "says": "Study richer: crane jib with rope and hook and a braced brazier platform break the drum; ours has only a stepped buttress and creeper.",
-   "score": 80
+   "render": 2,
+   "there": "Timber crane jib with brace, pulley, chain and hanging cage beside the iron dome and stair",
+   "says": "As rich or richer than the study's jib and rope: wheel, chain and barred cage are all modelled.",
+   "score": 98
   },
   {
    "square": "A4",
@@ -68,7 +68,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Free-standing trees, not counted.",
+   "says": "Not counted: free-standing swamp trees and moss, the game's own.",
    "score": null
   },
   {
@@ -81,9 +81,9 @@
     9.5
    ],
    "render": 3,
-   "there": "drum wall with dressed arrow slit, brick band and buttress",
-   "says": "Nearly equal: ours has a dressed slit and deep buttress; blocks are larger, more uniform in size and tone than the study's varied courses.",
-   "score": 91
+   "there": "Drum wall with dressed arrow slit, brick band, coursed blocks and a buttress",
+   "says": "Near: ours slit and buttress have depth; blocks are larger and more uniform than the study's varied courses.",
+   "score": 90
   },
   {
    "square": "B2",
@@ -95,23 +95,23 @@
     8.8
    ],
    "render": 1,
-   "there": "drum wall with buttresses, merlons, band, slit, grille arch and lantern",
-   "says": "Ours has buttresses, band, lantern and arch; study's masonry is finer with stepped pilasters, crisper edges and hung washing.",
-   "score": 87
+   "there": "Curtain of drum with buttresses, brick band, corbel studs, slit, barred arch, lantern post",
+   "says": "Near: study has finer stonework and crisper stepped pilasters; ours has more openings.",
+   "score": 92
   },
   {
    "square": "B3",
    "shows": "Curtain wall with a pilaster buttress, corbelled top course, brick band, brick arch and timber hoarding",
    "ours": [
     4.4,
-    5.6,
-    7.8,
-    9.5
+    5.4,
+    9.6,
+    9.6
    ],
-   "render": 3,
-   "there": "drum wall with pilaster buttress, slits and brick band",
-   "says": "Study richer: corbelled top course, brick-arched door and timber hoarding; ours is a buttress and two slits in coarse blocks.",
-   "score": 80
+   "render": 5,
+   "there": "Drum wall with buttress, corbel studs, brick band, barred brick arch, roots and a bush",
+   "says": "Near: study's top course is denser and it has hoarding; ours bush is flat leaf cards hiding the wall.",
+   "score": 92
   },
   {
    "square": "B4",
@@ -123,9 +123,9 @@
     10
    ],
    "render": 2,
-   "there": "stone stair with iron rails and a lantern post",
-   "says": "Stair is well made with worn treads and rails; study adds a brazier pier, plank deck and washing lines for more layers.",
-   "score": 86
+   "there": "Stone stair with worn treads, iron rails, side wall and lamp post",
+   "says": "Near equal: stair is well made; study adds a brazier pier, plank deck and hung cloths for more layers.",
+   "score": 94
   },
   {
    "square": "C1",
@@ -137,9 +137,9 @@
     10
    ],
    "render": 5,
-   "there": "timber and iron pen under the watch platform with ladder",
-   "says": "Ours is plain poles and a flat bar pen on bare ground; study's jetty has plank deck, thick mooring posts and boats.",
-   "score": 80
+   "there": "Timber pen and watch platform posts on ground",
+   "says": "Not counted: the square is a jetty, boats and cattails on water, and the builder's notes leave the water out.",
+   "score": null
   },
   {
    "square": "C2",
@@ -151,9 +151,9 @@
     10
    ],
    "render": 1,
-   "there": "flagged road edge with low kerb at the stair foot",
-   "says": "Study much richer: large separate flags, raised kerb, broken edge, laid planks, boat and fish rack; ours is a thin strip of small lumpy paving with a kerb.",
-   "score": 64
+   "there": "Strip of mossy paving with a raised kerb at the foot of the stair",
+   "says": "Study much richer: large separate flags with crisp edges, a raised kerb, a broken edge and laid planks; ours is a thin strip of soft lumpy stones that melt into each other.",
+   "score": 70
   },
   {
    "square": "C3",
@@ -165,9 +165,9 @@
     9.9
    ],
    "render": 5,
-   "there": "barred arch in a brick and stone surround with creeper",
-   "says": "Study richer: boarded door in a full brick and stone surround with lamps, flagged threshold, boat and rubble; ours is a dim, shallow barred recess with nothing at its foot.",
-   "score": 70
+   "there": "Barred arch with brick ring in a stone surround, rubble at the foot",
+   "says": "Study richer: a boarded door deep in a brick and stone surround with lamps and a flagged threshold; ours grate sits almost flush on the wall with blocks showing right behind it.",
+   "score": 80
   },
   {
    "square": "C4",
@@ -179,10 +179,10 @@
     10
    ],
    "render": 3,
-   "there": "wall foot with brick arch, creeper, rubble and basket",
-   "says": "Equal or near: arch, brick band, hanging creeper, fallen stones and a basket give as much as the study's arch, roots and rubble.",
-   "score": 93
+   "there": "Wall foot with brick arch, creeper, fallen stones, basket and crate",
+   "says": "Equal: arch, band, creeper and rubble give as much as the study's arch, roots and rubble.",
+   "score": 96
   }
  ],
- "whole_sha": "ce5a329212d0547f7ee1e82685a30f6eba53ddb0f48e98e3f264a19070a8810a"
+ "whole_sha": "91239c544b4cf7f88dbda2666f5e0ad9deaccb9a340b4c22e0c0a0b0643b2264"
 }

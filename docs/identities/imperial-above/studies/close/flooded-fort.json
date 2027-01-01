@@ -9,15 +9,15 @@
   "flooded-fort-1.jpg"
  ],
  "renders_sha": [
-  "aa5d1e902769a26cb2e59e72e8ad0071be412d84e4c77ffbf7f85a2c7ef4d00a",
-  "412c641939643ac43388b3ecbca4f5db3df553b5d2c6906d40f5ab4a1e6771eb",
-  "f2d31ff9433c6a323478bffb862d97b8a4906923fa5aac3543ead491b365fffd",
-  "d66f6894dcb2d4ef266c2d7aec5f0c5c0fc3589baf945dcbfbc19226c5d68d34",
-  "70989a7dbfcf7599f3fc660d4d5cd1593db770f20425ec14f06a3bca41025f36"
+  "b1bc4c649b9554b5fa1c76f95b04f46b42bdeda24d65aca7da71710eb8686f45",
+  "38952c85669bab7741b8184640b0a378c4adb200fffea40f39dad589c6e28078",
+  "b4973e4cabb232baf55bddb912ae96f511aa368c93d3cf5a368454630682fedf",
+  "cdab891f54e244d1fbaed51ccb29eb5fb1f2d322315e527c6a34f639ffde9c1a",
+  "e0129d1256278ecf297f34d8287fa56c419e00b6540d38f6dff2d47ef0e4cfd3"
  ],
  "whole": {
-  "says": "Gate tower with corbelled parapet, vine, portcullis, buttressed walls, brick arches, hoarding and ruin: as rich in built form as the study. Short in moss and damp staining, growth on broken tops and the tangle of the broken roof.",
-  "score": 95
+  "says": "Near: ours has as much built form in arches, buttresses, corbels, portcullis and hoarding; study is richer in weathering, moss, growth rooted in the ruin and broken roof detail, and ours ivy reads as leaf cards.",
+  "score": 92
  },
  "squares": [
   {
@@ -30,9 +30,9 @@
     4.9
    ],
    "render": 2,
-   "there": "Smithy lean-to roof: slate courses on rafters against stone.",
-   "says": "Study richer: thick individual slates, broken rafter ends, fern and growth. Ours slates lie as thin dashed strips that read as printed on boards.",
-   "score": 81
+   "there": "Lean-to slate roof corner on timber brackets against stone",
+   "says": "Study richer: thick individual slates, broken rafter end and fern; ours slates are thin dashed strips that read as printed on boards.",
+   "score": 82
   },
   {
    "square": "A2",
@@ -44,8 +44,8 @@
     4.6
    ],
    "render": 2,
-   "there": "Hall slate roof broken open to battens and rafters.",
-   "says": "Study richer: a tree and ferns rooted on it, snapped and tilted timbers. Ours break is a neat square grid with whole battens and nothing growing or fallen.",
+   "there": "Hall slate roof broken open to rafters and battens",
+   "says": "Study richer: a tree and ferns rooted on it, snapped and tilted timbers; ours break is a neat grid of whole battens with nothing growing or fallen.",
    "score": 84
   },
   {
@@ -58,8 +58,8 @@
     5.5
    ],
    "render": 5,
-   "there": "Roofless ruin bay with stepped stone gables, brick back, timber joists and hanging roots.",
-   "says": "Close in stonework. Roots are smooth tan ropes, tufts are dark flat cut-outs and the joists lie level and whole.",
+   "there": "Ruined tower head with brick core, laid timbers, hanging roots and tufts",
+   "says": "Close in stonework; roots are smooth tan ropes, tufts dark flat cut-outs and the timbers lie level and whole.",
    "score": 87
   },
   {
@@ -72,9 +72,9 @@
     5.6
    ],
    "render": 4,
-   "there": "Broken tower stump with stepped top, brick bands and a wattle hoarding on struts.",
-   "says": "Near equal or richer in masonry; the top courses have little growth or loose timber on them.",
-   "score": 93
+   "there": "Ruined tower with stepped broken head, brick bands, wattle hoarding and vines",
+   "says": "Equal or richer in masonry and broken head; only the top has little growth or loose timber.",
+   "score": 95
   },
   {
    "square": "B1",
@@ -86,9 +86,9 @@
     3.4
    ],
    "render": 5,
-   "there": "Tower corner with deep corbelled parapet, brick band and thick ivy.",
-   "says": "Equal: corbels and ivy are as full as the study's eave and arcade.",
-   "score": 98
+   "there": "Gate tower corner with deep corbel arcade, merlons, brick band and ivy",
+   "says": "As rich: corbelling is deep and crisp; study's slits are matched by windows lower on the tower.",
+   "score": 97
   },
   {
    "square": "B2",
@@ -100,9 +100,9 @@
     8.4
    ],
    "render": 1,
-   "there": "Deep voussoir gate arch, portcullis, vault passage, vine either side.",
-   "says": "Equal in form and depth; moss and weathering slightly less.",
-   "score": 97
+   "there": "Voussoir gate arch with portcullis and passage, ivy either side",
+   "says": "Near: study packs a corbel arcade, capped buttresses and a collapsed gable round its arch; ours surround is plainer and the ivy is flat cards.",
+   "score": 91
   },
   {
    "square": "B3",
@@ -114,9 +114,9 @@
     9.5
    ],
    "render": 1,
-   "there": "Wattle hoarding on struts, brick band, slit, brick arch filled with rubble.",
-   "says": "Study richer: rods and stakes stand out one by one and there is a buttress and several slits. Ours wattle is a flat evenly woven sheet of one straw colour.",
-   "score": 89
+   "there": "Wattle hoarding on struts, brick band, arrow slit and brick arch",
+   "says": "Study richer: rods and stakes stand out one by one, with a buttress and several slits; ours wattle is a flat evenly woven sheet of one straw colour.",
+   "score": 86
   },
   {
    "square": "B4",
@@ -128,9 +128,9 @@
     8.8
    ],
    "render": 1,
-   "there": "Two stepped buttresses with weathered caps, brick band and arch, vine, corbels.",
-   "says": "Equal or richer.",
-   "score": 99
+   "there": "Two stepped capped buttresses, brick arch and band, corbels and ivy",
+   "says": "As rich as the study's buttress and arch.",
+   "score": 97
   },
   {
    "square": "C1",
@@ -142,9 +142,9 @@
     9.8
    ],
    "render": 5,
-   "there": "Wall foot in water with relieving arch, buttresses, pads and reeds.",
-   "says": "Equal in the built foot; the arch and buttresses are well formed. Roots and reeds of the study are plants.",
-   "score": 95
+   "there": "Wall foot in water with brick arch, buttresses, slit and lily pads",
+   "says": "Built work is richer than the study's pier foot; free trees and reeds not counted; lily pads are flat.",
+   "score": 96
   },
   {
    "square": "C2",
@@ -156,9 +156,9 @@
     9.8
    ],
    "render": 1,
-   "there": "Gate arch with portcullis, plank bridge, lamp, small shrine niche, green-stained footing.",
-   "says": "Equal or richer.",
-   "score": 98
+   "there": "Gate arch with portcullis, deep passage, lamp, shrine niche and plank bridge",
+   "says": "As rich or richer than the study's water gate; brick in the buttresses is the study's only extra.",
+   "score": 97
   },
   {
    "square": "C3",
@@ -170,9 +170,9 @@
     9.6
    ],
    "render": 1,
-   "there": "Blind brick arch in two rings over a flat wall and a heap of rubble.",
-   "says": "Study richer: a deep dark culvert with vault and moss. Ours back wall is flat with wide black slots for joints and the rubble is sharp faceted lumps.",
-   "score": 85
+   "there": "Brick double-ring arch blocked with rubble before a flat stone wall",
+   "says": "Study richer: a deep dark culvert vault with moss; ours back wall is flat with wide black slots for joints and the rubble is sharp faceted lumps.",
+   "score": 82
   },
   {
    "square": "C4",
@@ -184,10 +184,10 @@
     8.6
    ],
    "render": 5,
-   "there": "Wall corner with fallen masonry, broken beams, vines and reeds.",
-   "says": "Equal in what is built; the fallen stones are a little faceted and clean.",
-   "score": 95
+   "there": "Wall foot with fallen blocks and timbers, creepers, reeds in water",
+   "says": "Near: as much fallen masonry and timber; rubble lumps are faceted and the foot lacks moss; the stump is free-standing and not counted.",
+   "score": 92
   }
  ],
- "whole_sha": "7b5fa14d1153686917dce3ea2f30045ab0beb4a012f9234300658230600602b4"
+ "whole_sha": "fc0ceb6bfe7587bdb4ae30f90d72e4a1ba720c62b4d38f5b875f1bc966462e2f"
 }

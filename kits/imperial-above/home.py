@@ -94,12 +94,17 @@ def washing(m, a, b, n=5, seed=0, sag=.22, long=(.5, .95), wide=(.45, .85), ends
 
 def rug(w=1.3, l=2.1, seed=0, col=(.46, .17, .12), stripes=((.05, .10, (.70, .58, .36)), (.13, .18, (.14, .20, .22)), (.21, .25, (.70, .58, .36)), (.28, .38, (.58, .30, .14)), (.41, .45, (.70, .58, .36)), (.48, .53, (.14, .20, .22)), (.72, .76, (.70, .58, .36)), (.80, .90, (.14, .20, .22)), (.95, 1.01, (.70, .58, .36)))):
     """A woven rug on a floor, its stripes at both ends, its warp knotted in a fringe, rucked here and there. Long in y; its middle is the origin."""
-    m = Mesh(); g = rnd(seed, 631); nx, ny = 23, 85; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx), np.linspace(-l/2, l/2, ny)); Z_ = .024+.007*np.sin(3.1*Y+1.3*X+seed)+.006*np.sin(7*X+2*Y+seed*2); k = g.uniform(-.3, .3)*l; Z_ += .030*np.exp(-((Y-k-.25*X)/.07)**2)*np.clip(X/w+.5, 0, 1)
-    P = np.stack((X+.012*np.sin(5*Y+seed), Y, Z_), -1); tint = np.broadcast_to(np.array(col), (ny, 3)).copy(); d = l/2-np.abs(Y[:, 0])
-    for a, b, c in stripes: tint[(d >= a*l*.5) & (d <= b*l*.5)] = c
-    tint = np.repeat(tint[:, None], nx, 1); bx = np.abs(((X/w+.5)*5 % 1)-.5)*2
-    for y0 in np.linspace(-l*.27, l*.27, 3): hit = (np.abs(Y-y0)/.13+bx < 1.02) & (np.abs(Y-y0) < .14); tint[hit] = np.array(stripes[0][2])*.96; hit = (np.abs(Y-y0)/.13+bx < .50); tint[hit] = np.array(stripes[1][2])          # lozenges woven across its field
-    edge = np.where((np.arange(nx) < 1) | (np.arange(nx) > nx-2), .7, 1.)*(1-.14*np.exp(-(X[0]/(.3*w))**2)); v = np.abs(((X/w+.5)*2 % 2)-1); m.grid('iwweave', P, np.stack((Y/.9, WV.v('wool', .05+.9*(np.abs(((X/w+.5)*6 % 2)-1)))), -1), np.clip(tint*edge[None, :, None], 0, 1.1), True)
+    m = Mesh(); g = rnd(seed, 631); nr = max(12, round(l/.040)); nc = max(8, round(w/.062)); k = g.uniform(-.3, .3)*l          # thick weft beaten down row on row: every row a ridge, every stitch its own colour
+    def at(x, y, up): return np.stack((x+.012*np.sin(5*y+seed), y, .022+.006*np.sin(3.1*y+1.3*x+seed)+.005*np.sin(7*x+2*y+seed*2)+.026*np.exp(-((y-k-.25*x)/.08)**2)*np.clip(x/w+.5, 0, 1)+up), -1)
+    Y_ = np.linspace(-l/2, l/2, nr+1); X_ = np.linspace(-w/2, w/2, nc+1); xm, ym = (X_[1:]+X_[:-1])/2, (Y_[1:]+Y_[:-1])/2; CX, CY = np.meshgrid(xm, ym); d = (l/2-np.abs(CY))/(l*.5); tint = np.broadcast_to(np.array(col), CX.shape+(3,)).copy()
+    for a, b, c in stripes: tint[(d >= a) & (d <= b)] = c
+    bx = np.abs(((CX/w+.5)*4 % 1)-.5)*2
+    for y0 in np.linspace(-l*.27, l*.27, 3): v_ = np.round(np.abs(CY-y0)/.04)*.04/.15; tint[(v_+bx < 1.05) & (np.abs(CY-y0) < .15)] = np.array(stripes[0][2])*.96; tint[(v_+bx < .55) & (np.abs(CY-y0) < .15)] = np.array(stripes[1][2])
+    tint[:, (0, -1)] = np.array(stripes[1][2])*.9; tint = tint*g.uniform(.84, 1.10, (nr, 1, 1))*g.uniform(.92, 1.06, (nr, nc, 1))*(1-.14*np.exp(-(CX/(.3*w))**2))[..., None]
+    PX, PY = np.meshgrid(X_, Y_); LOW = at(PX, PY, -.004); HIGH = at(PX[:-1], (PY[:-1]+PY[1:])/2, .007); T_, U_, C_ = [], [], []; v0, v1 = WV.v('wool', .08), WV.v('wool', .92)
+    for a_, b_, sh_ in ((LOW[:-1], HIGH, .80), (HIGH, LOW[1:], 1.)):
+        q = np.stack((a_[:, :-1], a_[:, 1:], b_[:, 1:], b_[:, :-1]), 2).reshape(-1, 4, 3); u = np.broadcast_to(X_/.45, (nr, nc+1)); va = np.broadcast_to(np.linspace(v0, v1, 6)[np.arange(nr) % 5][:, None], (nr, nc)); vb = va+(v1-v0)/10; uv = np.stack((np.stack((u[:, :-1], va), -1), np.stack((u[:, 1:], va), -1), np.stack((u[:, 1:], vb), -1), np.stack((u[:, :-1], vb), -1)), 2).reshape(-1, 4, 2); ix = np.array([[0, 1, 2], [0, 2, 3]]); T_.append(q[:, ix].reshape(-1, 3, 3)); U_.append(uv[:, ix].reshape(-1, 3, 2)); C_.append(np.repeat(np.repeat(tint.reshape(-1, 3)*sh_, 2, 0)[:, None], 3, 1))
+    m.tris('iwweave', np.concatenate(T_), np.concatenate(U_), np.clip(np.concatenate(C_), 0, 1.1)); ny = nr+1; P = LOW+[0, 0, .004]; Y = PY
     for s in (0, -1): drape._fray(m, P[s], np.array([0, -1. if s == 0 else 1., -.05]), WV, np.array([.74, .66, .48]), g, .11, out=np.array([0, 0, 1.]))
     for s in (0, -1): Q = P[:, s]; m.grid('iwweave', np.stack((Q, Q*[1, 1, 0])), np.stack((np.stack((Y[:, 0]/2, np.full(ny, WV.v('wool', .1))), -1), np.stack((Y[:, 0]/2, np.full(ny, WV.v('wool', .14))), -1))), .35, True)
     return m
@@ -193,7 +198,9 @@ def hungnet(seed=0, w=2.2, d=1.3, drop=.55):
 def boat(l, b, d, *a, **k):
     """`works.boat` with its bottom boards laid, so that no water shows in it: a floor a hand over the keel."""
     from lite import cover, works
-    m = works.boat(l, b, d, *a, **k); cover.boards(m, (-l*.34, -b*.30), (1, 0), (0, 1), l*.68, b*.60, .345, W, wide=.19, thick=.03, col=.62, over=.0); return m
+    m = works.boat(l, b, d, *a, **k); cover.boards(m, (-l*.34, -b*.30), (1, 0), (0, 1), l*.68, b*.60, .345, W, wide=.19, thick=.03, col=.62, over=.0); X = np.linspace(-.47, .47, 13); w_ = lambda t: b*.44*(1-abs(2*t)**2.6)
+    for p, q in zip(X, X[1:]): m.quad('iwwood', (p*l, -w_(p), .335), (q*l, -w_(q), .335), (q*l, w_(q), .335), (p*l, w_(p), .335), [(p*l/2, W.v('board1', 0)), (q*l/2, W.v('board1', 0)), (q*l/2, W.v('board1', 1)), (p*l/2, W.v('board1', 1))], .42)          # and the bilge beside them closed to the planking
+    return m
 
 
 def shelf(wide=1.2, deep=.28, high=1.45, seed=0, boards=1):

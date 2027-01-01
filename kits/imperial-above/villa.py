@@ -17,7 +17,7 @@ TIDE = np.array([.46, .54, .32])
 
 def column(high=3.0, r=.19, seed=0, broken=None):
     """A round column with a moulded foot and head on a square tile; broken: the share of it that stands."""
-    m = Mesh(); block(m, (0, 0, 0), (r*3, r*3, .12), arris=.02, seed=seed, skip='b'); L = high-.26; pr = [(h*L, q*r) for h, q in COLUMN if broken is None or h <= broken]; craft.turned(m, (0, 0, .12), (0, 0, 1), pr, STONE, 'a', 14, .96)
+    m = Mesh(); block(m, (0, 0, 0), (r*3, r*3, .12), arris=.02, seed=seed, skip='b'); L = high-.26; k_ = min(L, 2.74); zz = lambda h: h*k_ if h <= .09 else L-(1-h)*k_ if h >= .86 else .09*k_+(h-.09)/.77*(L-.23*k_); pr = [(zz(h), q*r) for h, q in (*COLUMN, (1.01, 1.24)) if broken is None or h <= broken]; craft.turned(m, (0, 0, .12), (0, 0, 1), pr, STONE, 'a', 14, .96)          # its mouldings keep their size however tall it is, and its head bears its cap
     if broken is None: block(m, (0, 0, high-.15), (r*3.1, r*3.1, .15), arris=.025, seed=seed+1, skip='')
     m.solid((0, 0, high*(broken or 1)/2), (r*2.1, r*2.1, high*(broken or 1))); return m
 
@@ -151,19 +151,19 @@ def pipes(n=11, r=(.20, .34), high=(6.5, 11.5), seed=0, foot=-3.4):
     """The rank of the sunken shrine: tall bronze pipes out of the water in two rows, the longest in the middle, each with its cut mouth and lip, held by two bowed bars; green with age, one fallen against its neighbour."""
     m = Mesh(); g = rnd(seed, 551); gap = .92; X = [(i-(n-1)/2)*gap for i in range(n)]; v = (B.v('plate', 0), B.v('plate', 1)) if 'plate' in B.rows else (0, .3)
     for i, x in enumerate(X):
-        k = 1-abs(x)/(X[-1]+.01); h = high[0]+(high[1]-high[0])*k**.8+g.uniform(-.25, .25); q = r[0]+(r[1]-r[0])*k; y = .42*math.cos(i*math.pi)+.0; p = Mesh(); green = lambda z: np.array([.42, .78, .74]) if z < 1.2 else np.array([.56, .84, .76])*g.uniform(.9, 1.1); L = h-foot
+        k = 1-abs(x)/(X[-1]+.01); h = high[0]+(high[1]-high[0])*k**.8+g.uniform(-.45, .45); h = 3.1 if i == 2 else h; q = (r[0]+(r[1]-r[0])*k)*g.uniform(.86, 1.16); lean_ = (g.uniform(-1.6, 1.6), g.uniform(-1.4, 1.4)); y = .42*math.cos(i*math.pi)+.0; p = Mesh(); green = lambda z: np.array([.42, .78, .74]) if z < 1.2 else np.array([.56, .84, .76])*g.uniform(.9, 1.1); L = h-foot
         tube(p, q, 0, L-.45, seed=i, col=lambda zz: np.array([.62, .84, .76]) if zz+foot < 1.0 else np.array([.92, 1., .96]) if (zz+foot) % 3.1 < 1.3 else np.array([1., .98, .90])); craft.turned(p, (0, 0, L-.5), (0, 0, 1), [(0, q*1.02), (.06, q*1.14), (.12, q*1.03), (.34, q*1.05), (.44, q*1.20), (.5, q*1.18)], B, 'plate', 16, np.array([.96, 1., .95]))
         A = np.linspace(0, math.tau, 15); [T.facing(p, 'iwearth', [(q*1.05*math.cos(a), q*1.05*math.sin(a), L-.02), (q*1.05*math.cos(b), q*1.05*math.sin(b), L-.02), (0, 0, L-.3)], (0, 0, 1), None, .08) for a, b in zip(A, A[1:])]
         zm = 3.4-foot*.0+1.2; w = q*.95                                     # its mouth: a cut with a lip over it, turned to the sea
         T.facing(p, 'iwearth', [(-w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.42), (0, -q*1.005, -foot+1.75), (-w*.8, -q*1.005, -foot+1.42)], (0, -1, 0), None, .05); craft.bent(p, [(-w*.85, -q*.92, -foot+1.42), (0, -q*1.20, -foot+1.80), (w*.85, -q*.92, -foot+1.42)], .13, .10, B, 'bar', col=green(2)); craft.bent(p, [(-w*.85, -q*.92, -foot+.98), (0, -q*1.18, -foot+.95), (w*.85, -q*.92, -foot+.98)], .14, .12, B, 'bar', col=green(1))
-        for zc, kk in ((-foot+2.55, 0), (L*.62, 1), (L-1.05, 2)):            # three cast collars: a rope, a row of studs, a wreath of leaves
+        for zc, kk in ((-foot+2.55+.22*math.sin(i*2.3), (0, 2, 1)[i % 3]), (-foot+.30, 1), (L*.62+.3*math.sin(i*1.7), (1, 0)[i % 2]), (L-1.05, 2)):            # three cast collars: a rope, a row of studs, a wreath of leaves
             if zc > L-.7: continue
             p.lathe('iwmetal', (0, 0, zc), [(q*1.0, -.16), (q*1.14, -.14), (q*1.17, -.10), (q*1.10, -.07), (q*1.10, .07), (q*1.17, .10), (q*1.14, .14), (q*1.0, .16)], 14, np.array([1.02, 1., .84])*g.uniform(.85, 1.1), vscale=8., wraps=2); ns = 10
             for j_ in range(ns):
                 v = math.tau*j_/ns; d_ = np.array([math.cos(v), math.sin(v), 0]); c_ = d_*q*1.09+[0, 0, zc]
                 if kk != 2: craft.turned(p, c_, d_, [(0, .050), (.018, .044), (.034, .022), (.040, .004)], B, 'worn', 7, np.array([1.1, 1.05, .8]))
                 else: t_ = np.array([-d_[1], d_[0], 0]); T.facing(p, 'iwmetal', [c_-t_*.055+[0, 0, .10]+d_*.01, c_+d_*.045+[0, 0, -.02], c_+t_*.055+[0, 0, .10]+d_*.01, c_+[0, 0, .24]+d_*.03], d_, [(0, B.v('worn', .2)), (.1, B.v('worn', .5)), (.2, B.v('worn', .2)), (.1, B.v('worn', .9))], np.array([1.1, 1.1, .8]))
-        p.solid((0, 0, L/2), (q*2, q*2, L)); p = T.tilt(p, 0, 7.5) if i == n-2 else p; m.add(p, (x-(.9 if i == n-2 else 0), y, foot))
+        p.solid((0, 0, L/2), (q*2, q*2, L)); p = T.tilt(p, 0, 7.5) if i == n-2 else T.tilt(p, *lean_); m.add(p, (x-(.9 if i == n-2 else 0), y, foot))
     for z in (2.4, 5.2): pts = [(x, .0+.02*math.cos(x), z+.25*math.cos(x/X[-1]*1.5)) for x in np.linspace(X[0]-1.2, X[-1]+(1.2 if z < 3 else .24), 9)]; [craft.bent(m, [(a, b+s*.0, c) for a, b, c in pts], .10, .05, B, 'bar', col=np.array([.62, .74, .60])) for s in (0,)]
     for x0, x1, y0 in ((X[0]-.9, X[-1]+.9, 0),):                             # the head of the shrine's wall, just under the water
         k = round((x1-x0)/1.1); [block(m, (x0+(x1-x0)*(i+.5)/k, y0, -1.0), ((x1-x0)/k-.01, 2.1, 1.30), arris=.07, seed=i, jag=.02, skip='b', col=TIDE*g.uniform(.9, 1.3)) for i in range(k)]
@@ -172,6 +172,8 @@ def pipes(n=11, r=(.20, .34), high=(6.5, 11.5), seed=0, foot=-3.4):
             xp = s*(X[-1]+1.35); [block(m, (xp+g.uniform(-.015, .015), y0, -1.0+.62*j), (1.20, 1.5, .632), arris=.05, seed=j*2+s+5, jag=.02, skip='', col=TIDE*1.2 if j < 2 else g.uniform(.76, 1.04)) for j in range(hh+3)]; zt = -1.0+.62*(hh+3); m.solid((xp, y0, zt/2-.5), (1.2, 1.5, zt+1))
             if s < 0: block(m, (xp, y0, zt), (1.46, 1.76, .16), arris=.04, seed=2, skip=''); block(m, (xp, y0, zt+.16), (1.62, 1.92, .20), arris=.05, seed=3, skip=''); block(m, (xp, y0, zt+.36), (1.1, 1.4, .30), arris=.10, seed=4, skip='')
             else: block(m, (xp-.16, .1, zt), (.74, .9, .34), yaw=.12, arris=.08, seed=6, skip='', jag=.05)
+        for i, (x, y, yaw, w_) in enumerate(((X[2]+.1, .62, .3, .62), (X[-3], -.66, -.2, .74), (X[4]+.3, .78, .5, .5), (X[-2]+.5, .70, 1.2, .56))): block(m, (x, y, .58), (w_, w_*.7, .26), yaw=yaw, arris=.06, jag=.03, seed=i+60, skip='b', col=g.uniform(.7, .95)*WARM)          # what fell from the shrine's head and stayed on the sill
+        L_ = high[0]*.72; q_ = Mesh(); tube(q_, r[0]*.96, 0, L_, seed=77, col=lambda zz: np.array([.66, .88, .80])); craft.turned(q_, (0, 0, L_-.05), (0, 0, 1), [(0, r[0]), (.05, r[0]*1.14), (.12, r[0]*1.02), (.34, r[0]*1.18), (.40, r[0]*1.1)], B, 'plate', 14, .9); q_ = T.tilt(q_, 62, 0); m.add(q_, (X[2]-.1, 1.9, -.9))          # the one that fell: its foot in the silt, its head on the sill
     return m
 
 

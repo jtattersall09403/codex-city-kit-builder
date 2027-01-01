@@ -257,7 +257,8 @@ def ringpost(high=2.1, seed=0):
     """The post in the middle of a beast ring: a hewn trunk in an iron shoe, scored by claws to the height of a man, rings let into it and a length of chain that ends in an open collar."""
     from lite import hollow                                                            # noqa: F401
     m = Mesh(); g = rnd(seed, 291); craft.member(m, (0, 0, -.5), (0, 0, high), .34, .34, W, 'beam0', seed=seed, col=.74); block(m, (0, 0, -.12), (.86, .86, .24), arris=.07, jag=.02, seed=seed, skip='b')
-    for j, (r0, r1, z, n_) in enumerate(((.42, .92, .02, 11), (.92, 1.46, -.15, 16))):          # two worn rings of steps, every second stone cut with a hand's depth of letters
+    craft.turned(m, (0, 0, .10), (0, 0, 1), [(0, .30), (.02, .31), (.09, .29), (.13, .255), (.16, .25)], I, 'plate', 12, .9)          # the shoe it stands in
+    for j, (r0, r1, z, n_) in enumerate(((.27, .92, .02, 11), (.92, 1.46, -.15, 16))):          # two worn rings of steps, every second stone cut with a hand's depth of letters
         for i in range(n_):
             v0, v1 = TAU*i/n_+.008, TAU*(i+1)/n_-.008; h_ = .24; A_ = np.linspace(v0, v1, 4); c_ = g.uniform(.72, 1.04)*WARM; tp = z+h_+g.uniform(-.008, .008); e_ = .03; top_ = [P(x, r1-e_, tp) for x in A_]+[P(x, r0, tp) for x in A_[::-1]]; T.facing(m, 'iwdress', top_, (0, 0, 1), None, c_)
             for x0, x1 in zip(A_, A_[1:]): d_ = P((x0+x1)/2, 1, 0); T.facing(m, 'iwdress', [P(x0, r1-e_, tp), P(x1, r1-e_, tp), P(x1, r1, tp-e_), P(x0, r1, tp-e_)], d_+[0, 0, 1], None, c_*1.08); T.facing(m, 'iwdress', [P(x0, r1, tp-e_), P(x1, r1, tp-e_), P(x1, r1, z-.1), P(x0, r1, z-.1)], d_, None, c_*.86)
@@ -296,7 +297,7 @@ def scaffold(w=3.0, d=2.4, high=4.6, seed=0, tent=True, penned=True):
     if tent:
         z = high+1.75; [works.pole(m, (x, 0, high), (x, 0, z), .04, W, seed=7) for x in (-w/2+.35, w/2-.2)]; works.pole(m, (-w/2+.1, 0, z), (w/2+.1, 0, z), .04, W, seed=8)
         for f in (-1, 1): cover.skin(m, lambda u, t, f=f: np.array([-w/2+.12+(w-.10)*u, f*(.02+(d/2+.26)*t), z+.06-1.02*t**1.08-.15*math.sin(math.pi*t)*(.55+.45*math.sin(u*math.pi*3+1)**2)+.05*math.sin(u*17+f*3)*t]), WV, 'sacking', out=(0, f, .8), both=True, wide=.6, col=np.array([.50, .41, .28]))
-        for f in (-1, 1): E_ = [np.array([-w/2+.12+(w-.10)*u, f*(d/2+.28), z-.96+.05*math.sin(u*17+f*3)]) for u in np.linspace(0, 1, 13)]; drape._fray(m, np.array(E_), np.array([0, .25*f, -1.]), WV, np.array([.42, .34, .22]), g, .09, out=np.array([0, f, 0.])); [craft.rope(m, [E_[k_], (E_[k_][0], f*(d/2+.20), high+.06)], .011, F) for k_ in (1, 4, 8, 11)]
+        for f in (-1, 1): E_ = [np.array([-w/2+.12+(w-.10)*u, f*(d/2+.28), z-.96+.05*math.sin(u*17+f*3)]) for u in np.linspace(0, 1, 13)]; drape._fray(m, np.array(E_), np.array([0, .25*f, -1.]), WV, np.array([.42, .34, .22]), g, .09, out=np.array([0, f, 0.])); [craft.rope(m, [E_[k_], (E_[k_][0], f*(d/2+.20), high+.06)], .011, F) for k_ in (1, 4, 8, 11)]; [craft.turned(m, (E_[k_][0], f*(d/2+.20), high-.02), (0, -.25*f, 1), [(0, .022), (.13, .020), (.15, .030), (.18, .02)], W, 'beam0', 7, .8) for k_ in (1, 4, 8, 11)]
     if penned:
         for x_, y_ in C: craft.member(m, (x_*.82, y_*.82, -.1), (x_*.82, y_*.82, 1.50), .11, .11, W, 'beam0', seed=int(x_*9), col=.62); joinery.finial(m, (x_*.82, y_*.82, 1.50), (0, 0, 1), W, 'knob', r=.06, h=.13)
         for z_ in (.34, 1.08): craft.member(m, (-.42, -d*.41-.03, z_), (.46, -d*.41-.03, z_), .018, .085, I, 'strap', arris=.003); [craft.turned(m, (x_, -d*.41-.035, z_), (0, -1, 0), [(0, .022), (.012, .016), (.018, .003)], I, 'worn', 6) for x_ in (-.34, -.1, .14, .38)]; craft.turned(m, (-.44, -d*.41-.03, z_-.06), (0, 0, 1), [(0, .03), (.12, .03)], I, 'worn', 8)

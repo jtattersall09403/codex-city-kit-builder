@@ -6,27 +6,27 @@
   "flooded-fort-9.jpg"
  ],
  "renders_sha": [
-  "eb508b02c6aec8e428497c165a7124ffa6d676002293bfefc31d35fc39431eb7",
-  "21577d5a1cdedd3558c6f2d7df8d245512c1eea51cc27b566ed7fb261854509c"
+  "3b638ba69911eab778052320a98397dcf43b691387ad63a8e26418fdd0b9d8e0",
+  "abf032b3bed130655607633956dcf56e6d0121f72aca49fa5da3407ff91eb1b8"
  ],
  "whole": {
-  "says": "Ours is a full, credible barrack and mess: hearth, window, corbelled braces, flags, shelves. The study has more depth and layered structure; ours is a box with flat-grained beams and brick planes.",
-  "score": 84
+  "says": "Study richer overhead and in depth: receding vaults on stone piers, hung food, roots. Ours matches it in the flag floor, hearth, corbels and arched openings, but the side walls are flat brick, the ceiling is plain beams and some stone has streaked texture.",
+  "score": 87
  },
  "squares": [
   {
    "square": "A1",
    "shows": "near pier of large dressed blocks with deep dark joints, chamfered arris, brick and stone band beyond",
    "ours": [
-    8.6,
-    2.8,
-    10,
-    8.8
+    0,
+    1.7,
+    2.4,
+    4.2
    ],
-   "render": 2,
-   "there": "rough ashlar pier and a stone ledge at the room's edge",
-   "says": "Near as rich; ours lacks the chamfered arris and the blocks' edges read ragged and uneven",
-   "score": 87
+   "render": 1,
+   "there": "Dressed voussoir door arch with brick around, iron-strapped door, corbel capital",
+   "says": "About as rich: deep chamfered stones and corbels. The upper voussoirs show streaked stretched texture that the study's blocks do not.",
+   "score": 90
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.2
    ],
    "render": 1,
-   "there": "beamed and boarded ceiling with two curved braces on corbels",
-   "says": "Study richer: ribbed brick vaults, roots, end window; ours has flat beams with a repeating diamond grain and an empty ceiling field",
-   "score": 72
+   "there": "Beamed plank ceiling on curved timber braces, brick walls with a tooth course, chimney",
+   "says": "Study richer: layered ribbed vaults in depth, roots, end window. Our timber is good but sparse and the walls under it are flat.",
+   "score": 82
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     4.2
    ],
    "render": 2,
-   "there": "beams, a brace, a line of hung cloths on brick",
-   "says": "Study richer in arch layers and niche window; ours cloths are near flat rectangles, evenly spaced, before a flat brick plane",
-   "score": 74
+   "there": "Beamed ceiling, curved brace, brick wall, line of hung cloths",
+   "says": "Study much richer: ribbed vault, arches within arches, niche window. Ours is one flat brick face under straight beams.",
+   "score": 75
   },
   {
    "square": "A4",
@@ -66,23 +66,23 @@
     4.2
    ],
    "render": 1,
-   "there": "stacked stone corbel, curved timber brace, lantern",
-   "says": "Study richer in massing; ours capital is a few thin plates and the brace a smooth bent bar without pegs or chamfer",
-   "score": 78
+   "there": "Stepped corbel capital carrying an iron-strapped curved brace, lantern, brick",
+   "says": "Nearly as rich as the study's capital and springers, with more variety of material. Less moss and wear.",
+   "score": 92
   },
   {
    "square": "B1",
    "shows": "massive ashlar pier close up with an iron-worn ring of stone, brick beyond",
    "ours": [
-    8.9,
-    1.5,
-    10,
-    7
+    0,
+    5.6,
+    1.4,
+    10
    ],
-   "render": 2,
-   "there": "ashlar pier with mossy blocks, by the big lantern",
-   "says": "Near as rich; shallower joints and no iron fitting, blocks a little lumpy",
-   "score": 88
+   "render": 1,
+   "there": "Ashlar door jamb beside the plank door",
+   "says": "Study richer: massive weathered blocks with deep joints and a stone ring. Our jamb is small blocks with smeared stretched texture on the angled faces.",
+   "score": 75
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.8
    ],
    "render": 1,
-   "there": "hearth with voussoir arch, corbelled ashlar hood with a roundel, crane and pot",
-   "says": "As rich or richer than the study's fire ring; the roundel is faint",
-   "score": 95
+   "there": "Great stone hearth with carved arch, corbelled mantel, roundel, hung pot and fire",
+   "says": "Ours is as rich or richer: carving, corbels and a tall breast against the study's plain brick and fire ring.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     7.2
    ],
    "render": 1,
-   "there": "shelves on corbels with crocks, a cask, ashlar and brick",
-   "says": "Nearly as rich; one cask and no hung cloth or coats against the study's rack, shelves well made",
+   "there": "Three shelves on shaped brackets with crocks, corbel, barrel, ashlar and brick",
+   "says": "Good bracket and wall work; the study is fuller, with a cask rack, hung coats and more layers.",
    "score": 90
   },
   {
@@ -122,8 +122,8 @@
     8
    ],
    "render": 2,
-   "there": "arched leaded window in ashlar reveal, bunk with ladder, chest",
-   "says": "As rich: deep reveal, lattice and coursed ashlar for the pier and tallies",
+   "there": "Carved-stone arched window with lattice and sill over ashlar, between bunks",
+   "says": "The built wall is richer than the study's brick and pier. The tallies add character we lack. Bunk not counted.",
    "score": 95
   },
   {
@@ -136,9 +136,9 @@
     9.4
    ],
    "render": 2,
-   "there": "stepped stone ledges at the wall foot",
-   "says": "Study richer: one clean chamfered plinth and curb; ours is stacked slabs with jagged ends and streaked faces",
-   "score": 82
+   "there": "Coursed ashlar plinth ledge along the wall foot, flags",
+   "says": "Study richer: large pier with a chamfered plinth. Our ledge blocks are square-cut, repetitive and streaked in places.",
+   "score": 85
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "irregular flags with joints and straw",
-   "says": "Near as rich; joints shallower, some stones' texture smeared, no plinth edge",
-   "score": 88
+   "there": "Irregular flags with deep joints, straw and moss, bench",
+   "says": "As rich in form and joints; the study's wet patch gives more variety.",
+   "score": 96
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "irregular flags under trestle table and benches",
-   "says": "Near as rich; flags paler with smeared texture and softer joints",
-   "score": 89
+   "there": "Irregular flags with deep joints under a trestle table",
+   "says": "Equal floor: same depth of joint and stone variety. Furniture not counted.",
+   "score": 97
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     9.4
    ],
    "render": 2,
-   "there": "flags and coursed ashlar behind a bunk",
-   "says": "Built floor and wall nearly as rich; joints softer and flags smeared (bunk not counted)",
-   "score": 90
+   "there": "Flags and ashlar wall foot behind the bunk and chest",
+   "says": "Equal floor and a good wall; bunk and bedding are furniture and not counted.",
+   "score": 96
   }
  ],
- "whole_sha": "49c6f8d81cb2a1dbb454b28396ef7f3f6049258c37d4bc0a3be5ceaf7aa6e817"
+ "whole_sha": "2139ae86a11eb2c29b5809856309a2f21ea1a43da12954fd756079bfec22b551"
 }

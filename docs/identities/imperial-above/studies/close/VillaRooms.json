@@ -7,12 +7,12 @@
   "drowned-street-9.jpg"
  ],
  "renders_sha": [
-  "5dfc551cb58dc813caf8f21fbb2c16fc421486533785104b42aefca93dfdcb57",
-  "e87013f478b4bd3b8fa6fe9088fbddbedcd51835b26f96d1b3aa4502b06a9a0a",
-  "bd7898b03705e71859bbee96e782efd1498b93b6675a1ce05612d2473444a13a"
+  "40df794f09cb6612151d24691f02413b92ffdb3a2178e5411b39ed33f7a8a6c9",
+  "de4d1331d096547870744cbb2522d784fcc3ececa37e69f91340729140d4c115",
+  "cdfa7d86b371b2050f21454ea706bcbdb5bfdae650e4ce1fcabf5198d1a86d34"
  ],
  "whole": {
-  "says": "Ours is as rich or richer in stonework (cornice, window frames, carved hearth) and wall wear; the study is much fuller in hung things, shelves of goods and stacked stores, and has braced timbers, so ours reads more open and sparse.",
+  "says": "Ours is rich in dressed stone, peeling plaster and timber; the study is richer in small hung and shelved things, in the grain and joints of the ceiling planks, and in the weave of rug and textiles",
   "score": 91
  },
  "squares": [
@@ -26,9 +26,9 @@
     4.4
    ],
    "render": 3,
-   "there": "pale stone arch and pier with lantern, frieze, hung cloth",
-   "says": "Arch, frieze and hanging as rich; the study's braced timber post has its equal in the pier and bracket.",
-   "score": 95
+   "there": "stone voussoir arch, painted frieze, peeling plaster with brick, cage lantern",
+   "says": "Study has a heavy timber post with curved braces and cobweb; ours has two lanterns and a blockier, pale arch; stone and wear are as rich",
+   "score": 93
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.0
    ],
    "render": 1,
-   "there": "beamed plank ceiling over a dentil stone cornice",
-   "says": "Ours rich in cornice; study has curved braces, iron hooks with hanging strings, lantern and cobweb, ours bare beams and a dim flat plank field.",
-   "score": 80
+   "there": "ceiling beams, dentilled stone cornice, chain and cage lamp",
+   "says": "Study richer: plank grain and joints, curved brace, iron hooks with strung shells, cobweb; ours ceiling planks are near black and flat, little hangs there",
+   "score": 87
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     2.6
    ],
    "render": 1,
-   "there": "beamed ceiling, hung net, stone cornice",
-   "says": "Near equal; the study's planks show more grain and it hangs a helmet and strings, ours a net only at the edge and planks lost in dark.",
-   "score": 91
+   "there": "ceiling beams, plank boards, stone cornice, hung rope net",
+   "says": "Study richer in the ceiling: our boards between the beams are near black with no readable joints or wear; cornice and net are good",
+   "score": 88
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     4.4
    ],
    "render": 1,
-   "there": "strapped post on stone corbel, cornice, cracked plaster",
-   "says": "Equal: iron straps, corbel, beams and cracked plaster.",
-   "score": 98
+   "there": "beam ceiling, post with iron straps on a stone corbel, frieze, cracked plaster",
+   "says": "Study richer in the curved brace and plank surface; ours corbel and cornice give near the same depth",
+   "score": 92
   },
   {
    "square": "B1",
@@ -82,37 +82,37 @@
     7.6
    ],
    "render": 1,
-   "there": "carved stone arched hearth with chimney beside painted frieze",
-   "says": "Equal or richer: carving, mantel courses and chimney.",
+   "there": "carved stone fireplace with arch, hood, fire and pot",
+   "says": "Ours is richer in form, depth and carving than the niche (the bust is left out)",
    "score": 100
   },
   {
    "square": "B2",
    "shows": "painted frieze wall, shelves of goods, counter with scales and book",
    "ours": [
-    5.6,
-    2.2,
+    6,
+    0.3,
     8.8,
-    10
+    7.5
    ],
    "render": 3,
-   "there": "two bracket shelves with jars over a side table with candles",
-   "says": "Study far richer: full three-tier shelving, scales, tray, book and patterned front; ours two shelves with three pots and a thin table.",
-   "score": 62
+   "there": "three wall shelves on carved brackets with jars and a candle, peeling plaster",
+   "says": "Study richer in fullness and fine goods and in the patterned counter front; our shelf joinery is good but the shelves are thinly filled and nothing patterned stands in its place",
+   "score": 84
   },
   {
    "square": "B3",
    "shows": "ladder stair, window with slatted blind in timber frame, frieze",
    "ours": [
-    7,
-    2.2,
-    8.8,
-    5.9
+    1,
+    1.8,
+    3.2,
+    6.3
    ],
    "render": 1,
-   "there": "stone-framed leaded window with timber frame",
-   "says": "Equal or richer window; the ladder stair is left out.",
-   "score": 100
+   "there": "leaded lattice window in a dressed stone frame, cage lamp",
+   "says": "Stone frame and leading are as rich as the blind and timber frame (the ladder stair is left out); the glass is a little flat",
+   "score": 95
   },
   {
    "square": "B4",
@@ -124,36 +124,36 @@
     6.4
    ],
    "render": 1,
-   "there": "strapped post on corbel, cracked plaster, faded meander, hung weaving",
-   "says": "Cracks and corbel rich; the painted frieze is washed out and broken beside the study's crisp band.",
-   "score": 92
+   "there": "frieze, cracked plaster with bare brick, timber post on a corbel, hung rug, rail",
+   "says": "As rich in wear, edges and relief; the study frieze is a little crisper",
+   "score": 95
   },
   {
    "square": "C1",
    "shows": "niche sill on a plaster wall with cracks and stains",
    "ours": [
-    5.4,
-    0,
-    8.8,
-    5.4
+    0.6,
+    4.4,
+    3.4,
+    8.2
    ],
-   "render": 2,
-   "there": "stone window sill on cracked plaster with exposed brick",
-   "says": "Equal or richer wear and sill.",
+   "render": 1,
+   "there": "window sill, peeling plaster and brick, stone footing, log rack, board floor",
+   "says": "Ours is richer in depth, wear and things",
    "score": 100
   },
   {
    "square": "C2",
    "shows": "carved cabinet side, patterned counter foot, rug on board floor",
    "ours": [
-    0.2,
+    1.2,
     2.8,
-    4.6,
+    5.8,
     7.8
    ],
    "render": 2,
-   "there": "board floor, striped rug, turned finial and rail post",
-   "says": "Boards and finial rich; study has a carved side, woven front and a finely bordered rug, ours a blurred striped rug.",
+   "there": "stair rail with turned balusters and finial, striped rug, board floor, cabinet side (stand-in)",
+   "says": "Study richer in the intricate knotted carpet and woven counter front; our rug is flat stripes; the carved rail is good",
    "score": 86
   },
   {
@@ -166,9 +166,9 @@
     10
    ],
    "render": 3,
-   "there": "rung chair, woven runner, board floor",
-   "says": "Boards equal; the runner's weave is soft and coarse beside the bordered rug.",
-   "score": 92
+   "there": "green striped rug on board floor beside a stone footing",
+   "says": "Study richer in the rug: ours is a soft, low resolution stripe with no pile or border; floor and footing are near equal (bench not counted)",
+   "score": 83
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 3,
-   "there": "one amphora on a stand on board floor beside a stone pier",
-   "says": "Study richer: crate with straw, iron-bound chest and jars together; ours one pot on bare floor.",
-   "score": 68
+   "there": "board floor, stone jamb, amphora and crate (stand-ins)",
+   "says": "Floor near as rich, with less worn edge and grain relief; the loose things are stand-ins and not counted",
+   "score": 92
   }
  ],
- "whole_sha": "68beaa73a6cd648db0cb65c2348dae65b7e8ce2938e4a97315faafe359581d7a"
+ "whole_sha": "96d5bdeb6c88d95796105839e9efce5369be0d695c2b52e31990408853b626ec"
 }
