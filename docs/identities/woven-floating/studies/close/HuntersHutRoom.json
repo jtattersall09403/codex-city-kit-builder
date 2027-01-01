@@ -5,11 +5,11 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "ed43de3e49dda300362d42a519944f648bf8b109442a0e51c0fb34d9aa8bf665"
+  "21a0ab777aed94fc1d3014d60c869d2ff9010c81608da7037da4df8011cf34f1"
  ],
  "whole": {
-  "score": 84,
-  "says": "as full and warm, reed walls and hung things near level; study finer in roof framing, woven floor matting and burlap, shaded pelts; ours floor is red with noisy straw and beds are plain slabs"
+  "score": 87,
+  "says": "as full a hut with more hung goods; study richer in a real roof of purlins and rafters over reed, pelts with fur and shaped edges, creased frayed cloth and a worn floor of cane matting, mud and litter"
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "herb bundles on a cord, rafters, reed wall, pelt corner",
-   "says": "hangings fuller; study roof purlins and bound post head richer, ours leaves are flat printed cards and wall planes smear",
-   "score": 86
+   "there": "leaf and herb bunches, cords, rafter, post",
+   "says": "study richer: thatch courses on purlins and a forked bound post head; ours busy herbs over a roofless stretched reed sheet",
+   "score": 82
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.4
    ],
    "render": 1,
-   "there": "fish, leaf fish, lamp and cord on the reed wall",
-   "says": "as full; study lamp has iron bands and rivets and fish are modelled; ours panes blank and one fish a flat leaf",
-   "score": 86
+   "there": "rafter, pelt top, fish, lamp",
+   "says": "study richer: roof frame of purlins and rafters, banded riveted lamp; ours rafter ends loose and roof is plain",
+   "score": 85
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "lamp, herb bundles on a cord, rafter",
-   "says": "bundles as rich; study roof framing much deeper, ours few rafters on a folded wall skin",
-   "score": 86
+   "there": "lamp, bunches, rafter, window top",
+   "says": "study richer: layered roof timbers with lashings; ours bunches as rich, roof flat",
+   "score": 85
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rafter and post, bound window top, cord",
-   "says": "study richer: purlin roof and woven post wrap; ours a stiff hexagonal hoop at the rafter foot and bare roof",
-   "score": 80
+   "there": "rafter into roped post, window frame",
+   "says": "study richer: purlins, forked post head and thatch; ours one rafter and an angular strap",
+   "score": 84
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     5.4
    ],
    "render": 1,
-   "there": "pelt on a rail, herbs, post, slung mat",
-   "says": "study richer in lashed post and reed grain; ours pelt has a jagged card edge and streaked wall",
-   "score": 84
+   "there": "herbs, hide, rail, roped post",
+   "says": "about as full: ours richer in goods; study richer in the split timber post and hide lacing; ours pelt is flat",
+   "score": 90
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "coil, pelt, trap, basket with floats, reeds, tooth string",
-   "says": "as rich or richer: more modelled gear than the study's square",
-   "score": 95
+   "there": "coil, trap, baskets, rail, fleece",
+   "says": "as full; study richer in mud banked at the wall and pelt on the bed",
+   "score": 92
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "pouch, gourd, hide frame, rolled mat",
-   "says": "frame and mat near; ours pouch a blank lump for the buckled bag, gourd smooth and faceted",
-   "score": 86
+   "there": "satchel, gourd, framed hide",
+   "says": "study richer: stitched leather bag, fine rawhide lacing, fur hide; ours flatter hide and plain bag",
+   "score": 88
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.4
    ],
    "render": 1,
-   "there": "bound window and post with binding",
-   "says": "window as rich; study post rope wrap stands proud, ours a flat band",
-   "score": 88
+   "there": "window frame, roped post, rail",
+   "says": "near level: frame and post well made; study has more split-wood grain and grime",
+   "score": 93
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.6
    ],
    "render": 1,
-   "there": "rolled mats on weave bed with fur cover",
-   "says": "weave and rolls good; study has folded burlap, ours cover edge is a ragged pixel cut-out and roll end angular",
-   "score": 86
+   "there": "bed end, mat roll, blanket, straw",
+   "says": "study richer: tight round mat roll, folded burlap with creases, mud and long straw; ours angular roll and smooth slab",
+   "score": 84
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "table, straw heap, bed edge, red floor",
-   "says": "study richer: burlap and cane matting, mud; ours flat red floor under a noisy heap of stippled straw strips",
-   "score": 68
+   "there": "bed edge, floor straw, basket, table",
+   "says": "study richer: torn cane and burlap matting, mud; ours flat brown ground and card straw",
+   "score": 80
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "table, sacking, straw, bed",
-   "says": "study richer: woven burlap over cane; ours flat cut sacking with a jagged hole and straw strips as noise",
-   "score": 70
+   "there": "table, floor, second bed",
+   "says": "study richer: layered frayed matting with litter, draped burlap; ours hard-edged patches",
+   "score": 80
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "long brown cover on the bed",
-   "says": "study richer: shaded ragged pelt over folded burlap on weave; ours one uniform brown slab that hides the bed",
-   "score": 66
+   "there": "second bed with blanket and throw",
+   "says": "study richer: a real pelt with fur, legs and torn burlap over woven top; ours a slab and a comb-edged strip",
+   "score": 77
   }
  ],
- "whole_sha": "1fe253a1808e4fac3fe83eac11aeb0d52d4634151a33ddb1f77f3680b777da0d"
+ "whole_sha": "efdee2a17a5b63e3c08723e4121521fb49feaa6a8e4424c0e29fbabc74a243e3"
 }

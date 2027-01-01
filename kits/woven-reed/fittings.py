@@ -98,7 +98,7 @@ def berth(P, l=2.1, w=.95, h=.42, seed=0, net=False):
     cover.bundle(m, [V(-l/2+.24, -w/2+.14, h+.11), V(-l/2+.24, w/2-.14, h+.11)], .088, P.fibre, tie=.34, sides=12, seed=seed, col=P.age(.1), rope=.010, row="mat", pinch=.93)
     for s in (-1, 1):                                         # its turns, seen at either end
         y = s*(w/2-.14+.034)
-        craft.rope(m, [V(-l/2+.24+.082*a/(3*TAU)*math.cos(a), y, h+.11+.082*a/(3*TAU)*math.sin(a)) for a in np.linspace(.5, 3*TAU, 26)], .0065, P.fibre, "bark", sides=3, col=.5, tail=False)
+        craft.rope(m, [V(-l/2+.24+.084*a/(4*TAU)*math.cos(a), y, h+.11+.084*a/(4*TAU)*math.sin(a)) for a in np.linspace(.5, 4*TAU, 58)], .0075, P.fibre, "bark", sides=3, col=.62, tail=False)
     m.solid((0, 0, h/2+.02), (l, w, h+.04))
     return m, [dict(role="berth", size=[l, w, 1.2], z=h+.05, head="left")]
 
@@ -156,17 +156,16 @@ def low_table(P, l=1.5, w=.80, h=.34, seed=0, round=False):
         cover.bundle(m, ring, .040, P.fibre, tie=.34, sides=7, seed=seed, col=P.age(.1), rope=0)
         for a in np.arange(7)*TAU/7+.3:                     # lashed down hand by hand
             craft.bind(m, spin(a)*w/2+Z*(h-.035), spin(a+TAU/4), .043, 4, P.fibre, .0085, 8)
-        for z, s in ((h, 1), (h-.05, -1)):
-            q = [spin(a)*w/2*.97+Z*z for a in np.linspace(0, TAU, 24, endpoint=False)]
-            q = q if s > 0 else q[::-1]
-            m.poly(P.fibre.mat, q, [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/w*.9)) for p in q], P.age(.3)*(.30 if s > 0 else .4))
-        R_, y, g = w/2-.004, -w/2+.010, np.random.default_rng(seed+3)                # split cane side by side over it, each of its own length and tone, and a lashed rim
-        while y < R_:
-            b = g.uniform(.030, .044)
-            x = math.sqrt(max(0, R_*R_-min(abs(y), abs(min(R_, y+b)))**2))-.012
-            if x > .05:
-                craft.member(m, (-x, y+b/2, h+.006+g.uniform(0, .004)), (x, y+b/2+g.normal(0, .003), h+.006+g.uniform(0, .004)), b*.90, .016, P.fibre, "bark", end="bark", arris=.004, col=P.age(.1)*g.uniform(.55, 1.05))
-            y += b
+        R_, k_ = w/2-.012, P.fibre.tall("cane")*.46           # its top: cane woven close and drawn tight to the rim, sagging a little toward its middle, rubbed dark where bowls stand
+        rows = max(2, math.ceil(2*R_/k_))
+        for i in range(rows):
+            Y = np.linspace(-R_+2*R_*i/rows, -R_+2*R_*(i+1)/rows, 4)
+            E = np.sqrt(np.maximum(1e-6, R_*R_-Y*Y))
+            G = np.array([[V(x*u, y, h+.004-.012*(1-(x*x*u*u+y*y)/(R_*R_))) for u in np.linspace(-1, 1, 9)] for x, y in zip(E, Y)])
+            C = np.array([[P.age(.15)*(.94-.26*math.exp(-((math.hypot(q[0], q[1])/R_-.5)/.3)**2)*(.6+.4*math.sin(q[0]*9+seed)*math.sin(q[1]*7))-.30*max(0, math.hypot(q[0], q[1])/R_-.90)/.1) for q in r_] for r_ in G])
+            m.grid(P.fibre.mat, G, np.array([[((x*u)/P.fibre.metres*1.9+.2*i, P.fibre.v("cane", .05+.90*(j/3))) for u in np.linspace(-1, 1, 9)] for j, x in enumerate(E)]), C, True)
+        q = [spin(-a)*w/2*.97+Z*(h-.05) for a in np.linspace(0, TAU, 24, endpoint=False)]
+        m.poly(P.fibre.mat, q, [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/w*.9)) for p in q], P.age(.3)*.4)
         m.solid((0, 0, h/2), (w*.75, w*.75, h))
         return m, [dict(role="top", size=[w*.70, w*.70, .6], z=h)]
     for x in (-l/2+.18, l/2-.18):

@@ -3,142 +3,151 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "ed43de3e49dda300362d42a519944f648bf8b109442a0e51c0fb34d9aa8bf665"
+  "21a0ab777aed94fc1d3014d60c869d2ff9010c81608da7037da4df8011cf34f1"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 84,
-   "says": "as full and warm and the wall reed and hung things are near level; floor straw and matting are flat noise, bed covers uniform slabs, pelts unshaded, roof framing and post bindings simpler"
+   "score": 85,
+   "says": "as full as the study or fuller; short in the roof (wall reed runs on up with no courses or purlins), floor as flat glossy brown ground under card straw, flat cut-out pelts and comb-edged throws, rafters ending loose on the wall"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "herb bundles tied on a cord under rafters and reed wall",
+   "shows": "big leaf bundle, two herb bunches, cords, rafter and post",
    "wrong": [
-    "big pale leaves at left are broad flat cards with printed veins, read as paper"
+    "big leaves at the left are flat cards as long as a man's arm, crossing the rope coils"
    ],
-   "small": []
+   "small": [
+    "rafter passes behind the leaves and ends nowhere",
+    "wall reed bends up into the roof as one stretched sheet"
+   ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "rafter, cord, pelt, coil, two hung fish, lamp",
+   "shows": "rafter, hung pelt, rope coil, leaf card, fish, amber lamp",
    "wrong": [
-    "rafter foot ends in an angular ring against the wall, carried by nothing clear"
+    "rafter ends on the pelt top in a ring, carrying nothing",
+    "roof is the wall reed carried upward, with no thatch courses or purlins"
    ],
    "small": [
-    "dark speck on the lamp pane",
-    "brown leaf-like fish is flat"
+    "leaf-shaped card hung as a fish reads flat",
+    "lamp shows a dark blot",
+    "stand-in: fish size fair"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "lamp, hung bundles on a cord, rafter, window top",
+   "shows": "lamp, three hung bunches, rafter, window top",
    "wrong": [],
    "small": [
-    "lamp panes are smooth with no iron detail"
+    "white bunch reads as a blown-out white card",
+    "roof stretched and unbroken",
+    "rafter end stops short on the wall"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "rafter crossing a post, window frame of bound reed",
+   "shows": "crossing rafter into a roped post, window rim",
    "wrong": [
-    "lashing at the rafter is a stiff hexagonal hoop standing off the wood, not rope wound tight"
+    "rafter pushes into the post through a flat angular tan strap"
    ],
-   "small": []
+   "small": [
+    "post rope is a stack of separate rings"
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "heavy rope coils, rolled mat slung from a rail",
+   "shows": "rope coils, rail, rolled fringed mat, post",
    "wrong": [
-    "mat fringe is a pixel-stepped cut-out",
-    "rope coils run through one another and the bundles above"
+    "rope coils and leaves hang through one another in a dark tangle, on no peg"
    ],
    "small": [
-    "mat end is a black disc"
+    "mat fringe is a pixel-edged card"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "pelt, coil, hung eel trap, baskets, bed end",
-   "wrong": [
-    "blanket edge is torn into jagged pixel steps"
-   ],
+   "shows": "pelt, coil, fish trap, baskets, fleece on the bed",
+   "wrong": [],
    "small": [
-    "stand-in: lidded basket and baskets"
+    "throw edge is a ragged pixel card",
+    "striped basket band is a smeared pattern",
+    "trap floats hang in the reed basket",
+    "stand-in: baskets"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "hung pouch and gourd, hide laced on a small frame, rolled mat",
-   "wrong": [
-    "pouch is a blank smooth lump with a stick for a buckle"
-   ],
+   "shows": "satchel, gourd, hide on a lacing frame, white jug",
+   "wrong": [],
    "small": [
-    "gourd is a smooth orange faceted shape",
-    "stand-in: tied sack"
+    "hide has one dark stripe and a sawtooth edge, flat as card",
+    "stand-in: white jug, very large and pale for the room",
+    "stand-in: gourd and satchel"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "window frame, post with a binding, reed wall",
+   "shows": "window rim, roped post, cane wall",
    "wrong": [],
    "small": [
-    "post binding is a flat band with little rope in it"
+    "rail passes into the post with no lashing"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed end with rolled mat and fur",
+   "shows": "bed end, rolled mat, red blanket, straw",
    "wrong": [
-    "fur edge is a ragged pixel cut-out"
+    "red blanket is a thick smooth slab wrapping the bed and running down into the floor"
    ],
    "small": [
-    "roll end is an angular spiral"
+    "bed roll spiral is an angular hexagon coil"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "floor straw, basket on its side, table",
+   "shows": "floor straw, basket, low table with knife",
    "wrong": [
-    "straw is a heap of flat crossed strips with stippled pixel patches, reads as noise",
-    "floor under it is flat red-brown with no weave or earth grain"
+    "floor is a flat glossy red-brown sheet with straw as crossed cards and pixel patches"
    ],
    "small": [
-    "stand-in: knife"
+    "stand-in: knife large",
+    "pale straw card at the front has square pixel edges"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "table, floor matting patch, straw, bed",
+   "shows": "table, jug, second bed, mats and straw",
    "wrong": [
-    "sacking on the floor is a flat cut patch with a jagged star-shaped hole in its edge",
-    "straw strips float over the mat and each other"
+    "floor mats are flat cut shapes with hard polygon edges on the glossy brown ground"
    ],
    "small": [
-    "stand-in: knife"
+    "blanket on the bed is one heavy slab to the floor"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "long bed cover against the reed wall",
+   "shows": "second bed with a brown blanket and pale fringed throw",
    "wrong": [
-    "bed cover is one uniform brown slab, no folds, pelt or second cloth, with ragged pixel edges"
+    "pale throw is a flat comb-edged card that reads as a doormat or straw, neither pelt nor cloth"
    ],
-   "small": []
+   "small": [
+    "blanket hides the whole bed frame"
+   ]
   }
  ],
  "enough": "one small hut seen whole from its door"

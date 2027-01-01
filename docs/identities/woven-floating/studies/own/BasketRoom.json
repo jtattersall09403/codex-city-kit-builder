@@ -3,127 +3,135 @@
   "tower-and-shell-6.jpg"
  ],
  "renders_sha": [
-  "337d05ba96dafaf8ed31ed3a5d385a27c2d8fd99227c57ba0b4ebfd70b64dab2"
+  "5d3e42c3909e6bc14576c3f8ddb40cfc02e7a22a0a95aa8bcac0f3429ae71262"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "nearly as full and well made; short in the flat torn-edge fur, a rack with no fire, water with no surface and plainer table and floor goods"
+   "score": 91,
+   "says": "as rich in the woven wall, posts, beds and well as the study; short in comb-edged flat throws and pelt, a floor of loose straw cards, angular rope wraps on the well and fewer hung nets and shelves"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "woven diamond wall, round window, a wall post and a net end",
-   "wrong": [
-    "the net end hangs from a dark ribbed knob floating off the wall, on no post or hook"
-   ],
-   "small": []
+   "shows": "woven diamond wall, post, rail, window top with a loose slat",
+   "wrong": [],
+   "small": [
+    "slat across the window top is a bare grey board",
+    "woven pattern repeats evenly over the whole wall"
+   ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "hung fishing net with floats, glass lamp, hide and herb bundles",
-   "wrong": [
-    "a dark grid patch lies on the net as a second flat sheet with a hard edge, reading as a fault"
-   ],
+   "shows": "lamp, pelt on the wall, posts, herb line",
+   "wrong": [],
    "small": [
-    "the lamp hangs with no cord seen in this square"
+    "lamp shows a hard triangle inside",
+    "herb cord starts at a knob on bare wall",
+    "a soft dark band falls down the wall"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "window, wall posts, string of herbs and net floats",
+   "shows": "upper window, post, herb line, string of pale floats over a thin net",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: herbs fair",
+    "float net is a few thin lines and reads as balls on sticks"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "wall post, weave and lamp",
+   "shows": "lamp, curved lashed post, woven wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "post is cut by the lamp, which hangs from nothing in view"
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "woven wall with barred window and rail",
-   "wrong": [],
+   "shows": "barred oval window, slat rail across it, gourd, tooth string",
+   "wrong": [
+    "a grey slat rail runs across the window with dark flat shells hung against the panes, reading as stuck on the glass"
+   ],
    "small": [
-    "rail pieces overlap with an offset end"
+    "two rail pieces below overlap with a step",
+    "stand-in: gourd"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "hide, fish smoking rack over a pot, beds",
-   "wrong": [
-    "no fire or embers under the smoking rack"
-   ],
+   "shows": "pelt, fur on a bed, drying rack over a tub, second bed",
+   "wrong": [],
    "small": [
-    "hide is a flat sheet with a cut jagged outline and little fur",
-    "stand-in: hung fish are stacks of brown ribbed discs"
+    "stand-in: four dried fish read as brown pods",
+    "no hearth under the rack, only a tub",
+    "pelt is flat with a sawtooth edge"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "bed with red blanket, basket jar, coiled ropes, hung goods",
+   "shows": "bed, tall basket, ladder head, long poles, hung coils and satchel",
    "wrong": [],
    "small": [
-    "corner reads dim and flat"
+    "long poles rise to end loose among the hung things",
+    "stand-in: baskets, satchel, gourd"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "curved wall post, weave, bed end and window",
+   "shows": "curved post, rail, woven wall, window edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "basket of reeds, baskets, bread and a low table",
+   "shows": "reed bundle in a basket, tipped baskets, bed end, table edge",
    "wrong": [],
    "small": [
-    "stand-in: lying basket and baskets sit on one another closely"
+    "tipped basket lies in the middle of the goods as if knocked over",
+    "stand-in: eggs or roots"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "low slatted table with a round mat on a woven rug",
-   "wrong": [
-    "table slats end ragged and stick out unevenly past the round rim, with gaps"
-   ],
+   "shows": "slatted round table with a pale shell dish, round mat, straw floor",
+   "wrong": [],
    "small": [
-    "floor straw reads as loose scatter, not laid reed"
+    "loose straw floor is crossed flat cards with pixel edges",
+    "stand-in: dish large and flat"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "reed rimmed well with ladder and green water wall",
-   "wrong": [
-    "the well shows no water surface, only a flat green slatted face"
-   ],
+   "shows": "well ringed by lashed straw bundles, ladder head and rungs",
+   "wrong": [],
    "small": [
-    "rim straw is scratchy"
+    "rope wraps are thick angular rings",
+    "no water seen, the shaft is a flat green striped wall"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed with a fur cover on a bench beside the well",
+   "shows": "bed with dark blanket and pale fringed throw, straw floor",
    "wrong": [
-    "the bed fur is a flat sheet with a torn paper edge"
+    "pale throw is a flat comb-edged card that reads as a straw doormat, neither pelt nor cloth"
    ],
    "small": [
-    "floor straw is noisy crossing strokes"
+    "blanket falls as one smooth slab"
    ]
   }
  ],

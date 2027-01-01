@@ -43,6 +43,14 @@ def one(k):
             q[..., 0] -= .28*gx; q[..., 1] += .28*gy
             q /= np.linalg.norm(q, axis=-1, keepdims=True)
             n = Image.fromarray(((q+1)*127.5).clip(0, 255).astype("u1"))
+        if k == "WrFaces":                                  # paint a generation old: duller, smoke in every cut, worn to the wood where a hand takes hold
+            S = d.width
+            n_ = lambda s, lo, hi, b: field.noise(s, lo, hi, b, shape=(S, S))
+            a = (np.asarray(d, "f4")/255)**2.2
+            lum = a.mean(-1, keepdims=True)
+            soot = field.ease(n_(51, 2, 20, 1.4)+.5*n_(52, 30, 300, .8), .0, 1.8)[..., None]
+            a = (a*.72+lum*.28*np.array([1.08, 1., .86]))*(1-.52*soot*np.array([.8, .92, 1.]))*(1+.16*n_(53, 60, 700, .5)[..., None])*.80
+            d = Image.fromarray((np.clip(a, 0, 1)**(1/2.2)*255).astype("u1"))
         g = np.asarray(d.convert("L"), "f4")/255
         d.save(OUT/f"{k}_d.png", compress_level=1)
         d.save(OUT/f"{k}.png", compress_level=1)

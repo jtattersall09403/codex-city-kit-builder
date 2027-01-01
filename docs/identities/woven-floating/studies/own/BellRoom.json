@@ -3,53 +3,54 @@
   "book-bells-6.jpg"
  ],
  "renders_sha": [
-  "8ea0301475c04ac6244b629b1c4975b495c88d73ff606b7e2545bb898042ba2c"
+  "0221b6807d2e84d501399e224543e11cacad6b7ac0187b742e7746bec223461a"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 93,
-   "says": "full and rich; torn mat backing and a loose stick at the mouth, mat with no fringe and a duller weave, flat speckle wear and stepped frieze edges"
+   "score": 94,
+   "says": "rich round room; jagged flat frieze, mat without fringe, torn backing and a loose stick at the shut mouth"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "painted frieze of boats, birds and figures, shelf top with books, clay wall",
-   "wrong": [],
+   "shows": "painted frieze, clay mouldings, shelf top",
+   "wrong": [
+    "the frieze edge is a ragged stair-stepped cut, like torn pixels"
+   ],
    "small": [
-    "frieze top and bottom edges are hard stepped cut-outs",
-    "stand-in: books are plain blocks"
+    "paint lies flat and bright"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "frieze, hanging faceted lantern, dome rib, shelf top",
-   "wrong": [],
-   "small": [
-    "frieze top and bottom edges are hard stepped cut-outs",
-    "wear on the paint is flat speckle"
-   ]
+   "shows": "frieze, hide lantern, cracked dome",
+   "wrong": [
+    "the frieze edge is a ragged stair-stepped cut, like torn pixels",
+    "a thin dark stick stands on the bare wall, held by nothing"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "two lanterns before the frieze, dome with thin cracks",
-   "wrong": [],
-   "small": [
-    "frieze top and bottom edges are hard stepped cut-outs",
-    "dome cracks are thin flat lines"
-   ]
+   "shows": "frieze between two lanterns",
+   "wrong": [
+    "the frieze edge is a ragged stair-stepped cut, like torn pixels"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "lantern on a rope, frieze, book shelf top",
-   "wrong": [],
+   "shows": "frieze, lantern on rope, shelf tops",
+   "wrong": [
+    "the frieze edge is a ragged stair-stepped cut, like torn pixels"
+   ],
    "small": [
-    "frieze top and bottom edges are hard stepped cut-outs",
     "stand-in: book stacks are plain blocks"
    ]
   },
@@ -94,36 +95,36 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "foot of the shelf unit, foot of the mouth ring, mat edge",
+   "shows": "shelf foot, mouth foot, mat on clay floor",
    "wrong": [],
    "small": [
-    "short brown stubs under the ring read as teeth",
-    "mat edge is a plain cord with no fringe"
+    "mat edge is a plain piping with no fringe",
+    "shelf lashings are open hooks standing off the poles"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "woven mat, chair legs, clay floor",
+   "shows": "woven mat and chair leg",
    "wrong": [],
    "small": [
-    "mat is flat with a plain edge"
+    "mat has no fringe"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "chair, desk legs, woven mat",
+   "shows": "chair, mat, shelf foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "foot of the right shelves, clay floor, mat edge",
+   "shows": "low shelves and mat edge",
    "wrong": [],
    "small": [
-    "mat edge is a plain cord with no fringe"
+    "lower shelves are nearly empty and dark"
    ]
   }
  ],

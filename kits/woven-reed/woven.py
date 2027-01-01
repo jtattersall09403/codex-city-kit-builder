@@ -885,7 +885,8 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
         E = np.array([[spin(a)*(R+.08)*q+Z*(.035*max(0, q-.72)*(1+math.sin(a*7+seed))-.006*g_(q*math.cos(a)*9, q*math.sin(a)*9)) for a in A_] for q in Q_])
         way_ = lambda p: math.exp(-(((p[0]*math.sin(d0)-p[1]*math.cos(d0))/.45)**2))*(1 if p[0]*math.cos(d0)+p[1]*math.sin(d0) > -.6 else .3)
         C_ = np.array([[V(.50, .44, .38)*(.45+.35*g_(p[0]*2, p[1]*2)+.35*way_(p)-.22*max(0, q-.6)/.4) for p in r_] for q, r_ in zip(Q_, E)])
-        m.grid(P.earth, E, E[..., :2]/2.2, C_, True, flip=True)
+        if P.mud: m.grid(P.mud, E, E[..., :2]/1.7, np.clip(C_*1.75*V(1., 1.06, 1.14), 0, 1), True, flip=True)          # mud, with the straw and the heels that went into it
+        else: m.grid(P.earth, E, E[..., :2]/2.2, C_, True, flip=True)
     elif floor:
         cover.skin(m, lambda u, t: V((2*u-1)*math.sqrt(max(0, (R+.14)**2-((2*t-1)*(R+.14))**2)), (2*t-1)*(R+.14), 0), P.fibre, "reed", (0, 0, 1), wide=1.4, high=.19, col=P.age(age+.15)*.60, seed=seed)
         if floor == "mat":
@@ -944,10 +945,8 @@ def torn_mat(m, P, at, yaw, w, d, z=.012, seed=0, row_tone=.8):
     m.grid(st.mat, G, UV, C, True)
     rim = [*G[0], *G[1:, -1], *G[-1, -2::-1], *G[-2:0:-1, 0], G[0, 0]]          # its edge has a thickness, and curls where feet have caught it
     cover.bundle(m, [q+Z*.006 for q in rim], .011, st, tie=.45, sides=4, row="bark", col=P.age(.5)*row_tone*.7, rope=0, pinch=.9, seed=seed)
-    from lite import drape
     for j in (0, k):                                         # its warp let out at both ends
-        e = np.array([G[j, 0]+(G[j, -1]-G[j, 0])*t for t in np.linspace(0, 1, max(4, round(w/.14)))]); i_ = np.linspace(0, n, len(e)); e = np.stack([np.interp(i_, np.arange(n+1), G[j, :, q]) for q in range(3)], 1)
-        drape._fray(m, e+Z*.006, np.broadcast_to(y*(1 if j else -1)+Z*.03, e.shape), P.weave, P.age(.45)*row_tone*.85, g, g.uniform(.09, .14), out=Z*.2)
+        fringe(m, P, G[j]+Z*.006, lambda p, j=j: y*(1 if j else -1), g.uniform(.07, .11), seed+j, P.age(.3)*row_tone)
 
 
 def rafters(m, P, T, z, top, n=9, seed=0, age=.6):
@@ -974,10 +973,29 @@ def round_mat(m, P, R, z=.014, age=.1, seed=0):
         G = np.array([[V(x*k, np.clip(y, -R, R), z) for k in K_] for x, y in zip(X, Y)])
         m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in K_] for x, y in zip(X, Y)]), np.array([[P.age(age+.2)*(.84-.07*(i % 2))*(.86+.17*math.sin(q[0]*2.3+seed)*math.sin(q[1]*1.9+2*seed)-.20*math.exp(-((math.hypot(q[0], q[1])/R-.45)/.22)**2)*(.5+.5*math.sin(math.atan2(q[1], q[0])*2+seed))) for q in r] for r in G]), True)
     cover.bundle(m, [spin(a)*R+Z*(z+.001) for a in np.linspace(0, TAU, 21)], .012, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
-    from lite import drape                                    # its ends are let out all round, worn away in places
-    g, E_ = np.random.default_rng(seed+3), np.linspace(0, TAU, max(24, round(TAU*R/.16))+1)
-    ring = np.array([spin(a)*(R+.004)+Z*(z+.012) for a in E_[::-1]])
-    drape._fray(m, ring, ring*[1, 1, 0]/R+Z*.02, P.weave, P.age(age+.1)*.80, g, .10, out=Z*.2)
+    fringe(m, P, [spin(a)*(R+.006)+Z*(z+.010) for a in np.linspace(0, TAU, 120)], lambda p: unit(p*[1, 1, 0]), .075, seed, P.age(age+.1))
+
+
+def fringe(m, P, edge, out, long, seed=0, col=1., every=.026):
+    """The warp of a mat let out along an edge, in small ties of three ends, as it was finished off the loom; worn short or gone in places. out(p): away from the mat. 6 triangles a tie."""
+    g, E = np.random.default_rng(seed+3), np.asarray(edge, float)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]
+    v = float(P.fibre.v("reed", .5))
+    worn = g.uniform(0, 1, max(3, int(s[-1]/.3)+2))
+    for k in np.arange(every/2, s[-1], every):
+        w_ = np.interp(k/.3, np.arange(len(worn)), worn)
+        if g.random() < .05+.5*(w_ > .86):
+            continue
+        p = np.array([np.interp(k, s, E[:, i]) for i in range(3)])
+        o = np.asarray(out(p), float)
+        x = np.cross(Z, o)
+        for j in (-1, 0, 1):
+            d, r = unit(o+x*(j*.16+g.normal(0, .10))), .0026
+            l, q = long*(1-.45*w_)*g.uniform(.7, 1.15), p+x*j*.005
+            n = np.cross(Z, d)*r
+            tri = [q-n, q+n, q+d*l-Z*(q[2]-.006)*.7]
+            tri = tri if np.cross(tri[1]-tri[0], tri[2]-tri[0])[2] > 0 else [tri[1], tri[0], tri[2]]
+            m.tris(P.fibre.mat, tri, [(0, v), (.01, v), (.005, v+.01)], np.asarray(col, float)*np.ones(3)*g.uniform(.62, 1.05))
 
 
 def _porch_inside(m, P, d, R, a, age, seed):

@@ -47,6 +47,7 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.30, tone
     The berth's head is at -x, its front at -y. 1,700 triangles."""
     m, g = Mesh(), np.random.default_rng(seed+19)
     dye, band = (np.asarray(c)*(1. if tone is None else .72) for c in DYES[row])
+    over = min(over, h-.06)                                  # it hangs, and never lies on the floor
     L_, run, top = l*(long+.05), w-.08+over, h+.056
     n, k = 38, 20                                           # along the berth from its head end, and from the wall to the fringe
     stripes = ((.10, .15), (.18, .20), (.24, .29))
@@ -94,7 +95,7 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     way = way or (lambda x, y: Z)
     if shaggy:                                               # long hair, for what lies where one sleeps or sits (drape.fur)
         t = np.asarray(tone, float)
-        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.52+V(.10, .085, .06)), seed=seed, long=.085, n=36, lift=.008)
+        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.40+V(.055, .045, .030)), seed=seed, long=.085, n=36, lift=.008)
         return m
     at_ = _cell("skin")
     t = np.asarray(tone, float)
@@ -168,7 +169,7 @@ def _coil(m, P, at, r=.17, seed=0, n=4):
     g = np.random.default_rng(seed)
     for i in range(n):
         k, d = r*g.uniform(.86, 1.10), g.uniform(-.02, .02)
-        craft.rope(m, [at+V(k*math.sin(a)*.72+d, -.035-.016*i+.01*math.sin(3*a), -k*1.25+k*1.25*math.cos(a)) for a in np.linspace(0, TAU, 14)], .012, P.fibre, sides=4, col=g.uniform(.7, 1.), tail=False)
+        craft.rope(m, [at+V(k*math.sin(a)*.72+d, -.035-.016*i+.01*math.sin(3*a), -k*1.25+k*1.25*math.cos(a)) for a in np.linspace(0, TAU, 21)], .011, P.fibre, sides=5, col=g.uniform(.7, 1.), tail=False)
     craft.bind(m, at-Z*r*.55+V(0, -.05, 0), V(1, .1, 0), .045, 4, P.fibre, .011)
 
 
@@ -338,7 +339,7 @@ def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
         if g.random() < .9:
             if k == "fish":
                 hang(m, ("HungFish0", "HungFish3", "HungFish1")[i % 3], p, yaw+(TAU/4 if i % 3 < 2 else 0)+g.uniform(-.4, .4))
-            elif k == "herb": hang(m, f"HungHerb{(seed+i) % 4}", p, g.uniform(0, TAU))
+            elif k == "herb": hang(m, f"HungHerb{(4, 1, 2, 3)[(seed+i) % 4]}", p, g.uniform(0, TAU))
             elif k == "leaves": _leaf(m, P, p, yaw, seed+i)
             elif k == "cloth":
                 w_ = g.uniform(.17, .24)/L                      # washing, thrown over the cord and pulled straight by a wet hand
@@ -508,10 +509,17 @@ def scrolls(P, r=.17, h=.34, n=9, seed=0):
     for i in range(n):
         a, d = i*2.4, r*.62*math.sqrt((i+.5)/n)
         p, q = spin(a)*d+Z*.05, spin(a)*(d+.09)+Z*g.uniform(h+.14, h+.32)
-        R = g.uniform(.017, .028)
-        cover.bundle(m, [p, (p+q)/2, q], R, P.skin, tie=9, sides=7, row="bone", col=V(.80, .68, .48)*g.uniform(.7, 1.), rope=0, pinch=1., seed=i)
-        if i % 3 == 0:
-            craft.bind(m, (p+2*q)/3, unit(q-p), R*1.02, 2, P.cloth if False else P.fibre, .006, sides=5, col=.8)
+        R, f = g.uniform(.019, .030), unit(q-p)               # a sheet wound on itself: its last edge stands off, its end shows the turns, a cord round it
+        x = unit(np.cross(f, V(.3, .9, .1)))
+        y = np.cross(f, x)
+        turn, c = np.linspace(0, TAU*1.06, 15), V(.80, .66, .45)*g.uniform(.72, 1.05)
+        ring = lambda o, e, k=1.: [o+(x*math.cos(t)+y*math.sin(t))*R*k*(1+.16*max(0, t/TAU-.55)/.5) for t in turn]
+        G = np.array([ring(p, 0), ring((p+q)/2, 0, .97), ring(q, 0)])
+        m.grid(P.skin.mat, G, np.array([[(.13*i+t*R/2, P.skin.v("hide", .2+.25*e)) for t in turn] for e in (0, .5, 1)]), np.array([[c*(.80+.16*math.cos(t*2+i))*w for t in turn] for w in (.5, .9, 1.05)]), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-p) < 0))
+        E = np.array([ring(q-f*.0, 0), ring(q-f*.012, 0, .15)])
+        m.grid(P.skin.mat, E, np.array([[(.1+t*.004, P.skin.v("hide", .2+.02*e)) for t in turn] for e in (0, 1)]), np.array([[c*w]*len(turn) for w in (.55, .12)]), True, flip=bool(np.cross(E[0, 1]-E[0, 0], E[1, 0]-E[0, 0]) @ f < 0))
+        craft.rope(m, [q+f*.001+(x*math.cos(t)+y*math.sin(t))*R*.93*t/(3*TAU) for t in np.linspace(1., 3*TAU, 26)], .0018, P.fibre, "bark", sides=3, col=V(.9, .78, .56), tail=False)
+        craft.bind(m, (p+2*q)/3, f, R*1.06, 2, P.fibre, .005, sides=8, col=V(.8, .35, .25) if i % 2 else .8)
     m.solid((0, 0, h/2), (2*r, 2*r, h))
     return m
 
@@ -599,25 +607,26 @@ def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36)
     """Loose reed underfoot: cards of strewn straw and dust, with a few modelled stems among them. where(g): (x, y), or None to leave it out.
     held(x, y): is there floor there? A card is laid only where its whole square is borne."""
     g = np.random.default_rng(seed)
-    if P.straw:
+    if P.straw:                                              # dust and short chaff, thin and dark, lying in the weave
         from sheets import strewn
-        q = [p for p in (where(g) for _ in range(round(n*.5))) if p is not None and (held is None or all(held(p[0]+a*size*.5, p[1]+b*size*.5) for a in (-1, 1) for b in (-1, 1)))]
-        strewn.lay(m, P.straw, [(*p, .0) for p in q], size, .020, seed, col=np.clip(P.age(.35)*(tone*1.55), 0, 1.))
-        n = n//6
-    v = P.fibre.v("thatch", .15), P.fibre.v("thatch", .5)
-    for i in range(n):
-        q = where(g)
-        if q is None:
+        q = [p for p in (where(g) for _ in range(round(n*.16))) if p is not None and (held is None or all(held(p[0]+a*size*.5, p[1]+b*size*.5) for a in (-1, 1) for b in (-1, 1)))]
+        strewn.lay(m, P.straw, [(*p, .0) for p in q], size, .020, seed, col=np.clip(P.age(.35)*(tone*1.10), 0, 1.))
+    v0, heaps = float(P.fibre.v("reed", .5)), [q for q in (where(g) for _ in range(max(2, n//22))) if q is not None]
+    n = round(n*1.25)
+    for i in range(n):                                        # and the reeds themselves, one by one: long ones dropped singly, more of them where somebody sat and split them
+        near = heaps and g.random() < .55
+        q = where(g) if not near else tuple(np.asarray(heaps[int(g.integers(len(heaps)))])+g.normal(0, .20, 2))
+        if q is None or held is not None and not held(*q):
             continue
-        p, d = V(*q, .020), spin(g.uniform(0, TAU))
-        for k in range(1+(i % 4 == 0)*4):                     # a stem, or a wisp of five
-            e = spin(math.atan2(d[1], d[0])+g.normal(0, .35 if k else 0))
-            l, r, s = g.uniform(*long), g.uniform(*thick), np.cross(Z, e)
-            c = p+V(*g.normal(0, .03, 2), 0)*(k > 0)
-            a, b, t = c-e*l/2, c+e*l/2+Z*g.uniform(0, .012), P.age(g.uniform(.1, .8))*tone*g.uniform(.8, 1.7)
-            for w0, w1 in ((-1, 0), (0, 1)):
-                u = [a+s*r*w0+Z*(.010*(w0 == 0)), b+s*r*w0+Z*(.010*(w0 == 0)), b+s*r*w1+Z*(.010*(w1 == 0)), a+s*r*w1+Z*(.010*(w1 == 0))]
-                m.quad(P.fibre.mat, *u, [(0, v[0]), (l/2, v[0]), (l/2, v[1]), (0, v[1])], t)
+        l, r, a = g.uniform(.16, .70)**1.15, g.uniform(.0022, .0052), g.uniform(0, TAU)
+        d, s_ = spin(a), spin(a+TAU/4)
+        if held is not None and not (held(q[0]+d[0]*l/2, q[1]+d[1]*l/2) and held(q[0]-d[0]*l/2, q[1]-d[1]*l/2)):
+            continue
+        bow, lift, t = g.normal(0, .05)*l, .016+.016*g.random()+.010*near, P.age(g.uniform(.05, .7))*tone*g.uniform(1.1, 2.3)
+        X = [V(*q, lift)+d*l*(e-.5)+s_*bow*4*e*(1-e)+Z*(.010*near*math.sin(e*3+i)) for e in (0, .5, 1)]
+        for sd in (-1, 1):                                    # two sides to a round stem
+            G = np.array([[x+s_*sd*r-Z*r*.6, x+Z*r*.7] for x in X])
+            m.grid(P.fibre.mat, G, np.array([[(e*l/2, v0+.004*sd), (e*l/2, v0)] for e in (0, .5, 1)]), np.array([[t*.62, t]]*3), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
     return m
 
 
@@ -689,9 +698,9 @@ def rolls(P, n=3, l=1.3, r=.10, seed=0, row="hide"):
         for x in (-k*.28, k*.28):
             craft.bind(m, V(x, y, z), V(1, 0, 0), r*.98, 3, P.fibre, .010)
         for s in (-1, 1):                                    # the turns of it, at either end
-            t = np.linspace(.3, 3*TAU, 30)
-            q = [V(s*(k/2+r*.36), y+r*.92*a/(3*TAU)*math.cos(a), z+r*.92*a/(3*TAU)*math.sin(a)) for a in t]
-            craft.rope(m, q, .007, P.fibre, "bark", sides=3, col=.35, tail=False)
+            t = np.linspace(.5, 4*TAU, 58)
+            q = [V(s*(k/2+r*.36), y+r*.94*a/(4*TAU)*math.cos(a), z+r*.94*a/(4*TAU)*math.sin(a)) for a in t]
+            craft.rope(m, q, .0075, P.fibre, "bark", sides=3, col=.55 if row != "hide" else V(.40, .25, .15), tail=False)
     m.solid((0, 0, r*1.3), (l, r*4, r*2.6))
     return m
 

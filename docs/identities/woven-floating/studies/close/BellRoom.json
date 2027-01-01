@@ -5,11 +5,11 @@
   "book-bells-6.jpg"
  ],
  "renders_sha": [
-  "8ea0301475c04ac6244b629b1c4975b495c88d73ff606b7e2545bb898042ba2c"
+  "0221b6807d2e84d501399e224543e11cacad6b7ac0187b742e7746bec223461a"
  ],
  "whole": {
-  "says": "full rich room; short in mat with no fringe and faint weave, flat frieze wear, torn backing and loose stick at the sealed mouth",
-  "score": 93
+  "says": "full rich room; short in the mat with no fringe and weaker weave, frieze wear flat with stepped edges, torn backing and loose stick at the shut mouth",
+  "score": 94
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.0
    ],
    "render": 1,
-   "there": "painted frieze of boats, birds and figures, clay roll mouldings, cracked clay wall, shelf top",
-   "says": "study richer: paint flaked and broken with deep cracks; ours crisp flat paint with speckle wear and stepped edges",
-   "score": 91
+   "there": "painted frieze of boats and birds, round mouldings, cracked clay",
+   "says": "drawing rich; study paint flaked into deep cracks, ours edges are stair-stepped pixels and the paint lies flat and bright",
+   "score": 90
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     2.8
    ],
    "render": 1,
-   "there": "faceted lantern on a cord, frieze, mouldings, dome with thin cracks",
-   "says": "lantern as rich; study's cracked dome plaster and worn paint richer",
+   "there": "frieze, faceted hide lantern, mouldings, cracked dome",
+   "says": "lantern as rich; frieze edge jagged and wear shallow",
    "score": 92
   },
   {
@@ -50,8 +50,8 @@
     2.9
    ],
    "render": 1,
-   "there": "two lanterns, frieze, mouldings, dome cracks",
-   "says": "lanterns level; study's cracking runs through paint and plaster with more depth",
+   "there": "frieze, lantern on twisted rope, mouldings",
+   "says": "as A2: study cracking runs through paint and plaster with depth",
    "score": 92
   },
   {
@@ -64,8 +64,8 @@
     3.0
    ],
    "render": 1,
-   "there": "lantern on a twisted rope, frieze, mouldings, shelf posts",
-   "says": "lantern and rope level; frieze wear flat, no relief",
+   "there": "lantern and rope, frieze, mouldings, shelf posts",
+   "says": "lantern level; frieze wear flat, no relief",
    "score": 92
   },
   {
@@ -78,8 +78,8 @@
     7.4
    ],
    "render": 1,
-   "there": "sealed mouth: ring of coiled reed, lashed ropes on pegs, mat backing",
-   "says": "ring and ropes rich (the stair is shut on purpose); backing has a ragged see-through tear, brown stubs under the ring, a loose stick above",
+   "there": "lashed round mouth: reed coil rim, crossed ropes, mat backing",
+   "says": "rope work rich (stair shut on purpose); backing has a ragged see-through tear and a loose stick hangs on the wall above",
    "score": 91
   },
   {
@@ -92,9 +92,9 @@
     8.2
    ],
    "render": 1,
-   "there": "cane shelf unit with lashed joints and books, cracked clay wall",
-   "says": "level in shelf and wall",
-   "score": 97
+   "there": "lashed cane shelf with books on cracked clay wall",
+   "says": "shelf level (books and pots stand-ins)",
+   "score": 96
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.8
    ],
    "render": 1,
-   "there": "back shelf, desk, chair, candle, cracked stained wall",
-   "says": "level in joinery and wall (goods are stand-ins)",
-   "score": 97
+   "there": "back shelf, desk, chair, candle, cracked wall",
+   "says": "level: shelf, desk and chair as well joined, wall as cracked",
+   "score": 96
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.6
    ],
    "render": 1,
-   "there": "lashed cane shelf units with books behind cords",
-   "says": "level: shelves as rich",
-   "score": 98
+   "there": "right shelf unit, lashed joints, book stacks",
+   "says": "shelf as rich (books stand-ins)",
+   "score": 96
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.6
    ],
    "render": 1,
-   "there": "foot of mouth and shelf, cracked clay floor, round mat with corded edge",
-   "says": "study richer: frayed fringe and bolder weave; ours plain piped edge",
-   "score": 90
+   "there": "clay floor, mouth foot, mat with plain piped edge",
+   "says": "study richer: frayed fringe and bolder weave",
+   "score": 91
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "round woven mat, chair leg, clay floor",
-   "says": "study's diamonds crisp and high contrast, fringed; ours weave duller and blotched, no fringe",
-   "score": 90
+   "there": "diamond mat, chair leg",
+   "says": "study diamonds crisper and higher in contrast, fringed",
+   "score": 92
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "chair, woven mat, clay floor",
-   "says": "chair as rich; mat duller with faint diamonds and no fringe",
-   "score": 92
+   "there": "chair, mat, clay floor",
+   "says": "chair as rich; mat weave duller, no fringe",
+   "score": 94
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "foot of shelf unit, clay floor, mat edge",
-   "says": "shelves as rich; mat edge a plain cord without fringe",
-   "score": 93
+   "there": "shelf foot, mat with plain edge",
+   "says": "study mat fringe richer and lower shelf more varied; ours lower shelves near empty and dark",
+   "score": 92
   }
  ],
- "whole_sha": "1009cd29f8ec60e1260adbbd8fd2e97e1783ad6fa2b62faee391e0dc3eb6bd8b"
+ "whole_sha": "218fa77f71dbd58d83ac3d8197cf622ced6a4f40ffc1240481349ee7e392af85"
 }

@@ -3,13 +3,13 @@
   "book-bells-5.jpg"
  ],
  "renders_sha": [
-  "152627c40f7f13997158db81f8d7a1e141eed28a8842b662dfb08cad472c3250"
+  "e4b98a2a3e884a78eb167781a8348038a74d0fbde1f14141570792f6e5128439"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "reed wall, mat, windows and screen as rich; shelf nearly bare, posts and rails joined without lashing, no stitched wall patch or grime, paint spots hard ovals"
+   "score": 94,
+   "says": "warm and full; bare shelf, plain rods, chip-like paint spots, wall without grime or patch"
   }
  ],
  "squares": [
@@ -25,32 +25,32 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "hanging shelf with a candle and a scroll on the reed wall",
+   "shows": "shelf on two ropes from a pole, candle, one white scroll, reed wall",
    "wrong": [
-    "shelf is nearly bare: one candle and one scroll in a reading room"
+    "the hanging shelf is nearly bare"
    ],
    "small": [
-    "stand-in: candle and scroll sit far apart and small on a long shelf",
-    "the pole the shelf hangs from stops short of the post, fixed to nothing seen"
+    "the shelf pole is tied to no post",
+    "stand-in: the scroll is a smooth white blob"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "oval lattice window, bells above, hung rope coil and tooth strings",
+   "shows": "lattice window, rope coils and a tooth string, bells above",
    "wrong": [],
    "small": [
-    "the window is a blank white glow",
-    "bells are plain faceted cones",
-    "post is a smooth faceted pole"
+    "bells are faceted cones"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "pegged written sheets on a cord before a post",
+   "shows": "written sheets pegged on a line before a post",
    "wrong": [],
-   "small": []
+   "small": [
+    "bells above are faceted cones"
+   ]
   },
   {
    "render": 1,
@@ -62,65 +62,62 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "low bench with rolled mat and folded blanket by the painted screen",
+   "shows": "screen edge, bench with rolled mat and blanket",
    "wrong": [],
-   "small": [
-    "rolled mat end is faceted"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "hanging satchel, reed wall with rails, hatch lid below",
+   "shows": "pouch, rope and teeth on a rail, round hatch lid",
    "wrong": [],
    "small": [
-    "long run of wall with nothing on it and no stain at its foot",
-    "rails pass into the post with no lashing"
+    "pouch is smooth with one toggle"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "wall post, rail and the table end with cups",
+   "shows": "post with rope wrap, table with cups and a flat book",
    "wrong": [],
    "small": [
-    "stand-in: cups and box stand on the table with no pen, ink or open book"
+    "stand-in: the book is a flat slab"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "painted screen laced to a pole frame, leaning over the mat",
+   "shows": "painted screen on its frame",
    "wrong": [],
    "small": [
-    "screen cloth is dead flat",
-    "the screen takes much of a small room and hides the window"
+    "panels are smooth and unworn"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "woven floor mat with loose straw by the screen",
+   "shows": "woven floor mat, screen foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "woven mat, round reed hatch lid, paint spots",
+   "shows": "round hatch lid with rope lashings on the mat",
    "wrong": [],
    "small": [
-    "paint spots are hard flat ovals like dropped chips, not soaked splashes"
+    "stand-in: basket at the edge"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "table end with cup and pot, lidded basket, basket of scroll tubes",
-   "wrong": [],
+   "shows": "table, lidded basket, basket of rods, paint spots",
+   "wrong": [
+    "the rods in the basket are bare faceted dowels with pointed ends, not scrolls or anything usable"
+   ],
    "small": [
-    "scroll tubes are plain blunt faceted dowels",
-    "stand-in: cups, pot, lidded basket and tubes"
+    "paint spots are hard flat chips"
    ]
   }
  ],

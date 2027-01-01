@@ -4,19 +4,19 @@
   "lantern-inn-4.jpg"
  ],
  "renders_sha": [
-  "a34810d9307c3221c0cb5a550fea8d7a7f66af0070e71ad8169cd30ce356b2e5",
-  "40965f4127997ad64397e2e8e5a8dde0e609a0dfb5d47ec7589f34512143fef3"
+  "b2ebed99fbb66396e648eb61cd465d56f049cb126c3b2f8405d932cdf3a4e7ca",
+  "ca11b1768b655af130921a75c8d3517d9f7b6fb3d55f9326e4547404cb0d17f1"
  ],
  "levels": [
   {
    "render": 1,
    "score": 89,
-   "says": "Near the study in shape, hide painting and landing. Short in growth: raft edge and post feet are bare and dry where the study has moss, weed and wet wood; hide seams fainter; door is a dim hide panel where the study has a crisp planked door."
+   "says": "full landing and lantern; short in soft smeared hide seams, dry bare wood with no moss or weed, and faceted rope coils"
   },
   {
    "render": 2,
-   "score": 85,
-   "says": "Lantern wall and landing are full. The long hide shed at the left is one flat muddy brown drum with no stitching or wear that reads; raft and posts bare of growth; rope wraps and lashings are stacked faceted rings."
+   "score": 86,
+   "says": "short in a flat muddy hide shed at the left, smeared seams, plain stick rails and a thick angular pole lashing"
   }
  ],
  "squares": [
@@ -30,16 +30,18 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "sky, the cap and finial ring, top of the hide wall",
+   "shows": "sky, lantern cap with ring finial, hide panels",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "sky, finial ring, cap rim",
+   "shows": "ring finial, cap rim and hide panels",
    "wrong": [],
-   "small": []
+   "small": [
+    "cap is plain dark and smooth"
+   ]
   },
   {
    "render": 1,
@@ -60,67 +62,69 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "left side of the lantern, hanging straw cone on a bracket, hide rack, door arch",
+   "shows": "lantern wall with ribs and painted hides, thatch bundle on a post, arched door, pelt on a frame",
    "wrong": [
-    "the wall's hoop rail runs through the hanging straw cone",
-    "straw cone's lower edge is a ragged see-through card that dissolves into speckles"
+    "hide seams are soft wavy dashes that read as painted smears, not stitching"
    ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B3",
-   "shows": "right side of the lantern, lamp post with lamp, painted heron screen",
-   "wrong": [],
    "small": [
-    "two thin bare sticks lean on the wall with no use"
+    "the thatch bundle on the post has no clear use"
    ]
   },
   {
    "render": 1,
-   "square": "B4",
-   "shows": "trees, reeds and open water",
-   "wrong": [],
+   "square": "B3",
+   "shows": "painted hides, lamp post with lantern, heron banner",
+   "wrong": [
+    "hide seams are soft wavy dashes that read as painted smears, not stitching"
+   ],
    "small": []
   },
   {
    "render": 1,
-   "square": "C1",
-   "shows": "reed boat, reeds, raft edge",
-   "wrong": [
-    "dark lashing bands on the reed boat are stiff angular hoops standing off the bundles, stuck on rather than tied"
-   ],
+   "square": "B4",
+   "shows": "tree islet, reeds, floating lamp, wicker trap",
+   "wrong": [],
    "small": [
-    "bundle ends are faceted"
+    "stand-in: reeds are thin flat blades in rows"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "reed boat with bindings, reed tufts, lily pads, raft edge",
+   "wrong": [],
+   "small": [
+    "boat bindings are angular flat loops",
+    "stand-in: lily pads are flat discs"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "landing, three sacks, post, raft rim",
+   "shows": "plank jetty, post with rope, three sacks, raft edge",
    "wrong": [],
    "small": [
-    "stand-in: sacks"
+    "stand-in: sacks stand in the middle of the walkway",
+    "jetty planks are dry and alike"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "post with rope, rowing boat, crate and jars on the raft",
+   "shows": "post with thick rope coil, rowboat, raft edge with jars and crate",
    "wrong": [],
    "small": [
-    "stand-in: jars",
-    "boat has no line to the landing post"
+    "rope coil on the post is a thick stack of faceted rings"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "rowing boat, two mooring posts, floating lamp",
-   "wrong": [],
-   "small": [
-    "rope wraps are stacked faceted rings with saw-tooth edges"
-   ]
+   "shows": "boat stern, two posts with rope coils, floating lamp, lilies",
+   "wrong": [
+    "rope coils on the posts are stiff faceted stacks of rings that stand off the wood"
+   ],
+   "small": []
   },
   {
    "render": 2,
@@ -132,21 +136,21 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "sky, sun, edge of the cap",
+   "shows": "sky, sun and the edge of the lantern cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "finial ring and cap",
+   "shows": "ring finial and cap with hide panels below",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "sky, edge of the cap",
+   "shows": "sky, edge of the lantern cap, leaves",
    "wrong": [],
    "small": []
   },
@@ -162,32 +166,30 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "lamp post, bucket frame, hanging straw, landing",
-   "wrong": [
-    "the bucket's side rods stick out into the air toward the lamp; bucket, lamp and straw are crowded into one another"
-   ],
-   "small": []
+   "shows": "lamp posts with thatch bundle and lantern, water, jetty, arched door",
+   "wrong": [],
+   "small": [
+    "two posts and hung things crowd each other"
+   ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "lantern wall with painted figures, hide screen on a frame, jars and baskets",
+   "shows": "lantern wall with serpent and heron paintings, a framed hide screen before it, gear on the raft",
    "wrong": [
-    "painted herons are in separate pieces: body cut off from neck and legs"
+    "hide seams are soft wavy dashes that read as painted smears"
    ],
    "small": [
-    "stand-in: jars",
-    "door is a dim hide panel with no handle"
+    "framed screen stands flat against the wall and hides it"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "right edge of the lantern, jars on the raft, mooring line, trees",
+   "shows": "lantern edge, jars in a rack on the raft, trees, mooring line",
    "wrong": [],
    "small": [
-    "a bright glow sits in the far tree with no lamp to be seen",
-    "stand-in: jars"
+    "stand-in: jars stand in a ring holder near the raft edge"
    ]
   },
   {
@@ -202,28 +204,29 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "posts, rowing boat, rail",
+   "shows": "jetty boards, posts, rail, rowboat, lily pads",
    "wrong": [],
    "small": [
-    "faint upright see-through bands in the water"
+    "rope coil on the post is a faceted stack"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "rail and post over water, raft edge",
+   "shows": "a handrail on a post over water, raft edge behind",
    "wrong": [],
    "small": [
-    "faint upright see-through band in the water"
+    "rail and post are plain square sticks with a bare crossing joint"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "rail and raft edge over water",
+   "shows": "raft edge and a handrail over water",
    "wrong": [],
    "small": [
-    "straps on the raft rolls are flat angular hoops"
+    "reflection under the raft is a hard-edged strip that reads as ragged boards hanging over the water",
+    "rail is a bare straight bar"
    ]
   }
  ],

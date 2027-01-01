@@ -279,7 +279,6 @@ def tower_room():
     L_.across(m, P, T, .10, -1.02, 2.10, "leaves", 3, .34)
     L_.across(m, P, T, 2.65, 3.75, 2.55, "herb", 3)
     m.add(L_.rolls(P, 3, .85, .07, 4), (1.02, -1.42, 0), .55)          # hides rolled up, still to be painted
-    L_.spatter(m, P, (1.10, -.70), .16, 30, .030)             # paint walked into the mat
     r.litter(P, 60, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.0*math.sqrt(g.uniform(.3, 1))), 6, .4)
     r.lamp(F.lamp(P, "rope", 1.35, 3), (-.1, 0, 4.4), 0., "lamp1")
     r.add(F.strings(P, 5, .8, .9, 5, "bell"), (.75, -.65, 2.75), .7+TAU/4)
@@ -296,7 +295,7 @@ def tower_room():
     r.day("window-a", (1.45, .7, 2.0), 4., .7)
     r.day("window-b", (-1.45, .7, 2.0), 4., .7)
     lots(r, "shelf", TITLES["tower"], "mission books they have finished with, some with a lesson in them", "for sale")
-    r.goods("high-books", dict(on="high.tier0"), "household", TITLES["tower"][:3]+ITEMS["books"][-1:]+ITEMS["curios"][:1], "books he will not sell, a shell and a candle end", "full")
+    r.goods("high-books", dict(on="high.tier0"), "household", TITLES["tower"][:5]+ITEMS["books"][-1:]+ITEMS["curios"][:2]+ITEMS["scholar"][1:3], "books he will not sell, shells, ink and a candle end", "full")
     r.goods("tea", dict(on="table"), "household", ITEMS["scholar"], "a pen, ink, an open book and a cup gone cold", "full")
     r.stand("chest", "small lidded basket", -.42, "scrolls of calm and of fear, written while the buyer waits", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
     r.stand("jar", "tall jar", -2.66, "lamp oil", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
@@ -381,7 +380,7 @@ def rider_room():
     st, a1 = F.round_stair(P, 3.6, .85, zl, .10, 2.15, 2, radius=lambda z: T.radius(z)-.10)
     m.add(st)
     r.add((F.ring_shelf(P, rl, zl, 1.15, a1+.02, a1+3.5, 5, posts=False, rail=.9), []), id="loft")
-    r.add(F.hearth(P, .62, 5), (0, .75, 0))
+    r.add(F.hearth(P, .62, 5, stones=14), (0, .75, 0))
     r.fires.append(dict(id="hearth", kind="cook", at=[0, .75, .22], width=.76, light=True, fixture="built in"))
     for i, q in enumerate((2.75, 3.65)):
         r.add(F.berth(P, 1.95, .84, .36, i), spin(q) @ np.array([3.45, 0, 0]), q-TAU/4, id=f"bed{i+1}")
@@ -390,7 +389,6 @@ def rider_room():
     r.stores(P, 1.12, 3.35, 8, 5)
     r.stores(P, 3.20, 3.70, 2, 5)
     r.dress("Crate", *L_.wall(T, .62, .02, .12)), r.dress("Rugs", W.spin(1.9)*2.1, .5)
-    L_.spatter(m, P, tuple(W.spin(2.02)[:2]*2.5), .6, 90, .058, 3)
     m.add(L_.rolls(P, 5, 1.5, .11, 9), spin(-.10) @ np.array([2.75, 0, 0]), -.10-TAU/4+.2)
     r.stores(P, -.34, 3.72, 5, 4)
     r.add(L_.trestle(P, 2.7, .62, 34), spin(2.02) @ np.array([2.95, 0, 0]), 2.02-TAU/4+.12)

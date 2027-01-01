@@ -255,7 +255,8 @@ class Room:
             def clear(g, where=where):
                 q = where(g)
                 return None if q is None or any(math.hypot(q[0]-p[0], q[1]-p[1]) < d+.22 for p, d in S) else q
-            lived.litter(self.mesh, P, n, clear, *a, held=held)
+            straw = lived.litter(mesh.Mesh(), P, n, clear, *a, held=held)
+            self.apart("Straw", lambda straw=straw: straw, (0, 0, 0))
         self.loose = []
 
     def glow(self, id, at, colour, radius=3.2, strength=.9, what="light off the water"):
