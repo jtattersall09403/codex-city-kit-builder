@@ -68,3 +68,10 @@ def test_the_lip_wanders_and_the_picture_is_never_smeared():
 def test_what_is_left_plain_is_named(code, n):
     assert len(S.plain(code)) == n; said = {}
     assert len([b for b in S.faults('show-new', {'kits/new/a.py': code}, said, ())]) == n and not S.faults('thorn', {'cities/thorn/a.py': code}, said, ()) and not S.faults('show-new', {'kits/new/a.py': code}, {'plain': {'kits/new/a.py': 'a town joiner made it, planed and waxed'}}, ())
+
+
+def test_hewn_wood_takes_a_colour_wherever_it_takes_a_number():
+    from shapely import box
+    C = np.array([.8, .6, .5]); m = mesh.Mesh(); cover.boards(m, (0, 0), (1, 0), (0, 1), 2., 1., 0, NEW, col=C); cover.boards_over(m, box(0, 0, 2, 1), (1, 0), 1., NEW, col=C); craft.member(m, (0, 0, 0), (0, 0, 2), .2, .2, NEW, 'beam0', col=C)
+    J.balustrade(m, (0, 0, 0), (1, 0, 0), NEW, 'vase', col=C); J.balustrade(m, (0, 0, 0), (1, 0, 0), NEW, 'cut', col=C); J.bracket(m, (0, 0, 1), (1, 0, 0), NEW, col=C); J.moulding(m, [(0, 0, 0), (1, 0, 0)], NEW, col=C); J.tenon(m, (0, 0, 1), (1, 0, 0), .1, .15, NEW, col=C); J.peg(m, (0, 0, 0), (1, 0, 0), .01, NEW, C)
+    S_ = fibre.stock('f', True); cover.thatch_roof(m, [(0, 0), (4, 0), (4, 3), (0, 3)], 2., lambda d: d, S_, wood=NEW, col=C); reed.crest(m, [(0, 0, 3), (3, 0, 3)], S_, NEW, col=C); craft.bind(m, (0, 0, 1), (0, 0, 1), .05, 3, S_, .012, col=C)
