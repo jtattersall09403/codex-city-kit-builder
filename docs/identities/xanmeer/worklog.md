@@ -146,3 +146,4 @@
 - Second scores 94, 95, 95, 96, 94. Layout clear. The individual stone patterns differ now but each still has six rectangular chips. Cut scalene fragments instead and group them where the tread meets the riser.
 - Scalene spalls have a snapped heel and a tapered lip, with much smaller pieces grouped into one or two sweeps. Twenty distinct treads tested at 695 to 1161 triangles, all arrays finite.
 - Third own reading 96, 96, 95, 97, 95. The new path passes on both slopes. Minor notes on roots, fine grit, toe seam and coil. Layout zero findings.
+- Closeup whole scores 94, 95, 93. Middle 94 with mean 94.25. Sled cargo, damp growth along beams, and debris are the common shortfalls.

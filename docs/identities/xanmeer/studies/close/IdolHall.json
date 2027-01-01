@@ -2,190 +2,192 @@
  "leave": "Spears and crates are the game's own. The stepped block in the middle foreground: ours has a causeway of slabs over the heap, so that the hall can be crossed. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: crates, tool boxes, lanterns, rope, flames.",
  "study_sha": "9dd6d675551cafde38c66b3b260f0f8fb1355a99a664558fd6c4253398a72cea",
  "renders": [
-  "idol-pit-6.jpg",
-  "idol-pit-7.jpg",
-  "idol-pit-12.jpg",
-  "idol-pit-8.jpg"
+  "IdolHall-from-the-hall-door.jpg",
+  "IdolHall-over-the-fallen.jpg",
+  "IdolHall-the-largest-god.jpg",
+  "IdolHall-the-thieves-at-work.jpg",
+  "IdolHall-back-over-the-heap.jpg"
  ],
  "renders_sha": [
-  "e120aef30189a6bf2e399da9fcf0058bfcc2a31b66315833d40e2aeb4a30c8ba",
-  "85398f97c57925d795ec22ff0aaef299832a7343ababb097e1403be70255d6f6",
-  "8668bb679a228b00004dd5f36fd2a1d551584771e7134978eb5906e3dbfde405",
-  "c7647ac9f7f869a5a2ff3c89db4c3bde61d6623bf55e1659d4478bbfbed48ee8"
+  "3d8717d44695248f886e173aa899726b011341ca7eec388842a792ca704d54e3",
+  "8541df695a45a0a671a5b774828942e8501d55be6d7f8eb3e9e0d1a0da63b1ab",
+  "f7bafed1f6ff2670174be1724d5a06e9f06264ce505bbf2eee986425f9355809",
+  "e3245e1cc454ed0e1e21745cfedf9065d1f18b37c202a4d8ed0033e7bba51bad",
+  "45700074d1751c2bb2dfe33aaf5483f92d041d131acbcdf902d59b26868a1984"
  ],
  "whole": {
-  "says": "ours is as full, with larger serpent heads; study richer in deep crisp carving, rough broken stone, the broken vault and a finer idol; ours idol is soft with a dark hollow chest",
-  "score": 89
+  "score": 94,
+  "says": "The bowl bearer, layered toppled sculpture, painted masonry and worn crossing are richly modeled. The study gives the wreckage more varied silhouettes and finer transitions into gravel and work gear. In ours similar heads flank the path, rigid roots cross the crown and the sled bedding looks thin."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "stepped corbel courses of cut slabs over a painted glyph frieze and cracked wall blocks",
+   "shows": "Left stone beams with short joints, narrow rims and a dark painted glyph strip above uneven ashlar.",
    "ours": [
     0,
     0,
     2.7,
-    3.4
-   ],
-   "render": 1,
-   "there": "same courses, glyph frieze and blocks",
-   "says": "level; ours as deep and as worn",
-   "score": 99
-  },
-  {
-   "square": "A2",
-   "shows": "corbel courses with hanging moss and roots, broken open vault with fallen-edge stones and the idol's headdress",
-   "ours": [
-    2.6,
-    0,
-    5.4,
-    3.4
-   ],
-   "render": 1,
-   "there": "corbel courses, thin roots, idol crown; no broken edge",
-   "says": "study has a broken vault with rubble-edged stones and moss; ours closes with plain slab courses and white thread roots, beam ends bare",
-   "score": 86
-  },
-  {
-   "square": "A3",
-   "shows": "broken opening with rubble edges, pale root tangle, mossy corbel courses",
-   "ours": [
-    4.6,
-    0.0,
-    7.4,
     3.2
    ],
    "render": 1,
-   "there": "corbels, idol crown, thread roots",
-   "says": "study richer: broken opening with rubble edges and mossy corbels; ours plain square ends",
-   "score": 87
+   "there": "Segmented projecting courses, mottled soffits and spiral signs above irregular joints.",
+   "says": "Comparable stone and paint detail. The study has subtler transitions across the bright bevels.",
+   "score": 95
+  },
+  {
+   "square": "A2",
+   "shows": "Long courses under the ceiling, hanging rootlets on stained edges near the break.",
+   "ours": [
+    2.3,
+    0,
+    5,
+    3.4
+   ],
+   "render": 1,
+   "there": "Deeply stepped ribs beside rough inner blocks and long dark root forks.",
+   "says": "Stone depth is strong. The study adds delicate side growth and local damp stains along the ribs that ours lacks.",
+   "score": 89
+  },
+  {
+   "square": "A3",
+   "shows": "Broken skylight lip and forked pale roots spilling past green streaks on the right beams.",
+   "ours": [
+    4.7,
+    0,
+    7.4,
+    3.4
+   ],
+   "render": 1,
+   "there": "Ragged edge of the central opening, branching strands and coarse dark hatching over a beam.",
+   "says": "The study has finer tapered branching and moss following the joints. Ours has stiff straight forks and a scratchy patch that obscures the stone.",
+   "score": 86
   },
   {
    "square": "A4",
-   "shows": "corbel courses with worn pale edges over a painted glyph frieze and wall blocks",
+   "shows": "Right ceiling soffits, staggered joints, rim and weathered polychrome signs.",
    "ours": [
-    7.5,
-    0.0,
-    10.0,
+    7.4,
+    0,
+    10,
     3.3
    ],
    "render": 1,
-   "there": "corbels, frieze and wall blocks",
-   "says": "level; ours a little smoother on the pale edges",
-   "score": 97
+   "there": "Projecting chipped ribs with inset courses behind and weathered painted signs.",
+   "says": "Comparable layering and varied glyphs. A few thin triangular slivers interrupt the lower edges in ours.",
+   "score": 95
   },
   {
    "square": "B1",
-   "shows": "fallen carved stone frame with deep glyph bands and relief panel against a coursed wall",
+   "shows": "Tipped thick stone frame, intricate border turning a softened corner, shadowed interior relief.",
    "ours": [
-    0,
-    2.6,
-    3.4,
-    6.8
+    4,
+    3.7,
+    6.2,
+    6
    ],
-   "render": 1,
-   "there": "stacked carved slabs, serpent head and coils",
-   "says": "study has deeply cut glyph bands and relief; ours soft smooth stone, painted flat fret, a smooth pale wedge under the slab",
-   "score": 85
+   "render": 5,
+   "there": "Tilted panel with layered square spiral, relief signs retaining red and green, scarred border.",
+   "says": "Ours matches the wear and adds deep relief with pigment trapped in the glyphs.",
+   "score": 100
   },
   {
    "square": "B2",
-   "shows": "fallen scaled reptile heads and blocks, a timber hoist, and the seated crocodile idol with bowl and headdress",
+   "shows": "Fallen reptile with flattened snout, carved scales of changing size, raised nostril rim and collar.",
    "ours": [
-    3.0,
-    0.5,
-    7.2,
-    6.8
+    0,
+    3.8,
+    2.7,
+    7
    ],
-   "render": 3,
-   "there": "serpent head, carved stack, hoist, panels",
-   "says": "hoist is level; study heads have crisper scale and edges, ours stack is boxy and floats",
-   "score": 92
+   "render": 5,
+   "there": "Scaled jaw with projecting brow, inset eye, fluted ornaments, moss and individual teeth.",
+   "says": "Ours has particularly strong modeling across the changing scale sizes, undercut mouth and carved eye.",
+   "score": 100
   },
   {
    "square": "B3",
-   "shows": "scaled fallen head, carved frame slabs, ladder and saw, idol arm and candles",
+   "shows": "Right fallen reptile head and its tilted inscribed surround, deep nostrils and small incised cheek scales.",
    "ours": [
-    5.6,
-    3.2,
-    8.6,
-    6.8
+    1.8,
+    3,
+    4.8,
+    6.7
    ],
-   "render": 1,
-   "there": "two serpent heads and a fallen body on a slab",
-   "says": "study richer in crisp carved relief on the stone; ours soft and smeared, mass is level",
-   "score": 90
-  },
-  {
-   "square": "B4",
-   "shows": "large coursed wall with chipped blocks, niche, frieze, and a carved fallen slab",
-   "ours": [
-    6.8,
-    1.5,
-    10.0,
-    5.5
-   ],
-   "render": 1,
-   "there": "coursed wall, frieze, fallen figure and carved slabs",
-   "says": "wall level and ours as full",
+   "render": 4,
+   "there": "Open jaw under a chipped snout, overlapping patterned stones and green staining on the limbs.",
+   "says": "Ours has more layers of carved detail and jaw depth. The study resolves shallow marks on the muzzle better.",
    "score": 98
   },
   {
-   "square": "C1",
-   "shows": "two tall deeply carved glyph slabs, a scaled stone and a broken block; crate and tool box are the game's",
+   "square": "B4",
+   "shows": "Wall of broad mottled stones with wavy tight joints, short infills and changes of course height.",
    "ours": [
-    4.5,
-    2.7,
-    7.6,
-    6.0
+    6.1,
+    3.5,
+    9.4,
+    6.1
    ],
-   "render": 3,
-   "there": "leaning carved panels, small head with feathers, hung block",
-   "says": "study slabs are deeply carved; ours are flat painted panels, little relief",
-   "score": 86
+   "render": 2,
+   "there": "Short filler stones, wandering seams and dark staining beneath a painted band.",
+   "says": "Equally varied joints and mineral tones, with additional pigment wear above.",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "Standing carved edges of fallen monuments with recessed signs, pitted arrises and overlapping reliefs.",
+   "ours": [
+    7.7,
+    4.7,
+    10,
+    9.9
+   ],
+   "render": 5,
+   "there": "Pitted stone edge with a run of colored raised glyphs beside shadowed serpent panels.",
+   "says": "Comparable overlapping relief and fine surface wear, with sharper individual signs in ours.",
+   "score": 99
   },
   {
    "square": "C2",
-   "shows": "hollow under a carved scaled head with rubble, cracked floor; lantern and bedroll are loose things",
+   "shows": "Broken paving between work gear and fallen carvings with rubble, grit, dark soil and small chipped blocks.",
    "ours": [
-    0.0,
-    5.8,
-    3.9,
-    10.0
+    4.8,
+    5.6,
+    7.2,
+    8.5
    ],
-   "render": 1,
-   "there": "serpent jaw, stone feathers, rubble, baskets",
-   "says": "study has a deep shadowed hollow under crisp scales with broken stone; ours smooth jaw, card-like feathers, flat shards",
-   "score": 84
+   "render": 4,
+   "there": "Cracked floor between timber legs, angular shards grouped around the work area.",
+   "says": "The study carries the breakage through to grit and dirt in the crevices. Ours stops at mostly sharp wedges with broad dark seams.",
+   "score": 91
   },
   {
    "square": "C3",
-   "shows": "stepped worn blocks with scattered grit and rubble, saw, ladder",
+   "shows": "Broad worn treads under the heap, hairline breaks, little fans of dirt and chips.",
    "ours": [
-    4.4,
-    6.0,
-    7.2,
-    10.0
+    2,
+    5.8,
+    5.8,
+    9.8
    ],
-   "render": 1,
-   "there": "causeway of slabs with painted tops and chips",
-   "says": "study blocks are pitted, cracked, with grit; ours smooth extruded blocks with box chips",
-   "score": 86
+   "render": 5,
+   "there": "Causeway of recessed painted slabs with worn green rims and scattered shards.",
+   "says": "The study has richer dust and small fractures. Our alternative has intricate worn panel decoration and pitted edges.",
+   "score": 95
   },
   {
    "square": "C4",
-   "shows": "a carved stone lashed on a timber sledge with straw and rope, broad cracked floor slabs, loose blocks",
+   "shows": "Wooden drag sled carrying a battered carved fragment over shaggy straw and soft sacking, upturned runners and crosspieces.",
    "ours": [
-    2.6,
+    2.7,
     5.5,
-    5.8,
-    9.6
+    5.7,
+    9.3
    ],
-   "render": 3,
-   "there": "tied stones on a sledge with mat, coil",
-   "says": "sledge level; ours load is two plain cushions, no straw",
-   "score": 91
+   "render": 4,
+   "there": "Grained wooden sled with a woven pad under stacked glyph blocks and a chipped upper slab.",
+   "says": "The study has a more convincing compressed load, projecting straw fibers and visible runner joinery. Our pad is evenly thin and smooth and the blocks have little broken relief.",
+   "score": 83
   }
  ],
- "whole_sha": "fa3ffd5df5d815f20f2795d26ad5bed88279a4c1f23222fc72c0281d8237263a"
+ "whole_sha": "ae04803cedfa5183546b10b5b6a745c1d3c3ca0296a54328e44725fab46a919e"
 }

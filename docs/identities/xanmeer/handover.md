@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall five views pass inspection. Compare with idol-hall.jpg next.
+**In hand** — IdolHall fourth revision in relics.py, ruins.py and pit.py. Keep the new figure. Rebuild cargo, soften hanging growth, settle grit in seams.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -31,7 +31,7 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | LampRooms | 97 / 96.5 | passed 1 January (97, 97), cured after two readings of 94 |
 | middle-street | 84 / 86.2 | **short**, fresh baseline |
 | drowned-temple | 95 / 95.25 | passed 1 January, middle of three (96, 94, 95) |
-| IdolHall | 89 / 90.1 | **short** |
+| IdolHall | 94 / 94.25 | short, middle of three (94, 95, 93) |
 | QuarryCave | 97 / 97.92 | passed 1 January, middle of three (96, 97, 97) |
 | WaterHall | 97 / 97.25 | passed 1 January, middle of three (96, 98, 97) |
 
@@ -48,7 +48,7 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 
 ## What is left, worst first
 
-3. **IdolHall.** Not touched today. Build it another way: bake slabs with their relief in the stone (`sculpts.py`) for `stele` and the seat backs, give the idol a neck and a chest (there is a dark box between jaw and bowl, and a plank between its knees), edge the hole in the roof with rubble, bring the roof courses to the end wall, lay straw under the sledge.
+3. **IdolHall.** Focus on the sled load, damp growth in roof joints and the deposits between slabs.
 5. **middle-street.** In the new view a stone table stands close on the right and a lamp on the left: move them or the eye. Then fish and roots on the mats, gourds along a bed's rim as `goods`.
 
 ## Other things owed
