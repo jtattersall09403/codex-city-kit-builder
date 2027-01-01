@@ -54,7 +54,7 @@ def outside():
     # two living trees
     for key, (x, y), a, z, seed, rr, h, rows, gaps, deck in (
             ("West", WEST, 0, 6.4, 11, 2.1, 19., [(-2.7, 12.5, 9, 3.), (-.9, 11.2, 8, 2.), (.5, 13.5, 8.5, 3), (1.7, 12.6, 9, 2.5), (2.7, 15, 7, 3), (-1.7, 16, 7, 3.5), (.1, 18, 4, 5)], [(-.72, 1.5), (-2.0, 2.1)], (0, 8)),
-            ("East", EAST, 0, 4.9, 23, 1.9, 17.5, [(-2.2, 11.6, 8.5, 2.6), (-.7, 12.4, 8, 3.), (.6, 11.4, 8.5, 2.2), (2., 13.2, 8, 2.8), (3., 11, 7.5, 2.4), (-1.4, 15, 6, 3.5), (1.2, 16.4, 5, 4)], [(math.pi-.15, 1.5), (-1.35, 1.5)], (0, 8))):
+            ("East", EAST, 0, 4.9, 23, 1.9, 17.5, [(-2.2, 11.6, 8.5, 2.6), (-.7, 12.4, 8, 3.), (.6, 11.4, 8.5, 2.2), (2., 13.2, 8, 2.8), (3., 11, 7.5, 2.4), (-1.4, 15, 6, 3.5), (1.2, 16.4, 5, 4)], [(math.pi-.15, 1.5), (-1.22, 2.3)], (0, 8))):
         q = trunk.Trunk(rr, h, seed, flare=1.25, foot=2.0, top="bough", taper=.42, lobes=7)
         q.build()
         q.roots(1.7, .36, ground=lambda u, v, x=x, y=y: float(g(x+u, y+v)))
@@ -118,7 +118,7 @@ def outside():
     P.put("Boat", 14.6, -20.2, -.20, .4, "a boat of one log's boards", works.boat(5.2, 1.3, .5, rk.WOOD, "smooth", rk.FIBRE, seed=4))
     c = works.canopy(3.6, 3., rk.DYES, "hide", rk.WOOD, rk.FIBRE, posts="pole", hem="raw", seed=3)
     P.put("Shade", 7.6, -11.4, None, .5, "hides laced over the smoking floor", c)
-    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-12, -19, 14, 4), 3300, 91, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.5) > .8 and not (abs((x-8.6)*.62-(y+17.)*-.78) < 1.6 and y < -15))):
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-12, -19, 14, 4), 2850, 91, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.5) > .8 and not (abs((x-8.6)*.62-(y+17.)*-.78) < 1.6 and y < -15))):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Hearth", 4.2, -13.2, None, .2, "a ring of clay and root for the fire", hearth())
     P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (4.2, -13.2, float(g(4.2, -13.2))+.55), .3, "it hangs from the bar over the fire, black with use")
@@ -163,7 +163,7 @@ def recentre(m, c):
     return mesh.Mesh().add(m, (-c[0], -c[1], 0))
 
 
-def far(P, rows, key="FarTrunk", ring=11):
+def far(P, rows, key="FarTrunk", ring=9):
     """Plain trees of the swamp, two shapes of them, turned and turned about: those asked for, and `ring` more behind them that close the view in, never between the eye that arrives and the place."""
     g = rk.rng(sum(map(ord, P.scene)))
     rows = list(rows)
@@ -178,15 +178,15 @@ def far(P, rows, key="FarTrunk", ring=11):
     for i, (x, y, a) in enumerate(rows):
         k = f"{key}{i % 2}"
         if k not in P.P:
-            t = trunk.Trunk(1.5-.2*(i % 2), 18+i*2, 40+i, flare=1.1, foot=1.8, top="bough", taper=.5, lobes=6, around=22)
+            t = trunk.Trunk(1.5-.2*(i % 2), 18+i*2, 40+i, flare=1.1, foot=1.8, top="bough", taper=.5, lobes=6, around=15)
             t.build()
-            t.roots(1.9, .30, sides=6)
-            crown.mossed(t.M, t, 46, -.2, 8., 70+i)
-            crown.climb(t.M, t, 16, .3, 9., 71+i)
+            t.roots(1.9, .30, sides=5)
+            crown.mossed(t.M, t, 20, -.2, 8., 70+i)
+            crown.climb(t.M, t, 11, .3, 7., 71+i)
             R_ = [(-2.4, 12, 7, 2.6), (-.6, 13, 7, 2.4), (.9, 11.5, 7, 2.), (2.3, 14, 6, 3), (-1.5, 16.5, 5, 3)]
-            e = crown.boughs(t, R_, fork=1, seed=50+i, sides=6)
-            crown.beards(t.M, t, R_, 4, 60+i, 2.4)
-            crown.leaves(t.M, e, "flat", 2.7, 10, 60+i, (.80, .92, .72))
+            e = crown.boughs(t, R_, fork=1, seed=50+i, sides=5)
+            crown.beards(t.M, t, R_, 3, 60+i, 2.4)
+            crown.leaves(t.M, e, "flat", 2.9, 7, 60+i, (.80, .92, .72))
             crown.moss(t.M, e, 1)
             hang.mossy(t.M, .8, low=0., seed=60+i, foot=2.4)
             P.add(k, t.M, True)
@@ -253,6 +253,7 @@ def skins(L=3.2, seed=3, high=1.95, poles=True):
 def basket_lamp(r=.85, seed=5):
     """A ball of withies as big as a child, patched with scraped hide, a light in it: the hanging room's own form, small. Its hook is 3.2 over its middle's foot."""
     b = hung.Basket(r, r*2.05, ribs=6, hides=(0, 2, 4), floor=r, seed=seed, wick=(.92, .80, .62))
+    b.sew = 2.4
     M = mesh.Mesh()
     old, hung.BAND = hung.BAND, r*.42
     try:

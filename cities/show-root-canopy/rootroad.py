@@ -18,7 +18,7 @@ from village import far, mid, recentre
 S = math.pi/2
 
 
-def ground(x, y):
+def ground(x, y, cut=True):
     """A river in front, a bank as high as a house behind it, cut away where the root came out."""
     b = 7.2+1.4*np.sin(x*.11)+.6*np.sin(x*.29+1)-3.2*np.exp(-(x/5.5)**4)          # where the bank's foot runs
     k = np.clip((y-b+4.4)/5.2, 0, 1)
@@ -28,7 +28,9 @@ def ground(x, y):
     d = np.clip((y+9+2.2*np.sin(x*.09+.6))/4.5, 0, 1)
     z = -1.6+(shelf+1.6)*d*d*(3-2*d)
     z = z+(top-shelf)*k*(y > -8)
-    m = np.exp(-((x/3.0)**6+((y-4.6)/4.2)**6))          # the way in is trodden level
+    if not cut:
+        return z
+    m = np.exp(-((x/2.9)**8+((y-5.0)/4.5)**8))          # the way in is trodden level
     return z*(1-m)+.55*m
 
 
@@ -118,7 +120,7 @@ def outside():
     M = mesh.Mesh()          # what the gatherers hung up to thicken and to keep off flies
     for i in range(5):
         x, y, z = 8.6+i*.52, -1.75+i*.19, float(g(9.6, -1.6))+2.42
-        rk.wand(M, [(x, y, z), (x, y, z-.2)], .010, row="rope", sides=4)
+        rk.wand(M, [(x, y, z+.45), (x, y, z-.2)], .010, row="rope", sides=4)
         hang.leave(M, "HungSapSkin", (x, y, z-.2), i*1.)
     hang.charms(M, (3.4, 2.5, 3.2), (1.2, 3.35, 3.75), 8, .7, 4)
     hang.litter(M, (6.4, -4.2, float(g(6.4, -4.2))+.02), 2.4, 70, 5, (.8, .7, .5))
@@ -144,7 +146,21 @@ def outside():
         P.put(f"DownLog{i}", x, y, None, a_, "a log that came down with the bank", M_)
     P.put("SapSkins", 0, 0, 0, 0, "skins of sap hung to thicken", M)
     m = road.mouth(3, rk.DEAD)
-    P.put("RoadMouth", 0, 4.0, .55, 0, "the mouth of the road inside the root", m.M)
+    xs_, ys_ = np.linspace(-3.9, 3.9, 27), np.linspace(.0, 6.6, 19)          # the bank goes on over it
+    A_, B_ = np.meshgrid(xs_, ys_)
+    Z_ = np.maximum(ground(A_, B_+4.0, False)-.55, 3.75*np.sqrt(np.clip(1-(A_/3.0)**2, 0, 1))*np.clip(.72+B_/2.5, 0, 1))+.07*np.sin(A_*3+B_*2)+.05*np.sin(A_*7-B_*5)
+    X_ = np.stack([A_, B_, Z_], -1)
+    N_ = rk.unit(np.cross(np.gradient(X_, axis=1), np.gradient(X_, axis=0)))
+    hang.mossy(m.M, .8, seed=15)
+    rk.sheet(m.M, rk.MUD, X_, X_[..., :2]/2.4+X_[..., 2:]/2.4*.4, np.where(N_[..., 2:] < 0, -N_, N_), np.array([.92, .84, .70]))
+    top_ = lambda x, y: float(np.interp(y, ys_, [np.interp(x, xs_, z_) for z_ in Z_]))
+    hang.undergrowth(m.M, top_, ((0, 2.6, 2.8, 70), (-2, 1.2, 1.4, 18), (2, 1.2, 1.4, 18)), 55, (.72, .84, .50), .9)
+    mouth_face = lambda a_, h_: (np.array([a_, max(.02, 2.2-1.0*h_/2), h_+1.6]), np.array([0, -1., .2]))
+    for i_ in range(9):          # roots of the bank that come over it and hang down by its sides
+        q_ = (-3.3+.28*i_ if i_ < 5 else 2.2+.3*(i_-5))
+        rk.gripping.root(m.M, rk.spline([(q_*.9, 1.9, top_(q_*.9, 1.9)+.05), (q_, .7, top_(q_, .7)+.08), (q_*1.04, -.05, max(1.2, top_(q_, .0)*.72)), (q_*1.08, -.35, .5), (q_*1.12, -.7, -.12)], 14), .10+.05*(i_ % 3), .035, rk.ROOT_, out=None, col=rk.DEAD*np.array([.9, .76, .6]), moss=.4, seed=700+i_)
+    P.put("RoadMouth", 0, 4.0, .55, 0, "the mouth of the road inside the root", m.M, True)
+    P.lights.append(dict(id="mouth", at=(0, 6.6, 2.4), radius=4.2, colour=[1., .66, .32], strength=.7, why="sap that weeps by the way in, and the lamp"))
     P.door("RootRoad", dict(at=(0, 4.0, .55), angle=-S, w=2.6, h=2.6), what="the dark between the roots", leaf=None)
     # the gatherers' yard
     for i, (x, y, a, row) in enumerate(((9.6, -1.6, .35, "amber"), (12.6, 3.4, 1.2, "straw"))):

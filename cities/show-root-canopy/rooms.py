@@ -202,7 +202,7 @@ def trunk_house():
     hang.shavings(X, (-2.35, -.35, 3.205), .62, 60, 7)
     hang.shavings(X, (-1.3, .8, 3.205), .8, 26, 8, .02)
     hang.charms(X, on(2, 1, .1, 2.3)*(.96, .96, 1), on(2, 1, .9, 2.35)*(.96, .96, 1), 7, .4, 10)
-    hang.mobile(X, (.9, 1.3, 9.75), 5, .7, .15, 11)
+    hang.mobile(X, (.9, 1.3, 9.75), 5, .7, .15, 11, .6)
     hang.charms(X, on(1, 2, .1, 2.3)*(.96, .96, 1), on(1, 2, .9, 2.35)*(.96, .96, 1), 8, .5, 12)
     hang.hat(X, on(4, 2, .3, 1.75), -np.array([*c.dirs(4)[0][:2], 0]), .24, "straw")
     hang.hat(X, on(4, 2, .62, 1.62), -np.array([*c.dirs(4)[0][:2], 0]), .20, "green")
@@ -305,6 +305,7 @@ def hung_guest():
     fur(r, F, next(q for q in r.res if q["role"] == "berth"), -.38, 21, (.44, .38, .30))
     trade.mat(F, (0, -.12, .002), 0., 1.25, 2.0, "green", 4, "brown", figure="straw")
     for i, (q, z) in enumerate(((2.62, 2.62), (2.86, 2.58), (1.68, 2.35), (1.46, 2.38), (.16, 2.62), (-.06, 2.55), (.34, 2.55), (3.62, 2.3), (3.80, 2.25))):
+        rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .15)+(0, 0, .05)], [.013, .012, .008], row="bark", sides=5, col=.7)
         hang.bunch(F, W(q, z, .13), kind=("HungBloom", "HungHackle", "HungFrond", "HungMoss")[i % 4])
     for q, z, rad, dye in ((2.98, 1.62, .20, "straw"), (3.17, 1.86, .15, "brown")):
         hang.tray(F, W(q, z, .05), on_wall(b, q, z)[1], rad, dye)
@@ -344,6 +345,7 @@ def hung_family():
     p, n = on_wall(b, 1.98, 1.22, .10)
     trade.stretched(F, p, n, .46, .74, 4)
     for i, (q, z) in enumerate(((2.62, 2.22), (.30, 2.42), (-.10, 2.45), (.88, 2.45), (3.55, 2.3))):
+        rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .15)+(0, 0, .05)], [.013, .012, .008], row="bark", sides=5, col=.7)
         hang.bunch(F, W(q, z, .13), kind=("HungHackle", "HungBloom", "HungFrond", "HungRoots")[i % 4])
     p, _ = side(7, a)
     trade.creel(F, (p[0]*.80, p[1]*.80, 0), .19, .40, "moss", 4)
@@ -655,7 +657,7 @@ def egg_gallery():
     sap.drips(q.M, [(-.3, 3.2, 2.0), (-1.9, 7.8, 1.6), (-.6, 5.4, 1.9)], 7, .5, .05)
     hang.creepers(q.M, lambda u, v: (q.skin(u*q.L, .12+v*1.3), q.inward(u*q.L, .12+v*1.3)), 34, 8, (.010, .035), rk.LIVE*.95, 1., .8, .35)
     hang.creepers(q.M, lambda u, v: (q.skin(u*q.L, math.pi-.12-v*1.3), q.inward(u*q.L, math.pi-.12-v*1.3)), 34, 9, (.010, .035), rk.LIVE*.95, 1., .8, .35)
-    F = r.deco["NestFit"] = mesh.Mesh()
+    F = r.deco["NestFit"] = mesh.Mesh()          # (what hangs in the air of it is taken out below)
     F2 = lambda x, y, z=0.: np.array([x, y, z])+c
     trade.creel(F, F2(-2.15, 1.75), .27, .46, "fern", 3)
     trade.creel(F, F2(-2.75, .55), .20, .30, "moss", 5)
@@ -761,6 +763,7 @@ def minder_lodge():
     r.sol_more = [axis_box((p[0]*.84, p[1]*.84, .18), (.48, .48, .36)), axis_box((q_[0]*.62, q_[1]*.92, .15), (.34, .34, .3))]
     r.stand("egg-sick", "King of the Murkmire.esp:1655EE", "egg", (p[0]*.84, p[1]*.84, .36), .4, "a cold egg, kept by her bed till it is warm")
     for i, (q, z) in enumerate(((.95, 2.52), (.80, 2.40), (.64, 2.5), (.48, 2.42), (.30, 2.5), (.12, 2.42), (3.4, 2.4), (3.6, 2.35))):
+        rk.wand(F, [W(q, z, -.22), W(q, z, .05)+(0, 0, .03), W(q, z, .15)+(0, 0, .05)], [.013, .012, .008], row="bark", sides=5, col=.7)
         hang.bunch(F, W(q, z, .13), kind=("HungHackle", "HungFrond", "HungBloom", "HungSwampLeaf", "HungMoss")[i % 5])
     hang.tray(F, W(3.05, 1.75, .06), on_wall(b, 3.05, 1.75)[1], .20, "straw")
     finish_basket(r, b, M, a)
@@ -1135,14 +1138,14 @@ def trunk_hall():
     for i in range(12):          # staves leaning to season
         x_ = 7.05-.085*i
         rk.tube(F, [(x_, W-.50-.03*(i % 3), .0), (x_-.05, W-.27, 1.0), (x_-.02+.05*math.sin(i), face(1.95)-.05, 1.90+.09*(i % 4))], [.020, .024, .016], 6, rk.HEART, trade.PALE*(.50+.09*(i % 5)), tip=True)
-    hang.netbag(X, (6.0, .9, 3.2), .15, 3, 33, .6)
-    hang.netbag(X, (.3, -1.1, 3.2), .13, 3, 34, .55)
-    hang.netbag(X, (-2.1, -1.2, 3.2), .15, 3, 8, .75)
+    hang.netbag(X, (6.0, .9, 3.2), .15, 3, 33, .6, .5)
+    hang.netbag(X, (.3, -1.1, 3.2), .13, 3, 34, .55, .5)
+    hang.netbag(X, (-2.1, -1.2, 3.2), .15, 3, 8, .75, .5)
     hang.charms(X, (-6.9, W-.12, 2.35), (-5.2, W-.12, 2.35), 9, .45, 6)
     hang.charms(X, (.6, -W+.12, 2.4), (1.9, -W+.12, 2.4), 7, .4, 7)
     hang.hanks(X, (-4.6, -1.35, 2.85), (-3.0, -1.35, 2.85), 6, .42, 9, ("green", "brown", "red", "straw"))
     rk.wand(X, [(-4.8, -1.35, 2.86), (-2.8, -1.35, 2.86)], .016, row="bark", sides=5, col=.7)
-    hang.mobile(X, (-6.3, -.9, 3.2), 5, .7, .13, 10)
+    hang.mobile(X, (-6.3, -.9, 3.2), 5, .7, .13, 10, .5)
     hang.litter(X, (-3.2, 0, .004), 2.2, 60, 11)
     d = dress.Dress("root-folk", 61)
     A, B = r.zone(0, -L/2+.15, -W, 0, W, 2.8, L*W), r.zone(0, 0, -W, L/2-.15, W, 2.8, L*W)

@@ -46,6 +46,7 @@ def shelf(M, i, c, n, w=1.3, z=1.25, deep=.34, seed=1, floor=0.):
     for k in (-1, 1):
         p = np.asarray(c, float)*(1, 1, 0)+t*k*w*.36
         tube(M, spline([p+(0, 0, z-.55)-n3*.05, p+n3*.10+(0, 0, z-.34), p+n3*(deep*.72)+(0, 0, z-.05)], 6), [.07, .05, .04], 5, STRAND, LIVE*.8, tip=False)
+        tube(M, [p-n3*.95+(0, 0, z-.05), p-n3*.2+(0, 0, z-.055), p+n3*deep*.9+(0, 0, z-.06)], [.034, .036, .030], 5, STRAND, LIVE*.72, tip=True, round_=.3)          # the peg it lies on, driven through the wall behind it: a woven wall bends away from a straight shelf
     return reserve(i, "top", c, n, w, deep, floor, z-floor)
 
 

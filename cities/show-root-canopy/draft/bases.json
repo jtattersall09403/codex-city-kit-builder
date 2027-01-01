@@ -174,7 +174,7 @@
    -395,
    -444,
    335,
-   363,
+   387,
    -178,
    400
   ]
@@ -223,7 +223,7 @@
    -1376,
    -46,
    995,
-   303,
+   302,
    125
   ]
  },
@@ -235,7 +235,7 @@
    -1334,
    -40,
    980,
-   322,
+   291,
    79
   ]
  },
@@ -279,24 +279,24 @@
   "model": "Argonia\\RootCanopy\\ARGRcnVilFarTrunk0.nif",
   "sig": "STAT",
   "obnd": [
-   -711,
-   -603,
+   -654,
+   -618,
    -84,
-   646,
-   616,
-   1643
+   639,
+   721,
+   1603
   ]
  },
  "ARGRcnVilFarTrunk1": {
   "model": "Argonia\\RootCanopy\\ARGRcnVilFarTrunk1.nif",
   "sig": "STAT",
   "obnd": [
-   -615,
-   -642,
+   -644,
+   -603,
    -84,
-   730,
-   686,
-   1784
+   712,
+   711,
+   1770
   ]
  },
  "ARGRcnVilUndergrowth": {
@@ -463,7 +463,7 @@
    -293,
    -29,
    293,
-   293,
+   303,
    708
   ]
  },
@@ -476,7 +476,7 @@
    -1,
    267,
    267,
-   578
+   584
   ]
  },
  "ARGRcnTrunkHides": {
@@ -495,12 +495,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnTrunkFurs.nif",
   "sig": "STAT",
   "obnd": [
-   -51,
-   -106,
-   0,
-   192,
-   105,
-   4
+   -50,
+   -105,
+   1,
+   194,
+   99,
+   6
   ]
  },
  "ARGRcnHungGuestIn": {
@@ -534,8 +534,8 @@
    -202,
    -53,
    0,
-   74,
-   142,
+   76,
+   150,
    143
   ]
  },
@@ -605,7 +605,7 @@
   "obnd": [
    -1082,
    192,
-   85,
+   76,
    1217,
    607,
    365
@@ -687,12 +687,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnRooRoadMouth.nif",
   "sig": "STAT",
   "obnd": [
-   -165,
-   -86,
-   -125,
-   179,
-   210,
-   267
+   -273,
+   -161,
+   -33,
+   273,
+   462,
+   353
   ]
  },
  "ARGRcnRooHideShelter0": {
@@ -740,7 +740,7 @@
    -5,
    1209,
    439,
-   366
+   370
   ]
  },
  "ARGRcnRooHearth": {
@@ -867,24 +867,24 @@
   "model": "Argonia\\RootCanopy\\ARGRcnRooFarTrunk0.nif",
   "sig": "STAT",
   "obnd": [
-   -711,
-   -603,
+   -654,
+   -618,
    -84,
-   646,
-   616,
-   1643
+   639,
+   721,
+   1603
   ]
  },
  "ARGRcnRooFarTrunk1": {
   "model": "Argonia\\RootCanopy\\ARGRcnRooFarTrunk1.nif",
   "sig": "STAT",
   "obnd": [
-   -615,
-   -642,
+   -644,
+   -603,
    -84,
-   730,
-   686,
-   1784
+   712,
+   711,
+   1770
   ]
  },
  "ARGRcnRoadIn": {
@@ -1095,12 +1095,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnEggRuns.nif",
   "sig": "STAT",
   "obnd": [
-   -1264,
-   -305,
+   -1272,
+   -261,
    -171,
    1171,
-   934,
-   301
+   936,
+   302
   ]
  },
  "ARGRcnEggMinderBall": {
@@ -1167,12 +1167,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnEggGalleryMouth.nif",
   "sig": "STAT",
   "obnd": [
-   -156,
-   -88,
-   -124,
-   169,
-   210,
-   259
+   -161,
+   -116,
+   -34,
+   164,
+   338,
+   247
   ]
  },
  "ARGRcnEggWardenLodge": {
@@ -1180,10 +1180,10 @@
   "sig": "STAT",
   "obnd": [
    -367,
-   -273,
+   -278,
    -29,
    348,
-   266,
+   269,
    415
   ]
  },
@@ -1328,7 +1328,7 @@
    -7,
    89,
    90,
-   23
+   26
   ]
  },
  "ARGRcnEggCampFire": {
@@ -1503,24 +1503,24 @@
   "model": "Argonia\\RootCanopy\\ARGRcnEggFarTrunk0.nif",
   "sig": "STAT",
   "obnd": [
-   -711,
-   -603,
+   -654,
+   -618,
    -84,
-   646,
-   616,
-   1643
+   639,
+   721,
+   1603
   ]
  },
  "ARGRcnEggFarTrunk1": {
   "model": "Argonia\\RootCanopy\\ARGRcnEggFarTrunk1.nif",
   "sig": "STAT",
   "obnd": [
-   -615,
-   -642,
+   -644,
+   -603,
    -84,
-   730,
-   686,
-   1784
+   712,
+   711,
+   1770
   ]
  },
  "ARGRcnGallery": {
@@ -1855,7 +1855,7 @@
    -98,
    -211,
    464,
-   99,
+   98,
    122
   ]
  },
@@ -1899,24 +1899,24 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapFarTrunk0.nif",
   "sig": "STAT",
   "obnd": [
-   -711,
-   -603,
+   -654,
+   -618,
    -84,
-   646,
-   616,
-   1643
+   639,
+   721,
+   1603
   ]
  },
  "ARGRcnCapFarTrunk1": {
   "model": "Argonia\\RootCanopy\\ARGRcnCapFarTrunk1.nif",
   "sig": "STAT",
   "obnd": [
-   -615,
-   -642,
+   -644,
+   -603,
    -84,
-   730,
-   686,
-   1784
+   712,
+   711,
+   1770
   ]
  },
  "ARGRcnStemIn": {
@@ -2109,6 +2109,18 @@
    545,
    159,
    486
+  ]
+ },
+ "ARGRcnFalLadderHead": {
+  "model": "Argonia\\RootCanopy\\ARGRcnFalLadderHead.nif",
+  "sig": "STAT",
+  "obnd": [
+   210,
+   -178,
+   373,
+   296,
+   1,
+   479
   ]
  },
  "ARGRcnFalDeckStair": {
@@ -2319,24 +2331,24 @@
   "model": "Argonia\\RootCanopy\\ARGRcnFalFarTrunk0.nif",
   "sig": "STAT",
   "obnd": [
-   -711,
-   -603,
+   -654,
+   -618,
    -84,
-   646,
-   616,
-   1643
+   639,
+   721,
+   1603
   ]
  },
  "ARGRcnFalFarTrunk1": {
   "model": "Argonia\\RootCanopy\\ARGRcnFalFarTrunk1.nif",
   "sig": "STAT",
   "obnd": [
-   -615,
-   -642,
+   -644,
+   -603,
    -84,
-   730,
-   686,
-   1784
+   712,
+   711,
+   1770
   ]
  },
  "ARGRcnTrunkHallIn": {
@@ -2344,7 +2356,7 @@
   "sig": "STAT",
   "obnd": [
    -530,
-   -177,
+   -200,
    -14,
    530,
    178,

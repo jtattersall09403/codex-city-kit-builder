@@ -454,26 +454,13 @@ def fallen(seed=1, state=DEAD, long=2.6):
     return w
 
 
-def mouth(seed=1, state=LIVE, deep=3.):
-    """The end ring as it is met outside: a lip of roots, the dark behind. It opens towards -y at the origin."""
-    M, g = mesh.Mesh(), rk.rng(seed)
+def mouth(seed=1, state=LIVE, deep=4.4):
+    """The end ring as it is met outside: roots braided into a round lip, and the way in behind it till it is dark. It opens towards -y at the origin."""
     w = Way([(0, 0, 0), (0, deep, 0)], seed=seed, state=state).shell()
+    w.roots(7, (.10, .20))
     M = w.M
-    M.shade(lambda P, N: np.clip(1-P[:, 1]/deep, .03, 1)**1.5)
-    M.poly(STRAND, ring((0, deep, 0), math.pi/2)[::-1], None, .02)
-    R = ring((0, 0, 0), math.pi/2)
-    for i in range(13):
-        k = g.uniform(.05, .6)
-        o = R+(0, -g.uniform(.1, .75), 0)
-        c = np.array([0, 0, 1.3])
-        P = o+unit(o-c)*(k*.7)
-        a, b = sorted(g.choice(25, 2, replace=False))
-        if b-a < 9:
-            a, b = (0, 17) if i % 2 else (7, 24)
-        if i < 3:          # and three that go all the way, foot to foot
-            a, b = 0, 24
-        Q = P[a:b+1]
-        Q = np.vstack([Q[0]+(0, -.1, -1.4) if a < 4 else Q[0]+(0, .5, .1), Q, Q[-1]+(0, -.1, -1.4) if b > 20 else Q[-1]+(0, .5, .1)])
-        r = g.uniform(.12, .36)
-        tube(M, spline(Q, 14), [r*1.2, r, r*.8, r*.5], 7, STRAND, state*g.uniform(.72, 1.), tip=False)
+    braided(M, (0, .2, 0), math.pi/2, 15, seed, state, (-.95, 1.0), (.10, .25), foot=1.0)
+    M.shade(lambda P, N: np.clip(1.15-P[:, 1]/deep*1.0, .10, 1))
+    for r in (ring((0, deep-.05, 0), math.pi/2), ring((0, deep-.05, 0), math.pi/2)[::-1]):          # the dark where it turns
+        M.poly(STRAND, r, None, .015)
     return w

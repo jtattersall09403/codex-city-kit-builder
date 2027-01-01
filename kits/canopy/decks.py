@@ -130,8 +130,8 @@ def ring(t, z, wide=2., a0=0, a1=8, gaps=(), brace=True, seed=1, rails=True):
     return M
 
 
-def span(a, b, wide=1.8, z=None, legs=True, foot=None, seed=1, rails=(1, 1), every=2.6):
-    """A straight deck. foot(x, y): where its poles stand; None and it is carried at its ends alone."""
+def span(a, b, wide=1.8, z=None, legs=True, foot=None, seed=1, rails=(1, 1), every=2.6, gaps=((), ())):
+    """A straight deck. gaps: for its right and its left rail, the shares of its length left open. foot(x, y): where its poles stand; None and it is carried at its ends alone."""
     M, g = mesh.Mesh(), rk.rng(seed)
     a, b = np.asarray(a, float), np.asarray(b, float)
     f = unit((b-a)*(1, 1, 0))
@@ -154,7 +154,7 @@ def span(a, b, wide=1.8, z=None, legs=True, foot=None, seed=1, rails=(1, 1), eve
     for k in (-1, 1):
         pole(M, a+s*k*(wide/2-.14)-(0, 0, .16)-f*.15, b+s*k*(wide/2-.14)-(0, 0, .16)+f*.15, .09, .7)
         if rails[(k+1)//2]:
-            rail(M, np.array([a+s*k*(wide/2-.05), b+s*k*(wide/2-.05)]), seed=seed+k)
+            rail(M, np.array([a+s*k*(wide/2-.05), b+s*k*(wide/2-.05)]), seed=seed+k, gaps=gaps[(k+1)//2])
     if foot:
         m = max(1, round(L/every))
         for i in range(m+1):

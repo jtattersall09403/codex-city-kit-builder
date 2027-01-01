@@ -24,9 +24,9 @@ def boughs(t, rows, fork=2, thick=.26, seed=3, sides=8, droop=.0):
         k = g.uniform(-1, 1)
         P = spline([p, p+d*(r*2.2)+(0, 0, r*.5), p+d*L*.38+s*k*L*.06+(0, 0, rise*.45), p+d*L*.7+s*k*L*.02+(0, 0, rise*.95-droop*.3), p+d*L-s*k*L*.10+(0, 0, rise-droop)], 13)
         q_ = np.linspace(0, 1, 13)          # a limb turns at each place where it once lost a branch
-        P = spline(P+(s*(.035*L*np.sin(q_*9+k*7))[:, None]+np.array([0, 0, 1.])*(.030*L*np.sin(q_*11+k*5))[:, None])*np.sin(q_*math.pi)[:, None]**.5, 22)
+        P = spline(P+(s*(.035*L*np.sin(q_*9+k*7))[:, None]+np.array([0, 0, 1.])*(.030*L*np.sin(q_*11+k*5))[:, None])*np.sin(q_*math.pi)[:, None]**.5, 22 if sides > 5 else 13)
         tube(M, P, [r*1.35, r, r*.80, r*.70, r*.5, r*.28], sides, t.mat, t.tint*.9, tip=True)
-        P = P[np.linspace(0, 21, 13).round().astype(int)]
+        P = P[np.linspace(0, len(P)-1, 13).round().astype(int)]
         ends.append((P[-1], unit(P[-1]-P[-3])))
         for f in range(fork):
             i = int(g.integers(4, 10))

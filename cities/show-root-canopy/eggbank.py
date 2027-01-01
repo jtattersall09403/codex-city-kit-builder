@@ -64,10 +64,10 @@ def outside():
     M = mesh.Mesh()          # it goes under and comes up again, and so into the bank
     A_, r_ = roots.great(M, [(6.0, -1.0, -1.6), (8.6, .2, .4), (11.2, 1.0, 1.0), (13.8, .8, .2), (16.4, 0, -1.2)], [.95, .95, .85, .7, .5], seed=6, strands=5)
     hang.green(M, A_, r_, 40, 3, .8, side=1.3)
-    A_, r_ = roots.great(M, [(-8.6, -2.6, -1.2), (-10.4, -1.6, 1.2), (-12.2, 1.6, 2.4), (-13.2, 5.4, 2.6), (-13.6, 9.0, 1.8), (-13.8, 13., .5)], [1.1, 1.15, 1.2, 1.15, 1.1, 1.0], seed=7, strands=6)
+    A_, r_ = roots.great(M, [(-8.9, -2.0, -1.2), (-9.9, -1.0, 1.1), (-10.9, 1.6, 2.4), (-10.9, 5.4, 2.6), (-11.0, 9.0, 1.9), (-11.4, 13., .5)], [1.1, 1.15, 1.2, 1.15, 1.1, 1.0], seed=7, strands=6)
     hang.green(M, A_, r_, 170, 4, 1., ("mat", "mat", "mat", "fern", "ivy", "trails"), 1.4)
     hang.hair(M, A_, r_, 30, .9, 5, rk.LIVE, floor=1.)
-    roots.great(M, [(-17.5, 1.5, -.6), (-17.0, 4.5, 1.4), (-16.0, 8.0, 3.6), (-15.6, 11.5, 3.0)], [.5, .5, .5, .45], seed=8, strands=2, sides=10)
+    roots.great(M, [(-17.5, 1.5, -.6), (-17.6, 4.5, 1.4), (-17.4, 8.0, 3.6), (-16.0, 11.5, 3.2)], [.5, .5, .5, .45], seed=8, strands=2, sides=10)
     hang.mossy(M, 1., seed=4)
     P.put("Runs", 0, 0, 0, 0, "the same root, going under and coming up", M, True)
     # the egg-minders' woven room, leaning into the root where it lands
@@ -98,7 +98,7 @@ def outside():
     P.put("BankRoots", 0, 0, 0, 0, "roots washed bare along the bank", BR, True)
     m = road.mouth(5)
     x, y = -14.6, 8.4
-    P.put("GalleryMouth", x, y, 1.15, 0, "where the rootlets part: the way to the eggs", m.M)
+    P.put("GalleryMouth", x, y, 1.15, 0, "where the rootlets part: the way to the eggs", m.M, True)
     P.door("EggGallery", dict(at=(x, y, 1.15), angle=-S, w=2.6, h=2.6), what="the dark between the rootlets", leaf=None)
     # the Wardens: a long lodge, a pen of cane round the young Hist
     l = lodge.Lodge(5.6, 8.2, 3.8, seed=2)
@@ -125,7 +125,7 @@ def outside():
     # between them
     a_, b_ = np.array([7.3, -10.2, .72]), np.array([-6.3, -11.2, 1.22])
     P.put("FenBridge", *mid(a_, b_), 0, 0, "a low bridge of planks and rope", recentre(decks.bridge(a_, b_, seed=8, sag=.45), mid(a_, b_)))
-    P.put("NotchedLog", -11.4, .4, None, 0, "a notched log up to the root's back", decks.notched((1.6, -1.6, 0), (-.3, .6, 2.35)))
+    P.put("NotchedLog", -10.1, .2, None, 0, "a notched log up to the root's back", decks.notched((1.6, -1.6, 0), (-.3, .6, 2.35)))
     for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-13, -15, 19, 11), 4000, 91, keep=lambda x, y: not (-7.5 < x < 9. and abs(y+10.7-.0735*(x-.5)) < 1.3) and math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.6, (y-9.)/3.6) > 1)):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("CampSward", 0, 0, 0, 0, "trodden grass and fallen sedge in the Wardens' yard", hang.margin(g, (6.5, .5, 20, 14), 3100, 95, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.4, (y-9.)/3.) > 1)[1], True)
@@ -210,6 +210,9 @@ def outside():
     c_ = lambda x, y, z: (x, y, G(x, y)+z)
     hang.charms(M, c_(-18.5, -4, 1.9), c_(-20.3, -2.2, 2.0), 9, .5, 6)
     hang.charms(M, c_(-12.9, -5.2, 2.6), c_(-11.6, -4.5, 2.5), 7, .6, 7)
+    for x_, y_, z_ in ((-12.9, -5.2, 2.6), (-11.6, -4.5, 2.5)):
+        decks.pole(M, c_(x_, y_, -.5), c_(x_+.03, y_, z_+.14), .042, .7, 7)
+    P.put("ArchFoot", 0, 0, 0, 0, "a boarded place to turn at the foot of the steps", decks.span((-9.15, -2.42, 1.44), (-7.72, -2.28, 1.44), 1.35, foot=lambda x, y: G(x, y), rails=(0, 0), seed=17))
     P.put("StakeStrings", 0, 0, 0, 0, "shells for the dead and for the unhatched", M)
     P.put("Boat", -.6, -9.0, -.20, 1.45, "a reed-cutter's boat", works.boat(4.4, 1.15, .45, rk.WOOD, "lapped", rk.FIBRE, seed=9))
     far(P, ((-25, 12, .2), (25, 18, 1.3), (3, 25, 2.8), (-9, 24, 4), (28, 2, .8), (-29, -6, 2.0), (27, -16, 5)))

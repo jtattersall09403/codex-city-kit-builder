@@ -25,7 +25,7 @@ class Basket:
         s.r, s.h, s.long, s.ribs, s.hides, s.fz, s.tint = r, h, long, ribs, hides, floor, tint
         s.g = rk.rng(seed)
         s.wick = np.asarray(wick, float)          # the colour of its withies: one family's brown, another's green
-        s.off = np.pi/ribs
+        s.off, s.sew = np.pi/ribs, 1.          # sew: how far apart its stitches are, over 1 for what hangs out of reach
 
     def prof(s, z):
         """Half its width at the height z over its lowest point."""
@@ -92,18 +92,18 @@ class Basket:
             for z in Z[2:-2] if inside else Z[2:-2:2]:          # each rib is tied where a hoop crosses it
                 if not (door and abs((a+math.pi/2+math.pi) % (2*math.pi)-math.pi) < da*1.3 and z-s.fz < dh+.3):
                     p = s.at(np.array([a, a, a]), np.array([z-.1, z, z+.1]), -.06 if inside else .03)
-                    hang.bound(M, p[1], p[2]-p[0], .054, 4, .0095, np.array([1.0, .82, .54]), 6)
+                    hang.bound(M, p[1], p[2]-p[0], .054, 4 if s.sew < 2 else 2, .0095, np.array([1.0, .82, .54]), 6)
 
     def stitches(s, M, A, Z, inside):
         """Cord that laces each hide to the ribs at its two sides."""
         lo, hi = [z for z in Z if z > .24*s.h-BAND*.5], [z for z in Z if z < .80*s.h+BAND*.5]
         n = 2*math.pi/s.ribs
         for k in s.hides:
-            z = np.linspace(lo[0]+.03, hi[-1]-.03, int((hi[-1]-lo[0])/.050))          # and the seam down its middle, where two skins were joined
+            z = np.linspace(lo[0]+.03, hi[-1]-.03, int((hi[-1]-lo[0])/(.050*s.sew)))          # and the seam down its middle, where two skins were joined
             o_ = np.where(np.arange(len(z)) % 2, .021, -.021)/s.r
             rk.wand(M, s.at(A[0]+(k+.5)*n+.02*np.sin(z*3+k)+o_, z, np.full(len(z), .044 if inside else .014)*(-1 if inside else 1)), .0060, row="rope", sides=3, col=np.array([.80, .56, .34]))
             for a, d in ((A[0]+k*n, 1), (A[0]+(k+1)*n, -1)):
-                m = int((hi[-1]-lo[0])/.075)
+                m = int((hi[-1]-lo[0])/(.075*s.sew))
                 z = np.linspace(lo[0]+.03, hi[-1]-.03, m)
                 w = np.where(np.arange(m) % 2, .012, .085)/s.r
                 rk.wand(M, s.at(a+d*w, z, np.where(np.arange(m) % 2, .066, .042 if inside else .012)*(-1 if inside else 1)), .0085, row="rope", sides=3, col=np.array([.86, .62, .38]))

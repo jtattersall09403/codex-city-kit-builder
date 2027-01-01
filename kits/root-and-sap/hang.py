@@ -63,9 +63,12 @@ def charms(M, a, b, n=7, long=.45, seed=1, sag=.12):
         drop(M, L[int(round((i+.7)/(n+.4)*12))], long*g.uniform(.45, 1.), g)
 
 
-def mobile(M, at, n=5, long=.6, r=.13, seed=1):
+def mobile(M, at, n=5, long=.6, r=.13, seed=1, up=.0):
+    """up: how far over `at` its cord goes on, to the beam or the vault it hangs from."""
     g = rk.rng(seed)
     at = np.asarray(at, float)
+    if up:
+        rk.wand(M, [at, at+(0, 0, up)], .007, row="rope", sides=4, col=.8)
     a = np.linspace(0, 2*math.pi, 11)
     rk.wand(M, at-(0, 0, .16)+np.stack([r*np.cos(a), r*np.sin(a), 0*a], 1), .009, row="bark", sides=4, col=.8)
     for i in range(n):
@@ -119,15 +122,44 @@ def bound(M, p, axis, r, n=3, cord=.009, col=.55, sides=11):
         rk.wand(M, p+T*(q+cord*.7*np.sin(t+i))[:, None]+(a*np.cos(t)[:, None]+b*np.sin(t)[:, None])*(r+cord*.35), cord, row="rope", sides=3, col=np.asarray(col)*(.9+.1*(i % 2)))
 
 
+def held_up(M, gap=.07, step=.07):
+    """The same model without the twigs and hairs that touch nothing else of it: each thing laid as one sheet is held against all the rest."""
+    from scipy.spatial import cKDTree
+    R = [(k, i, np.asarray(r[0])) for k, rows in M.parts.items() for i, r in enumerate(rows)]
+    def dots(T):
+        n = np.clip(np.ceil(np.linalg.norm(T[:, [1, 2]]-T[:, :1], axis=2).max(1)/step).astype(int), 1, 14)
+        out = []
+        for m in np.unique(n):
+            u, v = (q.ravel() for q in np.meshgrid(np.arange(m+1)/m, np.arange(m+1)/m))
+            on = u+v <= 1+1e-9
+            t = T[n == m]
+            out.append((t[:, None, 0]+(t[:, 1]-t[:, 0])[:, None]*u[on][:, None]+(t[:, 2]-t[:, 0])[:, None]*v[on][:, None]).reshape(-1, 3))
+        return np.concatenate(out)
+    D = [dots(T) for _, _, T in R]
+    own = np.repeat(np.arange(len(D)), [len(d) for d in D])
+    A = np.concatenate(D)
+    tree, big = cKDTree(A), [len(T) > 260 for _, _, T in R]
+    gone = []
+    for j, d in enumerate(D):
+        if not big[j] and not any((own[q] != j).any() for q in tree.query_ball_point(d[::max(1, len(d)//160)], gap)):
+            gone.append(R[j][:2])
+    for k, i in sorted(gone, reverse=True):
+        del M.parts[k][i]
+    M.parts = {k: v for k, v in M.parts.items() if v}
+    return M
+
+
 def leave(M, key, p, yaw=0.):
     """Something the player harvests hangs here: a small model of its own (herbs.py), not part of M. The room or scene stands it when it is written."""
     M.__dict__.setdefault("hung", []).append((key, np.asarray(p, float), float(yaw)))
 
 
-def netbag(M, at, r=.15, n=3, seed=1, drop_=.35):
+def netbag(M, at, r=.15, n=3, seed=1, drop_=.35, up=.0):
     """A net of gourds on a cord from `at`, to be taken where it hangs."""
     at = np.asarray(at, float)
     long = max(0., drop_-.18)
+    if up:
+        rk.wand(M, [at, at+(0, 0, up)], .006, row="rope", sides=3, col=.8)
     if long > .02:
         rk.wand(M, [at, at-(0, 0, long)], .006, row="rope", sides=3, col=.8)
     leave(M, "HungGourds", at-(0, 0, long), seed*1.3)
@@ -139,6 +171,8 @@ def hank(M, p, long=.55, r=.055, col=(1, 1, 1), g=None, down=True):
     p, r = np.asarray(p, float), r*1.35
     k = -1. if down else 1.
     col = np.asarray(col, float)
+    if down:          # the loop it hangs by
+        rk.wand(M, [p-(0, 0, .02), p+(.012, 0, .05), p+(0, .008, .13)], .006, row="rope", sides=3, col=.7)
     rk.wand(M, [p+(0, 0, k*-.03), p+(0, 0, k*long*.12), p+(0, 0, k*long*.22), p+(0, 0, k*long*.55), p+(0, 0, k*long*.80)], [r*.5, r*.60, r*.40, r*.62, r*.42], row="thatch", sides=7, col=col*.8)
     bound(M, p+(0, 0, k*long*.20), (0, 0, 1.), r*.52, 3, .007, .6, 8)
     n = 30          # what makes it a hank and not a broom: the strands part, and no two are of one length
@@ -160,6 +194,8 @@ def bunch(M, p, long=.5, g=None, kind=None, col=None):
 def hanks(M, a, b, n=9, long=.55, seed=1, dyes=("green", "straw", "straw", "green", "brown", "black", "red")):
     g = rk.rng(seed)
     a, b = np.asarray(a, float), np.asarray(b, float)
+    f = unit(b-a)
+    rk.wand(M, spline([a-f*.15+(0, 0, .03), (a+b)/2-(0, 0, .01), b+f*.15+(0, 0, .03)], 7), .011, row="rope", sides=5, col=.7)          # the cord they hang from
     for i in range(n):
         q = a+(b-a)*(i+.5)/n+(0, 0, -.02)
         if i % 5 in (1, 3):          # herbs dry between the weft

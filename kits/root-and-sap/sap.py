@@ -128,7 +128,7 @@ def tap(M, p, out, r=.022, long=.22, cup=False, clay=None, seed=0):
     """A bone tap at p, sloping down as it leaves the wood; a clay cup hangs under it on a cord."""
     p, o = np.asarray(p, float), unit(np.asarray(out, float))
     e = p+o*long-(0, 0, long*.28)
-    tube(M, [p-o*.06, (p+e)/2, e], [r*1.5, r*1.1, r], 5, rk.HIDE if False else STRAND, BONE)
+    tube(M, [p-o*.24, (p+e)/2, e], [r*1.5, r*1.1, r], 5, rk.HIDE if False else STRAND, BONE)
     if cup:
         c = e-(0, 0, .30)
         rk.wand(M, [e+(0, 0, .02), c+(0, 0, .16)+o*.07], .006, row="rope", sides=3)
