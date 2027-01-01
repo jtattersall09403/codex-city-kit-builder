@@ -232,7 +232,7 @@ def embers(m, w, d, z, seed=0, logs=0, stock=None, lit=True, at=(0., 0.)):
     from stock import COAL
     from lite import hearth
     f, k = Mesh(), min(w, d)
-    hearth.fire(f, (0, 0, 0), k/2/1.08, COAL, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
+    hearth.fire(f, (0, 0, 0), k/2/1.14, COAL, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
     m.add(f, (*at, z), 0., (w/k, d/k, 1.))
 
 
