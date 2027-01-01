@@ -56,13 +56,18 @@ def fire(m, at, r, embers, wood=None, id='fire', kind=None, lit=True, logs=4, se
     return dict(id=id, kind=kind or ('hearth' if wide >= .85 else 'cook'), at=[round(float(v), 3) for v in at+Z*.06], width=wide, light=True, fixture=fixture, own_logs=wood is not None and logs > 0, **more) if lit else None
 
 
-def ring(m, at, r, embers, wood, stone, stones=None, size=.13, id='fire', stone_col=(.86, .82, .76), seed=0, **more):
-    """A fire inside a ring of field stones, each bedded in the ground, no two of one size, black where the fire licks them. stone: the name of a sheet of stone with no joints in it, or a Stock."""
+def ring(m, at, r, embers, wood, stone, stones=None, size=.13, id='fire', stone_col=(.86, .82, .76), seed=0, bed=None, **more):
+    """A fire inside a ring of field stones, each bedded in the ground, no two of one size, black where the fire licks them. stone: the name of a sheet of stone with no joints in it, or a Stock.
+    bed: a stock of clay or mud: the stones are set close in a pressed rim of it, as people build one indoors, its inside burnt. 380 triangles more."""
     g = np.random.default_rng([abs(int(seed)), 101]); at = np.asarray(at, float); t = g.uniform(0, TAU); end = t+TAU; row = None if isinstance(stone, str) else next(iter(stone.rows))
+    if bed is not None:
+        n = 28; A = np.linspace(0, TAU, n+1); w = 1+.05*np.sin(3*A+g.uniform(0, 6))+.035*np.sin(7*A+g.uniform(0, 6)); w[-1] = w[0]; lump_ = 1+.16*np.sin(11*A+g.uniform(0, 6))+.10*np.sin(5*A+g.uniform(0, 6)); lump_[-1] = lump_[0]; q = [(.62, 0.), (.52, .30), (.24, .66), (-.10, .76), (-.42, .60), (-.62, .24), (-.72, .04)]
+        P = np.array([at+np.stack([(r+size*a*w)*np.cos(A), (r+size*a*w)*np.sin(A), size*h*lump_], -1) for a, h in q]); k0 = next(iter(bed.rows)); run = np.r_[0, np.linalg.norm(np.diff(P, axis=0), axis=2).mean(1).cumsum()]; v = np.asarray(bed.v(k0, np.clip(.1+run/bed.tall(k0), .03, .97)))
+        m.grid(bed.mat, P, np.stack(np.broadcast_arrays((A*r/bed.metres)[None], v[:, None]), -1), np.array([.55, .80, .92, .78, .42, .20, .12])[:, None, None]*(1+.10*np.sin(4*A+seed))[None, :, None]*np.broadcast_to(np.asarray(stone_col, float), 3), True, flip=bool(np.cross(P[2, 1]-P[2, 0], P[3, 0]-P[2, 0])[2] < 0))
     while t < end-.6*size/r:
         s = size*(g.uniform(.95, 1.5) if g.random() < .45 else g.uniform(.5, .9)); c = at+np.array([math.cos(t), math.sin(t), 0])*(r+g.uniform(-.02, .03))+Z*s*.34; before = len(m.parts.get(stone if row is None else stone.mat, [])); k = np.array(stone_col)*g.uniform(.58, 1.15)*(1+g.normal(0, .05, 3)); lump(m, c, (s*g.uniform(.8, 1.15), s*g.uniform(.62, 1.05), s*g.uniform(.45, .95)), stone, row, g, k, 9, .8); parts = m.parts[stone if row is None else stone.mat]
         for i in range(before, len(parts)): P, UV, C, N = parts[i]; d = P-at; hot = np.clip((r+size*.35-np.hypot(d[..., 0], d[..., 1]))/(size*.9), 0, 1)[..., None]; parts[i] = (P, UV, C*(1-.80*hot), N)
-        t += (s*1.02+size*.62)/r
+        t += (s*1.02+size*(.62 if bed is None else .40))/r
     return fire(m, at, r*.72, embers, wood, id, seed=seed, **more)
 
 

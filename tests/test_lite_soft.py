@@ -103,3 +103,11 @@ def test_a_figured_basket_is_a_ware():
 
 def test_a_seam_lies_on_its_skin_and_looks_out():
     m, _ = made(D.seam, [(0, 0, z) for z in np.linspace(0, 1.2, 9)], (0, -1, 0), F); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); assert T[..., 1].max() < .006 and -.03 < T[..., 1].min() < -.008 and abs(T[..., 0]).max() < .052 and N[:, 1].sum() < 0 and len(T) < 260
+
+
+def test_a_throw_lies_on_its_bed_and_a_corner_hangs():
+    m, _ = made(D.throw, D.lying((0, 0, .5), 0., .9), C, (1.2, 1.5), turn=.7); T = tris(m); assert T[..., 2].max() < .64 and T[..., 2].min() < .40 and len(T) < 1300
+
+
+def test_a_ring_set_in_clay_holds_its_stones_and_costs_little():
+    a, _ = made(H.ring, (0, 0, 0), .5, E, W, 'stone', seed=2); b, _ = made(H.ring, (0, 0, 0), .5, E, W, 'stone', seed=2, bed=craft.Stock('clay', dict(all=(0, .25)), 2.)); T = tris(b, 'clay'); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); assert N[:, 2].sum() > 0 and T[..., 2].max() < .16 and len(T) < 400 and 'clay' not in a.parts

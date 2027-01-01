@@ -9,6 +9,8 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Thatch** | `fibre.stock(NAME)` | `fibre.stock(NAME, coat=True)`, its sheet painted at 2048 through `strand.shag(c, h, s, a, straw, hem=strand.FINE)`. `thatch_roof` lays the ridge and the gables' rolls by itself. Age, mending and moss are arguments of `reed.coat`; `fine=False` for a roof nobody comes within 15 m of |
 | **Sacking** | `wares.sack`, `wares.pile`, bags of your own | `drape.sack`, `laid`, `stack`, over one sheet of `sheets/weave.py` |
 | **Beds, blankets, curtains, throws, cushions** | Functions of your own, slabs | `drape.bed`, `curtain`, `over`, `cushion`, in your people's dyes (`col=`, `stripes=`). It is the same sheet as the sacks: one draw |
+| **A throw on a bed** | A blanket laid square | `drape.throw(m, drape.lying(top, yaw, wide), S, (1.05, 1.15), col, turn=.7)`: askew, a corner hanging |
+| **Rope on a thick post** | Turns as thick as a wrist, one tie over another | Rope of a tenth of the post's radius or less (.013 on a post of .15), four to six turns, and only one tie in a place |
 | **Hides** | A rectangle; a seam drawn as a flat zigzag | `drape.hide` with a row of `sheets/beast.py`; `drape.seam` where two are sewn together; `beasts.hide` stays right for a wall of bands |
 | **Lit hide** | `hide.laced()`, whose painted seams show as a blurred double beside made ones | `hide.laced(2048, seams=False, stain=1.)` with `drape.seam` where the skins meet: amber clouded to brown, dark forked veins |
 | **Furs** | A flat card with a spiked edge | `drape.fur(m, drape.lying(top, yaw, wide), F, ...)`, `F = pelt.stock(NAME)`, the sheet `pelt.pelt()` at 2048, two sided and cut out. Its colours are lit hard by a lamp: start at a quarter of what the hair should look like |
@@ -17,7 +19,7 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Roots, creepers, overgrowth** | Tubes laid on a wall, `hand.root_mass` | `grown.overgrow` for a stretch of wall, `grip` for one root, `spread` for a tree's foot, `hang` under a roof. Bark is `root.strand()`; `climber.Look(deep=.55)` keeps leaf close to the stone |
 | **Baskets** | `wares.basket`, lathed cones | `basketry.figured` in the pattern of your people's mat, `basketry.basket` for the coarse ones, with `wares.heap` in them |
 | **Ropes and ties** | `craft.bind`, as sleeves | Nothing to change: with `coat=True` on the rope's stock each tie slants, rides up and ends in a knot |
-| **Hearths** | A ring of your own, no embers, no irons | `hearth.fire` or `ring`, then `crane`, `spit` or `trivet`, and `hearth.soot` for the hood and the wall. What they return is the row for `fire.py` |
+| **Hearths** | A ring of your own, no embers, no irons | `hearth.fire` or `ring`, or `ring(..., bed=CLAY)` for one set in clay indoors, then `crane`, `spit` or `trivet`, and `hearth.soot` for the hood and the wall. What they return is the row for `fire.py` |
 
 **The bar of each material** is the study that shows it best. Hold yours against it in the squares named, whatever your own study shows.
 

@@ -9,6 +9,7 @@
     drape.over(m, a, b, .8, S, col=DYE)                                  # thrown over a rail, a line, a bench's back: two uneven sides
     drape.hide(m, face, S_BEAST, 'scraped')                              # a skin with its neck and legs, its edge curling, over any face
     drape.fur(m, drape.lying(top, yaw, .95), F, size=(1.1, 1.2))         # a long-haired pelt (sheets/pelt.py) thrown over a bed; drape.lying is the face of any bed or bench
+    drape.throw(m, drape.lying(top, yaw, .9), S, (1.2, 1.3), col=DYE, turn=.6)     # a cloth cast over a bed or a bench, askew, a corner hanging
     drape.seam(m, line, out, FIBRE)                                      # two skins sewn edge to edge: a puckered lip and a stitch over it every finger
     drape.cushion(m, at, .5, .38, .16, S)
 
@@ -217,3 +218,15 @@ def seam(m, line, out, cord, every=.060, wide=.056, r=.0078, lip=.011, col=(.86,
         x0 = g.random(); x = (s[i]+s[i+1])/2+g.normal(0, .08)*every; p, o = at(x, P), unit(at(x, O)); f = unit(T[i]); y = np.cross(o, f); k = f*every*g.uniform(.12, .34); e = wide*.5*g.uniform(.8, 1.25); b = f*r*g.uniform(.9, 1.3); q = np.array([[z-b, z+b] for z in (p-y*e-k-o*.001, p+o*(lip+r*.9), p+y*e+k-o*.001)]); u = e*2/cord.metres; hole = f*r*1.9; side_ = y*r*1.5; kk = 1 if np.cross(side_, hole) @ o > 0 else -1
         for e_ in (p-y*e-k, p+y*e+k): h4 = [e_-side_+o*.0012, e_+hole+o*.0012, e_+side_+o*.0012, e_-hole+o*.0012]; m.poly(cord.mat, h4[::-kk], [(x0, float(cord.v(lip_row, .5)))]*4, .05)          # the hole it goes through
         m.grid(cord.mat, q, [[(x0+u*j/2, float(cord.v(row, z))) for z in (.15, .85)] for j in range(3)], c*g.uniform(.8, 1.15), True, flip=bool(np.cross(q[0, 1]-q[0, 0], q[1, 0]-q[0, 0]) @ o < 0))
+
+
+def throw(m, face, S, size=(1.2, 1.1), col=(.62, .36, .18), turn=.5, row='wool', seed=0, high=.040, stripes=None, lift=.014, fringe=.05, n=(16, 15)):
+    """A cloth cast over whatever a face gives (`lying` for a bed or a bench), askew, so that a corner hangs; folds run from where it is dragged, and its edge is frayed.
+    stripes: [(from, to, colour)] in shares of its length. 1,000 triangles."""
+    g = np.random.default_rng([abs(int(seed)), 101]); u, v = np.linspace(-.5, .5, n[0]), np.linspace(-.5, .5, n[1]); X, Y = np.meshgrid(u*size[0], v*size[1]); X, Y = X+.05*size[0]*np.sin(Y/size[1]*4+seed), Y+.04*size[1]*np.sin(X/size[0]*5+2*seed); c, s = math.cos(turn), math.sin(turn); x, y = X*c-Y*s, X*s+Y*c
+    G = np.array([[face(a, b) for a, b in zip(p, q)] for p, q in zip(x, y)]); _, N = _crease(G); i, j = n[1]//2, n[0]//2; N = N*np.where(np.einsum('ijk,k->ij', N, np.array([0, 0, 1.])) < -.05, -1, 1)[..., None]; a = g.uniform(-.5, .5); w = np.sin((X*math.cos(a)+Y*math.sin(a))*19/max(size)+1.6*np.sin(Y*4+seed)+seed); fold = _bump(X, Y, g, 8, .5*max(size), high)+high*.45*(w+1)*np.clip(.35+abs(Y)/size[1]*1.3, 0, 1)
+    P = G+N*(lift+fold)[..., None]; tint = np.broadcast_to(_rgb(col), (n[0], 3)).copy()
+    for lo, hi, k in stripes or (): tint[(u+.5 >= lo) & (u+.5 <= hi)] = k
+    _paint(m, P, S, row, tint[None], N[i, j], np.ones(P.shape[:2]))
+    if fringe:
+        for e, d, k in ((P[0], P[0]-P[1], tint[j]), (P[-1], P[-1]-P[-2], tint[j]), (P[:, 0], P[:, 0]-P[:, 1], tint[0]), (P[:, -1], P[:, -1]-P[:, -2], tint[-1])): _fray(m, e, d/np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9), S, k*.95, g, fringe)
