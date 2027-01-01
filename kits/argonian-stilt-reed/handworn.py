@@ -314,7 +314,7 @@ def splitlog(m, a, b, r, share=.5, turn=0., seed=0):
     u0 = g.random()
     G0, G1 = ring(a), ring(b, .96)
     tone = g.uniform(.75, 1.05)
-    m.grid(DARK.mat, np.array([G0, G1]), np.array([[(u0+e*L/DARK.metres, float(DARK.v("beam0", .04+.9*j/n))) for j in range(n+1)] for e in (0, 1)]), np.array([1.15, .98, .82])*tone, True, flip=True)
+    m.grid(DARK.mat, np.array([G0, G1]), np.array([[(u0+e*L/DARK.metres, float(DARK.v("beam0", .04+.9*j/n))) for j in range(n+1)] for e in (0, 1)]), np.minimum(np.array([1.15, .98, .82])*tone, 1.1), True, flip=True)
     pale = np.array([1.12, .90, .62])*tone
     for p0, p1, s in ((a, G0[0], 0), (G0[-1], a, 1)):          # the split faces
         q = [p0, p1, p1+(b-a), p0+(b-a)]
@@ -323,13 +323,13 @@ def splitlog(m, a, b, r, share=.5, turn=0., seed=0):
         out = -(x*math.cos(turn+math.pi*share)+y*math.sin(turn+math.pi*share))
         if mesh.normal(q) @ out < 0:
             q, uv = q[::-1], uv[::-1]
-        m.quad(WOOD.mat, *q, uv, pale*g.uniform(.8, 1.))
+        m.quad(WOOD.mat, *q, uv, np.minimum(pale*g.uniform(.8, 1.), 1.1))
     for e, G, way in ((a, G0, -f), (b, G1, f)):          # its ends
         P = [e, *G]
         uv = [(.3*WOOD.tall("end")/WOOD.metres+((q-e) @ x)/WOOD.metres, float(WOOD.v("end", np.clip(.5+((q-e) @ y)/WOOD.tall("end"), .02, .98)))) for q in P]
         if mesh.normal(P[:3]) @ way < 0:
             P, uv = P[::-1], uv[::-1]
-        m.poly(WOOD.mat, P, uv, np.array([1.25, 1.02, .74])*tone)
+        m.poly(WOOD.mat, P, uv, np.minimum(np.array([1.25, 1.02, .74])*tone, 1.1))
 
 
 def crumbs(m, w, d, seed=0, n=70, z=.006, straw=.6):
@@ -439,7 +439,7 @@ def curtain(w=1., h=1.75, cover=.55, seed=0, col=SAIL, patches=8, rail=True):
 
     def at(u, t, off=0.):
         am = np.interp(u*k, np.arange(k+1), amp)*(.60+.75*t)
-        f = lambda q: .066*am*(crest(math.tau*k*q*.62+1.1*math.sin(5*q+ph[0])+.5*t)-.35+.22*math.sin(1.7*math.tau*k*q+2.4*t+ph[1]))+.030*t*math.sin(4*q+ph[2])+.012*math.sin(7*t+9*q+ph[3])*(1-abs(2*t-1))
+        f = lambda q: .066*am*(crest(math.tau*k*q*.62+2.4*math.sin(5*q+ph[0])+.9*math.sin(11*q+ph[2])+.7*t)-.35+.22*math.sin(1.7*math.tau*k*q+2.4*t+ph[1]))+.030*t*math.sin(4*q+ph[2])+.012*math.sin(7*t+9*q+ph[3])*(1-abs(2*t-1))
         d = V(-(f(u+.004)-f(u-.004))/.008/L, 1., 0.)
         d /= np.linalg.norm(d)
         sag_ = .022*abs(math.sin(math.pi*k*u))*max(0, 1-t*6)          # it droops between its ties
@@ -868,7 +868,7 @@ def thrown(m, l, w, z, col, sheet, part=.7, fall=.26, side=1, seed=0):
         for i, u in enumerate(X):
             x = x0+(x1-x0)*u+(.07*math.sin(2.2*k+p[2])+.05*k)*u
             bunch = u**1.5
-            f = .034*crest(15*u+2.6*k+p[3]+.8*math.sin(3*k+p[4]))*(.25+.9*bunch)+.020*crest(9*k-6*u+p[5])*(.4+.6*math.sin(math.pi*u))+.010*math.sin(5*u+4*k+p[0])
+            f = .056*crest(15*u+2.6*k+p[3]+.8*math.sin(3*k+p[4]))*(.25+.9*bunch)+.034*crest(9*k-6*u+p[5])*(.4+.6*math.sin(math.pi*u))+.010*math.sin(5*u+4*k+p[0])
             flat = 1-min(1, drop*3)
             e = min(1, min(u, 1.02-u)/.05)
             q = .030*crest(31*u+p[1]+1.1*math.sin(4*u+p[4]))*drop+.012*math.sin(11*u+p[2])*drop
@@ -878,7 +878,7 @@ def thrown(m, l, w, z, col, sheet, part=.7, fall=.26, side=1, seed=0):
     drape._fray(m, G[-1], -Z, YARN, col*.9, g, .05, out=(0, side, 0))
     R_ = np.array([[G[j, -1]+V(.012*math.cos(a)-.004, 0, .012*math.sin(a)-.010) for a in np.linspace(2.2, -1.6, 5)] for j in range(len(ys))])          # its rolled edge at the head
     drape._lay(m, R_, YARN, "wool", col*.92, (.6, 0, 1), fine=1.3)
-    S = np.array([[V(x, y, z-.004+.012*crest(7*x+5*y+p[0])+.008*math.sin(11*y+p[3])-.06*max(0, abs(y)/(w/2)-.93)/.07) for x in np.linspace(x1-.25, l/2-.30, 9)] for y in np.linspace(-w/2-.008, w/2+.008, 11)])
+    S = np.array([[V(x, y, z-.004+.012*crest(7*x+5*y+p[0])+.008*math.sin(11*y+p[3])-.06*max(0, abs(y)/(w/2)-.93)/.07-.035*(x < x1-.06)) for x in np.linspace(x1-.25, l/2-.30, 9)] for y in np.linspace(-w/2-.008, w/2+.008, 11)])
     drape._lay(m, S, YARN, "linen", sheet, (0, 0, 1), fine=1.5)
 
 

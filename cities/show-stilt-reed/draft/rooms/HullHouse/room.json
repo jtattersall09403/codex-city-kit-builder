@@ -876,11 +876,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.42,
-    1.22,
-    2.06
+    0.34,
+    1.2,
+    2.08
    ],
-   "yaw": 0.1,
+   "yaw": -0.72,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: washing over the stove's warmth 8"
@@ -891,11 +891,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.42,
-    1.22,
-    2.06
+    0.34,
+    1.2,
+    2.08
    ],
-   "yaw": 0.1,
+   "yaw": -0.72,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: the cords it hangs by, from her ribs 9"
@@ -1045,7 +1045,7 @@
     1.32,
     1.95
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: sailcloth between the berth and the bow 13"

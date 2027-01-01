@@ -336,6 +336,20 @@ def harbour(s, g):
             q = (xa, -16.6+17.4*j/3, xb, -16.6+17.4*(j+1)/3)
             s.put(f"Y_Mire{i}{j}", lambda q=q: mire.bank(g, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden on the haulers' landing {i} {j}")
     s.put("Y_MireLitter", lambda: mire.litter(g, 7.0, -15., 14.3, -.6, 4, 100, 34, 3), (0, 0, 0), 0, "stones, sticks and roots in the mud")
+    s.put("Y_MireEdge", lambda: handworn.dim(mire.litter(g, 10.4, -15.8, 12.6, -8.2, 9, 64, 16, 2), 1.9, ("SrWhite",)), (0, 0, 0), 0, "stones and roots the river has washed out of the bank")
+    def woodpile():          # split for the smoke fires: three courses between two stakes, ends to the water
+        m = Mesh()
+        q = base.chance("woodpile")
+        for k in range(4):
+            for i in range(8-k % 2):
+                x, z = -.66+.19*i+.09*(k % 2)+q.uniform(-.015, .015), .02+.135*k
+                handworn.splitlog(m, V(x, -.34-q.uniform(0, .07), z), V(x+q.uniform(-.02, .02), .34, z), q.uniform(.086, .104), (.5, .5, .25)[(i+k) % 3], (0., math.pi, .2)[(i*3+k) % 3], k*9+i)
+        for x in (-.84, .84):
+            handworn.hewn(m, (x, 0, -.3), (x*1.03, 0, .78), .04, WOOD, sides=6, seed=int(x*9)+3, steps=3)
+        m.solid((0, 0, .28), (1.6, .7, .56))
+        return m
+    for i, (x, y, a_) in enumerate(((14.3, -6.3, -.5), (15.6, -8.9, .35))):
+        s.put("Y_WoodPile", woodpile, (x, y, g(x, y)), a_, f"split wood for the smoke fires {i}")
     # the quay's end, where the marsh has hold of it
     from lite import grown
     def grasp(a, b, k):

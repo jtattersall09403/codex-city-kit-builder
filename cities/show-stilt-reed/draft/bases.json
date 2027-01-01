@@ -5303,6 +5303,30 @@
    69
   ]
  },
+ "ARGSrdY_MireEdge": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_MireEdge.nif",
+  "sig": "STAT",
+  "obnd": [
+   725,
+   -1128,
+   -50,
+   886,
+   -510,
+   47
+  ]
+ },
+ "ARGSrdY_WoodPile": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WoodPile.nif",
+  "sig": "STAT",
+  "obnd": [
+   -63,
+   -29,
+   -22,
+   63,
+   24,
+   55
+  ]
+ },
  "ARGSrdY_Grasp0": {
   "model": "Argonia\\StiltReed\\ARGSrdY_Grasp0.nif",
   "sig": "STAT",
@@ -10431,10 +10455,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHullHouseWash.nif",
   "sig": "STAT",
   "obnd": [
-   -74,
+   -61,
    -7,
    -53,
-   74,
+   61,
    7,
    1
   ]
@@ -10443,12 +10467,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHullHouseWashCords.nif",
   "sig": "STAT",
   "obnd": [
-   -74,
+   -60,
    -1,
    0,
-   74,
+   61,
    1,
-   60
+   63
   ]
  },
  "ARGSrdDHullHouseNetA": {
@@ -10492,10 +10516,10 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -6,
+   -5,
    -128,
    39,
-   6,
+   7,
    2
   ]
  },
@@ -10528,11 +10552,11 @@
   "sig": "STAT",
   "obnd": [
    -74,
-   -36,
+   -33,
    -1,
    73,
-   35,
-   31
+   41,
+   29
   ]
  },
  "ARGSrdDHullHouseMatA": {

@@ -291,7 +291,7 @@ def buttress(m, x, y, low, high, w=.88, d=.45, ring=False, seed=0, plain=False):
 def capstone(m, x, y, z, w, d, seed=0, col=(1.12, 1.0, .86)):
     """The cap of a pier at height z: one stone, wider than the brick, its face worked by a chisel inside a smooth border, its top cut to a slope that throws the rain off."""
     R = chance(("capstone", seed, round(x, 1)))
-    col = np.array(col)*R.uniform(.92, 1.04)
+    col = np.array(col)*R.uniform(.88, .96)
     craft.member(m, (x-w/2-.05, y-d/2-.02, z+.03), (x+w/2+.05, y-d/2-.02, z+.03), d+.10, .07, STONE, "all", arris=.014, col=col*.74, seed=seed)          # the drip's shadowed course
     X, f, lo, hi = w/2+.13, y-d-.12, z+.065, z+.345
     q = lambda a, h, o=0.: V(x+a, f+o, h)

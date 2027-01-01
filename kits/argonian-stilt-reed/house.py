@@ -14,7 +14,7 @@ import shapely
 from shapely.geometry import Polygon
 
 from stock import *  # noqa: F403
-from stock import BEAST, CHAR, CHECKED, DARK, GLASS, HOURS, IRON, PLASTER, REED, RIVER, SEAR, WATTLE, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
+from stock import BEAST, CHAR, CHECKED, DARK, GLASS, HOURS, IRON, PLASTER, REED, RIVER, SEAR, WATTLE, WOOD, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
 import frame
 
 SKINS = ("scraped", "scale", "croc", "eel", "shell")
@@ -441,6 +441,9 @@ def roof(m, h, z, inside=False, seed=0):
 
     def lining(m, S, normal):
         if h.stuff == "charred":          # boarded over, and the smoke of the fire on it
+            g_ = np.array([[S(u, d)+normal(u, d)*.006 for u in np.linspace(0, 1, 5)] for d in np.linspace(0, .999, 9)])          # black behind the butts, where the day came through
+            f_ = np.cross(g_[4, 3]-g_[4, 2], g_[5, 2]-g_[4, 2]) @ -normal(.5, .5) > 0
+            m.grid(DARK.mat, g_, np.stack(np.broadcast_arrays(np.linspace(0, 2, 5)[None], np.full((9, 1), float(DARK.v("board0", .5)))), -1), np.full((9, 5, 3), .05), False, flip=not f_)
             cover.sarking(m, S, normal, DARK, (0., .999), board=.085, col=np.array([.92, .80, .68]), seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)))
             return
         cover.soffit(m, S, normal, WATTLE, [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], col=tint_*soot, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)), tint=tone, **(dict(step=.20, loose=1.2) if np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62 else {}))
@@ -481,22 +484,28 @@ def roof(m, h, z, inside=False, seed=0):
                 for w in path[1:-1]:
                     dd = np.hypot(*(w-q)[:2])/max(np.hypot(*(k-q)[:2]), 1e-6)
                     w[2] = base+f0(h.over+dd*(D0-h.over))-.165
-                path[0] = q+V(*(unit((a+b)/2-c)*.05), .03) if burnt else q-Z*.06          # a burnt room's rafters are let into the plate
+                path[0] = q+V(*(unit((a+b)/2-c)*.12), -.13) if burnt else q-Z*.06          # a burnt room's rafters are let into the plate
                 fan.append(path)
                 if s < 1:
                     r_ = r0*(1.12 if not s else R.uniform(.86, 1.04))
                     coal_ = burnt and (i*7+int(s*9)) % 4 == 1          # one in four went deep
+                    if burnt:          # it follows the boards' own bend down to the plate, or they would swallow its foot
+                        low = [q+(k-q)*(lines[0]*e_) for e_ in (.12, .40, .70)]
+                        for w in low:
+                            dd = np.hypot(*(w-q)[:2])/max(np.hypot(*(k-q)[:2]), 1e-6)
+                            w[2] = base+f0(h.over+dd*(D0-h.over))-.14
+                        path = [path[0], *low, *path[1:]]
                     limb(m, path, r_, CHECKED if coal_ else wood, 8 if burnt else 7, 1. if coal_ else np.array([1.25, 1.06, .88]) if burnt else dark_, i*7+int(s*9))
             inward = unit(V(*(c-(a+b)/2), 0)*.6-Z)
             for t in range(1, len(lines)+1):
-                line = [f[t]-inward*(r0+.030) for f in fan]
+                line = [f[t]+inward*(r0+.030)*(1 if burnt else -1) for f in fan]          # boarded, the pole runs under the rafters; thatched, the thatch lies on it
                 line[0], line[-1] = line[0]-V(*(unit(b-a)*.05), 0), line[-1]+V(*(unit(b-a)*.05), 0)
                 if np.linalg.norm(line[-1]-line[0]) < .25:
                     continue
-                limb(m, line, R.uniform(.034, .041), who.wood, 6, dark_*.95, i*5+t)
+                limb(m, line, R.uniform(.034, .041)*(1.15 if burnt else 1.), WOOD if burnt else who.wood, 6, np.array([.62, .53, .44]) if burnt else dark_*.95, i*5+t)
                 for e, f in enumerate(fan[:-1]):
                     if np.linalg.norm(line[min(e+1, len(line)-1)]-line[max(e-1, 0)]) > .30:
-                        cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=("near" if t == 1 and e % 2 else t <= 2) if not wide_ else (False if t <= 2 else None))
+                        cross(m, line[e], V(*(b-a), 0), f[t+1]-f[t-1], inward, .040, REED, seed=e+t, fine="near" if t == 1 else True, back=r0+.02) if burnt else cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=("near" if t == 1 and e % 2 else t <= 2) if not wide_ else (False if t <= 2 else None))
         for q in K:
             craft.bind(m, q-Z*.02, Z if len(K) == 1 else K[1]-K[0], r0*2.1, 5, REED, .016, sides=9, col=.85)
         if len(K) > 1:
