@@ -2,218 +2,224 @@
  "leave": "Carry the steps straight to the walkway.",
  "study_sha": "8b774c70c3899b09033e288f2200ceee5a99a30b0a9e4f0d02a0d8ef1e0adc18",
  "renders": [
-  "the-brim.jpg",
-  "beside-the-ring.jpg",
-  "over-the-wet-stair.jpg",
-  "the-wood-on-arches.jpg",
-  "under-a-rib.jpg",
-  "the-leaning-bud.jpg",
+  "over-the-basin.jpg",
+  "a-gift-of-silver.jpg",
+  "at-the-altar.jpg",
   "beneath-the-blades.jpg",
-  "the-rim-path.jpg",
+  "beside-the-ring.jpg",
   "carved-waterline.jpg",
-  "over-the-scales.jpg",
-  "the-leaf-stair.jpg",
-  "on-the-inner-step.jpg",
-  "the-rising-ribs.jpg",
-  "the-magic-stone.jpg",
   "drowned-flutes.jpg",
+  "on-the-inner-step.jpg",
+  "over-the-scales.jpg",
+  "the-brim.jpg",
   "the-hooded-stair.jpg",
+  "the-leaf-stair.jpg",
+  "the-leaning-bud.jpg",
+  "the-magic-stone.jpg",
+  "the-rim-path.jpg",
+  "the-rising-ribs.jpg",
+  "the-silted-gate.jpg",
+  "the-wood-on-arches.jpg",
   "trunk-over-water.jpg",
-  "a-gift-of-silver.jpg"
+  "under-a-rib.jpg",
+  "under-the-hood.jpg"
  ],
  "renders_sha": [
-  "3b31da30a0226f7d43ab2f0e6325ce14f116cb72e415b30920dd1df0fa687f11",
-  "0c29a58e92662f3995fd9a2951dee6fd6e0e181ca287f00bf196fbe620dac9cc",
-  "9c28242846de52d4d1213d61ce65e12086bb2cd23694461b035b02c74a53dbdc",
-  "4cb042bf7d265a24b519a59904bfaa4bceb1839e9e2a691de689dffaab6ac0fb",
-  "0bd05488b357c98984b3f8c636ff54c4141e84e5919112f37d5b8d86ce2e0042",
-  "f70a78be05892caba19dcd24f32466ffde328b9064062cfac2ea3354e3b51539",
-  "02910d382986d3e8a82f0929c347d72170fe6a754f7b66a2908404494f98e620",
-  "54e8ac93c009a90e75b5c9f23e6babfd15a059d5f86ddff9a2010cca5f78468f",
-  "9299d64e0d1ca392ea4dcf3a9e737a5319eae7f1bdea0d23b383011b5f6b725e",
-  "e015395bdd4b8926f0dccc65dd2aa932a7426ed87f1b7bcff2f8e36f2da83794",
-  "e332c894951a545effa5068b148a29516b88ce42754065d2e4bb2c2ef0f1ad42",
-  "d5516037bd85b35fe9917c0eceddcebe2f49406ee7c6a34bccbe172419fb1059",
-  "58e86adf877628d23fbb30ef15eddcf74715d8f53cf352d6affa7208b38bd422",
-  "c090b840075404445f31b4664f2a8e7a52444ea1d35e24554d2cbbe423c8714e",
-  "54d18491f539d82eba534860fab1293fe0840b6b6c0990ed8ae8a6d2ce975612",
-  "03f1af07061908620bffcd8a4c7c40b12cceab7e79d111173b14129d35ea5840",
-  "a5a41a013584637f328d53fd1e615c3618b104a8ca7cf1cf59c01bca5df0e64e",
-  "c6d2355950cee4264e9696860d8868f3c81494f489a38721b446f5ed2e51b08d"
+  "bdca0e86f8e18debe27f2701ae62c1ca985fa9639bf27228aeb63cd979006dca",
+  "f75faf8a6e1891746c0faceef74d133f2be7abb0e408b064489bda59092b1446",
+  "5df5ab69efc32c13b477ddb11de1e5cd57f062fb141983fa78b3de04b678c310",
+  "9e25061f65d694e93874e0cb5d2361aa4375479717962fc4fabac39012aacfcc",
+  "f7798db43d02d95f88e9c7db300a61099ee8d05816e4cf48758cbf1708aad2b9",
+  "f9d4e29f5710ae235660a3e141beb745c4c1db32f5231424361ee4f1f5867068",
+  "d55ba09f7b1451704011461c65ff6bbce48aa78032a6fbce2dcfc137c7bd433b",
+  "e1df5c608c72220264938be1fd322b6fd8be9f032661b1e78dfea1178641700b",
+  "3628c61000c8591440e68e7fd166c10def7d2c7596671579c1a705491ffb6d12",
+  "4fc67838f53d84be3a8206bc7f309c785c72c50571632b3117b643145d849501",
+  "548b0d7695d25cf77ec99ff7bbc5dc6197add3e37bb339f4a4ea5f68166fa716",
+  "04877a6488d90f88b25d30e77f72db1ae2995fa3c9a06b29685d0154078a2da9",
+  "38abda241824b4c9136bc3a51047f2888c2f62002239997e6a3bb7dfa801dd12",
+  "212355b4a0bce5c1de0bec912448253b901555fe259751de6d76d297c8bfdeff",
+  "3e6cc89f9d98d4f56ead68c89af38ca534ae56647ee864967e020d5a11c8f445",
+  "93ad1bf22b71e2405736ec6b8acc13a048f0988d9e6b838cb0c5c0e4f6b13f00",
+  "26642a612f8be6a9969be97f6642651bbf1292ae7c2c62943135b96db563003b",
+  "45b5b5c9fdbdbd1dbceb5000d32a398e2d860352071d8e2982d9a83c7cf37681",
+  "5019c911afac9fd64e3da8f7d5c17a8be3ecccf7846998d0e66bac56941def09",
+  "9610d00d8f6eebfbf540a68200ca13470f20f8f9fbbb1c00ed4f8dcf8d4d7179",
+  "7938e571aa406a4a1b68491ca6bbd4e7fb14b8a36cd40c627d57cf1dd1ed259d"
  ],
  "whole": {
-  "says": "The lotus ribs, broken flutes, wet steps, carved parapets and rooted arcade hold detail across the pool. The long paving runs have fewer broken edges and the hanging roots branch less finely.",
-  "score": 95
+  "score": 96,
+  "says": "The staggered crowns and snapped shafts give the basin depth. Scale courses, trailing growth and carved stair rails carry detail right to the approach. The paving near the altar has straighter joints and less edge damage than the study."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Bright faceted pointed crystals inside a pointed metal cup.",
+   "shows": "Faceted blue crystal cluster emerging from a many-pointed flower cup.",
    "ours": [
-    3,
-    0,
+    4.8,
+    1.7,
     7,
-    6
+    4.9
    ],
-   "render": 14,
-   "there": "Pitted crystal spires surrounded by overlapping dark petals with bright edges.",
-   "says": "Comparable facet depth and finer surface grain in ours.",
-   "score": 100
+   "render": 2,
+   "there": "A tall crystalline point and smaller blades in a dark, rimmed petal cup.",
+   "says": "Distinct facets and rolled petal edges give equal depth. The surface is more granular here.",
+   "score": 99
   },
   {
    "square": "A2",
-   "shows": "Swept hollow lotus crown with overlapping edges and ribs running down the shaft.",
+   "shows": "Long flutes opening into overlapping pointed stone petals and recessed tracery.",
    "ours": [
     3,
     0,
-    8,
+    7.7,
     10
    ],
-   "render": 7,
-   "there": "Layered pointed petals, a suspended little diamond and long recessed channels.",
-   "says": "Deep shadow and fine edge wear carry the detail. The tips turn more stiffly than the study.",
+   "render": 4,
+   "there": "Fluted bud behind pointed open ribs with an inset diamond.",
+   "says": "Strong separation between layers and fine stone fissures. The study has more curling tips.",
    "score": 96
   },
   {
    "square": "A3",
-   "shows": "Tree roots spilling from the crown of the arcade across the cut stone ribs.",
+   "shows": "Trees over the arcade with thick roots spreading over the coping and splitting into thin strands.",
    "ours": [
     0,
     0,
-    9,
+    7,
     10
    ],
-   "render": 17,
-   "there": "Bundles of exposed roots descending past the carved fans with leafy runners.",
-   "says": "The study has more fine root forks between the heavy strands and a fuller mat along the crown.",
-   "score": 93
+   "render": 19,
+   "there": "Thick roots cross the cap and fork over the carved pier among slender vines.",
+   "says": "Comparable depth in the overlapping roots, with fewer fine branches at the ends.",
+   "score": 96
   },
   {
    "square": "A4",
-   "shows": "Pointed masonry arches, nested mouldings, fine branching tracery and loose tendrils.",
+   "shows": "Pointed openings, jointed stone, branching pier relief and hanging roots.",
    "ours": [
-    0,
-    0,
-    10,
-    10
+    2,
+    2,
+    9.8,
+    9.8
    ],
-   "render": 5,
-   "there": "Coursed arch soffit, raised fans, dark streaks and trailing roots.",
-   "says": "The depth of the joints and relief matches the study, down to the dark fringe under the rim.",
+   "render": 18,
+   "there": "Block-lined arch barrels and fan ribs with hanging roots and stained pier feet.",
+   "says": "The block joints inside the spans add depth equal to the study’s finer surface carving.",
    "score": 98
   },
   {
    "square": "B1",
-   "shows": "Jointed curved path with engraved edges, clumps of leaves and fissures leading up to the stone.",
+   "shows": "Jointed curved walkway leading into the stepped crystal shrine with growth breaking its edge.",
    "ours": [
-    0,
+    2.2,
     5,
-    3,
-    8
+    7.6,
+    10
    ],
-   "render": 2,
-   "there": "Segmented wet paving with a patterned border and ferns at intervals.",
-   "says": "The study has more broken slab corners and growth crossing irregular seams. The broad middle here looks smooth.",
-   "score": 90
+   "render": 3,
+   "there": "Slab walk with braided borders, plants at the seams and stepped plinths with recessed arches.",
+   "says": "The plinth carving is rich, but the long straight slab joints and continuous edging show less displacement and chipping.",
+   "score": 92
   },
   {
    "square": "B2",
-   "shows": "Fluted column foot, raised blades with dark green growth and stains in the grooves.",
+   "shows": "Leaning column foot with raised leaf tips, streaks of wear and growth between flutes.",
    "ours": [
-    2,
-    2,
-    8,
-    9
+    2.6,
+    1.6,
+    7.6,
+    9.2
    ],
-   "render": 15,
-   "there": "Raised stone leaves, roots reaching into water, fern tips in dark pockets.",
-   "says": "Ours adds relief and root depth. The study carries more stain up the grooves.",
-   "score": 96
+   "render": 7,
+   "there": "Pointed stone blades around a stained shaft with roots and leaves in the gaps.",
+   "says": "Strong relief and layered growth match the depth. The roots bend more abruptly and the staining is lighter.",
+   "score": 95
   },
   {
    "square": "B3",
-   "shows": "Jagged fluted stump with broken tips and a collar of foliage.",
+   "shows": "Snapped fluted stump with an uneven fracture and growth around its base.",
    "ours": [
     1.8,
     3.8,
     3,
-    6.5
+    6
    ],
-   "render": 8,
-   "there": "Splintered pointed core with a ring of chipped flutes and leaves.",
-   "says": "Comparable fracture planes, grain and varied silhouettes at the water.",
-   "score": 97
+   "render": 15,
+   "there": "A jagged peak with fractured ledges, short ribs and a leafy foot.",
+   "says": "The break has more planes and depth, though the middle of the shaft carries less fine carving.",
+   "score": 96
   },
   {
    "square": "B4",
-   "shows": "Shell roof over the stair with branching piers, incised panels and recessed entry.",
+   "shows": "Vaulted hood over the side entrance, edged with fine ribs and carried on carved supports.",
    "ours": [
-    2,
-    0,
-    8,
-    10
+    3.2,
+    0.6,
+    6.4,
+    5.1
    ],
-   "render": 16,
-   "there": "Vaulted hood on fluted supports, carved capitals, tendrils and a recessed grille.",
-   "says": "The undercut capitals, gate and layered jambs supply as much detail as the study’s roof and piers.",
+   "render": 15,
+   "there": "Ribbed vault with patterned eaves, fluted columns, leaf capitals and a recessed doorway.",
+   "says": "Fine bands and layered supports balance the study’s more intricately divided roof surface.",
    "score": 97
   },
   {
    "square": "C1",
-   "shows": "Thick coping on a carved stair cheek with branching relief and plant tufts.",
+   "shows": "Stair parapet with thick worn coping over nested leaf arches.",
    "ours": [
+    1.8,
     0,
-    0,
-    8,
-    10
+    7.7,
+    8.7
    ],
-   "render": 13,
-   "there": "Broad relief ribs with inset leaves, trailing stems and mottled coping.",
-   "says": "Deep overlapping planes and streaks across block joints match the richness of the finer arches.",
-   "score": 97
+   "render": 8,
+   "there": "Deep stepped leaf arches beside the treads with vines under the coping.",
+   "says": "The pronounced relief, pitted edges and small leaves give comparable richness.",
+   "score": 98
   },
   {
    "square": "C2",
-   "shows": "Two courses of lapping scales, streaked joints and cascading leaves at the coping.",
+   "shows": "Broad stair treads with dark cracks, worn edges and plants tucked against the rail.",
    "ours": [
-    0,
-    2,
-    10,
-    10
+    2.6,
+    4.5,
+    6.4,
+    8.9
    ],
-   "render": 10,
-   "there": "Double scale course with raised midribs and hanging fern masses.",
-   "says": "Comparable depth and edge detail. The study varies the staining more between scales.",
+   "render": 12,
+   "there": "Rounded tread edges with irregular dark patches, chipped corners and staggered seams.",
+   "says": "Varied stone and wear hold up well. The study has longer branching cracks.",
    "score": 96
   },
   {
    "square": "C3",
-   "shows": "Broad worn steps, cracked edges, patchy mineral stains and small weeds.",
+   "shows": "Curved wall under the walk with overlapping scales, stained lower lip and joints.",
    "ours": [
-    3,
-    4,
-    7,
-    8
+    0,
+    3.4,
+    9.8,
+    10
    ],
-   "render": 11,
-   "there": "Mottled treads with pitted noses, offset joints and patches of moss.",
-   "says": "The rounded wear is strong but the study has more cracks cutting across the steps and interrupting their edges.",
-   "score": 94
+   "render": 9,
+   "there": "Two staggered courses of keeled scales with a layered cap and plants spilling across them.",
+   "says": "Deep overlaps and growth give comparable relief. The study has finer chipping at individual tips.",
+   "score": 96
   },
   {
    "square": "C4",
-   "shows": "Receding pointed relief panels along the rail with vines in the joints and plants at tread level.",
+   "shows": "Sloping stair rail with branching pointed relief, chipped cap and growth along the stone.",
    "ours": [
-    1,
     0,
-    10,
+    0,
+    9.9,
     10
    ],
-   "render": 12,
-   "there": "Stepped leaf mouldings under a rounded cap with small vines in the recesses.",
-   "says": "The relief is deep and worn. Growth at the foot is thinner than in the study.",
-   "score": 96
+   "render": 16,
+   "there": "Raised stone leaves branching under the sloping cap with hanging vines and patchy erosion.",
+   "says": "The surface wear and leaf layers are especially clear, though the rib bends are more angular.",
+   "score": 97
   }
  ],
- "whole_sha": "5863fa074870a3140fae02785ff80be4e34f571349c3f1dd31fdb6f822c2383c"
+ "whole_sha": "fa2c0e59a97e6b7c5ce22f62b93d34704f62e509417190f42c483cb6842cea3e"
 }

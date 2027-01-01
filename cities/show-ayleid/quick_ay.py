@@ -22,7 +22,7 @@ import stock
 import view_ay
 from lite import plants, fire
 from lite.mesh import Mesh
-from lite.show import CUBES, stand_apart
+from lite.show import CUBES, Stage, stand_apart
 
 CUT = {"preview-frond", stock.LEAF, stock.COVER, stock.FIBRE, stock.SHED, stock.LOCKS, stock.WASH}
 BOTH = CUT | {"land", "water", stock.CLOTH, "preview-leaf", "preview-trunk"}
@@ -31,10 +31,8 @@ SKINS = {**view_ay.SKINS, "preview-frond": (1, (.55,.55,.55), 10,.5), "preview-l
 OUT = Path(os.getenv("QUICK_OUT","/tmp/quick"))
 
 
-def agx(tmp):
+def agx(tmp, stage):
     """Sample this installation's colour transform on a log lattice."""
-    from lite.show import Stage
-    stage = Stage({})
     s = stage.s
     s.render.image_settings.file_format = "PNG"
     s.render.image_settings.color_depth = "16"
@@ -154,7 +152,7 @@ def geometry(P, extra):
                 yield {k:(v, np.zeros(v.shape[:2]+(2,)), np.ones_like(v), np.zeros_like(v))}, (0,0,0), 0.
 
 
-def assemble(lib, P, extra, inside, hour, arrays, goods=None):
+def assemble(lib, P, extra, inside, hour, arrays, stage, goods=None):
     ids = {}
     for merged, xyz, yaw in geometry(P, extra):
         c,s = math.cos(yaw), math.sin(yaw)
@@ -169,9 +167,8 @@ def assemble(lib, P, extra, inside, hour, arrays, goods=None):
             data[...,9:] = uv
             lib.mesh(ptr(data), len(p), ids[key])
     if P.fires:
-        import bpy
         # Read the preview flame cards and coal geometry directly from the same generator.
-        for ob in fire.draw(bpy, P.fires, bright=1.2):
+        for ob in fire.draw(stage.b, P.fires, bright=1.2):
             mesh = ob.data
             mesh.calc_loop_triangles()
             for i, mat in enumerate(mesh.materials):
@@ -245,7 +242,8 @@ def main(scene,side="outside",*want):
         tmp = Path(path)
         subprocess.run(["g++","-std=c++17","-shared","-fPIC","-march=native","-O3","-fopenmp",
                         Path(__file__).with_suffix(".cpp"),"-o",tmp/"quick.so","-l:libembree4.so.4"],check=True)
-        lut = agx(tmp)
+        stage = Stage({})
+        lut = agx(tmp, stage)
         lib = ct.CDLL(str(tmp/"quick.so"))
         lib.setup(threads,ptr(lut))
     P = getattr(M,side)()
@@ -261,7 +259,7 @@ def main(scene,side="outside",*want):
         # leaves. Neither preview meshes nor textures go into the kit.
         extra["props"],goods=room_preview(scene,inside,P.plants)
         P.plants=[]
-    assemble(lib,P,extra,inside,hour,arrays,goods)
+    assemble(lib,P,extra,inside,hour,arrays,stage,goods)
     print("assembled",round(time.monotonic()-start,1),"s",flush=True)
     pixels = np.empty((h,w,3),"u1")
     for slug in want or views:
