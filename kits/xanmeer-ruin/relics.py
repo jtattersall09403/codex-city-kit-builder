@@ -226,7 +226,7 @@ def straw(w=1.26, L=2.04, seed=1):
     return m
 
 
-def sledge(L=1.9, w=.85, load=True, seed=1):
+def sledge(L=1.9, w=.85, load=True, seed=1, padded=False):
     """A stone-hauler's sledge: two runners turned up in front (-y), slats, and a wrapped face roped down on straw."""
     m = Mesh(); R = random.Random(f'sledge{L}{seed}')
     for s in (-1, 1): craft.bent(m, craft.smooth_path([(s*w*.40, L/2, .07), (s*w*.40, -L*.30, .07), (s*w*.40, -L*.46, .16), (s*w*.40, -L*.56, .34)], .15), .10, .12, look.WOOD, 'beam0')
@@ -237,7 +237,12 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
         for g in (-1, 1): k = tall/.26/4; m.quad('XanTrim', *[(.01+g*.338, .04-g*(-y_)*.44, z_) for y_, z_ in ((-1, .35), (1, .35), (1, .61), (-1, .61))], [(.1, v0), (.1+.88*k, v0), (.1+.88*k, v1), (.1, v1)], .95)
         k = tall/.24/4; m.quad('XanTrim', (-.27, -.487, .36), (.29, -.487, .36), (.29, -.487, .60), (-.27, -.487, .60), [(.4, v0), (.4+.56*k, v0), (.4+.56*k, v1), (.4, v1)], .95)
         from lite import cover
-        X, Y = np.meshgrid(np.linspace(-.47, .47, 7), np.linspace(.70, -.66, 9)); Z = .215+.035*np.random.default_rng(seed).random(X.shape)-.16*np.clip(np.abs(X)-.40, 0, 1)*3; cover.mat_over(m, np.swapaxes(np.stack([X, Y, Z], -1), 0, 1)[::-1], look.REED, 0., .09, True, .03, .9, (0, 0, 1), seed)      # the reed mat it is bedded on
+        if padded:
+            from lite import drape
+            drape.cushion(m, (0., .02, .175), 1.04, 1.51, .155, look.WEAVE,
+                          seed=seed, dent=.42, n=11, hem=True, col=(1.,.84,.60))
+        else:
+            X, Y = np.meshgrid(np.linspace(-.47, .47, 7), np.linspace(.70, -.66, 9)); Z = .215+.035*np.random.default_rng(seed).random(X.shape)-.16*np.clip(np.abs(X)-.40, 0, 1)*3; cover.mat_over(m, np.swapaxes(np.stack([X, Y, Z], -1), 0, 1)[::-1], look.REED, 0., .09, True, .03, .9, (0, 0, 1), seed)      # the reed mat it is bedded on
         for g in (-1, 1): craft.member(m, (g*.385, -.52, .225), (g*.385, .60, .225), .055, .075, look.WOOD, 'beam0', seed=seed+g); [block(m, (g*.385, y, .255), (.05, .035, .09), None, .006, '', 'XanWood', .7, R) for y in (-.40, .05, .48)]      # the chocks it is wedged between
         from scipy.spatial import ConvexHull
         for y in (-.26, .22):                                   # two ropes over both stones, tight on every edge they cross, and down to the chocks
@@ -247,7 +252,7 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
                 if xs: out[1].append((max(xs)+.008, zz)); out[-1].append((min(xs)-.008, zz))
             top_ = out[1][-1][1]+.012; H_ = out[-1]+[(out[-1][-1][0]*.6, top_), (out[1][-1][0]*.6, top_)]+out[1][::-1]; craft.rope(m, [(-.395, y, .235), *[(x_, y+.012*math.sin(9*z_), z_) for x_, z_ in H_], (.395, y, .235)], .013, look.REED, sides=6, tail=False)
         g_ = np.random.default_rng(seed+3)
-        for _ in range(70): x_, y_ = g_.uniform(-.46, .46), g_.uniform(-.72, .72); a_ = g_.uniform(0, 6.3); l_ = g_.uniform(.08, .2); craft.bent(m, [(x_, y_, .245), (x_+l_*.5*math.cos(a_), y_+l_*.5*math.sin(a_), .262), (x_+l_*math.cos(a_), y_+l_*math.sin(a_), .240)], .006, .004, look.REED, 'thatch', col=float(g_.uniform(.7, 1.15)))      # straw under the load
+        for _ in range(0 if padded else 70): x_, y_ = g_.uniform(-.46, .46), g_.uniform(-.72, .72); a_ = g_.uniform(0, 6.3); l_ = g_.uniform(.08, .2); craft.bent(m, [(x_, y_, .245), (x_+l_*.5*math.cos(a_), y_+l_*.5*math.sin(a_), .262), (x_+l_*math.cos(a_), y_+l_*math.sin(a_), .240)], .006, .004, look.REED, 'thatch', col=float(g_.uniform(.7, 1.15)))      # straw under the load
     return m
 
 

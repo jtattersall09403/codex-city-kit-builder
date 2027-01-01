@@ -211,7 +211,7 @@ def hall():
     for k_, n_, x_, y_, a_, q_ in (('crates', 2, 2.02, .48, math.pi, 71), ('baskets', 2, 4.35, 2.95, .5, 72), ('sacks', 2, 3.2, .62, math.pi, 73), ('bales', 3, 11.9, 1.05, -math.pi/2, 74), ('wood', 4, 4.9, .55, math.pi, 75)): P.put(fittings.stock, (x_, y_, 0), a_, kind=k_, n=n_, seed=q_)      # the thieves' camp just inside the door
     P.put(fittings.reed_mat, (3.1, 1.75, .006), .15, w=2.0, d=1.0, seed=76); P.put(fittings.leaning, (HW, 2.6, 0), -math.pi/2, n=4, seed=7)
     P.put(relics.straw, (8.0, 2.75, .004), 1.25, seed=3)
-    P.put(relics.tripod, (9.75, 2.0, 0), .4, h=3.0, spread=.95, drop=1.0, load='face', seed=3); P.put(relics.sledge, (8.0, 2.75, 0), 1.25); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
+    P.put(relics.tripod, (9.75, 2.0, 0), .4, h=3.0, spread=.95, drop=1.0, load='face', seed=3); P.put(relics.sledge, (8.0, 2.75, 0), 1.25, padded=True); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
     for (x, y, zz), a_, k_ in (((5.15, 4.15, .0), 2.5, dict(lean=.30)), ((8.55, 4.75, .0), -2.2, dict(lean=.26, seed=2))): P.put(relics.saw_left, (x, y, zz), a_, **k_)
     P.put(rope_coil, (8.72, 1.66, .004), -.5, r=.18, n=6, seed=9)
     P.put(rope_coil, (4.77, 2.57, .004), .43, r=.22, n=4, seed=7)
