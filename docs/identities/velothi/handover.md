@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 01:18 UTC
+## Current sitting, 01 January 2027 at 01:50 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 969 files of the earlier b153ea66 snapshot at export 63c190d4. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 971 files of the earlier de12eda3 snapshot at export 9bc7313f. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -16,7 +16,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | ash-street | 96 | 96.08 | 12 | equal | Keep the approved build. |
 | AshWalk | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | Founders | 95 | 95.50 | 12 | equal | Keep the approved build. |
-| netch-farm | 94 | 96.27 | 11 | short | B4 · The vats have strong relief. The study shows the weight of skins in folds pulled between individual rope loops. Here the spread skins read stiff and their ties are indistinct. |
+| netch-farm | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | FarmHouse | 95 | 96.25 | 12 | equal | Keep the approved build. |
 | CalfShed | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | StoneBarn | 96 | 96.42 | 12 | equal | Keep the approved build. |
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 01:18 UTC
+## Checkpoint on 01 January 2027 at 01:50 UTC
 
-Owner reported 9% remaining at 00:47 UTC. Corrected the collapsed radial UVs on the mends, curled the weeds and wove retaining edges to distinguish the rice beds even with grass stand-ins. First reading 90/93.5. Moved the view back along the road, pulled the outer skins and alternated the stitch direction. The 95/95.9 version exceeded the detachable seam envelope by 13 mm. Reduced vertical pull to 74 mm and tested the corrected version. Its reader gave 94/96.3. Keep the original material dates and record why the ash, silk, shell and hide sheets fit these specific models after the date check stopped the build. Next work the drying rack and variation in the lower panels.
+The wash rack gained tarred opaque loops and hanging folds. Its reader still found a regular grid across the domes at 94/96.3. Bias seams first distorted the grain at 92/94.92. Mapped the skins in metres from each centre line, sank the stitches and laid separate lapped roof stones on the barn. Corrected a roof variable that shadowed the collision dimensions. The reader initially counted C4, then checked the RiceBank basket and stool against the Explorer prop definitions and excluded those stand-ins under the owner ruling. Final farm exterior 95/95.82. Keep all five farm builds. Next the Silk Courts.
 
-14 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 3 short readings block handover.
+15 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 2 short readings block handover.
 
-There are 799 models, 134 far models and 38 textures. The heaviest block contains 401,988 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 401,988 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 799 models, 134 far models and 38 textures. The heaviest block contains 403,492 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 403,492 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

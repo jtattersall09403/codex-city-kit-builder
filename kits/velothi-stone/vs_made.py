@@ -650,6 +650,10 @@ def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False, ga
 def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=False):
     """A frame of bent poles with netch hides laced in it to dry. Raw skins still have their thick backing."""
     m, R = Mesh(), rand(f"hrack{seed}")
+    # The wash frame uses thick, tarred rope. Keep it opaque all the
+    # way to the timber. The cut fibre sheet breaks narrow sloping ties.
+    raw=wet and not curing
+    cord=ROPE.mat if raw else FIBRE_
     for x in (-w/2, w/2):
         for s in (-1, 1):
             craft.member(m, (x+R.uniform(-.05, .05), s*.62, -.2), (x, -s*.05, h+.12), .085, .085, WOOD, "beam0", arris=.012, up=(0, 1, 0))
@@ -659,7 +663,7 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=F
     # Match the slope between the top and bottom rails. Give each hide
     # two side strings under tension so all eyelets have an anchor.
     for x in np.linspace(-w/2,w/2,hides+1):
-        tube(m,FIBRE_,[(x,-.5,.35),(x,0,h)],.019,6)
+        tube(m,cord,[(x,-.5,.35),(x,0,h)],.019,6)
     if empty:
         # Two unlaced cords slung from the head rail, still knotted at the ends.
         for x0, x1, sag in ((-.48, .13, .55), (-.16, .46, .36)):
@@ -708,6 +712,13 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=F
             centre[2]-=.153
             pleat=np.sin(5*a+phase+3*u)+.29*np.cos(13*a-3*u)
             curve=(.04*(1-u)+fold*u**3+.103*pleat*u*(1-u))
+            if raw:
+                x=ring[...,0]-c
+                z=ring[...,2]-centre[2]
+                ridge=np.sin(21*x+1.27*np.cos(z*4+phase))+.31*np.sin(42*x+5*z)
+                # Deep vertical flutes die out at the tied edge. The
+                # untanned belly hangs well below the short side thongs.
+                curve=.115*(1-u*u)+fold*u**4+.092*ridge*(1-u**3)
             if curing:
                 # Gravity carries folds down from the upper thongs. A broad
                 # slack belly between the pinches keeps the centre smooth.
@@ -725,13 +736,13 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=F
         idx = np.arange(n+1)%n
         for face, s, colour in ((front,1,tint),(back,-1,tint*.8)):
             colours=colour*np.interp(scales,[.45,.78,1],[1.,.92,.54])[:,None,None]*np.ones_like(face)
-            if curing:
+            if wet:
                 from vs_stock import noise2
                 speck=noise2(x*11,z*9,seed)+.42*noise2(x*29,z*34,seed+1)
                 colours*=np.clip(.94+.44*speck,.39,1.37)[...,None]
             m.grid(ASH,face[:,idx],uv[:,idx],colours[:,idx],True,back=s<0)
             p = face[-1,idx[::s]]
-            mid = np.broadcast_to(face[-1].mean(0) if curing else centre+(.04+s*.018)*normal,p[:-1].shape)
+            mid = np.broadcast_to(face[-1].mean(0) if wet else centre+(.04+s*.018)*normal,p[:-1].shape)
             tri = np.stack([mid,p[:-1],p[1:]],1)
             m.tris(ASH,tri,tri[...,::2]*.75,colour)
         rim = np.stack([back[0,idx],front[0,idx]])
@@ -746,12 +757,18 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=F
             loop = [eye+.018*normal+(.042 if wet else .029)*(math.cos(b)*side+math.sin(b)*tangent)
                     for b in np.linspace(0.,math.tau,9)]
             tube(m,ASH,loop,.015 if wet else .009,5,(.36,.13,.04))
-            tube(m,FIBRE_,[anchors[j],eye+.037*normal,eye-.037*normal,anchors[j]],.018 if wet else .011,5)
+            tube(m,cord,[anchors[j],eye+.037*normal,eye-.037*normal,anchors[j]],.018 if wet else .011,5)
             if wet:
                 end=anchors[j]
                 path=[end,end+.031*normal+.038*side,eye+.053*normal+.022*side,
                       eye-.048*normal+.013*side,end-.037*normal,end]
-                tube(m,FIBRE_,path,.012,5,(1.27,.87,.48))
+                tube(m,cord,path,.012,5,(1.27,.87,.48))
+                if raw:
+                    # Turn the tail back through a bight under the rail.
+                    knot=end+.066*normal
+                    tube(m,cord,[end,knot+.061*side,knot+.117*tangent,
+                                 knot-.051*side,knot,knot+.016*side-.14*Z],
+                         .019,5,(1.55,1.21,.84))
     m.solid((0.,-.50,.35),(w+.30,.075,.075))
     m.solid((0, -.2, h/2), (w, .5, h))
     return m

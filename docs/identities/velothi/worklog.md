@@ -583,3 +583,9 @@ Owner allowance handover for review. I estimated remaining time from the reporte
 Owner reported 9% remaining at 00:47 UTC. Corrected the collapsed radial UVs on the mends, curled the weeds and wove retaining edges to distinguish the rice beds even with grass stand-ins. First reading 90/93.5. Moved the view back along the road, pulled the outer skins and alternated the stitch direction. The 95/95.9 version exceeded the detachable seam envelope by 13 mm. Reduced vertical pull to 74 mm and tested the corrected version. Its reader gave 94/96.3. Keep the original material dates and record why the ash, silk, shell and hide sheets fit these specific models after the date check stopped the build. Next work the drying rack and variation in the lower panels.
 
 14 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 3 short readings block handover.
+
+### 01 January 2027 at 01:50 UTC
+
+The wash rack gained tarred opaque loops and hanging folds. Its reader still found a regular grid across the domes at 94/96.3. Bias seams first distorted the grain at 92/94.92. Mapped the skins in metres from each centre line, sank the stitches and laid separate lapped roof stones on the barn. Corrected a roof variable that shadowed the collision dimensions. The reader initially counted C4, then checked the RiceBank basket and stool against the Explorer prop definitions and excluded those stand-ins under the owner ruling. Final farm exterior 95/95.82. Keep all five farm builds. Next the Silk Courts.
+
+15 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 2 short readings block handover.

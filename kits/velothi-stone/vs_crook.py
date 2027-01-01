@@ -263,7 +263,7 @@ def welts(r,h,wall,index):
             for s in (.21,.69):
                 c=(1-s)*p[i]+s*p[i+1]
                 d=.107*along+(.042 if s<.5 else -.042)*unit(p[i+1]-p[i])
-                tube(m,ROPE.mat,[c-d-.018*n,c-.38*d+.058*n,c+.38*d+.058*n,c+d-.018*n],
+                tube(m,ROPE.mat,[c-d-.102*n,c-.61*d+.053*n,c+.61*d+.053*n,c+d-.102*n],
                      .014,3,(1.38,.96,.53))
     return m
 
@@ -355,7 +355,7 @@ def renewals(r,h,wall,seed):
         m.poly(ASH,ring[0,:-1],uv[0,:-1],tint)
         for p in edge[:-1:2]:
             d=unit(p-centre)*.076
-            tube(m,ASH,[p-d,p-d*.68+n*.047,p+d*.69+n*.041,p+d-n*.026],
+            tube(m,ASH,[p-d-n*.085,p-d*.68+n*.047,p+d*.69+n*.041,p+d-n*.085],
                  .009,4,(1.24,.95,.61))
     return m
 

@@ -2,198 +2,198 @@
  "leave": "Close the barn so that the family can lock it.",
  "study_sha": "46cee705af1bbce0aa1a28402abae3bd25c475ede75227728fcd8bbc399b97ec",
  "renders": [
-  "yard189netch-farm-1.jpg",
-  "yard189netch-farm-2.jpg",
-  "yard189netch-farm-3.jpg",
-  "yard189netch-farm-4.jpg",
-  "yard189netch-farm-5.jpg",
-  "yard189netch-farm-6.jpg",
-  "yard189netch-farm-7.jpg",
-  "yard189netch-farm-8.jpg"
+  "yard192netch-farm-1.jpg",
+  "yard192netch-farm-2.jpg",
+  "yard192netch-farm-3.jpg",
+  "yard192netch-farm-4.jpg",
+  "yard192netch-farm-5.jpg",
+  "yard192netch-farm-6.jpg",
+  "yard192netch-farm-7.jpg",
+  "yard192netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "0e0a9a05c070cb1210e218b4c377c0d8de0b53ec088400f5a4277919a05b2881",
-  "c85d2375736b4dafd4cdedbc4a36f76d9c95a44ed507fef7c5512558a4390341",
-  "62734ca76c0580b9b77588faefefecfd0dbde19fbfd37264da821b55f6382716",
-  "4edd08b6b9acefb5bc896cc9630ee937cad338b66fa95c2ed397446739b64331",
-  "3017d7077c3fb09e29e1fe930c759c6b7ff5732341b3800ff7b7fe68bd4168ba",
-  "b87a90fdf7997281ca578141a30517d57186bc3e8fdbb93f4226f839751f5a52",
-  "b468196129d7b6716c11fd4d20d5f8df861af249cb3ff610e9254588c05fc952",
-  "1294d1d8a1f3289adeeb656ebc96657ee6d1117805d0a75c88778db52e90a862"
+  "06ffc2beb809f5d691ac536f07c2c9b94bd60d6e93b986df3ccbb8dc849c6b01",
+  "76fef3beae7609e9da48e93f3501ac86b0f7c1578debcaa131ca03ff7e0e0323",
+  "263215449ccdc8aed568858d7138df104b7a2baf1375160b0ac16e8c93ae9142",
+  "17885131cf231b18b257644345974df67f514ab17571dcd459c2e38946aaba0d",
+  "7b98497284971b9d44aa88d5953e842b5aa2e9eb96134cba7c69cfa9cd800ef8",
+  "613efe5b6cb59120dbd020c14e03f6aff17ae5c84c18fbb68ad2c47be8a71136",
+  "ad81a30a4758462b5002ca4cefce1434a40840422ea0545c0aee451aae846120",
+  "1d0263a11e90f3f84dfdfdce5081e2cc212a5c42be673e9877a20903669dc58f"
  ],
  "whole": {
-  "score": 94,
-  "says": "The road and crowded work platform carry comparable detail. Across all three houses the hides resolve into a regular grid of similar panels, losing the study’s varied skin grain, scalloped seams and contrasting repairs. The hanging hides also look stiff at this distance."
+  "score": 95,
+  "says": "The stepped house bases, tied porches, broken stone lane and stocked curing platform make a full working yard. The study has more varied roof panels and more distinct wear on the barn."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Mottled translucent hide in irregular patches with large crossing stitches, ridged poles and bundles of cord.",
+   "shows": "Patchwork hide dome with bound ribs and meandering lacing",
    "ours": [
-    0.2,
-    0.1,
-    9.9,
-    9.8
+    0,
+    0,
+    10,
+    9
    ],
    "render": 4,
-   "there": "Bound ribs and thick laced strips over freckled skins, with a sewn patch at top.",
-   "says": "Strong cord relief. The study has finer changes in hide grain and more varied seam tension within each bay.",
-   "score": 94
+   "there": "Wrapped ribs, thick raised seam strips, cross ties and a second pattern of stitches across the skin.",
+   "says": "The study's stitching follows the patches. Here fuzzy stitch lines cross under the crisp raised seams and the hide has little variation between panels.",
+   "score": 89
   },
   {
    "square": "A2",
-   "shows": "Vent with flared patinated foot, raised rings, worn lip and open throat.",
+   "shows": "Bent metal flue with oxidized collar and rim",
    "ours": [
-    3.8,
-    1.3,
-    6.6,
-    7.1
+    3.7,
+    1.4,
+    6.8,
+    7
    ],
    "render": 3,
-   "there": "Banded elbow on a flared oxidized shoe with ribs socketed around it.",
-   "says": "Comparable metal wear and more attachment detail.",
-   "score": 99
-  },
-  {
-   "square": "A3",
-   "shows": "Far roof crest with bent open pipe and stepped mounting collar.",
-   "ours": [
-    0.3,
-    0.4,
-    3.4,
-    3
-   ],
-   "render": 5,
-   "there": "Bent flue above a crown of individually wrapped ribs.",
-   "says": "The rib ties and lip are as distinct at distance.",
+   "there": "Banded elbow with green corrosion, wrapped base and rib sockets.",
+   "says": "Comparable wear and especially rich detail where the pipe meets the rafters.",
    "score": 98
   },
   {
-   "square": "A4",
-   "shows": "Barn with projecting split capstones, coursed wall, glowing arches and bracket lamps.",
+   "square": "A3",
+   "shows": "Second dome crown with crooked flue and ribs",
    "ours": [
-    1.6,
+    3.1,
+    0,
+    5.6,
+    2.2
+   ],
+   "render": 3,
+   "there": "Jointed chimney over radial wrapped timbers and a scalloped seam.",
+   "says": "The roof connections and many bindings are at least as distinct as the study's.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Barn slab eaves, worn block walls, arched entrance and lamp",
+   "ours": [
+    1.5,
     1,
     8.7,
     9
    ],
    "render": 8,
-   "there": "Coursed masonry with projecting mouldings, a carved arch and tracery door beside a cage lamp.",
-   "says": "The worked jambs and worn courses balance the simpler cap joints. The closed barn is intentional.",
-   "score": 98
+   "there": "Projecting roof courses, buttresses, deeply jointed masonry, worked oval frame, metal door and caged lamp.",
+   "says": "The carved surround and varied block faces balance less broken eaves. The barn is closed by design.",
+   "score": 95
   },
   {
    "square": "B1",
-   "shows": "Rib bound to deep block plinth, ringed door surround, jewel lamp and recessed furnished threshold.",
+   "shows": "House lamp, bound rib, metal surround and block plinth",
    "ours": [
-    1,
     0,
-    5.9,
-    9.6
+    0,
+    5.2,
+    9.8
    ],
    "render": 2,
-   "there": "Bound upright, patterned trim over stone, deeply framed door and hanging cage.",
-   "says": "Comparable depth and craft in the surround, lamp and joinery.",
-   "score": 98
+   "there": "Caged lantern, bound upright, carved border, stepped blocks and engraved entry.",
+   "says": "The study has more growth at the joints, ours has finer relief around the entry and more intricate binding.",
+   "score": 96
   },
   {
    "square": "B2",
-   "shows": "Entry landing with chipped steps, pottery and sagging tied awning beside the road.",
+   "shows": "Sagging tied canopy on posts over worn stone steps beside lane",
    "ours": [
-    3.6,
+    3.5,
     1,
     8.6,
-    9.9
+    10
    ],
    "render": 2,
-   "there": "Braced awning with rope knots and torn valance over broken stone steps.",
-   "says": "Comparable workmanship in the cloth supports and threshold.",
-   "score": 96
+   "there": "Folded hide with ragged tips over tied crossbars, braced posts and broken steps.",
+   "says": "The sag, frayed edge and worn threshold match the study, with extra depth from the braces.",
+   "score": 99
   },
   {
    "square": "B3",
-   "shows": "Ribbed hide house with layered entry, steps, lit contents and stone base in courses of rice.",
+   "shows": "Round house with stitched dome, stepped footing and covered porch",
    "ours": [
-    4.8,
-    3.1,
-    8.2,
-    7.9
+    4.9,
+    3.5,
+    7.6,
+    6.6
    ],
    "render": 1,
-   "there": "Ribbed house with a side canopy, lamp and banded plinth.",
-   "says": "The study carries more local variation across the skin. Evenly spaced upright seams and near-identical lower panels flatten the dome at distance.",
-   "score": 92
+   "there": "Domed house with vertical rib wraps, projecting canopy, lamp and sprouting plinth.",
+   "says": "Strong silhouette and layered footings. The study has more variation in tension and wear from panel to panel.",
+   "score": 93
   },
   {
    "square": "B4",
-   "shows": "Laced drying frame with several folded skins above thick worn soaking tubs.",
+   "shows": "Hides tied on drying poles beside thick stone brine tanks",
    "ours": [
-    1.1,
-    1.6,
-    8.5,
-    9.8
-   ],
-   "render": 5,
-   "there": "Two spread skins on a timber trestle by heavy block vats with lined rims.",
-   "says": "The vats have strong relief. The study shows the weight of skins in folds pulled between individual rope loops. Here the spread skins read stiff and their ties are indistinct.",
-   "score": 90
-  },
-  {
-   "square": "C1",
-   "shows": "Chunky kerb bounding the planted bed, worn upper corners against ranks of splayed rice.",
-   "ours": [
-    0.1,
-    4,
-    4.6,
-    9.1
-   ],
-   "render": 6,
-   "there": "Pitted and rounded kerb blocks with deep breaks.",
-   "says": "Comparable wear along the stone edges. Rice excluded.",
-   "score": 100
-  },
-  {
-   "square": "C2",
-   "shows": "Varied broken pavement, deep joints, uneven levels and moss on raised kerb.",
-   "ours": [
-    3.2,
-    4.3,
-    9.8,
+    1,
+    1.8,
+    8.4,
     10
    ],
-   "render": 6,
-   "there": "Split and offset paving with small growth in the gaps.",
-   "says": "Strong stone grain, convincing breaks and variation in height.",
-   "score": 98
-  },
-  {
-   "square": "C3",
-   "shows": "Raised line of individually worn blocks between flagstones and clumps of rice.",
-   "ours": [
-    2.9,
-    3,
-    7.5,
-    7.3
-   ],
-   "render": 6,
-   "there": "Individual worn kerb stones beside split paving.",
-   "says": "Comparable edge relief, slightly less growth collected at the joint feet.",
+   "render": 5,
+   "there": "Ragged hides stretched from timber rack beside a deep block tank with raised double rim.",
+   "says": "The hides are less varied in finish but have distinct folds and cut edges. The layered rim and courses add convincing depth.",
    "score": 96
   },
   {
-   "square": "C4",
-   "shows": "Thick woven basket with loop and rolled rim, braced stool with battered seat on narrow stone landing.",
+   "square": "C1",
+   "shows": "Chipped kerb beside leaves",
    "ours": [
-    1.7,
-    4.7,
-    5.7,
+    1,
+    4.5,
+    5.6,
     9.3
    ],
+   "render": 6,
+   "there": "Rounded granular kerb blocks separated by irregular deep gaps.",
+   "says": "Comparable pitting, broken corners and relief on the stone.",
+   "score": 97
+  },
+  {
+   "square": "C2",
+   "shows": "Broken road flags and moss along raised kerb",
+   "ours": [
+    1.3,
+    3.8,
+    8,
+    10
+   ],
+   "render": 6,
+   "there": "Notched and fractured flags with deep open joints, occasional sprouts and raised edge stones.",
+   "says": "The larger fractures read particularly well. Less encrusted growth along the kerb.",
+   "score": 96
+  },
+  {
+   "square": "C3",
+   "shows": "Offset pavers with worn edges by right kerb",
+   "ours": [
+    4.3,
+    7.5,
+    6.6,
+    10
+   ],
+   "render": 1,
+   "there": "Uneven flags, wedge fractures, raised kerb blocks and shoots through joints.",
+   "says": "Good step changes and split corners, slightly cleaner stone edges than in the study.",
+   "score": 95
+  },
+  {
+   "square": "C4",
+   "shows": "Wicker basket and braced stool on stone work platform",
+   "ours": [
+    1.5,
+    4.5,
+    5.6,
+    9.5
+   ],
    "render": 7,
-   "there": "Stock basket and stool on the work apron.",
-   "says": "Plain stand-ins for the game’s own furnishings are excluded.",
+   "there": "Lidded wicker hamper with fine grid weave and a round stool on slender legs.",
+   "says": "Excluded under README line 105. RiceBank places Ashlander baskets from CampNewZainab.esp and a stool from King of the Murkmire.esp. Explorer draws its own stand-ins for both.",
    "score": null
   }
  ],
- "whole_sha": "2f024a1c5543fcfb2854ea2ad3c72cf3b94b42d09836e47442a4430c28d0d045"
+ "whole_sha": "d39dc0c68194367be87a61a71573580623c33f2d98724d73ec6a53b02b8948f0"
 }

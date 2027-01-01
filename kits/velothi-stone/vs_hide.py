@@ -14,15 +14,18 @@ STONE = craft.Stock(TRIM, dict(a=CUT["plain"], end=CUT["plain"]), 2., "stone")
 def _join(m,bay,split,inside,seed):
     """A rolled vertical return. Saddle stitches draw both edges into the same rib."""
     rng=np.random.default_rng(seed)
-    for a,b in zip(bay,bay[1:]):
-        d=b[split]-a[split]
+    for k,(a,b) in enumerate(zip(bay,bay[1:])):
+        # Follow successive cuts across the bay. A splice on the
+        # inside follows the straight binding of the smoke liner.
+        bottom,top=(split,split) if inside else split[k:k+2]
+        d=b[top]-a[bottom]
         along=unit(d)
-        across=unit(a[split+1]-a[split-1])
+        across=unit(a[bottom+1]-a[bottom-1])
         normal=unit(np.cross(across,along))*(-1 if inside else 1)
         t=np.linspace(0.,1.,7)
         crease=np.sin(math.pi*t)
         waviness=rng.uniform(-.029,.029)*crease+.007*np.sin(4*math.pi*t)
-        line=a[split]+t[:,None]*d+waviness[:,None]*across
+        line=a[bottom]+t[:,None]*d+waviness[:,None]*across
         # Seat both edges in the hide and wrinkle the raised middle.
         x=np.linspace(-1,1,5)[:,None,None]
         relief=.046+.009*np.sin(5*math.pi*t)
@@ -33,11 +36,20 @@ def _join(m,bay,split,inside,seed):
         shade=np.array([.31,.61,.47,.76,.36])[:,None,None]*[.93,.46,.19]
         m.grid(ASH,lap,uv,np.repeat(shade,len(t),axis=1),flip=not inside)
         for j in range(1,7,2):
-            s=across*(.092 if inside else .142)+along*(.026 if inside else .071)*(-1)**(j//2)
+            s=across*(.092 if inside else .142)+along*(.026 if inside else .055)*(-1)**(j//2)
             c=line[j]
-            tube(m,ASH,[c-s-.029*normal,c-.36*s+.069*normal,
-                             c+.36*s+.069*normal,c+s-.029*normal],
+            depth,width,arch=(.029,.36,.069) if inside else (.146,.62,.059)
+            tube(m,ASH,[c-s-depth*normal,c-width*s+arch*normal,
+                             c+width*s+arch*normal,c+s-depth*normal],
                  .014,4,(1.19,.88,.57) if j!=5 else (.63,.35,.17))
+
+
+def _cuts(i,course,r,count):
+    # Adjacent odd pieces are sewn on the bias. No joint crosses a rib.
+    offset=i+course+round(10*r)
+    start=2+offset%3
+    # Follow a triangle edge, including on the most slack skins.
+    return [min(4,start+(j if offset%4!=1 else 0)) for j in range(count)]
 
 
 def joins(r,h,wall,course,inside=False,seed=0,n=14):
@@ -49,7 +61,8 @@ def joins(r,h,wall,course,inside=False,seed=0,n=14):
         if i==0 and lo<3:
             continue
         skin=G[lo:hi+1,6*i:6*i+7]
-        _join(m,skin,2+(i+course)%3,inside,412+i*5+course)
+        cut=2+(i+course)%3 if inside else _cuts(i,course,r,len(skin))
+        _join(m,skin,cut,inside,412+i*5+course)
     return m
 
 
@@ -98,6 +111,10 @@ def _canopy(m, r, h, wall, n, inside, R):
             # the patch, folded seam and skin by moving their shared stations.
             phase=np.sin(11*t[:,None]+i+3*r+u*9)
             pull=np.sin(math.pi*u)*np.sin(t[:,None]*2)
+            # Alternate broad slack panels with hard-drawn ones, keeping
+            # the upper and lower ends of each detachable course in place.
+            slack=np.sin(math.pi*u)*np.array([0,0,1,0,.76,1,0,.29,.29,0])[:,None]
+            bay-=slack[...,None]*(.072+.066*math.sin(7*i+r))*radial[6*i:6*i+7]
             bay+=pull[...,None]*(.081*phase[...,None]*radial[6*i:6*i+7]
                                 +.074*np.cos(16*u+i+t[:,None]*4)[...,None]*T.Z_)
         start = 3 if i == 0 else 0
@@ -131,12 +148,16 @@ def _canopy(m, r, h, wall, n, inside, R):
             uv=np.stack(np.broadcast_arrays(across,(row+(1-v if reverse else v))/3),-1)
             skin=bay[lo:hi+1]
             if not inside:
-                # Cut the skins inside the scraped selvedge. The real
-                # raised seams and lashings cover the unprinted margins.
-                crop=.024+.023*math.sin(5*i+7*j)**2
-                uv[...,1]=(row+crop+(1-2*crop)*(uv[...,1]*3-row))/3
-                uv[...,0]=.02+.96*uv[...,0]
-                uv[...,0]+=.022*np.sin(u*11+i)*np.sin(v*5+j)
+                # Lay out each skin at physical scale, unrelated to the
+                # angle of its lacing. Centre each row on the same axis.
+                arcs=np.linalg.norm(np.diff(skin,axis=1),axis=2)
+                x=np.cumsum(np.pad(arcs,((0,0),(1,0))),axis=1)
+                x-=x[:,3:4].copy()
+                y=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(skin[:,3],axis=0),axis=1))]
+                angle=.41*math.sin(i*13+j*7+r)
+                c,s=math.cos(angle),math.sin(angle)
+                uv=np.stack(np.broadcast_arrays(x,y[:,None]),-1)@np.array([[c,-s],[s,c]])/2.48
+                uv+=[.37*i,.41*j+.13*i]
             tone=.84+.14*math.sin(i*11+j*4+r*3)
             if inside and j<3:
                 _puckers(m,skin,uv,shade[lo:hi+1]*tone,71*i+13*j)
@@ -383,8 +404,27 @@ def barn(w=7., d=9., h=4.2, rise=1.6, holes=0, seed=0, vents=True):
             if holes > 0:
                 _roof_slab(m, X, uv, i < holes and j in (1, 2), R)
                 continue
-            m.quad(FLOOR, *X, uv, R.uniform(.85, 1.02)) if np.linalg.norm(X[2]-X[3]) > .01 else m.tris(FLOOR, X[:3], uv[:3], .95)
-            m.quad(TRIM, P[0]-up*.2, P[1]-up*.2, X[1], X[0], [(0, row("plain", .6)), (L/2, row("plain", .6)), (L/2, row("plain", .2)), (0, row("plain", .2))], 1.0)
+            # Break the full-width lip into individual stones. Keep the
+            # narrow apex whole and overlap the bed of the next course.
+            count=max(1,round(L/1.42))
+            for k in range(count):
+                lift=up*R.uniform(-.19,.29)
+                l,r=k/count,(k+1)/count
+                slab=[X[a]+t*(X[b]-X[a])+lift for a,b,t in
+                      ((0,1,l),(0,1,r),(3,2,r),(3,2,l))]
+                tex=[np.array(uv[a])+t*(np.array(uv[b])-uv[a]) for a,b,t in
+                     ((0,1,l),(0,1,r),(3,2,r),(3,2,l))]
+                colour=R.uniform(.67,1.13)
+                if np.linalg.norm(slab[2]-slab[3])>.01:
+                    m.quad(FLOOR,*slab,tex,colour)
+                else:
+                    m.tris(FLOOR,slab[:3],tex[:3],colour)
+                left,right=slab[:2]
+                m.quad(TRIM,left-up*1.34,right-up*1.34,right,left,
+                       [(0,row("plain",.6)),(L/count/2,row("plain",.6)),
+                        (L/count/2,row("plain",.2)),(0,row("plain",.2))],colour)
+                for left,right in ((slab[0],slab[3]),(slab[2],slab[1])):
+                    m.quad(FLOOR,left,right,right-up*.61,left-up*.61,col=colour*.65)
     if holes > 0:
         # The lost slabs expose the loft deck and the undersides of their neighbours.
         m.poly(FLOOR, [(*xy, h) for xy in Q], None, .38)
