@@ -200,6 +200,47 @@ def weed_piles(m, P, built, seed=0, deck=.6):
     return m
 
 
+CANE = .0565          # the middle of one pale cane in the reed row, for what is a single stem: a thing a finger thick laid anywhere in the row falls into the dark between two
+
+
+def bank(m, P, at, r=.22, h=.20, seed=0, long=0., yaw=0.):
+    """Mud heaped and trodden against the foot of a post, a rib or a wall: lumpy, its skirt running out into the ground, with reed ends and a clod or two in it. r: the radius of what stands in it; long: metres it runs along yaw. 190 triangles."""
+    g, c = np.random.default_rng(seed+41), np.asarray(at, float)
+    n, A = 18, np.linspace(0, TAU, 19)
+    q = g.uniform(0, TAU, 4)
+    lump = lambda a, k: 1+.20*math.sin(3*a+q[0])+.13*math.sin(5*a+q[1]+k)+.07*math.sin(9*a+q[2])
+    d = spin(yaw)
+    G, C = [], []
+    for k, (w, z, t) in enumerate(((.55, 1., .80), (1.05, .94, 1.), (1.45, .62, .92), (2.0, .26, .84), (2.8, .03, .74), (3.5, -.16, .66))):
+        row = []
+        for a in A:
+            o = spin(a)
+            row.append(c+o*r*w*lump(a, k)+d*math.copysign(min(1, abs(o @ d)*3), o @ d)*long/2+Z*(h*z*(1+.22*math.sin(4*a+q[3]+k))))
+        G.append(row), C.append([t*(.86+.18*math.sin(6*a+k*2+q[1])) for a in A])
+    G = np.array(G)
+    m.grid(P.mud or P.earth, G, G[..., :2]/1.5+np.array([G[..., 2]*.4, G[..., 2]*.3]).transpose(1, 2, 0), np.array(C)[..., None]*V(.82, .80, .76), True, flip=bool(np.cross(G[2, 1]-G[2, 0], G[3, 0]-G[2, 0])[2] < 0))
+    v = float(P.fibre.v("reed", CANE))
+    for _ in range(round(9+long*6)):                          # reed trodden into it
+        a = g.uniform(0, TAU)
+        p = c+spin(a)*r*g.uniform(1.2, 2.6)+d*g.uniform(-.5, .5)*long+Z*h*g.uniform(.15, .6)
+        e, w = unit(spin(a+g.uniform(-1.3, 1.3))+Z*g.uniform(-.2, .5))*g.uniform(.10, .30), spin(a+TAU/4)*.005
+        for t in ([p-w, p+w, p+e], [p+e, p+w, p-w]):
+            m.tris(P.fibre.mat, t, [(0, v), (.05, v), (.10, v+.0006)], V(.80, .66, .44)*g.uniform(.5, 1.1))
+    return m
+
+
+def grime(m, ground, high=.8, tone=(.42, .33, .24), mats=None):
+    """Dirt drawn up from the ground over what a mesh has in it: darkest at the foot, in tongues, gone at `high` metres. ground(x, y): its height."""
+    for k, rows in m.parts.items():
+        if mats and k not in mats:
+            continue
+        for i, (p, uv, c, n) in enumerate(rows):
+            z = p[..., 2]-np.vectorize(lambda x, y: float(ground(x, y)))(p[..., 0], p[..., 1])
+            w = np.clip(1-z/(high*(1+.35*np.sin(p[..., 0]*9+p[..., 1]*7)+.2*np.sin(p[..., 0]*23-p[..., 1]*19))), 0, 1)**1.3*.86
+            m.parts[k][i] = (p, uv, np.asarray(c)*(1-w[..., None]*(1-np.asarray(tone))), n)
+    return m
+
+
 def grass(m, P, surface, out, n, seed=0, long=(.22, .60), keep=None):
     """Tufts of marsh grass standing on turf, in drifts, older ones straw: surface(u, t), out(u, t) as in lite/cover.py. 48 triangles a tuft."""
     g = np.random.default_rng(seed)

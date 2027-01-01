@@ -56,7 +56,7 @@ def build():
     # its neck comes down off the ridge beside the door and the head lies on the mud, jaw open: whoever comes in walks past its teeth
     sk, sa = b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([-1.0, -3.0, 0]), look-TAU/4-.16
     sk = sk*[1, 1, 0]+[0, 0, g_(sc, *sk[:2])-.10]
-    sc.put("Skull", O.skull(P, 3.3, 2, .62), sk, sa, "the leviathan's skull", big=True)
+    sc.put("Skull", TH.grime(O.skull(P, 3.3, 2, .62), lambda x, y: .0, .55), sk, sa, "the leviathan's skull", big=True)
     neck = mesh.Mesh()
     nape = sk+spin(sa) @ np.array([0, .10, .98])
     a0 = top[0]+b
@@ -80,6 +80,7 @@ def build():
             R = O.rib(cage, P, foot, pt+b+[0, 0, h_+.30], .80, .17, 30+i+7*(s > 0), broken=whole)
             for p_, q_ in zip(R[:9:4], R[4:9:4]):
                 cage.hull(np.array([v+e for v in (p_, q_) for e in np.vstack((np.eye(3), -np.eye(3)))*.13]))
+    TH.grime(cage, lambda x, y: g_(sc, x, y)+.1, 1.1)
     sc.put("RibCage", cage, (0, 0, 0), 0., "the beast's ribs, standing outside its house", big=True)
     # the camp's own ground: mud worked to a paste by feet, darker than the spit and never level
     nx, ny, mud = 104, 60, mesh.Mesh()
@@ -113,8 +114,24 @@ def build():
     spot = lambda x, y: np.array([x, y, float(lie(x, y)[0])])
     flat = lambda x, y, s: max(abs(float(lie(x+a*s, y+c*s)[0])-float(lie(x, y)[0])) for a in (-1, 1) for c in (-1, 1))
     q = [(door+spin(look) @ np.array([g.uniform(.4, 5.5), g.normal(0, 1.5), 0]))[:2] for _ in range(70)]+[np.array([.6, -2.])+2.4*np.array([math.cos(a), math.sin(a)])*g.uniform(.45, 1.1) for a in g.uniform(0, math.tau, 26)]
-    q = [spot(*p) for p in q if flat(*p, .3) < .055]
-    strewn.lay(waste, P.straw, q, .95, .052, 3, col=(.62, .58, .50))
+    high = lambda x, y: float(lie(x, y)[0])
+    L_.litter(waste, P, 260, lambda g: tuple((door+spin(look) @ np.array([g.uniform(.3, 6.), g.normal(0, 1.7), 0]))[:2]), 3, .62, z=high)
+    L_.litter(waste, P, 150, lambda g: (lambda a, d: (.6+d*math.cos(a), -2.+d*math.sin(a)))(g.uniform(0, math.tau), g.uniform(1.0, 3.2)), 4, .60, z=high)
+    L_.litter(waste, P, 120, lambda g: tuple((b+path.at(float(g.uniform(.05, .9)))[0]*[1, 1, 0]+np.array([0, -4.2+float(g.normal(0, .9)), 0]))[:2]), 5, .55, z=high)
+    for i in range(7):                                      # mud banked at the foot of every rib and along the hides, as a tent is banked against the wind
+        pt, f_, l_, w_, h_ = path.at((i+.02)/6.04)
+        for s in (-1, 1):
+            if s > 0 and i < 2: continue
+            p = pt+l_*s*(w_+.85+.12*math.sin(i*2.1+s))+b
+            TH.bank(waste, P, spot(*p[:2])-[0, 0, .03], .21, .24, i*2+(s > 0))
+    for i, u in enumerate(np.linspace(.04, .96, 13)):
+        pt, f_, l_, w_, h_ = path.at(u)
+        for s in (-1, 1):
+            p = pt+l_*s*(w_+.05)+b
+            TH.bank(waste, P, spot(*p[:2])-[0, 0, .04], .17, .26, 40+i*2+(s > 0), long=path.L/12*.8, yaw=math.atan2(f_[1], f_[0]))
+    for e_ in (-1.52, 1.52, -.66, .66):
+        p = door+spin(look) @ np.array([.02, e_, 0])
+        TH.bank(waste, P, spot(*p[:2])-[0, 0, .02], .15 if abs(e_) > 1 else .09, .20 if abs(e_) > 1 else .12, int(e_*9)+70)
     for i in range(64):
         p = door+spin(look) @ np.array([g.uniform(.6, 6.), g.normal(0, 2.0), 0])
         if abs((spin(-look) @ (p-door))[1]) < .55 and i % 4:
@@ -136,8 +153,7 @@ def build():
         a = g.uniform(0, math.tau)
         p = np.array([.6, -2.])+np.array([math.cos(a), math.sin(a)])*g.uniform(.95, 2.6) if i < 14 else (door+spin(look) @ np.array([g.uniform(.5, 7), g.normal(0, 2.6), 0]))[:2]
         e_, p = g.uniform(.035, .11), spot(*p)
-        K = [[p+[e_*math.cos(b_)*math.cos(h_)*(1+.2*math.sin(2*b_+i)), e_*math.sin(b_)*math.cos(h_), e_*.6*math.sin(h_)] for b_ in np.linspace(0, math.tau, 8)] for h_ in (-.4, .3, .9, 1.5)]
-        waste.grid(P.earth, np.array(K), np.array([[(b_/7*e_*4, h_*e_*2) for b_ in range(8)] for h_ in range(4)]), np.array((.62, .66, .70))*g.uniform(.5, 1.), True)
+        F.fire.lump(waste, p+Z*e_*.12, (e_*1.1, e_*.9, e_*.62), P.river, None, g, np.array((.80, .76, .70))*g.uniform(.45, .95), n=8)
     sc.put("CampWaste", waste, (0, 0, 0), 0., "straw on the wet, bones, stones and stakes", big=True)
     # trodden in about the door: small bones, a stretched hide, spears of cane, pots
     near = b+[LINE[0][0], LINE[0][1], 0]

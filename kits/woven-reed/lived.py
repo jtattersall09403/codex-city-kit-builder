@@ -18,7 +18,7 @@ from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
 Z = np.array([0, 0, 1.])
-from things import hang  # noqa: E402
+from things import CANE, hang  # noqa: E402
 
 CLOTHS = dict(teal=(.17, .34, 1.15), red=(.62, .20, .20), ochre=(.95, .60, .30), bark=(.52, .48, .56))      # dyes over one plain cloth: indigo, madder, bark, and undyed
 
@@ -339,7 +339,7 @@ def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
         if g.random() < .9:
             if k == "fish":
                 hang(m, ("HungFish0", "HungFish3", "HungFish1")[i % 3], p, yaw+(TAU/4 if i % 3 < 2 else 0)+g.uniform(-.4, .4))
-            elif k == "herb": hang(m, f"HungHerb{(4, 1, 2, 3)[(seed+i) % 4]}", p, g.uniform(0, TAU))
+            elif k == "herb": hang(m, f"HungHerb{(1, 2, 3)[(seed+i) % 3]}", p, g.uniform(0, TAU))
             elif k == "leaves": _leaf(m, P, p, yaw, seed+i)
             elif k == "cloth":
                 w_ = g.uniform(.17, .24)/L                      # washing, thrown over the cord and pulled straight by a wet hand
@@ -603,15 +603,15 @@ def floor_rag(m, P, at, yaw, w, d, z=.016, seed=0, tone=.6):
     return rag(m, P, lambda a, b: c+x*(a-.5)+y*(b-.5), lambda a, b: Z, seed, tone, 0., deep=.35)
 
 
-def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36), size=.85, held=None):
+def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36), size=.85, held=None, z=None):
     """Loose reed underfoot: cards of strewn straw and dust, with a few modelled stems among them. where(g): (x, y), or None to leave it out.
-    held(x, y): is there floor there? A card is laid only where its whole square is borne."""
+    z(x, y): the ground's height, out of doors. held(x, y): is there floor there? A card is laid only where its whole square is borne."""
     g = np.random.default_rng(seed)
     if P.straw:                                              # dust and short chaff, thin and dark, lying in the weave
         from sheets import strewn
         q = [p for p in (where(g) for _ in range(round(n*.16))) if p is not None and (held is None or all(held(p[0]+a*size*.5, p[1]+b*size*.5) for a in (-1, 1) for b in (-1, 1)))]
-        strewn.lay(m, P.straw, [(*p, .0) for p in q], size, .020, seed, col=np.clip(P.age(.35)*(tone*1.10), 0, 1.))
-    v0, heaps = float(P.fibre.v("reed", .5)), [q for q in (where(g) for _ in range(max(2, n//22))) if q is not None]
+        strewn.lay(m, P.straw, [(*p, z(*p) if z else .0) for p in q], size, .020, seed, col=np.clip(P.age(.35)*(tone*1.10), 0, 1.))
+    v0, heaps = float(P.fibre.v("reed", CANE)), [q for q in (where(g) for _ in range(max(2, n//22))) if q is not None]
     n = round(n*1.25)
     for i in range(n):                                        # and the reeds themselves, one by one: long ones dropped singly, more of them where somebody sat and split them
         near = heaps and g.random() < .55
@@ -624,9 +624,10 @@ def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36)
             continue
         bow, lift, t = g.normal(0, .05)*l, .016+.016*g.random()+.010*near, P.age(g.uniform(.05, .7))*tone*g.uniform(1.1, 2.3)
         X = [V(*q, lift)+d*l*(e-.5)+s_*bow*4*e*(1-e)+Z*(.010*near*math.sin(e*3+i)) for e in (0, .5, 1)]
+        if z: X = [x+Z*z(x[0], x[1]) for x in X]
         for sd in (-1, 1):                                    # two sides to a round stem
-            G = np.array([[x+s_*sd*r-Z*r*.6, x+Z*r*.7] for x in X])
-            m.grid(P.fibre.mat, G, np.array([[(e*l/2, v0+.004*sd), (e*l/2, v0)] for e in (0, .5, 1)]), np.array([[t*.62, t]]*3), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
+            G = np.array([[x+s_*sd*r*1.25-Z*r*.10, x+Z*r*.30] for x in X])          # nearly flat: a steep side faces the wall and reads as wire
+            m.grid(P.fibre.mat, G, np.array([[(e*l/2, v0+.0012*sd), (e*l/2, v0)] for e in (0, .5, 1)]), np.array([[t*.62, t]]*3), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
     return m
 
 

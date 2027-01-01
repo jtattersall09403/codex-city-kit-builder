@@ -980,7 +980,8 @@ def fringe(m, P, edge, out, long, seed=0, col=1., every=.026):
     """The warp of a mat let out along an edge, in small ties of three ends, as it was finished off the loom; worn short or gone in places. out(p): away from the mat. 6 triangles a tie."""
     g, E = np.random.default_rng(seed+3), np.asarray(edge, float)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]
-    v = float(P.fibre.v("reed", .5))
+    from things import CANE
+    v = float(P.fibre.v("reed", CANE))
     worn = g.uniform(0, 1, max(3, int(s[-1]/.3)+2))
     for k in np.arange(every/2, s[-1], every):
         w_ = np.interp(k/.3, np.arange(len(worn)), worn)
@@ -995,7 +996,7 @@ def fringe(m, P, edge, out, long, seed=0, col=1., every=.026):
             n = np.cross(Z, d)*r
             tri = [q-n, q+n, q+d*l-Z*(q[2]-.006)*.7]
             tri = tri if np.cross(tri[1]-tri[0], tri[2]-tri[0])[2] > 0 else [tri[1], tri[0], tri[2]]
-            m.tris(P.fibre.mat, tri, [(0, v), (.01, v), (.005, v+.01)], np.asarray(col, float)*np.ones(3)*g.uniform(.95, 1.55))
+            m.tris(P.fibre.mat, tri, [(0, v), (.02, v), (.05, v+.0006)], np.asarray(col, float)*np.ones(3)*g.uniform(.95, 1.55))
 
 
 def _porch_inside(m, P, d, R, a, age, seed):

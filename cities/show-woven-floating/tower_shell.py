@@ -309,7 +309,9 @@ def tower_hall():
         if abs(math.remainder(a+TAU/4+.2, TAU)) < 1.0:      # not in the face of whoever comes in
             continue
         m.add(L_.pegs(P, .9, (("shell", "coil"), ("bag", "shell"), ("shell", "gourd"), ("net", "shell"), ("shell", "red"), ("teal", "shell"))[i], i), under(a, z1-.55, 1.02), a-TAU/4)
-        L_.line(m, P, under(a-.24, z1+2.02, .50), under(a+.26, z1+2.02, .50), ("herb", "fish", "herb", "both", "herb", "fish")[i], 7+i)
+        r.hold(*[under(a, z1-.55, 1.02)+W.spin(a+TAU/4)*e_-Z*0 for e_ in (-.36, .36)])          # its rail hangs from the gallery's edge by two cords
+        if i > 1:                                           # none where one steps off the stair
+            L_.line(m, P, under(a-.24, z1+2.02, .50), under(a+.26, z1+2.02, .50), ("herb", "fish", "herb", "both", "herb", "fish")[i], 7+i)
     for i, (a_, z) in enumerate(((.9, 4.7), (2.0, 5.0), (3.1, 4.7), (4.3, 5.0), (5.4, 4.7))):          # seed rice in the ear, by the sheaf
         p = under(a_, z, .75)
         craft.rope(m, [p+Z*.5, p], .010, P.fibre, sides=4)
@@ -455,7 +457,7 @@ def shell_room():
         r.apart(f"Pegs{i}", lambda what=what, i=i: L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), p_, a_)
     for i, (a, z) in enumerate(((1.18, 2.7),)):
         m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
-        r.hold(np.asarray(T.at(a, T.height(z), -.42))-Z*.04)
+        r.hold(np.asarray(T.at(a, T.height(z), -.42))-Z*.03, way=W.spin(a))
     r.stores(P, 3.62, 2.62, 2, 3)
     r.dress("Netting", *L_.wall(T, 1.72, 2.25, .06)), r.dress("Coils", *L_.wall(T, 3.05, 1.72, .16)), r.dress("Baskets", *L_.wall(T, 1.02, .02, .10))
     m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
