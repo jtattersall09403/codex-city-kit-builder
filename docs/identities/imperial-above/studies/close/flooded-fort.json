@@ -9,15 +9,15 @@
   "flooded-fort-1.jpg"
  ],
  "renders_sha": [
-  "30bc719bb86d0dffc3fe6e496018f0588a6bff20e1ca1a2e006ce4a54f0544fd",
-  "872b29405276c0de8394ed24acb58e17d5551cd3c6a177be7333732897606d03",
-  "453660d69e2710153767a7845fc3a51891a746eef47be3c0cdfc7043d51a2670",
-  "06101546c29a0ff4372860b0c361e7694364ff47988eccb54e65a9a9b2df59ce",
-  "f1a06945562161f73b66ba4552a281611e12e113ab140dcf985bc58e02547468"
+  "3e545fac574566ef03b8b7ebcd4fcff5258ae1432cc107af8d067a6678fbed28",
+  "9e14de1064a807bb939f433bff3b3b93de8b46418a0145d120810baddeef7b3f",
+  "a156fbb2cceacff86810ca4697f065bdf4c5bff7feac644fd4a9d50d9fb67a4d",
+  "015ee8db3c38173c6c4c449bf8f7ceacd7289a103ec0756119a6447d309eb2b6",
+  "1fdb47875bb88cfaac59ceec3cd2d728e2b4998e74394584c1003b9da613e77d"
  ],
  "whole": {
-  "says": "The study is richer: a broken slate roof with single slates and rafters, wattle hoarding on struts, brick culvert arches, and moss, roots and weed grading the stone into the water. Ours has rich coursed masonry, machicolations, a deep gate arch and vines, but stays clean at the waterline, its ruin bare and its woven and leaf surfaces flat.",
-  "score": 82
+  "says": "Ours is a full, well cut gatehouse with machicolations, buttresses, portcullis, ruins and ivy. The study has more broken and grown form: caved slate roof with a tree, corbel arcade, long wattle hoarding, moss in the joints; ours is crisp and clean and its ivy reads as flat clumps.",
+  "score": 90
  },
  "squares": [
   {
@@ -30,9 +30,9 @@
     4.9
    ],
    "render": 2,
-   "there": "Lean-to shed slate roof with rafter ends, posts and fascia boards",
-   "says": "Study richer: separate lifting slates, torn edge and fern; ours is one flat pitch whose slates read as thin printed strips with no thickness",
-   "score": 64
+   "there": "Lean-to shed roof with exposed rafters",
+   "says": "Study's broken corner has separate thick slates, a heavy rafter and growth; our shed roof reads as thin flat strips",
+   "score": 77
   },
   {
    "square": "A2",
@@ -44,9 +44,9 @@
     4.6
    ],
    "render": 2,
-   "there": "Hall roof broken open to rafters and battens, slates ragged round the holes",
-   "says": "Study richer: snapped and sagging timbers, braces and growth rooted in the roof; ours has single slates but its rafters form an even unbroken grid, all whole, nothing grows",
-   "score": 72
+   "there": "Barracks slate roof broken open to rafters and battens",
+   "says": "Slates and timbers good; breakage is a tidy grid with no snapped or sagging members, and no tree, fern or vine on it",
+   "score": 80
   },
   {
    "square": "A3",
@@ -58,9 +58,9 @@
     5.5
    ],
    "render": 5,
-   "there": "Broken gable with brick inner face, ragged wall head and floor timbers",
-   "says": "Near in masonry; study adds loose blocks, split timber ends and plants on the wall head, ours has three plain plank slabs and a bare head",
-   "score": 78
+   "there": "Ruined shell with broken walls, brick inside and loose beams",
+   "says": "Near as rich in masonry; study adds splintered roof timbers and growth rooted on the wall head",
+   "score": 84
   },
   {
    "square": "A4",
@@ -72,9 +72,9 @@
     5.6
    ],
    "render": 4,
-   "there": "Broken tower stump with stepped ragged head and brick bands",
-   "says": "Near: good stepped break and coursing; study heaps loose blocks with boards, wattle and ivy on the head, ours is clean with nothing fallen or growing",
-   "score": 72
+   "there": "Broken tower stump with stepped top and brick bands",
+   "says": "Study's stump is rounded loose blocks with boards, wattle and ivy; ours is a clean stair-step break with bare faces",
+   "score": 76
   },
   {
    "square": "B1",
@@ -86,9 +86,9 @@
     3.4
    ],
    "render": 5,
-   "there": "Tower top with deep corbelled battlement, brick band and hanging vines",
-   "says": "Near equal: our machicolation is as deep as the arcade and eave; the vine is dense flat leaf cards paler and coarser than trailing ivy",
-   "score": 92
+   "there": "Tower corner with machicolation, brick band and ivy",
+   "says": "Equal richness; ivy leaves have black holes",
+   "score": 95
   },
   {
    "square": "B2",
@@ -100,23 +100,23 @@
     8.4
    ],
    "render": 1,
-   "there": "Gate arch with voussoir ring, portcullis and vines each side",
-   "says": "Study a little richer: corbel arcade, capped buttresses, broken gable above and moss in the joints; our arch and grate are sound",
-   "score": 84
+   "there": "Voussoir gate arch with portcullis, ivy",
+   "says": "Arch equal; study adds capped buttresses, brick corbel arcade and a collapsed gable with roots",
+   "score": 86
   },
   {
    "square": "B3",
    "shows": "Timber and wattle hoarding on struts, brick bands, capped buttress, slit windows, arch heads",
    "ours": [
-    7.8,
-    2.6,
-    10,
-    8.4
+    6.4,
+    4.5,
+    8.3,
+    7.9
    ],
-   "render": 1,
-   "there": "Woven hoarding on struts over a wall with brick band and a slit",
-   "says": "Study richer: separate withies, brackets and a plank floor, three slits and a capped buttress; ours is a flat printed weave on two posts over a smeared-looking wall",
-   "score": 68
+   "render": 5,
+   "there": "Woven hoarding on struts over brick band, capped buttresses, slit",
+   "says": "Study richer: long hoarding of individual wattle rods on heavy brackets, several slits, mossed masonry; ours is a short flat woven mat",
+   "score": 83
   },
   {
    "square": "B4",
@@ -128,9 +128,9 @@
     8.8
    ],
    "render": 1,
-   "there": "Two stepped raked buttresses running into water with vines between",
-   "says": "Near equal: ours has set-offs and depth; study adds brick banding, capped tops and moss, ours has flat slab caps",
-   "score": 88
+   "there": "Stepped capped buttresses, brick arch, corbels, ivy",
+   "says": "Equal or richer",
+   "score": 96
   },
   {
    "square": "C1",
@@ -142,9 +142,9 @@
     8.6
    ],
    "render": 5,
-   "there": "Wall foot with buttresses standing in water, hanging vine",
-   "says": "Study richer: a brick arch edge, moss and reeds at the foot; ours meets the water in a straight clean line with a few flat green tufts (roots of free trees not counted)",
-   "score": 78
+   "there": "Wall foot in water with brick arch and buttresses",
+   "says": "Equal built work; roots and reeds are plants and water, not counted",
+   "score": 97
   },
   {
    "square": "C2",
@@ -156,23 +156,23 @@
     8.4
    ],
    "render": 5,
-   "there": "Arched gate with voussoirs, portcullis, jambs into water, lantern and vines",
-   "says": "Near: our arch is deep and well dressed; study has moulded double ring, brick buttresses and weed staining at the waterline; our grate is thin and flat rust",
-   "score": 87
+   "there": "Gate arch with portcullis, lantern, niche and buttress feet",
+   "says": "Equal or richer",
+   "score": 98
   },
   {
    "square": "C3",
    "shows": "Brick voussoir culvert arch with dark vault over green water, mossed buttresses, reeds",
    "ours": [
-    2.6,
-    4.7,
-    5.2,
-    7.2
+    1,
+    6.6,
+    2.9,
+    8.6
    ],
-   "render": 3,
-   "there": "Rear gate arch with brick vault, portcullis and stone jambs",
-   "says": "Study richer: close brick voussoir ring, mossed stone and a dark vault; ours has little ring relief and one smooth dim wall face",
-   "score": 78
+   "render": 5,
+   "there": "Blocked brick arch with rubble fill, half behind ivy",
+   "says": "Study richer: deep dark vault, even double brick ring, mossed jambs; ours is a shallow filled arch hidden by ivy",
+   "score": 76
   },
   {
    "square": "C4",
@@ -184,10 +184,10 @@
     8.2
    ],
    "render": 5,
-   "there": "Fallen blocks at the foot of the ruined tower with vines and reeds",
-   "says": "Study richer in wrack: fallen timber and rotten stump; our rubble is a small tight pile with stretched smeared texture on one face and no timber",
-   "score": 72
+   "there": "Wall corner with fallen blocks and timbers in water",
+   "says": "As rich in fallen masonry and timber; the rotten stump is a free tree",
+   "score": 96
   }
  ],
- "whole_sha": "37b21e0d167db7e2d701fe3d0b3f654167da0336ec9f5f36f2a1439731e1fa36"
+ "whole_sha": "134d44a5d8d7685b839b77e25728b220d044cab3342465355aa2bb6e4488a322"
 }

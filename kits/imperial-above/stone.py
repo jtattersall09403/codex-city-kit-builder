@@ -154,7 +154,7 @@ def wall(long, high, thick=1.1, holes=(), finish='stone', inside='brick', top=No
             z = max([Z[j+1] for j in range(nz) if K[i, j]] or [foot])
             if z < high-.05 and z > -.2 and g.random() < .8: stone(m, (xm[i], g.uniform(.15, t-.15), z+.04), (g.uniform(.30, .62), .34, .26), seed*50+i, flat=True, jag=.07)
             if z < high-.05 and z > -.2:
-                for _ in range(int(g.integers(1, 3))): w_ = g.uniform(.24, .52); block(m, (xm[i]+g.uniform(-.07, .07), g.uniform(.2, max(.25, t-.2)), z-.03), (w_, g.uniform(.3, .5), g.uniform(.16, .42)), yaw=g.uniform(-.5, .5), seed=int(g.integers(999)), skip='b', jag=.05, arris=.06, col=g.uniform(.62, 1.0)*WARM)
+                for _ in range(int(g.integers(1, 4))): w_ = g.uniform(.20, .56); block(m, (xm[i]+g.uniform(-.07, .07), g.uniform(.2, max(.25, t-.2)), z-.03), (w_, g.uniform(.3, .5), g.uniform(.16, .42)), yaw=g.uniform(-.5, .5), seed=int(g.integers(999)), skip='b', jag=.05, arris=.06, col=g.uniform(.62, 1.0)*WARM)
             if z < high-.05 and z > .2 and g.random() < .5: block(m, (xm[i]+g.uniform(-.1, .1), .18-g.uniform(0, .08), z-.02), (g.uniform(.34, .7), .42, g.uniform(.18, .34)), yaw=g.uniform(-.12, .12), seed=i, skip='b', jag=.04, arris=.05, col=g.uniform(.8, 1.08)*WARM)
     return m
 
@@ -192,6 +192,35 @@ def rod(m, a, b, r, stock=I, row='bar', sides=6, heads=None, col=1.):
     a, b = np.asarray(a, float), np.asarray(b, float); L = float(np.linalg.norm(b-a)); craft.turned(m, a, (b-a)/L, [(0, r), (L, r)], stock, row, sides, col)
 
 
+def hoodmould(m, at, half, over, y, f, g, n=17, stops=True):
+    """The outer order of an arch: a rolled moulding that stands out over its ring, ending on two carved stops. over: how wide the ring inside it is."""
+    (x, s), (a, r) = at, half; VV = np.linspace(-.02, math.pi+.02, n+1)
+    for v0, v1 in zip(VV, VV[1:]): voussoir(m, at, (a+over+.018, r+over+.018), v0+.003, v1-.003, .085, y, f, .135+g.uniform(0, .006), g.uniform(.86, 1.04)*WARM, g.uniform(0, 1), soft=.026, back=.03)
+    for v0, v1 in zip(VV, VV[1:]): voussoir(m, at, (a+over+.095, r+over+.095), v0+.003, v1-.003, .050, y, f, .085, g.uniform(.80, .98)*WARM, g.uniform(0, 1), soft=.018, back=.03)
+    for q in (-1, 1) if stops else ():
+        cx = x+q*(a+over+.07); [block(m, (cx, y-f*(.055+.012*j), s-.075*(j+1)), (w_, .13+.024*j, .078), arris=.018, seed=j, skip='', col=(.98-.05*j)*WARM) for j, w_ in enumerate((.17, .20, .15))]; craft.turned(m, (cx, y-f*.10, s-.335), (0, 0, 1), [(0, .010), (.03, .045), (.07, .060), (.10, .052), (.115, .03)], craft.Stock('iwdress', {'a': (0., .5)}, BAY, 'stone'), 'a', 9, .95)
+
+
+def dentils(m, long, z, holes=(), seed=0):
+    """A string course on a wall at y = 0: bricks set end on with gaps between, a stone moulding over them. Left out over what reaches so high."""
+    g = rnd(seed, 59)
+    for x0, x1 in _runs(lambda x: all(abs(x-h['x']) > h['w']/2+.42 or h['z0']+h['h']+.45 < z for h in holes), long):
+        n = max(1, round((x1-x0)/.235)); [block(m, (x0+(i+.5)*(x1-x0)/n, -.03, z), (.112, .16, .085), 'iwbrick', arris=.010, seed=i % 9, skip='', col=np.array(CLAY[int(g.integers(5))][0])*1.25*g.uniform(.8, 1.1)) for i in range(n)]; k = max(1, round((x1-x0)/.95)); [block(m, (x0+(i+.5)*(x1-x0)/k, -.03, z+.087), ((x1-x0)/k-.006, .24, .085), arris=.030, jag=.006, seed=i, skip='', col=g.uniform(.82, 1.04)*WARM) for i in range(k)]
+    return m
+
+
+def seat(long=1.5, deep=.46, high=.45, seed=0, cushions=((.34, .12, .10), (.16, .28, .27)), back=True):
+    """A stone seat built against a wall at y = 0: a moulded slab on a panelled front, cushions on it, a boarded back."""
+    from lite import drape
+    from looks import WV
+    m = Mesh(); g = rnd(seed, 62); n = max(2, round(long/.55))
+    for i in range(n): block(m, (-long/2+(i+.5)*long/n, -deep/2+.03, 0), (long/n-.008, deep-.06, high-.10), arris=.03, jag=.006, seed=i+seed, skip='b', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.84, 1.05))
+    k = max(1, round(long/.9)); [block(m, (-long/2-.03+(i+.5)*(long+.06)/k, -deep/2, high-.10), ((long+.06)/k-.006, deep+.05, .10), arris=.036, jag=.006, seed=i+seed+4, skip='', col=g.uniform(.9, 1.06)*WARM) for i in range(k)]; m.solid((0, -deep/2, high/2), (long, deep, high))
+    if back: craft.member(m, (-long/2, -.03, high+.30), (long/2, -.03, high+.30), .05, .46, WH, 'board1', seed=seed, col=.74); craft.member(m, (-long/2-.03, -.045, high+.55), (long/2+.03, -.045, high+.55), .08, .06, WH, 'beam0', seed=seed+1, col=.70)
+    for i, c in enumerate(cushions): x = -long/2+(i+.5)*long/len(cushions); drape.cushion(m, np.array([x+g.normal(0, .03), -deep/2, high+.005]), min(.52, long/len(cushions)*.86), deep*.84, .13, WV, g.normal(0, .06), np.array(c), seed+i*3)
+    return m
+
+
 def seghead(m, x, z1, a, y=0., f=1, g=None, rise=.22, over=.30, n=9, mat='iwdress'):
     """A low arch of nine wedges over a door whose leaf is cut to it: its crown is at z1, and it covers the square corners of the hole behind."""
     g = g or rnd(3, 77); VV = np.linspace(0, math.pi, n+1); s = z1-rise
@@ -201,7 +230,8 @@ def seghead(m, x, z1, a, y=0., f=1, g=None, rise=.22, over=.30, n=9, mat='iwdres
 def brace(m, foot, out, reach=.85, drop=.95, w=.15, seed=0, col=.66, strap=True):
     """A knee of grown oak: it stands on a stone in the wall, leaves the wall in a curve and comes up under the beam, an iron strap at its head. foot: on the wall's face."""
     f = np.asarray(foot, float); o = craft.unit(np.array([*np.asarray(out, float)[:2], 0.])); T_ = np.linspace(0, math.pi/2*.94, 7); Q = [f+o*(w*.55+reach*(1-math.cos(v)))+[0, 0, drop*math.sin(v)] for v in T_]; craft.bent(m, Q, w, w*1.1, W, 'beam1', seed=seed, col=col, arris=.018)
-    y = math.atan2(o[1], o[0])+math.pi/2; block(m, f+o*.10-[0, 0, .20], (w+.12, .34, .22), yaw=y, arris=.045, seed=seed, skip='', jag=.008, col=.92*WARM); block(m, f+o*.06-[0, 0, .36], (w+.04, .22, .17), yaw=y, arris=.045, seed=seed+1, skip='', jag=.008, col=.84*WARM)
+    y = math.atan2(o[1], o[0])+math.pi/2          # its stone: an abacus, a roll, a bell that draws in, a pointed drop
+    for j, (w_, d_, h_, up_) in enumerate(((.24, .42, .09, .09), (.17, .36, .055, .145), (.10, .30, .10, .245), (.03, .22, .10, .345), (-.03, .14, .09, .435))): block(m, f+o*(d_/2-.06)-[0, 0, up_], (w+w_, d_, h_-.002), yaw=y, arris=min(.030, h_*.3), seed=seed+j, skip='', jag=.004, col=(1.-.05*j)*WARM)
     if strap: craft.hoop(m, Q[1], (0, 0, 1), w*1.12, w*1.2, .05, I, 'strap', col=.9); craft.hoop(m, Q[5], o, w*1.12, w*1.2, .05, I, 'strap', col=.9)
 
 
@@ -209,7 +239,7 @@ def voussoir(m, at, half, v0, v1, over, y, f, proud, col, du=0., mat='iwdress', 
     """One wedge of a round head: its face bent with the arch, every edge rubbed off, its under side running back into the wall. at: the middle of the head's foot. half: the head's half width and its rise."""
     (x, s), (a, r) = at, half; a, r, over = a-.018, r-.018, over+.018; yy, yc, yb = y-f*proud, y-f*(proud-soft), y+f*back; R = lambda v, q, yv: (x+(a+q)*math.cos(v), yv, s+(r+q)*math.sin(v)); dv = soft/max(a+over*.5, .3); mid = (v0+v1)/2
     uv = lambda v, q: ((v*(a+over*.5))/BAY+du, (a+q)/BAY+du*.7); up = np.array([math.cos(mid), 0, math.sin(mid)]); side = np.array([-math.sin(mid), 0, math.cos(mid)]); fr = np.array([0, -f, 0])
-    def q4(P, n, c): T.facing(m, mat, [R(v, q, w) for v, q, w in P], n, [uv(v, q+(w-yy)*f) for v, q, w in P], col*c)
+    def q4(P, n, c): T.facing(m, mat, [R(v, q, w) for v, q, w in P], n, [uv(v, q+(w-yy)*f*(1 if q > over*.5 else -1)) for v, q, w in P], col*c)
     V = [v0, mid, v1]; I_ = [v0+dv, mid, v1-dv]
     for j in range(2):
         q4([(I_[j], soft, yy), (I_[j], over-soft, yy), (I_[j+1], over-soft, yy), (I_[j+1], soft, yy)], fr, 1.); q4([(I_[j], over-soft, yy), (V[j], over, yc), (V[j+1], over, yc), (I_[j+1], over-soft, yy)], fr+up, 1.06); q4([(I_[j], soft, yy), (V[j], 0, yc), (V[j+1], 0, yc), (I_[j+1], soft, yy)], fr-up, .80)
@@ -230,11 +260,15 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
         for (p, pz), (q, qz) in zip(C, C[1:]): T.facing(m, S_, [V(p, 0, pz), V(q, 0, qz), V(q, t, qz), V(p, t, pz)], (x-(p+q)/2, 0, s-(pz+qz)/2+.01), None, .62)
         ring = 'iwbrick' if k == 'arch' else S_; o = .40 if big else .24; e = .007
         for y, f, _ in faces:
+            if k != 'arch':
+                AA = np.linspace(0, math.pi, 21); q0, q1 = -.016, o+.01; yr = y-f*.034
+                for v0, v1 in zip(AA, AA[1:]): T.facing(m, 'iwearth', [(x+(a+q)*math.cos(v), yr, s+(r+q)*math.sin(v)) for v, q in ((v0, q0), (v0, q1), (v1, q1), (v1, q0))], (0, -f, 0), None, .8); T.facing(m, 'iwearth', [(x+(a+q0)*math.cos(v), yy_, s+(r+q0)*math.sin(v)) for v, yy_ in ((v0, yr), (v1, yr), (v1, y+f*.06), (v0, y+f*.06))], (x-(x+a*math.cos((v0+v1)/2)), 0, -math.sin((v0+v1)/2)), None, .6)
             for two in range(2 if k == 'arch' else 1):
                 oo = o if k != 'arch' else .24; base = two*.25
                 if k != 'arch':
                     N_v = 15 if big else 11; VV = np.linspace(0, math.pi, N_v+1)
                     for i, (v0, v1) in enumerate(zip(VV, VV[1:])): voussoir(m, (x, s), (a, r), v0+e/a, v1-e/a, oo+g.uniform(-.02, .04)+(.09 if i == N_v//2 else 0), y, f, .05+g.uniform(0, .025)+(.02 if i == N_v//2 else 0), g.uniform(.78, 1.10)*WARM, g.uniform(0, 1))
+                    (k == 'gate' or ((not both or t <= .45) and k in ('doorway', 'window'))) and hoodmould(m, (x, s), (a, r), o, y, f, g)
                     continue
                 for i, (v0, v1) in enumerate(zip(TT, TT[1:])):
                     parts = 1 if k != 'arch' else 3
@@ -262,7 +296,7 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
         yb = t*.72; top = [(x+a*math.cos(v), s+r*math.sin(v)) for v in np.linspace(0, math.pi, 12)] if h['round'] else [(x+a, z1), (x-a, z1)]; T.facing(m, 'iwstone', [(x-a, yb, z0), (x+a, yb, z0), *[(px, yb, pz) for px, pz in top]], (0, -1, 0), [(px/BAY, pz/BAY) for px, pz in ((x-a, z0), (x+a, z0), *top)], .62)
     if k == 'slit': m.quad('iwearth', (x-a-.02, t*.62, z0), (x+a+.02, t*.62, z0), (x+a+.02, t*.62, z1), (x-a-.02, t*.62, z1), None, .05)
     if k == 'window' and h.get('bars', True):
-        for i in range(1, 4): q = -a+w*i/4; rod(m, (x+q, .16, z0-.02), (x+q, .16, top_+(math.sqrt(max(a*a-q*q, 0))*(z1-top_)/a if h['round'] else 0)+.02), .014, I, 'bar', sides=5, heads=(False, False))
+        for i in range(1, 4): q = -a+w*i/4; rod(m, (x+q, .16, z0-.02), (x+q, .16, top_+(math.sqrt(max(a*a-q*q, 0))*(z1-top_)/a if h['round'] else 0)+.02), .019, I, 'bar', sides=5, heads=(False, False))
         for z in (z0+.36, z0+.80): m.beam('iwmetal', (x-a-.03, .16, z), (x+a+.03, .16, z), .045, .022, uvrow=(I.v('strap', 0), I.v('strap', 1)))
     if h.get('glass', k in ('window', 'casement')):
         y = .34; P = [(x-a, y, z0), (x+a, y, z0), (x+a, y, z1), (x-a, y, z1)]; m.quad('iwglass', *P, [(0, 0), (1, 0), (1, 1), (0, 1)], h.get('lit', .55))
@@ -446,8 +480,8 @@ def slated(m, seed=0, size=(.36, .30), lost=.03, tone=(.60, .63, .68)):
                 if not W_.contains(c): continue
                 near = not edge.contains(c)
                 if g.random() < (lost*5 if near else lost): continue
-                e, sk, dr = .006, g.uniform(-.014, .014), g.uniform(-.008, .014)+(.10 if g.random() < (.14 if near else .03) else 0); lift = .050+g.uniform(0, .014); q = [P(u0+e, max(v0, y0)+dr, .012), P(u1-e, max(v0, y0)+dr, .012), P(u1-e+sk, v1+dr, lift), P(u0+e+sk, v1+dr, lift)]; c_ = g.uniform(.58, 1.10)*np.array(tone)*(np.array([.86, 1.0, .78]) if g.random() < .12 else 1); a, b = g.uniform(0, 1, 2)
-                T.facing(m, 'iwdress', q, n, [(a, b), (a+w/BAY, b), (a+w/BAY, b+.1), (a, b+.1)], c_); T.facing(m, 'iwdress', [q[3], q[2], q[2]-n*.028, q[3]-n*.028], dn, None, c_*.34)
+                e, sk, dr = .006, g.uniform(-.014, .014), g.uniform(-.008, .014)+(.10 if g.random() < (.14 if near else .03) else 0); lift = .060+g.uniform(0, .022); q = [P(u0+e, max(v0, y0)+dr, .012), P(u1-e, max(v0, y0)+dr, .012), P(u1-e+sk, v1+dr, lift), P(u0+e+sk, v1+dr, lift)]; c_ = g.uniform(.58, 1.10)*np.array(tone)*(np.array([.86, 1.0, .78]) if g.random() < .12 else 1); a, b = g.uniform(0, 1, 2)
+                T.facing(m, 'iwdress', q, n, [(a, b), (a+w/BAY, b), (a+w/BAY, b+.1), (a, b+.1)], c_); T.facing(m, 'iwdress', [q[3], q[2], q[2]-n*.040, q[3]-n*.040], dn, None, c_*.34)
     return m
 
 
@@ -490,6 +524,12 @@ def covered(w, d, rise, fallen=0., seed=0, cover='iwslate'):
         for i in range(n): T.facing(m, 'iwdress', [R[0][i], R[0][i+1], R[1][i+1], R[1][i]], s*math.cos((A[i]+A[i+1])/2)+v*math.sin((A[i]+A[i+1])/2), None, clay*c)
         c_ = b+v*.0; [T.facing(m, 'iwdress', [c_, R[1][i], R[1][i+1]], u, None, clay*c*.35) for i in range(n)]
     if cover == 'iwslate': slated(m, seed)
+    if fallen:                                                               # rafters that have gone: snapped short, slid inside, hanging by a nail
+        gr = rnd(seed, 143); xg = h-2*h*fallen
+        for i in range(7):
+            x = gr.uniform(xg-.5, h-.3); sy = gr.choice([-1, 1]); t0 = gr.uniform(.25, .75); top_ = np.array([min(x, rl)+gr.uniform(-.2, .2), sy*(e+ov)*(1-t0), -.35+(rise+.35)*t0+.05]); end = top_+np.array([gr.uniform(-.9, .9), -sy*gr.uniform(.3, 1.4), -gr.uniform(1.0, 2.4)]); craft.member(m, top_, end, .11, .14, W, 'beam1', seed=i, col=gr.uniform(.48, .70)); d_ = craft.unit(end-top_)
+            for j in range(3): craft.member(m, end-d_*.05+gr.normal(0, .025, 3), end+d_*gr.uniform(.10, .34)+gr.normal(0, .03, 3), .035, .03, W, 'edge', seed=j, col=.95)
+        for i in range(5): x = gr.uniform(xg-.4, h); sy = gr.choice([-1, 1]); t0 = gr.uniform(.1, .6); p_ = np.array([x, sy*(e+ov)*(1-t0), -.35+(rise+.35)*t0+.06]); craft.member(m, p_, p_+[gr.uniform(.8, 2.0)*gr.choice([-1, 1]), gr.uniform(-.3, .3), gr.uniform(-.5, .15)], .16, .03, W, f'board{i % 4}', seed=i, col=gr.uniform(.6, .9))
     gone = lambda x: (x/h*.5+.5) > 1-fallen-.12 if fallen else False
     run = [(-rl, 0, rise-.03), (rl, 0, rise-.03)]; hips = [[(sx*rl, 0, rise-.03), (sx*(h+ov), sy*(e+ov), -.38)] for sx in (-1, 1) for sy in (-1, 1)]
     for a, b in (run, *hips):
@@ -531,7 +571,7 @@ def leanto(w=4.2, d=2.9, high=2.7, seed=0, cover='iwslate', posts=3, rise=1.3):
             for i in range(cols+1):
                 ww = (w+.4)/cols; x = -w/2-.2+(i+.5*(j % 2)-.0)*ww; x0_, x1_ = max(x, -w/2-.2), min(x+ww, w/2+.2)
                 if x1_-x0_ < .08 or g.random() < .035: continue
-                t0, t1 = j/rows, min(1.02, (j+1.55)/rows); sk = g.uniform(-.012, .012); dr = g.uniform(-.01, .02)+(.08 if g.random() < .05 else 0); l0, l1 = .035, .068+g.uniform(0, .012); e = .006; A_ = [S_(0, t0)+ax*(x0_+e)+nn*l0+dn*dr, S_(0, t0)+ax*(x1_-e)+nn*l0+dn*dr, S_(0, t1)+ax*(x1_-e+sk)+nn*l1+dn*dr, S_(0, t1)+ax*(x0_+e+sk)+nn*l1+dn*dr]; c = g.uniform(.62, 1.08); u0, v0 = g.uniform(0, 1, 2); T.facing(m, 'iwdress', A_, nn, [(u0, v0), (u0+ww/BAY, v0), (u0+ww/BAY, v0+.1), (u0, v0+.1)], c*np.array([.60, .63, .68])); T.facing(m, 'iwdress', [A_[3], A_[2], A_[2]-nn*.03, A_[3]-nn*.03], dn, None, c*.34)
+                t0, t1 = j/rows, min(1.02, (j+1.55)/rows); sk = g.uniform(-.012, .012); dr = g.uniform(-.01, .02)+(.08 if g.random() < .05 else 0); l0, l1 = .035, .088+g.uniform(0, .026); e = .006; A_ = [S_(0, t0)+ax*(x0_+e)+nn*l0+dn*dr, S_(0, t0)+ax*(x1_-e)+nn*l0+dn*dr, S_(0, t1)+ax*(x1_-e+sk)+nn*l1+dn*dr, S_(0, t1)+ax*(x0_+e+sk)+nn*l1+dn*dr]; c = g.uniform(.62, 1.08); u0, v0 = g.uniform(0, 1, 2); T.facing(m, 'iwdress', A_, nn, [(u0, v0), (u0+ww/BAY, v0), (u0+ww/BAY, v0+.1), (u0, v0+.1)], c*np.array([.60, .63, .68])); T.facing(m, 'iwdress', [A_[3], A_[2], A_[2]-nn*.046, A_[3]-nn*.046], dn, None, c*.34)
         n = 0
     for i in range(n):
         for j in range(q):
@@ -550,7 +590,7 @@ def milestone(seed=0):
     m.solid((0, 0, .5), (.46, .26, 1.1)); return T.tilt(m, 4, -5)
 
 
-def room(w, d, h, holes=None, finish='rose', seed=0, floor='iwflag', ceiling='beams', dado=1.0, skirt=True, step=1.05, open_=(), well=None, proud=.25, col=.94, lay='x'):
+def room(w, d, h, holes=None, finish='rose', seed=0, floor='iwflag', ceiling='beams', dado=1.0, skirt=True, step=.68, open_=(), well=None, proud=.25, col=.94, lay='x'):
     """A room from inside: four walls that look inward, a floor at z = 0, a ceiling of beams and boards at h. Its south-west corner is (0, 0). holes: {'n': [hole(x), ...]}, x from the left of somebody who looks at that wall.
     open_: sides left out (another room goes on there). well: (x0, y0, x1, y1) of floor that is not there. Doors and windows are as in `wall`; a window's glass lights it."""
     m = Mesh(); g = rnd(seed, 301); H_ = holes or {}; S = dict(n=((0, d), 0., w), e=((w, d), -math.pi/2, d), s=((w, 0), math.pi, w), w=((0, 0), math.pi/2, d))
@@ -568,6 +608,9 @@ def room(w, d, h, holes=None, finish='rose', seed=0, floor='iwflag', ceiling='be
         region = sh.box(0, 0, w, d).difference(sh.box(*well)) if well else sh.box(0, 0, w, d); flagged(m, region, 0., lambda P, a, b: .66+.34*np.minimum(1, np.minimum(np.minimum(a, w-a), np.minimum(b, d-b))/.7)+.05*np.sin(a*2.1+b*1.7), 1., floor)
     for a, b, c, e in ([(0, 0, w, d)] if not well else [(0, 0, w, well[1]), (0, well[3], w, d), (0, well[1], well[0], well[3]), (well[2], well[1], w, well[3])]):
         if c-a > .05 and e-b > .05: m.solid(((a+c)/2, (b+e)/2, -.15), (c-a, e-b, .3))
+    if finish == 'brick' and ceiling:
+        for k, (at, yaw, L) in S.items():
+            if k not in open_: m.add(dentils(Mesh(), L, h-.60, H_.get(k, ()), seed+ord(k)), (*at, 0), yaw)
     if ceiling: beams(m, w, d, h, step, seed, clear=[(v['x'] if (k in 'n') else (w-v['x']), v['w']/2) for k in 'ns' for v in H_.get(k, ())] if w >= d else ())
     from lite import weather
     import dataclasses

@@ -30,9 +30,9 @@ def pit():
     for i, (a, r_, dr) in enumerate(((math.radians(56), 2.9, .55), (math.radians(128), 3.1, .30), (math.radians(-30), 3.2, .42))): d.put(home.hungcage, P(a, r_, 3.72), a, drop=dr, h=(1.15, 1.3, 1.05)[i], seed=i, section='iron'); d.own(f'CageHook{i}', (lambda m: (stone.rod(m, (0, 0, -.04), (0, 0, .30), .018), m)[1])(Mesh()), P(a, r_, 3.72), 0, section='iron')
     # what hangs and lies about
     for i, a in enumerate((math.radians(-112), math.radians(-67.5), math.radians(157.5), math.radians(22.5))): d.lamp(f'post{i}', P(a if i else math.radians(-112.5), 4.74, 1.95), a+Q if i else math.radians(-112.5)+Q)
-    for i, a in enumerate((math.radians(134),)): d.put(dress.pegrail, P(a, R_-.14, 0), a-Q, seed=i, wide=1.5, z=2.3, hang=(2, 7, 1)[i], section='fixed')
+    d.put(home.colours, P(math.radians(134), R_-.10, 2.62), math.radians(134)-Q, seed=7, r=.42, long=2.0, section='fixed')
     m = Mesh(); g = np.random.default_rng(3)
-    for a0, a1, k in ((-1.09, -.48, 0), (2.06, 2.64, 1)): home.washing(m, P(a0, 5.2, 3.25), P(a1, 5.2, 3.2), 5, 30+k, ends=False, sag=.2, long=(.35, .6), wide=(.3, .5))
+    for a0, a1, k in ((-1.13, -.44, 0), (2.01, 2.69, 1)): home.washing(m, P(a0, 5.05, 3.22), P(a1, 5.05, 3.2), 5, 30+k, sag=.2, long=(.35, .6), wide=(.3, .5))
     d.own('PitLines', m, section='mending')
     for i, (a, r) in enumerate(((-1.25, 5.9), (2.9, 6.3), (1.2, 6.2), (-.1, 5.9), (3.5, 6.0))): d.put(dress.litter, P(a, r, .0), a, seed=i % 3, r=.9, n=120, section='mending')
     for i, a in enumerate((math.radians(67), math.radians(112), math.radians(-157))): d.put(growth.roots, P(a, R_-.06, 0), a-Q, seed=i, wide=1.7, high=3.75, round_=R_, section='marsh')
@@ -92,10 +92,10 @@ def outside():
     d.own('CageWalk', dress.gangway((-8.9, 1.9, 4.9), P(math.radians(165), 6.0, 4.9), .9, seed=5, rail=True, foot=3.9), section='timber') if False else None
     # the road with its chain, the milestone, the well
     X = np.arange(-34, 35, 3.4); [d.own(f'CageRoad{i_}', stone.paving(line=tuple((float(x), float(road(x))) for x in X_), wide=3.0, height=h, lost=.05, bed=True), section='ground') for i_, X_ in enumerate((X[X < -10.1], X[X > 9.9]))]
-    m = Mesh(); xs = np.linspace(-10.4, 10.0, 25); stone.flagged(m, [(x, road(x)-1.52) for x in xs]+[(x, road(x)+1.52) for x in xs[::-1]], .055, None, .95, height=h); g = np.random.default_rng(23)          # before the watch the old flags still lie as they were fitted
+    m = Mesh(); xs = np.linspace(-10.4, 10.0, 25); stone.flagged(m, [(x, road(x)-1.52) for x in xs]+[(x, road(x)+1.52) for x in xs[::-1]], .13, None, .95, height=h); g = np.random.default_rng(23)          # before the watch the old flags still lie as they were fitted
     for f_ in (-1, 1):
         x = -10.3
-        while x < 9.8: w_ = g.uniform(.55, 1.05); xm = x+w_/2; y_ = road(xm)+f_*1.66; (f_ < 0 or abs(xm) > 2.1) and g.random() > .08 and vault.block(m, (xm, y_, h(xm, y_)-.16), (w_-.015, .30, .34+g.uniform(-.03, .05)), yaw=math.atan2(road(xm+.3)-road(xm-.3), .6)+g.uniform(-.03, .03), arris=.055, jag=.014, seed=int(g.integers(999)), skip='b', col=np.array(stone.TONES[int(g.integers(5))][0])*g.uniform(.75, 1.02)); x += w_
+        while x < 9.8: w_ = g.uniform(.55, 1.05); xm = x+w_/2; y_ = road(xm)+f_*1.66; (f_ < 0 or abs(xm) > 2.1) and g.random() > .08 and vault.block(m, (xm, y_, h(xm, y_)-.10), (w_-.015, .30, .36+g.uniform(-.03, .05)), yaw=math.atan2(road(xm+.3)-road(xm-.3), .6)+g.uniform(-.03, .03), arris=.055, jag=.014, seed=int(g.integers(999)), skip='b', col=np.array(stone.TONES[int(g.integers(5))][0])*g.uniform(.75, 1.02)); x += w_
     d.own('CageFlags', stone.weathered(m), section='ground')
     d.put(watch.roadchain, (4.6, road(4.6), h(4.6, road(4.6))), Q-.09, wide=4.6, section='ground'); d.put(stone.milestone, (-5.2, -10.1, h(-5.2, -10.1)), .2, section='ground'); m = tower.wellhead(1); d.own('CageWellhead', stone.weathered(m), (10.6, -6.2, h(10.6, -6.2)), .4)
     m = Mesh(); [m.add(vault.block(Mesh(), (0, 0, 0), (1.1, .8, .55), arris=.06, jag=.03, seed=i), p, y) for i, (p, y) in enumerate((((0, 0, -.1), .2), ((1.0, .5, -.1), .9), ((.3, .1, .44), .5)))]; d.own('CageBlocks', stone.weathered(m), (8.4, 3.2, h(8.4, 3.2)))

@@ -16,17 +16,28 @@ def creeper(T, foot, out, wide=3., high=4., seed=0, loose=1.):
     if not rows: return m
     g = np.random.default_rng([abs(int(seed)), 607]); Q = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for q in rows]); o = np.asarray(out, float); o = o/np.linalg.norm(o); t = np.array([-o[1], o[0], 0]); up = np.array([0, 0, 1.])
     def leafed(P, uv, c, n):                                                # a leaf's face looks the way its light comes from: wound the other way it is drawn black
-        i = [0, 1, 2, 3] if np.cross(P[1]-P[0], P[2]-P[0]) @ n > 0 else [3, 2, 1, 0]; m.quad('iwleaf', *[P[j] for j in i], [uv[j] for j in i], c[i], [n]*4)
+        i = [0, 1, 2, 3] if np.cross(P[1]-P[0], P[2]-P[0]) @ o > 0 else [3, 2, 1, 0]; m.quad('iwleaf', *[P[j] for j in i], [uv[j] for j in i], c[i], [n]*4)
     def card(p, along, across, cell, v0, v1, k, n):
         a, b, c, d = CELLS[cell]; lo, hi = b+(d-b)*v0, b+(d-b)*v1; mid = p+along*.55+o*.02; q = [p-across, p+across, mid+across*1.05, mid-across*1.05]; e = p+along-up*abs(np.linalg.norm(along))*.16; r = [q[3], q[2], e+across*.9, e-across*.9]; vm = lo+(hi-lo)*.55
         for P, w0, w1, s in ((q, lo, vm, .86), (r, vm, hi, 1.06)): leafed(P, [(a, 1-w0), (c, 1-w0), (c, 1-w1), (a, 1-w1)], np.array([k*s*.92]*2+[k*s]*2), n)
     for i in range(int(min(len(Q)//3, loose*13*wide*high))):
-        p = Q[int(g.integers(len(Q)))]; k = g.uniform(.50, .84)*np.array([.94, 1., .74]); n = (o*.6+up*.8)
+        p = Q[int(g.integers(len(Q)))]; k = g.uniform(.50, .84)*np.array([.94, 1., .74]); n = (o*.85+up*.5)
         if g.random() < .55:                                                # a shoot that hangs free, tip down
             h = g.uniform(.28, .62); half = g.integers(2); a, b, c, d = CELLS['trails']; w = h*.13; x0, x1 = (a, (a+c)/2) if half else ((a+c)/2, c); q = p+o*g.uniform(.03, .10); e = q-up*h+o*g.uniform(.02, .10)+t*g.normal(0, .05); f = t*math.cos(g.uniform(-.7, .7))+o*g.uniform(-.5, .5)
             leafed([e-f*w, e+f*w, q+f*w, q-f*w], [(x0, 1-d), (x1, 1-d), (x1, 1-b), (x0, 1-b)], np.array([k, k, k*.75, k*.75]), n)
-        else: h = g.uniform(.22, .44); a = g.uniform(-1.2, 1.2); d = t*math.sin(a)+up*math.cos(a)*.7+o*g.uniform(.45, .9); d /= np.linalg.norm(d); s = np.cross(d, o); s /= np.linalg.norm(s); card(p, d*h, s*h*.34, 'bush', 1., .0, k, n)
+        else: h = g.uniform(.22, .44); a = g.uniform(-1.2, 1.2); d = t*math.sin(a)+up*math.cos(a)*.7+o*g.uniform(.10, .32); d /= np.linalg.norm(d); s = np.cross(d, o); s /= np.linalg.norm(s); card(p, d*h, s*h*.34, 'bush', 1., .0, k, n)
     m.parts['iwleaf'] = [(P, U, np.clip(C*np.array([.80, .86, .70]), 0, 1), N) for P, U, C, N in m.parts['iwleaf']]          # Skyrim's ivy is dark: a bright even green reads as plastic
+    return m
+
+
+def tufts(points, out=None, seed=0, high=(.22, .55), n=5):
+    """What seeds itself on a broken wall's head or in a roof: leafy shoots and ferns in small clumps, each leaning its own way, some hanging over the edge. points: where each is rooted; out: the way the wall looks."""
+    m = Mesh(); g = np.random.default_rng([abs(int(seed)), 619]); up = np.array([0, 0, 1.])
+    for p in points:
+        p = np.asarray(p, float)
+        for i in range(int(g.integers(max(2, n-2), n+2))):
+            a = g.uniform(0, math.tau); s = np.array([math.cos(a), math.sin(a), 0]); f = np.array([-s[1], s[0], 0]); h = g.uniform(*high); cell = ('fern', 'bush', 'fern', 'grass', 'mat')[int(g.integers(5))]; c0, v0, c1, v1 = CELLS[cell]; w = h*(.42 if cell != 'grass' else .55); lean = f*g.uniform(-.35, .35)*h; q = p+np.array([g.normal(0, .07), g.normal(0, .07), -.03]); k = g.uniform(.55, .85)*np.array([.76, .86, .54]); P = [q-s*w*.8, q+s*w*.8, q+s*w+lean+up*h, q-s*w+lean+up*h]; m.quad('iwleaf', *P, [(c0, 1-v1), (c1, 1-v1), (c1, 1-v0), (c0, 1-v0)], np.array([k*.6, k*.6, k, k]), [f*.4+up*.9]*4)
+        if g.random() < .55: o = np.asarray(out if out is not None else (math.cos(a), math.sin(a), 0), float); t = np.array([-o[1], o[0], 0]); c0, v0, c1, v1 = CELLS['trails']; h = g.uniform(.4, 1.0); w = .11; q = p+o*.10+t*g.normal(0, .1)+up*.03; e = q+o*.10-up*h; k = g.uniform(.5, .75)*np.array([.76, .86, .54]); xm = (c0+c1)/2; m.quad('iwleaf', e-t*w, e+t*w, q+t*w, q-t*w, [(c0, 1-v1), (xm, 1-v1), (xm, 1-v0), (c0, 1-v0)], np.array([k, k, k*.8, k*.8]), [o*.85+up*.5]*4)
     return m
 
 

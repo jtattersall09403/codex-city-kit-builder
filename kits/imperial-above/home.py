@@ -132,6 +132,41 @@ def pulley(reach=.62, seed=0):
     return m
 
 
+def panrail(wide=1.5, seed=0, z=1.95, n=7):
+    """A cook's rail: a flat iron on two scrolled irons, and from it, on hooks, pans, a skimmer, ladles and a colander of old copper, each beaten out of round."""
+    m = Mesh(); g = rnd(seed, 661); y = -.13; cop = lambda: np.array([1.35, .86, .60])*g.uniform(.7, 1.1); craft.member(m, (-wide/2, y, z), (wide/2, y, z), .012, .04, I, 'strap', arris=.003)
+    for s in (-1, 1): craft.bent(m, [(s*wide*.44, .01, z-.16), (s*wide*.44, -.05, z-.13), (s*wide*.44, -.10, z-.05), (s*wide*.44, y, z)], .03, .012, I, 'strap'); craft.turned(m, (s*wide/2, y, z), (s, 0, 0), [(0, .018), (.02, .032), (.05, .02), (.07, .004)], I, 'worn', 7)
+    for i in range(n):
+        x = -wide/2+(i+.5)*wide/n; k = ('pan', 'ladle', 'pot', 'pan', 'skimmer', 'pan', 'ladle', 'pot')[(i+seed) % 8]; yy = y-.03; craft.rope(m, [(x, y, z+.02), (x, yy, z), (x, yy, z-.06)], .006, I, tail=False) if False else rod(m, (x, yy, z+.02), (x, yy, z-.07), .006); c = cop(); L = g.uniform(.22, .34)
+        if k == 'pot': r = g.uniform(.10, .13); rod(m, (x-r, yy-.02, z-.16), (x, yy, z-.06), .005); rod(m, (x+r, yy-.02, z-.16), (x, yy, z-.06), .005); craft.turned(m, (x, yy-.03, z-.16-r*1.5), (0, 0, 1), [(0, r*.75), (.02, r*.95), (r*.8, r*1.02), (r*1.4, r*.96), (r*1.5, r*1.06), (r*1.52, r*.9), (r*.3, r*.8)], B, 'plate', 14, c)
+        else:
+            r = {'pan': g.uniform(.105, .15), 'ladle': .055, 'skimmer': .075}[k]; craft.member(m, (x, yy, z-.05), (x, yy, z-.05-L), .020, .007, I if k == 'pan' else B, 'strap' if k == 'pan' else 'bar', arris=.002, col=1. if k == 'pan' else c); q = np.array([x, yy+.012, z-.05-L-r*.92]); deep = {'pan': .045, 'ladle': .05, 'skimmer': .012}[k]
+            craft.turned(m, q, (0, -1, 0), [(0, .004), (.001, r*.86), (deep*.4, r*.97), (deep, r), (deep+.006, r*1.03), (deep+.007, r*.95), (deep*.45, r*.88), (.008, r*.80), (.007, .002)], B, 'plate', 16, c)
+    return m
+
+
+def colours(seed=0, r=.36, long=2.3, col=(.40, .09, .07)):
+    """What hangs in every hall of the Legion: a bronze boss with a wreath and a beaded rim, two ceremonial pikes crossed behind it and pinned to the wall with straps, a swallow-tailed pennon at each head. All of it is one fitting, bolted on."""
+    m = Mesh(); g = rnd(seed, 671)
+    for s in (-1, 1):
+        d = np.array([s*.60, 0, .80]); a, b = -d*long/2+[0, -.05-.02*(s > 0), 0], d*long/2+[0, -.05-.02*(s > 0), 0]; craft.turned(m, a, d, [(0, .008), (.06, .020), (.10, .019), (long-.30, .017), (long-.28, .028), (long-.24, .028), (long-.22, .018)], W, 'beam1', 8, .82); e = a+d*(long-.22); w_ = np.array([d[2], 0, -d[0]])
+        for f in (-1, 1): [__import__('tower').facing(m, 'iwmetal', [e+w_*.012*q, e+d*.10+w_*.055*q, e+d*.34, e+[0, f*.010, 0]+d*.10], (0, f, 0), [(0, I.v('worn', .1)), (.1, I.v('worn', .9)), (.34, I.v('worn', .5)), (.1, I.v('worn', .5))], 1.2) for q in (-1, 1)]
+        for t in (.30, .66): p = a+d*long*t; craft.member(m, p-w_*.05+[0, -.012, 0], p+w_*.05+[0, -.012, 0], .045, .012, I, 'strap', arris=.003)
+        p = a+d*(long-.36); q = p+np.array([-s*.34, 0, -.10]); drape.curtain(m, p, q, .42, WV, col=col, folds=3., deep=.02, seed=seed+s, band=(.66, .52, .26), out=(0, -1, 0))
+    craft.turned(m, (0, -.045, 0), (0, -1, 0), [(0, r*.98), (.02, r), (.035, r*.93), (.03, r*.86), (.045, r*.60), (.065, r*.40), (.060, r*.34), (.095, r*.22), (.115, r*.10), (.12, .004)], B, 'plate', 26, np.array([1.15, 1.0, .74]))
+    for i in range(22): v = math.tau*i/22; craft.turned(m, (math.cos(v)*r*.965, -.075, math.sin(v)*r*.965), (0, -1, 0), [(0, .016), (.008, .015), (.016, .004)], B, 'worn', 6, 1.2)
+    for i in range(18): v = math.tau*i/18+.1; q = np.array([math.cos(v), 0, math.sin(v)])*r*.73+[0, -.085, 0]; t = np.array([-math.sin(v), 0, math.cos(v)])*.075+np.array([math.cos(v), 0, math.sin(v)])*(.028 if i % 2 else -.028); o = np.cross(t, (0, 1, 0))*.30; __import__('tower').facing(m, 'iwmetal', [q-t, q+o, q+t, q-o], (0, -1, 0), [(0, B.v('worn', .5)), (.07, B.v('worn', .9)), (.14, B.v('worn', .5)), (.07, B.v('worn', .1))], np.array([1.1, 1.1, .8]))
+    return m
+
+
+def shipwheel(r=.46, seed=0):
+    """The wheel off a wreck, hung on two iron dogs: eight turned spokes with their grips, a rim of three felloes bound in bronze, the boss with the ship's star on it."""
+    m = Mesh(); y = -.10; rim = [(r*math.cos(v), y, r*math.sin(v)) for v in np.linspace(0, math.tau, 25)]
+    for i in range(8): v = math.tau*i/8+.2; d = np.array([math.cos(v), 0, math.sin(v)]); craft.turned(m, np.array([0, y, 0])+d*.07, d, [(0, .020), (.06, .026), (.10, .016), (r*.50, .024), (r*.70, .016), (r-.10, .020), (r+.02, .018), (r+.05, .014), (r+.10, .024), (r+.17, .020), (r+.20, .006)], WH, 'beam1', 8, .82)
+    for q, t, c, st, row in ((0, .05, .8, WH, 'beam0'), (.026, .018, np.array([1., 1., .8]), B, 'strap')): [craft.member(m, np.array(a)-[0, q, 0], np.array(b)-[0, q, 0], t if q == 0 else .010, .075 if q == 0 else .030, st, row, seed=i, col=c, up=craft.unit(np.array([(a[0]+b[0])/2, 0, (a[2]+b[2])/2])), arris=.008 if q == 0 else .002) for i, (a, b) in enumerate(zip(rim, rim[1:]))]
+    craft.turned(m, (0, y+.05, 0), (0, -1, 0), [(0, .085), (.03, .10), (.08, .10), (.09, .07), (.105, .055), (.115, .004)], B, 'plate', 14, np.array([1.05, 1., .75])); [rod(m, (s*r*.55, .02, -r*.84), (s*r*.55, y-.06, -r*.80), .014) for s in (-1, 1)]; return m
+
+
 def hungnet(seed=0, w=2.2, d=1.3, drop=.55):
     """A net slung from four hooks under a ceiling, its belly heavy with floats: z = 0 is the beams' underside."""
     m = Mesh(); g = rnd(seed, 641); n, k = 13, 8; U, V = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, k)); Z_ = -.06-drop*(1-U**2)**.8*(1-.55*V**2)-.10*(1-U**2); P = np.stack((U*w/2*(1-.06*(1-V**2)), V*d/2*(1-.25*(1-U**2)), Z_+.03*np.sin(5*U+3*V+seed)), -1)

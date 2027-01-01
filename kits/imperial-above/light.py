@@ -164,7 +164,7 @@ def mole(line, wide=3.0, z=1.0, foot=-2.5, seed=0, posts=True):
     """A landing of great stones along a line, flagged on top, with mooring posts of oak and a few steps down to the water at its end."""
     m = Mesh(); g = rnd(seed, 451); L_ = [np.array(p, float) for p in line]
     for a, b in zip(L_, L_[1:]):
-        L = float(np.linalg.norm(b-a)); u = (b-a)/L; o = np.array([-u[1], u[0]]); y = math.atan2(u[1], u[0]); Q = [(*(a+o*wide/2*-1), z), (*(b-o*wide/2), z), (*(b+o*wide/2), z), (*(a+o*wide/2), z)]; (lambda f_: f_(m, [q_[:2] for q_ in Q], z+.01))(__import__('stone').flagged); m.solid((*((a+b)/2), (z+foot)/2), (L, wide, z-foot), y)
+        L = float(np.linalg.norm(b-a)); u = (b-a)/L; o = np.array([-u[1], u[0]]); y = math.atan2(u[1], u[0]); Q = [(*(a+o*wide/2*-1), z), (*(b-o*wide/2), z), (*(b+o*wide/2), z), (*(a+o*wide/2), z)]; (lambda f_: f_(m, [tuple(p_[:2]) for p_ in (a+o*(wide/2-.37)*-1, b-u*.34-o*(wide/2-.37), b-u*.34+o*(wide/2-.37), a+o*(wide/2-.37))], z+.012))(__import__('stone').flagged); m.solid((*((a+b)/2), (z+foot)/2), (L, wide, z-foot), y)
         for s in (-1, 1):
             zz = z; k = 0
             while zz > foot+.1:

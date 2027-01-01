@@ -7,13 +7,13 @@
   "reef-light-8.jpg"
  ],
  "renders_sha": [
-  "a3ddf33ce63f08e60d0d4531d34c89f22303749cd15bea1a06c594cbb559c871",
-  "3f08f7e5a02ef65ef61311e04772a615196f62359731484df75871ae0ae3047a",
-  "a97c650715f3bde1417e29c487091d0bd9416b02925e568cc22796925371919f"
+  "5fd934a9e016dbf3c4fb9f5ad45e4625f01e64d6af8329eb225eb855bf087376",
+  "55ba5aeba063310c06a16c183abad3d91dcaf6c4faf1fe0b3f44cfa283bfcc5e",
+  "fb78a56d6d679f2f95577d5b010c5852590881ed20dd705f4e6aec5fc63323eb"
  ],
  "whole": {
-  "says": "A furnished round tower room with arched door, hearth, beams and net: well built. The study is richer in depth (arched well passage), chunkier masonry with deeper joints, moss and roots growing on the brick, and draped cloth; ours walls read as a thin even slat texture and its hung cloths as flat tabs.",
-  "score": 78
+  "says": "Ours is a full round room with good masonry and net, but evenly lit walls show slatted brick, less massive stone, and wall hangings are sparse and flat",
+  "score": 75
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     5.0
    ],
    "render": 1,
-   "there": "stone voussoir arch and quoined jambs round a plank door",
-   "says": "Study richer: huge pitted mossy blocks round the arch, deep joints, layered depth; ours one flat ring of pale voussoirs with thin joints and no moss.",
+   "there": "voussoir arch round a plank door in thin brick",
+   "says": "study has huge pitted mossy blocks about the arch; ours is a plain ring",
    "score": 70
   },
   {
@@ -40,9 +40,9 @@
     3.8
    ],
    "render": 1,
-   "there": "plank ceiling on squared beams, line of cloths, large rope net",
-   "says": "Beams, boards and net as rich; ours cloths are stiff flat rectangles with no folds or sag.",
-   "score": 82
+   "there": "plank ceiling, beams, line of cloths, net",
+   "says": "near equal; cloths are stiffer and flat",
+   "score": 86
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     5.8
    ],
    "render": 2,
-   "there": "brick wall with stone-framed lattice window, arched opening, hung cones of sacking under beams",
-   "says": "Window and arch as well made; hung things read as stiff cones, not nets or fish, and one pale peg piece under them reads as a broken scrap.",
+   "there": "stone window, arch, hanging cones of netting",
+   "says": "window good; the hanging nets read as stiff cones",
    "score": 78
   },
   {
@@ -68,9 +68,9 @@
     4.5
    ],
    "render": 3,
-   "there": "long run of brick wall with a little moss",
-   "says": "Study richer: chunky bricks with clear mortar and wavy courses; ours courses are thin jutting slats with ragged ends, little mortar, even repeat, moss barely seen.",
-   "score": 70
+   "there": "brick wall with moss tufts",
+   "says": "courses jut as thin ragged slats with broken edges; less solid than even bonded brick",
+   "score": 78
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stone jambs and arch round an iron-strapped plank door with ring pull",
-   "says": "Door and jambs well made; study richer in depth (reveal, passage beyond, rope and bucket) and in block weathering; ours dado blocks beside the jamb step out unevenly.",
-   "score": 78
+   "there": "plank door in stone jambs",
+   "says": "good jambs, but no depth beyond, no rope or bucket",
+   "score": 70
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.8
    ],
    "render": 2,
-   "there": "table, chair and barrels before brick and stone dado, lattice window, arch, banner",
-   "says": "Window surround and arch are rich; no roots on the brick and no niche, so the wall has less depth and growth than the study.",
-   "score": 83
+   "there": "window, banner, barrels, stand-in table",
+   "says": "no roots or niche; wall less layered",
+   "score": 70
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7.2
    ],
    "render": 1,
-   "there": "tall stone fireplace with voussoir arch, mantel shelves, brick firebox, crane, log grate",
-   "says": "Nearly as rich; study a little deeper and heavier in the jambs and firebox, with soot and more iron in the hearth.",
-   "score": 90
+   "there": "stone fireplace with voussoir arch and crane",
+   "says": "well built; bare crane with no pot, sparse irons",
+   "score": 81
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     6.8
    ],
    "render": 2,
-   "there": "brick wall with red banner, candle on table, window edge",
-   "says": "Banner good; study wall has relief, ivy and bracket; ours wall behind is the same thin even brick with nothing fixed or grown on it.",
-   "score": 75
+   "there": "one flat banner on brick with broken wood scraps beside it",
+   "says": "study has torn banner, shield, sword, candle bracket and ivy",
+   "score": 55
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     7.9
    ],
    "render": 2,
-   "there": "curved stone block stair going up with rope rail on thin stakes",
-   "says": "Study richer: iron rail with scrolls, dressed jambs; ours rail is bare stakes and rope, step ends are jagged offset blocks and some faces show streaked stretched texture.",
-   "score": 62
+   "there": "stone stair with rope rail",
+   "says": "stepped blocks jagged and ill-fitted at the ends; rope rail plain against wrought scrolls",
+   "score": 76
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 2,
-   "there": "stacked casks on large flagstones against stone block wall",
-   "says": "Flags as rich; block wall behind good but some faces streaked and corners stacked without bonding.",
-   "score": 85
+   "there": "stacked casks on flags",
+   "says": "near equal in surface and depth",
+   "score": 87
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     9.9
    ],
    "render": 1,
-   "there": "large flagstones with striped fringed rug before the hearth",
-   "says": "Floor and rug about as rich; flags are rounded, even domes with less cracking and wear than the study's.",
-   "score": 90
+   "there": "flat rug on flags",
+   "says": "flags good; rug a flat sheet against reed mat with relief and straw",
+   "score": 77
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     6.4
    ],
    "render": 3,
-   "there": "curved dado of dressed stone courses with brick above, window sill",
-   "says": "Dado as rich with three courses; capping is weak and hardly stands out as a ledge.",
-   "score": 90
+   "there": "round stone dado below brick",
+   "says": "no capping course; blocks smeared at edges",
+   "score": 79
   }
  ],
- "whole_sha": "6a87be061068fd768d6f4e3dd7b3b7981f2ad8c8e4bea8333cbcc1a423a02a72"
+ "whole_sha": "c91005b41f2551c519d5c98da23680736e6503cd5bd53a3558bc6eed0ea1276e"
 }

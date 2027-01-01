@@ -7,70 +7,70 @@
   "cage-watch-8.jpg"
  ],
  "renders_sha": [
-  "22460cc5a90f3f80bcdd48b6ef50d09b7ddc4e58582e21f9f217e17ca410bb33",
-  "0fb3fb49cc273f7cde5b8a774dbe8696b0e6bc7f8eb3af15cb655af480ecea48",
-  "5063b6bad65a3e693e2dfae9366693d7f0880b5a9246240263c56775d67268dc"
+  "38016929be92127bcaf8716cbad2e4be700f2ac21d2118fa8bda3932e51bd452",
+  "48de92d525486e5762ee88d5ed0a54737ed2a3510ed7634c9c287360b67103e5",
+  "6488d1db7785658b897fe3510805a91493289ead0153c52dcda06c86e0054f7b"
  ],
  "whole": {
-  "says": "The study is richer in depth and built detail: stacked curved ledges, a ramp with heavy parapet, deep round niches, forged hanging cages and pulley, moss and wet grain. Ours has a good timber roof with grate, block pillars and barred pens, but is one flat ring of wall round a bare floor, with brick reading as a painted surface and one pitted stone texture repeated.",
-  "score": 72
+  "says": "Ours is richly built: radial timber roof and grate, brick over stone, pilasters, barred cells, cages. The study has more depth in levels and deeper, more modelled features; our walls are shallow one-storey bays.",
+  "score": 91
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Round niche with a thick dressed voussoir ring, deep reveal, red lantern on a chain and vessels, mossed ashlar, trailing plant",
    "ours": [
-    4,
+    4.2,
     1.5,
-    5.5,
+    5.4,
     3.5
    ],
    "render": 3,
-   "there": "Small arched niche with voussoirs and keystone, stone sill and a candle",
-   "says": "Study richer in depth: a wide ring and a deep curved reveal with worn grain; ours is a well-cut small arch but shallow, its back a flat sheet of tiny brick at another scale",
-   "score": 80
+   "there": "Small arched niche with stone voussoir ring and candle in brick",
+   "says": "Study richer: deep round reveal, thick ring, lining, hung lamp and vessels, trailing plant; ours is a shallow flat-backed recess, bright and plain",
+   "score": 74
   },
   {
    "square": "A2",
    "shows": "Heavy forged chain and ring before a niche in curved ashlar wall, cobwebs and light shaft",
    "ours": [
-    4,
-    4.6,
-    5.5,
-    7.4
+    7.5,
+    0,
+    9,
+    2
    ],
    "render": 1,
-   "there": "Timber post with an iron ring, a thin chain and a bar shackle on the floor",
-   "says": "Study much richer in ironwork: thick forged links, each rounded and worn; our chain is thin and small and the ring is a flat loop",
-   "score": 62
+   "there": "Chain, ring and cage boss under timber beams",
+   "says": "Chain near equal, links a little thin and smooth; the study adds webs and a niche behind",
+   "score": 82
   },
   {
    "square": "A3",
    "shows": "Verdigris pulley wheel with forked iron bracket on a stepped stone corbel, chain, cobwebs",
    "ours": [
-    2.5,
+    2.6,
     0,
     4.6,
     3.2
    ],
    "render": 2,
-   "there": "Stone pillar capital of stepped blocks with two timber braces strapped in iron",
-   "says": "Study richer: a spoked pulley with fork, bolts and patina on a corbel; ours has good form but the capital blocks are crude and offset and the straps are flat rust patches",
-   "score": 72
+   "there": "Corbelled stone capital with timber braces and iron straps",
+   "says": "Carved mass as rich; study has a worked pulley wheel with bracket and pin and webs, a finer mechanism than anything here",
+   "score": 84
   },
   {
    "square": "A4",
    "shows": "Round niche with dressed ring, lantern and urn, angled ashlar and a stone buttress",
    "ours": [
-    7.8,
-    1.8,
-    10,
-    6.2
+    4.1,
+    0,
+    7.6,
+    5.2
    ],
    "render": 3,
-   "there": "Barred pen opening with jamb and lintel blocks",
-   "says": "Study richer: deep round reveal with a dressed ring; ours is an even grid of thin bars over near black behind one shallow row of like blocks",
-   "score": 68
+   "there": "Niche, hung cloth, ledge and corbelled pillar against brick",
+   "says": "Near equal variety; our niche is much smaller and shallower than the study's and the pillar stands for its buttress",
+   "score": 85
   },
   {
    "square": "B1",
@@ -82,37 +82,37 @@
     6.8
    ],
    "render": 3,
-   "there": "Stone benches in two steps against a coursed wall with a capping course",
-   "says": "Near: blocks have good edges and some moss; the study has more courses, thicker mossed ledges, and ours shows open slots under slabs that look unsupported",
-   "score": 82
+   "there": "Curved stone ledges with moss and an iron ring; stand-in things on the shelf",
+   "says": "Near equal courses and wear; moss is a flat green tint and not growth",
+   "score": 90
   },
   {
    "square": "B2",
    "shows": "Hanging iron cage of strap hoops, rivets and domed top",
    "ours": [
-    4,
-    2.4,
-    6.2,
-    7
+    4.3,
+    0,
+    6.3,
+    4.2
    ],
    "render": 2,
-   "there": "Barred gate with bent bars in a pen opening",
-   "says": "Study much richer: a domed cage of strap hoops with rivets; ours is thin rods and two flat bands, though the bent bars tell a story",
-   "score": 66
+   "there": "Hanging strap cage with rivets and domed ribs",
+   "says": "Equal build; some strap faces read as white tin patches",
+   "score": 91
   },
   {
    "square": "B3",
    "shows": "Smaller hanging cage on a chain before tiered curved stone courses",
    "ours": [
-    8.2,
-    3.3,
-    10,
-    6.8
+    7.2,
+    0,
+    9.1,
+    4.2
    ],
    "render": 1,
-   "there": "Iron grate in a pen mouth between block jambs",
-   "says": "Study richer in ironwork: rounded top, rivets, chain; our grate is square bars with one flat orange rust and no fixings or hinges",
-   "score": 68
+   "there": "Hanging cage on ring and chain under beams",
+   "says": "Equal build, same white patches on straps",
+   "score": 92
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     8.4
    ],
    "render": 1,
-   "there": "Curved stone kerb round the earth floor with pens behind",
-   "says": "Study richer: tall coped parapet with iron ring mounts and a wet flagged ramp; ours is one low row of like blocks with the same pit holes, no fittings",
-   "score": 66
+   "there": "Curved low stone kerb with stumps round a sand floor",
+   "says": "Study richer: continuous coped parapet with ring mounts beside a flagged ramp; ours is an uneven low kerb",
+   "score": 78
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     7.2
    ],
    "render": 3,
-   "there": "Brick wall over coursed stone with a block pillar",
-   "says": "Study richer: projecting mossed ledges, curve and an arched recess give deep shadow; our wall is flat, its brick a printed sheet and its stone joints painted-looking",
-   "score": 70
+   "there": "Ashlar and brick bay wall with a corbelled pillar and stone stumps",
+   "says": "Good block work; study has taller curved depth, ledges, mossy growth and a deep arched recess",
+   "score": 86
   },
   {
    "square": "C2",
@@ -152,23 +152,23 @@
     6.8
    ],
    "render": 3,
-   "there": "Tiered stone ledges serving as altar slab with small things on them",
-   "says": "Study richer: a massive altar block, a wall disc and fitted flags; ours is plain slab benches with thin edges (loose things not counted)",
-   "score": 74
+   "there": "Stone ledges and bench with a ring; stand-in things",
+   "says": "Study richer: a dressed altar slab, carved wall disc and flagged sunk floor; ours is plain ledge with no carved focus",
+   "score": 76
   },
   {
    "square": "C3",
    "shows": "Massive coping blocks with grain, moss and a verdigris ring mount; bedding below",
    "ours": [
-    3.8,
-    6.9,
-    8.8,
-    9.2
+    3,
+    5.3,
+    6.6,
+    7.2
    ],
-   "render": 2,
-   "there": "Kerb of stone blocks at the edge of the earth floor",
-   "says": "Study much richer: massive copings with worn arrises, grain, moss and a verdigris ring; ours is low blocks of one pitted texture with repeated holes and no growth",
-   "score": 62
+   "render": 3,
+   "there": "Coping blocks with greenish tint and a small iron ring",
+   "says": "Study richer: massive grained blocks, real moss tufts and a large forged ring on a plate; ours has a tiny ring and painted moss, texture stretched",
+   "score": 80
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.6
    ],
    "render": 2,
-   "there": "Broken flags behind the kerb by a pen",
-   "says": "Study richer: large close-fitted slabs with joints and standing water; ours are loose thin plates with dark gaps, soft texture and stretched grain",
-   "score": 64
+   "there": "Broken flags and kerb blocks before a barred cell",
+   "says": "Study's flags are large, crisp and deeply jointed; ours smear and show black gaps",
+   "score": 83
   }
  ],
- "whole_sha": "aeba5ea3ea229af3858491c259549a56c81a0e9a5a9f13697f4773b389fcbd07"
+ "whole_sha": "cea2face75695500b6f83715ff797acd337b301e1a1fcbd9de139d77e4dc7c6f"
 }

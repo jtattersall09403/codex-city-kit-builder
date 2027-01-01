@@ -9,15 +9,15 @@
   "reef-light-5.jpg"
  ],
  "renders_sha": [
-  "68c0c11edca751aa92fe5b153f5339d0b6bb8757ee97b6e62be9dfacf3d31dee",
-  "6b2894ed978bcc9e757fd28cf04c5e48a3b261c6525dd4dabaff624b96144fc1",
-  "46ede4561d02be74692a40d4024a7c34593f65488eda75a456c7cce9b06ffd2c",
-  "51aff9de1873b6477a26e90766a0d2fc70539b119a58ae5d3abe7b0e3cf81ed6",
-  "c79e6ac2b69d0c77b9d4258b0682d30f631f19eb9b71e6b88f00c523c01d22c8"
+  "c76133d3863a7d4d9c917ef58d0c55a047a0afab71cb7a175a42e143a5ae3eaa",
+  "bc55ceaf23564773754c111e3a966a161365a76d98b57c3ff40d7e57698cc96d",
+  "c21c8d638d491838a4b9dd96d19deeb6831f0b78eda3347f496e9a821119f4ef",
+  "95eb52f506de8355249044660386b03b3e63fd7f931eb9fe381a498ae8457973",
+  "c0d482ceca691f8fa4282e010947de533fc3ef9a949ba20460a37cc782801608"
  ],
  "whole": {
-  "says": "Ours is a solid stone tower with stair, cap roof, outbuildings and jetty, but the drum is one even cylinder of repeated blocks with little cracking, moss or growth on ledges; study has stepped tiers, broken courses, rubble and rich wear.",
-  "score": 73
+  "says": "study stepped ruin drum, gatehouse, plank jetty, boat; ours drum with outside stair, broken tower, brick house, stone jetty",
+  "score": 83
  },
  "squares": [
   {
@@ -25,8 +25,8 @@
    "shows": "tall conifers with hanging moss against sky",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "free-standing conifers: not counted",
+   "there": "",
+   "says": "Free-standing conifers: the game's own, not counted.",
    "score": null
   },
   {
@@ -39,9 +39,9 @@
     4.9
    ],
    "render": 2,
-   "there": "ruined tower with timber shack, lean-to roof, crane and lantern",
-   "says": "study crown is jagged broken masonry with fallen floor and awning; ours has clean block ends, flat plank walls and roof, and dark bent slabs that read as no clear thing",
-   "score": 72
+   "there": "broken tower with plank crib inside, flat plank roof, lantern jib",
+   "says": "Study's crown has a band, slits, fallen joists and cloth awning with rubble edge; ours break is stair-stepped and roof a flat sheet.",
+   "score": 82
   },
   {
    "square": "A3",
@@ -53,17 +53,17 @@
     4.6
    ],
    "render": 5,
-   "there": "crown of the drum with coping and timber cap roof",
-   "says": "study is a plain crown with band and slit; ours has coping and courses but white slivers show through the joints",
-   "score": 80
+   "there": "tower crown with coping and courses, dome behind",
+   "says": "As solid; no slit or band. Trees and sky not counted.",
+   "score": 93
   },
   {
    "square": "A4",
    "shows": "conifer with moss against sky",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "free-standing conifer against sky: not counted",
+   "there": "",
+   "says": "Free-standing conifer, not counted.",
    "score": null
   },
   {
@@ -76,9 +76,9 @@
     9.4
    ],
    "render": 3,
-   "there": "drum edge with arrow slit and lantern",
-   "says": "built wall is as rich; trees and marsh not counted",
-   "score": 90
+   "there": "drum wall with slit, lantern, brick band, ivy edge",
+   "says": "Wall as rich as the study's; cypresses not counted. The ivy has solid black discs.",
+   "score": 95
   },
   {
    "square": "B2",
@@ -90,9 +90,9 @@
     9.6
    ],
    "render": 3,
-   "there": "drum with brick band, two slits, spiral stair, ivy clump",
-   "says": "study has stepped tiers, cracks, string courses, grassed ledges and rubble; ours is one cylinder, white gaps in joints, stair of thin plates and loose-looking blocks, ivy a pasted clump with black holes",
-   "score": 70
+   "there": "drum with cantilever stair, brick band, slits, ivy",
+   "says": "Stair adds depth, but no stepped ledges, cracks or rubble, no growth on ledges; ivy shows flat black discs; stair treads float apart.",
+   "score": 83
   },
   {
    "square": "B3",
@@ -104,9 +104,9 @@
     7.8
    ],
    "render": 2,
-   "there": "broken tower with ladder, props, crane lantern",
-   "says": "study packs wall stubs, slate gatehouse, portcullis arch and crates; ours is one structure with flat planking",
-   "score": 72
+   "there": "broken tower with ladder, props and jib lantern",
+   "says": "Study has wall stubs, gatehouse with slate roof and portcullis, crates, rope posts; ours one tower with thin pole ladder and props.",
+   "score": 76
   },
   {
    "square": "B4",
@@ -118,17 +118,17 @@
     9.8
    ],
    "render": 5,
-   "there": "brick range with open rafters, slates, two arched stone windows, quoins",
-   "says": "roof framing and window surrounds as rich; brick wall is flat, no buttresses or blind arches",
-   "score": 90
+   "there": "brick house with arched leaded windows, quoins, holed roof with rafters",
+   "says": "Roof and windows rich; long walls are flat brick with no buttresses or arcading.",
+   "score": 89
   },
   {
    "square": "C1",
    "shows": "campfire in a ring of stones, a log, reeds",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "campfire, log and reeds are game items and plants: not counted",
+   "there": "",
+   "says": "Campfire, log, reeds: loose things and plants, not counted.",
    "score": null
   },
   {
@@ -141,9 +141,9 @@
     10
    ],
    "render": 1,
-   "there": "broad flagged stone jetty with post and timber stack",
-   "says": "study landing has separate worn planks, posts, rope; ours is a flat slab with smeared stretched edge faces and no fittings along it",
-   "score": 72
+   "there": "stone-slab jetty with rope posts, stacked timber",
+   "says": "Study's jetty has separate planks, posts and depth; ours is one block with streaked stretched sides and a flat repeating top.",
+   "score": 74
   },
   {
    "square": "C3",
@@ -155,8 +155,8 @@
     10
    ],
    "render": 1,
-   "there": "clinker boat with ribs, thwart and mooring rope",
-   "says": "as rich; water not counted",
+   "there": "clinker boat with thwarts and ribs moored by rope",
+   "says": "As detailed; cut by frame edge. Water not counted.",
    "score": 93
   },
   {
@@ -164,10 +164,10 @@
    "shows": "reeds, ferns and duckweed on the water",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "reeds and water: not counted",
+   "there": "",
+   "says": "Reeds and water plants, not counted.",
    "score": null
   }
  ],
- "whole_sha": "4bde75229119376e157bed16c59d7515ab194778c04d4de999032ae35172d12e"
+ "whole_sha": "fd5ca116f70c08696437673d5dd6d586d9de120b8d0106c1eab98043ae54dc98"
 }

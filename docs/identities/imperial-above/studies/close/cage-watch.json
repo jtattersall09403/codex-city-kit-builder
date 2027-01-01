@@ -9,30 +9,30 @@
   "cage-watch-5.jpg"
  ],
  "renders_sha": [
-  "a80b8236c332b2444f8d2f9b694d85e19c51a838c362535643b063e27a6938d5",
-  "82da431ed0833ef0f9b1112ef42be888d1c04b2b2043f9684a8b59bb5cd0e9da",
-  "c8ef5197ff2531309af14d5e0c095475a38ec3559c5cc4121bd7224e5342f2f4",
-  "aa9f586c447e04bfd6ae59a7f81bc4f70099ac8ff7a313aa89eb2589f38780c5",
-  "af91d866a3c641cb92128c7168e44d33d54675a6f662b3b5b946989062f00a98"
+  "75e26225c77a75cfd2825464e7e02a3a51c505b567742a60afe2fedaf09c1bbd",
+  "b28bf963d0334da196f8c49e9e3fbd79f97971238b021408bcf148510f72d5ac",
+  "a66a6faf3d57478b3dc4cefe939bf0ae975cd19e28f74001e52050807fe3f68d",
+  "664cded683a5f4e5805797fe8044289d067453715ac081427ab1ed1c51775dd1",
+  "b96745ef3dd92816ff1654377d12636c53d933e2e3103b3202567a8336705bde"
  ],
  "whole": {
-  "says": "The study is richer: two stone drums with merlons, corbels, red brick bands, buttresses, timber galleries and a crane in dark varied stone. Our iron cage dome is a strong silhouette with a brick-banded drum, arches and stair, but the drum is one squat brown wall with smeared large blocks and the cage is flat strip iron with blotchy rust.",
-  "score": 68
+  "says": "Study richer: massed drums and curtain with buttresses, gallery, crane, hung cloth, causeway and door give depth at every height. Ours is one well built drum, iron cage, stair, watch platform and lanterns; the drum face has few reliefs and openings and the iron is plain flat strap.",
+  "score": 83
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Crown of the near drum: merlons, projecting corbel stones under the parapet, iron braziers, a red brick band in coursed stone",
    "ours": [
-    2.2,
+    2.6,
     5,
-    7.6,
+    7.8,
     7.4
    ],
    "render": 3,
-   "there": "Top of the drum: stepped merlon blocks, coping course, small corbel nubs, red brick band, a hanging ivy",
-   "says": "Study richer in depth: corbels stand far out on two courses, braziers burn on the parapet and the coursing varies block by block; ours has shallow nubs and a flatter face",
-   "score": 76
+   "there": "Drum crown: dressed merlons, coping, corbel course, brick band, trailing ivy",
+   "says": "Stone make near equal; study richer in the projecting corbel table, deeper parapet relief and braziers on top",
+   "score": 86
   },
   {
    "square": "A2",
@@ -44,9 +44,9 @@
     4.5
    ],
    "render": 5,
-   "there": "Timber watch platform on posts with ladder, lashings, plank deck, rail and pitched roof",
-   "says": "Near: ours has posts, ladder, lashed joints and deck; the roof is one flat sheet with a printed weave and no bare rafters or raked struts",
-   "score": 84
+   "there": "Timber watch platform on posts with ladder, lashed joints and thatch awning",
+   "says": "Study richer: raked struts, rail and boarding over banded stone. Ours has good posts and lashings but the awning is a flat sheet and the deck underside a plain dark slab",
+   "score": 85
   },
   {
    "square": "A3",
@@ -58,9 +58,9 @@
     4
    ],
    "render": 5,
-   "there": "Iron dome of ribs and rings with a lantern hung on a chain",
-   "says": "Study richer in material: the dome is a fine form but its members are flat thin strips with one blotchy rust paint, few rivets and no thickness at the joints",
-   "score": 68
+   "there": "Iron cage dome with riveted straps and a lantern hung on a chain",
+   "says": "Study richer: coursed banded drum with timber jib, rope, hook and braced deck. Ours is flat dark strap of one surface, little depth or wear beyond rust",
+   "score": 80
   },
   {
    "square": "A4",
@@ -68,7 +68,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Not counted: free-standing trees",
+   "says": "Free-standing swamp trees: not counted",
    "score": null
   },
   {
@@ -81,9 +81,9 @@
     9.4
    ],
    "render": 5,
-   "there": "Curved drum wall with brick band, corbel nubs and an arched grated opening with dressed stone ring",
-   "says": "Study richer: block colour and size vary, edges are crisp and there is a deep slit; our large blocks carry smeared horizontal streaks and read as one brown mass",
-   "score": 74
+   "there": "Drum wall in coursed blocks, brick band, barred voussoir arch, roots and ivy",
+   "says": "Equal: ours has as much relief and growth, a barred arch for the slit; block colour a little more even",
+   "score": 95
   },
   {
    "square": "B2",
@@ -95,89 +95,94 @@
     8.8
    ],
    "render": 1,
-   "there": "Drum wall under merlons with a pier of stacked blocks, brick band, lantern post and grated arch",
-   "says": "Study richer: stepped capped buttresses, a crenel course and slits give deep relief; our pier is a plain stack barely proud of the wall and the face between is flat",
-   "score": 70
+   "there": "Drum front with merlons, brick band, barred arch, lantern on a post, ivy",
+   "says": "Study richer in depth: stepped buttresses, crenel course, slits; ours reads as one shallow face",
+   "score": 84
   },
   {
    "square": "B3",
    "shows": "Curtain wall with a pilaster buttress, corbelled top course, brick band, brick arch and timber hoarding",
    "ours": [
-    5.8,
-    6,
-    9.6,
+    4.4,
+    5.6,
+    7.8,
     9.5
    ],
-   "render": 5,
-   "there": "Curved wall with brick band and block pilaster, half covered by a bush",
-   "says": "Study richer: corbelled top, brick arch, hoarding and crisp stone; ours has one pilaster and the bush of leaf cards hides much of a plain wall",
-   "score": 68
+   "render": 3,
+   "there": "Pilaster on the drum with corbelled top courses and brick band, worn blocks",
+   "says": "Near equal coursing and pilaster; study adds corbelled cornice detail, brick arch and timber hoarding",
+   "score": 89
   },
   {
    "square": "B4",
    "shows": "Stepped stone flight wall with a brazier pier, lantern post, plank deck and washing lines",
    "ours": [
-    1.2,
+    0.8,
     5.6,
     4.8,
     10
    ],
    "render": 2,
-   "there": "Stone stair with worn treads and iron handrails climbing the drum",
-   "says": "Near: treads have good edges and the rails are fine; the study adds a brazier pier, lantern post, plank deck and a worked side wall",
-   "score": 85
+   "there": "Flight of worn stone treads with iron rails, coursed flank, lantern post",
+   "says": "Equal: worn treads, rails and post as rich as the stepped wall and brazier",
+   "score": 96
   },
   {
    "square": "C1",
    "shows": "Timber jetty with mooring posts, boats and cattails on water",
-   "ours": null,
-   "render": 1,
-   "there": "",
-   "says": "Not counted: the jetty, boats and reeds belong to the water, which the builder's notes leave out on purpose",
-   "score": null
+   "ours": [
+    4,
+    7,
+    8,
+    9.6
+   ],
+   "render": 3,
+   "there": "Drum foot in large coursed blocks with plinth, pilaster and brick band",
+   "says": "The jetty, boats and reeds go with the water left out; the built wall behind is matched by ours",
+   "score": 100
   },
   {
    "square": "C2",
    "shows": "Stone causeway of large irregular flags with a raised kerb, broken edge and laid planks; boat and fish rack",
    "ours": [
-    5.8,
-    8.4,
+    5.4,
+    8.6,
     10,
     10
    ],
    "render": 1,
-   "there": "Kerbed road of rough paving with broken kerb stones at the stair foot",
-   "says": "Study richer: large fitted flags with deep joints, a raised kerb, a broken edge and planks; ours is a printed rubble surface with a few dark kerb blocks",
-   "score": 68
+   "there": "Road of broken cobbles and flags with a raised stone kerb",
+   "says": "Study richer: large flags with clear joints, deep kerb, broken edge with loose slabs and planks; ours is smaller rubbly paving with a low kerb",
+   "score": 84
   },
   {
    "square": "C3",
    "shows": "Boarded arched door in a brick and stone surround at the end of the flagged causeway, boat and rubble",
    "ours": [
-    4.8,
-    7.3,
-    6.4,
+    5,
+    7.6,
+    6.2,
     9.5
    ],
    "render": 5,
-   "there": "Arched opening with voussoirs and jambs closed by an iron grate",
-   "says": "Study richer: boarded door with straps inside a double brick and stone surround; our stone ring is sound but the bars are thin over a flat dim wall with no depth",
-   "score": 72
+   "there": "Barred grate in a dressed stone arch, dim",
+   "says": "Study richer: boarded door with ironwork in a brick and stone double surround; ours is a plain square bar lattice in a shallow arch",
+   "score": 78
   },
   {
    "square": "C4",
    "shows": "Wall foot with a brick relieving arch, roots growing on the stone, fallen rubble and reeds",
    "ours": [
-    2.4,
+    1.5,
     6.4,
     4.6,
-    9.6
+    10
    ],
    "render": 3,
-   "there": "Wall foot with grated arch, brick band and hanging ivy",
-   "says": "Study richer: brick relieving arch, thick roots gripping the stone, fallen blocks and reeds at the foot; our ivy is a flat hang of leaf cards and the foot is bare",
-   "score": 65
+   "there": "Drum foot with arch, roots, ivy, brick band and rubble",
+   "says": "Equal richness; the ivy has some black holes in its leaves",
+   "score": 96
   }
  ],
- "whole_sha": "5a0fff934a652c89b3cfd32b62646becf6775cf204cc74d2ecbb9c0c995dadba"
+ "whole_sha": "9ba00e6ba9f5d9475f0111e835bd4a8330cbffcb27121b1d0deb5994830aea7f"
 }
