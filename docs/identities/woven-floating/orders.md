@@ -83,3 +83,7 @@ This order comes before every older one that says to wrap up or hand over. Merge
 4. **Furnish and dress every room and outdoor space completely.**
 5. The rib hall was read against another people's building: read it against the nearest study of a hide or bone room instead, and say which.
 6. Finish what is nearest to 95 first, one scene or room at a time. Push a new export whenever a scene passes, or twice a day, so that the owner's page shows it. He sees the game's real furniture there, at your poses.
+
+## 1 January 2027, 14:20Z: two surfaces that are yours to cure for everybody
+
+The surfaces session has ended with every shared surface ahead of what we had, and four still weak against the studies. Two are at the heart of your kit, so you make them: walls of wicker, which look smooth and even (modelled withies over a drawn sheet were tried and lost), and the mat woven flat where the study has herringbone. As the surfaces session worked (its `worklog.md`, which also says what it tried and dropped): a call in `kits/core/lite`, read blind beside the old one and the study, sent to main with its line in `docs/identities/surfaces/take.md` once it ranks first. Fit it in where your own scenes need it; your order of work stays as it is.
