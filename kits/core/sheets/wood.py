@@ -32,7 +32,7 @@ class Wood:
     checks: float = .6                  # drying cracks, 0 to 1
     knots: float = 5.                   # knots a square metre
     rings: float = 137.                 # growth rings a metre: fewer is a coarser, faster grown wood
-    tool: str = 'sawn'                  # how the BEAMS were faced: sawn, adze or planed
+    tool: str = 'sawn'                  # how the BEAMS were faced: sawn, adze, hewn (long shallow axe cuts that overlap, with a stop cut here and there: for squared posts) or planed
     joints: bool = True                 # boards are butted and pegged once in 2 m
     moss: float = 0.                    # green in the joints and hollows, 0 to 1
     depth: float = 1.                   # contrast and relief beside Skyrim's own: see field.develop
@@ -203,6 +203,10 @@ def timber(look=Wood(), n=1024, metres=METRES, table=ROWS):
                 scoop = (w * (1 - w) * 4) ** .8 * (.55 + .45 * (y * (1 - y) * 4))
                 g += 2.6 * scoop * -1
                 q *= (1.05 - .14 * scoop)[..., None]
+            elif look.tool == 'hewn':
+                f = Field(look.seed + 77 + a, n, metres); hh = m / ppm; y = v / hh * 4 + .22 * f(2, 3)[:m]; lane = np.floor(y).astype(int) % 4; cutn = r.integers(5, 9, 4)          # four passes, each with cuts of its own length
+                w = ((u[None] / metres * cutn[lane] + r.random(4)[lane] + .10 * f(3, 3)[:m] + .18 * (y % 1)) % 1); edge_ = y % 1; deepn = r.uniform(.4, 1.2, (4, 9))[lane, np.minimum(((u[None] / metres * cutn[lane] + r.random(4)[lane]) % cutn[lane]).astype(int), 8)]
+                g += (-1.5 * w ** 1.6 * deepn + .5 * np.abs(edge_ - .5)); q *= (1.04 - .13 * w ** 2 * deepn)[..., None]; stop = soft((w - .97) * 40) * (deepn > 1.14) * soft(f(6, 9)[:m] + .6); g -= .5 * stop; q *= (1 - .22 * stop)[..., None]
             elif look.tool == 'sawn':
                 f = Field(look.seed + 78 + a, n, metres)
                 g += .05 * np.sin((u[None] + .012 * f(2, 3)[:m]) * TAU * 90) * soft(f(4, 6)[:m] + .4)

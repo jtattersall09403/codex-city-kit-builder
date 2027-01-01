@@ -54,7 +54,10 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
     out: roughly which way is up and out, a vector or a function of (u, t). fine: every sheaf rounded, for a roof within 4 m of an eye.
     under: what is seen from below, dark reed on its battens, or the name of another row (`thatch`, for a room open to its roof). tint(point): a colour or a number, for soot, a new patch, a wet side.
     under may also be a function: then only that is called, with (m, S, normal), and no roof is laid over it: a room's own lining (`soffit`).
-    About 25 triangles a square metre; 45 with fine."""
+    About 25 triangles a square metre; 45 with fine. A stock with `coat` is laid by reed.coat."""
+    if stock.coat:
+        from . import reed
+        return reed.coat(m, surface, stock, course=.72*course, thick=thick, col=col, seed=seed, under=under, out=out, tint=tint)
     S = lambda u, t: np.asarray(surface(float(np.clip(u, 0, 1)), float(np.clip(t, 0, 1))), float)
     way = (lambda u, t: np.asarray(out(u, t), float)) if callable(out) else (lambda u, t: np.asarray(out, float))
     shade = (lambda p: 1.) if tint is None else tint
@@ -221,6 +224,9 @@ def verge(m, surface, u, stock, thick=.15, col=1., steps=6, outward=None):
 
 def ridge(m, path, stock, r=.21, col=1., seed=0, tie=1.):
     """Long reed rolled over a pole along a path (it may dip or rise), bound every `tie` metres, its two ends spread like a brush."""
+    if stock.coat:
+        from . import reed
+        return reed.roll(m, path, stock, .85*r, col, seed, .62*tie)
     P = np.asarray(path, float)
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     N = max(2, round(L[-1]/tie))*2
@@ -250,10 +256,15 @@ def ridge(m, path, stock, r=.21, col=1., seed=0, tie=1.):
         craft.turns(m, C[i], way[i], 2*R[i]*.80, 2*R[i]*.80, 3, .02, stock)
 
 
-def thatch_roof(m, poly, z, section, stock, over=.6, gables=(), gable_over=.45, thick=.15, cap=True, cap_r=.21, wood=None, **k):
+def thatch_roof(m, poly, z, section, stock, over=.6, gables=(), gable_over=.45, thick=.15, cap=True, cap_r=.21, wood=None, lay=None, **k):
     """A pitched reed roof on a convex outline (counter-clockwise). section(d): height above the eave at distance d in. gables: edges that stand as gable walls.
-    wood: a timber Stock, for a pole down each hip. The rest goes to `thatch`. Returns the ridge's height."""
+    wood: a timber Stock, for a pole down each hip. lay: what lays each face, `thatch` if nothing is said; `reed.coat` lays round bundles that wander, and then the ridge is
+    a `reed.crest`. The rest goes to it. Returns the ridge's height."""
     from .parts import planes, reach, ridges
+    if stock.coat and lay is None:
+        from . import reed
+        lay = reed.coat
+        k = {q: v for q, v in k.items() if q not in ('sheaf', 'fine')} | ({'course': .72*k['course']} if 'course' in k else {})
     p = np.asarray(poly, float)
     o = inset(p, [-(gable_over if i in gables else over) for i in range(len(p))])
     R = reach(o, gables)
@@ -279,11 +290,14 @@ def thatch_roof(m, poly, z, section, stock, over=.6, gables=(), gable_over=.45, 
             d = min(max(t*top, 1e-4), top-1e-4)
             l, r = span(d)
             return np.array([*(a+e*(l+(r-l)*u)+w*d), z+section(d)])
-        thatch(m, face, stock, thick=thick, **k)
+        (lay or thatch)(m, face, stock, thick=thick, **(k if lay is None else {'wood': wood, 'seed': 7*i, **k}))
         faces.append((i, face))
     for i, face in faces:
         for u, near in ((0., (i-1) % len(p)), (1., (i+1) % len(p))):
-            if near in gables:
+            if near in gables and lay is not None:
+                from . import reed
+                reed.edge(m, face, u, stock, thick, k.get('col', 1.), int(i*5+u*2), k.get('age', .45))
+            elif near in gables:
                 verge(m, face, u, stock, thick, k.get('col', 1.))
     if cap:
         for a, b in ridges(p, gables, over, section, z):
@@ -293,6 +307,11 @@ def thatch_roof(m, poly, z, section, stock, over=.6, gables=(), gable_over=.45, 
             if abs(a[2]-b[2]) < .3:
                 d = unit(b-a)*(gable_over+.25 if gables else .3)
                 x = np.linspace(0, 1, 7)[:, None]
+                if lay is not None:
+                    from . import reed
+                    fall = (section(.6)-section(.1))/.5
+                    reed.crest(m, (a-d)+(b-a+2*d)*x+np.array([0, 0, thick*.9]), stock, wood, col=k.get('col', 1.), age=max(0, k.get('age', .45)-.12), slope=(fall, fall), rag=k.get('rag', 1.))
+                    continue
                 ridge(m, (a-d)+(b-a+2*d)*x+np.array([0, 0, .10])*(2*x-1)**4, stock, cap_r, k.get('col', 1.))
             elif wood is not None:
                 up = np.array([0, 0, thick+.05])
@@ -500,6 +519,10 @@ def boards(m, corner, along, across, length, width, z, stock, wide=.24, thick=.0
         a, b = o-u*g.uniform(0, over), o+u*(length+g.uniform(0, over))
         t = col*g.uniform(.70, 1.02) if g.random() > .08 else col*1.28
         row, u0 = f'board{int(g.integers(4))}', g.uniform(0, 1)
+        if stock.hewn:
+            from . import joinery
+            joinery.plank(m, a+[0, 0, thick/2], b+[0, 0, thick/2], wd, thick, stock, col=np.minimum(t, 1.15*np.asarray(col)), seed=seed+i, hewn=stock.hewn, under=under)
+            continue
         f, r, q = craft.frame(a, b)
         va, vb, e0, e1 = stock.v(row, .06), stock.v(row, .94), stock.v('edge', .1), stock.v('edge', .9)
         W, H, L = r*wd/2, q*thick/2, np.linalg.norm(b-a)/k
@@ -523,6 +546,11 @@ def boards_over(m, g, u, z, stock, w=.24, thick=.05, col=.92, over=(.0, .07), ga
             a, _, b, _ = p.bounds; square = p.area > .995*(b-a)*(p.bounds[3]-p.bounds[1]); lo, hi = p.bounds[1], p.bounds[3]
             P = np.asarray([(a-r.uniform(*over), lo), (b+r.uniform(*over), lo), (b, hi), (a, hi)]) if square else np.array(shapely.orient_polygons(p).exterior.coords)[:-1]
             if square: P[2, 0], P[3, 0] = P[1, 0]+r.uniform(-.004, .004), P[0, 0]+r.uniform(-.004, .004)
+            if stock.hewn and square and hi-lo > .04 and b-a > .3:
+                from . import joinery
+                e = [np.r_[np.array([x, (lo+hi)/2]) @ R, z+r.uniform(-.005, .005)] for x in (P[0, 0], P[1, 0])]
+                joinery.plank(m, *e, hi-lo, thick, stock, col=np.asarray(col)*(r.uniform(.72, 1.03) if r.random() > new else 1.18), seed=seed+i, hewn=stock.hewn, under=under)
+                continue
             h = z+r.uniform(-.006, .006); tilt = r.uniform(-.004, .004, 2); H = h+tilt[0]*(P[:, 0]-a)/max(b-a, 1e-6)+tilt[1]*(P[:, 1]-lo)/(hi-lo); T = np.column_stack((P @ R, H)); B = T-[0, 0, thick]; k = col*(r.uniform(.72, 1.03) if r.random() > new else 1.26); row = f'board{int(r.integers(4))}'; u0 = r.random(); k0 = r.uniform(0, max(.001, .94-min(.94, (hi-lo)/stock.tall(row)))); s = min(.94, (hi-lo)/stock.tall(row)); uv = np.column_stack((u0+P[:, 0]/stock.metres, stock.v(row, .03+k0+s*(P[:, 1]-lo)/(hi-lo))))
             m.poly(stock.mat, T, uv, k)
             if under: m.poly(stock.mat, B[::-1], uv[::-1], .45*k)
@@ -605,10 +633,12 @@ def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     g = np.random.default_rng(seed+31)
     N = max(1, round(L[-1]/tie))*2
-    s = np.linspace(0, L[-1], N+1)
+    s, bound = np.linspace(0, L[-1], N+1), True
+    if N < len(P)-1:                                        # fewer ties than the path has points: it keeps its own bends, or a ring would become a bar
+        s, bound, N = L, False, len(P)-1
     C = np.stack([np.interp(s, L, P[:, i]) for i in range(3)], 1)
     R = np.interp(s, L, np.broadcast_to(np.asarray(r, float), len(P)))*np.linspace(1, taper, N+1)
-    R = R*np.array([pinch if i % 2 else 1.+g.uniform(-.03, .05) for i in range(N+1)])
+    R = R*np.array([pinch if i % 2 and bound else 1.+g.uniform(-.03, .05) for i in range(N+1)])
     way = np.array([unit(C[min(i+1, N)]-C[max(i-1, 0)]) for i in range(N+1)])
     up = np.array([0, 0, 1.]) if abs(way[0][2]) < .9 else np.array([1., 0, 0])
     A = np.linspace(0, math.tau, sides+1) if over is None else np.linspace(over[0], over[1], sides+1)*math.tau
@@ -621,13 +651,13 @@ def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=
         F.append((x, up))
         X.append(c+(up[None]*np.cos(A)[:, None]+x[None]*np.sin(A)[:, None])*q)
     tone = np.asarray(col, float)*np.ones(3)
-    C3 = np.array([[tone*(.62 if i % 2 else 1.)*(.80+.24*math.cos(a)) for a in A] for i in range(N+1)])
+    C3 = np.array([[tone*(.62 if i % 2 and bound else 1.)*(.80+.24*math.cos(a)) for a in A] for i in range(N+1)])
     u0 = g.random()
     X = np.array(X)
     flip = np.cross(X[1, 0]-X[0, 0], X[0, 1]-X[0, 0]) @ (X[0, 0]-C[0]) > 0
     m.grid(stock.mat, X, np.stack(np.broadcast_arrays((u0+s/stock.metres)[:, None], V[None]), -1), C3, True, flip=bool(flip))
     if rope and over is None:
-        for i in range(1, N, 2):
+        for i in range(1, N, 2) if bound else ():
             craft.bind(m, C[i], way[i], R[i]*.96, 2, stock, rope, sides=sides if sides > 8 else min(sides, 6), col=.9)          # a round body takes a round lashing
     for k, sg, on in ((0, -1, brush[0]), (N, 1, brush[1])):
         ring = X[k][:sides]
