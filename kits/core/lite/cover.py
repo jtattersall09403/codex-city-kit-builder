@@ -521,7 +521,7 @@ def boards(m, corner, along, across, length, width, z, stock, wide=.24, thick=.0
         row, u0 = f'board{int(g.integers(4))}', g.uniform(0, 1)
         if stock.hewn:
             from . import joinery
-            joinery.plank(m, a+[0, 0, thick/2], b+[0, 0, thick/2], wd, thick, stock, col=min(t, 1.15*col), seed=seed+i, hewn=stock.hewn, under=under)
+            joinery.plank(m, a+[0, 0, thick/2], b+[0, 0, thick/2], wd, thick, stock, col=np.minimum(t, 1.15*np.asarray(col)), seed=seed+i, hewn=stock.hewn, under=under)
             continue
         f, r, q = craft.frame(a, b)
         va, vb, e0, e1 = stock.v(row, .06), stock.v(row, .94), stock.v('edge', .1), stock.v('edge', .9)
