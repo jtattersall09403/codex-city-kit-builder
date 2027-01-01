@@ -79,7 +79,25 @@ def spike(s, g):
     for i, (x, y) in enumerate(((19.4, -9.6), (20.0, 3.8), (28.9, -9.4), (-24.6, -2.2))):
         s.put("Y_Bones", bone.bonepile, (x, y, g(x, y)), i*1.4, f"bones thrown out {i}")
     s.put("Y_RackN", lambda: water.rack(2.6, 2.1, NAGA, seed=9), (18.9, 1.2, .45), 1.3, "meat in the smoke")
-    s.light("spike/cheek", (18.6, -12.2, 1.4), (1., .46, .18), 6., .6, "firelight through the hide in the skull's cheek")
+    import mire          # the way from the jaw to the skull and the camp, trodden to mud
+    whole = (9.6, -18.6, 21.6, -5.4)
+    ways = [[(13.6, -16.6), (16.0, -13.4), (18.4, -10.6), (21.0, -8.0)], [(12.4, -14.8), (15.2, -15.0), (18.2, -14.0), (20.8, -14.8)], [(17.0, -18.0), (17.4, -14.5), (18.8, -11.6), (19.6, -7.4)], [(13.4, -17.8), (15.4, -16.4), (17.6, -16.2)]]
+    for i in range(3):
+        for j in range(3):
+            q = (9.6+4*i, -18.6+4.4*j, 13.6+4*i, -14.2+4.4*j)
+            s.put(f"Y_Mire{i}{j}", lambda q=q: mire.tile(g, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden between the jaw and the skull {i} {j}")
+    s.put("Y_MireLitter", lambda: mire.litter(g, 11., -18., 20.6, -6.5, 4), (0, 0, 0), 0, "stones, sticks and roots in the mud")
+    for i, (x, y, k, h) in enumerate(((12.9, -15.4, "fern", .9), (13.5, -14.9, "fern", .7), (12.3, -14.5, "fern", .8), (19.3, -15.9, "reed", 1.1), (20.2, -16.8, "reed", 1.3))):
+        s.plant(k, (x, y, g(x, y)-.03), h, "it grows where nobody treads", i*1.7)
+    for key, make, x, y, a, what in (
+            ("Y_CampTable", lambda: gear.table(1.5, .7, .70, NAGA, "bone"), 26.8, -2.6, math.pi/2, "the band's table"),
+            ("Y_CampCask", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), 26.9, .6, 0, "a cask of brine"),
+            ("Y_CampCask", None, 25.9, -7.4, 2., "a cask of brine, south"),
+            ("Y_CampMat", lambda: bone.rushmat(1.5, .8, 9), 22.9, -3.2, 1.45, "a mat to sit on"),
+            ("Y_CampSeat", lambda: bone.stool(sides=18), 25.9, -2.7, 2., "a joint to sit on at the table"),
+            ("Y_CampBales", lambda: base.many([lambda m, k=k: m.add(hang.bale(.7, .46, .36, k+7), ((0, .74, .36)[k], 0, (0, 0, .37)[k]), .07*k) for k in range(3)]), 22.3, -7.4, .5, "what they took, roped up"),
+            ("Y_CampWood", lambda: hang.woodstack(.7, .5, 3, 8), 22.3, .3, .2, "wood for the fire")):
+        s.put(key, make, (x, y, z0+.30 if 22.6 < x < 25.5 and key != "Y_CampBales" else max(g(x, y), z0-.02)), a, what)
     s.put("Y_Shield0", lambda: hang.shield(.40, "scraped", True, 3, col=(.9, .45, .32)), (19.86, -6.02, .45+1.6), 2.2, "a shield with the band's face on it")
     for i, (x, y, a) in enumerate(((-19.9, -3.2, 1.2), (-13.2, 4.0, -.6))):
         s.put(f"Y_Mask{i}", lambda i=i: base.many([lambda m: [works.pole(m, (0, 0, -.3), (0, 0, 2.3), .07, DARK, sides=7), m.add(hang.mask(.46, .70, "beast", "black", i+3), (0, -.07, 1.9)), m.add(hang.line(.5, "feather", 3, i+2), (0, -.05, 1.45))]]), (x, y, g(x, y)), a, f"a face on a post {i}")

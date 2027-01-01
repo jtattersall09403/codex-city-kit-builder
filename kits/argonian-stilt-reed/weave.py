@@ -44,12 +44,12 @@ def stripes(name, s):
 
 def cloth(m, P, col=1., row="cane", fine=1.8, thick=.012, bands=None, stock=None, **k):
     """`cover.woven` in this kit's reed sheet; a hide (stock BEAST) is `beasts.skin` on both its faces with a bound edge."""
-    if stock is BEAST:
+    if stock is BEAST or getattr(stock, "mat", "") == "SrPelt":
         P, c = np.asarray(P, float), np.asarray(col, float)*(1. if k.get("tone") is None else np.asarray(k["tone"], float))
         o = np.asarray(k.get("out", (0, 0, 1)), float)
-        beasts.skin(m, P+o*thick/2, BEAST, row, out=o, tone=c)
+        beasts.skin(m, P+o*thick/2, stock, row, out=o, tone=c)
         if k.get("under", .62) is not None:
-            beasts.skin(m, P-o*thick/2, BEAST, row, out=-o, tone=np.asarray(c)*k.get("under", .62))
+            beasts.skin(m, P-o*thick/2, stock, row, out=-o, tone=np.asarray(c)*k.get("under", .62))
         hem = k.get("hem", True)
         for q in "lrtb" if hem is True else hem or "":
             craft.rope(m, list(dict(l=P[:, 0], r=P[:, -1], t=P[0], b=P[-1])[q]), thick*.62, REED, "braid", sides=4, tail=False, col=np.clip(np.asarray(col, float)*.9, 0, 1))
@@ -99,7 +99,7 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
     at, f = np.asarray(at, float), unit(axis)
     tint = np.asarray(col, float)*np.array(PLAIN.get(name, (1., 1., 1.)))
     p = R.uniform(0, 6.3)
-    k, fine_ = (17, 12) if NEAR[0] else (11, 6)
+    k, fine_ = (17, 14) if NEAR[0] else (11, 6)
     A = np.linspace(0, 2*math.pi, k)
     a0 = -.9
     S = np.linspace(-.5, .5, 9 if NEAR[0] else 5)
@@ -124,7 +124,7 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
         m.poly(stock.mat, D if np.cross(D[1]-D[0], D[2]-D[1]) @ f*e > 0 else D[::-1], [(.1, v)]*len(D), tint*.16)
     for q in ((-.27, .27) if ties else ()):
         for d in (-.010, .010):
-            craft.rope(m, [ring(q, a, r*.93)+f*d for a in A], .007, REED, sides=3, tail=False, col=.8)
+            craft.rope(m, [ring(q, a, r*.93)+f*d for a in A[::2]], .007, REED, sides=3, tail=False, col=.8)
 
 
 def lash(m, at, axis, r, n=4, rope=.011, across=2, turn=0., col=1., per=8, sides=4):

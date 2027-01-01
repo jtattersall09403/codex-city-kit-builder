@@ -72,7 +72,7 @@ PAINT = {
     "SrGlass": (lambda: glass.window(glass.Window(pattern="slat", panes=(1, 17), tints=(((206, 160, 92), .6), ((186, 132, 74), .4)), lead=(118, 90, 56), clear=.15, even=.75, dirt=.7, seed=19)), 1.),
     "SrDay": (glass.sky, 2.),
     "SrYarn": (lambda: yarn.weave(yarn.Weave(stain=.45, seed=4)), 2.),
-    "SrEmber": (embers.embers, 1.),
+    "SrEmber": (lambda: embers.embers(heat=.78, ash=.55), 1.),
     "SrHung": (lambda: hung.hung(hung.Hung(leaf=(96, 114, 58), seed=21)), 1.),
 }
 SIZE = {"SrHung": 2048, "SrWood": 2048, "SrDark": 2048, "SrYarn": 2048, "SrReed": 2048, "SrWattle": 2048, "SrChar": 2048, "SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
@@ -80,7 +80,7 @@ LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=
          "SrWattle": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True), "SrChar": dict(gloss=34, spec=.32, solid="wood"),
          "SrBeast": dict(gloss=46, spec=.45, solid="wood"), "SrRose": dict(gloss=22, spec=.18), "SrClay": dict(gloss=30, spec=.25, solid="dirt"), "SrWhite": dict(gloss=30, spec=.3), "SrBrick": dict(gloss=24, spec=.22),
          "SrTile": dict(gloss=28, spec=.25), "SrMetal": dict(metal.LOOK), "SrGoods": dict(gloss=40, spec=.35), "SrCloth": dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), "SrGlass": dict(gloss=60, spec=.5, glow=.85), "SrDay": dict(gloss=10, spec=.0, glow=.85),
-         "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.9), "SrHung": dict(gloss=30, spec=.25, cutout=True)}
+         "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.8), "SrHung": dict(gloss=30, spec=.25, cutout=True)}
 CUT = ("SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung")
 
 WOOD = craft.Stock("SrWood", wood.rows(), wood.METRES, hewn=.8)

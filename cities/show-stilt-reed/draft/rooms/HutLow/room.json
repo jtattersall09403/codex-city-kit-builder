@@ -378,7 +378,7 @@
     0.25,
     0.15
    ],
-   "width": 0.4,
+   "width": 0.14,
    "light": true,
    "fixture": "the clay hearth",
    "light_at": [
@@ -811,8 +811,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.3734,
-    0.4185,
+    -2.5211,
+    0.4445,
     1.75
    ],
    "yaw": 1.396263,
@@ -826,8 +826,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.0308,
-    1.0798,
+    2.0783,
+    1.1051,
     1.75
    ],
    "yaw": -1.082104,
@@ -841,8 +841,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.8527,
-    1.4146,
+    1.9003,
+    1.4399,
     1.74
    ],
    "yaw": 3.220747,
@@ -856,8 +856,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.9903,
-    1.1559,
+    2.0378,
+    1.1812,
     1.74
    ],
    "yaw": 4.104202,
@@ -871,17 +871,32 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.1241,
-    0.9042,
+    2.1694,
+    0.9338,
     1.74
    ],
-   "yaw": 0.022855,
+   "yaw": 0.760182,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: herbs and gourds over the bed 16: gourd 4"
   },
   {
-   "id": "stilt-reed/f2df636b2187a372",
+   "id": "stilt-reed/7d50a04b03666af1",
+   "mesh": "ARGSrdDHutLowBagsPegs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.0783,
+    1.1051,
+    1.75
+   ],
+   "yaw": -1.082104,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: its pegs 17"
+  },
+  {
+   "id": "stilt-reed/f2c7853ed35a8e29",
    "mesh": "ARGSrdDHutLowSap",
    "type": "STAT",
    "slot": null,
@@ -893,70 +908,70 @@
    "yaw": 0.5,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: sap she is thickening by the fire, and its stick 17"
+   "what": "HutLow: sap she is thickening by the fire, and its stick 18"
   },
   {
-   "id": "stilt-reed/980cca3092d926da",
+   "id": "stilt-reed/9c7e5a7900064dd1",
    "mesh": "ARGSrdDHutLowSheet0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.5927,
-    2.3772,
+    -0.6201,
+    2.4869,
     1.78
    ],
    "yaw": 0.244346,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a sheet of rubber as long as a person, pinned up to cure 18"
-  },
-  {
-   "id": "stilt-reed/9c7e5a7900064dd1",
-   "mesh": "ARGSrdDHutLowSheet1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.0354,
-    2.2205,
-    1.78
-   ],
-   "yaw": 0.436332,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: a sheet of rubber as long as a person, pinned up to cure 19"
   },
   {
    "id": "stilt-reed/07358886cdd1a4c0",
-   "mesh": "ARGSrdDHutLowSheet2",
+   "mesh": "ARGSrdDHutLowSheet1",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.4401,
-    1.9821,
+    -1.098,
+    2.3547,
     1.78
    ],
-   "yaw": 0.628319,
+   "yaw": 0.436332,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: a sheet of rubber as long as a person, pinned up to cure 20"
   },
   {
    "id": "stilt-reed/796b42682b0ec42c",
-   "mesh": "ARGSrdDHutLowSheet3",
+   "mesh": "ARGSrdDHutLowSheet2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.7918,
-    1.6709,
+    -1.5193,
+    2.0911,
     1.78
    ],
-   "yaw": 0.820305,
+   "yaw": 0.628319,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: a sheet of rubber as long as a person, pinned up to cure 21"
   },
   {
-   "id": "stilt-reed/a40ed505cfb53718",
+   "id": "stilt-reed/a0cd45a790ea4bd5",
+   "mesh": "ARGSrdDHutLowSheet3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8489,
+    1.7241,
+    1.78
+   ],
+   "yaw": 0.820305,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: a sheet of rubber as long as a person, pinned up to cure 22"
+  },
+  {
+   "id": "stilt-reed/96cca4a078f7536d",
    "mesh": "ARGSrdDHutLowGloves",
    "type": "STAT",
    "slot": null,
@@ -968,40 +983,40 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: the wooden hands she dips, on their pegs 22"
+   "what": "HutLow: the wooden hands she dips, on their pegs 23"
   },
   {
-   "id": "stilt-reed/dcdc16b63410fe52",
+   "id": "stilt-reed/c0dc9577871ee794",
    "mesh": "ARGSrdDHutLowMask",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.2718,
-    2.0353,
+    1.391,
+    2.226,
     1.55
    ],
    "yaw": -0.558505,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: the face that keeps the storm out, cut in the post's own wood 23"
+   "what": "HutLow: the face that keeps the storm out, cut in the post's own wood 24"
   },
   {
-   "id": "stilt-reed/88234c39edc1c6b4",
+   "id": "stilt-reed/6118f8a249388fca",
    "mesh": "ARGSrdDHutLowMask2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.2825,
-    -0.7416,
+    -2.4873,
+    -0.8082,
     1.62
    ],
    "yaw": 1.884956,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: her mother's face, cut in the post 24"
+   "what": "HutLow: her mother's face, cut in the post 25"
   },
   {
-   "id": "stilt-reed/48b768d14007a0b2",
+   "id": "stilt-reed/8a1dd3bcd6011b82",
    "mesh": "ARGSrdDHutLowHide",
    "type": "STAT",
    "slot": null,
@@ -1013,40 +1028,40 @@
    "yaw": 0.08,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a spotted hide for whoever has come to buy 25"
+   "what": "HutLow: a spotted hide for whoever has come to buy 26"
   },
   {
-   "id": "stilt-reed/125e8ddc4d818f6b",
+   "id": "stilt-reed/6beefa00c00790ee",
    "mesh": "ARGSrdDHutLowCordsA",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.6193,
-    1.7984,
+    1.759,
+    1.9536,
     1.82
    ],
    "yaw": -0.733038,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: the storms of her life, a knot for each 26"
+   "what": "HutLow: the storms of her life, a knot for each 27"
   },
   {
-   "id": "stilt-reed/d99d8594ac36576e",
+   "id": "stilt-reed/9faa2377e15a14e2",
    "mesh": "ARGSrdDHutLowCordsB",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.8673,
-    2.2593,
+    0.935,
+    2.4359,
     1.8
    ],
    "yaw": -0.366519,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: the storms of her mother's 27"
+   "what": "HutLow: the storms of her mother's 28"
   },
   {
-   "id": "stilt-reed/76caa3d4f04b6395",
+   "id": "stilt-reed/1d05d3e66db5d590",
    "mesh": "ARGSrdDHutLowPaint",
    "type": "STAT",
    "slot": null,
@@ -1058,10 +1073,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: her mother's marks, painted on the posts 28"
+   "what": "HutLow: her mother's marks, painted on the posts 29"
   },
   {
-   "id": "stilt-reed/102464abc2cb8702",
+   "id": "stilt-reed/66d844f9f7f96ae0",
    "mesh": "ARGSrdDHutLowPaintedPot",
    "type": "STAT",
    "slot": null,
@@ -1073,10 +1088,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: water from the hedge 29"
+   "what": "HutLow: water from the hedge 30"
   },
   {
-   "id": "stilt-reed/da552c441356c778",
+   "id": "stilt-reed/a31186ebfc95c651",
    "mesh": "ARGSrdDHutLowSpark",
    "type": "STAT",
    "slot": null,
@@ -1088,10 +1103,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: splinters of a struck bone in a jar: they hold the charge for years 30"
+   "what": "HutLow: splinters of a struck bone in a jar: they hold the charge for years 31"
   },
   {
-   "id": "stilt-reed/0cb74f2598c5cb94",
+   "id": "stilt-reed/04558c5dc346e41a",
    "mesh": "ARGSrdDHutLowBench",
    "type": "STAT",
    "slot": null,
@@ -1103,52 +1118,52 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: hides rolled and tied, her awls and her scraps 31"
+   "what": "HutLow: hides rolled and tied, her awls and her scraps 32"
   },
   {
-   "id": "stilt-reed/d953de3190519c65",
+   "id": "stilt-reed/71c7c9fd637106f8",
    "mesh": "ARGSrdDHutLowMend0",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.0565,
-    1.2851,
+    2.2049,
+    1.3777,
     0.98
    ],
    "yaw": -1.012291,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a mend in the wall 32"
-  },
-  {
-   "id": "stilt-reed/71c7c9fd637106f8",
-   "mesh": "ARGSrdDHutLowMend1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.0565,
-    1.2851,
-    1.02
-   ],
-   "yaw": 1.012291,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: a mend in the wall 33"
   },
   {
    "id": "stilt-reed/f78cd575f3b50849",
+   "mesh": "ARGSrdDHutLowMend1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.0869,
+    1.304,
+    1.02
+   ],
+   "yaw": 1.012291,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: a mend in the wall 34"
+  },
+  {
+   "id": "stilt-reed/76dde50f30d4458e",
    "mesh": "ARGSrdDHutLowMend2",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.0565,
-    -1.2851,
+    2.2208,
+    -1.3877,
     1.2
    ],
    "yaw": 4.153884,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a mend in the wall 34"
+   "what": "HutLow: a mend in the wall 35"
   }
  ]
 }

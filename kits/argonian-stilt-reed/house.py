@@ -133,6 +133,12 @@ def plait(m, a, b, z0, high, col=1., seed=0, big=2.3):
             m.quad(REED.mat, *P[::-1], q[::-1], c*.72)
 
 
+def _sewn(m, seed):
+    """The seams of a hide wall as they are seen from within: short stitches of cord over each, on the inner side."""
+    import pelt
+    return lambda A, B, N: pelt.seam(m, A-N*.022, B-N*.022, -N, .0066, .088, .034, np.array([.60, .50, .38]), seed+round(float(A[0, 2])*50))
+
+
 def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, ragged=.0, back_=True, foot=True, crest=True):
     """One plain stretch of wall, a to b with the outside on the right hand."""
     seed = abs(int(seed))
@@ -209,7 +215,7 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
     elif wall in SKINS:
         bow = .03
         S = lambda s, t: V(*(a+u*L*s), z0+high*t)+o*bow*4*s*(1-s)*math.sin(math.pi*min(max(t, 0), 1))
-        beasts.hide(m, S, BEAST, wall, out=o, col=wash, seed=seed, back=.62)
+        beasts.hide(m, S, BEAST, wall, out=o, col=wash, seed=seed, back=.62, **(dict(sewn=_sewn(m, seed), fine=2, wide=.25) if inside else {}))
     else:
         mat = FLAT[wall]
         A, B = V(*a, z0), V(*b, z0)
@@ -416,7 +422,7 @@ def roof(m, h, z, inside=False, seed=0):
         for i in range(n):
             a, b = p[i], p[(i+1) % n]
             S = lambda u, t, a=a, b=b: V(*(c+((a-c)*(1-u)+(b-c)*u)*(k+(hole/r-k)*t)), z-.20*(not inside)+(top-z+.20*(not inside))*t-.10*math.sin(math.pi*t)-.08*math.sin(math.pi*u)*(1-t))
-            beasts.hide(m, S, BEAST, h.stuff if h.stuff in SKINS else "scraped", out=lambda u, t, a=a, b=b: V(*((a+b)/2-c), 1.2), seed=seed+i, back=.6, wide=.6, col=who.wash)
+            beasts.hide(m, S, BEAST, h.stuff if h.stuff in SKINS else "scraped", out=lambda u, t, a=a, b=b: V(*((a+b)/2-c), 1.2), seed=seed+i, back=.6, col=who.wash, **(dict(sewn=_sewn(m, seed+i), fine=2, wide=.3) if inside else dict(wide=.6)))
             q = V(*(c+(a-c)*1.02), z-.12)
             e = V(*c, top)+(V(*c, top)-q)*(R.uniform(.12, .30) if not inside else .02)
             works.pole(m, q-Z*(.03 if not inside else .10), e-Z*(.02 if not inside else .16), .045, who.wood, seed=i, sides=6)
